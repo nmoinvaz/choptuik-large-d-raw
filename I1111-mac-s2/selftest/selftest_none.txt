@@ -1,0 +1,20 @@
+planted root r = 2.2449011058, bracket (2.2409011058, 2.2509011057999997); mutate none
+/Users/nathan/venv-1025dd/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: divide by zero encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+/Users/nathan/venv-1025dd/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: overflow encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+/Users/nathan/venv-1025dd/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: invalid value encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+/Users/nathan/venv-1025dd/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: divide by zero encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+/Users/nathan/venv-1025dd/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: overflow encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+/Users/nathan/venv-1025dd/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: invalid value encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+P1 noise-free, floor 3e-5: n_reg 12, dropped 8, rho_max 7.6e-13 4.1e-12 4.1e-12 4.3e-11 3.6e-09 1.2e-07 4.8e-07 4.5e-06 5.8e-02 9.2e-01; root 2.2449011058003223, |root - r| 3.2e-13 (<= 1e-9) ok
+   (det M, noise-free: root 2.2409322449728384, |root - r| 4.0e-03; float64 rounding against rho 1e-12, reported only)
+   seed 1, floor 3e-5: dropped 8, rho_max 7.2e-12 7.4e-12 8.0e-12 4.3e-11 3.6e-09 1.2e-07 4.8e-07 4.5e-06 5.8e-02 9.2e-01; root 2.244901105800322
+   seed 2, floor 3e-5: dropped 8, rho_max 5.5e-13 2.8e-12 4.1e-12 4.3e-11 3.6e-09 1.2e-07 4.8e-07 4.5e-06 5.8e-02 9.2e-01; root 2.2449011058003223
+P2 noisy states, floor 3e-5: |root - r| [3.219646771412954e-13, 3.2240876635114546e-13], between seeds 4.440892098500626e-16 (each <= 1e-8) ok
+P3 det M (floor 0) on the two noisy states: roots [None, 2.2496637762903244]; between seeds a root left the bracket (> 1e-5: the planted ladder scatters det M) ok
+selftest (mutate none): PASS
