@@ -37,3 +37,11 @@ One record per run in `r1.jsonl`, the logs `r1_<state>_<lift>.log`:
 The `half_diff` values in these logs are not valid: the N/2 rule of a real family took the conjugate pairs instead
 of the even points (fixed at the commit after 87fb281a, as in multisolver#31). The eigenvalues come from the full rule
 and are not affected; no verdict uses `half_diff`.
+
+## r1m/
+
+Exploratory, after R1 failed: the same disc on M itself (`--op=M`), size lift below 1e-14 sigma_max
+(`ell_eigs.floor_lift`'s rule) and no lift, K35 and chord-all; `r1m_<state>_<lift>[_rii<n>].log` and `r1m.jsonl`.
+Code 7cf2ed5d (K35 size), 80e1817d (K35 none), c106191c (chord-all size; K35 size with 60 RII steps).
+
+    python ell_eig.py disc ~/Source/i1111s2-work/c55 TAG 2.2435 2.247 9 2.24525 1.5e-3 r1m.jsonl --b12=fast --op=M --lift=size --tau=1e-14 --N=32 --p=12
