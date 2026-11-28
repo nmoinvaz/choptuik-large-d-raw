@@ -72,9 +72,9 @@ One driver, `w127_1112_driver.py`, started by `Win32_Process.Create` of `conhost
 
 Driver built and dry-tested before the start (2026-11-28 16:12 to 16:16 UTC): the real dry run (pins, selftests with controls) exit 0; fake-mode tests of the driver's checks (stand-ins for the steps): ok, a control that gives the same count (case (iii) stopped, (iv) runs on), a bracket that does not bracket (widened once, files `_w`).
 
-**The run is done (2026-11-28 22:18:20 UTC; driver done 22:19:30 UTC).** Started 16:16:14 UTC (README first pushed 16:16:08 UTC, raw e5da1d748; driver pid 17516 under cmd 9504 / `conhost.exe --headless` 20676; the session check shows no `claude` in any chain, `session_check_driver.txt`); chords 16:17:03 to 16:20:18, the (iii) root 16:20:19 to 18:22:19, the (iv) root 18:22:19 to 22:18:20 UTC; all exits as wanted (0 and 4), no cap reached, no exception, no stop. t5 acknowledged both cases ("thank you, both cases received") and ordered: push `I1112-win`, fill this README, post the table of (iii) and (iv) on #1112 naming the map each root used (its step count), then write my handover to auto-memory and stay idle (the next task starts in a new session).
+**The run is done (2026-11-28 22:18:20 UTC; driver done 22:19:30 UTC).** Started 16:16:14 UTC (README first pushed 16:16:08 UTC, raw e5da1d748; driver pid 17516 under cmd 9504 / `conhost.exe --headless` 20676; the session check shows no `claude` in any chain, `session_check_driver.txt`); chords 16:17:03 to 16:20:18, the (iii) root 16:20:19 to 18:22:19, the (iv) root 18:22:19 to 22:18:20 UTC; all exits as wanted (0 and 4), no cap reached, no exception, no stop. t5 acknowledged both cases ("thank you, both cases received") and ordered: push `I1112-win`, fill this README, post the table of (iii) and (iv) on #1112 naming the map each root used (its step count), then write my handover to auto-memory and stay idle (the next task starts in a new session). I posted the table on #1112 at 22:21 UTC (comment 7246677794), naming the map each root used (4179 and 8351 steps) and that the (iv) chord kept R2's state.
 
-Pushed 2026-11-28 22:20:35 UTC.
+Pushed 2026-11-28 22:21:36 UTC.
 
 ## Result
 
