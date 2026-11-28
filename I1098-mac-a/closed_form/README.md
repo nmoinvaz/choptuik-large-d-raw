@@ -20,3 +20,7 @@ Value 1.643893745125357513722888 +- 6.3e-23 (I1098-mac-a/fit15, provisional: its
   one; each with its planted and random controls, all exit 0): Delta_inf, and the Taylor coefficients a1 =
   10.37528562845395538737 (+-1.6e-17) and a2 = -49.168737490066284 (+-2.5e-13) of I1098-mac-a/singularities: no
   relation, no polynomial.
+- (2026-11-28 20:15 UTC by the clock) `v20/`: both searches on the 20-point fit of record, 1.643893745125357513722869
+  +- 5.9e-24 (I1098-mac-a/fit20), run by `singularities/v20/run.sh`. `c.log`: no relation in any search (height bounds
+  about 4.9e3 at n 5, 223 at n 7). `g.log`: no polynomial up to degree 8 (height bounds 223 at degree 6, 85 at 7, 40 at
+  8). Controls: `cplanted.log` and `gplanted.log` recovered, `crandom.log` and `grandom.log` none; all six exit 0.
