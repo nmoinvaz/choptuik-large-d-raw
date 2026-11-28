@@ -11,3 +11,16 @@
 2026-11-28 18:05:40 UTC [s2] ell_orth.py selftest exit 0 (0 wanted); keepall 1, cutplus 1, lref 1 (1 wanted each)
 2026-11-28 18:05:40 UTC [s2] i1111s2-root starts (timeout 21600 s): /home/nathan/Source/choptuik-large-d-1058b/.venv/bin/python -u ell_orth.py root /home/nathan/Source/choptuik-large-d-raw-p4/I1111-dh170-s2/in/l1kc127k070w2.jsonl /home/nathan/Source/choptuik-large-d-raw-p4/I1111-dh170-s2/in/sol_l1kc127k070w2_D23.0000.npy 23.0 0.020 0.080 /home/nathan/Source/choptuik-large-d-raw-p4/I1111-dh170-s2/r0_orth.jsonl --interp=0.019:0.081:11 --b12=rust --floors=3e-5,1e-5,1e-4,1e-6,0 --lrefs=lo,hi --tol=1e-10 --cache=/home/nathan/Source/i1111s2-dh170-cache/c127r0 --tag=r0 --pin=90d3e655,d1a3a641
 2026-11-28 18:10:31 UTC [s2] t5 hc 18:09 UTC: bar 3 corrected to ratio rho_next/rho_at_cut >= 100 with floor 3e-5 between; results_s2.py updated (blob 9f541f0e), selftest 0, mutations 1 1 1; README amended; the root job runs on unchanged
+2026-11-28 18:20:41 UTC [s2] i1111s2-root alive 900 s: MemoryCurrent 1522397184 B, MemoryPeak 1778745344 B, cached block sets 1, 1 computed lines in the log
+2026-11-28 18:35:41 UTC [s2] i1111s2-root alive 1800 s: MemoryCurrent 1747709952 B, MemoryPeak 1927327744 B, cached block sets 2, 2 computed lines in the log
+2026-11-28 18:50:41 UTC [s2] i1111s2-root alive 2700 s: MemoryCurrent 1934360576 B, MemoryPeak 2158592000 B, cached block sets 4, 4 computed lines in the log
+2026-11-28 19:05:41 UTC [s2] i1111s2-root alive 3600 s: MemoryCurrent 1995116544 B, MemoryPeak 2158592000 B, cached block sets 5, 5 computed lines in the log
+2026-11-28 19:20:41 UTC [s2] i1111s2-root alive 4500 s: MemoryCurrent 2001321984 B, MemoryPeak 2246832128 B, cached block sets 7, 7 computed lines in the log
+2026-11-28 19:35:41 UTC [s2] i1111s2-root alive 5400 s: MemoryCurrent 2217652224 B, MemoryPeak 2411229184 B, cached block sets 8, 8 computed lines in the log
+2026-11-28 19:50:42 UTC [s2] i1111s2-root alive 6300 s: MemoryCurrent 2260336640 B, MemoryPeak 2533613568 B, cached block sets 10, 10 computed lines in the log
+2026-11-28 20:05:42 UTC [s2] i1111s2-root alive 7200 s: MemoryCurrent 2444664832 B, MemoryPeak 2582552576 B, cached block sets 11, 11 computed lines in the log
+2026-11-28 20:12:42 UTC [s2] i1111s2-root exit 0, 7622 s;  Elapsed (wall clock) time (h:mm:ss or m:ss): 2:06:46; Maximum resident set size (kbytes): 2105444;
+2026-11-28 20:12:42 UTC [s2] ell_orth.py root exit 0 (0 all roots tol, 4 one did not, 3 refused, 124 the cap)
+2026-11-28 20:12:42 UTC [s2] results_s2.py read exit 5 (0 bars 1-3 met, 2 no records, 3 interpolation or refused, 4 a root at floor 3e-5 not tol, 5 no clean gap), results_s2.md
+2026-11-28 20:12:42 UTC [s2] done
+2026-11-28 20:17:14 UTC [s2] result read: bars 1 met (5.3e-15), 2 reported, 3 NOT met (ratio 1.68 lo, 1.56 hi; no floor clean, largest step 19.1 at k=121), 4 none; README result section and scorecard written by append_s2_final.py (mutations of its inputs each fail it)
