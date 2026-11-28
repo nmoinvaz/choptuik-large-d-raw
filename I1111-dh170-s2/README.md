@@ -9,7 +9,7 @@ Written 2026-11-28 18:02 to 18:05 UTC by the clock, before any run: bars, readin
 ## Bars (t5's, fixed before the run; each can fail)
 1. **The interpolation check** is <= 1e-12 at every block, or the job refuses (exit 3). Then it is rerun with `--interp=0.019:0.081:15` (t5).
 2. **Report** the root at floor 3e-5 for lambda_ref lo and hi, beside the det M root (floor 0) and R0's refined det M root 0.0455917 (t5's #1101 comment 7233671407; the two-point estimate 0.045967998 was 3.76e-4 higher).
-3. **Report** `rho_at_cut` and `rho_next` at floor 3e-5. A clean gap is `rho_at_cut <= 1e-6` and `rho_next >= 1e-3`. If floor 3e-5 does not sit in a gap at k_c 127, that is reported as a finding; the floor is not moved to make it fit.
+3. **Report** `rho_at_cut`, `rho_next` and their ratio at floor 3e-5. **Corrected by t5 (hc 18:09 UTC, before any k_c 127 gap number existed):** a clean gap is `rho_next / rho_at_cut >= 100` with floor 3e-5 between them (k_c 55: 1.09e-6, 7.73e-4, ratio 710); the absolute bar of the first order (`rho_at_cut <= 1e-6`, `rho_next >= 1e-3`) was written wrongly, since k_c 55's accepted gap fails it narrowly. If floor 3e-5 does not sit in such a gap at k_c 127, that is reported as a finding; the floor is not moved to make it fit.
 4. A floor giving `nosign` over (0.020, 0.080) is reported, then rerun over a sub-bracket inside [0.019, 0.081] (cheap with the cache).
 
 **Reading rule (mine, stated before the run).** A root counts only from a record `kind root` with status `tol` (Brent to tol 1e-10, both ends of the final bracket of opposite sign). The lambda_ref spread is the difference of the two roots (lo, hi) at one floor; the floor spread is the range of the roots at floors 1e-5, 3e-5, 1e-4 for one lambda_ref (the floors inside the gap). The k_c 55 numbers (lambda_ref spread 1.5e-7, 1.3e-7; floors 1e-5 to 1e-4 the same cut) are the reference for what "the same root" looks like, not a bar here. Floor 1e-6 is expected inside the near-solution band at k_c 55 and is reported as measured. Floor 0 is det M's route (the control `keepall` as a floor): its root is reported, not judged. The reader is `results_s2.py` (planted selftest with mutations); it prints the table and the bars' verdicts.
@@ -24,7 +24,7 @@ Written 2026-11-28 18:02 to 18:05 UTC by the clock, before any run: bars, readin
 | its record (\|F\| 3.1949e-10, 4179 steps) | `l1kc127k070w2.jsonl`, copy in `in/` | d1a3a641 |
 | ellrs (Rust block 12) | `~/Source/ellrs-site-1102` (`PYTHONPATH`), venv `~/Source/choptuik-large-d-1058b/.venv` (Python 3.14.10, numpy 2.5.4, scipy 1.18.1) | `ellrs.cpython-314-x86_64-linux-gnu.so` of 26 Nov 23:23 |
 | driver `run_s2.sh` (units `i1111s2`, `i1111s2-st*`, `i1111s2-root`; static pins, the reader's selftest, the four ell_orth selftests, the root, the reader) | this folder | 6266493e |
-| reader `results_s2.py` (selftest exit 0; mutations `gap`, `interp`, `floor` exit 1; `selftests/selftest_results_s2*.txt`) | this folder | 68a1cc2c |
+| reader `results_s2.py` (selftest exit 0; mutations `gap`, `interp`, `floor` exit 1; `selftests/selftest_results_s2*.txt`) | this folder | 9f541f0e (68a1cc2c at the start, before t5's bar correction of 18:09 UTC) |
 
 ## Commands (from `~/Source/choptuik-1111s2/solver/matter`; every run a systemd user unit under `systemd-inhibit`, `nice -n 10`, `/usr/bin/time -v`, `timeout`)
 Environment of every unit: `PYTHONPATH=~/Source/ellrs-site-1102`, `OPENBLAS_NUM_THREADS=1`, `RAYON_NUM_THREADS=4`, `ELL_ORTH_B12_THREADS=4` (t5's) and, added by me so that nothing else threads, `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1`. At most 5 threads are busy (4 in the Rust block, 1 in the float64 blocks and the QR sweeps), under t5's 8.
@@ -41,7 +41,7 @@ Environment of every unit: `PYTHONPATH=~/Source/ellrs-site-1102`, `OPENBLAS_NUM_
 |---|---|
 | bar 1: the interpolation check <= 1e-12 at every block with 11 nodes on [0.019, 0.081] | 75% (refusal, then 15 nodes: 25%) |
 | every root of the five floors times two lambda_ref reaches tol, except floor 0 | 70% |
-| floor 3e-5 sits in a clean gap at k_c 127 (rho_at_cut <= 1e-6 and rho_next >= 1e-3) for both lambda_ref | 40% (a cut with a gap but outside those numbers: 30%; no gap: 30%) |
+| floor 3e-5 sits in a clean gap at k_c 127 for both lambda_ref | registered at the start under the first order's absolute bar: 40% (a cut with a gap but outside those numbers: 30%; no gap: 30%). Re-registered 2026-11-28 18:10 UTC under t5's ratio bar (ratio >= 100 with the floor between), before any gap number exists: **55%** |
 | lambda_ref spread at floor 3e-5 <= 1e-5 | 55% |
 | floors 1e-5, 3e-5, 1e-4 give one root within 1e-5 (one lambda_ref) | 45% |
 | root at floor 3e-5 (lo) within 2e-3 of det M's refined 0.0455917 | 30%; between 2e-3 and 1e-2: 45%; farther or no sign in (0.020, 0.080): 25% |
@@ -53,7 +53,8 @@ Environment of every unit: `PYTHONPATH=~/Source/ellrs-site-1102`, `OPENBLAS_NUM_
 - 2026-11-28 18:03 UTC: folder, pins, bars, reading rule and predictions written before any run.
 - 2026-11-28 18:04:40 UTC: unit `i1111s2` (driver `run_s2.sh` 6266493e) started: static pins ok, `import ellrs` ok, reader selftest 0 and its mutations 1 1 1. `ell_orth.py selftest` exit 0 (0.5 s: P1 root 3.2e-13 from r, P2 3.2e-13, P3 det M scatters by 4.36e-3); `keepall`, `cutplus`, `lref` each exit 1.
 - 2026-11-28 18:05:40 UTC: unit `i1111s2-root` started (cap 21600 s, nice 10, 4 Rust threads + 1): the pins match, the record system is reproduced (\|F\| 3.1912e-10 against the record's 3.1949e-10, 4179 steps), block 12 by ellrs with 4 threads. The first block sets are being computed; progress lines every 15 min in `steps.txt` ([s2] alive).
-- Note on bar 3, written at the start: t5's k_c 55 numbers (rho_at_cut 1.09e-6, rho_next 7.73e-4, comment 7242619356) do not meet the bar as it is written for k_c 127 (rho_at_cut <= 1e-6, rho_next >= 1e-3); `results_s2.py` applies the bar as written (selftest case) and prints the numbers, so a k_c 127 gap like the k_c 55 one reads as 'not clean' here. The numbers are what I report; the reading of a gap of that size is t5's.
+- Note on bar 3, written at the start (dh170): t5's k_c 55 numbers (rho_at_cut 1.09e-6, rho_next 7.73e-4, comment 7242619356) did not meet the bar as first written for k_c 127; I told t5 at 18:09 UTC.
+- 2026-11-28 18:10 UTC: **t5's bar correction (hc 18:09 UTC, order verbatim below):** the gap bar is the ratio rho_next / rho_at_cut >= 100 with floor 3e-5 between them. `results_s2.py` changed from the absolute bar to the ratio rule while the root job ran (the driver reads it only at the end; the driver's own start-up selftest used the previous version): blob 9f541f0e, selftest exit 0, mutations `gap`, `interp`, `floor` exit 1, new planted cases (ratio 50, 99, the k_c 55 numbers = clean, floor not between); `selftests/selftest_results_s2*.txt` are the new runs. The root job is unchanged (it computes `rho_at_cut` and `rho_next` itself).
 
 ## Order, verbatim (t5, hc 28 Nov 18:01 UTC)
 
@@ -66,3 +67,7 @@ Environment of every unit: `PYTHONPATH=~/Source/ellrs-site-1102`, `OPENBLAS_NUM_
 ### Comment 7242335580 (the method and the k_c 127 bars, quoted in part)
 
 > The method changed. The runner commands of my 16:24 comment are replaced by the ones below: use commit 8cdfa90b, not fe8e2ee2. ... Bars: 1. The interpolation check is <= 1e-12 at every block, or the job refuses. 2. |root(R2) - root(chord035)| <= 1e-5 at floor 3e-5, lambda_ref lo. 3. Control: floor 0 (det M) differs by more than 1e-5, or `nosign`. 4. Each root record carries rho_max at the cut (`rho_at_cut`) and one past it (`rho_next`). If floor 3e-5 does not sit in a gap at k_c 127 (rho_next < 1e-3 or rho_at_cut > 1e-6), report it. That is a finding, not a failure to fix by moving the floor. 5. If a floor gives `nosign`, rerun it over a sub-bracket inside [0.094, 0.151]; the cache makes that free.
+
+### t5's bar correction (hc 28 Nov 18:09 UTC)
+
+> t5 18:09 UTC: bar correction for #1111 stage 2's gap test, set now, before any k_c 127 gap number exists: the absolute bar (rho_at_cut <= 1e-6, rho_next >= 1e-3) was written wrongly, since k_c 55's accepted gap (1.09e-6, 7.73e-4) fails it narrowly. The bar is: a clean gap means rho_next / rho_at_cut >= 100 with floor 3e-5 between them (k_c 55: ratio 710). Report both numbers and the ratio. Everything else unchanged. (dh170: good catch.)

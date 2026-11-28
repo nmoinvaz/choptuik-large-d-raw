@@ -1,11 +1,13 @@
 FAIL clean gap, both roots tol, interpolation ok: exit 0
-FAIL rho_at_cut 2e-6 (> 1e-6): exit 5, the root is still read
-FAIL rho_next 5e-4 (< 1e-3): exit 5
-FAIL the k_c 55 numbers (rho_at_cut 1.09e-6, rho_next 7.73e-4) read as not clean by the bars as written: exit 5
+FAIL rho_at_cut 1e-5, rho_next 5e-4 (ratio 50 < 100): exit 5, the root is still read
+FAIL ratio 99 (< 100): exit 5
+FAIL the k_c 55 numbers (rho_at_cut 1.09e-6, rho_next 7.73e-4, ratio 710) are a clean gap: exit 0
+FAIL ratio 2500 but the floor 3e-5 below rho_at_cut 4e-5 (not between): exit 5
+FAIL ratio 200 but rho_next 2e-5 below the floor (not between): exit 5
 pass a root at floor 3e-5 that is nosign: exit 4
 pass interpolation 5e-11 (> 1e-12): exit 3
 pass the job refused: exit 3
 pass no records, no refusal: exit 2 or 3 (no check line)
 FAIL floor 0 nosign is listed and does not fail the bars
 FAIL the spread of the two lambda_ref is reported
-selftest: FAIL clean gap, both roots tol, interpolation ok: exit 0; rho_at_cut 2e-6 (> 1e-6): exit 5, the root is still read; rho_next 5e-4 (< 1e-3): exit 5; the k_c 55 numbers (rho_at_cut 1.09e-6, rho_next 7.73e-4) read as not clean by the bars as written: exit 5; floor 0 nosign is listed and does not fail the bars; the spread of the two lambda_ref is reported
+selftest: FAIL clean gap, both roots tol, interpolation ok: exit 0; rho_at_cut 1e-5, rho_next 5e-4 (ratio 50 < 100): exit 5, the root is still read; ratio 99 (< 100): exit 5; the k_c 55 numbers (rho_at_cut 1.09e-6, rho_next 7.73e-4, ratio 710) are a clean gap: exit 0; ratio 2500 but the floor 3e-5 below rho_at_cut 4e-5 (not between): exit 5; ratio 200 but rho_next 2e-5 below the floor (not between): exit 5; floor 0 nosign is listed and does not fail the bars; the spread of the two lambda_ref is reported

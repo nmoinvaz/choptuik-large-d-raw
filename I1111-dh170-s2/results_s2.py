@@ -3,7 +3,8 @@
 usage: results_s2.py read ROOT.jsonl ROOT.log [--det=0.0455917]
            the table of every root record (floor x lambda_ref), the interpolation check of the log (bar 1: <= 1e-12 at every block),
            the roots at floor 3e-5 for lambda_ref lo and hi beside the floor-0 root and the refined det M root (bar 2), rho_at_cut
-           and rho_next at floor 3e-5 (bar 3: clean gap = rho_at_cut <= 1e-6 and rho_next >= 1e-3), the floors giving nosign (bar 4).
+           and rho_next at floor 3e-5 and their ratio (bar 3, t5's correction of 18:09 UTC: a clean gap is rho_next / rho_at_cut >= 100 with the floor
+           between them; k_c 55: ratio 710), the floors giving nosign (bar 4).
            exit 0 bars 1 to 3 met; 3 the interpolation misses its bar or the job refused; 4 a root at floor 3e-5 did not reach tol;
            5 the root is read but floor 3e-5 does not sit in a clean gap (reported as a finding, not fixed); 2 no records
        results_s2.py selftest [--mutate=gap|interp|floor]     planted cases; exit 0 only if each reads as written"""
@@ -14,7 +15,7 @@ import sys
 
 DET_REF = 0.0455917             # R0's refined det M root (t5, #1101 comment 7233671407)
 FLOOR = 3e-5                    # the default floor
-BAR_INTERP, GAP_AT, GAP_NEXT = 1e-12, 1e-6, 1e-3
+BAR_INTERP, GAP_RATIO = 1e-12, 100.0
 MUTATE = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--mutate=")), "")
 
 
@@ -35,7 +36,7 @@ def judge(recs, log, det=DET_REF):
     rows = table(recs)
     bi = BAR_INTERP * (1e3 if MUTATE == "interp" else 1.0)
     fl = 1e-5 if MUTATE == "floor" else FLOOR
-    ga, gn = (1e-3, 1e-3) if MUTATE == "gap" else (GAP_AT, GAP_NEXT)
+    gr = 1.0 if MUTATE == "gap" else GAP_RATIO
     bars = []
     ok1 = L["interp"] is not None and not L["refused"] and max(L["interp"]) <= bi
     bars.append(("bar 1: the interpolation check <= 1e-12 at every block", ok1,
@@ -69,10 +70,12 @@ def judge(recs, log, det=DET_REF):
             gap_ok = False
             bars.append((f"bar 3: gap at floor {fl:g}, lambda_ref {lr!r}", False, "no cut or no next value"))
             continue
-        c = r["rho_at_cut"] <= ga and r["rho_next"] >= gn
+        a, n = r["rho_at_cut"], r["rho_next"]
+        ratio = math.inf if a <= 0 else n / a
+        c = a < fl < n and ratio >= gr
         gap_ok &= c
         bars.append((f"bar 3: gap at floor {fl:g}, lambda_ref {lr!r}", c,
-                     f"rho_at_cut {r['rho_at_cut']:.3e}, rho_next {r['rho_next']:.3e}, {r['n_dropped']} dropped of {r['n_d']} decaying"))
+                     f"rho_at_cut {a:.3e}, rho_next {n:.3e}, ratio {ratio:.3g} (clean: >= {gr:g} with the floor between), {r['n_dropped']} dropped of {r['n_d']} decaying"))
     ns = [r for r in rows if r["status"] == "nosign"]
     bars.append(("bar 4: floors giving nosign", True, ", ".join(f"floor {r['floor']:g} lambda_ref {r['lref']!r}" for r in ns) or "none"))
     if not ok1:
@@ -112,12 +115,16 @@ def selftest():
     good = [rec(lo, 3e-5, 0.045), rec(hi, 3e-5, 0.045 + 1e-9), rec(lo, 0, 0.0456), rec(hi, 0, 0.0457), rec(lo, 1e-5, 0.045), rec(lo, 1e-6, 0.044, at=1e-6, nxt=1e-5)]
     j = judge(good, ok_log)
     chk("clean gap, both roots tol, interpolation ok: exit 0", j["code"] == 0)
-    nogap = [rec(lo, 3e-5, 0.045, at=2e-6), rec(hi, 3e-5, 0.045, at=2e-6)]
-    chk("rho_at_cut 2e-6 (> 1e-6): exit 5, the root is still read", judge(nogap, ok_log)["code"] == 5)
-    nogap2 = [rec(lo, 3e-5, 0.045, at=1e-7, nxt=5e-4), rec(hi, 3e-5, 0.045, at=1e-7, nxt=5e-4)]
-    chk("rho_next 5e-4 (< 1e-3): exit 5", judge(nogap2, ok_log)["code"] == 5)
+    nogap = [rec(lo, 3e-5, 0.045, at=1e-5, nxt=5e-4), rec(hi, 3e-5, 0.045, at=1e-5, nxt=5e-4)]
+    chk("rho_at_cut 1e-5, rho_next 5e-4 (ratio 50 < 100): exit 5, the root is still read", judge(nogap, ok_log)["code"] == 5)
+    nogap2 = [rec(lo, 3e-5, 0.045, at=1e-5, nxt=9.9e-4), rec(hi, 3e-5, 0.045, at=1e-5, nxt=9.9e-4)]
+    chk("ratio 99 (< 100): exit 5", judge(nogap2, ok_log)["code"] == 5)
     k55 = [rec(lo, 3e-5, 0.045, at=1.09e-6, nxt=7.73e-4), rec(hi, 3e-5, 0.045, at=1.09e-6, nxt=7.73e-4)]
-    chk("the k_c 55 numbers (rho_at_cut 1.09e-6, rho_next 7.73e-4) read as not clean by the bars as written: exit 5", judge(k55, ok_log)["code"] == 5)
+    chk("the k_c 55 numbers (rho_at_cut 1.09e-6, rho_next 7.73e-4, ratio 710) are a clean gap: exit 0", judge(k55, ok_log)["code"] == 0)
+    nobtw = [rec(lo, 3e-5, 0.045, at=4e-5, nxt=0.1), rec(hi, 3e-5, 0.045, at=4e-5, nxt=0.1)]
+    chk("ratio 2500 but the floor 3e-5 below rho_at_cut 4e-5 (not between): exit 5", judge(nobtw, ok_log)["code"] == 5)
+    nobtw2 = [rec(lo, 3e-5, 0.045, at=1e-7, nxt=2e-5), rec(hi, 3e-5, 0.045, at=1e-7, nxt=2e-5)]
+    chk("ratio 200 but rho_next 2e-5 below the floor (not between): exit 5", judge(nobtw2, ok_log)["code"] == 5)
     chk("a root at floor 3e-5 that is nosign: exit 4", judge([rec(lo, 3e-5, None, status="nosign"), rec(hi, 3e-5, 0.045)], ok_log)["code"] == 4)
     bad_log = ok_log.replace("2.0e-13", "5.0e-11")
     chk("interpolation 5e-11 (> 1e-12): exit 3", judge(good, bad_log)["code"] == 3)

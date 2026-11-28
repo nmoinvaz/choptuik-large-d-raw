@@ -1,7 +1,9 @@
 pass clean gap, both roots tol, interpolation ok: exit 0
-pass rho_at_cut 2e-6 (> 1e-6): exit 5, the root is still read
-pass rho_next 5e-4 (< 1e-3): exit 5
-pass the k_c 55 numbers (rho_at_cut 1.09e-6, rho_next 7.73e-4) read as not clean by the bars as written: exit 5
+pass rho_at_cut 1e-5, rho_next 5e-4 (ratio 50 < 100): exit 5, the root is still read
+pass ratio 99 (< 100): exit 5
+pass the k_c 55 numbers (rho_at_cut 1.09e-6, rho_next 7.73e-4, ratio 710) are a clean gap: exit 0
+pass ratio 2500 but the floor 3e-5 below rho_at_cut 4e-5 (not between): exit 5
+pass ratio 200 but rho_next 2e-5 below the floor (not between): exit 5
 pass a root at floor 3e-5 that is nosign: exit 4
 FAIL interpolation 5e-11 (> 1e-12): exit 3
 pass the job refused: exit 3
