@@ -9,3 +9,6 @@ Code: solver/proof/entire_cert_omega.py on branch wip/i353-homega of nmoinvaz/ch
 - entire_cert_omega_planted.log, entire_cert_omega_planted.json: the planted stage and its eight mutations.
 - entire_cert_rig_rerun_planted.log, entire_cert_rig_rerun_K17.log, entire_cert_rig_rerun_K17_rho1e-2.log,
   entire_cert_rig_rerun_K18.log: entire_cert_rig.py rerun after its tail-remainder fix; identical to the stored logs.
+- check_numbers_selftest.log: `check_numbers.py --selftest` on the branch after the note (2262 of 2262, exit 0).
+
+Each entire_cert_omega log's first line names the branch commit it ran on (1616bfdd, the final code).
