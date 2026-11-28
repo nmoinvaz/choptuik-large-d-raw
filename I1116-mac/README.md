@@ -50,3 +50,13 @@ n = 14.3 (its pencil is singular, sigma_min / sigma_max 5e-18), before any run o
 | 21.3 | none | 2.5e-9 | 0 | 3.1e-7 | 0 |
 | 21.3 | plain | 3.7 | 40 | 2.5e-17 | 1 |
 | 21.3 | noK | 5.2 | 40 | 1.1e-18 | 1 |
+
+## check/ (2026-11-28 22:0x UTC): the k_c 31 state (f07a8984), E 8, P 10 (81 points), u_L 0.12, K 50
+
+- `check_kc31_E8P10_none.log` (code 05e9b721): the analytic linearization against complex steps (h 1e-20) of the
+  nonlinear residual, per row family: worst 1.0e-14, bar 1e-8, PASS. `check_kc31_E8P10_lin.log`: the control (one
+  coefficient times 1 + 1e-6) gives 8.8e-7, FAIL, as it must.
+- `resolve_kc31_E8P10.log` (code 7d6505a5 without the shift-LU change): Newton on this discretization's own
+  background from the state: max|R| 5.4e-4, 4.8e-5, 1.5e-10, 1.1e-12; Delta 0.9817534210 -> 0.9817640740 (+1.07e-5);
+  lam_1 2.8729458556 (the state's background at the same mesh: 2.8730068994); translation mode -4.1e-7. At 81 points
+  the mesh is coarse (the state's background residual there is 5e-4), so these are not converged values.
