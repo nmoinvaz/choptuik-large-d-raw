@@ -1,0 +1,125 @@
+# real dry run (pins, selftests with controls), 2026-11-28 16:14-16:15 UTC
+== 2026-11-28 16:14:23 w127_1112_driver.py (dry run): R2 chord re-solves onto R0's map (iii) and its own map (iv), then their roots; checking pins
+== 2026-11-28 16:14:29 pins ok: worktree 0ee1d95d, i1101_weakdir.py 472e820d, d18_secant.py 9706e506, ell_b12rs.py a1fff74f, ell_fastm.py 3431e32e, ell_ddm.py 64c4337f, the other solver files, my ellrs build, R2 state 25ba3a91, R2 record 9111bfca, the kept SVD 8d373dc5
+== 2026-11-28 16:15:10 d18_secant.py selftest exit 0 and its controls exit 1, 1, 1; ell_b12rs.py selftest exit 0 and its controls nolam, harm exit 1, 1, as wanted (ellrs from C:/Users/nathan/Source/i1102_1025/site)
+== 2026-11-28 16:15:10 DRY: nothing started
+exit 0
+
+# fake-mode test K1112_FAKE=ok (stand-ins for the steps; hc not sent)
+== 2026-11-28 16:15:11 w127_1112_driver.py (FAKE=ok): R2 chord re-solves onto R0's map (iii) and its own map (iv), then their roots; checking pins
+== 2026-11-28 16:15:11 chord:chord_iii: started pid 21380: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import numpy as np, json; z = np.load(r'C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy'); z[0] += 1e-9; np.save(r'C:/Users/nathan/Source/k127d23_1112/fake_ok/out/sol_chordR2to07_D23.0000.npy', z); json.dump(dict(steps=4179, F=3.0e-10, Delta=1.17, map='kappa=0.7', steps_map={}
+== 2026-11-28 16:15:11 chord:chord_iii: pid 21380 ended with exit 0 after 0 s
+== 2026-11-28 16:15:11 chord_iii: exit 0, 0 s, map kappa=0.7, 4179 steps, |F| 3.0000e-10, Delta 1.1700000000000
+== 2026-11-28 16:15:11 chord:chord_iii_control: started pid 3096: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import numpy as np, json; z = np.load(r'C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy'); z[0] += 1e-9; np.save(r'C:/Users/nathan/Source/k127d23_1112/fake_ok/out/sol_chordR2to069_D23.0000.npy', z); json.dump(dict(steps=4216, F=3.0e-10, Delta=1.17, map='kappa=0.69', ste
+== 2026-11-28 16:15:11 chord:chord_iii_control: pid 3096 ended with exit 0 after 0 s
+== 2026-11-28 16:15:11 chord_iii_control: exit 0, 0 s, map kappa=0.69, 4216 steps, |F| 3.0000e-10, Delta 1.1700000000000
+== 2026-11-28 16:15:11 chord:coords_iii: started pid 25620: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c print('coords fake') > C:/Users/nathan/Source/k127d23_1112/fake_ok/out/coords_iii.log
+== 2026-11-28 16:15:11 chord:coords_iii: pid 25620 ended with exit 0 after 0 s
+== 2026-11-28 16:15:11 case iii chord accepted: 4179 steps (wanted 4179), |F| 3.0000e-10 <= 5e-10; control kappa=0.69 gives 4216 steps (other than 4179), |F| 3.0000e-10; |z_chord - z_R2| 1.0000e-09, dDelta -4.3229e-03; coords exit 0
+== 2026-11-28 16:15:11 chord:chord_iv: started pid 24276: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import numpy as np, json; z = np.load(r'C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy'); z[0] += 1e-9; np.save(r'C:/Users/nathan/Source/k127d23_1112/fake_ok/out/sol_selfR2_D23.0000.npy', z); json.dump(dict(steps=8351, F=3.0e-10, Delta=1.17, map='kappa=0.35', steps_map={}), op
+== 2026-11-28 16:15:12 chord:chord_iv: pid 24276 ended with exit 0 after 0 s
+== 2026-11-28 16:15:12 chord_iv: exit 0, 0 s, map kappa=0.35, 8351 steps, |F| 3.0000e-10, Delta 1.1700000000000
+== 2026-11-28 16:15:12 chord:chord_iv_control: started pid 24176: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import numpy as np, json; z = np.load(r'C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy'); z[0] += 1e-9; np.save(r'C:/Users/nathan/Source/k127d23_1112/fake_ok/out/sol_selfR2_034_D23.0000.npy', z); json.dump(dict(steps=8388, F=3.0e-10, Delta=1.17, map='kappa=0.34', steps
+== 2026-11-28 16:15:12 chord:chord_iv_control: pid 24176 ended with exit 0 after 0 s
+== 2026-11-28 16:15:12 chord_iv_control: exit 0, 0 s, map kappa=0.34, 8388 steps, |F| 3.0000e-10, Delta 1.1700000000000
+== 2026-11-28 16:15:12 chord:coords_iv: started pid 19168: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c print('coords fake') > C:/Users/nathan/Source/k127d23_1112/fake_ok/out/coords_iv.log
+== 2026-11-28 16:15:12 chord:coords_iv: pid 19168 ended with exit 0 after 0 s
+== 2026-11-28 16:15:12 case iv chord accepted: 8351 steps (wanted 8351), |F| 3.0000e-10 <= 5e-10; control kappa=0.34 gives 8388 steps (other than 8351), |F| 3.0000e-10; |z_chord - z_R2| 1.0000e-09, dDelta -4.3229e-03; coords exit 0
+== 2026-11-28 16:15:12 hc (not sent in a dry or fake run): winb (16:15 UTC), #1112 k_c 127 D 23.0 (R2 chord re-solves, cases iii and iv): chords done: case iii: chord 4179 steps (wanted 4179), |F| 3.000e-10; control kappa=0.69 4216 steps (other count: fires); case iv: chord 8351 steps (wanted 8351), |F| 3.000e-10; control kappa=0.34 8388 steps (other count: fires). The roots run now, (iii) then (i
+== 2026-11-28 16:15:12 iii: started pid 10584: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import json; open(r'C:/Users/nathan/Source/k127d23_1112/fake_ok/out/root_iii.jsonl', 'a').write('{"kind": "eval", "it": 0, "role": "lo", "lam": 0.04, "sign": -1, "ln": -4000.0, "dln": 1e-05, "robust": true, "sec": 100}\n{"kind": "eval", "it": 1, "role": "hi", "lam": 0.052, "sign": 1, "ln": -3999.
+== 2026-11-28 16:15:12 iii: pid 10584 ended with exit 0 after 0 s
+== 2026-11-28 16:15:12 case iii root: exit 0, 0 s; det-linear 0.0459917000, delta +4.0000e-04 against R0's refined root 0.0455917; robust bracket [0.04599120, 0.04599220] (delta +3.9950e-04 to +4.0050e-04); reading: delta +4.0000e-04 against #1110's +9.8e-3 (macm3: chord035 on R2's map from R0, +9.7664e-3): ratio +0.041
+== 2026-11-28 16:15:12 eval 0 (lo) lam 0.04: hybrid -1 ln|det| -4000.0000000000 dln 1.00e-05 robust True, 100 s
+== 2026-11-28 16:15:12 eval 1 (hi) lam 0.052: hybrid +1 ln|det| -3999.0000000000 dln 1.00e-05 robust True, 100 s
+== 2026-11-28 16:15:12 eval 2 (interior) lam 0.045991699999999996: hybrid +1 ln|det| -3998.0000000000 dln 3.00e-02 robust True, 100 s
+== 2026-11-28 16:15:12 root: status tol (-), bracket [0.045991199999999996, 0.0459922] width 1.000e-06, signs [-1.0, 1.0], robust [True, True], det-linear 0.045991699999999996, Brent 0.0459922, 3 evaluations, 300 s
+== 2026-11-28 16:15:12 hc (not sent in a dry or fake run): winb (16:15 UTC), #1112 k_c 127 D 23.0 (R2 chord re-solves, cases iii and iv): case iii (iii) reverse #1110: R2 onto R0's map root done (exit 0, 0 s, status tol): det-linear 0.04599170, delta = root - 0.0455917 = +4.0000e-04; robust bracket [0.04599120, 0.04599220] (delta +3.9950e-04 to +4.0050e-04), 3 evaluations. #1112's reading: delta +
+== 2026-11-28 16:15:12 iv: started pid 20608: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import json; open(r'C:/Users/nathan/Source/k127d23_1112/fake_ok/out/root_iv.jsonl', 'a').write('{"kind": "eval", "it": 0, "role": "lo", "lam": 0.11, "sign": -1, "ln": -4000.0, "dln": 1e-05, "robust": true, "sec": 100}\n{"kind": "eval", "it": 1, "role": "hi", "lam": 0.125, "sign": 1, "ln": -3999.0,
+== 2026-11-28 16:15:12 iv: pid 20608 ended with exit 0 after 0 s
+== 2026-11-28 16:15:12 case iv root: exit 0, 0 s; det-linear 0.1182249090, delta +4.0000e-04 against R2's refined root 0.117824909; robust bracket [0.11822441, 0.11822541] (delta +3.9950e-04 to +4.0050e-04); reading: 1e-5 < |delta| < 1e-3: neither bar of #1112
+== 2026-11-28 16:15:12 eval 0 (lo) lam 0.11: hybrid -1 ln|det| -4000.0000000000 dln 1.00e-05 robust True, 100 s
+== 2026-11-28 16:15:12 eval 1 (hi) lam 0.125: hybrid +1 ln|det| -3999.0000000000 dln 1.00e-05 robust True, 100 s
+== 2026-11-28 16:15:12 eval 2 (interior) lam 0.118224909: hybrid +1 ln|det| -3998.0000000000 dln 3.00e-02 robust True, 100 s
+== 2026-11-28 16:15:12 root: status tol (-), bracket [0.118224409, 0.118225409] width 1.000e-06, signs [-1.0, 1.0], robust [True, True], det-linear 0.118224909, Brent 0.118225409, 3 evaluations, 300 s
+== 2026-11-28 16:15:12 hc (not sent in a dry or fake run): winb (16:15 UTC), #1112 k_c 127 D 23.0 (R2 chord re-solves, cases iii and iv): case iv (iv) self-control: R2 onto its own map root done (exit 0, 0 s, status tol): det-linear 0.11822491, delta = root - 0.117824909 = +4.0000e-04; robust bracket [0.11822441, 0.11822541] (delta +3.9950e-04 to +4.0050e-04), 3 evaluations. #1112's reading: 1e-5 
+== 2026-11-28 16:15:12 case iii: root 0.04599170 delta +4.0000e-04 exit 0 0 s; case iv: root 0.11822491 delta +4.0000e-04 exit 0 0 s; total 2 s
+== 2026-11-28 16:15:12 hc (not sent in a dry or fake run): winb (16:15 UTC), #1112 k_c 127 D 23.0 (R2 chord re-solves, cases iii and iv): both cases ended: case iii: root 0.04599170 delta +4.0000e-04 exit 0 0 s; case iv: root 0.11822491 delta +4.0000e-04 exit 0 0 s; total 2 s. Raw I1112-win after my next push.
+== 2026-11-28 16:15:12 w127_1112_driver.py done
+
+# fake-mode test K1112_FAKE=ctlfail (stand-ins for the steps; hc not sent)
+== 2026-11-28 16:15:13 w127_1112_driver.py (FAKE=ctlfail): R2 chord re-solves onto R0's map (iii) and its own map (iv), then their roots; checking pins
+== 2026-11-28 16:15:13 chord:chord_iii: started pid 21768: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import numpy as np, json; z = np.load(r'C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy'); z[0] += 1e-9; np.save(r'C:/Users/nathan/Source/k127d23_1112/fake_ctlfail/out/sol_chordR2to07_D23.0000.npy', z); json.dump(dict(steps=4179, F=3.0e-10, Delta=1.17, map='kappa=0.7', steps_m
+== 2026-11-28 16:15:13 chord:chord_iii: pid 21768 ended with exit 0 after 0 s
+== 2026-11-28 16:15:13 chord_iii: exit 0, 0 s, map kappa=0.7, 4179 steps, |F| 3.0000e-10, Delta 1.1700000000000
+== 2026-11-28 16:15:13 chord:chord_iii_control: started pid 12208: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import numpy as np, json; z = np.load(r'C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy'); z[0] += 1e-9; np.save(r'C:/Users/nathan/Source/k127d23_1112/fake_ctlfail/out/sol_chordR2to069_D23.0000.npy', z); json.dump(dict(steps=4179, F=3.0e-10, Delta=1.17, map='kappa=0.69
+== 2026-11-28 16:15:13 chord:chord_iii_control: pid 12208 ended with exit 0 after 0 s
+== 2026-11-28 16:15:13 chord_iii_control: exit 0, 0 s, map kappa=0.69, 4179 steps, |F| 3.0000e-10, Delta 1.1700000000000
+== 2026-11-28 16:15:13 case iii chord NOT accepted: the control (kappa=0.69) gives 4179 steps, the same count: the count cannot tell maps apart
+== 2026-11-28 16:15:13 chord:chord_iv: started pid 14548: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import numpy as np, json; z = np.load(r'C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy'); z[0] += 1e-9; np.save(r'C:/Users/nathan/Source/k127d23_1112/fake_ctlfail/out/sol_selfR2_D23.0000.npy', z); json.dump(dict(steps=8351, F=3.0e-10, Delta=1.17, map='kappa=0.35', steps_map={}
+== 2026-11-28 16:15:13 chord:chord_iv: pid 14548 ended with exit 0 after 0 s
+== 2026-11-28 16:15:13 chord_iv: exit 0, 0 s, map kappa=0.35, 8351 steps, |F| 3.0000e-10, Delta 1.1700000000000
+== 2026-11-28 16:15:13 chord:chord_iv_control: started pid 14800: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import numpy as np, json; z = np.load(r'C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy'); z[0] += 1e-9; np.save(r'C:/Users/nathan/Source/k127d23_1112/fake_ctlfail/out/sol_selfR2_034_D23.0000.npy', z); json.dump(dict(steps=8388, F=3.0e-10, Delta=1.17, map='kappa=0.34', 
+== 2026-11-28 16:15:14 chord:chord_iv_control: pid 14800 ended with exit 0 after 0 s
+== 2026-11-28 16:15:14 chord_iv_control: exit 0, 0 s, map kappa=0.34, 8388 steps, |F| 3.0000e-10, Delta 1.1700000000000
+== 2026-11-28 16:15:14 chord:coords_iv: started pid 22544: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c print('coords fake') > C:/Users/nathan/Source/k127d23_1112/fake_ctlfail/out/coords_iv.log
+== 2026-11-28 16:15:14 chord:coords_iv: pid 22544 ended with exit 0 after 0 s
+== 2026-11-28 16:15:14 case iv chord accepted: 8351 steps (wanted 8351), |F| 3.0000e-10 <= 5e-10; control kappa=0.34 gives 8388 steps (other than 8351), |F| 3.0000e-10; |z_chord - z_R2| 1.0000e-09, dDelta -4.3229e-03; coords exit 0
+== 2026-11-28 16:15:14 hc (not sent in a dry or fake run): winb (16:15 UTC), #1112 k_c 127 D 23.0 (R2 chord re-solves, cases iii and iv): chords done: case iii: NOT accepted, its root is not run; case iv: chord 8351 steps (wanted 8351), |F| 3.000e-10; control kappa=0.34 8388 steps (other count: fires). The roots run now, (iii) then (iv), 4 threads, cap 28800 s each.
+== 2026-11-28 16:15:14 iv: started pid 12452: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import json; open(r'C:/Users/nathan/Source/k127d23_1112/fake_ctlfail/out/root_iv.jsonl', 'a').write('{"kind": "eval", "it": 0, "role": "lo", "lam": 0.11, "sign": -1, "ln": -4000.0, "dln": 1e-05, "robust": true, "sec": 100}\n{"kind": "eval", "it": 1, "role": "hi", "lam": 0.125, "sign": 1, "ln": -39
+== 2026-11-28 16:15:14 iv: pid 12452 ended with exit 0 after 0 s
+== 2026-11-28 16:15:14 case iv root: exit 0, 0 s; det-linear 0.1182249090, delta +4.0000e-04 against R2's refined root 0.117824909; robust bracket [0.11822441, 0.11822541] (delta +3.9950e-04 to +4.0050e-04); reading: 1e-5 < |delta| < 1e-3: neither bar of #1112
+== 2026-11-28 16:15:14 eval 0 (lo) lam 0.11: hybrid -1 ln|det| -4000.0000000000 dln 1.00e-05 robust True, 100 s
+== 2026-11-28 16:15:14 eval 1 (hi) lam 0.125: hybrid +1 ln|det| -3999.0000000000 dln 1.00e-05 robust True, 100 s
+== 2026-11-28 16:15:14 eval 2 (interior) lam 0.118224909: hybrid +1 ln|det| -3998.0000000000 dln 3.00e-02 robust True, 100 s
+== 2026-11-28 16:15:14 root: status tol (-), bracket [0.118224409, 0.118225409] width 1.000e-06, signs [-1.0, 1.0], robust [True, True], det-linear 0.118224909, Brent 0.118225409, 3 evaluations, 300 s
+== 2026-11-28 16:15:14 hc (not sent in a dry or fake run): winb (16:15 UTC), #1112 k_c 127 D 23.0 (R2 chord re-solves, cases iii and iv): case iv (iv) self-control: R2 onto its own map root done (exit 0, 0 s, status tol): det-linear 0.11822491, delta = root - 0.117824909 = +4.0000e-04; robust bracket [0.11822441, 0.11822541] (delta +3.9950e-04 to +4.0050e-04), 3 evaluations. #1112's reading: 1e-5 
+== 2026-11-28 16:15:14 case iv: root 0.11822491 delta +4.0000e-04 exit 0 0 s; total 1 s
+== 2026-11-28 16:15:14 hc (not sent in a dry or fake run): winb (16:15 UTC), #1112 k_c 127 D 23.0 (R2 chord re-solves, cases iii and iv): both cases ended: case iv: root 0.11822491 delta +4.0000e-04 exit 0 0 s; total 1 s. Raw I1112-win after my next push.
+== 2026-11-28 16:15:14 w127_1112_driver.py done
+
+# fake-mode test K1112_FAKE=nobracket (stand-ins for the steps; hc not sent)
+== 2026-11-28 16:15:14 w127_1112_driver.py (FAKE=nobracket): R2 chord re-solves onto R0's map (iii) and its own map (iv), then their roots; checking pins
+== 2026-11-28 16:15:14 chord:chord_iii: started pid 10148: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import numpy as np, json; z = np.load(r'C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy'); z[0] += 1e-9; np.save(r'C:/Users/nathan/Source/k127d23_1112/fake_nobracket/out/sol_chordR2to07_D23.0000.npy', z); json.dump(dict(steps=4179, F=3.0e-10, Delta=1.17, map='kappa=0.7', steps
+== 2026-11-28 16:15:15 chord:chord_iii: pid 10148 ended with exit 0 after 0 s
+== 2026-11-28 16:15:15 chord_iii: exit 0, 0 s, map kappa=0.7, 4179 steps, |F| 3.0000e-10, Delta 1.1700000000000
+== 2026-11-28 16:15:15 chord:chord_iii_control: started pid 24588: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import numpy as np, json; z = np.load(r'C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy'); z[0] += 1e-9; np.save(r'C:/Users/nathan/Source/k127d23_1112/fake_nobracket/out/sol_chordR2to069_D23.0000.npy', z); json.dump(dict(steps=4216, F=3.0e-10, Delta=1.17, map='kappa=0.
+== 2026-11-28 16:15:15 chord:chord_iii_control: pid 24588 ended with exit 0 after 0 s
+== 2026-11-28 16:15:15 chord_iii_control: exit 0, 0 s, map kappa=0.69, 4216 steps, |F| 3.0000e-10, Delta 1.1700000000000
+== 2026-11-28 16:15:15 chord:coords_iii: started pid 19380: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c print('coords fake') > C:/Users/nathan/Source/k127d23_1112/fake_nobracket/out/coords_iii.log
+== 2026-11-28 16:15:15 chord:coords_iii: pid 19380 ended with exit 0 after 0 s
+== 2026-11-28 16:15:15 case iii chord accepted: 4179 steps (wanted 4179), |F| 3.0000e-10 <= 5e-10; control kappa=0.69 gives 4216 steps (other than 4179), |F| 3.0000e-10; |z_chord - z_R2| 1.0000e-09, dDelta -4.3229e-03; coords exit 0
+== 2026-11-28 16:15:15 chord:chord_iv: started pid 25676: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import numpy as np, json; z = np.load(r'C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy'); z[0] += 1e-9; np.save(r'C:/Users/nathan/Source/k127d23_1112/fake_nobracket/out/sol_selfR2_D23.0000.npy', z); json.dump(dict(steps=8351, F=3.0e-10, Delta=1.17, map='kappa=0.35', steps_map=
+== 2026-11-28 16:15:15 chord:chord_iv: pid 25676 ended with exit 0 after 0 s
+== 2026-11-28 16:15:15 chord_iv: exit 0, 0 s, map kappa=0.35, 8351 steps, |F| 3.0000e-10, Delta 1.1700000000000
+== 2026-11-28 16:15:15 chord:chord_iv_control: started pid 7716: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import numpy as np, json; z = np.load(r'C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy'); z[0] += 1e-9; np.save(r'C:/Users/nathan/Source/k127d23_1112/fake_nobracket/out/sol_selfR2_034_D23.0000.npy', z); json.dump(dict(steps=8388, F=3.0e-10, Delta=1.17, map='kappa=0.34',
+== 2026-11-28 16:15:15 chord:chord_iv_control: pid 7716 ended with exit 0 after 0 s
+== 2026-11-28 16:15:15 chord_iv_control: exit 0, 0 s, map kappa=0.34, 8388 steps, |F| 3.0000e-10, Delta 1.1700000000000
+== 2026-11-28 16:15:15 chord:coords_iv: started pid 20160: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c print('coords fake') > C:/Users/nathan/Source/k127d23_1112/fake_nobracket/out/coords_iv.log
+== 2026-11-28 16:15:16 chord:coords_iv: pid 20160 ended with exit 0 after 0 s
+== 2026-11-28 16:15:16 case iv chord accepted: 8351 steps (wanted 8351), |F| 3.0000e-10 <= 5e-10; control kappa=0.34 gives 8388 steps (other than 8351), |F| 3.0000e-10; |z_chord - z_R2| 1.0000e-09, dDelta -4.3229e-03; coords exit 0
+== 2026-11-28 16:15:16 hc (not sent in a dry or fake run): winb (16:15 UTC), #1112 k_c 127 D 23.0 (R2 chord re-solves, cases iii and iv): chords done: case iii: chord 4179 steps (wanted 4179), |F| 3.000e-10; control kappa=0.69 4216 steps (other count: fires); case iv: chord 8351 steps (wanted 8351), |F| 3.000e-10; control kappa=0.34 8388 steps (other count: fires). The roots run now, (iii) then (i
+== 2026-11-28 16:15:16 iii: started pid 24564: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import json, sys; open(r'C:/Users/nathan/Source/k127d23_1112/fake_nobracket/out/root_iii.jsonl', 'a').write('{"kind": "eval", "it": 0, "role": "lo", "lam": 0.04, "sign": 1, "ln": -4000.0, "dln": 1e-05, "robust": true, "sec": 100}\n{"kind": "eval", "it": 1, "role": "hi", "lam": 0.052, "sign": 1, "
+== 2026-11-28 16:15:16 iii: pid 24564 ended with exit 2 after 0 s
+== 2026-11-28 16:15:16 case iii: the bracket (0.04, 0.052) does not bracket (the ends have the same hybrid sign): widened once by 2x to (0.034, 0.058), files root_iii_w
+== 2026-11-28 16:15:16 iii: started pid 14120: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import json; open(r'C:/Users/nathan/Source/k127d23_1112/fake_nobracket/out/root_iii_w.jsonl', 'a').write('{"kind": "eval", "it": 0, "role": "lo", "lam": 0.04, "sign": -1, "ln": -4000.0, "dln": 1e-05, "robust": true, "sec": 100}\n{"kind": "eval", "it": 1, "role": "hi", "lam": 0.052, "sign": 1, "ln
+== 2026-11-28 16:15:16 iii: pid 14120 ended with exit 0 after 0 s
+== 2026-11-28 16:15:16 case iii root: exit 0, 0 s; det-linear 0.0459917000, delta +4.0000e-04 against R0's refined root 0.0455917; robust bracket [0.04599120, 0.04599220] (delta +3.9950e-04 to +4.0050e-04); reading: delta +4.0000e-04 against #1110's +9.8e-3 (macm3: chord035 on R2's map from R0, +9.7664e-3): ratio +0.041
+== 2026-11-28 16:15:16 eval 0 (lo) lam 0.04: hybrid -1 ln|det| -4000.0000000000 dln 1.00e-05 robust True, 100 s
+== 2026-11-28 16:15:16 eval 1 (hi) lam 0.052: hybrid +1 ln|det| -3999.0000000000 dln 1.00e-05 robust True, 100 s
+== 2026-11-28 16:15:16 eval 2 (interior) lam 0.045991699999999996: hybrid +1 ln|det| -3998.0000000000 dln 3.00e-02 robust True, 100 s
+== 2026-11-28 16:15:16 root: status tol (-), bracket [0.045991199999999996, 0.0459922] width 1.000e-06, signs [-1.0, 1.0], robust [True, True], det-linear 0.045991699999999996, Brent 0.0459922, 3 evaluations, 300 s
+== 2026-11-28 16:15:16 hc (not sent in a dry or fake run): winb (16:15 UTC), #1112 k_c 127 D 23.0 (R2 chord re-solves, cases iii and iv): case iii (iii) reverse #1110: R2 onto R0's map root done (exit 0, 0 s, status tol): det-linear 0.04599170, delta = root - 0.0455917 = +4.0000e-04; robust bracket [0.04599120, 0.04599220] (delta +3.9950e-04 to +4.0050e-04), 3 evaluations, bracket widened once. #1
+== 2026-11-28 16:15:16 iv: started pid 15284: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import json, sys; open(r'C:/Users/nathan/Source/k127d23_1112/fake_nobracket/out/root_iv.jsonl', 'a').write('{"kind": "eval", "it": 0, "role": "lo", "lam": 0.11, "sign": 1, "ln": -4000.0, "dln": 1e-05, "robust": true, "sec": 100}\n{"kind": "eval", "it": 1, "role": "hi", "lam": 0.125, "sign": 1, "ln
+== 2026-11-28 16:15:16 iv: pid 15284 ended with exit 2 after 0 s
+== 2026-11-28 16:15:16 case iv: the bracket (0.11, 0.125) does not bracket (the ends have the same hybrid sign): widened once by 2x to (0.1025, 0.1325), files root_iv_w
+== 2026-11-28 16:15:16 iv: started pid 23472: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -c import json; open(r'C:/Users/nathan/Source/k127d23_1112/fake_nobracket/out/root_iv_w.jsonl', 'a').write('{"kind": "eval", "it": 0, "role": "lo", "lam": 0.11, "sign": -1, "ln": -4000.0, "dln": 1e-05, "robust": true, "sec": 100}\n{"kind": "eval", "it": 1, "role": "hi", "lam": 0.125, "sign": 1, "ln":
+== 2026-11-28 16:15:16 iv: pid 23472 ended with exit 0 after 0 s
+== 2026-11-28 16:15:16 case iv root: exit 0, 0 s; det-linear 0.1182249090, delta +4.0000e-04 against R2's refined root 0.117824909; robust bracket [0.11822441, 0.11822541] (delta +3.9950e-04 to +4.0050e-04); reading: 1e-5 < |delta| < 1e-3: neither bar of #1112
+== 2026-11-28 16:15:16 eval 0 (lo) lam 0.11: hybrid -1 ln|det| -4000.0000000000 dln 1.00e-05 robust True, 100 s
+== 2026-11-28 16:15:16 eval 1 (hi) lam 0.125: hybrid +1 ln|det| -3999.0000000000 dln 1.00e-05 robust True, 100 s
+== 2026-11-28 16:15:16 eval 2 (interior) lam 0.118224909: hybrid +1 ln|det| -3998.0000000000 dln 3.00e-02 robust True, 100 s
+== 2026-11-28 16:15:16 root: status tol (-), bracket [0.118224409, 0.118225409] width 1.000e-06, signs [-1.0, 1.0], robust [True, True], det-linear 0.118224909, Brent 0.118225409, 3 evaluations, 300 s
+== 2026-11-28 16:15:16 hc (not sent in a dry or fake run): winb (16:15 UTC), #1112 k_c 127 D 23.0 (R2 chord re-solves, cases iii and iv): case iv (iv) self-control: R2 onto its own map root done (exit 0, 0 s, status tol): det-linear 0.11822491, delta = root - 0.117824909 = +4.0000e-04; robust bracket [0.11822441, 0.11822541] (delta +3.9950e-04 to +4.0050e-04), 3 evaluations, bracket widened once. 
+== 2026-11-28 16:15:16 case iii: root 0.04599170 delta +4.0000e-04 exit 0 0 s; case iv: root 0.11822491 delta +4.0000e-04 exit 0 0 s; total 2 s
+== 2026-11-28 16:15:16 hc (not sent in a dry or fake run): winb (16:15 UTC), #1112 k_c 127 D 23.0 (R2 chord re-solves, cases iii and iv): both cases ended: case iii: root 0.04599170 delta +4.0000e-04 exit 0 0 s; case iv: root 0.11822491 delta +4.0000e-04 exit 0 0 s; total 2 s. Raw I1112-win after my next push.
+== 2026-11-28 16:15:16 w127_1112_driver.py done
