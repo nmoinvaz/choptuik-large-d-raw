@@ -24,3 +24,7 @@ Expect hours (all 13 blocks in double-double, about 8300 unknowns); the first ru
 
 ## Log
 - 2026-11-28 09:44 UTC: README written before the runs.
+- 2026-11-28 09:44:15 UTC the three dd runs started (run_ddet.sh via common/launch_1070.py; ddet_*.out, ddet_*.jsonl, ddet_*.exit); each printed "kappa 0.35: 8351 RK4 steps".
+- 2026-11-28 14:12:25 UTC first dd results printed: dd M build 14383 s (r2) and 14380 s (chord), 5 LU about 349 s each; r2 signs -1 x5, ln|det| -4223.666900610501 (spread 5.5e-12); chord signs +1 x5, ln|det| -4225.486937170010 (spread 1.3e-11); hionly still in its LUs.
+- 2026-11-28 14:13 UTC t5 (14:13 UTC) approved the hybrid evaluations at 0.122 as planned (chord035 with R2's stub is fine: same map, |F| within 1e-2): run_hyb.sh = d18_secant.py scan STUB STATE 23.0 0.122 hyb_NAME.jsonl --b12=rust --b12_threads=2
+  (R2: its stub, --pin=25ba3a91,9111bfca; chord035: R2's stub l1kc127k035w2.jsonl, --pin=205b6a90,9111bfca), 2 Rust threads each, started by start_hyb.sh when ddet_r2.exit and ddet_chord.exit exist (so the budget of 6 threads holds).
