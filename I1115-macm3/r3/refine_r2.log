@@ -1,0 +1,9 @@
+start 2026-11-28 22:00:48 /Users/nathan/Source/venv-macm3-1058b/bin/python -u ell_eig_refine.py refine /Users/nathan/Source/I1110-macm3-local/svd_r0.npz /Users/nathan/Source/choptuik-large-d-raw-i1115/I1115-macm3/in/l1kc127k035w2.jsonl /Users/nathan/Source/choptuik-large-d-raw-i1115/I1115-macm3/in/sol_l1kc127k035w2_D23.0000.npy 23 /Users/nathan/Source/choptuik-large-d-raw-i1115/I1115-macm3/r3/r2ref.npy --maxit=6
+D 23.0 k_c 127: |F| 3.1228154421e-10 (record 3.1242366894e-10), steps 8351 (record 8351): the record system: the saved system
+SVD svd_r0.npz: 8295 values, strong 8167, weak 3, null 125 (loaded in 0 s); residual dd
+it 0: |F64| 3.1228e-10 |F_dd| 3.1268e-10 = strong 1.629e-12 + weak 9.562e-11 + null 2.977e-10; z - z0 by band: strong 0.000e+00 weak 0.000e+00 null 0.000e+00; Delta 1.174322923404742 (82.0 s); /Users/nathan/Source/choptuik-large-d-raw-i1115/I1115-macm3/r3/r2ref_it0.npy
+it 1: |F64| 3.1304e-10 |F_dd| 3.1268e-10 = strong 6.896e-13 + weak 9.562e-11 + null 2.977e-10; z - z0 by band: strong 6.637e-11 weak 6.014e-18 null 3.001e-17; Delta 1.174322923394682 (85.0 s); /Users/nathan/Source/choptuik-large-d-raw-i1115/I1115-macm3/r3/r2ref_it1.npy
+it 2: |F64| 3.1295e-10 |F_dd| 3.1268e-10 = strong 8.896e-13 + weak 9.562e-11 + null 2.977e-10; z - z0 by band: strong 6.637e-11 weak 5.288e-18 null 3.969e-17; Delta 1.174322923394682 (95.4 s); /Users/nathan/Source/choptuik-large-d-raw-i1115/I1115-macm3/r3/r2ref_it2.npy
+stop: the strong part fell by less than 2x at it 2; refined state it 1, one more step it 2
+strong part: 1.629e-12 -> 6.896e-13 (fell 2.4x; rounding floor estimate eps |J| |z| = 1.0e-13): OK
+exit 0 2026-11-28 22:05:16
