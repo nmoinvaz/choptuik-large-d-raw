@@ -1,0 +1,22 @@
+# I1116-mac: l = 1 eigenvalues by global Chebyshev-Fourier collocation, design toys and checks (#1116)
+
+Machine: Nathan's Mac (the coordinator's machine, shared; light work only). Subagent of t5.
+Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1116
+
+Code: branch `wip/i1116-coll` of choptuik-large-d, `solver/matter/ell_coll*.py`; design note `matter/ELL_COLL.md`.
+
+## toy/ (2026-11-28 21:0x-21:29 UTC): flat background, the (p, m, psi) block of one harmonic
+
+`toylib.py` builds the multiplied equations x(x-1)p' + s x p = ..., x(x+1)m' + s x m = ..., x psi' = (p+m)/2 on
+Chebyshev-Lobatto points of [0, 1], with psi's x = 0 row replaced by K: (p - m)'(0) = 0. The planted spectrum of the
+flat problem is lambda = -(l + j), j = 0, 1, 2, ... (homogeneous polynomial solutions of the wave equation).
+
+- `flat_k.py` (log `plain_runs.log`): plain collocation, the horizon handled by its collocated row only. For
+  non-integer n it recovers none of -1 ... -5 (errors 0.08 to 7) and the box holds spurious eigenvalues; at n = 14.3,
+  sigma_min / sigma_max of A - lam B is about 1e-18 at the non-eigenvalue lam = -0.5. Reason: the horizon's second
+  solution p ~ u^mu, u = 1 - x, mu = n/2 - 1 - s (flat), is bounded and C^floor(Re mu), so polynomials approximate it
+  and the regularity condition is lost.
+- `toy_taylor3.py` (log `taylor_runs.log`): Chebyshev on [0, 1 - uL] and an analytic Taylor element on [1 - uL, 1]
+  (the regular horizon series to order K, scaled coefficients, continuity at 1 - uL). n = 14.3, uL 0.2, K 40:
+  errors 1e-13 to 1e-7 at -1 ... -5; n = 21.3, uL 0.2: 4e-13 to 3e-6. With uL 0.05 at n = 21.3 it fails (0.07 to 0.4):
+  the condition that separates the two horizon solutions has strength about uL^(Re mu).
