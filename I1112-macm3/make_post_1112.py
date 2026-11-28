@@ -94,6 +94,14 @@ def main():
     print(f"| (i) root shift per state change | the chord step moved the state by |dz| {cl['self07'][0]:.3e} (all strong band); delta / |dz| = {ci['delta'] / cl['self07'][0]:.3e} |")
     print(f"| (ii) root shift per state change | |dz| {cl['chord05'][0]:.3e} from R0; delta is measured against R1's own root, not R0's |")
     print(f"| (ii) against #1110's delta {D1110:+.4e} | ratio {cii['delta'] / D1110:.3f}; same sign: {cii['delta'] * D1110 > 0}; |delta| {'>=' if abs(cii['delta']) >= 7e-3 else '<'} 7e-3 (#1110's bar for \"hides the order\") |")
+    print(f"\nFor reading: (i)'s delta is {abs(ci['delta']) / abs(cii['delta']):.2f} of (ii)'s; the deltas so far, with #1110's: {ci['delta']:+.3e} (own map), {cii['delta']:+.3e} (R1's map), {D1110:+.3e} (R2's map); (iii) and (iv) are the laptop's.")
+    print("\n### Notes\n")
+    for c in cases:
+        f = c["f"]
+        bad = [e for e in c["recs"][c["runs"][-1]][0] if e.get("kind") != "root" and not e["robust"]]
+        print(f"- {c['key']}: exit {c['recs'][c['runs'][-1]][2]} (status {f['status']}): the last evaluation, lambda {bad[0]['lam']!r}, has dln {bad[0]['dln']:.2e} and is not robust; the det-linear root is that point, inside the robust bracket {f['width']:.2e} wide. Both brackets held, nothing was widened.")
+    print("- Extra command, not in the order: `coords` of the four chord states against R0 (`run_coords.sh`, `coords_r0.log`), as #1110 did for chord035.")
+    print(f"- The deltas use the order's references 0.0455917 and 0.09500769; the r0 control of #1109 gave 0.04559171900836614, {abs(0.04559171900836614 - REF_I):.1e} from the first.")
     print("\n### What ran\n")
     print("`~/Source/choptuik-ell1fast` at 0ee1d95d (from 693a4d79 only `detparts` differs), venv `venv-macm3-1058b`, `D18_DIR` set to that worktree. R0 `I1101-dh170/in/sol_l1kc127k070w2_D23.0000.npy` (90d3e655, record d1a3a641) and `~/Source/I1110-macm3-local/svd_r0.npz` (#1110's SVD, local). "
           "Chords with OPENBLAS_NUM_THREADS=2; the two roots at once with RAYON_NUM_THREADS=2, nice 10, caffeinate. Nothing was pushed or posted from this Mac.")
