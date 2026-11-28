@@ -2,3 +2,27 @@ pins: state a6360ccccef12a7ba5fc7daafdfd3ad11a7b04bd (wanted a6360ccc), stub 198
 D 23.0 k_c 127: |F| 3.1166741411e-10 (record 3.0997299661e-10), steps 11687 (record 11687): the record system
 block 12 by ellrs (avx2, products dgemm, 1 threads)
 scan of 1 lambda, mode matrix fast (jac), block 12 rust, noise 1e-15, sol_l1kc127k025mm5_D23.0000.npy
+  lam 0.155: hybrid +1 ln|det| -4364.6900881754 (noise 1e-15 on blocks 0-11: [1.0, 1.0]); float64 +1 -4354.5191391748 (3901 s [1148, 2735, 18]); dln 3.28e-05, mode matrix fast-jac
+	Command being timed: "/home/nathan/Source/choptuik-large-d-1058b/.venv/bin/python -u /home/nathan/Source/choptuik-large-d-1102/solver/matter/d18_secant.py scan /home/nathan/Source/choptuik-large-d-raw-p4/I1101-dh170/in/l1kc127k025mm5.jsonl /home/nathan/Source/choptuik-large-d-raw-p4/I1101-dh170/in/sol_l1kc127k025mm5_D23.0000.npy 23.0 0.155 /home/nathan/Source/choptuik-large-d-raw-p4/I1101-dh170/scan_r3/scan_D23.0_p5.jsonl --b12=rust --b12_threads=1 --pin=a6360ccc,19848ea0"
+	User time (seconds): 3896.92
+	System time (seconds): 4.48
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:05:19
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4732980
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1978695
+	Voluntary context switches: 1548
+	Involuntary context switches: 53008
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 152
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
