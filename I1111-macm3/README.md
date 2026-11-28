@@ -1,0 +1,26 @@
+# I1111-macm3: the mode determinant in double-double at k_c 127, D 23.0, two states and a control (#1111 stage 1)
+
+Machine: macm3 (MacBook Air M3, 8 threads, 24 GB), runner t5-macm3, account claude-me2. Written 2026-11-28 09:44 UTC, before the runs.
+Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1111 (stage 1; its k_c 55 result is comment 7231937181). Order: the coordinator's hc task (2026-11-28 09:43 UTC).
+Git over SSH and gh do not work on this Mac: code and raw by anonymous HTTPS, nothing pushed, no gh; the coordinator pushes and posts from the bundle and the post files.
+
+Code: worktree ~/Source/choptuik-ell1fast at 693a4d79, from solver/matter (ell_ddm.py is unchanged since the issue's pin 49664990). Venv ~/Source/venv-macm3-1058b (Python 3.14.3, numpy 2.5.4, scipy 1.18.1).
+Raw main 71eefc7bf. States (blobs checked with git hash-object --no-filters): R2 = I1101-dh170/in/sol_l1kc127k035w2_D23.0000.npy (25ba3a91; record l1kc127k035w2.jsonl 9111bfca: 8351 steps, |F| 3.1242e-10),
+chord035 = I1110-macm3/sol_chord035_D23.0000.npy (205b6a90; R0's state re-solved on R2's kappa 0.35 map, 8351 steps, |F| 3.1190e-10).
+
+## Commands (three at once, 2 threads each: OPENBLAS_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2, nice 10, caffeinate -is, 28800 s cap each, from solver/matter; run_ddet.sh NAME STATE OUT [--mutate=hionly])
+1. python ell_ddm.py det R2NPY 23.0 127 0.122 --kappa 0.35 --out ddet_r2.jsonl
+2. python ell_ddm.py det CHORD035NPY 23.0 127 0.122 --kappa 0.35 --out ddet_chord.jsonl
+3. python ell_ddm.py det R2NPY 23.0 127 0.122 --kappa 0.35 --out ddet_r2_hionly.jsonl --mutate=hionly   (the control)
+(`det` rebuilds each system from its state alone: DSSEll with Delta_ref = z[-1], freeze_from(z, kappa); it prints the RK4 step count first.)
+
+## Bars (the order's, written before the runs)
+1. Each run prints 8351 RK4 steps (else stop that run and report) and its five LU variants agree in sign.
+2. The control: hionly's ln|det| differs from ddet_r2's by more than hionly's own five-variant spread (else double-double adds nothing here).
+3. Report the two states' dd ln|det| difference and signs at lambda 0.122 (between the two roots, 0.11782 and 0.12759), beside the hybrid's for both
+   (d18_secant's records at the nearest lambda, or one hybrid evaluation each at lambda 0.122 with --b12=rust).
+Reading: the dd difference near the hybrid's -> the operator's sensitivity, as at k_c 55 (0.812 for 2e-10); the dd signs equal and the hybrid's differ -> float64 blocks 0-11 cause part of it.
+Expect hours (all 13 blocks in double-double, about 8300 unknowns); the first run's build time is reported when it prints.
+
+## Log
+- 2026-11-28 09:44 UTC: README written before the runs.
