@@ -1,0 +1,48 @@
+== 2026-11-28 16:16:14 w127_1112_driver.py: R2 chord re-solves onto R0's map (iii) and its own map (iv), then their roots; checking pins
+== 2026-11-28 16:16:20 pins ok: worktree 0ee1d95d, i1101_weakdir.py 472e820d, d18_secant.py 9706e506, ell_b12rs.py a1fff74f, ell_fastm.py 3431e32e, ell_ddm.py 64c4337f, the other solver files, my ellrs build, R2 state 25ba3a91, R2 record 9111bfca, the kept SVD 8d373dc5
+== 2026-11-28 16:17:03 d18_secant.py selftest exit 0 and its controls exit 1, 1, 1; ell_b12rs.py selftest exit 0 and its controls nolam, harm exit 1, 1, as wanted (ellrs from C:/Users/nathan/Source/i1102_1025/site)
+== 2026-11-28 16:17:03 alert-only memory watcher pid 24548 (kills nothing), sampler pid 22908, keep-awake helper pid 23016 (SetThreadExecutionState until this driver, pid 17516, ends; power plan untouched)
+== 2026-11-28 16:17:03 chord:chord_iii: started pid 23024: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/choptuik-i1111/solver/matter/i1101_weakdir.py chord C:/Users/nathan/Source/I1111-local/svd_r2.npz C:/Users/nathan/Source/k127d23_1112/inputs/r2_record.jsonl C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy 23.0 kappa=0.7 C:/Users/nathan/Source/k127d23_1112/I1112-win/sol_chordR2to07_D23.0000.npy > C:/Users/nathan/Source/k127d23_1112/I1112-win/chord_iii.log
+== 2026-11-28 16:17:48 chord:chord_iii: pid 23024 ended with exit 0 after 45 s
+== 2026-11-28 16:17:48 chord_iii: exit 0, 45 s, map kappa=0.7, 4179 steps, |F| 3.1978e-10, Delta 1.1743229234150
+== 2026-11-28 16:17:48 chord:chord_iii_control: started pid 10772: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/choptuik-i1111/solver/matter/i1101_weakdir.py chord C:/Users/nathan/Source/I1111-local/svd_r2.npz C:/Users/nathan/Source/k127d23_1112/inputs/r2_record.jsonl C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy 23.0 kappa=0.69 C:/Users/nathan/Source/k127d23_1112/I1112-win/sol_chordR2to069_D23.0000.npy > C:/Users/nathan/Source/k127d23_1112/I1112-win/chord_iii_control.log
+== 2026-11-28 16:18:18 chord:chord_iii_control: pid 10772 ended with exit 0 after 30 s
+== 2026-11-28 16:18:18 chord_iii_control: exit 0, 30 s, map kappa=0.69, 4237 steps, |F| 3.3909e-10, Delta 1.1743229234145
+== 2026-11-28 16:18:18 chord:coords_iii: started pid 19948: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/choptuik-i1111/solver/matter/i1101_weakdir.py coords C:/Users/nathan/Source/I1111-local/svd_r2.npz C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy chord_iii=C:/Users/nathan/Source/k127d23_1112/I1112-win/sol_chordR2to07_D23.0000.npy > C:/Users/nathan/Source/k127d23_1112/I1112-win/coords_iii.log
+== 2026-11-28 16:18:33 chord:coords_iii: pid 19948 ended with exit 0 after 15 s
+== 2026-11-28 16:18:33 case iii chord accepted: 4179 steps (wanted 4179), |F| 3.1978e-10 <= 5e-10; control kappa=0.69 gives 4237 steps (other than 4179), |F| 3.3909e-10; |z_chord - z_R2| 2.1366e-09, dDelta +1.0284e-11; coords exit 0
+== 2026-11-28 16:18:33 chord:chord_iv: started pid 15208: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/choptuik-i1111/solver/matter/i1101_weakdir.py chord C:/Users/nathan/Source/I1111-local/svd_r2.npz C:/Users/nathan/Source/k127d23_1112/inputs/r2_record.jsonl C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy 23.0 kappa=0.35 C:/Users/nathan/Source/k127d23_1112/I1112-win/sol_selfR2_D23.0000.npy > C:/Users/nathan/Source/k127d23_1112/I1112-win/chord_iv.log
+== 2026-11-28 16:19:18 chord:chord_iv: pid 15208 ended with exit 0 after 45 s
+== 2026-11-28 16:19:18 chord_iv: exit 0, 45 s, map kappa=0.35, 8351 steps, |F| 3.1236e-10, Delta 1.1743229234047
+== 2026-11-28 16:19:18 chord:chord_iv_control: started pid 25120: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/choptuik-i1111/solver/matter/i1101_weakdir.py chord C:/Users/nathan/Source/I1111-local/svd_r2.npz C:/Users/nathan/Source/k127d23_1112/inputs/r2_record.jsonl C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy 23.0 kappa=0.34 C:/Users/nathan/Source/k127d23_1112/I1112-win/sol_selfR2_034_D23.0000.npy > C:/Users/nathan/Source/k127d23_1112/I1112-win/chord_iv_control.log
+== 2026-11-28 16:20:03 chord:chord_iv_control: pid 25120 ended with exit 0 after 45 s
+== 2026-11-28 16:20:03 chord_iv_control: exit 0, 45 s, map kappa=0.34, 8595 steps, |F| 3.1216e-10, Delta 1.1743229233945
+== 2026-11-28 16:20:03 chord:coords_iv: started pid 8456: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/choptuik-i1111/solver/matter/i1101_weakdir.py coords C:/Users/nathan/Source/I1111-local/svd_r2.npz C:/Users/nathan/Source/k127d23_1112/inputs/r2_state.npy chord_iv=C:/Users/nathan/Source/k127d23_1112/I1112-win/sol_selfR2_D23.0000.npy > C:/Users/nathan/Source/k127d23_1112/I1112-win/coords_iv.log
+== 2026-11-28 16:20:18 chord:coords_iv: pid 8456 ended with exit 0 after 15 s
+== 2026-11-28 16:20:18 case iv chord accepted: 8351 steps (wanted 8351), |F| 3.1236e-10 <= 5e-10; control kappa=0.34 gives 8595 steps (other than 8351), |F| 3.1216e-10; |z_chord - z_R2| 0.0000e+00, dDelta +0.0000e+00; coords exit 0
+== 2026-11-28 16:20:19 iii: started pid 3280: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/choptuik-i1111/solver/matter/i1101_weakdir.py root C:/Users/nathan/Source/k127d23_1112/I1112-win/sol_chordR2to07_D23.0000.npy 0.04 0.052 C:/Users/nathan/Source/k127d23_1112/I1112-win/root_iii.jsonl --tol=1e-6 --b12=rust --b12_threads=4 > C:/Users/nathan/Source/k127d23_1112/I1112-win/root_iii.log
+== 2026-11-28 18:22:19 iii: pid 3280 ended with exit 0 after 7320 s
+== 2026-11-28 18:22:19 case iii root: exit 0, 7320 s; det-linear 0.0452907597, delta -3.0094e-04 against R0's refined root 0.0455917; robust bracket [0.04529059, 0.04529109] (delta -3.0111e-04 to -3.0061e-04); reading: delta -3.0094e-04 against #1110's +9.8e-3 (macm3: chord035 on R2's map from R0, +9.7664e-3): ratio -0.031
+== 2026-11-28 18:22:19 eval 0 (lo) lam 0.04: hybrid +1 ln|det| -3899.7702943058 dln 2.12e-06 robust True, 873 s
+== 2026-11-28 18:22:19 eval 1 (hi) lam 0.052: hybrid -1 ln|det| -3900.9280144014 dln 2.02e-06 robust True, 870 s
+== 2026-11-28 18:22:19 eval 2 (interior) lam 0.04913101837050076: hybrid -1 ln|det| -3901.1523863137 dln 2.71e-06 robust True, 875 s
+== 2026-11-28 18:22:19 eval 3 (interior) lam 0.04456550918525038: hybrid +1 ln|det| -3902.2883536127 dln 1.26e-05 robust True, 874 s
+== 2026-11-28 18:22:19 eval 4 (interior) lam 0.045675208873866495: hybrid -1 ln|det| -3903.0520376689 dln 2.24e-05 robust True, 874 s
+== 2026-11-28 18:22:19 eval 5 (interior) lam 0.04532249420946124: hybrid -1 ln|det| -3905.5055521241 dln 2.76e-04 robust True, 948 s
+== 2026-11-28 18:22:19 eval 6 (interior) lam 0.04529058883827572: hybrid +1 ln|det| -3910.6957621490 dln 4.86e-02 robust True, 992 s
+== 2026-11-28 18:22:19 eval 7 (interior) lam 0.04529108883827572: hybrid -1 ln|det| -3910.0404889201 dln 2.62e-02 robust True, 992 s
+== 2026-11-28 18:22:19 root: status tol (-), bracket [0.04529058883827572, 0.04529108883827572] width 5.000e-07, signs [1.0, -1.0], robust [True, True], det-linear 0.04529075973938224, Brent 0.04529058883827572, 8 evaluations, 7298 s
+== 2026-11-28 18:22:19 iv: started pid 18088: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/choptuik-i1111/solver/matter/i1101_weakdir.py root C:/Users/nathan/Source/k127d23_1112/I1112-win/sol_selfR2_D23.0000.npy 0.11 0.125 C:/Users/nathan/Source/k127d23_1112/I1112-win/root_iv.jsonl --tol=1e-6 --b12=rust --b12_threads=4 > C:/Users/nathan/Source/k127d23_1112/I1112-win/root_iv.log
+== 2026-11-28 22:18:20 iv: pid 18088 ended with exit 4 after 14161 s
+== 2026-11-28 22:18:20 case iv root: exit 4, 14161 s; det-linear 0.1178068068, delta -1.8102e-05 against R2's refined root 0.117824909; robust bracket [0.11780291, 0.11795305] (delta -2.2004e-05 to +1.2814e-04); reading: 1e-5 < |delta| < 1e-3: neither bar of #1112
+== 2026-11-28 22:18:20 eval 0 (lo) lam 0.11: hybrid +1 ln|det| -4221.6574726653 dln 1.16e-05 robust True, 1869 s
+== 2026-11-28 22:18:20 eval 1 (hi) lam 0.125: hybrid -1 ln|det| -4223.4674016949 dln 2.85e-05 robust True, 1673 s
+== 2026-11-28 22:18:20 eval 2 (interior) lam 0.12289029944942496: hybrid -1 ln|det| -4223.5713923286 dln 3.68e-05 robust True, 1677 s
+== 2026-11-28 22:18:20 eval 3 (interior) lam 0.11644514972471248: hybrid +1 ln|det| -4224.1461514206 dln 9.76e-05 robust True, 1672 s
+== 2026-11-28 22:18:20 eval 4 (interior) lam 0.11876630218258645: hybrid -1 ln|det| -4224.7635890773 dln 1.59e-04 robust True, 1675 s
+== 2026-11-28 22:18:20 eval 5 (interior) lam 0.11795305290040867: hybrid -1 ln|det| -4226.5498966727 dln 9.94e-04 robust True, 1900 s
+== 2026-11-28 22:18:20 eval 6 (interior) lam 0.11780290506006173: hybrid +1 ln|det| -4230.1737694378 dln 3.83e-02 robust True, 1811 s
+== 2026-11-28 22:18:20 eval 7 (interior) lam 0.1178068067827658: hybrid +1 ln|det| -4233.8533325185 dln 7.16e-01 robust False, 1856 s
+== 2026-11-28 22:18:20 root: status nonrobust (not robust at 0.1178068067827658), bracket [0.11780290506006173, 0.11795305290040867] width 1.501e-04, signs [1.0, -1.0], robust [True, True], det-linear 0.1178068067827658, Brent 0.11780290506006173, 8 evaluations, 14134 s
+== 2026-11-28 22:18:20 case iii: root 0.04529076 delta -3.0094e-04 exit 0 7320 s; case iv: root 0.11780681 delta -1.8102e-05 exit 4 14161 s; total 21677 s
+== 2026-11-28 22:19:30 w127_1112_driver.py done

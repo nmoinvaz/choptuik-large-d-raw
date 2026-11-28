@@ -1,0 +1,12 @@
+sol_selfR2_D23.0000.npy: map kappa=0.35, 8351 steps, |F| 3.1265125099e-10 (saved 3.1236137820e-10): the saved system (d18_secant from C:/Users/nathan/Source/choptuik-i1111/solver/matter)
+block 12 by ellrs (avx512, products dgemm, 4 threads)
+block 12 rust, tol 1e-6, bracket (0.11, 0.125)
+  lam 0.11 (lo): hybrid +1 ln|det| -4221.6574726653, noise [1.0, 1.0] dln 1.16e-05, robust True; float64 +1 (1869 s)
+  lam 0.125 (hi): hybrid -1 ln|det| -4223.4674016949, noise [-1.0, -1.0] dln 2.85e-05, robust True; float64 +1 (1673 s)
+  lam 0.12289029944942496 (interior): hybrid -1 ln|det| -4223.5713923286, noise [-1.0, -1.0] dln 3.68e-05, robust True; float64 +1 (1677 s)
+  lam 0.11644514972471248 (interior): hybrid +1 ln|det| -4224.1461514206, noise [1.0, 1.0] dln 9.76e-05, robust True; float64 -1 (1672 s)
+  lam 0.11876630218258645 (interior): hybrid -1 ln|det| -4224.7635890773, noise [-1.0, -1.0] dln 1.59e-04, robust True; float64 +1 (1675 s)
+  lam 0.11795305290040867 (interior): hybrid -1 ln|det| -4226.5498966727, noise [-1.0, -1.0] dln 9.94e-04, robust True; float64 +1 (1900 s)
+  lam 0.11780290506006173 (interior): hybrid +1 ln|det| -4230.1737694378, noise [1.0, 1.0] dln 3.83e-02, robust True; float64 -1 (1811 s)
+  lam 0.1178068067827658 (interior): hybrid +1 ln|det| -4233.8533325185, noise [1.0, -1.0] dln 7.16e-01, robust False; float64 +1 (1856 s)
+root: status nonrobust (not robust at 0.1178068067827658), bracket [0.11780290506006173, 0.11795305290040867] width 1.501e-04, signs [1.0, -1.0], det-linear 0.1178068067827658, 8 evaluations, 14134 s
