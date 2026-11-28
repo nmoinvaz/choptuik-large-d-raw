@@ -20,3 +20,12 @@ and every |residual| <= 4 sigma; the poles of each accepted fit's denominator, c
   (4e-5). `domb_sykes.py` on them is NOT used: on planted T1 (a pole at e -0.077, exponent -1) it reads e0 -0.054 to
   -0.064 with positive exponents (`taylor_T1.log`), and on T3 its ratios are erratic. So the singularity's type is
   not determined; its position is the Pade estimate above.
+- (2026-11-28 20:18 UTC by the clock) `v20/`: the same analysis on the 20 records (raw 264270edd), `v20/run.sh` (its
+  first attempt, `v20/run_first.log`, failed on the import path). `real.log`: 35 accepted fits; the negative-axis pole
+  at e -0.0615 (n -16.27; 30 of 35 fits, spread -0.0763 to -0.0552), as with 16 records. New: a cluster at e +0.00074
+  (n 1345, inside the data's e range 1.25e-4 to 4.03e-3; 20 of 35 fits). The planted T1 run, whose truth has no
+  singularity at positive e, gives one too (e +0.0033, 24 of 42 fits, `planted_T1.log`), so the clustering rule does not
+  separate a real pole from a pole cancelled by a nearby zero; the +0.00074 cluster is read as that artifact, not as a
+  singularity. T2's pair (20 of 26) and T3's branch point (-0.034, 26 of 34) are found as before. `taylor_real.log`:
+  a1 10.37528562845395538739 (range 1.7e-19), a2 -49.168737490066284098 (1.9e-15), a3 399.18546066508094 (1.3e-11),
+  a4 -4369.1118138344 (5.2e-8).
