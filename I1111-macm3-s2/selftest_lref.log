@@ -1,0 +1,8 @@
+planted root r = 2.2449011058, bracket (2.2409011058, 2.2509011057999997); mutate lref
+P1 noise-free, floor 3e-5: n_reg 12, dropped 8, rho_max 3.3e-12 3.3e-12 3.3e-12 4.2e-11 3.6e-09 1.2e-07 4.8e-07 4.5e-06 5.8e-02 9.2e-01; root 2.2449024197131457, |root - r| 1.3e-06 (<= 1e-9) FAIL
+   (det M, noise-free: root None, |root - r| nan; float64 rounding against rho 1e-12, reported only)
+   seed 1, floor 3e-5: dropped 8, rho_max 3.0e-12 5.2e-12 5.3e-12 4.3e-11 3.6e-09 1.2e-07 4.8e-07 4.5e-06 5.8e-02 9.2e-01; root 2.2449024197131457
+   seed 2, floor 3e-5: dropped 8, rho_max 1.2e-12 2.0e-12 3.5e-12 4.2e-11 3.6e-09 1.2e-07 4.8e-07 4.5e-06 5.8e-02 9.2e-01; root 2.2449024197131475
+P2 noisy states, floor 3e-5: |root - r| [1.313913145839507e-06, 1.3139131476158639e-06], between seeds 1.7763568394002505e-15 (each <= 1e-8) FAIL
+P3 det M (floor 0) on the two noisy states: roots [None, 2.2432439124946675]; between seeds a root left the bracket (> 1e-5: the planted ladder scatters det M) ok
+selftest (mutate lref): FAIL

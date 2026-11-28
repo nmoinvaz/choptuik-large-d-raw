@@ -1,0 +1,33 @@
+capped_run: child pid 52079, cap 18000 s
+pins: state 25ba3a9185e3b0b6cc31fdb0ec2b47ba7e82b223 (wanted 25ba3a91), stub or map 9111bfcad796b4739f8faf0515776782c96b4be6 (wanted 9111bfca)
+D 23.0 k_c 127: |F| 3.1228154421e-10 (record 3.1242366894e-10), steps 8351 (record 8351): the record system
+block 12 by ellrs, 2 threads
+    blocks at lam 0.15056702096084792: 646 s (b12 rust)
+    blocks at lam 0.1471817240078565: 659 s (b12 rust)
+    blocks at lam 0.14081944687606637: 655 s (b12 rust)
+    blocks at lam 0.13224757408478155: 662 s (b12 rust)
+    blocks at lam 0.1225: 708 s (b12 rust)
+    blocks at lam 0.11275242591521845: 696 s (b12 rust)
+    blocks at lam 0.10418055312393362: 684 s (b12 rust)
+    blocks at lam 0.0978182759921435: 679 s (b12 rust)
+    blocks at lam 0.09443297903915207: 680 s (b12 rust)
+    blocks at lam 0.11509: 647 s (b12 rust)
+all blocks interpolated from 9 nodes on [0.094, 0.151] (block 12 rust): at lam 0.11509 max |interpolated - direct| / max |direct| per block: 3.1e-15 2.0e-15 1.7e-15 2.1e-15 2.6e-15 2.1e-15 3.4e-15 2.8e-15 2.8e-15 3.5e-15 4.4e-15 5.7e-15 2.3e-16 (bar 1e-12)
+bracket (0.095, 0.15), theta0 0.01, floors [3e-05, 1e-05, 0.0001, 1e-06, 0.0], lam_ref [0.095, 0.1225, 0.15], tol 1e-10, b12 rust, mutate none
+  lam_ref 0.095 floor 3e-05: n_reg 131, n_d 135 (120 dropped; rho_max at the cut 2.2948875595644503e-05, with one more 0.00011502835877166999): root None (nosign, bracket width 5.5e-02, 2 evaluations); at the root: smallest sv of A nan, next sv of P^T A nan
+  lam_ref 0.095 floor 1e-05: n_reg 131, n_d 137 (118 dropped; rho_max at the cut 3.843425238720157e-06, with one more 1.6598972328852022e-05): root None (nosign, bracket width 5.5e-02, 2 evaluations); at the root: smallest sv of A nan, next sv of P^T A nan
+  lam_ref 0.095 floor 0.0001: n_reg 131, n_d 135 (120 dropped; rho_max at the cut 2.2948875595644503e-05, with one more 0.00011502835877166999): root None (nosign, bracket width 5.5e-02, 2 evaluations); at the root: smallest sv of A nan, next sv of P^T A nan
+  lam_ref 0.095 floor 1e-06: n_reg 131, n_d 140 (115 dropped; rho_max at the cut 8.894609218258137e-07, with one more 1.2593189225314422e-06): root 0.10862484068047862 (tol, bracket width 5.9e-11, 21 evaluations); at the root: smallest sv of A 1.57e-11, next sv of P^T A 3.97e-11
+  lam_ref 0.095 floor 0: n_reg 131, n_d 255 (0 dropped; rho_max at the cut None, with one more 8.06394040043276e-10): root 0.11782005859777177 (tol, bracket width 6.1e-11, 28 evaluations); at the root: smallest sv of A 1.17e-16, next sv of P^T A 8.74e-13
+  lam_ref 0.1225 floor 3e-05: n_reg 131, n_d 135 (120 dropped; rho_max at the cut 2.2932125018651095e-05, with one more 0.00012943451186962554): root None (nosign, bracket width 5.5e-02, 2 evaluations); at the root: smallest sv of A nan, next sv of P^T A nan
+  lam_ref 0.1225 floor 1e-05: n_reg 131, n_d 137 (118 dropped; rho_max at the cut 4.460191646920125e-06, with one more 2.1228986726950768e-05): root None (nosign, bracket width 5.5e-02, 2 evaluations); at the root: smallest sv of A nan, next sv of P^T A nan
+  lam_ref 0.1225 floor 0.0001: n_reg 131, n_d 135 (120 dropped; rho_max at the cut 2.2932125018651095e-05, with one more 0.00012943451186962554): root None (nosign, bracket width 5.5e-02, 2 evaluations); at the root: smallest sv of A nan, next sv of P^T A nan
+  lam_ref 0.1225 floor 1e-06: n_reg 131, n_d 140 (115 dropped; rho_max at the cut 8.946140493873373e-07, with one more 1.1844398197702174e-06): root 0.09687326867933481 (tol, bracket width 9.5e-11, 18 evaluations); at the root: smallest sv of A 9.09e-12, next sv of P^T A 4.01e-11
+  lam_ref 0.1225 floor 0: n_reg 131, n_d 255 (0 dropped; rho_max at the cut None, with one more 4.79208083318709e-11): root 0.11781668379582586 (tol, bracket width 5.0e-11, 20 evaluations); at the root: smallest sv of A 3.92e-17, next sv of P^T A 8.74e-13
+  lam_ref 0.15 floor 3e-05: n_reg 131, n_d 135 (120 dropped; rho_max at the cut 2.2921596450837674e-05, with one more 0.00013753336010019013): root None (nosign, bracket width 5.5e-02, 2 evaluations); at the root: smallest sv of A nan, next sv of P^T A nan
+  lam_ref 0.15 floor 1e-05: n_reg 131, n_d 137 (118 dropped; rho_max at the cut 4.729539234436956e-06, with one more 2.1450231121999092e-05): root None (nosign, bracket width 5.5e-02, 2 evaluations); at the root: smallest sv of A nan, next sv of P^T A nan
+  lam_ref 0.15 floor 0.0001: n_reg 131, n_d 135 (120 dropped; rho_max at the cut 2.2921596450837674e-05, with one more 0.00013753336010019013): root None (nosign, bracket width 5.5e-02, 2 evaluations); at the root: smallest sv of A nan, next sv of P^T A nan
+  lam_ref 0.15 floor 1e-06: n_reg 131, n_d 140 (115 dropped; rho_max at the cut 8.918542248818775e-07, with one more 1.1454111773390138e-06): root 0.09759826927335112 (tol, bracket width 8.4e-11, 17 evaluations); at the root: smallest sv of A 8.83e-12, next sv of P^T A 4.00e-11
+  lam_ref 0.15 floor 0: n_reg 131, n_d 255 (0 dropped; rho_max at the cut None, with one more 1.6771728566652393e-10): root 0.11782352266012426 (tol, bracket width 5.0e-11, 18 evaluations); at the root: smallest sv of A 5.98e-17, next sv of P^T A 8.74e-13
+blocks computed 10 (6717 s)
+capped_run: exit 4 wall 6765 s cap_hit False
