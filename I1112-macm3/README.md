@@ -34,3 +34,6 @@ Then both roots at once (run_root.sh), RAYON_NUM_THREADS=2 OPENBLAS_NUM_THREADS=
 - 2026-11-28 16:12:02-16:12:42 UTC steps 1 to 4 (run_chords.sh, exits_chords.txt, chord_*.log; 10 s each, all exit 0). Bar 1 PASS: (i) sol_self07 4179 steps, |F| 3.1934e-10; (ii) sol_chord05 5847 steps, |F| 3.1381e-10.
   Bar 2 PASS (both controls fired): kappa 0.69 gives 4237 steps (not 4179), kappa 0.49 gives 5967 (not 5847).
 - 2026-11-28 16:12 UTC steps 5 and 6 launched at once (run_root.sh via common/launch_1070.py): root_self07 (0.040, 0.052) and root_chord05 (0.085, 0.105); outputs root_*.jsonl, root_*.out, root_*.exit.
+- 2026-11-28 16:12:55-17:14:49 UTC steps 5 and 6 ended, both exit 4 (nonrobust last point): root_self07 (8 evaluations, 3034 s) det-linear 0.04612248322132555, robust bracket [0.04612125245611333, 0.046206780484188144]; delta (i) = +5.3078e-4.
+  root_chord05 (8 evaluations, 3705 s) det-linear 0.09694932365529696, robust bracket [0.09682609694349664, 0.09698617437624059]; delta (ii) = +1.9416e-3 (R1's 0.09500769). Brackets held, nothing widened.
+- 2026-11-28 17:15 UTC extra (not in the order): run_coords.sh = coords of the four chord states against R0 in R0's SVD bands (coords_r0.log): self07 |dz| 8.07e-13, all strong band. post_1112.md built by make_post_1112.py (--selftest passes, --mutate=swap fails).

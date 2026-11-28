@@ -1,0 +1,16 @@
+2026-11-28 16:12:55 UTC start root_self07 bracket 0.040 0.052 pid 46079
+capped_run: child pid 46112, cap 14400 s
+sol_self07_D23.0000.npy: map kappa=0.7, 4179 steps, |F| 3.1934188587e-10 (saved 3.1934188587e-10): the saved system (d18_secant from /Users/nathan/Source/choptuik-ell1fast/solver/matter)
+block 12 by ellrs (neon, products dgemm, 2 threads)
+block 12 rust, tol 1e-6, bracket (0.04, 0.052)
+  lam 0.04 (lo): hybrid +1 ln|det| -3899.6124734825, noise [1.0, 1.0] dln 1.93e-06, robust True; float64 +1 (320 s)
+  lam 0.052 (hi): hybrid -1 ln|det| -3901.0485983536, noise [-1.0, -1.0] dln 2.10e-06, robust True; float64 +1 (338 s)
+  lam 0.04969424617775678 (interior): hybrid -1 ln|det| -3901.2785768871, noise [-1.0, -1.0] dln 2.76e-06, robust True; float64 -1 (391 s)
+  lam 0.04484712308887839 (interior): hybrid +1 ln|det| -3901.7448310967, noise [1.0, 1.0] dln 7.52e-06, robust True; float64 +1 (410 s)
+  lam 0.046715704571180044 (interior): hybrid -1 ln|det| -3902.7275202645, noise [-1.0, -1.0] dln 1.47e-05, robust True; float64 +1 (367 s)
+  lam 0.046206780484188144 (interior): hybrid -1 ln|det| -3904.6195034786, noise [-1.0, -1.0] dln 1.06e-04, robust True; float64 -1 (369 s)
+  lam 0.04612125245611333 (interior): hybrid +1 ln|det| -3908.8462167744, noise [1.0, 1.0] dln 7.36e-03, robust True; float64 +1 (420 s)
+  lam 0.04612248322132555 (interior): hybrid -1 ln|det| -3914.8338967407, noise [-1.0, 1.0] dln 1.08e+00, robust False; float64 +1 (419 s)
+root: status nonrobust (not robust at 0.04612248322132555), bracket [0.04612125245611333, 0.046206780484188144] width 8.553e-05, signs [1.0, -1.0], det-linear 0.04612248322132555, 8 evaluations, 3034 s
+capped_run: exit 4 wall 3042 s cap_hit False
+2026-11-28 17:03:38 UTC end root_self07 exit=4
