@@ -32,3 +32,7 @@ Expect hours (all 13 blocks in double-double, about 8300 unknowns); the first ru
   Bar 1: 8351 steps in each run, five LU signs agree in each. Bar 2 (hionly 4.80 from ddet_r2 against its own spread 0.44): fires; hionly's sign stays -1 (at k_c 55 it flipped).
 - 2026-11-28 14:45 UTC reading rule for bar 3, written before the hybrid results are read: "near" = the hybrid's ln|det| difference of the two states within 10% of the dd difference (the k_c 55 stage 1's bar 4 used 10%); signs: dd equal and hybrid different -> float64 blocks 0-11 cause part;
   dd signs different and hybrid signs equal to dd's, difference near -> the operator's sensitivity. Anything else is reported as is.
+- 2026-11-28 14:42:15-14:56:35 UTC the two hybrid evaluations at lambda 0.122 ended, exit 0 (hyb_r2.out/.jsonl, hyb_chord.out/.jsonl; 851 and 861 s wall, two at once, 2 Rust threads each): R2 hybrid -1, ln|det| -4223.664002000728 (dln 4.3e-5, robust);
+  chord035 hybrid +1, ln|det| -4225.488694046307 (dln 1.7e-4, robust). Hybrid difference -1.824692 against the dd -1.820037: 0.26% apart (rule: near = within 10%), signs as dd's: the operator's sensitivity, as at k_c 55.
+  The fast float64 matrix of the scan has chord035's sign -1 (ln|det| -4215.44), DSSEll.mode_matrix's float64 +1 (-4215.52); the hybrid and dd are +1.
+- 2026-11-28 14:57 UTC post_1111.md built by make_post_1111.py (--selftest passes, --mutate=tol fails).
