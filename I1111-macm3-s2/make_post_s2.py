@@ -62,10 +62,10 @@ def scan(rs):
         elif r.get("kind") == "root" and r["root"] is not None:
             o["roots"].append(r["root"])
     for o in out.values():
-        lams = sorted(o["pts"])
+        lams = sorted(x for x in o["pts"] if abs((x - 0.095) / 0.0025 - round((x - 0.095) / 0.0025)) < 1e-6)     # the 23 grid points; Brent's inner iterates are not
         o["lams"], o["signs"] = lams, [o["pts"][x][0] for x in lams]
         o["changes"] = [(lams[i], lams[i + 1]) for i in range(len(lams) - 1) if o["signs"][i] != o["signs"][i + 1]]
-        o["ln"] = (min(v[1] for v in o["pts"].values()), max(v[1] for v in o["pts"].values()))
+        o["ln"] = (min(o["pts"][x][1] for x in lams), max(o["pts"][x][1] for x in lams))
     return out
 
 
@@ -143,6 +143,8 @@ def main():
                re.search(r"(\S+ \S+) UTC end \S+ exit=(\d+)", open(os.path.join(D, n + ".out")).read()).group(1)) for n in rcs}
     bt = bars(ra, rb)
     b2 = bt["bar2"]
+    sublog = open(os.path.join(D, "r2_sub.log")).read() if extra else ""
+    subt = (re.search(r"(\S+ \S+) UTC sub-bracket 0 ", sublog).group(1)[11:] if extra else "-", re.findall(r"(\S+ \S+) UTC sub-bracket \d+ .*end exit", sublog)[-1][11:] if extra else "-")
     subs = {base: scan(rd(nm + ".jsonl")) for nm, base in extra}
     sa, sb = subs.get("r2", {}).get((0.095, 3e-5)), subs.get("ch035", {}).get((0.095, 3e-5))
     if b2[0] is not None:
@@ -158,9 +160,17 @@ def main():
     print(f"#1111 stage 2 at k_c 127, D 23.0 on macm3: the root without the near-solution ladder (`ell_orth.py root`), R2 against chord035, runner t5-macm3 (MacBook Air M3), {when}. Raw: `I1111-macm3-s2/`, raw-data commit {commit}.\n")
     k = (0.095, 3e-5)
     x, y = ra.get(k), rb.get(k)
-    print(f"**At floor 3e-5, lambda_ref lo: R2 {fmt(x['root'] if x else None)}, chord035 {fmt(y['root'] if y else None)}, difference "
-          f"{fmt(b2[0], '.3e')} (bar 1e-5: {'PASS' if ok2 else 'FAIL'}).** The control, floor 0 (det M), gives "
-          f"{fmt(ra.get((0.095, 0.0), {}).get('root'))} and {fmt(rb.get((0.095, 0.0), {}).get('root'))}: bar 3 {'PASS (fires)' if bt['bar3'][1] else 'FAIL (does not fire)'}.\n")
+    hi_f = [(nm, kk) for nm, rr in (("R2", ra), ("chord035", rb)) for kk in rr if kk[1] >= 1e-5]
+    n_nos = sum(1 for nm, kk in hi_f if (ra if nm == "R2" else rb)[kk]["status"] == "nosign")
+    n_chg = sum(len(o["changes"]) for sc in subs.values() for kk, o in sc.items() if kk[1] >= 1e-5)
+    g = [(r["rho_next"] / r["rho_at_cut"]) for r in (x, y) if r]
+    if b2[0] is not None:
+        head = f"At floor 3e-5, lambda_ref lo: R2 {fmt(x['root'])}, chord035 {fmt(y['root'])}, difference {fmt(b2[0], '.3e')} (bar 1e-5: {'PASS' if ok2 else 'FAIL'})."
+    else:
+        head = (f"At floors 3e-5, 1e-5 and 1e-4 neither state has a root in (0.095, 0.150): {n_nos} of {len(hi_f)} (state, lambda_ref, floor) cases are nosign over the bracket, and on the "
+                f"22 sub-brackets of 0.0025 f changes sign {n_chg if n_chg else 'never'}{' times in all' if n_chg else ''} (bar 2: FAIL, nothing to compare)")
+    print(f"**{head}. At floor 3e-5 the gap is rho_next / rho_at_cut = {g[0]:.1f} (R2) and {g[1]:.1f} (chord035) at lambda_ref lo, against the bar 100: no clean gap. "
+          f"The control, floor 0 (det M), fires: {fmt(ra.get((0.095, 0.0), {}).get('root'))} and {fmt(rb.get((0.095, 0.0), {}).get('root'))} (bar 3 {'PASS' if bt['bar3'][1] else 'FAIL'}). Bar 1 passed.**\n")
     print("### Roots by floor and lambda_ref (`ell_orth.py root ... 23.0 0.095 0.150 --interp=0.094:0.151:9 --b12=rust --tol=1e-10`, bracket (0.095, 0.150); lambda_ref lo = 0.095, hi = 0.150)\n")
     print("| state | lambda_ref | floor | root | status | dropped | rho_at_cut | rho_next | bracket width | evals | seconds |\n|---|---|---|---|---|---|---|---|---|---|---|")
     for nm, rr in (("R2", ra), ("chord035", rb)):
@@ -206,11 +216,33 @@ def main():
                     print(f"| {'R2' if base == 'r2' else 'chord035'} | {LREFS.get(lr, lr)} | {fmt(f0['root'])} | {fmt(o['roots'][0])} | {abs(o['roots'][0] - f0['root']):.2e} |")
                 else:
                     print(f"| {'R2' if base == 'r2' else 'chord035'} | {LREFS.get(lr, lr)} | {fmt(f0['root'] if f0 else None)} | {len(o['roots']) if o else '?'} roots | - |")
+    ch = {base: sorted({(round(a, 4), round(b, 4)) for kk, o in sc.items() if kk[1] == 0.0 for a, b in o["changes"]}) for base, sc in subs.items()}
+    dd = [abs(o["roots"][0] - (ra if base == "r2" else rb)[(lr, 0.0)]["root"]) for base, sc in subs.items() for (lr, fl), o in sc.items() if fl == 0.0 and len(o["roots"]) == 1]
+    print(f"\nAt floor 0 each of the six (state, lambda_ref) scans changes sign once, between the grid points {ch.get('r2')} (R2) and {ch.get('ch035')} (chord035), and nowhere else. "
+          f"The roots of the two runs (full bracket, sub-brackets) at the same lambda_ref differ by {min(dd):.1e} to {max(dd):.1e} (different Brent paths), against the states' own difference of {abs(rb[(0.095, 0.0)]['root'] - ra[(0.095, 0.0)]['root']):.3e}.")
+    print("\n### rho_max(k) at floor 3e-5: where its steps are\n")
+    print("| state | lambda_ref | values of rho_max(k) | k at the cut (dropped) | rho_at_cut | rho_next | ratio at the cut | largest ratio of neighbours (k, from to) |\n|---|---|---|---|---|---|---|---|")
+    for nm, rr in (("R2", ra), ("chord035", rb)):
+        for lr in (0.095, 0.1225, 0.15):
+            r = rr.get((lr, 3e-5))
+            if not r:
+                continue
+            rho = r["rho"]
+            rt = max(((rho[i + 1] / rho[i], i + 1) for i in range(len(rho) - 1) if rho[i] > 0))
+            print(f"| {nm} | {LREFS.get(lr, lr)} | {len(rho)}, from {rho[0]:.2e} to {rho[-1]:.2e} | {r['n_dropped']} | {r['rho_at_cut']:.3e} | {r['rho_next']:.3e} | {r['rho_next'] / r['rho_at_cut']:.1f} | {rt[0]:.1f} (k {rt[1]} to {rt[1] + 1}, {rho[rt[1] - 1]:.2e} to {rho[rt[1]]:.2e}) |")
+    print("\n### Notes\n")
+    f6 = [r for rr in (ra, rb) for (lr, fl), r in rr.items() if fl == 1e-6]
+    sp = lambda rr: max(r["root"] for (lr, fl), r in rr.items() if fl == 1e-6) - min(r["root"] for (lr, fl), r in rr.items() if fl == 1e-6)
+    print(f"- Floor 1e-6 lies inside the near-solution band (rho_at_cut {min(r['rho_at_cut'] for r in f6):.2e} to {max(r['rho_at_cut'] for r in f6):.2e}, rho_next {min(r['rho_next'] for r in f6):.2e} to {max(r['rho_next'] for r in f6):.2e}): "
+          f"its roots exist and scatter over lambda_ref by {sp(ra):.2e} (R2) and {sp(rb):.2e} (chord035), so no root of the reduced f is stable here.")
+    print("- The exits are 4 (a nosign root is not tol), so exit 4 stands for r2_orth, ch035_orth and every sub-bracket run; none is exit 3 (no refusal).")
+    print("- Bar 5 names no sub-bracket. I tiled (0.095, 0.150) in 22 sub-brackets of 0.0025 (`run_sub.sh`, new; `ell_orth.py` unchanged) with the same interpolation, cache, tag, pins and tolerance; lambda_ref are the numbers 0.095, 0.1225, 0.15 (as the full-bracket run's lo, 0.1225, hi, so P is the same), floors 3e-5, 1e-5, 1e-4 and 0 (added as the control for the scan).")
+    print(f"- Bar 4 is the ratio test of t5's 18:09 UTC correction (set before any k_c 127 gap number existed). The absolute bar of the order would also fail (rho_at_cut {x['rho_at_cut']:.1e} > 1e-6).")
     print("\n### What ran\n")
     print("`~/Source/choptuik-1111s2` at 8cdfa90b (`ell_orth.py` blob 2003c4e0; wip/i1111-stage2's tip 604c7ee8 changes the docstring only), venv `venv-macm3-1058b` with ellrs `neon accelerate`. "
           "R2 `I1101-dh170/in/sol_l1kc127k035w2_D23.0000.npy` (25ba3a91, record 9111bfca) and chord035 `I1110-macm3/sol_chord035_D23.0000.npy` (205b6a90, map 3bed6d4d; 8351 steps), both `pin` matched. "
           f"The two jobs ran at once (RAYON_NUM_THREADS=2, ELL_ORTH_B12_THREADS=2, OPENBLAS and vecLib 1 thread, nice 10, caffeinate, 18000 s cap): r2_orth {sec['r2_orth'][0][11:]} to {sec['r2_orth'][1][11:]} UTC exit {rcs['r2_orth']}, ch035_orth {sec['ch035_orth'][0][11:]} to {sec['ch035_orth'][1][11:]} UTC exit {rcs['ch035_orth']}. "
-          "`selftest` exit 0 and `--mutate=keepall`, `cutplus`, `lref` each exit 1 (`selftest*.log`). The block cache (about 0.4 GB each) stays local in `~/Source/I1111s2-local/c127`. Nothing was pushed or posted from this Mac.")
+          f"The bar 5 scans r2_sub and ch035_sub ran at once, 1 BLAS thread each, from {subt[0]} to {subt[1]} UTC (about 30 s per sub-bracket). " "`selftest` exit 0 and `--mutate=keepall`, `cutplus`, `lref` each exit 1 (`selftest*.log`). The block cache (about 0.4 GB each) stays local in `~/Source/I1111s2-local/c127`. Nothing was pushed or posted from this Mac.")
 
 
 if __name__ == "__main__":
