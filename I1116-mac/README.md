@@ -77,3 +77,10 @@ and 3e-12 but the weights |dDelta/dR| reach 4.5e5 (sum of all weights 1.1e7). Th
 (matter/ELL.md section 6: |dDelta/dF| = 1.4e6 near D 10): a 1e-11 mismatch between the state's horizon series and its
 RK continuation moves Delta by 1e-5. Two valid discretizations give backgrounds that differ along the weak valley by
 about 1e7 times their residual difference; lambda_1 follows (about -5.7 per unit Delta in the 81-point test).
+
+## diag/harm_nodes (2026-11-28 23:1x UTC): the states' harmonic spectra at the centre and the nodes
+
+`harm_nodes.py` (log `harm_nodes.log`): |c_k| / max |c| of p and psi (and the centre datum q) at the centre and the
+nodes 0.02, 0.1, 0.3, 0.6, 0.9 for the k_c 31, K35 (k_c 55) and R0 (k_c 127) states. Near the centre the k_c 55 and
+k_c 127 backgrounds carry large high harmonics (centre q: k 21 at 0.2 and 0.3, k_c at 8e-4 and 9e-4), decaying to
+1e-10 or below by x = 0.3; at k_c 31 the top harmonic is 1e-5 at the centre.
