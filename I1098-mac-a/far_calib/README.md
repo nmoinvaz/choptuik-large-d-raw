@@ -15,3 +15,10 @@ fit's own calibration, not an enclosure.
 
 The three far points under way lower the planted bar 20 to 100 times; D 100000 halves it again; spacing the gaps as
 16000 and 32000 instead of 10000 and 20000 changes it by under 15%.
+
+`tailfit/` (2026-11-28, coordinator): `tools/patch_held2.py` on D 8000's tail start (I1098-mm5/ladder/D8000/tail/start.npz,
+the resampled kfree-13 state at M 48) with harmonics 13-21 fitted, degree 3 in 1/n, to the final M 48 states at D 3214,
+4000, 4628 and 6666 (ladder_records), against D 8000's final state (`--truth`). `d8000_tail.log`: the fit's distance from
+the final values is 5.3e-18, 1.2e-18, 8.6e-19, 4.1e-17 and 2.4e-15 at k = 13, 15, 17, 19 and 21, where the start is off
+by 1.1e-12, 6.6e-11, 3.9e-12, 2.3e-13 and 1.4e-14. `d8000_tail_mutate.log`: the control exits 1 and writes no state. The
+states were in a temporary folder; the inputs are the named raw files.
