@@ -1,0 +1,12 @@
+2026-11-28 18:04:40 UTC [s2] static pins ok (worktree 8cdfa90b, ell_orth.py 2003c4e0, ell_b12rs.py a1fff74f, ell_fastm.py 3431e32e, ell_ddm.py 64c4337f, ell_dd.py 7e58fcbc, dss_ell.py 5d28c19e, ddnp.py 9b1fb195, ell_fastdd.py 237ebfdd, R0 state 90d3e655, record d1a3a641); import ellrs ok; reader results_s2.py 68a1cc2c
+2026-11-28 18:04:40 UTC [s2] results_s2.py selftest exits (plain, gap, interp, floor): 0 1 1 1 (0 1 1 1 wanted)
+2026-11-28 18:04:40 UTC [s2] i1111s2-st starts (timeout 1800 s): /home/nathan/Source/choptuik-large-d-1058b/.venv/bin/python -u ell_orth.py selftest
+2026-11-28 18:04:55 UTC [s2] i1111s2-st exit 0, 15 s;  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.50; Maximum resident set size (kbytes): 105708;
+2026-11-28 18:04:55 UTC [s2] i1111s2-st-keepall starts (timeout 1800 s): /home/nathan/Source/choptuik-large-d-1058b/.venv/bin/python -u ell_orth.py selftest --mutate=keepall
+2026-11-28 18:05:10 UTC [s2] i1111s2-st-keepall exit 1, 15 s;  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.57; Maximum resident set size (kbytes): 114300;
+2026-11-28 18:05:10 UTC [s2] i1111s2-st-cutplus starts (timeout 1800 s): /home/nathan/Source/choptuik-large-d-1058b/.venv/bin/python -u ell_orth.py selftest --mutate=cutplus
+2026-11-28 18:05:25 UTC [s2] i1111s2-st-cutplus exit 1, 15 s;  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.49; Maximum resident set size (kbytes): 102668;
+2026-11-28 18:05:25 UTC [s2] i1111s2-st-lref starts (timeout 1800 s): /home/nathan/Source/choptuik-large-d-1058b/.venv/bin/python -u ell_orth.py selftest --mutate=lref
+2026-11-28 18:05:40 UTC [s2] i1111s2-st-lref exit 1, 15 s;  Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.61; Maximum resident set size (kbytes): 116344;
+2026-11-28 18:05:40 UTC [s2] ell_orth.py selftest exit 0 (0 wanted); keepall 1, cutplus 1, lref 1 (1 wanted each)
+2026-11-28 18:05:40 UTC [s2] i1111s2-root starts (timeout 21600 s): /home/nathan/Source/choptuik-large-d-1058b/.venv/bin/python -u ell_orth.py root /home/nathan/Source/choptuik-large-d-raw-p4/I1111-dh170-s2/in/l1kc127k070w2.jsonl /home/nathan/Source/choptuik-large-d-raw-p4/I1111-dh170-s2/in/sol_l1kc127k070w2_D23.0000.npy 23.0 0.020 0.080 /home/nathan/Source/choptuik-large-d-raw-p4/I1111-dh170-s2/r0_orth.jsonl --interp=0.019:0.081:11 --b12=rust --floors=3e-5,1e-5,1e-4,1e-6,0 --lrefs=lo,hi --tol=1e-10 --cache=/home/nathan/Source/i1111s2-dh170-cache/c127r0 --tag=r0 --pin=90d3e655,d1a3a641

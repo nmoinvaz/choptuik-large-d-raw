@@ -1,0 +1,11 @@
+pass clean gap, both roots tol, interpolation ok: exit 0
+FAIL rho_at_cut 2e-6 (> 1e-6): exit 5, the root is still read
+pass rho_next 5e-4 (< 1e-3): exit 5
+pass the k_c 55 numbers (rho_at_cut 1.09e-6, rho_next 7.73e-4) read as not clean by the bars as written: exit 5
+pass a root at floor 3e-5 that is nosign: exit 4
+pass interpolation 5e-11 (> 1e-12): exit 3
+pass the job refused: exit 3
+pass no records, no refusal: exit 2 or 3 (no check line)
+pass floor 0 nosign is listed and does not fail the bars
+pass the spread of the two lambda_ref is reported
+selftest: FAIL rho_at_cut 2e-6 (> 1e-6): exit 5, the root is still read
