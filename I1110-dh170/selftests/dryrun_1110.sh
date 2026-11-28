@@ -3,6 +3,7 @@
 # fake scanner processes (processes whose command line matches the admission pattern). usage: dryrun_1110.sh SCENARIO
 #   ok       all bars pass; R3 has landed (pins_r3.txt) and its fake steps.txt gets its "[r3] secant starts" line after 15 s (the root must wait for it) and two other scanner processes run 2 to 62 s with MAXP=2 (the root must wait
 #            for a slot); the root is formed at delta 0
+#   noroot   NO_ROOT.txt exists: the driver stops after coords, DONE_1110.txt says so, no root is started
 #   nor3     R3 has not landed: the root starts at once (two other scanner processes with MAXP=2 still make it wait for a slot)
 #   resume   the previous driver's jac unit is still running (a fake unit i1110t-jac that ends after 10 s with "Exit status: 0"): the driver waits for it and goes on
 #   cap      as ok without the waits; the root fake runs long and the root's timeout CAP=20 s ends it (exit 124): partial bracket read
@@ -55,6 +56,7 @@ EOS
 chmod +x $T/fakescan.sh
 X="FAKE_R=0.1178"; MAXP=2
 case $SC in
+  noroot) echo 't5 02:40: no root on dh170' > $T/out/NO_ROOT.txt ;;
   nor3) ( sleep 2; $T/fakescan.sh 20 other1 ) & ( sleep 2; $T/fakescan.sh 20 other2 ) & export FAKE_EV=2 FAKE_N=3 ;;
   resume) touch $T/r3/DONE_r3.txt
           printf '#!/bin/bash\nsleep 10\necho "{\\"out\\": \\"x\\"}"\nprintf "\\tExit status: 0\\n"\necho x > %s/out/jac_r0.npz\n' $T > $T/fakejac.sh; chmod +x $T/fakejac.sh

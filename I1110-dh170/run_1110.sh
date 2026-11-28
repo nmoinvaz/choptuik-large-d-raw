@@ -87,6 +87,13 @@ $PY -I results_1110.py maps sol_chord035_D23.0000.map.json sol_chord034_D23.0000
 run_step $UP-coords 3600 coords.log $PY -u i1101_weakdir.py coords $OUT/svd_r0.npz $R2S chord035=$OUT/sol_chord035_D23.0000.npy; rc=$?
 [ $rc = 0 ] || stop "coords exit $rc"
 grep -hE '^(weak vectors|chord035)' coords.log > coords_chord035.txt; step "coords: $(grep -h '^chord035' coords.log | cut -c1-300)"
+# ---- 5b. no root on dh170 if NO_ROOT.txt exists (t5, 28 Nov 02:40 UTC: R3 landed; the chord state is pushed and mm5 roots it)
+if [ -f $OUT/NO_ROOT.txt ]; then
+  step "the root is not run on dh170: $(head -1 $OUT/NO_ROOT.txt | cut -c1-200)"
+  echo "$TAG DONE $(stamp) UTC, chord part only: jac, svd, chord 0.35 (bar 1), control 0.34 (bar 2), coords; the root is not run on dh170 (NO_ROOT.txt)" > DONE_$TAG.txt
+  step "done (chord part)"
+  exit 0
+fi
 # ---- 6. the root: R3's scan first (it starts only after R3's scan group has finished, see the header); memory rule; t5's cap of 14400 s
 r3_pending() {   # R3 has landed (its pins file exists) and its scan group has not finished: R3's scan goes first and the root waits (t5, 02:34 UTC)
   [ -f $R3/pins_r3.txt ] || return 1                  # not landed: the root runs (t5: R3's state lands about 10:00 to 13:00 UTC at the earliest, after the root's cap)
