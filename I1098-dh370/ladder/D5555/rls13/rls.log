@@ -1,0 +1,19 @@
+release_ls from release_ls_h11_D5555.0000.npz: D 5555, Delta 1.645760563800369433428577242263116055198, od residual
+    h13 outer 0 (qd Jacobian) starts 12:22:57 UTC
+    h13 outer 0: target |F| 1.67e-37, harmonic-13 step 5.27e-09 (969 s)
+    h13 outer 0 trial lam 1: inner NOT converged in 3 steps (|F| 3.01e-36), target |F| 3.01e-36 against 1.67e-37 (4221 s)
+  h13 outer 0: target |F| 1.67e-37 -> 1.67e-37, harmonic-13 step 5.27e-09 (full step's dDelta +3.44e-14), lam 0, Delta 1.645760563800369433428577242263116055198 (4221.3 s)
+  h13: the qd inner solve floored above the target residual 1.67e-37; harmonic 13 continues with Jacobian mode qq
+    h13 outer 1 (qq Jacobian) starts 13:33:19 UTC
+    h13 outer 1: target |F| 1.67e-37, harmonic-13 step 1.13e-08 (952 s)
+    h13 outer 1 trial lam 1: inner converged in 4 steps (|F| 5.49e-53), target |F| 3.12e-49 against 1.67e-37 (4888 s)
+  h13 outer 1: target |F| 1.67e-37 -> 3.12e-49, harmonic-13 step 1.13e-08 (full step's dDelta +6.79e-14), lam 1, Delta 1.645760563800437371164967975640635266213 (4888.5 s)
+    h13 outer 2 (qq Jacobian) starts 14:54:47 UTC, predicted end 16:16 UTC (4888 s, the last qq outer step)
+    h13 outer 2: target |F| 3.12e-49, harmonic-13 step 5.08e-16 (956 s)
+    h13 outer 2: target |F| 3.12e-49 is below --tol, but the step's dDelta -2.11e-21 is above --ddelta 1e-25: the step is taken
+    h13 outer 2 trial lam 1: inner converged in 2 steps (|F| 2.17e-64), target |F| 2.17e-64 against 3.12e-49 (2986 s)
+  h13 outer 2: target |F| 3.12e-49 -> 2.17e-64, harmonic-13 step 5.08e-16 (full step's dDelta -2.11e-21), lam 1, Delta 1.645760563800437371162859920415536003775 (2985.7 s)
+    h13 outer 3 (qq Jacobian) starts 15:44:33 UTC, predicted end 16:34 UTC (2986 s, the last qq outer step)
+    h13 outer 3: target |F| 2.17e-64, harmonic-13 step 2.16e-34 (976 s)
+  h13 outer 3: target |F| 2.17e-64, harmonic-13 step 2.16e-34, the step's dDelta +1.03e-40: released
+  the full system: qd check max |F| 9.20e-58; held -> full dDelta +5.364e-10; h13's change +6.794e-14
