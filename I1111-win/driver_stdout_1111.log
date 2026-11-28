@@ -1,0 +1,25 @@
+== 2026-11-28 11:05:56 w127_1111_driver.py: which band of the R2 to chord035 difference moves det M, k_c 127, D 23.0, lambda 0.122; checking pins
+== 2026-11-28 11:05:56 pins ok: worktree 0ee1d95d, i1101_weakdir.py 472e820d, d18_secant.py 9706e506, ell_b12rs.py a1fff74f, ell_fastm.py 3431e32e, ell_ddm.py 64c4337f, the other solver files, my ellrs build, R2 state 25ba3a91, R2 record 9111bfca, chord035 state 205b6a90, its map.json 3bed6d4d
+== 2026-11-28 11:05:56 the chord035 map has R2's step count: 8351 steps (record 8351), k_c 127, D 23.0; its |F| 3.1190e-10 (R2's record 3.1242e-10)
+== 2026-11-28 11:06:50 d18_secant.py selftest exit 0 and its controls half, norobust, nosigncheck exit 1, 1, 1; ell_b12rs.py selftest exit 0 and its controls nolam, harm exit 1, 1, as wanted (ellrs from C:/Users/nathan/Source/i1102_1025/site)
+== 2026-11-28 11:06:50 alert-only memory watcher pid 9780 (kills nothing), sampler pid 22780, keep-awake helper pid 17932 (SetThreadExecutionState until this driver, pid 26600, ends; power plan untouched)
+== 2026-11-28 11:06:50 jac: started pid 25136: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/choptuik-i1111/solver/matter/i1101_weakdir.py jac C:/Users/nathan/Source/k127d23_1111/inputs/r2_record.jsonl C:/Users/nathan/Source/k127d23_1111/inputs/r2_state.npy 23.0 C:/Users/nathan/Source/I1111-local/jac_r2.npz --pin=25ba3a91,9111bfca > C:/Users/nathan/Source/k127d23_1111/I1111-win/jac_r2.log
+== 2026-11-28 12:30:20 jac: pid 25136 ended with exit 0 after 5010 s
+== 2026-11-28 12:30:20 jac accepted: exit 0, 5010 s, J [8295, 8295], |F| 3.1236e-10, steps 8351; the tool's own line (seconds 4983.1); the record system
+== 2026-11-28 12:30:20 svd: started pid 4640: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/choptuik-i1111/solver/matter/i1101_weakdir.py svd C:/Users/nathan/Source/I1111-local/jac_r2.npz C:/Users/nathan/Source/I1111-local/svd_r2.npz > C:/Users/nathan/Source/k127d23_1111/I1111-win/svd_r2.log
+== 2026-11-28 12:32:50 svd: pid 4640 ended with exit 0 after 150 s
+== 2026-11-28 12:32:52 planted: exit 0
+== 2026-11-28 12:32:53 planted_basis: exit 1
+== 2026-11-28 12:32:54 coords: exit 0
+== 2026-11-28 12:32:54 svd accepted: exit 0, 150 s, s_max 1.597499e+02, s_min 1.562e-16; planted exit 0 and its --mutate=basis control exit 1; bands null 125, weak 3, strong 8167 of 8295 (s/s_max cuts 1e-11 and 1e-5; weakest non-null 2.359e-11)
+== 2026-11-28 12:32:54 detparts: started pid 21736: C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/choptuik-i1111/solver/matter/i1101_weakdir.py detparts C:/Users/nathan/Source/I1111-local/svd_r2.npz C:/Users/nathan/Source/k127d23_1111/inputs/r2_record.jsonl C:/Users/nathan/Source/k127d23_1111/inputs/r2_state.npy C:/Users/nathan/Source/k127d23_1111/inputs/chord035_state.npy 23.0 0.122 --b12=rust --b12_threads=4 > C:/Users/nathan/Source/k127d23_1111/I1111-win/detparts_r2.log
+== 2026-11-28 14:57:25 detparts: pid 21736 ended with exit 0 after 8670 s
+== 2026-11-28 14:57:25 band norms checked against my own V^T (dz): null 2.291077e-07, weak 9.877782e-07, strong 6.638942e-11; sqrt(sum of squares) = |dz| 1.014000e-06 to 8.4e-16; the tool's three-digit prints agree to 6e-3
+== 2026-11-28 14:57:25 detparts accepted: exit 0, 8670 s; |dz| 1.0140e-06, parts null 0.2259, weak 0.974162, strong 6.547e-05 of it
+== 2026-11-28 14:57:25 A              sign -1  ln|det| -4223.6613544310  dln 4.28e-05  robust True  |F| 3.1265e-10  1756 s  ln - ln(A) +0.000000
+== 2026-11-28 14:57:25 A + P_null     sign -1  ln|det| -4223.6622809660  dln 4.29e-05  robust True  |F| 4.1042e-10  1736 s  ln - ln(A) -0.000927
+== 2026-11-28 14:57:25 A + P_weak     sign -1  ln|det| -4223.8264997367  dln 9.79e-06  robust True  |F| 3.1272e-10  1715 s  ln - ln(A) -0.165145
+== 2026-11-28 14:57:25 A + P_strong   sign +1  ln|det| -4221.8466913539  dln 6.42e-06  robust True  |F| 3.3618e-10  1682 s  ln - ln(A) +1.814663
+== 2026-11-28 14:57:25 B              sign +1  ln|det| -4225.4904347931  dln 1.70e-04  robust True  |F| 4.8319e-10  1677 s  ln - ln(A) -1.829080
+== 2026-11-28 14:57:25 reading rule: no single part reproduces B (sign and ln|det| within 0.1)
+== 2026-11-28 14:58:35 w127_1111_driver.py done

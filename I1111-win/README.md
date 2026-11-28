@@ -73,8 +73,45 @@ One driver, `w127_1111_driver.py`, started by `Win32_Process.Create` of `conhost
 
 Driver built and dry-tested before the start (2026-11-28 11:03 to 11:10 UTC): the real dry run (pins, the four blob checks, the selftests of `d18_secant.py` and `ell_b12rs.py` with their controls) exit 0; the fake-mode tests of the driver's checks (a stand-in for each step): ok, jac exit 3 (stop), parts that do not add up (stop).
 
-Pushed 2026-11-28 11:05:43 UTC.
+**The run is done (2026-11-28 14:57:25 UTC; driver done 14:58:35 UTC).** Started 2026-11-28 11:05:56 UTC (README first pushed 11:05:50 UTC, raw 8046e24b6; driver pid 26600 under cmd 19872 / `conhost.exe --headless` 20612; the session check shows no `claude` in any chain, `session_check_driver.txt`); jac 11:06:50 to 12:30:20, svd 12:30:20 to 12:32:50 (checks to 12:32:54), detparts 12:32:54 to 14:57:25 UTC; all exits as wanted, no cap reached, no exception, no stop. **t5's ruling (hc 2026-11-28 14:57 UTC, quoted):** "thanks; ruled and posted on #1111: the strong part alone flips det M's sign as B does, so the strong band carries the root shift at k_c 127 (ln|det| is not additive so near a root; the sign is the reading). Push raw I1111-win. Then write your handover and stand by: the next l = 1 work waits for #1111 stage 2's code." t5 posted the table on #1111 (comment 7241076560, with macm3's double-double determinants); I posted nothing, to avoid a second comment.
+
+Pushed 2026-11-28 14:59:45 UTC.
 
 ## Result
 
-Not yet run.
+**jac** (exit 0, 5010 s driver, 4983.1 s the tool's; my written 3000 s, range 2000 to 4500 s: 11 % above the range). The log's record-system line, as printed: `D 23.0 k_c 127: |F| 3.1265125099e-10 (record 3.1242366894e-10), steps 8351 (record 8351): the record system`; the tool's own line: J 8295 x 8295, |F| 3.1236e-10 (the norm of the residual in `jac`), 8351 steps. Peak private 2.92 GB, cpu 9262 s.
+
+**svd** (exit 0, 150 s driver, 137.8 s the tool's; written 500 s, range 300 to 1000 s: below). s_max 1.597499e+02, s_min 1.562e-16; bands (s/s_max cuts 1e-11 and 1e-5): **null 125, weak 3, strong 8167** of 8295; the weakest non-null s/s_max 2.359e-11; the weak vectors (from the smallest) are numbers 125, 126, 127. The tool's `planted` check exits 0 (`planted PASS`) and its `--mutate=basis` control exits 1 (`planted FAIL (mutate=basis)`), as wanted. Peak private 4.88 GB. `coords` of chord035 in R2's own bands (`coords_r2.log`): |dz| 1.0140e-06, dDelta -4.2068e-07, fractions null 2.26e-01, weak 0.974140, strong 6.55e-05, weak coordinates -5.0465e-07 -8.1137e-07 +2.5043e-07; macm3's coords in R0's bands were null 0.231, weak 0.972860, strong 6.55e-05.
+
+**detparts** at lambda 0.122 (exit 0, 8670 s; written 12000 s, range 10000 to 15000 s: below; each evaluation 1677 to 1756 s against my written 2000 to 2900 s: below). The tool's three part norms (`detparts_r2.log`): null 2.291e-07, weak 9.878e-07, strong 6.639e-11. My own band norms from V^T on the stored SVD (the driver's check): null 2.291077e-07, weak 9.877782e-07, strong 6.638942e-11, and sqrt(sum of squares) equals |dz| 1.014000e-06 to 8.4e-16; the fractions of |dz| are null 0.2259, weak 0.974162, strong 6.547e-05. The table (`detparts_table.txt`, as printed; ln - ln(A) is mine):
+
+```
+A              sign -1  ln|det| -4223.6613544310  dln 4.28e-05  robust True  |F| 3.1265e-10  1756 s  ln - ln(A) +0.000000
+A + P_null     sign -1  ln|det| -4223.6622809660  dln 4.29e-05  robust True  |F| 4.1042e-10  1736 s  ln - ln(A) -0.000927
+A + P_weak     sign -1  ln|det| -4223.8264997367  dln 9.79e-06  robust True  |F| 3.1272e-10  1715 s  ln - ln(A) -0.165145
+A + P_strong   sign +1  ln|det| -4221.8466913539  dln 6.42e-06  robust True  |F| 3.3618e-10  1682 s  ln - ln(A) +1.814663
+B              sign +1  ln|det| -4225.4904347931  dln 1.70e-04  robust True  |F| 4.8319e-10  1677 s  ln - ln(A) -1.829080
+|z_B - z_A| 1.014000e-06; parts |P dz|: null 2.2910e-07 (0.2259), weak 9.8780e-07 (0.974162), strong 6.6390e-11 (6.547e-05); B - A in ln|det| -1.829080; reading rule (mine, t5 rules): no single part reproduces B (sign and ln|det| within 0.1)
+```
+
+All five cases are robust (dln 6.4e-06 to 1.7e-04 against the limit 0.1). **Hybrid signs: A -1, A + P_null -1, A + P_weak -1, A + P_strong +1, B +1.** ln|det| against A's: null -0.0009, weak -0.165, strong +1.815, B -1.829.
+
+**My reading rule (written before the run):** a part carries B - A if its sign equals B's and its ln|det| is within 0.1 of B's. Literally: no part does (the strong part has B's sign +1 and ln|det| +1.815 against B's -1.829 from A's -4223.661; the null and weak parts keep A's sign -1). The strong part alone has B's sign. **t5's ruling** (above): the strong band carries the root shift; the sign is the reading, since ln|det| is not additive so near a root.
+
+**Observations that I do not read:** (1) |F| of the five states on A's system, as printed: A 3.1265e-10, A + P_null 4.1042e-10, A + P_weak 3.1272e-10, A + P_strong 3.3618e-10, B 4.8319e-10, while macm3's `chord` log gives chord035's |F| as 3.1190e-10 on its map. The two step maps are the same segment by segment (compared with `steps_keys`/`steps_vals` of `jac_r2.npz`: all 13 segments equal, 8351 steps). I did not establish why B's |F| is larger on A's system; the tool's docstring says the system is built with `Delta_ref = z[-1]` of the state it is given (A's Delta; B's is 4.2e-7 lower), which may be the reason: my guess only. B is within the 5e-10 bar of #1110 here too. (2) The null part alone moves |F| from 3.13e-10 to 4.10e-10 although the null band is where J is below 1.6e-9 (s/s_max 1e-11 of 159.7): I do not know the cause; the table's ln|det| for it moves by 9e-4.
+
+**Cost against the estimates written before the run:**
+
+| item | written | measured |
+|---|---|---|
+| jac | about 3000 s (2000 to 4500) | 5010 s |
+| svd | about 500 s (300 to 1000) | 150 s |
+| detparts | 12000 s (10000 to 15000), 2400 s an evaluation (2000 to 2900) | 8670 s, 1677 to 1756 s an evaluation |
+| the whole run | 15500 s (3.5 to 6.5 h) | 13835 s (3.84 h) by the driver's clock, 13920 s keep-awake (11:06:50 to 14:58:50 UTC) |
+| peak private memory | jac 2 to 3 GB, svd about 5 GB, detparts 5.6 to 7 GB | 2.92 GB, 4.88 GB, 5.00 GB; peak working set (detparts) 3.88 GB; peak commit 17.5 GB |
+| cpu | not written | jac 9262 s, svd 363 s, detparts 19457 s |
+| lowest free memory | not written | 17.59 GB (sampler), 17.17 GB (alert-only watcher, 0 alerts) |
+
+Laptop CPU mean 44.9 % (13 to 100), 228 sample times with no gap over 62 s. No alert, nothing killed; the keep-awake helper held until the driver ended (13920 s, cleared with ES_CONTINUOUS, `rows/driver_keepawake.log`); the System log (Kernel-Power, Power-Troubleshooter, Kernel-Boot) shows no event in the 4.2 h before 14:59 UTC. The negative-mass `convergence.py 6` processes (pids 7564, 10820, 24560, running at 11:00 UTC) were gone when I looked at 14:59 UTC; I do not know when they ended. The driver sent its hcs at the end of jac (12:30 UTC), svd (12:32 UTC) and detparts (14:57 UTC; t5's ruling followed the last); the half-cap hcs sent at 7200 s (jac) and 14400 s (detparts) did not apply (no step ran past half its cap).
+
+The npz files stay in `C:/Users/nathan/Source/I1111-local/` (`jac_r2.npz`, `svd_r2.npz`), outside the raw clones; nothing else is withheld.

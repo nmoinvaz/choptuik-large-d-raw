@@ -1,0 +1,181 @@
+﻿# session check, 2026-11-28 11:06:56 UTC: parent chain of each pid (the given ones and their descendants) up to the first parent that is not running (pid ppid session start-UTC command); fails if 'claude' is in a chain
+
+pid 20612 (conhost.exe):
+   20612 ppid  10892 sess 1 11:05:55  conhost.exe  conhost.exe --headless cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   10892 ppid   1424 sess 0 17:21:54  WmiPrvSE.exe  
+    1424 ppid   1264 sess 0 12:09:05  svchost.exe  
+    1264 ppid   1128 sess 0 12:09:04  services.exe  
+    1128 ppid    856 sess 0 12:09:04  wininit.exe  
+  chain ends at pid 1128 (wininit.exe), parent 856 not running or not listed, 5 processes
+
+pid 19872 (cmd.exe):
+   19872 ppid  20612 sess 1 11:05:55  cmd.exe  cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   20612 ppid  10892 sess 1 11:05:55  conhost.exe  conhost.exe --headless cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   10892 ppid   1424 sess 0 17:21:54  WmiPrvSE.exe  
+    1424 ppid   1264 sess 0 12:09:05  svchost.exe  
+    1264 ppid   1128 sess 0 12:09:04  services.exe  
+    1128 ppid    856 sess 0 12:09:04  wininit.exe  
+  chain ends at pid 1128 (wininit.exe), parent 856 not running or not listed, 6 processes
+
+pid 9352 (python.exe):
+    9352 ppid  19872 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+   19872 ppid  20612 sess 1 11:05:55  cmd.exe  cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   20612 ppid  10892 sess 1 11:05:55  conhost.exe  conhost.exe --headless cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   10892 ppid   1424 sess 0 17:21:54  WmiPrvSE.exe  
+    1424 ppid   1264 sess 0 12:09:05  svchost.exe  
+    1264 ppid   1128 sess 0 12:09:04  services.exe  
+    1128 ppid    856 sess 0 12:09:04  wininit.exe  
+  chain ends at pid 1128 (wininit.exe), parent 856 not running or not listed, 7 processes
+
+pid 26600 (python.exe):
+   26600 ppid   9352 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+    9352 ppid  19872 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+   19872 ppid  20612 sess 1 11:05:55  cmd.exe  cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   20612 ppid  10892 sess 1 11:05:55  conhost.exe  conhost.exe --headless cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   10892 ppid   1424 sess 0 17:21:54  WmiPrvSE.exe  
+    1424 ppid   1264 sess 0 12:09:05  svchost.exe  
+    1264 ppid   1128 sess 0 12:09:04  services.exe  
+    1128 ppid    856 sess 0 12:09:04  wininit.exe  
+  chain ends at pid 1128 (wininit.exe), parent 856 not running or not listed, 8 processes
+
+pid 22780 (powershell.exe):
+   22780 ppid  26600 sess 1 11:06:50  powershell.exe  powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/nathan/Source/k127d23_1111/sample_driver_1111.ps1
+   26600 ppid   9352 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+    9352 ppid  19872 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+   19872 ppid  20612 sess 1 11:05:55  cmd.exe  cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   20612 ppid  10892 sess 1 11:05:55  conhost.exe  conhost.exe --headless cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   10892 ppid   1424 sess 0 17:21:54  WmiPrvSE.exe  
+    1424 ppid   1264 sess 0 12:09:05  svchost.exe  
+    1264 ppid   1128 sess 0 12:09:04  services.exe  
+    1128 ppid    856 sess 0 12:09:04  wininit.exe  
+  chain ends at pid 1128 (wininit.exe), parent 856 not running or not listed, 9 processes
+
+pid 9780 (python.exe):
+    9780 ppid  26600 sess 1 11:06:50  python.exe  C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/k127d23_1111/k127_watch_alert_1
+   26600 ppid   9352 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+    9352 ppid  19872 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+   19872 ppid  20612 sess 1 11:05:55  cmd.exe  cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   20612 ppid  10892 sess 1 11:05:55  conhost.exe  conhost.exe --headless cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   10892 ppid   1424 sess 0 17:21:54  WmiPrvSE.exe  
+    1424 ppid   1264 sess 0 12:09:05  svchost.exe  
+    1264 ppid   1128 sess 0 12:09:04  services.exe  
+    1128 ppid    856 sess 0 12:09:04  wininit.exe  
+  chain ends at pid 1128 (wininit.exe), parent 856 not running or not listed, 9 processes
+
+pid 17932 (python.exe):
+   17932 ppid  26600 sess 1 11:06:50  python.exe  C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/k127d23_1111/keepawake_1111.py 
+   26600 ppid   9352 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+    9352 ppid  19872 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+   19872 ppid  20612 sess 1 11:05:55  cmd.exe  cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   20612 ppid  10892 sess 1 11:05:55  conhost.exe  conhost.exe --headless cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   10892 ppid   1424 sess 0 17:21:54  WmiPrvSE.exe  
+    1424 ppid   1264 sess 0 12:09:05  svchost.exe  
+    1264 ppid   1128 sess 0 12:09:04  services.exe  
+    1128 ppid    856 sess 0 12:09:04  wininit.exe  
+  chain ends at pid 1128 (wininit.exe), parent 856 not running or not listed, 9 processes
+
+pid 25136 (python.exe):
+   25136 ppid  26600 sess 1 11:06:50  python.exe  C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/choptuik-i1111/solver/matter/i1
+   26600 ppid   9352 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+    9352 ppid  19872 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+   19872 ppid  20612 sess 1 11:05:55  cmd.exe  cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   20612 ppid  10892 sess 1 11:05:55  conhost.exe  conhost.exe --headless cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   10892 ppid   1424 sess 0 17:21:54  WmiPrvSE.exe  
+    1424 ppid   1264 sess 0 12:09:05  svchost.exe  
+    1264 ppid   1128 sess 0 12:09:04  services.exe  
+    1128 ppid    856 sess 0 12:09:04  wininit.exe  
+  chain ends at pid 1128 (wininit.exe), parent 856 not running or not listed, 9 processes
+
+pid 10960 (conhost.exe):
+   10960 ppid  22780 sess 1 11:06:50  conhost.exe  \??\C:\WINDOWS\system32\conhost.exe 0x4
+   22780 ppid  26600 sess 1 11:06:50  powershell.exe  powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/nathan/Source/k127d23_1111/sample_driver_1111.ps1
+   26600 ppid   9352 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+    9352 ppid  19872 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+   19872 ppid  20612 sess 1 11:05:55  cmd.exe  cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   20612 ppid  10892 sess 1 11:05:55  conhost.exe  conhost.exe --headless cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   10892 ppid   1424 sess 0 17:21:54  WmiPrvSE.exe  
+    1424 ppid   1264 sess 0 12:09:05  svchost.exe  
+    1264 ppid   1128 sess 0 12:09:04  services.exe  
+    1128 ppid    856 sess 0 12:09:04  wininit.exe  
+  chain ends at pid 1128 (wininit.exe), parent 856 not running or not listed, 10 processes
+
+pid 24420 (python.exe):
+   24420 ppid   9780 sess 1 11:06:50  python.exe  C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/k127d23_1111/k127_watch_alert_1
+    9780 ppid  26600 sess 1 11:06:50  python.exe  C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/k127d23_1111/k127_watch_alert_1
+   26600 ppid   9352 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+    9352 ppid  19872 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+   19872 ppid  20612 sess 1 11:05:55  cmd.exe  cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   20612 ppid  10892 sess 1 11:05:55  conhost.exe  conhost.exe --headless cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   10892 ppid   1424 sess 0 17:21:54  WmiPrvSE.exe  
+    1424 ppid   1264 sess 0 12:09:05  svchost.exe  
+    1264 ppid   1128 sess 0 12:09:04  services.exe  
+    1128 ppid    856 sess 0 12:09:04  wininit.exe  
+  chain ends at pid 1128 (wininit.exe), parent 856 not running or not listed, 10 processes
+
+pid 7768 (conhost.exe):
+    7768 ppid   9780 sess 1 11:06:50  conhost.exe  \??\C:\WINDOWS\system32\conhost.exe 0x4
+    9780 ppid  26600 sess 1 11:06:50  python.exe  C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/k127d23_1111/k127_watch_alert_1
+   26600 ppid   9352 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+    9352 ppid  19872 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+   19872 ppid  20612 sess 1 11:05:55  cmd.exe  cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   20612 ppid  10892 sess 1 11:05:55  conhost.exe  conhost.exe --headless cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   10892 ppid   1424 sess 0 17:21:54  WmiPrvSE.exe  
+    1424 ppid   1264 sess 0 12:09:05  svchost.exe  
+    1264 ppid   1128 sess 0 12:09:04  services.exe  
+    1128 ppid    856 sess 0 12:09:04  wininit.exe  
+  chain ends at pid 1128 (wininit.exe), parent 856 not running or not listed, 10 processes
+
+pid 20576 (python.exe):
+   20576 ppid  17932 sess 1 11:06:50  python.exe  C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/k127d23_1111/keepawake_1111.py 
+   17932 ppid  26600 sess 1 11:06:50  python.exe  C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/k127d23_1111/keepawake_1111.py 
+   26600 ppid   9352 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+    9352 ppid  19872 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+   19872 ppid  20612 sess 1 11:05:55  cmd.exe  cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   20612 ppid  10892 sess 1 11:05:55  conhost.exe  conhost.exe --headless cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   10892 ppid   1424 sess 0 17:21:54  WmiPrvSE.exe  
+    1424 ppid   1264 sess 0 12:09:05  svchost.exe  
+    1264 ppid   1128 sess 0 12:09:04  services.exe  
+    1128 ppid    856 sess 0 12:09:04  wininit.exe  
+  chain ends at pid 1128 (wininit.exe), parent 856 not running or not listed, 10 processes
+
+pid 22080 (conhost.exe):
+   22080 ppid  17932 sess 1 11:06:50  conhost.exe  \??\C:\WINDOWS\system32\conhost.exe 0x4
+   17932 ppid  26600 sess 1 11:06:50  python.exe  C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/k127d23_1111/keepawake_1111.py 
+   26600 ppid   9352 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+    9352 ppid  19872 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+   19872 ppid  20612 sess 1 11:05:55  cmd.exe  cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   20612 ppid  10892 sess 1 11:05:55  conhost.exe  conhost.exe --headless cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   10892 ppid   1424 sess 0 17:21:54  WmiPrvSE.exe  
+    1424 ppid   1264 sess 0 12:09:05  svchost.exe  
+    1264 ppid   1128 sess 0 12:09:04  services.exe  
+    1128 ppid    856 sess 0 12:09:04  wininit.exe  
+  chain ends at pid 1128 (wininit.exe), parent 856 not running or not listed, 10 processes
+
+pid 12624 (python.exe):
+   12624 ppid  25136 sess 1 11:06:50  python.exe  C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/choptuik-i1111/solver/matter/i1
+   25136 ppid  26600 sess 1 11:06:50  python.exe  C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/choptuik-i1111/solver/matter/i1
+   26600 ppid   9352 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+    9352 ppid  19872 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+   19872 ppid  20612 sess 1 11:05:55  cmd.exe  cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   20612 ppid  10892 sess 1 11:05:55  conhost.exe  conhost.exe --headless cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   10892 ppid   1424 sess 0 17:21:54  WmiPrvSE.exe  
+    1424 ppid   1264 sess 0 12:09:05  svchost.exe  
+    1264 ppid   1128 sess 0 12:09:04  services.exe  
+    1128 ppid    856 sess 0 12:09:04  wininit.exe  
+  chain ends at pid 1128 (wininit.exe), parent 856 not running or not listed, 10 processes
+
+pid 12768 (conhost.exe):
+   12768 ppid  25136 sess 1 11:06:50  conhost.exe  \??\C:\WINDOWS\system32\conhost.exe 0x4
+   25136 ppid  26600 sess 1 11:06:50  python.exe  C:/Users/nathan/Source/venv-md510/Scripts/python.exe -u C:/Users/nathan/Source/choptuik-i1111/solver/matter/i1
+   26600 ppid   9352 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+    9352 ppid  19872 sess 1 11:05:55  python.exe  C:\Users\nathan\Source\venv-md510\Scripts\python.exe  -u C:\Users\nathan\Source\k127d23_1111\w127_1111_driver.
+   19872 ppid  20612 sess 1 11:05:55  cmd.exe  cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   20612 ppid  10892 sess 1 11:05:55  conhost.exe  conhost.exe --headless cmd.exe /c C:\Users\nathan\Source\k127d23_1111\go_w127_1111.cmd
+   10892 ppid   1424 sess 0 17:21:54  WmiPrvSE.exe  
+    1424 ppid   1264 sess 0 12:09:05  svchost.exe  
+    1264 ppid   1128 sess 0 12:09:04  services.exe  
+    1128 ppid    856 sess 0 12:09:04  wininit.exe  
+  chain ends at pid 1128 (wininit.exe), parent 856 not running or not listed, 10 processes
+
+for comparison, this checker's own chain: 20340:powershell.exe <- 26168:cmd.exe <- 21532:claude.exe <- 23616:bash.exe <- 2264:bash.exe <- 17056:powershell.exe <- 9916:hc.exe ...
+claude in any chain of the run: False; Windows Terminal / OpenConsole / wt in any chain: False; a headless conhost in a chain: True

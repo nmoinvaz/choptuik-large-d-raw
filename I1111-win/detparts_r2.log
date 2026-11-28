@@ -1,0 +1,14 @@
+D 23.0 k_c 127: |F| 3.1265125099e-10 (record 3.1242366894e-10), steps 8351 (record 8351): the record system
+  part null: |P dz| 2.291e-07
+  part weak: |P dz| 9.878e-07
+  part strong: |P dz| 6.639e-11
+block 12 by ellrs (avx512, products dgemm, 4 threads)
+  A: hybrid sign -1 ln|det| -4223.6613544310 dln 4.28e-05 robust True; |F| 3.1265e-10 (1756 s)
+block 12 by ellrs (avx512, products dgemm, 4 threads)
+  A + P_null: hybrid sign -1 ln|det| -4223.6622809660 dln 4.29e-05 robust True; |F| 4.1042e-10 (1736 s)
+block 12 by ellrs (avx512, products dgemm, 4 threads)
+  A + P_weak: hybrid sign -1 ln|det| -4223.8264997367 dln 9.79e-06 robust True; |F| 3.1272e-10 (1715 s)
+block 12 by ellrs (avx512, products dgemm, 4 threads)
+  A + P_strong: hybrid sign +1 ln|det| -4221.8466913539 dln 6.42e-06 robust True; |F| 3.3618e-10 (1682 s)
+block 12 by ellrs (avx512, products dgemm, 4 threads)
+  B: hybrid sign +1 ln|det| -4225.4904347931 dln 1.70e-04 robust True; |F| 4.8319e-10 (1677 s)
