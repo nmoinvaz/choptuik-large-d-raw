@@ -31,3 +31,6 @@ Then both roots at once (run_root.sh), RAYON_NUM_THREADS=2 OPENBLAS_NUM_THREADS=
 
 ## Log
 - 2026-11-28 16:12 UTC: README written before the runs.
+- 2026-11-28 16:12:02-16:12:42 UTC steps 1 to 4 (run_chords.sh, exits_chords.txt, chord_*.log; 10 s each, all exit 0). Bar 1 PASS: (i) sol_self07 4179 steps, |F| 3.1934e-10; (ii) sol_chord05 5847 steps, |F| 3.1381e-10.
+  Bar 2 PASS (both controls fired): kappa 0.69 gives 4237 steps (not 4179), kappa 0.49 gives 5967 (not 5847).
+- 2026-11-28 16:12 UTC steps 5 and 6 launched at once (run_root.sh via common/launch_1070.py): root_self07 (0.040, 0.052) and root_chord05 (0.085, 0.105); outputs root_*.jsonl, root_*.out, root_*.exit.
