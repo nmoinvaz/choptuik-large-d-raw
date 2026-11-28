@@ -1,0 +1,19 @@
+start 2026-11-28 21:22:22 UTC
+cmd (/Users/nathan/Source/choptuik-i1117/hp_ref): form_s.py release_ls /Users/nathan/Source/raw-i1117/I1117-mm5/inputs/D1291_jump_s_D1291.0000.npz /Users/nathan/Source/raw-i1117/I1117-mm5/h5_A --harm 5 --kmax 13 --jac qd --res od --tol 1e-48 --tol_h 1e-60 --ddelta 1e-42 --threads 2 --outer 8 --inner_chord 0
+release_ls from D1291_jump_s_D1291.0000.npz: D 1291, Delta 1.651913425226958092726605139787996750193, od residual
+    h5 outer 0 (qd Jacobian) starts 21:22:22 UTC
+    h5 outer 0: target |F| 3.85e-14, harmonic-5 step 1.79e-07 (361 s)
+    h5 outer 0 trial lam 1: inner converged in 3 steps (|F| 1.62e-53), target |F| 2.33e-20 against 3.85e-14 (1702 s)
+  h5 outer 0: target |F| 3.85e-14 -> 2.33e-20, harmonic-5 step 1.79e-07 (full step's dDelta +8.90e-09), lam 1, Delta 1.651913434127519381849881339071878385994 (1701.8 s)
+    h5 outer 1 (qd Jacobian) starts 21:50:44 UTC, predicted end 22:19 UTC (1702 s, the last qd outer step)
+    h5 outer 1: target |F| 2.33e-20, harmonic-5 step 1.08e-13 (432 s)
+    h5 outer 1 trial lam 1: inner converged in 2 steps (|F| 5.38e-53), target |F| 3.55e-33 against 2.33e-20 (1331 s)
+  h5 outer 1: target |F| 2.33e-20 -> 3.55e-33, harmonic-5 step 1.08e-13 (full step's dDelta -2.40e-15), lam 1, Delta 1.651913434127516986382099128821182513947 (1331.4 s)
+    h5 outer 2 (qd Jacobian) starts 22:12:55 UTC, predicted end 22:35 UTC (1331 s, the last qd outer step)
+    h5 outer 2: target |F| 3.55e-33, harmonic-5 step 1.64e-26 (412 s)
+    h5 outer 2 trial lam 1: inner converged in 1 steps (|F| 1.12e-52), target |F| 1.12e-52 against 3.55e-33 (896 s)
+  h5 outer 2: target |F| 3.55e-33 -> 1.12e-52, harmonic-5 step 1.64e-26 (full step's dDelta +7.68e-28), lam 1, Delta 1.651913434127516986382099129589329941834 (896.1 s)
+    h5 outer 3 (qd Jacobian) starts 22:27:51 UTC, predicted end 22:42 UTC (896 s, the last qd outer step)
+    h5 outer 3: target |F| 1.12e-52, harmonic-5 step 1.44e-50 (374 s)
+  h5 outer 3: target |F| 1.12e-52, harmonic-5 step 1.44e-50, the step's dDelta +6.87e-52: released
+end 2026-11-28 22:34:05 UTC rc 0
