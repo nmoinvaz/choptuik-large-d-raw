@@ -34,3 +34,19 @@ f07a8984 (record `l1kc31r1025.jsonl` e5a87ec5); K35 `I1101-mac-weakdir/B/sol_l1k
 - `hsing.py` (log `hsing_d23.log`): at D 23 the coefficients' signs run + + - - with period 4 in k at every tau:
   the nearest singularities are at u = +-i R.
 - `phase.py` (log `phase.log`): k_c omega int_0^1 dx / (x + c_mean): 26, 41 and 80 wavelengths of the top harmonic.
+
+## planted/ (2026-11-28 21:5x UTC): `ell_coll.py planted`, code e8be7d60 (planted unchanged since 6eb3ba68 apart from the regularity bar)
+
+Flat background through the same assembly, k_c 7, E 8, P 12, u_L 0.6, K 120. Bars (matter/ELL_COLL.md section 5.1):
+every planted -(1 + j) -+ i omega (j = 0 .. 4) within 1e-8, nothing else in the box, and sigma_min / sigma_max of
+A - lam B >= 1e-10 at three non-eigenvalues. The regularity bar was added after `noK` passed the eigenvalue bar at
+n = 14.3 (its pencil is singular, sigma_min / sigma_max 5e-18), before any run on a real state.
+
+| n | mutate | max error | extra in box | min regularity | exit |
+|---|---|---|---|---|---|
+| 14.3 | none | 5.1e-12 | 0 | 4.3e-7 | 0 |
+| 14.3 | plain | 4.1 | 34 | 2.0e-15 | 1 |
+| 14.3 | noK | 9.7e-13 | 0 | 5.2e-18 | 1 |
+| 21.3 | none | 2.5e-9 | 0 | 3.1e-7 | 0 |
+| 21.3 | plain | 3.7 | 40 | 2.5e-17 | 1 |
+| 21.3 | noK | 5.2 | 40 | 1.1e-18 | 1 |
