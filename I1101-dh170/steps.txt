@@ -150,3 +150,42 @@ block 12 by ellrs (avx2, products dgemm, 1 threads)
 2026-11-28 01:01:42 UTC [r3] static pins ok (worktree d4b6b6ce, d18_secant.py 9706e506, ell_b12rs.py a1fff74f, read_lower.py 89309d3c, d185_scan_read.py 7c9d400f, results_r3.py 50c83985, scan_admit.sh e61f8891); waiting for sol_l1kc127k025mm5_D23.0000.npy and l1kc127k025mm5.jsonl in /home/nathan/Source/choptuik-large-d-raw-push origin/main I1101-mm5
 2026-11-28 01:01:42 UTC [r3] results_r3.py selftest exits (plain, tol, pred, last, sign): 0 1 1 1 1 (0 1 1 1 1 wanted)
 2026-11-28 01:01:43 UTC [r3] d18_secant.py selftest exit 0 (0 wanted); mutations half exit 1, norobust exit 1, nosigncheck exit 1 (1 wanted each)
+2026-11-28 02:44:11 UTC [r3] R3 landed: I1101-mm5/sol_l1kc127k025mm5_D23.0000.npy blob a6360ccc, I1101-mm5/l1kc127k025mm5.jsonl blob 19848ea0 (raw main 127bd5fdb), unchanged for 120 s; copied to in/; pins_r3.txt
+{"F":3.099729966077601E-10,"steps":11687,"kappa":0.25,"kc":127,"D":23.0,"u0":0.04,"l":1,"src":"l1kc127k050m3","seconds":6840}
+2026-11-28 02:44:11 UTC [r3] the re-solve's bars pass: |F| 3.099729966077601E-10, steps 11687 (11466 to 11934)
+2026-11-28 02:44:11 UTC [r3] scan starts: D 23.0, lambda 0.115,0.125,0.135,0.145, files p0.., one process per lambda, 1 thread each, nice 10, --b12=rust --b12_threads=1, at most  scanner processes at once
+2026-11-28 02:44:11 UTC [r3] lambda 0.115 (p0) started, pid 2388247, after waiting 0s for a slot
+2026-11-28 02:44:11 UTC [r3] lambda 0.125 (p1) started, pid 2388261, after waiting 0s for a slot
+2026-11-28 02:44:12 UTC [r3] lambda 0.135 (p2) started, pid 2388277, after waiting 0s for a slot
+2026-11-28 02:44:12 UTC [r3] lambda 0.145 (p3) started, pid 2388292, after waiting 0s for a slot
+2026-11-28 02:45:32 UTC [r3] record-system lines (p0..): 0 NOT, 4 of 4 ok: D 23.0 k_c 127: |F| 3.1166741411e-10 (record 3.0997299661e-10), steps 11687 (record 11687): the record system
+2026-11-28 04:38:42 UTC FROZEN by t5's order (hc 04:37 UTC 28 Nov: all runs on dh170, dh370, mm5 paused by systemd freeze; nothing resumed, restarted or rerun until t5 says). Units frozen:  i1101r3 (4 R3 scans, 0.115-0.145, started 02:44:11 UTC, no point done). Wall figures of the scan points that end after the thaw include the frozen time; score them with it subtracted.
+2026-11-28 15:37:15 UTC [r3] THAWED (t5 hc 15:36 UTC: dh170 full speed, 4-thread cap lifted). Frozen about 04:36 to 15:36 UTC (39600 s): the scan points' wall figures include it; subtract it. t5: R3's root is read as carrying ~1e-2 of scatter (#1110: a chord state's root +9.8e-3 above R2's), not as a test of p.
+2026-11-28 16:44:35 UTC [r3] lambda 0.135 exit 0
+2026-11-28 16:46:50 UTC [r3] lambda 0.145 exit 0
+2026-11-28 16:48:31 UTC [r3] lambda 0.115 exit 0
+2026-11-28 16:52:27 UTC [r3] lambda 0.125 exit 0
+D 23.0 k_c 127: |F| 3.1166741411e-10 (record 3.0997299661e-10), steps 11687 (record 11687): the record system
+block 12 by ellrs (avx2, products dgemm, 1 threads)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:04:19
+	Maximum resident set size (kbytes): 4735244
+D 23.0 k_c 127: |F| 3.1166741411e-10 (record 3.0997299661e-10), steps 11687 (record 11687): the record system
+block 12 by ellrs (avx2, products dgemm, 1 threads)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:08:15
+	Maximum resident set size (kbytes): 4733288
+D 23.0 k_c 127: |F| 3.1166741411e-10 (record 3.0997299661e-10), steps 11687 (record 11687): the record system
+block 12 by ellrs (avx2, products dgemm, 1 threads)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:00:23
+	Maximum resident set size (kbytes): 4800420
+D 23.0 k_c 127: |F| 3.1166741411e-10 (record 3.0997299661e-10), steps 11687 (record 11687): the record system
+block 12 by ellrs (avx2, products dgemm, 1 threads)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:02:38
+	Maximum resident set size (kbytes): 4734080
+2026-11-28 16:52:27 UTC [r3] scan (four points) done: 50896 s
+2026-11-28 16:52:27 UTC [r3] results_r3.py scan (four points) exit 2 (0 a bracket, 2 no robust change), results_r3.md
+2026-11-28 16:52:27 UTC [r3] no robust change in 0.115 .. 0.145: widening to 0.105 and 0.155 (t5's order), nothing further
+2026-11-28 16:52:27 UTC [r3] scan starts: D 23.0, lambda 0.105,0.155, files p4.., one process per lambda, 1 thread each, nice 10, --b12=rust --b12_threads=1, at most  scanner processes at once
+2026-11-28 16:52:27 UTC [r3] lambda 0.105 (p4) started, pid 2462421, after waiting 0s for a slot
+2026-11-28 16:52:28 UTC [r3] lambda 0.155 (p5) started, pid 2462436, after waiting 0s for a slot
+2026-11-28 16:52:48 UTC [r3] record-system lines (p4..): 0 NOT, 2 of 2 ok: D 23.0 k_c 127: |F| 3.1166741411e-10 (record 3.0997299661e-10), steps 11687 (record 11687): the record system
+2026-11-28 16:59:39 UTC [r3] four-point scan read: no robust change in 0.115-0.145 (all +, robust); widening scan 0.105, 0.155 running since 16:52:27; reported to t5 at 17:00 UTC
