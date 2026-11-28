@@ -52,4 +52,16 @@ Each .cmd also writes `root_<t>.start`, `.end` (UTC, from the clock) and `.exit`
 
 ## Results
 
-Pushed 2026-11-28 23:07:12 UTC. Not run yet.
+Pushed 2026-11-28 23:09:30 UTC.
+
+Started 2026-11-28 23:07:39 UTC (WMI, one launch call each; README first pushed 23:07 UTC, raw dbd1dbba1). The first log line of each root, at 23:07:50 to 23:07:56 UTC:
+
+| root | steps | \|F\| rebuilt here (float64) | \|F\| saved | difference | the tool's bar (1e-2) | log line | exit |
+|---|---|---|---|---|---|---|---|
+| r0ref | 4179 | 3.1961604061e-10 | 3.1991637176e-10 | 9.4e-4 | pass | the saved system | running |
+| r1ref | 5847 | 3.3055390335e-10 | 3.1316741088e-10 | 5.5e-2 | **fail** | NOT the saved system | 3 |
+| k25ref | 11687 | 3.4427328972e-10 | 3.1141262354e-10 | 1.06e-1 | **fail** | NOT the saved system | 3 |
+
+- **r1ref and k25ref stopped at once, exit 3, by the order** ("the state did not rebuild its saved system. Stop that one and report"). No evaluation ran, `root_r1ref.jsonl` and `root_k25ref.jsonl` do not exist, and no wide rerun applies (that is for exit 2). The saved |F| is the float64 residual on the Mac (`bands.F64` of the map.json, 3.1317e-10 and 3.1141e-10); the Windows rebuild of the same state on the same map gives a residual 5.5% and 10.6% larger. In quadrature the excess over the saved value is 1.06e-10 (r1ref) and 1.47e-10 (k25ref), the size of the weak band (about 1e-10). The cause is not determined: nothing else was run. AGENTS.md records that a computed plan's libm `pow` differs between macOS and Windows; whether that or the BLAS kernels cause it here is open.
+- **A slip in my launchers:** `echo %RC%> file` with RC 3 is `echo 3> file`, which redirects handle 3 and writes nothing. The `.exit` files of r1ref and k25ref were empty; I replaced them after the fact with the line they now hold (the code is inferred from the source, line 1007, not read from the process). The `go_*.cmd` here are the ones that ran. r0ref's exit code is read from the process handle by a watcher (below).
+- The 3 threads of r1ref and k25ref are free again; r0ref runs on its one thread.
