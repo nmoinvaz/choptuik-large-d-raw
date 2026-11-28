@@ -12,6 +12,7 @@ fit's own calibration, not an enclosure.
 | x23: + D 10000, 20000, 50000 | 4.0e-25 | 9.0e-25 | 5.1e-25 | 8.2e-25 | 6.4e-25 | 2.55 |
 | x24: + D 10000, 20000, 50000, 100000 | 2.4e-25 | 4.5e-25 | 2.8e-25 | 4.0e-25 | 3.3e-25 | 2.58 |
 | x24b: + D 16000, 32000, 50000, 100000 | 2.1e-25 | 4.2e-25 | 2.8e-25 | 3.9e-25 | 3.2e-25 | 2.55 |
+| x23c: + D 10000, 20000, 32000 (a fallback for D 50000; run by hand with run.sh's arguments) | 9.1e-25 | 2.6e-24 | 1.3e-24 | 2.6e-24 | 1.8e-24 | |
 
 The three far points under way lower the planted bar 20 to 100 times; D 100000 halves it again; spacing the gaps as
 16000 and 32000 instead of 10000 and 20000 changes it by under 15%.
