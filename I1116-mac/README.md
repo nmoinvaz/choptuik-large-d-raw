@@ -60,3 +60,10 @@ n = 14.3 (its pencil is singular, sigma_min / sigma_max 5e-18), before any run o
   background from the state: max|R| 5.4e-4, 4.8e-5, 1.5e-10, 1.1e-12; Delta 0.9817534210 -> 0.9817640740 (+1.07e-5);
   lam_1 2.8729458556 (the state's background at the same mesh: 2.8730068994); translation mode -4.1e-7. At 81 points
   the mesh is coarse (the state's background residual there is 5e-4), so these are not converged values.
+
+## smoke/ (2026-11-28 22:2x UTC): the condensed path at k_c 127 on R0 (90d3e655), code 557a563b
+
+`kc127_E2P12.log`: E 2, P 12 (25 points), u_L 0.06, K 100, sigma 0.08, 1 thread. A test of the code path and of the
+memory model only: 25 points cannot resolve the top harmonic's 80 wavelengths, and the spectrum shows it (nothing
+near 0.08, no translation mode). LU 1.01e8 nonzeros (10 b^2 per point), horizon map 0.18 GB, peak RSS 4.1 GB,
+147 s.
