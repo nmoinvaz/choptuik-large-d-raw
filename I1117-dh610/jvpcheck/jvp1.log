@@ -1,0 +1,21 @@
+start 2026-11-28 21:16:03 UTC
+cmd: form_s_nk.py jvpcheck /home/nathan/Source/raw-i1117/I1117-dh610/inputs/D1291_jump_s_D1291.0000.npz /home/nathan/Source/raw-i1117/I1117-dh610/jvpcheck --harm 5 --threads 2 --hexp 150,180,210,240
+jvpcheck at D1291_jump_s_D1291.0000.npz: D 1291.0, inner system of h5, L 577; od residual 45.8 s, qd Jacobian 600.7 s; columns {'p1': 0, 'c0': 33, 'n0p': 66, 'n4p': 451, 'n0m': 98, 'n4m': 483, 'n0c': 130, 'n4c': 515, 'mh': 545, 'Delta': 576}
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-i1117/hp/form_s_nk.py", line 442, in <module>
+    from octo_corrector import load_o
+             ^^^^^^
+  File "/home/nathan/Source/choptuik-i1117/hp/form_s_nk.py", line 438, in main
+    """release_ls's two systems for harmonic harm at the state in path: the inner one (kfreeze harm - 2, harm..kmax
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-i1117/hp/form_s_nk.py", line 343, in cmd_jvpcheck
+    first = info
+        ^^^^^
+  File "/home/nathan/Source/choptuik-i1117/hp/form_s_nk.py", line 134, in __call__
+    def __call__(self, u):
+             ^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-i1117/hp/form_s_nk.py", line 42, in parts_n
+    def parts_n(z, n):
+            ~~~^^^^^^
+TypeError: object of type 'numpy.float64' has no len()
+end 2026-11-28 21:26:51 UTC rc 1
