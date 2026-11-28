@@ -16,10 +16,26 @@ Code: branch `wip/i1111-stage2` of choptuik-large-d (from `wip/i1101-weakdir` 0e
 | R2 (k_c 127, D 23) | I1101-dh170/in/sol_l1kc127k035w2_D23.0000.npy | 25ba3a91 | l1kc127k035w2.jsonl | 9111bfca |
 | chord035 (k_c 127, D 23) | I1110-macm3/sol_chord035_D23.0000.npy | 205b6a90 | sol_chord035_D23.0000.map.json | 3bed6d4d |
 
-## Bars (written before the results they judge)
+## Bars
 
-1. `ell_orth.py selftest` exits 0. Each of `--mutate=keepall`, `--mutate=wrongdrop` and `--mutate=lref` exits 1.
-2. k_c 31, D 10.5: the `ell_orth` root (double-double block 12, floor 1e-7) lies within 1e-8 of `d18_secant.py run`'s hybrid det M root. At this state no combination is below the floor, so the bar compares two determinant codes (QR sweep against dd_logdet LU). Control: a floor that drops combinations (3e-3) must move the root by more than 1e-8.
-3. k_c 55, D 16, at floor 1e-7 and λ_ref the bracket's low end: |root(K35) − root(chord-all)| ≤ 1e-5. The floor was chosen from the float64 scan in the #1111 progress comment of 16:14 UTC, before these runs. Control: with floor 0 (det M) the two differ by more than 1e-5, or one has no root in the bracket. The other floors (1e-5 … 1e-9) and λ_ref at the high end are reported. The floor and λ_ref spreads are the method's systematic. They are not judged by this bar.
-4. k_c 55, D 16, plant: |root(K35 + plant) − root(K35)| ≤ 1e-6 at floor 1e-7 (the issue's stage-2 planted control). Control: det M's root (floor 0) moves by more than 1e-6, or leaves the bracket.
-5. Interpolated blocks: the check of `--interp` (and of `--b12=cheb`) stays within 1e-12 of a direct block at one extra λ. If it does not, the run refuses.
+Revised at 16:31 UTC, before any double-double k_c 55 root existed. The runs started at 16:15 used the earlier
+method and were stopped before they reached a root. On the float64 grid the earlier method (residual-floored
+combinations of decaying directions, floor 1e-7) moved its root by up to 1e-2 with λ_ref, because a combination
+weighted by 1/s turns quickly with λ. It was replaced by the tail drop of whole directions (`ell_orth.py` b9d7b880,
+docstring), and the floor went from 1e-7 to 3e-5, inside the float64 gap of ρ_max (1e-6.0 to 7.9e-4 at k_c 55).
+The bars below are the revised ones.
+
+1. `ell_orth.py selftest` exits 0. Each of `--mutate=keepall`, `--mutate=cutplus` and `--mutate=lref` exits 1.
+2. k_c 31, D 10.5: the `ell_orth` root (double-double block 12, floor 3e-5) lies within 1e-8 of `d18_secant.py run`'s
+   hybrid det M root. At this state ρ_max ≥ 1.3e-2, so nothing is dropped and the bar compares two determinant codes
+   (QR sweep against dd_logdet LU). Control: floor 0.2 drops all 31 decaying directions and must move the root by
+   more than 1e-8.
+3. k_c 55, D 16, at floor 3e-5 and λ_ref the bracket's low end: |root(K35) − root(chord-all)| ≤ 1e-5. Control: with
+   floor 0 (det M) the two differ by more than 1e-5, or one has no root in the bracket. Also reported: floors 1e-5
+   and 1e-4 (inside the gap), 1e-6 and 1e-7 (inside the near-solution band), and λ_ref at the high end and at
+   2.2450. The spreads over λ_ref and over floors inside the gap are the method's systematic and are not judged by
+   this bar.
+4. k_c 55, D 16, plant: |root(K35 + plant) − root(K35)| ≤ 1e-6 at floor 3e-5 (the issue's stage-2 planted control).
+   Control: det M's root (floor 0) moves by more than 1e-6, or leaves the bracket.
+5. Interpolated blocks: the check of `--interp` stays within 1e-12 of a direct block at one extra λ. If it does
+   not, the run refuses.
