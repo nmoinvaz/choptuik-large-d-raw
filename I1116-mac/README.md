@@ -20,3 +20,17 @@ flat problem is lambda = -(l + j), j = 0, 1, 2, ... (homogeneous polynomial solu
   (the regular horizon series to order K, scaled coefficients, continuity at 1 - uL). n = 14.3, uL 0.2, K 40:
   errors 1e-13 to 1e-7 at -1 ... -5; n = 21.3, uL 0.2: 4e-13 to 3e-6. With uL 0.05 at n = 21.3 it fails (0.07 to 0.4):
   the condition that separates the two horizon solutions has strength about uL^(Re mu).
+- `flat_rows.py` (log `flat_rows.log`): the same toy at n = 4 with six choices of the x = 0 and x = 1 rows. Scheme
+  `all` (every row collocated, no K row) is singular at every lam (sigma_min / sigma_max 4e-20 to 6e-19).
+
+## diag/ (2026-11-28 21:3x UTC): measurements of the three states that set the design
+
+Inputs (raw main, blobs by `git hash-object --no-filters`): k_c 31 `I1025-mac/out/sol_l1kc31r1025_D10.5000.npy`
+f07a8984 (record `l1kc31r1025.jsonl` e5a87ec5); K35 `I1101-mac-weakdir/B/sol_l1kc55k035m_D16.0000.npy` 9a05efa5
+(record 9dfe0d9f); R0 `I1101-dh170/in/sol_l1kc127k070w2_D23.0000.npy` 90d3e655 (record d1a3a641).
+
+- `hradius.py` (log `hradius.log`): the background's horizon series (DSSEll.ssh_series, 60 orders) and
+  |c_k|^(-1/k): radius about 0.25 (k_c 31, D 10.5), 0.17 (k_c 55, D 16), 0.09 (k_c 127, D 23).
+- `hsing.py` (log `hsing_d23.log`): at D 23 the coefficients' signs run + + - - with period 4 in k at every tau:
+  the nearest singularities are at u = +-i R.
+- `phase.py` (log `phase.log`): k_c omega int_0^1 dx / (x + c_mean): 26, 41 and 80 wavelengths of the top harmonic.
