@@ -23,3 +23,17 @@ threads at nice 10 on the Mac, code 26ea5519:
     python ell_eig_refine.py refine ... k35sgn.npy --maxit=2 --mutate=sgn      (the control; must exit 1)
 
 `k35r.log` (exit 0) and `k35sgn.log` (exit 1, the control fired), with their `_hist.json`. The states are not kept.
+
+## r1/
+
+R1 of `matter/ELL_EIG.md`: Beyn on the node-11 family at k_c 55, D 16, disc |lam - 2.24525| = 1.5e-3, N 32, p 12,
+for K35 (`k35`) and chord-all (`all`), lifts `lamind`, `none`, `size`, from the block caches
+`~/Source/i1111s2-work/c55` (9 Chebyshev nodes on [2.2435, 2.247], block 12 `fast`). Code 4caf7b3f (the subset
+weights of the interpolation check fixed; the first loop's logs, refused at 7.71e-4 by that bug, were overwritten).
+One record per run in `r1.jsonl`, the logs `r1_<state>_<lift>.log`:
+
+    python ell_eig.py disc ~/Source/i1111s2-work/c55 TAG 2.2435 2.247 9 2.24525 1.5e-3 r1.jsonl --b12=fast --lift=L --N=32 --p=12
+
+The `half_diff` values in these logs are not valid: the N/2 rule of a real family took the conjugate pairs instead
+of the even points (fixed at the commit after 87fb281a, as in multisolver#31). The eigenvalues come from the full rule
+and are not affected; no verdict uses `half_diff`.
