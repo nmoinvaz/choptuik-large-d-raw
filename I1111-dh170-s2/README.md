@@ -56,6 +56,7 @@ Environment of every unit: `PYTHONPATH=~/Source/ellrs-site-1102`, `OPENBLAS_NUM_
 - Note on bar 3, written at the start (dh170): t5's k_c 55 numbers (rho_at_cut 1.09e-6, rho_next 7.73e-4, comment 7242619356) did not meet the bar as first written for k_c 127; I told t5 at 18:09 UTC.
 - 2026-11-28 18:10 UTC: **t5's bar correction (hc 18:09 UTC, order verbatim below):** the gap bar is the ratio rho_next / rho_at_cut >= 100 with floor 3e-5 between them. `results_s2.py` changed from the absolute bar to the ratio rule while the root job ran (the driver reads it only at the end; the driver's own start-up selftest used the previous version): blob 9f541f0e, selftest exit 0, mutations `gap`, `interp`, `floor` exit 1, new planted cases (ratio 50, 99, the k_c 55 numbers = clean, floor not between); `selftests/selftest_results_s2*.txt` are the new runs. The root job is unchanged (it computes `rho_at_cut` and `rho_next` itself).
 - 2026-11-28 20:17 UTC: **result.** `i1111s2-root` ran 18:05:40 to 20:12:42 UTC, exit 0 (all ten roots tol); `results_s2.py read` exit 5 (no clean gap at floor 3e-5). Bar 1 met (5.3e-15), bar 2 read, bar 3 not met (ratio 1.68, 1.56), bar 4 none. Result section below; raw pushed from this folder.
+- 2026-11-28 20:18 UTC: raw pushed (999331d4b), #1111 comment 7245178202 posted, hc report to t5 sent 20:17:35 UTC. Nothing else runs on dh170; the floors 5e-7, 2e-5, 8.2e-4, 1e-3 (cuts 112, 116, 121, 122) wait for t5's word.
 
 ## Result (written 2026-11-28 20:17 UTC by the clock)
 
