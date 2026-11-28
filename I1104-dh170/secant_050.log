@@ -1,0 +1,33 @@
+pins: state 4a0bd00a7b955834ce9f12a6ac87fc62ec56b1ec (wanted 4a0bd00a), stub 91849104f37d5f82e971eb06675b0ed0a9e33a95 (wanted 91849104)
+D 23.125 k_c 127: |F| 2.9249492853e-10 (record 2.9170698478e-10), steps 5853 (record 5853): the record system
+bracket (0.01, 0.025), tol 5e-05, maxev 20, mode matrix fast (jac), block 12 rust, noise 1e-15, dln <= 0.1, sol_l1kc127k050dh170d23125_D23.1250.npy
+block 12 by ellrs (avx2, products dgemm, 1 threads)
+  lam 0.01 (lo): hybrid +1 ln|det| -4030.0960960686, noise [1.0, 1.0] dln None, robust True; float64 -1 -4024.6539649636 (3143 s [916, 2202, 25])
+  lam 0.025 (hi): hybrid -1 ln|det| -4026.3334556275, noise [-1.0, -1.0] dln None, robust True; float64 -1 -4025.2162790581 (3124 s [901, 2191, 32])
+  lam 0.01034042956016601 (interior): hybrid -1 ln|det| -4028.6472630101, noise [-1.0, -1.0] dln 3.19e-04, robust True; float64 -1 -4024.1774149430 (2299 s [457, 1721, 121])
+  lam 0.01006474331058035 (interior): hybrid -1 ln|det| -4033.5411647660, noise [-1.0, -1.0] dln 4.22e-02, robust True; float64 -1 -4024.4576175874 (46630 s [2470, 44106, 53])
+  lam 0.01003974331058035 (interior): hybrid +1 ln|det| -4031.1047828201, noise [1.0, 1.0] dln 3.78e-03, robust True; float64 -1 -4024.5824362320 (3748 s [1421, 2305, 22])
+root: status tol (-), bracket [0.01003974331058035, 0.01006474331058035] width 2.500e-05, signs [1.0, -1.0], det-linear 0.010062732307281328, Brent 0.01006474331058035, 5 evaluations, 52677 s
+	Command being timed: "/home/nathan/Source/choptuik-large-d-1058b/.venv/bin/python -u /home/nathan/Source/choptuik-large-d-1101k/solver/matter/d18_secant.py run /home/nathan/Source/choptuik-large-d-raw-p4/I1104-dh170/l1kc127k050dh170d23125.jsonl /home/nathan/Source/choptuik-large-d-raw-p4/I1104-dh170/sol_l1kc127k050dh170d23125_D23.1250.npy 23.125 0.01 0.025 /home/nathan/Source/choptuik-large-d-raw-p4/I1104-dh170/secant_050.jsonl --tol=5e-5 --maxev=20 --b12=rust --b12_threads=1 --ends=/home/nathan/Source/choptuik-large-d-raw-p4/I1104-dh170/scan_050_all.jsonl --pin=4a0bd00a,91849104"
+	User time (seconds): 10311.10
+	System time (seconds): 20.98
+	Percent of CPU this job got: 19%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:38:07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4759160
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4148354
+	Voluntary context switches: 4647
+	Involuntary context switches: 167947
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 192
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

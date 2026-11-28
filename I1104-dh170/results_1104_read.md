@@ -1,0 +1,4 @@
+- kappa 0.7 root (lam_lin of secant_070.jsonl): -0.041908355, final bracket (-0.0419281878235283, -0.0419031878235283); macm3's -0.0419 differs by -0.0000
+- kappa 0.5 root (lam_lin of secant_050.jsonl): 0.010062732, final bracket (0.01003974331058035, 0.01006474331058035); sign +
+- delta(23.125) = root(kappa 0.5) - root(kappa 0.7) = +5.197109e-02; range from the brackets +5.194293e-02 .. +5.199293e-02; ratio to delta(23.0) = +0.049040: 1.0598 (range 1.0592 .. 1.0602)
+- verdict: delta(23.125) equal to delta(23.0) = +0.04904 within 10%: the correction is D-independent near the zero; the kappa-corrected zero follows from one more D

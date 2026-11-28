@@ -32,3 +32,44 @@ block 12 by ellrs (avx2, products dgemm, 1 threads)
 2026-11-28 00:37:52 UTC [resolve] alive: pid 2322724 RSS 1785700 kB CPU  290% elapsed 18001 s
 2026-11-28 01:02:27 UTC [scan050] STOP: DONE_resolve.txt is not PASS
 2026-11-28 01:03:26 UTC [scan050] the STOP line above (01:02:27) came from a dry-run test of mine that started the OLD run_scan1104.sh (b8352614, no OUT override) in this folder; it stopped at its first check, no scan or other file was made; STOP_scan050.txt was moved away
+2026-11-28 01:07:52 UTC [resolve] alive: pid 2322724 RSS 772604 kB CPU  291% elapsed 19801 s
+2026-11-28 01:24:05 UTC [resolve] re-solve exit 0, wall 20774 s (0 wanted; 124 is the cap); 	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:46:13 	Maximum resident set size (kbytes): 5758792 
+2026-11-28 01:24:05 UTC [resolve] record: {"D":23.125,"kc":127,"kappa":0.5,"u0":0.04,"F":2.917069847828327E-10,"F_start":1.6317616209043747E-9,"steps":5853,"Delta":1.1780265933211245,"Delta_src":1.178026593320426,"constraint":0.0016537334191485493,"seconds":20771}; state 4a0bd00a, record 91849104
+2026-11-28 01:24:05 UTC [resolve] bars: PASS 2026-11-28 01:24:05 UTC: |F| 2.917069847828327E-10, steps 5853 (bars |F| <= 5e-10, steps 5855 +- 2%)
+2026-11-28 01:24:38 UTC [scan050] pins ok: re-solved state 4a0bd00a, record 91849104 (|F| and steps in the bars), scanner worktree f56f91d2 (d18_secant.py 2f3ee874), read_lower.py 89309d3c, results_1104.py a1dd91ba; nice 10
+2026-11-28 01:24:39 UTC [scan050] d18_secant.py selftest exit 0 (0 wanted); mutations half exit 1, norobust exit 1, nosigncheck exit 1 (1 wanted each)
+2026-11-28 01:24:39 UTC [scan050] scan starts: D 23.125, lambda -0.020,-0.005,0.010,0.025, files p0.., one process per lambda, 1 thread each, nice 10, --b12=rust --b12_threads=1, scanner processes capped by the memory rule
+2026-11-28 01:24:39 UTC [scan050] lambda -0.020 (p0) started, pid 2367241, after waiting 0s for a slot
+2026-11-28 01:24:39 UTC [scan050] lambda -0.005 (p1) started, pid 2367256, after waiting 0s for a slot
+2026-11-28 01:24:39 UTC [scan050] lambda 0.010 (p2) started, pid 2367270, after waiting 0s for a slot
+2026-11-28 01:24:39 UTC [scan050] lambda 0.025 (p3) started, pid 2367291, after waiting 0s for a slot
+2026-11-28 01:24:59 UTC [scan050] record-system lines (p0..): 0 NOT, 4 of 4 ok: D 23.125 k_c 127: |F| 2.9249492853e-10 (record 2.9170698478e-10), steps 5853 (record 5853): the record system
+2026-11-28 02:17:03 UTC [scan050] lambda 0.025 exit 0
+2026-11-28 02:17:21 UTC [scan050] lambda 0.010 exit 0
+2026-11-28 02:17:22 UTC [scan050] lambda -0.020 exit 0
+2026-11-28 02:17:28 UTC [scan050] lambda -0.005 exit 0
+D 23.125 k_c 127: |F| 2.9249492853e-10 (record 2.9170698478e-10), steps 5853 (record 5853): the record system
+block 12 by ellrs (avx2, products dgemm, 1 threads)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 52:42.76
+	Maximum resident set size (kbytes): 4735268
+D 23.125 k_c 127: |F| 2.9249492853e-10 (record 2.9170698478e-10), steps 5853 (record 5853): the record system
+block 12 by ellrs (avx2, products dgemm, 1 threads)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 52:48.48
+	Maximum resident set size (kbytes): 4733552
+D 23.125 k_c 127: |F| 2.9249492853e-10 (record 2.9170698478e-10), steps 5853 (record 5853): the record system
+block 12 by ellrs (avx2, products dgemm, 1 threads)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 52:41.96
+	Maximum resident set size (kbytes): 4733808
+D 23.125 k_c 127: |F| 2.9249492853e-10 (record 2.9170698478e-10), steps 5853 (record 5853): the record system
+block 12 by ellrs (avx2, products dgemm, 1 threads)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 52:23.44
+	Maximum resident set size (kbytes): 4863076
+2026-11-28 02:17:28 UTC [scan050] scan (four points) done: 3169 s
+2026-11-28 02:17:28 UTC [scan050] results_1104.py scan (four points) exit 0 (0 a bracket, 2 no robust change), results_050.md
+2026-11-28 02:17:28 UTC [scan050] secant starts: d18_secant.py run l1kc127k050dh170d23125.jsonl sol_l1kc127k050dh170d23125_D23.1250.npy 23.125 0.01 0.025 secant_050.jsonl --tol=5e-5 --maxev=20 --b12=rust --b12_threads=1 --ends=scan_050_all.jsonl --pin=4a0bd00a,91849104
+2026-11-28 04:38:42 UTC FROZEN by t5's order (hc 04:37 UTC 28 Nov: all runs on dh170, dh370, mm5 paused by systemd freeze; nothing resumed, restarted or rerun until t5 says). Units frozen:  i1104scan050 (secant on (0.010, 0.025) from 02:17:28 UTC, 3 of its evaluations read: ends + 0.010340 sign -, fourth running). Wall figures include the frozen time; score them with it subtracted.
+2026-11-28 15:37:16 UTC [scan050] THAWED (t5 hc 15:36 UTC, cap lifted). Frozen about 04:36 to 15:36 UTC (39600 s): secant wall figures include it; subtract it. t5 asks for the secant's root when it lands.
+2026-11-28 16:55:35 UTC [scan050] secant exit 0 (0 tol, 4 maxev or non-robust, 2 refused, 3 not the record system), 52687 s; {"status":"tol","bracket":[0.01003974331058035,0.01006474331058035],"width":0.000025000000000000716,"signs":[1.0,-1.0],"robust":[true,true],"lam_lin":0.010062732307281328,"lam_brent":0.01006474331058035,"n_eval":5}
+2026-11-28 16:55:35 UTC [scan050] results_1104.py read exit 0 (0 formed, 4 a record not read: the kappa 0.7 secant may still run)
+2026-11-28 16:55:35 UTC [scan050] done
+2026-11-28 16:58:35 UTC [scan050] README result section and post written by append_1104_final.py (result_section.md, post_1104_result.md); next: raw push, #1104 post, hc to t5
