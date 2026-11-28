@@ -67,3 +67,13 @@ n = 14.3 (its pencil is singular, sigma_min / sigma_max 5e-18), before any run o
 memory model only: 25 points cannot resolve the top harmonic's 80 wavelengths, and the spectrum shows it (nothing
 near 0.08, no translation mode). LU 1.01e8 nonzeros (10 b^2 per point), horizon map 0.18 GB, peak RSS 4.1 GB,
 147 s.
+
+## diag/deltasplit (2026-11-28 22:4x UTC, code d014d258): why the re-solved background's Delta moves by 1e-5
+
+`deltasplit.py` (log `deltasplit_kc31_E12.log`, k_c 31 state, E 12, P 12, 145 points): the first Newton step's
+Delta change, -(J^-T e_Delta) . R, split by row family. Predicted +1.002e-5 (the step gives +1.0e-5). Of it, +7.3e-6
+comes from p's continuity row at x_T and +2.3e-6 from those of psi, m and a, where the state's residual is only 3e-11
+and 3e-12 but the weights |dDelta/dR| reach 4.5e5 (sum of all weights 1.1e7). That is the weak selection of Delta
+(matter/ELL.md section 6: |dDelta/dF| = 1.4e6 near D 10): a 1e-11 mismatch between the state's horizon series and its
+RK continuation moves Delta by 1e-5. Two valid discretizations give backgrounds that differ along the weak valley by
+about 1e7 times their residual difference; lambda_1 follows (about -5.7 per unit Delta in the 81-point test).
