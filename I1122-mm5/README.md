@@ -36,6 +36,10 @@ runs. Their pooled medians and per-round ratios vary by 30% or more from round t
 carry no verdict against the 5% bar; the clean table of #1122 is the one from `I1122-macbook-air-m3`. The A and B builds
 here also ran under that load (their wall times are upper bounds).
 
-The raw state files the scripts read are in the raw repository (`I1098-mm5/ladder/D1291/tail/release_ls_h31_D1291.0000.npz`,
-`I1098-mm5/ladder/D20000/start/src/release_ls_h23_D6666.0000.npz`, octo states `I903-win2/ks_chain/leg07_D222.0000_ks240/`
-`anm_pin3_D229.0509.npz` and `I608-dh610/restart4_d6/anm_pin3_D253.3382.npz`).
+The raw state files the scripts read are in the raw repository, with their sha256:
+
+- D 1291: `I1098-mm5/ladder/D1291/tail/release_ls_h31_D1291.0000.npz` (85b03792cf36...).
+- D 6666: `I1098-dh610/ladder/D6666/tail_y/release_ls_h23_D6666.0000.npz` (ad8c0f209b22...). The scripts read the same bytes at
+  `I1098-mm5/ladder/D20000/start/src/` on mm5's clone, a path the repository does not hold.
+- Octo-double: `I903-win2/ks_chain/leg07_D222.0000_ks240/anm_pin3_D229.0509.npz` (11af88ee74fb...) and
+  `I608-dh610/restart4_d6/anm_pin3_D253.3382.npz` (6104b50389e2...).
