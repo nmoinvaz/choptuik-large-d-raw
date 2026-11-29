@@ -1,0 +1,38 @@
+diff --git a/src/series.rs b/src/series.rs
+index 7f8a461..060c017 100644
+--- a/src/series.rs
++++ b/src/series.rs
+@@ -512,6 +512,33 @@ fn mullow_pairs<S: Simd, E: Expansion<S>>(
+                 prof::add_direct(t0, la * lb);
+                 continue;
+             }
++            // profiling only: the operands of the first two pairs past the FFT tables, into MD_SERIES_OPS
++            if la + lb - 1 > 1 << LMAX_LOG2 {
++                if let Some(dir) = std::env::var_os("MD_SERIES_OPS") {
++                    static NOPS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
++                    let k = NOPS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++                    if k < 2 {
++                        let mut buf: Vec<u8> = Vec::new();
++                        for v in [x.len() as u64, y.len() as u64, E::NP as u64, o as u64, n as u64, xa.start as u64, xb.start as u64] {
++                            buf.extend_from_slice(&v.to_le_bytes());
++                        }
++                        for v in [xa.spread, xb.spread, cfg.spread, cfg.prec] {
++                            buf.extend_from_slice(&v.to_le_bytes());
++                        }
++                        for v in s.iter().chain(xa.frame.iter()).chain(xb.frame.iter()) {
++                            buf.extend_from_slice(&v.to_le_bytes());
++                        }
++                        for v in x.iter().chain(y.iter()) {
++                            for p in 0..E::NP {
++                                for z in v.part(p).to_array() {
++                                    buf.extend_from_slice(&z.to_le_bytes());
++                                }
++                            }
++                        }
++                        let _ = std::fs::write(std::path::Path::new(&dir).join(format!("pair{k}.bin")), buf);
++                    }
++                }
++            }
+             if drop == Some((ia, ib)) {
+                 continue;
+             }

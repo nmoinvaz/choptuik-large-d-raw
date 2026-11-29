@@ -28,5 +28,6 @@ Files:
 - `dump_ks21000/`, `dump_ks27918/`: the leading exponents of a few squares (side 4096 and 8192). `replay_mac.log`
   replays them on the Mac (`examples/relaxed_replay.rs` at multidouble f53d4d4: random mantissas with the dumped
   leading exponents, one thread, release). The side-8192 squares take 40 s on the Mac with 1 direct pair of 3.
+- `ops_ks27918/`: the operands (full mantissas) of two block pairs past 2^13 terms, for #1120's exact-convolution benchmark.
 - `profile.sh`, `profile2.sh`: the units (the D 20000 state's profiles at ks 27918 and 51000 follow in a later
   commit).
