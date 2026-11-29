@@ -1,0 +1,23 @@
+Sun 11/29/2026 
+11:42 AM
+51c752a series: keep only the sampled output rows in the NTT exactness test
+   Compiling multidouble v5.1.0 (C:\Users\nathan\Source\i1121\multidouble)
+    Finished `release` profile [optimized] target(s) in 2m 37s
+     Running unittests src\lib.rs (C:\Users\nathan\Source\i1121\target-native\release\deps\multidouble-a133b1cef7d5cf2c.exe)
+
+running 8 tests
+test series::tile_tests::calibrate_ntt ... ignored
+test series::tile_tests::cost_prices_ntt_pairs ... ok
+test v8::neon_check::neon_ntt_matches_portable ... ok
+test v8::neon_check::control_neon_ntt_wrong_dot_is_caught ... ok
+test series::ntt::tests::controls_are_caught ... ok
+test series::ntt::tests::exact_at_every_length ... ok
+test series::ntt::tests::controls_are_caught_at_the_widest_spread has been running for over 60 seconds
+test series::ntt::tests::exact_at_the_widest_spread has been running for over 60 seconds
+test series::ntt::tests::controls_are_caught_at_the_widest_spread ... ok
+test series::ntt::tests::exact_at_the_widest_spread ... ok
+
+test result: ok. 7 passed; 0 failed; 1 ignored; 0 measured; 72 filtered out; finished in 174.12s
+
+exit 0 
+11:48 AM
