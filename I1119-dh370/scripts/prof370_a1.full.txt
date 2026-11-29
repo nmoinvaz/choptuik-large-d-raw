@@ -1,0 +1,17 @@
+# relaxed products (HP_HORIZON_RELAXED=1) at D 20000 (S20) and D 50000 (S50) on dh370; fifth field = the run's environment; gate = expected peak GB (new: 111 KB/order per thread + 17.6 shared; win: about 87 KB/order per thread)
+# one octo-double residual (4 threads)
+new|rx_resid_new_S20_t4_ks21000|4|ks_mem.py {S}/S20.npz 21000 --threads=4 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rx_resid_new_S50_t4_ks27918|5|ks_mem.py {S}/S50.npz 27918 --threads=4 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rx_resid_new_S20_t4_ks51000|8|ks_mem.py {S}/S20.npz 51000 --threads=4 --out={OUT}|HP_HORIZON_RELAXED=1
+# horizon column tasks: one column on one thread, then T columns on T threads (the peak is the model's shared + T x per thread)
+new|rx_hz_new_S20_t1_ks21000|4|ks_memcols.py {S}/S20.npz 21000 --colids=544 --threads=1 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rx_hz_new_S20_t4_ks21000|11|ks_memcols.py {S}/S20.npz 21000 --colids=544,552,560,568 --threads=4 --out={OUT}|HP_HORIZON_RELAXED=1
+win|rx_hz_win_S20_t1_ks21000|4|ks_memcols.py {S}/S20.npz 21000 --colids=544 --threads=1 --out={OUT}|HP_HORIZON_RELAXED=1
+win|rx_hz_win_S20_t4_ks21000|9|ks_memcols.py {S}/S20.npz 21000 --colids=544,552,560,568 --threads=4 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rx_hz_new_S50_t1_ks27918|5|ks_memcols.py {S}/S50.npz 27918 --colids=544 --threads=1 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rx_hz_new_S50_t4_ks27918|14|ks_memcols.py {S}/S50.npz 27918 --colids=544,552,560,568 --threads=4 --out={OUT}|HP_HORIZON_RELAXED=1
+win|rx_hz_win_S50_t1_ks27918|4|ks_memcols.py {S}/S50.npz 27918 --colids=544 --threads=1 --out={OUT}|HP_HORIZON_RELAXED=1
+win|rx_hz_win_S50_t4_ks27918|11|ks_memcols.py {S}/S50.npz 27918 --colids=544,552,560,568 --threads=4 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rx_hz_new_S20_t1_ks51000|8|ks_memcols.py {S}/S20.npz 51000 --colids=544 --threads=1 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rx_hz_new_S20_t2_ks51000|14|ks_memcols.py {S}/S20.npz 51000 --colids=544,552 --threads=2 --out={OUT}|HP_HORIZON_RELAXED=1
+win|rx_hz_win_S20_t2_ks51000|11|ks_memcols.py {S}/S20.npz 51000 --colids=544,552 --threads=2 --out={OUT}|HP_HORIZON_RELAXED=1
