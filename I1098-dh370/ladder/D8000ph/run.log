@@ -1,2 +1,10 @@
 start 2026-11-28 19:54:14 UTC, D 8000's jump state with patched held harmonics, release_ls h5,h7, commit f398e829, tools raw a0947830c
 patch_held rc 0 19:54:14
+rls h5,h7 rc 124 03:54:15
+job rc 124 03:54:15
+# coordinator's reading (2026-11-29 05:50 UTC): the run hit its 8 h cap (rc 124) in h7's outer step 0.
+# h5: 3 outer steps (steps 7.18e-15, 6.94e-15, then released at 6.59e-28), as without the patch: the patched start is
+# not a converged held solution. Delta after h5 1.645190212271047272684905910921713029062, 7.2e-19 from D 8000's final
+# M 32 Delta (rls13, 1.645190212271047273404497925102653469013): criterion 3's bar (1e-15 after h7) is met after h5.
+# h7's first harmonic-7 step 6.91e-17 (target |F| 2.37e-33): criterion 1 (at most 1e-12) PASSES. Criterion 2 (h7 released
+# at its outer 1 check) is not determined: the cap cut h7's outer step 0.
