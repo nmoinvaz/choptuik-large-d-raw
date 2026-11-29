@@ -18,5 +18,8 @@ log names its command and kernel site; `tools/nkjob2.sh` is the wrapper.
   `form_s_nk.py jvpprec` (`jvpprec.log`, `nk_jvpprec.jsonl`): jvp_s and J v against jvp_s at 8 parts.
 - `h5_Bexact/`, `h5_Bdiff/`: criterion 8, D 1291 h5 by release_ls with `--inner nk --target nk`, the exact product
   and then the difference product, one after the other (`tools/crit8_dh610.sh`, log `crit8.log`).
+- `h5_compare.log`, `compare.jsonl`: `form_s_nk.py compare` of each against run A of I1117-mm5 (`h5_A`, copied from
+  raw for the comparison and not stored again here).
+- `cost/`: `form_s_nk.py cost`, the products' seconds interleaved under one load (`tools/cost_dh610.sh`).
 - `tools/`: the build script and its logs (`build_nk.sh`, `build_nk.log`, `build_nk_mem.log`: free -g each minute),
-  the job wrapper and the chains (`after_build.sh`, `prec_dh610.sh`, `crit8_dh610.sh`).
+  the job wrapper and the chains (`after_build.sh`, `prec_dh610.sh`, `crit8_dh610.sh`, `cost_dh610.sh`).

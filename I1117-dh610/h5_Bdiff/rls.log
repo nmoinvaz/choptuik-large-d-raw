@@ -1,0 +1,31 @@
+start 2026-11-29 02:33:54 UTC
+cmd (/home/nathan/Source/choptuik-large-d-1088a/site_nk, /home/nathan/Source/choptuik-i1117/hp): form_s.py release_ls /home/nathan/Source/raw-i1117/I1117-dh610/inputs/D1291_jump_s_D1291.0000.npz /home/nathan/Source/raw-i1117/I1117-dh610/h5_Bdiff --harm 5 --kmax 13 --jac qd --res od --tol 1e-48 --tol_h 1e-60 --ddelta 1e-42 --threads 2 --outer 8 --inner_chord 0 --inner nk --target nk --nk_jvp diff
+release_ls from D1291_jump_s_D1291.0000.npz: D 1291, Delta 1.651913425226958092726605139787996750193, od residual
+    h5 outer 0 (qd Jacobian) starts 02:33:56 UTC
+    nk: preconditioner formed (first use; kfreeze 5, h5 outer 0 target): Jacobian 815.53 s, QDLu 0.52 s
+    nk h5 outer 0 target: 2 products, |r|/|b| 3.5e-33, 45.04 s
+    h5 outer 0: target |F| 3.85e-14, harmonic-5 step 1.79e-07 (905 s)
+    nk h5 outer 0 lam 1 inner it 0: |F| 1.79e-07 -> 1.31e-14, 4 products, |dz| 1.8e-07, lam 1, 161.7 s
+    nk h5 outer 0 lam 1 inner it 1: |F| 1.31e-14 -> 5.97e-28, 7 products, |dz| 2.8e-14, lam 1, 210.1 s
+    nk h5 outer 0 lam 1 inner it 2: |F| 5.97e-28 -> 5.38e-51, 6 products, |dz| 1.7e-27, lam 1, 181.1 s
+    h5 outer 0 trial lam 1: inner converged in 3 steps (|F| 5.38e-51), target |F| 2.33e-20 against 3.85e-14 (1584 s)
+  h5 outer 0: target |F| 3.85e-14 -> 2.33e-20, harmonic-5 step 1.79e-07 (full step's dDelta +8.90e-09), lam 1, Delta 1.651913434127519381849881339071875066952 (1583.6 s)
+    h5 outer 1 (qd Jacobian) starts 03:00:19 UTC, predicted end 03:26 UTC (1584 s, the last qd outer step)
+    nk h5 outer 1 target: 6 products, |r|/|b| 8.5e-27, 241.98 s
+    h5 outer 1: target |F| 2.33e-20, harmonic-5 step 1.08e-13 (331 s)
+    nk h5 outer 1 lam 1 inner it 0: |F| 1.09e-13 -> 4.80e-27, 6 products, |dz| 1.1e-13, lam 1, 224.0 s
+    nk h5 outer 1 lam 1 inner it 1: |F| 4.80e-27 -> 5.11e-50, 6 products, |dz| 1.0e-26, lam 1, 258.9 s
+    h5 outer 1 trial lam 1: inner converged in 2 steps (|F| 5.11e-50), target |F| 3.55e-33 against 2.33e-20 (900 s)
+  h5 outer 1: target |F| 2.33e-20 -> 3.55e-33, harmonic-5 step 1.08e-13 (full step's dDelta -2.40e-15), lam 1, Delta 1.651913434127516986382099128821182513942 (899.9 s)
+    h5 outer 2 (qd Jacobian) starts 03:15:19 UTC, predicted end 03:30 UTC (900 s, the last qd outer step)
+    nk h5 outer 2 target: 6 products, |r|/|b| 3.9e-27, 217.3 s
+    h5 outer 2: target |F| 3.55e-33, harmonic-5 step 1.64e-26 (251 s)
+    nk h5 outer 2 lam 1 inner it 0: |F| 1.65e-26 -> 2.50e-50, 5 products, |dz| 1.7e-26, lam 1, 561.3 s
+    h5 outer 2 trial lam 1: inner converged in 1 steps (|F| 2.50e-50), target |F| 2.50e-50 against 3.55e-33 (961 s)
+  h5 outer 2: target |F| 3.55e-33 -> 2.50e-50, harmonic-5 step 1.64e-26 (full step's dDelta +7.68e-28), lam 1, Delta 1.651913434127516986382099129589329941834 (960.6 s)
+    h5 outer 3 (qd Jacobian) starts 03:31:20 UTC, predicted end 03:47 UTC (961 s, the last qd outer step)
+    nk h5 outer 3 target: 6 products, |r|/|b| 2.1e-28, 314.39 s
+    h5 outer 3: target |F| 2.50e-50, harmonic-5 step 8.37e-52 (388 s)
+  h5 outer 3: target |F| 2.50e-50, harmonic-5 step 8.37e-52, the step's dDelta +1.08e-48: released
+  h5 nk totals: 10 solves, 54 products, 54 jvp residuals (2159 s), preconditioner solves 1 s, 1 preconditioners formed (816 s)
+end 2026-11-29 03:37:48 UTC rc 0
