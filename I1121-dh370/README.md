@@ -1,7 +1,9 @@
-# I1121-dh370: D 50000's relaxed residual by the NTT kernel against the tiled float kernel, hp checks, profile, x86 micro-benches (#1121)
+# I1121-dh370: D 50000's and D 100000's relaxed residuals by the NTT kernel against the tiled float kernel, profiles, hp checks, x86 micro-benches (#1121)
 
-dh370 (Fedora, 12 CPUs, AVX2, `-C target-cpu=native`). Corona's radstart jobs ran beside every run (load 5 to 8 on 12
-CPUs, sampled each minute in `runs/load.log`, `runs_rep/load.log`, `prof/load.log`), so timings carry that load.
+Machine: dh370 (Fedora, i7-8700, 12 threads, 31 GB).
+
+dh370 (Fedora, 12 CPUs, AVX2, `-C target-cpu=native`). Corona's radstart jobs ran beside every run (load 4 to 9 on 12
+CPUs, sampled each minute in `runs/load.log`, `runs_rep/load.log`, `prof/load.log`, `d100k/load.log`, `prof2/load.log`), so timings carry that load.
 hp runs use 4 threads, 8 parts, `HP_HORIZON_RELAXED=1`, `nice -n 19`, state `start_kc260.npz` (D 50000, M 32, 6513 Taylor
 steps, kc 260, kfreeze 3).
 
@@ -24,7 +26,10 @@ A and N are both built with the relaxed inlining. N is not shown bit-identical t
 | `bench/` | `walk2.rs` (std-only copy of the `benches/series.rs` shapes), `walk2_thresholds.log`, `walk2_large.log`, `exp-ntt-min.diff` (scratch patch: NTT from 2^`MD_NTT_MIN_LG` terms; not in the PRs) |
 | `checks_stored_N/`, `checks_chain.log` | the hp checks against stored references (below) |
 | `build_N/`, `build_P/` | build logs, env, time, wheel sha256 |
-| `ks_runs.sh`, `ks_rep.sh`, `prof_run.sh`, `build_n.sh`, `build_p.sh`, `bench_large.sh`, `tools/` | the scripts |
+| `d100k/` | D 100000's gated start (`jump_ks100600_ph.npz`, ks 100600): `A.*`, `N.*` logs, `.time`, `*_ks100600.npz`, `compare.log`, `status`, `load.log` |
+| `prof2/` | N under a stack sampler (`eu-stack` every 10 s at ks 51000, 15 s at ks 100600): `*.stacks.gz`, `*.table.md` (the tables below), `.log`, `.time`, `status`, `load.log` |
+| `graph_time_vs_ks.py`, `data_graphs.py`, `time_vs_ks.svg` | residual time against ks, A, N and #1119's dh610 runs |
+| `ks_runs.sh`, `ks_rep.sh`, `ks_d100k.sh`, `prof_run.sh`, `prof_ks.sh`, `build_n.sh`, `build_p.sh`, `bench_large.sh`, `tools/` | the scripts (`tools/`: `ks_resid.py`, `compare.py`, `stack_sampler.sh`, `prof_stacks.py`, `prof_chain.py`) |
 
 ## Check 3 and 4: D 50000's residual, tiled (A) against NTT (N)
 
@@ -102,9 +107,98 @@ A lower threshold would cost time here and change the bits of the pairs it takes
 All as expected: `ref_compare`, `jets_compare`, `scaled_compare` exit 0; the planted-hash and `mutate_kappa` controls exit 1; the
 octo steps `octo_ST`, `octo_ST2` are byte-identical to variant A's and differ from A's `--mutate_dz 1` output.
 
+## ks 100600: D 100000's gated start (`d100k/`)
+
+State `I1098-win2/ladder/D100000/jump/jump_ks100600_ph.npz` (raw ee6bf19c, git blob 686bc6ef): D 100000, M 32, 12886 Taylor steps,
+kc 260, kfreeze 3, ks 100600. One residual each, A then N, 4 threads, 8 parts, `HP_HORIZON_RELAXED=1`, `nice -n 19`, started
+20:03:48 UTC, after the bars were posted (comment 7261768275: speed N / A at most 0.70 by wall time, exactness at most 1e-117 of max|F|).
+
+| | A (tiled) | N (NTT) | N / A |
+|---|---|---|---|
+| residual wall s | 1909.4 | 1610.1 | 0.843 |
+| user CPU s | 5340 | 4151 | 0.777 |
+| cores used (CPU / wall) | 2.80 | 2.58 | 0.92 |
+| max RSS MiB | 7876 | 10171 | 1.29 |
+| mean load (1 min) during the run | 6.56 | 6.60 | |
+
+Speed bar: 0.843 against at most 0.70, missed. The ratio is outside the 0.63 to 0.77 band set for a repeat, so the first pair decides.
+Exactness: `compare.log`, 577 entries, 93 differ, largest difference 1.236e-123 at entry 493 against max|F| 2.816e-05: ratio 4.387e-119 of
+max|F| (bar 1e-117; 1.9e9 times 2^-424 = 2.308e-128); passed. Memory: +29%.
+
+| ln(t2 / t1) / ln(ks2 / ks1) | A wall | N wall | A CPU | N CPU |
+|---|---|---|---|---|
+| 27918 to 51000 (mean of the two ks 27918 runs) | 1.57 | 1.42 | 1.29 | 1.10 |
+| 51000 to 100600 | 1.26 | 1.05 | 1.28 | 1.06 |
+| 27918 to 100600 | 1.40 | 1.22 | 1.29 | 1.08 |
+
+| N / A | wall | user CPU |
+|---|---|---|
+| ks 27918 (mean of two runs each) | 1.06 | 1.02 |
+| ks 51000 | 0.97 | 0.90 |
+| ks 100600 | 0.84 | 0.78 |
+
+A minus N in CPU is 214 s at ks 51000 and 1190 s at ks 100600. With the profile's NTT-route share (below) the levels the NTT takes
+cost about 490 s in A at ks 51000 (22% of A's CPU, cut 1.8 times) and about 2070 s at ks 100600 (39%, cut 2.35 times).
+
+`time_vs_ks.svg` graphs the wall times.
+
+## What is outside `mullow` (`prof2/`)
+
+N under a stack sampler (`tools/stack_sampler.sh`: `eu-stack -p PID` for every thread, about 0.25 s a sample), ks 51000 (state
+`start_kc260.npz`, 83 samples) and ks 100600 (118 samples). A thread is running when its leaf is not a wait (futex, condvar, yield,
+rayon's search, OpenBLAS's pool); 85% of the thread-samples are waits. The sampled runs took 886 s and 1839 s of residual against
+788 s and 1610 s unsampled (the sampling stops the process for 0.25 s a sample; the load was 7 to 8), so only the shares are used.
+`tools/prof_stacks.py` and `tools/prof_chain.py` made the tables, in full in `prof2/*.table.md`. Share of the running thread-samples
+(196 at ks 51000, 288 at ks 100600; one sigma of a share near 47% is 3.6 and 2.9 points):
+
+| where | ks 51000 | ks 100600 |
+|---|---|---|
+| inside `series::mullow`, NTT route (`pair_ntt`, `ntt::*`) | 13.8% | 21.2% |
+| inside `series::mullow`, f64 route | 39.3% | 31.6% |
+| outside `mullow` | 46.9% | 47.2% |
+| outside: hp `taylor_coeffs_s`, its own code (under `taylor_step`; `OV::dmat_apply` is on 38% and 33% of the outside stacks) | 14.8% | 16.0% |
+| outside: `Relaxed::sum`, called from hp `horizon_mob` | 13.8% | 16.3% |
+| outside: `DDLu::solve_lanes_refine_t`, from `taylor_coeffs_s` (7.7%, 7.6%) and `horizon_mob` (6.6%, 4.5%) | 14.3% | 12.2% |
+| outside: the rest (`horizon_mob`, `Relaxed::step`, `Shooting::residual`) | 4.1% | 2.8% |
+
+The share outside `mullow` is the same at both ks, 47%, and none of it goes through the NTT. The timed profile at ks 51000 (`prof/`)
+gave 45%.
+
+## The gap to #1119's times on dh610
+
+#1119's tiled residuals of the same state took 1305.7 s (ks 27918) and 4463.7 s (ks 51000) on dh610
+(`I1119-dh610/gate_d50000/d50k_new27918.log`, `d50k_new51000.log`; multidouble#209); A's took 300 to 332 s and 811.8 s here. That is
+4.0 to 4.4 times at ks 27918 and 5.5 times at ks 51000, and the log-log slope is 2.04 there against 1.48 to 1.65 here.
+
+| | A here | #1119 |
+|---|---|---|
+| state | `start_kc260.npz`, D 50000, 6513 steps, kc 260, a 124.995, max abs F 3.979e-05 | `I1098-dh610/ladder/D50000/jump/start_kc260.npz`: the same log header (D 50000, M 32, 6513 steps, kc 260, a 124.995) and max abs F; the file hashes were not compared |
+| hp | f91c9c1e | c21ba40d; the three commits between f91c9c1e and it change the multidouble pin and `ladder_record.py` only |
+| multidouble | 1613695a: 0d9c688f plus one commit relaxing 1455 `#[inline(always)]` to `#[inline]` | 09f1118 plus the tiling commit 55dacf2 (`src` equal to release/5.1), forced inlining, plus a counters patch off unless `MD_SERIES_PROFILE` |
+| build | LTO off, 16 codegen units, `target-cpu=native` | not recorded in the gate README |
+| run | 4 threads, 8 parts, `HP_HORIZON_RELAXED=1`, `nice -n 19`, one job of mine at a time, load 4 to 9 | the same flags, `nice -n 19`, load about 12 to 15 on 20 threads |
+| machine | i7-8700, 12 threads, 31 GB | i7-12700, 20 threads, 62 GB |
+| CPU time | recorded: 1015 to 1038 s (ks 27918), 2238 s (ks 51000) | not recorded |
+
+What is shown: the code differs only by the inline attributes. dh610 has the faster CPU. If the dh610 run did the same work as A's
+2238 s of CPU, it ran on about half a core on average (2238 / 4464) beside its load of 12 to 15; that is not shown, since the
+logs carry no CPU time. What is not shown: whether the inline attributes cost x86 anything on a long relaxed product. #1122's
+measurement on the M5 (NEON) puts A within 5% of its forced-inline baseline on six calls, which cannot account for 4 to 5.5 times,
+but no x86 run exists: the baseline does not build on dh370 (rustc passes 25 GB of 31, `I1122-dh370/README.md`). The check that
+settles it is one tiled residual at ks 27918 from a forced-inline build on a machine with at least 32 GB (dh610, win2), run with
+`/usr/bin/time -v` so that CPU and wall are both recorded. #1119's old-against-new ratio (4931 s against 1306 s) was taken on one
+machine in one queue and is not touched by this.
+
+## Projection to ks 190000 (not measured)
+
+From the two profiles: the share outside `mullow` stays near 47%; the share of A's CPU that the NTT takes over rises with ks
+(22%, then 39%) and the NTT cuts those levels by more (1.8, then 2.35 times). Taking 50 to 60% of A's CPU in those levels at ks
+190000 and a cut of 2.35 to 2.8 gives a CPU ratio of 0.61 to 0.71, and by wall (N uses 0.92 of A's cores) 0.66 to 0.77: about
+the 0.70 bar, not clearly under it. Extrapolating the ratios linearly in ln ks from the three measured points gives 0.66 (CPU) and
+0.72 (wall). Memory scales with ks: about 14.5 GiB for A and 18.8 GiB for N.
+
 ## Not shown
 
-- The residual of N and A at ks above 51000. The micro-benches say the gap widens with the side; the whole-run effect at D 100000
-  and D 190000 is a projection from them, not a measurement.
-- What takes the 45% of the CPU outside `mullow`.
+- Any run at ks above 100600; ks 190000 is the projection above.
+- The cause of the gap to #1119's times (above).
 - A bit-identical forced-inline build of N.

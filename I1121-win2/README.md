@@ -1,5 +1,7 @@
 # I1121-win2: `cargo test --release` of the NTT branches on a Core Ultra 7 265K, SSE2, AVX2 and portable (#1121)
 
+Machine: win2 (Windows 11 Pro, Core Ultra 7 265K, 20 cores, 96 GB).
+
 win2 (Windows 11 Pro, Intel Core Ultra 7 265K, 20 cores, 96 GB, no AVX-512), rustc 1.96.0. Each run is `cargo test --release -j1` with
 `CARGO_PROFILE_RELEASE_LTO=off`, a target directory per backend, and the backend set by `RUSTFLAGS` or a feature: SSE2 (the default
 build), AVX2 (`-C target-feature=+avx2,+fma`), portable (`--features portable`). The CPU has no AVX-512, so that backend is not run

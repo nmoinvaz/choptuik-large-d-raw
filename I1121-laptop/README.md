@@ -1,5 +1,7 @@
 # I1121-laptop: `cargo test --release` of the NTT branch on a Tiger Lake laptop, AVX-512 and AVX2 (#1121)
 
+Machine: laptop (Surface Laptop 4, Core i7-1185G7, Windows).
+
 Microsoft Surface Laptop 4 (Core i7-1185G7, 4 cores, AVX-512, Windows), `cargo test --release -j2` at BelowNormal priority beside other
 sessions, rustc as installed, `CARGO_PROFILE_RELEASE_LTO=off`. Code: nmoinvaz/multidouble `wip/i1121-ntt-series` (release/5.1 at
 0d9c688f plus the NTT commits, PR #212). Each log starts with the date, the commit and the CPU load percentage, and ends with `exit <code>`.
