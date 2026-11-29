@@ -1,5 +1,5 @@
 # machine: Core Ultra 7 265K (win2), AVX2+FMA, one thread pinned to a quiet P-core
-# build: bench/fft-variants 811e08d, fat LTO, rustc 1.96.0, spread 32, lowest CV of 2 passes of 15 runs
+# build: bench/fft-variants 60041ac sources, fat LTO, rustc 1.96.0, spread 32, lowest CV of 2 passes of 15 runs
 # load: 1.7 to 2.3 busy logical processors of 24
 machine,prec,variant,b,lg,t,q0,nq,reps,ns_cpu,cv_cpu,ns_wall,cv_wall,ns_digits,ns_fwd,ns_pointwise,ns_inv,ns_post,ns_recover,max_frac,class,checked_terms,mismatches,carry_ok,load1
 win2,dd,float16,16,13,10,7,12,15,1081.4,0.0154,1081.4,0.0154,107.2,268.1,171.7,112.6,67.1,355.9,0.0001,meas14,5,0,1,2.3

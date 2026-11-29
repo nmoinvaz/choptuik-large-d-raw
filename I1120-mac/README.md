@@ -32,3 +32,5 @@ merged rows). `fft_variants.svg` is the graph and `fft_variants_table.csv` the n
 
 Real operands are the ones of `I1120-win2/README.md` (`I1119-dh610/ops_ks27918/`, blocks of 5792 and 5879 terms, so lg
 <= 14 only).
+
+The hashes in the binary column (a27ca13, 811e08d, 236f8c0) name builds from before the history of `bench/fft-variants` was tidied. Their timed code (`fft.rs`, `ntt32.rs`, `ntt64.rs`) is that of 60041ac; only `T_MAX` and the real-operand arm of `sweep` differ. The write-up is `benches/fft_variants/RESULTS.md` on that branch of nmoinvaz/multidouble.

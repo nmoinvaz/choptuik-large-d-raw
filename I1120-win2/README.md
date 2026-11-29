@@ -48,3 +48,5 @@ first 4096 terms of each).
 so it only adds a third transform set: 1.6 to 1.8 times slower. It is not in the matrix.
 
 The graph of both machines (`fft_variants.svg`, its numbers, and its inputs) is in `I1120-mac/`; `graph-input.csv` here is the win2 half.
+
+The hashes in the binary column (a27ca13, 811e08d, 236f8c0) name builds from before the history of `bench/fft-variants` was tidied. Their timed code (`fft.rs`, `ntt32.rs`, `ntt64.rs`) is that of 60041ac; only `T_MAX` and the real-operand arm of `sweep` differ. The write-up is `benches/fft_variants/RESULTS.md` on that branch of nmoinvaz/multidouble.

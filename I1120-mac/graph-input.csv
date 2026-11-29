@@ -1,5 +1,5 @@
 # machine: Apple M5 (Mac), NEON, one thread at nice 19
-# build: bench/fft-variants, fat LTO, rustc 1.94.0, spread 32, lowest median of 6 passes of 7 to 15 runs
+# build: bench/fft-variants 60041ac sources, fat LTO, rustc 1.94.0, spread 32, lowest median of 6 passes of 7 to 15 runs
 # load: load average 10 to 112 on 10 cores, median 39, of the rows drawn
 machine,prec,variant,b,lg,t,q0,nq,reps,ns_cpu,cv_cpu,ns_wall,cv_wall,ns_digits,ns_fwd,ns_pointwise,ns_inv,ns_post,ns_recover,max_frac,class,checked_terms,mismatches,carry_ok,load1
 mac,dd,float16,16,13,10,7,12,7,2868.9,0.0665,3340.6,0.0759,222.9,738.5,567.8,393.5,83.2,887.6,0.0001,meas14,5,0,1,13.42
