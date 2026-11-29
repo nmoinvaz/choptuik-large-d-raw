@@ -17,8 +17,14 @@ sys.path.insert(0, os.getcwd())
 import form_s  # noqa: E402
 from octo_corrector import load_o  # noqa: E402
 
-pos = [a for a in sys.argv[1:] if not a.startswith("--")]
-opt = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
+pos, opt, args = [], {}, sys.argv[1:]
+while args:  # --key=value and --key value both work
+    a = args.pop(0)
+    if a.startswith("--"):
+        k, eq, v = a[2:].partition("=")
+        opt[k] = v if eq else args.pop(0)
+    else:
+        pos.append(a)
 path, kss = pos[0], [int(k) for k in pos[1].split(",")]
 thr, parts, kc = int(opt.get("threads", "18")), int(opt.get("parts", "8")), opt.get("kc")
 kf = int(opt.get("kfreeze", "0"))  # 0: the state's own
