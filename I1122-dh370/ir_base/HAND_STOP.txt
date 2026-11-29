@@ -1,0 +1,5 @@
+Baseline (hp 391215a3 over multidouble 0d9c688f) at opt-level 0 with --emit=llvm-ir, 4 jobs, 16 codegen units, nice 10,
+unit i1122-ir-base, started 15:35:04 UTC. Stopped by hand at 15:40:36 UTC (5 m 32 s) by unit_watch.sh: unit RSS 26,326,932 kB
+(25.1 GiB) in one rustc (_hpkernel), over the 25 GiB (26,214,400 kB) limit of #1122. opt-level 0 does not lower the
+baseline's memory (forced inlining still runs at opt-level 0), so no IR sizes exist for the baseline. target_base_ir holds
+12 GB of partial IR (not pushed). A's and B's IR sizes are not measured, since a ratio needs the baseline.

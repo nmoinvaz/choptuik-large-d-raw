@@ -1,0 +1,497 @@
+{
+ "file": "base_mono.gz",
+ "items": 214486,
+ "copies": 243111,
+ "multidouble_own_items": 9306,
+ "multidouble_own_copies": 12514,
+ "by_crate": {
+  "std": 115232,
+  "rayon": 30274,
+  "rayon_core": 22670,
+  "multishoot": 15502,
+  "model": 10165,
+  "multidouble": 8804,
+  "closure": 3000,
+  "field": 2564,
+  "pyo3": 1239,
+  "form_s": 1127,
+  "?": 960,
+  "hashbrown": 769
+ },
+ "by_crate_copies": {
+  "std": 133093,
+  "rayon": 34092,
+  "rayon_core": 22675,
+  "multishoot": 18272,
+  "multidouble": 11877,
+  "model": 10536,
+  "closure": 3022,
+  "field": 2590,
+  "pyo3": 1319,
+  "?": 1208,
+  "form_s": 1127,
+  "hashbrown": 797
+ },
+ "by_type_items": {
+  "Avx2": 126641,
+  "Dtn": 25964,
+  "Jet": 19926,
+  "Fun": 19854,
+  "DV": 13652,
+  "DDLu": 9189,
+  "OJet": 8488,
+  "Du": 7878,
+  "Fu": 7399,
+  "OV": 4683,
+  "Oun": 3857,
+  "Dc": 3757,
+  "QV": 3454,
+  "OD": 3413,
+  "QD": 3098,
+  "QJet": 3081,
+  "Relaxed": 2520,
+  "ODotAcc": 2168,
+  "Qu": 1711,
+  "Ou": 1615,
+  "StaircaseLu": 1442,
+  "FieldSolve": 1383,
+  "Lane": 1180,
+  "ColumnGroup": 1134,
+  "DMat": 991
+ },
+ "by_type_copies": {
+  "Avx2": 148060,
+  "Dtn": 29414,
+  "Jet": 23976,
+  "Fun": 22446,
+  "DV": 15905,
+  "OJet": 10369,
+  "DDLu": 10270,
+  "Du": 9392,
+  "Fu": 8283,
+  "OV": 5464,
+  "Dc": 4525,
+  "Oun": 4524,
+  "QV": 4054,
+  "QJet": 3789,
+  "OD": 3751,
+  "QD": 3355,
+  "Relaxed": 2667,
+  "ODotAcc": 2432,
+  "Lane": 2048,
+  "Qu": 2007,
+  "Ou": 1875,
+  "StaircaseLu": 1489,
+  "FieldSolve": 1383,
+  "V8": 1270,
+  "ColumnGroup": 1187
+ },
+ "by_backend_copies": {
+  "Avx2": 148060
+ },
+ "top_fn": [
+  [
+   "multidouble::field::cs_w_into::",
+   1792,
+   1792,
+   {
+    "Avx2": 1792,
+    "Dtn": 360,
+    "Jet": 360,
+    "Fun": 270
+   }
+  ],
+  [
+   "multidouble::field::cs_w_lane_into::",
+   1433,
+   1433,
+   {
+    "Avx2": 1433,
+    "Jet": 405,
+    "Du": 159,
+    "DV": 159
+   }
+  ],
+  [
+   "multidouble::field::cs_il_into::",
+   840,
+   840,
+   {
+    "Avx2": 840,
+    "Dtn": 420,
+    "Fun": 315,
+    "Fu": 105
+   }
+  ],
+  [
+   "multidouble::field::cs_lane_into::",
+   241,
+   375,
+   {
+    "Avx2": 241,
+    "Dtn": 60,
+    "Fun": 45,
+    "Jet": 45
+   }
+  ],
+  [
+   "multidouble::field::cs_range_into::",
+   241,
+   275,
+   {
+    "Avx2": 241,
+    "Dtn": 60,
+    "Fun": 45,
+    "Jet": 45
+   }
+  ],
+  [
+   "multidouble::field::TangentTail::done::",
+   233,
+   233,
+   {
+    "TangentTail": 233,
+    "Avx2": 233,
+    "Dtn": 60,
+    "Fun": 45
+   }
+  ],
+  [
+   "multidouble::linalg::DDLu as multidouble::field::FieldSolve::solve_lanes_jet::",
+   216,
+   216,
+   {
+    "FieldSolve": 216,
+    "Avx2": 216,
+    "DDLu": 216,
+    "Dtn": 60
+   }
+  ],
+  [
+   "multidouble::dual::Dtn as std::array::SpecArrayClone::clone::",
+   60,
+   180,
+   {
+    "Avx2": 60,
+    "Dtn": 60
+   }
+  ],
+  [
+   "multidouble::dual::Dtn as std::array::SpecArrayClone::clone::::{closure#0}",
+   60,
+   180,
+   {
+    "Avx2": 60,
+    "Dtn": 60
+   }
+  ],
+  [
+   "multidouble::field::DMat::::apply_dd::",
+   121,
+   180,
+   {
+    "DMat": 121,
+    "Avx2": 121,
+    "Jet": 45,
+    "Dc": 15
+   }
+  ],
+  [
+   "multidouble::dual::Fun as std::array::SpecArrayClone::clone::",
+   45,
+   135,
+   {
+    "Fun": 45,
+    "Avx2": 45
+   }
+  ],
+  [
+   "multidouble::dual::Fun as std::array::SpecArrayClone::clone::::{closure#0}",
+   45,
+   135,
+   {
+    "Fun": 45,
+    "Avx2": 45
+   }
+  ],
+  [
+   "multidouble::jet::Jet as std::array::SpecArrayClone::clone::",
+   45,
+   135,
+   {
+    "Jet": 45,
+    "Avx2": 45
+   }
+  ],
+  [
+   "multidouble::jet::Jet as std::array::SpecArrayClone::clone::::{closure#0}",
+   45,
+   135,
+   {
+    "Jet": 45,
+    "Avx2": 45
+   }
+  ],
+  [
+   "multidouble::field::cs_range_into::::{closure#0}",
+   120,
+   120,
+   {
+    "Avx2": 120,
+    "Dtn": 60,
+    "Fun": 45,
+    "Fu": 15
+   }
+  ],
+  [
+   "multidouble::dual::Dtn as multidouble::field::MatLane::dmat_apply::",
+   60,
+   60,
+   {
+    "MatLane": 60,
+    "Avx2": 60,
+    "Dtn": 60
+   }
+  ],
+  [
+   "multidouble::dual::Dtn as multidouble::field::MatLane::dmat_apply::::{closure#0}",
+   60,
+   60,
+   {
+    "MatLane": 60,
+    "Avx2": 60,
+    "Dtn": 60
+   }
+  ],
+  [
+   "std::iter::Map as rayon::iter::plumbing::Folder::consume_iter::some::{closure#0}}, fn(std::option::Option) -> multidouble::linalg::DDLu {std::option::Option::::unwrap} as std::iter::Iterator::next",
+   30,
+   60,
+   {
+    "DDLu": 30
+   }
+  ],
+  [
+   "multidouble::v8::::vectorize::",
+   22,
+   58,
+   {
+    "Simd": 22,
+    "Avx2": 22,
+    "OV": 8,
+    "ODotAcc": 5
+   }
+  ],
+  [
+   "multidouble::linalg::DDLu as multidouble::field::FieldSolve::solve_lanes_refine::",
+   54,
+   54,
+   {
+    "Avx2": 54,
+    "DDLu": 54,
+    "FieldSolve": 54,
+    "OV": 36
+   }
+  ],
+  [
+   "multidouble::v8::::hot::",
+   13,
+   53,
+   {
+    "Simd": 13,
+    "Avx2": 13,
+    "QV": 5,
+    "QDotAcc": 4
+   }
+  ],
+  [
+   "multidouble::jet::OJet as multidouble::dual::Lane::zero",
+   8,
+   48,
+   {
+    "OJet": 8,
+    "Lane": 8,
+    "Avx2": 8
+   }
+  ],
+  [
+   "multidouble::linalg::DDLu as multidouble::field::FieldSolve::solve_lanes_refine_t::",
+   46,
+   46,
+   {
+    "FieldSolve": 46,
+    "Avx2": 46,
+    "DDLu": 46,
+    "Oun": 8
+   }
+  ],
+  [
+   "multidouble::linalg::DDLu as multidouble::field::FieldSolve::solve_lanes_refine_t::::{closure#0}::{closure#0}",
+   46,
+   46,
+   {
+    "FieldSolve": 46,
+    "Avx2": 46,
+    "DDLu": 46,
+    "Oun": 8
+   }
+  ],
+  [
+   "std::iter::Map as multidouble::field::FieldSolve::solve_lanes_refine_t::{closure#0}::{closure#0}} as std::iter::Iterator::fold::",
+   46,
+   46,
+   {
+    "DV": 46,
+    "Avx2": 46,
+    "DDLu": 46,
+    "FieldSolve": 46
+   }
+  ],
+  [
+   "std::iter::Map as multidouble::field::FieldSolve::solve_lanes_refine_t::{closure#0}::{closure#0}} as std::iter::Iterator::for_each::",
+   46,
+   46,
+   {
+    "DV": 46,
+    "Avx2": 46,
+    "DDLu": 46,
+    "FieldSolve": 46
+   }
+  ],
+  [
+   "std::iter::Map as multidouble::field::FieldSolve::solve_lanes_refine_t::{closure#0}::{closure#0}} as std::iter::Iterator::size_hint",
+   46,
+   46,
+   {
+    "FieldSolve": 46,
+    "Avx2": 46,
+    "DDLu": 46,
+    "Oun": 8
+   }
+  ],
+  [
+   "multidouble::dual::Dc as std::array::SpecArrayClone::clone::",
+   15,
+   45,
+   {
+    "Dc": 15,
+    "Avx2": 15
+   }
+  ],
+  [
+   "multidouble::dual::Dc as std::array::SpecArrayClone::clone::::{closure#0}",
+   15,
+   45,
+   {
+    "Dc": 15,
+    "Avx2": 15
+   }
+  ],
+  [
+   "multidouble::dual::Du as std::array::SpecArrayClone::clone::",
+   15,
+   45,
+   {
+    "Du": 15,
+    "Avx2": 15
+   }
+  ],
+  [
+   "multidouble::dual::Du as std::array::SpecArrayClone::clone::::{closure#0}",
+   15,
+   45,
+   {
+    "Du": 15,
+    "Avx2": 15
+   }
+  ],
+  [
+   "multidouble::dual::Fu as std::array::SpecArrayClone::clone::",
+   15,
+   45,
+   {
+    "Fu": 15,
+    "Avx2": 15
+   }
+  ],
+  [
+   "multidouble::dual::Fu as std::array::SpecArrayClone::clone::::{closure#0}",
+   15,
+   45,
+   {
+    "Fu": 15,
+    "Avx2": 15
+   }
+  ],
+  [
+   "multidouble::dual::Fun as multidouble::field::MatLane::dmat_apply::",
+   45,
+   45,
+   {
+    "Fun": 45,
+    "MatLane": 45,
+    "Avx2": 45
+   }
+  ],
+  [
+   "multidouble::dual::Fun as multidouble::field::MatLane::dmat_apply::::{closure#0}",
+   45,
+   45,
+   {
+    "Fun": 45,
+    "MatLane": 45,
+    "Avx2": 45
+   }
+  ],
+  [
+   "multidouble::dv::DV as std::array::SpecArrayClone::clone::",
+   15,
+   45,
+   {
+    "Avx2": 15,
+    "DV": 15
+   }
+  ],
+  [
+   "multidouble::dv::DV as std::array::SpecArrayClone::clone::::{closure#0}",
+   15,
+   45,
+   {
+    "Avx2": 15,
+    "DV": 15
+   }
+  ],
+  [
+   "multidouble::jet::Jet as multidouble::field::MatLane::dmat_apply::",
+   45,
+   45,
+   {
+    "Jet": 45,
+    "MatLane": 45,
+    "Avx2": 45
+   }
+  ],
+  [
+   "multidouble::linalg::StaircaseLu::factor_control::",
+   45,
+   45,
+   {
+    "StaircaseLu": 45,
+    "Avx2": 45,
+    "Dtn": 15,
+    "Fu": 15
+   }
+  ],
+  [
+   "multidouble::linalg::StaircaseLu::factor_control::::{closure#0}",
+   45,
+   45,
+   {
+    "StaircaseLu": 45,
+    "Avx2": 45,
+    "Dtn": 15,
+    "Fu": 15
+   }
+  ]
+ ]
+}

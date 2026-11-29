@@ -1,0 +1,20 @@
+Baseline plain build (hp 391215a3 over multidouble 0d9c688f), CARGO_BUILD_JOBS=1, nice 10, low-memory recipe (LTO off, 16 CGUs),
+unit i1122-build-base-plain, started 2026-11-29 15:20:39 UTC, STOPPED BY HAND at 15:28:49 UTC (8 m 10 s) by base_watch.sh,
+the 25 GiB (26,214,400 kB) limit of the unit's summed RSS (t5, #1122). The stop killed the unit: no wheel, no site folder,
+no `time -v` summary and no exit.txt; exit 143 (SIGTERM) by construction.
+
+Its own peak is not measured: the last sample (3 s polls) was 26,514,520 kB of RSS (25.3 GiB; 27.1e9 bytes) in the single rustc
+(_hpkernel) and still rising about 2 GB per minute. MemAvailable at the stop 3.7 GB of 31.97.
+Beside it ran the stored-reference checks of A (about 1-2 GB, not in the unit's RSS).
+
+time (UTC)  unit RSS (kB)
+15:21:31       408,160
+15:23:53     6,438,188
+15:25:03    10,751,772
+15:26:24    15,757,504
+15:27:25    20,422,472
+15:28:25    25,725,304
+15:28:49    26,514,520   <- hand stop
+
+One job does not lower the peak: the 4-job instrumented baseline reached 24.9 GB in about 4 min, the 1-job one 26.5 GB in 8 min.
+rustc's own LLVM worker threads, not cargo's job count, hold the memory; the baseline needs a machine with more than 31 GB.
