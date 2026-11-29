@@ -1,0 +1,25 @@
+start 2026-11-29 04:34:54 UTC
+cmd (/Users/nathan/Source/choptuik-i1117/hp): form_s.py release_ls /Users/nathan/Source/raw-i1117/I1117-mm5/inputs/D1291_M48_release_ls_h13_D1291.0000.npz /Users/nathan/Source/raw-i1117/I1117-mm5/h15M48_B --harm 15 --kmax 23 --jac_by 15:qq --res od --tol 1e-48 --tol_h 1e-60 --ddelta 1e-42 --threads 2 --outer 8 --inner_chord 0 --inner nk --target nk --nk_jvp diff
+release_ls from D1291_M48_release_ls_h13_D1291.0000.npz: D 1291, Delta 1.651913434024554246867331076276123702739, od residual
+    h15 outer 0 (qq Jacobian) starts 04:34:55 UTC
+    nk: preconditioner formed (first use; kfreeze 15, h15 outer 0 target): Jacobian 941.55 s, QDLu 0.36 s
+    nk h15 outer 0 target: 2 products, |r|/|b| 1.7e-32, 54.25 s
+    h15 outer 0: target |F| 8.25e-41, harmonic-15 step 2.27e-10 (1024 s)
+    nk h15 outer 0 lam 1 inner it 0: |F| 2.55e-10 -> 5.50e-21, 3 products, |dz| 2.6e-10, lam 1, 108.7 s
+    nk h15 outer 0 lam 1 inner it 1: |F| 5.50e-21 -> 4.13e-42, 17 products, |dz| 2.4e-20, lam 1, 507.7 s
+    nk h15 outer 0 lam 1 inner it 2: |F| 4.13e-42 -> 2.61e-54, 17 products, |dz| 4.2e-27, lam 1, 509.4 s
+    h15 outer 0 trial lam 1: inner converged in 3 steps (|F| 2.61e-54), target |F| 2.61e-54 against 8.25e-41 (2206 s)
+  h15 outer 0: target |F| 8.25e-41 -> 2.61e-54, harmonic-15 step 2.27e-10 (full step's dDelta -1.95e-17), lam 1, Delta 1.651913434024554227381757529848109628902 (2205.7 s)
+    h15 outer 1 (qq Jacobian) starts 05:11:41 UTC, predicted end 05:48 UTC (2206 s, the last qq outer step)
+    nk h15 outer 1 target: 22 products, |r|/|b| 2.4e-32, 620.04 s
+    h15 outer 1: target |F| 2.61e-54, harmonic-15 step 5.16e-25 (649 s)
+    h15 outer 1: target |F| 2.61e-54 is below --tol, but the step's dDelta +3.45e-32 is above --ddelta 1e-42: the step is taken
+    nk h15 outer 1 lam 1 inner it 0: |F| 6.98e-25 -> 4.12e-50, 18 products, |dz| 7.0e-25, lam 1, 463.9 s
+    h15 outer 1 trial lam 1: inner converged in 1 steps (|F| 4.12e-50), target |F| 4.12e-50 against 2.61e-54 (1162 s)
+  h15 outer 1: target |F| 2.61e-54 -> 4.12e-50, harmonic-15 step 5.16e-25 (full step's dDelta +3.45e-32), lam 1, Delta 1.651913434024554227381757529848144164638 (1162.1 s)
+    h15 outer 2 (qq Jacobian) starts 05:31:03 UTC, predicted end 05:50 UTC (1162 s, the last qq outer step)
+    nk h15 outer 2 target: 23 products, |r|/|b| 4.0e-32, 634.28 s
+    h15 outer 2: target |F| 4.12e-50, harmonic-15 step 4.53e-44 (661 s)
+  h15 outer 2: target |F| 4.12e-50, harmonic-15 step 4.53e-44, the step's dDelta +4.57e-51: released
+  h15 nk totals: 7 solves, 102 products, 102 jvp residuals (2786 s), preconditioner solves 1 s, 1 preconditioners formed (942 s)
+end 2026-11-29 05:42:04 UTC rc 0

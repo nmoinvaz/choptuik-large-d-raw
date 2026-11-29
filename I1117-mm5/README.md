@@ -16,7 +16,7 @@ its release_ls hook applied to the same form_s.py (`hp`). Each run's log (`rls.l
   (chord-free), B by Newton-Krylov with the difference product, and B with `--nk_mutate delta` (the control).
 - `h7_B`: h7 by Newton-Krylov from h5_B's released state and its saved preconditioner.
 - `h13_A`, `h13_B`: criterion 3, D 1291 h13 from the h11 state; `h13_compare.log`.
-- `h15M48_A`, `h15M48_B`: D 1291 at M 48, h15 from the h13 state (running when this was written).
+- `h15M48_A`, `h15M48_B`: D 1291 at M 48, h15 from the h13 state (`--kmax 23 --jac_by 15:qq`); `h15M48_compare.log`. B ran form_s_nk.py blob 3ca4da81, whose solve records name the product; the earlier B runs ran fe585b73, the same code without that field.
 - `compare.jsonl`: `form_s_nk.py compare`'s records, one per pair.
 - Each B folder holds `nk.jsonl` (one record per Krylov solve and per Newton step) and the preconditioner saved
   beside the states (`*_pc.npz`, `*_step_pc.npz`).

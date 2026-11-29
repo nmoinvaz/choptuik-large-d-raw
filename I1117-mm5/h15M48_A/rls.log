@@ -1,0 +1,16 @@
+start 2026-11-29 02:31:54 UTC
+cmd (/Users/nathan/Source/choptuik-i1117/hp_ref): form_s.py release_ls /Users/nathan/Source/raw-i1117/I1117-mm5/inputs/D1291_M48_release_ls_h13_D1291.0000.npz /Users/nathan/Source/raw-i1117/I1117-mm5/h15M48_A --harm 15 --kmax 23 --jac_by 15:qq --res od --tol 1e-48 --tol_h 1e-60 --ddelta 1e-42 --threads 2 --outer 8 --inner_chord 0
+release_ls from D1291_M48_release_ls_h13_D1291.0000.npz: D 1291, Delta 1.651913434024554246867331076276123702739, od residual
+    h15 outer 0 (qq Jacobian) starts 02:31:54 UTC
+    h15 outer 0: target |F| 8.25e-41, harmonic-15 step 2.27e-10 (1055 s)
+    h15 outer 0 trial lam 1: inner converged in 3 steps (|F| 2.61e-54), target |F| 2.61e-54 against 8.25e-41 (4264 s)
+  h15 outer 0: target |F| 8.25e-41 -> 2.61e-54, harmonic-15 step 2.27e-10 (full step's dDelta -1.95e-17), lam 1, Delta 1.651913434024554227381757529848109628902 (4263.8 s)
+    h15 outer 1 (qq Jacobian) starts 03:42:58 UTC, predicted end 04:54 UTC (4264 s, the last qq outer step)
+    h15 outer 1: target |F| 2.61e-54, harmonic-15 step 5.16e-25 (1043 s)
+    h15 outer 1: target |F| 2.61e-54 is below --tol, but the step's dDelta +3.45e-32 is above --ddelta 1e-42: the step is taken
+    h15 outer 1 trial lam 1: inner converged in 1 steps (|F| 4.12e-50), target |F| 4.12e-50 against 2.61e-54 (2140 s)
+  h15 outer 1: target |F| 2.61e-54 -> 4.12e-50, harmonic-15 step 5.16e-25 (full step's dDelta +3.45e-32), lam 1, Delta 1.651913434024554227381757529848144164638 (2140.3 s)
+    h15 outer 2 (qq Jacobian) starts 04:18:38 UTC, predicted end 04:54 UTC (2140 s, the last qq outer step)
+    h15 outer 2: target |F| 4.12e-50, harmonic-15 step 7.24e-50 (976 s)
+  h15 outer 2: target |F| 4.12e-50, harmonic-15 step 7.24e-50, the step's dDelta +8.07e-58: released
+end 2026-11-29 04:34:54 UTC rc 0
