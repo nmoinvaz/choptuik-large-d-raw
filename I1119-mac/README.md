@@ -26,3 +26,22 @@ underflowed its operands to zero and is not kept.)
 
 Files: `relaxed_profile_256_4096.log`, `relaxed_profile_8192.log` (run `relaxed_profile --min 256 --max 4096` and
 `--min 8192 --max 8192`), `summarize.py` (the table).
+
+## bound/: the digit width of the float FFT against its length (#1119 step 2)
+
+Apple M5, release build, `bound/model` (a scalar copy of multidouble's `series::pair`: digits to the inverse FFT,
+octo-double 424 bits, exponent spread 128 bits, digits of `b` bits, t digits per coefficient as `plan()` takes them)
+against an exact Goldilocks NTT. Input: every digit at full magnitude 2^(b-1), the same slab in all t digits, y the
+reverse of x so that the output at la - 1 adds |.| of every term, la = lb = L/2, eight sign patterns (flat, alternating,
+squares of 8, 64 and L/4, random, chirp, Rudin-Shapiro). `max|z-c|` is the largest distance of an inverse value to
+the exact integer; the runtime check rejects a pair at 1/4, and a value at 1/2 or more rounds to the wrong integer.
+
+- `sweep_h128.log`: 672 rows, L = 2^12 to 2^17, b = 16 to 10, libm twiddles and double-double twiddles (`--exact-tw`,
+  `sin_cos` of the crate's DD rounded to f64). Run as `fftmodel --m 12,..,17 --b 16,..,10 --h 128 [--exact-tw]`.
+- `fft_bound.py`: the proved bound B(L, b) (round to nearest, fma, no over- or underflow; twiddle error 5.66 u for
+  libm and 0.71 u for DD tables). `--check sweep_h128.log` asserts every row is below its bound: 672 of 672
+  (`check.txt`). `bound_table.txt` is B for spread 128 and 32.
+- `summarize_sweep.py` (`sweep_summary.txt`): worst `max|z-c|` over the patterns beside B; `widths.py`
+  (`widths.txt`): the widest b with B below 1/4 and 3/4, and with the measured worst below 1/8 and 1/4.
+- `cost_model.py` (`cost_model.txt`): `pair_cost` of multidouble per product term for each width, against the
+  4096-tiles.
