@@ -51,4 +51,6 @@ time on a shared machine (load average about 12 to 15). Old: multidouble 09f1118
 - `d50k_new51000.log`, `d50k_new51000_ks51000.npz`: the new build at ks 51000 (no old-build run at that ks). From ks 27918
   to 51000 (1.827 times) the residual takes 3.419 times as long: exponent 2.04, 0.0468 to 0.0875 s per order. The
   machine was shared, so the load was not the same in the two runs.
+- `graph_time_vs_ks.py`, `data_graphs.py`, `time_vs_ks.svg`: residual time against ks for the runs above and the D 6666 pair
+  (`../d6666_ks8600/`, no tiles, bit-identical). `python3 graph_time_vs_ks.py` prints the table and rewrites the SVG.
 - Step 3's memory profile follows in later commits.
