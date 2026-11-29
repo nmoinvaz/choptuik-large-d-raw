@@ -84,3 +84,10 @@ about 1e7 times their residual difference; lambda_1 follows (about -5.7 per unit
 nodes 0.02, 0.1, 0.3, 0.6, 0.9 for the k_c 31, K35 (k_c 55) and R0 (k_c 127) states. Near the centre the k_c 55 and
 k_c 127 backgrounds carry large high harmonics (centre q: k 21 at 0.2 and 0.3, k_c at 8e-4 and 9e-4), decaying to
 1e-10 or below by x = 0.3; at k_c 31 the top harmonic is 1e-5 at the centre.
+
+## diag/series_vs_rk (2026-11-29 00:1x UTC): how far K35's float64 horizon series can be trusted
+
+`series_vs_rk.py l1kc55k035m.jsonl sol_l1kc55k035m_D16.0000.npy 16.0` (log `series_vs_rk_k35.log`): DSSEll's horizon
+series (K terms) summed at u against RK4 from the series at u0 = 0.04 (4 times the frozen step density). Agreement
+to 5e-12 at u 0.10 for K >= 80, but 6.8e-9 at u 0.12 for K 80 and 110 alike, and worse beyond: the float64 series
+is good to u about 0.10 at D 16. The horizon element's u_L 0.12 run (lambda_1 3.1e-4 above u_L 0.10's) used it.
