@@ -52,16 +52,33 @@ Each .cmd also writes `root_<t>.start`, `.end` (UTC, from the clock) and `.exit`
 
 ## Results
 
-Pushed 2026-11-28 23:09:30 UTC.
+**Status: stopped by the coordinator at 2026-11-29 02:40:02 UTC (date -u) because R3 failed its bar, so R4 stops by its rule (t5's hc). The last bracket reached by r0ref is [0.03498106371373297 (+1), 0.04892302003002495 (-1)], width 1.394e-02, all six evaluations robust. No root was determined and no final record was written.** r1ref and k25ref had been refused at the first line (exit 3, below); nothing is running.
+
+Pushed 2026-11-29 02:40:47 UTC.
 
 Started 2026-11-28 23:07:39 UTC (WMI, one launch call each; README first pushed 23:07 UTC, raw dbd1dbba1). The first log line of each root, at 23:07:50 to 23:07:56 UTC:
 
 | root | steps | \|F\| rebuilt here (float64) | \|F\| saved | difference | the tool's bar (1e-2) | log line | exit |
 |---|---|---|---|---|---|---|---|
-| r0ref | 4179 | 3.1961604061e-10 | 3.1991637176e-10 | 9.4e-4 | pass | the saved system | running |
+| r0ref | 4179 | 3.1961604061e-10 | 3.1991637176e-10 | 9.4e-4 | pass | the saved system | killed at 02:40:02 UTC (no code captured) |
 | r1ref | 5847 | 3.3055390335e-10 | 3.1316741088e-10 | 5.5e-2 | **fail** | NOT the saved system | 3 |
 | k25ref | 11687 | 3.4427328972e-10 | 3.1141262354e-10 | 1.06e-1 | **fail** | NOT the saved system | 3 |
 
 - **r1ref and k25ref stopped at once, exit 3, by the order** ("the state did not rebuild its saved system. Stop that one and report"). No evaluation ran, `root_r1ref.jsonl` and `root_k25ref.jsonl` do not exist, and no wide rerun applies (that is for exit 2). The saved |F| is the float64 residual on the Mac (`bands.F64` of the map.json, 3.1317e-10 and 3.1141e-10); the Windows rebuild of the same state on the same map gives a residual 5.5% and 10.6% larger. In quadrature the excess over the saved value is 1.06e-10 (r1ref) and 1.47e-10 (k25ref), the size of the weak band (about 1e-10). The cause is not determined: nothing else was run. AGENTS.md records that a computed plan's libm `pow` differs between macOS and Windows; whether that or the BLAS kernels cause it here is open.
-- **A slip in my launchers:** `echo %RC%> file` with RC 3 is `echo 3> file`, which redirects handle 3 and writes nothing. The `.exit` files of r1ref and k25ref were empty; I replaced them after the fact with the line they now hold (the code is inferred from the source, line 1007, not read from the process). The `go_*.cmd` here are the ones that ran. r0ref's exit code is read from the process handle by a watcher (below).
-- The 3 threads of r1ref and k25ref are free again; r0ref runs on its one thread.
+- **A slip in my launchers:** `echo %RC%> file` with RC 3 is `echo 3> file`, which redirects handle 3 and writes nothing. The `.exit` files of r1ref and k25ref were empty; I replaced them after the fact with the line they now hold (the code is inferred from the source, line 1007, not read from the process). The `go_*.cmd` here are the ones that ran. r0ref's `.exit` is not from the .cmd either: the .cmd was killed with the tree, so it wrote no `.end`; a watcher on the process handle read no exit code from the killed process (its output was empty), so the file says that and the stop time.
+- The 3 threads of r1ref and k25ref were free from 23:08 UTC; r0ref ran on its one thread until it was stopped.
+
+### r0ref's evaluations (23:07:39 to 02:40:02 UTC, 12743 s; `root_r0ref.jsonl`, `root_r0ref.log`)
+
+Hybrid sign of det M, robust in every row, tol 1e-6 not reached. Seconds are each evaluation's own time (1659 to 2033 s, 28 to 34 min against my estimate of 25 to 40 min); the seventh evaluation had run 1681 s when the tree was killed and is lost.
+
+| # | λ | role | sign | ln\|det\| | dln | seconds |
+|---|---|---|---|---|---|---|
+| 1 | 0.02 | lo | +1 | -3895.8601496239 | 7.88e-07 | 1874 |
+| 2 | 0.08 | hi | -1 | -3902.5336118976 | 1.32e-06 | 1924 |
+| 3 | 0.07992425485493186 | interior | -1 | -3902.5270033541 | 1.32e-06 | 2033 |
+| 4 | 0.04996212742746593 | interior | -1 | -3901.0847841335 | 2.47e-06 | 1799 |
+| 5 | 0.03498106371373297 | interior | +1 | -3898.4882434726 | 1.28e-06 | 1756 |
+| 6 | 0.04892302003002495 | interior | -1 | -3901.2284320011 | 2.89e-06 | 1659 |
+
+The sign is +1 at 0.02 and 0.03498 and -1 at 0.04892 and everywhere above, so the bracket went from width 0.06 to 0.0139 in four interior evaluations. The root lies in [0.03498, 0.04892]; nothing here estimates it more closely, and it is not a result.
