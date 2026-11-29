@@ -33,7 +33,7 @@ def builds(d):
         ex = open(os.path.join(o, "exit.txt")).read().strip() if os.path.exists(os.path.join(o, "exit.txt")) else "?"
         rows.append((v, real, mx, int(pk.group(1)) * 1024 if pk else 0, site[-1], ex))
     L = ["| variant | wall | peak RSS, largest process (`time -l`) | sampled tree peak (10 s) | isa | exit |", "|---|---:|---:|---:|---|---|",
-         "| baseline (fastmul7 record) | 2035.12 s (33.9 min) | 20.65 GB | 19.59 GB | neon | 0 |"]
+         "| baseline (fastmul7 record) | 2035.12 s (33.9 min) | 20.65 GB | 20.06 GB | neon | 0 |"]
     for v, real, mx, pk, isa, ex in rows:
         L.append(f"| {v} | {real:.2f} s ({real / 60:.1f} min) | {mx / 1e9:.2f} GB | {pk / 1e9:.2f} GB | {isa} | {ex} |")
     return L

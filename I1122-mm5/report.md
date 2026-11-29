@@ -2,7 +2,7 @@ Builds (mm5, default profile: fat LTO, one codegen unit, 4 jobs, nice 10)
 
 | variant | wall | peak RSS, largest process (`time -l`) | sampled tree peak (10 s) | isa | exit |
 |---|---:|---:|---:|---|---|
-| baseline (fastmul7 record) | 2035.12 s (33.9 min) | 20.65 GB | 19.59 GB | neon | 0 |
+| baseline (fastmul7 record) | 2035.12 s (33.9 min) | 20.65 GB | 20.06 GB | neon | 0 |
 | A | 953.65 s (15.9 min) | 7.96 GB | 5.95 GB | neon | exit 0 |
 | B | 1029.92 s (17.2 min) | 11.21 GB | 11.12 GB | neon | exit 0 |
 
