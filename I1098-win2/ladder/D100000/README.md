@@ -23,3 +23,4 @@ Stop rules (mine): headroom under 8 GB (by hand, the sampler only alerts), any e
 
 ## Status
 - 2026-11-29 15:34 UTC: **setup done, run not started; waiting for the coordinator's word** (after #1122's Windows bit checks of build A pass).
+- 2026-11-29 15:35 UTC: **STARTED on the coordinator's word (hc: A has passed its stored-reference checks on Linux so far, ref at M 48/64/80 with its control and the jets compare; its Windows checks run beside; if they fail the coordinator will order a stop and these states are discarded).** `start_d100000.ps1` at 15:35:12 (headroom 89.2 GB): sampler cmd pid 4624, driver cmd pid 28260, pusher cmd pid 26912. run.log: start 15:35:13; stage guess, root pid 26608 (Normal), cap 86400 s. At 15:36:12 form_s_lastnode.py (pid 8272) 3.26 GB working set, headroom 85.7 GB, guess.log still empty. One background loop (run.log lines, headroom under 12 GB, mem_alerts, job.done).
