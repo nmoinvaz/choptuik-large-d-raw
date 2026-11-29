@@ -1,0 +1,8 @@
+start 2026-11-29 01:07:09 UTC
+cmd (/home/nathan/Source/choptuik-large-d-1088a/site_nk, /home/nathan/Source/choptuik-large-d-1088a/hp_nk): jvp_s_check.py /home/nathan/Source/raw-i1117/I1117-dh610/inputs/D1291_jump_s_D1291.0000.npz --kfreeze 3 --threads 2 --parts 4 --mutate 58
+jvp_s check at D1291_jump_s_D1291.0000.npz: D 1291.0, M 32, L 577, kfreeze 3, mutate 58
+  4 parts: Jacobian 547.5 s, residual 6.3 s, jvp_s 22.19 s each; worst 1.00e+00 against 1e-58: FAIL
+    p1 0.0e+00, c0 0.0e+00, mh 0.0e+00, Delta 1.0e+00, n0p 0.0e+00, n4p 0.0e+00, n0m 0.0e+00, n4m 0.0e+00, n0c 0.0e+00, n4c 0.0e+00, random v 1.5e-01
+    jvp_s's residual against residual_s: max |dF| 0.0e+00, not bitwise
+jvp_s check FAIL (control, mutate 58)
+end 2026-11-29 01:20:31 UTC rc 1
