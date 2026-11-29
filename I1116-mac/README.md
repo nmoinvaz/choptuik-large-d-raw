@@ -91,3 +91,13 @@ k_c 127 backgrounds carry large high harmonics (centre q: k 21 at 0.2 and 0.3, k
 series (K terms) summed at u against RK4 from the series at u0 = 0.04 (4 times the frozen step density). Agreement
 to 5e-12 at u 0.10 for K >= 80, but 6.8e-9 at u 0.12 for K 80 and 110 alike, and worse beyond: the float64 series
 is good to u about 0.10 at D 16. The horizon element's u_L 0.12 run (lambda_1 3.1e-4 above u_L 0.10's) used it.
+
+## diag/hnewton_test, rk_refine (2026-11-29 00:1x UTC, code c958782b): the horizon series by this code's Newton
+
+- `hnewton_test.py` (log `hnewton_test_k35.log`): the background's horizon series rebuilt from its order-0 data by
+  Newton on the nonlinear horizon rows (3-5 steps to 5e-14). In u it matches DSSEll's series to 1e-12 at order 1 and
+  drifts at high order (7e-7 relative at order 5, 2% at order 20; the two recursions truncate in tau differently);
+  both sum at u 0.10 to within 3e-12 of RK. In the mapped variable zeta (R_m 0.15) the sum at U against RK is 2.6e-12
+  (U 0.10), 2.7e-8 (0.14), 2.8e-7 (0.18), 2.0e-6 (0.22), with last terms 1e-15 to 1e-20.
+- `rk_refine.py`: the RK background from u0 = 0.04 at 2, 4 and 16 times the frozen step density agrees to 1e-14 at
+  u 0.14 to 0.22, so RK is converged; DSSEll's 110-term u-series diverges beyond u about 0.15 (4.5e3 off at 0.18).
