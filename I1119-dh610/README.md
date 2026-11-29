@@ -1,4 +1,4 @@
-# I1119-dh610: per-square profile of form S's relaxed products at the D 50000 state, ks 21000 and 27918 (#1119)
+# I1119-dh610: per-square profile of form S's relaxed products at the D 50000 state, and the tiling's gate runs (#1119)
 
 Instrumented multidouble (`prof.patch`: per-square plan, time and direct-pair time, gated by `MD_SERIES_PROFILE` and
 `MD_SERIES_DUMP`; branch `i1119-profile` on multidouble 09f1118, whose `series.rs` equals main's) under hp at
@@ -31,3 +31,20 @@ Files:
 - `ops_ks27918/`: the operands (full mantissas) of two block pairs past 2^13 terms, for #1120's exact-convolution benchmark.
 - `profile.sh`, `profile2.sh`: the units (the D 20000 state's profiles at ks 27918 and 51000 follow in a later
   commit).
+
+## gate_d50000/: the tiling against the old build, D 50000 state, ks 27918 (multidouble#209, gate part 2)
+
+One octo-double residual of `start_kc260.npz`, `HP_HORIZON_RELAXED=1`, `--threads=4 --parts=8`, nice 19, one job at a
+time on a shared machine (load average about 12 to 15). Old: multidouble 09f1118. New: 09f1118 plus the tiling commit
+55dacf2 (`src` equal to `release/5.1`), with the counters patch `prof2.patch` (off unless `MD_SERIES_PROFILE`).
+
+| run | residual | setup | max RSS |
+|---|---|---|---|
+| `d50k_old27918.log` | 4931.4 s | 0.7 s | 2404 MB |
+| `d50k_new27918.log` | 1305.7 s | 0.8 s | 2385 MB |
+
+- `compare.log`: `compare.py` of old against new and against the counters run (`d50k_prof.log`, 266 tiles of side-2^13
+  squares, no direct pair): 577 entries, 91 differ in a bit, max difference 4.998e-124, 1.256e-119 of max|F|.
+- `compare_control.log`: the control, old against the D 6666 residual (`ctl_flip.npz`: 577 differ) and old against itself (0).
+- `status4.log`, `status5.log`: the queue's logs; `measure2.sh`, `measure3.sh`: the queue, `ks_resid.py`, `compare.py`.
+- ks 51000 (new build) and step 3's memory profile follow in later commits.
