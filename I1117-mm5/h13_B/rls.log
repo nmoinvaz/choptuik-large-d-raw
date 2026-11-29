@@ -1,0 +1,28 @@
+start 2026-11-29 01:53:40 UTC
+cmd (/Users/nathan/Source/choptuik-i1117/hp): form_s.py release_ls /Users/nathan/Source/raw-i1117/I1117-mm5/inputs/D1291_release_ls_h11_D1291.0000.npz /Users/nathan/Source/raw-i1117/I1117-mm5/h13_B --harm 13 --kmax 13 --jac qd --res od --tol 1e-48 --tol_h 1e-60 --ddelta 1e-42 --threads 2 --outer 8 --inner_chord 0 --inner nk --target nk --nk_jvp diff
+release_ls from D1291_release_ls_h11_D1291.0000.npz: D 1291, Delta 1.651913434024554035976286764852598620209, od residual
+    h13 outer 0 (qd Jacobian) starts 01:53:40 UTC
+    nk: preconditioner formed (first use; kfreeze 13, h13 outer 0 target): Jacobian 408.8 s, QDLu 0.09 s
+    nk h13 outer 0 target: 2 products, |r|/|b| 1.8e-32, 29.04 s
+    h13 outer 0: target |F| 3.54e-36, harmonic-13 step 1.65e-10 (455 s)
+    nk h13 outer 0 lam 1 inner it 0: |F| 1.67e-10 -> 3.58e-21, 4 products, |dz| 1.7e-10, lam 1, 80.2 s
+    nk h13 outer 0 lam 1 inner it 1: |F| 3.58e-21 -> 5.55e-41, 14 products, |dz| 1.2e-20, lam 1, 253.7 s
+    nk h13 outer 0 lam 1 inner it 2: |F| 5.55e-41 -> 6.87e-47, 11 products, |dz| 1.9e-23, lam 1, 203.4 s
+    nk h13 outer 0 lam 1 inner it 3: |F| 6.87e-47 -> 2.74e-79, 13 products, |dz| 9.0e-42, lam 1, 237.3 s
+    h13 outer 0 trial lam 1: inner converged in 4 steps (|F| 2.74e-79), target |F| 1.09e-49 against 3.54e-36 (1261 s)
+  h13 outer 0: target |F| 3.54e-36 -> 1.09e-49, harmonic-13 step 1.65e-10 (full step's dDelta +2.11e-16), lam 1, Delta 1.651913434024554246867331104720836830794 (1261.2 s)
+    h13 outer 1 (qd Jacobian) starts 02:14:42 UTC, predicted end 02:35 UTC (1261 s, the last qd outer step)
+    nk h13 outer 1 target: 16 products, |r|/|b| 5.4e-33, 227.14 s
+    h13 outer 1: target |F| 1.09e-49, harmonic-13 step 4.49e-24 (243 s)
+    h13 outer 1: target |F| 1.09e-49 is below --tol, but the step's dDelta -6.60e-30 is above --ddelta 1e-42: the step is taken
+    nk h13 outer 1 lam 1 inner it 0: |F| 5.13e-24 -> 3.42e-48, 12 products, |dz| 5.1e-24, lam 1, 214.4 s
+    nk h13 outer 1 lam 1 inner it 1: |F| 3.42e-48 -> 2.34e-81, 13 products, |dz| 1.4e-44, lam 1, 236.6 s
+    h13 outer 1 trial lam 1: inner converged in 2 steps (|F| 2.34e-81), target |F| 1.61e-71 against 1.09e-49 (727 s)
+  h13 outer 1: target |F| 1.09e-49 -> 1.61e-71, harmonic-13 step 4.49e-24 (full step's dDelta -6.60e-30), lam 1, Delta 1.651913434024554246867331104714239203898 (726.8 s)
+    h13 outer 2 (qd Jacobian) starts 02:26:48 UTC, predicted end 02:38 UTC (727 s, the last qd outer step)
+    nk h13 outer 2 target: 16 products, |r|/|b| 1.0e-32, 257.31 s
+    h13 outer 2: target |F| 1.61e-71, harmonic-13 step 7.36e-46 (274 s)
+  h13 outer 2: target |F| 1.61e-71, harmonic-13 step 7.36e-46, the step's dDelta +8.83e-52: released
+  h13 nk totals: 9 solves, 101 products, 101 jvp residuals (1638 s), preconditioner solves 0 s, 1 preconditioners formed (409 s)
+  the full system: qd check max |F| 6.32e-61; held -> full dDelta +8.798e-09; h13's change +2.109e-16
+end 2026-11-29 02:31:26 UTC rc 0
