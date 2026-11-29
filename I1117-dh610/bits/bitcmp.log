@@ -1,0 +1,28 @@
+start 2026-11-29 00:57:02 UTC
+cmd (/home/nathan/Source/choptuik-large-d-1088a/site_z, /home/nathan/Source/choptuik-i1117/hp): form_s_nk.py bitcmp /home/nathan/Source/raw-i1117/I1117-dh610/bits/nk.npz /home/nathan/Source/raw-i1117/I1117-dh610/bits/z.npz --expect same
+  jac4_0: bit for bit
+  jac4_1: bit for bit
+  jac4_2: bit for bit
+  jac4_3: bit for bit
+  res8_0: bit for bit
+  res8_1: bit for bit
+  res8_2: bit for bit
+  res8_3: bit for bit
+  res8_4: bit for bit
+  res8_5: bit for bit
+  res8_6: bit for bit
+  res8_7: bit for bit
+bitcmp nk.npz against z.npz: same (expected same): PASS
+end 2026-11-29 00:57:02 UTC rc 0
+start 2026-11-29 00:57:02 UTC
+cmd (/home/nathan/Source/choptuik-large-d-1088a/site_z, /home/nathan/Source/choptuik-i1117/hp): form_s_nk.py bitcmp /home/nathan/Source/raw-i1117/I1117-dh610/bits/z_mut51.npz /home/nathan/Source/raw-i1117/I1117-dh610/bits/z.npz --expect differ
+  res8_0: 480 entries differ, max |diff| 5.0e-06
+  res8_1: 480 entries differ, max |diff| 4.2e-22
+  res8_2: 480 entries differ, max |diff| 2.4e-38
+  res8_3: 480 entries differ, max |diff| 1.2e-54
+  res8_4: 480 entries differ, max |diff| 6.0e-71
+  res8_5: 480 entries differ, max |diff| 2.8e-87
+  res8_6: 480 entries differ, max |diff| 1.4e-103
+  res8_7: 480 entries differ, max |diff| 5.5e-120
+bitcmp z_mut51.npz against z.npz: differ (expected differ): PASS
+end 2026-11-29 00:57:02 UTC rc 0
