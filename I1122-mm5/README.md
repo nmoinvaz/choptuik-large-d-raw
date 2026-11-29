@@ -28,8 +28,10 @@ Contents:
 - `out_bench3/` pass 3: D 1291 only, kernels alternate per call (3 rounds).
 - `chain.out`, `tools/`: the driver scripts and the log of the build chain.
 
-Reading the runtime tables: every pass ran beside the D 20000 `form_s.py` campaign on this machine (1-min load 5 to 31,
-that job at 600 to 1600% CPU, `bench_load.log` has the load, the job's CPU and its RSS at each process). These are loaded
+Reading the runtime tables: every pass ran beside the D 20000 `form_s.py` campaign on this machine (1-min load 4.7 to 31,
+that job at 188 to 1600% CPU, except at one process, the B build's D 6666 round 2 of pass 1, where `form_s.py` was
+not running at the start and the load of 12 came from other jobs; `bench_load.log` has the load, the job's CPU and its
+RSS at each process). These are loaded
 runs. Their pooled medians and per-round ratios vary by 30% or more from round to round for the residual calls, so they
 carry no verdict against the 5% bar; the clean table of #1122 is the one from `I1122-macbook-air-m3`. The A and B builds
 here also ran under that load (their wall times are upper bounds).
