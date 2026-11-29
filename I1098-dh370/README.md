@@ -51,3 +51,12 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1098
     checked by its blob), ladder_tail.sh (sha256 12055ac1..., the version before the inner_chord and k* changes), and
     its settings.
   - So a difference measures the machine and the build together.
+- **D 6666 machine cross-check, finished 2026-11-29 14:51 UTC** (`ladder/D6666x/`). `tail/` ran the M 48 tail h15..h23
+  from the same h15 step state (blob a89b9788) as the record on dh610, stopped for the move after h21's outer step 0.
+  `tail2/` resumed from that step state (resume_tail.sh, unit i1098-d6666x370b, 6 threads) through h23, then its k*
+  stage on `tail2/k`, holding `prev2/`'s h15 state. Its final Delta (`tail2/direct_s.jsonl`) is
+  1.645449554900365385838191203172906487629, +4.837e-30 from the record's. The k* stage gave the record's Delta_after
+  and gain. The coordinator entered this as err_xcheck_machine in `I1098-mac-a/ladder_records/D6666/direct_s.jsonl`.
+- **D 8000 patch test, h7 resumed** (`ladder/D8000ph/rls_h7/`, unit i1098-d8000ph7, from 07:00 UTC). h7 was released at
+  10:31:56 UTC, rc 0. Its Delta is 7.8e-18 from the ladder's M 32 final, against 2.7e-11 for the unpatched ladder's h7.
+  So criterion 2 of the patch test passes.
