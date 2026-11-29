@@ -1,0 +1,63 @@
+state sol_l1kc55k035m_D16.0000.npy: |F| 1.8859e-10 (saved 1.8869e-10), 5124 steps, the saved system
+background at 193 points, horizon series to order 60: 34.0 s; node mismatch of the refined steps: max 5.23e-09
+   newton 0: max|R| 3.886e-07, phase 1.7e-11, Delta 1.0017134210497
+   newton 1: max|R| 1.434e+01, phase -3.0e-16, Delta 1.0587092118703
+   newton 2: max|R| 2.016e+04, phase 4.6e-12, Delta 0.5553445818839
+   newton 3: max|R| 5.003e+37, phase -7.1e-05, Delta 1.9498221641927
+   newton 4: max|R| 2.921e+201, phase 7.8e+17, Delta -4552759946104.7431640625000
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:591: RuntimeWarning: overflow encountered in multiply
+  cx = c * F / xs
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:591: RuntimeWarning: overflow encountered in divide
+  cx = c * F / xs
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:593: RuntimeWarning: overflow encountered in multiply
+  f["p"] = (-Dph[0] + cx * p - c * p / xs + n * c * (p + m) / (2 * xs) - L * c * a2 * q / xs) / (xs - c)
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:594: RuntimeWarning: overflow encountered in multiply
+  f["m"] = (-Dph[1] - cx * m + c * m / xs - n * c * (p + m) / (2 * xs) + L * c * a2 * q / xs) / (xs + c)
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:595: RuntimeWarning: overflow encountered in multiply
+  f["a"] = a * (p * p + m * m + 2 * L * a2 * q * q + (n - 1) * (1 - a2)) / (2 * xs)
+   newton 5: max|R| nan, phase -2.3e+34, Delta -4150003059418401186294498233537634762752.0000000000000
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:302: RuntimeWarning: overflow encountered in multiply
+  gp = -Dp + cx * p - c * p / x + n * c * (p + m) / (2 * x) - L * c * a2 * q / x
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:303: RuntimeWarning: overflow encountered in multiply
+  gm = -Dmm - cx * m + c * m / x - n * c * (p + m) / (2 * x) + L * c * a2 * q / x
+/Users/nathan/Source/venv-macm3-314/lib/python3.14/site-packages/numpy/_core/einsumfunc.py:1207: RuntimeWarning: invalid value encountered in multiply
+  return multiply(a, b, out=out, **kwargs)
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:301: RuntimeWarning: overflow encountered in multiply
+  cx = c * F / x
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:310: RuntimeWarning: overflow encountered in multiply
+  a=(dFa * c / x * p - 2 * L * c * a * q / x) * ip,
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:311: RuntimeWarning: overflow encountered in multiply
+  c=((F / x) * p - p / x + n * (p + m) / (2 * x) - L * a2 * q / x + fp) * ip,
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:311: RuntimeWarning: invalid value encountered in add
+  c=((F / x) * p - p / x + n * (p + m) / (2 * x) - L * a2 * q / x + fp) * ip,
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:312: RuntimeWarning: overflow encountered in multiply
+  q=(dFq * c / x * p - L * c * a2 / x) * ip)
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:314: RuntimeWarning: overflow encountered in multiply
+  a=(-dFa * c / x * m + 2 * L * c * a * q / x) * im,
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:315: RuntimeWarning: overflow encountered in multiply
+  c=(-(F / x) * m + m / x - n * (p + m) / (2 * x) + L * a2 * q / x - fm) * im,
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:315: RuntimeWarning: invalid value encountered in subtract
+  c=(-(F / x) * m + m / x - n * (p + m) / (2 * x) + L * a2 * q / x - fm) * im,
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:316: RuntimeWarning: overflow encountered in multiply
+  q=(-dFq * c / x * m + L * c * a2 / x) * im)
+/Users/nathan/Source/choptuik-i1116/solver/matter/ell_coll.py:301: RuntimeWarning: overflow encountered in divide
+  cx = c * F / x
+ BLAS error: Parameter number 3 passed to cblas_dgemv had an invalid value
+     1250.92 real      1228.92 user        19.08 sys
+         15771451392  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             7733077  page reclaims
+                 228  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 611  voluntary context switches
+               62751  involuntary context switches
+      11254037896543  instructions retired
+       3449048762224  cycles elapsed
+         16485234320  peak memory footprint
