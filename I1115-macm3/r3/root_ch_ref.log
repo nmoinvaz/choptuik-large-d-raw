@@ -1,0 +1,12 @@
+start 2026-11-28 22:05:16 /Users/nathan/Source/venv-macm3-1058b/bin/python -u i1101_weakdir.py root /Users/nathan/Source/choptuik-large-d-raw-i1115/I1115-macm3/r3/chref_it1.npy 0.03 0.17 /Users/nathan/Source/choptuik-large-d-raw-i1115/I1115-macm3/r3/root_ch_ref.jsonl --tol=1e-6 --b12=rust --b12_threads=1
+chref_it1.npy: map kappa=0.35, 8351 steps, |F| 3.1326157392e-10 (saved 3.1326157392e-10): the saved system (d18_secant from /Users/nathan/Source/choptuik-i1115/solver/matter)
+block 12 by ellrs (neon, products dgemm, 1 threads)
+block 12 rust, tol 1e-6, bracket (0.03, 0.17)
+  lam 0.03 (lo): hybrid +1 ln|det| -4212.1815321098, noise [1.0, 1.0] dln 2.34e-05, robust True; float64 -1 (1185 s)
+  lam 0.17 (hi): hybrid -1 ln|det| -4228.6941319452, noise [-1.0, -1.0] dln 4.12e-05, robust True; float64 -1 (1222 s)
+  lam 0.16999950000000003 (interior): hybrid -1 ln|det| -4228.6940955832, noise [-1.0, -1.0] dln 4.12e-05, robust True; float64 +1 (1083 s)
+  lam 0.09999975000000001 (interior): hybrid -1 ln|det| -4221.6590733769, noise [-1.0, -1.0] dln 2.03e-05, robust True; float64 -1 (1122 s)
+  lam 0.06499987500000001 (interior): hybrid +1 ln|det| -4217.4670939865, noise [1.0, 1.0] dln 3.18e-05, robust True; float64 -1 (1302 s)
+  lam 0.09947855869742703 (interior): hybrid -1 ln|det| -4221.6257947046, noise [-1.0, -1.0] dln 2.00e-05, robust True; float64 +1 (1295 s)
+  lam 0.08223921684871352 (interior): hybrid +1 ln|det| -4225.5248744686, noise [1.0, 1.0] dln 5.28e-03, robust True; float64 +1 (1283 s)
+exit 142 2026-11-29 00:35:16

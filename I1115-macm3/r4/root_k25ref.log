@@ -1,0 +1,7 @@
+start 2026-11-29 02:09:34 /Users/nathan/Source/venv-macm3-1058b/bin/python -u i1101_weakdir.py root /Users/nathan/Source/choptuik-large-d-raw-i1115/I1115-macm3/r4/k25ref_it1.npy 0.10 0.22 /Users/nathan/Source/choptuik-large-d-raw-i1115/I1115-macm3/r4/root_k25ref.jsonl --tol=1e-6 --b12=rust --b12_threads=1
+k25ref_it1.npy: map record l1kc127k025mm5.jsonl, 11687 steps, |F| 3.1141262354e-10 (saved 3.1141262354e-10): the saved system (d18_secant from /Users/nathan/Source/choptuik-i1115/solver/matter)
+block 12 by ellrs (neon, products dgemm, 1 threads)
+block 12 rust, tol 1e-6, bracket (0.1, 0.22)
+  lam 0.1 (lo): hybrid -1 ln|det| -4361.1124145295, noise [-1.0, -1.0] dln 1.23e-04, robust True; float64 +1 (1225 s)
+exit 143 2026-11-29 02:39:09
+stopped 2026-11-29 02:39:11 by #1115: R3 failed its bar (refined R2 and chord035 roots in disjoint robust brackets), so R4 stops by t5s rule
