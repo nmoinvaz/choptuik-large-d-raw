@@ -1,0 +1,20 @@
+# dh370 2026-11-29 19:29:52 load 4.68 4.93 5.52, walk2 2 reps, one thread, nice 5; full products n = 2 side - 1, MD_NTT_MIN_LG=13 (the PR); ntt = default, f64 = MUT_NO_NTT (the f64 tiles)
+walk dd 16384 n 32767: ntt min 249.4 med 250.0 ms, f64 min 637.2 med 639.8 ms, min change -60.9%
+walk qd 16384 n 32767: ntt min 365.7 med 369.5 ms, f64 min 956.5 med 962.3 ms, min change -61.8%
+walk od 16384 n 32767: ntt min 536.2 med 563.0 ms, f64 min 1796.6 med 1847.5 ms, min change -70.2%
+walk dd 32768 n 65535: ntt min 679.6 med 681.2 ms, f64 min 2730.7 med 2733.0 ms, min change -75.1%
+walk qd 32768 n 65535: ntt min 907.4 med 908.8 ms, f64 min 4075.9 med 4079.7 ms, min change -77.7%
+walk od 32768 n 65535: ntt min 1306.0 med 1309.7 ms, f64 min 7324.7 med 7338.4 ms, min change -82.2%
+walk dd 65536 n 131071: ntt min 2339.3 med 2343.0 ms, f64 min 9267.7 med 9633.0 ms, min change -74.8%
+walk qd 65536 n 131071: ntt min 2644.9 med 2650.5 ms, f64 min 14214.3 med 14250.2 ms, min change -81.4%
+walk od 65536 n 131071: ntt min 3912.8 med 3923.4 ms, f64 min 24104.9 med 26272.9 ms, min change -83.8%
+decayed dd 16384 n 32767: ntt min 569.2 med 570.9 ms, f64 min 850.7 med 860.6 ms, min change -33.1%
+decayed qd 16384 n 32767: ntt min 691.1 med 705.9 ms, f64 min 1258.3 med 1278.9 ms, min change -45.1%
+decayed od 16384 n 32767: ntt min 942.1 med 945.7 ms, f64 min 2305.8 med 2308.6 ms, min change -59.1%
+decayed dd 32768 n 65535: ntt min 2935.0 med 2938.5 ms, f64 min 3808.9 med 3813.0 ms, min change -22.9%
+decayed qd 32768 n 65535: ntt min 3595.7 med 3600.8 ms, f64 min 6075.0 med 6093.2 ms, min change -40.8%
+decayed od 32768 n 65535: ntt min 4698.0 med 4707.9 ms, f64 min 10207.6 med 10266.7 ms, min change -54.0%
+decayed dd 65536 n 131071: ntt min 8790.1 med 8801.5 ms, f64 min 9230.1 med 9233.9 ms, min change -4.8%
+decayed qd 65536 n 131071: ntt min 11024.9 med 11028.9 ms, f64 min 14363.5 med 14816.5 ms, min change -23.2%
+decayed od 65536 n 131071: ntt min 14368.9 med 14494.7 ms, f64 min 29417.9 med 30547.5 ms, min change -51.2%
+# end 19:40:13 load 4.78 4.87 5.19

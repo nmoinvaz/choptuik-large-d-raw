@@ -1,0 +1,31 @@
+diff --git a/src/series.rs b/src/series.rs
+index afdd496..e3c1c3a 100644
+--- a/src/series.rs
++++ b/src/series.rs
+@@ -577,15 +577,18 @@ enum Route {
+ 
+ /// The route of a pair of la x lb terms (cut to the outputs below n): the f64 FFT up to 2^13 terms, the NTT above (bits
+ /// at 2^13 terms and below are those of the f64 FFT alone), term by term where the digits do not fit.
++fn ntt_min() -> usize {
++    static V: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
++    *V.get_or_init(|| 1usize << std::env::var("MD_NTT_MIN_LG").ok().and_then(|s| s.parse().ok()).unwrap_or(LMAX_LOG2))
++}
++
+ fn route(cfg: &Cfg, ha: i32, hb: i32, la: usize, lb: usize) -> Route {
+-    if tiled(la, lb) {
+-        if cfg.code() == MUT_NO_TILE {
+-            return Route::Direct;
+-        }
+-        if cfg.mutate & MUT_NO_NTT == 0 {
+-            if let Some(np) = ntt_plan(cfg, ha, hb, la, lb) {
+-                return Route::Ntt(np);
+-            }
++    if tiled(la, lb) && cfg.code() == MUT_NO_TILE {
++        return Route::Direct;
++    }
++    if la + lb - 1 > ntt_min() && cfg.mutate & MUT_NO_NTT == 0 {
++        if let Some(np) = ntt_plan(cfg, ha, hb, la, lb) {
++            return Route::Ntt(np);
+         }
+     }
+     if plan(cfg, ha, hb, la, lb).is_none() {
