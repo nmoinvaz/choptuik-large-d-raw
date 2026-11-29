@@ -1,0 +1,11 @@
+# the horizon columns 544..576 and the first block's columns of D 1291, T columns on T threads
+new|hz_new_S13_t1|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544 --threads=1 --out={OUT}
+new|hz_new_S13_t2|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544,552 --threads=2 --out={OUT}
+new|hz_new_S13_t4|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544,552,560,568 --threads=4 --out={OUT}
+ref|hz_ref_S13_t1|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544 --threads=1 --out={OUT}
+ref|hz_ref_S13_t2|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544,552 --threads=2 --out={OUT}
+ref|hz_ref_S13_t4|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544,552,560,568 --threads=4 --out={OUT}
+new|c0_new_S13_t1|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=0 --threads=1 --out={OUT}
+new|c64_new_S13_t1|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=64 --threads=1 --out={OUT}
+new|c576_new_S13_t1|30|ks_memcols.py {RUN}\S13.npz 300,600 --colids=576 --threads=1 --out={OUT}
+ref|c576_ref_S13_t1|30|ks_memcols.py {RUN}\S13.npz 300,600 --colids=576 --threads=1 --out={OUT}

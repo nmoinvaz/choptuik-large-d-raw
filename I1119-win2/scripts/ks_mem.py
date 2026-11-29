@@ -4,20 +4,30 @@ hpkernel must be built with `--features memprof`. For each ks: the solver's setu
 parts; after each, hpkernel.memprof_report()'s peak and its table of the allocations of at least 1 MiB live at the
 peak, grouped by size with the number of allocations and of distinct threads. --out=PREFIX writes PREFIX_ks<ks>.json.
 
-    python3 ks_mem.py STATE KS1,KS2,... [--threads=4] [--parts=8] [--jac=N] [--kc=260] [--kfreeze=K] [--out=PREFIX]
+    python3 ks_mem.py STATE KS1,KS2,... [--threads=4] [--parts=8] [--jac=N] [--tangents=n] [--kc=260] [--kfreeze=K] [--out=PREFIX]
 
---jac=N (2 or 4 parts, default 0 = none) adds form S's full Jacobian in that precision after the residual.
+--jac=N (2, 4 or 8 parts, default 0 = none) adds form S's full Jacobian in that precision after the residual; with 8 parts
+--tangents=n (1 or 2) sets the octo-double tangents per evaluation (the solver's default is 2).
 
 Flags are --key=value only.
 """
 import collections
 import json
 import os
-import resource
 import sys
 import time
 
 import numpy as np
+
+try:
+    import resource
+except ImportError:  # Windows: the peak working set is logged by the driver
+    resource = None
+
+
+def maxrss_mb():
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024 if resource else -1.0
+
 
 sys.path.insert(0, os.getcwd())
 import hpkernel  # noqa: E402
@@ -67,19 +77,21 @@ for ks in kss:
     F = s.residual_s([np.ascontiguousarray(z8[q]) for q in range(parts)])
     t2 = time.time()
     resid = table(hpkernel.memprof_report())
-    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+    rss = maxrss_mb()
     print(f"ks {ks}: setup {t1 - t0:.1f} s, residual {t2 - t1:.1f} s, maxrss {rss:.0f} MB", flush=True)
     show("setup", setup)
     show("residual", resid)
     jt = None
     if jac:
+        if "tangents" in opt:
+            s.set_octo_tangents(int(opt["tangents"]))
         hpkernel.memprof_reset()
         t3 = time.time()
         J = s.jacobian_s([np.ascontiguousarray(z8[q]) for q in range(jac)], 0)
         t4 = time.time()
         jt = table(hpkernel.memprof_report())
         del J
-        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+        rss = maxrss_mb()
         print(f"ks {ks}: jacobian ({jac} parts) {t4 - t3:.1f} s, maxrss {rss:.0f} MB", flush=True)
         show("jacobian", jt)
     if opt.get("out"):

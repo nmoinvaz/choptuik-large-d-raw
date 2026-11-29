@@ -1,0 +1,6 @@
+# #1119 step 3: the full 8-part Jacobian with one tangent per task (n1, the relaxed products) at ks beyond 300, to see how many horizon columns hold their series at once; new = rings, win = rings + window; n2 = the default two tangents (no fast squares)
+new|rx_jac_new_S13_t4_n1|30|ks_mem.py {RUN}\S13.npz 1200,2400 --threads=4 --jac=8 --tangents=1 --out={OUT}|HP_HORIZON_RELAXED=1
+win|rx_jac_win_S13_t4_n1|30|ks_mem.py {RUN}\S13.npz 1200,2400 --threads=4 --jac=8 --tangents=1 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rx_jac_new_S13_t1_n1|30|ks_mem.py {RUN}\S13.npz 2400 --threads=1 --jac=8 --tangents=1 --out={OUT}|HP_HORIZON_RELAXED=1
+win|rx_jac_win_S13_t1_n1|30|ks_mem.py {RUN}\S13.npz 2400 --threads=1 --jac=8 --tangents=1 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rx_jac_new_S13_t4_n2|30|ks_mem.py {RUN}\S13.npz 1200 --threads=4 --jac=8 --tangents=2 --out={OUT}|HP_HORIZON_RELAXED=1

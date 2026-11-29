@@ -1,0 +1,9 @@
+# residual profile of both builds at D 1291, 1/2/4 threads
+new|resid_new_S13_t1|45|ks_mem.py {RUN}\S13.npz 300,600 --threads=1 --out={OUT}
+ref|resid_ref_S13_t1|45|ks_mem.py {RUN}\S13.npz 300,600 --threads=1 --out={OUT}
+new|resid_new_S13_t2|45|ks_mem.py {RUN}\S13.npz 300,600 --threads=2 --out={OUT}
+ref|resid_ref_S13_t2|45|ks_mem.py {RUN}\S13.npz 300,600 --threads=2 --out={OUT}
+new|resid_new_S13_t4|45|ks_mem.py {RUN}\S13.npz 300,600 --threads=4 --out={OUT}
+ref|resid_ref_S13_t4|45|ks_mem.py {RUN}\S13.npz 300,600 --threads=4 --out={OUT}
+# the heavy Jacobian columns of D 1291 at ks 300 (every 8th column)
+new|scan_S13_ks300|45|ks_memcols.py {RUN}\S13.npz 300 --scan --step=8 --threads=1 --out={OUT}.json

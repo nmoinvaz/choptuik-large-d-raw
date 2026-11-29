@@ -1,0 +1,12 @@
+# the relaxed products (HP_HORIZON_RELAXED=1): horizon columns, residuals and the Jacobian of D 1291; fifth field = the run's environment
+new|rx_hz_new_S13_t1|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544 --threads=1 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rx_hz_new_S13_t4|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544,552,560,568 --threads=4 --out={OUT}|HP_HORIZON_RELAXED=1
+ref|rx_hz_ref_S13_t1|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544 --threads=1 --out={OUT}|HP_HORIZON_RELAXED=1
+ref|rx_hz_ref_S13_t4|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544,552,560,568 --threads=4 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rx_resid_new_S13_t4|30|ks_mem.py {RUN}\S13.npz 300,600,1200,2400 --threads=4 --out={OUT}|HP_HORIZON_RELAXED=1
+ref|rx_resid_ref_S13_t4|30|ks_mem.py {RUN}\S13.npz 300,600,1200,2400 --threads=4 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rx_jac_new_S13_t4_n2|30|ks_mem.py {RUN}\S13.npz 300 --threads=4 --jac=8 --tangents=2 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rx_jac_new_S13_t4_n1|30|ks_mem.py {RUN}\S13.npz 300 --threads=4 --jac=8 --tangents=1 --out={OUT}|HP_HORIZON_RELAXED=1
+ref|rx_jac_ref_S13_t4_n2|30|ks_mem.py {RUN}\S13.npz 300 --threads=4 --jac=8 --tangents=2 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rx_jac_new_S13_t1_n2|30|ks_mem.py {RUN}\S13.npz 300 --threads=1 --jac=8 --tangents=2 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rx_hz_new_S13_t1_big|30|ks_memcols.py {RUN}\S13.npz 4800,9600 --colids=544 --threads=1 --out={OUT}|HP_HORIZON_RELAXED=1

@@ -1,0 +1,11 @@
+# T heavy Jacobian columns of D 1291 on T threads, 1 or 2 tangents; new build at ks 300..1200 (2400 at 1 and 4 threads, 2 tangents), ref at 300, 600 and 1200
+new|col_new_S13_t1_n1|30|ks_memcols.py {RUN}\S13.npz 300,600,1200 --cols=1 --heavy={RUN}\out\prof_scan_S13_ks300.json --threads=1 --tangents=1 --out={OUT}
+new|col_new_S13_t1_n2|30|ks_memcols.py {RUN}\S13.npz 300,600,1200 --cols=1 --heavy={RUN}\out\prof_scan_S13_ks300.json --threads=1 --tangents=2 --out={OUT}
+new|col_new_S13_t2_n1|30|ks_memcols.py {RUN}\S13.npz 300,600,1200 --cols=2 --heavy={RUN}\out\prof_scan_S13_ks300.json --threads=2 --tangents=1 --out={OUT}
+new|col_new_S13_t2_n2|30|ks_memcols.py {RUN}\S13.npz 300,600,1200 --cols=2 --heavy={RUN}\out\prof_scan_S13_ks300.json --threads=2 --tangents=2 --out={OUT}
+new|col_new_S13_t4_n1|30|ks_memcols.py {RUN}\S13.npz 300,600,1200 --cols=4 --heavy={RUN}\out\prof_scan_S13_ks300.json --threads=4 --tangents=1 --out={OUT}
+new|col_new_S13_t4_n2|30|ks_memcols.py {RUN}\S13.npz 300,600,1200 --cols=4 --heavy={RUN}\out\prof_scan_S13_ks300.json --threads=4 --tangents=2 --out={OUT}
+ref|col_ref_S13_t1_n2|30|ks_memcols.py {RUN}\S13.npz 300,600,1200 --cols=1 --heavy={RUN}\out\prof_scan_S13_ks300.json --threads=1 --tangents=2 --out={OUT}
+ref|col_ref_S13_t4_n2|30|ks_memcols.py {RUN}\S13.npz 300,600,1200 --cols=4 --heavy={RUN}\out\prof_scan_S13_ks300.json --threads=4 --tangents=2 --out={OUT}
+new|col_new_S13_t1_n2_big|30|ks_memcols.py {RUN}\S13.npz 2400 --cols=1 --heavy={RUN}\out\prof_scan_S13_ks300.json --threads=1 --tangents=2 --out={OUT}
+new|col_new_S13_t4_n2_big|30|ks_memcols.py {RUN}\S13.npz 2400 --cols=4 --heavy={RUN}\out\prof_scan_S13_ks300.json --threads=4 --tangents=2 --out={OUT}

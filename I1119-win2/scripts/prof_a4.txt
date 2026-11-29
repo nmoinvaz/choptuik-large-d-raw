@@ -1,0 +1,5 @@
+# the full Jacobian (8 parts) of D 1291 at ks 300 on 4 threads: 1 and 2 tangents, new build; 2 tangents on ref
+new|jac_new_S13_t4_n2|30|ks_mem.py {RUN}\S13.npz 300 --threads=4 --jac=8 --tangents=2 --out={OUT}
+new|jac_new_S13_t4_n1|30|ks_mem.py {RUN}\S13.npz 300 --threads=4 --jac=8 --tangents=1 --out={OUT}
+ref|jac_ref_S13_t4_n2|30|ks_mem.py {RUN}\S13.npz 300 --threads=4 --jac=8 --tangents=2 --out={OUT}
+new|jac_new_S13_t1_n2|30|ks_mem.py {RUN}\S13.npz 300 --threads=1 --jac=8 --tangents=2 --out={OUT}

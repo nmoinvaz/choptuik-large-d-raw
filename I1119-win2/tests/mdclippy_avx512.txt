@@ -1,0 +1,35 @@
+RUSTFLAGS=-C target-feature=+avx512f,+avx512dq,+avx512vl,+fma cargo clippy --all-targets --features mutate -- -D warnings
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling crossbeam-utils v0.8.23
+error: failed to run custom build command for `proc-macro2 v1.0.107`
+
+Caused by:
+  process didn't exit successfully: `C:\Users\nathan\Source\i1119-mdtarget\debug\build\proc-macro2-b0fb20947a8cdedc\build-script-build` (exit code: 0xc000001d, STATUS_ILLEGAL_INSTRUCTION)
+  --- stdout
+  cargo:rustc-check-cfg=cfg(fuzzing)
+  cargo:rustc-check-cfg=cfg(no_is_available)
+  cargo:rustc-check-cfg=cfg(no_literal_byte_character)
+  cargo:rustc-check-cfg=cfg(no_literal_c_string)
+  cargo:rustc-check-cfg=cfg(no_source_text)
+  cargo:rustc-check-cfg=cfg(proc_macro_span)
+  cargo:rustc-check-cfg=cfg(proc_macro_span_file)
+  cargo:rustc-check-cfg=cfg(proc_macro_span_location)
+  cargo:rustc-check-cfg=cfg(procmacro2_backtrace)
+  cargo:rustc-check-cfg=cfg(procmacro2_build_probe)
+  cargo:rustc-check-cfg=cfg(procmacro2_nightly_testing)
+  cargo:rustc-check-cfg=cfg(procmacro2_semver_exempt)
+  cargo:rustc-check-cfg=cfg(randomize_layout)
+  cargo:rustc-check-cfg=cfg(span_locations)
+  cargo:rustc-check-cfg=cfg(super_unstable)
+  cargo:rustc-check-cfg=cfg(wrap_proc_macro)
+  cargo:rerun-if-changed=src/probe/proc_macro_span.rs
+warning: build failed, waiting for other jobs to finish...
+error: failed to run custom build command for `crossbeam-utils v0.8.23`
+
+Caused by:
+  process didn't exit successfully: `C:\Users\nathan\Source\i1119-mdtarget\debug\build\crossbeam-utils-3a3b4f00e9a93774\build-script-build` (exit code: 0xc000001d, STATUS_ILLEGAL_INSTRUCTION)
+  --- stdout
+  cargo:rerun-if-changed=no_atomic.rs
+  cargo:rustc-check-cfg=cfg(crossbeam_no_atomic,crossbeam_sanitize_thread)

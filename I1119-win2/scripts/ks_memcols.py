@@ -4,20 +4,30 @@ and what a thread costs when T of them run at once. hpkernel must be built with 
     python3 ks_memcols.py STATE KS --scan [--step=1] [--threads=1] [--out=FILE]
         one jacobian_sub_s call per column (every STEP-th) at the given ks; prints the peak above the live bytes before
         the call and the seconds, and lists the heavy columns (peak above the midpoint between the smallest and the largest)
-    python3 ks_memcols.py STATE KS1,KS2,... --cols=N --heavy=SCANFILE [--threads=T] [--tangents=1] [--out=PREFIX]
-        one jacobian_sub_s call with N heavy columns taken from SCANFILE (at the same state), at each ks: the peak
-        and the table of allocations of at least 1 MiB at it, per size with the count and the distinct threads
+    python3 ks_memcols.py STATE KS1,KS2,... (--cols=N --heavy=SCANFILE | --colids=C1,C2,...) [--threads=T] [--out=PREFIX]
+        one jacobian_sub_s call with the first N heavy columns of SCANFILE (at the same state) or with the columns
+        C1,C2,..., at each ks: the peak and the table of allocations of at least 1 MiB at it, per size with the count
+        and the distinct threads. jacobian_sub_s takes one tangent per column task; --tangents is not applied to it.
 
 Flags are --key=value only.
 """
 import collections
 import json
 import os
-import resource
 import sys
 import time
 
 import numpy as np
+
+try:
+    import resource
+except ImportError:  # Windows: the peak working set is logged by the driver
+    resource = None
+
+
+def maxrss_mb():
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024 if resource else -1.0
+
 
 sys.path.insert(0, os.getcwd())
 import hpkernel  # noqa: E402
@@ -76,19 +86,20 @@ if "scan" in flags:
         json.dump({"state": os.path.basename(path), "ks": ks, "n": n, "threads": thr, "cols": out, "heavy": heavy},
                   open(opt["out"], "w"), indent=1)
 else:
-    heavy = json.load(open(opt["heavy"]))["heavy"]
-    ncol = int(opt.get("cols", str(thr)))
-    cols = heavy[:ncol]
+    if "colids" in opt:
+        cols = [int(c) for c in opt["colids"].split(",")]
+    else:
+        heavy = json.load(open(opt["heavy"]))["heavy"]
+        ncol = int(opt.get("cols", str(thr)))
+        cols = heavy[:ncol]
     for ks in kss:
         s = solver(ks)
-        if "tangents" in opt:
-            s.set_octo_tangents(int(opt["tangents"]))
         hpkernel.memprof_reset()
         t0 = time.time()
         s.jacobian_sub_s(zz, rows, cols)
         sec = time.time() - t0
         t = table(hpkernel.memprof_report())
-        rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+        rss = maxrss_mb()
         print(f"ks {ks}: {len(cols)} columns on {thr} thread(s): {sec:.1f} s, peak {t['peak'] / 2**20:.0f} MiB, maxrss "
               f"{rss:.0f} MB, {t['big_bytes'] / 2**20:.0f} MiB in allocations of >= 1 MiB at the snapshot", flush=True)
         for r in t["groups"][:16]:

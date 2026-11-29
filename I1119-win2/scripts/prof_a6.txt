@@ -1,0 +1,8 @@
+# the window build (win: Relaxed::release_below) with the relaxed products (HP_HORIZON_RELAXED=1); new's matching rows are in prof_a5; the c1 rows are one column on 4 threads (the inner parallelism)
+win|rx_hz_win_S13_t1|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544 --threads=1 --out={OUT}|HP_HORIZON_RELAXED=1
+win|rx_hz_win_S13_t4|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544,552,560,568 --threads=4 --out={OUT}|HP_HORIZON_RELAXED=1
+win|rx_hz_win_S13_t4_c1|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544 --threads=4 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rx_hz_new_S13_t4_c1|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544 --threads=4 --out={OUT}|HP_HORIZON_RELAXED=1
+win|rx_resid_win_S13_t4|30|ks_mem.py {RUN}\S13.npz 300,600,1200,2400 --threads=4 --out={OUT}|HP_HORIZON_RELAXED=1
+win|rx_jac_win_S13_t4_n1|30|ks_mem.py {RUN}\S13.npz 300 --threads=4 --jac=8 --tangents=1 --out={OUT}|HP_HORIZON_RELAXED=1
+win|rx_hz_win_S13_t1_big|30|ks_memcols.py {RUN}\S13.npz 4800,9600 --colids=544 --threads=1 --out={OUT}|HP_HORIZON_RELAXED=1

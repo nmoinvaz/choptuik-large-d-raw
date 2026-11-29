@@ -42,6 +42,7 @@ for ks in kss:
     t0 = time.time()
     F = s.residual_s([np.ascontiguousarray(z8[q]) for q in range(parts)], mut)
     row = {"state": os.path.basename(path), "D": D, "ks": ks, "threads": thr, "mutate": mut,
+           "relaxed": os.environ.get("HP_HORIZON_RELAXED", ""),
            "F": [sha(F[q]) for q in range(len(F))], "F_s": round(time.time() - t0, 2),
            "F_len": int(np.asarray(F[0]).size)}
     if jac:
