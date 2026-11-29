@@ -1,0 +1,12 @@
+start 2026-11-29 03:20:02 /Users/nathan/Source/venv-macm3-1058b/bin/python -u i1101_weakdir.py root /Users/nathan/Source/choptuik-large-d-raw-i1115/I1115-macm3/r3/chref_it2.npy 0.03 0.17 /Users/nathan/Source/choptuik-large-d-raw-i1115/I1115-macm3/r3/root_ch_more_wide.jsonl --tol=1e-6 --b12=rust --b12_threads=1
+chref_it2.npy: map kappa=0.35, 8351 steps, |F| 3.1317414654e-10 (saved 3.1317414654e-10): the saved system (d18_secant from /Users/nathan/Source/choptuik-i1115/solver/matter)
+block 12 by ellrs (neon, products dgemm, 1 threads)
+block 12 rust, tol 1e-6, bracket (0.03, 0.17)
+  lam 0.03 (lo): hybrid +1 ln|det| -4212.9024844999, noise [1.0, 1.0] dln 4.00e-05, robust True; float64 +1 (1120 s)
+  lam 0.17 (hi): hybrid -1 ln|det| -4228.4426164668, noise [-1.0, -1.0] dln 3.19e-05, robust True; float64 +1 (1142 s)
+  lam 0.16999950000000003 (interior): hybrid -1 ln|det| -4228.4426019222, noise [-1.0, -1.0] dln 3.19e-05, robust True; float64 +1 (1322 s)
+  lam 0.09999975000000001 (interior): hybrid -1 ln|det| -4220.7499485364, noise [-1.0, -1.0] dln 1.20e-05, robust True; float64 -1 (1322 s)
+  lam 0.06499987500000001 (interior): hybrid -1 ln|det| -4218.0822043747, noise [-1.0, -1.0] dln 3.80e-05, robust True; float64 -1 (1002 s)
+  lam 0.047499937500000006 (interior): hybrid +1 ln|det| -4216.1410393855, noise [1.0, 1.0] dln 8.84e-05, robust True; float64 -1 (1003 s)
+exit 143 2026-11-29 06:19:09
+stopped 2026-11-29 06:19:14 on t5s word (memory pressure); its robust bracket (0.0475, 0.0650) fixes the result
