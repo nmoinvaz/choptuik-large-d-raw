@@ -3,8 +3,9 @@
 Instrumented multidouble (`prof.patch`: per-square plan, time and direct-pair time, gated by `MD_SERIES_PROFILE` and
 `MD_SERIES_DUMP`; branch `i1119-profile` on multidouble 09f1118, whose `series.rs` equals main's) under hp at
 c21ba40d. One residual of the D 50000 state (`I1098-dh610/ladder/D50000/jump/start_kc260.npz`, a 125) through
-`ks_time.py --threads 4 --parts 8 --kc 260` with `HP_HORIZON_RELAXED=1`, octo-double, nice 19, beside other jobs
-(wall times are inflated by that contention; compare shares, not seconds).
+`ks_time.py --threads 4 --parts 8 --kc 260` with `HP_HORIZON_RELAXED=1`, octo-double, nice 19, beside other jobs (the
+harness reads only `--key=value` flags, so those three were ignored: the run used 18 threads and the state's own kc,
+260) (wall times are inflated by that contention; compare shares, not seconds).
 
 | ks | residual | summed per-call time | side-2^13 squares | their share | direct pairs | direct time |
 |---|---|---|---|---|---|---|
