@@ -42,9 +42,13 @@ time on a shared machine (load average about 12 to 15). Old: multidouble 09f1118
 |---|---|---|---|
 | `d50k_old27918.log` | 4931.4 s | 0.7 s | 2404 MB |
 | `d50k_new27918.log` | 1305.7 s | 0.8 s | 2385 MB |
+| `d50k_new51000.log` (new, ks 51000) | 4463.7 s | 0.3 s | 4135 MB |
 
 - `compare.log`: `compare.py` of old against new and against the counters run (`d50k_prof.log`, 266 tiles of side-2^13
   squares, no direct pair): 577 entries, 91 differ in a bit, max difference 4.998e-124, 1.256e-119 of max|F|.
 - `compare_control.log`: the control, old against the D 6666 residual (`ctl_flip.npz`: 577 differ) and old against itself (0).
 - `status4.log`, `status5.log`: the queue's logs; `measure2.sh`, `measure3.sh`: the queue, `ks_resid.py`, `compare.py`.
-- ks 51000 (new build) and step 3's memory profile follow in later commits.
+- `d50k_new51000.log`, `d50k_new51000_ks51000.npz`: the new build at ks 51000 (no old-build run at that ks). From ks 27918
+  to 51000 (1.827 times) the residual takes 3.419 times as long: exponent 2.04, 0.0468 to 0.0875 s per order. The
+  machine was shared, so the load was not the same in the two runs.
+- Step 3's memory profile follows in later commits.
