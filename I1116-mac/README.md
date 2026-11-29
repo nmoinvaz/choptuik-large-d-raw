@@ -101,3 +101,10 @@ is good to u about 0.10 at D 16. The horizon element's u_L 0.12 run (lambda_1 3.
   (U 0.10), 2.7e-8 (0.14), 2.8e-7 (0.18), 2.0e-6 (0.22), with last terms 1e-15 to 1e-20.
 - `rk_refine.py`: the RK background from u0 = 0.04 at 2, 4 and 16 times the frozen step density agrees to 1e-14 at
   u 0.14 to 0.22, so RK is converged; DSSEll's 110-term u-series diverges beyond u about 0.15 (4.5e3 off at 0.18).
+
+## diag/series_vs_rk_r0 (2026-11-29 01:1x UTC): R0's horizon series at D 23
+
+`series_vs_rk_d23.py l1kc127k070w2.jsonl sol_l1kc127k070w2_D23.0000.npy 23.0` (log `series_vs_rk_r0.log`): R0's
+horizon series agrees with its RK continuation to 1e-11 to u 0.06 (K 60) and 5.6e-11 at u 0.07 (K 100), then 3.6e-5
+at 0.08 (the radius is about 0.087). So a horizon element on R0's background reaches u_L 0.07 at most, a strength of
+0.07^9.6, about 8e-12.
