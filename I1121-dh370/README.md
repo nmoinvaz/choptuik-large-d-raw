@@ -194,8 +194,8 @@ machine in one queue and is not touched by this.
 From the two profiles: the share outside `mullow` stays near 47%; the share of A's CPU that the NTT takes over rises with ks
 (22%, then 39%) and the NTT cuts those levels by more (1.8, then 2.35 times). Taking 50 to 60% of A's CPU in those levels at ks
 190000 and a cut of 2.35 to 2.8 gives a CPU ratio of 0.61 to 0.71, and by wall (N uses 0.92 of A's cores) 0.66 to 0.77: about
-the 0.70 bar, not clearly under it. Extrapolating the ratios linearly in ln ks from the three measured points gives 0.66 (CPU) and
-0.72 (wall). Memory scales with ks: about 14.5 GiB for A and 18.8 GiB for N.
+the 0.70 bar, not clearly under it. Extrapolating the ratios linearly in ln ks gives 0.66 (CPU) and 0.72 (wall) from the
+last two measured points, 0.66 and 0.74 from a fit through all three. Memory scales with ks: about 14.5 GiB for A and 18.8 GiB for N.
 
 ## Not shown
 
