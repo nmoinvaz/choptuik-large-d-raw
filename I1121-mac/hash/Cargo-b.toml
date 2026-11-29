@@ -1,0 +1,10 @@
+[package]
+name = "hash"
+version = "0.0.0"
+edition = "2021"
+[dependencies]
+multidouble = { path = "/Users/nathan/Source/multidouble-i1121", features = [] }
+[profile.release]
+opt-level = 3
+codegen-units = 1
+[workspace]

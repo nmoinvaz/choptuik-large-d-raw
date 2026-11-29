@@ -1,0 +1,29 @@
+   Compiling multidouble v5.1.0 (/Users/nathan/Source/multidouble-i1121)
+    Finished `release` profile [optimized] target(s) in 30.72s
+     Running tests/series.rs (target/release/deps/series-d729ff08c6715593)
+
+running 1 test
+wide 2 side 8192: error 5.4e-33 (bound 1e-30) pairs 1 ntt 1 tiles 0 direct 0 fallback 0 blocks (1, 1) digits 26 (at least 25)
+wide 2 twiddle control: error 8.4e225 ntt 1
+test mullow_ntt_wide has been running for over 60 seconds
+wide 2 garner control: error 1.9e7 ntt 1
+wide 4 side 8192: error 1.6e-65 (bound 1e-60) pairs 1 ntt 1 tiles 0 direct 0 fallback 0 blocks (1, 1) digits 30 (at least 29)
+wide 4 twiddle control: error 5.9e158 ntt 1
+wide 4 garner control: error 3.6e5 ntt 1
+wide 8 side 8192: error 1.0e-108 (bound 1e-120) pairs 1 ntt 1 tiles 0 direct 0 fallback 0 blocks (1, 1) digits 41 (at least 38)
+wide 8 twiddle control: error 2.2e135 ntt 1
+wide 8 garner control: error 2.8e7 ntt 1
+
+thread 'mullow_ntt_wide' (120643210) panicked at tests/series.rs:1219:9:
+OV wide
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test mullow_ntt_wide ... FAILED
+
+failures:
+
+failures:
+    mullow_ntt_wide
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 196.56s
+
+error: test failed, to rerun pass `--test series`

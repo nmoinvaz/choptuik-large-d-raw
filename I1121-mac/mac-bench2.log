@@ -1,0 +1,1014 @@
+   Compiling multidouble v5.1.0 (/Users/nathan/Source/multidouble-i1121)
+    Finished `bench` profile [optimized] target(s) in 23.13s
+     Running benches/series.rs (target/release/deps/series-03dcf6f81509fa4a)
+Gnuplot not found, using plotters backend
+Benchmarking mullow dd/ntt/16384
+Benchmarking mullow dd/ntt/16384: Warming up for 500.00 ms
+Benchmarking mullow dd/ntt/16384: Collecting 10 samples in estimated 3.7741 s (220 iterations)
+Benchmarking mullow dd/ntt/16384: Analyzing
+mullow dd/ntt/16384     time:   [17.181 ms 17.229 ms 17.273 ms]
+                        thrpt:  [948.45 Kelem/s 950.90 Kelem/s 953.53 Kelem/s]
+                 change:
+                        time:   [−35.441% −34.954% −34.427%] (p = 0.00 < 0.05)
+                        thrpt:  [+52.501% +53.737% +54.897%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high severe
+Benchmarking mullow dd/f64/16384
+Benchmarking mullow dd/f64/16384: Warming up for 500.00 ms
+Benchmarking mullow dd/f64/16384: Collecting 10 samples in estimated 3.3900 s (165 iterations)
+Benchmarking mullow dd/f64/16384: Analyzing
+mullow dd/f64/16384     time:   [18.782 ms 19.276 ms 19.990 ms]
+                        thrpt:  [819.56 Kelem/s 849.92 Kelem/s 872.29 Kelem/s]
+                 change:
+                        time:   [−39.171% −37.867% −36.761%] (p = 0.00 < 0.05)
+                        thrpt:  [+58.131% +60.945% +64.396%]
+                        Performance has improved.
+Found 4 outliers among 10 measurements (40.00%)
+  2 (20.00%) low severe
+  2 (20.00%) high mild
+Benchmarking mullow dd/ntt/32768
+Benchmarking mullow dd/ntt/32768: Warming up for 500.00 ms
+Benchmarking mullow dd/ntt/32768: Collecting 10 samples in estimated 3.9803 s (110 iterations)
+Benchmarking mullow dd/ntt/32768: Analyzing
+mullow dd/ntt/32768     time:   [33.048 ms 33.293 ms 33.629 ms]
+                        thrpt:  [974.38 Kelem/s 984.20 Kelem/s 991.49 Kelem/s]
+                 change:
+                        time:   [−43.428% −42.500% −41.623%] (p = 0.00 < 0.05)
+                        thrpt:  [+71.299% +73.914% +76.765%]
+                        Performance has improved.
+Benchmarking mullow dd/f64/32768
+Benchmarking mullow dd/f64/32768: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.3s or enable flat sampling.
+Benchmarking mullow dd/f64/32768: Collecting 10 samples in estimated 4.2918 s (55 iterations)
+Benchmarking mullow dd/f64/32768: Analyzing
+mullow dd/f64/32768     time:   [70.038 ms 70.458 ms 71.285 ms]
+                        thrpt:  [459.66 Kelem/s 465.06 Kelem/s 467.85 Kelem/s]
+                 change:
+                        time:   [−44.779% −42.223% −39.495%] (p = 0.00 < 0.05)
+                        thrpt:  [+65.275% +73.078% +81.089%]
+                        Performance has improved.
+Benchmarking mullow dd/ntt/65536
+Benchmarking mullow dd/ntt/65536: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.1s or enable flat sampling.
+Benchmarking mullow dd/ntt/65536: Collecting 10 samples in estimated 4.1474 s (55 iterations)
+Benchmarking mullow dd/ntt/65536: Analyzing
+mullow dd/ntt/65536     time:   [69.255 ms 69.436 ms 69.664 ms]
+                        thrpt:  [940.73 Kelem/s 943.82 Kelem/s 946.29 Kelem/s]
+                 change:
+                        time:   [−41.858% −41.205% −40.632%] (p = 0.00 < 0.05)
+                        thrpt:  [+68.441% +70.084% +71.992%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking mullow dd/f64/65536
+Benchmarking mullow dd/f64/65536: Warming up for 500.00 ms
+Benchmarking mullow dd/f64/65536: Collecting 10 samples in estimated 5.7655 s (20 iterations)
+Benchmarking mullow dd/f64/65536: Analyzing
+mullow dd/f64/65536     time:   [275.68 ms 277.02 ms 278.41 ms]
+                        thrpt:  [235.39 Kelem/s 236.57 Kelem/s 237.72 Kelem/s]
+                 change:
+                        time:   [−46.332% −45.984% −45.623%] (p = 0.00 < 0.05)
+                        thrpt:  [+83.900% +85.129% +86.331%]
+                        Performance has improved.
+Benchmarking mullow dd/ntt/131072
+Benchmarking mullow dd/ntt/131072: Warming up for 500.00 ms
+Benchmarking mullow dd/ntt/131072: Collecting 10 samples in estimated 3.4845 s (20 iterations)
+Benchmarking mullow dd/ntt/131072: Analyzing
+mullow dd/ntt/131072    time:   [159.09 ms 160.80 ms 162.78 ms]
+                        thrpt:  [805.22 Kelem/s 815.14 Kelem/s 823.89 Kelem/s]
+                 change:
+                        time:   [−44.790% −42.318% −39.549%] (p = 0.00 < 0.05)
+                        thrpt:  [+65.424% +73.365% +81.125%]
+                        Performance has improved.
+Benchmarking mullow dd/f64/131072
+Benchmarking mullow dd/f64/131072: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 12.3s.
+Benchmarking mullow dd/f64/131072: Collecting 10 samples in estimated 12.335 s (10 iterations)
+Benchmarking mullow dd/f64/131072: Analyzing
+mullow dd/f64/131072    time:   [1.0930 s 1.1006 s 1.1089 s]
+                        thrpt:  [118.20 Kelem/s 119.09 Kelem/s 119.91 Kelem/s]
+                 change:
+                        time:   [−47.582% −45.917% −43.913%] (p = 0.00 < 0.05)
+                        thrpt:  [+78.294% +84.902% +90.776%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking mullow dd/ntt/262144
+Benchmarking mullow dd/ntt/262144: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 6.4s.
+Benchmarking mullow dd/ntt/262144: Collecting 10 samples in estimated 6.3967 s (10 iterations)
+Benchmarking mullow dd/ntt/262144: Analyzing
+mullow dd/ntt/262144    time:   [644.56 ms 662.84 ms 680.37 ms]
+                        thrpt:  [385.29 Kelem/s 395.49 Kelem/s 406.70 Kelem/s]
+                 change:
+                        time:   [−37.861% −36.377% −34.596%] (p = 0.00 < 0.05)
+                        thrpt:  [+52.895% +57.176% +60.930%]
+                        Performance has improved.
+Benchmarking mullow dd/f64/262144
+Benchmarking mullow dd/f64/262144: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 55.0s.
+Benchmarking mullow dd/f64/262144: Collecting 10 samples in estimated 54.954 s (10 iterations)
+Benchmarking mullow dd/f64/262144: Analyzing
+mullow dd/f64/262144    time:   [4.5638 s 4.7255 s 4.8828 s]
+                        thrpt:  [53.687 Kelem/s 55.474 Kelem/s 57.439 Kelem/s]
+                 change:
+                        time:   [−41.345% −39.161% −37.171%] (p = 0.00 < 0.05)
+                        thrpt:  [+59.163% +64.368% +70.490%]
+                        Performance has improved.
+
+Benchmarking mullow qd/ntt/16384
+Benchmarking mullow qd/ntt/16384: Warming up for 500.00 ms
+Benchmarking mullow qd/ntt/16384: Collecting 10 samples in estimated 3.7615 s (110 iterations)
+Benchmarking mullow qd/ntt/16384: Analyzing
+mullow qd/ntt/16384     time:   [31.334 ms 31.425 ms 31.505 ms]
+                        thrpt:  [520.01 Kelem/s 521.33 Kelem/s 522.85 Kelem/s]
+                 change:
+                        time:   [−42.334% −41.888% −41.393%] (p = 0.00 < 0.05)
+                        thrpt:  [+70.629% +72.083% +73.411%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high severe
+Benchmarking mullow qd/f64/16384
+Benchmarking mullow qd/f64/16384: Warming up for 500.00 ms
+Benchmarking mullow qd/f64/16384: Collecting 10 samples in estimated 4.7355 s (110 iterations)
+Benchmarking mullow qd/f64/16384: Analyzing
+mullow qd/f64/16384     time:   [37.776 ms 38.142 ms 38.716 ms]
+                        thrpt:  [423.16 Kelem/s 429.52 Kelem/s 433.69 Kelem/s]
+                 change:
+                        time:   [−43.251% −42.144% −40.932%] (p = 0.00 < 0.05)
+                        thrpt:  [+69.297% +72.842% +76.216%]
+                        Performance has improved.
+Benchmarking mullow qd/ntt/32768
+Benchmarking mullow qd/ntt/32768: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.4s or enable flat sampling.
+Benchmarking mullow qd/ntt/32768: Collecting 10 samples in estimated 4.3863 s (55 iterations)
+Benchmarking mullow qd/ntt/32768: Analyzing
+mullow qd/ntt/32768     time:   [68.112 ms 69.325 ms 70.850 ms]
+                        thrpt:  [462.49 Kelem/s 472.66 Kelem/s 481.07 Kelem/s]
+                 change:
+                        time:   [−40.434% −39.587% −38.678%] (p = 0.00 < 0.05)
+                        thrpt:  [+63.073% +65.529% +67.882%]
+                        Performance has improved.
+Benchmarking mullow qd/f64/32768
+Benchmarking mullow qd/f64/32768: Warming up for 500.00 ms
+Benchmarking mullow qd/f64/32768: Collecting 10 samples in estimated 3.4043 s (20 iterations)
+Benchmarking mullow qd/f64/32768: Analyzing
+mullow qd/f64/32768     time:   [165.58 ms 166.88 ms 168.42 ms]
+                        thrpt:  [194.55 Kelem/s 196.35 Kelem/s 197.89 Kelem/s]
+                 change:
+                        time:   [−37.973% −35.552% −33.065%] (p = 0.00 < 0.05)
+                        thrpt:  [+49.398% +55.163% +61.219%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking mullow qd/ntt/65536
+Benchmarking mullow qd/ntt/65536: Warming up for 500.00 ms
+Benchmarking mullow qd/ntt/65536: Collecting 10 samples in estimated 3.2509 s (20 iterations)
+Benchmarking mullow qd/ntt/65536: Analyzing
+mullow qd/ntt/65536     time:   [160.89 ms 164.55 ms 168.13 ms]
+                        thrpt:  [389.79 Kelem/s 398.27 Kelem/s 407.33 Kelem/s]
+                 change:
+                        time:   [−33.227% −31.737% −30.218%] (p = 0.00 < 0.05)
+                        thrpt:  [+43.303% +46.492% +49.761%]
+                        Performance has improved.
+Benchmarking mullow qd/f64/65536
+Benchmarking mullow qd/f64/65536: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 7.5s.
+Benchmarking mullow qd/f64/65536: Collecting 10 samples in estimated 7.5374 s (10 iterations)
+Benchmarking mullow qd/f64/65536: Analyzing
+mullow qd/f64/65536     time:   [683.55 ms 709.87 ms 737.59 ms]
+                        thrpt:  [88.851 Kelem/s 92.320 Kelem/s 95.874 Kelem/s]
+                 change:
+                        time:   [−35.019% −32.393% −29.313%] (p = 0.00 < 0.05)
+                        thrpt:  [+41.469% +47.914% +53.891%]
+                        Performance has improved.
+Benchmarking mullow qd/ntt/131072
+Benchmarking mullow qd/ntt/131072: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.4s.
+Benchmarking mullow qd/ntt/131072: Collecting 10 samples in estimated 3.3946 s (10 iterations)
+Benchmarking mullow qd/ntt/131072: Analyzing
+mullow qd/ntt/131072    time:   [328.01 ms 330.56 ms 333.57 ms]
+                        thrpt:  [392.93 Kelem/s 396.51 Kelem/s 399.59 Kelem/s]
+                 change:
+                        time:   [−35.055% −34.369% −33.522%] (p = 0.00 < 0.05)
+                        thrpt:  [+50.426% +52.367% +53.977%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking mullow qd/f64/131072
+Benchmarking mullow qd/f64/131072: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 27.1s.
+Benchmarking mullow qd/f64/131072: Collecting 10 samples in estimated 27.108 s (10 iterations)
+Benchmarking mullow qd/f64/131072: Analyzing
+mullow qd/f64/131072    time:   [2.6796 s 2.6997 s 2.7233 s]
+                        thrpt:  [48.129 Kelem/s 48.551 Kelem/s 48.914 Kelem/s]
+                 change:
+                        time:   [−36.579% −35.858% −35.032%] (p = 0.00 < 0.05)
+                        thrpt:  [+53.923% +55.905% +57.676%]
+                        Performance has improved.
+Found 4 outliers among 10 measurements (40.00%)
+  2 (20.00%) low mild
+  2 (20.00%) high severe
+Benchmarking mullow qd/ntt/262144
+Benchmarking mullow qd/ntt/262144: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 13.3s.
+Benchmarking mullow qd/ntt/262144: Collecting 10 samples in estimated 13.271 s (10 iterations)
+Benchmarking mullow qd/ntt/262144: Analyzing
+mullow qd/ntt/262144    time:   [1.2799 s 1.2861 s 1.2938 s]
+                        thrpt:  [202.62 Kelem/s 203.83 Kelem/s 204.81 Kelem/s]
+                 change:
+                        time:   [−36.085% −35.379% −34.573%] (p = 0.00 < 0.05)
+                        thrpt:  [+52.842% +54.748% +56.458%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high severe
+Benchmarking mullow qd/f64/262144
+Benchmarking mullow qd/f64/262144: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 108.2s.
+Benchmarking mullow qd/f64/262144: Collecting 10 samples in estimated 108.15 s (10 iterations)
+Benchmarking mullow qd/f64/262144: Analyzing
+mullow qd/f64/262144    time:   [10.237 s 10.529 s 10.785 s]
+                        thrpt:  [24.306 Kelem/s 24.896 Kelem/s 25.608 Kelem/s]
+                 change:
+                        time:   [−23.369% −20.883% −18.752%] (p = 0.00 < 0.05)
+                        thrpt:  [+23.080% +26.395% +30.495%]
+                        Performance has improved.
+
+Benchmarking mullow od/ntt/16384
+Benchmarking mullow od/ntt/16384: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.5s or enable flat sampling.
+Benchmarking mullow od/ntt/16384: Collecting 10 samples in estimated 4.4570 s (55 iterations)
+Benchmarking mullow od/ntt/16384: Analyzing
+mullow od/ntt/16384     time:   [77.320 ms 77.880 ms 78.525 ms]
+                        thrpt:  [208.63 Kelem/s 210.36 Kelem/s 211.88 Kelem/s]
+                 change:
+                        time:   [−18.754% −18.037% −17.175%] (p = 0.00 < 0.05)
+                        thrpt:  [+20.737% +22.006% +23.082%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking mullow od/f64/16384
+Benchmarking mullow od/f64/16384: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 5.8s or enable flat sampling.
+Benchmarking mullow od/f64/16384: Collecting 10 samples in estimated 5.8003 s (55 iterations)
+Benchmarking mullow od/f64/16384: Analyzing
+mullow od/f64/16384     time:   [103.63 ms 104.52 ms 105.36 ms]
+                        thrpt:  [155.49 Kelem/s 156.75 Kelem/s 158.10 Kelem/s]
+                 change:
+                        time:   [−16.893% −16.163% −15.494%] (p = 0.00 < 0.05)
+                        thrpt:  [+18.334% +19.279% +20.327%]
+                        Performance has improved.
+Benchmarking mullow od/ntt/32768
+Benchmarking mullow od/ntt/32768: Warming up for 500.00 ms
+Benchmarking mullow od/ntt/32768: Collecting 10 samples in estimated 3.7237 s (20 iterations)
+Benchmarking mullow od/ntt/32768: Analyzing
+mullow od/ntt/32768     time:   [174.10 ms 174.96 ms 176.00 ms]
+                        thrpt:  [186.18 Kelem/s 187.28 Kelem/s 188.21 Kelem/s]
+                 change:
+                        time:   [−15.646% −13.426% −10.069%] (p = 0.00 < 0.05)
+                        thrpt:  [+11.197% +15.508% +18.548%]
+                        Performance has improved.
+Found 2 outliers among 10 measurements (20.00%)
+  1 (10.00%) low mild
+  1 (10.00%) high severe
+Benchmarking mullow od/f64/32768
+Benchmarking mullow od/f64/32768: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.2s.
+Benchmarking mullow od/f64/32768: Collecting 10 samples in estimated 4.1705 s (10 iterations)
+Benchmarking mullow od/f64/32768: Analyzing
+mullow od/f64/32768     time:   [409.61 ms 412.17 ms 414.88 ms]
+                        thrpt:  [78.980 Kelem/s 79.498 Kelem/s 79.995 Kelem/s]
+                 change:
+                        time:   [−18.171% −16.914% −15.783%] (p = 0.00 < 0.05)
+                        thrpt:  [+18.741% +20.357% +22.205%]
+                        Performance has improved.
+Benchmarking mullow od/ntt/65536
+Benchmarking mullow od/ntt/65536: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.6s.
+Benchmarking mullow od/ntt/65536: Collecting 10 samples in estimated 3.5734 s (10 iterations)
+Benchmarking mullow od/ntt/65536: Analyzing
+mullow od/ntt/65536     time:   [349.40 ms 351.01 ms 352.67 ms]
+                        thrpt:  [185.83 Kelem/s 186.71 Kelem/s 187.56 Kelem/s]
+                 change:
+                        time:   [−19.019% −17.994% −17.035%] (p = 0.00 < 0.05)
+                        thrpt:  [+20.533% +21.942% +23.486%]
+                        Performance has improved.
+Benchmarking mullow od/f64/65536
+Benchmarking mullow od/f64/65536: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 16.9s.
+Benchmarking mullow od/f64/65536: Collecting 10 samples in estimated 16.876 s (10 iterations)
+Benchmarking mullow od/f64/65536: Analyzing
+mullow od/f64/65536     time:   [1.7163 s 1.7470 s 1.7739 s]
+                        thrpt:  [36.944 Kelem/s 37.514 Kelem/s 38.183 Kelem/s]
+                 change:
+                        time:   [−11.454% −9.4396% −7.3688%] (p = 0.00 < 0.05)
+                        thrpt:  [+7.9550% +10.424% +12.936%]
+                        Performance has improved.
+Benchmarking mullow od/ntt/131072
+Benchmarking mullow od/ntt/131072: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 8.9s.
+Benchmarking mullow od/ntt/131072: Collecting 10 samples in estimated 8.8838 s (10 iterations)
+Benchmarking mullow od/ntt/131072: Analyzing
+mullow od/ntt/131072    time:   [837.41 ms 845.80 ms 856.31 ms]
+                        thrpt:  [153.07 Kelem/s 154.97 Kelem/s 156.52 Kelem/s]
+                 change:
+                        time:   [−9.8392% −8.5097% −7.0636%] (p = 0.00 < 0.05)
+                        thrpt:  [+7.6005% +9.3013% +10.913%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking mullow od/f64/131072
+Benchmarking mullow od/f64/131072: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 72.0s.
+Benchmarking mullow od/f64/131072: Collecting 10 samples in estimated 71.956 s (10 iterations)
+Benchmarking mullow od/f64/131072: Analyzing
+mullow od/f64/131072    time:   [7.1573 s 7.2187 s 7.2876 s]
+                        thrpt:  [17.986 Kelem/s 18.157 Kelem/s 18.313 Kelem/s]
+                 change:
+                        time:   [−7.8372% −6.9314% −5.8869%] (p = 0.00 < 0.05)
+                        thrpt:  [+6.2551% +7.4476% +8.5036%]
+                        Performance has improved.
+
+Benchmarking decayed dd/ntt/8192
+Benchmarking decayed dd/ntt/8192: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.2s or enable flat sampling.
+Benchmarking decayed dd/ntt/8192: Collecting 10 samples in estimated 4.2447 s (55 iterations)
+Benchmarking decayed dd/ntt/8192: Analyzing
+decayed dd/ntt/8192     time:   [74.360 ms 76.134 ms 77.677 ms]
+                        thrpt:  [148.50 Kelem/s 151.51 Kelem/s 155.12 Kelem/s]
+                 change:
+                        time:   [−54.593% −53.641% −52.489%] (p = 0.00 < 0.05)
+                        thrpt:  [+110.48% +115.71% +120.23%]
+                        Performance has improved.
+Found 2 outliers among 10 measurements (20.00%)
+  2 (20.00%) high severe
+Benchmarking decayed dd/f64/8192
+Benchmarking decayed dd/f64/8192: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.7s or enable flat sampling.
+Benchmarking decayed dd/f64/8192: Collecting 10 samples in estimated 4.6949 s (55 iterations)
+Benchmarking decayed dd/f64/8192: Analyzing
+decayed dd/f64/8192     time:   [82.734 ms 83.674 ms 84.840 ms]
+                        thrpt:  [135.96 Kelem/s 137.86 Kelem/s 139.42 Kelem/s]
+                 change:
+                        time:   [−42.249% −41.587% −40.927%] (p = 0.00 < 0.05)
+                        thrpt:  [+69.283% +71.195% +73.156%]
+                        Performance has improved.
+Benchmarking decayed dd/ntt/16384
+Benchmarking decayed dd/ntt/16384: Warming up for 500.00 ms
+Benchmarking decayed dd/ntt/16384: Collecting 10 samples in estimated 4.0413 s (20 iterations)
+Benchmarking decayed dd/ntt/16384: Analyzing
+decayed dd/ntt/16384    time:   [193.05 ms 194.58 ms 196.16 ms]
+                        thrpt:  [71.371 Kelem/s 71.949 Kelem/s 72.520 Kelem/s]
+                 change:
+                        time:   [−38.902% −37.986% −37.017%] (p = 0.00 < 0.05)
+                        thrpt:  [+58.772% +61.253% +63.672%]
+                        Performance has improved.
+Benchmarking decayed dd/f64/16384
+Benchmarking decayed dd/f64/16384: Warming up for 500.00 ms
+Benchmarking decayed dd/f64/16384: Collecting 10 samples in estimated 4.5514 s (20 iterations)
+Benchmarking decayed dd/f64/16384: Analyzing
+decayed dd/f64/16384    time:   [194.68 ms 195.96 ms 197.26 ms]
+                        thrpt:  [70.974 Kelem/s 71.445 Kelem/s 71.912 Kelem/s]
+                 change:
+                        time:   [−37.778% −37.224% −36.662%] (p = 0.00 < 0.05)
+                        thrpt:  [+57.882% +59.298% +60.714%]
+                        Performance has improved.
+Benchmarking decayed dd/ntt/32768
+Benchmarking decayed dd/ntt/32768: Warming up for 500.00 ms
+Benchmarking decayed dd/ntt/32768: Collecting 10 samples in estimated 3.9260 s (20 iterations)
+Benchmarking decayed dd/ntt/32768: Analyzing
+decayed dd/ntt/32768    time:   [192.28 ms 193.35 ms 194.40 ms]
+                        thrpt:  [72.017 Kelem/s 72.408 Kelem/s 72.809 Kelem/s]
+                 change:
+                        time:   [−37.980% −35.402% −32.643%] (p = 0.00 < 0.05)
+                        thrpt:  [+48.462% +54.803% +61.237%]
+                        Performance has improved.
+Benchmarking decayed dd/f64/32768
+Benchmarking decayed dd/f64/32768: Warming up for 500.00 ms
+Benchmarking decayed dd/f64/32768: Collecting 10 samples in estimated 3.9495 s (20 iterations)
+Benchmarking decayed dd/f64/32768: Analyzing
+decayed dd/f64/32768    time:   [192.50 ms 193.62 ms 194.70 ms]
+                        thrpt:  [71.904 Kelem/s 72.306 Kelem/s 72.726 Kelem/s]
+                 change:
+                        time:   [−31.231% −30.217% −28.968%] (p = 0.00 < 0.05)
+                        thrpt:  [+40.782% +43.301% +45.414%]
+                        Performance has improved.
+
+Benchmarking decayed qd/ntt/8192
+Benchmarking decayed qd/ntt/8192: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 5.4s or enable flat sampling.
+Benchmarking decayed qd/ntt/8192: Collecting 10 samples in estimated 5.4363 s (55 iterations)
+Benchmarking decayed qd/ntt/8192: Analyzing
+decayed qd/ntt/8192     time:   [95.365 ms 96.225 ms 97.782 ms]
+                        thrpt:  [117.97 Kelem/s 119.88 Kelem/s 120.96 Kelem/s]
+                 change:
+                        time:   [−60.644% −60.099% −59.596%] (p = 0.00 < 0.05)
+                        thrpt:  [+147.50% +150.62% +154.09%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking decayed qd/f64/8192
+Benchmarking decayed qd/f64/8192: Warming up for 500.00 ms
+Benchmarking decayed qd/f64/8192: Collecting 10 samples in estimated 3.9544 s (30 iterations)
+Benchmarking decayed qd/f64/8192: Analyzing
+decayed qd/f64/8192     time:   [126.42 ms 127.87 ms 129.62 ms]
+                        thrpt:  [88.994 Kelem/s 90.210 Kelem/s 91.241 Kelem/s]
+                 change:
+                        time:   [−35.934% −34.715% −33.414%] (p = 0.00 < 0.05)
+                        thrpt:  [+50.181% +53.173% +56.090%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking decayed qd/ntt/16384
+Benchmarking decayed qd/ntt/16384: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.4s.
+Benchmarking decayed qd/ntt/16384: Collecting 10 samples in estimated 3.4345 s (10 iterations)
+Benchmarking decayed qd/ntt/16384: Analyzing
+decayed qd/ntt/16384    time:   [329.41 ms 332.09 ms 334.87 ms]
+                        thrpt:  [41.807 Kelem/s 42.157 Kelem/s 42.500 Kelem/s]
+                 change:
+                        time:   [−30.436% −29.826% −29.181%] (p = 0.00 < 0.05)
+                        thrpt:  [+41.205% +42.503% +43.753%]
+                        Performance has improved.
+Benchmarking decayed qd/f64/16384
+Benchmarking decayed qd/f64/16384: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.1s.
+Benchmarking decayed qd/f64/16384: Collecting 10 samples in estimated 3.0759 s (10 iterations)
+Benchmarking decayed qd/f64/16384: Analyzing
+decayed qd/f64/16384    time:   [297.96 ms 299.98 ms 302.17 ms]
+                        thrpt:  [46.332 Kelem/s 46.669 Kelem/s 46.986 Kelem/s]
+                 change:
+                        time:   [−31.842% −30.194% −28.354%] (p = 0.00 < 0.05)
+                        thrpt:  [+39.575% +43.255% +46.719%]
+                        Performance has improved.
+Found 3 outliers among 10 measurements (30.00%)
+  2 (20.00%) low mild
+  1 (10.00%) high severe
+Benchmarking decayed qd/ntt/32768
+Benchmarking decayed qd/ntt/32768: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.4s.
+Benchmarking decayed qd/ntt/32768: Collecting 10 samples in estimated 3.3748 s (10 iterations)
+Benchmarking decayed qd/ntt/32768: Analyzing
+decayed qd/ntt/32768    time:   [328.68 ms 331.37 ms 333.80 ms]
+                        thrpt:  [41.942 Kelem/s 42.249 Kelem/s 42.595 Kelem/s]
+                 change:
+                        time:   [−36.690% −33.554% −30.849%] (p = 0.00 < 0.05)
+                        thrpt:  [+44.612% +50.498% +57.954%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) low mild
+Benchmarking decayed qd/f64/32768
+Benchmarking decayed qd/f64/32768: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.1s.
+Benchmarking decayed qd/f64/32768: Collecting 10 samples in estimated 3.1385 s (10 iterations)
+Benchmarking decayed qd/f64/32768: Analyzing
+decayed qd/f64/32768    time:   [297.43 ms 299.95 ms 302.37 ms]
+                        thrpt:  [46.300 Kelem/s 46.675 Kelem/s 47.070 Kelem/s]
+                 change:
+                        time:   [−31.119% −29.897% −28.626%] (p = 0.00 < 0.05)
+                        thrpt:  [+40.107% +42.648% +45.177%]
+                        Performance has improved.
+
+Benchmarking decayed od/ntt/8192
+Benchmarking decayed od/ntt/8192: Warming up for 500.00 ms
+Benchmarking decayed od/ntt/8192: Collecting 10 samples in estimated 3.1215 s (20 iterations)
+Benchmarking decayed od/ntt/8192: Analyzing
+decayed od/ntt/8192     time:   [151.65 ms 152.12 ms 152.56 ms]
+                        thrpt:  [75.611 Kelem/s 75.830 Kelem/s 76.063 Kelem/s]
+                 change:
+                        time:   [−56.096% −55.594% −55.124%] (p = 0.00 < 0.05)
+                        thrpt:  [+122.84% +125.19% +127.77%]
+                        Performance has improved.
+Benchmarking decayed od/f64/8192
+Benchmarking decayed od/f64/8192: Warming up for 500.00 ms
+Benchmarking decayed od/f64/8192: Collecting 10 samples in estimated 4.9261 s (20 iterations)
+Benchmarking decayed od/f64/8192: Analyzing
+decayed od/f64/8192     time:   [232.53 ms 235.58 ms 239.28 ms]
+                        thrpt:  [48.208 Kelem/s 48.964 Kelem/s 49.608 Kelem/s]
+                 change:
+                        time:   [−40.609% −38.945% −37.027%] (p = 0.00 < 0.05)
+                        thrpt:  [+58.797% +63.787% +68.375%]
+                        Performance has improved.
+Benchmarking decayed od/ntt/16384
+Benchmarking decayed od/ntt/16384: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.2s.
+Benchmarking decayed od/ntt/16384: Collecting 10 samples in estimated 4.1936 s (10 iterations)
+Benchmarking decayed od/ntt/16384: Analyzing
+decayed od/ntt/16384    time:   [407.09 ms 408.82 ms 410.62 ms]
+                        thrpt:  [34.095 Kelem/s 34.245 Kelem/s 34.391 Kelem/s]
+                 change:
+                        time:   [−63.233% −62.363% −61.780%] (p = 0.00 < 0.05)
+                        thrpt:  [+161.64% +165.70% +171.99%]
+                        Performance has improved.
+Benchmarking decayed od/f64/16384
+Benchmarking decayed od/f64/16384: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 5.7s.
+Benchmarking decayed od/f64/16384: Collecting 10 samples in estimated 5.6987 s (10 iterations)
+Benchmarking decayed od/f64/16384: Analyzing
+decayed od/f64/16384    time:   [550.88 ms 560.22 ms 575.52 ms]
+                        thrpt:  [24.326 Kelem/s 24.990 Kelem/s 25.414 Kelem/s]
+                 change:
+                        time:   [−35.920% −34.398% −32.364%] (p = 0.00 < 0.05)
+                        thrpt:  [+47.850% +52.434% +56.054%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high severe
+Benchmarking decayed od/ntt/32768
+Benchmarking decayed od/ntt/32768: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.2s.
+Benchmarking decayed od/ntt/32768: Collecting 10 samples in estimated 4.1568 s (10 iterations)
+Benchmarking decayed od/ntt/32768: Analyzing
+decayed od/ntt/32768    time:   [406.29 ms 407.40 ms 408.39 ms]
+                        thrpt:  [34.281 Kelem/s 34.364 Kelem/s 34.458 Kelem/s]
+                 change:
+                        time:   [−62.266% −60.921% −59.505%] (p = 0.00 < 0.05)
+                        thrpt:  [+146.94% +155.89% +165.01%]
+                        Performance has improved.
+Found 3 outliers among 10 measurements (30.00%)
+  1 (10.00%) low severe
+  1 (10.00%) low mild
+  1 (10.00%) high mild
+Benchmarking decayed od/f64/32768
+Benchmarking decayed od/f64/32768: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 5.7s.
+Benchmarking decayed od/f64/32768: Collecting 10 samples in estimated 5.6908 s (10 iterations)
+Benchmarking decayed od/f64/32768: Analyzing
+decayed od/f64/32768    time:   [537.81 ms 544.74 ms 552.09 ms]
+                        thrpt:  [25.358 Kelem/s 25.701 Kelem/s 26.032 Kelem/s]
+                 change:
+                        time:   [−37.361% −35.872% −34.349%] (p = 0.00 < 0.05)
+                        thrpt:  [+52.321% +55.938% +59.644%]
+                        Performance has improved.
+
+Benchmarking walk dd/ntt/8192
+Benchmarking walk dd/ntt/8192: Warming up for 500.00 ms
+walk dd ntt 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 2), max_frac: 9.1552734375e-5, digits: 14 }
+walk dd ntt 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 2), max_frac: 9.1552734375e-5, digits: 14 }
+walk dd ntt 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 2), max_frac: 9.1552734375e-5, digits: 14 }
+walk dd ntt 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 2), max_frac: 9.1552734375e-5, digits: 14 }
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.2s or enable flat sampling.
+Benchmarking walk dd/ntt/8192: Collecting 10 samples in estimated 3.1860 s (55 iterations)
+walk dd ntt 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 2), max_frac: 9.1552734375e-5, digits: 14 }
+walk dd ntt 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 2), max_frac: 9.1552734375e-5, digits: 14 }
+walk dd ntt 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 2), max_frac: 9.1552734375e-5, digits: 14 }
+walk dd ntt 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 2), max_frac: 9.1552734375e-5, digits: 14 }
+walk dd ntt 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 2), max_frac: 9.1552734375e-5, digits: 14 }
+walk dd ntt 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 2), max_frac: 9.1552734375e-5, digits: 14 }
+walk dd ntt 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 2), max_frac: 9.1552734375e-5, digits: 14 }
+walk dd ntt 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 2), max_frac: 9.1552734375e-5, digits: 14 }
+walk dd ntt 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 2), max_frac: 9.1552734375e-5, digits: 14 }
+walk dd ntt 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 2), max_frac: 9.1552734375e-5, digits: 14 }
+Benchmarking walk dd/ntt/8192: Analyzing
+walk dd/ntt/8192        time:   [56.092 ms 56.327 ms 56.568 ms]
+                        thrpt:  [203.91 Kelem/s 204.79 Kelem/s 205.64 Kelem/s]
+                 change:
+                        time:   [−35.179% −30.604% −25.892%] (p = 0.00 < 0.05)
+                        thrpt:  [+34.938% +44.100% +54.272%]
+                        Performance has improved.
+Benchmarking walk dd/f64/8192
+Benchmarking walk dd/f64/8192: Warming up for 500.00 ms
+walk dd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0001678466796875, digits: 16 }
+walk dd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0001678466796875, digits: 16 }
+walk dd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0001678466796875, digits: 16 }
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.9s or enable flat sampling.
+Benchmarking walk dd/f64/8192: Collecting 10 samples in estimated 3.9436 s (55 iterations)
+walk dd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0001678466796875, digits: 16 }
+walk dd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0001678466796875, digits: 16 }
+walk dd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0001678466796875, digits: 16 }
+walk dd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0001678466796875, digits: 16 }
+walk dd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0001678466796875, digits: 16 }
+walk dd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0001678466796875, digits: 16 }
+walk dd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0001678466796875, digits: 16 }
+walk dd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0001678466796875, digits: 16 }
+walk dd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0001678466796875, digits: 16 }
+walk dd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0001678466796875, digits: 16 }
+Benchmarking walk dd/f64/8192: Analyzing
+walk dd/f64/8192        time:   [67.161 ms 67.576 ms 68.164 ms]
+                        thrpt:  [169.22 Kelem/s 170.70 Kelem/s 171.75 Kelem/s]
+                 change:
+                        time:   [−26.564% −24.763% −22.763%] (p = 0.00 < 0.05)
+                        thrpt:  [+29.471% +32.914% +36.174%]
+                        Performance has improved.
+Benchmarking walk dd/ntt/16384
+Benchmarking walk dd/ntt/16384: Warming up for 500.00 ms
+walk dd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 15 }
+walk dd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 15 }
+walk dd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 15 }
+Benchmarking walk dd/ntt/16384: Collecting 10 samples in estimated 4.4787 s (30 iterations)
+walk dd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 15 }
+walk dd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 15 }
+walk dd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 15 }
+walk dd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 15 }
+walk dd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 15 }
+walk dd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 15 }
+walk dd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 15 }
+walk dd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 15 }
+walk dd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 15 }
+walk dd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 15 }
+Benchmarking walk dd/ntt/16384: Analyzing
+walk dd/ntt/16384       time:   [144.84 ms 145.51 ms 146.19 ms]
+                        thrpt:  [143.65 Kelem/s 144.32 Kelem/s 144.99 Kelem/s]
+                 change:
+                        time:   [−21.351% −20.738% −20.082%] (p = 0.00 < 0.05)
+                        thrpt:  [+25.129% +26.164% +27.147%]
+                        Performance has improved.
+Benchmarking walk dd/f64/16384
+Benchmarking walk dd/f64/16384: Warming up for 500.00 ms
+walk dd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.0001983642578125, digits: 16 }
+walk dd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.0001983642578125, digits: 16 }
+Benchmarking walk dd/f64/16384: Collecting 10 samples in estimated 5.3082 s (20 iterations)
+walk dd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.0001983642578125, digits: 16 }
+walk dd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.0001983642578125, digits: 16 }
+walk dd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.0001983642578125, digits: 16 }
+walk dd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.0001983642578125, digits: 16 }
+walk dd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.0001983642578125, digits: 16 }
+walk dd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.0001983642578125, digits: 16 }
+walk dd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.0001983642578125, digits: 16 }
+walk dd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.0001983642578125, digits: 16 }
+walk dd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.0001983642578125, digits: 16 }
+walk dd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.0001983642578125, digits: 16 }
+Benchmarking walk dd/f64/16384: Analyzing
+walk dd/f64/16384       time:   [263.02 ms 266.78 ms 271.10 ms]
+                        thrpt:  [77.462 Kelem/s 78.717 Kelem/s 79.843 Kelem/s]
+                 change:
+                        time:   [−24.106% −22.249% −20.580%] (p = 0.00 < 0.05)
+                        thrpt:  [+25.913% +28.616% +31.762%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking walk dd/ntt/32768
+Benchmarking walk dd/ntt/32768: Warming up for 500.00 ms
+walk dd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 14 }
+walk dd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 14 }
+Benchmarking walk dd/ntt/32768: Collecting 10 samples in estimated 4.9964 s (20 iterations)
+walk dd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 14 }
+walk dd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 14 }
+walk dd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 14 }
+walk dd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 14 }
+walk dd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 14 }
+walk dd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 14 }
+walk dd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 14 }
+walk dd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 14 }
+walk dd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 14 }
+walk dd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 14 }
+Benchmarking walk dd/ntt/32768: Analyzing
+walk dd/ntt/32768       time:   [240.74 ms 241.32 ms 241.94 ms]
+                        thrpt:  [86.800 Kelem/s 87.020 Kelem/s 87.232 Kelem/s]
+                 change:
+                        time:   [−20.198% −17.554% −14.397%] (p = 0.00 < 0.05)
+                        thrpt:  [+16.819% +21.291% +25.310%]
+                        Performance has improved.
+Benchmarking walk dd/f64/32768
+Benchmarking walk dd/f64/32768: Warming up for 500.00 ms
+walk dd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00019073486328125, digits: 16 }
+walk dd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00019073486328125, digits: 16 }
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.2s.
+Benchmarking walk dd/f64/32768: Collecting 10 samples in estimated 3.2442 s (10 iterations)
+walk dd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00019073486328125, digits: 16 }
+walk dd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00019073486328125, digits: 16 }
+walk dd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00019073486328125, digits: 16 }
+walk dd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00019073486328125, digits: 16 }
+walk dd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00019073486328125, digits: 16 }
+walk dd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00019073486328125, digits: 16 }
+walk dd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00019073486328125, digits: 16 }
+walk dd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00019073486328125, digits: 16 }
+walk dd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00019073486328125, digits: 16 }
+walk dd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00019073486328125, digits: 16 }
+Benchmarking walk dd/f64/32768: Analyzing
+walk dd/f64/32768       time:   [315.86 ms 317.72 ms 319.68 ms]
+                        thrpt:  [65.690 Kelem/s 66.096 Kelem/s 66.485 Kelem/s]
+                 change:
+                        time:   [−16.514% −15.250% −14.183%] (p = 0.00 < 0.05)
+                        thrpt:  [+16.527% +17.994% +19.780%]
+                        Performance has improved.
+
+Benchmarking walk qd/ntt/8192
+Benchmarking walk qd/ntt/8192: Warming up for 500.00 ms
+walk qd ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 18 }
+walk qd ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 18 }
+walk qd ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 18 }
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.4s or enable flat sampling.
+Benchmarking walk qd/ntt/8192: Collecting 10 samples in estimated 4.4495 s (55 iterations)
+walk qd ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 18 }
+walk qd ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 18 }
+walk qd ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 18 }
+walk qd ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 18 }
+walk qd ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 18 }
+walk qd ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 18 }
+walk qd ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 18 }
+walk qd ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 18 }
+walk qd ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 18 }
+walk qd ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 18 }
+Benchmarking walk qd/ntt/8192: Analyzing
+walk qd/ntt/8192        time:   [76.910 ms 77.124 ms 77.369 ms]
+                        thrpt:  [149.09 Kelem/s 149.57 Kelem/s 149.98 Kelem/s]
+                 change:
+                        time:   [−12.240% −11.794% −11.311%] (p = 0.00 < 0.05)
+                        thrpt:  [+12.753% +13.371% +13.947%]
+                        Performance has improved.
+Benchmarking walk qd/f64/8192
+Benchmarking walk qd/f64/8192: Warming up for 500.00 ms
+walk qd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0002899169921875, digits: 22 }
+walk qd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0002899169921875, digits: 22 }
+walk qd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0002899169921875, digits: 22 }
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 5.9s or enable flat sampling.
+Benchmarking walk qd/f64/8192: Collecting 10 samples in estimated 5.9253 s (55 iterations)
+walk qd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0002899169921875, digits: 22 }
+walk qd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0002899169921875, digits: 22 }
+walk qd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0002899169921875, digits: 22 }
+walk qd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0002899169921875, digits: 22 }
+walk qd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0002899169921875, digits: 22 }
+walk qd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0002899169921875, digits: 22 }
+walk qd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0002899169921875, digits: 22 }
+walk qd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0002899169921875, digits: 22 }
+walk qd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0002899169921875, digits: 22 }
+walk qd f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.0002899169921875, digits: 22 }
+Benchmarking walk qd/f64/8192: Analyzing
+walk qd/f64/8192        time:   [103.90 ms 104.40 ms 104.86 ms]
+                        thrpt:  [110.00 Kelem/s 110.49 Kelem/s 111.02 Kelem/s]
+                 change:
+                        time:   [−15.019% −13.686% −11.921%] (p = 0.00 < 0.05)
+                        thrpt:  [+13.534% +15.857% +17.673%]
+                        Performance has improved.
+Benchmarking walk qd/ntt/16384
+Benchmarking walk qd/ntt/16384: Warming up for 500.00 ms
+walk qd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 21 }
+walk qd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 21 }
+Benchmarking walk qd/ntt/16384: Collecting 10 samples in estimated 4.8149 s (20 iterations)
+walk qd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 21 }
+walk qd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 21 }
+walk qd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 21 }
+walk qd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 21 }
+walk qd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 21 }
+walk qd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 21 }
+walk qd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 21 }
+walk qd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 21 }
+walk qd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 21 }
+walk qd ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 21 }
+Benchmarking walk qd/ntt/16384: Analyzing
+walk qd/ntt/16384       time:   [207.42 ms 209.22 ms 211.34 ms]
+                        thrpt:  [99.365 Kelem/s 100.37 Kelem/s 101.25 Kelem/s]
+                 change:
+                        time:   [−12.084% −11.305% −10.447%] (p = 0.00 < 0.05)
+                        thrpt:  [+11.665% +12.746% +13.745%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking walk qd/f64/16384
+Benchmarking walk qd/f64/16384: Warming up for 500.00 ms
+walk qd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.00026702880859375, digits: 22 }
+walk qd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.00026702880859375, digits: 22 }
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.0s.
+Benchmarking walk qd/f64/16384: Collecting 10 samples in estimated 4.0498 s (10 iterations)
+walk qd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.00026702880859375, digits: 22 }
+walk qd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.00026702880859375, digits: 22 }
+walk qd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.00026702880859375, digits: 22 }
+walk qd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.00026702880859375, digits: 22 }
+walk qd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.00026702880859375, digits: 22 }
+walk qd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.00026702880859375, digits: 22 }
+walk qd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.00026702880859375, digits: 22 }
+walk qd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.00026702880859375, digits: 22 }
+walk qd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.00026702880859375, digits: 22 }
+walk qd f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.00026702880859375, digits: 22 }
+Benchmarking walk qd/f64/16384: Analyzing
+walk qd/f64/16384       time:   [393.07 ms 396.58 ms 400.57 ms]
+                        thrpt:  [52.425 Kelem/s 52.952 Kelem/s 53.426 Kelem/s]
+                 change:
+                        time:   [−20.231% −18.409% −16.242%] (p = 0.00 < 0.05)
+                        thrpt:  [+19.392% +22.563% +25.363%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking walk qd/ntt/32768
+Benchmarking walk qd/ntt/32768: Warming up for 500.00 ms
+walk qd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 19 }
+walk qd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 19 }
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.4s.
+Benchmarking walk qd/ntt/32768: Collecting 10 samples in estimated 3.4253 s (10 iterations)
+walk qd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 19 }
+walk qd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 19 }
+walk qd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 19 }
+walk qd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 19 }
+walk qd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 19 }
+walk qd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 19 }
+walk qd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 19 }
+walk qd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 19 }
+walk qd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 19 }
+walk qd ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 19 }
+Benchmarking walk qd/ntt/32768: Analyzing
+walk qd/ntt/32768       time:   [332.64 ms 335.50 ms 339.43 ms]
+                        thrpt:  [61.869 Kelem/s 62.593 Kelem/s 63.132 Kelem/s]
+                 change:
+                        time:   [−13.580% −12.515% −11.275%] (p = 0.00 < 0.05)
+                        thrpt:  [+12.707% +14.306% +15.714%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high severe
+Benchmarking walk qd/f64/32768
+Benchmarking walk qd/f64/32768: Warming up for 500.00 ms
+walk qd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00030517578125, digits: 22 }
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 5.1s.
+Benchmarking walk qd/f64/32768: Collecting 10 samples in estimated 5.1099 s (10 iterations)
+walk qd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00030517578125, digits: 22 }
+walk qd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00030517578125, digits: 22 }
+walk qd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00030517578125, digits: 22 }
+walk qd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00030517578125, digits: 22 }
+walk qd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00030517578125, digits: 22 }
+walk qd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00030517578125, digits: 22 }
+walk qd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00030517578125, digits: 22 }
+walk qd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00030517578125, digits: 22 }
+walk qd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00030517578125, digits: 22 }
+walk qd f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00030517578125, digits: 22 }
+Benchmarking walk qd/f64/32768: Analyzing
+walk qd/f64/32768       time:   [493.52 ms 496.07 ms 498.47 ms]
+                        thrpt:  [42.129 Kelem/s 42.333 Kelem/s 42.551 Kelem/s]
+                 change:
+                        time:   [−24.414% −20.824% −17.109%] (p = 0.00 < 0.05)
+                        thrpt:  [+20.641% +26.302% +32.299%]
+                        Performance has improved.
+
+Benchmarking walk od/ntt/8192
+Benchmarking walk od/ntt/8192: Warming up for 500.00 ms
+walk od ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 27 }
+walk od ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 27 }
+walk od ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 27 }
+Benchmarking walk od/ntt/8192: Collecting 10 samples in estimated 3.8983 s (30 iterations)
+walk od ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 27 }
+walk od ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 27 }
+walk od ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 27 }
+walk od ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 27 }
+walk od ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 27 }
+walk od ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 27 }
+walk od ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 27 }
+walk od ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 27 }
+walk od ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 27 }
+walk od ntt 8192: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 27 }
+Benchmarking walk od/ntt/8192: Analyzing
+walk od/ntt/8192        time:   [124.39 ms 124.92 ms 125.56 ms]
+                        thrpt:  [91.871 Kelem/s 92.338 Kelem/s 92.734 Kelem/s]
+                 change:
+                        time:   [−23.304% −21.820% −19.975%] (p = 0.00 < 0.05)
+                        thrpt:  [+24.960% +27.911% +30.384%]
+                        Performance has improved.
+Benchmarking walk od/f64/8192
+Benchmarking walk od/f64/8192: Warming up for 500.00 ms
+walk od f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.000457763671875, digits: 36 }
+walk od f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.000457763671875, digits: 36 }
+Benchmarking walk od/f64/8192: Collecting 10 samples in estimated 4.0500 s (20 iterations)
+walk od f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.000457763671875, digits: 36 }
+walk od f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.000457763671875, digits: 36 }
+walk od f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.000457763671875, digits: 36 }
+walk od f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.000457763671875, digits: 36 }
+walk od f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.000457763671875, digits: 36 }
+walk od f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.000457763671875, digits: 36 }
+walk od f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.000457763671875, digits: 36 }
+walk od f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.000457763671875, digits: 36 }
+walk od f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.000457763671875, digits: 36 }
+walk od f64 8192: Stats { calls: 1, pairs: 2, direct: 0, tiles: 4, ntt: 0, fallback: 0, blocks: (1, 2), max_frac: 0.000457763671875, digits: 36 }
+Benchmarking walk od/f64/8192: Analyzing
+walk od/f64/8192        time:   [197.14 ms 197.74 ms 198.32 ms]
+                        thrpt:  [58.164 Kelem/s 58.334 Kelem/s 58.511 Kelem/s]
+                 change:
+                        time:   [−23.096% −22.636% −22.141%] (p = 0.00 < 0.05)
+                        thrpt:  [+28.438% +29.259% +30.032%]
+                        Performance has improved.
+Benchmarking walk od/ntt/16384
+Benchmarking walk od/ntt/16384: Warming up for 500.00 ms
+walk od ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 30 }
+walk od ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 30 }
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.1s.
+Benchmarking walk od/ntt/16384: Collecting 10 samples in estimated 3.1333 s (10 iterations)
+walk od ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 30 }
+walk od ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 30 }
+walk od ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 30 }
+walk od ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 30 }
+walk od ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 30 }
+walk od ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 30 }
+walk od ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 30 }
+walk od ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 30 }
+walk od ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 30 }
+walk od ntt 16384: Stats { calls: 1, pairs: 1, direct: 0, tiles: 0, ntt: 1, fallback: 0, blocks: (1, 1), max_frac: 0.0, digits: 30 }
+Benchmarking walk od/ntt/16384: Analyzing
+walk od/ntt/16384       time:   [301.94 ms 305.37 ms 308.72 ms]
+                        thrpt:  [68.023 Kelem/s 68.770 Kelem/s 69.549 Kelem/s]
+                 change:
+                        time:   [−24.677% −23.574% −22.402%] (p = 0.00 < 0.05)
+                        thrpt:  [+28.869% +30.846% +32.762%]
+                        Performance has improved.
+Benchmarking walk od/f64/16384
+Benchmarking walk od/f64/16384: Warming up for 500.00 ms
+walk od f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.000446319580078125, digits: 36 }
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 7.4s.
+Benchmarking walk od/f64/16384: Collecting 10 samples in estimated 7.4100 s (10 iterations)
+walk od f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.000446319580078125, digits: 36 }
+walk od f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.000446319580078125, digits: 36 }
+walk od f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.000446319580078125, digits: 36 }
+walk od f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.000446319580078125, digits: 36 }
+walk od f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.000446319580078125, digits: 36 }
+walk od f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.000446319580078125, digits: 36 }
+walk od f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.000446319580078125, digits: 36 }
+walk od f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.000446319580078125, digits: 36 }
+walk od f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.000446319580078125, digits: 36 }
+walk od f64 16384: Stats { calls: 1, pairs: 5, direct: 0, tiles: 18, ntt: 0, fallback: 0, blocks: (4, 2), max_frac: 0.000446319580078125, digits: 36 }
+Benchmarking walk od/f64/16384: Analyzing
+walk od/f64/16384       time:   [738.80 ms 743.92 ms 751.50 ms]
+                        thrpt:  [27.944 Kelem/s 28.229 Kelem/s 28.424 Kelem/s]
+                 change:
+                        time:   [−24.463% −23.129% −21.828%] (p = 0.00 < 0.05)
+                        thrpt:  [+27.924% +30.087% +32.385%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high severe
+Benchmarking walk od/ntt/32768
+Benchmarking walk od/ntt/32768: Warming up for 500.00 ms
+walk od ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 29 }
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 5.4s.
+Benchmarking walk od/ntt/32768: Collecting 10 samples in estimated 5.3986 s (10 iterations)
+walk od ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 29 }
+walk od ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 29 }
+walk od ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 29 }
+walk od ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 29 }
+walk od ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 29 }
+walk od ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 29 }
+walk od ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 29 }
+walk od ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 29 }
+walk od ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 29 }
+walk od ntt 32768: Stats { calls: 1, pairs: 2, direct: 0, tiles: 0, ntt: 2, fallback: 0, blocks: (2, 1), max_frac: 0.0, digits: 29 }
+Benchmarking walk od/ntt/32768: Analyzing
+walk od/ntt/32768       time:   [518.50 ms 520.95 ms 523.91 ms]
+                        thrpt:  [40.083 Kelem/s 40.311 Kelem/s 40.501 Kelem/s]
+                 change:
+                        time:   [−23.621% −22.593% −21.009%] (p = 0.00 < 0.05)
+                        thrpt:  [+26.597% +29.188% +30.925%]
+                        Performance has improved.
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking walk od/f64/32768
+Benchmarking walk od/f64/32768: Warming up for 500.00 ms
+walk od f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00042724609375, digits: 36 }
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 9.2s.
+Benchmarking walk od/f64/32768: Collecting 10 samples in estimated 9.2084 s (10 iterations)
+walk od f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00042724609375, digits: 36 }
+walk od f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00042724609375, digits: 36 }
+walk od f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00042724609375, digits: 36 }
+walk od f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00042724609375, digits: 36 }
+walk od f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00042724609375, digits: 36 }
+walk od f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00042724609375, digits: 36 }
+walk od f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00042724609375, digits: 36 }
+walk od f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00042724609375, digits: 36 }
+walk od f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00042724609375, digits: 36 }
+walk od f64 32768: Stats { calls: 1, pairs: 5, direct: 0, tiles: 25, ntt: 0, fallback: 0, blocks: (2, 3), max_frac: 0.00042724609375, digits: 36 }
+Benchmarking walk od/f64/32768: Analyzing
+walk od/f64/32768       time:   [896.41 ms 906.13 ms 914.37 ms]
+                        thrpt:  [22.967 Kelem/s 23.176 Kelem/s 23.427 Kelem/s]
+                 change:
+                        time:   [−23.165% −22.132% −21.222%] (p = 0.00 < 0.05)
+                        thrpt:  [+26.940% +28.422% +30.149%]
+                        Performance has improved.
+Found 3 outliers among 10 measurements (30.00%)
+  1 (10.00%) low severe
+  1 (10.00%) low mild
+  1 (10.00%) high severe
+

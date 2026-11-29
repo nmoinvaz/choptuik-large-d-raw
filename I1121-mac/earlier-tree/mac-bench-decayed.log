@@ -1,0 +1,249 @@
+   Compiling multidouble v5.1.0 (/Users/nathan/Source/multidouble-i1121)
+    Finished `bench` profile [optimized] target(s) in 42.22s
+     Running benches/series.rs (target/release/deps/series-03dcf6f81509fa4a)
+Gnuplot not found, using plotters backend
+Benchmarking decayed dd/ntt/8192
+Benchmarking decayed dd/ntt/8192: Warming up for 500.00 ms
+Benchmarking decayed dd/ntt/8192: Collecting 10 samples in estimated 3.3063 s (20 iterations)
+Benchmarking decayed dd/ntt/8192: Analyzing
+decayed dd/ntt/8192     time:   [159.43 ms 162.71 ms 165.49 ms]
+                        thrpt:  [69.700 Kelem/s 70.895 Kelem/s 72.354 Kelem/s]
+Found 2 outliers among 10 measurements (20.00%)
+  2 (20.00%) low mild
+Benchmarking decayed dd/ntt-one-block/8192
+Benchmarking decayed dd/ntt-one-block/8192: Warming up for 500.00 ms
+Benchmarking decayed dd/ntt-one-block/8192: Collecting 10 samples in estimated 4.3395 s (110 iterations)
+Benchmarking decayed dd/ntt-one-block/8192: Analyzing
+decayed dd/ntt-one-block/8192
+                        time:   [39.957 ms 40.889 ms 42.794 ms]
+                        thrpt:  [269.55 Kelem/s 282.10 Kelem/s 288.68 Kelem/s]
+Found 2 outliers among 10 measurements (20.00%)
+  1 (10.00%) low mild
+  1 (10.00%) high severe
+Benchmarking decayed dd/f64/8192
+Benchmarking decayed dd/f64/8192: Warming up for 500.00 ms
+Benchmarking decayed dd/f64/8192: Collecting 10 samples in estimated 4.2488 s (30 iterations)
+Benchmarking decayed dd/f64/8192: Analyzing
+decayed dd/f64/8192     time:   [142.95 ms 143.75 ms 144.54 ms]
+                        thrpt:  [79.806 Kelem/s 80.246 Kelem/s 80.690 Kelem/s]
+Benchmarking decayed dd/ntt/16384
+Benchmarking decayed dd/ntt/16384: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.1s.
+Benchmarking decayed dd/ntt/16384: Collecting 10 samples in estimated 3.1375 s (10 iterations)
+Benchmarking decayed dd/ntt/16384: Analyzing
+decayed dd/ntt/16384    time:   [309.50 ms 313.77 ms 317.62 ms]
+                        thrpt:  [44.078 Kelem/s 44.619 Kelem/s 45.234 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) low mild
+Benchmarking decayed dd/ntt-one-block/16384
+Benchmarking decayed dd/ntt-one-block/16384: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.6s or enable flat sampling.
+Benchmarking decayed dd/ntt-one-block/16384: Collecting 10 samples in estimated 4.6133 s (55 iterations)
+Benchmarking decayed dd/ntt-one-block/16384: Analyzing
+decayed dd/ntt-one-block/16384
+                        time:   [83.859 ms 85.852 ms 88.736 ms]
+                        thrpt:  [157.77 Kelem/s 163.07 Kelem/s 166.95 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high severe
+Benchmarking decayed dd/f64/16384
+Benchmarking decayed dd/f64/16384: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.1s.
+Benchmarking decayed dd/f64/16384: Collecting 10 samples in estimated 3.0966 s (10 iterations)
+Benchmarking decayed dd/f64/16384: Analyzing
+decayed dd/f64/16384    time:   [310.31 ms 312.15 ms 313.88 ms]
+                        thrpt:  [44.602 Kelem/s 44.850 Kelem/s 45.117 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) low mild
+Benchmarking decayed dd/ntt/32768
+Benchmarking decayed dd/ntt/32768: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.2s.
+Benchmarking decayed dd/ntt/32768: Collecting 10 samples in estimated 3.1526 s (10 iterations)
+Benchmarking decayed dd/ntt/32768: Analyzing
+decayed dd/ntt/32768    time:   [287.21 ms 299.31 ms 311.58 ms]
+                        thrpt:  [44.932 Kelem/s 46.774 Kelem/s 48.745 Kelem/s]
+Benchmarking decayed dd/ntt-one-block/32768
+Benchmarking decayed dd/ntt-one-block/32768: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.4s or enable flat sampling.
+Benchmarking decayed dd/ntt-one-block/32768: Collecting 10 samples in estimated 4.4357 s (55 iterations)
+Benchmarking decayed dd/ntt-one-block/32768: Analyzing
+decayed dd/ntt-one-block/32768
+                        time:   [75.396 ms 75.722 ms 76.386 ms]
+                        thrpt:  [183.28 Kelem/s 184.89 Kelem/s 185.69 Kelem/s]
+Found 2 outliers among 10 measurements (20.00%)
+  1 (10.00%) high mild
+  1 (10.00%) high severe
+Benchmarking decayed dd/f64/32768
+Benchmarking decayed dd/f64/32768: Warming up for 500.00 ms
+Benchmarking decayed dd/f64/32768: Collecting 10 samples in estimated 5.4334 s (20 iterations)
+Benchmarking decayed dd/f64/32768: Analyzing
+decayed dd/f64/32768    time:   [272.93 ms 277.46 ms 281.33 ms]
+                        thrpt:  [49.763 Kelem/s 50.457 Kelem/s 51.294 Kelem/s]
+Found 2 outliers among 10 measurements (20.00%)
+  1 (10.00%) low severe
+  1 (10.00%) low mild
+
+Benchmarking decayed qd/ntt/8192
+Benchmarking decayed qd/ntt/8192: Warming up for 500.00 ms
+Benchmarking decayed qd/ntt/8192: Collecting 10 samples in estimated 4.9505 s (20 iterations)
+Benchmarking decayed qd/ntt/8192: Analyzing
+decayed qd/ntt/8192     time:   [240.50 ms 242.45 ms 244.76 ms]
+                        thrpt:  [47.128 Kelem/s 47.577 Kelem/s 47.962 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking decayed qd/ntt-one-block/8192
+Benchmarking decayed qd/ntt-one-block/8192: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.3s or enable flat sampling.
+Benchmarking decayed qd/ntt-one-block/8192: Collecting 10 samples in estimated 3.3039 s (55 iterations)
+Benchmarking decayed qd/ntt-one-block/8192: Analyzing
+decayed qd/ntt-one-block/8192
+                        time:   [59.494 ms 61.254 ms 63.595 ms]
+                        thrpt:  [181.38 Kelem/s 188.31 Kelem/s 193.89 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking decayed qd/f64/8192
+Benchmarking decayed qd/f64/8192: Warming up for 500.00 ms
+Benchmarking decayed qd/f64/8192: Collecting 10 samples in estimated 3.9277 s (20 iterations)
+Benchmarking decayed qd/f64/8192: Analyzing
+decayed qd/f64/8192     time:   [193.03 ms 195.86 ms 198.89 ms]
+                        thrpt:  [57.997 Kelem/s 58.894 Kelem/s 59.759 Kelem/s]
+Benchmarking decayed qd/ntt/16384
+Benchmarking decayed qd/ntt/16384: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.7s.
+Benchmarking decayed qd/ntt/16384: Collecting 10 samples in estimated 4.7116 s (10 iterations)
+Benchmarking decayed qd/ntt/16384: Analyzing
+decayed qd/ntt/16384    time:   [471.68 ms 473.24 ms 475.10 ms]
+                        thrpt:  [29.467 Kelem/s 29.584 Kelem/s 29.681 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking decayed qd/ntt-one-block/16384
+Benchmarking decayed qd/ntt-one-block/16384: Warming up for 500.00 ms
+Benchmarking decayed qd/ntt-one-block/16384: Collecting 10 samples in estimated 3.7025 s (30 iterations)
+Benchmarking decayed qd/ntt-one-block/16384: Analyzing
+decayed qd/ntt-one-block/16384
+                        time:   [117.23 ms 117.79 ms 118.33 ms]
+                        thrpt:  [118.31 Kelem/s 118.86 Kelem/s 119.42 Kelem/s]
+Benchmarking decayed qd/f64/16384
+Benchmarking decayed qd/f64/16384: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.2s.
+Benchmarking decayed qd/f64/16384: Collecting 10 samples in estimated 4.1952 s (10 iterations)
+Benchmarking decayed qd/f64/16384: Analyzing
+decayed qd/f64/16384    time:   [419.07 ms 429.74 ms 439.52 ms]
+                        thrpt:  [31.853 Kelem/s 32.578 Kelem/s 33.408 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) low mild
+Benchmarking decayed qd/ntt/32768
+Benchmarking decayed qd/ntt/32768: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.8s.
+Benchmarking decayed qd/ntt/32768: Collecting 10 samples in estimated 4.7673 s (10 iterations)
+Benchmarking decayed qd/ntt/32768: Analyzing
+decayed qd/ntt/32768    time:   [479.59 ms 498.71 ms 522.82 ms]
+                        thrpt:  [26.778 Kelem/s 28.073 Kelem/s 29.192 Kelem/s]
+Found 2 outliers among 10 measurements (20.00%)
+  1 (10.00%) high mild
+  1 (10.00%) high severe
+Benchmarking decayed qd/ntt-one-block/32768
+Benchmarking decayed qd/ntt-one-block/32768: Warming up for 500.00 ms
+Benchmarking decayed qd/ntt-one-block/32768: Collecting 10 samples in estimated 3.6400 s (30 iterations)
+Benchmarking decayed qd/ntt-one-block/32768: Analyzing
+decayed qd/ntt-one-block/32768
+                        time:   [119.95 ms 122.28 ms 125.61 ms]
+                        thrpt:  [111.45 Kelem/s 114.49 Kelem/s 116.71 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high severe
+Benchmarking decayed qd/f64/32768
+Benchmarking decayed qd/f64/32768: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.2s.
+Benchmarking decayed qd/f64/32768: Collecting 10 samples in estimated 4.1858 s (10 iterations)
+Benchmarking decayed qd/f64/32768: Analyzing
+decayed qd/f64/32768    time:   [420.99 ms 427.87 ms 434.53 ms]
+                        thrpt:  [32.219 Kelem/s 32.720 Kelem/s 33.255 Kelem/s]
+
+Benchmarking decayed od/ntt/8192
+Benchmarking decayed od/ntt/8192: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.3s.
+Benchmarking decayed od/ntt/8192: Collecting 10 samples in estimated 3.3215 s (10 iterations)
+Benchmarking decayed od/ntt/8192: Analyzing
+decayed od/ntt/8192     time:   [339.03 ms 342.56 ms 346.30 ms]
+                        thrpt:  [33.309 Kelem/s 33.673 Kelem/s 34.023 Kelem/s]
+Benchmarking decayed od/ntt-one-block/8192
+Benchmarking decayed od/ntt-one-block/8192: Warming up for 500.00 ms
+Benchmarking decayed od/ntt-one-block/8192: Collecting 10 samples in estimated 3.9194 s (30 iterations)
+Benchmarking decayed od/ntt-one-block/8192: Analyzing
+decayed od/ntt-one-block/8192
+                        time:   [124.73 ms 126.11 ms 127.66 ms]
+                        thrpt:  [90.355 Kelem/s 91.470 Kelem/s 92.477 Kelem/s]
+Benchmarking decayed od/f64/8192
+Benchmarking decayed od/f64/8192: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.7s.
+Benchmarking decayed od/f64/8192: Collecting 10 samples in estimated 3.6574 s (10 iterations)
+Benchmarking decayed od/f64/8192: Analyzing
+decayed od/f64/8192     time:   [375.93 ms 385.86 ms 395.18 ms]
+                        thrpt:  [29.189 Kelem/s 29.895 Kelem/s 30.684 Kelem/s]
+Benchmarking decayed od/ntt/16384
+Benchmarking decayed od/ntt/16384: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 10.6s.
+Benchmarking decayed od/ntt/16384: Collecting 10 samples in estimated 10.630 s (10 iterations)
+Benchmarking decayed od/ntt/16384: Analyzing
+decayed od/ntt/16384    time:   [1.0710 s 1.0862 s 1.1110 s]
+                        thrpt:  [12.601 Kelem/s 12.889 Kelem/s 13.072 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high severe
+Benchmarking decayed od/ntt-one-block/16384
+Benchmarking decayed od/ntt-one-block/16384: Warming up for 500.00 ms
+Benchmarking decayed od/ntt-one-block/16384: Collecting 10 samples in estimated 5.7899 s (20 iterations)
+Benchmarking decayed od/ntt-one-block/16384: Analyzing
+decayed od/ntt-one-block/16384
+                        time:   [281.15 ms 286.71 ms 291.58 ms]
+                        thrpt:  [48.014 Kelem/s 48.831 Kelem/s 49.795 Kelem/s]
+Found 2 outliers among 10 measurements (20.00%)
+  2 (20.00%) low mild
+Benchmarking decayed od/f64/16384
+Benchmarking decayed od/f64/16384: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 8.3s.
+Benchmarking decayed od/f64/16384: Collecting 10 samples in estimated 8.2515 s (10 iterations)
+Benchmarking decayed od/f64/16384: Analyzing
+decayed od/f64/16384    time:   [843.11 ms 853.96 ms 864.81 ms]
+                        thrpt:  [16.188 Kelem/s 16.394 Kelem/s 16.605 Kelem/s]
+Benchmarking decayed od/ntt/32768
+Benchmarking decayed od/ntt/32768: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 10.3s.
+Benchmarking decayed od/ntt/32768: Collecting 10 samples in estimated 10.342 s (10 iterations)
+Benchmarking decayed od/ntt/32768: Analyzing
+decayed od/ntt/32768    time:   [1.0062 s 1.0425 s 1.0798 s]
+                        thrpt:  [12.966 Kelem/s 13.429 Kelem/s 13.913 Kelem/s]
+Benchmarking decayed od/ntt-one-block/32768
+Benchmarking decayed od/ntt-one-block/32768: Warming up for 500.00 ms
+Benchmarking decayed od/ntt-one-block/32768: Collecting 10 samples in estimated 5.2478 s (20 iterations)
+Benchmarking decayed od/ntt-one-block/32768: Analyzing
+decayed od/ntt-one-block/32768
+                        time:   [261.46 ms 265.48 ms 269.09 ms]
+                        thrpt:  [52.027 Kelem/s 52.735 Kelem/s 53.546 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) low mild
+Benchmarking decayed od/f64/32768
+Benchmarking decayed od/f64/32768: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 7.8s.
+Benchmarking decayed od/f64/32768: Collecting 10 samples in estimated 7.7909 s (10 iterations)
+Benchmarking decayed od/f64/32768: Analyzing
+decayed od/f64/32768    time:   [832.52 ms 849.45 ms 866.31 ms]
+                        thrpt:  [16.160 Kelem/s 16.481 Kelem/s 16.816 Kelem/s]
+Found 2 outliers among 10 measurements (20.00%)
+  1 (10.00%) low mild
+  1 (10.00%) high mild
+

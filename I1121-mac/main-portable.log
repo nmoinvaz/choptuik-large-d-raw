@@ -1,0 +1,542 @@
+   Compiling multidouble v6.2.1 (/Users/nathan/Source/multidouble-i1121-main)
+    Finished `release` profile [optimized] target(s) in 3m 26s
+     Running unittests src/lib.rs (target/release/deps/multidouble-c324cbf9f28c4573)
+
+running 77 tests
+test linalg::bench::bench_lu ... ignored
+test linalg::tests::control_rounded_update_differs ... ok
+test explog::tests::constants_are_exact_roundings ... ok
+test linalg::tests::lane_code_matches_the_scalar_loops ... ok
+test linalg::tests::every_backend_gives_the_same_bits ... ok
+test any_order::tests::ordered_parts_keep_their_bits ... ok
+test lane32::tests::portable_forms_are_the_arithmetic ... ok
+test lane32::tests::control_wrong_dot_is_caught ... ok
+test linalg::tests::rect_lu_square_is_factor_f64 ... ok
+test lane32::tests::backends_match_portable ... ok
+test od_tests::od_constants_and_special_values ... ok
+test linalg::od_lu_tests::od_lu_every_backend_gives_the_same_bits ... ok
+test linalg::tests::solve_many_is_bitwise_solve ... ok
+test od_tests::od_gap_regressions ... ok
+test linalg::tests::f64_lu_solves ... ok
+test linalg::tests::qd_lu_every_backend_gives_the_same_bits ... ok
+test any_order::tests::ladder_parts_renormalize_exactly_onto_the_ladder ... ok
+test od_tests::od_sloppy_timing ... ignored
+test od_tests::od_sloppy_worst_case ... ok
+test od_tests::od_sqrt_worst_case_input ... ok
+test od_tests::od_worst_case_inputs ... ok
+test od_tests::renorm_keeps_the_fast_pass_bits_where_it_was_exact ... ok
+test od_tests::od_accumulator ... ok
+test precision::tests::precision_dot_matches_accumulators ... ok
+test precision::tests::precision_double_matches_its_types ... ok
+test precision::tests::precision_fields_match_their_types ... ok
+test precision::tests::precision_lu_matches_its_type ... ok
+test precision::tests::precision_lu_solve_t_solves_the_transpose ... ok
+test precision::tests::precision_mutated_differs ... ok
+test precision::tests::precision_scalars_match_their_types ... ok
+test qd_tests::bench_qd ... ignored
+test od_tests::od_sloppy_dot ... ok
+test linalg::tests::rect_lu_factors ... ok
+test qd_tests::qd_constants ... ok
+test od_tests::renorm_of_eight_keeps_the_exact_sum_in_any_order ... ok
+test qd_tests::qd_diag_accumulator ... ignored
+test qd_tests::qd_diag_accurate_add ... ignored
+test qd_tests::qd_dump ... ignored
+test qd_tests::qd_ieee_add_four_parts_emitted ... ok
+test qd_tests::qd_ieee_add_regression ... ok
+test qd_tests::qd_noncanonical_add_control ... ok
+test od_tests::od_sloppy_mul ... ok
+test series::ntt::tests::controls_are_caught ... ok
+test qd_tests::qd_accumulator ... ok
+test linalg::tests::blocked_lu_matches_getf2 ... ok
+test series::tile_tests::calibrate_ntt ... ignored
+test series::tile_tests::cost_prices_ntt_pairs ... ok
+test series::tile_tests::cost_prices_tiles_as_convolutions ... ok
+test od_tests::od_decimal_io_conversions_and_order ... ok
+test simd::tests::dispatch_runs_the_backends_it_names ... ok
+test trig::fast_reduce::tests::fast_reduce_digits ... ok
+test trig::fast_reduce::tests::fast_reduce_round_mod4 ... ok
+test trig_tests::trig_constants ... ok
+test trig_tests::trig_constants_control ... ok
+test qd_tests::qd_decimal_io ... ok
+test trig_tests::trig_dd_reduced_is_double_word ... ok
+test trig_tests::trig_fast_reduce_bitwise ... ok
+test trig_tests::trig_lanes_timing ... ignored
+test series::tile_tests::tiles_cover_each_term_once ... ok
+test trig_tests::trig_od_table1_inputs ... ok
+test trig_tests::trig_off_ladder_inputs ... ok
+test od_tests::od_dd_operand_is_the_promoted_operation ... ok
+test trig_tests::trig_reduction ... ok
+test trig_tests::trig_reference_planted_truth ... ok
+test trig_tests::trig_reference_planted_truth_control ... ok
+test trig_tests::trig_sin_cos_is_sin_and_cos ... ok
+test trig_tests::trig_special_values ... ok
+test trig_tests::trig_timing ... ignored
+test od_tests::od_results_do_not_overlap ... ok
+test od_tests::od_accuracy ... ok
+test qd_tests::qd_accuracy ... ok
+test trig_tests::trig_od_accuracy ... ok
+test trig_tests::trig_qd_accuracy ... ok
+test trig_tests::trig_dd_accuracy ... ok
+test series::ntt::tests::exact_at_every_length ... ok
+test series::ntt::tests::controls_are_caught_at_the_widest_spread ... ok
+test series::ntt::tests::exact_at_the_widest_spread ... ok
+
+test result: ok. 68 passed; 0 failed; 9 ignored; 0 measured; 0 filtered out; finished in 29.48s
+
+     Running tests/any_order.rs (target/release/deps/any_order-43cb847ace6eb2cd)
+
+running 4 tests
+test reported_cases ... ok
+test non_finite_parts_give_a_non_finite_result ... ok
+test ov_new_matches_od_new_in_any_order ... ok
+test constructors_sum_exactly_onto_the_ladder ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running tests/dd.rs (target/release/deps/dd-5a95755f639bbe7b)
+
+running 18 tests
+test control_fires_for_sqrt ... ok
+test from_parts_refuses_arrays_of_different_lengths - should panic ... ok
+test join_refuses_arrays_of_different_lengths - should panic ... ok
+test dd_outputs_are_pinned ... ok
+test pow2_near_is_the_nearest_power_of_two ... ok
+test control_fires_for_fast_div ... ok
+test controls_fire_for_sqr_and_powi ... ok
+test small_identities ... ok
+test split_and_join_are_the_loops_and_inverses ... ok
+test controls_fire ... ok
+test to_parts_and_from_parts_are_the_loops_and_inverses ... ok
+test fast_div_within_bound ... ok
+test div_within_bound ... ok
+test error_free_transformations_are_exact ... ok
+test mul_within_bound ... ok
+test add_and_sub_within_bounds ... ok
+test sqrt_within_bound ... ok
+test sqr_and_powi_within_bounds ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/dd_operand.rs (target/release/deps/dd_operand-f1f73d549aa9c6e6)
+
+running 1 test
+test dd_constant_sites_are_the_promoted_operations ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running tests/dual.rs (target/release/deps/dual-6009219a298e0cde)
+
+running 17 tests
+test control_wrong_derivative_is_caught ... ok
+test counted_lanes_count_and_change_nothing ... ok
+test controls_on_mul_pwr2_are_caught ... ok
+test fu_is_plain_f64_forward_mode ... ok
+test is_pwr2_accepts_normal_powers_of_two_only ... ok
+test dtn_gives_both_partials_in_one_pass ... ok
+test du_gives_exact_partial_derivatives ... ok
+test dc_is_du_on_the_real_and_the_imaginary_part ... ok
+test val_qd_marks_the_quad_double_lanes ... ok
+test qu_value_is_qv_bitwise ... ok
+test control_du_tangents_fail_the_quad_double_check ... ok
+test dual_outputs_are_pinned ... ok
+test values_match_the_scalar_formula ... ok
+test every_lane_method_on_every_lane_type ... ok
+test controls_on_bcast_are_caught ... ok
+test qu_gives_quad_double_partial_derivatives ... ok
+test mul_pwr2_is_exact_on_every_lane_type ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/explog.rs (target/release/deps/explog-b511c72b5240debb)
+
+running 7 tests
+test timing ... ignored
+test leading_part_does_not_bound_the_value ... ok
+test special_values ... ok
+test checks_reject_malformed_results ... ok
+test od_table1_inputs ... ok
+test reference_is_planted_truth ... ok
+test exp_and_ln_within_bounds ... ok
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.67s
+
+     Running tests/field.rs (target/release/deps/field-65b9028aab013f76)
+
+running 32 tests
+test dc_field_parts_round_trip ... ok
+test f64_lanes_and_horner_are_the_scalar_chains ... ok
+test f64_matrix_products_of_an_empty_matrix_are_empty ... ok
+test field_refine_refuses_a_jet - should panic ... ok
+test field_refine_refuses_tangent_lanes - should panic ... ok
+test field_refine_refuses_a_smaller_lu - should panic ... ok
+test cauchy_products_to_double_double ... ok
+test field_refine_t_refuses_a_jet - should panic ... ok
+test field_refine_t_refuses_a_quad_double_jet - should panic ... ok
+test field_set_tan64_refuses_a_double_double_tangent - should panic ... ok
+test field_set_tan64_is_the_lane_loop ... ok
+test field_set_tan64_refuses_a_tangent_past_the_last - should panic ... ok
+test field_solve_refuses_a_smaller_lu - should panic ... ok
+test field_solves_are_the_lu_solves ... ok
+test field_solve_hi_refuses_a_larger_lu - should panic ... ok
+test field_tan64_is_the_lanes_tangent ... ok
+test field_unit_refuses_a_value_past_the_field - should panic ... ok
+test field_unit_tangent_refuses_a_value_lane - should panic ... ok
+test jet_solve_refine_refuses_a_value_lane - should panic ... ok
+test jet_solve_of_order_one_is_the_dual_solve ... ok
+test jet_solve_refuses_a_dual_lane - should panic ... ok
+test field_unit_seeds_are_the_hand_built_ones ... ok
+test matrix_products ... ok
+test qd_field_load_store_get ... ok
+test tangent_tail_ends_after_the_predicted_order ... ok
+test field_refine_is_solve_refine_qd ... ok
+test field_refine_t_is_refine_on_value_and_tangent ... ok
+test field_refine_t_reaches_quad_double_with_a_matrix_tangent ... ok
+test f64_matrix_products_are_the_column_chains ... ok
+test field_refine_reaches_quad_double ... ok
+test jet_solves_are_the_psolve_loops_bitwise ... ok
+test jet_solves_reach_the_planted_solution ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/from_sum.rs (target/release/deps/from_sum-d2e8c1a79a22f201)
+
+running 4 tests
+test from_sum_is_new_on_normalized_parts ... ok
+test renorm4_any_lanes_match_scalar ... ok
+test renorm4_fails_the_check_on_unordered_parts ... ok
+test from_sum_is_exact_in_any_order ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/inplace.rs (target/release/deps/inplace-7a0e2929339ef798)
+
+running 6 tests
+test counted_acc_mut_counts_an_acc ... ok
+test add_prod_mut_is_add_prod ... ok
+test odot_add_prod_mut_is_add_prod ... ok
+test acc_mut_is_acc ... ok
+test in_place_sums_are_the_sums ... ok
+test split_at_sums_of_special_values ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.75s
+
+     Running tests/jet.rs (target/release/deps/jet-91a0df1498d03fed)
+
+running 13 tests
+test control_shifted_series_product_is_caught ... ok
+test control_wrong_quotient_sign_is_caught ... ok
+test double_double_jet_outputs_are_pinned ... ok
+test accumulator_matches_the_product ... ok
+test control_shifted_convolution_is_caught ... ok
+test var_is_the_series_variable_on_jets_and_a_constant_elsewhere ... ok
+test polynomial_coefficients_match_the_binomial_expansion ... ok
+test quad_double_coefficients_on_every_lane_type ... ok
+test series_matches_jets_and_mulp_is_the_product_bit_for_bit ... ok
+test jet_two_is_a_dual_and_the_higher_orders_are_the_derivatives ... ok
+test truncation_keeps_the_low_orders_bit_for_bit ... ok
+test quotients_match_the_series_of_the_reciprocal ... ok
+test parameter_methods_on_every_lane_type ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/jet_orders.rs (target/release/deps/jet_orders-07d3afd9eee7fc1b)
+
+running 1 test
+test orders_one_at_a_time_match_the_jets ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/lanes.rs (target/release/deps/lanes-be0895d991038ceb)
+
+running 16 tests
+test ddotacc_old_name_still_works ... ok
+test backends_are_reported ... ok
+test negation_lower_zeros_are_positive ... ok
+test axpy_parts_matches_qd ... ok
+test ov_axpy_parts_matches_od ... ok
+test ov_new_matches_od_new ... ok
+test div_by_matches_div ... ok
+test dv_matches_dd ... ok
+test signed_zeros_match_the_scalar_types ... ok
+test ov_signed_zeros_match_od ... ok
+test v8_matches_f64 ... ok
+test div_model_matches_div_and_controls_are_caught ... ok
+test ojet_matches_oseries ... ok
+test ou_matches_od ... ok
+test qv_matches_qd ... ok
+test ov_matches_od ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/lanes_explog.rs (target/release/deps/lanes_explog-d65824acb3655737)
+
+running 1 test
+test lanes_match_scalar_bit_for_bit ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s
+
+     Running tests/lanes_sqrt.rs (target/release/deps/lanes_sqrt-8ab27f6ac44e4687)
+
+running 5 tests
+test sqrt_bits_are_pinned ... ok
+test order_by_order_roots_and_wrappers_match ... ok
+test dual_tangents_are_half_the_reciprocal_root ... ok
+test dv_sqrt_is_dd_sqrt_on_every_lane ... ok
+test jet_roots_have_the_binomial_coefficients ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/lanes_trig.rs (target/release/deps/lanes_trig-913d53de251aadf0)
+
+running 4 tests
+test args_mix_paths ... ok
+test dv_trig_matches_dd ... ok
+test qv_trig_matches_qd ... ok
+test ov_trig_matches_od ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests/linalg.rs (target/release/deps/linalg-d86e746e7663d072)
+
+running 33 tests
+test complex_logdet_of_a_triangular_matrix ... ok
+test complex_logdet_subnormal_pivot_with_finite_multipliers ... ok
+test complex_logdet_pivots_of_any_size ... ok
+test complex_logdet_reports_nan_pivots ... ok
+test complex_pivots_planted_and_control ... ok
+test control_perturbed_factor_is_caught ... ok
+test complex_logdet_of_a_real_matrix_is_logdet ... ok
+test determinant_of_a_triangular_matrix ... ok
+test complex_logdet_rotation_and_real_embedding ... ok
+test logdet_of_a_row_permuted_triangular_matrix ... ok
+test gram_matrix_is_j_transpose_j ... ok
+test qd_logdet_of_a_triangular_matrix ... ok
+test f64_factorization_solves_to_f64_accuracy ... ok
+test control_qd_lu_update_in_dd_is_caught ... ok
+test dd_lu_pinned_bits ... ok
+test qd_lu_pinned_bits ... ok
+test qd_lu_sparse_and_singular ... ok
+test qd_lu_solves_what_dd_cannot ... ok
+test refined_solve_reaches_quad_double ... ok
+test singular_matrix_is_reported ... ok
+test solve_many_is_bitwise_the_single_solves ... ok
+test solves_recover_the_solution ... ok
+test staircase_rejects_bad_partitions ... ok
+test staircase_solve_many_is_solve ... ok
+test complex_logdet_parallel_is_serial ... ok
+test logdet_no_pivot_control_is_caught ... ok
+test qd_lu_solves_to_quad_double ... ok
+test qd_logdet_matches_dd_logdet ... ok
+test qd_lu_parallel_is_bitwise_serial ... ok
+test logdet_sign_follows_row_permutations ... ok
+test staircase_lu_matches_dense ... ok
+test complex_logdet_skipping_is_every_update ... ok
+test complex_pivots_are_getf2s ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+     Running tests/octo.rs (target/release/deps/octo-33794abad0432d15)
+
+running 6 tests
+test od_field_load_store_get ... ok
+test octo_double_outputs_are_pinned ... ok
+test ov_lane_methods_are_the_scalar_operations ... ok
+test matrix_product_in_octo_double ... ok
+test field_refine_reaches_octo_double ... ok
+test generic_lane_code_in_octo_double ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/odlu.rs (target/release/deps/odlu-a198ba3b154ba317)
+
+running 7 tests
+test bench_od_lu ... ignored
+test od_lu_sparse_singular_and_non_finite ... ok
+test od_lu_pinned_bits ... ok
+test control_od_lu_update_in_qd_is_caught ... ok
+test od_lu_solves_to_octo_double ... ok
+test od_lu_error_follows_the_condition ... ok
+test od_lu_lanes_are_the_scalar_updates ... ok
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests/ojet.rs (target/release/deps/ojet-6506b69e62ad21ca)
+
+running 18 tests
+test jet_solve_od_refuses_a_value_lane - should panic ... ok
+test accessors_flags_and_counted ... ok
+test control_wrong_quotient_sign_is_caught ... ok
+test ojet_outputs_are_pinned ... ok
+test control_shifted_convolution_is_caught ... ok
+test exact_computations_match_the_quad_double_jet_bit_for_bit ... ok
+test ojet_order_zero_is_ov ... ok
+test oseries_matches_jets_and_mulp_is_the_product_bit_for_bit ... ok
+test coefficients_agree_with_the_quad_double_jet ... ok
+test quotients_match_the_series_of_the_reciprocal ... ok
+test rational_function_matches_exact_arithmetic ... ok
+test truncation_and_the_shared_divisor_are_bit_for_bit ... ok
+test quotient_residuals_are_octo_double ... ok
+test series_arithmetic_matches_exact_power_series ... ok
+test jet_solve_is_the_psolve_loop_bitwise ... ok
+test polynomial_coefficients_match_exact_arithmetic ... ok
+test jet_solve_reaches_the_planted_solution ... ok
+test products_and_quotients_within_their_bounds ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running tests/ou.rs (target/release/deps/ou-17c405fbd0678b41)
+
+running 7 tests
+test ou_accessors_flags_and_counted ... ok
+test ou_outputs_are_pinned ... ok
+test ou_refine_t_reaches_octo_double_with_a_matrix_tangent ... ok
+test ou_jacobian_columns_are_exact ... ok
+test ou_value_is_ov_and_ojet_two_is_ou ... ok
+test ou_gives_exact_derivatives_of_a_rational_function ... ok
+test ou_gives_exact_partial_derivatives_of_a_polynomial ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/oun.rs (target/release/deps/oun-0ac3ccb95e2823cd)
+
+running 2 tests
+test tangent_counts_and_round_trips ... ok
+test oun_tangents_are_ou_bitwise ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/pack.rs (target/release/deps/pack-7aeca92b6a796716)
+
+running 5 tests
+test from_raw_rejects_bad_packings ... ok
+test edge_cases_round_trip ... ok
+test quad_and_double_double_results_round_trip ... ok
+test octo_double_results_round_trip_in_463_bits ... ok
+test control_every_bit_flip_is_seen ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/pack_simd.rs (target/release/deps/pack_simd-93116a303ff6c543)
+
+running 2 tests
+test packed_dot_is_bitwise_dot_raw ... ok
+test bulk_decoders_restore_every_value_on_every_backend ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/precision.rs (target/release/deps/precision-3df2b7fdc339a2b0)
+
+running 7 tests
+test hilbert_forward_error_within_cond_bound ... ok
+test mul_pwr2_is_exact ... ok
+test solve_is_backward_stable ... ok
+test recip_within_bound ... ok
+test dd_axpy_within_bound ... ok
+test bounds_hold_over_the_exponent_range ... ok
+test dot_acc_within_bound ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+
+     Running tests/qjet.rs (target/release/deps/qjet-3430922671fa7564)
+
+running 12 tests
+test accessors_flags_and_counted ... ok
+test qjet_outputs_are_pinned ... ok
+test control_wrong_quotient_sign_is_caught ... ok
+test qjet_two_is_qu_through_every_lane_method ... ok
+test qseries_matches_jets_and_mulp_is_the_product_bit_for_bit ... ok
+test truncation_and_the_shared_divisor_are_bit_for_bit ... ok
+test coefficients_agree_with_the_double_double_jet ... ok
+test rational_function_matches_exact_arithmetic ... ok
+test quotients_match_the_series_of_the_reciprocal ... ok
+test control_shifted_convolution_is_caught ... ok
+test quotient_residuals_are_quad_double ... ok
+test polynomial_coefficients_match_exact_arithmetic ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/real.rs (target/release/deps/real-bae077f357daaecf)
+
+running 17 tests
+test constants_keep_their_values ... ok
+test a_negative_zero_and_an_overflow_survive_the_conversions ... ok
+test control_the_plain_conversions_fail_the_edges ... ok
+test constants_control_sees_each_pin ... ok
+test control_positive_zero_start_fails ... ok
+test control_wrong_pi_fails ... ok
+test dd_acc_is_the_lane_accumulator ... ok
+test f64_cauchy_is_the_plain_sum ... ok
+test parse_and_print_pi ... ok
+test parse_reads_and_print_formats ... ok
+test f64_ratio_is_the_ieee_quotient ... ok
+test cauchy_is_the_lane_accumulator ... ok
+test dd_parse_is_the_rounded_decimal ... ok
+test control_shifted_decimals_fail_dd_parse ... ok
+test cauchy_is_within_the_accumulators_bound ... ok
+test every_method_is_the_inherent_one ... ok
+test control_moved_results_fail_the_bound ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/recip.rs (target/release/deps/recip-7bda9843715a36bb)
+
+running 4 tests
+test mul_recip_inverts_multiplication ... ok
+test dd_constants_are_double_words ... ok
+test ratios_against_exact_rationals ... ok
+test recip_matches_hp_to_2_20 ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.74s
+
+     Running tests/series.rs (target/release/deps/series-18d4836ced6dbf65)
+
+running 14 tests
+test mullow_empty ... ok
+test mullow_top_of_range ... ok
+test digits_exact ... ok
+test relaxed_without_squares_is_cs_range ... ok
+test relaxed_zero_width ... ok
+test mullow_planted_dv ... ok
+test mullow_planted_qv ... ok
+test mullow_planted_ov ... ok
+test relaxed_accuracy_against_naive ... ok
+test relaxed_planted_exact ... ok
+test mullow_tiled ... ok
+test mullow_edges ... ok
+test mullow_ntt ... ok
+test mullow_ntt_wide has been running for over 60 seconds
+test mullow_ntt_wide ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 196.05s
+
+     Running tests/slope.rs (target/release/deps/slope-3a3842074c47f8aa)
+
+running 3 tests
+test double_double_jet_slope_errors_are_within_eps_dd_kappa ... ok
+test quad_double_jet_removes_the_double_double_slope_error ... ok
+test quad_double_jet_slope_errors_are_within_eps_qd_kappa ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+   Doc-tests multidouble
+
+running 16 tests
+test src/field.rs - field::FieldSolve::solve_lanes_jet (line 1425) ... ok
+test src/field.rs - field::FieldSolve::solve_lanes_jet_refine (line 1452) ... ok
+test src/field.rs - field::FieldSolve::solve_lanes_jet_refine_od (line 1488) ... ok
+test src/field.rs - field::cs_into (line 641) ... ok
+test src/lib.rs - (line 68) ... ok
+test src/field.rs - field::FieldSolve::solve_lanes_refine (line 1380) ... ok
+test src/field.rs - field::sums_at_par (line 996) ... ok
+test src/field.rs - field::cs_at_par (line 891) ... ok
+test src/field.rs - field::FieldSolve::solve_lanes_refine (line 1366) ... ok
+test src/field.rs - field::cs_par (line 775) ... ok
+test src/lib.rs - ReadmeDoctests (line 314) ... ok
+test src/real.rs - real (line 36) ... ok
+test src/od.rs - od::OD::parse (line 995) ... ok
+test src/linalg.rs - linalg::ODLu::factor (line 2868) ... ok
+test src/lib.rs - ReadmeDoctests (line 347) ... ok
+test src/precision.rs - precision (line 10) ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s
+

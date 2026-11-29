@@ -1,0 +1,248 @@
+   Compiling multidouble v5.1.0 (/Users/nathan/Source/multidouble-i1121)
+    Finished `bench` profile [optimized] target(s) in 34.53s
+     Running benches/series.rs (target/release/deps/series-03dcf6f81509fa4a)
+Gnuplot not found, using plotters backend
+Benchmarking mullow dd/ntt/16384
+Benchmarking mullow dd/ntt/16384: Warming up for 500.00 ms
+Benchmarking mullow dd/ntt/16384: Collecting 10 samples in estimated 4.3946 s (165 iterations)
+Benchmarking mullow dd/ntt/16384: Analyzing
+mullow dd/ntt/16384     time:   [26.367 ms 26.563 ms 26.776 ms]
+                        thrpt:  [611.86 Kelem/s 616.76 Kelem/s 621.34 Kelem/s]
+Benchmarking mullow dd/f64/16384
+Benchmarking mullow dd/f64/16384: Warming up for 500.00 ms
+Benchmarking mullow dd/f64/16384: Collecting 10 samples in estimated 3.7060 s (110 iterations)
+Benchmarking mullow dd/f64/16384: Analyzing
+mullow dd/f64/16384     time:   [31.580 ms 31.690 ms 31.817 ms]
+                        thrpt:  [514.91 Kelem/s 516.98 Kelem/s 518.77 Kelem/s]
+Found 4 outliers among 10 measurements (40.00%)
+  2 (20.00%) low mild
+  2 (20.00%) high mild
+Benchmarking mullow dd/ntt/32768
+Benchmarking mullow dd/ntt/32768: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.3s or enable flat sampling.
+Benchmarking mullow dd/ntt/32768: Collecting 10 samples in estimated 3.2928 s (55 iterations)
+Benchmarking mullow dd/ntt/32768: Analyzing
+mullow dd/ntt/32768     time:   [57.135 ms 57.594 ms 58.114 ms]
+                        thrpt:  [563.84 Kelem/s 568.93 Kelem/s 573.50 Kelem/s]
+Benchmarking mullow dd/f64/32768
+Benchmarking mullow dd/f64/32768: Warming up for 500.00 ms
+Benchmarking mullow dd/f64/32768: Collecting 10 samples in estimated 3.5097 s (30 iterations)
+Benchmarking mullow dd/f64/32768: Analyzing
+mullow dd/f64/32768     time:   [117.30 ms 122.83 ms 128.39 ms]
+                        thrpt:  [255.22 Kelem/s 266.76 Kelem/s 279.35 Kelem/s]
+Benchmarking mullow dd/ntt/65536
+Benchmarking mullow dd/ntt/65536: Warming up for 500.00 ms
+Benchmarking mullow dd/ntt/65536: Collecting 10 samples in estimated 3.6345 s (30 iterations)
+Benchmarking mullow dd/ntt/65536: Analyzing
+mullow dd/ntt/65536     time:   [117.38 ms 118.44 ms 119.62 ms]
+                        thrpt:  [547.86 Kelem/s 553.33 Kelem/s 558.30 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking mullow dd/f64/65536
+Benchmarking mullow dd/f64/65536: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 5.1s.
+Benchmarking mullow dd/f64/65536: Collecting 10 samples in estimated 5.0782 s (10 iterations)
+Benchmarking mullow dd/f64/65536: Analyzing
+mullow dd/f64/65536     time:   [510.32 ms 512.84 ms 515.06 ms]
+                        thrpt:  [127.24 Kelem/s 127.79 Kelem/s 128.42 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) low mild
+Benchmarking mullow dd/ntt/131072
+Benchmarking mullow dd/ntt/131072: Warming up for 500.00 ms
+Benchmarking mullow dd/ntt/131072: Collecting 10 samples in estimated 5.8494 s (20 iterations)
+Benchmarking mullow dd/ntt/131072: Analyzing
+mullow dd/ntt/131072    time:   [266.11 ms 278.77 ms 290.76 ms]
+                        thrpt:  [450.79 Kelem/s 470.18 Kelem/s 492.55 Kelem/s]
+Benchmarking mullow dd/f64/131072
+Benchmarking mullow dd/f64/131072: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 20.5s.
+Benchmarking mullow dd/f64/131072: Collecting 10 samples in estimated 20.464 s (10 iterations)
+Benchmarking mullow dd/f64/131072: Analyzing
+mullow dd/f64/131072    time:   [1.9648 s 2.0351 s 2.0976 s]
+                        thrpt:  [62.487 Kelem/s 64.405 Kelem/s 66.711 Kelem/s]
+Found 4 outliers among 10 measurements (40.00%)
+  1 (10.00%) low severe
+  1 (10.00%) low mild
+  2 (20.00%) high mild
+Benchmarking mullow dd/ntt/262144
+Benchmarking mullow dd/ntt/262144: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 10.4s.
+Benchmarking mullow dd/ntt/262144: Collecting 10 samples in estimated 10.438 s (10 iterations)
+Benchmarking mullow dd/ntt/262144: Analyzing
+mullow dd/ntt/262144    time:   [1.0389 s 1.0418 s 1.0443 s]
+                        thrpt:  [251.01 Kelem/s 251.62 Kelem/s 252.33 Kelem/s]
+Found 2 outliers among 10 measurements (20.00%)
+  2 (20.00%) low mild
+Benchmarking mullow dd/f64/262144
+Benchmarking mullow dd/f64/262144: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 77.9s.
+Benchmarking mullow dd/f64/262144: Collecting 10 samples in estimated 77.920 s (10 iterations)
+Benchmarking mullow dd/f64/262144: Analyzing
+mullow dd/f64/262144    time:   [7.7361 s 7.7673 s 7.7987 s]
+                        thrpt:  [33.613 Kelem/s 33.750 Kelem/s 33.886 Kelem/s]
+
+Benchmarking mullow qd/ntt/16384
+Benchmarking mullow qd/ntt/16384: Warming up for 500.00 ms
+Benchmarking mullow qd/ntt/16384: Collecting 10 samples in estimated 5.7879 s (110 iterations)
+Benchmarking mullow qd/ntt/16384: Analyzing
+mullow qd/ntt/16384     time:   [53.783 ms 54.173 ms 54.508 ms]
+                        thrpt:  [300.56 Kelem/s 302.42 Kelem/s 304.61 Kelem/s]
+Found 2 outliers among 10 measurements (20.00%)
+  1 (10.00%) low mild
+  1 (10.00%) high mild
+Benchmarking mullow qd/f64/16384
+Benchmarking mullow qd/f64/16384: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 3.7s or enable flat sampling.
+Benchmarking mullow qd/f64/16384: Collecting 10 samples in estimated 3.6841 s (55 iterations)
+Benchmarking mullow qd/f64/16384: Analyzing
+mullow qd/f64/16384     time:   [65.934 ms 67.013 ms 68.400 ms]
+                        thrpt:  [239.52 Kelem/s 244.47 Kelem/s 248.47 Kelem/s]
+Found 2 outliers among 10 measurements (20.00%)
+  1 (10.00%) low mild
+  1 (10.00%) high mild
+Benchmarking mullow qd/ntt/32768
+Benchmarking mullow qd/ntt/32768: Warming up for 500.00 ms
+Benchmarking mullow qd/ntt/32768: Collecting 10 samples in estimated 3.3903 s (30 iterations)
+Benchmarking mullow qd/ntt/32768: Analyzing
+mullow qd/ntt/32768     time:   [113.74 ms 114.41 ms 115.13 ms]
+                        thrpt:  [284.60 Kelem/s 286.39 Kelem/s 288.09 Kelem/s]
+Found 3 outliers among 10 measurements (30.00%)
+  1 (10.00%) low mild
+  2 (20.00%) high mild
+Benchmarking mullow qd/f64/32768
+Benchmarking mullow qd/f64/32768: Warming up for 500.00 ms
+Benchmarking mullow qd/f64/32768: Collecting 10 samples in estimated 5.3837 s (20 iterations)
+Benchmarking mullow qd/f64/32768: Analyzing
+mullow qd/f64/32768     time:   [249.43 ms 258.94 ms 268.80 ms]
+                        thrpt:  [121.90 Kelem/s 126.54 Kelem/s 131.37 Kelem/s]
+Benchmarking mullow qd/ntt/65536
+Benchmarking mullow qd/ntt/65536: Warming up for 500.00 ms
+Benchmarking mullow qd/ntt/65536: Collecting 10 samples in estimated 4.9266 s (20 iterations)
+Benchmarking mullow qd/ntt/65536: Analyzing
+mullow qd/ntt/65536     time:   [239.38 ms 241.05 ms 242.97 ms]
+                        thrpt:  [269.72 Kelem/s 271.87 Kelem/s 273.77 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking mullow qd/f64/65536
+Benchmarking mullow qd/f64/65536: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 10.5s.
+Benchmarking mullow qd/f64/65536: Collecting 10 samples in estimated 10.464 s (10 iterations)
+Benchmarking mullow qd/f64/65536: Analyzing
+mullow qd/f64/65536     time:   [1.0293 s 1.0500 s 1.0669 s]
+                        thrpt:  [61.424 Kelem/s 62.414 Kelem/s 63.670 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) low mild
+Benchmarking mullow qd/ntt/131072
+Benchmarking mullow qd/ntt/131072: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 5.1s.
+Benchmarking mullow qd/ntt/131072: Collecting 10 samples in estimated 5.1343 s (10 iterations)
+Benchmarking mullow qd/ntt/131072: Analyzing
+mullow qd/ntt/131072    time:   [499.95 ms 503.67 ms 507.05 ms]
+                        thrpt:  [258.50 Kelem/s 260.23 Kelem/s 262.17 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) low mild
+Benchmarking mullow qd/f64/131072
+Benchmarking mullow qd/f64/131072: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 42.4s.
+Benchmarking mullow qd/f64/131072: Collecting 10 samples in estimated 42.377 s (10 iterations)
+Benchmarking mullow qd/f64/131072: Analyzing
+mullow qd/f64/131072    time:   [4.1693 s 4.2089 s 4.2433 s]
+                        thrpt:  [30.889 Kelem/s 31.141 Kelem/s 31.437 Kelem/s]
+Found 2 outliers among 10 measurements (20.00%)
+  2 (20.00%) low mild
+Benchmarking mullow qd/ntt/262144
+Benchmarking mullow qd/ntt/262144: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 20.1s.
+Benchmarking mullow qd/ntt/262144: Collecting 10 samples in estimated 20.112 s (10 iterations)
+Benchmarking mullow qd/ntt/262144: Analyzing
+mullow qd/ntt/262144    time:   [1.9675 s 1.9902 s 2.0095 s]
+                        thrpt:  [130.45 Kelem/s 131.72 Kelem/s 133.23 Kelem/s]
+Found 2 outliers among 10 measurements (20.00%)
+  2 (20.00%) low mild
+Benchmarking mullow qd/f64/262144
+Benchmarking mullow qd/f64/262144: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 149.9s.
+Benchmarking mullow qd/f64/262144: Collecting 10 samples in estimated 149.88 s (10 iterations)
+Benchmarking mullow qd/f64/262144: Analyzing
+mullow qd/f64/262144    time:   [13.142 s 13.309 s 13.489 s]
+                        thrpt:  [19.434 Kelem/s 19.697 Kelem/s 19.947 Kelem/s]
+
+Benchmarking mullow od/ntt/16384
+Benchmarking mullow od/ntt/16384: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.9s or enable flat sampling.
+Benchmarking mullow od/ntt/16384: Collecting 10 samples in estimated 4.8983 s (55 iterations)
+Benchmarking mullow od/ntt/16384: Analyzing
+mullow od/ntt/16384     time:   [93.387 ms 94.089 ms 95.009 ms]
+                        thrpt:  [172.44 Kelem/s 174.12 Kelem/s 175.43 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) low mild
+Benchmarking mullow od/f64/16384
+Benchmarking mullow od/f64/16384: Warming up for 500.00 ms
+Benchmarking mullow od/f64/16384: Collecting 10 samples in estimated 3.8401 s (30 iterations)
+Benchmarking mullow od/f64/16384: Analyzing
+mullow od/f64/16384     time:   [123.60 ms 124.38 ms 125.26 ms]
+                        thrpt:  [130.79 Kelem/s 131.72 Kelem/s 132.54 Kelem/s]
+Benchmarking mullow od/ntt/32768
+Benchmarking mullow od/ntt/32768: Warming up for 500.00 ms
+Benchmarking mullow od/ntt/32768: Collecting 10 samples in estimated 4.2990 s (20 iterations)
+Benchmarking mullow od/ntt/32768: Analyzing
+mullow od/ntt/32768     time:   [194.75 ms 202.09 ms 207.23 ms]
+                        thrpt:  [158.12 Kelem/s 162.14 Kelem/s 168.25 Kelem/s]
+Found 2 outliers among 10 measurements (20.00%)
+  1 (10.00%) low severe
+  1 (10.00%) low mild
+Benchmarking mullow od/f64/32768
+Benchmarking mullow od/f64/32768: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.9s.
+Benchmarking mullow od/f64/32768: Collecting 10 samples in estimated 4.9494 s (10 iterations)
+Benchmarking mullow od/f64/32768: Analyzing
+mullow od/f64/32768     time:   [490.15 ms 496.08 ms 503.09 ms]
+                        thrpt:  [65.132 Kelem/s 66.052 Kelem/s 66.851 Kelem/s]
+Benchmarking mullow od/ntt/65536
+Benchmarking mullow od/ntt/65536: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 4.4s.
+Benchmarking mullow od/ntt/65536: Collecting 10 samples in estimated 4.3637 s (10 iterations)
+Benchmarking mullow od/ntt/65536: Analyzing
+mullow od/ntt/65536     time:   [423.47 ms 428.03 ms 433.09 ms]
+                        thrpt:  [151.32 Kelem/s 153.11 Kelem/s 154.76 Kelem/s]
+Benchmarking mullow od/f64/65536
+Benchmarking mullow od/f64/65536: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 20.7s.
+Benchmarking mullow od/f64/65536: Collecting 10 samples in estimated 20.684 s (10 iterations)
+Benchmarking mullow od/f64/65536: Analyzing
+mullow od/f64/65536     time:   [1.8979 s 1.9291 s 1.9576 s]
+                        thrpt:  [33.477 Kelem/s 33.973 Kelem/s 34.531 Kelem/s]
+Benchmarking mullow od/ntt/131072
+Benchmarking mullow od/ntt/131072: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 9.8s.
+Benchmarking mullow od/ntt/131072: Collecting 10 samples in estimated 9.8464 s (10 iterations)
+Benchmarking mullow od/ntt/131072: Analyzing
+mullow od/ntt/131072    time:   [915.93 ms 924.47 ms 934.74 ms]
+                        thrpt:  [140.22 Kelem/s 141.78 Kelem/s 143.10 Kelem/s]
+Found 1 outliers among 10 measurements (10.00%)
+  1 (10.00%) high mild
+Benchmarking mullow od/f64/131072
+Benchmarking mullow od/f64/131072: Warming up for 500.00 ms
+
+Warning: Unable to complete 10 samples in 3.0s. You may wish to increase target time to 77.2s.
+Benchmarking mullow od/f64/131072: Collecting 10 samples in estimated 77.193 s (10 iterations)
+Benchmarking mullow od/f64/131072: Analyzing
+mullow od/f64/131072    time:   [7.7105 s 7.7563 s 7.7996 s]
+                        thrpt:  [16.805 Kelem/s 16.899 Kelem/s 16.999 Kelem/s]
+
