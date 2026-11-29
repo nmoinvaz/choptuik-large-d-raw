@@ -1,8 +1,10 @@
 # I1121-mac: the 32-bit NTT in multidouble's relaxed series products, tests, hashes and benches on the Mac (#1121)
 
 Apple M5 (10 cores, 32 GiB, macOS 27.0.1, NEON), `nice -n 10`, two processes at most, cargo through a lock. rustc 1.94.0.
-Code: nmoinvaz/multidouble, branch `wip/i1121-ntt-series` (release/5.1 at 0d9c688f plus 8 commits, tip 818a29e, PR #212)
-and `wip/i1121-ntt-series-main` (the same 8 commits on main, tip 367d4cd, PR #213).
+Code: nmoinvaz/multidouble, branch `wip/i1121-ntt-series` (release/5.1 at 0d9c688f plus 9 commits, tip 51c752a, PR #212)
+and `wip/i1121-ntt-series-main` (the same commits on main, tip 8917d64, PR #213). The full logs below are from 818a29e and
+367d4cd (the 8 commits before the CodeRabbit fix); 51c752a and 8917d64 add that fix, a change to the NTT exactness test only,
+and `mac-ntt-51c752a.log` is `cargo test --release --lib ntt` on 51c752a (5 passed, 1 ignored, `exit 0`).
 
 ## Files
 
@@ -10,6 +12,7 @@ and `wip/i1121-ntt-series-main` (the same 8 commits on main, tip 367d4cd, PR #21
 |---|---|
 | `mac-final2-neon.log`, `mac-final2-portable.log` | `cargo test --release` on 818a29e, default (NEON) and `--features portable`; last line `exit 0` |
 | `main-neon.log`, `main-portable.log`, `main-*.env`, `main.done` | the same on 367d4cd (main); the exit codes are in `main.done` |
+| `mac-ntt-51c752a.log` | `cargo test --release --lib ntt` on 51c752a (release/5.1 tip) |
 | `mac-clippy-*.log`, `main-clippy-*.log`, `main-fmt.log` | `cargo clippy --all-targets --features mutate -- -D warnings` (and with `portable,mutate`), `cargo fmt --check`; `exit 0` |
 | `mac-wide2*.log`, `mac-probe.log` | the wide-spread tests (planner limits up to 16 times the spread) and the probe that set the per-expansion range |
 | `mac-bench2.log`, `.env`, `bench-ntt-vs-f64.md` | `cargo bench --bench series` on 818a29e: NTT against the f64 tiles (`MUT_NO_NTT`), one thread; the table has signed changes |
