@@ -1,0 +1,502 @@
+Sun 11/29/2026 
+08:38 AM
+17bd785 series: try blocks of up to 16 times the spread for pairs by the NTT
+20
+   Compiling multidouble v5.1.0 (C:\Users\nathan\source\multidouble-i1121)
+    Finished `release` profile [optimized] target(s) in 14m 37s
+     Running unittests src\lib.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\multidouble-0155cffca2ba9ae7.exe)
+
+running 78 tests
+test linalg::bench::bench_lu ... ignored
+test explog::tests::constants_are_exact_roundings ... ok
+test linalg::tests::control_rounded_update_differs ... ok
+test od_tests::od_constants_and_special_values ... ok
+test od_tests::od_gap_regressions ... ok
+test any_order::tests::ordered_parts_keep_their_bits ... ok
+test linalg::tests::rect_lu_square_is_factor_f64 ... ok
+test od_tests::od_sloppy_timing ... ignored
+test linalg::tests::solve_many_is_bitwise_solve ... ok
+test od_tests::od_sqrt_worst_case_input ... ok
+test od_tests::od_worst_case_inputs ... ok
+test linalg::tests::lane_code_matches_the_scalar_loops ... ok
+test lane32::tests::portable_forms_are_the_arithmetic ... ok
+test precision::tests::precision_dot_matches_accumulators ... ok
+test precision::tests::precision_double_matches_its_types ... ok
+test linalg::tests::every_backend_gives_the_same_bits ... ok
+test od_tests::od_sloppy_worst_case ... ok
+test precision::tests::precision_fields_match_their_types ... ok
+test precision::tests::precision_lu_matches_its_type ... ok
+test qd_tests::bench_qd ... ignored
+test precision::tests::precision_mutated_differs ... ok
+test precision::tests::precision_scalars_match_their_types ... ok
+test qd_tests::qd_constants ... ok
+test od_tests::renorm_keeps_the_fast_pass_bits_where_it_was_exact ... ok
+test qd_tests::qd_diag_accumulator ... ignored
+test qd_tests::qd_diag_accurate_add ... ignored
+test qd_tests::qd_dump ... ignored
+test qd_tests::qd_ieee_add_four_parts_emitted ... ok
+test qd_tests::qd_ieee_add_regression ... ok
+test qd_tests::qd_noncanonical_add_control ... ok
+test linalg::tests::f64_lu_solves ... ok
+test linalg::od_lu_tests::od_lu_every_backend_gives_the_same_bits ... ok
+test series::tile_tests::calibrate_ntt ... ignored
+test series::tile_tests::cost_prices_ntt_pairs ... ok
+test series::tile_tests::cost_prices_tiles_as_convolutions ... ok
+test linalg::tests::qd_lu_every_backend_gives_the_same_bits ... ok
+test simd::tests::dispatch_runs_the_backends_it_names ... ok
+test trig::fast_reduce::tests::fast_reduce_digits ... ok
+test trig::fast_reduce::tests::fast_reduce_round_mod4 ... ok
+test trig_tests::trig_constants ... ok
+test trig_tests::trig_constants_control ... ok
+test linalg::tests::rect_lu_factors ... ok
+test trig_tests::trig_dd_reduced_is_double_word ... ok
+test lane32::tests::backends_match_portable ... ok
+test trig_tests::trig_lanes_timing ... ignored
+test od_tests::od_accumulator ... ok
+test trig_tests::trig_od_table1_inputs ... ok
+test trig_tests::trig_off_ladder_inputs ... ok
+test od_tests::renorm_of_eight_keeps_the_exact_sum_in_any_order ... ok
+test trig_tests::trig_fast_reduce_bitwise ... ok
+test lane32::tests::control_wrong_dot_is_caught ... ok
+test od_tests::od_sloppy_dot ... ok
+test trig_tests::trig_reference_planted_truth ... ok
+test trig_tests::trig_special_values ... ok
+test trig_tests::trig_timing ... ignored
+test trig_tests::trig_reduction ... ok
+test any_order::tests::ladder_parts_renormalize_exactly_onto_the_ladder ... ok
+test trig_tests::trig_reference_planted_truth_control ... ok
+test trig_tests::trig_sin_cos_is_sin_and_cos ... ok
+test v8::neon_check::control_unfused_fma_is_caught ... ok
+test v8::neon_check::neon_backend_matches_scalar ... ok
+test linalg::tests::blocked_lu_matches_getf2 ... ok
+test v8::neon_check::control_neon_ntt_wrong_dot_is_caught ... ok
+test v8::neon_check::neon_ntt_matches_portable ... ok
+test series::tile_tests::tiles_cover_each_term_once ... ok
+test od_tests::od_decimal_io_conversions_and_order ... ok
+test qd_tests::qd_decimal_io ... ok
+test od_tests::od_sloppy_mul ... ok
+test qd_tests::qd_accumulator ... ok
+test series::ntt::tests::controls_are_caught ... ok
+test od_tests::od_dd_operand_is_the_promoted_operation ... ok
+test od_tests::od_results_do_not_overlap ... ok
+test trig_tests::trig_od_accuracy ... ok
+test od_tests::od_accuracy ... ok
+test trig_tests::trig_qd_accuracy ... ok
+test qd_tests::qd_accuracy ... ok
+test trig_tests::trig_dd_accuracy ... ok
+test series::ntt::tests::exact_at_every_length ... ok
+
+test result: ok. 69 passed; 0 failed; 9 ignored; 0 measured; 0 filtered out; finished in 14.53s
+
+     Running tests\any_order.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\any_order-bcb4d4b620bbce2e.exe)
+
+running 4 tests
+test reported_cases ... ok
+test non_finite_parts_give_a_non_finite_result ... ok
+test ov_new_matches_od_new_in_any_order ... ok
+test constructors_sum_exactly_onto_the_ladder ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running tests\dd.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\dd-cfbbbc27fb19eb56.exe)
+
+running 18 tests
+test small_identities ... ok
+test control_fires_for_sqrt ... ok
+test dd_outputs_are_pinned ... ok
+test from_parts_refuses_arrays_of_different_lengths - should panic ... ok
+test join_refuses_arrays_of_different_lengths - should panic ... ok
+test split_and_join_are_the_loops_and_inverses ... ok
+test to_parts_and_from_parts_are_the_loops_and_inverses ... ok
+test control_fires_for_fast_div ... ok
+test controls_fire ... ok
+test pow2_near_is_the_nearest_power_of_two ... ok
+test controls_fire_for_sqr_and_powi ... ok
+test sqrt_within_bound ... ok
+test div_within_bound ... ok
+test fast_div_within_bound ... ok
+test mul_within_bound ... ok
+test error_free_transformations_are_exact ... ok
+test add_and_sub_within_bounds ... ok
+test sqr_and_powi_within_bounds ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\dd_operand.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\dd_operand-ce5bea81e7b62505.exe)
+
+running 1 test
+test dd_constant_sites_are_the_promoted_operations ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests\dual.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\dual-5cb73a197a194583.exe)
+
+running 17 tests
+test counted_lanes_count_and_change_nothing ... ok
+test control_wrong_derivative_is_caught ... ok
+test controls_on_mul_pwr2_are_caught ... ok
+test dc_is_du_on_the_real_and_the_imaginary_part ... ok
+test dtn_gives_both_partials_in_one_pass ... ok
+test is_pwr2_accepts_normal_powers_of_two_only ... ok
+test du_gives_exact_partial_derivatives ... ok
+test fu_is_plain_f64_forward_mode ... ok
+test val_qd_marks_the_quad_double_lanes ... ok
+test values_match_the_scalar_formula ... ok
+test dual_outputs_are_pinned ... ok
+test control_du_tangents_fail_the_quad_double_check ... ok
+test qu_gives_quad_double_partial_derivatives ... ok
+test controls_on_bcast_are_caught ... ok
+test qu_value_is_qv_bitwise ... ok
+test every_lane_method_on_every_lane_type ... ok
+test mul_pwr2_is_exact_on_every_lane_type ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\explog.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\explog-09f0abb29edafbce.exe)
+
+running 7 tests
+test timing ... ignored
+test special_values ... ok
+test checks_reject_malformed_results ... ok
+test leading_part_does_not_bound_the_value ... ok
+test od_table1_inputs ... ok
+test reference_is_planted_truth ... ok
+test exp_and_ln_within_bounds ... ok
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.11s
+
+     Running tests\field.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\field-bee429eef329f030.exe)
+
+running 32 tests
+test dc_field_parts_round_trip ... ok
+test f64_lanes_and_horner_are_the_scalar_chains ... ok
+test f64_matrix_products_of_an_empty_matrix_are_empty ... ok
+test cauchy_products_to_double_double ... ok
+test field_refine_is_solve_refine_qd ... ok
+test field_refine_refuses_a_jet - should panic ... ok
+test field_refine_refuses_a_smaller_lu - should panic ... ok
+test field_refine_refuses_tangent_lanes - should panic ... ok
+test field_refine_t_refuses_a_jet - should panic ... ok
+test field_refine_t_refuses_a_quad_double_jet - should panic ... ok
+test field_set_tan64_refuses_a_tangent_past_the_last - should panic ... ok
+test field_solves_are_the_lu_solves ... ok
+test field_solve_refuses_a_smaller_lu - should panic ... ok
+test field_tan64_is_the_lanes_tangent ... ok
+test field_refine_t_is_refine_on_value_and_tangent ... ok
+test field_solve_hi_refuses_a_larger_lu - should panic ... ok
+test field_unit_refuses_a_value_past_the_field - should panic ... ok
+test field_set_tan64_is_the_lane_loop ... ok
+test field_unit_seeds_are_the_hand_built_ones ... ok
+test field_refine_t_reaches_quad_double_with_a_matrix_tangent ... ok
+test field_set_tan64_refuses_a_double_double_tangent - should panic ... ok
+test field_unit_tangent_refuses_a_value_lane - should panic ... ok
+test jet_solve_of_order_one_is_the_dual_solve ... ok
+test jet_solve_refine_refuses_a_value_lane - should panic ... ok
+test jet_solve_refuses_a_dual_lane - should panic ... ok
+test qd_field_load_store_get ... ok
+test matrix_products ... ok
+test tangent_tail_ends_after_the_predicted_order ... ok
+test field_refine_reaches_quad_double ... ok
+test f64_matrix_products_are_the_column_chains ... ok
+test jet_solves_are_the_psolve_loops_bitwise ... ok
+test jet_solves_reach_the_planted_solution ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\from_sum.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\from_sum-6893d5e305090c81.exe)
+
+running 4 tests
+test from_sum_is_new_on_normalized_parts ... ok
+test renorm4_any_lanes_match_scalar ... ok
+test renorm4_fails_the_check_on_unordered_parts ... ok
+test from_sum_is_exact_in_any_order ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\inplace.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\inplace-0c60dafab7d89cb6.exe)
+
+running 6 tests
+test counted_acc_mut_counts_an_acc ... ok
+test add_prod_mut_is_add_prod ... ok
+test odot_add_prod_mut_is_add_prod ... ok
+test acc_mut_is_acc ... ok
+test in_place_sums_are_the_sums ... ok
+test split_at_sums_of_special_values ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.55s
+
+     Running tests\jet.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\jet-c4c1d9759acdedff.exe)
+
+running 13 tests
+test control_shifted_series_product_is_caught ... ok
+test control_wrong_quotient_sign_is_caught ... ok
+test accumulator_matches_the_product ... ok
+test var_is_the_series_variable_on_jets_and_a_constant_elsewhere ... ok
+test double_double_jet_outputs_are_pinned ... ok
+test control_shifted_convolution_is_caught ... ok
+test jet_two_is_a_dual_and_the_higher_orders_are_the_derivatives ... ok
+test polynomial_coefficients_match_the_binomial_expansion ... ok
+test quad_double_coefficients_on_every_lane_type ... ok
+test series_matches_jets_and_mulp_is_the_product_bit_for_bit ... ok
+test truncation_keeps_the_low_orders_bit_for_bit ... ok
+test quotients_match_the_series_of_the_reciprocal ... ok
+test parameter_methods_on_every_lane_type ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\jet_orders.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\jet_orders-2aaed3a3771c9d5a.exe)
+
+running 1 test
+test orders_one_at_a_time_match_the_jets ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\lanes.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\lanes-e7616b7ca5b6b24f.exe)
+
+running 16 tests
+test ddotacc_old_name_still_works ... ok
+test axpy_parts_matches_qd ... ok
+test backends_are_reported ... ok
+test negation_lower_zeros_are_positive ... ok
+test ov_axpy_parts_matches_od ... ok
+test signed_zeros_match_the_scalar_types ... ok
+test div_model_matches_div_and_controls_are_caught ... ok
+test ov_new_matches_od_new ... ok
+test v8_matches_f64 ... ok
+test ov_signed_zeros_match_od ... ok
+test div_by_matches_div ... ok
+test dv_matches_dd ... ok
+test ou_matches_od ... ok
+test ojet_matches_oseries ... ok
+test qv_matches_qd ... ok
+test ov_matches_od ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\lanes_explog.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\lanes_explog-36f9318ff8eaee51.exe)
+
+running 1 test
+test lanes_match_scalar_bit_for_bit ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.86s
+
+     Running tests\lanes_trig.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\lanes_trig-a8201f7afec67825.exe)
+
+running 4 tests
+test args_mix_paths ... ok
+test dv_trig_matches_dd ... ok
+test qv_trig_matches_qd ... ok
+test ov_trig_matches_od ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+     Running tests\linalg.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\linalg-9e9890b696752ba5.exe)
+
+running 33 tests
+test determinant_of_a_triangular_matrix ... ok
+test complex_logdet_subnormal_pivot_with_finite_multipliers ... ok
+test complex_logdet_pivots_of_any_size ... ok
+test complex_logdet_of_a_triangular_matrix ... ok
+test complex_logdet_of_a_real_matrix_is_logdet ... ok
+test complex_logdet_reports_nan_pivots ... ok
+test complex_pivots_planted_and_control ... ok
+test qd_logdet_of_a_triangular_matrix ... ok
+test control_perturbed_factor_is_caught ... ok
+test logdet_of_a_row_permuted_triangular_matrix ... ok
+test complex_logdet_rotation_and_real_embedding ... ok
+test gram_matrix_is_j_transpose_j ... ok
+test control_qd_lu_update_in_dd_is_caught ... ok
+test singular_matrix_is_reported ... ok
+test qd_lu_pinned_bits ... ok
+test f64_factorization_solves_to_f64_accuracy ... ok
+test qd_lu_sparse_and_singular ... ok
+test staircase_rejects_bad_partitions ... ok
+test solve_many_is_bitwise_the_single_solves ... ok
+test dd_lu_pinned_bits ... ok
+test staircase_solve_many_is_solve ... ok
+test refined_solve_reaches_quad_double ... ok
+test qd_lu_solves_what_dd_cannot ... ok
+test complex_logdet_parallel_is_serial ... ok
+test solves_recover_the_solution ... ok
+test qd_lu_solves_to_quad_double ... ok
+test logdet_no_pivot_control_is_caught ... ok
+test qd_logdet_matches_dd_logdet ... ok
+test qd_lu_parallel_is_bitwise_serial ... ok
+test logdet_sign_follows_row_permutations ... ok
+test complex_logdet_skipping_is_every_update ... ok
+test staircase_lu_matches_dense ... ok
+test complex_pivots_are_getf2s ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests\octo.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\octo-4bf1bcf9ce47d85e.exe)
+
+running 6 tests
+test octo_double_outputs_are_pinned ... ok
+test od_field_load_store_get ... ok
+test matrix_product_in_octo_double ... ok
+test field_refine_reaches_octo_double ... ok
+test ov_lane_methods_are_the_scalar_operations ... ok
+test generic_lane_code_in_octo_double ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\odlu.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\odlu-02ed27290d6f60d4.exe)
+
+running 7 tests
+test bench_od_lu ... ignored
+test od_lu_sparse_singular_and_non_finite ... ok
+test od_lu_pinned_bits ... ok
+test control_od_lu_update_in_qd_is_caught ... ok
+test od_lu_lanes_are_the_scalar_updates ... ok
+test od_lu_error_follows_the_condition ... ok
+test od_lu_solves_to_octo_double ... ok
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests\ojet.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\ojet-2d4a3962d975568e.exe)
+
+running 18 tests
+test accessors_flags_and_counted ... ok
+test jet_solve_od_refuses_a_value_lane - should panic ... ok
+test control_wrong_quotient_sign_is_caught ... ok
+test ojet_outputs_are_pinned ... ok
+test exact_computations_match_the_quad_double_jet_bit_for_bit ... ok
+test ojet_order_zero_is_ov ... ok
+test control_shifted_convolution_is_caught ... ok
+test rational_function_matches_exact_arithmetic ... ok
+test truncation_and_the_shared_divisor_are_bit_for_bit ... ok
+test oseries_matches_jets_and_mulp_is_the_product_bit_for_bit ... ok
+test coefficients_agree_with_the_quad_double_jet ... ok
+test quotients_match_the_series_of_the_reciprocal ... ok
+test jet_solve_is_the_psolve_loop_bitwise ... ok
+test series_arithmetic_matches_exact_power_series ... ok
+test quotient_residuals_are_octo_double ... ok
+test jet_solve_reaches_the_planted_solution ... ok
+test polynomial_coefficients_match_exact_arithmetic ... ok
+test products_and_quotients_within_their_bounds ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests\ou.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\ou-7f279683bdbea223.exe)
+
+running 7 tests
+test ou_accessors_flags_and_counted ... ok
+test ou_outputs_are_pinned ... ok
+test ou_refine_t_reaches_octo_double_with_a_matrix_tangent ... ok
+test ou_value_is_ov_and_ojet_two_is_ou ... ok
+test ou_jacobian_columns_are_exact ... ok
+test ou_gives_exact_derivatives_of_a_rational_function ... ok
+test ou_gives_exact_partial_derivatives_of_a_polynomial ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\oun.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\oun-91d39c1a2de49d52.exe)
+
+running 2 tests
+test tangent_counts_and_round_trips ... ok
+test oun_tangents_are_ou_bitwise ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\pack.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\pack-1568ee45ed1697a2.exe)
+
+running 5 tests
+test from_raw_rejects_bad_packings ... ok
+test edge_cases_round_trip ... ok
+test quad_and_double_double_results_round_trip ... ok
+test control_every_bit_flip_is_seen ... ok
+test octo_double_results_round_trip_in_463_bits ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\pack_simd.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\pack_simd-dead614a8e60b1b5.exe)
+
+running 2 tests
+test packed_dot_is_bitwise_dot_raw ... ok
+test bulk_decoders_restore_every_value_on_every_backend ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\precision.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\precision-e5d519218950b3c7.exe)
+
+running 7 tests
+test hilbert_forward_error_within_cond_bound ... ok
+test mul_pwr2_is_exact ... ok
+test solve_is_backward_stable ... ok
+test recip_within_bound ... ok
+test dd_axpy_within_bound ... ok
+test bounds_hold_over_the_exponent_range ... ok
+test dot_acc_within_bound ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+
+     Running tests\qjet.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\qjet-746735c282b69910.exe)
+
+running 12 tests
+test accessors_flags_and_counted ... ok
+test qjet_outputs_are_pinned ... ok
+test control_wrong_quotient_sign_is_caught ... ok
+test qjet_two_is_qu_through_every_lane_method ... ok
+test qseries_matches_jets_and_mulp_is_the_product_bit_for_bit ... ok
+test truncation_and_the_shared_divisor_are_bit_for_bit ... ok
+test coefficients_agree_with_the_double_double_jet ... ok
+test rational_function_matches_exact_arithmetic ... ok
+test quotients_match_the_series_of_the_reciprocal ... ok
+test control_shifted_convolution_is_caught ... ok
+test quotient_residuals_are_quad_double ... ok
+test polynomial_coefficients_match_exact_arithmetic ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\series.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\series-add66fe25dde1626.exe)
+
+running 13 tests
+test mullow_empty ... ok
+test relaxed_zero_width ... ok
+test relaxed_without_squares_is_cs_range ... ok
+test mullow_top_of_range ... ok
+test digits_exact ... ok
+test mullow_planted_dv ... ok
+test mullow_planted_qv ... ok
+test mullow_planted_ov ... ok
+test relaxed_planted_exact ... ok
+test mullow_edges ... ok
+test relaxed_accuracy_against_naive ... ok
+test mullow_tiled ... ok
+test mullow_ntt ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.10s
+
+     Running tests\slope.rs (C:\Users\nathan\Source\i1121-target-avx2\release\deps\slope-633b8c73c92d6028.exe)
+
+running 3 tests
+test double_double_jet_slope_errors_are_within_eps_dd_kappa ... ok
+test quad_double_jet_removes_the_double_double_slope_error ... ok
+test quad_double_jet_slope_errors_are_within_eps_qd_kappa ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+   Doc-tests multidouble
+
+running 14 tests
+test src\lib.rs - (line 61) ... ok
+test src\field.rs - field::FieldSolve::solve_lanes_jet (line 1295) ... ok
+test src\lib.rs - ReadmeDoctests (line 290) ... ok
+test src\od.rs - od::OD::parse (line 995) ... ok
+test src\linalg.rs - linalg::ODLu::factor (line 2868) ... ok
+test src\field.rs - field::FieldSolve::solve_lanes_refine (line 1250) ... ok
+test src\lib.rs - ReadmeDoctests (line 323) ... ok
+test src\precision.rs - precision (line 10) ... ok
+test src\field.rs - field::FieldSolve::solve_lanes_refine (line 1236) ... ok
+test src\field.rs - field::FieldSolve::solve_lanes_jet_refine_od (line 1358) ... ok
+test src\field.rs - field::cs_at_par (line 881) ... ok
+test src\field.rs - field::FieldSolve::solve_lanes_jet_refine (line 1322) ... ok
+test src\field.rs - field::cs_into (line 631) ... ok
+test src\field.rs - field::cs_par (line 765) ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s
+
+exit 0 
+22
+08:54 AM
