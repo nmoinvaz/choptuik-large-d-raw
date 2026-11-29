@@ -1,0 +1,23 @@
+diff --git a/hp/Cargo.lock b/hp/Cargo.lock
+index 252b9fbc..cc6a6c91 100644
+--- a/hp/Cargo.lock
++++ b/hp/Cargo.lock
+@@ -76,7 +76,7 @@ dependencies = [
+ [[package]]
+ name = "multidouble"
+ version = "5.1.0"
+-source = "git+https://github.com/nmoinvaz/multidouble?rev=09f1118b1dfa7e40195a44851be14b97ac4dc732#09f1118b1dfa7e40195a44851be14b97ac4dc732"
++source = "git+https://github.com/nmoinvaz/multidouble?rev=0d9c688f380caf66b8b6e9e11ed861e4c8d4b303#0d9c688f380caf66b8b6e9e11ed861e4c8d4b303"
+ dependencies = [
+  "rayon",
+ ]
+diff --git a/hp/Cargo.toml b/hp/Cargo.toml
+index 91ff7d75..9cea212e 100644
+--- a/hp/Cargo.toml
++++ b/hp/Cargo.toml
+@@ -56,4 +56,4 @@ strip = false
+ # multidouble's series module (series::mullow, series::Relaxed, Lane::block_mul; #1096) from its main at the merge of
+ # nmoinvaz/multidouble#186 until its release; then the version above is bumped and this patch removed
+ [patch.crates-io]
+-multidouble = { git = "https://github.com/nmoinvaz/multidouble", rev = "09f1118b1dfa7e40195a44851be14b97ac4dc732" }
++multidouble = { git = "https://github.com/nmoinvaz/multidouble", rev = "0d9c688f380caf66b8b6e9e11ed861e4c8d4b303" }
