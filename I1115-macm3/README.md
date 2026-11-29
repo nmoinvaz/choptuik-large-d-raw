@@ -35,3 +35,15 @@ passes. `r4_unused.sh` is the first driver, not run.
 `r2.sh`: Beyn on the node-11 family of R2 from #1111 stage 2's block caches. The unlifted run was stopped at
 22:41:02 UTC while polishing (its log has the line), to give its thread to `r4a.sh`; the result above that line is
 the answer (573 of 638 values below 1e-4 sigma_max, rank 16 of 16).
+
+## r5/ (R5) and the close-out (2026-11-29)
+
+`r5.sh` (code 638147a2) gave R2 and chord035 (R3's it 1) each its own complex-step Jacobian and SVD (kept local on
+macm3 in `~/Source/I1115-macm3-local/`, sha256 in `r5/local_files.sha256`). It refined each again on that SVD
+(`r5/refine_*.log`) and started their roots. `r5b.sh` started the roots after part 1, on t5's word (5 threads).
+
+The root logs here end at 06:19 UTC, the last push from macm3. macm3 became unreachable between 06:20 and 06:50 UTC
+while the R5 roots ran. #1115 was closed out on their robust brackets: R2-own (0.08479815, 0.09660678) and
+chord035-own (0.07689951, 0.08379901), at least 9.99e-4 apart. chord035's R3 extra-step root
+(`r3/root_ch_more_wide.log`) was stopped at 06:19 UTC on t5's word, under memory pressure (three roots at about
+4.7 GB each), with its robust bracket (0.0475, 0.0650).
