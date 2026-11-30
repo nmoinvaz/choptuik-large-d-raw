@@ -10,7 +10,10 @@ R = log10(eps_N/u) - G. G = c N^p through the two N; log10 eps(9999) = log10 u +
 (A) eps_N(D 2000) <= 2.3e-26; (B) eps(9999) <= 2.3e-25. D 4000 is due only if (A) passes and the line in N for G puts
 eps(9999) on the other side of the bar from the power law. Saturation (rel > 1e-3 anywhere) makes G and eps_N lower
 bounds. Exit 0 when both pass, 1 otherwise; --selftest exits 0 iff the planted case is recovered (--mutate=thr counts
-every order in W, and the selftest must FAIL)."""
+every order in W, and the selftest must FAIL).
+Added 2026-11-30 16:20 UTC for the a = 8 runs (t5: the same rule at a new a): R uses each file's own u = 2^-bits (its
+"bits" field, 213 when absent), so a 106-bit run at N 499 gives the same R; the prediction stays log10 2^-213 + max R +
+G(9999), and (A) stays eps_N of the 213-bit run at D 2000."""
 import sys
 import json
 import math
@@ -42,7 +45,8 @@ def analyse(cj):
     lr = [math.log10(max(r, floor)) for r in rel]
     G, W, s = window(lr, N)
     eN = rel[N]
-    R = math.log10(eN / U213) - G
+    u = 2.0 ** -int(cj.get("bits", 213))
+    R = math.log10(eN / u) - G
     sat = max(rel) > 1e-3
     runs, cur = [], []
     for k in W:
@@ -52,7 +56,7 @@ def analyse(cj):
         cur.append(k)
     if cur:
         runs.append((cur[0], cur[-1]))
-    return dict(N=N, eps_N=eN, G=G, R=R, sat=sat, W_runs=runs, W_len=len(W), smax=max(s.values()),
+    return dict(N=N, bits=int(cj.get("bits", 213)), eps_N=eN, G=G, R=R, sat=sat, W_runs=runs, W_len=len(W), smax=max(s.values()),
                 k_smax=max(s, key=s.get), lo_prec=cj.get("lo_prec"), ref_prec=cj.get("ref_prec"))
 
 
@@ -112,10 +116,11 @@ def main():
         a1 = analyse(ja)
         print("judging N 499 against 641 bits (--alt499)")
     for a in (a1, a2):
-        print(f"N {a['N']}: eps_N {a['eps_N']:.3e} (x16 {16 * a['eps_N']:.3e}), log10 growth {math.log10(a['eps_N'] / U213):.2f}, "
+        print(f"N {a['N']}: eps_N {a['eps_N']:.3e} (x16 {16 * a['eps_N']:.3e}), bits {a['bits']}, log10 growth {math.log10(a['eps_N'] / 2.0 ** -a['bits']):.2f}, "
               f"G {a['G']:.2f} over {a['W_len']} orders {a['W_runs']}, R {a['R']:.2f}, largest s {a['smax']:.3f} at "
               f"k {a['k_smax']}{', SATURATED (lower bounds)' if a['sat'] else ''}")
     pr = predict(a1, a2)
+    assert a2["bits"] == 213, "(A) is judged on the 213-bit run at D 2000"
     A = a2["eps_N"] <= BAR10
     B = pr["log10_eps_pow"] <= math.log10(BAR)
     sides = (pr["log10_eps_pow"] <= math.log10(BAR)) != (pr["log10_eps_line"] <= math.log10(BAR))

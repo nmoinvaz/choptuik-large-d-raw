@@ -193,3 +193,53 @@ error at order m through the homogeneous recurrence (h_k/h_{k-1} = (k-1)/(k-nu))
   {1, 8, 50} at the cases with L_fw >= 5.
 - Control: `--mutate=nu` replaces the exact answer by that of nu + 1e-40; M1 must FAIL. Exit 0 iff M1, M3, M4, M5 pass
   (M2 is an expectation, reported); under `--mutate=nu`, exit 0 iff M1 fails.
+- Amended 2026-11-30 16:14 UTC, before any model run (stamp corrected at 16:20: it read 16:31, the clock read 16:14). (1) P in M1 uses the local rounding scale of each order,
+  e_m = max(|(m-1) y_{m-1}|, |f_m|) / |m - nu| (the two summands can cancel in the window, so |y_m| understates the
+  rounding there): P = log10 max_{1<=m<=N} |h_N/h_m| e_m / |y_N|; M1 stays -1.5 <= L_fw - P <= 1.5. (2) M2's
+  expectation is revised from the derivation (Y is about -F/nu away from the poles, y_N about R_t^-N/(N R_t)): L_C <=
+  log10(e N) + 2, i.e. the problem is well-conditioned for analytic data and the forward recurrence is the unstable
+  algorithm. L_C is taken over rho = r/R_t = 1 - c/N, c in {1, 2, 4, 8, 16, 64}, with Y on the circle from the
+  coefficients at 600 bits to K = ceil(46 N / c) and an FFT (double precision suffices for max|Y| to 0.1 decade).
+  Still reported, not a pass criterion.
+- Amended 2026-11-30 16:17 UTC, before any model run (stamp corrected at 16:20: it read 16:22, the clock read 16:17; the first model run, `--quick`, started 16:18:50). (3) nu enters the forward and backward routes as (k - N) - delta,
+  delta rounded to B bits: rounding nu = N + delta as one number would shift delta by u N, a data error of the near-
+  resonance factor (relative u N / delta in y_N) that is not the recurrence's instability. (4) M3 and M1 are judged on the
+  cases with P >= 5. (5) M5 in full: for each (N, delta) with L_fw(a=1) >= 5, L_fw(1) - L_fw(8) >= 1 and L_fw(8) -
+  L_fw(50) >= -1 (the last within fluctuation, L near 0 at a = 50), and over the a with L_fw >= 5, max/min of
+  L_fw / (N R_t) <= 2. Under `--mutate=nu` only M1 is run.
+
+**Model check M6, the w route (`planted/model_w.py`).** Written 2026-11-30 16:27 UTC, before any run of it, after
+model_rec's M2 (reported) showed the Cauchy integral on a t-circle losing as much as the forward recurrence (the peak of
+|Y| sits at theta = 0 and follows w^N's own profile (1 - r)^-N; `model_m2_diag.log`). In w = (1 - z)/z, which does not
+depend on a, the model is w Y_w - nu Y = F(w), F = -(1 + w)^2 / (w^2 + s^2 (1 + w)^2) (sympy check), and per order
+(k - nu) beta_k = F~_k: no coupling between orders. Same cases as model_rec (N 100-800, delta 1/3 and 1/1000,
+a 1, 8, 50).
+- Identity (exact, fmpq): y_N = sum_{k=1..N} (1 + a)^k C(N - 1, k - 1) beta_k for N >= 1, in every case.
+- Route W at B = 106 bits: F~_k by F's own three-term recurrence (data rounded to B bits), beta_N = F~_N / (-delta).
+  L_W = log10(rel error of beta_N / 2^-106) <= log10(N) + 1 in every case.
+- Reported: L_conv, the loss of y_N formed from the B-bit beta_k by the identity's sum at B bits (whether the step from
+  w's coefficient to t's is itself ill-conditioned).
+- Control `--mutate=nu`: the exact answer at delta + 1e-20 (1e-40 is below 2^-106); L_W must FAIL.
+Exit 0 iff the identity and L_W pass; under `--mutate=nu`, exit 0 iff L_W fails.
+
+**Results of the model checks and the a = 8 lever at D 1e3** (written 2026-11-30 16:32 UTC; numbers from the files named).
+- `model_rec.py` (`model_rec.log`, `model_rec.json`, rc 0): M1 PASS (worst |L_fw - P| 0.49 over the 5 cases with
+  P >= 5), M3 PASS (worst |L_bw - L_fw| 0.83: backward recurrence with matching gives no gain), M4 PASS (worst rel 2.88e-34
+  against 10 x 2^-106), M5 PASS (L_fw / (N R_t) 0.33-0.38 at a = 1, 0.23-0.32 at a = 8). Control `--mutate=nu`
+  (`model_rec_mut_nu.log`): M1 FAIL, worst 48.09, as it must (rc 0). The `--quick` run (`model_rec_quick.log`) had no
+  case with P >= 5, so its M1 and M3 passes were vacuous; the full run replaces it.
+- M2, a discrepancy with the 16:14 amendment: L_C exceeds log10(e N) + 2 in 8 of 24 cases, and in the 5 cases with
+  P >= 5, L_C - L_fw is 0.40 to 3.46 (the Cauchy integral on a t-circle loses at least as much as the forward
+  recurrence). The amendment's premise, Y about -F/nu on the circle, is wrong: max|Y| on |t| = r sits at theta = 0 and
+  its excess over r^-N |y_N| follows N log10(1/(1 - r)), the profile of E = w^N itself (`model_m2_diag.log`: N 800,
+  a 1, c 16: 26.45 predicted, 27.18 measured). Option (i) on a t-circle is out.
+- `model_w.py` (`model_w.log`, `model_w.json`, rc 0): sympy True; the identity holds exactly in all 24 cases; L_W 1.18 to
+  2.41 (worst L_W - log10 N -0.30): PASS. Control `--mutate=nu` (`model_w_mut_nu.log`): L_W FAIL (worst L_W - log10 N
+  12.91), as it must (rc 0). L_conv (reported): a = 1 1.19-22.70, close to L_fw (N 800, delta 1/3: 22.70 against 21.16);
+  a = 8 0.57-3.05; a = 50 1.14-2.40. So at a = 1 the loss is the conditioning of y_N on the beta_k (cancellation in the
+  identity's sum), and at large a, b_0 = y_N / (1 + a)^N tends to beta_N, which w's diagonal recurrence gives with no
+  loss.
+- Real series, a = 8, D 1e3 (`cmp_D1000_a8_b106_b326_K499.json`): eps_N = 1.522e-18 at N 499 against the 2.3e-25 bar:
+  FAIL (6.8 decades short). judge_qd.py's analysis: G 8.01 over the orders (8, 9) and (452, 486), R 6.08, largest slope
+  0.305 at k 481 (a = 1: G 27.28, R 9.20). Control `--mutate=scale` fired (`cmpc_D1000_a8_b106_b326_scale.log`) and
+  `--mutate=scale_km1` did not (`cmpc_D1000_a8_b106_b326_scale_km1.log`).
