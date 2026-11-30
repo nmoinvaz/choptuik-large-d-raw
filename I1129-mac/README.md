@@ -43,6 +43,18 @@ Files are listed below as they are added.
   criterion: the A_0-only step, -J_A0^-1 F_A0(z). The 32-direction projection (sub.py's U, V, sigma: the step
   -(Sigma + U^T B V)^-1 U^T F_full(z) in that subspace) and the full system's Delta gain sum |(J_A0 + B)^-T e_Delta|
   are reported, not judged.
+- Precision b_0 needs (`b0prec.py`, written 2026-11-30 14:12 UTC, before the run; t5's step 1 of option (a)). At
+  the D 1e3 state z of `full1.py`: g = (J_A0 + B)^-T e_Delta at 640 bits, with J_A0 from jacobian_s (octo-double) and
+  B from `full1_D1000_kc240_xl_fm0.npz` (f64). Validity check, must PASS: g reproduces full1's step, -g^T F_full(z)
+  within 1e-6 relative of -1.0000003498e-10 (the step's Delta in full1's log); control `--mutate=b` (B times 1.01)
+  must FAIL it. b_0's part of the band at the join, per row: Y_N/(1 - t_l)^N, Y_N the order-N increment of the
+  Moebius series (a 1, tau units; residual at ks N minus ks N - 1, N = n/2). The first-order Delta shift of a relative
+  error eps in b_0 is -eps g^T b0rows (all components scaled alike), and at most eps S_w for independent relative
+  errors of at most eps in each of U, V, c per harmonic (S_w the sum of |g| times each field's part). Bar, per eps in
+  1e-2, 1e-4, 1e-6, 1e-8 and for both: Delta shift < 1e-26. The same for the whole band (ks 1200 minus ks 160)
+  scaled by 1 + eps. Decision rule: the continued series may run in f64 only if the worst case meets the bar at
+  eps = 1e-12 (f64's 1e-16 with 1e4 left for the recurrence's own error growth, which this run does not measure);
+  otherwise in double-double, if the worst case meets the bar at 1e-28; otherwise octo-double.
 
 ## Files
 
