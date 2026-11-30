@@ -44,7 +44,7 @@ log "import: $IM"
 case "$IM" in *site_A170*) ;; *) fin 2;; esac
 git -C $LV fetch -q origin || exit 3
 for f in resample_m.py:4de5c3174ad1bad3a5a311f909db9d3ecec64b5b patch_held2.py:ed6e5b84de0fc6b591771caa733a36787439af3e \
-         kmax_rule.py:196f12a553edce9651fef58ef90353f3c7fb49b4 kstar_stage.sh:1c40378786bc9dceb2798e5bae1ba2f5c20e037e \
+         kmax_rule.py:ea7e47764830fba3a851916e844ecb5511c89693 kstar_stage.sh:1c40378786bc9dceb2798e5bae1ba2f5c20e037e \
          hold_timeouts.sh:b9a711cad555836b1887162281073b955c42ce21 kstar_gain.py:e74b4fc7464175341dc0b9a77e60507eeccf4363 \
          kstar_summary.py:8e22d799c3822f57919018f60b63beb59bded157; do
   q=$T/${f%%:*}

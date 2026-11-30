@@ -33,7 +33,7 @@ fin() { log "job rc $1"; exit $1; }
 mkdir -p $T $O/start/src $O/jump $O/rls $O/rls13 $O/tail
 git -C $LV fetch -q origin || exit 3
 for f in variant_state.py:19b05a5a70e1b6e49f700e176a4d86c265a0ea48 resample_m.py:4de5c3174ad1bad3a5a311f909db9d3ecec64b5b \
-         kmax_rule.py:196f12a553edce9651fef58ef90353f3c7fb49b4 kstar_stage.sh:1c40378786bc9dceb2798e5bae1ba2f5c20e037e \
+         kmax_rule.py:ea7e47764830fba3a851916e844ecb5511c89693 kstar_stage.sh:1c40378786bc9dceb2798e5bae1ba2f5c20e037e \
          kstar_gain.py:e74b4fc7464175341dc0b9a77e60507eeccf4363 kstar_summary.py:8e22d799c3822f57919018f60b63beb59bded157 \
          hold_timeouts.sh:b9a711cad555836b1887162281073b955c42ce21 patch_held2.py:ed6e5b84de0fc6b591771caa733a36787439af3e; do
   git -C $LV show $TC:I1098-mac-a/tools/${f%%:*} > $T/${f%%:*} || exit 3
