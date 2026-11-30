@@ -1,0 +1,16 @@
+kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multishoot-4.1.0']}
+state /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/st1129/D20000_kstar.npz: D 20000.0 M 48 K 5 -> factored at x_l 0.7067531041047617, kc 120, ks 160, Moebius a 1; mutate ''
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1129/hp/factored_check.py", line 411, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/choptuik-1129/hp/factored_check.py", line 332, in main
+    s = make_fact(meta, kc, ks, a, int(o["threads"]))
+  File "/Users/nathan/Source/choptuik-1129/hp/factored_check.py", line 96, in make_fact
+    s = form_s.make_solver_s(D, int(meta["M"]), [xl], kt=int(meta.get("kt", 36)), kc=kc, ks=ks, threads=threads,
+                             kfreeze=kfreeze, segs=None, mob=a)
+  File "/Users/nathan/Source/choptuik-1129/hp/form_s.py", line 98, in make_solver_s
+    s = make_solver(D, M, nodes=nodes, kt=kt, kc=kc, ks=ks, threads=threads, kfreeze=kfreeze)
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129/hpkernel/driver.py", line 97, in make_solver
+    s = Solver(M, float(nh[0]), float(nl[0]), dh, dl, ph, pl, nodes, segs or [], kt, kc, ks, threads, a, b, match_node)
+ValueError: need at least two nodes

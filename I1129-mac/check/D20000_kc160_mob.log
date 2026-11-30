@@ -1,0 +1,14 @@
+kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']}
+state /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/st1129/D20000_kstar.npz: D 20000.0 M 48 K 5 -> factored at x_l 0.7067531041047617, kc 160, ks 160, Moebius a 1; mutate ''
+kernel residual (octo-double, 6M + 1 = 289 rows) in 1.62 s: max |centre| 8.05e-39, |horizon| 6.78e-39, phase 2.83e-97
+mpmath centre series to order 200 at 100 digits in 350.2 s
+  rows E1, E3, E4, E5 at x = 0.25 x_l: largest |row|/|largest term| 7.4e-101
+  rows E1, E3, E4, E5 at x = 0.5 x_l: largest |row|/|largest term| 1.33e-100
+  rows E1, E3, E4, E5 at x = 0.75 x_l: largest |row|/|largest term| 1.96e-100
+mpmath's sum at x_l, order 160 against 200: 0.0 (F0's truncation)
+kernel centre (node + rows) against mpmath at order 160: 7.144e-102 (p, m, c: 6.76e-102, 6.79e-102, 7.14e-102); the other sign 1.61e-38
+control, kernel with double-double 2 pi: 8.05e-39; with FS_MUT_FLUX: 8.08e-8 (each must exceed 1e-60)
+mpmath A_0 (mobius_mp) to order 200 in 148.2 s
+mpmath A_0 at x_l, order 160 against 200: 8.42e-81 (A_0's truncation)
+kernel horizon against mpmath at order 160: 1.688e-60 (p, m, c: 2.18e-62, 2.18e-62, 1.69e-60; same sign as the centre's)
+FAIL: rows 1.96e-100 (bar 1e-70), centre 7.14e-102, horizon 1.69e-60 (bar 1e-60); 505 s

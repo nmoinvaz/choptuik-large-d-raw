@@ -6,9 +6,15 @@ Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1129
 Code: branch `wip/i1129-factored` of choptuik-large-d (`hp/factored_check.py`, `hp/factored_solve.py`), hpkernel
 built from that branch (multidouble release/5.1, multishoot 4.1.0). Each log names the kernel's path and crates.
 
-States read (all from this repository):
+States read (all from this repository, matched by blob hash):
 - `I1098-mm5/ladder/D20000/tail_nk/k/kstar/release_ls_h15_D20000.0000.npz` (D 2e4, kstar 15, bound_after 6.136e-20)
 - `I1098-mac-a/ladder_records/D1000/release_ls_h31_D1000.0000.npz` (D 1e3)
+- `I1088-mac-a/form_s/ks_scan/D10000_converged_step.npz` (D 1e4, M 32, kfreeze 3, held 5-13; cost only)
+- `I1098-win2/ladder/D100000/guess/guess_D100000.0000.npz` (D 1e5 guess, M 32; cost only)
+
+Kernel: the first build (10:01-10:42 UTC, commit 749a7ef0) refused one node (`check/D20000_kc120_centre.log`,
+"need at least two nodes"); every later log is the build of 8fbf3d5b (10:44-11:21 UTC), installed in a fresh site
+directory, multidouble at git 09f1118 (release/5.1), multishoot 4.1.0, multisolver 0.2.2 (Cargo.lock).
 
 Files are listed below as they are added.
 
@@ -26,3 +32,26 @@ Files are listed below as they are added.
   err for D 1000, "ladder err_sum (bound to k*, estimator past it, cross-checks)": not a rigorous bound), kfreeze 31,
   kc 240 and 280, join at x 0.7.
 - The cost per residual against D is recorded from each run's own timing (no matrix of runs).
+
+## Files
+
+- `check/`: `factored_check.py` logs (step 1); `runs.txt` lists each run with its exit code and times.
+  - `blocks.py`, `blocks_*.log`: the factored residual's centre and horizon blocks at the state, field by field, and
+    their difference, at two_pi 1 (2 pi in the lane) and 0 (hp's double-double 2 pi, as the states were solved).
+  - `horizon_harmonics.py`, `horizon_harmonics_D20000.log`: theta harmonics of the horizon block (A_0 at x_l minus
+    the node) at two_pi 0.
+- `planted/`: `factored_solve.py` runs (step 2): `<tag>.log`, `.jsonl` (one record per Newton step), `.json`
+  (summary and verdict), `.npz` (final state, eight parts); `runs.txt` with exit codes.
+  - `null_dirs.py`, `null_dirs_D20000_kc120_xl_fm0.log`: the A_0 system's near-null right direction (the Newton
+    step) and left direction (J^-T e_Delta) at the converged factored D 2e4 state, by block and theta harmonic.
+  - `null2.py`, `null2_*.log`, `.npz`: the same directions under kfreeze none, freeze_m 1 and two_pi 0, with the
+    cosines between blocks.
+  - `rank.py`, `rank_*.log`: the near-null space's dimension by inverse iteration (8 random right-hand sides).
+  - `null3.py`, `null3_*.log`, `.npz`: the near-null pair by inverse iteration (r = J^-1 g, q = J^-T r) with the
+    rank test of `rank.py` in the same run; saves them as `inv_d`, `inv_g` for `band.py`.
+  - `band.py`, `band_*.log`: the first-order Delta change that the horizon series with its band (the source state's
+    ks and Moebius a) applies along the null direction, against the planted offset. `band_D20000_*_stopped.log`:
+    stopped by hand, one octo-double residual at ks 20600 had not finished in 28 min.
+  - `sub.py`, `sub_*.log`, `.npz`: the k smallest singular values of the factored Jacobian and their vectors, by
+    block power iteration on J^-1 (k 64), with each vector's Delta component and block content.
+- `cost/`: `factored_cost.py` runs; `cost.jsonl` holds one record per state.
