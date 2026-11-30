@@ -94,6 +94,16 @@ Files are listed below as they are added.
     of orders (exact sums of the eight parts). Reported, not judged.
   - `band_bins.py`, `band_bins_D1000_a1.log`: the probe's bins as fractions of the band, against the negative
     binomial of a band with A_1 = b_0 alone.
+  - `ampl.py`, `ampl_D1000_p106.log`/`.npz`, `ampl_D1000_p320.log`/`.npz`, `ampl_cmp_D1000.log`,
+    `ampl_cmp_D1000_mutate_scale.log`: the late recurrence's rounding growth (criterion above). The runs set
+    mp.dps from the bits (dps 32 and 97), which mpmath rounds to 110 and 326 bits, not 106 and 320: the low run's
+    unit roundoff is 16 times smaller than double-double's. Result: eps_n = 1.201e3 at order N = 499 (growth
+    9.7e34 over 2^-106), BAD by the criterion (double-double cannot form the late orders). The control reads the
+    planted 1e-20 (PASS, exit 0).
+  - `ampl_orders.py`, `ampl_orders_D1000_100_439.log`, `ampl_orders_D1000_440_499.log`: the same two series order by
+    order (reported, not judged). The relative difference grows about 0.1 decade per order over orders 100-190, where
+    |y_k| is flat in t units, falls from 1.8e-11 (order 290) to 4.8e-19 (order 462) while the coefficients grow
+    faster, and grows 0.5-1.0 decade per order from order 463 to N.
 - `band1/`: `derive_band1.py` (a copy of the branch's `hp/derive_band1.py` at 97e30d72) and its logs:
   `derive_band1_mutate0.log` is the check (ALL PASS, exit 0), `_mutate1..6` the controls (each FAILs the check it
   targets, exit 1); `runs.txt` has the exit codes. The first runs (13:27 UTC) crashed in check 5's series solve and
