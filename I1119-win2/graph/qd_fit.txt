@@ -1,0 +1,10 @@
+rings           per thread  58.7  shared  16.8  KiB/order; model at 8 threads  486.7, measured 8-thread Jacobian  485.9 (-0.2%)
+rings + window  per thread  41.1  shared  17.7  KiB/order; model at 8 threads  346.5, measured 8-thread Jacobian  330.3 (-4.7%)
+
+     ks build              T=1    T=2    T=4    T=8   T=16  GiB; largest T under win2 80 GiB, dh610 50 GiB
+ 100600 rings              7.2   12.9   24.2   46.7   91.8  13, 8
+ 100600 rings + window     5.6    9.6   17.5   33.2   64.8  19, 12
+ 190000 rings             13.7   24.3   45.6   88.2  173.3  7, 4
+ 190000 rings + window    10.6   18.1   33.0   62.8  122.4  10, 6
+
+wrote ./mem_vs_threads_qd.svg

@@ -84,6 +84,7 @@ S13 is D 1291, M 32, n 577.
 |---|---|---|
 | `prof_resid_*`, `prof_hz_*`, `prof_col_*` | residual, horizon columns, whole Jacobian columns (`prof_a1` to `prof_a4`) | unset: term by term |
 | `prof_rx_resid_*`, `prof_rx_hz_*`, `prof_rx_jac_*` | the same with the relaxed products (`prof_a5` to `prof_a7`) | 1 |
+| `prof_rxq_hz_*`, `prof_rxq_jac_*` | the 4-part (quad-double) path, relaxed (`prof_a8`) | 1 |
 
 The first lists ran term by term because the profile scripts did not set the variable; the relaxed rows are `prof_rx_*`.
 `prof_a3` was stopped by hand before it finished. `status_prof.log` reads 0.00 GB for the
@@ -99,6 +100,62 @@ Per-order model of one horizon column (KiB per series order, linear in ks within
 | new, term by term | 44.1 | 16.5 | |
 
 `scripts/tab_rx.py` fits peak = shared + T x per thread to the one- and four-column rows.
+
+## Quad-double (4-part) path
+
+D 100000's first Jacobian is the 4-part one (Newton-Krylov preconditioner, 8 threads, ks 100600), so `scripts/prof_a8.txt`
+repeats the horizon columns with `--parts=4`: column 544 on 1 thread and columns 544, 552, 560, 568 on 4, at ks 300 to
+2400, and the whole 4-part Jacobian (`--jac=4`) on 8 threads at ks 1200 and 2400, for new (rings) and win (rings and
+window), `HP_HORIZON_RELAXED=1`. It ran 2026-11-30 00:27:44 to 00:33:13 UTC, inside `prof_a7`'s row
+`rx_jac_win_S13_t4_n1` (00:13:10 to 00:40:56). The allocator peaks are per process and unaffected; the seconds in the
+`prof_rxq_*` JSON are not clean timings. `prof_a7` was still running when this was written; the rows fetched so far are in `prof/`, and
+`logs/status_prof.log` lists the rest.
+
+Per-order model of one horizon column, fitted at ks 2400 (`graph/qd_fit.txt`; KiB per series order):
+
+| build | per thread | shared | one column on one thread |
+|---|---|---|---|
+| new (rings), relaxed | 58.7 | 16.8 | 75.5 |
+| win (rings and window), relaxed | 41.1 | 17.7 | 58.8 |
+
+The model predicts the whole 4-part Jacobian on 8 threads at ks 2400 within 5%: new measured 485.9 KiB per order against
+486.7 (-0.2%), win 330.3 against 346.5 (-4.7%). Every thread holds a horizon column at the Jacobian's peak, so peak =
+shared + T x per thread holds for the Jacobian, with no large base at D 1291. At D 100000 the matrix and the other
+columns are not in these numbers.
+
+Projection to ks 100600 and 190000 (GiB, horizon part only, linear in ks; the last two columns are the largest thread
+count under win2's 80 GB and dh610's 50 GB):
+
+| ks | build | T=1 | T=2 | T=4 | T=8 | T=16 | win2 | dh610 |
+|---|---|---|---|---|---|---|---|---|
+| 100600 | rings | 7.2 | 12.9 | 24.2 | 46.7 | 91.8 | 13 | 8 |
+| 100600 | rings and window | 5.6 | 9.6 | 17.5 | 33.2 | 64.8 | 19 | 12 |
+| 190000 | rings | 13.7 | 24.3 | 45.6 | 88.2 | 173.3 | 7 | 4 |
+| 190000 | rings and window | 10.6 | 18.1 | 33.0 | 62.8 | 122.4 | 10 | 6 |
+
+At ks 190000 and 8 threads the rings alone (88 GiB) do not fit win2; the window (63 GiB) does.
+
+D 100000 anchor, reported by t5 (hc; not re-read here: the committed `I1098-win2/ladder/D100000/mem.log` showed a top
+working set of 8.09 GB when fetched): build A (hp d40a9c62, no rings, A's inlining), `HP_HORIZON_RELAXED=1`, 8 threads,
+ks 100600, 4-part Jacobian: peak working set 50.6 GiB (PowerShell `/1GB`, which is 2^30). The rings model gives
+46.7 GiB. A ref-build estimate by the octo ratio, not measured, is about 53.5 GiB.
+
+## Graphs
+
+`graph/` draws the figures from the profile JSON (Python standard library only; `data_graphs.py` is the arriba house copy,
+unchanged). `bash stage.sh` copies the JSON of `prof/` and `../I1119-dh370/out/` under the names the scripts read into
+`stage/` (not committed), then:
+
+```
+python3 mem_vs_threads.py stage .      # mem_vs_threads.svg, mem_per_order.svg, mem_vs_threads.txt (octo, 8 parts)
+python3 qd_fit.py stage . ../../I1119-dh370/out/rx_resid_new_S20_t4_ks51000_ks51000.json   # mem_vs_threads_qd.svg, qd_fit.txt
+```
+
+`mem_vs_threads.svg` is the octo (8-part) model, peak memory against threads at ks 51000, 100000 and 190000, with win2's
+80 GB and dh610's 50 GB as lines; it has no measured points. `mem_vs_threads_qd.svg` is the 4-part model at ks 51000,
+100600 and 190000 with the measured points: dh370's octo residual at ks 51000 (3793 MiB, 4 threads), t56's at ks 100600
+(7876 MiB, tiled, 4 threads), and the D 100000 anchor (50.6 GiB, 8 threads). ks 190000 is projection only.
+`mem_per_order.svg` plots peak per order against ks of one octo column (flat is linear).
 
 ## Tests of the window
 
@@ -116,7 +173,8 @@ I1119-win2/
 ├── README.md
 ├── bits/       hashes of F and J per case (ref, new, win; relaxed or not; controls), compare.txt, compare_rx.txt
 ├── logs/       status_*.log, mem.log (commit charge every 30 s), commit.log, the build output
+├── graph/      the figure scripts, stage.sh, the SVGs and their tables
 ├── prof/       allocator profiles and their driver output
-├── scripts/    PowerShell, cmd and Python run on win2, and the profile lists prof_a1.txt to prof_a7.txt
+├── scripts/    PowerShell, cmd and Python run on win2, and the profile lists prof_a1.txt to prof_a8.txt
 └── tests/      multidouble's series tests and clippy on each backend
 ```

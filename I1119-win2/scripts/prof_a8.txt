@@ -1,0 +1,7 @@
+# #1119 step 3: the quad-double (4-part) path, which is D 100000's first Jacobian (Newton-Krylov preconditioner, 8 threads, ks 100600): horizon columns on 1 and 4 threads, then the whole 4-part Jacobian on 8 threads; new = rings, win = rings + window; relaxed products
+new|rxq_hz_new_S13_t1|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544 --threads=1 --parts=4 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rxq_hz_new_S13_t4|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544,552,560,568 --threads=4 --parts=4 --out={OUT}|HP_HORIZON_RELAXED=1
+win|rxq_hz_win_S13_t1|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544 --threads=1 --parts=4 --out={OUT}|HP_HORIZON_RELAXED=1
+win|rxq_hz_win_S13_t4|30|ks_memcols.py {RUN}\S13.npz 300,600,1200,2400 --colids=544,552,560,568 --threads=4 --parts=4 --out={OUT}|HP_HORIZON_RELAXED=1
+new|rxq_jac_new_S13_t8|30|ks_mem.py {RUN}\S13.npz 1200,2400 --threads=8 --parts=4 --jac=4 --out={OUT}|HP_HORIZON_RELAXED=1
+win|rxq_jac_win_S13_t8|30|ks_mem.py {RUN}\S13.npz 1200,2400 --threads=8 --parts=4 --jac=4 --out={OUT}|HP_HORIZON_RELAXED=1

@@ -1,0 +1,17 @@
+family                   fit at ks  per thread   shared  KiB/order    one-column check
+relaxed, window               2400        74.2     21.2  ks 4800: measured 92.4 vs model 95.3 (-3.1%); ks 9600: measured 91.2 vs model 95.3 (-4.3%)
+relaxed, no window            2400       108.3     17.3  ks 4800: measured 123.1 vs model 125.6 (-1.9%); ks 9600: measured 123.1 vs model 125.6 (-2.0%); ks 21000: measured 124.8 vs model 125.6 (-0.6%)
+term by term (default)        2400        44.1     16.5  
+
+     ks family                       T=1     T=2     T=4     T=8    T=16    T=32   GiB; largest T under win2 80 GB, dh610 50 GB
+  51000 relaxed, window              4.6     8.2    15.5    29.9    58.8   116.5   21, 13
+  51000 relaxed, no window           6.1    11.4    21.9    43.0    85.1   169.4   15, 9
+  51000 term by term (default)       2.9     5.1     9.4    17.9    35.1    69.4   36, 22
+ 100000 relaxed, window              9.1    16.2    30.3    58.6   115.2   228.4   11, 6
+ 100000 relaxed, no window          12.0    22.3    43.0    84.3   166.9   332.2   7, 4
+ 100000 term by term (default)       5.8    10.0    18.4    35.2    68.8   136.1   18, 11
+ 190000 relaxed, window             17.3    30.7    57.6   111.4   218.9   434.0   5, 3
+ 190000 relaxed, no window          22.8    42.4    81.6   160.1   317.1   631.2   3, 2
+ 190000 term by term (default)      11.0    19.0    34.9    66.9   130.8   258.5   9, 5
+
+wrote ./mem_vs_threads.svg and mem_per_order.svg
