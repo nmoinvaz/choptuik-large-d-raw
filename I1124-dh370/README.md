@@ -185,3 +185,52 @@ setting is `OPENBLAS_NUM_THREADS=1`. The chain was stopped after `spd_base2` and
 The same base took 1602.8 s (`base/`), 1694.6 s and 2326.0 s: the wall time follows the load of Corona's jobs on the 12
 hardware threads (this unit runs at nice 10), while user CPU stays within 3.5%. A single wall-time ratio on this machine is
 not a measurement; `a`'s sys CPU rises by 100 s (four rayon scopes per order wake sleeping workers).
+
+## Change B: a spin-then-park team and per-lane residual closures (`ab6666/`, `ab100k/`, `bits/team*`)
+
+`wip/i1124-team` (hp `31b4d003`, multidouble `wip/i1124-lane` at `280e695d`) runs the horizon's five sum phases and the per-lane
+closures of `ssolve`/`psolve` on a team of `HP_TEAM` threads that spin up to 300 us (`HP_TEAM_SPIN_US`) after a job and then park,
+instead of rayon scopes (`hp/src/team.rs`; `Relaxed::sum_lane`, `DMat::apply_lane`). Each job is one lane vector, so the bits equal
+the serial ones. `HP_TEAM=1` turns it on, `HP_TEAM=0` (the default) leaves the base's paths; `HP_TRACE=<file>` adds the
+accumulators (`hz_sum`, `hz_ssolve`, `hz_psolve`, `hz_step_scope`, `hz_step_serial`, `hz_apply`, `hz_dtau`). Built at 4 jobs
+(`build_team/`). Environment: `HP_EXACT_RECIP=1 HP_EXACT_DMAT=1 HP_HORIZON_RELAXED=1 OPENBLAS_NUM_THREADS=1`, nice 10, 8 threads.
+Radcaseb jobs ran beside every run; the load log is `*.load.log`.
+
+Bits (`bits/{base,team0,team}_small.*`, `bits/cmp_team*_small.txt`, `bits_check.py cmp`): `residual_s` (od and qd) and the qd
+Jacobian's horizon rows at 6 columns, with the one-ulp control, at D 1291 (ks 2354) and D 6666 (ks 7300): the clean hashes of
+`HP_TEAM=1` and `HP_TEAM=0` equal the base's, all controls differ. The D 6666 octo residual's 8 parts hash the same in all six
+runs below, and the D 100000 gated state's 8 parts hash `0a9939625ea2b18c 7da5396a93970298 6ac73dcdf70843dd 0f1a8b1d1803934c
+9a0c2a55b4550336 18a178edab11fdc0 07b65ea1d0c1dd16 fe180a3ee4f220a9` in all six runs of the chain.
+
+### D 6666, ks 7300 (`ab6666/a_*`)
+
+| run | residual | user CPU | sys CPU | peak RSS | load (1 min): mean, range |
+|---|---|---|---|---|---|
+| base1 | 85.13 s | 333.1 s | 0.71 s | 736 MiB | 5.7, 4.6 to 6.7 |
+| base2 | 83.57 s | 324.4 s | 0.66 s | 726 MiB | 8.8, 8.2 to 9.4 |
+| `HP_TEAM=0` | 69.15 s | 351.5 s | 6.03 s | 740 MiB | 9.2, 8.9 to 9.6 |
+| `HP_TEAM=1` | 52.21 s | 386.9 s | 1.22 s | 750 MiB | 7.0 |
+| `HP_TEAM=1`, traced | 52.11 s | 388.3 s | 1.21 s | 748 MiB | 8.1 |
+
+### D 100000, ks 100600, 8 parts, 8 threads (`ab100k/p_*`)
+
+Alternating base (hp `3f4ad107`), team (`31b4d003`, `HP_TEAM=1`), 2026-11-30 12:01 UTC on, one unit at a time (`i1124-ab-100k`).
+
+| pair | run | residual | user CPU | sys CPU | peak RSS | load (1 min): mean, max |
+|---|---|---|---|---|---|---|
+| 1 | base1 | 1588.4 s | 7441.0 s | 8.3 s | 8255 MiB | 8.5, 11.6 |
+| 1 | team1 | 1132.6 s | 8472.2 s | 16.9 s | 8245 MiB | 11.5, 12.7 |
+| 2 | base2 | 1599.3 s | 7486.6 s | 8.6 s | 8257 MiB | 8.9, 11.6 |
+| 2 | team2 | 1131.6 s | 8467.0 s | 18.4 s | 8312 MiB | 11.6, 12.9 |
+| 3 | base3 | 1596.3 s | 7468.0 s | 7.8 s | 8265 MiB | 9.0, 11.7 |
+| 3 | team3 | 1133.7 s | 8488.2 s | 16.9 s | 8239 MiB | 11.7, 13.2 |
+
+| pair | wall team / base | user CPU team / base |
+|---|---|---|
+| 1 | 0.713 | 1.139 |
+| 2 | 0.708 | 1.131 |
+| 3 | 0.710 | 1.137 |
+
+Median wall ratio 0.710 against the bar 0.70: **missed** by 0.010 (the bar's time is 1117 s for the base's 1596 s). Peak RSS at most 8312 MiB
+against the bar 9084 MiB: met. Bits: met. The team's runs saw a higher load (11.5 to 11.7 against 8.5 to 9.0 mean): the 4 threads of
+radcaseb's two jobs beside it. sys CPU 8 s to 17 s (the 10x sys CPU of A is gone).

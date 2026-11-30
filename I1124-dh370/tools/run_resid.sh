@@ -1,7 +1,7 @@
 #!/bin/bash
 # #1124: one residual run on dh370. run_resid.sh NAME SITE STATE KS THREADS OUTDIR [ENV=VAL ...]
-# nice 10, HP_HORIZON_RELAXED=1, 8 parts, waits for 18 GB available. Writes OUTDIR/NAME.{log,time,load.log,tl.tsv,env}. Kills the run
-# if available memory falls under 4 GB. The per-thread timeline is read from /proc once a second.
+# nice 10, HP_HORIZON_RELAXED=1, 8 parts, waits for 18 GB available. Writes OUTDIR/NAME.{log,time,load.log,tl.tsv,env}. Stops the unit
+# (UNIT env) if available memory falls under 4 GB. The per-thread timeline is read from /proc once a second.
 set -u
 NAME=$1 SITE=$2 STATE=$3 KS=$4 THR=$5 OUT=$6; shift 6
 R=$HOME/Source/i1124
