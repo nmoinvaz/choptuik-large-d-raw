@@ -436,3 +436,22 @@ D 1e3 and 2000" in the step-1 result. If it fails either check, step 1 at D 2e4 
   2/3. The first Newton step's gain (sum |J^-T e_Delta|) is reported against the x 0.7 runs' 1.2e56 (D 1e3) and
   6.5e66 (D 2e4); the bound criterion needs it at most 1e-27 / max |F| at the floor.
   A_0's truncation at ks 160 (horizon block against ks 120 and 240): D 1e3 9.4e-117 at z 2/3, 4.4e-81 at z 1/2.
+- **Amendment proposed, used only with t5's word.** Recorded 2026-11-30 19:00 UTC, before the ladder state's a = 8 series
+  (ampl_D1000_ladder_a8_b326_K700, ampl_D2000_a8_b326_K1300) were read. In an a = 8 series, A_0's own terms past N do
+  not fall below band 1 at z_J 2/3 on a solution state. A_0's coefficients grow as a^k in t, since z = infinity sits at
+  t = -1/a, so at t_J = 1/19 its terms fall by a t_J = 8/19 per order. On fm0's a = 8 series (ampl_D1000_a8_b326.npz,
+  K 519), `planted/a0tail.py` gives T(k) at z_J 2/3 of 1e-165.58 at N - 60, where (8/19)^k gives 1e-165.0, and
+  1e-179.24 at N - 1, after a rise of 1.5 decades from N - 20 (the recurrence's resonance at k = N). The ladder state's
+  band 1 there is 1e-190.77 (a = 1, 641 bits). So the a = 8 value of B_1(2/3) measures A_0's tail, not band 1, at D 1e3
+  and also at D 2000, where (8/19)^999 is about 1e-375 against a band near 1e-341. As written, the D 1e3 precision check
+  (a = 8 against a = 1 to 1e-6) and inference (i) at both D are therefore expected to fail for that reason. They still
+  run, and they are reported as written.
+  - Proposed: the same measurements on a = 4 series. There A_0 falls by 4/11 per order at z_J 2/3 (1e-219 at N = 499)
+    and by 2/3 at z = 1/2 (1e-88), against a band 1 near 1e-190.8 and 1e-40.6 at D 1e3. Band 1 peaks at order
+    (N - 1)/(1 - t): 548 and 598 at D 1e3 (t 1/11 and 1/6), 1098 and 1198 at D 2000.
+  - Series: K 700 at 326 bits on D1000.npz, and K 1350 at 326 and 213 bits on the D 2000 ladder state. The precision
+    checks are as written, with a = 4 in place of a = 8.
+  - Added check: A_0's term at N - 1 (a0tail.py's T(N - 1)) must be at most 1e-6 of B_1 at each z, or that value is void.
+    It must fire on the a = 8 ladder series at z_J 2/3.
+  - The D 2000 a = 8 213-bit run is dropped: its only use was the a = 8 precision check.
+  - Inference (ii) (hp's H) and everything else stay as written.
