@@ -69,7 +69,7 @@ comparison with the unset rows.
 | S13_j4 | D 1291 | 300, 600 | SAME | SAME | not run |
 | S13_j8_t1 | D 1291 | 300 | SAME | SAME | DIFFER |
 | S66_j2 | D 6666 | 400 | SAME | SAME | not run |
-| S66_j8_t1 | D 6666 | 400 | SAME | pending | not run |
+| S66_j8_t1 | D 6666 | 400 | SAME | SAME | not run |
 
 j0 is the residual alone; j2, j4, j8 add the Jacobian in that many parts. `bits3_*_S13` and `_S66` compare ref, new and
 win columns of the horizon tasks with the controls 53 and 56.
