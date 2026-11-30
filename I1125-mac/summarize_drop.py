@@ -92,15 +92,16 @@ for lk in LAD:
     print("verdict at D >= 896: %s" % v)
     old = load("real_%s_bar_d896.json" % lk)["control"]["cases"]
     om = {(x["D"], x["sign"]): x for x in old}
-    print("| D | sign | class | before | move (E) | max m/B | at D | loo max | check 1 |")
-    print("|---|---|---|---|---|---|---|---|---|")
+    print("| D | sign | class | before | move (E) | E shifted / E | move (shifted E) | max m/B | at D | loo max | check 1 |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|")
     for x in rows:
         o = om[(x["D"], x["sign"])]["cls"]
         if x.get("move") is None:
-            print("| %g | %+d | %s | %s | | | | | |" % (x["D"], x["sign"], x["cls"], o))
+            print("| %g | %+d | %s | %s | | | | | | | |" % (x["D"], x["sign"], x["cls"], o))
         else:
-            print("| %g | %+d | %s | %s | %+.2f | %.2f | %g | %.2f | %.2f |" % (
-                x["D"], x["sign"], x["cls"], o, x["move_in_E"], x["drop_ratio"], x["drop_at"] or 0, x["loo_max"], x["check1"]))
+            print("| %g | %+d | %s | %s | %+.2f | %.2f | %+.2f | %.2f | %g | %.2f | %.2f |" % (
+                x["D"], x["sign"], x["cls"], o, x["move_in_E"], x["Et_shift"] / r["Et"], x["move_in_Es"], x["drop_ratio"],
+                x["drop_at"] or 0, x["loo_max"], x["check1"]))
     mo = [x for x in rows if om[(x["D"], x["sign"])]["cls"] == "moved only"]
     caught = [x for x in mo if x["cls"] == "drop-one move"]
     print("the %d cases that were moved only before: caught by the drop-one move %d; moved only still %d (%s)" % (
@@ -120,3 +121,39 @@ for lk in LAD:
         len(rows) - bad, len(rows)))
     print("the drop-one move m_i / B_i at its largest, per case, by D (moved-only before): %s" % ", ".join(
         "%g%+d: %.2f at %g" % (x["D"], x["sign"], x["drop_ratio"], x["drop_at"] or 0) for x in mo))
+    print("the shifted fit's own E against the unshifted one, over the moved-only cases: %.2f to %.2f; the move in units of "
+          "the shifted fit's own E: %.2f to %.2f" % (min(x["Et_shift"] for x in mo) / r["Et"], max(x["Et_shift"] for x in mo) / r["Et"],
+                                                    min(abs(x["move_in_Es"]) for x in mo), max(abs(x["move_in_Es"]) for x in mo)))
+
+print("\n## Is the shifted quote's own E enough? Cases at D >= 896 with a quote, the move in units of the shifted fit's own E")
+for lk in LAD:
+    r = load("real_%s_drop.json" % lk)
+    rows = [x for x in r["control"]["cases"] if x["D"] >= 896 and x.get("move") is not None]
+    over = [x for x in rows if abs(x["move_in_Es"]) > 1]
+    print("%s: %d quoted cases at D >= 896; |move| > the shifted fit's own E in %d: %s; largest |move| / shifted E %.2f; "
+          "of those, moved only before: %d" % (
+              lk, len(rows), len(over), ", ".join("%g %+d: %.2f (class %s, max m/B %.2f)" % (
+                  x["D"], x["sign"], abs(x["move_in_Es"]), x["cls"], x["drop_ratio"]) for x in over) or "none",
+              max(abs(x["move_in_Es"]) for x in rows), sum(1 for x in over if x["cls"] == "moved only")))
+
+print("\n## Cost of catching the moved-only cases by a lower drop-one bar")
+print("For each moved-only case the drop-one move at its own point, |m_i| (units of the shifted fit's E), and the share of "
+      "calibration seeds (counted seeds of each truth) with |m_i| above it at that point; a bar at |m_i| would fire on them.")
+for lk in LAD:
+    r = load("real_%s_drop.json" % lk)
+    d = load("dropbar_%s.json" % lk)
+    pts = d["points"]
+    print("\n### %s" % lk)
+    print("| case | class | |m_i| own point | " + " | ".join("%s above" % k for k in TR) + " | B_i |")
+    print("|---|---|---|" + "---|" * (len(TR) + 1))
+    for x in r["control"]["cases"]:
+        if x["cls"] != "moved only":
+            continue
+        key = "%g" % x["D"]
+        m = abs(x["drop"][key])
+        pi = pts.index(x["D"])
+        cells = []
+        for k in TR:
+            rows = [q for q in d["truths"][k]["m"] if q is not None and q[pi] is not None]
+            cells.append("%d of %d" % (sum(1 for q in rows if abs(q[pi]) > m), len(rows)))
+        print("| %g %+d | %s | %.3f | %s | %.2g |" % (x["D"], x["sign"], x["cls"], m, " | ".join(cells), d["bars"][key]))

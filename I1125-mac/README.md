@@ -190,6 +190,24 @@ E = Ft x max(h, s)), the largest 99.9th percentile over T1-T5 rounded up to two 
 False alarms on the calibration seeds with these bars: x20 13 of 9943 seeds (0.13%) have some |m_i| > B_i and 122
 (1.2%) have a drop-one fit that quotes nothing; x21 23 of 9945 (0.23%) and 84 (0.84%). By the rule above an unquoted
 drop-one fit is a fire in the real check, so the check's false-alarm rate per ladder is about 1.3% and 1.1%, mostly from
-the unquoted channel. The bars are heavy-tailed: the 99.9th percentile is the third largest of about 2000, and single seeds
+the unquoted channel. The bars are heavy-tailed: the 99.9th percentile is the second or third largest of about 2000, and single seeds
 reach 10-16 E at x20 and 150 E at D 20000 of x21 (a selection that switches between the whole and the drop-one fit, or a
 small E). The bars were not adjusted. Next: the unshifted records against them, then the shifts.
+
+### Drop-one move check: results (2026-11-30 07:01 UTC by the clock)
+
+Code 56f8f189 (wip/i1125-fit), runs `p7drop_runs.sh` (exit 0 for x20 and x21), tables `summary_drop.md` and
+`summary_drop_calib.md` by `summarize_drop.py`. The unshifted records pass the check (x20 max m / B 0.005, x21 0.014).
+Of the 20 cases that were moved only (10 per ladder), the drop-one move catches **none**: the largest m / B is 0.16 (x20)
+and 0.48 (x21) against a bar of 1. A bar low enough to catch them (|m_i| of the case, 0.19-1.26 E) fires on 0.4% to 43% of
+the planted seeds at that point (the table "Cost of catching" in `summary_drop.md`). The class table is that of the
+leave-one-out rerun with moved only unchanged: x20 no quote 16, moved only 10, not fired 14; x21 no quote 14, check 2 2,
+moved only 10, not fired 16; the move, leave-one-out max, check 1 and forward max of all 82 cases agree with that run.
+Verdicts at D >= 896 by the written rule: x20 WATCH, x21 BAD (the two D 20000 cases, 0.8 E, inside the bar).
+
+What the shift does to the quote's own E (recorded in each case from 56f8f189): with a point moved by 10 sigma the shifted
+fit's E is 1.9 to 48 times the unshifted E (h, the candidates' spread, grows), so the drop-one moves, taken in units of that
+E, are 0.19 to 1.26 of it. Against the shifted fit's own E, |move| exceeds 1 in two of the 24 quoted cases at D >= 896:
+x20 D 8000 +10 sigma (1.19) and x21 D 8000 -10 sigma (1.26). The forward check's fires on 16 of the 20 moved-only cases
+come from forward fits that quote nothing; its z stays under 3.9, and unshifted planted seeds also have unrun forward fits
+(T2: all 20 of 20 at D 4000-5555), so it does not detect them.
