@@ -1,0 +1,1711 @@
+{
+ "probes": {
+  "probe_dd_add": {
+   "functions": 2,
+   "insts": 410,
+   "lane": 0,
+   "arith": 8,
+   "md": 1,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 317,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Add>::add",
+     8
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::simd::best",
+     1
+    ]
+   ],
+   "root_insts": 317,
+   "largest": [
+    [
+     "_probe_dd_add",
+     317,
+     ""
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Add>::add",
+     93,
+     ""
+    ]
+   ]
+  },
+  "probe_dd_add_native": {
+   "functions": 1,
+   "insts": 148,
+   "lane": 0,
+   "arith": 0,
+   "md": 0,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 148,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [],
+   "root_insts": 148,
+   "largest": [
+    [
+     "_probe_dd_add_native",
+     148,
+     ""
+    ]
+   ]
+  },
+  "probe_dd_div": {
+   "functions": 4,
+   "insts": 1017,
+   "lane": 0,
+   "arith": 18,
+   "md": 1,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 394,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     16
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Add>::add",
+     2
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::simd::best",
+     1
+    ]
+   ],
+   "root_insts": 394,
+   "largest": [
+    [
+     "_probe_dd_div",
+     394,
+     ""
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     321,
+     ""
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     209,
+     ""
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Add>::add",
+     93,
+     ""
+    ]
+   ]
+  },
+  "probe_dd_div_native": {
+   "functions": 2,
+   "insts": 550,
+   "lane": 0,
+   "arith": 8,
+   "md": 0,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 321,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     8
+    ]
+   ],
+   "md_by_target": [],
+   "root_insts": 229,
+   "largest": [
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     321,
+     ""
+    ],
+    [
+     "_probe_dd_div_native",
+     229,
+     ""
+    ]
+   ]
+  },
+  "probe_dd_mul": {
+   "functions": 1,
+   "insts": 560,
+   "lane": 0,
+   "arith": 0,
+   "md": 1,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 560,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::simd::best",
+     1
+    ]
+   ],
+   "root_insts": 560,
+   "largest": [
+    [
+     "_probe_dd_mul",
+     560,
+     ""
+    ]
+   ]
+  },
+  "probe_dd_mul_native": {
+   "functions": 1,
+   "insts": 313,
+   "lane": 0,
+   "arith": 0,
+   "md": 0,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 313,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [],
+   "root_insts": 313,
+   "largest": [
+    [
+     "_probe_dd_mul_native",
+     313,
+     ""
+    ]
+   ]
+  },
+  "probe_du_mul": {
+   "functions": 1,
+   "insts": 584,
+   "lane": 0,
+   "arith": 0,
+   "md": 1,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 584,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::simd::best",
+     1
+    ]
+   ],
+   "root_insts": 584,
+   "largest": [
+    [
+     "_probe_du_mul",
+     584,
+     ""
+    ]
+   ]
+  },
+  "probe_du_mul_native": {
+   "functions": 1,
+   "insts": 331,
+   "lane": 0,
+   "arith": 0,
+   "md": 0,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 331,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [],
+   "root_insts": 331,
+   "largest": [
+    [
+     "_probe_du_mul_native",
+     331,
+     ""
+    ]
+   ]
+  },
+  "probe_jet_mul": {
+   "functions": 1,
+   "insts": 1761,
+   "lane": 0,
+   "arith": 0,
+   "md": 1,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 1761,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::simd::best",
+     1
+    ]
+   ],
+   "root_insts": 1761,
+   "largest": [
+    [
+     "_probe_jet_mul",
+     1761,
+     ""
+    ]
+   ]
+  },
+  "probe_jet_mul_native": {
+   "functions": 1,
+   "insts": 818,
+   "lane": 0,
+   "arith": 0,
+   "md": 0,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 818,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [],
+   "root_insts": 818,
+   "largest": [
+    [
+     "_probe_jet_mul_native",
+     818,
+     ""
+    ]
+   ]
+  },
+  "probe_od_add": {
+   "functions": 5,
+   "insts": 4687,
+   "lane": 0,
+   "arith": 0,
+   "md": 12,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 1162,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+     9
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     2
+    ],
+    [
+     "multidouble::simd::best",
+     1
+    ]
+   ],
+   "root_insts": 957,
+   "largest": [
+    [
+     "idouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+     1162,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     1089,
+     ""
+    ],
+    [
+     "_probe_od_add",
+     957,
+     ""
+    ],
+    [
+     "idouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+     773,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     706,
+     ""
+    ]
+   ]
+  },
+  "probe_od_add_native": {
+   "functions": 3,
+   "insts": 2273,
+   "lane": 0,
+   "arith": 0,
+   "md": 2,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 1089,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     2
+    ]
+   ],
+   "root_insts": 478,
+   "largest": [
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     1089,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     706,
+     ""
+    ],
+    [
+     "_probe_od_add_native",
+     478,
+     ""
+    ]
+   ]
+  },
+  "probe_od_mul": {
+   "functions": 5,
+   "insts": 14140,
+   "lane": 0,
+   "arith": 0,
+   "md": 19,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 6067,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+     16
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     2
+    ],
+    [
+     "multidouble::simd::best",
+     1
+    ]
+   ],
+   "root_insts": 965,
+   "largest": [
+    [
+     "idouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+     6067,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     5629,
+     ""
+    ],
+    [
+     "_probe_od_mul",
+     965,
+     ""
+    ],
+    [
+     "idouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+     773,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     706,
+     ""
+    ]
+   ]
+  },
+  "probe_od_mul_native": {
+   "functions": 3,
+   "insts": 6796,
+   "lane": 0,
+   "arith": 0,
+   "md": 2,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 5629,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     2
+    ]
+   ],
+   "root_insts": 461,
+   "largest": [
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     5629,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     706,
+     ""
+    ],
+    [
+     "_probe_od_mul_native",
+     461,
+     ""
+    ]
+   ]
+  },
+  "probe_od_sqrt": {
+   "functions": 10,
+   "insts": 19748,
+   "lane": 0,
+   "arith": 1,
+   "md": 49,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 6067,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "multidouble::od::alg::sqrt",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     24
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+     24
+    ],
+    [
+     "multidouble::simd::best",
+     1
+    ]
+   ],
+   "root_insts": 2424,
+   "largest": [
+    [
+     "idouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+     6067,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     5629,
+     ""
+    ],
+    [
+     "_probe_od_sqrt",
+     2424,
+     ""
+    ],
+    [
+     "multidouble::od::alg::sqrt",
+     1405,
+     ""
+    ],
+    [
+     "idouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+     1162,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     1089,
+     ""
+    ]
+   ]
+  },
+  "probe_od_sqrt_native": {
+   "functions": 6,
+   "insts": 9343,
+   "lane": 0,
+   "arith": 1,
+   "md": 24,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 5629,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "multidouble::od::alg::sqrt",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     24
+    ]
+   ],
+   "root_insts": 276,
+   "largest": [
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     5629,
+     ""
+    ],
+    [
+     "multidouble::od::alg::sqrt",
+     1405,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     1089,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     706,
+     ""
+    ],
+    [
+     "_probe_od_sqrt_native",
+     276,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     238,
+     ""
+    ]
+   ]
+  },
+  "probe_ojet_mul": {
+   "functions": 10,
+   "insts": 15751,
+   "lane": 0,
+   "arith": 1,
+   "md": 23,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 6067,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "<multidouble::jet::OJet<S,_> as core::ops::arith::Mul>::mul",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     11
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+     11
+    ],
+    [
+     "multidouble::simd::best",
+     1
+    ]
+   ],
+   "root_insts": 1294,
+   "largest": [
+    [
+     "idouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+     6067,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     5629,
+     ""
+    ],
+    [
+     "_probe_ojet_mul",
+     1294,
+     ""
+    ],
+    [
+     "idouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+     773,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     706,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     269,
+     ""
+    ]
+   ]
+  },
+  "probe_ojet_mul_native": {
+   "functions": 6,
+   "insts": 7588,
+   "lane": 0,
+   "arith": 1,
+   "md": 11,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 5629,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "<multidouble::jet::OJet<S,_> as core::ops::arith::Mul>::mul",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     11
+    ]
+   ],
+   "root_insts": 495,
+   "largest": [
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     5629,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     706,
+     ""
+    ],
+    [
+     "_probe_ojet_mul_native",
+     495,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     269,
+     ""
+    ],
+    [
+     "<multidouble::jet::OJet<S,_> as core::ops::arith::Mul>::mul",
+     251,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     238,
+     ""
+    ]
+   ]
+  },
+  "probe_ou_mul": {
+   "functions": 10,
+   "insts": 16532,
+   "lane": 0,
+   "arith": 4,
+   "md": 31,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 6067,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "<multidouble::dual::Ou<S> as core::ops::arith::Mul>::mul",
+     4
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     15
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+     15
+    ],
+    [
+     "multidouble::simd::best",
+     1
+    ]
+   ],
+   "root_insts": 2142,
+   "largest": [
+    [
+     "idouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+     6067,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     5629,
+     ""
+    ],
+    [
+     "_probe_ou_mul",
+     2142,
+     ""
+    ],
+    [
+     "idouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+     773,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     706,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     269,
+     ""
+    ]
+   ]
+  },
+  "probe_ou_mul_native": {
+   "functions": 6,
+   "insts": 8222,
+   "lane": 0,
+   "arith": 4,
+   "md": 15,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 5629,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "<multidouble::dual::Ou<S> as core::ops::arith::Mul>::mul",
+     4
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     15
+    ]
+   ],
+   "root_insts": 1196,
+   "largest": [
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     5629,
+     ""
+    ],
+    [
+     "_probe_ou_mul_native",
+     1196,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     706,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     269,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+     238,
+     ""
+    ],
+    [
+     "<multidouble::dual::Ou<S> as core::ops::arith::Mul>::mul",
+     184,
+     ""
+    ]
+   ]
+  },
+  "probe_qd_add": {
+   "functions": 4,
+   "insts": 2404,
+   "lane": 0,
+   "arith": 0,
+   "md": 18,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 814,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     9
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     8
+    ],
+    [
+     "multidouble::simd::best",
+     1
+    ]
+   ],
+   "root_insts": 672,
+   "largest": [
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     814,
+     ""
+    ],
+    [
+     "_probe_qd_add",
+     672,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     622,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     296,
+     ""
+    ]
+   ]
+  },
+  "probe_qd_add_native": {
+   "functions": 2,
+   "insts": 1027,
+   "lane": 0,
+   "arith": 0,
+   "md": 8,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 622,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     8
+    ]
+   ],
+   "root_insts": 405,
+   "largest": [
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     622,
+     ""
+    ],
+    [
+     "_probe_qd_add_native",
+     405,
+     ""
+    ]
+   ]
+  },
+  "probe_qd_div": {
+   "functions": 6,
+   "insts": 4294,
+   "lane": 0,
+   "arith": 0,
+   "md": 15,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 1776,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     8
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     6
+    ],
+    [
+     "multidouble::simd::best",
+     1
+    ]
+   ],
+   "root_insts": 1776,
+   "largest": [
+    [
+     "_probe_qd_div",
+     1776,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     814,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     622,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     546,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     296,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     240,
+     ""
+    ]
+   ]
+  },
+  "probe_qd_div_native": {
+   "functions": 3,
+   "insts": 1828,
+   "lane": 0,
+   "arith": 0,
+   "md": 6,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 660,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     6
+    ]
+   ],
+   "root_insts": 660,
+   "largest": [
+    [
+     "_probe_qd_div_native",
+     660,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     622,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     546,
+     ""
+    ]
+   ]
+  },
+  "probe_qd_mul": {
+   "functions": 4,
+   "insts": 2830,
+   "lane": 0,
+   "arith": 0,
+   "md": 18,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 823,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     9
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     8
+    ],
+    [
+     "multidouble::simd::best",
+     1
+    ]
+   ],
+   "root_insts": 672,
+   "largest": [
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     823,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     814,
+     ""
+    ],
+    [
+     "_probe_qd_mul",
+     672,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     521,
+     ""
+    ]
+   ]
+  },
+  "probe_qd_mul_native": {
+   "functions": 2,
+   "insts": 1228,
+   "lane": 0,
+   "arith": 0,
+   "md": 8,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 823,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     8
+    ]
+   ],
+   "root_insts": 405,
+   "largest": [
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     823,
+     ""
+    ],
+    [
+     "_probe_qd_mul_native",
+     405,
+     ""
+    ]
+   ]
+  },
+  "probe_qd_sqrt": {
+   "functions": 10,
+   "insts": 6018,
+   "lane": 0,
+   "arith": 4,
+   "md": 10,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 3075,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     2
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Add>::add",
+     2
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     6
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     2
+    ],
+    [
+     "multidouble::simd::best",
+     1
+    ],
+    [
+     "multidouble::simd::run_on",
+     1
+    ]
+   ],
+   "root_insts": 11,
+   "largest": [
+    [
+     "multidouble::simd::run_on",
+     3075,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     814,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     622,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     443,
+     ""
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     321,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     296,
+     ""
+    ]
+   ]
+  },
+  "probe_qd_sqrt_native": {
+   "functions": 4,
+   "insts": 2985,
+   "lane": 0,
+   "arith": 1,
+   "md": 2,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 1599,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     2
+    ]
+   ],
+   "root_insts": 1599,
+   "largest": [
+    [
+     "_probe_qd_sqrt_native",
+     1599,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     622,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     443,
+     ""
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     321,
+     ""
+    ]
+   ]
+  },
+  "probe_qjet_mul": {
+   "functions": 8,
+   "insts": 6444,
+   "lane": 0,
+   "arith": 2,
+   "md": 10,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 2868,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     2
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     5
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     4
+    ],
+    [
+     "multidouble::simd::best",
+     1
+    ]
+   ],
+   "root_insts": 2868,
+   "largest": [
+    [
+     "_probe_qjet_mul",
+     2868,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     814,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     671,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     642,
+     ""
+    ],
+    [
+     "core::array::try_from_fn",
+     452,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     443,
+     ""
+    ]
+   ]
+  },
+  "probe_qjet_mul_native": {
+   "functions": 5,
+   "insts": 2607,
+   "lane": 0,
+   "arith": 1,
+   "md": 4,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 671,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     4
+    ]
+   ],
+   "root_insts": 621,
+   "largest": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     671,
+     ""
+    ],
+    [
+     "_probe_qjet_mul_native",
+     621,
+     ""
+    ],
+    [
+     "core::array::try_from_fn",
+     452,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     443,
+     ""
+    ],
+    [
+     "core::array::try_from_fn",
+     420,
+     ""
+    ]
+   ]
+  },
+  "probe_qu_mul": {
+   "functions": 8,
+   "insts": 4924,
+   "lane": 0,
+   "arith": 4,
+   "md": 13,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 876,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     4
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     7
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     5
+    ],
+    [
+     "multidouble::simd::best",
+     1
+    ]
+   ],
+   "root_insts": 876,
+   "largest": [
+    [
+     "_probe_qu_mul",
+     876,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     823,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     814,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     671,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     642,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     521,
+     ""
+    ]
+   ]
+  },
+  "probe_qu_mul_native": {
+   "functions": 4,
+   "insts": 2339,
+   "lane": 0,
+   "arith": 2,
+   "md": 5,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 823,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     2
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     5
+    ]
+   ],
+   "root_insts": 402,
+   "largest": [
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     823,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     671,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+     443,
+     ""
+    ],
+    [
+     "_probe_qu_mul_native",
+     402,
+     ""
+    ]
+   ]
+  }
+ },
+ "lib": {
+  "functions": 590,
+  "insts": 165465,
+  "lane": 0,
+  "arith": 436,
+  "md": 243,
+  "ymm_funcs": 0,
+  "zmm_funcs": 0,
+  "max_ymm": 0,
+  "max_zmm": 0,
+  "max_insts": 9783,
+  "lane_by_target": [],
+  "arith_by_target": [
+   [
+    "multidouble::od::renorm_scalar",
+    28
+   ],
+   [
+    "multidouble::qd::QD::sloppy_mul",
+    21
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Neon>>>>>",
+    20
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Portable>>>>>",
+    20
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dd::DD>>>>",
+    20
+   ],
+   [
+    "multidouble::qd::QD::sloppy_add",
+    18
+   ],
+   [
+    "multidouble::trig::sin_cos_r",
+    18
+   ],
+   [
+    "multidouble::exact::DecRat::round",
+    12
+   ],
+   [
+    "multidouble::exact::DecRat::sub_f64",
+    12
+   ],
+   [
+    "multidouble::trig::reduce_fast_k",
+    12
+   ],
+   [
+    "multidouble::trig::Acc::round",
+    10
+   ],
+   [
+    "multidouble::od::alg::div",
+    9
+   ]
+  ],
+  "md_by_target": [
+   [
+    "multidouble::simd::best",
+    26
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+    19
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+    14
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+    12
+   ],
+   [
+    "multidouble::linalg::pivot_search",
+    12
+   ],
+   [
+    "multidouble::simd::run_on",
+    10
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+    9
+   ],
+   [
+    "core::ptr::drop_in_place<multidouble::linalg::clu_dense_on<multidouble::simd::backend::Neon>::{{closure}}>",
+    9
+   ],
+   [
+    "multidouble::linalg::od_axpy_rows",
+    8
+   ],
+   [
+    "multidouble::linalg::axpy_rows",
+    8
+   ],
+   [
+    "multidouble::linalg::StaircaseLu::solve_many_on::{{closure}}::{{closure}}",
+    6
+   ],
+   [
+    "multidouble::linalg::DDLu::solve_many_on::{{closure}}::{{closure}}",
+    6
+   ]
+  ]
+ },
+ "all": {
+  "functions": 902,
+  "insts": 232175,
+  "lane": 0,
+  "arith": 500,
+  "md": 597,
+  "ymm_funcs": 0,
+  "zmm_funcs": 0,
+  "max_ymm": 0,
+  "max_zmm": 0,
+  "max_insts": 9783,
+  "lane_by_target": [],
+  "arith_by_target": [
+   [
+    "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+    33
+   ],
+   [
+    "multidouble::od::renorm_scalar",
+    28
+   ],
+   [
+    "multidouble::qd::QD::sloppy_mul",
+    21
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Neon>>>>>",
+    20
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Portable>>>>>",
+    20
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dd::DD>>>>",
+    20
+   ],
+   [
+    "multidouble::qd::QD::sloppy_add",
+    18
+   ],
+   [
+    "multidouble::trig::sin_cos_r",
+    18
+   ],
+   [
+    "multidouble::exact::DecRat::round",
+    12
+   ],
+   [
+    "multidouble::exact::DecRat::sub_f64",
+    12
+   ],
+   [
+    "multidouble::trig::reduce_fast_k",
+    12
+   ],
+   [
+    "multidouble::qv::QDotAcc<S>::plus_prod",
+    12
+   ]
+  ],
+  "md_by_target": [
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+    84
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+    79
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+    73
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+    53
+   ],
+   [
+    "multidouble::series::parts_of",
+    48
+   ],
+   [
+    "multidouble::simd::best",
+    42
+   ],
+   [
+    "multidouble::series::plan",
+    15
+   ],
+   [
+    "multidouble::linalg::pivot_search",
+    12
+   ],
+   [
+    "multidouble::series::load",
+    12
+   ],
+   [
+    "multidouble::simd::run_on",
+    11
+   ],
+   [
+    "core::ptr::drop_in_place<multidouble::linalg::clu_dense_on<multidouble::simd::backend::Neon>::{{closure}}>",
+    9
+   ],
+   [
+    "multidouble::linalg::od_axpy_rows",
+    8
+   ]
+  ]
+ }
+}

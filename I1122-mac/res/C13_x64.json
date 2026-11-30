@@ -1,0 +1,3683 @@
+{
+ "probes": {
+  "probe_dd_add": {
+   "functions": 10,
+   "insts": 1983,
+   "lane": 60,
+   "arith": 24,
+   "md": 2,
+   "ymm_funcs": 3,
+   "zmm_funcs": 3,
+   "max_ymm": 246,
+   "max_zmm": 172,
+   "max_insts": 528,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx::_mm256_sub_pd",
+     24
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_add_pd",
+     16
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_sub_pd",
+     12
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_add_pd",
+     8
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Add>::add",
+     24
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     1
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     1
+    ]
+   ],
+   "root_insts": 482,
+   "largest": [
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Add>::add",
+     528,
+     ""
+    ],
+    [
+     "probe_dd_add",
+     482,
+     ""
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Add>::add",
+     398,
+     ""
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     246,
+     "ymm"
+    ],
+    [
+     "e::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     172,
+     "zmm"
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Add>::add",
+     137,
+     ""
+    ]
+   ]
+  },
+  "probe_dd_add_native": {
+   "functions": 1,
+   "insts": 218,
+   "lane": 0,
+   "arith": 0,
+   "md": 0,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 218,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [],
+   "root_insts": 218,
+   "largest": [
+    [
+     "probe_dd_add_native",
+     218,
+     ""
+    ]
+   ]
+  },
+  "probe_dd_div": {
+   "functions": 32,
+   "insts": 5101,
+   "lane": 162,
+   "arith": 42,
+   "md": 2,
+   "ymm_funcs": 10,
+   "zmm_funcs": 12,
+   "max_ymm": 246,
+   "max_zmm": 172,
+   "max_insts": 799,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx::_mm256_sub_pd",
+     44
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_add_pd",
+     30
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_sub_pd",
+     24
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_add_pd",
+     17
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_div_pd",
+     6
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_castpd_si512",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_set1_epi64",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_xor_si512",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_castsi512_pd",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_xor_pd",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_div_pd",
+     3
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_mul_pd",
+     2
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     32
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Add>::add",
+     6
+    ],
+    [
+     "multidouble::dv::DV<S>::mul_v",
+     2
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Neg>::neg",
+     2
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     1
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     1
+    ]
+   ],
+   "root_insts": 634,
+   "largest": [
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     799,
+     ""
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     760,
+     ""
+    ],
+    [
+     "probe_dd_div",
+     634,
+     ""
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Add>::add",
+     528,
+     ""
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     511,
+     ""
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     490,
+     ""
+    ]
+   ]
+  },
+  "probe_dd_div_native": {
+   "functions": 2,
+   "insts": 1177,
+   "lane": 0,
+   "arith": 8,
+   "md": 0,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 799,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     8
+    ]
+   ],
+   "md_by_target": [],
+   "root_insts": 378,
+   "largest": [
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     799,
+     ""
+    ],
+    [
+     "probe_dd_div_native",
+     378,
+     ""
+    ]
+   ]
+  },
+  "probe_dd_mul": {
+   "functions": 9,
+   "insts": 1241,
+   "lane": 14,
+   "arith": 8,
+   "md": 2,
+   "ymm_funcs": 6,
+   "zmm_funcs": 1,
+   "max_ymm": 246,
+   "max_zmm": 107,
+   "max_insts": 610,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::fma::_mm256_fmadd_pd",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_sub_pd",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_mul_pd",
+     2
+    ],
+    [
+     "core::core_arch::x86::fma::_mm256_fmsub_pd",
+     2
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_add_pd",
+     2
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Mul>::mul",
+     8
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     1
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     1
+    ]
+   ],
+   "root_insts": 610,
+   "largest": [
+    [
+     "probe_dd_mul",
+     610,
+     ""
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Mul>::mul",
+     251,
+     ""
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     246,
+     "ymm"
+    ],
+    [
+     "e::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     107,
+     "zmm"
+    ],
+    [
+     "core::core_arch::x86::fma::_mm256_fmsub_pd",
+     6,
+     "ymm"
+    ],
+    [
+     "core::core_arch::x86::fma::_mm256_fmadd_pd",
+     6,
+     "ymm"
+    ]
+   ]
+  },
+  "probe_dd_mul_native": {
+   "functions": 1,
+   "insts": 315,
+   "lane": 0,
+   "arith": 0,
+   "md": 0,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 315,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [],
+   "root_insts": 315,
+   "largest": [
+    [
+     "probe_dd_mul_native",
+     315,
+     ""
+    ]
+   ]
+  },
+  "probe_du_mul": {
+   "functions": 19,
+   "insts": 3867,
+   "lane": 65,
+   "arith": 14,
+   "md": 2,
+   "ymm_funcs": 6,
+   "zmm_funcs": 7,
+   "max_ymm": 220,
+   "max_zmm": 137,
+   "max_insts": 1300,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx::_mm256_sub_pd",
+     12
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_sub_pd",
+     10
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_add_pd",
+     10
+    ],
+    [
+     "core::core_arch::x86::fma::_mm256_fmadd_pd",
+     8
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_add_pd",
+     7
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_fmadd_pd",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_mul_pd",
+     4
+    ],
+    [
+     "core::core_arch::x86::fma::_mm256_fmsub_pd",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_mul_pd",
+     2
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_fmsub_pd",
+     2
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_setzero_pd",
+     2
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "<multidouble::dual::Du<S> as core::ops::arith::Mul>::mul",
+     9
+    ],
+    [
+     "multidouble::dv::DDotAcc<S>::add_prod",
+     4
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Mul>::mul",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     1
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     1
+    ]
+   ],
+   "root_insts": 1300,
+   "largest": [
+    [
+     "probe_du_mul",
+     1300,
+     ""
+    ],
+    [
+     "<multidouble::dual::Du<S> as core::ops::arith::Mul>::mul",
+     828,
+     ""
+    ],
+    [
+     "<multidouble::dual::Du<S> as core::ops::arith::Mul>::mul",
+     461,
+     ""
+    ],
+    [
+     "multidouble::dv::DDotAcc<S>::add_prod",
+     355,
+     ""
+    ],
+    [
+     "multidouble::dv::DDotAcc<S>::add_prod",
+     257,
+     ""
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Mul>::mul",
+     251,
+     ""
+    ]
+   ]
+  },
+  "probe_du_mul_native": {
+   "functions": 2,
+   "insts": 1324,
+   "lane": 0,
+   "arith": 8,
+   "md": 0,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 828,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "<multidouble::dual::Du<S> as core::ops::arith::Mul>::mul",
+     8
+    ]
+   ],
+   "md_by_target": [],
+   "root_insts": 496,
+   "largest": [
+    [
+     "<multidouble::dual::Du<S> as core::ops::arith::Mul>::mul",
+     828,
+     ""
+    ],
+    [
+     "probe_du_mul_native",
+     496,
+     ""
+    ]
+   ]
+  },
+  "probe_jet_mul": {
+   "functions": 10,
+   "insts": 3857,
+   "lane": 24,
+   "arith": 1,
+   "md": 2,
+   "ymm_funcs": 6,
+   "zmm_funcs": 1,
+   "max_ymm": 651,
+   "max_zmm": 391,
+   "max_insts": 2012,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx::_mm256_add_pd",
+     8
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_sub_pd",
+     8
+    ],
+    [
+     "core::core_arch::x86::fma::_mm256_fmadd_pd",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_mul_pd",
+     2
+    ],
+    [
+     "core::core_arch::x86::fma::_mm256_fmsub_pd",
+     2
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "multidouble::dv::DDotAcc<S>::add_prod",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     1
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     1
+    ]
+   ],
+   "root_insts": 2012,
+   "largest": [
+    [
+     "probe_jet_mul",
+     2012,
+     ""
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     651,
+     "ymm"
+    ],
+    [
+     "core::array::try_from_fn",
+     421,
+     ""
+    ],
+    [
+     "e::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     391,
+     "zmm"
+    ],
+    [
+     "multidouble::dv::DDotAcc<S>::add_prod",
+     355,
+     ""
+    ],
+    [
+     "core::core_arch::x86::fma::_mm256_fmsub_pd",
+     6,
+     "ymm"
+    ]
+   ]
+  },
+  "probe_jet_mul_native": {
+   "functions": 2,
+   "insts": 1184,
+   "lane": 0,
+   "arith": 0,
+   "md": 0,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 763,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [],
+   "root_insts": 763,
+   "largest": [
+    [
+     "probe_jet_mul_native",
+     763,
+     ""
+    ],
+    [
+     "core::array::try_from_fn",
+     421,
+     ""
+    ]
+   ]
+  },
+  "probe_mullow_dd": {
+   "functions": 92,
+   "insts": 43738,
+   "lane": 675,
+   "arith": 5,
+   "md": 102,
+   "ymm_funcs": 19,
+   "zmm_funcs": 19,
+   "max_ymm": 2005,
+   "max_zmm": 1926,
+   "max_insts": 3142,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::fma::_mm256_fmadd_pd",
+     56
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_add_pd",
+     56
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_sub_pd",
+     54
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_storeu_pd",
+     54
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_set1_pd",
+     50
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_setzero_pd",
+     48
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_mul_pd",
+     46
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_add_pd",
+     36
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_sub_pd",
+     35
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_fmadd_pd",
+     30
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+     29
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_loadu_pd",
+     28
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "<multidouble::dv::DV<S> as multidouble::series::Expansion<S>>::acc_parts",
+     3
+    ],
+    [
+     "multidouble::dv::DDotAcc<S>::add_prod",
+     2
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::series::cost",
+     22
+    ],
+    [
+     "multidouble::series::scale_lanes",
+     16
+    ],
+    [
+     "multidouble::series::direct",
+     12
+    ],
+    [
+     "multidouble::series::exponents",
+     8
+    ],
+    [
+     "multidouble::series::pair",
+     8
+    ],
+    [
+     "multidouble::series::load",
+     8
+    ],
+    [
+     "multidouble::series::mullow_pow2::{{closure}}",
+     4
+    ],
+    [
+     "core::ptr::drop_in_place<core::option::Option<(f64,[i32$u3b$ 8],alloc::vec::Vec<multidouble::series::Block>,alloc::vec::Vec<multidouble::series::Block>)>>",
+     4
+    ],
+    [
+     "multidouble::series::fft_dif",
+     4
+    ],
+    [
+     "multidouble::series::conv",
+     4
+    ],
+    [
+     "multidouble::series::ifft_dit",
+     4
+    ],
+    [
+     "core::ptr::drop_in_place<multidouble::series::Work<multidouble::simd::backend::Avx2>>",
+     1
+    ]
+   ],
+   "root_insts": 2445,
+   "largest": [
+    [
+     "multidouble::series::pair",
+     3142,
+     ""
+    ],
+    [
+     "multidouble::series::pair",
+     3048,
+     ""
+    ],
+    [
+     "probe_mullow_dd",
+     2445,
+     ""
+    ],
+    [
+     "multidouble::series::pair",
+     2129,
+     ""
+    ],
+    [
+     "multidouble::series::pair",
+     2107,
+     ""
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     2005,
+     "ymm"
+    ]
+   ]
+  },
+  "probe_mullow_dd_native": {
+   "functions": 18,
+   "insts": 10979,
+   "lane": 0,
+   "arith": 0,
+   "md": 23,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 2107,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::series::cost",
+     4
+    ],
+    [
+     "multidouble::series::scale_lanes",
+     4
+    ],
+    [
+     "multidouble::series::direct",
+     3
+    ],
+    [
+     "multidouble::series::exponents",
+     2
+    ],
+    [
+     "multidouble::series::pair",
+     2
+    ],
+    [
+     "multidouble::series::load",
+     2
+    ],
+    [
+     "core::ptr::drop_in_place<multidouble::series::Work<multidouble::simd::backend::Sse2>>",
+     1
+    ],
+    [
+     "core::ptr::drop_in_place<core::option::Option<(f64,[i32$u3b$ 8],alloc::vec::Vec<multidouble::series::Block>,alloc::vec::Vec<multidouble::series::Block>)>>",
+     1
+    ],
+    [
+     "multidouble::series::fft_dif",
+     1
+    ],
+    [
+     "multidouble::series::conv",
+     1
+    ],
+    [
+     "multidouble::series::ifft_dit",
+     1
+    ],
+    [
+     "multidouble::series::mullow_pow2",
+     1
+    ]
+   ],
+   "root_insts": 176,
+   "largest": [
+    [
+     "multidouble::series::pair",
+     2107,
+     ""
+    ],
+    [
+     "multidouble::series::mullow_pow2",
+     1885,
+     ""
+    ],
+    [
+     "multidouble::series::conv",
+     1803,
+     ""
+    ],
+    [
+     "multidouble::series::direct",
+     1511,
+     ""
+    ],
+    [
+     "multidouble::series::load",
+     824,
+     ""
+    ],
+    [
+     "multidouble::series::cost",
+     795,
+     ""
+    ]
+   ]
+  },
+  "probe_mullow_od": {
+   "functions": 101,
+   "insts": 49741,
+   "lane": 587,
+   "arith": 6,
+   "md": 113,
+   "ymm_funcs": 23,
+   "zmm_funcs": 22,
+   "max_ymm": 2789,
+   "max_zmm": 2339,
+   "max_insts": 3049,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::fma::_mm256_fmadd_pd",
+     52
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_storeu_pd",
+     50
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_mul_pd",
+     48
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_set1_pd",
+     46
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_setzero_pd",
+     44
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_loadu_pd",
+     38
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_sub_pd",
+     38
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_add_pd",
+     36
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+     27
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_fmadd_pd",
+     26
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_mul_pd",
+     24
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_setzero_pd",
+     22
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "multidouble::ov::OV<S>::load",
+     4
+    ],
+    [
+     "multidouble::ov::OV<S>::store",
+     2
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::series::cost",
+     22
+    ],
+    [
+     "multidouble::series::scale_lanes",
+     16
+    ],
+    [
+     "multidouble::series::direct",
+     12
+    ],
+    [
+     "multidouble::series::exponents",
+     8
+    ],
+    [
+     "multidouble::series::pair",
+     8
+    ],
+    [
+     "multidouble::series::load",
+     8
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     5
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     5
+    ],
+    [
+     "core::ptr::drop_in_place<core::option::Option<(f64,[i32$u3b$ 8],alloc::vec::Vec<multidouble::series::Block>,alloc::vec::Vec<multidouble::series::Block>)>>",
+     4
+    ],
+    [
+     "multidouble::series::mullow_pow2::{{closure}}",
+     4
+    ],
+    [
+     "multidouble::series::fft_dif",
+     4
+    ],
+    [
+     "multidouble::series::conv",
+     4
+    ]
+   ],
+   "root_insts": 3049,
+   "largest": [
+    [
+     "probe_mullow_od",
+     3049,
+     ""
+    ],
+    [
+     "ouble::simd::Simd for multidouble::simd::backend::Avx2>::outline::with",
+     2789,
+     "ymm"
+    ],
+    [
+     "multidouble::series::pair",
+     2732,
+     ""
+    ],
+    [
+     "multidouble::series::pair",
+     2583,
+     ""
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     2384,
+     "ymm"
+    ],
+    [
+     "e::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     2339,
+     "zmm"
+    ]
+   ]
+  },
+  "probe_mullow_od_native": {
+   "functions": 20,
+   "insts": 11247,
+   "lane": 0,
+   "arith": 0,
+   "md": 25,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 1821,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::series::cost",
+     4
+    ],
+    [
+     "multidouble::series::scale_lanes",
+     4
+    ],
+    [
+     "multidouble::series::direct",
+     3
+    ],
+    [
+     "multidouble::series::mullow_pow2::{{closure}}",
+     2
+    ],
+    [
+     "multidouble::series::exponents",
+     2
+    ],
+    [
+     "multidouble::series::pair",
+     2
+    ],
+    [
+     "multidouble::series::load",
+     2
+    ],
+    [
+     "core::ptr::drop_in_place<multidouble::series::Work<multidouble::simd::backend::Sse2>>",
+     1
+    ],
+    [
+     "core::ptr::drop_in_place<core::option::Option<(f64,[i32$u3b$ 8],alloc::vec::Vec<multidouble::series::Block>,alloc::vec::Vec<multidouble::series::Block>)>>",
+     1
+    ],
+    [
+     "multidouble::series::fft_dif",
+     1
+    ],
+    [
+     "multidouble::series::conv",
+     1
+    ],
+    [
+     "multidouble::series::ifft_dit",
+     1
+    ]
+   ],
+   "root_insts": 500,
+   "largest": [
+    [
+     "multidouble::series::pair",
+     1821,
+     ""
+    ],
+    [
+     "multidouble::series::mullow_pow2",
+     1806,
+     ""
+    ],
+    [
+     "multidouble::series::conv",
+     1803,
+     ""
+    ],
+    [
+     "multidouble::series::direct",
+     896,
+     ""
+    ],
+    [
+     "multidouble::series::load",
+     821,
+     ""
+    ],
+    [
+     "multidouble::series::cost",
+     795,
+     ""
+    ]
+   ]
+  },
+  "probe_mullow_qd": {
+   "functions": 111,
+   "insts": 56002,
+   "lane": 959,
+   "arith": 10,
+   "md": 126,
+   "ymm_funcs": 20,
+   "zmm_funcs": 22,
+   "max_ymm": 933,
+   "max_zmm": 562,
+   "max_insts": 3192,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx::_mm256_sub_pd",
+     166
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_add_pd",
+     130
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_sub_pd",
+     83
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_add_pd",
+     65
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_mul_pd",
+     62
+    ],
+    [
+     "core::core_arch::x86::fma::_mm256_fmadd_pd",
+     58
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_set1_pd",
+     50
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_setzero_pd",
+     48
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_storeu_pd",
+     42
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_mul_pd",
+     31
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_fmadd_pd",
+     29
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+     27
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     6
+    ],
+    [
+     "<multidouble::qv::QV<S> as multidouble::series::Expansion<S>>::acc_parts",
+     3
+    ],
+    [
+     "multidouble::qv::QV<S>::store",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::series::cost",
+     16
+    ],
+    [
+     "multidouble::series::scale_lanes",
+     16
+    ],
+    [
+     "multidouble::series::direct",
+     12
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::hot::with",
+     8
+    ],
+    [
+     "multidouble::series::mullow_pow2::{{closure}}",
+     8
+    ],
+    [
+     "multidouble::series::exponents",
+     8
+    ],
+    [
+     "multidouble::series::pair",
+     8
+    ],
+    [
+     "multidouble::series::load",
+     8
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     5
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::hot::with",
+     5
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     5
+    ],
+    [
+     "multidouble::series::mullow_pow2",
+     4
+    ]
+   ],
+   "root_insts": 553,
+   "largest": [
+    [
+     "multidouble::series::pair",
+     3192,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     3149,
+     ""
+    ],
+    [
+     "multidouble::series::pair",
+     2951,
+     ""
+    ],
+    [
+     "multidouble::series::pair",
+     2416,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     2403,
+     ""
+    ],
+    [
+     "multidouble::series::pair",
+     2124,
+     ""
+    ]
+   ]
+  },
+  "probe_mullow_qd_native": {
+   "functions": 23,
+   "insts": 14592,
+   "lane": 0,
+   "arith": 3,
+   "md": 30,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 2416,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     2
+    ],
+    [
+     "<multidouble::qv::QV<S> as multidouble::series::Expansion<S>>::acc_parts",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     5
+    ],
+    [
+     "multidouble::series::cost",
+     4
+    ],
+    [
+     "multidouble::series::scale_lanes",
+     4
+    ],
+    [
+     "multidouble::series::direct",
+     3
+    ],
+    [
+     "multidouble::series::mullow_pow2::{{closure}}",
+     2
+    ],
+    [
+     "multidouble::series::exponents",
+     2
+    ],
+    [
+     "multidouble::series::pair",
+     2
+    ],
+    [
+     "multidouble::series::load",
+     2
+    ],
+    [
+     "core::ptr::drop_in_place<multidouble::series::Work<multidouble::simd::backend::Sse2>>",
+     1
+    ],
+    [
+     "core::ptr::drop_in_place<core::option::Option<(f64,[i32$u3b$ 8],alloc::vec::Vec<multidouble::series::Block>,alloc::vec::Vec<multidouble::series::Block>)>>",
+     1
+    ],
+    [
+     "multidouble::series::fft_dif",
+     1
+    ],
+    [
+     "multidouble::series::conv",
+     1
+    ]
+   ],
+   "root_insts": 432,
+   "largest": [
+    [
+     "multidouble::series::pair",
+     2416,
+     ""
+    ],
+    [
+     "multidouble::series::conv",
+     1803,
+     ""
+    ],
+    [
+     "multidouble::series::mullow_pow2",
+     1792,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     1579,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     888,
+     ""
+    ],
+    [
+     "multidouble::series::direct",
+     837,
+     ""
+    ]
+   ]
+  },
+  "probe_od_add": {
+   "functions": 17,
+   "insts": 4332,
+   "lane": 48,
+   "arith": 6,
+   "md": 19,
+   "ymm_funcs": 4,
+   "zmm_funcs": 4,
+   "max_ymm": 585,
+   "max_zmm": 458,
+   "max_insts": 1105,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx::_mm256_loadu_pd",
+     16
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_storeu_pd",
+     16
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_loadu_pd",
+     8
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+     8
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "multidouble::ov::OV<S>::load",
+     4
+    ],
+    [
+     "multidouble::ov::OV<S>::store",
+     2
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     9
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     9
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::outline::with",
+     1
+    ]
+   ],
+   "root_insts": 1105,
+   "largest": [
+    [
+     "probe_od_add",
+     1105,
+     ""
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     585,
+     "ymm"
+    ],
+    [
+     "e::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     458,
+     "zmm"
+    ],
+    [
+     "ouble::simd::Simd for multidouble::simd::backend::Avx2>::outline::with",
+     406,
+     "ymm"
+    ],
+    [
+     "e::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     397,
+     "zmm"
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     357,
+     ""
+    ]
+   ]
+  },
+  "probe_od_add_native": {
+   "functions": 4,
+   "insts": 836,
+   "lane": 0,
+   "arith": 0,
+   "md": 0,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 599,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [],
+   "root_insts": 599,
+   "largest": [
+    [
+     "probe_od_add_native",
+     599,
+     ""
+    ],
+    [
+     "alloc::vec::spec_from_iter_nested::SpecFromIterNested<T,I>>::from_iter",
+     143,
+     ""
+    ],
+    [
+     "alloc::raw_vec::RawVecInner<A>::finish_grow",
+     60,
+     ""
+    ],
+    [
+     "alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle",
+     34,
+     ""
+    ]
+   ]
+  },
+  "probe_od_mul": {
+   "functions": 18,
+   "insts": 7560,
+   "lane": 48,
+   "arith": 6,
+   "md": 27,
+   "ymm_funcs": 4,
+   "zmm_funcs": 5,
+   "max_ymm": 2789,
+   "max_zmm": 1187,
+   "max_insts": 2789,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx::_mm256_loadu_pd",
+     16
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_storeu_pd",
+     16
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_loadu_pd",
+     8
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+     8
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "multidouble::ov::OV<S>::load",
+     4
+    ],
+    [
+     "multidouble::ov::OV<S>::store",
+     2
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::outline::with",
+     16
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     9
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::outline::with",
+     1
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     1
+    ]
+   ],
+   "root_insts": 1164,
+   "largest": [
+    [
+     "ouble::simd::Simd for multidouble::simd::backend::Avx2>::outline::with",
+     2789,
+     "ymm"
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx512>::outline::with",
+     1187,
+     "zmm"
+    ],
+    [
+     "probe_od_mul",
+     1164,
+     ""
+    ],
+    [
+     "e::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     458,
+     "zmm"
+    ],
+    [
+     "ouble::simd::Simd for multidouble::simd::backend::Avx2>::outline::with",
+     406,
+     "ymm"
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     346,
+     ""
+    ]
+   ]
+  },
+  "probe_od_mul_native": {
+   "functions": 4,
+   "insts": 837,
+   "lane": 0,
+   "arith": 0,
+   "md": 0,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 600,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [],
+   "root_insts": 600,
+   "largest": [
+    [
+     "probe_od_mul_native",
+     600,
+     ""
+    ],
+    [
+     "alloc::vec::spec_from_iter_nested::SpecFromIterNested<T,I>>::from_iter",
+     143,
+     ""
+    ],
+    [
+     "alloc::raw_vec::RawVecInner<A>::finish_grow",
+     60,
+     ""
+    ],
+    [
+     "alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle",
+     34,
+     ""
+    ]
+   ]
+  },
+  "probe_od_sqrt": {
+   "functions": 22,
+   "insts": 12560,
+   "lane": 48,
+   "arith": 4,
+   "md": 41,
+   "ymm_funcs": 6,
+   "zmm_funcs": 7,
+   "max_ymm": 2789,
+   "max_zmm": 1187,
+   "max_insts": 4401,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx::_mm256_loadu_pd",
+     16
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_storeu_pd",
+     16
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_loadu_pd",
+     8
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+     8
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "multidouble::ov::OV<S>::load",
+     2
+    ],
+    [
+     "multidouble::ov::OV<S>::store",
+     2
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::outline::with",
+     19
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     15
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     5
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::outline::with",
+     1
+    ],
+    [
+     "multidouble::simd::run_on",
+     1
+    ]
+   ],
+   "root_insts": 11,
+   "largest": [
+    [
+     "multidouble::simd::run_on",
+     4401,
+     ""
+    ],
+    [
+     "ouble::simd::Simd for multidouble::simd::backend::Avx2>::outline::with",
+     2789,
+     "ymm"
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx512>::outline::with",
+     1187,
+     "zmm"
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     859,
+     "ymm"
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     585,
+     "ymm"
+    ],
+    [
+     "e::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     500,
+     "zmm"
+    ]
+   ]
+  },
+  "probe_od_sqrt_native": {
+   "functions": 4,
+   "insts": 2363,
+   "lane": 0,
+   "arith": 0,
+   "md": 0,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 2126,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [],
+   "root_insts": 2126,
+   "largest": [
+    [
+     "probe_od_sqrt_native",
+     2126,
+     ""
+    ],
+    [
+     "alloc::vec::spec_from_iter_nested::SpecFromIterNested<T,I>>::from_iter",
+     143,
+     ""
+    ],
+    [
+     "alloc::raw_vec::RawVecInner<A>::finish_grow",
+     60,
+     ""
+    ],
+    [
+     "alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle",
+     34,
+     ""
+    ]
+   ]
+  },
+  "probe_ojet_mul": {
+   "functions": 21,
+   "insts": 9202,
+   "lane": 48,
+   "arith": 7,
+   "md": 22,
+   "ymm_funcs": 6,
+   "zmm_funcs": 5,
+   "max_ymm": 2789,
+   "max_zmm": 1187,
+   "max_insts": 2789,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx::_mm256_loadu_pd",
+     16
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_storeu_pd",
+     16
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_loadu_pd",
+     8
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+     8
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "multidouble::ov::OV<S>::load",
+     4
+    ],
+    [
+     "multidouble::ov::OV<S>::store",
+     2
+    ],
+    [
+     "<multidouble::jet::OJet<S,_> as core::ops::arith::Mul>::mul",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     17
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::outline::with",
+     2
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     2
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::outline::with",
+     1
+    ]
+   ],
+   "root_insts": 1298,
+   "largest": [
+    [
+     "ouble::simd::Simd for multidouble::simd::backend::Avx2>::outline::with",
+     2789,
+     "ymm"
+    ],
+    [
+     "probe_ojet_mul",
+     1298,
+     ""
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx512>::outline::with",
+     1187,
+     "zmm"
+    ],
+    [
+     "e::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     680,
+     "zmm"
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     636,
+     ""
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     556,
+     "ymm"
+    ]
+   ]
+  },
+  "probe_ojet_mul_native": {
+   "functions": 5,
+   "insts": 1020,
+   "lane": 0,
+   "arith": 1,
+   "md": 0,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 588,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "<multidouble::jet::OJet<S,_> as core::ops::arith::Mul>::mul",
+     1
+    ]
+   ],
+   "md_by_target": [],
+   "root_insts": 588,
+   "largest": [
+    [
+     "probe_ojet_mul_native",
+     588,
+     ""
+    ],
+    [
+     "<multidouble::jet::OJet<S,_> as core::ops::arith::Mul>::mul",
+     195,
+     ""
+    ],
+    [
+     "alloc::vec::spec_from_iter_nested::SpecFromIterNested<T,I>>::from_iter",
+     143,
+     ""
+    ],
+    [
+     "alloc::raw_vec::RawVecInner<A>::finish_grow",
+     60,
+     ""
+    ],
+    [
+     "alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle",
+     34,
+     ""
+    ]
+   ]
+  },
+  "probe_ou_mul": {
+   "functions": 23,
+   "insts": 10832,
+   "lane": 48,
+   "arith": 16,
+   "md": 42,
+   "ymm_funcs": 6,
+   "zmm_funcs": 7,
+   "max_ymm": 2789,
+   "max_zmm": 1187,
+   "max_insts": 2789,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx::_mm256_loadu_pd",
+     16
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_storeu_pd",
+     16
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_loadu_pd",
+     8
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+     8
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "multidouble::ov::OV<S>::load",
+     8
+    ],
+    [
+     "multidouble::ov::OV<S>::store",
+     4
+    ],
+    [
+     "<multidouble::dual::Ou<S> as core::ops::arith::Mul>::mul",
+     4
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     17
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     13
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::outline::with",
+     10
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::outline::with",
+     2
+    ]
+   ],
+   "root_insts": 2345,
+   "largest": [
+    [
+     "ouble::simd::Simd for multidouble::simd::backend::Avx2>::outline::with",
+     2789,
+     "ymm"
+    ],
+    [
+     "probe_ou_mul",
+     2345,
+     ""
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx512>::outline::with",
+     1187,
+     "zmm"
+    ],
+    [
+     "e::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     753,
+     "zmm"
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     711,
+     ""
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     556,
+     "ymm"
+    ]
+   ]
+  },
+  "probe_ou_mul_native": {
+   "functions": 5,
+   "insts": 1864,
+   "lane": 0,
+   "arith": 4,
+   "md": 0,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 1449,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "<multidouble::dual::Ou<S> as core::ops::arith::Mul>::mul",
+     4
+    ]
+   ],
+   "md_by_target": [],
+   "root_insts": 1449,
+   "largest": [
+    [
+     "probe_ou_mul_native",
+     1449,
+     ""
+    ],
+    [
+     "<multidouble::dual::Ou<S> as core::ops::arith::Mul>::mul",
+     178,
+     ""
+    ],
+    [
+     "alloc::vec::spec_from_iter_nested::SpecFromIterNested<T,I>>::from_iter",
+     143,
+     ""
+    ],
+    [
+     "alloc::raw_vec::RawVecInner<A>::finish_grow",
+     60,
+     ""
+    ],
+    [
+     "alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle",
+     34,
+     ""
+    ]
+   ]
+  },
+  "probe_qd_add": {
+   "functions": 16,
+   "insts": 5406,
+   "lane": 43,
+   "arith": 3,
+   "md": 28,
+   "ymm_funcs": 4,
+   "zmm_funcs": 4,
+   "max_ymm": 420,
+   "max_zmm": 249,
+   "max_insts": 1214,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx::_mm256_sub_pd",
+     16
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_add_pd",
+     10
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_sub_pd",
+     8
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_add_pd",
+     5
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+     4
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "multidouble::qv::three_sum2",
+     2
+    ],
+    [
+     "multidouble::qv::QV<S>::store",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     9
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     9
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::hot::with",
+     8
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     1
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     1
+    ]
+   ],
+   "root_insts": 717,
+   "largest": [
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     1214,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     888,
+     ""
+    ],
+    [
+     "probe_qd_add",
+     717,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     483,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     435,
+     ""
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     420,
+     "ymm"
+    ]
+   ]
+  },
+  "probe_qd_add_native": {
+   "functions": 3,
+   "insts": 1864,
+   "lane": 0,
+   "arith": 0,
+   "md": 9,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 888,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     9
+    ]
+   ],
+   "root_insts": 493,
+   "largest": [
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     888,
+     ""
+    ],
+    [
+     "probe_qd_add_native",
+     493,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     483,
+     ""
+    ]
+   ]
+  },
+  "probe_qd_div": {
+   "functions": 30,
+   "insts": 9524,
+   "lane": 83,
+   "arith": 15,
+   "md": 25,
+   "ymm_funcs": 8,
+   "zmm_funcs": 9,
+   "max_ymm": 306,
+   "max_zmm": 962,
+   "max_insts": 1753,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx::_mm256_add_pd",
+     16
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_sub_pd",
+     16
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_add_pd",
+     8
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_sub_pd",
+     8
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_xor_pd",
+     8
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_castpd_si512",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_set1_epi64",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_xor_si512",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_castsi512_pd",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_set1_pd",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_setzero_pd",
+     2
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "multidouble::qv::three_sum2",
+     8
+    ],
+    [
+     "<multidouble::qv::QV<S> as core::ops::arith::Neg>::neg",
+     6
+    ],
+    [
+     "multidouble::qv::QV<S>::store",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     9
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     8
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::hot::with",
+     6
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     1
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     1
+    ]
+   ],
+   "root_insts": 1753,
+   "largest": [
+    [
+     "probe_qd_div",
+     1753,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     1214,
+     ""
+    ],
+    [
+     "e::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     962,
+     "zmm"
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     888,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     637,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     577,
+     ""
+    ]
+   ]
+  },
+  "probe_qd_div_native": {
+   "functions": 5,
+   "insts": 3162,
+   "lane": 0,
+   "arith": 0,
+   "md": 9,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 888,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     9
+    ]
+   ],
+   "root_insts": 593,
+   "largest": [
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     888,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     637,
+     ""
+    ],
+    [
+     "probe_qd_div_native",
+     593,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     561,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     483,
+     ""
+    ]
+   ]
+  },
+  "probe_qd_mul": {
+   "functions": 11,
+   "insts": 6978,
+   "lane": 4,
+   "arith": 1,
+   "md": 36,
+   "ymm_funcs": 2,
+   "zmm_funcs": 3,
+   "max_ymm": 420,
+   "max_zmm": 276,
+   "max_insts": 1410,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+     4
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "multidouble::qv::QV<S>::store",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     9
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     9
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::hot::with",
+     8
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::hot::with",
+     8
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     1
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     1
+    ]
+   ],
+   "root_insts": 717,
+   "largest": [
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     1410,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     1403,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     1214,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     888,
+     ""
+    ],
+    [
+     "probe_qd_mul",
+     717,
+     ""
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     420,
+     "ymm"
+    ]
+   ]
+  },
+  "probe_qd_mul_native": {
+   "functions": 3,
+   "insts": 2791,
+   "lane": 0,
+   "arith": 0,
+   "md": 9,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 1410,
+   "lane_by_target": [],
+   "arith_by_target": [],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     9
+    ]
+   ],
+   "root_insts": 493,
+   "largest": [
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     1410,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     888,
+     ""
+    ],
+    [
+     "probe_qd_mul_native",
+     493,
+     ""
+    ]
+   ]
+  },
+  "probe_qd_sqrt": {
+   "functions": 46,
+   "insts": 14192,
+   "lane": 245,
+   "arith": 19,
+   "md": 16,
+   "ymm_funcs": 12,
+   "zmm_funcs": 13,
+   "max_ymm": 806,
+   "max_zmm": 640,
+   "max_insts": 3869,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx::_mm256_sub_pd",
+     60
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_add_pd",
+     46
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_sub_pd",
+     32
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_add_pd",
+     25
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_xor_pd",
+     12
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_castpd_si512",
+     8
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_set1_epi64",
+     8
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_xor_si512",
+     8
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_castsi512_pd",
+     8
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_div_pd",
+     6
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_set1_pd",
+     6
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+     4
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Add>::add",
+     6
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     4
+    ],
+    [
+     "multidouble::qv::three_sum2",
+     2
+    ],
+    [
+     "<multidouble::qv::QV<S> as core::ops::arith::Neg>::neg",
+     2
+    ],
+    [
+     "multidouble::dv::DV<S>::mul_v",
+     2
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Neg>::neg",
+     2
+    ],
+    [
+     "multidouble::qv::QV<S>::store",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     6
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     5
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::hot::with",
+     2
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     1
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     1
+    ],
+    [
+     "multidouble::simd::run_on",
+     1
+    ]
+   ],
+   "root_insts": 11,
+   "largest": [
+    [
+     "multidouble::simd::run_on",
+     3869,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     1214,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     888,
+     ""
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     806,
+     "ymm"
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     799,
+     ""
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     760,
+     ""
+    ]
+   ]
+  },
+  "probe_qd_sqrt_native": {
+   "functions": 4,
+   "insts": 4216,
+   "lane": 0,
+   "arith": 1,
+   "md": 5,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 2046,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     5
+    ]
+   ],
+   "root_insts": 2046,
+   "largest": [
+    [
+     "probe_qd_sqrt_native",
+     2046,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     888,
+     ""
+    ],
+    [
+     "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+     799,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     483,
+     ""
+    ]
+   ]
+  },
+  "probe_qjet_mul": {
+   "functions": 28,
+   "insts": 17772,
+   "lane": 379,
+   "arith": 28,
+   "md": 31,
+   "ymm_funcs": 7,
+   "zmm_funcs": 8,
+   "max_ymm": 1255,
+   "max_zmm": 1077,
+   "max_insts": 3149,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx::_mm256_sub_pd",
+     128
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_add_pd",
+     90
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_sub_pd",
+     64
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_add_pd",
+     45
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_mul_pd",
+     14
+    ],
+    [
+     "core::core_arch::x86::fma::_mm256_fmsub_pd",
+     12
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_mul_pd",
+     7
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_fmsub_pd",
+     6
+    ],
+    [
+     "core::core_arch::x86::fma::_mm256_fmadd_pd",
+     6
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_fmadd_pd",
+     3
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     19
+    ],
+    [
+     "multidouble::qv::QV<S>::store",
+     8
+    ],
+    [
+     "<multidouble::jet::QJet<S,_> as core::ops::arith::Mul>::mul",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     12
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::hot::with",
+     8
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     5
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::hot::with",
+     4
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     1
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     1
+    ]
+   ],
+   "root_insts": 1853,
+   "largest": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     3149,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     2403,
+     ""
+    ],
+    [
+     "probe_qjet_mul",
+     1853,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     1621,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     1579,
+     ""
+    ],
+    [
+     "ble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     1255,
+     "ymm"
+    ]
+   ]
+  },
+  "probe_qjet_mul_native": {
+   "functions": 7,
+   "insts": 4709,
+   "lane": 0,
+   "arith": 10,
+   "md": 12,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 1579,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     9
+    ],
+    [
+     "<multidouble::jet::QJet<S,_> as core::ops::arith::Mul>::mul",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     12
+    ]
+   ],
+   "root_insts": 378,
+   "largest": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     1579,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     888,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     672,
+     ""
+    ],
+    [
+     "core::array::try_from_fn",
+     451,
+     ""
+    ],
+    [
+     "core::array::try_from_fn",
+     451,
+     ""
+    ],
+    [
+     "probe_qjet_mul_native",
+     378,
+     ""
+    ]
+   ]
+  },
+  "probe_qu_mul": {
+   "functions": 29,
+   "insts": 17661,
+   "lane": 379,
+   "arith": 24,
+   "md": 37,
+   "ymm_funcs": 8,
+   "zmm_funcs": 9,
+   "max_ymm": 396,
+   "max_zmm": 728,
+   "max_insts": 3149,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx::_mm256_sub_pd",
+     128
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_add_pd",
+     90
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_sub_pd",
+     64
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_add_pd",
+     45
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_mul_pd",
+     14
+    ],
+    [
+     "core::core_arch::x86::fma::_mm256_fmsub_pd",
+     12
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_mul_pd",
+     7
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_fmsub_pd",
+     6
+    ],
+    [
+     "core::core_arch::x86::fma::_mm256_fmadd_pd",
+     6
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+     4
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_fmadd_pd",
+     3
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     22
+    ],
+    [
+     "multidouble::qv::QV<S>::store",
+     2
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::hot::with",
+     16
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     7
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     7
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::hot::with",
+     5
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+     1
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+     1
+    ]
+   ],
+   "root_insts": 805,
+   "largest": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     3149,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     2403,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     1621,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     1579,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     1410,
+     ""
+    ],
+    [
+     "multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     1403,
+     ""
+    ]
+   ]
+  },
+  "probe_qu_mul_native": {
+   "functions": 5,
+   "insts": 4983,
+   "lane": 0,
+   "arith": 2,
+   "md": 7,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 1579,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     2
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     7
+    ]
+   ],
+   "root_insts": 434,
+   "largest": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     1579,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     1410,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     888,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     672,
+     ""
+    ],
+    [
+     "probe_qu_mul_native",
+     434,
+     ""
+    ]
+   ]
+  },
+  "probe_relaxed_qd": {
+   "functions": 121,
+   "insts": 59717,
+   "lane": 959,
+   "arith": 26,
+   "md": 141,
+   "ymm_funcs": 21,
+   "zmm_funcs": 22,
+   "max_ymm": 1211,
+   "max_zmm": 1211,
+   "max_insts": 3192,
+   "lane_by_target": [
+    [
+     "core::core_arch::x86::avx::_mm256_sub_pd",
+     166
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_add_pd",
+     130
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_sub_pd",
+     83
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_add_pd",
+     65
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_mul_pd",
+     62
+    ],
+    [
+     "core::core_arch::x86::fma::_mm256_fmadd_pd",
+     58
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_set1_pd",
+     50
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_setzero_pd",
+     48
+    ],
+    [
+     "core::core_arch::x86::avx::_mm256_storeu_pd",
+     42
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_mul_pd",
+     31
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_fmadd_pd",
+     29
+    ],
+    [
+     "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+     27
+    ]
+   ],
+   "arith_by_target": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     18
+    ],
+    [
+     "<multidouble::qv::QV<S> as multidouble::series::Expansion<S>>::acc_parts",
+     3
+    ],
+    [
+     "core::ptr::drop_in_place<multidouble::series::Relaxed<multidouble::qv::QV<multidouble::simd::backend::Avx2>,1_usize>>",
+     1
+    ],
+    [
+     "multidouble::qv::QV<S>::store",
+     1
+    ],
+    [
+     "core::ptr::drop_in_place<multidouble::series::Relaxed<multidouble::qv::QV<multidouble::simd::backend::Avx512>,1_usize>>",
+     1
+    ],
+    [
+     "core::ptr::drop_in_place<multidouble::series::Relaxed<multidouble::qv::QV<multidouble::simd::backend::Sse2>,1_usize>>",
+     1
+    ],
+    [
+     "core::ptr::drop_in_place<multidouble::series::Relaxed<multidouble::qv::QV<multidouble::simd::backend::Portable>,1_usize>>",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::series::cost",
+     16
+    ],
+    [
+     "multidouble::series::scale_lanes",
+     16
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::hot::with",
+     12
+    ],
+    [
+     "multidouble::series::direct",
+     12
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+     9
+    ],
+    [
+     "multidouble::series::mullow_pow2::{{closure}}",
+     8
+    ],
+    [
+     "multidouble::series::exponents",
+     8
+    ],
+    [
+     "multidouble::series::pair",
+     8
+    ],
+    [
+     "multidouble::series::load",
+     8
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::hot::with",
+     6
+    ],
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     5
+    ],
+    [
+     "multidouble::series::Relaxed<T,_>::step::{{closure}}",
+     4
+    ]
+   ],
+   "root_insts": 1285,
+   "largest": [
+    [
+     "multidouble::series::pair",
+     3192,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     3149,
+     ""
+    ],
+    [
+     "multidouble::series::pair",
+     2951,
+     ""
+    ],
+    [
+     "multidouble::series::pair",
+     2416,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     2403,
+     ""
+    ],
+    [
+     "multidouble::series::pair",
+     2124,
+     ""
+    ]
+   ]
+  },
+  "probe_relaxed_qd_native": {
+   "functions": 26,
+   "insts": 15411,
+   "lane": 0,
+   "arith": 6,
+   "md": 33,
+   "ymm_funcs": 0,
+   "zmm_funcs": 0,
+   "max_ymm": 0,
+   "max_zmm": 0,
+   "max_insts": 2416,
+   "lane_by_target": [],
+   "arith_by_target": [
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     5
+    ],
+    [
+     "<multidouble::qv::QV<S> as multidouble::series::Expansion<S>>::acc_parts",
+     1
+    ]
+   ],
+   "md_by_target": [
+    [
+     "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     5
+    ],
+    [
+     "multidouble::series::cost",
+     4
+    ],
+    [
+     "multidouble::series::scale_lanes",
+     4
+    ],
+    [
+     "multidouble::series::direct",
+     3
+    ],
+    [
+     "multidouble::series::mullow_pow2::{{closure}}",
+     2
+    ],
+    [
+     "multidouble::series::exponents",
+     2
+    ],
+    [
+     "multidouble::series::pair",
+     2
+    ],
+    [
+     "multidouble::series::load",
+     2
+    ],
+    [
+     "core::ptr::drop_in_place<multidouble::series::Work<multidouble::simd::backend::Sse2>>",
+     1
+    ],
+    [
+     "core::ptr::drop_in_place<core::option::Option<(f64,[i32$u3b$ 8],alloc::vec::Vec<multidouble::series::Block>,alloc::vec::Vec<multidouble::series::Block>)>>",
+     1
+    ],
+    [
+     "multidouble::series::Relaxed<T,_>::step::{{closure}}",
+     1
+    ],
+    [
+     "multidouble::series::mullow_pow2",
+     1
+    ]
+   ],
+   "root_insts": 231,
+   "largest": [
+    [
+     "multidouble::series::pair",
+     2416,
+     ""
+    ],
+    [
+     "multidouble::series::conv",
+     1803,
+     ""
+    ],
+    [
+     "multidouble::series::mullow_pow2",
+     1792,
+     ""
+    ],
+    [
+     "multidouble::qv::QDotAcc<S>::plus_prod",
+     1579,
+     ""
+    ],
+    [
+     "mpl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+     888,
+     ""
+    ],
+    [
+     "multidouble::series::direct",
+     837,
+     ""
+    ]
+   ]
+  }
+ },
+ "lib": {
+  "functions": 955,
+  "insts": 414158,
+  "lane": 387,
+  "arith": 638,
+  "md": 334,
+  "ymm_funcs": 63,
+  "zmm_funcs": 45,
+  "max_ymm": 5736,
+  "max_zmm": 5678,
+  "max_insts": 15194,
+  "lane_by_target": [
+   [
+    "core::core_arch::x86::avx::_mm256_sub_pd",
+    80
+   ],
+   [
+    "core::core_arch::x86::avx::_mm256_add_pd",
+    64
+   ],
+   [
+    "core::core_arch::x86::avx512f::_mm512_sub_pd",
+    36
+   ],
+   [
+    "core::core_arch::x86::avx512f::_mm512_add_pd",
+    29
+   ],
+   [
+    "core::core_arch::x86::avx::_mm256_blendv_pd",
+    24
+   ],
+   [
+    "core::core_arch::x86::avx::_mm256_loadu_pd",
+    16
+   ],
+   [
+    "core::core_arch::x86::avx::_mm256_storeu_pd",
+    16
+   ],
+   [
+    "core::core_arch::x86::avx::_mm256_set1_pd",
+    14
+   ],
+   [
+    "core::core_arch::x86::avx::_mm256_xor_pd",
+    12
+   ],
+   [
+    "core::core_arch::x86::fma::_mm256_fmadd_pd",
+    10
+   ],
+   [
+    "core::core_arch::x86::avx512f::_mm512_loadu_pd",
+    8
+   ],
+   [
+    "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+    8
+   ]
+  ],
+  "arith_by_target": [
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dd::DD>>>>",
+    43
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Sse2>>>>>",
+    25
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Portable>>>>>",
+    24
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Avx2>>>>>",
+    23
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Avx512>>>>>",
+    23
+   ],
+   [
+    "multidouble::dv::DDotAcc<S>::add_prod",
+    22
+   ],
+   [
+    "multidouble::qv::three_sum2",
+    20
+   ],
+   [
+    "multidouble::trig::sin_cos_r",
+    18
+   ],
+   [
+    "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+    17
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::JobResult<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<multidouble::dd::DD>>>>",
+    16
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::JobResult<rayon::iter::collect::consumer::CollectResult<alloc::vec::Vec<multidouble::dd::DD>>>>",
+    16
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::JobResult<(alloc::collections::linked_list::LinkedList<alloc::vec::Vec<multidouble::dd::DD>>,alloc::collections::linked_list::LinkedList<alloc::vec::Vec<multidouble::dd::DD>>)>>",
+    16
+   ]
+  ],
+  "md_by_target": [
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+    56
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+    55
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+    19
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+    19
+   ],
+   [
+    "multidouble::simd::run_on",
+    13
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::StackJob<rayon_core::latch::SpinLatch,rayon_core::registry::Registry::in_worker_cross<rayon_core::join::join_context<rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::DDLu::factor_blocked_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::DDLu::factor_blocked_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},(),()>::{{closure}},((),())>::{{closure}},((),())>>",
+    12
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::StackJob<rayon_core::latch::SpinLatch,rayon_core::join::join_context::call_b<(),rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::lu_rect_f64_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}}>::{{closure}},()>>",
+    8
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::StackJob<rayon_core::latch::SpinLatch,rayon_core::join::join_context::call_b<(),rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::DDLu::factor_blocked_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}}>::{{closure}},()>>",
+    8
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::StackJob<rayon_core::latch::LatchRef<rayon_core::latch::LockLatch>,rayon_core::registry::Registry::in_worker_cold<rayon_core::join::join_context<rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::DDLu::factor_blocked_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::DDLu::factor_blocked_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},(),()>::{{closure}},((),())>::{{closure}}::{{closure}},((),())>>",
+    8
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::StackJob<rayon_core::latch::LatchRef<rayon_core::latch::LockLatch>,rayon_core::registry::Registry::in_worker_cold<rayon_core::join::join_context<rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::lu_rect_f64_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::lu_rect_f64_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},(),()>::{{closure}},((),())>::{{closure}}::{{closure}},((),())>>",
+    8
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::StackJob<rayon_core::latch::LatchRef<rayon_core::latch::LockLatch>,rayon_core::registry::Registry::in_worker_cold<rayon_core::join::join_context<rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::iter::zip::ZipProducer<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::clu_dense_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::iter::zip::ZipProducer<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::clu_dense_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},(),()>::{{closure}},((),())>::{{closure}}::{{closure}},((),())>>",
+    8
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::StackJob<rayon_core::latch::SpinLatch,rayon_core::registry::Registry::in_worker_cross<rayon_core::join::join_context<rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::iter::zip::ZipProducer<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::clu_dense_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::iter::zip::ZipProducer<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::clu_dense_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},(),()>::{{closure}},((),())>::{{closure}},((),())>>",
+    8
+   ]
+  ]
+ },
+ "all": {
+  "functions": 1535,
+  "insts": 633929,
+  "lane": 2520,
+  "arith": 907,
+  "md": 1050,
+  "ymm_funcs": 99,
+  "zmm_funcs": 82,
+  "max_ymm": 5736,
+  "max_zmm": 5678,
+  "max_insts": 15194,
+  "lane_by_target": [
+   [
+    "core::core_arch::x86::avx::_mm256_sub_pd",
+    378
+   ],
+   [
+    "core::core_arch::x86::avx::_mm256_add_pd",
+    310
+   ],
+   [
+    "core::core_arch::x86::avx512f::_mm512_sub_pd",
+    207
+   ],
+   [
+    "core::core_arch::x86::avx512f::_mm512_add_pd",
+    172
+   ],
+   [
+    "core::core_arch::x86::avx::_mm256_storeu_pd",
+    162
+   ],
+   [
+    "core::core_arch::x86::avx::_mm256_mul_pd",
+    142
+   ],
+   [
+    "core::core_arch::x86::avx::_mm256_set1_pd",
+    140
+   ],
+   [
+    "core::core_arch::x86::avx::_mm256_setzero_pd",
+    124
+   ],
+   [
+    "core::core_arch::x86::avx::_mm256_loadu_pd",
+    108
+   ],
+   [
+    "core::core_arch::x86::avx512f::_mm512_storeu_pd",
+    91
+   ],
+   [
+    "core::core_arch::x86::fma::_mm256_fmadd_pd",
+    78
+   ],
+   [
+    "core::core_arch::x86::avx512f::_mm512_mul_pd",
+    74
+   ]
+  ],
+  "arith_by_target": [
+   [
+    "<multidouble::dv::DV<S> as core::ops::arith::Div>::div",
+    62
+   ],
+   [
+    "multidouble::qv::QDotAcc<S>::plus_prod",
+    61
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dd::DD>>>>",
+    43
+   ],
+   [
+    "<multidouble::dv::DV<S> as core::ops::arith::Add>::add",
+    36
+   ],
+   [
+    "multidouble::ov::OV<S>::load",
+    34
+   ],
+   [
+    "multidouble::qv::three_sum2",
+    30
+   ],
+   [
+    "multidouble::dv::DDotAcc<S>::add_prod",
+    29
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Sse2>>>>>",
+    25
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Portable>>>>>",
+    24
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Avx2>>>>>",
+    23
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Avx512>>>>>",
+    23
+   ],
+   [
+    "multidouble::trig::sin_cos_r",
+    18
+   ]
+  ],
+  "md_by_target": [
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+    126
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+    120
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+    95
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+    70
+   ],
+   [
+    "multidouble::series::cost",
+    60
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::hot::with",
+    56
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::outline::with",
+    50
+   ],
+   [
+    "multidouble::series::scale_lanes",
+    48
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::hot::with",
+    41
+   ],
+   [
+    "multidouble::series::direct",
+    36
+   ],
+   [
+    "multidouble::series::exponents",
+    24
+   ],
+   [
+    "multidouble::series::pair",
+    24
+   ]
+  ]
+ }
+}
