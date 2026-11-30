@@ -1,0 +1,9 @@
+start 2026-11-28 21:18:48 UTC
+D 20000 from #1088's held state I1088-mm5/L20000/lastnode_D20000.0000.npz (blob 0ec5aba9), kc 260, gate from ks0 21000 (bar 1e-64), held harmonics by patch_held2.py, the tail's 13-21 too, tail M 48, kmax 23, threads 16, Python commit d40a9c62, tools raw 59da1c568, inner_chord 0
+ks gate (bar 1e-64): 20600 (control: Delta + 1e-40 at ks 20600 changes the residual by 4.38e-46 (must exceed 1e-64): fires) 21:26:22
+ks=20600: kt 36, kc 260, ks 20600, mob 49.995, 2659 Taylor steps; saved /Users/nathan/Source/choptuik-large-d-raw/I1098-mm5/ladder/D20000/jump/jump_ks20600.npz
+patch_held rc 0 (check: written harmonics 5-13 vs the fit 1.19e-133 (bar 1e-40), other harmonics moved 1.04e-133 (bar 1e-60)) 21:26:22
+rls h5-h11 rc 0 01:12:00
+rls h13 rc 0 04:47:06
+tail patch_held rc 0 (check: written harmonics 13-21 vs the fit 5.63e-134 (bar 1e-40), other harmonics moved 5.14e-134 (bar 1e-60)) 04:47:07
+switched to Newton-Krylov at 08:05:45 UTC: the qd-Jacobian tail stopped in h13 outer 1; resume_tail_nk.sh from tail/release_ls_h13_D20000.0000_step.npz into tail_nk (#1117)

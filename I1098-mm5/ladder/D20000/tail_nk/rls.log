@@ -1,0 +1,59 @@
+release_ls from release_ls_h13_D20000.0000_step.npz: D 20000, Delta 1.644412438391840572883278485612151031131, od residual
+    h13 outer 0 (qq Jacobian) starts 08:05:46 UTC
+    nk: preconditioner formed (first use; kfreeze 13, h13 outer 0 target): Jacobian 2147.54 s, QDLu 0.24 s
+    nk h13 outer 0 target: 2 products, |r|/|b| 1.1e-32, 181.71 s
+    h13 outer 0: target |F| 4.58e-38, harmonic-13 step 2.60e-09 (2421 s)
+    nk h13 outer 0 lam 1 inner it 0: |F| 3.30e-09 -> 5.10e-18, 4 products, |dz| 3.3e-09, lam 1, 484.4 s
+    nk h13 outer 0 lam 1 inner it 1: |F| 5.10e-18 -> 4.29e-38, 18 products, |dz| 1.1e-17, lam 1, 1867.2 s
+    nk h13 outer 0 lam 1 inner it 2: |F| 4.29e-38 -> 1.68e-41, 21 products, |dz| 6.0e-21, lam 1, 2170.1 s
+    nk h13 outer 0 lam 1 inner it 3: |F| 1.68e-41 -> 5.71e-65, 22 products, |dz| 1.1e-32, lam 1, 2247.1 s
+    h13 outer 0 trial lam 1: inner converged in 4 steps (|F| 5.71e-65), target |F| 1.32e-48 against 4.58e-38 (9379 s)
+  h13 outer 0: target |F| 4.58e-38 -> 1.32e-48, harmonic-13 step 2.60e-09 (full step's dDelta +1.00e-14), lam 1, Delta 1.644412438391850587617333318073470065966 (9378.7 s)
+    h13 outer 1 (qq Jacobian) starts 10:42:04 UTC, predicted end 13:18 UTC (9379 s, the last qq outer step)
+    nk: preconditioner formed (GCR at 25 products, |r|/|b| 8.5e-19; kfreeze 13, h13 outer 1 target): Jacobian 2124.84 s, QDLu 0.24 s
+    nk h13 outer 1 target: 2 products, |r|/|b| 9.2e-33, 4750.3 s (refreshed)
+    h13 outer 1: target |F| 1.32e-48, harmonic-13 step 3.64e-16 (4848 s)
+    nk h13 outer 1 lam 1 inner it 0: |F| 5.06e-16 -> 1.20e-31, 3 products, |dz| 5.1e-16, lam 1, 376.8 s
+    nk h13 outer 1 lam 1 inner it 1: |F| 1.20e-31 -> 9.53e-60, 10 products, |dz| 2.5e-31, lam 1, 1079.0 s
+    h13 outer 1 trial lam 1: inner converged in 2 steps (|F| 9.53e-60), target |F| 9.51e-60 against 1.32e-48 (6491 s)
+  h13 outer 1: target |F| 1.32e-48 -> 9.51e-60, harmonic-13 step 3.64e-16 (full step's dDelta -2.91e-21), lam 1, Delta 1.644412438391850587614423609833782121232 (6490.7 s)
+    h13 outer 2 (qq Jacobian) starts 12:30:15 UTC, predicted end 14:18 UTC (6491 s, the last qq outer step)
+    nk h13 outer 2 target: 11 products, |r|/|b| 2.5e-30, 1052.32 s
+    h13 outer 2: target |F| 9.51e-60, harmonic-13 step 2.56e-34 (1148 s)
+  h13 outer 2: target |F| 9.51e-60, harmonic-13 step 2.56e-34, the step's dDelta -1.24e-38: released
+  h13 nk totals: 9 solves, 118 products, 93 jvp residuals (9050 s), preconditioner solves 0 s, 2 preconditioners formed (4273 s)
+    h15 outer 0 (qq Jacobian) starts 12:49:24 UTC, predicted end 14:37 UTC (6491 s, the last qq outer step)
+    nk h15 outer 0 target: 20 products, |r|/|b| 8.8e-27, 1927.51 s
+    h15 outer 0: target |F| 5.95e-56, harmonic-15 step 2.27e-18 (2024 s)
+    h15 outer 0: target |F| 5.95e-56 is below --tol, but the step's dDelta -2.88e-25 is above --ddelta 1e-25: the step is taken
+    nk h15 outer 0 lam 1 inner it 0: |F| 2.27e-18 -> 2.35e-36, 11 products, |dz| 2.3e-18, lam 1, 1132.0 s
+    nk h15 outer 0 lam 1 inner it 1: |F| 2.35e-36 -> 3.34e-68, 12 products, |dz| 4.9e-36, lam 1, 1237.4 s
+    h15 outer 0 trial lam 1: inner converged in 2 steps (|F| 3.34e-68), target |F| 3.62e-58 against 5.95e-56 (4582 s)
+  h15 outer 0: target |F| 5.95e-56 -> 3.62e-58, harmonic-15 step 2.27e-18 (full step's dDelta -2.88e-25), lam 1, Delta 1.644412438391850587614423322259381020717 (4581.5 s)
+    h15 outer 1 (qq Jacobian) starts 14:05:45 UTC, predicted end 15:22 UTC (4582 s, the last qq outer step)
+    nk h15 outer 1 target: 20 products, |r|/|b| 2.6e-32, 1881.48 s
+    h15 outer 1: target |F| 3.62e-58, harmonic-15 step 1.17e-20 (1975 s)
+  h15 outer 1: target |F| 3.62e-58, harmonic-15 step 1.17e-20, the step's dDelta -4.37e-27: released
+  h15 nk totals: 13 solves, 181 products, 156 jvp residuals (15039 s), preconditioner solves 1 s, 2 preconditioners formed (4273 s)
+    h17 outer 0 (qq Jacobian) starts 14:38:41 UTC, predicted end 15:55 UTC (4582 s, the last qq outer step)
+    nk: preconditioner formed (GCR at 25 products, |r|/|b| 2.0e-04; kfreeze 17, h17 outer 0 target): Jacobian 2381.7 s, QDLu 0.32 s
+    nk h17 outer 0 target: 3 products, |r|/|b| 1.1e-32, 5132.46 s (refreshed)
+    h17 outer 0: target |F| 4.33e-58, harmonic-17 step 4.70e-19 (5227 s)
+  h17 outer 0: target |F| 4.33e-58, harmonic-17 step 4.70e-19, the step's dDelta -1.86e-26: released
+  h17 nk totals: 14 solves, 209 products, 159 jvp residuals (15422 s), preconditioner solves 1 s, 3 preconditioners formed (6655 s)
+    h19 outer 0 (qq Jacobian) starts 16:05:48 UTC, predicted end 17:22 UTC (4582 s, the last qq outer step)
+    nk h19 outer 0 target: 9 products, |r|/|b| 1.4e-32, 1064.94 s
+    h19 outer 0: target |F| 4.42e-58, harmonic-19 step 1.22e-33 (1213 s)
+  h19 outer 0: target |F| 4.42e-58, harmonic-19 step 1.22e-33, the step's dDelta -1.86e-26: released
+  h19 nk totals: 15 solves, 218 products, 168 jvp residuals (16486 s), preconditioner solves 1 s, 3 preconditioners formed (6655 s)
+    h21 outer 0 (qq Jacobian) starts 16:26:01 UTC, predicted end 17:42 UTC (4582 s, the last qq outer step)
+    nk h21 outer 0 target: 13 products, |r|/|b| 4.3e-33, 1247.86 s
+    h21 outer 0: target |F| 4.44e-58, harmonic-21 step 3.82e-33 (1347 s)
+  h21 outer 0: target |F| 4.44e-58, harmonic-21 step 3.82e-33, the step's dDelta -1.86e-26: released
+  h21 nk totals: 16 solves, 231 products, 181 jvp residuals (17734 s), preconditioner solves 1 s, 3 preconditioners formed (6655 s)
+    h23 outer 0 (qq Jacobian) starts 16:48:28 UTC, predicted end 18:04 UTC (4582 s, the last qq outer step)
+    nk h23 outer 0 target: 18 products, |r|/|b| 1.9e-32, 1730.6 s
+    h23 outer 0: target |F| 4.44e-58, harmonic-23 step 1.59e-34 (1827 s)
+  h23 outer 0: target |F| 4.44e-58, harmonic-23 step 1.59e-34, the step's dDelta -1.86e-26: released
+  h23 nk totals: 17 solves, 249 products, 199 jvp residuals (19465 s), preconditioner solves 1 s, 3 preconditioners formed (6655 s)
+  the full system: qd check max |F| 4.83e-58; held -> full dDelta +6.074e-10; h13's change +0.000e+00
