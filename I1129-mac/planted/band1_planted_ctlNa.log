@@ -1,0 +1,8 @@
+planted: D 40 N 19 M 8 prec 400, omega 1.7, Q_0 seed 1; mobius_mp series to 40 in 1.1 s; mutate 'Na', arith mid, solve approx
+inputs: A_0 and omega D at all bits, forcing from all bits: R and F exact in 0 s, products and conversion to 400 bits in 0 s
+  order 0: 0 s
+  unseeded: largest rel over fields and j <= 18 1e2.0; per field U 1e1.1, V 1e1.0, Q 1e2.0, X 1e0.8, c 1e1.7, G 1e0.8; rel(j) at j 0, 1, 2, 5, 10, N-1: -118.5, -1.3, -1.0, -0.5, 0.3, 1.1
+  order 0: 0 s
+  seeded: largest rel over fields and j <= 18 1e2.0; per field U 1e1.1, V 1e1.0, Q 1e2.0, X 1e0.8, c 1e1.7, G 1e0.8; rel(j) at j 0, 1, 2, 5, 10, N-1: -120.5, -1.3, -1.0, -0.5, 0.3, 1.1
+planted check (rel <= 1e-80, unseeded and seeded): FAIL (worst 1e2.0)
+control --mutate=Na: fired (rel > 1e-10, the check FAILED, as required)

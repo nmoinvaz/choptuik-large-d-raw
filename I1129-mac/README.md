@@ -815,3 +815,141 @@ a = 8, 326 against 641 bits read 1.291e-84 at order N.
   corrected to the truth the code computes. No threshold changed.
 
 **Reported beside the rule:** G and R against N, and the window W.
+
+## Route (b), measurement 2: band 1's own recurrence (written 2026-11-30 20:51 UTC, before any run)
+
+> 2. Band 1's own recurrence: from a seed b_0 (taken from the 641-bit series), run L_E[A_1] = -R(A_0)/E_N forward
+> through order 2N - 1 at 106 and 212 bits against the 641-bit split, and report the loss by order. Band 1 must come
+> from this recurrence, so its stability is the other half of (b).
+
+What runs (`planted/band1_rec.py`):
+- The recurrence L_E[A_1] = -R(A_0)/E_N, solved order by order for j = 0..N-1 in mobius_mp's step order: q, X, G, then
+  c one order ahead, P, then Q one order ahead. Every band-1 derivative carries the conjugation d_t -> d_t + N/(t(1-t)),
+  so h D has the stencil [(N+j+1), (a-1) j + N a, -a (j-1)]/(1+a). Every product is linearized at A_0, the 641-bit
+  series' orders 0..N-1 rounded to the working precision.
+- b^P_{N-1} needs the E^2 term (derive_band1.py check 5) and is not formed. U and V are reported through j = N-2; Q =
+  U - V, X, c and G through N-1.
+- The forcing: R(A_0) at orders N-1..2N-1 is formed exactly from the rounded A_0 and omega D (python-flint fmpz_poly,
+  r0_forcing.py's five equation forms). Then F_i = -(1+a)^-N sum_l (-1)^l C(N,l) R[N+i-l] is formed exactly and
+  rounded to the working precision. The loss reported is the recurrence's plus A_0's rounding, not the forcing's
+  formation in floating point.
+- Arithmetic: python-flint arb at the working precision B. The midpoints are the B-bit values; the radii are a
+  rigorous bound for the arithmetic, given the rounded inputs.
+- Unseeded: b_0 comes from the forcing (C and A at order -1 give c_0 and Q_0; X, G and P at order 0 follow). Seeded:
+  b_0 is the 641-bit split's b_0 rounded to B.
+
+Checks and criteria:
+1. Planted (`band1_rec.py planted`): D 40 (N 19), M 8, a = 1, 400 bits, Q_0 = 0.3 times a standard normal (seed 1),
+   omega 1.7. mobius_mp's horizon series to order 2N + 2, its split b_j (j <= N-1, exact inverse transform), against
+   the recurrence from its A_0. PASS iff the largest relative difference over fields and j (max_theta |db| over
+   max_theta |b|) is at most 1e-80. The control `--mutate=Na` drops the conjugation's constant N a/(1+a) from h D and
+   must FAIL.
+2. Reference (D 1e3: ampl_D1000_b641.npz with its state D1000_kc240_xl_fm0.npz, a = 1, N 499): the 641-bit recurrence
+   against the 641-bit split for j <= K - N = 200. The split's error at j is 10^(lost_j + eps), with eps = -154.2
+   (r0_D1000's error of the series past N) and lost_j its cancellation. PASS iff the relative difference is at most
+   10^(lost_j + eps + 2) at every j <= 200 where lost_j + eps <= -40. The two share A_0 and omega; the split reads the
+   series past N, which the recurrence never reads. The 641-bit run is a reference at j only where its arb radius,
+   relative, is at most 1e-80.
+3. Measurement: loss(j) = log10(rel(j) / 2^-B), rel(j) the largest relative difference over fields of the B-bit
+   recurrence from the 641-bit one, at B = 106 and 212, seeded and unseeded. A 641-bit run with A_0 rounded to 106
+   bits (cond) separates A_0's rounding from the arithmetic. Verdict:
+   - STABLE iff max_j loss(j) <= 10 in all four runs;
+   - UNSTABLE iff the unseeded 106-bit run has rel(j) >= 1e-6 at some j <= N-1;
+   - otherwise BOUNDED, with the largest loss and its order.
+   Reported: loss(j) at j 0, 1, 2, 5, 10, 20, 50, 100, 200, 300, 400 and N-1; the slope of loss(j) over j >= N/4 in
+   decades per order; the arb radius; the B-bit forcing's difference from the 641-bit one.
+
+## Measurement 2: the 641-bit reference was wrong, and why (recorded 2026-11-30 21:21 UTC)
+
+**Discrepancy.** jobB1's refcheck failed (rc 1, `planted/band1_refcheck_D1000_lu.log`). The 641-bit band-1 run missed
+the exact split by 149.6 decades of relative error at U, j 3, against a bar of -154.1, and its error grew 11.7 decades per
+order: -61.2 at j 10, +45 at j 20.
+
+**Cause: FLINT's choice of solver, not the recurrence.** python-flint's `arb_mat.solve` with no algorithm takes FLINT's
+default. At prec > 10 n it switches to interval LU, and n is 48 here.
+- Measured switch, on the same X system: rel radius -143.6 at 479 bits under the default and precond, -139.8 under lu;
+  at 481 bits the default gives -139.7, the same as lu, and precond gives -144.1.
+- Interval LU inflates radii at each solve (wrapping). arb then computes the midpoints only to the accuracy the radius
+  claims, so the midpoints lose digits with it.
+- The 106- and 212-bit runs fall under the switch and used precond. Their radius grows about 0.84 decades per order,
+  and through j 10 they agree with the 641-bit run within 2.2 to 2.6 decades of 2^-106 (the 106-bit seed-0 run,
+  `cmp_band1_D1000_b106_s0_vs_lu.json`). Past j 10 the 641-bit run had already lost its digits.
+- The D and M probes at 900 bits under lu grew 1.0 to 5.9 decades per order, more at larger M. That is wrapping's
+  signature: it grows with n.
+
+**Fix.** `band1_rec.py --solve=precond` is now the default and is recorded in each run's meta; `--solve=lu` reproduces
+the fault.
+- D 40, M 32, 900 bits, planted: worst rel 1e-145.9 under lu, 1e-254.8 under precond.
+- jobB1's outputs are kept with an `_lu` suffix. Its cmps against that reference are named `*_vs_lu`, and nothing is
+  read from them.
+
+**Rerun.** `jobB2.sh` reruns the planted check and its Na control, the D/M probes, the 641-bit reference and its
+refcheck, and the comparisons of the 106- and 212-bit runs. Those runs are reused, since they took precond. Then come
+cond106 (A_0 rounded to 106 bits, at 641), b106_F641 (forcing exact at 106) and judge. The criteria are unchanged from
+the section above. Log: `planted/runs_b1.txt`.
+
+## Measurement 2: precond also fails; midpoint arithmetic and its amended criteria (written 2026-11-30 21:26 UTC, before any mid run on D 1e3)
+
+**precond is not enough.** jobB2 was stopped at 21:23 (`planted/runs_b1.txt`).
+- The 106- and 212-bit runs of jobB1, made under precond, differ from each other with loss 2.2 to 2.6 at j <= 10.
+- From j 10 the loss rises 0.88 decades per order, the rate of their radius growth: 11.2 at j 20 and 32.0 (no digits
+  left) at j 50.
+- It falls back to 1.65 at j 150 and stays between 2 and 4 through j 400. Their X and G midpoints are exactly 0 from
+  j 100 on.
+- The planted probes under precond lose 0.87 decades per order from j 10 at D 200, M 8.
+- So arb truncates midpoints to the accuracy the radius claims, and any radius growth from wrapping becomes real loss.
+  A rigorous ball bound and a floating-point loss are different things, and the measurement asks for the second.
+- Files: `cmp` of b106_s0 against b212_s0 in `band1_b106_vs_b212_s0_precond.log`; the probes in
+  `band1_probe_NM_precond.log`.
+
+**Midpoint arithmetic** (`band1_rec.py --arith=mid`, now the default). Every stored value drops its radius, and the X
+and P solves are arb_mat.solve's approx, an LU with partial pivoting on midpoints. That is floating point at B bits,
+the arithmetic hp's dd and qd perform. `--arith=ball` keeps the earlier path as the control.
+- Planted, D 40 M 8 at 400 bits: PASS, worst 1e-109.5 (ball: 1e-106.2). `--mutate=Na` fires, rc 0.
+- D 40 M 32 at 900 bits: 1e-267.5, flat over j (ball lu 1e-145.9, ball precond 1e-254.8).
+- D 200 M 8 at 900 bits: from 1e-266.3 at j 10 to 1e-219.1 at j 97 (ball precond 1e-190.4). This is reported, not
+  explained: the plant's own split, which cancels across C(99, l), or the recurrence. The D 1e3 runs separate the two.
+
+**Amended criteria.** Only the reference's trust changes. Criteria 1 and 3 and the verdict rules are as written above.
+- Criterion 2's refcheck (j <= 200, against the exact split) is unchanged.
+- The trust rule "arb radius at most 1e-80" is replaced: a second mid run at 900 bits (ref2) is made, and the 641-bit
+  run is a reference at j iff it differs from ref2 by at most 1e-80 relative (`cmp --ref2=`).
+- Runs (`planted/jobB3.sh`):
+  1. b641 and b900;
+  2. the refcheck;
+  3. b106 and b212, seeded and unseeded, each with its cmp against b641 with ref2 b900;
+  4. cond106 and b106_F641 with their cmps;
+  5. judge.
+- jobB1's ball-precond 106- and 212-bit runs are kept with the suffix `_precond`.
+
+## Measurement 1: result (recorded 2026-11-30 21:27 UTC)
+
+**PASS at every D.** beta_N's loss in w is smaller at N 999 than at N 499, so D 4000 is not due under the rule.
+
+| N | D | eps_N (b106 vs b326, at order N) | L = log10(eps_N / 2^-106) | G (fast windows) | R | s_late, decades per order |
+|---|---|---|---|---|---|---|
+| 499 | 1000 | 2.969e-25 | 7.38 | 0.35 (orders 8-9) | 7.03 | +3.75e-3 (orders 249-499) |
+| 999 | 2000 | 2.946e-28 | 4.38 | 0 | 4.38 | +1.14e-3 (orders 499-999) |
+
+- Predicted L, with every form kept (two points, no D 4000), against the bar L <= 39.18:
+
+  | D | log | power | line | verdict |
+  |---|---|---|---|---|
+  | 2e4 | -5.59 | 0.77 | -49.68 | PASS |
+  | 1e5 | -12.55 | 0.23 | -289.94 | PASS |
+  | 2.5e5 | -16.52 | 0.12 | -740.43 | PASS |
+  | 1e6 | -22.51 | 0.04 | -2992.89 | PASS |
+
+- The log and line forms go below 0, which no loss can. They are extrapolations of a falling L, and the verdict rests on
+  all three lying under a bar 38 decades above them; the power form, 0.04 to 0.77, is the physical one.
+- The ± here: none. L is one measured difference per N, and the forms are exact two-point fits.
+- Controls: `--mutate=scale` fired (d/m 1.000000 on every field), and `--mutate=scale_km1` did not fire (d/m <= 1e-6).
+- Times: b326 20:30:11-21:17:07 (2809 s series), b106 20:35:41-21:17:35 (2511 s), from `runs_w.txt` and the logs.
+- Files: `cmp_D2000_w_b106_b326_K999.{log,json}`, `cmpc_D2000_w_b106_b326_scale{,_km1}.log`, `judge_wN_2pt.{log,json}`,
+  `ampl_D2000_w_b{106,326}.{npz,log}`.
+- The two N use different states: D 1000's `D1000_kc240_xl_fm0`, and D 2000's ladder record
+  `I1098-mac-a_ladder_records_D2000_release_ls_h25_D2000.0000`. Most of D 1000's loss builds over orders 0-100
+  (7.5e-30 to 8.8e-27 on U), and D 2000 has no such rise (1.0e-29 to 2.6e-29). That difference is reported, not
+  explained.
+- Size: band-1 runs at 641 bits and above exceed 90 MB as npz (219 MB at 641), so they are stored gzipped
+  (`band1_D1000_b641_lu.npz.gz`, 27.5 MB; `gunzip -k` restores the npz bit for bit).
