@@ -32,6 +32,17 @@ Files are listed below as they are added.
   err for D 1000, "ladder err_sum (bound to k*, estimator past it, cross-checks)": not a rigorous bound), kfreeze 31,
   kc 240 and 280, join at x 0.7.
 - The cost per residual against D is recorded from each run's own timing (no matrix of runs).
+- One-node full-series Newton step at D 1e3 (`full1.py`, written by 12:57 UTC, before the run): at the
+  converged factored state z (A_0 at ks 160, a 1; Delta(z) - Delta_ref = +1.0000005e-10), the one-node system with
+  the source state's horizon series (ks 1517, Moebius a 8) in place of A_0. Its Jacobian is J_A0 + B: J_A0 is
+  jacobian_s's (octo-double), and B = d(F_full - F_A0)/dz takes forward differences (h 1e-24) in the columns the
+  horizon series reads, m_h and Delta. The step delta = -(J_A0 + B)^-1 F_full(z) is solved in arb at 640 bits.
+  PASS when |Delta(z) + delta_Delta - Delta_ref| <= 1e-12 (the step returns the planted shift to 1%) and the step
+  cuts max |F_full| by at least 10x (the floor rule). Guard: B in three other columns (p1's harmonic 1, c0's 0, the
+  node's p 1) must be 0 to 1e-80, or the column set is wrong and the run stops. Control that must FAIL the first
+  criterion: the A_0-only step, -J_A0^-1 F_A0(z). The 32-direction projection (sub.py's U, V, sigma: the step
+  -(Sigma + U^T B V)^-1 U^T F_full(z) in that subspace) and the full system's Delta gain sum |(J_A0 + B)^-T e_Delta|
+  are reported, not judged.
 
 ## Files
 
@@ -46,7 +57,8 @@ Files are listed below as they are added.
     step) and left direction (J^-T e_Delta) at the converged factored D 2e4 state, by block and theta harmonic.
   - `null2.py`, `null2_*.log`, `.npz`: the same directions under kfreeze none, freeze_m 1 and two_pi 0, with the
     cosines between blocks.
-  - `rank.py`, `rank_*.log`: the near-null space's dimension by inverse iteration (8 random right-hand sides).
+  - `rank.py`: the near-null space's dimension by inverse iteration (8 random right-hand sides); its output is in
+    `null3_*.log`, which runs the same test.
   - `null3.py`, `null3_*.log`, `.npz`: the near-null pair by inverse iteration (r = J^-1 g, q = J^-T r) with the
     rank test of `rank.py` in the same run; saves them as `inv_d`, `inv_g` for `band.py`.
   - `band.py`, `band_*.log`: the first-order Delta change that the horizon series with its band (the source state's
@@ -54,4 +66,15 @@ Files are listed below as they are added.
     stopped by hand, one octo-double residual at ks 20600 had not finished in 28 min.
   - `sub.py`, `sub_*.log`, `.npz`: the k smallest singular values of the factored Jacobian and their vectors, by
     block power iteration on J^-1 (k 64), with each vector's Delta component and block content.
+  - `full1.py`, `full1_*.log`, `.npz`: the one-node full-series Newton step at D 1e3 (criteria above): B's columns,
+    the full and the A_0-only (control) steps, the 32-direction projection, and the full system's Delta gain.
+  - `probe_ks.py`, `probe_ks_D1000_a1.log`: the horizon rows of the factored residual at the converged D 1e3 state
+    with the Moebius series (a 1) stopped at each of 18 orders from 160 to 2000, and their Delta derivative, per bin
+    of orders (exact sums of the eight parts). Reported, not judged.
+  - `band_bins.py`, `band_bins_D1000_a1.log`: the probe's bins as fractions of the band, against the negative
+    binomial of a band with A_1 = b_0 alone.
+- `band1/`: `derive_band1.py` (a copy of the branch's `hp/derive_band1.py` at 97e30d72) and its logs:
+  `derive_band1_mutate0.log` is the check (ALL PASS, exit 0), `_mutate1..6` the controls (each FAILs the check it
+  targets, exit 1); `runs.txt` has the exit codes. The first runs (13:27 UTC) crashed in check 5's series solve and
+  are noted there.
 - `cost/`: `factored_cost.py` runs; `cost.jsonl` holds one record per state.
