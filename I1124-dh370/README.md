@@ -100,3 +100,12 @@ tasks over 8 threads would take 830 s instead of 944 s.
 
 Mean busy threads 4.44 of 8 (45% of thread-time idle): 1.8 after 1200 s, when the horizon thread runs its serial sums
 and solves between the scopes.
+
+### trace4: the same residual at 4 threads (`trace/trace4.*`)
+
+2163 s wall (36:04), 5997 s user, 7885 MiB (peak RSS 8074016 kB by `time`), load 9 to 10. The 8 parts hash the same as the
+base's and trace8's. The trace4 residual's horizon block starts at 236 s, not at 1 s: multishoot 4.1.0's
+`try_block_states` runs the 6 blocks as `(0..nb).into_par_iter()`, the horizon is the last, and at 4 threads a worker takes
+it only once its own Taylor block is done (thread 1, 2908 steps, ended at 236 s). The horizon then takes 1926 s (1864 s at
+8 threads); its scopes 1056 s (944 s at 8), its sums 547 s, `ssolve` 114 s, `psolve` 110 s. At 8 threads the horizon starts at
+1.2 s, so this scheduling costs nothing there.
