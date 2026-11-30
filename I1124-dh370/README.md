@@ -129,3 +129,21 @@ with the one-ulp control. `bits/cmp_small.txt` (`bits_check.py cmp`): all six cl
 | D 6666 | jac | 223.15 s | 222.07 s |
 
 Load (1 min) 6.9 to 14.4 for base and 11.1 to 14.0 for `a`, beside Corona's jobs, so the times are indicative only; the speed claim rests on `speed/`.
+
+## Speed runs without `OPENBLAS_NUM_THREADS=1` (`speed_oldenv/`, superseded)
+
+Three of the first alternating chain's runs, 8 threads, D 100000's gated state (ks 100600), nice 10, `HP_HORIZON_RELAXED=1` only.
+The coordinator found that the far points also export `HP_EXACT_RECIP=1 HP_EXACT_DMAT=1 OPENBLAS_NUM_THREADS=1`
+(`far_point2.sh`, `far_point3.sh`); at `3f4ad107` `form_s.exact_recip()` and `exact_dmat()` default to on, so the one missing
+setting is `OPENBLAS_NUM_THREADS=1`. The chain was stopped after `spd_base2` and restarted with all four (`speed/x_*`);
+`spd_a2` was killed at its start (`speed_oldenv/killed/`). All three hash like base8 (`0a9939625ea2b18c ...`).
+
+| run | build | residual | user CPU | sys CPU | peak RSS | load (1 min) |
+|---|---|---|---|---|---|---|
+| `spd_base1` | base `3f4ad107` | 1694.6 s | 7520.7 s | 10.5 s | 8243 MiB | 6.2 to 13.8 |
+| `spd_a1` | A `d2ead5df` | 1632.1 s | 7573.6 s | 109.1 s | 8310 MiB | 7.7 to 17.4 |
+| `spd_base2` | base `3f4ad107` | 2326.0 s | 7787.2 s | 14.7 s | 8278 MiB | 11.6 to 18.0 |
+
+The same base took 1602.8 s (`base/`), 1694.6 s and 2326.0 s: the wall time follows the load of Corona's jobs on the 12
+hardware threads (this unit runs at nice 10), while user CPU stays within 3.5%. A single wall-time ratio on this machine is
+not a measurement; `a`'s sys CPU rises by 100 s (four rayon scopes per order wake sleeping workers).
