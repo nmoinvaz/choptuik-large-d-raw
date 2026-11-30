@@ -269,3 +269,27 @@ largest forward |z| and the unrun counts per point agree for x20 and x21 and all
 `ecal_x20_check.*`, `ecal_x21_check.*`). Its control, the same run on seeds 22-41, fails the cross-check
 (`ecal_x20_control.*`, exit 1). The first cross-check run failed at 2e-6 in the forward z because the new code stored it
 to 5 decimals; it stores full floats now.
+
+#### Bars of record for the E-inflation check and the forward z (2026-11-30 07:25 UTC by the clock, before the shift runs)
+
+From the `ecal` runs (code 9725e404; `ecal_x20.json`, `ecal_x21.json`, `summary_ecal_calib.md`; both exit 0 at 07:24 UTC),
+2000 unshifted Gaussian seeds per truth, T1-T5.
+
+| ladder | E_ref (median E, all truths) | B_E (of E / E_ref) | forward bars B_i at D 4000, 4628, 5555, 6666, 8000, 20000 |
+|---|---|---|---|
+| x20 | 2.5643e-23 | 13 | 3.1, 3.6, 3.5, 4.3, 3.7 |
+| x21 | 3.3247e-24 | 29 | 3.1, 3.6, 3.5, 4.3, 3.5, 3.8 |
+
+False alarms on the planted seeds (a seed counts once): x20 E 4 of 9943 (0.04%), forward 20 (0.20%), either 24 (0.24%); x21
+E 4 of 9945 (0.04%), forward 27 (0.27%), either 31 (0.31%). The halves of each q99.9 differ by up to 1.9x (x20 T2-T5 16.2
+and 11.6; x21 T1 4.6 and 10.7): the tail of E is heavy and B_E is good to a factor of about 2. Controls: the bars x 0.5 and
+x 0.25 fire many more seeds (x20: E 43 and 823, forward 1921 and 6950 of 9943). The forward fit quotes nothing on 1986-1989
+of 1986-1989 seeds at D 4000 for T2-T5 and on T2 at D 4628 and 5555; the bar at D 4000 is T1's alone and D 4628 uses T1-T4
+(T5 runs on 91 seeds, below `--mincount`). No point is uncalibrated.
+
+What these bars imply for the 20 moved-only cases, from the stored drop-one rerun (`real_x20_drop.json`,
+`real_x21_drop.json`; known before the run, no new fit): the real E is 0.227 of E_ref on both ladders (inside B_E), and the
+20 shifted fits' E / E_ref is 0.42-6.08 on x20 (at most 0.47 of B_E) and 1.58-10.95 on x21 (at most 0.38 of B_E). So the
+E-inflation check as specified is expected to fire on none of the 20. The criterion "all 20 exceed B_E" stays as written;
+the run reports the count, and B_E is not changed. The stored forward maxima of the four D 8000 cases (3.71-3.90) are above
+the forward bars 3.7 (x20) and 3.5 (x21), so the calibrated forward check is expected to fire on them.
