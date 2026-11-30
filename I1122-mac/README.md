@@ -32,3 +32,12 @@ Main, after the merge of the series PRs (main at 0b964f3): `MBASE2` is main ther
 917075a; `src/series.rs` took main's text and the 26 attribute swaps were applied again). `res/*MBASE2*` and `*FMAIN2*` are their
 assembly, `run_main2.sh` and `main2.log` the run, `pr_body_222.md` and `pr_body_223.md` the pull request bodies. `MBASE` and
 `FMAIN` (main at 561efc1) are superseded.
+
+## N24: the gated rule (2026-11-30)
+
+`#[cfg_attr(any(target_arch = "aarch64", target_feature = "avx2"), inline)]` with the complementary `inline(always)` on the
+relaxed sites, so generic x86-64 keeps the forced code. Variants in `res/`: `MBASE7` (main before the change), `SIMD1`
+(main with the simd commit only), `N24M` (main, gated; multidouble `wip/i1122-n24-main`), `B51P` (release/5.1 before),
+`S51P` (5.1 with the simd commit), `N24RP` (5.1, gated; `wip/i1122-n24-5.1`), `C24M` (the C24 rule on main). Compare two
+with `tools/cmp_same.py A B x64 v3 v4 arm`; the PR bodies are `tools/body_main2.md` and `tools/body_51_2.md`, made by
+`tools/mkbody2.py`. Logs: `tools/run_n24*.log`.

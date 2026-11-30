@@ -143,7 +143,7 @@ def totals(names, F):
             elif k == "md":
                 t["md"] += 1
                 md[d] += 1
-    t["lane_by_target"] = lane.most_common(12)
+    t["lane_by_target"] = lane.most_common()
     t["arith_by_target"] = arith.most_common(12)
     t["md_by_target"] = md.most_common(12)
     return t

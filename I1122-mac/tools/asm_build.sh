@@ -22,7 +22,7 @@ codegen-units = 1
 debug = false
 [workspace]
 EOT
-cp "$SP/asm/probe_src/lib.rs" "$D/src/lib.rs"
+cp "${PROBE:-$SP/asm/probe_src/lib.rs}" "$D/src/lib.rs"
 T0=$(date -u +%T)
 ( cd "$D" && nice -n 10 lockf -k "$LOCK" env CARGO_BUILD_JOBS=2 CARGO_TARGET_DIR="$D/target" \
   RUSTFLAGS="--emit asm $*" \

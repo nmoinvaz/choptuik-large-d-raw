@@ -1,0 +1,229 @@
+{
+ "probes": {},
+ "lib": {
+  "functions": 903,
+  "insts": 343237,
+  "lane": 0,
+  "arith": 536,
+  "md": 319,
+  "ymm_funcs": 507,
+  "zmm_funcs": 32,
+  "max_ymm": 11059,
+  "max_zmm": 5676,
+  "max_insts": 11059,
+  "lane_by_target": [],
+  "arith_by_target": [
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dd::DD>>>>",
+    43
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Avx2>>>>>",
+    25
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Sse2>>>>>",
+    24
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Portable>>>>>",
+    24
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Avx512>>>>>",
+    23
+   ],
+   [
+    "multidouble::trig::sin_cos_r",
+    18
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::JobResult<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<multidouble::dd::DD>>>>",
+    16
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::JobResult<rayon::iter::collect::consumer::CollectResult<alloc::vec::Vec<multidouble::dd::DD>>>>",
+    16
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::JobResult<(alloc::collections::linked_list::LinkedList<alloc::vec::Vec<multidouble::dd::DD>>,alloc::collections::linked_list::LinkedList<alloc::vec::Vec<multidouble::dd::DD>>)>>",
+    16
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::JobResult<(rayon::iter::collect::consumer::CollectResult<alloc::vec::Vec<multidouble::dd::DD>>,rayon::iter::collect::consumer::CollectResult<alloc::vec::Vec<multidouble::dd::DD>>)>>",
+    16
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::vec::Vec<alloc::vec::Vec<multidouble::dd::DD>>>",
+    13
+   ],
+   [
+    "core::ptr::drop_in_place<rayon::iter::collect::consumer::CollectResult<alloc::vec::Vec<multidouble::dd::DD>>>",
+    12
+   ]
+  ],
+  "md_by_target": [
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+    55
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+    19
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+    19
+   ],
+   [
+    "multidouble::simd::run_on",
+    17
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+    17
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::StackJob<rayon_core::latch::SpinLatch,rayon_core::registry::Registry::in_worker_cross<rayon_core::join::join_context<rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::DDLu::factor_blocked_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::DDLu::factor_blocked_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},(),()>::{{closure}},((),())>::{{closure}},((),())>>",
+    12
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::hot::with",
+    12
+   ],
+   [
+    "multidouble::linalg::StaircaseLu::solve_many_on::{{closure}}::{{closure}}",
+    9
+   ],
+   [
+    "multidouble::linalg::DDLu::solve_many_on::{{closure}}::{{closure}}",
+    9
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::StackJob<rayon_core::latch::SpinLatch,rayon_core::join::join_context::call_b<(),rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::lu_rect_f64_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}}>::{{closure}},()>>",
+    8
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::StackJob<rayon_core::latch::SpinLatch,rayon_core::join::join_context::call_b<(),rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::DDLu::factor_blocked_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}}>::{{closure}},()>>",
+    8
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::StackJob<rayon_core::latch::LatchRef<rayon_core::latch::LockLatch>,rayon_core::registry::Registry::in_worker_cold<rayon_core::join::join_context<rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::iter::zip::ZipProducer<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::clu_dense_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::iter::zip::ZipProducer<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::clu_dense_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},(),()>::{{closure}},((),())>::{{closure}}::{{closure}},((),())>>",
+    8
+   ]
+  ]
+ },
+ "all": {
+  "functions": 1171,
+  "insts": 355169,
+  "lane": 0,
+  "arith": 536,
+  "md": 319,
+  "ymm_funcs": 534,
+  "zmm_funcs": 32,
+  "max_ymm": 11059,
+  "max_zmm": 5676,
+  "max_insts": 11059,
+  "lane_by_target": [],
+  "arith_by_target": [
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dd::DD>>>>",
+    43
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Avx2>>>>>",
+    25
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Sse2>>>>>",
+    24
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Portable>>>>>",
+    24
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Avx512>>>>>",
+    23
+   ],
+   [
+    "multidouble::trig::sin_cos_r",
+    18
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::JobResult<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<multidouble::dd::DD>>>>",
+    16
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::JobResult<rayon::iter::collect::consumer::CollectResult<alloc::vec::Vec<multidouble::dd::DD>>>>",
+    16
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::JobResult<(alloc::collections::linked_list::LinkedList<alloc::vec::Vec<multidouble::dd::DD>>,alloc::collections::linked_list::LinkedList<alloc::vec::Vec<multidouble::dd::DD>>)>>",
+    16
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::JobResult<(rayon::iter::collect::consumer::CollectResult<alloc::vec::Vec<multidouble::dd::DD>>,rayon::iter::collect::consumer::CollectResult<alloc::vec::Vec<multidouble::dd::DD>>)>>",
+    16
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::vec::Vec<alloc::vec::Vec<multidouble::dd::DD>>>",
+    13
+   ],
+   [
+    "core::ptr::drop_in_place<rayon::iter::collect::consumer::CollectResult<alloc::vec::Vec<multidouble::dd::DD>>>",
+    12
+   ]
+  ],
+  "md_by_target": [
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx512>::vectorize::with",
+    55
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+    19
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Sse2>::hot",
+    19
+   ],
+   [
+    "multidouble::simd::run_on",
+    17
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::vectorize::with",
+    17
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::StackJob<rayon_core::latch::SpinLatch,rayon_core::registry::Registry::in_worker_cross<rayon_core::join::join_context<rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::DDLu::factor_blocked_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::DDLu::factor_blocked_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},(),()>::{{closure}},((),())>::{{closure}},((),())>>",
+    12
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Avx2>::hot::with",
+    12
+   ],
+   [
+    "multidouble::linalg::StaircaseLu::solve_many_on::{{closure}}::{{closure}}",
+    9
+   ],
+   [
+    "multidouble::linalg::DDLu::solve_many_on::{{closure}}::{{closure}}",
+    9
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::StackJob<rayon_core::latch::SpinLatch,rayon_core::join::join_context::call_b<(),rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::lu_rect_f64_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}}>::{{closure}},()>>",
+    8
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::StackJob<rayon_core::latch::SpinLatch,rayon_core::join::join_context::call_b<(),rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::DDLu::factor_blocked_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}}>::{{closure}},()>>",
+    8
+   ],
+   [
+    "core::ptr::drop_in_place<rayon_core::job::StackJob<rayon_core::latch::LatchRef<rayon_core::latch::LockLatch>,rayon_core::registry::Registry::in_worker_cold<rayon_core::join::join_context<rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::iter::zip::ZipProducer<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::clu_dense_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},rayon::iter::plumbing::bridge_producer_consumer::helper<rayon::iter::zip::ZipProducer<rayon::iter::zip::ZipProducer<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksMutProducer<f64>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::slice::chunks::ChunksMutProducer<f64>>,rayon::iter::for_each::ForEachConsumer<multidouble::linalg::clu_dense_on<multidouble::simd::backend::Avx2>::{{closure}}::{{closure}}>>::{{closure}},(),()>::{{closure}},((),())>::{{closure}}::{{closure}},((),())>>",
+    8
+   ]
+  ]
+ }
+}

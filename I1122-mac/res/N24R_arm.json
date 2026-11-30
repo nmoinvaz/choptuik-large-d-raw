@@ -1,0 +1,229 @@
+{
+ "probes": {},
+ "lib": {
+  "functions": 590,
+  "insts": 196130,
+  "lane": 0,
+  "arith": 377,
+  "md": 217,
+  "ymm_funcs": 0,
+  "zmm_funcs": 0,
+  "max_ymm": 0,
+  "max_zmm": 0,
+  "max_insts": 10862,
+  "lane_by_target": [],
+  "arith_by_target": [
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Neon>>>>>",
+    20
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Portable>>>>>",
+    20
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dd::DD>>>>",
+    20
+   ],
+   [
+    "multidouble::trig::sin_cos_r",
+    18
+   ],
+   [
+    "multidouble::exact::DecRat::round",
+    12
+   ],
+   [
+    "multidouble::exact::DecRat::sub_f64",
+    12
+   ],
+   [
+    "multidouble::trig::reduce_fast_k",
+    12
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Neon>>>>",
+    10
+   ],
+   [
+    "<multidouble::qd::QD as multidouble::trig::Ext>::mul",
+    10
+   ],
+   [
+    "multidouble::trig::Acc::round",
+    10
+   ],
+   [
+    "<multidouble::od::OD as multidouble::trig::Ext>::mul",
+    9
+   ],
+   [
+    "<multidouble::od::OD as multidouble::explog::Prec>::times",
+    9
+   ]
+  ],
+  "md_by_target": [
+   [
+    "multidouble::simd::best",
+    26
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+    25
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+    19
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+    18
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+    14
+   ],
+   [
+    "multidouble::simd::run_on",
+    13
+   ],
+   [
+    "core::ptr::drop_in_place<multidouble::linalg::clu_dense_on<multidouble::simd::backend::Neon>::{{closure}}>",
+    9
+   ],
+   [
+    "multidouble::linalg::StaircaseLu::solve_many_on::{{closure}}::{{closure}}",
+    6
+   ],
+   [
+    "multidouble::linalg::DDLu::solve_many_on::{{closure}}::{{closure}}",
+    6
+   ],
+   [
+    "core::ptr::drop_in_place<multidouble::linalg::DDLu::factor_blocked_on<multidouble::simd::backend::Neon>::{{closure}}>",
+    5
+   ],
+   [
+    "multidouble::linalg::ODLu::factor_on::{{closure}}::{{closure}}",
+    4
+   ],
+   [
+    "multidouble::linalg::DDLu::factor_blocked_on::{{closure}}::{{closure}}",
+    4
+   ]
+  ]
+ },
+ "all": {
+  "functions": 793,
+  "insts": 200934,
+  "lane": 0,
+  "arith": 377,
+  "md": 217,
+  "ymm_funcs": 0,
+  "zmm_funcs": 0,
+  "max_ymm": 0,
+  "max_zmm": 0,
+  "max_insts": 10862,
+  "lane_by_target": [],
+  "arith_by_target": [
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Neon>>>>>",
+    20
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Portable>>>>>",
+    20
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::collections::linked_list::LinkedList<alloc::vec::Vec<alloc::vec::Vec<multidouble::dd::DD>>>>",
+    20
+   ],
+   [
+    "multidouble::trig::sin_cos_r",
+    18
+   ],
+   [
+    "multidouble::exact::DecRat::round",
+    12
+   ],
+   [
+    "multidouble::exact::DecRat::sub_f64",
+    12
+   ],
+   [
+    "multidouble::trig::reduce_fast_k",
+    12
+   ],
+   [
+    "core::ptr::drop_in_place<alloc::vec::Vec<alloc::vec::Vec<multidouble::dv::DV<multidouble::simd::backend::Neon>>>>",
+    10
+   ],
+   [
+    "<multidouble::qd::QD as multidouble::trig::Ext>::mul",
+    10
+   ],
+   [
+    "multidouble::trig::Acc::round",
+    10
+   ],
+   [
+    "<multidouble::od::OD as multidouble::trig::Ext>::mul",
+    9
+   ],
+   [
+    "<multidouble::od::OD as multidouble::explog::Prec>::times",
+    9
+   ]
+  ],
+  "md_by_target": [
+   [
+    "multidouble::simd::best",
+    26
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::outline",
+    25
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::hot",
+    19
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Portable>::outline",
+    18
+   ],
+   [
+    "multidouble::v8::<impl multidouble::simd::Simd for multidouble::simd::backend::Neon>::hot",
+    14
+   ],
+   [
+    "multidouble::simd::run_on",
+    13
+   ],
+   [
+    "core::ptr::drop_in_place<multidouble::linalg::clu_dense_on<multidouble::simd::backend::Neon>::{{closure}}>",
+    9
+   ],
+   [
+    "multidouble::linalg::StaircaseLu::solve_many_on::{{closure}}::{{closure}}",
+    6
+   ],
+   [
+    "multidouble::linalg::DDLu::solve_many_on::{{closure}}::{{closure}}",
+    6
+   ],
+   [
+    "core::ptr::drop_in_place<multidouble::linalg::DDLu::factor_blocked_on<multidouble::simd::backend::Neon>::{{closure}}>",
+    5
+   ],
+   [
+    "multidouble::linalg::ODLu::factor_on::{{closure}}::{{closure}}",
+    4
+   ],
+   [
+    "multidouble::linalg::DDLu::factor_blocked_on::{{closure}}::{{closure}}",
+    4
+   ]
+  ]
+ }
+}
