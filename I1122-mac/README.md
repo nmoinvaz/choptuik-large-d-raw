@@ -27,3 +27,8 @@ Contents:
 - `tools/final_asm.sh`: the final asm of a tree on all three targets.
 
 The dh370 asm (rustc 1.99.1, native) is in `I1122-dh370/asm/`.
+
+Main, after the merge of the series PRs (main at 0b964f3): `MBASE2` is main there and `FMAIN2` the rebased change (454e79f and
+917075a; `src/series.rs` took main's text and the 26 attribute swaps were applied again). `res/*MBASE2*` and `*FMAIN2*` are their
+assembly, `run_main2.sh` and `main2.log` the run, `pr_body_222.md` and `pr_body_223.md` the pull request bodies. `MBASE` and
+`FMAIN` (main at 561efc1) are superseded.
