@@ -953,3 +953,68 @@ the arithmetic hp's dd and qd perform. `--arith=ball` keeps the earlier path as 
   explained.
 - Size: band-1 runs at 641 bits and above exceed 90 MB as npz (219 MB at 641), so they are stored gzipped
   (`band1_D1000_b641_lu.npz.gz`, 27.5 MB; `gunzip -k` restores the npz bit for bit).
+
+## Measurement 2: result (recorded 2026-11-30 21:46 UTC)
+
+**Verdict by the rule written before the runs: UNSTABLE** (`planted/judge_band1_D1000.{log,json}`). The unseeded
+106-bit run's relative difference first passes 1e-6 at j 349 (`rel` in `cmp_band1_D1000_b106_s0.json`) and reaches
+1e36 at j 430.
+
+| B | seed | largest loss (decades) | at j | slope over j >= 124 (decades/order) |
+|---|---|---|---|---|
+| 106 | no | 71.54 | 430 | 0.1910 |
+| 106 | yes | 71.54 | 430 | 0.1910 |
+| 212 | no | 71.46 | 430 | 0.1910 |
+| 212 | yes | 71.46 | 430 | 0.1910 |
+
+- Reference: the 641-bit run passes its refcheck against the exact split (j <= 200): the largest rel - (lost + eps) is
+  -34.86, against a bar of +2. It agrees with the 900-bit run to 1e-80 at all 499 orders and to 1e-149.5 at the
+  last.
+- Loss by order (106 bits, unseeded): 2.6 at j 0, 2.3 at j 10, 2.9 at j 50, 3.5 at j 100, 4.6 at j 200, 12.5 at j 300,
+  50.7 at j 400, 71.5 at j 430, 43.5 at j 498.
+
+**What the loss is: the coefficients' conditioning, not accumulated rounding.**
+- The loss in decades is the same at 106 and 212 bits, and the seed changes nothing.
+- cond106 (641-bit arithmetic, A_0 rounded to 106 bits) has the same profile: 2.6 decades over its 2^-106 input at j
+  0, 48.7 at j 400. b106_F641 (106-bit arithmetic, forcing exact) has it too.
+- The absolute error stays near 2^-B times the running peak of |b_j| (`absdiff_D1000_b{106,212}_s0.log`).
+  - max over theta of |b_j| rises from 1e-20.5 at j 0 to 1e127.1 at j 250. It falls to 1e63.4 at j 430 and rises to
+    1e108.5 at j 498.
+  - The 106-bit error is 1e-28.4 to 1e-30.3 relative through j 250. It then holds at 1e98.7 to 1e99.3 through j 430 while
+    b_j falls 64 decades.
+  - The relative loss past j 300 is that dip.
+
+**What it means at the join** (`band1_joinsum.py`; a = 1, z_J = 1/2, t_J = 1/3, w_J = 1, so the band-1 term is
+A_1(t_J) = sum_j b_j t_J^j).
+- **Band 1's t-series cancels 60 decades at the join.** The reference sum is |A_1(t_J)| = 1e-20.6 (U, max over theta),
+  from terms up to 1e39.8 at j 124. The cancellation is 59.5 to 61.0 decades over the fields. The 641- and 900-bit sums
+  agree to 1e-130 relative (`joinsum_D1000_b641_vs_b900.log`).
+- **The value is well-conditioned, and its series is not.** The join's error, field U:
+
+  | run | A_0 | arithmetic | error of A_1(t_J) | relative to A_1(t_J) |
+  |---|---|---|---|---|
+  | cond106 | 106 bits | 641 bits | 1e-48.7 | 1e-28.1 |
+  | 641-bit sum of the exact b_j rounded once to 106 bits | - | exact | 1e8.4 | 1e29.1 |
+  | b106_F641 | 641 bits | 106 bits | 1e10.2 | 1e30.9 |
+  | b106_s0 | 106 bits | 106 bits | 1e10.3 | 1e30.9 |
+  | b212_s0 | 212 bits | 212 bits | 1e-21.5 | 1e-0.9 |
+
+  - In cond106 the per-order errors are as large as b106's (up to 1e8.1 at j 123), but they cancel as the solution's do.
+    A_1(t_J) moves by 1e-28 relative under a 2^-106 change of A_0.
+  - Rounding each exact coefficient once to 106 bits already costs 1e8.4. That is 58 of the 60 decades. The recurrence
+    adds about 2, its loss over orders 100 to 130.
+  - The late orders do not matter at t_J: the 106-bit error at j 430 weighted by t_J^j is 1e-106.
+- Controls of `band1_joinsum.py` (`joinsum_plant_controls.log`). `--plant=124:1e-30` gives 1e9.8 at j 124, and
+  1e-30 times the 1e39.8 term predicts 1e9.8. `--plant=400:1e-30` gives 1e-136.5 at j 400.
+- The cancellation is measured at one N (499). How it grows with N is not measured.
+
+**Consequence for route (b).** Band 1 cannot be summed from its t-coefficients at a = 1 and z_J = 1/2 in dd or qd. In
+qd (b212) its error is 0.13 (U) to 13 (Q) times its value, and it fails every bar. This holds however the coefficients are computed, so the
+recurrence's stability is not the obstacle. Measurement 3 has to form band 1 at the join in a form without this
+cancellation, for example in w, as t5's message allows. The derivation comes first.
+- The D 200, M 8 planted drift (above) fits the coefficients' conditioning seen here, but it was not separated at D
+  200.
+- Files: `band1_D1000_{b641,b900,cond106}.npz.gz` (gzip -9; `gunzip -k` restores them),
+  `band1_D1000_{b106,b212}_s{0,1}.npz`, `band1_D1000_b106_F641.npz` with their logs,
+  `cmp_band1_D1000_*.{log,json}`, `band1_refcheck_D1000.{log,json}`, `judge_band1_D1000.{log,json}`, `joinsum_*.log`,
+  `absdiff_*.log`, `band1_joinsum.py`, `band1_absdiff.py`, `jobB3.sh`, `runs_b1.txt`.
