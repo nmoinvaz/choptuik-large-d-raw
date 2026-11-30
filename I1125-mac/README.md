@@ -254,3 +254,18 @@ drop-one bars of record and the new ones): pass criteria, set before the run.
 - The regression: move, check 1, leave-one-out max and drop-one max m / B of all 82 cases equal the drop-one rerun.
 - A check that has only passed is untested: the bars x 0.25 on the planted seeds must fire (control), and the shifted
   cases that exceed or do not exceed B_E are the demonstration on real data.
+
+#### Amendment before the full run (2026-11-30 07:10 UTC by the clock)
+
+Found while cross-checking the code on seeds 21-40, before any calibration over the 2000 seeds. On planted seeds the forward
+fit often quotes nothing: at D 4000 it runs on 18-19 of 19 quoted seeds for T1 and on none for T2-T5, and T2 never runs at
+D 4000-5555. The 99.9th percentile of fewer than 1000 values is the sample maximum, so a truth sets the forward bar at a
+point only when at least `--mincount` = 1000 of its quoted seeds have a forward fit that runs there. The counts per truth
+and point are reported. A point where no truth reaches 1000 keeps the old bar 10 and is marked uncalibrated in the output.
+Nothing else in the rule changed.
+
+Cross-check of `ecal` on seeds 21-40 against `planted_main.json` (`ecal_crosscheck.py`): E (planted Et x Ft) and the
+largest forward |z| and the unrun counts per point agree for x20 and x21 and all five truths (relative difference 0; files
+`ecal_x20_check.*`, `ecal_x21_check.*`). Its control, the same run on seeds 22-41, fails the cross-check
+(`ecal_x20_control.*`, exit 1). The first cross-check run failed at 2e-6 in the forward z because the new code stored it
+to 5 decimals; it stores full floats now.
