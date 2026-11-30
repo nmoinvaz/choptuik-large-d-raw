@@ -586,3 +586,29 @@ jobF's runs are unchanged (the a = 4 series at 326 bits to K 2800, evalA at both
 is `step1_judge.py --main=band1_D4000_a4_zJ0.667.json --a0=a0tail_D4000_a4_zJ0.667.json
 --plant=band1_D4000_a4_zJ0.667_plant2300.json --ctl=band1_D4000_a4_zJ0.5.json --json=step1_D4000_bar60.json`. The fit
 and the D 2e4 extrapolation stay as recorded above.
+
+## Step 2 at D 1e3: P1's result (recorded 2026-11-30 19:51 UTC)
+
+P1 (`start/D1000_zJ0.667.npz --kc 240`, kfreeze 31, freeze_m 0, two_pi 1, dDelta 1e-10): **FAIL** (rc 1; step2/
+D1000_zJ0.667_kc240.log, .jsonl, .json, .npz). So step 2 at D 1e3 FAILS as written, whatever C1, P2 and C2 give; they
+run as planned in jobLad4.
+
+| it | max \|F\| | after | smallest / largest LU pivot | gain | bound | Delta - Delta_ref after |
+|---|---|---|---|---|---|---|
+| 0 | 6.788e-14 | 7.058e-26 | 1.59e-16 / 8.92 | 1.139e16 | 8.04e-10 | +1.0000058e-10 |
+| 1 | 7.058e-26 | 1.241e-53 | 2.52e-29 / 8.92 | 2.770e30 | 3.44e-23 | +1.0000058e-10 |
+| 2 | 1.241e-53 | none of 7 trials lowered it | 1.50e-56 / 8.92 | 5.398e57 | | (step rejected) |
+
+- max |F| falls quadratically while Delta stays at the planted shift: the steps moved Delta by 5.73e-16 in all
+  (dDelta of it 0; 1.6e-28 at it 1), while the other unknowns moved up to 9.0e-13. The Delta - Delta_ref values are
+  from the log's 40-digit Delta and Delta_ref, in mpmath.
+- The smallest LU pivot falls with max |F| (1.6e-16, 2.5e-29, 1.5e-56 at max |F| 6.8e-14, 7.1e-26, 1.2e-53), and the
+  gain with it. That is the signature of a Jacobian that is singular at the root the iterates approach. Together with
+  the quadratic fall of max |F| it points to roots that are not isolated: near this start, the factored system at the
+  join z 2/3 (kc 240, ks 160, a 1) is solved with Delta left at Delta_ref + 1e-10.
+- At it 2 the step is dominated by that direction (|dz| 1.34e-6, dDelta 5.0e-7). Along it max |F| grows as the
+  square of the step length: 1.54e-13 at lambda 1, 3.75e-17 at lambda 1/64, a factor 4 per halving.
+- Against the plan's reported comparison: the first step's gain, 1.1e16, is not comparable with the x 0.7 runs'
+  1.2e56, because the gain grows as the iterates near the root. At the last LU (max |F| 1.2e-53) it is 5.4e57.
+- What this says about option (a): band 1 at z 2/3 is 1e-190.77 (step 1), so with the join there the band is not what
+  leaves Delta free. The near-null direction of the x 0.7 runs is not removed by moving the join to 2/3 at D 1e3.
