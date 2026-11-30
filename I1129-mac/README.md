@@ -403,3 +403,16 @@ D 1e3 and 2000" in the step-1 result. If it fails either check, step 1 at D 2e4 
   series at 326 bits to K 700 for inference (i); and ks_band.py on D1000.npz at its own a = 8 and ks (499 against 1517)
   for (ii). This replaces the previous bullet's choice of fm0. The fm0 values stay in the record beside them. The reruns are `planted/jobLad.sh` (started as jobC.sh and renamed after the start, so the committed jobC.sh stays; it logs "jobC done") and `jobH2.sh`.
   interior_D1000_ladder (D1000.npz, run as written) is already in.
+- K_0 on one basis (t5, after the step-1 interior post: #1126 gives K_0 184 at D 1e3 for x_l 0.7, interior_mp.py 173
+  at z_J 2/3 and 146 at 1/2 on the same state). Recorded 2026-11-30 18:31 UTC, while `planted/k0_basis.py` ran on D1000.npz and
+  before its output was read. #1126's 184 (raw I1126-mac/interior/D1000.log) came from the same state
+  ($S/states/D1000.npz, the ladder record, not fm0), at x_l = 0.7 in x, with float64 coefficients to K 300, R_c 1.526
+  by the slope of log10 max|a_k| over k in [K/2, K], and the per-field rule: the last order whose term times the tail
+  factor 1/(1 - x/R_c) exceeds 1e-64 of the field's value, plus 1. interior_mp.py's K_0 is the first order from which
+  the largest field's term over its value stays below 1e-64 through K, on a 326-bit series (data at 106 bits), with
+  R_c the smallest k-th root over [K/2, K]. `k0_basis.py` forms both coefficient sets to K 300 on D1000.npz (#1126's
+  centre0 imported from main's solver/factored_s/interior_s.py, identical to c0cefd4d), and reports per set both radius
+  estimators, K_0 by both rules at x 0.7, sqrt(1/2) and sqrt(2/3), and the float64 set's relative difference from the
+  326-bit set per order. It is a measurement with no verdict. Its control is planted: a_k = R^-k (R 1.5, 1.86), where
+  both rules must give ceil(log10(1e-64)/log10(x/R)) within 1 and both estimators R (k0_basis_planted.log, PASS), and
+  `--mutate=tol` (rules at 1e-61) must FAIL (k0_basis_planted_mut_tol.log, rc 1).
