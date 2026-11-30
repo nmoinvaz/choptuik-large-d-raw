@@ -103,6 +103,11 @@ for lk in LAD:
         len(ex), len(mo), min(x["E_ratio"] for x in mo), min(x["E_ratio"] for x in mo) / e["E_bar"],
         ", ".join("%g %+d" % (x["D"], x["sign"]) for x in mo if x["E_ratio"] == min(y["E_ratio"] for y in mo)),
         max(x["E_ratio"] for x in mo)))
+    ec = load("ecal_%s.json" % lk)
+    lo = min(x["E_ratio"] for x in mo)
+    print("a bar low enough to fire on all %d (E / E_ref %.2f) would fire on this share of the unshifted planted seeds: %s" % (
+        len(mo), lo, ", ".join("%s %.1f%%" % (k, 100.0 * sum(1 for c in ec["truths"][k]["cols"] if c["E"] is not None
+                                                          and c["E"] / ec["Eref"] > lo) / ec["truths"][k]["quoted_seeds"]) for k in TR)))
     print("not above B_E: %s" % (", ".join("%g %+d (%.2f x B_E, class %s)" % (x["D"], x["sign"], x["E_ratio"] / e["E_bar"], x["cls"])
                                          for x in mo if x["E_ratio"] <= e["E_bar"]) or "none"))
     print("coverage misses at D >= 896 (|move| above the shifted fit's own E), any class: %s" % (", ".join(

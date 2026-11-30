@@ -293,3 +293,35 @@ What these bars imply for the 20 moved-only cases, from the stored drop-one reru
 E-inflation check as specified is expected to fire on none of the 20. The criterion "all 20 exceed B_E" stays as written;
 the run reports the count, and B_E is not changed. The stored forward maxima of the four D 8000 cases (3.71-3.90) are above
 the forward bars 3.7 (x20) and 3.5 (x21), so the calibrated forward check is expected to fire on them.
+
+#### Results: E-inflation check, calibrated forward z, P7 as coverage (2026-11-30 07:27 UTC by the clock)
+
+Code 9725e404 (`wip/i1125-fit`). Runs, all exit 0: `ecal` x20 and x21 (07:10-07:24 UTC), `real --shift=10 --ecal` x20 and x21
+(07:25-07:26 UTC; `real_x20_ecal.json`, `real_x21_ecal.json`). Every figure comes from `summarize_ecal.py`
+(`summary_ecal_calib.md`, `summary_ecal.md`).
+
+| Criterion written before the run | x20 | x21 |
+|---|---|---|
+| unshifted real E / E_ref at most B_E | 0.227, bar 13: PASS | 0.227, bar 29: PASS |
+| unshifted real forward |z| at most B_i, none unrun | max z / B 0.071: PASS | max z / B 0.071: PASS |
+| the 20 moved-only cases exceed B_E | 0 of 10 (highest 0.47 x B_E): BAD | 0 of 10 (highest 0.38 x B_E): BAD |
+| regression against the drop-one rerun | 40 of 40 | 42 of 42 |
+| uncaught coverage miss (|move| above the shifted fit's own E, no check fires) | 0 | 0 |
+
+Classes of the cases: x20 no quote 16, forward 2, covered 22 (of 40); x21 no quote 14, check 2 2, forward 2, covered 24 (of
+42). No case is a coverage miss by class.
+
+- The E-inflation check does not detect the shifted cases. The shifted fits' E / E_ref is 0.42-6.08 on x20 and 1.58-10.95 on
+  x21, below B_E = 13 and 29. The one case above B_E is x21 D 2000 +10 sigma (31.2, also check 2). The bar is the 99.9th
+  percentile of a heavy tail set by T2-T5 (x20: 12.3 against T1's 5.5; halves differ up to 1.9x), and the real E is 0.227 of
+  E_ref, near the planted median of T1 (0.30). A bar low enough to fire on all 10 would fire on 84-100% of the planted seeds
+  of T2-T5 on x20 (0.42 x E_ref) and 77-96% of T2 and T4 on x21 (1.58 x E_ref). The bars are not changed.
+- The calibrated forward z fires on the four D 8000 moved-only cases: z / B 1.03 and 1.00 (x20, +10 and -10 sigma), 1.09 and
+  1.06 (x21). The x20 D 8000 -10 sigma case is marginal: |z| 3.7106 against the bar 3.7 (1.003). The two coverage misses
+  (x20 D 8000 +10 sigma, move 1.19 of its own E; x21 D 8000 -10 sigma, 1.26) are among the four: both are flagged. The
+  shifted point is the predicted point itself there; at D 896-1549 the forward |z| is at most 0.57 of its bar.
+- The 16 other moved-only cases (D 896-1549, both ladders) are covered: the move is at most 0.39 of the shifted fit's own E.
+  Their forward fits are unrun at 1-4 of the far points (unrun is counted apart, not as a fire).
+- The old forward rule (bar 10, unrun counted as a fire) fires on 10 of 24 quoted x20 cases and 12 of 28 quoted x21 cases,
+  all for unrun fits; the calibrated rule fires on 2 and 2.
+- False alarms on the planted seeds: x20 E 0.04%, forward 0.20%; x21 E 0.04%, forward 0.27%.
