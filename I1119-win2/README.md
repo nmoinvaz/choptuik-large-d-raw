@@ -108,8 +108,8 @@ repeats the horizon columns with `--parts=4`: column 544 on 1 thread and columns
 2400, and the whole 4-part Jacobian (`--jac=4`) on 8 threads at ks 1200 and 2400, for new (rings) and win (rings and
 window), `HP_HORIZON_RELAXED=1`. It ran 2026-11-30 00:27:44 to 00:33:13 UTC, inside `prof_a7`'s row
 `rx_jac_win_S13_t4_n1` (00:13:10 to 00:40:56). The allocator peaks are per process and unaffected; the seconds in the
-`prof_rxq_*` JSON are not clean timings. `prof_a7` was still running when this was written; the rows fetched so far are in `prof/`, and
-`logs/status_prof.log` lists the rest.
+`prof_rxq_*` JSON are not clean timings. `prof_a7` ended at 00:40:56 UTC (its seven rows are in `prof/`; `logs/status_prof.log`
+lists them).
 
 Per-order model of one horizon column, fitted at ks 2400 (`graph/qd_fit.txt`; KiB per series order):
 
@@ -178,3 +178,20 @@ I1119-win2/
 ├── scripts/    PowerShell, cmd and Python run on win2, and the profile lists prof_a1.txt to prof_a8.txt
 └── tests/      multidouble's series tests and clippy on each backend
 ```
+
+## Whole octo-double Jacobian, one tangent (`prof_a7`)
+
+`prof_rx_jac_*` runs `ks_mem.py --jac=8 --tangents=1` on S13 with the relaxed products: the 33 horizon columns and the 544 light
+ones, at ks 2400 (and 1200 on 4 threads). Peak of the Jacobian's allocator table against the horizon-only model of
+`scripts/tab_rx.py`, (shared + T x per thread) x ks:
+
+| build | threads | ks | whole Jacobian (MiB) | horizon-only model (MiB) | difference |
+|---|---|---|---|---|---|
+| new (rings) | 1 | 2400 | 297 | 294 | +1% |
+| new (rings) | 4 | 2400 | 1059 | 1056 | +0.3% |
+| win (rings and window) | 1 | 2400 | 226 | 224 | +1% |
+| win (rings and window) | 4 | 2400 | 937 | 745 | +26% |
+
+The rings build matches its model. The window build on 4 threads holds 192 MiB more than the horizon columns alone explain; about
+205 MiB of its peak is in allocations under 1 MiB, which the table of allocations of at least 1 MiB does not list. The cause is not
+found. The 4-thread rows took 1667 s (new) and 1666 s (win) for ks 1200 and 2400 together; the win row overlapped `prof_a8`.
