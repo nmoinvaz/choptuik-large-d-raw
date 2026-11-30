@@ -455,3 +455,28 @@ D 1e3 and 2000" in the step-1 result. If it fails either check, step 1 at D 2e4 
     It must fire on the a = 8 ladder series at z_J 2/3.
   - The D 2000 a = 8 213-bit run is dropped: its only use was the a = 8 precision check.
   - Inference (ii) (hp's H) and everything else stay as written.
+- t5's word on the amendment (hc, received between 19:01 and 19:03 UTC), verbatim: "1. Yes to the a = 4 series for the D 1e3 precision
+  check and inference (i), with your added check (A_0's term at N - 1 <= 1e-6 of B_1, which must fire on the a = 8
+  series). Post the change with its reason before the a = 4 values are read, as you did; the a = 8 versions are reported
+  as written (expected to fail, for the stated reason); bars and inference (ii) unchanged. 2. Yes: step 2's D 1e3
+  planted runs may start once step 1's D 1e3 part is posted. Step 2 at D 2e4 waits for step 1's D 2e4 entry. Write step
+  2's run plan and its pass bar (planted shift returns to <= 1e-25; the join-at-1/2 A_0-only control must fail) before
+  the first run, as before." The a = 4 series apply at both D (inference (i) is judged at D 1e3 and 2000).
+
+## Step 2 at D 1e3: run plan (written 2026-11-30 19:03 UTC, before the first run)
+
+- Code: hp/factored_solve.py on wip/i1129-factored at 32917763, kernel site1129b, `nice -n 10`, `--threads 2`. Every
+  run: `--node 0 --ks 160 --a 1 --budget 1e-25 --out planted/step2`, with the defaults kfreeze from the start (31),
+  freeze_m 0, two_pi 1, dDelta 1e-10, tol 1e-62, it 12, halvings 6. Stop rule: converged, at the floor (a step that
+  cuts max |F| by less than 10x), or 12 steps.
+  - P1: `start/D1000_zJ0.667.npz --kc 240` (tag D1000_zJ0.667_kc240).
+  - P2: the same start, `--kc 280` (tag D1000_zJ0.667_kc280).
+  - C1: `start/D1000_zJ0.5.npz --kc 240`, A_0 alone with the join at z 1/2 (tag D1000_zJ0.5_kc240_ctl).
+  - C2: P1 with `--mutate=flux` (tag D1000_zJ0.667_kc240_flux).
+- Pass bar, per run: it stops converged or at its floor, its bound gain max |F| <= 1e-27, and |Delta - Delta_ref| <=
+  1e-25, where Delta_ref is D1000.npz's Delta (the script's own criterion with `--budget 1e-25`; exit 0).
+- Step 2 at D 1e3 passes iff P1 and P2 pass and C1 and C2 both fail (exit 1). Reported: the first step's gain against
+  the x 0.7 run's 1.2e56, each step's max |F|, and P1 against P2's Delta.
+- Order (two heavy processes at most; changed before any run, at 2026-11-30 19:06 UTC): `planted/jobLad4.sh` runs, in one slot,
+  the D 1e3 a = 4 series, then P1, C1, P2 and C2 once the step-1 post is up (flag file `step1_D1000_posted`), then the
+  D 2000 a = 4 series. Logs: `planted/step2/<tag>.log`, `.jsonl`, `.json`, `.npz`, and `planted/runs_step2.txt`.
