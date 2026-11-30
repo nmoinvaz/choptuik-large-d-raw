@@ -300,3 +300,29 @@ series' sum at z_J = 1/2, 2/3 and 0.8: err = max_theta |S_lo - S_ref| / max_thet
 single order's share. Run on ampl_D1000_p106 against ampl_D1000_b641 (a = 1, K 499) and on the a = 8 and 63 pairs
 (106 against 326 bits). Control `--mutate=y5` (order 5 times 1 + 1e-15) must raise err by orders of magnitude. These
 numbers are for t5's choice of design; no verdict rests on them.
+
+**Results of the lever (a = 63) and the w series at D 1e3** (written 2026-11-30 17:55 UTC; numbers from the files named; the rule
+of the two paragraphs above, eps_N <= 2.3e-25, 106 against 326 bits).
+- a = 63 (`cmp_D1000_a63_b106_b326_K499.json`, `judge_lever_8_63.log`): eps_N 2.562e-25, FAIL (1.11x the bar). Growth
+  7.32 decades over u = 2^-106 (G 0.36, R 6.96, window only orders 8-9). Controls (`cmpc_D1000_a63_*.log`): the plant at
+  K fires (d/m 0.99990 to 1.00031), the plant at K - 1 does not (d/m <= 1.0e-3): both PASS.
+- w, a -> infinity (`cmp_D1000_w_b106_b326_K499.json`, `judge_lever_w.log`): eps_N 2.969e-25, FAIL (1.29x the bar).
+  Growth 7.38 decades (G 0.35, R 7.03, window orders 8-9). Controls (`cmpc_D1000_w_*.log`): fires (d/m 0.99990 to
+  1.00005), does not fire at K - 1 (d/m <= 1.0e-3): both PASS.
+- The nearest singularity is z = infinity (t = -1/a, w = -1). The coefficients' growth per order (the slope of L over
+  orders 50..200 minus log10 x_J) is 0.9019 at a = 8 and 1.7979 at a = 63, against log10 a = 0.9031 and 1.7993, and
+  -0.0015 in w (0 predicted). At z_J = 1/2 the terms' slope is -0.0981 (a = 8) and -0.0150 (a = 63), against
+  log10(a/(2 + a)) = -0.0969 and -0.0136, and -0.0015 in w: w_J = 1 lies on the w series' circle of convergence.
+  L(N - 1) is -40.6 (a = 8), -7.7 (a = 63) and -0.9 (w): none of the three has converged at the join by order N.
+- At z_J = 1/2, k_0(1e-64) from the rate a/(2 + a) (`join_rate.json`) is 134, 660, 4715 and 37726 at a = 1, 8, 63
+  and 511. The largest a with k_0 <= N is 5.82, 12.58, 66.85 and 134.71 at N = 499, 999, 4999 and 9999.
+- w at the moved joins (`wdecay_w_zJ.log`, the 326-bit run): k_0(1e-64) 211 at z_J = 2/3 and 106 at 0.8, against 92
+  and 67 for t at a = 1 (`wdecay_a1_zJ.log`).
+- dd's error of the join sum (`join_err.log`, `join_err_*.json`, K = 499; rc 0 0 0 0 in `runs_w.txt`; the first launch,
+  17:32, failed with rc 127 before any run and was rerun by `jobJE.sh`): at z_J = 1/2, 2/3 and 0.8, a = 1 (106 against
+  641 bits): 3.60e-29, 3.05e-30, 9.56e-31; a = 8: 1.85e-27, 1.36e-28, 3.24e-29; a = 63: 1.86e-27, 1.37e-28, 3.25e-29
+  (106 against 326 bits; at z_J = 1/2 these two are partial sums, the series not having converged by K). The control
+  `--mutate=y5` at a = 1 raises err to 1.44e-17, 8.42e-19 and 3.72e-20: it fires.
+- D 2000, a = 8, reported (`cmp_D2000_a8_b106_b326.json`): dd's eps_N = 3.22e-2 at N = 999, a loss of 30.42 decades
+  against 14.09 at N = 499.
+- a = 511 is running (lane 2 of `jobL.sh`); it is judged by the same rule when it ends.
