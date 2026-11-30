@@ -12,7 +12,7 @@ and the bit rows of cut 2 on dh370 (`../../I1119-dh370/step4/`).
 `rx_win_S13_j8_t1.json`, `rx_win_S66_j2.json` ks 400, from the reference build at 4 threads; the hashes do not depend on the
 thread count, so 1 and 10 threads compare against the same file; the files are in `bits_ref/`, the scripts read them from a
 scratch directory `bits_rx`). Build: `scripts/build_mac.sh`, hp `de60fa06` over multidouble
-`c7ef0af4` (5.1.0), `cut1_build.log`. Rows are `cut1_bits/<state>_j<parts>_t<threads>_c<C>.{txt,json,cmp}`, all 18 SAME:
+`c7ef0af4` (5.1.0), `cut1_build.log`. Rows are `cut1_bits/<state>_j<parts>_t<threads>_c<C>.{txt,json,cmp}`, all 19 SAME:
 
 | state | parts | threads | C compared |
 |---|---|---|---|
@@ -24,10 +24,12 @@ scratch directory `bits_rx`). Build: `scripts/build_mac.sh`, hp `de60fa06` over 
 | S66 (D 6666) | 2 | 1 | 0, 1, 4 |
 | S66 | 2 | 4 | 0 |
 | S66 | 2 | 10 | 0, 1, 4 |
-| S66 | 8 | 1 | 1 |
+| S66 | 8 | 1 | 1, 4 |
 
 The matrix was trimmed for time (one 1-thread row is about 10 min; the whole matrix is about 13 h at 4 threads). Not run: S13
-8 parts at 10 threads, S66 8 parts at 4 and 10 threads and C = 4, and C > 0 at 4 threads in `cut1_bits/`. The chunked Jacobian
+8 parts at 10 threads, S66 8 parts at 10 threads and at 4 threads with C > 0, and S13 8 parts at 4 threads with C > 0.
+`S66_j8_t1_c4` finished last, after the verdict of #1119 was posted: SAME, 14435 s for the 1-thread row. `S66_j8_t10_c1.txt`
+is empty: it is the row the first, larger runner (`bits4.sh`, exit 143) had started when it was stopped. The chunked Jacobian
 and the Newton step at 4 threads are covered by `hp/cols_in_flight_check.py` (`cut1_check/S13_ks300_t4.txt`, S13 ks 300, 4
 threads): C = 1, 2, 4, 8, 33 and 34 at 2 and 4 parts and C = 1 at 8 parts, columns, Jacobian and Newton step bit for bit against
 C = 0, and the control (`mutate` 58) differs, all PASS. `cut1_check/S13_ks300.txt` is the first run of the check at 1, 4 and 10
