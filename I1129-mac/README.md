@@ -291,3 +291,12 @@ w = (1 - z)/z the band factor is E_N = w^N exactly, and the model's recurrence i
   sum_{k=1..N} (1 + a)^(k - N) C(N - 1, k - 1) beta_k. The k = N term is beta_N; the k < N terms (A_0^w re-expanded in
   t) vanish only as a -> infinity. The split depends on a, because A_0^t is Y truncated below t^N, not below w^N. Only
   the join value Y(t_J), the sum of both parts, does not depend on a.
+
+**Joins off z = 1/2 (reported, not judged).** Written 2026-11-30 17:32 UTC, before join_err.py ran. The lever runs show the series'
+terms at the join z_J = 1/2 fall only by a/(2 + a) per order (the singularity z = infinity at t = -1/a). The rounding
+depends on a alone, the convergence on a and z_J. `planted/wdecay.py --zJ= --K=` gives the decay at other joins
+(`wdecay_a1_zJ.log`, a = 1, the 641-bit series to order 699). `planted/join_err.py LO REF` gives the rounding error of the
+series' sum at z_J = 1/2, 2/3 and 0.8: err = max_theta |S_lo - S_ref| / max_theta |S_ref| per field, and the largest
+single order's share. Run on ampl_D1000_p106 against ampl_D1000_b641 (a = 1, K 499) and on the a = 8 and 63 pairs
+(106 against 326 bits). Control `--mutate=y5` (order 5 times 1 + 1e-15) must raise err by orders of magnitude. These
+numbers are for t5's choice of design; no verdict rests on them.
