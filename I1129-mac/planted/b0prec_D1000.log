@@ -1,0 +1,19 @@
+kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']} python-flint 0.9.0 mutate none
+D 1000.0 M 48 L 289 N 499 x_l 0.7 a 1.0 ks 160: jacobian_s 263 s
+g = (J_A0 + B)^-T e_Delta: sum |g| 3.1788e+10; 1 s
+check: -g^T F_full(z) -1.0000003501e-10 against full1's -1.0000003498e-10: relative 3.12e-10 (<= 1e-6: PASS); F_full 60 s
+residuals at ks [160, 498, 499, 1200]: 53 s
+t_l 0.3422818792, (1 - t_l)^-N 6.2825531e+90, E_N(t_l) 4.6738411e+8
+max |b0 rows| 1.3779e-12, max |band rows| 9.0367e-13; outside the horizon block: 0.0e+00
+b_0 alone: per unit relative error, Delta shift +1.4505e-03 (all alike), at most 4.3320e-03 (worst case); eps* = 1e-26/worst 2.308e-24
+  eps 1e-02: shift +1.451e-05 (FAIL), worst 4.332e-05 (FAIL)
+  eps 1e-04: shift +1.451e-07 (FAIL), worst 4.332e-07 (FAIL)
+  eps 1e-06: shift +1.451e-09 (FAIL), worst 4.332e-09 (FAIL)
+  eps 1e-08: shift +1.451e-11 (FAIL), worst 4.332e-11 (FAIL)
+  decision rule (README): the continued series in double-double
+whole band: per unit relative error, Delta shift -1.0000e-10 (all alike), at most 3.7820e-03 (worst case); eps* = 1e-26/worst 2.644e-24
+  eps 1e-02: shift -1.000e-12 (FAIL), worst 3.782e-05 (FAIL)
+  eps 1e-04: shift -1.000e-14 (FAIL), worst 3.782e-07 (FAIL)
+  eps 1e-06: shift -1.000e-16 (FAIL), worst 3.782e-09 (FAIL)
+  eps 1e-08: shift -1.000e-18 (FAIL), worst 3.782e-11 (FAIL)
+utc 2026-11-30 14:19:58

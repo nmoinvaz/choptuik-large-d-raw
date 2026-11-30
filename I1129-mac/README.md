@@ -55,6 +55,15 @@ Files are listed below as they are added.
   scaled by 1 + eps. Decision rule: the continued series may run in f64 only if the worst case meets the bar at
   eps = 1e-12 (f64's 1e-16 with 1e4 left for the recurrence's own error growth, which this run does not measure);
   otherwise in double-double, if the worst case meets the bar at 1e-28; otherwise octo-double.
+- The late recurrence's own rounding growth (`ampl.py`, written 2026-11-30 14:28 UTC, before the run). At the same
+  D 1e3 state, the Moebius series (a 1) to order N = 499 by mobius_mp.py (the mpmath reference of hp's horizon_mob,
+  full convolutions) at 106 bits (a model of double-double) and at 320 bits (the reference). eps_n = the largest
+  relative difference at order N over the fields U, V, X, c, G (max over theta of the difference over max over theta
+  of the reference). Its Delta shift is at most eps_n sum|g| max|b0 rows| = eps_n 4.4e-2 (`b0prec_D1000.log`: sum|g|
+  3.1788e10 over all of z, max |b0 rows| 1.3779e-12). OK for the late orders in double-double if eps_n <= 2.3e-27
+  (shift < 1e-28, 100x under the 1e-26 bar for dd's arithmetic being looser than a 106-bit rounding); WATCH up to
+  2.3e-25 (the build's dd-against-od comparison decides); BAD above (quad-double or wider for the late orders).
+  Control: `cmp --mutate=scale` (order N of the 106-bit series times 1 + 1e-20) must read eps_n >= 1e-20.
 
 ## Files
 
@@ -89,4 +98,14 @@ Files are listed below as they are added.
   `derive_band1_mutate0.log` is the check (ALL PASS, exit 0), `_mutate1..6` the controls (each FAILs the check it
   targets, exit 1); `runs.txt` has the exit codes. The first runs (13:27 UTC) crashed in check 5's series solve and
   are noted there.
-- `cost/`: `factored_cost.py` runs; `cost.jsonl` holds one record per state.
+- `cost/` (`factored_cost.py` was not run; option (a)'s count replaced it):
+  - `cost_a.py`, `cost_a.log`, `cost_a.json`: coefficient pairs of one residual and of the M + 1 horizon Jacobian
+    columns at D 1e3, 2e4, 1e5, today (ks from the states) against option (a), counted order by order from #1126's
+    `cost_1126.json` (a copy of I1126-mac/interior/cost.json at 5d707b4e9). k_1 = k_0 is an assumption until A_1's
+    term count is measured. Its self-test enumerates the pairs of a small case; `cost_a_mutate_late.log` is the
+    control (full convolutions in the late zone), which FAILs it. Run with `--w_od=102.15` (time_prec's od/dd
+    ratio): the weighted columns count dd pairs, today's series in octo-double, (a)'s A_0 and F_0 in octo-double and
+    its late orders and A_1 in double-double.
+  - `time_prec.py`, `time_prec_D1000.log`: hp's horizon series time per coefficient pair in dd and od lanes
+    (horizon_s at two ks, one thread), for the precision weights.
+  - `runs.txt`: exit codes and times.
