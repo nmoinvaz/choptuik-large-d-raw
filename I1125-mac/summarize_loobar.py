@@ -83,3 +83,25 @@ for lk in LAD:
         print("real records' own check 2: max |z| %.2f (bar %.1f): %s" % (
             r["loo_max"] if "loo_max" in r else max(abs(z) for d, z in r["loo"].items() if z is not None and d >= max(r["D0"], c.get("dmin", 0))),
             c["bar"], "PASS" if r["ok"] else "FAIL"))
+
+print("\n## Regression and the cost of catching the moved-only cases")
+for lk in LAD:
+    old = load("real_%s.json" % lk)["control"]["cases"]
+    new = load("real_%s_bar_all.json" % lk)["control"]["cases"]
+    bad = 0
+    for o, n in zip(old, new):
+        if (o["D"], o["sign"]) != (n["D"], n["sign"]) or (o.get("move") is None) != (n.get("move") is None):
+            bad += 1
+        elif o.get("move") is not None:
+            bad += any(abs(o[k] - n[k]) > 1e-12 * max(1, abs(o[k])) for k in ("move", "loo_max", "check1", "fwd_max"))
+    print("%s: the first P7 run (bar 10) and this run agree in move, check 1, leave-one-out max and forward max in %d of %d "
+          "cases" % (lk, len(old) - bad, len(old)))
+for lk in LAD:
+    mo = [x for x in load("real_%s_bar_d896.json" % lk)["control"]["cases"] if x["cls"] == "moved only"]
+    zmin = min(x["loo_max"] for x in mo)
+    d = load("loobar_%s.json" % lk)
+    print("%s: the %d moved-only cases have leave-one-out max (D >= 896) from %.2f to %.2f; a bar of %.2f would catch all of "
+          "them and false-alarm on seeds above it: %s" % (
+              lk, len(mo), zmin, max(x["loo_max"] for x in mo), zmin, ", ".join(
+                  "%s %d of %d" % (k, sum(1 for m in d["truths"][k]["d896"]["M"] if m > zmin - 1e-9),
+                                   d["truths"][k]["d896"]["counted"]) for k in TR)))

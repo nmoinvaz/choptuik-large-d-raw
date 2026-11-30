@@ -133,3 +133,21 @@ truths, rounded up to 0.1):
 P7 is rerun at both bars with the same classes. A seed counts in a statistic only if its quote exists and no point in
 that statistic's range is unrun. The per-truth q99.9, the split halves and the counts of seeds above 10 are reported for
 both.
+
+### Results of the calibrated bar and the P7 rerun (2026-11-30 05:47 UTC by the clock)
+
+Tables: `summary_loobar.md` (from `python3 summarize_loobar.py`). Runs: `loobar_x20|x21.{json,log}` (2000 seeds 101-2100
+per truth, 04:50-05:45 UTC, code 621e8f18), `real_x20|x21_bar_all|d896.{json,log}` (code 79e12d4a, the four exit 0;
+a first launch with a wrong data path read 0 points and failed at once, its logs were moved to the Trash).
+
+- Bar of record (all points D >= D0): x20 151.2, x21 204.7. Set by T4's low-D transient. Fires on no shifted case.
+- Bar of the D >= 896 statistic (added after the pilot): x20 6.7, x21 8.0. False alarms above it: 1 of 9829 and 2 of 9873
+  seeds; the per-truth q99.9 are 3.6-8.0, set by T2 (x20) and T4 and T5 (x21).
+- The old bar of 10 was not calibrated. Over all points D >= D0, seeds above 10 (x20): T1 21 of 1974, T2 15 of 1959, T3 1 of 1965, T4
+  1108 of 1966, T5 314 of 1965. P5's planted "0 alarms" counted the points D >= 4000 on 20 seeds only.
+- P7 at +-10 sigma, both bars give the same classes: x20 no quote 16, check 2 0, moved only 10 (D 896-1549, 8000), not fired 14
+  (D 250-747). x21 no quote 14, check 2 2 (D 2000, through an unrun leave-one-out run; its z, 7.60 and 7.67, is under 8.0), moved
+  only 10, not fired 16 (D 250-747 and D 20000, which move Delta(1e6) by 0.82 E and 0.76 E, inside the bar).
+- Verdicts at D >= 896 by the written rule: x20 WATCH (ten cases fire only by the move), x21 BAD (D 20000 +-10 sigma does not fire).
+- Regression: the first P7 run (bar 10) and these agree in move, check 1, leave-one-out max and forward max in 82 of 82 cases.
+- Real records' own check 2: 0.24 (x20), 0.35 (x21) over all points; 0.24 and 0.23 over D >= 896: PASS at every bar.
