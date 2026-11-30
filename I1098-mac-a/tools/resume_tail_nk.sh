@@ -18,7 +18,7 @@
 # COMMIT, T (the tools folder, whose kmax_rule.py, kstar_stage.sh and hold_timeouts.sh are blob-checked here).
 {
 MODE=$1; D=$2
-for f in kmax_rule.py:196f12a553edce9651fef58ef90353f3c7fb49b4 kstar_stage.sh:6d29dfc0225a2eff0be932cb849e656c190a0b6e \
+for f in kmax_rule.py:196f12a553edce9651fef58ef90353f3c7fb49b4 kstar_stage.sh:1c40378786bc9dceb2798e5bae1ba2f5c20e037e \
          hold_timeouts.sh:b9a711cad555836b1887162281073b955c42ce21; do
   [ "$(git hash-object --no-filters $T/${f%%:*})" = "${f#*:}" ] || { echo "$T/${f%%:*}: blob differs"; exit 1; }
 done
