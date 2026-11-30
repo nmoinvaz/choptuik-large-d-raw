@@ -265,3 +265,29 @@ grows 27 decades from there to N. (A) 1.651e-34 <= 2.3e-26: PASS. (B) G = 0.0089
 grows about linearly in N (the model's N R_t(a)), so a fixed a does not carry to large N. The cmp controls at D 2000 fired
 at order K and not at K - 1 (`cmpc_D2000_a8_b213_b326_scale*.log`). judge_qd.py's selftest passes and fails under
 `--mutate=thr`.
+
+**The w series, the limit a -> infinity (t5's message after the a = 8 verdict).** Written 2026-11-30 17:09 UTC, before any w run. In
+w = (1 - z)/z the band factor is E_N = w^N exactly, and the model's recurrence is diagonal (M6).
+- Code: `planted/mobw/mobius_mp.py`, a copy of the t reference (wip/large-d-inner 6e231f5a, md5 b7170061) with
+  h = 1 + w, e = 1, z = 1/(1 + w) and L_k's diagonal in the generic form k (2 h_0 c_1 + h_1 - e_1) - G_0 - (n/2 - 1).
+  The docstring lists the three changes. It runs through `ampl.py run STATE planted/mobw K PREC OUT --hmob=inf` (the w
+  module ignores a).
+- Check first (`planted/check_w.py`). sympy: z d/dz = -h d/dt and z^2 d/dz = -e d/dt for t's h and e and for w's,
+  t's L_k diagonal equal to the generic form, w = (1 + a) t/(1 - t), and [t^k] (t/(1 - t))^j = C(k - 1, j - 1). Numbers:
+  the D 1e3 state's series to K 30 at 100 digits in t (a = 1 and 8) and in w. Per field, order and theta point,
+  y_k = sum_{j=1..k} (1 + a)^j C(k - 1, j - 1) beta_j. PASS iff rel <= 1e-50 everywhere. Control `--mutate=h1`
+  (h_1 = 1 + 1e-30) must fail. No w run is read unless the check passes and its control fires.
+- Runs: the D 1e3 state (`D1000_kc240_xl_fm0.npz`) in w, 106 and 326 bits, K = 499 = N. Measured: eps_N = rel(106 vs
+  326) at order N, the largest over fields (`ampl.py cmp ... 106 --K=499`), and G, R, W by judge_qd.py's analysis at
+  u = 2^-106. Decision: the forward recurrence in w meets the D 1e3 bar in dd iff eps_N <= 2.3e-25 (the lever's rule,
+  unchanged). Each cmp's `--mutate=scale` must fire and `--mutate=scale_km1` must not.
+- Reported, not judged (from the 326-bit run): the decay of beta_k below N, which sets A_0^w's term count at the join
+  w_J = 1 (z = 1/2). k_0^w is the first order from which max over fields of |beta_k|/max_j |beta_j| stays below 1e-64
+  through N - 1. #1126's count at a = 1 in t was 136-138 orders.
+- The join's band-1 term in w: Y = A_0^w + w^N A_1^w with A_0^w = sum_{k<N} beta_k w^k and A_1^w(0) = beta_N. A_1^w
+  comes from its own recurrence seeded by beta_N. At the join the term is w_J^N A_1^w(w_J), which is A_1^w(1) at z_J = 1/2.
+  No (1 + a)^N appears.
+- Correction to comment 7284381811 (its last paragraph): E_N(t_J) b_0 depends on a. b_0 = y_N/(1 + a)^N =
+  sum_{k=1..N} (1 + a)^(k - N) C(N - 1, k - 1) beta_k. The k = N term is beta_N; the k < N terms (A_0^w re-expanded in
+  t) vanish only as a -> infinity. The split depends on a, because A_0^t is Y truncated below t^N, not below w^N. Only
+  the join value Y(t_J), the sum of both parts, does not depend on a.
