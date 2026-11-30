@@ -1,0 +1,33 @@
+6286 scopes, tc ends 361 s, tc threads 4
+obs            944.1 s
+cur           1002.8 s
+lpt           1062.6 s
+spt           1150.7 s
+bound          911.0 s
+obs_late       754.4 s
+cur_late       759.7 s
+lpt_late       819.4 s
+saving lpt vs obs -118.5 s; vs simulated current -59.8 s; bound 33.1 s
+k  65537 obs   246.1 sim_cur   246.1 sim_lpt   285.3 sum/8   204.0 max  155.6
+k  49153 obs    79.7 sim_cur    79.4 sim_lpt    87.9 sum/8    68.0 max   77.9
+k  81921 obs    53.9 sim_cur    52.7 sim_lpt    55.4 sum/8    47.9 max   49.1
+k  57345 obs    46.0 sim_cur    44.6 sim_lpt    46.3 sum/8    39.5 max   38.4
+k  32769 obs    45.6 sim_cur    49.0 sim_lpt    52.3 sum/8    42.0 max   45.6
+k  53249 obs    19.5 sim_cur    19.5 sim_lpt    19.7 sum/8    16.6 max   19.5
+
+task seconds by name at the largest scopes (spawn order)
+k         pvv    puv    puu   pcuv    pqx    pcx    pgx    phu    phv    pgu    pgv    pcu    pcv
+ 65537  142.6  142.7  145.4  150.3  145.7  146.3  147.4  103.4  103.4   96.9   61.4   90.5  155.6
+ 49153   45.3   25.2   77.9   47.8   46.3   46.3   48.3   42.7   34.0   29.2   21.3   31.6   48.1
+ 81921   48.2   33.9   37.6   49.1   17.8   31.7   36.3   23.8   21.0   18.2   13.5   17.0   35.0
+ 57345   26.5   25.7   20.6   27.4   34.9   38.4   21.3   20.3   19.4   18.9   16.4   15.9   30.0
+ 32769   38.8   28.2   45.6   34.0   14.2   26.7   32.0   25.6   22.3   14.8   10.9   15.6   26.9
+ 53249    9.3   19.5    6.2   10.4   13.8   13.7   10.8   10.4    6.1    7.4    5.2    6.5   13.1
+
+mean rank (0 = longest) over scopes > 2 s: {'puu': 3.1, 'pgx': 3.5, 'pcx': 3.8, 'pcuv': 3.9, 'pvv': 4.3, 'puv': 4.4, 'pqx': 4.7, 'pcv': 4.8, 'phu': 7.2, 'pcu': 8.6, 'phv': 9.2, 'pgv': 10.1, 'pgu': 10.5}
+
+best static order by swap search (in sample): 1001.9 s vs current 1002.8 s: 0.9 s
+pvv pqx puv pcuv puu pcx pgx phu phv pgu pgv pcu pcv
+fixed desc by total time: puu pvv pcuv pcx pqx puv pcv pgx phu phv pcu pgu pgv 1089.1
+fixed asc  by total time: pgv pgu pcu phv phu pgx pcv puv pqx pcx pcuv pvv puu 1181.1
+scopes > 5 s: 16; current sim 627.4, best permutation per scope (300 draws) 621.2
