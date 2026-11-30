@@ -1,0 +1,27 @@
+ladder x22: 22 points, D 250, 300, 360, 432, 519, 622, 747, 896, 1000, 1291, 1549, 2000, 2231, 2828, 3214, 4000, 4628, 5555, 6666, 8000, 10000, 20000; sigma_i = rel_i x 1e-25; Dt 1e+06, truth at 1e+06
+  ops built (0 s)
+  F0 (x = 0) 2.2591, Ft (Dt) 2.2751; from 92 calibration cases of T1+T2+T3+T4
+  T1: quoted 40/40  covered 19/20 (x=0: 19)  sys ok  Et90 9.03e-25  err90 4.06e-25  (x=0: E90 9.31e-25 err90 4.18e-25)  tight 6  K* 12 D0 250  => P1 OK
+  T2: quoted 39/40  covered 19/20 (x=0: 19)  sys ok  Et90 3.31e-24  err90 1.90e-24  (x=0: E90 3.44e-24 err90 1.98e-24)  tight 4  K* 14 D0 250  => P1 OK
+  T3: quoted 40/40  covered 18/20 (x=0: 18)  sys ok  Et90 1.48e-24  err90 8.33e-25  (x=0: E90 1.53e-24 err90 8.66e-25)  tight 6  K* 13 D0 250  => P1 OK
+  T4: quoted 40/40  covered 19/20 (x=0: 19)  sys ok  Et90 5.23e-24  err90 2.07e-24  (x=0: E90 5.45e-24 err90 2.16e-24)  tight 7  K* 14 D0 250  => P1 OK
+  T5: quoted 39/40  covered 18/20 (x=0: 18)  sys ok  Et90 2.66e-24  err90 1.70e-24  (x=0: E90 2.76e-24 err90 1.77e-24)  tight 3  K* 13 D0 250  => P1 OK
+  held (loo): 4000, 4628, 5555, 6666, 8000, 10000, 20000
+    loo T1: validation seeds with an alarm (|z| > 10) 0 of 20; unchecked 0; |z| med 0.54 max 3.73
+    loo T2: validation seeds with an alarm (|z| > 10) 0 of 20; unchecked 6 (of 20 per point: 4000: 1, 5555: 1, 6666: 1, 8000: 1, 10000: 1, 20000: 1); |z| med 0.59 max 3.63
+    loo T3: validation seeds with an alarm (|z| > 10) 0 of 20; unchecked 3 (of 20 per point: 6666: 1, 10000: 1, 20000: 1); |z| med 0.59 max 3.71
+    loo T4: validation seeds with an alarm (|z| > 10) 0 of 20; unchecked 3 (of 20 per point: 6666: 1, 10000: 1, 20000: 1); |z| med 0.62 max 3.77
+    loo T5: validation seeds with an alarm (|z| > 10) 0 of 20; unchecked 6 (of 20 per point: 4000: 1, 5555: 1, 6666: 1, 8000: 1, 10000: 1, 20000: 1); |z| med 0.60 max 3.74
+  held (fwd): 4000, 4628, 5555, 6666, 8000, 10000, 20000
+    fwd T1: validation seeds with an alarm (|z| > 10) 0 of 20; unchecked 4 (of 20 per point: 4000: 1, 6666: 1, 8000: 1, 10000: 1); |z| med 0.51 max 3.05
+    fwd T2: validation seeds with an alarm (|z| > 10) 0 of 20; unchecked 64 (of 20 per point: 4000: 20, 4628: 20, 5555: 20, 6666: 1, 8000: 1, 10000: 1, 20000: 1); |z| med 0.48 max 2.75
+    fwd T3: validation seeds with an alarm (|z| > 10) 0 of 20; unchecked 26 (of 20 per point: 4000: 20, 4628: 2, 6666: 1, 8000: 1, 10000: 1, 20000: 1); |z| med 0.51 max 3.44
+    fwd T4: validation seeds with an alarm (|z| > 10) 0 of 20; unchecked 25 (of 20 per point: 4000: 20, 4628: 1, 6666: 1, 8000: 1, 10000: 1, 20000: 1); |z| med 0.58 max 2.84
+    fwd T5: validation seeds with an alarm (|z| > 10) 0 of 20; unchecked 43 (of 20 per point: 4000: 20, 4628: 19, 6666: 1, 8000: 1, 10000: 1, 20000: 1); |z| med 0.49 max 3.79
+  done (28 s)
+summary: P1 per ladder and truth (covered of 20 validation seeds; sys; E 90th percentile at Dt; |error| 90th)
+  lad        F0      Ft  T1                      T2                      T3                      T4                      T5                    
+  x22     2.259   2.275  19 E 9.0e-25 e 4.1e-25  19 E 3.3e-24 e 1.9e-24  18 E 1.5e-24 e 8.3e-25  19 E 5.2e-24 e 2.1e-24  18 E 2.7e-24 e 1.7e-24
+control tight (E / 10): coverage falls in 5 of 5 cells
+P1: OK in every cell
+exit 0

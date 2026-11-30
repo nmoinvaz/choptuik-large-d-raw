@@ -43,3 +43,53 @@ thresholds above are not changed after a run.
   1.644412438391850587614423322259381020717 from `I1098-mm5/ladder/D20000/tail_nk/release_ls.jsonl`, σ = 2e-26, an estimate;
   never in the x20 baseline). D 10000 has no final value (its M 48 tail runs on dh170), so it enters planted only, with
   far_calib's σ (rel 0.7).
+
+## Results (2026-11-30 04:43 UTC by the clock; `python3 summarize.py` prints every number below into `summary.md`)
+
+Code: `hp/ladder_d1e6.py` on branch `wip/i1125-fit`. The planted and real runs of the tables ran at commit 7e4365e0
+(`commit.txt`); `planted_x22` and `planted_x20_p3` at d32eb05e, which only adds the ladder x22 (x21 + D 10000).
+
+Δ(10⁶) = 1.6439041203825680454542705 ± 5.8e-24 on the 20 records (x20), and 1.6439041203825680454542703 ± 7.5e-25
+with D 20000 as a labeled candidate (x21, σ 2e-26, an estimate). The ± is E: a fit estimator calibrated on planted
+truth, not an enclosure. Δ∞ = 1.6438937451253575137228693 ± 5.9e-24 (x20); Δ(10⁶) − Δ∞ = 1.0375257e-5.
+
+| # | verdict | numbers |
+|---|---------|---------|
+| P1 | OK | 40 of 40 cells (8 ladders x T1-T5) cover the truth at 10⁶ in at least 18 of 20 validation seeds; minimum 18 (x20 T1, x22 T3 and T5, x24w T2); sys+, sys-, ramp covered in every cell |
+| P2 | OK | worst E 90th percentile 1.3e-22 (x20 T4); bar 1e-20 |
+| P3 | OK | planted: F0 2.7153993918786545 equals the fit of record's F, K and D0 equal for T1-T4; real: Δ∞ and E0 equal to the record's 24 digits (difference 3.0e-25 is the record's truncation), E0 5.923e-24 identical |
+| P4 | OK | x20: check 1 0.23, leave-one-out max 0.24; x21: check 1 0.22, leave-one-out max 0.35 (bars 3.5, 10) |
+| P5 | OK, with a WATCH | real: forward max 0.25 (x20, x21), D 20000 predicted from the 20 below: difference -1.0e-25, sd 7.4e-25, z -0.14 (an estimate, not a record); planted T1-T3: 0 alarms in 20 seeds in every ladder (T4, T5 also 0). WATCH: on T2 the forward check cannot run at D 4000, 4628, 5555 (no quote from the points below, 20 of 20 seeds), nor on T5 at 4000 and 4628 |
+| P6 | OK | E / 10 lowers coverage in 40 of 40 cells; Δ at 10⁵ judged against the truth at 10⁶: covered 0 of 20 in all five truths (error 9.3e-5) |
+| P7 | BAD for 14 cases (x20) and 16 (x21), listed | at +-10σ: x20 fires in 26 of 40, x21 in 26 of 42, x21w in 28 of 42. The cases that do not fire are D 250-747 (moves up to 0.61 E, x20) and, in x21, D 20000 (+0.82 E, -0.76 E; with σ 7e-26 it fires). At +-100σ: x20 fires in 29 of 40 (not D 250-622), x21 in 32 of 42 (not D 250-519). No bar changed |
+
+What P7 shows beyond the table. At D 896-1549 a 10σ shift moves Δ(10⁶) by 1.5-9.7 E while the leave-one-out z reaches only
+4.6-6.7 (bar 10), so the fit's own checks do not report it; the case fires by the move. At D 2000-6666 the shift removes
+the quote. The real records' leave-one-out z are at most 0.35, so the records show no scatter of that kind.
+
+Discrepancies and what changed in the driver:
+
+- The first Dt control (Dt 1e5, truth 1e6) calibrated Ft against the truth at 10⁶, so Ft came out 8.8e19 and the bar
+  swallowed the 9.3e-5 offset: P1 stayed OK and the control did not fire. Found by that control. The driver now
+  calibrates Ft at Dt and judges coverage at --Dtruth. The rows above come from the fixed driver.
+- A first draft of the P3 comparison compared against the wrong key of `fit20/planted20.json` and reported False; the log
+  (`planted_x20_p3.log`) has the corrected line.
+- x21w, x23w, x24w (D 20000 at σ 7e-26, rel 0.7) are sensitivity rows, outside the P1 cell count of the criteria but
+  included in the 40.
+- D 10000, 3.2e4, 5e4, 1e5 have no record yet. They enter planted only (x22, x23, x24). Ladders for a rerun:
+  x22 (adds 10000), x23 (10000, 50000), x24 (+ 100000).
+
+Commands (from `hp/` of the branch; `RAW` is a clone of this repository):
+
+```
+python3 ladder_d1e6.py planted --ladders=x20,x21,x23,x24,x21w,x23w,x24w --held=1 --out=planted_main.json
+python3 ladder_d1e6.py planted --ladders=x22 --held=1 --out=planted_x22.json
+python3 ladder_d1e6.py planted --ladders=x20 --calseeds=1:10 --valseeds=11:20 --out=planted_x20_p3.json
+python3 ladder_d1e6.py planted --ladders=x20 --Dt=1e5 --Dtruth=1e6 --out=planted_p6_Dt1e5.json   # exits 1 by design
+python3 ladder_d1e6.py real --ladder=x20 --cal=planted_main.json --ref=$RAW/I1098-mac-a/fit20/real20.json --shift=10 \
+    --out=real_x20.json $RAW/I1098-mac-a/ladder_records
+python3 ladder_d1e6.py real --ladder=x21 --cal=planted_main.json --shift=10 --out=real_x21.json \
+    --extra=20000:1.644412438391850587614423322259381020717:2e-26 $RAW/I1098-mac-a/ladder_records
+```
+
+Final runs 2026-11-30 04:35 to 2026-11-30 04:43 UTC; every run exited 0 except the P6 control, which exits 1 because its coverage fails.

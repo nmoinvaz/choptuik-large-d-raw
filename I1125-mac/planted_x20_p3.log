@@ -1,0 +1,20 @@
+ladder x20: 20 points, D 250, 300, 360, 432, 519, 622, 747, 896, 1000, 1291, 1549, 2000, 2231, 2828, 3214, 4000, 4628, 5555, 6666, 8000; sigma_i = rel_i x 1e-25; Dt 1e+06, truth at 1e+06
+  ops built (0 s)
+  F0 (x = 0) 2.7154, Ft (Dt) 2.7212; from 52 calibration cases of T1+T2+T3+T4
+  T1: quoted 20/20  covered 10/10 (x=0: 10)  sys ok  Et90 9.24e-24  err90 2.69e-24  (x=0: E90 9.42e-24 err90 2.74e-24)  tight 1  K* 12 D0 250  => P1 OK
+  T2: quoted 20/20  covered 10/10 (x=0: 10)  sys ok  Et90 4.73e-23  err90 1.88e-23  (x=0: E90 4.85e-23 err90 1.93e-23)  tight 3  K* 14 D0 250  => P1 OK
+  T3: quoted 20/20  covered 10/10 (x=0: 10)  sys ok  Et90 1.87e-23  err90 6.01e-24  (x=0: E90 1.91e-23 err90 6.17e-24)  tight 4  K* 13 D0 250  => P1 OK
+  T4: quoted 20/20  covered 10/10 (x=0: 10)  sys ok  Et90 1.14e-22  err90 1.70e-23  (x=0: E90 1.17e-22 err90 1.75e-23)  tight 3  K* 14 D0 250  => P1 OK
+  T5: quoted 20/20  covered 10/10 (x=0: 10)  sys ok  Et90 3.84e-23  err90 1.33e-23  (x=0: E90 3.94e-23 err90 1.37e-23)  tight 2  K* 14 D0 250  => P1 OK
+  done (2 s)
+summary: P1 per ladder and truth (covered of 10 validation seeds; sys; E 90th percentile at Dt; |error| 90th)
+  lad        F0      Ft  T1                      T2                      T3                      T4                      T5                    
+  x20     2.715   2.721  10 E 9.2e-24 e 2.7e-24  10 E 4.7e-23 e 1.9e-23  10 E 1.9e-23 e 6.0e-24  10 E 1.1e-22 e 1.7e-23  10 E 3.8e-23 e 1.3e-23
+control tight (E / 10): coverage falls in 5 of 5 cells
+P1: OK in every cell
+exit 0
+P3 planted half: F0 2.7153993918786545 against the fit of record's F 2.7153993918786545: OK
+  T1: K* 12 D0 250.0 here; record K 12 D0 250.0
+  T2: K* 14 D0 250.0 here; record K 14 D0 250.0
+  T3: K* 13 D0 250.0 here; record K 13 D0 250.0
+  T4: K* 14 D0 250.0 here; record K 14 D0 250.0

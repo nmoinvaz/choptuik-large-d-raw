@@ -1,0 +1,77 @@
+ladder x20: 20 points; F0 2.7154 Ft 2.7212
+  D 250      Delta 1.684955205941560364996 sigma 2.1e-25 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 300      Delta 1.678171015400871495986 sigma 1.7e-25 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 360      Delta 1.672499793793157083327 sigma 1.7e-25 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 432      Delta 1.667761292229811143167 sigma 1.3e-25 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 519      Delta 1.663780871388325109994 sigma 9.1e-26 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 622      Delta 1.660501812395454452123 sigma 1.6e-25 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 747      Delta 1.657732666134966730388 sigma 7.3e-26 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 896      Delta 1.655438242294480322508 sigma 6.8e-26 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 1000     Delta 1.654240854145891716457 sigma 4.7e-26 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 1291     Delta 1.651913434024554227272 sigma 7.8e-26 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 1549     Delta 1.650580020480835511812 sigma 6.6e-26 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 2000     Delta 1.649074313745289309271 sigma 6.5e-26 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 2231     Delta 1.648538566537369952332 sigma 6.6e-26 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 2828     Delta 1.647558973970246673 sigma 6.5e-26 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 3214     Delta 1.647119154952014562939 sigma 1.3e-25 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 4000     Delta 1.646485794200099300904 sigma 6.4e-26 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 4628     Delta 1.646134271596998601158 sigma 1.5e-25 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 5555     Delta 1.645760563800437358103 sigma 6.3e-26 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 6666     Delta 1.645449554900365385838 sigma 6.4e-26 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  D 8000     Delta 1.645190212271047260868 sigma 7.0e-26 (ladder err_sum (bound to k*, estimator past it, cross-checks))
+  ops built (0 s)
+  leave-one-out ops built (6 s)
+  forward ops built (7 s)
+Delta_inf = 1.6438937451253575137228693 +- 5.92e-24 (F0 2.715 x max(h 1.78e-24, s 2.18e-24)); D0 250, central 1/(D-1) K 12; 12 candidates
+Delta(1e+06) = 1.6439041203825680454542705 +- 5.82e-24 (Ft 2.721 x max(h 1.74e-24, s 2.14e-24)); central 1/(D-1) K 12
+  check 1: central fit's max |residual| 0.23 sigma: PASS
+  check 2 (leave-one-out, bar 10): 250: -0.02, 300: -0.03, 360: +0.03, 432: -0.20, 519: +0.20, 622: -0.03, 747: +0.03, 896: -0.02, 1000: +0.02, 1291: +0.02, 1549: -0.03, 2000: -0.00, 2231: +0.03, 2828: +0.08, 3214: -0.24, 4000: +0.00, 4628: +0.24, 5555: -0.07, 6666: -0.04, 8000: +0.06; max 0.24: PASS
+  forward (each point from those below, bar 10): 4000: -0.20, 4628: -0.07, 5555: -0.25, 6666: +0.03, 8000: +0.06; max 0.25: PASS
+  forward D 4000  : predicted 1.646485794200099300904 from the 15 points below, observed 1.646485794200099300904, difference -1.50e-25, sd 7.58e-25 (record sigma 6.4e-26), z -0.20
+  forward D 4628  : predicted 1.646134271596998601158 from the 16 points below, observed 1.646134271596998601158, difference -3.72e-26, sd 5.35e-25 (record sigma 1.5e-25), z -0.07
+  forward D 5555  : predicted 1.645760563800437358103 from the 17 points below, observed 1.645760563800437358103, difference -1.51e-25, sd 6.08e-25 (record sigma 6.3e-26), z -0.25
+  forward D 6666  : predicted 1.645449554900365385838 from the 18 points below, observed 1.645449554900365385838, difference +5.59e-27, sd 2.19e-25 (record sigma 6.4e-26), z +0.03
+  forward D 8000  : predicted 1.645190212271047260868 from the 19 points below, observed 1.645190212271047260868, difference +1.04e-26, sd 1.86e-25 (record sigma 7.0e-26), z +0.06
+control: each point moved by +-100 sigma (fires: no quote, D0 above the point, check 1 > 3.5, leave-one-out |z| > 10, Delta(Dt) moved by more than E = 5.82e-24)
+  D 250      +1: DOES NOT FIRE  (move +0.00 E, check 1 0.23, loo max 0.24, fwd max 0.25)
+  D 250      -1: DOES NOT FIRE  (move -0.00 E, check 1 0.23, loo max 0.24, fwd max 0.25)
+  D 300      +1: DOES NOT FIRE  (move -0.00 E, check 1 0.23, loo max 0.24, fwd max 0.25)
+  D 300      -1: DOES NOT FIRE  (move +0.00 E, check 1 0.23, loo max 0.24, fwd max 0.25)
+  D 360      +1: DOES NOT FIRE  (move +0.02 E, check 1 0.23, loo max 0.24, fwd max 0.24)
+  D 360      -1: DOES NOT FIRE  (move -0.00 E, check 1 0.23, loo max 0.24, fwd max 0.27)
+  D 432      +1: DOES NOT FIRE  (move +0.02 E, check 1 0.23, loo max 0.41, fwd max 0.52)
+  D 432      -1: DOES NOT FIRE  (move +0.16 E, check 1 0.29, loo max 0.44, fwd max 0.43)
+  D 519      +1: DOES NOT FIRE  (move +0.65 E, check 1 1.22, loo max 2.02, fwd max 0.78)
+  D 519      -1: DOES NOT FIRE  (move +0.23 E, check 1 0.22, loo max 1.97, fwd max 0.35)
+  D 622      +1: DOES NOT FIRE  (move +0.72 E, check 1 0.20, loo max 5.46, fwd max 0.81)
+  D 622      -1: FIRES: moved 1.4 E  (move +1.40 E, check 1 0.44, loo max 5.52, fwd max 0.40)
+  D 747      +1: FIRES: loo 12.3; moved 1.9 E  (move +1.88 E, check 1 0.19, loo max 12.29, fwd max 0.61)
+  D 747      -1: FIRES: loo 12.2; moved 2.2 E  (move +2.16 E, check 1 0.19, loo max 12.23, fwd max 0.25)
+  D 896      +1: FIRES: loo 46.6; moved 13.2 E  (move +13.19 E, check 1 1.21, loo max 46.58, fwd max 0.74)
+  D 896      -1: FIRES: loo 46.6; moved 4.4 E  (move +4.39 E, check 1 0.21, loo max 46.62, fwd max 0.50)
+  D 1000     +1: FIRES: loo 50.8; moved 6.4 E  (move +6.37 E, check 1 0.29, loo max 50.84, fwd max 0.70)
+  D 1000     -1: FIRES: loo 50.8; moved 3.5 E  (move +3.55 E, check 1 0.21, loo max 50.80, fwd max 0.71)
+  D 1291     +1: FIRES: loo 66.7; loo unrun; moved 11.0 E  (move +11.03 E, check 1 0.35, loo max 66.72, fwd max 0.00)
+  D 1291     -1: FIRES: loo 66.7; loo unrun; moved 19.7 E  (move +19.69 E, check 1 1.16, loo max 66.69, fwd max 0.00)
+  D 1549     +1: FIRES: no quote
+  D 1549     -1: FIRES: no quote
+  D 2000     +1: FIRES: no quote
+  D 2000     -1: FIRES: no quote
+  D 2231     +1: FIRES: no quote
+  D 2231     -1: FIRES: no quote
+  D 2828     +1: FIRES: no quote
+  D 2828     -1: FIRES: no quote
+  D 3214     +1: FIRES: no quote
+  D 3214     -1: FIRES: no quote
+  D 4000     +1: FIRES: no quote
+  D 4000     -1: FIRES: no quote
+  D 4628     +1: FIRES: no quote
+  D 4628     -1: FIRES: no quote
+  D 5555     +1: FIRES: no quote
+  D 5555     -1: FIRES: no quote
+  D 6666     +1: FIRES: no quote
+  D 6666     -1: FIRES: no quote
+  D 8000     +1: FIRES: no quote
+  D 8000     -1: FIRES: no quote
+control: fires in 29 of 40 cases; does not fire in 11: 250 +1, 250 -1, 300 +1, 300 -1, 360 +1, 360 -1, 432 +1, 432 -1, 519 +1, 519 -1, 622 +1
+exit 0

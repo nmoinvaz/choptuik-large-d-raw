@@ -1,0 +1,15 @@
+ladder x20: 20 points, D 250, 300, 360, 432, 519, 622, 747, 896, 1000, 1291, 1549, 2000, 2231, 2828, 3214, 4000, 4628, 5555, 6666, 8000; sigma_i = rel_i x 1e-25; Dt 100000, truth at 1e+06
+  ops built (0 s)
+  F0 (x = 0) 2.7154, Ft (Dt) 2.7753; from 92 calibration cases of T1+T2+T3+T4
+  T1: quoted 39/40  covered  0/20 (x=0: 18)  sys MISS  Et90 7.74e-24  err90 9.34e-05  (x=0: E90 1.01e-23 err90 3.01e-24)  tight 0  K* 12 D0 250  => P1 BAD
+  T2: quoted 39/40  covered  0/20 (x=0: 19)  sys MISS  Et90 3.05e-23  err90 9.34e-05  (x=0: E90 5.16e-23 err90 2.05e-23)  tight 0  K* 14 D0 250  => P1 BAD
+  T3: quoted 39/40  covered  0/20 (x=0: 19)  sys MISS  Et90 1.51e-23  err90 9.34e-05  (x=0: E90 2.15e-23 err90 9.12e-24)  tight 0  K* 13 D0 250  => P1 BAD
+  T4: quoted 39/40  covered  0/20 (x=0: 19)  sys MISS  Et90 9.61e-23  err90 9.34e-05  (x=0: E90 1.37e-22 err90 3.02e-23)  tight 0  K* 14 D0 250  => P1 BAD
+  T5: quoted 39/40  covered  0/20 (x=0: 19)  sys MISS  Et90 3.03e-23  err90 9.34e-05  (x=0: E90 4.02e-23 err90 1.28e-23)  tight 0  K* 14 D0 250  => P1 BAD
+  done (9 s)
+summary: P1 per ladder and truth (covered of 20 validation seeds; sys; E 90th percentile at Dt; |error| 90th)
+  lad        F0      Ft  T1                      T2                      T3                      T4                      T5                    
+  x20     2.715   2.775   0! E 7.7e-24 e 9.3e-05   0! E 3.1e-23 e 9.3e-05   0! E 1.5e-23 e 9.3e-05   0! E 9.6e-23 e 9.3e-05   0! E 3.0e-23 e 9.3e-05
+control tight (E / 10): coverage falls in 0 of 5 cells
+P1: BAD in x20 T1, x20 T2, x20 T3, x20 T4, x20 T5
+p6 exit 1
