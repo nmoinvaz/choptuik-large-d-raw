@@ -151,3 +151,27 @@ a first launch with a wrong data path read 0 points and failed at once, its logs
 - Verdicts at D >= 896 by the written rule: x20 WATCH (ten cases fire only by the move), x21 BAD (D 20000 +-10 sigma does not fire).
 - Regression: the first P7 run (bar 10) and these agree in move, check 1, leave-one-out max and forward max in 82 of 82 cases.
 - Real records' own check 2: 0.24 (x20), 0.35 (x21) over all points; 0.24 and 0.23 over D >= 896: PASS at every bar.
+
+## Follow-up: a drop-one move check (rule written 2026-11-30 05:49 UTC by the clock, before any run of it)
+
+Asked by the coordinator after the leave-one-out bar could not catch the ten moved-only cases per ladder: a drop-one move
+check per point at D >= 896, with a bar per point from the 2000 unshifted planted seeds per truth at the 99.9th percentile,
+written down before the shifts are rerun. The leave-one-out z stays recorded as information.
+
+- Statistic. For a point i with D_i >= 896, the rule is run on the ladder without point i. m_i = (Delta_t(without i) -
+  Delta_t) / E, where Delta_t is the central value at D = 10^6 of the rule on the whole ladder and E = Ft x max(h, s) of that
+  whole-ladder quote (Ft of the ladder from planted_main.json). The sign is kept in the record, the check reads |m_i|.
+- Bar. Planted truths T1-T5, the same Gaussian seeds 101-2100 per truth and ladder (x20, x21) as the leave-one-out bar,
+  sigma_i = rel_i x 1e-25, no shift. q_(i,k) = the 99.9th percentile of |m_i| over the seeds of truth k (the ceil(0.999 n)-th
+  smallest). B_i = the largest q_(i,k) over the five truths, rounded up to two significant figures, in units of E.
+- Counting. A seed whose whole-ladder rule quotes nothing is out of every point's count. A seed whose drop-i fit quotes
+  nothing is out of point i's count and reported apart; in the real check it is a fire, as an unrun leave-one-out run is.
+- Reported with the bars: the split-half q99.9 of each point, the per-point and the family-wise false-alarm rate (the share
+  of seeds where some |m_i| > B_i; the per-point rate is 0.1% by construction, and with 13 or 14 points the family-wise
+  rate can reach 1.3% or 1.4%), and the median |m_i|.
+- Real data. The unshifted records must pass (every |m_i| <= B_i, no drop-i run unquoted); otherwise the work stops there.
+- P7 rerun at +-10 sigma on x20 and x21. The classes are those of the first rerun with one inserted: no quote, dropped,
+  check 1, check 2 (z at the D >= 896 bars 6.7 and 8.0), drop-one move, moved only, not fired. The check sees the whole
+  shifted ladder, its E is the shifted fit's own, and the moves are taken against that fit. The post lists which of the
+  ten moved-only cases the check catches, each with the point i of its largest |m_i| / B_i. The check can fail: a shift
+  that moves Delta_t but no |m_i| over its B_i stays in moved only, and the 20000 cases (0.8 E) are expected to.
