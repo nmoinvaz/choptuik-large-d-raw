@@ -254,3 +254,14 @@ recurrence at that a meets the D 1e3 bar iff eps_N <= 2.3e-25 (the a = 8 rule un
 error is not checked against 641 bits at these a; that check is due at the a chosen for b_0. A deviation from the a = 8
 paragraph above, recorded here: the D 2000 runs at a = 8 and the 641-bit D 1e3 run go to K = N, not N + 20 (the judge
 reads order N only).
+
+**Result of the quad-double rule at a = 8** (written 2026-11-30 17:01 UTC; `planted/judge_qd_a8.log`, `judge_qd_a8.json`, the rule of
+14:59 UTC with the 16:20 amendment, unchanged). Reference check: 326 against 641 bits at D 1e3, order 499, 1.291e-84
+(`cmp_D1000_a8_b326_b641_K499.log`): PASS. D 1e3 (106 against 326 bits): eps_N 1.522e-18, growth 14.09 decades, G 8.01,
+R 6.08. D 2000 (213 against 326 bits, `cmp_D2000_a8_b213_b326.log`): eps_N 1.651e-34, growth 30.34 decades, G 17.12 over
+the orders (871, 931) and (965, 999), R 13.22; the difference sits near 1e-61 (2.6 decades above 2^-213) to order 700 and
+grows 27 decades from there to N. (A) 1.651e-34 <= 2.3e-26: PASS. (B) G = 0.008961 N^1.094, G(9999) 212.7, eps(9999)
+1e161.8 against 2.3e-25: FAIL (line in N: 1e130.2). Quad-double at a = 8: OUT; D 4000 is not due. At fixed a the window
+grows about linearly in N (the model's N R_t(a)), so a fixed a does not carry to large N. The cmp controls at D 2000 fired
+at order K and not at K - 1 (`cmpc_D2000_a8_b213_b326_scale*.log`). judge_qd.py's selftest passes and fails under
+`--mutate=thr`.
