@@ -115,3 +115,21 @@ leave-one-out z stays under the bar of 10. The bar is calibrated, not chosen:
   check, WATCH for the cases that fire only by the move, BAD for a case at D ≥ 896 that does not fire. D 250-747 are
   listed with their moves; the coordinator's reading is that the prediction ignores them. The real records must pass
   check 2 at B (P4), else the work stops there.
+
+### Addendum, 2026-11-30 04:49 UTC by the clock, after a 40-seed pilot and before the full run
+
+Pilot (x21, seeds 101-140, no shift): M by truth, median / largest: T1 1.96 / 3.66, T2 1.99 / 8.10, T3 1.88 / 10.42,
+T4 9.49 / 70.4, T5 5.09 / 33.3. For T4 and T5 (exponentially decaying transients) M is set by the points D 250-519, where
+the transient is still above the noise and the rule's selection has accepted D0 = 250. So the bar as written above will
+be set by those two truths and sit far above the shifted cases' z of 4.6-6.7; and it is set at points that the coordinator
+reads as harmless to the extrapolation. Nothing about the rule changes. Two statistics are stored per seed and truth (the
+|z| of every leave-one-out point with D_i ≥ D0) and each gets its bar by the same rule (99.9th percentile, max over the five
+truths, rounded up to 0.1):
+
+- M (as written): all points with D_i ≥ D0. This bar is the one of record.
+- M896 (added after the pilot): the points with D_i ≥ max(D0, 896), the range where the coordinator says a 10σ error
+  matters. Its bar is reported beside the first, labeled as added after the pilot.
+
+P7 is rerun at both bars with the same classes. A seed counts in a statistic only if its quote exists and no point in
+that statistic's range is unrun. The per-truth q99.9, the split halves and the counts of seeds above 10 are reported for
+both.
