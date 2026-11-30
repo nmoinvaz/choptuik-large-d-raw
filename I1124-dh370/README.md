@@ -55,6 +55,7 @@ end-of-order scopes (13 products on threads).
 | `tools/tl_sampler.py`, `tools/tl_report.py` | the per-thread sampler and its summary |
 | `tools/build.sh` | maturin build of a revision with LTO off, 16 codegen units, 4 jobs, nice 10 |
 | `tools/bits_check.py` | the bit hashes of `residual_s` (od, qd) and the qd Jacobian's horizon rows at 6 columns, with a one-ulp control (written, not run) |
+| `speed/x_*` | the paired runs of base and A in the far points' environment: result line, `time -v`, kernel and environment, load each minute, per-thread `/proc` samples, the 8 output parts |
 | `tools/trace_report.py` | summary of an `HP_TRACE` file (hp `672d550d`, `hp/src/trace.rs`), run on `trace/trace8.jsonl` |
 
 An earlier start of this run (a unit set to nice 10 under a script that adds 10) was stopped after 1.5 minutes and discarded.
@@ -129,6 +130,43 @@ with the one-ulp control. `bits/cmp_small.txt` (`bits_check.py cmp`): all six cl
 | D 6666 | jac | 223.15 s | 222.07 s |
 
 Load (1 min) 6.9 to 14.4 for base and 11.1 to 14.0 for `a`, beside Corona's jobs, so the times are indicative only; the speed claim rests on `speed/`.
+
+## Paired speed runs in the far points' environment (`speed/`)
+
+Six runs, base and A alternating (base1, a1, base2, a2, base3, a3), one residual at D 100000's gated state (ks 100600), 8 threads,
+`nice -n 10`, started 2026-11-30 06:36 UTC, one `systemd-run --user` unit at a time (`i1124-speed*`). Environment of the far points: `HP_EXACT_RECIP=1 HP_EXACT_DMAT=1 HP_HORIZON_RELAXED=1
+OPENBLAS_NUM_THREADS=1`. Base is hp `3f4ad107`, A is `d2ead5df` (four rayon scopes per order forming the sums in parallel).
+Three radcaseb processes (about 170% CPU each) and a python process (about 100%) ran beside every run, at the load log's first and last samples. Files: `x_{base,a}{1,2,3}.{log,env,time,load.log,tl.tsv}` and the
+8 output parts `x_*_ks100600.npz`.
+
+| pair | run | residual | user CPU | sys CPU | peak RSS | load (1 min): median, range |
+|---|---|---|---|---|---|---|
+| 1 | base1 | 1913.0 s | 7369.4 s | 12.4 s | 8257 MiB | 11.6, 7.3 to 18.0 |
+| 1 | a1 | 1520.5 s | 7563.3 s | 109.1 s | 8293 MiB | 12.3, 9.8 to 14.0 |
+| 2 | base2 | 1756.7 s | 7287.8 s | 10.3 s | 8271 MiB | 10.8, 7.3 to 13.4 |
+| 2 | a2 | 1480.5 s | 7694.2 s | 101.5 s | 8257 MiB | 11.3, 7.9 to 13.1 |
+| 3 | base3 | 1744.5 s | 7303.2 s | 10.2 s | 8243 MiB | 10.2, 7.2 to 13.3 |
+| 3 | a3 | 1498.4 s | 7569.0 s | 104.8 s | 8245 MiB | 12.2, 8.7 to 13.7 |
+
+| pair | wall a / base | user CPU a / base |
+|---|---|---|
+| 1 | 0.795 | 1.026 |
+| 2 | 0.843 | 1.056 |
+| 3 | 0.859 | 1.036 |
+
+Median ratio 0.843 against the bar 0.70: **missed**. Peak RSS of A at most 8293 MiB, 1.004 times the base's largest (8271 MiB); the bar
+is 9084 MiB (1.1 times 8258): met. A's sys CPU is about ten times the base's (about 105 s against 10 s), probably from the four scopes per order waking the
+pool's threads (not measured); its user CPU is 2.6 to 5.6% higher.
+
+Bits: the six residuals' 577 entries of 8 parts are identical byte for byte (0 entries differ from base1), and their hashes equal
+base8's and the old-environment runs' (`0a9939625ea2b18c 7da5396a93970298 6ac73dcdf70843dd 0f1a8b1d1803934c 9a0c2a55b4550336
+18a178edab11fdc0 07b65ea1d0c1dd16 fe180a3ee4f220a9`). The control (one ulp up in one entry of part 0, then of part 7, of a3's output)
+changes one entry and the hash each time. `OPENBLAS_NUM_THREADS=1` did not change the bits: base and A hash the same with it
+(here) and without it (`speed_oldenv/`). The base's time with it, 1745 to 1913 s, is not separable from the load by these runs: the
+two runs without it took 1694.6 s (load 6.2 to 13.8) and 2326.0 s (load 11.6 to 18.0).
+
+The base is stable within 0.7% between pair 2 and pair 3 (1756.7 and 1744.5 s, loads 10.8 and 10.2); pair 1's base ran under higher
+load (to 18.0) and 9% slower. Gated-state qd and Jacobian bits of A are not run.
 
 ## Speed runs without `OPENBLAS_NUM_THREADS=1` (`speed_oldenv/`, superseded)
 
