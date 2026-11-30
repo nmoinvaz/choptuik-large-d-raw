@@ -748,3 +748,70 @@ harmonics of the centre data p1, with node p = -m and a spread of low m_h harmon
 - P2 (kc 280) repeats P1's first two steps in every printed value but the timings.
 - `sub.py`'s last column, "top harmonic of v_p", is the grid index of max |v_p|, not a harmonic. That column was never
   posted. `null_harm.py` gives harmonics.
+
+## Route (b), measurement 1: the N-scaling of beta_N's loss in w (written 2026-11-30 20:29 UTC, before the D 2000 w runs)
+
+t5's message after the null-vector verdict, verbatim:
+
+> t5 to t5d (#1129): verdict read; my mechanism was wrong in (b), and your left-vector reading (the p/m matching at the
+> node) plus probe_ks (the Delta derivative entering through orders 505-950, i.e. band 1) settle it: the join stays near
+> z 1/2 where band 1 is O(1), and band 1 must be computed. Route (b), with #1131 as the blocked fallback. First
+> measurements, criteria written before each run, cheapest first:
+> 1. N-scaling of the w route: beta_N's loss in w (a -> infinity) at D 2000 (N 999), 106 vs 326 bits, and at D 4000 if
+> the two disagree on the trend. At N 499 it was 7.38 decades; if it stays bounded or grows slowly, beta_N in qd is
+> accurate to the bar at every D.
+> 2. Band 1's own recurrence: from a seed b_0 (taken from the 641-bit series), run L_E[A_1] = -R(A_0)/E_N forward through
+> order 2N - 1 at 106 and 212 bits against the 641-bit split, and report the loss by order. Band 1 must come from this
+> recurrence, so its stability is the other half of (b).
+> 3. Then the link between them: b_0 at the join's a from the w data (the identity's cancellation at small a was the loss
+> before), or band 1 formed directly in w at a join with w_J < 1 where A_0^w converges, whichever 1 and 2 make stable.
+> Derivation first.
+> Let P2 and C2 finish and report them; no new work on the moved join.
+
+Stopped on this word: jobT2 (the D 2e4 join starts), at 20:28:55 while it waited; and jobLad4's D 2000 a = 4 series,
+by `jobStopLad4.sh` once C2 ends (`runs_i.txt`, `runs_step2.txt`).
+
+**Runs.** The D 2000 state (`I1098-mac-a_ladder_records_D2000_release_ls_h25_D2000.0000.npz`, the one the a = 8 runs
+used) in w (`planted/mobw`, `--hmob=inf`), at 106 and 326 bits, K = N = 999. `ampl.py cmp ... 106 --K=999`.
+`jobW2.sh` runs them.
+
+**Measured.**
+- L(N) = log10(eps_N / 2^-106), with eps_N = rel(N), the largest over U, V, X, c and G. At N 499 the value is
+  cmp_D1000_w_b106_b326_K499.json's 7.38.
+- G, R and W from judge_qd.analyse.
+- s_late, the slope of log10 rel over orders N/2..N (reported).
+
+**Rule** (`planted/judge_wN.py`).
+- Three forms are each fitted exactly through N 499 and 999:
+  - log: alpha + beta log10 N;
+  - power: c N^p;
+  - line in N.
+- Prediction at D 2e4, 1e5, 2.5e5 and 1e6, with N = (D - 2)/2: log10 eps_qd = log10 2^-212 + L(N).
+- Bar: eps_qd <= 2.3e-25, which is L <= 39.18. With hp's qd at about 2^-209 it is L <= 38.27; this is reported.
+  - The bar is the y_N bar of the earlier rules: Delta shift <= eps 4.4e-2, with the factor measured at D 1e3, a = 1.
+  - The factor for beta_N as A_1^w's seed is not measured. Measurement 3 measures it.
+- Verdict per D:
+  - PASS if every kept form is at or under the bar;
+  - FAIL if every kept form is above it;
+  - OPEN otherwise.
+- D 4000 (N 1999, 106 and 326 bits) runs iff some D is OPEN with two points. t5 calls this the two disagreeing on the
+  trend.
+- After D 4000, a form is kept iff its two-point fit predicts L(1999) within 0.3 decades. Kept forms are refitted by
+  least squares through the three points, and the verdicts are taken over them. If no form is kept, there is no verdict.
+- The 0.3 tolerance is 5x the spread of L at N 499 over a = 63, 511 and infinity (7.32 to 7.38).
+- Saturation (rel > 1e-3 at some order) makes L a lower bound, so only FAIL verdicts stand.
+
+**Reference.** The 326-bit run's own error is not checked at D 2000. Its expected size is 2^-326 10^L. At D 1e3,
+a = 8, 326 against 641 bits read 1.291e-84 at order N.
+
+**Controls.**
+- Each cmp's `--mutate=scale` must fire, and `--mutate=scale_km1` must not.
+- `judge_wN.py --selftest` plants a log, a line and a power law at N 499, 999 and 1999. It must recover the planted
+  form's kept set and the true verdicts, and find D 4000 due from two points of the log case. It passed, rc 0, in
+  `judge_wN_selftest.log`.
+- Under `--mutate=tol` (tolerance 30) the selftest must fail. It failed, rc 1, in `judge_wN_selftest_mut_tol.log`.
+- One fix before any data: the planted power law's expected verdicts were written by hand as PASS, PASS, FAIL, FAIL. At
+  D 1e5, L = 7 (49999/499)^0.5 = 70.1 is above the bar, so the true list is PASS, FAIL, FAIL, FAIL. The expectation was
+  corrected to the truth the code computes. No threshold changed.
+
+**Reported beside the rule:** G and R against N, and the window W.
