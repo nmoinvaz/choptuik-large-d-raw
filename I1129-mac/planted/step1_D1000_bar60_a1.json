@@ -1,0 +1,41 @@
+{
+ "bar": 1e-60,
+ "main": {
+  "series": "ampl_D1000_ladder_b641.npz",
+  "a": 1.0,
+  "N": 499,
+  "log10_B1": -190.76604547468858,
+  "log10_tail": -198.0863692824656,
+  "log10_T_Nm1": null,
+  "tail_ok": true,
+  "a0_ok": true,
+  "ok": true
+ },
+ "plant": {
+  "series": "ampl_D1000_ladder_b641.npz",
+  "order": 600,
+  "read": 1.0,
+  "fires": true
+ },
+ "controls": [
+  {
+   "file": "band1_D1000_ladder_zJ0.5_ctl.json",
+   "series": "ampl_D1000_ladder_b641.npz",
+   "a": 1.0,
+   "zJ": 0.5,
+   "log10_B1": -42.46081613877476,
+   "log10_tail": Infinity,
+   "fails": true
+  },
+  {
+   "file": "band1_D1000_ladder_a4_zJ0.5.json",
+   "series": "ampl_D1000_ladder_a4_b326_K700.npz",
+   "a": 4.0,
+   "zJ": 0.5,
+   "log10_B1": -40.04948532188732,
+   "log10_tail": -55.00936007009562,
+   "fails": true
+  }
+ ],
+ "ok": true
+}

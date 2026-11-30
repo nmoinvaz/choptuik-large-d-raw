@@ -499,3 +499,90 @@ D 2e4 entry is not made. Inference (i) passes at both D (+0.50, +0.27).
   p, m, c residual; that unit difference is not checked. Step 1 at D 1e3 does not use H.
 - jobH2's D 2e4 scans were stopped by hand at 19:38:50 UTC (ksband_D20000_h13_qd after 13 min; the dd scan not run):
   their values feed no verdict. Its partial log stays.
+
+## Step 1's second D: D 4000 (plan recorded 2026-11-30 19:43 UTC, before the run)
+
+t5's two messages, verbatim, received after the post of 7289759717 and before this record:
+"t5 to t5d (#1129): agreed on both. 1. Step 1's second D is D 4000, by a direct a = 4 series with the D 1e3 bars (band
+1 at z_J 2/3 <= 1e-30, plant and z 1/2 control). Post the change before the run: "D 2e4 replaced by D 4000 because a
+direct series at D 2e4 costs about 353 h and inference (ii) failed its validation". With D 1e3, 2000 and 4000 measured,
+report band 1 at 2/3 against N with a fit, and give D 2e4 only as an extrapolation of that fit, labelled so (no verdict
+rests on it). Steps 2 and 3 at D 2e4 are the direct tests at that D. 2. The H/B_1 gap: record it as an open discrepancy
+on #1129 (what each measures, the 13.1 decades at D 1e3), and investigate after step 2's D 1e3 verdict; route (ii) is
+not used anywhere until it is explained. Run D 4000 when a heavy slot frees (step 2's P1 first)."
+"t5 to t5d (#1129), Nathan (verbatim): "let's not put anymore work into route 2, it is not working out". So route (ii)
+(the bound from hp's band H) is dropped: no investigation of the H/B_1 gap; record on #1129 that it is dropped by
+Nathan's word, with the two failed validations as they stand. Everything else unchanged: step 2 at D 1e3, then step 1
+at D 4000 by the direct a = 4 series."
+
+- Change: D 2e4 replaced by D 4000 because a direct series at D 2e4 costs about 353 h and inference (ii) failed its
+  validation.
+- Route (ii) is dropped by Nathan's word. Its two validations stand as failed (D 1e3 -3.93 decades, D 2000 -15.62).
+  The H/B_1 gap stays an open discrepancy and is not investigated. H is the change in hp's absolute horizon-block
+  residual (p, m, c rows at x_l) when hp's a = 8 horizon series stops at order N. B_1 is ampl's sum of the series' terms
+  of order N and above at z, over max|S| per field (U, V, X, c, G). At D 1e3, H is 13.10 decades below B_1(1/2) carried
+  to x_l by w^N.
+- State: `states/I1098-mac-a_ladder_records_D4000_release_ls_h23_D4000.0000.npz`, Delta
+  1.6464857942000993009038711500899 (equal to main hp/data/delta_all.csv's D 4000 row to the 32 digits printed), ks
+  4717, a 9.995.
+- Series: `ampl.py run STATE mob1129 2800 326 ampl_D4000_a4_b326_K2800.npz --hmob=4` (N 1999; K 1.40 N, as at D 1e3), nice
+  10, in the heavy slot k0_data frees (`jobF.sh`). Time estimate 7.5 h (K^2.51 from the D 1e3 and D 2000 runs).
+- Evaluation: `evalA.sh D4000_a4 ampl_D4000_a4_b326_K2800.npz 1999` (band1_join.py and a0tail.py at z_J 2/3 and 1/2),
+  and band1_join.py at z_J 2/3 with `--plant=2300`.
+- Bars (D 1e3's): PASS iff B_1(2/3) + tail <= 1e-30. The value counts only if its tail bound is at most 1e-6 of B_1 and
+  A_0's T(N - 1) is at most 1e-6 of B_1 at z 2/3 (the a = 4 check). The plant at order 2300 must be read to 1%.
+- The z 1/2 control: at D 1e3 it fired on the a = 1 series by divergence (r 1.17 at t 1/3, tail infinite), not by
+  band 1's size. On the a = 4 series at D 1e3, B_1(1/2) is 1e-40.05 with tail 1e-55.01 and passes the 1e-30 bar. On the
+  a = 4 series at D 4000 it is therefore expected not to fire. It runs and is reported as a measurement; the control
+  that must fire is the plant.
+- Fit, fixed before the D 4000 value is read: log10 B_1(2/3) = alpha + beta N by least squares on N 499, 999, 1999.
+  The points are a = 4 at 326 bits at each D: D 1e3 ampl_D1000_ladder_a4; D 2000 jobLad4's ampl_D2000_a4_b326_K1350
+  when it lands, until then the a = 8 value, named; D 4000 this series. Reported: alpha, beta against
+  log10((1 - z)/z) = -0.30103, each point's residual, and log10 B_1(2/3) at N 9999 (D 2e4) labeled "extrapolation of the
+  fit, no verdict rests on it", with the range of the three two-point lines (an estimator range, not an error bar).
+- No precision check at D 4000; it is not among D 1e3's bars.
+- Queue: jobT.sh and jobA4b.sh (still waiting, nothing run) are stopped. `jobF.sh`: after k0_data, the D 4000 series,
+  its evaluations, then jobA4b's D 2000 a = 4 213-bit series. `jobT2.sh`: after jobLad4, jobT's two D 2e4 join starts.
+
+## Step 1's bar corrected to 1e-60 (recorded 2026-11-30 19:47 UTC, before the D 4000 run)
+
+t5's message, verbatim (received after the post of 7289859337 and before this record):
+
+> t5 to t5d (#1129): your flag shows my bar was wrong. I called 1e-30 "a thousandth of the Delta-equivalent bar"; with
+> your measured gain of Delta to band content at the join (3.2e10 at D 1e3), Delta to 1e-26 needs band 1 <= about
+> 3e-37 in the worst case, so 1e-30 is far too loose, and it does not separate z 1/2 (1e-40.05 at a = 4) from z 2/3.
+> Correction, stricter, posted before the D 4000 run: step 1's bar is 1e-60 at every D (a thousandth of 1e-26 / gain
+> for gains up to 1e31). Under it the z 1/2 measurement on the a = 4 series (1e-40.05) is again a control that must
+> fail, and the plant at order 2300 must fire. Re-judge D 1e3 under 1e-60 in the same post (1e-190.77 passes; z 1/2
+> at a = 1 diverges, at a = 4 fails). Say in the post that the 1e-30 bar and its "thousandth" reasoning were t5's
+> error.
+
+The 1e-30 bar and its "thousandth" reasoning were t5's error (t5's word above). The bar is 1e-60 at every D, for D 1e3,
+2000 and 4000 alike.
+
+Judge: `planted/step1_judge.py` (band1_join.py's own verdict line keeps its fixed 1e-30 and is not used). Step 1 at a
+D passes iff
+- the main value, B_1 + tail at z_J 2/3, is at most 1e-60, with its tail bound at most 1e-6 of B_1 and A_0's T(N - 1)
+  at most 1e-6 of B_1 (a = 4 series);
+- the plant (B_1 set to 1e-25 at one order past N) is read to 1% and fires the bar;
+- every control fails the bar: z 1/2 on the a = 4 series, and at D 1e3 also z 1/2 on the a = 1 series (no tail bound:
+  its series diverges there).
+
+The judge's own controls (D 1e3 inputs): `--mutate=bar` judges at 1e-200 and must FAIL (step1_judge_mut_bar.log, rc 1);
+a control given the z 2/3 value must PASS the bar and so FAIL the step (step1_judge_ctl_nofire.log, rc 1); at the old
+1e-30 the z 1/2 control on the a = 4 series passes the bar and the step FAILS (step1_judge_bar30.log, rc 1), which is
+the defect t5's correction removes.
+
+### D 1e3 re-judged under 1e-60
+
+| series | z_J 2/3: B_1 + tail | A_0's T(N - 1) | plant (order 600) | z 1/2 control | verdict | file |
+|---|---|---|---|---|---|---|
+| a = 1, 641 bits, K 699 | 1e-190.77 (tail 1e-198.09) | (not given) | read 1.000000, fires | a = 1: 1e-42.46, no tail bound: fails; a = 4: 1e-40.05: fails | PASS (rc 0) | step1_D1000_bar60_a1.log |
+| a = 4, 326 bits, K 700 | 1e-190.77 (tail 1e-239.88) | 1e-202.53 (-11.76 decades) | read 1.000000, fires | a = 4: 1e-40.05: fails | PASS (rc 0) | step1_D1000_bar60_a4.log |
+
+### D 4000 under 1e-60
+
+jobF's runs are unchanged (the a = 4 series at 326 bits to K 2800, evalA at both z, the plant at order 2300). The judge
+is `step1_judge.py --main=band1_D4000_a4_zJ0.667.json --a0=a0tail_D4000_a4_zJ0.667.json
+--plant=band1_D4000_a4_zJ0.667_plant2300.json --ctl=band1_D4000_a4_zJ0.5.json --json=step1_D4000_bar60.json`. The fit
+and the D 2e4 extrapolation stay as recorded above.
