@@ -211,3 +211,46 @@ E, are 0.19 to 1.26 of it. Against the shifted fit's own E, |move| exceeds 1 in 
 x20 D 8000 +10 sigma (1.19) and x21 D 8000 -10 sigma (1.26). The forward check's fires on 16 of the 20 moved-only cases
 come from forward fits that quote nothing; its z stays under 3.9, and unshifted planted seeds also have unrun forward fits
 (T2: all 20 of 20 at D 4000-5555), so it does not detect them.
+
+### E-inflation check, calibrated forward z and P7 as coverage: the rule, written before the run (2026-11-30 07:07 UTC by the clock)
+
+Asked by t5 on #1125 after the drop-one results (comment 7271324631). Nothing below has been run on the 2000 seeds.
+
+**P7 as coverage.** A shifted case is *covered* when |Delta(1e6) shifted - Delta(1e6) unshifted| is at most the shifted
+fit's own E, and a *coverage miss* when it is more and no check fires. Recorded now from the drop-one rerun (56f8f189,
+`summary_drop.md`): two coverage misses at D >= 896, x20 D 8000 +10 sigma (move 1.19 of its own E) and x21 D 8000
+-10 sigma (1.26). "Moved only" (the move against the unshifted E) stays in each row as information.
+
+**E-inflation check.** E = Ft max(h, s) of the whole-ladder quote at Dt. Per ladder, E_ref = the median of E over all
+quoted unshifted Gaussian seeds (101-2100) of all five truths T1-T5 pooled (the sorted list's element n // 2; sigma_i =
+rel_i x 1e-25). R = E / E_ref. B_E = the largest over T1-T5 of the 99.9th percentile of R (the ceil(0.999 n)-th smallest
+of the n quoted seeds of that truth), rounded up to two significant figures. A seed whose whole-ladder rule quotes
+nothing is left out. The check fires when E / E_ref > B_E. The bar is of the form "E exceeds the planted spread of E"; it
+is a planted-calibrated percentile of a fit statistic, not an enclosure.
+
+**Forward z, calibrated.** For each point D_i >= 4000 (the code's default, as the real run), z_i is the forward z of
+`held_z`: the point predicted from the points below it. B_i = the largest over T1-T5 of the 99.9th percentile of |z_i|
+over the quoted seeds whose forward fit at D_i runs, rounded up to two significant figures. The check fires when some
+|z_i| > B_i. A forward fit that quotes nothing is counted apart: its rate per point and truth is reported, it is not a
+fire (the T2 truth has no forward quote at D 4000-5555 on all 20 seeds of `planted_main.json`, so counting it as a
+fire would make the check fire on T2 always). The old bar of 10 stays in the rows as information.
+
+**Calibration runs** (`ladder_d1e6.py ecal`, new subcommand): ladders x20 and x21, 2000 seeds per truth, one process
+each, nice 10. Reported: the bars; the share of seeds with R > B_E, with some |z_i| > B_i and with either (the false-alarm
+rates); the controls bars x 0.5 and x 0.25, which must fire more seeds; the two halves of each q99.9. Code cross-check
+before the full run: `ecal --seeds=21:40` reproduces `planted_main.json` (E of the whole-ladder quote and the forward
+`maxz_by_D` and `unchecked_by_D` of the validation seeds) to rounding; a run that does not stops the work. The bars of
+x22, x23 and x24 are calibrated the same way on that ladder before its real run, on t5's word.
+
+**Real runs after the bars are in the README** (`real --shift=10` with `--ecal`, with the loo bars 6.7 and 8.0, the
+drop-one bars of record and the new ones): pass criteria, set before the run.
+- The unshifted real E / E_ref is at most B_E and every forward |z_i| is at most B_i with no forward fit unrun, on x20
+  and x21.
+- The 20 cases that were moved only (D 896-1549 and D 8000, +-10 sigma, per ladder): t5 expects all 20 to exceed B_E.
+  The count and each case's E / E_ref against B_E are reported, with the two coverage misses named. A case that does not
+  exceed is reported as a miss of this check. The bars are not changed after the run.
+- Classes of the 82 cases, first that applies: no quote; dropped; check 1; check 2; drop-one move; E inflation; forward;
+  coverage miss; covered. Each row also lists every check that fires, so each check's own catches are visible.
+- The regression: move, check 1, leave-one-out max and drop-one max m / B of all 82 cases equal the drop-one rerun.
+- A check that has only passed is untested: the bars x 0.25 on the planted seeds must fire (control), and the shifted
+  cases that exceed or do not exceed B_E are the demonstration on real data.
