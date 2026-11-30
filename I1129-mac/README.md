@@ -612,3 +612,139 @@ run as planned in jobLad4.
   1.2e56, because the gain grows as the iterates near the root. At the last LU (max |F| 1.2e-53) it is 5.4e57.
 - What this says about option (a): band 1 at z 2/3 is 1e-190.77 (step 1), so with the join there the band is not what
   leaves Delta free. The near-null direction of the x 0.7 runs is not removed by moving the join to 2/3 at D 1e3.
+
+## The null-vector diagnostic: t5's hypothesis and its tests (written 2026-11-30 19:56 UTC, before any vector at z 2/3 or z 1/2 is computed)
+
+t5's message, verbatim (received after the post of 7290041474 and before this record):
+
+> t5 to t5d (#1129): read both posts; the P1 failure is clear and well measured.
+> (i) Stop jobF's D 4000 series (do not let it start); step 1 matters only if a join can pass step 2. Let C1, P2 and C2
+> finish as planned and report them.
+> (ii) Yes, run the null-vector diagnostic now, by block as you listed. Test this hypothesis with it, written before
+> you read the vectors: the null space is horizon regularity left unimposed. Regularity at the SSH removes the singular
+> branch with exponent sigma_j = (n/2 - 1 + g - i j omega)/(1 - g), about N for every harmonic j, and a horizon series
+> cut below order Re sigma_j never sees that condition, wherever the join is. Predictions: (a) the near-null dimension
+> is the number of free harmonics + 1 (Delta), as the 32 found; (b) each null vector's horizon-side part is dominated
+> by one harmonic's data at the SSH (m_h or c there) rather than by interior or node values; (c) the near-null
+> directions persist at the join at 1/2 and at 2/3 alike. If (a)-(c) hold, A_0 alone cannot fix Delta at any join, and
+> the condition that does is the series' resonant order ~N per harmonic: route (b) (b_0 / that order stably) or
+> #1131's connection formula, not (a). Post the vectors and the verdict on the hypothesis before choosing.
+
+(i): jobF had started the D 4000 series at 19:48:31, when k0_data ended. It was stopped by hand about 4 min in (runs_i.txt).
+
+**What is computed.** `planted/null_harm.py` (new) works at a converged factored state:
+- the k = 64 smallest singular values of the factored Jacobian, with their right vectors (unknowns) and left vectors
+  (rows), by sub.py's block power iteration on J^-1 through newton_s's octo-double LU (4 iterations, seed 1129);
+- each right vector split by block: p1, c0, the node's p, m and c, m_h, and Delta;
+- each block split by harmonic on the half grid, theta_j = pi j / M, j < M. p1, p, m and m_h take the odd harmonics
+  k = 1, 3, ..., 47; c0 and c take the even ones, k = 0, 2, ..., 48. The transform is orthonormal, so the squared
+  shares add to 1.
+
+It runs on three states:
+- P1's final state (z 2/3);
+- C1's final state (z 1/2), when C1 ends;
+- the x 0.7 result already on disk (`sub_D1000_kc240_xl_fm0.npz`, z 0.49), re-read by the same analysis.
+
+**Limits.**
+- The solves keep the leading double of each part. So singular values more than about 16 decades above sigma_1 are
+  not resolved. At x 0.7, sigma_33 to sigma_63 sit at one value, 1.683e-42, about 1e16 sigma_1: that is this floor,
+  not a measurement.
+- Inside a cluster of near-equal sigma, singular vectors are defined only up to a rotation. So the per-vector readings
+  of (b) are also given for the subspace as a whole.
+
+**Near-null dimension d.** d is the number of sigma_i below the largest ratio sigma_{i+1}/sigma_i among the 64, if that
+ratio is at least 1e6. Otherwise there is no gap: d is undefined, and (a) fails.
+
+**(a) d = the number of free harmonics + 1.** The count, fixed now:
+- p's odd harmonics k <= kfreeze are free. At kfreeze 31 these are k = 1 to 31: 16 harmonics, 32 real dofs (cos and
+  sin).
+- The phase row fixes one combination, which leaves 31.
+- Delta adds one, so d_pred = 32.
+
+(a) holds at a join if d = d_pred exactly.
+
+Supplementary test of the count (mine, not in t5's message): the P1 state with the Jacobian formed at kfreeze 15. p's
+horizon rows for k = 17 to 31 are then pins on p1, and the other rows are unchanged, so d_pred = 2·8 - 1 + 1 = 16. It
+is reported with (a) and judged by the same rule.
+
+**(b) The SSH data dominate.** It is read on the d - 1 null vectors other than the one with the largest |v_Delta|. For
+each of them:
+- (b1) m_h carries the largest squared norm of the four blocks p1, c0, node (p, m and c together) and m_h;
+- (b2) within m_h, one harmonic (cos and sin together) carries at least half of the block's squared norm.
+
+(b) holds if (b1) and (b2) both hold in at least 3/4 of these vectors, and m_h carries the largest share of the
+subspace's squared Frobenius norm among the same four blocks. c at the SSH is not an unknown of the factored system,
+whose horizon data are m_h only, so (b) is read on m_h.
+
+**(c) Persistence.** d equals d_pred at z 1/2 (C1's state) and at z 2/3 (P1's). x 0.7 (z 0.49) is read from the file
+on disk. Reported, not judged: the cosines of the principal angles between the two joins' subspaces, restricted to
+their join-independent parts (p1, c0, m_h and Delta).
+
+**Verdict.** The hypothesis is supported if (a), (b) and (c) all hold. It is rejected if any fails, and the post names
+which. Left vectors are reported by row block (centre p, m and c; horizon p, m and c; the phase row), not judged.
+
+**Control (planted, through the same analysis code).** A synthetic orthonormal basis:
+- 31 vectors, each one m_h harmonic dof with a 0.1 admixture in the other blocks;
+- one Delta-dominated vector;
+- the rest random;
+- sigma from 1e-58 to 1e-54, then 1e-42.
+
+The analysis must report d = 32 and (b1) and (b2) in all 31. `--mutate=shift` moves the block layout by M, so m_h is
+read at c's slice, and (b) must FAIL. The script exits 1 if the planted check fails.
+
+## Correction to the route (ii) record (2026-11-30 20:13 UTC)
+
+t5's word: Nathan's "route 2" meant the ladder fit (#1125, closed), not route (ii); the relay misread it. Route (ii) stays
+as it stands: it failed its two validations and no verdict uses it. The H/B_1 gap is an open discrepancy of the fast
+method, to investigate after the null-vector verdict. Comment 7289859337 carries the same correction. Nathan also
+said that all D 1e6 work goes to the fast method alone.
+
+## The null-vector diagnostic: results and verdict (recorded 2026-11-30 20:23 UTC)
+
+Runs (`runs_i.txt`): `null_harm.py run` on P1's final state (z 2/3) at kfreeze 31 and at kfreeze 15, and on C1's final
+state (z 1/2). `null_harm.py read` on the x 0.7 vectors (`sub_D1000_kc240_xl_fm0.npz`). All exited 0. The planted
+check PASSes (`null_harm_planted.log`, rc 0), and its control `--mutate=shift` FAILs as it must
+(`null_harm_planted_mut_shift.log`, rc 1). sigma converged to 3e-15 in log10 over the last two iterations.
+
+| join (node x) | Jacobian's kfreeze | sigma_1 | sigma_d | sigma_{d+1} (floor) | d | d_pred | (a) | (b1), (b2), both | subspace shares p1, c0, node, m_h | Delta in subspace |
+|---|---|---|---|---|---|---|---|---|---|---|
+| x 0.7 (z 0.49) | 31 | 1.682e-58 | 2.469e-54 | 1.683e-42 | 32 | 32 | holds | 0, 4, 0 of 31 | 0.761, 0.003, 0.149, 0.087 | 0.999990 |
+| z 1/2 (0.7071) | 31 | 7.827e-59 | 1.779e-54 | 7.199e-43 | 32 | 32 | holds | 0, 6, 0 of 31 | 0.762, 0.003, 0.150, 0.086 | 0.999990 |
+| z 2/3 (0.8165) | 31 | 2.902e-58 | 1.308e-55 | 2.905e-42 | 32 | 32 | holds | 0, 10, 0 of 31 | 0.765, 0.003, 0.151, 0.081 | 0.999989 |
+| z 2/3 (0.8165) | 15 | 1.163e-57 | 1.164e-55 | 1.164e-41 | 16 | 16 | holds | 0, 4, 0 of 15 | 0.541, 0.004, 0.292, 0.163 | 0.999989 |
+
+- sigma_{d+1} sits at the solves' floor (about 1e16 sigma_1) in every run, so the gap is at least 11 decades.
+- "Delta in subspace" is |V[Delta, :d]|^2, the share of e_Delta inside the near-null subspace.
+- **(c), join-independence** (`null_extra.log`, `null_harm_cmp_*.log`). On p1, c0, m_h and Delta, the relative part of
+  one join's subspace outside another's is 1.06e-12 (z 1/2 against x 0.7), 3.14e-13 (z 2/3 against x 0.7) and 8.01e-13
+  (z 2/3 against z 1/2). Every principal-angle cosine is 1.0000.
+- **Structure, reported, not judged.**
+  - p1's part covers each free harmonic: in the subspace's squared Frobenius norm, 0.34 at k 1 and 2.00 at k 31 (of 2
+    dofs each), and 0.00 above kfreeze.
+  - m_h's part lies on harmonics 1 to 19, falling from 0.61 (k 3) to 0.01 (k 19). At kfreeze 15 it stops at k 15.
+  - The node's p and m move opposite: cos(p, m) is between -0.9882 and -0.9999 in every vector of every run.
+  - The left vectors have weight only in the centre and horizon p and m rows (0.25 each). cos(u_cp, u_hp) and cos(u_cm,
+    u_hm) are -1.0000, and the cc, hc and phase rows carry 0.00. So what is near-degenerate is the matching of p and m
+    between the centre series and A_0 at the node.
+- **(b) fails** at every join, as a subspace property (the Frobenius shares are rotation-invariant): m_h carries 0.08
+  to 0.09 and p1 0.76. No vector has (b1). (b2) holds in 4 to 10 of 31.
+
+**Verdict.** The hypothesis is rejected as stated: (b) fails, while (a) and (c) hold. The null vectors are the free
+harmonics of the centre data p1, with node p = -m and a spread of low m_h harmonics. They are not one SSH harmonic each.
+
+**What the runs establish for the route choice (facts, the choice is t5's).**
+- A_0 at any join leaves the same 32 directions free, and Delta lies in them to 0.99999.
+- The near-null count equals the free real dofs of p1 (2 per harmonic up to kfreeze, minus the phase row, plus Delta):
+  16 at kfreeze 15 and 32 at kfreeze 31.
+- The full horizon series lifts them. full1 (x 0.7, ks 1517, a 8) returned Delta to +1.742e-17 from +1.0000005e-10, with
+  a Delta gain of 3.179e10, against 1.225e56 for A_0 alone.
+- The content that lifts them enters just past order N (probe_ks, x 0.7, a 1). The horizon p rows' Delta derivative
+  from orders above 160 is 6.4e-79 through order 505 (N + 6), 5.1e-68 through 520, 2.8e-40 through 560, 8.7e-6
+  through 700 and 8.8e-3 through 950. A_0's own is 3.862e-4.
+
+**Also.**
+- C1 (z 1/2, the control) ended rc 1 at 20:03:35, with Delta - Delta_ref +1.0e-10, max |F| 3.710e-53 and gain
+  7.992e55. It fails as it must, but for P1's reason, so it does not separate the joins.
+- P2 (kc 280) repeats P1's first two steps in every printed value but the timings.
+- `sub.py`'s last column, "top harmonic of v_p", is the grid index of max |v_p|, not a harmonic. That column was never
+  posted. `null_harm.py` gives harmonics.
