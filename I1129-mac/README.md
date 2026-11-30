@@ -243,3 +243,14 @@ Exit 0 iff the identity and L_W pass; under `--mutate=nu`, exit 0 iff L_W fails.
   FAIL (6.8 decades short). judge_qd.py's analysis: G 8.01 over the orders (8, 9) and (452, 486), R 6.08, largest slope
   0.305 at k 481 (a = 1: G 27.28, R 9.20). Control `--mutate=scale` fired (`cmpc_D1000_a8_b106_b326_scale.log`) and
   `--mutate=scale_km1` did not (`cmpc_D1000_a8_b106_b326_scale_km1.log`).
+
+**The lever at larger a, D 1e3 (`planted/jobL.sh`).** Written 2026-11-30 16:34 UTC, before these runs. The model's loss falls as
+N R_t(a), and at large a, b_0 tends to w's diagonal coefficient (M6). The real series' loss at a = 8 (G 8.01, R 6.08)
+does not say how R moves with a. Runs: the D 1e3 state at a = 63 and a = 511 (1 + a = 2^6 and 2^9, so (1 + a)^-N is an
+exact shift), 106 and 326 bits, K = 499 = N, `ampl.py run ... --hmob=A`. Measured: eps_N = rel(106 vs 326) at order N
+(`ampl.py cmp ... 106 --K=499`), and G, R, W by judge_qd.py's analysis at u = 2^-106. Decision per a: dd's forward
+recurrence at that a meets the D 1e3 bar iff eps_N <= 2.3e-25 (the a = 8 rule unchanged). Reported: G and R against a
+(1, 8, 63, 511). Each cmp's `--mutate=scale` must fire and `--mutate=scale_km1` must not. The 326-bit reference's own
+error is not checked against 641 bits at these a; that check is due at the a chosen for b_0. A deviation from the a = 8
+paragraph above, recorded here: the D 2000 runs at a = 8 and the 641-bit D 1e3 run go to K = N, not N + 20 (the judge
+reads order N only).
