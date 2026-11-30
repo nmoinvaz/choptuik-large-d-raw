@@ -363,3 +363,27 @@ high-precision series, is at most 1e-30 at every D tested (1e3, 2e4)".
   PASS iff B_1(2/3) <= 1e-30 (`planted/band1_join.py`). Controls: `--plant=600` (1e-25 of |S| added at order 600)
   must read 1e-25 to 1%, and the same measure at z_J = 1/2, where band 1 is not small, must FAIL. D 2e4 is open (t5
   decides how it is measured): band 1 peaks near order 12500 there.
+
+**Band 1 at D 2e4 by inference (t5's condition, criteria).** Written 2026-11-30 18:18 UTC. When this was written, `jobB.sh` (above)
+had run B_1 at z_J = 2/3 from the 641-bit a = 1 series and its plant (both rc 0); their values had not been read, and no
+run below had started. t5's message, verbatim: "t5 to t5d (#1129): criteria read; go. On D 2e4: accept the bound, on one
+condition written before the runs: at D 1e3 and 2000, compute the same inference (2^-N times the band-1 size at z = 1/2,
+from the same series) and compare it with the measured band at z_J = 2/3; the inference is used at D 2e4 only if it
+bounds the measured value from above at both D (or matches within 10^3). Label the D 2e4 entry "inferred, validated at
+D 1e3 and 2000" in the step-1 result. If it fails either check, step 1 at D 2e4 is open and we pick another D for it."
+- Series: a = 8 at 326 bits, to K 700 at D 1e3 (state D1000_kc240_xl_fm0) and K 1300 at D 2000 (the I1098-mac-a ladder
+  state of the K 999 runs). At z = 1/2, t = 0.1 and band 1 peaks at order (N - 1)(2 + a)/(1 + a) = 553 and 1109 (spread
+  about 8 and 11 orders); at z_J = 2/3, t_J = 1/19, at 526 and 1053. A_0's own terms past N at z = 1/2 are near
+  0.8^N of |S| (1e-48, 1e-97). The a = 1 series to K 699 cannot serve: band 1 at z = 1/2 peaks at 747 there.
+- Measured: B_1(2/3) and B_1(1/2) by `band1_join.py` (B_1 as above, tail bound included). A value counts only if its
+  tail bound is at most 1e-6 of it.
+- Inference (i), t5's: I = 2^-N B_1(1/2), from the same series. Inference (ii), the route D 2e4 takes: I_hp = 2^-N H,
+  H = hp's band at x_l, the horizon block's max |F(ks = N) - F(ks of the state)|, by I1088-mac-a's `ks_scan.py`
+  (#1126's D 1e4 measurement; adapted only to take M from the state) on the same states, 4 parts.
+- Pass, at each D and for each inference: I >= B_1(2/3), or |log10(I / B_1(2/3))| <= 3. Control: 4^-N B_1(1/2) (an
+  inference that undershoots) must FAIL at both D. The D 2e4 entry is I_hp on the mm5 tail h13 state, labeled
+  "inferred, validated at D 1e3 and 2000", used only if (i) and (ii) pass at both D; if either fails, step 1 at D 2e4 is
+  open.
+- Precision, reported, and a failure voids that D's values: at D 1e3, B_1(2/3) from the a = 8 326-bit series against
+  the a = 1 641-bit value agree to 1e-6 relative (band 1 at z_J does not depend on a); at D 2000, the same series at 213
+  bits (K 1300) gives B_1 at both z to 1e-6 relative.
