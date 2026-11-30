@@ -1,0 +1,15 @@
+D 1e5: guess ks 101000 kc 250; gated start ks 100600 kc 260; patched kfreeze 3
+  entries: guess vs gated start differ in 0 of 577 (max 0.00e+00); patched vs gated start in 32 (all in p1: True)
+  join mismatch p (A_0, a 1, K 230) |c_k|: 1:1.5e-13 3:2.7e-14 5:2.0e-15 7:4.7e-15 9:1.3e-13 11:5.4e-15 13:3.0e-14 15:2.2e-16 17:2.6e-17 19:2.6e-18 21:1.2e-19 23:2.4e-20 25:3.5e-19 27:4.9e-19 29:1.8e-19 31:1.2e-19
+  p1 of the patched state       |c_k|: 1:4.3e-03 3:2.4e-04 5:1.4e-05 7:7.8e-07 9:4.5e-08 11:2.6e-09 13:1.5e-10 15:2.5e-19 17:1.6e-20 19:4.8e-20 21:1.3e-19 23:2.2e-19 25:2.7e-19 27:2.4e-19 29:2.4e-19 31:1.3e-19
+  base8 p rows                  |c_k|: 1:1.5e-13 3:2.7e-14 5:1.4e-05 7:7.8e-07 9:4.5e-08 11:2.6e-09 13:1.5e-10 15:2.5e-19 17:1.6e-20 19:4.8e-20 21:1.3e-19 23:2.2e-19 25:2.7e-19 27:2.4e-19 29:2.4e-19 31:1.3e-19
+  base8 minus the kfreeze-3 rows (mismatch at k <= 3, p1 at k >= 5), |c_k|: 1:1.0e-20 3:2.3e-21 5:1.9e-64 7:6.8e-64 9:1.1e-63 11:1.6e-63 13:1.6e-63 15:2.6e-63 17:2.8e-63 19:2.2e-63 21:1.4e-63 23:1.5e-63 25:1.8e-63 27:1.1e-63 29:1.6e-63 31:5.2e-64
+  base8 minus mismatch at every k: 1:1.0e-20 3:2.3e-21 5:1.4e-05 7:7.8e-07 9:4.5e-08 11:2.6e-09 13:1.5e-10 15:2.2e-16 17:2.6e-17 19:2.6e-18 21:2.5e-19 23:2.0e-19 25:1.2e-19 27:2.5e-19 29:1.1e-19 31:3.3e-20
+  m rows: max |base8 - A_0 mismatch| 4.05e-21, max |mismatch| 5.49e-13
+  c rows: max |base8 - A_0 mismatch| 7.00e-28, max |mismatch| 2.57e-15
+D 1e4 converged held state (kfreeze 3, held 5-13 at the guess's values, ks 13018, recorded max |F| 6.434e-25):
+  join mismatch p |c_k|: 1:7.3e-27 3:6.9e-26 5:3.5e-22 7:7.5e-23 9:9.6e-24 11:1.1e-24 13:1.1e-25 15:1.1e-26 17:1.0e-27 19:9.2e-29 21:8.6e-30 23:8.7e-31 25:8.8e-32 27:8.7e-33 29:8.2e-34 31:8.1e-35
+  p1 |c_k|:              1:1.4e-02 3:7.5e-04 5:4.3e-05 7:2.5e-06 9:3.2e-07 11:9.1e-09 13:4.0e-09 15:1.1e-48 17:2.8e-48 19:2.5e-48 21:1.3e-48 23:3.7e-49 25:1.3e-48 27:1.9e-48 29:3.1e-49 31:1.2e-48
+  p rows: max |mismatch| 8.34e-22
+  m rows: max |mismatch| 8.33e-22
+  c rows: max |mismatch| 6.44e-27

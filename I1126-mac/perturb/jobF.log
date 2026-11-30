@@ -1,0 +1,29 @@
+Test, fixed before the runs (band1_dir.py's docstring): D 250, a 1, K 230, Delta +- 1e-30 with coefficients.
+Linearity L <= 1e-3 per field; the band at the state is a Delta shift if r <= 0.1 per field and the four
+delta* agree within 10%.
+pausing job A pid 57937
+2026-11-30 06:39 start D250 a 1 K 230 dDelta 1e-30
+state /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/states/D250.npz D 250 M 32 a 1 K 230 dps 80 t_l 0.342282 N 124: 270 s
+  U  k_0  231  rho 0.9757  last term 1e-38.0  beyond K  largest term of order >= N 1e-35.0
+  V  k_0  231  rho 0.9756  last term 1e-40.1  beyond K  largest term of order >= N 1e-37.1
+  X  k_0  231  rho 0.9662  last term 1e-39.8  beyond K  largest term of order >= N 1e-36.8
+  c  k_0  231  rho 0.9640  last term 1e-44.2  beyond K  largest term of order >= N 1e-41.3
+band 0: order 231 of N 124 (FAIL)
+exit=1
+2026-11-30 06:44 start D250 a 1 K 230 dDelta -1e-30
+state /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/states/D250.npz D 250 M 32 a 1 K 230 dps 80 t_l 0.342282 N 124: 277 s
+  U  k_0  231  rho 0.9757  last term 1e-38.0  beyond K  largest term of order >= N 1e-35.0
+  V  k_0  231  rho 0.9756  last term 1e-40.1  beyond K  largest term of order >= N 1e-37.1
+  X  k_0  231  rho 0.9662  last term 1e-39.8  beyond K  largest term of order >= N 1e-36.8
+  c  k_0  231  rho 0.9640  last term 1e-44.2  beyond K  largest term of order >= N 1e-41.3
+band 0: order 231 of N 124 (FAIL)
+exit=1
+2026-11-30 06:48 band1_dir
+state /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/states/D250.npz D 250 N 124 a 1 K 230 t_l 0.342282 h 1e-30
+  U  |v_0| 1e-38.34  |w| 1e-5.55  L 6.0e-30  delta* -1.60621e-33  r 5.37e-10
+  V  |v_0| 1e-38.34  |w| 1e-5.55  L 6.0e-30  delta* -1.60621e-33  r 6.82e-10
+  X  |v_0| 1e-41.63  |w| 1e-8.84  L 4.9e-30  delta* -1.60621e-33  r 7.02e-10
+  c  |v_0| 1e-41.94  |w| 1e-9.14  L 4.8e-30  delta* -1.60621e-33  r 1.22e-09
+linearity PASS; delta* mean -1.60621e-33, spread 3.25e-18; the band at the state IS a Delta shift (r <= 0.1, spread <= 10%)
+exit=0
+2026-11-30 06:48 start D20000 step state a 1 K 230

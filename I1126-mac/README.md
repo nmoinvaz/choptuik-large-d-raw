@@ -15,14 +15,23 @@ form_s.rs horizon_mob) from `wip/large-d-inner` 326ed1a9. States, all from this 
 | 8000 | `I1098-mac-a/ladder_records/D8000/release_ls_h23_D8000.0000.npz` |
 | 10000 | `I1088-mac-a/form_s/ks_scan/D10000_converged_step.npz` |
 | 20000 | `I1098-mm5/ladder/D20000/tail/h13_M48.npz` |
+| 20000 | `I1098-mm5/ladder/D20000/tail/release_ls_h13_D20000.0000_step.npz` (`D20000s`) |
 | 100000 | `I1098-win2/ladder/D100000/jump/jump_ks100600.npz` and its held patch `jump_ks100600_ph.npz` |
 | 100000 | hp residual parts `I1124-dh370/base/base8_ks100600.npz` (#1124's timing run) |
 
-- `profiles/`: `profile_s.py` on D 250 and D 1000, the series in the state's own Moebius variable at two precisions
-  (log10 norms per order, the local exponent against n S0', its controls), with the coefficients (`_coef.npz`) and
-  the job logs (jobA, jobB).
-- `band0/`: `band0_s.py`, the series at Moebius a = 1 to K 230 (and a = 0 to K 320), 80 digits: per field k_0 for the
-  bar 1e-64, the decay per order rho, the last term, the tails (json), A_0's coefficients (`_coef.npz`), jobC.log.
-- `join/`: `join_s.py` at D 1e5, A_0's join at the last node against hp's horizon rows in base8; `_held` with p's
-  harmonics 5:13 projected out of both, `_block` and `_xl` the controls. `pdiff_D100000.log` is
+- `profiles/`: `profile_s.py` on D 250 (the state's own Moebius variable, ks 422) and D 1000 (Moebius a = 8, ks 900,
+  `_a8_`) at two precisions (log10 norms per order, the local exponent against n S0', its controls), with the
+  coefficients (`_coef.npz`) and the job logs. jobA and jobB (D 1000 at ks 1250) were stopped unfinished for the
+  shorter a = 8 runs (jobG100, jobG140).
+- `band0/`: `band0_s.py`, the series at Moebius a = 1 to K 230, 80 digits (`D20000s` the step state): per field k_0
+  for the bar 1e-64, the decay per order rho, the last term, the tails (json), A_0's coefficients (`_coef.npz`),
+  jobC.log.
+- `join/`: `join_s.py` at D 250 (`D250_A0_vs_a0`: A_0, a = 1 orders below N, against the full series at a = 0, ks 422,
+  140 digits), at D 1e3 to 1e4 (`_ff`: A_0 alone against the state's recorded converged residual, `--fref`;
+  `D10000_ff_xl` its control), and at D 1e5, A_0's join at the last node against hp's horizon rows in base8; `_held`
+  with p's harmonics 5:13 projected out of both, `_block` and `_xl` the controls. `pdiff_D100000.log` is
   `tools/pdiff.py`'s row-by-row diagnosis: hp's p rows hold p1's harmonics 5-13 in place of the join there.
+  `pdiff2_D100000.log` (`tools/pdiff2.py`) compares the gated start, the guess and the held patch row by row.
+- `perturb/`: `band0_s.py --dDelta` at D 250 (a = 1, K 230): the band of orders >= N at the last node against Delta's
+  offset 1e-16 to 1e-30 (jobD.log), and `band1_dir.py`'s signed test from the pair +-1e-30 (`D250_band1_dir.json`,
+  jobF.log): the band at the state is a shift of Delta by -1.606e-33.
