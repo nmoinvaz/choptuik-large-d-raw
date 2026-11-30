@@ -128,4 +128,4 @@ with the one-ulp control. `bits/cmp_small.txt` (`bits_check.py cmp`): all six cl
 | D 6666 | qd | 17.83 s | 17.42 s |
 | D 6666 | jac | 223.15 s | 222.07 s |
 
-Load 9 to 12 beside Corona's jobs, so the times are indicative only; the speed claim rests on `speed/`.
+Load (1 min) 6.9 to 14.4 for base and 11.1 to 14.0 for `a`, beside Corona's jobs, so the times are indicative only; the speed claim rests on `speed/`.
