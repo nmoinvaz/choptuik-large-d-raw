@@ -329,4 +329,37 @@ of the two paragraphs above, eps_N <= 2.3e-25, 106 against 326 bits).
   747, past the stored orders.
 - D 2000, a = 8, reported (`cmp_D2000_a8_b106_b326.json`): dd's eps_N = 3.22e-2 at N = 999, a loss of 30.42 decades
   against 14.09 at N = 499.
-- a = 511 is running (lane 2 of `jobL.sh`); it is judged by the same rule when it ends.
+- a = 511 (`cmp_D1000_a511_b106_b326_K499.json`, `judge_lever.log`, `judge_lever.json` with all four rows): eps_N
+  2.952e-25, FAIL (1.28x the bar). Growth 7.38 decades (G 0.35, R 7.03, window orders 8-9). Coefficient growth 2.7069
+  decades per order against log10 a = 2.7084; terms at z_J = 1/2 fall 0.0032 per order (0.0017 predicted), L(N - 1)
+  -1.7. Controls (`cmpc_D1000_a511_*.log`): fires (d/m 0.99989 to 1.00008), does not fire at K - 1 (d/m <= 1.0e-3):
+  both PASS. No a of the four meets the bar; the loss stays at 7.3-7.4 decades from a = 63 on.
+
+**Option (a): F_0 to the moved join, and band 1 at the join (criteria).** Written 2026-11-30 18:11 UTC, before the runs (smoke
+tests at D 2e4, K <= 90, only checked that `planted/interior_mp.py` runs and that its n control fires). t5's request:
+F_0's centre series at z_J = 2/3 and 1/2 (z = x^2, so x_J = 0.8165 and 0.7071), terms for 1e-64 and dd's error of the
+sum, with a control; and acceptance step 1 replaced, under (a), by "band 1's term at the join, measured from the
+high-precision series, is at most 1e-30 at every D tested (1e3, 2e4)".
+- Code: `planted/interior_mp.py`, interior_s.py's centre0 (#1126) in mpmath. Data p1, c0, Delta from the state rounded
+  to 106 bits, the same for every run; omega in the run's precision; x_J = sqrt(z_J) at 106 bits.
+- C1, the series is right (judged): form S's rows at x = 0.3 and 0.5 from the 326-bit series at most 1e-80 of each
+  row's largest term, and F_0 against the state's node values (p, m, c) at every node at most 1e-20 of the node's size.
+  Control `--mutate=n` (F_0 formed with 1.2 n, same K) must FAIL C1.
+- C2, terms (reported): T(k) = max over p, m, c, B of max_theta |a_k| x_J^k / max_theta |S(x_J)|; K_0 = the first
+  order from which T stays below 1e-64 through K. A run is valid only if T(K) <= 1e-70 at every z_J; an invalid run is
+  rerun with a larger K. Also the largest T (the sum's cancellation) and the root-test radius.
+- C3, rounding (judged): err = max over p, m, c, B of max_theta |S_106 - S_326| / max_theta |S_326|, both summed to K_0
+  at the same x_J by Horner in their own precision (106-bit mpmath as dd's model, as in every run here). PASS iff
+  err <= 1e-27 at z_J = 2/3 in every state at D 1e3 and 2e4 (1e-27 is the Delta-equivalent bar of t5's message; band
+  1's 1e-30 is a thousandth of it). z_J = 1/2 and 0.8 are reported against the same bar. Controls in every run: the
+  53-bit series' err must exceed 1e-27, and order 5 of the 106-bit series times 1 + 1e-15 must read its predicted err
+  to 1%. A run whose control does not fire is void.
+- States: judged, D1000_kc240_xl_fm0 and D1000.npz (K 380), D20000_kc120_xl_fm0 and the mm5 tail h13 M48 (K 150).
+  Reported for the trend in D: the I1098-mac-a ladder states at D 2000 (K 240), 4000 (K 190), 8000 (K 160), all M 48,
+  and D 1e4 at M 32 (the I1088-mac-a converged step, K 150).
+- Band 1 at the join, step 1 under (a) (judged at D 1e3): B_1(z_J) = max over U, V, X, c, G of
+  max_theta |sum_(k >= N) y_k t_J^k| / max_theta |S(t_J)| from the 641-bit a = 1 series to K 699 (band 1 starts at
+  t^N; A_0's own terms there are below 0.2^N at z_J = 2/3), with the tail past K bounded by the last two terms' ratio.
+  PASS iff B_1(2/3) <= 1e-30 (`planted/band1_join.py`). Controls: `--plant=600` (1e-25 of |S| added at order 600)
+  must read 1e-25 to 1%, and the same measure at z_J = 1/2, where band 1 is not small, must FAIL. D 2e4 is open (t5
+  decides how it is measured): band 1 peaks near order 12500 there.
