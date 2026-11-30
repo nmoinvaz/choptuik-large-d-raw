@@ -1,0 +1,14 @@
+kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']}
+state /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/states/D1000.npz: D 1000.0 M 48, 5 nodes, x_l 0.7; x_J 0.816496580927726 (z_J 0.666667); kt 36, n 15 and 30 steps; mutate ''
+
+thread '<unnamed>' (127557735) panicked at src/form_s.rs:314:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1129/hp/join_start.py", line 112, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/choptuik-1129/hp/join_start.py", line 78, in main
+    res[m] = [np.asarray(p).reshape(-1, 3 * M)[-1] for p in s.path_s(zp, xs, [m])]
+                                                            ~~~~~~~~^^^^^^^^^^^^^
+pyo3_runtime.PanicException: form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"

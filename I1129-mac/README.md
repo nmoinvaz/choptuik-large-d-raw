@@ -416,3 +416,23 @@ D 1e3 and 2000" in the step-1 result. If it fails either check, step 1 at D 2e4 
   326-bit set per order. It is a measurement with no verdict. Its control is planted: a_k = R^-k (R 1.5, 1.86), where
   both rules must give ceil(log10(1e-64)/log10(x/R)) within 1 and both estimators R (k0_basis_planted.log, PASS), and
   `--mutate=tol` (rules at 1e-61) must FAIL (k0_basis_planted_mut_tol.log, rc 1).
+
+## Step 2 under option (a): the start at the join (criteria written 2026-11-30 18:42 UTC, before the runs)
+
+- `start/`: one-node starts for `factored_solve.py --node 0` with the join at x_J = sqrt(2/3) (z_J 2/3) and, for the
+  control, at x 0.7071 (z 1/2), made by hp/join_start.py (branch wip/i1129-factored): the source state's p, m, c at
+  its last node carried to x_J by form S's Taylor steps (Solver.path_s, eight parts, order kt 36) in n and 2n equal
+  steps, n = ceil((x_J - x_l) N / h) with h 1 (the ladder's own steps near x_l are 1-2/N). Criterion: the n and 2n
+  results agree to 1e-60 of each field's largest value (exit 1 otherwise); control `--mutate=steps` (n = 2) must FAIL.
+  Reported, not judged: the factored residual at the start (kc, ks, a as the planted runs) and at D 1e3 the source's
+  full horizon series (ks 1517, a 8) at x_J against the path.
+- Step 2, planted truth under (a) (acceptance 7283976764 step 2 as changed by 7287519467; criteria written 2026-11-30 18:47 UTC,
+  before the runs): `factored_solve.py START --node 0` with A_0 alone at the join z_J 2/3 (band 1 there is step 1's
+  measured or inferred value), ks 160, a 1, the source's kfreeze (31 at D 1e3, 13 at D 2e4), freeze_m 0, two_pi 1
+  (2 pi in the lane), Delta moved by 1e-10, tol 1e-62. Starts: `start/D1000_zJ0.667.npz` (kc 240 and 280) and
+  `start/D20000_zJ0.667.npz` (kc 120 and 160). PASS: the run stops converged or at its floor, its bound gain max |F|
+  <= 1e-27, and |Delta - Delta_ref| <= 1e-25 (`--budget 1e-25`; Delta_ref the source state's). Controls that must
+  FAIL: A_0 alone with the join at z 1/2 (`start/D*_zJ0.5.npz`, x 0.7071, same kc, ks, a), and `--mutate=flux` at z_J
+  2/3. The first Newton step's gain (sum |J^-T e_Delta|) is reported against the x 0.7 runs' 1.2e56 (D 1e3) and
+  6.5e66 (D 2e4); the bound criterion needs it at most 1e-27 / max |F| at the floor.
+  A_0's truncation at ks 160 (horizon block against ks 120 and 240): D 1e3 9.4e-117 at z 2/3, 4.4e-81 at z 1/2.
