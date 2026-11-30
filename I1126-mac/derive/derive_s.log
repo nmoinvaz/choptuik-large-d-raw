@@ -1,0 +1,42 @@
+dd4f4067 FACTORED_FORM_S.md: state only what is known of D 1e4's held harmonics
+== derive_s.py   09:03
+exit=0
+== derive_s.py --mutate=sign  09:03
+3. roots S_x = 0 (vector (1, -1), U = 0) and c^2/(x (x^2 - c^2)) (vector (1, (c-x)/(c+x)), U = c V) FAIL
+4. S0 = ln((1-z)/z)/2, S0' = 1/(x(x^2-1)); E = ((1+a)t/(1-t))^(n/2), [t^(n/2+j)] = (1+a)^(n/2) C(n/2+j-1, j) FAIL
+6. form (i): N(S0') kills (1, (1-x)/(1+x)); (1, -1) keeps n (1/(1+x), 1/(1-x)); E^-1 ~ w^(-n/2) at w = 0 FAIL
+8. O(n) blocks: det N(j S0') = j (j-1)/(x^2 - 1); j = 1 kills the fast vector; c_j row j n x S0' != 0 FAIL
+11. anti-Stokes: Re S0 = 0 is Re z = 1/2; x* = 1/sqrt 2, S0'(x*) = -2 sqrt 2; n S0(x* - d/n) -> 2 sqrt 2 d FAIL
+13. interior: eps^0 = form S at F0; eps^1 / E = the G frame, lambda = n/(x(x^2-1)); denominators x, x^2-1, B FAIL
+14. centre: E x^n -> 1; G-frame exponents {1, 1+n}, (1,1) fast, (1,-1) slow; order-k det -c0^2 (k-1)(k-1-n) FAIL
+FAIL
+exit=1
+== derive_s.py --mutate=1  09:04
+1. parity q = (U^2 + z V^2)/2 - c U V; (omega d_th - (n-1) - q) X = q; G = -(n-1) c X/(1+X) FAIL
+FAIL
+exit=1
+== derive_s.py --mutate=4  09:04
+4. S0 = ln((1-z)/z)/2, S0' = 1/(x(x^2-1)); E = ((1+a)t/(1-t))^(n/2), [t^(n/2+j)] = (1+a)^(n/2) C(n/2+j-1, j) FAIL
+FAIL
+exit=1
+== derive_s.py --mutate=8  09:04
+8. O(n) blocks: det N(j S0') = j (j-1)/(x^2 - 1); j = 1 kills the fast vector; c_j row j n x S0' != 0 FAIL
+FAIL
+exit=1
+== derive_s.py --mutate=9  09:04
+9. harmonic j: disc = x^2 c^2 (c^2 - 4 om kap x^2 (om kap + i)), no real turning point; s1 -> w^(-i om j) FAIL
+FAIL
+exit=1
+== derive_s.py --mutate=12  09:05
+12. join: Y = sum_j E_N^j A_j, deg A_j < N, is unique (block triangular, det (1+a)^(N^2 J(J-1)/2)) FAIL
+FAIL
+exit=1
+== derive_s.py --mutate=13  09:05
+13. interior: eps^0 = form S at F0; eps^1 / E = the G frame, lambda = n/(x(x^2-1)); denominators x, x^2-1, B FAIL
+14. centre: E x^n -> 1; G-frame exponents {1, 1+n}, (1,1) fast, (1,-1) slow; order-k det -c0^2 (k-1)(k-1-n) FAIL
+FAIL
+exit=1
+== derive_s.py --mutate=14  09:05
+14. centre: E x^n -> 1; G-frame exponents {1, 1+n}, (1,1) fast, (1,-1) slow; order-k det -c0^2 (k-1)(k-1-n) FAIL
+FAIL
+exit=1
