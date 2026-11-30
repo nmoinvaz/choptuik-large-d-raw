@@ -1,4 +1,4 @@
-# I1122-dh370: hp's release build over multidouble with its forced inlining relaxed (baseline, A, B)
+# I1122-dh370: hp's release build over multidouble with its forced inlining relaxed (baseline, A, B, B+)
 
 Machine: dh370 (Fedora, i7-8700, 12 threads, 31 GB). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1122
 
@@ -8,6 +8,7 @@ Test of whether hp's release build gets faster and smaller when multidouble's `#
 |---|---|---|---|
 | base | 0d9c688f (release/5.1) | 391215a3 | hp d40a9c62 with the `[patch.crates-io]` rev moved to 0d9c688f |
 | A | 1613695a (test/inline-relax) | f91c9c1e | every `#[inline(always)]` in `src/` is `#[inline]` (1455 sites) |
+| B+ | 3d0487fe (test/inline-relax-bplus on release/5.1 0d9c688f) | eaffd84f | `#[inline(always)]` kept in `simd`, `v8`, `v8_neon`, `dd`, `qd`, `od`, `dv`, `qv`, `ov`, `linalg`, `pack`, `pack/dec` (637 sites), the other 813 `#[inline]`; `hot` and `outline` run in a `#[target_feature]` function on AVX backends. hp 391215a3 with the multidouble rev moved to 3d0487fe |
 | B | 4108ddd7 (test/inline-relax) | a8166a6a | `src/simd.rs`, `v8.rs`, `v8_neon.rs` and the two_sum, quick_two_sum, two_prod, three_sum, three_sum2, exact_two_sum, vecsum, dep, on transforms keep `always`; the other 1197 sites are `#[inline]` |
 
 Recipe (as the dh610 fastmul7 build, I1098-dh610/fastmul7_build): `RUSTFLAGS="-C target-cpu=native"`, LTO off, 16 codegen
@@ -26,6 +27,7 @@ The corona negative-mass `radstart` jobs (about 2 cores each, nice 10) ran besid
 |---|---|---:|---:|---:|---|
 | A (hp f91c9c1e) | 2026-11-29 15:01:02 | 9 m 37.55 s | 3.79 GB | 3.03 GB | 0 |
 | B (hp a8166a6a) | 2026-11-29 15:11:18 | 9 m 07.90 s | 3.82 GB | 3.26 GB | 0 |
+| B+ (hp eaffd84f) | 2026-11-30 05:41:12 | 20 m 33.60 s | 3.88 GB | 3.70 GB | 0 |
 | base, 4 jobs, instrumented (`-Z print-mono-items`) | 2026-11-29 14:54:52 | none | none | 24.78 GB | stopped by hand at 14:58:57, rustc RSS 24.9 GB and rising |
 | base, 1 job | 2026-11-29 15:20:39 | none | none | 26.59 GB (27.1e9 bytes) | stopped by hand at 15:28:49 (8 m 10 s), 25 GiB limit; exit 143 by construction |
 | base, opt-level 0 `--emit=llvm-ir`, 4 jobs | 2026-11-29 15:35:04 | none | none | 26.33 GB (25.1 GiB) | stopped by hand at 15:40:36 (5 m 32 s) |
@@ -76,3 +78,22 @@ line of both `summary.txt` files is OK. `env.txt` records the sha256 of the stor
 `tools/`: `build.sh`, `checks_stored.sh`, `checks.sh`, `base_watch.sh` and `unit_watch.sh` (the hand stops), `ir.sh`,
 `ir_sizes.py`, `mono_counts.py`, `report_builds.py` (the build table above), `bench_rt.py` (the runtime bench for s8000,
 o32 and dd80, not run yet: it waits for the x86 baseline), `survey_inline.py`, `mk_variant_b.py`.
+
+## B+ (final variant)
+
+`build_BP_plain/` is the B+ build, same recipe and folder layout as A and B. It ran at 1-min load 11.6 to 17.6 beside i1124's
+`resid_run.py` (about 600% CPU, 8 GB), the corona jobs and other sessions, while A and B ran at 2.6 to 7.6, so its wall (2.1 times
+A's) and CPU time are not comparable with theirs. The sampled peak is the largest rustc's RSS. The wheel is `dist_BP`
+(sha256 `c61129f0b715...`, cp314, manylinux_2_34), the kernel is `site_BP` (isa avx2).
+
+`hash_BP/` holds the bit checks of the B+ kernel, run by `tools/hash_bp.sh` (`hash_s.py`, 4 threads, nice 10): `hash_D6666.json`
+(quad- and octo-double residuals, quad- and double-double Jacobian horizon rows, 6 columns) and `hash_D1291.json` (quad- and
+octo-double residuals, full quad-double Jacobian), with one log per state. `stored_base_hash_D*.json` are the baseline's files
+from `I1122-mm5/out_base/` (mm5, NEON). `compare_D*_stored.txt` is `hash_s.py --compare` of the two: all identical. In
+`compare_D*_planted.txt` the stored file has one digit changed, and the comparison reports the difference (the control that
+must fire). The in-run controls (one ulp in the input, the mutate-57 control) fired.
+
+`asm/` holds the assembly of multidouble on this machine (rustc 1.99.1, `-C target-cpu=native`, x86-64 with runtime dispatch and
+x86-64-v3): `res/<variant>_<x64|v3>.json` (`base`, `A`, `FBP` = the B+ tree 3d0487fe, `C4` to `C23`, the bisection rule sets),
+`rules/`, `stress_dh.txt` (the long-operation stress crate's build time per rule set), `builds_dh.txt`, `tools/`. The results
+are summarized in #1122, and `../I1122-mac/` holds the Mac's.
