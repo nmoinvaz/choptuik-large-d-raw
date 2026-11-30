@@ -1,0 +1,46 @@
+== S13 ks 300 threads 1
+hpkernel /private/tmp/claude-501/-Users-nathan-Source-multidouble-i1119/05411911-1a49-4e64-a51a-273ef3b9ad15/scratchpad/step4/site/hpkernel/__init__.py
+2 parts,  1 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+2 parts,  2 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+2 parts,  4 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+2 parts,  8 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+2 parts, 33 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+2 parts, 34 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-i1119-mem/hp/cols_in_flight_check.py", line 69, in <module>
+    bad = run(parts, 2, mut=58, tang=tang)
+  File "/Users/nathan/Source/choptuik-i1119-mem/hp/cols_in_flight_check.py", line 56, in run
+    dz = s.newton_s(z, mut)[0] if parts < 8 else None
+         ~~~~~~~~~~^^^^^^^^
+ValueError: singular or non-finite pivot at column 576 (0)
+== S13 ks 300 threads 4
+hpkernel /private/tmp/claude-501/-Users-nathan-Source-multidouble-i1119/05411911-1a49-4e64-a51a-273ef3b9ad15/scratchpad/step4/site/hpkernel/__init__.py
+2 parts,  1 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+2 parts,  2 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+2 parts,  4 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+2 parts,  8 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+2 parts, 33 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+2 parts, 34 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-i1119-mem/hp/cols_in_flight_check.py", line 69, in <module>
+    bad = run(parts, 2, mut=58, tang=tang)
+  File "/Users/nathan/Source/choptuik-i1119-mem/hp/cols_in_flight_check.py", line 56, in run
+    dz = s.newton_s(z, mut)[0] if parts < 8 else None
+         ~~~~~~~~~~^^^^^^^^
+ValueError: singular or non-finite pivot at column 576 (0)
+== S13 ks 300 threads 10
+hpkernel /private/tmp/claude-501/-Users-nathan-Source-multidouble-i1119/05411911-1a49-4e64-a51a-273ef3b9ad15/scratchpad/step4/site/hpkernel/__init__.py
+2 parts,  1 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+2 parts,  2 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+2 parts,  4 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+2 parts,  8 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+2 parts, 33 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+2 parts, 34 columns in flight: columns, Jacobian, Newton step bitwise the unchunked ones: PASS
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-i1119-mem/hp/cols_in_flight_check.py", line 69, in <module>
+    bad = run(parts, 2, mut=58, tang=tang)
+  File "/Users/nathan/Source/choptuik-i1119-mem/hp/cols_in_flight_check.py", line 56, in run
+    dz = s.newton_s(z, mut)[0] if parts < 8 else None
+         ~~~~~~~~~~^^^^^^^^
+ValueError: singular or non-finite pivot at column 576 (0)
+exit 0

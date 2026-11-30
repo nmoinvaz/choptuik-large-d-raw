@@ -1,0 +1,19 @@
+jet_by_order_check I903-win2/ks_chain/leg07_D222.0000_ks240/anm_pin3_D229.0509.npz: D 229.05088233947753, stored plan, N 6, Np 6, 3 threads
+  newton_o at the state: 295.4 s
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-nathan-Source-multidouble-i1119/05411911-1a49-4e64-a51a-273ef3b9ad15/scratchpad/step4/run_jet.py", line 15, in <module>
+    runpy.run_path(sys.argv[0], run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/nathan/Source/choptuik-i1119-chk/hp/jet_by_order_check.py", line 210, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-i1119-chk/hp/jet_by_order_check.py", line 155, in main
+    A, _ = coefficients_o(s, zo, N, by_order=False)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-i1119-chk/hp/anm_run.py", line 350, in coefficients_o
+    from multidouble import od_add_dd, od_axpy
+ImportError: cannot import name 'od_add_dd' from 'multidouble' (/Users/nathan/Source/venv-md21/lib/python3.13/site-packages/multidouble/__init__.py). Did you mean: 'qd_add_dd'?
+exit 1

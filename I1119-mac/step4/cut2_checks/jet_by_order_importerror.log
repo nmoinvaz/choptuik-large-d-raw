@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-i1119-chk/hp/jet_by_order_check.py", line 210, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-i1119-chk/hp/jet_by_order_check.py", line 133, in main
+    from anm_run import coefficients_o
+  File "/Users/nathan/Source/choptuik-i1119-chk/hp/anm_run.py", line 241, in <module>
+    from reseed import ElimQ, Reseeder, StartNotProjected  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-i1119-chk/hp/reseed.py", line 42, in <module>
+    from multidouble import QDLu, dd_add, dd_solve, qd_add_dd, qd_axpy  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'QDLu' from 'multidouble' (/Users/nathan/Source/venv-md21/lib/python3.13/site-packages/multidouble/__init__.py)
+exit 1
