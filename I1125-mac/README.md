@@ -61,7 +61,7 @@ truth, not an enclosure. Δ∞ = 1.6438937451253575137228693 ± 5.9e-24 (x20); �
 | P4 | OK | x20: check 1 0.23, leave-one-out max 0.24; x21: check 1 0.22, leave-one-out max 0.35 (bars 3.5, 10) |
 | P5 | OK, with a WATCH | real: forward max 0.25 (x20, x21), D 20000 predicted from the 20 below: difference -1.0e-25, sd 7.4e-25, z -0.14 (an estimate, not a record); planted T1-T3: 0 alarms in 20 seeds in every ladder (T4, T5 also 0). WATCH: on T2 the forward check cannot run at D 4000, 4628, 5555 (no quote from the points below, 20 of 20 seeds), nor on T5 at 4000 and 4628 |
 | P6 | OK | E / 10 lowers coverage in 40 of 40 cells; Δ at 10⁵ judged against the truth at 10⁶: covered 0 of 20 in all five truths (error 9.3e-5) |
-| P7 | BAD for 14 cases (x20) and 16 (x21), listed | at +-10σ: x20 fires in 26 of 40, x21 in 26 of 42, x21w in 28 of 42. The cases that do not fire are D 250-747 (moves up to 0.61 E, x20) and, in x21, D 20000 (+0.82 E, -0.76 E; with σ 7e-26 it fires). At +-100σ: x20 fires in 29 of 40 (not D 250-622), x21 in 32 of 42 (not D 250-519). No bar changed |
+| P7 | BAD for 14 cases (x20) and 16 (x21), listed | at +-10σ: x20 fires in 26 of 40, x21 in 26 of 42, x21w in 28 of 42. The cases that do not fire are D 250-747 (moves up to 0.61 E, x20) and, in x21, D 20000 (+0.82 E, -0.76 E; with σ 7e-26 it fires). At +-100σ: x20 fires in 29 of 40 (not D 250-519 and 622 +), x21 in 32 of 42 (not D 250-519). No bar changed |
 
 What P7 shows beyond the table. At D 896-1549 a 10σ shift moves Δ(10⁶) by 1.5-9.7 E while the leave-one-out z reaches only
 4.6-6.7 (bar 10), so the fit's own checks do not report it; the case fires by the move. At D 2000-6666 the shift removes
