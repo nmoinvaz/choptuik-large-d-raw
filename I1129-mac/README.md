@@ -63,7 +63,13 @@ Files are listed below as they are added.
   3.1788e10 over all of z, max |b0 rows| 1.3779e-12). OK for the late orders in double-double if eps_n <= 2.3e-27
   (shift < 1e-28, 100x under the 1e-26 bar for dd's arithmetic being looser than a 106-bit rounding); WATCH up to
   2.3e-25 (the build's dd-against-od comparison decides); BAD above (quad-double or wider for the late orders).
-  Control: `cmp --mutate=scale` (order N of the 106-bit series times 1 + 1e-20) must read eps_n >= 1e-20.
+  Control: `cmp --mutate=scale` (order N of the 106-bit series times 1 + 1e-20) must read eps_n >= 1e-20. That
+  control was flawed (threshold equal to the plant: it failed at D 1e3 by the base difference and passed vacuously at
+  D 2000). Replaced 2026-11-30 16:05 UTC (t5's request): with d0 the unmutated order-N difference and the bar T
+  2.3e-26, it plants m = 1e3 max(T, d0) at order K and fires iff every field reads d/m = 1 to 1%; `--mutate=scale_km1`
+  plants the same m at K - 1 and must not fire (`jobC.sh`, `cmpc_*.log`). Results: D 1e3 (213 vs 641 bits, K 699)
+  d0 4.155e-26, m 4.155e-23, scale d/m 0.99900-0.99903 fired, km1 d/m <= 0.00100 not fired; D 2000 (213 vs 326 bits,
+  K 999) d0 5.705e-14, m 5.705e-11, scale d/m 0.99993-1.00008 fired, km1 d/m <= 0.00100 not fired. All four rc 0.
 - Decision rule for quad-double late orders (written 2026-11-30 14:59 UTC, before the runs; t5's item (i)).
   `ampl.py` now runs at exactly the bits asked (the first runs were 110 and 326 bits). Runs:
   - D 1e3 at 213 bits to K 699 against the 326-bit run to K 499, and a 641-bit run to K 699.
@@ -157,3 +163,33 @@ Files are listed below as they are added.
     and od only, beside the b_0 control run, commit 587d1ce4e) and 78.00 (14:29 UTC, alone), so the od weight is
     known to about 30% (the spread of two runs).
   - `runs.txt`: exit codes and times.
+
+## Stable b_0, step 1 of the acceptance (comment 7283976764): criteria written 2026-11-30 16:09 UTC, before the runs
+
+**Möbius lever on the real series (`planted/ampl.py`, `jobA8.sh`).** The ladder records solved D 1e3 and 2000 at
+a = 8 (D 4000 at 10, D 8000 at 20), and every growth run above used a = 1. Runs: the D 1e3 and D 2000 states at
+`--hmob=8`, 106 and 326 bits, to K = N + 20. Measured: eps_N = rel(106 vs 326) at order N, and the loss
+L = log10(eps_N / 2^-106). The 326-bit reference's own error is taken as eps_N 2^-220 (growth independent of the
+precision, as at a = 1); it is not checked against 641 bits. Decision: at D 1e3, if eps_N <= 2.3e-25 (b_0's bar
+2.3e-24 with 10x margin), dd's forward recurrence at the ladder's a meets step 1's D 1e3 bar without a new route.
+D 2000 is reported against the same 2.3e-25 until its own bar is measured. The cmp control (`--mutate=scale`) must fire
+and `--mutate=scale_km1` must not.
+
+**Model check (`planted/model_rec.py`).** The scalar model z(1-z) Y_z + nu Y = G(z), G = 1/((z-1)^2 + s^2), mapped by
+t = (1-z)/(1+az) to t(1-t) Y_t - nu Y = F(t) = -G(z(t)); per order (k - nu) y_k = (k-1) y_{k-1} + f_k, nu = N + delta.
+Its homogeneous solution is E = ((1+a)t/(1-t))^nu, as for form S's band. The forcing's singularity sits at
+|t_F| = R_t(a) = s / sqrt((1+a)^2 + a^2 s^2). The known answer: y_N exactly in rationals (python-flint fmpq).
+Cases: N in {100, 200, 400, 800}, delta in {1/3, 1/1000}, s = 3/20, a in {1, 8, 50}. Forward runs use mpmath at
+B = 300 bits (data f_k rounded to B bits). P = log10 max_m |h_N/h_m| |y_m/y_N| is the first-order amplification of an
+error at order m through the homogeneous recurrence (h_k/h_{k-1} = (k-1)/(k-nu)).
+- M1 (mechanism: the wanted solution is subdominant to h near N): |L_fw - P| <= 1.5 decades in every case with
+  P >= 5, where L_fw = log10(rel error of y_N / 2^-300).
+- M2 (Cauchy circle, option i): L_C = min over r < R_t of log10(max_{|t|=r} |Y| r^-N / |y_N|), Y summed from the series.
+  Expected from the derivation: L_C >= L_fw - 1.5 (no gain). Reported in every case.
+- M3 (backward with matching, option ii): forward to k_0 = N - W, W = ceil(3 N R_t) + 10, backward from y_N = 0 to k_0,
+  y_N recovered from the mismatch divided by the backward sensitivity. Expected: |L_bw - L_fw| <= 1.5 (no gain).
+- M4 (brute force, option iii): forward at B' = 106 + ceil(3.33 (L_fw + 2)) bits gives rel error <= 2^-106 x 10.
+- M5 (the lever): at fixed N and s, L_fw falls with a, and L_fw / (N R_t(a)) stays within a factor 2 over a in
+  {1, 8, 50} at the cases with L_fw >= 5.
+- Control: `--mutate=nu` replaces the exact answer by that of nu + 1e-40; M1 must FAIL. Exit 0 iff M1, M3, M4, M5 pass
+  (M2 is an expectation, reported); under `--mutate=nu`, exit 0 iff M1 fails.
