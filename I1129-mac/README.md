@@ -387,3 +387,19 @@ D 1e3 and 2000" in the step-1 result. If it fails either check, step 1 at D 2e4 
 - Precision, reported, and a failure voids that D's values: at D 1e3, B_1(2/3) from the a = 8 326-bit series against
   the a = 1 641-bit value agree to 1e-6 relative (band 1 at z_J does not depend on a); at D 2000, the same series at 213
   bits (K 1300) gives B_1 at both z to 1e-6 relative.
+- Deviation, recorded 2026-11-30 18:21 UTC before route (ii) ran: D1000_kc240_xl_fm0's Delta is the ladder's (D1000.npz) + 1e-10
+  (1.6542408542458917 against 1.6542408541458917), so the two carry different bands and D1000.npz is not "the same
+  state". Route (ii) at D 1e3 runs on D1000_kc240_xl_fm0 itself, at the ladder's a = 8 and ks 499 and 1517, since its
+  own ks (160) is below N (`planted/ks_band.py --mob=8 --ks=499,1517`). At D 2e4 the dd (2-part) scan is reported
+  beside the qd one as a precision check.
+- Correction, recorded 2026-11-30 18:25 UTC before any rerun. D1000_kc240_xl_fm0.npz is not a converged state. Its Delta,
+  1.654240854245891768857, is the ladder record's (D1000.npz, delta_all.csv's D 1000 row, 1.654240854145891716457)
+  plus 1.0000005e-10, the float sum with factored_solve.py's planted 1e-10. Its meta F (4.70e-22) is the source's. So
+  it holds a planted start whose Delta never moved (#1126's A_0-only run), not a solution. Every D 1e3 series so far
+  used that Delta (ampl_D1000_b641 and _b213 store 1.6542408542458917), so the judged band-1 value 1e-167.96 and
+  interior_D1000_fm0 were measured off the solution. The D 2000 series used the ladder state. The judged D 1e3 values
+  are now taken on D1000.npz, by the same scripts and criteria: `ampl.py run` at a = 1, K 699, 641 bits
+  (ampl_D1000_ladder_b641), with band1_join.py at z_J 2/3, the plant at order 600 and the z_J 1/2 control; the a = 8
+  series at 326 bits to K 700 for inference (i); and ks_band.py on D1000.npz at its own a = 8 and ks (499 against 1517)
+  for (ii). This replaces the previous bullet's choice of fm0. The fm0 values stay in the record beside them. The reruns are `planted/jobLad.sh` (started as jobC.sh and renamed after the start, so the committed jobC.sh stays; it logs "jobC done") and `jobH2.sh`.
+  interior_D1000_ladder (D1000.npz, run as written) is already in.
