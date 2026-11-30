@@ -3,6 +3,8 @@ by the mpmath reference of form_s.rs horizon_mob (mobius_mp.py, wip/large-d-inne
 solver/factored_s/profile_s.profile) at a working precision of PREC bits, saved order by order.
     ampl.py run STATE.npz MOBDIR K PREC OUT.npz [--hmob A]
     ampl.py cmp LO.npz REF.npz BITS [--mutate=scale]
+PREC is met exactly: the run takes the largest dps whose mpmath precision is at most PREC bits and stops unless it is
+PREC (the first runs, 2026-11-30 14:29 UTC, took dps = PREC/3.32 + 1, which mpmath rounds to 110 and 326 bits).
 cmp: per field and order, the largest relative difference |y_lo - y_ref| / max|y_ref| over theta; the growth is that
 difference over 2^-BITS. --mutate=scale multiplies LO's order K by 1 + 1e-20 (the control: order K's difference must
 read 1e-20 or more)."""
@@ -19,10 +21,12 @@ def run(argv):
     from profile_s import profile
     path, mob, K, prec, out = argv[0], argv[1], int(argv[2]), int(argv[3]), argv[4]
     hm = [a.split("=")[1] for a in argv if a.startswith("--hmob=")]
-    dps = int(prec / 3.3219280948873626) + 1
+    from mpmath.libmp import dps_to_prec
+    dps = max(d for d in range(1, prec) if dps_to_prec(d) <= prec)
+    assert dps_to_prec(dps) == prec, "no dps gives %d bits exactly (nearest %d)" % (prec, dps_to_prec(dps))
     t0 = time.time()
     mt, a, ln, sec, Dl, coef = profile(path, mob, K, dps, float(hm[0]) if hm else None, "0", "exact", "exact")
-    mp.mp.prec = prec
+    assert mp.mp.prec == prec, mp.mp.prec
     print(f"state {path} D {mt['D']} M {mt['M']} a {a} K {K} dps {dps} (prec {mp.mp.prec} bits): series {sec:.0f} s, "
           f"all {time.time() - t0:.0f} s", flush=True)
     np.savez_compressed(out, **coef, prec=mp.mp.prec, dps=dps, K=K, a=a, D=mt["D"], Delta=str(Dl))

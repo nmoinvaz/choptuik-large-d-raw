@@ -64,6 +64,37 @@ Files are listed below as they are added.
   (shift < 1e-28, 100x under the 1e-26 bar for dd's arithmetic being looser than a 106-bit rounding); WATCH up to
   2.3e-25 (the build's dd-against-od comparison decides); BAD above (quad-double or wider for the late orders).
   Control: `cmp --mutate=scale` (order N of the 106-bit series times 1 + 1e-20) must read eps_n >= 1e-20.
+- Decision rule for quad-double late orders (written 2026-11-30 14:59 UTC, before the runs; t5's item (i)).
+  `ampl.py` now runs at exactly the bits asked (the first runs were 110 and 326 bits). Runs:
+  - D 1e3 at 213 bits to K 699 against the 326-bit run to K 499, and a 641-bit run to K 699.
+  - D 2000 (I1098-mac-a/ladder_records/D2000, a 1) at 213 and 326 bits to K = N = 999.
+  rel(k) is the largest over U, V, X, c, G of max over theta |y_213 - y_326| / max over theta |y_326| at order k (t
+  units). eps_N = rel(N) and u = 2^-213. qd is viable only if both (A) and (B) pass; otherwise qd is out.
+  - (A) eps_N at D 2000 <= 2.3e-26. This is 10x under the 1e-26-equivalent bar eps <= 2.3e-25: the shift is at most
+    eps 4.4e-2, the factor measured at D 1e3 and assumed (not measured) at D 2000.
+  - (B) s(k) is the least-squares slope of log10 rel over orders k-8..k. The unstable window is W(N) = {k <= N :
+    s(k) > 0.1}, its growth is G(N) = sum of s(k) over W in decades, and the rest is R(N) = log10(eps_N/u) - G(N).
+    G is fitted as c N^p through N = 499 and 999 (two points, so exact). The prediction is log10 eps(9999) =
+    log10 u + max(R(499), R(999)) + G(9999). Pass if eps(9999) <= 2.3e-25, with the factor assumed at D 1e4.
+  - Saturation: a run whose rel exceeds 1e-3 at some order gives lower bounds for G and eps_N, which can only fail
+    (A) or (B).
+  - D 4000 (N 1999, 213 and 326 bits to K 1999) runs only if (A) passes and the power law and a line in N for G
+    (both through the two points) put eps(9999) on opposite sides of the bar.
+  - The reference's own error: at D 1e3, the 326-bit run against the 641-bit run at order N must be at most 1e-6 of
+    eps_N, or the 326-bit reference is not good enough and the rule is judged against 641 bits.
+  - hp's quad-double rounds more loosely than 213-bit mpmath (about 2^-209). The rule is judged on 213 bits as
+    written, and eps x 16 is reported beside it.
+- Cancellation in A_1's forcing at D 1e3 (`r0_forcing.py`, written 14:59 UTC, before the run; t5's item 3, reported,
+  not judged). R^e[k] is the residual of each of mobius_mp's five order-k equations (A + B, A, C, the G and X
+  equations) at A_0, the 641-bit series with every order >= N set to 0 (c's included), for k = N-1..N+199. The
+  forcing is F^e_i = (1+a)^-N sum_{l=0}^{i+1} (-1)^l C(N,l) R^e[N+i-l]. Digits lost at order i = log10(max over
+  theta of sum_l |C(N,l) R^e[N+i-l]| / max over theta |sum_l (-1)^l C(N,l) R^e[N+i-l]|). The same for the split
+  inverse of the true series (b_j from y_{N+j-l}, l <= j, the 641-bit run past N). Also reported: the digits F_i and
+  b_j keep when their inputs are rounded to 213 and 106 bits.
+  - Check, must PASS: every equation's R at orders N-3 and N-2 is at most 1e-100 of its largest R over orders >= N-1.
+    Control `--mutate=u` (U_{N-3} times 1 + 1e-30) must FAIL it.
+  - A digits-lost figure is trusted only where it plus log10 of the reference's error (rel_213vs641 times
+    2^-(641-213), largest over orders < N) is at most -6.
 
 ## Files
 
