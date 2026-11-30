@@ -175,3 +175,21 @@ written down before the shifts are rerun. The leave-one-out z stays recorded as 
   shifted ladder, its E is the shifted fit's own, and the moves are taken against that fit. The post lists which of the
   ten moved-only cases the check catches, each with the point i of its largest |m_i| / B_i. The check can fail: a shift
   that moves Delta_t but no |m_i| over its B_i stays in moved only, and the 20000 cases (0.8 E) are expected to.
+
+### Drop-one bars (calibration done, written 2026-11-30 06:58 UTC by the clock, before the shift runs)
+
+Code 7671d952 on wip/i1125-fit, `ladder_d1e6.py dropbar`, 2000 seeds (101-2100) per truth, exit 0 for both ladders;
+`dropbar_x20.json` and `dropbar_x21.json` hold the bars and every m_i. Bars B_i in units of E (the whole-ladder quote's
+E = Ft x max(h, s)), the largest 99.9th percentile over T1-T5 rounded up to two significant figures:
+
+| D | 896 | 1000 | 1291 | 1549 | 2000 | 2231 | 2828 | 3214 | 4000 | 4628 | 5555 | 6666 | 8000 | 20000 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| x20 | 4.2 | 4.1 | 3.6 | 5.1 | 5.7 | 4.6 | 2.7 | 8.6 | 5.8 | 8 | 4.1 | 3.1 | 8.9 |  |
+| x21 | 4.6 | 4.6 | 7 | 5.9 | 2 | 2 | 3.1 | 3.1 | 3 | 1.9 | 9.9 | 2.1 | 3.6 | 74 |
+
+False alarms on the calibration seeds with these bars: x20 13 of 9943 seeds (0.13%) have some |m_i| > B_i and 122
+(1.2%) have a drop-one fit that quotes nothing; x21 23 of 9945 (0.23%) and 84 (0.84%). By the rule above an unquoted
+drop-one fit is a fire in the real check, so the check's false-alarm rate per ladder is about 1.3% and 1.1%, mostly from
+the unquoted channel. The bars are heavy-tailed: the 99.9th percentile is the third largest of about 2000, and single seeds
+reach 10-16 E at x20 and 150 E at D 20000 of x21 (a selection that switches between the whole and the drop-one fit, or a
+small E). The bars were not adjusted. Next: the unshifted records against them, then the shifts.
