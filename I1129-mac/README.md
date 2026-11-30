@@ -99,13 +99,16 @@ Files are listed below as they are added.
   targets, exit 1); `runs.txt` has the exit codes. The first runs (13:27 UTC) crashed in check 5's series solve and
   are noted there.
 - `cost/` (`factored_cost.py` was not run; option (a)'s count replaced it):
-  - `cost_a.py`, `cost_a.log`, `cost_a.json`: coefficient pairs of one residual and of the M + 1 horizon Jacobian
-    columns at D 1e3, 2e4, 1e5, today (ks from the states) against option (a), counted order by order from #1126's
-    `cost_1126.json` (a copy of I1126-mac/interior/cost.json at 5d707b4e9). k_1 = k_0 is an assumption until A_1's
-    term count is measured. Its self-test enumerates the pairs of a small case; `cost_a_mutate_late.log` is the
-    control (full convolutions in the late zone), which FAILs it. Run with `--w_od=102.15` (time_prec's od/dd
-    ratio): the weighted columns count dd pairs, today's series in octo-double, (a)'s A_0 and F_0 in octo-double and
-    its late orders and A_1 in double-double.
-  - `time_prec.py`, `time_prec_D1000.log`: hp's horizon series time per coefficient pair in dd and od lanes
-    (horizon_s at two ks, one thread), for the precision weights.
+  - `cost_a.py`, `cost_a_od.log`, `cost_a_od.json`, `cost_a_qd.log`, `cost_a_qd.json`: coefficient pairs of one
+    residual and of the M + 1 horizon Jacobian columns at D 1e3, 2e4, 1e5, today (ks from the states) against option
+    (a), counted order by order from #1126's `cost_1126.json` (a copy of I1126-mac/interior/cost.json at 5d707b4e9).
+    k_1 = k_0 is an assumption until A_1's term count is measured. Its self-test enumerates the pairs of a small case;
+    `cost_a_mutate_late.log` is the control (full convolutions in the late zone), which FAILs it. The weighted columns
+    count dd pairs with time_prec's ratios (`--w=78.00 --lane=od`, `--w=10.18 --lane=qd`): today's series in the one
+    high lane, (a)'s A_0 and F_0 in the high lane and its late orders and A_1 in double-double. The first run
+    (`--w_od=102.15`, the od ratio of time_prec's first run) is in commit 587d1ce4e.
+  - `time_prec.py`, `time_prec_D1000.log`: hp's horizon series time per coefficient pair in dd, qd and od lanes
+    (horizon_s at two ks, one thread, best of 2), for the precision weights. Two runs: od/dd 102.15 (14:21 UTC, dd
+    and od only, beside the b_0 control run, commit 587d1ce4e) and 78.00 (14:29 UTC, alone), so the od weight is
+    known to about 30% (the spread of two runs).
   - `runs.txt`: exit codes and times.

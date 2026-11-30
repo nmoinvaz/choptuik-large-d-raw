@@ -7,16 +7,18 @@ only (one index <= k_0; late x late is below (A_0's tail)^2); A_1's k_1 orders (
 forcing E(A_0) at orders N + i, whose pairs need one index <= k_0). Every bilinear term counts once, as in cost_s.py.
 Jacobian: the M + 1 horizon columns (m_h, Delta) by forward tangents, each at twice its primal's pairs (d(ab) = a db
 + da b). Exponent range: the late orders at Moebius a span (1 - t_l)^-N between order N and the band's peak.
-Precision weight (--w_od=W): pairs in octo-double cost W dd pairs (time_prec.py's ratio). Today's series runs in one
-lane, octo-double; option (a) forms A_0 and F_0 in octo-double and the late orders and A_1 in double-double (step 1's
-rule). The weighted columns count in dd pairs, with A_0's own Jacobian columns (octo-double) included.
-Usage: cost_a.py COST.json [--k1=K] [--w_od=W] [--mutate=late|selftest]"""
+Precision weight (--w=W --lane=qd|od): a pair in the high lane costs W dd pairs (time_prec.py's ratio). Today's
+series runs in one lane, the high one; option (a) forms A_0 and F_0 in the high lane and the late orders and A_1 in
+double-double (step 1's rule). The weighted columns count in dd pairs, with A_0's own Jacobian columns (high lane)
+included. Writes cost_a.json, or cost_a_<lane>.json with --lane.
+Usage: cost_a.py COST.json [--k1=K] [--w=W --lane=qd|od] [--mutate=late|selftest]"""
 import sys
 import json
 import math
 
 MUT = next((a.split("=")[1] for a in sys.argv if a.startswith("--mutate=")), "")
-W_OD = next((float(a.split("=")[1]) for a in sys.argv if a.startswith("--w_od=")), None)
+W_OD = next((float(a.split("=")[1]) for a in sys.argv if a.startswith("--w=")), None)
+LANE = next((a.split("=")[1] for a in sys.argv if a.startswith("--lane=")), None)
 K1 = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--k1=")), None)
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 
@@ -82,11 +84,11 @@ for r in rows:
     if W_OD:
         wt, wa = W_OD * today, W_OD * od + lt + b1
         wjt, wja = W_OD * jt, 2 * (M + 1) * (W_OD * full(k0) + lt + b1)
-        rec.update(w_od=W_OD, w_today=wt, w_a=wa, w_ratio=wt / wa, w_J_today=wjt, w_J_a=wja, w_J_ratio=wjt / wja)
+        rec.update(lane=LANE, w=W_OD, w_today=wt, w_a=wa, w_ratio=wt / wa, w_J_today=wjt, w_J_a=wja, w_J_ratio=wjt / wja)
         wcol = f" {wt:.3e} | {wa:.3e} | {wt / wa:.1f} | {wjt:.3e} | {wja:.3e} | {wjt / wja:.1f} |"
     out.append(rec)
     print(f"| {D:.0f} | {N} | {M} | {k0} | {K0} | {k1} | {ks} | {today:.3e} | {od:.3e} | {lt:.3e} | {b1:.3e} | "
           f"{today / a_tot:.1f} | {jt:.3e} | {ja:.3e} | {rng:.1f} |" + wcol)
-with open("cost_a.json", "w") as f:
-    json.dump(dict(rows=out, k1_equals_k0=K1 is None, w_od=W_OD, mutate=MUT), f, indent=1)
+with open("cost_a_%s.json" % LANE if LANE else "cost_a.json", "w") as f:
+    json.dump(dict(rows=out, k1_equals_k0=K1 is None, lane=LANE, w=W_OD, mutate=MUT), f, indent=1)
 sys.exit(0 if ok else 1)
