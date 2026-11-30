@@ -34,3 +34,12 @@ x23 (+ 10000, 20000, 50000), x24 (+ 10000, 20000, 50000, 100000). Truths T1-T5 a
 
 Deviations from these rows, and anything that disagrees, are reported in the issue and below, not edited here. The
 thresholds above are not changed after a run.
+
+## Clarifications, before any run (2026-11-30 04:26 UTC by the clock)
+
+- P3's F is reproduced with far_calib's convention (`--seeds=20`: calibration seeds 1-10, validation 11-20). P1 uses the
+  rule's default convention (`--seeds=40`: calibration 1-20, validation 21-40), which is stricter in cases.
+- Real ladders (coordinator, 2026-11-30): the 20 records, plus D 20000 as a labeled candidate (Δ
+  1.644412438391850587614423322259381020717 from `I1098-mm5/ladder/D20000/tail_nk/release_ls.jsonl`, σ = 2e-26, an estimate;
+  never in the x20 baseline). D 10000 has no final value (its M 48 tail runs on dh170), so it enters planted only, with
+  far_calib's σ (rel 0.7).
