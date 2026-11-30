@@ -1,0 +1,6 @@
+REF ampl_D1000_b641.npz: D 1000 N 499 M 48 a 1 prec 641 K 699; read in 58 s (--mutate=u: U_{N-3} times 1 + 1e-30)
+residuals formed in 61 s (scales 2^-4401 X, 2^-2200 G, 2^-1101 C, 2^-2379 A+B and A)
+check k 496: max|R|/scale: X 1e-34.7, G 1e-197.1, C 1e-197.2, A+B 1e-30.8, A 1e-32.1
+check k 497: max|R|/scale: X 1e-37.4, G 1e-197.3, C 1e-197.2, A+B 1e-33.8, A 1e-32.2
+check (R <= 1e-100 scale at N-3, N-2): FAIL (worst 1e-30.8)
+control --mutate=u: fired (the check FAILED, as required)

@@ -1,0 +1,6 @@
+reference check (326 vs 641 at order 499): 2.023e-62 against 1e-6 eps_N = 2.295e-34: PASS
+N 499: eps_N 2.295e-28 (x16 3.671e-27), log10 growth 36.48, G 27.28 over 93 orders [(8, 12), (133, 187), (467, 499)], R 9.20, largest s 0.793 at k 499
+N 999: eps_N 5.705e-14 (x16 9.127e-13), log10 growth 50.88, G 36.57 over 140 orders [(8, 8), (331, 331), (334, 335), (338, 339), (342, 430), (955, 999)], R 14.31, largest s 1.066 at k 999
+(A) eps_N at D 2000 5.705e-14 <= 2.3e-26: FAIL (x16: 9.127e-13)
+(B) G = 1.981 N^0.422: G(9999) 96.7, max R 14.31, eps(9999) 1e46.9 against 2.3e-25: FAIL; line in N: G(9999) 203.7, eps 1e153.9
+D 4000 due: no; quad-double: OUT

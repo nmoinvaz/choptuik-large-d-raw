@@ -1,0 +1,10 @@
+selftest N 499: G 18.99, planted 21.00: PASS
+selftest N 999: G 39.99, planted 42.00: PASS
+selftest power law: p 1.500000000000, planted 1.5: PASS
+selftest: PASS 
+rc 0
+selftest N 499: G 41.93, planted 21.00: FAIL
+selftest N 999: G 86.17, planted 42.00: FAIL
+selftest power law: p 1.500000000000, planted 1.5: PASS
+selftest: FAIL (--mutate=thr)
+rc 1 (must be 1)

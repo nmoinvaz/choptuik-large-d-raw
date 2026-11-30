@@ -95,6 +95,10 @@ Files are listed below as they are added.
     Control `--mutate=u` (U_{N-3} times 1 + 1e-30) must FAIL it.
   - A digits-lost figure is trusted only where it plus log10 of the reference's error (rel_213vs641 times
     2^-(641-213), largest over orders < N) is at most -6.
+  - Amended 2026-11-30 15:26 UTC, before any r0 run: the check's scale "largest R over orders >= N-1" reaches the
+    band's size past N (about 1e300), so the control's change (1e-30 of U_{N-3}) could pass it. The scale is local
+    instead: R^e at order k (N-3 and N-2) must be at most 1e-100 times scale(k) = (k+2) times the largest |y_{k+1}|
+    over the fields and theta (641-bit series). The control must FAIL this check.
 
 ## Files
 

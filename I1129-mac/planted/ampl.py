@@ -2,12 +2,13 @@
 by the mpmath reference of form_s.rs horizon_mob (mobius_mp.py, wip/large-d-inner 326ed1a9, through
 solver/factored_s/profile_s.profile) at a working precision of PREC bits, saved order by order.
     ampl.py run STATE.npz MOBDIR K PREC OUT.npz [--hmob A]
-    ampl.py cmp LO.npz REF.npz BITS [--mutate=scale]
+    ampl.py cmp LO.npz REF.npz BITS [--K=K] [--json=OUT.json] [--mutate=scale]
 PREC is met exactly: the run takes the largest dps whose mpmath precision is at most PREC bits and stops unless it is
 PREC (the first runs, 2026-11-30 14:29 UTC, took dps = PREC/3.32 + 1, which mpmath rounds to 110 and 326 bits).
 cmp: per field and order, the largest relative difference |y_lo - y_ref| / max|y_ref| over theta; the growth is that
 difference over 2^-BITS. --mutate=scale multiplies LO's order K by 1 + 1e-20 (the control: order K's difference must
-read 1e-20 or more)."""
+read 1e-20 or more). --K compares orders 0..K only (both files must reach K; default REF's K); --json writes rel per
+field and order."""
 import sys
 import time
 import numpy as np
@@ -39,8 +40,9 @@ def cmp(argv):
     lo, ref, bits = np.load(argv[0]), np.load(argv[1]), int(argv[2])
     mut = "--mutate=scale" in argv
     mp.mp.dps = int(ref["dps"])
-    K = int(ref["K"])
-    assert int(lo["K"]) == K
+    kopt = [a.split("=")[1] for a in argv if a.startswith("--K=")]
+    K = int(kopt[0]) if kopt else int(ref["K"])
+    assert int(lo["K"]) >= K and int(ref["K"]) >= K, (int(lo["K"]), int(ref["K"]), K)
     u = mp.mpf(2) ** -bits
     worst = {}
     print(f"LO {argv[0]} (prec {int(lo['prec'])}) against REF {argv[1]} (prec {int(ref['prec'])}), K {K}; "
@@ -56,12 +58,20 @@ def cmp(argv):
             d = max(abs(x - y) for x, y in zip(yl, yr))
             rows.append((k, float(mp.log10(nr)) if nr else -999, float(d / nr) if nr else 0.0))
         worst[nm] = rows
-        sel = [r for r in rows if r[0] in (0, 50, 100, 150, 200, 250, 300, 350, 400, 450, K - 1, K)]
+        sel = [r for r in rows if r[0] in (0, 100, 200, 300, 400, 450, 499, 550, 600, 650, 700, 800, 900, 950, K - 1, K)]
         print(nm + ":", "  ".join(f"k {k}: |y| 1e{l:.0f}, rel {r:.2e}" for k, l, r in sel), flush=True)
     rN = max(worst[nm][K][2] for nm in FIELDS)
     rmax = max(r[2] for nm in FIELDS for r in worst[nm])
     print(f"order K = {K}: largest relative difference over fields {rN:.3e}, growth {rN / float(u):.3e}; "
           f"largest over all orders {rmax:.3e}", flush=True)
+    jo = [a.split("=", 1)[1] for a in argv if a.startswith("--json=")]
+    if jo:
+        import json
+        with open(jo[0], "w") as f:
+            json.dump(dict(lo=argv[0], ref=argv[1], lo_prec=int(lo["prec"]), ref_prec=int(ref["prec"]), K=K, bits=bits,
+                           mutate=mut, D=float(ref["D"]), a=float(ref["a"]),
+                           rel={nm: [r[2] for r in worst[nm]] for nm in FIELDS},
+                           log10_norm={nm: [r[1] for r in worst[nm]] for nm in FIELDS}), f)
     return rN
 
 
