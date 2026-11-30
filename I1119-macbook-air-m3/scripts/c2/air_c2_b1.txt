@@ -1,0 +1,8 @@
+# #1119 step 4, cut 2, trimmed list (t5): qd and dd Jacobian memory at D 1291 (S13, ks 2400, 4 threads), then cut 1 at D 20000
+c2|m_dd_S13_t4_n1_c0_ks2400|3|c2/meas/ks_mem.py {S}/S13.npz 2400 --threads=4 --parts=8 --jac=2 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_qd_S13_t4_n1_c0_ks2400|4|c2/meas/ks_mem.py {S}/S13.npz 2400 --threads=4 --parts=8 --jac=4 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_qd_S13_t4_n2_c0_ks2400|4|c2/meas/ks_mem.py {S}/S13.npz 2400 --threads=4 --parts=8 --jac=4 --tangents=2 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_qd_S13_t4_n4_c0_ks2400|4|c2/meas/ks_mem.py {S}/S13.npz 2400 --threads=4 --parts=8 --jac=4 --tangents=4 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_qd_S13_t4_n8_c0_ks2400|4|c2/meas/ks_mem.py {S}/S13.npz 2400 --threads=4 --parts=8 --jac=4 --tangents=8 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_dd_S20_t4_n1_c1_ks21000|3|c2/meas/ks_mem.py {S}/S20.npz 21000 --threads=4 --parts=8 --jac=2 --cif=1 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_dd_S20_t4_n1_c2_ks21000|3|c2/meas/ks_mem.py {S}/S20.npz 21000 --threads=4 --parts=8 --jac=2 --cif=2 --out={OUT}|HP_HORIZON_RELAXED=1

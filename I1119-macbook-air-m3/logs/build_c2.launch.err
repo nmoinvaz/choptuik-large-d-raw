@@ -1,0 +1,3 @@
+/Users/nathan/Source/i1119/build_air_c2.sh: line 43: 97395 Terminated: 15          ( while :; do
+    rss=$(ps -axo rss,comm | awk '/rustc/ {s += $1} END {printf "%.2f", s / 1048576}'); pl=$(sysctl -n kern.memorystatus_vm_pressure_level); echo "$(date -u +%H:%M:%S) pressure $pl free_gb $(free_gb) rustc_rss_gb $rss $(sysctl -n vm.swapusage | awk '{print "swap_used", $6}')"; [ "$pl" -ge 4 ] && echo "ALERT build pressure $pl at $(date -u +%H:%M:%S)" >> "$R/raw/ALERT"; sleep 15;
+done > "$OUT/sample.log" )  (wd: /)

@@ -1,0 +1,13 @@
+# #1119 step 4, cut 2: dd Jacobian at D 20000 (S20, ks 21000; residual in 8 parts, Jacobian in 2), tangents n and columns in flight C
+c2|m_dd_S20_t4_n1_c0_ks21000|3|c2/meas/ks_mem.py {S}/S20.npz 21000 --threads=4 --parts=8 --jac=2 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_dd_S20_t4_n2_c0_ks21000|3|c2/meas/ks_mem.py {S}/S20.npz 21000 --threads=4 --parts=8 --jac=2 --tangents=2 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_dd_S20_t4_n4_c0_ks21000|3|c2/meas/ks_mem.py {S}/S20.npz 21000 --threads=4 --parts=8 --jac=2 --tangents=4 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_dd_S20_t4_n8_c0_ks21000|3|c2/meas/ks_mem.py {S}/S20.npz 21000 --threads=4 --parts=8 --jac=2 --tangents=8 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_dd_S20_t4_n1_c1_ks21000|3|c2/meas/ks_mem.py {S}/S20.npz 21000 --threads=4 --parts=8 --jac=2 --cif=1 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_dd_S20_t4_n1_c2_ks21000|3|c2/meas/ks_mem.py {S}/S20.npz 21000 --threads=4 --parts=8 --jac=2 --cif=2 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_dd_S20_t2_n1_c0_ks21000|3|c2/meas/ks_mem.py {S}/S20.npz 21000 --threads=2 --parts=8 --jac=2 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_dd_S20_t2_n2_c0_ks21000|3|c2/meas/ks_mem.py {S}/S20.npz 21000 --threads=2 --parts=8 --jac=2 --tangents=2 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_dd_S20_t2_n4_c0_ks21000|3|c2/meas/ks_mem.py {S}/S20.npz 21000 --threads=2 --parts=8 --jac=2 --tangents=4 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_dd_S20_t2_n8_c0_ks21000|3|c2/meas/ks_mem.py {S}/S20.npz 21000 --threads=2 --parts=8 --jac=2 --tangents=8 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_dd_S20_t2_n1_c1_ks21000|3|c2/meas/ks_mem.py {S}/S20.npz 21000 --threads=2 --parts=8 --jac=2 --cif=1 --out={OUT}|HP_HORIZON_RELAXED=1
+c2|m_dd_S20_t2_n1_c2_ks21000|3|c2/meas/ks_mem.py {S}/S20.npz 21000 --threads=2 --parts=8 --jac=2 --cif=2 --out={OUT}|HP_HORIZON_RELAXED=1

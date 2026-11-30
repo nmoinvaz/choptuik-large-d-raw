@@ -1,0 +1,6 @@
+# #1119 step 3 rows moved from dh370's lists a2 and a3 (t5, 2026-11-30): the window build (cif kernel at cols in flight 0), 2 threads where the list had 4 (t4 rows become t2 rows).
+cif|rx_hz_win_S50_t1_ks27918|4|ks_memcols.py {S}/S50.npz 27918 --colids=544 --threads=1 --out={OUT}|HP_HORIZON_RELAXED=1
+cif|rx_hz_win_S50_t2_ks27918|7|ks_memcols.py {S}/S50.npz 27918 --colids=544,552 --threads=2 --out={OUT}|HP_HORIZON_RELAXED=1
+cif|rxq_hz_win_S20_t1_ks21000|3|ks_memcols.py {S}/S20.npz 21000 --colids=544 --threads=1 --parts=4 --out={OUT}|HP_HORIZON_RELAXED=1
+cif|rxq_hz_win_S20_t2_ks21000|4|ks_memcols.py {S}/S20.npz 21000 --colids=544,552 --threads=2 --parts=4 --out={OUT}|HP_HORIZON_RELAXED=1
+cif|rx_hz_win_S20_t2_ks51000|11|ks_memcols.py {S}/S20.npz 51000 --colids=544,552 --threads=2 --out={OUT}|HP_HORIZON_RELAXED=1

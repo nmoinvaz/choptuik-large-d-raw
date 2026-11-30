@@ -1,0 +1,6 @@
+# #1119 step 4, cut 1 (--cols_in_flight) on macbook-air-m3, 2 threads, relaxed products, one tangent per task. cifj_*: the whole 8-part Jacobian at D 1291, ks 2400, with all columns at once (c0, today's), at most 2 (c2) and at most 1 (c1) horizon columns in flight. cifhz_*: horizon columns 544 and 552 at D 20000 (S20), ks 21000.
+cif|cifj_S13_t2_ks2400_c0|3|ks_mem.py {S}/S13.npz 2400 --threads=2 --jac=8 --tangents=1 --cif=0 --out={OUT}|HP_HORIZON_RELAXED=1
+cif|cifj_S13_t2_ks2400_c1|3|ks_mem.py {S}/S13.npz 2400 --threads=2 --jac=8 --tangents=1 --cif=1 --out={OUT}|HP_HORIZON_RELAXED=1
+cif|cifj_S13_t2_ks2400_c2|3|ks_mem.py {S}/S13.npz 2400 --threads=2 --jac=8 --tangents=1 --cif=2 --out={OUT}|HP_HORIZON_RELAXED=1
+cif|cifhz_S20_t2_ks21000_c0|5|ks_memcols.py {S}/S20.npz 21000 --colids=544,552 --threads=2 --cif=0 --out={OUT}|HP_HORIZON_RELAXED=1
+cif|cifhz_S20_t2_ks21000_c1|5|ks_memcols.py {S}/S20.npz 21000 --colids=544,552 --threads=2 --cif=1 --out={OUT}|HP_HORIZON_RELAXED=1

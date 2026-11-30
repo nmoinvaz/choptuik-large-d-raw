@@ -1,0 +1,8 @@
+# #1119 step 4 on macbook-air-m3, 2026-11-30 (list a3): the cut 1 rows of a1 that did not run (the disk was full), then a2's rows. cifhz_*: horizon columns 544 and 552 at D 20000 (S20), ks 21000, 2 threads, at most 0 (today's) and 1 in flight.
+cif|cifhz_S20_t2_ks21000_c0|5|ks_memcols.py {S}/S20.npz 21000 --colids=544,552 --threads=2 --cif=0 --out={OUT}|HP_HORIZON_RELAXED=1
+cif|cifhz_S20_t2_ks21000_c1|5|ks_memcols.py {S}/S20.npz 21000 --colids=544,552 --threads=2 --cif=1 --out={OUT}|HP_HORIZON_RELAXED=1
+cif|rx_hz_win_S50_t1_ks27918|4|ks_memcols.py {S}/S50.npz 27918 --colids=544 --threads=1 --out={OUT}|HP_HORIZON_RELAXED=1
+cif|rx_hz_win_S50_t2_ks27918|7|ks_memcols.py {S}/S50.npz 27918 --colids=544,552 --threads=2 --out={OUT}|HP_HORIZON_RELAXED=1
+cif|rxq_hz_win_S20_t1_ks21000|3|ks_memcols.py {S}/S20.npz 21000 --colids=544 --threads=1 --parts=4 --out={OUT}|HP_HORIZON_RELAXED=1
+cif|rxq_hz_win_S20_t2_ks21000|4|ks_memcols.py {S}/S20.npz 21000 --colids=544,552 --threads=2 --parts=4 --out={OUT}|HP_HORIZON_RELAXED=1
+cif|rx_hz_win_S20_t2_ks51000|11|ks_memcols.py {S}/S20.npz 51000 --colids=544,552 --threads=2 --out={OUT}|HP_HORIZON_RELAXED=1
