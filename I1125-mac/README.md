@@ -199,7 +199,7 @@ small E). The bars were not adjusted. Next: the unshifted records against them, 
 Code 56f8f189 (wip/i1125-fit), runs `p7drop_runs.sh` (exit 0 for x20 and x21), tables `summary_drop.md` and
 `summary_drop_calib.md` by `summarize_drop.py`. The unshifted records pass the check (x20 max m / B 0.005, x21 0.014).
 Of the 20 cases that were moved only (10 per ladder), the drop-one move catches **none**: the largest m / B is 0.16 (x20)
-and 0.48 (x21) against a bar of 1. A bar low enough to catch them (|m_i| of the case, 0.19-1.26 E) fires on 0.4% to 43% of
+and 0.48 (x21) against a bar of 1. A bar low enough to catch them (|m_i| of the case, 0.19-1.26 E) fires on 0.25% to 43% of
 the planted seeds at that point (the table "Cost of catching" in `summary_drop.md`). The class table is that of the
 leave-one-out rerun with moved only unchanged: x20 no quote 16, moved only 10, not fired 14; x21 no quote 14, check 2 2,
 moved only 10, not fired 16; the move, leave-one-out max, check 1 and forward max of all 82 cases agree with that run.
