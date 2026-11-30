@@ -323,6 +323,10 @@ of the two paragraphs above, eps_N <= 2.3e-25, 106 against 326 bits).
   641 bits): 3.60e-29, 3.05e-30, 9.56e-31; a = 8: 1.85e-27, 1.36e-28, 3.24e-29; a = 63: 1.86e-27, 1.37e-28, 3.25e-29
   (106 against 326 bits; at z_J = 1/2 these two are partial sums, the series not having converged by K). The control
   `--mutate=y5` at a = 1 raises err to 1.44e-17, 8.42e-19 and 3.72e-20: it fires.
+- Band 1 past N at a = 1 (the 641-bit series to K = 699, `wdecay_a1_zJ*.json`): the largest L past N is -169.6 at
+  k = 626 (z_J = 2/3) and -320.1 at k = 562 (0.8). Band 1's terms go as C(k - 1, N - 1) t_J^k, which peaks at
+  k = (N - 1)/(1 - t_J): 622.5 and 560. At z_J = 1/2 L is still rising at k = 699 (-20.7); the peak is predicted at
+  747, past the stored orders.
 - D 2000, a = 8, reported (`cmp_D2000_a8_b106_b326.json`): dd's eps_N = 3.22e-2 at N = 999, a loss of 30.42 decades
   against 14.09 at N = 499.
 - a = 511 is running (lane 2 of `jobL.sh`); it is judged by the same rule when it ends.
