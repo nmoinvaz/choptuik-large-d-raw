@@ -109,3 +109,23 @@ base's and trace8's. The trace4 residual's horizon block starts at 236 s, not at
 it only once its own Taylor block is done (thread 1, 2908 steps, ended at 236 s). The horizon then takes 1926 s (1864 s at
 8 threads); its scopes 1056 s (944 s at 8), its sums 547 s, `ssolve` 114 s, `psolve` 110 s. At 8 threads the horizon starts at
 1.2 s, so this scheduling costs nothing there.
+
+## Change A: bits at D 1291 and D 6666 (`bits/`, hp `d2ead5df`)
+
+`wip/i1124-a` forms the horizon's sums of one order in parallel (rayon scopes in `horizon_mob`; each sum is a function of
+final series values, so the thread that forms it does not change the bits). Built in 9 min (`i1124-build-a`). `bits/*_small.*`
+run base (`3f4ad107`) and `a` through `tools/run_bits.sh` at 8 threads on the states `D1291_jump_s.npz` (ks 2354) and
+`D6666_jump_ks7300.npz` (ks 7300): `residual_s` od and qd, and the qd Jacobian's horizon rows at 6 columns, each clean and
+with the one-ulp control. `bits/cmp_small.txt` (`bits_check.py cmp`): all six clean hashes identical, all twelve controls differ
+(each run against itself and the other's), result PASS.
+
+| state | residual | base | a |
+|---|---|---|---|
+| D 1291 | od | 15.94 s | 14.26 s |
+| D 1291 | qd | 3.75 s | 3.40 s |
+| D 1291 | jac | 35.83 s | 36.67 s |
+| D 6666 | od | 91.25 s | 75.85 s |
+| D 6666 | qd | 17.83 s | 17.42 s |
+| D 6666 | jac | 223.15 s | 222.07 s |
+
+Load 9 to 12 beside Corona's jobs, so the times are indicative only; the speed claim rests on `speed/`.
