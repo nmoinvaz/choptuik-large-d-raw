@@ -40,11 +40,28 @@ The residual's KiB per order falls with ks (85.7, 82.3, 76.2), so it is sub-line
 
 S20 and S50 are the D 20000 and D 50000 states (`load_o`: octo-double, 8 parts).
 
-## Not run
+## Profiles, second list (`scripts/prof370_a2.txt`, written 2026-11-30)
 
-`scripts/prof370_a2.txt` (10 rows: the 4-thread columns at ks 21000, the window build's columns at ks 21000 and 27918,
-the new build's at ks 27918, and the 51000 rows) was stopped at 23:27 UTC for t56's runs and has not run. Per t5, those
-rows move to another machine or run here after t56's residuals.
+Same driver and `HP_HORIZON_RELAXED=1`, one run at a time, beside corona's jobs. `logs/status_prof_a2.log` has the exits;
+`logs/tab_rx_a2.txt` is `tab_rx.py` over the renamed JSON (the fit uses the 1 and 4 thread rows of one build at ks 21000).
+
+| run | ks | peak MiB | KiB per order | seconds | max RSS GB |
+|---|---|---|---|---|---|
+| `rx_hz_new_S20_t4_ks21000` (4 columns, 4 threads) | 21000 | 9231 | 450.1 | 2516 | 8.97 |
+| `rx_hz_win_S20_t1_ks21000` (1 column, 1 thread) | 21000 | 1853 | 90.4 | 1632 | 1.95 |
+| `rx_hz_win_S20_t4_ks21000` (4 columns, 4 threads) | 21000 | 6347 | 309.5 | 2404 | 6.59 |
+| `rx_hz_new_S50_t1_ks27918` (D 50000, 1 column, 1 thread) | 27918 | 3370 | 123.6 | 1593 | 3.33 |
+
+| build | per thread | shared | step 3 model (D 1291) |
+|---|---|---|---|
+| new (rings) | 108.4 KiB per order | 16.4 KiB per order | 108.3 / 17.3 |
+| win (rings and window) | 73.0 KiB per order | 17.3 KiB per order | 74.2 / 21.2 |
+
+The per-thread figures are within 1.5% of the D 1291 model; the shared part is 1 to 4 KiB per order under it. At D 50000
+and ks 27918 one column on one thread peaks at 123.6 KiB per order against 125.6 from the model.
+
+The list's last rows (`rx_hz_win_S50_*`, `rx_hz_win_S20_t2_ks51000`, the 4-thread D 50000 rows) moved to macbook-air-m3
+(`I1119-macbook-air-m3`) per t5.
 
 ## Layout
 
@@ -52,6 +69,6 @@ rows move to another machine or run here after t56's residuals.
 I1119-dh370/
 ├── README.md
 ├── out/        the four profiles' JSON, driver output, time -v and the available-memory log (every 5 s)
-├── logs/       status_prof.log; build_ref, build_new, build_new_reused, build_win (env, time, sample, site)
+├── logs/       status_prof.log, status_prof_a2.log, tab_rx_a2.txt; build_ref, build_new, build_new_reused, build_win (env, time, sample, site)
 └── scripts/    build and profile drivers, the lists, ks_bits.py, ks_mem.py, ks_memcols.py, fetch370.sh
 ```

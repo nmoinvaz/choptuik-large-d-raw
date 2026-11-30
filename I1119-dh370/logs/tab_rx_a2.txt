@@ -1,0 +1,13 @@
+kind   build state  T cols     ks  peak MiB KiB/order       s
+hz     new   S20   1    1  21000    2559.4     124.8  1640.3
+hz     new   S20   4    4  21000    9230.7     450.1  2515.6
+hz     new   S50   1    1  27918    3370.1     123.6  1593.4
+hz     win   S20   1    1  21000    1853.3      90.4  1631.9
+hz     win   S20   4    4  21000    6347.4     309.5  2404.0
+resid  new   S20   4    1  21000    1758.0      85.7   368.8
+resid  new   S20   4    1  51000    3793.0      76.2  1365.8
+resid  new   S50   4    1  27918    2243.6      82.3   390.4
+
+fit per (kind=hz, build, state, ks): peak(T columns on T threads) = shared + T x per thread, from the smallest and largest T
+new   S20  ks  21000: per thread   2223.8 MiB =  108.4 KiB/order, shared   335.6 MiB =  16.4 KiB/order  (T 1..4)
+win   S20  ks  21000: per thread   1498.0 MiB =   73.0 KiB/order, shared   355.3 MiB =  17.3 KiB/order  (T 1..4)
