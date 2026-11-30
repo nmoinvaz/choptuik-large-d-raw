@@ -135,7 +135,7 @@ each operation is the warm-up and two are timed. `far_<V>.jsonl` has one record 
 after, a sha256 of the output parts, `hpkernel.__file__`, and the one-ulp control on `v`, which must change the `jvp_s` hash);
 `far_<V>_r<N>.log` the per-process logs; `far.log` the round times; `far_load.log` the load at each start (its "busiest" column is
 `ps` lifetime-average CPU, so it keeps listing a stopped process: do not read it as load); `report.txt` is `tools/report_far.py far`,
-which exits 1 when a hash differs between the kernels or a control did not fire (both fire on a changed input). `far_pilot/` is the
+which exits 1 when a hash differs between the kernels or a control did not fire (`tools/report_far_selftest.py far` checks both on mutated copies). `far_pilot/` is the
 pilot of one residual and one `jvp_s` on A.
 
 Beside the timing ran two corona `radcaseb` processes (nice 10). t53's `i1119-c2-check8` (`tangents_check.py`, pid 465982) was stopped
