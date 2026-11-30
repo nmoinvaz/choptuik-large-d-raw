@@ -27,6 +27,7 @@ A and N are both built with the relaxed inlining. N is not shown bit-identical t
 | `checks_stored_N/`, `checks_chain.log` | the hp checks against stored references (below) |
 | `build_N/`, `build_P/` | build logs, env, time, wheel sha256 |
 | `d100k/` | D 100000's gated start (`jump_ks100600_ph.npz`, ks 100600): `A.*`, `N.*` logs, `.time`, `*_ks100600.npz`, `compare.log`, `status`, `load.log` |
+| `build_C/`, `d100k_c/`, `build_c.sh`, `ks_c.sh` | the scratch build C and its ks 100600 run beside a rerun of A (section "ks 100600: the scratch NTT (C)"): logs, `.time`, `*_ks100600.npz`, `compare.log` (A against C), `compare_CN.log` (C against N, hashes), `load.log`, `status` |
 | `prof2/` | N under a stack sampler (`eu-stack` every 10 s at ks 51000, 15 s at ks 100600): `*.stacks.gz`, `*.table.md` (the tables below), `.log`, `.time`, `status`, `load.log` |
 | `graph_time_vs_ks.py`, `data_graphs.py`, `time_vs_ks.svg` | residual time against ks, A, N and #1119's dh610 runs |
 | `ks_runs.sh`, `ks_rep.sh`, `ks_d100k.sh`, `prof_run.sh`, `prof_ks.sh`, `build_n.sh`, `build_p.sh`, `bench_large.sh`, `tools/` | the scripts (`tools/`: `ks_resid.py`, `compare.py`, `stack_sampler.sh`, `prof_stacks.py`, `prof_chain.py`) |
@@ -188,6 +189,31 @@ but no x86 run exists: the baseline does not build on dh370 (rustc passes 25 GB 
 settles it is one tiled residual at ks 27918 from a forced-inline build on a machine with at least 32 GB (dh610, win2), run with
 `/usr/bin/time -v` so that CPU and wall are both recorded. #1119's old-against-new ratio (4931 s against 1306 s) was taken on one
 machine in one queue and is not touched by this.
+
+## ks 100600: the scratch NTT (C) beside a rerun of A (`build_C/`, `d100k_c/`)
+
+C: hp 1ec4def4 on `wip/i1121-ntt-scratch-kernel` (`Cargo.toml` and `Cargo.lock` pinned to multidouble d6c5a3b = f093d29 with
+`#[inline(always)]` relaxed to `#[inline]`, `wip/i1121-ntt-scratch-inline`): one process-wide scratch, the two primes one after the
+other, intra-convolution threads. Build 9:35, peak 3.7 GB (`build_C/`). Same state, flags and nice as above. A then C, started
+23:52:48 UTC, one unit `i1124-ntt-run`; load 4.3 at the start, 8.1 to 9.6 during both runs (Corona's jobs and a rustc), 20 GB
+available.
+
+| | A (rerun) | C (scratch NTT) | C / A | N (earlier session) | N / A (earlier) |
+|---|---|---|---|---|---|
+| residual wall s | 2016.2 | 1741.2 | 0.864 | 1610.1 | 0.843 |
+| user CPU s | 5727 | 4743 | 0.828 | 4151 | 0.777 |
+| cores used (CPU / wall) | 2.84 | 2.72 | | 2.58 | |
+| max RSS MiB | 7881 | 8328 | 1.057 | 10171 | 1.29 |
+
+Memory bar (C at most 1.05 times the tiled build's 7876 MiB, 8270 MiB): 8328 MiB, 1.057 times (1.057 against the rerun's 7881);
+missed by 58 MiB. C holds 447 MiB more than A and N holds 2295 MiB more. A took 5.6% longer than in the earlier session
+(2016 s against 1909 s), so the wall and CPU columns of A and C are the comparable pair; N's 1610 s scales to about 1700 s.
+Speed: C 1741 s against A 2016 s in the same session, N / A earlier 0.843. User CPU is 6.5% above N's scaled (digits formed twice,
+one prime at a time).
+
+Bits: `compare_CN.log`. C's residual hash is `007317e9e32deed1...` and N's `N_ks100600.npz` hash is the same: 577 entries, 0 differ. A's
+rerun has the hash of the earlier A (`5be9aa58b161162c...`), 0 differ. A against C differs in 93 entries by at most 1.236e-123, as A
+against N did (`compare.log`).
 
 ## Projection to ks 190000 (not measured)
 
