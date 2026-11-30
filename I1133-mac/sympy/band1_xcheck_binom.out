@@ -1,0 +1,9 @@
+FAIL 1 split map, N = 0..7, j = 0..N+2, natural-number subtraction
+PASS 2 inverse, N = 0..7, j = 0..N+2
+PASS 3 d ln E_N/dt = N/(t (1 - t)), real N
+PASS 4 hasDerivAt_EN_control: E_N' = 4, E_N N/t = 2
+PASS 4 conj_EN_control: L[E_N] = 4, E_N * N/t = 2
+PASS 4 split_map_control_pow: y_1 = 2 at a = 1, N = 1, b = 1, against 1
+PASS 4 split_map_control_binom: y_2 = 2 at a = 0, N = 1, b = 1, j = 1; C(N+j-i, j-i) gives 3
+PASS 4 split_inv_control_sign: without (-1)^l, b_1 = y_2 + y_1 = 3, not 1
+fails 1
