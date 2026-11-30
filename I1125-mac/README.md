@@ -281,10 +281,10 @@ From the `ecal` runs (code 9725e404; `ecal_x20.json`, `ecal_x21.json`, `summary_
 | x21 | 3.3247e-24 | 29 | 3.1, 3.6, 3.5, 4.3, 3.5, 3.8 |
 
 False alarms on the planted seeds (a seed counts once): x20 E 4 of 9943 (0.04%), forward 20 (0.20%), either 24 (0.24%); x21
-E 4 of 9945 (0.04%), forward 27 (0.27%), either 31 (0.31%). The halves of each q99.9 differ by up to 1.9x (x20 T2-T5 16.2
-and 11.6; x21 T1 4.6 and 10.7): the tail of E is heavy and B_E is good to a factor of about 2. Controls: the bars x 0.5 and
-x 0.25 fire many more seeds (x20: E 43 and 823, forward 1921 and 6950 of 9943). The forward fit quotes nothing on 1986-1989
-of 1986-1989 seeds at D 4000 for T2-T5 and on T2 at D 4628 and 5555; the bar at D 4000 is T1's alone and D 4628 uses T1-T4
+E 4 of 9945 (0.04%), forward 27 (0.27%), either 31 (0.31%). The halves of each q99.9 differ by up to 2.3x (x20 T3 16.2
+and 7.7; x21 T1 4.6 and 10.7): the tail of E is heavy and B_E is good to a factor of about 2. Controls: the bars x 0.5 and
+x 0.25 fire many more seeds (x20: E 43 and 823, forward 1921 and 6950 of 9943). The forward fit quotes nothing on any quoted
+seed at D 4000 for T2-T5 and on T2 at D 4628 and 5555; the bar at D 4000 is T1's alone and D 4628 uses T1-T4
 (T5 runs on 91 seeds, below `--mincount`). No point is uncalibrated.
 
 What these bars imply for the 20 moved-only cases, from the stored drop-one rerun (`real_x20_drop.json`,
@@ -313,7 +313,7 @@ Classes of the cases: x20 no quote 16, forward 2, covered 22 (of 40); x21 no quo
 
 - The E-inflation check does not detect the shifted cases. The shifted fits' E / E_ref is 0.42-6.08 on x20 and 1.58-10.95 on
   x21, below B_E = 13 and 29. The one case above B_E is x21 D 2000 +10 sigma (31.2, also check 2). The bar is the 99.9th
-  percentile of a heavy tail set by T2-T5 (x20: 12.3 against T1's 5.5; halves differ up to 1.9x), and the real E is 0.227 of
+  percentile of a heavy tail set by T2-T5 (x20: 12.3 against T1's 5.5; halves differ up to 2.3x), and the real E is 0.227 of
   E_ref, near the planted median of T1 (0.30). A bar low enough to fire on all 10 would fire on 84-100% of the planted seeds
   of T2-T5 on x20 (0.42 x E_ref) and 77-96% of T2 and T4 on x21 (1.58 x E_ref). The bars are not changed.
 - The calibrated forward z fires on the four D 8000 moved-only cases: z / B 1.03 and 1.00 (x20, +10 and -10 sigma), 1.09 and
