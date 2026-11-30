@@ -1018,3 +1018,106 @@ cancellation, for example in w, as t5's message allows. The derivation comes fir
   `band1_D1000_{b106,b212}_s{0,1}.npz`, `band1_D1000_b106_F641.npz` with their logs,
   `cmp_band1_D1000_*.{log,json}`, `band1_refcheck_D1000.{log,json}`, `judge_band1_D1000.{log,json}`, `joinsum_*.log`,
   `absdiff_*.log`, `band1_joinsum.py`, `band1_absdiff.py`, `jobB3.sh`, `runs_b1.txt`.
+
+## Route (b), measurement 3: band 1 at the z 1/2 join across the Moebius family (written 2026-11-30 22:19 UTC, before any run)
+
+t5's request, verbatim: "For measurement 3, measure the whole Moebius family, not only its two ends: a = infinity (w)
+converges badly at w_J = 1, and a = 1 cancels 60 decades, so an intermediate a may balance them. For band 1 at the z
+1/2 join, tabulate against a in {0, 1/4, 1/2, 1, 2, 4, 16, infinity}: the cancellation (log10 of the largest term over
+the value) and the terms needed for 1e-64 at t_J = 1/(2 + a). A usable a needs cancellation + 26 + margin below qd's 64
+digits, with convergence by a bounded order. a = 0 gives t = 1 - z, t_J = 1/2, E_N = (t/(1 - t))^N. Write the criteria
+first, as before; if no a works, the w resonance analysis (k = nu) and #1131's connection-formula route are next."
+
+**Quantity.** For finite a, t = (1 - z)/(1 + a z), E_N = w^N = ((1 + a) t/(1 - t))^N, and the split Y = A_0 + E_N A_1
+with A_0 = Y's t-orders 0..N-1 and A_1 = sum_j b_j t^j, b_j = (1 + a)^-N sum_(l <= min(N, j)) (-1)^l C(N, l)
+y_(N+j-l). At z_J = 1/2, t_J = 1/(2 + a) and w_J = 1 for every a, so band 1's term at the join is A_1(t_J) =
+sum_(k >= N) y_k t_J^k. For a = infinity, A_1 = sum_j beta_(N+j) w^j at w_J = 1.
+- Per field f in U, V, Q = U - V, X, c, G: T_f(j) = max_theta |b_j| t_J^j and V_f = max_theta |A_1(t_J)|. The
+  cancellation is C_f = log10(max_j T_f(j) / V_f), and C = max_f C_f. K_0 is the first order from which T_f(j) <= 1e-64
+  V_f through the stored J, the largest over f.
+- Series: `ampl.py run` (mobius_mp's mpmath series; the state's Delta; omega from the exact 2 pi) to K = N + J. The b_j
+  are formed exactly from the stored decimals (fmpz_poly, y at 2^-4000), and the terms and sums in arb
+  (`planted/band1_family.py`). a = 1 at D 1e3 is measurement 2's 641-bit recurrence run (`band1_D1000_b641`, refcheck
+  PASS, equal to the 900-bit run's join value to 1e-130), with its J = 498.
+- D: 1e3 (`D1000.npz`, the ladder record, M 48, N 499), and 250 (`D250.npz`, M 32, N 124) for the trend in N. The two
+  states also differ in M.
+- Orders and precision. D 1e3: K 1050 at 1300 bits (a = 0, 1/4, 1/2); K 950 at 641 bits (a = 2, 4); K 1200 at 641 bits
+  (a = 16). D 250: K 824 (J 700) at 641 bits for every a, infinity included (mobw); a = 0 and 16 also at 326 bits.
+
+**Model, written before the runs** (`family_model.py`, `family_model.log`). A_1 ~ b_0 (1 - t)^N + B(t), with B(t_J)
+about b_0 and B's radius 1/a (z = infinity). Then C ~ max_j log10 C(N, j) t_J^j, at the hump j ~ N/(3 + a). K_0 is the
+larger of the binomial part's last order above 1e-64 and B's (64 - log10((2 + a)/2)) / log10((2 + a)/a). At a = 1, N 499
+the model gives C 61.0 at j 125; measurement 2 measured 59.5-61.0 at j 124. The model's C grows as c_1 N, c_1 =
+log10((3 + a)/(2 + a)), at every fixed a. Its predictions:
+
+| a | C, N 124 | C, N 499 | K_0, N 124 | K_0, N 499 | C, N 499999 |
+|---|---|---|---|---|---|
+| 0 | 20.7 | 86.4 | 125 | 448 | 88042 |
+| 1/4 | 18.7 | 78.3 | 125 | 429 | 79847 |
+| 1/2 | 17.0 | 71.5 | 125 | 412 | 73061 |
+| 1 | 14.4 | 61.0 | 134 | 381 | 62466 |
+| 2 | 11.0 | 47.0 | 212 | 333 | 48452 |
+| 4 | 7.3 | 32.1 | 361 | 361 | 33471 |
+| 16 | 2.1 | 10.6 | 1233 | 1233 | 11738 |
+| infinity | | | none | none | |
+
+So the model predicts that no fixed a works past D about 2800 (a = 16). An a growing as N/74 holds C at 32, but then
+K_0 is about 0.94 N (472347 orders at D 1e6).
+
+**Judged:**
+- J1, usable at a measured D: C + 26 + 6 <= 64, that is C <= 32. The 6 decades are measurement 2's recurrence growth
+  through j 200 (4.6) plus 1.4. K_0 must be reached within the stored orders, with the last 20 orders' terms at most
+  1e-70 V_f. Otherwise K_0 is extrapolated from the root-test rate over the last 100 orders, and labeled extrapolated.
+- J2, the Tier A and B D: C(N) = c_0 + c_1 N through N 124 and 499. a is usable at D iff C(N(D)) <= 32, for D 2e4,
+  1e5, 2.5e5 and 1e6.
+- J3, bounded order: K_0(N 499) / K_0(N 124) <= 1.5. A K_0 proportional to N gives 4, and one independent of N gives 1.
+- Verdict: an a works iff it passes J1 at both D, J2 at every Tier A and B D, and J3. If none works, the w resonance
+  analysis (k = nu) and #1131's connection-formula route are next.
+- a = infinity: w_J = 1 lies on the w series' circle of convergence (the singularity at w = -1, z = infinity), so its
+  K_0 is reported from the D 250 run, and it is judged by J3 only. It is not run at D 1e3.
+
+**Checks.** A failed check voids that a's entry, which is then rerun.
+- K1, precision. The split's loss F = max_j log10(sum_l C(N, l) |y_(N+j-l)| / |(1 + a)^N b_j|) is reported. The margin
+  digits(P) - (C + F + 8) must be at least 20; the 8 decades are the series' own growth, 7.4 in the lever runs. y rounded
+  to P/2 bits must give the same C and log10 V_f to 0.01 and the same K_0. At D 250, a = 0 and 16 at 326 bits against
+  641 bits must agree in C to 0.01 and give the same K_0.
+- K2, the value two ways. The y-tail sum sum_(k >= N) y_k t_J^k, which has no binomial cancellation, is compared with
+  sum_j b_j t_J^j wherever the y-tail's last term is at most 1e-70 of its sum. They must agree to 1e-40 relative.
+  Elsewhere the y-tail is reported as not converged.
+- K3, planted truth before real data. y is built from a known A_1 = c (1 - t)^N + d/(1 + a t), with c and d per theta
+  from a seeded normal and A_0 random, at N 124 and 499 for each finite a. The script must return the exact A_1's C (from
+  its closed-form coefficients, summed in mpmath) to 0.01 decades and its K_0 exactly. `--mutate=sign` (the split
+  without (-1)^l) must FAIL it.
+
+### Measurement 3: amendments to the run plan (written 2026-11-30 22:29 UTC, before any measurement-3 series is computed)
+
+The script and its pilot came first. These change the plan above and nothing in J1-J3.
+- The a = 1 entry at D 1e3 is a new run on D1000.npz. Measurement 2's band1_D1000_b641 ran on D1000_kc240_xl_fm0 (Delta of
+  the ladder + 1e-10, not a solution; correction of 18:25 above), so it is reported beside the table as the off-solution
+  value, not in it. Its pilot (`fam_pilot/bands_fm0_b641.log`): C 61.02 (Q), largest term at j 124, K_0 380, equal to
+  measurement 2 and to the model (61.0, 381). The series on D1000.npz already on disk (a = 1 and 4, K 700) stop at J 200 and
+  201, short of K_0, so they give no value (`fam_pilot/ampl_D1000_ladder_*.log`). Their largest terms, 1e36.3 at a = 1, are
+  3.5 decades below fm0's 1e39.8, so b_0 itself moves with Delta.
+- K1's F is taken over the orders that matter, T_f(j) >= 1e-80 V_f (F_m in the script). Over every stored order it is
+  infinite where b_j vanishes exactly (a = 0, j > N, planted). The margin is digits(P) - (C + F_m + 8) >= 20; F over all
+  orders and G are reported beside it.
+- K1's rounding control rounds y to P_r = max(P/2, the bits of C + F_m + 28 digits) bits, from the unrounded run's C and
+  F_m. So it tests the margin rule itself: at P_r the rule says the result holds, and C, log10 V_f and K_0 must agree. At
+  P/2 alone it would fail wherever C + F_m > digits(P)/2 - 28 while P is ample.
+- Precision 1300 bits is 1302 (dps 391; ampl.py takes an exact dps). D 1e3: a = 0, 1/4, 1/2 and 1 at 1302 bits to K 1000
+  (J 501; the model's K_0 is 448 at most); a = 2 and 4 at 641 bits to K 950; a = 16 at 641 bits to K 1200 (K_0 extrapolated).
+  The pilot's F_m (62.7 at a = 1, 67.0 at a = 4, both at j 200) puts C + F_m + 28 near 150-190 digits at a <= 1/2, above
+  641 bits' 192 less the margin.
+- D 250 orders per a, from the model's K_0 (125-361) plus at least 150: a = 0, 1/4, 1/2 and 1 to K 400 (J 276); a = 2 to
+  K 500; a = 4 to K 650; a = 16 to K 1400 (J 1276 against the model's 1233, so a = 16's K_0 is measured at one D);
+  infinity (w) to K 824. All at 641 bits. The 326-bit precision check is a = 0 (K 400) and a = 4 (K 650): a = 16 to K 1400
+  twice would take two hours.
+- K3 planted, as run (`jobF0.sh`, `fam_plant/`): y from A_1 = c (1 - t)^N + d/(1 + a t) + e with e chosen so that
+  A_1(t_J) = 1e-20 r (c, d, r seeded normals per theta), the real data's regime (C 20-110). M 8; N 124 at 700 digits and
+  N 499 at 1500 digits; J long enough for the last 20 orders to fall below 1e-70 V. The truth is the closed form at 200
+  digits in mpmath. `--mutate=sign` runs at N 124, a = 1/2 and N 499, a = 4. At N 40 it moved C by 7 decades and failed.
+- Two series at a time at nice 10 (`jobF1.sh`), and each is analysed when it ends.
+- Judge (`judge_family.py`, written 2026-11-30 22:31 UTC, before any series ended). An a whose entry is void (K1 or K2 failed) or
+  missing is undecided, and the verdict is then "incomplete", not "no a works". J3 needs K_0 at two N, but a = infinity
+  runs at D 250 only: there a K_0 not reached (extrapolated) fails J3, since a series that has not converged at N 124 has
+  no bounded order, and a K_0 reached leaves J3 open. A J3 formed from an extrapolated K_0 is labeled so.

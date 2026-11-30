@@ -1,0 +1,71 @@
+a: c_1 = log10((3+a)/(2+a)) per unit N; a with C <= 32 needs 2 + a >= N log10(e)/32 for large N
+  a 0: c_1 0.1761
+  a 0.25: c_1 0.1597
+  a 0.5: c_1 0.1461
+  a 1: c_1 0.1249
+  a 2: c_1 0.0969
+  a 4: c_1 0.0669
+  a 16: c_1 0.0235
+N 124 (D 250):
+  a 0: C 20.7, hump j 41, binomial part to j 125, B part to j nan, K_0 125, usable (C <= 32): yes
+  a 0.25: C 18.7, hump j 38, binomial part to j 125, B part to j 67, K_0 125, usable (C <= 32): yes
+  a 0.5: C 17.0, hump j 35, binomial part to j 125, B part to j 91, K_0 125, usable (C <= 32): yes
+  a 1: C 14.4, hump j 31, binomial part to j 125, B part to j 134, K_0 134, usable (C <= 32): yes
+  a 2: C 11.0, hump j 24, binomial part to j 120, B part to j 212, K_0 212, usable (C <= 32): yes
+  a 4: C 7.3, hump j 17, binomial part to j 108, B part to j 361, K_0 361, usable (C <= 32): yes
+  a 16: C 2.1, hump j 6, binomial part to j 79, B part to j 1233, K_0 1233, usable (C <= 32): yes
+  smallest a with C <= 32 (large-N form): -0.3; its B part needs nan orders (nan N)
+N 499 (D 1000):
+  a 0: C 86.4, hump j 166, binomial part to j 448, B part to j nan, K_0 448, usable (C <= 32): no
+  a 0.25: C 78.3, hump j 153, binomial part to j 429, B part to j 67, K_0 429, usable (C <= 32): no
+  a 0.5: C 71.5, hump j 142, binomial part to j 412, B part to j 91, K_0 412, usable (C <= 32): no
+  a 1: C 61.0, hump j 125, binomial part to j 381, B part to j 134, K_0 381, usable (C <= 32): no
+  a 2: C 47.0, hump j 99, binomial part to j 333, B part to j 212, K_0 333, usable (C <= 32): no
+  a 4: C 32.1, hump j 71, binomial part to j 273, B part to j 361, K_0 361, usable (C <= 32): no
+  a 16: C 10.6, hump j 26, binomial part to j 158, B part to j 1233, K_0 1233, usable (C <= 32): yes
+  smallest a with C <= 32 (large-N form): 4.8; its B part needs 418 orders (0.84 N)
+N 999 (D 2000):
+  a 0: C 174.3, hump j 333, binomial part to j 840, B part to j nan, K_0 840, usable (C <= 32): no
+  a 0.25: C 158.0, hump j 307, binomial part to j 798, B part to j 67, K_0 798, usable (C <= 32): no
+  a 0.5: C 144.4, hump j 285, binomial part to j 759, B part to j 91, K_0 759, usable (C <= 32): no
+  a 1: C 123.3, hump j 249, binomial part to j 692, B part to j 134, K_0 692, usable (C <= 32): no
+  a 2: C 95.3, hump j 199, binomial part to j 592, B part to j 212, K_0 592, usable (C <= 32): no
+  a 4: C 65.4, hump j 142, binomial part to j 466, B part to j 361, K_0 466, usable (C <= 32): no
+  a 16: C 22.2, hump j 52, binomial part to j 241, B part to j 1233, K_0 1233, usable (C <= 32): yes
+  smallest a with C <= 32 (large-N form): 11.6; its B part needs 911 orders (0.91 N)
+N 9999 (D 20000):
+  a 0: C 1758.7, hump j 3333, binomial part to j 7802, B part to j nan, K_0 7802, usable (C <= 32): no
+  a 0.25: C 1594.8, hump j 3076, binomial part to j 7330, B part to j 67, K_0 7330, usable (C <= 32): no
+  a 0.5: C 1459.1, hump j 2857, binomial part to j 6906, B part to j 91, K_0 6906, usable (C <= 32): no
+  a 1: C 1247.2, hump j 2500, binomial part to j 6182, B part to j 134, K_0 6182, usable (C <= 32): no
+  a 2: C 967.0, hump j 2000, binomial part to j 5101, B part to j 212, K_0 5101, usable (C <= 32): no
+  a 4: C 667.5, hump j 1428, binomial part to j 3781, B part to j 361, K_0 3781, usable (C <= 32): no
+  a 16: C 233.0, hump j 526, binomial part to j 1530, B part to j 1233, K_0 1530, usable (C <= 32): no
+  smallest a with C <= 32 (large-N form): 133.7; its B part needs 9641 orders (0.96 N)
+N 49999 (D 100000):
+  a 0: C 8802.0, hump j 16666, binomial part to j 38719, B part to j nan, K_0 38719, usable (C <= 32): no
+  a 0.25: C 7982.5, hump j 15384, binomial part to j 36336, B part to j 67, K_0 36336, usable (C <= 32): no
+  a 0.5: C 7303.9, hump j 14285, binomial part to j 34197, B part to j 91, K_0 34197, usable (C <= 32): no
+  a 1: C 6244.4, hump j 12500, binomial part to j 30546, B part to j 134, K_0 30546, usable (C <= 32): no
+  a 2: C 4843.1, hump j 9999, binomial part to j 25102, B part to j 212, K_0 25102, usable (C <= 32): no
+  a 4: C 3345.0, hump j 7142, binomial part to j 18454, B part to j 361, K_0 18454, usable (C <= 32): no
+  a 16: C 1171.9, hump j 2631, binomial part to j 7145, B part to j 1233, K_0 7145, usable (C <= 32): no
+  smallest a with C <= 32 (large-N form): 676.6; its B part needs 47951 orders (0.96 N)
+N 124999 (D 250000):
+  a 0: C 22008.6, hump j 41666, binomial part to j 96687, B part to j nan, K_0 96687, usable (C <= 32): no
+  a 0.25: C 19959.8, hump j 38461, binomial part to j 90721, B part to j 67, K_0 90721, usable (C <= 32): no
+  a 0.5: C 18263.3, hump j 35714, binomial part to j 85367, B part to j 91, K_0 85367, usable (C <= 32): no
+  a 1: C 15614.6, hump j 31250, binomial part to j 76228, B part to j 134, K_0 76228, usable (C <= 32): no
+  a 2: C 12111.1, hump j 25000, binomial part to j 62602, B part to j 212, K_0 62602, usable (C <= 32): no
+  a 4: C 8365.8, hump j 17857, binomial part to j 45965, B part to j 361, K_0 45965, usable (C <= 32): no
+  a 16: C 2932.8, hump j 6578, binomial part to j 17667, B part to j 1233, K_0 17667, usable (C <= 32): no
+  smallest a with C <= 32 (large-N form): 1694.4; its B part needs 119209 orders (0.95 N)
+N 499999 (D 1000000):
+  a 0: C 88042.5, hump j 166666, binomial part to j 386527, B part to j nan, K_0 386527, usable (C <= 32): no
+  a 0.25: C 79847.3, hump j 153846, binomial part to j 362647, B part to j 67, K_0 362647, usable (C <= 32): no
+  a 0.5: C 73061.0, hump j 142857, binomial part to j 341215, B part to j 91, K_0 341215, usable (C <= 32): no
+  a 1: C 62466.4, hump j 125000, binomial part to j 304636, B part to j 134, K_0 304636, usable (C <= 32): no
+  a 2: C 48452.1, hump j 100000, binomial part to j 250101, B part to j 212, K_0 250101, usable (C <= 32): no
+  a 4: C 33470.5, hump j 71428, binomial part to j 183518, B part to j 361, K_0 183518, usable (C <= 32): no
+  a 16: C 11737.9, hump j 26315, binomial part to j 70276, B part to j 1233, K_0 70276, usable (C <= 32): no
+  smallest a with C <= 32 (large-N form): 6783.8; its B part needs 472347 orders (0.94 N)
