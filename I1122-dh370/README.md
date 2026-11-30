@@ -97,3 +97,20 @@ must fire). The in-run controls (one ulp in the input, the mutate-57 control) fi
 x86-64-v3): `res/<variant>_<x64|v3>.json` (`base`, `A`, `FBP` = the B+ tree 3d0487fe, `C4` to `C23`, the bisection rule sets),
 `rules/`, `stress_dh.txt` (the long-operation stress crate's build time per rule set), `builds_dh.txt`, `tools/`. The results
 are summarized in #1122, and `../I1122-mac/` holds the Mac's.
+
+
+## G: the gated rule on dh370 (added 2026-11-30, t58)
+
+`build_G_plain/` is hp eaffd84f over multidouble be2f8358 (#222, `release/5.1` with the gated rule), the recipe above (rustc 1.99.1,
+`-C target-cpu=native`, LTO off, 16 codegen units, 4 jobs, nice 10, `systemd-run --user`, `tools/build_j.sh G plain`,
+`tools/dh_setup_G.sh`). Wall 13 m 19.10 s, peak RSS 3.76 GB (`time -v`, largest process), 1-minute load 6.0 to 11.9 (corona
+`radcaseb` jobs, an i1119 job and this task's own `series::ntt` timing run beside it). The forced baseline did not build here (table above).
+
+`hash_G/` holds `hash_D6666.json` and `hash_D1291.json` (`tools/hash_bp.sh G`; AVX2 kernel, one-ulp control fired in both) and
+`compare_D*_stored.txt`, all identical to the stored NEON baseline (`hash_BP/stored_base_hash_D*.json`, from
+`I1122-mm5/out_base/`); `compare_D*_planted.txt` have one digit of the stored file changed and report the one difference.
+
+`nttt/` is the `series::ntt` timing of #1122's gate: `trees.txt` (T0 main 09af079, T1 bba0002, T3 the simd commit 356e5cb,
+T5 the gated main 713da19; T0n and T5n are T0 and T5 built with `-C target-cpu=native`), `ntt4_times.txt` (two rounds, the
+three tests of the SSE2 job, `--test-threads=3`, `/usr/bin/time` wall and user seconds with the 1-minute load), the per-run logs
+and the build logs. `tools/ntt_time4.sh` made them (`ntt_time*.sh` are its earlier forms, whose results are in `ntt_times.txt`).

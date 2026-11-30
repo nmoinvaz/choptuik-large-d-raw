@@ -43,3 +43,25 @@ The raw state files the scripts read are in the raw repository, with their sha25
   `I1098-mm5/ladder/D20000/start/src/` on mm5's clone, a path the repository does not hold.
 - Octo-double: `I903-win2/ks_chain/leg07_D222.0000_ks240/anm_pin3_D229.0509.npz` (11af88ee74fb...) and
   `I608-dh610/restart4_d6/anm_pin3_D253.3382.npz` (6104b50389e2...).
+
+
+## G and F: the gated rule against the forced `release/5.1` (added 2026-11-30, t58)
+
+Variants over hp d40a9c62 (`tools/setup_gf.sh`), each with `[patch.crates-io] multidouble` at one revision:
+
+- G: multidouble be2f8358 (#222, `release/5.1` with the gated rule: `#[inline]` on aarch64 and AVX2, `inline(always)` kept
+  on generic x86-64).
+- F: multidouble ede39e93, the base of #222 (every site forced).
+
+`out_G/`, `out_F/` have the same layout as `out_A/`: build record (`time.txt`, `sample.log`, `env.txt`, `watch.log`, `build.log`),
+then `hash_D1291.json`, `hash_D6666.json`, `octo_ST.txt`, `octo_ST2.txt`, `jet_by_order.log` and the `compare_*` files
+(`hash_s.py --compare`: D 1291 and D 6666 against `out_base/`; G also against F and A, and `compare_planted.txt`, the control
+that must report one difference). The octo-double hash files of G and F are byte-identical to `out_base/`'s. `chain_hg.out` and
+`tools/chain_hg.sh` are the driver; it ran with a D 50000 `form_s.py` job on the machine.
+
+| build (fat LTO, one codegen unit, 4 jobs, nice 10) | wall | peak RSS (`time -l`, largest process) |
+|---|---:|---:|
+| F | 1674.47 s | 27.62 GB |
+| G | 833.60 s | 12.28 GB |
+
+1-minute load during the build: F 4.7 to 8.8, G 5.5 to 9.7.
