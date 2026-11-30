@@ -1,0 +1,19 @@
+state /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/states/I1098-mm5_ladder_D20000_tail_h13_M48.npz D 20000 M 48 K 300 omega 3.8209: series in 0.6 s; root-test radii R_c(F0) 6.572, R_c(F1, f = cos theta) 0.726
+  F0 against the state's 5 of 5 nodes inside 0.85 R_c: largest difference over the node's size 9.1e-15 PASS
+  rows at x 0.2, 0.45 over their largest term: F0 (form S) 2.5e-16 PASS, F1 (G frame) 1.8e-11 PASS
+  today's taylor_steps [751, 642, 603, 663] = 2659 (plan_tol 1e-40, hmax 0.05)
+  seed law on [0.300, 0.400], 751 steps: seed at the node 1e-12.3, 12 transient steps, slope of ln delta against n S0 1.0000 (bar 1 +- 0.05), floor 2^-110.0 (bar 2^-116..2^-92), plateau h n|S0'| 8.82 PASS
+  seed law on [0.400, 0.500], 642 steps: seed at the node 1e-11.9, 13 transient steps, slope of ln delta against n S0 1.0001 (bar 1 +- 0.05), floor 2^-109.8 (bar 2^-116..2^-92), plateau h n|S0'| 8.82 PASS
+  seed law on [0.500, 0.600], 603 steps: seed at the node 1e-11.6, 13 transient steps, slope of ln delta against n S0 1.0002 (bar 1 +- 0.05), floor 2^-109.6 (bar 2^-116..2^-92), plateau h n|S0'| 8.79 PASS
+  seed law on [0.600, 0.707], 663 steps: seed at the node 1e-11.4, 13 transient steps, slope of ln delta against n S0 1.0003 (bar 1 +- 0.05), floor 2^-109.5 (bar 2^-116..2^-92), plateau h n|S0'| 8.76 PASS
+  plateau model: F0 + 2^-104 E, tol 1e-40, hmax 0.05   [None, 836, 714, 667, 731] =  2948; smallest h 7.40e-05 at x 0.707; 1229 bounded
+  plateau model over taylor_steps per segment: 1.113, 1.112, 1.106, 1.103
+  F0 (factored), tol 1e-64, hmax none                  [3, 1, 1, 1, 2] =     8; smallest h 5.34e-02 at x 0.653; 3 bounded
+  F0 (factored), tol 1e-64, hmax 0.05                  [6, 3, 2, 2, 3] =    16; smallest h 2.50e-02 at x 0.350; 5 bounded
+  F0 (factored), tol 1e-40, hmax none                  [1, 1, 1, 1, 1] =     5; smallest h 1.00e-01 at x 0.400; 2 bounded
+  F0 (factored), tol 1e-40, hmax 0.05                  [6, 3, 2, 2, 3] =    16; smallest h 2.50e-02 at x 0.350; 5 bounded
+  F1 top harmonic, model (1-x^2)^(-i alpha), tol 1e-64, hmax none [1309] =  1309; smallest h 1.42e-04 at x 0.706; 0 bounded
+  one centre series to x_l at 1e-64: order 68 (p, m, c, B: [68, 68, 63, 59]); largest term over the value at x_l 1.0, 1.0, 1.0, 1.0
+  one centre series to x_l at 1e-40: order 40 (p, m, c, B: [40, 40, 35, 31]); largest term over the value at x_l 1.0, 1.0, 1.0, 1.0
+  local radius from orders 18-36 (x: F0, phase model): 0.00: 10.54, nan, 0.10: 15.49, 0.1593, 0.20: 17.67, 0.1266, 0.30: 19.03, 0.0974, 0.40: 16.32, 0.0729, 0.50: 10.67, 0.0537, 0.61: 4.98, 0.0385, 0.71: 4.88, 0.0263
+checks: PASS (12 s)

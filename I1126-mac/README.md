@@ -35,3 +35,14 @@ form_s.rs horizon_mob) from `wip/large-d-inner` 326ed1a9. States, all from this 
 - `perturb/`: `band0_s.py --dDelta` at D 250 (a = 1, K 230): the band of orders >= N at the last node against Delta's
   offset 1e-16 to 1e-30 (jobD.log), and `band1_dir.py`'s signed test from the pair +-1e-30 (`D250_band1_dir.json`,
   jobF.log): the band at the state is a shift of Delta by -1.606e-33.
+- `perturb/dd2pi_shift.log`: `dd2pi_shift.py` compares D 250's delta* with -eps Delta, the shift hp's double-double
+  2 pi makes (ratio 0.999999999998), and its control (2 pi as one double, FAIL).
+- `profiles/D1000_a8_growth.log`: `tools/growth.py`, the a = 8 series' growth per order against 1/|t| = 8 of z =
+  infinity's image t = -1/8, with its control.
+- `interior/` (step 6): `interior_s.py` on D 1e3 to 1e5 (`D*.json`, `D*.log`: F0's centre series against the nodes,
+  F0's and F1's rows, the radii, the step counts at 1e-64 and 1e-40 with and without hmax 0.05, the seed law of today's
+  steps, one centre series to x_l), the planted check and its control, the controls at D 1000 (`D1000_mutate_*.log`),
+  jobJ.log (exit codes). `cost_s.py`'s table and its control (`cost.json`, `cost.log`, `cost_mutate_today.log`).
+  `f1rows_diag.log` (`tools/f1rows.py`): D 2e4's F1 rows by x, K and cancellation. `run1_rows_nan/`: the first run,
+  whose F1 rows were NaN from E's powers in float64 and hidden by max(); superseded by the run above.
+- `tools/`: `pdiff.py`, `pdiff2.py` (the D 1e5 rows, join/), `f1rows.py`, `growth.py`.
