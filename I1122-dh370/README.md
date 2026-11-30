@@ -114,3 +114,32 @@ are summarized in #1122, and `../I1122-mac/` holds the Mac's.
 T5 the gated main 713da19; T0n and T5n are T0 and T5 built with `-C target-cpu=native`), `ntt4_times.txt` (two rounds, the
 three tests of the SSE2 job, `--test-threads=3`, `/usr/bin/time` wall and user seconds with the 1-minute load), the per-run logs
 and the build logs. `tools/ntt_time4.sh` made them (`ntt_time*.sh` are its earlier forms, whose results are in `ntt_times.txt`).
+
+
+## AJ and GJ: the far points' kernel A against the gated rule, D 1291 (added 2026-11-30, t58)
+
+t5's order: one form-S residual and one jvp at D 1291, kernel A (the far points' build) against the gated rule, both native on this
+machine, three alternating runs. Both kernels carry form S's `jvp_s`, which only `wip/i1117-jvp-s` has: `tools/far_setup.sh` adds
+worktrees `hp_AJ` (hp f91c9c1e, over multidouble 1613695a with every site relaxed) and `hp_GJ` (hp eaffd84f, over multidouble be2f8358,
+the gated `release/5.1` of #222) and applies `git cherry-pick -n a6f2eec4` in each, with no commit. A and GJ differ in the multidouble
+base as well as in the inlining.
+
+`build_AJ_plain/` and `build_GJ_plain/` are the builds (`tools/far_chain.sh`, `tools/build_j.sh`; the recipe above: rustc 1.99.1,
+`-C target-cpu=native`, LTO off, 16 codegen units, 4 jobs, nice 10, `systemd-run --user`; `time.txt`, `sample.log`, `exit.txt`,
+`site.txt` = isa avx2 and the `jvp_s` check). `far_chain.log` and `far_setup.log` are their logs.
+
+`far/` is the timing, `tools/far_time.sh 3 3 qdr,odr,qdv,odv` over `tools/bench_far.py`: rounds in the order A, G; G, A; A, G; one
+process per kernel per round (4 threads, nice 10, `HP_EXACT_RECIP=1 HP_EXACT_DMAT=1 HP_HORIZON_RELAXED=1 OPENBLAS_NUM_THREADS=1`),
+on `I1098-mm5/ladder/D1291/tail/release_ls_h31_D1291.0000.npz`, `v` = `default_rng(1117).uniform(-1,1)`. Per process the first call of
+each operation is the warm-up and two are timed. `far_<V>.jsonl` has one record per call (wall, process CPU, 1-minute load before and
+after, a sha256 of the output parts, `hpkernel.__file__`, and the one-ulp control on `v`, which must change the `jvp_s` hash);
+`far_<V>_r<N>.log` the per-process logs; `far.log` the round times; `far_load.log` the load at each start (its "busiest" column is
+`ps` lifetime-average CPU, so it keeps listing a stopped process: do not read it as load); `report.txt` is `tools/report_far.py far`,
+which exits 1 when a hash differs between the kernels or a control did not fire (both fire on a changed input). `far_pilot/` is the
+pilot of one residual and one `jvp_s` on A.
+
+Beside the timing ran two corona `radcaseb` processes (nice 10). t53's `i1119-c2-check8` (`tangents_check.py`, pid 465982) was stopped
+with SIGSTOP at 20:43 UTC (state T seen at 20:44:04) and resumed after 21:27.
+
+`far/lanecount.txt` and `far/lanecount_classes.txt` count the calls to `core::core_arch` in the two native binaries
+(`tools/lanecount.sh`: `objdump -d -C` on the extension module).
