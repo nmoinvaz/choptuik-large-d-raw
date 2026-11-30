@@ -284,7 +284,7 @@ False alarms on the planted seeds (a seed counts once): x20 E 4 of 9943 (0.04%),
 E 4 of 9945 (0.04%), forward 27 (0.27%), either 31 (0.31%). The halves of each q99.9 differ by up to 2.3x (x20 T3 16.2
 and 7.7; x21 T1 4.6 and 10.7): the tail of E is heavy and B_E is good to a factor of about 2. Controls: the bars x 0.5 and
 x 0.25 fire many more seeds (x20: E 43 and 823, forward 1921 and 6950 of 9943). The forward fit quotes nothing on any quoted
-seed at D 4000 for T2-T5 and on T2 at D 4628 and 5555; the bar at D 4000 is T1's alone and D 4628 uses T1-T4
+seed at D 4000 for T2-T5 and on T2 at D 4628 and 5555; the bar at D 4000 is T1's alone and D 4628 uses T1, T3 and T4
 (T5 runs on 91 seeds, below `--mincount`). No point is uncalibrated.
 
 What these bars imply for the 20 moved-only cases, from the stored drop-one rerun (`real_x20_drop.json`,

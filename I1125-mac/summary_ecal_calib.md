@@ -47,6 +47,3 @@ forward fits unrun (quoted seeds, per truth and point): T1 52/16/12/14/7/2; T2 1
 control: bars x 0.50: seeds with E / E_ref above 6, with some forward |z_i| above 2249 (of 9945)
 control: bars x 0.25: seeds with E / E_ref above 16, with some forward |z_i| above 7750 (of 9945)
 
-## Real records, unshifted
-
-## P7 with the calibrated bars: each point of the real ladder moved by +-10 sigma
