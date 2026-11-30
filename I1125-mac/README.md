@@ -93,3 +93,25 @@ python3 ladder_d1e6.py real --ladder=x21 --cal=planted_main.json --shift=10 --ou
 ```
 
 Final runs 2026-11-30 04:35 to 2026-11-30 04:43 UTC; every run exited 0 except the P6 control, which exits 1 because its coverage fails.
+
+## Follow-up: a calibrated leave-one-out bar for P7 (rule written 2026-11-30 04:46 UTC by the clock, before any run of it)
+
+Asked by the coordinator after the first P7 table: at D 896-1549 a 10σ shift moves Δ(10⁶) by 1.5-9.7 E while the
+leave-one-out z stays under the bar of 10. The bar is calibrated, not chosen:
+
+- Statistic. For one noise seed, M = max |z_i| over the leave-one-out points i with D_i ≥ D0 of that seed's selection, the
+  quantity `check 2` of the real run reports as its maximum. Planted truths T1-T5, Gaussian seeds with no shift, σ_i =
+  rel_i x 1e-25, the same ladder code path as the real run.
+- Seeds. N = 2000 per truth and ladder, seeds 101-2100 (the P1 calibration used 1-20, validation 21-40). A seed
+  counts only when the rule quotes and every leave-one-out run on its points ≥ D0 quotes; seeds with an unrun point are
+  counted apart, and stay a fire in the real check as before.
+- Bar. q_k = the 99.9th percentile of M over the seeds of truth k (the value at sorted index ceil(0.999 N) - 1). The
+  bar B of a ladder = max over k of q_k, rounded up to 0.1. So the false-alarm rate written down is 0.1% per
+  ladder and truth, at most. Each of x20 and x21 gets its own B. The sys+, sys-, ramp columns are reported and not used.
+  Report the false-alarm count per truth (seeds with M > B), the split-half agreement of q_k, and the unrun rate.
+- P7 rerun: the ±10σ shift of every point of x20 and x21, check 2 at B (the bars of check 1, 3.5, and of the forward check,
+  10, unchanged). Each case is put in one class: no quote; dropped (D0 above the point); check 1; leave-one-out above B;
+  moved only (Δ(10⁶) moves by more than E and no check fires); not fired. Verdict: OK when every case at D ≥ 896 fires by a
+  check, WATCH for the cases that fire only by the move, BAD for a case at D ≥ 896 that does not fire. D 250-747 are
+  listed with their moves; the coordinator's reading is that the prediction ignores them. The real records must pass
+  check 2 at B (P4), else the work stops there.
