@@ -480,3 +480,22 @@ D 1e3 and 2000" in the step-1 result. If it fails either check, step 1 at D 2e4 
 - Order (two heavy processes at most; changed before any run, at 2026-11-30 19:06 UTC): `planted/jobLad4.sh` runs, in one slot,
   the D 1e3 a = 4 series, then P1, C1, P2 and C2 once the step-1 post is up (flag file `step1_D1000_posted`), then the
   D 2000 a = 4 series. Logs: `planted/step2/<tag>.log`, `.jsonl`, `.json`, `.npz`, and `planted/runs_step2.txt`.
+
+## Step 1 at D 2e4: result (recorded 2026-11-30 19:39 UTC)
+
+Open. Inference (ii) fails as written at D 1e3 (-3.93 decades) and at D 2000 (-15.62), so by the rule of 18:18 UTC the
+D 2e4 entry is not made. Inference (i) passes at both D (+0.50, +0.27).
+- Judges: `planted/infer_judge.py` (inference (i), validity, precision; planted test `judge_planted/`) and
+  `planted/infer2_judge.py` (inference (ii), written after the scans ran and before their values were judged, to the
+  criteria above; planted pass case `infer2_planted_pass.log`, rc 0; its control 4^-N H fails at both D, beside the
+  written control 4^-N B_1(1/2)). Logs: `infer_D1000_ladder_a8`, `infer_D1000_ladder_a4`, `infer_D2000_a8`,
+  `infer2_D1000`, `infer2_D2000_a8` (.log, .json).
+- The a = 8 D 1e3 series is void as written (A_0's T(N - 1) +0.53 decades above B_1 at z 2/3; precision 2.15e2):
+  infer_D1000_ladder_a8 rc 1. The a = 4 D 1e3 series passes every check (rc 0). The a = 8 D 2000 series passes its
+  validity checks (rc 0); its precision check (a = 4 at 326 against 213 bits) is queued.
+- Discrepancy, not resolved (`planted/infer2_gap.py`, `infer2_gap.log`): hp's horizon-block change at ks = N (H) is
+  13.10 decades below ampl's B_1(1/2) carried to x_l by w^N at D 1e3, and at D 2000 H is the state's residual (ratio
+  0.63) while the carried band is 1e-32.22. B_1 is relative to max|S| per field (U, V, X, c, G) and H is hp's absolute
+  p, m, c residual; that unit difference is not checked. Step 1 at D 1e3 does not use H.
+- jobH2's D 2e4 scans were stopped by hand at 19:38:50 UTC (ksband_D20000_h13_qd after 13 min; the dd scan not run):
+  their values feed no verdict. Its partial log stays.

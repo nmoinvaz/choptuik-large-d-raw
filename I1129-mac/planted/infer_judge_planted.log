@@ -1,0 +1,30 @@
+### infer_judge.py --N=499 --tag=good --ref23=ref.json --prec=prec
+good z_J 0.667: B_1 1e-190.00; tail bound 1e-400.00 (ok); A_0's T(N - 1) 1e-220.00, -30.00 decades from B_1 (ok)
+good z_J 0.5: B_1 1e-40.00; tail bound 1e-400.00 (ok); A_0's T(N - 1) 1e-90.00, -50.00 decades from B_1 (ok)
+precision: B_1(2/3) against ref.json (1e-190.0000): relative difference 0.00e+00 against 1e-6: PASS
+precision: B_1(0.667) against prec (1e-190.0000): relative difference 0.00e+00 against 1e-6: PASS
+precision: B_1(0.5) against prec (1e-40.0000): relative difference 0.00e+00 against 1e-6: PASS
+inference (i): 2^-N B_1(1/2) 1e-190.21 against B_1(2/3) 1e-190.00 (-0.21 decades): PASS; control 4^-N B_1(1/2) 1e-340.43 (-150.43): fails, as required
+good: ALL PASS
+rc 0
+### infer_judge.py --N=499 --tag=a0
+a0 z_J 0.667: B_1 1e-190.00; tail bound 1e-400.00 (ok); A_0's T(N - 1) 1e-185.00, +5.00 decades from B_1 (VOID: A_0 above 1e-6 of B_1)
+a0 z_J 0.5: B_1 1e-40.00; tail bound 1e-400.00 (ok); A_0's T(N - 1) 1e-90.00, -50.00 decades from B_1 (ok)
+inference (i): 2^-N B_1(1/2) 1e-190.21 against B_1(2/3) 1e-190.00 (-0.21 decades): PASS; control 4^-N B_1(1/2) 1e-340.43 (-150.43): fails, as required
+a0: NOT PASSED
+rc 1
+### infer_judge.py --N=499 --tag=under
+under z_J 0.667: B_1 1e-150.00; tail bound 1e-400.00 (ok); A_0's T(N - 1) 1e-220.00, -70.00 decades from B_1 (ok)
+under z_J 0.5: B_1 1e-40.00; tail bound 1e-400.00 (ok); A_0's T(N - 1) 1e-90.00, -50.00 decades from B_1 (ok)
+inference (i): 2^-N B_1(1/2) 1e-190.21 against B_1(2/3) 1e-150.00 (-40.21 decades): FAIL; control 4^-N B_1(1/2) 1e-340.43 (-190.43): fails, as required
+under: NOT PASSED
+rc 1
+### infer_judge.py --N=499 --tag=good --ref23=ref.json --prec=prec --mutate=prec
+good z_J 0.667: B_1 1e-190.00; tail bound 1e-400.00 (ok); A_0's T(N - 1) 1e-220.00, -30.00 decades from B_1 (ok)
+good z_J 0.5: B_1 1e-40.00; tail bound 1e-400.00 (ok); A_0's T(N - 1) 1e-90.00, -50.00 decades from B_1 (ok)
+precision: B_1(2/3) against ref.json (1e-190.0000): relative difference 1.00e-05 against 1e-6: FAIL
+precision: B_1(0.667) against prec (1e-190.0000): relative difference 1.00e-05 against 1e-6: FAIL
+precision: B_1(0.5) against prec (1e-40.0000): relative difference 1.00e-05 against 1e-6: FAIL
+inference (i): 2^-N B_1(1/2) 1e-190.21 against B_1(2/3) 1e-190.00 (-0.21 decades): PASS; control 4^-N B_1(1/2) 1e-340.43 (-150.43): fails, as required
+good: NOT PASSED
+rc 1

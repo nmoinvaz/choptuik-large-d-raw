@@ -1,8 +1,9 @@
 """#1129: A_0's own terms near order N in a horizon series (ampl.py run), at z_J: T(k) = max over U, V, X, c, G of
 max_theta |y_k| t_J^k / max_theta |S(t_J)|, printed at orders N - 60 .. N - 1 (A_0 only) and the per-order slope over
 [N - 60, N - 1]; the extrapolated A_0 sum past N is T(N - 1) r / (1 - r), r = 10^slope. A measurement, no verdict.
-    a0tail.py SERIES.npz --N=499 [--zJ=0.6666666666666667]"""
+    a0tail.py SERIES.npz --N=499 [--zJ=0.6666666666666667] [--json=OUT.json]"""
 import sys
+import json
 import numpy as np
 import mpmath as mp
 
@@ -30,3 +31,7 @@ print(f"{path}: a {float(a)}, N {N}, K {K}, z_J {float(z):.4f} (t_J {float(tJ):.
       f"N-20, N-1: {lg[N - 60]:.2f}, {lg[N - 40]:.2f}, {lg[N - 20]:.2f}, {lg[N - 1]:.2f}; slope {sl:.4f} per order; "
       f"A_0's extrapolated sum past N 1e{ext:.2f}; log10 T(k) at N, N+20, K: {lg[N]:.2f}, {lg[min(N + 20, K)]:.2f}, "
       f"{lg[K]:.2f}")
+jo = opt("json", "")
+if jo:
+    json.dump(dict(series=path, a=float(a), N=N, K=K, zJ=float(z), tJ=float(tJ), log10_T=lg, slope=sl, log10_ext=float(ext)),
+              open(jo, "w"), indent=1)
