@@ -46,7 +46,11 @@ the first runner (`i1119-c2-rows4`) was stopped by hand 49 min in so that t56 co
 `status.log`); an octo Jacobian at ks 120 takes over an hour. The same section at ks 30 was started by hand at 20:11 UTC (`scripts/run_check8.sh`,
 `check8 start` in `status.log`, output `tangents_check_S13_ks30_t4_8parts.txt` in the raw copy on dh370) after the bit rows;
 the second runner ended with `rows2 stopped 19:52:53` because I set `raw/STOP_c2` during its last row, to keep this check
-off the machine while t58 timed jobs. At this commit it is still running, so its result is not here; a later commit adds it.
+off the machine while t58 timed jobs. It ended with exit 0 at 22:42:52 UTC (`check8 done`; `checks/tangents_check_S13_ks30_t4_8parts.txt`): `D 1291 ks 30 threads 4, size 577: PASS`.
+The 8-part section has n = 2 only (`Oun<2>`): the n = 2 Jacobian is bitwise the one tangent's, the control (`mutate` 25) differs,
+2 columns in flight give one tangent bitwise and refuse 2 tangents, and 3 tangents are refused at 2 parts. I paused the process with
+SIGSTOP while t58 timed jobs and resumed it with SIGCONT at 21:28:51 (`check8 resumed`), so the printed 4167.0 s of the n = 2 row
+includes the pause and is noise.
 
 ## Bit rows (`bits/`, `status.log`)
 
