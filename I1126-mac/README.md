@@ -46,8 +46,8 @@ form_s.rs horizon_mob) from `wip/large-d-inner` 326ed1a9. States, all from this 
   jobF.log): the band at the state is a shift of Delta by -1.606e-33.
 - `perturb/dd2pi_shift.log`: `dd2pi_shift.py` compares D 250's delta* with -eps Delta, the shift hp's double-double
   2 pi makes (ratio 0.999999999998), and its control (2 pi as one double, FAIL).
-- `profiles/D1000_a0_dps100*`, `jobH.log`: D 1000 at a = 0 (z = infinity at t = -infinity), ks 900, 100 digits: PASS,
-  every order at j = 1.
+- `profiles/D1000_a0_dps100*`, `_dps140*`, `jobH.log`, `jobH140.log`: D 1000 at a = 0 (z = infinity at t = -infinity),
+  ks 900, at 100 and 140 digits; `D1000_a0_judged.*` the two compared: none dropped, PASS, every order at j = 1.
 - `profiles/D1000_a8_growth.log`: `tools/growth.py`, the a = 8 series' growth per order against 1/|t| = 8 of z =
   infinity's image t = -1/8, with its control.
 - `interior/` (step 6): `interior_s.py` on D 1e3 to 1e5 (`D*.json`, `D*.log`: F0's centre series against the nodes,
