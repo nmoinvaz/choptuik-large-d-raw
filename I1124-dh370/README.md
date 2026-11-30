@@ -55,6 +55,48 @@ end-of-order scopes (13 products on threads).
 | `tools/tl_sampler.py`, `tools/tl_report.py` | the per-thread sampler and its summary |
 | `tools/build.sh` | maturin build of a revision with LTO off, 16 codegen units, 4 jobs, nice 10 |
 | `tools/bits_check.py` | the bit hashes of `residual_s` (od, qd) and the qd Jacobian's horizon rows at 6 columns, with a one-ulp control (written, not run) |
-| `tools/trace_report.py` | summary of an `HP_TRACE` file (hp `672d550d`, `hp/src/trace.rs`; not built or run yet) |
+| `tools/trace_report.py` | summary of an `HP_TRACE` file (hp `672d550d`, `hp/src/trace.rs`), run on `trace/trace8.jsonl` |
 
 An earlier start of this run (a unit set to nice 10 under a script that adds 10) was stopped after 1.5 minutes and discarded.
+
+## The residual's timeline: `trace/trace8.*` (hp `672d550d`, `HP_TRACE`)
+
+One residual at D 100000's gated state (ks 100600), 8 threads, 8 parts, dh370, nice 10, load 6.9 to 10.4 (corona's jobs):
+1867 s wall (31:07), 7318 s user, 8307 MiB peak RSS. The base's run (1602.8 s, 8258 MiB) was at another load; this run
+is not a speed result. Its 8 parts hash the same as the base's (`0a9939625ea2b18c .. fe180a3ee4f220a9`): the trace
+changes no bit.
+
+`trace_report.py trace/trace8.jsonl --threads=8 --bin=120` gives `trace8_report.txt` and `trace8_bins.csv`.
+
+| stage | thread | from s | to s |
+|---|---|---|---|
+| prepare | 0 | 0.01 | 1.2 |
+| left (centre block) | 0 | 1.2 | 5.6 |
+| Taylor blocks (12886 steps) | 1, 3, 4, 7 | 1.2 | 361 |
+| right (the horizon's Moebius series, `horizon_mob`) | 6 | 1.2 | 1865.7 |
+
+The horizon block is the critical path: it runs from 1.2 s to the end, and the Taylor blocks finish at 361 s. It is a
+loop of 100601 orders on one thread, with a rayon scope of 13 product steps at each order that forms squares.
+
+| part of the horizon's 1864 s | seconds | share |
+|---|---|---|
+| end-of-order scopes (13 `Relaxed::step` tasks, 6286 scopes) | 944 | 51% |
+| Cauchy sums (`Prod::sum`, 18 per order, 1.81M calls, mean 317 us), serial | 574 | 31% |
+| `ssolve` (xx_k, 1.2 ms per order) | 121 | 6.5% |
+| `psolve` (P_k, 1.2 ms per order) | 118 | 6.3% |
+| other (series updates, `dtau`, `mul_recip`) | 107 | 5.7% |
+
+The scopes by trailing zeros of k - 1 (the square's size), seconds in the scope:
+
+| tz(k-1) | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| scopes | 3143 | 1572 | 786 | 393 | 196 | 98 | 49 | 25 | 12 | 6 | 3 | 2 | 1 |
+| s | 21.7 | 29.7 | 34.1 | 37.3 | 40.2 | 43.8 | 48.9 | 58.6 | 68.9 | 113.6 | 148.7 | 52.5 | 246.1 |
+
+Order 65537 alone is a 246 s scope (13 tasks of 1632 s together, longest 155.6 s); orders 49153 and 81921 take 79.7 and
+53.9 s. The 13 tasks of all scopes total 6098 thread-seconds, 6.5 threads' worth over the 944 s: the scopes are
+compute-bound (the tiled kernel's quadratic cost at 2^15 and 2^16 terms), not mostly idle. Perfect balance of the 13
+tasks over 8 threads would take 830 s instead of 944 s.
+
+Mean busy threads 4.44 of 8 (45% of thread-time idle): 1.8 after 1200 s, when the horizon thread runs its serial sums
+and solves between the scopes.
