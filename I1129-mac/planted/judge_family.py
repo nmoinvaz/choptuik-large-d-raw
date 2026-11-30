@@ -35,6 +35,10 @@ def load(d, D, a, P):
     return r, (json.load(open(pr)) if os.path.exists(pr) else None)
 
 
+def same_k0(x, y):
+    return (math.isinf(x) and math.isinf(y)) or (not math.isinf(x) and not math.isinf(y) and round(x) == round(y))
+
+
 def k1(r, rr):
     s = r["summary"]
     ok_m = s.get("margin", 99) >= 20
@@ -43,7 +47,7 @@ def k1(r, rr):
     sr = rr["summary"]
     dC = abs(s["C"] - sr["C"])
     dV = max(abs(r["fields"][f]["lV"] - rr["fields"][f]["lV"]) for f in r["fields"])
-    k0 = round(s["K0"]) == round(sr["K0"])
+    k0 = same_k0(s["K0"], sr["K0"])
     ok = ok_m and dC <= 0.01 and dV <= 0.01 and k0
     return ok, (f"margin {s.get('margin', float('nan')):.1f}, P_r {rr['meta']['round']}: dC {dC:.1e}, dlogV {dV:.1e}, "
                 f"K_0 {s['K0']:.0f}/{sr['K0']:.0f}")
@@ -63,10 +67,34 @@ def main():
           "| J3 ratio | works")
     works_any = False
     undecided = []
+    pair_ok = {}
+    for a, P2 in (("0", "1302"), ("0", "326"), ("4", "326")):
+        lo, _ = load(d, 250, a, P2)
+        hi, _ = load(d, 250, a, "641")
+        if not (lo and hi):
+            continue
+        own = lo["summary"].get("margin", -1) >= 20
+        dC = abs(lo["summary"]["C"] - hi["summary"]["C"])
+        same = same_k0(lo["summary"]["K0"], hi["summary"]["K0"])
+        ok = dC <= 0.01 and same
+        print(f"K1 precision pair, D 250 a {a}: {P2} against 641 bits, dC {dC:.1e}, K_0 {lo['summary']['K0']:.0f}/"
+              f"{hi['summary']['K0']:.0f}: {'PASS' if ok else 'FAIL'}"
+              + ("" if own else f" ({P2} bits fails its own margin, {lo['summary'].get('margin', float('nan')):.1f}:"
+                 " reported, not used)"))
+        out["verdict"][f"K1_pair_a{a}_{P2}"] = ok
+        if own:
+            pair_ok[("250", a)] = pair_ok.get(("250", a), True) and ok
+        elif ("250", a) not in pair_ok:
+            pair_ok[("250", a)] = None
+    for k, v in list(pair_ok.items()):
+        if v is None:
+            pair_ok[k] = False
+            print(f"K1 precision pair, D 250 a {k[1]}: no second precision passes its own margin yet; the 641-bit entry"
+                  " is void until one does")
     for a in AS:
         af = math.inf if a == "inf" else float(a)
         P250 = "641"
-        P1k = "1302" if a in ("0", "0.25", "0.5", "1") else "641"
+        P1k = "641" if a == "16" else "1302"
         r1, rr1 = load(d, 250, a, P250)
         r2, rr2 = load(d, 1000, a, P1k)
         row = {"a": a}
@@ -99,6 +127,8 @@ def main():
             row["c0"], row["c1"], row["C_tier"], row["K0_ratio"] = c0, c1, cs, ratio
         row["J2"], row["J3"] = j2, j3
         works = None
+        valid = [row[l] for l in ("250", "1000") if row.get(l) and row[l]["K1"] and row[l]["K2"] is not False
+                 and pair_ok.get((l, a), True)]
         if a == "inf":
             if row.get("250") and row["250"]["K1"]:
                 works = False if row["250"]["K0_ext"] else None
@@ -107,6 +137,17 @@ def main():
         elif row.get("250") and row.get("1000") and row["250"]["K1"] and row["1000"]["K1"] \
                 and row["250"]["K2"] is not False and row["1000"]["K2"] is not False:
             works = bool(row["250"]["J1"] and row["1000"]["J1"] and j2 and j3)
+        if a != "inf":
+            if any(e["C"] > 32 for e in valid) or (len(valid) == 2 and j2 is False):
+                works = False
+            elif works is False and not (j3 is False) and all(e["C"] <= 32 for e in valid):
+                works = None
+                notes.append("J1 fails only on K_0 not reached in the stored orders (C <= 32): open, extend the series")
+            for lab in ("250", "1000"):
+                e = row.get(lab)
+                if e and e in valid and e["C"] <= 32 and e["K0_ext"]:
+                    notes.append(f"D {lab}: C <= 32 but K_0 {e['K0']:.0f} is extrapolated: extend past it if this a "
+                                 "stays open")
         row["works"] = works
         works_any |= bool(works)
         if works is None and a != "inf":
@@ -126,16 +167,6 @@ def main():
         for n in notes:
             print("    " + n)
         out["rows"][a] = row
-    for a, P in (("0", "326"), ("4", "326")):
-        lo, _ = load(d, 250, a, P)
-        hi, _ = load(d, 250, a, "641")
-        if lo and hi:
-            dC = abs(lo["summary"]["C"] - hi["summary"]["C"])
-            same = round(lo["summary"]["K0"]) == round(hi["summary"]["K0"])
-            ok = dC <= 0.01 and same
-            print(f"K1 precision, D 250 a {a}: 326 against 641 bits, dC {dC:.1e}, K_0 {lo['summary']['K0']:.0f}/"
-                  f"{hi['summary']['K0']:.0f}: {'PASS' if ok else 'FAIL'}")
-            out["verdict"][f"K1_326_a{a}"] = ok
     if works_any:
         v = "an a works"
     elif undecided:

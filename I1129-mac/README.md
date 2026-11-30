@@ -1121,3 +1121,47 @@ The script and its pilot came first. These change the plan above and nothing in 
   missing is undecided, and the verdict is then "incomplete", not "no a works". J3 needs K_0 at two N, but a = infinity
   runs at D 250 only: there a K_0 not reached (extrapolated) fails J3, since a series that has not converged at N 124 has
   no bounded order, and a K_0 reached leaves J3 open. A J3 formed from an extrapolated K_0 is labeled so.
+
+### Measurement 3: changes after the first results (written 2026-11-30 23:33 UTC; thresholds unchanged)
+
+These follow the D 250 rows a = 0 to 4 and the D 1e3 row a = 2 at 641 bits. No bar moved.
+- D 1e3, a = 2 at 641 bits failed K1 (margin -57.5; F_m 178.8, at j 443, against the pilot's 67 at j 200), so that
+  entry is void and reruns at 1302 bits. D 1e3, a = 4 moved to 1302 bits before it started. The judge now reads 1302
+  bits at D 1e3 for every a but 16.
+- The precision pair at D 250, a = 0, 326 against 641 bits, failed (K_0 982 against infinity, C equal to 4e-14). The
+  326-bit run fails its own margin (-57.0), so it measures what the margin rule predicts, not the 641-bit entry. That
+  entry is void until a second precision that passes its own margin agrees with it: D 250, a = 0 at 1302 bits was added.
+  A second precision that fails its own margin is reported and not used.
+- Judge (`judge_family.py`): K_0 is compared with infinity allowed (Python's round(inf) raised). A valid entry that
+  fails J1 decides that its a does not work, the README's "iff", without waiting for the other D.
+- Lanes as run: `jobF1.sh` (lane A, stopped by hand after the 326-bit a = 0 run), `jobF2.sh` (lane B, reordered before
+  its first run ended), `jobF3.sh` (lane A's remainder). Each stop is in `runs_f.txt`.
+
+Observations, not criteria (`probe_profile.py`, the term profile log10 T_U(j)/V_U):
+- Band 2 sits inside the split's A_1. A pole of order N at t = 1 (z = 0) is left after one division by E_N, so b_j
+  grows as log10(j/(j - N)) per order past j ~ 1.4 N. At D 250 its terms peak at about 1e-45 V at a = 0 and at a = 1,
+  and its terms at t_J fall off only past j ~ 2N at a = 0. At a <= 1/2 it, not band 1, keeps K_0 past the stored
+  orders. Band 1's own terms are below 1e-42 V by j ~ 170 at a = 0 and a = 1.
+- Band 0's tail sits inside A_1 at a >= 2. A_0 is Y's t-orders below N, and band 0 has radius 1/a in t (z = infinity),
+  so its orders from N on add about (a/(2 + a))^N at the join. V is -41.05 at a = 0 to 1, -41.16 at a = 2 and -25.37 at
+  a = 4 (D 250), where (2/3)^124 is 1e-21.8.
+- The D 250 runs at a <= 1 were sized from the model's K_0, which counts band 1 only. Their J1 FAIL stands as measured;
+  a run is extended only if its D 1e3 entry leaves that a open.
+
+Correction (written 2026-11-30 23:36 UTC, before any further result was read). The line above, "Their J1 FAIL stands as measured",
+let the judge decide a = 1 and a = 4 on a series too short to reach K_0. At a = 1, D 250, C is 28.94 and K_0 is
+extrapolated to 366 past J 276. At a = 4, D 250, T is below 1e-64 V from j 485 through J 526, but the last 20 orders
+reach only 1e-67.8 to 1e-71.3, not the 1e-70 the rule asks. The judge now decides that an a does not work only on a
+valid entry with C > 32, or on J2 failing with both D valid. An entry with C <= 32 and an extrapolated K_0 is open and
+is extended past K_0 if its a is still open once the D 1e3 entries are in. No bar changed.
+
+Measured (`probe_profile.py`, field U, D 250): log10 max|b_j| grows by 0.601 per order at a = 4 (j 125 to 525) and by
+0.300 at a = 2 (j 100 to 375), that is log10 a: the radius 1/a of band 0 (z = infinity, t = -1/a). The terms fall at
+the join by log10(a/(2 + a)), -0.1767 (a = 4) and -0.301 (a = 2) per order.
+
+Run plan change (written 2026-11-30 23:38 UTC, t5's word on #1129's hc channel). The D 1e3 rows for a = 0, 1/4 and 1/2 are
+dropped: all three fail on C at D 250 (48.44, 41.79, 36.61, against the bar of 32), so their D 1e3 entries would decide
+nothing. The slots go to the deciding a = 1, 2, 4 and 16 at D 1e3, at 1302 bits where 641 is void (a = 16 stays at
+641). D 250, a = 0 at 1302 bits stays: it is the second precision that makes a = 0's D 250 entry valid. Lanes from
+here: `jobF4.sh` (D 250 a = 0 at 1302 bits, D 1e3 a = 2 then 4) and `jobF5.sh` (D 250 a = 16, D 1e3 a = 1, D 250
+w), each adopting the series its predecessor had running.
