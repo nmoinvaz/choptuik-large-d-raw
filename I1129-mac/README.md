@@ -22,4 +22,7 @@ Files are listed below as they are added.
   |Delta - Delta_ref| <= 6.136e-20 (kstar.json's bound_after). Run at kc 120 and 160 and the join at x 0.7068 and
   0.6, with kfreeze 15 and freeze_m 0 (hp's rows); freeze_m 1 (m_h's harmonics above 15 pinned) is run and judged by
   the same criterion. Control: `--mutate=flux` must FAIL.
+- Planted truth at D 1e3 (added 10:22 UTC, before any run): the same criterion with budget 4.7e-26 (delta_all.csv's
+  err for D 1000, "ladder err_sum (bound to k*, estimator past it, cross-checks)": not a rigorous bound), kfreeze 31,
+  kc 240 and 280, join at x 0.7.
 - The cost per residual against D is recorded from each run's own timing (no matrix of runs).
