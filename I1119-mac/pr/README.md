@@ -13,4 +13,4 @@ exit is in `exits.txt`. Memory pressure stayed at 1 to 2.
 | the same with `--mutate=kappa` | 28 of 28 differ: the control fires (exit 1 is the expected result) |
 | `cols_in_flight_check.py S13.npz 300 4` | PASS (exit 0): 2, 4 and 8 parts, C = 1, 2, 4, 8, 33, 34, controls (mutate 58) differ, 2 tangents with columns in flight refused |
 | `tangents_check.py S13.npz 120 4`, `PARTS=2,4` | PASS (exit 0) |
-| `tangents_check.py S13.npz 30 4`, `PARTS=8` | see `tangents_check_8parts.log` and `exits.txt` |
+| `tangents_check.py S13.npz 30 4`, `PARTS=8` | PASS (exit 0, 03:04 UTC): 2 tangents bitwise (1014.0 s against 1454.8 s), control (mutate 25) differs, 2 columns in flight with 2 tangents refused, 3 tangents refused |
