@@ -1,0 +1,4 @@
+--mutate=C: G1 FAIL G2 PASS G3 PASS G4 PASS  -> fires on G1 only
+--mutate=binom: G1 PASS G2 FAIL G3 PASS G4 PASS  -> fires on G2 only
+--mutate=law: G1 PASS G2 PASS G3 FAIL G4 PASS  -> fires on G3 only
+--mutate=bern: G1 PASS G2 PASS G3 PASS G4 FAIL  -> fires on G4 only
