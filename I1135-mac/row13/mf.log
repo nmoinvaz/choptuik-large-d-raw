@@ -1,0 +1,370 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135n.lean:22:70: error: unsolved goals
+x : ℝ
+hx : 1 < |x|
+h1 : 1 < x ^ 2
+h2 : 0 ≤ 1 - (x ^ 2)⁻¹
+h3 : ↑(1 - (x ^ 2)⁻¹) = 1 - (↑x ^ 2)⁻¹
+⊢ ↑(Real.log (1 - x⁻¹ ^ 2)) * (-1 / 2) = ↑(Real.log (1 - x⁻¹ ^ 2)) * (1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135n.lean:34:65: error: unsolved goals
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+h2 : 0 ≤ 1 - x ^ 2
+⊢ ↑(Real.log x) + ↑(Real.log (1 - x ^ 2)) * (-1 / 2) = ↑(Real.log x) + ↑(Real.log (1 - x ^ 2)) * (1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135n.lean:42:57: error: unsolved goals
+z : ℂ
+⊢ z.re * z.im * (normSq (z ^ 2))⁻¹ * 2 = z.re * z.im * (normSq (z ^ 2))⁻¹
+review/MustFail1135n.lean:50:2: error: ring failed, ring expressions not equal
+z : ℂ
+hz : z ≠ 0
+c : ℂ
+hc : c ^ 2 = -1
+hz2 : z ^ 2 * (z ^ 2)⁻¹ = 1
+⊢ -(z ^ 2 * z⁻¹ ^ 2 * c ^ 2 * 2) = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135n.lean:53:83: error: unsolved goals
+z : ℂ
+hre : 0 < z.re
+him : 0 < z.im
+hz0 : z ≠ 0
+hpi : 0 < Real.pi
+ha1 : 0 < z.arg
+ha2 : z.arg < Real.pi / 2
+hI : -I ≠ 0
+hy0 : -I * z ≠ 0
+hmem1 : (-I).arg + z.arg ∈ Ioc (-Real.pi) Real.pi
+hlog1 : log (-I * z) = -(↑Real.pi / 2) * I + log z
+harg1 : (-I * z).arg = -(Real.pi / 2) + z.arg
+hmem2 : (-I * z).arg + (-I * z).arg ∈ Ioc (-Real.pi) Real.pi
+hlog2 : log ((-I * z) ^ 2) = 2 * log (-I * z)
+harg2 : ((-I * z) ^ 2).arg = 2 * (-I * z).arg
+him3 : 0 < (1 - (z ^ 2)⁻¹).im
+hw0 : 1 - (z ^ 2)⁻¹ ≠ 0
+ha3 : 0 ≤ (1 - (z ^ 2)⁻¹).arg
+hmem3 : ((-I * z) ^ 2).arg + (1 - (z ^ 2)⁻¹).arg ∈ Ioc (-Real.pi) Real.pi
+hlog3 : log (1 - z ^ 2) = log ((-I * z) ^ 2) + log (1 - (z ^ 2)⁻¹)
+⊢ ↑Real.pi * I * (1 / 2) + log (1 - z⁻¹ ^ 2) * (-1 / 2) = ↑Real.pi * I * (-1 / 2) + log (1 - z⁻¹ ^ 2) * (-1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135n.lean:88:83: error: unsolved goals
+z : ℂ
+hre : 0 < z.re
+him : z.im < 0
+hz0 : z ≠ 0
+hpi : 0 < Real.pi
+ha1 : z.arg < 0
+ha2 : -(Real.pi / 2) < z.arg
+hy0 : I * z ≠ 0
+hmem1 : I.arg + z.arg ∈ Ioc (-Real.pi) Real.pi
+hlog1 : log (I * z) = ↑Real.pi / 2 * I + log z
+harg1 : (I * z).arg = Real.pi / 2 + z.arg
+hmem2 : (I * z).arg + (I * z).arg ∈ Ioc (-Real.pi) Real.pi
+hlog2 : log ((I * z) ^ 2) = 2 * log (I * z)
+harg2 : ((I * z) ^ 2).arg = 2 * (I * z).arg
+him3 : (1 - (z ^ 2)⁻¹).im < 0
+hw0 : 1 - (z ^ 2)⁻¹ ≠ 0
+ha3 : (1 - (z ^ 2)⁻¹).arg < 0
+hmem3 : ((I * z) ^ 2).arg + (1 - (z ^ 2)⁻¹).arg ∈ Ioc (-Real.pi) Real.pi
+hlog3 : log (1 - z ^ 2) = log ((I * z) ^ 2) + log (1 - (z ^ 2)⁻¹)
+⊢ ↑Real.pi * I * (-1 / 2) + log (1 - z⁻¹ ^ 2) * (-1 / 2) = ↑Real.pi * I * (1 / 2) + log (1 - z⁻¹ ^ 2) * (-1 / 2)
+review/MustFail1135n.lean:125:54: error: linarith failed to find a contradiction
+x : ℝ
+hx : 0 < x
+hx0 : ↑x ≠ 0
+a✝ : x ^ 2 ≤ 1
+⊢ False
+failed
+review/MustFail1135n.lean:138:2: error: Type mismatch
+  Tendsto.congr' ?m.90 h
+has type
+  Tendsto ?m.87 (𝓝[Qup] ↑x) (𝓝 (↑(w x) + ↑Real.pi / 2 * I))
+but is expected to have type
+  Tendsto Phi (𝓝[Qup] ↑x) (𝓝 (↑(w x) - ↑Real.pi / 2 * I))
+review/MustFail1135n.lean:148:2: error: Type mismatch
+  Tendsto.congr' ?m.90 h
+has type
+  Tendsto ?m.87 (𝓝[Qdn] ↑x) (𝓝 (↑(w x) - ↑Real.pi / 2 * I))
+but is expected to have type
+  Tendsto Phi (𝓝[Qdn] ↑x) (𝓝 (↑(w x) + ↑Real.pi / 2 * I))
+review/MustFail1135n.lean:154:74: error: unsolved goals
+n z : ℂ
+hz : z ∈ Qup
+⊢ cexp (-(n * wC z) + n * ↑Real.pi * I * (-1 / 2)) = cexp (-(n * wC z) + n * ↑Real.pi * I * (1 / 2))
+review/MustFail1135n.lean:159:73: error: unsolved goals
+n z : ℂ
+hz : z ∈ Qdn
+⊢ cexp (-(n * wC z) + n * ↑Real.pi * I * (1 / 2)) = cexp (-(n * wC z) + n * ↑Real.pi * I * (-1 / 2))
+review/MustFail1135n.lean:164:38: error: Application type mismatch: The argument
+  h
+has type
+  z.re ≠ 0
+but is expected to have type
+  z.im ≠ 0
+in the application
+  Or.inr h
+review/MustFail1135n.lean:175:14: error: Application type mismatch: The argument
+  h1
+has type
+  z.im = 0
+but is expected to have type
+  z.re = 0
+in the application
+  h h1
+review/MustFail1135n.lean:181:2: error: linarith failed to find a contradiction
+z : ℂ
+him : z.im = 0
+h0 : 0 < z.re
+h1 : z.re < 2
+a✝ : 1 - (z.re * z.re - 0 * 0) ≤ 0
+⊢ False
+failed
+review/MustFail1135n.lean:193:4: error: linarith failed to find a contradiction
+case inl
+z : ℂ
+him : z.im = 0
+h1 : z ∈ slitPlane
+h2 : 1 - z ^ 2 ∈ slitPlane
+h0 : 0 < z.re
+h : 0 < 1 - (z.re * z.re - 0 * 0)
+a✝ : 1 / 2 ≤ z.re
+⊢ False
+failed
+review/MustFail1135n.lean:198:54: error: Type mismatch
+  mem_V_of_im_ne (LT.lt.ne' hz.right)
+has type
+  x✝ ∈ V
+but is expected to have type
+  x✝ ∈ Qdn
+review/MustFail1135n.lean:201:54: error: Type mismatch
+  mem_V_of_im_ne (LT.lt.ne hz.right)
+has type
+  x✝ ∈ V
+but is expected to have type
+  x✝ ∈ Qup
+review/MustFail1135n.lean:205:2: error: Type mismatch
+  IsOpen.inter isOpen_slitPlane (IsOpen.preimage ?m.12 isOpen_slitPlane)
+has type
+  IsOpen (slitPlane ∩ ?m.11 ⁻¹' slitPlane)
+but is expected to have type
+  IsClosed V
+review/MustFail1135n.lean:205:56: error: `fun_prop` was unable to prove `Continuous ?m.11`
+
+Issues:
+review/MustFail1135n.lean:221:6: error: linarith failed to find a contradiction
+case pos.refine_3
+y : ℂ
+hy : y ∈ V
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+hab : a + b = 1
+hyi : y.im = 0
+h0 : 0 < y.re
+h1 : y.re < 1
+a✝ : 1 ≤ a * 2 + b * y.re
+⊢ False
+failed
+review/MustFail1135n.lean:226:52: error: unsolved goals
+y : ℂ
+hy : y ∈ V
+hyi : ¬y.im = 0
+hb : 0 ≤ 0
+ha : 0 ≤ 1
+hab : 1 + 0 = 1
+⊢ False
+review/MustFail1135n.lean:214:34: warning: This simp argument is unused:
+  div_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_re, smul_re, one_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135n.lean:214:42: warning: This simp argument is unused:
+  one_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_re, smul_re, div_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135n.lean:219:34: warning: This simp argument is unused:
+  div_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_re, smul_re, one_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135n.lean:219:42: warning: This simp argument is unused:
+  one_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_re, smul_re, div_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135n.lean:228:34: warning: This simp argument is unused:
+  div_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_im, smul_im, one_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135n.lean:228:42: warning: This simp argument is unused:
+  one_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_im, smul_im, div_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135n.lean:234:2: error: Type mismatch
+  IsConnected.isPreconnected
+    (IsPathConnected.isConnected (StarConvex.isPathConnected starConvex_V (mem_V_of_real ?m.14 ?m.15 ?m.16)))
+has type
+  IsPreconnected V
+but is expected to have type
+  IsPreconnected (Qup ∪ Qdn)
+review/MustFail1135n.lean:241:63: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+  hz
+has type `True` which has no fields.
+review/MustFail1135n.lean:243:71: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+  hz
+has type `True` which has no fields.
+review/MustFail1135n.lean:265:4: error: Application type mismatch: The argument
+  DifferentiableOn.analyticOnNhd (DifferentiableOn.mono Phi_differentiableOn hUV) hU
+has type
+  AnalyticOnNhd ℂ Phi U
+but is expected to have type
+  AnalyticOnNhd ℂ wC U
+in the application
+  AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq (DifferentiableOn.analyticOnNhd hg hU)
+    (DifferentiableOn.analyticOnNhd (DifferentiableOn.mono Phi_differentiableOn hUV) hU)
+review/MustFail1135n.lean:265:77: error: Application type mismatch: The argument
+  h1
+has type
+  ∃ᶠ (x : ℝ) in 𝓝[≠] x₀, g ↑x = Phi ↑x
+but is expected to have type
+  ∃ᶠ (x : ℝ) in 𝓝[≠] x₀, g ↑x = wC ↑x
+in the application
+  Tendsto.frequently ht h1
+review/MustFail1135n.lean:276:39: error: Application type mismatch: The argument
+  Phi_upper hz.right
+has type
+  Phi z = wC z + ↑Real.pi / 2 * I
+but is expected to have type
+  Phi z = wC z - ↑Real.pi / 2 * I
+in the application
+  Eq.trans (heq hz.left) (Phi_upper hz.right)
+review/MustFail1135n.lean:288:77: error: unsolved goals
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135n.lean:292:74: error: unsolved goals
+n u z : ℂ
+h : z = n * u
+⊢ n * log (1 - n⁻¹ ^ 2 * u⁻¹ ^ 2) * (-1 / 2) = n * log (1 - n⁻¹ * u⁻¹) * (-1 / 2)
+review/MustFail1135n.lean:301:47: error: Application type mismatch: The argument
+  h
+has type
+  1 / 2 < ‖n * u‖
+but is expected to have type
+  1 < ‖n * u‖
+in the application
+  inv_lt_one_of_one_lt₀ h
+review/MustFail1135n.lean:312:46: error: unsolved goals
+case refine_2
+n u : ℂ
+⊢ n = 0 ∨ u = 0
+review/MustFail1135n.lean:318:56: error: unsolved goals
+case calc.step
+n u : ℂ
+h : 2 ≤ ‖n * u‖
+hnu : n * u ≠ 0
+hn : n ≠ 0
+hu : u ≠ 0
+t : ℂ := (n * u)⁻¹
+ht : t = (n * u)⁻¹
+htn : ‖t‖ = (‖n‖ * ‖u‖)⁻¹
+ht2 : ‖t‖ ≤ 1 / 2
+hkey : nw n u - 1 / (2 * u) = -(n / 2) * (log (1 + -t) - -t)
+hb : ‖log (1 + -t) - -t‖ ≤ ‖t‖ ^ 2 * (1 - ‖t‖)⁻¹ / 2
+hinv : (1 - ‖t‖)⁻¹ ≤ 2
+hnpos : 0 < ‖n‖
+hupos : 0 < ‖u‖
+⊢ 1 / (2 * ‖n‖ * ‖u‖ ^ 2) ≤ 1 / (4 * ‖n‖ * ‖u‖ ^ 2)
+review/MustFail1135n.lean:352:2: error: unsolved goals
+case refine_2.calc.step
+n u : ℂ
+h : 2 ≤ ‖n * u‖
+h' : 1 ≤ 2 * ‖n‖ * ‖u‖ ^ 2
+δ : ℂ := nw n u - 1 / (2 * u)
+hδ : ‖nw n u - 1 / (2 * u)‖ ≤ 1 / (2 * ‖n‖ * ‖u‖ ^ 2)
+hpos : 0 < 2 * ‖n‖ * ‖u‖ ^ 2
+hδ1 : ‖-δ‖ ≤ 1
+⊢ 1 / (‖n‖ * ‖u‖ ^ 2) ≤ 1 / (4 * ‖n‖ * ‖u‖ ^ 2)
+review/MustFail1135n.lean:360:34: error: Application type mismatch: The argument
+  h
+has type
+  0 < n * u
+but is expected to have type
+  1 < ?m.35
+in the application
+  inv_lt_one_of_one_lt₀ h
+review/MustFail1135n.lean:379:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 / (4 * n * u ^ 2)
+in the target expression
+  1 / (2 * n * u ^ 2) ≤ n / 2 * (-Real.log (1 - t) - t)
+
+n u : ℝ
+hn : 0 < n
+hu : 0 < u
+h : 1 < n * u
+t : ℝ := (n * u)⁻¹
+ht : t = (n * u)⁻¹
+ht0 : 0 ≤ t
+ht1 : |t| < 1
+hs : HasSum (fun n => t ^ (n + 1) / (↑n + 1)) (-Real.log (1 - t))
+hle : t + t ^ 2 / (1 + 1) ≤ -Real.log (1 - t)
+hkey : nwR n u - 1 / (2 * u) = n / 2 * (-Real.log (1 - t) - t)
+this : 1 / (4 * n * u ^ 2) = n / 2 * (t ^ 2 / 2)
+⊢ 1 / (2 * n * u ^ 2) ≤ n / 2 * (-Real.log (1 - t) - t)
+review/MustFail1135n.lean:387:35: error: Type mismatch: After simplification, term
+  hx
+ has type
+  x < 0
+but is expected to have type
+  0 < x
+review/MustFail1135n.lean:396:35: error: Type mismatch: After simplification, term
+  hx
+ has type
+  x < 0
+but is expected to have type
+  0 < x
