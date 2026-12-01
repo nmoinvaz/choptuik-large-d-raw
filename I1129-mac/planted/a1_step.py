@@ -17,7 +17,14 @@ A_0's fields in place of the full fields U0 + E u (and so on). W*'s orders below
 --b0=1 (run only): t5's b_0 test (README, "b_0 at the join"). Four more 212-bit variants in the same lockstep: the start
 W*(t_0) + (k - 1) b_0 for k = 0, 2 and 1 + 10^b0c (--b0c, default 20), and h, which solves the homogeneous linear
 equation (F = 0) from h(t_0) = b_0. --mutate=seed drops (k - 1) b_0 from the k variants' starts (h kept): B2 must fail.
---e1gate=0: run on after an E1 failure; the numbers are then reported, not judged, and the exit code stays 1."""
+--e1gate=0: run on after an E1 failure; the numbers are then reported, not judged, and the exit code stays 1.
+b_0's carry (run only; README, "b_0's carry to the join", 2026-12-01 08:04 UTC):
+--hk0=K0.npz: the kappa = 0 hooked series. Adds g and g160, the homogeneous solution from g(t_0) = W*(t_0) - W*_k0(t_0)
+= b_0 H(t_0) at 212 and 160 bits, and the plants p<e>, the full equation from W*(t_0) + 10^-e g(t_0) (--plants, default
+10,20,30; control C1). K3 (series' b_0 H(t_J) from the two splits) runs when the hooked split reaches the same J.
+--dstart=A.npz,B.npz: homogeneous variants d<prec> from W*_P(t_0) - W*(t_0) of each P-bit series, with A_0,P(t_J) -
+A_0(t_J) beside them (J_dec). --save=OUT.npz: the join values (A_0, W*, every variant) as decimal strings.
+--m0=X: the series' m_0 for K3 (h_join)."""
 import sys
 import json
 import math
@@ -39,6 +46,9 @@ MUT = opt("mutate", "")
 assert MUT in ("", "eq", "seed"), MUT
 LIN = opt("lin", "0") == "1"
 B0 = opt("b0", "0") == "1"
+HK0 = opt("hk0", "")
+DST = [x for x in opt("dstart", "").split(",") if x]
+PLANTS = [int(e) for e in opt("plants", "10,20,30").split(",")] if HK0 else []
 L10_2 = math.log10(2)
 E1_BAR, RAD_BAR, E2_BAR = -40.0, -280, 32.0
 
@@ -110,6 +120,7 @@ def load(path, statep, mobdir):
     t0 = time.time()
     r = np.load(path)
     pr = Prob()
+    pr.path = path
     a = float(r["a"])
     assert a == int(a), a
     pr.a = a = int(a)
@@ -160,6 +171,39 @@ def load(path, statep, mobdir):
           f"{pr.delta_rel:.1e}); read in {time.time() - t0:.0f} s",
           flush=True)
     return pr
+
+
+def split_at(path, pr, tq, cprec):
+    """W*(tq) of another series of the same D, a and M (its own J), and its last term at tq over the value"""
+    r = np.load(path)
+    assert float(r["D"]) == pr.D and int(float(r["a"])) == pr.a and r["U"].shape[1] == pr.M, path
+    N, M = pr.N, pr.M
+    J = min(int(r["K"]), r["U"].shape[0] - 1) - N
+    Y = {f: r[f] for f in FIELDS}
+    rows = list(range(N, N + J + 1))
+    Pf = pfix_for(Y, rows, int(r["dps"]))
+    Yr = fix_all(Y, rows, Pf)
+    B, _ = split({f: {N + i: Yr[f][i] for i in range(J + 1)} for f in OUTF}, N, J)
+    ctx.prec = cprec
+    den = fmpq((1 << Pf) * (1 + pr.a) ** N)
+    w = {f: np.array([arb(fmpz_poly(B[f][i][: J + 1])(tq) / den) for i in range(M)], dtype=object) for f in OUTF}
+    last = max(lgmax([arb(fmpq(B[f][i][J]) * tq ** J / den) for i in range(M)]) - lgmax(w[f]) for f in OUTF)
+    return w, J, last, int(r["prec"])
+
+
+def a0_at(path, pr, tq, cprec):
+    """A_0(tq) = sum over k < N of y_k tq^k, exactly from the series' decimal strings, at cprec bits"""
+    r = np.load(path)
+    Y = {f: r[f] for f in FIELDS}
+    Pa = pfix_for(Y, range(pr.N), int(r["dps"]))
+    Yr = fix_all(Y, range(pr.N), Pa)
+    ctx.prec = cprec
+    return {f: np.array([arb(fmpz_poly([Yr[f][k][i] for k in range(pr.N)])(tq) / fmpq(1 << Pa)) for i in range(pr.M)],
+                        dtype=object) for f in OUTF}
+
+
+def strs(v):
+    return np.array([x.mid().str(130, radius=False) for x in v])
 
 
 def residuals(pr):
@@ -569,10 +613,40 @@ def main():
     ws0 = wstar_at(pr, ts[0], cprec)
     ctx.prec = cprec
     b0v = {f: np.array([arb(fmpq(pr.B[f][i][0]) / pr.den) for i in range(pr.M)], dtype=object) for f in OUTF}
+    bases, cinfo = {}, {}
+    if HK0:
+        wk0, Jk0, lk0, _ = split_at(HK0, pr, ts[0], cprec)
+        g0 = {f: ws0[f] - wk0[f] for f in OUTF}
+        cinfo.update({"hk0": HK0, "J_k0": Jk0, "last_k0_t0": lk0})
+        var.update({"g": (212, None, None, True), "g160": (160, None, None, True)})
+        bases["g"] = bases["g160"] = g0
+        for e in PLANTS:
+            var[f"p{e}"] = (212, None, None, False)
+            bases[f"p{e}"] = {f: ws0[f] + arb(10) ** -e * g0[f] for f in OUTF}
+    dkeys = {}
+    for path in DST:
+        wP, JP, lP, pP = split_at(path, pr, ts[0], cprec)
+        k = f"d{pP}"
+        dkeys[k] = path
+        var[k] = (212, None, None, True)
+        bases[k] = {f: wP[f] - ws0[f] for f in OUTF}
+        cinfo[k] = {"src": path, "J": JP, "last_t0": lP,
+                    "start_rel": max(lgmax(bases[k][f]) - lgmax(ws0[f]) for f in OUTF)}
+    if HK0 or DST:
+        ctx.prec = cprec
+        lw0 = max(lgmax([arb(fmpq(pr.B[f][i][pr.J]) * ts[0] ** pr.J / pr.den) for i in range(pr.M)]) - lgmax(ws0[f])
+                  for f in OUTF)
+        cinfo["last_t0"] = lw0
+        print("carry variants: " + ", ".join(k for k in var if k in bases) + f"; last term at t_0 over the start: "
+              f"this series 1e{lw0:.1f}" + (f", hooked 1e{lk0:.1f} (J {Jk0})" if HK0 else "")
+              + "".join(f", {k} 1e{cinfo[k]['last_t0']:.1f} (J {cinfo[k]['J']}, start diff 1e{cinfo[k]['start_rel']:.1f})"
+                        for k in dkeys), flush=True)
     state = {}
     for k, (P, _, kk, hom) in var.items():
         ctx.prec = cprec
-        if hom:
+        if k in bases:
+            base = bases[k]
+        elif hom:
             base = b0v
         elif kk is not None and MUT != "seed":
             base = {f: ws0[f] + kk * b0v[f] for f in ("U", "V", "c")}
@@ -639,6 +713,44 @@ def main():
                       "b0_over_Y": rel(b0v),
                       "b0_1131": max(lgmax(b0v[f]) for f in OUTF) + pr.N * math.log10((1 + pr.a) / (2 + pr.a)),
                       "lY": lY, "b0c": b0c}
+        if i == n and (HK0 or DST or opt("save")):
+            ctx.prec = cprec
+            A0J = {f: np.array(C.A0[f][0], dtype=object) for f in FIELDS}
+            A0J["Q"] = A0J["U"] - A0J["V"]
+            lY = {f: lgmax(A0J[f] + ws[f]) for f in OUTF}
+            rel = lambda v: max(lgmax(v[f]) - lY[f] for f in OUTF)  # noqa: E731
+            cy = {"lY": lY, "floor": rel({f: cur["212"][f] - ws[f] for f in OUTF})}
+            if HK0:
+                cy["m0_step"] = rel(cur["g"])
+                cy["m0_step_per"] = {f: lgmax(cur["g"][f]) - lY[f] for f in OUTF}
+                cy["g160_rel"] = max(lgmax(cur["g160"][f] - cur["g"][f]) - lgmax(cur["g"][f]) for f in OUTF)
+                cy["plants"] = {}
+                for e in PLANTS:
+                    dv = {f: cur[f"p{e}"][f] - cur["212"][f] for f in OUTF}
+                    eg = {f: arb(10) ** -e * cur["g"][f] for f in OUTF}
+                    cy["plants"][e] = {"move": rel(dv), "pred": cy["m0_step"] - e,
+                                       "lin": max(lgmax(dv[f] - eg[f]) - lgmax(eg[f]) for f in OUTF)}
+                if Jk0 == pr.J:
+                    wk0J, _, lk0J, _ = split_at(HK0, pr, ts[n], cprec)
+                    gs = {f: ws[f] - wk0J[f] for f in OUTF}
+                    cy["K3"] = {"m0_series": rel(gs), "rel_diff": max(lgmax(cur["g"][f] - gs[f]) - lgmax(gs[f])
+                                                                    for f in OUTF), "last_k0_tJ": lk0J}
+            if DST:
+                A0ref = a0_at(pr.path, pr, ts[n], cprec)
+                cy["a0_self"] = rel({f: A0ref[f] - A0J[f] for f in OUTF})
+                cy["d"] = {}
+                for k, path in dkeys.items():
+                    A0P = a0_at(path, pr, ts[n], cprec)
+                    dA = {f: A0P[f] - A0ref[f] for f in OUTF}
+                    cy["d"][k] = {"W": rel(cur[k]), "A0": rel(dA), "J_dec": rel({f: dA[f] + cur[k][f] for f in OUTF})}
+            cinfo["join"] = cy
+            if opt("save"):
+                sv = {f"A0_{f}": strs(A0J[f]) for f in OUTF}
+                sv.update({f"Ws_{f}": strs(ws[f]) for f in OUTF})
+                for k in var:
+                    sv.update({f"{k}_{f}": strs(cur[k][f]) for f in OUTF})
+                np.savez_compressed(opt("save"), variants=np.array(list(var)), D=pr.D, N=pr.N, a=pr.a, prec=pr.prec,
+                                    src=pr.path, **sv)
         if i in rep:
             print(f"  out {i}/{n} t {sf[i]:.3f} t_J: loss " + ", ".join(f"{k} {prof[k][-1]['loss']:.2f}" for k in MAIN)
                   + ("; b_0 moves (rel W*) " + ", ".join(f"{k} {prof[k][-1]['move']:.2f}" for k in ("k0", "k2", "kc"))
@@ -705,11 +817,57 @@ def main():
         if MUT == "seed":
             print(f"control --mutate=seed: {'fired (B2 FAILED, as required)' if b2 is False else 'DID NOT FIRE'}",
                   flush=True)
+    okc = True
+    if HK0 or DST or opt("save"):
+        out["carry"] = cinfo
+        cy = cinfo["join"]
+        print(f"carry (log10, relative to max|Y_f(t_J)|): floor {cy['floor']:.2f}", flush=True)
+        if HK0:
+            m0s = cy["m0_step"]
+            print(f"m_0^step {m0s:.2f}; per field " + ", ".join(f"{f} {v:.2f}" for f, v in cy["m0_step_per"].items())
+                  + f"; g at 160 bits against 212: 1e{cy['g160_rel']:.1f} of g", flush=True)
+            c1 = True
+            for e, pl in cy["plants"].items():
+                pred, mv = pl["pred"], pl["move"]
+                resolved = pred >= cy["floor"] + 4
+                near = abs(mv - pred) <= 0.5 if resolved else None
+                fires = mv > -64
+                need = True if pred >= -61 else (False if pred <= -67 else None)
+                okp = near is not False and (need is None or fires == need)
+                pl.update({"resolved": resolved, "near": near, "fires": fires, "must_fire": need, "ok": okp})
+                c1 = c1 and okp
+                print(f"C1 plant eps 1e-{e}: move {mv:.2f}, predicted {pred:.2f} ("
+                      + ("unresolved" if not resolved else f"within 0.5: {'yes' if near else 'NO'}")
+                      + f"); K1 on the plant {'fails (fires)' if fires else 'passes'}, required "
+                      + {True: "fire", False: "no fire", None: "either"}[need] + f"; linearity 1e{pl['lin']:.1f}: "
+                      + ("OK" if okp else "FAIL"), flush=True)
+            k3 = True
+            if "K3" in cy:
+                k3s = cy["K3"]
+                k3 = abs(m0s - k3s["m0_series"]) <= 0.5
+                if opt("m0"):
+                    k3 = k3 and abs(m0s - float(opt("m0"))) <= 0.5
+                cy["K3"]["pass"] = k3
+                print(f"K3: m_0^step {m0s:.2f} against the series' {k3s['m0_series']:.2f} (this script)"
+                      + (f" and {float(opt('m0')):.2f} (h_join)" if opt("m0") else "")
+                      + f"; g(t_J) against the series' b_0 H(t_J): 1e{k3s['rel_diff']:.1f}; hooked split's last term "
+                      f"at t_J 1e{k3s['last_k0_tJ']:.1f}: {'PASS' if k3 else 'FAIL'}", flush=True)
+            else:
+                print(f"K3: not available (hooked J {cinfo['J_k0']} < J {pr.J})", flush=True)
+            print(f"C1: {'PASS' if c1 else 'FAIL'}", flush=True)
+            okc = c1 and k3
+        if DST:
+            print(f"A_0(t_J): center data against the exact sum 1e{cy['a0_self']:.1f}", flush=True)
+            for k, dv in cy["d"].items():
+                print(f"{k}: start difference carried 1e{dv['W']:.2f}, A_0's difference 1e{dv['A0']:.2f}, J_dec "
+                      f"1e{dv['J_dec']:.2f}", flush=True)
+        if opt("save"):
+            print(f"join values saved to {opt('save')}", flush=True)
     if opt("json"):
         json.dump(out, open(opt("json"), "w"), indent=1, default=str)
     if MUT == "seed":
         return 0 if (B0 and out["b0"]["B2"] is False) else 1
-    return 0 if (ok1 and e2 and e3 and e4 and okb) else 1
+    return 0 if (ok1 and e2 and e3 and e4 and okb and okc) else 1
 
 
 if __name__ == "__main__":
