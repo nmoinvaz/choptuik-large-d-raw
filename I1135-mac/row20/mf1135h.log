@@ -1,0 +1,356 @@
+review/MustFail1135h.lean:26:2: error: linarith failed to find a contradiction
+w lam : ℝ
+m : ℕ
+h : alpha w lam + ↑m = 1 / 2
+this : m = 0
+⊢ False
+failed
+review/MustFail1135h.lean:33:2: error: linarith failed to find a contradiction
+w lam : ℝ
+m : ℕ
+h : beta w lam + ↑m = 1
+this : m = 0
+⊢ False
+failed
+review/MustFail1135h.lean:39:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖0‖
+in the target expression
+  ↑m + 1 / 2 ≤ ‖1 / 2‖
+
+w lam : ℝ
+m : ℕ
+h : a w lam m = 1 / 2
+this : ↑m + 1 / 2 ≤ ‖1 / 2‖
+⊢ False
+review/MustFail1135h.lean:43:58: error: Type mismatch
+  prod_ne_zero_iff.mpr fun m x => a_ne w lam m
+has type
+  ∏ x ∈ ?m.8, a w lam x ≠ 0
+but is expected to have type
+  T w lam n ≠ 1
+review/MustFail1135h.lean:46:62: error: unsolved goals
+w lam nu : ℝ
+⊢ False
+review/MustFail1135h.lean:50:78: error: unsolved goals
+w lam nu : ℝ
+l : ℕ
+h1 : ‖a w nu l‖ ≠ 0
+h2 : ‖T w nu l‖ ≠ 0
+⊢ ‖∏ m ∈ range l, a w lam m‖ * ‖a w lam l‖ / ‖∏ m ∈ range l, a w nu m‖ =
+    ‖∏ m ∈ range l, a w lam m‖ * ‖a w nu l‖ ^ 2 / (‖a w lam l‖ * ‖∏ m ∈ range l, a w nu m‖)
+review/MustFail1135h.lean:61:73: error: Application type mismatch: The argument
+  h
+has type
+  |nu| ≤ |lam|
+but is expected to have type
+  |lam| ≤ |nu|
+in the application
+  B1_mono w lam nu l h
+review/MustFail1135h.lean:65:42: error: Application type mismatch: The argument
+  h
+has type
+  |nu| ≤ |lam|
+but is expected to have type
+  |lam| ≤ |nu|
+in the application
+  B2_anti w lam nu h
+review/MustFail1135h.lean:72:73: error: Application type mismatch: The argument
+  h
+has type
+  |lam| ≤ |nu|
+but is expected to have type
+  |nu| ≤ |lam|
+in the application
+  B1_mono w nu lam l h
+review/MustFail1135h.lean:76:75: error: unsolved goals
+s : ℂ
+hs : ∀ (j : ℕ), s + ↑j ≠ 0
+n : ℕ
+this : ∏ j ∈ range (n + 1), (s + ↑j) ≠ 0
+⊢ ↑n ^ s * ↑n.factorial = ↑n ^ s * ↑(n + 1).factorial
+review/MustFail1135h.lean:106:2: error: ring failed, ring expressions not equal
+s s' : ℂ
+hre : s.re = s'.re
+hs : ∀ (j : ℕ), s + ↑j ≠ 0
+hs' : ∀ (j : ℕ), s' + ↑j ≠ 0
+n : ℕ
+hn : n ≠ 0
+hn' : 0 < ↑n
+k : ‖↑n ^ s‖ = ‖↑n ^ s'‖
+hX : ‖↑n ^ s'‖ * ‖↑n.factorial‖ ≠ 0
+e : ‖Pn s (n + 1)‖ * ‖s.GammaSeq n‖ = ‖↑n ^ s'‖ * ‖↑n.factorial‖
+e' : ‖Pn s' (n + 1)‖ * ‖s'.GammaSeq n‖ = ‖↑n ^ s'‖ * ‖↑n.factorial‖
+hP : ‖Pn s (n + 1)‖ ≠ 0
+hP' : ‖Pn s' (n + 1)‖ ≠ 0
+hG : ‖s.GammaSeq n‖ ≠ 0
+hG' : ‖s'.GammaSeq n‖ ≠ 0
+⊢ ‖Pn s' (n + 1)‖ * ‖s.GammaSeq n‖ - ‖Pn s' (n + 1)‖ * ‖s'.GammaSeq n‖ + ‖s.GammaSeq n‖ * ‖Pn s (n + 1)‖ -
+      ‖Pn s (n + 1)‖ * ‖s'.GammaSeq n‖ =
+    0
+review/MustFail1135h.lean:115:2: error: Type mismatch
+  Tendsto.congr' ?m.116 lim
+has type
+  Tendsto ?m.113 atTop (𝓝 (‖Gamma s‖ / ‖Gamma s'‖))
+but is expected to have type
+  Tendsto (fun n => ‖Pn s' (n + 1)‖ / ‖Pn s (n + 1)‖) atTop (𝓝 (‖Gamma s'‖ / ‖Gamma s‖))
+review/MustFail1135h.lean:121:104: error: unsolved goals
+w lam nu : ℝ
+n m : ℕ
+x✝ : m ∈ range n
+h1 : ↑m + 1 ≠ 0
+h2 : alpha w nu + ↑m ≠ 0
+h3 : beta w nu + ↑m ≠ 0
+⊢ (alpha w lam + ↑m) * (beta w lam + ↑m) = (alpha w lam + ↑m) * (beta w nu + ↑m) ^ 2 / (beta w lam + ↑m)
+review/MustFail1135h.lean:141:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Plim w lam nu
+in the target expression
+  Tendsto (fun l => ‖rho w lam nu l‖) atTop (𝓝 (Plim w nu lam))
+
+w lam nu : ℝ
+hA :
+  Tendsto (fun n => ‖Pn (alpha w lam) n‖ / ‖Pn (alpha w nu) n‖) atTop (𝓝 (‖Gamma (alpha w nu)‖ / ‖Gamma (alpha w lam)‖))
+hB : Tendsto (fun n => ‖Pn (beta w lam) n‖ / ‖Pn (beta w nu) n‖) atTop (𝓝 (‖Gamma (beta w nu)‖ / ‖Gamma (beta w lam)‖))
+e : Plim w lam nu = ‖Gamma (alpha w nu)‖ / ‖Gamma (alpha w lam)‖ * (‖Gamma (beta w nu)‖ / ‖Gamma (beta w lam)‖)
+⊢ Tendsto (fun l => ‖rho w lam nu l‖) atTop (𝓝 (Plim w nu lam))
+review/MustFail1135h.lean:147:20: error: Application type mismatch: The argument
+  h
+has type
+  |lam| ≤ |nu|
+but is expected to have type
+  |nu| ≤ |lam|
+in the application
+  B2_mono w lam nu h
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135h.lean:150:114: error: unsolved goals
+y : ℝ
+hc : (starRingEnd ℂ) (1 / 2 + ↑y * I) = 1 - (1 / 2 + ↑y * I)
+⊢ ↑Real.pi * (cosh (↑Real.pi * ↑y))⁻¹ = ↑Real.pi * (cosh (↑Real.pi * ↑y))⁻¹ * (1 / 2)
+review/MustFail1135h.lean:162:75: error: unsolved goals
+y : ℝ
+hy : y ≠ 0
+hc : (starRingEnd ℂ) (1 + ↑y * I) = 1 - ↑y * I
+hyI : ↑y * I ≠ 0
+hs : Real.sinh (Real.pi * y) ≠ 0
+hs' : sinh (↑Real.pi * ↑y) ≠ 0
+⊢ ↑y / sinh (↑y * ↑Real.pi) = ↑y * 2 / sinh (↑y * ↑Real.pi)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135h.lean:177:83: error: unsolved goals
+w nu : ℝ
+⊢ 1 / 2 + ↑nu * ↑w * I * (1 / 2) = 1 + ↑nu * ↑w * I * (1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135h.lean:181:81: error: unsolved goals
+w nu : ℝ
+⊢ 1 + ↑nu * ↑w * I * (1 / 2) = 2 + ↑nu * ↑w * I * (1 / 2)
+review/MustFail1135h.lean:186:106: error: unsolved goals
+w nu : ℝ
+h : nu * w ≠ 0
+hy : nu * w / 2 ≠ 0
+hc : 0 < Real.cosh (Real.pi * (nu * w / 2))
+hs : Real.sinh (Real.pi * (nu * w / 2)) ≠ 0
+⊢ Real.pi * nu * w / Real.sinh (Real.pi * nu * w / 2) = nu * w / Real.sinh (Real.pi * nu * w / 2)
+review/MustFail1135h.lean:198:97: error: unsolved goals
+w nu : ℝ
+hw : w ≠ 0
+hnu : 0 < nu
+h1 : nu * w ≠ 0
+h2 : (nu + 2) * w ≠ 0
+s1 : Real.sinh (Real.pi * (nu * w)) ≠ 0
+s2 : Real.sinh (Real.pi * ((nu + 2) * w)) ≠ 0
+this✝ : Real.pi ≠ 0
+this : nu + 2 ≠ 0
+⊢ nu ^ 2 = (nu + 2) ^ 2
+review/MustFail1135h.lean:215:29: error: linarith failed to find a contradiction
+A B : ℝ
+hA : 0 < A
+hs : 0 < Real.sinh A
+he : Real.exp (-(2 * A)) < 1
+a✝ : 1 + Real.exp (-(2 * A)) ≤ 0
+⊢ False
+failed
+review/MustFail1135h.lean:221:2: error: linarith failed to find a contradiction
+A B : ℝ
+hA : 0 < A
+hs : 0 < Real.sinh A
+he : Real.exp (-(2 * A)) < 1
+hAA : Real.exp A * Real.exp (-A) = 1
+k : Real.exp B * (Real.exp A - Real.exp (-A)) = Real.exp (A + B) * (1 - Real.exp (-(2 * A)))
+hpos : 0 ≤ Real.exp (-(A + B)) * (1 - Real.exp (-(2 * A)))
+a✝ :
+  Real.exp B * ((Real.exp A - Real.exp (-A)) / 2) <
+    (Real.exp (A + B) - Real.exp (-(A + B))) / 2 * (1 + Real.exp (-(2 * A)))
+⊢ False
+failed
+review/MustFail1135h.lean:237:30: error: Type mismatch
+  key
+has type
+  Real.sinh (Real.pi * ((nu + 2) * w)) / Real.sinh (Real.pi * (nu * w)) ≤
+    Real.exp (2 * Real.pi * w) / (1 - Real.exp (-(2 * Real.pi * nu * w)))
+but is expected to have type
+  Real.sinh (Real.pi * ((nu + 2) * w)) / Real.sinh (Real.pi * (nu * w)) ≤
+    Real.exp (Real.pi * w) / (1 - Real.exp (-(2 * Real.pi * nu * w)))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135h.lean:240:66: error: unsolved goals
+⊢ Real.pi ^ 2 * (320000 / 263023) = Real.pi ^ 2 * (160000 / 263023)
+review/MustFail1135h.lean:245:2: error: linarith failed to find a contradiction
+a✝ : 12.00759404 * 1.64389375 < 2 * Real.pi ^ 2
+⊢ False
+failed
+review/MustFail1135h.lean:250:2: error: linarith failed to find a contradiction
+a✝ : 2 * Real.pi ^ 2 < 12.01 * 1.64389375
+⊢ False
+failed
+review/MustFail1135h.lean:253:65: error: unsolved goals
+case calc.step
+hx : Real.exp (Real.pi * ω) ≤ Real.exp 1 ^ 12 * Real.exp 75940445e-10
+h12 : Real.exp 12 = Real.exp 1 ^ 12
+he : Real.exp 1 ^ 12 ≤ 2.7182818286 ^ 12
+hs : Real.exp (15188089 / 2000000000) ≤ 36274427156772338994261148969 / 36000000000000000000000000000
+⊢ 163995.5 ≤ 163995.4
+review/MustFail1135h.lean:277:77: error: Application type mismatch: The argument
+  hy
+has type
+  18 ≤ y
+but is expected to have type
+  72 ≤ y
+in the application
+  Real.exp_le_exp.mpr hy
+review/MustFail1135h.lean:296:9: error: Tactic `unfold` failed to unfold `Psup` in
+  Plim ω (nu + 2) nu ≤ 127000
+review/MustFail1135h.lean:301:49: error: linarith failed to find a contradiction
+w nu : ℝ
+hnu : 0 ≤ nu
+l : ℕ
+a✝ : nu ≤ 0
+⊢ False
+failed
+review/MustFail1135h.lean:301:95: error: linarith failed to find a contradiction
+w nu : ℝ
+hnu : 0 ≤ nu
+l : ℕ
+a✝ : nu - 2 < -nu
+⊢ False
+failed
+review/MustFail1135h.lean:307:67: error: Application type mismatch: The argument
+  P_le (↑nu) h3
+has type
+  Plim ω (↑nu + 2) ↑nu ≤ Psup
+but is expected to have type
+  Plim ω (↑nu + 2) ↑nu ≤ 127000
+in the application
+  LE.le.trans (B2_le_Plim ω (↑nu + 2) ↑nu ?m.59 j) (P_le (↑nu) h3)
+review/MustFail1135h.lean:312:70: error: unsolved goals
+w lam : ℝ
+m : ℕ
+⊢ (↑m + (1 + -(↑lam * ↑w * I)) / 2) * (↑m + (2 + -(↑lam * ↑w * I)) / 2) / (↑m + 1) =
+    (↑m + (1 + ↑lam * ↑w * I) / 2) * (↑m + (2 + ↑lam * ↑w * I) / 2) / (↑m + 1)
+review/MustFail1135h.lean:313:24: warning: This simp argument is unused:
+  map_div₀
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [a, alpha, beta, map_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135h.lean:313:34: warning: This simp argument is unused:
+  map_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [a, alpha, beta, map_div₀]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135h.lean:316:70: error: unsolved goals
+w lam : ℝ
+n : ℕ
+⊢ ∏ x ∈ range n, (starRingEnd ℂ) (a w lam x) = ∏ m ∈ range n, a w lam m
+review/MustFail1135h.lean:317:16: warning: This simp argument is unused:
+  map_prod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [T, a_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135h.lean:321:32: error: Application type mismatch: The argument
+  hp
+has type
+  |p| = 3
+but is expected to have type
+  |?m.15| = 1
+in the application
+  (abs_eq zero_le_one).mp hp
+review/MustFail1135h.lean:327:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.26 / ‖T w nu k‖ * ‖T w nu k‖
+in the target expression
+  ‖T w mu k‖ = ‖T w nu k‖ / ‖T w mu k‖ * ‖T w nu k‖
+
+w mu nu : ℝ
+k : ℕ
+⊢ ‖T w mu k‖ = ‖T w nu k‖ / ‖T w mu k‖ * ‖T w nu k‖
+review/MustFail1135h.lean:339:84: error: Type mismatch: After simplification, term
+  hnu
+ has type
+  True
+but is expected to have type
+  1 ≤ |nu|
+review/MustFail1135h.lean:356:54: error: Application type mismatch: The argument
+  hr
+has type
+  ‖T w nu N‖ / ‖T w nu c‖ ≤ t w N / t w c
+but is expected to have type
+  ‖T w nu c‖ / ‖T w nu N‖ ≤ t w c / t w N
+in the application
+  mul_le_mul (mul_le_mul_of_nonneg_left hρ hab) hr
+review/MustFail1135h.lean:365:51: error: Application type mismatch: The argument
+  hmu
+has type
+  |nu| ≤ |mu|
+but is expected to have type
+  |mu| ≤ |nu|
+in the application
+  B2_le_one w mu nu hmu
+review/MustFail1135h.lean:371:4: error: Application type mismatch: The argument
+  B2_le_Plim w (nu + 2) nu ?m.79 c
+has type
+  ‖rho w (nu + 2) nu c‖ ≤ Plim w (nu + 2) nu
+but is expected to have type
+  ‖rho w (nu + 2) nu c‖ ≤ 1
+in the application
+  B3 w nu (nu + 2) p q 1 ?m.68 hp hq hc (B2_le_Plim w (nu + 2) nu ?m.79 c)
+review/MustFail1135h.lean:379:6: error: Application type mismatch: The argument
+  P_le nu hnu
+has type
+  Plim ω (nu + 2) nu ≤ Psup
+but is expected to have type
+  Plim ω (nu + 2) nu ≤ 127000
+in the application
+  LE.le.trans (B2_le_Plim ω (nu + 2) nu ?m.79 c) (P_le nu hnu)
+review/MustFail1135h.lean:384:111: error: unsolved goals
+w lam : ℝ
+m : ℕ
+⊢ ((↑m + 1 / 2) ^ 2 + (lam * w / 2) ^ 2) * ((↑m + 1) ^ 2 + (lam * w / 2) ^ 2) / (↑m + 1) ^ 2 =
+    ((↑m + 1 / 2) ^ 2 + (lam * w / 2) ^ 2) * ((↑m + 1) ^ 2 + (lam * w / 2) ^ 2) / (↑m + 1)
+review/MustFail1135h.lean:391:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖rho 1 3 1 (0 + 1)‖
+in the target expression
+  1 < ‖rho 1 1 3 1‖
+
+h : ‖rho 1 3 1 (0 + 1)‖ = ‖a 1 3 0‖ / ‖a 1 1 0‖
+⊢ 1 < ‖rho 1 1 3 1‖
