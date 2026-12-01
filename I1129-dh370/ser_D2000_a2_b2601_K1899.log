@@ -1,0 +1,41 @@
+ser_clock run start 2026-12-01 09:57:50: D2000.npz K 1899 prec 2601 (dps 782); clock every 50 and at 1299, 1450; stop if the forecast passes 12 h; mpmath 1.3.0 backend python; python 3.14.10; numpy 2.5.4
+  order 0: 0 s on the horizon's clock, 7 s since start; max RSS 0.05 GB; 2026-12-01 09:57:57
+  order 50: 100 s on the horizon's clock, 107 s since start; max RSS 0.07 GB; 2026-12-01 09:59:37
+  order 100: 291 s on the horizon's clock, 298 s since start; max RSS 0.09 GB; 2026-12-01 10:02:48
+  order 150: 509 s on the horizon's clock, 516 s since start; max RSS 0.10 GB; 2026-12-01 10:06:26
+  order 200: 799 s on the horizon's clock, 806 s since start; max RSS 0.12 GB; 2026-12-01 10:11:16
+  order 250: 1149 s on the horizon's clock, 1156 s since start; max RSS 0.14 GB; 2026-12-01 10:17:06
+  order 300: 1585 s on the horizon's clock, 1592 s since start; max RSS 0.16 GB; 2026-12-01 10:24:22
+  order 350: 2039 s on the horizon's clock, 2046 s since start; max RSS 0.17 GB; 2026-12-01 10:31:55
+  order 400: 2562 s on the horizon's clock, 2569 s since start; max RSS 0.19 GB; 2026-12-01 10:40:39
+  order 450: 3162 s on the horizon's clock, 3169 s since start; max RSS 0.21 GB; 2026-12-01 10:50:39
+  order 500: 3848 s on the horizon's clock, 3854 s since start; max RSS 0.23 GB; 2026-12-01 11:02:04
+  order 550: 4565 s on the horizon's clock, 4572 s since start; max RSS 0.24 GB; 2026-12-01 11:14:02
+  order 600: 5333 s on the horizon's clock, 5339 s since start; max RSS 0.26 GB; 2026-12-01 11:26:49
+  order 650: 6252 s on the horizon's clock, 6259 s since start; max RSS 0.28 GB; 2026-12-01 11:42:09
+  order 700: 7125 s on the horizon's clock, 7132 s since start; max RSS 0.30 GB; 2026-12-01 11:56:42
+  order 750: 8164 s on the horizon's clock, 8171 s since start; max RSS 0.32 GB; 2026-12-01 12:14:00
+  order 800: 9209 s on the horizon's clock, 9216 s since start; max RSS 0.33 GB; 2026-12-01 12:31:26
+  order 850: 10295 s on the horizon's clock, 10301 s since start; max RSS 0.35 GB; 2026-12-01 12:49:31
+  order 900: 11453 s on the horizon's clock, 11459 s since start; max RSS 0.37 GB; 2026-12-01 13:08:49
+  order 950: 12686 s on the horizon's clock, 12693 s since start; max RSS 0.39 GB; 2026-12-01 13:29:23
+  order 1000: 13959 s on the horizon's clock, 13966 s since start; max RSS 0.40 GB; 2026-12-01 13:50:36
+  order 1050: 15291 s on the horizon's clock, 15298 s since start; max RSS 0.42 GB; 2026-12-01 14:12:48
+  order 1100: 16693 s on the horizon's clock, 16700 s since start; max RSS 0.44 GB; 2026-12-01 14:36:10
+  order 1150: 18130 s on the horizon's clock, 18137 s since start; max RSS 0.46 GB; 2026-12-01 15:00:07
+  order 1200: 19624 s on the horizon's clock, 19631 s since start; max RSS 0.47 GB; 2026-12-01 15:25:00
+  order 1250: 21149 s on the horizon's clock, 21156 s since start; max RSS 0.49 GB; 2026-12-01 15:50:26
+  order 1299: 22717 s on the horizon's clock, 22724 s since start; max RSS 0.51 GB; 2026-12-01 16:16:34
+  order 1300: 22751 s on the horizon's clock, 22758 s since start; max RSS 0.51 GB; 2026-12-01 16:17:08
+  order 1350: 24415 s on the horizon's clock, 24421 s since start; max RSS 0.53 GB; 2026-12-01 16:44:51
+  order 1400: 26090 s on the horizon's clock, 26096 s since start; max RSS 0.54 GB; 2026-12-01 17:12:46
+  order 1450: 27661 s on the horizon's clock, 27668 s since start; max RSS 0.56 GB; 2026-12-01 17:38:58
+compare: orders 0..1450 against fam_D2000_a2_b2601.npz (dps 782): U equal, V equal, X equal, c equal, G equal; bit for bit: yes; control (one digit changed at order 1450 in U): fired (hash differs)
+forecast for K 1899: two points (1299, 1450): a 3.823 s, b 0.01052 s, 45213 s; least squares over 25 clock points k >= 300: a 1.841 s, b 0.01203 s, 46897 s; start-up 7 s, strings 7 s at 1450 (10 s at K); the larger, 13.03 h from start, against 12 h: STOP, writing orders 0..1450; 2026-12-01 17:39:07
+series to K 1450 (stopped by the forecast): 27677 s; 27677 s since start; max RSS 1.64 GB; 2026-12-01 17:39:07
+  wrote ser_D2000_a2_b2601_K1899_U.npz (33.7 MiB)
+  wrote ser_D2000_a2_b2601_K1899_V.npz (33.7 MiB)
+  wrote ser_D2000_a2_b2601_K1899_X.npz (33.7 MiB)
+  wrote ser_D2000_a2_b2601_K1899_c.npz (33.7 MiB)
+  wrote ser_D2000_a2_b2601_K1899_G.npz (33.7 MiB)
+ser_clock run end 2026-12-01 17:40:02; rc 0

@@ -1,0 +1,18 @@
+ser_clock run start 2026-12-01 09:55:16: D2000.npz K 60 prec 2601 (dps 782); clock every 10 and at 30, 50; stop if the forecast passes 100 h; mpmath 1.3.0 backend python; python 3.14.10; numpy 2.5.4
+  order 0: 0 s on the horizon's clock, 5 s since start; max RSS 0.05 GB; 2026-12-01 09:55:22
+  order 10: 14 s on the horizon's clock, 19 s since start; max RSS 0.05 GB; 2026-12-01 09:55:36
+  order 20: 36 s on the horizon's clock, 42 s since start; max RSS 0.05 GB; 2026-12-01 09:55:58
+  order 30: 60 s on the horizon's clock, 66 s since start; max RSS 0.06 GB; 2026-12-01 09:56:22
+  order 40: 82 s on the horizon's clock, 87 s since start; max RSS 0.06 GB; 2026-12-01 09:56:43
+  order 50: 105 s on the horizon's clock, 110 s since start; max RSS 0.06 GB; 2026-12-01 09:57:07
+compare: orders 0..50 against fam_D2000_a2_b2601.npz (dps 782): U equal, V equal, X equal, c equal, G equal; bit for bit: yes; control (one digit changed at order 50 in U): fired (hash differs)
+forecast for K 60: two points (30, 50): a 1.887 s, b 0.00429 s, 134 s; least squares over 5 clock points k >= 10: a 1.654 s, b 0.00933 s, 138 s; start-up 5 s, strings 0 s at 50 (0 s at K); the larger, 0.04 h from start, against 100 h: continue; 2026-12-01 09:57:07
+  order 60: 131 s on the horizon's clock, 137 s since start; max RSS 0.10 GB; 2026-12-01 09:57:33
+series to K 60: 133 s; 137 s since start; max RSS 0.11 GB; 2026-12-01 09:57:34
+compare (the strings written): orders 0..50: bit for bit yes
+  wrote test/t2_U.npz (1.4 MiB)
+  wrote test/t2_V.npz (1.4 MiB)
+  wrote test/t2_X.npz (1.4 MiB)
+  wrote test/t2_c.npz (1.4 MiB)
+  wrote test/t2_G.npz (1.4 MiB)
+ser_clock run end 2026-12-01 09:57:36; rc 0
