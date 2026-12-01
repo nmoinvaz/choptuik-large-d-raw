@@ -87,3 +87,25 @@ times 2^−113 (assumed, not measured), the worst row keeps about 12 digits.
 
 The ± here: none. Each number is one measured value or difference; the S-part assumes b_0 linear in Δ over 1e-10
 (#1129's B_1 is), and scales the fm0 − ladder difference by #1129's ratio 10^−22.81.
+
+## Check X1: the transform against #1129's direct series (written 2026-12-01 03:23 UTC, before its run)
+
+`b0_direct_cmp.py` compares b_0(a) from the a = 1 series by the transform (as in `b0_real.py`) with the order-N
+coefficient of #1129's series computed directly at that a, y_N^(a)/(1+a)^N. The two share the series code (`ampl.py`)
+but not the transform. Pairs: D 1e3 ladder at a 4 and 8 (`ampl_D1000_ladder_a4_b326_K700`, `_a8_b326_K700`, against
+`ampl_D1000_ladder_b641`) and D 2000 at a 8 (`ampl_D2000_a8_b326`, against `ampl_D2000_b326`).
+
+| Check | Criterion | Control that must fail it |
+|---|---|---|
+| X1 | per field, max over θ of the difference over max over θ of the direct value ≤ 1e-10, at every pair | `--mutate=order`: the direct series' order N−1 in place of N |
+
+X1 results (2026-12-01 03:24–03:27 UTC, `b0_direct_cmp.log`; direct files' blobs 8b4165a6, 7d4feea6, 8df2fc91):
+
+| Pair | log10 rel per field (U V X c G) | Verdict |
+|---|---|---|
+| D 1e3, a 4 | −69.71 −69.71 −70.00 −70.36 −70.00 | PASS |
+| D 1e3, a 8 | −74.75 −74.71 −77.13 −80.67 −77.25 | PASS |
+| D 2000, a 8 | −31.03 −31.03 −32.08 −33.36 −32.08 | PASS |
+| control `--mutate=order` (D 1e3, a 4) | +0.81 … +0.91 | fires (rc 1) |
+
+Runs rc 0, 0, 1. The D 2000 margin is the transform's 51-decade cancellation on 326-bit data.
