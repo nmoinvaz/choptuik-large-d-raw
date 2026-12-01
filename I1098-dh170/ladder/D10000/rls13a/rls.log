@@ -1,0 +1,15 @@
+release_ls from release_ls_h13_D10000.0000_step.npz: D 10000, Delta 1.644930989750304420894905328811697974013, od residual
+    h13 outer 0 (qd Jacobian) starts 20:55:34 UTC
+    nk: preconditioner formed (first use; kfreeze 13, h13 outer 0 target): Jacobian 2761.29 s, QDLu 0.24 s
+    nk h13 outer 0 target: 2 products, |r|/|b| 1.2e-32, 233.33 s
+    h13 outer 0: target |F| 3.66e-48, harmonic-13 step 1.05e-16 (3108 s)
+    nk h13 outer 0 lam 1 inner it 0: |F| 1.38e-16 -> 7.92e-33, 3 products, |dz| 1.4e-16, lam 1, 462.0 s
+    nk h13 outer 0 lam 1 inner it 1: |F| 7.92e-33 -> 1.01e-56, 8 products, |dz| 1.7e-32, lam 1, 1060.2 s
+    h13 outer 0 trial lam 1: inner converged in 2 steps (|F| 1.01e-56), target |F| 1.01e-56 against 3.66e-48 (4861 s)
+  h13 outer 0: target |F| 3.66e-48 -> 1.01e-56, harmonic-13 step 1.05e-16 (full step's dDelta +5.80e-22), lam 1, Delta 1.644930989750304420895485820157657590437 (4860.5 s)
+    h13 outer 1 (qd Jacobian) starts 22:16:34 UTC, predicted end 23:37 UTC (4860 s, the last qd outer step)
+    nk h13 outer 1 target: 9 products, |r|/|b| 4.5e-31, 1059.31 s
+    h13 outer 1: target |F| 1.01e-56, harmonic-13 step 1.35e-35 (1175 s)
+  h13 outer 1: target |F| 1.01e-56, harmonic-13 step 1.35e-35, the step's dDelta +1.67e-41: released
+  h13 nk totals: 4 solves, 22 products, 22 jvp residuals (2582 s), preconditioner solves 0 s, 1 preconditioners formed (2762 s)
+  the full system: qd check max |F| 5.86e-56; held -> full dDelta +5.795e-10; h13's change +5.805e-22

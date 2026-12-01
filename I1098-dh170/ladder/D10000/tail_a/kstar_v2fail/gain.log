@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-large-d-raw-1088a-live/I1098-dh170/ladder/D10000/tail_a/tools/kstar_gain.py", line 25, in <module>
+    z8, meta = load_o(path)
+               ~~~~~~^^^^^^
+  File "/home/nathan/Source/choptuik-nk/hp/octo_corrector.py", line 115, in load_o
+    z = qparts(d["zh"], d["zl"], d["z2"] if "z2" in d else None, d["z3"] if "z3" in d else None)
+               ~^^^^^^
+  File "/home/nathan/Source/choptuik-large-d-1058b/.venv/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 243, in __getitem__
+    raise KeyError(f"{key} is not a file in the archive") from None
+KeyError: 'zh is not a file in the archive'

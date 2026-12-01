@@ -1,0 +1,12 @@
+start 2026-11-29: fastmul7 kernel A for D 10000's h13 and tail; HP /home/nathan/Source/choptuik-nk/hp (16166226), threads 8 20:46:01
+v1 (i1098-d10000) and the old tail waiter (i1098-d10000nk) stopped: inactive inactive  20:46:01
+built hp f91c9c1e: 	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:28.90;	Maximum resident set size (kbytes): 6691672; 20:55:32
+import: /home/nathan/Source/site_A170/hpkernel/__init__.py avx2 /home/nathan/Source/choptuik-large-d-1058b/.venv/lib/python3.14/site-packages/multidouble/__init__.py 20:55:32
+h13 from v1's outer-0 state release_ls_h13_D10000.0000_step.npz (blob f3192842), Newton-Krylov, into rls13a 20:55:33
+rls13a rc 0 (  h13 outer 1: target |F| 1.01e-56, harmonic-13 step 1.35e-35, the step's dDelta +1.67e-41: released) 22:37:52
+tail patch_held rc 0 (check: written harmonics 13-21 vs the fit 3.11e-134 (bar 1e-40), other harmonics moved 4.12e-134 (bar 1e-60)) 22:37:54
+tail rc 0 12:24:37
+kmax_rule rc 0 (c19 -5.063e-32, c21 -3.338e-32, c23 +1.474e-31; |c21|, |c23| at or below the floor 1e-27: r not measured; remainder past h23 at the bar rate 7.76e-33 (information; err_tail is the record's); h23: 0 steps, pending -2.24e-26: kmax 23 suffices) 12:24:37
+kstar rc 3 12:24:37
+job rc 3 12:24:37
+kstar rerun with kstar_stage.sh v3 (raw c62008491) 19:36:15
