@@ -1,0 +1,34 @@
+a1_step h3 start 2026-12-01 10:46:57; kappa 4, p 56, cprec 1024, mutate none, equation full fields, b_0 test off
+fam_D1000_a2_b1302.npz: D 1000, N 499, M 48, a 2, 1302 bits, J 451, Pa 1392, Pfix 1363, Delta from the state agrees with the npz's 17-digit print (rel 9.9e-18); read in 12 s
+residuals formed in 5 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-391.3, G 1e-391.2, C 1e-390.3, A 1e-389.9, AB 1e-388.0
+matrices at 1024 bits in 1 s: A_0 240x499, R 240x1496, b 240x452
+grid: 410 steps, t_0 = 0.050000 t_J, middle point 303 at 0.4985 t_J
+T0 scale: hrun/h_D1000_a2_kc.npz's order N over the base's against kappa 1000000000000000000000000000001: 1e-390.1 relative
+T0 kappa 0 (hrun/h_D1000_a2_k0.npz, J 451): orders < N identical to the base series: yes; log10 max|D_e[k]| over A_0's max|R_e| at k = N-1..N+6:
+    X    -391.1     -0.2      0.2   -390.1   -389.0   -388.0   -387.3   -386.8
+    G    -390.5     -1.8   -389.2   -389.4   -388.2   -387.6   -387.0   -386.2
+    C       0.0   -391.0   -389.5   -389.4   -388.4   -387.7   -386.9   -386.0
+    A       0.0   -389.4   -389.0   -387.9   -387.0   -386.0   -385.8   -384.9
+    AB   -390.9     -0.3      0.0   -389.9   -388.8   -387.9   -386.9   -386.6
+  (a) worst at k = N+4..N+6: 1e-384.9 (<= 1e-300: PASS)
+T0 kappa 1000000000000000000000000000001 (hrun/h_D1000_a2_kc.npz, J 451): orders < N identical to the base series: yes; log10 max|D_e[k]| over A_0's max|R_e| at k = N-1..N+6:
+    X    -391.1     29.8     30.2   -358.7   -358.1   -356.9   -356.2   -355.1
+    G    -390.5     28.2   -359.1   -358.1   -357.2   -356.2   -355.3   -355.0
+    C      30.0   -359.5   -359.0   -357.9   -357.4   -356.4   -355.4   -354.9
+    A      30.0   -358.0   -357.9   -356.8   -355.9   -355.0   -353.9   -353.0
+    AB   -390.9     29.7     30.0   -358.8   -357.8   -356.9   -355.9   -354.9
+  (a) worst at k = N+4..N+6: 1e-353.0 (<= 1e-300: PASS)
+  (b) D(kappa 1000000000000000000000000000001) against (1 - kappa) D(0): 1e-383.0 relative (<= 1e-300: PASS)
+  controls: (b) with kappa (1 + 1e-20) 1e-20.0 (fires); (a) with order N+5 of kappa 0 times 1 + 2^-300, tail 1e-86.7 (fires)
+T0: PASS; controls fire (72 s)
+T1 at t_0 (0.0500 t_J), kappa 0: H's radius 1e-302.6 of |H|; worst over orders 0-10 with F_D X 1e-302.8, G 1e-303.4, C 1e-301.5, A 1e-299.9, AB 1e-301.3: PASS; control A (F = 0) 1e0.0 (fires), control B (F_D (1 + 1e-10)) 1e-6.8 (fires)
+T1 at t_0 (0.0500 t_J), kappa 1000000000000000000000000000001: H's radius 1e-302.7 of |H|; worst over orders 0-10 with F_D X 1e-302.9, G 1e-303.3, C 1e-301.5, A 1e-299.8, AB 1e-301.3: PASS; control A (F = 0) 1e0.0 (fires), control B (F_D (1 + 1e-10)) 1e-6.8 (fires)
+  center t_0: radius 2^-903; 2 s
+T1 at mid (0.4985 t_J), kappa 0: H's radius 1e-255.9 of |H|; worst over orders 0-10 with F_D X 1e-152.6, G 1e-153.4, C 1e-148.5, A 1e-149.0, AB 1e-152.2: PASS; control A (F = 0) 1e-0.6 (fires), control B (F_D (1 + 1e-10)) 1e-10.6 (fires)
+T1 at mid (0.4985 t_J), kappa 1000000000000000000000000000001: H's radius 1e-256.0 of |H|; worst over orders 0-10 with F_D X 1e-152.6, G 1e-153.4, C 1e-148.5, A 1e-149.0, AB 1e-152.2: PASS; control A (F = 0) 1e-0.6 (fires), control B (F_D (1 + 1e-10)) 1e-10.6 (fires)
+  center mid: radius 2^-978; 2 s
+T1 at t_J (1.0000 t_J), kappa 0: H's radius 1e-232.2 of |H|; worst over orders 0-10 with F_D X 1e-16.8, G 1e-17.6, C 1e-12.8, A 1e-13.1, AB 1e-16.2: reported; control A (F = 0) 1e-12.8 (fires), control B (F_D (1 + 1e-10)) 1e-12.8 (fires)
+T1 at t_J (1.0000 t_J), kappa 1000000000000000000000000000001: H's radius 1e-232.3 of |H|; worst over orders 0-10 with F_D X 1e-16.8, G 1e-17.6, C 1e-12.8, A 1e-13.1, AB 1e-16.2: reported; control A (F = 0) 1e-12.8 (fires), control B (F_D (1 + 1e-10)) 1e-12.8 (fires)
+  center t_J: radius 2^-944; 1 s
+T1: PASS; controls at t_0 fire
+H3 on the series (T0, T1 with controls): PASS; 90 s; end 2026-12-01 10:48:46

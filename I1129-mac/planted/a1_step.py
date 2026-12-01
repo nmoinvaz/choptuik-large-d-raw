@@ -26,7 +26,18 @@ b_0's carry (run only; README, "b_0's carry to the join", 2026-12-01 08:04 UTC):
 A_0(t_J) beside them (J_dec). --save=OUT.npz: the join values (A_0, W*, every variant) as decimal strings.
 --m0=X: the series' m_0 for K3 (h_join).
 --gprof=1 (with --hk0): at each report point, g against the series' b_0 H(t) = W*(t) - W*_k0(t), each split at its
-own J, with the hooked split's last term there (where the gap between g and b_0 H opens)."""
+own J, with the hooked split's last term there (where the gap between g and b_0 H opens).
+H3 (README, "H3: the hooked series has a defect", 2026-12-01 10:30 UTC): the hooked series' residual D_kappa in the
+cleared equations (k = N-1..N+6, exact) forces H = W* - W*_kappa: L_E[H] + F_D = 0, F_D formed from D_kappa as F is
+from A_0's residual.
+  a1_step.py h3 AMPL.npz STATE.npz --hk=K0.npz,KC.npz --kap=0,1000000000000000000000000000001 [--json=OUT]
+T0 (the defect: (a) zero to 1e-300 at k = N+4..N+6, (b) D(kc) = (1 - kc) D(0) to 1e-300; controls: kc (1 + 1e-20)
+for (b), order N+5 times 1 + 2^-300 for (a)) and T1 (E1's check on H with F_D at t_0 and mid for both kappa, bar
+1e-40; t_J reported; controls at t_0: F = 0 and F_D (1 + 1e-10) must fail the bar). Exit 0 iff all pass and fire.
+--fd=1 (run, with --hk0): T2, two more variants from g's start, gD forced by F_D of the kappa = 0 series and gDm by
+F_D (1 + 1e-10). Pass: |gD(t_J)| within 0.5 of the series' |H(t_J)| and |gD - H|/|H| <= 1e-20; control: gDm - gD
+within 0.5 of |gD - g| - 10, and gDm fails 1e-20; --gref=X: g must give X within 0.1. In such a run K3 is reported
+only, and T2 takes its place in the exit code."""
 import sys
 import json
 import math
@@ -50,6 +61,8 @@ LIN = opt("lin", "0") == "1"
 B0 = opt("b0", "0") == "1"
 HK0 = opt("hk0", "")
 GPROF = opt("gprof", "0") == "1" and bool(HK0)
+FD = opt("fd", "0") == "1" and bool(HK0)
+DEXTRA = 7
 DST = [x for x in opt("dstart", "").split(",") if x]
 PLANTS = [int(e) for e in opt("plants", "10,20,30").split(",")] if HK0 else []
 L10_2 = math.log10(2)
@@ -209,21 +222,17 @@ def strs(v):
     return np.array([x.mid().str(130, radius=False) for x in v])
 
 
-def residuals(pr):
-    """R_e[k] of the cleared equations at A_0, per node, exactly; keeps k >= N - 1 and checks k in [1, N - 2]"""
-    t0 = time.time()
-    N, M, a, n1, Pa, Ee, Eo = pr.N, pr.M, pr.a, pr.n1, pr.Pa, pr.Ee, pr.Eo
+def cleared(pr, Pl, Pa, L):
+    """coefficients 0..L-1 of the five cleared equations at the fields Pl (fmpz_poly per node, values y 2^Pa), per
+    equation and node, and the scale T_e (coefficient = residual 2^T_e)"""
+    M, a, n1, Ee, Eo = pr.M, pr.a, pr.n1, pr.Ee, pr.Eo
     assert Ee <= 0 and Eo <= 0, (Ee, Eo)
     one = 1 << Pa
     xi, hh, o1, o2 = fmpz_poly([1, a]), fmpz_poly([1, a - 1, -a]), fmpz_poly([1, -1]), fmpz_poly([1, -2, 1])
     TX, TA = max(4 * Pa + 1, Pa - Ee), max(2 * Pa, Pa - Eo)
-    pr.T = T = {"X": TX, "G": 2 * Pa, "C": Pa + 1, "A": TA, "AB": TA}
-    Pl = {f: [fmpz_poly([pr.A0[f][k][i] for k in range(N)]) for i in range(M)] for f in FIELDS}
+    T = {"X": TX, "G": 2 * Pa, "C": Pa + 1, "A": TA, "AB": TA}
     Wp = [xi * Pl["U"][j] + o1 * Pl["V"][j] for j in range(M)]
-    pr.W = W = 3 * N - 1
-    L = N - 1 + W
-    Rq = {e: [] for e in EQS}
-    low = {e: -math.inf for e in EQS}
+    cfs = {e: [] for e in EQS}
     zero = fmpz_poly([])
     for i in range(M):
         U, V, X, c, G = (Pl[f][i] for f in FIELDS)
@@ -241,7 +250,22 @@ def residuals(pr):
                 + (1 + a) * (-xi * G * (U + V) + o1 * V * one - n1 * xi * c * U)) * (1 << (TA - 2 * Pa))
                + (1 + a) * LW * (1 << (TA - (Pa - Eo))))
         for e, p in zip(EQS, (eX, eG, eC, eA, eAB)):
-            cf = coeffs(p, L)
+            cfs[e].append(coeffs(p, L))
+    return cfs, T
+
+
+def residuals(pr):
+    """R_e[k] of the cleared equations at A_0, per node, exactly; keeps k >= N - 1 and checks k in [1, N - 2]"""
+    t0 = time.time()
+    N, M = pr.N, pr.M
+    Pl = {f: [fmpz_poly([pr.A0[f][k][i] for k in range(N)]) for i in range(M)] for f in FIELDS}
+    pr.W = W = 3 * N - 1
+    cfs, pr.T = cleared(pr, Pl, pr.Pa, N - 1 + W)
+    T = pr.T
+    Rq = {e: [] for e in EQS}
+    low = {e: -math.inf for e in EQS}
+    for e in EQS:
+        for cf in cfs[e]:
             for k in range(1, N - 1):
                 if cf[k]:
                     low[e] = max(low[e], lg_int(cf[k]) - T[e] * L10_2 - pr.sc[k])
@@ -250,6 +274,66 @@ def residuals(pr):
     print(f"residuals formed in {time.time() - t0:.0f} s; equation check (reported): max over k in [1, N-2] of "
           "|R_e[k]|/((k+2) max|y_(k+1)|): " + ", ".join(f"{e} 1e{low[e]:.1f}" for e in EQS), flush=True)
     return Rq
+
+
+def amat(rows):
+    """arb_mat whose row r is vals_r 2^-sh_r, for rows [(vals, sh)]"""
+    ent = []
+    for vals, sh in rows:
+        ent.extend(+arb((v, -sh)) for v in vals)
+    return arb_mat(len(rows), len(rows[0][0]), ent)
+
+
+def hooked(path, pr):
+    r = np.load(path)
+    assert float(r["D"]) == pr.D and int(float(r["a"])) == pr.a and r["U"].shape[1] == pr.M, path
+    return r, min(int(r["K"]), r["U"].shape[0] - 1) - pr.N
+
+
+def defect(pr, path, bump=None):
+    """the cleared equations' coefficients k = N-1 .. N+DEXTRA-1 at a series' orders 0..N+DEXTRA (exact for those k),
+    per equation and node, with their scale T_e: a hooked series' defect D_kappa (H3). bump = (k, s): order k of every
+    field times 1 + 2^-s (T0's control)"""
+    r, _ = hooked(path, pr)
+    N, M = pr.N, pr.M
+    Y = {f: r[f] for f in FIELDS}
+    rows = range(N + DEXTRA + 1)
+    Ph = pfix_for(Y, rows, int(r["dps"]))
+    Yh = fix_all(Y, rows, Ph)
+    if bump:
+        kb, sb = bump
+        for f in FIELDS:
+            Yh[f][kb] = [v + (v >> sb) for v in Yh[f][kb]]
+    Pl = {f: [fmpz_poly([Yh[f][k][i] for k in rows]) for i in range(M)] for f in FIELDS}
+    cfs, T = cleared(pr, Pl, Ph, N + DEXTRA)
+    return {e: [cf[N - 1:] for cf in cfs[e]] for e in EQS}, T
+
+
+def dsize(pr, Rq, d, T):
+    """per equation and k = N-1+j: log10 max over nodes |D_e[k]|, relative to max over the same k range and nodes of
+    A_0's |R_e[k]|"""
+    out = {}
+    nk = len(d[EQS[0]][0])
+    for e in EQS:
+        sc = max(lg_int(Rq[e][i][j]) for i in range(pr.M) for j in range(nk)) - pr.T[e] * L10_2
+        out[e] = [max(lg_int(d[e][i][j]) for i in range(pr.M)) - T[e] * L10_2 - sc for j in range(nk)]
+    return out
+
+
+def dmat(d, T):
+    return amat([(d[e][i], T[e]) for e in EQS for i in range(len(d[e]))])
+
+
+def hooked_cb(pr, path):
+    """the hooked series' split b_j as a matrix (rows FIELDS x nodes, entries b 2^-Pf), and its J"""
+    r, Jk = hooked(path, pr)
+    N, M = pr.N, pr.M
+    Y = {f: r[f] for f in FIELDS}
+    rows = list(range(N, N + Jk + 1))
+    Pf = pfix_for(Y, rows, int(r["dps"]))
+    Yr = fix_all(Y, rows, Pf)
+    B, _ = split({f: {N + i: Yr[f][i] for i in range(Jk + 1)} for f in OUTF}, N, Jk)
+    return amat([(B[f][i][: Jk + 1], Pf) for f in FIELDS for i in range(M)]), Jk
 
 
 def build_mats(pr, Rq, cprec):
@@ -312,9 +396,12 @@ def center(pr, tq, p, cprec, cancel=False, wstar=False):
     F = (QT * Gt) * pr.ap1N
     C.A0 = blocks(A0T, FIELDS, M, p + 2)
     C.F = blocks(F, EQS, M, p + 1)
+    C.FD = {}
+    for lab, CQd in getattr(pr, "CQD", {}).items():  # H3: F_D from a hooked series' defect, as F from A_0's residual
+        C.FD[lab] = blocks(((CQd * Smat(tc, CQd.ncols(), p + 1)) * Gt) * pr.ap1N, EQS, M, p + 1)
     # radius check: each (field or equation, order) block, rad <= 2^-280 max |mid|
     worst = -math.inf
-    for dct in (C.A0, C.F):
+    for dct in (C.A0, C.F, *C.FD.values()):
         for g, cols in dct.items():
             for col in cols:
                 mx = lgmax(col)
@@ -363,14 +450,16 @@ class OmMats:
         return self.cache[P]
 
 
-def round_cd(pr, C, P, oms, fmul=None, fzero=False):
-    """the center data rounded to P bits, as midpoints; fzero: F = 0 (the homogeneous equation)"""
+def round_cd(pr, C, P, oms, fmul=None, fzero=False, fsrc=None):
+    """the center data rounded to P bits, as midpoints; fzero: F = 0 (the homogeneous equation); fsrc: F_D of that
+    hooked series in place of F (H3)"""
     ctx.prec = P
     d = Prob()
     rd = lambda x: (+x).mid()  # noqa: E731
     for f in FIELDS:
         setattr(d, f + "0", np.array([[rd(x) for x in col] for col in C.A0[f]], dtype=object))
-    d.F = {e: np.array([[rd(x) for x in col] for col in C.F[e]], dtype=object) for e in EQS}
+    src = C.FD[fsrc] if fsrc else C.F
+    d.F = {e: np.array([[rd(x) for x in col] for col in src[e]], dtype=object) for e in EQS}
     if fmul is not None:
         fm = arb(1) + arb(fmul)
         d.F = {e: np.vectorize(lambda x: (x * fm).mid(), otypes=[object])(d.F[e]) for e in EQS}
@@ -567,6 +656,120 @@ def e1(pr, ts, idx, p, cprec, oms):
     return out, ok_all, fail_all
 
 
+def h3(pr, Rq, ts, idx, p, cprec, oms):
+    """T0 and T1 of the raw README's "H3: the hooked series has a defect" (2026-12-01 10:30 UTC)"""
+    t0all = time.time()
+    paths = opt("hk").split(",")
+    kaps = opt("kap").split(",")
+    assert len(paths) == len(kaps) == 2 and mp.mpf(kaps[0]) == 0, (paths, kaps)
+    N, M = pr.N, pr.M
+    kq = Fraction(kaps[1])  # exact: mp.mpf at the default 15 digits would round 1 + 10^30 to 10^30
+    assert kq.denominator == 1, kaps[1]
+    kc = int(kq)
+    out = {"hk": paths, "kap": kaps}
+    # the hooked file's own scale: order N of each field over the base's, exactly from the stored strings
+    zb, zc = np.load(pr.path), np.load(paths[1])
+    sdev = max(abs(Fraction(str(zc[f][N][i])) / Fraction(str(zb[f][N][i])) / kc - 1)
+               for f in ("U", "V", "X", "c", "G") for i in range(M) if Fraction(str(zb[f][N][i])) != 0)
+    lsd = math.log10(sdev.numerator) - math.log10(sdev.denominator) if sdev else -math.inf  # below float range
+    out["scale_check"] = lsd
+    print(f"T0 scale: {paths[1]}'s order N over the base's against kappa {kaps[1]}: 1e{lsd:.1f} relative", flush=True)
+    if lsd > -100:
+        print("T0 scale: the file's hook is not --kap; give its kappa (README: kappa_c = 1 + 10^30). Not judged.",
+              flush=True)
+        sys.exit(2)
+    # T0
+    base = np.load(pr.path)
+    dd, TT = {}, {}
+    t0 = {}
+    for path, kp in zip(paths, kaps):
+        r, Jk = hooked(path, pr)
+        same = all(np.array_equal(r[f][:N], base[f][:N]) for f in FIELDS)
+        dd[kp], TT[kp] = defect(pr, path)
+        ds = dsize(pr, Rq, dd[kp], TT[kp])
+        a_ = max(max(ds[e][5:8]) for e in EQS)
+        t0[kp] = {"J": Jk, "A0_identical": same, "size": ds, "tail_N4_N6": a_, "pass_a": a_ <= -300}
+        print(f"T0 kappa {kp} ({path}, J {Jk}): orders < N identical to the base series: {'yes' if same else 'NO'}; "
+              f"log10 max|D_e[k]| over A_0's max|R_e| at k = N-1..N+{DEXTRA - 1}:", flush=True)
+        for e in EQS:
+            print(f"    {e:2s} " + " ".join(f"{x:8.1f}" for x in ds[e]), flush=True)
+        print(f"  (a) worst at k = N+4..N+6: 1e{a_:.1f} (<= 1e-300: {'PASS' if a_ <= -300 else 'FAIL'})", flush=True)
+    # (b) exact: D(kc) 2^T0 against (1 - kc) D(0) 2^Tc, relative to max |D(kc)| per equation
+    def prop(dc, Tc, fac):
+        worst = -math.inf
+        for e in EQS:
+            mx = max(lg_int(v) for row in dc[e] for v in row) - Tc[e] * L10_2
+            for row_c, row_0 in zip(dc[e], dd[kaps[0]][e]):
+                for vc, v0 in zip(row_c, row_0):
+                    diff = (vc << TT[kaps[0]][e]) - (fac * v0 << Tc[e])
+                    worst = max(worst, lg_int(diff) - (Tc[e] + TT[kaps[0]][e]) * L10_2 - mx)
+        return worst
+    pb = prop(dd[kaps[1]], TT[kaps[1]], 1 - kc)
+    pbc = prop(dd[kaps[1]], TT[kaps[1]], 1 - kc - kc // 10 ** 20)  # control: kappa_c (1 + 1e-20)
+    dbump, Tbump = defect(pr, paths[0], bump=(N + 5, 300))
+    ab = max(max(dsize(pr, Rq, dbump, Tbump)[e][5:8]) for e in EQS)
+    out["T0"] = {"per_kappa": t0, "b_rel": pb, "pass_b": pb <= -300, "ctl_b_rel": pbc, "ctl_b_fires": pbc > -300,
+                 "ctl_a_tail": ab, "ctl_a_fires": ab > -300}
+    okT0 = all(t["pass_a"] and t["A0_identical"] for t in t0.values()) and pb <= -300
+    ctlT0 = pbc > -300 and ab > -300
+    print(f"  (b) D(kappa {kaps[1]}) against (1 - kappa) D(0): 1e{pb:.1f} relative (<= 1e-300: "
+          f"{'PASS' if pb <= -300 else 'FAIL'})", flush=True)
+    print(f"  controls: (b) with kappa (1 + 1e-20) 1e{pbc:.1f} ({'fires' if pbc > -300 else 'DID NOT FIRE'}); (a) with "
+          f"order N+5 of kappa 0 times 1 + 2^-300, tail 1e{ab:.1f} ({'fires' if ab > -300 else 'DID NOT FIRE'})",
+          flush=True)
+    print(f"T0: {'PASS' if okT0 else 'FAIL'}; controls {'fire' if ctlT0 else 'DO NOT FIRE'} ({time.time() - t0all:.0f} s)",
+          flush=True)
+    # T1
+    ctx.prec = cprec
+    cbk = {}
+    pr.CQD = {}
+    for path, kp in zip(paths, kaps):
+        cbk[kp] = hooked_cb(pr, path)
+        pr.CQD[kp] = dmat(dd[kp], TT[kp])
+    t1 = {}
+    okT1, ctlT1 = True, True
+    for lab, i in idx.items():
+        tq = time.time()
+        C = center(pr, ts[i], p, cprec, wstar=True)
+        tc = arb(ts[i])
+        t1[lab] = {"t_over_tJ": float(ts[i] * (2 + pr.a)), "rad_log2": C.rad}
+        for kp in kaps:
+            CBk, Jk = cbk[kp]
+            ctx.prec = cprec
+            WTk = blocks((CBk * Smat(tc, Jk + 1, 12)) * pr.ap1N, FIELDS, M, 12)
+            H = {f: C.WT[f] - np.array(WTk[f], dtype=object) for f in FIELDS}
+            hrad = max(max(lg(x.rad()) for x in H[f][m]) - lgmax(H[f][m]) for f in FIELDS for m in range(12))
+            w0 = (H["U"][0], H["V"][0], H["c"][0])
+            row = {"H_rad_rel": hrad}
+            for v, kw in (("FD", {"fsrc": kp}), ("F0", {"fzero": True}), ("FDm", {"fsrc": kp, "fmul": "1e-10"})):
+                d = round_cd(pr, C, cprec, oms, **kw)
+                _, res = orders(pr, d, w0, 11, check=H, lin=True)
+                row[v] = {"worst": {e: max(res[e]) for e in EQS}, "per_order": res}
+                row[v]["max"] = max(row[v]["worst"].values())
+            judged = lab in ("t_0", "mid")
+            okp = row["FD"]["max"] <= E1_BAR
+            fa, fb = row["F0"]["max"] > E1_BAR, row["FDm"]["max"] > E1_BAR
+            if judged:
+                okT1 &= okp
+            if lab == "t_0":
+                ctlT1 &= fa and fb
+            row.update({"pass": okp if judged else None, "ctl_A_fires": fa, "ctl_B_fires": fb})
+            t1[lab][kp] = row
+            print(f"T1 at {lab} ({t1[lab]['t_over_tJ']:.4f} t_J), kappa {kp}: H's radius 1e{hrad:.1f} of |H|; worst over "
+                  f"orders 0-10 with F_D " + ", ".join(f"{e} 1e{row['FD']['worst'][e]:.1f}" for e in EQS)
+                  + f": {('PASS' if okp else 'FAIL') if judged else 'reported'}; control A (F = 0) 1e{row['F0']['max']:.1f}"
+                  f" ({'fires' if fa else 'no fire'}), control B (F_D (1 + 1e-10)) 1e{row['FDm']['max']:.1f} "
+                  f"({'fires' if fb else 'no fire'})", flush=True)
+        print(f"  center {lab}: radius 2^{C.rad:.0f}; {time.time() - tq:.0f} s", flush=True)
+    out["T1"] = {"points": t1, "pass": okT1, "controls_fire": ctlT1}
+    print(f"T1: {'PASS' if okT1 else 'FAIL'}; controls at t_0 {'fire' if ctlT1 else 'DO NOT FIRE'}", flush=True)
+    ok = okT0 and ctlT0 and okT1 and ctlT1
+    out["pass"] = ok
+    print(f"H3 on the series (T0, T1 with controls): {'PASS' if ok else 'FAIL'}; {time.time() - t0all:.0f} s; end {utc()}",
+          flush=True)
+    return out, ok
+
+
 def main():
     mode = sys.argv[1]
     path, statep = sys.argv[2], sys.argv[3]
@@ -578,6 +781,13 @@ def main():
     pr = load(path, statep, opt("mob", MOBDEF))
     Rq = residuals(pr)
     build_mats(pr, Rq, cprec)
+    if FD and mode == "run":
+        ctx.prec = cprec
+        dk0, Tk0 = defect(pr, HK0)
+        pr.CQD = {"k0": dmat(dk0, Tk0)}
+        ds = dsize(pr, Rq, dk0, Tk0)
+        print(f"H3 forcing F_D from {HK0}'s defect, k = N-1..N+{DEXTRA - 1} (log10 max|D_e[k]| over A_0's max|R_e|): "
+              + "; ".join(f"{e} " + " ".join(f"{x:.0f}" for x in ds[e]) for e in EQS), flush=True)
     ts, sf = grid(pr, kappa)
     n = len(ts) - 1
     imid = min(range(n + 1), key=lambda i: abs(sf[i] - 0.5))
@@ -585,6 +795,12 @@ def main():
     oms = OmMats(pr)
     out = {"src": path, "D": pr.D, "N": pr.N, "M": pr.M, "a": pr.a, "prec": pr.prec, "J": pr.J, "kappa": kappa, "p": p,
            "cprec": cprec, "steps": n, "mutate": MUT, "lin": LIN, "b0": B0, "delta_match": pr.delta_match, "delta_rel": pr.delta_rel, "eq_check_low": pr.low}
+    if mode == "h3":
+        res, ok = h3(pr, Rq, ts, {"t_0": 0, "mid": imid, "t_J": n}, p, cprec, oms)
+        out["h3"] = res
+        if opt("json"):
+            json.dump(out, open(opt("json"), "w"), indent=1, default=str)
+        return 0 if ok else 1
     E1, ok1, fail1 = e1(pr, ts, {"t_0": 0, "mid": imid, "t_J": n}, p, cprec, oms)
     out["E1"] = E1
     if mode == "e1":
@@ -623,6 +839,9 @@ def main():
         cinfo.update({"hk0": HK0, "J_k0": Jk0, "last_k0_t0": lk0})
         var.update({"g": (212, None, None, True), "g160": (160, None, None, True)})
         bases["g"] = bases["g160"] = g0
+        if FD:  # T2: g's start, forced by F_D (H3) and by F_D (1 + 1e-10)
+            var.update({"gD": (212, None, None, "D"), "gDm": (212, "1e-10", None, "D")})
+            bases["gD"] = bases["gDm"] = g0
         for e in PLANTS:
             var[f"p{e}"] = (212, None, None, False)
             bases[f"p{e}"] = {f: ws0[f] + arb(10) ** -e * g0[f] for f in OUTF}
@@ -675,10 +894,10 @@ def main():
         dc, cur = {}, {}
         for k, (P, fm, kk, hom) in var.items():
             if (P, fm, hom) not in dc:
-                dc[(P, fm, hom)] = round_cd(pr, C, P, oms, fm, fzero=hom)
+                dc[(P, fm, hom)] = round_cd(pr, C, P, oms, fm, fzero=hom is True, fsrc="k0" if hom == "D" else None)
             d = dc[(P, fm, hom)]
             nord = p if i < n else 1
-            ser, _ = orders(pr, d, state[k], nord, lin=LIN or hom)
+            ser, _ = orders(pr, d, state[k], nord, lin=LIN or bool(hom))
             if ws is not None:
                 ctx.prec = P
                 vals = {"U": state[k][0], "V": state[k][1], "Q": state[k][0] - state[k][1], "X": ser["x"][0],
@@ -700,9 +919,13 @@ def main():
             gp = {"i": i, "t_over_tJ": sf[i], "g": max(lgmax(cur["g"][f]) - lgmax(ws[f]) for f in OUTF),
                   "b0H": max(lgmax(gsi[f]) - lgmax(ws[f]) for f in OUTF),
                   "rel": max(lgmax(cur["g"][f] - gsi[f]) - lgmax(gsi[f]) for f in OUTF), "last_k0": lk0i}
+            if FD:
+                gp["gD"] = max(lgmax(cur["gD"][f]) - lgmax(ws[f]) for f in OUTF)
+                gp["rel_gD"] = max(lgmax(cur["gD"][f] - gsi[f]) - lgmax(gsi[f]) for f in OUTF)
             gprof.append(gp)
             print(f"  g at {sf[i]:.3f} t_J (log10 over |W*|): g {gp['g']:.2f}, series' b_0 H {gp['b0H']:.2f}, relative "
-                  f"difference {gp['rel']:.2f}; hooked split's last term {lk0i:.1f}", flush=True)
+                  f"difference {gp['rel']:.2f}" + (f"; gD {gp['gD']:.2f}, relative difference {gp['rel_gD']:.2f}"
+                                                  if FD else "") + f"; hooked split's last term {lk0i:.1f}", flush=True)
         if ws is not None and B0:
             ctx.prec = cprec
             for k in ("k0", "k2", "kc"):
@@ -749,6 +972,12 @@ def main():
                     gs = {f: ws[f] - wk0J[f] for f in OUTF}
                     cy["K3"] = {"m0_series": rel(gs), "rel_diff": max(lgmax(cur["g"][f] - gs[f]) - lgmax(gs[f])
                                                                     for f in OUTF), "last_k0_tJ": lk0J}
+                    if FD:
+                        rd = lambda x: max(lgmax(x[f] - gs[f]) - lgmax(gs[f]) for f in OUTF)  # noqa: E731
+                        cy["T2"] = {"m0_gD": rel(cur["gD"]), "m0_series": rel(gs), "rel_diff": rd(cur["gD"]),
+                                    "g_rel": rel({f: cur["gD"][f] - cur["g"][f] for f in OUTF}),
+                                    "ctl_move": rel({f: cur["gDm"][f] - cur["gD"][f] for f in OUTF}),
+                                    "ctl_rel_diff": rd(cur["gDm"])}
             if DST:
                 A0ref = a0_at(pr.path, pr, ts[n], cprec)
                 cy["a0_self"] = rel({f: A0ref[f] - A0J[f] for f in OUTF})
@@ -870,6 +1099,31 @@ def main():
                 print(f"K3: not available (hooked J {cinfo['J_k0']} < J {pr.J})", flush=True)
             print(f"C1: {'PASS' if c1 else 'FAIL'}", flush=True)
             okc = c1 and k3
+            if FD:
+                t2 = cy.get("T2")
+                if t2 is None:
+                    print(f"T2: not available (hooked J {cinfo['J_k0']} < J {pr.J})", flush=True)
+                    okc = False
+                else:
+                    pa = abs(t2["m0_gD"] - t2["m0_series"]) <= 0.5
+                    pb = t2["rel_diff"] <= -20
+                    ca = abs(t2["ctl_move"] - (t2["g_rel"] - 10)) <= 0.5
+                    cb = t2["ctl_rel_diff"] > -20
+                    gref = float(opt("gref")) if opt("gref") else None
+                    pg = None if gref is None else abs(m0s - gref) <= 0.1
+                    t2.update({"pass_m0": pa, "pass_rel": pb, "ctl_move_ok": ca, "ctl_fires": cb, "g_ref": gref,
+                               "g_ref_ok": pg, "pass": pa and pb and ca and cb and pg is not False})
+                    print(f"T2 (H3 in the stepper): |gD(t_J)| {t2['m0_gD']:.2f} against the series' "
+                          f"{t2['m0_series']:.2f} (within 0.5: {'yes' if pa else 'NO'}); |gD - H|/|H| at t_J "
+                          f"1e{t2['rel_diff']:.1f} (<= 1e-20: {'yes' if pb else 'NO'})", flush=True)
+                    print(f"T2 control: gDm - gD {t2['ctl_move']:.2f}, |gD - g| - 10 = {t2['g_rel'] - 10:.2f} (within "
+                          f"0.5: {'yes' if ca else 'NO'}); gDm against H 1e{t2['ctl_rel_diff']:.1f} (fails 1e-20, as "
+                          f"required: {'yes' if cb else 'NO'})" + ("" if gref is None else
+                          f"; g {m0s:.2f} against the earlier {gref:.2f} (within 0.1: {'yes' if pg else 'NO'})"),
+                          flush=True)
+                    print(f"T2: {'PASS' if t2['pass'] else 'FAIL'} (K3 above is reported only in an H3 run)",
+                          flush=True)
+                    okc = c1 and t2["pass"]
         if DST:
             print(f"A_0(t_J): center data against the exact sum 1e{cy['a0_self']:.1f}", flush=True)
             for k, dv in cy["d"].items():

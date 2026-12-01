@@ -1,0 +1,10 @@
+a1_step run start 2026-12-01 10:49:30; kappa 4, p 56, cprec 1024, mutate none, equation band 1 linear (L_E), b_0 test off
+fam_D250_a2_b641.npz: D 250, N 124, M 32, a 2, 641 bits, J 376, Pa 724, Pfix 702, Delta from the state agrees with the npz's 17-digit print (rel 8.0e-17); read in 3 s
+residuals formed in 0 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-192.2, G 1e-192.1, C 1e-191.4, A 1e-190.8, AB 1e-189.8
+matrices at 1024 bits in 0 s: A_0 160x124, R 160x371, b 160x377
+H3 forcing F_D from hrun/h_D250_a2_k0.npz's defect, k = N-1..N+6 (log10 max|D_e[k]| over A_0's max|R_e|): X -192 -1 -0 -190 -189 -187 -186 -185; G -193 -2 -193 -192 -190 -189 -188 -186; C -0 -191 -191 -191 -190 -189 -187 -186; A -1 -191 -189 -188 -186 -185 -184 -182; AB -191 -0 0 -188 -187 -185 -184 -183
+grid: 103 steps, t_0 = 0.050000 t_J, middle point 76 at 0.4970 t_J
+E1 at t_0 (t = 0.0500 t_J): worst over orders 0-10 X 1e-184.0, G 1e-183.5, C 1e-184.2, A 1e-181.4, AB 1e-180.0; center radius 2^-780; input cancellation A_0 0.0 (order 0), 1.3 (max), Q 0.0, 1.3: PASS (1 s)
+E1 at mid (t = 0.4970 t_J): worst over orders 0-10 X 1e-71.8, G 1e-71.0, C 1e-184.7, A 1e-70.0, AB 1e-69.5; center radius 2^-952; input cancellation A_0 0.3 (order 0), 12.5 (max), Q 0.2, 12.4: PASS (1 s)
+E1 at t_J (t = 1.0000 t_J): worst over orders 0-10 X 1e-36.5, G 1e-38.2, C 1e-65.9, A 1e-35.8, AB 1e-35.3; center radius 2^-998; input cancellation A_0 0.7 (order 0), 12.2 (max), Q 0.5, 12.7: FAIL (0 s)
+E1 FAILED: the stepper does not run

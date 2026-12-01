@@ -1755,3 +1755,140 @@ plants 10 ε while predicting ε, and the check must fail (exit 0 iff it does).
 
 Reported: loss(P) per D for each P, the precision each D needs, and the trend of the loss with D. Not judged: the loss
 at D 4000 and beyond. A trend from three D is reported as a trend only.
+
+### H3: the hooked series has a defect, so g is the wrong comparison (written 2026-12-01 10:30 UTC, before any H3 run; κ = 1 of the grid test still running)
+
+The K3 comparison assumes that H = W* − W*_κ, the change of the split when order N is hooked, solves band 1's
+homogeneous equation L_E[H] = 0, as g does. It does not, if the hooked series is not a solution of the equations:
+- L_N, the matrix that gives order N from the order N − 1 equations, has cond 58.2 at D 1e3 and 38.8 at D 250
+  (`hrun/hj_*.log`). So order N is determined, not free.
+- The hook (`hrun/h_*_k*.log`: "order N scaled by κ; q_k and c_(k+1) recomputed") sets order N to κ times its value in
+  every field and recomputes the orders above it. Each equation that would have fixed order N is then off by (1 − κ)
+  times what order N cancels in it: the derivative equations (C, A, A+B) at order N − 1 and the algebraic ones (X, G)
+  at order N. Multiplying by the equations' polynomial factors (1 + at, h, …) spreads this over a few orders.
+- Call D_κ the hooked series' residual in the cleared equations of `a1_step.py`, and F_D its forcing, formed from D_κ
+  exactly as F is formed from A_0's residual. Then L_E[W*] + F = 0 and L_E[W*_κ] + F − F_D = 0, so
+
+      L_E[H] + F_D = 0.        (H3)
+
+- g solves L_E[g] = 0 from H(t_0). So g − H is the response to F_D, and the 12.35 decades between g(t_J) and H(t_J)
+  would be that response. K3 compares two different quantities.
+
+What it would mean for the carry. A start error along H(t_0), such as an error in b_0 carried into W*(t_0), travels
+through the stepper homogeneously, so g (m_0^step) is the right sensitivity for the stepper route, and the series'
+H(t_J) is not. K3 would be replaced by T2 below.
+
+Tests, D 1e3 and D 250, with the κ = 0 and κ = 10^30 hooked series (`hrun/h_D{1000,250}_a2_k{0,c}.npz`):
+- **T0, the defect.** D_κ in the cleared equations at orders N − 1 to N + 6, computed exactly from each hooked series
+  (orders 0 to N + 7, the same fixed-point code as A_0's residual). Pass: (a) D_κ is at rounding level (≤ 1e-300 of
+  A_0's residual at the same equation) at orders N + 4 to N + 6, where the recurrence holds; (b) D at κ = 10^30 equals
+  (1 − 10^30) times D at κ = 0 to 1e-300 relative. Reported: which orders carry D, and its size against F's.
+- **T1, H3 on the series.** E1's check (orders 0–10 of the local Taylor series at a center, `orders(check=...)`,
+  linear L_E) applied to H = W* − W*_κ with forcing F_D, at t_0 and at the middle point, for κ = 0 and κ = 10^30.
+  Pass: worst relative residual ≤ 1e-40 (E1's bar) at both points for both κ. Reported only: t_J, where H's own
+  truncation is about 1e-31 of H at D 1e3 (h_join's last20 −69.8 against m −38.3).
+  - Control A, K3's premise: H with F = 0 must fail the bar at t_0.
+  - Control B: H with F_D (1 + 1e-10) must fail the bar at t_0. Its value is reported (expected near 1e-10).
+- **T2, H3 in the stepper.** The step_ref run (`--lin=1 --hk0=... --plants=10`, κ 4 grid, 212 bits) with two more
+  variants from g's start H(t_0): gD, forced by F_D at κ = 0, and gDm, forced by F_D (1 + 1e-10). With `--gprof=1`
+  for the profile from t_0 to t_J. D 250 runs first as the pilot.
+  - Pass: |gD(t_J)| within 0.5 of the series' m_0 (this run's K3 value), and |gD − H|/|H| at t_J ≤ 1e-20.
+  - Control: gDm − gD within 0.5 of |gD − g| − 10 at t_J, and gDm fails the 1e-20 agreement.
+  - g itself must give the earlier m_0^step (−25.99 at D 1e3) within 0.1.
+
+H3 holds if T0, T1 and T2 pass with their controls firing. Then K3 is void and T2 takes its place, the carry
+measure keeps m_0^step from g, and the b_0 accuracy the stepper needs is f_P eps_b0 ≤ 10^(−64 − m_0^step). Any other
+outcome is reported, not judged.
+
+#### H3 on the series: results (T0, T1), written 2026-12-01 10:59 UTC
+
+Two corrections to the criteria above, made before D 1e3's run and reported here:
+- **κ_c is 1 + 10^30, not 10^30.** The hooked control files are the ones of the hook section above ("the control
+  κ = 1 + 10^30"), and their order N is (1 + 10^30) times the base's to 1e-191.1 (D 250). The H3 text's "10^30" was a
+  slip. T0 (b)'s factor is (1 − κ_c) = −10^30 for these files. `a1_step.py h3` now reads κ exactly (`Fraction`; mpmath
+  at 15 digits rounds 1 + 10^30 to 10^30) and checks it against the file's own scale; it exits 2 without judging when
+  they differ by more than 1e-100. Control: `--kap=0,1e30` on the D 250 files exits 2 (scale 1e-30.0;
+  `carry/h3_D250_guardctl.log`).
+- **T0's 1e-300 bars cannot be met at D 250.** The D 250 series has 641 bits (193 digits); its own equation check is
+  1e-190 to 1e-192. The bars were written with D 1e3's 1302 bits in mind. D 250's T0 is reported, and T0 is judged at
+  D 1e3 only.
+
+D 250 (`carry/h3_D250.log`, `--kap=0,1e30`, as first run; `carry/h3_D250_kc1.log`, the files' κ; 12 s each):
+- T0: orders < N identical for both κ. The defect sits only at C and A at k = N − 1, X at N and N + 1, G at N, and
+  A+B at N and N + 1; every other (e, k) in N − 1..N + 6 is at the series' rounding (≤ 1e-182 for κ 0).
+  - (a) tail at k = N + 4..N + 6: κ 0 1e-182.0, κ_c 1e-152.0 (30 decades higher: κ_c's orders above N are 10^30
+    larger). FAIL against 1e-300; the 193-digit floor.
+  - (b) with κ_c = 10^30 (first run): 1e-30.0, FAIL; with the files' κ_c = 1 + 10^30: 1e-180.9, FAIL against 1e-300;
+    the floor. Controls fire: (b) at κ_c (1 + 1e-20) 1e-20.0; (a) with order N + 5 times 1 + 2^-300, 1e-82.9.
+- T1, worst relative residual over orders 0–10 with F_D:
+
+  | point | κ 0 | κ_c | control A (F = 0) | control B (F_D (1 + 1e-10)) |
+  |---|---|---|---|---|
+  | t_0 | 1e-180.3 | 1e-149.8 | 1e0.0 | 1e-2.7 |
+  | mid | 1e-56.9 | 1e-26.9 (FAIL) | 1e-0.0 | 1e-8.8 |
+  | t_J (reported) | 1e-9.5 | 1e0.2 | 1e-1.6 (κ 0) | 1e-9.5 (κ 0) |
+
+  κ 0 passes T1 at both points; κ_c fails at mid. Control B at t_0 is 1e-2.7, not near 1e-10 as written: F_D's
+  terms cancel about 7 decades in H's equation at t_0. It fires.
+
+Why κ_c fails at mid, and what t_J's 1e-9.5 is (diagnostic, `h3_probe3.py`, `carry/h3_probe3_D250.log`): each split
+in band 1's full equations (`lin=False`) against the linear L_E (`lin=True`), worst over orders 0–10:
+
+| split, forcing | t_0 full | t_0 L_E | mid full | mid L_E | t_J full | t_J L_E |
+|---|---|---|---|---|---|---|
+| W*, F | 1e-181.5 | 1e-180.0 | 1e-184.6 | 1e-69.5 | 1e-65.8 | 1e-35.3 |
+| W*_0, F − F_D(0) | 1e-189.0 | 1e-182.0 | 1e-149.1 | 1e-56.5 | 1e-34.8 | 1e-9.5 |
+| W*_c, F − F_D(c) | 1e-189.4 | 1e-149.8 | 1e-90.3 | 1e-26.9 | 1e0.3 | 1e0.2 |
+| control: W*_0, F only | 1e0.0 | | 1e-0.0 | | 1e-1.6 | |
+
+- **The defect identity holds in the full equations:** W*_κ solves them with F − F_D to the series' rounding at t_0 for
+  both κ, and to 1e-149 at mid for κ 0. Without F_D (the control) it fails at O(1).
+- **L_E drops the terms quadratic in W,** and these grow toward t_J: W* itself fits L_E only to 1e-69.5 at mid and
+  1e-35.3 at t_J at D 250 (full: 1e-184.6 and 1e-65.8).
+- In T1's check of H, the omitted terms are the cross term between W* and H, whose ratio to L_E[H] does not depend on
+  κ, and H's own quadratic term, whose ratio grows as |κ − 1|. At D 250 mid κ_c sits 30.0 decades above κ 0, so H's
+  quadratic term limits both there, and κ_c's 10^30 makes it fail. The D 1e3 run below separates the two.
+
+D 1e3 (`carry/h3_D1000.log`, `.json`, the files' κ_c; 90 s): **T0 and T1 PASS, controls fire.**
+- Scale check: the κ_c file's order N is (1 + 10^30) times the base's to 1e-390.1.
+- T0: orders < N identical; the same (e, k) carry the defect as at D 250. (a) tail at N + 4..N + 6: κ 0 1e-384.9,
+  κ_c 1e-353.0; (b) 1e-383.0. Controls: (b) at κ_c (1 + 1e-20) 1e-20.0; (a) with 1 + 2^-300 at N + 5, 1e-86.7.
+- T1, worst relative residual over orders 0–10 with F_D, the same for κ 0 and κ_c to 0.1 decade:
+
+  | point | κ 0 and κ_c | control A (F = 0) | control B (F_D (1 + 1e-10)) | H's radius |
+  |---|---|---|---|---|
+  | t_0 | 1e-299.9 | 1e0.0 | 1e-6.8 | 1e-302.6 |
+  | mid | 1e-148.5 | 1e-0.6 | 1e-10.6 | 1e-255.9 |
+  | t_J (reported) | 1e-12.8 | 1e-12.8 | 1e-12.8 | 1e-232.2 |
+
+- κ-independence means H's quadratic term is below these at D 1e3, and what remains (mid 1e-148.5, t_J 1e-12.8) is
+  linear in H: the cross term L_E omits, or H's truncation at J 451 (both scale with H). At t_J the controls do not
+  separate from the check (1e-12.8 each), so T1 says nothing at t_J. Control B at t_0 is 1e-6.8, not near 1e-10, as at
+  D 250.
+
+What this leaves for T2: g and gD are stepped in L_E. If the cross term matters between mid and t_J, gD cannot match H
+there however F_D is handled, and T2 fails on |gD − H|/|H|.
+
+#### T2 pilot at D 250 (written 2026-12-01 10:59 UTC)
+
+- The first run stopped at E1's gate: E1 at t_J in L_E is 1e-35.3 against the 1e-40 bar (`carry/t2_D250_e1gate.log`),
+  as recorded before for D 250 with `--lin=1`. The pilot was rerun with `--e1gate=0`, so E1 is reported only and the
+  run's exit code is 1 by construction. Log `carry/t2_D250.log`, JSON `carry/t2_D250.json`, 304 s, end 10:55:01.
+  E2 at t_J fails (23.67 at 212 bits; the 160-bit value 21.39 is not within 2, so it is void). E3 (96.09) and E4
+  (61.77) pass. There is no `--gref` at D 250.
+- **T2 passes at D 250.** |gD(t_J)| is −22.43 against the series' −22.43, and |gD − H|/|H| at t_J is 1e-24.5
+  (bar 1e-20). The control fires: gDm − gD is −30.37 against |gD − g| − 10 = −30.37, and gDm against H is 1e-7.6.
+- g alone gives m_0^step −20.37, 2.06 decades above the series' −22.43 (g against b_0 H at t_J: 1e2.4). So at D 250
+  H3 accounts for the gap between g and H in the stepper too. The gap is 12.35 decades at D 1e3 (−25.99 against
+  −38.34). T2 at D 1e3 decides H3 there (`jobC5.sh`, after jobC4's κ 1, with `--gref=-25.99` and `--save`).
+- Profile of log10 |gD − H|/|H| from t_0 to t_J: −63.1 at 0.05 t_J, −58.5 to −58.9 from 0.1 to 0.6 t_J, then −48.5
+  at 0.71, −39.7 at 0.81, −32.8 at 0.89 and −24.5 at t_J. The rise past 0.6 t_J is reported, not explained. It lies
+  where E1 in L_E falls toward its 1e-35.3 at t_J.
+
+#### b_0's carry at D 1e3 after T2 (written 2026-12-01 10:59 UTC, before the runs)
+
+- K1 keeps m_0^step from g, as written at 10:30. A start error enters the stepper without F_D, so the stepper carries
+  it as it carries g. |gD| is the size of b_0's own contribution at the join, not the gain on a start error.
+- `jobC6.sh` waits for jobC5. If T2 passes at D 1e3 (jobC5's exit code 0), it runs the 425-, 106- and 213-bit
+  steppers with `--save`, then `carry_join.py` without `--m0` (K3 is void), with both controls (`--mutate=dd` and
+  `--mutate=plant`). If T2 fails, the carry is not judged.
