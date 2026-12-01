@@ -1,0 +1,17 @@
+# I1135-mac: Lean 4 proofs of the math paper's results, build and review logs
+
+Machine: Mac (Apple M5, macOS 27.0.1). Lean 4.34.1, Mathlib v4.34.1. Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1135
+
+## row6/ (FORMAL.md row 6: Proposition 1 and Lemma B1(M))
+
+Logs of the checks of `lean/DSS/Proposition1.lean` at choptuik-large-d commit d24790ad (branch wip/i1135-lean-paper),
+run from `lean/`:
+
+- `build.log`: `lake build DSS`, exit 0.
+- `mustfail1135.log`: `lake env lean review/MustFail1135.lean`, exit 1 with 23 errors (13 mutated statements), none
+  an unknown name.
+- `axioms1135.log`: `lake env lean review/Axioms1135.lean`, exit 0; 218 theorems, 210 on propext, Classical.choice and
+  Quot.sound, 8 on propext and Quot.sound.
+- `ci_review.log`: main's `lean/review/ci_review.py` (5381c8ca) over every review file, exit 0, every control caught.
+- `check_numbers.log`: `check_numbers.py --selftest` after the FORMAL.md edit, exit 0.
+- `versions.txt`: the time, commit, toolchain and Mathlib revision.

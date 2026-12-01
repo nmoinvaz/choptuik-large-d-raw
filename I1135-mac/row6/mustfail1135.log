@@ -1,0 +1,292 @@
+review/MustFail1135.lean:38:45: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b - c ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+  a - c ≤ 0
+where
+ a := ↑k
+ b := ↑m
+ c := ↑m'
+review/MustFail1135.lean:53:49: error: Application type mismatch: The argument
+  ih
+has type
+  ∀ m < N, v m = w (m + 1) m
+but is expected to have type
+  ∀ m ≤ N, v m = w (m + 1) m
+in the application
+  hΦ v (fun m => w (m + 1) m) N ih
+review/MustFail1135.lean:68:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  scP (fun j => -(↑j)⁻¹) (-xD g)
+in the target expression
+  scP (fun j => -(↑j)⁻¹) (xD g) - C (eval 1 (scP (fun j => -(↑j)⁻¹) (xD g))) = g
+
+𝕜 : Type u_1
+R : Type u_2
+inst✝³ : Field 𝕜
+inst✝² : CommRing R
+inst✝¹ : Algebra 𝕜 R
+inst✝ : CharZero 𝕜
+g : R[X]
+h : eval 1 g = 0
+hA : scP (fun j => -(↑j)⁻¹) (-xD g) = g - C (g.coeff 0)
+⊢ scP (fun j => -(↑j)⁻¹) (xD g) - C (eval 1 (scP (fun j => -(↑j)⁻¹) (xD g))) = g
+review/MustFail1135.lean:81:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a • ?y - ?y
+in the target expression
+  (↑j - 1)⁻¹ • (↑j • q.coeff j + q.coeff j) = q.coeff j
+
+case neg
+𝕜 : Type u_1
+R : Type u_2
+inst✝³ : Field 𝕜
+inst✝² : CommRing R
+inst✝¹ : Algebra 𝕜 R
+inst✝ : CharZero 𝕜
+K : R
+q : R[X]
+h : q.coeff 1 = K
+j : ℕ
+hj : ¬j = 1
+hj' : ↑j - 1 ≠ 0
+⊢ (↑j - 1)⁻¹ • (↑j • q.coeff j + q.coeff j) = q.coeff j
+review/MustFail1135.lean:75:39: warning: This simp argument is unused:
+  coeff_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Ip, coeff_add, coeff_scP, coeff_xD, coeff_C_mul_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135.lean:91:4: error: unsolved goals
+case pos
+R : Type u_2
+inst✝ : CommRing R
+j : ℕ
+a : R
+h2 : j = j
+⊢ a * (-1) ^ j = -(a * (-1) ^ j)
+review/MustFail1135.lean:105:19: error: Application type mismatch: The argument
+  ofU_sol A hA hu
+has type
+  A.Sol (A.ofU u)
+but is expected to have type
+  (fun Q => A.Sol Q ∧ Q.G 1 = 0) (A.ofU u)
+in the application
+  And.intro (ofU_sol A hA hu)
+review/MustFail1135.lean:106:18: error: Application type mismatch: The argument
+  hQ.left
+has type
+  A.Sol Q
+but is expected to have type
+  A.Ansatz ?m.79
+in the application
+  ofU_toU A hQ.left
+review/MustFail1135.lean:103:89: error: unsolved goals
+𝕜 : Type u_1
+R : Type u_2
+inst✝³ : Field 𝕜
+inst✝² : CommRing R
+inst✝¹ : Algebra 𝕜 R
+A : Data 𝕜 R
+inst✝ : CharZero 𝕜
+hA : A.Proj
+u : ℕ → U R
+hu : A.Φ u = u
+huniq : ∀ (y : ℕ → U R), (fun u => A.Φ u = u) y → y = u
+Q : Seqs R
+hQ : (fun Q => A.Sol Q ∧ Q.G 1 = 0) Q
+⊢ Q = A.ofU u
+review/MustFail1135.lean:116:6: error: 'show' tactic failed, pattern
+  (coeff 0) j ∈ H 1
+is not definitionally equal to target
+  ((A.ofU u).S 0).coeff j ∈ H 0
+review/MustFail1135.lean:117:72: error: Type mismatch
+  this
+has type
+  (u k).2.2.1.coeff j ∈ H 1
+but is expected to have type
+  ((A.ofU u).S (k + 1)).coeff j ∈ H 0
+review/MustFail1135.lean:137:4: error: Type mismatch
+  ((hQ.right.right.right (k + 1) (Decidable.byContradiction fun a => wrong_sol_even_S._proof_1_1 k a)).left j h).left
+has type
+  j % 2 = 0
+but is expected to have type
+  j % 2 = 1
+review/MustFail1135.lean:144:6: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+review/MustFail1135.lean:147:6: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+review/MustFail1135.lean:148:6: error: Type mismatch
+  ((hQ.right.right.right (k + 1) (Decidable.byContradiction fun a => wrong_sol_odd_D._proof_1_1 k a)).right.left j
+      ?m.130).left
+has type
+  j % 2 = 1
+but is expected to have type
+  j % 2 = 0
+review/MustFail1135.lean:155:70: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?p - ?q).coeff ?n
+in the target expression
+  2⁻¹ • ((-1) ^ j * ((Q.S k).coeff j + (Q.D k).coeff j)) = 2⁻¹ • ((Q.S k).coeff j + (Q.D k).coeff j)
+
+𝕜 : Type u_1
+R : Type u_2
+inst✝² : Field 𝕜
+inst✝¹ : CommRing R
+inst✝ : Algebra 𝕜 R
+A : Data 𝕜 R
+Q : Seqs R
+hQ : A.Sol Q
+k j : ℕ
+⊢ 2⁻¹ • ((-1) ^ j * ((Q.S k).coeff j + (Q.D k).coeff j)) = 2⁻¹ • ((Q.S k).coeff j + (Q.D k).coeff j)
+review/MustFail1135.lean:204:14: error: ring failed, ring expressions not equal
+𝕜 : Type u_1
+R : Type u_2
+inst✝³ : Field 𝕜
+inst✝² : CommRing R
+inst✝¹ : Algebra 𝕜 R
+A : Data 𝕜 R
+inst✝ : CharZero 𝕜
+Q : Seqs R
+hP : Seqs.Pf 𝕜 Q = 2⁻¹ • (Q.Ss + Q.Ds)
+hM : Seqs.Mf 𝕜 Q = 2⁻¹ • (Q.Ss - Q.Ds)
+a : PS R := ⋯
+ha_def : a = (algebraMap 𝕜 (PS R)) 2⁻¹
+ha : a * 2 = 1
+key : ∀ (x y : PS R), 2 * a * x = 2 * a * y → x = y
+e3 :
+  PowerSeries.X * A.pr (Q.cs * xd Q.Ds) - PowerSeries.X * A.pr (Q.cs * Q.Ds) =
+    PowerSeries.X * (xs * xd Q.Ss) + PowerSeries.X * (A.Om * xs * A.th Q.Ss) -
+      (1 - PowerSeries.X) * A.pr ((A.pr (Q.cs * Q.bs) - A.pr (Q.cs * 1)) * Q.Ds)
+e4 :
+  (1 - PowerSeries.X) * A.pr ((A.pr (Q.cs * Q.bs) - A.pr (Q.cs * 1)) * Q.Ss) +
+      (1 - PowerSeries.X) * A.pr (Q.cs * Q.Ss) =
+    PowerSeries.X * (xs * xd Q.Ds) - PowerSeries.X * A.pr (Q.cs * xd Q.Ss) + PowerSeries.X * (A.Om * xs * A.th Q.Ds)
+⊢ a * A.pr (Q.cs * Q.Ss) = 0
+review/MustFail1135.lean:206:23: error: ring failed, ring expressions not equal
+𝕜 : Type u_1
+R : Type u_2
+inst✝³ : Field 𝕜
+inst✝² : CommRing R
+inst✝¹ : Algebra 𝕜 R
+A : Data 𝕜 R
+inst✝ : CharZero 𝕜
+Q : Seqs R
+hP : Seqs.Pf 𝕜 Q = 2⁻¹ • (Q.Ss + Q.Ds)
+hM : Seqs.Mf 𝕜 Q = 2⁻¹ • (Q.Ss - Q.Ds)
+a : PS R := ⋯
+ha_def : a = (algebraMap 𝕜 (PS R)) 2⁻¹
+ha : a * 2 = 1
+key : ∀ (x y : PS R), 2 * a * x = 2 * a * y → x = y
+e3 :
+  a * (PowerSeries.X * (xs * xd Q.Ss)) + a * (PowerSeries.X * (xs * xd Q.Ds)) -
+      (a * (PowerSeries.X * A.pr (Q.cs * xd Q.Ss)) + a * (PowerSeries.X * A.pr (Q.cs * xd Q.Ds))) =
+    -(a * (PowerSeries.X * (A.Om * xs * A.th Q.Ss)) + a * (PowerSeries.X * (A.Om * xs * A.th Q.Ds))) +
+        (a * ((1 - PowerSeries.X) * A.pr ((A.pr (Q.cs * Q.bs) - A.pr (Q.cs * 1)) * Q.Ss)) +
+          a * ((1 - PowerSeries.X) * A.pr ((A.pr (Q.cs * Q.bs) - A.pr (Q.cs * 1)) * Q.Ds))) -
+      (a * (PowerSeries.X * A.pr (Q.cs * Q.Ss)) + a * (PowerSeries.X * A.pr (Q.cs * Q.Ds)))
+e4 :
+  a * (PowerSeries.X * (xs * xd Q.Ss)) - a * (PowerSeries.X * (xs * xd Q.Ds)) +
+      (a * (PowerSeries.X * A.pr (Q.cs * xd Q.Ss)) - a * (PowerSeries.X * A.pr (Q.cs * xd Q.Ds))) =
+    -(a * (PowerSeries.X * (A.Om * xs * A.th Q.Ss)) - a * (PowerSeries.X * (A.Om * xs * A.th Q.Ds))) -
+          (a * ((1 - PowerSeries.X) * A.pr ((A.pr (Q.cs * Q.bs) - A.pr (Q.cs * 1)) * Q.Ss)) -
+            a * ((1 - PowerSeries.X) * A.pr ((A.pr (Q.cs * Q.bs) - A.pr (Q.cs * 1)) * Q.Ds))) +
+        (a * (PowerSeries.X * A.pr (Q.cs * Q.Ss)) - a * (PowerSeries.X * A.pr (Q.cs * Q.Ds))) -
+      a * A.pr (Q.cs * Q.Ss)
+⊢ a * A.pr (Q.cs * Q.Ss) = 0
+review/MustFail1135.lean:206:65: error: ring failed, ring expressions not equal
+𝕜 : Type u_1
+R : Type u_2
+inst✝³ : Field 𝕜
+inst✝² : CommRing R
+inst✝¹ : Algebra 𝕜 R
+A : Data 𝕜 R
+inst✝ : CharZero 𝕜
+Q : Seqs R
+hP : Seqs.Pf 𝕜 Q = 2⁻¹ • (Q.Ss + Q.Ds)
+hM : Seqs.Mf 𝕜 Q = 2⁻¹ • (Q.Ss - Q.Ds)
+a : PS R := ⋯
+ha_def : a = (algebraMap 𝕜 (PS R)) 2⁻¹
+ha : a * 2 = 1
+key : ∀ (x y : PS R), 2 * a * x = 2 * a * y → x = y
+e3 :
+  a * (PowerSeries.X * (xs * xd Q.Ss)) + a * (PowerSeries.X * (xs * xd Q.Ds)) -
+      (a * (PowerSeries.X * A.pr (Q.cs * xd Q.Ss)) + a * (PowerSeries.X * A.pr (Q.cs * xd Q.Ds))) =
+    -(a * (PowerSeries.X * (A.Om * xs * A.th Q.Ss)) + a * (PowerSeries.X * (A.Om * xs * A.th Q.Ds))) +
+        (a * ((1 - PowerSeries.X) * A.pr ((A.pr (Q.cs * Q.bs) - A.pr (Q.cs * 1)) * Q.Ss)) +
+          a * ((1 - PowerSeries.X) * A.pr ((A.pr (Q.cs * Q.bs) - A.pr (Q.cs * 1)) * Q.Ds))) -
+      (a * (PowerSeries.X * A.pr (Q.cs * Q.Ss)) + a * (PowerSeries.X * A.pr (Q.cs * Q.Ds)))
+e4 :
+  a * (PowerSeries.X * (xs * xd Q.Ss)) - a * (PowerSeries.X * (xs * xd Q.Ds)) +
+      (a * (PowerSeries.X * A.pr (Q.cs * xd Q.Ss)) - a * (PowerSeries.X * A.pr (Q.cs * xd Q.Ds))) =
+    -(a * (PowerSeries.X * (A.Om * xs * A.th Q.Ss)) - a * (PowerSeries.X * (A.Om * xs * A.th Q.Ds))) -
+          (a * ((1 - PowerSeries.X) * A.pr ((A.pr (Q.cs * Q.bs) - A.pr (Q.cs * 1)) * Q.Ss)) -
+            a * ((1 - PowerSeries.X) * A.pr ((A.pr (Q.cs * Q.bs) - A.pr (Q.cs * 1)) * Q.Ds))) +
+        (a * (PowerSeries.X * A.pr (Q.cs * Q.Ss)) - a * (PowerSeries.X * A.pr (Q.cs * Q.Ds))) -
+      a * A.pr (Q.cs * Q.Ss)
+⊢ a * A.pr (Q.cs * Q.Ss) = 0
+review/MustFail1135.lean:213:46: error: Application type mismatch: The argument
+  h3
+has type
+  A.EqsPM Q
+but is expected to have type
+  A.EqsPM' Q
+in the application
+  ⟨h4, h3⟩
+review/MustFail1135.lean:213:84: error: Application type mismatch: The argument
+  h3
+has type
+  A.EqsPM' Q
+but is expected to have type
+  A.EqsPM Q
+in the application
+  And.intro h3
+review/MustFail1135.lean:231:37: error: Application type mismatch: The argument
+  h4
+has type
+  (full d F K ω).Struct Q
+but is expected to have type
+  (full d F K ω).Struct Q ∧ OddFrom 5 (Q.D 1 - C (K 1) * X)
+in the application
+  And.intro h4
+review/MustFail1135.lean:231:79: error: Application type mismatch: The argument
+  h4
+has type
+  (full d F K ω).Struct Q ∧ OddFrom 5 (Q.D 1 - C (K 1) * X)
+but is expected to have type
+  (full d F K ω).Struct Q
+in the application
+  ⟨h3, h4⟩
+review/MustFail1135.lean:248:2: error: unsolved goals
+case refine_1
+𝕜 : Type u_1
+R : Type u_2
+inst✝³ : Field 𝕜
+inst✝² : CommRing R
+inst✝¹ : Algebra 𝕜 R
+d : R →ₗ[𝕜] R
+F : R
+K : ℕ → R
+ω : ℕ → 𝕜
+inst✝ : CharZero 𝕜
+u : ℕ → Data.U R
+hu : (full d F K ω).Φ u = u
+hQ : (full d F K ω).Sol ((full d F K ω).ofU u)
+e0 :
+  (PowerSeries.constantCoeff ((full d F K ω).Fβ (Data.hβ u) (Data.hσ u) (Data.hδ u)),
+      PowerSeries.constantCoeff ((full d F K ω).Fγ (Data.hβ u) (Data.hγ u) (Data.hσ u) (Data.hδ u)),
+      PowerSeries.constantCoeff ((full d F K ω).Fσ (Data.hβ u) (Data.hγ u) (Data.hσ u) (Data.hδ u)),
+      PowerSeries.constantCoeff ((full d F K ω).Fδ (Data.hβ u) (Data.hγ u) (Data.hσ u) (Data.hδ u))) =
+    u 0
+⊢ (C (2 * F ^ 2) * X ^ 2, PowerSeries.constantCoeff ((full d F K ω).Fγ (Data.hβ u) (Data.hγ u) (Data.hσ u) (Data.hδ u)),
+        PowerSeries.constantCoeff ((full d F K ω).Fσ (Data.hβ u) (Data.hγ u) (Data.hσ u) (Data.hδ u)),
+        PowerSeries.constantCoeff ((full d F K ω).Fδ (Data.hβ u) (Data.hγ u) (Data.hσ u) (Data.hδ u))).1 =
+    C (F ^ 2) * X ^ 2
+exit 1
