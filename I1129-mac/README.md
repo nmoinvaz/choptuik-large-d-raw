@@ -1165,3 +1165,44 @@ nothing. The slots go to the deciding a = 1, 2, 4 and 16 at D 1e3, at 1302 bits 
 641). D 250, a = 0 at 1302 bits stays: it is the second precision that makes a = 0's D 250 entry valid. Lanes from
 here: `jobF4.sh` (D 250 a = 0 at 1302 bits, D 1e3 a = 2 then 4) and `jobF5.sh` (D 250 a = 16, D 1e3 a = 1, D 250
 w), each adopting the series its predecessor had running.
+
+## Taylor-step route for band 1: derivation and the dynamic-range test (written 2026-12-01 02:25 UTC, before the profile is computed)
+
+t5's proposal: do not sum A_1's series at the join. Integrate band 1's own equation L_E[A_1] = -R(A_0)/E_N outward from
+a small t_0 to t_J by Taylor steps, seeded by A_1's series at t_0.
+
+Derivation (`planted/le_exponents.py`, sympy; exit 0, controls `--mutate=conj` and `--mutate=sign` fire on checks 1, 3, 4):
+1. d ln E/dt = N/(t(1 - t)), and E = ((1 - z)/z)^N for every a. So L_E is L with d_t -> d_t + N/(t(1 - t)) on U, V, c.
+2. L's indicial equation at t = 0 is [k(1 - G_0) + i lambda - G_0 - (n/2 - 1)] u = 0, with u = v and gamma = 0. The
+   background U_0, V_0, X_0 drop out. L's exponents are sigma, 0, 0.
+3. L_E's equations at t = 0 are L's at k = kappa + N. So L_E's exponents are sigma - N, -N, -N, and
+   Re(sigma - N) = (G_0(N + 1) - 1)/(1 - G_0), which is 2.6-2.7 at N G_0 = 3.6. None of them is a nonnegative integer.
+   So the analytic A_1 is unique, and it is not a homogeneous solution: the forcing makes it.
+4. Large-N rates, f = exp(N int rho) phi:
+   - L's are 0, 0 and 1/(t(1 - t)); L_E's are -1/(t(1 - t)) twice and 0.
+   - The two slow solutions over E decay outward by E(t_0)/E(t), and inward they grow by E(t_J)/E(t).
+   - The third, L's fast solution over E, has rate 0 at O(N). It is neutral and is not damped.
+   - Near t = 0 the neutral solution grows as t^(Re(sigma - N)).
+
+Consequence for the route. An error placed in the neutral direction at t reaches t_J about unchanged, apart from the
+neutral solution's O(1) growth. A_1 follows its forcing, so wherever A_1 is larger than V = |A_1(t_J)|, rounding at
+relative u there becomes an error of about u |A_1(t)| at the join.
+
+The bound on loss, measured from the stored splits (exact, per field, max over the 32 nodes):
+- step loss(t_0) = log10(max over t in [t_0, t_J] of |A_1(t)| / V);
+- seed loss(t_0) = log10(max_j |b_j| t_0^j / V);
+- L = min over t_0 of max(seed loss, step loss).
+
+L is a lower estimate. It leaves out the neutral solution's O(1) growth, which is at least 1 near t = 0, and the
+per-step loss of about 1-2 digits.
+
+Criterion, fixed before the profile is computed:
+- The stepper is built and run, as the planted check t5 asked for, only if L <= 32 at D 1e3 for some stored a. This is
+  measurement 3's bar on C. L(N), fit through D 250 and D 1e3, must also be <= 32 at the Tier D (rule J2).
+- If L > 32 at D 1e3 for every a stored, the route's premise fails at D 1e3, and t5 hears that before any stepper code
+  runs. The a stored at D 1e3 are a = 2 (1302 bits) and a = 16 (641 bits, at the t where its series converges).
+
+Controls: `a1_profile.py plant` uses b_j = (-1)^j C(N, j) r^j, so A_1 = (1 - r t)^N is known in closed form.
+- The profile must give that A_1 to 1e-30 relative at every t.
+- Its step loss must be log10((1 - r t_0)^N / (1 - r t_J)^N) to 1e-6.
+- `--mutate=abs` (summing |b_j| t^j) must fail both.
