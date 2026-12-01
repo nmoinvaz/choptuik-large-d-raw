@@ -31,4 +31,5 @@ and bf3819ae for `tail` (head of the branch).
 | `epscheck.log`, `weights.log` | ε dependence of the responses, and the vectors' weights on unknown groups |
 | `tail_k127.{log,json}` | the same responses at D 23, k_c 127 from `svd_r1_tail.npz`, with the verdict table |
 | `tail_k127_run1_crashed.log` | the first run: responses and control as in the second, then ZeroDivisionError in the verdict step (seed-aS has E_in = E_out = 0); the denominators became the seed that enters each range, bounds unchanged |
+| `d16_rho.{py,log}`, `summary_rho.{py,log}` | the ratios rho of the post: D 16 post hoc from share_k35.json and planted.json, and the summary of both states (python3 -I script.py <this folder>) |
 | `svd_r1_tail.npz` | s and the last 160 rows of Vt of the D 23, k_c 127 Jacobian (made on dh610), the input of `tail` |
