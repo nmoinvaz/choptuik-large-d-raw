@@ -1892,3 +1892,27 @@ there however F_D is handled, and T2 fails on |gD − H|/|H|.
 - `jobC6.sh` waits for jobC5. If T2 passes at D 1e3 (jobC5's exit code 0), it runs the 425-, 106- and 213-bit
   steppers with `--save`, then `carry_join.py` without `--m0` (K3 is void), with both controls (`--mutate=dd` and
   `--mutate=plant`). If T2 fails, the carry is not judged.
+
+#### T2 at D 1e3: result (written 2026-12-01 12:17 UTC)
+
+`jobC5.sh`: `carry/t2_D1000.log`, `.json`, `.npz` (the join values); rc 0, 1903 s, end 12:16:06. **T2 PASSES at D 1e3.**
+- |gD(t_J)| is −38.34 against the series' b_0 H, −38.34 (within 0.5). |gD − H|/|H| at t_J is 1e-34.5 (bar 1e-20).
+- Control: gDm − gD is −35.99 against |gD − g| − 10 = −35.99 (within 0.5); gDm against H is 1e3.4, which fails the bar
+  as required. g gives m_0^step −25.99, as in jobC2 and jobC4 (within 0.1).
+- E1 (all three points), E2 (18.33; 160 bits 18.37, valid), E3 (88.75 ≥ 28.33) and E4 (59.31) pass; C1 passes (plant
+  −35.99 against −35.99). K3 is printed as FAIL and is void here (H3's criteria).
+- Profile of log10 |gD − H|/|H|, with the hooked split's last term at the same t:
+
+  | t/t_J | 0.05 | 0.10 | 0.20 | 0.30 | 0.40–0.90 | 1.00 |
+  |---|---|---|---|---|---|---|
+  | gD against H | −62.60 | −57.42 | −51.25 | −46.97 | −47.21 to −47.40 | −34.53 |
+  | hooked split's last term | −628.7 | −491.2 | −350.4 | −267.5 | −212.3 to −54.7 | −34.1 |
+
+  The plateau from 0.3 to 0.9 t_J is flat. At t_J the difference sits at the hooked split's last term (1e-34.1 at J 451),
+  so there it measures the reference H's truncation, not the stepper. The rise at D 250 past 0.6 t_J (pilot above) has
+  no counterpart at D 1e3.
+
+So H3 explains the 12.35-decade gap between g and b_0 H at D 1e3 in the stepper too: the stepper carries b_0's own
+contribution correctly once the hook's defect is put in as a forcing. Lean: the defect's form, (1 − κ) times its value at
+κ = 0, rests on `DSS/HookDefect.lean` (choptuik-large-d, wip/i1129-factored 7ef20bd5). `jobC6.sh` started at 12:16:07
+and judges the carry with K1 on g, as written.
