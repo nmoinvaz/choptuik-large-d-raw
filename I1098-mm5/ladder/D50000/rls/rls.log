@@ -1,0 +1,45 @@
+release_ls from jump_ks50600_ph.npz: D 50000, Delta 1.644101238847922219139403432362086469533, od residual
+    h5 outer 0 (qd Jacobian) starts 23:50:47 UTC
+    nk: preconditioner formed (first use; kfreeze 5, h5 outer 0 target): Jacobian 3603.24 s, QDLu 0.08 s
+    nk h5 outer 0 target: 2 products, |r|/|b| 9.1e-33, 323.4 s
+    h5 outer 0: target |F| 5.36e-08, harmonic-5 step 5.18e-15 (4097 s)
+    nk h5 outer 0 lam 1 inner it 0: |F| 5.36e-08 -> 1.57e-14, 4 products, |dz| 1.8e-07, lam 1, 839.9 s
+    nk h5 outer 0 lam 1 inner it 1: |F| 1.57e-14 -> 1.11e-30, 7 products, |dz| 2.9e-14, lam 1, 1352.8 s
+    nk h5 outer 0 lam 1 inner it 2: |F| 1.11e-30 -> 1.32e-46, 7 products, |dz| 6.8e-23, lam 1, 1343.2 s
+    h5 outer 0 trial lam 1: inner converged in 3 steps (|F| 1.32e-46), target |F| 1.67e-29 against 5.36e-08 (7968 s)
+  h5 outer 0: target |F| 5.36e-08 -> 1.67e-29, harmonic-5 step 5.18e-15 (full step's dDelta +6.25e-10), lam 1, Delta 1.644101239472612012196707734128878592557 (7968.1 s)
+    h5 outer 1 (qd Jacobian) starts 02:03:36 UTC, predicted end 04:16 UTC (7968 s, the last qd outer step)
+    nk h5 outer 1 target: 9 products, |r|/|b| 3.5e-28, 1500.84 s
+    h5 outer 1: target |F| 1.67e-29, harmonic-5 step 4.08e-15 (1668 s)
+    nk h5 outer 1 lam 1 inner it 0: |F| 4.12e-15 -> 8.44e-30, 6 products, |dz| 4.1e-15, lam 1, 1171.2 s
+    nk h5 outer 1 lam 1 inner it 1: |F| 8.44e-30 -> 1.60e-54, 7 products, |dz| 1.7e-29, lam 1, 1350.5 s
+    h5 outer 1 trial lam 1: inner converged in 2 steps (|F| 1.60e-54), target |F| 3.37e-43 against 1.67e-29 (4526 s)
+  h5 outer 1: target |F| 1.67e-29 -> 3.37e-43, harmonic-5 step 4.08e-15 (full step's dDelta -2.13e-16), lam 1, Delta 1.644101239472611799182545746746548726540 (4526.0 s)
+    h5 outer 2 (qd Jacobian) starts 03:19:01 UTC, predicted end 04:34 UTC (4526 s, the last qd outer step)
+    nk h5 outer 2 target: 9 products, |r|/|b| 4.9e-28, 1504.74 s
+    h5 outer 2: target |F| 3.37e-43, harmonic-5 step 7.78e-29 (1673 s)
+  h5 outer 2: target |F| 3.37e-43, harmonic-5 step 7.78e-29, the step's dDelta +2.71e-29: released
+  h5 nk totals: 8 solves, 51 products, 51 jvp residuals (8552 s), preconditioner solves 0 s, 1 preconditioners formed (3603 s)
+    h7 outer 0 (qd Jacobian) starts 03:46:54 UTC, predicted end 05:02 UTC (4526 s, the last qd outer step)
+    nk h7 outer 0 target: 16 products, |r|/|b| 8.6e-32, 2678.91 s
+    h7 outer 0: target |F| 2.89e-35, harmonic-7 step 3.22e-16 (2846 s)
+    nk h7 outer 0 lam 1 inner it 0: |F| 3.84e-16 -> 7.32e-32, 7 products, |dz| 3.8e-16, lam 1, 1340.2 s
+    nk h7 outer 0 lam 1 inner it 1: |F| 7.32e-32 -> 5.55e-58, 8 products, |dz| 9.1e-31, lam 1, 1507.6 s
+    h7 outer 0 trial lam 1: inner converged in 2 steps (|F| 5.55e-58), target |F| 3.19e-50 against 2.89e-35 (6024 s)
+  h7 outer 0: target |F| 2.89e-35 -> 3.19e-50, harmonic-7 step 3.22e-16 (full step's dDelta +8.43e-18), lam 1, Delta 1.644101239472611807611082265174687426116 (6024.4 s)
+    h7 outer 1 (qd Jacobian) starts 05:27:19 UTC, predicted end 07:07 UTC (6024 s, the last qd outer step)
+    nk h7 outer 1 target: 15 products, |r|/|b| 1.8e-27, 2510.03 s
+    h7 outer 1: target |F| 3.19e-50, harmonic-7 step 3.49e-31 (2678 s)
+  h7 outer 1: target |F| 3.19e-50, harmonic-7 step 3.49e-31, the step's dDelta +5.88e-34: released
+  h7 nk totals: 12 solves, 97 products, 97 jvp residuals (16255 s), preconditioner solves 0 s, 1 preconditioners formed (3603 s)
+    h9 outer 0 (qd Jacobian) starts 06:11:56 UTC, predicted end 07:52 UTC (6024 s, the last qd outer step)
+    nk h9 outer 0 target: 24 products, |r|/|b| 4.4e-32, 4017.94 s
+    h9 outer 0: target |F| 9.25e-41, harmonic-9 step 8.57e-17 (4186 s)
+  h9 outer 0: target |F| 9.25e-41, harmonic-9 step 8.57e-17, the step's dDelta -1.06e-19: released
+  h9 nk totals: 13 solves, 121 products, 121 jvp residuals (20272 s), preconditioner solves 0 s, 1 preconditioners formed (3603 s)
+    h11 outer 0 (qd Jacobian) starts 07:21:42 UTC, predicted end 09:02 UTC (6024 s, the last qd outer step)
+    nk: preconditioner formed (GCR at 25 products, |r|/|b| 1.0e-05; kfreeze 11, h11 outer 0 target): Jacobian 3504.58 s, QDLu 0.08 s
+    nk h11 outer 0 target: 2 products, |r|/|b| 4.8e-33, 8021.8 s (refreshed)
+    h11 outer 0: target |F| 1.12e-40, harmonic-11 step 7.70e-17 (8189 s)
+  h11 outer 0: target |F| 1.12e-40, harmonic-11 step 7.70e-17, the step's dDelta -9.92e-20: released
+  h11 nk totals: 14 solves, 148 products, 123 jvp residuals (20601 s), preconditioner solves 0 s, 2 preconditioners formed (7108 s)
