@@ -20,6 +20,8 @@ Code: `lean/DSS/DarbouxSigma.lean`, branch `wip/i1135-lean-paper` at 23fadd0e.
 | `rmono.log` | `python3 rmono.py` (sympy: `r_mono`'s polynomial and its decomposition, remainder 0; the m = 1 root u = 5.8625) | 0 |
 | `symFG.log` | `python3 symFG.py` (sympy: F, G of `Route3Cancel.lean` over their five linear factors, the numerators of `symF_x`, `symG_x`) | 0 |
 | `symg_pt.log` | `python3 symg_pt.py` (mpmath: G and Q = G/φ at ω = 1, j = 2..4, the values in the MustFail docstrings) | 0 |
+| `range_FG.log` | `python3 range_FG.py` (mpmath: \|F∞\| ∓ \|G∞\| from `lim_symF`, `lim_symG` at ω/ω∞ = 0.99, 1, 1.01; at ω∞ 0.0626 to 2.634, which D_entire.md §6.2 quotes as 0.07 to 2.63) | 0 |
+| `range_FG_mut.log` | `python3 range_FG.py --mutate=G16` (G's limit over 8; the measured values must leave the range) | 1 |
 | `mkaxioms1135q.py` | `python3 scratch1135/r16/mkaxioms1135q.py` (writes `review/Axioms1135q.lean`) | 0 |
 | `mkmustfail1135q.py` | `python3 scratch1135/r16/mkmustfail1135q.py 72` (writes `review/MustFail1135q.lean`) | 0 |
 | `build.log` | `lake build DSS` | 0 |
