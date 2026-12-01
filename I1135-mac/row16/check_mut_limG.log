@@ -1,0 +1,21 @@
+w 0.7          1-5 done; split residual at j = 2..40 max 1.68e-50
+w 3.78391454   1-5 done; split residual at j = 2..40 max 6.97e-51
+w 3.8221359    1-5 done; split residual at j = 2..40 max 5.83e-51
+w 3.86035726   1-5 done; split residual at j = 2..40 max 6.06e-51
+w 4.4          1-5 done; split residual at j = 2..40 max 4.8e-51
+w -2.3         1-5 done; split residual at j = 2..40 max 1.16e-50
+FAIL 6 limits, w 0.7 j 1000000: 1.18e-6 0.462
+FAIL 6 limits, w 0.7 j 10000000: 1.18e-7 0.462
+6 w 0.7        |j^2 F - lim|, |j^2 G - lim| at 1e7: 1.18e-7 0.462
+FAIL 6 limits, w 3.8221359 j 1000000: 1.16e-5 1.29
+FAIL 6 limits, w 3.8221359 j 10000000: 1.16e-6 1.29
+6 w 3.8221359  |j^2 F - lim|, |j^2 G - lim| at 1e7: 1.16e-6 1.29
+FAIL 6 limits, w 4.4 j 1000000: 1.84e-5 1.58
+FAIL 6 limits, w 4.4 j 10000000: 1.84e-6 1.58
+6 w 4.4        |j^2 F - lim|, |j^2 G - lim| at 1e7: 1.84e-6 1.58
+7 r bounds on 201 w-points, m < 120; monotone pairs 23919; r0^2(4) = 21.25, r1^2(6) = 36.5625, r2^2(6) = 30.5
+8-9 log-convexity and ratio bound: 7080 (l, n) pairs on 4 w
+10 w 0.7        SBP at J in (2, 5, 17), n in (0, 1, 7, 30); |Q(1e6)| = 3.3e-7
+10 w 3.8221359  SBP at J in (2, 5, 17), n in (0, 1, 7, 30); |Q(1e6)| = 1.682e-7
+w^2 at 1.01 omega_inf = 14.9024 (r_mono needs w^2 <= 20)
+mutate=limG: 6 failures
