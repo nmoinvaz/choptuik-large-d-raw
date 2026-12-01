@@ -257,3 +257,29 @@ the 12. `bits_check.py cmp` compares hashes only, and the base's are from 8 thre
 | `HP_TEAM=0` | 17:41 | 3884 s | 20.2 s | 2235 MiB | 11.9 (36) |
 
 These times are not a speed comparison: 4 threads on a machine at load 12 (t53's and corona's jobs beside them).
+
+## Change B rebased onto t53's `wip/i1119-cuts`: bits at D 1291 and D 6666 (`build_reh/`, `bits/reh_*`, hp `437439bf`)
+
+A rehearsal of #1132's rebase onto `wip/i1119-cuts` (`0592044d`, on the base's tip `d40a9c62`), run before t53's PR merges. Five commits on `0592044d`: the repin to
+`=5.4.0` (`2ee98a2f`), change A (`79f816c8`), `trace.rs` (`3ec29df9`), the team (`8d118654`) and the `modecount_cx` fix (`437439bf`). The tree
+**`d627b6bf9d5e6df7aa5e7be5f01857f7cbcc3916`** (commit `437439bf86f559332589d4274658d6e8d1019b56`) was sent to dh370 as a git bundle (sha256 `6aca44e8a717787a ..`)
+and the commit and tree hashes were checked there. These rows stand for the merged tree only if its tree hash is the same; otherwise they are rerun.
+
+Built as `build_md54` was (`i1124-build-reh`, 4 jobs, LTO off, 16 codegen units, `target-cpu=native`, ISA `avx2`): 26 min 55 s wall at load 10 to 12 (the md54 build
+took 14 min 37 s at lower load), peak RSS 3947 MiB, `multidouble 5.4.0`, `multishoot 4.1.0`, `multisolver 0.2.2` from the registry, wheel sha256 `8490d067f7cfd633 ..`.
+
+`tools/chain_bits_reh.sh` (unit `i1124-chain-reh`) is `chain_bits_md54.sh` on `site_reh`: the same two states, `HP_TEAM=1` then `HP_TEAM=0`, `residual_s` od and qd and the
+qd Jacobian's horizon rows at 6 columns, each clean and with the one-ulp control, at 4 threads (t53's job and two corona jobs were beside them).
+
+| compare | clean hashes | controls | result |
+|---|---|---|---|
+| `reh_team_small` against `base_small` (`cmp_reh_team_small.txt`) | 6 of 6 identical | 12 of 12 differ | PASS |
+| `reh_team0_small` against `base_small` (`cmp_reh_team0_small.txt`) | 6 of 6 identical | 12 of 12 differ | PASS |
+| `reh_team_small` against `reh_team0_small` (`cmp_reh_team_vs_team0_small.txt`) | 6 of 6 identical | 12 of 12 differ | PASS |
+
+| run | wall | user CPU | sys CPU | peak RSS | load (1 min), mean of samples |
+|---|---|---|---|---|---|
+| `HP_TEAM=1` | 15:26 | 3940 s | 6.8 s | 1564 MiB | 11.3 (31) |
+| `HP_TEAM=0` | 17:15 | 3790 s | 20.4 s | 1481 MiB | 11.3 (35) |
+
+The peak RSS is about 700 MiB below the md54 rows' (2236 MiB): t53's two-slot rings. Not a speed comparison: 4 threads at load 11.
