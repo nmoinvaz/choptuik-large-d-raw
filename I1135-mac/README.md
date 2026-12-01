@@ -21,3 +21,6 @@ run from `lean/`:
 - `route3_head_upper.json`: upper ends of H_mu(nu) for odd nu = 3..99 and the beyond-bounds at nu = 101, from
   `lean/tools/export_route3_head.py` (python-flint 0.9.0, FLINT 3.6.0), the input of `lean/DSS/Route3HeadData.lean`.
 - `export_route3_head.log`: that run's output (exit 0, 8.9 s).
+- `lake_build_DSS.log` (exit 0), `ci_review.log` (exit 0), `MustFail1135b.log` (exit 1, 41 errors, as required),
+  `Axioms1135b.log` (74 theorems; propext, Classical.choice, Quot.sound only), `check_numbers_selftest.log` (exit 0):
+  the checks of row 21 at choptuik-large-d `wip/i1135-lean-paper` 2e540e6f, 2026-12-01 04:37 UTC.

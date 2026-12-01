@@ -1,0 +1,456 @@
+review/MustFail1135b.lean:34:19: error: Application type mismatch: The argument
+  e1
+has type
+  ↑m + 1 / 2 ≤ √((↑m + 1 / 2) ^ 2 + (lam * w / 2) ^ 2)
+but is expected to have type
+  ↑m + 1 ≤ √((↑m + 1 / 2) ^ 2 + (lam * w / 2) ^ 2)
+in the application
+  mul_le_mul e1
+review/MustFail1135b.lean:40:42: error: Application type mismatch: The argument
+  h
+has type
+  |nu| ≤ |lam|
+but is expected to have type
+  |lam| ≤ |nu|
+in the application
+  sq_le_sq.mpr h
+review/MustFail1135b.lean:57:30: error: mod_cast has type
+  0 ≤ m
+but is expected to have type
+  1 ≤ m
+review/MustFail1135b.lean:64:4: error: linarith failed to find a contradiction
+case inl
+w : ℝ
+hw : w ^ 2 ≤ 16
+v : ℝ := w ^ 2 / 4
+hv : v = w ^ 2 / 4
+v0 : 0 ≤ v
+v4 : v ≤ 4
+hm : 0 ≤ 0
+h0 : 0 ≤ r w 0
+h1 : 0 ≤ r w (0 + 1)
+hM : 1 ≤ ↑0
+p1 : 0 < (↑0 + 1) ^ 2
+p2 : 0 < (↑0 + 1 + 1) ^ 2
+a✝ : (9 / 4 + v) * (4 + v) < (1 / 4 + v) * (1 + v) * 4
+⊢ False
+failed
+review/MustFail1135b.lean:65:33: error: mod_cast has type
+  0 < m
+but is expected to have type
+  2 ≤ m
+review/MustFail1135b.lean:82:54: error: linarith failed to find a contradiction
+w : ℝ
+hw : w ^ 2 ≤ 16
+n : ℕ
+t0 : t w 0 = 1
+h1 : 0 ≤ t w 1
+a✝ : (1 + t w 1) * t w 1 < t w 1 + t w 1
+⊢ False
+failed
+review/MustFail1135b.lean:99:4: error: linarith failed to find a contradiction
+w : ℝ
+hw : w ^ 2 ≤ 16
+n✝ : ℕ
+t0 : t w 0 = 1
+h1 : 0 ≤ t w 1
+n : ℕ
+hr : ↑n + 1 ≤ r w (n + 1)
+ht : (↑n + 1) * t w (n + 1) ≤ t w (n + 2)
+inner : ∑ p ∈ HasAntidiagonal.antidiagonal n, t w (p.1 + 1) * t w (p.2 + 1) ≤ (↑n + 1) * (t w 1 * t w (n + 1))
+a✝ :
+  (1 + t w 1) * t w (n + 2) <
+    t w (n + 1 + 1) + (t w (n + 1 + 1) + ∑ x ∈ HasAntidiagonal.antidiagonal n, t w (x.1 + 1) * t w (x.2 + 1))
+⊢ False
+failed
+review/MustFail1135b.lean:103:76: error: unsolved goals
+w : ℝ
+j k : ℕ
+hk : k ≤ j
+h : t w (j - k) / t w (j + 1) ≤ ∏ q ∈ range (k + 1), (↑(j - k + q) + 1 / 2)⁻¹
+q : ℕ
+hq : q ∈ range (k + 1)
+hq' : q < k + 1
+⊢ ↑j - ↑q + 1 / 2 = ↑j - ↑q + 1
+review/MustFail1135b.lean:131:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (2 + 2 * (1 / j) + w / κ) / (4 * (1 + 1 / j))
+in the target expression
+  ‖2 * ↑j + 2 + ↑nu * ↑w * I‖ / (4 * (j + 1)) ≤ (2 + 2 * (1 / j)) / (4 * (1 + 1 / j))
+
+w nu j κ : ℝ
+hw : 0 ≤ w
+hnu : 0 ≤ nu
+hκ : 0 < κ
+hj : 0 < j
+hjk : κ * nu ≤ j
+hn : ‖2 * ↑j + 2 + ↑nu * ↑w * I‖ ≤ 2 * j + 2 + nu * w
+hd : ‖4 * (↑j + 1)‖ = 4 * (j + 1)
+hnu' : nu * w ≤ j * w / κ
+e : (2 + 2 * (1 / j) + w / κ) / (4 * (1 + 1 / j)) = (2 * j + 2 + j * w / κ) / (4 * (j + 1))
+⊢ ‖2 * ↑j + 2 + ↑nu * ↑w * I‖ / (4 * (j + 1)) ≤ (2 + 2 * (1 / j)) / (4 * (1 + 1 / j))
+review/MustFail1135b.lean:143:2: error: linarith failed to find a contradiction
+w lam nu : ℝ
+l : ℕ
+hw : 0 ≤ w
+hl : |lam| ≤ nu + 2
+a✝ : 2 * ↑l + 1 + nu * w < 2 * ↑l + 1 + |lam| * w * 1
+⊢ False
+failed
+review/MustFail1135b.lean:147:44: error: linarith failed to find a contradiction
+a✝ : 9555339 / 2500000 * 1.64389375 < 2 * Real.pi
+⊢ False
+failed
+review/MustFail1135b.lean:162:6: error: linarith failed to find a contradiction
+case neg
+x : ℝ
+hx0 : 0 ≤ x
+hx1 : x ≤ 1
+k : ℕ
+hk : k ≤ 10
+hlo : ∀ q ∈ range (k + 1), 0 < lo q
+q : ℕ
+a✝¹ : q ∈ range (k + 1)
+h : ¬q = 0
+this : 1 ≤ ↑q
+a✝ : 1 - (↑q - 1 / 2) * x < 1 - (↑q - 1 / 2) / 10
+⊢ False
+failed
+review/MustFail1135b.lean:177:32: error: Application type mismatch: The argument
+  hoU
+has type
+  om ≤ 2 * OM
+but is expected to have type
+  om ≤ OM
+in the application
+  LE.le.trans ho hoU
+review/MustFail1135b.lean:182:67: error: unsolved goals
+case h₂
+ntr om t1 t2 t3 x OM T1 T2 T3 : ℝ
+hntr : 0 ≤ ntr
+hx0 : 0 ≤ x
+hx1 : x ≤ 1 / 10
+ho : 0 ≤ om
+hoU : om ≤ 2 * OM
+h1 : 0 ≤ t1
+h1U : t1 ≤ T1
+h2 : 0 ≤ t2
+h2U : t2 ≤ T2
+h3 : 0 ≤ t3
+h3U : t3 ≤ T3
+i1 : 0 < invk x 1
+i2 : 0 < invk x 2
+i3 : 0 < invk x 3
+i4 : 0 < invk x 4
+I1 : invk x 1 ≤ 20 / 19
+I2 : invk x 2 ≤ 400 / 323
+I3 : invk x 3 ≤ 1600 / 969
+I4 : invk x 4 ≤ 32000 / 12597
+hOM : 0 ≤ OM
+hT1 : 0 ≤ T1
+hT2 : 0 ≤ T2
+hT3 : 0 ≤ T3
+hL : 0 ≤ (1 / 2 + 2 * x) * om
+⊢ om ≤ OM
+review/MustFail1135b.lean:191:46: error: linarith failed to find a contradiction
+case hab
+ntr om t1 t2 t3 x OM T1 T2 T3 : ℝ
+hntr : 0 ≤ ntr
+hx0 : 0 ≤ x
+hx1 : x ≤ 1 / 10
+ho : 0 ≤ om
+hoU : om ≤ 2 * OM
+h1 : 0 ≤ t1
+h1U : t1 ≤ T1
+h2 : 0 ≤ t2
+h2U : t2 ≤ T2
+h3 : 0 ≤ t3
+h3U : t3 ≤ T3
+i1 : 0 < invk x 1
+i2 : 0 < invk x 2
+i3 : 0 < invk x 3
+i4 : 0 < invk x 4
+I1 : invk x 1 ≤ 20 / 19
+I2 : invk x 2 ≤ 400 / 323
+I3 : invk x 3 ≤ 1600 / 969
+I4 : invk x 4 ≤ 32000 / 12597
+hOM : 0 ≤ OM
+hT1 : 0 ≤ T1
+hT2 : 0 ≤ T2
+hT3 : 0 ≤ T3
+hL : 0 ≤ (1 / 2 + 2 * x) * om
+hLU : (1 / 2 + 2 * x) * om ≤ (1 / 2 + 2 * (1 / 10)) * OM
+s1 : 0 ≤ 2 - 5 * x + (1 / 2 + 2 * x) * om
+s2 : 0 ≤ 1 - 6 * x
+s3 : 0 < 1 - 2 * x
+s4 : 0 < 1 - x
+s5 : 0 ≤ 1 - 5 * x
+s6 : 0 ≤ 1 - 3 * x
+a✝ : OM < om
+⊢ False
+failed
+review/MustFail1135b.lean:191:46: error: linarith failed to find a contradiction
+case hab
+ntr om t1 t2 t3 x OM T1 T2 T3 : ℝ
+hntr : 0 ≤ ntr
+hx0 : 0 ≤ x
+hx1 : x ≤ 1 / 10
+ho : 0 ≤ om
+hoU : om ≤ 2 * OM
+h1 : 0 ≤ t1
+h1U : t1 ≤ T1
+h2 : 0 ≤ t2
+h2U : t2 ≤ T2
+h3 : 0 ≤ t3
+h3U : t3 ≤ T3
+i1 : 0 < invk x 1
+i2 : 0 < invk x 2
+i3 : 0 < invk x 3
+i4 : 0 < invk x 4
+I1 : invk x 1 ≤ 20 / 19
+I2 : invk x 2 ≤ 400 / 323
+I3 : invk x 3 ≤ 1600 / 969
+I4 : invk x 4 ≤ 32000 / 12597
+hOM : 0 ≤ OM
+hT1 : 0 ≤ T1
+hT2 : 0 ≤ T2
+hT3 : 0 ≤ T3
+hL : 0 ≤ (1 / 2 + 2 * x) * om
+hLU : (1 / 2 + 2 * x) * om ≤ (1 / 2 + 2 * (1 / 10)) * OM
+s1 : 0 ≤ 2 - 5 * x + (1 / 2 + 2 * x) * om
+s2 : 0 ≤ 1 - 6 * x
+s3 : 0 < 1 - 2 * x
+s4 : 0 < 1 - x
+s5 : 0 ≤ 1 - 5 * x
+s6 : 0 ≤ 1 - 3 * x
+a✝ : OM < om
+⊢ False
+failed
+review/MustFail1135b.lean:191:46: error: linarith failed to find a contradiction
+case h₂
+ntr om t1 t2 t3 x OM T1 T2 T3 : ℝ
+hntr : 0 ≤ ntr
+hx0 : 0 ≤ x
+hx1 : x ≤ 1 / 10
+ho : 0 ≤ om
+hoU : om ≤ 2 * OM
+h1 : 0 ≤ t1
+h1U : t1 ≤ T1
+h2 : 0 ≤ t2
+h2U : t2 ≤ T2
+h3 : 0 ≤ t3
+h3U : t3 ≤ T3
+i1 : 0 < invk x 1
+i2 : 0 < invk x 2
+i3 : 0 < invk x 3
+i4 : 0 < invk x 4
+I1 : invk x 1 ≤ 20 / 19
+I2 : invk x 2 ≤ 400 / 323
+I3 : invk x 3 ≤ 1600 / 969
+I4 : invk x 4 ≤ 32000 / 12597
+hOM : 0 ≤ OM
+hT1 : 0 ≤ T1
+hT2 : 0 ≤ T2
+hT3 : 0 ≤ T3
+hL : 0 ≤ (1 / 2 + 2 * x) * om
+hLU : (1 / 2 + 2 * x) * om ≤ (1 / 2 + 2 * (1 / 10)) * OM
+s1 : 0 ≤ 2 - 5 * x + (1 / 2 + 2 * x) * om
+s2 : 0 ≤ 1 - 6 * x
+s3 : 0 < 1 - 2 * x
+s4 : 0 < 1 - x
+s5 : 0 ≤ 1 - 5 * x
+s6 : 0 ≤ 1 - 3 * x
+a✝ : OM < om
+⊢ False
+failed
+review/MustFail1135b.lean:195:88: error: unsolved goals
+⊢ False
+review/MustFail1135b.lean:200:88: error: unsolved goals
+⊢ False
+review/MustFail1135b.lean:208:29: error: Application type mismatch: The argument
+  CrHi3
+has type
+  CrHi 3 (9555341 / 2500000) (4260711 / 1000000) (4260711 / 1000000 * (16801147 / 5000000))
+      (4260711 / 1000000 * (16801147 / 5000000) * (18655071 / 5000000)) ≤
+    22609 / 1000
+but is expected to have type
+  CrHi 6 (9555341 / 2500000) (4260711 / 1000000) (4260711 / 1000000 * (16801147 / 5000000))
+      (4260711 / 1000000 * (16801147 / 5000000) * (18655071 / 5000000)) ≤
+    22609 / 1000
+in the application
+  LE.le.trans
+    (CrTot_le 6 ω (t ω 1) (t ω 2) (t ω 3) x (9555341 / 2500000) (4260711 / 1000000)
+      (4260711 / 1000000 * (16801147 / 5000000)) (4260711 / 1000000 * (16801147 / 5000000) * (18655071 / 5000000)) ?m.63
+      hx0 hx1 (LT.lt.le ω_pos) ω_le (LT.lt.le (t_pos ω 1)) h1 (LT.lt.le (t_pos ω 2)) h2 (LT.lt.le (t_pos ω 3)) h3)
+    CrHi3
+review/MustFail1135b.lean:215:29: error: Application type mismatch: The argument
+  CrHi6
+has type
+  CrHi 6 (9555341 / 2500000) (4260711 / 1000000) (4260711 / 1000000 * (16801147 / 5000000))
+      (4260711 / 1000000 * (16801147 / 5000000) * (18655071 / 5000000)) ≤
+    45217 / 1000
+but is expected to have type
+  CrHi 12 (9555341 / 2500000) (4260711 / 1000000) (4260711 / 1000000 * (16801147 / 5000000))
+      (4260711 / 1000000 * (16801147 / 5000000) * (18655071 / 5000000)) ≤
+    45217 / 1000
+in the application
+  LE.le.trans
+    (CrTot_le 12 ω (t ω 1) (t ω 2) (t ω 3) x (9555341 / 2500000) (4260711 / 1000000)
+      (4260711 / 1000000 * (16801147 / 5000000)) (4260711 / 1000000 * (16801147 / 5000000) * (18655071 / 5000000)) ?m.63
+      hx0 hx1 (LT.lt.le ω_pos) ω_le (LT.lt.le (t_pos ω 1)) h1 (LT.lt.le (t_pos ω 2)) h2 (LT.lt.le (t_pos ω 3)) h3)
+    CrHi6
+review/MustFail1135b.lean:219:77: error: unsolved goals
+j : ℝ
+hj : 0 < j
+k : ℕ
+e : ∀ q ∈ range (k + 1), (j - ↑q + 1 / 2)⁻¹ = 1 / j / (1 - (↑q - 1 / 2) * (1 / j))
+⊢ (1 / j) ^ (k + 1) * (∏ x ∈ range (k + 1), (1 - (↑x - 1 / 2) * (1 / j)))⁻¹ =
+    (1 / j) ^ k * (∏ q ∈ range (k + 1), (1 - (↑q - 1 / 2) * (1 / j)))⁻¹
+review/MustFail1135b.lean:228:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (1 / ?m.50) ^ (k + 1) * invk (1 / ?m.50) k
+in the target expression
+  t w (j - k) / t w (j + 1) ≤ (1 / ↑j) ^ (k + 2) * invk (1 / ↑j) k
+
+w : ℝ
+j k : ℕ
+hj : 1 ≤ j
+hk : k ≤ j
+⊢ t w (j - k) / t w (j + 1) ≤ (1 / ↑j) ^ (k + 2) * invk (1 / ↑j) k
+review/MustFail1135b.lean:237:82: error: unsolved goals
+case calc.step
+ι : Type u_1
+s : Finset ι
+C ρ : ι → ℂ
+S w : ι → ℝ
+d : ι → ℕ
+rj : ℂ
+nu j p Cr Pm : ℝ
+hnu : 0 < nu
+hC : ∀ i ∈ s, ‖C i‖ ≤ S i * |p| * nu ^ d i / j ^ 2
+hρ : ∀ i ∈ s, ‖ρ i‖ * nu ^ d i ≤ w i * nu
+hr : ‖rj‖ ≤ Cr * nu * Pm * |p| / j ^ 2
+term : ∀ i ∈ s, ‖C i * ρ i‖ ≤ S i * w i * (|p| * nu / j ^ 2)
+⊢ (∑ i ∈ s, S i * w i + Cr * Pm) * |p| * nu / j ^ 2 ≤ (∑ i ∈ s, S i * w i + Cr) * |p| * nu / j ^ 2
+review/MustFail1135b.lean:258:47: error: unsolved goals
+case inr.calc.step
+f : ℕ → ℝ
+C nu : ℝ
+j0 : ℕ
+hj0 : 2 ≤ j0
+hCnu : 0 ≤ C * nu
+hf : ∀ (j : ℕ), j0 ≤ j → f j ≤ C * nu / ↑j ^ 2
+h2 : 2 ≤ ↑j0
+n : ℕ
+h : j0 < j0 + n
+⊢ C * nu / (↑j0 - 1) ≤ C * nu / ↑j0
+review/MustFail1135b.lean:282:47: error: linarith failed to find a contradiction
+case inl
+nu : ℕ
+h : 3 ≤ nu
+h3 : 3 ≤ ↑nu
+h10 : 2 * nu ≤ 10
+this : ↑nu ≤ 5
+a✝ : 1 / 2 * (10 - 1) < ↑nu
+⊢ False
+failed
+review/MustFail1135b.lean:283:75: error: linarith failed to find a contradiction
+case inr
+nu : ℕ
+h : 3 ≤ nu
+h3 : 3 ≤ ↑nu
+h10 : 10 ≤ 2 * nu
+a✝ : 1 / 2 * (2 * ↑nu - 1) < ↑nu
+⊢ False
+failed
+review/MustFail1135b.lean:292:102: error: Type mismatch
+  hρ i
+has type
+  ‖ρ i‖ * ↑nu ^ ![0, 2] i ≤ ![1, Wsup] i * ↑nu
+but is expected to have type
+  ‖ρ i‖ * ↑nu ^ ![1, 2] i ≤ ?m.301 i * ↑nu
+review/MustFail1135b.lean:306:102: error: Type mismatch
+  hρ i
+has type
+  ‖ρ i‖ * ↑nu ^ ![0, 2, 2] i ≤ ![1, Wsup, Wsup] i * ↑nu
+but is expected to have type
+  ‖ρ i‖ * ↑nu ^ ![1, 2, 2] i ≤ ?m.332 i * ↑nu
+review/MustFail1135b.lean:320:16: error: Type mismatch
+  hρ i
+has type
+  ‖ρ i‖ * ↑nu ^ ![0, 2] i ≤ ![Psup, Wsup] i * ↑nu
+but is expected to have type
+  ‖ρ i‖ * ↑nu ^ ![1, 2] i ≤ ?m.285 i * ↑nu
+review/MustFail1135b.lean:328:60: error: unsolved goals
+case calc.step
+f : ℕ → ℝ
+C p : ℝ
+nu N : ℕ
+hnu : 3 ≤ nu
+hC : 0 ≤ C
+hf : ∀ (j : ℕ), max (2 * nu) 10 ≤ j → f j ≤ C * |p| * ↑nu / ↑j ^ 2
+h10 : 10 ≤ max (2 * nu) 10
+hj0 : 10 ≤ ↑(max (2 * nu) 10)
+this : ↑nu / (↑(max (2 * nu) 10) - 1) ≤ 3 / 5
+⊢ 3 / 5 * C * |p| ≤ 1 / 2 * C * |p|
+review/MustFail1135b.lean:346:62: error: unsolved goals
+⊢ False
+review/MustFail1135b.lean:353:63: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  1 ≤ b ≤ 48
+where
+ b := ↑(k - 1)
+review/MustFail1135b.lean:368:44: error: unsolved goals
+case a
+l : List (ℕ × ℚ)
+Λ beyond : ℚ
+H : ℕ → ℝ
+hcov : List.map Prod.fst l = oddNu
+hchk : headCheck Λ l = true
+hΛ : 0 ≤ Λ
+hb : beyond ≤ 2 * Λ
+hE : HeadEnclOK l beyond H
+nu : ℕ
+hodd : Odd nu
+h3 : 3 ≤ nu
+hΛ' : 0 ≤ ↑Λ
+h99 : 99 < nu
+⊢ beyond ≤ Λ
+review/MustFail1135b.lean:400:64: error: mod_cast has type
+  C ≤ (Λ - beyond) * Lexp ^ 102
+but is expected to have type
+  C ≤ (Λ - beyond) * Lexp ^ 101
+review/MustFail1135b.lean:414:2: error: Type mismatch
+  this
+has type
+  H nu ≤ 11013 / 1000000 * Real.exp (736 / 1000 * ↑nu)
+but is expected to have type
+  H nu ≤ 11012 / 1000000 * Real.exp (736 / 1000 * ↑nu)
+review/MustFail1135b.lean:422:2: error: Type mismatch
+  this
+has type
+  H nu ≤ 58818 / 1000000 * Real.exp (736 / 1000 * ↑nu)
+but is expected to have type
+  H nu ≤ 58817 / 1000000 * Real.exp (736 / 1000 * ↑nu)
+review/MustFail1135b.lean:430:2: error: Type mismatch
+  this
+has type
+  H nu ≤ 33073 / 10000 * Real.exp (736 / 1000 * ↑nu)
+but is expected to have type
+  H nu ≤ 33072 / 10000 * Real.exp (736 / 1000 * ↑nu)
+review/MustFail1135b.lean:439:2: error: Type mismatch
+  this
+has type
+  H nu + T nu ≤ 10534 / 10000 * Real.exp (736 / 1000 * ↑nu)
+but is expected to have type
+  H nu + T nu ≤ 10533 / 10000 * Real.exp (736 / 1000 * ↑nu)
+review/MustFail1135b.lean:448:2: error: Type mismatch
+  this
+has type
+  H nu + T nu ≤ 21427 / 10000 * Real.exp (736 / 1000 * ↑nu)
+but is expected to have type
+  H nu + T nu ≤ 21426 / 10000 * Real.exp (736 / 1000 * ↑nu)
+review/MustFail1135b.lean:457:2: error: Type mismatch
+  this
+has type
+  H nu + T nu ≤ 174640 * Real.exp (736 / 1000 * ↑nu)
+but is expected to have type
+  H nu + T nu ≤ 174630 * Real.exp (736 / 1000 * ↑nu)
