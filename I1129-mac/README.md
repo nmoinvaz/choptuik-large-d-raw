@@ -1410,3 +1410,49 @@ E1 failure, keeps exit code 1, and its numbers are reported, not judged.
 
 A judged a = 4 run needs a series with K >= N + 614 plus a margin, about K 1150 at 1302 bits. That is a heavy-lane
 `ampl.py` run, which waits for a free lane.
+
+### Results of the b_0 test at D 1e3 (written 2026-12-01 04:44 UTC)
+
+Runs: jobS4a.sh (`step/b0_D1000_a2.*`, rc 0) and jobS5.sh (`step/b0_D1000_a4_nogate.*`, rc 1 by `--e1gate=0`, reported
+only). Both run on `--lin=1`, at nice 15. `b0_xj.py` compares them with #1131 (`step/b0_xj.log`, rc 0). The seed control
+is reported below when it ends.
+
+| measure (log10, relative to max abs Y at t_J) | a = 2 | a = 4 (reported) |
+|---|---|---|
+| E1 at t_J, worst over orders 0-10 | 1e-68.6, PASS | 1e-13.8 (reference unconverged, amendment above) |
+| E2 loss at t_J, 212 / 160 bits | 18.33 / 18.37, PASS | 28.11 / 12.88 (212's is the reference's error) |
+| E3 inward loss / E4 forcing control | 88.75 / 59.31, PASS | 114.62 / 53.79 |
+| m_b0, the move of a constant shift b_0 at t_0 | -23.27 | -29.68 |
+| d_0, d_2 / d_c (predicted b0c + m_b0) | -23.27, -23.27 / -3.27 (-3.27) | -29.68, -29.68 / -9.68 (-9.68) |
+| floor, the k = 1 run's error | -86.67 | -80.92 |
+| B1 | NOT droppable (-23.27 vs -64) | NOT droppable (reported) |
+| B2 | PASS | PASS (reported) |
+| B3 linearity, k0 / k2 / kc | -60.14 / -60.22 / -60.22 | -60.09 / -60.18 / -60.08 |
+| abs b_0 / abs Y | -25.37 | -31.75 |
+| #1131's measure, abs b_0 ((1 + a) t_J)^N, at z_J 1/2 | -91.11 | -74.66 |
+
+#1131's R5 agrees once the join point is matched. b0_real.py takes x_J = 0.7 (z_J 0.49), and the join is z_J = 1/2.
+That shift is +6.47 decades at a = 2 and +7.20 at a = 4, and it gives -84.64 and -67.46, R5's values to 0.01.
+So the two b_0 are the same numbers.
+
+The constant shift is not b_0's mode. At t_0 the h run is larger than W*(t_0) by 2.706, 2.707, 2.717 and 2.720
+decades in U, V, Q and c at a = 2. N log10(1/(1 - t_0)) is 2.726 there. At a = 4 the h run is larger by 1.79 to 1.81
+decades, and N log10(1/(1 - t_0)) is 1.814. So near the horizon W* has the size of b_0 (1 - t)^N, not of b_0. In Y,
+b_0's term is b_0 ((1 + a) t)^N times a slowly varying factor. The (1 - t)^-N in E is cancelled, and b_0's term is
+#1131's measure.
+
+A constant shift by b_0 at t_0 is 10^2.72 times W*(t_0) there (a = 2). If it were along b_0's mode, the rest of that
+mode, g, would have to grow by 61.73 decades to t_J at a = 2, and by 39.78 at a = 4 (`b0_xj.py`). So it most likely
+follows a different solution of L_E, one that reaches the join at 10^-23.27 of Y. The criteria named this limit: the
+test does not move b_0 through the series' recurrence. The measured start sizes show that this limit is most likely the
+whole of b_0's effect.
+
+So B1 answers a different question: a constant start error of size b_0 is not droppable. It does not decide whether
+b_0 itself is droppable. With b_0's term taken as b_0 (1 - t_J)^N g(t_J), the estimate without g is -87.72 at a = 2
+and -71.26 at a = 4 (`b0_xj.py`). That is an estimate, not a measurement. g, the rest of b_0's mode, is not known here.
+
+The decisive run starts from W*(t_0) + (k - 1) H(t_0), where H is b_0's own solution of L_E: the derivative of the
+series W* with respect to b_0 through the horizon recurrence. That is not built yet.
+
+The stepper's own error at the join is -86.67 relative to Y at a = 2 (the floor), at 212 bits. W*(t_J) is 10^-41.48
+of Y there (`b0_xj.py`), so band 1 at the join needs about 23 of its own digits for 1e-64 in Y.
