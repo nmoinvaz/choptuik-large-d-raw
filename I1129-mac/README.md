@@ -1206,3 +1206,40 @@ Controls: `a1_profile.py plant` uses b_j = (-1)^j C(N, j) r^j, so A_1 = (1 - r t
 - The profile must give that A_1 to 1e-30 relative at every t.
 - Its step loss must be log10((1 - r t_0)^N / (1 - r t_J)^N) to 1e-6.
 - `--mutate=abs` (summing |b_j| t^j) must fail both.
+
+### Result (2026-12-01 02:31 UTC; `planted/a1_profile.py`, `planted/prof_table.py`, files in `planted/prof/`)
+
+Controls: `a1_profile.py plant` PASS at N 124 and 499 (exact rational values, step loss to 1e-6); `--mutate=abs` FAIL
+(rc 1), as required.
+
+| D | a | bits | C (series at t_J) | L (stepping, lower estimate) | log10 A_1(0)/V | with neutral growth, t_0 0.05 t_J |
+|---|---|---|---|---|---|---|
+| 1000 | 16 | 641 | 24.05 | not converged at t_J | 12.66 | 15.42 |
+| 1000 | 2 | 1302 | 62.62 | 16.02 | 16.02 | 17.91 |
+| 250 | 0.5 | 641 | 36.61 | not converged at t_J | 19.80 | 22.11 |
+| 250 | 0 | 1302 | 48.44 | not converged at t_J | 27.91 | 29.94 |
+| 250 | 1 | 641 | 28.94 | not converged at t_J | 14.73 | 17.22 |
+| 250 | 2 | 641 | 26.92 | 15.67 | 15.67 | 18.37 |
+| 250 | 4 | 641 | 17.78 | 10.04 | 10.04 | 12.96 |
+J2 (linear in N through D 250 and 1e3, a = 2): D 2e4: 24.9, D 1e5: 62.1, D 2.5e5: 131.9, D 1e6: 481.0
+a = 2: dev = max over fields and s of |rel(s) - rel(0) - N log10(1 - t)|; t_x = t/t_J where rel(0) + N log10(1-t) = 0
+  D250_a2_b641: N 124; dev on s <= 0.2: 0.041; dev on [0, 1]: 0.179; N log10(1/(1 - t_J)) 15.49; t_x/t_J 1.002-1.010
+  D1000_a2_b1302: N 499; dev on s <= 0.2: 0.046; dev on [0, 1]: 47.724; N log10(1/(1 - t_J)) 62.34; t_x/t_J 0.261-0.285
+log10(b_0 / p) lower bound per field (U V Q X c G order as stored):
+  D250_a2_b641: U 15.26, V 15.21, Q 15.27, X 15.27, c 15.27, G 15.27; min 15.21, max 15.27
+  D1000_a2_b1302: U 14.68, V 14.69, Q 16.02, X 14.71, c 14.62, G 14.71; min 14.62, max 16.02
+
+Verdicts against the criterion above:
+- L <= 32 at D 1e3: 16.02 at a = 2. OK.
+- J2 (linear L(N) through D 250 and 1e3 at a = 2): OK at D 2e4, BAD at D 1e5, 2.5e5 and 1e6. So by this section's rule
+  the stepper is not built yet.
+- The J2 fit joins a saturated point to an unsaturated one. At D 250, A_1's own (1 - t)^N decay meets V at 1.00-1.01 t_J,
+  so L there is mostly that decay (124 log10(4/3) = 15.49). At D 1e3 it meets V at 0.26-0.29 t_J. The ratio of b_0 to
+  the non-decaying part is >= 15.21-15.27 at D 250 and 14.62-16.02 at D 1e3, per field. So the data do not show L
+  growing with N, and they do not show it flat. A third D at a = 2 decides J2. That is t5's call, since D 1e3 at
+  1302 bits took 1 h 38 min (`runs_f.txt`).
+- a = 1 and a <= 1/2 are not converged at t_J in the stored orders. Their L is open. a = 4's 10.04 at D 250 is the
+  band-0 tail's.
+- Discrepancy: the first #1129 post of this result (comment 7298693325) said the D 250 plateau is below 0.1 V and the
+  ratio above 16.5. The saturation check shows a 0.18-decade departure from the pure decay, so the bound is 15.2. The
+  comment was corrected in place, with a note.

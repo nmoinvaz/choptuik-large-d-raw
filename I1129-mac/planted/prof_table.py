@@ -31,3 +31,27 @@ a, b = rows["D250_a2_b641"], rows["D1000_a2_b1302"]
 c1 = (b[1] - a[1]) / (b[0] - a[0]); c0 = a[1] - c1 * a[0]
 print("J2 (linear in N through D 250 and 1e3, a = 2): " + ", ".join(f"D {D}: {c0 + c1 * N:.1f}" for D, N in
       (("2e4", 9999), ("1e5", 49999), ("2.5e5", 124999), ("1e6", 499999))))
+# Saturation check at a = 2: deviation of rel(t) from the pure (1 - t)^N decay from t = 0, worst field, and the t where
+# that decay alone meets V (rel 0)
+print("a = 2: dev = max over fields and s of |rel(s) - rel(0) - N log10(1 - t)|; t_x = t/t_J where rel(0) + N log10(1-t) = 0")
+for tag in ("D250_a2_b641", "D1000_a2_b1302"):
+    r = json.load(open(f"prof/prof_{tag}.json"))
+    N, tJ = r["N"], 1 / (2 + r["a"])
+    devs, txs = [], []
+    for f, v in r["fields"].items():
+        rr = v["rows"]
+        r0 = rr["0"]["rel"]
+        devs.append(max(abs(rr[s]["rel"] - r0 - N * math.log10(1 - int(s) / 100 * tJ)) for s in rr if int(s) <= 20))
+        devs.append(max(abs(rr[s]["rel"] - r0 - N * math.log10(1 - int(s) / 100 * tJ)) for s in rr))
+        txs.append((1 - 10 ** (-r0 / N)) / tJ)
+    print(f"  {tag}: N {N}; dev on s <= 0.2: {max(devs[0::2]):.3f}; dev on [0, 1]: {max(devs[1::2]):.3f}; "
+          f"N log10(1/(1 - t_J)) {N * math.log10(1 / (1 - tJ)):.2f}; t_x/t_J {min(txs):.3f}-{max(txs):.3f}")
+# b_0 over the non-decaying part p, per field: |p(t_J)| <= V + |b_0| (1 - t_J)^N, so log10(b_0/p) >= rel(0) -
+# log10(1 + 10^(rel(0) + N log10(1 - t_J))); at D 1e3 the decay term is negligible and the bound is rel(0)
+print("log10(b_0 / p) lower bound per field (U V Q X c G order as stored):")
+for tag in ("D250_a2_b641", "D1000_a2_b1302"):
+    r = json.load(open(f"prof/prof_{tag}.json"))
+    N, tJ = r["N"], 1 / (2 + r["a"])
+    lb = {f: v["rows"]["0"]["rel"] - math.log10(1 + 10 ** (v["rows"]["0"]["rel"] + N * math.log10(1 - tJ)))
+          for f, v in r["fields"].items()}
+    print(f"  {tag}: " + ", ".join(f"{f} {x:.2f}" for f, x in lb.items()) + f"; min {min(lb.values()):.2f}, max {max(lb.values()):.2f}")

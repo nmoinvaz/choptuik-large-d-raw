@@ -8,3 +8,9 @@
 | 250 | 2 | 641 | 26.92 | 15.67 | 15.67 | 18.37 |
 | 250 | 4 | 641 | 17.78 | 10.04 | 10.04 | 12.96 |
 J2 (linear in N through D 250 and 1e3, a = 2): D 2e4: 24.9, D 1e5: 62.1, D 2.5e5: 131.9, D 1e6: 481.0
+a = 2: dev = max over fields and s of |rel(s) - rel(0) - N log10(1 - t)|; t_x = t/t_J where rel(0) + N log10(1-t) = 0
+  D250_a2_b641: N 124; dev on s <= 0.2: 0.041; dev on [0, 1]: 0.179; N log10(1/(1 - t_J)) 15.49; t_x/t_J 1.002-1.010
+  D1000_a2_b1302: N 499; dev on s <= 0.2: 0.046; dev on [0, 1]: 47.724; N log10(1/(1 - t_J)) 62.34; t_x/t_J 0.261-0.285
+log10(b_0 / p) lower bound per field (U V Q X c G order as stored):
+  D250_a2_b641: U 15.26, V 15.21, Q 15.27, X 15.27, c 15.27, G 15.27; min 15.21, max 15.27
+  D1000_a2_b1302: U 14.68, V 14.69, Q 16.02, X 14.71, c 14.62, G 14.71; min 14.62, max 16.02
