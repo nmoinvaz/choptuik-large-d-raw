@@ -1485,3 +1485,71 @@ C grows linearly in N at every a with two D, as the model says. The measured slo
 model's 0.0969, and 0.0634 at a = 4 (void) against 0.0669. At a = 1 it is 0.1386 against 0.1249, and at a = 16 0.0479
 against 0.0235. The measured C sits 4 to 28 decades above the model. So summing band 1's series at the join fails at
 Tier A and B D for every decided a. This is why the Taylor-step route exists.
+
+## b_0 through the horizon recurrence (written 2026-12-01 05:05 UTC, before the runs)
+
+t5's item 1: the decisive run along H = ∂W*/∂b_0, with the pass bar |H b_0| at t_J against 1e-64 of Y.
+
+**What is moved.** y_N is not a free datum. The recurrence fixes it from the orders below N, because L_N is regular
+(condition number 38.8 at D 250; `h_join.py` prints it at each D). So b_0 = y_N/(1 + a)^N is moved by a defect at order
+N. `mob1129h/mobius_mp.py`, a copy of the recurrence, scales every field's order N by κ after it is solved
+(environment variable `B0K`). It then forms q_N and c_(N+1) again from the scaled values and computes every later
+order by the recurrence. The move is d = y(κ) − y(1) at orders ≥ N. At D 1e3, K 950 < 2N − 1 = 997, so every stored
+order is in band 1. There the series is linear in y_N, and d = (κ − 1) b_0 H up to rounding. The κ = 0 run gives
+−b_0 H.
+
+**The hook, checked on a small case** (`planted/hook_check.py`: D 12, N 5, M 8, a 2, K 16, 60 digits; already run,
+log `step/hook_check.log`, rc 0):
+
+| check | what | result |
+|---|---|---|
+| H1 | without `B0K`, the series is the original's bit for bit | PASS |
+| H2 | κ = 1 reproduces it to ≤ 1e-55 relative | PASS, 1e-60.9 |
+| H3 | κ = 0: orders < N bit for bit, order N zero, later orders moved | PASS |
+| H4 | linear in κ at orders N..2N − 2 (≤ 1e-50), nonlinear at 2N − 1 (> 1e-30) | PASS, 1e-59.9 and 1e-1.1 |
+| H5 | q_N used equals q_N formed directly from the series (≤ 1e-50) | PASS, 1e-61.3 |
+| H6 | c_(N+1) satisfies its equation (≤ 1e-50) | PASS |
+| `--mutate=q` | skips the q_N recompute: H5 must fail | rc 1, H5 1e-0.4 |
+| `--mutate=c` | skips the c_(N+1) recompute: H6 must fail | rc 1, H6 1e0.5 |
+
+H2 is not bit for bit: X_N's entries carry bits beyond the working precision (8 of 8, from the solve's extra
+precision), and the multiplication by 1 rounds them. H4 cannot see either mutation, since an unscaled q_N or c_(N+1)
+still leaves the series affine in κ.
+
+**Runs.**
+- Pilot: D 250, a = 2, 641 bits, K 500, state `D250.npz`, against `fam_D250_a2_b641.npz`. It checks the path end to
+  end (R0, C1, C2) and is not judged against B1: band 2 enters at order 2N − 1 = 247 < K. It is reported at full J and
+  at `--Jmax` = N − 2, the orders where the move is linear.
+- Decisive: D 1e3, a = 2, 1302 bits, K 950, state `D1000.npz`, against `fam_D1000_a2_b1302.npz` (jobF3/F4, same
+  arguments). κ = 0 first, then the control κ = 1 + 10^30, one after the other (about 1h38m each).
+
+**Measures** (`planted/h_join.py`). Each is per field f, as log10 relative to max_θ |Y_f(t_J)|, with Y = A_0 + A_1
+from the reference. The move at the join, dY_f(t_J), is the band split of d summed exactly at t_J.
+- R0: orders < N string-identical to the reference in every field; order N equal to κ times the reference to
+  2^-(prec−10) relative (exactly 0 for κ = 0). A run that fails R0 gives no verdict.
+- R1: the move's last 20 terms max_θ |db_j| t_J^j are ≤ 1e-70 of |Y_f| in every field.
+- m_0 = max_f log10 max_θ |dY_f(t_J)| / max_θ |Y_f(t_J)| for κ = 0, that is |b_0 H(t_J)| against Y.
+- floor: the rounding bound of the move, Σ_j max_θ (A_ref + A_run)_j t_J^j (1 + a)^-N 2^-prec over |Y_f|, worst field.
+- **B1: b_0 is droppable iff m_0 < −64, R1 holds and m_0 ≥ floor + 4.** If m_0 is below its floor and C1 fires, m_0
+  is taken from the control as m_c − 30.
+- C1, the control, must fire: |m_c − (m_0 + 30)| ≤ 0.5, m_c ≥ floor_c + 4, and the linearity residual
+  max_f max_θ |dY_c (κ_0 − 1) − dY_0 (κ_c − 1)| / |dY_c (κ_0 − 1)| ≤ 1e-20.
+- C2 must fail: `--mutate=ref` (the reference as the control run: no move) and `--mutate=kc` (a claimed κ_c − 1 ten
+  times too large), each rc 1.
+- Reported, not judged: m per field, the hump of the move's terms, the y-tail of the move, bare = log10 max_θ |y_N|
+  t_J^N / |Y| (#1131's monomial), g = m − bare, |b_0|/|Y|, L_N's singular values, and each run's time.
+
+**What follows.** If b_0 is droppable, band 1 at the join comes from A_0 alone, and the stepper's measured loss is
+the remaining question. If not, b_0 must be carried to the join. Per t5, a = 4 stays reported only, and its K 1150 lane
+runs only if a = 2's m_0 lands within 10 decades of −64.
+
+### Amendment (2026-12-01 05:08 UTC): h_join's planted check
+
+- B1 now reads "invalid (C1 did not fire)" when the control does not fire. This makes the rule stricter, not looser.
+- `planted/h_plant.py REF KAPPA OUT` writes a planted run from the D 250 reference: every order ≥ N of every field is
+  scaled by κ, so the move is exactly linear, (κ − 1) A_1.
+- On κ 0 and κ 1 + 10^30, h_join gives R0 PASS. C1 fires: m_c − m_0 = 30.000 against the predicted 30, and the
+  linearity is 1e-243.9. rc is 0.
+- `--mutate=kc` and `--mutate=ref` each make C1 fail, B1 reads invalid, and rc is 1.
+- Logs are in `planted/hplant/hj.log`, `hjkc.log` and `hjref.log`. The planted npz files are not kept, since
+  h_plant.py makes them again.

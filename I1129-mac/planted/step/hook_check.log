@@ -1,0 +1,10 @@
+H1 no B0K, bit for bit: PASS
+b0 hook: order 5 scaled by 1.0; q_k and c_(k+1) recomputed
+H2 B0K=1: worst relative gap 1e-60.9; X_N entries with bits beyond prec 203: 8 of 8: PASS
+b0 hook: order 5 scaled by 0.0; q_k and c_(k+1) recomputed
+H3 B0K=0: orders < N bit for bit PASS | order N zero PASS | orders > N moved PASS
+b0 hook: order 5 scaled by 2.0; q_k and c_(k+1) recomputed
+H4 linearity: worst over orders N..2N-2 1e-59.9; at 2N-1 1e-1.1: PASS
+H5 q_N against the direct form, kappa 0 and 2: 1e-61.3 (kappa 0's q_N against the unhooked q_N: 1e-0.4): PASS
+H6 c_(N+1) equation, kappa 0 and 2: 1e-999.0: PASS
+hook_check: PASS

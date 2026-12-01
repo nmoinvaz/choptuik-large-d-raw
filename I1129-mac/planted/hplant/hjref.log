@@ -1,0 +1,21 @@
+h_join: D 250.0 N 124 a 2.0 prec 641 K 500 J 376 Pfix 702 mutate 'ref'
+run 0 (kappa 0, p0.npz): R0 PASS (orders < N differing 0, order N worst rel 1e-inf, zero True)
+  U: m   -38.651  floor   -203.50  hump j   25 at   -11.78  last20  -108.86 R1 ok  rate -0.3019  y-tail   -38.651 (last  -116.44)  bare   -38.50  g   -0.15  b0 term   -23.01
+  V: m   -40.154  floor   -205.21  hump j   25 at   -13.39  last20  -111.24 R1 ok  rate -0.3025  y-tail   -40.154 (last  -118.28)  bare   -40.12  g   -0.03  b0 term   -24.63
+  Q: m   -40.297  floor   -205.28  hump j   25 at   -13.39  last20  -110.72 R1 ok  rate -0.3021  y-tail   -40.297 (last  -118.75)  bare   -40.12  g   -0.17  b0 term   -24.63
+  X: m   -38.448  floor   -203.42  hump j   25 at   -11.53  last20  -109.11 R1 ok  rate -0.3017  y-tail   -38.448 (last  -114.75)  bare   -38.27  g   -0.18  b0 term   -22.78
+  c: m   -40.644  floor   -205.63  hump j   25 at   -13.74  last20  -111.13 R1 ok  rate -0.3023  y-tail   -40.644 (last  -119.14)  bare   -40.47  g   -0.17  b0 term   -24.98
+  G: m   -38.235  floor   -203.21  hump j   25 at   -11.32  last20  -108.87 R1 ok  rate -0.3016  y-tail   -38.235 (last  -114.74)  bare   -38.06  g   -0.18  b0 term   -22.57
+  run 0: m -38.235 (G), floor -203.21, R1 PASS
+run c (kappa 1e+30, fam_D250_a2_b641.npz): R0 FAIL (orders < N differing 0, order N worst rel 1e0.0, zero True)
+  U: m      -inf  floor   -203.20  hump j    0 at     -inf  last20     -inf R1 ok  rate     nan  y-tail      -inf (last     -inf)  bare   -38.50  g    -inf  b0 term   -23.01
+  V: m      -inf  floor   -204.91  hump j    0 at     -inf  last20     -inf R1 ok  rate     nan  y-tail      -inf (last     -inf)  bare   -40.12  g    -inf  b0 term   -24.63
+  Q: m      -inf  floor   -204.98  hump j    0 at     -inf  last20     -inf R1 ok  rate     nan  y-tail      -inf (last     -inf)  bare   -40.12  g    -inf  b0 term   -24.63
+  X: m      -inf  floor   -203.12  hump j    0 at     -inf  last20     -inf R1 ok  rate     nan  y-tail      -inf (last     -inf)  bare   -38.27  g    -inf  b0 term   -22.78
+  c: m      -inf  floor   -205.33  hump j    0 at     -inf  last20     -inf R1 ok  rate     nan  y-tail      -inf (last     -inf)  bare   -40.47  g    -inf  b0 term   -24.98
+  G: m      -inf  floor   -202.91  hump j    0 at     -inf  last20     -inf R1 ok  rate     nan  y-tail      -inf (last     -inf)  bare   -38.06  g    -inf  b0 term   -22.57
+  run c: m -inf (U), floor -202.91, R1 PASS
+L_N: sigma_min 3.02082 sigma_max 117.208 cond 38.8
+C1 control: m_c -inf predicted -8.235 (|diff| inf <= 0.5: False); above its floor -202.91 + 4: False; linearity 1einf <= 1e-20: False: NOT fired
+B1: m_0 -38.235 (from the kappa 0 run) against -64: invalid (C1 did not fire)
+h_join: rc 1, 4 s
