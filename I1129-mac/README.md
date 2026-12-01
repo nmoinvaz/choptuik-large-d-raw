@@ -1553,3 +1553,23 @@ runs only if a = 2's m_0 lands within 10 decades of −64.
 - `--mutate=kc` and `--mutate=ref` each make C1 fail, B1 reads invalid, and rc is 1.
 - Logs are in `planted/hplant/hj.log`, `hjkc.log` and `hjref.log`. The planted npz files are not kept, since
   h_plant.py makes them again.
+
+### Pilot results, D 250, a = 2 (2026-12-01 05:23 UTC)
+
+These come from `planted/jobH1.sh`, with logs in `planted/hrun/` and run times in `planted/runs_h.txt`. Each hooked run
+took about 6 min and printed `b0 hook: order 124`. The pilot checks the path and is not judged against B1.
+
+| check | full J (376) | J = N − 2 (122) | verdict |
+|---|---|---|---|
+| R0, both runs | PASS | PASS | OK |
+| m_0 (κ = 0), worst field U | −22.432 | −22.432 | reported |
+| R1 (κ = 0), last 20 terms in U | −78.12 | −31.31 | full J OK |
+| C1, m_c against m_0 + 30 | 14.696 vs 7.568: not fired | 7.568 vs 7.568, linearity 1e-170.7: fired | OK where linear |
+| C2 `--mutate=ref`, `--mutate=kc` (at J 122) | — | C1 not fired, rc 1 each | OK |
+
+- C1 fails at full J for the reason the criteria named: band 2 enters at order 2N − 1 = 247 < K. At κ = 10^30 the
+  terms in κ² b_0² dominate there, and the control's series grows (rate +0.069 per order in U). The κ = 0 run has no
+  such term at the level read, and its m_0 agrees to three decimals between the two J.
+- At D 1e3, K 950 < 2N − 1 = 997, so the whole stored series is linear, and C1 is read at full J as written.
+- Reported: b_0's term in the split is −23.01 (U), against the measured −22.43. bare is −38.50 and g is 16.07. The
+  move's terms peak at 1e-10.92 (j 25) and cancel by 11.5 decades in the sum. The floor is −187.87.

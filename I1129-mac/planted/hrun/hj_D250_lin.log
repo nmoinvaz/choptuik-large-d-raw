@@ -1,0 +1,21 @@
+h_join: D 250.0 N 124 a 2.0 prec 641 K 500 J 122 Pfix 702 mutate ''
+run 0 (kappa 0, h_D250_a2_k0.npz): R0 PASS (orders < N differing 0, order N worst rel 1e-inf, zero True)
+  U: m   -22.432  floor   -187.87  hump j   25 at   -10.92  last20   -31.31 R1 NO  rate -0.2571  y-tail   -22.432 (last   -38.55)  bare   -38.50  g   16.07  b0 term   -23.01
+  V: m   -24.450  floor   -189.89  hump j   25 at   -13.09  last20   -33.48 R1 NO  rate -0.2575  y-tail   -24.450 (last   -40.56)  bare   -40.12  g   15.67  b0 term   -24.63
+  Q: m   -26.584  floor   -191.97  hump j   25 at   -13.47  last20   -33.85 R1 NO  rate -0.2563  y-tail   -26.584 (last   -42.30)  bare   -40.12  g   13.54  b0 term   -24.63
+  X: m   -24.361  floor   -189.78  hump j   24 at   -11.87  last20   -31.99 R1 NO  rate -0.2540  y-tail   -24.361 (last   -40.13)  bare   -38.27  g   13.91  b0 term   -22.78
+  c: m   -28.639  floor   -194.06  hump j   25 at   -13.83  last20   -34.09 R1 NO  rate -0.2598  y-tail   -28.639 (last   -44.24)  bare   -40.47  g   11.83  b0 term   -24.98
+  G: m   -24.359  floor   -189.78  hump j   24 at   -11.63  last20   -31.69 R1 NO  rate -0.2556  y-tail   -24.359 (last   -40.13)  bare   -38.06  g   13.70  b0 term   -22.57
+  run 0: m -22.432 (U), floor -187.87, R1 FAIL
+run c (kappa 1e+30, h_D250_a2_kc.npz): R0 PASS (orders < N differing 0, order N worst rel 1e-191.1, zero True)
+  U: m     7.568  floor   -157.87  hump j   25 at    19.08  last20    -1.31 R1 NO  rate -0.2571  y-tail     7.568 (last    -8.55)  bare   -38.50  g   46.07  b0 term   -23.01
+  V: m     5.550  floor   -159.89  hump j   25 at    16.91  last20    -3.48 R1 NO  rate -0.2575  y-tail     5.550 (last   -10.56)  bare   -40.12  g   45.67  b0 term   -24.63
+  Q: m     3.416  floor   -161.97  hump j   25 at    16.53  last20    -3.85 R1 NO  rate -0.2563  y-tail     3.416 (last   -12.30)  bare   -40.12  g   43.54  b0 term   -24.63
+  X: m     5.639  floor   -159.78  hump j   24 at    18.13  last20    -1.99 R1 NO  rate -0.2540  y-tail     5.639 (last   -10.13)  bare   -38.27  g   43.91  b0 term   -22.78
+  c: m     1.361  floor   -164.06  hump j   25 at    16.17  last20    -4.09 R1 NO  rate -0.2598  y-tail     1.361 (last   -14.24)  bare   -40.47  g   41.83  b0 term   -24.98
+  G: m     5.641  floor   -159.78  hump j   24 at    18.37  last20    -1.69 R1 NO  rate -0.2556  y-tail     5.641 (last   -10.13)  bare   -38.06  g   43.70  b0 term   -22.57
+  run c: m 7.568 (U), floor -157.87, R1 FAIL
+L_N: sigma_min 3.02082 sigma_max 117.208 cond 38.8
+C1 control: m_c 7.568 predicted 7.568 (|diff| 0.000 <= 0.5: True); above its floor -157.87 + 4: True; linearity 1e-170.7 <= 1e-20: True: fired
+B1: m_0 -22.432 (from the kappa 0 run) against -64: undecided (R1 fails)
+h_join: rc 0, 2 s
