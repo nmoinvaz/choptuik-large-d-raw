@@ -1,0 +1,523 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135s.lean:31:2: error: unsolved goals
+case e'_9
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+hq : 0 < 1 - x ^ 2
+h : HasDerivAt (log - fun x => log (1 - (id ^ 2) x) / 2) (x⁻¹ - -(↑2 * id x ^ (2 - 1) * 1) / (1 - (id ^ 2) x) / 2) x
+⊢ 2 - x ^ 2 * 2 = 2 + x ^ 2 * 2
+review/MustFail1135s.lean:38:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 - (1 - t) ^ 2
+in the target expression
+  t * (1 / ((1 - t) * (1 + (1 - t) ^ 2))) = 1 / ((1 - t) * (2 - t))
+
+t : ℝ
+h0 : 0 < t
+h1 : t < 1
+ha : 1 - t ≠ 0
+hb : 2 - t ≠ 0
+⊢ t * (1 / ((1 - t) * (1 + (1 - t) ^ 2))) = 1 / ((1 - t) * (2 - t))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135s.lean:42:81: error: unsolved goals
+t : ℝ
+h0 : 0 < t
+h1 : t < 1
+⊢ log t * (1 / 2) - log (1 - t) + log (2 - t) * (1 / 2) = log t * (-1 / 2) + log (1 - t) + log (2 - t) * (-1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135s.lean:56:2: error: unsolved goals
+case e'_9
+t : ℝ
+h0 : 0 < t
+h1 : t < 1
+ha : 0 < 1 - t
+hb : 0 < 2 - t
+h :
+  HasDerivAt (((fun x => log x / 2) - fun y => log (1 - id y)) + fun x => log (2 - id x) / 2)
+    (t⁻¹ / 2 - -1 / (1 - id t) + -1 / (2 - id t) / 2) t
+⊢ t * 2 = 2
+review/MustFail1135s.lean:59:38: error: unsolved goals
+⊢ False
+review/MustFail1135s.lean:63:46: error: linarith failed to find a contradiction
+t : ℝ
+h1 : t < 3
+a✝ : 1 - t ≤ 0
+⊢ False
+failed
+review/MustFail1135s.lean:63:60: error: linarith failed to find a contradiction
+t : ℝ
+h1 : t < 3
+a✝ : 2 - t ≤ 0
+⊢ False
+failed
+review/MustFail1135s.lean:70:2: error: linarith failed to find a contradiction
+t : ℝ
+h0 : -1 ≤ t
+h1 : t < 1
+hp : 0 < (1 - t) * (2 - t)
+a✝ : 1 * 2 < 1 * ((1 - t) * (2 - t))
+⊢ False
+failed
+review/MustFail1135s.lean:75:50: error: linarith failed to find a contradiction
+a : ℝ
+ha : a ∈ Ico 0 3
+b : ℝ
+hb : b ∈ Ico 0 3
+hab : a ≤ b
+a✝ : 1 - a ≤ 0
+⊢ False
+failed
+review/MustFail1135s.lean:75:71: error: linarith failed to find a contradiction
+a : ℝ
+ha : a ∈ Ico 0 3
+b : ℝ
+hb : b ∈ Ico 0 3
+hab : a ≤ b
+a✝ : 2 - a ≤ 0
+⊢ False
+failed
+review/MustFail1135s.lean:76:50: error: linarith failed to find a contradiction
+a : ℝ
+ha : a ∈ Ico 0 3
+b : ℝ
+hb : b ∈ Ico 0 3
+hab : a ≤ b
+hpa : 0 < (1 - a) * (2 - a)
+a✝ : 1 - b ≤ 0
+⊢ False
+failed
+review/MustFail1135s.lean:76:71: error: linarith failed to find a contradiction
+a : ℝ
+ha : a ∈ Ico 0 3
+b : ℝ
+hb : b ∈ Ico 0 3
+hab : a ≤ b
+hpa : 0 < (1 - a) * (2 - a)
+a✝ : 2 - b ≤ 0
+⊢ False
+failed
+review/MustFail1135s.lean:78:2: error: linarith failed to find a contradiction
+a : ℝ
+ha : a ∈ Ico 0 3
+b : ℝ
+hb : b ∈ Ico 0 3
+hab : a ≤ b
+hpa : 0 < (1 - a) * (2 - a)
+hpb : 0 < (1 - b) * (2 - b)
+a✝ : 1 * ((1 - a) * (2 - a)) < 1 * ((1 - b) * (2 - b))
+⊢ False
+failed
+review/MustFail1135s.lean:82:2: error: Tactic `apply` failed: could not unify the conclusion of `strictMonoOn_of_deriv_pos (convex_Ioo 0 1)`
+  StrictMonoOn ?m.28 (Ioo 0 1)
+with the goal
+  StrictAntiOn psi (Ioo 0 1)
+
+Note: The full type of `strictMonoOn_of_deriv_pos (convex_Ioo 0 1)` is
+  ContinuousOn ?m.28 (Ioo 0 1) → (∀ x ∈ interior (Ioo 0 1), 0 < deriv ?m.28 x) → StrictMonoOn ?m.28 (Ioo 0 1)
+
+⊢ StrictAntiOn psi (Ioo 0 1)
+review/MustFail1135s.lean:94:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a + 0
+in the target expression
+  rexp (n * psi t) = t ^ (n / 2 + 1) * ((2 - t) ^ (n / 2) / (1 - t) ^ n)
+
+n t : ℝ
+h0 : 0 < t
+h1 : t < 1
+ha : 0 < 1 - t
+hb : 0 < 2 - t
+⊢ rexp (n * psi t) = t ^ (n / 2 + 1) * ((2 - t) ^ (n / 2) / (1 - t) ^ n)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135s.lean:100:115: error: unsolved goals
+n k s : ℝ
+h0 : 0 < s
+h1 : s < 1
+⊢ s ^ (n * (1 / 2)) * s ^ k * (2 - s) ^ (n * (1 / 2)) * ((1 - s) ^ n)⁻¹ =
+    s ^ (n * (1 / 2)) * (2 - s) ^ (n * (1 / 2)) * ((1 - s) ^ n)⁻¹ * s ^ (1 + k)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135s.lean:105:99: error: unsolved goals
+n k j s : ℝ
+h0 : 0 < s
+⊢ s ^ (n * (1 / 2) + k) * s ^ j * (2 - s) ^ (n * (1 / 2)) * ((1 - s) ^ n)⁻¹ =
+    s ^ (n * (1 / 2) + k) * (2 - s) ^ (n * (1 / 2)) * ((1 - s) ^ n)⁻¹ * s ^ (j * 2)
+review/MustFail1135s.lean:111:27: error(lean.invalidField): Invalid field `ne'`: The environment does not contain `Real.le.ne'`, so it is not possible to project the field `ne'` from an expression
+  h
+of type `Real.le✝ 0 (n / 2 + k)`
+review/MustFail1135s.lean:110:70: error: unsolved goals
+n k : ℝ
+h : 0 ≤ n / 2 + k
+⊢ 0 ^ (n / 2 + k) * ((2 - 0) ^ (n / 2) / (1 - 0) ^ n) = 0
+review/MustFail1135s.lean:115:28: error: linarith failed to find a contradiction
+n k s : ℝ
+h0 : 0 ≤ s
+h1 : s < 3
+a✝ : 1 - s < 0
+⊢ False
+failed
+review/MustFail1135s.lean:128:44: error: Application type mismatch: The argument
+  h
+has type
+  -1 ≤ n / 2 + k
+but is expected to have type
+  0 ≤ n / 2 + k
+in the application
+  Or.inr h
+review/MustFail1135s.lean:132:31: error: Application type mismatch: The argument
+  h
+has type
+  -1 ≤ n / 2 + k
+but is expected to have type
+  0 ≤ n / 2 + k
+in the application
+  continuousAt_wt h
+review/MustFail1135s.lean:139:21: error: linarith failed to find a contradiction
+n : ℝ
+hn : 0 ≤ n
+this : Tendsto (wt n 0) (𝓝 0) (𝓝 (wt n 0 0))
+a✝ : n / 2 + 0 ≤ 0
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135s.lean:146:87: error: unsolved goals
+n t : ℝ
+h0 : 0 < t
+h1 : t < 1
+⊢ n * ell t * rexp (n * psi t) = n * ell t * rexp (n * psi t) * t⁻¹
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135s.lean:152:64: error: unsolved goals
+n k s : ℝ
+h0 : 0 < s
+h1 : s < 1
+hd :
+  HasDerivAt ((fun s => rexp (n * psi s)) * fun x => x ^ (k + 1))
+    (n * ell s / s * rexp (n * psi s) * s ^ (k + 1) + rexp (n * psi s) * ((k + 1) * s ^ (k + 1 - 1))) s
+he : wt n (k + 1) =ᶠ[𝓝 s] fun x => rexp (n * psi x) * x ^ (k + 1)
+⊢ 2 + n * ell s * 2 + k * 2 = 2 + n + k * 2
+review/MustFail1135s.lean:164:50: error: linarith failed to find a contradiction
+t : ℝ
+h1 : t < 3
+a✝ : 1 - t ≤ 0
+⊢ False
+failed
+review/MustFail1135s.lean:164:64: error: linarith failed to find a contradiction
+t : ℝ
+h1 : t < 3
+a✝ : 2 - t ≤ 0
+⊢ False
+failed
+review/MustFail1135s.lean:172:42: error: Application type mismatch: The argument
+  add_comm ?m.113 ?m.114
+has type
+  ?m.113 + ?m.114 = ?m.114 + ?m.113
+but is expected to have type
+  E t • (U' (w t) + (U t) w') + E' • (U t) (w t) = E' • (U t) (w t) + E t • U' (w t)
+in the application
+  HasDerivAt.congr_deriv (HasDerivAt.smul hE (HasDerivAt.clm_apply hU hw)) (add_comm ?m.113 ?m.114)
+review/MustFail1135s.lean:194:2: error: unsolved goals
+case mp.calc.step
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+E : ℝ → ℝ
+U : ℝ → V →L[ℝ] V
+w : ℝ → V
+T U' : V →L[ℝ] V
+n t : ℝ
+w' a' q : V
+ht : t ≠ 0
+hE0 : E t ≠ 0
+hE : HasDerivAt E (n * ell t / t * E t) t
+hU : HasDerivAt U U' t
+hT : t • U' = T ∘SL U t
+hw : HasDerivAt w w' t
+ha : HasDerivAt (fun s => E s • (U s) (w s)) a' t
+hTw : T ((U t) (w t)) = t • U' (w t)
+hc : t * (n * ell t / t * E t) = n * ell t * E t
+expand :
+  t • ((n * ell t / t * E t) • (U t) (w t) + E t • (U' (w t) + (U t) w')) =
+    (n * ell t * E t) • (U t) (w t) + (t * E t) • U' (w t) + (t * E t) • (U t) w'
+rhs : (n * ell t) • E t • (U t) (w t) + T (E t • (U t) (w t)) = (n * ell t * E t) • (U t) (w t) + (t * E t) • U' (w t)
+htE : t * E t ≠ 0
+h :
+  (n * ell t * E t) • (U t) (w t) + (t * E t) • U' (w t) + (t * E t) • (U t) w' =
+    (n * ell t * E t) • (U t) (w t) + (t * E t) • U' (w t) + t • q
+h2 : (t * E t) • (U t) w' = t • q
+⊢ (E t)⁻¹ • q = q
+review/MustFail1135s.lean:199:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a₁ • ?a₂ • ?b
+in the target expression
+  (n * ell t * E t) • (U t) (w t) + (t * E t) • U' (w t) + (t * E t) • q =
+    (n * ell t * E t) • (U t) (w t) + (t * E t) • U' (w t) + t • q
+
+case mpr
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+E : ℝ → ℝ
+U : ℝ → V →L[ℝ] V
+w : ℝ → V
+T U' : V →L[ℝ] V
+n t : ℝ
+w' a' q : V
+ht : t ≠ 0
+hE0 : E t ≠ 0
+hE : HasDerivAt E (n * ell t / t * E t) t
+hU : HasDerivAt U U' t
+hT : t • U' = T ∘SL U t
+hw : HasDerivAt w w' t
+ha : HasDerivAt (fun s => E s • (U s) (w s)) a' t
+hTw : T ((U t) (w t)) = t • U' (w t)
+hc : t * (n * ell t / t * E t) = n * ell t * E t
+expand :
+  t • ((n * ell t / t * E t) • (U t) (w t) + E t • (U' (w t) + (U t) w')) =
+    (n * ell t * E t) • (U t) (w t) + (t * E t) • U' (w t) + (t * E t) • (U t) w'
+rhs : (n * ell t) • E t • (U t) (w t) + T (E t • (U t) (w t)) = (n * ell t * E t) • (U t) (w t) + (t * E t) • U' (w t)
+htE : t * E t ≠ 0
+h : (U t) w' = q
+⊢ (n * ell t * E t) • (U t) (w t) + (t * E t) • U' (w t) + (t * E t) • q =
+    (n * ell t * E t) • (U t) (w t) + (t * E t) • U' (w t) + t • q
+review/MustFail1135s.lean:227:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.635 ≤ ?m.636 / (n / 2 + k + 1)
+in the target expression
+  ∫ (s : ℝ) in 0..t, wt n k s ≤ wt n (k + 1) t / (n + k + 1)
+
+n k t : ℝ
+hn : 0 ≤ n
+hk : 0 ≤ n / 2 + k
+ht0 : 0 ≤ t
+ht1 : t < 1
+hpos : 0 < n / 2 + k + 1
+hg : ContinuousOn (wt n (k + 1)) (Icc 0 t)
+hwc : ContinuousOn (wt n k) (Icc 0 t)
+hellc : ContinuousOn ell (Icc 0 t)
+hg'c : ContinuousOn (fun s => wt n k s * (k + 1 + n * ell s)) (Icc 0 t)
+hint : IntervalIntegrable (fun s => wt n k s * (k + 1 + n * ell s)) MeasureTheory.volume 0 t
+hftc : ∫ (y : ℝ) in 0..t, wt n k y * (k + 1 + n * ell y) = wt n (k + 1) t
+hmono : (n / 2 + k + 1) * ∫ (x : ℝ) in 0..t, wt n k x ≤ wt n (k + 1) t
+⊢ ∫ (s : ℝ) in 0..t, wt n k s ≤ wt n (k + 1) t / (n + k + 1)
+review/MustFail1135s.lean:235:2: error: Type mismatch
+  Eq.symm (wt_eq n k hs.left (lt_of_le_of_lt hs.right ht1))
+has type
+  rexp (n * psi s) * s ^ k = wt n k s
+but is expected to have type
+  rexp (n * psi s) * s ^ (k + 1) = wt n k s
+review/MustFail1135s.lean:241:2: error: Type mismatch
+  laplace hn hk (LT.lt.le ht0) ht1
+has type
+  ∫ (s : ℝ) in 0..t, wt n k s ≤ wt n (k + 1) t / (n / 2 + k + 1)
+but is expected to have type
+  ∫ (s : ℝ) in 0..t, wt n k s ≤ wt n (k + 1) t / (n + k + 1)
+review/MustFail1135s.lean:247:69: error: unsolved goals
+case calc.step
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+f : ℝ → V
+n γ t : ℝ
+hn : 0 ≤ n
+hγ : 0 ≤ γ
+ht0 : 0 < t
+ht1 : t < 1
+hf : ∀ s ∈ Ioc 0 t, ‖f s‖ ≤ γ * rexp (n * psi s)
+hwc : ContinuousOn (wt n 0) (Icc 0 t)
+h1 : ‖∫ (s : ℝ) in 0..t, f s‖ ≤ γ * ∫ (x : ℝ) in 0..t, wt n 0 x
+h2 : ∫ (s : ℝ) in 0..t, wt n 0 s ≤ rexp (n * psi t) * t / (n / 2 + 1)
+⊢ γ * rexp (n * psi t) * t / (n / 2 + 1) ≤ γ * rexp (n * psi t) * t / (n + 1)
+review/MustFail1135s.lean:299:8: error: linarith failed to find a contradiction
+case inr
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+r r' : ℝ → V
+A K T : ℝ
+hA : 0 ≤ A
+hK : 0 ≤ K
+hr : ContinuousOn r (Icc 0 T)
+hr0 : ‖r 0‖ ≤ 1
+hd : ∀ τ ∈ Ioo 0 T, HasDerivAt r (r' τ) τ
+hb : ∀ τ ∈ Ioo 0 T, ∀ (M : ℝ), (∀ s ∈ Ioc 0 τ, ‖r s‖ ≤ M) → ‖r' τ‖ ≤ K * (A + M)
+ε : ℝ
+hε : ε > 0
+φ : ℝ → ℝ := fun t => (A + ε) * rexp (K * t) - A
+hφ : φ = fun t => (A + ε) * rexp (K * t) - A
+hφmono : Monotone φ
+hφ0 : φ 0 = ε
+hφd : ∀ (x : ℝ), HasDerivAt φ ((A + ε) * (K * rexp (K * x))) x
+hφc : Continuous φ
+t1 : ℝ
+ht1 : t1 ∈ Icc 0 T
+hle : (A + ε) * rexp (K * t1) - A ≤ ‖r t1‖
+F : Set ℝ := Icc 0 T ∩ (fun t => ‖r t‖ - φ t) ⁻¹' Ici 0
+hF : F = Icc 0 T ∩ (fun t => ‖r t‖ - φ t) ⁻¹' Ici 0
+hFc : IsClosed F
+hFne : F.Nonempty
+hFb : BddBelow F
+hts : sInf F ∈ F
+hbelow : ∀ s ∈ Icc 0 T, s < sInf F → ‖r s‖ < φ s
+hT0 : 0 ≤ T
+h : 0 = sInf F
+h3 : 0 ≤ ‖r 0‖ - ε
+⊢ False
+failed
+review/MustFail1135s.lean:308:11: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `hr0` is a proof of
+  ‖r 0‖ ≤ 1
+review/MustFail1135s.lean:298:42: warning: This simp argument is unused:
+  hr0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_preimage, mem_Ici, norm_zero, hφ0] at h3
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135s.lean:298:47: warning: This simp argument is unused:
+  norm_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_preimage, mem_Ici, hr0, hφ0] at h3
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135s.lean:373:2: error: linarith failed to find a contradiction
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+r r' : ℝ → V
+A k₀ n k T : ℝ
+hA : 0 ≤ A
+hk₀ : 0 ≤ k₀
+hn : 0 ≤ n
+hk : 0 ≤ n / 2 + k
+hk1 : 0 ≤ k + 1
+hT0 : 0 < T
+hT1 : T < 1
+hr : ContinuousOn r (Icc 0 T)
+hr0 : r 0 = 0
+hd : ∀ τ ∈ Ioo 0 T, HasDerivAt r (r' τ) τ
+hb :
+  ∀ τ ∈ Ioo 0 T,
+    ∀ (M : ℝ),
+      (∀ s ∈ Ioc 0 τ, ‖r s‖ ≤ M) →
+        ‖r' τ‖ ≤ (k₀ * (rexp (n * psi τ))⁻¹ * ∫ (s : ℝ) in 0..τ, rexp (n * psi s) * s ^ k) * (A + M)
+hpos : 0 < n / 2 + k + 1
+K : ℝ := k₀ * T ^ (k + 1) / (n / 2 + k + 1)
+hK_def : K = k₀ * T ^ (k + 1) / (n / 2 + k + 1)
+hK : 0 ≤ K
+hb' : ∀ τ ∈ Ioo 0 T, ∀ (M : ℝ), (∀ s ∈ Ioc 0 τ, ‖r s‖ ≤ M) → ‖r' τ‖ ≤ K * (A + M)
+t : ℝ
+ht : t ∈ Icc 0 T
+this : K * t ≤ k₀ * T ^ (k + 2) / (n / 2 + k + 1)
+a✝ : rexp (k₀ * T ^ (k + 3) / (n / 2 + k + 1)) - 1 < rexp (K * t) - 1
+⊢ False
+failed
+review/MustFail1135s.lean:379:2: error: linarith failed to find a contradiction
+x : ℝ
+h : -x + 1 ≤ rexp (-x)
+he : rexp (-x) * rexp x = 1
+a✝ : x < rexp x - 1
+⊢ False
+failed
+review/MustFail1135s.lean:398:41: error: linarith failed to find a contradiction
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+r r' : ℝ → V
+A k₀ n k T : ℝ
+hA : 0 ≤ A
+hk₀ : 0 ≤ k₀
+hn : 0 ≤ n
+hk : 0 ≤ n / 2 + k
+hk1 : 0 ≤ k + 1
+hT0 : 0 < T
+hT1 : T < 1
+hr : ContinuousOn r (Icc 0 T)
+hr0 : r 0 = 0
+hd : ∀ τ ∈ Ioo 0 T, HasDerivAt r (r' τ) τ
+hb :
+  ∀ τ ∈ Ioo 0 T,
+    ∀ (M : ℝ),
+      (∀ s ∈ Ioc 0 τ, ‖r s‖ ≤ M) →
+        ‖r' τ‖ ≤ (k₀ * (rexp (n * psi τ))⁻¹ * ∫ (s : ℝ) in 0..τ, rexp (n * psi s) * s ^ k) * (A + M)
+t : ℝ
+ht : t ∈ Icc 0 T
+hpos : 0 < n / 2 + k + 1
+z : ℝ := 2 * k₀ * T ^ (k + 2)
+hz : z = 2 * k₀ * T ^ (k + 2)
+hz0 : 0 ≤ z
+x : ℝ := k₀ * T ^ (k + 2) / (n / 2 + k + 1)
+h : ‖r t‖ ≤ A * (rexp x - 1)
+hx : x = k₀ * T ^ (k + 2) / (n / 2 + k + 1)
+hx0 : 0 ≤ x
+a✝ : n ≤ 0
+⊢ False
+failed
+review/MustFail1135s.lean:400:42: error: Application type mismatch: The argument
+  hn
+has type
+  0 ≤ n
+but is expected to have type
+  1 ≤ n
+in the application
+  div_le_self hz0 hn
+review/MustFail1135s.lean:434:2: error: linarith failed to find a contradiction
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+r r' : ℝ → V
+A K T m₀ : ℝ
+hA : 0 ≤ A
+hK : 0 ≤ K
+hT : 0 < T
+hKT : K * T < 1
+hr : ContinuousOn r (Ioc 0 T)
+hrT : r T = 0
+hm₀ : ∀ s ∈ Ioc 0 T, ‖r s‖ ≤ m₀
+hd : ∀ τ ∈ Ioo 0 T, HasDerivAt r (r' τ) τ
+hb : ∀ τ ∈ Ioo 0 T, ∀ (M : ℝ), (∀ s ∈ Ioc 0 τ, ‖r s‖ ≤ M) → ‖r' τ‖ ≤ K * (A + M)
+S : Set ℝ := (fun s => ‖r s‖) '' Ioc 0 T
+hS : S = (fun s => ‖r s‖) '' Ioc 0 T
+hSne : S.Nonempty
+hSb : BddAbove S
+hle : ∀ s ∈ Ioc 0 T, ‖r s‖ ≤ sSup S
+hm0 : 0 ≤ sSup S
+each : ∀ t ∈ Ioc 0 T, ‖r t‖ ≤ K * T * (A + sSup S)
+hmle : sSup S ≤ K * T * (A + sSup S)
+t : ℝ
+ht : t ∈ Ioc 0 T
+h1 : ‖r t‖ * (1 - K * T) ≤ sSup S * (1 - K * T)
+a✝ : K * T * A < ‖r t‖ * (2 - K * T)
+⊢ False
+failed
+exit 1

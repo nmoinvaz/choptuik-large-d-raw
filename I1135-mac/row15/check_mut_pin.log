@@ -1,0 +1,15 @@
+(A1) Phi' = 1/(x(1 - x^2)) and t Phi'(1 - t) = l: OK
+(A2) psi' = l/t = -d/dt Phi(1 - t): OK
+(A3) psi(1/2) = -Phi(1/2): OK
+(A4) l/t partial fractions and 2l - 1 = t(3 - t)/((1 - t)(2 - t)): OK
+(A5) (s^(k+1) e^(n psi))' = e^(n psi) s^k (n l + k + 1): OK
+(A6) e^(n psi) = (t(2 - t))^(n/2)/(1 - t)^n at 8 random points, max rel 2.94e-50: OK
+(B) int_0^t e^(n psi) s^k <= bound on 162 grid points, max ratio 1.0: OK
+(B') min ratio at t = 1e-4, n > 0: 0.996259: OK
+(C) t a' - (n l + T) a - t E U w' = 0 at 4 random t, max rel 9.36e-40: OK
+(D) r(0) = 0: sup |r| within both bounds on 48 cases; outside: [(-20, 200, 0.09999999999999898, 0.05075079393855253), (20, 200, 0.11553762791644018, 0.05075079393855253)]: BAD
+(E1) r(t0) = 0 at QR = -20: W(t0) at n = 1 is -2.2306e-02, sup |r| 5.0314e+01 > bound 2.7032e+01; W(t0) = 0 at n = 1.0546606605772237, and at n = 1 at QR = -19.389906657394476: OK
+(E1b) at n = 1, QR = root + 1e-7: sup |r| with r(t0) = 0 is 2.9663e+08 > e^(2|QR| t0^2) - 1 = 1.6234e+04 (step 4's bound with C2 = 2|QR|): OK
+(E2) r(t0) = 0: sup |r| <= K t0/(1 - K t0) on all 15 cases with K t0 < 1; outside: []: OK
+(E3) r = 7 - 28t^2: r(1/2) = 0, meets the bound on r' at 2000 tau, r(1/10) = 6.7200 > e^(7/4) - 1 = 4.7546: OK
+FAIL D
