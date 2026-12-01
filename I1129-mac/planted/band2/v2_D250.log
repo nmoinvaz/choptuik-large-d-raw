@@ -1,0 +1,20 @@
+band2 v2 start 2026-12-01 20:45:42; --B=1024 --json=band2/v2_D250.json
+fam_D250_a2_b641.npz: D 250, N 124, M 32, a 2, 641 bits, J 376, Pa 724, Pfix 702, Delta from the state agrees with the npz's 17-digit print (rel 8.0e-17); read in 2 s
+residuals formed in 0 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-192.2, G 1e-192.1, C 1e-191.4, A 1e-190.8, AB 1e-189.8
+L_k's series and Q_1 to order 249 at 1024 bits in 0 s
+solve grade 1: grade 1, Ã to order 247, 1024 bits, 5 s; self-check (worst log10 |residual|/max term): X -303.8 (order 246), G -306.1 (order 246), C -305.4 (order 238), A -304.5 (order 235), AB -305.0 (order 248)
+V1 part (orders 0..N-2): 1e-173.3
+Q_2 formed in 0 s
+Q_2 (tAB term c_1 δ_1 P_1 dropped) formed in 0 s
+solve main: grade 2, Ã to order 123, 1024 bits, 2 s; self-check (worst log10 |residual|/max term): X -304.8 (order 122), G -306.2 (order 120), C -306.4 (order 119), A -305.2 (order 122), AB -304.9 (order 122)
+V2 main, order 2N-2 per field, against max|E A_2|: U 1e-28.27, V 1e-28.27, Q 1e-171.48, X 1e-173.26, c 1e-172.06, G 1e-170.77
+V2 no2: worst 1e0.0
+V2 main: worst max_θ|W* - A_1 - E A_2|/max_θ|E A_2| over orders N-1..2N-2: 1e-28.3 (bar 1e-60; the series' split error allows 1e-148.1); P_(-1)/P_0 1e-2.4
+solve k1: grade 1, Ã to order 123, 1024 bits, 2 s; self-check (worst log10 |residual|/max term): X -304.8 (order 116), G -306.2 (order 123), C -306.5 (order 120), A -305.3 (order 111), AB -305.2 (order 122)
+V2 k1, order 2N-2 per field, against max|E A_2|: U 1e-0.01, V 1e-0.0, Q 1e-1.8, X 1e-3.07, c 1e-3.21, G 1e-0.68
+V2 k1: worst max_θ|W* - A_1 - E A_2|/max_θ|E A_2| over orders N-1..2N-2: 1e0.0 (bar 1e-60; the series' split error allows 1e-149.4); P_(-1)/P_0 1e-2.5
+solve q: grade 2, Ã to order 123, 1024 bits, 2 s; self-check (worst log10 |residual|/max term): X -304.7 (order 123), G -306.2 (order 119), C -306.5 (order 119), A -305.2 (order 123), AB -304.9 (order 124)
+V2 q, order 2N-2 per field, against max|E A_2|: U 1e-3.11, V 1e-3.43, Q 1e-3.39, X 1e-5.31, c 1e-4.36, G 1e-2.79
+V2 q: worst max_θ|W* - A_1 - E A_2|/max_θ|E A_2| over orders N-1..2N-2: 1einf (bar 1e-60; the series' split error allows 1einf); P_(-1)/P_0 1e-inf
+V2: FAIL; controls no2 fired, k1 fired, q fired
+band2 v2: rc 1; 14 s; end 2026-12-01 20:45:57

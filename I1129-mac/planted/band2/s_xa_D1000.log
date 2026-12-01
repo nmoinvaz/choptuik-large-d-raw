@@ -1,0 +1,15 @@
+band2s xa start 2026-12-01 21:38:21; --B=1024 --json=band2/s_xa_D1000.json
+fam_D1000_a2_b1302.npz: D 1000, N 499, M 48, a 2, 1302 bits, J 451, Pa 1392, Pfix 1363, Delta from the state agrees with the npz's 17-digit print (rel 9.9e-18); read in 13 s
+residuals formed in 5 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-391.3, G 1e-391.2, C 1e-390.3, A 1e-389.9, AB 1e-388.0
+L_k's series and Q_1 to order 453 at 1024 bits in 4 s
+Q_2 formed in 5 s
+solve A form: grade 2, Ã to order 451, 1024 bits, 60 s; self-check (worst log10 |residual|/max term): X -301.4 (order 450), G -305.7 (order 342), C -305.6 (order 442), A -304.2 (order 415), AB -303.7 (order 417)
+L_k's series and Q_1 to order 453 at 1024 bits in 3 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+Q_2 formed in 5 s
+solve s form: grade 2, Ã to order 451, 1024 bits, 53 s; self-check (worst log10 |residual|/max term): X -305.7 (order 446), G -305.6 (order 447), C -307.5 (order 3), A -305.6 (order 436), AB -305.8 (order 431)
+solve be0 (A-form subdiagonal): grade 2, Ã to order 451, 1024 bits, 61 s; self-check (worst log10 |residual|/max term): X -305.7 (order 449), G -305.6 (order 447), C -307.5 (order 3), A -305.7 (order 446), AB -305.8 (order 449)
+xa main: worst max_θ|s̃_2 - (1 - t)^-2N Ã_2|/max_θ|s̃_2| over 2256 of 2256 (field, order) pairs with allowance <= 1e-110: 1e-178.4 at G order 451 (bar 1e-100): PASS; worst allowance 1e-177.3
+xa be0: worst max_θ|s̃_2 - (1 - t)^-2N Ã_2|/max_θ|s̃_2| over 2256 of 2256 (field, order) pairs with allowance <= 1e-110: 1e-0.2 at U order 451 (bar 1e-100): FAIL; worst allowance 1e-177.1
+xa: PASS; control be0 fired
+band2s xa: rc 0; 238 s; end 2026-12-01 21:42:20

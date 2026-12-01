@@ -1,0 +1,22 @@
+band2 join start 2026-12-01 20:46:22; --B=425 --bref=1024 --p=16 --json=band2/join_D1000.json
+fam_D1000_a2_b1302.npz: D 1000, N 499, M 48, a 2, 1302 bits, J 451, Pa 1392, Pfix 1363, Delta from the state agrees with the npz's 17-digit print (rel 9.9e-18); read in 8 s
+residuals formed in 4 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-391.3, G 1e-391.2, C 1e-390.3, A 1e-389.9, AB 1e-388.0
+L_k's series and Q_1 to order 453 at 425 bits in 2 s
+Q_2 formed in 3 s
+solve main: grade 2, Ã to order 451, 425 bits, 25 s; self-check (worst log10 |residual|/max term): X -121.1 (order 451), G -125.4 (order 340), C -125.2 (order 449), A -123.9 (order 414), AB -123.4 (order 417)
+solve k1: grade 1, Ã to order 451, 425 bits, 25 s; self-check (worst log10 |residual|/max term): X -121.3 (order 437), G -125.4 (order 340), C -125.3 (order 445), A -123.5 (order 435), AB -123.5 (order 435)
+L_k's series and Q_1 to order 453 at 1024 bits in 2 s
+Q_2 formed in 3 s
+solve ref: grade 2, Ã to order 451, 1024 bits, 34 s; self-check (worst log10 |residual|/max term): X -301.4 (order 450), G -305.7 (order 342), C -305.6 (order 442), A -304.2 (order 415), AB -303.7 (order 417)
+matrices at 425 bits in 1 s: A_0 240x499, R 240x1496, b 240x452
+center at t_J, 425 bits: radius 2^-396 (bar 2^-280); input cancellation A_0 8.5, Q 8.0
+E1 at t_J, main: W-scale worst X 1e0.0, G 1e-0.6, C 1e0.2, A 1e0.2, AB 1e-0.3; Y-scale worst X 1e0.0, G 1e-0.6, C 1e0.2, A 1e0.2, AB 1e-0.3; |EW|/|Y| 1e-18.9 (order 0) to 1e-0.0 (order 10): Y 1e0.2 against 1e-64: FAIL
+E1 at t_J, no2: W-scale worst X 1e-21.6, G 1e-26.9, C 1e-51.2, A 1e-21.6, AB 1e-24.2; Y-scale worst X 1e-36.7, G 1e-42.0, C 1e-66.3, A 1e-36.7, AB 1e-39.3; |EW|/|Y| 1e-43.5 (order 0) to 1e-15.1 (order 10): Y 1e-36.7 against 1e-64: FAIL
+E1 at t_J, k1: W-scale worst X 1e0.0, G 1e-0.6, C 1e0.2, A 1e0.2, AB 1e-0.6; Y-scale worst X 1e0.0, G 1e-0.6, C 1e0.2, A 1e0.2, AB 1e-0.6; |EW|/|Y| 1e-18.9 (order 0) to 1e0.0 (order 10): Y 1e0.2 against 1e-64: FAIL
+E1 at t_J, ref: W-scale worst X 1e0.0, G 1e-0.6, C 1e0.2, A 1e0.2, AB 1e-0.3; Y-scale worst X 1e0.0, G 1e-0.6, C 1e0.2, A 1e0.2, AB 1e-0.3; |EW|/|Y| 1e-18.9 (order 0) to 1e-0.0 (order 10): Y 1e0.2 against 1e-64: FAIL
+main: Ã's last term at t_J against its sum 1e0.5; P_(-1)/P_0 1e-3.0
+k1: Ã's last term at t_J against its sum 1e0.5; P_(-1)/P_0 1e-3.0
+ref: Ã's last term at t_J against its sum 1e0.5; P_(-1)/P_0 1e-3.0
+A_2 at t_J, 425 bits against 1024 bits (orders 0..11, relative to A_2): 1e-70.1
+join: FAIL; controls no2 fired, k1 fired
+band2 join: rc 1; 109 s; end 2026-12-01 20:48:11

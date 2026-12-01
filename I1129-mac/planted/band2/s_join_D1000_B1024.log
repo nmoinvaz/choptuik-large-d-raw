@@ -1,0 +1,38 @@
+band2s join start 2026-12-01 21:56:36; --B=1024 --bref=1024 --p=16 --L=800 --json=band2/s_join_D1000_B1024.json
+fam_D1000_a2_b1302.npz: D 1000, N 499, M 48, a 2, 1302 bits, J 451, Pa 1392, Pfix 1363, Delta from the state agrees with the npz's 17-digit print (rel 9.9e-18); read in 8 s
+residuals formed in 3 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-391.3, G 1e-391.2, C 1e-390.3, A 1e-389.9, AB 1e-388.0
+L_k's series and Q_1 to order 805 at 1024 bits in 3 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+solve s_1 extension: grade 1, Ã to order 803, 1024 bits, 103 s; self-check (worst log10 |residual|/max term): X -305.5 (order 803), G -305.5 (order 522), C -307.5 (order 25), A -305.5 (order 599), AB -305.5 (order 588)
+s_1 extension: orders 452..802 from the s-form grade-1 recurrence at 1024 bits; against (1 - t)^-N W* on orders 0..451: worst max_θ|diff|_j/max_θ|s_1*|_j 1e-290.9
+  s_1 (diagnostic): log10 max|s_1,j| t_J^j: 0:-28.8 50:-2.9 100:12.0 150:17.1 200:16.2 250:11.4 300:3.9 350:-5.9 400:-17.6 450:-30.8 451:-31.1 500:-45.3 550:-60.9 600:-77.4 650:-74.6 700:-75.5 750:-80.5 800:-88.1 802:-88.4
+L_k's series and Q_1 to order 802 at 1024 bits in 3 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+Q_2 formed in 7 s
+solve main: grade 2, Ã to order 800, 1024 bits, 132 s; self-check (worst log10 |residual|/max term): X -305.5 (order 795), G -305.5 (order 733), C -307.5 (order 3), A -305.6 (order 520), AB -305.7 (order 682)
+  main: log10 max|s̃_m| t_J^m: 0:-62.5 50:-33.4 100:-6.7 150:11.7 200:23.8 250:30.9 300:34.3 350:34.7 400:32.8 450:28.9 500:23.4 550:16.6 600:8.5 650:-0.8 700:-11.0 750:-22.3 800:-34.3
+solve k1: grade 1, Ã to order 800, 1024 bits, 148 s; self-check (worst log10 |residual|/max term): X -305.5 (order 795), G -305.5 (order 540), C -307.5 (order 3), A -305.6 (order 762), AB -305.8 (order 561)
+  k1: log10 max|s̃_m| t_J^m: 0:-61.1 50:-18.2 100:-2.8 150:11.7 200:23.8 250:30.9 300:34.3 350:34.7 400:32.8 450:28.9 500:23.4 550:16.6 600:8.5 650:-0.8 700:-11.0 750:-22.3 800:-34.3
+L_k's series and Q_1 to order 802 at 1024 bits in 5 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+Q_2 formed in 11 s
+solve ref: grade 2, Ã to order 800, 1024 bits, 169 s; self-check (worst log10 |residual|/max term): X -305.5 (order 795), G -305.5 (order 733), C -307.5 (order 3), A -305.6 (order 520), AB -305.7 (order 682)
+  ref: log10 max|s̃_m| t_J^m: 0:-62.5 50:-33.4 100:-6.7 150:11.7 200:23.8 250:30.9 300:34.3 350:34.7 400:32.8 450:28.9 500:23.4 550:16.6 600:8.5 650:-0.8 700:-11.0 750:-22.3 800:-34.3
+matrices at 1024 bits in 1 s: A_0 240x499, R 240x1496, b 240x452
+center at t_J, 1024 bits: radius 2^-995 (bar 2^-280)
+truncation of s_2 at t_J (ref): max_m |E (A_2,L - A_2,L-20)|_m / |Y_m| 1e-122.8 (orders 0..10; bar 1e-70): OK
+  per order: 0:-153.4 1:-148.0 2:-144.7 3:-141.7 4:-138.8 5:-135.9 6:-133.2 7:-130.5 8:-127.9 9:-125.3 10:-122.8
+E1 at t_J, main: W-scale worst X 1e-66.0, G 1e-66.3, C 1e-68.6, A 1e-61.5, AB 1e-64.0; Y-scale worst X 1e-81.1, G 1e-81.4, C 1e-83.7, A 1e-76.6, AB 1e-79.1: Y 1e-76.6 against 1e-64: PASS
+  main Y-scale per order: 0:-129.1 1:-121.3 2:-115.5 3:-110.2 4:-105.2 5:-99.9 6:-94.9 7:-90.5 8:-85.9 9:-81.2 10:-76.6
+E1 at t_J, no2: W-scale worst X 1e-21.6, G 1e-26.9, C 1e-68.6, A 1e-21.6, AB 1e-24.2; Y-scale worst X 1e-36.7, G 1e-42.0, C 1e-83.7, A 1e-36.7, AB 1e-39.3: Y 1e-36.7 against 1e-64: FAIL
+  no2 Y-scale per order: 0:-86.2 1:-78.8 2:-73.2 3:-68.2 4:-63.4 5:-58.5 6:-53.9 7:-49.3 8:-45.2 9:-40.9 10:-36.7
+E1 at t_J, k1: W-scale worst X 1e-65.1, G 1e-66.3, C 1e-19.9, A 1e-21.8, AB 1e-23.8; Y-scale worst X 1e-80.2, G 1e-81.4, C 1e-35.0, A 1e-36.9, AB 1e-38.9: Y 1e-35.0 against 1e-64: FAIL
+  k1 Y-scale per order: 0:-84.2 1:-76.9 2:-71.2 3:-66.5 4:-61.5 5:-56.6 6:-52.3 7:-47.8 8:-43.3 9:-38.9 10:-35.0
+E1 at t_J, ref: W-scale worst X 1e-66.0, G 1e-66.3, C 1e-68.6, A 1e-61.5, AB 1e-64.0; Y-scale worst X 1e-81.1, G 1e-81.4, C 1e-83.7, A 1e-76.6, AB 1e-79.1: Y 1e-76.6 against 1e-64: PASS
+  ref Y-scale per order: 0:-129.1 1:-121.3 2:-115.5 3:-110.2 4:-105.2 5:-99.9 6:-94.9 7:-90.5 8:-85.9 9:-81.2 10:-76.6
+main: s̃'s last term at t_J against its sum 1e-70.7; largest term at t_J 1e34.9 (order 334)
+k1: s̃'s last term at t_J against its sum 1e-70.8; largest term at t_J 1e34.9 (order 334)
+ref: s̃'s last term at t_J against its sum 1e-70.7; largest term at t_J 1e34.9 (order 334)
+A_2 at t_J, 1024 bits against 1024 bits (orders 0..11, relative to A_2): 1e-inf
+join (s form): PASS; controls no2 fired, k1 fired
+band2s join: rc 0; 601 s; end 2026-12-01 22:06:37

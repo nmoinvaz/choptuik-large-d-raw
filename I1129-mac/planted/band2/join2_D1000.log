@@ -1,0 +1,32 @@
+band2 join start 2026-12-01 20:58:54; --B=425 --bref=1024 --p=16 --L=800 --json=band2/join2_D1000.json
+fam_D1000_a2_b1302.npz: D 1000, N 499, M 48, a 2, 1302 bits, J 451, Pa 1392, Pfix 1363, Delta from the state agrees with the npz's 17-digit print (rel 9.9e-18); read in 8 s
+residuals formed in 4 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-391.3, G 1e-391.2, C 1e-390.3, A 1e-389.9, AB 1e-388.0
+L_k's series and Q_1 to order 805 at 1024 bits in 3 s
+solve A_1 extension: grade 1, Ã to order 803, 1024 bits, 119 s; self-check (worst log10 |residual|/max term): X -294.1 (order 516), G -298.5 (order 516), C -304.8 (order 373), A -296.1 (order 517), AB -295.4 (order 518)
+A_1 extension: orders 452..802 from the grade-1 recurrence at 1024 bits; against W* on orders 0..451: worst max_θ|A_1 - W*|_j/max_θ|W*|_j 1e-205.7
+L_k's series and Q_1 to order 802 at 425 bits in 5 s
+Q_2 formed in 8 s
+solve main: grade 2, Ã to order 800, 425 bits, 87 s; self-check (worst log10 |residual|/max term): X -121.0 (order 608), G -125.2 (order 684), C -124.8 (order 595), A -123.7 (order 482), AB -123.3 (order 580)
+solve k1: grade 1, Ã to order 800, 425 bits, 83 s; self-check (worst log10 |residual|/max term): X -121.3 (order 437), G -125.1 (order 652), C -124.9 (order 613), A -123.5 (order 435), AB -123.5 (order 435)
+L_k's series and Q_1 to order 802 at 1024 bits in 4 s
+Q_2 formed in 7 s
+solve ref: grade 2, Ã to order 800, 1024 bits, 108 s; self-check (worst log10 |residual|/max term): X -301.3 (order 607), G -305.5 (order 669), C -305.2 (order 589), A -304.1 (order 481), AB -303.6 (order 577)
+matrices at 425 bits in 1 s: A_0 240x499, R 240x1496, b 240x452
+center at t_J, 425 bits: radius 2^-396 (bar 2^-280); input cancellation A_0 8.5, Q 8.0
+binomial hump of (1 - t)^(1N) at t_J: max_m C(1N, m) t_J^m = 1e47.0 at m = 99
+binomial hump of (1 - t)^(2N) at t_J: max_m C(2N, m) t_J^m = 1e95.2 at m = 199
+truncation of A_2 at t_J (ref): max_m |E (A_2,L - A_2,L-20)|_m / |Y_m| 1e-33.4 (orders 0..10; bar 1e-70): NOT CONVERGED
+E1 at t_J, main: W-scale worst X 1e-0.4, G 1e-1.5, C 1e0.2, A 1e0.2, AB 1e-0.3; Y-scale worst X 1e-15.5, G 1e-16.6, C 1e-14.9, A 1e-14.9, AB 1e-15.4; |EW|/|Y| 1e-43.5 (order 0) to 1e-15.1 (order 10): Y 1e-14.9 against 1e-64: FAIL
+  main Y-scale per order: 0:-64.1 1:-56.2 2:-50.3 3:-45.0 4:-39.9 5:-34.6 6:-29.6 7:-25.1 8:-20.5 9:-17.2 10:-14.9
+E1 at t_J, no2: W-scale worst X 1e-21.6, G 1e-26.9, C 1e-51.2, A 1e-21.6, AB 1e-24.2; Y-scale worst X 1e-36.7, G 1e-42.0, C 1e-66.3, A 1e-36.7, AB 1e-39.3; |EW|/|Y| 1e-43.5 (order 0) to 1e-15.1 (order 10): Y 1e-36.7 against 1e-64: FAIL
+  no2 Y-scale per order: 0:-86.2 1:-78.8 2:-73.2 3:-68.2 4:-63.4 5:-58.5 6:-53.9 7:-49.3 8:-45.2 9:-40.9 10:-36.7
+E1 at t_J, k1: W-scale worst X 1e-8.1, G 1e-9.6, C 1e0.2, A 1e0.0, AB 1e0.0; Y-scale worst X 1e-23.2, G 1e-24.7, C 1e-15.1, A 1e-15.1, AB 1e-15.1; |EW|/|Y| 1e-43.5 (order 0) to 1e-15.1 (order 10): Y 1e-15.1 against 1e-64: FAIL
+  k1 Y-scale per order: 0:-54.0 1:-46.6 2:-41.0 3:-36.0 4:-31.3 5:-27.0 6:-24.6 7:-22.1 8:-19.7 9:-17.4 10:-15.1
+E1 at t_J, ref: W-scale worst X 1e-0.4, G 1e-1.5, C 1e0.2, A 1e0.2, AB 1e-0.3; Y-scale worst X 1e-15.5, G 1e-16.6, C 1e-14.9, A 1e-14.9, AB 1e-15.4; |EW|/|Y| 1e-43.5 (order 0) to 1e-15.1 (order 10): Y 1e-14.9 against 1e-64: FAIL
+  ref Y-scale per order: 0:-64.1 1:-56.2 2:-50.3 3:-45.0 4:-39.9 5:-34.6 6:-29.6 7:-25.1 8:-20.5 9:-17.2 10:-14.9
+main: Ã's last term at t_J against its sum 1e0.4; largest term at t_J 1e36.2 (order 201); P_(-1)/P_0 1e-3.0
+k1: Ã's last term at t_J against its sum 1e-10.6; largest term at t_J 1e36.2 (order 201); P_(-1)/P_0 1e-3.0
+ref: Ã's last term at t_J against its sum 1e0.4; largest term at t_J 1e36.2 (order 201); P_(-1)/P_0 1e-3.0
+A_2 at t_J, 425 bits against 1024 bits (orders 0..11, relative to A_2): 1e-19.3
+join: INCONCLUSIVE (A_2 not converged); controls no2 fired, k1 fired
+band2 join: rc 2; 439 s; end 2026-12-01 21:06:12

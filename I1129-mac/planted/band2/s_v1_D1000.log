@@ -1,0 +1,11 @@
+band2s v1 start 2026-12-01 21:35:43; --B=1024 --json=band2/s_v1_D1000.json
+fam_D1000_a2_b1302.npz: D 1000, N 499, M 48, a 2, 1302 bits, J 451, Pa 1392, Pfix 1363, Delta from the state agrees with the npz's 17-digit print (rel 9.9e-18); read in 13 s
+residuals formed in 5 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-391.3, G 1e-391.2, C 1e-390.3, A 1e-389.9, AB 1e-388.0
+L_k's series and Q_1 to order 454 at 1024 bits in 4 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+solve main: grade 1, Ã to order 452, 1024 bits, 57 s; self-check (worst log10 |residual|/max term): X -305.9 (order 446), G -305.6 (order 446), C -307.5 (order 25), A -305.6 (order 445), AB -305.7 (order 450)
+V1s main: worst max_θ|s_1 - s_1*|/max_θ|s_1*| over 2260 of 2260 (field, order) pairs with propagated split error <= 1e-110: 1e-290.9 (bar 1e-100): PASS
+solve d1: grade 1, d1, Ã to order 452, 1024 bits, 59 s; self-check (worst log10 |residual|/max term): X -305.8 (order 446), G -305.6 (order 445), C -307.5 (order 48), A -305.6 (order 450), AB -305.8 (order 424)
+V1s d1: worst max_θ|s_1 - s_1*|/max_θ|s_1*| over 2260 of 2260 (field, order) pairs with propagated split error <= 1e-110: 1e1.0 (bar 1e-100): FAIL
+V1s: PASS; control d1 fired
+band2s v1: rc 0; 147 s; end 2026-12-01 21:38:10

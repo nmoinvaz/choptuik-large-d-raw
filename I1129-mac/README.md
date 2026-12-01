@@ -2046,3 +2046,273 @@ d0 ≪ 1. At D 2000 the 106-bit series is wholly lost by order 999 (d0 6.382e+05
 d/m ≈ d0 (U 6.4e5, c 1.9e3), not 1. The control cannot judge a series whose difference already exceeds 1. The 106-bit
 series is C2's failing control, so its loss is the expected result; the 425-bit series, which the verdict uses, passes
 both controls.
+
+## Band 2 at the join (written 2026-12-01 20:25 UTC, before any band-2 run)
+
+t5's item 1: form A_2 from A_0 and A_1 (no free amplitude), add E^2 A_2 to Y in the full-field join equations, and
+pass the full-field E1 at t_J below 1e-64 of Y at D 1e3 in od. The control without A_2 must fail at about the
+1e-21.6 measured before.
+
+**Equations** (`planted/band2.py`). Y = A_0 + E A_1 + E^2 A_2 + ..., A_0 = the series' orders < N, A_1 = W*'s orders
+< N - 1. Since t (1 - t) d/dt (E^k w) = E^k δ_k w, with δ_k w = t (1 - t) w' + k N w, each grade k of the equations
+is linear in A_k with A_0's coefficients. The equations are a1_step's cleared forms with C, A and A+B multiplied by t
+(so every derivative appears as δ): X and G as in `cleared()`, tC = ξ δc + t (1 + a) G/2,
+tA = −2ξ (δU − c δV) + t (1 + a)(ωD_o U − G V), tAB = 2ξ² [(c − 1) δU + c δV] − 2ξ (1 − t) δV + t (1 + a)[ωD_o (ξ U +
+(1 − t) V) − ξ G (U + V) + (1 − t) V − (n − 1) ξ c U].
+- Grade 1: L_1 A_1 + F = 0, F = E^-1 EQ(A_0), taken exactly from a1_step's residual coefficients R_e (its own equation
+  forms), with the t factors above.
+- Grade 2: L_2 A_2 + Q_2 = 0. Q_2 is the grade-2 part of the equations at A_0 + E A_1 (A_1 quadratic, and cubic in
+  X with A_0), formed exactly from A_0 and W* (python-flint fmpq_poly).
+- At t = 0, c_0 = 1 exactly in every series. So tAB at order j has no order-j unknown, and fixes P = U + V one order
+  behind: P_(j−1). At grade k ≥ 1 this needs P at order −1. A_k is solved as Ã = t A_k (δ_k becomes
+  δ_k − (1 − t) on Ã); Ã's c, Q, X and G at order 0 are zero, and its P at order 0 is P_(−1). For k = 1 that
+  P_(−1) must come out zero to rounding (tAB's order N in A_0's residual vanishes): reported. For k = 2 it is
+  −M_P^-1 Q_2's tAB at order 0, which is 2N c_1,0 P_1,0 and is not zero. So E A_2 reaches W at order N − 1
+  (consistent with band1_rec's note that b^P_(N−1) needs the E^2 term).
+- Per step j of Ã: P_(j−1) from tAB_j, then c_j (tC_j, coefficient j + kN − 1), Q_j (tA_j, −2 (j + kN − 1)), X_j (one
+  M×M solve, ωD_e − n + 1 − S_0,0), G_j (1 + X_0,0). M_P = (j − 1 + kN − 1)(2 c_0,1 + a + 1) + (1 + a)(ωD_o − G_0,0 + 1
+  − N). After each step the five residuals at that order are formed again and reported against their terms.
+- Arithmetic: arb midpoints at the working precision B (425 bits = od; 1024 bits as the reference). A_0, W*, F and Q_2
+  are exact and rounded to B once.
+
+**Planted checks, before the join test** (each must pass for the join verdict to count):
+- V1, grade 1 against the series: the recurrence L_1 A_1 + F = 0 from F alone (no seed) at 1024 bits, against W*'s
+  exact orders 0..min(J, N − 2). PASS iff max over fields and j of max_θ |A_1 − W*|_j / max_θ |W*|_j ≤ 1e-100 at every
+  j where the series' own error allows (W*'s split error, 10^(lost_j − dps), at most 1e-110), at D 250 and D 1e3.
+  This checks L_k's linear part (my forms) against F (a1_step's forms) and the series. Control `--bmut=d1`
+  (α(j) = j + kN in place of j + kN − 1 on Ã, an off-by-one in δ) must FAIL.
+- V2, grade 2 against the series at D 250 (N 124, J 376 ≥ 2N − 1): W* = A_1 + E A_2 + E^2 A_3, and E^2 A_3 starts at
+  order 2N − 1. So at orders N − 1..2N − 2, W* − A_1 = (E A_2), A_1 from V1's recurrence carried to 2N − 2. PASS iff
+  max_θ |W* − A_1 − E A_2|_j / max_θ |(E A_2)_j| ≤ 1e-60 at every such j. Controls, each must FAIL: no A_2;
+  `--bmut=k1` (A_2 solved with k = 1, δ_1 in place of δ_2); `--bmut=q` (Q_2's tAB term c_1 δ_1 P_1 dropped).
+
+**The join test (t5's pass bar)** at D 1e3, a = 2, `fam_D1000_a2_b1302.npz`, state `D1000.npz`: a1_step's E1 at t_J
+with W = A_1 + E A_2 in place of W*, where A_1 = W* (its orders 0..J = 451 < N − 1 are A_1's) and A_2's Taylor
+coefficients at t_J come from Ã's sum at t_J divided by t, times E's Taylor series. The center data and the E1
+arithmetic are at 425 bits (od); A_2 is formed at 425 bits. Measures, over orders m = 0..10:
+- W-scale: a1_step's E1, log10 |r + Jw| over max(|r|, |Jw|), the defect against W's terms.
+- Y-scale: W-scale + log10 (max |(E W)_m| / max |Y_m|), Y = A_0 + E W at order m, max over fields and θ: the
+  defect against Y.
+- **PASS iff the Y-scale worst over orders 0..10 and the five equations is ≤ −64** (t5: "1e-64 of Y"), the center
+  radius check holds, and V1 and V2 pass. W-scale is reported, not judged.
+- Control (must FAIL): the same run without A_2. Prediction: W-scale worst within 1 decade of −21.6 (measured); Y-scale
+  about −61.6, above −64.
+- Control (must FAIL): `--bmut=k1` at the join.
+- Reported: A_2 at 425 bits against 1024 bits at t_J (W-scale); Ã's last term at t_J against its sum; P_(−1) at k = 1
+  and k = 2; each run's time.
+- Prediction, not a criterion: with A_2, W-scale about −85 at order 0 rising about 2.5 decades an order (band 3,
+  E^2 A_3), so about −61 at order 10, which would fail 1e-64 on W-scale. Y-scale about −101.
+
+A scale question for t5: the 1e-21.6 control figure is W-scale, and "1e-64 of Y" is Y-scale; on Y-scale the control
+reads about −61.6, 2.4 decades from the bar. Both scales are reported; the verdict uses Y-scale as written.
+
+### Band 2: results of V1, V2 and join run 1, and the amended join (written 2026-12-01 20:58 UTC, after those runs, before join run 2)
+
+Logs in `planted/band2/`; every run's exit line is in `planted/runs_band2.txt`.
+
+- **V1 PASS** at D 250 (`v1_D250.log`, worst 1e-173.3) and D 1e3 (`v1_D1000.log`, worst 1e-205.7), bar 1e-100; d1
+  fired at both. The first V1 run at D 250 (`v1_D250_cbug.log`) failed at 1e-0.2: my C forcing carried a spurious 1/2
+  (a1_step's T_C = Pa + 1 already absorbs eC = 2 EQ_C). Fixed in band2.py before the logged PASS.
+- **V2 FAIL as written** at D 250 (`v2_D250.log`, `v2_D250.json`): the worst over orders N − 1..2N − 2 is 1e-28.27,
+  at order 2N − 2 alone, in U and V equally (P = U + V; Q, X, c and G at 1e-170.8 to 1e-173.3). Over orders
+  N − 1..2N − 3 the worst is 1e-148.11 (`jq '.V2.main.per_order[:-1] | max'`), at the series' own split error
+  (1e-148.1). The criterion was wrong, not the forms: E^2 A_3 starts at order 2N − 2, not 2N − 1, because Q_3's tAB
+  term has a 1/t pole, which gives A_3 a double pole in P only. Amended range, written after the run: N − 1..2N − 3,
+  with the P-only defect at 2N − 2 as the predicted E^2 A_3 term. Under the amendment V2 passes; as written it fails.
+  Controls no2 (worst 1e0.0) and k1 (1e0.03) fired. The q control fired with an infinite metric: without c_1 δ_1 P_1,
+  E A_2 at order N − 1 is exactly 0, so its ratio divides by zero. It fires, but by a degenerate measure.
+- The controls ran in the same process (band2.py's no2, k1, q and d1 runs), not by `--bmut=...` flags as written
+  above.
+- **Join run 1 FAIL** at D 1e3 (`join_D1000.log`): main Y-scale 1e0.2. Controls no2 (W-scale 1e-21.6, Y-scale
+  1e-36.7) and k1 fired. The prediction for no2's Y-scale (−61.6) was wrong: |EW|/|Y| is 1e-43.5 at order 0 and
+  1e-15.1 at order 10, not about 1e-40 throughout. Cause of main's failure: Ã truncated at L = J = 451 had not
+  converged at t_J (last term 1e0.5 of its sum; 425 and 1024 bits agree to 1e-70.1, so it is truncation, not
+  rounding). The diagnostic `band2_growth.py` (`growth_D1000.log`, no pass/fail): A_2's coefficients decay at radius
+  about 0.5, as W*'s do, but at t_J its terms rise from 1e-62.5 (order 0) to 1e36.2 (order 200, G) and are still 1e-19
+  at order 451. W*'s terms rise from 1e-28.8 to 1e17.9 (order 100) and fall to 1e-138 by order 451. The rise matches
+  the binomial expansion of (1 − t)^(kN) at t_J (k = 1 for W*, k = 2 for A_2; run 2 prints it).
+
+**Amended join configuration (join run 2).** The bar, the controls and the arithmetic are unchanged: Y-scale ≤ −64
+over orders 0..10 and the five equations; no2 and k1 must fail; main and k1 at 425 bits (od), the reference at 1024.
+Changes:
+- Ã is solved to L = 800. A_1's orders J + 1..L + 2, which Q_2 needs past W*'s order J = 451, come from V1's grade-1
+  recurrence at 1024 bits (rounded exactly to fmpq), checked against W* on orders 0..J (reported).
+- New criterion, truncation: E (A_2 summed to L − 20) against E (A_2 summed to L), at 1024 bits, per Taylor order
+  0..10 against |Y_m|, must be ≤ 1e-70, 6 decades under the bar. Otherwise the verdict is INCONCLUSIVE (exit 2), not
+  PASS or FAIL.
+- The join PASS clause "V1 and V2 pass" now reads: V1 passes, and V2 passes under the amended range. The post will
+  say that V2 failed as written.
+- Prediction, not a criterion: the largest term of A_2's sum at t_J is about 1e36, against a bar near 1e-64 of Y, so
+  od's 128 digits leave about 28 at order 0 and fewer at Taylor order 10. If main fails and ref passes, od's precision
+  is the cause, and that is the verdict for od.
+
+## Band 2: join run 2 (written 2026-12-01 21:21 UTC)
+
+**Join run 2: INCONCLUSIVE** (`planted/band2/join2_D1000.log`, rc 2, 439 s). A_2's series at t_J had not converged
+at L = 800. The truncation, E (A_2 summed to L − 20 against L) over |Y_m| per Taylor order 0..10, was −65.2, −59.6,
+−56.3, −53.1, −50.1, −47.1, −44.3, −41.5, −38.7, −36.1, −33.4 (log10), against a bar of −70. Ã's last term at t_J is
+1e0.4 of its sum. The A_1 extension agrees with W* on orders 0..451 to 1e-205.7. A_2 at 425 bits against 1024 bits
+agrees to 1e-19.3 relative.
+
+E1 at t_J, Y-scale, log10 per Taylor order (the worst over the five equations):
+
+| run | worst | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| main (425 bits) | −14.9 | −64.1 | −56.2 | −50.3 | −45.0 | −39.9 | −34.6 | −29.6 | −25.1 | −20.5 | −17.2 | −14.9 |
+| ref (1024 bits) | −14.9 | −64.1 | −56.2 | −50.3 | −45.0 | −39.9 | −34.6 | −29.6 | −25.1 | −20.5 | −17.2 | −14.9 |
+| no2 (control) | −36.7 | −86.2 | −78.8 | −73.2 | −68.2 | −63.4 | −58.5 | −53.9 | −49.3 | −45.2 | −40.9 | −36.7 |
+| k1 (control) | −15.1 | −54.0 | −46.6 | −41.0 | −36.0 | −31.3 | −27.0 | −24.6 | −22.1 | −19.7 | −17.4 | −15.1 |
+
+The controls no2 and k1 fail, as required.
+
+**Discrepancy:** main is 22 decades worse than no2 at every Taylor order. A_2 summed to order 800 adds error, not
+accuracy. main and ref agree at every order, so the cause is truncation, not rounding. The A-form band-k series at
+t_J carries the binomial hump of (1 − t)^(kN): 1e47.0 at k = 1 and 1e95.2 at k = 2 (run 2's print). A_2's terms reach
+1e36.2 at order 201. The profile `band2_prof.py` (L = 800 and 1200, `prof_L*_D1000.log`, no pass/fail) prints where
+the terms stop decaying. Its result follows in a later section.
+
+## Band 2 in s form (written 2026-12-01 21:21 UTC, before any s-form run)
+
+Join run 2 was INCONCLUSIVE, and A_2's partial sum to order 800 made E1 22 decades worse than leaving A_2 out (results
+section above). The A-form band series cancels at t_J: W*'s terms there reach 1e17.9 and sum to 1e-43.5, a gap of 61.3
+decades, and A_2's reach 1e36.2. `planted/band_reweight.py` (`band2/reweight_D1000.log`, a diagnostic, no pass/fail)
+multiplies W* by (1 − t)^−p exactly and sums at t_J to order J. The gap is 61.3 decades at p = 0, 6.2 at p = N/2,
+−1.6 at p = N and −1.7 at p = 3N/2, in every field. So W* = (1 − t)^N s_1 with s_1's terms at t_J of one sign. The
+cancellation is the binomial factor alone.
+
+**Equations** (`planted/band2s.py`). s_k = (1 − t)^−kN A_k, so E^k A_k = ((1 + a) t)^kN s_k. Since δ_k((1 − t)^kN s) =
+(1 − t)^kN δ^s_k s with δ^s_k s = (1 − t)(t s′ + kN s), and each grade-k term is linear in A_k or a product of lower
+grades, the s-form equations are band2.py's with three changes:
+- δ_k becomes δ^s_k. On s̃ = t s the subdiagonal of t δ^s_k is −(j + kN − 2), where band2's is −(j − 2).
+- The grade-1 forcing is ((1 + a) t)^−N EQ(A_0), band2's without its (1 − t)^N factor.
+- Q_2 is formed from s_1 = (1 − t)^−N W*, which is exact to order J, with δ^s_1 in place of δ_1.
+
+A_2's Taylor coefficients at t_J are s_2's times those of (1 − t)^2N, and from there E1 runs as in band2.py's join.
+
+**Planted checks, each before the next:**
+- V1s, at D 250 and D 1e3, 1024 bits: s_1 from the s-form grade-1 recurrence, against (1 − t)^−N W* (exact). PASS iff
+  max_θ |s_1 − s_1*|_j / max_θ |s_1*|_j ≤ 1e-100 at every (field, j ≤ min(J, N − 2)) whose propagated split error is
+  at most 1e-110. The propagated error is Σ_i C(N + i − 1, i) times W*'s split error at j − i. Control d1 (α + 1) must
+  FAIL.
+- XA, at D 1e3, 1024 bits: A_2 two ways, at orders 0..min(J, N − 2). The s-form s̃_2 is compared with (1 − t)^−2N times
+  band2's A-form Ã_2, the form V2 checked against the series. PASS iff max_θ |diff|_m / max_θ |s̃_2|_m ≤ 1e-100 at
+  every (field, m) whose conversion allowance is at most 1e-110. The allowance is the largest product term of the
+  conversion over |s̃_2|_m, times 2^−1024, times 10^3. Control be0, the s-form forcing solved with band2's subdiagonal,
+  must FAIL.
+
+**The join test, s form.** The bar, the controls and the arithmetic are join run 2's:
+- PASS iff the Y-scale worst over orders 0..10 and the five equations is ≤ −64.
+- Controls no2 and k1 must FAIL.
+- main and k1 run at 425 bits (od), the reference at 1024.
+- Truncation: s_2 summed to L − 20 against L, carried through to E A_2 against |Y_m|, must be ≤ 1e-70 at every
+  Taylor order 0..10. Otherwise the verdict is INCONCLUSIVE.
+- s_1's orders past J come from the s-form grade-1 recurrence at 1024 bits. They are checked against
+  (1 − t)^−N W* on orders 0..J and reported.
+- First run at L = 800; if INCONCLUSIVE, one run at L = 1200, then stop and report.
+
+**Predictions, not criteria:**
+- s_2's terms at t_J are within a few decades of its sum, as s_1's are.
+- 425 bits then match 1024 bits to about 1e-110 relative.
+- E1's Y-scale sits at band 3's level: about −101 at order 0, rising about 2.5 decades an order to about −76 at
+  order 10. That is the join run 1 prediction moved onto Y-scale, and it would pass.
+
+## Band 2: the A-form profile, and the s form's V1s and XA (recorded 2026-12-01 21:43 UTC)
+
+**A-form profile** (`planted/band2_prof.py`, a diagnostic, no pass/fail; `band2/prof_L800_D1000.log` and
+`prof_L1200_D1000.log`, .json, both rc 0, 1025 s and 1830 s). It prints log10 of max_θ |c_m| t_J^m per checkpoint, at
+D 1e3, a 2, A_1's orders past J from the grade-1 recurrence at 1024 bits, Ã_2 at 425 bits. The two runs agree at every
+checkpoint they share.
+
+| series | first hump: order, peak | second hump | third hump | valley before the second |
+|---|---|---|---|---|
+| A_1 (field U) | 100, 1e17.9 | 600, 1e-77.8 | 1100, 1e-167.9 | 1e-138.0 at 450 |
+| Ã_2 (field G) | 200, 1e36.2 | 700, 1e-59.1 | still rising at 1200 (1e-149.1) | 1e-67.2 at 625 |
+
+- The first humps are the binomial factors: max_m C(N, m) t_J^m is 1e47.0 at m 99 and max_m C(2N, m) t_J^m is 1e95.2
+  at m 199 (join run 2's log).
+- The later humps recur about N + 1 orders apart, each about 90 to 96 decades below the one before. Ã_2's slope per
+  50-order window, plus log10 t_J, is −0.301 from 350 to 600 (growth as 2^m, the radius 1/a set by z = ∞ at t = −1/a),
+  then +0.098 at 600 and +0.122 at 1100.
+- So A_1's recurrence extension past J carries a second hump at t_J, and Q_2 carries it into A_2. That is why join
+  run 2's A_2 sum at t_J did not converge by order 800 (its truncation 1e-33.4), and why the partial sum made E1
+  worse than no A_2. It is not a precision effect: 425 bits and 1024 bits gave the same E1 (run 2).
+
+**V1s** (s_1 from the s-form grade-1 recurrence against (1 − t)^−N W*, 1024 bits; criteria above):
+
+| D | pairs judged | worst | bar | control d1 | time | log |
+|---|---|---|---|---|---|---|
+| 250 | 615 of 615 | 1e-173.1 | 1e-100 | 1e14.4, FAIL as it must | 23 s | band2/s_v1_D250.log |
+| 1e3 | 2260 of 2260 | 1e-290.9 | 1e-100 | 1e1.0, FAIL as it must | 147 s | band2/s_v1_D1000.log |
+
+V1s PASSES at both D (rc 0).
+
+**XA** (D 1e3, 1024 bits): s̃_2 against (1 − t)^−2N Ã_2 over 2256 of 2256 pairs, worst 1e-178.4 at G order 451 (bar
+1e-100; worst allowance 1e-177.3): **PASS**. Control be0: 1e-0.2 at U order 451, FAIL as it must. rc 0, 238 s
+(`band2/s_xa_D1000.log`, .json).
+
+**A run that was killed.** The first V1s run at D 1e3 called `fmpq_poly.coeffs()` inside its per-order loops and was
+too slow. It was killed (rc 143 in `runs_band2.txt`, 21:35 UTC) and has no verdict. band2s.py now converts each series
+to its coefficient list once. The D 250 run repeated with the change printed the same V1s lines.
+
+## Band 2 in s form: the join (recorded 2026-12-01 21:57 UTC)
+
+`band2s.py join` at D 1e3, a 2, L 800, A_2 at 425 bits (od) and 1024 bits (`band2/s_join_D1000.log`, .json; rc 1,
+562 s, 21:42:37 to 21:52:00 UTC).
+
+- s_1's orders 452..802 from the s-form grade-1 recurrence agree with (1 − t)^−N W* on orders 0..451 to 1e-290.9.
+  s_1's terms at t_J peak at 1e17.1 (order 150) and fall to 1e-88.4 at order 802.
+- s̃_2's terms at t_J peak at 1e34.9 (order 334). The last term is 1e-70.7 of the sum.
+- Truncation (s_2 summed to 780 against 800, carried to E A_2 over |Y_m|): 1e-122.8 at worst, OK (bar 1e-70).
+- A_2 at t_J, 425 bits against 1024 bits: 1e-106.2 relative.
+
+E1 at t_J on the Y-scale, per Taylor order, worst over the five equations:
+
+| run | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | worst | bar −64 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| main (425 bits) | −104.5 | −97.8 | −93.1 | −88.9 | −85.0 | −80.9 | −77.1 | −73.7 | −70.3 | −66.7 | −63.2 | −63.2 | FAIL |
+| ref (A_2 at 1024 bits) | −104.5 | −97.8 | −93.1 | −88.9 | −85.0 | −80.9 | −77.1 | −73.7 | −70.3 | −66.7 | −63.2 | −63.2 | FAIL |
+| no2 (no A_2) | −86.2 | −78.8 | −73.2 | −68.2 | −63.4 | −58.5 | −53.9 | −49.3 | −45.2 | −40.9 | −36.7 | −36.7 | FAIL, as it must |
+| k1 (A_2 solved with δ_1) | −84.2 | −76.9 | −71.2 | −66.5 | −61.5 | −56.6 | −52.3 | −47.8 | −43.3 | −38.9 | −35.0 | −35.0 | FAIL, as it must |
+
+**The s-form join FAILS its bar by 0.8 decades, at Taylor order 10 alone (equation A, 1e-63.2).** Orders 0..9 pass;
+order 0 passes by 40.5 decades. The sum converged, so the verdict is FAIL, not INCONCLUSIVE, and no L 1200 run follows.
+A_2 lowers E1 by 18.3 decades at order 0 and by 26.5 at order 10. The controls fire.
+
+**What limits main** (W-scale per order, the .json's `W_per_order`; a reading, not a verdict):
+- Equation C's defect is the same in main and in no2 at every order, from 1e-63.8 at order 0 to 1e-51.2 at order 10.
+  So C's level does not come from A_2. k1's wrong A_2 does move it (1e-19.9).
+- main's other four equations rise at C's rate, 1.2 to 1.4 decades an order on the W-scale: X from −65.7 to −52.8,
+  G −66.1 to −53.1, A −61.0 to −48.1, AB −63.5 to −51.3.
+- The missing A_2 (no2) rises 2.1 decades an order on the W-scale. E²'s Taylor coefficients at t_J grow faster with
+  the order than E's, so a missing E² A_3 would rise faster than that. main's remainder rises slower, so it is not
+  band 3 alone.
+- Against the predictions: order 0 matched band 3's (−101 predicted, −104.5 found). The rise did not: 4.1 decades an
+  order on the Y-scale, against the 2.5 predicted.
+- The E1 arithmetic (the center at t_J, A_0's and W*'s Taylor data, the equations) is at B = 425 bits in every row, ref
+  included, so this run cannot tell an od arithmetic floor from a floor in the data. A diagnostic run with B = 1024
+  (`band2/s_join_D1000_B1024.log`, started 21:56 UTC) separates them. It does not change this verdict.
+- W in E1 is W* to order J = 451 (the center's data), plus E A_2. A_1's orders past J enter only through Q_2.
+
+### The B = 1024 diagnostic (recorded 2026-12-01 22:07 UTC)
+
+`band2s.py join ... --B=1024 --bref=1024` on the same data (`band2/s_join_D1000_B1024.log`, .json; rc 0, 601 s,
+21:56:36 to 22:06:37 UTC). Every stage is at 1024 bits: the s_1 extension, A_2, the center at t_J (radius 2^-995) and
+E1. So main and ref are the same run.
+
+| run (1024 bits) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | worst | bar −64 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| main | −129.1 | −121.3 | −115.5 | −110.2 | −105.2 | −99.9 | −94.9 | −90.5 | −85.9 | −81.2 | −76.6 | −76.6 | PASS |
+| no2 | −86.2 | −78.8 | −73.2 | −68.2 | −63.4 | −58.5 | −53.9 | −49.3 | −45.2 | −40.9 | −36.7 | −36.7 | FAIL, as it must |
+| k1 | −84.2 | −76.9 | −71.2 | −66.5 | −61.5 | −56.6 | −52.3 | −47.8 | −43.3 | −38.9 | −35.0 | −35.0 | FAIL, as it must |
+
+- Truncation 1e-122.8 (OK), as at 425 bits. s̃_2's last term at t_J is 1e-70.7 of its sum.
+- W-scale worst: X −66.0, G −66.3, C −68.6, A −61.5, AB −64.0. Equation C fell from −51.2 (B = 425) to −68.6.
+
+**At 1024 bits the same data pass: band 2 closes the full-field E1 at t_J to 1e-76.6 of Y at D 1e3, 12.6 decades
+under the bar.** The 425-bit floor was the E1 measure's own arithmetic (the center's Taylor data at t_J to order 10 and
+the equations), which every 425-bit row shared, ref included. It was not the data or A_2's solve: A_2 at 425 bits
+matched 1024 bits to 1e-106.2.
+
+The verdict for the od run stands as written: FAIL by 0.8 decades at order 10. The join value itself (order 0) passes
+in od by 40.5 decades. The method's join reads the fields' values at t_J; the Taylor orders above 1 enter only this
+check.

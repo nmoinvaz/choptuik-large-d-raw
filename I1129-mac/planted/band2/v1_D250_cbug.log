@@ -1,0 +1,11 @@
+band2 v1 start 2026-12-01 20:43:05; --B=1024 --json=band2/v1_D250.json
+fam_D250_a2_b641.npz: D 250, N 124, M 32, a 2, 641 bits, J 376, Pa 724, Pfix 702, Delta from the state agrees with the npz's 17-digit print (rel 8.0e-17); read in 2 s
+residuals formed in 0 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-192.2, G 1e-192.1, C 1e-191.4, A 1e-190.8, AB 1e-189.8
+L_k's series and Q_1 to order 125 at 1024 bits in 0 s
+solve main: grade 1, Ã to order 123, 1024 bits, 2 s; self-check (worst log10 |residual|/max term): X -304.6 (order 123), G -306.3 (order 87), C -305.6 (order 99), A -304.8 (order 82), AB -305.3 (order 124)
+V1 main: worst max_θ|A_1 - W*|/max_θ|W*| over 738 of 738 (field, order) pairs with split error <= 1e-110: 1e-0.2 (bar 1e-100): FAIL; P_(-1)/P_0 at grade 1: 1e-190.1
+solve d1: grade 1, d1, Ã to order 123, 1024 bits, 2 s; self-check (worst log10 |residual|/max term): X -304.5 (order 122), G -306.3 (order 87), C -305.6 (order 98), A -304.8 (order 122), AB -305.3 (order 123)
+V1 d1: worst max_θ|A_1 - W*|/max_θ|W*| over 738 of 738 (field, order) pairs with split error <= 1e-110: 1e-0.2 (bar 1e-100): FAIL; P_(-1)/P_0 at grade 1: 1e-190.1
+Q_1's order 0 in X and G (A_1's t^-1 term; must vanish), against its order 1: X 1e-191.5, G 1e-191.5
+V1: FAIL; control d1 fired
+band2 v1: rc 1; 6 s; end 2026-12-01 20:43:12
