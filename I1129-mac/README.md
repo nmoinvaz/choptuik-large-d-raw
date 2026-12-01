@@ -1391,3 +1391,22 @@ own equation.
 The b_0 code is first run as a pilot (jobS3.sh, `step/b0pilot_D250.*`): D 250, full fields, `--b0=1 --b0c=0`. With
 b0c 0 the control variant is k = 2, so d_c must equal d_2. The pilot is a code check, not a criterion: at D 250 the k
 runs solve the full equations and h solves the linear one.
+
+### Amendment: a = 4 at D 1e3 fails E1 on its reference (written 2026-12-01 03:54 UTC)
+
+`step/b0_D1000_a4.log` (rc 1). The stepper stopped at E1. t_0 passes at 1e-301.2 and mid at 1e-150.3. t_J fails at
+1e-13.8, from C, the worst over orders 0-10.
+
+The cause is known from a file written before this run. In `fam/fam_D1000_a4_b1302.json`, a = 4's series needs
+K0 = 614 terms past N for 1e-64 at t_J (extrapolated), but has J = 451. Its last term at t_J is up to 1e-35.3 of V
+(field c, `rel at J` in `fam/fam_D1000_a4_b1302.log`), and its y-tail check K2 agrees only to 1e-35.7. So
+W* at a = 4 is not converged at the join. E1 at t_J measures the reference there, not the stepper. At a = 2, K0 is 360
+and E1 passes.
+
+This is reported as a discrepancy. E1 is not changed. The a = 4 run is repeated with `--e1gate=0`: it runs on after the
+E1 failure, keeps exit code 1, and its numbers are reported, not judged.
+- B1 rests on h, which uses no reference, and on |Y(t_J)|, which needs W* only to a few digits.
+- The floor and B2's resolution use W*(t_J), and so are limited to about 1e-35 relative to V.
+
+A judged a = 4 run needs a series with K >= N + 614 plus a margin, about K 1150 at 1302 bits. That is a heavy-lane
+`ampl.py` run, which waits for a free lane.

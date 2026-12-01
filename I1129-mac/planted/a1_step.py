@@ -16,7 +16,8 @@ the run. e1: E1 only; with --mutate=eq (l = (N + 1)/(t(1 - t)) in D) exit 0 iff 
 A_0's fields in place of the full fields U0 + E u (and so on). W*'s orders below N solve it exactly.
 --b0=1 (run only): t5's b_0 test (README, "b_0 at the join"). Four more 212-bit variants in the same lockstep: the start
 W*(t_0) + (k - 1) b_0 for k = 0, 2 and 1 + 10^b0c (--b0c, default 20), and h, which solves the homogeneous linear
-equation (F = 0) from h(t_0) = b_0. --mutate=seed drops (k - 1) b_0 from the k variants' starts (h kept): B2 must fail."""
+equation (F = 0) from h(t_0) = b_0. --mutate=seed drops (k - 1) b_0 from the k variants' starts (h kept): B2 must fail.
+--e1gate=0: run on after an E1 failure; the numbers are then reported, not judged, and the exit code stays 1."""
 import sys
 import json
 import math
@@ -550,9 +551,12 @@ def main():
         if opt("json"):
             json.dump(out, open(opt("json"), "w"), indent=1, default=str)
         return rc
-    if not ok1:
+    if not ok1 and opt("e1gate", "1") != "0":
         print("E1 FAILED: the stepper does not run", flush=True)
         return 1
+    if not ok1:
+        print("E1 FAILED; --e1gate=0: the run continues, and its numbers are reported, not judged (rc stays 1)",
+              flush=True)
     # outward, three variants in lockstep
     # variant: (P_s, forcing factor, k - 1 for the b_0 runs, homogeneous)
     var = {"212": (212, None, None, False), "160": (160, None, None, False), "212F": (212, "1e-20", None, False)}
