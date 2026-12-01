@@ -24,3 +24,4 @@ run from `lean/`:
 - `lake_build_DSS.log` (exit 0), `ci_review.log` (exit 0), `MustFail1135b.log` (exit 1, 41 errors, as required),
   `Axioms1135b.log` (74 theorems; propext, Classical.choice, Quot.sound only), `check_numbers_selftest.log` (exit 0):
   the checks of row 21 at choptuik-large-d `wip/i1135-lean-paper` 2e540e6f, 2026-12-01 04:37 UTC.
+- `cmu_from_table.py`, `cmu_from_table.log`: C_μ = Σ S w + Cr P from §10.2's rounded table, exactly, with the note's Cr and with Lean's.
