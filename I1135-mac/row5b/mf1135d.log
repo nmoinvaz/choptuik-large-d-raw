@@ -1,0 +1,577 @@
+review/MustFail1135d.lean:23:43: error: Application type mismatch: The argument
+  hIJ ?m.6
+has type
+  ?m.5 ∈ I
+but is expected to have type
+  t ∈ J
+in the application
+  h t (hIJ ?m.6)
+review/MustFail1135d.lean:39:4: error: ring failed, ring expressions not equal
+a b c : ℂ
+I : Set ℝ
+f f1 f2 g g1 g2 : ℝ → ℂ
+hf : Sol a b c I f f1 f2
+hg : Sol a b c I g g1 g2
+t : ℝ
+ht : t ∈ I
+d0 : HasDerivAt f (f1 t) t
+d1 : HasDerivAt f1 (f2 t) t
+e : ↑t * (1 - ↑t) * f2 t + (c - (a + b + 1) * ↑t) * f1 t - a * b * f t = 0
+k0 : HasDerivAt g (g1 t) t
+k1 : HasDerivAt g1 (g2 t) t
+e' : ↑t * (1 - ↑t) * g2 t + (c - (a + b + 1) * ↑t) * g1 t - a * b * g t = 0
+⊢ ↑t * f t * a * g1 t * 2 + ↑t * f t * b * g1 t * 2 + ↑t * f t * g1 t * 2 - ↑t * g t * a * f1 t * 2 -
+            ↑t * g t * b * f1 t * 2 -
+          ↑t * g t * f1 t * 2 -
+        f t * c * g1 t * 2 +
+      g t * c * f1 t * 2 =
+    0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135d.lean:42:74: error: unsolved goals
+t : ℝ
+⊢ 1 - ↑t = 1 + ↑t
+review/MustFail1135d.lean:46:50: error: linarith failed to find a contradiction
+t : ℝ
+ht : t ≤ 1
+a✝ : 1 - t = 0
+⊢ False
+failed
+review/MustFail1135d.lean:58:62: error: Application type mismatch: The argument
+  hW t ht
+has type
+  wr g g1 k k1 t = 0
+but is expected to have type
+  wr g g1 k k1 t ≠ 0
+in the application
+  HasDerivAt.div (wr_deriv hp hq' ht).left (wr_deriv hg hk ht).left (hW t ht)
+review/MustFail1135d.lean:61:24: error: Application type mismatch: The argument
+  hW t ht
+has type
+  wr g g1 k k1 t = 0
+but is expected to have type
+  wr g g1 k k1 t ≠ 0
+in the application
+  HasDerivAt.div d1 d2 (hW t ht)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135d.lean:53:51: error: unsolved goals
+a b c : ℂ
+I : Set ℝ
+hI : IsOpen I
+hc : IsPreconnected I
+hI1 : I ⊆ Set.Ioo 0 1
+f f1 f2 g g1 g2 k k1 k2 : ℝ → ℂ
+hf : Sol a b c I f f1 f2
+hg : Sol a b c I g g1 g2
+hk : Sol a b c I k k1 k2
+hW : ∀ t ∈ I, wr g g1 k k1 t = 0
+hq :
+  ∀ {p p1 p2 q q1 q2 : ℝ → ℂ},
+    Sol a b c I p p1 p2 → Sol a b c I q q1 q2 → ∃ C, ∀ t ∈ I, wr p p1 q q1 t / wr g g1 k k1 t = C
+A : ℂ
+hA : ∀ t ∈ I, wr f f1 k k1 t / wr g g1 k k1 t = A
+B : ℂ
+hB : ∀ t ∈ I, wr g g1 f f1 t / wr g g1 k k1 t = B
+t : ℝ
+ht : t ∈ I
+hWt : g t * k1 t - g1 t * k t = 0
+⊢ f t = f t * k1 t * g t * (k1 t * g t - k t * g1 t)⁻¹ - f t * k t * g1 t * (k1 t * g t - k t * g1 t)⁻¹
+review/MustFail1135d.lean:79:2: error: Type mismatch
+  HasDerivAt.const_mul (a * b / c) (hasDerivAt_F (ND.succ h) hz)
+has type
+  HasDerivAt (fun y => a * b / c * ₂F₁ (a + 1) (b + 1) (c + 1) y)
+    (a * b / c * ((a + 1) * (b + 1) / (c + 1) * ₂F₁ (a + 1 + 1) (b + 1 + 1) (c + 1 + 1) z)) z
+but is expected to have type
+  HasDerivAt (dF a b c) (dF a b c z) z
+review/MustFail1135d.lean:83:61: error: Type mismatch
+  ht.right
+has type
+  t < 2
+but is expected to have type
+  t < 1
+review/MustFail1135d.lean:87:66: error: linarith failed to find a contradiction
+t : ℝ
+ht : t ∈ Set.Ioo (-1) 1
+a✝ : 1 ≤ 1 - t
+⊢ False
+failed
+review/MustFail1135d.lean:91:2: error: Type mismatch: After simplification, term
+  HasDerivAt.const_sub 1 (hasDerivAt_ofReal t)
+ has type
+  HasDerivAt (fun x => 1 - ↑x) (-1) t
+but is expected to have type
+  HasDerivAt (fun u => 1 - ↑u) 1 t
+review/MustFail1135d.lean:96:51: error: Application type mismatch: The argument
+  HasDerivAt.comp_ofReal (hasDerivAt_dF h (norm_real_lt ht))
+has type
+  HasDerivAt (fun y => dF a b c ↑y) (ddF a b c ↑x✝) x✝
+but is expected to have type
+  HasDerivAt (fun t => dF a b c ↑t) ((fun t => dF a b c ↑t) x✝) x✝
+in the application
+  And.intro (HasDerivAt.comp_ofReal (hasDerivAt_dF h (norm_real_lt ht)))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135d.lean:105:2: error: unsolved goals
+case refine_1
+a b c : ℂ
+h : ND a b (a + b - c + 1)
+t : ℝ
+ht : t ∈ Set.Ioo 0 1
+hn : ‖1 - ↑t‖ < 1
+⊢ -(a * b * (1 + a + b - c)⁻¹ * ₂F₁ (1 + a) (1 + b) (2 + a + b - c) (1 - ↑t)) =
+    -(a * b * (1 + a + b - c)⁻¹ * ₂F₁ (1 + a) (1 + b) (2 + a + b - c) (1 - ↑t) * 2)
+review/MustFail1135d.lean:107:4: error: Type mismatch
+  HasDerivAt.congr_deriv (HasDerivAt.neg (HasDerivAt.comp t (hasDerivAt_dF h hn) (hasDerivAt_one_sub t))) ?m.102
+has type
+  HasDerivAt (-dF a b (a + b - c + 1) ∘ fun u => 1 - ↑u) ?m.100 t
+but is expected to have type
+  HasDerivAt (fun t => 2 * loc₁' a b c t) (loc₁'' a b c t) t
+review/MustFail1135d.lean:111:4: error: ring failed, ring expressions not equal
+a b c : ℂ
+h : ND a b (a + b - c + 1)
+t : ℝ
+ht : t ∈ Set.Ioo 0 1
+hn : ‖1 - ↑t‖ < 1
+e :
+  (1 - ↑t) * (1 - (1 - ↑t)) *
+          (a * b / (a + b - c + 1) *
+            ((a + 1) * (b + 1) / (a + b - c + 1 + 1) * ₂F₁ (a + 1 + 1) (b + 1 + 1) (a + b - c + 1 + 1 + 1) (1 - ↑t))) +
+        (a + b - c + 1 - (a + b + 1) * (1 - ↑t)) *
+          (a * b / (a + b - c + 1) * ₂F₁ (a + 1) (b + 1) (a + b - c + 1 + 1) (1 - ↑t)) -
+      a * b * ₂F₁ a b (a + b - c + 1) (1 - ↑t) =
+    0
+⊢ ↑t * a * b * (1 + a + b - c)⁻¹ * ₂F₁ (a + 1) (b + 1) (a + b - c + 1 + 1) (1 - ↑t) +
+          ↑t * a * b ^ 2 * (1 + a + b - c)⁻¹ * ₂F₁ (a + 1) (b + 1) (a + b - c + 1 + 1) (1 - ↑t) +
+        ↑t * a ^ 2 * b * (1 + a + b - c)⁻¹ * ₂F₁ (a + 1) (b + 1) (a + b - c + 1 + 1) (1 - ↑t) -
+      a * b * c * (1 + a + b - c)⁻¹ * ₂F₁ (a + 1) (b + 1) (a + b - c + 1 + 1) (1 - ↑t) =
+    0
+review/MustFail1135d.lean:115:61: error: unsolved goals
+x : ℂ
+t : ℝ
+ht : t < 1
+⊢ (1 - ↑t) ^ x * (1 - ↑t) = (1 - ↑t) ^ x * (1 + ↑t)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135d.lean:131:2: error: unsolved goals
+case refine_1
+a b c : ℂ
+h : ND (c - a) (c - b) (c - a - b + 1)
+t : ℝ
+ht : t ∈ Set.Ioo 0 1
+hn : ‖1 - ↑t‖ < 1
+hslit : 1 - ↑t ∈ slitPlane
+dP : ∀ (x : ℂ), HasDerivAt (fun u => (1 - ↑u) ^ x) (x * (1 - ↑t) ^ (x - 1) * -1) t
+dH :
+  HasDerivAt (₂F₁ (c - a) (c - b) (c - a - b + 1) ∘ fun u => 1 - ↑u)
+    ((c - a) * (c - b) / (c - a - b + 1) * ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) * -1) t
+dH1 :
+  HasDerivAt (dF (c - a) (c - b) (c - a - b + 1) ∘ fun u => 1 - ↑u) (ddF (c - a) (c - b) (c - a - b + 1) (1 - ↑t) * -1)
+    t
+⊢ -(a * b * (1 - ↑t) ^ (-a - b + c) * (1 - a - b + c)⁻¹ * ₂F₁ (1 - a + c) (1 - b + c) (2 - a - b + c) (1 - ↑t)) +
+                a * c * (1 - ↑t) ^ (-a - b + c) * (1 - a - b + c)⁻¹ *
+                  ₂F₁ (1 - a + c) (1 - b + c) (2 - a - b + c) (1 - ↑t) +
+              a * (1 - ↑t) ^ (-1 - a - b + c) * ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) +
+            b * c * (1 - ↑t) ^ (-a - b + c) * (1 - a - b + c)⁻¹ * ₂F₁ (1 - a + c) (1 - b + c) (2 - a - b + c) (1 - ↑t) +
+          b * (1 - ↑t) ^ (-1 - a - b + c) * ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) -
+        c * (1 - ↑t) ^ (-1 - a - b + c) * ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) -
+      c ^ 2 * (1 - ↑t) ^ (-a - b + c) * (1 - a - b + c)⁻¹ * ₂F₁ (1 - a + c) (1 - b + c) (2 - a - b + c) (1 - ↑t) =
+    -(a * b * (1 - ↑t) ^ (-a - b + c) * (1 - a - b + c)⁻¹ * ₂F₁ (1 - a + c) (1 - b + c) (2 - a - b + c) (1 - ↑t) * 2) +
+                a * c * (1 - ↑t) ^ (-a - b + c) * (1 - a - b + c)⁻¹ *
+                    ₂F₁ (1 - a + c) (1 - b + c) (2 - a - b + c) (1 - ↑t) *
+                  2 +
+              a * (1 - ↑t) ^ (-1 - a - b + c) * ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) * 2 +
+            b * c * (1 - ↑t) ^ (-a - b + c) * (1 - a - b + c)⁻¹ * ₂F₁ (1 - a + c) (1 - b + c) (2 - a - b + c) (1 - ↑t) *
+              2 +
+          b * (1 - ↑t) ^ (-1 - a - b + c) * ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) * 2 -
+        c * (1 - ↑t) ^ (-1 - a - b + c) * ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) * 2 -
+      c ^ 2 * (1 - ↑t) ^ (-a - b + c) * (1 - a - b + c)⁻¹ * ₂F₁ (1 - a + c) (1 - b + c) (2 - a - b + c) (1 - ↑t) * 2
+review/MustFail1135d.lean:133:4: error: Type mismatch
+  HasDerivAt.congr_deriv
+    (HasDerivAt.sub (HasDerivAt.const_mul (a + b - c) (HasDerivAt.mul (dP (-(a + b - c) - 1)) dH))
+      (HasDerivAt.mul (dP (-(a + b - c))) dH1))
+    ?m.298
+has type
+  HasDerivAt
+    ((fun y =>
+        (a + b - c) *
+          ((fun u => (1 - ↑u) ^ (-(a + b - c) - 1)) * ₂F₁ (c - a) (c - b) (c - a - b + 1) ∘ fun u => 1 - ↑u) y) -
+      (fun u => (1 - ↑u) ^ (-(a + b - c))) * dF (c - a) (c - b) (c - a - b + 1) ∘ fun u => 1 - ↑u)
+    ?m.296 t
+but is expected to have type
+  HasDerivAt (fun t => 2 * loc₂' a b c t) (loc₂'' a b c t) t
+review/MustFail1135d.lean:143:4: error: ring failed, ring expressions not equal
+a b c : ℂ
+h : ND (c - a) (c - b) (c - a - b + 1)
+t : ℝ
+ht : t ∈ Set.Ioo 0 1
+hn : ‖1 - ↑t‖ < 1
+hslit : 1 - ↑t ∈ slitPlane
+dP : ∀ (x : ℂ), HasDerivAt (fun u => (1 - ↑u) ^ x) (x * (1 - ↑t) ^ (x - 1) * -1) t
+dH :
+  HasDerivAt (₂F₁ (c - a) (c - b) (c - a - b + 1) ∘ fun u => 1 - ↑u)
+    ((c - a) * (c - b) / (c - a - b + 1) * ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) * -1) t
+dH1 :
+  HasDerivAt (dF (c - a) (c - b) (c - a - b + 1) ∘ fun u => 1 - ↑u) (ddF (c - a) (c - b) (c - a - b + 1) (1 - ↑t) * -1)
+    t
+e :
+  (1 - ↑t) * (1 - (1 - ↑t)) *
+          ((c - a) * (c - b) / (c - a - b + 1) *
+            ((c - a + 1) * (c - b + 1) / (c - a - b + 1 + 1) *
+              ₂F₁ (c - a + 1 + 1) (c - b + 1 + 1) (c - a - b + 1 + 1 + 1) (1 - ↑t))) +
+        (c - a - b + 1 - (c - a + (c - b) + 1) * (1 - ↑t)) *
+          ((c - a) * (c - b) / (c - a - b + 1) * ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t)) -
+      (c - a) * (c - b) * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t) =
+    0
+p0 : (1 - ↑t) ^ (-(a + b - c)) = (1 - ↑t) ^ (-(a + b - c) - 1) * (1 - ↑t)
+p1 : (1 - ↑t) ^ (-(a + b - c) - 1) = (1 - ↑t) ^ (-(a + b - c) - 1 - 1) * (1 - ↑t)
+P : ℂ
+⊢ ⋯ + ⋯ - ⋯ * ⋯ - ↑t * a ^ 2 * P * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t) -
+                                                                                                  ↑t * b * c * P * ⋯⁻¹ *
+                                                                                                    ₂F₁ (c - a + 1)
+                                                                                                      (c - b + 1)
+                                                                                                      (c - a - b + 1 +
+                                                                                                        1)
+                                                                                                      (1 - ↑t) -
+                                                                                                ↑t * b * c ^ 2 * P *
+                                                                                                    (⋯ + c)⁻¹ *
+                                                                                                  ₂F₁ (c - a + 1)
+                                                                                                    (c - b + 1)
+                                                                                                    (c - a - b + 1 + 1)
+                                                                                                    (1 - ↑t) -
+                                                                                              ↑t * b * P *
+                                                                                                ₂F₁ (c - a) (c - b)
+                                                                                                  (c - a - b + 1)
+                                                                                                  (1 - ↑t) -
+                                                                                            ↑t * b ^ 2 * c * P *
+                                                                                                (1 - a - b + c)⁻¹ *
+                                                                                              ₂F₁ (c - a + 1)
+                                                                                                (c - b + 1)
+                                                                                                (c - a - b + 1 + 1)
+                                                                                                (1 - ↑t) -
+                                                                                          ↑t * b ^ 2 * P *
+                                                                                            ₂F₁ (c - a) (c - b)
+                                                                                              (c - a - b + 1) (1 - ↑t) +
+                                                                                        ↑t * c * P *
+                                                                                          ₂F₁ (c - a) (c - b)
+                                                                                            (c - a - b + 1) (1 - ↑t) +
+                                                                                      ↑t * c ^ 2 * P *
+                                                                                        ₂F₁ (c - a) (c - b)
+                                                                                          (c - a - b + 1) (1 - ↑t) +
+                                                                                    ↑t * c ^ 2 * P * (1 - a - b + c)⁻¹ *
+                                                                                      ₂F₁ (c - a + 1) (c - b + 1)
+                                                                                        (c - a - b + 1 + 1) (1 - ↑t) +
+                                                                                  ↑t * c ^ 3 * P * (1 - a - b + c)⁻¹ *
+                                                                                      ₂F₁ (c - a + 1) (c - b + 1)
+                                                                                        (c - a - b + 1 + 1) (1 - ↑t) *
+                                                                                    2 +
+                                                                                ↑t ^ 2 * a * b * c * P *
+                                                                                      (1 - a - b + c)⁻¹ *
+                                                                                    ₂F₁ (c - a + 1) (c - b + 1)
+                                                                                      (c - a - b + 1 + 1) (1 - ↑t) *
+                                                                                  3 +
+                                                                              ↑t ^ 2 * a * b * P *
+                                                                                  ₂F₁ (c - a) (c - b) (c - a - b + 1)
+                                                                                    (1 - ↑t) *
+                                                                                2 -
+                                                                            ↑t ^ 2 * a * b * P * (1 - a - b + c)⁻¹ *
+                                                                                ₂F₁ (c - a + 1) (c - b + 1)
+                                                                                  (c - a - b + 1 + 1) (1 - ↑t) *
+                                                                              2 -
+                                                                          ↑t ^ 2 * a * b ^ 2 * P * (1 - a - b + c)⁻¹ *
+                                                                              ₂F₁ (c - a + 1) (c - b + 1)
+                                                                                (c - a - b + 1 + 1) (1 - ↑t) *
+                                                                            2 -
+                                                                        ↑t ^ 2 * a * c * P *
+                                                                          ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t) +
+                                                                      ↑t ^ 2 * a * c * P * (1 - a - b + c)⁻¹ *
+                                                                          ₂F₁ (c - a + 1) (c - b + 1)
+                                                                            (c - a - b + 1 + 1) (1 - ↑t) *
+                                                                        2 -
+                                                                    ↑t ^ 2 * a * c ^ 2 * P * (1 - a - b + c)⁻¹ *
+                                                                      ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1)
+                                                                        (1 - ↑t) +
+                                                                  ↑t ^ 2 * a * P *
+                                                                    ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t) -
+                                                                ↑t ^ 2 * a ^ 2 * b * P * (1 - a - b + c)⁻¹ *
+                                                                    ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1)
+                                                                      (1 - ↑t) *
+                                                                  2 +
+                                                              ↑t ^ 2 * a ^ 2 * c * P * (1 - a - b + c)⁻¹ *
+                                                                  ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1)
+                                                                    (1 - ↑t) *
+                                                                2 +
+                                                            ↑t ^ 2 * a ^ 2 * P *
+                                                              ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t) -
+                                                          ↑t ^ 2 * b * c * P *
+                                                            ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t) +
+                                                        ↑t ^ 2 * b * c * P * (1 - a - b + c)⁻¹ *
+                                                            ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) *
+                                                          2 -
+                                                      ↑t ^ 2 * b * c ^ 2 * P * (1 - a - b + c)⁻¹ *
+                                                        ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) +
+                                                    ↑t ^ 2 * b * P * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t) +
+                                                  ↑t ^ 2 * b ^ 2 * c * P * (1 - a - b + c)⁻¹ *
+                                                      ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) *
+                                                    2 +
+                                                ↑t ^ 2 * b ^ 2 * P * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t) -
+                                              ↑t ^ 2 * c * P * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t) -
+                                            ↑t ^ 2 * c ^ 2 * P * (1 - a - b + c)⁻¹ *
+                                                ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) *
+                                              2 -
+                                          ↑t ^ 2 * c ^ 3 * P * (1 - a - b + c)⁻¹ *
+                                            ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) -
+                                        ↑t ^ 3 * a * b * c * P * (1 - a - b + c)⁻¹ *
+                                            ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) *
+                                          2 +
+                                      ↑t ^ 3 * a * b * P * (1 - a - b + c)⁻¹ *
+                                        ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) +
+                                    ↑t ^ 3 * a * b ^ 2 * P * (1 - a - b + c)⁻¹ *
+                                      ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) -
+                                  ↑t ^ 3 * a * c * P * (1 - a - b + c)⁻¹ *
+                                    ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) +
+                                ↑t ^ 3 * a * c ^ 2 * P * (1 - a - b + c)⁻¹ *
+                                  ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) +
+                              ↑t ^ 3 * a ^ 2 * b * P * (1 - a - b + c)⁻¹ *
+                                ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) -
+                            ↑t ^ 3 * a ^ 2 * c * P * (1 - a - b + c)⁻¹ *
+                              ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) -
+                          ↑t ^ 3 * b * c * P * (1 - a - b + c)⁻¹ *
+                            ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) +
+                        ↑t ^ 3 * b * c ^ 2 * P * (1 - a - b + c)⁻¹ *
+                          ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) -
+                      ↑t ^ 3 * b ^ 2 * c * P * (1 - a - b + c)⁻¹ *
+                        ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) +
+                    ↑t ^ 3 * c ^ 2 * P * (1 - a - b + c)⁻¹ * ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) -
+                  a * b * c * P * (1 - a - b + c)⁻¹ * ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) +
+                a * c * P * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t) +
+              a * c ^ 2 * P * (1 - a - b + c)⁻¹ * ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) +
+            b * c * P * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t) +
+          b * c ^ 2 * P * (1 - a - b + c)⁻¹ * ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) -
+        c ^ 2 * P * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t) -
+      c ^ 3 * P * (1 - a - b + c)⁻¹ * ₂F₁ (c - a + 1) (c - b + 1) (c - a - b + 1 + 1) (1 - ↑t) =
+    0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135d.lean:148:113: error: unsolved goals
+a b c : ℂ
+t : ℝ
+ht : t < 1
+p0 : (1 - ↑t) ^ (-(a + b - c)) = (1 - ↑t) ^ (-(a + b - c) - 1) * (1 - ↑t)
+⊢ a * ₂F₁ a b (1 + a + b - c) (1 - ↑t) * (1 - ↑t) ^ (-1 - a - b + c) * ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) +
+                b * ₂F₁ a b (1 + a + b - c) (1 - ↑t) * (1 - ↑t) ^ (-1 - a - b + c) *
+                  ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) -
+              c * ₂F₁ a b (1 + a + b - c) (1 - ↑t) * (1 - ↑t) ^ (-1 - a - b + c) *
+                ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) +
+            ↑t * ₂F₁ a b (1 + a + b - c) (1 - ↑t) * (1 - ↑t) ^ (-1 - a - b + c) *
+              dF (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) -
+          ↑t * (1 - ↑t) ^ (-1 - a - b + c) * ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) *
+            dF a b (1 + a + b - c) (1 - ↑t) -
+        ₂F₁ a b (1 + a + b - c) (1 - ↑t) * (1 - ↑t) ^ (-1 - a - b + c) * dF (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) +
+      (1 - ↑t) ^ (-1 - a - b + c) * ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) * dF a b (1 + a + b - c) (1 - ↑t) =
+    -(a * ↑t * ₂F₁ a b (1 + a + b - c) (1 - ↑t) * (1 - ↑t) ^ (-1 - a - b + c) *
+                              ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t)) +
+                          a * ₂F₁ a b (1 + a + b - c) (1 - ↑t) * (1 - ↑t) ^ (-1 - a - b + c) *
+                            ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) -
+                        b * ↑t * ₂F₁ a b (1 + a + b - c) (1 - ↑t) * (1 - ↑t) ^ (-1 - a - b + c) *
+                          ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) +
+                      b * ₂F₁ a b (1 + a + b - c) (1 - ↑t) * (1 - ↑t) ^ (-1 - a - b + c) *
+                        ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) +
+                    c * ↑t * ₂F₁ a b (1 + a + b - c) (1 - ↑t) * (1 - ↑t) ^ (-1 - a - b + c) *
+                      ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) -
+                  c * ₂F₁ a b (1 + a + b - c) (1 - ↑t) * (1 - ↑t) ^ (-1 - a - b + c) *
+                    ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) +
+                ↑t * ₂F₁ a b (1 + a + b - c) (1 - ↑t) * (1 - ↑t) ^ (-1 - a - b + c) *
+                    dF (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) *
+                  2 -
+              ↑t * (1 - ↑t) ^ (-1 - a - b + c) * ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) *
+                  dF a b (1 + a + b - c) (1 - ↑t) *
+                2 -
+            ↑t ^ 2 * ₂F₁ a b (1 + a + b - c) (1 - ↑t) * (1 - ↑t) ^ (-1 - a - b + c) *
+              dF (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) +
+          ↑t ^ 2 * (1 - ↑t) ^ (-1 - a - b + c) * ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) *
+            dF a b (1 + a + b - c) (1 - ↑t) -
+        ₂F₁ a b (1 + a + b - c) (1 - ↑t) * (1 - ↑t) ^ (-1 - a - b + c) * dF (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) +
+      (1 - ↑t) ^ (-1 - a - b + c) * ₂F₁ (-a + c) (-b + c) (1 - a - b + c) (1 - ↑t) * dF a b (1 + a + b - c) (1 - ↑t)
+review/MustFail1135d.lean:158:77: error: unsolved goals
+p q r : ℂ
+h : ND p q r
+⊢ False
+review/MustFail1135d.lean:163:78: error: unsolved goals
+p q r : ℂ
+h : ND p q r
+⊢ False
+review/MustFail1135d.lean:165:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+review/MustFail1135d.lean:175:63: error: unsolved goals
+a b c : ℂ
+⊢ a + b - c = a + b + c
+review/MustFail1135d.lean:183:91: error: Type mismatch
+  h0
+has type
+  a + b - c = 0
+but is expected to have type
+  a + b - c ≠ ?m.93
+review/MustFail1135d.lean:186:47: error: linarith failed to find a contradiction
+case left
+a b c : ℂ
+h1 : ND a b (a + b - c + 1)
+h2 : ND (c - a) (c - b) (c - a - b + 1)
+h0 : a + b - c = 0
+ε : ℝ
+hε : ε > 0
+hεV : ∀ ⦃y : ℝ⦄, dist y 1 < ε → wrV a b c y ≠ sorry
+t : ℝ
+ht : t ∈ Set.Ioo (1 - min ε 1) 1
+a✝ : ?x - 1 ≤ -ε
+⊢ False
+failed
+review/MustFail1135d.lean:196:55: error: unsolved goals
+p q r : ℂ
+h : ND p q r
+ha : AnalyticAt ℝ ((fun u => ₂F₁ p q r ↑u) ∘ ((fun x => 1) - fun u => u)) 1
+u : ℝ
+⊢ ₂F₁ p q r (1 - ↑u) = ?m.110 u
+review/MustFail1135d.lean:196:2: error: Type mismatch
+  AnalyticAt.congr ha (Eventually.of_forall fun u => ?m.116)
+has type
+  AnalyticAt ℝ ?m.110 1
+but is expected to have type
+  AnalyticAt ℝ (fun u => ₂F₁ p q r (1 - ↑u)) 0
+review/MustFail1135d.lean:203:17: error: Type mismatch: After simplification, term
+  e
+ has type
+  a + b - c = 0
+but is expected to have type
+  a + b - c = 1
+review/MustFail1135d.lean:211:96: error: unsolved goals
+a b c : ℂ
+h : ND a b c
+h1 : ND a b (a + b - c + 1)
+h2 : ND (c - a) (c - b) (c - a - b + 1)
+h0 : a + b - c ≠ 0
+δ : ℝ
+hδ : 0 < δ
+hδ1 : δ ≤ 1
+hW : ∀ t ∈ Set.Ioo (1 - δ) 1, wr (loc₁ a b c) (loc₁' a b c) (loc₂ a b c) (loc₂' a b c) t ≠ 0
+hI1 : Set.Ioo (1 - δ) 1 ⊆ Set.Ioo 0 1
+A B : ℂ
+hAB : ∀ t ∈ Set.Ioo (1 - δ) 1, ₂F₁ a b c ↑t = A * loc₁ a b c t + B * loc₂ a b c t
+hB : B = Gamma c * Gamma (a + b - c) / (Gamma a * Gamma b)
+t : ℝ
+ht : t ∈ Set.Ioo (1 - δ) 1
+⊢ A * ₂F₁ a b (a + b - c + 1) (1 - ↑t) +
+      Gamma c * Gamma (a + b - c) / (Gamma a * Gamma b) *
+        ((1 - ↑t) ^ (-(a + b - c)) * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t)) =
+    A * ₂F₁ a b (a + b - c + 1) (1 - ↑t) +
+      Gamma c * Gamma (a + b - c) / (Gamma a * Gamma b) * 2 *
+        ((1 - ↑t) ^ (-(a + b - c)) * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t))
+review/MustFail1135d.lean:228:20: error: Type mismatch: After simplification, term
+  Eq.symm (congrArg im e)
+ has type
+  r.im = 0
+but is expected to have type
+  r.re = 0
+review/MustFail1135d.lean:233:28: error: Application type mismatch: The argument
+  hr
+has type
+  0 ≤ r.re
+but is expected to have type
+  0 < re ?m.27
+in the application
+  not_pole_of_re hr
+review/MustFail1135d.lean:257:2: error: Tactic `rfl` failed: The left-hand side
+  A * ₂F₁ ((1 + s) / 2) ((2 + s) / 2) (s + 2 - ↑n / 2) (1 - ↑t) +
+    Gamma ((↑n + 1) / 2) * Gamma (s + 1 - ↑n / 2) / (Gamma ((1 + s) / 2) * Gamma ((2 + s) / 2)) *
+      ((1 - ↑t) ^ (↑n / 2 - 1 - s) * ₂F₁ ((↑n - s) / 2) ((↑n - 1 - s) / 2) (↑n / 2 - s) (1 - ↑t))
+is not definitionally equal to the right-hand side
+  A * ₂F₁ ((1 + s) / 2) ((2 + s) / 2) (s + 2 - ↑n / 2) (1 - ↑t) +
+    2 * Cns n s * ((1 - ↑t) ^ (↑n / 2 - 1 - s) * ₂F₁ ((↑n - s) / 2) ((↑n - 1 - s) / 2) (↑n / 2 - s) (1 - ↑t))
+
+n : ℕ
+s : ℂ
+hs : s.im ≠ 0
+e1 : (1 + s) / 2 + (2 + s) / 2 - (↑n + 1) / 2 + 1 = s + 2 - ↑n / 2
+e2 : (↑n + 1) / 2 - (1 + s) / 2 = (↑n - s) / 2
+e3 : (↑n + 1) / 2 - (2 + s) / 2 = (↑n - 1 - s) / 2
+e4 : (↑n + 1) / 2 - (1 + s) / 2 - (2 + s) / 2 + 1 = ↑n / 2 - s
+e5 : -((1 + s) / 2 + (2 + s) / 2 - (↑n + 1) / 2) = ↑n / 2 - 1 - s
+h1 : ND ((1 + s) / 2) ((2 + s) / 2) ((1 + s) / 2 + (2 + s) / 2 - (↑n + 1) / 2 + 1)
+h2 : ND ((↑n + 1) / 2 - (1 + s) / 2) ((↑n + 1) / 2 - (2 + s) / 2) ((↑n + 1) / 2 - (1 + s) / 2 - (2 + s) / 2 + 1)
+h0 : (1 + s) / 2 + (2 + s) / 2 - (↑n + 1) / 2 ≠ 0
+A : ℂ
+hA :
+  ∀ᶠ (t : ℝ) in 𝓝[<] 1,
+    ₂F₁ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) ↑t =
+      A * ₂F₁ ((1 + s) / 2) ((2 + s) / 2) ((1 + s) / 2 + (2 + s) / 2 - (↑n + 1) / 2 + 1) (1 - ↑t) +
+        Gamma ((↑n + 1) / 2) * Gamma ((1 + s) / 2 + (2 + s) / 2 - (↑n + 1) / 2) /
+            (Gamma ((1 + s) / 2) * Gamma ((2 + s) / 2)) *
+          ((1 - ↑t) ^ (-((1 + s) / 2 + (2 + s) / 2 - (↑n + 1) / 2)) *
+            ₂F₁ ((↑n + 1) / 2 - (1 + s) / 2) ((↑n + 1) / 2 - (2 + s) / 2) ((↑n + 1) / 2 - (1 + s) / 2 - (2 + s) / 2 + 1)
+              (1 - ↑t))
+t : ℝ
+ht :
+  ₂F₁ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) ↑t =
+    A * ₂F₁ ((1 + s) / 2) ((2 + s) / 2) ((1 + s) / 2 + (2 + s) / 2 - (↑n + 1) / 2 + 1) (1 - ↑t) +
+      Gamma ((↑n + 1) / 2) * Gamma ((1 + s) / 2 + (2 + s) / 2 - (↑n + 1) / 2) /
+          (Gamma ((1 + s) / 2) * Gamma ((2 + s) / 2)) *
+        ((1 - ↑t) ^ (-((1 + s) / 2 + (2 + s) / 2 - (↑n + 1) / 2)) *
+          ₂F₁ ((↑n + 1) / 2 - (1 + s) / 2) ((↑n + 1) / 2 - (2 + s) / 2) ((↑n + 1) / 2 - (1 + s) / 2 - (2 + s) / 2 + 1)
+            (1 - ↑t))
+⊢ A * ₂F₁ ((1 + s) / 2) ((2 + s) / 2) (s + 2 - ↑n / 2) (1 - ↑t) +
+      Gamma ((↑n + 1) / 2) * Gamma (s + 1 - ↑n / 2) / (Gamma ((1 + s) / 2) * Gamma ((2 + s) / 2)) *
+        ((1 - ↑t) ^ (↑n / 2 - 1 - s) * ₂F₁ ((↑n - s) / 2) ((↑n - 1 - s) / 2) (↑n / 2 - s) (1 - ↑t)) =
+    A * ₂F₁ ((1 + s) / 2) ((2 + s) / 2) (s + 2 - ↑n / 2) (1 - ↑t) +
+      2 * Cns n s * ((1 - ↑t) ^ (↑n / 2 - 1 - s) * ₂F₁ ((↑n - s) / 2) ((↑n - 1 - s) / 2) (↑n / 2 - s) (1 - ↑t))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135d.lean:265:108: error: unsolved goals
+n : ℕ
+s : ℂ
+hs : s.im ≠ 0
+A : ℂ
+hA :
+  ∀ᶠ (t : ℝ) in 𝓝[<] 1,
+    ₂F₁ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) ↑t =
+      A * ₂F₁ ((1 + s) / 2) ((2 + s) / 2) (s + 2 - ↑n / 2) (1 - ↑t) +
+        Cns n s * ((1 - ↑t) ^ (↑n / 2 - 1 - s) * ₂F₁ ((↑n - s) / 2) ((↑n - 1 - s) / 2) (↑n / 2 - s) (1 - ↑t))
+hsq : Tendsto (fun x => x ^ 2) (𝓝[<] 1) (𝓝[<] 1)
+x : ℝ
+hx :
+  ₂F₁ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) (↑x ^ 2) =
+    A * ₂F₁ ((1 + s) / 2) ((2 + s) / 2) (s + 2 - ↑n / 2) (1 - ↑x ^ 2) +
+      Cns n s * ((1 - ↑x ^ 2) ^ (↑n / 2 - 1 - s) * ₂F₁ ((↑n - s) / 2) ((↑n - 1 - s) / 2) (↑n / 2 - s) (1 - ↑x ^ 2))
+⊢ ↑x * A * ₂F₁ (1 / 2 + s * (1 / 2)) (1 + s * (1 / 2)) (2 + s + ↑n * (-1 / 2)) (1 - ↑x ^ 2) +
+      ↑x * Cns n s * (1 - ↑x ^ 2) ^ (-1 - s + ↑n * (1 / 2)) *
+        ₂F₁ (s * (-1 / 2) + ↑n * (1 / 2)) (-1 / 2 + s * (-1 / 2) + ↑n * (1 / 2)) (-s + ↑n * (1 / 2)) (1 - ↑x ^ 2) =
+    ↑x * A * ₂F₁ (1 / 2 + s * (1 / 2)) (1 + s * (1 / 2)) (2 + s + ↑n * (-1 / 2)) (1 - ↑x ^ 2) +
+      ↑x * Cns n s * (1 - ↑x ^ 2) ^ (-1 - s + ↑n * (1 / 2)) *
+          ₂F₁ (s * (-1 / 2) + ↑n * (1 / 2)) (-1 / 2 + s * (-1 / 2) + ↑n * (1 / 2)) (-s + ↑n * (1 / 2)) (1 - ↑x ^ 2) *
+        2
