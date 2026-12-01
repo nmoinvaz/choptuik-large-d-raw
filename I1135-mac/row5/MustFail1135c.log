@@ -1,0 +1,682 @@
+review/MustFail1135c.lean:22:73: error: unsolved goals
+z : ℂ
+h : z.re ≠ 0
+k : ℕ
+hk : z = -↑k
+⊢ k = 0
+review/MustFail1135c.lean:27:39: error: linarith failed to find a contradiction
+z : ℂ
+k : ℕ
+hk : z = -↑k
+h : k = 0
+⊢ False
+failed
+review/MustFail1135c.lean:36:20: error: unsolved goals
+n : ℕ
+w : ℝ
+hw : w ≠ 0
+s : ℂ := ↑(↑0 * w) * I
+hμ : True
+⊢ False
+review/MustFail1135c.lean:50:2: error: Type mismatch: After simplification, term
+  HasDerivAt.ofReal_comp (hasDerivAt_id x)
+ has type
+  HasDerivAt (fun y => ↑y) 1 x
+but is expected to have type
+  HasDerivAt (fun t => ↑t) 2 x
+review/MustFail1135c.lean:110:4: error: ring failed, ring expressions not equal
+n : ℕ
+s : ℂ
+hs : s ≠ ↑n - 1
+p m p' m' : ℝ → ℂ
+hp : ∀ x ∈ Set.Ioo 0 1, HasDerivAt p (p' x) x
+hm : ∀ x ∈ Set.Ioo 0 1, HasDerivAt m (m' x) x
+hdiff : ∀ x ∈ Set.Ioo 0 1, (↑n - 1) * (p x + m x) = ↑x ^ 2 * (p' x - m' x) - ↑x * (p' x + m' x) + s * ↑x * (p x - m x)
+hsum : ∀ x ∈ Set.Ioo 0 1, ↑x * (p' x - m' x) - (p x - m x) = ↑x ^ 2 * (p' x + m' x) + s * ↑x * (p x + m x)
+x : ℝ
+hx : x ∈ Set.Ioo 0 1
+y : ℝ → ℂ := ⋯
+hy : y = fun t => p t - m t
+hD : ∀ t ∈ Set.Ioo 0 1, ↑t ^ 3 - ↑t ≠ 0
+hdy : ∀ t ∈ Set.Ioo 0 1, deriv y t = p' t - m' t
+step1 :
+  ∀ t ∈ Set.Ioo 0 1, (↑t ^ 3 - ↑t) * (p' t - m' t) = ↑t * (↑n - 1 - s) * (p t + m t) - (1 + s * ↑t ^ 2) * (p t - m t)
+g : ℝ → ℂ := ⋯
+hg : g = fun t => (↑t * (↑n - 1 - s) * (p t + m t) - (1 + s * ↑t ^ 2) * (p t - m t)) / (↑t ^ 3 - ↑t)
+hyg : deriv y =ᶠ[𝓝 x] g
+hX : HasDerivAt (fun t => ↑t) 1 x
+hN :
+  HasDerivAt (fun t => ↑t * (↑n - 1 - s) * (p t + m t) - (1 + s * ↑t ^ 2) * (p t - m t))
+    ((↑n - 1 - s) * (p x + m x) + ↑x * (↑n - 1 - s) * (p' x + m' x) - 2 * s * ↑x * (p x - m x) -
+      (1 + s * ↑x ^ 2) * (p' x - m' x))
+    x
+hDd : HasDerivAt (fun t => ↑t ^ 3 - ↑t) (3 * ↑x ^ 2 - 1) x
+hgd :
+  HasDerivAt ((fun t => ↑t * (↑n - 1 - s) * (p t + m t) - (1 + s * ↑t ^ 2) * (p t - m t)) / fun t => ↑t ^ 3 - ↑t)
+    ((((↑n - 1 - s) * (p x + m x) + ↑x * (↑n - 1 - s) * (p' x + m' x) - 2 * s * ↑x * (p x - m x) -
+            (1 + s * ↑x ^ 2) * (p' x - m' x)) *
+          (↑x ^ 3 - ↑x) -
+        (↑x * (↑n - 1 - s) * (p x + m x) - (1 + s * ↑x ^ 2) * (p x - m x)) * (3 * ↑x ^ 2 - 1)) /
+      (↑x ^ 3 - ↑x) ^ 2)
+    x
+h2 :
+  deriv (deriv y) x =
+    (((↑n - 1 - s) * (p x + m x) + ↑x * (↑n - 1 - s) * (p' x + m' x) - 2 * s * ↑x * (p x - m x) -
+            (1 + s * ↑x ^ 2) * (p' x - m' x)) *
+          (↑x ^ 3 - ↑x) -
+        (↑x * (↑n - 1 - s) * (p x + m x) - (1 + s * ↑x ^ 2) * (p x - m x)) * (3 * ↑x ^ 2 - 1)) /
+      (↑x ^ 3 - ↑x) ^ 2
+E1 : (↑n - 1) * (p x + m x) = ↑x ^ 2 * (p' x - m' x) - ↑x * (p' x + m' x) + s * ↑x * (p x - m x)
+E2 : ↑x * (p' x - m' x) - (p x - m x) = ↑x ^ 2 * (p' x + m' x) + s * ↑x * (p x + m x)
+S1 : (↑x ^ 3 - ↑x) * (p' x - m' x) = ↑x * (↑n - 1 - s) * (p x + m x) - (1 + s * ↑x ^ 2) * (p x - m x)
+hDx : ↑x ^ 3 - ↑x ≠ 0
+hx0 : ↑x ≠ 0
+⊢ -(p x * ↑x ^ 2 * s * 2) + m x * ↑x ^ 2 * s * 2 = 0
+review/MustFail1135c.lean:114:22: error: linarith failed to find a contradiction
+t : ℝ
+ht : t ∈ Set.Ioo 0 1
+a✝ : 1 / 2 ≤ t ^ 2
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135c.lean:121:24: error: unsolved goals
+n : ℕ
+s : ℂ
+w w1 w2 : ℝ → ℂ
+hw : ∀ z ∈ Set.Ioo 0 1, HasDerivAt w (w1 z) z
+hw1 : ∀ z ∈ Set.Ioo 0 1, HasDerivAt w1 (w2 z) z
+x : ℝ
+hx : x ∈ Set.Ioo 0 1
+hX : ∀ (x : ℝ), HasDerivAt (fun t => ↑t) 1 x
+hW : ∀ t ∈ Set.Ioo 0 1, HasDerivAt (fun t => w (t ^ 2)) (↑(2 * t) * w1 (t ^ 2)) t
+hW1 : ∀ t ∈ Set.Ioo 0 1, HasDerivAt (fun t => w1 (t ^ 2)) (↑(2 * t) * w2 (t ^ 2)) t
+hy : ∀ t ∈ Set.Ioo 0 1, HasDerivAt (fun t => ↑t * w (t ^ 2)) (w (t ^ 2) + 2 * ↑t ^ 2 * w1 (t ^ 2)) t
+hev : (deriv fun t => ↑t * w (t ^ 2)) =ᶠ[𝓝 x] fun t => w (t ^ 2) + 2 * ↑t ^ 2 * w1 (t ^ 2)
+hd2 : HasDerivAt (fun t => w (t ^ 2) + 2 * ↑t ^ 2 * w1 (t ^ 2)) (6 * ↑x * w1 (x ^ 2) + 4 * ↑x ^ 3 * w2 (x ^ 2)) x
+⊢ ↑x ^ 3 * w1 (x ^ 2) * 2 + ↑x ^ 3 * w1 (x ^ 2) * ↑n * 2 - ↑x ^ 3 * s * w (x ^ 2) * 3 - ↑x ^ 3 * s ^ 2 * w (x ^ 2) -
+              ↑x ^ 3 * w (x ^ 2) * 2 -
+            ↑x ^ 5 * w1 (x ^ 2) * 10 -
+          ↑x ^ 5 * w1 (x ^ 2) * s * 4 +
+        ↑x ^ 5 * w2 (x ^ 2) * 4 -
+      ↑x ^ 7 * w2 (x ^ 2) * 4 =
+    ↑x ^ 3 * w1 (x ^ 2) + ↑x ^ 3 * w1 (x ^ 2) * ↑n + ↑x ^ 3 * s * w (x ^ 2) * (-3 / 2) +
+                ↑x ^ 3 * s ^ 2 * w (x ^ 2) * (-1 / 2) -
+              ↑x ^ 3 * w (x ^ 2) -
+            ↑x ^ 5 * w1 (x ^ 2) * 5 -
+          ↑x ^ 5 * w1 (x ^ 2) * s * 2 +
+        ↑x ^ 5 * w2 (x ^ 2) * 2 -
+      ↑x ^ 7 * w2 (x ^ 2) * 2
+review/MustFail1135c.lean:157:62: error: ring failed, ring expressions not equal
+a b c : ℂ
+h : ND a b c
+k : ℕ
+h1 : ↑k + 1 ≠ -a
+h2 : ↑k + 1 ≠ -b
+h3 : ↑k + 1 ≠ -c
+e : ↑k = -(c - 1)
+⊢ 2 = 0
+review/MustFail1135c.lean:161:62: error: Tactic `rfl` failed: The left-hand side
+  ∑' (n : ℕ),
+    ((↑n.factorial)⁻¹ * Polynomial.eval a (ascPochhammer ℂ n) * Polynomial.eval b (ascPochhammer ℂ n) *
+        (Polynomial.eval c (ascPochhammer ℂ n))⁻¹) •
+      z ^ n
+is not definitionally equal to the right-hand side
+  ∑' (k : ℕ), T a b c k * z ^ (k + 1)
+
+a b c z : ℂ
+⊢ ∑' (n : ℕ),
+      ((↑n.factorial)⁻¹ * Polynomial.eval a (ascPochhammer ℂ n) * Polynomial.eval b (ascPochhammer ℂ n) *
+          (Polynomial.eval c (ascPochhammer ℂ n))⁻¹) •
+        z ^ n =
+    ∑' (k : ℕ), T a b c k * z ^ (k + 1)
+review/MustFail1135c.lean:164:52: error: unsolved goals
+a b c : ℂ
+⊢ False
+review/MustFail1135c.lean:168:81: error: unsolved goals
+a b c : ℂ
+k : ℕ
+hk : ↑k + 1 ≠ 0
+⊢ a * Polynomial.eval (a + 1) (ascPochhammer ℂ k) * b * Polynomial.eval (b + 1) (ascPochhammer ℂ k) /
+      (↑k.factorial * c * Polynomial.eval (c + 1) (ascPochhammer ℂ k)) =
+    a * Polynomial.eval (a + 1) (ascPochhammer ℂ k) * b * Polynomial.eval (b + 1) (ascPochhammer ℂ k) * c /
+      (↑k.factorial * Polynomial.eval (c + 1) (ascPochhammer ℂ k))
+review/MustFail1135c.lean:178:81: error: unsolved goals
+a b c : ℂ
+k : ℕ
+hc : c + ↑k ≠ 1
+hk : ↑k + 1 ≠ 0
+⊢ (c + ↑k) * Polynomial.eval a (ascPochhammer ℂ k) * (a + ↑k) * Polynomial.eval b (ascPochhammer ℂ k) * (b + ↑k) /
+      ((c + ↑k) * ↑k.factorial * Polynomial.eval c (ascPochhammer ℂ k)) =
+    Polynomial.eval a (ascPochhammer ℂ k) * (a + ↑k) * Polynomial.eval b (ascPochhammer ℂ k) * (b + ↑k) /
+      (↑k.factorial * Polynomial.eval c (ascPochhammer ℂ k))
+review/MustFail1135c.lean:191:60: error: Type mismatch
+  hr
+has type
+  r ≤ 1
+but is expected to have type
+  ↑q < ↑1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135c.lean:201:89: error: unsolved goals
+case e'_9.e_f
+t : ℕ → ℂ
+ht : ∀ (r : ℝ), 0 ≤ r → r < 1 → Summable fun k => ‖(↑k + 1) * t (k + 1)‖ * r ^ k
+z : ℂ
+hz : ‖z‖ < 1
+r : ℝ := (‖z‖ + 1) / 2
+hr : r = (‖z‖ + 1) / 2
+hr0' : 0 < r
+hr0 : 0 ≤ r
+hr1 : r < 1
+hzr : ‖z‖ < r
+u : ℕ → ℝ := fun n => ‖t n‖ * ↑n * r ^ (n - 1)
+hu : u = fun n => ‖t n‖ * ↑n * r ^ (n - 1)
+hus : Summable u
+hg : ∀ (n : ℕ), ∀ y ∈ Metric.ball 0 r, HasDerivAt (fun w => t n * w ^ n) (t n * (↑n * y ^ (n - 1))) y
+hg' : ∀ (n : ℕ), ∀ y ∈ Metric.ball 0 r, ‖t n * (↑n * y ^ (n - 1))‖ ≤ u n
+h0 : Summable fun n => t n * 0 ^ n
+hD : HasDerivAt (fun z => ∑' (n : ℕ), t n * z ^ n) (∑' (n : ℕ), t n * (↑n * z ^ (n - 1))) z
+hS : Summable fun n => t n * (↑n * z ^ (n - 1))
+k : ℕ
+⊢ ↑k * t (1 + k) * z ^ k = ↑k * t (1 + k) * z ^ k + t (1 + k) * z ^ k
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135c.lean:238:70: error: unsolved goals
+case e_f
+a b c : ℂ
+h : ND a b c
+z : ℂ
+hz : ‖z‖ < 1
+hf : ₂F₁ a b c = fun w => ∑' (k : ℕ), T a b c k * w ^ k
+hD : HasDerivAt (fun w => ∑' (k : ℕ), T a b c k * w ^ k) (∑' (k : ℕ), (↑k + 1) * T a b c (k + 1) * z ^ k) z
+k : ℕ
+⊢ a * b * c⁻¹ * (↑k.factorial)⁻¹ * Polynomial.eval (1 + a) (ascPochhammer ℂ k) *
+          Polynomial.eval (1 + b) (ascPochhammer ℂ k) *
+        (Polynomial.eval c (ascPochhammer ℂ k))⁻¹ *
+      z ^ k =
+    a * b * c⁻¹ * (↑k.factorial)⁻¹ * Polynomial.eval (1 + a) (ascPochhammer ℂ k) *
+          Polynomial.eval (1 + b) (ascPochhammer ℂ k) *
+        z ^ k *
+      (Polynomial.eval (1 + c) (ascPochhammer ℂ k))⁻¹
+review/MustFail1135c.lean:252:64: error: Application type mismatch: The argument
+  hz
+has type
+  ‖z‖ ≤ 1
+but is expected to have type
+  ‖z‖ < 1
+in the application
+  summable_T h (norm_nonneg z) hz
+review/MustFail1135c.lean:257:42: error: unsolved goals
+case e'_6
+f : ℕ → ℂ
+S z : ℂ
+h : HasSum (fun k => f k * z ^ k) S
+⊢ S = z * S
+review/MustFail1135c.lean:309:2: error: ring failed, ring expressions not equal
+a b c : ℂ
+h : ND a b c
+z : ℂ
+hz : ‖z‖ < 1
+F : ℂ := ⋯
+F1 : ℂ := ⋯
+F2 : ℂ := ⋯
+hF : HasSum (fun k => T a b c k * z ^ k) (₂F₁ a b c z)
+hF1 : HasSum (fun k => (↑k + 1) * T a b c (k + 1) * z ^ k) F1
+hF2 : HasSum (fun k => (↑k + 1) * (↑k + 1 + 1) * T a b c (k + 1 + 1) * z ^ k) F2
+A : ℕ → ℂ := ⋯
+B : ℕ → ℂ := ⋯
+C : ℕ → ℂ := ⋯
+hA : HasSum (fun k => A k * z ^ k) (c * F1 - a * b * F)
+hB : HasSum (fun k => B k * z ^ k) (F2 - (a + b + 1) * F1)
+hC : HasSum (fun k => C k * z ^ k) (-F2)
+hall :
+  HasSum (fun b => A b * z ^ b + sh B b * z ^ b + sh (sh C) b * z ^ b)
+    (c * F1 - a * b * F + z * (F2 - (a + b + 1) * F1) + z * (z * -F2))
+hz0 : ∀ (k : ℕ), A k * z ^ k + sh B k * z ^ k + sh (sh C) k * z ^ k = 0
+hzero : c * F1 - a * b * F + z * (F2 - (a + b + 1) * F1) + z * (z * -F2) = 0
+⊢ -1 = 0
+review/MustFail1135c.lean:318:4: error: linarith failed to find a contradiction
+case refine_3
+n : ℕ
+s : ℂ
+hs : s.im ≠ 0
+k : ℕ
+e : ↑k = -(↑n / 2)
+this : ↑k = -(↑n / 2)
+⊢ False
+failed
+review/MustFail1135c.lean:322:108: error: unsolved goals
+n : ℕ
+s : ℂ
+hs : s.im ≠ 0
+x : ℝ
+hx : x ∈ Set.Ioo 0 1
+a : ℂ := (1 + s) / 2
+b : ℂ := (2 + s) / 2
+c : ℂ := (↑n + 1) / 2
+h : ND ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2)
+hn : ∀ z ∈ Set.Ioo 0 1, ‖↑z‖ < 1
+hw : ∀ z ∈ Set.Ioo 0 1, HasDerivAt (fun z => ₂F₁ a b c ↑z) (a * b / c * ₂F₁ (a + 1) (b + 1) (c + 1) ↑z) z
+hw1 :
+  ∀ z ∈ Set.Ioo 0 1,
+    HasDerivAt (fun z => a * b / c * ₂F₁ (a + 1) (b + 1) (c + 1) ↑z)
+      (a * b / c * ((a + 1) * (b + 1) / (c + 1) * ₂F₁ (a + 1 + 1) (b + 1 + 1) (c + 1 + 1) ↑z)) z
+hL :
+  Lop n s (fun t => ↑t * ₂F₁ a b c (↑t ^ 2)) x =
+    4 * ↑x ^ 3 *
+      gaussOp ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) (↑x ^ 2) (₂F₁ a b c (↑x ^ 2))
+        (a * b / c * ₂F₁ (a + 1) (b + 1) (c + 1) (↑x ^ 2))
+        (a * b / c * ((a + 1) * (b + 1) / (c + 1) * ₂F₁ (a + 1 + 1) (b + 1 + 1) (c + 1 + 1) (↑x ^ 2)))
+hg :
+  gaussOp ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) (↑x ^ 2) (₂F₁ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) (↑x ^ 2))
+      ((1 + s) / 2 * ((2 + s) / 2) / ((↑n + 1) / 2) *
+        ₂F₁ ((1 + s) / 2 + 1) ((2 + s) / 2 + 1) ((↑n + 1) / 2 + 1) (↑x ^ 2))
+      ((1 + s) / 2 * ((2 + s) / 2) / ((↑n + 1) / 2) *
+        (((1 + s) / 2 + 1) * ((2 + s) / 2 + 1) / ((↑n + 1) / 2 + 1) *
+          ₂F₁ ((1 + s) / 2 + 1 + 1) ((2 + s) / 2 + 1 + 1) ((↑n + 1) / 2 + 1 + 1) (↑x ^ 2))) =
+    0
+⊢ 0 = 1
+review/MustFail1135c.lean:344:49: error: unsolved goals
+case e'_6
+a b c : ℂ
+h : ND a b c
+z : ℂ
+hz : ‖z‖ < 1
+⊢ a * b * ₂F₁ (a + 1) (b + 1) (c + 1) z = a * b / c * ₂F₁ (a + 1) (b + 1) (c + 1) z
+review/MustFail1135c.lean:354:47: error: linarith failed to find a contradiction
+σ : ℂ
+hσ : 0 ≤ σ.re
+k : ℕ
+h1 : ↑k ≠ -1
+e : ↑k = -σ
+this : ↑k = -σ.re
+⊢ False
+failed
+review/MustFail1135c.lean:362:2: error: ring failed, ring expressions not equal
+σ : ℂ
+h : ND σ 1 1
+k : ℕ
+hc : 1 + ↑k ≠ 0
+e : (↑k + 1) * (1 + ↑k) * T σ 1 1 (k + 1) = (σ + ↑k) * (1 + ↑k) * T σ 1 1 k
+⊢ -(↑k * (↑k.factorial)⁻¹ * Polynomial.eval σ (ascPochhammer ℂ k) * Polynomial.eval 1 (ascPochhammer ℂ k) *
+          (Polynomial.eval 1 (ascPochhammer ℂ k))⁻¹) -
+      (↑k.factorial)⁻¹ * Polynomial.eval σ (ascPochhammer ℂ k) * Polynomial.eval 1 (ascPochhammer ℂ k) *
+        (Polynomial.eval 1 (ascPochhammer ℂ k))⁻¹ =
+    0
+review/MustFail1135c.lean:382:2: error: ring failed, ring expressions not equal
+σ : ℂ
+h : ND σ 1 1
+z : ℂ
+hz : ‖z‖ < 1
+h1 : HasSum (fun k => (↑k + 1) * T σ 1 1 (k + 1) * z ^ k) (σ * 1 / 1 * ₂F₁ (σ + 1) (1 + 1) (1 + 1) z)
+h0 : HasSum (fun k => T σ 1 1 k * z ^ k) (₂F₁ σ 1 1 z)
+hall :
+  HasSum
+    (fun b =>
+      (↑b + 1) * T σ 1 1 (b + 1) * z ^ b - sh (fun k => (↑k + 1) * T σ 1 1 (k + 1)) b * z ^ b - σ * (T σ 1 1 b * z ^ b))
+    (σ * 1 / 1 * ₂F₁ (σ + 1) (1 + 1) (1 + 1) z - z * (σ * 1 / 1 * ₂F₁ (σ + 1) (1 + 1) (1 + 1) z) - σ * ₂F₁ σ 1 1 z)
+hc :
+  ∀ (k : ℕ),
+    (↑k + 1) * T σ 1 1 (k + 1) * z ^ k - sh (fun k => (↑k + 1) * T σ 1 1 (k + 1)) k * z ^ k - σ * (T σ 1 1 k * z ^ k) =
+      0
+this : σ * 1 / 1 * ₂F₁ (σ + 1) (1 + 1) (1 + 1) z - z * (σ * 1 / 1 * ₂F₁ (σ + 1) (1 + 1) (1 + 1) z) - σ * ₂F₁ σ 1 1 z = 0
+⊢ σ * ₂F₁ σ 1 1 z - ₂F₁ σ 1 1 z = 0
+review/MustFail1135c.lean:408:34: error: Application type mismatch: The argument
+  ht
+has type
+  t ∈ Set.Ioo (-1) 2
+but is expected to have type
+  ?m.561 ∈ Set.Ioo (-1) 1
+in the application
+  IsOpen.is_const_of_deriv_eq_zero isOpen_Ioo isPreconnected_Ioo
+    (fun u hu => DifferentiableAt.differentiableWithinAt (HasDerivAt.differentiableAt (hd u hu)))
+    (fun u hu => HasDerivAt.deriv (hd u hu)) ht
+review/MustFail1135c.lean:416:14: error: unsolved goals
+case succ
+x : ℂ
+n : ℕ
+ih : Polynomial.eval x (ascPochhammer ℂ n) = ∏ j ∈ Finset.range n, (x + ↑j + 1)
+⊢ (∏ j ∈ Finset.range n, (x + ↑j + 1)) * (x + ↑n) = (∏ x_1 ∈ Finset.range n, (x + ↑x_1 + 1)) * (x + ↑n + 1)
+review/MustFail1135c.lean:421:32: error: Application type mismatch: The argument
+  hk
+has type
+  ↑k = -x
+but is expected to have type
+  ↑k = x
+in the application
+  hx k hk
+review/MustFail1135c.lean:425:95: error: unsolved goals
+x : ℂ
+k : ℕ
+⊢ ↑k ^ x * ↑k.factorial / ∏ j ∈ Finset.range (k + 1), (x + ↑j) =
+    ↑k ^ x * ↑(k + 1).factorial / ∏ j ∈ Finset.range (k + 1), (x + ↑j)
+review/MustFail1135c.lean:431:22: error: Application type mismatch: The argument
+  one_pos
+has type
+  0 < 1
+but is expected to have type
+  1 < 1
+in the application
+  And.intro one_pos
+review/MustFail1135c.lean:434:38: error: not a positivity goal
+review/MustFail1135c.lean:471:9: error: Application type mismatch: The argument
+  hlim'
+has type
+  Tendsto (fun x => ‖ρ.GammaSeq x * (c.GammaSeq x / (a.GammaSeq x * b.GammaSeq x) - L / σ.GammaSeq x)‖) atTop (𝓝 0)
+but is expected to have type
+  Tendsto ?m.421 atTop (𝓝 1)
+in the application
+  Tendsto.congr' (eventually_atTop.mpr (Exists.intro 1 fun k hk => ?m.438)) hlim'
+review/MustFail1135c.lean:499:69: error: unsolved goals
+case e'_6
+ρ : ℝ
+hρ : 0 < ρ
+t : ℝ
+ht : t ∈ Set.Ico 0 1
+hN : ND (↑ρ) 1 1
+hn : ‖↑t‖ < 1
+h1t : 0 < 1 - t
+hb : ↑((1 - t) ^ ρ) * ₂F₁ (↑ρ) 1 1 ↑t = 1
+hF : ₂F₁ (↑ρ) 1 1 ↑t = ↑((1 - t) ^ (-ρ))
+hs : HasSum (fun k => T (↑ρ) 1 1 k * ↑t ^ k) ↑((1 - t) ^ (-ρ))
+⊢ ↑((1 - t) ^ ρ) = ↑((1 - t) ^ (-ρ))
+review/MustFail1135c.lean:521:68: error(lean.invalidField): Invalid field `le`: The environment does not contain `Real.le.le`, so it is not possible to project the field `le` from an expression
+  hp
+of type `Real.le✝ 0 p`
+review/MustFail1135c.lean:522:79: error(lean.invalidField): Invalid field `ne'`: The environment does not contain `Real.le.ne'`, so it is not possible to project the field `ne'` from an expression
+  hp
+of type `Real.le✝ 0 p`
+review/MustFail1135c.lean:522:52: error: unsolved goals
+p : ℝ
+hp : 0 ≤ p
+A : ℝ
+hc : ContinuousAt (fun t => (1 - t) ^ p * A) 1
+⊢ 0 ^ p = 0 ∨ A = 0
+review/MustFail1135c.lean:530:31: error: Application type mismatch: The argument
+  hσ
+has type
+  0 ≤ (a + b - c).re
+but is expected to have type
+  0 < (a + b - c).re
+in the application
+  ratio_tendsto h hσ
+review/MustFail1135c.lean:534:31: error: Application type mismatch: The argument
+  hσ
+has type
+  0 ≤ ρr
+but is expected to have type
+  0 < σ.re
+in the application
+  ND_re hσ
+review/MustFail1135c.lean:535:42: error: Type mismatch: After simplification, term
+  hσ
+ has type
+  0 ≤ ρr
+but is expected to have type
+  0 < ρr
+review/MustFail1135c.lean:541:40: error: Application type mismatch: The argument
+  hσ
+has type
+  0 ≤ ρr
+but is expected to have type
+  0 < ?m.328
+in the application
+  tendsto_one_sub_rpow hσ
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135c.lean:589:14: error: unsolved goals
+case e'_3
+a b c : ℂ
+h : ND a b c
+m : ℕ
+ih : ND (a + ↑m) (b + ↑m) (c - ↑m)
+⊢ -1 + c - ↑m = 1 + c - ↑m
+review/MustFail1135c.lean:593:2: error: Type mismatch
+  prod_range_succ ?m.40 ?m.41
+has type
+  ∏ x ∈ Finset.range (?m.41 + 1), ?m.40 x = (∏ x ∈ Finset.range ?m.41, ?m.40 x) * ?m.40 ?m.41
+but is expected to have type
+  Pm a b c (m + 1) = Pm a b c m * ((a + ↑m) * (b + ↑m) / (c + ↑m + 1))
+review/MustFail1135c.lean:597:111: error: unsolved goals
+a b c : ℂ
+m : ℕ
+⊢ ((∏ x ∈ Finset.range m, (a + ↑x)) * ∏ x ∈ Finset.range m, (b + ↑x)) / ∏ x ∈ Finset.range m, (c + ↑x) =
+    ((∏ x ∈ Finset.range m, (a + ↑x)) * ∏ x ∈ Finset.range m, (b + ↑x)) / ∏ j ∈ Finset.range m, (c + 1 + ↑j)
+review/MustFail1135c.lean:611:61: error: Type mismatch
+  ih hu
+has type
+  iteratedDeriv m (fun u => ₂F₁ a b c ↑u) u = Pm a b c m * ₂F₁ (a + ↑m) (b + ↑m) c ↑u
+but is expected to have type
+  iteratedDeriv m (fun u => ₂F₁ a b c ↑u) u = (fun u => Pm a b c m * ₂F₁ (a + ↑m) (b + ↑m) (c + ↑m) ↑u) u
+review/MustFail1135c.lean:616:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  c + ↑(m + 1)
+in the target expression
+  Pm a b c m * ((a + ↑m) * (b + ↑m) / (c + ↑m) * ₂F₁ (a + ↑m + 1) (b + ↑m + 1) (c + ↑m + 1) ↑t) =
+    Pm a b c m * ((a + ↑m) * (b + ↑m) / (c + ↑m)) * ₂F₁ (a + ↑m + 1) (b + ↑m + 1) c ↑t
+
+case succ
+a b c : ℂ
+h : ND a b c
+m : ℕ
+ih : ∀ {t : ℝ}, t ∈ Set.Ioo (-1) 1 → iteratedDeriv m (fun u => ₂F₁ a b c ↑u) t = Pm a b c m * ₂F₁ (a + ↑m) (b + ↑m) c ↑t
+t : ℝ
+ht : t ∈ Set.Ioo (-1) 1
+hn : ‖↑t‖ < 1
+hev : (iteratedDeriv m fun u => ₂F₁ a b c ↑u) =ᶠ[𝓝 t] fun u => Pm a b c m * ₂F₁ (a + ↑m) (b + ↑m) (c + ↑m) ↑u
+hd :
+  HasDerivAt (fun y => Pm a b c m * ₂F₁ (a + ↑m) (b + ↑m) (c + ↑m) ↑y)
+    (Pm a b c m * ((a + ↑m) * (b + ↑m) / (c + ↑m) * ₂F₁ (a + ↑m + 1) (b + ↑m + 1) (c + ↑m + 1) ↑t)) t
+e : ∀ (x : ℂ), x + ↑(m + 1) = x + ↑m + 1
+⊢ Pm a b c m * ((a + ↑m) * (b + ↑m) / (c + ↑m) * ₂F₁ (a + ↑m + 1) (b + ↑m + 1) (c + ↑m + 1) ↑t) =
+    Pm a b c m * ((a + ↑m) * (b + ↑m) / (c + ↑m)) * ₂F₁ (a + ↑m + 1) (b + ↑m + 1) c ↑t
+review/MustFail1135c.lean:642:2: error: Type mismatch
+  Tendsto.congr' ?m.417 hab
+has type
+  Tendsto ?m.414 (𝓝[<] 1)
+    (𝓝 (Gamma c * Gamma (a + b - c) / (Gamma a * Gamma b) * Polynomial.eval (a + b - c) (ascPochhammer ℂ m)))
+but is expected to have type
+  Tendsto (fun t => (1 - ↑t) ^ (a + b - c + ↑m) * iteratedDeriv m (fun u => ₂F₁ a b c ↑u) t) (𝓝[<] 1)
+    (𝓝 (Gamma c * Gamma (a + b - c) / (Gamma a * Gamma b) * Polynomial.eval (a + b - c + 1) (ascPochhammer ℂ m)))
+review/MustFail1135c.lean:655:4: error: Type mismatch
+  ht
+has type
+  t ∈ Set.Ioc (-1) 1
+but is expected to have type
+  -1 < t ∧ t < 1
+review/MustFail1135c.lean:678:60: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ u ∩ Set.Iio 1
+but is expected to have type
+  x ∈ u ∩ Set.Ioi 1
+in the application
+  hsub hx
+review/MustFail1135c.lean:714:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  r t ^ 2
+in the target expression
+  (r t)⁻¹ • (↑(r t) * φ ↑(r t ^ 0)) = φ ↑t
+
+φ : ℂ → ℂ
+hφ : ¬∃ g, AnalyticAt ℝ g 1 ∧ g =ᶠ[𝓝[<] 1] fun u => φ ↑u
+g : ℝ → ℂ
+hg : AnalyticAt ℝ g 1
+hgy : g =ᶠ[𝓝[<] 1] fun x => ↑x * φ (↑x ^ 0)
+r : ℝ → ℝ := fun t => Real.exp (Real.log t / 2)
+hrdef : r = fun t => Real.exp (Real.log t / 2)
+r1 : r 1 = 1
+hr : AnalyticAt ℝ r 1
+hg' : AnalyticAt ℝ g (r 1)
+hT : Tendsto r (𝓝[<] 1) (𝓝[<] 1)
+t : ℝ
+ht : g (r t) = ↑(r t) * φ (↑(r t) ^ 0)
+ht01 : t ∈ Set.Ioo 0 1
+hrt : r t ^ 2 = t
+hr0 : ↑(r t) ≠ 0
+⊢ (r t)⁻¹ • (↑(r t) * φ ↑(r t ^ 0)) = φ ↑t
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135c.lean:717:103: error: unsolved goals
+n : ℕ
+s : ℂ
+⊢ 1 + s + ↑n * (-1 / 2) = 1 + s - ↑n
+review/MustFail1135c.lean:722:43: error: Type mismatch: After simplification, term
+  hs
+ has type
+  ¬s.re = 0
+but is expected to have type
+  ¬s.im = 0
+review/MustFail1135c.lean:733:2: error: Type mismatch
+  this
+has type
+  Tendsto
+    (fun t =>
+      (1 - ↑t) ^ (s + 1 - ↑n / 2 + ↑m) * iteratedDeriv m (fun u => ₂F₁ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) ↑u) t)
+    (𝓝[<] 1)
+    (𝓝
+      (Gamma ((↑n + 1) / 2) * Gamma (s + 1 - ↑n / 2) / (Gamma ((1 + s) / 2) * Gamma ((2 + s) / 2)) *
+        Polynomial.eval (s + 1 - ↑n / 2) (ascPochhammer ℂ m)))
+but is expected to have type
+  Tendsto
+    (fun t =>
+      (1 - ↑t) ^ (s + 1 - ↑n / 2 + ↑m) * iteratedDeriv m (fun u => ₂F₁ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) ↑u) t)
+    (𝓝[<] 1) (𝓝 (Cns n s * Polynomial.eval (s - ↑n / 2) (ascPochhammer ℂ m)))
+review/MustFail1135c.lean:739:42: error: Application type mismatch: The argument
+  hs
+has type
+  s.re ≠ 0
+but is expected to have type
+  s.im ≠ 0
+in the application
+  ND_abk n hs
+review/MustFail1135c.lean:739:62: error: Application type mismatch: The argument
+  hs
+has type
+  s.re ≠ 0
+but is expected to have type
+  s.im ≠ 0
+in the application
+  not_pole_abk n hs
+review/MustFail1135c.lean:746:53: error: Application type mismatch: The argument
+  hp
+has type
+  0 ≤ p.re
+but is expected to have type
+  0 < ?m.96
+in the application
+  tendsto_one_sub_rpow hp
+review/MustFail1135c.lean:756:12: error: Type mismatch
+  hh
+has type
+  ContinuousOn h S
+but is expected to have type
+  AnalyticOnNhd ℝ (Hs σ h 0) S
+review/MustFail1135c.lean:766:9: error: unsolved goals
+case zero
+σ : ℂ
+h : ℝ → ℂ
+⊢ h 1 = h 0
+review/MustFail1135c.lean:783:53: error: Type mismatch
+  ih hu
+has type
+  iteratedDeriv m (fun u => h₁ u + C' * ((1 - ↑u) ^ (-σ) * h₂ u)) u =
+    deriv^[m] h₁ u + C' * ((1 - ↑u) ^ (-σ + ↑m) * Hs σ h₂ m u)
+but is expected to have type
+  iteratedDeriv m (fun u => h₁ u + C' * ((1 - ↑u) ^ (-σ) * h₂ u)) u =
+    (fun u => deriv^[m] h₁ u + C' * ((1 - ↑u) ^ (-σ - ↑m) * Hs σ h₂ m u)) u
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135c.lean:779:14: error: unsolved goals
+case succ
+σ C' : ℂ
+h₁ h₂ : ℝ → ℂ
+S : Set ℝ
+hS : IsOpen S
+h1 : AnalyticOnNhd ℝ h₁ S
+h2 : AnalyticOnNhd ℝ h₂ S
+m : ℕ
+ih :
+  ∀ {t : ℝ},
+    t ∈ S ∩ Set.Iio 1 →
+      iteratedDeriv m (fun u => h₁ u + C' * ((1 - ↑u) ^ (-σ) * h₂ u)) t =
+        deriv^[m] h₁ t + C' * ((1 - ↑t) ^ (-σ + ↑m) * Hs σ h₂ m t)
+t : ℝ
+ht : t ∈ S ∩ Set.Iio 1
+hV : IsOpen (S ∩ Set.Iio 1)
+ev :
+  (iteratedDeriv m fun u => h₁ u + C' * ((1 - ↑u) ^ (-σ) * h₂ u)) =ᶠ[𝓝 t] fun u =>
+    deriv^[m] h₁ u + C' * ((1 - ↑u) ^ (-σ - ↑m) * Hs σ h₂ m u)
+hslit : 1 - ↑t ∈ slitPlane
+hne : 1 - ↑t ≠ 0
+d1 : HasDerivAt (deriv^[m] h₁) (deriv^[m + 1] h₁ t) t
+dc : HasDerivAt (fun z => (1 - z) ^ (-σ - ↑m)) ((-σ - ↑m) * (1 - ↑t) ^ (-σ - ↑m - 1) * -1) ↑t
+dH : HasDerivAt (Hs σ h₂ m) (deriv (Hs σ h₂ m) t) t
+e1 : -σ - ↑m - 1 = -σ - ↑(m + 1)
+e2 : (1 - ↑t) ^ (-σ - ↑m) = (1 - ↑t) ^ (-σ - ↑(m + 1)) * (1 - ↑t)
+⊢ deriv^[1 + m] h₁ t + C' * σ * (1 - ↑t) ^ (-1 - σ - ↑m) * Hs σ h₂ m t +
+          C' * ↑m * (1 - ↑t) ^ (-1 - σ - ↑m) * Hs σ h₂ m t -
+        C' * ↑t * (1 - ↑t) ^ (-1 - σ - ↑m) * deriv (Hs σ h₂ m) t +
+      C' * (1 - ↑t) ^ (-1 - σ - ↑m) * deriv (Hs σ h₂ m) t =
+    deriv^[1 + m] h₁ t + C' * σ * Hs σ h₂ m t * (1 - ↑t) ^ (1 - σ + ↑m) +
+          C' * ↑m * Hs σ h₂ m t * (1 - ↑t) ^ (1 - σ + ↑m) -
+        C' * ↑t * deriv (Hs σ h₂ m) t * (1 - ↑t) ^ (1 - σ + ↑m) +
+      C' * deriv (Hs σ h₂ m) t * (1 - ↑t) ^ (1 - σ + ↑m)
+review/MustFail1135c.lean:816:48: error: Type mismatch: After simplification, term
+  hm
+ has type
+  0 ≤ σ.re + ↑m
+but is expected to have type
+  0 < σ.re + ↑m
+review/MustFail1135c.lean:844:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * 1
+in the target expression
+  C' * (Polynomial.eval (a + b - c) (ascPochhammer ℂ m) * 2) =
+    Gamma c * Gamma (a + b - c) / (Gamma a * Gamma b) * Polynomial.eval (a + b - c) (ascPochhammer ℂ m)
+
+a b c : ℂ
+h : ND a b c
+hσ : ∀ (k : ℕ), a + b - c ≠ -↑k
+C' : ℂ
+h₁ h₂ : ℝ → ℂ
+h1 : AnalyticAt ℝ h₁ 1
+h2 : AnalyticAt ℝ h₂ 1
+h21 : h₂ 1 = 2
+hF : (fun u => ₂F₁ a b c ↑u) =ᶠ[𝓝[<] 1] fun u => h₁ u + C' * ((1 - ↑u) ^ (-(a + b - c)) * h₂ u)
+m : ℕ
+hm : 0 < (a + b - c).re + ↑m
+this :
+  C' * (Polynomial.eval (a + b - c) (ascPochhammer ℂ m) * 2) =
+    Gamma c * Gamma (a + b - c) / (Gamma a * Gamma b) * Polynomial.eval (a + b - c) (ascPochhammer ℂ m)
+⊢ C' = Gamma c * Gamma (a + b - c) / (Gamma a * Gamma b)
+review/MustFail1135c.lean:855:63: error: Application type mismatch: The argument
+  h21
+has type
+  h₂ 1 = 2
+but is expected to have type
+  h₂ 1 = 1
+in the application
+  coeff_unique (ND_abk n hs) (not_pole_abk n hs) h1 h2 h21
