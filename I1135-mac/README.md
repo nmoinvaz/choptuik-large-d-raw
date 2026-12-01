@@ -15,3 +15,9 @@ run from `lean/`:
 - `ci_review.log`: main's `lean/review/ci_review.py` (5381c8ca) over every review file, exit 0, every control caught.
 - `check_numbers.log`: `check_numbers.py --selftest` after the FORMAL.md edit, exit 0.
 - `versions.txt`: the time, commit, toolchain and Mathlib revision.
+
+## row21/ (FORMAL.md row 21: P6 route 3, the tail bound and the head)
+
+- `route3_head_upper.json`: upper ends of H_mu(nu) for odd nu = 3..99 and the beyond-bounds at nu = 101, from
+  `lean/tools/export_route3_head.py` (python-flint 0.9.0, FLINT 3.6.0), the input of `lean/DSS/Route3HeadData.lean`.
+- `export_route3_head.log`: that run's output (exit 0, 8.9 s).
