@@ -2,6 +2,7 @@
 (written 2026-12-01 08:04 UTC, before any run), from the join values that a1_step.py run --save writes.
     carry_join.py REF_SAVE.npz --lo=106:A.npz,213:B.npz,425:C.npz --cmp=106:a.json,213:b.json,425:c.json
                   [--floor=X] [--m0=X] [--fP=106:4,213:16,425:128] [--json=OUT] [--mutate=dd|plant]
+                  [--dec=REF_RUN.json]
 REF_SAVE is the reference stepper's save (variants 212, g, p<e>, d<P>); each --lo save is a stepper run on a P-bit
 series. --cmp gives eps_b0(P), the largest relative difference at order N (ampl.py cmp --K=N --json). Every value is
 log10, relative to max over theta of |Y_f(t_J)| = |A_0 + W*| of the reference, largest over U, V, Q, X, c, G.
@@ -12,6 +13,8 @@ log10, relative to max over theta of |Y_f(t_J)| = |A_0 + W*| of the reference, l
     C1: each plant's move |p_e - W_212| within 0.5 of m_0^step - e where that is >= floor + 4; K1 on a plant
         (move <= -64) fails where m_0^step - e >= -61 and passes where <= -67
     C2: the 106-bit series fails K1
+--dec takes J_dec(P) from the reference run's JSON (carry.join.d) for each P without a --lo save, and K2 is then judged on
+J_dec: use it only where the D 1e3 pilot showed the decomposition rule holds (README, written before the runs).
 The stated precision is the lower of 213 (qd) and 425 (od) that passes K1 and K2. Exit 0 iff C1 and C2 pass (the measure
 is valid), whatever the verdict.
 Controls: --mutate=dd puts the 106-bit save and cmp in every P's place, so K1 and K2 must fail at every P and the verdict
@@ -137,6 +140,14 @@ def main():
                  f"{r['J'] + math.log10(fP[P]):.2f} (K2 {'pass' if r['K2'] else 'FAIL'})" if "J" in r else "")
               + (f"; J_dec {r['J_dec']:.2f} (decomposition {'holds' if r['dec_ok'] else 'FAILS'})"
                  if "J_dec" in r else ""))
+        if "J" not in r and opt("dec"):
+            dj = json.load(open(opt("dec")))["carry"]["join"]["d"].get(f"d{P}")
+            if dj is not None:
+                r["J_dec"], r["J_by"] = dj["J_dec"], "J_dec"
+                r["K2"] = r["J_dec"] + math.log10(fP[P]) <= BAR
+                print(f"P {P}: J_dec {r['J_dec']:.2f} (A_0 {dj['A0']:.2f}, W {dj['W']:.2f}) from {opt('dec')}, "
+                      f"J_dec + log10 f_P {r['J_dec'] + math.log10(fP[P]):.2f} (K2 by J_dec "
+                      f"{'pass' if r['K2'] else 'FAIL'})")
     out["P"] = rows
     c2 = 106 in rows and rows[106].get("K1") is False
     out["C2"] = c2
