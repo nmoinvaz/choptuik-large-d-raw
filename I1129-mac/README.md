@@ -1573,3 +1573,12 @@ took about 6 min and printed `b0 hook: order 124`. The pilot checks the path and
 - At D 1e3, K 950 < 2N − 1 = 997, so the whole stored series is linear, and C1 is read at full J as written.
 - Reported: b_0's term in the split is −23.01 (U), against the measured −22.43. bare is −38.50 and g is 16.07. The
   move's terms peak at 1e-10.92 (j 25) and cancel by 11.5 decades in the sum. The floor is −187.87.
+
+### Prediction for D 1e3, written before its result (2026-12-01 05:25 UTC)
+
+`h_join.py` run on the D 1e3 reference against itself (κ 1, log `planted/step/hj_D1000_pred.log`) prints b_0's term
+in the split at the join, log10 |b_0|/|Y_f(t_J)|. It is −25.37 in U and −33.42 at least, in c. L_N has σ_min 3.09,
+σ_max 180.2 and condition number 58.2. At D 250 the measured m_0 was 0.58 decades above this term, in U. If that
+relation holds, m_0 at D 1e3 is about −24.8. That is about 39 decades above the bar −64, so b_0 would not be
+droppable, and a = 4's K 1150 lane would not run. This is an extrapolation from one D, not a criterion. The verdict
+is B1 as written.
