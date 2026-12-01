@@ -234,3 +234,26 @@ Alternating base (hp `3f4ad107`), team (`31b4d003`, `HP_TEAM=1`), 2026-11-30 12:
 Median wall ratio 0.710 against the bar 0.70: **missed** by 0.010 (the bar's time is 1117 s for the base's 1596 s). Peak RSS at most 8312 MiB
 against the bar 9084 MiB: met. Bits: met. The team's runs saw a higher load (11.5 to 11.7 against 8.5 to 9.0 mean): the 4 threads of
 radcaseb's two jobs beside it. sys CPU 8 s to 17 s (the 10x sys CPU of A is gone).
+
+## Change B on multidouble 5.4.0 from crates.io: bits at D 1291 and D 6666 (`build_md54/`, `bits/md54_*`, hp `3698f400`)
+
+`3698f400` replaces the git patch to `wip/i1124-lane` (`280e695d`) by `multidouble = "=5.4.0"` (`sum_lane`, `apply_lane`, `apply_dd_lane` released; the
+siblings `modecount_cx` and `fastmul_bench` follow). Built as `build_team` was (`i1124-build-md54`, 4 jobs, LTO off, 16 codegen units, `target-cpu=native`):
+14 min 37 s wall, peak RSS 3509 MiB, `multidouble v5.4.0`, `multisolver v0.2.2`, `multishoot v4.1.0` compiled from the registry, wheel sha256 `ebda5e06fc785ebe ..`.
+
+`tools/chain_bits_md54.sh` (unit `i1124-bits-md54`) runs `run_bits.sh` on the same two states as above, `HP_TEAM=1` then `HP_TEAM=0`, `residual_s` od and qd and the
+qd Jacobian's horizon rows at 6 columns, each clean and with the one-ulp control. It runs at **4 threads**, not 8: t53's job (4 threads) and two corona jobs left 4 of
+the 12. `bits_check.py cmp` compares hashes only, and the base's are from 8 threads (trace4 had hashed like trace8 before).
+
+| compare | clean hashes | controls | result |
+|---|---|---|---|
+| `md54_team_small` against `base_small` (`cmp_md54_team_small.txt`) | 6 of 6 identical | 12 of 12 differ | PASS |
+| `md54_team0_small` against `base_small` (`cmp_md54_team0_small.txt`) | 6 of 6 identical | 12 of 12 differ | PASS |
+| `md54_team_small` against `md54_team0_small` (`cmp_md54_team_vs_team0_small.txt`) | 6 of 6 identical | 12 of 12 differ | PASS |
+
+| run | wall | user CPU | sys CPU | peak RSS | load (1 min), mean of samples |
+|---|---|---|---|---|---|
+| `HP_TEAM=1` | 17:04 | 4273 s | 9.9 s | 2236 MiB | 12.5 (35) |
+| `HP_TEAM=0` | 17:41 | 3884 s | 20.2 s | 2235 MiB | 11.9 (36) |
+
+These times are not a speed comparison: 4 threads on a machine at load 12 (t53's and corona's jobs beside them).
