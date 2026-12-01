@@ -12,6 +12,8 @@
 #      (within 100x), or the stage stops with exit 6 and kstar.json keeps the bound before;
 #   3. kstar_summary.py: OUT/kstar.json with the bound before and after (gain x F_after + |the move of Delta|), which
 #      ladder_record.py --kstar_json reads
+# The final and h<k*> states are matched by name (release_ls_h<k>_D<D>.npz, nothing after D): a Newton-Krylov
+# release writes its preconditioner beside each state as _pc.npz, which sorted last and failed D 10000's k* (v3).
 #
 #     [KSTAR=15] kstar_stage.sh TAILDIR OUT THREADS
 {
@@ -26,8 +28,8 @@ TOOLS=$(cd "$(dirname "$0")" && pwd)
 [ -s "$TD/release_ls.jsonl" ] && [ -n "$T" ] || { echo "usage: kstar_stage.sh TAILDIR OUT THREADS"; exit 1; }
 mkdir -p $O
 export HP_EXACT_RECIP=1 HP_EXACT_DMAT=1 HP_HORIZON_RELAXED=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$SITE
-FIN=$(ls $TD/release_ls_h*_D*.npz | grep -v _step | awk -F_h '{split($NF, a, "_"); print a[1], $0}' | sort -n | tail -1 | cut -d' ' -f2)
-RK=$(ls $TD/release_ls_h${K}_D*.npz | grep -v _step | head -1)
+FIN=$(ls $TD/release_ls_h*_D*.npz | grep -E '/release_ls_h[0-9]+_D[0-9.]+\.npz$' | awk -F_h '{split($NF, a, "_"); print a[1], $0}' | sort -n | tail -1 | cut -d' ' -f2)
+RK=$(ls $TD/release_ls_h${K}_D*.npz | grep -E '/release_ls_h[0-9]+_D[0-9.]+\.npz$' | head -1)
 KM=$(basename "$FIN" | sed -E 's/^release_ls_h([0-9]+)_.*/\1/')
 [ -s "$FIN" ] && [ -s "$RK" ] && [ "$KM" -ge "$K" ] 2>/dev/null || exit 2
 echo "k* $K: final state $(basename $FIN), h$K state $(basename $RK), kmax $KM ($(date -u +%H:%M:%S))" > $O/run.log
