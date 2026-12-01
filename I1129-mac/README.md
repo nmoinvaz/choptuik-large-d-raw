@@ -1980,7 +1980,7 @@ The rebuild of orders 0..180 and order 181 took 41 s on the Mac (`r1_resume.log`
 #### A_0's own loss at t_J per D: results (written 2026-12-01 19:29 UTC)
 
 Runs: `jobA0.sh` (log `runs_c.txt`), outputs `carry/a0loss_D{250,1000,2000}.{log,json}` and `carry/a0loss_D*_ctl.log`.
-Every planted check passed, and every `--ctl=plant10` control fired (exit 0). D 1e3 reproduces
+D 1e3 and D 250 were first run before (`a0loss/`, logs written 09:39 and 09:43 UTC); this rerun prints the same lines. Every planted check passed, and every `--ctl=plant10` control fired (exit 0). D 1e3 reproduces
 `carry/step_ref_D1000.log`'s "A_0's difference" lines exactly to the printed 0.01: −26.71, −59.34, −122.89.
 
 Decades, relative to max_θ |Y_f(t_J)| of the reference, largest over the fields; K2's A_0 part is diff + log10 f_P
