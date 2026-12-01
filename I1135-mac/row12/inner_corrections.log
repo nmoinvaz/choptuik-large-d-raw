@@ -1,0 +1,20 @@
+equation c: lowest power nu^0
+   nu^0 (relative nu^0): xi*Derivative(c(xi, theta), xi) - c(xi, theta)*eta(xi, theta)
+   nu^2 (relative nu^2): c(xi, theta)*eta(xi, theta)
+equation b: lowest power nu^0
+   nu^0 (relative nu^0): eta(xi, theta) - y(xi, theta)**2/2
+   nu^2 (relative nu^2): xi*Derivative(eta(xi, theta), xi) + eta(xi, theta)**2 - eta(xi, theta)*y(xi, theta)**2/2 - eta(xi, theta) - sigma(xi, theta)**2/2
+   nu^4 (relative nu^4): (-2*eta(xi, theta) - sigma(xi, theta)**2)*eta(xi, theta)/2
+equation p - m: lowest power nu^-1
+   nu^-1 (relative nu^0): omega*xi*Derivative(y(xi, theta), theta) + xi**2*Derivative(y(xi, theta), xi) - c(xi, theta)*sigma(xi, theta)
+   nu^1 (relative nu^2): (-xi*Derivative(sigma(xi, theta), xi) - eta(xi, theta)*sigma(xi, theta) + sigma(xi, theta))*c(xi, theta)
+   nu^3 (relative nu^4): c(xi, theta)*eta(xi, theta)*sigma(xi, theta)
+equation p + m: lowest power nu^0
+   nu^0 (relative nu^0): omega*xi*Derivative(sigma(xi, theta), theta) + xi**2*Derivative(sigma(xi, theta), xi) - xi*c(xi, theta)*Derivative(y(xi, theta), xi) - c(xi, theta)*eta(xi, theta)*y(xi, theta) + c(xi, theta)*y(xi, theta)
+   nu^2 (relative nu^2): c(xi, theta)*eta(xi, theta)*y(xi, theta)
+
+Lemma B5.1 (x^2 = n u):
+  n w           = 1/(8*n**3*u**4) + 1/(6*n**2*u**3) + 1/(4*n*u**2) + 1/(2*u) + O(n**(-4), (n, oo))
+  y-factor      = -2/(n**2*u**2) - 2/(n*u) - 2 + O(n**(-3), (n, oo))
+  sigma-factor  = -2/(n**2*u**(5/2)) - 2/(n*u**(3/2)) - 2/sqrt(u) + O(n**(-3), (n, oo))
+  (x^2-1)^<F^2> = n^<F^2> u^<F^2> * 1 + F2*(F2 - 1)/(2*n**2*u**2) - F2/(n*u) + O(n**(-3), (n, oo))
