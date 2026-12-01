@@ -1,0 +1,11 @@
+a1_step run start 2026-12-01 09:26:27; kappa 4, p 56, cprec 1024, mutate none, equation band 1 linear (L_E), b_0 test off
+carry/ser_D1000_a2_b106.npz: D 1000, N 499, M 48, a 2, 106 bits, J 100, Pa 196, Pfix 167, Delta from the state agrees with the npz's 17-digit print (rel 9.9e-18); read in 3 s
+residuals formed in 1 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-31.2, G 1e-31.4, C 1e-30.3, A 1e-29.8, AB 1e-28.0
+matrices at 1024 bits in 0 s: A_0 240x499, R 240x1496, b 240x101
+grid: 410 steps, t_0 = 0.050000 t_J, middle point 303 at 0.4985 t_J
+E1 at t_0 (t = 0.0500 t_J): worst over orders 0-10 X 1e-27.7, G 1e-27.9, C 1e-27.2, A 1e-25.9, AB 1e-26.2; center radius 2^-920; input cancellation A_0 0.0 (order 0), 1.3 (max), Q 0.0, 1.2: FAIL (2 s)
+E1 at mid (t = 0.4985 t_J): worst over orders 0-10 X 1e-0.0, G 1e-0.0, C 1e0.1, A 1e0.1, AB 1e0.0; center radius 2^-978; input cancellation A_0 0.3 (order 0), 13.0 (max), Q 0.2, 12.4: FAIL (2 s)
+E1 at t_J (t = 1.0000 t_J): worst over orders 0-10 X 1e-0.0, G 1e-0.0, C 1e0.0, A 1e0.1, AB 1e0.0; center radius 2^-1019; input cancellation A_0 0.7 (order 0), 23.8 (max), Q 0.5, 23.6: FAIL (1 s)
+E1 FAILED; --e1gate=0: the run continues, and its numbers are reported, not judged (rc stays 1)
+  out 0/410 t 0.050 t_J: loss 212 34.77, 160 19.11, 212F 43.81; 2 s; 2026-12-01 09:26:38
+  out 88/410 t 0.100 t_J: loss 212 37.21, 160 21.55, 212F 45.80; 143 s; 2026-12-01 09:28:59

@@ -163,6 +163,7 @@ def main():
     print(f"verdict: {verdict}; decomposition rule " + ("not tested" if not dec else
                                                           ("holds at every P" if all(dec) else "FAILS")))
     valid = c1 and c2 and k3 is not False
+    out.update({"K3": k3, "valid": valid})
     if opt("json"):
         json.dump(out, open(opt("json"), "w"), indent=1, default=str)
     if mut == "dd":

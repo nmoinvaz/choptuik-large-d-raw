@@ -1698,3 +1698,26 @@ at a = 8 (106 bits). At a = 8 the growth rises to 30.34 at D 2000. Take a = 2's 
 at D 2000. Then at D 1e3 qd's carry is about −71 and passes, and
 dd's is about −40 and fails. At D 2000 qd fails (eps_b0 about 1e-3), and od's carry is about m_0(2000) − 66, which
 passes. So the expected answer is qd at D 1e3 and od at D 2000.
+
+### D 1e3 pilot: K3 fails, and a grid test (written 2026-12-01 09:30 UTC, before the test runs)
+
+The reference stepper run (`carry/step_ref_D1000.log`, rc 1) gives m_0^step = −25.99, against the series' −38.34:
+K3 FAILS by 12.35 decades, so the D 1e3 measure is void. C1 passes: each plant moves by exactly its ε. g at 160 bits
+agrees with 212 bits to 1e-43.5 of g, so rounding is not the cause. E1–E4 pass (loss 18.33). The lo stepper runs were
+stopped, since they use the same grid.
+
+Two causes are open:
+- **H1, truncation.** g's last Taylor term over its value reaches 1e-39.8 at the worst step, against 1e-101.2 for W*.
+  A truncation error is the same at 160 and 212 bits and scales with the plants, so neither check can see it. If it
+  feeds a mode that decays more slowly than b_0's, g(t_J) is too large.
+- **H2, the series.** The stepper is right and the series' b_0 H(t_J) is 12 decades too small.
+
+Test: the same run with `--lin=1 --hk0=hrun/h_D1000_a2_k0.npz --plants=10 --m0=-38.34` on grids with κ = 2 and
+κ = 1 (p = 56), which halve and quarter the step. Each halving should lower the last term by about 2^-56 (16.9 decades).
+- H1 holds if m_0^step falls by more than 2 decades from κ = 4 to κ = 2, and the κ = 2 and κ = 1 values agree within
+  0.5 decades. If that common value is within 0.5 of −38.34, K3 passes on the finer grid, and the carry measurement is
+  rerun there.
+- H2 holds if m_0^step stays within 0.5 of −25.99 on both grids.
+- Any other outcome is reported, not judged.
+- Controls on each grid: the 1e-10 plant must move by m_0^step − 10 within 0.5, and g at 160 bits must agree with g
+  at 212 bits to 1e-40 of g.
