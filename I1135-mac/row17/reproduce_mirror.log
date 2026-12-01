@@ -1,0 +1,10 @@
+Lean `check` mirrored in exact rationals (row value: must be < 1 for every row)
+  M1capd      mirror True  Lean proves check = true  agree; rows 0.1283, 0.01672; [0][0] widened: fails from x393.9
+  M1capdWide  mirror False Lean proves check = false agree; rows 1293, 2502
+  M1arb       mirror True  Lean proves check = true  agree; rows 0.2075, 0.07534; [0][0] widened: fails from x38.34
+  M1arbWide   mirror False Lean proves check = false agree; rows 1.202e+04, 2.476e+04
+  M3cert      mirror True  Lean proves check = true  agree; rows 0.005595, 0.002985, 0.2223, 0.2225; [0][0] widened: fails from x540.6
+  M3certWide  mirror False Lean proves check = false agree; rows 1843, 0.002985, 0.2223, 0.2225
+  M5cert      mirror True  Lean proves check = true  agree; rows 0.003665, 0.001737, 0.111, 0.1111, 0.08845, 0.08856; [0][0] widened: fails from x4.948e+05
+  M5certWide  mirror False Lean proves check = false agree; rows 2.017, 0.001737, 0.111, 0.1111, 0.08845, 0.08856
+exit 0
