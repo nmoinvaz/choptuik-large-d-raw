@@ -1,0 +1,9 @@
+a1_step e1 start 2026-12-01 03:42:30; kappa 4, p 56, cprec 1024, mutate none, equation band 1 linear (L_E), b_0 test off
+fam_D1000_a2_b1302.npz: D 1000, N 499, M 48, a 2, 1302 bits, J 451, Pa 1392, Pfix 1363, Delta from the state agrees with the npz's 17-digit print (rel 9.9e-18); read in 16 s
+residuals formed in 8 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-391.3, G 1e-391.2, C 1e-390.3, A 1e-389.9, AB 1e-388.0
+matrices at 1024 bits in 1 s: A_0 240x499, R 240x1496, b 240x452
+grid: 410 steps, t_0 = 0.050000 t_J, middle point 303 at 0.4985 t_J
+E1 at t_0 (t = 0.0500 t_J): worst over orders 0-10 X 1e-302.8, G 1e-303.4, C 1e-301.5, A 1e-299.9, AB 1e-301.3; center radius 2^-903; input cancellation A_0 0.0 (order 0), 1.3 (max), Q 0.0, 1.2: PASS (4 s)
+E1 at mid (t = 0.4985 t_J): worst over orders 0-10 X 1e-206.5, G 1e-209.0, C 1e-204.3, A 1e-206.8, AB 1e-209.3; center radius 2^-978; input cancellation A_0 0.3 (order 0), 13.0 (max), Q 0.2, 12.4: PASS (5 s)
+E1 at t_J (t = 1.0000 t_J): worst over orders 0-10 X 1e-70.2, G 1e-73.2, C 1e-68.6, A 1e-70.2, AB 1e-73.1; center radius 2^-944; input cancellation A_0 0.7 (order 0), 23.8 (max), Q 0.5, 23.6: PASS (4 s)
+E1: PASS; 37 s; end 2026-12-01 03:43:07

@@ -1,0 +1,9 @@
+a1_step e1 start 2026-12-01 03:25:35; kappa 4, p 56, cprec 1024, mutate eq
+fam_D250_a2_b641.npz: D 250, N 124, M 32, a 2, 641 bits, J 376, Pa 724, Pfix 702, Delta from the state DIFFERS FROM the npz's; read in 3 s
+residuals formed in 0 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-192.2, G 1e-192.1, C 1e-191.4, A 1e-190.8, AB 1e-189.8
+matrices at 1024 bits in 0 s: A_0 160x124, R 160x371, b 160x377
+grid: 103 steps, t_0 = 0.050000 t_J, middle point 76 at 0.4970 t_J
+E1 at t_0 (t = 0.0500 t_J): worst over orders 0-10 X 1e-184.2, G 1e-184.6, C 1e-0.0, A 1e-0.0, AB 1e-0.4; center radius 2^-783; input cancellation A_0 0.0 (order 0), 1.3 (max), Q 0.0, 1.3: FAIL (1 s)
+E1 at mid (t = 0.4970 t_J): worst over orders 0-10 X 1e-186.4, G 1e-186.7, C 1e-0.9, A 1e-0.9, AB 1e-1.2; center radius 2^-954; input cancellation A_0 0.3 (order 0), 12.5 (max), Q 0.2, 12.4: FAIL (1 s)
+E1 at t_J (t = 1.0000 t_J): worst over orders 0-10 X 1e-67.2, G 1e-67.6, C 1e-1.4, A 1e-1.4, AB 1e-1.4; center radius 2^-999; input cancellation A_0 0.7 (order 0), 12.2 (max), Q 0.5, 12.7: FAIL (0 s)
+control --mutate=eq: fired (E1 FAILED at every center, as required); 5 s; end 2026-12-01 03:25:40

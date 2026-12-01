@@ -1243,3 +1243,151 @@ Verdicts against the criterion above:
 - Discrepancy: the first #1129 post of this result (comment 7298693325) said the D 250 plateau is below 0.1 V and the
   ratio above 16.5. The saturation check shows a 0.18-decade departure from the pure decay, so the bound is 15.2. The
   comment was corrected in place, with a note.
+
+## Taylor-step route: the planted stepper (written 2026-12-01 03:06 UTC, before any stepper run)
+
+t5's word (#1129's hc channel, after the result above): build the planted stepper now, at a = 2, D 250 and D 1e3. It
+measures the real loss, neutral growth included, and so overrides this README's rule that it waits for J2. The third D
+for J2 (D 2000, a = 2) follows when a heavy lane frees, and the stepper's loss at D 250, 1e3 and 2000 then gives the
+trend, beside J2's fit.
+
+What runs (`planted/a1_step.py`):
+- Inputs: the stored a = 2 series (`fam_D250_a2_b641.npz`, `fam_D1000_a2_b1302.npz`), their states (omega formed as
+  `ampl.py` formed it), and mobius_mp's d/dtheta matrices.
+- Exact parts:
+  - the band split b_j (`band1_family.split`), so W* = A_1 = sum_j b_j t^j;
+  - the residuals R_e[k] of the five cleared equations at A_0 (orders < N), as fmpz_poly products per node, with
+    omega D at the run's binary values. Orders k < N - 1 are dropped: they are the stored series' own rounding, and
+    dividing by E multiplies them by t^(k - N).
+- Band 1's equations, with W = (u, v, cw, x, g), full fields U0 + E u (and so on), and D(w) = w' + l w,
+  l = N/(t(1 - t)):
+  - dEX = xi (om De x - (n - 1) x) - (X0 + 1) dS - x S_f;
+  - dEG = g (1 + X_f) + G0 x + (n - 1)(c0 x + cw X_f);
+  - dEC = hh D(cw) + (1 + a) g/2;
+  - dEA = -2 hh [D(u) - c_f D(v) - cw V0'] + (1 + a)(om Do u - G0 v - g V_f);
+  - dEAB = 2 xi hh [(c_f - 1) D(u) + cw U0' + c_f D(v) + cw V0'] - 2 xi (1 - t)^2 D(v)
+    + (1 + a)[om Do (xi u + (1 - t) v) - xi (G0 (u + v) + g (U_f + V_f)) + (1 - t) v - (n - 1) xi (c0 u + cw U_f)];
+  - each dEQ_e + F_e = 0, with F_e = (1 + a)^-N (1 - t)^N t^-1 sum_(j >= 0) R_e[N - 1 + j] t^j.
+  Here xi = 1 + a t and hh = (1 - t)(1 + a t). dS and S_f are S's change over E and S at the full fields.
+- Order m solves, in turn: x[m] (the 48 x 48 matrix xi_0 (om De - (n - 1)) - diag S_f[0]), g[m], cw[m + 1], and
+  (u, v)[m + 1] by the per-node 2 x 2. One function forms each order's residual with the order's unknown set to 0. In
+  solve mode the unknown is then -J^-1 r. In check mode it is W*'s coefficient, and r + J w is reported.
+- Grid: t_0 = 0.05 t_J, rounded to a multiple of 2^-40. Steps h_i = kappa t_i (1 - t_i)/N with kappa = 4, rounded to
+  2^-48. The last step ends at t_J exactly. The order is p = 56 per step: the forcing's (1 - t)^N part then leaves
+  (kappa t)^57/57! <= 2.5e-77.
+- Center data: the Taylor coefficients of A_0 (orders 0..57) and of F_e (orders 0..56) at each grid point, by arb
+  matrix products at 1024 bits from the exact polynomials. Each (field or equation, order) block must have a radius
+  <= 2^-280 of its largest entry, or the run stops.
+- Stepper arithmetic: python-flint arb at P_s bits, used as midpoints. The inputs are rounded to P_s, each order's
+  unknowns are stripped of their radii, the 48 x 48 solves use approximate LU, and the 2 x 2 solves are explicit.
+- One process runs three outward variants in lockstep on the same center data:
+  - P_s = 212, the main run;
+  - P_s = 160, the precision control;
+  - P_s = 212 with every F_e times (1 + 1e-20), the forcing control.
+  It then runs the inward control: from W*(t_J) rounded to 212 bits, back over the last 50 grid steps, on the same
+  center data.
+
+Criteria, fixed now and not to be loosened:
+- E1, the equations. At t_0, at the grid point nearest 0.5 t_J, and at t_J, put W*'s Taylor coefficients (from b_j at
+  1024 bits) into the stepper's order-m equations, for m = 0..10. Every residual must be <= 1e-40 of the order's scale,
+  for every equation. The scale is the larger of the residual with the unknown set to 0 and the unknown's own term
+  (J w), each maximized over the nodes. The control `--mutate=eq` (l = (N + 1)/(t(1 - t)) in D) must FAIL at every
+  center.
+- E2, the loss. Take the largest, over U, V, Q, X, c and G, of log10(max_theta |W_step - W*| / max_theta |W*|) at
+  t_J, and add P_s log10 2. Bar: <= 32 at D 1e3 at P_s = 212 (t5's bar, measured, not inferred). D 250 is reported
+  against the same bar.
+  - The entry is valid only if the 160-bit run's loss agrees with it within 2 decades. Otherwise the error is not
+    rounding (truncation or the inputs): the entry is void, and the cause is reported.
+- E3, the inward control. Its loss at t_(n-50), with the same definition against W*(t_(n-50)), must be >= E2's loss
+  + 10.
+- E4, the forcing control. The 1e-20 variant's loss must be > 32. Its expected value is 63.8 - 20 = 43.8.
+- Reported, not judged:
+  - the loss along the way (at the grid points nearest 0.1, ..., 0.9 t_J);
+  - the inward error's growth per step (expected kappa log10 e = 1.74 decades);
+  - the center data's input cancellation, log10(sum |terms| / |value|), at the three E1 centers. This is the
+    precision a production run must form them at.
+  - the steps, the order, the size of the last Taylor terms, and each run's time.
+
+### Amendment: E1 at D 1e3 and band 1's linear equation (written 2026-12-01 03:42 UTC, before the runs it names)
+
+What happened: `step/run_D1000.log` (rc 1) and `step/e1_D1000.json`. E1 passes at t_0 (1e-299.9) and mid (1e-204.3)
+and fails at t_J. There the X residual is 1e-42.8 at order 0 and grows by about 2.1 decades an order to 1e-21.6 at
+order 10. The stepper did not run.
+
+Diagnosis (not yet checked): the D 1e3 series stops at K 950, so J 451 < N 499, and W* = A_1 holds band 1 only. The
+equations above use the full fields U0 + E u, so their solution is W = A_1 + E A_2 + ..., and band 2 (E A_2) is not in
+W*. Its share falls with E: from t_J to the middle point E falls by 499 log10(0.427) = -184 decades, and the residual
+falls by 183. At D 250, J 376 >= 3N, so W* holds bands 2 and 3, and E1 passed.
+
+So at D 1e3 (and D 2000, also J < N) the planted reference is band 1's own equation, t5's L_E[A_1] = -R(A_0)/E. W*'s
+orders below N solve it exactly. `a1_step.py --lin=1` puts A_0's fields in place of the full fields in every product:
+U_f, V_f, c_f and X_f become U0, V0, c0 and X0. E1-E4 and their bars are unchanged. Band 2 is left for later. Its
+size at the join is about V^2 relative to Y, where V = |A_1(t_J)|.
+
+Checks of the diagnosis, each fixed now:
+- `e1 --lin=1` at D 1e3 must PASS at all three centers.
+- `e1 --lin=1 --mutate=eq` at D 1e3 must FAIL at every center.
+- `e1 --lin=1` at D 250 must FAIL at t_J and PASS at t_0 and mid. There W* holds bands 2 and 3, which the linear
+  equation leaves out.
+
+## b_0 at the join (written 2026-12-01 03:43 UTC, before the runs)
+
+t5's word (hc, after #1131's comment 7299755195): "Make that the stepper's first test, criteria written first: at D
+1e3, a = 2 and 4, step band 1 to the join with b_0 at its true value, at 0, and at twice its value; the join value must
+move by < 1e-64 relative for b_0 to be droppable (control: a b_0 change large enough to show at the join, which must
+move it). If b_0 drops out, band 1 at the join comes from A_0 alone through the stepper, and the remaining question is
+only the stepper's measured loss. Report this before D 2000."
+
+What "b_0" is in the stepper:
+- b_0 = A_1(0) is the split's constant term, per field and node (`band1_family.split`, b_j = B 2^-Pfix (1 + a)^-N).
+- The stepper starts from A_1's series at t_0. "b_0 at k times its value" changes b_0's own term in that start:
+  W(t_0) = W*(t_0) + (k - 1) b_0. Then it steps the same equation.
+- Band 1's equation is linear (`--lin=1`), so the join moves by (k - 1) h(t_J). Here h solves L_E[h] = 0 from
+  h(t_0) = b_0.
+- This tests b_0's own term. It does not test b_0's influence on b_1, b_2, ... through the series' recurrence: the
+  regular series fixes b_0 by the forcing, and the stepper has no separate input for it.
+
+Runs: `a1_step.py run AMPL STATE --lin=1 --b0=1` at D 1e3, at a = 2 (`fam_D1000_a2_b1302.npz`) and a = 4
+(`fam_D1000_a4_b1302.npz`). Each run is also that a's E1-E4 run. Four more 212-bit variants share the lockstep:
+- k = 0 and k = 2;
+- the control k = 1 + 10^20;
+- h, with F = 0 and start b_0.
+
+Measures at t_J. Each is the largest, over U, V, Q, X, c and G, of log10(max_theta |.| / max_theta |Y_f(t_J)|). Here
+Y = A_0 + W* is the full solution at the join, since E(t_J) = 1.
+- m_b0: h itself, the join's move per unit change of b_0's term.
+- d_0, d_2 and d_c: the moves of the k runs against the k = 1 run (the 212 variant).
+- The floor: the k = 1 run's own error against W*.
+
+Criteria, fixed now and not to be loosened:
+- B1: b_0 is droppable at the join iff m_b0 < -64.
+- B2, the control. Its predicted move is 20 + m_b0. When that is at least 4 decades above the floor, d_c must agree
+  with it within 0.5 decades. Otherwise the control is unresolved, and that is reported.
+  - `--mutate=seed` drops (k - 1) b_0 from the k runs' starts and keeps h. B2 must then FAIL. This runs at D 1e3,
+    a = 2.
+- Reported, not judged:
+  - B3, linearity: log10 of max |(W_k - W_1) - (k - 1) h| / max |(k - 1) h| for k = 0, 2 and the control;
+  - m_b0 relative to V = |A_1(t_J)|;
+  - log10 max |b_0| / max |Y|;
+  - #1131's measure log10 |b_0| ((1 + a) t_J)^N, computed from this b_0.
+- The order: E1 must pass first (with `--lin=1`, by the amendment above). B1-B2 are posted before D 2000's stepper.
+
+### Results of the diagnosis checks (written 2026-12-01 03:46 UTC)
+
+`runs_step.txt` (jobS2.sh), the files `step/e1lin_*.log` and `.json`. Each entry is the worst over orders 0-10 and the
+five equations.
+
+| check | t_0 | mid | t_J | required | result |
+|---|---|---|---|---|---|
+| D 1e3, `--lin=1` | 1e-299.9 | 1e-204.3 | 1e-68.6 | PASS at all three | PASS, rc 0 |
+| D 1e3, `--lin=1 --mutate=eq` | 1e-0.1 | 1e-0.2 | 1e-0.2 | FAIL at every center | fired, rc 0 |
+| D 250, `--lin=1` | 1e-180.0 | 1e-69.5 | 1e-35.3 | FAIL at t_J only | as required, rc 1 |
+
+So band 2 accounts for the full-field failure at D 1e3. The diagnosis above has one weak point. At D 1e3 the middle
+point's residual is the same with and without `--lin` (1e-204.3). That is a floor, not band 2, so the "-184 against
+-183" match quoted above is not evidence. The evidence is t_J: 1e-21.6 with the full fields, and 1e-68.6 with band 1's
+own equation.
+
+The b_0 code is first run as a pilot (jobS3.sh, `step/b0pilot_D250.*`): D 250, full fields, `--b0=1 --b0c=0`. With
+b0c 0 the control variant is k = 2, so d_c must equal d_2. The pilot is a code check, not a criterion: at D 250 the k
+runs solve the full equations and h solves the linear one.

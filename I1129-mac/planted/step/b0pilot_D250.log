@@ -1,0 +1,28 @@
+a1_step run start 2026-12-01 03:45:13; kappa 4, p 56, cprec 1024, mutate none, equation full fields, b_0 test on
+fam_D250_a2_b641.npz: D 250, N 124, M 32, a 2, 641 bits, J 376, Pa 724, Pfix 702, Delta from the state agrees with the npz's 17-digit print (rel 8.0e-17); read in 6 s
+residuals formed in 0 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-192.2, G 1e-192.1, C 1e-191.4, A 1e-190.8, AB 1e-189.8
+matrices at 1024 bits in 0 s: A_0 160x124, R 160x371, b 160x377
+grid: 103 steps, t_0 = 0.050000 t_J, middle point 76 at 0.4970 t_J
+E1 at t_0 (t = 0.0500 t_J): worst over orders 0-10 X 1e-184.2, G 1e-184.6, C 1e-184.2, A 1e-183.9, AB 1e-181.5; center radius 2^-783; input cancellation A_0 0.0 (order 0), 1.3 (max), Q 0.0, 1.3: PASS (1 s)
+E1 at mid (t = 0.4970 t_J): worst over orders 0-10 X 1e-186.4, G 1e-186.7, C 1e-184.7, A 1e-184.6, AB 1e-184.9; center radius 2^-954; input cancellation A_0 0.3 (order 0), 12.5 (max), Q 0.2, 12.4: PASS (1 s)
+E1 at t_J (t = 1.0000 t_J): worst over orders 0-10 X 1e-67.2, G 1e-67.6, C 1e-65.9, A 1e-65.8, AB 1e-66.1; center radius 2^-999; input cancellation A_0 0.7 (order 0), 12.2 (max), Q 0.5, 12.7: PASS (1 s)
+  out 0/103 t 0.050 t_J: loss 212 0.62, 160 0.65, 212F 43.81; b_0 moves (rel W*) k0 0.69, k2 0.69, kc 0.69, h 0.69; 4 s; 2026-12-01 03:45:26
+  out 22/103 t 0.099 t_J: loss 212 4.95, 160 4.94, 212F 45.33; b_0 moves (rel W*) k0 2.19, k2 2.19, kc 2.19, h 2.19; 89 s; 2026-12-01 03:46:51
+  out 45/103 t 0.201 t_J: loss 212 7.09, 160 7.11, 212F 47.72; b_0 moves (rel W*) k0 4.59, k2 4.59, kc 4.59, h 4.59; 168 s; 2026-12-01 03:48:10
+  out 58/103 t 0.296 t_J: loss 212 8.87, 160 8.84, 212F 49.21; b_0 moves (rel W*) k0 6.08, k2 6.08, kc 6.08, h 6.08; 206 s; 2026-12-01 03:48:48
+  out 68/103 t 0.396 t_J: loss 212 10.83, 160 10.81, 212F 51.25; b_0 moves (rel W*) k0 8.12, k2 8.12, kc 8.12, h 8.12; 235 s; 2026-12-01 03:49:17
+  out 76/103 t 0.497 t_J: loss 212 12.41, 160 12.40, 212F 53.01; b_0 moves (rel W*) k0 9.88, k2 9.88, kc 9.88, h 9.88; 261 s; 2026-12-01 03:49:43
+  out 83/103 t 0.603 t_J: loss 212 14.17, 160 14.16, 212F 54.65; b_0 moves (rel W*) k0 11.52, k2 11.52, kc 11.52, h 11.52; 282 s; 2026-12-01 03:50:04
+  out 89/103 t 0.707 t_J: loss 212 15.95, 160 15.99, 212F 56.31; b_0 moves (rel W*) k0 13.18, k2 13.18, kc 13.18, h 13.18; 299 s; 2026-12-01 03:50:21
+  out 94/103 t 0.805 t_J: loss 212 17.69, 160 17.72, 212F 58.05; b_0 moves (rel W*) k0 14.92, k2 14.92, kc 14.92, h 14.92; 313 s; 2026-12-01 03:50:35
+  out 98/103 t 0.890 t_J: loss 212 19.31, 160 19.30, 212F 59.66; b_0 moves (rel W*) k0 16.53, k2 16.53, kc 16.53, h 16.53; 322 s; 2026-12-01 03:50:44
+  out 103/103 t 1.000 t_J: loss 212 21.40, 160 21.39, 212F 61.77; b_0 moves (rel W*) k0 18.63, k2 18.63, kc 18.63, h 18.63; 332 s; 2026-12-01 03:50:54
+  in: from t_J back 50 steps to 0.2554 t_J: loss 74.30, growth 1.49 decades/step (from step 5 on); 32 s
+E2 loss at t_J: 21.40 (212 bits), 21.39 (160 bits; valid iff within 2: yes); bar 32: PASS
+E3 inward loss 74.30 >= 31.40: PASS
+E4 forcing control loss 61.77 > 32: PASS
+last Taylor term over the value, worst step: 212 1e-81.7, 160 1e-81.7, 212F 1e-56.5, k0 1e-36.4, k2 1e-36.6, kc 1e-36.6, h 1e-36.5; center radius worst 2^-783; 373 s; end 2026-12-01 03:51:26
+b_0 test (log10, relative to max|Y_f(t_J)|): m_b0 -20.02; moves d_0 -20.02, d_2 -20.02, d_c -20.02; floor (k = 1 run's error) -81.07
+B1: b_0 is NOT droppable at the join (m_b0 -20.02 vs -64)
+B2 control: predicted -20.02, measured -20.02, floor + 4 = -77.07: PASS
+B3 linearity (reported): k0 -22.33, k2 -22.33, kc -22.33; m_b0 relative to V 18.63; |b_0|/|Y| -22.57; #1131's |b_0| ((1 + a) t_J)^N -39.64
