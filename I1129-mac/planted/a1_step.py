@@ -24,7 +24,9 @@ b_0's carry (run only; README, "b_0's carry to the join", 2026-12-01 08:04 UTC):
 10,20,30; control C1). K3 (series' b_0 H(t_J) from the two splits) runs when the hooked split reaches the same J.
 --dstart=A.npz,B.npz: homogeneous variants d<prec> from W*_P(t_0) - W*(t_0) of each P-bit series, with A_0,P(t_J) -
 A_0(t_J) beside them (J_dec). --save=OUT.npz: the join values (A_0, W*, every variant) as decimal strings.
---m0=X: the series' m_0 for K3 (h_join)."""
+--m0=X: the series' m_0 for K3 (h_join).
+--gprof=1 (with --hk0): at each report point, g against the series' b_0 H(t) = W*(t) - W*_k0(t), each split at its
+own J, with the hooked split's last term there (where the gap between g and b_0 H opens)."""
 import sys
 import json
 import math
@@ -47,6 +49,7 @@ assert MUT in ("", "eq", "seed"), MUT
 LIN = opt("lin", "0") == "1"
 B0 = opt("b0", "0") == "1"
 HK0 = opt("hk0", "")
+GPROF = opt("gprof", "0") == "1" and bool(HK0)
 DST = [x for x in opt("dstart", "").split(",") if x]
 PLANTS = [int(e) for e in opt("plants", "10,20,30").split(",")] if HK0 else []
 L10_2 = math.log10(2)
@@ -655,6 +658,7 @@ def main():
         ctx.prec = P
         state[k] = tuple(mids(base[f]) for f in ("U", "V", "c"))
     prof = {k: [] for k in var}
+    gprof = []
     trunc = {k: -math.inf for k in var}
     bj = None
     radw = -math.inf
@@ -689,6 +693,16 @@ def main():
                 state[k] = tuple(step(ser[f], h, p) for f in ("u", "v", "cw"))
                 tr = max(lgmax(ser[f][p] * h ** p) - lgmax(ser[f][0]) for f in ("u", "v", "cw"))
                 trunc[k] = max(trunc[k], tr)
+        if ws is not None and GPROF:
+            ctx.prec = cprec
+            wk0i, _, lk0i, _ = split_at(HK0, pr, ts[i], cprec)
+            gsi = {f: ws[f] - wk0i[f] for f in OUTF}
+            gp = {"i": i, "t_over_tJ": sf[i], "g": max(lgmax(cur["g"][f]) - lgmax(ws[f]) for f in OUTF),
+                  "b0H": max(lgmax(gsi[f]) - lgmax(ws[f]) for f in OUTF),
+                  "rel": max(lgmax(cur["g"][f] - gsi[f]) - lgmax(gsi[f]) for f in OUTF), "last_k0": lk0i}
+            gprof.append(gp)
+            print(f"  g at {sf[i]:.3f} t_J (log10 over |W*|): g {gp['g']:.2f}, series' b_0 H {gp['b0H']:.2f}, relative "
+                  f"difference {gp['rel']:.2f}; hooked split's last term {lk0i:.1f}", flush=True)
         if ws is not None and B0:
             ctx.prec = cprec
             for k in ("k0", "k2", "kc"):
@@ -756,7 +770,7 @@ def main():
                   + ("; b_0 moves (rel W*) " + ", ".join(f"{k} {prof[k][-1]['move']:.2f}" for k in ("k0", "k2", "kc"))
                      + f", h {prof['h'][-1]['size']:.2f}" if B0 else "") + f"; {time.time() - tl:.0f} s; {utc()}",
                   flush=True)
-    out["outward"] = {"profile": prof, "trunc_log10": trunc, "rad_log2_worst": radw, "sec": time.time() - tl}
+    out["outward"] = {"gprof": gprof, "profile": prof, "trunc_log10": trunc, "rad_log2_worst": radw, "sec": time.time() - tl}
     L212, L160, LF = (prof[k][-1]["loss"] for k in ("212", "160", "212F"))
     # inward control from W*(t_J) at 212 bits
     tl = time.time()
