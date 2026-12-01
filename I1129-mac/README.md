@@ -1582,3 +1582,34 @@ in the split at the join, log10 |b_0|/|Y_f(t_J)|. It is −25.37 in U and −33.
 relation holds, m_0 at D 1e3 is about −24.8. That is about 39 decades above the bar −64, so b_0 would not be
 droppable, and a = 4's K 1150 lane would not run. This is an extrapolation from one D, not a criterion. The verdict
 is B1 as written.
+
+### Results at D 1e3, a = 2 (2026-12-01 07:52 UTC)
+
+These come from `planted/jobH2.sh`, with logs in `planted/hrun/` (`hj_D1000.log`, `hj_D1000_mref.log`,
+`hj_D1000_mkc.log`, `hj_D1000_k0only.log`) and times in `planted/runs_h.txt`. κ = 0 ran 05:23–06:31 and the control
+06:31–07:50 UTC. Both printed `b0 hook: order 499`.
+
+| check | value | bar | verdict |
+|---|---|---|---|
+| R0, κ = 0 and κ = 1 + 10^30 | PASS (order N 1e-390.3 in the control) | as written | OK |
+| m_0, worst field U | −38.337 | B1: droppable iff < −64 | BAD: not droppable |
+| m_0 in V, Q, X, c, G | −40.96, −43.38, −40.77, −46.25, −40.77 | reported | — |
+| floor (U) | −319.55 | m_0 ≥ floor + 4 | OK |
+| R1 (κ = 0), last 20 terms | U −69.77; V −72.57, Q −72.17, X −70.75, c −74.50, G −70.70 | ≤ −70 | WATCH: U misses by 0.23 |
+| C1, m_c against m_0 + 30 | −8.337 vs −8.337, linearity 1e-298.7 | ≤ 0.5, ≤ 1e-20 | OK: fired |
+| C2 `--mutate=ref`, `--mutate=kc` | C1 not fired, rc 1 each | must fail | OK |
+
+- **B1 as written: b_0 is not droppable at D 1e3, a = 2.** Removing b_0 through the horizon recurrence moves Y at the
+  join by 1e-38.34 of Y, 25.7 decades above the bar.
+- h_join prints "undecided (R1 fails)", because its code labels any R1 failure undecided. The written rule defines
+  only the droppable case, which fails on m_0 alone. In U the move's terms fall at 0.301 decades per order, and its
+  last 20 are 31.4 decades below m_0. This disagreement between the code's label and the written rule is reported, not
+  changed.
+- The prediction of 05:25 UTC (about −24.8) missed by 13.5 decades. At D 250 m_0 lay 0.58 decades above b_0's term in
+  the split. At D 1e3 it lies 12.97 decades below it (−25.37).
+- Reported: bare −87.72 (U), g 49.38. The move's terms peak at 1e21.20 (j 99) and cancel by 59.5 decades in the sum.
+  L_N's condition number is 58.2.
+- #1131's R5 at the join, −84.64 (reproduced from the stored series in the b_0 test's section), lies 46.30 decades
+  below the measured move. The monomial leaves out the growth g along the recurrence.
+- Per t5, a = 4's K 1150 lane runs only if m_0 is within 10 decades of −64. m_0 is 25.7 decades above it, so that lane
+  does not run.
