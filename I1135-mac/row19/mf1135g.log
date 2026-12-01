@@ -1,0 +1,480 @@
+review/MustFail1135g.lean:24:2: error: Type mismatch: After simplification, term
+  this
+ has type
+  Tendsto (fun x => (↑x)⁻¹) atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun j => (↑j)⁻¹) atTop (𝓝 1)
+review/MustFail1135g.lean:31:2: error: Type mismatch
+  Tendsto.congr' ?m.95 h
+has type
+  Tendsto ?m.92 atTop (𝓝 1)
+but is expected to have type
+  Tendsto (fun j => (↑j + a) / (↑j + b)) atTop (𝓝 2)
+review/MustFail1135g.lean:42:2: error: Type mismatch
+  Tendsto.congr' ?m.45 h
+has type
+  Tendsto ?m.42 atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun j => (↑j + a)⁻¹) atTop (𝓝 1)
+review/MustFail1135g.lean:52:2: error: linarith failed to find a contradiction
+j : ℝ
+a : ℂ
+h : 0 < j - a.re
+e : ↑j + a = 0
+this : j + a.re = 0
+⊢ False
+failed
+review/MustFail1135g.lean:55:55: error: unsolved goals
+w lam : ℝ
+⊢ False
+review/MustFail1135g.lean:58:55: error: unsolved goals
+w lam : ℝ
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135g.lean:61:118: error: unsolved goals
+w lam : ℝ
+J : ℂ
+⊢ J * al w lam * J⁻¹ + J * be w lam * J⁻¹ - J * J⁻¹ * 2 + J ^ 2 * J⁻¹ + al w lam * be w lam * J⁻¹ - al w lam * J⁻¹ -
+        be w lam * J⁻¹ +
+      J⁻¹ =
+    J * al w lam * (1 + J)⁻¹ + J * be w lam * (1 + J)⁻¹ - J * (1 + J)⁻¹ * 2 + J ^ 2 * (1 + J)⁻¹ +
+            al w lam * be w lam * (1 + J)⁻¹ -
+          al w lam * (1 + J)⁻¹ -
+        be w lam * (1 + J)⁻¹ +
+      (1 + J)⁻¹
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135g.lean:66:79: error: unsolved goals
+w lam : ℝ
+J : ℂ
+⊢ J * al w lam * (-1 + J)⁻¹ + J * be w lam * (-1 + J)⁻¹ - J * (-1 + J)⁻¹ * 4 + J ^ 2 * (-1 + J)⁻¹ +
+            al w lam * be w lam * (-1 + J)⁻¹ -
+          al w lam * (-1 + J)⁻¹ * 2 -
+        be w lam * (-1 + J)⁻¹ * 2 +
+      (-1 + J)⁻¹ * 4 =
+    J * al w lam * (1 + J)⁻¹ + J * be w lam * (1 + J)⁻¹ - J * (1 + J)⁻¹ * 4 + J ^ 2 * (1 + J)⁻¹ +
+            al w lam * be w lam * (1 + J)⁻¹ -
+          al w lam * (1 + J)⁻¹ * 2 -
+        be w lam * (1 + J)⁻¹ * 2 +
+      (1 + J)⁻¹ * 4
+review/MustFail1135g.lean:76:18: error: linarith failed to find a contradiction
+case refine_3
+w nu lam j : ℝ
+hj : 2 < j
+a✝ : j ≤ 3
+⊢ False
+failed
+review/MustFail1135g.lean:82:2: error: Type mismatch
+  Tendsto.congr' ?m.41 h
+has type
+  Tendsto ?m.38 atTop (𝓝 1)
+but is expected to have type
+  Tendsto (fun j => ↑j * r0 w nu ↑j) atTop (𝓝 2)
+review/MustFail1135g.lean:94:2: error: Type mismatch
+  Tendsto.congr' ?m.64 h
+has type
+  Tendsto ?m.61 atTop (𝓝 (1 / 2))
+but is expected to have type
+  Tendsto (fun j => cj w nu ↑j) atTop (𝓝 1)
+review/MustFail1135g.lean:108:2: error: Type mismatch
+  Tendsto.congr' ?m.137 h
+has type
+  Tendsto ?m.134 atTop (𝓝 1)
+but is expected to have type
+  Tendsto (fun j => ↑j * (cj w nu ↑j * (2 * ↑j - 1 + s) * r1 w nu lam ↑j)) atTop (𝓝 2)
+review/MustFail1135g.lean:121:2: error: Type mismatch
+  Tendsto.congr' ?m.75 h
+has type
+  Tendsto ?m.72 atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun j => ↑j * r1 w nu lam ↑j) atTop (𝓝 1)
+review/MustFail1135g.lean:135:2: error: Type mismatch
+  Tendsto.congr' ?m.169 h
+has type
+  Tendsto ?m.166 atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun j => ↑j * (cj w nu ↑j * (2 * ↑j - 3 + s) * r2 w nu lam ↑j)) atTop (𝓝 1)
+review/MustFail1135g.lean:148:9: error: Application type mismatch: The argument
+  h
+has type
+  Tendsto (fun x => ↑x / (↑x + al w nu) + ↑x / (↑x + be w nu)) atTop (𝓝 2)
+but is expected to have type
+  Tendsto ?m.53 atTop (𝓝 1)
+in the application
+  Tendsto.congr (fun j => ?m.58) h
+review/MustFail1135g.lean:158:2: error: Type mismatch
+  Tendsto.congr' ?m.124 h
+has type
+  Tendsto ?m.121 atTop (𝓝 (I * (↑lam - ↑nu) * ↑w))
+but is expected to have type
+  Tendsto (fun j => ↑j * (A w lam ↑j / A w nu ↑j - 1)) atTop (𝓝 (I * (↑nu - ↑lam) * ↑w))
+review/MustFail1135g.lean:176:9: error: Application type mismatch: The argument
+  h
+has type
+  Tendsto
+    (fun x =>
+      -(dp * dq / 8 * dr) * (↑x * (cj w nu ↑x * (2 * ↑x - 1 + I * ↑lr * ↑w) * r1 w nu lr ↑x)) -
+            dp * dq / 8 * dr * (↑x * r0 w nu ↑x) -
+          dp * dq * (T1 w lq + T1 w lp) / 16 * dr * (↑x * (cj w nu ↑x * (2 * ↑x - 3 + I * ↑lr * ↑w) * r2 w nu lr ↑x)) -
+        dp * dq * (T1 w lq + T1 w lp) / 16 * dr * (↑x * r1 w nu lr ↑x))
+    atTop (𝓝 (-(dp * dq * dr) / 4))
+but is expected to have type
+  Tendsto ?m.318 atTop (𝓝 (-(dp * dq * dr) / 8))
+in the application
+  Tendsto.congr (fun j => ?m.323) h
+review/MustFail1135g.lean:185:2: error: Type mismatch
+  Tendsto.congr' ?m.63 h
+has type
+  Tendsto ?m.60 atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun j => ↑j * far w nu dp dq dr ↑j) atTop (𝓝 1)
+review/MustFail1135g.lean:199:11: error: Application type mismatch: The argument
+  h
+has type
+  Tendsto (fun x => kP * (F2 / 2) * dr * (↑x * ((↑x + al w nu)⁻¹ + (↑x + be w nu)⁻¹))) atTop (𝓝 (kP * F2 * dr))
+but is expected to have type
+  Tendsto ?m.108 atTop (𝓝 (kE * F2 * dr))
+in the application
+  Tendsto.congr (fun j => ?m.113) h
+review/MustFail1135g.lean:207:11: error: Application type mismatch: The argument
+  h
+has type
+  Tendsto (fun x => -F2 / (I * (↑nu - ↑lr) * ↑w) * kE * dr * (↑x * (A w lr ↑x / A w nu ↑x - 1))) atTop
+    (𝓝 (kE * F2 * dr))
+but is expected to have type
+  Tendsto ?m.238 atTop (𝓝 (kP * F2 * dr))
+in the application
+  Tendsto.congr (fun j => ?m.243) h
+review/MustFail1135g.lean:217:4: error: invalid 'calc' step, right-hand side is
+  ∑ r, ∑ p, ∑ q, f p q r : ℂ
+but is expected to be
+  2 * ∑ r, ∑ p, ∑ q, f p q r : ℂ
+review/MustFail1135g.lean:224:10: error: typeclass instance problem is stuck
+  TopologicalSpace ?m.38
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail1135g.lean:236:44: error: Tactic `tauto` failed
+
+case pos
+ι : Type u_1
+inst✝ : Fintype ι
+M : Inputs ι
+nu fam : ℝ
+r : ι
+hr : M.lam r = fam
+p : ι
+x✝¹ : p ∈ univ
+q : ι
+x✝ : q ∈ univ
+e : M.adm nu p q r ↔ M.ok (M.g p + M.g q + M.g r) = true ∧ M.lam p + M.lam q = nu - M.lam r
+h✝¹ : M.adm nu p q r
+h✝ : M.ok (M.g p + M.g q + M.g r) = true ∧ M.lam p + M.lam q = nu - M.lam r
+⊢ False
+review/MustFail1135g.lean:232:35: warning: This simp argument is unused:
+  ← Finset.sum_neg_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F2, Finset.sum_mul]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135g.lean:254:2: error: unsolved goals
+case pos
+ι : Type u_1
+inst✝ : Fintype ι
+M : Inputs ι
+w nu : ℝ
+hw : w ≠ 0
+kE kP : ℂ
+fam : ℝ
+h :
+  Tendsto
+    (fun x =>
+      (∑ c,
+          ∑ c_1,
+            ∑ c_2,
+              if M.adm nu c c_1 c_2 then
+                ((if M.lam c_2 = fam then
+                      ↑x * near w nu (M.lam c) (M.lam c_1) (M.lam c_2) (M.d c) (M.d c_1) (M.d c_2) ↑x
+                    else 0) +
+                    if M.lam c_1 = fam then ↑x * far w nu (M.d c) (M.d c_1) (M.d c_2) ↑x else 0) +
+                  if M.lam c = fam then ↑x * far w nu (M.d c) (M.d c_1) (M.d c_2) ↑x else 0
+              else 0) +
+        ∑ c, if M.lam c = fam then ↑x * single w nu (M.lam c) kE kP (M.F2 nu c) (M.d c) ↑x else 0)
+    atTop
+    (𝓝
+      ((∑ c,
+          ∑ c_1,
+            ∑ c_2,
+              if M.adm nu c c_1 c_2 then
+                ((if M.lam c_2 = fam then -(M.d c * M.d c_1 * M.d c_2) / 4 else 0) + if M.lam c_1 = fam then 0 else 0) +
+                  if M.lam c = fam then 0 else 0
+              else 0) +
+        ∑ c, if M.lam c = fam then (if nu - M.lam c = 0 then kP else kE) * M.F2 nu c * M.d c else 0))
+r : ι
+a✝ : r ∈ univ
+h✝¹ : M.lam r = fam
+h✝ : nu - M.lam r = 0
+⊢ kP * M.F2 nu r * M.d r - M.F2 nu r * M.d r * 2 = kP * M.F2 nu r * M.d r - M.F2 nu r * M.d r
+
+case neg
+ι : Type u_1
+inst✝ : Fintype ι
+M : Inputs ι
+w nu : ℝ
+hw : w ≠ 0
+kE kP : ℂ
+fam : ℝ
+h :
+  Tendsto
+    (fun x =>
+      (∑ c,
+          ∑ c_1,
+            ∑ c_2,
+              if M.adm nu c c_1 c_2 then
+                ((if M.lam c_2 = fam then
+                      ↑x * near w nu (M.lam c) (M.lam c_1) (M.lam c_2) (M.d c) (M.d c_1) (M.d c_2) ↑x
+                    else 0) +
+                    if M.lam c_1 = fam then ↑x * far w nu (M.d c) (M.d c_1) (M.d c_2) ↑x else 0) +
+                  if M.lam c = fam then ↑x * far w nu (M.d c) (M.d c_1) (M.d c_2) ↑x else 0
+              else 0) +
+        ∑ c, if M.lam c = fam then ↑x * single w nu (M.lam c) kE kP (M.F2 nu c) (M.d c) ↑x else 0)
+    atTop
+    (𝓝
+      ((∑ c,
+          ∑ c_1,
+            ∑ c_2,
+              if M.adm nu c c_1 c_2 then
+                ((if M.lam c_2 = fam then -(M.d c * M.d c_1 * M.d c_2) / 4 else 0) + if M.lam c_1 = fam then 0 else 0) +
+                  if M.lam c = fam then 0 else 0
+              else 0) +
+        ∑ c, if M.lam c = fam then (if nu - M.lam c = 0 then kP else kE) * M.F2 nu c * M.d c else 0))
+r : ι
+a✝ : r ∈ univ
+h✝¹ : M.lam r = fam
+h✝ : ¬nu - M.lam r = 0
+⊢ kE * M.F2 nu r * M.d r - M.F2 nu r * M.d r * 2 = kE * M.F2 nu r * M.d r - M.F2 nu r * M.d r
+review/MustFail1135g.lean:265:2: error: Type mismatch: After simplification, term
+  tendsto_jC M w nu hw 1 1 fam
+ has type
+  Tendsto (fun j => ↑j * M.C w nu 1 1 fam ↑j) atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun j => ↑j * M.C w nu 2 1 fam ↑j) atTop (𝓝 0)
+review/MustFail1135g.lean:270:2: error: Type mismatch: After simplification, term
+  Tendsto.comp (cancel M w nu hw fam) tendsto_natCast_atTop_atTop
+ has type
+  Tendsto (fun x => ↑x * M.C w nu 1 1 fam ↑x) atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun j => ↑j * M.C w nu 2 1 fam ↑j) atTop (𝓝 0)
+review/MustFail1135g.lean:277:2: error: Type mismatch
+  Inputs.cancel bg w 1 hw fam
+has type
+  Tendsto (fun j => ↑j * bg.C w 1 1 1 fam ↑j) atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun j => ↑j * bg.C w 1 2 1 fam ↑j) atTop (𝓝 0)
+review/MustFail1135g.lean:282:2: error: Type mismatch
+  Inputs.cancel bg w 3 hw fam
+has type
+  Tendsto (fun j => ↑j * bg.C w 3 1 1 fam ↑j) atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun j => ↑j * bg.C w 3 2 1 fam ↑j) atTop (𝓝 0)
+review/MustFail1135g.lean:288:2: error: Type mismatch
+  Inputs.cancel (nuIn nu bp bm pm p0 pp) w nu hw fam
+has type
+  Tendsto (fun j => ↑j * (nuIn nu bp bm pm p0 pp).C w nu 1 1 fam ↑j) atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun j => ↑j * (nuIn nu bp bm pm p0 pp).C w nu 2 1 fam ↑j) atTop (𝓝 0)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135g.lean:292:84: error: unsolved goals
+w : ℝ
+hw : w ≠ 0
+⊢ I * (1 / 8) = I * (-1 / 8)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135g.lean:300:81: error: unsolved goals
+w : ℝ
+hw : w ≠ 0
+⊢ I * (1 / 4) = I * (-1 / 4)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135g.lean:308:82: error: unsolved goals
+w : ℝ
+hw : w ≠ 0
+⊢ I * (-1 / 8) = I * (1 / 8)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135g.lean:315:71: error: unsolved goals
+w : ℝ
+J : ℂ
+hT : ∀ (l : ℝ), A w l 0 = T1 w l
+⊢ I * J * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * (1 / 2) +
+                                                  I * J * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w (-1) *
+                                                      (A w 1 (-2 + J))⁻¹ *
+                                                    (-1 / 4) +
+                                                I * J * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w 1 *
+                                                    (A w 1 (-2 + J))⁻¹ *
+                                                  (-1 / 4) +
+                                              I * J ^ 2 * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ +
+                                            I * J ^ 2 * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w (-1) *
+                                                (A w 1 (-2 + J))⁻¹ *
+                                              (1 / 2) +
+                                          I * J ^ 2 * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w 1 *
+                                              (A w 1 (-2 + J))⁻¹ *
+                                            (1 / 2) +
+                                        I * (8 + J * 8)⁻¹ * (A w 1 J)⁻¹ * 4 +
+                                      I * (A w 1 J)⁻¹ * (1 / 4) +
+                                    I * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * (-1 / 2) +
+                                  I * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w (-1) *
+                                      (A w 1 (-2 + J))⁻¹ *
+                                    (-3 / 4) +
+                                I * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w 1 * (A w 1 (-2 + J))⁻¹ *
+                                  (-3 / 4) +
+                              I * (A w 1 J)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w (-1) * (1 / 8) +
+                            I * (A w 1 J)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w 1 * (1 / 8) +
+                          I * (1 / 2 + I * ↑w * (1 / 2) + J)⁻¹ * (-1 / 2) +
+                        I * (1 + I * ↑w * (1 / 2) + J)⁻¹ * (-1 / 2) +
+                      I ^ 2 * J * (A w 1 J)⁻¹ * ↑w * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ +
+                    I ^ 2 * J * (A w 1 J)⁻¹ * ↑w * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w (-1) * (A w 1 (-2 + J))⁻¹ *
+                      (1 / 2) +
+                  I ^ 2 * J * (A w 1 J)⁻¹ * ↑w * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w 1 * (A w 1 (-2 + J))⁻¹ *
+                    (1 / 2) +
+                I ^ 2 * (A w 1 J)⁻¹ * ↑w * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * (1 / 4) +
+              I ^ 2 * (A w 1 J)⁻¹ * ↑w * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w (-1) * (A w 1 (-2 + J))⁻¹ *
+                (-1 / 8) +
+            I ^ 2 * (A w 1 J)⁻¹ * ↑w * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w 1 * (A w 1 (-2 + J))⁻¹ * (-1 / 8) +
+          I ^ 3 * (A w 1 J)⁻¹ * ↑w ^ 2 * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * (1 / 4) +
+        I ^ 3 * (A w 1 J)⁻¹ * ↑w ^ 2 * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w (-1) * (A w 1 (-2 + J))⁻¹ * (1 / 8) +
+      I ^ 3 * (A w 1 J)⁻¹ * ↑w ^ 2 * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w 1 * (A w 1 (-2 + J))⁻¹ * (1 / 8) =
+    I * J * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * (1 / 2) +
+                                                  I * J * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w (-1) *
+                                                      (A w 1 (-2 + J))⁻¹ *
+                                                    (-1 / 4) +
+                                                I * J * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w 1 *
+                                                    (A w 1 (-2 + J))⁻¹ *
+                                                  (-1 / 4) +
+                                              I * J ^ 2 * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ +
+                                            I * J ^ 2 * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w (-1) *
+                                                (A w 1 (-2 + J))⁻¹ *
+                                              (1 / 2) +
+                                          I * J ^ 2 * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w 1 *
+                                              (A w 1 (-2 + J))⁻¹ *
+                                            (1 / 2) +
+                                        I * (8 + J * 8)⁻¹ * (A w 1 J)⁻¹ * 4 +
+                                      I * (A w 1 J)⁻¹ * (1 / 4) +
+                                    I * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * (-1 / 2) +
+                                  I * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w (-1) *
+                                      (A w 1 (-2 + J))⁻¹ *
+                                    (-3 / 4) +
+                                I * (A w 1 J)⁻¹ * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w 1 * (A w 1 (-2 + J))⁻¹ *
+                                  (-3 / 4) +
+                              I * (A w 1 J)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w (-1) * (1 / 8) +
+                            I * (A w 1 J)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w 1 * (1 / 8) +
+                          I * (1 / 2 + I * ↑w * (1 / 2) + J)⁻¹ * (-1 / 4) +
+                        I * (1 + I * ↑w * (1 / 2) + J)⁻¹ * (-1 / 4) +
+                      I ^ 2 * J * (A w 1 J)⁻¹ * ↑w * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ +
+                    I ^ 2 * J * (A w 1 J)⁻¹ * ↑w * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w (-1) * (A w 1 (-2 + J))⁻¹ *
+                      (1 / 2) +
+                  I ^ 2 * J * (A w 1 J)⁻¹ * ↑w * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w 1 * (A w 1 (-2 + J))⁻¹ *
+                    (1 / 2) +
+                I ^ 2 * (A w 1 J)⁻¹ * ↑w * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * (1 / 4) +
+              I ^ 2 * (A w 1 J)⁻¹ * ↑w * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w (-1) * (A w 1 (-2 + J))⁻¹ *
+                (-1 / 8) +
+            I ^ 2 * (A w 1 J)⁻¹ * ↑w * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w 1 * (A w 1 (-2 + J))⁻¹ * (-1 / 8) +
+          I ^ 3 * (A w 1 J)⁻¹ * ↑w ^ 2 * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * (1 / 4) +
+        I ^ 3 * (A w 1 J)⁻¹ * ↑w ^ 2 * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w (-1) * (A w 1 (-2 + J))⁻¹ * (1 / 8) +
+      I ^ 3 * (A w 1 J)⁻¹ * ↑w ^ 2 * (4 + J * 4)⁻¹ * (A w 1 (-1 + J))⁻¹ * T1 w 1 * (A w 1 (-2 + J))⁻¹ * (1 / 8)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135g.lean:323:74: error: unsolved goals
+w : ℝ
+J : ℂ
+hT : ∀ (l : ℝ), A w l 0 = T1 w l
+⊢ J * I * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * (1 / 4) +
+                                J * I * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * T1 w 1 *
+                                    (A w (-1) (-2 + J))⁻¹ *
+                                  (-1 / 4) +
+                              J ^ 2 * I * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * (1 / 2) +
+                            J ^ 2 * I * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * T1 w 1 *
+                                (A w (-1) (-2 + J))⁻¹ *
+                              (1 / 2) +
+                          I * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * (-1 / 4) +
+                        I * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * T1 w 1 * (A w (-1) (-2 + J))⁻¹ *
+                          (-3 / 4) +
+                      I * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * T1 w 1 * (1 / 8) +
+                    I * (A w 1 J)⁻¹ * (1 / 8) +
+                  I * (A w 1 J)⁻¹ * (8 + J * 8)⁻¹ * 2 +
+                I ^ 2 * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * T1 w 1 * (A w (-1) (-2 + J))⁻¹ * ↑w *
+                  (-5 / 8) +
+              I ^ 2 * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * ↑w * (-3 / 8) +
+            I ^ 2 * (A w 1 J)⁻¹ * (↑w)⁻¹ * A w (-1) J * (-1 / 4) +
+          I ^ 2 * (↑w)⁻¹ * (1 / 4) +
+        I ^ 3 * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * T1 w 1 * (A w (-1) (-2 + J))⁻¹ * ↑w ^ 2 *
+          (-1 / 8) +
+      I ^ 3 * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * ↑w ^ 2 * (-1 / 8) =
+    J * I * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * (1 / 4) +
+                                J * I * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * T1 w 1 *
+                                    (A w (-1) (-2 + J))⁻¹ *
+                                  (-1 / 4) +
+                              J ^ 2 * I * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * (1 / 2) +
+                            J ^ 2 * I * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * T1 w 1 *
+                                (A w (-1) (-2 + J))⁻¹ *
+                              (1 / 2) +
+                          I * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * (-1 / 4) +
+                        I * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * T1 w 1 * (A w (-1) (-2 + J))⁻¹ *
+                          (-3 / 4) +
+                      I * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * T1 w 1 * (1 / 8) +
+                    I * (A w 1 J)⁻¹ * (1 / 8) +
+                  I * (A w 1 J)⁻¹ * (8 + J * 8)⁻¹ * 2 +
+                I ^ 2 * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * T1 w 1 * (A w (-1) (-2 + J))⁻¹ * ↑w *
+                  (-5 / 8) +
+              I ^ 2 * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * ↑w * (-3 / 8) +
+            I ^ 2 * (A w 1 J)⁻¹ * (↑w)⁻¹ * A w (-1) J * (-1 / 8) +
+          I ^ 2 * (↑w)⁻¹ * (1 / 8) +
+        I ^ 3 * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * T1 w 1 * (A w (-1) (-2 + J))⁻¹ * ↑w ^ 2 *
+          (-1 / 8) +
+      I ^ 3 * (4 + J * 4)⁻¹ * (A w (-1) (-1 + J))⁻¹ * (A w 1 J)⁻¹ * ↑w ^ 2 * (-1 / 8)
