@@ -1,0 +1,34 @@
+a | C N124 (model) | C N499 (model) | K_0 N124 | K_0 N499 | J1 250 | J1 1e3 | J2 (C at 2e4, 1e5, 2.5e5, 1e6) | J3 ratio | works
+K1 precision pair, D 250 a 0: 1302 against 641 bits, dC 2.8e-14, K_0 inf/inf: PASS
+K1 precision pair, D 250 a 0: 326 against 641 bits, dC 4.3e-14, K_0 982/inf: FAIL (326 bits fails its own margin, -57.0: reported, not used)
+K1 precision pair, D 250 a 4: 326 against 641 bits, dC 0.0e+00, K_0 485/485: PASS
+0 | 48.44 (20.7) | - (-) | inf ext | - | False | - | -  | nan  | False
+    D 250: K1 True (margin 23.9, P_r 625: dC 2.8e-14, dlogV 2.8e-14, K_0 inf/inf); K2 None (y-tail not converged)
+0.25 | 41.79 (18.7) | - (-) | inf ext | - | False | - | -  | nan  | False
+    D 250: K1 True (margin 37.6, P_r 580: dC 0.0e+00, dlogV 5.7e-14, K_0 inf/inf); K2 None (y-tail not converged)
+0.5 | 36.61 (17.0) | - (-) | 1023 ext | - | False | - | -  | nan  | False
+    D 250: K1 True (margin 50.0, P_r 539: dC 8.5e-14, dlogV 8.5e-14, K_0 1023/1023); K2 None (y-tail not converged)
+1 | 28.94 (14.4) | 80.93 (61.0) | 366 ext | 399 | False | False | 1398, 6943, 17339, 69323 FAIL | 1.09 PASS | False
+    D 250: K1 True (margin 82.4, P_r 431: dC 0.0e+00, dlogV 5.7e-14, K_0 366/366); K2 None (y-tail not converged)
+    D 1000: K1 True (margin 74.3, P_r 1119: dC 1.1e-13, dlogV 1.1e-13, K_0 399/399); K2 None (y-tail not converged)
+    J3 uses an extrapolated K_0
+    D 250: C <= 32 but K_0 366 is extrapolated: extend past it if this a stays open
+2 | 26.92 (11.0) | 62.62 (47.0) | 337 | 360 | True | False | 967, 4776, 11917, 47621 FAIL | 1.07 PASS | False
+    D 250: K1 True (margin 120.2, P_r 320: dC 5.7e-14, dlogV 5.7e-14, K_0 337/337); K2 True (y-tail diff 1e-76.2)
+    D 1000: K1 True (margin 141.5, P_r 896: dC 1.1e-13, dlogV 1.1e-13, K_0 360/360); K2 None (y-tail not converged)
+4 | 17.78 (7.3) | 41.54 (32.1) | 485 ext | 614 ext | False | False | 644, 3179, 7932, 31698 FAIL | 1.27 PASS | None
+    D 250: K1 True (margin 166.2, P_r 320: dC 1.1e-13, dlogV 1.1e-13, K_0 485/485); K2 True (y-tail diff 1e-71.6)
+    D 1000: K1 True (margin 271.2, P_r 651: dC 2.3e-13, dlogV 2.3e-13, K_0 614/614); K2 False (y-tail diff 1e-35.7)
+    K2 FAIL at D 1000 (y-tail diff 1e-35.7): entry void, rerun
+    J3 uses an extrapolated K_0
+    D 250: C <= 32 but K_0 485 is extrapolated: extend past it if this a stays open
+16 | 6.08 (2.1) | 24.05 (10.6) | 1363 ext | 1757 ext | False | False | 479, 2396, 5989, 23957 FAIL | 1.29 PASS | False
+    D 250: K1 True (margin 177.9, P_r 320: dC 0.0e+00, dlogV 4.5e-13, K_0 1363/1363); K2 None (y-tail not converged)
+    D 1000: K1 True (margin 160.0, P_r 320: dC 0.0e+00, dlogV 2.3e-13, K_0 1757/1757); K2 None (y-tail not converged)
+    J3 uses an extrapolated K_0
+    D 250: C <= 32 but K_0 1363 is extrapolated: extend past it if this a stays open
+    D 1000: C <= 32 but K_0 1757 is extrapolated: extend past it if this a stays open
+inf | 0.40 (-) | - (-) | 196335 ext | - | False | - | -  | nan  | False
+    D 250: K1 True (margin 183.6, P_r 320: dC 0.0e+00, dlogV 0.0e+00, K_0 196335/196335); K2 None (y-tail not converged)
+    a = infinity, run at D 250 only: K_0 not reached there means no bounded order (fails J3); a reached K_0 leaves J3 open
+measurement 3 verdict: incomplete: no valid entry yet for a in 4

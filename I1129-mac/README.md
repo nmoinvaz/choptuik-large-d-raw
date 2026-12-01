@@ -1456,3 +1456,32 @@ series W* with respect to b_0 through the horizon recurrence. That is not built 
 
 The stepper's own error at the join is -86.67 relative to Y at a = 2 (the floor), at 212 bits. W*(t_J) is 10^-41.48
 of Y there (`b0_xj.py`), so band 1 at the join needs about 23 of its own digits for 1e-64 in Y.
+
+### Measurement 3: verdict (written 2026-12-01 04:53 UTC)
+
+`judge_family.py --json=fam/judge.json` (rc 0; `fam/judge.log`), run after jobF5 ended (`runs_f.txt`, 04:28 UTC).
+`judge_slopes.py fam/judge.json` (`fam/judge_slopes.log`) compares the measured slope of C in N with the model's.
+The judge's last line: "measurement 3 verdict: incomplete: no valid entry yet for a in 4".
+
+| a | C, D 250 (model) | C, D 1e3 (model) | K_0, D 250 / D 1e3 | J2: C at D 2e4 / 1e6 | decided by | works |
+|---|---|---|---|---|---|---|
+| 0 | 48.44 (20.7) | dropped | not reached / - | - | C > 32 at D 250 | no |
+| 1/4 | 41.79 (18.7) | dropped | not reached / - | - | C > 32 at D 250 | no |
+| 1/2 | 36.61 (17.0) | dropped | 1023 ext / - | - | C > 32 at D 250 | no |
+| 1 | 28.94 (14.4) | 80.93 (61.0) | 366 ext / 399 | 1398 / 69323 | C > 32 at D 1e3; J2 | no |
+| 2 | 26.92 (11.0) | 62.62 (47.0) | 337 / 360 | 967 / 47621 | C > 32 at D 1e3; J2 | no |
+| 4 | 17.78 (7.3) | 41.54 (32.1), void | 485 ext / 614 ext | 644 / 31698 (void) | D 1e3 entry void (K2 1e-35.7) | undecided |
+| 16 | 6.08 (2.1) | 24.05 (10.6) | 1363 ext / 1757 ext | 479 / 23957 | J2, both D valid | no |
+| infinity | 0.40 (-) | not run | 196335 ext / - | - | J3: K_0 not reached at D 250 | no |
+
+"ext" marks a K_0 extrapolated past the stored orders. J3 passes where it is formed (1.07 to 1.29).
+
+Verdict by the rule: incomplete. Every a but 4 does not work. a = 4's D 1e3 entry is void because its series is not
+converged at the join, so a = 4 is undecided. On the void numbers it would fail J1 (41.54 > 32) and J2 (644 at
+D 2e4). Its rerun is the K 1150, 1302-bit series, which t5 holds back unless the decisive b_0 run at a = 2 comes within
+10 decades of its bar.
+
+C grows linearly in N at every a with two D, as the model says. The measured slope c_1 is 0.0952 at a = 2 against the
+model's 0.0969, and 0.0634 at a = 4 (void) against 0.0669. At a = 1 it is 0.1386 against 0.1249, and at a = 16 0.0479
+against 0.0235. The measured C sits 4 to 28 decades above the model. So summing band 1's series at the join fails at
+Tier A and B D for every decided a. This is why the Taylor-step route exists.
