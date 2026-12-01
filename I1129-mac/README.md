@@ -1916,3 +1916,101 @@ So H3 explains the 12.35-decade gap between g and b_0 H at D 1e3 in the stepper 
 contribution correctly once the hook's defect is put in as a forcing. Lean: the defect's form, (1 − κ) times its value at
 κ = 0, rests on `DSS/HookDefect.lean` (choptuik-large-d, wip/i1129-factored 7ef20bd5). `jobC6.sh` started at 12:16:07
 and judges the carry with K1 on g, as written.
+
+#### Resume test for dh370's D 2000 reference (written 2026-12-01 12:26 UTC, before the test)
+
+t5 chose to let `i1129-ser1899` stop at order 1450, since its forecast of 13.3 h passes 12 h. The run is then resumed
+from the stopped run's output: orders 0..1450 as 782-digit strings, `mp.nstr` at dps 782 of the 2601-bit values. **The
+resume is not bit for bit.** The strings round each value by up to 5e-782 of itself, and q, Q_{k0+1} and the caches are
+not stored. The reference must resolve about 1e-64 of Y at t_J, and a 1e-782 start error grows by at most the 1e71 hump.
+
+Code, in `planted/resume/`, which is also the package for dh370:
+- `mobt_r/mobius_mp.py` is the clocked copy plus `RESUME` and `resume_state`. `resume_state` reads orders 0..k0 of U,
+  V, X, G and c, and rebuilds the state that the loop holds after order k0:
+  - q_k and the caches, as order k forms them. q_k uses the provisional U_k = Q_k/2 and V_k = −Q_k/2, with
+    Q_k = U_k − V_k.
+  - dU and dV.
+  - c_{k0+1}, and Q_{k0+1} as the end of order k0 forms it.
+
+  The loop then runs from k0 + 1, unchanged.
+- `ser_clock.py resume` reads the stopped run's files, can change one digit (the control), runs, and writes orders
+  0..K.
+- `rs_cmp.py` compares two runs and exits non-zero when its check fails.
+
+The stop runs use the unit's own `ser_clock.py` and `mobt/mobius_mp.py` (`I1129-dh370/`), unchanged. The in-run rule
+is forced with `--limit_h=0` at a small `--at`.
+
+R1 is the acceptance test, with t5's bar:
+- Setup: D 250 (`D250.npz`, M 32, N 124), a = 2, 2601 bits. A straight run to K 236 (J 112 = 0.9 N) is set against a
+  run stopped at order 180 (J 56) by the in-run rule and resumed to 236.
+- Pass: r ≤ 1e-150. Here r is the largest, over band 1's fields (U, V, Q, X, c, G), of max_θ |ΔW*_f(t_J)| /
+  max_θ |W*_f(t_J)|, in exact rationals (`band1_family.split`, as in `band1_prof.py`). r is a measured difference
+  between two computations, not an error bar.
+- Orders 0..180 must be equal as strings.
+- Control: the same resume, with the 20th significant digit of U at order 5, θ index 0, raised by 1 (a relative change
+  of about 1e-19). Its r must exceed 1e-150.
+
+R2 runs at the unit's own D, with its own code:
+- Setup: D 2000 (`D2000.npz`, M 48), 2601 bits, K 60. K is below N, so r is taken on the fields at order 60 instead of
+  on W*.
+- (a) The resumable copy, run without `RESUME`, gives the unit's copy's strings bit for bit.
+- (b) A run stopped at order 40 by the in-run rule and resumed to 60 is set against the straight run: r ≤ 1e-150.
+
+#### Resume test: results (written 2026-12-01 19:29 UTC)
+
+Runs in `planted/resume/` (`jobR1.sh`, `jobR2b.sh`, log `runs_r.txt`); compares by `rs_cmp.py`, logs `cmp_*.log`.
+
+| test | measured | bar | verdict |
+|---|---|---|---|
+| R2 (a): resumable copy without `RESUME` vs the unit's copy, D 2000, K 60 | identical strings, orders 0..60 | identical | PASS |
+| R2 (b): stop at 40, resume to 60, D 2000 | r 1e-779.7 (U −779.7, V −780.1, X −780.8, c −781.6, G −781.0); orders 0..40 equal | ≤ 1e-150 | PASS |
+| R1: stop at 180, resume to 236, D 250 | r 1e-764.2 (U −764.4, V −764.2, Q −764.5, X −765.8, c −767.7, G −765.9); orders 0..180 equal | ≤ 1e-150 | PASS |
+| R1's control: U order 5, θ index 0, 20th digit +1 | r 1e-13.7 | > 1e-150 | fired |
+
+R2 (b) failed on its first run (`v1_*`, kept): r 1e-0.1. In `resume_state`, the stored U_k and V_k were held as views of
+the rows (`Uk, Vk = U[k], V[k]`), so the restore after the provisional step put Q_k/2 and −Q_k/2 back in their place.
+The resume's own round-trip line saw it: `U 1968 differ, V 1968 differ` (every value of orders 0..40). Orders 41..60
+were then built on wrong U and V. The fix copies the rows (`.copy()`); the rerun is the row above.
+
+A weakness, not fixed: `ser_clock.py resume` prints the round-trip count and still exits 0 when it is not zero. The
+dh370 resume is judged by that line (all five fields must show 0 differ) and by `rs_cmp.py`, not by its exit code.
+
+The rebuild of orders 0..180 and order 181 took 41 s on the Mac (`r1_resume.log`).
+
+#### A_0's own loss at t_J per D: results (written 2026-12-01 19:29 UTC)
+
+Runs: `jobA0.sh` (log `runs_c.txt`), outputs `carry/a0loss_D{250,1000,2000}.{log,json}` and `carry/a0loss_D*_ctl.log`.
+Every planted check passed, and every `--ctl=plant10` control fired (exit 0). D 1e3 reproduces
+`carry/step_ref_D1000.log`'s "A_0's difference" lines exactly to the printed 0.01: −26.71, −59.34, −122.89.
+
+Decades, relative to max_θ |Y_f(t_J)| of the reference, largest over the fields; K2's A_0 part is diff + log10 f_P
+against −64:
+
+| D | P | diff | loss | diff + log10 f_P | K2 (A_0 part) |
+|---|---|---|---|---|---|
+| 250 | 106 | −26.39 | 5.52 | −25.79 | FAIL |
+| 250 | 213 | −59.16 | 4.96 | −57.95 | FAIL |
+| 250 | 425 | −123.16 | 4.78 | −121.05 | pass |
+| 1e3 | 106 | −26.71 | 5.20 | −26.11 | FAIL |
+| 1e3 | 213 | −59.34 | 4.77 | −58.14 | FAIL |
+| 1e3 | 425 | −122.89 | 5.05 | −120.78 | pass |
+| 2000 | 106 | −29.14 | 2.77 | −28.54 | FAIL |
+| 2000 | 425 | −125.31 | 2.62 | −123.21 | pass |
+
+Precision each D needs for A_0 at t_J: od at D 250 and D 1e3, where qd fails by about 6 decades. At D 2000 od passes
+and qd was not measured (no 213-bit series, by the criteria above).
+
+A discrepancy at D 2000: the reference there is `fam_D2000_a2_b2601` (K 1450, J 451 orders past N), and its W* at t_J
+has not converged. `carry/a0norm_D{1000,2000}.log` (`a0_norm.py`, side numbers, not a criterion) give log10 max_θ at t_J:
+
+| D | field | A_0 | W* | Y |
+|---|---|---|---|---|
+| 1e3 | U | −3.41 | −43.46 | −3.41 |
+| 1e3 | V | −0.79 | −43.46 | −0.79 |
+| 2000 | U | −3.86 | −2.26 | −2.26 |
+| 2000 | V | −0.94 | −2.26 | −0.92 |
+| 2000 | G | −2.48 | −3.90 | −2.47 |
+
+So at D 2000 the truncated W* sets U's normalization, 1.6 decades above |A_0,U|. D 2000's loss may be understated by up
+to 1.6 decades, which does not change its verdict (od passes by about 57 decades). The drop of the loss from about 5
+to about 2.7 decades is not a trend until a0_loss runs against the K 1899 reference from dh370.

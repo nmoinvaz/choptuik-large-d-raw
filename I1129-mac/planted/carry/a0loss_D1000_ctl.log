@@ -1,0 +1,7 @@
+fam_D1000_a2_b1302.npz: D 1000, N 499, M 48, a 2, 1302 bits, J 451, Pa 1392, Pfix 1363, Delta from the state agrees with the npz's 17-digit print (rel 9.9e-18); read in 8 s
+D 1000, N 499, a 2, M 48; reference fam_D1000_a2_b1302.npz (1302 bits); log10 relative to max|Y_f(t_J)|; |W*(t_J)| -40.05; bar -64; control --ctl=plant10
+P 106: A_0's difference -26.71, 2^-P -31.91, loss 5.20 decades; + log10 f_P -26.11 (FAIL at -64); plant: predicted -21.61, measured -20.61: FAIL
+P 213: A_0's difference -59.34, 2^-P -64.12, loss 4.77 decades; + log10 f_P -58.14 (FAIL at -64); plant: predicted -53.82, measured -52.82: FAIL
+P 425: A_0's difference -122.89, 2^-P -127.94, loss 5.05 decades; + log10 f_P -120.78 (pass at -64); plant: predicted -117.64, measured -116.64: FAIL
+precision needed for A_0 at t_J against -64: od; planted checks FAIL
+control --ctl=plant10: fired (planted check FAILED)

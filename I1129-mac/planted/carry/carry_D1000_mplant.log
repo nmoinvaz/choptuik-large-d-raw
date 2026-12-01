@@ -1,0 +1,11 @@
+carry/step_ref_D1000.npz: D 1000, N 499, a 2, 1302 bits; log10 relative to max|Y_f(t_J)|; floor -86.67, m_0^step -25.99; control --mutate=plant
+C1 p10 (eps 1e-13): move -35.99, predicted -38.99 (within 0.5: NO); fires yes, required yes: FAIL
+C1 p20 (eps 1e-23): move -45.99, predicted -48.99 (within 0.5: NO); fires yes, required yes: FAIL
+C1 p30 (eps 1e-33): move -55.99, predicted -58.99 (within 0.5: NO); fires yes, required yes: FAIL
+C1: FAIL
+P 106: f_P 4, eps_b0 6.661e-03, carry -27.57 (K1 FAIL); J -26.09 (A_0 -26.71, W -26.13), J + log10 f_P -25.49 (K2 FAIL); J_dec -26.09 (decomposition holds)
+P 213: f_P 16, eps_b0 1.758e-36, carry -60.54 (K1 FAIL); J -59.34 (A_0 -59.34, W -59.60), J + log10 f_P -58.14 (K2 FAIL); J_dec -59.34 (decomposition holds)
+P 425: f_P 128, eps_b0 7.867e-100, carry -86.67 (K1 pass); J -86.67 (A_0 -122.89, W -86.67), J + log10 f_P -84.56 (K2 pass); J_dec -107.99 (decomposition holds)
+C2 (the 106-bit series fails K1): PASS
+verdict: od; decomposition rule holds at every P
+control --mutate=plant: fired (C1 FAILED)

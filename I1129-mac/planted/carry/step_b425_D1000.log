@@ -8,3 +8,20 @@ E1 at mid (t = 0.4985 t_J): worst over orders 0-10 X 1e0.0, G 1e-2.6, C 1e0.0, A
 E1 at t_J (t = 1.0000 t_J): worst over orders 0-10 X 1e-0.1, G 1e-2.5, C 1e0.0, A 1e0.0, AB 1e0.2; center radius 2^-1019; input cancellation A_0 0.7 (order 0), 23.8 (max), Q 0.5, 23.6: FAIL (1 s)
 E1 FAILED; --e1gate=0: the run continues, and its numbers are reported, not judged (rc stays 1)
   out 0/410 t 0.050 t_J: loss 212 1.13, 160 1.16, 212F 43.80; 2 s; 2026-12-01 12:16:20
+  out 88/410 t 0.100 t_J: loss 212 14.74, 160 6.42, 212F 47.26; 185 s; 2026-12-01 12:19:22
+  out 178/410 t 0.199 t_J: loss 212 50.72, 160 35.07, 212F 53.44; 352 s; 2026-12-01 12:22:10
+  out 233/410 t 0.301 t_J: loss 212 63.82, 160 48.16, 212F 63.82; 455 s; 2026-12-01 12:23:53
+  out 272/410 t 0.400 t_J: loss 212 63.82, 160 48.16, 212F 63.82; 536 s; 2026-12-01 12:25:14
+  out 303/410 t 0.499 t_J: loss 212 63.82, 160 48.16, 212F 63.82; 595 s; 2026-12-01 12:26:13
+  out 330/410 t 0.601 t_J: loss 212 63.82, 160 48.16, 212F 63.82; 654 s; 2026-12-01 12:27:12
+  out 353/410 t 0.701 t_J: loss 212 63.82, 160 48.16, 212F 63.82; 721 s; 2026-12-01 12:28:19
+  out 373/410 t 0.798 t_J: loss 212 63.82, 160 48.16, 212F 63.82; 778 s; 2026-12-01 12:29:15
+  out 392/410 t 0.899 t_J: loss 212 63.82, 160 48.16, 212F 63.82; 831 s; 2026-12-01 12:30:09
+  out 410/410 t 1.000 t_J: loss 212 63.82, 160 48.16, 212F 63.82; 885 s; 2026-12-01 12:31:03
+  in: from t_J back 50 steps to 0.7335 t_J: loss 163.88, growth 2.02 decades/step (from step 5 on); 99 s
+E2 loss at t_J: 63.82 (212 bits), 48.16 (160 bits; valid iff within 2: NO, void); bar 32: FAIL
+E3 inward loss 163.88 >= 73.82: PASS
+E4 forcing control loss 63.82 > 32: PASS
+last Taylor term over the value, worst step: 212 1e-101.2, 160 1e-85.3, 212F 1e-60.0; center radius worst 2^-903; 995 s; end 2026-12-01 12:32:42
+carry (log10, relative to max|Y_f(t_J)|): floor 0.00
+join values saved to carry/step_b425_D1000.npz
