@@ -1,0 +1,30 @@
+a1_step run start 2026-12-01 10:13:48; kappa 1, p 56, cprec 1024, mutate none, equation band 1 linear (L_E), b_0 test off
+fam_D1000_a2_b1302.npz: D 1000, N 499, M 48, a 2, 1302 bits, J 451, Pa 1392, Pfix 1363, Delta from the state agrees with the npz's 17-digit print (rel 9.9e-18); read in 10 s
+residuals formed in 4 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-391.3, G 1e-391.2, C 1e-390.3, A 1e-389.9, AB 1e-388.0
+matrices at 1024 bits in 1 s: A_0 240x499, R 240x1496, b 240x452
+grid: 1634 steps, t_0 = 0.050000 t_J, middle point 1210 at 0.4996 t_J
+E1 at t_0 (t = 0.0500 t_J): worst over orders 0-10 X 1e-302.8, G 1e-303.4, C 1e-301.5, A 1e-299.9, AB 1e-301.3; center radius 2^-903; input cancellation A_0 0.0 (order 0), 1.3 (max), Q 0.0, 1.2: PASS (3 s)
+E1 at mid (t = 0.4996 t_J): worst over orders 0-10 X 1e-206.1, G 1e-208.6, C 1e-203.9, A 1e-206.3, AB 1e-208.9; center radius 2^-978; input cancellation A_0 0.3 (order 0), 13.1 (max), Q 0.2, 12.5: PASS (3 s)
+E1 at t_J (t = 1.0000 t_J): worst over orders 0-10 X 1e-70.2, G 1e-73.2, C 1e-68.6, A 1e-70.2, AB 1e-73.1; center radius 2^-944; input cancellation A_0 0.7 (order 0), 23.8 (max), Q 0.5, 23.6: PASS (2 s)
+carry variants: g, g160, p10; last term at t_0 over the start: this series 1e-688.7, hooked 1e-628.7 (J 451)
+  out 0/1634 t 0.050 t_J: loss 212 1.13, 160 1.16, 212F 43.80; 4 s; 2026-12-01 10:14:20
+  out 353/1634 t 0.100 t_J: loss 212 6.23, 160 6.33, 212F 47.25; 1153 s; 2026-12-01 10:33:29
+  out 712/1634 t 0.200 t_J: loss 212 12.56, 160 12.62, 212F 53.50; 2277 s; 2026-12-01 10:52:14
+  out 928/1634 t 0.300 t_J: loss 212 18.16, 160 18.18, 212F 59.26; 2950 s; 2026-12-01 11:03:26
+  out 1085/1634 t 0.400 t_J: loss 212 18.56, 160 18.51, 212F 59.54; 3508 s; 2026-12-01 11:12:44
+  out 1210/1634 t 0.500 t_J: loss 212 18.42, 160 18.39, 212F 59.38; 3933 s; 2026-12-01 11:19:49
+  out 1316/1634 t 0.600 t_J: loss 212 18.25, 160 18.40, 212F 59.31; 4288 s; 2026-12-01 11:25:44
+  out 1408/1634 t 0.700 t_J: loss 212 18.29, 160 18.28, 212F 59.28; 4602 s; 2026-12-01 11:30:59
+  out 1490/1634 t 0.800 t_J: loss 212 18.31, 160 18.30, 212F 59.32; 4846 s; 2026-12-01 11:35:02
+  out 1565/1634 t 0.901 t_J: loss 212 18.24, 160 18.22, 212F 59.34; 5081 s; 2026-12-01 11:38:57
+  out 1634/1634 t 1.000 t_J: loss 212 18.16, 160 18.22, 212F 59.31; 5301 s; 2026-12-01 11:42:37
+  in: from t_J back 50 steps to 0.9275 t_J: loss 24.55, growth 0.44 decades/step (from step 5 on); 99 s
+E2 loss at t_J: 18.16 (212 bits), 18.22 (160 bits; valid iff within 2: yes); bar 32: PASS
+E3 inward loss 24.55 >= 28.16: FAIL
+E4 forcing control loss 59.31 > 32: PASS
+last Taylor term over the value, worst step: 212 1e-134.8, 160 1e-119.1, 212F 1e-93.8, g 1e-73.4, g160 1e-73.4, p10 1e-83.8; center radius worst 2^-903; 5427 s; end 2026-12-01 11:44:16
+carry (log10, relative to max|Y_f(t_J)|): floor -86.91
+m_0^step -25.99; per field U -25.99, V -28.62, Q -29.95, X -28.33, c -33.81, G -28.33; g at 160 bits against 212: 1e-43.6 of g
+C1 plant eps 1e-10: move -35.99, predicted -35.99 (within 0.5: yes); K1 on the plant fails (fires), required fire; linearity 1e-35.1: OK
+K3: m_0^step -25.99 against the series' -38.34 (this script) and -38.34 (h_join); g(t_J) against the series' b_0 H(t_J): 1e13.4; hooked split's last term at t_J 1e-34.1: FAIL
+C1: PASS
