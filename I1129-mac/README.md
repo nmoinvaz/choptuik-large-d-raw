@@ -1721,3 +1721,37 @@ Test: the same run with `--lin=1 --hk0=hrun/h_D1000_a2_k0.npz --plants=10 --m0=-
 - Any other outcome is reported, not judged.
 - Controls on each grid: the 1e-10 plant must move by m_0^step − 10 within 0.5, and g at 160 bits must agree with g
   at 212 bits to 1e-40 of g.
+
+### A_0's own loss at t_J per D, and the precision each D needs (written 2026-12-01 09:40 UTC, before a0_loss.py ran at D 250 or D 2000; their series started at 09:37)
+
+t5's instruction, 2026-12-01: once the grid test passes, judge K1 and K2 at D 1e3 on the 425-bit (od) series; run
+D 2000 in od only; and record the precision each D needs from A_0's own loss at t_J, since that trend decides how far
+the method reaches. The reason is in `carry/step_ref_D1000.log`: A_0's difference at t_J is 1e-59.34 at 213 bits, so
+qd fails K2 at D 1e3 from A_0 alone (−59.34 + log10 16 = −58.14 > −64), whatever the stepper gives.
+
+Measure: `a0_loss.py REF STATE LO_P ...` (planted/). For each P-bit series:
+- diff(P) = |A_0,P(t_J) − A_0,ref(t_J)|, relative to max over θ of |Y_f(t_J)| = |A_0 + W*| of the reference, largest
+  over U, V, Q, X, c and G. This is the normalization of a1_step.py's join and carry_join.py.
+- loss(P) = diff(P) − log10 2^-P, in decades.
+- Need: the lowest of qd (213 bits) and od (425 bits) with diff(P) + log10 f_P ≤ −64 (K2's A_0 part; f_P is 16 for qd
+  and 128 for od). If neither passes, the D needs more than od.
+- The bar −64 is m_0(D 1e3) − 26. At another D the carry's bar is m_0(D) − 26. Where m_0(D) is measured, diff is also
+  reported against that bar.
+
+Series:
+
+| D | reference | P-bit series |
+|---|---|---|
+| 250 | fam_D250_a2_b641 (641 bits) | carry/ser_D250_a2_b{106,213,425}, K 224 = N + 100 (jobC3b) |
+| 1e3 | fam_D1000_a2_b1302 (1302 bits) | carry/ser_D1000_a2_b{106,213,425}, K 599 |
+| 2000 | fam_D2000_a2_b2601 (2601 bits) | carry/ser_D2000_a2_b{106,425}, K 1099 (jobC3b; od only, 106 as C2's control) |
+
+D 1e3's numbers were already in `carry/step_ref_D1000.log` before this was written, so D 1e3 is the script's
+reproduction check: its diff must equal that log's "A_0's difference" lines within 0.01.
+
+Checks, in every run: each series' A_0(t_J) gets a planted move ε y_0 with ε = 10^10 · 2^-P (order 0, so the move's
+size is exact). The measured difference must land within 0.5 of the move's own size. The control `--ctl=plant10`
+plants 10 ε while predicting ε, and the check must fail (exit 0 iff it does).
+
+Reported: loss(P) per D for each P, the precision each D needs, and the trend of the loss with D. Not judged: the loss
+at D 4000 and beyond. A trend from three D is reported as a trend only.

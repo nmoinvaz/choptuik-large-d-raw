@@ -1,0 +1,9 @@
+a1_step run start 2026-12-01 09:05:50; kappa 4, p 56, cprec 1024, mutate none, equation full fields, b_0 test off
+fam_D2000_a2_b2601.npz: D 2000, N 999, M 48, a 2, 2601 bits, J 451, Pa 2694, Pfix 2662, Delta from the state agrees with the npz's 17-digit print (rel 6.6e-17); read in 25 s
+residuals formed in 25 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-782.3, G 1e-782.4, C 1e-781.3, A 1e-780.8, AB 1e-778.7
+matrices at 1024 bits in 2 s: A_0 240x999, R 240x2996, b 240x452
+grid: 819 steps, t_0 = 0.050000 t_J, middle point 606 at 0.4994 t_J
+E1 at t_0 (t = 0.0500 t_J): worst over orders 0-10 X 1e-297.5, G 1e-298.0, C 1e-296.2, A 1e-294.2, AB 1e-296.1; center radius 2^-952; input cancellation A_0 0.0 (order 0), 1.3 (max), Q 0.0, 1.2: PASS (5 s)
+E1 at mid (t = 0.4994 t_J): worst over orders 0-10 X 1e-73.8, G 1e-76.9, C 1e-71.4, A 1e-70.1, AB 1e-72.2; center radius 2^-979; input cancellation A_0 0.3 (order 0), 12.8 (max), Q 0.2, 12.6: PASS (5 s)
+E1 at t_J (t = 1.0000 t_J): worst over orders 0-10 X 1e0.0, G 1e-0.5, C 1e0.0, A 1e0.0, AB 1e0.2; center radius 2^-932; input cancellation A_0 0.7 (order 0), 27.5 (max), Q 0.5, 27.0: FAIL (4 s)
+E1 FAILED: the stepper does not run
