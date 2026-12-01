@@ -1613,3 +1613,88 @@ These come from `planted/jobH2.sh`, with logs in `planted/hrun/` (`hj_D1000.log`
   below the measured move. The monomial leaves out the growth g along the recurrence.
 - Per t5, a = 4's K 1150 lane runs only if m_0 is within 10 decades of −64. m_0 is 25.7 decades above it, so that lane
   does not run.
+
+## b_0's carry to the join: which precision (written 2026-12-01 08:04 UTC, before any run)
+
+t5 asked, after the D 1e3 verdict, for b_0's own contribution at the join, b_0 H(t_J), to be carried to 1e-64 of Y.
+It asked which precision gives that, qd or od, and for a measurement of it with a control.
+
+**A correction to the request.** It cites "the recurrence's cond 1e58". L_N's measured condition number at D 1e3 is
+58.2, that is 1.8 decades (`hrun/hj_D1000.log`, line 18). The 59.5 decades are a different number: the cancellation
+in H's own series summed at t_J, whose terms peak at 1e21.20 of Y (j 99) and sum to 1e-38.34. The stepper never sums
+H's series at t_J, so that cancellation is not in its error. Its own error on H is measured below.
+
+### Quantities
+
+Each is log10 relative to max over θ of |Y_f(t_J)|, the largest over U, V, Q, X, c and G unless a field is named.
+
+- m_0: b_0 H(t_J). The series gives −38.34 (U) at D 1e3, a = 2 (`hj_D1000.log`).
+- eps_b0(P): b_0's relative error in a series run at P bits. It is `ampl.py cmp` at order N against the reference:
+  the largest over U, V, X, c and G of max_θ |Δy_N| over max_θ |y_N|. Since b_0 = y_N/(1 + a)^N, this is b_0's error.
+- f_P: mpmath rounds to P bits, and the lanes' arithmetic rounds more loosely. The factors are dd 4 (106 bits against
+  2^-104), qd 16 (213 against 2^-209) and od 128 (425 against 2^-418). Every verdict applies f_P, and it is reported.
+- g: the stepper's solution of the homogeneous equation from g(t_0) = b_0 H(t_0) = W*(t_0) − W*_k0(t_0). W*_k0 is the
+  split of the κ = 0 hooked series. m_0^step is |g(t_J)|.
+- floor: the 212-bit stepper's error at the join against the exact split. It is −86.67 at D 1e3.
+- carry(P) = m_0^step + log10(f_P eps_b0(P) + 10^(floor − m_0^step)). This is b_0's share of the join error, from the
+  series' rounding and the stepper's.
+- J(P): the horizon element's join error, end to end. The P-bit series gives A_0,P, the start W*_P(t_0) and the
+  forcing. W_P is stepped at 212 bits, and Y_P(t_J) = A_0,P(t_J) + W_P(t_J) is compared with the reference's
+  A_0(t_J) + W*(t_J). A_0's part and W's part are reported beside it.
+
+### Criteria
+
+- K1, t5's bar: carry(P) ≤ −64.
+- K2, end to end: J(P) + log10 f_P ≤ −64.
+- K3, H through the stepper against H's series: |m_0^step − m_0| ≤ 0.5. This runs at D 1e3 only, where the hooked
+  series reaches t_J. The relative difference between g(t_J) and the series' b_0 H(t_J) is reported. The series'
+  tail at t_J limits it from below: h_join's R1 is 0.23 decades over its bar in U.
+- The precision stated for a D is the lower of qd and od that passes K1 and K2 there. If neither passes, the verdict
+  at that D is BAD.
+
+### Controls
+
+- C1, a planted b_0 error along H. Three more variants start from W*(t_0) + ε g(t_0), for ε = 1e-10, 1e-20 and
+  1e-30, on the full equation at 212 bits, in the same lockstep.
+  - Each move at the join must lie within 0.5 decades of log10 ε + m_0^step, wherever that is at least floor + 4.
+  - K1 applied to a plant (its move ≤ −64) must fail for every ε with log10 ε + m_0^step ≥ −61, and pass for every ε
+    with log10 ε + m_0^step ≤ −67.
+  - At D 1e3 the predicted moves are −48.34, −58.34 and −68.34. The first two must fire, and the third must not.
+  - If a plant misses its prediction or fires wrongly, the carry measure is void at that D.
+- C2, a precision too low: the 106-bit (dd model) series must fail K1. If it passes, the measure does not resolve
+  the series' error, and the verdict is void.
+- The cmp control (`--mutate=scale` fires at order K and `--mutate=scale_km1` does not) ran at D 1e3 and 2000 above.
+  It runs again on each new cmp.
+
+### Runs
+
+Runs use one heavy lane beside jobF6 at nice 10, and evaluations run at nice 15.
+
+D 1e3 pilot, a = 2, state `D1000.npz`, `--hmob=2`:
+- Series at 106, 213 and 425 bits to K = N + 100 = 599 (`ampl.py run`). The start needs only the split's first
+  orders at t_0. The last term used at t_0 must be at most 1e-100 of the start, or K is raised.
+- `ampl.py cmp` of each against `fam_D1000_a2_b1302.npz` at order N gives eps_b0(P).
+- The reference stepper run, `a1_step.py run fam_D1000_a2_b1302.npz ... --lin=1`, carries more variants: g at 212 and
+  160 bits, the C1 plants, and homogeneous variants d_P from W*_P(t_0) − W*(t_0) for each P. It saves the join values.
+- A stepper run on each P-bit series (`--lin=1 --e1gate=0`), saving its join values, gives J(P). Its E1 at t_J is
+  against its own unconverged split, so it is reported, not judged, and rc 1 is expected.
+
+A decomposition rule for D 2000, fixed now: J_dec(P) = |ΔA_0,P(t_J) + d_P(t_J)|, from the reference run alone. It
+leaves out the change of the forcing by A_0's rounding. If J_dec(P) agrees with J(P) at D 1e3 within 0.5 decades, or
+both are ≤ −70, D 2000 uses J_dec. Otherwise D 2000 needs a stepper run for each P.
+
+D 2000, a = 2, after the pilot:
+- Series at 106, 213 and 425 bits to K = N + 100 = 1099. The κ = 0 hooked series at 641 bits to K 1099.
+- The hooked run is compared with the 2601-bit reference at order N − 1, where the hook has not acted. Its
+  difference there must be at most 1e-20, since g serves only for m_0^step and the plants.
+- The reference stepper run on `fam_D2000_a2_b2601.npz` (jobF6) with `--lin=1` carries the same variants. It gives
+  E1–E4 and the loss for the trend beside J2's fit (t5's item 3), and K1, C1 and J_dec.
+- K3 is not available at D 2000, since the hooked run does not reach t_J.
+
+### Prediction, not a criterion
+
+The growth runs above give order-N growths at D 1e3 of at least 35 decades at a = 1 (110 bits, saturated) and 14.09
+at a = 8 (106 bits). At a = 8 the growth rises to 30.34 at D 2000. Take a = 2's as about 30 decades at D 1e3, doubling
+at D 2000. Then at D 1e3 qd's carry is about −71 and passes, and
+dd's is about −40 and fails. At D 2000 qd fails (eps_b0 about 1e-3), and od's carry is about m_0(2000) − 66, which
+passes. So the expected answer is qd at D 1e3 and od at D 2000.
