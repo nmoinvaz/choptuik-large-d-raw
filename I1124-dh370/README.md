@@ -266,7 +266,7 @@ A rehearsal of #1132's rebase onto `wip/i1119-cuts` (`0592044d`, on the base's t
 and the commit and tree hashes were checked there. These rows stand for the merged tree only if its tree hash is the same; otherwise they are rerun.
 
 Built as `build_md54` was (`i1124-build-reh`, 4 jobs, LTO off, 16 codegen units, `target-cpu=native`, ISA `avx2`): 26 min 55 s wall at load 10 to 12 (the md54 build
-took 14 min 37 s at lower load), peak RSS 3947 MiB, `multidouble 5.4.0`, `multishoot 4.1.0`, `multisolver 0.2.2` from the registry, wheel sha256 `8490d067f7cfd633 ..`.
+took 14 min 37 s at lower load), peak RSS 3946 MiB, `multidouble 5.4.0`, `multishoot 4.1.0`, `multisolver 0.2.2` from the registry, wheel sha256 `8490d067f7cfd633 ..`.
 
 `tools/chain_bits_reh.sh` (unit `i1124-chain-reh`) is `chain_bits_md54.sh` on `site_reh`: the same two states, `HP_TEAM=1` then `HP_TEAM=0`, `residual_s` od and qd and the
 qd Jacobian's horizon rows at 6 columns, each clean and with the one-ulp control, at 4 threads (t53's job and two corona jobs were beside them).
@@ -279,7 +279,7 @@ qd Jacobian's horizon rows at 6 columns, each clean and with the one-ulp control
 
 | run | wall | user CPU | sys CPU | peak RSS | load (1 min), mean of samples |
 |---|---|---|---|---|---|
-| `HP_TEAM=1` | 15:26 | 3940 s | 6.8 s | 1564 MiB | 11.3 (31) |
+| `HP_TEAM=1` | 15:26 | 3940 s | 6.8 s | 1568 MiB | 11.3 (31) |
 | `HP_TEAM=0` | 17:15 | 3790 s | 20.4 s | 1481 MiB | 11.3 (35) |
 
 The peak RSS is about 700 MiB below the md54 rows' (2236 MiB): t53's two-slot rings. Not a speed comparison: 4 threads at load 11.
