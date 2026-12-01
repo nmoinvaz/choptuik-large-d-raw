@@ -20,3 +20,8 @@ release_ls from h13_M48_ph.npz: D 50000, Delta 1.6441012394726118074923455610928
     h13 outer 1 trial lam 1: inner converged in 4 steps (|F| 4.76e-65), target |F| 5.62e-50 against 4.56e-39 (60449 s)
   h13 outer 1: target |F| 4.56e-39 -> 5.62e-50, harmonic-13 step 1.72e-09 (full step's dDelta +1.09e-14), lam 1, Delta 1.644101239472611795917714743876288536757 (60449.0 s)
     h13 outer 2 (qq Jacobian) starts 14:45:39 UTC, predicted end 07:33 UTC (60449 s, the last qq outer step)
+    nk: preconditioner formed (GCR at 25 products, |r|/|b| 6.6e-12; kfreeze 13, h13 outer 2 target): Jacobian 8180.49 s, QDLu 0.25 s
+    nk h13 outer 2 target: 2 products, |r|/|b| 1.6e-32, 22620.87 s (refreshed)
+    h13 outer 2: target |F| 5.62e-50, harmonic-13 step 3.15e-16 (22889 s)
+    h13 outer 2: target |F| 5.62e-50 is below --tol, but the step's dDelta +1.49e-21 is above --ddelta 1e-25: the step is taken
+    nk h13 outer 2 lam 1 inner it 0: |F| 4.32e-16 -> 9.20e-32, 3 products, |dz| 4.4e-16, lam 1, 1876.6 s
