@@ -2014,3 +2014,35 @@ has not converged. `carry/a0norm_D{1000,2000}.log` (`a0_norm.py`, side numbers, 
 So at D 2000 the truncated W* sets U's normalization, 1.6 decades above |A_0,U|. D 2000's loss may be understated by up
 to 1.6 decades, which does not change its verdict (od passes by about 57 decades). The drop of the loss from about 5
 to about 2.7 decades is not a trend until a0_loss runs against the K 1899 reference from dh370.
+
+#### b_0's carry at D 1e3: result, and the D 2000 series compares (written 2026-12-01 19:43 UTC)
+
+jobC6 (`runs_c.txt`, 12:16:07–13:01:16): the 425-, 106- and 213-bit steppers (each rc 1, expected: E1 on the
+unconverged split), then `carry_join.py` (`carry/carry_D1000.{log,json}`), rc 0, and its controls, rc 0. Decades
+relative to max_θ |Y_f(t_J)|; floor −86.67, m_0^step −25.99:
+
+| P | carry | K1 (≤ −64) | J (A_0, W) | J + log10 f_P | K2 (≤ −64) |
+|---|---|---|---|---|---|
+| 106 | −27.57 | FAIL | −26.09 (−26.71, −26.13) | −25.49 | FAIL |
+| 213 | −60.54 | FAIL | −59.34 (−59.34, −59.60) | −58.14 | FAIL |
+| 425 | −86.67 | pass | −86.67 (−122.89, −86.67) | −84.56 | pass |
+
+- C1 (plants 1e-10, 1e-20, 1e-30 move by m_0^step − 10, −20, −30): PASS. C2 (106 bits fails K1): PASS. The
+  decomposition holds at every P.
+- Verdict: **od at D 1e3.** qd fails K1 by 3.46 decades and K2 by 5.86; its A_0 part alone fails K2
+  (−58.14, previous section).
+- Controls: `--mutate=dd` fired (every P fails, verdict BAD); `--mutate=plant` fired (C1 FAILED).
+- The 425-bit carry sits on the stepper's floor (−86.67), so od's margin is at least 22.67 decades under K1.
+
+jobC3b's D 2000 compares at K 999 against `fam_D2000_a2_b2601` (`carry/cmp_D2000_a2_b{425,106}_K999*.log`):
+
+| series | largest relative difference at K 999 | growth | scale control | km1 control |
+|---|---|---|---|---|
+| 425 bits | 3.436e-90 | 2.977e+38 | fired, rc 0 | not fired, rc 0 |
+| 106 bits | 6.382e+05 | 5.178e+37 | did not fire, rc 1 | not fired, rc 0 |
+
+A discrepancy, not fixed: the 106-bit scale control failed. Its criterion (every field reads d/m = 1 within 1%) assumes
+d0 ≪ 1. At D 2000 the 106-bit series is wholly lost by order 999 (d0 6.382e+05), so a relative plant m reads
+d/m ≈ d0 (U 6.4e5, c 1.9e3), not 1. The control cannot judge a series whose difference already exceeds 1. The 106-bit
+series is C2's failing control, so its loss is the expected result; the 425-bit series, which the verdict uses, passes
+both controls.
