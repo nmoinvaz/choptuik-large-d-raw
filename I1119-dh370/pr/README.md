@@ -15,6 +15,7 @@ Every run below is one process at a time, nice 10, on a machine that other jobs 
 | the same with `--mutate=kappa` (`jets2/`) | 28 of 28 differ: the control fires (exit 1 is the expected result) |
 | `cols_in_flight_check.py S13.npz 300 4`, 2 and 4 parts | every C (1, 2, 4, 8, 33, 34) PASS; controls (mutate 58) differ: PASS |
 | the same, 8 parts, C = 1 | PASS |
+| `cols_in_flight_check.py` again, whole (`cols2/`, 02:34 to 06:05 UTC) | PASS (exit 0), 23 PASS lines, 0 FAIL: 2, 4 and 8 parts, every C, controls, refusals |
 | `tangents_check.py S13.npz 120 4`, `PARTS=2,4` | PASS (exit 0) |
 | `tangents_check.py S13.npz 30 4`, `PARTS=8` | PASS (exit 0): n = 2 bitwise, control differs, 2 columns in flight, 3 tangents refused |
 
@@ -23,7 +24,7 @@ Every run below is one process at a time, nice 10, on a machine that other jobs 
   `710ec9904d60d5ac`) and 12 of 28 outputs differed. M = 48 and 64 were bit-identical. The second pass (`jets2/`) has the file beside
   the reference, as the check expects, and passes 28 of 28.
 - `cols_in_flight_check` was stopped by hand after its first 8-part line (`stopped_by_hand.txt`, exit 143 in `exits.txt`): at this
-  machine's load each 8-part run takes about 25 min. The whole check is rerun after the rows above (`cols2/`).
+  machine's load each 8-part run takes about 25 min. The whole check was rerun after the rows above (`cols2/`) and passes.
 
 ## Long-pair rows (`long/`, `d50k/`, scripts `scripts/long_row.sh`, `probe_row.sh`, `d50k_row.sh`)
 
