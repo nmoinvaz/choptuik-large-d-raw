@@ -1,0 +1,20 @@
+families('m'), ('0'), ('p') in 162.9 s; their labels: {'m': ['1', 'nu - 2'], '0': ['-1', '1', 'nu'], 'p': ['-1', 'nu + 2']}
+part 1: PASS  504 points; largest relative differences to tail() (transcription, p(P_R + iP_I)/(K₀Pr), norm identity), bound 1e-30: m2 1.52e-39 2.37e-39 2.02e-39; m0 1.17e-40 1.56e-40 4.26e-40; z1 4.91e-41 6.73e-41 1.07e-40; z0 4.47e-41 6.16e-41 8.6e-41; p2 5.24e-41 7.78e-41 1.35e-40; p1 4.37e-41 7.08e-41 8.52e-41
+  m2: max over ν = 3..400 0.4735880 at ν = 400, j = inf; region max 0.4777670 at s = 0.00000, u = 0.00000; S 0.56383
+  m0: max over ν = 3..400 0.9039395 at ν = 400, j = inf; region max 0.9130452 at s = 0.00000, u = 0.00000; S 0.92291
+  z1: max over ν = 3..400 1.0108132 at ν = 3, j = inf; region max 1.0108132 at s = 0.33333, u = 0.00000; S 1.0454
+  z0: max over ν = 3..400 0.9188072 at ν = 3, j = inf; region max 0.9188072 at s = 0.33333, u = 0.00000; S 0.953
+  p2: max over ν = 3..400 1.0472282 at ν = 3, j = inf; region max 1.0472282 at s = 0.33333, u = 0.00000; S 1.1776
+  p1: max over ν = 3..400 2.5757156 at ν = 3, j = inf; region max 2.5757156 at s = 0.33333, u = 0.00000; S 2.6324
+part 2: PASS  every family's scan ≤ its S (1.1 s)
+  m2: 28-grid passes, (n − 4)-grid first failing row 23 (expected 23), bad with S′ True, with S False
+  m0: 12-grid passes, (n − 4)-grid first failing row 0 (expected 0), bad with S′ True, with S False
+  z1: 32-grid passes, (n − 4)-grid first failing row 28 (expected 28), bad with S′ True, with S False
+  z0: 20-grid passes, (n − 4)-grid first failing row 14 (expected 14), bad with S′ True, with S False
+  p2: 16-grid passes, (n − 4)-grid first failing row 12 (expected 12), bad with S′ True, with S False
+  p1: 60-grid passes, (n − 4)-grid first failing row 56 (expected 56), bad with S′ True, with S False
+part 3: PASS  z1's 29 × 29 grid: first failing row 28 (28 required) (6.5 s)
+part 4: PASS  267 of 267 mutated statements false at their points, each true statement holding; tested names = the files' 267 breaks: True
+ω = 3.82213589362; S′ controls j²|C|/ν^d: m2 0.47608983, m0 0.90939406, z1 1.0108126, z0 0.91880694, p2 1.047223, p1 2.5757152
+all parts pass 
+exit 0

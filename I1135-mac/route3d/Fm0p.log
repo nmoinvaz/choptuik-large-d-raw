@@ -1,0 +1,56 @@
+type checking took 1.21s
+type checking took 2.37s
+type checking took 3.35s
+type checking took 4.38s
+type checking took 5.43s
+type checking took 6.46s
+type checking took 7.78s
+type checking took 9.28s
+type checking took 10.6s
+type checking took 11.7s
+type checking took 12.9s
+type checking took 14s
+type checking took 15.2s
+scratch1135/route3d/Fm0p.lean:166:38: error: unsolved goals
+nu j : ℕ
+p : ℝ
+hnu : 3 ≤ nu
+hjn : 2 * nu ≤ j
+hnu' : 3 ≤ ↑nu
+hjn' : 2 * ↑nu ≤ ↑j
+hj : 2 < ↑j
+hj0 : 0 < ↑j
+hn0 : 0 < ↑nu
+⊢ ?m.151 < 382213 / 100000
+scratch1135/route3d/Fm0p.lean:166:51: error: Ambiguous term
+  ω_ge
+Possible interpretations:
+  Route3Sup.ω_ge : 38221 / 10000 ≤ ω
+  
+  Route3.ω_ge : 382213 / 100000 ≤ ω
+cumulative profiling times:
+	attribute application 1.41ms
+	compilation (IR) 1.14ms
+	compilation (LCNF base) 28.2ms
+	compilation (LCNF impure) 6.68ms
+	compilation (LCNF mono) 15.5ms
+	congr simp thm 10.4ms
+	elaboration 445ms
+	fix level params 13.5ms
+	instantiate metavars 18.6ms
+	interpretation 0.157ms
+	let-to-have transformation 0.465ms
+	linting 667ms
+	module linting 0.00258ms
+	norm_num 386ms
+	overlappingInstancesLinter 27.2ms
+	parsing 15.5ms
+	process pre-definitions 120ms
+	ring 647ms
+	share common exprs 357ms
+	simp 658ms
+	tactic execution 1.51s
+	tacticAnalysis 77.5ms
+	type checking 105s
+	typeclass inference 1.3s
+LEAN_NUM_THREADS=2 nice -n 10 lake env lean scratch1135/route3d/Fm0p.lean  22.79s user 10.45s system 66% cpu 49.863 total
