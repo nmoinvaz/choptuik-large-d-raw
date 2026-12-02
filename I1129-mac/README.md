@@ -2573,3 +2573,65 @@ scales K's Delta column by 1 + 1e-3 and must fail B0.
 **Runs.** Heavy jobs run at nice 10, at most 2 at once beside main; the B0 and R checks run at nice 15. Log:
 `runs_b.txt`, files `planted/basin/`. D 2000 waits for the D 250 pilot's timings, with J_full's cost at D 1e3 scaled by
 (N/499)² as the forecast. If the forecast is over 8 h, I ask t5 first.
+
+### Held item (written 2026-12-02 01:58 UTC, before any run of it)
+
+t5's order (after the 1e-21 verdict): before the basin item, the planted D 1e3 solve with the near-null directions
+held. Option (a): p1's top harmonics above a cut held at their planted values and released in stages, as
+`release_ls` releases; Newton with a fresh K per step. Pass: the planted Delta to 1e-25, from 1e-17 (a ladder fit's
+accuracy) and from 1e-10; steps and cost per step reported. Control: the same with nothing held must fail, as the
+chord did. Then the basin at D 250 and 2000 under the same holding. Option (b), the freeze projector on the directions
+with σ below a bar, is not run unless (a) fails.
+
+**Why holding.** The 1e-21 runs' step 0 moved p1's top free harmonics, k = 31, 29, 27, 25 (`s2/h21/hstep.log`), and
+F's curvature along that move threw Delta out at step 1.
+
+**The hold.** It uses hp's kfreeze: the solver with kfreeze c reads the horizon block's p rows as Π_low(p mismatch) +
+Π_high p1, with Π_low the projector onto p1's odd harmonics k ≤ c. The planted residual of stage c is
+F_p⁽ᶜ⁾(z) = F⁽ᶜ⁾(z) − F⁽ᶜ⁾(z0). Its rows above c read Π_high(p1 − p1(z0)), so p1's harmonics above c are held at
+their planted values. This is `form_s.HeldS`'s offset with z0's own high harmonics as the held field. Harmonics 33 and
+up stay held in every stage, as in the planted system (kfreeze 31).
+
+**Stages.** Stage 0 has c = 13, hp's held system at D 1e3 (`release_ls`'s kmax 13). Then c = 15, 17, ..., 31, one
+harmonic per stage, as `release_ls` releases one harmonic at a time. Each stage starts where the last one ended. The
+last stage, c = 31, is the planted system of step 2. Stages run by full Newton on the stage's system, not by
+release_ls's split into outer and inner solves. The split is there for held values that are off, and here they are
+exact. So the stages after the first test that each release leaves the root where it is; they do not test that a
+release corrects a held value that is off. That is release_ls's case, with held values from a fit, and a planted run
+with offset held values would test it.
+
+**Newton.** Each iterate gets a fresh J⁽ᶜ⁾ = jacobian_s of hp's full solver (ks 1517, a 8, as in step 2) at the
+iterate. J is in double-double (two parts), as `release_ls` forms it with the Moebius horizon. It is inverted at 640
+bits, and F is formed in octo-double and summed at 1024 bits. The step is damped: λ is halved from 1 while the natural
+monotonicity test fails (|J⁻¹F(z + λd)| > (1 − λ/2)|J⁻¹F(z)|, with the current J), as in the basin item's (b).
+A trial point where hp's residual raises ValueError counts as a failed test. If λ goes below 2⁻³⁰, the run stops as
+failed.
+
+**Stage stop.** A stage ends when (i) |Delta − Delta0| ≤ 1e-25, (ii) gain⁽ᶜ⁾·max|F_p⁽ᶜ⁾| ≤ 1e-27, and (iii) the
+pending step's Delta part is ≤ 1e-25. The gain is Σ|J⁻ᵀe_Delta| of the stage's J. A stage also ends by the floor rule
+(an accepted step that cut max|F_p| by less than 10×, with (i)-(iii) unmet at the new iterate), by the out rule (a
+pending step whose Delta part exceeds 1e-6), or after 8 steps. The first floor stop of a run with J in double-double
+does not end it: the stage goes on from that iterate with J in quad-double (four parts) and 8 more steps at most, and
+that is reported. Any other stop than (i)-(iii) ends the run as failed.
+
+**Pass (each start).** The last stage (c = 31) meets (i)-(iii). Starts: Delta0 + 1e-17 and Delta0 + 1e-10, the other
+coordinates at z0. Cap: 12 hours per start. Reported per step: the stage, λ, Delta − Delta0, max|F_p|, the pending
+Delta part, the largest move in p1's harmonics above and below c (`hstep.py`'s transform), J's time and F's time.
+
+**Control (must fail).** The same Newton with nothing extra held (c = 31 from the first step), from Delta0 + 1e-17.
+It must not meet (i)-(iii) within 8 steps. If it passes, damping alone (or a fresh J) is what fixes the start, not
+holding. That is a finding, and it stops the run for t5's word.
+
+**Checks before the runs (each can fail).**
+- H0, the hold: at `s2/h21/main_it1.npz`, whose p1 moved in harmonics 25-31, F_p⁽¹³⁾'s horizon p rows equal
+  Π_high⁽¹³⁾(p1 − p1(z0)) in harmonics 15-47, to 1e-30 relative to its largest harmonic. The transform is
+  `hstep.py`'s, which shares no code with hp's projector. Control: F_p⁽³¹⁾'s rows must differ from it in harmonics 15-31
+  by more than 1e-6 relative.
+- H1, the Jacobian: J⁽³¹⁾ in two parts at z0 equals basin.py's J_full (`basin/Kfull_D1000.npz`, eight parts, checked
+  by B1 against kmat's K) to 1e-30 per entry, relative to the entry's column. Control: J⁽¹³⁾ must differ from J_full
+  in the horizon p rows by more than 1e-6. H1 also prints each J's Delta gain at z0, J⁽¹³⁾'s against J⁽³¹⁾'s, as a
+  diagnostic (no bar): whether holding removes the near-null directions shows there first.
+- If H1 fails, J is formed in four parts throughout, and H1 is rerun with --parts=4 before the runs.
+
+**Order.** H0 and H1, then the control from 1e-17 (the cheapest discriminator), then the starts from 1e-17 and from
+1e-10. The tool is `held.py` (modes h0, h1, run). The log is `runs_h.txt`, and the runs go in `planted/held/`.

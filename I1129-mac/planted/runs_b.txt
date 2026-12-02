@@ -1,0 +1,13 @@
+join_start_D250_zJ0.5 rc 0 2026-12-02 01:36
+join_start_D250_zJ0.5_mut_steps rc 0 2026-12-02 01:36 (control did not fire: n is 1 at D 250, so --mutate=steps, n = 2, is no mutation there)
+join_start_D250_zJ0.5_mut_kt4 rc 1 2026-12-02 01:36 (control fired: order 4, 6.3e-14 against the 1e-60 criterion)
+trunc_D250 rc 1 2026-12-02 01:37
+b0_D1000_it0 rc 0 2026-12-02 01:40
+b0_D1000_it0_kcol rc 1 2026-12-02 01:40
+trunc_D250_ks600 rc 1 2026-12-02 01:40
+trunc_D250_ks900 rc 0 2026-12-02 01:42
+b0_D1000_it0_kcol rc 1 above was a crash at import, not the control: a1_step.py asserts --mutate in ('', eq, seed); basin.py's option renamed --bmut; rerun follows 2026-12-02 01:43
+jobP250 stopped at trunc_D250 (ks 377: 3.425e-41 against 1e-70, as it must); ks 600 4.995e-63 FAIL, ks 900 2.451e-92 PASS; the D 250 runs use --ksf=900 (jobP250b) 2026-12-02 01:43
+b0_D1000_it0_kcol rc 0 2026-12-02 01:50 (rc 0 means the control fired)
+jobP250b stopped before its kfull_D250 began (it waited for h21_main): t5 deferred the basin item behind the held item 2026-12-02 01:53
+jtime_D1000_ks1517 rc 0 2026-12-02 01:55

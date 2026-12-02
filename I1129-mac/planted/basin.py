@@ -2,10 +2,12 @@
 hp's full form-S system F(ks_f, a 8), planted at the start z0: F_p(z) = F(z) - F(z0). F summed at 1024 bits, K^-1 at
 640 (planted_s2's BC and BK). ks_f defaults to ceil(1517 N/499); kfreeze to the start's meta.
 Usage (from this folder):
-  basin.py b0 START.npz K.npz ITER.npz JSONL [--it=0] [--mutate=kcol]
+  basin.py b0 START.npz K.npz ITER.npz JSONL [--it=0] [--bmut=kcol]
       Check B0: the chord step's Delta at ITER against next_dDelta of record --it of JSONL, bar 1e-6 relative.
-      --mutate=kcol scales K's Delta column by 1 + 1e-3 and must fail. Exit 0 iff the check (or the control) does
-      what it must.
+      --bmut=kcol scales K's Delta column by 1 + 1e-3 and must fail. It scales each double part in float64, which
+      also moves the column by about 6e-17 of its size off the scaling (kcolcheck.py). --bmut=kcolx scales the
+      column exactly (at 640 bits, then split into eight parts): the step's Delta must come out as the record's
+      divided by 1.001, relative 9.99e-4. Exit 0 iff the check (or the control) does what it must.
   basin.py kfull START.npz OUT.npz
       J_full(z0) from jacobian_s on the full solver, saved in kmat's format (eight parts, no B columns).
   basin.py b1 START.npz KFULL.npz K.npz ITER.npz
@@ -20,7 +22,7 @@ Usage (from this folder):
   basin.py newton START.npz --h0=H [--steps=30] [--hours=12] [--tag=T] [--bdir=DIR]
       Damped Newton, a fresh J_full at every iterate; lambda halved from 1 while the natural monotonicity test fails
       (|J^-1 F_p(z + lambda d)| > (1 - lambda/2)|d|, the current J). Fails below lambda 2^-30. Exit 0 iff both bars.
-  basin.py rcheck START.npz K.npz ITER.npz [--mutate=colonly]
+  basin.py rcheck START.npz K.npz ITER.npz [--bmut=colonly]
       Check R: the chord step with Delta's column of K and Delta itself scaled by 2^40 equals the unscaled step to
       1e-30 relative; colonly scales the column only and must differ by more than 1e-6."""
 import sys
@@ -30,7 +32,7 @@ import math
 import time
 
 import numpy as np
-from flint import arb_mat, ctx
+from flint import arb, arb_mat, ctx
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import planted_s2 as q  # noqa: E402
@@ -81,7 +83,7 @@ def jac(s, z):
 def mode_b0(path, kpath, ip, jp):
     z0, mt, M, L, D, N, ksf = start(path)
     head("b0", path, mt, ksf, N)
-    mut = opt("mutate", "")
+    mut = opt("bmut", "")
     Kf = dict(np.load(kpath))
     if mut == "kcol":
         Kf["JA"] = Kf["JA"].copy()
@@ -90,6 +92,21 @@ def mode_b0(path, kpath, ip, jp):
         cols = [int(c) for c in Kf["cols"]]
         if L - 1 in cols:
             Kf["B"][:, :, cols.index(L - 1)] *= 1 + 1e-3
+    if mut == "kcolx":
+        ctx.prec = q.BK
+        cols = [int(c) for c in Kf["cols"]]
+        JA, Bm = Kf["JA"].copy(), Kf["B"].copy()
+        v = []
+        for i in range(L):
+            x = sum((arb(float(JA[p, i, L - 1])) for p in range(JA.shape[0])), arb(0))
+            if L - 1 in cols:
+                x += sum((arb(float(Bm[p, i, cols.index(L - 1)])) for p in range(Bm.shape[0])), arb(0))
+            v.append(x * arb(1001) / 1000)
+        assert JA.shape[0] == 8
+        JA[:, :, L - 1] = np.array(q.to_parts(v, L))
+        if L - 1 in cols:
+            Bm[:, :, cols.index(L - 1)] = 0
+        Kf["JA"], Kf["B"] = JA, Bm
     Ki, gain, _ = q.kinv(Kf, L)
     sF = q.solver(mt, D, ksf, q.AF)
     t0 = time.time()
@@ -102,6 +119,10 @@ def mode_b0(path, kpath, ip, jp):
     ok = rel <= B_BAR
     print(f"B0 at {os.path.basename(ip)}: step's Delta {got:+.12e}; record {ref:+.12e}; relative {rel:.2e} (bar "
           f"{B_BAR:g}): {'PASS' if ok else 'FAIL'}; {time.time() - t0:.0f} s", flush=True)
+    if mut == "kcolx":
+        print(f"mutation kcolx: {'fired' if not ok else 'did not fire'}; the step's Delta over the record's "
+              f"{got / ref:.12f} (exact scaling predicts 1/1.001 = {1 / 1.001:.12f})", flush=True)
+        return 0 if not ok else 1
     if mut:
         print(f"mutation {mut}: {'did not fire' if ok else 'fired'}", flush=True)
         return 1 if ok else 0
@@ -306,7 +327,7 @@ def mode_newton(path):
 def mode_rcheck(path, kpath, ip):
     z0, mt, M, L, D, N, ksf = start(path)
     head("rcheck", path, mt, ksf, N)
-    mut = opt("mutate", "")
+    mut = opt("bmut", "")
     s = 2.0 ** 40
     Kf = np.load(kpath)
     Ki, _, _ = q.kinv(Kf, L)
