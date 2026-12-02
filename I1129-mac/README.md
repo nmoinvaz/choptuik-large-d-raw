@@ -2717,3 +2717,104 @@ hstep.py's transform. From iterate 1 on, p1 stays 3.6-4.2e-17 from z0, largest i
 and jobH4.sh started `held_h1e-17` (J in 2 parts, as written) before H1, in the lane the control freed. If H1 fails,
 that run is stopped and rerun with 4 parts. The verdicts are read in the written order. `runs_h.txt` also holds the
 decisive H run's lines of 2026-12-01, above a separator line.
+
+### Held item: the near-null spectrum of J⁽ᶜ⁾ (written 2026-12-02 05:15 UTC)
+
+**Holding above c moves the near-null direction to the top free harmonic.** `jc_spectrum.py` builds J⁽ᶜ⁾ from the
+stored J⁽³¹⁾ of `s2/K_D1000.npz` (8 parts + B) at z0, as J⁽ᶜ⁾[R, :] = Π_low⁽ᶜ⁾ J⁽³¹⁾[R, :] + Π_high⁽ᶜ⁾ E_p1 on the horizon
+p rows R = 144-191, and gives each c's Delta gain and smallest singular values (subspace iteration on K⁻¹K⁻ᵀ at 640
+bits). Its check, the c = 31 identity, holds to 5.598e-120 relative (bar 1e-100). Its controls fire: harmonic 31 dropped
+from Π_low⁽³¹⁾ gives 0.339, the rows one block early give 0.345 (each must exceed 1e-6). The control first written (Π_low
+plus harmonic 33) cannot fire, since it equals J⁽³¹⁾ for every c′ ≥ 31; it was replaced before the spectrum runs and its
+log kept (`held/jc_spectrum_ctl_proj33.log`).
+
+| c | Delta gain | smallest σ | the smallest σ's vector: largest p1 harmonics |
+|---|---|---|---|
+| 1 | 3.768e11 | 3.274e-11, 2.165e-10 | Delta −0.989 |
+| 3 | 4.349e13 | 2.261e-14, 2.262e-14 | k3 |
+| 5 | 7.475e16 | 9.698e-19, 9.700e-19 | k5 |
+| 7 | 2.360e20 | 2.449e-23, 2.449e-23 | k7 |
+| 9 | 9.172e23 | 5.105e-28, 5.105e-28 | k9 |
+| 11 | 3.807e27 | 9.816e-33, 9.816e-33 | k11 |
+| 13 | 9.127e29 | 2.579e-36, 3.194e-36 | k13 |
+| 15 | 4.833e30 | 2.910e-37, 6.498e-37 | k15, k13 |
+| 17 | 1.442e30 | 6.411e-37, 8.861e-37 | k17, k15 |
+| 19 | 3.680e30 | 7.667e-38, 1.401e-37 | k19, k17 |
+| 21 | 2.172e31 | 6.577e-39, 4.836e-38 | k21, k19 |
+| 23 | 2.576e30 | 4.809e-38, 6.714e-38 | k23, k21 |
+| 25 | 2.099e30 | 2.955e-38, 3.781e-38 | k25, k23 |
+| 27 | 3.984e30 | 2.961e-39, 1.302e-38 | k27, k25 |
+| 29 | 2.437e30 | 4.711e-39, 9.878e-39 | k29, k27 |
+| 31 | 2.273e30 | 4.044e-39, 5.447e-39 | k31, k29, k27 |
+
+Each p1 harmonic k ≤ 11 adds a pair of singular values, 4.3-4.7 decades below the last pair. From c = 13 on the
+smallest pair is 3e-39 to 3e-36 and the Delta gain 9e29 to 2e31 at every c: J⁽ᶜ⁾ is as near-singular as J⁽³¹⁾. The
+logs are `held/jc_spectrum_K_D1000.log` (c 13-31), `held/jc_spectrum_c13_k8.log` and `held/jc_spectrum_c1-11.log`.
+
+**At c = 31, the 20 smallest singular values are p1's harmonics 13-31, two per harmonic, below a gap of 3 decades.**
+`nearnull.py --k=26 --its=36` (`held/nearnull_K_D1000_k26.log`; its rank-1 plant at σ 1e-50 is recovered to 1e-120,
+`held/nearnull_K_D1000_rank1.log`):
+
+| vectors | σ | largest p1 harmonics | Delta component |
+|---|---|---|---|
+| v1-v20 | 4.044e-39 to 8.711e-36 | 13-31 (v1 k31, v20 k13) | 5.5e-11 to 1.38e-7 in size |
+| v21, v22 | 1.0042e-32 | k11 | −2.58e-6, +1.58e-6 |
+| v23, v24 | 5.2229e-28 | k9 | +3.43e-5, +1.61e-5 |
+| v25, v26 | 2.5053e-23 | k7 | +4.51e-5, −4.66e-4 |
+
+Each vector is 0.24-0.34 in p1, 1e-2 to 1e-1 in node p and m. The ratio σ21/σ20 is 1153. The sum of v1-v20's Delta
+components squared is 5.515e-14 (`held/z0_harm.py`, `held/z0_harm_D1000.log`).
+
+**z0's p1 has no harmonics above 21.** Its odd harmonics fall from 8.65e-2 (k1) to 1.05e-13 (k21), about 1.2 decades
+per step of 2; k23-k47 are 3e-62 to 1.1e-61, zero to od rounding (`held/z0_harm_D1000.log`).
+
+**Prediction for (a) as written.** Stage 13 has σ_min 2.6e-36 and Delta gain 9.1e29, so it is expected to fail as the
+nothing-held control did. `held_h1e-17` met the floor at stage 13's iterate 2 in 2 parts (max|F_p| rose 4.5×) and goes on
+in 4 parts. `held_h1e-10` runs only if `held_h1e-17` passes.
+
+### Held item, option (b): the freeze projector (written 2026-12-02 05:15 UTC, before any run of it)
+
+t5's order: the planted D 1e3 solve with the freeze projector on the directions with σ below a bar, Newton with a fresh
+K per step; pass is the planted Delta to 1e-25 from Delta0 + 1e-17 and from Delta0 + 1e-10, with steps and cost per
+step; the control with nothing held must fail as today.
+
+**Method (`freeze.py`).** The system is hp's full form-S system at the start's kfreeze 31 (ks_f, a 8), and the planted
+residual F_p(z) = F(z) − F(z0), as in `held.py`. At each iterate:
+
+1. K is J in 4 parts at z (the 2-part J does not resolve σ near 1e-36, held item's control), K⁻¹ at 640 bits.
+2. V is the right singular vectors of K with σ below the bar 1e-34: subspace iteration on K⁻¹K⁻ᵀ (k 24, 12 iterations)
+   and a Rayleigh-Ritz step at 150 digits. The run stops (fails) if σ_{n+1}/σ_n < 1e2 at the bar or n > 22.
+3. P = I − VVᵀ, U = orth(KV), and the step is d = −P K⁻¹ F_p, damped as in `held.py`. d is the Newton step of the
+   frozen system: d ⊥ V and (I − UUᵀ)(F_p + K d) = 0, for any V.
+4. gain_P = ‖e_Δᵀ P K⁻¹‖₁, and |d_Δ| ≤ gain_P · max|(I − UUᵀ)F_p|.
+
+**Bars.** A run passes when, at one iterate, (i) |Delta − Delta0| ≤ 1e-25, (ii) gain_P · max|(I − UUᵀ)F_p| ≤ 1e-27 and
+(iii) the pending projected step's Delta part ≤ 1e-25. It fails by the floor rule (an accepted step that cut
+max|(I − UUᵀ)F_p| by less than 10×, the bars unmet at the new iterate), the out rule (a pending Delta step above 1e-6),
+λ below 2⁻³⁰, 8 steps or 12 h.
+
+**Reported per iterate:** Delta − Delta0, max|F_p|, max|(I − UUᵀ)F_p|, both gains, n, σ_n, σ_{n+1}, ‖Vᵀe_Δ‖², the
+frozen Delta term e_Δᵀ VVᵀ(z − z0), J and F seconds.
+
+**Prediction (written before any run).** The frozen offset stays where the start put it, so the final Delta error is
+about h ‖Vᵀe_Δ‖² = h × 5.515e-14: 5.5e-31 from 1e-17 (passes (i)), 5.5e-24 from 1e-10 (**fails (i) by 55×**). A pass
+from 1e-10 would mean V rotates between iterates, and is reported as a discrepancy.
+
+**Checks and controls, before the runs.**
+
+- F1 (`freeze.py ident`): one projected step at z0 + 1e-17 e_Δ with K = `s2/K_D1000.npz`. It must give
+  max|(I − UUᵀ)(F_p + K d)| ≤ 1e-90 relative to max|F_p|, |d_Δ| ≤ gain_P max|(I − UUᵀ)F_p|, n = 20 and σ1, σ20, σ21
+  within 1e-6 relative of `nearnull_K_D1000_k26.log`. Control `--ictl=drop` (U from KV without V's last column) must
+  break the identity by more than 1e-90.
+- F2, the screen (`freeze.py chord`, K = `s2/K_D1000.npz` fixed, V fixed, one F per iteration, cap 12): from 1e-17 and
+  from 1e-10, the same bars. Controls from 1e-17: `--vctl=random` (a random orthonormal V of the same n, seed 7) and
+  `--bar=0` (nothing frozen) must fail.
+- The control with nothing held and a fresh J is `held/ctl_c31_h1e-17` (failed, rc 1, held item above).
+
+**Runs.** F1, then F2 in one lane, then `freeze.py newton` from 1e-17 and from 1e-10, one per lane. Logs and states in
+`planted/freeze/`, run lines in `planted/runs_f.txt`.
+- F0 (`freeze_unit.py`, no hp): a planted 30×30 K with singular values 1e-40, 1e-39, 1e-38 under a gap to 1e-30. ritz
+  must return them to 1e-6 and n = 3 below 1e-34, the identity must hold to 1e-90 relative, the bound must hold, and
+  the step must have no component along V (1e-90). Control `--uctl=drop` must break the identity. Result: σ 1.000000e-40,
+  1e-39, 1e-38, identity 4.536e-141, max|Vᵀd|/max|d| 9.412e-136, PASS; the control breaks the identity at 1.534e-1
+  (`freeze/unit.log`, `freeze/unit_drop.log`).

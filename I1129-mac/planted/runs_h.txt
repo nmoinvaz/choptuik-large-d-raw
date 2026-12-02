@@ -23,3 +23,18 @@ h0_D1000 rc 0 2026-12-02 02:21
 jobH3 replaces jobH.sh after kcolx: the control runs beside H1 in the free lane; verdicts are still read in the written order (H1, control, starts) 2026-12-02 02:27
 ctl_c31_h1e-17 rc 1 2026-12-02 04:19 (rc 1 means the control fired)
 jobH4 replaces jobH3 after the control: held_h1e-17 starts in the free lane before H1 (2 parts as written); if H1 fails it is stopped and rerun with 4 parts 2026-12-02 04:20
+jc_spectrum control (proj) start 2026-12-02 04:55
+jc_spectrum_ctl_proj rc 1 2026-12-02 04:55 (rc 0 means the control fired)
+jc_spectrum control as first written (Pi_low^(31) plus harmonic 33) did not fire: it cannot, since Pi_low^(c') J31[R] + Pi_high^(c') E_p1 = J31[R] for every c' >= 31; replaced by --ctl=proj (harmonic 31 dropped) and --ctl=rows (r0 = 2 M); first log kept as held/jc_spectrum_ctl_proj33.log 2026-12-02 04:56
+jc_spectrum_ctl_proj rc 0 2026-12-02 04:56 (rc 0 means the control fired)
+jc_spectrum_ctl_rows rc 0 2026-12-02 04:56 (rc 0 means the control fired)
+jc_spectrum s2/K_D1000.npz c 13-31 start 2026-12-02 04:56
+jc_spectrum_K_D1000 rc 0 2026-12-02 04:57
+nearnull k12 its36 and jc_spectrum c13/c31 k8 its36 (where the near-null cluster ends) start 2026-12-02 04:59
+nearnull_K_D1000_k12 rc 0
+jc_spectrum_c13_k8 rc 0 2026-12-02 05:00
+jc_spectrum c 1-11 k6 its36 start 2026-12-02 05:01
+jc_spectrum_c1-11 rc 0 2026-12-02 05:03
+jobH4's H1 branch stopped (it would start held_h1e-10 when H1 passes); jobH5 runs H1 alone. jc_spectrum shows J(c) near-null at every c >= 13 (sigma_min 3.0e-39 to 2.6e-36), so held_h1e-10 waits for held_h1e-17's stage 13 verdict: if that start fails, the item fails and held_h1e-10 is not run 2026-12-02 05:05
+nearnull_K_D1000_k26 rc 0 2026-12-02 05:08
+freeze_unit rc 0, freeze_unit --uctl=drop rc 0 (the control broke the identity, as it must) 2026-12-02 05:18
