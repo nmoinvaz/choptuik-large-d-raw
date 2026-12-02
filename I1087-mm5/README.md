@@ -15,4 +15,12 @@ Kernel and scripts: choptuik-large-d d40a9c62 with ks_gate.py 3b3bfc60 (`~/Sourc
   (`diag/arm_U_start.log`: the same at D 263.7 from a finite start).
 - `diag/`: `i1087/diag_map.py` (5743db1b) on the chain's base: per-block residuals in form A and form S, the junction
   mismatch by harmonic (`diag_map_full.log`) and by horizon order 200-350 (`diag_map_ks.log`).
-- `D263/`, `D265.08/`, `D267/`, `control_M/`, `sv/`: added when their runs end.
+- `control_test/`: arm M at D0 only (the first check: Delta 1.682857740511191044, 3e-19 from arm U).
+- `control_M/`: arm M of `i1087/held_control.py` (form S, Moebius a 8, ks 1.5n + 20, a new plan at each D, the chain's held
+  values), ten D from 263.5987 to 265.2, all converged (`control_M.csv`, one row per D with Delta, gain, the 4 weakest
+  sigma, their Delta shares and harmonics; `control_M.jsonl`, every Newton step; `held_M_D*.npz`, the states;
+  `run_M.log`, rc 0 at 17:18 UTC).
+  - `armM_vs_pred.csv`: Delta minus the ladder fit's prediction at each D (`i1087/chain_vs_ladder.py` d04cb964 on
+    `I1087-mac/predict/pred_grid.csv`): +6.67e-12 at the base to +6.80e-12 at 265.2.
+  - `foldfit.txt`: `held_control.py foldfit` on the last four and three D (its planted test passed first).
+- `D263/`, `D265.08/`, `D267/`, `sv/`: added when their runs end.
