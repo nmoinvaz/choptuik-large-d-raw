@@ -1,0 +1,688 @@
+w : ℝ
+⊢ False
+review/MustFail1135v.lean:27:54: error: Type mismatch
+  LT.lt.le (t_pos w l)
+has type
+  0 ≤ t w l
+but is expected to have type
+  1 ≤ t w l
+review/MustFail1135v.lean:30:67: error: unsolved goals
+w : ℝ
+l : ℕ
+⊢ ‖T w 1 l‖ = 2 * ‖T w 1 l‖
+review/MustFail1135v.lean:34:70: error: unsolved goals
+w : ℝ
+l : ℕ
+⊢ ‖T w 1 l‖ = 2 * ‖T w 1 l‖
+review/MustFail1135v.lean:39:59: error: unsolved goals
+l : ℕ
+lam w : ℝ
+hl : |lam| ≤ 2
+e : 2 * ↑l + 1 = ↑(2 * l + 1)
+⊢ |lam| * |w| = |w|
+review/MustFail1135v.lean:43:8: warning: This simp argument is unused:
+  hl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135v.lean:48:35: error: Application type mismatch: The argument
+  norm_lin l 1 w ?m.49
+has type
+  ‖2 * ↑l + 1 + I * ↑1 * ↑w‖ ≤ 2 * ↑l + 1 + |w|
+but is expected to have type
+  ‖2 * ↑l + 1 + I * ↑1 * ↑w‖ ≤ 2 * ↑l + |w|
+in the application
+  mul_le_mul_of_nonneg_right (norm_lin l 1 w ?m.49)
+review/MustFail1135v.lean:53:35: error: Application type mismatch: The argument
+  norm_lin l (-1) w ?m.53
+has type
+  ‖2 * ↑l + 1 + I * ↑(-1) * ↑w‖ ≤ 2 * ↑l + 1 + |w|
+but is expected to have type
+  ‖2 * ↑l + 1 + I * ↑(-1) * ↑w‖ ≤ 2 * ↑l + |w|
+in the application
+  mul_le_mul_of_nonneg_right (norm_lin l (-1) w ?m.53)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135v.lean:57:80: error: unsolved goals
+w : ℝ
+j : ℕ
+hj : 1 ≤ j
+hj0 : 0 < ↑j
+hnum : ‖2 * ↑j + 2 + I * ↑1 * ↑w‖ ≤ 2 * ↑j + 2 + |w|
+hden : ‖4 * (↑j + 1)‖ = 4 * (↑j + 1)
+⊢ 2 + ↑j * 2 + |w| = 1 + ↑j + |w|
+review/MustFail1135v.lean:76:27: error: Application type mismatch: The argument
+  hk
+has type
+  1 ≤ k
+but is expected to have type
+  1 ≤ l
+in the application
+  t_prod_anti w hw hk
+review/MustFail1135v.lean:78:4: error: Tactic `assumption` failed
+
+case inr
+w : ℝ
+hw : w ^ 2 ≤ 20
+k l n : ℕ
+hk : 1 ≤ k
+hkl : k ≤ l
+hln : l + k ≤ n
+h : n < 2 * l
+this : t w l * t w (n - l) ≤ t w k * t w (n - k)
+⊢ t w k * t w (n - k) ≤ t w l * t w (n - l)
+review/MustFail1135v.lean:84:19: error: linarith failed to find a contradiction
+case inl
+w : ℝ
+hw : w ^ 2 ≤ 20
+a✝ : 2 * t w 1 < 1
+⊢ False
+failed
+review/MustFail1135v.lean:102:2: error: linarith failed to find a contradiction
+case inr
+w : ℝ
+hw : w ^ 2 ≤ 20
+n : ℕ
+hn : n > 0
+hint : ∑ i ∈ Ioo 0 n, t w i * t w (n - i) ≤ (↑n - 1) * (t w 1 * t w (n - 1))
+hstep : (↑n - 1) * t w (n - 1) ≤ t w n
+a✝ : 2 * t w 1 * t w n < t w n + (t w n + ∑ x ∈ Ioo 0 n, t w x * t w (n - x))
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135v.lean:105:74: error: unsolved goals
+n : ℕ
+e : 8 * ↑(n + 1) = ↑(8 * (n + 1))
+⊢ 8 + ↑n * 8 = ↑n * 8
+review/MustFail1135v.lean:111:68: error: unsolved goals
+case hab.calc.step
+w : ℝ
+hw : w ^ 2 ≤ 20
+n : ℕ
+⊢ 2 * ((2 + t w 1) * t w n) ≤ (2 + t w 1) * t w n
+review/MustFail1135v.lean:126:52: error: unsolved goals
+case hab.calc.step
+w : ℝ
+hw : w ^ 2 ≤ 20
+n : ℕ
+⊢ (2 + t w 1) * t w n ≤ t w n
+review/MustFail1135v.lean:147:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  gam (t w 1) * t w n / (↑n + 1)
+in the target expression
+  ‖g0 w (n + 1)‖ + ‖g2 w (n + 1)‖ ≤ gam (t w 1) * t w n / (↑n + 1) ^ 2
+
+w : ℝ
+hw : w ^ 2 ≤ 20
+n : ℕ
+hi : 1 ≤ n + 1
+h0 : ‖g0 w (n + 1)‖ ≤ 2 * ((2 + t w 1) * t w n) / (8 * (↑n + 1))
+h2 : ‖g2 w (n + 1)‖ ≤ (2 + t w 1) * t w n / (8 * (↑n + 1))
+e : gam (t w 1) * t w n / (↑n + 1) = 2 * ((2 + t w 1) * t w n) / (8 * (↑n + 1)) + (2 + t w 1) * t w n / (8 * (↑n + 1))
+⊢ ‖g0 w (n + 1)‖ + ‖g2 w (n + 1)‖ ≤ gam (t w 1) * t w n / (↑n + 1) ^ 2
+review/MustFail1135v.lean:152:67: error: unsolved goals
+case calc.step
+w : ℝ
+hw : w ^ 2 ≤ 20
+i : ℕ
+hi : 1 ≤ i
+l : ℕ
+hs : 0 ≤ (2 * ↑l + 1 + |w|) * t w l
+⊢ gam (t w 1) * t w (i - 1) / ↑i * ((2 * ↑l + 1 + |w|) * t w l) ≤
+    gam (t w 1) * t w (i - 1) / ↑i * ((2 * ↑l + |w|) * t w l)
+review/MustFail1135v.lean:164:94: error: unsolved goals
+case calc.step
+w : ℝ
+hw : w ^ 2 ≤ 20
+i : ℕ
+hi : 1 ≤ i
+l : ℕ
+⊢ gam (t w 1) * t w (i - 1) / ↑i * t w l ≤ gam (t w 1) * t w (i - 1) / ↑i * t w l / 4
+review/MustFail1135v.lean:173:9: error: unsolved goals
+case zero
+w lam : ℝ
+⊢ 1 = Route3.a w lam 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135v.lean:174:14: error: unsolved goals
+case succ
+w lam : ℝ
+l : ℕ
+ih : T w lam l = Route3.T w lam (l + 1)
+⊢ (↑lam * ↑w * I *
+                                        ∏ x ∈ range l,
+                                          (↑x * ↑lam * ↑w * I * (1 + ↑x)⁻¹ + ↑x * (1 + ↑x)⁻¹ * (3 / 2) +
+                                                  ↑x ^ 2 * (1 + ↑x)⁻¹ +
+                                                ↑lam * ↑w * I * (1 + ↑x)⁻¹ * (3 / 4) +
+                                              ↑lam ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑x)⁻¹ * (1 / 4) +
+                                            (1 + ↑x)⁻¹ * (1 / 2))) *
+                                      ↑l *
+                                    (1 + ↑l)⁻¹ ^ 2 *
+                                  (13 / 4) +
+                                (↑lam * ↑w * I *
+                                        ∏ x ∈ range l,
+                                          (↑x * ↑lam * ↑w * I * (1 + ↑x)⁻¹ + ↑x * (1 + ↑x)⁻¹ * (3 / 2) +
+                                                  ↑x ^ 2 * (1 + ↑x)⁻¹ +
+                                                ↑lam * ↑w * I * (1 + ↑x)⁻¹ * (3 / 4) +
+                                              ↑lam ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑x)⁻¹ * (1 / 4) +
+                                            (1 + ↑x)⁻¹ * (1 / 2))) *
+                                      ↑l ^ 2 *
+                                    (1 + ↑l)⁻¹ ^ 2 *
+                                  (9 / 2) +
+                              (↑lam * ↑w * I *
+                                      ∏ x ∈ range l,
+                                        (↑x * ↑lam * ↑w * I * (1 + ↑x)⁻¹ + ↑x * (1 + ↑x)⁻¹ * (3 / 2) +
+                                                ↑x ^ 2 * (1 + ↑x)⁻¹ +
+                                              ↑lam * ↑w * I * (1 + ↑x)⁻¹ * (3 / 4) +
+                                            ↑lam ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑x)⁻¹ * (1 / 4) +
+                                          (1 + ↑x)⁻¹ * (1 / 2))) *
+                                    ↑l ^ 3 *
+                                  (1 + ↑l)⁻¹ ^ 2 *
+                                2 +
+                            (↑lam * ↑w * I *
+                                  ∏ x ∈ range l,
+                                    (↑x * ↑lam * ↑w * I * (1 + ↑x)⁻¹ + ↑x * (1 + ↑x)⁻¹ * (3 / 2) + ↑x ^ 2 * (1 + ↑x)⁻¹ +
+                                          ↑lam * ↑w * I * (1 + ↑x)⁻¹ * (3 / 4) +
+                                        ↑lam ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑x)⁻¹ * (1 / 4) +
+                                      (1 + ↑x)⁻¹ * (1 / 2))) *
+                                (1 + ↑l)⁻¹ ^ 2 *
+                              (3 / 4) +
+                          (↑lam ^ 2 * ↑w ^ 2 * I ^ 2 *
+                                  ∏ x ∈ range l,
+                                    (↑x * ↑lam * ↑w * I * (1 + ↑x)⁻¹ + ↑x * (1 + ↑x)⁻¹ * (3 / 2) + ↑x ^ 2 * (1 + ↑x)⁻¹ +
+                                          ↑lam * ↑w * I * (1 + ↑x)⁻¹ * (3 / 4) +
+                                        ↑lam ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑x)⁻¹ * (1 / 4) +
+                                      (1 + ↑x)⁻¹ * (1 / 2))) *
+                                ↑l *
+                              (1 + ↑l)⁻¹ ^ 2 *
+                            (9 / 4) +
+                        (↑lam ^ 2 * ↑w ^ 2 * I ^ 2 *
+                                ∏ x ∈ range l,
+                                  (↑x * ↑lam * ↑w * I * (1 + ↑x)⁻¹ + ↑x * (1 + ↑x)⁻¹ * (3 / 2) + ↑x ^ 2 * (1 + ↑x)⁻¹ +
+                                        ↑lam * ↑w * I * (1 + ↑x)⁻¹ * (3 / 4) +
+                                      ↑lam ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑x)⁻¹ * (1 / 4) +
+                                    (1 + ↑x)⁻¹ * (1 / 2))) *
+                              ↑l ^ 2 *
+                            (1 + ↑l)⁻¹ ^ 2 *
+                          (3 / 2) +
+                      (↑lam ^ 2 * ↑w ^ 2 * I ^ 2 *
+                            ∏ x ∈ range l,
+                              (↑x * ↑lam * ↑w * I * (1 + ↑x)⁻¹ + ↑x * (1 + ↑x)⁻¹ * (3 / 2) + ↑x ^ 2 * (1 + ↑x)⁻¹ +
+                                    ↑lam * ↑w * I * (1 + ↑x)⁻¹ * (3 / 4) +
+                                  ↑lam ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑x)⁻¹ * (1 / 4) +
+                                (1 + ↑x)⁻¹ * (1 / 2))) *
+                          (1 + ↑l)⁻¹ ^ 2 *
+                        (13 / 16) +
+                    (↑lam ^ 3 * ↑w ^ 3 * I ^ 3 *
+                            ∏ x ∈ range l,
+                              (↑x * ↑lam * ↑w * I * (1 + ↑x)⁻¹ + ↑x * (1 + ↑x)⁻¹ * (3 / 2) + ↑x ^ 2 * (1 + ↑x)⁻¹ +
+                                    ↑lam * ↑w * I * (1 + ↑x)⁻¹ * (3 / 4) +
+                                  ↑lam ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑x)⁻¹ * (1 / 4) +
+                                (1 + ↑x)⁻¹ * (1 / 2))) *
+                          ↑l *
+                        (1 + ↑l)⁻¹ ^ 2 *
+                      (1 / 2) +
+                  (↑lam ^ 3 * ↑w ^ 3 * I ^ 3 *
+                        ∏ x ∈ range l,
+                          (↑x * ↑lam * ↑w * I * (1 + ↑x)⁻¹ + ↑x * (1 + ↑x)⁻¹ * (3 / 2) + ↑x ^ 2 * (1 + ↑x)⁻¹ +
+                                ↑lam * ↑w * I * (1 + ↑x)⁻¹ * (3 / 4) +
+                              ↑lam ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑x)⁻¹ * (1 / 4) +
+                            (1 + ↑x)⁻¹ * (1 / 2))) *
+                      (1 + ↑l)⁻¹ ^ 2 *
+                    (3 / 8) +
+                (↑lam ^ 4 * ↑w ^ 4 * I ^ 4 *
+                      ∏ x ∈ range l,
+                        (↑x * ↑lam * ↑w * I * (1 + ↑x)⁻¹ + ↑x * (1 + ↑x)⁻¹ * (3 / 2) + ↑x ^ 2 * (1 + ↑x)⁻¹ +
+                              ↑lam * ↑w * I * (1 + ↑x)⁻¹ * (3 / 4) +
+                            ↑lam ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑x)⁻¹ * (1 / 4) +
+                          (1 + ↑x)⁻¹ * (1 / 2))) *
+                    (1 + ↑l)⁻¹ ^ 2 *
+                  (1 / 16) +
+              (∏ x ∈ range l,
+                      (↑x * ↑lam * ↑w * I * (1 + ↑x)⁻¹ + ↑x * (1 + ↑x)⁻¹ * (3 / 2) + ↑x ^ 2 * (1 + ↑x)⁻¹ +
+                            ↑lam * ↑w * I * (1 + ↑x)⁻¹ * (3 / 4) +
+                          ↑lam ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑x)⁻¹ * (1 / 4) +
+                        (1 + ↑x)⁻¹ * (1 / 2))) *
+                    ↑l *
+                  (1 + ↑l)⁻¹ ^ 2 *
+                (3 / 2) +
+            (∏ x ∈ range l,
+                    (↑x * ↑lam * ↑w * I * (1 + ↑x)⁻¹ + ↑x * (1 + ↑x)⁻¹ * (3 / 2) + ↑x ^ 2 * (1 + ↑x)⁻¹ +
+                          ↑lam * ↑w * I * (1 + ↑x)⁻¹ * (3 / 4) +
+                        ↑lam ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑x)⁻¹ * (1 / 4) +
+                      (1 + ↑x)⁻¹ * (1 / 2))) *
+                  ↑l ^ 2 *
+                (1 + ↑l)⁻¹ ^ 2 *
+              (13 / 4) +
+          (∏ x ∈ range l,
+                  (↑x * ↑lam * ↑w * I * (1 + ↑x)⁻¹ + ↑x * (1 + ↑x)⁻¹ * (3 / 2) + ↑x ^ 2 * (1 + ↑x)⁻¹ +
+                        ↑lam * ↑w * I * (1 + ↑x)⁻¹ * (3 / 4) +
+                      ↑lam ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑x)⁻¹ * (1 / 4) +
+                    (1 + ↑x)⁻¹ * (1 / 2))) *
+                ↑l ^ 3 *
+              (1 + ↑l)⁻¹ ^ 2 *
+            3 +
+        (∏ x ∈ range l,
+              (↑x * ↑lam * ↑w * I * (1 + ↑x)⁻¹ + ↑x * (1 + ↑x)⁻¹ * (3 / 2) + ↑x ^ 2 * (1 + ↑x)⁻¹ +
+                    ↑lam * ↑w * I * (1 + ↑x)⁻¹ * (3 / 4) +
+                  ↑lam ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑x)⁻¹ * (1 / 4) +
+                (1 + ↑x)⁻¹ * (1 / 2))) *
+            ↑l ^ 4 *
+          (1 + ↑l)⁻¹ ^ 2 +
+      (∏ x ∈ range l,
+            (↑x * ↑lam * ↑w * I * (1 + ↑x)⁻¹ + ↑x * (1 + ↑x)⁻¹ * (3 / 2) + ↑x ^ 2 * (1 + ↑x)⁻¹ +
+                  ↑lam * ↑w * I * (1 + ↑x)⁻¹ * (3 / 4) +
+                ↑lam ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑x)⁻¹ * (1 / 4) +
+              (1 + ↑x)⁻¹ * (1 / 2))) *
+          (1 + ↑l)⁻¹ ^ 2 *
+        (1 / 4) =
+    ∏ x ∈ range (2 + l),
+      (↑lam * ↑w * I * ↑x * (1 + ↑x)⁻¹ + ↑lam * ↑w * I * (1 + ↑x)⁻¹ * (3 / 4) +
+              ↑lam ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑x)⁻¹ * (1 / 4) +
+            ↑x * (1 + ↑x)⁻¹ * (3 / 2) +
+          ↑x ^ 2 * (1 + ↑x)⁻¹ +
+        (1 + ↑x)⁻¹ * (1 / 2))
+review/MustFail1135v.lean:181:71: error: unsolved goals
+w : ℝ
+l : ℕ
+⊢ ‖Route3.T w 1 l‖ = ‖Route3.T w 1 (l + 1)‖
+review/MustFail1135v.lean:189:2: error: linarith failed to find a contradiction
+w : ℝ
+j k : ℕ
+hj : 1 ≤ j
+hk : k ≤ j
+h : t w (j - k) ≤ (1 / ↑j) ^ (k + 1) * iv (1 / ↑j) k * t w (j + 1)
+a✝ : t w (j + 1) * ((1 / ↑j) ^ (k + 2) * iv (1 / ↑j) k) < t w (j - k)
+⊢ False
+failed
+review/MustFail1135v.lean:192:66: error: linarith failed to find a contradiction
+w : ℝ
+a✝ : 3 * (2 + t w 1) / 8 ≤ 1
+⊢ False
+failed
+review/MustFail1135v.lean:196:28: error: Application type mismatch: The argument
+  hx1
+has type
+  x ≤ 1
+but is expected to have type
+  x ≤ 1 / 10
+in the application
+  Route3.invk_le x hx0 hx1
+review/MustFail1135v.lean:201:96: error: unsolved goals
+case h₁
+w : ℝ
+hw : w ^ 2 ≤ 20
+i l : ℕ
+hi : 1 ≤ i
+B1 B2 : ℝ
+h1 : t w (i - 1) ≤ B1
+h2 : t w l ≤ B2
+hg : 0 < gam (t w 1)
+hB1 : 0 ≤ B1
+ht : 0 < t w l
+⊢ 2 * ↑l + 1 ≤ 2 * ↑l
+review/MustFail1135v.lean:216:2: error: `gcongr` did not make progress.
+
+w : ℝ
+hw : w ^ 2 ≤ 20
+i l : ℕ
+hi : 1 ≤ i
+B1 B2 : ℝ
+h1 : t w (i - 1) ≤ B1
+h2 : t w l ≤ B2
+hg : 0 < gam (t w 1)
+hB1 : 0 ≤ B1
+ht : 0 < t w l
+⊢ gam (t w 1) * t w (i - 1) / ↑i * t w l ≤ gam (t w 1) * B1 / ↑i * B2 / 4
+review/MustFail1135v.lean:310:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  t w (j + 1) * ((1 / ↑j) ^ 3 * PA |w| (t w 1) (t w 2) (t w 3) (1 / ↑j))
+in the target expression
+  ‖g0 w 3 * s1 w 1 (j - 3) + g2 w 3 * s1 w (-1) (j - 3) +
+        (g0 w (j - 2) * s1 w 1 (j - (j - 2)) + g2 w (j - 2) * s1 w (-1) (j - (j - 2)) +
+          (g0 w (j - 1) * s1 w 1 (j - (j - 1)) + g2 w (j - 1) * s1 w (-1) (j - (j - 1)) +
+            (g0 w j * s1 w 1 (j - j) + g2 w j * s1 w (-1) (j - j) +
+              ∑ x ∈ Icc 4 (j - 3), (g0 w x * s1 w 1 (j - x) + g2 w x * s1 w (-1) (j - x)))))‖ ≤
+    t w (j + 1) * ((1 / ↑j) ^ 30 * PA |w| (t w 1) (t w 2) (t w 3) (1 / ↑j))
+
+w : ℝ
+hw : w ^ 2 ≤ 20
+j : ℕ
+hj : 10 ≤ j
+hj1 : 1 ≤ j
+hJ : 10 ≤ ↑j
+hJ0 : ↑j ≠ 0
+hx0 : 0 ≤ 1 / ↑j
+hx1 : 1 / ↑j ≤ 1 / 10
+hg : 0 < gam (t w 1)
+i3 : 0 < iv (1 / ↑j) 3
+i4 : 0 < iv (1 / ↑j) 4
+hT : 0 < t w (j + 1)
+ht3 : 0 < t w 3
+f : ℕ → ℂ := fun i => g0 w i * s1 w 1 (j - i) + g2 w i * s1 w (-1) (j - i)
+hf : f = fun i => g0 w i * s1 w 1 (j - i) + g2 w i * s1 w (-1) (j - i)
+hsplit : Icc 3 j = insert 3 (insert (j - 2) (insert (j - 1) (insert j (Icc 4 (j - 3)))))
+b1 :
+  ‖f 3‖ ≤ t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) / 3 * t w 2 * (2 - 5 * (1 / ↑j) + |w| * (1 / ↑j)) * iv (1 / ↑j) 3))
+b2 :
+  ‖f (j - 2)‖ ≤
+    t w (j + 1) *
+      ((1 / ↑j) ^ 3 * (gam (t w 1) * (5 + |w|) * t w 2 * (1 / ↑j * (1 / ↑j) / (1 - 2 * (1 / ↑j))) * iv (1 / ↑j) 3))
+b3 :
+  ‖f (j - 1)‖ ≤
+    t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) * (3 + |w|) * t w 1 * (1 / ↑j / (1 - 1 / ↑j)) * iv (1 / ↑j) 2))
+b4 : ‖f j‖ ≤ t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) * (1 + |w|) * iv (1 / ↑j) 1))
+b5 :
+  ‖∑ i ∈ Icc 4 (j - 3), f i‖ ≤
+    t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) / 4 * (2 + |w| * (1 / ↑j)) * (1 - 6 * (1 / ↑j)) * t w 3 * iv (1 / ↑j) 4))
+n1 :
+  ‖f 3 + (f (j - 2) + (f (j - 1) + (f j + ∑ i ∈ Icc 4 (j - 3), f i)))‖ ≤
+    ‖f 3‖ + ‖f (j - 2) + (f (j - 1) + (f j + ∑ i ∈ Icc 4 (j - 3), f i))‖
+n2 :
+  ‖f (j - 2) + (f (j - 1) + (f j + ∑ i ∈ Icc 4 (j - 3), f i))‖ ≤
+    ‖f (j - 2)‖ + ‖f (j - 1) + (f j + ∑ i ∈ Icc 4 (j - 3), f i)‖
+n3 : ‖f (j - 1) + (f j + ∑ i ∈ Icc 4 (j - 3), f i)‖ ≤ ‖f (j - 1)‖ + ‖f j + ∑ i ∈ Icc 4 (j - 3), f i‖
+n4 : ‖f j + ∑ i ∈ Icc 4 (j - 3), f i‖ ≤ ‖f j‖ + ‖∑ i ∈ Icc 4 (j - 3), f i‖
+e :
+  t w (j + 1) * ((1 / ↑j) ^ 3 * PA |w| (t w 1) (t w 2) (t w 3) (1 / ↑j)) =
+    t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) / 3 * t w 2 * (2 - 5 * (1 / ↑j) + |w| * (1 / ↑j)) * iv (1 / ↑j) 3)) +
+            t w (j + 1) *
+              ((1 / ↑j) ^ 3 * (gam (t w 1) / 4 * (2 + |w| * (1 / ↑j)) * (1 - 6 * (1 / ↑j)) * t w 3 * iv (1 / ↑j) 4)) +
+          t w (j + 1) *
+            ((1 / ↑j) ^ 3 *
+              (gam (t w 1) * (5 + |w|) * t w 2 * (1 / ↑j * (1 / ↑j) / (1 - 2 * (1 / ↑j))) * iv (1 / ↑j) 3)) +
+        t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) * (3 + |w|) * t w 1 * (1 / ↑j / (1 - 1 / ↑j)) * iv (1 / ↑j) 2)) +
+      t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) * (1 + |w|) * iv (1 / ↑j) 1))
+⊢ ‖g0 w 3 * s1 w 1 (j - 3) + g2 w 3 * s1 w (-1) (j - 3) +
+        (g0 w (j - 2) * s1 w 1 (j - (j - 2)) + g2 w (j - 2) * s1 w (-1) (j - (j - 2)) +
+          (g0 w (j - 1) * s1 w 1 (j - (j - 1)) + g2 w (j - 1) * s1 w (-1) (j - (j - 1)) +
+            (g0 w j * s1 w 1 (j - j) + g2 w j * s1 w (-1) (j - j) +
+              ∑ x ∈ Icc 4 (j - 3), (g0 w x * s1 w 1 (j - x) + g2 w x * s1 w (-1) (j - x)))))‖ ≤
+    t w (j + 1) * ((1 / ↑j) ^ 30 * PA |w| (t w 1) (t w 2) (t w 3) (1 / ↑j))
+review/MustFail1135v.lean:383:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  t w (j + 1) * ((1 / ↑j) ^ 3 * PB (t w 1) (t w 2) (t w 3) (1 / ↑j))
+in the target expression
+  ‖g0 w 3 * d1 w 1 (j + 1 - 3) + g2 w 3 * d1 w (-1) (j + 1 - 3) +
+        (g0 w (j - 1) * d1 w 1 (j + 1 - (j - 1)) + g2 w (j - 1) * d1 w (-1) (j + 1 - (j - 1)) +
+          (g0 w j * d1 w 1 (j + 1 - j) + g2 w j * d1 w (-1) (j + 1 - j) +
+            ∑ x ∈ Icc 4 (j - 2), (g0 w x * d1 w 1 (j + 1 - x) + g2 w x * d1 w (-1) (j + 1 - x))))‖ ≤
+    t w (j + 1) * ((1 / ↑j) ^ 30 * PB (t w 1) (t w 2) (t w 3) (1 / ↑j))
+
+w : ℝ
+hw : w ^ 2 ≤ 20
+j : ℕ
+hj : 10 ≤ j
+hj1 : 1 ≤ j
+hJ : 10 ≤ ↑j
+hJ0 : ↑j ≠ 0
+hx0 : 0 ≤ 1 / ↑j
+hx1 : 1 / ↑j ≤ 1 / 10
+hg : 0 < gam (t w 1)
+i3 : 0 < iv (1 / ↑j) 3
+hT : 0 < t w (j + 1)
+ht3 : 0 < t w 3
+f : ℕ → ℂ := fun i => g0 w i * d1 w 1 (j + 1 - i) + g2 w i * d1 w (-1) (j + 1 - i)
+hf : f = fun i => g0 w i * d1 w 1 (j + 1 - i) + g2 w i * d1 w (-1) (j + 1 - i)
+hsplit : Icc 3 j = insert 3 (insert (j - 1) (insert j (Icc 4 (j - 2))))
+b1 : ‖f 3‖ ≤ t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) / 3 * t w 2 * iv (1 / ↑j) 2))
+b2 : ‖f (j - 1)‖ ≤ t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) * t w 2 * (1 / ↑j / (1 - 1 / ↑j)) * iv (1 / ↑j) 2))
+b3 : ‖f j‖ ≤ t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) * t w 1 * iv (1 / ↑j) 1))
+b4 :
+  ‖∑ i ∈ Icc 4 (j - 2), f i‖ ≤
+    t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) / 4 * t w 3 * (1 - 5 * (1 / ↑j)) * iv (1 / ↑j) 3))
+n1 : ‖f 3 + (f (j - 1) + (f j + ∑ i ∈ Icc 4 (j - 2), f i))‖ ≤ ‖f 3‖ + ‖f (j - 1) + (f j + ∑ i ∈ Icc 4 (j - 2), f i)‖
+n2 : ‖f (j - 1) + (f j + ∑ i ∈ Icc 4 (j - 2), f i)‖ ≤ ‖f (j - 1)‖ + ‖f j + ∑ i ∈ Icc 4 (j - 2), f i‖
+n3 : ‖f j + ∑ i ∈ Icc 4 (j - 2), f i‖ ≤ ‖f j‖ + ‖∑ i ∈ Icc 4 (j - 2), f i‖
+e :
+  t w (j + 1) * ((1 / ↑j) ^ 3 * PB (t w 1) (t w 2) (t w 3) (1 / ↑j)) =
+    t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) / 3 * t w 2 * iv (1 / ↑j) 2)) +
+          t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) / 4 * t w 3 * (1 - 5 * (1 / ↑j)) * iv (1 / ↑j) 3)) +
+        t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) * t w 2 * (1 / ↑j / (1 - 1 / ↑j)) * iv (1 / ↑j) 2)) +
+      t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) * t w 1 * iv (1 / ↑j) 1))
+⊢ ‖g0 w 3 * d1 w 1 (j + 1 - 3) + g2 w 3 * d1 w (-1) (j + 1 - 3) +
+        (g0 w (j - 1) * d1 w 1 (j + 1 - (j - 1)) + g2 w (j - 1) * d1 w (-1) (j + 1 - (j - 1)) +
+          (g0 w j * d1 w 1 (j + 1 - j) + g2 w j * d1 w (-1) (j + 1 - j) +
+            ∑ x ∈ Icc 4 (j - 2), (g0 w x * d1 w 1 (j + 1 - x) + g2 w x * d1 w (-1) (j + 1 - x))))‖ ≤
+    t w (j + 1) * ((1 / ↑j) ^ 30 * PB (t w 1) (t w 2) (t w 3) (1 / ↑j))
+review/MustFail1135v.lean:388:64: error: Type mismatch
+  norm_8 j
+has type
+  ‖8 * ↑(j + 1)‖ = 8 * (↑j + 1)
+but is expected to have type
+  ‖8 * ↑(j + 1)‖ = 8 * ↑j
+review/MustFail1135v.lean:445:13: error: unsolved goals
+w : ℝ
+hw : w ^ 2 ≤ 20
+j : ℕ
+hj : 10 ≤ j
+hj1 : 1 ≤ j
+hJ : 10 ≤ ↑j
+hJ0 : ↑j ≠ 0
+hJ1 : ↑j + 1 ≠ 0
+hx0 : 0 ≤ 1 / ↑j
+hx1 : 1 / ↑j ≤ 1 / 10
+X1 : ℂ := ∑ l ∈ Ioo 0 j, (d1 w 1 l * d1 w (-1) (j - l) + d1 w (-1) l * d1 w 1 (j - l))
+hX1 : X1 = ∑ l ∈ Ioo 0 j, (d1 w 1 l * d1 w (-1) (j - l) + d1 w (-1) l * d1 w 1 (j - l))
+X2 : ℂ := ∑ l ∈ Ioo 0 j, d1 w 1 l * d1 w 1 (j - l)
+hX2 : X2 = ∑ l ∈ Ioo 0 j, d1 w 1 l * d1 w 1 (j - l)
+S : ℝ := ∑ l ∈ Ioo 0 j, t w l * t w (j - l)
+hS : S = ∑ l ∈ Ioo 0 j, t w l * t w (j - l)
+h1 : ‖X1‖ ≤ 2 * S
+h2 : ‖X2‖ ≤ S
+hsplit : Ioo 0 j = insert 1 (insert (j - 1) (Icc 2 (j - 2)))
+hS2 : S ≤ 2 * t w 1 * t w (j - 1) + (↑j - 3) * (t w 2 * t w (j - 2))
+hT : 0 < t w (j + 1)
+r1 : t w (j - 1) ≤ t w (j + 1) * ((1 / ↑j) ^ (1 + 1) * iv (1 / ↑j) 1)
+r2 : t w (j - 2) ≤ t w (j + 1) * ((1 / ↑j) ^ (2 + 1) * iv (1 / ↑j) 2)
+ht1 : 0 < t w 1
+ht2 : 0 < t w 2
+hj3 : 0 ≤ ↑j - 3
+h8 : 0 < 8 * (↑j + 1)
+e1 : ‖X1 / (8 * (↑j + 1)) * d1 w 1 0‖ = ‖X1‖ / (8 * (↑j + 1))
+e2 : ‖X2 / (8 * (↑j + 1)) * d1 w (-1) 0‖ = ‖X2‖ / (8 * (↑j + 1))
+q1 : 2 * t w 1 * t w (j - 1) ≤ 2 * t w 1 * (t w (j + 1) * ((1 / ↑j) ^ (1 + 1) * iv (1 / ↑j) 1))
+q2 : (↑j - 3) * (t w 2 * t w (j - 2)) ≤ (↑j - 3) * (t w 2 * (t w (j + 1) * ((1 / ↑j) ^ (2 + 1) * iv (1 / ↑j) 2)))
+h3a : 0 ≤ 3 / (8 * (↑j + 1))
+I1 I2 : ℝ
+⊢ ↑j ^ 27 * (↑j * 2 * t w 1 * I1 + (↑j - 3) * t w 2 * I2) = ↑j * 2 * t w 1 * I1 + (↑j - 3) * t w 2 * I2
+review/MustFail1135v.lean:471:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (1 / ↑j) ^ 3 * Bx |w| (t w 1) (t w 2) (t w 3) (1 / ↑j) * t w (j + 1)
+in the target expression
+  ‖cj w 1 ↑j‖ * ‖∑ i ∈ Icc 3 j, (g0 w i * s1 w 1 (j - i) + g2 w i * s1 w (-1) (j - i))‖ +
+        ‖∑ i ∈ Icc 3 j, (g0 w i * d1 w 1 (j + 1 - i) + g2 w i * d1 w (-1) (j + 1 - i))‖ +
+      ‖(∑ l ∈ Ioo 0 j, (d1 w 1 l * d1 w (-1) (j - l) + d1 w (-1) l * d1 w 1 (j - l))) / (8 * (↑j + 1)) * d1 w 1 0 +
+          (∑ l ∈ Ioo 0 j, d1 w 1 l * d1 w 1 (j - l)) / (8 * (↑j + 1)) * d1 w (-1) 0‖ ≤
+    (1 / ↑j) ^ 30 * Bx |w| (t w 1) (t w 2) (t w 3) (1 / ↑j) * t w (j + 1)
+
+w : ℝ
+hw : w ^ 2 ≤ 20
+j : ℕ
+hj : 10 ≤ j
+hT : 0 < t w (j + 1)
+hs :
+  ‖∑ i ∈ Icc 3 j, (g0 w i * s1 w 1 (j - i) + g2 w i * s1 w (-1) (j - i))‖ ≤
+    t w (j + 1) * ((1 / ↑j) ^ 3 * PA |w| (t w 1) (t w 2) (t w 3) (1 / ↑j))
+hd :
+  ‖∑ i ∈ Icc 3 j, (g0 w i * d1 w 1 (j + 1 - i) + g2 w i * d1 w (-1) (j + 1 - i))‖ ≤
+    t w (j + 1) * ((1 / ↑j) ^ 3 * PB (t w 1) (t w 2) (t w 3) (1 / ↑j))
+hc :
+  ‖(∑ l ∈ Ioo 0 j, (d1 w 1 l * d1 w (-1) (j - l) + d1 w (-1) l * d1 w 1 (j - l))) / (8 * (↑j + 1)) * d1 w 1 0 +
+        (∑ l ∈ Ioo 0 j, d1 w 1 l * d1 w 1 (j - l)) / (8 * (↑j + 1)) * d1 w (-1) 0‖ ≤
+    t w (j + 1) * ((1 / ↑j) ^ 3 * PC (t w 1) (t w 2) (1 / ↑j))
+hcj : ‖cj w 1 ↑j‖ ≤ cjx |w| (1 / ↑j)
+h4 : ∀ (a b c d : ℂ), ‖a + b + c + d‖ ≤ ‖a‖ + ‖b‖ + ‖c + d‖
+hk : 0 ≤ cjx |w| (1 / ↑j)
+hm :
+  ‖cj w 1 ↑j‖ * ‖∑ i ∈ Icc 3 j, (g0 w i * s1 w 1 (j - i) + g2 w i * s1 w (-1) (j - i))‖ ≤
+    cjx |w| (1 / ↑j) * (t w (j + 1) * ((1 / ↑j) ^ 3 * PA |w| (t w 1) (t w 2) (t w 3) (1 / ↑j)))
+e :
+  (1 / ↑j) ^ 3 * Bx |w| (t w 1) (t w 2) (t w 3) (1 / ↑j) * t w (j + 1) =
+    cjx |w| (1 / ↑j) * (t w (j + 1) * ((1 / ↑j) ^ 3 * PA |w| (t w 1) (t w 2) (t w 3) (1 / ↑j))) +
+        t w (j + 1) * ((1 / ↑j) ^ 3 * PB (t w 1) (t w 2) (t w 3) (1 / ↑j)) +
+      t w (j + 1) * ((1 / ↑j) ^ 3 * PC (t w 1) (t w 2) (1 / ↑j))
+⊢ ‖cj w 1 ↑j‖ * ‖∑ i ∈ Icc 3 j, (g0 w i * s1 w 1 (j - i) + g2 w i * s1 w (-1) (j - i))‖ +
+        ‖∑ i ∈ Icc 3 j, (g0 w i * d1 w 1 (j + 1 - i) + g2 w i * d1 w (-1) (j + 1 - i))‖ +
+      ‖(∑ l ∈ Ioo 0 j, (d1 w 1 l * d1 w (-1) (j - l) + d1 w (-1) l * d1 w 1 (j - l))) / (8 * (↑j + 1)) * d1 w 1 0 +
+          (∑ l ∈ Ioo 0 j, d1 w 1 l * d1 w 1 (j - l)) / (8 * (↑j + 1)) * d1 w (-1) 0‖ ≤
+    (1 / ↑j) ^ 30 * Bx |w| (t w 1) (t w 2) (t w 3) (1 / ↑j) * t w (j + 1)
+review/MustFail1135v.lean:490:18: error: Application type mismatch: The argument
+  hP
+has type
+  0 < ∏ q ∈ range (k + 1), loX X q
+but is expected to have type
+  0 < ∏ q ∈ range (k + 1), (1 - (↑q - 1 / 2) * x)
+in the application
+  inv_anti₀ hP
+review/MustFail1135v.lean:490:49: error: Type mismatch
+  LT.lt.le (hlo q hq)
+has type
+  0 ≤ loX X q
+but is expected to have type
+  0 ≤ 1 - (↑q - 1 / 2) * x
+review/MustFail1135v.lean:531:2: error: `gcongr` did not make progress.
+
+om t1 t2 t3 x OM T1 T2 T3 X : ℝ
+hom : 0 ≤ om
+hOM : om ≤ OM
+h1 : 0 ≤ t1
+hT1 : t1 ≤ T1
+h2 : 0 ≤ t2
+hT2 : t2 ≤ T2
+h3 : 0 ≤ t3
+hT3 : t3 ≤ T3
+hx0 : 0 ≤ x
+hxX : x ≤ X
+hX : X ≤ 1 / 10
+hX0 : 0 ≤ X
+hx1 : x ≤ 1 / 10
+i1 : iv x 1 ≤ IX X 1
+i2 : iv x 2 ≤ IX X 2
+i3 : iv x 3 ≤ IX X 3
+i4 : iv x 4 ≤ IX X 4
+p1 : 0 < iv x 1
+p2 : 0 < iv x 2
+p3 : 0 < iv x 3
+p4 : 0 < iv x 4
+q1 : 0 < IX X 1
+q2 : 0 < IX X 2
+q3 : 0 < IX X 3
+q4 : 0 < IX X 4
+hOM0 : 0 ≤ OM
+hT10 : 0 ≤ T1
+hT20 : 0 ≤ T2
+hT30 : 0 ≤ T3
+hg : gam t1 ≤ gam T1
+hg0 : 0 < gam t1
+hG0 : 0 < gam T1
+a1 : 0 < 1 - x
+a2 : 0 < 1 - 2 * x
+a3 : 0 ≤ 1 - 3 * x
+a5 : 0 ≤ 1 - 5 * x
+a6 : 0 ≤ 1 - 6 * x
+a7 : 0 ≤ 2 - 5 * x + om * x
+b1 : 0 < 1 - X
+b2 : 0 < 1 - 2 * X
+c1 : 0 < 2 - 5 * 0 + OM * X
+c3 : 0 < 1 - 3 * 0
+c5 : 0 < 1 - 5 * 0
+c6 : 0 < 1 - 6 * 0
+c0 : 0 < 1 + 0
+⊢ (gam t1 / 3 * t2 * (2 - 5 * x + om * x) * iv x 3 + gam t1 / 4 * (2 + om * x) * (1 - 6 * x) * t3 * iv x 4 +
+                gam t1 * (5 + om) * t2 * (x * x / (1 - 2 * x)) * iv x 3 +
+              gam t1 * (3 + om) * t1 * (x / (1 - x)) * iv x 2 +
+            gam t1 * (1 + om) * iv x 1) *
+          (1 / 2 + om * x / (4 * (1 + x))) +
+        (gam t1 / 3 * t2 * iv x 2 + gam t1 / 4 * t3 * (1 - 5 * x) * iv x 3 + gam t1 * t2 * (x / (1 - x)) * iv x 2 +
+          gam t1 * t1 * iv x 1) +
+      3 / 8 / (1 + x) * (2 * t1 * iv x 1 + (1 - 3 * x) * t2 * iv x 2) ≤
+    ((gam T1 / 3 * T2 * (2 - 5 * 0 + OM * X) * IX X 3 + gam T1 / 4 * (2 + OM * X) * (1 - 6 * 0) * T3 * IX X 4 +
+                  gam T1 * (5 + OM) * T2 * (X * X / (1 - 2 * X)) * IX X 3 +
+                gam T1 * (3 + OM) * T1 * (X / (1 - X)) * IX X 2 +
+              gam T1 * (1 + OM) * IX X 1) *
+            (1 / 2 + OM * X / (4 * (1 + 0))) +
+          (gam T1 / 3 * T2 * IX X 2 + gam T1 / 4 * T3 * (1 - 5 * 0) * IX X 3 + gam T1 * T2 * (X / (1 - X)) * IX X 2 +
+            gam T1 * T1 * IX X 1) +
+        3 / 8 / (1 + 0) * (2 * T1 * IX X 1 + (1 - 3 * 0) * T2 * IX X 2)) /
+      2
+review/MustFail1135v.lean:534:63: error: unsolved goals
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135v.lean:551:13: error: unsolved goals
+j : ℕ
+hj : 800 ≤ j
+hw : Route3.ω ^ 2 ≤ 20
+h :
+  ‖rest Route3.ω j / T Route3.ω 1 (j + 1)‖ ≤
+    (1 / ↑j) ^ 3 * Bx |Route3.ω| (t Route3.ω 1) (t Route3.ω 2) (t Route3.ω 3) (1 / ↑j)
+hJ : 800 ≤ ↑j
+hx0 : 0 ≤ 1 / ↑j
+hxX : 1 / ↑j ≤ 1 / 800
+u1 : t Route3.ω 1 ≤ 4260711 / 1000000
+u2 : t Route3.ω 2 ≤ 4260711 / 1000000 * (16801147 / 5000000)
+u3 : t Route3.ω 3 ≤ 4260711 / 1000000 * (16801147 / 5000000) * (18655071 / 5000000)
+hB :
+  Bx |Route3.ω| (t Route3.ω 1) (t Route3.ω 2) (t Route3.ω 3) (1 / ↑j) ≤
+    BHi (9555341 / 2500000) (4260711 / 1000000) (4260711 / 1000000 * (16801147 / 5000000))
+      (4260711 / 1000000 * (16801147 / 5000000) * (18655071 / 5000000)) (1 / 800)
+⊢ (↑j)⁻¹ ^ 3 * (1103 / 10) = (↑j)⁻¹ ^ 3
+review/MustFail1135v.lean:560:2: error: linarith failed to find a contradiction
+j : ℕ
+hj : 2 ≤ j
+hJ : 2 ≤ ↑j
+hj1 : 0 < ↑j - 1
+hj0 : 0 < ↑j
+a✝ : (1 * (2 * ↑j ^ 2) - 2 * (↑j - 1) ^ 2 * 1) * ↑j ^ 2 < 1 * (2 * (↑j - 1) ^ 2 * (2 * ↑j ^ 2))
+⊢ False
+failed
+review/MustFail1135v.lean:578:4: error: linarith failed to find a contradiction
+case inl
+J : ℕ
+hJ : 2 ≤ J
+N : ℕ
+key : ∀ (N : ℕ), J ≤ N → ∑ j ∈ Ico J N, 1 / ↑j ^ 3 ≤ 1 / (2 * (↑J - 1) ^ 2) - 1 / (2 * (↑N - 1) ^ 2)
+h : J ≤ N
+this✝ : ∑ j ∈ Ico J N, 1 / ↑j ^ 3 ≤ 1 / (2 * (↑J - 1) ^ 2) - 1 / (2 * (↑N - 1) ^ 2)
+this : 0 ≤ 1 / (2 * (↑N - 1) ^ 2)
+a✝ : 1 / (2 * ↑J ^ 2) < ∑ j ∈ Ico J N, 1 / ↑j ^ 3
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135v.lean:589:13: error: unsolved goals
+J : ℕ
+hJ : 800 ≤ J
+N : ℕ
+⊢ (2 - ↑J * 4 + ↑J ^ 2 * 2)⁻¹ * (1103 / 10) = (1 - ↑J * 4 + ↑J ^ 2 * 6 - ↑J ^ 3 * 4 + ↑J ^ 4)⁻¹ * (1103 / 10)
+review/MustFail1135v.lean:602:58: error: Application type mismatch: The argument
+  h
+has type
+  ∀ (n : ℕ), ∑ i ∈ range n, ‖rest Route3.ω (J + i) / T Route3.ω 1 (J + i + 1)‖ ≤ 1103 / 10 / (2 * (↑J - 1) ^ 2)
+but is expected to have type
+  ∀ (n : ℕ), ∑ i ∈ range n, ‖rest Route3.ω (J + i) / T Route3.ω 1 (J + i + 1)‖ ≤ 1103 / 10 / (↑J - 1) ^ 4
+in the application
+  Real.tsum_le_of_sum_range_le (fun x => norm_nonneg (rest Route3.ω (J + x) / T Route3.ω 1 (J + x + 1))) h
+review/MustFail1135v.lean:605:44: error: unsolved goals
+⊢ False
+exit 1
