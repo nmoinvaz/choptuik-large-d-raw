@@ -1,0 +1,16 @@
+s2prec start 2026-12-01 23:15:10; start/D1000_zJ0.5.npz; dps 127, dmat hp, L 800
+dmat hp: largest relative difference from the exact matrices 1e-49.0; mobius_mp's exact against dmat_hp's exact 1.4e-125
+profile: K 501, dps 127 (425 bits), a 2.0: series 735 s
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/s2tmp/z0_ampl_dps127_dmathp.npz: D 1000, N 499, M 48, a 2, 425 bits, J 2, Pa 515, Pfix 486, Delta from the state agrees with the npz's 17-digit print (rel 9.9e-18); read in 5 s
+residuals formed in 3 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-127.2, G 1e-127.3, C 1e-126.4, A 1e-125.8, AB 1e-124.0
+L_k's series and Q_1 to order 805 at 425 bits in 4 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+solve s_1: grade 1, Ã to order 803, 425 bits, 162 s; self-check (worst log10 |residual|/max term): X -125.1 (order 803), G -125.2 (order 669), C -127.2 (order 81), A -125.2 (order 525), AB -125.2 (order 588)
+L_k's series and Q_1 to order 802 at 425 bits in 6 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+Q_2 formed in 9 s
+solve s_2: grade 2, Ã to order 800, 425 bits, 175 s; self-check (worst log10 |residual|/max term): X -125.2 (order 795), G -125.2 (order 737), C -127.1 (order 82), A -125.2 (order 718), AB -125.4 (order 783)
+s_1: max|s~_0| 1.785e-155; largest term of s~ at t_J 5.285e+16
+s_2: max|s~_0| 3.419e-63; largest term of s~ at t_J 4.660e+31
+against z0eval's (127 digits, 425 bits, exact dmat): max|dR_B1| 1.203e-59, max|dR_B2| 1.231e-106
+against hp's F(1517, a 8) - F_A0: this R_B 2.301e-70, z0eval's 1.203e-59; 1200 s

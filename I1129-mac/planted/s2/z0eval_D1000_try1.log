@@ -1,0 +1,26 @@
+planted_s2 z0eval start 2026-12-01 22:39:45; kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']}; python-flint 0.9.0; start/D1000_zJ0.5.npz s2/z0_D1000.json --L=800
+hp F(ks 498, a 2.0) at z0: max 7.167e-37; 8 s
+hp F(ks 60, a 2.0) at z0: max 1.393e-21; 10 s
+hp F(ks 1517, a 8.0) at z0: max 7.167e-37; 77 s
+hp F(ks 1717, a 8.0) at z0: max 7.167e-37; 160 s
+profile of D1000_zJ0.5.npz: K 501, dps 127, a 2.0: series 604 s, all 607 s
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/s2tmp/z0_ampl.npz: D 1000, N 499, M 48, a 2, 425 bits, J 2, Pa 515, Pfix 486, Delta from the state agrees with the npz's 17-digit print (rel 9.9e-18); read in 4 s
+residuals formed in 4 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-127.1, G 1e-127.2, C 1e-126.3, A 1e-125.8, AB 1e-123.9
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/planted_s2.py", line 517, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/planted_s2.py", line 510, in main
+    return mode_z0eval(sys.argv[2], sys.argv[3])
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/planted_s2.py", line 310, in mode_z0eval
+    part = {f: horner(lambda k, f=f: np.array([arb(s) for s in Y[f][k]], dtype=object), tc, KS60 + 1, N - 1, M)
+               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/planted_s2.py", line 172, in horner
+    acc = b2.zeros(M) + get(hi)
+                        ~~~^^^^
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/planted_s2.py", line 310, in <lambda>
+    part = {f: horner(lambda k, f=f: np.array([arb(s) for s in Y[f][k]], dtype=object), tc, KS60 + 1, N - 1, M)
+                                               ~~~^^^
+  File "flint/types/arb.pyx", line 202, in flint.types.arb.arb.__init__
+  File "flint/types/arb.pyx", line 118, in flint.types.arb.arb_set_python
+TypeError: Expected str, got numpy.str_

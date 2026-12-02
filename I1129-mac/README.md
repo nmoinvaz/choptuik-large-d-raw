@@ -2316,3 +2316,146 @@ matched 1024 bits to 1e-106.2.
 The verdict for the od run stands as written: FAIL by 0.8 decades at order 10. The join value itself (order 0) passes
 in od by 40.5 decades. The method's join reads the fields' values at t_J; the Taylor orders above 1 enter only this
 check.
+
+## Step 2: planted end-to-end test at D 1e3 in od (written 2026-12-01 22:25 UTC, before any step-2 run)
+
+t5's rule (#1129, 2026-12-01), quoted: "evaluate E1 (and every join check) at 1024 bits from here on, so the check's
+own arithmetic is never the floor; the method's data stay in od. Record in the criteria that the check runs at 1024
+bits and the data at 425. Go on with step 2 as you wrote it (band 1 dropped as the control)."
+
+So in every step-2 run the method's data are at 425 bits (hp's residual in octo-double, the mpmath profile at dps 127,
+the s-form solves at 425 bits), and every check, every sum at t_J and every comparison runs at 1024 bits. The chord's
+linear solves run at 640 bits (as full1.py).
+
+### The system
+
+- The one-node form S system of `start/D1000_zJ0.5.npz` (from D1000.npz, x_l = 0.7071067811865476, the double nearest
+  1/√2; kt 36), with kc 240, kfreeze 31, freeze_m 0, two_pi 1 (the lane's 2π), L = 289 unknowns.
+- F_fact(z) = F_A0(z) + R_B(z).
+  - F_A0: hp's `residual_s` with the horizon series in the Moebius variable at a 2 to order ks 498 = N − 1, which is
+    A_0 of the a 2 band split.
+  - R_B: bands 1 and 2 at the join, on hp's horizon rows 144..287 (p, m, c, 48 each). E^k A_k = ((1 + a) t_J)^(kN)
+    s_k(t_J) for k = 1, 2. t_J = (1 − x_l²)/(1 + 2 x_l²) exactly, from x_l² as an exact rational; x_l² is not 1/2, so
+    E(t_J) is not 1 (it is about 1 − 2e-14), and the s form needs no E.
+  - s_1 comes from the s-form grade-1 recurrence forced by A_0 alone (V1s showed it equals (1 − t)^−N W*). s_2 comes
+    from Q_2(s_1). Both are solved at 425 bits to order L 800, from A_0 of the mpmath profile (`profile_s.profile`, an
+    implementation independent of hp's Rust series) at 425 bits, orders 0..N + 2.
+  - Rows: U, V, c of the bands give p = (U + x_l V)/2, m = (U − x_l V)/2 and c. The p rows go through multishoot's
+    projector Π onto the odd harmonics k ≤ 31 (`projected.rs`: Π_ij = (1/M) Σ 2 cos(k (i − j) π/M)). The m and c rows
+    are not projected (freeze_m 0). The sign comes from S0.
+- The plant: F_p(z) = F_fact(z) − F_fact(z0), with z0 the start state. So z0 is an exact root, and Delta0 is z0's
+  Delta. The run starts from z0 with Delta + 1e-10.
+- The solve is a chord iteration, z ← z − K^−1 F_p(z), with K fixed:
+  - K = J_A0 + B. J_A0 is hp's `jacobian_s` of the A_0 system at z0 (octo-double).
+  - B is the forward difference (h 1e-24) of hp's F(ks 1517, a 8) − F(ks 498, a 2) at z0, in the 48 m_h columns and
+    Delta. This is full1.py's construction. The guard columns 1, 48 and 97 must give ≤ 1e-80, or the run stops.
+  - gain = Σ_i |(K^−T e_Delta)_i|, the first-order change of Delta per unit residual under K.
+
+### Criteria
+
+The main run passes iff, at its last iterate, both hold:
+1. |Delta − Delta0| ≤ 1e-25 (the gist's bar).
+2. gain · max|F_p| ≤ 1e-27.
+
+Criterion 2 is an estimate, not a bound. It holds only while K stands in for F_p's Jacobian. The steps' contraction
+shows that.
+
+Stop rules:
+- The floor rule: an evaluation that cuts max|F_p| by less than 10× ends the run.
+- The run also stops once both criteria hold.
+- Cap: 6 chord steps for the main run.
+
+### Controls
+
+Both must fail criterion 1.
+
+- **C1, band 1 dropped (t5's control of record).** F_c1 = F_A0 + R_B2 − F_fact(z0), with the same K, the same start
+  and a cap of 4 steps.
+  - Prediction: it stalls near Delta − Delta0 ≈ 1e-10. Without band 1, nothing lifts A_0's 32 near-null directions:
+    band 2's derivative is about 1e-45.
+  - Its criterion 2 can read small (about 3e10 × 1e-44) while Delta is off, because the gain is K's and K is not
+    F_c1's Jacobian. That will be reported, and it is not a pass.
+- **C2, A_0 only (the acceptance's control).** F_c2 = F_A0 − F_A0(z0), with the same K and start and a cap of 4
+  steps. It uses only hp evaluations, so it takes seconds.
+- **Correction to the band-2 post.** A band-1 sign flip does fire under this K: the iteration factor along the
+  near-null directions is about 2. The post said that it could not fire. That holds only when each system uses its
+  own exact Jacobian. The sign control is offered to t5 and will not be run unless asked.
+
+### Checks at z0, before the chord runs
+
+These run in the z0 evaluation, at 1024 bits.
+
+- **S0, mapping and sign.** hp's F(ks 498, a 2) − F(ks 60, a 2) at z0, against the profile's orders 61..498 summed at
+  t_J and mapped to rows.
+  - Bar: max over rows |diff| ≤ 1e-40 · max|ΔF_hp|, for exactly one sign.
+  - Not vacuous: each of p, m and c must have max|ΔF_hp| ≥ 1e-30.
+  - Rows 0..143 and 288 must have ΔF_hp = 0 exactly.
+  - Mutations: `swap` (the sign of x_l V flipped, so p and m are exchanged) must fail. `noPi` (the p rows
+    unprojected) is reported. It can fire only if the p rows' harmonics above 31 exceed the bar.
+- **S1, band rows.** R_B(z0) against hp's F(1517, a 8) − F(498, a 2) at z0.
+  - Bar: max|diff| ≤ 1e-70 absolute. Band 1 is about 1e-44, band 2 about 1e-86 and band 3 about 1e-129, if z0 lies
+    on the solution to that level. A regularity defect at z0 would raise band 1 and band 2 together in both
+    computations.
+  - hp's own truncation, F(1717, a 8) − F(1517, a 8), is reported beside it.
+  - Mutation: band 1 dropped must fail.
+  - Diagnostic: band 2 dropped. That gap is near 1e-86, below the bar, so it is not a control.
+- **Truncation, at every evaluation.** R_B with s summed to L − 20, against L: ≤ 1e-70 absolute. Otherwise the run
+  is INCONCLUSIVE.
+
+### Predictions (not criteria)
+
+- Step 1 brings Delta − Delta0 to about 1e-17 (full1: 1.74e-17 from 1e-10). Step 2 brings it to ≤ 1e-25.
+- max|F_p| starts at about 1e-12. It reaches criterion 2 in 3 or 4 steps, with an od floor near 1e-110.
+- C1 and C2 stall near 1e-10.
+- Cost: one F_fact evaluation takes about 12 min, of which the profile is about 9. B and J_A0 take about 57 min.
+
+### Runs
+
+The folder is `planted/s2/` and the log is `runs_s2.txt`. The profiles' AMPL files stay in scratch, outside the raw
+folder; each iterate's state (8 parts) is kept.
+- Slot 1: K (B, the guard columns and J_A0).
+- Slot 2: the z0 evaluation (S0, S1, the truncation check, F_fact(z0)).
+- Then the main run and C1 in parallel, with C2 first in C1's job.
+
+### Step 2 amendment (written 2026-12-01 22:32 UTC, before any step-2 run)
+
+- **C2f, a second A_0-only control.** F_c2f = F_A0 − F_fact(z0), with the same K, the same start and a cap of 4 steps.
+  - C2 as written has z0 as its exact root, so it tests only whether K's band columns are needed.
+  - C2f is the A_0-only method against the same plant as the main run and C1.
+  - Both must fail criterion 1.
+- **H, the band sums at t_J (in the z0 evaluation).** s_1 and s_2 are summed at t_J by the Horner loop that builds the
+  band rows (1024 bits). The sums times (1 − t_J)^(kN) are compared against band2s.py's `a2_from_s` order 0, a Taylor
+  shift through `a1.Smat`, which is a separate code path.
+  - Bar: relative ≤ 1e-100 for k = 1 and k = 2.
+  - Mutation: the Horner loop at the A-form point t = 1/(2 + a), in place of the exact t_J. It must fail. This is
+    the trap that x_l² ≠ 1/2 sets.
+- **hp's ks 1717.** If hp cannot form the ks 1717 series, S1 reports that its own truncation is not measured. S1's
+  verdict is then judged as written.
+
+### Step 2 amendment 2 (written 2026-12-01 23:50 UTC, after the z0 evaluation failed, before any chord run)
+
+The z0 evaluation (`s2/z0eval_D1000.log`, rc 1) failed H and S1. Both causes are found. The bars do not change.
+
+- **H failed at 1e-95.8 for k = 2 (bar 1e-100).** The Horner loop dropped s̃_0, the order-0 term of band2's
+  s̃ = t·s. The solve carries it as an unknown, and `a2_from_s` keeps it. For s_2 it is 3.4e-63
+  (`s2/s2prec_D1000_dps127_dmathp.log`), a real term. `planted_s2.ssum` now keeps s̃_0/t. This was an error in the
+  check path, not in hp or the bands.
+- **S1 failed at 1.203e-59 (bar 1e-70).** R_B was built on the exact equations, and hp's band on hp's discrete
+  equations. They differ in two places:
+  1. hp's quad- and octo-double lanes apply the d/dθ matrices as hi + lo + c. That is 1e-49 relative from the exact
+     matrices. `profile_s.dmat_hp` reproduces hp's matrices entry for entry (`s2/dmatcmp_M48.log`).
+  2. hp's `horizon_mob` solves (ω D_e + κ) X_0 = q_0 − ω D_e·1. The last term is the rounded matrix's row sums.
+     mobius_mp leaves it out, which is exact only for the exact matrix.
+  - With (1) alone, R_B is 2.301e-70 from hp's band (`s2/s2prec_D1000_dps127_dmathp.log`). hp's slaving
+    refinement at 4 or 8 octo-double steps gives the same bits (`s2/hprefine_D1000_r{4,8}.log`).
+  - With (1) and (2), the profile's orders 1–4 match hp's F(ks k) − F(ks k − 1) to 6.9e-129 relative. Without (2)
+    they are 3.7e-58 apart (`s2/lowcheck_de1_D1000.log` against `s2/lowcheck_D1000.log`).
+  - `profile_s.profile` with dmat "hp" (main checkout) has the same omission. It is reported, not fixed here.
+- **Change.** The profile and the band solves use hp's discrete equations: hp's matrices in the profile
+  (`profile_s.profile`, dmat "hp") and in `a1.load`, and the −ω D_e·1 term (`mobius_mp.HP_DE_ONE` in the scratch copy
+  `mob1129`). The planted truth is hp's solution, so the method has to solve hp's equations. S1 then compares the
+  same discrete problem on both sides.
+- **Rerun.** The z0 evaluation reruns in full with a new profile file before any chord run. Every check and bar is as
+  written: S0 at 1e-40 relative, S1 at 1e-70 absolute, H at 1e-100 relative, and the truncation check at 1e-70.
+- **Not a criterion.** max|F| at z0 is 7.167e-37 at every ks (`s2/z0eval_D1000.log`), so z0 solves hp's system only
+  to that level. It is reported with the verdict.

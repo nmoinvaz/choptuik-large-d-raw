@@ -1,0 +1,24 @@
+planted_s2 z0eval start 2026-12-01 23:53:26; kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']}; python-flint 0.9.0; start/D1000_zJ0.5.npz s2/z0_hpeq_D1000.json --L=800
+hp F(ks 498, a 2.0) at z0: max 7.167e-37; 8 s
+hp F(ks 60, a 2.0) at z0: max 1.393e-21; 9 s
+hp F(ks 1517, a 8.0) at z0: max 7.167e-37; 72 s
+hp F(ks 1717, a 8.0) at z0: max 7.167e-37; 166 s
+dmat hp: largest relative difference from the exact matrices 1e-49.0; mobius_mp's from the same exact sums 1e-124.9
+profile of D1000_zJ0.5.npz: K 501, dps 127, a 2.0, hp's equations: series 559 s, all 563 s
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/s2tmp/z0_ampl_hpeq.npz: D 1000, N 499, M 48, a 2, 425 bits, J 2, Pa 515, Pfix 486, Delta from the state agrees with the npz's 17-digit print (rel 9.9e-18); read in 4 s
+residuals formed in 2 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-58.4, G 1e-127.2, C 1e-126.4, A 1e-125.8, AB 1e-124.0
+S0: hp F(ks 498) - F(ks 60) at z0 against the profile's orders 61..498 at t_J, mapped: relative 1e-109.5 (sign +1), 1e0.3 (sign -1); bar 1e-40; max|dF| p 1.95e-22, m 1.03e-22, c 1.39e-21 (each >= 1e-30); rows 0..143 and 288 nonzero: 0: PASS, sign +1
+  mutation swap (p <-> m): 1e-0.7 (fired); noPi (reported): 1e-16.5
+L_k's series and Q_1 to order 805 at 425 bits in 3 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+solve s_1: grade 1, Ã to order 803, 425 bits, 111 s; self-check (worst log10 |residual|/max term): X -125.2 (order 803), G -125.2 (order 598), C -127.2 (order 33), A -125.2 (order 599), AB -125.2 (order 588)
+L_k's series and Q_1 to order 802 at 425 bits in 3 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+Q_2 formed in 4 s
+solve s_2: grade 2, Ã to order 800, 425 bits, 141 s; self-check (worst log10 |residual|/max term): X -125.2 (order 795), G -125.2 (order 789), C -127.2 (order 3), A -125.2 (order 718), AB -125.4 (order 754)
+bands at z0: max|R_B1| 2.983e-44, max|R_B2| 1.492e-91; truncation (last 20 orders of each s) 5.422e-151 (bar 1e-70): OK
+H: Horner at t_J times (1 - t_J)^(kN) against a2_from_s order 0: k 1 1e-306.6, k 2 1e-306.2 (bar 1e-100): PASS; mutation t = 1/(2 + a): k 1 1e-13.5, k 2 1e-13.2 (fired)
+S1: max|R_B - (F(ks 1517, a 8.0) - F(ks 498, a 2.0))| 4.803e-127 (bar 1e-70): PASS; hp's band rows max 2.983e-44; hp's own truncation F(1717) - F(1517) 2.856e-134
+  mutation band 1 dropped: 2.983e-44 (fired); diagnostic band 2 dropped: 1.492e-91
+F_fact(z0): max 7.167e-37 (F_A0 7.167e-37); hp's full system at z0 7.167e-37
+z0eval: PASS; 1012 s
