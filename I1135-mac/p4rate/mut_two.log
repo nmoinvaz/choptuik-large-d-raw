@@ -1,0 +1,65 @@
+1. step (vi): Fr_bound, Fr_bound2, ratio_bound, ratio_second
+  [1] Fr_bound                             PASS  max ‖F − 1‖/bound = 0.125 over 2050 points
+  [1] Fr_bound2                            PASS  max ‖F − 1 − q/k‖/bound = 0.01667 over 1744 points
+  [1] ratio_bound                          PASS  max ratio of the two sides 0.125 over 1435 points
+  [1] ratio_second                         PASS  max ratio of the two sides 0.01501
+  [1] k(ratio − 1) → s(1 − s)/4            PASS  max relative deviation at k = 10⁶: 1.28e-5
+  [1] k²(ratio − 1 − s(1 − s)/(4k)) bounded PASS  max over k = 10³…10⁶ of k²‖…‖/C₂ = 0.015
+2. step (iv): g_bound
+  [2] g_bound                              PASS  max ratio of the two sides 0.07742 over 8050 points
+  [2] κ(g − 1) → −β(β + 1)/2               PASS  max relative deviation at κ = 10⁶: 6.59e-6
+3. the prefactor: Q_eq, Q_bound, Q_isBigO's constant, control_no_two
+  [3] Q_eq                                 FAIL  max relative ‖Q − g(κ)‖ = 2.97 over 1610 points
+  [3] Q_bound                              FAIL  max ratio of the two sides 1.575e+7
+  [3] Q_isBigO (constant 4B, ε < δ)        FAIL  max ‖Q − 1‖/(4Bε) = 7.877e+6
+  [3] Q0 → 2^(−β)                          PASS  max ‖Q0(10⁻¹²) − 2^(−β)‖ = 1.37e-11
+  [3] |2^(−β)| ≠ 1 when Re β ≠ 0           PASS  
+4. the paper's 3.65 + 0.96i at μ = 1
+  [4] s(1 − s)/4 at s = iω_∞               PASS  3.6521807 + 0.95553397i
+  [4] k(ratio − 1) at k = 10⁶              PASS  3.6521878 + 0.95553025i
+5. witnesses of review/MustFail1135zd.lean
+  [5] norm_prod…sub_sum_le                 PASS  S = {0}, u = 1: 0 against e − 3
+  [5] exp_sub_one_sub_mono                 PASS  σ = −2, U = 0: e⁻² + 1 against 0
+  [5] telescope_eq                         PASS  f = 2⁻ⁿ, u = 1, N = 0: 1 against 1/2
+  [5] telescope_bound                      PASS  f(0) = 2, u₀ = 1, U = 1: 1 against e − 2
+  [5] telescope_bound2                     PASS  f = 1, u = 0, U = 0, L = 1, δ = 1, g = 0: 1 against 0
+  [5] inv_sq_le_telescope                  PASS  x = 1/2: 4 against 8/3 (true at x = 1: 1 against 1)
+  [5] sum_inv_sq_le                        PASS  κ = 1, N = 2: 5/4 against 1
+  [5] sum_inv_cube_le                      PASS  κ = 1, N = 2: 9/8 against 1
+  [5] sum_telescope                        PASS  N = 0, q = κ = 1: 0 against 1/2
+  [5] norm_mul_add_ge                      PASS  x = 2, a = b = −1: 2 against 1
+  [5] Gamma_add_ne_zero                    PASS  e = −1 ≠ 0, k = 1: Γ(0) = 0 (Mathlib's Complex.Gamma_zero)
+  [5] Fr_step                              PASS  a = b = c = d = 1, k = 0: 1 against 3
+  [5] Fr_tendsto, Fr_tendsto_shift         PASS  a = b = c = d = 1: F ≡ 1, limit 1, not 0
+  [5] natCast_add_eq                       PASS  k = n = 0: 0 against 1
+  [5] norm_u_le                            PASS  x = 2, a = b = −1, q = 1: 1 against 1/4
+  [5] norm_e_le                            PASS  x = 2, a = b = −1, q = 1: 5/6 against 1/2
+  [5] sum_norm_u_le                        PASS  k = 2, a = b = −1, q = 1, N = 1: 1 against 1/2
+  [5] Fr_bound                             PASS  a = b = 2, c = 1, d = 3, k = 4, F = 0.833333: 1/6 against e^(1/16) − 1 = 0.06449
+  [5] Fr_bound2                            PASS  same a, b, c, d, k = 100, F = 101/102: 0.0198 against 0.012
+  [5] ratio_hyp                            PASS  NoPole 0 fails at m = 0
+  [5] ratio_q                              PASS  s = 1: 0 against 1/2
+  [5] norm_q                               PASS  s = −1: 1/2 against 1
+  [5] k0_hyp                               PASS  s = 10i, k = 223 ≥ k₀ = 222.245: 16‖s(1 − s)/4‖ = 401.995
+  [5] ratio_bound                          PASS  s = i, k = 8 ≥ k₀ = 7.4787: 0.0434 against e^(√2/64) − 1 = 0.02234
+  [5] ratio_second                         PASS  s = i, k = 100: 0.007067 against C₂/k² = 0.00134
+  [5] eventually_k0                        PASS  s = 0: k₀ = 4, and k ≤ 4 fails for every k ≥ 5
+  [5] ratio_isBigO (O(1/k²))               PASS  s = i: k²‖ratio − 1‖ at k = 10³…10⁶ grows ×10 per decade (Lean: control_ratio_rate)
+  [5] ratio_second_isBigO (s(1 − s)/(2k))  PASS  s = i: grows ×10 per decade (Lean: control_ratio_coeff with c = s(1 − s)/2)
+  [5] not_isBigO_inv                       PASS  q/k = O(1/k) for every q
+  [5] Gamma_sub_ne_zero                    PASS  β = 1, x = 1: Γ(0) = 0 in Mathlib
+  [5] ofReal_cpow_ne_zero                  PASS  x = 1, β = 1: (x − 1)¹ = 0
+  [5] g_step                               PASS  β = i, κ = 1: g(1) = 1.831 + -0.5696i, the mutated right side is i·g(1)
+  [5] u_bound                              PASS  β = 1, t = 1/20, u = −t²: 1/400 against 1/800
+  [5] g_tendsto                            PASS  β = i: g(κ + n) → 1, not 0
+  [5] g_bound                              PASS  β = i, κ = 100: 0.007101 against e^(20/κ²) − 1 = 0.002002
+  [5] Gamma_ne_zero_of_im                  PASS  β = −1: Γ(−1) = 0 in Mathlib
+  [5] kap_pos                              PASS  ε = −1/2: κ = −1/2
+  [5] Q_eq                                 FAIL  β = i, ε = 1/2: ‖g(3/2)/g(5/2)‖ = √13/3
+  [5] Q_bound                              FAIL  β = i, ε = 10⁻³: 0.6806 against e^(40ε²) − 1 = 4.0e-5
+  [5] Q_isBigO (O(ε²))                     FAIL  β = i: (Q − 1)/ε → −β(β + 1) = 1 − i ((-2.30761e+11 - 6.38961e+11j) at ε = 10⁻¹²), ‖Q − 1‖/ε² grows ×10 per decade
+  [5] Q_tendsto                            FAIL  β = i: Q → 1, not 0
+  [5] prefactor_isBigO (Re s ≠ 0)          PASS  s = −2: β = 0, and Q carries Γ(β) = Γ(0) = 0 in Mathlib, so Q ≡ 0 and Q − 1 = −1 is not O(ε)
+  [5] control_no_two (Q0)                  PASS  s = i, β = 1 + i/2: Q0 → 2^(−β), ‖2^(−β)‖ = 1/2
+  [5] Q0_mul                               PASS  β = 1, ε = 1/3, κ = 2: 1/2 against 1/4
+FAIL (7 failures; parts [3, 5]); mutate=two
