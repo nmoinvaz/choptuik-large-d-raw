@@ -8,7 +8,6 @@ images. The PDFs are not stored here; their SHA-256 hashes identify the copies r
 | Work | URL | Bytes | SHA-256 | Read |
 |---|---|---|---|---|
 | J. B. Bland, PhD thesis, U. Manitoba (2007), MSpace handle 1993/20437 (scan with OCR, 206 PDF pages) | https://mspace.lib.umanitoba.ca/bitstreams/319e409d-2cfd-46d5-93ca-2bc913dbbbfb/download (item page https://mspace.lib.umanitoba.ca/items/25c2bbc1-c14f-4a1f-a308-97c39ad0b4d5/full) | 4213228 | ff91d5f47c7a8a0585bca035ceb846b13414afc1da6bed82afa97274f1f102f3 (MD5 b01fdcf99be10de9de38878e57fb49f2, as #629) | Ch. 4.1 (method), §4.2.3 and Table 4.4 (printed pp. 148–149, PDF 161–162, also as page images), the fits of pp. 154–156 (PDF 167–169, images of 168–169) |
-| C. Ecker, F. Ecker, D. Grumiller, T. Jechtl, arXiv:2602.10185v2 | https://arxiv.org/pdf/2602.10185 | 3290357 | 35975e3125a4083b3f709186c66b4d166763f15ca967af314194a257e59461e9 | introduction (p. 5), §6.2.1 and Fig. 16 (p. 40, also as a page image), Eq. (110) |
 | J. Jałmużna, C. Gundlach, T. Chmaj, arXiv:1510.02592v1 | https://arxiv.org/pdf/1510.02592 | 1458889 | 19bb96ed866ac2e384bdf54c522e4b28ef82addb46d0ed214e286f7340b989a7 | abstract, Secs. I–II, the scaling results (Sec. IV) |
 | D. Garfinkle, gr-qc/0008023v2 | https://arxiv.org/pdf/gr-qc/0008023 | 281929 | fce30c1daf1002561d035377a0d59a1a9d6d263efef794e75220965a0a001200 | in full (5 pages) |
 | D. Garfinkle, C. Gundlach, gr-qc/0205107v2 | https://arxiv.org/pdf/gr-qc/0205107 | 103469 | f9861cd5cf12d9e52ef7c553967972c8521948d60a1efa0095fb9554448e993a | in full (5 pages) |
@@ -20,10 +19,9 @@ images. The PDFs are not stored here; their SHA-256 hashes identify the copies r
 Pages opened without a PDF:
 
 - ar5iv gr-qc/0007008 (Pretorius and Choptuik): abstract, the numerical method and resolution, the scaling result.
-- arXiv HTML 2602.10185v1, §6.2.1 (the same sentence on Bland's point as v2).
 - arXiv abstract pages (title, authors, journal-ref, DOI, versions): gr-qc/0007008, gr-qc/0008023, gr-qc/0008060
   (Husain and Olivier; the abstract is the only part read), gr-qc/0101073, gr-qc/0109002, gr-qc/0205107,
-  1510.02592v1, 1702.04601 and 2602.10185.
+  1510.02592v1 and 1702.04601.
 
 Seen in search results and not opened (titles only): gr-qc/0404033, gr-qc/0112023, gr-qc/0109009, arXiv:1309.1629
 and arXiv:1401.4093; Hirschmann, Wang and Wu, gr-qc/0207121.
@@ -38,9 +36,6 @@ Short quotes used in the addendum and the note, with locators:
   scalar field in three space-time dimensions is, at most, continuously self-similar and not discretely self-similar.
   This conclusion could be consistent with the findings of Pretorius and Choptuik [51] and Husain and Olivier [52] ...
   In the model studied here, however, different boundary conditions are used."
-- Ecker et al. v2, p. 40 (§6.2.1): "As seen in the Fig., the data point ∆ = 0.1379 ± 0.0042 at D = 3.02 from Ref.
-  [18] suggests an even faster fall-off." Introduction (p. 5): "PhD thesis by Bland [18], which provides nine data
-  points from D = 3.02 to D = 3.9".
 - Jałmużna, Gundlach and Chmaj, abstract: "This approximation is only C3 at the lightcone and has three growing
   modes. We conjecture that pointwise it is a good approximation to a yet unknown true critical solution that is
   analytic with only one growing mode"; "γ = 8/7 and a mass-scaling exponent of δ = 16/23".
