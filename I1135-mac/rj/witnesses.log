@@ -1,0 +1,17 @@
+t_prod_le_k, w 0, k 1, l 2, n 4: t2 t2 = 0.5625, t1 t3 = 0.9375
+lapse, w 0, n 1: sum = 1.0, (1 + t1) t1 = 0.75
+t_le_ratio, w 0, j 2, k 0: t2 = 0.75, t3 (1/2)^2 iv(1/2, 0) = 0.375
+piece, w 0, i 1, l 0, L B1 B2 1: lhs = 0.9375, rhs/2 = 0.46875; piece' rhs/4 = 0.234375
+sumA, w 0, Om 0, j 10: lhs = 13608.1, t11 x^30 PA = 1.74326e-23
+sumB, w 0, j 10: lhs = 6804.05, t11 x^30 PB = 7.949e-24
+sumC, w 0, j 10: lhs = 2936.71, t11 x^30 PC = 3.71159e-24
+norm_lapG_le, w 0, m 2, u = v = t: |g_2| = 0.0625, gam t1/2/4 = 0.05859375
+norm_bI_le, w 0, lr 0, nu 0, j 10, u = v = z = t, c 1e6, cb 0: |bI| = 4.05972e+9, bound = 3886.86
+arith, nu 1, w 0, j 10: lhs = 0.00101173, CrTot(1, 2, 0) nu x^2 = 0.000337244
+PA_le, t1 t2 t3 1, x 1/10, Om 1, L 0: rhs - PA = (L - Om x) Q = -0.25573
+rint_le, w 1, nu mu 3, j 10, p 1: |r_j| = 0.000644282
+rint at w_phys, nu 3, mu 1, j 10, p 1: |r_j| = 2.15083e-6
+rint at w_phys, nu 3, mu 3, j 10, p 1: |r_j| = 0.0020621
+rint at w_phys, nu 3, mu 5, j 10, p 1: |r_j| = 0.539957
+PA_le, direct: rhs - PA(1, 1, 1, 1, 1/10) = -0.25573
+exit 0
