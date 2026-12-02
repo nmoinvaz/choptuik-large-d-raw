@@ -52,3 +52,39 @@ harmonics j ≤ jP (`negn_dd.py --jP`, cfc675f5), on the Mac. `diff_full_M16` is
 ```
 python3 negn_dd.py state ../data/modecount_state_D30.0688_M48.npz --M 16 --kc 220 --ks 160 --xm 0.46875 --jP 9 --it 8 --procs 2
 ```
+
+## step3/ (2026-12-02, from 18:30 UTC): n < 0
+
+The series' radii (|a_k|^(−1/k) at k 120–240, M 16; `negn_march.py radius`, at hp's states for e > 0 and at the jump's
+extrapolated states for e < 0), which set the matching at n < 0 (amendment 3):
+
+| D or e | centre | horizon |
+|---|---|---|
+| D 30.07 | 0.66 | 0.72 |
+| D 67.8 | 0.89 | 0.51 |
+| D 100 | 1.07 | 0.46 |
+| D 173.5 | 1.36 | 0.40 |
+| e −0.01 (extrapolated state) | 0.47 | 0.73 |
+| e −0.02 (extrapolated state) | 0.30 | 0.50–0.57 |
+
+`diag124/` (`run.sh`, `run2.sh`; code in `code.txt`, `code2.txt`): the jump to e = −1/124 (n = −124) in several
+variants, each seeded with hp's states (D 30 from `hp/data`, D 67.8–173.5 from raw T73, T75, T138-win2), M 16 unless
+named, kc 260, ks 200, x_h 0.6875, steps of order 80. #1098's series (a₀…a₁₃) gives 1.556794379553021 at this e, with
+a band of 3e-13 from its coefficient ranges.
+
+| variant | x_m | steps | Δ | Δ − series |
+|---|---|---|---|---|
+| `jt3`: jP 11, the D 30 point solved (hpraw + solved start; 9ed85085) | 0.21875 | 12 | 1.556794177248565 | −2.0e-7 |
+| `m16j11`: jP 11 | 0.21875 | 12 | 1.556794107618052 | −2.7e-7 |
+| `m16j11xm`: jP 11 | 0.1875 | 16 | 1.556793518518031 | −8.6e-7 |
+| `m16j9`: jP 9 | 0.21875 | 12 | 1.556792507687743 | −1.9e-6 |
+
+Each converged to max|F| ≤ 1.2e-26, and every matching condition, including the P components outside jP, holds to
+1e-27. The residual on the straight line between the first two is a parabola, 1.2e-14 at the midpoint: two distinct
+roots. The reading (amendment 3): at n < 0 the selection against the centre's subdominant x^(1−n) acts at x_m only
+through a factor that shrinks like a power of x_m to the |n|, so in double-double the solutions at |n| = 124 form a
+family about 2e-6 wide in Δ.
+
+An earlier jump to e = −0.008 is n = −125, a centre resonance: Δ 1.557567815584167, 4.7e-5 from the series, with
+exactly 16 (= M) weak directions (`res125/`, killed after its first Newton phase). The code now refuses an e within
+0.1 of an odd n.
