@@ -2812,9 +2812,14 @@ from 1e-10 would mean V rotates between iterates, and is reported as a discrepan
 - The control with nothing held and a fresh J is `held/ctl_c31_h1e-17` (failed, rc 1, held item above).
 
 **Runs.** F1, then F2 in one lane, then `freeze.py newton` from 1e-17 and from 1e-10, one per lane. Logs and states in
-`planted/freeze/`, run lines in `planted/runs_f.txt`.
+`planted/freeze/`, run lines in `planted/runs_z.txt` (job `jobZ1.sh`; F0's line is in `runs_h.txt`).
 - F0 (`freeze_unit.py`, no hp): a planted 30×30 K with singular values 1e-40, 1e-39, 1e-38 under a gap to 1e-30. ritz
   must return them to 1e-6 and n = 3 below 1e-34, the identity must hold to 1e-90 relative, the bound must hold, and
   the step must have no component along V (1e-90). Control `--uctl=drop` must break the identity. Result: σ 1.000000e-40,
   1e-39, 1e-38, identity 4.536e-141, max|Vᵀd|/max|d| 9.412e-136, PASS; the control breaks the identity at 1.534e-1
   (`freeze/unit.log`, `freeze/unit_drop.log`).
+
+**Amendment (written 2026-12-02 05:20 UTC, before F1 ran).** F1's reference test as written, σ1, σ20 and σ21 within 1e-6 of
+`nearnull_K_D1000_k26.log`, cannot pass: the log prints 5 significant digits, so its values carry up to 1.2e-5 of
+rounding. F1 now requires equality to the log's 5 digits. A dry run of `ritz` on `s2/K_D1000.npz` (no F) gave σ1
+4.0438e-39, σ20 8.7108e-36 and σ21 1.0042e-32, n 20, gap 1152.8, ‖Vᵀe_Δ‖² 5.516e-14 and gain_P 3.774e27, in 58 s.

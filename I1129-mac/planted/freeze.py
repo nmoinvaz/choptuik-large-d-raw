@@ -7,7 +7,7 @@ P = I - V V^T, U = orth(K V), and the step d = -P K^-1 F_p is the frozen system'
 Usage (from this folder):
   freeze.py ident START.npz K.npz --h0=H [--bar=1e-34] [--ictl=drop] [--ref=held/nearnull_K_D1000_k26.log]
       Check F1: one projected step at z0 + H e_D with K from the file. Identity max|(I-UU^T)(F_p+Kd)| <= 1e-90 relative
-      to max|F_p|, the gain_P bound, n = 20 and sigma_1, sigma_20, sigma_21 within 1e-6 of REF. --ictl=drop takes U
+      to max|F_p|, the gain_P bound, n = 20 and sigma_1, sigma_20, sigma_21 equal to REF's to its 5 digits. --ictl=drop takes U
       from K V without V's last column: the identity must then fail by more than 1e-90. Exit 0 iff the check (or the
       control) does what it must.
   freeze.py chord START.npz K.npz --h0=H [--bar=1e-34] [--vctl=random] [--steps=12] [--hours=12] [--tag=T]
@@ -34,7 +34,7 @@ import basin as b  # noqa: E402
 import held as hd  # noqa: E402
 
 q, opt = b.q, b.opt
-OUT_STEP, LAM_MIN, ID_BAR, GAP, NMAX, REF_TOL = 1e-6, 2.0 ** -30, 1e-90, 1e2, 22, 1e-6
+OUT_STEP, LAM_MIN, ID_BAR, GAP, NMAX = 1e-6, 2.0 ** -30, 1e-90, 1e2, 22
 mp.dps = 150
 
 
@@ -209,9 +209,9 @@ def mode_ident(path, kpath):
     refs = {}
     for ln in open(ref):
         if ln.startswith("v") and "sigma" in ln:
-            refs[int(ln[1:ln.index(":")])] = float(ln.split("sigma ")[1].split(";")[0])
+            refs[int(ln[1:ln.index(":")])] = ln.split("sigma ")[1].split(";")[0]
     sig = [float(s) for s, _ in sv]
-    rok = info["n"] == 20 and all(abs(sig[i - 1] / refs[i] - 1) <= REF_TOL for i in (1, 20, 21))
+    rok = info["n"] == 20 and all(f"{sig[i - 1]:.4e}" == refs[i] for i in (1, 20, 21))
     print(f"F1 at z0 {h:+.0e} e_Delta: n {info['n']}, sigma_n {info['sigma_n']:.4e}, sigma_n+1 {info['sigma_n1']:.4e} "
           f"(gap {info['gap']:.1f}); |V^T e_Delta|^2 {info['vDelta2']:.4e}; Delta gain {gain:.4e}, gain_P "
           f"{info['gainP']:.4e}; max|F_p| {fm:.3e}, max|(I-UU^T)F_p| {fmP:.3e}; d_Delta {float(d[L - 1].mid()):+.6e}",
@@ -220,8 +220,8 @@ def mode_ident(path, kpath):
           f"{'PASS' if idok else 'FAIL'}" + (" [control drop: must FAIL]" if drop else ""), flush=True)
     print(f"  bound |d_Delta| {dD:.3e} <= gain_P max|(I-UU^T)F_p| {info['gainP'] * fmP:.3e}: "
           f"{'PASS' if bok else 'FAIL'}", flush=True)
-    print(f"  reference {os.path.basename(ref)}: sigma_1 {sig[0]:.4e} ({refs[1]:.4e}), sigma_20 {sig[19]:.4e} "
-          f"({refs[20]:.4e}), sigma_21 {sig[20]:.4e} ({refs[21]:.4e}), n {info['n']} (20): {'PASS' if rok else 'FAIL'}",
+    print(f"  reference {os.path.basename(ref)} (equal to its 5 digits): sigma_1 {sig[0]:.4e} ({refs[1]}), sigma_20 "
+          f"{sig[19]:.4e} ({refs[20]}), sigma_21 {sig[20]:.4e} ({refs[21]}), n {info['n']} (20): {'PASS' if rok else 'FAIL'}",
           flush=True)
     ok = (not idok) if drop else (idok and bok and rok)
     print(f"freeze ident{' control drop' if drop else ''}: {'does what it must' if ok else 'FAILS'}; "
