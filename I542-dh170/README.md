@@ -67,5 +67,6 @@ Written by t5d on 2026-12-02. Plan: issue #542, comment 7358244417, approved by 
     (4.1e-22 relative).
   - `noise_struct.py`, `noise_struct_M48.log`: where the noise sits. 73% of noise^2 is in the 10 largest entries, in rows
     of blocks 20-21 and columns of blocks 22-23 (some in blocks 0-1). The largest entry has relative noise 1.4e-19.
+  - `law_check.py`, `law_check.txt`: the noise law floor ~ 1e-32 (max |S^-1 b|)^2 against the planted runs, and the precision it requires.
   - `prefinal/`: the first planted runs, from the script before `BMUT` and `sigma_min` were added. Stopped part-way.
   - `graph/`: `plot_beyn_noise.py` and `beyn_noise.svg` (floor of the contour sum against the largest |S^-1 b|).
