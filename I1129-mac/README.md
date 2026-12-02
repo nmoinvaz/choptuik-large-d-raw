@@ -3091,3 +3091,28 @@ Configuration 4b passes if run 1 passes and run 2 fails; configuration 4 (n 22) 
 - jobZ1's later chords (`chord_h1e-10`, `chord_h1e-17_random`, `chord_h1e-17_bar0`) start after this note and so run
   under the new rule.
 - The stopping rule (06:11) is unchanged, and these runs are part of today's queue.
+
+**`chord_h1e-17` (n 20, one-step rule) ended by the one-step floor (added 2026-12-02 08:25 UTC).** rc 1 at 08:25 (7859 s, 1
+step, 31 F). At it 0 the full step's next step was 2.38e7 times its own size, so λ was halved 29 times, to 3.73e-9
+(ratio 0.992), and the accepted step cut max|(I − UUᵀ)F_p| 1.00×. The full step has Delta part −2.684e-16 and max
+1.409e-11, from the quadratic terms `fcurv` measured at n 20. As written above, it is rerun under the two-cut rule as
+`chord_h1e-17_f2` (jobZ9), in jobZ1's lane once jobZ1's list ends. jobZ1's `chord_h1e-10` started at 08:25 under the
+two-cut rule.
+
+**`chord_h1e-17_n24_f2` meets the bars (added 2026-12-02 08:47 UTC).** rc 0 at 08:46 (1457 s, 3 steps, 5 F, no damping),
+under the two-cut rule. Its control, `chord_h1e-17_n24_random`, is running; configuration 4b passes only if that
+control fails.
+
+| it | Delta − Delta0 | max\|(I − UUᵀ)F_p\| | gain_P · that | pending Delta step | cut |
+|---|---|---|---|---|---|
+| 0 | +1.000000e-17 | 4.545e-21 | 1.061e0 | −9.999e-18 | - |
+| 1 | +7.200391e-22 | 3.518e-38 | 8.210e-18 | −7.200e-22 | 1.29e17 |
+| 2 | +1.445087e-26 | 1.953e-38 | 4.557e-18 | −1.367e-30 | 1.80 |
+| 3 | +1.444950e-26 | 4.171e-53 | 9.74e-33 | +7.541e-43 | 4.7e14 |
+
+- (i) +1.444950e-26 ≤ 1e-25, (ii) 9.74e-33 ≤ 1e-27, (iii) 7.541e-43 ≤ 1e-25: met at it 3. Delta − Delta0 is the
+  frozen offset h‖Vᵀe_Δ‖² (1.445e-26), as expected for a start that differs from z0 only in Delta.
+- `same_path.py` (rc 0): it 0–2's Delta − Delta0 and max|(I − UUᵀ)F_p| equal the 07:45 run's to all 17 digits; its
+  control (shifted by one iterate) fired. It 3 equals floor24's diagnostic z₃ (+1.444950e-26, next step +7.5408e-43).
+- `chord_h1e-10` (n 20, from 1e-10, two-cut rule) ended rc 1 at 08:34 by the out rule at it 0: pending Delta step
+  −2.584e-2, which is `fcurv`'s −2.58e18 h² at h = 1e-10. The floor rule played no part.
