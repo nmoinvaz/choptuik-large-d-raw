@@ -36,4 +36,4 @@ Kernel and scripts: choptuik-large-d d40a9c62 with ks_gate.py 3b3bfc60 (`~/Sourc
 - `delta_direct.csv`: per D, Delta (40 digits), the prediction and its bar E, the difference, the record's error terms, the
   k* stage's gain, F and rc (`hp/i1087/direct_csv.py`). `sv.csv`: all singular-value rows, both kfreeze values.
 - `verdict.txt`, `verdict.csv`, `verdict_controls.txt`: `hp/i1087/verdict.py` on this folder (the posted criteria, OK or
-  BAD each) and its five mutation controls, each of which must report BAD.
+  BAD each) and its six mutation controls, each of which must report BAD.
