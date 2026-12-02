@@ -1,0 +1,655 @@
+  x ^ 2 - 1
+in the target expression
+  x ^ 2 - 4 ≠ 0
+
+x : ℂ
+h1 : x ≠ 1
+h2 : x ≠ -1
+this : x ^ 2 - 1 = (x - 1) * (x + 1)
+⊢ x ^ 2 - 4 ≠ 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135z.lean:29:54: error: unsolved goals
+x : ℂ
+h1 : x ≠ 1
+h2 : x ≠ -1
+h1' : 1 - x ≠ 0
+h2' : 1 + x ≠ 0
+h3 : x ^ 2 - 1 ≠ 0
+⊢ -(x * 2) + x ^ 3 * 2 = -(x ^ 2 * 2) + x ^ 4 * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135z.lean:39:78: error: unsolved goals
+n : ℝ
+x : ℂ
+h1 : x ≠ 1
+h2 : x ≠ -1
+h1' : 1 - x ≠ 0
+h2' : 1 + x ≠ 0
+h3 : x ^ 2 - 1 ≠ 0
+⊢ -(↑√n * x ^ 2 * 2) + ↑√n * x ^ 4 * 2 = -(↑√n * x * 2) + ↑√n * x ^ 3 * 2
+review/MustFail1135z.lean:48:106: error: unsolved goals
+x m : ℂ
+hx : x ^ 2 = m
+hm : m ≠ 0
+hm1 : m ≠ 1
+h1 : m - 1 ≠ 0
+h2 : 1 - m⁻¹ ≠ 0
+⊢ -1 = 1
+review/MustFail1135z.lean:71:2: error: Type mismatch
+  HasSum.mul_left (-2) (hasSum_geometric_of_norm_lt_one ht)
+has type
+  HasSum (fun i => -2 * m⁻¹ ^ i) (-2 * (1 - m⁻¹)⁻¹)
+but is expected to have type
+  HasSum (fun k => -2 * m⁻¹ ^ (k + 1)) (-2 * (1 - m⁻¹)⁻¹)
+review/MustFail1135z.lean:75:48: error: unsolved goals
+case calc.step
+x m : ℂ
+hx : x ^ 2 = m
+h : 2 ≤ ‖m‖
+hm : m ≠ 0
+hm1 : m ≠ 1
+t : ℂ := m⁻¹
+htdef : t = m⁻¹
+ht : ‖t‖ ≤ 1 / 2
+h1t : 1 / 2 ≤ ‖1 - t‖
+hne : 1 - t ≠ 0
+hmt : m * t = 1
+e : yfac x + 2 * (1 + t) = -2 * t ^ 2 * (1 - t)⁻¹
+hpos : 0 < ‖1 - t‖
+this : ‖1 - t‖⁻¹ ≤ 2
+⊢ 4 * ‖t‖ ^ 2 ≤ 4 * ‖t‖ ^ 3
+review/MustFail1135z.lean:120:33: error: linarith failed to find a contradiction
+u v : ℂ
+h : cexp v = u
+hu : u ≠ 0
+k : ℤ
+hb : |↑k| * (2 * Real.pi) < 3 * Real.pi
+hk : log u = v + ↑k * (2 * ↑Real.pi * I)
+him : u.arg - v.im = ↑k * (2 * Real.pi)
+a✝ : 1 ≤ |↑k|
+⊢ False
+failed
+review/MustFail1135z.lean:130:68: error: unsolved goals
+hre : True
+⊢ False
+review/MustFail1135z.lean:136:31: error: Application type mismatch: The argument
+  hre
+has type
+  0 ≤ ξ.re
+but is expected to have type
+  0 < re ?m.25
+in the application
+  ne_zero_of_re_pos hre
+review/MustFail1135z.lean:135:75: error: unsolved goals
+ξ : ℂ
+hre : 0 ≤ ξ.re
+⊢ log (ξ ^ 2) = 2 * log ξ
+review/MustFail1135z.lean:148:93: error: unsolved goals
+n : ℝ
+hn : 0 < n
+ξ : ℂ
+⊢ (n * ‖ξ‖ ^ 2)⁻¹ = (n * ‖ξ‖)⁻¹
+review/MustFail1135z.lean:152:96: error: unsolved goals
+n : ℝ
+hn : 0 < n
+ξ : ℂ
+⊢ ↑n * ξ ^ 2 = ↑n * ξ
+review/MustFail1135z.lean:182:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  cexp (?x - ?y)
+in the target expression
+  cexp (↑(Real.log n) + 2 * log ξ + ↑s * ↑Real.pi * I) * cexp (log (1 - (↑n * ξ ^ 2)⁻¹)) = 1 - ↑n * ξ ^ 2
+
+case h
+n s : ℝ
+hn : 0 < n
+hs : s = 1 ∨ s = -1
+ξ : ℂ
+hre : 0 < ξ.re
+him : 0 < s * ξ.im
+h2 : 2 ≤ n * ‖ξ‖ ^ 2
+hξ : ξ ≠ 0
+hm : ↑n * ξ ^ 2 ≠ 0
+ht : ‖(↑n * ξ ^ 2)⁻¹‖ ≤ 1 / 2
+ht1 : 0 < (1 - (↑n * ξ ^ 2)⁻¹).re
+h1t : 1 - (↑n * ξ ^ 2)⁻¹ ≠ 0
+hsI : cexp (↑s * ↑Real.pi * I) = -1
+hsq : (1 - ↑n * ξ ^ 2).im = -(n * (2 * ξ.re * ξ.im))
+hn' : ↑n ≠ 0
+⊢ cexp (↑(Real.log n) + 2 * log ξ + ↑s * ↑Real.pi * I) * cexp (log (1 - (↑n * ξ ^ 2)⁻¹)) = 1 - ↑n * ξ ^ 2
+review/MustFail1135z.lean:189:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑(Real.log n) + 2 * log ξ - ↑s * ↑Real.pi * I + log (1 - (↑n * ξ ^ 2)⁻¹)).im
+in the target expression
+  |(1 - ↑n * ξ ^ 2).arg - (↑(Real.log n) + 2 * log ξ + ↑s * ↑Real.pi * I + log (1 - (↑n * ξ ^ 2)⁻¹)).im| < 2 * Real.pi
+
+case hb
+n s : ℝ
+hn : 0 < n
+hs : s = 1 ∨ s = -1
+ξ : ℂ
+hre : 0 < ξ.re
+him : 0 < s * ξ.im
+h2 : 2 ≤ n * ‖ξ‖ ^ 2
+hξ : ξ ≠ 0
+hm : ↑n * ξ ^ 2 ≠ 0
+ht : ‖(↑n * ξ ^ 2)⁻¹‖ ≤ 1 / 2
+ht1 : 0 < (1 - (↑n * ξ ^ 2)⁻¹).re
+h1t : 1 - (↑n * ξ ^ 2)⁻¹ ≠ 0
+hsI : cexp (↑s * ↑Real.pi * I) = -1
+hsq : (1 - ↑n * ξ ^ 2).im = -(n * (2 * ξ.re * ξ.im))
+hn' : ↑n ≠ 0
+hR :
+  (↑(Real.log n) + 2 * log ξ - ↑s * ↑Real.pi * I + log (1 - (↑n * ξ ^ 2)⁻¹)).im =
+    2 * ξ.arg - s * Real.pi + (1 - (↑n * ξ ^ 2)⁻¹).arg
+⊢ |(1 - ↑n * ξ ^ 2).arg - (↑(Real.log n) + 2 * log ξ + ↑s * ↑Real.pi * I + log (1 - (↑n * ξ ^ 2)⁻¹)).im| < 2 * Real.pi
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135z.lean:216:102: error: unsolved goals
+n s : ℝ
+hn : 0 < n
+hs : s = 1 ∨ s = -1
+ξ : ℂ
+hre : 0 < ξ.re
+him : 0 < s * ξ.im
+h2 : 2 ≤ n * ‖ξ‖ ^ 2
+ω θ : ℂ
+⊢ θ - ω * ↑(Real.log n) - ω * log ξ * 2 + ω * ↑s * ↑Real.pi * I - ω * log (1 - (↑n)⁻¹ * ξ⁻¹ ^ 2) =
+    θ - ω * ↑(Real.log n) - ω * log ξ * 2 - ω * ↑s * ↑Real.pi * I - ω * log (1 - (↑n)⁻¹ * ξ⁻¹ ^ 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135z.lean:225:107: error: unsolved goals
+n s : ℝ
+hn : 0 < n
+hs : s = 1 ∨ s = -1
+ξ : ℂ
+hre : 0 < ξ.re
+him : 0 < s * ξ.im
+h2 : 2 ≤ n * ‖ξ‖ ^ 2
+a : ℂ
+hξ : ξ ≠ 0
+⊢ a * ↑(Real.log n) + a * log ξ * 2 - a * ↑s * ↑Real.pi * I + a * log (1 - (↑n)⁻¹ * ξ⁻¹ ^ 2) =
+    a * ↑(Real.log n) + a * log ξ * 2 + a * ↑s * ↑Real.pi * I + a * log (1 - (↑n)⁻¹ * ξ⁻¹ ^ 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135z.lean:236:84: error: unsolved goals
+q Pi p : ℝ → ℝ
+a ω : ℝ
+hq : Continuous q
+hPi : ∀ (y : ℝ), HasDerivAt Pi (p y) y
+hqp : ∀ (y : ℝ), q y = a + ω * p y
+θ₀ x : ℝ
+h0 : 0 ≤ x
+h1 : x < 1
+hpos : ∀ t ∈ uIcc 0 x, 0 < 1 - t ^ 2
+hderiv :
+  ∀ t ∈ uIcc 0 x,
+    HasDerivAt (fun t => -(a * Real.log (1 - t ^ 2)) - Pi (θ₀ + ω * Real.log (1 - t ^ 2)))
+      (2 * t * q (θ₀ + ω * Real.log (1 - t ^ 2)) / (1 - t ^ 2)) t
+hcont : ContinuousOn (fun t => 2 * t * q (θ₀ + ω * Real.log (1 - t ^ 2)) / (1 - t ^ 2)) (uIcc 0 x)
+⊢ -(a * Real.log (1 - x ^ 2)) - Pi (Real.log (1 - x ^ 2) * ω + θ₀) + Pi θ₀ =
+    -(a * Real.log (1 - x ^ 2)) + Pi (Real.log (1 - x ^ 2) * ω + θ₀) - Pi θ₀
+review/MustFail1135z.lean:272:58: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Real.exp ?x / Real.exp ?y
+in the target expression
+  Real.exp (-(-(a * Real.log (1 - x ^ 2)) - (Pi (θ₀ + ω * Real.log (1 - x ^ 2)) - Pi θ₀))) =
+    Real.exp (a * Real.log (1 - x ^ 2) + Pi (θ₀ + ω * Real.log (1 - x ^ 2))) * Real.exp (Pi θ₀)
+
+q Pi p : ℝ → ℝ
+a ω : ℝ
+hq : Continuous q
+hPi : ∀ (y : ℝ), HasDerivAt Pi (p y) y
+hqp : ∀ (y : ℝ), q y = a + ω * p y
+θ₀ x : ℝ
+h0 : 0 ≤ x
+h1 : x < 1
+⊢ Real.exp (-(-(a * Real.log (1 - x ^ 2)) - (Pi (θ₀ + ω * Real.log (1 - x ^ 2)) - Pi θ₀))) =
+    Real.exp (a * Real.log (1 - x ^ 2) + Pi (θ₀ + ω * Real.log (1 - x ^ 2))) * Real.exp (Pi θ₀)
+review/MustFail1135z.lean:280:52: error: unsolved goals
+q Pi p : ℝ → ℝ
+a ω : ℝ
+hq : Continuous q
+hPi : ∀ (y : ℝ), HasDerivAt Pi (p y) y
+hqp : ∀ (y : ℝ), q y = a + ω * p y
+μ θ x : ℝ
+h0 : 0 < x
+h1 : x < 1
+hx2 : 0 < 1 - x ^ 2
+hth : th0 ω θ x + ω * Real.log (1 - x ^ 2) = θ
+hlog : log (1 - ↑x ^ 2) = ↑(Real.log (1 - x ^ 2))
+⊢ ↑x / (1 - ↑x) = ↑x / (1 + ↑x)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135z.lean:297:57: error: unsolved goals
+q Pi p : ℝ → ℝ
+a ω : ℝ
+hq : Continuous q
+hPi : ∀ (y : ℝ), HasDerivAt Pi (p y) y
+hqp : ∀ (y : ℝ), q y = a + ω * p y
+n μ θ x : ℝ
+h0 : 0 < x
+h1 : x < 1
+hx1 : ↑x ≠ 1
+hx2 : ↑x ≠ -1
+⊢ cexp (-(↑n * ↑(Real.log x)) + ↑n * ↑(Real.log (1 - x ^ 2)) * (1 / 2)) * ↑x *
+                cexp (I * ↑μ * ↑θ - I * ↑μ * ↑ω * log (1 - ↑x ^ 2)) *
+              cexp (log (1 - ↑x ^ 2) * ↑a) *
+            cexp ↑(Pi θ) *
+          (1 - ↑x)⁻¹ -
+        cexp (-(↑n * ↑(Real.log x)) + ↑n * ↑(Real.log (1 - x ^ 2)) * (1 / 2)) * ↑x *
+                  cexp (I * ↑μ * ↑θ - I * ↑μ * ↑ω * log (1 - ↑x ^ 2)) *
+                cexp (log (1 - ↑x ^ 2) * ↑a) *
+              cexp ↑(Pi θ) *
+            (1 - ↑x)⁻¹ *
+          (1 + ↑x)⁻¹ +
+      cexp (-(↑n * ↑(Real.log x)) + ↑n * ↑(Real.log (1 - x ^ 2)) * (1 / 2)) * ↑x ^ 2 *
+                cexp (I * ↑μ * ↑θ - I * ↑μ * ↑ω * log (1 - ↑x ^ 2)) *
+              cexp (log (1 - ↑x ^ 2) * ↑a) *
+            cexp ↑(Pi θ) *
+          (1 - ↑x)⁻¹ *
+        (1 + ↑x)⁻¹ =
+    -(cexp (-(↑n * ↑(Real.log x)) + ↑n * ↑(Real.log (1 - x ^ 2)) * (1 / 2)) * ↑x *
+                    cexp (I * ↑μ * ↑θ - I * ↑μ * ↑ω * log (1 - ↑x ^ 2)) *
+                  cexp ↑(Pi θ) *
+                (1 - ↑x)⁻¹ *
+              (1 + ↑x)⁻¹ *
+            cexp (log (1 - ↑x ^ 2) + log (1 - ↑x ^ 2) * ↑a)) +
+        cexp (-(↑n * ↑(Real.log x)) + ↑n * ↑(Real.log (1 - x ^ 2)) * (1 / 2)) * ↑x *
+                cexp (I * ↑μ * ↑θ - I * ↑μ * ↑ω * log (1 - ↑x ^ 2)) *
+              cexp ↑(Pi θ) *
+            (1 - ↑x)⁻¹ *
+          cexp (log (1 - ↑x ^ 2) + log (1 - ↑x ^ 2) * ↑a) +
+      cexp (-(↑n * ↑(Real.log x)) + ↑n * ↑(Real.log (1 - x ^ 2)) * (1 / 2)) * ↑x ^ 2 *
+                cexp (I * ↑μ * ↑θ - I * ↑μ * ↑ω * log (1 - ↑x ^ 2)) *
+              cexp ↑(Pi θ) *
+            (1 - ↑x)⁻¹ *
+          (1 + ↑x)⁻¹ *
+        cexp (log (1 - ↑x ^ 2) + log (1 - ↑x ^ 2) * ↑a)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135z.lean:308:57: error: unsolved goals
+q Pi p : ℝ → ℝ
+a ω : ℝ
+hq : Continuous q
+hPi : ∀ (y : ℝ), HasDerivAt Pi (p y) y
+hqp : ∀ (y : ℝ), q y = a + ω * p y
+n μ θ x : ℝ
+h0 : 0 < x
+h1 : x < 1
+hx1 : ↑x ≠ 1
+hx2 : ↑x ≠ -1
+⊢ ↑√n * cexp (-(↑n * ↑(Real.log x)) + ↑n * ↑(Real.log (1 - x ^ 2)) * (1 / 2)) * ↑x *
+                cexp (I * ↑μ * ↑θ - I * ↑μ * ↑ω * log (1 - ↑x ^ 2)) *
+              cexp (log (1 - ↑x ^ 2) * ↑a) *
+            cexp ↑(Pi θ) *
+          (1 - ↑x)⁻¹ +
+        ↑√n * cexp (-(↑n * ↑(Real.log x)) + ↑n * ↑(Real.log (1 - x ^ 2)) * (1 / 2)) * ↑x *
+                  cexp (I * ↑μ * ↑θ - I * ↑μ * ↑ω * log (1 - ↑x ^ 2)) *
+                cexp (log (1 - ↑x ^ 2) * ↑a) *
+              cexp ↑(Pi θ) *
+            (1 - ↑x)⁻¹ *
+          (1 + ↑x)⁻¹ -
+      ↑√n * cexp (-(↑n * ↑(Real.log x)) + ↑n * ↑(Real.log (1 - x ^ 2)) * (1 / 2)) * ↑x ^ 2 *
+                cexp (I * ↑μ * ↑θ - I * ↑μ * ↑ω * log (1 - ↑x ^ 2)) *
+              cexp (log (1 - ↑x ^ 2) * ↑a) *
+            cexp ↑(Pi θ) *
+          (1 - ↑x)⁻¹ *
+        (1 + ↑x)⁻¹ =
+    ↑√n * cexp (-(↑n * ↑(Real.log x)) + ↑n * ↑(Real.log (1 - x ^ 2)) * (1 / 2)) * ↑x *
+                  cexp (I * ↑μ * ↑θ - I * ↑μ * ↑ω * log (1 - ↑x ^ 2)) *
+                cexp ↑(Pi θ) *
+              (1 - ↑x)⁻¹ *
+            (1 + ↑x)⁻¹ *
+          cexp (log (1 - ↑x ^ 2) + log (1 - ↑x ^ 2) * ↑a) +
+        ↑√n * cexp (-(↑n * ↑(Real.log x)) + ↑n * ↑(Real.log (1 - x ^ 2)) * (1 / 2)) * ↑x *
+                cexp (I * ↑μ * ↑θ - I * ↑μ * ↑ω * log (1 - ↑x ^ 2)) *
+              cexp ↑(Pi θ) *
+            (1 - ↑x)⁻¹ *
+          cexp (log (1 - ↑x ^ 2) + log (1 - ↑x ^ 2) * ↑a) -
+      ↑√n * cexp (-(↑n * ↑(Real.log x)) + ↑n * ↑(Real.log (1 - x ^ 2)) * (1 / 2)) * ↑x ^ 2 *
+                cexp (I * ↑μ * ↑θ - I * ↑μ * ↑ω * log (1 - ↑x ^ 2)) *
+              cexp ↑(Pi θ) *
+            (1 - ↑x)⁻¹ *
+          (1 + ↑x)⁻¹ *
+        cexp (log (1 - ↑x ^ 2) + log (1 - ↑x ^ 2) * ↑a)
+review/MustFail1135z.lean:320:2: error: ring failed, ring expressions not equal
+z : ℂ
+hz : z ∈ V
+h : z ^ 2 + 1 = 0
+⊢ 2 = 0
+review/MustFail1135z.lean:327:71: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+  hz
+has type `True` which has no fields.
+review/MustFail1135z.lean:328:97: error: Application type mismatch: The argument
+  hz
+has type
+  z ∈ univ
+but is expected to have type
+  z ∈ V
+in the application
+  IsOpen.mem_nhds isOpen_V hz
+review/MustFail1135z.lean:330:105: error: Application type mismatch: The argument
+  hz
+has type
+  z ∈ univ
+but is expected to have type
+  z ∈ V
+in the application
+  sq_ne_one_of_mem_V hz
+review/MustFail1135z.lean:340:71: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+  hz
+has type `True` which has no fields.
+review/MustFail1135z.lean:341:97: error: Application type mismatch: The argument
+  hz
+has type
+  z ∈ univ
+but is expected to have type
+  z ∈ V
+in the application
+  IsOpen.mem_nhds isOpen_V hz
+review/MustFail1135z.lean:344:26: error: Application type mismatch: The argument
+  hz
+has type
+  z ∈ univ
+but is expected to have type
+  z ∈ V
+in the application
+  sq_ne_one_of_mem_V hz
+review/MustFail1135z.lean:363:90: error: Application type mismatch: The argument
+  hc
+has type
+  True
+but is expected to have type
+  IsPreconnected U
+in the application
+  AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq (DifferentiableOn.analyticOnNhd hf hU)
+    (DifferentiableOn.analyticOnNhd hg hU) hc
+review/MustFail1135z.lean:372:44: error: unsolved goals
+q Pi p : ℝ → ℝ
+a ω : ℝ
+hq : Continuous q
+hPi : ∀ (y : ℝ), HasDerivAt Pi (p y) y
+hqp : ∀ (y : ℝ), q y = a + ω * p y
+n μ θ : ℝ
+U : Set ℂ
+hU : IsOpen U
+hc : IsPreconnected U
+hUV : U ⊆ V
+g : ℂ → ℂ
+hg : DifferentiableOn ℂ g U
+x₀ : ℝ
+hx₀ : ↑x₀ ∈ U
+hreal : ∀ (x : ℝ), ↑x ∈ U → g ↑x = Yout n q Pi μ ω θ x
+x : ℝ
+hx : ↑x ∈ U
+h0 : 0 < x
+h1 : x < 1
+⊢ Gy n ↑a ↑μ ↑ω ↑θ ↑(Pi θ) ↑x = Gy n (↑a + 1) ↑μ ↑ω ↑θ ↑(Pi θ) ↑x
+review/MustFail1135z.lean:384:44: error: unsolved goals
+q Pi p : ℝ → ℝ
+a ω : ℝ
+hq : Continuous q
+hPi : ∀ (y : ℝ), HasDerivAt Pi (p y) y
+hqp : ∀ (y : ℝ), q y = a + ω * p y
+n μ θ : ℝ
+U : Set ℂ
+hU : IsOpen U
+hc : IsPreconnected U
+hUV : U ⊆ V
+g : ℂ → ℂ
+hg : DifferentiableOn ℂ g U
+x₀ : ℝ
+hx₀ : ↑x₀ ∈ U
+hreal : ∀ (x : ℝ), ↑x ∈ U → g ↑x = Sout n q Pi μ ω θ x
+x : ℝ
+hx : ↑x ∈ U
+h0 : 0 < x
+h1 : x < 1
+⊢ Gs n ↑a ↑μ ↑ω ↑θ ↑(Pi θ) ↑x = Gs n (↑a + 1) ↑μ ↑ω ↑θ ↑(Pi θ) ↑x
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135z.lean:394:2: error: unsolved goals
+case inl
+x : ℂ
+hre : 0 < x.re
+him : 0 < 1 * x.im
+⊢ wC x + ↑Real.pi * I * (1 / 2) = wC x + ↑Real.pi * I * (-1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135z.lean:397:2: error: unsolved goals
+case inr
+x : ℂ
+hre : 0 < x.re
+him : 0 < -1 * x.im
+⊢ wC x + ↑Real.pi * I * (-1 / 2) = wC x + ↑Real.pi * I * (1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135z.lean:483:15: error: unsolved goals
+n s : ℝ
+hn : 0 < n
+hs : s = 1 ∨ s = -1
+ξ : ℂ
+hre : 0 < ξ.re
+him : 0 < s * ξ.im
+h2 : 2 ≤ n * ‖ξ‖ ^ 2
+h4 : 1 ≤ n * ‖ξ‖ ^ 4
+a μ ω θ P : ℂ
+hc : 3 * ‖a - 1 - I * μ * ω‖ ≤ 2 * n * ‖ξ‖ ^ 2
+hξ : ξ ≠ 0
+hsq : 0 < √n
+x : ℂ := ↑√n * ξ
+hxdef : x = ↑√n * ξ
+t : ℂ := (↑n * ξ ^ 2)⁻¹
+htdef : t = (↑n * ξ ^ 2)⁻¹
+hx2 : x ^ 2 = ↑n * ξ ^ 2
+hm : ↑n * ξ ^ 2 ≠ 0
+hN2 : 0 < n * ‖ξ‖ ^ 2
+hN4 : 0 < n * ‖ξ‖ ^ 4
+htn : ‖t‖ = 1 / (n * ‖ξ‖ ^ 2)
+ht : ‖t‖ ≤ 1 / 2
+hm1 : ↑n * ξ ^ 2 ≠ 1
+h1t : 1 - t ≠ 0
+hxre : 0 < x.re
+hxim : 0 < s * x.im
+r₁ : ℂ
+hr₁ : cexp (-nw (↑n) (ξ ^ 2)) = cexp (-(1 / (2 * ξ ^ 2))) * (1 + r₁)
+hr₁b : ‖r₁‖ ≤ 1 / (n * ‖ξ‖ ^ (2 * 2))
+hE : cexp (-(↑n * Phi x)) = cexp (-(↑s * (↑n * ↑Real.pi / 2 * I))) * (cexp (-(1 / (2 * ξ ^ 2))) * (1 + r₁))
+hY : yfac x = -2 * cexp (-log (1 - t))
+hL : log (1 - x ^ 2) = ↑(Real.log n) + 2 * log ξ - ↑s * ↑Real.pi * I + log (1 - t)
+hz : (ξ ^ 2) ^ a = cexp (2 * log ξ * a)
+hnp : ↑n ^ (a - I * μ * ω) = cexp (↑(Real.log n) * (a - I * μ * ω))
+hlt : ‖log (1 - t)‖ ≤ 3 / 2 * ‖t‖
+hcl : ‖(a - 1 - I * μ * ω) * log (1 - t)‖ ≤ 1
+hr₂ : ‖cexp ((a - 1 - I * μ * ω) * log (1 - t)) - 1‖ ≤ 3 * ‖a - 1 - I * μ * ω‖ * ‖t‖
+key :
+  -(↑s * (↑n * ↑Real.pi / 2 * I)) + -(1 / (2 * ξ ^ 2)) + -log (1 - t) +
+          I * μ * (θ - ω * (↑(Real.log n) + 2 * log ξ - ↑s * ↑Real.pi * I + log (1 - t))) +
+        a * (↑(Real.log n) + 2 * log ξ - ↑s * ↑Real.pi * I + log (1 - t)) +
+      P =
+    -(1 / (2 * ξ ^ 2)) + 2 * log ξ * a + P + I * μ * (θ - 2 * ω * log ξ) + -(↑s * (↑n * ↑Real.pi / 2 * I)) +
+            -(↑s * (↑Real.pi * a * I)) +
+          ↑(Real.log n) * (a - I * μ * ω) +
+        -(↑s * (↑Real.pi * μ * ω)) +
+      (a - 1 - I * μ * ω) * log (1 - t)
+⊢ -(r₁ * cexp (ξ⁻¹ ^ 2 * (-1 / 2)) * cexp (log ξ * a * 2) * cexp P * cexp (-(log ξ * I * μ * ω * 2) + I * μ * θ) *
+                    cexp (I * ↑s * ↑n * ↑Real.pi * (-1 / 2)) *
+                  cexp (-(a * I * ↑s * ↑Real.pi)) *
+                cexp (a * ↑(Real.log n) - I * μ * ω * ↑(Real.log n)) *
+              cexp (-(μ * ω * ↑s * ↑Real.pi)) *
+            cexp (a * log (1 - t) - I * μ * ω * log (1 - t) - log (1 - t)) *
+          2) -
+      cexp (ξ⁻¹ ^ 2 * (-1 / 2)) * cexp (log ξ * a * 2) * cexp P * cexp (-(log ξ * I * μ * ω * 2) + I * μ * θ) *
+                  cexp (I * ↑s * ↑n * ↑Real.pi * (-1 / 2)) *
+                cexp (-(a * I * ↑s * ↑Real.pi)) *
+              cexp (a * ↑(Real.log n) - I * μ * ω * ↑(Real.log n)) *
+            cexp (-(μ * ω * ↑s * ↑Real.pi)) *
+          cexp (a * log (1 - t) - I * μ * ω * log (1 - t) - log (1 - t)) *
+        2 =
+    -(r₁ * cexp (ξ⁻¹ ^ 2 * (-1 / 2)) * cexp (log ξ * a * 2) * cexp P * cexp (-(log ξ * I * μ * ω * 2) + I * μ * θ) *
+                    cexp (a * ↑(Real.log n) - I * μ * ω * ↑(Real.log n)) *
+                  cexp (a * log (1 - t) - I * μ * ω * log (1 - t) - log (1 - t)) *
+                cexp (I * ↑n * ↑Real.pi * ↑(-s) * (-1 / 2)) *
+              cexp (-(a * I * ↑Real.pi * ↑(-s))) *
+            cexp (-(μ * ω * ↑Real.pi * ↑(-s))) *
+          2) -
+      cexp (ξ⁻¹ ^ 2 * (-1 / 2)) * cexp (log ξ * a * 2) * cexp P * cexp (-(log ξ * I * μ * ω * 2) + I * μ * θ) *
+                  cexp (a * ↑(Real.log n) - I * μ * ω * ↑(Real.log n)) *
+                cexp (a * log (1 - t) - I * μ * ω * log (1 - t) - log (1 - t)) *
+              cexp (I * ↑n * ↑Real.pi * ↑(-s) * (-1 / 2)) *
+            cexp (-(a * I * ↑Real.pi * ↑(-s))) *
+          cexp (-(μ * ω * ↑Real.pi * ↑(-s))) *
+        2
+review/MustFail1135z.lean:508:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ξ ^ 2) ^ (-(1 / 2))
+in the target expression
+  -2 * ↑√n * (↑√n * ξ) / ((↑√n * ξ) ^ 2 - 1) = (ξ ^ 2) ^ (1 / 2) * (-2 * (↑√n * ξ) ^ 2 / ((↑√n * ξ) ^ 2 - 1))
+
+n : ℝ
+hn : 0 < n
+ξ : ℂ
+hre : 0 < ξ.re
+h1 : ↑n * ξ ^ 2 ≠ 1
+hξ : ξ ≠ 0
+hp : (ξ ^ 2) ^ (-(1 / 2)) = ξ⁻¹
+hs2 : ↑√n * ↑√n = ↑n
+hd : ↑n * ξ ^ 2 - 1 ≠ 0
+⊢ -2 * ↑√n * (↑√n * ξ) / ((↑√n * ξ) ^ 2 - 1) = (ξ ^ 2) ^ (1 / 2) * (-2 * (↑√n * ξ) ^ 2 / ((↑√n * ξ) ^ 2 - 1))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135z.lean:519:101: error: unsolved goals
+n s : ℝ
+hn : 0 < n
+hs : s = 1 ∨ s = -1
+ξ : ℂ
+hre : 0 < ξ.re
+him : 0 < s * ξ.im
+h2 : 2 ≤ n * ‖ξ‖ ^ 2
+h4 : 1 ≤ n * ‖ξ‖ ^ 4
+a μ ω θ P : ℂ
+hc : 3 * ‖a - 1 - I * μ * ω‖ ≤ 2 * n * ‖ξ‖ ^ 2
+r : ℂ
+hr : Gy n a μ ω θ P (↑√n * ξ) = Yin a μ ω θ P ξ * kappa s n a μ ω * (1 + r)
+hb : ‖r‖ ≤ 1 / (n * ‖ξ‖ ^ 4) + 3 * ‖a - 1 - I * μ * ω‖ / (n * ‖ξ‖ ^ 2) * (1 + 1 / (n * ‖ξ‖ ^ 4))
+h1 : ↑n * ξ ^ 2 ≠ 1
+this : Gs n a μ ω θ P (↑√n * ξ) = (ξ ^ 2) ^ (-(1 / 2)) * Gy n a μ ω θ P (↑√n * ξ)
+⊢ (ξ ^ 2) ^ (-1 / 2) * Yin a μ ω θ P ξ * kappa s n a μ ω + (ξ ^ 2) ^ (-1 / 2) * Yin a μ ω θ P ξ * kappa s n a μ ω * r =
+    Yin a μ ω θ P ξ * kappa s n a μ ω * r * (ξ ^ 2) ^ (1 / 2) + Yin a μ ω θ P ξ * kappa s n a μ ω * (ξ ^ 2) ^ (1 / 2)
+review/MustFail1135z.lean:537:111: error: unsolved goals
+case calc.step
+n : ℝ
+ξ : ℂ
+h4 : 1 ≤ n * ‖ξ‖ ^ 4
+h1 : ‖ξ‖ ≤ 1
+C : ℝ
+hC : 0 ≤ C
+hN4 : 0 < n * ‖ξ‖ ^ 4
+h42 : ‖ξ‖ ^ 4 ≤ ‖ξ‖ ^ 2
+hn : 0 < n
+hN24 : n * ‖ξ‖ ^ 4 ≤ n * ‖ξ‖ ^ 2
+e1 : 1 / (n * ‖ξ‖ ^ 4) ≤ 1
+e2 : 3 * C / (n * ‖ξ‖ ^ 2) ≤ 3 * C / (n * ‖ξ‖ ^ 4)
+e3 : 0 ≤ 3 * C / (n * ‖ξ‖ ^ 2)
+⊢ (1 + 6 * C) / (n * ‖ξ‖ ^ 4) ≤ (1 + 5 * C) / (n * ‖ξ‖ ^ 4)
+review/MustFail1135z.lean:559:60: error: unsolved goals
+s n : ℝ
+hn : 0 < n
+a μ ω : ℂ
+this : ↑n ^ (a - I * μ * ω) ≠ 0
+⊢ ¬?m.66 = 0
+review/MustFail1135z.lean:565:43: error: Application type mismatch: The argument
+  hξ
+has type
+  ξ ≠ 1
+but is expected to have type
+  ξ ≠ 0
+in the application
+  pow_ne_zero 2 hξ
+review/MustFail1135z.lean:580:2: error: Type mismatch
+  kappa_core hn hs hre him h2 h4 (↑a) (↑μ) (↑ω) (↑θ) (↑(Pi θ)) hc
+has type
+  ∃ r,
+    Gy n (↑a) (↑μ) (↑ω) (↑θ) (↑(Pi θ)) (↑√n * ξ) = Yin (↑a) (↑μ) (↑ω) (↑θ) (↑(Pi θ)) ξ * kappa s n ↑a ↑μ ↑ω * (1 + r) ∧
+      ‖r‖ ≤ 1 / (n * ‖ξ‖ ^ 4) + 3 * ‖↑a - 1 - I * ↑μ * ↑ω‖ / (n * ‖ξ‖ ^ 2) * (1 + 1 / (n * ‖ξ‖ ^ 4))
+but is expected to have type
+  ∃ r,
+    Gy n (↑a) (↑μ) (↑ω) (↑θ) (↑(Pi θ)) (↑√n * ξ) =
+        Yin (↑a) (↑μ) (↑ω) (↑θ) (↑(Pi θ)) ξ * kappa (-s) n ↑a ↑μ ↑ω * (1 + r) ∧
+      ‖r‖ ≤ 1 / (n * ‖ξ‖ ^ 4) + 3 * ‖↑a - 1 - I * ↑μ * ↑ω‖ / (n * ‖ξ‖ ^ 2) * (1 + 1 / (n * ‖ξ‖ ^ 4))
+review/MustFail1135z.lean:594:2: error: Type mismatch
+  kappa_sigma hn hs hre him h2 h4 (↑a) (↑μ) (↑ω) (↑θ) (↑(Pi θ)) hc
+has type
+  ∃ r,
+    Gs n (↑a) (↑μ) (↑ω) (↑θ) (↑(Pi θ)) (↑√n * ξ) =
+        Yin (↑a) (↑μ) (↑ω) (↑θ) (↑(Pi θ)) ξ * kappa s n ↑a ↑μ ↑ω * (ξ ^ 2) ^ (-(1 / 2)) * (1 + r) ∧
+      ‖r‖ ≤ 1 / (n * ‖ξ‖ ^ 4) + 3 * ‖↑a - 1 - I * ↑μ * ↑ω‖ / (n * ‖ξ‖ ^ 2) * (1 + 1 / (n * ‖ξ‖ ^ 4))
+but is expected to have type
+  ∃ r,
+    Gs n (↑a) (↑μ) (↑ω) (↑θ) (↑(Pi θ)) (↑√n * ξ) =
+        Yin (↑a) (↑μ) (↑ω) (↑θ) (↑(Pi θ)) ξ * kappa (-s) n ↑a ↑μ ↑ω * (ξ ^ 2) ^ (-(1 / 2)) * (1 + r) ∧
+      ‖r‖ ≤ 1 / (n * ‖ξ‖ ^ 4) + 3 * ‖↑a - 1 - I * ↑μ * ↑ω‖ / (n * ‖ξ‖ ^ 2) * (1 + 1 / (n * ‖ξ‖ ^ 4))
+review/MustFail1135z.lean:597:66: error: unsolved goals
+h : 1 + I = 1 + I
+this : True
+⊢ False
+review/MustFail1135z.lean:605:2: error: linarith failed to find a contradiction
+C R : ℝ
+hC : C ≤ 2
+hR : R ≤ 1 / 400 + 3 * C / 200 * (401 / 400)
+a✝ : 1 / 100 < R
+⊢ False
+failed
+review/MustFail1135z.lean:611:45: error: Application type mismatch: The argument
+  h'
+has type
+  Y * k * (1 + r₀) = Y * k * (u * (1 + r))
+but is expected to have type
+  Y * k * (1 + r₀) = Y * k * (u * (1 - r))
+in the application
+  mul_left_cancel₀ (mul_ne_zero hY hk) h'
+review/MustFail1135z.lean:614:59: error: unsolved goals
+⊢ False
+exit=1

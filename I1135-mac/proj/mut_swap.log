@@ -1,0 +1,63 @@
+1. per-product projection = P_M on every product, on orders of definite parity
+  ok    M 1, seed 0: (a) every bracketed product has its result's parity (0 off)
+  FAIL  M 1, seed 0: (b) the four residuals agree at every order k <= 4: [False, False, False, False]
+  ok    M 1, seed 0: (c) nonzero coefficients of the residuals: [73, 89, 69, 70]
+  ok    M 1, seed 1: (a) every bracketed product has its result's parity (0 off)
+  FAIL  M 1, seed 1: (b) the four residuals agree at every order k <= 4: [False, False, False, False]
+  ok    M 1, seed 1: (c) nonzero coefficients of the residuals: [70, 93, 70, 70]
+  ok    M 1, seed 2: (a) every bracketed product has its result's parity (0 off)
+  FAIL  M 1, seed 2: (b) the four residuals agree at every order k <= 4: [False, False, False, False]
+  ok    M 1, seed 2: (c) nonzero coefficients of the residuals: [74, 91, 70, 70]
+  ok    M 3, seed 0: (a) every bracketed product has its result's parity (0 off)
+  FAIL  M 3, seed 0: (b) the four residuals agree at every order k <= 4: [False, False, False, False]
+  ok    M 3, seed 0: (c) nonzero coefficients of the residuals: [123, 153, 140, 140]
+  ok    M 3, seed 1: (a) every bracketed product has its result's parity (0 off)
+  FAIL  M 3, seed 1: (b) the four residuals agree at every order k <= 4: [False, False, False, False]
+  ok    M 3, seed 1: (c) nonzero coefficients of the residuals: [123, 146, 140, 140]
+  ok    M 3, seed 2: (a) every bracketed product has its result's parity (0 off)
+  FAIL  M 3, seed 2: (b) the four residuals agree at every order k <= 4: [False, False, False, False]
+  ok    M 3, seed 2: (c) nonzero coefficients of the residuals: [125, 151, 140, 140]
+  ok    M 5, seed 0: (a) every bracketed product has its result's parity (0 off)
+  FAIL  M 5, seed 0: (b) the four residuals agree at every order k <= 4: [False, False, False, False]
+  ok    M 5, seed 0: (c) nonzero coefficients of the residuals: [175, 216, 210, 210]
+  ok    M 5, seed 1: (a) every bracketed product has its result's parity (0 off)
+  FAIL  M 5, seed 1: (b) the four residuals agree at every order k <= 4: [False, False, False, False]
+  ok    M 5, seed 1: (c) nonzero coefficients of the residuals: [175, 215, 210, 210]
+  ok    M 5, seed 2: (a) every bracketed product has its result's parity (0 off)
+  FAIL  M 5, seed 2: (b) the four residuals agree at every order k <= 4: [False, False, False, False]
+  ok    M 5, seed 2: (c) nonzero coefficients of the residuals: [175, 217, 210, 210]
+2. witnesses of review/MustFail1135y.lean
+  ok    add: the mutated statement is false at its docstring's point
+  ok    sub: the mutated statement is false at its docstring's point
+  ok    smul: the mutated statement is false at its docstring's point
+  ok    mul: the mutated statement is false at its docstring's point
+  ok    xd: the mutated statement is false at its docstring's point
+  ok    one: the mutated statement is false at its docstring's point
+  ok    mk: the mutated statement is false at its docstring's point
+  ok    cwm_into: the mutated statement is false at its docstring's point
+  ok    cwm_congr: the mutated statement is false at its docstring's point
+  ok    zmod2_cases: the mutated statement is false at its docstring's point
+  ok    P_mem: the mutated statement is false at its docstring's point
+  ok    F_mem: the mutated statement is false at its docstring's point
+  ok    K_mem: the mutated statement is false at its docstring's point
+  ok    good: the mutated statement is false at its docstring's point
+  ok    P_add: the mutated statement is false at its docstring's point
+  ok    proj: the mutated statement is false at its docstring's point
+  ok    eqsMM_iff: the mutated statement is false at its docstring's point
+  ok    par_of_truncMM: the mutated statement is false at its docstring's point
+  ok    truncMM_iff: the mutated statement is false at its docstring's point
+  ok    solMM_iff: the mutated statement is false at its docstring's point
+  ok    solMM_iff_sol: the mutated statement is false at its docstring's point
+  ok    lemmaB1M_MM: the mutated statement is false at its docstring's point
+  ok    mmodel_existsUnique: the mutated statement is false at its docstring's point
+  ok    mmodel_sol_iff: the mutated statement is false at its docstring's point
+  ok    coeff_fmul: the mutated statement is false at its docstring's point
+  ok    tp_ext: the mutated statement is false at its docstring's point
+  ok    mem_Htp: the mutated statement is false at its docstring's point
+  ok    tp_grading: the mutated statement is false at its docstring's point
+  ok    fmul_mem: the mutated statement is false at its docstring's point
+  ok    zmod2_ne: the mutated statement is false at its docstring's point
+  ok    tp_split: the mutated statement is false at its docstring's point
+  ok    31 witnesses (31 breaks)
+mutation: swap
+9 failures
