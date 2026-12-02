@@ -1,0 +1,51 @@
+1. Omega and the R_m
+  ok    c 99/100: Omega = 3.783915036 >= c omega_inf = 3.783914535
+  ok    c 99/100, m 0: R^2 - r^2(Omega) = 6.823e-07 (exact, >= 0)
+  ok    c 99/100, m 0: R = 4.1877468 >= r_m(c omega_inf) = 4.1877458
+  ok    c 99/100, m 1: R^2 - r^2(Omega) = 6.388e-07 (exact, >= 0)
+  ok    c 99/100, m 1: R = 3.3235802 >= r_m(c omega_inf) = 3.3235796
+  ok    c 99/100, m 2: R^2 - r^2(Omega) = 4.681e-07 (exact, >= 0)
+  ok    c 99/100, m 2: R = 3.7066048 >= r_m(c omega_inf) = 3.7066044
+  ok    c 1: Omega = 3.822136400 >= c omega_inf = 3.822135894
+  ok    c 1, m 0: R^2 - r^2(Omega) = 2.297e-07 (exact, >= 0)
+  ok    c 1, m 0: R = 4.2607110 >= r_m(c omega_inf) = 4.26071
+  ok    c 1, m 1: R^2 - r^2(Omega) = 4.035e-08 (exact, >= 0)
+  ok    c 1, m 1: R = 3.3602294 >= r_m(c omega_inf) = 3.3602289
+  ok    c 1, m 2: R^2 - r^2(Omega) = 1.488e-07 (exact, >= 0)
+  ok    c 1, m 2: R = 3.7310142 >= r_m(c omega_inf) = 3.7310139
+  ok    c 101/100: Omega = 3.860357764 >= c omega_inf = 3.860357253
+  ok    c 101/100, m 0: R^2 - r^2(Omega) = 1.150e-07 (exact, >= 0)
+  ok    c 101/100, m 0: R = 4.3343988 >= r_m(c omega_inf) = 4.3343978
+  ok    c 101/100, m 1: R^2 - r^2(Omega) = 2.997e-07 (exact, >= 0)
+  ok    c 101/100, m 1: R = 3.3972403 >= r_m(c omega_inf) = 3.3972398
+  ok    c 101/100, m 2: R^2 - r^2(Omega) = 4.911e-07 (exact, >= 0)
+  ok    c 101/100, m 2: R = 3.7556666 >= r_m(c omega_inf) = 3.7556662
+2. BHi <= C <= remainder_sup
+  ok    c 99/100, J 1600: BHi = 105.447781 <= C = 105.55545 (exact)
+  FAIL  c 99/100, J 1600: C = 105.55545 <= remainder_sup = 105.477000
+  ok    c 1, J 1600: BHi = 109.797153 <= C = 109.9098 (exact)
+  FAIL  c 1, J 1600: C = 109.9098 <= remainder_sup = 109.827626
+  ok    c 101/100, J 1600: BHi = 114.318797 <= C = 114.43432 (exact)
+  FAIL  c 101/100, J 1600: C = 114.43432 <= remainder_sup = 114.350568
+  ok    c 1, J 200: BHi = 113.067959 <= C = 113.18307 (exact)
+  ok    c 1, J 200: C = 113.18307 <= remainder_sup = 113.335691
+  FAIL  c 1, J 800: C = 110.4103 (DarbouxSigmaB's C3) <= remainder_sup = 110.317189
+3. j^3 |r_j/T_{j+1}| <= C at c omega_inf
+  ok    c 99/100, j 1600: j^3 |r_j/T_{j+1}| = 5.78924 <= C = 105.45
+  ok    c 99/100, j 1601: j^3 |r_j/T_{j+1}| = 5.78913 <= C = 105.45
+  ok    c 99/100, j 1637: j^3 |r_j/T_{j+1}| = 5.76433 <= C = 105.45
+  ok    c 99/100, j 1700: j^3 |r_j/T_{j+1}| = 5.62901 <= C = 105.45
+  ok    c 1, j 1600: j^3 |r_j/T_{j+1}| = 5.66499 <= C = 109.8
+  ok    c 1, j 1601: j^3 |r_j/T_{j+1}| = 5.66153 <= C = 109.8
+  ok    c 1, j 1637: j^3 |r_j/T_{j+1}| = 5.51758 <= C = 109.8
+  ok    c 1, j 1700: j^3 |r_j/T_{j+1}| = 5.18283 <= C = 109.8
+  ok    c 101/100, j 1600: j^3 |r_j/T_{j+1}| = 5.2024 <= C = 114.32
+  ok    c 101/100, j 1601: j^3 |r_j/T_{j+1}| = 5.19569 <= C = 114.32
+  ok    c 101/100, j 1637: j^3 |r_j/T_{j+1}| = 4.93751 <= C = 114.32
+  ok    c 101/100, j 1700: j^3 |r_j/T_{j+1}| = 4.41786 <= C = 114.32
+  ok    c 1, j 200: j^3 |r_j/T_{j+1}| = 0.794543 <= C = 113.07
+  ok    c 1, j 201: j^3 |r_j/T_{j+1}| = 0.892102 <= C = 113.07
+  ok    c 1, j 237: j^3 |r_j/T_{j+1}| = 4.07404 <= C = 113.07
+  ok    c 1, j 300: j^3 |r_j/T_{j+1}| = 5.78351 <= C = 113.07
+mutation: sup
+4 failures

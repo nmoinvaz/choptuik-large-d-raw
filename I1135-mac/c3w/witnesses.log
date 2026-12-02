@@ -1,0 +1,20 @@
+r_le_of            false  r_0(0) = 0.5 > R = 0.353553; closed form 1/4 = 2R^2
+abs_cw             false  omega_inf = 3.8221359 > 3.8
+BHi_99             false  BHi(0.99, X = 1/800) = 105.885381 > 105.45
+BHi_100            false  BHi(Omega 1.01, R_m of omega_inf, X = 1/1600) = 109.843299 > 109.80
+BHi_101            false  BHi(1.01, X = 1/1600) = 114.318797 > 114.31
+BHi_100_200        false  BHi(1, X = 1/100) = 116.993865 > 113.07
+rest_sum_of        false  J = 1: the bound is C/0 = 0 in Lean; |r_10/T_11| = 0.002954 at omega_inf
+                         (sup_{1 <= j <= 9} j^3 |r_j/T_{j+1}| = 4.263 at omega_inf; j >= 10 by rest_le)
+C3_of              false  w = omega_inf, J = j = 1600: j^4 |r_j/T_{j+1}| = 9063.98 > C = 109.80
+rest_tsum_of       false  w = omega_inf, sum_{1600 <= j <= 1700} = 1.23e-7 > 109.80/(2 1599^3) = 1.34e-8
+C3_99              false  w = 0.99 omega_inf, j = 1600: j^4 |r_j/T_{j+1}| = 9262.78 > 105.45
+C3_100             false  w = omega_inf, j = 1600: j^3 |r_j/T_{j+1}| = 5.665 > 5
+C3_101             false  w = 1.01 omega_inf, j = 1600: j^3 |r_j/T_{j+1}| = 5.2024 > 5
+C3_100_200         false  w = omega_inf, j = 200: j^4 |r_j/T_{j+1}| = 158.91 > 113.07
+rest_tsum_99       false  sum_{1600 <= j <= 1700} = 1.29e-7 > 105.45/(2 1599^3) = 1.29e-8
+rest_tsum_100      false  sum_{1600 <= j <= 1700} = 1.23e-7 > 0.01/(2 1599^2) = 1.96e-9
+rest_tsum_101      false  sum_{1600 <= j <= 1700} = 1.09e-7 > 0.01/(2 1599^2) = 1.96e-9
+rest_tsum_100_200  false  sum_{200 <= j <= 300} = 2.63e-5 > 113.07/(2 199^3) = 7.17e-6
+17 of 17 statements false at their points
+exit=0
