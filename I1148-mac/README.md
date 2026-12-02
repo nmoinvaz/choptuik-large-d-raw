@@ -3,6 +3,8 @@
 Machine: Nathan's Mac (Apple silicon), python-flint (arb/acb). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1148
 
 - `g0/`: G0 of hp/trackb2/PLAN.md, the nearest complex singularities of form S's centre series (hp/trackb2/g0_sing.py).
+- `t2/`: T2's pilot at D 10³ and 282 bits (`t2_D1000_b282.log`, hp/trackb2/t2_mms.py at 69390974), which failed, and
+  `diag/`: the rows' response to Δ (t2gain*.py, run from a scratch folder with hp/trackb2 at 69390974 on the path).
 - `trackb2.csv`: every number of the track (D, M, P, kappa, kappa_raw, cost_s, Delta_M, Delta_record, diff, test).
 
 Inputs of `g0/`: the #1098 ladder records `I1098-mac-a/ladder_records/D{250,1000,4000}/release_ls_h{31,31,23}_D*.0000.npz`

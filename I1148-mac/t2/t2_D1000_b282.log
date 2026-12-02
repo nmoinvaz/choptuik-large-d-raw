@@ -1,0 +1,26 @@
+2026-12-02 16:48 start
+69390974
+{"it": 0, "res": 4.381204672365747e+24, "dDelta": 1e-06, "dP": 1.9171504035601164e-06, "dc0": 9.531301286836186e-07, "cost_s": 662.1, "steps": 22, "series": 5330, "newton": 547, "floor": 7.821937812024539e-75, "unconverged": Infinity, "halvings": 73}
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1148/hp/trackb2/t2_mms.py", line 224, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/choptuik-1148/hp/trackb2/t2_mms.py", line 174, in main
+    F, J, st = evaluate(X)
+               ~~~~~~~~^^^
+  File "/Users/nathan/Source/choptuik-1148/hp/trackb2/t2_mms.py", line 110, in evaluate
+    y, st, ex = PA.run(model, x0, phi0, sign=1, k=k, eta=eta, K0=K0, tangent=(C_t, mk))
+                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1148/hp/trackb2/path.py", line 374, in run
+    _, Jya, Twa = series_jac(model, xc, y, k + 2, stats, dmod)
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1148/hp/trackb2/path.py", line 246, in series_jac
+    T = taylor(model, x, y, K)
+  File "/Users/nathan/Source/choptuik-1148/hp/trackb2/path.py", line 204, in taylor
+    aux = model.aux0(x0, y0)  # sources at full length
+  File "/Users/nathan/Source/choptuik-1148/hp/trackb2/path.py", line 150, in aux0
+    Ainv = A.inv()
+  File "flint/types/acb_mat.pyx", line 400, in flint.types.acb_mat.acb_mat.inv
+ZeroDivisionError: matrix is singular
+exit 1
+2026-12-02 16:59 end
