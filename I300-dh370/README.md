@@ -15,3 +15,4 @@ Checks (from solver/proof/ of the worktree, commands in the issue's comment; log
 |---|---|---|---|---|
 | w0 | passes, margins +0.939 +0.957 +0.645 +0.645 +0.719 +0.715 | passes, 0.152 | fails, 2.38e4 (exit 1) | 2.380e4 |
 | chart | passes, margins +0.874 +0.882 +0.417 +0.463 +0.535 +0.584 | passes, 0.191 | fails, 2.49e4 (exit 1) | 2.486e4 |
+- graph: d2_midpoint_range.svg, drawn by solver/proof/graph_d2_range.py (choptuik-large-d f4fdec6d)
