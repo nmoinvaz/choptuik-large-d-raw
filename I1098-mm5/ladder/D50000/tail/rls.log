@@ -47,3 +47,7 @@ release_ls from h13_M48_ph.npz: D 50000, Delta 1.6441012394726118074923455610928
   h15: Delta floor, the pending step's dDelta -1.99e-25 fell by less than 10x (from 5.52e-25) at target |F| 4.23e-58: harmonic 15 not released
   h15 nk totals: 18 solves, 279 products, 413 jvp residuals (110185 s), preconditioner solves 1 s, 3 preconditioners formed (24669 s)
     h17 outer 0 (qq Jacobian) starts 11:29:46 UTC, predicted end 18:47 UTC (26258 s, the last qq outer step)
+    nk: preconditioner formed (GCR at 25 products, |r|/|b| 1.3e-01; kfreeze 17, h17 outer 0 target): Jacobian 9694.47 s, QDLu 0.31 s
+    nk h17 outer 0 target: 3 products, |r|/|b| 2.3e-32, 24774.2 s (refreshed)
+    h17 outer 0: target |F| 4.93e-58, harmonic-17 step 7.85e-19 (25038 s)
+    h17 outer 0: target |F| 4.93e-58 is below --tol, but the step's dDelta -2.49e-25 is above --ddelta 1e-25: the step is taken
