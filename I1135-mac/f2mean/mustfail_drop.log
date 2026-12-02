@@ -1,0 +1,123 @@
+review/MustFail1135zh.lean:25:2: error: unsolved goals
+case pos
+m : ℤ
+h : m = 0
+⊢ False
+review/MustFail1135zh.lean:34:2: error: unsolved goals
+case inl
+m : ℤ
+h : m = 0
+⊢ False
+review/MustFail1135zh.lean:36:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in ?m.55..?m.56, sin (↑m * x)
+in the target expression
+  ∫ (θ : ℝ) in 0..2 * π, cos (↑m * θ) = 0
+
+case inr
+m : ℤ
+h : m ≠ 0
+hm : ↑m ≠ 0
+⊢ ∫ (θ : ℝ) in 0..2 * π, cos (↑m * θ) = 0
+review/MustFail1135zh.lean:44:2: error: `fun_prop` was unable to prove `Continuous fun θ => (a * cos (↑k * θ) + b * sin (↑k * θ)) / θ`
+
+Issues:
+  Failed to prove necessary assumption `∀ (x : ℝ × ℝ), x.2 ≠ 0` when applying theorem `Continuous.div₀`.
+  Failed to prove necessary assumption `∀ (x : ℝ), x ≠ 0` when applying theorem `Continuous.div₀`.
+review/MustFail1135zh.lean:50:23: error: mod_cast has type
+  ¬k = 1
+but is expected to have type
+  ¬k = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zh.lean:63:63: error: unsolved goals
+a b a' b' : ℝ
+j k : ℕ
+θ : ℝ
+⊢ a * cos (↑j * θ) * a' * cos (θ * ↑k) + a * cos (↑j * θ) * b' * sin (θ * ↑k) + a' * cos (θ * ↑k) * b * sin (↑j * θ) +
+      b' * sin (θ * ↑k) * b * sin (↑j * θ) =
+    a * cos (↑j * θ) * a' * cos (θ * ↑k) + a * cos (↑j * θ) * b' * sin (θ * ↑k) - cos (↑j * θ) * cos (θ * ↑k) * b' * b +
+      a' * cos (θ * ↑k) * b * sin (↑j * θ)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zh.lean:77:2: error: unsolved goals
+case pos
+a b a' b' : ℝ
+j k : ℕ
+hj : j ≠ 0
+h✝¹ : ↑j - ↑k = 0
+h✝ : j = k
+⊢ a * a' * π + b * b' * π = a * a' * π * 2 + b * b' * π * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zh.lean:121:116: error: unsolved goals
+a b : ℝ
+h :
+  (avgF2 fun θ => 0 + ∑ k ∈ {1, 3}, trm 0 (if k = 1 then a else b) k θ) =
+    0 ^ 2 + (∑ k ∈ {1, 3}, (0 ^ 2 + (if k = 1 then a else b) ^ 2)) / 2
+e : (fun θ => a * sin θ + b * sin (3 * θ)) = fun θ => 0 + ∑ k ∈ {1, 3}, trm 0 (if k = 1 then a else b) k θ
+⊢ b ^ 2 = 9 * b ^ 2
+review/MustFail1135zh.lean:133:90: error: unsolved goals
+⊢ False
+review/MustFail1135zh.lean:140:2: error: `fun_prop` was unable to prove `Continuous fun θ => 2.72 * sin θ + 0.22 * sin (3 / θ)`
+
+Issues:
+  Failed to prove necessary assumption `∀ (x : ℝ), x ≠ 0` when applying theorem `Continuous.div₀`.
+review/MustFail1135zh.lean:145:2: error: 'show' tactic failed, pattern
+  2.72 * sin (θ + 2 * π) + 0.22 * sin (3 * (θ + 2 * π)) = 2.72 * sin θ + 0.22 * sin (3 * θ)
+is not definitionally equal to target
+  (fun θ => 2.72 * sin θ + 0.22 * sin (3 * θ)) (θ + π) = (fun θ => 2.72 * sin θ + 0.22 * sin (3 * θ)) θ
+review/MustFail1135zh.lean:157:2: error: Tactic `assumption` failed
+
+w : ℝ
+hw : w ≠ 0
+h :
+  ∃ C,
+    ∀ (θ0 x : ℝ),
+      x ∈ Set.Ioo (-1) 1 →
+        ∃ ψ,
+          |ψ| ≤ C ∧
+            rexp (-∫ (t : ℝ) in 0..x, kern (fun θ => 2.72 * sin θ + 0.22 * sin (3 * θ)) w θ0 t) =
+              (1 - x ^ 2) ^ 3.7234 * rexp ψ
+⊢ ∃ C,
+    ∀ (θ0 x : ℝ),
+      x ∈ Set.Ioo (-1) 1 →
+        ∃ ψ,
+          |ψ| ≤ C ∧
+            rexp (-∫ (t : ℝ) in 0..x, kern (fun θ => 2.72 * sin θ + 0.22 * sin (3 * θ)) w θ0 t) =
+              (1 - x ^ 2) ^ 3.7 * rexp ψ
+review/MustFail1135zh.lean:168:2: error: Tactic `assumption` failed
+
+w : ℝ
+hw : w ≠ 0
+A : ℝ × ℝ → ℝ
+A0 : ℝ → ℝ
+hA0 : ∀ (θ0 x : ℝ), x ∈ Set.Ioo 0 1 → A (x, chr w θ0 x) = A0 θ0 * g (fun θ => 2.72 * sin θ + 0.22 * sin (3 * θ)) w θ0 x
+h :
+  ∃ C,
+    ∀ (n x : ℝ),
+      x ∈ Set.Ioo 0 1 →
+        ∀ (θ : ℝ),
+          ∃ ψ,
+            |ψ| ≤ C ∧
+              fastDiff n A x θ =
+                2 * A0 (θ - w * log (1 - x ^ 2)) * x ^ (2 - n) * (1 - x ^ 2) ^ (n / 2 - 1 + 3.7234) * rexp ψ
+⊢ ∃ C,
+    ∀ (n x : ℝ),
+      x ∈ Set.Ioo 0 1 →
+        ∀ (θ : ℝ),
+          ∃ ψ,
+            |ψ| ≤ C ∧
+              fastDiff n A x θ = 2 * A0 (θ - w * log (1 - x ^ 2)) * x ^ (2 - n) * (1 - x ^ 2) ^ (n / 2 - 1) * rexp ψ
+LEAN_NUM_THREADS=2 nice -n 10 lake env lean review/MustFail1135zh.lean  3.68s user 7.98s system 26% cpu 44.079 total
