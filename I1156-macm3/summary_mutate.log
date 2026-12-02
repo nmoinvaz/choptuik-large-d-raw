@@ -1,0 +1,16 @@
+{'cure': 'none (main 308b7136)', 'D': 20.043653, 'dx': 0.0002, 'g': '5.8758e+02', 'g_dx4e4': '5.6914e+02', 'ratio': '1.0324e+00', 'bar': 'within 10%', 'result': 'PASS'}
+{'cure': 'none (main 308b7136)', 'D': 20.043653, 'dx': 0.0001, 'g': '1.7331e+03', 'g_dx4e4': '5.6914e+02', 'ratio': '3.0451e+00', 'bar': 'within 10%', 'result': 'FAIL'}
+{'cure': 'none (main 308b7136)', 'D': 30.068824, 'dx': 0.0002, 'g': '1.7496e+06', 'g_dx4e4': '2.6178e+03', 'ratio': '6.6836e+02', 'bar': 'within 10%', 'result': 'FAIL'}
+{'cure': 'none (main 308b7136)', 'D': 30.068824, 'dx': 0.0001, 'g': '8.9219e+11', 'g_dx4e4': '2.6178e+03', 'ratio': '3.4082e+08', 'bar': 'within 10%', 'result': 'FAIL'}
+{'cure': 'dissipation eps 0.9', 'D': 30.068824, 'dx': 0.0002, 'g': '4.8919e+05', 'g_dx4e4': '2.4778e+03', 'ratio': '1.9743e+02', 'bar': 'within 10%', 'result': 'FAIL'}
+{'cure': 'dissipation eps 0.9', 'D': 30.068824, 'dx': 0.0001, 'g': '5.8985e+10', 'g_dx4e4': '2.4778e+03', 'ratio': '2.3806e+07', 'bar': 'within 10%', 'result': 'FAIL'}
+{'cure': 'centre closure F3', 'D': 30.068824, 'dx': 0.0002, 'g': '1.7428e+06', 'g_dx4e4': '2.5728e+03', 'ratio': '6.7740e+02', 'bar': 'within 10%', 'result': 'FAIL'}
+{'cure': 'centre closure F3', 'D': 30.068824, 'dx': 0.0001, 'g': '8.8988e+11', 'g_dx4e4': '2.5728e+03', 'ratio': '3.4588e+08', 'bar': 'within 10%', 'result': 'FAIL'}
+{'cure': 'width 2 data (not a cure; smoothness)', 'D': 30.068824, 'dx': 0.0002, 'g': '2.2707e+05', 'g_dx4e4': '5.9863e+01', 'ratio': '3.7931e+03', 'bar': 'within 10%', 'result': 'FAIL'}
+{'cure': 'width 2 data (not a cure; smoothness)', 'D': 30.068824, 'dx': 0.0001, 'g': '4.7288e+11', 'g_dx4e4': '5.9863e+01', 'ratio': '7.8993e+09', 'bar': 'within 10%', 'result': 'FAIL'}
+{'run_a': 'D20_dx1e-4_main', 'run_b': 'D20_dx1e-4_Ab', 'A_a': 1e-10, 'A_b': 1.0000000001e-10, 'reldiff_t_lt_4': '1.118e+00', 'reldiff_t_ge_4': '1.345e+00', 'expected': 'deterministic', 'as_expected': False}
+{'run_a': 'D20_dx4e-4_main', 'run_b': 'D20_dx4e-4_Ab', 'A_a': 1e-10, 'A_b': 1.0000000001e-10, 'reldiff_t_lt_4': '6.256e-05', 'reldiff_t_ge_4': '9.057e-05', 'expected': 'noise', 'as_expected': False}
+{'run_a': 'D30_dx2e-4_main', 'run_b': 'D30_dx2e-4_Ab', 'A_a': 1e-10, 'A_b': 1.0000000001e-10, 'reldiff_t_lt_4': '1.678e+00', 'reldiff_t_ge_4': '1.723e+00', 'expected': 'noise', 'as_expected': True}
+{'run_a': 'D30_dx2e-4_w2', 'run_b': 'D30_dx2e-4_w2_Ab', 'A_a': 1e-10, 'A_b': 1.0000000001e-10, 'reldiff_t_lt_4': '1.467e+00', 'reldiff_t_ge_4': '1.808e+00', 'expected': 'noise', 'as_expected': True}
+FAIL (mutated)
+exit 1
