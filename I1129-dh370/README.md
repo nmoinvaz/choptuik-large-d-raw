@@ -81,3 +81,12 @@ The bar, its control and the tests (D 250 and D 2000 on the Mac, all passed) are
 - Output: `ser_D2000_a2_b2601_K1899r_<field>.npz` (orders 0..1899), `.json` and `.log`.
 - Judged by its log, not its exit code: the round-trip line must show 0 differ in all five fields, and the end line
   must read `ser_clock resume end ...; rc 0`.
+
+## Resume to K 1899: result (written 2026-12-02 01:26 UTC)
+
+- The unit ran from 2026-12-01 19:23:03 to 2026-12-02 01:24:57 UTC, 21718 s. The rebuild of orders 0..1450 and the
+  first new order took 4453 s, and order 1899 was reached at 21620 s (`ser_D2000_a2_b2601_K1899r.json`, clock).
+- Round trip: orders 0..1450 read back as written, with 0 differ in U, V, X, c and G. The end line reads
+  `ser_clock resume end 2026-12-02 01:24:57; rc 0`. Both judged lines pass.
+- Peak memory 4.14 GB. Output: `ser_D2000_a2_b2601_K1899r_<field>.npz`, 44.1-44.2 MiB each, orders 0..1899.
+- This series is the D 2000 reference, resumed from 782-digit strings, not bit for bit with a straight run.
