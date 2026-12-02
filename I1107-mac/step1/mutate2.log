@@ -1,0 +1,33 @@
+   n = 1 (D = 3): Hamiltonian -> form A's a_r True, momentum -> a_t = 2 r a phi_t phi_r True
+   n = 2 (D = 4): Hamiltonian -> form A's a_r True, momentum -> a_t = 2 r a phi_t phi_r True
+   n = 3 (D = 5): Hamiltonian -> form A's a_r True, momentum -> a_t = 2 r a phi_t phi_r True
+   n = 4 (D = 6): Hamiltonian -> form A's a_r True, momentum -> a_t = 2 r a phi_t phi_r True
+1. kappa = 2n at D = 3..6; with it the constraints give E5 for every n            PASS
+2. in P = sqrt(n) p the system is form S with q -> Q/n (rational in n)            FAIL
+   n = -1e+03, -1e+05  E1 residual (E3, E4 over |P1|) 0.000e+00, 0.000e+00
+   n = -1e+03, -1e+05  E3 residual (E3, E4 over |P1|) 2.572e-03, 2.572e-05
+   n = -1e+03, -1e+05  E4 residual (E3, E4 over |P1|) 2.875e-03, 2.875e-05
+   n = -1e+03, -1e+05  E5 residual (E3, E4 over |P1|) 4.456e-04, 4.463e-06
+   n = +1e+03, +1e+05  E1 residual (E3, E4 over |P1|) 0.000e+00, 0.000e+00
+   n = +1e+03, +1e+05  E3 residual (E3, E4 over |P1|) 2.228e-03, 2.228e-05
+   n = +1e+03, +1e+05  E4 residual (E3, E4 over |P1|) 2.299e-03, 2.299e-05
+   n = +1e+03, +1e+05  E5 residual (E3, E4 over |P1|) 2.360e-04, 2.358e-06
+3. slow solution with K = 2 P1^2/n: residuals O(1/|n|) at n < 0 (K < 0) and n > 0 PASS
+   x -> -x, p <-> m maps (E1, E3, E4, E5) to (E1, -E4, -E3, E5) at -x: True
+   order k: E3 - E4 = -c0 (k-1+n) U_k, E3 + E4 = -c0 (k-1) V_k: True
+   order 1: U_k 0, V_k != 0; new n-factors []
+   order 2: U_k != 0, V_k 0; new n-factors ['n + 1']
+   order 3: U_k 0, V_k != 0; new n-factors []
+   order 4: U_k != 0, V_k 0; new n-factors ['n + 3']
+   order 5: U_k 0, V_k != 0; new n-factors []
+   order 6: U_k != 0, V_k 0; new n-factors ['n + 5']
+   order 7: U_k 0, V_k != 0; new n-factors []
+   order 8: U_k != 0, V_k 0; new n-factors ['n + 7']
+   order 9: U_k 0, V_k != 0; new n-factors []
+4. centre: U even, V odd in x; U_k ~ 1/(n + k - 1): resonances n = -1, -3, -5, ... PASS
+   sigma(K) = K*n/2 + n/2 - 1; Re sigma < 0 at n < 0, K in (-1, 0]: True; > 0 at n > 2, K >= 0: True; n -18, K -1/2: -11/2
+5. SSH: sigma = (n/2 - 1 + g)/(1 - g), g = K/(1+K); Re sigma < 0 at n < 0         PASS
+
+what changes sign at n < 0: (n - 1) in G and E5's source, (n/2) in the p-m coupling, kappa = 2n in the
+constraints (so p^2 = P^2/n < 0 on the branch with real P), the centre's second exponent 1 - n > 1, and Re sigma
+exit 1
