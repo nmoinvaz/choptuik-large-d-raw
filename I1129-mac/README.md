@@ -2506,3 +2506,70 @@ Predictions (not criteria), from amendment 3's quadratic term and (K⁻¹B)[Delt
   h = 1e-10; if it is quadratic it adds about 1e-31 here.
 - C1, C2 and C2f: J_A0 moves Delta by at most 5e-7 h per step, so Delta − Delta0 stays near 9.5e-22 (h − 4.98e19 h²).
   K⁻¹R_B1(z0) adds 1.6e-33. Each stops by the floor rule or the cap and fails criterion 1.
+
+
+### Basin item (written 2026-12-02 01:34 UTC, before any run of it)
+
+t5's questions (00:43): (a) the basin at D 250 and D 2000: does it shrink with D? (b) the cheapest start from 1e-17,
+a ladder fit's distance from Delta: damped Newton with a fresh K per step (how many steps, at what cost), and whether
+rescaling Delta's column, or solving for omega or log Delta, removes the h² amplification.
+
+**What is known at D 1e3** (one node, z_J = 1/2):
+- Delta alone: c = 4.9792e19 (`s2/lincheck_D1000.log`), so a Delta-only basin of 1/c, about 2e-20.
+- Coupled: the 1e-21 runs' step 0 moves block 0 (p1) by 2.5476e-14 (harmonic 33; `s2/h21/pmove.log`), while
+  Delta moves by 5e-23. At step 1, F_p is 5.011e-29, and K⁻¹ maps it to +1.8652289e-16 in Delta. C2 and C2f make this step with
+  Delta at 9.50e-22, and main (hpstep) with Delta at −4.98e-23, so it comes from the other coordinates, not from
+  Delta. The coupled basin is smaller than 2e-20.
+- Quadratic model (not a criterion): the chord's error obeys e_(k+1) = −K⁻¹N(e_k) with N F's quadratic part, so
+  e_1 ∝ h² and e_2 ∝ h⁴. Step 1 moved block 0 from 2.5476e-14 to 1.5588e-07 (C2's iterates 1 to 2,
+  `s2/h21/pmove.log`), a contraction factor θ_1 = |d_1|/|d_0| of about 6.1e6 in the max norm. θ_1 ∝ |e_1| ∝ h², so
+  θ_1 = 1/2 near h = 1e-21/√(1.2e7), about 3e-25. Delta's jump alone (1.865e-16, ∝ h⁴) would equal h near 1.8e-23, so
+  the block-0 contraction, not Delta's jump, sets the basin.
+
+**Tool.** `planted/basin.py` (new). It runs the chord and Newton on hp's full system F(ks_f, a 8), planted at the
+start z0: F_p(z) = F(z) − F(z0). At D 1e3 this F equals F_fact to 4.8e-127 at z0 (S1). hpstep gave main's step 0 to
+the 7 digits it printed (−1.049792e-21) and predicted step 1 (+1.865229e-16). One step costs one hp F, 152 s at D 1e3
+at nice 15, against 1559 s for the factored F. F is summed at 1024 bits, and K⁻¹ is formed at 640 bits, as in step 2.
+
+**Check B0 (before any scan, can fail).** basin.py's chord step at `s2/h21/main_it0.npz`, and at main_it1 once main
+has written it, equals main's `next_dDelta` (`s2/h21/main.jsonl`) to 1e-6 relative. Control `--mutate=kcol`
+scales K's Delta column by 1 + 1e-3 and must fail B0.
+
+**(a) Basin against D.** These are measurements, with no pass/fail.
+- Starts: one node at x_J = 1/√2 by `join_start.py` (its own 1e-60 criterion): D 250 from `states/D250.npz` (M 32)
+  and D 2000 from the ladder h25 record (M 48). kfreeze comes from the source's meta (31 at D 250 and 1e3, 25 at
+  D 2000); kc is 240 as at D 1e3. F(z0) is reported, since z0 is planted and need not be a root.
+- ks_f: 1517·N/499, rounded up. Truncation check (can fail): max|F(ks_f + 200N/499) − F(ks_f)| at z0 ≤ 1e-70, as S1
+  used. If it fails, take the larger ks and check again.
+- K: J_full(z0), from `jacobian_s` on the full solver, in eight parts. Check B1 at D 1e3, before it is used at
+  another D: J_full's chord step at main_it0 equals K_D1000's (kmat's J_A0 + B) to 1e-6 relative. If B1 fails, kmat
+  builds K at the other D, and the failure is reported.
+- Two-step predictor: chord runs from h = 1e-21 and h = 1e-23, each to its step 1. Each gives θ_1(h) = |d_1|/|d_0|
+  in the max norm over z, where d_k is the chord step from iterate k. A fit θ_1 = C h^q gives q and the predicted basin
+  h_p, where θ_1(h_p) = 1/2. At D 1e3 the 1e-21 run is main's (and C2's iterates, which share it).
+- Confirmation (as for step 2): a chord from h_p/10 must meet both of step 2's bars (|Delta − Delta0| ≤ 1e-25,
+  gain·max|F_p| ≤ 1e-27) within 8 steps. A chord from 10 h_p must not. Each runs with both signs of h. If either
+  fails, the predictor is wrong, and the scan runs h by decades from 1e-22 down until one converges, both signs.
+- Reported per D: c, from each chord's step 0 as −(d_0[Delta] + h)/h² (lincheck's term, read off the step), the
+  Delta gain, cond(J_full), q, C, h_p and the confirmations. Order: D 250 (the pilot), then D 1e3, then D 2000.
+- Out of a run: a step whose Delta part exceeds 1e-6 ends the run as out, before hp's residual reaches NaN (the
+  1e-10 runs raised on NaN after a 0.5 step).
+
+**(b) The start from 1e-17.**
+- Rescaling: the chord and Newton are affine invariant. With z = S w for a fixed invertible S, each iterate in w is
+  S⁻¹ times the iterate in z, so scaling Delta's column changes no iterate in exact arithmetic. Check R (can fail):
+  one chord step from main_it0 with Delta's column of K, and Delta itself, scaled by 2^40 gives the same z step to
+  1e-30 relative. Control `--mutate=colonly` scales the column only, and must differ by more than 1e-6.
+- omega or log Delta: writing Delta = ψ(u) adds ψ''/(2ψ'²) to the Delta-only coefficient c. For omega = 2π/Delta
+  this is 1/Delta0 = 0.61, and for u = log Delta it is 1/(2 Delta0) = 0.30, against c = 4.98e19. Neither moves the
+  basin. This is arithmetic, not a run. The coupled jump comes from p1, not from Delta, so no change of Delta's
+  variable reaches it.
+- Damped Newton at D 1e3, fresh J_full at every iterate: the step λd, λ halved from 1 while the natural monotonicity
+  test fails (|J⁻¹F(z + λd)| > (1 − λ/2)|J⁻¹F(z)|, with the current J). Starts Delta0 ± 1e-17. Cap 30 steps or 12 h.
+  Pass: step 2's two bars within the cap. Reported: steps, the λ per step, J time, F time, and the total. If λ goes
+  below 2^-30, the run stops as failed.
+- Its cost is set against the chord's: one J_full, then a chord from inside the basin.
+
+**Runs.** Heavy jobs run at nice 10, at most 2 at once beside main; the B0 and R checks run at nice 15. Log:
+`runs_b.txt`, files `planted/basin/`. D 2000 waits for the D 250 pilot's timings, with J_full's cost at D 1e3 scaled by
+(N/499)² as the forecast. If the forecast is over 8 h, I ask t5 first.
