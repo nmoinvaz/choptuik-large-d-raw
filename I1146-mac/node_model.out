@@ -1,0 +1,38 @@
+node ratios w(D)/w(20000):
+  M 32: D 10000 0.0874, D 32000 1.8065, D 50000 2.4704, D 100000 3.1953
+  M 48: D 10000 0.0717, D 32000 1.8899, D 50000 2.6438, D 100000 3.4819
+
+1. Model check on M 32 (every far point released h9, h11, h13): A_n(D)/A_n(20000) - 1
+  h9: D 10000 -0.0044, D 32000 +0.0016, D 50000 +0.0027, D 100000 +0.0035
+  h11: D 10000 +0.0030, D 32000 -0.0021, D 50000 -0.0024, D 100000 -0.0030
+  h13: D 10000 +0.9240, D 32000 -0.1040, D 50000 -0.2302, D 100000 -0.2850
+
+2. Out-of-sample: M 48 h15 at D 50000 from A_15 at D 10000 and D 20000
+          A(10000): -7.8704e-25
+          A(20000): -7.7186e-25
+  lin(10000,20000): -7.6276e-25
+  measured: taken -5.5177e-25, pending -1.9926e-25 (floor), taken + pending -7.5103e-25
+  measured/model: 0.985 to 0.954 (taken + pending); 0.723 to 0.701 (taken only)
+  h15 contraction at D 20000: pending/first step = 0.0152
+  h15 contraction at D 50000: pending/first step = 0.3611
+
+3. Predictions (M 48), spread over the fit choices above
+  h15 D 32000: -5.540e-25  (A(10000) -5.626e-25, A(20000) -5.517e-25, lin(10000,20000) -5.477e-25)
+  h15 D 50000: -7.739e-25  (A(10000) -7.870e-25, A(20000) -7.719e-25, lin(10000,20000) -7.628e-25)
+  h15 D 100000: -1.018e-24  (A(10000) -1.037e-24, A(20000) -1.017e-24, lin(10000,20000) -1.001e-24)
+  h17 D 32000: -2.682e-26  (A(10000) -2.649e-26, A(20000) -2.690e-26, lin(10000,20000) -2.706e-26)
+  h17 D 50000: -3.756e-26  (A(10000) -3.705e-26, A(20000) -3.763e-26, lin(10000,20000) -3.798e-26)
+  h17 D 100000: -4.951e-26  (A(10000) -4.880e-26, A(20000) -4.956e-26, lin(10000,20000) -5.018e-26)
+
+4. D 50000 h17 stage, pre-registered
+  h15's untaken pending carried into h17: -1.9926e-25
+  h17 own shift: -3.756e-26 (spread -3.798e-26 to -3.705e-26)
+  outer 0 dDelta_full: -2.368e-25 (spread -2.372e-25 to -2.363e-25); |.| > 1e-25: step taken
+  model's remaining Delta change at the h17 stage start (h15 rest + h17): -2.480e-25 to -2.733e-25
+  outer 1 pending, linear contraction 0.361 (D 50000 h15): -8.552e-26
+  outer 1 pending, model remainder after outer 0: -1.123e-26 to -3.644e-26
+  floor instead of release iff |outer 1 pending| > 1e-25, i.e. contraction > 0.422
+  bookkept h17 row (taken + pending - carried = own + outer 1 pending): -4.878e-26 to -1.231e-25
+  pass bands for the own shift: OK -4.131e-26 to -3.380e-26 (10%), WATCH -7.511e-26 to -1.878e-26
+
+5. D 32000 h15: own shift -5.540e-25 (spread -5.626e-25 to -5.477e-25); floor iff its outer 1 contraction > 0.181

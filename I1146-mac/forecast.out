@@ -1,0 +1,9 @@
+1. Cost of a no-step stage over the far point's h15 outer 0 target evaluation (measured)
+  D 10000: h15 outer 0 7577 s; h19 3182 s (0.42), h21 5036 s (0.66), h23 6922 s (0.91)
+  D 20000: h15 outer 0 2024 s; h19 1213 s (0.60), h21 1347 s (0.67), h23 1827 s (0.90)
+  stages dropped by a stop after h17 (h19-h23): 1.99 to 2.18 h15 targets; after h19 (h21-h23): 1.57 to 1.58
+
+2. Rule (b) at h17 with D 10000 and 20000 as references: the h17 fall must be <= 4.8758e-02 (h17/h15 at D 10000 4.7079e-02, D 20000 4.8758e-02)
+  D 32000: model fall h17/h15 4.7079e-02 to 4.9405e-02; h15 not run yet
+  D 50000: model fall h17/h15 4.7079e-02 to 4.9797e-02; over the measured h15 shift -7.510e-25: 4.9336e-02 to 5.0575e-02; h15 outer 0 11907 s: stop after h17 saves 6.6 to 7.2 h, after h19 5.2 to 5.2 h
+  D 100000: model fall h17/h15 4.7079e-02 to 5.0149e-02; h15 not run yet
