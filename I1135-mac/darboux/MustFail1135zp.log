@@ -1,0 +1,556 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zp.lean:27:14: error: unsolved goals
+c : ℂ
+hc : ∀ (m : ℕ), c - 1 + ↑m ≠ 0
+k : ℕ
+h : c = ↑k
+⊢ ↑k * 2 = 0
+review/MustFail1135zp.lean:31:76: error: unsolved goals
+c : ℂ
+hc : ∀ (m : ℕ), c - 1 + ↑m ≠ 0
+n : ℕ
+hn : n ≠ 0
+hG : Gamma c ≠ 0
+hpow : ↑n ^ (c - 1) ≠ 0
+hf : ↑n ! ≠ 0
+hP : Gamma (c + ↑n) / Gamma c = Polynomial.eval c (ascPochhammer ℂ n)
+⊢ Gamma (c + ↑n) * ↑n ^ (c - 1) = Gamma (c + ↑n) * ↑n ^ c
+review/MustFail1135zp.lean:42:85: error: unsolved goals
+c : ℂ
+hc : ∀ (m : ℕ), c - 1 + ↑m ≠ 0
+n : ℕ
+hn : n ≠ 0
+⊢ ‖Proposition4.R (c - 1) n‖ * ↑n ^ (c.re - 1) / ‖Gamma c‖ = ‖Proposition4.R (c - 1) n‖ * ↑n ^ c.re / ‖Gamma c‖
+review/MustFail1135zp.lean:55:15: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.156 = ?m.156
+but is expected to have type
+  (fun x => ‖Proposition4.R (c - 1) x‖) n = 0
+in the application
+  Exists.intro n rfl
+review/MustFail1135zp.lean:60:72: error: unsolved goals
+case hx
+c : ℂ
+hc : ∀ (m : ℕ), c - 1 + ↑m ≠ 0
+hG : 0 < ‖Gamma c‖
+h : ∀ᶠ (a : ℕ) in atTop, 1 / 2 < ‖Proposition4.R (c - 1) a‖
+n : ℕ
+hn : 1 / 2 < ‖Proposition4.R (c - 1) n‖
+hn0 : n ≠ 0
+⊢ 1 ≤ ↑n
+
+case hyz
+c : ℂ
+hc : ∀ (m : ℕ), c - 1 + ↑m ≠ 0
+hG : 0 < ‖Gamma c‖
+h : ∀ᶠ (a : ℕ) in atTop, 1 / 2 < ‖Proposition4.R (c - 1) a‖
+n : ℕ
+hn : 1 / 2 < ‖Proposition4.R (c - 1) n‖
+hn0 : n ≠ 0
+⊢ c.re ≤ c.re - 1
+review/MustFail1135zp.lean:71:34: error: linarith failed to find a contradiction
+n : ℕ
+this : 0 ≤ ↑n
+a✝ : ↑n + 1 < 2
+⊢ False
+failed
+review/MustFail1135zp.lean:79:2: error: Type mismatch
+  LE.le.trans (norm_nonneg (c 0)) h0
+has type
+  0 ≤ C
+but is expected to have type
+  0 < C
+review/MustFail1135zp.lean:90:58: error: linarith failed to find a contradiction
+R σ σ' : ℝ
+c : ℕ → ℂ
+hσ : σ ≤ σ'
+C : ℝ
+hC : ∀ (n : ℕ), ‖c n‖ * R ^ n ≤ C * (↑n + 1) ^ (-σ)
+n : ℕ
+a✝ : -σ' < -σ
+⊢ False
+failed
+review/MustFail1135zp.lean:98:42: error: unsolved goals
+case calc.step
+R σ : ℝ
+c d : ℕ → ℂ
+hR : 0 ≤ R
+C : ℝ
+hC : ∀ (n : ℕ), ‖c n‖ * R ^ n ≤ C * (↑n + 1) ^ (-σ)
+D : ℝ
+hD : ∀ (n : ℕ), ‖d n‖ * R ^ n ≤ D * (↑n + 1) ^ (-σ)
+n : ℕ
+hp : 0 ≤ R ^ n
+⊢ (C + D) * (↑n + 1) ^ (-σ) ≤ (C + D) * (↑n + 1) ^ (-(σ + 1))
+review/MustFail1135zp.lean:117:34: error: Application type mismatch: The argument
+  hC n
+has type
+  ‖c n‖ * R ^ n ≤ C * (↑n + 1) ^ (-σ)
+but is expected to have type
+  ‖c n‖ * R ^ n ≤ C * (↑n + 1) ^ (-(σ + 1))
+in the application
+  mul_le_mul_of_nonneg_left (hC n)
+review/MustFail1135zp.lean:122:82: error: linarith failed to find a contradiction
+σ : ℝ
+hσ : 1 ≤ σ
+a✝ : -1 ≤ -σ
+⊢ False
+failed
+review/MustFail1135zp.lean:129:2: error: Type mismatch
+  Summable.sum_le_tsum ?m.54
+    (fun i x =>
+      le_of_lt
+        (Real.rpow_pos_of_pos
+          (Right.add_pos_of_nonneg_of_pos (Nat.cast_nonneg' i)
+            (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+              (Eq.refl (Nat.ble 1 1))))
+          (-σ)))
+    (summable_succ_rpow hσ)
+has type
+  ∑ i ∈ ?m.54, (↑i + 1) ^ (-σ) ≤ ∑' (i : ℕ), (↑i + 1) ^ (-σ)
+but is expected to have type
+  ∑ k ∈ Finset.range n.succ, (↑(k, n - k).1 + 1) ^ (-σ) ≤ Z σ - 1
+review/MustFail1135zp.lean:135:2: error: Type mismatch
+  sum_antidiag_le hσ n
+has type
+  ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, (↑p.1 + 1) ^ (-σ) ≤ Z σ
+but is expected to have type
+  ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, (↑p.swap.2 + 1) ^ (-σ) ≤ Z σ - 1
+review/MustFail1135zp.lean:146:4: error: linarith failed to find a contradiction
+case inl
+x y σ : ℝ
+hx : 0 < x
+hy : 0 < y
+hσ : 0 ≤ σ
+hm : 0 < (x + y) / 2
+hx' : 0 ≤ x ^ (-σ)
+hy' : 0 ≤ y ^ (-σ)
+hm' : 0 ≤ ((x + y) / 2) ^ (-σ)
+h : x ≤ y
+this : y ^ (-σ) ≤ ((x + y) / 2) ^ (-σ)
+a✝ : (x + y) ^ (-σ) * (x ^ (-σ) + y ^ (-σ)) < x ^ (-σ) * y ^ (-σ)
+⊢ False
+failed
+review/MustFail1135zp.lean:148:4: error: linarith failed to find a contradiction
+case inr
+x y σ : ℝ
+hx : 0 < x
+hy : 0 < y
+hσ : 0 ≤ σ
+hm : 0 < (x + y) / 2
+hx' : 0 ≤ x ^ (-σ)
+hy' : 0 ≤ y ^ (-σ)
+hm' : 0 ≤ ((x + y) / 2) ^ (-σ)
+h : y ≤ x
+this : x ^ (-σ) ≤ ((x + y) / 2) ^ (-σ)
+a✝ : (x + y) ^ (-σ) * (x ^ (-σ) + y ^ (-σ)) < x ^ (-σ) * y ^ (-σ)
+⊢ False
+failed
+review/MustFail1135zp.lean:185:65: error: Application type mismatch: The argument
+  hσ
+has type
+  0 < σ
+but is expected to have type
+  1 < ?m.662
+in the application
+  sum_antidiag_le' hσ
+review/MustFail1135zp.lean:214:25: error: Application type mismatch: The argument
+  hσ
+has type
+  0 < σ
+but is expected to have type
+  1 < ?m.42
+in the application
+  summable_succ_rpow hσ
+review/MustFail1135zp.lean:226:9: error: typeclass instance problem is stuck
+  TopologicalSpace ?m.81
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail1135zp.lean:231:38: error: unsolved goals
+g : ℕ → ℂ
+b : ℂ
+hs : Summable fun k => g k * b ^ k
+⊢ g 0 = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zp.lean:243:9: error: unsolved goals
+case zero
+g : ℕ → ℂ
+b : ℂ
+hb : b ≠ 0
+hs : Summable fun k => g k * b ^ k
+hsplit :
+  (1 - C b⁻¹ * X) * PowerSeries.mk (quot g b) = PowerSeries.mk (quot g b) - C b⁻¹ * (X * PowerSeries.mk (quot g b))
+⊢ -tail g b 0 = (coeff 0) (PowerSeries.mk g + C (tail g b 0 + g 0))
+review/MustFail1135zp.lean:252:4: error: ring failed, ring expressions not equal
+g : ℕ → ℂ
+b : ℂ
+hb : b ≠ 0
+hs : Summable fun k => g k * b ^ k
+hsplit :
+  (1 - C b⁻¹ * X) * PowerSeries.mk (quot g b) = PowerSeries.mk (quot g b) - C b⁻¹ * (X * PowerSeries.mk (quot g b))
+n : ℕ
+hb' : b⁻¹ ^ (n + 1) * b ^ (n + 1) = 1
+⊢ g (n + 1) - (coeff (n + 1)) (PowerSeries.mk g + C (∑' (k : ℕ), g k * b ^ k)) = 0
+review/MustFail1135zp.lean:244:65: warning: This simp argument is unused:
+  coeff_zero_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sub, coeff_mk, coeff_C_mul, coeff_zero_X_mul, mul_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zp.lean:248:65: warning: This simp argument is unused:
+  coeff_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sub, coeff_mk, coeff_C_mul, coeff_succ_X_mul, Nat.succ_ne_zero, ite_false, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zp.lean:248:74: warning: This simp argument is unused:
+  Nat.succ_ne_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sub, coeff_mk, coeff_C_mul, coeff_succ_X_mul, coeff_C, ite_false, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zp.lean:248:92: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sub, coeff_mk, coeff_C_mul, coeff_succ_X_mul, coeff_C, Nat.succ_ne_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zp.lean:249:6: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sub, coeff_mk, coeff_C_mul, coeff_succ_X_mul, coeff_C, Nat.succ_ne_zero, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zp.lean:260:24: error: linarith failed to find a contradiction
+R σ s : ℝ
+g : ℕ → ℂ
+b : ℂ
+hb : ‖b‖ = R
+hR : 0 < R
+hs0 : 0 ≤ s
+hσs : 0 < σ - s
+h : Dec R σ g
+a✝ : σ ≤ 1
+⊢ False
+failed
+review/MustFail1135zp.lean:283:52: error: Application type mismatch: The argument
+  hσs
+has type
+  0 < σ - s
+but is expected to have type
+  1 < σ - s
+in the application
+  summable_succ_rpow hσs
+review/MustFail1135zp.lean:294:44: error: unsolved goals
+c : ℂ
+⊢ False
+review/MustFail1135zp.lean:298:46: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  A (c - 1) (n + 1)
+in the target expression
+  Ring.choose (c + ↑(n + 1) - 1) (n + 1) - Ring.choose (c + ↑n - 1) n = A (c + 1) (n + 1)
+
+c : ℂ
+n : ℕ
+⊢ Ring.choose (c + ↑(n + 1) - 1) (n + 1) - Ring.choose (c + ↑n - 1) n = A (c + 1) (n + 1)
+review/MustFail1135zp.lean:314:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  A (c - 1) (n + 1)
+in the target expression
+  A c (n + 1) * a⁻¹ ^ (n + 1) - a⁻¹ * (A c n * a⁻¹ ^ n) = A (c + 1) (n + 1) * a⁻¹ ^ (n + 1)
+
+case succ
+a c : ℂ
+hsplit : (1 - C a⁻¹ * X) * Bin a c = Bin a c - C a⁻¹ * (X * Bin a c)
+n : ℕ
+⊢ A c (n + 1) * a⁻¹ ^ (n + 1) - a⁻¹ * (A c n * a⁻¹ ^ n) = A (c + 1) (n + 1) * a⁻¹ ^ (n + 1)
+review/MustFail1135zp.lean:332:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -(1 - c.re)
+in the target expression
+  ‖(fun n => A c n * a⁻¹ ^ n) n‖ * R ^ n ≤ max 1 (K * 2 ^ (-e)) * (↑n + 1) ^ (-(2 - c.re))
+
+a c : ℂ
+R : ℝ
+ha : ‖a‖ = R
+hR : 0 < R
+hc : ∀ (m : ℕ), c - 1 + ↑m ≠ 0
+hc1 : c.re ≤ 1
+K : ℝ
+hK0 : 0 ≤ K
+e : ℝ := c.re - 1
+hK : ∀ (n : ℕ), 1 ≤ n → ‖A c n‖ ≤ K * ↑n ^ e
+he : e ≤ 0
+hneg : -(1 - c.re) = e
+n : ℕ
+⊢ ‖(fun n => A c n * a⁻¹ ^ n) n‖ * R ^ n ≤ max 1 (K * 2 ^ (-e)) * (↑n + 1) ^ (-(2 - c.re))
+review/MustFail1135zp.lean:365:4: error: Type mismatch: After simplification, term
+  binom_hasSum c hu
+ has type
+  HasSum (fun n => A c n * a⁻¹ ^ n * t ^ n) ((1 - t / a) ^ (-c))
+but is expected to have type
+  HasSum (fun n => A c n * a⁻¹ ^ n * t ^ n) ((1 - t / a) ^ c)
+review/MustFail1135zp.lean:388:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F t * G t
+in the target expression
+  HasSum (fun n => ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, (coeff p.1) u * t ^ p.1 * ((coeff p.2) v * t ^ p.2))
+    (F t + G t)
+
+R : ℝ
+u v : ℂ⟦X⟧
+F G : ℂ → ℂ
+hu : Ser R (fun n => (coeff n) u) F
+hv : Ser R (fun n => (coeff n) v) G
+t : ℂ
+ht : ‖t‖ < R
+hu1 : Summable fun n => ‖(fun n => (coeff n) u) n * t ^ n‖
+hu2 : HasSum (fun n => (fun n => (coeff n) u) n * t ^ n) (F t)
+hv1 : Summable fun n => ‖(fun n => (coeff n) v) n * t ^ n‖
+hv2 : HasSum (fun n => (fun n => (coeff n) v) n * t ^ n) (G t)
+hterm :
+  ∀ (n : ℕ),
+    (coeff n) (u * v) * t ^ n =
+      ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, (coeff p.1) u * t ^ p.1 * ((coeff p.2) v * t ^ p.2)
+hs :
+  Summable fun n =>
+    ‖∑ kl ∈ Finset.HasAntidiagonal.antidiagonal n,
+        (fun n => (coeff n) u) kl.1 * t ^ kl.1 * ((fun n => (coeff n) v) kl.2 * t ^ kl.2)‖
+h :
+  F t * G t =
+    ∑' (n : ℕ),
+      ∑ kl ∈ Finset.HasAntidiagonal.antidiagonal n,
+        (fun n => (coeff n) u) kl.1 * t ^ kl.1 * ((fun n => (coeff n) v) kl.2 * t ^ kl.2)
+⊢ HasSum (fun n => ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, (coeff p.1) u * t ^ p.1 * ((coeff p.2) v * t ^ p.2))
+    (F t + G t)
+review/MustFail1135zp.lean:396:87: error: unsolved goals
+R : ℝ
+c : ℕ → ℂ
+F : ℂ → ℂ
+p : FormalMultilinearSeries ℂ ℂ ℂ
+hR : 0 < R
+hF : Ser R c F
+hp : HasFPowerSeriesAt F p 0
+n : ℕ
+q : NNReal := ⟨R / 2, ⋯⟩
+hq : ↑q < R
+hball : HasFPowerSeriesOnBall F (FormalMultilinearSeries.ofScalars ℂ c) 0 ↑q
+⊢ c n = c (n + 1)
+review/MustFail1135zp.lean:421:64: error: linarith failed to find a contradiction
+E : ℂ → ℂ
+R R' : ℝ
+hR : 0 < R
+hRR : R ≤ R'
+hE : DifferentiableOn ℂ E (Metric.ball 0 R')
+ρ : NNReal := ⟨(R + R') / 2, ⋯⟩
+hρ : ↑ρ = (R + R') / 2
+hρpos : 0 < ρ
+z : ℂ
+hz : dist z 0 ≤ (R + R') / 2
+a✝ : R' ≤ dist z 0
+⊢ False
+failed
+review/MustFail1135zp.lean:439:60: error: linarith failed to find a contradiction
+E : ℂ → ℂ
+R R' : ℝ
+hR : 0 < R
+hRR : R ≤ R'
+hE : DifferentiableOn ℂ E (Metric.ball 0 R')
+ρ : NNReal := ⟨(R + R') / 2, ⋯⟩
+hρ : ↑ρ = (R + R') / 2
+hρpos : 0 < ρ
+hsub : Metric.closedBall 0 ↑ρ ⊆ Metric.ball 0 R'
+P : FormalMultilinearSeries ℂ ℂ ℂ := cauchyPowerSeries E 0 ↑ρ
+hP : HasFPowerSeriesOnBall E P 0 ↑ρ
+σ : ℝ
+r : NNReal := ⟨(R + ↑ρ) / 2, ⋯⟩
+hr : ↑r = (R + ↑ρ) / 2
+a✝ : (R + R') / 2 ≤ (R + (R + R') / 2) / 2
+⊢ False
+failed
+review/MustFail1135zp.lean:441:40: error: linarith failed to find a contradiction
+E : ℂ → ℂ
+R R' : ℝ
+hR : 0 < R
+hRR : R ≤ R'
+hE : DifferentiableOn ℂ E (Metric.ball 0 R')
+ρ : NNReal := ⟨(R + R') / 2, ⋯⟩
+hρ : ↑ρ = (R + R') / 2
+hρpos : 0 < ρ
+hsub : Metric.closedBall 0 ↑ρ ⊆ Metric.ball 0 R'
+P : FormalMultilinearSeries ℂ ℂ ℂ := cauchyPowerSeries E 0 ↑ρ
+hP : HasFPowerSeriesOnBall E P 0 ↑ρ
+σ : ℝ
+r : NNReal := ⟨(R + ↑ρ) / 2, ⋯⟩
+hr : ↑r = (R + ↑ρ) / 2
+hrρ : ↑r < P.radius
+C : ℝ
+hC0 : C > 0
+hC : ∀ (n : ℕ), ‖P n‖ * ↑r ^ n ≤ C
+a✝ : (R + (R + R') / 2) / 2 ≤ R
+⊢ False
+failed
+review/MustFail1135zp.lean:489:27: error: Application type mismatch: The argument
+  hσ
+has type
+  0 < σ
+but is expected to have type
+  1 < ?m.105
+in the application
+  summable_succ_rpow hσ
+review/MustFail1135zp.lean:508:25: error: mod_cast has type
+  k ≤ 1
+but is expected to have type
+  k < 1
+review/MustFail1135zp.lean:516:19: error: Application type mismatch: The argument
+  h1
+has type
+  α.re ≤ 1
+but is expected to have type
+  α.re < 1
+in the application
+  not_int h0 h1
+review/MustFail1135zp.lean:524:53: error: unsolved goals
+z : ℂ
+hz : ‖z‖ = 1
+h1 : z ≠ -1
+him : z.im = 0
+hre : |z.re| = 1
+h : z.re = 1
+⊢ 1 = -1
+review/MustFail1135zp.lean:538:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((1 - b / a) ^ 3)⁻¹ * (1 - b / a) ^ 3
+in the target expression
+  (1 - b / a) ^ (-α) * (((1 - b / a) ^ 2)⁻¹ * (1 - b / a) ^ 3) = (1 - b / a) ^ (-α)
+
+a b α : ℂ
+ha : a ≠ 0
+hab : a ≠ b
+hw : 1 - b / a ≠ 0
+hl : a / (a - b) = (1 - b / a)⁻¹
+⊢ (1 - b / a) ^ (-α) * (((1 - b / a) ^ 2)⁻¹ * (1 - b / a) ^ 3) = (1 - b / a) ^ (-α)
+review/MustFail1135zp.lean:550:2: error: ring failed, ring expressions not equal
+S : Type u_1
+inst✝ : CommRing S
+L M Ua Ub Ba0 Ba1 Ba2 Ba3 Bb0 Bb1 Bb2 Bb3 Eps Da Db Sa Sb : S
+hPQ : L * Ua + M * Ub = 1
+ha1 : Ua * Ba0 = Ba1
+ha2 : Ua * Ba1 = Ba2
+ha3 : Ua * Ba2 = Ba3
+hb1 : Ub * Bb0 = Bb1
+hb2 : Ub * Bb1 = Bb2
+hb3 : Ub * Bb2 = Bb3
+hGa : Ub * Da = Ba3 * Eps - Sa
+hGb : Ua * Db = Bb3 * Eps - Sb
+⊢ Eps * L ^ 2 * M * Ba2 * Bb1 = 0
+review/MustFail1135zp.lean:564:81: error: Type mismatch
+  coeff_mk ?m.15 ?m.16
+has type
+  (coeff ?m.15) (PowerSeries.mk ?m.16) = ?m.16 ?m.15
+but is expected to have type
+  (coeff n) (Bin a c) = A c n * a ^ n
+review/MustFail1135zp.lean:568:83: error: unsolved goals
+f : ℂ⟦X⟧
+n : ℕ
+⊢ (coeff (n + 1)) f = (coeff n) f
+review/MustFail1135zp.lean:577:59: error: Application type mismatch: The argument
+  hσ
+has type
+  σ ≤ 2 - c.re
+but is expected to have type
+  σ ≤ 1 - c.re
+in the application
+  mono (bin ha hR hc hc1) hσ
+review/MustFail1135zp.lean:587:2: error: Type mismatch: After simplification, term
+  add hR hu hv
+ has type
+  Dec R σ fun n => (coeff n) u + (coeff n) v
+but is expected to have type
+  Dec R σ fun n => (coeff n) (u * v)
+review/MustFail1135zp.lean:597:2: error: Type mismatch: After simplification, term
+  const_mul hu k
+ has type
+  Dec R σ fun n => k * (coeff n) u
+but is expected to have type
+  Dec R (σ + 1) fun n => k * (coeff n) u
+review/MustFail1135zp.lean:605:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  Dec R σ g
+but is expected to have type
+  Dec R (σ + 1) fun n => g n
+review/MustFail1135zp.lean:614:2: error: Type mismatch: After simplification, term
+  bin ha hR
+ has type
+  Ser R (fun n => A c n * a⁻¹ ^ n) fun t => (1 - t / a) ^ (-c)
+but is expected to have type
+  Ser R (fun n => A c n * a⁻¹ ^ n) fun t => (1 - t / a) ^ c
+review/MustFail1135zp.lean:624:2: error: Type mismatch: After simplification, term
+  CmulP hu (k ^ j)
+ has type
+  Dec R σ fun n => (coeff n) (C k ^ j * u)
+but is expected to have type
+  Dec R (σ + 1) fun n => (coeff n) (C k ^ j * u)
+review/MustFail1135zp.lean:636:2: error: Type mismatch
+  CmulP hu ?m.164
+has type
+  Dec R σ fun n => (coeff n) (C ?m.164 * u)
+but is expected to have type
+  Dec R (σ + 1) fun n => (coeff n) (C (3 * k ^ 2 * l) * u)
+review/MustFail1135zp.lean:648:2: error: Type mismatch
+  CmulP hu ?m.162
+has type
+  Dec R σ fun n => (coeff n) (C ?m.162 * u)
+but is expected to have type
+  Dec R (σ + 1) fun n => (coeff n) (C (3 * k * l ^ 2) * u)
+review/MustFail1135zp.lean:655:81: error: unsolved goals
+T Bb Ba Rem : ℂ⟦X⟧
+x y u v : ℂ
+h : T = C x ^ 3 * C u * Bb + C y ^ 3 * C v * Ba + Rem
+m : ℕ
+⊢ x ^ 3 * u * (coeff m) Bb + y ^ 3 * v * (coeff m) Ba + (coeff m) Rem =
+    x ^ 2 * u * (coeff m) Bb + y ^ 3 * v * (coeff m) Ba + (coeff m) Rem
+review/MustFail1135zp.lean:662:89: error: unsolved goals
+case calc.step
+T Rem : ℂ⟦X⟧
+main : ℕ → ℂ
+R σ : ℝ
+hR : 0 < R
+hσ : 0 ≤ σ
+hT : ∀ (m : ℕ), (coeff m) T = main m + (coeff m) Rem
+K : ℝ
+hK : ∀ (n : ℕ), ‖(fun n => (coeff n) Rem) n‖ * R ^ n ≤ K * (↑n + 1) ^ (-σ)
+hK0 : 0 ≤ K
+m : ℕ
+hm : 1 ≤ m
+hm0 : 0 < ↑m
+hpow : (↑m + 1) ^ (-σ) ≤ ↑m ^ (-σ)
+hRm : R ^ m * R⁻¹ ^ m = 1
+hRi : 0 ≤ R⁻¹ ^ m
+⊢ K * ↑m ^ (-σ) * R⁻¹ ^ m ≤ K * ↑m ^ (-σ - 1) * R⁻¹ ^ m
+review/MustFail1135zp.lean:784:2: error: Type mismatch
+  hK m hm
+has type
+  ‖(coeff m) (Bin a α * Bin b α * PowerSeries.mk e) -
+        ((1 - b / a) ^ (-α) * E b * Ring.choose (α + ↑m - 1) m * b⁻¹ ^ m +
+          (1 - a / b) ^ (-α) * E a * Ring.choose (α + ↑m - 1) m * a⁻¹ ^ m)‖ ≤
+    K * ↑m ^ (-(2 - α.re)) * R⁻¹ ^ m
+but is expected to have type
+  ‖(coeff m) (Bin a α * Bin b α * PowerSeries.mk e) -
+        ((1 - a / b) ^ (-α) * E b * Ring.choose (α + ↑m - 1) m * b⁻¹ ^ m +
+          (1 - a / b) ^ (-α) * E a * Ring.choose (α + ↑m - 1) m * a⁻¹ ^ m)‖ ≤
+    K * ↑m ^ (-(2 - α.re)) * R⁻¹ ^ m

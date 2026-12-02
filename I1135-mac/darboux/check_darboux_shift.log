@@ -1,0 +1,108 @@
+part 1: Darboux's theorem, planted (E = e^{t/3}/(1 − t/3))
+  [1] a = 1, b = i, α = 0.5              FAIL  max ρ on [100, 200] 111747.0, on [25, 50] 6900.0
+  [1] a = 1, b = i, α = (0.3 + 0.4j)     FAIL  max ρ on [100, 200] 149044.0, on [25, 50] 9193.72
+  [1] a = 2e^{0.3i}, b = 2e^{2.5i}, α = 0.5 FAIL  max ρ on [100, 200] 166746.0, on [25, 50] 9905.65
+  [1] a = 2e^{0.3i}, b = 2e^{2.5i}, α = (0.3 + 0.4j) FAIL  max ρ on [100, 200] 238447.0, on [25, 50] 14082.1
+part 2: the constants hcl against the limit along the ray
+  [2] x = 0.5, s = (0.0 + 3.822j), ℓ = 0 PASS  gap 6.9e-35
+  [2] x = 0.5, s = (0.0 + 3.822j), ℓ = -1 PASS  gap 5.45e-35
+  [2] x = 0.5, s = (-0.5 + 0.7j), ℓ = 0  PASS  gap 2.45e-35
+  [2] x = 0.5, s = (-0.5 + 0.7j), ℓ = -1 PASS  gap 1.64e-35
+  [2] x = 0.9, s = (0.0 + 3.822j), ℓ = 0 PASS  gap 8.98e-35
+  [2] x = 0.9, s = (0.0 + 3.822j), ℓ = -1 PASS  gap 7.91e-35
+  [2] x = 0.9, s = (-0.5 + 0.7j), ℓ = 0  PASS  gap 2.52e-35
+  [2] x = 0.9, s = (-0.5 + 0.7j), ℓ = -1 PASS  gap 1.74e-35
+  [2] x = 0.5, s = (0.0 + 0.0j), ℓ = 0   PASS  gap 2.5e-35
+  [2] x = 0.5, s = (0.0 + 0.0j), ℓ = -1  PASS  gap 2.5e-35
+part 3: step_iii, H_m against the formula to m = 200
+  [3] x = 0.5, s = (0.0 + 3.822j)        FAIL  90 against 110 digits 1.13e-89; max ρ on [100, 200] 6.58343e+6, on [25, 50] 398294.0; |τ₀| 1.66407; |h₋₁/h₀| 7.98e-5; ℓ = −1 term in ρ units at m = 200 5.19
+  [3] x = 0.5, s = (-0.5 + 0.7j)         FAIL  90 against 110 digits 1.1e-89; max ρ on [100, 200] 63143.3, on [25, 50] 3800.41; |τ₀| 1.66407; |h₋₁/h₀| 0.178; ℓ = −1 term in ρ units at m = 200 20.8
+  [3] x = 0.9, s = (0.0 + 3.822j)        FAIL  90 against 110 digits 1.34e-88; max ρ on [100, 200] 8.66059e+8, on [25, 50] 5.18166e+7; |τ₀| 1.73004; |h₋₁/h₀| 2.24e-7; ℓ = −1 term in ρ units at m = 200 1.91
+  [3] x = 0.9, s = (-0.5 + 0.7j)         FAIL  90 against 110 digits 1.45e-88; max ρ on [100, 200] 354215.0, on [25, 50] 20123.6; |τ₀| 1.73004; |h₋₁/h₀| 0.0605; ℓ = −1 term in ρ units at m = 200 43.5
+  [3] x = 0.5, s = (0.0 + 0.0j)          FAIL  90 against 110 digits 1.14e-88; max ρ on [100, 200] 30610.9, on [25, 50] 1950.31; |τ₀| 1.66407; |h₋₁/h₀| 1.0; ℓ = −1 term in ρ units at m = 200 41.2
+  part 3: largest ratio of max ρ on [100, 200] to max ρ on [25, 50] over the points: 17.6
+part 4: step_iii_paper, Γ(α + m)/(Γ(α) m!) and δ_ℓ = r_m/(2T_ℓ)
+  [4] x = 0.5, s = (0.0 + 3.822j)        FAIL  Γ form 1.75e-90; identity 118.0; max m|δ| on [100, 200] 1.26834e+8, on [25, 50] 7.90119e+6
+  [4] x = 0.5, s = (-0.5 + 0.7j)         FAIL  Γ form 1.46e-90; identity 467.0; max m|δ| on [100, 200] 302915.0, on [25, 50] 18274.2
+  [4] x = 0.9, s = (0.0 + 3.822j)        FAIL  Γ form 1.75e-90; identity 585.0; max m|δ| on [100, 200] 4.52264e+10, on [25, 50] 2.78624e+9
+  [4] x = 0.9, s = (-0.5 + 0.7j)         FAIL  Γ form 1.46e-90; identity 462.0; max m|δ| on [100, 200] 813883.0, on [25, 50] 46352.4
+  [4] x = 0.5, s = (0.0 + 0.0j)          FAIL  Γ form 1.4e-90; identity 594.0; max m|δ| on [100, 200] 74282.5, on [25, 50] 4741.86
+part 5: the mutated statements at their points
+  [5] not_neg_nat                        PASS  c = k = 2
+  [5] A_eq_R                             PASS  c = 1/2, n = 2: A 0.375, mutated 0.75
+  [5] norm_A_eq                          PASS  c = 1/2, n = 2
+  [5] A_upper                            PASS  c = 1/2: ‖A‖n^{3/2} at n = 10..10⁴ ['5.572', '56.35', '564.1', '5642.0']
+  [5] A_lower                            PASS  c = 1/2: ‖A‖n^{−1/2} ['0.05572', '0.005635', '0.0005641', '5.642e-5']
+  [5] one_le_succ                        PASS  n = 0
+  [5] Dec.C_nonneg                       PASS  c = 0, C = 0
+  [5] Dec.mono                           PASS  R = 1, σ = 0, σ′ = 1, c = 1: the true σ′ ≤ σ fails; Dec 1 0 holds with C = 1; Dec 1 1 needs n + 1 ≤ C
+  [5] Dec.add                            PASS  R = 1, σ = 0, c = d = 1: c + d in class 0 with C = 2; class 1 needs 2(n + 1) ≤ C
+  [5] Dec.const_mul                      PASS  R = 1, c = 1, k = 1
+  [5] summable_succ_rpow                 PASS  σ = 1: partial sums ['2.929', '5.1874', '7.4855', '9.7876']
+  [5] sum_antidiag_le                    PASS  σ = 2, n = 0: 1 against Z(2) − 1 = 0.64493
+  [5] sum_antidiag_le'                   PASS  σ = 2, n = 0
+  [5] pair_bound                         PASS  x = y = 1, σ = 2: 1 against 1/2
+  [5] Dec.mul                            PASS  σ = 1/2: (n + 1)^{1/2}(g·v)_n at n = 10, 100, 1000 ['7.6064', '28.664', '96.476']; (g·v)_1000 = 3.0493 (→ π)
+  [5] Dec.summable_norm                  PASS  σ = 1/2: partial sums of (k + 1)^{−1/2} ['5.021', '18.59', '61.801', '198.54']
+  [5] tail_succ                          PASS  g = (1, 0, …), b = 1, n = 0: tail 0; g₀b⁰ + tail₁ = 1
+  [5] tsum_eq_tail                       PASS  g = (1, 0, …), b = 1
+  [5] quot_identity                      PASS  g = (1, 0, …), b = 1: quotient 0
+  [5] Dec.quot_dec                       PASS  σ = 3/2, s = 1: (n + 1)Σ_{k>n}(k + 1)^{−3/2} ['6.4859', '20.05', '63.261', '200.01']
+  [5] A_zero                             PASS  c = 2
+  [5] A_pascal                           PASS  c = 1, n = 0: 0 against A(2, 1) = 2
+  [5] Bin_pascal                         PASS  a = c = 1, coefficient 1: 0 against 2
+  [5] Dec.bin                            PASS  a = R = 1, c = 1/2: A(1/2, n)(n + 1)^{3/2} ['6.428', '57.2', '565.0', '5643.0']
+  [5] Ser.bin                            PASS  t = 1/2: sum 2.0
+  [5] Ser.mul                            PASS  u = v = F = G = 1, t = 0
+  [5] Ser.coeff_eq                       PASS  F = 1, n = 0
+  [5] holo_ser_dec                       PASS  R = R′ = 1, E = 1/(1 − t): coefficients 1, class 1 fails
+  [5] Ser.boundary                       PASS  F(1) = η(1/2) = 0.6048986 ≠ 0 = tsum (Σ‖c_k‖ diverges: ['5.021', '18.59', '61.8', '198.5']); F(1/2) by the series 0.747504
+  [5] not_int                            PASS  x = k = 1
+  [5] hc_sub                             PASS  α = 1, j = m = 0
+  [5] one_sub_mem_slitPlane              PASS  z = 1
+  [5] lam_cube                           PASS  a = 1, b = −1, α = 0: 2.0 against 1
+  [5] cube_identity                      PASS  ℚ, L = M = 1/2, the rest 1 or 0: 1 against 7/8
+  [5] coeff_Bin                          PASS  a = 2, c = 1, n = 1
+  [5] mk_coeff'                          PASS  f = 1: shifted coefficients all 0
+  [5] Dec.binP                           PASS  a = R = 1, c = 1/2, σ = 3/2
+  [5] Dec.addP                           PASS  u = v = 1/(1 − X): uv has coefficients n + 1, class 0 fails
+  [5] Dec.CmulP                          PASS  coefficients 1 or 3: class 1 fails
+  [5] Dec.mkP                            PASS  coefficients 1 or 3: class 1 fails
+  [5] Dec.CpowP                          PASS  coefficients 1 or 3: class 1 fails
+  [5] Dec.three1P                        PASS  coefficients 1 or 3: class 1 fails
+  [5] Dec.three2P                        PASS  coefficients 1 or 3: class 1 fails
+  [5] Ser.binP                           PASS  a = c = R = 1, t = 1/2
+  [5] coeff_of_identity                  PASS  T = 8, x = 2, u = Bb = 1, y = 0, Rem = 0, m = 0
+  [5] bound_of_identity                  PASS  T = Rem = 1/(1 − X), main = 0: 1 ≤ K/m fails
+  [5] darboux                            PASS  a = 1, b = i, α = 1/2, E = 1: ρ windows 0.155, 0.1551; mutated 72.58, 18.17
+  [5] exists_log_ball                    PASS  r = 1, f = t − 1/2: f(1/2) = 0 (the true hypothesis fails; e^L ≠ 0); e^c = f(0)
+  [5] eventuallyEq_of_exp                PASS  f = 2πi, g = 0, z = 0
+  [5] one_sub_div_mem_slitPlane          PASS  t = a = 1
+  [5] eq_on_segment                      PASS  f = t, g = 0, a = 1, u = 1/2: f(0) = g(0) but f ≠ g near 0
+  [5] tau_ne                             PASS  τ₀ = (-0.549306 - 1.5708j), τ₋₁ = (-0.549306 + 1.5708j)
+  [5] w_factor                           PASS  t = 0: w = 1, mutated (2.7821 + 0.62319j)
+  [5] differentiable_wq                  PASS  wq(0) = (0.36112 - 4.216e-93j) = 1/(τ₀τ₋₁); |wq(t)/t| at t = 10⁻², 10⁻⁴, 10⁻⁶: ['35.8', '3.61e+3', '3.61e+5']
+  [5] ne_zero_of_factor                  PASS  f = h = 0, a = d = 0
+  [5] wq_ne_zero                         PASS  t = τ₁: the true hypothesis fails at ℓ = 1; |wq(τ₁)| = 1.87e-92
+  [5] wq_ne_zero_ball                    PASS  ‖τ₁‖ = 4.7443
+  [5] q_ne_zero                          PASS  t = iπ: |q| = 1.49e-93
+  [5] const_of_ray                       PASS  s = 0, ℓ = 0: G(τ₀) = lim = (-0.211494 - 0.298012j), h₀ = (-0.211494 - 0.298012j), h₁ = (0.143904 + 0.161653j)
+  [5] re_alpha                           PASS  s = 0
+  [5] exists_E                           PASS  |E| on [0, τ₁) at 1 − u = 10⁻², 10⁻⁴, 10⁻⁶: ['5.762', '57.78', '577.8']; min |w|, |q| on [0, 0.99τ₁] 0.0778
+  [5] consts                             PASS  h₀ = (-0.211494 - 0.298012j), h₋₁ = conj h₀
+  [5] step_iii                           FAIL  s = 0: ρ windows 3.061e+4, 1950.0; times m 6.092e+6, 9.557e+4
+  [5] choose_eq_Gamma                    PASS  c = m = 1
+  [5] hcl_ne_zero                        PASS  s = (-1.7724 - 0.00027179j): hcl = (1.0 + 1.8409e-91j)
+  [5] term_ne_zero                       PASS  s = −3, m = 2: α = -1.0, α(α + 1) = 0.0 (Lean: Γ(1)/Γ(−1) = 1/0 = 0)
+  [5] norm_term_ge                       PASS  m = 1, k = 1/2: ‖term‖ 0.1098, mutated left side 0.18272; ‖τ₀‖ = 1.6641
+  [5] delta_bound                        PASS  k = hn = r = K = E = 1, a = 2, m = 2, T = 2: 1/4 against 1/8
+  [5] hc_alpha                           PASS  s = 1, m = 0
+  [5] step_iii_paper                     FAIL  s = 0: max|δ| ≥ -317.5 at m = 200; m·bound min on [150, 200] -9.263e+4, max on [25, 50] -73.12
+  [5] exists_series                      PASS  |Hg((1 − ε)τ₀)| at ε = 10⁻², 10⁻⁴, 10⁻⁶: ['3.685', '36.55', '365.4']
+  [5] uniq                               PASS  u = v = 1, d₀ = 1, d₁ = −1
+  [5] no_bound                           PASS  a = b = 1, d₀ = 1, d₁ = −1, g = 1, C = 0
+  [5] control_of                         FAIL  d₀ = d₁ = 0: step_iii's bound holds (part 3)
+  [5] choose_shift                       PASS  α = m = 1: -1.0 against 1.0
+  [5] exp_two_pi_ne_one                  PASS  α = 1
+  [5] tested names = the files' breaks   PASS  76 breaks, 76 witnesses; missing [], extra []
+FAIL (17 failures; parts [1, 3, 4, 5]); mutate=shift
