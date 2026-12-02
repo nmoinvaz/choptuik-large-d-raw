@@ -17,7 +17,8 @@ Usage (from this folder):
   A run passes when (i) |Delta - Delta0| <= 1e-25, (ii) gain_P max|(I-UU^T)F_p| <= 1e-27 and (iii) the pending step's
   Delta part <= 1e-25 hold at one iterate. It fails by the floor rule (an accepted step that cut max|(I-UU^T)F_p| by
   less than 10x, the bars unmet at the new iterate), the out rule (pending Delta step above 1e-6), lambda below 2^-30,
-  the step cap or the time cap, or when V has no gap (sigma_{n+1}/sigma_n < 1e2) or n > --nmax (22). --bar=0 freezes nothing;
+  the step cap or the time cap, or when V has no gap (sigma_{n+1}/sigma_n < 1e2, or sigma_{n+1} not among the
+  --ritz_k (24) vectors) or n > --nmax (22). --bar=0 freezes nothing;
   --vctl=random replaces V by a random orthonormal basis of the same size (seed 7). Exit 0 iff the run passes."""
 import json
 import math
@@ -36,6 +37,7 @@ import held as hd  # noqa: E402
 q, opt = b.q, b.opt
 OUT_STEP, LAM_MIN, ID_BAR, GAP = 1e-6, 2.0 ** -30, 1e-90, 1e2
 NMAX = int(opt("nmax", "22"))  # the stopping rule's configuration 4 raises it to its n
+RITZ_K = int(opt("ritz_k", "24"))  # vectors in the chord and Newton runs' subspace iteration; > n for the gap
 mp.dps = 150
 
 
@@ -266,7 +268,7 @@ def mode_run(path, kpath, kind):
                 Kf = np.load(kpath)
             K, Ki, gain = kmats(Kf, L)
             t2 = time.time()
-            sv = ritz(Ki, L)
+            sv = ritz(Ki, L, k=RITZ_K)
             Va, Ua, w, info = frozen(K, Ki, L, sv, bar, vctl)
             tV = time.time() - t2
             Kst = (K, Ki, gain, Va, Ua, w, info)

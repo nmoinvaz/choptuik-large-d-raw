@@ -1,0 +1,9 @@
+basin freeze fcurv start 2026-12-02 07:16:20; kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']}; python-flint 0.9.0; D1000_zJ0.5.npz: D 1000.0 N 499 M 48 kfreeze 31 kc 240; full system ks 1517 a 8.0; args s2/K_D1000.npz --hs=1e-17 --ns=20 --k=24 --hscale=1.001
+reference d_Delta -2.683613e-16 (/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/freeze/f1_ident.log)
+K: 289x289 at 640 bits (J 8 parts + B in 49 columns); max|K K^-1 - I| 1.35e-155; Delta gain 2.2732e+30; 7 s
+ritz (k 24): sigma 4.0438e-39, 5.4472e-39, 1.4611e-38, 1.6887e-38, 5.0133e-38, 5.1959e-38, 1.2183e-37, 1.2803e-37, 2.7425e-37, 2.7441e-37, 5.0873e-37, 5.6923e-37, 1.0469e-36, 1.0888e-36, 2.0069e-36, 2.1839e-36, 3.1917e-36, 4.4398e-36, 7.8469e-36, 8.7108e-36, 1.0042e-32, 1.0043e-32, 5.2229e-28, 5.2229e-28; 47 s
+F_p at h +1.0010e-17 (evaluated): max|F_p| 4.5492e-21
+F: 2 evaluations, 528 s
+n 20 (sigma_n 8.7108e-36, sigma_n+1 1.0042e-32): |V^T e_D|^2 5.5161e-14, gain_P 3.7740e+27; frozen offset h |V^T e_D|^2 5.516e-31 at 1e-17, 5.516e-24 at 1e-10
+  h +1.0010e-17: d_Delta -2.688883e-16; N -2.5888e-16; N/h^2 -2.5836e+18; max|d| off Delta 1.412e-11
+check: d_Delta at n 20, h 1e-17 -2.688883e-16 against F1's -2.683613e-16: FAIL [control hscale 1.001: must FAIL]; 581 s; 2026-12-02 07:26:01

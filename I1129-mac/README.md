@@ -2958,3 +2958,74 @@ quadratic, c · 1e-17 = 0.033 ≤ 0.1, offset 9.2e-29 ≤ 3e-26, and σ23/σ22 =
 coordinates stay at the start's values, so the final Delta error is w·Vᵀ(z_start − z*), with |w| = 3.0e-6 at n 22.
 A real start also differs from z* in the frozen coordinates (harmonics 11-31 of p1). To reach 1e-25 it then needs
 those coordinates within about 3e-20 of z*'s. The planted test does not measure that.
+
+**Off Delta (added 2026-12-02 07:24 UTC, before configuration 4's first step).** fcurv's last column, max|d| off Delta, is
+quadratic in h for n ≤ 24 and linear for n 26 and 28 (`freeze/fcurv.log`):
+
+| n frozen | max\|d\| off Delta at 1e-17 | at 1e-18 | law | coefficient |
+|---|---|---|---|---|
+| 0 | 2.548e-6 | 2.548e-8 | h² | 2.5e28 |
+| 20 | 1.409e-11 | 1.409e-13 | h² | 1.4e23 |
+| 22 | 1.818e-15 | 1.818e-17 | h² | 1.8e19 |
+| 24 | 2.173e-19 | 2.171e-21 | h² | 2.2e15 |
+| 26 | 7.073e-22 | 7.068e-23 | h | the frozen part h·VVᵀe_Δ |
+| 28 | 8.226e-21 | 8.226e-22 | h | the frozen part h·VVᵀe_Δ |
+
+The stopping rule's conditions look at Delta's component only. At n 22 the first full step leaves the iterate about
+1.8e-15 from z0 off Delta, 180 times the start's distance in the max norm. Whether the next steps remove that depends
+on the curvature along those coordinates, which fcurv does not measure. So the scalar prediction above is revised (not
+a criterion): at n 22 the max-norm damping is expected to cut λ at it 0 or it 1, and the run may end by the floor rule.
+At n 24 the off-Delta term is 2.2e-19 at 1e-17, 0.02 of the start's distance. The rule picks n 22, and n 24 is not run
+unless t5 adds it.
+
+**Configuration 4b, n 24 (added 2026-12-02 07:26 UTC, at t5's word, before its run).** t5 added one chord at n 24 to today's queue
+under the stopping rule. It is the n 22 run with 24 vectors frozen:
+
+- Run: `freeze.py chord start/D1000_zJ0.5.npz s2/K_D1000.npz --h0=1e-17 --bar=1.144e-25 --nmax=24 --ritz_k=28
+  --tag=chord_h1e-17_n24` (bar the geometric mean of σ24 5.2229e-28 and σ25 2.5053e-23; `--ritz_k=28` so that σ25
+  is computed and the gap rule can see it). `--ritz_k` was added to freeze.py for this run; its default, 24, keeps
+  every other run as it was.
+- Pass line: the run passes when, at one iterate, |Delta − Delta0| ≤ 1e-25, gain_P · max|(I − UUᵀ)F_p| ≤ 1e-27 and the
+  pending Delta step ≤ 1e-25, before the floor rule, the out rule, λ < 2⁻³⁰ or the caps (12 steps, 3 h) end it. V
+  must keep n = 24 with σ25/σ24 ≥ 1e2 at that iterate (K is fixed, so V is too).
+- Control: the same with `--vctl=random --tag=chord_h1e-17_n24_random`. It must fail.
+- Expected (not a criterion): the Delta term c = 7.2e12 gives e₁ ≈ 7.2e-22 (plus the frozen offset 1.4e-26), then
+  about 4e-30. Off Delta the first step's nonlinear part is 2.2e-19, below the start's 1e-17. The frozen offset
+  1.445e-26 is 7× under the bar.
+- Configuration 4 converges if either n 22 or n 24 passes with its own control failing.
+
+jobZ6 runs n 24, n 22, then the n 24 and n 22 controls, one after another in one lane (jobZ5, which would have run
+n 22 and its control, was stopped before it started anything).
+
+**fcurv's control fired** (`freeze/fcurv_hscale.log`, rc 0 at 07:26, 581 s): with every h scaled by 1.001, d_Delta at
+n 20 is −2.688883e-16 against F1's −2.683613e-16, so the check fails as it must. N/h² stays −2.5836e18.
+
+**The n 24 floor (added 2026-12-02 07:53 UTC, before its diagnostic).** `chord_h1e-17_n24` ended rc 1 at 07:45 by the floor
+rule. At it 2, Delta − Delta0 is +1.445087e-26 and the pending Delta step is −1.367e-30, so bars (i) and (iii) hold.
+But max|(I − UUᵀ)F_p| fell only from 3.518e-38 to 1.953e-38 (cut 1.80×), and gain_P times it is 4.557e-18 against
+bar (ii)'s 1e-27. Configuration 4b fails as written. Its step fell 11 decades (2.173e-19 to 1.367e-30) while the
+residual fell 1.8×. Three causes fit:
+
+- H1: od evaluation noise in F_p near 2e-38. Bar (ii) would then be out of reach at every n (gain_P · 2e-38 is 5e-18
+  at n 24).
+- H2: K's central-difference B columns (error up to 5.1e-23 in the m_h columns) leave (J_full − K)·(z − z0) in the
+  residual.
+- H3: the residual at it 2 is the nonlinear remainder F_p − J_full·(z − z0), in rows where K is well conditioned, and
+  one more chord step removes it.
+
+`floor24.py` is a diagnostic. It sets no bar on the method. It evaluates F_p at it 1, at it 2, at z₃ = z₂ + d₂ (d₂ the
+n 24 chord step from it 2, which the run never took) and at z0 + 1e-100 e_Δ, with J_full (`basin/Kfull_D1000.npz`) and
+K (`s2/K_D1000.npz`). At each point it prints max|F_p| with its row, max|J_full·(z − z0)|, the remainder
+max|F_p − J_full·(z − z0)|, max|(J_full − K)·(z − z0)|, max|(I − UUᵀ)F_p|, gain_P times that, and the next step's
+Delta part. The noise reading is max|F_p(z0 + 1e-100 e_Δ) − 1e-100·J_full e_Δ|.
+
+- Readings, fixed now: H1 if the noise is ≥ 2e-39 (a tenth of the residual); H2 if max|(J_full − K)·(z₂ − z₁)| is
+  ≥ 2e-39; H3 if the remainder at it 2 equals max|F_p| to 2 digits, the noise is below 4.3e-48 (1e-27 / gain_P) and
+  max|(I − UUᵀ)F_p(z₃)| is below 4.3e-48. Bar (ii) is reachable at n 24 only if the noise is below 4.3e-48.
+- Check: F_p at it 1 and it 2 reproduce the run's max|F_p| (3.5175495369627536e-38, 1.9525170417272873e-38) to 10
+  digits, and d₂'s Delta part reproduces −1.367376197455723e-30 to 10 digits.
+- Control, in the same run: it 1's max|F_p| compared with it 2's reference must fail.
+- z₃ is a diagnostic iterate. Its numbers do not change configuration 4b's verdict, which stays FAIL unless t5 rules
+  otherwise.
+
+Run: `nice -n 15 floor24.py start/D1000_zJ0.5.npz s2/K_D1000.npz basin/Kfull_D1000.npz > freeze/floor24.log`.
