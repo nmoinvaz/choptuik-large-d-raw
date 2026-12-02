@@ -17,3 +17,9 @@ notes/LOW_D_BELOW.md §4.2–4.3 of choptuik-large-d (branch `wip/i1152-below`, 
 
 Launched with `hc run --on macmini-m5-pro --bg --no-parent --name i1152-stage1 zsh -lc 'exec caffeinate -i bash
 $HOME/Source/raw-i1152/I1152-mm5/code/stage1.sh > $HOME/Source/raw-i1152/I1152-mm5/runs/stage1.log 2>&1'`.
+
+Ran 2026-12-02 20:26:48–21:19:49 UTC; every job exit 0, none capped (`runs/stage1.log`). The `host` field of the
+results reads `mac.lan`, mm5's local host name. Verdict (`stage1_verdict.log`, `stage1_verdict.csv`): **not decisive**.
+Criterion 1 fails at dx 4e-4, where three control readings miss the true Δ by more than 0.04 (D 3.1 width 1 +0.104,
+D 3.05 width 0.5 +0.958, D 3.1 width 0.5 +0.051). The must-fail control fails at every dx, as it must. At dx 2e-4 and
+1e-4 the controls pass (−0.014 to −0.024), and the D 3.02 runs have two valid triples, so no reading.
