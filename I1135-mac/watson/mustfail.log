@@ -1,0 +1,307 @@
+review/MustFail1135zf.lean:32:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑ε ^ a * Gamma a
+in the target expression
+  ∫ (τ : ℝ) in Ioi 0, cexp (-↑τ / ↑ε) * ↑τ ^ (a - 1) = ↑ε ^ (a - 1) * Gamma a
+
+a : ℂ
+ha : 0 < a.re
+ε : ℝ
+hε : 0 < ε
+h : ∫ (t : ℝ) in Ioi 0, ↑t ^ (a - 1) * cexp (-(↑ε⁻¹ * ↑t)) = ↑ε ^ a * Gamma a
+h1 : 1 / ↑ε⁻¹ = ↑ε
+⊢ ∫ (τ : ℝ) in Ioi 0, cexp (-↑τ / ↑ε) * ↑τ ^ (a - 1) = ↑ε ^ (a - 1) * Gamma a
+review/MustFail1135zf.lean:38:55: error: Type mismatch
+  exp_ne_zero ?m.22
+has type
+  cexp ?m.22 ≠ 0
+but is expected to have type
+  cexp (log ↑ε * a) ≠ 1
+review/MustFail1135zf.lean:45:19: error: Application type mismatch: The argument
+  ha
+has type
+  0 ≤ a.re
+but is expected to have type
+  0 < re ?m.50
+in the application
+  @laplace_cpow ?m.50 ha
+review/MustFail1135zf.lean:43:84: error: unsolved goals
+a : ℂ
+ha : 0 ≤ a.re
+ε : ℝ
+hε : 0 < ε
+⊢ ∫ (a_1 : ℝ) in Ioi 0, cexp (-↑a_1 / ↑ε) * ↑a_1 ^ (a - 1) ≠ 0
+review/MustFail1135zf.lean:53:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ε ^ a * Real.Gamma a
+in the target expression
+  ∫ (τ : ℝ) in Ioi 0, Real.exp (-τ / ε) * τ ^ (a - 1) = ε ^ (a - 1) * Real.Gamma a
+
+a : ℝ
+ha : 0 < a
+ε : ℝ
+hε : 0 < ε
+h : ∫ (t : ℝ) in Ioi 0, t ^ (a - 1) * Real.exp (-(ε⁻¹ * t)) = ε ^ a * Real.Gamma a
+⊢ ∫ (τ : ℝ) in Ioi 0, Real.exp (-τ / ε) * τ ^ (a - 1) = ε ^ (a - 1) * Real.Gamma a
+review/MustFail1135zf.lean:62:19: error: Application type mismatch: The argument
+  ha
+has type
+  0 ≤ a
+but is expected to have type
+  0 < a
+in the application
+  @laplace_rpow a ha
+review/MustFail1135zf.lean:68:62: error: Application type mismatch: The argument
+  hδ
+has type
+  0 ≤ δ
+but is expected to have type
+  0 < δ
+in the application
+  tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero p δ hδ
+review/MustFail1135zf.lean:80:90: error: unsolved goals
+τ ε : ℝ
+⊢ Real.exp (-τ / ε) = Real.exp (τ / ε)
+review/MustFail1135zf.lean:85:43: error: unsolved goals
+p : FormalMultilinearSeries ℂ ℂ ℂ
+N : ℕ
+y : ℂ
+⊢ ∑ x ∈ Finset.range (N + 1), p.coeff x * y ^ x = ∑ m ∈ Finset.range N, p.coeff m * y ^ m
+review/MustFail1135zf.lean:96:2: error: Tactic `assumption` failed
+
+H : ℂ → ℂ
+p : FormalMultilinearSeries ℂ ℂ ℂ
+hH : HasFPowerSeriesAt H p 0
+N : ℕ
+c : ℝ
+hc : c > 0
+hw : IsBigOWith c (𝓝 0) (fun y => H (0 + y) - p.partialSum N y) fun y => ‖y‖ ^ N
+δ : ℝ
+hδ : δ > 0
+h : ∀ ⦃y : ℂ⦄, dist y 0 < δ → ‖H (0 + y) - p.partialSum N y‖ ≤ c * ‖‖y‖ ^ N‖
+y : ℂ
+hy : ‖y‖ < δ
+this : ‖H y - psum p N y‖ ≤ c * ‖y‖ ^ N
+⊢ ‖H y - psum p N y‖ ≤ c * ‖y‖ ^ (N + 1)
+review/MustFail1135zf.lean:114:2: error: unsolved goals
+case refine_1.calc.step
+β : ℂ
+H : ℂ → ℂ
+p : FormalMultilinearSeries ℂ ℂ ℂ
+hH : HasFPowerSeriesAt H p 0
+G : ℝ → ℂ
+hG : ∀ (τ : ℝ), 0 < τ → G τ = ↑τ ^ (β - 1) * H ↑τ
+N : ℕ
+c : ℝ
+hc : c > 0
+δ : ℝ
+hδ : δ > 0
+hloc : ∀ (y : ℂ), ‖y‖ < δ → ‖H y - psum p N y‖ ≤ c * ‖y‖ ^ N
+K₂ : ℝ := ∑ m ∈ Finset.range N, ‖p.coeff m‖ / δ ^ (N - m)
+hK₂_def : K₂ = ∑ m ∈ Finset.range N, ‖p.coeff m‖ / δ ^ (N - m)
+hK₂ : 0 ≤ K₂
+hexp : ∀ (τ : ℝ), 0 < τ → ∀ (C : ℝ), τ ^ (β.re - 1) * (C * τ ^ N) = C * τ ^ (↑N + β.re - 1)
+τ : ℝ
+hτ : 0 < τ
+hlt : τ < δ
+hn : ‖↑τ‖ = τ
+h1 : ‖H ↑τ - psum p N ↑τ‖ ≤ c * τ ^ N
+⊢ (c + K₂) * τ ^ (↑N + β.re - 1) ≤ (c + K₂) * τ ^ (↑N + β.re)
+review/MustFail1135zf.lean:151:76: error: Application type mismatch: The argument
+  hle
+has type
+  ε₀ ≤ ε
+but is expected to have type
+  ε ≤ ε₀
+in the application
+  one_div_le_one_div_of_le hε hle
+review/MustFail1135zf.lean:162:35: error: Application type mismatch: The argument
+  hle
+has type
+  ε₀ ≤ ε
+but is expected to have type
+  ε ≤ ε₀
+in the application
+  LT.lt.trans_le hε hle
+review/MustFail1135zf.lean:163:76: error: Application type mismatch: The argument
+  hle
+has type
+  ε₀ ≤ ε
+but is expected to have type
+  ε ≤ ε₀
+in the application
+  one_div_le_one_div_of_le hε hle
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zf.lean:183:81: error: unsolved goals
+β : ℂ
+hβ : 0 < β.re
+p : FormalMultilinearSeries ℂ ℂ ℂ
+N : ℕ
+ε : ℝ
+hε : 0 < ε
+hre : ∀ (m : ℕ), 0 < (↑m + β).re
+heq :
+  EqOn (fun τ => cexp (-↑τ / ↑ε) * (↑τ ^ (β - 1) * psum p N ↑τ))
+    (fun τ => ∑ m ∈ Finset.range N, p.coeff m * (cexp (-↑τ / ↑ε) * ↑τ ^ (↑m + β - 1))) (Ioi 0)
+hint : ∀ m ∈ Finset.range N, IntegrableOn (fun τ => p.coeff m * (cexp (-↑τ / ↑ε) * ↑τ ^ (↑m + β - 1))) (Ioi 0) volume
+hsum :
+  Integrable (fun a => ∑ i ∈ Finset.range N, p.coeff i * (cexp (-↑a / ↑ε) * ↑a ^ (↑i + β - 1)))
+    (volume.restrict (Ioi 0))
+m : ℕ
+x✝ : m ∈ Finset.range N
+⊢ p.coeff m * ↑ε ^ (↑m + β) * Gamma (↑m + β) = p.coeff m * ↑ε ^ (↑m + β) * Gamma (1 + ↑m + β)
+review/MustFail1135zf.lean:265:4: error: linarith failed to find a contradiction
+case refine_2
+β : ℂ
+hβ : 0 < β.re
+H : ℂ → ℂ
+p : FormalMultilinearSeries ℂ ℂ ℂ
+hH : HasFPowerSeriesAt H p 0
+G : ℝ → ℂ
+hG : ∀ (τ : ℝ), 0 < τ → G τ = ↑τ ^ (β - 1) * H ↑τ
+ε₀ : ℝ
+hε₀ : 0 < ε₀
+hint : IntegrableOn (fun τ => cexp (-↑τ / ↑ε₀) * G τ) (Ioi 0) volume
+N : ℕ
+K : ℝ
+hK : K > 0
+δ : ℝ
+hδ : δ > 0
+hb :
+  ∀ (τ : ℝ),
+    0 < τ →
+      (τ < δ → ‖G τ - ↑τ ^ (β - 1) * psum p N ↑τ‖ ≤ K * τ ^ (↑N + β.re - 1)) ∧
+        (δ ≤ τ → ‖↑τ ^ (β - 1) * psum p N ↑τ‖ ≤ K * τ ^ (↑N + β.re - 1))
+ha : 0 < ↑N + β.re
+L : ℝ
+hL_def : ∫ (τ : ℝ) in Ioi 0, ‖cexp (-↑τ / ↑ε₀) * G τ‖ = L
+hL : 0 ≤ L
+ε : ℝ
+hexp : Real.exp (-δ / ε) ≤ ε ^ (↑N + β.re)
+hε : 0 < ε
+hle : ε < ε₀
+hIG : IntegrableOn (fun τ => cexp (-↑τ / ↑ε) * G τ) (Ioi 0) volume
+hIP : IntegrableOn (fun τ => cexp (-↑τ / ↑ε) * (↑τ ^ (β - 1) * psum p N ↑τ)) (Ioi 0) volume
+hSP :
+  ∫ (τ : ℝ) in Ioi 0, cexp (-↑τ / ↑ε) * (↑τ ^ (β - 1) * psum p N ↑τ) =
+    ∑ m ∈ Finset.range N, p.coeff m * Gamma (↑m + β) * ↑ε ^ (↑m + β)
+hB1 : IntegrableOn (fun τ => K * (Real.exp (-τ / ε) * τ ^ (↑N + β.re - 1))) (Ioi 0) volume
+hB2 : IntegrableOn (fun τ => Real.exp (-δ * (1 / ε - 1 / ε₀)) * ‖cexp (-↑τ / ↑ε₀) * G τ‖) (Ioi 0) volume
+he : Real.exp (-δ * (1 / ε - 1 / ε₀)) = Real.exp (δ / ε₀) * Real.exp (-δ / ε)
+h3 : Real.exp (δ / ε₀) * L * Real.exp (-δ / ε) ≤ Real.exp (δ / ε₀) * L * ε ^ (↑N + β.re)
+a✝ :
+  (K * Real.Gamma (↑N + β.re) + Real.exp (δ / ε₀) * L) * ε ^ (↑N + β.re + 1) <
+    K * (ε ^ (↑N + β.re) * Real.Gamma (↑N + β.re)) + Real.exp (δ / ε₀) * Real.exp (-δ / ε) * L
+⊢ False
+failed
+review/MustFail1135zf.lean:273:42: error: Application type mismatch: The argument
+  hz
+has type
+  ‖z‖ ≤ 1
+but is expected to have type
+  ‖z‖ < 1
+in the application
+  summable_A a (norm_nonneg z) hz
+review/MustFail1135zf.lean:282:66: error: Application type mismatch: The argument
+  hz
+has type
+  ‖z‖ ≤ 1
+but is expected to have type
+  ‖z‖ < 1
+in the application
+  LE.le.trans_lt hzt1 hz
+review/MustFail1135zf.lean:291:45: error: Application type mismatch: The argument
+  hcb
+has type
+  0 ≤ (c - b).re
+but is expected to have type
+  0 < (?m.34 - b).re
+in the application
+  integrableOn_eul hz hb hcb
+review/MustFail1135zf.lean:290:43: error: unsolved goals
+a b c z : ℂ
+hz : ‖z‖ < 1
+hb : 0 < b.re
+hcb : 0 ≤ (c - b).re
+⊢ IntegrableOn (tauI a b c z) (Ioi 0) volume
+review/MustFail1135zf.lean:305:78: error: linarith failed to find a contradiction
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+s : ℂ
+ε : ℝ
+hβ : 0 < ((2 + s) / 2).re
+hκ : ((2 + s) / 2).re ≤ kap ε
+hz : ‖↑x ^ 2‖ < 1
+a✝ : kap ε - ((2 + s) / 2).re ≤ 0
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zf.lean:310:63: error: unsolved goals
+s : ℂ
+⊢ 1 + s.re * (1 / 2) = 1 + s.re
+review/MustFail1135zf.lean:316:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.60 ≤ ?m.61 / ?m.62
+in the target expression
+  1 / (2 + |s.re|) ≤ ε
+
+s : ℂ
+ε : ℝ
+hε : 0 < ε
+hle : 1 / (2 + |s.re|) ≤ ε
+⊢ ((2 + s) / 2).re < kap ε
+review/MustFail1135zf.lean:331:59: error: Type mismatch
+  differentiableAt_Hg x s ht.left ht.right
+has type
+  DifferentiableAt ℂ (Hg x s) t
+but is expected to have type
+  t ∈ {x_1 | (fun z => DifferentiableAt ℂ (fun t => Hg x s t / t) z) x_1}
+review/MustFail1135zf.lean:346:14: error: Type mismatch
+  mul_sub ?m.305 ?m.306 ?m.307
+has type
+  ?m.305 * (?m.306 - ?m.307) = ?m.305 * ?m.306 - ?m.305 * ?m.307
+but is expected to have type
+  2 *
+      ((∫ (τ : ℝ) in Ioi 0, cexp (-↑τ / ↑ε) * G x s τ) -
+        ∑ m ∈ Finset.range N, p.coeff m * Gamma (↑m + (2 + s) / 2) * ↑ε ^ (↑m + (2 + s) / 2)) =
+    (2 * ∫ (τ : ℝ) in Ioi 0, cexp (-↑τ / ↑ε) * G x s τ) -
+      ∑ m ∈ Finset.range N, p.coeff m * Gamma (↑m + (2 + s) / 2) * ↑ε ^ (↑m + (2 + s) / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zf.lean:355:86: error: unsolved goals
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+s : ℂ
+hβ : 0 < ((2 + s) / 2).re
+p : FormalMultilinearSeries ℂ ℂ ℂ
+hp : HasFPowerSeriesAt (Hg x s) p 0
+hO :
+  ∀ (N : ℕ),
+    (fun ε =>
+        (2 * ∫ (τ : ℝ) in Ioi 0, cexp (-↑τ / ↑ε) * G x s τ) -
+          2 * ∑ m ∈ Finset.range N, p.coeff m * Gamma (↑m + (2 + s) / 2) * ↑ε ^ (↑m + (2 + s) / 2)) =O[𝓝[>] 0]
+      fun ε => ε ^ (↑N + ((2 + s) / 2).re)
+ε₀ : ℝ
+hε₀ : ε₀ > 0
+hκ : ∀ (ε : ℝ), 0 < ε → ε ≤ ε₀ → ((2 + s) / 2).re < kap ε
+N : ℕ
+ε : ℝ
+hε : ε ∈ Ioo 0 ε₀
+⊢ (↑x * P (1 + s * (1 / 2)) ↑(kap ε) * ∫ (τ : ℝ) in Ioi 0, cexp (-(↑τ * (↑ε)⁻¹)) * G x s τ) * 2 =
+    -(↑x * P (1 + s * (1 / 2)) ↑(kap ε) *
+          ∑ x ∈ Finset.range N, p.coeff x * Gamma (1 + s * (1 / 2) + ↑x) * ↑ε ^ (1 + s * (1 / 2) + ↑x)) +
+      (↑x * P (1 + s * (1 / 2)) ↑(kap ε) * ∫ (τ : ℝ) in Ioi 0, cexp (-((↑ε)⁻¹ * ↑τ)) * G x s τ) * 2
+exit 1

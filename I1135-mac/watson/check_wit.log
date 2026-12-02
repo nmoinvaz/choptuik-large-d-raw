@@ -1,0 +1,107 @@
+1. the Laplace transform of a power
+  [1] laplace_rpow                         PASS  a = 0.3, ε = 0.1: rel 0.0
+  [1] laplace_rpow                         PASS  a = 0.3, ε = 1.0: rel 0.0
+  [1] laplace_rpow                         PASS  a = 0.3, ε = 3.0: rel 0.0
+  [1] laplace_rpow                         PASS  a = 1.0, ε = 0.1: rel 0.0
+  [1] laplace_rpow                         PASS  a = 1.0, ε = 1.0: rel 0.0
+  [1] laplace_rpow                         PASS  a = 1.0, ε = 3.0: rel 0.0
+  [1] laplace_rpow                         PASS  a = 2.7, ε = 0.1: rel 1.45e-41
+  [1] laplace_rpow                         PASS  a = 2.7, ε = 1.0: rel 0.0
+  [1] laplace_rpow                         PASS  a = 2.7, ε = 3.0: rel 1.22e-41
+  [1] laplace_cpow                         PASS  a = (0.3 + 1.9j), ε = 0.1: rel 0.0
+  [1] laplace_cpow                         PASS  a = (0.3 + 1.9j), ε = 1.0: rel 1.28e-41
+  [1] laplace_cpow                         PASS  a = (0.3 + 1.9j), ε = 3.0: rel 2.61e-41
+  [1] laplace_cpow                         PASS  a = (1.5 - 0.8j), ε = 0.1: rel 2.11e-42
+  [1] laplace_cpow                         PASS  a = (1.5 - 0.8j), ε = 1.0: rel 3.21e-42
+  [1] laplace_cpow                         PASS  a = (1.5 - 0.8j), ε = 3.0: rel 1.32e-41
+2. H's Taylor coefficients
+  [2] analyticAt_Hg (two radii)            PASS  s = (0.0 + 1.3j): max |ΔH_m| 0.6^m = 4.23e-31
+  [2] H_0 = 2^(s/2)                        PASS  H_0 = (0.90020962 + 0.43545681j)
+  [2] Σ H_m t^m = H(t)                     PASS  t = 0.2: rel 8.82e-42
+  [2] Σ H_m t^m = H(t)                     PASS  t = (0.0 + 0.3j): rel 1.57e-41
+  [2] Σ H_m t^m = H(t)                     PASS  t = (-0.15 + 0.1j): rel 7.94e-42
+      |H_m|, m = 0..6: 1.0, 1.761, 1.331, 0.5938, 0.1267, 0.04696, 0.05723
+  [2] analyticAt_Hg (two radii)            PASS  s = (-0.5 + 0.7j): max |ΔH_m| 0.6^m = 3.54e-31
+  [2] H_0 = 2^(s/2)                        PASS  H_0 = (0.81627186 + 0.20200751j)
+  [2] Σ H_m t^m = H(t)                     PASS  t = 0.2: rel 1.14e-41
+  [2] Σ H_m t^m = H(t)                     PASS  t = (0.0 + 0.3j): rel 0.0
+  [2] Σ H_m t^m = H(t)                     PASS  t = (-0.15 + 0.1j): rel 1.68e-41
+      |H_m|, m = 0..6: 0.8409, 0.9316, 0.3923, 0.09758, 0.007588, 0.01742, 0.01199
+  [2] analyticAt_Hg (two radii)            PASS  s = (0.0 + 3.822j): max |ΔH_m| 0.6^m = 9.43e-31
+  [2] H_0 = 2^(s/2)                        PASS  H_0 = (0.24366694 + 0.96985897j)
+  [2] Σ H_m t^m = H(t)                     PASS  t = 0.2: rel 1.76e-41
+  [2] Σ H_m t^m = H(t)                     PASS  t = (0.0 + 0.3j): rel 1.5e-41
+  [2] Σ H_m t^m = H(t)                     PASS  t = (-0.15 + 0.1j): rel 2.23e-41
+      |H_m|, m = 0..6: 1.0, 3.557, 6.119, 6.825, 5.467, 3.327, 1.8
+3. step_ii (quadrature)
+  [3] c_0 → 2H_0Γ(0 + β)                   PASS  s = (0.0 + 1.3j): r = 1.4867, 1.47762, 1.47302; |L| 1.46839; d 0.01053, next term 0.0105
+  [3] c_1 → 2H_1Γ(1 + β)                   PASS  s = (0.0 + 1.3j): r = 3.12317, 3.1034, 3.09339; |L| 3.0833; d 0.007968, next term 0.00795
+  [3] c_2 → 2H_2Γ(2 + β)                   PASS  s = (0.0 + 1.3j): r = 4.94754, 4.925, 4.91374; |L| 4.90247; d 0.006858, next term 0.006847
+  [3] c_3 → 2H_3Γ(3 + β)                   PASS  s = (0.0 + 1.3j): r = 6.76001, 6.73536, 6.72397; |L| 6.71318; d 0.004317, next term 0.004323
+  [3] c_4 → 2H_4Γ(4 + β)                   PASS  s = (0.0 + 1.3j): r = 5.80008, 5.79324, 5.79647; |L| 5.80414; d 0.009346, next term 0.009345
+  [3] c_5 → 2H_5Γ(5 + β)                   PASS  s = (0.0 + 1.3j): r = 10.8275, 10.8458, 10.8491; |L| 10.8482; d 0.0367, next term 0.03677
+  [3] c_0 → 2H_0Γ(0 + β)                   PASS  s = (-0.5 + 0.7j): r = 1.8004, 1.79171, 1.78737; |L| 1.78303; d 0.004594, next term 0.004584
+  [3] c_1 → 2H_1Γ(1 + β)                   PASS  s = (-0.5 + 0.7j): r = 1.64825, 1.64158, 1.63822; |L| 1.63486; d 0.003761, next term 0.003758
+  [3] c_2 → 2H_2Γ(2 + β)                   PASS  s = (-0.5 + 0.7j): r = 1.23322, 1.23093, 1.22983; |L| 1.22876; d 0.00345, next term 0.003448
+  [3] c_3 → 2H_3Γ(3 + β)                   PASS  s = (-0.5 + 0.7j): r = 0.850595, 0.848702, 0.847925; |L| 0.847259; d 0.001537, next term 0.001464
+  [3] c_4 → 2H_4Γ(4 + β)                   PASS  s = (-0.5 + 0.7j): r = 0.295323, 0.272344, 0.260386; |L| 0.248128; d 0.05418, next term 0.05466
+  [3] c_5 → 2H_5Γ(5 + β)                   PASS  s = (-0.5 + 0.7j): r = 2.61406, 2.6646, 2.68894; |L| 2.71252; d 0.01984, next term 0.01983
+  [3] c_0 → 2H_0Γ(0 + β)                   PASS  s = (0.0 + 3.822j): r = 0.310948, 0.327544, 0.33594; |L| 0.344391; d 0.03795, next term 0.03836
+  [3] c_1 → 2H_1Γ(1 + β)                   PASS  s = (0.0 + 3.822j): r = 2.52673, 2.58539, 2.61412; |L| 2.64239; d 0.02362, next term 0.02379
+  [3] c_2 → 2H_2Γ(2 + β)                   PASS  s = (0.0 + 3.822j): r = 12.2049, 12.393, 12.4841; |L| 12.5728; d 0.01972, next term 0.01984
+  [3] c_3 → 2H_3Γ(3 + β)                   PASS  s = (0.0 + 3.822j): r = 48.6242, 49.263, 49.5755; |L| 49.8825; d 0.01763, next term 0.01776
+  [3] c_4 → 2H_4Γ(4 + β)                   PASS  s = (0.0 + 3.822j): r = 172.066, 174.584, 175.857; |L| 177.136; d 0.0161, next term 0.01629
+  [3] c_5 → 2H_5Γ(5 + β)                   PASS  s = (0.0 + 3.822j): r = 551.446, 563.833, 570.304; |L| 576.942; d 0.01668, next term 0.01703
+4. y_watson (hyp2f1)
+  [4] y_tau: hyp2f1 = quadrature           PASS  s = (0.0 + 1.3j), ε = 0.02: rel 2.41e-41
+  [4] y_tau: hyp2f1 = quadrature           PASS  s = (0.0 + 1.3j), ε = 0.01: rel 2.5e-41
+  [4] y_tau: hyp2f1 = quadrature           PASS  s = (0.0 + 1.3j), ε = 0.005: rel 2.44e-41
+  [4] c_0 → 2H_0Γ(0 + β)                   PASS  s = (0.0 + 1.3j): r = 1.4867, 1.47762, 1.47302; |L| 1.46839; d 0.01053, next term 0.0105
+  [4] c_1 → 2H_1Γ(1 + β)                   PASS  s = (0.0 + 1.3j): r = 3.12317, 3.1034, 3.09339; |L| 3.0833; d 0.007968, next term 0.00795
+  [4] c_2 → 2H_2Γ(2 + β)                   PASS  s = (0.0 + 1.3j): r = 4.94754, 4.925, 4.91374; |L| 4.90247; d 0.006858, next term 0.006847
+  [4] c_3 → 2H_3Γ(3 + β)                   PASS  s = (0.0 + 1.3j): r = 6.76001, 6.73536, 6.72397; |L| 6.71318; d 0.004317, next term 0.004323
+  [4] c_4 → 2H_4Γ(4 + β)                   PASS  s = (0.0 + 1.3j): r = 5.80008, 5.79324, 5.79647; |L| 5.80414; d 0.009346, next term 0.009345
+  [4] c_5 → 2H_5Γ(5 + β)                   PASS  s = (0.0 + 1.3j): r = 10.8275, 10.8458, 10.8491; |L| 10.8482; d 0.0367, next term 0.03677
+  [4] y_tau: hyp2f1 = quadrature           PASS  s = (-0.5 + 0.7j), ε = 0.02: rel 1.51e-41
+  [4] y_tau: hyp2f1 = quadrature           PASS  s = (-0.5 + 0.7j), ε = 0.01: rel 4.75e-42
+  [4] y_tau: hyp2f1 = quadrature           PASS  s = (-0.5 + 0.7j), ε = 0.005: rel 1.07e-41
+  [4] c_0 → 2H_0Γ(0 + β)                   PASS  s = (-0.5 + 0.7j): r = 1.8004, 1.79171, 1.78737; |L| 1.78303; d 0.004594, next term 0.004584
+  [4] c_1 → 2H_1Γ(1 + β)                   PASS  s = (-0.5 + 0.7j): r = 1.64825, 1.64158, 1.63822; |L| 1.63486; d 0.003761, next term 0.003758
+  [4] c_2 → 2H_2Γ(2 + β)                   PASS  s = (-0.5 + 0.7j): r = 1.23322, 1.23093, 1.22983; |L| 1.22876; d 0.00345, next term 0.003448
+  [4] c_3 → 2H_3Γ(3 + β)                   PASS  s = (-0.5 + 0.7j): r = 0.850595, 0.848702, 0.847925; |L| 0.847259; d 0.001537, next term 0.001464
+  [4] c_4 → 2H_4Γ(4 + β)                   PASS  s = (-0.5 + 0.7j): r = 0.295323, 0.272344, 0.260386; |L| 0.248128; d 0.05418, next term 0.05466
+  [4] c_5 → 2H_5Γ(5 + β)                   PASS  s = (-0.5 + 0.7j): r = 2.61406, 2.6646, 2.68894; |L| 2.71252; d 0.01984, next term 0.01983
+  [4] y_tau: hyp2f1 = quadrature           PASS  s = (0.0 + 3.822j), ε = 0.02: rel 1.61e-41
+  [4] y_tau: hyp2f1 = quadrature           PASS  s = (0.0 + 3.822j), ε = 0.01: rel 2.74e-41
+  [4] y_tau: hyp2f1 = quadrature           PASS  s = (0.0 + 3.822j), ε = 0.005: rel 1.33e-41
+  [4] c_0 → 2H_0Γ(0 + β)                   PASS  s = (0.0 + 3.822j): r = 0.310948, 0.327544, 0.33594; |L| 0.344391; d 0.03795, next term 0.03836
+  [4] c_1 → 2H_1Γ(1 + β)                   PASS  s = (0.0 + 3.822j): r = 2.52673, 2.58539, 2.61412; |L| 2.64239; d 0.02362, next term 0.02379
+  [4] c_2 → 2H_2Γ(2 + β)                   PASS  s = (0.0 + 3.822j): r = 12.2049, 12.393, 12.4841; |L| 12.5728; d 0.01972, next term 0.01984
+  [4] c_3 → 2H_3Γ(3 + β)                   PASS  s = (0.0 + 3.822j): r = 48.6242, 49.263, 49.5755; |L| 49.8825; d 0.01763, next term 0.01776
+  [4] c_4 → 2H_4Γ(4 + β)                   PASS  s = (0.0 + 3.822j): r = 172.066, 174.584, 175.857; |L| 177.136; d 0.0161, next term 0.01629
+  [4] c_5 → 2H_5Γ(5 + β)                   PASS  s = (0.0 + 3.822j): r = 551.446, 563.833, 570.304; |L| 576.942; d 0.01668, next term 0.01703
+5. witnesses of MustFail1135zf
+  [5] laplace_cpow                         FAIL  a = 1, ε = 2: 2.0 against 1
+  [5] cpow_ofReal_ne_zero                  FAIL  a = 0, ε = 2: 2^0 = 1
+  [5] integrableOn_laplace_cpow            FAIL  a = 0, ε = 1: ∫ e^(−τ)/τ over (10^−k, 1), k = 5, 10, 15: 10.72, 22.23, 33.74
+  [5] laplace_rpow                         FAIL  a = 1, ε = 2: 2 against 1
+  [5] integrableOn_laplace_rpow            FAIL  a = 0, ε = 1: as above
+  [5] exp_neg_div_le                       FAIL  δ = 0, p = 1, ε = 1/2: e^0 = 1 > 1/2
+  [5] norm_exp_div                         FAIL  τ = ε = 1: 0.367879 against e
+  [5] partialSum_eq                        FAIL  N = 0: partialSum 1 = 1 against psum 0 = 0
+  [5] local_bound                          FAIL  H = 1, N = 0: 1 ≤ 1·‖y‖^0 holds; 1 ≤ c‖y‖ fails at ‖y‖ = 1/(2c)
+  [5] rem_bound                            FAIL  β = 1, H = G = 1, N = 0: 1 ≤ Kτ^0 with K = 1; 1 ≤ Kτ fails at τ = 1/(2K)
+  [5] exp_split                            FAIL  ε = 2, ε₀ = 1, δ = 0, τ = 1: e^(−1/2) = 0.60653 > e^(−1) = 0.36788
+  [5] integrableOn_shift                   FAIL  G = e^(τ/2), ε₀ = 1 (∫ = 2.0), ε = 4: ∫ over (0, T), T = 20, 30, 40: 589.65, 7228.2, 88102.0
+  [5] laplace_poly                         FAIL  β = 2, N = 1, H_0 = 1, ε = 1: 1.0 against Γ(3) = 2
+  [5] watson                               FAIL  β = 1, H = G = 1, N = 0: ∫ e^(−τ/ε) dτ / ε² = 10000.0 at ε = 10^−4
+  [5] integrableOn_eul                     FAIL  a = b = 1, c = 2, z = 1: ∫ 1/(1 − t) over (0, 1 − 10^−k), k = 5, 10, 15: 11.51, 23.03, 34.54
+  [5] integrableOn_tauI                    FAIL  a = 0, b = c = 1, z = 0: the integrand is 1.0, 1.0, 1.0 at τ = 0.5, 10, 100
+  [5] integrableOn_G                       FAIL  x = 1/2, s = 0, ε = 1 (κ = 1.0): e^(−τ)G = 1.1547005 at τ = 40, 80
+  [5] re_beta                              FAIL  s = 2: 2 against 3
+  [5] exists_eps0                          FAIL  s = 0: κ(ε) > 1 on (0, 1/2]; κ(max(ε₀, 1)) ≤ 1 for ε₀ = 10^−3, 1/2, 1, 7
+  [5] analyticAt_Hg                        FAIL  x = 1/2, s = 0: Hg(0) = 1, |Hg(t)/t| = 1.0e+8 at t = 10^−8
+  [5] step_ii                              FAIL  x = 1/2, s = 0, N = 1: |2∫ − 2ε|/ε² = 2.502, |2∫ − ε|/ε² = 1003.0 at ε = 10^−3
+  [5] y_watson                             FAIL  x = 1/2, s = 0, N = 1: R/ε² = 2.502; without the 2, 1003.0 at ε = 10^−3
+FAIL (22 failures; parts [5]); mutate=wit
+exit 1
