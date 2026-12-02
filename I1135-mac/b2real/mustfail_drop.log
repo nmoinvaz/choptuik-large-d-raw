@@ -1,0 +1,402 @@
+review/MustFail1135zg.lean:29:87: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+where
+ a := ↑r
+review/MustFail1135zg.lean:31:47: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+  a ≥ 0
+where
+ a := ↑r
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zg.lean:31:67: error: unsolved goals
+r k : ℕ
+hk : k < 2 * r + 1 + 1
+⊢ ↑k * 2 - ↑r * 2 = -1 + ↑k * 2 - ↑r * 2
+review/MustFail1135zg.lean:34:68: error: unsolved goals
+M : ℕ
+hM : Odd M
+⊢ M + 1 = M + 2
+review/MustFail1135zg.lean:47:87: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+where
+ a := ↑r
+review/MustFail1135zg.lean:49:47: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+  a ≥ -1
+where
+ a := ↑r
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zg.lean:49:67: error: unsolved goals
+r k : ℕ
+hk : k < 2 * r + 1 + 2
+⊢ -1 + ↑k * 2 - ↑r * 2 = -2 + ↑k * 2 - ↑r * 2
+review/MustFail1135zg.lean:52:68: error: unsolved goals
+M : ℕ
+hM : Odd M
+⊢ M + 2 = M + 1
+review/MustFail1135zg.lean:58:74: error: unsolved goals
+M : ℕ
+hM : Even M
+⊢ M = M + 1
+review/MustFail1135zg.lean:64:70: error: unsolved goals
+M : ℕ
+hM : Even M
+⊢ M + 1 = M
+review/MustFail1135zg.lean:73:2: error: unsolved goals
+case pos
+⊢ False
+review/MustFail1135zg.lean:81:75: error: Type mismatch
+  e_mul j k θ
+has type
+  Complex.exp (↑j * Complex.I * ↑θ) * Complex.exp (↑k * Complex.I * ↑θ) = Complex.exp (↑(j + k) * Complex.I * ↑θ)
+but is expected to have type
+  ee j θ * ee k θ = ee (j - k) θ
+review/MustFail1135zg.lean:84:66: error: unsolved goals
+k : ℤ
+θ : ℝ
+⊢ -(↑k * Complex.I * ↑θ) = ↑k * Complex.I * ↑θ
+review/MustFail1135zg.lean:104:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * (?b * ?c)
+in the target expression
+  star v ⬝ᵥ (cmatL S T T) c *ᵥ v =
+    2 * ↑π * ∑ i, if ↑i.1 + ↑i.2.1 - ↑i.2.2 = 0 then c.ofLp i.1 * v i.2.1 * star (v i.2.2) else 0
+
+S T : Finset ℤ
+c : EuclideanSpace ℂ ↥S
+v : ↥T → ℂ
+hexp :
+  ∀ (θ : ℝ),
+    field S c.ofLp θ * (field T v θ * star (field T v θ)) =
+      ∑ x, c.ofLp x.1 * v x.2.1 * star (v x.2.2) * ee (↑x.1 + ↑x.2.1 - ↑x.2.2) θ
+⊢ star v ⬝ᵥ (cmatL S T T) c *ᵥ v =
+    2 * ↑π * ∑ i, if ↑i.1 + ↑i.2.1 - ↑i.2.2 = 0 then c.ofLp i.1 * v i.2.1 * star (v i.2.2) else 0
+review/MustFail1135zg.lean:120:63: error: typeclass instance problem is stuck
+  NormMulClass ?m.43
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, second, and third type arguments to `NormMulClass` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail1135zg.lean:120:2: error: Type mismatch
+  LE.le.trans (norm_sum_le ?m.30 fun k => ?m.48 k * ?m.49 k) (Finset.sum_le_sum fun k x => ?m.34)
+has type
+  ‖∑ i ∈ ?m.30, ?m.48 i * ?m.49 i‖ ≤ ∑ i ∈ ?m.30, ?m.29 i
+but is expected to have type
+  ‖field S a θ‖ < ∑ k, ‖a k‖
+review/MustFail1135zg.lean:125:25: error: Tactic `cases` failed with a nested error:
+Dependent elimination failed: Failed to solve equation
+  List.filter (fun b => decide (Even b))
+      (List.map (⇑(Nat.castEmbedding.trans (addLeftEmbedding (-↑M - 1)))) (List.range (↑M + 1 + 1 - (-↑M - 1)).toNat)) =
+    k :: as✝
+at case `List.Mem.head`
+review/MustFail1135zg.lean:123:8: error: (kernel) declaration has metavariables 'DSS.FastEigenvaluesM.wrong_mem_Od_neg'
+review/MustFail1135zg.lean:129:64: error: unsolved goals
+S : Finset ℤ
+hS : ∀ (k : ℤ), -k ∈ S ↔ k ∈ S
+a : EuclideanSpace ℂ ↥S
+θ : ℝ
+k : ↥S
+x✝ : k ∈ Finset.univ
+⊢ star (a.ofLp ⟨-↑k, ⋯⟩) * ee (↑k) θ = star (if h : ↑k ∈ S then a.ofLp ⟨↑k, ⋯⟩ else 0) * ee (↑k) θ
+review/MustFail1135zg.lean:132:62: warning: This simp argument is unused:
+  dite_eq_left ((hS k).2 k.2)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [star_mul', star_ee, negE, Equiv.coe_fn_mk, ext0, neg_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+case left.calc.step
+M : ℕ
+c : EuclideanSpace ℂ ↥(Ev M)
+hc : IsReal (Ev M) c
+m m' : ℝ
+hm : ∀ (θ : ℝ), m ≤ (field (Ev M) c.ofLp θ).re
+hm' : ∀ (θ : ℝ), (field (Ev M) c.ofLp θ).re ≤ m'
+i : ↥(Od M)
+b : EuclideanSpace ℂ ↥(Od M) := ⋯.eigenvectorBasis i
+hγ :
+  ⋯.eigenvalues i =
+    (2 * π)⁻¹ * ∫ (θ : ℝ) in 0..2 * π, (field (Ev M) c.ofLp θ).re * Complex.normSq (field (Od M) b.ofLp θ)
+h1 : (2 * π)⁻¹ * ∫ (θ : ℝ) in 0..2 * π, Complex.normSq (field (Od M) b.ofLp θ) = 1
+hcont : Continuous fun θ => Complex.normSq (field (Od M) b.ofLp θ)
+hcre : Continuous fun θ => (field (Ev M) c.ofLp θ).re
+hpi : 0 ≤ 2 * π
+hpi' : 0 ≤ (2 * π)⁻¹
+⊢ ⋯.eigenvalues i < ⋯.eigenvalues i
+review/MustFail1135zg.lean:179:14: error: Type mismatch
+  le_ciSup (Exists.intro (∑ k, ‖c.ofLp k‖) fun ⦃a⦄ a_1 => Exists.casesOn a_1 fun θ' h => h ▸ le_of_abs_le (hb θ')) θ
+has type
+  (field (Ev M) c.ofLp θ).re ≤ ⨆ θ', (field (Ev M) c.ofLp θ').re
+but is expected to have type
+  (field (Ev M) c.ofLp θ).re ≤ ⨅ θ, (field (Ev M) c.ofLp θ).re
+review/MustFail1135zg.lean:181:0: error: Not a definitional equality: the left-hand side
+  ((cj S) a).ofLp k
+is not definitionally equal to the right-hand side
+  star (ext0 S a ↑k)
+review/MustFail1135zg.lean:182:105: error: Type mismatch
+  rfl
+has type
+  ?m.8 = ?m.8
+but is expected to have type
+  ((cj S) a).ofLp k = star (ext0 S a ↑k)
+review/MustFail1135zg.lean:188:2: error: unsolved goals
+case pos
+S : Finset ℤ
+hS : ∀ (k : ℤ), -k ∈ S ↔ k ∈ S
+a : EuclideanSpace ℂ ↥S
+j : ℤ
+h : j ∈ S
+⊢ star (ext0 S a (-↑⟨j, h⟩)) = star (ext0 S a j)
+review/MustFail1135zg.lean:189:37: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (-j ∈ S) ?m.64 ?m.65
+in the target expression
+  0 = star (if h : j ∈ S then a.ofLp ⟨j, h⟩ else 0)
+
+case neg
+S : Finset ℤ
+hS : ∀ (k : ℤ), -k ∈ S ↔ k ∈ S
+a : EuclideanSpace ℂ ↥S
+j : ℤ
+h : j ∉ S
+⊢ 0 = star (if h : j ∈ S then a.ofLp ⟨j, h⟩ else 0)
+review/MustFail1135zg.lean:195:2: error: unsolved goals
+case mp
+S : Finset ℤ
+hS : ∀ (k : ℤ), -k ∈ S ↔ k ∈ S
+a : EuclideanSpace ℂ ↥S
+ha : IsReal S a
+k : ↥S
+⊢ a.ofLp k = (-a).ofLp k
+review/MustFail1135zg.lean:200:4: error: Tactic `assumption` failed
+
+case mpr
+S : Finset ℤ
+hS : ∀ (k : ℤ), -k ∈ S ↔ k ∈ S
+a : EuclideanSpace ℂ ↥S
+ha : (cj S) a = -a
+k : ℤ
+h : ext0 S (-a) (-k) = star (ext0 S a k)
+⊢ ext0 S a (-k) = star (ext0 S a k)
+review/MustFail1135zg.lean:226:16: error: Application type mismatch: The argument
+  hR ⟨(1 / 2) • (v + J v), h1⟩
+has type
+  ↑⟨(1 / 2) • (v + J v), h1⟩ ∈ Submodule.span ℂ (Set.range fun i => ↑(b i))
+but is expected to have type
+  (1 / 2) • (v + J v) ∈ Submodule.span ℝ (Set.range fun i => ↑(b i))
+in the application
+  add_mem (hR ⟨(1 / 2) • (v + J v), h1⟩)
+review/MustFail1135zg.lean:244:2: error: unsolved goals
+case refine_2
+V : Type u_1
+inst✝⁵ : AddCommGroup V
+inst✝⁴ : Module ℂ V
+inst✝³ : Module ℝ V
+inst✝² : IsScalarTower ℝ ℂ V
+inst✝¹ : FiniteDimensional ℂ V
+inst✝ : FiniteDimensional ℝ V
+J : V →ₗ⋆[ℂ] V
+hJ : ∀ (v : V), J (J v) = v
+T : V →ₗ[ℂ] V
+TR : ↥(fixSub J) →ₗ[ℝ] ↥(fixSub J)
+hT : ∀ (r : ↥(fixSub J)), ↑(TR r) = T ↑r
+b : Module.Basis (Fin (Module.finrank ℝ ↥(fixSub J))) ℝ ↥(fixSub J) := Module.finBasis ℝ ↥(fixSub J)
+bC : Module.Basis (Fin (Module.finrank ℝ ↥(fixSub J))) ℂ V := Module.Basis.mk ⋯ ⋯
+hbC : ∀ (i : Fin (Module.finrank ℝ ↥(fixSub J))), bC i = ↑(b i)
+hM : (LinearMap.toMatrix bC bC) T = ((LinearMap.toMatrix b b) TR).map ⇑(algebraMap ℝ ℂ)
+⊢ Module.finrank ℝ ↥(fixSub J) = 2 * Module.finrank ℝ ↥(fixSub J)
+review/MustFail1135zg.lean:254:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((cj ?S) ?a).ofLp ?k
+in the target expression
+  ∑ ν, ext0 S ((cj S) a) (↑μ - ↑ν) * ((cj T) b).ofLp ν = (((prodL S T U) a) b).ofLp μ
+
+S T U : Finset ℤ
+hS : ∀ (k : ℤ), -k ∈ S ↔ k ∈ S
+hT : ∀ (k : ℤ), -k ∈ T ↔ k ∈ T
+hU : ∀ (k : ℤ), -k ∈ U ↔ k ∈ U
+a : EuclideanSpace ℂ ↥S
+b : EuclideanSpace ℂ ↥T
+μ : ↥U
+⊢ ∑ ν, ext0 S ((cj S) a) (↑μ - ↑ν) * ((cj T) b).ofLp ν = (((prodL S T U) a) b).ofLp μ
+review/MustFail1135zg.lean:262:45: error: unsolved goals
+M : ℕ
+v : EuclideanSpace ℂ ↥(Od M)
+μ : ↥(Od M)
+⊢ Complex.I * ↑↑μ = ↑↑μ ∨ v.ofLp μ = 0
+review/MustFail1135zg.lean:269:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((cj ?S) ?a).ofLp ?k
+in the target expression
+  Complex.I * ↑↑μ * v.ofLp μ = star (ext0 (Od M) ((harm M).Dθ v) (-↑μ))
+
+M : ℕ
+v : EuclideanSpace ℂ ↥(Od M)
+μ : ↥(Od M)
+⊢ Complex.I * ↑↑μ * v.ofLp μ = star (ext0 (Od M) ((harm M).Dθ v) (-↑μ))
+review/MustFail1135zg.lean:276:39: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ext0 (Ev ?M) (harm ?M).one ?j
+in the target expression
+  star (if -↑k = 0 then 1 else 0) = ext0 (Ev M) (-(harm M).one) ↑k
+
+M : ℕ
+k : ↥(Ev M)
+⊢ star (if -↑k = 0 then 1 else 0) = ext0 (Ev M) (-(harm M).one) ↑k
+review/MustFail1135zg.lean:284:2: error: unsolved goals
+case pos.calc.step
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℂ V
+J : V →ₗ⋆[ℂ] V
+T : V →L[ℂ] V
+hT : ∀ (v : V), T (J v) = J (T v)
+v : V
+hU : IsUnit T
+⊢ J ((Ring.inverse T) v) = (Ring.inverse T) v
+review/MustFail1135zg.lean:299:2: error: Type mismatch
+  Eq.symm (inverse_conj Jv ?m.66 (fun w => ?m.68) v)
+has type
+  Jv ((Ring.inverse ?m.66) v) = (Ring.inverse ?m.66) (Jv v)
+but is expected to have type
+  Jv ((Ring.inverse (Aop P (↑x) c)) v) = (Ring.inverse (Aop P (↑x) c)) v
+review/MustFail1135zg.lean:306:87: error: unsolved goals
+V : Type u_1
+W : Type u_2
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace ℂ V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace ℂ W
+P : Products ℂ V W
+Jv : V →ₗ⋆[ℂ] V
+Jw : W →ₗ⋆[ℂ] W
+hP : RealProducts P Jv Jw
+x : ℝ
+p : V
+c : W
+hp : Jv p = -p
+hc : Jw c = c
+a m : V
+b d : W
+⊢ ((Ring.inverse (Aop P (↑x) c)) ((P.Meo ((P.Mee c) (Jw b))) p) +
+        (Ring.inverse (Aop P (↑x) c)) ((1 / 2) • ((P.Meo c) (Jv a) + (P.Meo c) (Jv m))),
+      (Ring.inverse (Bop P (↑x) c)) ((P.Meo ((P.Mee c) (Jw b))) p) -
+        (Ring.inverse (Bop P (↑x) c)) ((1 / 2) • ((P.Meo c) (Jv a) + (P.Meo c) (Jv m))),
+      -((↑x)⁻¹ • Jw b), (↑x)⁻¹ • (P.Mee c) (Jw b)) =
+    (-(Ring.inverse (Aop P (↑x) c)) ((P.Meo ((P.Mee c) (Jw b))) p) +
+        (Ring.inverse (Aop P (↑x) c)) ((1 / 2) • ((P.Meo c) (Jv a) + (P.Meo c) (Jv m))),
+      -(Ring.inverse (Bop P (↑x) c)) ((P.Meo ((P.Mee c) (Jw b))) p) -
+        (Ring.inverse (Bop P (↑x) c)) ((1 / 2) • ((P.Meo c) (Jv a) + (P.Meo c) (Jv m))),
+      -((↑x)⁻¹ • Jw b), (↑x)⁻¹ • (P.Mee c) (Jw b))
+review/MustFail1135zg.lean:317:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  IsReal (Ev M) ?a
+in the target expression
+  ((cj (Od M)) Y.1, (cj (Od M)) Y.2.1, (cj (Ev M)) Y.2.2.1, (cj (Ev M)) Y.2.2.2) = Y ↔
+    (cj (Od M)) Y.1 = Y.1 ∧ (cj (Od M)) Y.2.1 = Y.2.1 ∧ (cj (Ev M)) Y.2.2.1 = Y.2.2.1
+
+M : ℕ
+Y : Ys M
+⊢ ((cj (Od M)) Y.1, (cj (Od M)) Y.2.1, (cj (Ev M)) Y.2.2.1, (cj (Ev M)) Y.2.2.2) = Y ↔
+    (cj (Od M)) Y.1 = Y.1 ∧ (cj (Od M)) Y.2.1 = Y.2.1 ∧ (cj (Ev M)) Y.2.2.1 = Y.2.2.1
+review/MustFail1135zg.lean:338:2: error: unsolved goals
+case refine_2
+M : ℕ
+x : ℝ
+p : Vo M
+c : We M
+hp : IsReal (Od M) p
+hc : IsReal (Ev M) c
+hx : x ≠ 0
+hγ : ∀ (i : ↥(Od M)), x ^ 2 ≠ ⋯.eigenvalues i ^ 2
+hB :
+  HasFDerivAt (F1 (harm M) ↑x) (jac (harm M) (↑x) p c) (p, -p, (harm M).one, c) ∧
+    (↑(jac (harm M) (↑x) p c)).charpoly =
+      (∏ i, (X - C (lam ↑x ↑(⋯.eigenvalues i)))) * (X - C (-(↑x)⁻¹)) ^ (Ev M).card * X ^ ((Od M).card + (Ev M).card)
+h1 : Polynomial.map (algebraMap ℝ ℂ) (↑(jacR M x p c hp hc)).charpoly = (↑(jac (harm M) (↑x) p c)).charpoly
+h2 :
+  Module.finrank ℝ ↥(fixSub (conjY (cj (Od M)) (cj (Ev M)))) =
+    Module.finrank ℂ
+      (EuclideanSpace ℂ ↥(Od M) × EuclideanSpace ℂ ↥(Od M) × EuclideanSpace ℂ ↥(Ev M) × EuclideanSpace ℂ ↥(Ev M))
+⊢ ∏ i ∈ (Od M).attach, (X - C (↑(⋯.eigenvalues i) ^ 2 / (↑x * (↑x ^ 2 - ↑(⋯.eigenvalues i) ^ 2)))) =
+      ∏ x_1 ∈ (Od M).attach, (X + C (↑(⋯.eigenvalues x_1) ^ 2 / (↑x * (↑x ^ 2 - ↑(⋯.eigenvalues x_1) ^ 2)))) ∨
+    X + C (↑x)⁻¹ = 0 ∧ ¬Ev M = ∅
+review/MustFail1135zg.lean:356:22: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 1
+  a ≥ 0
+where
+ a := ↑N
+review/MustFail1135zg.lean:367:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * (?b * ?c)
+in the target expression
+  (2 * ↑π)⁻¹ * ∫ (θ : ℝ) in 0..2 * π, field S a.ofLp θ * ee j θ = ∑ x, if ↑x = j then a.ofLp x else 0
+
+S : Finset ℤ
+a : EuclideanSpace ℂ ↥S
+j : ℤ
+h : ∀ (θ : ℝ), field S a.ofLp θ * ee (-j) θ = ∑ k, a.ofLp k * ee (↑k + -j) θ
+hπ : 2 * ↑π ≠ 0
+⊢ (2 * ↑π)⁻¹ * ∫ (θ : ℝ) in 0..2 * π, field S a.ofLp θ * ee j θ = ∑ x, if ↑x = j then a.ofLp x else 0
+review/MustFail1135zg.lean:365:13: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [integral_sum_ee, ext0_eq_sum, add_neg_eq_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zg.lean:365:16: warning: This simp argument is unused:
+  integral_sum_ee
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, ext0_eq_sum, add_neg_eq_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zg.lean:365:46: warning: This simp argument is unused:
+  add_neg_eq_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, integral_sum_ee, ext0_eq_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zg.lean:372:10: error: Application type mismatch: The argument
+  star_field_of_isReal S hS a
+has type
+  IsReal S a → ∀ (θ : ℝ), star (field S a.ofLp θ) = field S a.ofLp θ
+but is expected to have type
+  IsReal S a → ∀ (θ : ℝ), star (field S a.ofLp θ) = -field S a.ofLp θ
+in the application
+  Iff.intro (star_field_of_isReal S hS a)
+review/MustFail1135zg.lean:374:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -field S a.ofLp θ
+in the target expression
+  field S ((cj S) a).ofLp θ = field S a.ofLp θ
+
+S : Finset ℤ
+hS : ∀ (k : ℤ), -k ∈ S ↔ k ∈ S
+a : EuclideanSpace ℂ ↥S
+h : ∀ (θ : ℝ), star (field S a.ofLp θ) = -field S a.ofLp θ
+θ : ℝ
+⊢ field S ((cj S) a).ofLp θ = field S a.ofLp θ
+review/MustFail1135zg.lean:386:54: error: Application type mismatch: The argument
+  h4 θ
+has type
+  star (field (Ev M) Y.2.2.2.ofLp θ) = field (Ev M) Y.2.2.2.ofLp θ
+but is expected to have type
+  star (field (Ev M) Y.2.2.2.ofLp θ) = -field (Ev M) Y.2.2.2.ofLp θ
+in the application
+  ⟨h3 θ, h4 θ⟩
+review/MustFail1135zg.lean:387:83: error: Type mismatch
+  (h θ).right.right.right
+has type
+  star (field (Ev M) Y.2.2.2.ofLp θ) = -field (Ev M) Y.2.2.2.ofLp θ
+but is expected to have type
+  star (field (Ev M) Y.2.2.2.ofLp θ) = field (Ev M) Y.2.2.2.ofLp θ

@@ -1,0 +1,6 @@
+part 1: pass  M = 0..11: real basis and complex sets give (M + 1, M + 2) for odd M, (M, M + 1) for even M, and 8N + 2 real unknowns for odd M
+part 2: pass  16 cases (M = 1, 3, 5, 7; x = 0.4, 2.5, -1.9, 3.0): sizes [10, 18, 26, 34], largest relative deviation of the eigenvalues from lambda_u(gamma_i) (2N), -1/x (2N + 1), 0 (4N + 1): 1.81e-15 (bound 1e-9)
+part 3: pass  80 random real c (M = 1, 3, 5, 7): smallest margin min(gamma_min - min c, max c - gamma_max) = 0.0867; 12 constant c give gamma_i = c; control_sampled's c = 2 cos 2theta at M = 1 has gamma = [-1.  1.], outside [c(0), c(pi)] = [2, 2]
+part 4: FAIL  12 random real Y (M = 1, 3, 5, 7): rhs and F1 real to 133 (|a_-k - conj a_k|); rhs = n F1 + rhs(n = 0) to 6.43e-13; complex F1 = real F1 to 2.57e-13 relative to max(1, max|F1|) (bound 1e-11 each)
+part 5: pass  33 MustFail statements: false at their points: 33; true statements that fail there: []
+FAIL: parts [4]
