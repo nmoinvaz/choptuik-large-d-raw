@@ -1,0 +1,9 @@
+Started i542-noise2.service - [systemd-run] /usr/bin/nice -n 10 env HP_DIR=/home/nathan/Source/choptuik-large-d-542/hp /home/nathan/Source/choptuik-large-d-542/.venv/bin/python -I /home/nathan/Source/i542_code/noise_est2.py.
+23:38:22   series truncation (solution): centre 1.9e-115 (ratio 0.556 at 0.3), horizon 1.8e-31 (ratio 0.522 at 0.3)
+23:38:22   state I238-macm3_D55_hp_data_after_modecount_state_D55.0351_M48_kf23.npz: |F| in 1.61e-19, after 1.61e-19 (fmax 1e-15)
+23:38:23 h = 2^-56: |S(h) - S(0)|_F 1.051e-17, second difference 5.585e-20 (0 s)
+23:39:08 h = 2^-55: |S(h) - S(0)|_F 2.101e-17, second difference 8.906e-20 (45 s)
+23:39:55 h = 2^-54: |S(h) - S(0)|_F 4.203e-17, second difference 7.107e-20 (47 s)
+23:39:55 ratio second(2^-55)/second(2^-56) 1.59, second(2^-54)/second(2^-56) 1.27 (curvature predicts 4 and 16, noise predicts about 1)
+23:39:55 done
+i542-noise2.service: Consumed 6min 37.167s CPU time over 1min 33.819s wall clock time, 845.8M memory peak.
