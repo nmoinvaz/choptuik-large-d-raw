@@ -1,0 +1,41 @@
+start 2026-12-02 15:38:27 UTC arm U threads 1 held_control.py 5e710a44cb555da567d31fa90a33a14dafb82b5b HP d40a9c62
+chain state chain_anm_pin3_D263.5987.npz: D 263.598712891786, ks 293, kc 146, kt 36, 23 Taylor steps; Delta 1.682857305173396531251114114156809373969; held a5 0.00071439457792323200874
+D 263.598712891786 (arm U): ks 293, 23 Taylor steps
+  start: max |F| 6.759e-13, Delta 1.682857305173396531251114114156809373969
+  it 0 starts 15:38:31 UTC
+  it 0: |F| 6.759e-13 -> 1.744e-15, |dz| 4.35e-07, dDelta +4.354e-07, lam 1, Delta's gain 1.18e+09, gain |F| 2.06e-06, 68.4 s (J and solves 65 s), Delta 1.682857740531229274742269376468510255241
+  it 1 starts 15:39:39 UTC, predicted end 15:40 UTC (68 s)
+  it 1: |F| 1.744e-15 -> 7.664e-22, |dz| 4.71e-11, dDelta -2.004e-11, lam 1, Delta's gain 1.18e+09, gain |F| 9.07e-13, 68.0 s (J and solves 64 s), Delta 1.682857740511191044377459205897324186376
+  it 2 starts 15:40:48 UTC, predicted end 15:41 UTC (68 s)
+  it 2: |F| 7.664e-22 -> 8.562e-37, |dz| 1.58e-18, dDelta -2.149e-19, lam 1, Delta's gain 1.18e+09, gain |F| 1.01e-27, 68.2 s (J and solves 65 s), Delta 1.682857740511191044162515964473061225074
+  converged 1, steps 3, F_od 8.56196264458583e-37, Delta 1.682857740511191044162515964473061225074, gain 1183300613.0658932; sigma 3.555e-10/0.04/h3 3.619e-10/0.01/h3 1.187e-06/1.00/h1 2.202e-06/0.06/h1 (708.8 s)
+D 264.3 (arm U): ks 293, 23 Taylor steps
+
+thread '<unnamed>' (2432616) panicked at src/form_s.rs:309:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread '<unnamed>' (2432616) panicked at src/form_s.rs:309:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (2432616) panicked at src/form_s.rs:309:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1087/hp/i1087/held_control.py", line 264, in <module>
+    sys.exit({"run": cmd_run, "foldfit": cmd_foldfit, "planted": cmd_planted}[cmd](sys.argv[2:]))
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1087/hp/i1087/held_control.py", line 216, in cmd_run
+    zn, conv, recs = newton_o_s(sh, zst, 1e-300, int(o["it_max"]), 8, log, jac="qd", res="od",
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                delta_tol=float(o["delta_tol"]))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1087/hp/form_s.py", line 768, in newton_o_s
+    F = resid(z8)
+  File "/Users/nathan/Source/choptuik-1087/hp/form_s.py", line 767, in resid
+    return s.residual_s([np.ascontiguousarray(z[q]) for q in range(npart)])
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1087/hp/form_s.py", line 1186, in residual_s
+    return self._minus_c(self.s.residual_s(z, mutate))
+                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+pyo3_runtime.PanicException: form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+job rc 1 2026-12-02 15:50:19 UTC

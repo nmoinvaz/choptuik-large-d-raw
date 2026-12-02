@@ -1,0 +1,18 @@
+# I1087-mm5: #1087's full solves at D 263, 265.08 and 267, the held-system control, and the chain base's diagnostics
+Machine: mm5 (Mac mini, M5 Pro, hc name macmini-m5-pro), t5n's session. Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1087
+
+Kernel and scripts: choptuik-large-d d40a9c62 with ks_gate.py 3b3bfc60 (`~/Source/choptuik-1087/hp`), site
+`~/Source/fastmul7-site`, Python `~/venv-314`. The #1087 scripts are `hp/i1087/` of branch `wip/i1087-1080`.
+
+- `predict/`: `i1087/predict.py`'s Delta at D 263, 265.08, 267 with its bar, posted before any run (the Mac's run gave
+  the same digits).
+- `tools/`: the drivers `run_point.sh` (ladder_new.sh at one D) and `run_control.sh` (held_control.py), and the ladder
+  scripts they run, copied by blob from `I1098-mac-a/tools/`.
+- `inputs/`: the source states D250_h31, D300_h31, D360_h23 (I1098 ladder) and the chain's base
+  `chain_anm_pin3_D263.5987.npz` (I966-dh370 ks_chain3b leg 15).
+- `control/`: arm U of `i1087/held_control.py` (form S, the u horizon at ks 293, the chain's 23-step plan, the chain's
+  held values): converged at the chain's base; stopped at D 264.3 with a NaN in form S's slaving on the chain's plan
+  (`diag/arm_U_start.log`: the same at D 263.7 from a finite start).
+- `diag/`: `i1087/diag_map.py` (5743db1b) on the chain's base: per-block residuals in form A and form S, the junction
+  mismatch by harmonic (`diag_map_full.log`) and by horizon order 200-350 (`diag_map_ks.log`).
+- `D263/`, `D265.08/`, `D267/`, `control_M/`, `sv/`: added when their runs end.
