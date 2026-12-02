@@ -13,6 +13,15 @@ Machine: Nathan's Mac (Apple silicon), python-flint (arb/acb). Issue: https://gi
   69390974 on the path. `pathcost_D4000.out` was stopped after 5 steps. The runs (`t2_D*.log`, `t2a_slot.sh`; a16726ce)
   failed at the first Newton step and the rest were stopped. `jaccheck/`: the tangent Jacobian against forward
   differences of whole paths, and the first Newton step against the known offset.
+- `t2x/`: T2 amendment 3 (hp/trackb2/PLAN.md), measured at the manufactured solution X* without Newton
+  (`t2_atstar.py`, `t2x_jobs.sh`; 20de98da). `atstar_D1000`, `atstar_D4000`: the main runs. Controls: `_inside`
+  (whose path did not converge, so the control is invalid), `_rc0.7` (killed by its CPU cap, exit 152) and
+  `planted_curv`. `atstar_planted`: the planted basin test. `_xi10.09995`: x0 fixed in x, reported only.
+  `t2x_verdict.out`/`.json`: the verdict. `pilot/`: the refactor check against `t2a/jaccheck`, and the planted test's
+  pilots. `planted_pilot.log` and `planted_pilot2.log` come from an uncommitted one-direction version that was replaced
+  before 20de98da; `planted_pilot3*.log` come from the committed version.
+- The D 4·10³ logs in `t2a/` hold only their start lines: those runs were stopped when (a) failed.
+- `trackb2_xstar.csv`: every quantity of the `t2x/` runs (gain, curvature, basin and the rest).
 - `trackb2.csv`: every number of the track (D, M, P, kappa, kappa_raw, cost_s, Delta_M, Delta_record, diff, test).
 
 Inputs of `g0/`: the #1098 ladder records `I1098-mac-a/ladder_records/D{250,1000,4000}/release_ls_h{31,31,23}_D*.0000.npz`

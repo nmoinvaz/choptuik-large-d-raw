@@ -1,0 +1,24 @@
+Fstar_D1000: max|F*| 1.86e-60 (10^-30: True) -> ok
+fd_D1000: Delta column vs forward differences, rel 1.59e-11 -> ok
+quad_D1000: q(2s)/q(s) 4.0003 -> ok
+control_dcol_D1000: control: column x 1.01, rel 1.00e-02 must exceed 1e-3 -> ok
+control_lin_D1000: control: q without J d, ratio 2.0000 must leave [3.6, 4.4] -> ok
+Fstar_D4000: max|F*| 1.52e-54 (10^-30: True) -> ok
+fd_D4000: Delta column vs forward differences, rel 8.69e-12 -> ok
+quad_D4000: q(2s)/q(s) 3.9998 -> ok
+control_dcol_D4000: control: column x 1.01, rel 1.00e-02 must exceed 1e-3 -> ok
+control_lin_D4000: control: q without J d, ratio 2.0000 must leave [3.6, 4.4] -> ok
+planted: estimate / ball ['0.321-0.458', '0.502-0.772', '0.294-0.469'] -> ok
+control_planted_curv: estimate / ball 3.21e+03-4.58e+03 must leave [1/10, 10] -> ok
+control_inside: sigma_min/sigma_max 1.906e-30 must be < 1e-40 -> FAIL
+control_inside_gain7: inside's gain-7 ratio to D 10^3 2.31e-16 must leave [1/10, 10] -> ok
+control_inside_basin: inside's basin ratio to D 10^3 5.77e-21 must leave [1/10, 10] -> ok
+stop rule: kappa 1.215e+22 -> 8.299e+21, ratio 0.683 (raw 5.888e+23 -> 4.061e+23, ratio 0.690) -> inside
+stop rule: cost 274.5 -> 299.7 s CPU, ratio 1.092 (wall 1.105, Taylor series 1.100) -> inside
+note's predictions: kappa ratio in [1/3, 3] True, cost ratio <= 1.4 True
+gain: harmonic 7 1.3292e+14 -> 4.4866e+13, ratio 0.338 -> inside
+basin: 9.064e-40 -> 1.957e-39, ratio 2.159 -> inside; e^(-pi 7 omega) 3.317e-37, basin/prediction 0.00273 and 0.0059
+reported: x0 fixed in x at D 4·10^3 (xi1 0.09995), against D 10^3: gain-7 ratio 3.85e-22, basin ratio 1.58e+16, kappa ratio 860, cost ratio 0.771
+control_rc_fixed: r_c fixed at 0.7: killed by the CPU cap (exit 152) -> ok
+(2) FAIL
+exit 1
