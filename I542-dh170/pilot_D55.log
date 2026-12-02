@@ -1,0 +1,25 @@
+22:46:36 spec /home/nathan/Source/i542_code/spec_D55_pilot.json: D 55.0351 M 48 kf 23 stages ['controls', 'planted', 'extras']
+22:46:37   series truncation (solution): centre 1.9e-115 (ratio 0.556 at 0.3), horizon 1.8e-31 (ratio 0.522 at 0.3)
+22:46:37   state I238-macm3_D55_hp_data_after_modecount_state_D55.0351_M48_kf23.npz: |F| in 1.61e-19, after 1.61e-19 (fmax 1e-15)
+22:46:37   series truncation (solution): centre 1.1e-123 (ratio 0.499 at 0.3), horizon 4.4e-31 (ratio 0.520 at 0.3)
+22:46:37   state I231-macm3_D55_M40_hp_data_after_modecount_state_D55.0351_M40_kf23.npz: |F| in 3.33e-19, after 3.33e-19 (fmax 1e-15)
+22:46:39   series truncation (solution): centre 5.9e-64 (ratio 0.736 at 0.3), horizon 7.0e-33 (ratio 0.682 at 0.3)
+22:46:39   state I252-mac_states_modecount_state_D55.0351_M64_kf23.npz: |F| in 2.13e-20, after 2.13e-20 (fmax 1e-15)
+22:46:39 hp dir /home/nathan/Source/choptuik-large-d-542/hp; modecount_common /home/nathan/Source/choptuik-large-d-542/hp/modecount_common.py; modecount_cx /home/nathan/Source/choptuik-large-d-542/hp/modecount_cx/build/modecount_cx.cpython-314-x86_64-linux-gnu.so
+22:46:39 providers ready: 3 Ruiz scalings, 0 builds, hpkernel /home/nathan/Source/choptuik-large-d-542/.venv/lib/python3.14/site-packages/hpkernel/__init__.py
+22:47:01 model check at lam_c (2.047684+0j): cdet of the built matrix vs hp mode_det, ln|det| +5.1e-05 (bar 1e-3), arg +6.6e-12 (bar 1e-6): ok
+22:47:01   control, the matrix built at lam_c + 1e-4: ln|det| differs by +6.7e+00: fires; 23 s
+22:47:01 control phys: known 2.047684, start (2.0776839999999996+0.04j)
+22:50:22     global 0: zero at d = -0.030040-0.039991j, a = 51.3-0.1j, residual 1.1e-03, 9 dets (201 s)
+22:50:44     global 1: zero at d = -0.030000-0.040000j, a = 51.3-0.1j, residual 1.3e-03, 10 dets (223 s)
+22:51:54     secant 0: d -1.992218985179e-09 +9.397757117164e-08i  |step| 9.99e-05  ln|det/det0| -5.27  (69 s)
+22:52:16     secant 1: d -2.383018213071e-09 +9.425939804986e-08i  |step| 4.82e-10  ln|det/det0| -10.54  (92 s)
+22:52:38     secant 2: d -2.385408371452e-09 +9.425865631741e-08i  |step| 2.50e-12  ln|det/det0| -14.70  (114 s)
+22:53:02     secant 3: d -2.385369933162e-09 +9.425865660141e-08i  |step| 3.84e-14  ln|det/det0| -12.94  (138 s)
+22:53:25     secant 4: d -2.385402722967e-09 +9.425865636917e-08i  |step| 3.28e-14  ln|det/det0| -14.94  (160 s)
+22:53:47     secant 5: d -2.385407865012e-09 +9.425865634941e-08i  |step| 5.14e-15  ln|det/det0| -12.96  (183 s)
+22:53:47     stage A: floor
+22:54:20     exact: |S y|/|y| 5.45e-29, two-start 1 - cos 1.1e-03  (11 s)
+22:54:20     round 0: centre 2.047684127712-0.000000000000j, model zero at d = 1.110e-16+0.000e+00j, sigma_true 5.5e-29, gap 1.1e-03, ok
+22:55:26   CONTROL FAILED: lam 2.047684127712-0.000000000000j dlam 1.3e-07 sigma_true 5.5e-29 gap 1.1e-03 m1 9.62e-01 m2 1.83e-04 k* 23 r40 1.21e-08 r64 2.35e-10 ; 530 s
+22:55:26 STOP: control phys not found as expected (P1): the instrument is not trusted

@@ -1,0 +1,17 @@
+mutation ddfloat: selftest exit 1, 5 FAIL lines
+    FAIL null vector is the planted x  1 - cos 9.0e-06
+    FAIL sigma_true and the two-start cosine  sigma 2.3e-17, 1 - cos nan
+    FAIL stage B from 3e-19 off  1 - cos 1.0e-05, sigma 1.3e-17
+mutation parity: selftest exit 1, 6 FAIL lines
+    FAIL low band: m2 = 0, k* <= 6  m2 5.0e-02 k* 4
+    FAIL high band: m2 = 1, k* > M/2  m2 0.849025484336 k* 14
+    FAIL m1 sees p1's harmonic 15  7.3e-01
+mutation scramble: selftest exit 1, 1 FAIL lines
+    FAIL C5 absent at the fine grid: artifact
+mutation wrongkf: selftest exit 1, 1 FAIL lines
+    FAIL m1 ignores p1's harmonic 7  1.0e+00
+mutation plainsecant: selftest exit 1, 7 FAIL lines
+    FAIL stage A finds 20 of 20 zeros of a determinant with an e^{50 d} background from 0.05 off  17 failed, worst |dz| 2.8e-01
+    FAIL locate with local_first, zero 5e-02 away: global phase  |dz| 2.4e-01, status max_iter
+    FAIL dd path finds the planted zero from 0.05 off  2.2e+03 stage A max_iter, 18 dets
+exit 0
