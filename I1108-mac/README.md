@@ -18,6 +18,8 @@ Inputs: `I1098-mac-a/ladder_records/D*/direct_s.jsonl` of this repository, read 
 | `real20_F40/` | real fits on the 20 points with F from `planted_X_s40` |
 | `real22_Fx/`, `real22_Fx22/` | real fits on the 22 points, with F of X and with X22's own F |
 | `regress/` | `--vars=e` on the 20 points: Δ∞ and bar equal `I1098-mac-a/fit20` |
+| `criteria.txt` | `hp/i1108/criteria.py` on this folder: the posted pass criteria (exit 1: two fail as posted) |
+| `compare_prediction.txt` | `hp/i1108/compare_prediction.py` on `predict/predict.json` and `planted_X_s20/` |
 | `pilot_2seeds/` | a 2-seed pilot of w, not a measurement |
 
 Each ± is F × max(h, s): a spread over fit choices (h) and a propagated data error (s) times a factor calibrated on
