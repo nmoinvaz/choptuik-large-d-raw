@@ -3029,3 +3029,27 @@ Delta part. The noise reading is max|F_p(z0 + 1e-100 e_Δ) − 1e-100·J_full e_
   otherwise.
 
 Run: `nice -n 15 floor24.py start/D1000_zJ0.5.npz s2/K_D1000.npz basin/Kfull_D1000.npz > freeze/floor24.log`.
+
+**floor24's result (added 2026-12-02 08:13 UTC).** rc 0 at 08:11 (1072 s, 5 F; `nice -n 15` on the job shell's base niceness 5, so nice 20). The check passes: max|F_p| at it 1
+and it 2 and d₂'s Delta part equal the run's values exactly (relative 0). The control fired (it 1 against it 2's
+reference, relative 8.02e-1).
+
+| Point | max\|F_p\| (row) | max\|J_full·(z − z0)\| | remainder (row) | max\|(J_full − K)·(z − z0)\| | gain_P · max\|(I − UUᵀ)F_p\| | next Delta step |
+|---|---|---|---|---|---|---|
+| it 1 | 3.5175e-38 (15) | 3.5433e-38 | 1.9525e-38 (121) | 2.0887e-41 | 8.2099e-18 | −7.2002e-22 |
+| it 2 | 1.9525e-38 (121) | 1.9525e-38 | 1.3796e-45 (129) | 2.0832e-45 | 4.5571e-18 | −1.3674e-30 |
+| z₃ (diagnostic) | 2.0276e-50 (166) | 1.3796e-45 | 1.3796e-45 (129) | 2.0832e-45 | 9.7358e-33 | +7.5408e-43 |
+
+- Noise at z0 + 1e-100 e_Δ: 3.8029e-129 (max|F_p| 4.5447e-104). H1 is rejected (bar 2e-39), and bar (ii) is
+  reachable at n 24 (4.3e-48).
+- max|(J_full − K)·(z₂ − z₁)| is 2.0885e-41. H2 is rejected (bar 2e-39).
+- H3 as written is rejected too: at it 2 the remainder is 1.3796e-45, not max|F_p|.
+- The cause is the remainder at it 1, which none of the three readings named. At it 1 the iterate sits 2.173e-19 off
+  z0 (step 0's quadratic term off Delta), and the nonlinear remainder there is 1.9525e-38 in row 121. Step 1 cancels
+  F_p(z₁) to first order and returns the iterate near z0, where the remainder is 1.4e-45. So F_p(z₂) is J_full·(z₂ − z0),
+  equal in size and row to the remainder it 1 carried (1.9525e-38, row 121), and the error it leaves is 1.367e-30.
+  max|F_p| fell 1.8× while the step fell from 2.173e-19 to 1.367e-30.
+- At z₃, one more chord step, bars (i)–(iii) hold: Delta − Delta0 +1.444950e-26 (the frozen offset 1.44495e-26),
+  gain_P · max|(I − UUᵀ)F_p| 9.7358e-33, next Delta step +7.5408e-43. z₃ is diagnostic: configuration 4b stays FAIL
+  under the floor rule as written. Whether to rerun it under a changed floor rule, written before the run, is t5's
+  decision.

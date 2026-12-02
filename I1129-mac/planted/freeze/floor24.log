@@ -1,0 +1,11 @@
+basin floor24 start 2026-12-02 07:54:05; kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']}; python-flint 0.9.0; D1000_zJ0.5.npz: D 1000.0 N 499 M 48 kfreeze 31 kc 240; full system ks 1517 a 8.0; args s2/K_D1000.npz basin/Kfull_D1000.npz
+K: 289x289 at 640 bits (J 8 parts + B in 49 columns); max|K K^-1 - I| 1.35e-155; Delta gain 2.2732e+30; 5 s
+V: n 24, sigma_n 5.2229e-28, sigma_n+1 2.5053e-23, gap 4.797e+04; gain_P 2.3340e+20; 59 s
+K: 289x289 at 640 bits (J 8 parts + B in 0 columns); max|K K^-1 - I| 3.53e-152; Delta gain 2.7768e+33; 4 s
+it 1: Delta - Delta0 +7.200391e-22; max|F_p| 3.5175495369627536e-38 (row 15, block 0); max|J_full dz| 3.5433e-38; remainder max|F_p - J_full dz| 1.9525e-38 (row 121, block 2); max|(J_full - K) dz| 2.0887e-41 (row 147); max|(I-UU^T)F_p| 3.5175e-38, gain_P x 8.2099e-18; next step Delta -7.2002468616469945e-22, max 2.1731e-19; 2026-12-02 08:02:35
+it 2: Delta - Delta0 +1.445087e-26; max|F_p| 1.9525170417272873e-38 (row 121, block 2); max|J_full dz| 1.9525e-38; remainder max|F_p - J_full dz| 1.3796e-45 (row 129, block 2); max|(J_full - K) dz| 2.0832e-45 (row 167); max|(I-UU^T)F_p| 1.9525e-38, gain_P x 4.5571e-18; next step Delta -1.3673761974557231e-30, max 1.3674e-30; 2026-12-02 08:05:50
+d1 = z2 - z1: max 2.1731e-19; max|(J_full - K) d1| 2.0885e-41 (row 147); max|J_full d1| 3.5175e-38
+z3 (diagnostic): Delta - Delta0 +1.444950e-26; max|F_p| 2.0275554565526492e-50 (row 166, block 3); max|J_full dz| 1.3796e-45; remainder max|F_p - J_full dz| 1.3796e-45 (row 129, block 2); max|(J_full - K) dz| 2.0832e-45 (row 167); max|(I-UU^T)F_p| 4.1714e-53, gain_P x 9.7358e-33; next step Delta +7.5408067906443219e-43, max 9.9858e-41; 2026-12-02 08:08:57
+noise at z0 +1e-100 e_D: max|F_p - J_full dz| 3.8029e-129 (row 202, block 4); max|F_p| 4.5447e-104; F: 5 evaluations, 1007 s
+check: max|F_p| it 1 rel 0.00e+00, it 2 rel 0.00e+00, d2 Delta rel 0.00e+00 (tol 1e-10): PASS; control (it 1 against it 2's reference) rel 8.02e-01: fired
+floor24: check PASS, control fired; 1072 s; rc 0; 2026-12-02 08:11:57
