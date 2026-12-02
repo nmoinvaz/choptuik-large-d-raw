@@ -23,4 +23,17 @@ Kernel and scripts: choptuik-large-d d40a9c62 with ks_gate.py 3b3bfc60 (`~/Sourc
   - `armM_vs_pred.csv`: Delta minus the ladder fit's prediction at each D (`i1087/chain_vs_ladder.py` d04cb964 on
     `I1087-mac/predict/pred_grid.csv`): +6.67e-12 at the base to +6.80e-12 at 265.2.
   - `foldfit.txt`: `held_control.py foldfit` on the last four and three D (its planted test passed first).
-- `D263/`, `D265.08/`, `D267/`, `sv/`: added when their runs end.
+- `D263/`, `D265.08/`, `D267/`: the three full solves by `tools/run_point.sh` (ladder_new.sh, ladder_point2.sh e0cf5880,
+  kstar_stage.sh v4, kmax_rule.py v2; fastmul7 kernel, Python d40a9c62, Moebius a 8, M 32 then the M 48 tail to kmax 23).
+  Each has `jump/`, `rls/` (h5-h11), `rls13/`, `tail/` (M 48, h13-h23), `kstar/` (the k* stage: kstar.json, its
+  re-converge), `sv/` and `run.log`. `record.jsonl` (= `direct_s.jsonl`, the file `export_delta_all.py` reads) is the
+  point's record from `hp/i1087/make_records.sh` (ladder_record.py's fields: Delta, per-harmonic changes, err_resid,
+  err_tail, err_xcheck_M, err_sum). `D265.08/job_blobcheck_fail.log` is a first launch that the tool pin refused.
+- `sv/` (in each D): `hp/i1087/sv.py` (blob c9cf9248) on the tail's final state. `sv.csv`, `sv.log`: the state's own
+  kfreeze 23 (the posted criteria's system). `sv_kf3.csv`, `sv_kf3.log`: the same state as the held system of kfreeze 3
+  (harmonics 5-13 at its values, 15 and up at zero), the system of the control. `D265.08/sv/sv_empty_state_start.log` is
+  a launch with an empty state (sv.py then returned 0; fixed in 1c0a679b).
+- `delta_direct.csv`: per D, Delta (40 digits), the prediction and its bar E, the difference, the record's error terms, the
+  k* stage's gain, F and rc (`hp/i1087/direct_csv.py`). `sv.csv`: all singular-value rows, both kfreeze values.
+- `verdict.txt`, `verdict.csv`, `verdict_controls.txt`: `hp/i1087/verdict.py` on this folder (the posted criteria, OK or
+  BAD each) and its five mutation controls, each of which must report BAD.

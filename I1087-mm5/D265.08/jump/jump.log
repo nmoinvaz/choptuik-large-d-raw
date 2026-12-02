@@ -1,0 +1,17 @@
+  states: 0 form A, 1 form S (D 265.08)
+guess at D 265.08 from 1 states, D 265.0800 .. 265.0800, degree 0 in 1/n; degree -1 differs by 0.00e+00 (unknowns), 0.00e+00 (Delta)
+  77 Taylor steps; the guess's max |F| per block 2.9e-10 3.9e-10 6.7e-10 1.5e-09 3.2e-09 1.6e-08 3.9e-17
+  p1's harmonics 5-13 at the guess's values (kfreeze 3 with the held offset)
+  ladder stage 0: dd residual, at most 12 steps
+  start: max |F| 1.644e-08, Delta 1.682642175556520847123920248122885823250
+  it 0 starts 15:32:09 UTC
+  it 0: |F| 1.644e-08 -> 2.670e-16, |dz| 3.51e-08, dDelta -3.514e-08, lam 1, Delta's gain 1.15e+09, gain |F| 3.08e-07, 4.0 s (J and solves 4 s), Delta 1.682642140420017759427957421846964563644
+  it 1 starts 15:32:13 UTC, predicted end 15:32 UTC (4 s)
+  it 1: |F| 2.670e-16 -> 1.129e-18, |dz| 1.79e-09, dDelta -5.800e-10, lam 1, Delta's gain 1.17e+09, gain |F| 1.32e-09, 4.0 s (J and solves 4 s), Delta 1.682642139839999605369504584183900425768
+  it 2 starts 15:32:17 UTC, predicted end 15:32 UTC (4 s)
+  it 2: |F| 1.129e-18 -> 2.780e-29, |dz| 4.07e-17, dDelta -8.321e-18, lam 1, Delta's gain 1.17e+09, gain |F| 3.26e-20, 3.9 s (J and solves 4 s), Delta 1.682642139839999597048418993121955618417
+  end state: qd max |F| 2.932e-29; Delta's first-order bound gain |F| 3.43e-20 (gain 1.17e+09, the last step's Jacobian)
+  the full system (kfreeze 13) at the held solution: max |F| 5.361e-24, first-order dDelta +5.616e-13 (Delta's gain sum |dDelta/dF| 2.63e+21)
+  discretization (bars 1e-25): top harmonic 6.2e-17 relative (n2m); kc+20: |dF| 0.0e+00, gain |dF| 0.0e+00; ks+200: |dF| 2.0e-38, gain |dF| 2.3e-29; steps halved: |dF| 3.5e-63, gain |dF| 4.1e-54: over the 1e-25 bar: theta (M 32): top harmonic 6.2e-17
+  Hamiltonian code check (form A's residual in double-double, a slaved): segment blocks' max |F| 1: a 2.7e-22, p/m/c 2.6e-20; 2: a 4.6e-22, p/m/c 4.2e-20; 3: a 5.6e-22, p/m/c 4.8e-20; 4: a 5.1e-22, p/m/c 4.3e-20
+  converged; Delta 1.682642139839999597048418993121955618417; saved /Users/nathan/Source/raw-i1087/I1087-mm5/D265.08/jump/jump_s_D265.0800.npz
