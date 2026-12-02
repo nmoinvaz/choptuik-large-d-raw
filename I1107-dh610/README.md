@@ -7,7 +7,31 @@ ran on. The Mac's runs, the step 1 checks and the bars are in `I1107-mac/`.
 
 ## step2/
 
-`planted.csv` (bars 1-2, rerun after the corrector's change at cfc675f5; logs in `planted/`): Bratu's fold and the pole
-control, each also judged by the other's criteria, which must FAIL (exit 1).
+`planted3.csv` (bars 1-2 at 87554a0d, the code of record; logs and records in `planted3/`, script `run_planted.sh`):
+Bratu's fold and the pole control on both paths of `negn_cont.py planted`: `arc` (arclength from lam = 1) and `fix`
+(fixed-e march, then an arclength turn after a de_min stop; the path of the n < 0 march). Each is also judged by the
+other's criteria, which must FAIL (exit 1).
 
-`run_pos16.sh` starts the e > 0 marches at M 16, jP 11 and jP 9 (amendment 2), into `march16j11/` and `march16j9/`.
+| problem | path | kind | abs err e* | alpha | own criteria | other's |
+|---|---|---|---|---|---|---|
+| bratu | arc | fold | 3.8e-08 | 0.488 | PASS 0 | FAIL 1 |
+| bratu | fix | fold | 9.1e-14 | 0.4998 | PASS 0 | FAIL 1 |
+| pole | arc | pole | 0 | -1.000 | PASS 0 | FAIL 1 |
+| pole | fix | pole | 1.4e-13 | -1.000 | PASS 0 | FAIL 1 |
+
+Earlier runs, kept for the record: `planted.csv` and `planted/` (cfc675f5 and d5b584c0, the arclength path only, same
+numbers at both); `planted3.old2/` (00f6ed98) and `planted3.old1/` (db99e165), where the pole on the arclength path
+FAILED its own criteria: after 88a6fad4 the corrector refreshed its Jacobian at the residual floor, the step control
+shrank ds, and the run stalled at |Delta| 6e5-9e5 within 300 steps. Fixed at 3a32caf1 (no refresh at the floor);
+the pole on the fixed-e path then needed 87554a0d (judged with the march's points).
+
+`hp16j11/`, `hp16j9/` (script `run_hp16.sh`, code b9b5f610): Newton at fixed e from hp's stored states, D 67.77 to
+173.5, M 16, jP 11 and 9, x_m 0.6875, kc 260, ks 200; `hp.jsonl` has one `hp_done` record per D and `pts/` the states.
+`bar3b_hp16j11.csv`, `bar3b_hp16j9.csv`: bar 3b, Delta against hp's `delta_all.csv` interpolated in e
+(`negn_poscheck.py --tag hp`). All 10 points judged: max |diff| 4.9e-11 (jP 11) and 3.4e-11 (jP 9), bar 1e-9, PASS
+(exit 0). Control `--mutate 1e-8`: max 1.0e-8, FAIL (exit 1). The differences are the truncation in M and jP against
+hp's M >= 48, not error bars. The `.old1`/`.old2` folders are attempts at x_m 0.46875 (the horizon series diverges
+from D 68 on) and with the save threshold of the first code.
+
+`march16j11/`, `march16j9/` (script `run_pos16.sh`): the e > 0 arclength marches of amendment 2, stopped: the corrector
+failed at steps above about 2e-4 in e.
