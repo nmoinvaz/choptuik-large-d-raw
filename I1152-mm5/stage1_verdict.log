@@ -1,0 +1,18 @@
+must-fail: 3.05 bar on the 3.1 run s1_D3.1_dx0.0002_w1          0.2639  bar 0.04  fails, as it must
+must-fail: 3.05 bar on the 3.1 run s1_D3.1_dx0.0004_w1          0.3928  bar 0.04  fails, as it must
+must-fail: 3.05 bar on the 3.1 run s1_D3.1_dx0.0004_w0.5        0.3396  bar 0.04  fails, as it must
+valid triples                      s1_D3.02_dx0.0001_w1              2  bar >= 3 for a reading  no reading
+valid triples                      s1_D3.02_dx0.0002_w1              2  bar >= 3 for a reading  no reading
+valid triples                      s1_D3.03_dx0.0002_w1              4  bar >= 3 for a reading  ok
+valid triples                      s1_D3.02_dx0.0004_w1              4  bar >= 3 for a reading  ok
+valid triples                      s1_D3.03_dx0.0004_w1             10  bar >= 3 for a reading  ok
+valid triples                      s1_D3.02_dx0.0004_w0.5            5  bar >= 3 for a reading  ok
+valid triples                      s1_D3.03_dx0.0004_w0.5           13  bar >= 3 for a reading  ok
+1 control                          s1_D3.05_dx0.0001_w1        -0.0169  bar 0.04  PASS
+1 control                          s1_D3.05_dx0.0002_w1        -0.0144  bar 0.04  PASS
+1 control                          s1_D3.1_dx0.0002_w1         -0.0244  bar 0.04  PASS
+1 control                          s1_D3.05_dx0.0004_w1        -0.0013  bar 0.04  PASS
+1 control                          s1_D3.1_dx0.0004_w1         +0.1044  bar 0.04  FAIL
+1 control                          s1_D3.05_dx0.0004_w0.5      +0.9580  bar 0.04  FAIL
+1 control                          s1_D3.1_dx0.0004_w0.5       +0.0513  bar 0.04  FAIL
+VERDICT: not decisive: a control misses the true Delta (criterion 1); stage 2
