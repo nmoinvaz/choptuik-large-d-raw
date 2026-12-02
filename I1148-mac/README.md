@@ -3,6 +3,9 @@
 Machine: Nathan's Mac (Apple silicon), python-flint (arb/acb). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1148
 
 - `g0/`: G0 of hp/trackb2/PLAN.md, the nearest complex singularities of form S's centre series (hp/trackb2/g0_sing.py).
+- `t1/`: T1, the free field through the path code (`t1_run.log`, `t1.json`, `t1.csv`), and its controls
+  (`t1_control_inside.log`, `t1_control_n.log`, `map_map.txt`). The main run started at 16:21 UTC from the working tree
+  on 4b29da29; its changes went into 69390974 (16:41), with later form-S edits. The controls ran from 4b29da29 itself.
 - `t2/`: T2's pilot at D 10³ and 282 bits (`t2_D1000_b282.log`, hp/trackb2/t2_mms.py at 69390974), which failed, and
   `diag/`: the rows' response to Δ (t2gain*.py, run from a scratch folder with hp/trackb2 at 69390974 on the path).
 - `trackb2.csv`: every number of the track (D, M, P, kappa, kappa_raw, cost_s, Delta_M, Delta_record, diff, test).
