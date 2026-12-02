@@ -1,0 +1,234 @@
+review/MustFail1135ze.lean:27:75: error: unsolved goals
+a : ℂ
+n : ℕ
+h : Polynomial.eval a (ascPochhammer ℂ n) = ↑n ! * Ring.choose (a + ↑n - 1) n
+⊢ Ring.choose (a + ↑n) n = Ring.choose (a + ↑n - 1) n
+review/MustFail1135ze.lean:35:100: error: unsolved goals
+a : ℂ
+h : HasFPowerSeriesOnBall (fun x => 1 / (1 - x) ^ a) (FormalMultilinearSeries.ofScalars ℂ fun n => A a n) 0 1
+u : ℂ
+a✝ : u ∈ Metric.eball 0 1
+⊢ ((1 - u) ^ a)⁻¹ = (1 - u) ^ a
+review/MustFail1135ze.lean:40:8: warning: This simp argument is unused:
+  cpow_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135ze.lean:47:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  HasSum (fun n => u ^ n * A a n) ((1 - u) ^ (-a))
+but is expected to have type
+  HasSum (fun n => u ^ n * A a n) ((1 - u) ^ a)
+review/MustFail1135ze.lean:54:73: error: Type mismatch
+  hr
+has type
+  r ≤ 1
+but is expected to have type
+  ↑q < ↑1
+review/MustFail1135ze.lean:63:2: error: linarith failed to find a contradiction
+b : ℂ
+hb : 0 ≤ b.re
+k : ℕ
+h : b = -↑k
+this : b.re = -↑k
+⊢ False
+failed
+review/MustFail1135ze.lean:67:34: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
+review/MustFail1135ze.lean:71:66: error: unsolved goals
+b : ℂ
+hb : 0 < b.re
+n : ℕ
+⊢ Gamma (b + ↑n) = Gamma (b + ↑(n + 1))
+review/MustFail1135ze.lean:77:27: error: Application type mismatch: The argument
+  hc
+has type
+  0 ≤ c.re
+but is expected to have type
+  0 < re ?m.15
+in the application
+  Gamma_add_nat_eq hc
+review/MustFail1135ze.lean:75:95: error: unsolved goals
+c : ℂ
+hc : 0 ≤ c.re
+n : ℕ
+h : Polynomial.eval c (ascPochhammer ℂ n) = 0
+⊢ False
+review/MustFail1135ze.lean:84:97: error: unsolved goals
+a b c z : ℂ
+hb : 0 < b.re
+hcb : 0 < (c - b).re
+n : ℕ
+hc : 0 < c.re
+hG : Gamma c ≠ 0
+hP : Polynomial.eval c (ascPochhammer ℂ n) ≠ 0
+⊢ Polynomial.eval a (ascPochhammer ℂ n) * z ^ n * Gamma b * Polynomial.eval b (ascPochhammer ℂ n) * Gamma (c - b) /
+      ↑n ! =
+    Polynomial.eval a (ascPochhammer ℂ n) * z ^ n * Gamma b * Polynomial.eval b (ascPochhammer ℂ n) * Gamma (c - b) *
+        Gamma c ^ 2 /
+      ↑n !
+review/MustFail1135ze.lean:100:94: error: Application type mismatch: The argument
+  hcb
+has type
+  0 ≤ (c - b).re
+but is expected to have type
+  0 < (c - b).re
+in the application
+  betaIntegral_convergent hb hcb
+review/MustFail1135ze.lean:114:55: error: Application type mismatch: The argument
+  hcb
+has type
+  0 ≤ (c - b).re
+but is expected to have type
+  0 < re ?m.414
+in the application
+  betaIntegral_convergent (re_add_nat_pos hb n) hcb
+review/MustFail1135ze.lean:138:28: error: Application type mismatch: The argument
+  hcb
+has type
+  0 ≤ (c - b).re
+but is expected to have type
+  0 < (?m.817 - b).re
+in the application
+  beta_term a z hb hcb
+review/MustFail1135ze.lean:138:11: error: `simp` made no progress
+review/MustFail1135ze.lean:150:89: error: unsolved goals
+r : ℝ
+w : ℂ
+⊢ cexp (↑r * w) = cexp (↑r + w)
+review/MustFail1135ze.lean:166:54: error: linarith failed to find a contradiction
+t : ℝ
+h0 : 0 < t
+h1 : t ≤ 1
+a✝ : 1 - t ≤ 0
+⊢ False
+failed
+review/MustFail1135ze.lean:168:89: error: linarith failed to find a contradiction
+t : ℝ
+h0 : 0 < t
+h1 : t ≤ 1
+a✝ : 1 - t ≤ 0
+⊢ False
+failed
+review/MustFail1135ze.lean:157:33: warning: This simp argument is unused:
+  mem_Ioo
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_image, mem_Ioi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135ze.lean:173:82: error: unsolved goals
+case e'_9
+τ : ℝ
+h : HasDerivAt (fun u => -2 * u) (-2) τ
+⊢ -(Real.exp (-(τ * 2)) * 2) = Real.exp (-(τ * 2)) * 2
+review/MustFail1135ze.lean:181:72: error: linarith failed to find a contradiction
+case h1
+u : ℝ
+a✝² : u ∈ Ioi 0
+v : ℝ
+a✝¹ : v ∈ Ioi 0
+h : 1 - Real.exp (-2 * |u - 1|) = 1 - Real.exp (-2 * |v - 1|)
+a✝ : Real.exp (-2 * u) < Real.exp (-2 * v)
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135ze.lean:187:86: error: unsolved goals
+a b c z : ℂ
+τ : ℝ
+he : cexp (-2 * (c - b) * ↑τ) = cexp (-2 * ↑τ) * cexp (↑(-2 * τ) * (c - b - 1))
+⊢ cexp (-(↑τ * 2)) * (1 - cexp (-(↑τ * 2))) ^ (-1 + b) * cexp (-(b * ↑(-(τ * 2))) - ↑(-(τ * 2)) + ↑(-(τ * 2)) * c) *
+        (1 + cexp (-(↑τ * 2)) * z - z) ^ (-a) *
+      2 =
+    cexp (-(↑τ * 2)) * (1 - cexp (-(↑τ * 2))) ^ (-1 + b) * cexp (-(b * ↑(-(τ * 2))) - ↑(-(τ * 2)) + ↑(-(τ * 2)) * c) *
+      (1 + cexp (-(↑τ * 2)) * z - z) ^ (-a)
+review/MustFail1135ze.lean:203:62: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?r * ∫ (a : ?m.79), ?f a ∂?m.81
+in the target expression
+  ∫ (x : ℝ) in Ioi 0, |2 * Real.exp (-2 * x)| • eul a b c z (1 - Real.exp (-2 * x)) = ∫ (τ : ℝ) in Ioi 0, tauI a b c z τ
+
+a b c z : ℂ
+⊢ ∫ (x : ℝ) in Ioi 0, |2 * Real.exp (-2 * x)| • eul a b c z (1 - Real.exp (-2 * x)) = ∫ (τ : ℝ) in Ioi 0, tauI a b c z τ
+review/MustFail1135ze.lean:206:0: error: Not a definitional equality: the left-hand side
+  Q β ε
+is not definitionally equal to the right-hand side
+  P β ↑(kap ε) * ↑ε ^ β * ↑(1 + ε) ^ (-β) * Gamma β
+review/MustFail1135ze.lean:208:92: error: Type mismatch
+  rfl
+has type
+  ?m.31 = ?m.31
+but is expected to have type
+  Q β ε = P β ↑(kap ε) * ↑ε ^ β * ↑(1 + ε) ^ (-β) * Gamma β
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135ze.lean:212:96: error: unsolved goals
+x : ℝ
+s : ℂ
+ε τ : ℝ
+he : cexp (-2 * (↑((1 + 1 / ε) / 2) - (2 + s) / 2) * ↑τ) = cexp (-↑τ / ↑ε) * cexp ((1 + s) * ↑τ)
+⊢ cexp (-(↑τ * (↑ε)⁻¹)) * cexp (↑τ + ↑τ * s) * (1 - cexp (-(↑τ * 2))) ^ (s * (1 / 2)) *
+      (1 + cexp (-(↑τ * 2)) * ↑x ^ 2 - ↑x ^ 2) ^ (-1 / 2 + s * (-1 / 2)) =
+    cexp (↑τ + ↑τ * s) * (1 - cexp (-(↑τ * 2))) ^ (s * (1 / 2)) *
+        (1 + cexp (-(↑τ * 2)) * ↑x ^ 2 - ↑x ^ 2) ^ (-1 / 2 + s * (-1 / 2)) *
+      cexp (↑τ * (↑ε)⁻¹)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135ze.lean:223:50: error: unsolved goals
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+s : ℂ
+τ : ℝ
+hτ : 0 < τ
+he : Real.exp (-2 * τ) < 1
+hz : 0 < 1 - x ^ 2
+hq : 0 < 1 - Real.exp (-2 * τ)
+hw : 0 < 1 - x ^ 2 + x ^ 2 * Real.exp (-2 * τ)
+hq' : 1 - cexp (-2 * ↑τ) = ↑(1 - Real.exp (-2 * τ))
+hw' : w x ↑τ = ↑(1 - x ^ 2 + x ^ 2 * Real.exp (-2 * τ))
+⊢ s * ↑τ + s * ↑(Real.log (1 - Real.exp (-(τ * 2)))) * (1 / 2) +
+          s * ↑(Real.log (1 + Real.exp (-(τ * 2)) * x ^ 2 - x ^ 2)) * (-1 / 2) +
+        ↑τ +
+      ↑(Real.log (1 + Real.exp (-(τ * 2)) * x ^ 2 - x ^ 2)) * (-1 / 2) =
+    s * ↑τ + s * ↑(Real.log (1 - Real.exp (-(τ * 2)))) * (1 / 2) +
+            s * ↑(Real.log (1 + Real.exp (-(τ * 2)) * x ^ 2 - x ^ 2)) * (-1 / 2) +
+          ↑τ +
+        ↑(Real.log (1 + Real.exp (-(τ * 2)) * x ^ 2 - x ^ 2)) * (-1 / 2) +
+      ↑(Real.log τ)
+review/MustFail1135ze.lean:241:92: error: unsolved goals
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+s : ℂ
+ε : ℝ
+hβ : 0 < ((2 + s) / 2).re
+hκ : ((2 + s) / 2).re < kap ε
+hz : ‖↑x ^ 2‖ < 1
+hcb : 0 < (↑(kap ε) - (2 + s) / 2).re
+⊢ ↑x *
+      (Gamma ↑(kap ε) / (Gamma ((2 + s) / 2) * Gamma (↑(kap ε) - (2 + s) / 2)) *
+        (2 * ∫ (τ : ℝ) in Ioi 0, cexp (-↑τ / ↑ε) * G x s τ)) =
+    ↑x *
+      (Gamma ↑(kap ε) / (Gamma ((2 + s) / 2) * Gamma (↑(kap ε) - (2 + s) / 2)) *
+        ∫ (τ : ℝ) in Ioi 0, cexp (-↑τ / ↑ε) * G x s τ)

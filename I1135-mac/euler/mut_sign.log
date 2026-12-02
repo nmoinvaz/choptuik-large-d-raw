@@ -1,0 +1,35 @@
+1. binomial series
+  [1] choose_eq                            PASS  max rel 5.76e-40
+  [1] binom_hasSum                         PASS  max rel 1.14e-40 (16 points, 400 terms)
+2. Euler's integral
+  [2] euler                                FAIL  max rel 0.987 (4 points)
+3. the τ form
+  [3] euler_tau                            FAIL  max rel 3.32 (5 points)
+4. step (i)
+  [4] y_tau                                FAIL  max rel 41.3 (36 points)
+  [4] G_eq_Hg                              PASS  max rel 5.56e-41
+  [4] tauI_kap (exponent)                  PASS  max rel 3.47e-40
+  [4] Q_eq_P                               PASS  max rel 1.98e-41
+5. witnesses of MustFail1135ze
+  [5] choose_eq                            PASS  a = n = 1: 1 = 1, 2 ≠ 1
+  [5] binom_series                         PASS  Σ = 2.0
+  [5] binom_hasSum                         PASS  a = 1, u = 1/2: 2 against 1/2
+  [5] summable_A                           PASS  a = 1: A(1, n) = 1 for n < 60, so at r = 1 the terms do not tend to 0 (at r < 1 the true statement holds)
+  [5] not_pole                             PASS  b = 0, k = 0: hypothesis 0 < 0 fails; 0 = −0
+  [5] re_add_nat_pos                       PASS  b = n = 0
+  [5] Gamma_add_nat_eq                     PASS  b = 2, n = 0: 1 = 1, 1 ≠ 2
+  [5] poch_ne_zero                         PASS  c = 0, n = 1: (0)_1 = 0
+  [5] beta_term                            PASS  b = 1, c = 3, n = 0: 0.5 against 2
+  [5] euler                                PASS  a = 0, b = c = 1, z = 0: Re(c − b) = 0; 1 against 0 (the factor 1/Γ(0) is 0)
+  [5] exp_real_cpow                        PASS  r = 0, w = 1
+  [5] image_f                              PASS  1 ∈ Ioc 0 1 but 1 − e^(−2τ) < 1 (e^(−2τ) > 0)
+  [5] hasDerivAt_f                         PASS  τ = 0.7: derivative 0.493194
+  [5] injOn_f                              PASS  u = 1/2, v = 3/2: 0.632121 = 0.632121
+  [5] subst_pt                             PASS  a = 0, b = c = 1, z = 0, τ = 0: 2 against 1
+  [5] euler_tau                            PASS  a = 0, b = 1, c = 2, z = 0: 1 against 0.5
+  [5] Q_eq_P                               PASS  β = 1, ε = 1/3: 0.5 against 0.25
+  [5] tauI_kap                             PASS  x = 0, s = 0, ε = 1, τ = 1: 1.0 against e^2 = 7.3891
+  [5] G_eq_Hg                              PASS  x = 1/2, s = 0, τ = 2: G = 8.50622
+  [5] y_tau                                PASS  x = 1/2, s = 0, ε = 1/2: y = 0.54930614 = artanh(1/2)
+FAIL (3 failures; parts [2, 3, 4]); mutate=sign
+exit=1
