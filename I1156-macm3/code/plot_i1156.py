@@ -14,7 +14,22 @@ import os
 import sys
 
 sys.path.insert(0, sys.argv[1])
-from data_graphs import GRID, INK, INK_SOFT, SERIES, SHAPES, Svg, axes, better_hint, callout, footnote, legend, marker  # noqa: E402
+import data_graphs  # noqa: E402
+from data_graphs import INK, INK_SOFT, SERIES, SHAPES, Svg, axes, callout, footnote, legend, marker  # noqa: E402
+
+
+_ticks125 = data_graphs.nice_log_ticks
+
+
+def decades(lo, hi):  # log ticks at whole decades only, every second one past 8 decades; 1-2-5 under 2 decades
+    e0, e1 = math.ceil(math.log10(lo) - 1e-9), math.floor(math.log10(hi) + 1e-9)
+    if e1 - e0 < 2:
+        return _ticks125(lo, hi)
+    step = 2 if e1 - e0 > 8 else 1
+    return [10.0 ** e for e in range(e0, e1 + 1) if (e - e0) % step == 0]
+
+
+data_graphs.nice_log_ticks = decades
 
 summ, commit, out = sys.argv[2], sys.argv[3], sys.argv[4]
 os.makedirs(out, exist_ok=True)
@@ -37,11 +52,12 @@ x0, y0, w, h = 96, 70, 560, 300
 series = [("unmodified, D 20.04", ["D20_dx4e-4_main", "D20_dx2e-4_main", "D20_dx1e-4_main"]),
           ("unmodified, D 30.07", ["D30_dx4e-4_main", "D30_dx2e-4_main", "D30_dx1e-4_main"]),
           ("dissipation eps 0.9, D 30.07", ["D30_dx4e-4_eps0.9", "D30_dx2e-4_eps0.9", "D30_dx1e-4_eps0.9"]),
-          ("centre closure F3, D 30.07", ["D30_dx4e-4_F3", "D30_dx2e-4_F3", "D30_dx1e-4_F3"])]
-xm, ym = axes(svg, x0, y0, w, h, (2000, 12000, "log"), (0.5, 1e10, "log"), "resolution 1/dx (grid points per unit of x)",
+          ("centre closure F3, D 30.07 (covers unmodified)", ["D30_dx4e-4_F3", "D30_dx2e-4_F3", "D30_dx1e-4_F3"]),
+          ("smoother data (width 2), D 30.07", ["D30_dx4e-4_w2", "D30_dx2e-4_w2", "D30_dx1e-4_w2"])]
+xm, ym = axes(svg, x0, y0, w, h, (2000, 12000, "log"), (0.5, 1e11, "log"), "resolution 1/dx (grid points per unit of x)",
               "g / g at dx 4e-4", xfmt=lambda v: f"{v:g}", yfmt=pow10)
 svg.add(f'<rect x="{x0}" y="{ym(1.1):.1f}" width="{w}" height="{ym(0.9) - ym(1.1):.1f}" fill="{SERIES[2]}" fill-opacity="0.18"/>')
-svg.text(x0 + w - 6, ym(1.1) - 4, "gate: within 10%", size=10, anchor="end")
+svg.text(xm(6000), ym(1.1) - 14, "gate band: within 10% of dx 4e-4", size=10)
 for i, (name, tags) in enumerate(series):
     pts = [(1 / float(runs[t]["dx"]), g[t] / g[tags[0]]) for t in tags]
     path = " ".join(f"{'M' if j == 0 else 'L'}{xm(px):.1f} {ym(py):.1f}" for j, (px, py) in enumerate(pts))
@@ -50,14 +66,15 @@ for i, (name, tags) in enumerate(series):
         marker(svg, SHAPES[i], xm(px), ym(py), SERIES[i], f"{name}: 1/dx {px:g}, ratio {py:.4g}")
 p = (1 / float(runs["D30_dx1e-4_main"]["dx"]), g["D30_dx1e-4_main"] / g["D30_dx4e-4_main"])
 callout(svg, xm(p[0]), ym(p[1]), f"×{p[1]:.1e}: rounding noise focused at r = 0", dx=-30, dy=26)
-better_hint(svg, x0, y0, w, h, where="right", label="better", reverse=True)
-legend(svg, x0 + w, y0 + h + 58, [(s[0], SERIES[i]) for i, s in enumerate(series)])
-hgt = footnote(svg, [src], machine, [], y0 + h + 70)
+items = [(s[0], SERIES[i]) for i, s in enumerate(series)]
+legend(svg, x0 + w, y0 + h + 58, items[:3])
+legend(svg, x0 + w, y0 + h + 76, items[3:])
+hgt = footnote(svg, [src], machine, [], y0 + h + 88)
 open(os.path.join(out, "refine.svg"), "w").write(svg.finish(hgt))
 
 # 2. planted noise
 svg = Svg(720)
-svg.text(16, 24, "Planted noise at D 30.07, dx 2e-4: the response is linear in the seed until it turns nonlinear", size=14, fill=INK, weight="bold")
+svg.text(16, 24, "Planted noise at D 30.07, dx 2e-4: relative noise of 1e-15 per step already swamps the signal", size=14, fill=INK, weight="bold")
 svg.text(16, 42, "g against the relative noise level eta, per step (rounding-like) and once at t = 0; lines: rounding only and dx 4e-4", size=11)
 x0, y0, w, h = 96, 70, 560, 300
 xm, ym = axes(svg, x0, y0, w, h, (1e-16, 1e-9, "log"), (1e3, 1e14, "log"), "planted relative noise eta",
@@ -74,7 +91,7 @@ for i, (name, pts) in enumerate(ser):
         st = runs[t]["status"]
         marker(svg, SHAPES[i], xm(e), ym(g[t]), SERIES[i], f"{name}: eta {e:g}, g {g[t]:.3g}, status {st}")
 t = "D30_dx2e-4_step1e-15"
-callout(svg, xm(1e-15), ym(g[t]), f"eta 1e-15 per step: g {g[t]:.1e}", dx=-20, dy=-40)
+callout(svg, xm(1e-15), ym(g[t]), f"eta 1e-15 per step: g {g[t]:.1e}", dx=40, dy=46)
 legend(svg, x0 + w, y0 + h + 58, [(s[0], SERIES[i]) for i, s in enumerate(ser)])
 hgt = footnote(svg, [src, "the eta 1e-13 per-step run collapsed (status 2)"], machine, [], y0 + h + 70)
 open(os.path.join(out, "noise.svg"), "w").write(svg.finish(hgt))

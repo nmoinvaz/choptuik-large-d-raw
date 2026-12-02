@@ -14,8 +14,10 @@ Pt_i), in which the matrix is well scaled; --raw takes them of A itself, as the 
 the code takes there, dt = cfl min(dr) (cfl_dt at a = alpha = 1), max over the spectrum of |R(dt lambda)| with
 R(z) = 1 + z + z^2/2 + z^3/6 + z^4/24 (H1: RK4 leaves its stability region), the growth that amplification predicts over
 t = 7, max|R|^(7/dt), and the grid index where the eigenvector of the largest |R| peaks.
-Checks (exit 1 on failure): at D = 4, max |R| <= 1 + 1e-9 (the code converges there). --planted reverses the sign of
-the dissipation (eps -> -eps); then max Re lambda must exceed 0 at every (D, dx), the instrument's must-fail control.
+Checks (exit 1 on failure): at D = 4, max |R| <= 1 + 1e-9 (the code converges there). --planted reverses the
+dissipation: with K = A(eps) - A(0), the Kreiss-Oliger matrix, it takes A(0) - K (compute_rhs applies the term only for
+eps > 0, so passing -eps would give A(0)); then max Re lambda must exceed 1 at every (D, dx), the instrument's
+must-fail control.
 """
 import csv
 import os
@@ -38,11 +40,9 @@ eps = float(opt("eps", "0.5"))
 cfl = float(opt("cfl", "0.3"))
 planted = "--planted" in sys.argv
 raw = "--raw" in sys.argv
-if planted:
-    eps = -eps
 
 
-def operator(D, dx):
+def operator(D, dx, eps):
     n = D - 2.0
     r = ec.make_grid(dx, 0.05, 30.0)
     N = r.shape[0]
@@ -61,6 +61,13 @@ def operator(D, dx):
         A[:, col] = np.concatenate([dchi, dX, dPt])[keep]
     dt = ec.cfl_dt(r, a, al, cfl)
     return r, A, dt, keep, N
+
+
+def planted_operator(D, dx):
+    """A(0) - K with K = A(eps) - A(0): the dissipation reversed"""
+    r, A, dt, keep, N = operator(D, dx, eps)
+    A0 = operator(D, dx, 0.0)[1]
+    return r, 2 * A0 - A, dt, keep, N
 
 
 def logdiff_pow(hi, lo, p):  # log(hi^p - lo^p), hi > lo >= 0
@@ -96,7 +103,7 @@ def spectrum(D, r, A, keep, N):
 rows, ok = [], True
 for D in Ds:
     for dx in dxs:
-        r, A, dt, keep, N = operator(D, dx)
+        r, A, dt, keep, N = planted_operator(D, dx) if planted else operator(D, dx, eps)
         lam, V = spectrum(D, r, A, keep, N)
         z = dt * lam
         R = np.abs(1 + z + z ** 2 / 2 + z ** 3 / 6 + z ** 4 / 24)
@@ -106,7 +113,7 @@ for D in Ds:
         field = "chi" if keep[peak] < N else "X" if keep[peak] < 2 * N else "Pt"
         idx = keep[peak] % N
         steps = 7.0 / dt
-        rows.append(dict(D=D, dx=dx, eps=eps, cfl=cfl, method="raw" if raw else "scaled", points=N, dt=f"{dt:.4e}", max_re_lambda=f"{lam.real.max():.4e}",
+        rows.append(dict(D=D, dx=dx, eps=-eps if planted else eps, cfl=cfl, method="raw" if raw else "scaled", points=N, dt=f"{dt:.4e}", max_re_lambda=f"{lam.real.max():.4e}",
                          lambda_at_max_re=f"{lam[kr]:.4e}", max_abs_lambda_dt=f"{np.abs(z).max():.4f}",
                          max_R=f"{R.max():.12f}", lambda_at_max_R=f"{lam[k]:.4e}",
                          growth_t7=f"{np.exp(min(700.0, steps * np.log(R.max()))):.3e}",
@@ -115,7 +122,7 @@ for D in Ds:
         if D == 4.0 and not planted:
             ok &= R.max() <= 1 + 1e-9
         if planted:
-            ok &= lam.real.max() > 0
+            ok &= lam.real.max() > 1.0
 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
 with open(out, "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
