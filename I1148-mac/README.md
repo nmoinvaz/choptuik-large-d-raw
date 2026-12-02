@@ -10,7 +10,9 @@ Machine: Nathan's Mac (Apple silicon), python-flint (arb/acb). Issue: https://gi
   `diag/`: the rows' response to Δ (t2gain*.py, run from a scratch folder with hp/trackb2 at 69390974 on the path).
 - `t2a/`: T2 amendment (a) (hp/trackb2/PLAN.md). `precheck/`: its start, one path without tangents
   (`t2a_precheck.py`), and the path's cost per step (`t2a_pathcost.py`), run from a scratch folder with hp/trackb2 at
-  69390974 on the path. `pathcost_D4000.out` was stopped after 5 steps.
+  69390974 on the path. `pathcost_D4000.out` was stopped after 5 steps. The runs (`t2_D*.log`, `t2a_slot.sh`; a16726ce)
+  failed at the first Newton step and the rest were stopped. `jaccheck/`: the tangent Jacobian against forward
+  differences of whole paths, and the first Newton step against the known offset.
 - `trackb2.csv`: every number of the track (D, M, P, kappa, kappa_raw, cost_s, Delta_M, Delta_record, diff, test).
 
 Inputs of `g0/`: the #1098 ladder records `I1098-mac-a/ladder_records/D{250,1000,4000}/release_ls_h{31,31,23}_D*.0000.npz`

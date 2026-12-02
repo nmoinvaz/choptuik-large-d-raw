@@ -1,0 +1,22 @@
+2026-12-02 19:08 start
+a16726ce
+{"it": 0, "res": 0.001140047450621575, "dDelta": 1e-20, "dP": 1.9171504035601166e-20, "dc0": 9.531301286836187e-21, "cost_s": 180.5, "cost_cpu_s": 179.0, "steps": 22, "series": 1630, "newton": 280, "floor": 6.996347089433627e-75, "unconverged": null, "halvings": 8, "leg1_tail": 7.160945470060142e-80}
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1148/hp/trackb2/t2_mms.py", line 244, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/choptuik-1148/hp/trackb2/t2_mms.py", line 183, in main
+    F, J, st = evaluate(X)
+               ~~~~~~~~^^^
+  File "/Users/nathan/Source/choptuik-1148/hp/trackb2/t2_mms.py", line 117, in evaluate
+    y, st, ex = PA.run(model, x0, phi0, sign=1, rc=rc, k=k, eta=eta, K0=K0, tangent=(C_t, mk))
+                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1148/hp/trackb2/path.py", line 378, in run
+    y_new, (wn, wd), _ = ho_step(model, xa, y, xb, k, tol, stats, ypred=yp)
+                         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1148/hp/trackb2/path.py", line 312, in ho_step
+    x = matmid(J).solve(acb_mat(len(g), 1, [mid(-v) for v in g]))
+  File "flint/types/acb_mat.pyx", line 451, in flint.types.acb_mat.acb_mat.solve
+ZeroDivisionError: singular matrix in solve()
+exit 1
+2026-12-02 19:20 end
