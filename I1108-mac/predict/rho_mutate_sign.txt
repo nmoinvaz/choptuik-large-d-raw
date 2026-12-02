@@ -1,0 +1,17 @@
+map check (|w| = 1 on the cut, |w| < 1 off it, e(w(e)) = e): FAIL
+r = 0.055; ladder D 250-8000: e in [0.00012503, 0.0040323], w in [-0.00056897, -0.019033]; e_max / r = 0.07331, w_max = -0.01903
+singularity                                   e       |w(e)|     rho_e     rho_w    ratio
+T1 pole                                -0.07686       0.2152      80.8     48.72     1.13
+T1 pole                                 -0.1908       0.3578     197.5     79.62     1.21
+T2 pair (angle 2pi/3)                   -0.01+i      0.08234     21.63     19.22     1.04
+T3 branch point                           -0.03       0.1084     32.81     25.57     1.08
+#1098 branch point (Hermite-Pade)       -0.0547       0.1709     58.11     39.12     1.11
+#1098 first pole of the string          -0.0587       0.1796     62.21      41.0     1.11
+#1107 centre resonance                  -0.0526       0.1662     55.96     38.11     1.11
+#1107 centre resonance                  -0.0588       0.1798     62.31     41.05     1.11
+B@0.055 branch point                     -0.055       0.1716     58.42     39.27     1.11
+P@0.00505 pole (D 200)                  0.00505      0.02407     2.667     2.725    0.979
+P@0.02 pole (D 52)                         0.02       0.1125     18.29     22.21    0.937
+P@0.055 pole (D 20.2)                     0.055          1.0     54.16     214.5    0.744
+P@0.1 pole (D 12)                           0.1          1.0     100.2     216.4    0.857
+rho.py --mutate=sign exit 1
