@@ -23,3 +23,14 @@ python-flint 0.9.0 (`/Users/nathan/venv-314`).
 
 The formal and match checks of the code repository's logs were run from `solver/supercrit/` with relative paths; the
 copies here are those logs.
+
+## brady_map/ (item 5: the full map to Brady's family)
+
+`brady_map.py` (sympy), run from `solver/supercrit/`: `brady_map.log` (PASS, exit 0), `brady_map_mut_norm.log` and
+`brady_map_mut_ingoing.log` (controls, FAIL, exit 1). Symbolic identities only; no new numbers.
+
+## momentum/ (the momentum constraint on the 1/n series)
+
+`momentum_check.py <pickle> <profile>` on the NLO and NNLO pickles of `solver/supercrit/logs/`, and the control
+`--mutate=drop`. `momentum_check.csv` (from `fc_csv.py --momentum`): fitted exponent of the residual of
+G_tr = κ_E T_tr over n = 200–1600 and the residual times n^(K+2) at n = 1600.
