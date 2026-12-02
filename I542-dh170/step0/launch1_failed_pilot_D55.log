@@ -1,0 +1,17 @@
+21:44:23 spec /home/nathan/Source/i542_code/spec_D55_pilot.json: D 55.0351 M 48 kf 23 stages ['controls', 'planted', 'extras']
+Traceback (most recent call last):
+  File "/home/nathan/Source/i542_code/inst542dd.py", line 709, in <module>
+    sys.exit(run(sys.argv[2], sys.argv[3], st.split(","), th))
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/i542_code/inst542dd.py", line 601, in run
+    base = RealDD(spec["states"][str(M)], spec["kf"], M, cache, threads, log=log)
+  File "/home/nathan/Source/i542_code/inst542.py", line 146, in __init__
+    self.st = setup(path, kf=kf, threads=threads, log=log)
+              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-large-d/hp/modecount_common.py", line 230, in setup
+    s, c = build_pair(meta, zh, zl, M, kf, threads)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-large-d/hp/modecount_common.py", line 73, in build_pair
+    c = modecount_cx.CSolver(M, float(nh[0]), float(nl[0]), dh, dl, ph, pl, list(meta["nodes"]), s.get_segs(),
+        ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'modecount_cx' has no attribute 'CSolver'

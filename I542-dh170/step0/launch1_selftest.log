@@ -1,0 +1,22 @@
+PASS low band: m2 = 0, k* <= 6  m2 1.4e-31 k* 3
+PASS high band: m2 = 1, k* > M/2  m2 1.000000000000 k* 13
+PASS m1 sees p1's harmonic 15  1.0e+00
+PASS m1 ignores p1's harmonic 7  4.0e-31
+PASS synthetic junk ladder: at least 6 scaled singular values below 1e-8  8 below 1e-8, smallest 2.3e-16 (float64)
+PASS planted zero is 1/s  2.5e-16
+PASS float64 sigma_min Newton does NOT recover the planted zero (negative control)  |dlam| 5.0e-02, 1 - cos 1.0e+00, diverged
+PASS dd path finds the planted zero from 0.05 off  0.0e+00 stage A ok, 4 dets
+PASS null vector is the planted x  1 - cos -2.2e-16
+PASS sigma_true and the two-start cosine  sigma 2.3e-31, 1 - cos 0.0e+00
+PASS stage B from 3e-19 off  1 - cos -2.2e-16, sigma 3.5e-31
+PASS stage B from 1e-12 off (the model is linear, so Newton converges)  sigma 5.6e-29, 1 - cos -2.2e-16, ok, 1 rounds
+PASS every planted null vector converged (sigma, two-start cosine)
+  [block scale] bars m1 1.0e-12 m2 1.0e-12 r 1.0e-12; C1 low: resolved (8e-21, 2e-19, 9e-04); C2 high: artifact (1e+10, 1e+12, 9e-04); C3 low, as C2's slot: resolved (7e-21, 3e-19, 1e-03); C3 high, as C1's slot: artifact (1e+10, 1e+12, 8e-04); C5 low, absent at the fine grid: artifact (1e-20, 3e-19, 1e+12)
+  [Ruiz scale (posted)] bars m1 1.0e-12 m2 1.0e-12 r 1.0e-12; C1 low: resolved (8e-21, 2e-19, 9e-04); C2 high: artifact (1e+10, 1e+12, 9e-04); C3 low, as C2's slot: resolved (7e-21, 3e-19, 1e-03); C3 high, as C1's slot: artifact (1e+10, 1e+12, 8e-04); C5 low, absent at the fine grid: artifact (1e-20, 3e-19, 1e+12)
+PASS controls resolved
+PASS C1 low band: resolved
+PASS C2 high band: artifact
+PASS C3 flips C1 -> artifact
+PASS C3 flips C2 -> resolved
+PASS C5 absent at the fine grid: artifact
+selftest: 20 s; all checks pass

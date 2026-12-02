@@ -1,0 +1,16 @@
+complex LU vs numpy slogdet (n = 7, 40, 129): max error 8.6e-13
+  series truncation (solution): centre 2.1e-66 (ratio 0.665 at 0.3), horizon 2.9e-48 (ratio 0.317 at 0.3)
+--mutate=dmat: the complex kernel's dmat[0, 1] moved one ulp up (checks 2 and 5 must fail)
+D 30.068824: M 48, kfreeze None, |F| 3.0e-22; omega 3.198742; lam_g = 1 + <c1> = 0.826484043522
+  lam 1.7: hp sign -1 ln|det| -1199.215742711855 (22.0 s) | cx ln|det| -1199.215720095567 arg -3.142e+00 (23.0 s): d ln +2.3e-05, sign ok
+  M(1.7): 184320 of 1327104 entries differ from hpkernel's in a bit, max |M_cx - M_hp| = 1.2e-07 (max |M| 3.1e+04), max |Im M_cx| = 0.0e+00: FAIL; control (cx one ulp above 1.7): 184320 differ, fires
+  real zero near gauge value 0.826484043522: 0.826484043522 (diff -1.1e-14)
+  6. lambda 1.7+0.0i: blocked ln|det| -1199.2157200955673, unblocked -1199.2157200955673; four floats equal 4 of 4: pass
+  6. lambda 0.9+0.4i: blocked ln|det| -1263.1850590075069, unblocked -1263.1850590075069; four floats equal 4 of 4: pass
+  6. lambda 2.5-1.1i: blocked ln|det| -1132.8707595352512, unblocked -1132.8707595352512; four floats equal 4 of 4: pass
+  6. lambda 0.8264840435223203+0.05i: blocked ln|det| -1271.4130971145757, unblocked -1271.4130971145757; four floats equal 4 of 4: pass
+  6. control (blocked one ulp above), lambda 1.7+0.0i: blocked ln|det| -1199.2157200983916, unblocked -1199.2157200955673; four floats equal 2 of 4
+  6. pivots at lambda 1.7+0.0i: 0 ln|u_kk|, 0 arg u_kk, 0 rows of 1152 differ: pass
+  6. control (blocked one ulp above), pivots at lambda 1.7+0.0i: 255 ln|u_kk|, 0 arg u_kk, 0 rows of 1152 differ
+FAIL: check 2: the matrices at 1.7 differ
+1 failed

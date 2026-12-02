@@ -1,0 +1,19 @@
+complex LU vs numpy slogdet (n = 7, 40, 129): max error 8.6e-13
+  series truncation (solution): centre 2.1e-66 (ratio 0.665 at 0.3), horizon 2.9e-48 (ratio 0.317 at 0.3)
+D 30.068824: M 48, kfreeze None, |F| 3.0e-22; omega 3.198742; lam_g = 1 + <c1> = 0.826484043522
+  lam 0.5: hp sign +1 ln|det| -1296.068034249101 (21.6 s) | cx ln|det| -1296.068034249101 arg +5.215e-11 (22.7 s): d ln +0.0e+00, sign ok
+  lam 1.7: hp sign -1 ln|det| -1199.215742711855 (21.9 s) | cx ln|det| -1199.215742711855 arg -3.142e+00 (22.6 s): d ln +0.0e+00, sign ok
+  lam 4.0: hp sign +1 ln|det| -1014.913568014428 (23.0 s) | cx ln|det| -1014.913568014428 arg +4.290e-11 (22.9 s): d ln +0.0e+00, sign ok
+  M(1.7): 0 of 1327104 entries differ from hpkernel's in a bit, max |M_cx - M_hp| = 0.0e+00 (max |M| 3.1e+04), max |Im M_cx| = 0.0e+00: pass; control (cx one ulp above 1.7): 184320 differ, fires
+  d ln det / d lam at 1.3: along h 81.49184653+0.00000000j, along i h 81.49271127+0.00020643j, rel. diff 1.1e-05
+  d ln det / d lam at 3.0: along h 80.19987795+0.00000000j, along i h 80.19929184-0.00036114j, rel. diff 8.6e-06
+  real zero near gauge value 0.826484043522: 0.826484043522 (diff -1.1e-14)
+  real zero near phys value 2.079747710441: 2.079747703853 (diff -6.6e-09)
+  6. lambda 1.7+0.0i: blocked ln|det| -1199.2157427118555, unblocked -1199.2157427118555; four floats equal 4 of 4: pass
+  6. lambda 0.9+0.4i: blocked ln|det| -1263.1851350871107, unblocked -1263.1851350871107; four floats equal 4 of 4: pass
+  6. lambda 2.5-1.1i: blocked ln|det| -1132.870756922715, unblocked -1132.870756922715; four floats equal 4 of 4: pass
+  6. lambda 0.8264840435223203+0.05i: blocked ln|det| -1271.4132187586, unblocked -1271.4132187586; four floats equal 4 of 4: pass
+  6. control (blocked one ulp above), lambda 1.7+0.0i: blocked ln|det| -1199.2157427127306, unblocked -1199.2157427118555; four floats equal 2 of 4
+  6. pivots at lambda 1.7+0.0i: 0 ln|u_kk|, 0 arg u_kk, 0 rows of 1152 differ: pass
+  6. control (blocked one ulp above), pivots at lambda 1.7+0.0i: 257 ln|u_kk|, 0 arg u_kk, 0 rows of 1152 differ
+all checks pass
