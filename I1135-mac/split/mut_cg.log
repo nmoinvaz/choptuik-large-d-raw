@@ -1,0 +1,121 @@
+1. the Lean model's dR against route3_cancel.dr_builder (relative gap, pass < 1e-30)
+  [1] nu 3 mu +1 wf 1.0                  PASS  7.97e-56
+  [1] nu 3 mu +1 wf 0.3                  PASS  9.62e-58
+  [1] nu 3 mu +3 wf 1.0                  PASS  5.9e-59
+  [1] nu 3 mu +3 wf 0.3                  PASS  1.31e-58
+  [1] nu 3 mu +5 wf 1.0                  PASS  1.91e-60
+  [1] nu 3 mu +5 wf 0.3                  PASS  1.32e-59
+  [1] nu 4 mu +2 wf 1.0                  PASS  1.56e-55
+  [1] nu 4 mu +2 wf 0.3                  PASS  1.59e-57
+  [1] nu 4 mu +4 wf 1.0                  PASS  6.32e-59
+  [1] nu 4 mu +4 wf 0.3                  PASS  7.75e-59
+  [1] nu 4 mu +6 wf 1.0                  PASS  3.81e-60
+  [1] nu 4 mu +6 wf 0.3                  PASS  1.1e-59
+  [1] nu 5 mu +3 wf 1.0                  PASS  1.4e-55
+  [1] nu 5 mu +3 wf 0.3                  PASS  1.6e-57
+  [1] nu 5 mu +5 wf 1.0                  PASS  2.95e-59
+  [1] nu 5 mu +5 wf 0.3                  PASS  1.44e-58
+  [1] nu 5 mu +7 wf 1.0                  PASS  3.01e-60
+  [1] nu 5 mu +7 wf 0.3                  PASS  1.17e-59
+  [1] nu 7 mu +5 wf 1.0                  PASS  3.11e-56
+  [1] nu 7 mu +5 wf 0.3                  PASS  7.19e-58
+  [1] nu 7 mu +7 wf 1.0                  PASS  3.0e-59
+  [1] nu 7 mu +7 wf 0.3                  PASS  7.59e-59
+  [1] nu 7 mu +9 wf 1.0                  PASS  1.82e-60
+  [1] nu 7 mu +9 wf 0.3                  PASS  2.27e-59
+2. split_terms, split_family, split_index, split_M3 against dR, j = 2..40 as in 1 (relative gap, pass < 1e-30)
+  [2] nu 3 mu +1 w 3.822                 PASS  terms 7.97e-56 family 7.97e-56 index 7.97e-56 M3 7.97e-56
+  [2] nu 3 mu +1 w 1.147                 PASS  terms 4.72e-58 family 4.69e-58 index 4.68e-58 M3 4.68e-58
+  [2] nu 3 mu +3 w 3.822                 FAIL  terms 5.94e-59 family 5.82 index 5.82 M3 5.82
+  [2] nu 3 mu +3 w 1.147                 FAIL  terms 4.73e-58 family 1.24 index 1.24 M3 1.24
+  [2] nu 3 mu +5 w 3.822                 FAIL  terms 9.56e-61 family 6.92 index 6.92 M3 6.92
+  [2] nu 3 mu +5 w 1.147                 FAIL  terms 9.75e-60 family 1.88 index 1.88 M3 1.88
+  [2] nu 4 mu +2 w 3.822                 FAIL  terms 1.56e-55 family 4.34 index 4.34 M3 4.34
+  [2] nu 4 mu +2 w 1.147                 FAIL  terms 2.07e-57 family 1.21 index 1.21 M3 1.21
+  [2] nu 4 mu +4 w 3.822                 FAIL  terms 6.32e-59 family 5.98 index 5.98 M3 5.98
+  [2] nu 4 mu +4 w 1.147                 FAIL  terms 2.53e-58 family 1.5 index 1.5 M3 1.5
+  [2] nu 4 mu +6 w 3.822                 FAIL  terms 3.42e-60 family 8.06 index 8.06 M3 8.06
+  [2] nu 4 mu +6 w 1.147                 FAIL  terms 6.36e-60 family 2.47 index 2.47 M3 2.47
+  [2] nu 5 mu +3 w 3.822                 FAIL  terms 1.4e-55 family 15.6 index 15.6 M3 15.6
+  [2] nu 5 mu +3 w 1.147                 FAIL  terms 7.59e-58 family 1.3 index 1.3 M3 1.3
+  [2] nu 5 mu +5 w 3.822                 FAIL  terms 2.94e-59 family 6.79 index 6.79 M3 6.79
+  [2] nu 5 mu +5 w 1.147                 FAIL  terms 2.24e-58 family 1.78 index 1.78 M3 1.78
+  [2] nu 5 mu +7 w 3.822                 FAIL  terms 3.61e-60 family 9.34 index 9.34 M3 9.34
+  [2] nu 5 mu +7 w 1.147                 FAIL  terms 3.19e-59 family 3.03 index 3.03 M3 3.03
+  [2] nu 7 mu +5 w 3.822                 FAIL  terms 3.1e-56 family 9.58 index 9.58 M3 9.58
+  [2] nu 7 mu +5 w 1.147                 FAIL  terms 2.15e-58 family 2.53 index 2.53 M3 2.53
+  [2] nu 7 mu +7 w 3.822                 FAIL  terms 2.94e-59 family 8.68 index 8.68 M3 8.68
+  [2] nu 7 mu +7 w 1.147                 FAIL  terms 7.67e-59 family 2.54 index 2.54 M3 2.54
+  [2] nu 7 mu +9 w 3.822                 FAIL  terms 6.12e-61 family 13.1 index 13.1 M3 13.1
+  [2] nu 7 mu +9 w 1.147                 FAIL  terms 8.1e-60 family 4.22 index 4.22 M3 4.22
+   j = 1 (not a criterion): dR (-0.0064983812 + 0.0047020829j), split_terms (-0.0082526424 + 0.0037020208j)
+3. Cg per input against route3_cancel.tail() with symbolic nu (relative gap, pass < 1e-30)
+  [3] nu 3 mu +1 w 3.822                 PASS  gap 5.38e-60, Cg_minus/Cg_plus 0.0
+  [3] nu 3 mu +1 w 1.147                 PASS  gap 7.76e-60, Cg_minus/Cg_plus 0.0
+  [3] nu 4 mu +2 w 3.822                 FAIL  gap 18.3, Cg_minus/Cg_plus 0.0
+  [3] nu 4 mu +2 w 1.147                 FAIL  gap 0.952, Cg_minus/Cg_plus 0.0
+  [3] nu 5 mu +3 w 3.822                 FAIL  gap 9.47, Cg_minus/Cg_plus 0.0
+  [3] nu 5 mu +3 w 1.147                 FAIL  gap 1.63, Cg_minus/Cg_plus 0.0
+  [3] nu 7 mu +5 w 3.822                 FAIL  gap 8.3, Cg_minus/Cg_plus 0.0
+  [3] nu 7 mu +5 w 1.147                 FAIL  gap 2.81, Cg_minus/Cg_plus 0.0
+  [3] nu 3 mu +3 w 3.822                 FAIL  gap 4.97, Cg_minus/Cg_plus 0.0
+  [3] nu 3 mu +3 w 1.147                 FAIL  gap 1.77, Cg_minus/Cg_plus 0.0
+  [3] nu 4 mu +4 w 3.822                 FAIL  gap 5.49, Cg_minus/Cg_plus 0.0
+  [3] nu 4 mu +4 w 1.147                 FAIL  gap 1.61, Cg_minus/Cg_plus 0.0
+  [3] nu 5 mu +5 w 3.822                 FAIL  gap 6.56, Cg_minus/Cg_plus 0.0
+  [3] nu 5 mu +5 w 1.147                 FAIL  gap 1.91, Cg_minus/Cg_plus 0.0
+  [3] nu 7 mu +7 w 3.822                 FAIL  gap 8.5, Cg_minus/Cg_plus 0.0
+  [3] nu 7 mu +7 w 1.147                 FAIL  gap 2.64, Cg_minus/Cg_plus 0.0
+  [3] nu 3 mu +5 w 3.822                 FAIL  gap 6.8, Cg_minus/Cg_plus 0.0
+  [3] nu 3 mu +5 w 1.147                 FAIL  gap 1.97, Cg_minus/Cg_plus 0.0
+  [3] nu 4 mu +6 w 3.822                 FAIL  gap 7.97, Cg_minus/Cg_plus 0.0
+  [3] nu 4 mu +6 w 1.147                 FAIL  gap 2.5, Cg_minus/Cg_plus 0.0
+  [3] nu 5 mu +7 w 3.822                 FAIL  gap 9.14, Cg_minus/Cg_plus 0.0
+  [3] nu 5 mu +7 w 1.147                 FAIL  gap 3.03, Cg_minus/Cg_plus 0.0
+  [3] nu 7 mu +9 w 3.822                 FAIL  gap 13.0, Cg_minus/Cg_plus 0.0
+  [3] nu 7 mu +9 w 1.147                 FAIL  gap 4.2, Cg_minus/Cg_plus 0.0
+4. hC (S_lam), hW (W at j0) and |dR| <= C_mu |p| nu / j^2 at w_phys, odd nu <= 11, j0 <= j <= 80
+  [4] mu = nu -2                         FAIL  max |Cg|/hC 5.6584, max nu|rho|/W 0.99982, max |dR|/bound 9.42e-6
+  [4] mu = nu +0                         FAIL  max |Cg|/hC 8.6412, max nu|rho|/W 0.99982, max |dR|/bound 0.01619
+  [4] mu = nu +2                         FAIL  max |Cg|/hC 5.6583, max nu|rho|/W 0.99982, max |dR|/bound 0.01236
+5. each MustFail statement is false at its docstring's point
+  [5] wrong_al_eq                        PASS  
+  [5] wrong_be_eq                        PASS  
+  [5] wrong_A_eq                         PASS  
+  [5] wrong_cj_eq                        PASS  
+  [5] wrong_T_zero_                      PASS  
+  [5] wrong_T_succ_                      PASS  
+  [5] wrong_T1_eq                        PASS  
+  [5] wrong_lapG_one                     PASS  
+  [5] wrong_lapG_two                     PASS  
+  [5] wrong_lapG_succ                    PASS  
+  [5] wrong_split_sums                   PASS  
+  [5] wrong_triple                       PASS  
+  [5] wrong_cj_mul                       PASS  
+  [5] wrong_d3_step                      PASS  
+  [5] wrong_single_step                  PASS  
+  [5] wrong_sum3_comb                    PASS  
+  [5] wrong_split_terms                  PASS  
+  [5] wrong_Cg_lam                       PASS  
+  [5] wrong_sum4_comm                    PASS  
+  [5] wrong_regroup                      PASS  
+  [5] wrong_split_family                 PASS  
+  [5] wrong_split_index                  PASS  
+  [5] wrong_adm_M3                       PASS  
+  [5] wrong_rintM_M3                     PASS  
+  [5] wrong_split_M3                     PASS  
+  [5] wrong_adm_minus                    PASS  
+  [5] wrong_adm_plus                     PASS  
+  [5] wrong_F2_minus                     PASS  
+  [5] wrong_F2_plus                      PASS  
+  [5] wrong_single_F2_zero               PASS  
+  [5] wrong_Cg_minus                     PASS  
+  [5] wrong_Cg_plus                      PASS  
+  [5] wrong_rho_self                     PASS  
+  [5] wrong_weight_pm                    PASS  
+  [5] wrong_tail_split_minus             PASS  
+  [5] wrong_tail_split_zero              FAIL  
+  [5] wrong_tail_split_plus              FAIL  
+   values: nu|rho^1_10| at nu = 3 0.000472817 (W 0.0004729); 9|rho^2_10| 0.143641 against 3W 0.0014187; rintM at one input, j = 2: (-0.0055555556 + 0.0j)
+summary: part 1 24/24, part 2 2/24, part 3 2/24, part 4 0/3, part 5 35/37 ; mutate=cg
+exit=1
