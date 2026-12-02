@@ -2574,6 +2574,50 @@ scales K's Delta column by 1 + 1e-3 and must fail B0.
 `runs_b.txt`, files `planted/basin/`. D 2000 waits for the D 250 pilot's timings, with J_full's cost at D 1e3 scaled by
 (N/499)² as the forecast. If the forecast is over 8 h, I ask t5 first.
 
+### Step 2 from 1e-21: result (written 2026-12-02 02:12 UTC)
+
+**Verdict: FAIL.** The main run from Delta0 + 1e-21 leaves the basin at step 1, as C2 and C2f do. Step 2 as first
+written failed from 1e-10 (amendment 3), and it fails from 1e-21 as well.
+
+| Run | Delta − Delta0 at iterate 0 | iterate 1 | iterate 2 | max\|F\| at 1 | max\|F\| at 2 | Stop | rc |
+|---|---|---|---|---|---|---|---|
+| main | 1e-21 | −4.979e-23 | +1.865229e-16 | 5.011e-29 | 2.087e-15 | floor rule at iterate 2 (next Delta step −1.166e4) | 1 |
+| C2 (A_0 only) | 1e-21 | 9.502e-22 | 1.865238e-16 | 5.011e-29 | 2.087e-15 | floor rule at iterate 2 | 0 (fired) |
+| C2f | 1e-21 | 9.502e-22 | 1.865238e-16 | 5.011e-29 | 2.087e-15 | floor rule at iterate 2 | 0 (fired) |
+| C1 (band 1 dropped) | not run | | | | | held before start | |
+
+Values from `s2/h21/{main,c2,c2f}.jsonl` (`dDelta`, `maxF`). C2's next step from iterate 2 is −11659.9.
+
+- **Cause.** At step 1, max|F_p| is 5.011e-29 in both main (Delta at −4.98e-23) and C2 (Delta at +9.50e-22), and the
+  next Delta step is +1.8652289e-16 in both. So the jump does not come from Delta's own curvature (amendment 3's
+  −4.98e19 h²). It comes from step 0's move in the state: 2.5476e-14 in p1 and 3.2e-17 to 1.1e-15 in the other
+  blocks, at h = 1e-21, the same in main and C2 (`pmove.py`, `s2/h21/pmove.log`). In harmonics (`hstep.py`,
+  `s2/h21/hstep.log`), p1's step-0 move is in its top free harmonics, k = 31, 29, 27, 25: 1.037e-14, 8.435e-15,
+  4.187e-15, 1.792e-15 (kfreeze 31 pins 33 and up). The move runs along A_0's near-null directions ((K⁻¹B)[Delta,
+  Delta] = 1: Delta and p1's free harmonics are set by band 1 alone). F_A0's curvature along that move, carried
+  through K⁻¹, gives the next Delta step, and C2's step 1 moves the same four harmonics by 6.6e-8 to 1.3e-8. The basin
+  item's quadratic model puts the coupled basin near 3e-25.
+- **Label correction.** `pmove.py` names the largest entry of a block by its grid index ("harmonic 33" in its log and
+  in the basin criteria above). It is grid point 33, not harmonic 33; the harmonics are those given by `hstep.py`.
+- **hpstep (`hpstep.py`, `s2/hpstep_h21_D1000.log`, rc 0).** hp's full F(ks 1517, a 8) − F(z0), with the same K, at
+  main's step-0 and step-1 iterates (`s2/h21/main_it0.npz`, `main_it1.npz`): next Delta −1.049792e-21 (main's own
+  −1.0497919e-21) and +1.865229e-16. So hp's full system is a stand-in for the factored chord step, at 152 s a step
+  against the factored step's 1559 s. It confirms the jump in main before main's own step 1 finished.
+- **Predictions against the outcome.** Amendment 4 predicted that main would meet both bars at step 3 or 4 and the
+  controls would stall near 9.5e-22. Both were wrong: the prediction used Delta's curvature only and left out p1's.
+- **C1 not run.** C1 was to start when jaccheck ended. With main out of the basin at step 1, C1 failing would not
+  separate a working method from this one, so its waiter (`jobS2F.sh`) was stopped before C1 started, and t5 was
+  asked (`runs_s2.txt`, 2026-12-02 01:23). This departed from t5's instruction to run it; t5 then confirmed: no C1
+  run.
+- **jaccheck (`s2/jaccheck_D1000.log`, rc 0, 3693 s).** K's 52 columns (B's 49 and 3 of J_A0) against central
+  differences of F_fact: worst relative difference 8.20e-42 at h 1e-22 and 8.20e-48 at h 1e-25. It falls as h², so it
+  is the central difference's own error, and K's columns are right.
+- **What step 2 has shown.** The factored step reproduces hp's full step (the S1 check at z0 and hpstep at two
+  iterates). Whether the method's fixed point is the planted Delta to 1e-25 is untested, because no start inside the
+  coupled basin has been run. Next, by t5's word: the held experiment at D 1e3 (p1's near-null top harmonics held at
+  their planted values and released in stages), whose criteria follow ("Held item", written before this section
+  and before any of its runs); then the basin at D 250 and 2000 under the same holding.
+
 ### Held item (written 2026-12-02 01:58 UTC, before any run of it)
 
 t5's order (after the 1e-21 verdict): before the basin item, the planted D 1e3 solve with the near-null directions

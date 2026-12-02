@@ -1,0 +1,43 @@
+planted_s2 chord start 2026-12-02 00:47:06; kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']}; python-flint 0.9.0; start/D1000_zJ0.5.npz s2/K_D1000.npz s2/z0_hpeq_D1000.json --L=800 --h0=1e-21 --sdir=s2/h21 --tmp=/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/s2tmp/h21 --ctl=main
+K: 289x289 at 640 bits (J_A0 8 parts + B in 49 columns); max|K K^-1 - I| 1.35e-155; Delta gain 2.2732e+30; cond(J_A0 leading part) 1.03e+20; 3 s
+chord main: D 1000.0, L_b 800, cap 6 steps; start Delta0 + 1e-21; sign +1; 2026-12-02 00:47:09
+dmat hp: largest relative difference from the exact matrices 1e-49.0; mobius_mp's from the same exact sums 1e-124.9
+profile of main_it0.npz: K 501, dps 127, a 2.0, hp's equations: series 1108 s, all 1112 s
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/s2tmp/h21/main_it0_ampl_hpeq.npz: D 1000, N 499, M 48, a 2, 425 bits, J 2, Pa 515, Pfix 486, Delta from the state agrees with the npz's 17-digit print (rel 9.9e-18); read in 4 s
+residuals formed in 3 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-58.4, G 1e-127.2, C 1e-126.3, A 1e-125.8, AB 1e-124.1
+L_k's series and Q_1 to order 805 at 425 bits in 4 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+solve s_1: grade 1, Ã to order 803, 425 bits, 175 s; self-check (worst log10 |residual|/max term): X -125.2 (order 778), G -125.2 (order 657), C -127.1 (order 36), A -125.2 (order 531), AB -125.2 (order 598)
+L_k's series and Q_1 to order 802 at 425 bits in 10 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+Q_2 formed in 11 s
+solve s_2: grade 2, Ã to order 800, 425 bits, 236 s; self-check (worst log10 |residual|/max term): X -125.2 (order 782), G -125.2 (order 549), C -127.1 (order 47), A -125.2 (order 788), AB -125.3 (order 735)
+bands at main_it0.npz: max|R_B1| 1.892e-32, max|R_B2| 6.001e-68; truncation (last 20 orders of each s) 1.126e-133 (bar 1e-70: OK); 1559 s
+  it 0: Delta - Delta0 +1.000000e-21; max|F| 4.545e-25; gain max|F| 1.033e+06; next step's Delta -1.050e-21; 1559 s; 2026-12-02 01:13:28
+dmat hp: largest relative difference from the exact matrices 1e-49.0; mobius_mp's from the same exact sums 1e-124.9
+profile of main_it1.npz: K 501, dps 127, a 2.0, hp's equations: series 1133 s, all 1139 s
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/s2tmp/h21/main_it1_ampl_hpeq.npz: D 1000, N 499, M 48, a 2, 425 bits, J 2, Pa 515, Pfix 486, Delta from the state agrees with the npz's 17-digit print (rel 9.9e-18); read in 7 s
+residuals formed in 9 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-58.4, G 1e-127.3, C 1e-126.4, A 1e-125.8, AB 1e-124.0
+L_k's series and Q_1 to order 805 at 425 bits in 9 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+solve s_1: grade 1, Ã to order 803, 425 bits, 275 s; self-check (worst log10 |residual|/max term): X -125.2 (order 779), G -125.2 (order 554), C -127.1 (order 38), A -125.2 (order 580), AB -125.2 (order 603)
+L_k's series and Q_1 to order 802 at 425 bits in 6 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+Q_2 formed in 7 s
+solve s_2: grade 2, Ã to order 800, 425 bits, 204 s; self-check (worst log10 |residual|/max term): X -125.2 (order 799), G -125.2 (order 782), C -127.1 (order 117), A -125.2 (order 717), AB -125.4 (order 639)
+bands at main_it1.npz: max|R_B1| 5.275e-40, max|R_B2| 7.952e-83; truncation (last 20 orders of each s) 8.233e-143 (bar 1e-70: OK); 1659 s
+  it 1: Delta - Delta0 -4.979191e-23; max|F| 5.011e-29; gain max|F| 1.139e+02; next step's Delta +1.865e-16; 1659 s; 2026-12-02 01:41:23
+dmat hp: largest relative difference from the exact matrices 1e-49.0; mobius_mp's from the same exact sums 1e-124.9
+profile of main_it2.npz: K 501, dps 127, a 2.0, hp's equations: series 1237 s, all 1242 s
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/s2tmp/h21/main_it2_ampl_hpeq.npz: D 1000, N 499, M 48, a 2, 425 bits, J 2, Pa 515, Pfix 486, Delta from the state agrees with the npz's 17-digit print (rel 5.9e-17); read in 6 s
+residuals formed in 4 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-58.4, G 1e-127.2, C 1e-126.3, A 1e-125.9, AB 1e-123.9
+L_k's series and Q_1 to order 805 at 425 bits in 5 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+solve s_1: grade 1, Ã to order 803, 425 bits, 295 s; self-check (worst log10 |residual|/max term): X -125.1 (order 798), G -125.2 (order 800), C -127.2 (order 108), A -125.2 (order 584), AB -125.3 (order 526)
+L_k's series and Q_1 to order 802 at 425 bits in 7 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+Q_2 formed in 9 s
+solve s_2: grade 2, Ã to order 800, 425 bits, 229 s; self-check (worst log10 |residual|/max term): X -125.2 (order 791), G -125.2 (order 713), C -127.1 (order 64), A -125.2 (order 795), AB -125.3 (order 793)
+bands at main_it2.npz: max|R_B1| 2.234e-31, max|R_B2| 1.295e-65; truncation (last 20 orders of each s) 1.127e-127 (bar 1e-70: OK); 1800 s
+  it 2: Delta - Delta0 +1.865229e-16; max|F| 2.087e-15; gain max|F| 4.745e+15; next step's Delta -1.166e+04; 1800 s; 2026-12-02 02:11:48
+chord main: stopped at it 2 (floor rule (cut 0.00x)); |Delta - Delta0| 1.865e-16 (bar 1e-25: not met), gain max|F| 4.745e+15 (bar 1e-27: not met): FAIL; rc 1; 2026-12-02 02:11:48
