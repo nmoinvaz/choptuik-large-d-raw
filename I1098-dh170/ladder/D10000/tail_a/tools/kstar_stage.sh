@@ -12,10 +12,12 @@
 #      (within 100x), or the stage stops with exit 6 and kstar.json keeps the bound before;
 #   3. kstar_summary.py: OUT/kstar.json with the bound before and after (gain x F_after + |the move of Delta|), which
 #      ladder_record.py --kstar_json reads
+# v4: the re-converge's cap is KSTAR_CAP (200h by default; v3's 3 h ended D 10000's, whose target step alone took 1.9 h,
+# once hold_timeouts.sh had quit on an earlier "job rc" line), and a finished gain.log is reused on a restart.
 # The final and h<k*> states are matched by name (release_ls_h<k>_D<D>.npz, nothing after D): a Newton-Krylov
 # release writes its preconditioner beside each state as _pc.npz, which sorted last and failed D 10000's k* (v3).
 #
-#     [KSTAR=15] kstar_stage.sh TAILDIR OUT THREADS
+#     [KSTAR=15] [KSTAR_CAP=200h] kstar_stage.sh TAILDIR OUT THREADS
 {
 TD=$1; O=$2; T=$3; K=${KSTAR:-15}
 HP=${HP:-$HOME/Source/choptuik-fastmul6/hp}
@@ -33,13 +35,17 @@ RK=$(ls $TD/release_ls_h${K}_D*.npz | grep -E '/release_ls_h[0-9]+_D[0-9.]+\.npz
 KM=$(basename "$FIN" | sed -E 's/^release_ls_h([0-9]+)_.*/\1/')
 [ -s "$FIN" ] && [ -s "$RK" ] && [ "$KM" -ge "$K" ] 2>/dev/null || exit 2
 echo "k* $K: final state $(basename $FIN), h$K state $(basename $RK), kmax $KM ($(date -u +%H:%M:%S))" > $O/run.log
-PYTHONPATH=$SITE:$HP nice -n 10 $PY -u $TOOLS/kstar_gain.py $FIN --kfreeze $K --threads $T > $O/gain.log 2>&1 || exit 3
+if ! grep -q "^gain_qd " $O/gain.log 2>/dev/null; then
+  PYTHONPATH=$SITE:$HP nice -n 10 $PY -u $TOOLS/kstar_gain.py $FIN --kfreeze $K --threads $T > $O/gain.log 2>&1 || exit 3
+else
+  echo "gain from the earlier gain.log ($(date -u +%H:%M:%S))" >> $O/run.log
+fi
 G=$(grep -oE "^gain_qd [0-9.e+-]+" $O/gain.log | awk '{print $2}')
 [ -n "$G" ] || exit 3
 PYTHONPATH=$SITE:$HP $PY $TOOLS/kstar_summary.py $TD/release_ls.jsonl $K $G $O/kstar.json >> $O/run.log 2>&1 || exit 4
 if $PY -c "import json, sys; sys.exit(0 if json.load(open('$O/kstar.json'))['bound_before'] > 1e-27 else 1)"; then
   cd $HP || exit 1
-  nice -n 10 timeout 3h $PY -u form_s.py release_ls $RK $O --harm $K --kmax $KM --jac qq --res od --tol 1e-62 \
+  nice -n 10 timeout ${KSTAR_CAP:-200h} $PY -u form_s.py release_ls $RK $O --harm $K --kmax $KM --jac qq --res od --tol 1e-62 \
     --tol_h 1e-50 --ddelta 1e-40 --threads $T --outer 4 --inner_chord $IC --commit $COMMIT $EXTRA > $O/rls.log 2>&1
   echo "reconv rc $? $(date -u +%H:%M:%S)" >> $O/run.log
   $PY - $TD/release_ls.jsonl $O/release_ls.jsonl $K >> $O/run.log 2>&1 <<'PYEOF' || exit 6
