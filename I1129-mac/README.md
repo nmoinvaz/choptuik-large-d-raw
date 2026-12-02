@@ -3296,5 +3296,5 @@ chord cannot correct them. The ruling left one test, an unfrozen Newton run from
 so by the ruling the fast method stops at D 1e3.
 
 **Caveats on the timings.** The factored times are this Mac's (Mac17,3), at nice 15 beside two other lanes; its F
-ranged 100 to 307 s with load. The regular times are mm5's, with 6 threads. A regular step's time includes its own
+ranged 100 to 307 s with load. The regular times are mm5's (D 1291's with 6 threads; D 1000's record does not give its thread count). A regular step's time includes its own
 Jacobian and inner solves. Neither the machine nor the load comes close to a factor of 19.7.
