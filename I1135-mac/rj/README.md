@@ -23,6 +23,7 @@ choptuik-large-d, branch wip/i1135-lean-paper: the Lean file at 8071ec91, the re
 | `perbreak.log` | `python3 scratch1135/rj/perbreak.py w` (each of 30 breaks has an error; none unknown-name or timeout) | 0 |
 | `mustfail_drop.log` | `mustfail.log` without its first error line (control input) | |
 | `perbreak_mut_drop.log` | `perbreak.py w scratch1135/rj/mustfail_drop.log` (the first break has no error; must fail) | 1 |
+| `ci.log` | `python3 review/ci_review.py` (all review files and their controls; 1437 s wall, `ci.time`) | 0 |
 | `cn.log` | `python3 check_numbers.py --selftest` (repository root; 2262 of 2262) | 0 |
 
 `rj_check.py` imports `solver/proof/route3_cancel.py`, so it runs from `lean/scratch1135/rj/` of a checkout, or with
