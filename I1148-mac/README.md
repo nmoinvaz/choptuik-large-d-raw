@@ -22,6 +22,11 @@ Machine: Nathan's Mac (Apple silicon), python-flint (arb/acb). Issue: https://gi
   vanishing rows' norm). `t2x_verdict_am4.out` and `t2x_verdict.json`: the verdict with it, PASS. `pilot/`: the refactor check against `t2a/jaccheck`, and the planted test's
   pilots. `planted_pilot.log` and `planted_pilot2.log` come from an uncommitted one-direction version that was replaced
   before 20de98da; `planted_pilot3*.log` come from the committed version.
+- `t2b/`: design data for the harmonic levels (b). `probe/`: J* in harmonic coordinates and each level's own basin at
+  D 10³ and 4·10³ (hp/trackb2/t2b_probe.py; the logs say "uncommitted" because the runs started before the file's
+  commit, 91e20532, which holds the same file). `synth/`: the nested level solver (t2_levels.py, ad5da23b) against one
+  level on a synthetic map built from the probe (`t2b_synth.py`, committed later as hp/trackb2/t2b_synth.py).
+- `trackb2_levels.csv`: the levels' own basins and the synthetic tests (hp/trackb2/levels_csv.py).
 - The D 4·10³ logs in `t2a/` hold only their start lines: those runs were stopped when (a) failed.
 - `trackb2_xstar.csv`: every quantity of the `t2x/` runs (gain, curvature, basin and the rest).
 - `trackb2.csv`: every number of the track (D, M, P, kappa, kappa_raw, cost_s, Delta_M, Delta_record, diff, test).
