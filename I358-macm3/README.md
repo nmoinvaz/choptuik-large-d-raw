@@ -18,3 +18,34 @@ Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/358. Code: `solver/ma
 
 `p358_summary.py probes DELTA_ALL GAMMA_DD .` with `hp/data/delta_all.csv` and `hp/data/gamma_dd.jsonl` of main at
 8d1ab79c.
+
+## Stage 2 (`stage2/`): the bisections of the approved plan, and the verdict
+
+Machine: macbook-air-m3, at most 4 processes at nice 10, 2026-12-02 21:36–22:40 UTC (`stage2/stage2.log`). The plan is
+#358 comment 7359183518 with t5's amendment (the planted bar of 1e-3 reported, the resolution bar 0.05 deciding), posted
+before any reading. Files were relayed back by `hc file read` and `hc exec cat`, every one checked by its sha256.
+
+| path | what it is |
+|---|---|
+| `stage2/code/stage2.sh` | the run: vacuum guards, then the 18 bisections with their caps |
+| `stage2/code/p358_verdict.py` | the verdict (sha256 0bbc97c7, as amended); `selftest_amended.log` and `selftest_amended_mutate_rule.log` are its planted checks and their control, `selftest.log` and `selftest_mutate_rule.log` those of the first version (db6f0a1a) |
+| `stage2/code/failed_runs.py` | the table of the bisections that stopped on a failed evolution |
+| `stage2/runs/` | per job: `*_bisect.jsonl` (every run), `*.log`, `*_result.json` and `*_central_sub.npy` (χ(0, t) of the last run below A*) where the bisection ended; `g_*` the vacuum guards; `guard_jobs.txt`, `guards.txt`, `jobs.txt` |
+| `stage2/verdict/` | `p358_verdict.py runs data/delta_all.csv data/gamma_dd.jsonl heldout verdict` (exit 0): `verdict.log`, `s2_guards.csv`, `s2_jobs.csv`, `s2_heldout.csv`, `s2_verdict.csv`; `failed_runs.py runs verdict/s2_failed_runs.csv` (exit 0, `failed_runs.log`) and its control (`failed_runs_control.log`, the failed run removed, exit 1) |
+
+Inputs not copied: `data/delta_all.csv` and `data/gamma_dd.jsonl` are main's `hp/data/` files (sha256 82a07021 and
+7f905cfd; delta_all last changed at 42681fc2); `heldout/` holds #1152 stage 1's χ(0) fields (raw `I1152-mm5/`).
+
+**Verdict: stop by criterion 2.** The control D 14, dx 4e-4, width 0.5 misses rule G: its γ fit is 0.3976 against the
+table's 0.465635, −0.0680 against the bar 0.06. Criteria 3 and 4 were not evaluated, so the tests at D 16.76,
+18.175192 and 20.043653 are not judged. Four test bisections stopped on an evolution of status −1 inside their bracket
+(exit 4; `s2_failed_runs.csv`), so D 16.76 would have read "incomplete" in any case.
+
+Notes:
+- `stage2.sh` started at 21:36:21 with the first version of `p358_verdict.py` (db6f0a1a, in `stage2.log`), which wrote
+  `guard_jobs.txt` and `guards.txt`. The amended version reached the machine at 21:37:53. Run again with the amended
+  version, both files are the same bytes (cmp), and the verdict ran with it.
+- The planted checks as planned (bar 1e-3) fail: 27 of 90 pass, the largest DSS error 3.60e-2 over the 71 DSS signals
+  with a reading, one window miss (D 4, dx 4e-4, phase 1.4). At the resolution bar 0.05, 90 of 90 pass
+  (`selftest_amended.log`; its control fails, 15 of 90). The cause: χ(0) is stored every 0.3 dx, so rule R places an
+  extremum to one sample.

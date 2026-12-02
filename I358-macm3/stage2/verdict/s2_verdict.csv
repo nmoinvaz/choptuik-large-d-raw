@@ -1,0 +1,37 @@
+criterion,job,value,bar,result
+1 vacuum guard,g_D4_dx0.0002,1.0013,0.1,PASS
+1 vacuum guard,g_D4_dx0.0004,1.0000,0.1,PASS
+1 vacuum guard,g_D10_dx0.0002,1.0065,0.1,PASS
+1 vacuum guard,g_D10_dx0.0004,1.0000,0.1,PASS
+1 vacuum guard,g_D14_dx0.0002,1.0136,0.1,PASS
+1 vacuum guard,g_D14_dx0.0004,1.0000,0.1,PASS
+1 vacuum guard,g_D16.76_dx0.0001,1.0269,0.1,PASS
+1 vacuum guard,g_D16.76_dx0.0002,1.0181,0.1,PASS
+1 vacuum guard,g_D16.76_dx0.0004,1.0000,0.1,PASS
+1 vacuum guard,g_D18.1752_dx0.0001,1.0864,0.1,PASS
+1 vacuum guard,g_D18.1752_dx0.0002,1.0205,0.1,PASS
+1 vacuum guard,g_D18.1752_dx0.0004,1.0000,0.1,PASS
+1 vacuum guard,g_D20.0437_dx0.0002,1.0324,0.1,PASS
+1 vacuum guard,g_D20.0437_dx0.0004,1.0000,0.1,PASS
+2 control rule R,s2_D4_dx0.0004_w1,-0.0195,0.1,PASS
+2 control rule G,s2_D4_dx0.0004_w1,+0.0273,0.06,PASS
+2 control rule R,s2_D4_dx0.0002_w1,-0.0101,0.1,PASS
+2 control rule G,s2_D4_dx0.0002_w1,+0.0269,0.06,PASS
+2 control rule R,s2_D10_dx0.0004_w1,-0.0286,0.1,PASS
+2 control rule G,s2_D10_dx0.0004_w1,-0.0160,0.06,PASS
+2 control rule R,s2_D10_dx0.0002_w1,-0.0477,0.1,PASS
+2 control rule G,s2_D10_dx0.0002_w1,-0.0080,0.06,PASS
+2 control rule R,s2_D14_dx0.0004_w1,-0.0048,0.1,PASS
+2 control rule G,s2_D14_dx0.0004_w1,-0.0198,0.06,PASS
+2 control rule R,s2_D14_dx0.0002_w1,-0.0172,0.1,PASS
+2 control rule G,s2_D14_dx0.0002_w1,-0.0109,0.06,PASS
+2 control rule R,s2_D14_dx0.0004_w0.5,+0.0554,0.1,PASS
+2 control rule G,s2_D14_dx0.0004_w0.5,-0.0680,0.06,FAIL
+held-out rule R (#1152 stage 1),s1_D3.05_dx0.0001_w1,-0.0782,0.1,pass
+held-out rule R (#1152 stage 1),s1_D3.05_dx0.0002_w1,-0.2556,0.1,miss
+held-out rule R (#1152 stage 1),s1_D3.05_dx0.0004_w0.5,+nan,0.1,miss
+held-out rule R (#1152 stage 1),s1_D3.05_dx0.0004_w1,-0.1543,0.1,miss
+held-out rule R (#1152 stage 1),s1_D3.1_dx0.0002_w1,+0.0134,0.1,pass
+held-out rule R (#1152 stage 1),s1_D3.1_dx0.0004_w0.5,+0.6303,0.1,miss
+held-out rule R (#1152 stage 1),s1_D3.1_dx0.0004_w1,+0.2756,0.1,miss
+verdict,,,,stop: a control misses its bar (criterion 2)
