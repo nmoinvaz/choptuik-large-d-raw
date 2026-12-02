@@ -3116,3 +3116,15 @@ control fails.
   control (shifted by one iterate) fired. It 3 equals floor24's diagnostic z₃ (+1.444950e-26, next step +7.5408e-43).
 - `chord_h1e-10` (n 20, from 1e-10, two-cut rule) ended rc 1 at 08:34 by the out rule at it 0: pending Delta step
   −2.584e-2, which is `fcurv`'s −2.58e18 h² at h = 1e-10. The floor rule played no part.
+
+**`chord_h1e-17_random` (configuration 2's control, n 20, two-cut rule) fails as it must (added 2026-12-02 09:31 UTC).** rc 1
+at 09:31 (3435 s, 33 F): at it 0, with a random V, gain_P is 5.283e37 and the full step (Delta part +1.819e-7, max
+2.250e-6) makes the next step 6.4e12 times larger even at λ 9.3e-10. λ fell below 2⁻³⁰ after 31 trials.
+
+**Configuration 4b passes (added 2026-12-02 09:35 UTC).** Its control `chord_h1e-17_n24_random` (two-cut rule) ended rc 1 at
+09:34 (2902 s, 33 F): at it 0, with a random V of 24 vectors, gain_P is 4.724e37 and the full step (Delta part
++1.947e-7, max 2.172e-6) makes the next step 7.3e30 times larger. λ fell below 2⁻³⁰ after 31 trials. With
+`chord_h1e-17_n24_f2` meeting bars (i)–(iii) at it 3, configuration 4b converges from Delta0 + 1e-17 to the 1e-25 bar
+at D 1e3 with its control failing. Under the stopping rule (06:11) the fast method passes on planted truth. The
+real-data caveat stands: the 24 frozen coordinates must start within about 3e-20 of z*'s. The queue continues as
+written (n 22 and its control, `chord_h1e-17_bar0`, `chord_h1e-17_f2`, the two Newton runs).

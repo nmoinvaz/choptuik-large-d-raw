@@ -1,0 +1,7 @@
+basin freeze chord start 2026-12-02 08:34:07; kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']}; python-flint 0.9.0; D1000_zJ0.5.npz: D 1000.0 N 499 M 48 kfreeze 31 kc 240; full system ks 1517 a 8.0; args start/D1000_zJ0.5.npz s2/K_D1000.npz --h0=1e-17 --vctl=random --tag=chord_h1e-17_random
+bar 1e-34; vctl random; K s2/K_D1000.npz; h0 +1e-17; cap 12 steps, 12.0 h
+floor: 2 consecutive cuts under 10x
+F(z0) and F(z) 711 s
+K: 289x289 at 640 bits (J 8 parts + B in 49 columns); max|K K^-1 - I| 1.35e-155; Delta gain 2.2732e+30; 3 s
+  it 0: Delta - Delta0 +1.000000e-17; max|F_p| 4.545e-21, max|(I-UU^T)F_p| 4.547e-21; gain 2.273e+30, gain_P 5.283e+37; n 20 (sigma_n 8.711e-36, sigma_n+1 1.004e-32); |V^T e_D|^2 1.422e-01; frozen Delta term +1.422e-18, |V^T(z-z0)| 3.771e-18; step Delta +1.819e-07, max 2.250e-06; lambda 4.65661e-10 after 31 trial(s); J 0 s, V 27 s, F 2694 s; 2026-12-02 09:31:23
+freeze chord chord_h1e-17_random: lambda below 2^-30; 0 steps, 0 J, 33 F; 3435 s; rc 1; 2026-12-02 09:31:23
