@@ -1,0 +1,17 @@
+# I1080-dh610: #1080's control walk d, restarted at iteration 1's point (win2's restart plan of I1080-win2/control_d c33b8025, run on dh610)
+Machine: dh610 (Fedora 45, i7-12700, 20 threads, at most 6 used here), t5n's session. Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1080
+
+Criteria and pins: `I1080-win2/control_d/README.md`, section "Restart" (comment 7180394583), unchanged; the amendment for
+the move to dh610 is in the issue before the run.
+
+- `control_walk_d.jsonl`: walk d's row 0 (win2's file; dh370's row 0 has the same numbers, only `sec` differs).
+- `control_check.py`: the pass check (blob 483e9871, dh370's).
+- `d2/run_d2.sh`: win2's `d2/run_d2.ps1` in bash (a systemd user unit, nice 10, one BLAS thread); `d2/check_d2_start.py`,
+  `d2/hier_nb_fulldigits.py` (64363623), `d2/row0_info.py`, `d2/solved_v.py`: win2's `d2/` files, unchanged.
+- The run writes `d2/steps_d2.txt`, `d2/logs/`, `d2/start_direct.json`, `d2/path_n20.jsonl`, `d2/path_n40.jsonl`,
+  `d2/path_mut.jsonl`, `d2/check_d2_start.txt`, `d2/control_walk_d2.jsonl`, `d2/control_walk_d2.exit`,
+  `d2/control_check_d2.txt` and `d2/D2_DONE.txt`.
+- `tools/i1080_setup.sh`: the code worktrees (`~/Source/c1080-main` 57eda12c, `c1080-x2` 10a5854f, `c1080-walk` 73dcf243 of
+  choptuik-large-d) and this raw worktree (`~/Source/raw-i1080`).
+- Python: `~/Source/venv-i1026` (Python 3.14.10, numpy 2.5.4, scipy 1.18.1, mpmath 1.3.0 on its python backend, numba
+  0.68.1), the versions of win2's venv-i962.
