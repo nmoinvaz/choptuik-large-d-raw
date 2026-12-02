@@ -1,0 +1,17 @@
+scratch1135/route3c/T2.lean:64:89: warning: `if_true` has been deprecated: Use `ite_true` instead
+scratch1135/route3c/T2.lean:64:71: warning: This simp argument is unused:
+  eq_self_iff_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [near, far, single, r0, r1, r2, Route3Cancel.cj, sub_self, if_true, ↓reduceIte, A_sub1, A_sub2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/route3c/T2.lean:64:89: warning: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [near, far, single, r0, r1, r2, Route3Cancel.cj, sub_self, eq_self_iff_true, ↓reduceIte, A_sub1,
+    A_sub2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LEAN_NUM_THREADS=2 nice -n 10 lake env lean scratch1135/route3c/T2.lean  8.94s user 8.71s system 47% cpu 37.279 total

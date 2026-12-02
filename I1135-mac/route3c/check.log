@@ -1,0 +1,9 @@
+families('0') in 50.5 s; family nu: numerator degree 3 in u
+part 1: PASS  84 points; largest relative differences to tail(): transcription 2.47e-35, p(P_R + iP_I)/Q 6.84e-41, ‖C‖²·4j⁴∏F vs p²ν²(n_R² + n_I²) 9.29e-41 (bound 1e-30)
+part 2: PASS  max j²|C|/(|p|ν) over ν = 3..400 = 1.0067538 at ν = 3, j = inf; region max 1.0067538 at s = 0.33333, u = 0.00000; ν = 3: 1.006100732 at j = 10⁴, 1.006753827 at j = ∞ (bound 1.1028; 0.3 s)
+part 3: PASS  cover 24: True (true required), cover 12: False (false required), rows of 47: 48 of 48 pass, famNu1.bad boxCtl: True, famNu.bad boxCtl: False (1.2 s)
+part 4: PASS  31 of 31 mutated statements false at their points, each true statement holding
+ω = 3.82213589362; PRg(3, 1, 0) = -984, PIg(3, 2, 1) = -1872; ν = 3, j = 10⁴: j²|C|/ν = 1.006100732
+all parts pass 
+nice -n 10 /Users/nathan/venv-314/bin/python check_c.py  52.32s user 0.18s system 99% cpu 52.851 total
+exit 0

@@ -1,0 +1,52 @@
+DSS/Route3Sup.lean:514:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?a * ?b) ^ ?n
+in the target expression
+  p ^ 2 * ↑nu ^ 2 * (4 * (11028 ^ 2 / 10000 ^ 2) * evP (1 / ↑nu) (↑nu / ↑j) ω famNu.Fs) =
+    (11028 / 10000 * |p| * ↑nu / ↑j ^ 2) ^ 2 * (4 * ↑j ^ 4 * evP (1 / ↑nu) (↑nu / ↑j) ω famNu.Fs)
+
+nu j : ℕ
+p : ℝ
+hnu : 3 ≤ nu
+hjn : 2 * nu ≤ j
+hnu' : 3 ≤ ↑nu
+hjn' : 2 * ↑nu ≤ ↑j
+hj : 2 < ↑j
+hj0 : 0 < ↑j
+hn0 : 0 < ↑nu
+hE : 0 < evP (1 / ↑nu) (↑nu / ↑j) ω famNu.Fs
+hsq :
+  ‖Cg (M3 ↑nu ↑p) ω (↑nu) id 2 ↑↑j‖ ^ 2 * (4 * ↑j ^ 4 * evP (1 / ↑nu) (↑nu / ↑j) ω famNu.Fs) =
+    p ^ 2 * ↑nu ^ 2 * (ev (1 / ↑nu) (↑nu / ↑j) ω famNu.nR ^ 2 + ev (1 / ↑nu) (↑nu / ↑j) ω famNu.nI ^ 2)
+hcov :
+  ev (1 / ↑nu) (↑nu / ↑j) ω famNu.nR ^ 2 + ev (1 / ↑nu) (↑nu / ↑j) ω famNu.nI ^ 2 ≤
+    4 * (11028 / 10000) ^ 2 * evP (1 / ↑nu) (↑nu / ↑j) ω famNu.Fs
+hK : ↑famNu.K = 4 * (11028 / 10000) ^ 2
+hpos : 0 < 4 * ↑j ^ 4 * evP (1 / ↑nu) (↑nu / ↑j) ω famNu.Fs
+⊢ p ^ 2 * ↑nu ^ 2 * (4 * (11028 ^ 2 / 10000 ^ 2) * evP (1 / ↑nu) (↑nu / ↑j) ω famNu.Fs) =
+    (11028 / 10000 * |p| * ↑nu / ↑j ^ 2) ^ 2 * (4 * ↑j ^ 4 * evP (1 / ↑nu) (↑nu / ↑j) ω famNu.Fs)
+DSS/Route3Sup.lean:548:17: error: Application type mismatch: The argument
+  ω_le
+has type
+  ω ≤ 38222 / 10000
+but is expected to have type
+  ω ≤ 19111 / 5000
+in the application
+  ⟨ω_ge, ω_le⟩
+DSS/Route3Sup.lean:555:2: error: linarith failed to find a contradiction
+hle : ‖Cg (M3 ↑3 ↑1) ω (↑3) id 2 ↑↑10000‖ ≤ 1 * |1| * ↑3 / ↑10000 ^ 2
+hn0 : 0 < ↑3
+hj : 2 < ↑10000
+hE : 0 < evP (1 / ↑3) (↑3 / ↑10000) ω famNu.Fs
+hmem : boxCtl.mem (1 / ↑3) (↑3 / ↑10000) ω
+hK : ↑famNu1.K = 4
+h0 : 0 ≤ ‖Cg (M3 ↑3 ↑1) ω (↑3) id 2 ↑↑10000‖
+hsq :
+  ‖Cg (M3 3 1) ω 3 id 2 10000‖ ^ 2 * (40000000000000000 * evP (1 / 3) (3 / 10000) ω famNu.Fs) =
+    9 * (ev (1 / 3) (3 / 10000) ω famNu.nR ^ 2 + ev (1 / 3) (3 / 10000) ω famNu.nI ^ 2)
+hsq' : ‖Cg (M3 3 1) ω 3 id 2 10000‖ ^ 2 ≤ 9 / 10000000000000000
+hbad :
+  4 * evP (1 / 3) (3 / 10000) ω famNu1.Fs <
+    ev (1 / 3) (3 / 10000) ω famNu1.nR ^ 2 + ev (1 / 3) (3 / 10000) ω famNu1.nI ^ 2
+⊢ False
+failed
+LEAN_NUM_THREADS=2 nice -n 10 lake env lean DSS/Route3Sup.lean  60.80s user 10.18s system 92% cpu 1:16.83 total

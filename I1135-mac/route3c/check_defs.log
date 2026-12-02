@@ -1,0 +1,18 @@
+families('0') in 62.7 s; family nu: numerator degree 3 in u
+part 1: FAIL  84 points; largest relative differences to tail(): transcription 1.66e+6, p(P_R + iP_I)/Q 6.84e-41, ‖C‖²·4j⁴∏F vs p²ν²(n_R² + n_I²) 9.29e-41 (bound 1e-30)
+part 2: PASS  max j²|C|/(|p|ν) over ν = 3..400 = 1.0067538 at ν = 3, j = inf; region max 1.0067538 at s = 0.33333, u = 0.00000; ν = 3: 1.006100732 at j = 10⁴, 1.006753827 at j = ∞ (bound 1.1028; 0.3 s)
+part 3: PASS  cover 24: True (true required), cover 12: False (false required), rows of 47: 48 of 48 pass, famNu1.bad boxCtl: True, famNu.bad boxCtl: False (1.2 s)
+  Cg_zero_nu: true statement False, mutated statement true
+  Cg_ab: true statement False, mutated statement false
+  Cg_mul: true statement False, mutated statement false
+  norm_C_sq: true statement False, mutated statement false
+  C_zero_nu_le: true statement False, mutated statement false
+  hC_zero: true statement False, mutated statement false
+part 4: FAIL  25 of 31 mutated statements false at their points, each true statement holding
+ω = 3.82213589362; PRg(3, 1, 0) = -984, PIg(3, 2, 1) = -1872; ν = 3, j = 10⁴: j²|C|/ν = 1666.859285
+FAIL: 1 4
+
+real	1m5.221s
+user	1m0.856s
+sys	0m0.334s
+exit 1

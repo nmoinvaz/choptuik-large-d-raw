@@ -1,0 +1,79 @@
+scratch1135/route3c/T1.lean:10:64: error: unsolved goals
+nu : ℝ
+p : ℂ
+⊢ 4⁻¹ + 4⁻¹ = 2⁻¹
+scratch1135/route3c/T1.lean:68:2: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/route3c/T1.lean:73:37: error: unsolved goals
+j nu w : ℝ
+p : ℂ
+⊢ ↑j * ↑nu ^ 2 * I ^ 2 * p * 16 + ↑j * ↑nu ^ 2 * p * 16 - ↑j * ↑nu ^ 3 * I * p * ↑w * 76 -
+                                                  ↑j * ↑nu ^ 3 * I ^ 3 * p * ↑w * 76 -
+                                                ↑j * ↑nu ^ 4 * I ^ 2 * p * ↑w ^ 2 * 18 -
+                                              ↑j * ↑nu ^ 4 * p * ↑w ^ 2 * 18 +
+                                            ↑j * ↑nu ^ 5 * I * p * ↑w ^ 3 * 16 +
+                                          ↑j * ↑nu ^ 5 * I ^ 3 * p * ↑w ^ 3 * 16 -
+                                        ↑j ^ 2 * ↑nu ^ 2 * I ^ 2 * p * 80 -
+                                      ↑j ^ 2 * ↑nu ^ 2 * p * 80 +
+                                    ↑j ^ 2 * ↑nu ^ 3 * I * p * ↑w * 48 +
+                                  ↑j ^ 2 * ↑nu ^ 3 * I ^ 3 * p * ↑w * 48 +
+                                ↑j ^ 2 * ↑nu ^ 4 * I ^ 2 * p * ↑w ^ 2 * 48 +
+                              ↑j ^ 2 * ↑nu ^ 4 * p * ↑w ^ 2 * 48 +
+                            ↑j ^ 3 * ↑nu ^ 2 * I ^ 2 * p * 32 +
+                          ↑j ^ 3 * ↑nu ^ 2 * p * 32 +
+                        ↑j ^ 3 * ↑nu ^ 3 * I * p * ↑w * 48 +
+                      ↑j ^ 3 * ↑nu ^ 3 * I ^ 3 * p * ↑w * 48 +
+                    ↑j ^ 4 * ↑nu ^ 2 * I ^ 2 * p * 32 +
+                  ↑j ^ 4 * ↑nu ^ 2 * p * 32 +
+                ↑nu ^ 3 * I * p * ↑w * 12 +
+              ↑nu ^ 3 * I ^ 3 * p * ↑w * 12 -
+            ↑nu ^ 4 * I ^ 2 * p * ↑w ^ 2 * 5 -
+          ↑nu ^ 4 * p * ↑w ^ 2 * 5 -
+        ↑nu ^ 5 * I * p * ↑w ^ 3 * 3 -
+      ↑nu ^ 5 * I ^ 3 * p * ↑w ^ 3 * 3 =
+    ↑j * ↑nu ^ 2 * I ^ 2 * p * 16 - ↑j * ↑nu ^ 2 * I ^ 4 * p * ↑w ^ 2 * 8 + ↑j * ↑nu ^ 2 * p * 16 +
+                                                                            ↑j * ↑nu ^ 2 * p * ↑w ^ 2 * 8 -
+                                                                          ↑j * ↑nu ^ 3 * I * p * ↑w * 76 -
+                                                                        ↑j * ↑nu ^ 3 * I ^ 3 * p * ↑w * 76 -
+                                                                      ↑j * ↑nu ^ 4 * I ^ 2 * p * ↑w ^ 2 * 18 +
+                                                                    ↑j * ↑nu ^ 4 * I ^ 4 * p * ↑w ^ 2 * 28 -
+                                                                  ↑j * ↑nu ^ 4 * p * ↑w ^ 2 * 46 +
+                                                                ↑j * ↑nu ^ 5 * I * p * ↑w ^ 3 * 12 +
+                                                              ↑j * ↑nu ^ 5 * I ^ 3 * p * ↑w ^ 3 * 16 +
+                                                            ↑j * ↑nu ^ 5 * I ^ 5 * p * ↑w ^ 3 * 4 -
+                                                          ↑j ^ 2 * ↑nu ^ 2 * I ^ 2 * p * 80 -
+                                                        ↑j ^ 2 * ↑nu ^ 2 * p * 80 +
+                                                      ↑j ^ 2 * ↑nu ^ 3 * I * p * ↑w * 48 -
+                                                    ↑j ^ 2 * ↑nu ^ 3 * I * p * ↑w ^ 3 * 4 +
+                                                  ↑j ^ 2 * ↑nu ^ 3 * I ^ 3 * p * ↑w * 48 +
+                                                ↑j ^ 2 * ↑nu ^ 3 * I ^ 5 * p * ↑w ^ 3 * 4 +
+                                              ↑j ^ 2 * ↑nu ^ 4 * I ^ 2 * p * ↑w ^ 2 * 48 +
+                                            ↑j ^ 2 * ↑nu ^ 4 * I ^ 4 * p * ↑w ^ 2 * 24 +
+                                          ↑j ^ 2 * ↑nu ^ 4 * p * ↑w ^ 2 * 24 +
+                                        ↑j ^ 3 * ↑nu ^ 2 * I ^ 2 * p * 32 +
+                                      ↑j ^ 3 * ↑nu ^ 2 * I ^ 4 * p * ↑w ^ 2 * 8 +
+                                    ↑j ^ 3 * ↑nu ^ 2 * p * 32 -
+                                  ↑j ^ 3 * ↑nu ^ 2 * p * ↑w ^ 2 * 8 +
+                                ↑j ^ 3 * ↑nu ^ 3 * I * p * ↑w * 48 +
+                              ↑j ^ 3 * ↑nu ^ 3 * I ^ 3 * p * ↑w * 48 +
+                            ↑j ^ 4 * ↑nu ^ 2 * I ^ 2 * p * 32 +
+                          ↑j ^ 4 * ↑nu ^ 2 * p * 32 +
+                        ↑nu ^ 3 * I * p * ↑w * 12 +
+                      ↑nu ^ 3 * I ^ 3 * p * ↑w * 12 -
+                    ↑nu ^ 4 * I ^ 2 * p * ↑w ^ 2 * 5 -
+                  ↑nu ^ 4 * I ^ 4 * p * ↑w ^ 2 * 18 +
+                ↑nu ^ 4 * p * ↑w ^ 2 * 13 -
+              ↑nu ^ 5 * I * p * ↑w ^ 3 * 9 -
+            ↑nu ^ 5 * I ^ 3 * p * ↑w ^ 3 * 3 +
+          ↑nu ^ 5 * I ^ 5 * p * ↑w ^ 3 * 6 +
+        ↑nu ^ 6 * I ^ 4 * p * ↑w ^ 4 * 2 -
+      ↑nu ^ 6 * p * ↑w ^ 4 * 2
+LEAN_NUM_THREADS=2 nice -n 10 lake env lean scratch1135/route3c/T1.lean  10.94s user 14.11s system 39% cpu 1:04.06 total
