@@ -48,3 +48,26 @@ g = max |dχ(0)/dt| / A over the central samples.
    eps > 0. That control was therefore eps 0, and it met its bar > 0 only through v1's artifacts and, at D 4, a
    rounding value of 1.47e-12 (`runs/spec_planted.csv`). `spec_op.py` now forms A(0) − K with K = A(eps) − A(0), and
    checks max Re λ > 1, which rounding cannot meet.
+
+## Stage 1b: the guard in double-double (`stage1b/`)
+
+Gate written first: https://github.com/nmoinvaz/choptuik-large-d/issues/1156#issuecomment-7362224141. The instrument
+is `solver/matter/ell_vac_dd.py` of the code repository's branch `wip/i1156-ellcollapse` (commit f6945e94, sha256
+87273c34557d263c…; copied to `stage1b/code/`): the linear l = 0 vacuum system of `ell_collapse.py` with every operation
+in double-double, its setup in decimal at 60 digits, and `--f64` as the same operations rounded to float64.
+
+| path | what |
+|---|---|
+| `stage1b/code/stage1b.sh` | the runs; `stage1b/runs/stage1b.out` holds each run's exit code |
+| `stage1b/runs/{dd,f64}_D<D>_dx<dx>.json`, `_central.npy`, `.log` | one evolution each (`ell_vac_dd.py run`) |
+| `stage1b/runs/main_D4_dx4e-4.*`, `main_D14_dx4e-4.*` | main's code through stage 1's `vac_run.py`, for A_b |
+| `stage1b/runs/selftest.log`, `selftest_mutate.log` | P_b and its control |
+| `stage1b/runs/pilot/` | the 1000-step timing pilot at D 30.068824, dx 1e-4 |
+| `stage1b/code/stage1b_summary.py` | `summary/gate_1b.csv`, `checks_1b.csv`; `summary.log` (exit 0), `summary_mutate.log` (`--mutate`, exit 1) |
+| `stage1b/code/convergence_1b.py` | `summary/convergence_1b.csv` (differences, observed order, Richardson estimate), `summary/late_1b.csv` (late rate of the central signal) |
+| `stage1b/code/plot_1b.py` | `graphs/refine_1b.svg`, `graphs/refine_1b_dd.svg` |
+
+Discrepancy 3: stage 1's D 60 eigenvalue (max Re λ 26.9 at dx 4e-4, 72.7 at 2e-4, predicting growth by about 10⁸¹
+over t = 7) does not show in the double-double evolution, whose central signal decays at late times (rate −2.13 and
+−2.15, `stage1b/summary/late_1b.csv`) and stays finite. That eigenvalue is *inferred* to be an artifact of the
+eigensolver on a strongly non-normal matrix.

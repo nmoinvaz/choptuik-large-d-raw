@@ -1,0 +1,18 @@
+{'arithmetic': 'dd', 'D': 30.068824, 'g_dx4e-4': '2.437935e+03', 'g_dx2e-4': '2.600965e+03', 'ratio_dx2e-4': '1.066872e+00', 'status_dx2e-4': 0, 'g_dx1e-4': '2.643763e+03', 'ratio_dx1e-4': '1.084427e+00', 'status_dx1e-4': 0, 'result': 'PASS'}
+{'arithmetic': 'dd', 'D': 40.020065, 'g_dx4e-4': '7.148501e+03', 'g_dx2e-4': '8.023926e+03', 'ratio_dx2e-4': '1.122463e+00', 'status_dx2e-4': 0, 'g_dx1e-4': '8.262778e+03', 'ratio_dx1e-4': '1.155876e+00', 'status_dx1e-4': 0, 'result': 'FAIL'}
+{'arithmetic': 'dd', 'D': 60.001952, 'g_dx4e-4': '3.455592e+04', 'g_dx2e-4': '4.542035e+04', 'ratio_dx2e-4': '1.314401e+00', 'status_dx2e-4': 0, 'g_dx1e-4': '', 'ratio_dx1e-4': '', 'result': 'FAIL'}
+{'arithmetic': 'f64', 'D': 30.068824, 'g_dx4e-4': '2.538013e+03', 'g_dx2e-4': '1.756628e+06', 'ratio_dx2e-4': '6.921275e+02', 'status_dx2e-4': 0, 'g_dx1e-4': '1.198054e+12', 'ratio_dx1e-4': '4.720441e+08', 'status_dx1e-4': 0, 'result': 'FAIL'}
+{'arithmetic': 'f64', 'D': 40.020065, 'g_dx4e-4': '7.594726e+05', 'g_dx2e-4': '3.846467e+14', 'ratio_dx2e-4': '5.064655e+08', 'status_dx2e-4': 0, 'g_dx1e-4': '', 'ratio_dx1e-4': '', 'result': 'FAIL'}
+{'arithmetic': 'f64', 'D': 60.001952, 'g_dx4e-4': '', 'g_dx2e-4': '', 'ratio_dx2e-4': '', 'g_dx1e-4': '', 'ratio_dx1e-4': '', 'result': 'incomplete'}
+{'check': 'P_b', 'what': 'dd arithmetic against decimal, relative error < 1e-30; mutation must fail', 'value': 'worst 2.85e-32; mutated 1.10e-16', 'ok': True}
+{'check': 'A_b', 'what': "dd g at D 4.0, dx 4e-4 within 1e-3 of main's 6.458781462", 'value': '6.458781462 (dev 7.90e-13)', 'ok': True}
+{'check': 'A_b', 'what': "f64 g at D 4.0, dx 4e-4 within 1e-3 of main's 6.458781462", 'value': '6.458781462 (dev 7.63e-13)', 'ok': True}
+{'check': 'A_b', 'what': "dd g at D 14.0, dx 4e-4 within 1e-3 of main's 184.5329058", 'value': '184.5329113 (dev 2.93e-08)', 'ok': True}
+{'check': 'A_b', 'what': "f64 g at D 14.0, dx 4e-4 within 1e-3 of main's 184.5329058", 'value': '184.5329147 (dev 4.82e-08)', 'ok': True}
+{'check': 'A_b', 'what': "dd g at D 20.043653, dx 4e-4 within 1e-3 of main's 569.1368222", 'value': '569.1545809 (dev 3.12e-05)', 'ok': True}
+{'check': 'A_b', 'what': "f64 g at D 20.043653, dx 4e-4 within 1e-3 of main's 569.1368222", 'value': '569.1600782 (dev 4.09e-05)', 'ok': True}
+{'check': 'C_b', 'what': 'f64 fails G_b at D 30.068824, dx 2e-4 (ratio to dx 4e-4 outside 0.9-1.1)', 'value': 'ratio 692.1', 'ok': True}
+G_b (dd) at D 30.068824: PASS
+G_b (dd) at D 40.020065: FAIL
+instrument checks PASS 
+exit 0

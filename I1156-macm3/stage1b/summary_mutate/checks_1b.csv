@@ -1,0 +1,9 @@
+check,what,value,ok
+P_b,"dd arithmetic against decimal, relative error < 1e-30; mutation must fail",worst 2.85e-32; mutated 1.10e-16,True
+A_b,"dd g at D 4.0, dx 4e-4 within 1e-3 of main's 6.458781462",6.458781462 (dev 7.90e-13),True
+A_b,"f64 g at D 4.0, dx 4e-4 within 1e-3 of main's 6.458781462",6.458781462 (dev 7.63e-13),True
+A_b,"dd g at D 14.0, dx 4e-4 within 1e-3 of main's 184.5329058",184.5329113 (dev 2.93e-08),True
+A_b,"f64 g at D 14.0, dx 4e-4 within 1e-3 of main's 184.5329058",184.5329147 (dev 4.82e-08),True
+A_b,"dd g at D 20.043653, dx 4e-4 within 1e-3 of main's 569.1368222",569.1545809 (dev 3.12e-05),True
+A_b,"f64 g at D 20.043653, dx 4e-4 within 1e-3 of main's 569.1368222",569.1600782 (dev 4.09e-05),True
+C_b,"f64 fails G_b at D 30.068824, dx 2e-4 (ratio to dx 4e-4 outside 0.9-1.1)",ratio 1.025,False
