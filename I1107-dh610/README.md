@@ -49,3 +49,38 @@ control, and the march on to −0.065 with the turn (`fix2`). Logs `neg16j11.log
 - The probes in `I1107-mac/README.md` (step3) show that from n = −124 to n = −72 the solutions form a family of 12
   dimensions in double-double, along which Δ moves freely. These marches' Δ is therefore set by their predictor, and
   they are not runs of record for bars 4–6.
+
+### step3/pin/: Δ pinned to #1098's series across the family (`hp/i1107/negn_pin.py`, amendments 4 and 5)
+
+Δ on this stretch is #1098's series (`real_D16x.json`, a_0 … a_13 in e), an input: nothing here is a result about Δ.
+The outputs are where Δ becomes visible and the states there. Each pinned solve is a row of a CSV (n, rDF, rD, max|F|,
+the pinned Δ). `checkA/` holds the e > 0 solve (D 125, from `step2/hp16j11`) and `checkB/` the jP 11 family state at
+n −72.3 (from `step3/neg16j11`).
+
+`run_pin.sh` (code f6628537; jP 9 restarted by `run_pin9.sh`, 1296cd34, and `run_pin9b.sh`, 9f1092b7; units stopped
+21:19 UTC): the bar on rD, read off the difference Jacobian (step 1e-8). `checks.csv`, `checks.log`, `pin16j11/pin.csv`.
+
+| point | e | n | max\|F\| | rD | visible |
+|---|---|---|---|---|---|
+| checkA, Δ + 1e-8 (must pass) | 0.00813 | 123.0 | 7.0e-14 | 1.0e-5 | yes (exit 0) |
+| checkB, Δ + 1e-4 (must fail) | −0.01384 | −72.3 | 2.6e-29 | 3.6e-16 | no (exit 1) |
+| jP 11 pin 1 | −0.01634 | −61.2 | 4.0e-24 | 9.2e-16 | no |
+| jP 11 pin 2 (rejected) | −0.01890 | −52.9 | 1.2e-19 | 4.2e-16 | no |
+
+At n −52.9 the residual stopped above the 1e-20 acceptance while rD stayed at the Jacobian's floor: the residual sees a
+selection that rD cannot resolve. jP 9 did not leave n −72.3: its linear predictor through the drifted free states
+`fix1_0003` and `fix1_0004` started at max|F| 0.027 (`pin16j9.log`). `dgap.py` → `dgap.txt`: Δ − series at the start
+states (+5.4e-4 jP 11 and +5.2e-4 jP 9 at n −72.3, +1.9e-4 jP 9 at −84.2), and max|F| 1.2e-4 with Δ set to the series.
+
+`run_pin2.sh` (code f764382a, unit `i1107-pin2`, from 21:26 UTC): the bar on rDF, Δ's gain measured from the residual
+(the pinned solve repeated at Δ ± 1e-8, max|F(+) − F(−)|/2e-8), visible at rDF ≥ 1e-12. `checks2.csv`, `checks2.log`.
+
+| point | e | n | max\|F\| | rDF | rD | visible |
+|---|---|---|---|---|---|---|
+| checkA, Δ + 1e-8 (must pass) | 0.00813 | 123.0 | 7.0e-14 | 7.0e-6 | 1.0e-5 | yes (exit 0) |
+| checkB, Δ + 1e-4 (must fail) | −0.01384 | −72.3 | 2.6e-29 | 1.5e-19 | 3.6e-16 | no (exit 1) |
+| jP 11 pin 1, Δ = series | −0.01634 | −61.2 | 4.0e-24 | 1.4e-19 | 9.2e-16 | no (exit 1) |
+
+At n −61.2 rDF is at its resolution, as at the family state: the residual of 4.0e-24 there comes from the held weak
+coordinates other than Δ. The marches (`pinb`) start from one state each: jP 11 from `pin_0001` (n −61.2), jP 9 from
+`start_0004` (a copy of `fix1_0004`, n −72.3); records `pin16j{11,9}/pinb.csv`, logs `pin16j{11,9}b.log`.

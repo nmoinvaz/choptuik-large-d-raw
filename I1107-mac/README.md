@@ -148,3 +148,10 @@ With the mid coefficients, e* moves from −0.0515 (k 4) to −0.0547 (k 13) and
 the ± range sets agree with them to k 10 and scatter from k 11 on, where range_k/|a_k| is 1% (k 11) to 31% (k 13). The spread is
 over fit choices, not an error bar. The planted checks: a fold (1 + e/0.055)^½ is recovered exactly
 (`planted_fold.txt`, exit 0), and the same series judged against α = −1 fails (`planted_fold_as_pole.txt`, exit 1).
+
+### step3/graphs/
+
+- `pin_rdf.svg`: rDF (Δ's gain on the residual) and max|F| against n on the pinned marches, accepted points only, with
+  the visibility bar 1e-12 and jP 11's first visible point (n −39.76) marked. Drawn on the Mac by
+  `hp/i1107/plot_pin.py I1107-dh610/step3/pin -o pin_rdf.svg` (code 9640248a) from dh610's CSVs as of 23:25 UTC
+  (`checks3.csv`, `pin16j11/pinc.csv`, `pin16j9/pind.csv`).
