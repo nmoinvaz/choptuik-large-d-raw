@@ -1,0 +1,71 @@
+basin realstart measure start 2026-12-02 09:45:35; kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']}; python-flint 0.9.0; D1000_zJ0.5.npz: D 1000.0 N 499 M 48 kfreeze 31 kc 240; full system ks 1517 a 8.0; args /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/realstart/D1000_rerun_zJ0.5.npz /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/realstart/G1_zJ0.5.npz /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/realstart/G1f_zJ0.5.npz /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/realstart/G2_zJ0.5.npz --json=realstart/measure.json
+K: 289x289 at 640 bits (J 8 parts + B in 49 columns); max|K K^-1 - I| 1.35e-155; Delta gain 2.2732e+30; 2 s
+V: n 24, sigma_n 5.2229e-28, sigma_n+1 2.5053e-23; |w|^2 1.4449503118201e-09 against the run's 1.4449503118201e-09 (rel 0.0e+00): same V; |w| 3.8013e-05; 26 s
+D1000_rerun_zJ0.5: z - z0 zero in every entry: PASS
+G1_zJ0.5: |a| 2.7091e-09, max_k |a_k| 1.9955e-09 (k 22), w.a +7.979819e-14; bar max|a_k| <= 3e-20 and |w.a| <= 1e-25: NOT MET
+    p1   : max|z - z0| 4.877e-08; its max_k |a_k| 1.890e-09; its w.a +7.137e-14
+    c0   : max|z - z0| 2.655e-08; its max_k |a_k| 2.799e-11; its w.a -2.732e-16
+    p    : max|z - z0| 4.334e-08; its max_k |a_k| 1.010e-10; its w.a +4.104e-15
+    m    : max|z - z0| 4.358e-08; its max_k |a_k| 1.010e-10; its w.a +4.102e-15
+    c    : max|z - z0| 2.241e-08; its max_k |a_k| 3.808e-12; its w.a +1.480e-16
+    mh   : max|z - z0| 3.448e-07; its max_k |a_k| 6.719e-11; its w.a -2.394e-15
+    Delta: max|z - z0| 1.897e-06; its max_k |a_k| 7.063e-11; its w.a +2.741e-15
+G1_zJ0.5, Delta := Delta0 + 1e-17: |a| 2.6537e-09, max_k |a_k| 1.9822e-09 (k 22), w.a +7.705745e-14; bar max|a_k| <= 3e-20 and |w.a| <= 1e-25: NOT MET
+    p1   : max|z - z0| 4.877e-08; its max_k |a_k| 1.890e-09; its w.a +7.137e-14
+    c0   : max|z - z0| 2.655e-08; its max_k |a_k| 2.799e-11; its w.a -2.732e-16
+    p    : max|z - z0| 4.334e-08; its max_k |a_k| 1.010e-10; its w.a +4.104e-15
+    m    : max|z - z0| 4.358e-08; its max_k |a_k| 1.010e-10; its w.a +4.102e-15
+    c    : max|z - z0| 2.241e-08; its max_k |a_k| 3.808e-12; its w.a +1.480e-16
+    mh   : max|z - z0| 3.448e-07; its max_k |a_k| 6.719e-11; its w.a -2.394e-15
+    Delta: max|z - z0| 1.000e-17; its max_k |a_k| 3.724e-22; its w.a +1.445e-26
+G1f_zJ0.5: |a| 2.7091e-09, max_k |a_k| 1.9955e-09 (k 22), w.a +7.979819e-14; bar max|a_k| <= 3e-20 and |w.a| <= 1e-25: NOT MET
+    p1   : max|z - z0| 4.877e-08; its max_k |a_k| 1.890e-09; its w.a +7.137e-14
+    c0   : max|z - z0| 2.655e-08; its max_k |a_k| 2.799e-11; its w.a -2.732e-16
+    p    : max|z - z0| 4.334e-08; its max_k |a_k| 1.010e-10; its w.a +4.104e-15
+    m    : max|z - z0| 4.358e-08; its max_k |a_k| 1.010e-10; its w.a +4.102e-15
+    c    : max|z - z0| 2.241e-08; its max_k |a_k| 3.808e-12; its w.a +1.480e-16
+    mh   : max|z - z0| 3.448e-07; its max_k |a_k| 6.719e-11; its w.a -2.394e-15
+    Delta: max|z - z0| 1.897e-06; its max_k |a_k| 7.063e-11; its w.a +2.741e-15
+G1f_zJ0.5, Delta := Delta0 + 1e-17: |a| 2.6537e-09, max_k |a_k| 1.9822e-09 (k 22), w.a +7.705745e-14; bar max|a_k| <= 3e-20 and |w.a| <= 1e-25: NOT MET
+    p1   : max|z - z0| 4.877e-08; its max_k |a_k| 1.890e-09; its w.a +7.137e-14
+    c0   : max|z - z0| 2.655e-08; its max_k |a_k| 2.799e-11; its w.a -2.732e-16
+    p    : max|z - z0| 4.334e-08; its max_k |a_k| 1.010e-10; its w.a +4.104e-15
+    m    : max|z - z0| 4.358e-08; its max_k |a_k| 1.010e-10; its w.a +4.102e-15
+    c    : max|z - z0| 2.241e-08; its max_k |a_k| 3.808e-12; its w.a +1.480e-16
+    mh   : max|z - z0| 3.448e-07; its max_k |a_k| 6.719e-11; its w.a -2.394e-15
+    Delta: max|z - z0| 1.000e-17; its max_k |a_k| 3.724e-22; its w.a +1.445e-26
+G2_zJ0.5: |a| 2.6201e-11, max_k |a_k| 2.0181e-11 (k 22), w.a -6.848637e-16; bar max|a_k| <= 3e-20 and |w.a| <= 1e-25: NOT MET
+    p1   : max|z - z0| 4.782e-10; its max_k |a_k| 2.149e-11; its w.a -7.675e-16
+    c0   : max|z - z0| 2.337e-10; its max_k |a_k| 1.699e-13; its w.a -6.353e-18
+    p    : max|z - z0| 1.917e-10; its max_k |a_k| 1.142e-12; its w.a +4.579e-17
+    m    : max|z - z0| 1.924e-10; its max_k |a_k| 1.141e-12; its w.a +4.574e-17
+    c    : max|z - z0| 1.972e-10; its max_k |a_k| 4.133e-14; its w.a +6.779e-19
+    mh   : max|z - z0| 3.045e-09; its max_k |a_k| 5.373e-13; its w.a -1.649e-17
+    Delta: max|z - z0| 9.156e-09; its max_k |a_k| 3.410e-13; its w.a +1.323e-17
+G2_zJ0.5, Delta := Delta0 + 1e-17: |a| 2.6441e-11, max_k |a_k| 2.0246e-11 (k 22), w.a -6.980937e-16; bar max|a_k| <= 3e-20 and |w.a| <= 1e-25: NOT MET
+    p1   : max|z - z0| 4.782e-10; its max_k |a_k| 2.149e-11; its w.a -7.675e-16
+    c0   : max|z - z0| 2.337e-10; its max_k |a_k| 1.699e-13; its w.a -6.353e-18
+    p    : max|z - z0| 1.917e-10; its max_k |a_k| 1.142e-12; its w.a +4.579e-17
+    m    : max|z - z0| 1.924e-10; its max_k |a_k| 1.141e-12; its w.a +4.574e-17
+    c    : max|z - z0| 1.972e-10; its max_k |a_k| 4.133e-14; its w.a +6.779e-19
+    mh   : max|z - z0| 3.045e-09; its max_k |a_k| 5.373e-13; its w.a -1.649e-17
+    Delta: max|z - z0| 1.000e-17; its max_k |a_k| 3.724e-22; its w.a +1.445e-26
+C1, z0 + 1e-17 e_D: |a| 3.8013e-22, max_k |a_k| 3.7239e-22 (k 23), w.a +1.444950e-26; bar max|a_k| <= 3e-20 and |w.a| <= 1e-25: MET
+    p1   : max|z - z0| 0.000e+00; its max_k |a_k| 0.000e+00; its w.a +0.000e+00
+    c0   : max|z - z0| 0.000e+00; its max_k |a_k| 0.000e+00; its w.a +0.000e+00
+    p    : max|z - z0| 0.000e+00; its max_k |a_k| 0.000e+00; its w.a +0.000e+00
+    m    : max|z - z0| 0.000e+00; its max_k |a_k| 0.000e+00; its w.a +0.000e+00
+    c    : max|z - z0| 0.000e+00; its max_k |a_k| 0.000e+00; its w.a +0.000e+00
+    mh   : max|z - z0| 0.000e+00; its max_k |a_k| 0.000e+00; its w.a +0.000e+00
+    Delta: max|z - z0| 1.000e-17; its max_k |a_k| 3.724e-22; its w.a +1.445e-26
+C1: w.a 1.444950311820e-26 against the run's last Delta - Delta0 1.444950331905e-26, rel 1.39e-08 (<= 1e-3): PASS
+C2, z0 + 1e-18 v_23 (|w_23| 3.724e-05): |a| 1.0000e-18, max_k |a_k| 1.0000e-18 (k 23), w.a +3.723935e-23; bar max|a_k| <= 3e-20 and |w.a| <= 1e-25: NOT MET
+    p1   : max|z - z0| 1.498e-19; its max_k |a_k| 5.374e-19; its w.a +2.001e-23
+    c0   : max|z - z0| 1.771e-20; its max_k |a_k| 4.446e-21; its w.a +1.643e-25
+    p    : max|z - z0| 7.871e-20; its max_k |a_k| 1.477e-19; its w.a +5.499e-24
+    m    : max|z - z0| 7.846e-20; its max_k |a_k| 1.475e-19; its w.a +5.493e-24
+    c    : max|z - z0| 7.520e-21; its max_k |a_k| 8.017e-22; its w.a +2.965e-26
+    mh   : max|z - z0| 8.276e-20; its max_k |a_k| 1.622e-19; its w.a +6.043e-24
+    Delta: max|z - z0| 3.724e-23; its max_k |a_k| 1.387e-27; its w.a +5.381e-32
+C2: must fail the bar in both parts: fired (bar not met)
+realstart measure: checks and controls OK; 28 s; rc 0; 2026-12-02 09:46:02

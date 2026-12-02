@@ -3128,3 +3128,110 @@ at 09:31 (3435 s, 33 F): at it 0, with a random V, gain_P is 5.283e37 and the fu
 at D 1e3 with its control failing. Under the stopping rule (06:11) the fast method passes on planted truth. The
 real-data caveat stands: the 24 frozen coordinates must start within about 3e-20 of z*'s. The queue continues as
 written (n 22 and its control, `chord_h1e-17_bar0`, `chord_h1e-17_f2`, the two Newton runs).
+
+### The real start's frozen coordinates (criteria written 2026-12-02 09:43 UTC, before any run)
+
+t5 (after accepting configuration 4b): the real-data caveat decides, so measure it at D 1e3 before the n 22 and n 20
+reruns. `chord_h1e-17_n22_f2` (jobZ8) and `chord_h1e-17_bar0` (jobZ1) were already running and keep their lanes; this
+measurement is light (minutes, nice 15).
+
+- z*: the planted fixed point z0 = `start/D1000_zJ0.5.npz`, as in configuration 4b. It is D 1000's ladder record
+  (`states/D1000.npz`, raw I1098-mac-a/ladder_records/D1000/release_ls_h31_D1000.0000.npz, blob 03758472) carried to
+  x_J = 1/√2 by `join_start.py`.
+- Starts, built without D 1000's state: the ladder's guess, form_s.py jump's fit in 1/n of form S states in its
+  `scale_s` scaling (p1, p, m, m_h times √n; c0 and c as (v − 1) n; Delta as is), evaluated at D 1000. The sources are
+  the ladder records below D 1000 in raw I1098-mac-a/ladder_records (`realstart/src/`, blobs checked against
+  origin/main). Each guess goes to x_J = 1/√2 by `join_start.py`, with the options that made z0.
+  - G1: degree 1 from D 747 and D 896, ladder_point2.sh's two-state jump guess. The fit is at 1024 bits from all eight
+    parts.
+  - G1f: the same fit in float64 from the first two parts with np.polyfit, form_s.py jump's own arithmetic.
+  - G2: degree 2 from D 622, 747 and 896. far_point's patch fits degree 3 to four M 48 states, but only these three
+    M 48 records lie below D 1000 (D 519 and 432 are M 32).
+  - Each start is also measured with its Delta replaced by Delta0 + 1e-17, the ladder Delta fit's accuracy (t5,
+    00:43). That separates the state's own error from Delta's.
+- V and w: configuration 4b's. `fz.ritz` with k 28 on `s2/K_D1000.npz`'s inverse, the vectors with sigma below
+  1.144e-25. n must be 24, and ‖w‖² must equal the run's vDelta2 (1.4449503118201e-9) to 1e-10 relative. w = Vᵀe_Δ.
+- Reported per start: a = Vᵀ(z_start − z*) at 1024 bits, ‖a‖, max_k |a_k| and its k, the predicted Delta error w·a,
+  each group's share (p1, c0, p, m, c, m_h, Delta) of a and of w·a, and max|z_start − z*| per group.
+- Why w·a: the chord keeps Vᵀz fixed (Vᵀd = 0), and its fixed point solves (I − UUᵀ)F_p = 0 with U = orth(KV). To
+  first order that is z − z* = VVᵀ(z_start − z*), so Delta − Delta* = w·a.
+- Bar (t5): max_k |a_k| ≤ 3e-20 and |w·a| ≤ 1e-25. A discrepancy, recorded before the run: 3e-20 came from my
+  n 22 estimate (|w| 3.0e-6). At n 24, ‖w‖ is 3.80e-5, so a of 3e-20 along w gives 1.1e-24 in Delta. The Delta bar
+  decides; the frozen bar consistent with it along w is 1e-25/‖w‖ = 2.6e-21.
+- Check: z0 rebuilt now from `states/D1000.npz` by `join_start.py` equals `start/D1000_zJ0.5.npz` in all eight parts
+  (a = 0 exactly).
+- Controls (t5), through the same code: (C1) z* + 1e-17 e_Δ must give w·a equal to the run's final Delta − Delta0,
+  1.444950331905397e-26, to 1e-3 relative; (C2) z* + 1e-18 v_j, with j the k of the largest |w_k|, must fail the bar
+  in both parts. A failed check or control stops the work.
+- If a start meets the bar, configuration 4b runs from it (`freeze.py chord`, n 24, bars (i)–(iii), the two-cut floor
+  rule), with a start-file option added to freeze.py and checked before it runs.
+- Script: `realstart.py` (modes fit and measure); logs and starts in `planted/realstart/`.
+
+### join_start's step doubling on the guesses (criteria written 2026-12-02 09:48 UTC, before the runs)
+
+jobZ10's measurement gave the bar NOT MET for every guess, with its checks and controls OK. But `join_start.py`'s own
+criterion, written for on-solution states, failed on each guess (rc 1): its 4-step and 8-step paths from x_l = 0.7 to
+x_J differ by 1.57e-24 (G1, G1f) and 2.38e-28 (G2) relative in p, against ≤ 1e-60; z0's rebuild passed (7.90e-77).
+The file is saved before that exit, and the measurement used it. A failed check stops the work until its cause is
+known, so this is tested before anything is posted.
+
+- Hypothesis: the guess is off the solution. Its residual (centre block 4.7e-8 for G1, 3.3e-10 for G2) excites the
+  path's fast modes, and an order-36 Taylor step of h = 1 (n = 4 steps) truncates them at that level. Then the
+  difference is the path's truncation error, and it moves a far less than |a| (2.7e-9, 2.6e-11).
+- Test: `join_start.py` with `--h=0.5` (n 8 against 16) on guess_G1 and guess_G2, the other options as in jobZ10,
+  to `realstart/G1h05_zJ0.5.npz` and `G2h05_zJ0.5.npz`; then `realstart_h.py` computes a for both step sizes.
+- Pass (both guesses): (1) the step-doubling difference in p falls at least 1e6× from h 1 to h 0.5 (an order-36
+  truncation error falls about 2³⁶ = 6.9e10×; a cause that does not depend on the step would not fall); (2)
+  max_k |a_k(h 0.5) − a_k(h 1)| ≤ 1e-6 · max_k |a_k(h 1)|, and |w·a(h 0.5) − w·a(h 1)| ≤ 1e-6 · |w·a(h 1)|. Then the
+  bar's verdict does not depend on the path's step, and the 1e-60 criterion is the wrong bar for an off-solution
+  start; it stays as written for on-solution states.
+- Controls, through the same code: (C3) G1 at h 0.5 against G2 at h 1 must fail (2); (C4) the h 1 log read against
+  itself must fail (1).
+- If (1) or (2) fails, the cause is unknown and the real-start result is not posted until it is.
+
+### The real start's result (written 2026-12-02 09:51 UTC)
+
+**At D 1e3 the ladder's guess puts the 24 frozen coordinates 2.0e-11 (degree 2) to 2.0e-9 (degree 1) from z*'s,
+9–11 decades outside the 3e-20 bar. To first order, configuration 4b's chord from it would stop with Delta off by
+about 7e-16 (degree 2) or 8e-14 (degree 1).** The bar is not met, so step 4 (configuration 4b from the real start) does not run.
+Checks and controls pass (`realstart/measure.log`, rc 0).
+
+| Start | Delta error of the guess | max_k \|a_k\| (k) | ‖a‖ | w·a | with Delta := Delta0 + 1e-17: max_k \|a_k\|, w·a |
+|---|---|---|---|---|---|
+| G1 (degree 1, D 747/896, 1024 bits) | 1.90e-6 | 1.9955e-9 (22) | 2.709e-9 | +7.980e-14 | 1.982e-9, +7.706e-14 |
+| G1f (the same in float64) | 1.90e-6 | 1.9955e-9 (22) | 2.709e-9 | +7.980e-14 | 1.982e-9, +7.706e-14 |
+| G2 (degree 2, D 622/747/896) | 9.16e-9 | 2.0181e-11 (22) | 2.620e-11 | −6.849e-16 | 2.025e-11, −6.981e-16 |
+| C1, z* + 1e-17 e_Δ (control) | 1e-17 | 3.724e-22 (23) | 3.801e-22 | +1.444950e-26 | rel 1.39e-8 to the run's 1.444950e-26: PASS |
+| C2, z* + 1e-18 v_23 (control) | 0 | 1.0e-18 (23) | 1.0e-18 | +3.724e-23 | fails both parts: fired |
+
+- V is configuration 4b's: n 24, ‖w‖² 1.4449503118201e-9, relative 0 to the run's. z0's rebuild gives z − z0 = 0
+  in every entry.
+- p1 carries the error: its share of w·a is +7.14e-14 of +7.98e-14 (G1) and −7.68e-16 of −6.85e-16 (G2). Replacing
+  Delta by Delta0 + 1e-17 changes w·a by 3% (G1) and 2% (G2): the state's own error decides, not Delta's.
+- Per vector (`realstart_avec.py`, `realstart/avec.log`, its check against measure.json relative 0, its control
+  fired): the pair k 22–23 (σ 5.22e-28) gives −6.99e-16 of G2's w·a, the pair k 20–21 (σ 1.00e-32) +1.38e-17, and
+  k 0–19 (σ 4.0e-39 to 8.7e-36) together +2.86e-19 (`realstart_sums.py`, `realstart/sums.log`). Even with the top four
+  known exactly, the other 20 would leave Delta 2.9e6 times the 1e-25 bar.
+- Degree 1 to degree 2 gained 99× in max |a_k|. The 3e-20 bar is 9 decades further, and only three M 48 records lie
+  below D 1000 (D 519 and 432 are M 32).
+- The guess against the D 1000 record: max |guess − record| over p1 4.9e-8 (G1), 4.8e-10 (G2); over m_h 3.4e-7,
+  3.0e-9; Delta 1.9e-6, 9.2e-9 (`realstart/fit_G*.log`).
+
+join_start's step doubling (criteria above): the cause is the path's truncation, and it does not touch a.
+
+| Guess | step doubling in p, h 1 (4/8) | h 0.5 (8/16) | falls | max_k \|Δa_k\| / max_k \|a_k\| | Δ(w·a) / \|w·a\| |
+|---|---|---|---|---|---|
+| G1 | 1.570e-24 | 1.310e-35 | 1.20e11 (≥ 1e6: PASS) | 8.5e-30 (≤ 1e-6: PASS) | 7.4e-30 |
+| G2 | 2.380e-28 | 1.890e-39 | 1.26e11 (PASS) | 3.4e-32 (PASS) | 2.3e-32 |
+
+The fall is about 2³⁷ = 1.37e11, an order-36 Taylor step's truncation. Controls C3 (G1 at h 0.5 against G2 at h 1,
+relative 99.9) and C4 (the h 1 log against itself, 1.0×) fired. `realstart_h.py`, `realstart/realstart_h.log`, rc 0.
+The 1e-60 criterion stays as written for on-solution states. On a guess, the 1e-60 bar is not the relevant check.
+
+Discrepancies:
+- The bar: 3e-20 against the 2.6e-21 consistent with 1e-25 along w at n 24 (recorded before the run). Neither changes
+  the verdict.
+- `join_start.py` exited 1 on G1, G1f and G2 (and at h 0.5) by its 1e-60 criterion; the cause is above.
+- G1f's phase row is −3.465e-17 against G1's 7.8e-92: the float64 fit breaks the phase condition at double rounding.
+  Its a equals G1's to every digit printed.
+- `chord_h1e-17_n22_f2` (jobZ8) and `chord_h1e-17_bar0` (jobZ1) ran beside this light measurement.

@@ -1,0 +1,11 @@
+basin realstart_h start 2026-12-02 09:49:44; kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']}; python-flint 0.9.0; D1000_zJ0.5.npz: D 1000.0 N 499 M 48 kfreeze 31 kc 240; full system ks 1517 a 8.0; args 
+K: 289x289 at 640 bits (J 8 parts + B in 49 columns); max|K K^-1 - I| 1.35e-155; Delta gain 2.2732e+30; 2 s
+V: n 24, |w|^2 1.4449503118201e-09; 21 s
+G1: step doubling in p, 4 against 8 steps 1.570e-24; 8 against 16 steps 1.310e-35; falls 1.198e+11x (>= 1e+06): PASS
+G1: h 1 against h 0.5: max|a| 1.995478e-09 -> 1.995478e-09; max_k |a_k diff| 1.699e-38 (rel 8.51e-30); w.a +7.9798187694e-14 -> +7.9798187694e-14 (rel 7.39e-30); bar 1e-06: PASS
+G2: step doubling in p, 4 against 8 steps 2.380e-28; 8 against 16 steps 1.890e-39; falls 1.259e+11x (>= 1e+06): PASS
+G2: h 1 against h 0.5: max|a| 2.018150e-11 -> 2.018150e-11; max_k |a_k diff| 6.946e-43 (rel 3.44e-32); w.a -6.8486366780e-16 -> -6.8486366780e-16 (rel 2.34e-32); bar 1e-06: PASS
+C3, G1 at h 0.5 against G2 at h 1: max|a| 2.018150e-11 -> 1.995478e-09; max_k |a_k diff| 2.016e-09 (rel 9.99e+01); w.a -6.8486366780e-16 -> +7.9798187694e-14 (rel 1.18e+02); bar 1e-06: FAIL
+C3: must fail (2): fired
+C4, /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/realstart/join_G1.log against itself: falls 1.0x: fired
+realstart_h: every pair passes, controls fired; 21 s; rc 0; 2026-12-02 09:50:05
