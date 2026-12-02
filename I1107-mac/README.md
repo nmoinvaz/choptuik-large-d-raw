@@ -121,3 +121,22 @@ Along a weak vector the chord returns to the residual floor with Δ moved by ε 
 dimensions (= nP for jP 11) in double-double, at least 1e-3 wide in Δ. Along the strong vector the chord undoes the
 displacement. So at n = −72 the discretized problem does not determine Δ, and the marches' departure from #1098's
 series (5e-4 at n = −72, the same for jP 11 and jP 9) is motion along this family, set by the predictor.
+
+`j9fix4.log`: the jP 9 march's point at n = −72.3 (nz 59, nP 10): 10 singular values at the floor (9 × 2.6e-16 and
+6.6e-17 at step 1e-10; 5.7e-18 to 2.1e-16 at 1e-8) and 6 at 1.4e-4 to 3.7e-4. The null count is nP in both
+truncations.
+
+`pinpilot/` (`pin_pilot.py`, the second pilot's; the first read three return values): `negn_pin.pinned_solve` on two
+states with known behaviour, Jacobian step 1e-8.
+`pilot1.log` (code 421fcdb1, diagnostics from the Jacobian at the predicted start):
+
+| state | pinned Δ | max|F| | rD | free step's Δ part |
+|---|---|---|---|---|
+| e > 0, D 125, x_m 0.6875 (dh610 `step2/hp16j11`) | own Δ | 4.7e-25 | 1.0e-5 | −2.5e-18 |
+| same | own Δ + 1e-8 | 7.0e-14 | 1.0e-5 | −1.000e-8 |
+| n = −72.3, jP 11 march point (family) | own Δ + 1e-4 | 2.7e-29 | 9.9e-8 | −9.9e-23 |
+
+The e > 0 rows behave as a determined point should. In the third row the family absorbs the 1e-4 (max|F| at the
+floor), but rD read at the predicted start, off the family, is 1e-7, not the floor: there the null directions are not
+null. From 5b24b4b1 the diagnostics come from a Jacobian at the converged state. `pilot.log` is that second pilot,
+stopped after its e > 0 rows (the same numbers) when the work moved to dh610 (`I1107-dh610/step3/pin/`, amendment 4).
