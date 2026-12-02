@@ -1,0 +1,41 @@
+jobZ1 start (F1, then the F2 screen) 2026-12-02 05:53
+f1_ident rc 0 2026-12-02 06:06
+jobZ2 (fcurv + control) and jobZ3 (newton_h1e-17, then newton_h1e-10, after jobZ1) queued; the stopping rule is in the README 2026-12-02 06:12
+f1_ident_drop rc 0 2026-12-02 06:14 (rc 0 means the control fired)
+jobZ2 start (fcurv, then its control) 2026-12-02 06:27
+fcurv rc 1 2026-12-02 06:50
+fcurv rc 1 was a crash in its reference parser (IndexError after the F evaluations, 06:50), not a result; jobZ2 and the hscale control stopped by hand 2026-12-02 06:51
+jobZ4 start (fcurv rerun after the parser fix, then its control) 2026-12-02 06:53
+fcurv rc 0 2026-12-02 07:16
+fcurv_hscale rc 0 2026-12-02 07:26 (rc 0 means the control fired)
+jobZ5 stopped by hand before it started anything; replaced by jobZ6 (n 22, n 24, then both random-V controls in one lane; t5 added n 24) 2026-12-02 07:26
+jobZ6 start (configuration 4: chords at n 24 and n 22 from 1e-17, then their random-V controls) 2026-12-02 07:28
+chord_h1e-17_n24 rc 1 2026-12-02 07:45
+jobZ7 start (floor24 diagnostic of the n 24 floor, nice 15) 2026-12-02 07:54
+floor24 rc 0 2026-12-02 08:11 (rc 0: check passed and its control fired)
+jobZ6 and chord_h1e-17_n22 (one-step rule, in its first step, no step accepted) stopped by hand 2026-12-02 08:20: t5 revised the chord floor rule; jobZ8 runs n 24, n 22 and both controls under the new rule
+jobZ8 start (two-cut floor rule: n 24 rerun, its random-V control, n 22, its control) 2026-12-02 08:21
+chord_h1e-17 rc 1 2026-12-02 08:25
+chord_h1e-10 rc 1 2026-12-02 08:34
+chord_h1e-17_n24_f2 rc 0 2026-12-02 08:46
+same_path_n24 rc 0 2026-12-02 08:46 (rc 0: it 0-2 equal the 07:45 run's and the control fired)
+chord_h1e-17_random rc 1 2026-12-02 09:31
+chord_h1e-17_n24_random rc 1 2026-12-02 09:34 (rc 1 means the control failed as it must)
+jobZ10 start (the real start's frozen coordinates) 2026-12-02 09:44
+fit_G1 rc 0 2026-12-02 09:44
+fit_G1f rc 0 2026-12-02 09:44
+fit_G2 rc 0 2026-12-02 09:44
+join_D1000_rerun rc 0 2026-12-02 09:44
+join_G1 rc 1 2026-12-02 09:45
+join_G1f rc 1 2026-12-02 09:45
+join_G2 rc 1 2026-12-02 09:45
+realstart_measure rc 0 2026-12-02 09:46
+jobZ11 start (join_start's step doubling on the guesses) 2026-12-02 09:49
+join_G1h05 rc 1 2026-12-02 09:49
+join_G2h05 rc 1 2026-12-02 09:49
+realstart_h rc 0 2026-12-02 09:50
+realstart_avec start 2026-12-02 09:50
+realstart_avec rc 0 2026-12-02 09:50
+chord_h1e-17_n22_f2 stopped in its first step, jobZ8 (n22_random not run) and jobZ9 (chord_h1e-17_f2, n 20, not run) stopped by t5's ruling: freezing directions is not viable from a real start 2026-12-02 09:54
+jobZ3 killed before it started newton_h1e-17 and newton_h1e-10: t5's cost gate says an unfrozen Newton step is not cheaper (realstart/cost_gate.log), so nothing more runs 2026-12-02 10:01
+chord_h1e-17_bar0 (jobZ1) stopped in its first step, unfrozen chord from 1e-17, which step 2's 1e-21 and 1e-10 runs already measured: t5's cost gate failed, so nothing more runs 2026-12-02 10:01

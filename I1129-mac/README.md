@@ -3235,3 +3235,66 @@ Discrepancies:
 - G1f's phase row is −3.465e-17 against G1's 7.8e-92: the float64 fit breaks the phase condition at double rounding.
   Its a equals G1's to every digit printed.
 - `chord_h1e-17_n22_f2` (jobZ8) and `chord_h1e-17_bar0` (jobZ1) ran beside this light measurement.
+
+### The cost gate for an unfrozen Newton run from G2 (criteria written 2026-12-02 10:00 UTC, before the numbers are assembled)
+
+t5's ruling (after the real-start post): freezing is not viable from a real start, and one test is left, gated on cost.
+From existing timings only, the cost per step of a Newton run with no frozen directions from G2 is set against the
+regular full solve's cost at D 1e3. If it is not cheaper, nothing more runs.
+
+**Factored step.** One unfrozen Newton step at D 1e3 is one fresh J_A0 and one F (hp's `residual_s`, od, ks 1517,
+a 8), on this Mac (Mac17,3), at nice 15 beside other lanes. Its J needs the parts that planted truth showed necessary.
+With 4 parts the unheld fresh-J run `held/ctl_c31_h1e-17` floored at Delta − Delta0 +3.045e-23, above the 1e-25 bar,
+from a start 1e-17 off. So the candidate step uses 8 parts (`basin/kfull_D1000.log`). The 4-part and 2-part steps
+are listed for reference. Each time is the smallest the logs record, which favours the factored method.
+
+**Regular step and regular solve.** These are the regular hp solve's Newton-type steps near D 1e3 on mm5 (Mac mini):
+- the D 1000 record's od release outer steps (raw `I1098-mac-a/ladder_records/D1000/*_release_ls.jsonl`, field `s`);
+- the D 1291 ladder point from the jump guess (raw `I1098-mm5/ladder/D1291`): the jump's dd steps
+  (`jump/jump.log`) and h13's qd outer steps (`rls13/rls.log`).
+
+The regular full solve's cost is D 1291's wall time from `start` to `end` in its `run.log`, through the M 48 tail.
+It is the nearest D with a record that starts from a guess. D 1000's record was re-converged from an older state.
+Both come from raw commit 0e540ff6.
+
+**Gate.** The run is *cheaper* iff the factored 8-part step costs less than the largest regular step. Machines and load
+differ, so the verdict stands only when the ratio lies outside [1/2, 2]. Inside that range the gate is undecided, and
+t5 decides.
+
+**Reported, not gated.** Two Newton steps' total is set against D 1291's wall time. Two is the fewest steps a
+quadratic method needs from G2's Delta error, 9.2e-9, to 1e-25, if the error squares each step.
+
+**Control.** The same comparison with the 2-part step, a real logged step, must come out *cheaper*. This shows the
+comparator can pass. Script: `planted/cost_gate.py`, log `planted/realstart/cost_gate.log`. Exit 0 iff the parsing
+checks pass and the control comes out cheaper. The verdict is printed, not carried in the exit code.
+
+### The cost gate's result, and the fast method stops (written 2026-12-02 10:03 UTC)
+
+**Not cheaper.** `cost_gate.py` (`planted/realstart/cost_gate.log`, rc 0; parse checks pass, and the control came out
+cheaper as it must):
+
+| Step | Time (s) | Against the largest regular step, 734.3 s |
+|---|---|---|
+| Factored, 8-part J (14357) + F (100.0) | 14457.0 | 19.69× |
+| Factored, 4-part J (2146) + F, reference | 2246.0 | 3.06× |
+| Factored, 2-part J (123.7) + F, control | 223.7 | 0.30× |
+
+The regular steps are D 1000's od release outer steps (259.8 to 645.9 s), D 1291's jump dd steps (32.0 to 33.7 s) and
+D 1291's h13 qd outer steps (437.7 to 734.3 s), all on mm5. The ratio 19.69 lies outside [1/2, 2], so the gate is
+decided. Reported, not gated: two 8-part steps take 28914 s, 1.82× D 1291's whole regular solve, 15906 s from the jump
+guess through the M 48 tail.
+
+**Nothing more ran.** jobZ3 was killed before `newton_h1e-17` and `newton_h1e-10` started. `chord_h1e-17_bar0`
+(jobZ1, an unfrozen chord from 1e-17) was stopped in its first step. Step 2's 1e-21 and 1e-10 runs had already
+measured that configuration. Earlier, by t5's previous ruling, `chord_h1e-17_n22_f2` was stopped in its first step, and
+`chord_h1e-17_n22_random` and `chord_h1e-17_f2` (n 20) never ran (`runs_z.txt`, 09:54 and 10:01).
+
+**Why the work stops.** Under the 06:11 stopping rule as written, configuration 4b (n 24, two-cut floor) converged on
+planted truth, and its control failed. t5's ruling after the real start's result set every freezing configuration
+aside: 4b needs its 24 frozen coordinates within 3e-20 of z\*, a real ladder start misses that by 9 decades, and the
+chord cannot correct them. The ruling left one test, an unfrozen Newton run from G2, gated on cost. That gate failed,
+so by the ruling the fast method stops at D 1e3.
+
+**Caveats on the timings.** The factored times are this Mac's (Mac17,3), at nice 15 beside two other lanes; its F
+ranged 100 to 307 s with load. The regular times are mm5's, with 6 threads. A regular step's time includes its own
+Jacobian and inner solves. Neither the machine nor the load comes close to a factor of 19.7.

@@ -1,0 +1,16 @@
+parse 8-part J: 1 values (expected 1): PASS; [14357.0]
+parse 4-part J [2146.0, 3135.0, 2561.0, 2732.0], 2-part J [129.0, 143.0, 123.7], F [100.0, 254.0, 297.0, 189.0, 307.0, 258.0, 142.8]: PASS
+parse D 1000 release steps: 5 values (expected 5): PASS; [645.9, 350.2, 359.2, 259.8, 271.0]
+parse D 1291 jump dd steps: 3 values (expected 3): PASS; [32.9, 33.7, 32.0]
+parse D 1291 h13 qd outer steps: 3 values (expected 3): PASS; [734.3, 443.1, 437.7]
+D 1291 regular solve: 2026-11-26 18:03:11 to 2026-11-26 22:28:17 UTC, 15906 s
+regular steps (mm5): D 1000 od release [645.9, 350.2, 359.2, 259.8, 271.0] s; D 1291 jump dd [32.9, 33.7, 32.0] s; D 1291 h13 qd [734.3, 443.1, 437.7] s; largest 734.3 s
+factored step (this Mac, smallest logged J + smallest logged F 100.0 s): 8 parts 14457.0 s, 4 parts 2246.0 s, 2 parts 223.7 s
+GATE: 8-part step / largest regular step = 19.69: NOT CHEAPER
+  for reference, 4-part step / largest regular step = 3.06
+  for reference, 2-part step / largest regular step = 0.30
+reported: G2's Delta error 9.16e-09 needs 2 steps to 1e-25 if the error squares each step; 2 x 8-part step = 28914 s against D 1291's wall 15906 s (ratio 1.82); 2 x 4-part step = 4492 s (ratio 0.28, but 4 parts floored at 3.045e-23 from 1e-17)
+control: 2-part step 223.7 s against the largest regular step 734.3 s: cheaper (comparator can pass)
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/cost_gate.py:102: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  f"rc {0 if ok else 1}; {datetime.utcnow():%Y-%m-%d %H:%M:%S}", flush=True)
+cost_gate: parse checks PASS, control as expected; rc 0; 2026-12-02 10:01:04
