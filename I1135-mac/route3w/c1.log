@@ -1,0 +1,58 @@
+DSS/Route3W.lean:61:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖a ?w ?lam ?m‖ ^ 2
+in the target expression
+  G (w ^ 2 / 2 ^ 2) (nu ^ 2) l * (‖a w 1 l‖ / ‖a w nu l‖) ^ 2 = G (w ^ 2 / 2 ^ 2) (nu ^ 2) (l + 1)
+
+case succ
+w nu : ℝ
+l : ℕ
+ih : ‖rho w 1 nu l‖ ^ 2 = G ((w / 2) ^ 2) (nu ^ 2) l
+h1 : 0 < (↑l + 1 / 2) ^ 2 + (nu * w / 2) ^ 2
+h2 : 0 < (↑l + 1) ^ 2 + (nu * w / 2) ^ 2
+h3 : 0 < (↑l + 1) ^ 2
+⊢ G (w ^ 2 / 2 ^ 2) (nu ^ 2) l * (‖a w 1 l‖ / ‖a w nu l‖) ^ 2 = G (w ^ 2 / 2 ^ 2) (nu ^ 2) (l + 1)
+DSS/Route3W.lean:82:2: error: Function expected at
+  prod_le_prod fun m x => fac_nonneg (LT.lt.le (LT.lt.trans_le hX hXY)) ?m.34 m
+but this term has type
+  ∏ i ∈ ?m.19, 0 ≤ ∏ i ∈ ?m.19, fac Y (?m.36 i) i
+
+Note: Expected a function because this term is being applied to the argument
+  fun m _ => fac_anti hX hXY hc m
+DSS/Route3W.lean:121:45: error: unsolved goals
+X₀ X c : ℝ
+h0 : 0 < X₀
+hX : X₀ ≤ X
+hc : 0 < c
+m : ℕ
+hX' : 0 < X
+A : ℝ := (↑m + 1 / 2) ^ 2
+hA : A = (↑m + 1 / 2) ^ 2
+B : ℝ := (↑m + 1) ^ 2
+hB : B = (↑m + 1) ^ 2
+hA0 : 0 ≤ A
+hB0 : 0 ≤ B
+hcX : 0 < c * X
+⊢ (A + X) * (B + X) = (X + A) * (X + B)
+DSS/Route3W.lean:124:8: error: No goals to be solved
+DSS/Route3W.lean:143:26: error: unsolved goals
+nu : ℝ
+hnu : 5 ≤ nu
+hn : 0 < nu
+⊢ (∏ m ∈ range 10, (1 + (↑m + 1 / 2) ^ 2 / (36521 / 10000)) * (1 + (↑m + 1) ^ 2 / (36521 / 10000))) / nu ^ (2 * 20) =
+    (∏ x ∈ range 10, (1 + (↑x + 1 / 2) ^ 2 / (36521 / 10000)) * (1 + (↑x + 1) ^ 2 / (36521 / 10000))) /
+      ((nu ^ 2) ^ 2) ^ 10
+DSS/Route3W.lean:146:10: error: Function expected at
+  prod_le_prod fun m x => fac_nonneg ?m.375 ?m.376 m
+but this term has type
+  ∏ i ∈ ?m.369, 0 ≤ ∏ i ∈ ?m.369, fac (?m.379 i) (?m.380 i) i
+
+Note: Expected a function because this term is being applied to the argument
+  fun m _ => fac_le_crude (by norm_num) X_ge (by positivity) m
+DSS/Route3W.lean:150:39: error: No goals to be solved
+DSS/Route3W.lean:203:58: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+LEAN_NUM_THREADS=2 nice -n 10 lake env lean DSS/Route3W.lean  5.02s user 7.72s system 33% cpu 37.867 total

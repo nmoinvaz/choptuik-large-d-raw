@@ -1,0 +1,198 @@
+review/MustFail1135zi.lean:22:14: error: not a positivity goal
+review/MustFail1135zi.lean:26:2: error: Type mismatch
+  prod_nonneg fun m x => fac_nonneg hX hc m
+has type
+  0 ≤ ∏ i ∈ ?m.20, fac X c i
+but is expected to have type
+  G X c l ≤ 0
+review/MustFail1135zi.lean:33:14: error: unsolved goals
+case succ.e_a
+w nu : ℝ
+l : ℕ
+ih : ‖rho w 1 nu l‖ ^ 2 = G ((w / 2) ^ 2) nu l
+h1 : 0 < (↑l + 1 / 2) ^ 2 + (nu * w / 2) ^ 2
+h2 : 0 < (↑l + 1) ^ 2 + (nu * w / 2) ^ 2
+h3 : 0 < (↑l + 1) ^ 2
+⊢ 1 =
+    ((↑l * 2 + 1) ^ 2 + w ^ 2 * nu ^ 2) * (2 ^ 2 * (↑l + 1) ^ 2 + w ^ 2 * nu ^ 2) /
+      (((↑l * 2 + 1) ^ 2 + w ^ 2 * nu) * (2 ^ 2 * (↑l + 1) ^ 2 + w ^ 2 * nu))
+review/MustFail1135zi.lean:47:26: error: linarith failed to find a contradiction
+A X Y c : ℝ
+hA : 0 ≤ A
+hX : 0 < X
+hXY : X ≤ Y
+hc : 0 ≤ c
+a✝ : A + c * Y ≤ 0
+⊢ False
+failed
+review/MustFail1135zi.lean:47:41: error: linarith failed to find a contradiction
+A X Y c : ℝ
+hA : 0 ≤ A
+hX : 0 < X
+hXY : X ≤ Y
+hc : 0 ≤ c
+a✝ : A + c * X ≤ 0
+⊢ False
+failed
+review/MustFail1135zi.lean:48:2: error: linarith failed to find a contradiction
+A X Y c : ℝ
+hA : 0 ≤ A
+hX : 0 < X
+hXY : X ≤ Y
+hc : 0 ≤ c
+a✝ : (A + X) * (A + c * Y) < (A + Y) * (A + c * X)
+⊢ False
+failed
+review/MustFail1135zi.lean:56:47: error: Application type mismatch: The argument
+  hX
+has type
+  0 < X
+but is expected to have type
+  0 < Y
+in the application
+  ratio_anti ?m.54 hX
+review/MustFail1135zi.lean:56:86: error: Application type mismatch: The argument
+  hX
+has type
+  0 < X
+but is expected to have type
+  0 < Y
+in the application
+  ratio_anti ?m.59 hX
+review/MustFail1135zi.lean:61:28: error: Type mismatch
+  fac_nonneg (LT.lt.le (LT.lt.trans_le hX hXY)) ?m.35 m
+has type
+  0 ≤ fac Y ?m.25 m
+but is expected to have type
+  0 ≤ fac X c m
+review/MustFail1135zi.lean:61:88: error: Type mismatch
+  fac_anti hX hXY hc m
+has type
+  fac Y c m ≤ fac X c m
+but is expected to have type
+  fac X c m ≤ fac Y c m
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zi.lean:64:54: error: unsolved goals
+⊢ Real.pi * (160000 / 263023) = Real.pi * (10000000 / 16438937)
+review/MustFail1135zi.lean:69:2: error: linarith failed to find a contradiction
+a✝ : Real.pi ^ 2 < 36522 / 10000 * 1.64389375 ^ 2
+⊢ False
+failed
+review/MustFail1135zi.lean:74:2: error: linarith failed to find a contradiction
+a✝ : 36521 / 10000 * 1.64389375 ^ 2 < Real.pi ^ 2
+⊢ False
+failed
+review/MustFail1135zi.lean:83:91: error: unsolved goals
+⊢ False
+review/MustFail1135zi.lean:91:91: error: unsolved goals
+case calc.step
+X₀ X c : ℝ
+h0 : 0 < X₀
+hX : X₀ ≤ X
+hc : 0 < c
+m : ℕ
+hX' : 0 < X
+A : ℝ := (↑m + 1 / 2) ^ 2
+hA : A = (↑m + 1 / 2) ^ 2
+B : ℝ := (↑m + 1) ^ 2
+hB : B = (↑m + 1) ^ 2
+hA0 : 0 ≤ A
+hB0 : 0 ≤ B
+hcX : 0 < c * X
+⊢ (1 + A / X₀) * (1 + B / X₀) / c ^ 2 ≤ (1 + A / X₀) * (1 + B / X₀) / c ^ 3
+review/MustFail1135zi.lean:106:62: error: failed to synthesize
+  Zero ?m.6
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+review/MustFail1135zi.lean:106:36: error: Type mismatch
+  prod_nonneg fun m x => ?m.15
+has type
+  0 ≤ ∏ i ∈ ?m.12, ?m.11 i
+but is expected to have type
+  Kc ≤ 0
+review/MustFail1135zi.lean:109:48: error: unsolved goals
+⊢ False
+review/MustFail1135zi.lean:128:73: error: Application type mismatch: The argument
+  pow_le_pow_left₀
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl true))
+    hnu 38
+has type
+  2 ^ 38 ≤ nu ^ 38
+but is expected to have type
+  5 ^ 38 ≤ nu ^ 38
+in the application
+  div_le_div_of_nonneg_left Kc_nonneg
+    (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+      (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow) (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5))
+        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 38))
+        (Mathlib.Meta.NormNum.IsNatPowT.run
+          (Mathlib.Meta.NormNum.IsNatPowT.trans
+            (Mathlib.Meta.NormNum.IsNatPowT.trans
+              (Mathlib.Meta.NormNum.IsNatPowT.trans Mathlib.Meta.NormNum.IsNatPowT.bit0
+                Mathlib.Meta.NormNum.IsNatPowT.bit0)
+              Mathlib.Meta.NormNum.IsNatPowT.bit1)
+            (Mathlib.Meta.NormNum.IsNatPowT.trans Mathlib.Meta.NormNum.IsNatPowT.bit1
+              Mathlib.Meta.NormNum.IsNatPowT.bit0))))
+      (Eq.refl false))
+    (pow_le_pow_left₀
+      (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl true))
+      hnu 38)
+review/MustFail1135zi.lean:133:31: error: mod_cast has type
+  2 ≤ nu
+but is expected to have type
+  3 ≤ nu
+review/MustFail1135zi.lean:138:15: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+review/MustFail1135zi.lean:151:44: error: Application type mismatch: The argument
+  hnu
+has type
+  2 ≤ nu
+but is expected to have type
+  3 ≤ nu
+in the application
+  W_le nu hnu
+review/MustFail1135zi.lean:159:2: error: Type mismatch
+  tail_split_minus nu j p hnu hj hjn hC (W_le nu hnu)
+has type
+  ‖dR (M3 (↑nu - 2) ↑p) ω (↑nu) j‖ ≤ 284492 / 10000 * |p| * ↑nu / ↑j ^ 2
+but is expected to have type
+  ‖dR (M3 (↑nu - 2) ↑p) ω (↑nu) j‖ ≤ 284492 / 10000 * p * ↑nu / ↑j ^ 2
+review/MustFail1135zi.lean:167:2: error: Type mismatch
+  tail_split_zero nu j p hnu hj hjn hC (W_le nu hnu)
+has type
+  ‖dR (M3 ↑nu ↑p) ω (↑nu) j‖ ≤ 568735 / 10000 * |p| * ↑nu / ↑j ^ 2
+but is expected to have type
+  ‖dR (M3 ↑nu ↑p) ω (↑nu) j‖ ≤ 568735 / 10000 * p * ↑nu / ↑j ^ 2
+review/MustFail1135zi.lean:175:2: error: Type mismatch
+  tail_split_plus nu j p hnu hj hjn hC (W_le nu hnu)
+has type
+  ‖dR (M3 (↑nu + 2) ↑p) ω (↑nu) j‖ ≤ 4766110 * |p| * ↑nu / ↑j ^ 2
+but is expected to have type
+  ‖dR (M3 (↑nu + 2) ↑p) ω (↑nu) j‖ ≤ 4766110 * p * ↑nu / ↑j ^ 2
+review/MustFail1135zi.lean:183:67: error: Application type mismatch: The argument
+  hX₁
+has type
+  X₁ ≤ (ω / 2) ^ 2
+but is expected to have type
+  (ω / 2) ^ 2 ≤ X₁
+in the application
+  G_anti
+    (LT.lt.trans_le
+      (Mathlib.Meta.NormNum.isNNRat_lt_true
+        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 36521)))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 10000))))
+            (Eq.refl (Nat.mul 36521 1)) (Eq.refl 10000)))
+        (Eq.refl true))
+      X_ge)
+    hX₁

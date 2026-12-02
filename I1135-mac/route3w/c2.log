@@ -1,0 +1,16 @@
+DSS/Route3W.lean:67:4: error: No goals to be solved
+DSS/Route3W.lean:84:2: error: Function expected at
+  prod_le_prod fun m x => fac_nonneg (LT.lt.le (LT.lt.trans_le hX hXY)) ?m.34 m
+but this term has type
+  ∏ i ∈ ?m.19, 0 ≤ ∏ i ∈ ?m.19, fac Y (?m.36 i) i
+
+Note: Expected a function because this term is being applied to the argument
+  fun m _ => fac_anti hX hXY hc m
+DSS/Route3W.lean:145:10: error: Function expected at
+  prod_le_prod fun m x => fac_nonneg ?m.369 ?m.370 m
+but this term has type
+  ∏ i ∈ ?m.363, 0 ≤ ∏ i ∈ ?m.363, fac (?m.373 i) (?m.374 i) i
+
+Note: Expected a function because this term is being applied to the argument
+  fun m _ => fac_le_crude (by norm_num) X_ge (by positivity) m
+LEAN_NUM_THREADS=2 nice -n 10 lake env lean DSS/Route3W.lean  4.99s user 7.58s system 31% cpu 39.901 total

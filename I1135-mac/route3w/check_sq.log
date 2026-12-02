@@ -1,0 +1,23 @@
+1. nu |rho^{+1}_{j0}| at w = 2 pi/1.64389375, j0 = max(2 nu, 10), nu = 3..2000
+  max over nu <= W = 0.0004729                               PASS  max 0.00047281686 at nu = 3, ratio to W 0.999824
+  decreasing in nu over 3..2000: True (not used by the proof)
+  nu = 2 (outside the theorem): 2|rho_10| = 0.019749891 = 41.763 W
+2. the proof's steps, sampled
+  |rho^{+1}_l|^2 = prod_{m<l} fac((w/2)^2, nu^2, m), 40 random FAIL  max relative difference 4.64 (bound 1e-30)
+  fac(Y, c, m) <= fac(X, c, m) for 0 < X <= Y, c >= 1, 2000 random PASS  0 violations
+  fac(X, c, m) <= (1 + A/X0)(1 + B/X0)/c^2, 2000 random      PASS  0 violations
+  3.6521 <= (w/2)^2 <= 3.6522                                PASS  (w/2)^2 = 3.65218069733
+3. the rational inequalities, exact fractions
+  W_three: 9 G(3.6521, 9, 10) <= W^2                         PASS  ratio 0.99980006
+  W_four: 16 G(3.6521, 16, 10) <= W^2                        PASS  ratio 0.0011914607
+  Kc_le: Kc/5^38 <= W^2                                      PASS  ratio 0.0012486417
+  nu^2 G(3.6521, nu^2, 10) <= Kc/nu^38, nu = 5..40           PASS  
+  control_W_tight: 9 G(3.6522, 9, 10) > (4.728e-4)^2         PASS  ratio 1.000035
+  control_j9: 9 G(3.6522, 9, 9) > W^2                        PASS  ratio 1.68009
+  control_nu2: 4 G(3.6522, 4, 10) > W^2                      PASS  ratio 1744.14
+4. the MustFail1135zi statements at their points
+  mutated statements false at their points                   PASS  21 of 21
+  values: |rho^{+1}_1|^2 at w = 2, nu = 2: 0.1176470588 (2/17 = 0.1176470588); 3|rho^{+1}_1| at nu = 3: 0.381641; 4|rho_10|^2/W^2 at nu = 2: 1744.18; Kc/4^38/W^2 = 6.012
+  9|rho_10|^2/W^2 at nu = 3: 0.999648; 16|rho_10|^2/W^2 at nu = 4: 0.00119123; |rho_10| 4 at nu = 2: 0.0394998
+FAILED: ['|rho^{+1}_l|^2 = prod_{m<l} fac((w/2)^2, nu^2, m), 40 random']
+exit=1
