@@ -1,0 +1,25 @@
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-359/5a549cf5-d50f-4d16-82dc-cd12c09ec5dd/scratchpad/raw359/I1153-mac/probes/p2_tilt_segment.py:98: RuntimeWarning: overflow encountered in multiply
+  G = (n - 1) * (c * a * a - c)
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-359/5a549cf5-d50f-4d16-82dc-cd12c09ec5dd/scratchpad/raw359/I1153-mac/probes/p2_tilt_segment.py:99: RuntimeWarning: overflow encountered in multiply
+  H = a * (p * p + m_ * m_) + (n - 1) * (a - a ** 3)
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-359/5a549cf5-d50f-4d16-82dc-cd12c09ec5dd/scratchpad/raw359/I1153-mac/probes/p2_tilt_segment.py:99: RuntimeWarning: overflow encountered in power
+  H = a * (p * p + m_ * m_) + (n - 1) * (a - a ** 3)
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-359/5a549cf5-d50f-4d16-82dc-cd12c09ec5dd/scratchpad/raw359/I1153-mac/probes/p2_tilt_segment.py:99: RuntimeWarning: invalid value encountered in add
+  H = a * (p * p + m_ * m_) + (n - 1) * (a - a ** 3)
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-359/5a549cf5-d50f-4d16-82dc-cd12c09ec5dd/scratchpad/raw359/I1153-mac/probes/p2_tilt_segment.py:102: RuntimeWarning: overflow encountered in multiply
+  dp = xxi * (-omega * x * dth(p) + G * p - c * p + 0.5 * n * c * (p + m_)) / (x * cp)
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-359/5a549cf5-d50f-4d16-82dc-cd12c09ec5dd/scratchpad/raw359/I1153-mac/probes/p2_tilt_segment.py:103: RuntimeWarning: overflow encountered in multiply
+  dm = xxi * (-omega * x * dth(m_) - G * m_ + c * m_ - 0.5 * n * c * (p + m_)) / (x * cm)
+/Users/nathan/venv-314/lib/python3.14/site-packages/numpy/fft/_pocketfft.py:101: RuntimeWarning: invalid value encountered in fft
+  return ufunc(a, fct, axes=[(axis,), (), (axis,)], out=out)
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-359/5a549cf5-d50f-4d16-82dc-cd12c09ec5dd/scratchpad/raw359/I1153-mac/probes/p2_tilt_segment.py:102: RuntimeWarning: invalid value encountered in add
+  dp = xxi * (-omega * x * dth(p) + G * p - c * p + 0.5 * n * c * (p + m_)) / (x * cp)
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-359/5a549cf5-d50f-4d16-82dc-cd12c09ec5dd/scratchpad/raw359/I1153-mac/probes/p2_tilt_segment.py:103: RuntimeWarning: invalid value encountered in add
+  dm = xxi * (-omega * x * dth(m_) - G * m_ + c * m_ - 0.5 * n * c * (p + m_)) / (x * cm)
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-359/5a549cf5-d50f-4d16-82dc-cd12c09ec5dd/scratchpad/raw359/I1153-mac/probes/p2_tilt_segment.py:104: RuntimeWarning: overflow encountered in divide
+  return np.concatenate([dp, dm, xxi * H / (2 * x), xxi * G / x])
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-359/5a549cf5-d50f-4d16-82dc-cd12c09ec5dd/scratchpad/raw359/I1153-mac/probes/p2_tilt_segment.py:102: RuntimeWarning: invalid value encountered in subtract
+  dp = xxi * (-omega * x * dth(p) + G * p - c * p + 0.5 * n * c * (p + m_)) / (x * cp)
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-359/5a549cf5-d50f-4d16-82dc-cd12c09ec5dd/scratchpad/raw359/I1153-mac/probes/p2_tilt_segment.py:103: RuntimeWarning: invalid value encountered in subtract
+  dm = xxi * (-omega * x * dth(m_) - G * m_ + c * m_ - 0.5 * n * c * (p + m_)) / (x * cm)
+{"state": "lowD343_D3.043150_M384.npz", "D": 3.04315, "M": 384, "segment": [0.01, 0.02], "plan_steps_in_segment": 15805, "A": 0.00145, "kappa": 5.5, "theta_v": 0.07363107781851078, "valley_index_start": 9, "valley_index_end": 65, "rtol": 1e-12, "mutate": "none", "max_fev": 400000, "h_max": 0.0002662247593121955, "omega_hprime_max": 0.0030930238993520645, "omega_hprime_min": -0.0006536865877502311, "status": 0, "message": "The solver successfully reached the end of the integration interval.", "steps": 2554, "fev": 30698, "xi_end": 0.02, "end_rel": {"p": 1.2863310016669746e-08, "m": 6.953141131225986e-08, "a": 5.484695364743666e-10, "c": 3.017585859343412e-12}, "end_rel_max": 6.953141131225986e-08, "passed": true, "margin_min": 0.0011531642544387734, "wall_s": 5.3}
