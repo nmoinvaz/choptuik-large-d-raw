@@ -16,6 +16,9 @@ repository (branch wip/i1153-lowerD).
 - `probes/p3_series_pilot.py`: Δ and dΔ/dD from the Δ(D) series at D0 3.0475 (raw I1067-dh610, I1014-dh170) at
   3.04315 (control against Newton, bar 1e-9), 3.0430, 3.0425, 3.03, 3.02. Output `p3/pilot_predictions.csv`; control
   `p3_mutate/` (Δ_3 × 1.001, exit 1). Logs `p3_series_pilot*.log`.
+- `probes/p5_mdiff.py` (2026-12-02 22:21–22:23 UTC): the x chart's own τ truncation per node, the stored D 3.04315 states
+  at M 320 and M 384 compared on the M 384 grid. Output `xchart_mdiff.csv`, `p5_mdiff.log` (exit 0); control
+  `p5_mutate/` (the M 320 grid shifted by one point, exit 1).
 - `probes/p4_summary.py`: `valley_shape.csv`, `tilt_runs.csv`, `oval.csv` (*estimate*), `cost.csv` (*estimate*), with
   checks (exit 0, `p4_summary.log`) and their control (`--mutate`, exit 1, `p4_summary_mutate.log`).
 - `superseded/`: first runs replaced after faults, kept for the record (notes/LOW_D_CONTINUE.md §7): probe 1 on the
