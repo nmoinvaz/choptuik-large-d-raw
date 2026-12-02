@@ -23,3 +23,8 @@ print(f"real, signal {sig:.3f}: floor <= signal needs eps <= {1 / z ** 2:.2e}; f
 print(f"real, od eps {EPS_OD:.0e}: floor {EPS_OD * z * z:.2e}; it reaches 1 at |S^-1 b| = {EPS_OD ** -0.5:.1e}, {EPS_OD ** -0.5 / z:.1e} times the measured one")
 print(f"real, matrix build noise {BUILD:.2e} (scaled, dd): first-order effect build * zmax^2 = {BUILD * z * z:.2e}; "
       f"it needs build noise <= {1 / z ** 2:.2e} for an effect <= 1 (an estimate, the noise is in 14% of the entries and not shown to align with the junk)")
+import math  # noqa: E402
+tol = 1e-3 * sig
+n_min = math.ceil(math.log(z / tol) / math.log(3))
+print(f"nodes: the trapezoid term (rho/R)^N |S^-1 b| <= 1e-3 signal with rho/R = 1/3 (the planted runs') needs N >= {n_min}; "
+      f"R of the real contours is unmeasured, N = 8 was used")
