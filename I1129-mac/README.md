@@ -2459,3 +2459,50 @@ The z0 evaluation (`s2/z0eval_D1000.log`, rc 1) failed H and S1. Both causes are
   written: S0 at 1e-40 relative, S1 at 1e-70 absolute, H at 1e-100 relative, and the truncation check at 1e-70.
 - **Not a criterion.** max|F| at z0 is 7.167e-37 at every ks (`s2/z0eval_D1000.log`), so z0 solves hp's system only
   to that level. It is reported with the verdict.
+
+### Step 2 amendment 3 (written 2026-12-02 00:40 UTC, after C2 and C2f diverged, before any change to the runs)
+
+C2 and C2f both stepped from Delta − Delta0 = +1e-10 to −4.979191e-01 in one chord step, then hp's residual raised
+on NaN (`s2/chord_c2.log`, `s2/chord_c2f.log`, rc 1 from the exception, not from the verdict). The prediction was a
+stall near 1e-10. The main run's step 0 put Delta at −0.49791913369 and C1's at −0.49791913248 (`s2/main.jsonl`,
+`s2/c1.jsonl`). Both were stopped by hand during step 1's profile (rc 143 in `runs_s2.txt`). Two diagnostics, neither
+with a pass/fail:
+- `c2lin.py` (`s2/c2lin_D1000.log`): (K⁻¹B)[Delta, Delta] = +1.000000. So J_A0 carries no Delta information to 7
+  digits, and in linear theory C2 holds Delta at +1e-10: the stall that was predicted.
+- `lincheck.py` (`s2/lincheck_D1000.log`): F_A0(z0 + h e_Delta) − F_A0(z0) minus h J_A0 e_Delta is exactly
+  quadratic, 3.543e-4 h², for h from 1e-10 to 1e-25. Its Delta component under K⁻¹ is −4.9792e19 h² at every h, which
+  at h = 1e-10 is the observed −4.979191e-01. So the jump is F_A0's curvature in Delta, amplified by K's Delta row
+  (gain 2.2732e30). It is not a code error.
+- Consequence: a chord step with this K converges in Delta only from a start within about 1/4.98e19 = 2e-20. From
+  1e-10 the main run jumps the same way; its band terms add 1.2e-9 to the step.
+- Why the prediction was wrong: it was carried over from full1 (1e-10 to 1.742e-17 in one step), whose Delta gain was
+  3.179e10, not 2.27e30. full1 joined at x 0.7, with A_0 at ks 160 and a 1, and started from the converged A_0 state.
+  This run joins at x_l = 0.7071 (z 1/2). B's Delta column is 1.892e-11 here and 8.784e-3 in full1
+  (`full1_D1000_kc240_xl_fm0.npz`), 8.7 decades smaller. This was my error in writing the criteria: the start and the
+  gain were not checked against full1's.
+- `jaccheck.py` (`s2/jaccheck_D1000.log`) checks jacobian_s's A_0 columns against central differences in K's 49
+  band columns and the 3 guard columns, so that K's gain is known to be J_full(z0)'s and not a construction error.
+
+The bars and controls do not change. A new start is t5's decision.
+
+### Step 2 amendment 4 (written 2026-12-02 00:44 UTC, t5's decision, before the new runs)
+
+Step 2 as first written FAILS: from Delta0 + 1e-10 the chord step leaves the basin (amendment 3). t5 decided to rerun
+the main run, C1, C2 and C2f from Delta0 + 1e-21, inside the basin of about 2e-20, with the same K, z0 record, plant,
+bars, controls and caps. This tests what step 2 is for: that the method's fixed point is the planted Delta to the bar.
+It does not test the start a real far point has (the ladder fit, about 1e-17 from Delta); that is a separate item,
+with its own criteria, after these runs.
+
+- **Change.** `planted_s2.py chord` takes `--h0` (default 1e-10, the old runs). Nothing else changes.
+- **Runs.** `--h0=1e-21 --sdir=s2/h21`, with the profiles' AMPL files in scratch (`--tmp=.../s2tmp/h21`). The 1e-10
+  records in `s2/` stay as they are. C2 and C2f first (one job, beside jaccheck), then the main run; C1 when
+  jaccheck ends. Log: `runs_s2.txt`, lines `h21_<ctl>`.
+- **Criteria, unchanged.** Main: |Delta − Delta0| ≤ 1e-25 and gain·max|F_p| ≤ 1e-27 within 6 steps. C1, C2 and C2f
+  must fail criterion 1 within 4 steps.
+
+Predictions (not criteria), from amendment 3's quadratic term and (K⁻¹B)[Delta, Delta] = 1:
+- Main: Delta − Delta0 goes 1e-21, then about −4.98e-23, then about −1.2e-25, then below 1e-29 if the chord stays
+  quadratic (K is J at the plant). Both criteria at step 3 or 4. The band terms' own curvature added 1.1e-9 at
+  h = 1e-10; if it is quadratic it adds about 1e-31 here.
+- C1, C2 and C2f: J_A0 moves Delta by at most 5e-7 h per step, so Delta − Delta0 stays near 9.5e-22 (h − 4.98e19 h²).
+  K⁻¹R_B1(z0) adds 1.6e-33. Each stops by the floor rule or the cap and fails criterion 1.

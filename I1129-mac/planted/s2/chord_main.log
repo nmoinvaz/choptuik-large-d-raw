@@ -1,0 +1,17 @@
+planted_s2 chord start 2026-12-02 00:13:36; kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']}; python-flint 0.9.0; start/D1000_zJ0.5.npz s2/K_D1000.npz s2/z0_hpeq_D1000.json --ctl=main --L=800
+K: 289x289 at 640 bits (J_A0 8 parts + B in 49 columns); max|K K^-1 - I| 1.35e-155; Delta gain 2.2732e+30; cond(J_A0 leading part) 1.03e+20; 6 s
+chord main: D 1000.0, L_b 800, cap 6 steps; start Delta0 + 1e-10; sign +1; 2026-12-02 00:13:45
+dmat hp: largest relative difference from the exact matrices 1e-49.0; mobius_mp's from the same exact sums 1e-124.9
+profile of main_it0.npz: K 501, dps 127, a 2.0, hp's equations: series 935 s, all 940 s
+/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/s2tmp/main_it0_ampl_hpeq.npz: D 1000, N 499, M 48, a 2, 425 bits, J 2, Pa 515, Pfix 486, Delta from the state agrees with the npz's 17-digit print (rel 9.9e-18); read in 8 s
+residuals formed in 4 s; equation check (reported): max over k in [1, N-2] of |R_e[k]|/((k+2) max|y_(k+1)|): X 1e-58.4, G 1e-127.3, C 1e-126.3, A 1e-125.8, AB 1e-123.9
+L_k's series and Q_1 to order 805 at 425 bits in 5 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+solve s_1: grade 1, Ã to order 803, 425 bits, 240 s; self-check (worst log10 |residual|/max term): X -125.2 (order 795), G -125.2 (order 510), C -127.1 (order 67), A -125.2 (order 569), AB -125.2 (order 576)
+L_k's series and Q_1 to order 802 at 425 bits in 8 s
+s form: F = ((1 + a) t)^-N EQ(A_0)
+Q_2 formed in 8 s
+solve s_2: grade 2, Ã to order 800, 425 bits, 223 s; self-check (worst log10 |residual|/max term): X -125.2 (order 787), G -125.2 (order 766), C -127.1 (order 65), A -125.2 (order 767), AB -125.4 (order 791)
+bands at main_it0.npz: max|R_B1| 1.892e-21, max|R_B2| 6.001e-46; truncation (last 20 orders of each s) 1.126e-111 (bar 1e-70: OK); 1442 s
+  it 0: Delta - Delta0 +1.000000e-10; max|F| 4.545e-14; gain max|F| 1.033e+17; next step's Delta -4.979e-01; 1442 s; 2026-12-02 00:38:03
+dmat hp: largest relative difference from the exact matrices 1e-49.0; mobius_mp's from the same exact sums 1e-124.9

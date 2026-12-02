@@ -1,0 +1,17 @@
+planted_s2 chord start 2026-12-02 00:13:36; kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']}; python-flint 0.9.0; start/D1000_zJ0.5.npz s2/K_D1000.npz s2/z0_hpeq_D1000.json --ctl=c2 --L=800
+K: 289x289 at 640 bits (J_A0 8 parts + B in 49 columns); max|K K^-1 - I| 1.35e-155; Delta gain 2.2732e+30; cond(J_A0 leading part) 1.03e+20; 7 s
+chord c2: D 1000.0, L_b 800, cap 4 steps; start Delta0 + 1e-10; sign +1; 2026-12-02 00:13:46
+  it 0: Delta - Delta0 +1.000000e-10; max|F| 4.545e-14; gain max|F| 1.033e+17; next step's Delta -4.979e-01; 15 s; 2026-12-02 00:14:01
+  it 1: Delta - Delta0 -4.979191e-01; max|F| nan; gain max|F| nan; next step's Delta +nan; 10 s; 2026-12-02 00:14:11
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/planted_s2.py", line 560, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/planted_s2.py", line 555, in main
+    return mode_chord(sys.argv[2], sys.argv[3], sys.argv[4], opt("ctl", "main"))
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/planted_s2.py", line 498, in mode_chord
+    FA = hp_rows(sA, z)
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/planted_s2.py", line 86, in hp_rows
+    F = [np.asarray(p) for p in s.residual_s([np.ascontiguousarray(p) for p in z])]
+                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: singular or non-finite pivot at column 0 (NaN)

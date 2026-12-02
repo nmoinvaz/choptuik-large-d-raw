@@ -8,15 +8,15 @@ m = (U - x_l V)/2, c; the sign is S0's. The plant: F_p = F_fact - F_fact(z0).
 Usage (from this folder):
   planted_s2.py kmat START.npz OUT.npz [--h=1e-24]
   planted_s2.py z0eval START.npz OUT.json [--L=800] [--tmp=DIR] [--reuse=1]
-  planted_s2.py chord START.npz K.npz Z0.json --ctl=main|c1|c2|c2f [--steps=n] [--L=800] [--tmp=DIR] [--sdir=DIR]
+  planted_s2.py chord START.npz K.npz Z0.json --ctl=main|c1|c2|c2f [--h0=1e-10] [--steps=n] [--L=800] [--tmp=DIR] [--sdir=DIR]
 kmat: K = J_A0 + B at z0 (full1.py's construction): B by forward differences of hp's F(1517, a 8) - F(N - 1, a 2) in
   the m_h and Delta columns; the guard columns 1, M, 2M + 1 must give <= 1e-80 (else exit 2).
 z0eval: S0, S1, H and the truncation check at z0; F_A0(z0), R_B1(z0), R_B2(z0) as strings for the plant. Exit 0 iff
   every check passes and its mutation fires.
-chord: z <- z - K^-1 F(z) from z0 + 1e-10 e_Delta. main: F_p; c1: band 1 dropped; c2: F_A0 - F_A0(z0); c2f: F_A0 -
-  F_fact(z0). Stops: both criteria (|Delta - Delta0| <= 1e-25, gain max|F| <= 1e-27), the floor rule (a cut below
-  10x), the cap (main 6 steps, controls 4), or the truncation check (INCONCLUSIVE, exit 2). Exit 0 iff the main run
-  passes, or a control fails criterion 1 (fires)."""
+chord: z <- z - K^-1 F(z) from z0 + h0 e_Delta (--h0, default 1e-10). main: F_p; c1: band 1 dropped; c2: F_A0 -
+  F_A0(z0); c2f: F_A0 - F_fact(z0). Stops: both criteria (|Delta - Delta0| <= 1e-25, gain max|F| <= 1e-27), the
+  floor rule (a cut below 10x), the cap (main 6 steps, controls 4), or the truncation check (INCONCLUSIVE, exit 2).
+  Exit 0 iff the main run passes, or a control fails criterion 1 (fires)."""
 import sys
 import os
 import json
@@ -485,7 +485,7 @@ def mode_chord(path, kpath, z0p, ctl):
     Ki, gain, kres = kinv(np.load(kpath), L)
     sA = solver(mt, D, N - 1, A0M)
     e = np.zeros(L)
-    e[L - 1] = 1e-10
+    e[L - 1] = float(opt("h0", "1e-10"))  # start offset in Delta (amendment 4: 1e-21)
     z = axpy(z0, [e] + [np.zeros(L)] * 7)
     log = open(os.path.join(sdir, f"{ctl}.jsonl"), "w")
     print(f"chord {ctl}: D {mt['D_str']}, L_b {Lb}, cap {steps} steps; start Delta0 + {e[L - 1]:g}; sign {sign:+d}; "
