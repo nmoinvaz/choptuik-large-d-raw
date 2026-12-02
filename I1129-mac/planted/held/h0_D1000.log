@@ -1,0 +1,7 @@
+basin h0 start 2026-12-02 02:12:11; kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']}; python-flint 0.9.0; D1000_zJ0.5.npz: D 1000.0 N 499 M 48 kfreeze 31 kc 240; full system ks 1517 a 8.0; args start/D1000_zJ0.5.npz s2/h21/main_it1.npz --c=13 --cctl=31
+kfreeze 13: F_p rows 144..191; 345 s
+kfreeze 31: F_p rows 144..191; 232 s
+rows where F(13) and F(31) differ at main_it1.npz: 48, 144..191 (the horizon p rows are 144..191)
+p1(ITER) - p1(z0) by harmonic: k 15 2.307e-16, k 17 4.434e-16, k 19 5.782e-16, k 21 6.042e-16, k 23 6.074e-16, k 25 1.792e-15, k 27 4.187e-15, k 29 8.435e-15, k 31 1.037e-14, k 33 1.327e-123, k 35 1.035e-123, k 37 1.142e-123, k 39 1.815e-124, k 41 4.570e-124, k 43 3.215e-124, k 45 7.439e-124, k 47 1.610e-123
+H0: kfreeze 13, harmonics 15..47: max|c_k(F_p rows) - c_k(p1 change)| 1.586e-123, relative 1.529e-109 (bar 1e-30): PASS
+H0 control: kfreeze 31, harmonics 15..31: relative 1.000e+00 (must exceed 1e-06): fired; 2026-12-02 02:21:48

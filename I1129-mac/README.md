@@ -2679,3 +2679,41 @@ holding. That is a finding, and it stops the run for t5's word.
 
 **Order.** H0 and H1, then the control from 1e-17 (the cheapest discriminator), then the starts from 1e-17 and from
 1e-10. The tool is `held.py` (modes h0, h1, run). The log is `runs_h.txt`, and the runs go in `planted/held/`.
+
+### Held item: H0, kcolx and the control (written 2026-12-02 04:22 UTC)
+
+**H0 passes.** At `s2/h21/main_it1.npz`, F_p⁽¹³⁾'s horizon p rows equal Π_high⁽¹³⁾(p1 − p1(z0)) in harmonics 15-47 to
+1.586e-123, relative 1.529e-109 (bar 1e-30). The control (kfreeze 31, harmonics 15-31) differs at relative 1.000 (must
+exceed 1e-6): fired. Rows 144-191 are the only rows where F⁽¹³⁾ and F⁽³¹⁾ differ. 345 s and 232 s
+(`held/h0_D1000.log`).
+
+**kcolx fires as predicted.** K's Delta column scaled exactly by 1.001 at 640 bits: the step's Delta over the record's
+is 0.999000999001, and 1/1.001 = 0.999000999001 (`basin/b0_D1000_it0_kcolx.log`). The kcol control's earlier firing
+was the float rounding of the parts (`kcolcheck.py`), and B0's handling of the Delta column is exact.
+
+**The control fires.** Nothing extra held (c = 31 from the first step), from Delta0 + 1e-17, a fresh J per iterate
+(`held/ctl_c31_h1e-17.log`, `.jsonl`; distances in `held/dz_ctl_c31_h1e-17.log`):
+
+| it | J parts | Delta − Delta0 | max\|F_p\| | Delta gain | λ (trials) | J s | F s |
+|---|---|---|---|---|---|---|---|
+| 0 | 2 | +1.000e-17 | 4.545e-21 | 8.688e+20 | 1 (1) | 129 | 100 |
+| 1 | 2 | −9.285e-22 | 1.956e-34 | 5.412e+25 | 1 (1) | 143 | 254 |
+| 2 | 2 | +5.879e-23 | 8.332e-35 | 5.746e+25 | floor (cut 2.35×): J in 4 parts | 276 | |
+| 2 | 4 | +5.879e-23 | 8.332e-35 | 1.208e+31 | 0.5 (2) | 2146 | 297 |
+| 3 | 4 | +3.045e-23 | 4.269e-35 | 1.273e+31 | floor (cut 1.95×) | 3135 | |
+
+It stopped by the floor rule at iterate 3 with J in 4 parts, rc 1: 5 J, 6 F, 6751 s. The pending step's Delta was
+−2.977e-23 and gain·max|F_p| 5.4e-4 (bar 1e-27). Delta halved per step, as Newton does at a near-singular root.
+
+**The dd Jacobian does not resolve the near-null direction near the root.** At iterate 2, J in 2 parts gives Delta gain
+5.746e25 and a step's Delta of +1.303e-24; J in 4 parts at the same point gives 1.208e31 and −5.668e-23, of the other
+sign. A 4-part J cost 2146 s alone and 3135 s beside kfull, against 129-276 s for 2 parts.
+
+**The near-null direction is p1's top free harmonics.** `held_dz.py` splits each iterate's distance from z0 with
+hstep.py's transform. From iterate 1 on, p1 stays 3.6-4.2e-17 from z0, largest in harmonic 31 (2.0-2.4e-17), then 27
+(7.7-8.4e-18) and 23; the other blocks are within 4-6e-18 and Delta within 1e-21. max|F_p| is 4e-35 there.
+
+**Order of the runs.** jobH.sh was stopped after kcolx while it waited for B1. jobH3.sh ran the control beside kfull,
+and jobH4.sh started `held_h1e-17` (J in 2 parts, as written) before H1, in the lane the control freed. If H1 fails,
+that run is stopped and rerun with 4 parts. The verdicts are read in the written order. `runs_h.txt` also holds the
+decisive H run's lines of 2026-12-01, above a separator line.
