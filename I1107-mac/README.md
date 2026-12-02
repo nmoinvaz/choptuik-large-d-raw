@@ -140,3 +140,11 @@ The e > 0 rows behave as a determined point should. In the third row the family 
 floor), but rD read at the predicted start, off the family, is 1e-7, not the floor: there the null directions are not
 null. From 5b24b4b1 the diagnostics come from a Jacobian at the converged state. `pilot.log` is that second pilot,
 stopped after its e > 0 rows (the same numbers) when the work moved to dh610 (`I1107-dh610/step3/pin/`, amendment 4).
+
+`ratio/` (`negn_ratio.py`, code in `code.txt`): the Domb–Sykes ratio test on #1098's coefficients (`real_D16x.json`,
+copied from `I1098-mac-sing/taylor/`), the prediction of the singularity's place and type before the free march
+reaches it. `ratio.txt`: e* and α from each pair of orders (k − 1, k), for the mid coefficients and for a_k ± range_k/2.
+With the mid coefficients, e* moves from −0.0515 (k 4) to −0.0547 (k 13) and α from 0.75 to 0.52, both monotone in k;
+the ± range sets agree with them to k 10 and scatter from k 11 on, where range_k/|a_k| is 1% (k 11) to 31% (k 13). The spread is
+over fit choices, not an error bar. The planted checks: a fold (1 + e/0.055)^½ is recovered exactly
+(`planted_fold.txt`, exit 0), and the same series judged against α = −1 fails (`planted_fold_as_pole.txt`, exit 1).

@@ -1,0 +1,29 @@
+{"pin_start": "fix1_0004_z0.npz", "e": -0.013835542440660474, "n_src": 2, "e_stop": -0.045, "de": 0.0025, "pdeg": 1, "jstep": 1e-08, "tau": 1e-09, "facc": 1e-20, "kmax": 13, "vis_bar": 1e-12, "mutate_series": 0.0, "code": "f6628537"}
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1107/hp/i1107/negn_pin.py", line 248, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/choptuik-1107/hp/i1107/negn_pin.py", line 219, in main
+    z, nF, info, fac_new = pinned_solve(prob, jac, z0, e_dd, d_pin, a, log, fac)
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1107/hp/i1107/negn_pin.py", line 92, in pinned_solve
+    F = prob.residual(z, e_dd)
+  File "/home/nathan/Source/choptuik-1107/hp/i1107/negn_dd.py", line 508, in residual
+    Ph, Mhh, Ch = self.step_in(Ph, Mhh, Ch, om, n, eq)
+                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1107/hp/i1107/negn_dd.py", line 465, in step_in
+    S = self.regular_series(xa, Ph, Mhh, Ch, om, n, eq)
+  File "/home/nathan/Source/choptuik-1107/hp/i1107/negn_dd.py", line 424, in regular_series
+    ABi = inv_dd(Q.sub(Q.sub(Q.mul(om, self.De), Q.mul(nm1, self.I)), Q.diag(qk)))
+  File "/home/nathan/Source/choptuik-1107/hp/i1107/negn_dd.py", line 70, in inv_dd
+    h, l_ = Q.solve(A, (ej, z))
+            ~~~~~~~^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1107/hp/i1107/ddarr.py", line 128, in solve
+    h, l_ = md.dd_solve(np.ascontiguousarray(A[0], float), np.ascontiguousarray(A[1], float),
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        np.ascontiguousarray(b[0], float), np.ascontiguousarray(b[1], float))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-large-d/.venv/lib/python3.14/site-packages/multidouble/__init__.py", line 129, in dd_solve
+    return _md.dd_solve(_f64(ah, "ah"), _f64(al, "al"), _f64(bh, "bh"), _f64(bl, "bl"))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: singular or non-finite pivot at column 0 (NaN)
