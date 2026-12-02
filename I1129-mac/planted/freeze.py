@@ -15,8 +15,9 @@ Usage (from this folder):
   freeze.py newton START.npz --h0=H [--bar=1e-34] [--parts=4] [--steps=8] [--hours=12] [--tag=T]
       A fresh J (in --parts parts) and V at every iterate.
   A run passes when (i) |Delta - Delta0| <= 1e-25, (ii) gain_P max|(I-UU^T)F_p| <= 1e-27 and (iii) the pending step's
-  Delta part <= 1e-25 hold at one iterate. It fails by the floor rule (an accepted step that cut max|(I-UU^T)F_p| by
-  less than 10x, the bars unmet at the new iterate), the out rule (pending Delta step above 1e-6), lambda below 2^-30,
+  Delta part <= 1e-25 hold at one iterate. It fails by the floor rule (--floor_k consecutive accepted steps that each
+  cut max|(I-UU^T)F_p| by less than 10x, the bars unmet at the new iterate; k 2 for chord, 1 for newton), the out
+  rule (pending Delta step above 1e-6), lambda below 2^-30,
   the step cap or the time cap, or when V has no gap (sigma_{n+1}/sigma_n < 1e2, or sigma_{n+1} not among the
   --ritz_k (24) vectors) or n > --nmax (22). --bar=0 freezes nothing;
   --vctl=random replaces V by a random orthonormal basis of the same size (seed 7). Exit 0 iff the run passes."""
@@ -38,7 +39,13 @@ q, opt = b.q, b.opt
 OUT_STEP, LAM_MIN, ID_BAR, GAP = 1e-6, 2.0 ** -30, 1e-90, 1e2
 NMAX = int(opt("nmax", "22"))  # the stopping rule's configuration 4 raises it to its n
 RITZ_K = int(opt("ritz_k", "24"))  # vectors in the chord and Newton runs' subspace iteration; > n for the gap
+FLOOR_K = int(opt("floor_k", "0"))  # 0: 2 for chord (a chord step carries the last step's remainder), 1 for newton
 mp.dps = 150
+
+
+def floor_stop(cuts, k):
+    """True iff the last k accepted steps each cut the projected residual by less than 10x."""
+    return len(cuts) >= k and all(c < 10 for c in cuts[-k:])
 
 
 def mpm(a):
@@ -244,6 +251,8 @@ def mode_run(path, kpath, kind):
     b.head(f"freeze {kind}", path, mt, ksf, N)
     print(f"bar {bar:g}; vctl {vctl or '-'}; " + (f"K {kpath}" if kind == "chord" else f"J in {parts} parts")
           + f"; h0 {h:+.0e}; cap {steps} steps, {hours} h", flush=True)
+    fk = FLOOR_K or (2 if kind == "chord" else 1)
+    print(f"floor: {fk} consecutive cuts under 10x", flush=True)
     t0 = time.time()
     ctx.prec = q.BC
     D0 = q.psum(z0, L - 1)
@@ -253,7 +262,7 @@ def mode_run(path, kpath, kind):
     nJ, nF = 0, 2
     print(f"F(z0) and F(z) {time.time() - t0:.0f} s", flush=True)
     log = open(os.path.join(fdir, f"{tag}.jsonl"), "w")
-    n, cut, verdict, Kst = 0, None, None, None
+    n, cut, cuts, verdict, Kst = 0, None, [], None, None
     while True:
         t1 = time.time()
         b.save_o(os.path.join(fdir, f"{tag}_it{n}.npz"), z, mt)
@@ -289,8 +298,8 @@ def mode_run(path, kpath, kind):
             stop = "met"
         elif bar > 0 and vctl == "" and (info["n"] > NMAX or (info["n"] and (info["gap"] or 0) < GAP)):
             stop = f"V: n {info['n']}, gap {info['gap']}"
-        elif cut is not None and cut < 10:
-            stop = f"floor (cut {cut:.2f}x)"
+        elif floor_stop(cuts, fk):
+            stop = f"floor (cuts {', '.join(f'{c:.2f}x' for c in cuts[-fk:])})"
         elif abs(sD) > OUT_STEP or not math.isfinite(sD):
             stop = f"out (pending Delta step {sD:+.3e})"
         elif n >= steps:
@@ -335,6 +344,7 @@ def mode_run(path, kpath, kind):
             break
         fPt = presid(Ua, Ft, L)
         cut = fmP / fPt if fPt > 0 else math.inf
+        cuts.append(cut)
         z, Fp, n = zt, Ft, n + 1
     log.close()
     ok = verdict is None

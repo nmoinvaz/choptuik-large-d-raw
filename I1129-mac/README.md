@@ -3053,3 +3053,41 @@ reference, relative 8.02e-1).
   gain_P · max|(I − UUᵀ)F_p| 9.7358e-33, next Delta step +7.5408e-43. z₃ is diagnostic: configuration 4b stays FAIL
   under the floor rule as written. Whether to rerun it under a changed floor rule, written before the run, is t5's
   decision.
+
+**The chord floor rule, revised (added 2026-12-02 08:19 UTC, before any run under it).** t5's ruling: configuration 4b's FAIL
+of 07:45 stands as written. One rerun is allowed as a new experiment, written down here before it runs. The rule is
+revised after that failure because a one-step floor misjudges a chord: `floor24` showed that a chord step's residual
+carries the previous step's nonlinear remainder, so a cut under 10× can come just before a cut of 10¹⁴×.
+
+- New floor rule for every chord run that starts after this note: the run ends by the floor when two consecutive
+  accepted steps each cut max|(I − UUᵀ)F_p| by less than 10×, and the bars are unmet at the new iterate. t5 offered
+  this form or the step norm failing to fall 10× twice. This one is used because it keeps the quantity the rule has
+  always watched.
+- Unchanged: bars (i)–(iii), the out rule, λ ≥ 2⁻³⁰, the step and time caps, the V gap rule, n ≤ --nmax, the 3 h
+  timeout per run. Newton runs (jobZ3) keep the one-step floor.
+- Code: `freeze.py` takes `--floor_k` (default 2 for chord, 1 for newton). Each run's log names its rule on the line
+  after the header ("floor: k consecutive cuts under 10x"). A log without that line ran under the one-step rule.
+- Check of the code change, `floorrule_check.py`: the stop function, applied with k = 1 to the cuts recorded in
+  `freeze/chord_h1e-17_n24.jsonl`, must stop at the iterate the run stopped at (it 2). Control: with k = 2 it must not
+  stop there. The script exits 0 iff both hold.
+
+Runs (jobZ8, one lane, all under the new rule, from Delta0 + 1e-17, each with the 3 h timeout):
+
+1. `chord_h1e-17_n24_f2`: n 24 (`--bar=1.144e-25 --nmax=24 --ritz_k=28`). Pass: (i)–(iii) at one iterate. Check:
+   it 0–2's Delta − Delta0 and max|(I − UUᵀ)F_p| equal the 07:45 run's exactly, since the path does not depend on the
+   rule until a stop. A mismatch is a discrepancy that stops the work until its cause is known.
+2. `chord_h1e-17_n24_random`: the same with `--vctl=random`. It must fail.
+3. `chord_h1e-17_n22_f2`: n 22 (`--bar=2.29e-30 --nmax=22`).
+4. `chord_h1e-17_n22_random`: the same with `--vctl=random`. It must fail.
+
+Configuration 4b passes if run 1 passes and run 2 fails; configuration 4 (n 22) passes if run 3 passes and run 4 fails.
+
+- `chord_h1e-17_n22` (started 07:45 under the one-step rule, no step accepted yet) is stopped by hand before jobZ8
+  starts, since the rule it ran under no longer applies to it. Its log is kept. jobZ6, which would have run the two
+  controls under the old rule next, is stopped with it.
+- `chord_h1e-17` (n 20, started 06:14 under the one-step rule) runs on. If it ends by any stop other than the
+  one-step floor, its verdict holds under the new rule, because the two rules give the same path until a floor stop.
+  If it ends by the one-step floor, it is rerun under the new rule as `chord_h1e-17_f2` after jobZ1's list.
+- jobZ1's later chords (`chord_h1e-10`, `chord_h1e-17_random`, `chord_h1e-17_bar0`) start after this note and so run
+  under the new rule.
+- The stopping rule (06:11) is unchanged, and these runs are part of today's queue.
