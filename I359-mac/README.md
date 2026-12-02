@@ -65,3 +65,11 @@ FAILS) and `static_front.py` (the reduced layer through its sonic point, and the
 the self-similarity horizon, n = 400–6400; PASS). `static_front_reduced.csv`: Y_s, Y_∞, d_∞, compactness behind the
 front, front position per k. `static_front_finite_n.csv`: u_∞/n against d_∞(k), the first layer's value, E2's
 residual. Controls: `_mut_const` and `_mut_mom` FAIL; `_mut_reg` (wrong slope at the sonic point) has no effect.
+
+## zhao_map/ and lit/ (items 6 and 7: the literature)
+
+`zhao_map.py` (sympy) maps the stationary solution of SUPERCRITICAL.md §1 to the fixed point of Zhao's D-dimensional
+type-k family (arXiv:1503.00666, (2.17), (B.3)) with k = √n κ, checks his field equations (2.6)–(2.9) on it, and finds
+his characteristic polynomial (B.1) equal to §1's bracket under λ = κλ_Z/(1 + κ). PASS (exit 0); controls
+`--mutate=k` and `--mutate=b` FAIL (exit 1). Part 2 reproduces three discrepancies in the paper (notes/LIT_REVIEW.md,
+#359 addendum). `lit/read_log.md`: the URLs, sizes and SHA-256 hashes of the PDFs read, and the quotes used.
