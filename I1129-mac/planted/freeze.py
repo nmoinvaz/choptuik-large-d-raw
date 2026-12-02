@@ -17,7 +17,7 @@ Usage (from this folder):
   A run passes when (i) |Delta - Delta0| <= 1e-25, (ii) gain_P max|(I-UU^T)F_p| <= 1e-27 and (iii) the pending step's
   Delta part <= 1e-25 hold at one iterate. It fails by the floor rule (an accepted step that cut max|(I-UU^T)F_p| by
   less than 10x, the bars unmet at the new iterate), the out rule (pending Delta step above 1e-6), lambda below 2^-30,
-  the step cap or the time cap, or when V has no gap (sigma_{n+1}/sigma_n < 1e2) or n > 22. --bar=0 freezes nothing;
+  the step cap or the time cap, or when V has no gap (sigma_{n+1}/sigma_n < 1e2) or n > --nmax (22). --bar=0 freezes nothing;
   --vctl=random replaces V by a random orthonormal basis of the same size (seed 7). Exit 0 iff the run passes."""
 import json
 import math
@@ -34,7 +34,8 @@ import basin as b  # noqa: E402
 import held as hd  # noqa: E402
 
 q, opt = b.q, b.opt
-OUT_STEP, LAM_MIN, ID_BAR, GAP, NMAX = 1e-6, 2.0 ** -30, 1e-90, 1e2, 22
+OUT_STEP, LAM_MIN, ID_BAR, GAP = 1e-6, 2.0 ** -30, 1e-90, 1e2
+NMAX = int(opt("nmax", "22"))  # the stopping rule's configuration 4 raises it to its n
 mp.dps = 150
 
 

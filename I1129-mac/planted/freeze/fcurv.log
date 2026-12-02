@@ -1,0 +1,39 @@
+basin freeze fcurv start 2026-12-02 06:53:47; kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']}; python-flint 0.9.0; D1000_zJ0.5.npz: D 1000.0 N 499 M 48 kfreeze 31 kc 240; full system ks 1517 a 8.0; args s2/K_D1000.npz
+reference d_Delta -2.683613e-16 (/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/raw1129/I1129-mac/planted/freeze/f1_ident.log)
+K: 289x289 at 640 bits (J 8 parts + B in 49 columns); max|K K^-1 - I| 1.35e-155; Delta gain 2.2732e+30; 7 s
+ritz (k 30): sigma 4.0438e-39, 5.4472e-39, 1.4611e-38, 1.6887e-38, 5.0133e-38, 5.1959e-38, 1.2183e-37, 1.2803e-37, 2.7425e-37, 2.7441e-37, 5.0873e-37, 5.6923e-37, 1.0469e-36, 1.0888e-36, 2.0069e-36, 2.1839e-36, 3.1917e-36, 4.4398e-36, 7.8469e-36, 8.7108e-36, 1.0042e-32, 1.0043e-32, 5.2229e-28, 5.2229e-28, 2.5053e-23, 2.5053e-23, 9.9222e-19, 9.9249e-19, 2.2992e-14, 2.3291e-14; 66 s
+F_p at h +1.0000e-17 (evaluated): max|F_p| 4.5447e-21
+F_p at h +1.0000e-18 (evaluated): max|F_p| 4.5447e-22
+F_p at h -1.0000e-17 (evaluated): max|F_p| 4.5447e-21
+F: 4 evaluations, 1270 s
+n 0 (sigma_n -, sigma_n+1 4.0438e-39): |V^T e_D|^2 0.0000e+00, gain_P 2.2732e+30; frozen offset h |V^T e_D|^2 0.000e+00 at 1e-17, 0.000e+00 at 1e-10
+  h +1.0000e-17: d_Delta -4.989191e-15; N -4.9792e-15; N/h^2 -4.9792e+19; max|d| off Delta 2.548e-06
+  h +1.0000e-18: d_Delta -5.079191e-17; N -4.9792e-17; N/h^2 -4.9792e+19; max|d| off Delta 2.548e-08
+  h -1.0000e-17: d_Delta -4.969191e-15; N -4.9792e-15; N/h^2 -4.9792e+19; max|d| off Delta 2.548e-06
+  N(h1)/N(h2) 100.000000 (quadratic: 100.000000); N(h3)/N(h1) 1.000000 (quadratic: 1)
+n 20 (sigma_n 8.7108e-36, sigma_n+1 1.0042e-32): |V^T e_D|^2 5.5161e-14, gain_P 3.7740e+27; frozen offset h |V^T e_D|^2 5.516e-31 at 1e-17, 5.516e-24 at 1e-10
+  h +1.0000e-17: d_Delta -2.683613e-16; N -2.5836e-16; N/h^2 -2.5836e+18; max|d| off Delta 1.409e-11
+  h +1.0000e-18: d_Delta -3.583613e-18; N -2.5836e-18; N/h^2 -2.5836e+18; max|d| off Delta 1.409e-13
+  h -1.0000e-17: d_Delta -2.483613e-16; N -2.5836e-16; N/h^2 -2.5836e+18; max|d| off Delta 1.409e-11
+  N(h1)/N(h2) 100.000000 (quadratic: 100.000000); N(h3)/N(h1) 1.000000 (quadratic: 1)
+n 22 (sigma_n 1.0043e-32, sigma_n+1 5.2229e-28): |V^T e_D|^2 9.2112e-12, gain_P 9.0846e+23; frozen offset h |V^T e_D|^2 9.211e-29 at 1e-17, 9.211e-22 at 1e-10
+  h +1.0000e-17: d_Delta -9.673344e-18; N +3.2666e-19; N/h^2 +3.2666e+15; max|d| off Delta 1.818e-15
+  h +1.0000e-18: d_Delta -9.967334e-19; N +3.2666e-21; N/h^2 +3.2666e+15; max|d| off Delta 1.818e-17
+  h -1.0000e-17: d_Delta +1.032666e-17; N +3.2666e-19; N/h^2 +3.2666e+15; max|d| off Delta 1.818e-15
+  N(h1)/N(h2) 100.000000 (quadratic: 100.000000); N(h3)/N(h1) 1.000000 (quadratic: 1)
+n 24 (sigma_n 5.2229e-28, sigma_n+1 2.5053e-23): |V^T e_D|^2 1.4450e-09, gain_P 2.3340e+20; frozen offset h |V^T e_D|^2 1.445e-26 at 1e-17, 1.445e-19 at 1e-10
+  h +1.0000e-17: d_Delta -9.999280e-18; N +7.2002e-22; N/h^2 +7.2002e+12; max|d| off Delta 2.173e-19
+  h +1.0000e-18: d_Delta -9.999928e-19; N +7.2002e-24; N/h^2 +7.2002e+12; max|d| off Delta 2.171e-21
+  h -1.0000e-17: d_Delta +1.000072e-17; N +7.2002e-22; N/h^2 +7.2002e+12; max|d| off Delta 2.174e-19
+  N(h1)/N(h2) 100.000000 (quadratic: 100.000000); N(h3)/N(h1) 1.000000 (quadratic: 1)
+n 26 (sigma_n 2.5053e-23, sigma_n+1 9.9222e-19): |V^T e_D|^2 2.2085e-07, gain_P 7.3733e+16; frozen offset h |V^T e_D|^2 2.208e-24 at 1e-17, 2.208e-17 at 1e-10
+  h +1.0000e-17: d_Delta -9.999998e-18; N -1.3251e-25; N/h^2 -1.3251e+09; max|d| off Delta 7.073e-22
+  h +1.0000e-18: d_Delta -9.999998e-19; N -1.3251e-27; N/h^2 -1.3251e+09; max|d| off Delta 7.068e-23
+  h -1.0000e-17: d_Delta +9.999998e-18; N -1.3251e-25; N/h^2 -1.3251e+09; max|d| off Delta 7.083e-22
+  N(h1)/N(h2) 100.000000 (quadratic: 100.000000); N(h3)/N(h1) 1.000000 (quadratic: 1)
+n 28 (sigma_n 9.9249e-19, sigma_n+1 2.2992e-14): |V^T e_D|^2 3.4762e-05, gain_P 4.2921e+13; frozen offset h |V^T e_D|^2 3.476e-22 at 1e-17, 3.476e-15 at 1e-10
+  h +1.0000e-17: d_Delta -9.999652e-18; N +1.8741e-27; N/h^2 +1.8741e+07; max|d| off Delta 8.226e-21
+  h +1.0000e-18: d_Delta -9.999652e-19; N +1.8741e-29; N/h^2 +1.8741e+07; max|d| off Delta 8.226e-22
+  h -1.0000e-17: d_Delta +9.999652e-18; N +1.8741e-27; N/h^2 +1.8741e+07; max|d| off Delta 8.226e-21
+  N(h1)/N(h2) 100.000000 (quadratic: 100.000000); N(h3)/N(h1) 1.000000 (quadratic: 1)
+check: d_Delta at n 20, h 1e-17 -2.683613e-16 against F1's -2.683613e-16: PASS; 1352 s; 2026-12-02 07:16:19

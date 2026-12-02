@@ -1,0 +1,14 @@
+basin run start 2026-12-02 04:20:59; kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']}; python-flint 0.9.0; D1000_zJ0.5.npz: D 1000.0 N 499 M 48 kfreeze 31 kc 240; full system ks 1517 a 8.0; args start/D1000_zJ0.5.npz --h0=1e-17 --stages=13:31 --tag=held_h1e-17
+stages [13, 15, 17, 19, 21, 23, 25, 27, 29, 31]; J in 2 parts; h0 +1e-17; cap 8 steps per stage, 12.0 h
+stage kfreeze 13: F(z0) and F(z) 746 s
+K: 289x289 at 640 bits (J_A0 2 parts + B in 0 columns); max|K K^-1 - I| 5.45e-168; Delta gain 9.8045e+20; cond(J_A0 leading part) 8.92e+18; 2 s
+  stage 13 it 0: Delta - Delta0 +1.000000e-17; max|F_p| 4.545e-21; gain 9.805e+20; step Delta -1.000e-17, max 1.000e-17; p1 step above c 3.79e-33, up to c 2.10e-18; lambda 1 after 1 trial(s); J (2 parts) 157 s, F 189 s; 2026-12-02 04:39:14
+K: 289x289 at 640 bits (J_A0 2 parts + B in 0 columns); max|K K^-1 - I| 5.09e-162; Delta gain 6.2211e+25; cond(J_A0 leading part) 2.52e+19; 5 s
+  stage 13 it 1: Delta - Delta0 -9.377691e-22; max|F_p| 1.101e-35; gain 6.221e+25; step Delta +9.449e-22, max 1.269e-17; p1 step above c 2.15e-32, up to c 7.39e-18; lambda 1 after 1 trial(s); J (2 parts) 256 s, F 307 s; 2026-12-02 04:48:41
+K: 289x289 at 640 bits (J_A0 2 parts + B in 0 columns); max|K K^-1 - I| 4.78e-162; Delta gain 1.4575e+26; cond(J_A0 leading part) 5.39e+18; 3 s
+  stage 13 it 2: floor (cut 0.22x) with J in 2 parts; going on with J in 4 parts from this iterate, 8 more steps at most
+K: 289x289 at 640 bits (J_A0 4 parts + B in 0 columns); max|K K^-1 - I| 2.51e-156; Delta gain 8.9537e+30; cond(J_A0 leading part) 5.39e+18; 4 s
+  stage 13 it 2: Delta - Delta0 +7.136013e-24; max|F_p| 4.950e-35; gain 8.954e+30; step Delta -1.609e-24, max 9.723e-18; p1 step above c 1.51e-32, up to c 5.08e-18; lambda 1 after 1 trial(s); J (4 parts) 2561 s, F 258 s; 2026-12-02 05:40:07
+K: 289x289 at 640 bits (J_A0 4 parts + B in 0 columns); max|K K^-1 - I| 3.60e-156; Delta gain 1.0535e+31; cond(J_A0 leading part) 2.57e+18; 3 s
+  stage 13 it 3: Delta - Delta0 +5.527511e-24; max|F_p| 2.816e-35; gain 1.054e+31; pending Delta -3.298e-24; p1 step above c 6.64e-33, up to c 3.47e-18; J (4 parts) 2732 s; floor (cut 1.76x); 2026-12-02 06:25:42
+held held_h1e-17: stage 13: floor (cut 1.76x); 5 J, 5 F; 7482 s; rc 1; 2026-12-02 06:25:42

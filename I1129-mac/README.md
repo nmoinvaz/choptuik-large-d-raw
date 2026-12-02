@@ -2823,3 +2823,138 @@ from 1e-10 would mean V rotates between iterates, and is reported as a discrepan
 `nearnull_K_D1000_k26.log`, cannot pass: the log prints 5 significant digits, so its values carry up to 1.2e-5 of
 rounding. F1 now requires equality to the log's 5 digits. A dry run of `ritz` on `s2/K_D1000.npz` (no F) gave σ1
 4.0438e-39, σ20 8.7108e-36 and σ21 1.0042e-32, n 20, gap 1152.8, ‖Vᵀe_Δ‖² 5.516e-14 and gain_P 3.774e27, in 58 s.
+
+**Note on the prediction (written 2026-12-02 05:25 UTC, before F1 ran; not a criterion).** The prediction above counts
+only the offset frozen along V. It leaves out the curvature in Delta that ended step 2 (amendment 3): F_A0's quadratic
+part 3.543e-4 h², which K⁻¹ carries into Delta as −4.98e19 h². Through PK⁻¹ that term is not measured. P drops the 20
+directions below 1e-34, so the frozen Delta gain is 3.77e27 against 2.27e30. If the curvature's Delta component scales
+with the gain, it is about 8e16 h², which is 8e-4 in size at h = 1e-10 (the run leaves the basin at step 1) and 8e-18 at
+h = 1e-17 (a slow contraction, not 5.5e-31 at once). The first chord step from each start measures it. Their logs give
+Delta − Delta0 per step, so the two readings can be told apart.
+
+### Basin item: J_full and B1 (written 2026-12-02 05:54 UTC)
+
+**B1 fails.** J_full(z0) (`basin.py kfull`, eight parts, 14357 s, rc 0; `basin/kfull_D1000.log`) and kmat's K
+(J_A0 + B) give different chord steps at `s2/h21/main_it0.npz`: max|d_full − d_K|/max|d_K| = 1.94e2 and Delta's part
+1.63e1, against a bar of 1e-6 (`basin/b1_D1000.log`, rc 1). By the criteria, kmat builds K at the other D, and the
+failure is reported here.
+
+**Cause (`kdiff.py`, `basin/kdiff_D1000.log`, a diagnostic).** The two matrices are equal in every entry outside K's
+49 B columns. In those columns they differ by the central differences' error, all in the horizon p rows:
+
+| Columns | max\|J_full − K\| | relative to the column |
+|---|---|---|
+| p1, c0, p, m, c (J_A0's) | 0 | 0 |
+| m_h (B) | 5.099e-23 (row 156) | 5.644e-25 |
+| Delta (B) | 2.367e-34 (row 152) | 5.209e-31 |
+
+That error sets K's near-null spectrum, and freezing removes it (`freeze_spec.py`, `freeze/spec_Kfull_D1000.log` and
+`freeze/spec_K_D1000.log`, rc 0):
+
+| | J_full | K = J_A0 + B |
+|---|---|---|
+| Delta gain | 2.7768e33 | 2.2732e30 |
+| n below 1e-34 | 20 (harmonics 13-31) | 20 (harmonics 13-31) |
+| σ_1 | 4.7202e-42 | 4.0438e-39 |
+| σ_20 | 1.8722e-37 (harmonic 13) | 8.7108e-36 |
+| σ_21 (harmonic 11) | 1.0047e-32 | 1.0042e-32 |
+| σ_23 (harmonic 9) | 5.2229e-28 | 5.2229e-28 |
+| gap σ_21/σ_20 | 5.366e4 | 1152.8 |
+| \|Vᵀe_Delta\|² | 5.5803e-14 | 5.5161e-14 |
+| frozen Delta gain (gain_P) | 3.7722e27 | 3.7740e27 |
+
+- In J_full the 20 vectors come in ten pairs of equal σ (to the 5 digits printed). Each vector mixes p1 harmonics;
+  the pairs' largest harmonic runs from 31 (σ 4.7e-42) down to 13 (σ 1.9e-37). In K the pairs are split by the
+  difference error.
+- Above the gap the spectra agree, and the frozen Delta gains agree to 5e-4. So K stands in for J_full in the frozen
+  system, and not in the near-null directions. F1 and F2 use K as written.
+- The step-2 and basin chord runs with K used near-null directions that are not J_full's. Step 2's verdict does not
+  rest on them: the held control (`held/ctl_c31_h1e-17`) used a fresh jacobian_s and failed the same way.
+- H1 was not started: jobH5 gated it on B1 (`runs_h.txt`, 05:50). kdiff now checks J_full against kmat's K entry by
+  entry. H1 (J⁽³¹⁾ in two parts against J_full) is deferred behind option (b).
+
+### Held item, option (b): F1 and what it predicts (written 2026-12-02 06:09 UTC, before F2's first step)
+
+**F1 passes** (`freeze/f1_ident.log`, rc 0, 783 s): identity 2.132e-176 (4.691e-156 relative, bar 1e-90), the bound
+(|d_Δ| 2.684e-16 ≤ 1.715e7), and the reference (σ1 4.0438e-39, σ20 8.7108e-36, σ21 1.0042e-32, n 20). Its control
+(`--ictl=drop`) was running when this was written.
+
+**The curvature survives the freeze.** F1's step from Δ0 + 1e-17 has d_Δ = −2.683613e-16. The frozen offset alone
+gives −h(1 − ‖Vᵀe_Δ‖²) = −1.000e-17, so the nonlinear part of F_p carried through PK⁻¹ adds −2.58e-16. That is 19×
+below the unfrozen term (−4.98e19 h², −4.98e-15 at this h) and 32× above the estimate in the note above (8e16 h²).
+
+**Prediction for F2 and the Newton runs (not a criterion).** If the term is quadratic, c = 2.58e18 and a full step maps
+a Delta error e to about −c e². From 1e-17 the full step lands at −2.58e-16, and the next would be near −1.7e-13. The
+damping (accept when the next projected step is at most (1 − λ/2) of this one) then cuts λ to about 1/16, which reduces
+the residual by about 1.5×, so the floor rule ends `chord_h1e-17` at it 1. A fresh K changes only the near-null
+directions, so `newton` from 1e-17 is expected to end the same way at it 1, and both runs from 1e-10 as well. This scalar
+model leaves out the other coordinates of d. The frozen system's basin is then about 1/c = 4e-19, two decades inside the
+fit's 1e-17.
+
+**Diagnostic to follow (`fcurv.py`, no bar).** F_p at h = 1e-17, 1e-18 and −1e-17, and d_Δ at each with V the n
+smallest singular vectors for n = 0, 20, 22, 24, 26, 28 (k 30). It reports the nonlinear part N(h) = d_Δ + h(1 − ‖Vᵀe_Δ‖²)
+and N/h². N(1e-17)/N(1e-18) = 100 and N(−1e-17) = N(1e-17) mean a quadratic term. Freezing more harmonic pairs
+(11 at σ 1.0e-32, 9 at σ 5.2e-28) lowers gain_P and may lower c, but raises the frozen offset h‖Vᵀe_Δ‖². The report
+gives both per n. Its check: at n 20 and h 1e-17 it must reproduce F1's d_Δ to 7 digits; the control `--hscale=1.001`
+must break that.
+
+### Stopping rule for the fast method at D 1e3 (written 2026-12-02 06:11 UTC, before the last runs)
+
+t5's order (with Nathan's agreement): finish today's queue as written. The fast method passes only if some
+configuration converges from Delta0 + 1e-17 to the 1e-25 bar at D 1e3 with its control failing. If none does by the end
+of these runs, the fast-method work stops.
+
+**A configuration converges** when its run, started at Delta0 + 1e-17, meets its own pass bars at one iterate
+(|Delta − Delta0| ≤ 1e-25 and the run's gain and pending-step bars) before its stop rules or caps end it. Its control
+must fail as written. The configurations are:
+
+1. Held, option (a): `held/held_h1e-17` (stages 13-31, fresh J). Control: `held/ctl_c31_h1e-17` (failed, rc 1).
+2. Freeze chord: `freeze/chord_h1e-17` (K = `s2/K_D1000.npz` fixed, bar 1e-34). Controls: `chord_h1e-17_random` and
+   `chord_h1e-17_bar0`.
+3. Freeze Newton: `freeze/newton_h1e-17` (fresh J in 4 parts, bar 1e-34). Controls: `chord_h1e-17_bar0` and
+   `held/ctl_c31_h1e-17` (nothing held, fresh J).
+4. Freeze chord at a higher bar, made only if `fcurv` predicts it. Take the smallest n in {22, 24, 26, 28} for which:
+   - the term is quadratic: N(1e-17)/N(1e-18) in [90, 110] and N(−1e-17)/N(1e-17) in [0.9, 1.1];
+   - |N/h²| · 1e-17 ≤ 0.1 at h = 1e-17;
+   - the frozen offset 1e-17 ‖Vᵀe_Δ‖² ≤ 3e-26 (a third of the bar);
+   - σ_{n+1}/σ_n ≥ 1e2.
+
+   For that n, run one chord from 1e-17 with V the n smallest singular vectors (bar the geometric mean of σ_n and
+   σ_{n+1}, NMAX raised to n). Its control is `--vctl=random` at the same n. If no n qualifies, this run is not made.
+
+The runs from 1e-10 (`chord_h1e-10`, `newton_h1e-10`) are reported but do not decide the verdict. `held_h1e-10` is not
+run. If no configuration converges, the basin item at D 250 and D 2000 is not run, the verdict is posted on #1129 with
+the measurements, and a replacement section for gist 2 is drafted for t5.
+
+### fcurv and configuration 4 (written 2026-12-02 07:17 UTC, before configuration 4's runs)
+
+`fcurv.py` (`freeze/fcurv.log`, rc 0, 1352 s; K = `s2/K_D1000.npz`, ritz k 30). Its check passed: d_Δ at n 20 and
+h 1e-17 is −2.683613e-16, F1's value. The first run (06:27-06:50) crashed in its reference parser after its F
+evaluations (`freeze/fcurv_crash1.log`); the rerun parses first and caches F_p (`freeze/fcurv_Fp.json`).
+
+| n frozen | σ_n | σ_{n+1} | ‖Vᵀe_Δ‖² | gain_P | c = N/h² | c · 1e-17 | offset at 1e-17 | offset at 1e-10 |
+|---|---|---|---|---|---|---|---|---|
+| 0 | - | 4.0438e-39 | 0 | 2.2732e30 | −4.9792e19 | 5.0e2 | 0 | 0 |
+| 20 | 8.7108e-36 | 1.0042e-32 | 5.5161e-14 | 3.7740e27 | −2.5836e18 | 2.6e1 | 5.516e-31 | 5.516e-24 |
+| 22 | 1.0043e-32 | 5.2229e-28 | 9.2112e-12 | 9.0846e23 | +3.2666e15 | 3.3e-2 | 9.211e-29 | 9.211e-22 |
+| 24 | 5.2229e-28 | 2.5053e-23 | 1.4450e-9 | 2.3340e20 | +7.2002e12 | 7.2e-5 | 1.445e-26 | 1.445e-19 |
+| 26 | 2.5053e-23 | 9.9222e-19 | 2.2085e-7 | 7.3733e16 | −1.3251e9 | 1.3e-8 | 2.208e-24 | 2.208e-17 |
+| 28 | 9.9249e-19 | 2.2992e-14 | 3.4762e-5 | 4.2921e13 | +1.8741e7 | 1.9e-10 | 3.476e-22 | 3.476e-15 |
+
+- At every n, N(1e-17)/N(1e-18) = 100.000000 and N(−1e-17)/N(1e-17) = 1.000000: the term is quadratic.
+- n 0 reproduces amendment 3's c = 4.9792e19 (`s2/lincheck_D1000.log`).
+- Each harmonic pair frozen lowers c by 2.5 to 4 decades and raises ‖Vᵀe_Δ‖² by 2 to 3 decades.
+
+**Configuration 4 is made at n 22.** n 22 is the smallest n that meets the stopping rule's four conditions:
+quadratic, c · 1e-17 = 0.033 ≤ 0.1, offset 9.2e-29 ≤ 3e-26, and σ23/σ22 = 5.2e4 ≥ 1e2. n 24 also qualifies.
+
+- Run: `freeze.py chord start/D1000_zJ0.5.npz s2/K_D1000.npz --h0=1e-17 --bar=2.29e-30 --nmax=22
+  --tag=chord_h1e-17_n22` (bar the geometric mean of σ22 and σ23).
+- Control: the same with `--vctl=random --tag=chord_h1e-17_n22_random`. It must fail.
+- Prediction (not a criterion): e₁ ≈ N = 3.3e-19, e₂ ≈ c e₁² = 3.5e-22, e₃ ≈ 4e-28, so Delta meets 1e-25 at it 3 or 4,
+  held at the frozen offset 9.2e-29. Off Delta, the first step is 1.8e-15 at most.
+
+**What a pass would show, and what it would not.** The planted start differs from z0 only in Delta. The frozen
+coordinates stay at the start's values, so the final Delta error is w·Vᵀ(z_start − z*), with |w| = 3.0e-6 at n 22.
+A real start also differs from z* in the frozen coordinates (harmonics 11-31 of p1). To reach 1e-25 it then needs
+those coordinates within about 3e-20 of z*'s. The planted test does not measure that.

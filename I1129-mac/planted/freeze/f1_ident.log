@@ -1,0 +1,8 @@
+basin freeze ident start 2026-12-02 05:53:06; kernel {'path': '/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/93c46acf-12fa-4cec-bdfa-fe7074d92047/scratchpad/site1129b/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble@git:09f1118', 'multishoot-4.1.0']}; python-flint 0.9.0; D1000_zJ0.5.npz: D 1000.0 N 499 M 48 kfreeze 31 kc 240; full system ks 1517 a 8.0; args start/D1000_zJ0.5.npz s2/K_D1000.npz --h0=1e-17
+K: 289x289 at 640 bits (J 8 parts + B in 49 columns); max|K K^-1 - I| 1.35e-155; Delta gain 2.2732e+30; 8 s
+ritz: sigma 4.0438e-39, 5.4472e-39, 1.4611e-38, 1.6887e-38, 5.0133e-38, 5.1959e-38, 1.2183e-37, 1.2803e-37, 2.7425e-37, 2.7441e-37, 5.0873e-37, 5.6923e-37, 1.0469e-36, 1.0888e-36, 2.0069e-36, 2.1839e-36, 3.1917e-36, 4.4398e-36, 7.8469e-36, 8.7108e-36, 1.0042e-32, 1.0043e-32, 5.2229e-28, 5.2229e-28; 71 s
+F1 at z0 +1e-17 e_Delta: n 20, sigma_n 8.7108e-36, sigma_n+1 1.0042e-32 (gap 1152.8); |V^T e_Delta|^2 5.5161e-14; Delta gain 2.2732e+30, gain_P 3.7740e+27; max|F_p| 4.545e-21, max|(I-UU^T)F_p| 4.545e-21; d_Delta -2.683613e-16
+  identity max|(I-UU^T)(F_p+Kd)| 2.132e-176, relative 4.691e-156 (bar 1e-90): PASS
+  bound |d_Delta| 2.684e-16 <= gain_P max|(I-UU^T)F_p| 1.715e+07: PASS
+  reference nearnull_K_D1000_k26.log (equal to its 5 digits): sigma_1 4.0438e-39 (4.0438e-39), sigma_20 8.7108e-36 (8.7108e-36), sigma_21 1.0042e-32 (1.0042e-32), n 20 (20): PASS
+freeze ident: does what it must; 783 s; rc 0; 2026-12-02 06:06:09
