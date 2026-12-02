@@ -78,6 +78,8 @@ a band of 3e-13 from its coefficient ranges.
 | `m16j11`: jP 11 | 0.21875 | 12 | 1.556794107618052 | −2.7e-7 |
 | `m16j11xm`: jP 11 | 0.1875 | 16 | 1.556793518518031 | −8.6e-7 |
 | `m16j9`: jP 9 | 0.21875 | 12 | 1.556792507687743 | −1.9e-6 |
+| `m20j11`: M 20, jP 11 | 0.21875 | 12 | 1.556792964253023 | −1.4e-6 |
+| `m16j11xm3125`: jP 11 (`run2.sh`; max|F| 6.2e-24, smin 2.3e-18) | 0.3125 | 12 | 1.556837186793191 | +4.3e-5 |
 
 Each converged to max|F| ≤ 1.2e-26, and every matching condition, including the P components outside jP, holds to
 1e-27. The residual on the straight line between the first two is a parabola, 1.2e-14 at the midpoint: two distinct
@@ -87,4 +89,35 @@ family about 2e-6 wide in Δ.
 
 An earlier jump to e = −0.008 is n = −125, a centre resonance: Δ 1.557567815584167, 4.7e-5 from the series, with
 exactly 16 (= M) weak directions (`res125/`, killed after its first Newton phase). The code now refuses an e within
-0.1 of an odd n.
+0.1 of an odd n. `run2.sh`'s second variant (x_m 0.375) was stopped after seeding, to free the Mac for the probes
+below.
+
+`diag124/probe/` (code ffae906c; `weakprobe2.py`, `weakprobe3.py`): the Jacobian at a converged n < 0 state, by central
+differences at two steps (1e-10 and 1e-8 relative to max(|z|, 1e-2)).
+
+| state | n | s_max | 4 weak | 12 smallest, step 1e-10 | 12 smallest, step 1e-8 |
+|---|---|---|---|---|---|
+| `m16j11` jump (jP 11) | −124.0 | 46.8 | 6.8e-6 – 1.6e-5 | 6.7e-17, 11 × 4.0e-15 | 4.6e-19 – 1.8e-16 |
+| dh610 `neg16j11` fix1 point 4 (jP 11) | −72.3 | 3.07 | 1.6e-4 – 3.7e-4 | 5.0e-17, 11 × 2.6e-16 | 7.4e-19 – 1.8e-16 |
+
+The 12 smallest move with the difference step: they are the formula's floor, not the problem's. Along each of the 8
+weakest right vectors v, max|F(z + εv)| grows as κε² with κ = 9e-4 to 2e-2 (ε 1e-8, 1e-6, 1e-4), not as sε. The
+vectors lie in M_h (0.4–0.99) and the P₁ coefficients a, with Δ components of 0.02 to 0.47. The control, the two
+strongest vectors (W, a), gives max|F| = 0.55–0.93 sε, linear (`m16j11.log`, `j11fix4.log`).
+
+Family or degenerate root (`fam_j11fix4.log`, at n = −72.3): displace z by ε along v, then re-solve in the strong
+subspace only (s ≥ 1e-9 s_max, the weak directions held):
+
+| v | v_Δ | ε | max|F| after the displacement | after the chord | Δ − Δ(z) | ε v_Δ |
+|---|---|---|---|---|---|---|
+| v₆₀ | −0.473 | 1e-6 | 4.4e-14 | 5.8e-27 | −4.730e-7 | −4.730e-7 |
+| v₆₀ | −0.473 | 1e-4 | 4.4e-10 | 7.4e-28 | −4.730e-5 | −4.730e-5 |
+| v₆₀ | −0.473 | 1e-3 | 4.4e-8 | 9.6e-29 | −4.729e-4 | −4.730e-4 |
+| v₅₉ | +0.189 | 1e-3 | 9.0e-9 | 1.3e-27 | +1.891e-4 | +1.891e-4 |
+| v₅₈ | −0.016 | 1e-3 | 6.7e-10 | 1.1e-29 | −1.594e-5 | −1.595e-5 |
+| v₀ (control) | +0.008 | 1e-3 | 2.2e-3 | 3.0e-30 | +8.8e-22 | +8.0e-6 |
+
+Along a weak vector the chord returns to the residual floor with Δ moved by ε v_Δ: the solutions form a family of 12
+dimensions (= nP for jP 11) in double-double, at least 1e-3 wide in Δ. Along the strong vector the chord undoes the
+displacement. So at n = −72 the discretized problem does not determine Δ, and the marches' departure from #1098's
+series (5e-4 at n = −72, the same for jP 11 and jP 9) is motion along this family, set by the predictor.
