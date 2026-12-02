@@ -1,0 +1,9 @@
+check 1: theirs (w) - (1/a(x, tau)) * hp (a) = 0
+check 1: theirs (f) - (1) * hp (c) = 0
+check 1: theirs (U) - (-2*sqrt(2)/c(x, tau)) * hp (m) = -4*sqrt(2)*x*Derivative(m(x, tau), tau)/c(x, tau)
+check 1: theirs (V) - (2*sqrt(2)/c(x, tau)) * hp (p) = 4*sqrt(2)*x*Derivative(p(x, tau), tau)/c(x, tau)
+check 2: hp's w2 = 2*p1(tau)**2/(n + 1); theirs - hp's = 0
+check 2: hp's f2 = (n - 1)*c0(tau)*p1(tau)**2/(n + 1); theirs - hp's = 0
+check 2: hp's v2 = sqrt(2)*(p1(tau) - Derivative(p1(tau), tau))/((n + 1)*c0(tau)); theirs - hp's = 2*sqrt(2)*Derivative(p1(tau), tau)/((n + 1)*c0(tau))
+FAIL (mutation: tau)
+exit 1
