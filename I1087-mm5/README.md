@@ -37,3 +37,6 @@ Kernel and scripts: choptuik-large-d d40a9c62 with ks_gate.py 3b3bfc60 (`~/Sourc
   k* stage's gain, F and rc (`hp/i1087/direct_csv.py`). `sv.csv`: all singular-value rows, both kfreeze values.
 - `verdict.txt`, `verdict.csv`, `verdict_controls.txt`: `hp/i1087/verdict.py` on this folder (the posted criteria, OK or
   BAD each) and its six mutation controls, each of which must report BAD.
+- `i1087_offsets.svg`, `i1087_conditioning.svg`, `plot_control.txt`: the graphs of the verdict post and the numbers they draw
+  (`hp/i1087/plot_control.py`): |Delta - prediction| along D for the chain, arm M and the full solves, and the gain and
+  sigma_Delta of the held system along D with the chain's wall marked.
