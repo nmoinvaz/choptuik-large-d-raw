@@ -17,7 +17,9 @@ Machine: Nathan's Mac (Apple silicon), python-flint (arb/acb). Issue: https://gi
   (`t2_atstar.py`, `t2x_jobs.sh`; 20de98da). `atstar_D1000`, `atstar_D4000`: the main runs. Controls: `_inside`
   (whose path did not converge, so the control is invalid), `_rc0.7` (killed by its CPU cap, exit 152) and
   `planted_curv`. `atstar_planted`: the planted basin test. `_xi10.09995`: x0 fixed in x, reported only.
-  `t2x_verdict.out`/`.json`: the verdict. `pilot/`: the refactor check against `t2a/jaccheck`, and the planted test's
+  `t2x_verdict.out`: amendment 3's verdict (FAIL on the invalid `_inside`). `_inside_series`: the inside control read
+  from leg 1's centre series (amendment 4, 53c875cb; `_crash_fb13b11b.log` is its first try, which divided by the
+  vanishing rows' norm). `t2x_verdict_am4.out` and `t2x_verdict.json`: the verdict with it, PASS. `pilot/`: the refactor check against `t2a/jaccheck`, and the planted test's
   pilots. `planted_pilot.log` and `planted_pilot2.log` come from an uncommitted one-direction version that was replaced
   before 20de98da; `planted_pilot3*.log` come from the committed version.
 - The D 4·10³ logs in `t2a/` hold only their start lines: those runs were stopped when (a) failed.

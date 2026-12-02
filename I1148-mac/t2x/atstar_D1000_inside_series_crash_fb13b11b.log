@@ -1,0 +1,18 @@
+2026-12-02 21:14 start
+fb13b11b
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1148/hp/trackb2/t2_atstar.py", line 218, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/choptuik-1148/hp/trackb2/t2_atstar.py", line 153, in main
+    kap, kraw, sratio = pb.kappas(J, Xs)
+                        ~~~~~~~~~^^^^^^^
+  File "/Users/nathan/Source/choptuik-1148/hp/trackb2/t2_core.py", line 194, in kappas
+    B[r, c] /= s
+  File "<string>", line 7, in __div__
+  File "/Users/nathan/venv-314/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 956, in mpf_div
+    if t == fzero: raise ZeroDivisionError
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+ZeroDivisionError
+exit 1
+2026-12-02 21:14 end
