@@ -1,0 +1,158 @@
+review/MustFail1135zt.lean:24:9: error: typeclass instance problem is stuck
+  AddCommMonoid ?m.9
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddCommMonoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail1135zt.lean:23:31: warning: This simp argument is unused:
+  Complex.re_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PiLp.inner_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zt.lean:33:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (cj (Od M)) (((harm M).Meo c) a)
+in the target expression
+  (cj (Od M)) (Complex.I • ((harm M).Meo c) a) = Complex.I • ((harm M).Meo c) a
+
+M : ℕ
+c : We M
+hc : IsReal (Ev M) c
+a : Vo M
+ha : (cj (Od M)) a = a
+hc' : (cj (Ev M)) c = c
+⊢ (cj (Od M)) (Complex.I • ((harm M).Meo c) a) = Complex.I • ((harm M).Meo c) a
+review/MustFail1135zt.lean:35:0: error: Not a definitional equality: the left-hand side
+  ↑((CR M c hc) a)
+is not definitionally equal to the right-hand side
+  ((harm M).Meo c) ↑a + ↑a
+review/MustFail1135zt.lean:37:51: error: Type mismatch
+  rfl
+has type
+  ?m.19 = ?m.19
+but is expected to have type
+  ↑((CR M c hc) a) = ((harm M).Meo c) ↑a + ↑a
+review/MustFail1135zt.lean:45:2: error: Type mismatch
+  congrArg Complex.re (hS ↑a ↑b)
+has type
+  (inner ℂ ((Matrix.toEuclideanLin ((cmatL (Ev M) (Od M) (Od M)) c)) ↑a) ↑b).re =
+    (inner ℂ (↑a) ((Matrix.toEuclideanLin ((cmatL (Ev M) (Od M) (Od M)) c)) ↑b)).re
+but is expected to have type
+  (inner ℂ (((harm M).Meo c) ↑a) ↑b).re = -(inner ℂ (↑a) (((harm M).Meo c) ↑b)).re
+review/MustFail1135zt.lean:48:76: error: unsolved goals
+M : ℕ
+⊢ (Od M).card = (Ev M).card
+review/MustFail1135zt.lean:56:57: error: unsolved goals
+M : ℕ
+c : We M
+hc : IsReal (Ev M) c
+hR : (CR M c hc).charpoly = ∏ i, (X - C (⋯.eigenvalues ⋯ i))
+hC : (↑((harm M).Meo c)).charpoly = ∏ i, (X - C ↑(⋯.eigenvalues i))
+hF : ∏ i, map (algebraMap ℝ ℂ) (X - C (⋯.eigenvalues ⋯ i)) = ∏ i, (X - C ↑(⋯.eigenvalues i))
+⊢ ∏ i ∈ (Od M).attach, (X - C ↑(⋯.eigenvalues i)) = ∏ i ∈ (Od M).attach, (X + C ↑(⋯.eigenvalues i))
+review/MustFail1135zt.lean:81:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑Y).1 + (↑Y).2.1 = 0 ∧ (↑Y).2.2.1 = 0
+in the target expression
+  (jacR M x p c hp hc) Y = 0 ↔ (↑Y).1 - (↑Y).2.1 = 0 ∧ (↑Y).2.2.1 = 0
+
+case refine_1
+M : ℕ
+x : ℝ
+p : Vo M
+c : We M
+hp : IsReal (Od M) p
+hc : IsReal (Ev M) c
+hx : x ≠ 0
+hγ : ∀ (i : ↥(Od M)), x ^ 2 ≠ ⋯.eigenvalues i ^ 2
+hγ0 : ∀ (i : ↥(Od M)), ⋯.eigenvalues i ≠ 0
+hK :
+  (∀ (h : EuclideanSpace ℂ ↥(Od M) × EuclideanSpace ℂ ↥(Od M) × EuclideanSpace ℂ ↥(Ev M) × EuclideanSpace ℂ ↥(Ev M)),
+      (jac (harm M) (↑x) p c) h = 0 ↔ h.1 + h.2.1 = 0 ∧ h.2.2.1 = 0) ∧
+    ∀ (h : EuclideanSpace ℂ ↥(Od M) × EuclideanSpace ℂ ↥(Od M) × EuclideanSpace ℂ ↥(Ev M) × EuclideanSpace ℂ ↥(Ev M)),
+      (jac (harm M) (↑x) p c) ((jac (harm M) (↑x) p c) h) = 0 → (jac (harm M) (↑x) p c) h = 0
+Y : ↥(realY M)
+⊢ (jacR M x p c hp hc) Y = 0 ↔ (↑Y).1 - (↑Y).2.1 = 0 ∧ (↑Y).2.2.1 = 0
+review/MustFail1135zt.lean:86:76: error: unsolved goals
+M : ℕ
+⊢ (Ev M).card = (Od M).card
+review/MustFail1135zt.lean:92:2: error: Type mismatch
+  (isReal_iff_cj (Ev M) (mem_Ev_neg M) c).mp hc
+has type
+  (cj (Ev M)) c = c
+but is expected to have type
+  (cj (Ev M)) c = -c
+review/MustFail1135zt.lean:96:2: error: Type mismatch
+  (isReal_iff_cj (Od M) (mem_Od_neg M) p).mp hp
+has type
+  (cj (Od M)) p = p
+but is expected to have type
+  (cj (Od M)) p = -p
+review/MustFail1135zt.lean:101:49: error: unsolved goals
+M : ℕ
+x : ℝ
+c : We M
+hc : IsReal (Ev M) c
+a : Vo M
+ha : (cj (Od M)) a = a
+⊢ ((1 / 2) • (((harm M).Meo c) a + (starRingEnd ℂ) (Complex.I * ↑x) • a),
+      (1 / 2) • (((harm M).Meo c) a - (starRingEnd ℂ) (Complex.I * ↑x) • a), 0, 0) =
+    ((1 / 2) • (((harm M).Meo c) a + (Complex.I * ↑x) • a), (1 / 2) • (((harm M).Meo c) a - (Complex.I * ↑x) • a), 0, 0)
+review/MustFail1135zt.lean:104:38: warning: This simp argument is unused:
+  Complex.conj_ofReal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Yu, conjY_apply, map_add, map_sub, map_zero, LinearMap.map_smulₛₗ, ← (harm_real M).meo,
+    cj_c M c hc, ha, map_div₀, map_one, map_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zt.lean:109:69: error: unsolved goals
+M : ℕ
+x : ℝ
+p : Vo M
+c : We M
+hp : IsReal (Od M) p
+hc : IsReal (Ev M) c
+β : We M
+hβ : (cj (Ev M)) β = β
+⊢ (-(((starRingEnd ℂ) (Complex.I * ↑x))⁻¹ • ((harm M).Meo (((harm M).Mee c) β)) p),
+      -(((starRingEnd ℂ) (Complex.I * ↑x))⁻¹ • ((harm M).Meo (((harm M).Mee c) β)) p), β, -((harm M).Mee c) β) =
+    (-((Complex.I * ↑x)⁻¹ • ((harm M).Meo (((harm M).Mee c) β)) p),
+      -((Complex.I * ↑x)⁻¹ • ((harm M).Meo (((harm M).Mee c) β)) p), β, -((harm M).Mee c) β)
+review/MustFail1135zt.lean:113:14: warning: This simp argument is unused:
+  Complex.conj_ofReal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Yb, Kop, conjY_apply, map_neg, LinearMap.map_smulₛₗ, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.flip_apply, ← (harm_real M).meo, ← (harm_real M).mee, cj_c M c hc, cj_p M p hp, hβ, map_inv₀]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zt.lean:117:52: error: unsolved goals
+M : ℕ
+ν : Vo M
+κ : We M
+hν : (cj (Od M)) ν = ν
+hκ : (cj (Ev M)) κ = κ
+⊢ -(Complex.I • κ) = Complex.I • κ
+review/MustFail1135zt.lean:124:70: error: unsolved goals
+M : ℕ
+x : ℝ
+p : Vo M
+c : We M
+z : (↥(VR M) × ↥(WR M)) × ↥(VR M) × ↥(WR M)
+⊢ -↑z.2.1 = ↑z.2.1
+review/MustFail1135zt.lean:134:68: error: Function expected at
+  hγ0
+but this term has type
+  ∃ i, ⋯.eigenvalues i ≠ 0
+
+Note: Expected a function because this term is being applied to the argument
+  i
+review/MustFail1135zt.lean:154:49: error: Application type mismatch: The argument
+  hγ0
+has type
+  ∃ i, ⋯.eigenvalues i ≠ 0
+but is expected to have type
+  ∀ (i : ↥(Od M)), ⋯.eigenvalues i ≠ 0
+in the application
+  meo_inj M c hc hγ0

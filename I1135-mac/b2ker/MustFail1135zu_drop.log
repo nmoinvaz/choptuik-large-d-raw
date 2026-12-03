@@ -1,0 +1,183 @@
+review/MustFail1135zu.lean:28:63: error: Application type mismatch: The argument
+  hx
+has type
+  x ≠ 1
+but is expected to have type
+  x ≠ 0
+in the application
+  lamU_of_eigenbasis (harm M) (cmat_herm M c hc).eigenvectorBasis.toBasis x c
+    (fun i => ↑((cmat_herm M c hc).eigenvalues i)) hC hx
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zu.lean:35:47: error: unsolved goals
+M : ℕ
+x : ℂ
+c : We M
+hA : IsUnit (Aop (harm M) x c)
+hB : IsUnit (Bop (harm M) x c)
+hx : x ≠ 0
+d : ℂ
+hd : x ^ 2 ≠ d ^ 2
+a : Vo M
+ha : ((harm M).Meo c) a = d • a
+h1 : x - d ≠ 0
+h2 : x + d ≠ 0
+hAe : (Aop (harm M) x c) a = (x * (x - d)) • a
+hBe : (Bop (harm M) x c) a = (x * (x + d)) • a
+hAi : (Ring.inverse (Aop (harm M) x c)) a = (x * (x - d))⁻¹ • a
+hBi : (Ring.inverse (Bop (harm M) x c)) a = (x * (x + d))⁻¹ • a
+hl :
+  (lamU (harm M) x c) a =
+    (1 / 2) •
+      ((Ring.inverse (Aop (harm M) x c)) (((harm M).Meo c) a) - (Ring.inverse (Bop (harm M) x c)) (((harm M).Meo c) a))
+this : x ^ 2 - d ^ 2 ≠ 0
+⊢ d ^ 2 * 2 = d ^ 2 * x ^ 2 * (-d ^ 2 + x ^ 2 * 4)⁻¹ - d ^ 4 * (-d ^ 2 + x ^ 2 * 4)⁻¹
+review/MustFail1135zu.lean:66:2: error: Type mismatch
+  eig_real M c hc
+has type
+  ∏ j, (X - C (⋯.eigenvalues ⋯ j)) = ∏ i, (X - C (⋯.eigenvalues i))
+but is expected to have type
+  ∏ i, (X - C (⋯.eigenvalues ⋯ i)) = ∏ i, (X + C (⋯.eigenvalues i))
+review/MustFail1135zu.lean:72:116: error: Application type mismatch: The argument
+  ha
+has type
+  a = a
+but is expected to have type
+  a ≠ 0
+in the application
+  ⟨Module.End.mem_eigenspace_iff.mpr h, ha⟩
+review/MustFail1135zu.lean:82:30: error: Application type mismatch: The argument
+  h.right.right.right
+has type
+  (cj (Ev M)) (↑Y).2.2.2 = (↑Y).2.2.2
+but is expected to have type
+  Complex.I • (↑Y).2.2.2 ∈ WR M
+in the application
+  ⟨h.right.right.left, h.right.right.right⟩
+review/MustFail1135zu.lean:85:82: error: unsolved goals
+x d : ℝ
+⊢ ↑d ^ 2 / (↑x * (↑x ^ 2 - ↑d ^ 2)) = ↑x ^ 2 / (↑d * (↑d ^ 2 - ↑x ^ 2))
+review/MustFail1135zu.lean:92:100: error: unsolved goals
+case neg
+M : ℕ
+x : ℝ
+p : Vo M
+c : We M
+hc : IsReal (Ev M) c
+hx : x ≠ 0
+hγ : ∀ (i : ↥(Od M)), x ^ 2 ≠ ⋯.eigenvalues i ^ 2
+a : ↥(VR M)
+hA : IsUnit (Aop (harm M) (↑x) c)
+hB : IsUnit (Bop (harm M) (↑x) c)
+ha : ¬a = 0
+i : ↥(Od M)
+h : (CR M c hc) a = ⋯.eigenvalues i • a
+hC : ((harm M).Meo c) ↑a = ↑(⋯.eigenvalues i) • ↑a
+⊢ lam x (⋯.eigenvalues i) • Yu (harm M) (↑x) c ↑a = (lam x (⋯.eigenvalues i) + 1) • Yu (harm M) (↑x) c ↑a
+review/MustFail1135zu.lean:115:2: error: Tactic `rfl` failed: The left-hand side
+  -(↑x)⁻¹ • Yb (harm M) (↑x) p c β
+is not definitionally equal to the right-hand side
+  (↑x)⁻¹ • Yb (harm M) (↑x) p c β
+
+M : ℕ
+x : ℝ
+p : Vo M
+c : We M
+hc : IsReal (Ev M) c
+hx : x ≠ 0
+hγ : ∀ (i : ↥(Od M)), x ^ 2 ≠ ⋯.eigenvalues i ^ 2
+β : We M
+hA : IsUnit (Aop (harm M) (↑x) c)
+hB : IsUnit (Bop (harm M) (↑x) c)
+⊢ -(↑x)⁻¹ • Yb (harm M) (↑x) p c β = (↑x)⁻¹ • Yb (harm M) (↑x) p c β
+review/MustFail1135zu.lean:119:73: error: unsolved goals
+M : ℕ
+x : ℝ
+p : Vo M
+c : We M
+hp : IsReal (Od M) p
+hc : IsReal (Ev M) c
+a : ↥(VR M)
+⊢ Yu (harm M) (↑x) c ↑a + (0, 0, 0, 0) = Yu (harm M) (-↑x) c ↑a
+review/MustFail1135zu.lean:124:75: error: unsolved goals
+M : ℕ
+x : ℝ
+p : Vo M
+c : We M
+hp : IsReal (Od M) p
+hc : IsReal (Ev M) c
+β : ↥(WR M)
+⊢ Yb (harm M) (↑x) p c ↑β + (0, 0, 0, 0) = Yb (harm M) (-↑x) p c ↑β
+review/MustFail1135zu.lean:129:101: error: unsolved goals
+M : ℕ
+x : ℝ
+p : Vo M
+c : We M
+hp : IsReal (Od M) p
+hc : IsReal (Ev M) c
+ν : ↥(VR M)
+κ : ↥(WR M)
+⊢ -↑ν = ↑ν
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zu.lean:135:94: error: unsolved goals
+M : ℕ
+⊢ (Od M).card * 2 + (Ev M).card * 2 = 1 + (Od M).card * 2 + (Ev M).card * 2
+review/MustFail1135zu.lean:164:117: error: unsolved goals
+M : ℕ
+x : ℝ
+p : Vo M
+c : We M
+hp : IsReal (Od M) p
+hc : IsReal (Ev M) c
+hx : x ≠ 0
+hγ : ∀ (i : ↥(Od M)), x ^ 2 ≠ ⋯.eigenvalues i ^ 2
+hγ0 : ∀ (i : ↥(Od M)), ⋯.eigenvalues i ≠ 0
+⊢ (Od M).card + (Ev M).card = (Od M).card + (Ev M).card + 1
+review/MustFail1135zu.lean:178:32: error: Function expected at
+  hγ0
+but this term has type
+  ∃ i, ⋯.eigenvalues i ≠ 0
+
+Note: Expected a function because this term is being applied to the argument
+  i
+review/MustFail1135zu.lean:215:4: error: Type mismatch
+  Yb_eig M x p c hc hx hγ ↑β
+has type
+  (jac (harm M) (↑x) p c) (Yb (harm M) (↑x) p c ↑β) = -x⁻¹ • Yb (harm M) (↑x) p c ↑β
+but is expected to have type
+  (jac (harm M) (↑x) p c) (Yb (harm M) (↑x) p c ↑β) = x⁻¹ • Yb (harm M) (↑x) p c ↑β
+review/MustFail1135zu.lean:253:4: error: Type mismatch
+  Yb_eig M x p c hc hx hγ ?m.373
+has type
+  (jac (harm M) (↑x) p c) (Yb (harm M) (↑x) p c ?m.373) = -x⁻¹ • Yb (harm M) (↑x) p c ?m.373
+but is expected to have type
+  (jac (harm M) (↑x) p c) (Yb (harm M) (↑x) p c ↑(eW k)) = x⁻¹ • Yb (harm M) (↑x) p c ↑(eW k)
+review/MustFail1135zu.lean:263:81: error: Tactic `decide` proved that the proposition
+  Finset.univ = {⟨-1, ⋯⟩}
+is false
+review/MustFail1135zu.lean:271:2: error: unsolved goals
+case left
+c : We 1
+a : Vo 1
+⊢ ext0 (Ev 1) c 2 = ext0 (Ev 1) c (-2) ∨ a.ofLp ⟨-1, ⋯⟩ = 0
+review/MustFail1135zu.lean:282:4: error: Type mismatch: After simplification, term
+  h2
+ has type
+  a.ofLp ⟨1, ⋯⟩ = 0
+but is expected to have type
+  a.ofLp ⟨-1, ⋯⟩ = 0
+review/MustFail1135zu.lean:286:82: error: unsolved goals
+M : ℕ
+v : Vo M
+μ : ↥(Od M)
+h : ∀ (ν : ↥(Od M)), ext0 (Ev M) (harm M).one (↑μ - ↑ν) = if ν = μ then 1 else 0
+⊢ v.ofLp μ = 2 * v.ofLp μ
