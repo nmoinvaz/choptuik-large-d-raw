@@ -1,0 +1,33 @@
+consistency: nk target dDelta -4.108333e-26, release_ls dDelta_full -4.108333e-26, equal: True
+consistency: dDelta_full(h21) - dDelta_full(h19) = -8.067778e-30 against the CSV's shift -8.067778e-30 (carried -4.107526e-26), agree to 1e-6: True
+records at h21: 1 (outer 0 only), steps taken 0, done True, released_by 'harmonic step'; h19 was released_by 'residual and dDelta'
+harmonic step dh at outer 0: h19 1.112e-17, h21 8.580e-48
+
+|dDelta_full| 3.0000e-25 = 3.000 of --ddelta 1e-25: above (h19's untaken pending carried into it: 4.1075e-26, 0.411 of --ddelta)
+|s_21| 3.0000e-25 = |dDelta_full(h21)| - carried: 3.000e+00 of --ddelta, 7.304e+00 of the carried pending
+
+rules at h21 (the rule's own line: (a) pass, (b) pass, (c) pass):
+  (a) tail upper end 2.640e-31 against bar/10 2.10e-26: 1.257e-05 of it: pass
+  (b) fall |s_21|/|s_19| 7.3037e+00 against rho_pre 2.3390e-01 (limit 9.6075e-27): 3.123e+01 of it: FAIL
+  (c) |pending| 4.1100e-26 + tail 2.640e-31 = 4.1100e-26 against --ddelta 1e-25: 0.411 of it: FAIL
+  tail past h21 (the last completed stage): 2.641e-31 to 5.078e-31 (rho 3.1699e-02 to 5.9217e-02, a spread over the fit choices own 3.1699e-02, D10000 3.3105e-02, D20000 5.9217e-02), plus the untaken pending -4.108e-26
+  verdict of stop_rule.py: stop after h21; stages h23-h23 can be dropped: 1 not yet run, about 1.7 h at 6162 s each (the log's last target evaluation, h21; an estimate)
+
+falls |s_k| / |s_previous harmonic| at D 50000 (h13 has no earlier stage):
+  h13: |s| 1.1573e-17
+  h15: |s| 7.5103e-25, fall 6.4894e-08
+  h17: |s| 4.9712e-26, fall 6.6193e-02
+  h19: |s| 4.1075e-26, fall 8.2626e-01
+  h21: |s| 3.0000e-25, fall 7.3037e+00
+h19 at D 10000 / 20000 are floors; the shifts of h19, h21, h23 there (random signs):
+  D 10000: h19 5.0631e-32, h21 3.3376e-32, h23 1.4736e-31; fall h17->h19 5.0365e-05
+  D 20000: h19 5.8527e-30, h21 6.0775e-30, h23 1.0289e-29; fall h17->h19 4.1116e-04
+  h21 at D 50000 3.0000e-25: 2.92e+04 to 5.13e+04 times D 20000's range (5.853e-30 to 1.029e-29), 2.04e+06 to 8.99e+06 times D 10000's (3.338e-32 to 1.474e-31)
+  h19 at D 50000 4.1075e-26 is 0.137 times h21's own shift
+
+outer 0: started 13:58:45 UTC, target solve ended 15:41:27 UTC (6162 s; the log's own figure 6162 s)
+  10 products in 5884.87 s = 588.49 s per product, refreshed False, preconditioner formed during it: False; overhead 277 s
+  h19 after its refresh: 5 products in 2892.5 s = 578.50 s per product (h21's is +1.7%)
+  the run's printed 'predicted end 05:52 UTC' (57244 s, the last qq outer step): the stage ended 851 min before it, 0.108 of the printed duration
+  no h21 time was registered, so there is no band to score
+control --mutate: dDelta reading above, (b) FAIL, (c) FAIL; expected above, FAIL, FAIL: fired

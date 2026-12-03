@@ -207,3 +207,62 @@ The normal run exits 1 because V is BAD, by the criteria as written; no threshol
 
 The `drop_last` control of the stop rule is uninformative at D 50000 (t5, 2026-12-03): dropping a point there is no corruption.
 `slow` and `planted` remain its controls there.
+
+## 2026-12-03: D 50000's h21 released at outer 0
+
+h21's outer 0 at D 50000 ended at 15:41:27 UTC. The three live files (`rls.log`, `nk.jsonl`, `release_ls.jsonl` of
+`I1098-mm5/ladder/D50000/tail`) were read from mm5 read-only at 15:53 UTC and copied to `live_0303b/D50000_live_0303b/` (sha256 equal on
+both sides, `READ_AT.txt`). No h21 band was registered (the registration of comment 7370528493 ended at h19), so nothing here is a hit or a
+miss: `live_0303b/h21_outer0.py` reads each quantity against the stop rule's own bound and checks that its recomputed (a), (b) and (c) equal
+`stop_rule.py`'s line for h21. The shift is `release_shifts.py`'s (taken + pending − carried); h19's untaken pending is the carried part of
+h21's first `dDelta_full`.
+
+```
+# input tree: the raw clone at f35f32e5d plus the live files
+bash live_0303b/build_root_0303b.sh <raw clone> f35f32e5d <new empty dir>/tree
+# stop rule and its controls (copy live_0303b/run_0303b/{release_shifts.py,stop_rule.py,run_stop_rule.sh} to a fresh directory first)
+bash run_stop_rule.sh <new empty dir>/tree                    # writes stop_rule_D*.log, control_*_D*.log, stop_rule_exits.txt beside it
+python3 -I live_0303b/run_0303b/release_shifts.py <new empty dir>/tree live_0303b/far_shifts_D50000_0303b.csv 50000:48:I1098-mm5/ladder/D50000/tail
+bash live_0303b/run_h21_outer0.sh live_0303b/run_0303b/stop_rule_D50000.log > live_0303b/h21_outer0.out                # exit 0
+bash live_0303b/run_h21_outer0.sh live_0303b/run_0303b/stop_rule_D50000.log --mutate > live_0303b/h21_outer0_mutate.out   # exit 0 when it fires
+python3 -I graph/plot_i1146_h21.py far_shifts.csv live_0303b/far_shifts_D50000_0303b.csv <hp dir of choptuik-large-d> graph/i1146_h21.svg <data commit> > graph/plot_i1146_h21.out
+```
+
+A clean rerun (fresh tree from `build_root_0303b.sh`, fresh copy of `run_0303b/`, `run_stop_rule.sh`) reproduced all 13 stop-rule files byte for
+byte. `h21_outer0.out` and `h21_outer0_mutate.out` are `run_h21_outer0.sh`'s output.
+
+| quantity | measured | bound | reading |
+|---|---|---|---|
+| outcome | released at outer 0, no step, `released_by` "harmonic step" (h19: "residual and dDelta") | | |
+| \|`dDelta_full`\| | 4.1083e-26, of which h19's carried pending 4.1075e-26 | `--ddelta` 1e-25: 0.411 of it | released |
+| \|s_21\| | 8.0678e-30 | 8.068e-05 of `--ddelta`; 1.964e-04 of the carried pending | |
+| rule (a) | tail upper end 2.640e-31 | bar/10 2.10e-26 | pass |
+| rule (b) | fall \|s_21\| / \|s_19\| 1.9641e-04 | ρ_pre 2.3390e-01 (limit 9.6075e-27) | pass |
+| rule (c) | \|pending\| 4.1100e-26 + tail 2.640e-31 | `--ddelta` 1e-25: 0.411 of it | pass |
+| verdict | stop after h21 (h23 droppable, about 1.7 h) | | |
+
+The stop rule's verdict at D 50000 changed from `continue` (h19) to `stop after h21`; D 10000 and D 20000 stay at `stop after h17`
+(their verdict lines are byte-equal to `live_0303/run_0303/`'s). Their logs differ from `live_0303/run_0303/`'s in two lines: the references
+line (D 50000 now h13–h21, was h13–h19) and the tail line, because the D 50000 ratio there is now fitted with h21 (0.031699, was 0.23386).
+
+Falls at D 50000, |s_k| / |s_previous harmonic|: h15 6.4894e-08, h17 6.6193e-02, h19 8.2626e-01, h21 1.9641e-04. The h21 shift (8.0678e-30) lies in
+the range of the D 20000 shifts of h19, h21 and h23 (5.853e-30 to 1.029e-29: 0.784 to 1.38 times) and is 54.8 to 242 times the D 10000 range
+(3.338e-32 to 1.474e-31). Those low-D values are at their D's floor, an upper bound. h19's 4.1075e-26 is 5.09e+03 times h21's own shift. Whether
+8.07e-30 is D 50000's floor is not established: h23 is the next value.
+
+Time: 6162 s from 13:58:45 UTC; 10 products in 5884.87 s = 588.49 s per product, no preconditioner refresh, 277 s overhead. h19's products after its
+refresh took 578.50 s each (h21's is +1.7%). The run's printed "predicted end 05:52 UTC" (57244 s) was 851 min after the end; the stage took 0.108 of
+the printed duration. No h21 time was registered.
+
+Controls: `h21_outer0.py --mutate` (dDelta_full and s_21 set to 3.0e-25, 3x `--ddelta`) must read "above", (b) FAIL and (c) FAIL; it did (exit 0).
+The stop rule's `slow`, `planted` and `drop_last` fired at all three D (`stop_rule_exits.txt`). `drop_last` at D 50000 now fires (stages from h21
+dropped: `stop after h21` → `continue`, tail spread 2.09e-31 → 1.25e-26); it stays uninformative at D 50000 by t5's ruling, and `slow` and `planted`
+are that D's controls.
+
+| file | what it holds |
+|---|---|
+| `live_0303b/D50000_live_0303b/` | the live `rls.log`, `nk.jsonl`, `release_ls.jsonl` read at 15:53 UTC, `READ_AT.txt` |
+| `live_0303b/far_shifts_D50000_0303b.csv` | `release_shifts.py` on them |
+| `live_0303b/build_root_0303b.sh`, `run_0303b/` | the input tree, the stop rule with its logs and controls |
+| `live_0303b/h21_outer0.py`, `run_h21_outer0.sh`, `h21_outer0.out`, `h21_outer0_mutate.out` | the readings and the control |
+| `graph/plot_i1146_h21.py`, `.out`, `i1146_h21.svg` | the shifts per harmonic at the three D |
