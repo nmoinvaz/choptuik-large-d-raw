@@ -9,3 +9,4 @@ in each step's log and in the issue comments).
 |---|---|---|
 | (this folder) | gamma refactor | `gamma_compare_before.txt`, `gamma_compare_after.txt`, `check_gamma_refactor.sh` and its log: the `fit_lam` extraction prints byte-identical output; two mutation controls fire |
 | `s1/` | 1 | planted Delta, held-out test with the added column: per-seed rows (jsonl), summary (json), logs, the driver `run_s1.sh` and its controls |
+| `s2/` | 2 | real Delta with the added column (`real_delta.{json,log}`), the planted calibration of its reading (`planted_verdict.{jsonl,json,log}`, 16 cells x 10 seeds), three regrade controls (`planted_verdict_mutate-*`), the driver `run_s2.sh` and its output |
