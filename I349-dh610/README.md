@@ -81,3 +81,22 @@ Pass 1 only (no row needs a kernel). Predicted from dh170 (`part3_predicted_dh17
 - `plot_solver_limits` FAIL as quoted: it needs the `raw` argument (the adapted command, `python3 plot_solver_limits.py ../../choptuik-large-d-raw` from `hp/`, ran OK).
 - `planted_dinf` FAIL: the README quotes centre offsets of 0.79 to 0.88e-8, dh170 measured 0.84 to 0.94e-8 (the committed log predates four updates of `delta_dd.csv`); the rest of its paragraph reproduces.
 - The other eight, `rv2_noise`, `dd_fits_clean`, `dd_fits_10_45`, `dd_fits_10_375`, `dd_fits_mixed`, `dd_fits_1e9`, `dinf_budget`, `rv2_planted`: OK.
+
+## Part 2 fixes (t5's request: causes under about 30 min fixed, one commit per cause; `part2_fixes/`)
+
+Rerun with `reproduce_readme.py --tree run2 --only ...`, `run2` a throwaway clone of `wip/old-tasks-5` at 1f5f1e60 (`part2_fixes/table.md`, `run.log`): the 5 rows below, 5 OK.
+
+| cause | commit | rows now OK |
+|---|---|---|
+| `NameError: name 'pd' is not defined` in `formula_all.py`'s `main()`, since 90eeef5c: `pd, qd, pg, qg` no longer set | 932fc680 | `formula_all` (D = 4: 3.4454524 and 0.3739610 agree 2 of 2) |
+| `FileNotFoundError: scan_down_kc47.jsonl`: `formula_zoo`, `data_all`, `data_best`, `final_fit` read their data by a working-directory-relative name (`data_all._load` and `data_best` fall back to an empty table when it is missing), and `plot_extrapolation`'s default output `../extrapolation.svg` lands outside the checkout from the root | 2681211c | `rational_fit`, `plot_extrapolation`, `data_all` (D = 5 f64: 3.221701945 agrees); each gives output identical from the root and from `solver/data` |
+| `plot_echo.py`: the `raw` argument is required, and the README quotes none | 1f5f1e60 | `plot_echo` (the default is the raw clone beside the checkout, as SETUP.md has it) |
+
+`plot_extrapolation` still regenerates a figure that differs from the committed one (8 lines), and `plot_echo` one that differs by 1 line and a last-digit change (16th digit of one number in `hp/data/echo_shapes.csv`); those are dh170's stale figures, not changed here.
+
+Not fixed, with the cause (the 9 other FAIL rows):
+- **Named, not quoted with an invocation, and needs arguments (4):** `gamma_dd`, `modecount_test` (`IndexError`, a path), `gamma_m48_gap`, `track_c` (print their usage and exit 1: a subcommand). The README names these scripts as the source of numbers and quotes no command, so the row runs the bare name; a quoted invocation is a README fix.
+- **Needs the Ecker data clone the README does not name (2):** `cmp_ecker`, `lowD_formula`.
+- **A quoted number (1):** `gamma_compare`: the README's (1.6 +- 2.2)e-6 against the printed +1.57e-6 +- 2.4e-6.
+- **`formula_cut`:** check (1) fails, 1236 points, largest |model - point| / sigma 521.30 at D 6.25 against 3.5. A science decision, not a fix.
+- **`export_delta_all --verify`:** `track_c.py csv` takes 37 s and regenerates `delta_series.csv` cell for cell as committed, so the series is not stale. The failure is the rebuilt table: the raw clone's order-293 chain (`I966-dh370/ks_chain3b`, D 253.76 to 263.60) adds `chain_fit` rows that the committed table (138 rows past D 253, from `I603-win2/chain_nsr`, to 259.899, none from I966) and the series do not have, so its own check finds 19 rows with no series value. Including or excluding those states is a decision about the table.
