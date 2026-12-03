@@ -20,7 +20,9 @@ HP_HORIZON_RELAXED=1 OPENBLAS_NUM_THREADS=1`, one process at nice 10, 6 threads.
   `ladder_logs_manifest.csv`, files of this repository at `d7337c58`. To reproduce, from a clone of this repository:
   `mkdir /tmp/ll && git archive d7337c58 $(tail -n +2 I1163-mm5/step2/ladder_logs_manifest.csv | cut -d, -f1) | tar -x -C /tmp/ll`
   then, in the code repository on `wip/i1163`, `python3 -I hp/i1163/outback.py /tmp/ll outback.csv`.
-- `stageB/`, `stageC/`: one Newton step at D 20000 and at D 50000 (written when they run).
+- `stageB/D20000/`: F, one Newton step (`NK.step`, once) and B4 at the stored tail's start (T20000), the predicted state
+  (P20000) and the released state (R20000); `stageB_D20000_steps.csv`, `stageB_tables.md`, `stageB_steps.svg`.
+- `stageC/D50000/`: the same at D 50000 (written while it runs).
 
 Criteria, posted on #1163 before any run (comment 7372725285); each can fail:
 
