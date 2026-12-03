@@ -22,7 +22,8 @@ HP_HORIZON_RELAXED=1 OPENBLAS_NUM_THREADS=1`, one process at nice 10, 6 threads.
   then, in the code repository on `wip/i1163`, `python3 -I hp/i1163/outback.py /tmp/ll outback.csv`.
 - `stageB/D20000/`: F, one Newton step (`NK.step`, once) and B4 at the stored tail's start (T20000), the predicted state
   (P20000) and the released state (R20000); `stageB_D20000_steps.csv`, `stageB_tables.md`, `stageB_steps.svg`.
-- `stageC/D50000/`: the same at D 50000 (written while it runs).
+- `stageC/D50000/`: the same at D 50000; `stageC_D50000_steps.csv`, `stageC_tables.md`, `stageC_steps.svg` (D 20000 and D 50000 panels).
+- `step3/`: `step3_estimate.csv`, `step3_tables.md`: the outers a start at P skips by the posted rule, from the stored seconds.
 
 Criteria, posted on #1163 before any run (comment 7372725285); each can fail:
 
