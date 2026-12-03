@@ -1,0 +1,163 @@
+review/MustFail1135pa.lean:26:2: error: Type mismatch: After simplification, term
+  hf 0
+ has type
+  IsBoundedUnder (fun x1 x2 => x1 ≤ x2) (𝓝[>] 0) fun x => ‖f x‖
+but is expected to have type
+  f =O[𝓝[>] 0] fun ε => ε
+review/MustFail1135pa.lean:30:2: error: Type mismatch
+  Tendsto.isBigO_one ℝ
+    (Tendsto.mono_left (Continuous.tendsto (Continuous.comp (Polynomial.continuous p) continuous_ofReal) 0)
+      nhdsWithin_le_nhds)
+has type
+  ((fun x => Polynomial.eval x p) ∘ ofReal) =O[𝓝[?m.46] 0] fun _x => 1
+but is expected to have type
+  (fun ε => Polynomial.eval (↑ε) p) =O[𝓝[>] 0] fun ε => ε
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135pa.lean:35:101: error: unsolved goals
+f g : ℝ → ℂ
+u v : ℕ → ℂ
+hf : Asymp f u
+hg : Asymp g v
+N : ℕ
+Tu : Polynomial ℂ := (PowerSeries.trunc N) (PowerSeries.mk u)
+hTu : Tu = (PowerSeries.trunc N) (PowerSeries.mk u)
+Tv : Polynomial ℂ := (PowerSeries.trunc N) (PowerSeries.mk v)
+hTv : Tv = (PowerSeries.trunc N) (PowerSeries.mk v)
+s : Polynomial ℂ :=
+  ∑ j ∈ Finset.range N, Polynomial.C ((PowerSeries.coeff j) (PowerSeries.mk u * PowerSeries.mk v)) * Polynomial.X ^ j
+hs :
+  s =
+    ∑ j ∈ Finset.range N, Polynomial.C ((PowerSeries.coeff j) (PowerSeries.mk u * PowerSeries.mk v)) * Polynomial.X ^ j
+r : Polynomial ℂ
+hr : Tu * Tv - s = Polynomial.X ^ N * r
+hev :
+  ∀ (ε : ℝ),
+    (∑ j ∈ Finset.range N, u j * ↑ε ^ j) * ∑ j ∈ Finset.range N, v j * ↑ε ^ j -
+        ∑ j ∈ Finset.range N, (PowerSeries.coeff j) (PowerSeries.mk u * PowerSeries.mk v) * ↑ε ^ j =
+      ↑ε ^ N * Polynomial.eval (↑ε) r
+hU : (fun ε => ∑ j ∈ Finset.range N, u j * ↑ε ^ j) =O[𝓝[>] 0] fun x => 1
+h1 : (fun x => (f x - ∑ j ∈ Finset.range N, u j * ↑x ^ j) * g x) =O[𝓝[>] 0] fun x => x ^ N
+h2 :
+  (fun x => (∑ j ∈ Finset.range N, u j * ↑x ^ j) * (g x - ∑ j ∈ Finset.range N, v j * ↑x ^ j)) =O[𝓝[>] 0] fun x => x ^ N
+h3 : (fun x => ↑x ^ N * Polynomial.eval (↑x) r) =O[𝓝[>] 0] fun x => x ^ N
+ε : ℝ
+⊢ f ε * g ε - (∑ x ∈ Finset.range N, u x * ↑ε ^ x) * g ε + g ε * ∑ x ∈ Finset.range N, ↑ε ^ x * u x -
+      ∑ x ∈ Finset.range N, ↑ε ^ x * (PowerSeries.coeff x) (PowerSeries.mk u * PowerSeries.mk v) =
+    f ε * g ε - ∑ x ∈ Finset.range N, ↑ε ^ x * (PowerSeries.coeff x) (PowerSeries.mk u + PowerSeries.mk v)
+review/MustFail1135pa.lean:69:49: error: unsolved goals
+f : ℝ → ℂ
+u : ℕ → ℂ
+hf : Asymp f u
+c : ℂ
+N : ℕ
+ε : ℝ
+⊢ c * f ε - ∑ i ∈ Finset.range N, c * (u i * ↑ε ^ i) = c * f ε - ∑ x ∈ Finset.range N, (c + u x) * ↑ε ^ x
+review/MustFail1135pa.lean:72:38: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_sub, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135pa.lean:76:25: error: Application type mismatch: The argument
+  EventuallyEq.sub h EventuallyEq.rfl
+has type
+  f - ?m.34 =ᶠ[𝓝[<] 0] g - ?m.34
+but is expected to have type
+  (fun ε => f ε - ∑ j ∈ Finset.range N, u j * ↑ε ^ j) =ᶠ[𝓝[>] 0] fun ε => g ε - ∑ j ∈ Finset.range N, u j * ↑ε ^ j
+in the application
+  IsBigO.congr' (hf N) (EventuallyEq.sub h EventuallyEq.rfl)
+review/MustFail1135pa.lean:87:2: error: unsolved goals
+case refine_2
+f : ℂ → ℂ
+p : FormalMultilinearSeries ℂ ℂ ℂ
+hf : HasFPowerSeriesAt f p 0
+N : ℕ
+ht : Tendsto (fun ε => ↑ε) (𝓝[>] 0) (𝓝 0)
+h : ((fun y => f (0 + y) - p.partialSum N y) ∘ fun ε => ↑ε) =O[𝓝[>] 0] ((fun y => ‖y‖ ^ N) ∘ fun ε => ↑ε)
+ε : ℝ
+⊢ f ↑ε - ∑ m ∈ Finset.range N, p.coeff m * ↑ε ^ m = f ↑ε - ∑ x ∈ Finset.range N, p.coeff (x + 1) * ↑ε ^ x
+review/MustFail1135pa.lean:91:2: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  (∀ (x : ?α), ?f x = ?g x) → ?f = ?g
+with the goal
+  u ≠ v
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.15} {β : α → Sort ?u.14} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+f : ℝ → ℂ
+u v : ℕ → ℂ
+hu : Asymp f u
+hv : Asymp f v
+⊢ u ≠ v
+review/MustFail1135pa.lean:117:52: error: unsolved goals
+β : ℂ
+⊢ False
+review/MustFail1135pa.lean:120:101: error: unsolved goals
+β : ℂ
+h : Asymp (fun ε => (1 + ↑ε) ^ β) fun j => (binomialSeries ℂ β).coeff j
+N : ℕ
+ε : ℝ
+⊢ (1 + ↑ε) ^ β - ∑ x ∈ Finset.range N, Ring.choose β x * ↑ε ^ x =
+    (1 + ↑ε) ^ β - ∑ j ∈ Finset.range N, Ring.choose (β + 1) j * ↑ε ^ j
+review/MustFail1135pa.lean:127:91: error: unsolved goals
+case calc.step
+β : ℂ
+hr : ↑(1 / 2) < (binomialSeries ℂ β).radius
+K : ℝ
+hK : K > 0
+h : ∀ (n : ℕ), ‖binomialSeries ℂ β n‖ * ↑(1 / 2) ^ n ≤ K
+j : ℕ
+hj : ‖Ring.choose β j‖ * ↑(1 / 2) ^ j ≤ K
+h2 : 0 < ↑(1 / 2) ^ j
+e : ↑(1 / 2) ^ j * 2 ^ j = 1
+⊢ K * 2 ^ j ≤ K * (1 / 2) ^ j
+review/MustFail1135pa.lean:143:52: error: unsolved goals
+β : ℂ
+⊢ False
+review/MustFail1135pa.lean:148:52: error: unsolved goals
+case calc.step
+d : ℕ → ℂ
+K r : ℝ
+hr : 0 ≤ r
+hd : ∀ (j : ℕ), ‖d j‖ ≤ K * 2 ^ j
+n : ℕ
+hK : 0 ≤ K
+⊢ K * Real.exp (2 * r) ≤ K * Real.exp r
+review/MustFail1135pa.lean:160:39: error: unsolved goals
+case calc.step
+b : ℕ → ℂ
+D r R : ℝ
+hr : 0 ≤ r
+hrR : r < R
+hb : ∀ (j : ℕ), ‖b j‖ ≤ D * ↑j.factorial / R ^ j
+n : ℕ
+hR : 0 < R
+hD : 0 ≤ D
+q : ℝ := r / R
+hq : q = r / R
+hq0 : 0 ≤ q
+hq1 : q < 1
+⊢ D / (1 - q) ≤ D
+review/MustFail1135pa.lean:192:29: error(lean.invalidField): Invalid field `le`: The environment does not contain `Real.le.le`, so it is not possible to project the field `le` from an expression
+  hr
+of type `Real.le✝ 0 r`
+review/MustFail1135pa.lean:186:59: error: unsolved goals
+β : ℂ
+r : ℝ
+hr : 0 ≤ r
+hrπ : r < Real.pi
+R : ℝ := (r + Real.pi) / 2
+hR : R = (r + Real.pi) / 2
+hrR : r < R
+D : ℝ
+hD : ∀ (j : ℕ), ‖Proposition4Binet.bcoef β j‖ ≤ D * ↑j.factorial / R ^ j
+K : ℝ
+hd : ∀ (j : ℕ), ‖dcoef β j‖ ≤ K * 2 ^ j
+n : ℕ
+⊢ ‖ccoef β n‖ ≤ D / (1 - r / R) * (K * Real.exp (2 * r)) * ↑n.factorial / r ^ n

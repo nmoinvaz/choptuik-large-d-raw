@@ -1,0 +1,876 @@
+review/MustFail1135t.lean:23:64: error: unsolved goals
+x : ℝ
+l : ℤ
+⊢ Phi x = -Phi x
+review/MustFail1135t.lean:26:82: error: unsolved goals
+x : ℝ
+l : ℤ
+⊢ ↑l + 2⁻¹ = ↑l - 2⁻¹
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:29:76: error: unsolved goals
+x : ℝ
+⊢ ↑(Phi x) + I * ↑Real.pi * (-1 / 2) = ↑(Phi x) + I * ↑Real.pi * (1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:32:82: error: unsolved goals
+x : ℝ
+⊢ I * ↑Real.pi * (-1 / 2) = I * ↑Real.pi * (1 / 2)
+review/MustFail1135t.lean:36:50: error: unsolved goals
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+hz : 0 < 1 - x ^ 2
+this : 2 * Phi x = Real.log (x ^ 2) - Real.log (1 - x ^ 2)
+⊢ x ^ 2 / (1 - x ^ 2) = x ^ 2 / (1 + x ^ 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:44:68: error: unsolved goals
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+l : ℤ
+hsplit : -2 * tau x l = ↑(-2 * Phi x) + (↑l * (2 * ↑Real.pi * I) + ↑Real.pi * I)
+hz : 0 < 1 - x ^ 2
+hE : Real.exp (-2 * Phi x) = (1 - x ^ 2) / x ^ 2
+⊢ ↑x ^ 2 * (↑x)⁻¹ ^ 2 - (↑x)⁻¹ ^ 2 = -(↑x ^ 2 * (↑x)⁻¹ ^ 2) + (↑x)⁻¹ ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:55:85: error: unsolved goals
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+l : ℤ
+hx : ↑x ≠ 0
+⊢ 0 = 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:63:2: error: unsolved goals
+case mp
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+t : ℂ
+ht : w x t = 0
+hx : ↑x ≠ 0
+he : cexp (-2 * t) = cexp (-2 * tau x 0)
+n : ℤ
+hn : -2 * t = -2 * tau x 0 + ↑n * (2 * ↑Real.pi * I)
+this : t = tau x 0 - ↑n * (↑Real.pi * I)
+⊢ ↑(Phi x) + I * ↑Real.pi * (-1 / 2) - I * ↑Real.pi * ↑n = ↑(Phi x) + I * ↑Real.pi * (-1 / 2) - I * ↑Real.pi * ↑n * 2
+review/MustFail1135t.lean:74:21: error: Type mismatch
+  w_tau h0 h1 l
+has type
+  w x (tau x l) = 0
+but is expected to have type
+  w x (tau x (2 * l)) = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:78:67: error: unsolved goals
+case e'_9
+x : ℝ
+t : ℂ
+h : HasDerivAt (fun u => -2 * u) (-2) t
+h2 : HasDerivAt (fun x_1 => 1 - ↑x ^ 2 + ↑x ^ 2 * cexp (-2 * x_1)) (↑x ^ 2 * (cexp (-2 * t) * -2)) t
+⊢ ↑x ^ 2 * cexp (-(t * 2)) * 2 = -(↑x ^ 2 * cexp (-(t * 2)) * 2)
+review/MustFail1135t.lean:90:2: error: unsolved goals
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+l : ℤ
+hx : ↑x ≠ 0
+⊢ 1 + ↑x ^ 2 = 1 - ↑x ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:99:67: error: unsolved goals
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+l : ℤ
+hx : ↑x ≠ 0
+hz : ↑x ^ 2 - 1 ≠ 0
+h1z : 1 - ↑x ^ 2 ≠ 0
+⊢ -1 = 1
+review/MustFail1135t.lean:116:29: error: ring failed, ring expressions not equal
+t : ℂ
+h : 1 - cexp (-2 * t) = 0
+he : cexp (-2 * t) = cexp 0
+n : ℤ
+hn : -2 * t = 0 + ↑n * (2 * ↑Real.pi * I)
+⊢ ↑n * ↑Real.pi * I = 0
+review/MustFail1135t.lean:119:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -2 * (I * ↑Real.pi * ↑m)
+in the target expression
+  1 - cexp (-2 * (2 * I * ↑Real.pi * ↑m)) = 0
+
+case mpr
+m : ℤ
+this : -2 * (I * ↑Real.pi * ↑m) = ↑(-m) * (2 * ↑Real.pi * I)
+⊢ 1 - cexp (-2 * (2 * I * ↑Real.pi * ↑m)) = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:123:59: error: unsolved goals
+x : ℝ
+l : ℤ
+⊢ Phi x ^ 2 + Real.pi ^ 2 * (1 / 4) + Real.pi ^ 2 * ↑l + Real.pi ^ 2 * ↑l ^ 2 =
+    Phi x ^ 2 + Real.pi ^ 2 + Real.pi ^ 2 * ↑l * 2 + Real.pi ^ 2 * ↑l ^ 2
+review/MustFail1135t.lean:131:55: error: Application type mismatch: The argument
+  this
+has type
+  ‖tau x (-1)‖ ^ 2 = ‖tau x 0‖ ^ 2
+but is expected to have type
+  ‖tau x (-2)‖ ^ 2 = ‖tau x 0‖ ^ 2
+in the application
+  (sq_eq_sq₀ (norm_nonneg (tau x (-2))) (norm_nonneg (tau x 0))).mp this
+review/MustFail1135t.lean:150:78: error: Application type mismatch: The argument
+  hsq
+has type
+  (3 * Real.pi / 2) ^ 2 ≤ ‖tau x l‖ ^ 2
+but is expected to have type
+  (2 * Real.pi) ^ 2 ≤ ‖tau x l‖ ^ 2
+in the application
+  (pow_le_pow_iff_left₀ ?m.455 (norm_nonneg (tau x l)) two_ne_zero).mp hsq
+review/MustFail1135t.lean:158:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |?m.145| < √3 / 2 * Real.pi
+in the target expression
+  Phi x ^ 2 + (Real.pi * (↑0 + 1 / 2)) ^ 2 < Real.pi ^ 2 ↔ |Phi x| < √2 / 2 * Real.pi
+
+x : ℝ
+hc : 0 ≤ √3 / 2 * Real.pi
+h3 : (√3 / 2 * Real.pi) ^ 2 = 3 / 4 * Real.pi ^ 2
+⊢ Phi x ^ 2 + (Real.pi * (↑0 + 1 / 2)) ^ 2 < Real.pi ^ 2 ↔ |Phi x| < √2 / 2 * Real.pi
+review/MustFail1135t.lean:168:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √3 / 2 * Real.pi < |?m.145|
+in the target expression
+  Real.pi ^ 2 < Phi x ^ 2 + (Real.pi * (↑0 + 1 / 2)) ^ 2 ↔ √2 / 2 * Real.pi < |Phi x|
+
+x : ℝ
+hc : 0 ≤ √3 / 2 * Real.pi
+h3 : (√3 / 2 * Real.pi) ^ 2 = 3 / 4 * Real.pi ^ 2
+⊢ Real.pi ^ 2 < Phi x ^ 2 + (Real.pi * (↑0 + 1 / 2)) ^ 2 ↔ √2 / 2 * Real.pi < |Phi x|
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:173:85: error: unsolved goals
+m : ℤ
+⊢ Real.pi * |↑m| = Real.pi * ↑m
+review/MustFail1135t.lean:201:30: error: Invalid projection: Projections cannot be used on functions, and
+  hc
+has function type `σ = tau x 0 → False`
+review/MustFail1135t.lean:201:35: error: Invalid projection: Projections cannot be used on functions, and
+  hc
+has function type `σ = tau x 0 → False`
+review/MustFail1135t.lean:229:8: error: Tactic `left` failed: left tactic works for inductive types with exactly 2 constructors
+
+case refine_2.inr.inl
+x : ℝ
+hP : √3 / 2 * Real.pi < |Phi x|
+hR : Real.pi < ‖tau x 0‖
+hpi : 0 < Real.pi
+htau : ∀ (l : ℤ), Real.pi < ‖tau x l‖
+m : ℤ
+hm : m ≠ 0
+he : Real.pi * |↑m| = Real.pi
+ha : |↑m| = 1
+hm1 : |m| = 1
+h : m = 1
+⊢ I * ↑Real.pi * ↑m = I * ↑Real.pi
+review/MustFail1135t.lean:230:8: error: Tactic `right` failed: right tactic works for inductive types with exactly 2 constructors
+
+case refine_2.inr.inr
+x : ℝ
+hP : √3 / 2 * Real.pi < |Phi x|
+hR : Real.pi < ‖tau x 0‖
+hpi : 0 < Real.pi
+htau : ∀ (l : ℤ), Real.pi < ‖tau x l‖
+m : ℤ
+hm : m ≠ 0
+he : Real.pi * |↑m| = Real.pi
+ha : |↑m| = 1
+hm1 : |m| = 1
+h : m = -1
+⊢ I * ↑Real.pi * ↑m = I * ↑Real.pi
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:234:88: error: unsolved goals
+case e'_9
+t : ℂ
+h : HasDerivAt (fun u => -2 * u) (-2) t
+⊢ -(cexp (-(t * 2)) * 2) = cexp (-(t * 2)) * 2
+review/MustFail1135t.lean:240:84: error: unsolved goals
+t : ℂ
+ht : t ≠ 0
+⊢ cexp (-(2 * t)) = cexp (2 * t) ∨ t = 0
+review/MustFail1135t.lean:245:34: error: unsolved goals
+⊢ False
+review/MustFail1135t.lean:253:2: error: Type mismatch
+  (differentiableOn_dslope univ_mem).mpr hd
+has type
+  DifferentiableOn ℂ (dslope (fun t => 1 - cexp (-2 * t)) ?m.84) univ
+but is expected to have type
+  DifferentiableOn ℂ (fun t => q t / t) univ
+review/MustFail1135t.lean:258:75: error: unsolved goals
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+s : ℂ
+t : ℝ
+ht : 0 < t
+he : Real.exp (-2 * t) < 1
+hz : 0 < 1 - x ^ 2
+hq : q ↑t = ↑((1 - Real.exp (-2 * t)) / t)
+hw : w x ↑t = ↑(1 - x ^ 2 + x ^ 2 * Real.exp (-2 * t))
+hqp : 0 < (1 - Real.exp (-2 * t)) / t
+hwp : 0 < 1 - x ^ 2 + x ^ 2 * Real.exp (-2 * t)
+⊢ cexp
+      (s * ↑t + s * ↑(Real.log (1 - Real.exp (-(t * 2)))) * (1 / 2) + s * ↑(Real.log t) * (-1 / 2) +
+            s * ↑(Real.log (1 + Real.exp (-(t * 2)) * x ^ 2 - x ^ 2)) * (-1 / 2) +
+          ↑t +
+        ↑(Real.log (1 + Real.exp (-(t * 2)) * x ^ 2 - x ^ 2)) * (-1 / 2)) =
+    cexp
+      (s * ↑t + s * ↑(Real.log (1 - Real.exp (-(t * 2)))) * (1 / 2) + s * ↑(Real.log t) * (-1 / 2) +
+          s * ↑(Real.log (1 + Real.exp (-(t * 2)) * x ^ 2 - x ^ 2)) * (-1 / 2) +
+        ↑(Real.log (1 + Real.exp (-(t * 2)) * x ^ 2 - x ^ 2)) * (-1 / 2))
+review/MustFail1135t.lean:276:74: error: linarith failed to find a contradiction
+x : ℝ
+l : ℤ
+hl : l = 0 ∨ l = -1
+u : ℝ
+hu0 : 0 < u
+hu1 : u < 3
+a✝ : Real.pi ≤ u * Real.pi
+⊢ False
+failed
+review/MustFail1135t.lean:295:21: error: unsolved goals
+a : ℂ
+h : True
+⊢ False
+review/MustFail1135t.lean:305:2: error: linarith failed to find a contradiction
+a b : ℂ
+h : 0 ≤ (a / b).re * b.im * b.im
+hb : b ≠ 0
+hre : (a / b).re ≤ 0
+him : (a / b).im = 0
+ha : a = a / b * b
+this : a.im = (a / b).re * b.im
+⊢ False
+failed
+review/MustFail1135t.lean:310:21: error: unsolved goals
+b : ℂ
+h : True
+⊢ False
+review/MustFail1135t.lean:311:21: error: unsolved goals
+a : ℂ
+ha : a ≠ 0
+h : True
+⊢ False
+review/MustFail1135t.lean:312:33: error: unsolved goals
+a b : ℂ
+ha : a ≠ 0
+hb : b ≠ 0
+h2 : b.im = 0
+h : True
+⊢ False
+review/MustFail1135t.lean:317:27: error: unsolved goals
+a b : ℂ
+ha : a ≠ 0
+hb : b ≠ 0
+hbpi : b.arg ≠ Real.pi
+this✝² : -Real.pi < a.arg
+this✝¹ : a.arg ≤ Real.pi
+this✝ : -Real.pi < b.arg
+this : b.arg ≤ Real.pi
+h0 : a.im = 0
+h : True
+⊢ False
+review/MustFail1135t.lean:318:32: error: linarith failed to find a contradiction
+a b : ℂ
+h : 0 ≤ a.im * b.im
+ha : a ≠ 0
+hb : b ≠ 0
+hbpi : b.arg ≠ Real.pi
+this✝² : -Real.pi < a.arg
+this✝¹ : a.arg ≤ Real.pi
+this✝ : -Real.pi < b.arg
+this : b.arg ≤ Real.pi
+hai : a.im < 0
+a✝ : 0 ≤ b.im
+⊢ False
+failed
+review/MustFail1135t.lean:321:32: error: linarith failed to find a contradiction
+a b : ℂ
+h : 0 ≤ a.im * b.im
+ha : a ≠ 0
+hb : b ≠ 0
+hbpi : b.arg ≠ Real.pi
+this✝² : -Real.pi < a.arg
+this✝¹ : a.arg ≤ Real.pi
+this✝ : -Real.pi < b.arg
+this : b.arg ≤ Real.pi
+hai : 0 < a.im
+a✝ : b.im ≤ 0
+⊢ False
+failed
+review/MustFail1135t.lean:330:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (tau ?x ?l).im
+in the target expression
+  (tau x l).re ≠ 0
+
+x : ℝ
+l : ℤ
+⊢ (tau x l).re ≠ 0
+review/MustFail1135t.lean:340:105: error: `simp` made no progress
+review/MustFail1135t.lean:344:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  arg ?m.15 = Real.pi
+in the target expression
+  ¬(tau x l).arg = -(Real.pi / 2)
+
+x : ℝ
+l : ℤ
+⊢ ¬(tau x l).arg = -(Real.pi / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:348:53: error: unsolved goals
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+l : ℤ
+hx : ↑x ≠ 0
+⊢ (tau x l)⁻¹ = ↑x ^ 4 * (tau x l)⁻¹
+review/MustFail1135t.lean:364:59: error: Application type mismatch: The argument
+  hl
+has type
+  l = 0 ∨ l = 1
+but is expected to have type
+  l = 0 ∨ l = -1
+in the application
+  @ray_signs x l hl
+review/MustFail1135t.lean:378:61: error: Application type mismatch: The argument
+  hu1
+has type
+  u ≤ 1
+but is expected to have type
+  u < 1
+in the application
+  ray_signs x hl hu0 hu1
+review/MustFail1135t.lean:387:14: error: Application type mismatch: The argument
+  hw
+has type
+  w x t ≠ 0
+but is expected to have type
+  w x t ∈ slitPlane
+in the application
+  DifferentiableAt.clog dw hw
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:411:2: error: unsolved goals
+case refine_4
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+s : ℂ
+dw : Differentiable ℂ (w x)
+hw0 : w x 0 = 1
+⊢ s * log 2 * (1 / 2) = s * log 2
+review/MustFail1135t.lean:419:64: error: unsolved goals
+x : ℝ
+l : ℤ
+hl : l = 0 ∨ l = -1
+s : ℂ
+u : ℝ
+hu0 : 0 < u
+hu1 : u < 1
+hne : ↑u * tau x l ≠ 0
+⊢ cexp
+      ((1 + s) * (↑u * tau x l) + s / 2 * (log (1 - cexp (-2 * (↑u * tau x l))) - log (↑u * tau x l)) -
+        (1 + s) / 2 * log (w x (↑u * tau x l))) =
+    cexp
+      (s * (↑u * tau x l) + s / 2 * (log (1 - cexp (-2 * (↑u * tau x l))) - log (↑u * tau x l)) -
+        (1 + s) / 2 * log (w x (↑u * tau x l)))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:426:34: error: unsolved goals
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+l : ℤ
+hl : l = 0 ∨ l = -1
+s : ℂ
+hz : 0 < 1 - x ^ 2
+hlin : HasDerivAt (fun u => ↑u * tau x l) (tau x l) 1
+hw' : HasDerivAt (w x) (2 * (1 - ↑x ^ 2)) (↑1 * tau x l)
+hcomp : HasDerivAt (w x ∘ fun u => ↑u * tau x l) (2 * (1 - ↑x ^ 2) * tau x l) 1
+hW : Tendsto (fun u => w x (↑u * tau x l) * ↑(1 - u)⁻¹) (𝓝[<] 1) (𝓝 (-(2 * (1 - ↑x ^ 2) * tau x l)))
+hslitL : -(2 * (1 - ↑x ^ 2) * tau x l) ∈ slitPlane
+hL : Tendsto (log ∘ fun u => w x (↑u * tau x l) * ↑(1 - u)⁻¹) (𝓝[<] 1) (𝓝 (log (-(2 * (1 - ↑x ^ 2) * tau x l))))
+hcr : Continuous fun u => ↑u * tau x l
+hT : Tendsto (fun u => ↑u * tau x l) (𝓝[<] 1) (𝓝 (tau x l))
+hqs : q (tau x l) ∈ slitPlane
+hQ : Tendsto (log ∘ q ∘ fun u => ↑u * tau x l) (𝓝[<] 1) (𝓝 (log (q (tau x l))))
+hF :
+  Tendsto
+    (fun x_1 =>
+      (1 + s) * (↑x_1 * tau x l) + s / 2 * (log ∘ q ∘ fun u => ↑u * tau x l) x_1 -
+        (1 + s) / 2 * (log ∘ fun u => w x (↑u * tau x l) * ↑(1 - u)⁻¹) x_1)
+    (𝓝[<] 1) (𝓝 ((1 + s) * tau x l + s / 2 * log (q (tau x l)) - (1 + s) / 2 * log (-(2 * (1 - ↑x ^ 2) * tau x l))))
+hE :
+  Tendsto
+    (cexp ∘ fun x_1 =>
+      (1 + s) * (↑x_1 * tau x l) + s / 2 * (log ∘ q ∘ fun u => ↑u * tau x l) x_1 -
+        (1 + s) / 2 * (log ∘ fun u => w x (↑u * tau x l) * ↑(1 - u)⁻¹) x_1)
+    (𝓝[<] 1)
+    (𝓝 (cexp ((1 + s) * tau x l + s / 2 * log (q (tau x l)) - (1 + s) / 2 * log (-(2 * (1 - ↑x ^ 2) * tau x l)))))
+hlim :
+  cexp ((1 + s) * tau x l + s / 2 * log (q (tau x l)) - (1 + s) / 2 * log (-(2 * (1 - ↑x ^ 2) * tau x l))) = hcl x s l
+u : ℝ
+hu : u ∈ Ioo 0 1
+hwne : w x (↑u * tau x l) ≠ 0
+h1u : 0 < 1 - u
+⊢ s * ↑u * tau x l + s * log (q (↑u * tau x l)) * (1 / 2) + s * ↑(Real.log (1 - u)) * (1 / 2) +
+            s * log (w x (↑u * tau x l)) * (-1 / 2) +
+          ↑u * tau x l +
+        ↑(Real.log (1 - u)) * (1 / 2) +
+      log (w x (↑u * tau x l)) * (-1 / 2) =
+    s * ↑u * tau x l + s * log (q (↑u * tau x l)) * (1 / 2) + s * ↑(Real.log (1 - u)) * (1 / 2) +
+            s * log (w x (↑u * tau x l)) * (-1 / 2) +
+          ↑u * tau x l +
+        ↑(Real.log (1 - u)) +
+      log (w x (↑u * tau x l)) * (-1 / 2)
+review/MustFail1135t.lean:481:105: error: unsolved goals
+case a
+x : ℝ
+him : (tau x 0).im < 0
+⊢ (tau x 0).arg + Real.pi = (tau x 0).arg - Real.pi
+review/MustFail1135t.lean:488:74: error: unsolved goals
+case a
+x : ℝ
+him : 0 < (tau x (-1)).im
+⊢ (tau x (-1)).arg - Real.pi = (tau x (-1)).arg + Real.pi
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:510:2: error: unsolved goals
+case inl
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+s : ℂ
+hz : 0 < 1 - x ^ 2
+ex : ↑x = cexp ↑(Real.log x)
+l2 : log 2 = ↑(Real.log 2)
+lz : log ↑(1 - x ^ 2) = ↑(Real.log (1 - x ^ 2))
+lm : Real.log (2 * (1 - x ^ 2)) = Real.log 2 + Real.log (1 - x ^ 2)
+hz0 : ↑(1 - x ^ 2) ≠ 0
+⊢ ↑(Real.log x) * 2 + ↑(Real.log 2) * (-1 / 2) - ↑(Real.log 2) * s - s * ↑(Real.log (1 - x ^ 2)) - s * I * ↑Real.pi -
+        ↑(Real.log (1 - x ^ 2)) -
+      I * ↑Real.pi =
+    ↑(Real.log x) * 2 + ↑(Real.log 2) * (-1 / 2) - ↑(Real.log 2) * s - s * ↑(Real.log (1 - x ^ 2)) - s * I * ↑Real.pi +
+        ↑(Real.log (1 - x ^ 2)) -
+      I * ↑Real.pi
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:511:2: error: unsolved goals
+case inr
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+s : ℂ
+hz : 0 < 1 - x ^ 2
+ex : ↑x = cexp ↑(Real.log x)
+l2 : log 2 = ↑(Real.log 2)
+lz : log ↑(1 - x ^ 2) = ↑(Real.log (1 - x ^ 2))
+lm : Real.log (2 * (1 - x ^ 2)) = Real.log 2 + Real.log (1 - x ^ 2)
+hz0 : ↑(1 - x ^ 2) ≠ 0
+⊢ ↑(Real.log x) * 2 + ↑(Real.log 2) * (-1 / 2) - ↑(Real.log 2) * s - s * ↑(Real.log (1 - x ^ 2)) + s * I * ↑Real.pi -
+        ↑(Real.log (1 - x ^ 2)) +
+      I * ↑Real.pi =
+    ↑(Real.log x) * 2 + ↑(Real.log 2) * (-1 / 2) - ↑(Real.log 2) * s - s * ↑(Real.log (1 - x ^ 2)) + s * I * ↑Real.pi +
+        ↑(Real.log (1 - x ^ 2)) +
+      I * ↑Real.pi
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:516:90: error: unsolved goals
+case e_a.e_a
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+l : ℤ
+hl : l = 0 ∨ l = -1
+s k : ℂ
+⊢ -k = 1 / 2 - k
+review/MustFail1135t.lean:523:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((starRingEnd ℂ) ?z).re
+in the target expression
+  (tau x 0).re = (tau x (-1)).re
+
+case a
+x : ℝ
+⊢ (tau x 0).re = (tau x (-1)).re
+review/MustFail1135t.lean:524:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((starRingEnd ℂ) ?z).im
+in the target expression
+  (tau x 0).im = (tau x (-1)).im
+
+case a
+x : ℝ
+⊢ (tau x 0).im = (tau x (-1)).im
+review/MustFail1135t.lean:530:41: error: Application type mismatch: The argument
+  tau_arg_ne_pi x (-1)
+has type
+  (tau x (-1)).arg ≠ Real.pi
+but is expected to have type
+  (tau x (-1)).arg ≠ Real.pi / 2
+in the application
+  lt_of_le_of_ne ?m.72 (tau_arg_ne_pi x (-1))
+review/MustFail1135t.lean:530:19: error: Application type mismatch: The argument
+  arg_le_pi ?m.71
+has type
+  arg ?m.71 ≤ Real.pi
+but is expected to have type
+  (tau x (-1)).arg ≤ Real.pi / 2
+in the application
+  lt_of_le_of_ne (arg_le_pi ?m.71)
+review/MustFail1135t.lean:534:73: error: unsolved goals
+x : ℝ
+⊢ -(tau x (-1)).arg = (tau x (-1)).arg
+review/MustFail1135t.lean:556:2: error: ring failed, ring expressions not equal
+x : ℝ
+s k : ℂ
+hk : k.im = 0
+N : ℝ := ⋯
+A : ℝ := ⋯
+he :
+  Real.exp (-(2 * ↑(-1) + 1) * (↑Real.pi * I) * (1 + s)).re * Real.exp (-((tau x (-1)).arg * (-(k + s + 1 / 2)).im)) =
+    Real.exp (-2 * s.im * (Real.pi - (tau x (-1)).arg)) *
+      (Real.exp (-(2 * ↑0 + 1) * (↑Real.pi * I) * (1 + s)).re * Real.exp (-(-(tau x (-1)).arg * (-(k + s + 1 / 2)).im)))
+⊢ N * A * Real.exp (-2 * s.im * (Real.pi - (tau x (-1)).arg)) * Real.exp (-(2 * ↑0 + 1) * ↑Real.pi * I * (1 + s)).re *
+        Real.exp (-(-(tau x (-1)).arg * (-(k + s + 1 / 2)).im)) -
+      N * A * Real.exp (-(2 * ↑0 + 1) * ↑Real.pi * I * (1 + s)).re *
+          Real.exp (-(-(tau x (-1)).arg * (-(k + s + 1 / 2)).im)) *
+        Real.exp (-2 * s.im * (Real.pi / 2 - (tau x (-1)).arg)) =
+    0
+review/MustFail1135t.lean:565:13: error: linarith failed to find a contradiction
+case mpr
+x : ℝ
+s : ℂ
+hθ : (tau x (-1)).arg < Real.pi
+h : 0 ≤ s.im
+a✝ : 0 ≤ -2 * s.im * (Real.pi - (tau x (-1)).arg)
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:571:9: error: unsolved goals
+case zero
+a : ℂ
+ha : ∀ (m : ℕ), a + ↑m ≠ 0
+⊢ a * Gamma a = Gamma a
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135t.lean:574:14: error: unsolved goals
+case succ
+a : ℂ
+ha : ∀ (m : ℕ), a + ↑m ≠ 0
+n : ℕ
+ih : Gamma (a + ↑n + 1) = Gamma a * ∏ j ∈ Finset.range n, (a + ↑j)
+h1 : a + ↑(n + 1) + 1 = a + ↑n + 1 + 1
+h2 : a + ↑n + 1 ≠ 0
+⊢ a * Gamma (1 + a + ↑n) + ↑n * Gamma (1 + a + ↑n) + Gamma (1 + a + ↑n) =
+    a * Gamma (1 + a + ↑n) + ↑n * Gamma (1 + a + ↑n)
+review/MustFail1135t.lean:572:40: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_zero, add_zero, Finset.prod_range_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135t.lean:572:50: warning: This simp argument is unused:
+  Finset.prod_range_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_zero, add_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135t.lean:585:2: error: Type mismatch
+  Tendsto.congr' ?m.59 h
+has type
+  Tendsto ?m.56 atTop (𝓝 1)
+but is expected to have type
+  Tendsto (R a) atTop (𝓝 2)
+review/MustFail1135t.lean:596:2: error: Type mismatch: After simplification, term
+  congrArg im h
+ has type
+  a.im = 0
+but is expected to have type
+  a.re = 0
+review/MustFail1135t.lean:601:90: error: unsolved goals
+s : ℂ
+hs : s.im ≠ 0
+hα : ((1 + s) / 2).im ≠ 0
+hβ : ((2 + s) / 2).im ≠ 0
+hγ : (s + 1 / 2).im ≠ 0
+h :
+  Tendsto (fun x => ((fun x => R ((1 + s) / 2) x * R ((2 + s) / 2) x) / R (s + 1 / 2)) x * (↑x / (↑x + 1))) atTop (𝓝 1)
+n : ℕ
+hn : n ≠ 0
+hn' : ↑n ≠ 0
+hpow : ∀ (b : ℂ), ↑n ^ b ≠ 0
+hf : ↑n.factorial ≠ 0
+hn1 : ↑n + 1 ≠ 0
+h2 : Gamma (↑n + 2) = (↑n + 1) * ↑n.factorial
+pa : ℂ
+hpa0 : pa ≠ 0
+pc : ℂ
+hpc0 : pc ≠ 0
+GA GB GC : ℂ
+hGγ : GC ≠ 0
+hc : pa * (pc * ↑n / pa) = pc * ↑n
+⊢ GA * GB = GA * GB * GC / Gamma ((s * 2 + 3 + ↑n * 2 + 2) / 2)
+review/MustFail1135t.lean:652:2: error: mod_cast has type
+  (k' + 1) * ((j' + 1).factorial * (k' + 1 - (j' + 1)).factorial) ≤ (j' + 1) * (k' + 1).factorial
+but is expected to have type
+  (k' + 1) * ((j' + 1).factorial * (k' + 1 - (j' + 1)).factorial) ≤ (k' + 1).factorial
+review/MustFail1135t.lean:663:2: error: unsolved goals
+case inl.calc.step
+p : ℝ
+j k : ℕ
+hjk : j ≤ k
+hc : ↑(k - j) = ↑k - ↑j
+hjr : ↑j ≤ ↑k
+hj0 : 0 ≤ ↑j
+hu : 0 < ↑(k - j) + 1
+huv : ↑(k - j) + 1 ≤ ↑k + 1
+hp : 0 ≤ p
+h1 : 1 ≤ (↑j + 1) ^ |p|
+⊢ (↑j + 1) ^ |p| * (↑k + 1) ^ p ≤ (↑k + 1) ^ p
+review/MustFail1135t.lean:667:2: error: unsolved goals
+case inr.calc.step
+p : ℝ
+j k : ℕ
+hjk : j ≤ k
+hc : ↑(k - j) = ↑k - ↑j
+hjr : ↑j ≤ ↑k
+hj0 : 0 ≤ ↑j
+hu : 0 < ↑(k - j) + 1
+huv : ↑(k - j) + 1 ≤ ↑k + 1
+hp : p < 0
+hv : 0 < (↑k + 1) / (↑j + 1)
+hle : (↑k + 1) / (↑j + 1) ≤ ↑(k - j) + 1
+⊢ (↑j + 1) ^ |p| * (↑k + 1) ^ p ≤ (↑k + 1) ^ p
+review/MustFail1135t.lean:681:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a ^ (?n + 1)
+in the target expression
+  (↑j + 1) ^ |p| * ↑j ≤ (↑j + 1) ^ ⌈|p|⌉₊
+
+p : ℝ
+j : ℕ
+h1 : 1 ≤ ↑j + 1
+h2 : (↑j + 1) ^ |p| ≤ (↑j + 1) ^ ⌈|p|⌉₊
+⊢ (↑j + 1) ^ |p| * ↑j ≤ (↑j + 1) ^ ⌈|p|⌉₊
+review/MustFail1135t.lean:689:32: error: Application type mismatch: The argument
+  hρ
+has type
+  ρA ≤ ρ
+but is expected to have type
+  ρA < ρ
+in the application
+  LT.lt.trans hρA hρ
+review/MustFail1135t.lean:692:41: error: Application type mismatch: The argument
+  hρ
+has type
+  ρA ≤ ρ
+but is expected to have type
+  ρA < ρ
+in the application
+  (div_lt_one hρ0).mpr hρ
+review/MustFail1135t.lean:765:43: error: Application type mismatch: The argument
+  hρ
+has type
+  ρA ≤ ρ
+but is expected to have type
+  ρA < ρ
+in the application
+  product_bound hρA hρ
+review/MustFail1135t.lean:789:52: error: linarith failed to find a contradiction
+case mp.left
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+hz : 0 < 1 - x ^ 2
+E : ℝ := Real.exp (√3 * Real.pi)
+hE_def : E = Real.exp (√3 * Real.pi)
+hE : 0 < E
+key : |Phi x| < √3 / 2 * Real.pi ↔ Real.exp (-(√3 * Real.pi)) < Real.exp (2 * Phi x) ∧ Real.exp (2 * Phi x) < E
+h2 : 1 / (1 + E⁻¹) = E / (E + 1)
+a : 1 - x ^ 2 < E * x ^ 2
+b : x ^ 2 < E * (1 - x ^ 2)
+a✝ : x ^ 2 * (1 + Real.exp (√2 * Real.pi)) ≤ 1
+⊢ False
+failed
+review/MustFail1135t.lean:789:52: error: linarith failed to find a contradiction
+case mpr.left
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+hz : 0 < 1 - x ^ 2
+E : ℝ := Real.exp (√3 * Real.pi)
+hE_def : E = Real.exp (√3 * Real.pi)
+hE : 0 < E
+key : |Phi x| < √3 / 2 * Real.pi ↔ Real.exp (-(√3 * Real.pi)) < Real.exp (2 * Phi x) ∧ Real.exp (2 * Phi x) < E
+h2 : 1 / (1 + E⁻¹) = E / (E + 1)
+a : 1 < x ^ 2 * (1 + Real.exp (√2 * Real.pi))
+b : x ^ 2 * (E + 1) < E
+a✝ : E * x ^ 2 ≤ 1 - x ^ 2
+⊢ False
+failed
+review/MustFail1135t.lean:794:32: error: Failed to rewrite using equation theorems for `xp`
+review/MustFail1135t.lean:825:2: error: unsolved goals
+case right.calc.step
+hs1 : 1.732 < √3
+hs2 : √3 < 1.7321
+hp1 : 3.141592 < Real.pi
+hp2 : Real.pi < 3.141593
+hL1 : 5.441 < √3 * Real.pi
+hL2 : √3 * Real.pi < 5.4416
+he1 : 2.7182818283 < Real.exp 1
+he2 : Real.exp 1 < 2.7182818286
+h5 : Real.exp 5 = Real.exp 1 ^ 5
+h5lo : 148.41 < Real.exp 5
+h5hi : Real.exp 5 < 148.42
+ha : |Real.exp (441 / 1000) - 12432886447787 / 8000000000000| ≤ 16679880978201 / 100000000000000000
+hb : |Real.exp (276 / 625) - 237280670749 / 152587890625| ≤ 400392025344 / 2384185791015625
+ha' : 12432886447787 / 8000000000000 - Real.exp (441 / 1000) ≤ 16679880978201 / 100000000000000000
+hb' : Real.exp (276 / 625) - 237280670749 / 152587890625 ≤ 400392025344 / 2384185791015625
+elo : Real.exp 5.441 = Real.exp 5 * Real.exp 0.441
+ehi : Real.exp 5.4416 = Real.exp 5 * Real.exp 0.4416
+⊢ 231 < 230.7
+review/MustFail1135t.lean:840:30: error: linarith failed to find a contradiction
+case refine_3
+E : ℝ := Real.exp (√3 * Real.pi)
+hE1 : 230 < E
+hE2 : E < 231
+h2 : 1 / (1 + Real.exp (-(√3 * Real.pi))) = E / (E + 1)
+hE : 0 < E
+a✝ : E ≤ 0.998 ^ 2 * (E + 1)
+⊢ False
+failed
+review/MustFail1135t.lean:844:39: error: unsolved goals
+case y
+s : ℂ
+l : ℤ
+⊢ ℂ
+review/MustFail1135t.lean:848:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?x ^ ?y = 0
+in the target expression
+  ¬tau x l ^ w = 1
+
+x : ℝ
+l : ℤ
+w : ℂ
+⊢ ¬tau x l ^ w = 1
+review/MustFail1135t.lean:859:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖Kc s (-1) * tau x (-1) ^ (-(↑k + s + 1 / 2))‖
+in the target expression
+  ‖Kc s (-2) * tau x (-2) ^ (-(↑k + s + 1 / 2))‖ ≤ E * ‖Kc s 0 * tau x 0 ^ (-(↑k + s + 1 / 2))‖ / ↑k
+
+x : ℝ
+s : ℂ
+E : ℝ
+hE :
+  ∀ (k : ℕ), 1 ≤ k → ‖Kc s (-2) * tau x (-2) ^ (-(↑k + s + 1 / 2))‖ ≤ E * ‖Kc s 0 * tau x 0 ^ (-(↑k + s + 1 / 2))‖ / ↑k
+W : ℝ := Real.exp (-2 * s.im * (Real.pi - (tau x (-1)).arg))
+hW : 0 < W
+k : ℕ := ⌈E / W⌉₊ + 1
+hk : ‖Kc s (-2) * tau x (-2) ^ (-(↑k + s + 1 / 2))‖ ≤ E * ‖Kc s 0 * tau x 0 ^ (-(↑k + s + 1 / 2))‖ / ↑k
+⊢ False
+review/MustFail1135t.lean:890:81: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f (?x * ?y)
+in the target expression
+  (starRingEnd ℂ) (cexp (-(2 * ↑0 + 1) * (↑Real.pi * I) * (1 + s))) * (starRingEnd ℂ) (2 ^ (-s - 1 / 2)) *
+      (starRingEnd ℂ) (tau x 0 ^ (-(k + s + 1 / 2))) =
+    cexp (-(2 * ↑0 + 1) * (↑Real.pi * I) * (1 + s)) * 2 ^ (-s - 1 / 2) * tau x 0 ^ (-(k + s + 1 / 2))
+
+x : ℝ
+s k : ℂ
+hk : k.im = 0
+hk' : (starRingEnd ℂ) k = k
+hc2 : (starRingEnd ℂ) 2 = 2
+hw : -(k + (starRingEnd ℂ) s + 1 / 2) = (starRingEnd ℂ) (-(k + s + 1 / 2))
+h2arg : arg 2 ≠ Real.pi
+h2 : 2 ^ (-(starRingEnd ℂ) s - 1 / 2) = (starRingEnd ℂ) (2 ^ (-s - 1 / 2))
+he :
+  cexp (-(2 * ↑(-1) + 1) * (↑Real.pi * I) * (1 + (starRingEnd ℂ) s)) =
+    (starRingEnd ℂ) (cexp (-(2 * ↑0 + 1) * (↑Real.pi * I) * (1 + s)))
+⊢ (starRingEnd ℂ) (cexp (-(2 * ↑0 + 1) * (↑Real.pi * I) * (1 + s))) * (starRingEnd ℂ) (2 ^ (-s - 1 / 2)) *
+      (starRingEnd ℂ) (tau x 0 ^ (-(k + s + 1 / 2))) =
+    cexp (-(2 * ↑0 + 1) * (↑Real.pi * I) * (1 + s)) * 2 ^ (-s - 1 / 2) * tau x 0 ^ (-(k + s + 1 / 2))

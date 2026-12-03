@@ -1,0 +1,213 @@
+review/MustFail1135pc.lean:37:70: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Gamma (1 + ↑k)
+in the target expression
+  K0 x s * Gamma (↑k + (2 + s) / 2) *
+      (Proposition4.hcl x s l * (Gamma ((1 + s) / 2 + ↑k) / (Gamma ((1 + s) / 2) * ↑k.factorial)) * tau x l ^ (-↑k)) =
+    T x s l k *
+      (Gamma ((1 + s) / 2 + ↑(k + 1)) * Gamma ((2 + s) / 2 + ↑(k + 1)) /
+        (Gamma (1 + ↑(k + 1)) * Gamma (s + 1 / 2 + ↑(k + 1))))
+
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+l : ℤ
+hl : l = 0 ∨ l = -1
+s : ℂ
+hs : s.im ≠ 0
+k : ℕ
+hti :
+  ↑x * 2 ^ (-s / 2) * Proposition4.hcl x s l * tau x l ^ (-↑k) =
+    Kc s l * ↑x ^ 2 * ↑(1 - x ^ 2) ^ (-1 - s) * tau x l ^ (-(↑k + s + 1 / 2))
+hα : Gamma ((1 + s) / 2) ≠ 0
+hβ : Gamma ((2 + s) / 2) ≠ 0
+hγ : Gamma (s + 1 / 2 + ↑k) ≠ 0
+hf : ↑k.factorial ≠ 0
+h1k : Gamma (1 + ↑k) = ↑k.factorial
+hτ : (tau x l)⁻¹ ^ k = tau x l ^ (-↑k)
+⊢ K0 x s * Gamma (↑k + (2 + s) / 2) *
+      (Proposition4.hcl x s l * (Gamma ((1 + s) / 2 + ↑k) / (Gamma ((1 + s) / 2) * ↑k.factorial)) * tau x l ^ (-↑k)) =
+    T x s l k *
+      (Gamma ((1 + s) / 2 + ↑(k + 1)) * Gamma ((2 + s) / 2 + ↑(k + 1)) /
+        (Gamma (1 + ↑(k + 1)) * Gamma (s + 1 / 2 + ↑(k + 1))))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135pc.lean:48:89: error: unsolved goals
+x : ℝ
+s : ℂ
+k : ℕ
+hw :
+  ‖Kc s (-1) * tau x (-1) ^ (-(↑k + s + 1 / 2))‖ =
+    Real.exp (-2 * s.im * (Real.pi - (tau x (-1)).arg)) * ‖Kc s 0 * tau x 0 ^ (-(↑k + s + 1 / 2))‖
+⊢ Real.exp (-(s.im * Real.pi * 2) + s.im * (tau x (-1)).arg * 2) * ‖Kc s 0 * tau x 0 ^ (-1 / 2 - ↑k - s)‖ *
+      ‖Lc x s * Gamma (1 / 2 + ↑k + s)‖ =
+    ‖Kc s 0 * tau x 0 ^ (-1 / 2 - ↑k - s)‖ * ‖Lc x s * Gamma (1 / 2 + ↑k + s)‖ *
+      Real.exp (s.im * Real.pi * 2 - s.im * (tau x (-1)).arg * 2)
+review/MustFail1135pc.lean:60:47: error: Application type mismatch: The argument
+  hs
+has type
+  s.re ≠ 0
+but is expected to have type
+  s.im ≠ 0
+in the application
+  mul_ne_zero ?m.51 hs
+review/MustFail1135pc.lean:70:2: error: Type mismatch
+  h
+has type
+  |1 - Real.exp (-2 * s.im * (Real.pi - (tau x (-1)).arg))| * ‖T x s 0 k‖ ≤ ‖Mk x s k‖
+but is expected to have type
+  |1 - Real.exp (-2 * s.im * (Real.pi - (tau x (-1)).arg))| * ‖T x s 0 k‖ < ‖Mk x s k‖
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135pc.lean:76:65: error: unsolved goals
+x : ℝ
+s : ℂ
+k : ℕ
+hτ : tau x 0 ≠ 0
+hsplit : tau x 0 ^ (-(↑k + s + 1 / 2)) = tau x 0 ^ (-(s + 1 / 2)) * (tau x 0 ^ k)⁻¹
+⊢ ‖Kc s 0‖ * ‖tau x 0 ^ (-1 / 2 - s)‖ * ‖tau x 0‖⁻¹ ^ k * ‖Lc x s‖ * ‖Gamma (1 / 2 + s + ↑k)‖ =
+    ‖Kc s 0‖ * ‖tau x 0 ^ (-1 / 2 - s)‖ * ‖tau x 0‖⁻¹ * ‖tau x 0‖⁻¹ ^ k * ‖Lc x s‖ * ‖Gamma (1 / 2 + s + ↑k)‖
+review/MustFail1135pc.lean:90:72: error: unsolved goals
+s : ℂ
+ρ : ℝ
+hρ : 0 < ρ
+k : ℕ
+hk : 0 < ↑k + 1
+hre : (s - 3 / 2).re = s.re - 1 / 2 - 1
+hp : 0 < (↑k + 1) ^ (s.re - 1 / 2)
+hf : 0 < ↑k.factorial
+⊢ ‖Gamma ((s * 2 + 1 + 2 * ↑k) / 2)‖ * (↑k + 1) ^ ((s.re * 2 - 1) / 2) =
+    ‖Gamma ((s * 2 + 1 + 2 * ↑k) / 2)‖ * (↑k + 1) ^ ((s.re * 2 + 1) / 2)
+review/MustFail1135pc.lean:110:2: error: Type mismatch
+  hk
+has type
+  1 / 2 ≤ ‖(Proposition4.R (s - 3 / 2) ∘ fun a => a + 1) k‖ ∧ ‖(Proposition4.R (s - 3 / 2) ∘ fun a => a + 1) k‖ ≤ 2
+but is expected to have type
+  2 ≤ ‖Proposition4.R (s - 3 / 2) (k + 1)‖ ∧ ‖Proposition4.R (s - 3 / 2) (k + 1)‖ ≤ 2
+review/MustFail1135pc.lean:122:2: error: ring failed, ring expressions not equal
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+s : ℂ
+hs : s.im ≠ 0
+p : FormalMultilinearSeries ℂ ℂ ℂ
+δ₀ δ₁ : ℕ → ℂ
+hc : ∀ (m : ℕ), p.coeff m = DarbouxH.term x s 0 m * (1 + δ₀ m) + DarbouxH.term x s (-1) m * (1 + δ₁ m)
+k : ℕ
+e0 : K0 x s * Gamma (↑k + (2 + s) / 2) * DarbouxH.term x s 0 k = T x s 0 k * Proposition4Rate.ratio s k
+e1 : K0 x s * Gamma (↑k + (2 + s) / 2) * DarbouxH.term x s (-1) k = T x s (-1) k * Proposition4Rate.ratio s k
+⊢ δ₀ k * T x s 0 k * Proposition4Rate.ratio s k - δ₁ k * T x s 0 k * Proposition4Rate.ratio s k = 0
+review/MustFail1135pc.lean:127:96: error: unsolved goals
+x : ℝ
+s : ℂ
+p : FormalMultilinearSeries ℂ ℂ ℂ
+k : ℕ
+⊢ K0 x s * ∑ x ∈ Finset.range k.succ, ccoef ((2 + s) / 2) x * acoef p s (k - x) =
+    K0 x s * ∑ j ∈ Finset.range k, ccoef ((2 + s) / 2) j * acoef p s (k - j)
+review/MustFail1135pc.lean:133:56: error: Application type mismatch: The argument
+  hk
+has type
+  0 < k
+but is expected to have type
+  1 ≤ k
+in the application
+  div_le_self (abs_nonneg c) hk
+review/MustFail1135pc.lean:141:88: error: unsolved goals
+case calc.step
+Ka rt T0 T1 d0 d1 : ℂ
+k cr Cd W : ℝ
+hKa : Ka = rt * (T0 * (1 + d0) + T1 * (1 + d1))
+hk : 1 ≤ k
+hrt : ‖rt - 1‖ ≤ |cr| / k
+hd0 : ‖d0‖ ≤ |Cd| / k
+hd1 : ‖d1‖ ≤ |Cd| / k
+hT1 : ‖T1‖ = W * ‖T0‖
+hW : 0 ≤ W
+hr : ‖rt‖ ≤ 1 + |cr|
+hd : ∀ (d : ℂ), ‖d‖ ≤ |Cd| / k → ‖1 + d‖ ≤ 1 + |Cd|
+a0 : ‖1 + d0‖ ≤ 1 + |Cd|
+a1 : ‖1 + d1‖ ≤ 1 + |Cd|
+⊢ (1 + |cr|) * (1 + |Cd|) * (1 + W) * ‖T0‖ ≤ (1 + |cr|) * (1 + |Cd|) * W * ‖T0‖
+review/MustFail1135pc.lean:190:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (2 * ‖K0‖ * E / (c0 * u) + |cr| + (1 + |cr|) * |Cd| * (1 + W) / u) * (‖M‖ / k)
+in the target expression
+  ‖Y - M‖ ≤ (‖K0‖ * E / (c0 * u) + |cr| + (1 + |cr|) * |Cd| * (1 + W) / u) * (‖M‖ / k)
+
+Y M T0 T1 Sd rt d0 d1 K0 : ℂ
+g k cr Cd W c0 u E : ℝ
+hdec : Y - M = K0 * Sd + (rt - 1) * M + rt * (T0 * d0 + T1 * d1)
+hk : 1 ≤ k
+hSd : ‖Sd‖ ≤ E * g / k
+hrt : ‖rt - 1‖ ≤ |cr| / k
+hd0 : ‖d0‖ ≤ |Cd| / k
+hd1 : ‖d1‖ ≤ |Cd| / k
+hT1 : ‖T1‖ = W * ‖T0‖
+hW : 0 ≤ W
+hu : 0 < u
+hM : u * ‖T0‖ ≤ ‖M‖
+hc0 : 0 < c0
+hg : c0 * g ≤ 2 * ‖T0‖
+hE : 0 ≤ E
+hk0 : 0 < k
+hr : ‖rt‖ ≤ 1 + |cr|
+hT0M : ‖T0‖ ≤ ‖M‖ / u
+hgM : g ≤ 2 * ‖M‖ / (c0 * u)
+h1 : ‖Y - M‖ ≤ ‖K0‖ * ‖Sd‖ + ‖rt - 1‖ * ‖M‖ + ‖rt‖ * (‖T0‖ * ‖d0‖ + ‖T1‖ * ‖d1‖)
+e1 : ‖K0‖ * ‖Sd‖ ≤ 2 * ‖K0‖ * E / (c0 * u) * (‖M‖ / k)
+e2 : ‖rt - 1‖ * ‖M‖ ≤ |cr| * (‖M‖ / k)
+e3 : ‖rt‖ * (‖T0‖ * ‖d0‖ + ‖T1‖ * ‖d1‖) ≤ (1 + |cr|) * |Cd| * (1 + W) / u * (‖M‖ / k)
+hsplit :
+  (2 * ‖K0‖ * E / (c0 * u) + |cr| + (1 + |cr|) * |Cd| * (1 + W) / u) * (‖M‖ / k) =
+    2 * ‖K0‖ * E / (c0 * u) * (‖M‖ / k) + |cr| * (‖M‖ / k) + (1 + |cr|) * |Cd| * (1 + W) / u * (‖M‖ / k)
+⊢ ‖Y - M‖ ≤ (‖K0‖ * E / (c0 * u) + |cr| + (1 + |cr|) * |Cd| * (1 + W) / u) * (‖M‖ / k)
+review/MustFail1135pc.lean:195:103: error: Application type mismatch: The argument
+  hρ
+has type
+  0 ≤ ρ
+but is expected to have type
+  0 < ρ
+in the application
+  pow_pos hρ
+review/MustFail1135pc.lean:272:47: error: Type mismatch
+  hC k hk
+has type
+  ‖ycoef x s p k - Mk x s k‖ ≤ C * (‖Mk x s k‖ / ↑k)
+but is expected to have type
+  ‖ycoef x s p k - T x s 0 k‖ ≤ C * (‖T x s 0 k‖ / ↑k)
+review/MustFail1135pc.lean:278:66: error: Application type mismatch: The argument
+  h1
+has type
+  x ≤ 1
+but is expected to have type
+  x < 1
+in the application
+  @T_ne_zero x h0 h1
+review/MustFail1135pc.lean:302:20: error: Application type mismatch: The argument
+  hθ
+has type
+  0 ≤ θ
+but is expected to have type
+  0 < θ
+in the application
+  div_lt_iff₀ hθ
+review/MustFail1135pc.lean:318:44: error: Application type mismatch: The argument
+  Ne.symm hc
+has type
+  -1 ≠ c
+but is expected to have type
+  1 ≠ c
+in the application
+  sub_ne_zero.mpr (Ne.symm hc)
+review/MustFail1135pc.lean:327:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 ^ ?y
+in the target expression
+  1 ^ (I / 2) ≠ 1
+
+⊢ 1 ^ (I / 2) ≠ 1
