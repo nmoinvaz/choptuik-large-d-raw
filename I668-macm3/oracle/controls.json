@@ -1,0 +1,77 @@
+[
+ {
+  "plant": "D1 chord2",
+  "max_rel_diff": 2.5812898985787385e-61,
+  "passed": true,
+  "control": "v",
+  "what": "D1 chord2: the model at the plant's (c, R) equals FarPlant's series to 1e-30"
+ },
+ {
+  "plant": "D2 arcjump",
+  "max_rel_diff": 9.048735086926726e-62,
+  "passed": true,
+  "control": "v",
+  "what": "D2 arcjump: the model at the plant's (c, R) equals FarPlant's series to 1e-30"
+ },
+ {
+  "plant": "D1 chord2",
+  "start_error": 0.05,
+  "R_err": 8.07938718735537e-49,
+  "iters": 1,
+  "converged": true,
+  "seconds": 6.0,
+  "passed": true,
+  "control": "i",
+  "what": "D1 chord2: noise-free fit recovers R to 1e-12 from R + 0.05"
+ },
+ {
+  "plant": "D2 arcjump",
+  "start_error": 0.05,
+  "R_err": 5.958616583588849e-47,
+  "iters": 1,
+  "converged": true,
+  "seconds": 182.1,
+  "passed": true,
+  "control": "i",
+  "what": "D2 arcjump: noise-free fit recovers R to 1e-12 from R + 0.05"
+ },
+ {
+  "gn_std": 1.1422427779223125e-13,
+  "closed_form": 1.1422427779223125e-13,
+  "rel_diff": 5.714936956411375e-101,
+  "refit_err": 1.1305129535496427e-48,
+  "refit_converged": true,
+  "passed": true,
+  "control": "iv",
+  "what": "toy a_k = r^k: GN standard deviation equals the closed form to 1e-6"
+ },
+ {
+  "plant": "D1 chord2",
+  "gn_std": 2.0880876254212786e-19,
+  "scatter_rms": 2.125669590315604e-19,
+  "ratio": 0.9823199404716771,
+  "draws": 200,
+  "all_converged": true,
+  "passed": true,
+  "control": "ii",
+  "what": "D1: GN standard deviation within 25% of the scatter of 200 refits"
+ },
+ {
+  "plant": "D1 chord2",
+  "free_noise": 4.676703851648706e-19,
+  "fixed_noise": 8.617425256565271e-26,
+  "ratio": 5427031.523233361,
+  "passed": true,
+  "control": "iii",
+  "what": "D1 chord2: c fixed gives a noise at least 5 times below the free fit's"
+ },
+ {
+  "plant": "D2 arcjump",
+  "free_noise": 1.084357208015669e-18,
+  "fixed_noise": 8.723919621024338e-26,
+  "ratio": 12429701.958766406,
+  "passed": true,
+  "control": "iii",
+  "what": "D2 arcjump: c fixed gives a noise at least 5 times below the free fit's"
+ }
+]

@@ -1,0 +1,9 @@
+(v) D1 chord2: the model at the plant's (c, R) equals FarPlant's series to 1e-30: pass  plant D1 chord2  max_rel_diff 2.58e-61
+(v) D2 arcjump: the model at the plant's (c, R) equals FarPlant's series to 1e-30: pass  plant D2 arcjump  max_rel_diff 9.05e-62
+(i) D1 chord2: noise-free fit recovers R to 1e-12 from R + 0.05: FAIL  plant D1 chord2  start_error 0.05  R_err 0.05  iters 1  converged False  seconds 5.6
+(i) D2 arcjump: noise-free fit recovers R to 1e-12 from R + 0.05: FAIL  plant D2 arcjump  start_error 0.05  R_err 0.05  iters 1  converged False  seconds 22.4
+(iv) toy a_k = r^k: GN standard deviation equals the closed form to 1e-6: pass  gn_std 1.14e-13  closed_form 1.14e-13  rel_diff 5.71e-101  refit_err 1.13e-48  refit_converged True
+(ii) D1: GN standard deviation within 25% of the scatter of 200 refits: pass  plant D1 chord2  gn_std 2.09e-19  scatter_rms 2.13e-19  ratio 0.982  draws 200  all_converged True
+(iii) D1 chord2: c fixed gives a noise at least 5 times below the free fit's: pass  plant D1 chord2  free_noise 4.68e-19  fixed_noise 8.62e-26  ratio 5.43e+06
+(iii) D2 arcjump: c fixed gives a noise at least 5 times below the free fit's: pass  plant D2 arcjump  free_noise 1.08e-18  fixed_noise 8.72e-26  ratio 1.24e+07
+controls: 2 FAIL: ['i D1 chord2: noise-free fit recovers R to 1e-12 from R + 0.05', 'i D2 arcjump: noise-free fit recovers R to 1e-12 from R + 0.05']

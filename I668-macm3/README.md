@@ -27,3 +27,18 @@ Code: `solver/inner_amp/pade_farend_w.py` (frozen) and `e6_scale_check.py`, `ste
   `e6_scale_check*.csv`, `logs/`: the runs' raw output.
 - `real --mutate=scale1.03` and `--mutate=sigma7` crashed at their comparison (`complex(*None)`) because the unmutated real
   series has no estimate; their JSON was written first. `e6_scale_check.py` runs the same transform on the development plants.
+
+## Step 2: the oracle's noise floor (2026-12-03, `oracle/`)
+
+Code: `solver/inner_amp/pade_far_floor.py` and `plot_oracle.py` on `wip/i668` (choptuik-large-d, f3d723a7). Driver:
+`oracle/run_step2.sh` (plain controls, then the floor run, then the five control mutations; exit codes in `oracle/exit_codes.txt`,
+1 = the mutation fired). `oracle/run_controls.sh` ran the first controls only.
+
+- `oracle_floor.csv`: one row per plant (D1 and the five judged): the plant's end R, M, the oracle's noise (largest shift of the
+  fitted end over the 10 draws 547000+i and over 668000+i), the rms shift, the Gauss-Newton standard deviation.
+  `oracle_floor.json`, `oracle_draws.csv`: every draw's fitted R, shift, iterations, chi2.
+- `controls.csv` (`.json`): the controls (v), (i), (iv), (ii), (iii) on the final code, all passing. `controls_mutate_*.csv`: each
+  control's mutation, every one firing. `oracle_vs_e6.svg`: the oracle's noise against E6's on the six plants.
+- `controls_run1_plain_GN.*`, `logs/controls_run1_plain_GN.log`: the first controls run (37ee2031's parent, plain damped
+  Gauss-Newton): (i) failed on D1 and D2 (no descent from R + 0.05: the weighted problem is curved on a scale of 1e-7 of the Newton
+  step); the other controls passed. The error-floor continuation of 37ee2031 fixed it; the rerun is `controls.csv`.

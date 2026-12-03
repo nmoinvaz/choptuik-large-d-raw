@@ -1,0 +1,9 @@
+control,what,passed,R_err,all_converged,closed_form,converged,draws,fixed_noise,free_noise,gn_std,iters,max_rel_diff,plant,ratio,refit_converged,refit_err,rel_diff,scatter_rms,seconds,start_error
+v,"D1 chord2: the model at the plant's (c, R) equals FarPlant's series to 1e-30",True,,,,,,,,,,2.5812898985787385e-61,D1 chord2,,,,,,,
+v,"D2 arcjump: the model at the plant's (c, R) equals FarPlant's series to 1e-30",True,,,,,,,,,,9.048735086926726e-62,D2 arcjump,,,,,,,
+i,D1 chord2: noise-free fit recovers R to 1e-12 from R + 0.05,False,0.05,,,False,,,,,1,,D1 chord2,,,,,,5.6,0.05
+i,D2 arcjump: noise-free fit recovers R to 1e-12 from R + 0.05,False,0.05,,,False,,,,,1,,D2 arcjump,,,,,,22.4,0.05
+iv,toy a_k = r^k: GN standard deviation equals the closed form to 1e-6,True,,,1.1422427779223125e-13,,,,,1.1422427779223125e-13,,,,,True,1.1305129535496427e-48,5.714936956411375e-101,,,
+ii,D1: GN standard deviation within 25% of the scatter of 200 refits,True,,True,,,200,,,2.0880876254212786e-19,,,D1 chord2,0.9823199404716771,,,,2.125669590315604e-19,,
+iii,D1 chord2: c fixed gives a noise at least 5 times below the free fit's,True,,,,,,8.617425256565271e-26,4.676703851648706e-19,,,,D1 chord2,5427031.523233361,,,,,,
+iii,D2 arcjump: c fixed gives a noise at least 5 times below the free fit's,True,,,,,,8.723919621024338e-26,1.084357208015669e-18,,,,D2 arcjump,12429701.958766406,,,,,,
