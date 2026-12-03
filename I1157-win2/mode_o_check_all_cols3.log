@@ -1,0 +1,28 @@
+9a2db946 hp mode_o_check.py: the octo-double mode matrix checked on a stored state
+52ccf5f jacobian: run each column on its own rayon task
+2026-12-03 10:20:31 state modecount_state_D55.0351_M48_kf23.npz: D 55.035148, M 48, nodes 5, L 1153, |F| 1.61e-19
+2026-12-03 10:20:33   double-double build agree at (0.0, 0.0): 1.2 s
+2026-12-03 10:22:53   octo build agree at (0.0, 0.0) + i (0.0, 0.0): 139.9 s
+2026-12-03 10:25:32   octo build agree control at (0.0, 0.0) + i (0.0, 0.0): 159.4 s
+2026-12-03 10:25:33 agree: octo against double-double 1.950e-22, max |Im| 0.0e+00: pass; control (tangents swapped) 1.000e+00: fires
+2026-12-03 10:28:09   octo build curve at (7.888609052210118e-31, 0.0) + i (0.0, 0.0): 156.4 s
+2026-12-03 10:30:49   octo build curve at (-7.888609052210118e-31, 0.0) + i (0.0, 0.0): 159.7 s
+2026-12-03 10:33:17   octo build curve at (1.5777218104420236e-30, 0.0) + i (0.0, 0.0): 146.9 s
+2026-12-03 10:36:06   octo build curve at (-1.5777218104420236e-30, 0.0) + i (0.0, 0.0): 169.1 s
+2026-12-03 10:38:29   octo build curve at (3.1554436208840472e-30, 0.0) + i (0.0, 0.0): 141.8 s
+2026-12-03 10:40:56   octo build curve at (-3.1554436208840472e-30, 0.0) + i (0.0, 0.0): 147.4 s
+2026-12-03 10:40:58   double-double build curve control at (7.888609052210118e-31, 0.0): 1.2 s
+2026-12-03 10:40:59   double-double build curve control at (-7.888609052210118e-31, 0.0): 1.2 s
+2026-12-03 10:41:01   double-double build curve control at (1.5777218104420236e-30, 0.0): 1.3 s
+2026-12-03 10:41:02   double-double build curve control at (-1.5777218104420236e-30, 0.0): 1.3 s
+2026-12-03 10:41:04   double-double build curve control at (3.1554436208840472e-30, 0.0): 1.3 s
+2026-12-03 10:41:05   double-double build curve control at (-3.1554436208840472e-30, 0.0): 1.2 s
+2026-12-03 10:41:05 curve: octo second differences 1.2077e-55, 4.8308e-55, 1.9323e-54, ratios 4.0000000000, 4.0000000000: pass
+2026-12-03 10:41:05        control, double-double 1.6189e-15, 1.8336e-15, 1.7835e-15, ratios 1.1326, 0.9727: fires
+2026-12-03 10:43:24   octo build solve at (0.0, 0.0) + i (0.25, 0.0): 138.4 s
+2026-12-03 10:46:01   octo build, LU and solve at 0.0 + i 0.25, mutate 0: 157.4 s, |u_kk| in [1.340e-14, 1.120e+06], max |Re x| 3.722e+27, max |Im x| 2.313e+27
+2026-12-03 10:48:35   octo build, LU and solve at 0.0 + i 0.25, mutate 25: 153.4 s, |u_kk| in [1.340e-14, 1.837e+06], max |Re x| 2.439e+27, max |Im x| 3.551e+27
+2026-12-03 10:48:41   600-bit residuals: 6.7 s; max |M| 2.301e+08, max |b| 3.418e+00, backward errors 2.761e-142 and, with the tangents swapped, 3.784e-15
+2026-12-03 10:48:41 solve: residual 7.969e-104: pass; control (LU with the tangents swapped) 1.042e+24: fires
+2026-12-03 10:48:41 all checks pass and every control fires; C:\Users\nathan\Source\choptuik-large-d-raw-i1157\I1157-win2\mode_o_check.json
+exit 0 Thu 12/03/2026  2:48:42.04 

@@ -1,0 +1,11 @@
+7ee16bff hp mode_o_check.py: the octo-double mode matrix checked on a stored state
+2026-12-03 06:47:50 state modecount_state_D55.0351_M48_kf23.npz: D 55.035148, M 48, nodes 5, L 1153, |F| 1.61e-19
+2026-12-03 06:47:56   double-double build agree at (0.0, 0.0): 5.5 s
+2026-12-03 07:01:05   octo build agree at (0.0, 0.0) + i (0.0, 0.0): 789.7 s
+2026-12-03 07:13:20   octo build agree control at (0.0, 0.0) + i (0.0, 0.0): 735.1 s
+2026-12-03 07:13:21 agree: octo against double-double 1.950e-22, max |Im| 0.0e+00: pass; control (tangents swapped) 1.000e+00: fires
+2026-12-03 07:26:23   octo build curve at (7.888609052210118e-31, 0.0) + i (0.0, 0.0): 782.1 s
+2026-12-03 07:38:33   octo build curve at (-7.888609052210118e-31, 0.0) + i (0.0, 0.0): 729.4 s
+2026-12-03 07:53:52   octo build curve at (1.5777218104420236e-30, 0.0) + i (0.0, 0.0): 918.2 s
+2026-12-03 08:10:02   octo build curve at (-1.5777218104420236e-30, 0.0) + i (0.0, 0.0): 969.6 s
+stopped by hand 2026-12-03 08:23:59 UTC before the curve check ended: rerun on the build with one rayon task per column (multishoot perf/column-tasks 52ccf5f), whose results do not depend on the scheduling
