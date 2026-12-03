@@ -1,0 +1,47 @@
+held-out error table (target = the pool's largest D)
+k 13: held-out D 50000
+   d 1 m 2  nodes D [20000, 32000]  eps_ho 2.853e-5
+   d 1 m 3  nodes D [10000, 20000, 32000]  eps_ho 0.0001161
+   d 2 m 3  nodes D [10000, 20000, 32000]  eps_ho 1.175e-7
+   d 2 m 4  nodes D [8000, 10000, 20000, 32000]  eps_ho 4.187e-7
+   d 3 m 4  nodes D [8000, 10000, 20000, 32000]  eps_ho 5.041e-10  <- selected
+   d 3 m 5  nodes D [6666, 8000, 10000, 20000, 32000]  eps_ho 7.977e-10  <- runner-up
+k 15: held-out D 50000
+   d 1 m 2  nodes D [8000, 20000]  eps_ho 0.000484
+   d 1 m 3  nodes D [6666, 8000, 20000]  eps_ho 0.0006184
+   d 2 m 3  nodes D [6666, 8000, 20000]  eps_ho 4.583e-6
+   d 2 m 4  nodes D [5555, 6666, 8000, 20000]  eps_ho 6.068e-6
+   d 3 m 4  nodes D [5555, 6666, 8000, 20000]  eps_ho 2.53e-8  <- selected
+   d 3 m 5  nodes D [4628, 5555, 6666, 8000, 20000]  eps_ho 3.723e-8  <- runner-up
+k 17: held-out D 50000
+   d 1 m 2  nodes D [6666, 8000]  eps_ho 0.003546
+   d 1 m 3  nodes D [5555, 6666, 8000]  eps_ho 0.004471
+   d 2 m 3  nodes D [5555, 6666, 8000]  eps_ho 5.543e-5
+   d 2 m 4  nodes D [4628, 5555, 6666, 8000]  eps_ho 7.895e-5
+   d 3 m 4  nodes D [4628, 5555, 6666, 8000]  eps_ho 6.894e-7  <- selected
+   d 3 m 5  nodes D [4000, 4628, 5555, 6666, 8000]  eps_ho 2.827e-6  <- runner-up
+k 19: held-out D 8000
+   d 1 m 2  nodes D [5555, 6666]  eps_ho 0.0005066
+   d 1 m 3  nodes D [4628, 5555, 6666]  eps_ho 0.001012
+   d 2 m 3  nodes D [4628, 5555, 6666]  eps_ho 3.819e-5  <- selected
+   d 2 m 4  nodes D [4000, 4628, 5555, 6666]  eps_ho 6.214e-5  <- runner-up
+   d 3 m 4  nodes D [4000, 4628, 5555, 6666]  eps_ho 0.0001341
+   d 3 m 5  nodes D [3214, 4000, 4628, 5555, 6666]  eps_ho 6.84e-5
+
+far predictions
+far   k 15 D  32000: d 3 m 4 (runner-up d 3 m 5)  eps_ho   2.53e-8  W ratio       1.0  spread  5.26e-10  eps   2.53e-8  patch vs hat   1.13e-7
+far   k 17 D  32000: d 3 m 4 (runner-up d 3 m 5)  eps_ho   6.89e-7  W ratio       1.0  spread   1.54e-8  eps   6.89e-7  patch vs hat   5.17e-7
+far   k 19 D  32000: d 2 m 3 (runner-up d 2 m 4)  eps_ho   3.82e-5  W ratio      13.2  spread  0.000261  eps  0.000504  patch vs hat  0.000566
+far   k 13 D 100000: d 3 m 4 (runner-up d 3 m 5)  eps_ho  5.04e-10  W ratio       1.0  spread  6.17e-10  eps  6.17e-10  patch vs hat   5.36e-8
+far   k 15 D 100000: d 3 m 4 (runner-up d 3 m 5)  eps_ho   2.53e-8  W ratio       1.0  spread   1.63e-9  eps   2.53e-8  patch vs hat   2.08e-7
+far   k 17 D 100000: d 3 m 4 (runner-up d 3 m 5)  eps_ho   6.89e-7  W ratio       1.0  spread   1.97e-8  eps   6.89e-7  patch vs hat   8.73e-7
+far   k 19 D 100000: d 2 m 3 (runner-up d 2 m 4)  eps_ho   3.82e-5  W ratio      21.8  spread  0.000376  eps  0.000833  patch vs hat  0.000961
+
+retro: each moved far row from the pool below it
+retro k 13 D  10000: d 3 m 4 (runner-up d 3 m 5)  eps_ho   1.39e-9  W ratio       1.0  spread   1.35e-9  eps   1.39e-9  patch vs hat  3.54e-58  error   1.04e-9  patch error   1.04e-9
+retro k 13 D  20000: d 3 m 4 (runner-up d 3 m 5)  eps_ho   1.04e-9  W ratio       4.2  spread   3.69e-9  eps   4.36e-9  patch vs hat   1.04e-8  error   4.55e-9  patch error    1.5e-8
+retro k 13 D  32000: d 3 m 4 (runner-up d 3 m 5)  eps_ho   4.55e-9  W ratio       1.0  spread  7.94e-10  eps   4.55e-9  patch vs hat   2.73e-8  error   1.22e-9  patch error   2.85e-8
+retro k 13 D  50000: d 3 m 4 (runner-up d 3 m 5)  eps_ho   1.22e-9  W ratio       1.0  spread  2.94e-10  eps   1.22e-9  patch vs hat   3.98e-8  error  5.04e-10  patch error   4.03e-8
+retro k 15 D  20000: d 3 m 4 (runner-up d 3 m 5)  eps_ho   5.32e-9  W ratio      10.3  spread   3.93e-8  eps    5.5e-8  patch vs hat  2.77e-57  error    5.8e-8  patch error    5.8e-8
+retro k 15 D  50000: d 3 m 4 (runner-up d 3 m 5)  eps_ho    5.8e-8  W ratio       1.0  spread   1.19e-8  eps    5.8e-8  patch vs hat   1.33e-7  error   2.53e-8  patch error   1.58e-7
+retro k 17 D  50000: d 3 m 5 (runner-up d 3 m 4)  eps_ho   9.42e-8  W ratio      16.7  spread   2.38e-6  eps   2.38e-6  patch vs hat   2.38e-6  error   2.83e-6  patch error   6.89e-7

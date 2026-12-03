@@ -13,3 +13,6 @@ Reproduce the planted test from a checkout of `wip/i1161-extrap-start`, with thi
     cd hp && python3 extrap_tail.py planted --k23=../../choptuik-large-d-raw/I1161-mac/harmonics_vs_D_k23.csv \
         --main=data/harmonics_vs_D.csv --main_limit=data/harmonics_vs_D_limit.csv \
         --flags=../../choptuik-large-d-raw/I1161-mac/moved_flags.csv --out=<scratch dir>
+- `extrap_predictions.csv`, `extrap_estimators.csv`, `extrap_predict.log`: step 2 of `hp/extrap_tail.py predict` (stated predictions at D 32000
+  and D 100000, the held-out tables, and the retro run of every moved far row from the pool below it). `pred_tables.py` turns the CSV into the
+  tables posted on #1161.
