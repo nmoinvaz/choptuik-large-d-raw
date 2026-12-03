@@ -101,3 +101,25 @@ The gate is posted on #1156 before any stage-2 run. The code is `solver/matter/e
 | `stage2/code/smoke.sh`, `smoke2.sh`, `prof.py` | development before the gate: dx 2×10⁻³ evolutions against main, threads, and the timing profile |
 | `stage2/smoke/` | the first version of the module (sha256 83d61588) at dx 2×10⁻³; `smoke.out` |
 | `stage2/smoke2/` | the committed version (sha256 5c5b7b30): selftest, dx 2×10⁻³ at 1 and 4 threads, `prof1.log`, `prof4.log` (m3), `prof_dh170_t1.log`, `prof_dh170_t8.log` (dh170-fedora) |
+| `stage2/checks/` | the code checks' records, `s2_checks.csv`, `s2_checks.log` (exit 0) |
+| `stage2/code/s2_guards.sh`, `guard_jobs.txt`, `guards_*.txt` | phase 1: the 13 vacuum guards, split between macbook-air-m3 and dh170-fedora |
+| `stage2/code/s2_jobs.sh`, `split_jobs.py`, `jobs*.txt` | phase 2: the 17 bisections, split by `split_jobs.py` from the profiles (dh370's in `smoke2/prof_dh370_t*.log`) |
+| `stage2/code/gather.sh` | copies each ended job's files from the three machines and checks each copy by its sha256 |
+| `stage2/runs/` | the guards (`g_*`, `guards.txt`) and the 17 bisections (`s2_*`: `_bisect.jsonl`, `_result.json`, `_central_sub.npy`, `.log`); `jobs_*.out` per machine |
+| `stage2/verdict/` | `i1156_s2_verdict.py` on the 17 bisections: `verdict.log` (exit 0), `s2_jobs.csv`, `s2_guards.csv`, `s2_heldout.csv`, `s2_verdict.csv` |
+| `stage2/summary/s2_vs_358.csv` | `code/s2_vs_358.py`: the jobs #358 also ran, double-double against #358's float64 (A_lo, rule R, rule G) |
+| `stage2/graphs/` | `s2_guards.svg` (`code/plot_s2_guards.py`), `s2_verdict.svg` (`code/plot_s2_verdict.py`), `s2_vs_358.svg` (`code/plot_s2_vs_358.py`) |
+
+### Stage 2's result
+
+The verdict (`stage2/verdict/verdict.log`) uses the gate's criteria and bars unchanged.
+
+- **Criteria 1–3 pass.** All 13 guards pass. All 7 control jobs pass rule R and rule G, including the width-0.5 control at dx 2×10⁻⁴. Every must-fail control fails, and the planted signals pass the resolution bar.
+- **Criterion 4:**
+  - D 20.043653 reads **DSS**.
+  - D 24.07972 reads **neither**. The dx 2×10⁻⁴ width-0.5 job's rule R is +0.1937 against the bar 0.1.
+  - D 30.068824 reads **neither**. Rule R misses at dx 4×10⁻⁴ width 1 (−0.1925) and at dx 2×10⁻⁴ width 0.5 (+0.1901). The dx 4×10⁻⁴ and 2×10⁻⁴ width-1 jobs differ by 0.1508 in rule R.
+  - Rule G lies within 0.06 of γ at every test job. Every test job keeps at least one triple, so no test reads CSS.
+- **Against #358's float64** (`summary/s2_vs_358.csv`): the same driver and data, with only the arithmetic changed.
+  - At D 4 both give the same bits. The relative difference of A_lo then grows with D, to 2.754×10⁻⁶ at D 20.04 dx 2×10⁻⁴.
+  - At D 20.04 dx 2×10⁻⁴, rule R moves from 1.5443 to 2.0739, and at dx 4×10⁻⁴ rule G moves from 0.3659 to 0.4537.
