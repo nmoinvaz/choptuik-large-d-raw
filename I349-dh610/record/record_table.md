@@ -1,4 +1,4 @@
-main: {'OK': 70, 'FAIL': 29, 'NOT RUN': 11, '(new row)': 2} of 112 rows;  now: {'OK': 83, 'FAIL': 17, 'NOT RUN': 12}
+main: {'OK': 70, 'FAIL': 29, 'NOT RUN': 11, '(new row)': 2} of 112 rows;  now: {'OK': 83, 'FAIL': 17, 'NOT RUN': 12};  FAIL as quoted, OK adapted: 6 (arg_crossing, cmp_ecker, export_delta_all_verify, lowD_formula, singularity_type, track_c)
 
 ### Whole README
 
@@ -38,19 +38,19 @@ main: {'OK': 70, 'FAIL': 29, 'NOT RUN': 11, '(new row)': 2} of 112 rows;  now: {
 | `export_lowD` | 412 | OK | **OK** | main | 1 s |  |
 | `export_dd` | 413 | OK | **OK** | main | 1 s |  |
 | `plot_lowD_values` | 413 | OK | **OK** | main | 1 s |  |
-| `lowD_formula` | 423 | FAIL | **FAIL** | record | 1 s | exit 1; delta poly: not printed: 1.752403 (nearest printed 2, 0 digits agree); 2.486429 (nearest printed 2, 1 digits agree); 8.257623 (nearest printed |
+| `lowD_formula` | 423 | FAIL | **FAIL** | record | 1 s | exit 1; delta poly: not printed: 1.752403 (nearest printed 2, 0 digits agree); 2.486429 (nearest printed 2, 1 digits agree); 8.257623 (nearest printed // adapted `python3 lowD_formula.py ../ecc` from hp/: OK |
 | `plot_lowD_limits` | 445 | OK | **OK** | main | 1 s | regenerated, not as committed: hp/lowD_limits.svg differs: 1 1 lines +/- |
 | `lowD_logslope` | 463 | OK | **OK** | main | 1 s |  |
 | `plot_lowD_logslope` | 463 | OK | **OK** | main | 1 s | regenerated, not as committed: hp/lowD_logslope.svg differs: 9 6 lines +/- |
 | `export_delta_all` | 526 | OK | **OK** | main | 4 s | regenerated, not as committed: hp/data/delta_all.csv differs: 185 266 lines +/- |
-| `export_delta_all_verify` | 526 | FAIL | **FAIL** | record | 8 s | exit 1 |
+| `export_delta_all_verify` | 526 | FAIL | **FAIL** | record | 11 s | exit 1 // adapted `python3 export_delta_all.py ../raw-pinned --verify` from hp/: OK |
 | `values_table` | 541 | OK | **OK** | main | 1 s |  |
-| `track_c` | 547 | FAIL | **FAIL** | record | 1 s | exit 1; series: not printed: 1.684955205950 (nearest printed 2, 1 digits agree); 8.1×10⁻¹¹ (nearest printed -, 0 digits agree); 1.678171015417 (neares |
+| `track_c` | 547 | FAIL | **FAIL** | record | 1 s | exit 1; series: not printed: 1.684955205950 (nearest printed 2, 1 digits agree); 8.1×10⁻¹¹ (nearest printed -, 0 digits agree); 1.678171015417 (neares // adapted `python3 track_c.py real` from hp/: OK |
 | `plot_physics` | 561 | OK | **OK** | main | 1 s | regenerated, not as committed: solver/physics.svg differs: 1 1 lines +/- |
 | `modecount_test` | 583 | FAIL | **FAIL** | record | 2 s | exit 1 |
 | `dd_D5` | 635 | OK | **OK** | main | 80 s |  |
 | `data_all` | 638 | FAIL | **OK** | fixes | 1 s |  |
-| `cmp_ecker` | 641 | FAIL | **FAIL** | record | 1 s | exit 1; moves: not printed: -1.66×10⁻⁴ (nearest printed -, 0 digits agree); offset: not printed: 2.7×10⁻⁷ (nearest printed -, 0 digits agree); 5×10⁻⁴  |
+| `cmp_ecker` | 641 | FAIL | **FAIL** | record | 1 s | exit 1; moves: not printed: -1.66×10⁻⁴ (nearest printed -, 0 digits agree); offset: not printed: 2.7×10⁻⁷ (nearest printed -, 0 digits agree); 5×10⁻⁴  // adapted `python3 cmp_ecker.py ../ecc` from hp/compare/: OK |
 | `identity_check` | 668 | OK | **OK** | main | 2 s |  |
 | `eeg20` | 721 | OK | **OK** | main | 2 s |  |
 | `maxc` | 721 | OK | **OK** | main | 2 s |  |
@@ -103,7 +103,7 @@ main: {'OK': 70, 'FAIL': 29, 'NOT RUN': 11, '(new row)': 2} of 112 rows;  now: {
 | `largeD_inner` | 1569 | OK | **OK** | main | 1 s |  |
 | `largeD_Fratios` | 1576 | OK | **OK** | main | 4 s |  |
 | `amp_flint_par` | 1593 | FAIL | **FAIL** | record | 1 s | exit 1 |
-| `arg_crossing` | 1594 | FAIL | **FAIL** | record | 1 s | exit 1 |
+| `arg_crossing` | 1594 | FAIL | **FAIL** | record | 1 s | exit 1 // adapted `python3 arg_crossing.py scan13b` from solver/inner_amp/: OK |
 | `zero_selection` | 1594 | OK | **OK** | main | 1 s |  |
 | `amp_flint` | 1597 | NOT RUN | **NOT RUN** | record |  | named as the legacy basis; no invocation or number quoted, and it is the serial reference (AGENTS.md: hours) |
 | `harm_pred` | 1718 | OK | **OK** | main | 164 s |  |
@@ -126,7 +126,7 @@ main: {'OK': 70, 'FAIL': 29, 'NOT RUN': 11, '(new row)': 2} of 112 rows;  now: {
 
 | id | README | on main | now | basis | wall | note |
 |---|---|---|---|---|---|---|
-| `singularity_type` | 2015 | FAIL | **FAIL** | record | 10 s | exit 1 |
+| `singularity_type` | 2015 | FAIL | **FAIL** | record | 10 s | exit 1 // adapted `python3 hp/singularity_type.py planted --clean` from ./: OK |
 | `track_c_fold` | 2023 | FAIL | **OK** | fixes | 340 s |  |
 | `horizon_toy` | 2036 | OK | **OK** | main | 1 s |  |
 | `plot_dropoffs` | 2055 | FAIL | **OK** | fixes | 1 s | regenerated, not as committed: hp/large_d_dropoffs.svg differs: 5 5 lines +/- |

@@ -209,3 +209,14 @@ main 5617cb05 as cloned 70 OK, 29 FAIL, 11 NOT RUN (+ the 2 new rows); now **83 
 `1_verify.log` (`export_delta_all.py ../../raw-pinned --verify` from hp/ of wip/i349-record rebased on main 69460ef6: exit 1, 2537 of 2539 rows equal their sources; the chain_fit backbone is the committed one, 344 states to I603-win2 D 259.8997),
 `2_verify_tiebreak_scratch.log` (the same with `max(..., key=(abs diff, path))` in a scratch copy of hp/: still 2 rows).
 The two rows are delta_fits.csv D 74.0 and 75.0, label only (`states_d6`): committed `T140-win/pilot_d6/...`, rebuilt `T140-win/chain_d6/...`; every diff value equal; the two files are byte-identical (also pilot_d10 and chain_d10).
+
+## Part 9: the pinned tree after main df4d2577 (t5: option (a), sorted glob and two labels in delta_fits.csv)
+
+`wip/i349-record` rebased on main df4d2577 and pushed as the new branch `wip/i349-record2` (no force-push). All of `record/pinned/` ran on dh610 with the clean venv, on `../raw-pinned` (a4f16c63 plus 10 overlays):
+- `3_verify_sorted.log`: `export_delta_all.py ../../raw-pinned --verify` from hp/: exit 0, 2539 of 2539 rows equal their sources, 0 DIFFERS (05:03 UTC; before df4d2577, `1_verify.log`: exit 1, the two `states_d6` labels).
+- `4_export.log`, `5_track_c_csv.log`, `6_export.log`, `7_verify_scratch.log`: the rebuild (export, `track_c.py csv`, export, `--verify`: exit 0) in a scratch worktree of the branch at 29f57111, not in the checkout. `git status` there is empty after the rebuild:
+  `delta_all.csv`, `delta_fits.csv` and `delta_series.csv` equal the committed files byte for byte (`cmp`).
+- `8_check_numbers_scratch.log`: `check_numbers.py` on the rebuilt scratch copy, 2327 of 2327. The control that this check can fail is the rebuild from the current raw clone (`record/export_seq/5_check_numbers_rebuilt.log`: 2303 of 2327, the 24 pins).
+- `record/control2/`: `--control` on the branch at 5a2a22e6 after the script gained `{PINNED}` and the export row's adapted rerun: PASSED, the four plants each flag only their row.
+- `record/pass3/`: `--only export_delta_all_verify` (05:08 UTC, `runR` at 5a2a22e6, `choptuik-i349/raw-pinned` a link to `~/Source/raw-pinned`): the quoted command is FAIL (exit 1, the current raw clone), the adapted `export_delta_all.py ../raw-pinned --verify` is OK (exit 0, 3.5 s, nothing written).
+- `record/record_table.md`: the merged table with pass 3 and each row's adapted verdict: 83 OK, 17 FAIL, 12 NOT RUN of 112 as quoted; 6 of the 17 FAIL rows pass in an adapted rerun.
