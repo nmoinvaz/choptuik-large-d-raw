@@ -1,0 +1,192 @@
+solver/proof/certify_M.py	421	krawczyk_test	np.linalg.svd	np.linalg.svd(np.array([[float(Dgt0[i, j].mid()) for j in range(2)] fo	-
+solver/proof/certify_M.py	453	best_outer	**	0.9 ** k	-
+solver/proof/certify_M.py	454	best_outer	**	0.9 ** k	-
+solver/proof/certify_M.py	726	run_controls	**	(-1) ** i	-
+solver/proof/certify_M.py	796	plan	np.linalg.svd	np.linalg.svd(D, compute_uv=False)	-
+solver/proof/certify_M.py	800	plan	@	DoH @ np.linalg.inv(DHH)	-
+solver/proof/certify_M.py	800	plan	np.linalg.inv	np.linalg.inv(DHH)	-
+solver/proof/certify_M.py	801	plan	@	L @ DHo	-
+solver/proof/certify_M.py	802	plan	np.linalg.solve	np.linalg.solve(DHH, DHo)	-
+solver/proof/certify_M.py	804	plan	np.abs	np.abs(Doo)	-
+solver/proof/certify_M.py	805	plan	np.linalg.svd	np.linalg.svd(S, compute_uv=False)	-
+solver/proof/certify_M.py	806	plan	np.abs	np.abs(DoH)	-
+solver/proof/certify_M.py	806	plan	np.linalg.svd	np.linalg.svd(DHH, compute_uv=False)	-
+solver/proof/certify_M.py	807	plan	np.abs	np.abs(L)	-
+solver/proof/certify_M.py	808	plan	np.linalg.cond	np.linalg.cond(D)	-
+solver/proof/certify_M.py	809	plan	np.linalg.cond	np.linalg.cond(np.block([[S, DoH], [np.zeros((M - 1, 2)), DHH]]))	-
+solver/proof/certify_M2.py	347	krawczyk2_test	np.linalg.svd	np.linalg.svd(np.array([[float(A['LV0'][i, j].mid()) for j in range(2)	-
+solver/proof/certify_M2.py	399	best_outer2	**	0.9 ** k	-
+solver/proof/certify_M2.py	400	best_outer2	**	0.9 ** k	-
+solver/proof/certify_M2.py	509	run_controls2	**	(-1) ** i	-
+solver/proof/certify_M2.py	563	d2check	@	Yn @ D2c[:, j, k]	-
+solver/proof/certify_M2.py	564	d2check	@	np.abs(Yn) @ err[:, j, k]	-
+solver/proof/certify_M2.py	564	d2check	np.abs	np.abs(Yn)	-
+solver/proof/certify_M2.py	608	make_chart	@	Dg @ T	-
+solver/proof/certify_M2.py	614	make_chart	np.linalg.solve	np.linalg.solve(DHH, D2[H, j, k])	-
+solver/proof/certify_M2.py	678	diag1	np.linalg.inv	np.linalg.inv(D1)	-
+solver/proof/certify_M2.py	679	diag1	np.einsum	np.einsum('ia,ajk->ijk', Yn, D2)	-
+solver/proof/certify_M2.py	680	diag1	np.abs	np.abs(YD2)	-
+solver/proof/certify_M2.py	680	diag1	np.einsum	np.einsum('ijk,k->ij', np.abs(YD2), w)	-
+solver/proof/certify_M2_lohner.py	323	_step	**	hh ** (N + 1)	-
+solver/proof/certify_M2_lohner.py	331	_step	**	hh ** (NJ + 1)	-
+solver/proof/certify_M2_lohner.py	347	_step	**	hh ** (NJ + 1)	-
+solver/proof/certify_M2_lohner.py	393	run	**	2.0 ** (-30)	-
+solver/proof/certify_M2_lohner.py	579	check_H_series	**	2.0 ** (-12)	-
+solver/proof/certify_M2_lohner.py	623	check_W_step	**	2.0 ** (-12)	-
+solver/proof/certify_M2_lohner.py	673	check_step_halving	**	2.0 ** (-10)	-
+solver/proof/certify_M2_lohner.py	676	check_step_halving	**	2.0 ** (-11)	-
+solver/proof/certify_M_lohner.py	143	_step	**	hh ** (N + 1)	-
+solver/proof/certify_M_lohner.py	157	_step	**	hh ** (NJ + 1)	-
+solver/proof/certify_M_lohner.py	181	run	**	2.0 ** (-30)	-
+solver/proof/certify_M_lohner.py	242	numerics_run	**	(tol * ymax / cmax(N - 1)) ** (1.0 / (N - 1))	-
+solver/proof/certify_M_lohner.py	242	numerics_run	**	(tol * ymax / cmax(N)) ** (1.0 / N)	-
+solver/proof/certify_M_lohner.py	251	numerics_run	**	(tol / ck) ** (1.0 / k)	-
+solver/proof/certify_M_lohner.py	254	numerics_run	**	2.0 ** (-40)	-
+solver/proof/certify_M_sys.py	344	optimal_n	**	x2 ** j	-
+solver/proof/certify_M_sys.py	521	step_check	**	2.0 ** (-12)	-
+solver/proof/certify_M_sys.py	533	step_check	**	2.0 ** (-12)	-
+solver/proof/certify_M_sys.py	566	timing	**	2.0 ** (-k)	-
+solver/proof/fixed_point.py	59	__add__	**	Maj.R ** (o.q - q)	-
+solver/proof/fixed_point.py	59	__add__	**	Maj.R ** (self.q - q)	-
+solver/proof/fixed_point.py	122	poly_maj	**	Maj.R ** k	-
+solver/proof/fixed_point.py	132	setup	**	R ** j	-
+solver/proof/fixed_point.py	179	tail_maj	**	Maj.R ** k	-
+solver/proof/fixed_point.py	181	tail_maj	**	Maj.R ** (k - kmin)	-
+solver/proof/fixed_point.py	207	intbound	**	R ** (q + 1 - k_i)	-
+solver/proof/fixed_point.py	209	intbound	**	R ** (q + 2 - k_i)	-
+solver/proof/fixed_point.py	275	run	np.linalg.eig	np.linalg.eig(Lf)	-
+solver/proof/fixed_point.py	277	run	np.abs	np.abs(evec[:, i].real)	-
+solver/proof/fixed_point.py	312	start_values	**	R ** (k + 1 if cp[0] == 'c' else k)	-
+solver/proof/fixed_point.py	445	eta_bounds	**	R_ ** (k_ + 1 if cp[0] == 'c' else k_)	-
+solver/proof/fixed_point.py	445	start_data	**	R_ ** (k_ + 1 if cp[0] == 'c' else k_)	-
+solver/proof/fixed_point_M.py	154	setup_M	**	R ** j	-
+solver/proof/fixed_point_M.py	205	perron	np.linalg.eig	np.linalg.eig(Lf)	ran
+solver/proof/fixed_point_M.py	207	perron	np.abs	np.abs(evec[:, i].real)	ran
+solver/proof/fixed_point_M.py	342	eta_bounds	**	R ** (k + 1 if cp[0] == 'c' else k)	-
+solver/proof/fixed_point_M.py	637	check_series	**	xm ** (2 * j + 1)	-
+solver/proof/fixed_point_M.py	638	check_series	**	xm ** (2 * j + 2)	-
+solver/proof/fixed_point_M.py	641	check_series	**	xm ** (2 * j)	-
+solver/proof/fixed_point_M.py	652	r0_inner_np	np.sin	np.sin(np.pi / 8)	-
+solver/proof/fixed_point_M.py	653	r0_inner_np	np.sqrt	np.sqrt(sd / (2 * (M * w * (np.pi / 2 + np.pi / 8) + 12.0)))	-
+solver/proof/fixed_point_M_b.py	249	absup	**	R ** (j - drop)	-
+solver/proof/fixed_point_M_b.py	317	slow_norm	**	R ** (e - ki)	-
+solver/proof/fixed_point_M_b.py	338	fast_norm	**	R ** pw	-
+solver/proof/fixed_point_M_b.py	340	fast_norm	**	R ** (pw - 1)	-
+solver/proof/fixed_point_M_b.py	340	fast_norm	**	R ** pw	-
+solver/proof/fixed_point_M_b.py	386	__init__	**	self.R ** j	-
+solver/proof/fixed_point_M_b.py	424	_forcing	**	R ** j	-
+solver/proof/fixed_point_M_b.py	424	low	**	R ** j	-
+solver/proof/fixed_point_M_b.py	432	_forcing	**	R ** (j - k)	-
+solver/proof/fixed_point_M_b.py	442	_forcing	**	R ** (j - k)	-
+solver/proof/fixed_point_M_b.py	558	eta_radius	**	arb(t) ** st.kw[cp]	-
+solver/proof/fixed_point_M_b.py	822	kernel_check	**	r ** pw	-
+solver/proof/fixed_point_M_b.py	867	planted	**	x ** al	-
+solver/proof/fixed_point_M_b.py	868	planted	**	x ** (al - 1)	-
+solver/proof/krawczyk.py	38	krawczyk	np.linalg.inv	np.linalg.inv(Jm)	-
+solver/proof/krawczyk.py	62	normalization	**	acb(2) ** (-s - acb(0.5))	-
+solver/proof/krawczyk.py	66	normalization	**	acb(X) ** a2	-
+solver/proof/krawczyk.py	66	normalization	**	acb(x1) ** (-2 * s)	-
+solver/proof/krawczyk.py	69	normalization	**	acb(x1) ** (-(A * A))	-
+solver/proof/krawczyk.py	96	budget	np.linalg.svd	np.linalg.svd(J0, compute_uv=False)	-
+solver/proof/krawczyk.py	100	budget	np.abs	np.abs(J - J0)	-
+solver/proof/krawczyk.py	102	budget	np.linalg.inv	np.linalg.inv(J0)	-
+solver/proof/krawczyk.py	103	budget	np.abs	np.abs(Y)	-
+solver/proof/krawczyk.py	108	budget	@	aY @ np.abs(g0)	-
+solver/proof/krawczyk.py	108	budget	@	aY @ varh	-
+solver/proof/krawczyk.py	108	budget	@	aY @ varh @ np.array([h, h])	-
+solver/proof/krawczyk.py	108	budget	np.abs	np.abs(g0)	-
+solver/proof/krawczyk.py	116	budget	np.abs	np.abs(g0)	-
+solver/proof/krawczyk.py	134	mock	np.linalg.inv	np.linalg.inv(J)	-
+solver/proof/krawczyk.py	135	mock	np.abs	np.abs(Y)	-
+solver/proof/krawczyk.py	137	mock	@	aY @ np.abs(g0)	-
+solver/proof/krawczyk.py	137	mock	@	aY @ varh	-
+solver/proof/krawczyk.py	137	mock	@	aY @ varh @ np.array([h, h])	-
+solver/proof/krawczyk.py	137	mock	np.abs	np.abs(g0)	-
+solver/proof/krawczyk.py	142	mock	@	J @ np.array([shift * h, 0.0])	-
+solver/proof/lemma6_jump_M.py	179	pilot_state	np.exp	np.exp(1j * phi0)	-
+solver/proof/lemma6_jump_M.py	326	main	**	Za ** (kj[j] - k)	-
+solver/proof/lemma6_sector.py	59	intbound_strict	**	R ** (q + 2 - k_i)	-
+solver/proof/lemma6_sector.py	61	intbound_strict	**	R ** (q + 1 - k_i)	-
+solver/proof/lemma6_sector.py	82	perron_weights	np.linalg.eig	np.linalg.eig(Lf)	-
+solver/proof/lemma6_sector.py	84	perron_weights	np.abs	np.abs(evec[:, i].real)	-
+solver/proof/lemma6_sector.py	191	lemma_S	**	(Rpf / 2 ** 0.5) ** 0.5	-
+solver/proof/lemma6_sector.py	191	lemma_S	**	2 ** 0.5	-
+solver/proof/lemma6_sector.py	237	flat_estimate	**	float(Za.mid()) ** 0.5	-
+solver/proof/lemma6_sector_M.py	77	lemma_S_M	**	2 ** 0.5	-
+solver/proof/lemma6_sector_M.py	81	lemma_S_M	**	(Rf / 2 ** 0.5) ** 0.5	-
+solver/proof/lemma6_sector_M.py	81	lemma_S_M	**	2 ** 0.5	-
+solver/proof/lemma6_sector_M.py	82	lemma_S_M	**	(Rf * 0.389418) ** 0.5	-
+solver/proof/lemma6_sector_M.py	123	flat_estimate_M	**	float(Za.mid()) ** 0.5	-
+solver/proof/lemma6_sector_M.py	176	main	**	2 ** 0.5	-
+solver/proof/lemma6_sweep.py	91	start_box	**	zr ** k	-
+solver/proof/lemma6_sweep.py	93	start_box	**	zr ** k	-
+solver/proof/lemma6_sweep.py	95	start_box	**	zr ** (k + 1)	-
+solver/proof/lemma6b1_cover.py	64	<module>	**	2.0 ** (-30)	-
+solver/proof/lemma6b1_cover.py	87	design	math.acos	math.acos(ca)	-
+solver/proof/lemma6b1_cover.py	445	<module>	**	rw['rho'] ** (-0.5)	-
+solver/proof/lemma6b1_cover_M.py	63	<module>	**	2.0 ** (-30)	-
+solver/proof/lemma6b1_cover_M.py	161	design	math.acos	math.acos(ca)	ran
+solver/proof/lemma6b1_cover_M.py	224	start_box	**	zr ** k	-
+solver/proof/lemma6b1_cover_M.py	226	start_box	**	zr ** k	-
+solver/proof/lemma6b1_cover_M.py	228	start_box	**	zr ** (k + 1)	-
+solver/proof/lemma6b1_cover_M.py	314	ebs	**	az ** (k + 1 if cp[0] == 'c' else k)	-
+solver/proof/lemma6b1_cover_M.py	314	start_data_u	**	az ** (k + 1 if cp[0] == 'c' else k)	-
+solver/proof/lemma6b1_cover_M.py	484	c1check	np.exp	np.exp(-3j * np.pi / 4)	-
+solver/proof/lemma6b1_cover_M.py	576	probe	np.exp	np.exp(-3j * np.pi / 4)	-
+solver/proof/lemma6b1_cover_M.py	587	probe	np.exp	np.exp(1j * t)	-
+solver/proof/lemma6b1_cover_M.py	592	probe	np.cos	np.cos(t)	-
+solver/proof/lemma6b1_cover_M.py	592	probe	np.sin	np.sin(t)	-
+solver/proof/lemma6b1_cover_M.py	622	main	**	rw['rho'] ** (-0.5)	-
+solver/proof/lemma6b1_disc.py	109	perron_weights	np.linalg.eig	np.linalg.eig(Lf)	ran
+solver/proof/lemma6b1_disc.py	111	perron_weights	np.abs	np.abs(evec[:, i].real)	ran
+solver/proof/lemma6b1_disc.py	129	certify	**	absc ** (J + 2)	-
+solver/proof/lemma6b1_disc.py	180	certify	**	r ** (n + 1)	-
+solver/proof/lemma6b1_disc_M.py	51	certify	**	absc ** (J + 2)	-
+solver/proof/lemma6b1_disc_M.py	98	certify	**	r ** (n + 1)	-
+solver/proof/lemma6b1_estimate_M.py	29	<module>	np.exp	np.exp(-3j * np.pi / 4)	-
+solver/proof/lemma6b1_estimate_M.py	61	start	**	float(rho0) ** (-0.5)	-
+solver/proof/lemma6b1_estimate_M.py	105	root_test	**	mk ** (-1.0 / k)	-
+solver/proof/lemma6b1_estimate_M.py	117	arc_diagnostic	np.linspace	np.linspace(0, 1, K + 1)	-
+solver/proof/lemma6b1_estimate_M.py	129	arc_diagnostic	np.exp	np.exp(1j * t)	-
+solver/proof/lemma6b1_estimate_M.py	129	traj	np.exp	np.exp(1j * t)	-
+solver/proof/lemma6b1_estimate_M.py	139	arc_diagnostic	np.abs	np.abs(der)	-
+solver/proof/lemma6b1_estimate_M.py	147	arc_diagnostic	np.exp	np.exp(1j * t)	-
+solver/proof/lemma6b1_estimate_M.py	152	arc_diagnostic	np.abs	np.abs(Phi)	-
+solver/proof/lemma6b1_estimate_M.py	152	arc_diagnostic	np.linalg.svd	np.linalg.svd(Phi, compute_uv=False)	-
+solver/proof/lemma6b1_estimate_M.py	180	main	np.exp	np.exp(1j * t)	-
+solver/proof/lemma6b1_estimate_M.py	184	main	np.linspace	np.linspace(-3 * np.pi / 4, 0, 61)	-
+solver/proof/lemma6b1_estimate_M.py	186	main	np.abs	np.abs(y[:no])	-
+solver/proof/lemma6b1_estimate_M.py	187	main	np.abs	np.abs(y[no:2 * no])	-
+solver/proof/lemma6b1_estimate_M.py	190	main	**	rho ** (-0.5)	-
+solver/proof/lemma6b1_estimate_M.py	195	main	np.exp	np.exp(1j * t)	-
+solver/proof/lin_check.py	27	jump_exact	**	acb(X) ** a	-
+solver/proof/lin_check.py	31	jump_exact	**	acb(2) ** (-s - acb(0.5))	-
+solver/proof/lin_check.py	34	jump_exact	**	Y ** a2	-
+solver/proof/lin_check.py	34	jump_exact	**	acb(xi1) ** (-2 * s)	-
+solver/proof/pm_dryrun.py	16	G	**	XI1 ** (-A * A)	-
+solver/proof/pm_dryrun.py	30	main	np.linalg.solve	np.linalg.solve(J, g0)	-
+solver/proof/pm_dryrun.py	32	main	np.abs	np.abs(g0)	-
+solver/proof/pm_dryrun.py	33	main	np.abs	np.abs(step)	-
+solver/proof/pm_dryrun.py	36	main	np.linalg.svd	np.linalg.svd(J0, compute_uv=False)	-
+solver/proof/pm_dryrun.py	38	main	np.linalg.inv	np.linalg.inv(J0)	-
+solver/proof/pm_dryrun.py	41	main	np.linspace	np.linspace(-h, h, npts)	-
+solver/proof/pm_dryrun.py	48	main	@	Ji @ G(*p + q)	-
+solver/proof/pm_dryrun.py	52	main	np.abs	np.abs(Ji)	-
+solver/proof/series_arb.py	65	truncated	**	xi ** (2 * j + 1)	-
+solver/proof/series_arb.py	66	truncated	**	xi ** (2 * j + 2)	-
+solver/proof/series_arb.py	67	truncated	**	xi ** (2 * j)	-
+solver/proof/series_arb.py	68	truncated	**	xi ** (2 * j)	-
+solver/proof/series_arb.py	69	truncated	**	xi ** (2 * j + 1)	-
+solver/proof/series_arb.py	70	truncated	**	xi ** (2 * j - 1)	-
+solver/proof/series_arb.py	98	demo	**	x2 ** j	-
+solver/proof/validated_int.py	277	qr_pivot	np.linalg.norm	np.linalg.norm(Am, axis=0)	ran
+solver/proof/validated_int.py	280	qr_pivot	np.argsort	np.argsort(-nrm)	ran
+solver/proof/validated_int.py	281	qr_pivot	np.linalg.qr	np.linalg.qr(Am[:, order])	ran
+solver/proof/validated_int.py	388	step	**	hh ** (N + 1)	-
+solver/proof/validated_int.py	428	run	**	2.0 ** (-30)	-
+solver/proof/validated_int.py	535	optimal_n	**	x2 ** j	-
+solver/proof/validated_int.py	730	kappa	**	acb(arb(r1)) ** (-(A * A))	-
+solver/proof/validated_int.py	773	jump_ball	**	acb(arb(r1)) ** (-(A * A))	-
+solver/proof/validated_int.py	815	G	**	r1 ** (-a * a)	-
+solver/proof/validated_int.py	815	precond	**	r1 ** (-a * a)	-
+solver/proof/validated_int.py	819	precond	np.linalg.inv	np.linalg.inv(J0)	-
