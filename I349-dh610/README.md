@@ -73,3 +73,11 @@ The 14 FAIL rows and why (from each row's log):
 - **`formula_cut`:** exit 1 on its check (1): 1236 points, largest |model - point| / sigma 521.30 at D 6.25 against the bar 3.5. Its checks (2) and (3) pass.
 - **`export_delta_all_verify`:** exit 1: 2438 of 2458 rows equal their sources, 20 do not (207 rows of `delta_fits.csv` rebuilt). The committed table differs from the rebuilt one.
 - **`gamma_compare`:** the README quotes (1.6 +- 2.2)e-6 for lambda_inf - 2 at 8 powers; the script prints +1.57e-06 +- 2.4e-06.
+
+## Part 3: How the points are computed, Validation and controls, README lines 726 to 891 (10 rows). Written before the run
+
+Cap 2 h for the part (dh170: 60 min), and a row limit of 3600 s instead of the 1800 s stated for the other parts, because dh170's `planted_dinf` took 2382 s at 2 threads and nice 19.
+Pass 1 only (no row needs a kernel). Predicted from dh170 (`part3_predicted_dh170.json`): 8 OK and 2 FAIL.
+- `plot_solver_limits` FAIL as quoted: it needs the `raw` argument (the adapted command, `python3 plot_solver_limits.py ../../choptuik-large-d-raw` from `hp/`, ran OK).
+- `planted_dinf` FAIL: the README quotes centre offsets of 0.79 to 0.88e-8, dh170 measured 0.84 to 0.94e-8 (the committed log predates four updates of `delta_dd.csv`); the rest of its paragraph reproduces.
+- The other eight, `rv2_noise`, `dd_fits_clean`, `dd_fits_10_45`, `dd_fits_10_375`, `dd_fits_mixed`, `dd_fits_1e9`, `dinf_budget`, `rv2_planted`: OK.
