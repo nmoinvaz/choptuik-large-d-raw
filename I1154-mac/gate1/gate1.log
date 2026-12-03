@@ -1,0 +1,23 @@
+2026-12-03 00:07 start
+gate1_eps.py at fbbcaba7
+ladder: 19 points, D 432 to 20000; bars: level 2.20e-19, plain 9.06e-41
+fit: K 10 (meets 10x), max residual/err 2.39; a0 - Dinf_README 2.03e-24
+  relative a_k: 6.311e+00 -2.991e+01 2.428e+02 -2.658e+03 3.334e+04 -4.526e+05 6.465e+06 -9.566e+07 1.439e+09 -1.911e+10
+  a1, a2 times a0: 10.375286, -49.1687; stored fits 10.3753, -49.1685 (consistency only)
+  envelope |a_k| <= c R^-k: c 5.407e-01, R 8.5676e-02
+start: eps0 2.0e-05, |dDelta1| 1.642e-02, |dDelta2| 5.423e-01, |a3| 8.598e+02 (relative)
+GATE 1: FAIL (E_T(0) = 2.00e-05 is above the level bar 2.20e-19)
+start with eps0 = 0 and delta = 0: passes
+  best: {"eps_s": 6.35139505564561e-16, "r": 3.8134197322519237, "p": 12, "steps": 34, "evaluations": 396, "cpu_s": 108900.0, "nested": 2}
+  best_any_steps: {"eps_s": 6.35139505564561e-16, "r": 3.8134197322519237, "p": 12, "steps": 34, "evaluations": 396, "cpu_s": 108900.0, "nested": 2}
+largest eps0 that passes: 8.84e-41
+largest d1 that passes: 1.15e-08
+control, planted R 1, eps0 0: passes (must pass)
+control, planted R 1, eps0 2e-5: fails (must fail)
+estimates against actual errors, planted R 1: max |log10 ratio| 0.001 over 39 (within 10x; must be within)
+estimates against actual errors, planted R 0.01: max |log10 ratio| 26.107 over 39 (outside 10x; must fire)
+fit planted at R 8.568e-02: K 10 (ok), recovered R/R_fit 1.000, envelope vs planted a_{p+1} max |log10| 0.06 (recovers; must recover)
+fit planted at R 2.142e-02: K 13 (ok), recovered R/R_fit 0.252, envelope vs planted a_{p+1} max |log10| 8.08 (fires; must fire)
+controls: all as registered
+exit 0
+2026-12-03 00:12 end
