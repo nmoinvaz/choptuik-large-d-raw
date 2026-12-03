@@ -1,0 +1,13 @@
+#!/bin/bash
+export OMP_NUM_THREADS=1
+wait_slot() { while [ $(ps -eo stat,args | grep -v "^T" | grep -cE " /home/nathan/Source/venv-i800/bin/python (certify_M|lemma6b1_cover_M|lemma6_|fixed_point|mutations|start_cover|theorem_A|lemma6b1_cover.py)") -ge 4 ]; do sleep 20; done; }
+job() { name=$1; shift; wait_slot; echo "$(date -u +%T) start $name"; nice -n 10 /home/nathan/Source/venv-i800/bin/python /tmp/claude-1000/-home-nathan-Source-choptuik-oldtasks/09262712-e92e-490c-b8c5-4342bed74909/scratchpad/dual_perron.py /tmp/claude-1000/-home-nathan-Source-choptuik-oldtasks/09262712-e92e-490c-b8c5-4342bed74909/scratchpad/F4work/solver/proof /tmp/claude-1000/-home-nathan-Source-choptuik-oldtasks/09262712-e92e-490c-b8c5-4342bed74909/scratchpad/dual/$name.json /home/nathan/Source/step5-work-dh370-F3/solver/proof/detla.py "$@" > /tmp/claude-1000/-home-nathan-Source-choptuik-oldtasks/09262712-e92e-490c-b8c5-4342bed74909/scratchpad/dual/$name.out 2>&1; echo "$(date -u +%T) end $name exit $?"; }
+job m1_control lemma6b1_cover.py control --json=/tmp/claude-1000/-home-nathan-Source-choptuik-oldtasks/09262712-e92e-490c-b8c5-4342bed74909/scratchpad/dual/control_m1.json
+job sector_M3 lemma6_sector_M.py --M=3 --rp=0.1 --k=20 --box=1e-6 --Z=0.004489 --json=/tmp/claude-1000/-home-nathan-Source-choptuik-oldtasks/09262712-e92e-490c-b8c5-4342bed74909/scratchpad/dual/sector_M3.json
+job fp_table_M3 fixed_point_M.py --table --Ms=3 --json=/tmp/claude-1000/-home-nathan-Source-choptuik-oldtasks/09262712-e92e-490c-b8c5-4342bed74909/scratchpad/dual/fp_table_M3.json
+job m1_mutate_sign lemma6b1_cover.py --mutate=sign --j=11
+job m3_row11 lemma6b1_cover_M.py row --M=3 --h=1.1e-9 --tag=_cert --x=2.7264758856311463335934955261561100705557331671411,1.0156030948577872100059533565790022881883333496973,0.14441947847010155933389143095194965903793037966287,0.011087425888116783540971263261694760868044985018780 --j=11
+job m5_row17 lemma6b1_cover_M.py row --M=5 --h=1e-18 --tag=_cert --x=2.7185791892117424129838364801284328088346127237383,0.99922840320656778341382852244561290493008493287400,0.14920357491144750568385993252030607895883448797542,0.014719052490251352880370993221847567330326070847323,0.0084053469057616610717371606774095980018242241353148,0.0014703451815915780267358143174281560008811122540642 --j=17
+job fp_table_M5 fixed_point_M.py --table --Ms=5 --json=/tmp/claude-1000/-home-nathan-Source-choptuik-oldtasks/09262712-e92e-490c-b8c5-4342bed74909/scratchpad/dual/fp_table_M5.json
+job sector_M5 lemma6_sector_M.py --M=5 --rp=0.08 --k=20 --box=1e-6 --Z=0.004489 --json=/tmp/claude-1000/-home-nathan-Source-choptuik-oldtasks/09262712-e92e-490c-b8c5-4342bed74909/scratchpad/dual/sector_M5.json
+echo "$(date -u +%T) all done"
