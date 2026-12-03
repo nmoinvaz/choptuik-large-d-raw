@@ -4,3 +4,4 @@ Machine: macmini-m5-pro (Apple M5 Pro, arm64, macOS), Python 3.14 (`~/venv-314`)
 Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1159. Run by t5 over hc, from `solver/proof/` of a checkout at
 F = 46a332ed (wip/1159-detla), with `step5_run.py <stage> --jobs=4`; each stage's folder has its own README and
 `exits.tsv`. Stage 1: 2026-12-03 11:04–11:10 UTC, 38 of 39 steps as expected.
+Stage 1 rerun at runner 392f67d2: 39 of 39 (11:23 UTC). Stage 2: 51 of 51 steps as expected, 11:23–11:47 UTC.
