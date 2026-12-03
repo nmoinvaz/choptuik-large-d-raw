@@ -1,0 +1,71 @@
+exports:
+  ok   export_qd.py /home/nathan/Source/raw-i1162: exit 0;   D  73.0000 Delta 1.7812396819309262 +3.994048e-18 +4.553e-35  solutions 1 spread - plan - err 2.4e-23 (kerne
+  ok   export_lowD.py --raw /home/nathan/Source/raw-i1162: exit 0; wrote /home/nathan/Source/choptuik-1094rev/hp/data/gamma_tau_lowD.csv: 3 rows at D 3.044375, M' 96 to 160, 1 r
+  ok   export_dd.py --raw /home/nathan/Source/raw-i1162: exit 0; 1263 points, D = 3.0431 .. 67.7671 -> /home/nathan/Source/choptuik-1094rev/hp/data/delta_dd.csv; of them 342 f
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162: exit 0;   series  D 260.0 to 390.0
+  ok   track_c.py csv: exit 0;   D 400.0: Delta 1.669658064111, E 2.40e-10 (series fits)
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162: exit 0;   series  D 260.0 to 390.0
+checks of the master table:
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify: exit 0; verify: 2458 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=dd: exit 1; verify: 2456 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=qd: exit 1; verify: 2456 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=pinned: exit 1; verify: 2456 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=pinned_qd: exit 1; verify: 2456 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=gap: exit 1; verify: 2457 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=neighbours: exit 1; verify: 2457 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=cross: exit 1; verify: 2455 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=chain_fit: exit 1; verify: 2455 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  skip export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=chain: exit 2; no chain rows, so nothing to mutate
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=held: exit 1; verify: 2457 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=frontier: exit 1; verify: 2455 of 2459 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=projector: exit 1; verify: 2456 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=t85: exit 1; verify: 2457 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  skip export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=fits: exit 2; no interpolated fits rows, so nothing to mutate
+  skip export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=fits_table: exit 2; no interpolated fits rows, so nothing to mutate
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=half: exit 1; verify: 2456 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  skip export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=qd_neighbours: exit 2; no qd_neighbours rows, so nothing to mutate
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=dm_neighbours: exit 1; verify: 2457 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  skip export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=one_sided: exit 2; no one_sided rows, so nothing to mutate
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=direct: exit 1; verify: 2456 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=series: exit 1; verify: 2456 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  skip export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=weak_pivot: exit 2; no weak pivot rows, so nothing to mutate
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=M: exit 1; verify: 2457 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=seconds: exit 1; verify: 2457 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=Delta: exit 1; verify: 2457 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=tau_gamma: exit 1; verify: 2458 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 44 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --verify: exit 0; verify: 2458 of 2458 rows equal their sources, 207 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --interp_check: exit 0; verify: 16 of 16 interpolated values within 1e-14 of their states
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --interp_check --mutate=interp: exit 1; verify: 0 of 16 interpolated values within 1e-14 of their states
+  FAIL export_delta_all.py /home/nathan/Source/raw-i1162 --lam_screen: exit 1; verify: lam screen, 261 of 262 backbone states within 1e-11 of their neighbours' polynomial or, 62 past D 250.
+pin3_D242.5664.npz D 242.5664: +2.50e-10
+  off the backbone (not in the table): I603-win2/chain/anm_pin3_D247.0429.npz D 247.0429: +1.07e-11
+  off the backbone (not in the table): I603-win2/chain/anm_pin3_D247.5311.npz D 247.5311: +1.21e-11
+  off the backbone (not in the table): I674-win2/247.043_armB/anm_pin3_D247.5311.npz D 247.5311: +1.21e-11
+  off the backbone (not in the table): I603-win2/chain/anm_pin3_D248.0194.npz D 248.0194: +1.23e-11
+  off the backbone (not in the table): I674-win2/247.043_armA/anm_pin3_D248.0194.npz D 248.0194: +1.23e-11
+  off the backbone (not in the table): I903-mac/chain_fixed/anm_pin3_D248.4437.npz D 248.4437: -1.43e-11
+  off the backbone (not in the table): I903-mac/chain_fixed/anm_pin3_D248.7562.npz D 248.7562: -2.16e-11
+  off the backbone (not in the table): I903-macm3/chain_k135/anm_pin3_D249.1312.npz D 249.1312: -2.57e-11
+  off the backbone (not in the table): I903-mac/chain_fixed/anm_pin3_D249.1469.npz D 249.1469: -2.55e-11
+  off the backbone (not in the table): I603-win2/chain/anm_pin3_D249.3927.npz D 249.3927: -3.39e-11
+  off the backbone (not in the table): I674-win2/248.630_armA/anm_pin3_D249.3927.npz D 249.3927: -3.39e-11
+  off the backbone (not in the table): I903-mac/chain_fixed/anm_pin3_D249.6352.npz D 249.6352: -1.68e-11
+  off the backbone (not in the table): I603-win2/chain/anm_pin3_D249.8696.npz D 249.8696: -1.40e-10
+  off the backbone (not in the table): I603-win2/chain/anm_pin3_D250.1676.npz D 250.1676: -2.66e-10
+  off the backbone (not in the table): I664-win2/249.87_natural/anm_pin3_D250.1676.npz D 250.1676: -2.66e-10
+  off the backbone (not in the table): I664-win2/249.87_own/anm_pin3_D250.1676.npz D 250.1676: -2.66e-10
+  off the backbone (not in the table): I903-mac/chain_fixed/anm_pin3_D250.2455.npz D 250.2455: +1.50e-11
+verify: lam screen, 261 of 262 backbone states within 1e-11 of their neighbours' polynomial or, 62 past D 250.46, 1e-20 of their prediction's; 31 other chain_fit-held states off the polynomial
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --lam_screen --mutate=lam: exit 1; verify: lam screen, 257 of 262 backbone states within 1e-11 of their neighbours' polynomial or, 62 past D 250.
+  ok   export_delta_all.py /home/nathan/Source/raw-i1162 --lam_screen --mutate=lam_pred: exit 1; verify: lam screen, 260 of 262 backbone states within 1e-11 of their neighbours' polynomial or, 62 past D 250.
+  ok   compare_published.py: exit 0;   EEG2026: 237 values, 237 compared, 106 within the stated uncertainty; largest |diff| 2.01e-03 at D 22.5
+  ok   compare_gamma_published.py: exit 0;   Bland2007: 21 values, 19 within their uncertainty; largest |diff| 1.22e-01 (Delta at D 5.0, periodicity of t
+tables:
+  delta_qd.csv: 53 -> 53 rows, 0 new, 0 changed, 0 gone
+  delta_dd_lowD.csv: 65 -> 65 rows, 0 new, 0 changed, 0 gone
+  gamma_tau_lowD.csv: 1 -> 1 rows, 0 new, 0 changed, 0 gone
+  delta_dd.csv: 1263 -> 1263 rows, 0 new, 0 changed, 0 gone
+  delta_all.csv: 2539 -> 2458 rows, 131 new, 66 changed, 212 gone; new D 191.0..263.59871289178596
+  delta_fits.csv: 220 -> 207 rows, 76 new, 54 changed, 89 gone; new D 191.0..253.76336133790304
+  delta_series.csv: 170 -> 85 rows, 68 new, 17 changed, 153 gone; new D 246.4399466587719..263.59871289178596
+FAILED

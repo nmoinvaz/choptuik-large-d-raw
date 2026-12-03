@@ -1,0 +1,22 @@
+stored M' 96 record: accepted (want accepted) ok
+stored M' 128 record: accepted (want accepted) ok
+stored M' 160 record: accepted (want accepted) ok
+planted: no sign change: rejected: 0 sign changes in the first bracket, not 1 (want rejected) ok
+planted: two sign changes: rejected: 2 sign changes in the first bracket, not 1 (want rejected) ok
+planted: bracket not passed: rejected: the record did not pass (None) (want rejected) ok
+planted: error set: rejected: the record did not pass (no bracket) (want rejected) ok
+planted: |F| 2e-27: rejected: |F| 2e-27 is not at most 1e-27 (want rejected) ok
+planted: no |F|: rejected: |F| None is not at most 1e-27 (want rejected) ok
+planted: pivot ratio 1e-21: rejected: smallest pivot ratio 1e-21 is not above 1e-20 (want rejected) ok
+planted: M' 160 record with pivot ratio 1e-21: rejected: smallest pivot ratio 1e-21 is not above 1e-20 (want rejected) ok
+planted: gamma shifted by 1e-9: rejected: gamma 0.1579347411232502 is not 1/lam 6.331729163701495 (want rejected) ok
+planted: lam shifted by 1e-9: rejected: gamma 0.1579347401232502 is not 1/lam 6.331729164701495 (want rejected) ok
+planted: root_check.txt as stored: accepted (want accepted) ok
+planted: root_check.txt FAIL for PASS: stopped (want stopped) ok
+planted: root_check.txt missing: stopped (want stopped) ok
+link, M' 96: |F| of its state 1.7749370367472766e-29 in the root record, 3.470987982972452e-29 in #1072's gamma record WRONG
+link, M' 128: |F| of its state 3.470987982972452e-29 in the root record, 1.7749370367472766e-29 in #1072's gamma record WRONG
+information, M' 96: matched root gamma 0.15793476925904296, #1072's unmatched root 0.19451970603534682, difference +3.6585e-02
+information, M' 128: matched root gamma 0.1579347405150509, #1072's unmatched root 0.19452215190758035, difference +3.6587e-02
+information, local exponent d ln(gamma) / d ln(D - 3): D 3.5 to 3.15 (M 128 uniform) 0.2900; D 3.15 to 3.044375: 0.2992 with the matched M' 160 root, 0.1282 with #1072's M' 128 value
+FAIL
