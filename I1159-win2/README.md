@@ -1,0 +1,9 @@
+# I1159-win2: the #1159 platform audit's Windows side (FLINT probes and the stand-in audit)
+
+Machine: win2 (desktop-pc, Windows 11, Intel Core Ultra 7 265K), Git Bash, python-flint 0.9.0, FLINT 3.6.0, numpy 2.5.4
+(`C:\Users\nathan\Source\venv-i1078`; `versions.txt`). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1159
+
+From `solver/proof/` of a fresh clone at 1e609188 (branch wip/1159-detla), 2026-12-03, run by t5 over hc:
+`PY=<venv>/Scripts/python.exe bash probes_1159.sh <out> win2` (flint_probe.py plain, --wide, --all, --exact; all exit 0)
+and `STANDIN=numpy.linalg.qr,numpy.argsort,numpy.linalg.eig,math.acos bash audit_1159.sh <out> WS` (added when it ends).
+The Mac's files are in I1159-mac, dh370's in I1159-dh370.
