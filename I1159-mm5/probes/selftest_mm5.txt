@@ -1,0 +1,42 @@
+ok   D1 the bounds of the derivation hold at 10^4 points
+ok   D1 control: with cos rho replaced by sin rho in the lower end the bound check fails
+ok   D2 soundness: 0 of 32400 points outside the ball of sin, cos, exp (10800 per function)
+ok   D2 control: dropping the sin delta term puts 19447 of 32400 points outside
+ok   D3 tightness: worst ratio 1.249 (bound 1.4) and 1.0039 on the arc's xi (bound 1.05)
+ok   D3 control: the bound cos delta in [sin rho, 1] gives ratio 6.4e+31 and 5.1e+02
+ok   D4 two evaluations of every helper agree
+ok   D4 the stored vectors (data/detla_vectors.json) are reproduced bit for bit
+ok   D4 control: one ulp changed in one stored vector no longer matches
+ok   D4 control: one unit changed in the mantissa of sin m no longer matches
+ok   D5 qr_mid: |QR - A| and |Q^H Q - I| below 1e-14, R diagonal positive
+ok   D5 perron_mid against eig to 1e-14, positive unit vector
+ok   D5 perron_mid on the planted 19 x 19 matrix of row 17 disc 9 (eigenvalue ratio 0.99955, power iteration needs 2.3e5 steps): converges, positive unit vector, equal to mpmath's eigenvector (60 digits, QR algorithm) to 1e-15 and its eigenvalue to 1e-14
+ok   D5 control: power iteration (400 steps instead of squarings) on the planted matrix raises 'no convergence', the original failure
+ok   D5 perron_mid on [[1, 4e-50], [1e-50, 1]] (gap 1e-50) returns (2, 1)/sqrt 5 to 1e-15
+ok   D5 control: without the minimum of 150 squarings the same matrix returns (0.7071, 0.7071), an unconverged vector
+ok   D5 perron_mid on two blocks with the same dominant eigenvalue, coupled by 1e-50, equals mpmath's eigenvector to 1e-15
+ok   D5 perron_mid on D B D^-1 with D = diag(2^-e, 1, 2^e), e = 160 and 500 (entries over 96 and 300 decades) equals D u to 1e-14 componentwise
+ok   D5 perron_mid raises ValueError for an infinite entry, an empty matrix, a result above float64 (1e308), a zero entry and a non-square matrix
+ok   D5 inv_mid and solve_mid by the residual
+ok   D5 norms_mid is the correctly rounded exact norm
+ok   D5 argsort_stable equals a stable sort, ties by index
+ok   D5 matmul_mid is the correctly rounded exact product
+ok   D5 acos_mid is the nearest float64 to acos
+ok   D5 acos_mid raises ValueError for NaN, inf and values outside [-1, 1], as math.acos; the end points are exact
+ok   D5 pow_mid is the nearest float64 to x ** y at 6000 points (x log-uniform over 1e-30 to 1e30, y in [-3, 3], and the exponents 2, 1/2, 1/24, 1/23, 3 that the code uses)
+ok   D5 control: one ulp added to the result is found at every one of 200 points
+ok   D5 pow_mid raises ValueError for x <= 0, NaN, inf and a result out of range
+ok   D5 control: a planted wrong sign (R -> -R) breaks the positive-diagonal check
+ok   D5 qr_mid at n = 40 (real, two kinds) and n = 20 (complex): residual and orthogonality below 1e-14
+ok   D5 control: without re-centering the n = 40 case raises (the failure of the earlier version)
+ok   D5 a vanishing column raises NumericalDependence, a ValueError (Lohner.step rejects the step and counts the cause)
+ok   D5 control: a swapped tie is not the stable order
+ok   D6 no import of scipy, math, cmath or numpy.linalg, and no numpy.linalg or transcendental in the helpers
+ok   D6 __all__ is the provided list
+ok   D6 control: an added import of numpy.linalg is found
+ok   D6 control: an added np.linalg call in the helpers is found
+SELFTEST PASS
+
+real	0m4.415s
+user	0m4.332s
+sys	0m0.023s

@@ -8,3 +8,7 @@ Stage 1 rerun at runner 392f67d2: 39 of 39 (11:23 UTC). Stage 2: 51 of 51 steps 
 
 Step 5 at F2 42579187 (step5-F2/): stage 1 39 of 39 (12:09 UTC), stage 2 51 of 51 (12:33 UTC); stage 3 running, its files here are partial until its end push.
 Stage 3 at F2: 28 of 56 steps as expected (13:31 UTC): jump_M5 exit 2 (lemma 6a(5) NOT established, step size underflow) and cover_M5_row17 exit 1 (detla.perron_mid no convergence); see #1159.
+
+## probes/ (#1159 review F3, at ce1f499f)
+
+`detla.py --selftest` (selftest_mm5.txt, SELFTEST PASS, 37 ok) and `flint_probe.py --matmul` (probe_matmul_mm5.txt), run from solver/proof of a worktree at ce1f499f, python-flint 0.9.0, FLINT 3.6.0, 2026-12-03 ~15:30 UTC. Windows output with CR removed.
