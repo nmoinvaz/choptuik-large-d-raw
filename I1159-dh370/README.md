@@ -66,3 +66,20 @@ The proposal for deterministic ball functions, with its measurements and control
 t5's I1159-win2 (1e609188): the four probes give 0 differing lines against dh370 in every mode (133, 801, 1401, 6041 lines) and
 against the Mac 0 (plain, `--exact`) and 437 (`--wide`), 322 (`--all`). The two x86-64 builds agree; the Mac (arm64) differs for
 sin, cos and the functions built on them with balls of radius 1e-5 and wider. Step 2's criteria are on the issue.
+
+## P5, the end-to-end test (2026-12-03)
+
+The stand-in audit with every source replaced: `numpy.linalg.qr`, `numpy.argsort`, `numpy.linalg.eig`, `math.acos` (FLINT stand-ins) and
+`certify_M_sys:LegM.xi`, `certify_M_sys:LegM.__init__`, `lemma6_usys_M:UArc.xi`, `lemma6_usys_M:URay.__init__` (detla.cexp in place of arb's exp).
+
+| run | runs compared | result |
+|---|---|---|
+| M = 1 box, SX (dh370) against MX (Mac), commit 3f00dcca | 6030 records, Krawczyk step, box JSON | **equal at every record, JSON identical** |
+| row 11, SY (dh370) against MY (Mac), commit e7785df7 (STEPS=row) | 5088 records, row JSON | **equal at every record, JSON identical** |
+| win2 WS against dh370 SA (stand-ins for qr, argsort, eig, acos only) | 6030 and 5088 records | equal at every record (x86-64 Windows and Linux agree) |
+| controls: Mac MS against dh370 SA (no replacement of the legs) | box | first difference at seq 3349 |
+| MX against SX on the row without the u-system stand-ins | row | 355 downstream records, first at seq 73 |
+| LA against LN (eig left unreplaced) | box, row | the eig sources reappear and nothing else |
+
+SY's log shows "box exit 1, krawczyk exit 1": those steps were skipped (STEPS=row); the script printed the status of the skipped test.
+Fixed in commit 956504e0 (skipped steps say skipped).
