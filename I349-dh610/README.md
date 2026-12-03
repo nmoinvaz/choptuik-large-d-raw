@@ -18,8 +18,8 @@ A different verdict is a change since 2026-11-22 and is reported with its cause 
 ## Part 0 results (2026-12-03, dh610)
 
 - **SETUP.md steps** (`setup.log`): `uv python install 3.14`, `uv venv --seed --python 3.14 .venv`, `uv pip install -r requirements.txt` all exit 0 (uv had 3.14 cached,
-  so the 0.8 s is not a first-install time). `git clone` of the raw-data repository beside the checkout, as SETUP.md says, was still running at 9.1 GB
-  on disk when this part was written. SETUP.md's table says "about 1 GB" of disk and "the raw-data repository's about 220 MB": both are off by an order
+  so the 0.8 s is not a first-install time). `git clone` of the raw-data repository beside the checkout, as SETUP.md says, took 7 min 53 s (objects received after 4 min 20 s, then the checkout), 9.1 GiB on disk. (This part first said it
+  was still running: wrong, my process check matched its own command line.) SETUP.md's table says "about 1 GB" of disk and "the raw-data repository's about 220 MB": both are off by an order
   of magnitude. Reported, not fixed.
 - **The tool against today's README** (`rows_list.txt`): 110 rows, 1 stale span (`formula_refit`), 0 lost locators; only 7 rows run a script that changed since
   d7d54ccf. The script is dh170's, with two changes in this copy (`reproduce_readme.py.diff`): the control's third plant target is now `| 1000 | 1.654240854146 | 0.499250 |`,
@@ -31,8 +31,8 @@ A different verdict is a change since 2026-11-22 and is reported with its cause 
 - **`--links`** (`part0/links.log`, exit 1): 28 external links (not fetched), 169 relative links, 18 images, 100 anchors resolve; 23 footnotes defined, 16 referenced; **7 broken:**
   [^15], [^16], [^18] to [^22] are defined and never referenced (dh170's proposed fix 6 still stands).
 - **`--coverage`** (`part0/coverage.log`): 2 code spans that look like commands and are no row (line 279 `python3 ../formula_all.py --exact`, line 871 `hp/ladder_fit.py`). Its file-name check
-  ran while the raw clone was still downloading, so its 4 "not found anywhere" (`I200-mac/identity_check.py`, `_J1000_phys.json`, `I1087-mm5/`, `T76/`) are provisional and the check reruns when
-  the clone ends.
+  ran before the clone's checkout was complete. Rerun on the complete clone (`part0b/coverage.log`): 1 "not found anywhere", `_J1000_phys.json` (line 1602, an abbreviation). The whole-README `files_named` row
+  (`part0b/`): FAIL, 125 file names in code spans: 94 exist as written, 29 found elsewhere in the repository or the raw clone, 1 pattern, 1 not found.
 
 ## Part 1 results: Main results, README lines 85 to 189 (`part1/`, `part1/table.md`)
 
