@@ -33,6 +33,7 @@ python3 forecast.py <dir> far_shifts.csv > forecast.out
 | `stop_rule_D*.log`, `control_*_D*.log`, `stop_rule_exits.txt` | their output and exit codes |
 | `forecast.py`, `.out` | rule (b) at h17 and the cost of dropped stages, for the far points without a completed h17 |
 | `live_0203/` | D 50000's h17 outer 0 (read from the running far point at 03:27 UTC on 2026-12-03), its scoring, the stop rule rerun on it, and the outer 1 time band |
+| `live_0203b/` | D 50000's h17 released (read at 06:48 UTC on 2026-12-03), outer 1 scored, the stop rule rerun on it |
 
 ## Results at 34731316f
 
@@ -81,7 +82,7 @@ the files in `live_0203/run_0203/` byte for byte (rerun from a clean tree on 202
 | `live_0203/h17_eta.py`, `.out` | the earlier ETA to the coordinator, which missed (below) |
 | `live_0203/watch_h17_outer1.sh` | the read-only poll of the live `rls.log` for outer 1's target line |
 | `live_0203/run_0203/` | the stop rule and its controls on this input |
-| `graph/plot_i1146_shifts.py`, `i1146_shifts.svg` | the shift per harmonic release at the three far points; D 50000's h17 is outer 0 only |
+| `graph/plot_i1146_shifts.py`, `i1146_shifts.svg` | the shift per harmonic release at the three far points, with D 50000's released h17, its pre-registered band and rule (b)'s limit |
 
 The `h17_eta.py` estimate took inner iteration 0's time and scaled it by h15's inner iteration 1 / 0 ratio, 1.088
 (7203 s / 6621 s). It gave the end of outer 0 as 05:44-08:11 UTC. The run ended it at 03:23:49 UTC: h17's inner iteration 0
@@ -91,7 +92,32 @@ took 23549 s (an 8107 s Jacobian and 2 products at 7721 s) and its iteration 1 t
 The graph is drawn with `hp/data_graphs.py` of the main repository (commit `b88ef02a`):
 
 ```
-python3 -I graph/plot_i1146_shifts.py far_shifts.csv live_0203/D50000_live_0203/release_ls.jsonl <hp dir> graph/i1146_shifts.svg 3659dfe1e
+python3 -I graph/plot_i1146_shifts.py far_shifts.csv live_0203b/far_shifts_D50000_0203b.csv <hp dir> graph/i1146_shifts.svg <data commit>
 ```
 
-The last argument is the data commit named in the graph's footnote.
+The last argument is the data commit named in the graph's footnote. The graph is the version after h17's release; the one at
+`d2df7c4c9` showed outer 0 only.
+
+## 2026-12-03: D 50000's h17 released
+
+`live_0203b/` holds the record of h17 at D 50000 after outer 1, which ended at 06:39:55 UTC. The three files in
+`D50000_live_0203b/` are copies of the far point's `rls.log`, `nk.jsonl` and `release_ls.jsonl` from
+`I1098-mm5/ladder/D50000/tail` as read at 06:48 UTC (the run was alive; h19's outer 0 had started). The other far points' logs
+are those of this repository's commit `f35f32e5d`.
+
+```
+git -C <raw clone> worktree add --detach <dir> f35f32e5d
+bash live_0203b/build_root_0203b.sh <raw clone> f35f32e5d <new empty dir>     # the input tree
+python3 -I live_0203b/h17_outer1.py live_0203b/D50000_live_0203b/nk.jsonl live_0203b/D50000_live_0203b/release_ls.jsonl live_0203b/D50000_live_0203b/rls.log
+python3 -I live_0203b/run_0203b/release_shifts.py <input tree> far_shifts_D50000_0203b.csv 50000:48:I1098-mm5/ladder/D50000/tail
+mkdir w && cp live_0203b/run_0203b/*.py live_0203b/run_0203b/run_stop_rule.sh w/ && bash w/run_stop_rule.sh <input tree>
+```
+
+The last command writes `stop_rule_D*.log`, `control_*_D*.log` and `stop_rule_exits.txt` beside `run_stop_rule.sh`; they equal
+the files in `live_0203b/run_0203b/`. The `h17_outer1.py` output is `h17_outer1.out`.
+
+| file | what it holds |
+|---|---|
+| `live_0203b/h17_outer1.py`, `.out` | outer 1's dDelta, the stage's move and shift, rule (b) and the time, against the pre-registered prediction |
+| `live_0203b/far_shifts_D50000_0203b.csv` | D 50000's rows from `release_shifts.py` on the live logs (h13, h15, h17) |
+| `live_0203b/run_0203b/` | the stop rule and its controls on this input |

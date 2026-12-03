@@ -1,0 +1,8 @@
+far point D 10000, M 48: completed stages h13 -1.230e-17 (released, pending -1.56e-40), h15 -2.135e-26 (released, pending -2.14e-26), h17 -1.005e-27 (released, pending -2.24e-26), h19 -5.063e-32 (released, pending -2.24e-26), h21 -3.338e-32 (released, pending -2.24e-26), h23 +1.474e-31 (released, pending -2.24e-26)
+references: D 20000 h13-h23; D 50000 h13-h17
+bar 2.10e-25 (bar/10 2.10e-26), ddelta 1e-25, mutate=drop_last
+  h17: s_N -1.005e-27, s_N-2 -2.135e-26, fall 4.708e-02; rho choices own 4.708e-02, D20000 4.876e-02, D50000 6.619e-02; rho_pre 6.619e-02; tail 4.97e-29 to 7.13e-29; pending -2.24e-26; (a) pass (bar/10 2.1e-26), (b) pass, (c) pass (ddelta 1e-25)
+drop_last: stages from h17 dropped
+  no completed stage N >= 17 with N - 2 completed
+verdict stop after h17 -> continue; tail spread 2.16e-29 -> inf: changed, widened
+control drop_last: fired

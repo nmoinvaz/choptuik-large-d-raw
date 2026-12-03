@@ -1,0 +1,10 @@
+far point D 10000, M 48: completed stages h13 -1.230e-17 (released, pending -1.56e-40), h15 -2.135e-26 (released, pending -2.14e-26), h17 -1.005e-27 (released, pending -2.24e-26), h19 -5.063e-32 (released, pending -2.24e-26), h21 -3.338e-32 (released, pending -2.24e-26), h23 +1.474e-31 (released, pending -2.24e-26)
+references: D 20000 h13-h23; D 50000 h13-h17
+bar 2.10e-25 (bar/10 2.10e-26), ddelta 1e-25, mutate=slow
+  h17: s_N -1.230e-19, s_N-2 -1.230e-18, fall 1.000e-01; rho choices own 1.000e-01, D20000 4.876e-02, D50000 6.619e-02; rho_pre 6.619e-02; tail 6.31e-21 to 1.37e-20; pending +0.00e+00; (a) FAIL (bar/10 2.1e-26), (b) FAIL, (c) FAIL (ddelta 1e-25)
+  h19: s_N -1.230e-20, s_N-2 -1.230e-19, fall 1.000e-01; rho choices own 1.000e-01, D20000 4.477e-03, D50000 6.619e-02; rho_pre 1.000e-01; tail 5.53e-23 to 1.37e-21; pending +0.00e+00; (a) FAIL (bar/10 2.1e-26), (b) pass, (c) FAIL (ddelta 1e-25)
+  h21: s_N -1.230e-21, s_N-2 -1.230e-20, fall 1.000e-01; rho choices own 1.000e-01, D20000 1.807e-02, D50000 6.619e-02; rho_pre 1.000e-01; tail 2.26e-23 to 1.37e-22; pending +0.00e+00; (a) FAIL (bar/10 2.1e-26), (b) pass, (c) FAIL (ddelta 1e-25)
+  h23: s_N -1.230e-22, s_N-2 -1.230e-21, fall 1.000e-01; rho choices own 1.000e-01, D20000 5.922e-02, D50000 6.619e-02; rho_pre 1.000e-01; tail 7.74e-24 to 1.37e-23; pending +0.00e+00; (a) FAIL (bar/10 2.1e-26), (b) pass, (c) FAIL (ddelta 1e-25)
+tail past h23 (the last completed stage): 7.744e-24 to 1.367e-23 (rho 5.9217e-02 to 1.0000e-01, a spread over the fit choices own 1.0000e-01, D20000 5.9217e-02, D50000 6.6193e-02), plus the untaken pending +0.000e+00
+continue
+control slow: expected continue, got continue: fired

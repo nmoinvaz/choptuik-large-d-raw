@@ -1,0 +1,19 @@
+consistency: outer 1 nk target dDelta 4.875352814227489e-49  release_ls dDelta_full 4.875352814227489e-49  equal: True
+
+outer 1 dDelta_full +4.8754e-49; predicted -8.6e-26 to -1.1e-26: OUTSIDE; |d| is 22.35 decades below the band's lower end in size, sign opposite
+outer 1 / outer 0 pending contraction -1.958e-24 (prediction: above 0.42 for a floor; h15 at D 50000: 0.361)
+F entering outer 0 4.928e-58, leaving outer 0 3.186e-69; h15: 4.877e-57 -> 4.235e-58
+outcome: released_by 'harmonic step', done True, taken steps at h17: 1; |dDelta| 4.88e-49 against --ddelta 1e-25: released; verdict on the outcome (released at outer 1 after one taken step): OK
+
+Delta move of the stage (taken) -2.4897e-25; predicted -2.37e-25, ratio 1.051
+shift s_17 = taken + pending - carried = -2.4897e-25 +4.875e-49 +1.9926e-25 = -4.9712e-26
+bookkept shift predicted -1.23e-25 to -4.90e-26: inside; +1.45% in size against the band's small end -4.90e-26
+own shift at outer 0 -4.9712e-26 (predicted -3.76e-26, ratio 1.322); outer 1 pending +4.875e-49 (predicted -8.6e-26 to -1.1e-26); the sum lands on the band's small end because the two misses have opposite sign
+
+rule (b) at h17: fall |s_17/s_15| 0.0662 against rho_pre 0.048758 (limit 3.6619e-26): FAIL; forecast table row pending_1 = 0: FAIL
+
+outer 1: starts 03:23:49 UTC, 11766 s, ends 06:39:55 UTC (nk target solve stamped 2026-12-03 06:39:55); 21 products, 11490.46 s, 547.2 s per product, refreshed False
+  band early 04:57 UTC: actual end minus band end +6175 s
+  band middle 05:47 UTC: actual end minus band end +3175 s
+  band late 06:40 UTC: actual end minus band end -5 s
+  band basis: 10-20 products at 538.6-577.6 s plus 264 s; actual products 21
