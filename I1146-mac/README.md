@@ -248,7 +248,7 @@ line (D 50000 now h13–h21, was h13–h19) and the tail line, because the D 500
 Falls at D 50000, |s_k| / |s_previous harmonic|: h15 6.4894e-08, h17 6.6193e-02, h19 8.2626e-01, h21 1.9641e-04. The h21 shift (8.0678e-30) lies in
 the range of the D 20000 shifts of h19, h21 and h23 (5.853e-30 to 1.029e-29: 0.784 to 1.38 times) and is 54.8 to 242 times the D 10000 range
 (3.338e-32 to 1.474e-31). Those low-D values are at their D's floor, an upper bound. h19's 4.1075e-26 is 5.09e+03 times h21's own shift. Whether
-8.07e-30 is D 50000's floor is not established: h23 is the next value.
+8.0678e-30 is D 50000's floor is not established: h23 is the next value.
 
 Time: 6162 s from 13:58:45 UTC; 10 products in 5884.87 s = 588.49 s per product, no preconditioner refresh, 277 s overhead. h19's products after its
 refresh took 578.50 s each (h21's is +1.7%). The run's printed "predicted end 05:52 UTC" (57244 s) was 851 min after the end; the stage took 0.108 of
