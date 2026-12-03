@@ -32,6 +32,7 @@ python3 forecast.py <dir> far_shifts.csv > forecast.out
 | `run_stop_rule.sh` | the rule and the controls on each far point with an M 48 tail past h13 |
 | `stop_rule_D*.log`, `control_*_D*.log`, `stop_rule_exits.txt` | their output and exit codes |
 | `forecast.py`, `.out` | rule (b) at h17 and the cost of dropped stages, for the far points without a completed h17 |
+| `live_0203/` | D 50000's h17 outer 0 (read from the running far point at 03:27 UTC on 2026-12-03), its scoring, the stop rule rerun on it, and the outer 1 time band |
 
 ## Results at 34731316f
 
@@ -51,3 +52,37 @@ Every control fired:
 | slow (one decade per two harmonics from h13): continue through h23 | fired | fired | fired |
 | planted (measured ratio): stop after h21 in closed form | fired | fired | fired |
 | drop_last: the verdict changes or the spread widens | fired (stop after h17 to continue) | fired (stop after h19 to continue) | not applicable: no completed h17 |
+
+## 2026-12-03: D 50000's h17 outer 0
+
+`live_0203/` holds the first record of h17 at D 50000, which finished outer 0 at 03:23:49 UTC. The three files in
+`D50000_live_0203/` are copies of the far point's `rls.log`, `nk.jsonl` and `release_ls.jsonl` from
+`I1098-mm5/ladder/D50000/tail` as read at 03:27 UTC (the run was alive, outer 1 had started). The other far points' logs are
+those of this repository's commit `f35f32e5d`.
+
+```
+git -C <raw clone> worktree add --detach <dir> f35f32e5d
+bash live_0203/build_root_0203.sh <raw clone> f35f32e5d <new empty dir>       # the input tree
+python3 -I live_0203/h17_outer0.py live_0203/D50000_live_0203/nk.jsonl live_0203/D50000_live_0203/release_ls.jsonl
+python3 -I live_0203/h17_forecast.py live_0203/D50000_live_0203/release_ls.jsonl
+python3 -I live_0203/h17_eta1.py <input tree>
+mkdir w && cp live_0203/run_0203/*.py live_0203/run_0203/run_stop_rule.sh w/ && bash w/run_stop_rule.sh <input tree>
+```
+
+The last command writes `stop_rule_D*.log`, `control_*_D*.log` and `stop_rule_exits.txt` beside `run_stop_rule.sh`; they equal
+the files in `live_0203/run_0203/` byte for byte (rerun from a clean tree on 2026-12-03). The commands' outputs are
+`h17_outer0.out`, `h17_forecast.out` and `h17_eta1.out`.
+
+| file | what it holds |
+|---|---|
+| `live_0203/h17_outer0.py`, `.out` | outer 0's dDelta and own shift against the pre-registered prediction |
+| `live_0203/h17_forecast.py`, `.out` | rule (b) at h17 as a function of outer 1's pending; a forecast, not a verdict |
+| `live_0203/h17_eta1.py`, `.out` | the outer 1 time band from the stored outer >= 1 target solves |
+| `live_0203/h17_eta.py`, `.out` | the earlier ETA to the coordinator, which missed (below) |
+| `live_0203/watch_h17_outer1.sh` | the read-only poll of the live `rls.log` for outer 1's target line |
+| `live_0203/run_0203/` | the stop rule and its controls on this input |
+
+The `h17_eta.py` estimate took inner iteration 0's time and scaled it by h15's inner iteration 1 / 0 ratio, 1.088
+(7203 s / 6621 s). It gave the end of outer 0 as 05:44-08:11 UTC. The run ended it at 03:23:49 UTC: h17's inner iteration 0
+took 23549 s (an 8107 s Jacobian and 2 products at 7721 s) and its iteration 1 took 8086 s (14 products at 578 s), a ratio of
+0.343. The cause of the difference is not established; the ratio was taken from one earlier stage.

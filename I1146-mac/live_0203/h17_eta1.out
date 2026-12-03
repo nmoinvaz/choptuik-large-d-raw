@@ -1,0 +1,17 @@
+D/folder           stage outer  prod   time s J rebuilt s  prev step  (time-J)/(prod+25*rebuilt)
+D10000/tail_a        h13     1     2    17135        6643   3.31e-09                         389
+D10000/tail_a        h13     2     2    16880        6617   3.31e-09                         380
+D10000/tail_a        h13     3    10     3776           0   2.36e-16                         378
+D20000/tail_nk       h13     1     2     4750        2125   2.60e-09                          97
+D20000/tail_nk       h13     2    11     1052           0   3.64e-16                          96
+D20000/tail_nk       h15     1    20     1881           0   2.27e-18                          94
+D50000/tail          h13     1     2    22775        8341   1.72e-09                         535
+D50000/tail          h13     2     2    22621        8180   1.72e-09                         535
+D50000/tail          h13     3    12     6379           0   3.15e-16                         532
+D50000/tail          h15     1    20    10562           0   3.90e-18                         528
+
+h17 seconds per product: outer 0 target 538.6, inner it 1 577.6; step overhead 264 s; no-rebuild rows' products 10-20
+  early : 10 products x 539 s + 264 s = 5649 s (1.57 h), outer 1 target ends 04:57 UTC
+  middle: 15 products x 558 s + 264 s = 8635 s (2.40 h), outer 1 target ends 05:47 UTC
+  late  : 20 products x 578 s + 264 s = 11816 s (3.28 h), outer 1 target ends 06:40 UTC
+  with a rebuild (not expected): Jacobian 9694 s + 25 GCR + 3 products at 539 s + 264 s = 25038 s (6.96 h), ends 10:21 UTC
