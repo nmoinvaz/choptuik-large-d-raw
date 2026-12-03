@@ -53,12 +53,12 @@ for D in FAR:
                f"D {D}, h{k}: |shift| {s[(D, k)]:.4e}" + (" (at its D's floor: upper bound)" if fl else ""))
         print(f"{D:>6} {k:>3} {s[(D, k)]:11.4e} {int(fl):>5}")
 callout(svg, xa(3), ya(s[(50000, 19)]), f"D 50000, h19: {s[(50000, 19)]:.1e}", dx=-20, dy=-34)
-callout(svg, xa(4), ya(s[(50000, 21)]), f"D 50000, h21: {s[(50000, 21)]:.1e}", dx=-50, dy=44)
+callout(svg, xa(4), ya(s[(50000, 21)]), f"D 50000, h21: {s[(50000, 21)]:.1e}", dx=34, dy=-52)
 legend(svg, WIDTH - 16, 96, [(f"D {D}", COLOR[D]) for D in FAR])
 print(f"\nD 20000 h19-h23 range {lo[0]:.4e} to {lo[1]:.4e}; D 50000 h21 {s[(50000, 21)]:.4e}, h19 {s[(50000, 19)]:.4e}")
 
 height = footnote(svg, [f"far_shifts.csv, far_shifts_D50000_0303b.csv, raw I1146-mac {RAW_REV}"],
-                  "runs: mm5 (D 20000, D 50000) and dh170 (D 10000); graph drawn on the Mac",
+                  "runs: mm5 (D 20000, 50000), dh170 (D 10000)",
                   ["triangles pointing down: the shift sits at its D's floor, an upper bound only",
                    "absolute values: the signs of the floor shifts differ"],
                   y + H + 46, repo_url=REPO)
