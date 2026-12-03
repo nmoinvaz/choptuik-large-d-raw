@@ -44,3 +44,7 @@ qr_pivot's raw arguments (`MW_box.dump.tsv`), exit 0. For the dh370 counterpart 
 ## FLINT probe of wide balls (2026-12-03, commit eda7c04a)
 
 `python3 solver/proof/flint_probe.py --wide > flint_probe_wide_mac.txt`.
+
+## FLINT probe of every function (2026-12-03, commit 9c6cece8)
+
+`python3 solver/proof/flint_probe.py --all > flint_probe_all_mac.txt`.
