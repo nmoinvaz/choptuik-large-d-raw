@@ -8,3 +8,5 @@ Run by `step5_run.py`; outputs are under the repository's own relative paths (da
 
 Stages 1 and 2 complete (stage 2: 51 of 51 steps as expected, 2026-12-03 15:14:51). Stage 3 was running when this was committed: exits.tsv ends at its first step, m5_chart; the rest of stage 3 follows in a later commit.
 The step logs of the three stage-3 steps that were running (c1box_1e-13, refine_M5_a, refine_M5_b) were removed again; outputs a running step had begun to write may be partial until the stage 3 commit.
+
+All three stages complete: stage 1 39 of 39, stage 2 51 of 51, stage 3 58 of 58 steps as expected (stage 3 ended 2026-12-03 17:05:11 UTC, rc 0).
