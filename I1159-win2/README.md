@@ -23,3 +23,5 @@ WF3 at 3f185696 (flint, STEPS=row, after the review fixes): row 11 exit 0 (to 10
 `step5/`: stage 1, 11:04–11:11 UTC, 38 of 39 steps as expected; each stage folder has its own README and exits.tsv.
 
 Step 5 at runner 392f67d2 (F 46a332ed): stage 1 rerun 39 of 39; stage 2 51 of 51 steps as expected (to 11:53 UTC).
+
+Step 5 at F2 42579187 (step5-F2/): stage 1 39 of 39 (12:10 UTC), stage 2 51 of 51 (12:40 UTC); stage 3 running, its files here are partial until its end push.
