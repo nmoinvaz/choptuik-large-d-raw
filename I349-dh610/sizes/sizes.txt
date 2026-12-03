@@ -1,0 +1,7 @@
+# measured 2026-12-03 on dh610 (raw clone at df2b89aa3, main clone at 5617cb05)
+full raw clone: .git 3.3G, pack size-pack: 3.27 GiB, working tree 5.77 GiB, total 9.1G, files 65758, top-level folders 993
+main clone: .git 124M, working tree 152M, .venv 281M
+sparse clone (git clone --depth 1 --filter=blob:none --sparse; sparse-checkout set T73 T75 T85-mac I200-mac): clone 3.02 s, checkout 3.23 s, total 61M (.git 29M)
+folders: T73 15M, T75 17M, T85-mac 536K, I200-mac 60K
+raw folders named in hp/data/delta_all.csv sources: 12, 0.26 GiB; hp/export_delta_all.py globs the whole clone (recursive anm_pin3_D*.npz and direct_s.jsonl), so it needs the full clone
+plot_delta.py --raw: SVG byte-identical (full clone against sparse clone), 121541 bytes; control, T85-mac left out: exit 1, '--raw: .../T85-mac/x80.jsonl missing'

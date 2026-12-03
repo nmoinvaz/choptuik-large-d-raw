@@ -48,3 +48,13 @@ A different verdict is a change since 2026-11-22 and is reported with its cause 
 
 The prediction of "within a factor 2" of dh170's times missed: dh610 is 2 to 4.5 times faster (i7-12700 against dh170's 8 threads and a busier machine). The verdicts did not change.
 No trend in this part, so no graph.
+
+## Part 2: Results, README lines 190 to 725 (31 rows). Written before the run
+
+Cap 30 min for the part (dh170: 9.3 min), `--limit 1800` per row. Pass 1 in the clean venv; the 7 rows that need `hpkernel` (`gamma_dd`, `gamma_m48_gap`, `modecount_test`,
+`dd_D5`, `eeg20`, `tilt`, `maxc`) are deferred to pass 2 with an existing build's interpreter, import only: dh610's newest main-ancestor build is
+`choptuik-large-d-967` at d96a09a1 (2026-11-18), **940 commits behind main**, 17 files of `hp/src` and `hp/Cargo.toml` changed since, so a pass-2 verdict is for that kernel.
+Predicted verdicts are dh170's for the same rows (`part2_predicted_dh170.json`): 14 FAIL, 16 OK (of them 5 whose regenerated file differs from the committed one, 4 existing build),
+and `identity_check`, which dh170's table does not list. Rows whose script changed since d7d54ccf (`export_lowD`, `export_dd`, `plot_lowD_limits`, `track_c`) and the rows that
+read the raw clone (`export_delta_all`, `export_delta_all_verify`, `plot_delta`, `plot_echo`, `identity_check`) may differ: a different verdict is reported as a change with its cause if known.
+`formula_all` failed in dh170's pass with a NameError (`pd` undefined in `main()` since 90eeef5c): predicted to fail again unless main changed it.
