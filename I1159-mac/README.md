@@ -23,3 +23,8 @@ eig, 24 calls; validated_int.py:281 qr, 2), 5046 downstream.
 - R round (stored inputs, no stand-ins): chart3, source certify_M2.py:614 solve (2 calls); diag1, source
   certify_M2.py:678 inv (1); fpm1, sources fixed_point.py:275 eig (6) and fixed_point_M.py:205 eig (5); d2check, the
   logs agree at every record.
+
+## Third Mac run (2026-12-03 08:05–08:08 UTC, commit 048e30db)
+
+`bash audit_1159_w.sh <raw>/I1159-mac MW`: the box run with LohnerM2.step's whole arb state hashed at each step and
+qr_pivot's raw arguments (`MW_box.dump.tsv`), exit 0. For the dh370 counterpart and the comparison see #1159.
