@@ -66,9 +66,9 @@ Pass 1 in the clean venv: 13 OK, 10 FAIL, 8 NOT RUN (the deferred rows), 2.4 min
 (`plot_physics`, `plot_delta`, `plot_lowD_limits`, `plot_lowD_logslope`, `export_delta_all`). `identity_check`, absent from dh170's table, is OK (2 s).
 
 The 14 FAIL rows and why (from each row's log):
-- **Command quoted without its directory or argument (9):** `rational_fit`, `plot_extrapolation`, `data_all` (`FileNotFoundError: scan_down_kc47.jsonl`: they run from `solver/data`), `plot_echo` (`raw` argument required),
-  `gamma_dd` and `modecount_test` (`IndexError`: a path argument), `gamma_m48_gap` and `track_c` (print their usage or description and exit 1), `cmp_ecker` and `lowD_formula` (need the Ecker data clone `ecc/`, which the README
-  does not name; 2 more, so 11 rows in this class).
+- **Command quoted without its directory or argument (8):** `rational_fit`, `plot_extrapolation`, `data_all` (`FileNotFoundError: scan_down_kc47.jsonl`: they run from `solver/data`), `plot_echo` (`raw` argument required),
+  `gamma_dd` and `modecount_test` (`IndexError`: a path argument), `gamma_m48_gap` and `track_c` (print their usage or description and exit 1).
+- **Needs the Ecker data clone `ecc/`, which the README does not name (2):** `cmp_ecker`, `lowD_formula` (`FileNotFoundError: ecc/...`).
 - **`formula_all`:** `NameError: name 'pd' is not defined` at `solver/formula_all.py:292` (`main()`): still present on main 5617cb05.
 - **`formula_cut`:** exit 1 on its check (1): 1236 points, largest |model - point| / sigma 521.30 at D 6.25 against the bar 3.5. Its checks (2) and (3) pass.
 - **`export_delta_all_verify`:** exit 1: 2438 of 2458 rows equal their sources, 20 do not (207 rows of `delta_fits.csv` rebuilt). The committed table differs from the rebuilt one.
