@@ -213,7 +213,7 @@ def cells_tok(g):
 row("git_clone_raw", "git clone https://github.com/nmoinvaz/choptuik-large-d-raw ../choptuik-large-d-raw",
     ["git", "clone", "https://github.com/nmoinvaz/choptuik-large-d-raw", "../choptuik-large-d-raw"],
     files=["../choptuik-large-d-raw/INDEX.md"],
-    pre=dict(rc=0, wall=281, note="run once in the setup from _i349/ by HTTPS (the repository is public): 4 min 41 s, 36879 files"))
+    pre=dict(rc=0, wall=473, note="run once in the setup (t5s, dh610, by HTTPS, 2026-12-03 01:12 to 01:20 UTC): 7 min 53 s, 65758 files, 9.1 GiB"))
 row("pip_install", "pip install .", ["pip", "install", "."], skip="build: no builds on this pass (coordinator)",
     need=["python3", "-c", "import rustkernel; print('rustkernel', rustkernel.available_backends())"])
 row("cargo_test", "cargo test --release", ["cargo", "test", "--release"], skip="cargo build: no builds on this pass (coordinator)")

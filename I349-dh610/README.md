@@ -151,3 +151,13 @@ Pass 1 in the clean venv: 4 OK, 3 FAIL, 2 NOT RUN (the two `check_numbers` rows 
   singularity"), and the clean plants pass (mu +0.5 and -1.0 to 1e-9). The README's claim (line 2015) is that Dlog Pade "returns an isolated planted square root", which holds; the exit code is the documented non-validation of the contaminated cases.
 - **`plot_dropoffs` FAIL as quoted** (a folder argument not quoted): fixed by e2066b21 (the default is `T76` in the raw clone beside the checkout). **`track_c_fold` FAIL as quoted** (the `run` subcommand not quoted): fixed by e12460b7 (`run` is the default).
   Rerun on a clean clone of the branch at e12460b7: both OK (`part5_fix/`; `track_c_fold` took 340 s, `plot_dropoffs` regenerates a figure that differs from the committed one by 5 lines). **After the fixes: 8 OK, 1 FAIL.**
+
+## Part 6: Reproduce, README lines 2181 to 2270 (11 rows). Written before the run
+
+Cap 2 h for the part (dh170: 47 min), row limit 1800 s. Pass 1 in the clean venv; pass 2 with `choptuik-large-d-967`'s interpreter (940 commits behind main, hpkernel; import only) for `reproduce_sh_hp`, `reproduce_sh_full_hp` and
+`test_bindings`. `git_clone_raw` is the setup's own clone, recorded in the script copy (7 min 53 s, 65758 files; dh170: 4 min 41 s, 36879 files). No builds: `pip_install`, `cargo_test`, `build_sh_main`, `hp_build_sh` NOT RUN.
+Predicted from dh170 (`part6_predicted_dh170.json`): 2 OK, 4 FAIL, 5 NOT RUN, after counting `git_clone_raw` OK and `hp_build_sh`'s import check.
+- `reproduce_sh` and `reproduce_sh_full` FAIL: 13 and 14 checks against the README's 14 and 15 (one needs the kernel, one fails on the held-out bar).
+- `reproduce_sh_hp`, `reproduce_sh_full_hp` FAIL on the held-out bar: `reproduce.py` has `hold = [d for d in Dc if d > 45]` with no upper limit, so the data now to D 67.77 gives 3.2e-12 against the README's <= 3e-12 (dh170's fix 1: cap at 61.03 gives 7.4e-13).
+  Main's `reproduce.py` still has that line.
+- `test_bindings`: NOT RUN (none of the 10 builds on this machine has rustkernel).
