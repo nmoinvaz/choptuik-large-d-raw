@@ -12,3 +12,4 @@ Stage 3 at F2: 28 of 56 steps as expected (13:31 UTC): jump_M5 exit 2 (lemma 6a(
 ## probes/ (#1159 review F3, at ce1f499f)
 
 `detla.py --selftest` (selftest_mm5.txt, SELFTEST PASS, 37 ok) and `flint_probe.py --matmul` (probe_matmul_mm5.txt), run from solver/proof of a worktree at ce1f499f, python-flint 0.9.0, FLINT 3.6.0, 2026-12-03 ~15:30 UTC. Windows output with CR removed.
+`flint_probe.py --matmul` at d59cdc77 (110 lines with the graded cases and the in-order control): probe_matmul110_mm5.txt.

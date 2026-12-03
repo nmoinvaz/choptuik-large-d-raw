@@ -30,3 +30,4 @@ Stage 3 at F2: 28 of 56 steps as expected (13:58 UTC): jump_M5 exit 2 and cover_
 ## probes/ (#1159 review F3, at ce1f499f)
 
 `detla.py --selftest` (selftest_win2.txt, SELFTEST PASS, 37 ok) and `flint_probe.py --matmul` (probe_matmul_win2.txt), run from solver/proof of a worktree at ce1f499f, python-flint 0.9.0, FLINT 3.6.0, 2026-12-03 ~15:30 UTC. Windows output with CR removed.
+`flint_probe.py --matmul` at d59cdc77 (110 lines with the graded cases and the in-order control): probe_matmul110_win2.txt.
