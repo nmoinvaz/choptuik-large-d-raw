@@ -13,3 +13,7 @@ Code: `hp/i1162/` on branch `wip/i1162` of choptuik-large-d.
 - `step1/`: layout (`layout.py`): the tables, the logs, the control, node 4's graph.
 - `step3/`: the held-out test (`hp/i1162/heldout.py` at f741901e): `heldout.csv` (block rows), `heldout_p1.csv` (p1 per
   harmonic), `heldout_control.csv` (check 4), `heldout.log`, `heldout.svg`.
+- `step4/`: the error translated into a far point's work (`hp/i1162/work.py`, `hindcast.py`, `step4_graph.py` at c5f6ca79):
+  `work_*.csv` and `work.log` (tail steps and seconds, start distances, the extrapolated start beside them),
+  `hindcast.csv` (one row per target D and block), `hindcast_law.csv` (c3 and the D 50000 test per block),
+  `hindcast_d100000.csv` (the D 100000 estimate), `hindcast.log`, `step4_blocks.svg`, `step4_law.svg`.
