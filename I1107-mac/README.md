@@ -212,3 +212,15 @@ quad-double, `qdarr.py`, matched at x_m2 = 0.453125) that ran on the Mac. The re
 
   At C5's registered geometry (x_h 0.6875, 6 and 6 steps; dh610's `c5f/dry_n39.txt` and `dry_n43.txt`) the tails are
   h 1.1e-9 and 3.6e-17 and o 4.4e-24 and 5.0e-28, above the bars 1e-25 and 1e-30.
+- `probe/` (`hp/i1107/step_probe.py`, code b000a097 in `code.txt`): C5's first Jacobian at amendment 15's seeds
+  (dh610's `c5f/jac_c5f_*/jac_00.npz`). `probe.svg` is drawn by `hp/i1107/plot_probe.py`, which writes
+  `hp/i1107/negn_probe.csv`; `c5_ends.svg` by `plot_c5.py` from `hp/i1107/negn_c5.csv`.
+  - `lam_n39.txt`, `lam_n43.txt`: max|F| at fractions 1e-10 to 1e-2 of the Newton step at C5's cut 1e-14. At n −39.3 it
+    falls as the linear model says up to 1e-9 and rises from 1e-8 on: by 2.4e-7 at 1e-7 and 2.6e-5 at 1e-6, as the
+    square of the fraction. At 1e-2 the residual overflows. At n −43.6 it falls up to 1e-4 and is 447× the start at
+    1e-2. So the Jacobian is right along the step, and the step is far longer than the region where the model holds.
+  - `lin_*_{none,rows,both}.txt`: the linear model's residual max|J dz + F| and the step's size by block for cuts
+    1e-2 to 1e-16, unscaled, rows equilibrated, or rows and columns. Unscaled, the directions with s ≥ 1e-10 s_max
+    leave 55% (n −39.3) and 105% (n −43.6) of max|F|. The cut 1e-14 leaves 1.5% and 0.4%, with steps of 99% and 31%
+    of M_h's size, 7.7% and 4.8% of Δ, and 7% and 45% of W.
+  - `old/`: the first n −39.3 probes, made with uncommitted code that printed less; the same numbers.

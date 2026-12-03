@@ -155,3 +155,21 @@ was registered.
 `qd/` continued (amendment 15): `run_c5f.sh` (code `qd/code15.txt`) waits for the seed march and, if it ended at
 e_stop, runs for the seeds nearest n −39.3 and −43.6 (`qd/c5f_seeds.txt`): `homotopy --dry` (`qd/c5f/dry_*.txt`),
 C5 (`qd/c5f_*.log`, bar 1.3e-6 and 3.5e-7), its control (series moved by 1e-5), and C4 with its control (`qd/c4f/`).
+
+Amendment 15's results. The seed march (code a95fdab0) ended at e_stop, exit 0 at 07:06 UTC (`pin.csv`):
+
+| point | n | double-double max\|F\| | n_null | Δ's gain rDF |
+|---|---|---|---|---|
+| `pin_0000` | −55.9 | 9.5e-23 | 12 | 2.1e-19 |
+| `pin_0001` | −48.9 | 1.7e-18 | 12 | 6.7e-17 |
+| `pin_0002` | −43.6 | 5.0e-16 | 10 | 2.2e-14 |
+| `pin_0003` | −39.3 | 6.4e-14 | 8 | 2.6e-12 |
+| `pin_0004` | −39.2 | 7.2e-14 | 8 | 2.7e-12 |
+
+C5 (code 413f4cf5) took `pin_0003` and `pin_0002`. Their mixed max|F| (`qd/c5f/dry_*.txt`) grows from 7.8e-11 and
+1.6e-12 at x_m2 = 0.25 to 0.257 and 0.0485 at 0.453125. Each solve formed one Jacobian (759 and 776 s). No fraction of
+its step from 1 to 1/64, nor the full step with four corrections, lowered max|F|, and both ended with exit 1 at 07:23
+(`qd/c5f_n39.log`, `qd/c5f_n43.log`, `qd/c5f/jac_c5f_*/`). The controls ran on the unchanged starts and failed (exit 1),
+as any check of a state that is not a root does, so here they test nothing. C4 did not run. At this geometry the tails
+are h 1.1e-9 and 3.6e-17 and o 4.4e-24 and 5.0e-28, above the bars 1e-25 and 1e-30. The probe of the step is in
+`I1107-mac/step3/qd/probe/`.
