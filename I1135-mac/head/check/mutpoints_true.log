@@ -1,0 +1,22 @@
+t ω 1 = 4.260710, c2 ω 3 = 42.6799, |ΔR_0| = 8.577219e-02, |ΔR_1| = 1.053226e-02 at ν = 3, sh = −2
+FAIL dR_zero_le       at w = ω, ν = 3, μ = 1, p = 1, P = 1: 8.577219e+01 against 3.292942e+01 -> false
+FAIL sum_dR_le        at w = ω, ν = 3, μ = 1, p = 1, P = 1, n = 0: 8.577219e+01 against 3.292942e+01 -> false
+FAIL dR_succ_le       at w = ω, ν = 3, μ = 1, p = 1, P = 1, n = 0: 1.053226e+04 against 8.595814e+02 -> false
+FAIL Hmu_le_Gq        at sh = 0, ν = 5, P = 1 (reversed: Gq ≤ Hmu): 5.552973e+03 against 4.364374e-01 -> false
+FAIL head_minus_far   at ν = 21 (L⁻ᵛ in place of Lᵛ): 3.921519e-02 against 2.135257e-09 -> false
+FAIL head_zero_far    at ν = 19 (L⁻ᵛ in place of Lᵛ): 4.119161e-01 against 4.969769e-08 -> false
+FAIL head_plus_far    at ν = 31 (L⁻ᵛ in place of Lᵛ): 1.362835e+01 against 4.079535e-10 -> false
+FAIL head_zero_L      at ν = 3 (a tenth): 5.350967e-01 against 5.350969e-02 -> false
+FAIL head_plus_L      at ν = 3 (a tenth): 3.008797e+01 against 3.008817e+00 -> false
+FAIL head_zero_le     at ν = 3 (a tenth): 5.350967e-01 against 5.350969e-02 -> false
+FAIL head_plus_le     at ν = 3 (a tenth): 3.008797e+01 against 3.008817e+00 -> false
+FAIL head_minus_le    at ν = 3 (a tenth): 1.001856e-01 against 1.001908e-02 -> false
+FAIL whole_minus_le   at ν = 3, T at its bound, Hmu ≥ 0 dropped: 9.483067e+00 against 9.583310e-01 -> false
+FAIL whole_zero_le    at ν = 3, T at its bound, Hmu ≥ 0 dropped: 1.895783e+01 against 1.949322e+00 -> false
+FAIL whole_plus_le    at ν = 3, T at its bound, Hmu ≥ 0 dropped: 1.588703e+06 against 1.588788e+05 -> false
+FAIL whole_of_L       at ν = 1, Λh = Λw = 1, C = 0, T = 0, H = 3 at 1: 3.000000e+00 against 2.087569e+00 -> false
+FAIL L_le_exp         at Λ = 1, ν = 1 (0.735): 2.087569e+00 against 2.085482e+00 -> false
+FAIL chk_le/chk_sound at ν = 3, sh = −2 (half): 1.001856e-01 against 5.009540e-02 -> false
+FAIL above_sound      at ν = 3, sh = −2, 1/10 · 2 < H: 2.000000e-01 against 1.001856e-01 -> false
+L³ = 9.097503, e^2.208 = 9.097503
+19 failures

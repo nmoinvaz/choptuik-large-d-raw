@@ -1,0 +1,568 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zy.lean:42:52: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b ≥ -1
+  b + c ≥ -1
+where
+ b := ↑(n - i)
+ c := ↑(i - 1)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zy.lean:86:13: error: unsolved goals
+w : ℝ
+hw0 : 0 ≤ w
+hw : w ^ 2 ≤ 20
+u v z : ℕ → ℂ
+ku kv kz Λ lr : ℝ
+hku : 0 ≤ ku
+hkv : 0 ≤ kv
+hkz : 0 ≤ kz
+hlr : |lr| ≤ Λ
+hΛ : 0 ≤ Λ
+n : ℕ
+hj : 1 ≤ n + 1
+hu : ∀ l < n + 1, ‖u l‖ ≤ ku * t w l
+hv : ∀ l < n + 1, ‖v l‖ ≤ kv * t w l
+hz : ∀ l < n + 1, ‖z l‖ ≤ kz * t w l
+hJ : 1 ≤ ↑(n + 1)
+hB : 0 ≤ 2 * ↑(n + 1) - 1 + Λ * w
+C : ℝ := ku * kv * kz * ((2 + t w 1) / 8) * (2 * ↑(n + 1) - 1 + Λ * w)
+hC : C = ku * kv * kz * ((2 + t w 1) / 8) * (2 * ↑(n + 1) - 1 + Λ * w)
+hC0 : 0 ≤ C
+hterm :
+  ∀ i ∈ Icc 1 (n + 1),
+    ‖lapG u v i * ((2 * ↑(n + 1 - i) + 1 + ↑lr * ↑w * I) * z (n + 1 - i))‖ ≤ C * (t w (i - 1) * t w (n + 1 - i))
+hl : ∑ i ∈ range (n + 1), t w i * t w (n - i) ≤ (2 + t w 1) * t w n
+⊢ ku * kv * kz * t w 1 * ↑(1 + n) * t w n + ku * kv * kz * t w 1 * Λ * w * t w n * (1 / 2) +
+                  ku * kv * kz * t w 1 * t w n * (-1 / 2) +
+                ku * kv * kz * t w 1 ^ 2 * ↑(1 + n) * t w n * (1 / 4) +
+              ku * kv * kz * t w 1 ^ 2 * Λ * w * t w n * (1 / 8) +
+            ku * kv * kz * t w 1 ^ 2 * t w n * (-1 / 8) +
+          ku * kv * kz * ↑(1 + n) * t w n +
+        ku * kv * kz * Λ * w * t w n * (1 / 2) +
+      ku * kv * kz * t w n * (-1 / 2) =
+    ku * kv * kz * t w 1 * ↑(1 + n) * t w n + ku * kv * kz * t w 1 * Λ * w * t w n * (1 / 2) -
+                  ku * kv * kz * t w 1 * t w n +
+                ku * kv * kz * t w 1 ^ 2 * ↑(1 + n) * t w n * (1 / 4) +
+              ku * kv * kz * t w 1 ^ 2 * Λ * w * t w n * (1 / 8) +
+            ku * kv * kz * t w 1 ^ 2 * t w n * (-1 / 4) +
+          ku * kv * kz * ↑(1 + n) * t w n +
+        ku * kv * kz * Λ * w * t w n * (1 / 2) -
+      ku * kv * kz * t w n
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zy.lean:116:13: error: unsolved goals
+w : ℝ
+hw : w ^ 2 ≤ 20
+u v z : ℕ → ℂ
+ku kv kz : ℝ
+j : ℕ
+hu : ∀ l ≤ j, ‖u l‖ ≤ ku * t w l
+hv : ∀ l ≤ j, ‖v l‖ ≤ kv * t w l
+hz : ∀ l ≤ j, ‖z l‖ ≤ kz * t w l
+hku : 0 ≤ ku
+hkv : 0 ≤ kv
+hkz : 0 ≤ kz
+C : ℝ := ku * kv * kz * ((2 + t w 1) / 8)
+hC : C = ku * kv * kz * ((2 + t w 1) / 8)
+hC0 : 0 ≤ C
+hterm : ∀ i ∈ Icc 1 (j + 1), ‖lapG u v i * z (j + 1 - i)‖ ≤ C * (t w (i - 1) * t w (j + 1 - i))
+hl : ∑ i ∈ range (j + 1), t w i * t w (j - i) ≤ (2 + t w 1) * t w j
+⊢ ku * kv * kz * t w 1 * t w j * (1 / 2) + ku * kv * kz * t w 1 ^ 2 * t w j * (1 / 8) + ku * kv * kz * t w j * (1 / 2) =
+    ku * kv * kz * t w 1 * t w j * (1 / 16) + ku * kv * kz * t w 1 ^ 2 * t w j * (1 / 64) +
+      ku * kv * kz * t w j * (1 / 16)
+review/MustFail1135zy.lean:122:59: error: typeclass instance problem is stuck
+  AddCommMonoid ?m.103
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddCommMonoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail1135zy.lean:134:98: error: unsolved goals
+nu mu : ℝ
+p : ℂ
+f : Fin 3 → Fin 3 → Fin 3 → ℂ
+B : ℝ
+hf : ∀ τ ∈ trip nu mu, ‖f τ.1 τ.2.1 τ.2.2‖ ≤ B
+⊢ ↑(#(trip nu mu)) * B ≤ ↑(#(trip nu mu)) * B / 2
+review/MustFail1135zy.lean:157:2: error: Type mismatch
+  h
+has type
+  ‖∑ i ∈ Icc 1 j,
+        lapG (X w mu p τ.1) (X w mu p τ.2.1) i *
+          ((2 * ↑(j - i) + 1 + ↑(lab mu τ.2.2) * ↑w * I) * X w mu p τ.2.2 (j - i))‖ ≤
+    K * ((2 + t w 1) ^ 2 / 8) * (2 * ↑j - 1 + (nu + 2) * w) * t w (j - 1)
+but is expected to have type
+  ‖∑ i ∈ Icc 1 j,
+        lapG (X w mu p τ.1) (X w mu p τ.2.1) i *
+          ((2 * ↑(j - i) + 1 + ↑(lab mu τ.2.2) * ↑w * I) * X w mu p τ.2.2 (j - i))‖ ≤
+    K * ((2 + t w 1) ^ 2 / 8) * (2 * ↑j - 2 + (nu + 2) * w) * t w (j - 1)
+review/MustFail1135zy.lean:175:2: error: Type mismatch
+  h
+has type
+  ‖∑ i ∈ Icc 1 (j + 1), lapG (X w mu p τ.1) (X w mu p τ.2.1) i * X w mu p τ.2.2 (j + 1 - i)‖ ≤
+    K * ((2 + t w 1) ^ 2 / 8) * t w j
+but is expected to have type
+  ‖∑ i ∈ Icc 1 (j + 1), lapG (X w mu p τ.1) (X w mu p τ.2.1) i * X w mu p τ.2.2 (j + 1 - i)‖ ≤
+    K * ((2 + t w 1) ^ 2 / 64) * t w j
+review/MustFail1135zy.lean:178:93: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+M : Inputs ι
+w nu : ℝ
+⊢ 0 = 1
+review/MustFail1135zy.lean:182:80: error: unsolved goals
+case «0»
+p : ℂ
+hp : ‖p‖ ≤ 1
+⊢ False
+
+case «1»
+p : ℂ
+hp : ‖p‖ ≤ 1
+⊢ False
+
+case «2»
+p : ℂ
+hp : ‖p‖ ≤ 1
+⊢ ‖p‖ < 1
+review/MustFail1135zy.lean:183:29: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [amp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zy.lean:186:116: error: unsolved goals
+case calc.step
+f : Fin 3 → Fin 3 → ℂ
+B : ℝ
+h : ∀ (a b : Fin 3), ‖f a b‖ ≤ B
+⊢ 9 * B ≤ 8 * B
+review/MustFail1135zy.lean:202:17: error: unsolved goals
+nu mu : ℝ
+p : ℂ
+hp : ‖p‖ ≤ 1
+r : Fin 3
+h :
+  ‖∑ a,
+        ∑ b,
+          if
+              (M3 mu p).ok ((M3 mu p).g a + (M3 mu p).g b + (M3 mu p).g r) = true ∧
+                (M3 mu p).lam a + (M3 mu p).lam b = nu - (M3 mu p).lam r then
+            (M3 mu p).d a * (M3 mu p).d b / 4
+          else 0‖ ≤
+    9 * (1 / 4)
+⊢ False
+review/MustFail1135zy.lean:216:4: error: linarith failed to find a contradiction
+case neg
+w nu mu : ℝ
+hw : 0 < w
+p : ℂ
+hp : ‖p‖ ≤ 1
+r : Fin 3
+hgap : (M3 mu p).lam r ≠ nu → 1 ≤ |nu - (M3 mu p).lam r|
+hF : ‖(M3 mu p).F2 nu r‖ ≤ 9 / 4
+h : ¬nu - (M3 mu p).lam r = 0
+hg : 1 ≤ |nu - (M3 mu p).lam r|
+hn : ‖I * (↑nu - ↑((M3 mu p).lam r)) * ↑w‖ = |nu - (M3 mu p).lam r| * w
+a✝ : 1 * (|nu - (M3 mu p).lam r| * w) < ‖(M3 mu p).F2 nu r‖ * (4 * w)
+⊢ False
+failed
+review/MustFail1135zy.lean:223:4: error: 'show' tactic failed, pattern
+  1 ≤ |nu - 1|
+is not definitionally equal to target
+  2 ≤ |nu - (M3 mu p).lam ((fun i => i) ⟨0, ⋯⟩)|
+review/MustFail1135zy.lean:224:4: error: 'show' tactic failed, pattern
+  1 ≤ |nu - -1|
+is not definitionally equal to target
+  2 ≤ |nu - (M3 mu p).lam ((fun i => i) ⟨1, ⋯⟩)|
+review/MustFail1135zy.lean:225:4: error: Type mismatch
+  hgap h
+has type
+  1 ≤ |nu - mu|
+but is expected to have type
+  2 ≤ |nu - (M3 mu p).lam ((fun i => i) ⟨2, ⋯⟩)|
+review/MustFail1135zy.lean:228:106: error: unsolved goals
+d : ℂ
+w lam nu : ℝ
+l : ℕ
+⊢ d * (T w lam l / T w nu l) = 2 * d * (T w lam l / T w nu l)
+review/MustFail1135zy.lean:236:4: error: Type mismatch
+  LE.le.trans
+    (B2_le_one w nu nu
+      (Eq.mpr (id (congrArg (LE.le |nu|) hn))
+        (le_of_not_gt fun a =>
+          Mathlib.Tactic.Linarith.lt_irrefl
+            (Eq.mp
+              (congrArg (fun _a => _a < 0)
+                (Mathlib.Tactic.Ring.of_eq
+                  (Mathlib.Tactic.Ring.Common.add_congr
+                    (Mathlib.Tactic.Ring.Common.sub_congr
+                      (Mathlib.Tactic.Ring.Common.atom_pf |nu| rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => |nu| ^ Nat.rawCast 1 * Nat.rawCast 1 = |nu| ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (|nu| ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.atom_pf nu rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => nu ^ Nat.rawCast 1 * Nat.rawCast 1 = nu ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (nu ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.sub_pf
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Tactic.Ring.Common.neg_mul nu (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                (Eq.refl (Int.negOfNat 1)))))
+                          Mathlib.Tactic.Ring.Common.neg_zero)
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_lt (|nu| ^ Nat.rawCast 1 * Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                            (nu ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+                    (Mathlib.Tactic.Ring.Common.sub_congr
+                      (Mathlib.Tactic.Ring.Common.atom_pf nu rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => nu ^ Nat.rawCast 1 * Nat.rawCast 1 = nu ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (nu ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.atom_pf |nu| rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => |nu| ^ Nat.rawCast 1 * Nat.rawCast 1 = |nu| ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (|nu| ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.sub_pf
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Tactic.Ring.Common.neg_mul |nu| (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                (Eq.refl (Int.negOfNat 1)))))
+                          Mathlib.Tactic.Ring.Common.neg_zero)
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_gt (|nu| ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast)
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (nu ^ Nat.rawCast 1 * Nat.rawCast 1 + 0)))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                      (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero |nu| (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_isNat
+                          (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                            (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                        (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero nu (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_isNat
+                            (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                              (Eq.refl (Int.ofNat 0)))))
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0))))
+                  (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+              (Mathlib.Tactic.Linarith.lt_of_eq_of_lt (sub_eq_zero_of_eq hn)
+                (Mathlib.Tactic.Linarith.sub_neg_of_lt a)))))
+      l)
+    hP1
+has type
+  ‖rho w nu nu l‖ ≤ P
+but is expected to have type
+  ‖rho w (lab mu ((fun i => i) ⟨0, ⋯⟩)) nu l‖ < P
+review/MustFail1135zy.lean:237:4: error: Type mismatch
+  LE.le.trans
+    (B2_le_one w nu nu
+      (Eq.mpr (id (congrArg (LE.le |nu|) hn))
+        (le_of_not_gt fun a =>
+          Mathlib.Tactic.Linarith.lt_irrefl
+            (Eq.mp
+              (congrArg (fun _a => _a < 0)
+                (Mathlib.Tactic.Ring.of_eq
+                  (Mathlib.Tactic.Ring.Common.add_congr
+                    (Mathlib.Tactic.Ring.Common.sub_congr
+                      (Mathlib.Tactic.Ring.Common.atom_pf |nu| rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => |nu| ^ Nat.rawCast 1 * Nat.rawCast 1 = |nu| ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (|nu| ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.atom_pf nu rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => nu ^ Nat.rawCast 1 * Nat.rawCast 1 = nu ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (nu ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.sub_pf
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Tactic.Ring.Common.neg_mul nu (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                (Eq.refl (Int.negOfNat 1)))))
+                          Mathlib.Tactic.Ring.Common.neg_zero)
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_lt (|nu| ^ Nat.rawCast 1 * Nat.rawCast 1)
+                          (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                            (nu ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+                    (Mathlib.Tactic.Ring.Common.sub_congr
+                      (Mathlib.Tactic.Ring.Common.atom_pf nu rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => nu ^ Nat.rawCast 1 * Nat.rawCast 1 = nu ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (nu ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.atom_pf |nu| rfl
+                        (Eq.mpr
+                          (id
+                            (congrArg (fun _a => |nu| ^ Nat.rawCast 1 * Nat.rawCast 1 = |nu| ^ Nat.rawCast 1 * _a)
+                              (Eq.symm rfl)))
+                          (Eq.refl (|nu| ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                      (Mathlib.Tactic.Ring.Common.sub_pf
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Tactic.Ring.Common.neg_mul |nu| (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                              (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                (Eq.refl (Int.negOfNat 1)))))
+                          Mathlib.Tactic.Ring.Common.neg_zero)
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_gt (|nu| ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast)
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_zero (nu ^ Nat.rawCast 1 * Nat.rawCast 1 + 0)))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                      (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero |nu| (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_isNat
+                          (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                            (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                        (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero nu (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_isNat
+                            (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                              (Eq.refl (Int.ofNat 0)))))
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0))))
+                  (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+              (Mathlib.Tactic.Linarith.lt_of_eq_of_lt (sub_eq_zero_of_eq hn)
+                (Mathlib.Tactic.Linarith.sub_neg_of_lt a)))))
+      l)
+    hP1
+has type
+  ‖rho w nu nu l‖ ≤ P
+but is expected to have type
+  ‖rho w (lab mu ((fun i => i) ⟨1, ⋯⟩)) nu l‖ < P
+review/MustFail1135zy.lean:238:4: error: Type mismatch
+  hP l hl
+has type
+  ‖rho w mu nu l‖ ≤ P
+but is expected to have type
+  ‖rho w (lab mu ((fun i => i) ⟨2, ⋯⟩)) nu l‖ < P
+review/MustFail1135zy.lean:236:38: warning: This simp argument is unused:
+  lab
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zy.lean:237:38: warning: This simp argument is unused:
+  lab
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zy.lean:245:18: error: Application type mismatch: The argument
+  hb
+has type
+  0 < b
+but is expected to have type
+  0 < 2 * b
+in the application
+  inv_anti₀ hb
+review/MustFail1135zy.lean:260:2: error: unsolved goals
+case pos.calc.step
+w nu mu P : ℝ
+hw : 0 < w
+hnu : 3 ≤ nu
+p : ℂ
+hp : ‖p‖ ≤ 1
+hP1 : 1 ≤ P
+hgap : mu ≠ nu → 1 ≤ |nu - mu|
+j : ℕ
+hP : ∀ l ≤ j + 1, ‖rho w mu nu l‖ ≤ P
+r : Fin 3
+hF : ‖(M3 mu p).F2 nu r‖ ≤ 9 / 4
+hd : ‖(M3 mu p).d r‖ ≤ 1
+hρ : ∀ l ≤ j + 1, ‖rho w ((M3 mu p).lam r) nu l‖ ≤ P
+h : (M3 mu p).lam r = nu
+hE : E (M3 mu p) w nu r = 0
+hνw : 0 < nu * w
+ha : ‖(↑j + alpha w nu)⁻¹‖ ≤ 2 / (nu * w)
+hb : ‖(↑j + beta w nu)⁻¹‖ ≤ 2 / (nu * w)
+⊢ 9 * P / (2 * w) ≤ 9 * P / (2 * w * w)
+review/MustFail1135zy.lean:280:2: error: unsolved goals
+case neg.calc.step
+w nu mu P : ℝ
+hw : 0 < w
+hnu : 3 ≤ nu
+p : ℂ
+hp : ‖p‖ ≤ 1
+hP1 : 1 ≤ P
+hgap : mu ≠ nu → 1 ≤ |nu - mu|
+j : ℕ
+hP : ∀ l ≤ j + 1, ‖rho w mu nu l‖ ≤ P
+r : Fin 3
+hF : ‖(M3 mu p).F2 nu r‖ ≤ 9 / 4
+hd : ‖(M3 mu p).d r‖ ≤ 1
+hρ : ∀ l ≤ j + 1, ‖rho w ((M3 mu p).lam r) nu l‖ ≤ P
+h : ¬(M3 mu p).lam r = nu
+hE : ‖E (M3 mu p) w nu r‖ ≤ 9 / (4 * w)
+h9 : 0 ≤ 9 / (4 * w)
+⊢ 9 * P / (2 * w) ≤ 9 * P / (2 * w * w)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135zy.lean:301:103: error: unsolved goals
+w nu mu P : ℝ
+hw : 0 < w
+hnu : 3 ≤ nu
+p : ℂ
+hp : ‖p‖ ≤ 1
+hP1 : 1 ≤ P
+hgap : mu ≠ nu → 1 ≤ |nu - mu|
+j : ℕ
+hP : ∀ l ≤ j + 1, ‖rho w mu nu l‖ ≤ P
+⊢ P * w⁻¹ * (27 / 2) = P * w⁻¹ ^ 2 * (27 / 2)
+review/MustFail1135zy.lean:307:94: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
+review/MustFail1135zy.lean:311:49: error: unsolved goals
+case hab
+w nu j : ℝ
+hw : 0 ≤ w
+hnu : 0 ≤ nu
+hj : 0 ≤ j
+hn : ‖2 * ↑j + 2 + ↑nu * ↑w * I‖ ≤ 2 * j + 2 + nu * w
+hd : ‖4 * (↑j + 1)‖ = 4 * (j + 1)
+⊢ ‖2 * ↑j + 2 + ↑nu * ↑w * I‖ ≤ 2 * j + 2
+review/MustFail1135zy.lean:366:2: error: linarith failed to find a contradiction
+w nu : ℝ
+hw : 0 ≤ w
+hnu : 0 ≤ nu
+n : ℕ
+c : ℝ
+hn0 : 0 ≤ ↑n
+hc2 : 0 ≤ c2 w nu
+htn : 0 < t w n
+ht2 : t w (n + 2) = t w n * r w n * r w (n + 1)
+ht1 : t w (n + 1) = t w n * r w n
+x : ℝ := ↑n + 1 / 2
+hc : c ≤ (2 * (x + 1 / 2) + 2 + nu * w) / (4 * (x + 1 / 2 + 1))
+hr0 : x ≤ r w n
+hr1 : x + 1 ≤ r w (n + 1)
+hj : ↑(n + 1) = x + 1 / 2
+hx : x = ↑n + 1 / 2
+hx0 : 1 / 2 ≤ x
+hB0 : 0 ≤ 2 * x + (nu + 2) * w
+hcb : c * (2 * (x + 1 / 2) - 1 + (nu + 2) * w) ≤ x + c2 w nu
+hr0' : 0 < r w n
+hr1' : 0 < r w (n + 1)
+e :
+  (c * (2 * (x + 1 / 2) - 1 + (nu + 2) * w) * t w n + t w (n + 1)) / t w (n + 2) =
+    c * (2 * (x + 1 / 2) - 1 + (nu + 2) * w) / (r w n * r w (n + 1)) + 1 / r w (n + 1)
+h1 : c * (2 * (x + 1 / 2) - 1 + (nu + 2) * w) / (r w n * r w (n + 1)) ≤ (x + c2 w nu) / (x * (x + 1))
+h2 : 1 / r w (n + 1) ≤ 1 / (x + 1)
+key : (x + c2 w nu) / (x * (x + 1)) + 1 / (x + 1) = 2 / (x + 1) + c2 w nu * (1 / x - 1 / (x + 1))
+h3 : 2 / (x + 1) ≤ 4 / 3
+a✝ :
+  5 / 4 + c2 w nu * (1 / x - 1 / (x + 1)) <
+    c * (2 * (x + 1 / 2) - 1 + (nu + 2) * w) / (r w n * r w (n + 1)) + 1 / r w (n + 1)
+⊢ False
+failed
+review/MustFail1135zy.lean:386:2: error: Type mismatch
+  LE.le.trans
+    (norm_add_le ?m.350
+      (∑ r,
+        (E (M3 mu p) w nu r * Xf ((M3 mu p).d r) w ((M3 mu p).lam r) (n + 1 + 1) / T w nu (n + 1 + 1) -
+            E (M3 mu p) w nu r * Xf ((M3 mu p).d r) w ((M3 mu p).lam r) (n + 1) / T w nu (n + 1) +
+          if (M3 mu p).lam r = nu then
+            (M3 mu p).F2 nu r / 2 * (M3 mu p).d r * ((↑(n + 1) + alpha w nu)⁻¹ + (↑(n + 1) + beta w nu)⁻¹)
+          else 0)))
+    (add_le_add ?m.366 hD)
+has type
+  ‖?m.350 +
+        ∑ r,
+          (E (M3 mu p) w nu r * Xf ((M3 mu p).d r) w ((M3 mu p).lam r) (n + 1 + 1) / T w nu (n + 1 + 1) -
+              E (M3 mu p) w nu r * Xf ((M3 mu p).d r) w ((M3 mu p).lam r) (n + 1) / T w nu (n + 1) +
+            if (M3 mu p).lam r = nu then
+              (M3 mu p).F2 nu r / 2 * (M3 mu p).d r * ((↑(n + 1) + alpha w nu)⁻¹ + (↑(n + 1) + beta w nu)⁻¹)
+            else 0)‖ ≤
+    ?m.359 + 27 * P / (2 * w)
+but is expected to have type
+  1000000 *
+      ‖-(cj w nu ↑(n + 1) * Ss (M3 mu p) w nu (n + 1) + Sd (M3 mu p) w nu (n + 1)) / T w nu (n + 1 + 1) +
+          ∑ r,
+            (E (M3 mu p) w nu r * Xf ((M3 mu p).d r) w ((M3 mu p).lam r) (n + 1 + 1) / T w nu (n + 1 + 1) -
+                E (M3 mu p) w nu r * Xf ((M3 mu p).d r) w ((M3 mu p).lam r) (n + 1) / T w nu (n + 1) +
+              if (M3 mu p).lam r = nu then
+                (M3 mu p).F2 nu r / 2 * (M3 mu p).d r * ((↑(n + 1) + alpha w nu)⁻¹ + (↑(n + 1) + beta w nu)⁻¹)
+              else 0)‖ ≤
+    ↑(#(trip nu mu)) * P * ((2 + t w 1) ^ 2 / 8) * (4 / 3 + c2 w nu * (1 / (↑n + 1 / 2) - 1 / (↑n + 1 / 2 + 1))) +
+      27 * P / (2 * w)
+review/MustFail1135zy.lean:425:2: error: Type mismatch
+  LE.le.trans
+    (norm_add_le ?m.259
+      (∑ r,
+        (E (M3 mu p) w nu r * Xf ((M3 mu p).d r) w ((M3 mu p).lam r) (0 + 1) / T w nu (0 + 1) -
+            E (M3 mu p) w nu r * Xf ((M3 mu p).d r) w ((M3 mu p).lam r) 0 / T w nu 0 +
+          if (M3 mu p).lam r = nu then
+            (M3 mu p).F2 nu r / 2 * (M3 mu p).d r * ((↑0 + alpha w nu)⁻¹ + (↑0 + beta w nu)⁻¹)
+          else 0)))
+    (add_le_add ?m.275 hD)
+has type
+  ‖?m.259 +
+        ∑ r,
+          (E (M3 mu p) w nu r * Xf ((M3 mu p).d r) w ((M3 mu p).lam r) (0 + 1) / T w nu (0 + 1) -
+              E (M3 mu p) w nu r * Xf ((M3 mu p).d r) w ((M3 mu p).lam r) 0 / T w nu 0 +
+            if (M3 mu p).lam r = nu then
+              (M3 mu p).F2 nu r / 2 * (M3 mu p).d r * ((↑0 + alpha w nu)⁻¹ + (↑0 + beta w nu)⁻¹)
+            else 0)‖ ≤
+    ?m.268 + 27 * P / (2 * w)
+but is expected to have type
+  1000 *
+      ‖-Sd (M3 mu p) w nu 0 / T w nu (0 + 1) +
+          ∑ r,
+            (E (M3 mu p) w nu r * Xf ((M3 mu p).d r) w ((M3 mu p).lam r) (0 + 1) / T w nu (0 + 1) -
+                E (M3 mu p) w nu r * Xf ((M3 mu p).d r) w ((M3 mu p).lam r) 0 / T w nu 0 +
+              if (M3 mu p).lam r = nu then
+                (M3 mu p).F2 nu r / 2 * (M3 mu p).d r * ((↑0 + alpha w nu)⁻¹ + (↑0 + beta w nu)⁻¹)
+              else 0)‖ ≤
+    ↑(#(trip nu mu)) * P * ((2 + t w 1) ^ 2 / 8) * 2 + 27 * P / (2 * w)
+review/MustFail1135zy.lean:450:4: error: Type mismatch
+  LE.le.trans (dR_zero_le w hw hw2 p hp hnu hgap hP1 fun l x => hP l) (le_of_eq ?m.229)
+has type
+  ‖dR (M3 mu p) w nu 0‖ ≤ ?m.228
+but is expected to have type
+  1000 * ‖dR (M3 mu p) w nu 0‖ ≤
+    ↑(#(trip nu mu)) * P * ((2 + t w 1) ^ 2 / 8) * (2 + 4 * ↑0 / 3 + c2 w nu * (2 - 1 / (↑0 + 1 / 2))) +
+      (↑0 + 1) * (27 * P / (2 * w))
+review/MustFail1135zy.lean:454:4: error: Type mismatch
+  LE.le.trans (add_le_add ih (dR_succ_le w hw hw2 p hp hnu hmu hgap hP1 fun l x => hP l)) (le_of_eq ?m.262)
+has type
+  1000 * ∑ j ∈ range (n + 1), ‖dR (M3 mu p) w nu j‖ + ‖dR (M3 mu p) w nu (?m.250 + 1)‖ ≤ ?m.261
+but is expected to have type
+  1000 * (∑ x ∈ range (n + 1), ‖dR (M3 mu p) w nu x‖ + ‖dR (M3 mu p) w nu (n + 1)‖) ≤
+    ↑(#(trip nu mu)) * P * ((2 + t w 1) ^ 2 / 8) * (2 + 4 * ↑(n + 1) / 3 + c2 w nu * (2 - 1 / (↑(n + 1) + 1 / 2))) +
+      (↑(n + 1) + 1) * (27 * P / (2 * w))

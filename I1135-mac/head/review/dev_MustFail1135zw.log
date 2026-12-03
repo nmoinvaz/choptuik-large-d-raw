@@ -1,0 +1,355 @@
+scratch1135/head/review/dev_MustFail1135zw.lean:25:3: error: Application type mismatch: The argument
+  LE.le.trans hm h.left
+has type
+  m ≤ L.length
+but is expected to have type
+  m + 1 ≤ L.length
+in the application
+  And.intro (LE.le.trans hm h.left)
+scratch1135/head/review/dev_MustFail1135zw.lean:25:39: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 0
+  b ≥ 0
+  b - c ≥ 0
+  b - d ≤ 0
+where
+ b := ↑n
+ c := ↑m
+ d := ↑k
+scratch1135/head/review/dev_MustFail1135zw.lean:30:3: error: Application type mismatch: The argument
+  h.left
+has type
+  n ≤ L.length
+but is expected to have type
+  n + 1 ≤ L.length
+in the application
+  And.intro h.left
+scratch1135/head/review/dev_MustFail1135zw.lean:30:46: error: Application type mismatch: The argument
+  hk
+has type
+  k < n + 1
+but is expected to have type
+  k < n
+in the application
+  h.right k hk
+scratch1135/head/review/dev_MustFail1135zw.lean:35:18: error: Tactic `rfl` failed: The left-hand side
+  v3 f ((fun i => i) ⟨1, ⋯⟩)
+is not definitionally equal to the right-hand side
+  f 0
+
+case «1»
+α : Type
+f : Fin 3 → α
+⊢ v3 f ((fun i => i) ⟨1, ⋯⟩) = f 0
+scratch1135/head/review/dev_MustFail1135zw.lean:35:18: error: Tactic `rfl` failed: The left-hand side
+  v3 f ((fun i => i) ⟨2, ⋯⟩)
+is not definitionally equal to the right-hand side
+  f 0
+
+case «2»
+α : Type
+f : Fin 3 → α
+⊢ v3 f ((fun i => i) ⟨2, ⋯⟩) = f 0
+scratch1135/head/review/dev_MustFail1135zw.lean:40:19: error: unsolved goals
+f : ℕ → Cb → Cb
+k : ℕ
+x : Cb
+n : ℕ
+⊢ n + 1 + 1 = n + 1
+scratch1135/head/review/dev_MustFail1135zw.lean:39:2: error: Type mismatch
+  rfl
+has type
+  ?m.11 = ?m.11
+but is expected to have type
+  (orbit f x✝¹ x✝ 0).length = 0
+scratch1135/head/review/dev_MustFail1135zw.lean:48:4: error: Type mismatch
+  hx
+has type
+  Cb.mem (v k) x
+but is expected to have type
+  Cb.mem (v (k + 0 + 1)) (g (orbit f k x 0) 0)
+scratch1135/head/review/dev_MustFail1135zw.lean:51:6: error: Type mismatch
+  hx
+has type
+  Cb.mem (v k) x
+but is expected to have type
+  Cb.mem (v (k + 0 + 1)) (g (orbit f k x (n + 1)) 0)
+scratch1135/head/review/dev_MustFail1135zw.lean:55:6: error: Type mismatch
+  h
+has type
+  Cb.mem (v (k + 1 + i)) (g (orbit f (k + 1) (f k x) n) i)
+but is expected to have type
+  Cb.mem (v (k + 1 + i + 1)) (g (orbit f k x (n + 1)) (i + 1))
+scratch1135/head/review/dev_MustFail1135zw.lean:58:80: error: Tactic `rfl` failed: The left-hand side
+  dot [] []
+is not definitionally equal to the right-hand side
+  Cb.ofInt 1 0
+
+case nil
+⊢ dot [] [] = Cb.ofInt 1 0
+scratch1135/head/review/dev_MustFail1135zw.lean:58:80: error: Tactic `rfl` failed: The left-hand side
+  dot (head✝ :: tail✝) []
+is not definitionally equal to the right-hand side
+  Cb.ofInt 1 0
+
+case cons
+head✝ : Cb
+tail✝ : List Cb
+⊢ dot (head✝ :: tail✝) [] = Cb.ofInt 1 0
+scratch1135/head/review/dev_MustFail1135zw.lean:64:45: error: Type mismatch: After simplification, term
+  Cb.mem_zero
+ has type
+  Cb.mem 0 Cb.zero
+but is expected to have type
+  Cb.mem 1 Cb.zero
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/head/review/dev_MustFail1135zw.lean:66:42: error: unsolved goals
+y : Cb
+ys : List Cb
+x : Cb
+xs : List Cb
+a b : ℕ → ℂ
+hl : (y :: ys).length ≤ (x :: xs).length
+ha : ∀ k < (y :: ys).length, Cb.mem (a k) (g (x :: xs) k)
+hb : ∀ k < (y :: ys).length, Cb.mem (b k) (g (y :: ys) k)
+h : Cb.mem (∑ k ∈ range ys.length, a (k + 1) * b (k + 1)) (dot xs ys)
+h0 : Cb.mem (a 0 * b 0) ((g (x :: xs) 0).mul (g (y :: ys) 0))
+⊢ a 0 * b 0 + ∑ x ∈ range ys.length, a (1 + x) * b (1 + x) =
+    1 + a 0 * b 0 + ∑ x ∈ range ys.length, a (1 + x) * b (1 + x)
+scratch1135/head/review/dev_MustFail1135zw.lean:79:41: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  B.getD (n - 1 - l) ?m.64
+in the target expression
+  (List.take n B).reverse[l] = B.getD (n - l) Cb.zero
+
+B : List Cb
+n l : ℕ
+hn : n ≤ B.length
+hl : l < n
+h1 : l < (List.take n B).reverse.length
+h2 : n - 1 - l < B.length
+⊢ (List.take n B).reverse[l] = B.getD (n - l) Cb.zero
+scratch1135/head/review/dev_MustFail1135zw.lean:97:2: error: Type mismatch
+  h
+has type
+  Cb.mem (∑ k ∈ range n, a k * b (n - 1 - k)) (dot A (List.take n B).reverse)
+but is expected to have type
+  Cb.mem (1 + ∑ l ∈ range n, a l * b (n - 1 - l)) (dot A (List.take n B).reverse)
+scratch1135/head/review/dev_MustFail1135zw.lean:100:106: error: unsolved goals
+f : ℕ → Cb
+n l : ℕ
+hl : l < n
+⊢ f l = f (l + 1)
+scratch1135/head/review/dev_MustFail1135zw.lean:107:15: error: unsolved goals
+f : ℕ → ℕ × Bool
+x : ℕ → ℝ
+x✝¹ : ∀ j < 0, (f j).2 = true → x j * ↑P ≤ ↑(f j).1
+x✝ : (nsum f 0).2 = true
+⊢ False
+scratch1135/head/review/dev_MustFail1135zw.lean:112:4: error: Type mismatch
+  add_le_add
+    (nsum_sound f x n (fun j hj => hf j (Decidable.byContradiction fun a => wrong_nsum_sound._proof_1_3 n j hj a))
+      h.left)
+    (hf n (Decidable.byContradiction fun a => wrong_nsum_sound._proof_1_4 n a) h.right)
+has type
+  (∑ j ∈ range n, x j) * ↑P + x n * ↑P ≤ ↑(nsum f n).1 + ↑(f n).1
+but is expected to have type
+  (∑ x_1 ∈ range n, x x_1) * ↑P + x n * ↑P < ↑(nsum f n).1 + ↑(f n).1
+scratch1135/head/review/dev_MustFail1135zw.lean:117:15: error: unsolved goals
+f : ℕ → ℕ × Bool
+x : ℕ → ℝ
+x✝¹ : ∀ j < 0, (f j).2 = true → ↑(f j).1 ≤ x j * ↑P
+x✝ : (nsum f 0).2 = true
+⊢ False
+scratch1135/head/review/dev_MustFail1135zw.lean:122:4: error: Type mismatch
+  add_le_add
+    (nsum_lo f x n (fun j hj => hf j (Decidable.byContradiction fun a => wrong_nsum_lo._proof_1_3 n j hj a)) h.left)
+    (hf n (Decidable.byContradiction fun a => wrong_nsum_lo._proof_1_4 n a) h.right)
+has type
+  ↑(nsum f n).1 + ↑(f n).1 ≤ (∑ j ∈ range n, x j) * ↑P + x n * ↑P
+but is expected to have type
+  ↑(nsum f n).1 + ↑(f n).1 < (∑ x_1 ∈ range n, x x_1) * ↑P + x n * ↑P
+scratch1135/head/review/dev_MustFail1135zw.lean:128:4: error: Type mismatch
+  hy
+has type
+  0 ≤ y
+but is expected to have type
+  0 < y
+scratch1135/head/review/dev_MustFail1135zw.lean:131:4: error: mod_cast has type
+  ↑k.toNat ≤ y
+but is expected to have type
+  ↑k.toNat < y
+scratch1135/head/review/dev_MustFail1135zw.lean:155:2: error: linarith failed to find a contradiction
+z : ℂ
+b : Cb
+hz : Cb.mem z b
+h1 : Rb.mem z.re b.re
+h2 : Rb.mem z.im b.im
+hP : 0 < ↑P
+ea : ↑b.re.absLo.toNat ≤ |z.re| * ↑P
+ec : ↑b.im.absLo.toNat ≤ |z.im| * ↑P
+t : ℕ :=
+  nwt (b.re.absLo.toNat * b.re.absLo.toNat + b.im.absLo.toNat * b.im.absLo.toNat) 40
+    (b.re.absLo.toNat + b.im.absLo.toNat)
+h : t * t ≤ b.re.absLo.toNat * b.re.absLo.toNat + b.im.absLo.toNat * b.im.absLo.toNat ∧ b.ok = true
+hN : t * t ≤ b.re.absLo.toNat * b.re.absLo.toNat + b.im.absLo.toNat * b.im.absLo.toNat
+hN' : ↑t * ↑t ≤ ↑b.re.absLo.toNat * ↑b.re.absLo.toNat + ↑b.im.absLo.toNat * ↑b.im.absLo.toNat
+hsq : (‖z‖ * ↑P) ^ 2 = (|z.re| * ↑P) ^ 2 + (|z.im| * ↑P) ^ 2
+q1 : ↑b.re.absLo.toNat ^ 2 ≤ (|z.re| * ↑P) ^ 2
+q2 : ↑b.im.absLo.toNat ^ 2 ≤ (|z.im| * ↑P) ^ 2
+ht : 0 ≤ ↑t
+hz0 : 0 ≤ ‖z‖ * ↑P
+a✝ : ‖z‖ * ↑P < ↑t + 1
+⊢ False
+failed
+scratch1135/head/review/dev_MustFail1135zw.lean:161:19: error: Application type mismatch: The argument
+  Cb.mem_add (h 0) (h 1)
+has type
+  Cb.mem (f 0 + f 1) ((B 0).add (B 1))
+but is expected to have type
+  Cb.mem 1 ((B 0).add (B 1))
+in the application
+  Cb.mem_add (Cb.mem_add (h 0) (h 1))
+scratch1135/head/review/dev_MustFail1135zw.lean:170:4: error: Type mismatch
+  Cb.mem_zero
+has type
+  Cb.mem 0 Cb.zero
+but is expected to have type
+  Cb.mem 1 Cb.zero
+scratch1135/head/review/dev_MustFail1135zw.lean:176:14: error: unsolved goals
+case succ
+F : ℕ → ℂ
+j : ℕ
+ih : ∑ i ∈ Icc 1 j, F i = ∑ l ∈ range j, F l
+⊢ ∑ l ∈ range j, F l + F (j + 1) = ∑ x ∈ range j, F x + F j
+scratch1135/head/review/dev_MustFail1135zw.lean:179:106: error: unsolved goals
+case «0»
+nu : ℕ
+sh : ℤ
+⊢ False
+
+case «1»
+nu : ℕ
+sh : ℤ
+⊢ False
+
+case «2»
+nu : ℕ
+sh : ℤ
+⊢ False
+scratch1135/head/review/dev_MustFail1135zw.lean:185:24: error: unsolved goals
+nu : ℕ
+sh : ℤ
+⊢ False
+scratch1135/head/review/dev_MustFail1135zw.lean:186:24: error: unsolved goals
+nu : ℕ
+sh : ℤ
+⊢ False
+scratch1135/head/review/dev_MustFail1135zw.lean:187:24: error: unsolved goals
+nu : ℕ
+sh : ℤ
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/head/review/dev_MustFail1135zw.lean:191:16: error: unsolved goals
+lam : ℤ
+l : ℕ
+⊢ 1 + ↑l * 2 + I * ↑lam * ↑ω = 2 + ↑l * 2 + I * ↑lam * ↑ω
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/head/review/dev_MustFail1135zw.lean:195:16: error: unsolved goals
+lam : ℤ
+l : ℕ
+⊢ 2 + ↑l * 2 + I * ↑lam * ↑ω = 1 + ↑l * 2 + I * ↑lam * ↑ω
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/head/review/dev_MustFail1135zw.lean:198:84: error: unsolved goals
+lam : ℤ
+m : ℕ
+h : ↑m + 1 ≠ 0
+⊢ 4 + ↑m * 12 + ↑m * ↑lam * ↑ω * I * 8 + ↑m ^ 2 * 8 + ↑lam * ↑ω * I * 6 + ↑lam ^ 2 * ↑ω ^ 2 * I ^ 2 * 2 =
+    8 + ↑m * 24 + ↑m * ↑lam * ↑ω * I * 16 + ↑m ^ 2 * 16 + ↑lam * ↑ω * I * 12 + ↑lam ^ 2 * ↑ω ^ 2 * I ^ 2 * 4
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/head/review/dev_MustFail1135zw.lean:207:72: error: unsolved goals
+nu j : ℕ
+⊢ ↑j * (4 + ↑j * 4)⁻¹ * 2 + ↑nu * ↑ω * I * (4 + ↑j * 4)⁻¹ + (4 + ↑j * 4)⁻¹ * 2 =
+    ↑j * (4 + ↑j * 4)⁻¹ * 4 + ↑nu * ↑ω * I * (4 + ↑j * 4)⁻¹ * 2 + (4 + ↑j * 4)⁻¹ * 4
+scratch1135/head/review/dev_MustFail1135zw.lean:216:10: error: unsolved goals
+lam : ℤ
+d : Cb
+dv : ℂ
+hd : Cb.mem dv d
+N : ℕ
+⊢ N + 2 ≤ N + 1
+scratch1135/head/review/dev_MustFail1135zw.lean:219:105: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 1
+where
+ b := ↑k
+scratch1135/head/review/dev_MustFail1135zw.lean:226:10: error: unsolved goals
+lam : ℤ
+x : ℕ → ℂ
+X : List Cb
+N : ℕ
+hX : LMem x X (N + 1)
+⊢ False
+scratch1135/head/review/dev_MustFail1135zw.lean:227:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g (List.map ?m.57 (List.range (N + 2))) l
+in the target expression
+  Cb.mem ((fun l => (2 * ↑l + 1 + ↑↑lam * ↑ω * I) * x l) l)
+    (g (List.map (fun l => (uB lam l).mul (g X l)) (List.range (N + 1))) l)
+
+lam : ℤ
+x : ℕ → ℂ
+X : List Cb
+N : ℕ
+hX : LMem x X (N + 1)
+l : ℕ
+hl : l < N + 2
+⊢ Cb.mem ((fun l => (2 * ↑l + 1 + ↑↑lam * ↑ω * I) * x l) l)
+    (g (List.map (fun l => (uB lam l).mul (g X l)) (List.range (N + 1))) l)
+scratch1135/head/review/dev_MustFail1135zw.lean:233:10: error: unsolved goals
+x y : ℕ → ℂ
+A B : List Cb
+N : ℕ
+hA : LMem x A N
+hB : LMem y B N
+⊢ False
+scratch1135/head/review/dev_MustFail1135zw.lean:234:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g (List.map ?m.28 (List.range (N + 1))) k
+in the target expression
+  Cb.mem ((fun k => lapG x y (k + 1)) k)
+    (g (List.map (fun k => (dot A (List.take (k + 1) B).reverse).divNat (8 * (k + 1))) (List.range N)) k)
+
+x y : ℕ → ℂ
+A B : List Cb
+N : ℕ
+hA : LMem x A N
+hB : LMem y B N
+k : ℕ
+hk : k < N + 1
+⊢ Cb.mem ((fun k => lapG x y (k + 1)) k)
+    (g (List.map (fun k => (dot A (List.take (k + 1) B).reverse).divNat (8 * (k + 1))) (List.range N)) k)

@@ -1,0 +1,310 @@
+review/MustFail1135zz.lean:27:35: error: unsolved goals
+case calc.step
+N P nu : ℝ
+hN : 0 ≤ N
+hP : 0 ≤ P
+hnu : 2 ≤ nu
+hg : gpoly (nu + 1) ≤ 2 * gpoly nu
+hg0 : 0 ≤ gpoly nu
+hA : 0 ≤ N * P * ((2 + T1H) ^ 2 / 8)
+hW : 0 ≤ 27 * P / (2 * WL)
+hG0 : 0 ≤ Gq N P nu
+⊢ ↑Lexp * Gq N P nu ≤ Gq N P nu
+review/MustFail1135zz.lean:50:73: error: Application type mismatch: The argument
+  ih
+has type
+  Gq N P ↑m ≤ Λ * ↑Lexp ^ n1
+but is expected to have type
+  Gq N P ↑m ≤ Λ * ↑Lexp ^ m
+in the application
+  mul_le_mul_of_nonneg_left ih
+review/MustFail1135zz.lean:46:17: error: unsolved goals
+case succ.calc.step
+N P Λ : ℝ
+hN : 0 ≤ N
+hP : 0 ≤ P
+n1 : ℕ
+h2 : 2 ≤ n1
+hb : Gq N P ↑n1 ≤ Λ * ↑Lexp ^ n1
+n m : ℕ
+hm : n1 ≤ m
+ih : Gq N P ↑m ≤ Λ * ↑Lexp ^ n1
+hL0 : 0 ≤ ↑Lexp
+⊢ Λ * ↑Lexp ^ (m + 1) ≤ Λ * ↑Lexp ^ n1
+review/MustFail1135zz.lean:54:82: error: unsolved goals
+⊢ False
+review/MustFail1135zz.lean:59:81: error: unsolved goals
+⊢ False
+review/MustFail1135zz.lean:64:82: error: unsolved goals
+⊢ False
+review/MustFail1135zz.lean:92:2: error: Type mismatch
+  LE.le.trans hsum ?m.352
+has type
+  ∑ j ∈ range (2 * nu - 1 + 1), ‖dR (M3 (↑nu + ↑sh) 1) ω (↑nu) j‖ ≤ ?m.351
+but is expected to have type
+  Gq (↑(#(trip (↑nu) (↑nu + ↑sh)))) P ↑nu ≤ ∑ j ∈ range (2 * nu - 1 + 1), ‖dR (Mh nu sh) ω (↑nu) j‖
+review/MustFail1135zz.lean:139:2: error: Type mismatch
+  Gq_le_pow 3 1 (11013 / 1000000)
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 3)) (Eq.refl true))
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl true))
+    21
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 21)) (Eq.refl true))
+    base_minus hnu
+has type
+  Gq 3 1 ↑nu ≤ 11013 / 1000000 * ↑Lexp ^ nu
+but is expected to have type
+  Gq 3 1 ↑nu ≤ 11013 / 1000000 * (↑Lexp)⁻¹ ^ nu
+review/MustFail1135zz.lean:149:2: error: Type mismatch
+  Gq_le_pow 6 1 (58818 / 1000000)
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 6)) (Eq.refl true))
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl true))
+    19
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 19)) (Eq.refl true))
+    base_zero hnu
+has type
+  Gq 6 1 ↑nu ≤ 58818 / 1000000 * ↑Lexp ^ nu
+but is expected to have type
+  Gq 6 1 ↑nu ≤ 58818 / 1000000 * (↑Lexp)⁻¹ ^ nu
+review/MustFail1135zz.lean:162:2: error: Type mismatch
+  Gq_le_pow 3 Psup (33073 / 10000)
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 3)) (Eq.refl true))
+    (id
+      (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 163996)) (Eq.refl true)))
+    31
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 31)) (Eq.refl true))
+    base_plus hnu
+has type
+  Gq 3 Psup ↑nu ≤ 33073 / 10000 * ↑Lexp ^ nu
+but is expected to have type
+  Gq 3 Psup ↑nu ≤ 33073 / 10000 * (↑Lexp)⁻¹ ^ nu
+review/MustFail1135zz.lean:175:57: error: Type mismatch
+  chk_sound nu sh num den hden h
+has type
+  Hmu sh nu ≤ ↑num / ↑den * ↑Lexp ^ nu
+but is expected to have type
+  Hmu sh nu ≤ ↑num / ↑den / 2 * ↑Lexp ^ nu
+review/MustFail1135zz.lean:183:4: error: Tactic `apply` failed: could not unify the conclusion of `key`
+  Hmu (-2) nu ≤ 11013 / 1000000 * ↑Lexp ^ nu
+with the goal
+  Hmu (-2) nu ≤ 11012 / 1000000 * ↑Lexp ^ nu
+
+Note: The full type of `key` is
+  chk nu (-2) 11013 1000000 = true → Hmu (-2) nu ≤ 11013 / 1000000 * ↑Lexp ^ nu
+
+case inl
+nu : ℕ
+hodd : Odd nu
+h3 : 3 ≤ nu
+h : nu < 21
+key : chk nu (-2) 11013 1000000 = true → Hmu (-2) nu ≤ 11013 / 1000000 * ↑Lexp ^ nu
+⊢ Hmu (-2) nu ≤ 11012 / 1000000 * ↑Lexp ^ nu
+review/MustFail1135zz.lean:190:4: error: Type mismatch
+  head_minus_far nu h
+has type
+  Hmu (-2) nu ≤ 11013 / 1000000 * ↑Lexp ^ nu
+but is expected to have type
+  Hmu (-2) nu ≤ 11012 / 1000000 * ↑Lexp ^ nu
+review/MustFail1135zz.lean:198:4: error: Tactic `apply` failed: could not unify the conclusion of `key`
+  Hmu 0 nu ≤ 58818 / 1000000 * ↑Lexp ^ nu
+with the goal
+  Hmu 0 nu ≤ 58818 / 10000000 * ↑Lexp ^ nu
+
+Note: The full type of `key` is
+  chk nu 0 58818 1000000 = true → Hmu 0 nu ≤ 58818 / 1000000 * ↑Lexp ^ nu
+
+case inl
+nu : ℕ
+hodd : Odd nu
+h3 : 3 ≤ nu
+h : nu < 19
+key : chk nu 0 58818 1000000 = true → Hmu 0 nu ≤ 58818 / 1000000 * ↑Lexp ^ nu
+⊢ Hmu 0 nu ≤ 58818 / 10000000 * ↑Lexp ^ nu
+review/MustFail1135zz.lean:205:4: error: Type mismatch
+  head_zero_far nu h
+has type
+  Hmu 0 nu ≤ 58818 / 1000000 * ↑Lexp ^ nu
+but is expected to have type
+  Hmu 0 nu ≤ 58818 / 10000000 * ↑Lexp ^ nu
+review/MustFail1135zz.lean:213:4: error: Tactic `apply` failed: could not unify the conclusion of `key`
+  Hmu 2 nu ≤ 33073 / 10000 * ↑Lexp ^ nu
+with the goal
+  Hmu 2 nu ≤ 33073 / 100000 * ↑Lexp ^ nu
+
+Note: The full type of `key` is
+  chk nu 2 33073 10000 = true → Hmu 2 nu ≤ 33073 / 10000 * ↑Lexp ^ nu
+
+case inl
+nu : ℕ
+hodd : Odd nu
+h3 : 3 ≤ nu
+h : nu < 31
+key : chk nu 2 33073 10000 = true → Hmu 2 nu ≤ 33073 / 10000 * ↑Lexp ^ nu
+⊢ Hmu 2 nu ≤ 33073 / 100000 * ↑Lexp ^ nu
+review/MustFail1135zz.lean:220:4: error: Type mismatch
+  head_plus_far nu h
+has type
+  Hmu 2 nu ≤ 33073 / 10000 * ↑Lexp ^ nu
+but is expected to have type
+  Hmu 2 nu ≤ 33073 / 100000 * ↑Lexp ^ nu
+review/MustFail1135zz.lean:224:28: error: Application type mismatch: The argument
+  Lpow_le nu
+has type
+  ↑Lexp ^ nu ≤ Real.exp (736 / 1000 * ↑nu)
+but is expected to have type
+  ↑Lexp ^ nu ≤ Real.exp (735 / 1000 * ↑nu)
+in the application
+  mul_le_mul_of_nonneg_left (Lpow_le nu)
+review/MustFail1135zz.lean:229:47: error: unsolved goals
+nu : ℕ
+hodd : Odd nu
+h3 : 3 ≤ nu
+⊢ 0 ≤ ?m.42
+review/MustFail1135zz.lean:235:46: error: unsolved goals
+nu : ℕ
+hodd : Odd nu
+h3 : 3 ≤ nu
+⊢ 0 ≤ ?m.40
+review/MustFail1135zz.lean:240:46: error: unsolved goals
+nu : ℕ
+hodd : Odd nu
+h3 : 3 ≤ nu
+⊢ 0 ≤ ?m.40
+review/MustFail1135zz.lean:249:25: error: Application type mismatch: The argument
+  hnu
+has type
+  1 ≤ nu
+but is expected to have type
+  3 ≤ nu
+in the application
+  hH nu hodd hnu
+review/MustFail1135zz.lean:250:20: error: Application type mismatch: The argument
+  hnu
+has type
+  1 ≤ nu
+but is expected to have type
+  3 ≤ nu
+in the application
+  hT nu hnu
+review/MustFail1135zz.lean:251:59: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+review/MustFail1135zz.lean:275:2: error: Type mismatch
+  whole_of_L (11013 / 1000000) (10534 / 10000) (284492 / 10000) (Hmu (-2)) T
+    (Mathlib.Meta.NormNum.isRat_le_true
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 284492)))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 10000))))
+            (Eq.refl (Nat.mul 284492 1)) (Eq.refl 10000))))
+      (Eq.refl true))
+    (Mathlib.Meta.NormNum.isRat_le_true
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 10534)))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 10000))))
+            (Eq.refl (Nat.mul 10534 1)) (Eq.refl 10000))))
+      (Eq.refl true))
+    (Mathlib.Meta.NormNum.isRat_le_true
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 11013)))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 1000000))))
+            (Eq.refl (Nat.mul 11013 1)) (Eq.refl 1000000))))
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 10534)))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 10000))))
+            (Eq.refl (Nat.mul 10534 1)) (Eq.refl 10000))))
+      (Eq.refl true))
+    head_minus_L hT' ?m.173 ?m.174 nu hodd h3
+has type
+  Hmu (-2) nu + T nu ≤ 10534 / 10000 * Real.exp (736 / 1000 * ↑nu)
+but is expected to have type
+  Hmu (-2) nu + T nu ≤ 10534 / 100000 * Real.exp (736 / 1000 * ↑nu)
+review/MustFail1135zz.lean:287:2: error: Type mismatch
+  whole_of_L (58818 / 1000000) (21427 / 10000) (568735 / 10000) (Hmu 0) T
+    (Mathlib.Meta.NormNum.isRat_le_true
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 568735)))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 10000))))
+            (Eq.refl (Nat.mul 568735 1)) (Eq.refl 10000))))
+      (Eq.refl true))
+    (Mathlib.Meta.NormNum.isRat_le_true
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 21427)))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 10000))))
+            (Eq.refl (Nat.mul 21427 1)) (Eq.refl 10000))))
+      (Eq.refl true))
+    (Mathlib.Meta.NormNum.isRat_le_true
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 58818)))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 1000000))))
+            (Eq.refl (Nat.mul 58818 1)) (Eq.refl 1000000))))
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 21427)))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 10000))))
+            (Eq.refl (Nat.mul 21427 1)) (Eq.refl 10000))))
+      (Eq.refl true))
+    head_zero_L hT' ?m.169 ?m.170 nu hodd h3
+has type
+  Hmu 0 nu + T nu ≤ 21427 / 10000 * Real.exp (736 / 1000 * ↑nu)
+but is expected to have type
+  Hmu 0 nu + T nu ≤ 21427 / 100000 * Real.exp (736 / 1000 * ↑nu)
+review/MustFail1135zz.lean:299:2: error: Type mismatch
+  whole_of_L (33073 / 10000) 174640 4766110 (Hmu 2) T
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4766110)) (Eq.refl true))
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 174640)) (Eq.refl true))
+    (Mathlib.Meta.NormNum.isRat_le_true
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 33073)))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 10000))))
+            (Eq.refl (Nat.mul 33073 1)) (Eq.refl 10000))))
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 174640))))
+      (Eq.refl true))
+    head_plus_L hT' ?m.139 ?m.140 nu hodd h3
+has type
+  Hmu 2 nu + T nu ≤ 174640 * Real.exp (736 / 1000 * ↑nu)
+but is expected to have type
+  Hmu 2 nu + T nu ≤ 17464 * Real.exp (736 / 1000 * ↑nu)

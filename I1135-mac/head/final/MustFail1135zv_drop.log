@@ -1,0 +1,383 @@
+review/MustFail1135zv.lean:21:41: error: mod_cast has type
+  0 < P
+but is expected to have type
+  P < 0
+review/MustFail1135zv.lean:32:18: error: linarith failed to find a contradiction
+case right
+z : ℤ
+n : ℕ
+hn : 0 < n
+hz : 0 < ↑n
+hr : 0 < ↑n
+h1 : ↑(z / ↑n) * ↑n ≤ ↑z
+h2 : ↑z < (↑(z / ↑n) + 1) * ↑n
+h3 : ↑(z / ↑n) ≤ ↑z / ↑n
+h4 : ↑z / ↑n < ↑(z / ↑n) + 1
+a✝ : 1 / 4 < ↑z / ↑n - ↑(z / ↑n)
+⊢ False
+failed
+review/MustFail1135zv.lean:39:2: error: linarith failed to find a contradiction
+a n : ℕ
+hn : 0 < n
+hr : 0 < ↑n
+h : ↑a < ↑(a / n) * ↑n + ↑n
+a✝ : ↑(a / n) * ↑n < ↑a
+⊢ False
+failed
+review/MustFail1135zv.lean:49:7: error: invalid 'calc' step, left-hand side is
+  |(x + y) * ↑P - (↑a.m + ↑b.m)| : ℝ
+but is expected to be
+  |(x - y) * ↑P - (↑a.m + ↑b.m)| : ℝ
+review/MustFail1135zv.lean:57:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -x * ↑P - -↑a.m
+in the target expression
+  |x * ↑P - -↑a.m| ≤ ↑a.r
+
+x : ℝ
+a : Rb
+ha : |x * ↑P - ↑a.m| ≤ ↑a.r
+⊢ |x * ↑P - -↑a.m| ≤ ↑a.r
+review/MustFail1135zv.lean:64:7: error: invalid 'calc' step, left-hand side is
+  |(x - y) * ↑P - (↑a.m - ↑b.m)| : ℝ
+but is expected to be
+  |(x + y) * ↑P - (↑a.m - ↑b.m)| : ℝ
+review/MustFail1135zv.lean:72:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑k * x * ↑P - ↑k * ↑a.m
+in the target expression
+  |x * ↑P - ↑k * ↑a.m| ≤ ↑k.natAbs * ↑a.r
+
+x : ℝ
+a : Rb
+k : ℤ
+ha : |x * ↑P - ↑a.m| ≤ ↑a.r
+⊢ |x * ↑P - ↑k * ↑a.m| ≤ ↑k.natAbs * ↑a.r
+review/MustFail1135zv.lean:101:7: error: invalid 'calc' step, left-hand side is
+  |x * y * ↑P - ↑(Z / ↑P)| : ℝ
+but is expected to be
+  |(x + y) * ↑P - ↑{ m := Z / ↑P, r := N / P + 2 }.m| : ℝ
+review/MustFail1135zv.lean:121:7: error: invalid 'calc' step, left-hand side is
+  |x / ↑n * ↑P - ↑(a.m / ↑n)| : ℝ
+but is expected to be
+  |x * ↑n * ↑P - ↑{ m := a.m / ↑n, r := a.r / n + 2 }.m| : ℝ
+review/MustFail1135zv.lean:128:61: error: unsolved goals
+z : ℤ
+⊢ 1 ≤ 0
+review/MustFail1135zv.lean:148:18: error: linarith failed to find a contradiction
+case left
+x : ℝ
+lo hi : ℕ
+h1 : ↑lo ≤ x * ↑P
+h2 : x * ↑P ≤ ↑hi
+mid : ℕ := (lo + hi) / 2
+hmid : mid = (lo + hi) / 2
+d : ℕ := (hi - lo) / 2
+hd : d = (hi - lo) / 2
+hlh : lo ≤ hi
+n1 : hi ≤ mid + d + 1
+n2 : mid ≤ lo + d + 1
+r1 : ↑hi ≤ ↑mid + ↑d + 1
+r2 : ↑mid ≤ ↑lo + ↑d + 1
+n3 : lo ≤ mid
+n4 : mid ≤ hi
+r3 : ↑lo ≤ ↑mid
+r4 : ↑mid ≤ ↑hi
+a✝ : x * ↑P - ↑mid < -↑d
+⊢ False
+failed
+review/MustFail1135zv.lean:148:18: error: linarith failed to find a contradiction
+case right
+x : ℝ
+lo hi : ℕ
+h1 : ↑lo ≤ x * ↑P
+h2 : x * ↑P ≤ ↑hi
+mid : ℕ := (lo + hi) / 2
+hmid : mid = (lo + hi) / 2
+d : ℕ := (hi - lo) / 2
+hd : d = (hi - lo) / 2
+hlh : lo ≤ hi
+n1 : hi ≤ mid + d + 1
+n2 : mid ≤ lo + d + 1
+r1 : ↑hi ≤ ↑mid + ↑d + 1
+r2 : ↑mid ≤ ↑lo + ↑d + 1
+n3 : lo ≤ mid
+n4 : mid ≤ hi
+r3 : ↑lo ≤ ↑mid
+r4 : ↑mid ≤ ↑hi
+a✝ : ↑d < x * ↑P - ↑mid
+⊢ False
+failed
+review/MustFail1135zv.lean:153:9: error: Tactic `unfold` failed to unfold `absUp` in
+  |x| * ↑P ≤ ↑b.m.natAbs
+review/MustFail1135zv.lean:167:2: error: linarith failed to find a contradiction
+x : ℝ
+b : Rb
+h : |x * ↑P - ↑b.m| ≤ ↑b.r
+this : |↑b.m| - |x * ↑P| ≤ |x * ↑P - ↑b.m|
+a✝ : |x * ↑P| < |↑b.m| - ↑b.r + 1
+⊢ False
+failed
+review/MustFail1135zv.lean:176:91: error: Type mismatch
+  ha
+has type
+  mem z a
+but is expected to have type
+  mem (z + 1) a
+review/MustFail1135zv.lean:179:52: error: unsolved goals
+x✝ : zero.ok = true
+⊢ P = 0
+review/MustFail1135zv.lean:183:6: error: Type mismatch: After simplification, term
+  Rb.mem_exact x
+ has type
+  Rb.mem ↑x { m := x * ↑P, r := 0 }
+but is expected to have type
+  Rb.mem ↑y { m := x * ↑P, r := 0 }
+review/MustFail1135zv.lean:183:45: error: Type mismatch: After simplification, term
+  Rb.mem_exact y
+ has type
+  Rb.mem ↑y { m := y * ↑P, r := 0 }
+but is expected to have type
+  Rb.mem ↑x { m := y * ↑P, r := 0 }
+review/MustFail1135zv.lean:188:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?z + ?w).re
+in the target expression
+  Rb.mem (z - w).re (a.add b).re
+
+z w : ℂ
+a b : Cb
+ha : mem z a
+hb : mem w b
+h : a.ok = true ∧ b.ok = true
+⊢ Rb.mem (z - w).re (a.add b).re
+review/MustFail1135zv.lean:189:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?z + ?w).im
+in the target expression
+  Rb.mem (z - w).im (a.add b).im
+
+z w : ℂ
+a b : Cb
+ha : mem z a
+hb : mem w b
+h : a.ok = true ∧ b.ok = true
+⊢ Rb.mem (z - w).im (a.add b).im
+review/MustFail1135zv.lean:194:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?z - ?w).re
+in the target expression
+  Rb.mem (z + w).re (a.sub b).re
+
+z w : ℂ
+a b : Cb
+ha : mem z a
+hb : mem w b
+h : a.ok = true ∧ b.ok = true
+⊢ Rb.mem (z + w).re (a.sub b).re
+review/MustFail1135zv.lean:195:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?z - ?w).im
+in the target expression
+  Rb.mem (z + w).im (a.sub b).im
+
+z w : ℂ
+a b : Cb
+ha : mem z a
+hb : mem w b
+h : a.ok = true ∧ b.ok = true
+⊢ Rb.mem (z + w).im (a.sub b).im
+review/MustFail1135zv.lean:199:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (-?z).re
+in the target expression
+  Rb.mem z.re a.neg.re
+
+z : ℂ
+a : Cb
+ha : mem z a
+h : a.neg.ok = true
+⊢ Rb.mem z.re a.neg.re
+review/MustFail1135zv.lean:199:53: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (-?z).im
+in the target expression
+  Rb.mem z.im a.neg.im
+
+z : ℂ
+a : Cb
+ha : mem z a
+h : a.neg.ok = true
+⊢ Rb.mem z.im a.neg.im
+review/MustFail1135zv.lean:206:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?z * ?w).re
+in the target expression
+  Rb.mem (z + w).re (a.mul b).re
+
+z w : ℂ
+a b : Cb
+ha : mem z a
+hb : mem w b
+h : a.ok = true ∧ b.ok = true
+h1 : Rb.mem z.re a.re
+h2 : Rb.mem z.im a.im
+h3 : Rb.mem w.re b.re
+h4 : Rb.mem w.im b.im
+⊢ Rb.mem (z + w).re (a.mul b).re
+review/MustFail1135zv.lean:207:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?z * ?w).im
+in the target expression
+  Rb.mem (z + w).im (a.mul b).im
+
+z w : ℂ
+a b : Cb
+ha : mem z a
+hb : mem w b
+h : a.ok = true ∧ b.ok = true
+h1 : Rb.mem z.re a.re
+h2 : Rb.mem z.im a.im
+h3 : Rb.mem w.re b.re
+h4 : Rb.mem w.im b.im
+⊢ Rb.mem (z + w).im (a.mul b).im
+review/MustFail1135zv.lean:212:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (I * ?z).re
+in the target expression
+  Rb.mem z.re a.mulI.re
+
+z : ℂ
+a : Cb
+ha : mem z a
+h : a.mulI.ok = true
+h1 : Rb.mem z.re a.re
+h2 : Rb.mem z.im a.im
+⊢ Rb.mem z.re a.mulI.re
+review/MustFail1135zv.lean:212:55: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (I * ?z).im
+in the target expression
+  Rb.mem z.im a.mulI.im
+
+z : ℂ
+a : Cb
+ha : mem z a
+h : a.mulI.ok = true
+h1 : Rb.mem z.re a.re
+h2 : Rb.mem z.im a.im
+⊢ Rb.mem z.im a.mulI.im
+review/MustFail1135zv.lean:217:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑k * z).re
+in the target expression
+  Rb.mem z.re (smul k a).re
+
+z : ℂ
+a : Cb
+k : ℤ
+ha : mem z a
+h : (smul k a).ok = true
+h1 : Rb.mem z.re a.re
+h2 : Rb.mem z.im a.im
+⊢ Rb.mem z.re (smul k a).re
+review/MustFail1135zv.lean:218:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑k * z).im
+in the target expression
+  Rb.mem z.im (smul k a).im
+
+z : ℂ
+a : Cb
+k : ℤ
+ha : mem z a
+h : (smul k a).ok = true
+h1 : Rb.mem z.re a.re
+h2 : Rb.mem z.im a.im
+⊢ Rb.mem z.im (smul k a).im
+review/MustFail1135zv.lean:223:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?z / ↑?n).re
+in the target expression
+  Rb.mem (z * ↑n).re (a.divNat n).re
+
+z : ℂ
+a : Cb
+n : ℕ
+ha : mem z a
+h : (a.divNat n).ok = true
+h1 : Rb.mem z.re a.re
+h2 : Rb.mem z.im a.im
+⊢ Rb.mem (z * ↑n).re (a.divNat n).re
+review/MustFail1135zv.lean:223:66: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?z / ↑?n).im
+in the target expression
+  Rb.mem (z * ↑n).im (a.divNat n).im
+
+z : ℂ
+a : Cb
+n : ℕ
+ha : mem z a
+h : (a.divNat n).ok = true
+h1 : Rb.mem z.re a.re
+h2 : Rb.mem z.im a.im
+⊢ Rb.mem (z * ↑n).im (a.divNat n).im
+review/MustFail1135zv.lean:284:4: error: 'show' tactic failed, pattern
+  |(z / w).re * ↑P - ↑qb.re.m| ≤ ↑(A * P / B.toNat + 1)
+is not definitionally equal to target
+  Rb.mem (z * w).re
+    { re := { m := qb.re.m, r := A * P / B.toNat + 1 }, im := { m := qb.im.m, r := A * P / B.toNat + 1 },
+        ok := wb.ok }.re
+review/MustFail1135zv.lean:287:4: error: 'show' tactic failed, pattern
+  |(z / w).im * ↑P - ↑qb.im.m| ≤ ↑(A * P / B.toNat + 1)
+is not definitionally equal to target
+  Rb.mem (z * w).im
+    { re := { m := qb.re.m, r := A * P / B.toNat + 1 }, im := { m := qb.im.m, r := A * P / B.toNat + 1 },
+        ok := wb.ok }.im
+review/MustFail1135zv.lean:293:2: error: Type mismatch: After simplification, term
+  mem_ofInt x 0
+ has type
+  mem (↑x) (ofInt x 0)
+but is expected to have type
+  mem (↑x) (ofInt 0 x)
+review/MustFail1135zv.lean:298:71: error: unsolved goals
+h : 1.64389375 = 164389375 / 100000000
+⊢ 2 * ↑P = ↑P
+review/MustFail1135zv.lean:311:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.113 ≤ ?m.114 / ?m.115
+in the target expression
+  Real.pi * (2 * 100000000) * ↑P / 164389375 ≤ ↑Wlo
+
+h1 : Wlo * (164389375 * 10 ^ 20) ≤ 314159265358979323846 * 2 * 100000000 * P
+h1' : ↑Wlo * (164389375 * 10 ^ 20) ≤ 314159265358979323846 * 2 * 100000000 * ↑P
+h2 : 3.14159265358979323846 < Real.pi
+hP : 0 < ↑P
+⊢ Real.pi * (2 * 100000000) * ↑P / 164389375 ≤ ↑Wlo
+review/MustFail1135zv.lean:324:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.200 / ?m.201 ≤ ?m.199
+in the target expression
+  ↑Whi ≤ Real.pi * (2 * 100000000) * ↑P / 164389375
+
+hB : 0 < 164389375 * 10 ^ 20
+h1 :
+  314159265358979323847 * 2 * 100000000 * P + 164389375 * 10 ^ 20 - 1 <
+    (314159265358979323847 * 2 * 100000000 * P + 164389375 * 10 ^ 20 - 1) / (164389375 * 10 ^ 20) *
+        (164389375 * 10 ^ 20) +
+      164389375 * 10 ^ 20
+h1n : 314159265358979323847 * 2 * 100000000 * P ≤ Whi * (164389375 * 10 ^ 20)
+h1' : 314159265358979323847 * 2 * 100000000 * ↑P ≤ ↑Whi * (164389375 * 10 ^ 20)
+h2 : Real.pi < 3.14159265358979323847
+hP : 0 < ↑P
+⊢ ↑Whi ≤ Real.pi * (2 * 100000000) * ↑P / 164389375
+review/MustFail1135zv.lean:329:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑?r).re
+in the target expression
+  Rb.mem (2 * ↑ω).re Wb.re
+
+x✝ : Wb.ok = true
+⊢ Rb.mem (2 * ↑ω).re Wb.re
+review/MustFail1135zv.lean:352:2: error: linarith failed to find a contradiction
+z : ℂ
+b : Cb
+hz : Cb.mem z b
+s : ℕ := nwt (b.re.absUp * b.re.absUp + b.im.absUp * b.im.absUp) 40 (b.re.absUp + b.im.absUp) + 1
+h : b.re.absUp * b.re.absUp + b.im.absUp * b.im.absUp ≤ s * s ∧ b.ok = true
+h1 : Rb.mem z.re b.re
+h2 : Rb.mem z.im b.im
+e1 : |z.re| * ↑P ≤ ↑b.re.absUp
+e2 : |z.im| * ↑P ≤ ↑b.im.absUp
+hN : ↑b.re.absUp * ↑b.re.absUp + ↑b.im.absUp * ↑b.im.absUp ≤ ↑s * ↑s
+hP : 0 < ↑P
+hsq : (‖z‖ * ↑P) ^ 2 = (|z.re| * ↑P) ^ 2 + (|z.im| * ↑P) ^ 2
+q1 : (|z.re| * ↑P) ^ 2 ≤ ↑b.re.absUp ^ 2
+q2 : (|z.im| * ↑P) ^ 2 ≤ ↑b.im.absUp ^ 2
+hs : 0 ≤ ↑s
+hz0 : 0 ≤ ‖z‖ * ↑P
+a✝ : ↑s < ‖z‖ * ↑P + ↑P
+⊢ False
+failed
