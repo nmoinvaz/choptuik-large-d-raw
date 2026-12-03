@@ -23,3 +23,23 @@ Sites the two runs reach (all wrapped): `fixed_point_M.py:205,207 perron` (`np.l
 `lemma6b1_disc.py:109,111 perron_weights` (the same), `validated_int.py:277,280,281 qr_pivot` (`np.linalg.norm`, `np.argsort`,
 `np.linalg.qr`), `lemma6b1_cover_M.py:161 design` (`math.acos`). `inventory.tsv`: the static inventory of the entry scripts'
 import closure, with the sites these runs exercised marked `ran`.
+
+## Cross-platform, stand-ins and round 2 (2026-12-03)
+
+Mac side: raw I1159-mac (d1054325c), macOS 27 arm64, Accelerate, numpy 2.5.4, python-flint 0.9.0, FLINT 3.6.0, tool commit 3740f4d0.
+Stand-ins (`--standin=`, commit 53273f7e): FLINT at 212 bits, `float()` to nearest, for `numpy.linalg.qr` (Gram-Schmidt with one
+reorthogonalization), `numpy.argsort` (stable), `numpy.linalg.eig` (the Perron eigenpair of a positive matrix by power iteration on
+midpoints) and `math.acos`. Round 2 (`audit_1159_r2.sh`, commit 1aee23f6): `fixed_point_M.py --check-m1`, `certify_M2.py diag1`,
+`d2check`, `chart`, on stored inputs.
+
+| comparison | box (6030 records) | row 11 (5088) |
+|---|---|---|
+| A (dh370) against M (Mac) | 4 equal, 6 sources: `eig` x3, `argsort` x2, `qr` x1; first differing record seq 0 is the first `eig` | 16 equal, 26 sources: `eig` x24, `qr` x2; first at seq 12, an `eig` |
+| A against N (Nehalem) | 6 sources: `eig` x3, `qr` x3 | 26 sources: `eig` x24, `qr` x2 |
+| A against B (default twice) | identical | identical |
+| SA against SN (all four stand-ins, default and Nehalem) | identical at every record, box JSON and row 11 JSON identical | identical |
+| LA against LN (stand-ins for qr, argsort, acos, not eig) | 6021 equal, 3 sources, all `eig` | 5016 equal, 24 sources, all `eig` |
+
+Round 2 on dh370 (`R`, `R2` default twice, `RN` Nehalem): R against R2 identical in all four commands; R against RN: `fixed_point.py:275 eig`
+(6 calls) and `fixed_point_M.py:205 eig` (5 calls) are sources; `diag1` (`inv`, `einsum`, `abs`), `d2check` (`abs`) and `chart`
+(`solve`) agree at every record.
