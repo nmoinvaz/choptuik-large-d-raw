@@ -33,17 +33,17 @@ xm, ym = axes(svg, x0, y0, w, h, (0.85e-4, 4.7e-4, "log"), (-0.25, 0.25), "grid 
               "rule R − Δ", xfmt=lambda v: f"{v:.0e}".replace("e-0", "e-"), yfmt=lambda v: f"{v:+.2f}" if v else "0")
 svg.add(f'<rect x="{x0}" y="{ym(0.1):.1f}" width="{w}" height="{ym(-0.1) - ym(0.1):.1f}" fill="{SERIES[2]}" '
         f'fill-opacity="0.12"/>')
-svg.text(x0 + 8, ym(0.1) - 6, "bar ±0.1", size=10)
+svg.text(x0 + w - 8, ym(0.1) - 6, "bar ±0.1", size=10, anchor="end")
 for i, (k, lab) in enumerate(KINDS):
     s = sorted(pts.get(k, {}).items())
-    off = (i - 1.5) * 3
+    off = (i - 1.5) * 10
     path = " ".join(f"{'M' if j == 0 else 'L'}{xm(dx) + off:.1f} {ym(v):.1f}" for j, (dx, v) in enumerate(s))
     dash = "" if k[1] == 0.5 else ' stroke-dasharray="4 3"'
     svg.add(f'<path d="{path}" fill="none" stroke="{SERIES[i]}" stroke-width="2"{dash}/>')
     for dx, v in s:
         marker(svg, SHAPES[i], xm(dx) + off, ym(v), SERIES[i], f"{lab}, dx {dx:.0e}: rule R − Δ {v:+.4f}")
 v24 = pts[(24.07972, 0.5)][1e-4]
-callout(svg, xm(1e-4) - 4.5, ym(v24), f"dx 1e-4: {v24:+.4f} (D 24.08), {pts[(30.068824, 0.5)][1e-4]:+.4f} (D 30.07)",
+callout(svg, xm(1e-4) - 15, ym(v24), f"dx 1e-4: {v24:+.4f} (D 24.08), {pts[(30.068824, 0.5)][1e-4]:+.4f} (D 30.07)",
         dx=40, dy=-40)
 legend(svg, x0 + w, y0 + h + 58, [(lab, SERIES[i]) for i, (_, lab) in enumerate(KINDS)])
 hgt = footnote(svg, [f"choptuik-large-d-raw {commit[:8]} I1156-macm3/stage2/verdict/s2_jobs.csv, "
