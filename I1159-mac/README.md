@@ -52,3 +52,7 @@ qr_pivot's raw arguments (`MW_box.dump.tsv`), exit 0. For the dh370 counterpart 
 ## FLINT probe of exact arguments (2026-12-03, commit 91ae414e)
 
 `python3 solver/proof/flint_probe.py --exact > flint_probe_exact_mac.txt`.
+
+## FLINT probe of exact arguments, rerun (2026-12-03, commit 481e2ab8)
+
+The first exact probe built its double arguments with a libm pow, which differs between platforms; this rerun builds them with ldexp. `flint_probe_exact2_mac.txt`.
