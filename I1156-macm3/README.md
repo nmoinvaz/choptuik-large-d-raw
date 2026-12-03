@@ -136,3 +136,5 @@ Registered on #1156 before the run (t5's word, 2026-12-03).
 | `stage2/code/s2b_estimate.py`, `stage2/summary/s2b_estimate.csv` | (b)'s cost estimate per machine |
 | `stage2/code/s2b.sh`, `s2b_check.py` | (b): the width-0.5 jobs at dx 1×10⁻⁴ at D 24.08 (dh170-fedora, 6 threads) and D 30.07 (macbook-air-m3, 4 threads), and their reading; `s2b/selftest.log` (exit 0), `s2b/selftest_mutate_bar.log` (exit 1), `s2b/prof_dh170_t6.log` |
 | `stage2/code/s2b_dh170.sh`, `stage2/s2b/stopped_7h_cap/` | (b) at D 24.08 restarted on dh170 at 10:08:37 UTC with t5's 8.5 h cap (`--cap=30000`, alarm 30600 s), because its 7 h estimate was 7.37 h; the 7 h run, stopped at 10:08 UTC before its first evolution ended, left an empty record and the log of its stop |
+| `stage2/s2a/` (results), `stage2/summary/s2a_arith_or_module.csv` | (a)'s guard and bisection in the float64 mode (`s2a.out`, all exit 0) and `s2a_check.log` (exit 0): **arithmetic**. Rule R reads 1.7919, −0.2820 from double-double's and +0.2476 from #358's float64 |
+| `stage2/s2b/g_D24.0797_dx0.0001*` | (b)'s vacuum guard at D 24.08, dx 1×10⁻⁴ (macbook-air-m3, 3 threads, exit 0) |
