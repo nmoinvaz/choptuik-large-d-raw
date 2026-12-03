@@ -9,7 +9,7 @@ written in GAMMA.md 6.1 before the run: a sign change of det S in a grid interva
     python3 lam_scan.py pilot REPO [--mutate=xi1] [--tol5=1e-5]   reproduces the checks logs' singular values at lambda = 0.5 and 1
     python3 lam_scan.py eval REPO OUT.jsonl --part=i/n   one worker of the scan (M 5 tasks first, then M 3), resumable
     python3 lam_scan.py refine REPO OUT.jsonl REF.jsonl  secant on det S in each candidate interval, to |dlam| < 1e-6
-    python3 lam_scan.py controls OUT.jsonl [--coarse]    planted zeros on the stored evaluations; --coarse must exit 1
+    python3 lam_scan.py controls OUT.jsonl [--coarse] [--factor=poly]   planted zeros on the stored evaluations; --coarse must exit 1
     python3 lam_scan.py report OUT.jsonl [REF.jsonl]     the candidates per M, the CSV and the table
 
 Exit codes: pilot 0 when every value reproduces; controls 0 when every planted zero is found as a new candidate and
@@ -99,10 +99,16 @@ def rho_of(S):
     return sv[1] / sv[0]
 
 
+FACTOR = "bounded"
+
+
 def plant(S, lam, ps):
+    """a planted zero at p: row 1 of S times (lam - p) ('poly', the literal GAMMA.md 6.1 text) or (lam - p)/(1 + |lam - p|)
+    ('bounded'). The first form scales row 1 by up to 74x at lam < 1, and rho is not invariant under row scaling: it put
+    rho < 1e-3 flags at lam = 0.05 to 1.15 (logs/controls_poly_factor.log). The bounded form vanishes only at p."""
     S = np.array(S, float)
     for p in ps:
-        S[0, :] *= (lam - p)
+        S[0, :] *= (lam - p) if FACTOR == "poly" else (lam - p) / (1 + abs(lam - p))
     return S
 
 
@@ -129,10 +135,12 @@ def poleish(pts, lo, hi):
     if i == 0 or i + 2 >= len(lams):
         return False
     d = lambda l: abs(np.linalg.det(np.array(pts[l]["S"])))
-    return d(lo) > d(lams[i - 1]) and d(hi) > d(lams[i + 2])
+    return bool(d(lo) > d(lams[i - 1]) and d(hi) > d(lams[i + 2]))
 
 
 def controls(a):
+    global FACTOR
+    FACTOR = a.factor
     ev = load(a.out)
     ok = True
     for M in sorted(ev):
@@ -153,6 +161,8 @@ def refine(a):
     ev = load(a.out)
     out = open(a.ref, "a")
     for M in sorted(ev):
+        if a.Ms and M not in a.Ms:
+            continue
         pts = ev[M]
         H, x = setup(a.repo, M)
         for lo, hi, kind in candidates(pts):
@@ -210,7 +220,10 @@ def main():
     ap.add_argument("--part", default="0/1")
     ap.add_argument("--coarse", action="store_true")
     ap.add_argument("--tol5", type=float, default=0.0)
+    ap.add_argument("--Ms", default="")
+    ap.add_argument("--factor", default="bounded", choices=["bounded", "poly"])
     a = ap.parse_args()
+    a.Ms = [int(t) for t in a.Ms.split(",") if t]
     if a.cmd == "pilot":
         a.repo = a.args[0]
         pilot(a)

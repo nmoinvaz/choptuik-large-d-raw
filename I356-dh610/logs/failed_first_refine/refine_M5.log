@@ -1,0 +1,33 @@
+M 5 [0.95,1.05] it 0: lam 0.990595884 det +6.0790e+05 rho 1.27e-03
+M 5 [0.95,1.05] it 1: lam 0.998359461 det +1.0758e+05 rho 2.20e-04
+M 5 [0.95,1.05] it 2: lam 0.999697710 det +1.8612e+04 rho 3.80e-05
+M 5 [0.95,1.05] it 3: lam 0.999928181 det +3.7229e+03 rho 7.59e-06
+M 5 [0.95,1.05] it 4: lam 0.999974240 det +7.7433e+02 rho 1.58e-06
+M 5 [0.95,1.05] it 5: lam 0.999983818 det +2.5787e+02 rho 5.26e-07
+M 5 [0.95,1.05] it 6: lam 0.999987007 det -3.4605e+02 rho 7.06e-07
+M 5 [0.95,1.05] it 7: lam 0.999985180 det -6.6820e+02 rho 1.36e-06
+M 5 [0.95,1.05] it 8: lam 0.999984197 det +3.2595e+02 rho 6.65e-07
+Traceback (most recent call last):
+  File "/home/nathan/Source/raw-i314/I356-dh610/lam_scan.py", line 245, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/raw-i314/I356-dh610/lam_scan.py", line 235, in main
+    refine(a)
+    ~~~~~~^^^
+  File "/home/nathan/Source/raw-i314/I356-dh610/lam_scan.py", line 189, in refine
+    out.write(json.dumps(dict(M=M, lo=lo, hi=hi, kind=kind, lam=lam, det=dt, rho=rho, bracket=abs(a1 - a0),
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              pole=poleish(pts, lo, hi) if kind == "sign" else False, its=len(hist))) + "\n")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/json/__init__.py", line 235, in dumps
+    return _default_encoder.encode(obj)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/nathan/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/home/nathan/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "/home/nathan/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type bool is not JSON serializable
+when serializing dict item 'pole'
