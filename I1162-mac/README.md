@@ -17,3 +17,5 @@ Code: `hp/i1162/` on branch `wip/i1162` of choptuik-large-d.
   `work_*.csv` and `work.log` (tail steps and seconds, start distances, the extrapolated start beside them),
   `hindcast.csv` (one row per target D and block), `hindcast_law.csv` (c3 and the D 50000 test per block),
   `hindcast_d100000.csv` (the D 100000 estimate), `hindcast.log`, `step4_blocks.svg`, `step4_law.svg`.
+  `net_k13.py` at cf3f7961: `net_k13.csv` (harmonic 13's and Delta's net movement over each tail beside the logged
+  outer-0 step), `net_k13_inner.csv` (each h13 outer step's inner solve: converged or at its floor, lam), `net_k13.log`.
