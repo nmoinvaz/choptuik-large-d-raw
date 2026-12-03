@@ -52,3 +52,16 @@ four real points, as pulls |residual| / error of equation n against k = n + 2, a
 - `pulls.csv` (series, rank, members' degrees, lp, k, pull), `pulls_members.csv` (chi2, nu, share of chi2 at k >= 21, peak k),
   `pulls_control.csv` (D1's rms pull per k over the 10 draws 547000+i), `pulls_vs_k.svg`. `*_mutate_err_x0.1.*`: the weights at
   0.1 x the measured errors (every pull x10.0). `pulls.log`, `pulls_mutate_err_x0.1.log`: stdout.
+
+## Sigma pairs (2026-12-03, `pairs/`)
+
+Code: `solver/inner_amp/sigma_pairs.py` on `wip/i668` (choptuik-large-d, 294f7d74; the reading and the control are in its docstring,
+committed at 9024c382 before any ratio was computed). A desk check on the stored `solver/inner_amp/scan*/sigF_*.json` files, nothing
+recomputed: |sigma_k(scan45J1250) - sigma_k(partner)| / err_k for k = 13..22, the reference's quoted error (the one E6's weights use)
+and the partner's own.
+
+- `sigma_pairs.csv` (one row per node, partner, k: delta, both errors, both ratios), `sigma_pairs_table.csv` (one row per node and
+  partner: ratios k13..k22, max over 17..20, the files' commits in choptuik-large-d). `sigma_pairs.log`, `sigma_pairs_mutate_shift19.log`
+  (the control, which must pass), `sigma_pairs_mutate_wrongk.log` (must fire).
+- The K49 J1250 and K49 J1500 files were made on dh610 and win2 (I1003-dh610, I1003-win2 READMEs); K43 J1500 on the Mac and win2
+  (T94-mac, T94-win2, I390-mac).
