@@ -1,0 +1,98 @@
+== selftest
+ok   maps 6x7: |An Syn - I| 4.4e-16, odd analysis vs extension 3.6e-16, arb vs f64 1.1e-15
+ok   literal 6x7: production 2.613553540e+01 literal 2.613553540e+01 folded 2.613553540e+01 (rel 1.1e-16), phase row 2.0e-17
+ok   literal 8x9: production 4.063545434e+01 literal 4.063545434e+01 folded 4.063545434e+01 (rel 3.3e-16), phase row 0.0e+00
+ok   operators 6x7:
+  w1 cos t: 1.031494141 vs closed form 1.031494141 (rel 1.1e-15)
+  w1 d_t: 2 vs closed form 2 (rel 6.7e-16)
+  w2 cos t: 1.031494141 vs closed form 1.031494141 (rel 2.4e-15)
+  w2 d_t: 2 vs closed form 2 (rel 2.0e-15)
+  w2 xi: 1.25 vs closed form 1.25 (rel 2.4e-15)
+  w2 cos t xi: 1.289367676 vs closed form 1.289367676 (rel 1.8e-15)
+  w2 d_xi: 24.4235264 vs closed form 24.4235264 (rel 6.7e-16)
+  w3 cos t: 1.031494141 vs closed form 1.031494141 (rel 2.4e-15)
+  w3 d_t: 2 vs closed form 2 (rel 2.0e-15)
+  w3 xi: 1.25 vs closed form 1.25 (rel 2.4e-15)
+  w3 cos t xi: 1.289367676 vs closed form 1.289367676 (rel 1.8e-15)
+  w3 d_xi: 24.4235264 vs closed form 24.4235264 (rel 6.7e-16)
+  w4 cos t: 1.01574707 vs closed form 1.01574707 (rel 2.4e-15)
+  w4 d_t: 2.5 vs closed form 2.5 (rel 1.8e-15)
+  w4 xi: 1.25 vs closed form 1.25 (rel 1.6e-15)
+  w4 cos t xi: 1.269683838 vs closed form 1.269683838 (rel 1.6e-15)
+  w4 d_xi: 24.4235264 vs closed form 24.4235264 (rel 6.7e-16)
+ok   operators 8x9:
+  w1 cos t: 1.031494141 vs closed form 1.031494141 (rel 1.3e-15)
+  w1 d_t: 3 vs closed form 3 (rel 1.3e-15)
+  w2 cos t: 1.031494141 vs closed form 1.031494141 (rel 4.7e-15)
+  w2 d_t: 3 vs closed form 3 (rel 3.8e-15)
+  w2 xi: 1.25 vs closed form 1.25 (rel 2.4e-15)
+  w2 cos t xi: 1.289367676 vs closed form 1.289367676 (rel 2.0e-15)
+  w2 d_xi: 34.49707315 vs closed form 34.49707315 (rel 6.7e-16)
+  w3 cos t: 1.031494141 vs closed form 1.031494141 (rel 4.7e-15)
+  w3 d_t: 3 vs closed form 3 (rel 3.8e-15)
+  w3 xi: 1.25 vs closed form 1.25 (rel 2.4e-15)
+  w3 cos t xi: 1.289367676 vs closed form 1.289367676 (rel 2.0e-15)
+  w3 d_xi: 34.49707315 vs closed form 34.49707315 (rel 6.7e-16)
+  w4 cos t: 1.01574707 vs closed form 1.01574707 (rel 4.4e-15)
+  w4 d_t: 3.5 vs closed form 3.5 (rel 4.7e-15)
+  w4 xi: 1.25 vs closed form 1.25 (rel 3.1e-15)
+  w4 cos t xi: 1.269683838 vs closed form 1.269683838 (rel 2.0e-15)
+  w4 d_xi: 34.49707315 vs closed form 34.49707315 (rel 8.9e-16)
+ok   planted f64 6x7 (a = 1e+06): |J| 1.48363675e+05 vs 1.48363675e+05, |J^-1| 1.98632181e+01 vs 1.98632181e+01, kappa_w 2.946980e+06 vs 2.946980e+06 (rel 3.0e-10)
+ok   planted f64 8x9 (a = 1e+04): |J| 7.69428462e+04 vs 7.69428462e+04, |J^-1| 1.97009473e+01 vs 1.97009473e+01, kappa_w 1.515847e+06 vs 1.515847e+06 (rel 4.8e-11)
+ok   planted sens 6x7 (a = 1e+04): base 2.3285e+05 vs 2.3285e+05, mu x0.1 1.2798e+06 vs 1.2798e+06, mu x10 1.2806e+06 vs 1.2806e+06, phase x0.1 2.3457e+04 vs 2.3457e+04, phase x10 2.3268e+06 vs 2.3268e+06 (rel 6.9e-15)
+ok   planted sens 8x9 (a = 1e+04): base 8.5083e+04 vs 8.5083e+04, mu x0.1 4.6699e+05 vs 4.6699e+05, mu x10 4.6794e+05 vs 4.6794e+05, phase x0.1 8.6768e+03 vs 8.6768e+03, phase x10 8.4914e+05 vs 8.4914e+05 (rel 2.5e-14)
+ok   planted arb 4x5 at 256 bits (a = 1e30): |J| 4.07385763e+30 vs 4.07385763e+30, |J^-1| 1.98898097e+01 vs 1.98898097e+01, kappa_w 8.102825e+31 vs 8.102825e+31 (rel 1.1e-15)
+ok   arb paths 4x5 (a = 1e+04, 256 bits): kappa_w 1.07233181e+06 vs dense 1.07233181e+06 vs closed form 1.07233181e+06 (rel 1.3e-15), residual 1.1e-71
+ok   arb paths 6x7 (a = 1e+04, 256 bits): kappa_w 1.53810845e+06 vs dense 1.53810845e+06 vs closed form 1.53810845e+06 (rel 1.8e-15), residual 2.8e-71
+selftest passed
+exit 0
+== selftest --mutate=xcscale
+ok   maps 6x7: |An Syn - I| 4.4e-16, odd analysis vs extension 3.6e-16, arb vs f64 1.1e-15
+ok   literal 6x7: production 2.613553540e+01 literal 2.613553540e+01 folded 2.613553540e+01 (rel 1.1e-16), phase row 2.0e-17
+ok   literal 8x9: production 4.063545434e+01 literal 4.063545434e+01 folded 4.063545434e+01 (rel 3.3e-16), phase row 0.0e+00
+ok   operators 6x7:
+  w1 cos t: 1.031494141 vs closed form 1.031494141 (rel 1.1e-15)
+  w1 d_t: 2 vs closed form 2 (rel 6.7e-16)
+  w2 cos t: 1.031494141 vs closed form 1.031494141 (rel 2.4e-15)
+  w2 d_t: 2 vs closed form 2 (rel 2.0e-15)
+  w2 xi: 1.25 vs closed form 1.25 (rel 2.4e-15)
+  w2 cos t xi: 1.289367676 vs closed form 1.289367676 (rel 1.8e-15)
+  w2 d_xi: 24.4235264 vs closed form 24.4235264 (rel 6.7e-16)
+  w3 cos t: 1.031494141 vs closed form 1.031494141 (rel 2.4e-15)
+  w3 d_t: 2 vs closed form 2 (rel 2.0e-15)
+  w3 xi: 1.25 vs closed form 1.25 (rel 2.4e-15)
+  w3 cos t xi: 1.289367676 vs closed form 1.289367676 (rel 1.8e-15)
+  w3 d_xi: 24.4235264 vs closed form 24.4235264 (rel 6.7e-16)
+  w4 cos t: 1.01574707 vs closed form 1.01574707 (rel 2.4e-15)
+  w4 d_t: 2.5 vs closed form 2.5 (rel 1.8e-15)
+  w4 xi: 1.25 vs closed form 1.25 (rel 1.6e-15)
+  w4 cos t xi: 1.269683838 vs closed form 1.269683838 (rel 1.6e-15)
+  w4 d_xi: 24.4235264 vs closed form 24.4235264 (rel 6.7e-16)
+ok   operators 8x9:
+  w1 cos t: 1.031494141 vs closed form 1.031494141 (rel 1.3e-15)
+  w1 d_t: 3 vs closed form 3 (rel 1.3e-15)
+  w2 cos t: 1.031494141 vs closed form 1.031494141 (rel 4.7e-15)
+  w2 d_t: 3 vs closed form 3 (rel 3.8e-15)
+  w2 xi: 1.25 vs closed form 1.25 (rel 2.4e-15)
+  w2 cos t xi: 1.289367676 vs closed form 1.289367676 (rel 2.0e-15)
+  w2 d_xi: 34.49707315 vs closed form 34.49707315 (rel 6.7e-16)
+  w3 cos t: 1.031494141 vs closed form 1.031494141 (rel 4.7e-15)
+  w3 d_t: 3 vs closed form 3 (rel 3.8e-15)
+  w3 xi: 1.25 vs closed form 1.25 (rel 2.4e-15)
+  w3 cos t xi: 1.289367676 vs closed form 1.289367676 (rel 2.0e-15)
+  w3 d_xi: 34.49707315 vs closed form 34.49707315 (rel 6.7e-16)
+  w4 cos t: 1.01574707 vs closed form 1.01574707 (rel 4.4e-15)
+  w4 d_t: 3.5 vs closed form 3.5 (rel 4.7e-15)
+  w4 xi: 1.25 vs closed form 1.25 (rel 3.1e-15)
+  w4 cos t xi: 1.269683838 vs closed form 1.269683838 (rel 2.0e-15)
+  w4 d_xi: 34.49707315 vs closed form 34.49707315 (rel 8.9e-16)
+ok   planted f64 6x7 (a = 1e+06): |J| 1.48363675e+05 vs 1.48363675e+05, |J^-1| 1.98632181e+01 vs 1.98632181e+01, kappa_w 2.946980e+06 vs 2.946980e+06 (rel 3.0e-10)
+ok   planted f64 8x9 (a = 1e+04): |J| 7.69428462e+04 vs 7.69428462e+04, |J^-1| 1.97009473e+01 vs 1.97009473e+01, kappa_w 1.515847e+06 vs 1.515847e+06 (rel 4.8e-11)
+ok   planted sens 6x7 (a = 1e+04): base 2.3285e+05 vs 2.3285e+05, mu x0.1 1.2798e+06 vs 1.2798e+06, mu x10 1.2806e+06 vs 1.2806e+06, phase x0.1 2.3457e+04 vs 2.3457e+04, phase x10 2.3268e+06 vs 2.3268e+06 (rel 6.9e-15)
+ok   planted sens 8x9 (a = 1e+04): base 8.5083e+04 vs 8.5083e+04, mu x0.1 4.6699e+05 vs 4.6699e+05, mu x10 4.6794e+05 vs 4.6794e+05, phase x0.1 8.6768e+03 vs 8.6768e+03, phase x10 8.4914e+05 vs 8.4914e+05 (rel 2.5e-14)
+ok   planted arb 4x5 at 256 bits (a = 1e30): |J| 4.07385763e+30 vs 4.07385763e+30, |J^-1| 1.98898097e+01 vs 1.98898097e+01, kappa_w 8.102825e+31 vs 8.102825e+31 (rel 1.1e-15)
+FAIL arb paths 4x5 (a = 1e+04, 256 bits): kappa_w 6.21521897e+05 vs dense 1.07233181e+06 vs closed form 1.07233181e+06 (rel 4.2e-01), residual 1.1e-71
+FAIL arb paths 6x7 (a = 1e+04, 256 bits): kappa_w 8.50687781e+05 vs dense 1.53810845e+06 vs closed form 1.53810845e+06 (rel 4.5e-01), residual 2.8e-71
+selftest FAILED
+exit 1
