@@ -78,6 +78,8 @@ if len(args) >= 2 and not MUT:
     import data_graphs  # noqa: E402
     from data_graphs import INK, SERIES, SHAPES, Svg, axes, callout, footnote, legend, marker  # noqa: E402
 
+    data_graphs.nice_log_ticks = lambda lo, hi: [10.0 ** e for e in range(math.ceil(math.log10(lo) - 1e-9),
+                                                                          math.floor(math.log10(hi) + 1e-9) + 1)]
     svg = Svg(720)
     svg.text(16, 24, "D 40.02 in double-double: a fast part appears at dx 5e-5, 4 decades above the coarser grids'",
              size=14, fill=INK, weight="bold")
@@ -95,7 +97,7 @@ if len(args) >= 2 and not MUT:
             marker(svg, SHAPES[i], xm(px), ym(py), SERIES[i], f"dx {dx}: t {px:.3f}, fast part {py:.4g}")
     k = int(np.argmax(fastv["5e-5"]))
     callout(svg, xm(bins[k] + 0.125), ym(fastv["5e-5"][k]),
-            f"dx 5e-5: {fastv['5e-5'][k]:.3g} at t {bins[k]:.2f}–{bins[k] + 0.25:.2f}", dx=40, dy=30)
+            f"dx 5e-5: {fastv['5e-5'][k]:.3g} at t {bins[k]:.2f}–{bins[k] + 0.25:.2f}", dx=-60, dy=60)
     legend(svg, x0 + wd, y0 + ht + 58, [(f"dx {dx}", SERIES[i]) for i, dx in enumerate(DXS)])
     hgt = footnote(svg, [f"choptuik-large-d-raw {args[1][:8]} I1156-macm3/stage1b/runs/dd_D40_dx*_central.npy",
                          "I1156-macm3/stage1b/summary/d40_fast.csv (code/d40_check.py)"],
