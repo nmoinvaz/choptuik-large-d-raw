@@ -1,0 +1,24 @@
+ok   D1 the bounds of the derivation hold at 10^4 points
+ok   D1 control: with cos rho replaced by sin rho in the lower end the bound check fails
+ok   D2 soundness: 0 of 32400 points outside the ball of sin, cos, exp (10800 per function)
+ok   D2 control: dropping the sin delta term puts 19447 of 32400 points outside
+ok   D3 tightness: worst ratio 1.249 (bound 1.4) and 1.0039 on the arc's xi (bound 1.05)
+ok   D3 control: the bound cos delta in [sin rho, 1] gives ratio 6.4e+31 and 5.1e+02
+ok   D4 two evaluations of every helper agree
+ok   D4 the stored vectors (data/detla_vectors.json) are reproduced bit for bit
+ok   D4 control: one ulp changed in one stored vector no longer matches
+ok   D4 control: one unit changed in the mantissa of sin m no longer matches
+ok   D5 qr_mid: |QR - A| and |Q^H Q - I| below 1e-14, R diagonal positive
+ok   D5 perron_mid against eig to 1e-14, positive unit vector
+ok   D5 inv_mid and solve_mid by the residual
+ok   D5 norms_mid is the correctly rounded exact norm
+ok   D5 argsort_stable equals a stable sort, ties by index
+ok   D5 matmul_mid is the correctly rounded exact product
+ok   D5 acos_mid is the nearest float64 to acos
+ok   D5 control: a planted wrong sign (R -> -R) breaks the positive-diagonal check
+ok   D5 control: a swapped tie is not the stable order
+ok   D6 no import of scipy, math, cmath or numpy.linalg, and no numpy.linalg or transcendental in the helpers
+ok   D6 __all__ is the provided list
+ok   D6 control: an added import of numpy.linalg is found
+ok   D6 control: an added np.linalg call in the helpers is found
+SELFTEST PASS
