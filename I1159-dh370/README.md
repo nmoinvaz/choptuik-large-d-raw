@@ -83,3 +83,20 @@ The stand-in audit with every source replaced: `numpy.linalg.qr`, `numpy.argsort
 
 SY's log shows "box exit 1, krawczyk exit 1": those steps were skipped (STEPS=row); the script printed the status of the skipped test.
 Fixed in commit 956504e0 (skipped steps say skipped).
+
+## Step 3: the call sites behind la.py (2026-12-03, commit 8656b9ab)
+
+dh370 runs of audit_1159.sh at 8656b9ab: F2 (flint, the default), N2 (`DETLA_LA=numpy`), P2 (flint, `DETLA_LA_PERTURB_QR=3`, box only), O2
+(flint, `DETLA_LA_OFF=cexp`, box and row); earlier at a mid-state of the tree: L1 (numpy), F1 (flint). Mac MF, ML, MO and win2 WF are in
+I1159-mac and I1159-win2.
+
+| comparison (leaves of the JSON, timing aside) | box | row 11 | Krawczyk output |
+|---|---|---|---|
+| N2 (numpy) against the runs before the change (A) | 0 | 0 | equal (the recorded sha of fixed_point_M.py aside) |
+| Mac MF (flint) against F2 | **0** | **0** | **equal** |
+| win2 WF (flint) against F2 | **0** | (WF_runs not pushed; the 12 printed disc lines equal) | **equal** |
+| control: Mac ML (numpy) against N2 | 807 | 24 | differs |
+| control: Mac MO (cexp off) against O2 (cexp off) | 28 | 0 | (skipped) |
+| control: Mac MO against F2 | 161 | 33 | |
+| F2 (flint) against N2 (numpy) | 823 | 35 | |
+| P2 (one ulp in a Q) against F2 | 0 (absorbed from step 6 on: P2's per-step state differs at steps 0 to 5) | | |
