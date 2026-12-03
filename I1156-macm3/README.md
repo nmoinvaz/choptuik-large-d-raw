@@ -71,3 +71,20 @@ Discrepancy 3: stage 1's D 60 eigenvalue (max Re λ 26.9 at dx 4e-4, 72.7 at 2e-
 over t = 7) does not show in the double-double evolution, whose central signal decays at late times (rate −2.13 and
 −2.15, `stage1b/summary/late_1b.csv`) and stays finite. That eigenvalue is *inferred* to be an artifact of the
 eigensolver on a strongly non-normal matrix.
+
+## Stage 1b diagnosis: D 40.02 at dx 5×10⁻⁵ against its prediction
+
+The run `stage1b/code/stage1b_d40.sh` (`ell_vac_dd.py run dd_D40_dx5e-5 40.020065 5e-5`, 23:51:34–00:07:29 UTC,
+exit 0, `stage1b/runs/stage1b_d40.out`) tests the reading that G_b fails at D 40.02 by truncation. The prediction was
+posted first (#1156 comment 7362507635): pass if the run ends with status 0 and d₂/d₃ lies in [3, 4.5].
+
+| path | what |
+|---|---|
+| `stage1b/runs/dd_D40_dx5e-5.json`, `_central.npy`, `.log` | the run |
+| `stage1b/code/d40_check.py` | `summary/d40_prediction.csv` (the rule's verdict) and `summary/d40_fast.csv` (the part of χ(0) faster than about 0.03 in t, per window of 0.25, per dx); `d40_check.log` (FAIL, exit 1), `d40_check_mutate.log` (`--mutate`: g at dx 5×10⁻⁵ set to the prediction, PASS, exit 0); with the graph's arguments it draws `graphs/d40_fast.svg` |
+
+Result: the prediction fails. g(5×10⁻⁵) is 34662.8 against the band 8315.9–8342.4, so d₂/d₃ is 0.009. The smooth part
+of χ(0) still converges (its largest value grows 1123, 1150, 1164 ×A at dx 2×10⁻⁴, 10⁻⁴, 5×10⁻⁵). A fast part of
+χ(0) appears at dx 5×10⁻⁵ alone: about 36·A at its largest, against at most 1.7×10⁻³·A at the three coarser dx, and it
+is above theirs from the first window (t < 0.25). The truncation reading is withdrawn; the cause of the fast part is
+not known.
