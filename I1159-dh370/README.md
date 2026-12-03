@@ -60,3 +60,9 @@ Mac side: I1159-mac (MS, MW, MT, MT2 runs and `flint_probe_*_mac.txt`), same com
 | `flint_probe.py --exact` (fixed, `math.ldexp`) | `flint_probe_exact2_dh370.txt` | 800 blocks of 500 exact arguments (`sin`, `cos`, `exp`, `atan`, `log`; 128, 256, 320, 1024 bits) identical on both platforms |
 
 The proposal for deterministic ball functions, with its measurements and controls, is on the issue (comment 7372414962).
+
+## win2 (x86-64 Windows) against dh370 and the Mac
+
+t5's I1159-win2 (1e609188): the four probes give 0 differing lines against dh370 in every mode (133, 801, 1401, 6041 lines) and
+against the Mac 0 (plain, `--exact`) and 437 (`--wide`), 322 (`--all`). The two x86-64 builds agree; the Mac (arm64) differs for
+sin, cos and the functions built on them with balls of radius 1e-5 and wider. Step 2's criteria are on the issue.
