@@ -12,7 +12,8 @@ HP_HORIZON_RELAXED=1 OPENBLAS_NUM_THREADS=1`, one process at nice 10, 6 threads.
 - `inputs_manifest.csv`: git blob, size and path of every input file. Each is a file of this repository at the path
   given (`I1098-mac-a/…`, `I1098-mm5/…`, `I1162-mac/…`, `I1162-code/…`); the runs read copies of them.
 - `stageA/`: predicted states P (D 20000, D 50000), their per-block errors against the released states R, the builder's
-  checks (A1, A2) and their controls, then F of P, T, R and of the perturbed P (B1-B3).
+  checks (A1, A2) and their controls, then F of P, T, R and of the perturbed P (B1-B3). `stageA_F.csv`,
+  `stageA_b3.csv`, `stageA_tables.md` and `stageA_F.svg` come from `hp/i1163/f_table.py` and `graph_F.py`.
 - `step2/`: the out-and-back test (S2a-S2c) on the h13 tails of the ladder, D 622 to 8000: `outback.csv` (one row per
   tested run), `outback_skipped.csv`, `outback_ref.csv` (the far points' own pairs), `outback_table.md`, `outback.svg`,
   and the logs of the run, its mutation (`--mutate=flip`, exit 1 by design) and the planted copy. Inputs: the 61 logs of
