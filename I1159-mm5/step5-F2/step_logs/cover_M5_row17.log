@@ -1,0 +1,29 @@
+nice -n 10 /Users/nathan/venv-314/bin/python lemma6b1_cover_M.py row --M=5 --h=1e-18 --tag=_cert --x=2.7185791892117424129838364801284328088346127237383,0.99922840320656778341382852244561290493008493287400,0.14920357491144750568385993252030607895883448797542,0.014719052490251352880370993221847567330326070847323,0.0084053469057616610717371606774095980018242241353148,0.0014703451815915780267358143174281560008811122540642 --j=17
+M = 5 row 17 (|u| = 23.46, r = 6, n = 50) disc 0/9: ok True, Lam 0.332, box radius 1.2e-12, sup|y - y0| 12.041, 0 Lohner steps [0 s]
+M = 5 row 17 (|u| = 23.46, r = 6, n = 50) disc 1/9: ok True, Lam 0.317, box radius 2.9e-12, sup|y - y0| 10.577, 242 Lohner steps [65 s]
+M = 5 row 17 (|u| = 23.46, r = 6, n = 50) disc 2/9: ok True, Lam 0.285, box radius 1.0e-11, sup|y - y0| 7.492, 467 Lohner steps [123 s]
+M = 5 row 17 (|u| = 23.46, r = 6, n = 50) disc 3/9: ok True, Lam 0.263, box radius 2.4e-11, sup|y - y0| 5.43, 633 Lohner steps [166 s]
+M = 5 row 17 (|u| = 23.46, r = 6, n = 50) disc 4/9: ok True, Lam 0.256, box radius 7.1e-11, sup|y - y0| 4.14, 797 Lohner steps [210 s]
+M = 5 row 17 (|u| = 23.46, r = 6, n = 50) disc 5/9: ok True, Lam 0.254, box radius 3.3e-10, sup|y - y0| 3.336, 1014 Lohner steps [268 s]
+M = 5 row 17 (|u| = 23.46, r = 6, n = 50) disc 6/9: ok True, Lam 0.250, box radius 2.5e-09, sup|y - y0| 2.833, 1256 Lohner steps [333 s]
+M = 5 row 17 (|u| = 23.46, r = 6, n = 50) disc 7/9: ok True, Lam 0.242, box radius 2.4e-08, sup|y - y0| 2.528, 1487 Lohner steps [390 s]
+M = 5 row 17 (|u| = 23.46, r = 6, n = 50) disc 8/9: ok True, Lam 0.228, box radius 5.8e-07, sup|y - y0| 2.364, 1689 Lohner steps [441 s]
+Traceback (most recent call last):
+  File "/Users/nathan/Source/i1159-step5-work-F2/solver/proof/lemma6b1_cover_M.py", line 685, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/i1159-step5-work-F2/solver/proof/lemma6b1_cover_M.py", line 635, in main
+    row_run(M, int(opts["j"]), h)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/i1159-step5-work-F2/solver/proof/lemma6b1_cover_M.py", line 553, in row_run
+    res = LDM.certify(M, c, X[:nd], X[nd], str(rw["r"]), rw["n"], mutate=mutate)
+  File "/Users/nathan/Source/i1159-step5-work-F2/solver/proof/lemma6b1_disc_M.py", line 90, in certify
+    om = perron_weights(L)
+  File "/Users/nathan/Source/i1159-step5-work-F2/solver/proof/lemma6b1_disc.py", line 110, in perron_weights
+    v = la.perron_vector(Lf)
+  File "/Users/nathan/Source/i1159-step5-work-F2/solver/proof/la.py", line 83, in perron_vector
+    return detla.perron_mid(a)[1]
+           ~~~~~~~~~~~~~~~~^^^
+  File "/Users/nathan/Source/i1159-step5-work-F2/solver/proof/detla.py", line 232, in perron_mid
+    raise ValueError("perron_mid: no convergence")
+ValueError: perron_mid: no convergence
