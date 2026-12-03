@@ -155,4 +155,32 @@ over fit choices, not an error bar. The planted checks: a fold (1 + e/0.055)^½ 
   the visibility bar 1e-12 and jP 11's first visible point (n −39.76) marked. Drawn on the Mac by
   `hp/i1107/plot_pin.py I1107-dh610/step3/pin -o pin_rdf.svg` from dh610's CSVs (`checks3.csv`, `pin16j11/pinc.csv`,
   `pin16j9/pind.csv`): first at code 9640248a with the CSVs of 23:25 UTC, then with x_m^(1−n) (x_m 0.21875) added and
-  the CSVs of 01:10 UTC (jP 9 to n −52.9).
+  the CSVs of 01:10 UTC (jP 9 to n −52.9). Redrawn at 03:15 UTC on 2026-12-03 with a corrected title: from n −61.2 on, the pinned
+  states are roots of the ks-200 truncation only (horizon tails 2.4e-14 to 9.5e-3, `I1107-dh610/step3/pin/tails_j11.txt`),
+  so the rise of rDF and max|F| measures the truncation, and the point marked at n −39.76 is not a visible selection
+  (the withdrawal is on #1107).
+
+### step3/qd/
+
+Amendment 12's checks of the mixed solver (`hp/i1107/negn_qd.py`: the centre series and outward Taylor steps in
+quad-double, `qdarr.py`, matched at x_m2 = 0.453125) that ran on the Mac. The rest run on dh610 (`I1107-dh610/step3/qd/`).
+
+- `c1.txt` and `c1ctl.txt` (code `code_c1.txt`, exits `c1_exits.txt`): C1, qdarr against mpmath at 90 digits. The
+  worst relative error is 9.2e-62 against a bar of 1e-60, exit 0. The control `--mutate trunc` rounds every result to
+  double-double: 3.6e-30, exit 1.
+- `c2*.txt` (exits `c2_exits.txt`): C2, the quad-double outward steps from x_c = 0.21875 to x_m2, against the centre
+  series summed at x_m2 directly (D 67.8, where its radius is 0.89) or against twelve steps (n < 0). `c2*` ran at
+  2a474bf5 (`code_c2.txt`) and `c2b*` at ae34ae10 (`code_c2b.txt`), which makes a non-finite value fail the check.
+
+  | file | state | against | relative difference | bar | exit |
+  |---|---|---|---|---|---|
+  | `c2_D67` | `hp16j11/hp_152051` (D 67.8) | series at x_m2, order 260 | 2.9e-63 | 1e-50 | 0 |
+  | `c2ctl_D67` | the same, `--mutate qdstep` | the same | 0 (the NaNs dropped out) | 1e-50 | 0 |
+  | `c2_n56` | `fix320/fix3_0001` (n −55.9) | twelve steps | 8.3e-40 | 1e-30 | 0 |
+  | `c2_n72` | `neg16j11/fix1_0004` (n −72.3) | twelve steps | 3.0e-40 | 1e-30 | 0 |
+  | `c2b_D67` | `hp16j11/hp_152051` | series at x_m2, order 260 | 2.9e-63 | 1e-50 | 0 |
+  | `c2bctl_D67` | the same, `--mutate qdstep` | the same | inf | 1e-50 | 1 |
+
+  The first control passed because its diverged steps (tail 1.9e20) gave NaN values, which Python's max drops. At the
+  n < 0 states, which are members of the double-double family and not roots of the mixed problem, the steps' tail at
+  order 100 is 1.0e-38 and 1.2e-38, from a singularity of their centre solutions near x 0.5.

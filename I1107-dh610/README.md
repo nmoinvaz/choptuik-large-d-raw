@@ -107,3 +107,17 @@ exit 1, `free.log`) and `spec2_visible.txt` (`spec2.py`: the full Jacobian's spe
 
 `fix320/` (`run_fix320.sh`, amendment 11): jP 11's free march continued at ks 320 from its fix1 states (n −84 to −59),
 `fix3.log`, `fix3.jsonl`, then `tails.txt` and `ksdep.txt` (ks 320 and 380) of its points.
+It was stopped at 02:58 UTC on 2026-12-03 on t5's word (the last line of `fix3.log`): past n −55.9 every solve's first
+full Newton step jumped about 9e-3 along the family, and five retries brought the step in e down to 7.8e-5 with no
+point accepted. A turn found at that step would be an artifact. Its last accepted point, `fix3_0001` (n −55.9), has
+max|F| 8.8e-17 in double-double, the same at ks 320 and 380 (`ksdep.txt`; horizon tail 2.2e-37 and 4.9e-44).
+
+`qd/` (`run_qd.sh`, and `run_qd2.sh` on the threads (a) freed; code in `code.txt`; amendment 12): the checks of the
+mixed solver (`hp/i1107/negn_qd.py`: the centre side in quad-double out to x_m2 = 0.453125) and its march. `checks.txt`
+has every exit code with its time, and `real_D16x.json` is #1098's series again.
+- `c3/` and `c3b/`: C3, the mixed solver against the stored double-double roots at D 67.8 and D 100 (`hp16j11`), with
+  x_m2 = 0.6875 (logs `c3_D67.log`, `c3ctl_D67.log`, `c3_D100.log`).
+- `c5/` and `c5b/`: C5, Newton from `fix320/fix3_0001` (n −55.9) and `neg16j11/fix1_0004` (n −72.3), Δ against the
+  series, and the control at the first root.
+- `c4/`: C4, the Jacobian's spectrum at C5's root, and its control.
+- `march/`: the march from C5's root toward e −0.065, run only if every check passes and every control fails.
