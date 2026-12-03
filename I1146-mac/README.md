@@ -81,8 +81,17 @@ the files in `live_0203/run_0203/` byte for byte (rerun from a clean tree on 202
 | `live_0203/h17_eta.py`, `.out` | the earlier ETA to the coordinator, which missed (below) |
 | `live_0203/watch_h17_outer1.sh` | the read-only poll of the live `rls.log` for outer 1's target line |
 | `live_0203/run_0203/` | the stop rule and its controls on this input |
+| `graph/plot_i1146_shifts.py`, `i1146_shifts.svg` | the shift per harmonic release at the three far points; D 50000's h17 is outer 0 only |
 
 The `h17_eta.py` estimate took inner iteration 0's time and scaled it by h15's inner iteration 1 / 0 ratio, 1.088
 (7203 s / 6621 s). It gave the end of outer 0 as 05:44-08:11 UTC. The run ended it at 03:23:49 UTC: h17's inner iteration 0
 took 23549 s (an 8107 s Jacobian and 2 products at 7721 s) and its iteration 1 took 8086 s (14 products at 578 s), a ratio of
 0.343. The cause of the difference is not established; the ratio was taken from one earlier stage.
+
+The graph is drawn with `hp/data_graphs.py` of the main repository (commit `b88ef02a`):
+
+```
+python3 -I graph/plot_i1146_shifts.py far_shifts.csv live_0203/D50000_live_0203/release_ls.jsonl <hp dir> graph/i1146_shifts.svg 3659dfe1e
+```
+
+The last argument is the data commit named in the graph's footnote.
