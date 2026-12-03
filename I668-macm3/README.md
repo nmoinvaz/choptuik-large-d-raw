@@ -13,3 +13,5 @@ Source: `I668-rpi5/plants.json` (the 35-plant run of 2026-11-18, E6 as frozen at
   counted it, its zero and that zero's distance from P1.
 - `selftest_E6_rebased_f290ba96.log`: `pade_farend_w.py selftest` after `wip/i668` was rebased onto main b5526afd (f290ba96):
   PASS, S1-S4 and the B-regression, each mutation firing.
+- `e6_plants.svg`: E6's error and noise against the far end's modulus R, one marker per plant, from `e6_plants.csv`
+  (`solver/inner_amp/plot_e6_plants.py`).
