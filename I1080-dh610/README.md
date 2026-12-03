@@ -28,3 +28,7 @@ Walk d2's iteration 1 is the stall that stopped win2's walk d: row 0's harmonics
   `check_start.txt`, `row.jsonl` (the walk's row), `logs/`. Overall: `d3/steps_d3.txt`, `d3/rows_d3.jsonl`, `d3/rows_all.jsonl`
   (d2's row 0 and every d3 row), `d3/control_check_d3.txt`, `d3/D3_DONE.txt`.
 - Walk d2's process was left running as a cross-check; if its iteration 1 returns, its row is compared with `d3/k1/row.jsonl`.
+- `zeros.csv`: the two certified M = 3 zeros, what the M = 5 walks found for them (x1, x2), the fundamental (control target), the
+  control walk d3's last row and d2's stalled row, from `hp/i1080/zeros_csv.py` (choptuik-large-d, wip/i1087-1080) run on a
+  checkout holding the raw files named in each row.
+- `d3/i1080_walk_rows03.svg`: step, distance to the target and |R1| by iteration for the control walk's four rows.
