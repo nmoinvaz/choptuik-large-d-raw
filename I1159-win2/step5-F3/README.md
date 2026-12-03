@@ -7,3 +7,5 @@ Commit under test: 2ab9d5f44051899a87eb63495de8d391c2a3506b (an archive: `git ar
 Run by `step5_run.py`; outputs are under the repository's own relative paths (data/, lemmas_M_runs/, lemma6b1_runs*/, logs/), exits.tsv has every step's exit status, step_logs/ its output.
 
 Stages 1 and 2 complete (stage 1: 39 of 39 steps as expected, 14:57:20; stage 2: 51 of 51, 15:27:08). Stage 3 was running when this was committed: exits.tsv ends at refine_M5_a, and the logs of the four steps then running were left out; the rest of stage 3 follows in a later commit. Outputs a running step had begun to write may be partial until then.
+
+All three stages complete: stage 1 39 of 39, stage 2 51 of 51, stage 3 58 of 58 steps as expected (stage 3 ended 2026-12-03 18:15:00 UTC, rc 0).
