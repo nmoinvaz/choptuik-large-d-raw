@@ -134,3 +134,4 @@ Registered on #1156 before the run (t5's word, 2026-12-03).
 | `stage2/code/s2a_check.py` | the rule written first (arithmetic, module or neither); `s2a/selftest.log` (exit 0), `s2a/selftest_mutate_bar.log` (exit 1) |
 | `stage2/s2a/prof_f64mode_t1.log` | the float64 mode's cost per point and RK stage on one m3 thread |
 | `stage2/code/s2b_estimate.py`, `stage2/summary/s2b_estimate.csv` | (b)'s cost estimate per machine |
+| `stage2/code/s2b.sh`, `s2b_check.py` | (b): the width-0.5 jobs at dx 1×10⁻⁴ at D 24.08 (dh170-fedora, 6 threads) and D 30.07 (macbook-air-m3, 4 threads), and their reading; `s2b/selftest.log` (exit 0), `s2b/selftest_mutate_bar.log` (exit 1), `s2b/prof_dh170_t6.log` |
