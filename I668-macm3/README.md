@@ -39,6 +39,6 @@ Code: `solver/inner_amp/pade_far_floor.py` and `plot_oracle.py` on `wip/i668` (c
   `oracle_floor.json`, `oracle_draws.csv`: every draw's fitted R, shift, iterations, chi2.
 - `controls.csv` (`.json`): the controls (v), (i), (iv), (ii), (iii) on the final code, all passing. `controls_mutate_*.csv`: each
   control's mutation, every one firing. `oracle_vs_e6.svg`: the oracle's noise against E6's on the six plants.
-- `controls_run1_plain_GN.*`, `logs/controls_run1_plain_GN.log`: the first controls run (37ee2031's parent, plain damped
+- `controls_run1_plain_GN.*`, `logs/controls_run1_plain_GN.log`: the first controls run (e5eba523, plain damped
   Gauss-Newton): (i) failed on D1 and D2 (no descent from R + 0.05: the weighted problem is curved on a scale of 1e-7 of the Newton
   step); the other controls passed. The error-floor continuation of 37ee2031 fixed it; the rerun is `controls.csv`.
