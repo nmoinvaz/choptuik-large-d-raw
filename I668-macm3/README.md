@@ -42,3 +42,13 @@ Code: `solver/inner_amp/pade_far_floor.py` and `plot_oracle.py` on `wip/i668` (c
 - `controls_run1_plain_GN.*`, `logs/controls_run1_plain_GN.log`: the first controls run (e5eba523, plain damped
   Gauss-Newton): (i) failed on D1 and D2 (no descent from R + 0.05: the weighted problem is curved on a scale of 1e-7 of the Newton
   step); the other controls passed. The error-floor continuation of 37ee2031 fixed it; the rerun is `controls.csv`.
+
+## Pulls (2026-12-03, `pulls/`)
+
+Code: `solver/inner_amp/pulls.py`, `plot_pulls.py` on `wip/i668` (choptuik-large-d, 999ef9c9; the reading and the control are in
+`pulls.py`'s docstring, committed at aff7e6c4 before any run). The gate's residuals of the three best E6 members at each of the
+four real points, as pulls |residual| / error of equation n against k = n + 2, and the same on D1 with its measured-error noise.
+
+- `pulls.csv` (series, rank, members' degrees, lp, k, pull), `pulls_members.csv` (chi2, nu, share of chi2 at k >= 21, peak k),
+  `pulls_control.csv` (D1's rms pull per k over the 10 draws 547000+i), `pulls_vs_k.svg`. `*_mutate_err_x0.1.*`: the weights at
+  0.1 x the measured errors (every pull x10.0). `pulls.log`, `pulls_mutate_err_x0.1.log`: stdout.
