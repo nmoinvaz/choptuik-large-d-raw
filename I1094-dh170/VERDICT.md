@@ -71,7 +71,7 @@ lines and the same output on unchanged origin/main.
 3. Keep the report's steps 1 to 3 and 5 (merge `wip/mode-horizon-1083` and `wip/i1078-dm` before the README quotes this
    gamma; the M' 160 control and an M' 192 value; #1070's gamma at D 3.15 and 3.425; README text).
 
-## After t5's finishing order (2026-12-03 23:0x UTC)
+## After t5's finishing order (2026-12-03 22:50 UTC)
 
 origin/main had not moved (3b0f778e on GitHub at 22:47 UTC; #1159's all_values.csv change, 2405b32c, is already in it), so
 the rebase onto it was a no-op and nothing conflicted. aa2c3e6d was folded into af470138 with `git commit --fixup` and
@@ -81,3 +81,22 @@ with the CRLF table), 3d0a3247, 78cb7cab; its tree equals aa2c3e6d's. Second pas
 `tau_gamma` 44 of 45; `signchanges` exit 1; `export_lowD_tau_check.py` PASS and its 7 mutations exit 1 with two WRONG
 lines each; `all_values.csv` rebuilds byte for byte (md5 0fa17e20); `export_delta_all.py --verify` prints the first pass's
 output; `check_numbers.py --selftest` 2369 of 2369. Pushed with `--force-with-lease` on its own branch.
+
+## Correction (2026-12-03 23:31 UTC): the wrong raw tree
+
+I ran the review above on the raw clone's origin/main (eee28f29). The documented tree while #1097 is open is the pinned one
+(`bash hp/pinned_raw.sh <raw clone> ../raw-pinned`: raw a4f16c63 plus overlays, here with the three tau folders of
+7ef34ee8 of #1165's branch). Rows 8, 9 (the 221), 10, 13 and 14 and recommendation 2 above are artifacts of that choice.
+
+| # | above | on the pinned tree plus the tau overlays (old code of origin/main 6acc54d6, `I1165-dh170/logs/b1b_*`, `b2_*`) |
+|---|---|---|
+| 8 | `--verify` 221 DIFFERS, 2318 of 2539 rows | 2539 of 2539 rows equal their sources, 0 DIFFERS, 45 of 45 tau cells |
+| 10 | `--lam_screen` 261 of 262, D 242.5664 +2.50e-10 | 344 of 344 within the limits; the only listed offender is off the backbone, D 250.2455 (not in the table) |
+| 13 | `update_delta.py` exit 1 at `--lam_screen` | exit 0 on the pinned tree (#1165's final tree, 37 ok, 4 skipped for no rows, every table 0 new, 0 changed, 0 gone) |
+| 14 | `delta_all` 2539 to 2458, 212 gone; `delta_fits`, `delta_series` shrink | no change: every table 0 new, 0 changed, 0 gone |
+
+What stands: rows 1 to 7 and 11 to 12 and 15 to 18 (they read the three tau folders, which are the same in both trees; the
+44 of 45 of the tau_gamma control too), D1 to D4, and the report's tau-table findings. What falls: "pre-existing failures
+confirmed on main" (the 221 DIFFERS and the D 242.5664 failure exist only on the unpinned tree) and recommendation 2
+(filing them as issues). Recommendation 1 and 3 stand. The sprite's findings 10 and 11 reproduce on the unpinned tree and
+on no other.
