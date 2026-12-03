@@ -1,0 +1,13 @@
+B: without-term grid on the real points: 48 fits, range 1.643893744443 .. 1.643893763128; differences from README's 1.643893744, 1.643893763, centre 1.643893754: ['4.4e-10', '1.3e-10', '2.1e-10'] (tolerance 1e-09): True
+   without-term estimate (centre less the null offset 8.768e-09): 1.643893745, README 1.643893746
+q 1/3: with-term range 1.643893267480 .. 1.643894418453, half-width 5.75e-07 (38.4 x the bar; null mean 2.72e-07); estimate 1.643894041, minus README 2.95e-07
+     with - without = 2.964e-07, null sd 3.05e-08: z 9.71 -> MOVED; README 1.643893746 inside corrected range [1.643893466, 1.643894617]: True
+     null leave-one-out false 'moved' (|z| > 3.0): 0 of 10; planted c0 1e-4, 1e-3 z ['-293.0', '-2879.9']: True
+     c over the 48 fits: median 2.59e-07, [-7.18e-06, 4.95e-06] (null seeds [-2.01e-06, 4.97e-06]); the bar is c0 = 1.7e-07, the rule fires from c0 = 1.0e-06
+q 2/3: with-term range 1.643893514948 .. 1.643894086198, half-width 2.86e-07 (19.0 x the bar; null mean 1.31e-07); estimate 1.643893895, minus README 1.49e-07
+     with - without = 1.502e-07, null sd 1.53e-08: z 9.82 -> MOVED; README 1.643893746 inside corrected range [1.643893610, 1.643894181]: True
+     null leave-one-out false 'moved' (|z| > 3.0): 0 of 10; planted c0 1e-4, 1e-3 z ['-38.0', '-360.3']: True
+     c over the 48 fits: median 2.01e-06, [-5.63e-05, 3.58e-05] (null seeds [-1.57e-05, 3.59e-05]); the bar is c0 = 2.6e-06, the rule fires from c0 = 7.8e-06
+N: false 'moved' on the ten null seeds, leave-one-out (wanted <= 1 per q): {'1/3': 0, '2/3': 0}: True
+P: the planted c0 1e-4 and 1e-3 cells all fire (|z| > 3.0): True
+PASS: every graded criterion holds
