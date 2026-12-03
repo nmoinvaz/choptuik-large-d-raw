@@ -11,3 +11,5 @@ Code: `hp/i1162/` on branch `wip/i1162` of choptuik-large-d.
   0060398c1f729a27324b6d775aff5266ca6ec0721249cb08b541bc75fd4c6cb0 equal the sources'. The ladder records D 250-20000 are
   read from `I1098-mac-a/ladder_records` of this repository.
 - `step1/`: layout (`layout.py`): the tables, the logs, the control, node 4's graph.
+- `step3/`: the held-out test (`hp/i1162/heldout.py` at f741901e): `heldout.csv` (block rows), `heldout_p1.csv` (p1 per
+  harmonic), `heldout_control.csv` (check 4), `heldout.log`, `heldout.svg`.
