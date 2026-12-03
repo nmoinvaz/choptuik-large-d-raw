@@ -132,3 +132,12 @@ Pass 1 in the clean venv: 29 OK, 4 FAIL, 7 NOT RUN (70 min). Pass 2 with `choptu
 - **NOT RUN (2):** `amp_flint` (named as the legacy basis, no invocation or number quoted, the serial reference), and `largeD_linear_poisson`: **not finished in 60 min**, double dh170's limit (it was stopped by pid at 3610 s). It had printed its first two lines by then, and
   the first, `x 0.5 k 30 ... rel 1.0e-19`, is the README's "splits it into the singulant tower at x = 0.5, k = 30 within 10^-19" (README line 1341); the second, `x 0.5 k 60`, has rel 7.1e-5 and the README quotes no k = 60 value for it. The README quotes no run time.
 - Walls against dh170's, for the OK rows over 20 s: `largeD_expand` 110 s (584), `harm_pred` 164 s (643), `struct_eqs` 141 s (376), `struct_symmetry` 39 s (227).
+
+## Part 5: Limits and open problems, Computations and checks, README lines 1997 to 2180 (9 rows). Written before the run
+
+Cap 20 min for the part (dh170: 2 min), row limit 1800 s; pass 1 in the clean venv, then pass 2 with `choptuik-large-d-967`'s interpreter for the rows deferred for a kernel. Predicted from dh170
+(`part5_predicted_dh170.json`): 4 OK and 5 FAIL for these sections.
+- `check_numbers` FAIL (dh170: 2260 of 2262 checks passed); main has changed since, so this may differ. The count the README quotes for it is the one to watch.
+- `check_numbers_selftest`: dh170 FAIL. Predicted OK now: `python3 check_numbers.py --selftest` printed 2293 of 2293 on this machine five times today (venv-i1050, with a kernel). A change from dh170 if so.
+- `mutation_controls`, `horizon_toy`, `plot_gamma`, `plot_modecount`: OK (the last two regenerate a figure that differs from the committed one).
+- `track_c_fold`, `plot_dropoffs`: FAIL as quoted (subcommand and directory not quoted; adapted OK). `singularity_type`: FAIL (exit 1).

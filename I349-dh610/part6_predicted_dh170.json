@@ -1,0 +1,46 @@
+{
+ "git_clone_raw": {
+  "wall": "281 s",
+  "note": "OK"
+ },
+ "pip_install": {
+  "wall": "1 s",
+  "note": "NOT RUN: no existing build on this machine has rustkernel (the 5 venvs under ~/Source tried) (existing build)"
+ },
+ "cargo_test": {
+  "wall": "",
+  "note": "NOT RUN: cargo build: no builds on this pass (coordinator)"
+ },
+ "test_bindings": {
+  "wall": "1 s",
+  "note": "NOT RUN: no existing build on this machine has rustkernel (the 5 venvs under ~/Source tried) (existing build)"
+ },
+ "build_sh_main": {
+  "wall": "",
+  "note": "NOT RUN: build: no builds on this pass (coordinator)"
+ },
+ "hp_build_sh": {
+  "wall": "1 s",
+  "note": "OK (existing build)"
+ },
+ "reproduce_sh": {
+  "wall": "1037 s",
+  "note": "FAIL: exit 1; 13 checks (11 passed, 1 failed, 1 skipped), README says 14"
+ },
+ "reproduce_sh_full": {
+  "wall": "510 s",
+  "note": "FAIL: exit 1; 14 checks (12 passed, 1 failed, 1 skipped), README says 15"
+ },
+ "reproduce_sh_hp": {
+  "wall": "506 s",
+  "note": "FAIL: exit 1 [14 checks (13 passed, 1 failed, 0 skipped), README says 14] (existing build)"
+ },
+ "reproduce_sh_full_hp": {
+  "wall": "474 s",
+  "note": "FAIL: exit 1 [15 checks (14 passed, 1 failed, 0 skipped), README says 15] (existing build)"
+ },
+ "states_module": {
+  "wall": "",
+  "note": "NOT RUN: a module the profile scripts import (where the states are read from), not a command; the README quotes no invocation"
+ }
+}
