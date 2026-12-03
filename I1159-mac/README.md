@@ -10,3 +10,16 @@ Compared with `I1159-dh370/A_*.log.tsv` by `detla_audit.py compare`: box, first 
 fixed_point_M.py:205 (numpy.linalg.eig, inputs equal, outputs differ), sources eig (3 calls), validated_int.py:280
 argsort (2) and :281 qr (1); kr, the logs agree at every record; row, 5088 records, 26 sources (lemma6b1_disc.py:109
 eig, 24 calls; validated_int.py:281 qr, 2), 5046 downstream.
+
+## Second Mac run (2026-12-03 07:48–07:54 UTC, commit 1aee23f6)
+
+`STANDIN=numpy.linalg.qr,numpy.argsort,numpy.linalg.eig,math.acos bash audit_1159.sh <raw>/I1159-mac MS` and
+`bash audit_1159_r2.sh <raw>/I1159-mac MR`; every run exits 0. Compared with I1159-dh370's SA_* and R_*:
+
+- box: 6030 records, 0 sources, 635 downstream; first differing record seq 3349, validated_int.py:280 argsort with
+  inputs that differ (outputs equal). row: 5088 records, 0 sources, 355 downstream; first at seq 73, the same argsort.
+  kr: the logs agree at every record. With the stand-ins no logged call is a source, but an upstream value still
+  differs, through a call the audit does not log.
+- R round (stored inputs, no stand-ins): chart3, source certify_M2.py:614 solve (2 calls); diag1, source
+  certify_M2.py:678 inv (1); fpm1, sources fixed_point.py:275 eig (6) and fixed_point_M.py:205 eig (5); d2check, the
+  logs agree at every record.
