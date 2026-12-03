@@ -1,0 +1,13 @@
+27 runs tested in 27 files, 11 skipped (listed in mut_skipped.csv)
+S2a 17, S2b 0, S2c 5, pattern (all three) 0 of 27
+distinct runs 13 at D [622, 747, 896, 1291, 1549, 2231, 2828, 3214, 4000, 4628, 5555, 6666, 8000]: S2a 8, S2b 0, S2c 2, pattern 0
+distinct runs with S2a: D [5555, 4628, 6666, 1291, 2828, 3214, 622, 8000], F fell 21.0 to 35.2 orders between the start and after outer 0
+runs whose last record is outer 1 (the final check, no F_new): 22 of 27; S2c passes: [(4628, 3), (3214, 3), (4628, 3), (3214, 3), (4628, 3)]
+max |dDelta1/dDelta0| over the 27: 9.127e-02; dDelta0 of the distinct runs: 1.9e-26 to 1.2e-24
+11 skipped: D 5555 tail_b: no harm 13 record from an outer 0 (harmonics in the file: 19 21 23); D 6666 tail: no harm 13 record from an outer 0 (harmonics in the file: 15 17 19 21); D 6666 tail2: no harm 13 record from an outer 0 (harmonics in the file: 21 23); D 6666 tail_y: no harm 13 record from an outer 0 (harmonics in the file: 15 17 19 21 23); D 1000 tail6_rel: no harm 13 record from an outer 0 (harmonics in the file: 15 17 19 21 23 25 27); D 1000 tail6b_re: no harm 13 record from an outer 0 (harmonics in the file: 19 21 23 25 27 29 31); D 2000 tail_rele: run 0: only outer 0; D 5555 tail_b_re: no harm 13 record from an outer 0 (harmonics in the file: 19 21 23); D 6666 tail_y_re: no harm 13 record from an outer 0 (harmonics in the file: 15 17 19 21 23); D 1291 tail_fm7_early: no harm 13 record from an outer 0 (harmonics in the file: 23 25); D 6666 tail: no harm 13 record from an outer 0 (harmonics in the file: 15)
+reference D 50000 tail outer 0 / outer 1 (dDelta1 sign flipped): S2a True, S2b False, S2c True
+reference D 20000 tail outer 0 / tail_nk outer 0 (dDelta1 sign flipped): S2a True, S2b False, S2c True
+control (i) D 50000 outer 1/2: S2a False (must be False): ok
+control (ii) D 20000 outer 0 / D 50000 outer 1: S2a False (must be False): ok
+the reference pairs do not all pass S2a, S2b and S2c: the mutation fires
+rc 1

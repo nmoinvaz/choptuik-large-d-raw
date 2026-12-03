@@ -9,10 +9,16 @@ Code: branch `wip/i1163` of the code repository, `hp/i1163/` (builder 1c116c40: 
 `7c6d3c5baff1cc553418f9281cab812e56196fe1e085fd849fdabed7ce70f8ec`), `HP_EXACT_RECIP=1 HP_EXACT_DMAT=1
 HP_HORIZON_RELAXED=1 OPENBLAS_NUM_THREADS=1`, one process at nice 10, 6 threads. Every record logs these.
 
-- `inputs_manifest.csv`: git blob, size and path of every input file (all from this repository; paths are relative to the
-  folder the inputs were copied into, `I1098-mac-a/…` = `I1098-mac-a/…` here, and so on).
+- `inputs_manifest.csv`: git blob, size and path of every input file. Each is a file of this repository at the path
+  given (`I1098-mac-a/…`, `I1098-mm5/…`, `I1162-mac/…`, `I1162-code/…`); the runs read copies of them.
 - `stageA/`: predicted states P (D 20000, D 50000), their per-block errors against the released states R, the builder's
   checks (A1, A2) and their controls, then F of P, T, R and of the perturbed P (B1-B3).
+- `step2/`: the out-and-back test (S2a-S2c) on the h13 tails of the ladder, D 622 to 8000: `outback.csv` (one row per
+  tested run), `outback_skipped.csv`, `outback_ref.csv` (the far points' own pairs), `outback_table.md`, `outback.svg`,
+  and the logs of the run, its mutation (`--mutate=flip`, exit 1 by design) and the planted copy. Inputs: the 61 logs of
+  `ladder_logs_manifest.csv`, files of this repository at `d7337c58`. To reproduce, from a clone of this repository:
+  `mkdir /tmp/ll && git archive d7337c58 $(tail -n +2 I1163-mm5/step2/ladder_logs_manifest.csv | cut -d, -f1) | tar -x -C /tmp/ll`
+  then, in the code repository on `wip/i1163`, `python3 -I hp/i1163/outback.py /tmp/ll outback.csv`.
 - `stageB/`, `stageC/`: one Newton step at D 20000 and at D 50000 (written when they run).
 
 Criteria, posted on #1163 before any run (comment 7372725285); each can fail:

@@ -1,0 +1,12 @@
+1 runs tested in 1 files, 0 skipped (listed in planted_skipped.csv)
+S2a 1, S2b 1, S2c 1, pattern (all three) 1 of 1
+distinct runs 1 at D [5000]: S2a 1, S2b 1, S2c 1, pattern 1
+distinct runs with S2a: D [5000], F fell 27.2 to 27.2 orders between the start and after outer 0
+runs whose last record is outer 1 (the final check, no F_new): 0 of 1; S2c passes: [(5000, 4)]
+max |dDelta1/dDelta0| over the 27: 9.989e-01; dDelta0 of the distinct runs: 1.1e-14 to 1.1e-14
+0 skipped: 
+reference D 50000 tail outer 0 / outer 1: S2a True, S2b True, S2c True
+reference D 20000 tail outer 0 / tail_nk outer 0: S2a True, S2b True, S2c True
+control (i) D 50000 outer 1/2: S2a False (must be False): ok
+control (ii) D 20000 outer 0 / D 50000 outer 1: S2a False (must be False): ok
+rc 0
