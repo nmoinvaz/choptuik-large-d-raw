@@ -1,4 +1,4 @@
-# I668-macm3: #668 stage 1, the frozen E6 estimator's 35-plant run as CSVs, and the selftest after the rebase onto main
+# I668-macm3: #668, the frozen E6 estimator's 35-plant run as CSVs, its step 1 controls, and (step 2) the oracle noise floor
 
 Machine: macm3 (MacBook Air M3, hc name macbook-air-m3), one process at nice 10, t5n's session. Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/668
 
@@ -15,3 +15,15 @@ Source: `I668-rpi5/plants.json` (the 35-plant run of 2026-11-18, E6 as frozen at
   PASS, S1-S4 and the B-regression, each mutation firing.
 - `e6_plants.svg`: E6's error and noise against the far end's modulus R, one marker per plant, from `e6_plants.csv`
   (`solver/inner_amp/plot_e6_plants.py`).
+
+## Step 1: the frozen E6 controls (2026-12-03, `step1/`)
+
+Code: `solver/inner_amp/pade_farend_w.py` (frozen) and `e6_scale_check.py`, `step1_csv.py` on `wip/i668` (choptuik-large-d,
+7c161724). Driver: `step1/run_step1.sh` (two chains at nice 10). Exit codes: `step1/exit_codes.txt` (1 = the mutation fired).
+
+- `step1_controls.csv`: one row per control: rule, what fired, verdict. `step1_real_members.csv`: the gate's 17 members on each
+  of the four real (series, node) points (68 rows): degrees, lp, nu, chi2, chi2/nu, counted.
+- `plants_mutate_{unweighted,err_reversed,noise1000,err_flat}.json`, `real.json`, `real_mutate_{scale1.03,sigma7}.json`,
+  `e6_scale_check*.csv`, `logs/`: the runs' raw output.
+- `real --mutate=scale1.03` and `--mutate=sigma7` crashed at their comparison (`complex(*None)`) because the unmutated real
+  series has no estimate; their JSON was written first. `e6_scale_check.py` runs the same transform on the development plants.

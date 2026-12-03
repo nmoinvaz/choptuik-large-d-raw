@@ -1,0 +1,11 @@
+D1 chord2                  |P1| 1.6746  est (1.2789012066202086+1.080875600610469j) err 0.00015885635022336222  spread 0.000879281669056214  noise inf  fresh inf  | ratio12-21 err 0.1194 (M 6, fit 3.6e-05, 38 s)
+D2 arcjump                 |P1| 1.6746  est (1.2718327670317302+1.0760021219883253j) err 0.008737735006340766  spread 0.01614721617925841  noise inf  fresh inf  | ratio12-21 err 0.1431 (M 6, fit 1.2e-04, 37 s)
+D3 chord2 R1.80            |P1| 1.8000  est (1.3694038678359308+1.1512044167334556j) err 0.01197842828740419  spread 0.014365392995982159  noise inf  fresh inf  | ratio12-21 err 0.0353 (M 6, fit 1.1e-04, 34 s)
+D4 chord2 R1.85            |P1| 1.8500  est (1.4712024521969242+1.0681141768168865j) err 0.13889888832744648  spread 0.14129554234773412  noise inf  fresh inf  | ratio12-21 err 0.1200 (M 6, fit 1.4e-04, 35 s)
+D5 arc R1.85               |P1| 1.8500  est (1.4010024805270758+1.1894729764036394j) err 0.012834799579463665  spread 0.00589248955075683  noise inf  fresh inf  | ratio12-21 err 0.0188 (M 6, fit 1.0e-04, 37 s)
+C1 recovery <= 0.02: False (max error 0.1389; 1 fail: ['D4 chord2 R1.85'])
+C2 response > 0.03: True {'D3 chord2 R1.80 -> D4 chord2 R1.85': '0.1314'}
+C3 noise <= 0.01: False (max inf; 5 fail: ['D1 chord2', 'D2 arcjump', 'D3 chord2 R1.80', 'D4 chord2 R1.85', 'D5 arc R1.85'])
+C3' fresh draws <= 0.01: False (max inf; 5 fail)
+B1 ratio-law baseline misses kappa_* plants by > 0.05: True
+mutation err_reversed: must fail C1, C2 or C3: FIRED

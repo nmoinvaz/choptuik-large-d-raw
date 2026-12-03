@@ -1,0 +1,10 @@
+control,rule,plants,c1_fail,c3_fail,max_error,max_noise,verdict,note
+plants --mutate=unweighted,must fail C1 or C3 on D1-D5,5,,D2 arcjump;D3 chord2 R1.80;D4 chord2 R1.85;D5 arc R1.85,0.016275282460535893,0.06910689949944818,OK,fired
+plants --mutate=err_reversed,must fail C1 or C3 on D1-D5,5,D4 chord2 R1.85,D1 chord2;D2 arcjump;D3 chord2 R1.80;D4 chord2 R1.85;D5 arc R1.85,0.13889888832744648,inf,OK,fired
+plants --mutate=noise1000,must fail C3 on D1-D5,5,,D1 chord2;D2 arcjump;D3 chord2 R1.80;D4 chord2 R1.85;D5 arc R1.85,0.014083455575316697,inf,OK,fired
+plants --mutate=err_flat,"reported, not judged",5,,D2 arcjump;D3 chord2 R1.80;D4 chord2 R1.85;D5 arc R1.85,0.015713403834615818,0.07693549599824637,reported,
+"real, the four (series, node) points",prediction: no estimate at omega_inf (fewer than 3 counted members with nu >= 3); fails if one comes out,,,,,,OK (held),"J1250 wf 0.99: no estimate; J1250 wf 1.0: no estimate; J1250 wf 1.01: no estimate; J1500 wf 1.0: no estimate; counted members with nu >= 3 at omega_inf: [0, 0]"
+real --mutate=scale1.03,"1.03 x estimate within 1e-6, moved by more than 0.03",,,,,,not evaluable,"no estimate at any point, so there is nothing to scale; the script's comparison then fails with a TypeError (complex of None)"
+real --mutate=sigma7,"reported, not judged",,,,,,not evaluable,"no estimate at any point, so there is nothing to compare; the script's comparison then fails with a TypeError (complex of None)"
+e6_scale_check,"E6 on D1-D5, c = 1.03 and 1.9: c x estimate within 1e-6, moved",5,,,,,OK,0 of 10 rows fail
+e6_scale_check --mutate=abs_window,must fail (the window not scaled),5,,,,,OK,5 of 10 rows fail: D1 chord2 c 1.9; D2 arcjump c 1.9; D3 chord2 R1.80 c 1.9; D4 chord2 R1.85 c 1.9; D5 arc R1.85 c 1.9
