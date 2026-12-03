@@ -1,0 +1,17 @@
+Hand check of the two MustFail files whose breaks are not named wrong_ (perbreak reads only wrong_ names), 2026-12-03.
+Each error lies in a distinct break, in its proof, and no break is without an error.
+
+MustFail.lean (3 breaks, 3 errors):
+  13:86 Tactic `decide` failed    theorem wrong1 (line 13), statement names M1capd -> DSS.Krawczyk.M1capd_check
+  14:91 Tactic `decide` failed    theorem wrong2 (line 14), statement names M3cert -> DSS.Krawczyk.M3cert_check
+  15:44 Tactic `decide` failed    theorem wrong3 (line 15), statement names M5cert -> DSS.Krawczyk.M5cert_check
+MustFail1130.lean (5 breaks, 5 errors):
+  22:86 unsolved goals            theorem wrongA      (lines 17-31)
+  37:77 unsolved goals            theorem wrongS      (lines 32-46)
+  48:86 unsolved goals            theorem wrongBand   (lines 47-55)
+  60:49 unsolved goals            theorem wrongCentre (lines 56-69)
+  75:65 unsolved goals            theorem wrongRowGp  (lines 70-)
+
+The three Krawczyk checks are each the only theorem of their module (DSS.M1capd, DSS.M3cert, DSS.M5cert), so
+compare.py's part 2 cannot tell them apart (the shift control passes them at ratios 0.490 and 0.453); the mapping
+rests on the names in the statements above.

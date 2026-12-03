@@ -1,0 +1,30 @@
+part 1: Lean's declared theorems against the parser's
+  absent review/MustFail1135d.lean DSS.Proposition2.wrong_wrV_continuousAt: parsed, not added by Lean (reported, judged by hand)
+  absent review/MustFail1135za.lean DSS.FastEigenvaluesM.wrong_mem_Ev_neg: parsed, not added by Lean (reported, judged by hand)
+  absent review/MustFail1135zc.lean DSS.Route3Split.wrong_sum4_comm: parsed, not added by Lean (reported, judged by hand)
+  absent review/MustFail1135zg.lean DSS.FastEigenvaluesM.wrong_mem_Od_neg: parsed, not added by Lean (reported, judged by hand)
+  68 files, 2034 theorems by Lean, 2038 by the parser, 0 files with a name the parser missed, 4 absent
+part 2: each break's statement against its target's module
+  ok   DSS.Krawczyk.Review.wrong1 -> DSS.Krawczyk.M3cert_check: ratio 0.490
+  ok   DSS.Krawczyk.Review.wrong2 -> DSS.Krawczyk.M5cert_check: ratio 0.453
+  FAIL DSS.Krawczyk.Review.wrong3 -> DSS.MomentumConstraint.formA_identity: ratio 0.065, closest DSS.MomentumConstraint.hasDerivAt_B at 0.154
+  FAIL DSS.Review1130.wrongA -> DSS.MomentumConstraint.formS_identity: ratio 0.715, closest DSS.MomentumConstraint.formA_identity at 0.993
+  FAIL DSS.Review1130.wrongS -> DSS.FactoredFormS.band_det: ratio 0.270, closest DSS.FactoredFormS.centre_rows at 0.308
+  FAIL DSS.Review1130.wrongBand -> DSS.FactoredFormS.centre_rows: ratio 0.234, closest DSS.FactoredFormS.band_det at 0.895
+  FAIL DSS.Review1130.wrongCentre -> DSS.FactoredFormS.hasDerivAt_rowGp: ratio 0.264, closest DSS.FactoredFormS.centre_rows at 0.705
+  FAIL DSS.Review1130.wrongRowGp -> DSS.FactoredBand1.hasDerivAt_EN: ratio 0.266, closest DSS.FactoredBand1.hasDerivAt_ENr_mul at 0.299
+  FAIL DSS.Review1133.wrong_EN -> DSS.FactoredBand1.hasDerivAt_ENr: ratio 0.776, closest DSS.FactoredBand1.hasDerivAt_EN at 0.941
+  FAIL DSS.Review1133.wrong_ENr -> DSS.FactoredBand1.conj_EN: ratio 0.379, closest DSS.FactoredBand1.hasDerivAt_ENr at 0.946
+  FAIL DSS.Review1133.wrong_conj -> DSS.FactoredBand1.conj_ENr: ratio 0.914, closest DSS.FactoredBand1.conj_EN at 0.967
+  FAIL DSS.Review1133.wrong_conjr -> DSS.FactoredBand1.eps_part_EN: ratio 0.471, closest DSS.FactoredBand1.conj_ENr at 0.979
+  FAIL DSS.Review1133.wrong_eps -> DSS.FactoredBand1.split_map: ratio 0.179, closest DSS.FactoredBand1.eps_part_EN at 0.988
+  FAIL DSS.Review1133.wrong_map_pow -> DSS.FactoredBand1.split_inv: ratio 0.465, closest DSS.FactoredBand1.split_map at 0.982
+  FAIL DSS.Review1133.wrong_map_binom -> DSS.FactoredBand1.split_inv: ratio 0.479, closest DSS.FactoredBand1.split_map at 0.987
+  FAIL DSS.Review1133.wrong_inv_sign -> DSS.FactoredBand1.split_b0: ratio 0.659, closest DSS.FactoredBand1.split_inv at 0.968
+  FAIL DSS.Review1133.wrong_b0 -> DSS.Proposition3.Fast.dPhi_mul: ratio 0.337, closest DSS.Proposition3.hasDerivAt_Phi at 0.452
+  FAIL DSS.Proposition3.wrong_Fast_dPhi_mul -> DSS.Proposition3.Fast.with: ratio 0.633, closest DSS.Proposition3.Fast.dPhi_mul at 0.984
+  FAIL DSS.Proposition3.wrong_Fast_with -> DSS.FastEigenvaluesM.RealProducts.invA: ratio 0.271, closest DSS.FastEigenvaluesM.norm_field_le at 0.433
+  FAIL DSS.FastEigenvaluesM.wrong_RealProducts_invA -> DSS.FastEigenvaluesM.RealProducts.jac: ratio 0.628, closest DSS.FastEigenvaluesM.RealProducts.invA at 0.981
+  FAIL DSS.FastEigenvaluesM.wrong_RealProducts_jac -> DSS.Krawczyk.M1capd_check: ratio 0.076, closest DSS.Krawczyk.M1capd_unique_simple_zero at 0.220
+  2 of 21 mapped breaks have their target as the closest statement
+FAIL (19)

@@ -1,0 +1,437 @@
+scratch1135/cov/indep/MustFail1135p.lean:24:78: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
+scratch1135/cov/indep/MustFail1135p.lean:27:61: error: Type mismatch
+  sq_sqrt ?m.18
+has type
+  √?m.17 ^ 2 = ?m.17
+but is expected to have type
+  rho s ^ 2 = s
+scratch1135/cov/indep/MustFail1135p.lean:30:49: error: Type mismatch
+  sqrt_mul ?m.9 s
+has type
+  √(?m.8 * s) = √?m.8 * √s
+but is expected to have type
+  rho s = 2 * √s
+scratch1135/cov/indep/MustFail1135p.lean:30:64: error: unsolved goals
+s : ℝ
+⊢ 0 ≤ ?m.8
+scratch1135/cov/indep/MustFail1135p.lean:33:105: error: Application type mismatch: The argument
+  ht
+has type
+  t ≤ 0
+but is expected to have type
+  t < 0
+in the application
+  neg_pos.mpr ht
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135p.lean:38:23: error: unsolved goals
+s : ℝ
+hs : 0 < s
+h : HasDerivAt (fun y => √(2 * y)) (2 * 1 / (2 * √(2 * s))) s
+⊢ (√(s * 2))⁻¹ = (√(s * 2))⁻¹ * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135p.lean:43:23: error: unsolved goals
+s t : ℝ
+ht : t < 0
+h : HasDerivAt ((fun x => rho s) / Neg.neg) ((0 * -t - rho s * -1) / (-t) ^ 2) t
+⊢ rho s * t⁻¹ ^ 2 = -(rho s * t⁻¹ ^ 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135p.lean:48:23: error: unsolved goals
+s t : ℝ
+hs : 0 < s
+h : HasDerivAt (fun x => rho x / -t) (1 / rho s / -t) s
+⊢ -((rho s)⁻¹ * t⁻¹) = (rho s)⁻¹ * t⁻¹
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135p.lean:53:23: error: unsolved goals
+ω t : ℝ
+ht : t < 0
+h : HasDerivAt (fun y => -ω * log (-y)) (-ω * (-1 / -t)) t
+⊢ -(ω * t⁻¹) = ω * t⁻¹
+scratch1135/cov/indep/MustFail1135p.lean:57:67: error: unsolved goals
+f : ℝ → ℝ → ℝ
+ξ θ : ℝ
+hf : DifferentiableAt ℝ (U2 f) (ξ, θ)
+a b : ℝ
+e : (a, b) = a • (1, 0) + b • (0, 1)
+⊢ a * (fderiv ℝ (U2 f) (ξ, θ)) (1, 0) + b * (fderiv ℝ (U2 f) (ξ, θ)) (0, 1) =
+    a * (fderiv ℝ (U2 f) (ξ, θ)) (0, 1) + b * (fderiv ℝ (U2 f) (ξ, θ)) (1, 0)
+scratch1135/cov/indep/MustFail1135p.lean:70:2: error: Type mismatch
+  h
+has type
+  HasDerivAt (U2 f ∘ fun x => (xi s x, th ω x))
+    (rho s / t ^ 2 * ps f (xi s t) (th ω t) + -ω / t * pt f (xi s t) (th ω t)) t
+but is expected to have type
+  HasDerivAt (fun x => f (xi s x) (th ω x)) (rho s / t ^ 2 * ps f (xi s t) (th ω t) + ω / t * pt f (xi s t) (th ω t)) t
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135p.lean:78:23: error: unsolved goals
+ω : ℝ
+f : ℝ → ℝ → ℝ
+s t : ℝ
+hs : 0 < s
+hf : DifferentiableAt ℝ (U2 f) (xi s t, th ω t)
+h :
+  HasDerivAt (U2 f ∘ fun x => (xi x t, th ω t)) (1 / (rho s * -t) * ps f (xi s t) (th ω t) + 0 * pt f (xi s t) (th ω t))
+    s
+⊢ -((rho s)⁻¹ * t⁻¹ * ps f (xi s t) (th ω t)) = (rho s)⁻¹ * t⁻¹ * ps f (xi s t) (th ω t)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135p.lean:83:81: error: unsolved goals
+ω : ℝ
+f : ℝ → ℝ → ℝ
+s t : ℝ
+ht : t < 0
+hf : DifferentiableAt ℝ (U2 f) (xi s t, th ω t)
+⊢ -(rho s * t⁻¹ * ω * pt f (-(rho s * t⁻¹)) (th ω t)) + rho s ^ 2 * t⁻¹ ^ 2 * ps f (-(rho s * t⁻¹)) (th ω t) =
+    rho s * t⁻¹ * ω * pt f (-(rho s * t⁻¹)) (th ω t) - rho s ^ 2 * t⁻¹ ^ 2 * ps f (-(rho s * t⁻¹)) (th ω t)
+scratch1135/cov/indep/MustFail1135p.lean:91:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 * s
+in the target expression
+  s * (ps f (rho s / -t) (th ω t) / (rho s * -t)) = rho s / -t * ps f (rho s / -t) (th ω t)
+
+ω : ℝ
+f : ℝ → ℝ → ℝ
+s t : ℝ
+hs : 0 < s
+ht : t < 0
+hf : DifferentiableAt ℝ (U2 f) (xi s t, th ω t)
+⊢ s * (ps f (rho s / -t) (th ω t) / (rho s * -t)) = rho s / -t * ps f (rho s / -t) (th ω t)
+scratch1135/cov/indep/MustFail1135p.lean:98:2: error: Type mismatch
+  HasDerivAt.deriv
+    (HasDerivAt.div_const (DifferentiableAt.hasDerivAt (HasDerivAt.differentiableAt (hasDerivAt_comp_t ω ht hy))) √s)
+has type
+  deriv (fun x => y (xi s x) (th ω x) / √s) t = deriv (fun x => y (xi s x) (th ω x)) t / √s
+but is expected to have type
+  pt (Yh ω y) s t = deriv (fun x => y (xi s x) (th ω x)) t / s
+scratch1135/cov/indep/MustFail1135p.lean:103:2: error: Type mismatch
+  HasDerivAt.deriv
+    (HasDerivAt.div_const (DifferentiableAt.hasDerivAt (HasDerivAt.differentiableAt (hasDerivAt_comp_t ω ht hσ)))
+      (√2 * s))
+has type
+  deriv (fun x => σ (xi s x) (th ω x) / (√2 * s)) t = deriv (fun x => σ (xi s x) (th ω x)) t / (√2 * s)
+but is expected to have type
+  pt (Sh ω σ) s t = deriv (fun x => σ (xi s x) (th ω x)) t / (2 * s)
+scratch1135/cov/indep/MustFail1135p.lean:105:0: error: Not a definitional equality: the left-hand side
+  pt (Ch ω c) s t
+is not definitionally equal to the right-hand side
+  deriv (fun x => c (xi x t) (th ω t)) s
+scratch1135/cov/indep/MustFail1135p.lean:107:64: error: Type mismatch
+  rfl
+has type
+  ?m.10 = ?m.10
+but is expected to have type
+  pt (Ch ω c) s t = deriv (fun x => c (xi x t) (th ω t)) s
+scratch1135/cov/indep/MustFail1135p.lean:113:2: error: Type mismatch
+  HasDerivAt.deriv
+    (HasDerivAt.div (DifferentiableAt.hasDerivAt (HasDerivAt.differentiableAt (hasDerivAt_comp_s ω hs hy)))
+      (hasDerivAt_sqrt (LT.lt.ne' hs)) (LT.lt.ne' (sqrt_pos.mpr hs)))
+has type
+  deriv ((fun x => y (xi x t) (th ω t)) / fun x => √x) s =
+    (deriv (fun x => y (xi x t) (th ω t)) s * √s - y (xi s t) (th ω t) * (1 / (2 * √s))) / √s ^ 2
+but is expected to have type
+  ps (Yh ω y) s t = (deriv (fun x => y (xi x t) (th ω t)) s * √s - y (xi s t) (th ω t) * (1 / √s)) / √s ^ 2
+scratch1135/cov/indep/MustFail1135p.lean:125:2: error: ring failed, ring expressions not equal
+ω : ℝ
+y σ c : ℝ → ℝ → ℝ
+s t : ℝ
+hs : 0 < s
+ht : t < 0
+hy : DifferentiableAt ℝ (U2 y) (xi s t, th ω t)
+h2 : √2 ≠ 0
+hs' : √s ≠ 0
+hss : √s ^ 2 = s
+⊢ -(√2 * √s * c (xi s t) (th ω t) * σ (xi s t) (th ω t)) - √2 * √s ^ 2 * deriv (fun x => y (xi s x) (th ω x)) t +
+        √2 ^ 2 * √s ^ 2 * deriv (fun x => y (xi s x) (th ω x)) t +
+      √s * c (xi s t) (th ω t) * σ (xi s t) (th ω t) =
+    0
+scratch1135/cov/indep/MustFail1135p.lean:138:2: error: ring failed, ring expressions not equal
+ω : ℝ
+y σ c : ℝ → ℝ → ℝ
+t : ℝ
+ht : t < 0
+u : ℝ
+hu : 0 < u
+hs : 0 < u ^ 2
+hy : DifferentiableAt ℝ (U2 y) (xi (u ^ 2) t, th ω t)
+hσ : DifferentiableAt ℝ (U2 σ) (xi (u ^ 2) t, th ω t)
+h2 : √2 ^ 2 = 2
+h2' : √2 ≠ 0
+hu' : u ≠ 0
+⊢ √2 * u * c (xi (u ^ 2) t) (th ω t) * y (xi (u ^ 2) t) (th ω t) * 8 -
+                  √2 * u * c (xi (u ^ 2) t) (th ω t) * y (xi (u ^ 2) t) (th ω t) ^ 3 * 4 +
+                √2 * u ^ 2 * c (xi (u ^ 2) t) (th ω t) * deriv (fun x => y (xi x t) (th ω t)) (u ^ 2) * 16 -
+              √2 * u ^ 3 * c (xi (u ^ 2) t) (th ω t) * deriv (fun x => y (xi x t) (th ω t)) (u ^ 2) * 16 -
+            √2 * c (xi (u ^ 2) t) (th ω t) * y (xi (u ^ 2) t) (th ω t) * 8 +
+          √2 * c (xi (u ^ 2) t) (th ω t) * y (xi (u ^ 2) t) (th ω t) ^ 3 * 4 -
+        √2 ^ 2 * u * deriv (fun x => σ (xi (u ^ 2) x) (th ω x)) t * 8 +
+      √2 ^ 2 * u ^ 2 * deriv (fun x => σ (xi (u ^ 2) x) (th ω x)) t * 8 =
+    0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135p.lean:143:63: error: unsolved goals
+ω : ℝ
+y c : ℝ → ℝ → ℝ
+s t : ℝ
+hs : 0 < s
+ht : t < 0
+hc : DifferentiableAt ℝ (U2 c) (xi s t, th ω t)
+⊢ s * deriv (fun x => c (xi x t) (th ω t)) s * 16 - c (xi s t) (th ω t) * y (xi s t) (th ω t) ^ 2 * 4 =
+    s * deriv (fun x => c (xi x t) (th ω t)) s * 8 - c (xi s t) (th ω t) * y (xi s t) (th ω t) ^ 2 * 2
+scratch1135/cov/indep/MustFail1135p.lean:154:41: error: unsolved goals
+ω : ℝ
+y σ c : ℝ → ℝ → ℝ
+s t : ℝ
+hs : 0 < s
+ht : t < 0
+hy : DifferentiableAt ℝ (U2 y) (xi s t, th ω t)
+hσ : DifferentiableAt ℝ (U2 σ) (xi s t, th ω t)
+hc : DifferentiableAt ℝ (U2 c) (xi s t, th ω t)
+⊢ A1 (Yh ω y) (Sh ω σ) (Ch ω c) s t = 0 →
+    A2 (Yh ω y) (Sh ω σ) (Ch ω c) s t = 0 → (A3 (Yh ω y) (Ch ω c) s t = 0 ↔ A3 (Yh ω y) (Ch ω c) s t = 1)
+scratch1135/cov/indep/MustFail1135p.lean:159:48: error: Type mismatch
+  neg_lt_zero.mpr (exp_pos ?m.14)
+has type
+  -rexp ?m.14 < 0
+but is expected to have type
+  tq ω θ < -1
+scratch1135/cov/indep/MustFail1135p.lean:162:90: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
+scratch1135/cov/indep/MustFail1135p.lean:165:72: error: unsolved goals
+ω : ℝ
+hω : ω ≠ 1
+θ : ℝ
+⊢ ω * θ / ω = θ
+scratch1135/cov/indep/MustFail1135p.lean:172:21: error: failed to prove nonnegativity, but it would be possible to prove nonzeroness if desired
+scratch1135/cov/indep/MustFail1135p.lean:177:100: error: Application type mismatch: The argument
+  ht
+has type
+  t ≠ 0
+but is expected to have type
+  t < 0
+in the application
+  neg_pos.mpr ht
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135p.lean:180:107: error: unsolved goals
+ω s t : ℝ
+hω : ω ≠ 0
+hs : 0 < s
+ht : t < 0
+⊢ s = s * 2
+scratch1135/cov/indep/MustFail1135p.lean:193:92: error: Application type mismatch: The argument
+  hω
+has type
+  ω ≠ 1
+but is expected to have type
+  ω ≠ 0
+in the application
+  th_tq hω
+scratch1135/cov/indep/MustFail1135p.lean:196:29: error: Application type mismatch: The argument
+  hω
+has type
+  ω ≠ 1
+but is expected to have type
+  ω ≠ 0
+in the application
+  th_tq hω
+scratch1135/cov/indep/MustFail1135p.lean:201:24: error: Application type mismatch: The argument
+  hs
+has type
+  s ≠ 0
+but is expected to have type
+  0 < s
+in the application
+  sq_xi hω hs
+scratch1135/cov/indep/MustFail1135p.lean:208:21: error: Application type mismatch: The argument
+  hω
+has type
+  ω ≠ 1
+but is expected to have type
+  ω ≠ 0
+in the application
+  sq_xi hω
+scratch1135/cov/indep/MustFail1135p.lean:215:27: error: Application type mismatch: The argument
+  ht
+has type
+  t ≠ 0
+but is expected to have type
+  t < 0
+in the application
+  sq_xi hω hs ht
+scratch1135/cov/indep/MustFail1135p.lean:221:2: error: `fun_prop` was unable to prove `DifferentiableAt ℝ (fun p => ((p.1 * rexp (-p.2 / ω)) ^ 2 / 2, -rexp (-|p.2| / ω))) (ξ, θ)`
+
+Issues:
+  No theorems found for `abs` in order to prove `DifferentiableAt ℝ (fun i3 => |i3|) (ξ, θ).2`
+  No theorems found for `abs` in order to prove `DifferentiableAt ℝ (fun i => |i.2|) (ξ, θ)`
+scratch1135/cov/indep/MustFail1135p.lean:226:2: error: `fun_prop` was unable to prove `DifferentiableAt ℝ (fun p => √((p.1 * rexp (-p.2 / ω)) ^ 2 / 2)) (ξ, θ)`
+
+Issues:
+  Failed to prove necessary assumption `((ξ, θ).1 * rexp (-(ξ, θ).2 / ω)) ^ 2 / 2 ≠ 0` when applying theorem `DifferentiableAt.sqrt`.
+scratch1135/cov/indep/MustFail1135p.lean:231:32: error: Application type mismatch: The argument
+  hξ
+has type
+  0 ≤ ξ
+but is expected to have type
+  0 < (ξ, θ).1
+in the application
+  sq_pos ω θ hξ
+scratch1135/cov/indep/MustFail1135p.lean:236:60: error: Application type mismatch: The argument
+  hY
+has type
+  True
+but is expected to have type
+  DiffQ ?m.26
+in the application
+  @diff_comp ?m.25 ?m.26 hY
+scratch1135/cov/indep/MustFail1135p.lean:240:48: error: Application type mismatch: The argument
+  hS
+has type
+  True
+but is expected to have type
+  DiffQ ?m.28
+in the application
+  @diff_comp ?m.27 ?m.28 hS
+scratch1135/cov/indep/MustFail1135p.lean:243:106: error: Application type mismatch: The argument
+  hC
+has type
+  True
+but is expected to have type
+  DiffQ ?m.5
+in the application
+  @diff_comp ?m.4 ?m.5 hC
+scratch1135/cov/indep/MustFail1135p.lean:248:64: error: Application type mismatch: The argument
+  hs
+has type
+  0 ≤ s
+but is expected to have type
+  ?m.48 < s
+in the application
+  Ioi_mem_nhds hs
+scratch1135/cov/indep/MustFail1135p.lean:253:64: error: Application type mismatch: The argument
+  ht
+has type
+  t ≤ 0
+but is expected to have type
+  t < ?m.48
+in the application
+  Iio_mem_nhds ht
+scratch1135/cov/indep/MustFail1135p.lean:261:15: error: Application type mismatch: The argument
+  hY
+has type
+  ∀ (s t : ℝ), 0 < s → t < -1 → Y s t = Y' s t
+but is expected to have type
+  ∀ (s t : ℝ), 0 < s → t < 0 → ?m.84 s t = ?m.85 s t
+in the application
+  @pt_congr ?m.84 ?m.85 hY
+scratch1135/cov/indep/MustFail1135p.lean:258:34: error: unsolved goals
+Y S C Y' S' C' : ℝ → ℝ → ℝ
+hY : ∀ (s t : ℝ), 0 < s → t < -1 → Y s t = Y' s t
+hS : ∀ (s t : ℝ), 0 < s → t < 0 → S s t = S' s t
+hC : ∀ (s t : ℝ), 0 < s → t < 0 → C s t = C' s t
+s t : ℝ
+hs : 0 < s
+ht : t < 0
+⊢ pt Y s t - C s t * S s t = 0 ∧
+      pt S s t - C s t * (ps Y s t + Y s t ^ 3 / 4) = 0 ∧ ps C s t - C s t * Y s t ^ 2 / 4 = 0 ↔
+    pt Y' s t - C' s t * S' s t = 0 ∧
+      pt S' s t - C' s t * (ps Y' s t + Y' s t ^ 3 / 4) = 0 ∧ ps C' s t - C' s t * Y' s t ^ 2 / 4 = 0
+scratch1135/cov/indep/MustFail1135p.lean:267:21: error: Application type mismatch: The argument
+  hω
+has type
+  ω ≠ 1
+but is expected to have type
+  ω ≠ 0
+in the application
+  @inner_iff_heat ω hω
+scratch1135/cov/indep/MustFail1135p.lean:281:19: error: Application type mismatch: The argument
+  hC x hx
+has type
+  C s x ≠ 1
+but is expected to have type
+  C s x ≠ 0
+in the application
+  eq_div_iff (hC x hx)
+scratch1135/cov/indep/MustFail1135p.lean:284:41: error: Application type mismatch: The argument
+  hC t ht
+has type
+  C s t ≠ 1
+but is expected to have type
+  C s t ≠ 0
+in the application
+  eq_div_iff (hC t ht)
+DECL DSS.HeatForm.wrong_Ch_toC 212
+DECL DSS.HeatForm.wrong_E1_eq 116
+DECL DSS.HeatForm.wrong_E2_eq 127
+DECL DSS.HeatForm.wrong_E3_eq 140
+DECL DSS.HeatForm.wrong_L_eq_rho_dt 80
+DECL DSS.HeatForm.wrong_Sh_toS 205
+DECL DSS.HeatForm.wrong_Yh_toY 198
+DECL DSS.HeatForm.wrong_diff_Psi 217
+DECL DSS.HeatForm.wrong_diff_comp 228
+DECL DSS.HeatForm.wrong_diff_sq 223
+DECL DSS.HeatForm.wrong_fderiv_apply 55
+DECL DSS.HeatForm.wrong_hasDerivAt_comp_s 72
+DECL DSS.HeatForm.wrong_hasDerivAt_comp_t 63
+DECL DSS.HeatForm.wrong_hasDerivAt_rho 35
+DECL DSS.HeatForm.wrong_hasDerivAt_th 50
+DECL DSS.HeatForm.wrong_hasDerivAt_xi_s 45
+DECL DSS.HeatForm.wrong_hasDerivAt_xi_t 40
+DECL DSS.HeatForm.wrong_heat_congr 255
+DECL DSS.HeatForm.wrong_heat_eq 271
+DECL DSS.HeatForm.wrong_heat_iff_inner 264
+DECL DSS.HeatForm.wrong_inner_iff_heat 185
+DECL DSS.HeatForm.wrong_inner_iff_heat_at 148
+DECL DSS.HeatForm.wrong_ps_Ch 105
+DECL DSS.HeatForm.wrong_ps_Yh 109
+DECL DSS.HeatForm.wrong_ps_congr 245
+DECL DSS.HeatForm.wrong_pt_Sh 100
+DECL DSS.HeatForm.wrong_pt_Yh 95
+DECL DSS.HeatForm.wrong_pt_congr 250
+DECL DSS.HeatForm.wrong_rho_eq 29
+DECL DSS.HeatForm.wrong_rho_pos 23
+DECL DSS.HeatForm.wrong_rho_sq 26
+DECL DSS.HeatForm.wrong_sq_pos 161
+DECL DSS.HeatForm.wrong_sq_xi 179
+DECL DSS.HeatForm.wrong_th_tq 164
+DECL DSS.HeatForm.wrong_toC_diff 242
+DECL DSS.HeatForm.wrong_toS_diff 238
+DECL DSS.HeatForm.wrong_toY_diff 234
+DECL DSS.HeatForm.wrong_tq_neg 158
+DECL DSS.HeatForm.wrong_tq_th 175
+DECL DSS.HeatForm.wrong_xi_dxi_eq 87
+DECL DSS.HeatForm.wrong_xi_pos 32
+DECL DSS.HeatForm.wrong_xi_sq 169

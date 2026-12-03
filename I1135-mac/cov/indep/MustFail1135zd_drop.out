@@ -1,0 +1,558 @@
+scratch1135/cov/indep/MustFail1135zd.lean:51:46: error: Application type mismatch: The argument
+  hσ
+has type
+  -2 ≤ σ
+but is expected to have type
+  0 ≤ σ
+in the application
+  Real.one_le_exp hσ
+scratch1135/cov/indep/MustFail1135zd.lean:59:9: error: unsolved goals
+case zero
+f u : ℕ → ℂ
+h : ∀ (n : ℕ), f n = f (n + 1) * (1 + u n)
+⊢ f 0 = f 1
+scratch1135/cov/indep/MustFail1135zd.lean:60:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f N
+in the target expression
+  f (N + 1) * ∏ n ∈ range N, (1 + u n) = f (N + 1 + 1) * ((∏ x ∈ range N, (1 + u x)) * (1 + u N))
+
+case succ
+f u : ℕ → ℂ
+h : ∀ (n : ℕ), f n = f (n + 1) * (1 + u n)
+N : ℕ
+ih : f 0 = f (N + 1) * ∏ n ∈ range N, (1 + u n)
+⊢ f (N + 1) * ∏ n ∈ range N, (1 + u n) = f (N + 1 + 1) * ((∏ x ∈ range N, (1 + u x)) * (1 + u N))
+scratch1135/cov/indep/MustFail1135zd.lean:74:24: error: Application type mismatch: The argument
+  hlim
+has type
+  Tendsto (fun N => ‖f N - 1‖ * (1 + B) + B) atTop (𝓝 B)
+but is expected to have type
+  Tendsto ?m.253 ?m.256 (𝓝 (B - U))
+in the application
+  ge_of_tendsto' hlim
+scratch1135/cov/indep/MustFail1135zd.lean:102:24: error: Application type mismatch: The argument
+  hlim
+has type
+  Tendsto (fun N => ‖f N - 1‖ * (1 + B) + (C + δ) + g N) atTop (𝓝 (C + δ))
+but is expected to have type
+  Tendsto ?m.392 ?m.395 (𝓝 C)
+in the application
+  ge_of_tendsto' hlim
+scratch1135/cov/indep/MustFail1135zd.lean:123:59: error: linarith failed to find a contradiction
+x : ℝ
+hx : 1 / 2 ≤ x
+hx0 : 0 < x
+e : 2 / x - 2 / (x + 1) - 1 / x ^ 2 = (x - 1) / (x ^ 2 * (x + 1))
+a✝ : x - 1 < 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zd.lean:140:2: error: linarith failed to find a contradiction
+κ : ℝ
+hκ : 1 ≤ κ
+N : ℕ
+key : ∀ (N : ℕ), ∑ n ∈ range N, 1 / (κ + ↑n) ^ 2 ≤ 2 / κ - 2 / (κ + ↑N)
+hN : 0 ≤ 2 / (κ + ↑N)
+a✝ : 1 / κ < ∑ n ∈ range N, 1 / (κ + ↑n) ^ 2
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zd.lean:143:107: error: unsolved goals
+case calc.step
+κ : ℝ
+hκ : 1 ≤ κ
+N : ℕ
+hκ0 : 0 < κ
+⊢ 2 / κ ^ 2 ≤ 1 / κ ^ 2
+scratch1135/cov/indep/MustFail1135zd.lean:158:9: error: unsolved goals
+case zero
+q : ℂ
+κ : ℝ
+hκ : 0 < κ
+⊢ 0 = q / ↑κ - q / (↑κ + 1)
+scratch1135/cov/indep/MustFail1135zd.lean:166:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(κ + ↑(N + 1))
+in the target expression
+  q / ↑κ - q / ↑(κ + ↑N + 1) + q / (↑(κ + ↑N) * (↑(κ + ↑N) + 1)) = q / ↑κ - q / ↑(κ + ↑(N + 1) + 1)
+
+case succ
+q : ℂ
+κ : ℝ
+hκ : 0 < κ
+N : ℕ
+ih : ∑ n ∈ range N, q / (↑(κ + ↑n) * (↑(κ + ↑n) + 1)) = q / ↑κ - q / ↑(κ + ↑N + 1)
+h1 : ↑(κ + ↑N) ≠ 0
+h2 : ↑(κ + ↑N) + 1 ≠ 0
+e : ↑(κ + ↑(N + 1)) = ↑(κ + ↑N) + 1
+⊢ q / ↑κ - q / ↑(κ + ↑N + 1) + q / (↑(κ + ↑N) * (↑(κ + ↑N) + 1)) = q / ↑κ - q / ↑(κ + ↑(N + 1) + 1)
+scratch1135/cov/indep/MustFail1135zd.lean:182:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  x ^ 2 / 4
+in the target expression
+  x ^ 2 / 2 ≤ ‖↑x + a‖ * ‖↑x + b‖
+
+a b : ℂ
+x : ℝ
+ha : 2 * ‖a‖ ≤ x
+hb : 2 * ‖b‖ ≤ x
+hx : 0 ≤ x
+h1 : x / 2 ≤ ‖↑x + a‖
+h2 : x / 2 ≤ ‖↑x + b‖
+⊢ x ^ 2 / 2 ≤ ‖↑x + a‖ * ‖↑x + b‖
+scratch1135/cov/indep/MustFail1135zd.lean:187:39: error: Type mismatch
+  k + m
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  e = 0
+of sort `Prop`
+scratch1135/cov/indep/MustFail1135zd.lean:204:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 + (c * d - a * b) / ((↑k + a) * (↑k + b))
+in the target expression
+  Fr a b c d k = Fr a b c d (k + 1) * (1 + (c * d + a * b) / ((↑k + a) * (↑k + b)))
+
+a b c d : ℂ
+hs : a + b = c + d
+ha : NoPole a
+hb : NoPole b
+hc : NoPole c
+hd : NoPole d
+k : ℕ
+hak : ↑k + a ≠ 0
+hbk : ↑k + b ≠ 0
+hck : c + ↑k ≠ 0
+hdk : d + ↑k ≠ 0
+h1 : 1 + (c * d - a * b) / ((↑k + a) * (↑k + b)) = (↑k + c) * (↑k + d) / ((↑k + a) * (↑k + b))
+e : ∀ (x : ℂ), x + ↑(k + 1) = x + ↑k + 1
+hGc : Gamma (c + ↑k) ≠ 0
+hGd : Gamma (d + ↑k) ≠ 0
+⊢ Fr a b c d k = Fr a b c d (k + 1) * (1 + (c * d + a * b) / ((↑k + a) * (↑k + b)))
+scratch1135/cov/indep/MustFail1135zd.lean:218:2: error: Type mismatch
+  Tendsto.congr' ?m.95 h
+has type
+  Tendsto ?m.92 atTop (𝓝 1)
+but is expected to have type
+  Tendsto (fun n => Fr a b c d (n + 1)) atTop (𝓝 0)
+scratch1135/cov/indep/MustFail1135zd.lean:248:9: error: Application type mismatch: The argument
+  Tendsto.comp (Fr_tendsto hs ha hb hc hd) (tendsto_add_atTop_nat k)
+has type
+  Tendsto (Fr a b c d ∘ fun a => a + k) atTop (𝓝 1)
+but is expected to have type
+  Tendsto ?m.38 atTop (𝓝 0)
+in the application
+  Tendsto.congr (fun n => ?m.43) (Tendsto.comp (Fr_tendsto hs ha hb hc hd) (tendsto_add_atTop_nat k))
+scratch1135/cov/indep/MustFail1135zd.lean:252:92: error: unsolved goals
+k n : ℕ
+⊢ False
+scratch1135/cov/indep/MustFail1135zd.lean:256:65: error: unsolved goals
+case calc.step
+a b q : ℂ
+x : ℝ
+hx : 1 ≤ x
+ha : 2 * ‖a‖ ≤ x
+hb : 2 * ‖b‖ ≤ x
+hx0 : 0 < x
+hge : x ^ 2 / 4 ≤ ‖(↑x + a) * (↑x + b)‖
+⊢ 4 * ‖q‖ * (1 / x ^ 2) ≤ ‖q‖ * (1 / x ^ 2)
+scratch1135/cov/indep/MustFail1135zd.lean:267:53: error: unsolved goals
+case calc.step
+a b q : ℂ
+x : ℝ
+hx : 1 ≤ x
+ha : 2 * ‖a‖ ≤ x
+hb : 2 * ‖b‖ ≤ x
+hx0 : 0 < x
+hge : x ^ 2 / 4 ≤ ‖(↑x + a) * (↑x + b)‖
+hD1 : (↑x + a) * (↑x + b) ≠ 0
+hD2 : ↑x * (↑x + 1) ≠ 0
+e :
+  q / ((↑x + a) * (↑x + b)) - q / (↑x * (↑x + 1)) =
+    q * (↑x * (1 - a - b) - a * b) / ((↑x + a) * (↑x + b) * (↑x * (↑x + 1)))
+hn2 : ‖↑x * (↑x + 1)‖ = x * (x + 1)
+hnum : ‖↑x * (1 - a - b) - a * b‖ ≤ x * (‖1 - a - b‖ + ‖a * b‖)
+⊢ 4 * ‖q‖ * (‖1 - a - b‖ + ‖a * b‖) * (1 / x ^ 3) ≤ ‖q‖ * (‖1 - a - b‖ + ‖a * b‖) * (1 / x ^ 3)
+scratch1135/cov/indep/MustFail1135zd.lean:294:100: error: unsolved goals
+case calc.step
+a b q : ℂ
+k : ℕ
+hk : 1 ≤ ↑k
+hka : 2 * ‖a‖ ≤ ↑k
+hkb : 2 * ‖b‖ ≤ ↑k
+N : ℕ
+⊢ 8 * ‖q‖ / ↑k ≤ ‖q‖ / ↑k
+scratch1135/cov/indep/MustFail1135zd.lean:314:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ‖Fr a b c d k - 1‖ ≤ Real.exp (8 * ‖c * d - a * b‖ / ↑k) - 1
+but is expected to have type
+  ‖Fr a b c d k - 1‖ ≤ Real.exp (‖c * d - a * b‖ / (4 * ↑k)) - 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zd.lean:369:13: error: unsolved goals
+a b c d : ℂ
+hs : a + b = c + d
+ha : NoPole a
+hb : NoPole b
+hc : NoPole c
+hd : NoPole d
+k : ℕ
+hk : 1 ≤ ↑k
+hka : 2 * ‖a‖ ≤ ↑k
+hkb : 2 * ‖b‖ ≤ ↑k
+hkq : 8 * ‖c * d - a * b‖ ≤ ↑k
+hk0 : 0 < ↑k
+hg : Tendsto (fun N => ‖c * d - a * b‖ / (↑k + ↑N)) atTop (𝓝 0)
+hL :
+  ∀ (N : ℕ),
+    ‖∑ n ∈ range N, (c * d - a * b) / ((↑(k + n) + a) * (↑(k + n) + b)) - (c * d - a * b) / ↑k‖ ≤
+      8 * ‖c * d - a * b‖ * (‖1 - a - b‖ + ‖a * b‖) / ↑k ^ 2 + ‖c * d - a * b‖ / (↑k + ↑N)
+h :
+  ‖Fr a b c d k - 1 - (c * d - a * b) / ↑k‖ ≤
+    Real.exp (8 * ‖c * d - a * b‖ / ↑k) - 1 - 8 * ‖c * d - a * b‖ / ↑k +
+      8 * ‖c * d - a * b‖ * (‖1 - a - b‖ + ‖a * b‖) / ↑k ^ 2
+hU1 : |8 * ‖c * d - a * b‖ / ↑k| ≤ 1
+hE2 : Real.exp (8 * ‖c * d - a * b‖ / ↑k) - 1 - 8 * ‖c * d - a * b‖ / ↑k ≤ (8 * ‖c * d - a * b‖ / ↑k) ^ 2
+⊢ ‖c * d - a * b‖ * ‖1 - a - b‖ + ‖c * d - a * b‖ * ‖a * b‖ + ‖c * d - a * b‖ ^ 2 * 8 = ↑k ^ 2
+scratch1135/cov/indep/MustFail1135zd.lean:366:7: error: invalid 'calc' step, left-hand side is
+  ‖Fr a b c d k - 1 - (c * d - a * b) / ↑k‖ : ℝ
+but is expected to be
+  ‖Fr a b c d k - 1 - (a * b - c * d) / ↑k‖ : ℝ
+scratch1135/cov/indep/MustFail1135zd.lean:369:4: error: invalid 'calc' step, right-hand side is
+  8 : ℝ
+but is expected to be
+  (64 * ‖c * d - a * b‖ ^ 2 + 8 * ‖c * d - a * b‖ * (‖1 - a - b‖ + ‖a * b‖)) / ↑k ^ 2 : ℝ
+scratch1135/cov/indep/MustFail1135zd.lean:377:2: error: mod_cast has type
+  ¬1 + m = 0
+but is expected to have type
+  ¬0 + m = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zd.lean:380:99: error: unsolved goals
+s : ℂ
+⊢ s * (1 / 4) + s ^ 2 * (-1 / 4) = s * (1 / 4) + s ^ 2 * (1 / 4)
+scratch1135/cov/indep/MustFail1135zd.lean:383:72: error: unsolved goals
+s : ℂ
+⊢ ‖s‖ * ‖1 - s‖ / 4 = ‖s‖ * ‖1 - s‖ / 2
+scratch1135/cov/indep/MustFail1135zd.lean:396:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  8 * ‖s * (1 - s) / 4‖
+in the target expression
+  1 ≤ ↑k ∧ ‖1 + s‖ ≤ ↑k ∧ ‖2 + s‖ ≤ ↑k ∧ 16 * ‖s * (1 - s) / 4‖ ≤ ↑k
+
+s : ℂ
+k : ℕ
+hk : 1 + ‖1 + s‖ + ‖2 + s‖ + 2 * ‖s * (1 - s)‖ ≤ ↑k
+h1 : 0 ≤ ‖1 + s‖
+h2 : 0 ≤ ‖2 + s‖
+h3 : 0 ≤ ‖s * (1 - s)‖
+e1 : 2 * ‖(1 + s) / 2‖ = ‖1 + s‖
+e2 : 2 * ‖(2 + s) / 2‖ = ‖2 + s‖
+e3 : 8 * ‖s * (1 - s) / 4‖ = 2 * ‖s * (1 - s)‖
+⊢ 1 ≤ ↑k ∧ ‖1 + s‖ ≤ ↑k ∧ ‖2 + s‖ ≤ ↑k ∧ 16 * ‖s * (1 - s) / 4‖ ≤ ↑k
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zd.lean:409:13: error: unsolved goals
+case e_a
+s : ℂ
+hs : s.im ≠ 0
+k : ℕ
+hk : k0 s ≤ ↑k
+hsum : (1 + s) / 2 + (2 + s) / 2 = 1 + (s + 1 / 2)
+ha : NoPole ((1 + s) / 2)
+hb : NoPole ((2 + s) / 2)
+hc : NoPole 1
+hd : NoPole (s + 1 / 2)
+hk1 : 1 ≤ ↑k
+hka : 2 * ‖(1 + s) / 2‖ ≤ ↑k
+hkb : 2 * ‖(2 + s) / 2‖ ≤ ↑k
+h : ‖Fr ((1 + s) / 2) ((2 + s) / 2) 1 (s + 1 / 2) k - 1‖ ≤ Real.exp (8 * (‖s * (1 - s)‖ / 4) / ↑k) - 1
+⊢ ‖s - s ^ 2‖ * (↑k)⁻¹ * 2 = ‖s - s ^ 2‖ * (↑k)⁻¹ * (1 / 8)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zd.lean:429:13: error: unsolved goals
+s : ℂ
+hs : s.im ≠ 0
+k : ℕ
+hk : k0 s ≤ ↑k
+hsum : (1 + s) / 2 + (2 + s) / 2 = 1 + (s + 1 / 2)
+ha : NoPole ((1 + s) / 2)
+hb : NoPole ((2 + s) / 2)
+hc : NoPole 1
+hd : NoPole (s + 1 / 2)
+hk1 : 1 ≤ ↑k
+hka : 2 * ‖(1 + s) / 2‖ ≤ ↑k
+hkb : 2 * ‖(2 + s) / 2‖ ≤ ↑k
+hkq : 8 * ‖1 * (s + 1 / 2) - (1 + s) / 2 * ((2 + s) / 2)‖ ≤ ↑k
+h :
+  ‖Fr ((1 + s) / 2) ((2 + s) / 2) 1 (s + 1 / 2) k - 1 - s * (1 - s) / 4 / ↑k‖ ≤
+    (64 * (‖s * (1 - s)‖ / 4) ^ 2 + 8 * (‖s * (1 - s)‖ / 4) * (‖1 + 2 * s‖ / 2 + ‖(1 + s) * (2 + s)‖ / 4)) / ↑k ^ 2
+e1 : ‖1 - (1 + s) / 2 - (2 + s) / 2‖ = ‖1 + 2 * s‖ / 2
+e2 : ‖(1 + s) / 2 * ((2 + s) / 2)‖ = ‖(1 + s) * (2 + s)‖ / 4
+⊢ ‖s - s ^ 2‖ * ‖1 + s * 2‖ * (↑k)⁻¹ ^ 2 + ‖s - s ^ 2‖ * ‖2 + s * 3 + s ^ 2‖ * (↑k)⁻¹ ^ 2 * (1 / 2) +
+      ‖s - s ^ 2‖ ^ 2 * (↑k)⁻¹ ^ 2 * 4 =
+    ?m.552
+scratch1135/cov/indep/MustFail1135zd.lean:428:7: error: invalid 'calc' step, left-hand side is
+  ‖Fr ((1 + s) / 2) ((2 + s) / 2) 1 (s + 1 / 2) k - 1 - s * (1 - s) / 4 / ↑k‖ : ℝ
+but is expected to be
+  ‖Fr ((1 + s) / 2) ((2 + s) / 2) 1 (s + 1 / 2) k - 1 + s * (1 - s) / 4 / ↑k‖ : ℝ
+scratch1135/cov/indep/MustFail1135zd.lean:433:49: error: Type mismatch
+  Nat.ceil_le.mp hk
+has type
+  k0 s ≤ ↑x✝
+but is expected to have type
+  ↑x✝ ≤ k0 s
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zd.lean:450:13: error: unsolved goals
+s : ℂ
+hs : s.im ≠ 0
+k : ℕ
+hk : k0 s ≤ ↑k
+hk1 : 1 ≤ ↑k
+hk0 : 0 < ↑k
+hx : |2 * ‖s * (1 - s)‖ / ↑k| ≤ 1
+hE : Real.exp (2 * ‖s * (1 - s)‖ / ↑k) - 1 ≤ 2 * (2 * ‖s * (1 - s)‖ / ↑k)
+⊢ ‖s - s ^ 2‖ * (↑k)⁻¹ * 4 = ‖s - s ^ 2‖ * (↑k)⁻¹ ^ 2 * 4
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zd.lean:462:13: error: unsolved goals
+s : ℂ
+hs : s.im ≠ 0
+k : ℕ
+hk : k0 s ≤ ↑k
+hk0 : 0 < ↑k
+⊢ ‖s - s ^ 2‖ * ‖1 + s * 2‖ * (↑k)⁻¹ ^ 2 + ‖s - s ^ 2‖ * ‖2 + s * 3 + s ^ 2‖ * (↑k)⁻¹ ^ 2 * (1 / 2) +
+      ‖s - s ^ 2‖ ^ 2 * (↑k)⁻¹ ^ 2 * 4 =
+    ?m.231
+scratch1135/cov/indep/MustFail1135zd.lean:461:7: error: invalid 'calc' step, left-hand side is
+  ‖ratio s k - 1 - s * (1 - s) / (4 * ↑k)‖ : ℝ
+but is expected to be
+  ‖ratio s k - 1 - s * (1 - s) / (2 * ↑k)‖ : ℝ
+scratch1135/cov/indep/MustFail1135zd.lean:477:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  C * (1 / ↑k ^ 2) * ↑k
+in the target expression
+  ‖q‖ ≤ C * (1 / ↑k) * ↑k
+
+q : ℂ
+hq : q ≠ 0
+h : (fun k => q / ↑k) =O[atTop] fun k => 1 / ↑k
+C : ℝ
+hC : ∀ᶠ (x : ℕ) in atTop, ‖q / ↑x‖ ≤ C * ‖1 / ↑x‖
+hp : 0 < ‖q‖
+N : ℕ
+hN : C / ‖q‖ < ↑N
+k : ℕ
+hk1 : ‖q‖ ≤ C * (1 / ↑k) * ↑k
+hk2 : max N 1 < k
+hkN : ↑N < ↑k
+hk0 : 0 < ↑k
+e : C * (1 / ↑k ^ 2) * ↑k = C / ↑k
+⊢ False
+scratch1135/cov/indep/MustFail1135zd.lean:483:42: error: Type mismatch: After simplification, term
+  congrArg im h
+ has type
+  β.im = 0
+but is expected to have type
+  β.re = 0
+scratch1135/cov/indep/MustFail1135zd.lean:487:86: error: Application type mismatch: The argument
+  h.left
+has type
+  ↑x - 1 = 0
+but is expected to have type
+  ↑x = 0
+in the application
+  ofReal_ne_zero.mpr (LT.lt.ne' hx) h.left
+scratch1135/cov/indep/MustFail1135zd.lean:491:87: error: unsolved goals
+β : ℂ
+hβ : β.im ≠ 0
+κ : ℝ
+hκ : 0 < κ
+hκ' : ↑κ ≠ 0
+hκb : ↑κ - β ≠ 0
+hG1 : Gamma ↑(κ + 1) = ↑κ * Gamma ↑κ
+hG2 : Gamma (↑(κ + 1) - β) = (↑κ - β) * Gamma (↑κ - β)
+hP : ↑(κ + 1) ^ β = ↑κ ^ β * ↑(1 + 1 / κ) ^ β
+h1 : Gamma (↑κ - β) ≠ 0
+h2 : ↑κ ^ β ≠ 0
+C : ℂ
+h3 : C ≠ 0
+⊢ Gamma ↑κ * (↑κ - β) = Gamma ↑κ * (↑κ + β)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zd.lean:559:13: error: unsolved goals
+β : ℂ
+t : ℝ
+ht0 : 0 < t
+ht : t ≤ 1 / 2
+hβt : 2 * ‖β‖ * t ≤ 1
+L : ℝ := Real.log (1 + t)
+hr : |L - t| ≤ 2 * t ^ 2
+hL : L = Real.log (1 + t)
+w : ℂ := ↑L * β
+hw : w = ↑L * β
+hc : ↑(1 + t) ^ β = cexp w
+hLa : |L| ≤ 2 * t
+hW : ‖w‖ ≤ 2 * ‖β‖ * t
+hW1 : ‖w‖ ≤ 1
+hE : ‖cexp w - 1 - w‖ ≤ ‖w‖ ^ 2
+key : (1 - β * ↑t) * cexp w - 1 = β * (↑L - ↑t) + (cexp w - 1 - w) - β * ↑t * (w + (cexp w - 1 - w))
+n1 : ‖β * (↑L - ↑t)‖ ≤ ‖β‖ * (2 * t ^ 2)
+n3 : ‖β * ↑t * (w + (cexp w - 1 - w))‖ ≤ ‖β‖ * t * (‖w‖ + ‖w‖ ^ 2)
+hW2 : ‖w‖ ^ 2 ≤ 4 * ‖β‖ ^ 2 * t ^ 2
+hW3 : ‖w‖ + ‖w‖ ^ 2 ≤ 4 * ‖β‖ * t
+⊢ ‖β‖ * t ^ 2 * 2 + ‖β‖ ^ 2 * t ^ 2 * 8 = ‖β‖ * t ^ 3 * 2 + ‖β‖ ^ 2 * t ^ 3 * 8
+scratch1135/cov/indep/MustFail1135zd.lean:576:2: error: Type mismatch
+  Tendsto.congr' ?m.195 h
+has type
+  Tendsto ?m.192 atTop (𝓝 1)
+but is expected to have type
+  Tendsto (fun n => g β (κ + ↑n)) atTop (𝓝 0)
+scratch1135/cov/indep/MustFail1135zd.lean:625:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ‖g β κ - 1‖ ≤ Real.exp ((4 * ‖β‖ + 16 * ‖β‖ ^ 2) / κ) - 1
+but is expected to have type
+  ‖g β κ - 1‖ ≤ Real.exp ((4 * ‖β‖ + 16 * ‖β‖ ^ 2) / κ ^ 2) - 1
+scratch1135/cov/indep/MustFail1135zd.lean:629:39: error: unsolved goals
+β : ℂ
+hβ : β.re ≠ 0
+m : ℕ
+h : β = -↑m
+⊢ m = 0
+scratch1135/cov/indep/MustFail1135zd.lean:632:73: error: failed to prove positivity/nonnegativity/nonzeroness
+scratch1135/cov/indep/MustFail1135zd.lean:635:93: error: unsolved goals
+β : ℂ
+hβ : β.im ≠ 0
+ε : ℝ
+hε : 0 < ε
+hk : 0 < kap ε
+hm1 : 1 / kap ε * (1 + ε) = 2 * ε
+hA : ↑(2 * ε) ^ β = ↑(1 / kap ε) ^ β * ↑(1 + ε) ^ β
+hC : ↑(1 / kap ε) ^ β * ↑(kap ε) ^ β = 1
+hB : ↑(1 + ε) ^ β ≠ 0
+hD : ↑(kap ε) ^ β ≠ 0
+hG : Gamma β ≠ 0
+hG2 : Gamma (↑(kap ε) - β) ≠ 0
+hC' : ↑(1 / kap ε) ^ β = 1 / ↑(kap ε) ^ β
+⊢ Gamma ↑(kap ε) =
+    Gamma (↑(kap ε) - β) * ↑(kap ε) ^ β * Gamma ↑(kap ε + 1) / (Gamma (↑(kap ε + 1) - β) * ↑(kap ε + 1) ^ β)
+scratch1135/cov/indep/MustFail1135zd.lean:666:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 * (4 * ‖β‖ + 16 * ‖β‖ ^ 2) * ε * kap ε
+in the target expression
+  4 * ‖β‖ + 16 * ‖β‖ ^ 2 ≤ 2 * (4 * ‖β‖ + 16 * ‖β‖ ^ 2) * ε ^ 2 * kap ε
+
+β : ℂ
+hβ : β.im ≠ 0
+ε : ℝ
+hε : 0 < ε
+h1 : 4 * ε ≤ 1
+h2 : 4 * ‖β‖ * ε ≤ 1
+hk : 0 < kap ε
+hi1 : 4 ≤ 1 / ε
+hi2 : 4 * ‖β‖ ≤ 1 / ε
+hB0 : 0 ≤ 4 * ‖β‖ + 16 * ‖β‖ ^ 2
+e : 2 * (4 * ‖β‖ + 16 * ‖β‖ ^ 2) * ε * kap ε = (4 * ‖β‖ + 16 * ‖β‖ ^ 2) * (ε + 1)
+⊢ 4 * ‖β‖ + 16 * ‖β‖ ^ 2 ≤ 2 * (4 * ‖β‖ + 16 * ‖β‖ ^ 2) * ε ^ 2 * kap ε
+scratch1135/cov/indep/MustFail1135zd.lean:684:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |ε|
+in the target expression
+  ‖Q β ε - 1‖ ≤ 4 * (4 * ‖β‖ + 16 * ‖β‖ ^ 2) * |ε ^ 2|
+
+β : ℂ
+hβ : β.im ≠ 0
+hc : 0 < 4 + 4 * ‖β‖ + 2 * (4 * ‖β‖ + 16 * ‖β‖ ^ 2)
+hδ : 0 < 1 / (4 + 4 * ‖β‖ + 2 * (4 * ‖β‖ + 16 * ‖β‖ ^ 2))
+ε : ℝ
+hε : ε ∈ Set.Ioi 0
+hεδ : ε ∈ Set.Iio (1 / (4 + 4 * ‖β‖ + 2 * (4 * ‖β‖ + 16 * ‖β‖ ^ 2)))
+hε' : 0 < ε
+hεc : ε * (4 + 4 * ‖β‖ + 2 * (4 * ‖β‖ + 16 * ‖β‖ ^ 2)) < 1
+hB0 : 0 ≤ 4 * ‖β‖ + 16 * ‖β‖ ^ 2
+hx : |2 * (4 * ‖β‖ + 16 * ‖β‖ ^ 2) * ε| ≤ 1
+hE : Real.exp (2 * (4 * ‖β‖ + 16 * ‖β‖ ^ 2) * ε) - 1 ≤ 2 * (2 * (4 * ‖β‖ + 16 * ‖β‖ ^ 2) * ε)
+⊢ ‖Q β ε - 1‖ ≤ 4 * (4 * ‖β‖ + 16 * ‖β‖ ^ 2) * |ε ^ 2|
+scratch1135/cov/indep/MustFail1135zd.lean:691:30: error: Application type mismatch: The argument
+  IsBigO.trans_tendsto (Q_isBigO hβ) (tendsto_nhdsWithin_of_tendsto_nhds tendsto_id)
+has type
+  Tendsto (fun ε => Q β ε - 1) (𝓝[>] 0) (𝓝 0)
+but is expected to have type
+  Tendsto (fun x => Q β x - 0) (𝓝[>] 0) (𝓝 0)
+in the application
+  tendsto_sub_nhds_zero_iff.mp (IsBigO.trans_tendsto (Q_isBigO hβ) (tendsto_nhdsWithin_of_tendsto_nhds tendsto_id))
+scratch1135/cov/indep/MustFail1135zd.lean:696:15: error: Type mismatch: After simplification, term
+  hs
+ has type
+  ¬s.re = 0
+but is expected to have type
+  ¬s.im = 0
+scratch1135/cov/indep/MustFail1135zd.lean:700:12: error: Tactic `unfold` failed to unfold `Q` in
+  Gamma ↑(kap ε) / (Gamma β * Gamma (↑(kap ε) - β)) * ↑ε ^ β * ↑(1 + ε) ^ (-β) * Gamma β * ↑2 ^ β =
+    Gamma ↑(kap ε) / (Gamma β * Gamma (↑(kap ε) - β)) * ↑ε ^ β * ↑(1 + ε) ^ (-β) * Gamma β
+DECL DSS.Proposition4Rate.wrong_Fr_bound 305
+DECL DSS.Proposition4Rate.wrong_Fr_bound2 316
+DECL DSS.Proposition4Rate.wrong_Fr_step 189
+DECL DSS.Proposition4Rate.wrong_Fr_tendsto 211
+DECL DSS.Proposition4Rate.wrong_Fr_tendsto_shift 245
+DECL DSS.Proposition4Rate.wrong_Gamma_add_ne_zero 185
+DECL DSS.Proposition4Rate.wrong_Gamma_ne_zero_of_im 627
+DECL DSS.Proposition4Rate.wrong_Gamma_sub_ne_zero 481
+DECL DSS.Proposition4Rate.wrong_Q0_mul 698
+DECL DSS.Proposition4Rate.wrong_Q_bound 652
+DECL DSS.Proposition4Rate.wrong_Q_eq 634
+DECL DSS.Proposition4Rate.wrong_Q_isBigO 669
+DECL DSS.Proposition4Rate.wrong_Q_tendsto 689
+DECL DSS.Proposition4Rate.wrong_eventually_k0 431
+DECL DSS.Proposition4Rate.wrong_exp_sub_one_sub_mono 46
+DECL DSS.Proposition4Rate.wrong_g_bound 602
+DECL DSS.Proposition4Rate.wrong_g_step 489
+DECL DSS.Proposition4Rate.wrong_g_tendsto 561
+DECL DSS.Proposition4Rate.wrong_inv_sq_le_telescope 118
+DECL DSS.Proposition4Rate.wrong_k0_hyp 386
+DECL DSS.Proposition4Rate.wrong_kap_pos 631
+DECL DSS.Proposition4Rate.wrong_natCast_add_eq 251
+DECL DSS.Proposition4Rate.wrong_norm_e_le 264
+DECL DSS.Proposition4Rate.wrong_norm_mul_add_ge 170
+DECL DSS.Proposition4Rate.wrong_norm_prod_one_add_sub_one_sub_sum_le 24
+DECL DSS.Proposition4Rate.wrong_norm_q 382
+DECL DSS.Proposition4Rate.wrong_norm_u_le 254
+DECL DSS.Proposition4Rate.wrong_not_isBigO_inv 464
+DECL DSS.Proposition4Rate.wrong_ofReal_cpow_ne_zero 485
+DECL DSS.Proposition4Rate.wrong_prefactor_isBigO 693
+DECL DSS.Proposition4Rate.wrong_ratio_bound 399
+DECL DSS.Proposition4Rate.wrong_ratio_hyp 371
+DECL DSS.Proposition4Rate.wrong_ratio_isBigO 435
+DECL DSS.Proposition4Rate.wrong_ratio_q 379
+DECL DSS.Proposition4Rate.wrong_ratio_second 411
+DECL DSS.Proposition4Rate.wrong_ratio_second_isBigO 452
+DECL DSS.Proposition4Rate.wrong_sum_inv_cube_le 142
+DECL DSS.Proposition4Rate.wrong_sum_inv_sq_le 126
+DECL DSS.Proposition4Rate.wrong_sum_norm_u_le 292
+DECL DSS.Proposition4Rate.wrong_sum_telescope 154
+DECL DSS.Proposition4Rate.wrong_telescope_bound 62
+DECL DSS.Proposition4Rate.wrong_telescope_bound2 85
+DECL DSS.Proposition4Rate.wrong_telescope_eq 55
+DECL DSS.Proposition4Rate.wrong_u_bound 511

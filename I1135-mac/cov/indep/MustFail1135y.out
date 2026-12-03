@@ -1,0 +1,429 @@
+scratch1135/cov/indep/MustFail1135y.lean:28:27: error: Type mismatch
+  Submodule.add_mem (H h) (hf k j) (hg k j)
+has type
+  ((PowerSeries.coeff k) f).coeff j + ((PowerSeries.coeff k) g).coeff j ∈ H h
+but is expected to have type
+  ((PowerSeries.coeff k) f).coeff j + ((PowerSeries.coeff k) g).coeff j ∈ H (h + 1)
+scratch1135/cov/indep/MustFail1135y.lean:32:27: error: Type mismatch
+  Submodule.sub_mem (H h) (hf k j) (hg k j)
+has type
+  ((PowerSeries.coeff k) f).coeff j - ((PowerSeries.coeff k) g).coeff j ∈ H h
+but is expected to have type
+  ((PowerSeries.coeff k) f).coeff j - ((PowerSeries.coeff k) g).coeff j ∈ H (h + 1)
+scratch1135/cov/indep/MustFail1135y.lean:36:43: error: Type mismatch
+  Submodule.smul_mem (H h) a (hf k j)
+has type
+  a • ((PowerSeries.coeff k) f).coeff j ∈ H h
+but is expected to have type
+  a • ((PowerSeries.coeff k) f).coeff j ∈ H (h + 1)
+scratch1135/cov/indep/MustFail1135y.lean:46:12: error: Type mismatch
+  hG.mul_mem a b (((PowerSeries.coeff x.1) f).coeff y.1) (((PowerSeries.coeff x.2) g).coeff y.2) (hf x.1 y.1)
+    (hg x.2 y.2)
+has type
+  ((PowerSeries.coeff x.1) f).coeff y.1 * ((PowerSeries.coeff x.2) g).coeff y.2 ∈ H (a + b)
+but is expected to have type
+  ((PowerSeries.coeff x.1) f).coeff y.1 * ((PowerSeries.coeff x.2) g).coeff y.2 ∈ H a
+scratch1135/cov/indep/MustFail1135y.lean:50:59: error: Type mismatch
+  nsmul_mem (hf k j) j
+has type
+  j • ((PowerSeries.coeff k) f).coeff j ∈ H h
+but is expected to have type
+  j • ((PowerSeries.coeff k) f).coeff j ∈ H (h + 1)
+scratch1135/cov/indep/MustFail1135y.lean:58:6: error: Type mismatch
+  hG.one_mem
+has type
+  1 ∈ H 0
+but is expected to have type
+  1 ∈ H 1
+scratch1135/cov/indep/MustFail1135y.lean:59:6: error: Type mismatch
+  Submodule.zero_mem (H 0)
+has type
+  0 ∈ H 0
+but is expected to have type
+  0 ∈ H 1
+scratch1135/cov/indep/MustFail1135y.lean:60:32: error: Type mismatch
+  Submodule.zero_mem (H 0)
+has type
+  0 ∈ H 0
+but is expected to have type
+  0 ∈ H 1
+scratch1135/cov/indep/MustFail1135y.lean:64:29: error: Type mismatch
+  hg k j
+has type
+  (g k).coeff j ∈ H h
+but is expected to have type
+  (g k).coeff j ∈ H (h + 1)
+scratch1135/cov/indep/MustFail1135y.lean:68:46: error: Type mismatch
+  hL ?m.76
+has type
+  L ?m.76 ∈ H h
+but is expected to have type
+  L (((PowerSeries.coeff k) f).coeff j) ∈ H (h + 1)
+scratch1135/cov/indep/MustFail1135y.lean:89:13: error: Application type mismatch: The argument
+  hf k j
+has type
+  ((PowerSeries.coeff k) f).coeff j ∈ H (h + 1)
+but is expected to have type
+  ((PowerSeries.coeff k) f).coeff j ∈ H h
+in the application
+  hL (((PowerSeries.coeff k) f).coeff j) (hf k j)
+scratch1135/cov/indep/MustFail1135y.lean:104:12: error: Tactic `decide` proved that the proposition
+  ∀ (z : ZMod 2), z = 0 ∨ z = 2
+is false
+scratch1135/cov/indep/MustFail1135y.lean:124:24: error: Type mismatch
+  hS.P0_mem r
+has type
+  P0 r ∈ H 0
+but is expected to have type
+  P0 r ∈ H (0 + 1)
+scratch1135/cov/indep/MustFail1135y.lean:125:24: error: Type mismatch
+  hS.P1_mem r
+has type
+  P1 r ∈ H 1
+but is expected to have type
+  P1 r ∈ H (1 + 1)
+scratch1135/cov/indep/MustFail1135y.lean:129:25: error: Tactic `assumption` failed
+
+𝕜 : Type u_1
+R : Type u_2
+inst✝² : Field 𝕜
+inst✝¹ : CommRing R
+inst✝ : Algebra 𝕜 R
+A : Data 𝕜 R
+H : ZMod 2 → Submodule 𝕜 R
+P0 P1 : R →ₗ[𝕜] R
+hS : A.Split H P0 P1
+this : A.F ∈ H 1
+⊢ A.F ∈ H 0
+scratch1135/cov/indep/MustFail1135y.lean:133:35: error: Tactic `assumption` failed
+
+𝕜 : Type u_1
+R : Type u_2
+inst✝² : Field 𝕜
+inst✝¹ : CommRing R
+inst✝ : Algebra 𝕜 R
+A : Data 𝕜 R
+H : ZMod 2 → Submodule 𝕜 R
+P0 P1 : R →ₗ[𝕜] R
+hS : A.Split H P0 P1
+k : ℕ
+this : A.K (k + 1) ∈ H 1
+⊢ A.K (k + 1) ∈ H 0
+scratch1135/cov/indep/MustFail1135y.lean:137:3: error: Application type mismatch: The argument
+  hS.grading
+has type
+  Grading H
+but is expected to have type
+  Grading fun z => H (z + 1)
+in the application
+  Good.mk hS.grading
+scratch1135/cov/indep/MustFail1135y.lean:142:37: error: unsolved goals
+𝕜 : Type u_1
+R : Type u_2
+inst✝² : Field 𝕜
+inst✝¹ : CommRing R
+inst✝ : Algebra 𝕜 R
+A : Data 𝕜 R
+H : ZMod 2 → Submodule 𝕜 R
+P0 P1 : R →ₗ[𝕜] R
+hS : A.Split H P0 P1
+r0 r1 : R
+h0 : r0 ∈ H 0
+h1 : r1 ∈ H 1
+⊢ P0 r0 + P1 r1 = P1 r0 + P0 r1
+scratch1135/cov/indep/MustFail1135y.lean:150:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  A.P (r0 + r1)
+in the target expression
+  { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.P
+      ({ d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.P (r0 + r1)) =
+    { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.P (r0 + r1)
+
+𝕜 : Type u_1
+R : Type u_2
+inst✝² : Field 𝕜
+inst✝¹ : CommRing R
+inst✝ : Algebra 𝕜 R
+A : Data 𝕜 R
+H : ZMod 2 → Submodule 𝕜 R
+P0 P1 : R →ₗ[𝕜] R
+hS : A.Split H P0 P1
+r0 : R
+h0 : r0 ∈ H 0
+r1 : R
+h1 : r1 ∈ H 1
+⊢ { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.P
+      ({ d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.P (r0 + r1)) =
+    { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.P (r0 + r1)
+scratch1135/cov/indep/MustFail1135y.lean:154:61: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  A.P (A.d r0 + A.d r1)
+in the target expression
+  { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.P
+      ({ d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.d r0 +
+        { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.d r1) =
+    { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.d
+      ({ d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.P (r0 + r1))
+
+𝕜 : Type u_1
+R : Type u_2
+inst✝² : Field 𝕜
+inst✝¹ : CommRing R
+inst✝ : Algebra 𝕜 R
+A : Data 𝕜 R
+H : ZMod 2 → Submodule 𝕜 R
+P0 P1 : R →ₗ[𝕜] R
+hS : A.Split H P0 P1
+r0 : R
+h0 : r0 ∈ H 0
+r1 : R
+h1 : r1 ∈ H 1
+⊢ { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.P
+      ({ d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.d r0 +
+        { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.d r1) =
+    { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.d
+      ({ d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.P (r0 + r1))
+scratch1135/cov/indep/MustFail1135y.lean:156:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  A.P A.F
+in the target expression
+  { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.P { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.F =
+    { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.F
+
+𝕜 : Type u_1
+R : Type u_2
+inst✝² : Field 𝕜
+inst✝¹ : CommRing R
+inst✝ : Algebra 𝕜 R
+A : Data 𝕜 R
+H : ZMod 2 → Submodule 𝕜 R
+P0 P1 : R →ₗ[𝕜] R
+hS : A.Split H P0 P1
+⊢ { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.P { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.F =
+    { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.F
+scratch1135/cov/indep/MustFail1135y.lean:157:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  A.P (A.K (k + 1))
+in the target expression
+  { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.P
+      ({ d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.K (k + 1)) =
+    { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.K (k + 1)
+
+𝕜 : Type u_1
+R : Type u_2
+inst✝² : Field 𝕜
+inst✝¹ : CommRing R
+inst✝ : Algebra 𝕜 R
+A : Data 𝕜 R
+H : ZMod 2 → Submodule 𝕜 R
+P0 P1 : R →ₗ[𝕜] R
+hS : A.Split H P0 P1
+k : ℕ
+⊢ { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.P
+      ({ d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.K (k + 1)) =
+    { d := A.d, P := P0, F := A.F, K := A.K, ω := A.ω }.K (k + 1)
+scratch1135/cov/indep/MustFail1135y.lean:185:68: error: Type mismatch
+  cwm_congr hS.P_eq0 hf
+has type
+  cwm A.P f✝ = cwm P1 f✝
+but is expected to have type
+  A.pr f✝ = cwm P0 f✝
+scratch1135/cov/indep/MustFail1135y.lean:186:68: error: Type mismatch
+  cwm_congr hS.P_eq1 hf
+has type
+  cwm A.P f✝ = cwm P0 f✝
+but is expected to have type
+  A.pr f✝ = cwm P1 f✝
+scratch1135/cov/indep/MustFail1135y.lean:187:57: error: Application type mismatch: The argument
+  hS.P0_mem
+has type
+  ∀ (r : R), P1 r ∈ H 0
+but is expected to have type
+  ∀ (r : R), P0 r ∈ H 0
+in the application
+  HS.cwm_into hS.P0_mem
+scratch1135/cov/indep/MustFail1135y.lean:207:33: error: Type mismatch
+  hS.P1_mem ?m.88
+has type
+  P1 ?m.88 ∈ H 1
+but is expected to have type
+  P1 ((Q.S k).coeff j) ∈ (fun z => H (z + 1)) 1
+scratch1135/cov/indep/MustFail1135y.lean:208:35: error: Type mismatch
+  hS.P1_mem ?m.112
+has type
+  P1 ?m.112 ∈ H 1
+but is expected to have type
+  P1 ((Q.D k).coeff j) ∈ (fun z => H (z + 1)) 1
+scratch1135/cov/indep/MustFail1135y.lean:209:37: error: Type mismatch
+  hS.P0_mem ?m.138
+has type
+  P0 ?m.138 ∈ H 0
+but is expected to have type
+  P0 ((Q.G k).coeff j) ∈ (fun z => H (z + 1)) 0
+scratch1135/cov/indep/MustFail1135y.lean:210:37: error: Type mismatch
+  hS.P0_mem ?m.164
+has type
+  P0 ?m.164 ∈ H 0
+but is expected to have type
+  P0 ((Q.B k).coeff j) ∈ (fun z => H (z + 1)) 0
+scratch1135/cov/indep/MustFail1135y.lean:223:2: error: `simp` made no progress
+scratch1135/cov/indep/MustFail1135y.lean:233:45: error: Application type mismatch: The argument
+  (eqsMM_iff hS hQ).mp h4
+has type
+  A.EqsPM Q
+but is expected to have type
+  ¬A.EqsPM Q
+in the application
+  ⟨h3, (eqsMM_iff hS hQ).mp h4⟩
+scratch1135/cov/indep/MustFail1135y.lean:235:55: error: Application type mismatch: The argument
+  h4
+has type
+  ¬A.EqsPM Q
+but is expected to have type
+  A.EqsPM Q
+in the application
+  (eqs_iff_PM A Q).mpr h4
+scratch1135/cov/indep/MustFail1135y.lean:237:65: error: Application type mismatch: The argument
+  h4
+has type
+  ¬A.EqsPM Q
+but is expected to have type
+  A.EqsPM Q
+in the application
+  (eqsMM_iff hS hQ).mpr h4
+scratch1135/cov/indep/MustFail1135y.lean:242:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  A.SolMM P0 P1 ?Q
+in the target expression
+  A.SolMM P1 P0 Q ↔ A.Sol Q
+
+𝕜 : Type u_1
+R : Type u_2
+inst✝³ : Field 𝕜
+inst✝² : CommRing R
+inst✝¹ : Algebra 𝕜 R
+A : Data 𝕜 R
+H : ZMod 2 → Submodule 𝕜 R
+P0 P1 : R →ₗ[𝕜] R
+inst✝ : CharZero 𝕜
+hS : A.Split H P0 P1
+Q : Seqs R
+⊢ A.SolMM P1 P0 Q ↔ A.Sol Q
+scratch1135/cov/indep/MustFail1135y.lean:248:2: error: Type mismatch
+  (existsUnique_congr (solMM_iff hS)).mpr (lemmaB1M A (Split.proj hS))
+has type
+  ∃! a, A.SolMM P0 P1 a
+but is expected to have type
+  ∃! Q, A.SolMM P1 P0 Q
+scratch1135/cov/indep/MustFail1135y.lean:261:0: error: Not a definitional equality: the left-hand side
+  ((fmul c) f).coeff ν
+is not definitionally equal to the right-hand side
+  c (ν + 1) * f.coeff ν
+scratch1135/cov/indep/MustFail1135y.lean:262:102: error: Type mismatch
+  rfl
+has type
+  ?m.22 = ?m.22
+but is expected to have type
+  ((fmul c) f).coeff ν = c (ν + 1) * f.coeff ν
+scratch1135/cov/indep/MustFail1135y.lean:266:36: error: Application type mismatch: The argument
+  h
+has type
+  ∀ (ν : ℤ), f.coeff ν = g.coeff (-ν)
+but is expected to have type
+  ∀ (a : ℤ), f.coeff a = g.coeff a
+in the application
+  Finsupp.ext h
+scratch1135/cov/indep/MustFail1135y.lean:270:25: error: Type mismatch
+  imp_congr_left Finsupp.mem_support_iff
+has type
+  ?m.33 ∈ Finsupp.support ?m.32 → ?m.28 ↔ ?m.32 ?m.33 ≠ 0 → ?m.28
+but is expected to have type
+  x✝ ∈ r.coeff.support → par x✝ = a ↔ r.coeff x✝ ≠ 0 → par x✝ = a + 1
+scratch1135/cov/indep/MustFail1135y.lean:274:13: error: Type mismatch
+  SetLike.one_mem_graded Htp
+has type
+  1 ∈ Htp 0
+but is expected to have type
+  1 ∈ Htp (0 + 1)
+scratch1135/cov/indep/MustFail1135y.lean:275:50: error: Application type mismatch: The argument
+  hr
+has type
+  x✝¹ ∈ Htp (x✝³ + 1)
+but is expected to have type
+  x✝¹ ∈ Htp (x✝³ + x✝²)
+in the application
+  SetLike.mul_mem_graded hr
+scratch1135/cov/indep/MustFail1135y.lean:279:23: error: Type mismatch
+  hc ν (left_ne_zero_of_mul ?m.29)
+has type
+  par ν = a
+but is expected to have type
+  par ν = a + 1
+scratch1135/cov/indep/MustFail1135y.lean:282:48: error: Tactic `decide` proved that the proposition
+  0 ≠ 2
+is false
+scratch1135/cov/indep/MustFail1135y.lean:319:11: error: Type mismatch
+  hF
+has type
+  (PM1 M) F = F
+but is expected to have type
+  (PM1 (M + 2)) (mdata M F K ω).F = (mdata M F K ω).F
+scratch1135/cov/indep/MustFail1135y.lean:320:11: error: Type mismatch
+  hK
+has type
+  ∀ (k : ℕ), (PM1 M) (K (k + 1)) = K (k + 1)
+but is expected to have type
+  ∀ (k : ℕ), (PM1 (M + 2)) ((mdata M F K ω).K (k + 1)) = (mdata M F K ω).K (k + 1)
+scratch1135/cov/indep/MustFail1135y.lean:312:4: error: unsolved goals
+case neg
+M : ℕ
+F : TP
+K : ℕ → TP
+ω : ℕ → ℂ
+hF : (PM1 M) F = F
+hK : ∀ (k : ℕ), (PM1 M) (K (k + 1)) = K (k + 1)
+r : TP
+hr : r ∈ Htp 1
+ν : ℤ
+h : ¬r.coeff ν = 0
+⊢ (if |ν| ≤ ↑M then r.coeff ν else 0) = if |ν| ≤ ↑M + 2 then r.coeff ν else 0
+scratch1135/cov/indep/MustFail1135y.lean:326:19: error: Application type mismatch: The argument
+  tp_split M ω hF hK
+has type
+  (mdata M F K ω).Split Htp (PM0 M) (PM1 M)
+but is expected to have type
+  (mdata M F K ω).Split ?m.31 (PM1 M) (PM0 M)
+in the application
+  Data.lemmaB1M_MM (tp_split M ω hF hK)
+scratch1135/cov/indep/MustFail1135y.lean:333:2: error: Type mismatch
+  Data.solMM_iff_sol (tp_split M ω hF hK) Q
+has type
+  (mdata M F K ω).SolMM (PM0 M) (PM1 M) Q ↔ (mdata M F K ω).Sol Q
+but is expected to have type
+  (mdata M F K ω).SolMM (PM1 M) (PM0 M) Q ↔ (mdata M F K ω).Sol Q
+DECL DSS.Proposition1.Data.Split.wrong_F_mem 127
+DECL DSS.Proposition1.Data.Split.wrong_K_mem 131
+DECL DSS.Proposition1.Data.Split.wrong_P_add 139
+DECL DSS.Proposition1.Data.Split.wrong_P_mem 120
+DECL DSS.Proposition1.Data.Split.wrong_good 135
+DECL DSS.Proposition1.Data.Split.wrong_proj 145
+DECL DSS.Proposition1.Data.wrong_eqsMM_iff 173
+DECL DSS.Proposition1.Data.wrong_lemmaB1M_MM 245
+DECL DSS.Proposition1.Data.wrong_par_of_truncMM 202
+DECL DSS.Proposition1.Data.wrong_solMM_iff 225
+DECL DSS.Proposition1.Data.wrong_solMM_iff_sol 239
+DECL DSS.Proposition1.Data.wrong_truncMM_iff 212
+DECL DSS.Proposition1.Data.wrong_zmod2_cases 102
+DECL DSS.Proposition1.HS.wrong_add 25
+DECL DSS.Proposition1.HS.wrong_cwm_into 66
+DECL DSS.Proposition1.HS.wrong_mk 62
+DECL DSS.Proposition1.HS.wrong_mul 38
+DECL DSS.Proposition1.HS.wrong_one 52
+DECL DSS.Proposition1.HS.wrong_smul 34
+DECL DSS.Proposition1.HS.wrong_sub 30
+DECL DSS.Proposition1.HS.wrong_xd 48
+DECL DSS.Proposition1.wrong_coeff_fmul 261
+DECL DSS.Proposition1.wrong_cwm_congr 83
+DECL DSS.Proposition1.wrong_fmul_mem 277
+DECL DSS.Proposition1.wrong_mem_Htp 268
+DECL DSS.Proposition1.wrong_mmodel_existsUnique 322
+DECL DSS.Proposition1.wrong_mmodel_sol_iff 328
+DECL DSS.Proposition1.wrong_tp_ext 264
+DECL DSS.Proposition1.wrong_tp_grading 272
+DECL DSS.Proposition1.wrong_tp_split 284
+DECL DSS.Proposition1.wrong_zmod2_ne 281

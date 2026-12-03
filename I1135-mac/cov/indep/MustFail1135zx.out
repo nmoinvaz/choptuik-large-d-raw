@@ -1,0 +1,369 @@
+scratch1135/cov/indep/MustFail1135zx.lean:31:10: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does not have explicit fields, but 2 were provided
+scratch1135/cov/indep/MustFail1135zx.lean:32:11: error: Tactic `cases` failed with a nested error:
+Dependent elimination failed: Failed to solve equation
+  false =
+    Bool.rec false (decide (ilab nu sh p + ilab nu sh q + ilab nu sh r = ↑nu)) (decide (ideg p + ideg q + ideg r = 1))
+at case `Eq.refl`
+scratch1135/cov/indep/MustFail1135zx.lean:28:49: warning: This simp argument is unused:
+  Bool.and_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Inputs.adm, lam_cast, hg, ho, admB, decide_eq_true_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135zx.lean:44:10: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does not have explicit fields, but 2 were provided
+scratch1135/cov/indep/MustFail1135zx.lean:45:11: error: Tactic `cases` failed with a nested error:
+Dependent elimination failed: Failed to solve equation
+  false =
+    Bool.rec false (decide (ilab nu sh p + ilab nu sh q = ↑nu - ilab nu sh r)) (decide (ideg p + ideg q + ideg r = 1))
+at case `Eq.refl`
+scratch1135/cov/indep/MustFail1135zx.lean:41:36: warning: This simp argument is unused:
+  Bool.and_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lam_cast, hg, ho, f2B, decide_eq_true_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135zx.lean:54:2: error: Type mismatch
+  b3_mem (fun p => ∑ r, ∑ r_1, if (Mh nu sh).adm (↑nu) p r r_1 then ?m.85 p r r_1 else 0)
+    (fun p => b3 fun q => b3 fun r => if admB nu sh p q r = true then ?m.86 p q r else Cb.zero) fun p =>
+    b3_mem (fun q => ∑ r, if (Mh nu sh).adm (↑nu) p q r then ?m.85 p q r else 0)
+      (fun q => b3 fun r => if admB nu sh p q r = true then ?m.86 p q r else Cb.zero) fun q =>
+      b3_mem (fun r => if (Mh nu sh).adm (↑nu) p q r then ?m.85 p q r else 0)
+        (fun r => if admB nu sh p q r = true then ?m.86 p q r else Cb.zero) fun r =>
+        ite_mem (adm_iff nu sh p q r) fun x => ?m.88
+has type
+  Cb.mem (∑ r, ∑ r_1, ∑ r_2, if (Mh nu sh).adm (↑nu) r r_1 r_2 then ?m.85 r r_1 r_2 else 0)
+    (b3 fun p => b3 fun q => b3 fun r => if admB nu sh p q r = true then ?m.86 p q r else Cb.zero)
+but is expected to have type
+  Cb.mem
+    (1 +
+      ∑ p,
+        ∑ q,
+          ∑ r,
+            if (Mh nu sh).adm (↑nu) p q r then
+              ∑ i ∈ Icc 1 j,
+                lapG (Xf ((Mh nu sh).d p) ω ((Mh nu sh).lam p)) (Xf ((Mh nu sh).d q) ω ((Mh nu sh).lam q)) i *
+                  ((2 * ↑(j - i) + 1 + ↑((Mh nu sh).lam r) * ↑ω * I) * Xf ((Mh nu sh).d r) ω ((Mh nu sh).lam r) (j - i))
+            else 0)
+    (b3 fun p =>
+      b3 fun q => b3 fun r => if admB nu sh p q r = true then dot (G p q) (List.take j (U r)).reverse else Cb.zero)
+scratch1135/cov/indep/MustFail1135zx.lean:68:2: error: Type mismatch
+  b3_mem (fun p => ∑ r, ∑ r_1, if (Mh nu sh).adm (↑nu) p r r_1 then ?m.57 p r r_1 else 0)
+    (fun p => b3 fun q => b3 fun r => if admB nu sh p q r = true then ?m.58 p q r else Cb.zero) fun p =>
+    b3_mem (fun q => ∑ r, if (Mh nu sh).adm (↑nu) p q r then ?m.57 p q r else 0)
+      (fun q => b3 fun r => if admB nu sh p q r = true then ?m.58 p q r else Cb.zero) fun q =>
+      b3_mem (fun r => if (Mh nu sh).adm (↑nu) p q r then ?m.57 p q r else 0)
+        (fun r => if admB nu sh p q r = true then ?m.58 p q r else Cb.zero) fun r =>
+        ite_mem (adm_iff nu sh p q r) fun x => ?m.60
+has type
+  Cb.mem (∑ r, ∑ r_1, ∑ r_2, if (Mh nu sh).adm (↑nu) r r_1 r_2 then ?m.57 r r_1 r_2 else 0)
+    (b3 fun p => b3 fun q => b3 fun r => if admB nu sh p q r = true then ?m.58 p q r else Cb.zero)
+but is expected to have type
+  Cb.mem
+    (1 +
+      ∑ p,
+        ∑ q,
+          ∑ r,
+            if (Mh nu sh).adm (↑nu) p q r then
+              ∑ i ∈ Icc 1 (j + 1),
+                lapG (Xf ((Mh nu sh).d p) ω ((Mh nu sh).lam p)) (Xf ((Mh nu sh).d q) ω ((Mh nu sh).lam q)) i *
+                  Xf ((Mh nu sh).d r) ω ((Mh nu sh).lam r) (j + 1 - i)
+            else 0)
+    (b3 fun p =>
+      b3 fun q =>
+        b3 fun r => if admB nu sh p q r = true then dot (G p q) (List.take (j + 1) (X r)).reverse else Cb.zero)
+scratch1135/cov/indep/MustFail1135zx.lean:80:10: error: unsolved goals
+nu : ℕ
+sh : ℤ
+N : ℕ
+Ssl Sdl : List Cb
+hS : ∀ j < N, Cb.mem (Ss (Mh nu sh) ω (↑nu) j) (g Ssl j)
+hD : ∀ j < N, Cb.mem (Sd (Mh nu sh) ω (↑nu) j) (g Sdl j)
+⊢ N + 2 ≤ N + 1
+scratch1135/cov/indep/MustFail1135zx.lean:85:34: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 1
+where
+ b := ↑k
+scratch1135/cov/indep/MustFail1135zx.lean:93:2: error: Type mismatch
+  b3_mem
+    (fun p =>
+      ∑ r_1,
+        if
+            (Mh nu sh).ok ((Mh nu sh).g p + (Mh nu sh).g r_1 + (Mh nu sh).g r) = true ∧
+              (Mh nu sh).lam p + (Mh nu sh).lam r_1 = ↑nu - (Mh nu sh).lam r then
+          ?m.28 p r_1
+        else 0)
+    (fun p => b3 fun q => if f2B nu sh p q r = true then ?m.29 p q else Cb.zero) fun p =>
+    b3_mem
+      (fun q =>
+        if
+            (Mh nu sh).ok ((Mh nu sh).g p + (Mh nu sh).g q + (Mh nu sh).g r) = true ∧
+              (Mh nu sh).lam p + (Mh nu sh).lam q = ↑nu - (Mh nu sh).lam r then
+          ?m.28 p q
+        else 0)
+      (fun q => if f2B nu sh p q r = true then ?m.29 p q else Cb.zero) fun q =>
+      ite_mem (f2_iff nu sh p q r) fun x => ?m.31
+has type
+  Cb.mem
+    (∑ r_1,
+      ∑ r_2,
+        if
+            (Mh nu sh).ok ((Mh nu sh).g r_1 + (Mh nu sh).g r_2 + (Mh nu sh).g r) = true ∧
+              (Mh nu sh).lam r_1 + (Mh nu sh).lam r_2 = ↑nu - (Mh nu sh).lam r then
+          ?m.28 r_1 r_2
+        else 0)
+    (b3 fun p => b3 fun q => if f2B nu sh p q r = true then ?m.29 p q else Cb.zero)
+but is expected to have type
+  Cb.mem
+    (1 +
+      ∑ p,
+        ∑ q,
+          if
+              (Mh nu sh).ok ((Mh nu sh).g p + (Mh nu sh).g q + (Mh nu sh).g r) = true ∧
+                (Mh nu sh).lam p + (Mh nu sh).lam q = ↑nu - (Mh nu sh).lam r then
+            (Mh nu sh).d p * (Mh nu sh).d q / 4
+          else 0)
+    (b3 fun p => b3 fun q => if f2B nu sh p q r = true then ((damp p).mul (damp q)).divNat 4 else Cb.zero)
+scratch1135/cov/indep/MustFail1135zx.lean:104:4: error: Type mismatch
+  Cb.mem_zero
+has type
+  Cb.mem 0 Cb.zero
+but is expected to have type
+  Cb.mem (1 + 0) Cb.zero
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zx.lean:105:2: error: unsolved goals
+case neg
+nu : ℕ
+sh : ℤ
+r : Fin 3
+F : Cb
+hF : Cb.mem ((Mh nu sh).F2 (↑nu) r) F
+hk : ¬↑nu - ilab nu sh r = 0
+hk' : ¬↑nu - ↑(ilab nu sh r) = 0
+⊢ -((Mh nu sh).F2 (↑nu) r * (I * ↑nu * ↑ω - I * ↑(ilab nu sh r) * ↑ω)⁻¹) =
+    1 - (Mh nu sh).F2 (↑nu) r * (I * ↑nu * ↑ω - I * ↑(ilab nu sh r) * ↑ω)⁻¹
+scratch1135/cov/indep/MustFail1135zx.lean:116:10: error: unsolved goals
+nu : ℕ
+sh : ℤ
+N : ℕ
+D Tn : List Cb
+X : Fin 3 → List Cb
+Ev : Fin 3 → Cb
+hD : LMem (d3 (Mh nu sh) ω ↑nu) D (N + 1)
+hT : LMem (T ω ↑nu) Tn (N + 1)
+hX : ∀ (r : Fin 3), LMem (xm nu sh r) (X r) (N + 1)
+hE : ∀ (r : Fin 3), Cb.mem (E (Mh nu sh) ω (↑nu) r) (Ev r)
+⊢ False
+scratch1135/cov/indep/MustFail1135zx.lean:117:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g (List.map ?m.53 (List.range (N + 2))) j
+in the target expression
+  Cb.mem (R (Mh nu sh) ω (↑nu) j)
+    (g (List.map (fun j => ((g D j).add (b3 fun r => (Ev r).mul (g (X r) j))).div (g Tn j)) (List.range (N + 1))) j)
+
+nu : ℕ
+sh : ℤ
+N : ℕ
+D Tn : List Cb
+X : Fin 3 → List Cb
+Ev : Fin 3 → Cb
+hD : LMem (d3 (Mh nu sh) ω ↑nu) D (N + 1)
+hT : LMem (T ω ↑nu) Tn (N + 1)
+hX : ∀ (r : Fin 3), LMem (xm nu sh r) (X r) (N + 1)
+hE : ∀ (r : Fin 3), Cb.mem (E (Mh nu sh) ω (↑nu) r) (Ev r)
+j : ℕ
+hj : j < N + 2
+⊢ Cb.mem (R (Mh nu sh) ω (↑nu) j)
+    (g (List.map (fun j => ((g D j).add (b3 fun r => (Ev r).mul (g (X r) j))).div (g Tn j)) (List.range (N + 1))) j)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zx.lean:138:63: error: unsolved goals
+nu : ℕ
+sh : ℤ
+F : Fin 3 → Cb
+hF : ∀ (r : Fin 3), Cb.mem ((Mh nu sh).F2 (↑nu) r) (F r)
+j : ℕ
+ha : Cb.mem (↑j + alpha ω ↑nu)⁻¹ ((Cb.ofInt 2 0).div (uB (↑nu) j))
+hb : Cb.mem (↑j + beta ω ↑nu)⁻¹ ((Cb.ofInt 2 0).div (vB (↑nu) j))
+r : Fin 3
+x✝ : ?m.207 r
+⊢ (Mh nu sh).F2 (↑nu) r * (Mh nu sh).d r * (↑j + alpha ω ↑nu)⁻¹ * (1 / 2) +
+      (Mh nu sh).F2 (↑nu) r * (Mh nu sh).d r * (↑j + beta ω ↑nu)⁻¹ * (1 / 2) =
+    ?m.209 r
+scratch1135/cov/indep/MustFail1135zx.lean:138:2: error: Type mismatch
+  b3_mem (fun r => if ?m.207 r then ?m.209 r else 0)
+    (fun r =>
+      if ?m.210 r then
+        ((F r).divNat 2).mul ((damp r).mul (((Cb.ofInt 2 0).div (uB (↑nu) j)).add ((Cb.ofInt 2 0).div (vB (↑nu) j))))
+      else Cb.zero)
+    fun r =>
+    ite_mem ?m.204 fun x =>
+      Cb.mem_congr ?m.217 (Cb.mem_mul (Cb.mem_divNat 2 (hF r)) (Cb.mem_mul (d_mem nu sh r) (Cb.mem_add ha hb)))
+has type
+  Cb.mem (∑ r, if ?m.207 r then ?m.209 r else 0)
+    (b3 fun r =>
+      if ?m.210 r then
+        ((F r).divNat 2).mul ((damp r).mul (((Cb.ofInt 2 0).div (uB (↑nu) j)).add ((Cb.ofInt 2 0).div (vB (↑nu) j))))
+      else Cb.zero)
+but is expected to have type
+  Cb.mem
+    (1 +
+      ∑ r,
+        if (Mh nu sh).lam r = ↑nu then
+          (Mh nu sh).F2 (↑nu) r / 2 * (Mh nu sh).d r * ((↑j + alpha ω ↑nu)⁻¹ + (↑j + beta ω ↑nu)⁻¹)
+        else 0)
+    (have ia := (Cb.ofInt 2 0).div (uB (↑nu) j);
+    have ib := (Cb.ofInt 2 0).div (vB (↑nu) j);
+    b3 fun r => if ilab nu sh r = ↑nu then ((F r).divNat 2).mul ((damp r).mul (ia.add ib)) else Cb.zero)
+scratch1135/cov/indep/MustFail1135zx.lean:152:2: error: Type mismatch
+  RL_mem nu sh N (D3L nu (List.map (SsB nu sh G U) (List.range N)) (List.map (SdB nu sh G X) (List.range N)) N) Tn X Ev
+    (D3L_mem nu sh N (List.map (SsB nu sh G U) (List.range N)) (List.map (SdB nu sh G X) (List.range N))
+      (fun j hj => ?m.96) fun j hj => ?m.100)
+    hT hX hE
+has type
+  LMem (R (Mh nu sh) ω ↑nu)
+    (RL (D3L nu (List.map (SsB nu sh G U) (List.range N)) (List.map (SdB nu sh G X) (List.range N)) N) Tn X Ev N)
+    (N + 1)
+but is expected to have type
+  LMem (R (Mh nu sh) ω ↑nu)
+    (RL (D3L nu (List.map (SsB nu sh G U) (List.range N)) (List.map (SdB nu sh G X) (List.range N)) N) Tn X Ev N)
+    (N + 2)
+scratch1135/cov/indep/MustFail1135zx.lean:159:0: error: Not a definitional equality: the left-hand side
+  headAcc nf nu sh
+is not definitionally equal to the right-hand side
+  nsum (fun j => nf (headTerm nu sh j)) (2 * nu)
+scratch1135/cov/indep/MustFail1135zx.lean:161:73: error: Type mismatch
+  rfl
+has type
+  ?m.10 = ?m.10
+but is expected to have type
+  headAcc nf nu sh = nsum (fun j => nf (headTerm nu sh j)) (2 * nu)
+scratch1135/cov/indep/MustFail1135zx.lean:182:2: error: Type mismatch
+  Cb.mem_add
+    (Cb.mem_sub (hR.right (j + 1) (Decidable.byContradiction fun a => wrong_headTerm_mem._proof_1_2 j N hj a))
+      (hR.right j (Decidable.byContradiction fun a => wrong_headTerm_mem._proof_1_3 j N hj a)))
+    (dpsiB_mem nu sh (F2B nu sh) hF j)
+has type
+  Cb.mem (R (Mh nu sh) ω (↑nu) (j + 1) - R (Mh nu sh) ω (↑nu) j + dpsi (Mh nu sh) ω (↑nu) j)
+    (((g
+              (Rl nu sh N (fun r => XL (ilab nu sh r) (damp r) N)
+                (fun r => UL (ilab nu sh r) (XL (ilab nu sh r) (damp r) N) N)
+                (fun p q => GLp (XL (ilab nu sh p) (damp p) N) (XL (ilab nu sh q) (damp q) N) N)
+                (XL (↑nu) (Cb.ofInt 1 0) N) fun r => EB nu sh (F2B nu sh r) r)
+              (j + 1)).sub
+          (g
+            (Rl nu sh N (fun r => XL (ilab nu sh r) (damp r) N)
+              (fun r => UL (ilab nu sh r) (XL (ilab nu sh r) (damp r) N) N)
+              (fun p q => GLp (XL (ilab nu sh p) (damp p) N) (XL (ilab nu sh q) (damp q) N) N)
+              (XL (↑nu) (Cb.ofInt 1 0) N) fun r => EB nu sh (F2B nu sh r) r)
+            j)).add
+      (dpsiB nu sh (F2B nu sh) j))
+but is expected to have type
+  Cb.mem (2 * dR (Mh nu sh) ω (↑nu) j)
+    (((g
+              (RL
+                (D3L nu
+                  (List.map
+                    (SsB nu sh (fun p q => GLp (XL (ilab nu sh p) (damp p) N) (XL (ilab nu sh q) (damp q) N) N) fun r =>
+                      UL (ilab nu sh r) (XL (ilab nu sh r) (damp r) N) N)
+                    (List.range N))
+                  (List.map
+                    (SdB nu sh (fun p q => GLp (XL (ilab nu sh p) (damp p) N) (XL (ilab nu sh q) (damp q) N) N) fun r =>
+                      XL (ilab nu sh r) (damp r) N)
+                    (List.range N))
+                  N)
+                (XL (↑nu) (Cb.ofInt 1 0) N) (fun r => XL (ilab nu sh r) (damp r) N) (fun r => EB nu sh (F2B nu sh r) r)
+                N)
+              (j + 1)).sub
+          (g
+            (RL
+              (D3L nu
+                (List.map
+                  (SsB nu sh (fun p q => GLp (XL (ilab nu sh p) (damp p) N) (XL (ilab nu sh q) (damp q) N) N) fun r =>
+                    UL (ilab nu sh r) (XL (ilab nu sh r) (damp r) N) N)
+                  (List.range N))
+                (List.map
+                  (SdB nu sh (fun p q => GLp (XL (ilab nu sh p) (damp p) N) (XL (ilab nu sh q) (damp q) N) N) fun r =>
+                    XL (ilab nu sh r) (damp r) N)
+                  (List.range N))
+                N)
+              (XL (↑nu) (Cb.ofInt 1 0) N) (fun r => XL (ilab nu sh r) (damp r) N) (fun r => EB nu sh (F2B nu sh r) r) N)
+            j)).add
+      (dpsiB nu sh (F2B nu sh) j))
+scratch1135/cov/indep/MustFail1135zx.lean:188:2: error: Type mismatch
+  nsum_sound (fun j => normUp (headTerm nu sh j)) (fun j => ‖dR (Mh nu sh) ω (↑nu) j‖) (max (2 * nu) 10)
+    (fun j hj hb => normUp_sound (headTerm_mem nu sh j hj) hb) h
+has type
+  (∑ j ∈ range (max (2 * nu) 10), ‖dR (Mh nu sh) ω (↑nu) j‖) * ↑P ≤
+    ↑(nsum (fun j => normUp (headTerm nu sh j)) (max (2 * nu) 10)).1
+but is expected to have type
+  Hmu sh nu * ↑P + ↑P ≤ ↑(nsum (fun j => normUp (headTerm nu sh j)) (max (2 * nu) 10)).1
+scratch1135/cov/indep/MustFail1135zx.lean:195:2: error: Type mismatch
+  nsum_lo (fun j => normDown (headTerm nu sh j)) (fun j => ‖dR (Mh nu sh) ω (↑nu) j‖) (max (2 * nu) 10)
+    (fun j hj hb => normDown_sound (headTerm_mem nu sh j hj) hb) h
+has type
+  ↑(nsum (fun j => normDown (headTerm nu sh j)) (max (2 * nu) 10)).1 ≤
+    (∑ j ∈ range (max (2 * nu) 10), ‖dR (Mh nu sh) ω (↑nu) j‖) * ↑P
+but is expected to have type
+  ↑(nsum (fun j => normDown (headTerm nu sh j)) (max (2 * nu) 10)).1 + ↑P ≤ Hmu sh nu * ↑P
+scratch1135/cov/indep/MustFail1135zx.lean:211:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑num / ↑den * (208756851758619 ^ nu / 100000000000000 ^ nu)
+in the target expression
+  S ≤ ↑num / ↑den / 2 * (208756851758619 ^ nu / 100000000000000 ^ nu)
+
+nu : ℕ
+sh : ℤ
+num den : ℕ
+hden : 0 < den
+h2 : (headSum nu sh).2 = true
+S : ℝ := Hmu sh nu
+h1 : ℕ := (headSum nu sh).1
+hle : h1 * den * 100000000000000 ^ nu ≤ num * 208756851758619 ^ nu * P
+hs : S * ↑P ≤ ↑h1
+hle' : ↑h1 * ↑den * 100000000000000 ^ nu ≤ ↑num * 208756851758619 ^ nu * ↑P
+hP : 0 < ↑P
+hd : 0 < ↑den
+hL : ↑Lexp = 208756851758619 / 100000000000000
+⊢ S ≤ ↑num / ↑den / 2 * (208756851758619 ^ nu / 100000000000000 ^ nu)
+scratch1135/cov/indep/MustFail1135zx.lean:234:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.129 / ↑den < ?m.128
+in the target expression
+  ↑num / ↑den * 2 < Hmu sh nu
+
+nu : ℕ
+sh : ℤ
+num den : ℕ
+hden : 0 < den
+h2 : (headLo nu sh).2 = true
+hlt : num * P < (headLo nu sh).1 * den
+hs : ↑(headLo nu sh).1 ≤ Hmu sh nu * ↑P
+hlt' : ↑num * ↑P < ↑(headLo nu sh).1 * ↑den
+hd : 0 < ↑den
+h3 : ↑num * ↑P < Hmu sh nu * ↑den * ↑P
+⊢ ↑num / ↑den * 2 < Hmu sh nu
+DECL DSS.Route3.HeadK.wrong_D3L_mem 75
+DECL DSS.Route3.HeadK.wrong_EB_mem 96
+DECL DSS.Route3.HeadK.wrong_F2B_mem 89
+DECL DSS.Route3.HeadK.wrong_RL_mem 111
+DECL DSS.Route3.HeadK.wrong_Rl_mem 143
+DECL DSS.Route3.HeadK.wrong_SdB_mem 61
+DECL DSS.Route3.HeadK.wrong_SsB_mem 48
+DECL DSS.Route3.HeadK.wrong_above_sound 221
+DECL DSS.Route3.HeadK.wrong_adm_iff 23
+DECL DSS.Route3.HeadK.wrong_chk_sound 197
+DECL DSS.Route3.HeadK.wrong_dpsiB_mem 122
+DECL DSS.Route3.HeadK.wrong_f2_iff 35
+DECL DSS.Route3.HeadK.wrong_headAcc_eq 159
+DECL DSS.Route3.HeadK.wrong_headLo_sound 190
+DECL DSS.Route3.HeadK.wrong_headSum_sound 184
+DECL DSS.Route3.HeadK.wrong_headTerm_mem 163

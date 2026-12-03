@@ -1,0 +1,890 @@
+scratch1135/cov/indep/MustFail1135x.lean:27:77: error: Application type mismatch: The argument
+  h
+has type
+  ((↑m + 1 / 2) ^ 2 + OM ^ 2 / 4) * ((↑m + 1) ^ 2 + OM ^ 2 / 4) / (↑m + 1) ^ 2 ≤ 2 * R ^ 2
+but is expected to have type
+  ((↑m + 1 / 2) ^ 2 + OM ^ 2 / 4) * ((↑m + 1) ^ 2 + OM ^ 2 / 4) / (↑m + 1) ^ 2 ≤ R ^ 2
+in the application
+  LE.le.trans (Route3.r_sq_le w (OM ^ 2) m hw2) h
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135x.lean:56:13: error: unsolved goals
+w OM R0 R1 R2 C : ℝ
+J j : ℕ
+hw : |w| ≤ OM
+hOM : OM ^ 2 ≤ 20
+h0 : Route3.r w 0 ≤ R0
+h1 : Route3.r w 1 ≤ R1
+h2 : Route3.r w 2 ≤ R2
+hJ : 10 ≤ J
+hjJ : J ≤ j
+hB : BHi OM R0 (R0 * R1) (R0 * R1 * R2) (1 / ↑J) ≤ C
+hw2 : w ^ 2 ≤ 20
+h : ‖rest w j / T w 1 (j + 1)‖ ≤ (1 / ↑j) ^ 3 * Bx |w| (t w 1) (t w 2) (t w 3) (1 / ↑j)
+hJ' : ↑J ≤ ↑j
+hJ0 : 0 < ↑J
+hx0 : 0 ≤ 1 / ↑j
+hxX : 1 / ↑j ≤ 1 / ↑J
+hX : 1 / ↑J ≤ 1 / 10
+p0 : 0 ≤ Route3.r w 0
+p1 : 0 ≤ Route3.r w 1
+p2 : 0 ≤ Route3.r w 2
+q01 : Route3.r w 0 * Route3.r w 1 ≤ R0 * R1
+q012 : Route3.r w 0 * Route3.r w 1 * Route3.r w 2 ≤ R0 * R1 * R2
+u1 : t w 1 ≤ R0
+u2 : t w 2 ≤ R0 * R1
+u3 : t w 3 ≤ R0 * R1 * R2
+hB' : Bx |w| (t w 1) (t w 2) (t w 3) (1 / ↑j) ≤ BHi OM R0 (R0 * R1) (R0 * R1 * R2) (1 / ↑J)
+⊢ (↑j)⁻¹ ^ 3 * C = (↑j)⁻¹ ^ 4 * C
+scratch1135/cov/indep/MustFail1135x.lean:70:75: error: Application type mismatch: The argument
+  hJ
+has type
+  1 ≤ J
+but is expected to have type
+  2 ≤ J
+in the application
+  sum_inv_cube hJ
+scratch1135/cov/indep/MustFail1135x.lean:84:58: error: Application type mismatch: The argument
+  h
+has type
+  ∀ (n : ℕ), ∑ i ∈ range n, ‖rest w (J + i) / T w 1 (J + i + 1)‖ ≤ C / (2 * (↑J - 1) ^ 2)
+but is expected to have type
+  ∀ (n : ℕ), ∑ i ∈ range n, ‖rest w (J + i) / T w 1 (J + i + 1)‖ ≤ C / (2 * (↑J - 1) ^ 3)
+in the application
+  Real.tsum_le_of_sum_range_le (fun x => norm_nonneg (rest w (J + x) / T w 1 (J + x + 1))) h
+scratch1135/cov/indep/MustFail1135x.lean:89:34: error: Application type mismatch: The argument
+  Route3.ω_le
+has type
+  Route3.ω ≤ 9555341 / 2500000
+but is expected to have type
+  Route3.ω ≤ 38 / 10
+in the application
+  mul_le_mul_of_nonneg_left Route3.ω_le
+scratch1135/cov/indep/MustFail1135x.lean:93:86: error: unsolved goals
+⊢ False
+scratch1135/cov/indep/MustFail1135x.lean:98:94: error: unsolved goals
+⊢ False
+scratch1135/cov/indep/MustFail1135x.lean:103:94: error: unsolved goals
+⊢ False
+scratch1135/cov/indep/MustFail1135x.lean:108:91: error: unsolved goals
+⊢ False
+scratch1135/cov/indep/MustFail1135x.lean:114:2: error: Type mismatch
+  C3_of hw
+    (Mathlib.Meta.NormNum.isRat_le_true
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.isNNRat_div
+              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 99)))
+                (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                (Eq.refl (Nat.mul 99 1)) (Eq.refl 100)))
+            (Mathlib.Meta.NormNum.isNNRat_div
+              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 9555341)))
+                (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2500000))))
+                (Eq.refl (Nat.mul 9555341 1)) (Eq.refl 2500000)))
+            (Eq.refl (Nat.mul 99 9555341)) (Eq.refl 250000000))
+          (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+          (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+          (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)))
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20))))
+      (Eq.refl true))
+    (r_le_of 0 hw
+      (Mathlib.Meta.NormNum.isRat_le_true
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 10469367)))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2500000))))
+              (Eq.refl (Nat.mul 10469367 1)) (Eq.refl 2500000))))
+        (Eq.refl true))
+      (Mathlib.Meta.NormNum.isRat_le_true
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                  (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                    (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                        (Mathlib.Meta.NormNum.isNat_natCast 0 0 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 0))))
+                      (Mathlib.Meta.NormNum.isNNRat_div
+                        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+                          (Eq.refl (Nat.mul 1 1)) (Eq.refl 2)))
+                      (Eq.refl 1) (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)) Mathlib.Meta.NormNum.one_natPow
+                    (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 99)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                              (Eq.refl (Nat.mul 99 1)) (Eq.refl 100)))
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 9555341)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2500000))))
+                              (Eq.refl (Nat.mul 9555341 1)) (Eq.refl 2500000)))
+                          (Eq.refl (Nat.mul 99 9555341)) (Eq.refl 250000000))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))))
+                      (Eq.refl (Nat.mul 894875812479180081 1)) (Eq.refl 250000000000000000)))
+                  (Eq.refl 3829503249916720324) (Eq.refl 1000000000000000000))
+                (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                    (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow)
+                      (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.isNat_natCast 0 0 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 0)))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl 1))
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)) Mathlib.Meta.NormNum.one_natPow))
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 99)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                              (Eq.refl (Nat.mul 99 1)) (Eq.refl 100)))
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 9555341)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2500000))))
+                              (Eq.refl (Nat.mul 9555341 1)) (Eq.refl 2500000)))
+                          (Eq.refl (Nat.mul 99 9555341)) (Eq.refl 250000000))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))))
+                      (Eq.refl (Nat.mul 894875812479180081 1)) (Eq.refl 250000000000000000)))
+                  (Eq.refl 1144875812479180081) (Eq.refl 250000000000000000))
+                (Eq.refl (Nat.mul 957375812479180081 1144875812479180081))
+                (Eq.refl 62500000000000000000000000000000000))
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                  (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                      (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow)
+                        (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd)
+                          (Mathlib.Meta.NormNum.isNat_natCast 0 0 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 0)))
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl 1))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)) Mathlib.Meta.NormNum.one_natPow)))))
+              (Eq.refl (Nat.mul 1096076411160016447700315094027166561 1))
+              (Eq.refl 62500000000000000000000000000000000))))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+            (Mathlib.Meta.NormNum.isNNRat_div
+              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 10469367)))
+                (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2500000))))
+                (Eq.refl (Nat.mul 10469367 1)) (Eq.refl 2500000)))
+            (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+            (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+            (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)))
+        (Eq.refl true)))
+    (r_le_of 1 hw
+      (Mathlib.Meta.NormNum.isRat_le_true
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 16617901)))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5000000))))
+              (Eq.refl (Nat.mul 16617901 1)) (Eq.refl 5000000))))
+        (Eq.refl true))
+      (Mathlib.Meta.NormNum.isRat_le_true
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                  (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                    (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                        (Mathlib.Meta.NormNum.isNat_natCast 1 1 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 1))))
+                      (Mathlib.Meta.NormNum.isNNRat_div
+                        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+                          (Eq.refl (Nat.mul 1 1)) (Eq.refl 2)))
+                      (Eq.refl 3) (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+                    (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 99)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                              (Eq.refl (Nat.mul 99 1)) (Eq.refl 100)))
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 9555341)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2500000))))
+                              (Eq.refl (Nat.mul 9555341 1)) (Eq.refl 2500000)))
+                          (Eq.refl (Nat.mul 99 9555341)) (Eq.refl 250000000))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))))
+                      (Eq.refl (Nat.mul 894875812479180081 1)) (Eq.refl 250000000000000000)))
+                  (Eq.refl 5829503249916720324) (Eq.refl 1000000000000000000))
+                (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                    (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow)
+                      (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.isNat_natCast 1 1 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 1)))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl 2))
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                      (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)))
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 99)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                              (Eq.refl (Nat.mul 99 1)) (Eq.refl 100)))
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 9555341)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2500000))))
+                              (Eq.refl (Nat.mul 9555341 1)) (Eq.refl 2500000)))
+                          (Eq.refl (Nat.mul 99 9555341)) (Eq.refl 250000000))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))))
+                      (Eq.refl (Nat.mul 894875812479180081 1)) (Eq.refl 250000000000000000)))
+                  (Eq.refl 1894875812479180081) (Eq.refl 250000000000000000))
+                (Eq.refl (Nat.mul 1457375812479180081 1894875812479180081))
+                (Eq.refl 62500000000000000000000000000000000))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                  (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow)
+                    (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd)
+                      (Mathlib.Meta.NormNum.isNat_natCast 1 1 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 1)))
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))))
+              (Eq.refl (Nat.mul 2761546176758991548950315094027166561 1))
+              (Eq.refl 250000000000000000000000000000000000))))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+            (Mathlib.Meta.NormNum.isNNRat_div
+              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 16617901)))
+                (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5000000))))
+                (Eq.refl (Nat.mul 16617901 1)) (Eq.refl 5000000)))
+            (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+            (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+            (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)))
+        (Eq.refl true)))
+    (r_le_of 2 hw
+      (Mathlib.Meta.NormNum.isRat_le_true
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 579157)))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 156250))))
+              (Eq.refl (Nat.mul 579157 1)) (Eq.refl 156250))))
+        (Eq.refl true))
+      (Mathlib.Meta.NormNum.isRat_le_true
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                  (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                    (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                        (Mathlib.Meta.NormNum.isNat_natCast 2 2 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))))
+                      (Mathlib.Meta.NormNum.isNNRat_div
+                        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+                          (Eq.refl (Nat.mul 1 1)) (Eq.refl 2)))
+                      (Eq.refl 5) (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+                    (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 99)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                              (Eq.refl (Nat.mul 99 1)) (Eq.refl 100)))
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 9555341)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2500000))))
+                              (Eq.refl (Nat.mul 9555341 1)) (Eq.refl 2500000)))
+                          (Eq.refl (Nat.mul 99 9555341)) (Eq.refl 250000000))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))))
+                      (Eq.refl (Nat.mul 894875812479180081 1)) (Eq.refl 250000000000000000)))
+                  (Eq.refl 9829503249916720324) (Eq.refl 1000000000000000000))
+                (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                    (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow)
+                      (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.isNat_natCast 2 2 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl 3))
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                      (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)))
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 99)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+                              (Eq.refl (Nat.mul 99 1)) (Eq.refl 100)))
+                          (Mathlib.Meta.NormNum.isNNRat_div
+                            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 9555341)))
+                              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2500000))))
+                              (Eq.refl (Nat.mul 9555341 1)) (Eq.refl 2500000)))
+                          (Eq.refl (Nat.mul 99 9555341)) (Eq.refl 250000000))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))))
+                      (Eq.refl (Nat.mul 894875812479180081 1)) (Eq.refl 250000000000000000)))
+                  (Eq.refl 3144875812479180081) (Eq.refl 250000000000000000))
+                (Eq.refl (Nat.mul 2457375812479180081 3144875812479180081))
+                (Eq.refl 62500000000000000000000000000000000))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                  (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow)
+                    (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd)
+                      (Mathlib.Meta.NormNum.isNat_natCast 2 2 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)))
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl 3))
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))))
+              (Eq.refl (Nat.mul 7728141754837146731200315094027166561 1))
+              (Eq.refl 562500000000000000000000000000000000))))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+            (Mathlib.Meta.NormNum.isNNRat_div
+              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 579157)))
+                (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 156250))))
+                (Eq.refl (Nat.mul 579157 1)) (Eq.refl 156250)))
+            (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+            (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+            (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)))
+        (Eq.refl true)))
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 10))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 1600)) (Eq.refl true))
+    hj
+    (cast
+      (Eq.trans
+        (Eq.trans
+          (congrFun'
+            (congrArg LE.le
+              (congrArg (BHi OM99 R0_99 (R0_99 * R1_99) (R0_99 * R1_99 * R2_99))
+                (congrFun' (congrArg HDiv.hDiv (Eq.symm Nat.cast_one)) ↑1600)))
+            (↑10545 / ↑100))
+          (congrFun'
+            (congrArg LE.le
+              (congrArg (BHi OM99 R0_99 (R0_99 * R1_99) (R0_99 * R1_99 * R2_99))
+                (congrFun' (congrArg HDiv.hDiv Nat.cast_one) 1600)))
+            (10545 / 100)))
+        (Eq.symm
+          (Eq.trans
+            (congrFun'
+              (congrArg LE.le
+                (congrArg (BHi OM99 R0_99 (R0_99 * R1_99) (R0_99 * R1_99 * R2_99))
+                  (congrFun' (congrArg HDiv.hDiv (Eq.symm Nat.cast_one)) ↑1600)))
+              (10545 / 100))
+            (congrFun'
+              (congrArg LE.le
+                (congrArg (BHi OM99 R0_99 (R0_99 * R1_99) (R0_99 * R1_99 * R2_99))
+                  (congrFun' (congrArg HDiv.hDiv Nat.cast_one) 1600)))
+              (10545 / 100)))))
+      BHi_99)
+has type
+  ‖rest w j / T w 1 (j + 1)‖ ≤ 10545 / 100 / ↑j ^ 3
+but is expected to have type
+  ‖rest w j / T w 1 (j + 1)‖ ≤ 10545 / 100 / ↑j ^ 4
+scratch1135/cov/indep/MustFail1135x.lean:123:8: error: mod_cast has type
+  BHi OM0 R0_100 (R0_100 * R1_100) (R0_100 * R1_100 * R2_100) (1 / 1600) ≤ 10980 / 100
+but is expected to have type
+  BHi OM0 R0_100 (R0_100 * R1_100) (R0_100 * R1_100 * R2_100) (1 / 1600) ≤ 5 / 1
+scratch1135/cov/indep/MustFail1135x.lean:130:8: error: mod_cast has type
+  BHi OM101 R0_101 (R0_101 * R1_101) (R0_101 * R1_101 * R2_101) (1 / 1600) ≤ 11432 / 100
+but is expected to have type
+  BHi OM101 R0_101 (R0_101 * R1_101) (R0_101 * R1_101 * R2_101) (1 / 1600) ≤ 5 / 1
+scratch1135/cov/indep/MustFail1135x.lean:135:2: error: Type mismatch
+  C3_of hw
+    (Mathlib.Meta.NormNum.isRat_le_true
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 9555341)))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2500000))))
+              (Eq.refl (Nat.mul 9555341 1)) (Eq.refl 2500000)))
+          (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+          (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+          (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)))
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 20))))
+      (Eq.refl true))
+    (r_le_of 0 hw
+      (Mathlib.Meta.NormNum.isRat_le_true
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4260711)))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 1000000))))
+              (Eq.refl (Nat.mul 4260711 1)) (Eq.refl 1000000))))
+        (Eq.refl true))
+      (Mathlib.Meta.NormNum.isRat_le_true
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                  (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                    (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                        (Mathlib.Meta.NormNum.isNat_natCast 0 0 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 0))))
+                      (Mathlib.Meta.NormNum.isNNRat_div
+                        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+                          (Eq.refl (Nat.mul 1 1)) (Eq.refl 2)))
+                      (Eq.refl 1) (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)) Mathlib.Meta.NormNum.one_natPow
+                    (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                        (Mathlib.Meta.NormNum.isNNRat_div
+                          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 9555341)))
+                            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2500000))))
+                            (Eq.refl (Nat.mul 9555341 1)) (Eq.refl 2500000)))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))))
+                      (Eq.refl (Nat.mul 91304541626281 1)) (Eq.refl 25000000000000)))
+                  (Eq.refl 390218166505124) (Eq.refl 100000000000000))
+                (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                    (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow)
+                      (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.isNat_natCast 0 0 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 0)))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl 1))
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)) Mathlib.Meta.NormNum.one_natPow))
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                        (Mathlib.Meta.NormNum.isNNRat_div
+                          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 9555341)))
+                            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2500000))))
+                            (Eq.refl (Nat.mul 9555341 1)) (Eq.refl 2500000)))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))))
+                      (Eq.refl (Nat.mul 91304541626281 1)) (Eq.refl 25000000000000)))
+                  (Eq.refl 116304541626281) (Eq.refl 25000000000000))
+                (Eq.refl (Nat.mul 97554541626281 116304541626281)) (Eq.refl 625000000000000000000000000))
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                  (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                      (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow)
+                        (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd)
+                          (Mathlib.Meta.NormNum.isNat_natCast 0 0 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 0)))
+                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl 1))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)) Mathlib.Meta.NormNum.one_natPow)))))
+              (Eq.refl (Nat.mul 11346036247406561126269890961 1)) (Eq.refl 625000000000000000000000000))))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+            (Mathlib.Meta.NormNum.isNNRat_div
+              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4260711)))
+                (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 1000000))))
+                (Eq.refl (Nat.mul 4260711 1)) (Eq.refl 1000000)))
+            (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+            (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+            (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)))
+        (Eq.refl true)))
+    (r_le_of 1 hw
+      (Mathlib.Meta.NormNum.isRat_le_true
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 16801147)))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5000000))))
+              (Eq.refl (Nat.mul 16801147 1)) (Eq.refl 5000000))))
+        (Eq.refl true))
+      (Mathlib.Meta.NormNum.isRat_le_true
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                  (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                    (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                        (Mathlib.Meta.NormNum.isNat_natCast 1 1 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 1))))
+                      (Mathlib.Meta.NormNum.isNNRat_div
+                        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+                          (Eq.refl (Nat.mul 1 1)) (Eq.refl 2)))
+                      (Eq.refl 3) (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+                    (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                        (Mathlib.Meta.NormNum.isNNRat_div
+                          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 9555341)))
+                            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2500000))))
+                            (Eq.refl (Nat.mul 9555341 1)) (Eq.refl 2500000)))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))))
+                      (Eq.refl (Nat.mul 91304541626281 1)) (Eq.refl 25000000000000)))
+                  (Eq.refl 590218166505124) (Eq.refl 100000000000000))
+                (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                    (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow)
+                      (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.isNat_natCast 1 1 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 1)))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl 2))
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                      (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)))
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                        (Mathlib.Meta.NormNum.isNNRat_div
+                          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 9555341)))
+                            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2500000))))
+                            (Eq.refl (Nat.mul 9555341 1)) (Eq.refl 2500000)))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))))
+                      (Eq.refl (Nat.mul 91304541626281 1)) (Eq.refl 25000000000000)))
+                  (Eq.refl 191304541626281) (Eq.refl 25000000000000))
+                (Eq.refl (Nat.mul 147554541626281 191304541626281)) (Eq.refl 625000000000000000000000000))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                  (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow)
+                    (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd)
+                      (Mathlib.Meta.NormNum.isNat_natCast 1 1 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 1)))
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))))
+              (Eq.refl (Nat.mul 28227853950691686126269890961 1)) (Eq.refl 2500000000000000000000000000))))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+            (Mathlib.Meta.NormNum.isNNRat_div
+              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 16801147)))
+                (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5000000))))
+                (Eq.refl (Nat.mul 16801147 1)) (Eq.refl 5000000)))
+            (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+            (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+            (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)))
+        (Eq.refl true)))
+    (r_le_of 2 hw
+      (Mathlib.Meta.NormNum.isRat_le_true
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 18655071)))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5000000))))
+              (Eq.refl (Nat.mul 18655071 1)) (Eq.refl 5000000))))
+        (Eq.refl true))
+      (Mathlib.Meta.NormNum.isRat_le_true
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_div
+            (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                  (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                    (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                        (Mathlib.Meta.NormNum.isNat_natCast 2 2 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))))
+                      (Mathlib.Meta.NormNum.isNNRat_div
+                        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+                          (Eq.refl (Nat.mul 1 1)) (Eq.refl 2)))
+                      (Eq.refl 5) (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+                    (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                        (Mathlib.Meta.NormNum.isNNRat_div
+                          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 9555341)))
+                            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2500000))))
+                            (Eq.refl (Nat.mul 9555341 1)) (Eq.refl 2500000)))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))))
+                      (Eq.refl (Nat.mul 91304541626281 1)) (Eq.refl 25000000000000)))
+                  (Eq.refl 990218166505124) (Eq.refl 100000000000000))
+                (Mathlib.Meta.NormNum.isNNRat_add (Eq.refl HAdd.hAdd)
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                    (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow)
+                      (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.isNat_natCast 2 2 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl 3))
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                      (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)))
+                  (Mathlib.Meta.NormNum.isNNRat_div
+                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                      (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+                        (Mathlib.Meta.NormNum.isNNRat_div
+                          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 9555341)))
+                            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2500000))))
+                            (Eq.refl (Nat.mul 9555341 1)) (Eq.refl 2500000)))
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+                        (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))
+                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))))
+                      (Eq.refl (Nat.mul 91304541626281 1)) (Eq.refl 25000000000000)))
+                  (Eq.refl 316304541626281) (Eq.refl 25000000000000))
+                (Eq.refl (Nat.mul 247554541626281 316304541626281)) (Eq.refl 625000000000000000000000000))
+              (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                  (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow)
+                    (Mathlib.Meta.NormNum.isNat_add (Eq.refl HAdd.hAdd)
+                      (Mathlib.Meta.NormNum.isNat_natCast 2 2 (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)))
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl 3))
+                    (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+                    (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0))))
+              (Eq.refl (Nat.mul 78302625816604911126269890961 1)) (Eq.refl 5625000000000000000000000000))))
+        (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+          (Mathlib.Meta.NormNum.isNNRat_pow (Eq.refl HPow.hPow)
+            (Mathlib.Meta.NormNum.isNNRat_div
+              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 18655071)))
+                (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5000000))))
+                (Eq.refl (Nat.mul 18655071 1)) (Eq.refl 5000000)))
+            (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2))
+            (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)
+            (Mathlib.Meta.NormNum.IsNatPowT.run Mathlib.Meta.NormNum.IsNatPowT.bit0)))
+        (Eq.refl true)))
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 10))
+      (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 200)) (Eq.refl true))
+    hj
+    (cast
+      (Eq.trans
+        (Eq.trans
+          (congrFun'
+            (congrArg LE.le
+              (congrArg (BHi OM0 R0_100 (R0_100 * R1_100) (R0_100 * R1_100 * R2_100))
+                (congrFun' (congrArg HDiv.hDiv (Eq.symm Nat.cast_one)) ↑200)))
+            (↑11307 / ↑100))
+          (congrFun'
+            (congrArg LE.le
+              (congrArg (BHi OM0 R0_100 (R0_100 * R1_100) (R0_100 * R1_100 * R2_100))
+                (congrFun' (congrArg HDiv.hDiv Nat.cast_one) 200)))
+            (11307 / 100)))
+        (Eq.symm
+          (Eq.trans
+            (congrFun'
+              (congrArg LE.le
+                (congrArg (BHi OM0 R0_100 (R0_100 * R1_100) (R0_100 * R1_100 * R2_100))
+                  (congrFun' (congrArg HDiv.hDiv (Eq.symm Nat.cast_one)) ↑200)))
+              (11307 / 100))
+            (congrFun'
+              (congrArg LE.le
+                (congrArg (BHi OM0 R0_100 (R0_100 * R1_100) (R0_100 * R1_100 * R2_100))
+                  (congrFun' (congrArg HDiv.hDiv Nat.cast_one) 200)))
+              (11307 / 100)))))
+      BHi_100_200)
+has type
+  ‖rest w j / T w 1 (j + 1)‖ ≤ 11307 / 100 / ↑j ^ 3
+but is expected to have type
+  ‖rest w j / T w 1 (j + 1)‖ ≤ 11307 / 100 / ↑j ^ 4
+scratch1135/cov/indep/MustFail1135x.lean:144:19: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 1
+  a ≥ 1600
+where
+ a := ↑J
+ b := ↑?m.97
+scratch1135/cov/indep/MustFail1135x.lean:153:4: error: Type mismatch
+  C3_100 (LE.le.trans (Eq.le (abs_of_pos Route3.ω_pos)) Route3.ω_le) hJ
+has type
+  ‖rest Route3.ω J / T Route3.ω 1 (J + 1)‖ ≤ 10980 / 100 / ↑J ^ 3
+but is expected to have type
+  ‖rest Route3.ω x✝ / T Route3.ω 1 (x✝ + 1)‖ ≤ 1 / 100 / ↑x✝ ^ 3
+scratch1135/cov/indep/MustFail1135x.lean:160:38: error: Type mismatch
+  C3_101
+    (abs_cw
+      (Mathlib.Meta.NormNum.isNNRat_lt_true
+        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 101)))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100))))
+            (Eq.refl (Nat.mul 101 1)) (Eq.refl 100)))
+        (Eq.refl true)))
+    hJ
+has type
+  ‖rest (101 / 100 * Route3.ω) J / T (101 / 100 * Route3.ω) 1 (J + 1)‖ ≤ 11432 / 100 / ↑J ^ 3
+but is expected to have type
+  ‖rest w101 x✝ / T w101 1 (x✝ + 1)‖ ≤ 1 / 100 / ↑x✝ ^ 3
+scratch1135/cov/indep/MustFail1135x.lean:168:19: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ b ≤ 1
+  a ≥ 200
+where
+ a := ↑J
+ b := ↑?m.97
+DECL DSS.DarbouxSigmaBw.wrong_BHi_100 96
+DECL DSS.DarbouxSigmaBw.wrong_BHi_100_200 106
+DECL DSS.DarbouxSigmaBw.wrong_BHi_101 101
+DECL DSS.DarbouxSigmaBw.wrong_BHi_99 91
+DECL DSS.DarbouxSigmaBw.wrong_C3_100 118
+DECL DSS.DarbouxSigmaBw.wrong_C3_100_200 132
+DECL DSS.DarbouxSigmaBw.wrong_C3_101 125
+DECL DSS.DarbouxSigmaBw.wrong_C3_99 111
+DECL DSS.DarbouxSigmaBw.wrong_C3_of 29
+DECL DSS.DarbouxSigmaBw.wrong_abs_cw 86
+DECL DSS.DarbouxSigmaBw.wrong_r_le_of 22
+DECL DSS.DarbouxSigmaBw.wrong_rest_sum_of 58
+DECL DSS.DarbouxSigmaBw.wrong_rest_tsum_100 146
+DECL DSS.DarbouxSigmaBw.wrong_rest_tsum_100_200 162
+DECL DSS.DarbouxSigmaBw.wrong_rest_tsum_101 155
+DECL DSS.DarbouxSigmaBw.wrong_rest_tsum_99 139
+DECL DSS.DarbouxSigmaBw.wrong_rest_tsum_of 73

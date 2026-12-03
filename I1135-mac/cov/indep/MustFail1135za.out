@@ -1,0 +1,820 @@
+scratch1135/cov/indep/MustFail1135za.lean:43:90: error: unsolved goals
+case inl.inr
+R : Type u_1
+M₁ : Type u_2
+M₂ : Type u_3
+inst✝⁶ : Field R
+inst✝⁵ : AddCommGroup M₁
+inst✝⁴ : Module R M₁
+inst✝³ : FiniteDimensional R M₁
+inst✝² : AddCommGroup M₂
+inst✝¹ : Module R M₂
+inst✝ : FiniteDimensional R M₂
+f : M₁ × M₂ →ₗ[R] M₁ × M₂
+h : ∀ (y : M₂), (f (0, y)).2 = 0
+b₁ : Module.Basis (Fin (Module.finrank R M₁)) R M₁ := Module.finBasis R M₁
+b₂ : Module.Basis (Fin (Module.finrank R M₂)) R M₂ := Module.finBasis R M₂
+i : Fin (Module.finrank R M₁)
+j : Fin (Module.finrank R M₂)
+⊢ (b₁.repr (f (0, b₂ j)).1) i = 0
+scratch1135/cov/indep/MustFail1135za.lean:61:90: error: unsolved goals
+case inr.inl
+R : Type u_1
+M₁ : Type u_2
+M₂ : Type u_3
+inst✝⁶ : Field R
+inst✝⁵ : AddCommGroup M₁
+inst✝⁴ : Module R M₁
+inst✝³ : FiniteDimensional R M₁
+inst✝² : AddCommGroup M₂
+inst✝¹ : Module R M₂
+inst✝ : FiniteDimensional R M₂
+f : M₁ × M₂ →ₗ[R] M₁ × M₂
+h : ∀ (x : M₁), (f (x, 0)).1 = 0
+b₁ : Module.Basis (Fin (Module.finrank R M₁)) R M₁ := Module.finBasis R M₁
+b₂ : Module.Basis (Fin (Module.finrank R M₂)) R M₂ := Module.finBasis R M₂
+i : Fin (Module.finrank R M₂)
+j : Fin (Module.finrank R M₁)
+⊢ (b₂.repr (f (b₁ j, 0)).2) i = 0
+scratch1135/cov/indep/MustFail1135za.lean:68:72: error: unsolved goals
+R : Type u_1
+M₁ : Type u_2
+ι : Type u_4
+inst✝⁵ : Field R
+inst✝⁴ : AddCommGroup M₁
+inst✝³ : Module R M₁
+inst✝² : FiniteDimensional R M₁
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+b : Module.Basis ι R M₁
+f : M₁ →ₗ[R] M₁
+d : ι → R
+h : ∀ (i : ι), f (b i) = d i • b i
+hm : (LinearMap.toMatrix b b) f = Matrix.diagonal d
+⊢ ∏ i, (X - C (d i)) = ∏ i, (X + C (d i))
+scratch1135/cov/indep/MustFail1135za.lean:77:112: error: unsolved goals
+R : Type u_1
+M₁ : Type u_2
+inst✝³ : Field R
+inst✝² : AddCommGroup M₁
+inst✝¹ : Module R M₁
+inst✝ : FiniteDimensional R M₁
+a : R
+⊢ (X - C a) ^ Module.finrank R M₁ = X ^ Module.finrank R M₁
+scratch1135/cov/indep/MustFail1135za.lean:110:2: error: unsolved goals
+case refine_1
+𝕜 : Type u_1
+inst✝⁴ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace 𝕜 V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+n x ω : 𝕜
+Y : V × V × W × W
+hx : x ≠ 0
+hA : IsUnit (Aop P x Y.2.2.2)
+hB : IsUnit (Bop P x Y.2.2.2)
+ha : ∀ (v : V), (Aop P x Y.2.2.2) ((Ring.inverse (Aop P x Y.2.2.2)) v) = v
+hb : ∀ (v : V), (Bop P x Y.2.2.2) ((Ring.inverse (Bop P x Y.2.2.2)) v) = v
+⊢ x ^ 2 •
+          (-((ω * x) • (Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) (P.Dθ Y.1)) +
+              (n - 1) •
+                ((Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo ((P.Mee Y.2.2.2) Y.2.2.1)) Y.1) -
+                  (Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo ((P.Mee Y.2.2.2) P.one)) Y.1)) -
+            (Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo Y.2.2.2) Y.1)) +
+        (x ^ 2 • (n / 2) • (Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo Y.2.2.2) Y.1) +
+          x ^ 2 • (n / 2) • (Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo Y.2.2.2) Y.2.1)) +
+      (x •
+          (-((ω * x) • (P.Meo Y.2.2.2) ((Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) (P.Dθ Y.1))) +
+              (n - 1) •
+                ((P.Meo Y.2.2.2)
+                    ((Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo ((P.Mee Y.2.2.2) Y.2.2.1)) Y.1)) -
+                  (P.Meo Y.2.2.2)
+                    ((Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo ((P.Mee Y.2.2.2) P.one)) Y.1))) -
+            (P.Meo Y.2.2.2) ((Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo Y.2.2.2) Y.1))) +
+        (x • (n / 2) • (P.Meo Y.2.2.2) ((Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo Y.2.2.2) Y.1)) +
+          x • (n / 2) • (P.Meo Y.2.2.2) ((Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo Y.2.2.2) Y.2.1)))) =
+    x ^ 2 •
+          (-((ω * x) • (Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) (P.Dθ Y.1)) +
+              (n - 1) •
+                ((Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo ((P.Mee Y.2.2.2) Y.2.2.1)) Y.1) -
+                  (Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo ((P.Mee Y.2.2.2) P.one)) Y.1)) -
+            (Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo Y.2.2.2) Y.1)) +
+        (x ^ 2 • (n / 2) • (Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo Y.2.2.2) Y.1) +
+          x ^ 2 • (n / 2) • (Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo Y.2.2.2) Y.2.1)) -
+      (x •
+          (-((ω * x) • (P.Meo Y.2.2.2) ((Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) (P.Dθ Y.1))) +
+              (n - 1) •
+                ((P.Meo Y.2.2.2)
+                    ((Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo ((P.Mee Y.2.2.2) Y.2.2.1)) Y.1)) -
+                  (P.Meo Y.2.2.2)
+                    ((Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo ((P.Mee Y.2.2.2) P.one)) Y.1))) -
+            (P.Meo Y.2.2.2) ((Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo Y.2.2.2) Y.1))) +
+        (x • (n / 2) • (P.Meo Y.2.2.2) ((Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo Y.2.2.2) Y.1)) +
+          x • (n / 2) • (P.Meo Y.2.2.2) ((Ring.inverse (x ^ 2 • 1 - x • P.Meo Y.2.2.2)) ((P.Meo Y.2.2.2) Y.2.1))))
+scratch1135/cov/indep/MustFail1135za.lean:124:55: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Ring.inverse (Aop P x Y.2.2.2)) ?x + (Ring.inverse (Aop P x Y.2.2.2)) ?y
+in the target expression
+  (Ring.inverse (Aop P x Y.2.2.2))
+      (-(ω * x) • P.Dθ Y.1 + (n - 1) • (P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.1 - (P.Meo Y.2.2.2) Y.1 +
+        (n / 2) • (P.Meo Y.2.2.2) (Y.1 + Y.2.1)) =
+    (((Ring.inverse (Aop P x Y.2.2.2))
+            (n • ((P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.1 + (1 / 2) • (P.Meo Y.2.2.2) (Y.1 + Y.2.1))),
+          n •
+            (Ring.inverse (Bop P x Y.2.2.2))
+              (-(P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.2.1 - (1 / 2) • (P.Meo Y.2.2.2) (Y.1 + Y.2.1)),
+          n • -(x⁻¹ • (P.Mee Y.2.2.1) (Y.2.2.1 - P.one)), n • x⁻¹ • (P.Mee Y.2.2.2) (Y.2.2.1 - P.one)) -
+        ((Ring.inverse (Aop P x Y.2.2.2))
+            (-(ω * x) • P.Dθ Y.1 - (P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.1 - (P.Meo Y.2.2.2) Y.1),
+          (Ring.inverse (Bop P x Y.2.2.2))
+            (-(ω * x) • P.Dθ Y.2.1 + (P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.2.1 + (P.Meo Y.2.2.2) Y.2.1),
+          x⁻¹ • ((P.Mee Y.2.2.1) ((P.Moo Y.1) Y.1 + (P.Moo Y.2.1) Y.2.1) + (P.Mee Y.2.2.1) (Y.2.2.1 - P.one)),
+          -(x⁻¹ • (P.Mee Y.2.2.2) (Y.2.2.1 - P.one)))).1
+
+case refine_1
+𝕜 : Type u_1
+inst✝⁴ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace 𝕜 V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+n x ω : 𝕜
+Y : V × V × W × W
+⊢ (Ring.inverse (Aop P x Y.2.2.2))
+      (-(ω * x) • P.Dθ Y.1 + (n - 1) • (P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.1 - (P.Meo Y.2.2.2) Y.1 +
+        (n / 2) • (P.Meo Y.2.2.2) (Y.1 + Y.2.1)) =
+    (((Ring.inverse (Aop P x Y.2.2.2))
+            (n • ((P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.1 + (1 / 2) • (P.Meo Y.2.2.2) (Y.1 + Y.2.1))),
+          n •
+            (Ring.inverse (Bop P x Y.2.2.2))
+              (-(P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.2.1 - (1 / 2) • (P.Meo Y.2.2.2) (Y.1 + Y.2.1)),
+          n • -(x⁻¹ • (P.Mee Y.2.2.1) (Y.2.2.1 - P.one)), n • x⁻¹ • (P.Mee Y.2.2.2) (Y.2.2.1 - P.one)) -
+        ((Ring.inverse (Aop P x Y.2.2.2))
+            (-(ω * x) • P.Dθ Y.1 - (P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.1 - (P.Meo Y.2.2.2) Y.1),
+          (Ring.inverse (Bop P x Y.2.2.2))
+            (-(ω * x) • P.Dθ Y.2.1 + (P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.2.1 + (P.Meo Y.2.2.2) Y.2.1),
+          x⁻¹ • ((P.Mee Y.2.2.1) ((P.Moo Y.1) Y.1 + (P.Moo Y.2.1) Y.2.1) + (P.Mee Y.2.2.1) (Y.2.2.1 - P.one)),
+          -(x⁻¹ • (P.Mee Y.2.2.2) (Y.2.2.1 - P.one)))).1
+scratch1135/cov/indep/MustFail1135za.lean:127:55: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Ring.inverse (Bop P x Y.2.2.2)) ?x + (Ring.inverse (Bop P x Y.2.2.2)) ?y
+in the target expression
+  (Ring.inverse (Bop P x Y.2.2.2))
+      (-(ω * x) • P.Dθ Y.2.1 - (n - 1) • (P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.2.1 + (P.Meo Y.2.2.2) Y.2.1 -
+        (n / 2) • (P.Meo Y.2.2.2) (Y.1 + Y.2.1)) =
+    ((n •
+              (Ring.inverse (Aop P x Y.2.2.2))
+                ((P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.1 + (1 / 2) • (P.Meo Y.2.2.2) (Y.1 + Y.2.1)),
+            (Ring.inverse (Bop P x Y.2.2.2))
+              (n • (-(P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.2.1 - (1 / 2) • (P.Meo Y.2.2.2) (Y.1 + Y.2.1))),
+            n • -(x⁻¹ • (P.Mee Y.2.2.1) (Y.2.2.1 - P.one)), n • x⁻¹ • (P.Mee Y.2.2.2) (Y.2.2.1 - P.one)) -
+          ((Ring.inverse (Aop P x Y.2.2.2))
+              (-(ω * x) • P.Dθ Y.1 - (P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.1 - (P.Meo Y.2.2.2) Y.1),
+            (Ring.inverse (Bop P x Y.2.2.2))
+              (-(ω * x) • P.Dθ Y.2.1 + (P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.2.1 + (P.Meo Y.2.2.2) Y.2.1),
+            x⁻¹ • ((P.Mee Y.2.2.1) ((P.Moo Y.1) Y.1 + (P.Moo Y.2.1) Y.2.1) + (P.Mee Y.2.2.1) (Y.2.2.1 - P.one)),
+            -(x⁻¹ • (P.Mee Y.2.2.2) (Y.2.2.1 - P.one)))).2.1
+
+case refine_2
+𝕜 : Type u_1
+inst✝⁴ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace 𝕜 V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+n x ω : 𝕜
+Y : V × V × W × W
+⊢ (Ring.inverse (Bop P x Y.2.2.2))
+      (-(ω * x) • P.Dθ Y.2.1 - (n - 1) • (P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.2.1 + (P.Meo Y.2.2.2) Y.2.1 -
+        (n / 2) • (P.Meo Y.2.2.2) (Y.1 + Y.2.1)) =
+    ((n •
+              (Ring.inverse (Aop P x Y.2.2.2))
+                ((P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.1 + (1 / 2) • (P.Meo Y.2.2.2) (Y.1 + Y.2.1)),
+            (Ring.inverse (Bop P x Y.2.2.2))
+              (n • (-(P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.2.1 - (1 / 2) • (P.Meo Y.2.2.2) (Y.1 + Y.2.1))),
+            n • -(x⁻¹ • (P.Mee Y.2.2.1) (Y.2.2.1 - P.one)), n • x⁻¹ • (P.Mee Y.2.2.2) (Y.2.2.1 - P.one)) -
+          ((Ring.inverse (Aop P x Y.2.2.2))
+              (-(ω * x) • P.Dθ Y.1 - (P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.1 - (P.Meo Y.2.2.2) Y.1),
+            (Ring.inverse (Bop P x Y.2.2.2))
+              (-(ω * x) • P.Dθ Y.2.1 + (P.Meo ((P.Mee Y.2.2.2) (Y.2.2.1 - P.one))) Y.2.1 + (P.Meo Y.2.2.2) Y.2.1),
+            x⁻¹ • ((P.Mee Y.2.2.1) ((P.Moo Y.1) Y.1 + (P.Moo Y.2.1) Y.2.1) + (P.Mee Y.2.2.1) (Y.2.2.1 - P.one)),
+            -(x⁻¹ • (P.Mee Y.2.2.2) (Y.2.2.1 - P.one)))).2.1
+scratch1135/cov/indep/MustFail1135za.lean:130:4: error: ring failed, ring expressions not equal
+𝕜 : Type u_1
+inst✝⁴ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace 𝕜 V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+n x ω : 𝕜
+Y : V × V × W × W
+⊢ x⁻¹ = 0
+scratch1135/cov/indep/MustFail1135za.lean:131:4: error: ring failed, ring expressions not equal
+𝕜 : Type u_1
+inst✝⁴ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace 𝕜 V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+n x ω : 𝕜
+Y : V × V × W × W
+⊢ -x⁻¹ + x⁻¹ * n = 0
+scratch1135/cov/indep/MustFail1135za.lean:122:40: warning: This simp argument is unused:
+  Prod.mk_add_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rhs, F1, F0, Prod.smul_mk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135za.lean:134:79: error: unsolved goals
+𝕜 : Type u_1
+inst✝⁴ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace 𝕜 V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+x : 𝕜
+p : V
+c : W
+⊢ 2⁻¹ • (Ring.inverse (Aop P x c)) ((P.Meo c) p) + 2⁻¹ • (Ring.inverse (Aop P x c)) ((P.Meo c) p) = 0 ∧
+    -(2⁻¹ • (Ring.inverse (Bop P x c)) ((P.Meo c) p)) + -(2⁻¹ • (Ring.inverse (Bop P x c)) ((P.Meo c) p)) = 0
+scratch1135/cov/indep/MustFail1135za.lean:141:49: error: unsolved goals
+𝕜 : Type u_1
+inst✝⁴ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace 𝕜 V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+x : 𝕜
+p : V
+c : W
+h : V × V × W × W
+⊢ -(x⁻¹ • h.2.2.1) = x⁻¹ • h.2.2.1
+scratch1135/cov/indep/MustFail1135za.lean:191:2: error: Type mismatch
+  HasFDerivAt.congr_fderiv (HasFDerivAt.prodMk h1 (HasFDerivAt.prodMk h2 (HasFDerivAt.prodMk h3 h4))) ?m.1399
+has type
+  HasFDerivAt
+    (fun x_1 =>
+      (((Ring.inverse ∘ fun Y => Aop P x Y.2.2.2) x_1)
+          (((fun y => (P.Meo ((P.Mee y.2.2.2) (y.2.2.1 - P.one))) y.1) +
+              (1 / 2) • fun y => (P.Meo y.2.2.2) (((fun Y => Y.1) + fun Y => Y.2.1) y))
+            x_1),
+        ((Ring.inverse ∘ fun Y => Bop P x Y.2.2.2) x_1)
+          (((-fun y => (P.Meo ((P.Mee y.2.2.2) (y.2.2.1 - P.one))) y.2.1) -
+              (1 / 2) • fun y => (P.Meo y.2.2.2) (((fun Y => Y.1) + fun Y => Y.2.1) y))
+            x_1),
+        (-(x⁻¹ • fun y => (P.Mee y.2.2.1) (y.2.2.1 - P.one))) x_1,
+        (x⁻¹ • fun y => (P.Mee y.2.2.2) (y.2.2.1 - P.one)) x_1))
+    ?m.1397 Y₀
+but is expected to have type
+  HasFDerivAt (F1 P x) (jac P x p c) (p, p, P.one, c)
+scratch1135/cov/indep/MustFail1135za.lean:231:11: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+𝕜 : Type u_1
+inst✝⁶ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝⁵ : NormedAddCommGroup V
+inst✝⁴ : NormedSpace 𝕜 V
+inst✝³ : NormedAddCommGroup W
+inst✝² : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+inst✝¹ : FiniteDimensional 𝕜 V
+inst✝ : FiniteDimensional 𝕜 W
+x : 𝕜
+p : V
+c : W
+J' : Module.End 𝕜 ((V × W) × V × W) := Φ.conj ↑(jac P x p c)
+hJ' : J' = Φ.conj ↑(jac P x p c)
+h0 : LinearMap.snd 𝕜 (V × W) (V × W) ∘ₗ J' ∘ₗ LinearMap.inr 𝕜 (V × W) (V × W) = 0
+h1 :
+  LinearMap.fst 𝕜 V W ∘ₗ
+      (LinearMap.fst 𝕜 (V × W) (V × W) ∘ₗ J' ∘ₗ LinearMap.inl 𝕜 (V × W) (V × W)) ∘ₗ LinearMap.inl 𝕜 V W =
+    ↑(lamU P x c)
+h2 :
+  LinearMap.snd 𝕜 V W ∘ₗ
+      (LinearMap.fst 𝕜 (V × W) (V × W) ∘ₗ J' ∘ₗ LinearMap.inl 𝕜 (V × W) (V × W)) ∘ₗ LinearMap.inr 𝕜 V W =
+    -x⁻¹ • LinearMap.id
+h3 : ∀ (u : V), ((LinearMap.fst 𝕜 (V × W) (V × W) ∘ₗ J' ∘ₗ LinearMap.inl 𝕜 (V × W) (V × W)) (u, 0)).2 = 0
+⊢ (↑(lamU P x c)).charpoly * (X - C (-x⁻¹)) ^ Module.finrank 𝕜 W * X ^ (Module.finrank 𝕜 V + Module.finrank 𝕜 W) =
+    (↑(lamU P x c)).charpoly * (X - C x⁻¹) ^ Module.finrank 𝕜 W * X ^ (Module.finrank 𝕜 V + Module.finrank 𝕜 W)
+scratch1135/cov/indep/MustFail1135za.lean:211:57: error: unsolved goals
+𝕜 : Type u_1
+inst✝⁶ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝⁵ : NormedAddCommGroup V
+inst✝⁴ : NormedSpace 𝕜 V
+inst✝³ : NormedAddCommGroup W
+inst✝² : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+inst✝¹ : FiniteDimensional 𝕜 V
+inst✝ : FiniteDimensional 𝕜 W
+x : 𝕜
+p : V
+c : W
+J' : Module.End 𝕜 ((V × W) × V × W) := Φ.conj ↑(jac P x p c)
+hJ' : J' = Φ.conj ↑(jac P x p c)
+h0 : LinearMap.snd 𝕜 (V × W) (V × W) ∘ₗ J' ∘ₗ LinearMap.inr 𝕜 (V × W) (V × W) = 0
+h1 :
+  LinearMap.fst 𝕜 V W ∘ₗ
+      (LinearMap.fst 𝕜 (V × W) (V × W) ∘ₗ J' ∘ₗ LinearMap.inl 𝕜 (V × W) (V × W)) ∘ₗ LinearMap.inl 𝕜 V W =
+    ↑(lamU P x c)
+h2 :
+  LinearMap.snd 𝕜 V W ∘ₗ
+      (LinearMap.fst 𝕜 (V × W) (V × W) ∘ₗ J' ∘ₗ LinearMap.inl 𝕜 (V × W) (V × W)) ∘ₗ LinearMap.inr 𝕜 V W =
+    -x⁻¹ • LinearMap.id
+h3 : ∀ (u : V), ((LinearMap.fst 𝕜 (V × W) (V × W) ∘ₗ J' ∘ₗ LinearMap.inl 𝕜 (V × W) (V × W)) (u, 0)).2 = 0
+⊢ ∀ (y : V × W), (J' (0, y)).1 = 0
+scratch1135/cov/indep/MustFail1135za.lean:246:60: error: Application type mismatch: The argument
+  hT
+has type
+  T ≠ 0
+but is expected to have type
+  IsUnit ?m.38
+in the application
+  Ring.inverse_mul_cancel ?m.38 hT
+scratch1135/cov/indep/MustFail1135za.lean:250:60: error: Application type mismatch: The argument
+  hT
+has type
+  T ≠ 0
+but is expected to have type
+  IsUnit ?m.38
+in the application
+  Ring.mul_inverse_cancel ?m.38 hT
+scratch1135/cov/indep/MustFail1135za.lean:254:87: error: unsolved goals
+𝕜 : Type u_1
+inst✝⁴ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace 𝕜 V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+x : 𝕜
+c : W
+hx : x ≠ 0
+hA : IsUnit (Aop P x c)
+v : V
+h : (P.Meo c) v = x • v - x⁻¹ • (Aop P x c) v
+⊢ x • (Ring.inverse (Aop P x c)) v - x⁻¹ • v = x • (Ring.inverse (Aop P x c)) v + x⁻¹ • v
+scratch1135/cov/indep/MustFail1135za.lean:264:87: error: unsolved goals
+𝕜 : Type u_1
+inst✝⁴ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace 𝕜 V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+x : 𝕜
+c : W
+hx : x ≠ 0
+hB : IsUnit (Bop P x c)
+v : V
+h : (P.Meo c) v = x⁻¹ • (Bop P x c) v - x • v
+⊢ x⁻¹ • v - x • (Ring.inverse (Bop P x c)) v = x⁻¹ • v + x • (Ring.inverse (Bop P x c)) v
+scratch1135/cov/indep/MustFail1135za.lean:277:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Ring.inverse (Aop P x c)) ((Aop P x c) ?v)
+in the target expression
+  (P.Meo c) u = (Ring.inverse (Bop P x c)) ((Aop P x c) ((P.Meo c) u))
+
+𝕜 : Type u_1
+inst✝⁴ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace 𝕜 V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+x : 𝕜
+c : W
+hA : IsUnit (Aop P x c)
+u : V
+hcomm : (P.Meo c) ((Aop P x c) u) = (Aop P x c) ((P.Meo c) u)
+⊢ (P.Meo c) u = (Ring.inverse (Bop P x c)) ((Aop P x c) ((P.Meo c) u))
+scratch1135/cov/indep/MustFail1135za.lean:284:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Ring.inverse (Bop P x c)) ((Bop P x c) ?v)
+in the target expression
+  (P.Meo c) u = (Ring.inverse (Aop P x c)) ((Bop P x c) ((P.Meo c) u))
+
+𝕜 : Type u_1
+inst✝⁴ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace 𝕜 V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+x : 𝕜
+c : W
+hB : IsUnit (Bop P x c)
+u : V
+hcomm : (P.Meo c) ((Bop P x c) u) = (Bop P x c) ((P.Meo c) u)
+⊢ (P.Meo c) u = (Ring.inverse (Aop P x c)) ((Bop P x c) ((P.Meo c) u))
+scratch1135/cov/indep/MustFail1135za.lean:292:2: error: ring failed, ring expressions not equal
+𝕜 : Type u_1
+inst✝⁴ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace 𝕜 V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+x : 𝕜
+p : V
+c : W
+hx : x ≠ 0
+hA : IsUnit (Aop P x c)
+hB : IsUnit (Bop P x c)
+h : V × V × W × W
+⊢ x = x * 2
+scratch1135/cov/indep/MustFail1135za.lean:302:6: error: ring failed, ring expressions not equal
+𝕜 : Type u_1
+inst✝⁴ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace 𝕜 V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+x : 𝕜
+p : V
+c : W
+hx : x ≠ 0
+hA : IsUnit (Aop P x c)
+hB : IsUnit (Bop P x c)
+a : V
+⊢ x ^ 2 * (1 / 2) = 0
+scratch1135/cov/indep/MustFail1135za.lean:304:6: error: ring failed, ring expressions not equal
+𝕜 : Type u_1
+inst✝⁴ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace 𝕜 V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+x : 𝕜
+p : V
+c : W
+hx : x ≠ 0
+hA : IsUnit (Aop P x c)
+hB : IsUnit (Bop P x c)
+a : V
+⊢ x⁻¹ * (-1 / 2) = 1 / 2
+scratch1135/cov/indep/MustFail1135za.lean:301:27: warning: This simp argument is unused:
+  lamU
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Yu, jac_apply, Meo_invA P x c hA, Meo_invB P x c hB, invA_C P x c hx hA, invB_C P x c hx hB]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135za.lean:301:33: warning: This simp argument is unused:
+  Meo_invA P x c hA
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Yu, jac_apply, lamU, Meo_invB P x c hB, invA_C P x c hx hA, invB_C P x c hx hB]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135za.lean:301:52: warning: This simp argument is unused:
+  Meo_invB P x c hB
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Yu, jac_apply, lamU, Meo_invA P x c hA, invA_C P x c hx hA, invB_C P x c hx hB]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135za.lean:303:27: warning: This simp argument is unused:
+  lamU
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Yu, jac_apply, Meo_invA P x c hA, Meo_invB P x c hB, invA_C P x c hx hA, invB_C P x c hx hB]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135za.lean:303:33: warning: This simp argument is unused:
+  Meo_invA P x c hA
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Yu, jac_apply, lamU, Meo_invB P x c hB, invA_C P x c hx hA, invB_C P x c hx hB]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135za.lean:303:52: warning: This simp argument is unused:
+  Meo_invB P x c hB
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Yu, jac_apply, lamU, Meo_invA P x c hA, invA_C P x c hx hA, invB_C P x c hx hB]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135za.lean:336:22: error: Function expected at
+  hC
+but this term has type
+  True
+
+Note: Expected a function because this term is being applied to the argument
+  (by rw [hCz, map_zero])
+scratch1135/cov/indep/MustFail1135za.lean:338:8: error: Function expected at
+  hC
+but this term has type
+  True
+
+Note: Expected a function because this term is being applied to the argument
+  (by rw [map_zero]; exact hw0)
+scratch1135/cov/indep/MustFail1135za.lean:355:11: error: Application type mismatch: The argument
+  Or.resolve_left (smul_eq_zero.mp h3) hx
+has type
+  h.1 + h.2.1 = 0
+but is expected to have type
+  h.1 - h.2.1 = 0
+in the application
+  And.intro (Or.resolve_left (smul_eq_zero.mp h3) hx)
+scratch1135/cov/indep/MustFail1135za.lean:356:2: error: unsolved goals
+case mpr
+𝕜 : Type u_1
+inst✝⁴ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace 𝕜 V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+x : 𝕜
+p : V
+c : W
+hx : x ≠ 0
+hA : IsUnit (Aop P x c)
+hB : IsUnit (Bop P x c)
+hC : Function.Injective ⇑(P.Meo c)
+h : V × V × W × W
+hu : h.1 - h.2.1 = 0
+hb : h.2.2.1 = 0
+⊢ 2⁻¹ • (Ring.inverse (Aop P x c)) ((P.Meo c) h.1) + 2⁻¹ • (Ring.inverse (Aop P x c)) ((P.Meo c) h.2.1) = 0 ∧
+    -(2⁻¹ • (Ring.inverse (Bop P x c)) ((P.Meo c) h.2.1)) + -(2⁻¹ • (Ring.inverse (Bop P x c)) ((P.Meo c) h.1)) = 0
+scratch1135/cov/indep/MustFail1135za.lean:357:21: warning: This simp argument is unused:
+  hu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [jac_apply, hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135za.lean:369:2: error: Type mismatch
+  (jac_eq_zero_iff P x p c hx hA hB hC h).mpr
+    ⟨lamU_injective P x c hx hA hB hC (Eq.trans hu (Eq.symm (map_zero (lamU P x c)))), hb'⟩
+has type
+  (jac P x p c) h = 0
+but is expected to have type
+  h = 0
+scratch1135/cov/indep/MustFail1135za.lean:400:28: error: unsolved goals
+𝕜 : Type u_1
+inst✝⁴ : RCLike 𝕜
+V : Type u_2
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace 𝕜 V
+inst✝¹ : FiniteDimensional 𝕜 V
+ι : Type u_4
+inst✝ : Fintype ι
+e : Module.Basis ι 𝕜 V
+T : V →L[𝕜] V
+d : ι → 𝕜
+hT : ∀ (i : ι), T (e i) = d i • e i
+hd : ∀ (i : ι), d i ≠ 0
+S : V →L[𝕜] V := LinearMap.toContinuousLinearMap ((e.constr 𝕜) fun i => (d i)⁻¹ • e i)
+hS : ∀ (i : ι), S (e i) = (d i)⁻¹ • e i
+hTS : T * S = 1
+hST : S * T = 1
+u : (V →L[𝕜] V)ˣ := { val := T, inv := S, val_inv := hTS, inv_val := hST }
+hinv : Ring.inverse T = S
+i : ι
+⊢ (d i)⁻¹ • e i = d i • e i
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135za.lean:406:95: error: unsolved goals
+𝕜 : Type u_1
+inst✝⁶ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝⁵ : NormedAddCommGroup V
+inst✝⁴ : NormedSpace 𝕜 V
+inst✝³ : NormedAddCommGroup W
+inst✝² : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+inst✝¹ : FiniteDimensional 𝕜 V
+ι : Type u_4
+inst✝ : Fintype ι
+e : Module.Basis ι 𝕜 V
+x : 𝕜
+c : W
+γ : ι → 𝕜
+hC : ∀ (i : ι), (P.Meo c) (e i) = γ i • e i
+hx : x ≠ 0
+hγ : ∀ (i : ι), x ^ 2 ≠ γ i ^ 2
+h1 : ∀ (i : ι), x - γ i ≠ 0
+h2 : ∀ (i : ι), x + γ i ≠ 0
+hAe : ∀ (i : ι), (Aop P x c) (e i) = (x * (x - γ i)) • e i
+hBe : ∀ (i : ι), (Bop P x c) (e i) = (x * (x + γ i)) • e i
+hA : IsUnit (Aop P x c)
+hAi : ∀ (i : ι), (Ring.inverse (Aop P x c)) (e i) = (x * (x - γ i))⁻¹ • e i
+hB : IsUnit (Bop P x c)
+hBi : ∀ (i : ι), (Ring.inverse (Bop P x c)) (e i) = (x * (x + γ i))⁻¹ • e i
+i : ι
+hl :
+  (lamU P x c) (e i) =
+    (1 / 2) • ((Ring.inverse (Aop P x c)) ((P.Meo c) (e i)) - (Ring.inverse (Bop P x c)) ((P.Meo c) (e i)))
+this✝¹ : x - γ i ≠ 0
+this✝ : x + γ i ≠ 0
+this : x ^ 2 - γ i ^ 2 ≠ 0
+⊢ γ i ^ 2 * 2 = γ i ^ 2 * x ^ 2 * (-(γ i ^ 2 * 4) + x ^ 2)⁻¹ * 8 - γ i ^ 4 * (-(γ i ^ 2 * 4) + x ^ 2)⁻¹ * 8
+scratch1135/cov/indep/MustFail1135za.lean:435:57: error: unsolved goals
+𝕜 : Type u_1
+inst✝⁸ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝⁷ : NormedAddCommGroup V
+inst✝⁶ : NormedSpace 𝕜 V
+inst✝⁵ : NormedAddCommGroup W
+inst✝⁴ : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+inst✝³ : FiniteDimensional 𝕜 V
+inst✝² : FiniteDimensional 𝕜 W
+ι : Type u_4
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+e : Module.Basis ι 𝕜 V
+x : 𝕜
+p : V
+c : W
+γ : ι → 𝕜
+hC : ∀ (i : ι), (P.Meo c) (e i) = γ i • e i
+hx : x ≠ 0
+hγ : ∀ (i : ι), x ^ 2 ≠ γ i ^ 2
+⊢ (∏ i, (X - C (lam x (γ i)))) * (X - C (-x⁻¹)) ^ Module.finrank 𝕜 W * X ^ (Module.finrank 𝕜 V + Module.finrank 𝕜 W) =
+    (∏ i, (X + C (lam x (γ i)))) * (X - C (-x⁻¹)) ^ Module.finrank 𝕜 W * X ^ (Module.finrank 𝕜 V + Module.finrank 𝕜 W)
+scratch1135/cov/indep/MustFail1135za.lean:445:57: error: unsolved goals
+𝕜 : Type u_1
+inst✝⁶ : RCLike 𝕜
+V : Type u_2
+W : Type u_3
+inst✝⁵ : NormedAddCommGroup V
+inst✝⁴ : NormedSpace 𝕜 V
+inst✝³ : NormedAddCommGroup W
+inst✝² : NormedSpace 𝕜 W
+P : Products 𝕜 V W
+inst✝¹ : FiniteDimensional 𝕜 V
+inst✝ : FiniteDimensional 𝕜 W
+x : 𝕜
+p : V
+c : W
+γ : 𝕜
+hC : ∀ (v : V), (P.Meo c) v = γ • v
+hx : x ≠ 0
+hγ : x ^ 2 ≠ γ ^ 2
+⊢ (X - C (lam x γ)) ^ Module.finrank 𝕜 V * (X - C (-x⁻¹)) ^ Module.finrank 𝕜 W *
+      X ^ (Module.finrank 𝕜 V + Module.finrank 𝕜 W) =
+    (X - C (lam x γ)) ^ Module.finrank 𝕜 W * (X - C (-x⁻¹)) ^ Module.finrank 𝕜 W *
+      X ^ (Module.finrank 𝕜 V + Module.finrank 𝕜 W)
+scratch1135/cov/indep/MustFail1135za.lean:461:35: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.19 = ?m.19
+but is expected to have type
+  1 = 0 + 0
+in the application
+  Exists.intro 0 rfl
+scratch1135/cov/indep/MustFail1135za.lean:465:59: error: unsolved goals
+S T U : Finset ℤ
+a : EuclideanSpace ℂ ↥S
+b : EuclideanSpace ℂ ↥T
+μ : ↥U
+⊢ ∑ i ∈ T.attach, ext0 S a (↑μ - ↑i) * b.ofLp i = ∑ ν ∈ T.attach, ext0 S a (↑μ + ↑ν) * b.ofLp ν
+scratch1135/cov/indep/MustFail1135za.lean:469:109: error: unsolved goals
+M : ℕ
+w : EuclideanSpace ℂ ↥(Ev M)
+μ : ↥(Ev M)
+h : ∀ (ν : ↥(Ev M)), ext0 (Ev M) (harm M).one (↑μ - ↑ν) = if ν = μ then 1 else 0
+⊢ w.ofLp μ = (harm M).one.ofLp μ
+scratch1135/cov/indep/MustFail1135za.lean:489:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `hc` is a proof of
+  True
+scratch1135/cov/indep/MustFail1135za.lean:494:91: error: unsolved goals
+M : ℕ
+c : EuclideanSpace ℂ ↥(Ev M)
+hc : IsReal (Ev M) c
+j : ↥(Od M)
+h : (cmatL (Ev M) (Od M) (Od M)) c *ᵥ (⋯.eigenvectorBasis j).ofLp = ⋯.eigenvalues j • (⋯.eigenvectorBasis j).ofLp
+μ : ↥(Od M)
+h2 : ∑ i, ext0 (Ev M) c (↑μ - ↑i) * (⋯.eigenvectorBasis j).ofLp i = ⋯.eigenvalues j • (⋯.eigenvectorBasis j).ofLp μ
+⊢ ↑(⋯.eigenvalues j) * (⋯.eigenvectorBasis j).ofLp μ = -(↑(⋯.eigenvalues j) * (⋯.eigenvectorBasis j).ofLp μ)
+scratch1135/cov/indep/MustFail1135za.lean:510:44: error: Application type mismatch: The argument
+  hd
+has type
+  ∃ i, d i ≠ 0
+but is expected to have type
+  ∀ (i : ι), d i ≠ 0
+in the application
+  isUnit_of_eigenbasis e T d hT hd
+scratch1135/cov/indep/MustFail1135za.lean:520:45: error: unsolved goals
+M : ℕ
+x : ℂ
+p : EuclideanSpace ℂ ↥(Od M)
+c : EuclideanSpace ℂ ↥(Ev M)
+hc : IsReal (Ev M) c
+hx : x ≠ 0
+hγ : ∀ (i : ↥(Od M)), x ^ 2 ≠ ↑(⋯.eigenvalues i) ^ 2
+hC :
+  ∀ (i : ↥(Od M)), ((harm M).Meo c) (⋯.eigenvectorBasis.toBasis i) = ↑(⋯.eigenvalues i) • ⋯.eigenvectorBasis.toBasis i
+hA : IsUnit (Aop (harm M) x c)
+hB : IsUnit (Bop (harm M) x c)
+⊢ (X + C x⁻¹) ^ (Ev M).card = (X + C x⁻¹) ^ (Od M).card ∨ ∏ i ∈ (Od M).attach, (X - C (lam x ↑(⋯.eigenvalues i))) = 0
+scratch1135/cov/indep/MustFail1135za.lean:540:73: error: Function expected at
+  hγ0
+but this term has type
+  ∃ i, ⋯.eigenvalues i ≠ 0
+
+Note: Expected a function because this term is being applied to the argument
+  i
+scratch1135/cov/indep/MustFail1135za.lean:544:48: error: Tactic `decide` proved that the proposition
+  (Od 3).card = 3
+is false
+scratch1135/cov/indep/MustFail1135za.lean:547:48: error: Tactic `decide` proved that the proposition
+  (Ev 3).card = 4
+is false
+scratch1135/cov/indep/MustFail1135za.lean:556:48: error: Tactic `decide` proved that the proposition
+  (Od 1).card = 1
+is false
+scratch1135/cov/indep/MustFail1135za.lean:559:48: error: Tactic `decide` proved that the proposition
+  (Ev 1).card = 2
+is false
+scratch1135/cov/indep/MustFail1135za.lean:564:25: error: Tactic `cases` failed with a nested error:
+Dependent elimination failed: Failed to solve equation
+  List.filter (fun b => decide (Odd b))
+      (List.map (⇑(Nat.castEmbedding.trans (addLeftEmbedding (-↑M)))) (List.range (↑M + 1 - -↑M).toNat)) =
+    k :: as✝
+at case `List.Mem.head`
+scratch1135/cov/indep/MustFail1135za.lean:562:8: error: (kernel) declaration has metavariables 'DSS.FastEigenvaluesM.wrong_mem_Ev_neg'
+DECL DSS.FastEigenvaluesM.wrong_F1_slow 133
+DECL DSS.FastEigenvaluesM.wrong_Meo_invA 272
+DECL DSS.FastEigenvaluesM.wrong_Meo_invB 279
+DECL DSS.FastEigenvaluesM.wrong_apply_inverse_cancel 248
+DECL DSS.FastEigenvaluesM.wrong_card_Ev_1 558
+DECL DSS.FastEigenvaluesM.wrong_card_Ev_3 546
+DECL DSS.FastEigenvaluesM.wrong_card_Od_1 555
+DECL DSS.FastEigenvaluesM.wrong_card_Od_3 543
+DECL DSS.FastEigenvaluesM.wrong_charpoly_jac 207
+DECL DSS.FastEigenvaluesM.wrong_charpoly_jac_const 439
+DECL DSS.FastEigenvaluesM.wrong_charpoly_jac_of_eigenbasis 429
+DECL DSS.FastEigenvaluesM.wrong_charpoly_of_eigenbasis 66
+DECL DSS.FastEigenvaluesM.wrong_charpoly_prod_of_fst 48
+DECL DSS.FastEigenvaluesM.wrong_charpoly_prod_of_snd 29
+DECL DSS.FastEigenvaluesM.wrong_charpoly_smul_id 76
+DECL DSS.FastEigenvaluesM.wrong_cmat_herm 484
+DECL DSS.FastEigenvaluesM.wrong_ell_jac 286
+DECL DSS.FastEigenvaluesM.wrong_harm_eig 491
+DECL DSS.FastEigenvaluesM.wrong_harm_one 468
+DECL DSS.FastEigenvaluesM.wrong_hasFDerivAt_F1 154
+DECL DSS.FastEigenvaluesM.wrong_injective_of_eigenbasis 506
+DECL DSS.FastEigenvaluesM.wrong_invA_C 252
+DECL DSS.FastEigenvaluesM.wrong_invB_C 262
+DECL DSS.FastEigenvaluesM.wrong_inverse_apply_cancel 244
+DECL DSS.FastEigenvaluesM.wrong_isUnit_of_eigenbasis 382
+DECL DSS.FastEigenvaluesM.wrong_jac_apply 137
+DECL DSS.FastEigenvaluesM.wrong_jac_eq_zero_iff 340
+DECL DSS.FastEigenvaluesM.wrong_jac_right 294
+DECL DSS.FastEigenvaluesM.wrong_jac_sq_eq_zero 359
+DECL DSS.FastEigenvaluesM.wrong_lamU_injective 321
+DECL DSS.FastEigenvaluesM.wrong_lamU_of_eigenbasis 402
+DECL DSS.FastEigenvaluesM.wrong_lemmaB2M 514
+DECL DSS.FastEigenvaluesM.wrong_lemmaB2M_kernel 529
+DECL DSS.FastEigenvaluesM.wrong_prodL_apply 463
+DECL DSS.FastEigenvaluesM.wrong_rhs_eqs 92
+DECL DSS.FastEigenvaluesM.wrong_rhs_split 119
+DECL DSS.FastEigenvaluesM.wrong_zero_mem_Ev 458

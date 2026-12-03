@@ -1,0 +1,1001 @@
+scratch1135/cov/indep/MustFail1135zk.lean:28:14: error: Application type mismatch: The argument
+  ha
+has type
+  a < n + 1
+but is expected to have type
+  a < n
+in the application
+  h a ha
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zk.lean:35:87: error: unsolved goals
+w nu lp lq lr : ℝ
+dp dq dr : ℂ
+j : ℝ
+hj : 2 < j
+e0 : ↑j ≠ 0
+e1 : ↑j + 1 ≠ 0
+e2 : ↑j + -1 ≠ 0
+t a : ℂ
+e3 : ↑j + a ≠ 0
+b : ℂ
+e4 : ↑j + b ≠ 0
+c : ℂ
+e5 : ↑j + (c - 1) ≠ 0
+e7 : ↑j + (c - 2) ≠ 0
+d : ℂ
+e6 : ↑j + (d - 1) ≠ 0
+e8 : ↑j + (d - 2) ≠ 0
+⊢ dp * dq * dr * 128 - dp * dq * dr * ↑j * 192 + dp * dq * dr * ↑j * c * 64 + dp * dq * dr * ↑j * c * b * 128 -
+                                                                  dp * dq * dr * ↑j * c * b * d * 64 +
+                                                                dp * dq * dr * ↑j * c * d * 64 -
+                                                              dp * dq * dr * ↑j * c * d ^ 2 * 64 -
+                                                            dp * dq * dr * ↑j * b * 128 +
+                                                          dp * dq * dr * ↑j * b * d * 64 +
+                                                        dp * dq * dr * ↑j * b * t * 32 +
+                                                      dp * dq * dr * ↑j * d * 128 -
+                                                    dp * dq * dr * ↑j * d * t * 32 +
+                                                  dp * dq * dr * ↑j * t * 64 -
+                                                dp * dq * dr * ↑j ^ 2 * 192 +
+                                              dp * dq * dr * ↑j ^ 2 * c * 256 -
+                                            dp * dq * dr * ↑j ^ 2 * c * b * 64 -
+                                          dp * dq * dr * ↑j ^ 2 * c * d * 192 +
+                                        dp * dq * dr * ↑j ^ 2 * b * 192 -
+                                      dp * dq * dr * ↑j ^ 2 * b * d * 64 -
+                                    dp * dq * dr * ↑j ^ 2 * b * t * 32 +
+                                  dp * dq * dr * ↑j ^ 2 * d * 256 -
+                                dp * dq * dr * ↑j ^ 2 * d * t * 32 -
+                              dp * dq * dr * ↑j ^ 2 * d ^ 2 * 64 +
+                            dp * dq * dr * ↑j ^ 2 * t * 64 +
+                          dp * dq * dr * ↑j ^ 3 * 384 -
+                        dp * dq * dr * ↑j ^ 3 * c * 128 -
+                      dp * dq * dr * ↑j ^ 3 * b * 64 -
+                    dp * dq * dr * ↑j ^ 3 * d * 192 -
+                  dp * dq * dr * ↑j ^ 3 * t * 64 -
+                dp * dq * dr * ↑j ^ 4 * 128 -
+              dp * dq * dr * c * 128 +
+            dp * dq * dr * c * d * 192 -
+          dp * dq * dr * c * d ^ 2 * 64 -
+        dp * dq * dr * d * 192 +
+      dp * dq * dr * d ^ 2 * 64 =
+    dp * dq * dr * 256 - dp * dq * dr * ↑j * 384 + dp * dq * dr * ↑j * c * 128 + dp * dq * dr * ↑j * c * b * 256 -
+                                                                  dp * dq * dr * ↑j * c * b * d * 128 +
+                                                                dp * dq * dr * ↑j * c * d * 128 -
+                                                              dp * dq * dr * ↑j * c * d ^ 2 * 128 -
+                                                            dp * dq * dr * ↑j * b * 256 +
+                                                          dp * dq * dr * ↑j * b * d * 128 +
+                                                        dp * dq * dr * ↑j * b * t * 64 +
+                                                      dp * dq * dr * ↑j * d * 256 -
+                                                    dp * dq * dr * ↑j * d * t * 64 +
+                                                  dp * dq * dr * ↑j * t * 128 -
+                                                dp * dq * dr * ↑j ^ 2 * 384 +
+                                              dp * dq * dr * ↑j ^ 2 * c * 512 -
+                                            dp * dq * dr * ↑j ^ 2 * c * b * 128 -
+                                          dp * dq * dr * ↑j ^ 2 * c * d * 384 +
+                                        dp * dq * dr * ↑j ^ 2 * b * 384 -
+                                      dp * dq * dr * ↑j ^ 2 * b * d * 128 -
+                                    dp * dq * dr * ↑j ^ 2 * b * t * 64 +
+                                  dp * dq * dr * ↑j ^ 2 * d * 512 -
+                                dp * dq * dr * ↑j ^ 2 * d * t * 64 -
+                              dp * dq * dr * ↑j ^ 2 * d ^ 2 * 128 +
+                            dp * dq * dr * ↑j ^ 2 * t * 128 +
+                          dp * dq * dr * ↑j ^ 3 * 768 -
+                        dp * dq * dr * ↑j ^ 3 * c * 256 -
+                      dp * dq * dr * ↑j ^ 3 * b * 128 -
+                    dp * dq * dr * ↑j ^ 3 * d * 384 -
+                  dp * dq * dr * ↑j ^ 3 * t * 128 -
+                dp * dq * dr * ↑j ^ 4 * 256 -
+              dp * dq * dr * c * 256 +
+            dp * dq * dr * c * d * 384 -
+          dp * dq * dr * c * d ^ 2 * 128 -
+        dp * dq * dr * d * 384 +
+      dp * dq * dr * d ^ 2 * 128
+scratch1135/cov/indep/MustFail1135zk.lean:54:117: error: unsolved goals
+w nu lr : ℝ
+dp dq dr : ℂ
+j : ℝ
+hj : 2 < j
+e0 : ↑j ≠ 0
+e1 : ↑j + 1 ≠ 0
+e2 : ↑j + -1 ≠ 0
+a : ℂ
+e3 : ↑j + a ≠ 0
+b : ℂ
+e4 : ↑j + b ≠ 0
+⊢ -(dr * dp * dq * (↑j + (al w lr - 1)) * (↑j + (be w lr - 1)) * (↑j + (be w lr - 2)) * 4) =
+    -(dr * dp * dq * 8 * (↑j + (al w lr - 1)) * (↑j + (be w lr - 1)) * (↑j + (be w lr - 2)))
+scratch1135/cov/indep/MustFail1135zk.lean:76:2: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zk.lean:79:92: error: unsolved goals
+w nu lr j : ℝ
+e :
+  Pr w nu lr ↑j =
+    ↑(1 / 32) *
+      ((↑(2 * j + 1) + ↑(nu * w) * I) * (↑(2 * j + 2) + ↑(nu * w) * I) * (↑(2 * j - 1) + ↑(lr * w) * I) *
+          (↑(2 * j) + ↑(lr * w) * I) *
+        (↑(2 * j - 2) + ↑(lr * w) * I))
+⊢ ⋯ + ⋯ + ⋯ * (9 / 128) + ⋯ * lr ^ 4 * (3 / 256) + j ^ 2 * w ^ 2 * lr ^ 2 * (-5 / 64) +
+                                                                                              j ^ 2 * w ^ 4 * lr ^ 4 *
+                                                                                                (5 / 256) +
+                                                                                            j ^ 2 * w ^ 6 * lr ^ 6 *
+                                                                                              (13 / 256) +
+                                                                                          j ^ 3 * nu ^ 2 * w ^ 2 *
+                                                                                            (-9 / 32) +
+                                                                                        j ^ 3 * nu ^ 2 * w ^ 4 *
+                                                                                            lr ^ 2 *
+                                                                                          (3 / 16) +
+                                                                                      j ^ 3 * nu ^ 2 * w ^ 6 * lr ^ 4 *
+                                                                                        (3 / 64) +
+                                                                                    j ^ 3 * nu ^ 4 * w ^ 4 * (-3 / 32) +
+                                                                                  j ^ 3 * nu ^ 4 * w ^ 6 * lr ^ 2 *
+                                                                                    (-3 / 32) +
+                                                                                j ^ 3 * w ^ 2 * lr ^ 2 * (9 / 32) +
+                                                                              j ^ 3 * w ^ 4 * lr ^ 4 * (-3 / 32) +
+                                                                            j ^ 3 * w ^ 6 * lr ^ 6 * (3 / 64) +
+                                                                          j ^ 4 * (-5 / 8) +
+                                                                        j ^ 4 * nu ^ 2 * w ^ 2 * (1 / 64) +
+                                                                      j ^ 4 * nu ^ 2 * w ^ 4 * lr ^ 2 * (-21 / 64) +
+                                                                    j ^ 4 * nu ^ 2 * w ^ 6 * lr ^ 4 * (3 / 32) +
+                                                                  j ^ 4 * nu ^ 4 * w ^ 4 * (13 / 64) +
+                                                                j ^ 4 * nu ^ 4 * w ^ 6 * lr ^ 2 * (3 / 64) +
+                                                              j ^ 4 * w ^ 2 * lr ^ 2 * (17 / 32) +
+                                                            j ^ 4 * w ^ 4 * lr ^ 4 * (1 / 8) +
+                                                          j ^ 4 * w ^ 6 * lr ^ 6 * (1 / 64) +
+                                                        j ^ 5 * nu ^ 2 * w ^ 2 * (3 / 4) +
+                                                      j ^ 5 * nu ^ 2 * w ^ 4 * lr ^ 2 * (-3 / 16) +
+                                                    j ^ 5 * nu ^ 4 * w ^ 4 * (-3 / 16) +
+                                                  j ^ 5 * w ^ 2 * lr ^ 2 * (-3 / 4) +
+                                                j ^ 5 * w ^ 4 * lr ^ 4 * (3 / 8) +
+                                              j ^ 6 * (33 / 16) +
+                                            j ^ 6 * nu ^ 2 * w ^ 2 * (-5 / 16) +
+                                          j ^ 6 * nu ^ 2 * w ^ 4 * lr ^ 2 * (3 / 8) +
+                                        j ^ 6 * nu ^ 4 * w ^ 4 * (1 / 16) +
+                                      j ^ 6 * w ^ 2 * lr ^ 2 * (-15 / 16) +
+                                    j ^ 6 * w ^ 4 * lr ^ 4 * (3 / 16) +
+                                  j ^ 7 * nu ^ 2 * w ^ 2 * (-3 / 4) +
+                                j ^ 7 * w ^ 2 * lr ^ 2 * (3 / 4) +
+                              j ^ 8 * (-5 / 2) +
+                            j ^ 8 * nu ^ 2 * w ^ 2 * (1 / 2) +
+                          j ^ 8 * w ^ 2 * lr ^ 2 * (3 / 4) +
+                        j ^ 10 +
+                      nu ^ 2 * w ^ 4 * lr ^ 2 * (5 / 256) +
+                    nu ^ 2 * w ^ 6 * lr ^ 4 * (25 / 1024) +
+                  nu ^ 2 * w ^ 8 * lr ^ 6 * (5 / 1024) +
+                nu ^ 4 * w ^ 6 * lr ^ 2 * (1 / 256) +
+              nu ^ 4 * w ^ 8 * lr ^ 4 * (5 / 1024) +
+            nu ^ 4 * w ^ 10 * lr ^ 6 * (1 / 1024) +
+          w ^ 2 * lr ^ 2 * (1 / 64) +
+        w ^ 4 * lr ^ 4 * (5 / 256) +
+      w ^ 6 * lr ^ 6 * (1 / 256) =
+    ⋯ + ⋯ + ⋯ * (9 / 64) + ⋯ * lr ^ 4 * (3 / 128) + j ^ 2 * w ^ 2 * lr ^ 2 * (-5 / 32) +
+                                                                                              j ^ 2 * w ^ 4 * lr ^ 4 *
+                                                                                                (5 / 128) +
+                                                                                            j ^ 2 * w ^ 6 * lr ^ 6 *
+                                                                                              (13 / 128) +
+                                                                                          j ^ 3 * nu ^ 2 * w ^ 2 *
+                                                                                            (-9 / 16) +
+                                                                                        j ^ 3 * nu ^ 2 * w ^ 4 *
+                                                                                            lr ^ 2 *
+                                                                                          (3 / 8) +
+                                                                                      j ^ 3 * nu ^ 2 * w ^ 6 * lr ^ 4 *
+                                                                                        (3 / 32) +
+                                                                                    j ^ 3 * nu ^ 4 * w ^ 4 * (-3 / 16) +
+                                                                                  j ^ 3 * nu ^ 4 * w ^ 6 * lr ^ 2 *
+                                                                                    (-3 / 16) +
+                                                                                j ^ 3 * w ^ 2 * lr ^ 2 * (9 / 16) +
+                                                                              j ^ 3 * w ^ 4 * lr ^ 4 * (-3 / 16) +
+                                                                            j ^ 3 * w ^ 6 * lr ^ 6 * (3 / 32) +
+                                                                          j ^ 4 * (-5 / 4) +
+                                                                        j ^ 4 * nu ^ 2 * w ^ 2 * (1 / 32) +
+                                                                      j ^ 4 * nu ^ 2 * w ^ 4 * lr ^ 2 * (-21 / 32) +
+                                                                    j ^ 4 * nu ^ 2 * w ^ 6 * lr ^ 4 * (3 / 16) +
+                                                                  j ^ 4 * nu ^ 4 * w ^ 4 * (13 / 32) +
+                                                                j ^ 4 * nu ^ 4 * w ^ 6 * lr ^ 2 * (3 / 32) +
+                                                              j ^ 4 * w ^ 2 * lr ^ 2 * (17 / 16) +
+                                                            j ^ 4 * w ^ 4 * lr ^ 4 * (1 / 4) +
+                                                          j ^ 4 * w ^ 6 * lr ^ 6 * (1 / 32) +
+                                                        j ^ 5 * nu ^ 2 * w ^ 2 * (3 / 2) +
+                                                      j ^ 5 * nu ^ 2 * w ^ 4 * lr ^ 2 * (-3 / 8) +
+                                                    j ^ 5 * nu ^ 4 * w ^ 4 * (-3 / 8) +
+                                                  j ^ 5 * w ^ 2 * lr ^ 2 * (-3 / 2) +
+                                                j ^ 5 * w ^ 4 * lr ^ 4 * (3 / 4) +
+                                              j ^ 6 * (33 / 8) +
+                                            j ^ 6 * nu ^ 2 * w ^ 2 * (-5 / 8) +
+                                          j ^ 6 * nu ^ 2 * w ^ 4 * lr ^ 2 * (3 / 4) +
+                                        j ^ 6 * nu ^ 4 * w ^ 4 * (1 / 8) +
+                                      j ^ 6 * w ^ 2 * lr ^ 2 * (-15 / 8) +
+                                    j ^ 6 * w ^ 4 * lr ^ 4 * (3 / 8) +
+                                  j ^ 7 * nu ^ 2 * w ^ 2 * (-3 / 2) +
+                                j ^ 7 * w ^ 2 * lr ^ 2 * (3 / 2) -
+                              j ^ 8 * 5 +
+                            j ^ 8 * nu ^ 2 * w ^ 2 +
+                          j ^ 8 * w ^ 2 * lr ^ 2 * (3 / 2) +
+                        j ^ 10 * 2 +
+                      nu ^ 2 * w ^ 4 * lr ^ 2 * (5 / 128) +
+                    nu ^ 2 * w ^ 6 * lr ^ 4 * (25 / 512) +
+                  nu ^ 2 * w ^ 8 * lr ^ 6 * (5 / 512) +
+                nu ^ 4 * w ^ 6 * lr ^ 2 * (1 / 128) +
+              nu ^ 4 * w ^ 8 * lr ^ 4 * (5 / 512) +
+            nu ^ 4 * w ^ 10 * lr ^ 6 * (1 / 512) +
+          w ^ 2 * lr ^ 2 * (1 / 32) +
+        w ^ 4 * lr ^ 4 * (5 / 128) +
+      w ^ 6 * lr ^ 6 * (1 / 128)
+scratch1135/cov/indep/MustFail1135zk.lean:93:38: error: linarith failed to find a contradiction
+w nu lr j : ℝ
+hj : 0 < j
+a✝ : 2 * j - 2 ≤ 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zk.lean:109:2: error: Type mismatch
+  h2
+has type
+  K0 ^ 2 * (‖C‖ ^ 2 * ‖Q‖ ^ 2) = p ^ 2 * (PR ^ 2 + PI ^ 2)
+but is expected to have type
+  K0 * (‖C‖ ^ 2 * ‖Q‖ ^ 2) = p ^ 2 * (PR ^ 2 + PI ^ 2)
+scratch1135/cov/indep/MustFail1135zk.lean:115:38: error: failed to prove positivity/nonnegativity/nonzeroness
+scratch1135/cov/indep/MustFail1135zk.lean:114:36: error: unsolved goals
+case calc.step
+C : ℂ
+p nu j c0 S E N : ℝ
+d : ℕ
+hj : 0 < j
+hE : 0 < E
+hc0 : 0 < c0
+hS : 0 ≤ S
+hnu : 0 ≤ nu
+hid : ‖C‖ ^ 2 * (c0 * j ^ 4 * E) = p ^ 2 * nu ^ (2 * d) * N
+hN : N ≤ c0 * S ^ 2 * E
+hpos : 0 < c0 * j ^ 4 * E
+⊢ (S * |p| * nu ^ d / j ^ 2) ^ 2 * (c0 * j ^ 4 * E) ≤ (S * p * nu ^ d / j ^ 2) ^ 2 * (c0 * j ^ 4 * E)
+scratch1135/cov/indep/MustFail1135zk.lean:137:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.17 = false
+in the target expression
+  f.cover n w0 w1 = true
+
+f : Fam
+n : ℕ
+w0 w1 : ℚ
+a : ℕ
+ha : a < n + 1
+h : rowOk f n w0 w1 a ≠ true
+⊢ f.cover n w0 w1 = true
+scratch1135/cov/indep/MustFail1135zk.lean:144:59: error: Tactic `decide` failed for proposition
+  famM2c.bad box_m2 = false
+because its `Decidable` instance
+  instDecidableEqBool (famM2c.bad box_m2) false
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match famM2c.bad box_m2, false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+scratch1135/cov/indep/MustFail1135zk.lean:147:59: error: Tactic `decide` failed for proposition
+  famM0c.bad box_m0 = false
+because its `Decidable` instance
+  instDecidableEqBool (famM0c.bad box_m0) false
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match famM0c.bad box_m0, false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+scratch1135/cov/indep/MustFail1135zk.lean:150:59: error: Tactic `decide` failed for proposition
+  famZ1c.bad box_z1 = false
+because its `Decidable` instance
+  instDecidableEqBool (famZ1c.bad box_z1) false
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match famZ1c.bad box_z1, false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+scratch1135/cov/indep/MustFail1135zk.lean:153:59: error: Tactic `decide` failed for proposition
+  famZ0c.bad box_z0 = false
+because its `Decidable` instance
+  instDecidableEqBool (famZ0c.bad box_z0) false
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match famZ0c.bad box_z0, false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+scratch1135/cov/indep/MustFail1135zk.lean:156:59: error: Tactic `decide` failed for proposition
+  famP2c.bad box_p2 = false
+because its `Decidable` instance
+  instDecidableEqBool (famP2c.bad box_p2) false
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match famP2c.bad box_p2, false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+scratch1135/cov/indep/MustFail1135zk.lean:159:59: error: Tactic `decide` failed for proposition
+  famP1c.bad box_p1 = false
+because its `Decidable` instance
+  instDecidableEqBool (famP1c.bad box_p1) false
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match famP1c.bad box_p1, false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+scratch1135/cov/indep/MustFail1135zk.lean:174:4: error: Type mismatch
+  famM2_row0
+has type
+  rowOk famM2 28 (38221 / 10000) (38222 / 10000) 0 = true
+but is expected to have type
+  rowOk famM2 24 (38221 / 10000) (38222 / 10000) 0 = true
+scratch1135/cov/indep/MustFail1135zk.lean:180:74: error: unsolved goals
+nu : ℝ
+p : ℂ
+⊢ False
+scratch1135/cov/indep/MustFail1135zk.lean:188:73: error: unsolved goals
+w nu : ℝ
+p J : ℂ
+hF : (M3 (nu - 2) p).F2 nu 2 = -1 / 4
+⊢ single w nu (nu - 2) 1 1 (-1 / 4) p J = single w nu (nu - 2) 1 1 4⁻¹ p J
+scratch1135/cov/indep/MustFail1135zk.lean:205:2: error: ring failed, ring expressions not equal
+w nu : ℝ
+p : ℂ
+j : ℝ
+hj : 2 < j
+hw : w ≠ 0
+J N W : ℂ
+⊢ -(I * p * J * N * W * 112) + I * p * J * N * W ^ 3 * 224 - I * p * J * N ^ 2 * W ^ 3 * 128 +
+                                  I * p * J * N ^ 3 * W ^ 3 * 24 +
+                                I * p * J * W * 160 -
+                              I * p * J * W ^ 3 * 120 +
+                            I * p * J ^ 2 * N * W * 168 -
+                          I * p * J ^ 2 * N * W ^ 3 * 8 -
+                        I * p * J ^ 2 * W * 320 +
+                      I * p * J ^ 2 * W ^ 3 * 8 -
+                    I * p * J ^ 3 * N * W * 32 +
+                  I * p * J ^ 3 * W * 112 +
+                I * p * N * W * 12 -
+              I * p * N * W ^ 3 * 168 +
+            I * p * N ^ 2 * W ^ 3 * 96 -
+          I * p * N ^ 3 * W ^ 3 * 18 -
+        I * p * W * 24 +
+      I * p * W ^ 3 * 96 =
+    0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zk.lean:225:98: error: unsolved goals
+j nu w : ℝ
+⊢ ↑j * 4 - ↑j * ↑w ^ 2 * 140 + ↑j * ↑w ^ 2 * ↑nu * 172 - ↑j * ↑w ^ 2 * ↑nu ^ 2 * 46 - ↑j ^ 2 * 60 +
+                              ↑j ^ 2 * ↑w ^ 2 * 92 -
+                            ↑j ^ 2 * ↑w ^ 2 * ↑nu * 100 +
+                          ↑j ^ 2 * ↑w ^ 2 * ↑nu ^ 2 * 24 +
+                        ↑j ^ 3 * 56 -
+                      ↑j ^ 3 * ↑w ^ 2 * 8 +
+                    ↑w ^ 2 * 44 -
+                  ↑w ^ 2 * ↑nu * 48 +
+                ↑w ^ 2 * ↑nu ^ 2 * 13 -
+              ↑w ^ 4 * 16 +
+            ↑w ^ 4 * ↑nu * 40 -
+          ↑w ^ 4 * ↑nu ^ 2 * 36 +
+        ↑w ^ 4 * ↑nu ^ 3 * 14 -
+      ↑w ^ 4 * ↑nu ^ 4 * 2 =
+    ↑(PIm2 j nu w)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zk.lean:231:98: error: unsolved goals
+j nu w : ℝ
+⊢ -(↑j * ↑nu * ↑w * 56) + ↑j * ↑nu * ↑w ^ 3 * 112 - ↑j * ↑nu ^ 2 * ↑w ^ 3 * 64 + ↑j * ↑nu ^ 3 * ↑w ^ 3 * 12 +
+                                ↑j * ↑w * 80 -
+                              ↑j * ↑w ^ 3 * 60 +
+                            ↑j ^ 2 * ↑nu * ↑w * 84 -
+                          ↑j ^ 2 * ↑nu * ↑w ^ 3 * 4 -
+                        ↑j ^ 2 * ↑w * 160 +
+                      ↑j ^ 2 * ↑w ^ 3 * 4 -
+                    ↑j ^ 3 * ↑nu * ↑w * 16 +
+                  ↑j ^ 3 * ↑w * 56 +
+                ↑nu * ↑w * 6 -
+              ↑nu * ↑w ^ 3 * 84 +
+            ↑nu ^ 2 * ↑w ^ 3 * 48 -
+          ↑nu ^ 3 * ↑w ^ 3 * 9 -
+        ↑w * 12 +
+      ↑w ^ 3 * 48 =
+    ↑(PRm2 j nu w)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zk.lean:238:70: error: unsolved goals
+nu j w : ℝ
+hnu : nu ≠ 0
+hj : j ≠ 0
+⊢ j * 4 - j * w ^ 2 * 140 + j * w ^ 2 * nu * 172 - j * w ^ 2 * nu ^ 2 * 46 - j ^ 2 * 60 + j ^ 2 * w ^ 2 * 92 -
+                            j ^ 2 * w ^ 2 * nu * 100 +
+                          j ^ 2 * w ^ 2 * nu ^ 2 * 24 +
+                        j ^ 3 * 56 -
+                      j ^ 3 * w ^ 2 * 8 +
+                    w ^ 2 * 44 -
+                  w ^ 2 * nu * 48 +
+                w ^ 2 * nu ^ 2 * 13 -
+              w ^ 4 * 16 +
+            w ^ 4 * nu * 40 -
+          w ^ 4 * nu ^ 2 * 36 +
+        w ^ 4 * nu ^ 3 * 14 -
+      w ^ 4 * nu ^ 4 * 2 =
+    j * w ^ 2 * 44 - j * w ^ 2 * nu * 48 + j * w ^ 2 * nu ^ 2 * 13 - j * w ^ 4 * 16 + j * w ^ 4 * nu * 40 -
+                              j * w ^ 4 * nu ^ 2 * 36 +
+                            j * w ^ 4 * nu ^ 3 * 14 -
+                          j * w ^ 4 * nu ^ 4 * 2 +
+                        j ^ 2 * 4 -
+                      j ^ 2 * w ^ 2 * 140 +
+                    j ^ 2 * w ^ 2 * nu * 172 -
+                  j ^ 2 * w ^ 2 * nu ^ 2 * 46 -
+                j ^ 3 * 60 +
+              j ^ 3 * w ^ 2 * 92 -
+            j ^ 3 * w ^ 2 * nu * 100 +
+          j ^ 3 * w ^ 2 * nu ^ 2 * 24 +
+        j ^ 4 * 56 -
+      j ^ 4 * w ^ 2 * 8
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zk.lean:246:70: error: unsolved goals
+nu j w : ℝ
+hnu : nu ≠ 0
+hj : j ≠ 0
+⊢ -(w * 12) + w * j * 80 - w * j * nu * 56 - w * j ^ 2 * 160 + w * j ^ 2 * nu * 84 + w * j ^ 3 * 56 -
+                            w * j ^ 3 * nu * 16 +
+                          w * nu * 6 +
+                        w ^ 3 * 48 -
+                      w ^ 3 * j * 60 +
+                    w ^ 3 * j * nu * 112 -
+                  w ^ 3 * j * nu ^ 2 * 64 +
+                w ^ 3 * j * nu ^ 3 * 12 +
+              w ^ 3 * j ^ 2 * 4 -
+            w ^ 3 * j ^ 2 * nu * 4 -
+          w ^ 3 * nu * 84 +
+        w ^ 3 * nu ^ 2 * 48 -
+      w ^ 3 * nu ^ 3 * 9 =
+    -(w * j * 12) + w * j * nu * 6 + w * j ^ 2 * 80 - w * j ^ 2 * nu * 56 - w * j ^ 3 * 160 + w * j ^ 3 * nu * 84 +
+                            w * j ^ 4 * 56 -
+                          w * j ^ 4 * nu * 16 +
+                        w ^ 3 * j * 48 -
+                      w ^ 3 * j * nu * 84 +
+                    w ^ 3 * j * nu ^ 2 * 48 -
+                  w ^ 3 * j * nu ^ 3 * 9 -
+                w ^ 3 * j ^ 2 * 60 +
+              w ^ 3 * j ^ 2 * nu * 112 -
+            w ^ 3 * j ^ 2 * nu ^ 2 * 64 +
+          w ^ 3 * j ^ 2 * nu ^ 3 * 12 +
+        w ^ 3 * j ^ 3 * 4 -
+      w ^ 3 * j ^ 3 * nu * 4
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zk.lean:254:69: error: unsolved goals
+w nu j : ℝ
+hnu : nu ≠ 0
+hj : j ≠ 0
+⊢ ⋯ + ⋯ + ⋯ * 3328 - ⋯ * w ^ 2 * 1152 + j ^ 4 * nu * w ^ 4 * 3072 - j ^ 4 * nu * w ^ 6 * 9216 -
+                                                                                              j ^ 4 * nu ^ 2 * w ^ 4 *
+                                                                                                1536 +
+                                                                                            j ^ 4 * nu ^ 2 * w ^ 6 *
+                                                                                              12288 -
+                                                                                          j ^ 4 * nu ^ 3 * w ^ 6 *
+                                                                                            9216 +
+                                                                                        j ^ 4 * nu ^ 4 * w ^ 6 * 3648 -
+                                                                                      j ^ 4 * nu ^ 5 * w ^ 6 * 576 +
+                                                                                    j ^ 4 * w ^ 2 * 1152 -
+                                                                                  j ^ 4 * w ^ 4 * 1536 +
+                                                                                j ^ 4 * w ^ 6 * 3072 -
+                                                                              j ^ 5 * 640 -
+                                                                            j ^ 5 * nu * w ^ 2 * 2176 -
+                                                                          j ^ 5 * nu * w ^ 4 * 4096 -
+                                                                        j ^ 5 * nu * w ^ 6 * 3072 +
+                                                                      j ^ 5 * nu ^ 2 * w ^ 2 * 560 +
+                                                                    j ^ 5 * nu ^ 2 * w ^ 4 * 1728 +
+                                                                  j ^ 5 * nu ^ 2 * w ^ 6 * 5376 +
+                                                                j ^ 5 * nu ^ 3 * w ^ 4 * 320 -
+                                                              j ^ 5 * nu ^ 3 * w ^ 6 * 5632 +
+                                                            j ^ 5 * nu ^ 4 * w ^ 6 * 3456 -
+                                                          j ^ 5 * nu ^ 5 * w ^ 6 * 1152 +
+                                                        j ^ 5 * nu ^ 6 * w ^ 6 * 160 +
+                                                      j ^ 5 * w ^ 2 * 2176 +
+                                                    j ^ 5 * w ^ 4 * 2048 +
+                                                  j ^ 5 * w ^ 6 * 1024 +
+                                                j ^ 6 * nu * w ^ 2 * 3072 -
+                                              j ^ 6 * nu * w ^ 4 * 12288 +
+                                            j ^ 6 * nu ^ 2 * w ^ 4 * 8448 -
+                                          j ^ 6 * nu ^ 3 * w ^ 4 * 2304 -
+                                        j ^ 6 * w ^ 2 * 3072 +
+                                      j ^ 6 * w ^ 4 * 6144 +
+                                    j ^ 7 * 2112 +
+                                  j ^ 7 * nu * w ^ 2 * 3840 -
+                                j ^ 7 * nu * w ^ 4 * 6144 -
+                              j ^ 7 * nu ^ 2 * w ^ 2 * 1280 +
+                            j ^ 7 * nu ^ 2 * w ^ 4 * 6144 -
+                          j ^ 7 * nu ^ 3 * w ^ 4 * 3072 +
+                        j ^ 7 * nu ^ 4 * w ^ 4 * 640 -
+                      j ^ 7 * w ^ 2 * 3840 +
+                    j ^ 7 * w ^ 4 * 3072 -
+                  j ^ 8 * nu * w ^ 2 * 3072 +
+                j ^ 8 * w ^ 2 * 3072 -
+              j ^ 9 * 2560 -
+            j ^ 9 * nu * w ^ 2 * 3072 +
+          j ^ 9 * nu ^ 2 * w ^ 2 * 1280 +
+        j ^ 9 * w ^ 2 * 3072 +
+      j ^ 11 * 1024 =
+    ⋯ - ⋯ + ⋯ * 8448 - ⋯ * w ^ 4 * 2304 - j ^ 5 * w ^ 2 * 3072 + j ^ 5 * w ^ 4 * 6144 + j ^ 6 * 2112 +
+                                                                                            j ^ 6 * nu * w ^ 2 * 3840 -
+                                                                                          j ^ 6 * nu * w ^ 4 * 6144 -
+                                                                                        j ^ 6 * nu ^ 2 * w ^ 2 * 1280 +
+                                                                                      j ^ 6 * nu ^ 2 * w ^ 4 * 6144 -
+                                                                                    j ^ 6 * nu ^ 3 * w ^ 4 * 3072 +
+                                                                                  j ^ 6 * nu ^ 4 * w ^ 4 * 640 -
+                                                                                j ^ 6 * w ^ 2 * 3840 +
+                                                                              j ^ 6 * w ^ 4 * 3072 -
+                                                                            j ^ 7 * nu * w ^ 2 * 3072 +
+                                                                          j ^ 7 * w ^ 2 * 3072 -
+                                                                        j ^ 8 * 2560 -
+                                                                      j ^ 8 * nu * w ^ 2 * 3072 +
+                                                                    j ^ 8 * nu ^ 2 * w ^ 2 * 1280 +
+                                                                  j ^ 8 * w ^ 2 * 3072 +
+                                                                j ^ 10 * 1024 -
+                                                              nu * w ^ 2 * 64 -
+                                                            nu * w ^ 4 * 640 -
+                                                          nu * w ^ 6 * 768 +
+                                                        nu ^ 2 * w ^ 2 * 16 +
+                                                      nu ^ 2 * w ^ 4 * 560 +
+                                                    nu ^ 2 * w ^ 6 * 1360 +
+                                                  nu ^ 2 * w ^ 8 * 320 -
+                                                nu ^ 3 * w ^ 4 * 240 -
+                                              nu ^ 3 * w ^ 6 * 1440 -
+                                            nu ^ 3 * w ^ 8 * 960 +
+                                          nu ^ 4 * w ^ 4 * 40 +
+                                        nu ^ 4 * w ^ 6 * 856 +
+                                      nu ^ 4 * w ^ 8 * 1280 +
+                                    nu ^ 4 * w ^ 10 * 64 -
+                                  nu ^ 5 * w ^ 6 * 264 -
+                                nu ^ 5 * w ^ 8 * 960 -
+                              nu ^ 5 * w ^ 10 * 192 +
+                            nu ^ 6 * w ^ 6 * 33 +
+                          nu ^ 6 * w ^ 8 * 420 +
+                        nu ^ 6 * w ^ 10 * 240 -
+                      nu ^ 7 * w ^ 8 * 100 -
+                    nu ^ 7 * w ^ 10 * 160 +
+                  nu ^ 8 * w ^ 8 * 10 +
+                nu ^ 8 * w ^ 10 * 60 -
+              nu ^ 9 * w ^ 10 * 12 +
+            nu ^ 10 * w ^ 10 +
+          w ^ 2 * 64 +
+        w ^ 4 * 320 +
+      w ^ 6 * 256
+scratch1135/cov/indep/MustFail1135zk.lean:263:34: error: Application type mismatch: The argument
+  hj
+has type
+  0 < j
+but is expected to have type
+  2 < ?m.31
+in the application
+  PF_pos w nu (nu - 2) hj
+scratch1135/cov/indep/MustFail1135zk.lean:279:2: error: ring failed, ring expressions not equal
+nu j w p : ℝ
+hnu : 2 < nu
+hj : 2 < j
+hw : w ≠ 0
+hj0 : 0 < j
+hn0 : nu ≠ 0
+hQ : ↑128 * (Cg (M3 (nu - 2) ↑p) w nu id 2 ↑j * Pr w nu (nu - 2) ↑j) = ↑p * (↑(PRm2 j nu w) + I * ↑(PIm2 j nu w))
+hN :
+  128 ^ 2 * (‖Cg (M3 (nu - 2) ↑p) w nu id 2 ↑j‖ ^ 2 * (j ^ 10 * evP (1 / nu) (nu / j) w famM2.Fs / 1024)) =
+    p ^ 2 *
+      ((j ^ 3 * nu ^ 1 * ev (1 / nu) (nu / j) w famM2.nR) ^ 2 + (j ^ 3 * nu ^ 1 * ev (1 / nu) (nu / j) w famM2.nI) ^ 2)
+⊢ j ^ 9 * ‖Cg (M3 (nu - 2) ↑p) w nu id 2 ↑j‖ ^ 2 * evP (1 / nu) (nu / j) w famM2.Fs * 16 -
+      j ^ 10 * ‖Cg (M3 (nu - 2) ↑p) w nu id 2 ↑j‖ ^ 2 * evP (1 / nu) (nu / j) w famM2.Fs * 16 =
+    0
+scratch1135/cov/indep/MustFail1135zk.lean:302:2: error: Type mismatch: After simplification, term
+  bound_of 1 hj0 hE
+    (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 16)) (Eq.refl false))
+    (Mathlib.Meta.NormNum.isRat_le_true
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)))
+      (Mathlib.Meta.NormNum.IsNNRat.to_isRat
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 56383)))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 100000))))
+            (Eq.refl (Nat.mul 56383 1)) (Eq.refl 100000))))
+      (Eq.refl true))
+    (LT.lt.le hn0) hsq hcov
+ has type
+  ‖Cg (M3 (↑nu - 2) ↑p) ω (↑nu) id 2 ↑↑j‖ ≤ 56383 / 100000 * |p| * ↑nu / ↑j ^ 2
+but is expected to have type
+  ‖Cg (M3 (↑nu - 2) ↑p) ω (↑nu) id 2 ↑↑j‖ ≤ 47 / 100 * |p| * ↑nu / ↑j ^ 2
+scratch1135/cov/indep/MustFail1135zk.lean:308:4: error: Type mismatch
+  famM0_row0
+has type
+  rowOk famM0 12 (38221 / 10000) (38222 / 10000) 0 = true
+but is expected to have type
+  rowOk famM0 8 (38221 / 10000) (38222 / 10000) 0 = true
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zk.lean:312:78: error: unsolved goals
+nu : ℝ
+p : ℂ
+⊢ I * p * (-1 / 2) = I * p * (1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zk.lean:323:73: error: unsolved goals
+w nu : ℝ
+p J : ℂ
+hF : (M3 (nu - 2) p).F2 nu 0 = -(I * p) / 2
+⊢ far w nu (-I) (-I) p J * 2 + near w nu 1 (-2 + nu) 1 (-I) p (-I) J + far w nu (-I) p (-I) J +
+          near w nu (-2 + nu) 1 1 p (-I) (-I) J +
+        far w nu p (-I) (-I) J +
+      single w nu 1 1 1 (I * p * (-1 / 2)) (-I) J =
+    far w nu (-I) (-I) p J * 2 + near w nu 1 (-2 + nu) 1 (-I) p (-I) J + far w nu (-I) p (-I) J +
+          near w nu (-2 + nu) 1 1 p (-I) (-I) J +
+        far w nu p (-I) (-I) J +
+      single w nu 1 1 1 (I * p * (1 / 2)) (-I) J
+scratch1135/cov/indep/MustFail1135zk.lean:341:2: error: ring failed, ring expressions not equal
+w nu : ℝ
+p : ℂ
+j : ℝ
+hj : 2 < j
+hnu : 2 < nu
+hw : w ≠ 0
+J N W : ℂ
+⊢ -(I * p * J * W * 80) - I * p * J * W * N * 32 + I * p * J * W ^ 3 * 6 + I * p * J * W ^ 3 * N * 26 -
+                              I * p * J * W ^ 3 * N ^ 2 * 10 +
+                            I * p * J * W ^ 3 * N ^ 3 * 2 +
+                          I * p * J ^ 2 * W * 160 +
+                        I * p * J ^ 2 * W * N * 8 -
+                      I * p * J ^ 2 * W ^ 3 * 10 -
+                    I * p * J ^ 2 * W ^ 3 * N * 2 +
+                  I * p * J ^ 2 * W ^ 3 * N ^ 2 * 6 -
+                I * p * J ^ 2 * W ^ 3 * N ^ 3 * 2 -
+              I * p * J ^ 3 * W * 56 +
+            I * p * J ^ 3 * W * N * 24 +
+          I * p * W * 12 -
+        I * p * W ^ 3 * 12 -
+      I * p * W ^ 3 * N * 6 =
+    0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zk.lean:359:98: error: unsolved goals
+j nu w : ℝ
+⊢ ↑j * 4 - ↑j * ↑nu * ↑w ^ 2 * 28 + ↑j * ↑nu ^ 2 * ↑w ^ 2 * 7 - ↑j * ↑w ^ 2 * 17 - ↑j ^ 2 * 60 +
+                          ↑j ^ 2 * ↑nu * ↑w ^ 2 * 4 -
+                        ↑j ^ 2 * ↑nu ^ 2 * ↑w ^ 2 * 3 +
+                      ↑j ^ 2 * ↑w ^ 2 * 23 +
+                    ↑j ^ 3 * 56 +
+                  ↑j ^ 3 * ↑nu * ↑w ^ 2 * 16 -
+                ↑j ^ 3 * ↑nu ^ 2 * ↑w ^ 2 * 4 -
+              ↑j ^ 3 * ↑w ^ 2 * 20 +
+            ↑nu * ↑w ^ 2 * 2 -
+          ↑nu * ↑w ^ 4 +
+        ↑w ^ 2 * 11 -
+      ↑w ^ 4 =
+    ↑(PIm0 j nu w)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zk.lean:365:98: error: unsolved goals
+j nu w : ℝ
+⊢ -(↑j * ↑nu * ↑w * 16) + ↑j * ↑nu * ↑w ^ 3 * 13 - ↑j * ↑nu ^ 2 * ↑w ^ 3 * 5 + ↑j * ↑nu ^ 3 * ↑w ^ 3 - ↑j * ↑w * 40 +
+                            ↑j * ↑w ^ 3 * 3 +
+                          ↑j ^ 2 * ↑nu * ↑w * 4 -
+                        ↑j ^ 2 * ↑nu * ↑w ^ 3 +
+                      ↑j ^ 2 * ↑nu ^ 2 * ↑w ^ 3 * 3 -
+                    ↑j ^ 2 * ↑nu ^ 3 * ↑w ^ 3 +
+                  ↑j ^ 2 * ↑w * 80 -
+                ↑j ^ 2 * ↑w ^ 3 * 5 +
+              ↑j ^ 3 * ↑nu * ↑w * 12 -
+            ↑j ^ 3 * ↑w * 28 -
+          ↑nu * ↑w ^ 3 * 3 +
+        ↑w * 6 -
+      ↑w ^ 3 * 6 =
+    ↑(PRm0 j nu w)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zk.lean:372:70: error: unsolved goals
+nu j w : ℝ
+hnu : nu ≠ 0
+hj : j ≠ 0
+⊢ j * 4 - j * w ^ 2 * 17 - j * w ^ 2 * nu * 28 + j * w ^ 2 * nu ^ 2 * 7 - j ^ 2 * 60 + j ^ 2 * w ^ 2 * 23 +
+                        j ^ 2 * w ^ 2 * nu * 4 -
+                      j ^ 2 * w ^ 2 * nu ^ 2 * 3 +
+                    j ^ 3 * 56 -
+                  j ^ 3 * w ^ 2 * 20 +
+                j ^ 3 * w ^ 2 * nu * 16 -
+              j ^ 3 * w ^ 2 * nu ^ 2 * 4 +
+            w ^ 2 * 11 +
+          w ^ 2 * nu * 2 -
+        w ^ 4 -
+      w ^ 4 * nu =
+    j * w ^ 2 * 11 + j * w ^ 2 * nu * 2 - j * w ^ 4 - j * w ^ 4 * nu + j ^ 2 * 4 - j ^ 2 * w ^ 2 * 17 -
+                        j ^ 2 * w ^ 2 * nu * 28 +
+                      j ^ 2 * w ^ 2 * nu ^ 2 * 7 -
+                    j ^ 3 * 60 +
+                  j ^ 3 * w ^ 2 * 23 +
+                j ^ 3 * w ^ 2 * nu * 4 -
+              j ^ 3 * w ^ 2 * nu ^ 2 * 3 +
+            j ^ 4 * 56 -
+          j ^ 4 * w ^ 2 * 20 +
+        j ^ 4 * w ^ 2 * nu * 16 -
+      j ^ 4 * w ^ 2 * nu ^ 2 * 4
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zk.lean:380:70: error: unsolved goals
+nu j w : ℝ
+hnu : nu ≠ 0
+hj : j ≠ 0
+⊢ w * 6 - w * j * 40 - w * j * nu * 16 + w * j ^ 2 * 80 + w * j ^ 2 * nu * 4 - w * j ^ 3 * 28 + w * j ^ 3 * nu * 12 -
+                        w ^ 3 * 6 +
+                      w ^ 3 * j * 3 +
+                    w ^ 3 * j * nu * 13 -
+                  w ^ 3 * j * nu ^ 2 * 5 +
+                w ^ 3 * j * nu ^ 3 -
+              w ^ 3 * j ^ 2 * 5 -
+            w ^ 3 * j ^ 2 * nu +
+          w ^ 3 * j ^ 2 * nu ^ 2 * 3 -
+        w ^ 3 * j ^ 2 * nu ^ 3 -
+      w ^ 3 * nu * 3 =
+    w * j * 6 - w * j ^ 2 * 40 - w * j ^ 2 * nu * 16 + w * j ^ 3 * 80 + w * j ^ 3 * nu * 4 - w * j ^ 4 * 28 +
+                          w * j ^ 4 * nu * 12 -
+                        w ^ 3 * j * 6 -
+                      w ^ 3 * j * nu * 3 +
+                    w ^ 3 * j ^ 2 * 3 +
+                  w ^ 3 * j ^ 2 * nu * 13 -
+                w ^ 3 * j ^ 2 * nu ^ 2 * 5 +
+              w ^ 3 * j ^ 2 * nu ^ 3 -
+            w ^ 3 * j ^ 3 * 5 -
+          w ^ 3 * j ^ 3 * nu +
+        w ^ 3 * j ^ 3 * nu ^ 2 * 3 -
+      w ^ 3 * j ^ 3 * nu ^ 3
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zk.lean:388:62: error: unsolved goals
+w nu j : ℝ
+hnu : nu ≠ 0
+hj : j ≠ 0
+⊢ ⋯ + ⋯ - ⋯ * 24 - ⋯ * w ^ 8 * 12 + j ^ 2 * w ^ 4 * 72 + j ^ 2 * w ^ 6 * 24 + j ^ 3 * 64 + j ^ 3 * nu ^ 2 * w ^ 2 * 80 +
+                                                                                          j ^ 3 * nu ^ 2 * w ^ 4 * 104 -
+                                                                                        j ^ 3 * nu ^ 2 * w ^ 6 * 44 +
+                                                                                      j ^ 3 * nu ^ 2 * w ^ 8 * 8 +
+                                                                                    j ^ 3 * nu ^ 4 * w ^ 4 * 16 +
+                                                                                  j ^ 3 * nu ^ 4 * w ^ 6 * 72 +
+                                                                                j ^ 3 * nu ^ 4 * w ^ 8 * 12 -
+                                                                              j ^ 3 * w ^ 2 * 80 +
+                                                                            j ^ 3 * w ^ 4 * 20 +
+                                                                          j ^ 3 * w ^ 6 * 52 -
+                                                                        j ^ 4 * nu ^ 2 * w ^ 2 * 288 +
+                                                                      j ^ 4 * nu ^ 2 * w ^ 4 * 192 +
+                                                                    j ^ 4 * nu ^ 2 * w ^ 6 * 48 -
+                                                                  j ^ 4 * nu ^ 4 * w ^ 4 * 96 -
+                                                                j ^ 4 * nu ^ 4 * w ^ 6 * 96 +
+                                                              j ^ 4 * w ^ 2 * 288 -
+                                                            j ^ 4 * w ^ 4 * 96 +
+                                                          j ^ 4 * w ^ 6 * 48 -
+                                                        j ^ 5 * 640 +
+                                                      j ^ 5 * nu ^ 2 * w ^ 2 * 16 -
+                                                    j ^ 5 * nu ^ 2 * w ^ 4 * 336 +
+                                                  j ^ 5 * nu ^ 2 * w ^ 6 * 96 +
+                                                j ^ 5 * nu ^ 4 * w ^ 4 * 208 +
+                                              j ^ 5 * nu ^ 4 * w ^ 6 * 48 +
+                                            j ^ 5 * w ^ 2 * 544 +
+                                          j ^ 5 * w ^ 4 * 128 +
+                                        j ^ 5 * w ^ 6 * 16 +
+                                      j ^ 6 * nu ^ 2 * w ^ 2 * 768 -
+                                    j ^ 6 * nu ^ 2 * w ^ 4 * 192 -
+                                  j ^ 6 * nu ^ 4 * w ^ 4 * 192 -
+                                j ^ 6 * w ^ 2 * 768 +
+                              j ^ 6 * w ^ 4 * 384 +
+                            j ^ 7 * 2112 -
+                          j ^ 7 * nu ^ 2 * w ^ 2 * 320 +
+                        j ^ 7 * nu ^ 2 * w ^ 4 * 384 +
+                      j ^ 7 * nu ^ 4 * w ^ 4 * 64 -
+                    j ^ 7 * w ^ 2 * 960 +
+                  j ^ 7 * w ^ 4 * 192 -
+                j ^ 8 * nu ^ 2 * w ^ 2 * 768 +
+              j ^ 8 * w ^ 2 * 768 -
+            j ^ 9 * 2560 +
+          j ^ 9 * nu ^ 2 * w ^ 2 * 512 +
+        j ^ 9 * w ^ 2 * 768 +
+      j ^ 11 * 1024 =
+    ⋯ + ⋯ + ⋯ * 16 + ⋯ * w ^ 6 * 72 + j ^ 2 * nu ^ 4 * w ^ 8 * 12 - j ^ 2 * w ^ 2 * 80 + j ^ 2 * w ^ 4 * 20 +
+                                                                                            j ^ 2 * w ^ 6 * 52 -
+                                                                                          j ^ 3 * nu ^ 2 * w ^ 2 * 288 +
+                                                                                        j ^ 3 * nu ^ 2 * w ^ 4 * 192 +
+                                                                                      j ^ 3 * nu ^ 2 * w ^ 6 * 48 -
+                                                                                    j ^ 3 * nu ^ 4 * w ^ 4 * 96 -
+                                                                                  j ^ 3 * nu ^ 4 * w ^ 6 * 96 +
+                                                                                j ^ 3 * w ^ 2 * 288 -
+                                                                              j ^ 3 * w ^ 4 * 96 +
+                                                                            j ^ 3 * w ^ 6 * 48 -
+                                                                          j ^ 4 * 640 +
+                                                                        j ^ 4 * nu ^ 2 * w ^ 2 * 16 -
+                                                                      j ^ 4 * nu ^ 2 * w ^ 4 * 336 +
+                                                                    j ^ 4 * nu ^ 2 * w ^ 6 * 96 +
+                                                                  j ^ 4 * nu ^ 4 * w ^ 4 * 208 +
+                                                                j ^ 4 * nu ^ 4 * w ^ 6 * 48 +
+                                                              j ^ 4 * w ^ 2 * 544 +
+                                                            j ^ 4 * w ^ 4 * 128 +
+                                                          j ^ 4 * w ^ 6 * 16 +
+                                                        j ^ 5 * nu ^ 2 * w ^ 2 * 768 -
+                                                      j ^ 5 * nu ^ 2 * w ^ 4 * 192 -
+                                                    j ^ 5 * nu ^ 4 * w ^ 4 * 192 -
+                                                  j ^ 5 * w ^ 2 * 768 +
+                                                j ^ 5 * w ^ 4 * 384 +
+                                              j ^ 6 * 2112 -
+                                            j ^ 6 * nu ^ 2 * w ^ 2 * 320 +
+                                          j ^ 6 * nu ^ 2 * w ^ 4 * 384 +
+                                        j ^ 6 * nu ^ 4 * w ^ 4 * 64 -
+                                      j ^ 6 * w ^ 2 * 960 +
+                                    j ^ 6 * w ^ 4 * 192 -
+                                  j ^ 7 * nu ^ 2 * w ^ 2 * 768 +
+                                j ^ 7 * w ^ 2 * 768 -
+                              j ^ 8 * 2560 +
+                            j ^ 8 * nu ^ 2 * w ^ 2 * 512 +
+                          j ^ 8 * w ^ 2 * 768 +
+                        j ^ 10 * 1024 +
+                      nu ^ 2 * w ^ 4 * 20 +
+                    nu ^ 2 * w ^ 6 * 25 +
+                  nu ^ 2 * w ^ 8 * 5 +
+                nu ^ 4 * w ^ 6 * 4 +
+              nu ^ 4 * w ^ 8 * 5 +
+            nu ^ 4 * w ^ 10 +
+          w ^ 2 * 16 +
+        w ^ 4 * 20 +
+      w ^ 6 * 4
+scratch1135/cov/indep/MustFail1135zk.lean:397:27: error: Application type mismatch: The argument
+  hj
+has type
+  0 < j
+but is expected to have type
+  2 < ?m.27
+in the application
+  PF_pos w nu 1 hj
+scratch1135/cov/indep/MustFail1135zk.lean:413:2: error: ring failed, ring expressions not equal
+nu j w p : ℝ
+hnu : 2 < nu
+hj : 2 < j
+hw : w ≠ 0
+hj0 : 0 < j
+hn0 : nu ≠ 0
+hQ : ↑64 * (Cg (M3 (nu - 2) ↑p) w nu id 0 ↑j * Pr w nu 1 ↑j) = ↑p * (↑(PRm0 j nu w) + I * ↑(PIm0 j nu w))
+hN :
+  64 ^ 2 * (‖Cg (M3 (nu - 2) ↑p) w nu id 0 ↑j‖ ^ 2 * (j ^ 10 * evP (1 / nu) (nu / j) w famM0.Fs / 1024)) =
+    p ^ 2 *
+      ((j ^ 3 * nu ^ 2 * ev (1 / nu) (nu / j) w famM0.nR) ^ 2 + (j ^ 3 * nu ^ 2 * ev (1 / nu) (nu / j) w famM0.nI) ^ 2)
+⊢ j ^ 9 * ‖Cg (M3 (nu - 2) ↑p) w nu id 0 ↑j‖ ^ 2 * evP (1 / nu) (nu / j) w famM0.Fs * 4 -
+      j ^ 10 * ‖Cg (M3 (nu - 2) ↑p) w nu id 0 ↑j‖ ^ 2 * evP (1 / nu) (nu / j) w famM0.Fs * 4 =
+    0
+scratch1135/cov/indep/MustFail1135zk.lean:436:65: error: Application type mismatch: The argument
+  hcov
+has type
+  ev (1 / ↑nu) (↑nu / ↑j) ω famM0.nR ^ 2 + ev (1 / ↑nu) (↑nu / ↑j) ω famM0.nI ^ 2 ≤
+    4 * (92291 / 100000) ^ 2 * evP (1 / ↑nu) (↑nu / ↑j) ω famM0.Fs
+but is expected to have type
+  ev (1 / ↑nu) (↑nu / ↑j) ω famM0.nR ^ 2 + ev (1 / ↑nu) (↑nu / ↑j) ω famM0.nI ^ 2 ≤
+    4 * (9 / 10) ^ 2 * evP (1 / ↑nu) (↑nu / ↑j) ω famM0.Fs
+in the application
+  bound_of 2 hj0 hE ?m.333 ?m.334 (LT.lt.le hn0) hsq hcov
+scratch1135/cov/indep/MustFail1135zk.lean:445:4: error: Type mismatch: After simplification, term
+  C_m0_le nu j p hnu hjn
+ has type
+  ‖Cg (M3 (↑nu - 2) ↑p) ω (↑nu) id 0 ↑j‖ ≤ 92291 / 100000 * |p| * ↑nu ^ 2 / ↑j ^ 2
+but is expected to have type
+  ‖Cg (M3 (↑nu - 2) ↑p) ω (↑nu) id 0 ↑j‖ ≤ 9 / 10 * |p| * ↑nu ^ 2 / ↑j ^ 2
+scratch1135/cov/indep/MustFail1135zk.lean:450:2: error: Type mismatch
+  Route3W.tail_split_minus_W nu j p hnu hj hjn (hC_minus_all nu j p hnu hjn)
+has type
+  ‖dR (M3 (↑nu - 2) ↑p) ω (↑nu) j‖ ≤ 284492 / 10000 * |p| * ↑nu / ↑j ^ 2
+but is expected to have type
+  ‖dR (M3 (↑nu - 2) ↑p) ω (↑nu) j‖ ≤ 284492 / 10000 * p * ↑nu / ↑j ^ 2
+DECL DSS.Route3SupCtl.wrong_box_m0_bad 146
+DECL DSS.Route3SupCtl.wrong_box_m2_bad 143
+DECL DSS.Route3SupCtl.wrong_box_p1_bad 158
+DECL DSS.Route3SupCtl.wrong_box_p2_bad 155
+DECL DSS.Route3SupCtl.wrong_box_z0_bad 152
+DECL DSS.Route3SupCtl.wrong_box_z1_bad 149
+DECL DSS.Route3SupCtl.wrong_cover_false_of_row 134
+DECL DSS.Route3SupG.wrong_PF_pos 91
+DECL DSS.Route3SupG.wrong_bound_of 111
+DECL DSS.Route3SupG.wrong_cover_of_rows 22
+DECL DSS.Route3SupG.wrong_far_mul 51
+DECL DSS.Route3SupG.wrong_near_mul 31
+DECL DSS.Route3SupG.wrong_norm_id 101
+DECL DSS.Route3SupG.wrong_single_mul 61
+DECL DSS.Route3SupG.wrong_sq_norm_Pr 78
+DECL DSS.Route3SupMinus.wrong_C_m0_le 415
+DECL DSS.Route3SupMinus.wrong_C_m2_le 281
+DECL DSS.Route3SupMinus.wrong_Cg_m0 319
+DECL DSS.Route3SupMinus.wrong_Cg_m2 185
+DECL DSS.Route3SupMinus.wrong_Cg_mul_m0 329
+DECL DSS.Route3SupMinus.wrong_Cg_mul_m2 193
+DECL DSS.Route3SupMinus.wrong_F2_m0 311
+DECL DSS.Route3SupMinus.wrong_F2_m2 179
+DECL DSS.Route3SupMinus.wrong_PIm0_cast 364
+DECL DSS.Route3SupMinus.wrong_PIm0_scale 378
+DECL DSS.Route3SupMinus.wrong_PIm2_cast 230
+DECL DSS.Route3SupMinus.wrong_PIm2_scale 244
+DECL DSS.Route3SupMinus.wrong_PRm0_cast 358
+DECL DSS.Route3SupMinus.wrong_PRm0_scale 370
+DECL DSS.Route3SupMinus.wrong_PRm2_cast 224
+DECL DSS.Route3SupMinus.wrong_PRm2_scale 236
+DECL DSS.Route3SupMinus.wrong_evP_pos_m0 394
+DECL DSS.Route3SupMinus.wrong_evP_pos_m2 260
+DECL DSS.Route3SupMinus.wrong_famM0_cover 304
+DECL DSS.Route3SupMinus.wrong_famM2_cover 170
+DECL DSS.Route3SupMinus.wrong_hC_minus_all 438
+DECL DSS.Route3SupMinus.wrong_norm_C_sq_m0 401
+DECL DSS.Route3SupMinus.wrong_norm_C_sq_m2 267
+DECL DSS.Route3SupMinus.wrong_prod_scale_m0 386
+DECL DSS.Route3SupMinus.wrong_prod_scale_m2 252
+DECL DSS.Route3SupMinus.wrong_tail_split_minus_WC 447

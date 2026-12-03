@@ -1,0 +1,522 @@
+scratch1135/cov/indep/MustFail1135w.lean:26:44: error: unsolved goals
+w : ℝ
+⊢ False
+scratch1135/cov/indep/MustFail1135w.lean:31:2: error: Type mismatch: After simplification, term
+  DarbouxSigmaB.t_prod_le_k w hw hk hkl hln
+ has type
+  t w l * t w (n - l) ≤ t w k * t w (n - k)
+but is expected to have type
+  t w k * t w (n - k) ≤ t w l * t w (n - l)
+scratch1135/cov/indep/MustFail1135w.lean:36:2: error: Type mismatch: After simplification, term
+  DarbouxSigmaB.lapse w hw n
+ has type
+  ∑ x ∈ range (n + 1), t w x * t w (n - x) ≤ (2 + t w 1) * t w n
+but is expected to have type
+  ∑ i ∈ range (n + 1), t w i * t w (n - i) ≤ (1 + t w 1) * t w n
+scratch1135/cov/indep/MustFail1135w.lean:41:2: error: Type mismatch: After simplification, term
+  DarbouxSigmaB.t_le_ratio w hj hk
+ has type
+  t w (j - k) ≤ t w (j + 1) * ((1 / ↑j) ^ (k + 1) * iv (1 / ↑j) k)
+but is expected to have type
+  t w (j - k) ≤ t w (j + 1) * ((1 / ↑j) ^ (k + 2) * iv (1 / ↑j) k)
+scratch1135/cov/indep/MustFail1135w.lean:44:66: error: linarith failed to find a contradiction
+w : ℝ
+a✝ : 0 ≤ 3 * (2 + t w 1) / 8
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135w.lean:49:17: error: Application type mismatch: The argument
+  hx1
+has type
+  x ≤ 10
+but is expected to have type
+  x ≤ 1 / 10
+in the application
+  invk_le x hx0 hx1
+scratch1135/cov/indep/MustFail1135w.lean:57:2: error: `gcongr` did not make progress.
+
+w : ℝ
+i l : ℕ
+L B1 B2 : ℝ
+hL : 0 ≤ L
+h1 : t w (i - 1) ≤ B1
+h2 : t w l ≤ B2
+hg : 0 < gam (t w 1)
+hB1 : 0 ≤ B1
+ht : 0 < t w l
+⊢ gam (t w 1) * t w (i - 1) / ↑i * (L * t w l) ≤ gam (t w 1) * B1 / ↑i * (L * B2) / 2
+scratch1135/cov/indep/MustFail1135w.lean:146:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  t w (j + 1) * ((1 / ↑j) ^ 3 * PA Om (t w 1) (t w 2) (t w 3) (1 / ↑j))
+in the target expression
+  gam (t w 1) * t w (3 - 1) / ↑3 * ((2 * ↑(j - 3) + 1 + Om) * t w (j - 3)) +
+      (gam (t w 1) * t w (j - 2 - 1) / ↑(j - 2) * ((2 * ↑(j - (j - 2)) + 1 + Om) * t w (j - (j - 2))) +
+        (gam (t w 1) * t w (j - 1 - 1) / ↑(j - 1) * ((2 * ↑(j - (j - 1)) + 1 + Om) * t w (j - (j - 1))) +
+          (gam (t w 1) * t w (j - 1) / ↑j * ((2 * ↑(j - j) + 1 + Om) * t w (j - j)) +
+            ∑ x ∈ Icc 4 (j - 3), gam (t w 1) * t w (x - 1) / ↑x * ((2 * ↑(j - x) + 1 + Om) * t w (j - x))))) ≤
+    t w (j + 1) * ((1 / ↑j) ^ 30 * PA Om (t w 1) (t w 2) (t w 3) (1 / ↑j))
+
+w : ℝ
+hw : w ^ 2 ≤ 20
+Om : ℝ
+hOm : 0 ≤ Om
+j : ℕ
+hj : 10 ≤ j
+hj1 : 1 ≤ j
+hJ : 10 ≤ ↑j
+hJ0 : ↑j ≠ 0
+hx0 : 0 ≤ 1 / ↑j
+hx1 : 1 / ↑j ≤ 1 / 10
+hg : 0 < gam (t w 1)
+i4 : 0 < iv (1 / ↑j) 4
+hT : 0 < t w (j + 1)
+ht3 : 0 < t w 3
+f : ℕ → ℝ := fun i => gam (t w 1) * t w (i - 1) / ↑i * ((2 * ↑(j - i) + 1 + Om) * t w (j - i))
+hf : f = fun i => gam (t w 1) * t w (i - 1) / ↑i * ((2 * ↑(j - i) + 1 + Om) * t w (j - i))
+hL : ∀ (n : ℕ), 0 ≤ 2 * ↑n + 1 + Om
+hsplit : Icc 3 j = insert 3 (insert (j - 2) (insert (j - 1) (insert j (Icc 4 (j - 3)))))
+e :
+  t w (j + 1) * ((1 / ↑j) ^ 3 * PA Om (t w 1) (t w 2) (t w 3) (1 / ↑j)) =
+    t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) / 3 * t w 2 * (2 - 5 * (1 / ↑j) + Om * (1 / ↑j)) * iv (1 / ↑j) 3)) +
+            t w (j + 1) *
+              ((1 / ↑j) ^ 3 * (gam (t w 1) / 4 * (2 + Om * (1 / ↑j)) * (1 - 6 * (1 / ↑j)) * t w 3 * iv (1 / ↑j) 4)) +
+          t w (j + 1) *
+            ((1 / ↑j) ^ 3 *
+              (gam (t w 1) * (5 + Om) * t w 2 * (1 / ↑j * (1 / ↑j) / (1 - 2 * (1 / ↑j))) * iv (1 / ↑j) 3)) +
+        t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) * (3 + Om) * t w 1 * (1 / ↑j / (1 - 1 / ↑j)) * iv (1 / ↑j) 2)) +
+      t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) * (1 + Om) * iv (1 / ↑j) 1))
+b1 :
+  gam (t w 1) * t w (3 - 1) / ↑3 * ((2 * ↑(j - 3) + 1 + Om) * t w (j - 3)) ≤
+    t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) / 3 * t w 2 * (2 - 5 * (1 / ↑j) + Om * (1 / ↑j)) * iv (1 / ↑j) 3))
+b2 :
+  gam (t w 1) * t w (j - 2 - 1) / ↑(j - 2) * ((2 * ↑(j - (j - 2)) + 1 + Om) * t w (j - (j - 2))) ≤
+    t w (j + 1) *
+      ((1 / ↑j) ^ 3 * (gam (t w 1) * (5 + Om) * t w 2 * (1 / ↑j * (1 / ↑j) / (1 - 2 * (1 / ↑j))) * iv (1 / ↑j) 3))
+b3 :
+  gam (t w 1) * t w (j - 1 - 1) / ↑(j - 1) * ((2 * ↑(j - (j - 1)) + 1 + Om) * t w (j - (j - 1))) ≤
+    t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) * (3 + Om) * t w 1 * (1 / ↑j / (1 - 1 / ↑j)) * iv (1 / ↑j) 2))
+b4 :
+  gam (t w 1) * t w (j - 1) / ↑j * ((2 * ↑(j - j) + 1 + Om) * t w (j - j)) ≤
+    t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) * (1 + Om) * iv (1 / ↑j) 1))
+b5 :
+  ∑ i ∈ Icc 4 (j - 3), gam (t w 1) * t w (i - 1) / ↑i * ((2 * ↑(j - i) + 1 + Om) * t w (j - i)) ≤
+    t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) / 4 * (2 + Om * (1 / ↑j)) * (1 - 6 * (1 / ↑j)) * t w 3 * iv (1 / ↑j) 4))
+⊢ gam (t w 1) * t w (3 - 1) / ↑3 * ((2 * ↑(j - 3) + 1 + Om) * t w (j - 3)) +
+      (gam (t w 1) * t w (j - 2 - 1) / ↑(j - 2) * ((2 * ↑(j - (j - 2)) + 1 + Om) * t w (j - (j - 2))) +
+        (gam (t w 1) * t w (j - 1 - 1) / ↑(j - 1) * ((2 * ↑(j - (j - 1)) + 1 + Om) * t w (j - (j - 1))) +
+          (gam (t w 1) * t w (j - 1) / ↑j * ((2 * ↑(j - j) + 1 + Om) * t w (j - j)) +
+            ∑ x ∈ Icc 4 (j - 3), gam (t w 1) * t w (x - 1) / ↑x * ((2 * ↑(j - x) + 1 + Om) * t w (j - x))))) ≤
+    t w (j + 1) * ((1 / ↑j) ^ 30 * PA Om (t w 1) (t w 2) (t w 3) (1 / ↑j))
+scratch1135/cov/indep/MustFail1135w.lean:155:2: error: `gcongr` did not make progress.
+
+w : ℝ
+i l : ℕ
+B1 B2 : ℝ
+h1 : t w (i - 1) ≤ B1
+h2 : t w l ≤ B2
+hg : 0 < gam (t w 1)
+hB1 : 0 ≤ B1
+ht : 0 < t w l
+⊢ gam (t w 1) * t w (i - 1) / ↑i * t w l ≤ gam (t w 1) * B1 / ↑i * B2 / 4
+scratch1135/cov/indep/MustFail1135w.lean:223:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  t w (j + 1) * ((1 / ↑j) ^ 3 * PB (t w 1) (t w 2) (t w 3) (1 / ↑j))
+in the target expression
+  gam (t w 1) * t w (3 - 1) / ↑3 * t w (j + 1 - 3) +
+      (gam (t w 1) * t w (j - 1 - 1) / ↑(j - 1) * t w (j + 1 - (j - 1)) +
+        (gam (t w 1) * t w (j - 1) / ↑j * t w (j + 1 - j) +
+          ∑ x ∈ Icc 4 (j - 2), gam (t w 1) * t w (x - 1) / ↑x * t w (j + 1 - x))) ≤
+    t w (j + 1) * ((1 / ↑j) ^ 30 * PB (t w 1) (t w 2) (t w 3) (1 / ↑j))
+
+w : ℝ
+hw : w ^ 2 ≤ 20
+j : ℕ
+hj : 10 ≤ j
+hj1 : 1 ≤ j
+hJ : 10 ≤ ↑j
+hJ0 : ↑j ≠ 0
+hx0 : 0 ≤ 1 / ↑j
+hx1 : 1 / ↑j ≤ 1 / 10
+hg : 0 < gam (t w 1)
+i3 : 0 < iv (1 / ↑j) 3
+hT : 0 < t w (j + 1)
+ht3 : 0 < t w 3
+f : ℕ → ℝ := fun i => gam (t w 1) * t w (i - 1) / ↑i * t w (j + 1 - i)
+hf : f = fun i => gam (t w 1) * t w (i - 1) / ↑i * t w (j + 1 - i)
+hsplit : Icc 3 j = insert 3 (insert (j - 1) (insert j (Icc 4 (j - 2))))
+e :
+  t w (j + 1) * ((1 / ↑j) ^ 3 * PB (t w 1) (t w 2) (t w 3) (1 / ↑j)) =
+    t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) / 3 * t w 2 * iv (1 / ↑j) 2)) +
+          t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) / 4 * t w 3 * (1 - 5 * (1 / ↑j)) * iv (1 / ↑j) 3)) +
+        t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) * t w 2 * (1 / ↑j / (1 - 1 / ↑j)) * iv (1 / ↑j) 2)) +
+      t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) * t w 1 * iv (1 / ↑j) 1))
+b1 :
+  gam (t w 1) * t w (3 - 1) / ↑3 * t w (j + 1 - 3) ≤
+    t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) / 3 * t w 2 * iv (1 / ↑j) 2))
+b2 :
+  gam (t w 1) * t w (j - 1 - 1) / ↑(j - 1) * t w (j + 1 - (j - 1)) ≤
+    t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) * t w 2 * (1 / ↑j / (1 - 1 / ↑j)) * iv (1 / ↑j) 2))
+b3 :
+  gam (t w 1) * t w (j - 1) / ↑j * t w (j + 1 - j) ≤
+    t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) * t w 1 * iv (1 / ↑j) 1))
+b4 :
+  ∑ i ∈ Icc 4 (j - 2), gam (t w 1) * t w (i - 1) / ↑i * t w (j + 1 - i) ≤
+    t w (j + 1) * ((1 / ↑j) ^ 3 * (gam (t w 1) / 4 * t w 3 * (1 - 5 * (1 / ↑j)) * iv (1 / ↑j) 3))
+⊢ gam (t w 1) * t w (3 - 1) / ↑3 * t w (j + 1 - 3) +
+      (gam (t w 1) * t w (j - 1 - 1) / ↑(j - 1) * t w (j + 1 - (j - 1)) +
+        (gam (t w 1) * t w (j - 1) / ↑j * t w (j + 1 - j) +
+          ∑ x ∈ Icc 4 (j - 2), gam (t w 1) * t w (x - 1) / ↑x * t w (j + 1 - x))) ≤
+    t w (j + 1) * ((1 / ↑j) ^ 30 * PB (t w 1) (t w 2) (t w 3) (1 / ↑j))
+scratch1135/cov/indep/MustFail1135w.lean:258:13: error: unsolved goals
+w : ℝ
+hw : w ^ 2 ≤ 20
+j : ℕ
+hj : 10 ≤ j
+hj1 : 1 ≤ j
+hJ : 10 ≤ ↑j
+hJ0 : ↑j ≠ 0
+hJ1 : ↑j + 1 ≠ 0
+S : ℝ := ∑ l ∈ Ioo 0 j, t w l * t w (j - l)
+hS : S = ∑ l ∈ Ioo 0 j, t w l * t w (j - l)
+hsplit : Ioo 0 j = insert 1 (insert (j - 1) (Icc 2 (j - 2)))
+hS2 : S ≤ 2 * t w 1 * t w (j - 1) + (↑j - 3) * (t w 2 * t w (j - 2))
+r1 : t w (j - 1) ≤ t w (j + 1) * ((1 / ↑j) ^ (1 + 1) * iv (1 / ↑j) 1)
+r2 : t w (j - 2) ≤ t w (j + 1) * ((1 / ↑j) ^ (2 + 1) * iv (1 / ↑j) 2)
+ht1 : 0 < t w 1
+ht2 : 0 < t w 2
+hj3 : 0 ≤ ↑j - 3
+q1 : 2 * t w 1 * t w (j - 1) ≤ 2 * t w 1 * (t w (j + 1) * ((1 / ↑j) ^ (1 + 1) * iv (1 / ↑j) 1))
+q2 : (↑j - 3) * (t w 2 * t w (j - 2)) ≤ (↑j - 3) * (t w 2 * (t w (j + 1) * ((1 / ↑j) ^ (2 + 1) * iv (1 / ↑j) 2)))
+h3a : 0 ≤ 3 / (8 * (↑j + 1))
+I1 I2 : ℝ
+⊢ ↑j ^ 27 * t w (j + 1) * (↑j * 2 * t w 1 * I1 + (↑j - 3) * t w 2 * I2) =
+    t w (j + 1) * (↑j * 2 * t w 1 * I1 + (↑j - 3) * t w 2 * I2)
+scratch1135/cov/indep/MustFail1135w.lean:268:2: error: unsolved goals
+case «0»
+w nu mu P : ℝ
+p : ℂ
+hnu : 1 ≤ |nu|
+N : ℕ
+hP : ∀ l ≤ N, ‖rho w mu nu l‖ ≤ P
+l : ℕ
+hl : l ≤ N
+⊢ t w l ≤ ‖p‖ * P * ‖T w nu N‖ / t w N * t w l
+scratch1135/cov/indep/MustFail1135w.lean:269:2: error: unsolved goals
+case «1»
+w nu mu P : ℝ
+p : ℂ
+hnu : 1 ≤ |nu|
+N : ℕ
+hP : ∀ l ≤ N, ‖rho w mu nu l‖ ≤ P
+l : ℕ
+hl : l ≤ N
+⊢ t w l ≤ ‖p‖ * P * ‖T w nu N‖ / t w N * t w l
+scratch1135/cov/indep/MustFail1135w.lean:270:2: error: unsolved goals
+case «2».calc.step
+w nu mu P : ℝ
+p : ℂ
+hnu : 1 ≤ |nu|
+N : ℕ
+hP : ∀ l ≤ N, ‖rho w mu nu l‖ ≤ P
+l : ℕ
+hl : l ≤ N
+hTN : 0 < ‖T w nu N‖
+htN : 0 < t w N
+hr : ‖T w nu l‖ ≤ t w l / t w N * ‖T w nu N‖
+hP0 : 0 ≤ P
+⊢ ‖p‖ * P * ‖T w nu N‖ / t w N * t w l ≤ (‖p‖ * P * ‖T w nu N‖ / t w N) ^ (1 + 1) * t w l
+scratch1135/cov/indep/MustFail1135w.lean:271:49: warning: This simp argument is unused:
+  pow_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.reduceFinMk, Matrix.cons_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135w.lean:285:68: error: unsolved goals
+w : ℝ
+hw : w ^ 2 ≤ 20
+u v : ℕ → ℂ
+ku kv : ℝ
+m : ℕ
+hm : 1 ≤ m
+hu : ∀ l < m, ‖u l‖ ≤ ku * t w l
+hv : ∀ l < m, ‖v l‖ ≤ kv * t w l
+hku : 0 ≤ ku
+hkv : 0 ≤ kv
+hm' : 0 < ↑m
+h8 : ‖8 * ↑m‖ = 8 * ↑m
+hl : ∑ i ∈ range m, t w i * t w (m - 1 - i) ≤ (2 + t w 1) * t w (m - 1)
+hS : ‖∑ l ∈ range m, u l * v (m - 1 - l)‖ ≤ ku * kv * ((2 + t w 1) * t w (m - 1))
+⊢ ku * kv * (2 + t w 1) * t w (m - 1) * 4 = ku * kv * (2 + t w 1) * t w (m - 1) * 3
+scratch1135/cov/indep/MustFail1135w.lean:320:45: error: Application type mismatch: The argument
+  hc
+has type
+  cb ≤ ‖c‖
+but is expected to have type
+  ‖?m.250‖ ≤ cb
+in the application
+  LE.le.trans (norm_nonneg ?m.250) hc
+scratch1135/cov/indep/MustFail1135w.lean:395:108: error: unsolved goals
+nu mu : ℝ
+τ : Fin 3 × Fin 3 × Fin 3
+⊢ lab mu τ.1 + lab mu τ.2.1 + lab mu τ.2.2 = nu →
+    (deg τ.1 + deg τ.2.1 + deg τ.2.2 = 1 ↔ (deg τ.1 = 0 ∧ deg τ.2.1 = 0) ∧ deg τ.2.2 = 0)
+scratch1135/cov/indep/MustFail1135w.lean:402:96: error: linarith failed to find a contradiction
+case «2».«0».«0»
+nu : ℝ
+h : nu - 2 + 1 + 1 = nu
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135w.lean:408:93: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case «2».«1».«0»
+nu : ℝ
+⊢ False
+scratch1135/cov/indep/MustFail1135w.lean:414:93: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case «1».«1».«1»
+nu : ℝ
+⊢ False
+scratch1135/cov/indep/MustFail1135w.lean:414:96: error: linarith failed to find a contradiction
+case «2».«1».«1»
+nu : ℝ
+h : nu + 2 + -1 + -1 = nu
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135w.lean:417:92: error: Tactic `decide` proved that the proposition
+  #{(0, 0, 2), (0, 2, 0), (2, 0, 0)} = 4
+is false
+scratch1135/cov/indep/MustFail1135w.lean:420:84: error: Tactic `decide` proved that the proposition
+  #{(0, 1, 2), (1, 0, 2), (0, 2, 1), (1, 2, 0), (2, 0, 1), (2, 1, 0)} = 5
+is false
+scratch1135/cov/indep/MustFail1135w.lean:423:90: error: Tactic `decide` proved that the proposition
+  #{(1, 1, 2), (1, 2, 1), (2, 1, 1)} = 2
+is false
+scratch1135/cov/indep/MustFail1135w.lean:442:33: error: linarith failed to find a contradiction
+om x t1 t2 t3 L : ℝ
+h1 : 0 < t1
+h2 : 0 < t2
+h3 : 0 < t3
+hx0 : 0 ≤ x
+hx1 : x ≤ 1 / 10
+hL : L ≤ om * x
+i2 : 0 < iv x 2
+i3 : 0 < iv x 3
+i4 : 0 < iv x 4
+s6 : 0 ≤ 1 - 6 * x
+s2 : 0 < 1 - 2 * x
+s1 : 0 < 1 - x
+hQ :
+  0 ≤
+    (2 + t1) / 8 * t2 * iv x 3 + 3 * ((2 + t1) / 8) / 4 * t3 * iv x 4 * (1 - 6 * x) +
+        3 * ((2 + t1) / 8) * t2 * x / (1 - 2 * x) * iv x 3 +
+      3 * ((2 + t1) / 8) * t1 / (1 - x) * iv x 2
+a✝ : L - om * x < 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135w.lean:515:2: error: linarith failed to find a contradiction
+w nu : ℝ
+hw0 : 0 ≤ w
+hnu : 1 ≤ nu
+j : ℕ
+hj : 10 ≤ j
+hjn : 2 * nu ≤ ↑j
+hJ : 10 ≤ ↑j
+hJ0 : 0 < ↑j
+x : ℝ
+hx0 : 0 ≤ x
+hx1 : x ≤ 1 / 10
+hnx : (nu + 2) * w * x ≤ (1 / 2 + 2 * x) * w
+t1 : ℝ
+h1 : 0 < t1
+t2 : ℝ
+h2 : 0 < t2
+t3 : ℝ
+h3 : 0 < t3
+hPA :
+  PA ((nu + 2) * w) t1 t2 t3 x ≤
+    3 *
+      ((2 + t1) / 8 / 3 * t2 * (2 - 5 * x + (1 / 2 + 2 * x) * w) * iv x 3 +
+              (2 + t1) / 8 / 4 * t3 * (2 + (1 / 2 + 2 * x) * w) * (1 - 6 * x) * iv x 4 +
+            (2 + t1) / 8 * t2 * (5 * x + (1 / 2 + 2 * x) * w) * x / (1 - 2 * x) * iv x 3 +
+          (2 + t1) / 8 * t1 * (3 * x + (1 / 2 + 2 * x) * w) / (1 - x) * iv x 2 +
+        (2 + t1) / 8 * (1 + (nu + 2) * w) * iv x 1)
+i1 : 0 < iv x 1
+i2 : 0 < iv x 2
+i3 : 0 < iv x 3
+i4 : 0 < iv x 4
+s6 : 0 ≤ 1 - 6 * x
+s5 : 0 ≤ 1 - 5 * x
+s3 : 0 ≤ 1 - 3 * x
+s2 : 0 < 1 - 2 * x
+s1 : 0 < 1 - x
+sA : 0 ≤ 2 - 5 * x + (1 / 2 + 2 * x) * w
+hPB :
+  PB t1 t2 t3 x =
+    3 *
+      ((2 + t1) / 8 / 3 * t2 * iv x 2 + (2 + t1) / 8 / 4 * t3 * (1 - 5 * x) * iv x 3 +
+          (2 + t1) / 8 * t2 * x / (1 - x) * iv x 2 +
+        (2 + t1) / 8 * t1 * iv x 1)
+hPC : PC t1 t2 x = 3 * ((2 * t1 * iv x 1 + (1 - 3 * x) * t2 * iv x 2) / (8 * (1 + x)))
+eR :
+  CrTot 1 2 w t1 t2 t3 x =
+    x / 3 *
+        ((2 + 2 * x + w / 2) / (4 * (1 + x)) *
+              ((2 + t1) / 8 / 3 * t2 * (2 - 5 * x + (1 / 2 + 2 * x) * w) * iv x 3 +
+                    (2 + t1) / 8 / 4 * t3 * (2 + (1 / 2 + 2 * x) * w) * (1 - 6 * x) * iv x 4 +
+                  (2 + t1) / 8 * t2 * (5 * x + (1 / 2 + 2 * x) * w) * x / (1 - 2 * x) * iv x 3 +
+                (2 + t1) / 8 * t1 * (3 * x + (1 / 2 + 2 * x) * w) / (1 - x) * iv x 2) +
+            ((2 + t1) / 8 / 3 * t2 * iv x 2 + (2 + t1) / 8 / 4 * t3 * (1 - 5 * x) * iv x 3 +
+                (2 + t1) / 8 * t2 * x / (1 - x) * iv x 2 +
+              (2 + t1) / 8 * t1 * iv x 1) +
+          (2 * t1 * iv x 1 + (1 - 3 * x) * t2 * iv x 2) / (8 * (1 + x))) +
+      (2 + 2 * x + w / 2) / (4 * (1 + x)) * ((2 + t1) / 8 * iv x 1 * (x / 3 + 5 * x * w / 3))
+hE1 :
+  0 ≤
+    (2 + 2 * x + w / 2) / (4 * (1 + x)) *
+          ((2 + t1) / 8 / 3 * t2 * (2 - 5 * x + (1 / 2 + 2 * x) * w) * iv x 3 +
+                (2 + t1) / 8 / 4 * t3 * (2 + (1 / 2 + 2 * x) * w) * (1 - 6 * x) * iv x 4 +
+              (2 + t1) / 8 * t2 * (5 * x + (1 / 2 + 2 * x) * w) * x / (1 - 2 * x) * iv x 3 +
+            (2 + t1) / 8 * t1 * (3 * x + (1 / 2 + 2 * x) * w) / (1 - x) * iv x 2) +
+        ((2 + t1) / 8 / 3 * t2 * iv x 2 + (2 + t1) / 8 / 4 * t3 * (1 - 5 * x) * iv x 3 +
+            (2 + t1) / 8 * t2 * x / (1 - x) * iv x 2 +
+          (2 + t1) / 8 * t1 * iv x 1) +
+      (2 * t1 * iv x 1 + (1 - 3 * x) * t2 * iv x 2) / (8 * (1 + x))
+hc : 0 ≤ (2 + 2 * x + w / 2) / (4 * (1 + x)) * ((2 + t1) / 8) * iv x 1
+hcb : 0 ≤ (2 + 2 * x + w / 2) / (4 * (1 + x))
+hx3 : 0 ≤ x ^ 3
+q1 :
+  0 ≤
+    x ^ 3 *
+        ((2 + 2 * x + w / 2) / (4 * (1 + x)) *
+              ((2 + t1) / 8 / 3 * t2 * (2 - 5 * x + (1 / 2 + 2 * x) * w) * iv x 3 +
+                    (2 + t1) / 8 / 4 * t3 * (2 + (1 / 2 + 2 * x) * w) * (1 - 6 * x) * iv x 4 +
+                  (2 + t1) / 8 * t2 * (5 * x + (1 / 2 + 2 * x) * w) * x / (1 - 2 * x) * iv x 3 +
+                (2 + t1) / 8 * t1 * (3 * x + (1 / 2 + 2 * x) * w) / (1 - x) * iv x 2) +
+            ((2 + t1) / 8 / 3 * t2 * iv x 2 + (2 + t1) / 8 / 4 * t3 * (1 - 5 * x) * iv x 3 +
+                (2 + t1) / 8 * t2 * x / (1 - x) * iv x 2 +
+              (2 + t1) / 8 * t1 * iv x 1) +
+          (2 * t1 * iv x 1 + (1 - 3 * x) * t2 * iv x 2) / (8 * (1 + x))) *
+      (nu - 1)
+q2 : 0 ≤ x ^ 3 * ((2 + 2 * x + w / 2) / (4 * (1 + x)) * ((2 + t1) / 8) * iv x 1) * ((nu - 1) * (1 + 2 * w))
+hPA' :
+  x ^ 3 * ((2 + 2 * x + w / 2) / (4 * (1 + x))) * PA ((nu + 2) * w) t1 t2 t3 x ≤
+    x ^ 3 * ((2 + 2 * x + w / 2) / (4 * (1 + x))) *
+      (3 *
+        ((2 + t1) / 8 / 3 * t2 * (2 - 5 * x + (1 / 2 + 2 * x) * w) * iv x 3 +
+                (2 + t1) / 8 / 4 * t3 * (2 + (1 / 2 + 2 * x) * w) * (1 - 6 * x) * iv x 4 +
+              (2 + t1) / 8 * t2 * (5 * x + (1 / 2 + 2 * x) * w) * x / (1 - 2 * x) * iv x 3 +
+            (2 + t1) / 8 * t1 * (3 * x + (1 / 2 + 2 * x) * w) / (1 - x) * iv x 2 +
+          (2 + t1) / 8 * (1 + (nu + 2) * w) * iv x 1))
+a✝ :
+  (x / 3 *
+            ((2 + 2 * x + w / 2) / (4 * (1 + x)) *
+                  ((2 + t1) / 8 / 3 * t2 * (2 - 5 * x + (1 / 2 + 2 * x) * w) * iv x 3 +
+                        (2 + t1) / 8 / 4 * t3 * (2 + (1 / 2 + 2 * x) * w) * (1 - 6 * x) * iv x 4 +
+                      (2 + t1) / 8 * t2 * (5 * x + (1 / 2 + 2 * x) * w) * x / (1 - 2 * x) * iv x 3 +
+                    (2 + t1) / 8 * t1 * (3 * x + (1 / 2 + 2 * x) * w) / (1 - x) * iv x 2) +
+                ((2 + t1) / 8 / 3 * t2 * iv x 2 + (2 + t1) / 8 / 4 * t3 * (1 - 5 * x) * iv x 3 +
+                    (2 + t1) / 8 * t2 * x / (1 - x) * iv x 2 +
+                  (2 + t1) / 8 * t1 * iv x 1) +
+              (2 * t1 * iv x 1 + (1 - 3 * x) * t2 * iv x 2) / (8 * (1 + x))) +
+          (2 + 2 * x + w / 2) / (4 * (1 + x)) * ((2 + t1) / 8 * iv x 1 * (x / 3 + 5 * x * w / 3))) *
+        nu *
+      x ^ 2 <
+    x ^ 3 *
+        ((2 + 2 * x + w / 2) / (4 * (1 + x)) * PA ((nu + 2) * w) t1 t2 t3 x +
+            3 *
+              ((2 + t1) / 8 / 3 * t2 * iv x 2 + (2 + t1) / 8 / 4 * t3 * (1 - 5 * x) * iv x 3 +
+                  (2 + t1) / 8 * t2 * x / (1 - x) * iv x 2 +
+                (2 + t1) / 8 * t1 * iv x 1) +
+          3 * ((2 * t1 * iv x 1 + (1 - 3 * x) * t2 * iv x 2) / (8 * (1 + x)))) /
+      3
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135w.lean:526:44: error: Application type mismatch: The argument
+  hP 0 (Nat.zero_le (j + 1))
+has type
+  ‖rho w mu nu 0‖ ≤ P + 1
+but is expected to have type
+  ‖?m.185‖ ≤ P
+in the application
+  LE.le.trans (norm_nonneg ?m.185) (hP 0 (Nat.zero_le (j + 1)))
+scratch1135/cov/indep/MustFail1135w.lean:575:2: error: Tactic `assumption` failed
+
+nu j : ℕ
+p : ℝ
+hnu : 3 ≤ nu
+hj : 10 ≤ j
+hjn : 2 * nu ≤ j
+hnu' : 3 ≤ ↑nu
+hmu : |↑nu - 2| ≤ ↑nu + 2
+hle : |↑nu - 2| ≤ |↑nu|
+h : ‖rint ω (↑nu) (↑nu - 2) (↑p) j‖ ≤ CrTot 3 2 ω (t ω 1) (t ω 2) (t ω 3) (1 / ↑j) * ↑nu * 1 * |p| / ↑j ^ 2
+⊢ ‖rint ω (↑nu) (↑nu - 2) (↑p) j‖ ≤ CrTot 0 2 ω (t ω 1) (t ω 2) (t ω 3) (1 / ↑j) * ↑nu * 1 * |p| / ↑j ^ 2
+scratch1135/cov/indep/MustFail1135w.lean:585:2: error: Tactic `assumption` failed
+
+nu j : ℕ
+p : ℝ
+hnu : 3 ≤ nu
+hj : 10 ≤ j
+hjn : 2 * nu ≤ j
+hnu' : 3 ≤ ↑nu
+hmu : |↑nu| ≤ ↑nu + 2
+h : ‖rint ω (↑nu) (↑nu) (↑p) j‖ ≤ CrTot 6 2 ω (t ω 1) (t ω 2) (t ω 3) (1 / ↑j) * ↑nu * 1 * |p| / ↑j ^ 2
+⊢ ‖rint ω (↑nu) (↑nu) (↑p) j‖ ≤ CrTot 0 2 ω (t ω 1) (t ω 2) (t ω 3) (1 / ↑j) * ↑nu * 1 * |p| / ↑j ^ 2
+scratch1135/cov/indep/MustFail1135w.lean:596:2: error: Tactic `assumption` failed
+
+nu j : ℕ
+p : ℝ
+hnu : 3 ≤ nu
+hj : 10 ≤ j
+hjn : 2 * nu ≤ j
+hnu' : 3 ≤ ↑nu
+e : |↑nu + 2| = ↑nu + 2
+hle : |↑nu| ≤ |↑nu + 2|
+h : ‖rint ω (↑nu) (↑nu + 2) (↑p) j‖ ≤ CrTot 3 2 ω (t ω 1) (t ω 2) (t ω 3) (1 / ↑j) * ↑nu * Psup * |p| / ↑j ^ 2
+⊢ ‖rint ω (↑nu) (↑nu + 2) (↑p) j‖ ≤ CrTot 0 2 ω (t ω 1) (t ω 2) (t ω 3) (1 / ↑j) * ↑nu * Psup * |p| / ↑j ^ 2
+scratch1135/cov/indep/MustFail1135w.lean:604:2: error: Type mismatch
+  tail_minus nu j p ?m.238 hj C ρ (rint ω (↑nu) (↑nu - 2) (↑p) j) hC hρ (rint_minus nu j p hnu hj hjn)
+has type
+  ‖∑ i, C i * ρ i + rint ω (↑nu) (↑nu - 2) (↑p) j‖ ≤ 284492 / 10000 * |p| * ↑nu / ↑j ^ 2
+but is expected to have type
+  ‖∑ i, C i * ρ i + rint ω (↑nu) (↑nu - 2) (↑p) j‖ ≤ 284492 / 100000 * |p| * ↑nu / ↑j ^ 2
+scratch1135/cov/indep/MustFail1135w.lean:613:2: error: Type mismatch
+  tail_zero nu j p ?m.263 hj C ρ (rint ω (↑nu) (↑nu) (↑p) j) hC hρ (rint_zero nu j p hnu hj hjn)
+has type
+  ‖∑ i, C i * ρ i + rint ω (↑nu) (↑nu) (↑p) j‖ ≤ 568735 / 10000 * |p| * ↑nu / ↑j ^ 2
+but is expected to have type
+  ‖∑ i, C i * ρ i + rint ω (↑nu) (↑nu) (↑p) j‖ ≤ 568735 / 1000000 * |p| * ↑nu / ↑j ^ 2
+scratch1135/cov/indep/MustFail1135w.lean:621:2: error: Type mismatch
+  tail_plus nu j p ?m.230 hj C ρ (rint ω (↑nu) (↑nu + 2) (↑p) j) hC hρ (rint_plus nu j p hnu hj hjn)
+has type
+  ‖∑ i, C i * ρ i + rint ω (↑nu) (↑nu + 2) (↑p) j‖ ≤ 4766110 * |p| * ↑nu / ↑j ^ 2
+but is expected to have type
+  ‖∑ i, C i * ρ i + rint ω (↑nu) (↑nu + 2) (↑p) j‖ ≤ 1 * |p| * ↑nu / ↑j ^ 2
+DECL DSS.Route3Interior.wrong_PA_le 425
+DECL DSS.Route3Interior.wrong_arith 453
+DECL DSS.Route3Interior.wrong_card_trip_minus 416
+DECL DSS.Route3Interior.wrong_card_trip_plus 422
+DECL DSS.Route3Interior.wrong_card_trip_zero 419
+DECL DSS.Route3Interior.wrong_gam_pos 43
+DECL DSS.Route3Interior.wrong_iv_pos 46
+DECL DSS.Route3Interior.wrong_lapse 33
+DECL DSS.Route3Interior.wrong_mem_trip 393
+DECL DSS.Route3Interior.wrong_norm_X_le 262
+DECL DSS.Route3Interior.wrong_norm_bI_le 307
+DECL DSS.Route3Interior.wrong_norm_lapG_le 282
+DECL DSS.Route3Interior.wrong_piece 51
+DECL DSS.Route3Interior.wrong_piece' 149
+DECL DSS.Route3Interior.wrong_rint_le 517
+DECL DSS.Route3Interior.wrong_rint_minus 565
+DECL DSS.Route3Interior.wrong_rint_plus 587
+DECL DSS.Route3Interior.wrong_rint_zero 577
+DECL DSS.Route3Interior.wrong_sumA 59
+DECL DSS.Route3Interior.wrong_sumB 157
+DECL DSS.Route3Interior.wrong_sumC 226
+DECL DSS.Route3Interior.wrong_t_le_ratio 38
+DECL DSS.Route3Interior.wrong_t_prod_le_k 28
+DECL DSS.Route3Interior.wrong_t_zero 25
+DECL DSS.Route3Interior.wrong_tail_minus' 598
+DECL DSS.Route3Interior.wrong_tail_plus' 615
+DECL DSS.Route3Interior.wrong_tail_zero' 606
+DECL DSS.Route3Interior.wrong_trip_minus 398
+DECL DSS.Route3Interior.wrong_trip_plus 410
+DECL DSS.Route3Interior.wrong_trip_zero 404

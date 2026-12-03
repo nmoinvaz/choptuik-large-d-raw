@@ -1,0 +1,354 @@
+scratch1135/cov/indep/MustFail1135zq.lean:29:34: error: Application type mismatch: The argument
+  hne
+has type
+  ∀ t ∈ ball 0 r, f t ≠ 1
+but is expected to have type
+  ∀ x ∈ ball 0 r, f x ≠ 0
+in the application
+  DifferentiableOn.div (DifferentiableOn.deriv hf isOpen_ball) hf hne
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zq.lean:31:92: error: unsolved goals
+case e'_9
+f : ℂ → ℂ
+r : ℝ
+hr : 0 < r
+hf : DifferentiableOn ℂ f (ball 0 r)
+hne : ∀ t ∈ ball 0 r, f t ≠ 1
+c : ℂ
+hc : cexp c = f 0
+hd : DifferentiableOn ℂ (fun t => deriv f t / f t) (ball 0 r)
+G : ℂ → ℂ
+hG0 : G 0 = c
+hG : ∀ x ∈ ball 0 r, HasDerivAt G (deriv f x / f x) x
+t : ℂ
+ht : t ∈ ball 0 r
+hft : HasDerivAt f (deriv f t) t
+⊢ 0 = deriv f t * cexp ((-G) t) - deriv f t * cexp ((-G) t) * f t * (f t)⁻¹
+scratch1135/cov/indep/MustFail1135zq.lean:53:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (f z).re
+in the target expression
+  Tendsto (fun t => f t - g t) (𝓝 z) (𝓝 (f z - g z))
+
+f g : ℂ → ℂ
+z : ℂ
+hf : ContinuousAt f z
+hg : ContinuousAt g z
+hz : (f z).re = (g z).re
+he : ∀ᶠ (t : ℂ) in 𝓝 z, cexp (f t) = cexp (g t)
+hc : Tendsto (fun t => f t - g t) (𝓝 z) (𝓝 (f z - g z))
+⊢ f =ᶠ[𝓝 z] g
+scratch1135/cov/indep/MustFail1135zq.lean:72:48: error: Application type mismatch: The argument
+  h
+has type
+  ‖t‖ ≤ ‖a‖
+but is expected to have type
+  ‖t‖ < ‖a‖
+in the application
+  LE.le.trans_lt (norm_nonneg t) h
+scratch1135/cov/indep/MustFail1135zq.lean:74:62: error: Type mismatch
+  h
+has type
+  ‖t‖ ≤ ‖a‖
+but is expected to have type
+  ‖t‖ < ‖a‖
+scratch1135/cov/indep/MustFail1135zq.lean:89:36: error: Application type mismatch: The argument
+  hfg
+has type
+  f 0 = g 0
+but is expected to have type
+  f =ᶠ[𝓝 0] g
+in the application
+  AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq (DifferentiableOn.analyticOnNhd (DifferentiableOn.mono hf hVW) hV)
+    (DifferentiableOn.analyticOnNhd (DifferentiableOn.mono hg hVW) hV) isPreconnected_connectedComponentIn
+    (mem_connectedComponentIn h0) hfg
+scratch1135/cov/indep/MustFail1135zq.lean:102:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (tau ?x ?l).im
+in the target expression
+  -(Real.pi * (↑0 + 1 / 2)) = ((starRingEnd ℂ) (tau x (-1))).im
+
+x : ℝ
+h : tau x 0 = (starRingEnd ℂ) (tau x (-1))
+this : -(Real.pi * (↑0 + 1 / 2)) = ((starRingEnd ℂ) (tau x (-1))).im
+⊢ False
+scratch1135/cov/indep/MustFail1135zq.lean:119:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (t - tau x 0) * dslope (w x) (tau x 0) t
+in the target expression
+  w x t = (t - tau x 1) * dslope (w x) (tau x 0) t
+
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+t : ℂ
+hA : (t - tau x 0) * dslope (w x) (tau x 0) t = w x t
+hB : (t - tau x (-1)) * dslope (dslope (w x) (tau x 0)) (tau x (-1)) t = dslope (w x) (tau x 0) t
+hC : (tau x (-1) - tau x 0) * dslope (w x) (tau x 0) (tau x (-1)) = 0
+hz : dslope (w x) (tau x 0) (tau x (-1)) = 0
+⊢ w x t = (t - tau x 1) * dslope (w x) (tau x 0) t
+scratch1135/cov/indep/MustFail1135zq.lean:126:2: error: Type mismatch
+  (differentiableOn_dslope univ_mem).mpr ((differentiableOn_dslope univ_mem).mpr dw)
+has type
+  DifferentiableOn ℂ (dslope (dslope (w x) ?m.80) ?m.69) univ
+but is expected to have type
+  DifferentiableOn ℂ (fun t => wq x t / t) univ
+scratch1135/cov/indep/MustFail1135zq.lean:134:2: error: Tactic `assumption` failed
+
+f h : ℂ → ℂ
+a d : ℂ
+hfh : ∀ (t : ℂ), f t = (t - a) * h t
+hh : DifferentiableAt ℂ h a
+hd : HasDerivAt f d a
+hd0 : h a ≠ 1
+h2 : HasDerivAt f (h a) a
+⊢ h a ≠ 0
+scratch1135/cov/indep/MustFail1135zq.lean:159:19: error: Application type mismatch: The argument
+  hl
+has type
+  t = tau x l
+but is expected to have type
+  l ≠ 1
+in the application
+  ht l l0 l1 hl
+scratch1135/cov/indep/MustFail1135zq.lean:166:4: error: linarith failed to find a contradiction
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+t : ℂ
+ht : ‖t‖ < 2 * Real.pi
+l : ℤ
+hl0 : l ≠ 0
+hl1 : l ≠ -1
+he : t = tau x l
+this : 3 * Real.pi / 2 ≤ ‖t‖
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zq.lean:178:2: error: linarith failed to find a contradiction
+case neg
+t : ℂ
+h0 : ¬t = 0
+hz : 1 - cexp (-2 * t) = 0
+m : ℤ
+ht : Real.pi * |↑m| ≤ Real.pi
+hm : t = I * ↑Real.pi * ↑m
+hm0 : m ≠ 0
+h1 : 1 ≤ |↑m|
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zq.lean:190:62: error: Application type mismatch: The argument
+  h_limit h0 h1 hl s
+has type
+  Tendsto (fun u => Hg x s (↑u * tau x l) * ↑(1 - u) ^ ((1 + s) / 2)) (𝓝[<] 1) (𝓝 (hcl x s l))
+but is expected to have type
+  Tendsto ?m.168 (𝓝[<] 1) (𝓝 (hcl x s (l + 1)))
+in the application
+  tendsto_nhds_unique (Tendsto.congr' ?m.171 (Tendsto.comp (ContinuousAt.tendsto hG) hc)) (h_limit h0 h1 hl s)
+scratch1135/cov/indep/MustFail1135zq.lean:200:64: error: unsolved goals
+s : ℂ
+⊢ (1 + s.re) / 2 = 1 + s.re
+scratch1135/cov/indep/MustFail1135zq.lean:229:4: error: Application type mismatch: The argument
+  DifferentiableOn.cexp
+    (DifferentiableOn.sub
+      (DifferentiableOn.add (DifferentiableOn.const_mul differentiableOn_id ?m.541)
+        (DifferentiableOn.const_mul hLqd ?m.564))
+      (DifferentiableOn.const_mul hLwd ?m.586))
+has type
+  DifferentiableOn ℂ (fun x => cexp ((((fun y => ?m.541 * id y) + fun y => ?m.564 * Lq y) - fun y => ?m.586 * Lw y) x))
+    (ball 0 Real.pi)
+but is expected to have type
+  DifferentiableOn ℂ (fun t => cexp ((1 + s) * t + s / 2 * Lq t - (1 + s) / 2 * Lw t)) (ball 0 (2 * Real.pi))
+in the application
+  And.intro
+    (DifferentiableOn.cexp
+      (DifferentiableOn.sub
+        (DifferentiableOn.add (DifferentiableOn.const_mul differentiableOn_id ?m.541)
+          (DifferentiableOn.const_mul hLqd ?m.564))
+        (DifferentiableOn.const_mul hLwd ?m.586)))
+scratch1135/cov/indep/MustFail1135zq.lean:305:4: error: Type mismatch
+  const_of_ray h0 h1 (Or.inl rfl) s
+    (ContinuousAt.mul
+      (ContinuousAt.cpow (ContinuousAt.sub continuousAt_const (ContinuousAt.div_const continuousAt_id (tau x (-1))))
+        continuousAt_const (hsl (Eq.symm hR1) (tau_ne x) (Eq.mpr (id (congrArg (fun _a => 0 < _a) hR1)) hRpos)))
+      (hEc (tau x 0) hR))
+    fun u hu0 hu1 => ?m.1094
+has type
+  (1 - tau x 0 / tau x (-1)) ^ (-((1 + s) / 2)) * E (tau x 0) = hcl x s 0
+but is expected to have type
+  (1 - tau x 0 / tau x (-1)) ^ (-((1 + s) / 2)) * E (tau x 0) = hcl x s (-1)
+scratch1135/cov/indep/MustFail1135zq.lean:334:2: error: Type mismatch
+  h
+has type
+  ‖p.coeff m -
+        (hcl x s (-1) * Ring.choose ((1 + s) / 2 + ↑m - 1) m * (tau x (-1))⁻¹ ^ m +
+          hcl x s 0 * Ring.choose ((1 + s) / 2 + ↑m - 1) m * (tau x 0)⁻¹ ^ m)‖ ≤
+    K * ↑m ^ (((1 + s) / 2).re - 2) * ‖tau x 0‖⁻¹ ^ m
+but is expected to have type
+  ‖p.coeff m -
+        (hcl x s (-1) * Ring.choose ((1 + s) / 2 + ↑m - 1) m * (tau x (-1))⁻¹ ^ m +
+          hcl x s 0 * Ring.choose ((1 + s) / 2 + ↑m - 1) m * (tau x 0)⁻¹ ^ m)‖ ≤
+    K * ↑m ^ (((1 + s) / 2).re - 3) * ‖tau x 0‖⁻¹ ^ m
+scratch1135/cov/indep/MustFail1135zq.lean:339:64: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Gamma (c + ↑m)
+in the target expression
+  (↑m.factorial)⁻¹ * Polynomial.eval c (ascPochhammer ℂ m) = Gamma (c + ↑m + 1) / (Gamma c * ↑m.factorial)
+
+c : ℂ
+hc : 0 < c.re
+m : ℕ
+⊢ (↑m.factorial)⁻¹ * Polynomial.eval c (ascPochhammer ℂ m) = Gamma (c + ↑m + 1) / (Gamma c * ↑m.factorial)
+scratch1135/cov/indep/MustFail1135zq.lean:346:69: error: Type mismatch
+  exp_ne_zero ?m.4
+has type
+  cexp ?m.4 ≠ 0
+but is expected to have type
+  hcl x s l ≠ 1
+scratch1135/cov/indep/MustFail1135zq.lean:351:54: error: linarith failed to find a contradiction
+x : ℝ
+s : ℂ
+hs0 : -5 < s.re
+l : ℤ
+m : ℕ
+a✝ : (1 + s.re) / 2 ≤ 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zq.lean:362:101: error: unsolved goals
+case ha
+x : ℝ
+s : ℂ
+hs0 : -1 < s.re
+l : ℤ
+m : ℕ
+k : ℝ
+hk : k * ↑m ^ (((1 + s) / 2).re - 1) ≤ ‖Proposition4Euler.A ((1 + s) / 2) m‖
+hα : 0 < ((1 + s) / 2).re
+⊢ 1 ≤ ‖tau x l‖⁻¹
+
+case hmn
+x : ℝ
+s : ℂ
+hs0 : -1 < s.re
+l : ℤ
+m : ℕ
+k : ℝ
+hk : k * ↑m ^ (((1 + s) / 2).re - 1) ≤ ‖Proposition4Euler.A ((1 + s) / 2) m‖
+hα : 0 < ((1 + s) / 2).re
+⊢ m - 1 ≤ m
+scratch1135/cov/indep/MustFail1135zq.lean:370:48: error: unsolved goals
+case calc.step
+E T : ℂ
+K k hn r a m : ℝ
+hm : 1 ≤ m
+hk : 0 < k
+hh : 0 < hn
+hr : 0 < r
+hE : ‖E‖ ≤ K * m ^ (a - 2) * r
+hT : hn * (k * m ^ (a - 1)) * r ≤ ‖T‖
+hm0 : 0 < m
+hP : 0 < m ^ (a - 1)
+h2 : m ^ (a - 2) = m ^ (a - 1) / m
+hD : 0 < hn * (k * m ^ (a - 1)) * r
+⊢ K / (2 * k * hn) / m ≤ K / (2 * k * hn) / m ^ 2
+scratch1135/cov/indep/MustFail1135zq.lean:384:103: error: linarith failed to find a contradiction
+s : ℂ
+hs0 : -1 < s.re
+hs1 : s.re < 3
+m : ℕ
+a✝ : 1 ≤ (1 + s.re) / 2
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zq.lean:419:4: error: 'show' tactic failed, pattern
+  p.coeff m =
+    term x s 0 m * (1 + (p.coeff m - (term x s 0 m + term x s (-1) m)) / (2 * term x s 0 m)) +
+      term x s (-1) m * (1 + (p.coeff m - (term x s 0 m + term x s (-1) m)) / (2 * term x s (-1) m))
+is not definitionally equal to target
+  p.coeff m =
+    hcl x s 0 * (Gamma ((1 + s) / 2 + ↑m) / (Gamma ((1 + s) / 2) * ↑m.factorial)) * (tau x 0)⁻¹ ^ (m + 1) *
+        (1 + (fun m => (p.coeff m - (term x s 0 m + term x s (-1) m)) / (2 * term x s 0 m)) m) +
+      hcl x s (-1) * (Gamma ((1 + s) / 2 + ↑m) / (Gamma ((1 + s) / 2) * ↑m.factorial)) * (tau x (-1))⁻¹ ^ m *
+        (1 + (fun m => (p.coeff m - (term x s 0 m + term x s (-1) m)) / (2 * term x s (-1) m)) m)
+scratch1135/cov/indep/MustFail1135zq.lean:430:35: error: Application type mismatch: The argument
+  h0U
+has type
+  0 ∈ U x
+but is expected to have type
+  tau x 0 ∈ U x
+in the application
+  IsOpen.mem_nhds hU h0U
+scratch1135/cov/indep/MustFail1135zq.lean:448:54: error: Application type mismatch: The argument
+  huv
+has type
+  u ≠ -v
+but is expected to have type
+  ¬u = v
+in the application
+  absurd (sub_eq_zero.mp (norm_eq_zero.mp h)) huv
+scratch1135/cov/indep/MustFail1135zq.lean:467:99: error: Application type mismatch: The argument
+  h
+has type
+  ↑‖a‖ * a⁻¹ = ↑‖a‖ * b⁻¹
+but is expected to have type
+  ↑‖a‖ * a⁻¹ = ↑‖a‖ * (-b)⁻¹
+in the application
+  mul_left_cancel₀ hA h
+scratch1135/cov/indep/MustFail1135zq.lean:509:68: error: Application type mismatch: The argument
+  hd
+has type
+  d₀ ≠ 0 ∨ d₁ ≠ 1
+but is expected to have type
+  ?m.318 ≠ 0 ∨ ?m.319 ≠ 0
+in the application
+  @no_bound (tau x 0) (tau x (-1)) ?m.318 ?m.319 (norm_tau_neg_one x) (tau_ne x) (tau_ne_zero x 0) hd
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zq.lean:522:95: error: unsolved goals
+α : ℂ
+hα : 0 < α.re
+m : ℕ
+hα1 : 0 < (α + 1).re
+e1 : Ring.choose (α + ↑m) m = Gamma (α + 1 + ↑m) / (Gamma (α + 1) * ↑m.factorial)
+hα0 : α ≠ 0
+hαm : α + ↑m ≠ 0
+hG : Gamma α ≠ 0
+hGm : Gamma (α + ↑m) ≠ 0
+hf : ↑m.factorial ≠ 0
+⊢ -↑m = ↑m
+scratch1135/cov/indep/MustFail1135zq.lean:546:27: error: mod_cast has type
+  n ≤ 1
+but is expected to have type
+  n < 1
+DECL DSS.DarbouxH.wrong_choose_eq_Gamma 336
+DECL DSS.DarbouxH.wrong_choose_shift 520
+DECL DSS.DarbouxH.wrong_const_of_ray 180
+DECL DSS.DarbouxH.wrong_consts 262
+DECL DSS.DarbouxH.wrong_control_of 496
+DECL DSS.DarbouxH.wrong_delta_bound 367
+DECL DSS.DarbouxH.wrong_differentiable_wq 121
+DECL DSS.DarbouxH.wrong_eq_on_segment 77
+DECL DSS.DarbouxH.wrong_eventuallyEq_of_exp 49
+DECL DSS.DarbouxH.wrong_exists_E 202
+DECL DSS.DarbouxH.wrong_exists_log_ball 23
+DECL DSS.DarbouxH.wrong_exists_series 424
+DECL DSS.DarbouxH.wrong_exp_two_pi_ne_one 538
+DECL DSS.DarbouxH.wrong_hc_alpha 382
+DECL DSS.DarbouxH.wrong_hcl_ne_zero 344
+DECL DSS.DarbouxH.wrong_ne_zero_of_factor 128
+DECL DSS.DarbouxH.wrong_no_bound 455
+DECL DSS.DarbouxH.wrong_norm_term_ge 358
+DECL DSS.DarbouxH.wrong_one_sub_div_mem_slitPlane 69
+DECL DSS.DarbouxH.wrong_q_ne_zero 168
+DECL DSS.DarbouxH.wrong_re_alpha 199
+DECL DSS.DarbouxH.wrong_step_iii 314
+DECL DSS.DarbouxH.wrong_step_iii_paper 387
+DECL DSS.DarbouxH.wrong_tau_ne 97
+DECL DSS.DarbouxH.wrong_term_ne_zero 348
+DECL DSS.DarbouxH.wrong_uniq 432
+DECL DSS.DarbouxH.wrong_w_factor 106
+DECL DSS.DarbouxH.wrong_wq_ne_zero 136
+DECL DSS.DarbouxH.wrong_wq_ne_zero_ball 161

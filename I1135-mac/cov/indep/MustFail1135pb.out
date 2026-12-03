@@ -1,0 +1,141 @@
+scratch1135/cov/indep/MustFail1135pb.lean:28:55: error: Application type mismatch: The argument
+  hβ
+has type
+  β.re ≠ 0
+but is expected to have type
+  β.im ≠ 0
+in the application
+  Proposition4Rate.Gamma_ne_zero_of_im hβ
+scratch1135/cov/indep/MustFail1135pb.lean:28:95: error: Application type mismatch: The argument
+  hβ
+has type
+  β.re ≠ 0
+but is expected to have type
+  β.im ≠ 0
+in the application
+  Proposition4Rate.Gamma_sub_ne_zero hβ
+scratch1135/cov/indep/MustFail1135pb.lean:109:2: error: Type mismatch
+  Asymp.congr (Asymp.const_mul (asymp_mul hQB hAs) (K0 x s)) (EventuallyEq.symm hy)
+has type
+  Asymp (yfun x s) fun j =>
+    K0 x s * (PowerSeries.coeff j) (PowerSeries.mk (ccoef ((2 + s) / 2)) * PowerSeries.mk (acoef p s))
+but is expected to have type
+  Asymp (yfun x s) fun k => 2 * ycoef x s p k
+scratch1135/cov/indep/MustFail1135pb.lean:114:18: error: Application type mismatch: The argument
+  hp
+has type
+  Asymp (yfun x s) (ycoef x s p)
+but is expected to have type
+  Asymp (yfun x s) fun k => 2 * ycoef x s p k
+in the application
+  asymp_unique hu hp
+scratch1135/cov/indep/MustFail1135pb.lean:122:79: error(lean.invalidField): Invalid field `le`: The environment does not contain `Real.le.le`, so it is not possible to project the field `le` from an expression
+  hg j
+of type `Real.le✝ 0 (g j)`
+scratch1135/cov/indep/MustFail1135pb.lean:129:78: error(lean.invalidField): Invalid field `le`: The environment does not contain `Real.le.le`, so it is not possible to project the field `le` from an expression
+  hg k
+of type `Real.le✝ 0 (g k)`
+scratch1135/cov/indep/MustFail1135pb.lean:128:68: error(lean.invalidField): Invalid field `ne'`: The environment does not contain `Real.le.ne'`, so it is not possible to project the field `ne'` from an expression
+  hg k
+of type `Real.le✝ 0 (g k)`
+scratch1135/cov/indep/MustFail1135pb.lean:128:36: error: unsolved goals
+u g : ℕ → ℝ
+hg : ∀ (k : ℕ), 0 ≤ g k
+C : ℝ
+h : ∀ᶠ (k : ℕ) in atTop, u k ≤ C * g k
+N : ℕ
+hN : ∀ (b : ℕ), N ≤ b → u b ≤ C * g b
+hnn : ∀ (j : ℕ), 0 ≤ |u j| / g j
+k : ℕ
+hs : 0 ≤ ∑ j ∈ Finset.range N, |u j| / g j
+hk : k < N
+h1 : |u k| / g k ≤ ∑ j ∈ Finset.range N, |u j| / g j
+⊢ u k ≤ |u k| / g k * g k
+scratch1135/cov/indep/MustFail1135pb.lean:131:79: error(lean.invalidField): Invalid field `le`: The environment does not contain `Real.le.le`, so it is not possible to project the field `le` from an expression
+  hg k
+of type `Real.le✝ 0 (g k)`
+scratch1135/cov/indep/MustFail1135pb.lean:137:14: error: Type mismatch
+  hg (k + 1) ?m.66
+has type
+  0 ≤ g (k + 1)
+but is expected to have type
+  0 < g (k + 1)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135pb.lean:143:85: error: unsolved goals
+x : ℝ
+s : ℂ
+k : ℕ
+⊢ ↑x ^ 2 * ↑(1 - x ^ 2) ^ (-1 - s) * Gamma (1 / 2 + s + ↑k) * Kc s 0 * (Gamma (1 / 2 + s * (1 / 2)))⁻¹ *
+          (Gamma (1 + s * (1 / 2)))⁻¹ *
+        tau x 0 ^ (-1 / 2 - s - ↑k) +
+      ↑x ^ 2 * ↑(1 - x ^ 2) ^ (-1 - s) * Gamma (1 / 2 + s + ↑k) * (Gamma (1 / 2 + s * (1 / 2)))⁻¹ *
+            (Gamma (1 + s * (1 / 2)))⁻¹ *
+          Kc s (-1) *
+        tau x (-1) ^ (-1 / 2 - s - ↑k) =
+    ↑x ^ 2 * ↑(1 - x ^ 2) ^ (-1 - s) * Gamma (1 / 2 + s + ↑k) * Kc s 0 * (Gamma (1 / 2 + s * (1 / 2)))⁻¹ *
+          (Gamma (1 + s * (1 / 2)))⁻¹ *
+        tau x 0 ^ (-1 / 2 - s - ↑k) -
+      ↑x ^ 2 * ↑(1 - x ^ 2) ^ (-1 - s) * Gamma (1 / 2 + s + ↑k) * (Gamma (1 / 2 + s * (1 / 2)))⁻¹ *
+            (Gamma (1 + s * (1 / 2)))⁻¹ *
+          Kc s (-1) *
+        tau x (-1) ^ (-1 / 2 - s - ↑k)
+scratch1135/cov/indep/MustFail1135pb.lean:149:43: error: Type mismatch: After simplification, term
+  hs
+ has type
+  ¬s.re = 0
+but is expected to have type
+  ¬s.im = 0
+scratch1135/cov/indep/MustFail1135pb.lean:153:43: error: Type mismatch: After simplification, term
+  hs
+ has type
+  ¬s.re = 0
+but is expected to have type
+  ¬s.im = 0
+scratch1135/cov/indep/MustFail1135pb.lean:157:43: error: Type mismatch: After simplification, term
+  hs
+ has type
+  ¬s.re = 0
+but is expected to have type
+  ¬s.im = 0
+scratch1135/cov/indep/MustFail1135pb.lean:161:32: error: linarith failed to find a contradiction
+x : ℝ
+h0 : 0 < x
+h1 : x ≤ 1
+s : ℂ
+hs : s.im ≠ 0
+a✝ : 1 - x ^ 2 ≤ 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135pb.lean:168:32: error: Application type mismatch: The argument
+  h1
+has type
+  x ≤ 1
+but is expected to have type
+  x < 1
+in the application
+  @Lc_ne_zero x h0 h1
+scratch1135/cov/indep/MustFail1135pb.lean:172:53: error: Application type mismatch: The argument
+  LT.lt.ne' h0
+has type
+  x ≠ -1
+but is expected to have type
+  x ≠ 0
+in the application
+  ofReal_ne_zero.mpr (LT.lt.ne' h0)
+DECL DSS.Proposition4Product.wrong_Gamma_alpha_ne_zero 147
+DECL DSS.Proposition4Product.wrong_Gamma_beta_ne_zero 151
+DECL DSS.Proposition4Product.wrong_Gamma_gamma_ne_zero 155
+DECL DSS.Proposition4Product.wrong_K0_ne_zero 170
+DECL DSS.Proposition4Product.wrong_Lc_ne_zero 159
+DECL DSS.Proposition4Product.wrong_Mk_eq 142
+DECL DSS.Proposition4Product.wrong_P_ne_zero 22
+DECL DSS.Proposition4Product.wrong_T_ne_zero 165
+DECL DSS.Proposition4Product.wrong_all_of_eventually 118
+DECL DSS.Proposition4Product.wrong_all_of_eventually_one 133
+DECL DSS.Proposition4Product.wrong_y_asymp 32
+DECL DSS.Proposition4Product.wrong_y_unique 111

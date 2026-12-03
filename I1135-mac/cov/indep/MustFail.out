@@ -1,0 +1,55 @@
+scratch1135/cov/indep/MustFail.lean:13:86: error: Tactic `decide` failed for proposition
+  (let __src := M1capd;
+      { xhat := __src.xhat, h := __src.h, g := __src.g, J := __src.J, Y := fun i j => M1capd.Y j i }).check =
+    true
+because its `Decidable` instance
+  instDecidableEqBool
+    (let __src := M1capd;
+      { xhat := __src.xhat, h := __src.h, g := __src.g, J := __src.J, Y := fun i j => M1capd.Y j i }).check
+    true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    (let __src := M1capd;
+      { xhat := __src.xhat, h := __src.h, g := __src.g, J := __src.J, Y := fun i j => M1capd.Y j i }).check,
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+scratch1135/cov/indep/MustFail.lean:14:91: error: Tactic `decide` failed for proposition
+  (let __src := M3cert;
+      { xhat := __src.xhat, w := __src.w, Yg := __src.Yg, YJ := fun i j => M3cert.YJ j i, Y := __src.Y }).check =
+    true
+because its `Decidable` instance
+  instDecidableEqBool
+    (let __src := M3cert;
+      { xhat := __src.xhat, w := __src.w, Yg := __src.Yg, YJ := fun i j => M3cert.YJ j i, Y := __src.Y }).check
+    true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    (let __src := M3cert;
+      { xhat := __src.xhat, w := __src.w, Yg := __src.Yg, YJ := fun i j => M3cert.YJ j i, Y := __src.Y }).check,
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+scratch1135/cov/indep/MustFail.lean:15:44: error: Tactic `decide` failed for proposition
+  M5cert.check = false
+because its `Decidable` instance
+  instDecidableEqBool M5cert.check false
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match M5cert.check, false with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+DECL DSS.Krawczyk.Review.wrong1 13
+DECL DSS.Krawczyk.Review.wrong2 14
+DECL DSS.Krawczyk.Review.wrong3 15

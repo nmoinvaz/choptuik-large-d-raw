@@ -1,0 +1,180 @@
+scratch1135/cov/indep/MustFail1133.lean:30:11: error: unsolved goals
+case e'_9.succ
+a t : ℝ
+ht0 : t ≠ 0
+ht1 : t ≠ 1
+h1t : 1 - t ≠ 0
+k : ℕ
+h :
+  HasDerivAt (fun i => ((1 + a) * i / (1 - i)) ^ (k + 1))
+    (↑(k + 1) * ((1 + a) * t / (1 - t)) ^ (k + 1 - 1) * ((1 + a) / (1 - t) ^ 2)) t
+⊢ (1 + a) * (1 - t) * ((1 + a) * t / (1 - t)) ^ k = (1 + a) * ((1 + a) * t / (1 - t)) ^ k
+scratch1135/cov/indep/MustFail1133.lean:37:52: error: unsolved goals
+case e'_9
+a t : ℝ
+ha : -1 < a
+ht0 : 0 < t
+ht1 : t < 1
+N : ℝ
+h1t : 0 < 1 - t
+ha1 : 1 + a ≠ 0
+hu : 0 < (1 + a) * t / (1 - t)
+h : HasDerivAt (fun y => ((1 + a) * y / (1 - y)) ^ N) ((1 + a) / (1 - t) ^ 2 * N * ((1 + a) * t / (1 - t)) ^ (N - 1)) t
+⊢ (1 - t) * N = N
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1133.lean:51:106: error: unsolved goals
+R : Type u_1
+K : Type u_2
+inst✝ : Fintype K
+a t : ℝ
+ht0 : t ≠ 0
+ht1 : t ≠ 1
+N : ℕ
+α β γ : R → K → ℝ → ℝ → ℝ
+f : K → ℝ → ℝ → ℝ
+θ : ℝ
+hf : ∀ (k : K), DifferentiableAt ℝ (fun s => f k s θ) t
+i : R
+k : K
+x✝ : k ∈ univ
+⊢ α i k t θ * EN a N t * deriv (fun s => f k s θ) t + α i k t θ * EN a N t * ↑N * (t - t ^ 2)⁻¹ * f k t θ +
+        EN a N t * f k t θ * γ i k t θ +
+      EN a N t * β i k t θ * deriv (f k t) θ =
+    α i k t θ * EN a N t * deriv (fun s => f k s θ) t + α i k t θ * EN a N t * ↑N * f k t θ * t⁻¹ +
+        EN a N t * f k t θ * γ i k t θ +
+      EN a N t * β i k t θ * deriv (f k t) θ
+scratch1135/cov/indep/MustFail1133.lean:52:18: warning: This simp argument is unused:
+  opLE
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [opL, opLs, lamN]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1133.lean:52:30: warning: This simp argument is unused:
+  lamN
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [opL, opLE, opLs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1133.lean:62:59: error: unsolved goals
+R : Type u_1
+K : Type u_2
+inst✝ : Fintype K
+a t : ℝ
+ha : -1 < a
+ht0 : 0 < t
+ht1 : t < 1
+N : ℝ
+α β γ : R → K → ℝ → ℝ → ℝ
+f : K → ℝ → ℝ → ℝ
+θ : ℝ
+hf : ∀ (k : K), DifferentiableAt ℝ (fun s => f k s θ) t
+i : R
+k : K
+x✝ : k ∈ univ
+⊢ α i k t θ * ENr a N t * deriv (fun s => f k s θ) t + α i k t θ * ENr a N t * N * (t - t ^ 2)⁻¹ * f k t θ +
+        ENr a N t * f k t θ * γ i k t θ +
+      ENr a N t * β i k t θ * deriv (f k t) θ =
+    α i k t θ * ENr a N t * deriv (fun s => f k s θ) t + α i k t θ * ENr a N t * N * f k t θ * t⁻¹ +
+        ENr a N t * f k t θ * γ i k t θ +
+      ENr a N t * β i k t θ * deriv (f k t) θ
+scratch1135/cov/indep/MustFail1133.lean:89:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  EN a N t * opLE N ?m.667 ?m.668 ?m.669 f i t θ
+in the target expression
+  EN a N t *
+      opLs (fun s => ↑N / s) (fun i k x x_1 => (Φ' i) (0, Pi.single k 1, 0))
+        (fun i k x x_1 => (Φ' i) (0, 0, Pi.single k 1)) (fun i k x x_1 => (Φ' i) (Pi.single k 1, 0, 0)) f i t θ =
+    (Φ' i) (jet (fun k s φ => EN a N s * f k s φ) t θ)
+
+case e'_9
+R : Type u_1
+K : Type u_2
+inst✝¹ : Fintype K
+inst✝ : DecidableEq K
+a t : ℝ
+ht0 : t ≠ 0
+ht1 : t ≠ 1
+N : ℕ
+θ : ℝ
+Φ : R → (K → ℝ) × (K → ℝ) × (K → ℝ) → ℝ
+Φ' : R → (K → ℝ) × (K → ℝ) × (K → ℝ) →L[ℝ] ℝ
+Y0 f : K → ℝ → ℝ → ℝ
+i : R
+hΦ : HasFDerivAt (Φ i) (Φ' i) (jet Y0 t θ)
+hYt : ∀ (k : K), DifferentiableAt ℝ (fun s => Y0 k s θ) t
+hYθ : ∀ (k : K), DifferentiableAt ℝ (fun φ => Y0 k t φ) θ
+hft : ∀ (k : K), DifferentiableAt ℝ (fun s => f k s θ) t
+hfθ : ∀ (k : K), DifferentiableAt ℝ (fun φ => f k t φ) θ
+hgt : ∀ (k : K), DifferentiableAt ℝ (fun s => EN a N s * f k s θ) t
+hgθ : ∀ (k : K), DifferentiableAt ℝ (fun φ => EN a N t * f k t φ) θ
+hpath :
+  HasDerivAt (fun ε => jet Y0 t θ + ε • jet (fun k s φ => EN a N s * f k s φ) t θ)
+    (jet (fun k s φ => EN a N s * f k s φ) t θ) 0
+h :
+  HasDerivAt (Φ i ∘ fun ε => jet Y0 t θ + ε • jet (fun k s φ => EN a N s * f k s φ) t θ)
+    ((Φ' i) (jet (fun k s φ => EN a N s * f k s φ) t θ)) 0
+⊢ EN a N t *
+      opLs (fun s => ↑N / s) (fun i k x x_1 => (Φ' i) (0, Pi.single k 1, 0))
+        (fun i k x x_1 => (Φ' i) (0, 0, Pi.single k 1)) (fun i k x x_1 => (Φ' i) (Pi.single k 1, 0, 0)) f i t θ =
+    (Φ' i) (jet (fun k s φ => EN a N s * f k s φ) t θ)
+scratch1135/cov/indep/MustFail1133.lean:105:2: error: Tactic `rfl` failed: The left-hand side
+  splitY a N b j
+is not definitionally equal to the right-hand side
+  (1 + a) ^ (N - 1) * ∑ i ∈ range (j + 1), b i * ↑((N + j - i - 1).choose (j - i))
+
+a : ℝ
+N : ℕ
+b : ℕ → ℝ
+j : ℕ
+⊢ splitY a N b j = (1 + a) ^ (N - 1) * ∑ i ∈ range (j + 1), b i * ↑((N + j - i - 1).choose (j - i))
+scratch1135/cov/indep/MustFail1133.lean:113:2: error: Tactic `rfl` failed: The left-hand side
+  splitY a N b j
+is not definitionally equal to the right-hand side
+  (1 + a) ^ N * ∑ i ∈ range (j + 1), b i * ↑((N + j - i).choose (j - i))
+
+a : ℝ
+N : ℕ
+b : ℕ → ℝ
+j : ℕ
+⊢ splitY a N b j = (1 + a) ^ N * ∑ i ∈ range (j + 1), b i * ↑((N + j - i).choose (j - i))
+scratch1135/cov/indep/MustFail1133.lean:124:2: error: Tactic `rfl` failed: The left-hand side
+  (-1) ^ l * ↑(N.choose l) * splitY a N b (j - l)
+is not definitionally equal to the right-hand side
+  ↑(N.choose l) * ((1 + a) ^ N * ∑ i ∈ range (j - l + 1), b i * ↑((N + (j - l) - i - 1).choose (j - l - i)))
+
+case e_a
+a : ℝ
+ha : 1 + a ≠ 0
+N : ℕ
+b : ℕ → ℝ
+j l : ℕ
+hl : l ∈ range (j + 1)
+⊢ (-1) ^ l * ↑(N.choose l) * splitY a N b (j - l) =
+    ↑(N.choose l) * ((1 + a) ^ N * ∑ i ∈ range (j - l + 1), b i * ↑((N + (j - l) - i - 1).choose (j - l - i)))
+scratch1135/cov/indep/MustFail1133.lean:128:71: error: unsolved goals
+a : ℝ
+ha : 1 + a ≠ 0
+N : ℕ
+b : ℕ → ℝ
+⊢ (1 + a) ^ N = (1 + a) ^ (N - 1) ∨ (coeff N) (ENps a N * PowerSeries.mk b) = 0
+DECL DSS.Review1133.wrong_EN 20
+DECL DSS.Review1133.wrong_ENr 35
+DECL DSS.Review1133.wrong_b0 126
+DECL DSS.Review1133.wrong_conj 48
+DECL DSS.Review1133.wrong_conjr 58
+DECL DSS.Review1133.wrong_eps 69
+DECL DSS.Review1133.wrong_inv_sign 115
+DECL DSS.Review1133.wrong_map_binom 107
+DECL DSS.Review1133.wrong_map_pow 99

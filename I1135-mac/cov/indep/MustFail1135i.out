@@ -1,0 +1,298 @@
+scratch1135/cov/indep/MustFail1135i.lean:21:0: error: Not a definitional equality: the left-hand side
+  ds (sph g) s t χ
+is not definitionally equal to the right-hand side
+  ps g s t + 1
+scratch1135/cov/indep/MustFail1135i.lean:22:86: error: Type mismatch
+  rfl
+has type
+  ?m.9 = ?m.9
+but is expected to have type
+  ds (sph g) s t χ = ps g s t + 1
+scratch1135/cov/indep/MustFail1135i.lean:24:0: error: Not a definitional equality: the left-hand side
+  dt (sph g)
+is not definitionally equal to the right-hand side
+  sph (ps g)
+scratch1135/cov/indep/MustFail1135i.lean:25:66: error: Type mismatch
+  rfl
+has type
+  ?m.3 = ?m.3
+but is expected to have type
+  dt (sph g) = sph (ps g)
+scratch1135/cov/indep/MustFail1135i.lean:28:75: error: unsolved goals
+g : ℝ → ℝ → ℝ
+s t χ : ℝ
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135i.lean:33:49: error: unsolved goals
+Y : ℝ → ℝ
+g : ℝ → ℝ → ℝ
+s t χ : ℝ
+hg : DifferentiableAt ℝ (fun x => g x t) s
+h : HasDerivAt (fun i => i * Y χ * g i t) (1 * Y χ * g s t + s * Y χ * deriv (fun x => g x t) s) s
+⊢ Y χ * g s t + Y χ * s * deriv (fun x => g x t) s = Y χ * s * deriv (fun x => g x t) s
+scratch1135/cov/indep/MustFail1135i.lean:40:87: error: unsolved goals
+Y : ℝ → ℝ
+g : ℝ → ℝ → ℝ
+s t χ : ℝ
+⊢ (fun x => s * Y χ * deriv (g s) x) t = s * Y χ * ps g s t
+scratch1135/cov/indep/MustFail1135i.lean:42:24: warning: This simp argument is unused:
+  pt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dt, conjF]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135i.lean:46:108: error: unsolved goals
+Y : ℝ → ℝ
+g : ℝ → ℝ → ℝ
+s t χ : ℝ
+e : (fun x => conjF Y g s t x) = fun x => s * g s t * Y x
+⊢ (fun x => s * g s t * deriv Y x) χ = g s t * deriv Y χ
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135i.lean:55:79: error: unsolved goals
+c Φ γ ψ v₁ v₂ : ℝ → ℝ → ℝ
+s t χ : ℝ
+⊢ γ s t * pt (pt Φ) s t * (c s t)⁻¹ ^ 3 * 2 - γ s t * (c s t)⁻¹ ^ 4 * pt Φ s t * pt c s t * 3 +
+                (c s t)⁻¹ ^ 2 * pt Φ s t * pt v₁ s t * (-1 / 2) +
+              (c s t)⁻¹ ^ 2 * pt Φ s t * pt v₂ s t * (-1 / 2) -
+            (c s t)⁻¹ ^ 2 * pt (pt ψ) s t +
+          (c s t)⁻¹ ^ 3 * pt Φ s t * pt γ s t +
+        (c s t)⁻¹ ^ 3 * pt c s t * pt ψ s t +
+      ps ψ s t =
+    pt (pt Φ) s t * (c s t)⁻¹ ^ 3 * ψ s t * 2 + (c s t)⁻¹ ^ 2 * pt Φ s t * pt v₁ s t * (-1 / 2) +
+                (c s t)⁻¹ ^ 2 * pt Φ s t * pt v₂ s t * (-1 / 2) -
+              (c s t)⁻¹ ^ 2 * pt (pt γ) s t +
+            (c s t)⁻¹ ^ 3 * pt Φ s t * pt ψ s t +
+          (c s t)⁻¹ ^ 3 * pt c s t * pt γ s t -
+        (c s t)⁻¹ ^ 4 * pt Φ s t * pt c s t * ψ s t * 3 +
+      ps γ s t
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135i.lean:62:83: error: unsolved goals
+κ : ℝ
+c Φ γ ψ v₁ v₂ : ℝ → ℝ → ℝ
+s t χ : ℝ
+⊢ -(κ * γ s t * pt Φ s t ^ 2 * (c s t)⁻¹ ^ 3) + κ * pt Φ s t * (c s t)⁻¹ ^ 2 * pt ψ s t * 2 - (c s t)⁻¹ * ps γ s t +
+            (c s t)⁻¹ ^ 2 * pt (pt v₁) s t * (1 / 2) +
+          (c s t)⁻¹ ^ 2 * pt (pt v₂) s t * (1 / 2) +
+        (c s t)⁻¹ ^ 3 * pt v₁ s t * pt c s t * (-1 / 2) +
+      (c s t)⁻¹ ^ 3 * pt c s t * pt v₂ s t * (-1 / 2) =
+    κ * pt Φ s t * (c s t)⁻¹ ^ 2 * pt γ s t * 2 - κ * pt Φ s t ^ 2 * (c s t)⁻¹ ^ 3 * ψ s t - (c s t)⁻¹ * ps ψ s t +
+            (c s t)⁻¹ ^ 2 * pt (pt v₁) s t * (1 / 2) +
+          (c s t)⁻¹ ^ 2 * pt (pt v₂) s t * (1 / 2) +
+        (c s t)⁻¹ ^ 3 * pt v₁ s t * pt c s t * (-1 / 2) +
+      (c s t)⁻¹ ^ 3 * pt c s t * pt v₂ s t * (-1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135i.lean:70:64: error: unsolved goals
+c Φ γ ψ v₁ v₂ : ℝ → ℝ → ℝ
+Y : ℝ → ℝ
+s t χ : ℝ
+hs : s ≠ 0
+hsin : sin χ ≠ 0
+hcos : cos χ ≠ 0
+hψ : DifferentiableAt ℝ (fun x => ψ x t) s
+⊢ sin χ * Y χ * s * γ s t * pt (pt Φ) s t * c s t * (c s t)⁻¹ ^ 4 * cos χ * 16 -
+                        sin χ * Y χ * s * γ s t * pt Φ s t * pt c s t * (c s t)⁻¹ ^ 4 * cos χ * 24 -
+                      sin χ * Y χ * s * pt Φ s t * (c s t)⁻¹ ^ 2 * pt v₁ s t * cos χ * 4 -
+                    sin χ * Y χ * s * pt Φ s t * (c s t)⁻¹ ^ 2 * pt v₂ s t * cos χ * 4 +
+                  sin χ * Y χ * s * pt Φ s t * (c s t)⁻¹ ^ 3 * pt γ s t * cos χ * 8 +
+                sin χ * Y χ * s * pt c s t * (c s t)⁻¹ ^ 3 * pt ψ s t * cos χ * 8 -
+              sin χ * Y χ * s * (c s t)⁻¹ ^ 2 * pt (pt ψ) s t * cos χ * 8 +
+            sin χ * Y χ * s * ps ψ s t * cos χ * 8 +
+          sin χ * Y χ * ψ s t * cos χ * 8 -
+        sin χ ^ 2 * ψ s t * deriv Y χ * 2 +
+      ψ s t * cos χ ^ 2 * deriv Y χ * 2 =
+    sin χ * Y χ * s * γ s t * pt (pt Φ) s t * c s t * (c s t)⁻¹ ^ 4 * cos χ * 16 -
+                        sin χ * Y χ * s * γ s t * pt Φ s t * pt c s t * (c s t)⁻¹ ^ 4 * cos χ * 24 -
+                      sin χ * Y χ * s * pt Φ s t * (c s t)⁻¹ ^ 2 * pt v₁ s t * cos χ * 4 -
+                    sin χ * Y χ * s * pt Φ s t * (c s t)⁻¹ ^ 2 * pt v₂ s t * cos χ * 4 +
+                  sin χ * Y χ * s * pt Φ s t * (c s t)⁻¹ ^ 3 * pt γ s t * cos χ * 8 +
+                sin χ * Y χ * s * pt c s t * (c s t)⁻¹ ^ 3 * pt ψ s t * cos χ * 8 -
+              sin χ * Y χ * s * (c s t)⁻¹ ^ 2 * pt (pt ψ) s t * cos χ * 8 +
+            sin χ * Y χ * s * ps ψ s t * cos χ * 8 +
+          sin χ * Y χ * γ s t * cos χ * 8 -
+        sin χ ^ 2 * γ s t * deriv Y χ * 2 +
+      γ s t * cos χ ^ 2 * deriv Y χ * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135i.lean:81:74: error: unsolved goals
+κ : ℝ
+c Φ γ ψ v₁ v₂ : ℝ → ℝ → ℝ
+Y : ℝ → ℝ
+s t χ : ℝ
+hs : s ≠ 0
+hc : c s t ≠ 0
+hsin : sin χ ≠ 0
+hcos : cos χ ≠ 0
+hγ : DifferentiableAt ℝ (fun x => γ x t) s
+⊢ sin χ * Y χ * κ * s * pt Φ s t * c s t * pt ψ s t * cos χ * 16 -
+                      sin χ * Y χ * κ * s * pt Φ s t ^ 2 * γ s t * cos χ * 8 +
+                    sin χ * Y χ * s * c s t * pt (pt v₁) s t * cos χ * 4 +
+                  sin χ * Y χ * s * c s t * pt (pt v₂) s t * cos χ * 4 -
+                sin χ * Y χ * s * c s t ^ 2 * ps γ s t * cos χ * 8 -
+              sin χ * Y χ * s * pt v₁ s t * pt c s t * cos χ * 4 -
+            sin χ * Y χ * s * pt c s t * pt v₂ s t * cos χ * 4 -
+          sin χ * Y χ * γ s t * c s t ^ 2 * cos χ * 8 +
+        sin χ ^ 2 * γ s t * c s t ^ 2 * deriv Y χ * 2 -
+      γ s t * c s t ^ 2 * cos χ ^ 2 * deriv Y χ * 2 =
+    sin χ * Y χ * κ * s * pt Φ s t * c s t * pt ψ s t * cos χ * 16 -
+                      sin χ * Y χ * κ * s * pt Φ s t ^ 2 * γ s t * cos χ * 8 +
+                    sin χ * Y χ * s * c s t * pt (pt v₁) s t * cos χ * 4 +
+                  sin χ * Y χ * s * c s t * pt (pt v₂) s t * cos χ * 4 -
+                sin χ * Y χ * s * c s t ^ 2 * ps γ s t * cos χ * 8 -
+              sin χ * Y χ * s * pt v₁ s t * pt c s t * cos χ * 4 -
+            sin χ * Y χ * s * pt c s t * pt v₂ s t * cos χ * 4 +
+          sin χ * Y χ * γ s t * c s t ^ 2 * cos χ * 8 -
+        sin χ ^ 2 * γ s t * c s t ^ 2 * deriv Y χ * 2 +
+      γ s t * c s t ^ 2 * cos χ ^ 2 * deriv Y χ * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135i.lean:89:89: error: unsolved goals
+χ : ℝ
+h : HasDerivAt (fun x => cos (2 * x)) (-sin (2 * χ) * (2 * 1)) χ
+⊢ -(sin (χ * 2) * 2) = -sin (χ * 2)
+scratch1135/cov/indep/MustFail1135i.lean:96:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv (fun x => cos (2 * x)) ?χ
+in the target expression
+  cos χ ^ 2 + (cos χ / sin χ - sin χ / cos χ) * deriv (fun x => cos x ^ 2) χ / 4 = 0
+
+χ : ℝ
+hsin : sin χ ≠ 0
+hcos : cos χ ≠ 0
+⊢ cos χ ^ 2 + (cos χ / sin χ - sin χ / cos χ) * deriv (fun x => cos x ^ 2) χ / 4 = 0
+scratch1135/cov/indep/MustFail1135i.lean:104:70: error: unsolved goals
+c Φ γ ψ : ℝ → ℝ → ℝ
+s t χ : ℝ
+hs : s ≠ 0
+hsin : sin χ ≠ 0
+hcos : cos χ ≠ 0
+hψ : DifferentiableAt ℝ (fun x => ψ x t) s
+z : (fun x x_1 x_2 => 0) = conjF (fun x => cos (2 * x)) fun x x_1 => 0
+⊢ s * cos (2 * χ) * W0 c Φ γ ψ (fun x x_1 => 0) (fun x x_1 => 0) s t =
+    cos (2 * χ) * W0 c Φ γ ψ (fun x x_1 => 0) (fun x x_1 => 0) s t
+scratch1135/cov/indep/MustFail1135i.lean:113:78: error: unsolved goals
+κ : ℝ
+c Φ γ ψ : ℝ → ℝ → ℝ
+s t χ : ℝ
+hs : s ≠ 0
+hc : c s t ≠ 0
+hsin : sin χ ≠ 0
+hcos : cos χ ≠ 0
+hγ : DifferentiableAt ℝ (fun x => γ x t) s
+z : (fun x x_1 x_2 => 0) = conjF (fun x => cos (2 * x)) fun x x_1 => 0
+⊢ s * cos (2 * χ) * E0 κ c Φ γ ψ (fun x x_1 => 0) (fun x x_1 => 0) s t =
+    cos (2 * χ) * E0 κ c Φ γ ψ (fun x x_1 => 0) (fun x x_1 => 0) s t
+scratch1135/cov/indep/MustFail1135i.lean:122:84: error: unsolved goals
+c Φ γ ψ v₁ v₂ : ℝ → ℝ → ℝ
+s t χ : ℝ
+hs : s ≠ 0
+hsin : sin χ ≠ 0
+hcos : cos χ ≠ 0
+hψ : DifferentiableAt ℝ (fun x => ψ x t) s
+⊢ s * cos (2 * χ) * W0 c Φ γ ψ v₁ v₂ s t = s * cos χ * W0 c Φ γ ψ v₁ v₂ s t
+scratch1135/cov/indep/MustFail1135i.lean:129:86: error: unsolved goals
+κ : ℝ
+c Φ γ ψ v₁ v₂ : ℝ → ℝ → ℝ
+s t χ : ℝ
+hs : s ≠ 0
+hc : c s t ≠ 0
+hsin : sin χ ≠ 0
+hcos : cos χ ≠ 0
+hγ : DifferentiableAt ℝ (fun x => γ x t) s
+⊢ s * cos (2 * χ) * E0 κ c Φ γ ψ v₁ v₂ s t = s * cos χ * E0 κ c Φ γ ψ v₁ v₂ s t
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135i.lean:133:88: error: unsolved goals
+χ : ℝ
+h : HasDerivAt (fun i => cos i ^ 2) (↑2 * cos χ ^ (2 - 1) * -sin χ) χ
+⊢ -(cos χ * sin χ * 2) = -(cos χ * sin χ)
+scratch1135/cov/indep/MustFail1135i.lean:143:2: error: ring failed, ring expressions not equal
+χ : ℝ
+hsin : sin χ ≠ 0
+hcos : cos χ ≠ 0
+⊢ -(cos χ ^ 2 * 2) - sin χ ^ 2 * 2 = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135i.lean:149:90: error: unsolved goals
+c Φ γ ψ v₁ v₂ : ℝ → ℝ → ℝ
+s t χ : ℝ
+hs : s ≠ 0
+hsin : sin χ ≠ 0
+hcos : cos χ ≠ 0
+hψ : DifferentiableAt ℝ (fun x => ψ x t) s
+⊢ ψ s t * (1 / 2) = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135i.lean:157:92: error: unsolved goals
+κ : ℝ
+c Φ γ ψ v₁ v₂ : ℝ → ℝ → ℝ
+s t χ : ℝ
+hs : s ≠ 0
+hc : c s t ≠ 0
+hsin : sin χ ≠ 0
+hcos : cos χ ≠ 0
+hγ : DifferentiableAt ℝ (fun x => γ x t) s
+⊢ -γ s t = 0
+scratch1135/cov/indep/MustFail1135i.lean:164:24: error: not a positivity goal
+scratch1135/cov/indep/MustFail1135i.lean:168:24: error: not a positivity goal
+DECL DSS.L2Operator.wrong_E_conj_cos_sq 153
+DECL DSS.L2Operator.wrong_E_conj_l2 109
+DECL DSS.L2Operator.wrong_E_conj_l2_warps 125
+DECL DSS.L2Operator.wrong_W_conj_cos_sq 145
+DECL DSS.L2Operator.wrong_W_conj_l2 100
+DECL DSS.L2Operator.wrong_W_conj_l2_warps 118
+DECL DSS.L2Operator.wrong_bracket_cos_sq 138
+DECL DSS.L2Operator.wrong_bracket_cos_two 94
+DECL DSS.L2Operator.wrong_cos_pi_div_four_ne 166
+DECL DSS.L2Operator.wrong_deriv_cos_sq 132
+DECL DSS.L2Operator.wrong_deriv_cos_two 88
+DECL DSS.L2Operator.wrong_ds_conj 31
+DECL DSS.L2Operator.wrong_ds_sph 21
+DECL DSS.L2Operator.wrong_dt_conj 39
+DECL DSS.L2Operator.wrong_dt_sph 24
+DECL DSS.L2Operator.wrong_dχ_conj 45
+DECL DSS.L2Operator.wrong_dχ_sph 27
+DECL DSS.L2Operator.wrong_rowE_conj 77
+DECL DSS.L2Operator.wrong_rowE_sph 59
+DECL DSS.L2Operator.wrong_rowW_conj 66
+DECL DSS.L2Operator.wrong_rowW_sph 52
+DECL DSS.L2Operator.wrong_sin_pi_div_four_ne 162

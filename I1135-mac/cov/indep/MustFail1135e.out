@@ -1,0 +1,381 @@
+scratch1135/cov/indep/MustFail1135e.lean:33:4: error: ring failed, ring expressions not equal
+R P Q : ℝ → ℂ
+I : Set ℝ
+f f1 f2 g g1 g2 : ℝ → ℂ
+hf : LSol R P Q I f f1 f2
+hg : LSol R P Q I g g1 g2
+t : ℝ
+ht : t ∈ I
+d0 : HasDerivAt f (f1 t) t
+d1 : HasDerivAt f1 (f2 t) t
+e : R t * f2 t + P t * f1 t + Q t * f t = 0
+k0 : HasDerivAt g (g1 t) t
+k1 : HasDerivAt g1 (g2 t) t
+e' : R t * g2 t + P t * g1 t + Q t * g t = 0
+⊢ -(f t * P t * g1 t * 2) + g t * P t * f1 t * 2 = 0
+scratch1135/cov/indep/MustFail1135e.lean:44:64: error: Application type mismatch: The argument
+  hW t ht
+has type
+  wr g g1 k k1 t = 0
+but is expected to have type
+  wr g g1 k k1 t ≠ 0
+in the application
+  HasDerivAt.div (lwr_deriv hp hq' ht).left (lwr_deriv hg hk ht).left (hW t ht)
+scratch1135/cov/indep/MustFail1135e.lean:47:24: error: Application type mismatch: The argument
+  hW t ht
+has type
+  wr g g1 k k1 t = 0
+but is expected to have type
+  wr g g1 k k1 t ≠ 0
+in the application
+  HasDerivAt.div d1 d2 (hW t ht)
+scratch1135/cov/indep/MustFail1135e.lean:56:88: error: Application type mismatch: The argument
+  hW t ht
+has type
+  wr g g1 k k1 t = 0
+but is expected to have type
+  ?m.341 ≠ 0
+in the application
+  eq_div_iff (hW t ht)
+scratch1135/cov/indep/MustFail1135e.lean:56:88: error: Application type mismatch: The argument
+  hW t ht
+has type
+  wr g g1 k k1 t = 0
+but is expected to have type
+  ?m.341 ≠ 0
+in the application
+  eq_div_iff (hW t ht)
+scratch1135/cov/indep/MustFail1135e.lean:71:4: error: ring failed, ring expressions not equal
+R P Q : ℝ → ℂ
+I : Set ℝ
+hI : IsOpen I
+hc : IsPreconnected I
+hR : ∀ t ∈ I, R t ≠ 0
+f f1 f2 g g1 g2 μ μ1 : ℝ → ℂ
+hf : LSol R P Q I f f1 f2
+hg : LSol R P Q I g g1 g2
+hμ : ∀ t ∈ I, HasDerivAt μ (μ1 t) t
+hμR : ∀ t ∈ I, μ1 t * R t = -μ t * P t
+t : ℝ
+ht : t ∈ I
+d : HasDerivAt (wr f f1 g g1) (f t * g2 t - f2 t * g t) t
+e : R t * (f t * g2 t - f2 t * g t) = -P t * wr f f1 g g1 t
+⊢ -(wr f f1 g g1 t * μ t * P t * 2) = 0
+scratch1135/cov/indep/MustFail1135e.lean:84:2: error: ring failed, ring expressions not equal
+n : ℕ
+s : ℂ
+y y1 y2 : ℝ → ℂ
+hy : ∀ x ∈ Set.Ioo 0 1, HasDerivAt y (y1 x) x
+hy1 : ∀ x ∈ Set.Ioo 0 1, HasDerivAt y1 (y2 x) x
+hL : ∀ x ∈ Set.Ioo 0 1, Lop n s y x = 0
+x : ℝ
+hx : x ∈ Set.Ioo 0 1
+hev : deriv y =ᶠ[𝓝 x] y1
+e :
+  ↑x ^ 2 * (1 - ↑x ^ 2) * y2 x + ↑x * (↑n - 2 - 2 * (s + 1) * ↑x ^ 2) * y1 x - (↑n - 2 + s * (s + 1) * ↑x ^ 2) * y x = 0
+⊢ ↑x * ↑(n + 1) * y1 x - ↑x * y1 x * ↑n - ↑(n + 1) * y x + y x * ↑n = 0
+scratch1135/cov/indep/MustFail1135e.lean:90:29: error: linarith failed to find a contradiction
+x : ℝ
+hx : x ∈ Set.Ioo 0 2
+a✝ : 1 - x ^ 2 = 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135e.lean:118:4: error: ring failed, ring expressions not equal
+n : ℕ
+s : ℂ
+w w1 w2 : ℝ → ℂ
+hw : Sol ((1 + s) / 2) ((2 + s) / 2) ((↑n + 3) / 2) (Set.Ioo 0 1) w w1 w2
+x : ℝ
+hx : x ∈ Set.Ioo 0 1
+d0 : HasDerivAt w (w1 (x ^ 2)) (x ^ 2)
+d1 : HasDerivAt w1 (w2 (x ^ 2)) (x ^ 2)
+h2 : HasDerivAt (fun t => t ^ 2) (2 * x) x
+hW : HasDerivAt (fun t => w (t ^ 2)) (↑(2 * x) * w1 (x ^ 2)) x
+hW1 : HasDerivAt (fun t => w1 (t ^ 2)) (↑(2 * x) * w2 (x ^ 2)) x
+e :
+  ↑x ^ 2 * (1 - ↑x ^ 2) * w2 (x ^ 2) + ((↑n + 3) / 2 - ((1 + s) / 2 + (2 + s) / 2 + 1) * ↑x ^ 2) * w1 (x ^ 2) -
+      (1 + s) / 2 * ((2 + s) / 2) * w (x ^ 2) =
+    0
+⊢ -(↑x ^ 3 * w1 (x ^ 2) * 4) = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135e.lean:122:83: error: unsolved goals
+w w1 v v1 : ℝ → ℂ
+x : ℝ
+⊢ ↑x ^ 3 * w (x ^ 2) * v1 (x ^ 2) * 2 - ↑x ^ 3 * v (x ^ 2) * w1 (x ^ 2) * 2 =
+    ↑x ^ 3 * w (x ^ 2) * v1 (x ^ 2) - ↑x ^ 3 * v (x ^ 2) * w1 (x ^ 2)
+scratch1135/cov/indep/MustFail1135e.lean:128:29: error: linarith failed to find a contradiction
+x : ℝ
+hx : x ^ 2 ≤ 1
+a✝ : 1 - x ^ 2 = 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135e.lean:135:37: error: linarith failed to find a contradiction
+n : ℕ
+s : ℂ
+x : ℝ
+hx : x ^ 2 ≤ 1
+a✝ : 1 - x ^ 2 ≤ 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135e.lean:151:49: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+scratch1135/cov/indep/MustFail1135e.lean:160:82: error: linarith failed to find a contradiction
+x : ℝ
+hx : x ∈ Set.Ioo 0 2
+a✝ : 1 ≤ x ^ 2
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135e.lean:164:52: error(lean.invalidField): Invalid field `ne'`: The environment does not contain `Real.le.ne'`, so it is not possible to project the field `ne'` from an expression
+  hx.left
+of type `Real.le✝ 0 x`
+scratch1135/cov/indep/MustFail1135e.lean:165:45: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ Set.Icc 0 1
+but is expected to have type
+  x ∈ Set.Ioo 0 1
+in the application
+  sq_lt_one_of_mem hx
+scratch1135/cov/indep/MustFail1135e.lean:172:85: error: Application type mismatch: The argument
+  hn
+has type
+  1 ≤ n
+but is expected to have type
+  2 ≤ n
+in the application
+  muY_identity hn
+scratch1135/cov/indep/MustFail1135e.lean:179:78: error: Application type mismatch: The argument
+  h₀
+has type
+  wr f f1 g g1 x₀ = 0
+but is expected to have type
+  wr f f1 g g1 x₀ ≠ 0
+in the application
+  mul_ne_zero (muY_ne n s hx₀) h₀
+scratch1135/cov/indep/MustFail1135e.lean:190:48: error: Application type mismatch: The argument
+  fun e => hs ?m.249
+has type
+  ∀ (e : ?m.248), False
+but is expected to have type
+  (1 + s) / 2 + (2 + s) / 2 - (↑n + 1) / 2 = 0
+in the application
+  ⟨nd_of_im ?m.245 ?m.246 ?m.247, fun e => hs ?m.249⟩
+scratch1135/cov/indep/MustFail1135e.lean:221:2: error: Type mismatch
+  wr_ne_of_ne hn hg hk hx₀ ?m.733
+has type
+  ∀ x ∈ Set.Ioo 0 1,
+    wr (Yv (loc₁ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2)))
+        (Yd (loc₁ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2)) (loc₁' ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2)))
+        (Yv (loc₂ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2)))
+        (Yd (loc₂ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2)) (loc₂' ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2))) x ≠
+      0
+but is expected to have type
+  ∀ x ∈ Set.Ioo 0 1,
+    wr (Yv (loc₁ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2)))
+        (Yd (loc₁ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2)) (loc₁' ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2)))
+        (Yv (loc₂ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2)))
+        (Yd (loc₂ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2)) (loc₂' ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2))) x =
+      0
+scratch1135/cov/indep/MustFail1135e.lean:250:14: error: Function expected at
+  hne
+but this term has type
+  f x₀ = 0
+
+Note: Expected a function because this term is being applied to the argument
+  (by rw [e3]; ring)
+scratch1135/cov/indep/MustFail1135e.lean:251:14: error: Function expected at
+  hne
+but this term has type
+  f1 x₀ = 0
+
+Note: Expected a function because this term is being applied to the argument
+  (by rw [e4]; ring)
+scratch1135/cov/indep/MustFail1135e.lean:271:98: error: unsolved goals
+n : ℕ
+s : ℂ
+x : ℝ
+⊢ ↑x = 2 * ↑x ∨ ₂F₁ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) (↑x ^ 2) = 0
+scratch1135/cov/indep/MustFail1135e.lean:277:14: error: Application type mismatch: The argument
+  sol_F (ND_abk n hs)
+has type
+  Sol ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) (Set.Ioo 0 1)
+    (fun t => ₂F₁ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) ↑t)
+    (fun t => dF ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) ↑t) fun t =>
+    ddF ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) ↑t
+but is expected to have type
+  Sol ((1 + s) / 2) ((2 + s) / 2) ((↑(n + 1) + 1) / 2) (Set.Ioo 0 1)
+    (fun t => ₂F₁ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) ↑t)
+    (fun t => dF ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) ↑t) fun t =>
+    ddF ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) ↑t
+in the application
+  ysol_of_sol (sol_F (ND_abk n hs))
+scratch1135/cov/indep/MustFail1135e.lean:288:22: error: unsolved goals
+n : ℕ
+s : ℂ
+hs : s.im ≠ 0
+h : ND ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2)
+hsq : ContinuousAt (fun x => ↑(x ^ 2)) 0
+hF : ContinuousAt (₂F₁ ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) ∘ fun x => ↑(x ^ 2)) 0
+hdF : ContinuousAt (dF ((1 + s) / 2) ((2 + s) / 2) ((↑n + 1) / 2) ∘ fun x => ↑(x ^ 2)) 0
+⊢ False
+scratch1135/cov/indep/MustFail1135e.lean:295:12: error: Application type mismatch: The argument
+  hx'
+has type
+  0 < x ∧ x < 1
+but is expected to have type
+  x ∈ Set.Ioo 0 0
+in the application
+  And.intro hx'
+scratch1135/cov/indep/MustFail1135e.lean:305:62: error: Application type mismatch: The argument
+  hlim
+has type
+  Tendsto (fun x => muY n s x * wr (yr n s) (yr' n s) y y1 x) (𝓝[>] 0) (𝓝 1)
+but is expected to have type
+  Tendsto ?m.94 ?m.95 (𝓝 0)
+in the application
+  tendsto_nhds_unique (Tendsto.congr' ?m.97 tendsto_const_nhds) hlim
+scratch1135/cov/indep/MustFail1135e.lean:315:41: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+scratch1135/cov/indep/MustFail1135e.lean:314:71: error: unsolved goals
+n : ℕ
+hn : 2 ≤ n
+s : ℂ
+⊢ ¬n - 2 = 0
+scratch1135/cov/indep/MustFail1135e.lean:319:2: error: Type mismatch
+  Tendsto.mono_left
+    (ContinuousAt.tendsto
+      (HasDerivAt.continuousAt
+        (hasDerivAt_muY n s
+          (Mathlib.Meta.NormNum.isNat_lt_true
+            (Mathlib.Meta.NormNum.isNat_pow (Eq.refl HPow.hPow) (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+              (Mathlib.Meta.NormNum.isNat_ofNat ℕ (Eq.refl 2)) Mathlib.Meta.NormNum.zero_natPow)
+            (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl false)))))
+    nhdsWithin_le_nhds
+has type
+  Tendsto (muY n s) (𝓝[?m.57] 0) (𝓝 (muY n s 0))
+but is expected to have type
+  Tendsto (muY n s) (𝓝[>] 0) (𝓝 (muY n s 1))
+scratch1135/cov/indep/MustFail1135e.lean:328:15: error: Application type mismatch: The argument
+  hn
+has type
+  2 ≤ n
+but is expected to have type
+  3 ≤ n
+in the application
+  muY_zero hn
+scratch1135/cov/indep/MustFail1135e.lean:346:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * 0
+in the target expression
+  Tendsto (fun x => muY n s x * yr' n s x * y x) (𝓝[>] 0) (𝓝 (muY n s 0 * yr' n s 0 * 1))
+
+n : ℕ
+hn : 2 ≤ n
+s : ℂ
+hs : s.im ≠ 0
+y y1 y2 : ℝ → ℂ
+hy : YSol n s y y1 y2
+h0 : Tendsto y (𝓝[>] 0) (𝓝 1)
+hb1 : IsBoundedUnder (fun x1 x2 => x1 ≤ x2) (𝓝[>] 0) fun x => ‖y1 x‖
+c0 : ContinuousAt (yr n s) 0
+c1 : ContinuousAt (yr' n s) 0
+v0 : yr n s 0 = 0
+v1 : yr' n s 0 = 1
+hμ : Tendsto (muY n s) (𝓝[>] 0) (𝓝 (muY n s 0))
+t1 : Tendsto (fun x => muY n s x * yr n s x) (𝓝[>] 0) (𝓝 0)
+t2 : Tendsto (fun x => muY n s x * yr' n s x * y x) (𝓝[>] 0) (𝓝 (muY n s 0 * yr' n s 0 * 1))
+⊢ Tendsto (fun x => muY n s x * wr (yr n s) (yr' n s) y y1 x) (𝓝[>] 0) (𝓝 0)
+scratch1135/cov/indep/MustFail1135e.lean:360:4: error: ring failed, ring expressions not equal
+n : ℕ
+hn : 2 ≤ n
+s : ℂ
+hs : s.im ≠ 0
+y y1 y2 : ℝ → ℂ
+hy : YSol n s y y1 y2
+hodd : ∀ (x : ℝ), y (-x) = y x
+hc : ContinuousAt y 0
+hb1 : IsBoundedUnder (fun x1 x2 => x1 ≤ x2) (𝓝[>] 0) fun x => ‖y1 x‖
+this : y 0 = y 0
+⊢ y 0 = 0
+scratch1135/cov/indep/MustFail1135e.lean:375:43: error: Application type mismatch: The argument
+  HasDerivAt.congr_deriv (HasDerivAt.const_mul s (dP (-s - 1))) ?m.220
+has type
+  HasDerivAt (fun y => s * (1 - ↑y) ^ (-s - 1)) ?m.218 t
+but is expected to have type
+  HasDerivAt (fun x => s * (1 - ↑x) ^ (-s)) ((fun x => s * (s + 1) * (1 - ↑x) ^ (-s - 1 - 1)) t) t
+in the application
+  And.intro (HasDerivAt.congr_deriv (HasDerivAt.const_mul s (dP (-s - 1))) ?m.220)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135e.lean:375:33: error: unsolved goals
+s : ℂ
+t : ℝ
+ht : t ∈ Set.Ioo 0 1
+hslit : 1 - ↑t ∈ slitPlane
+dP : ∀ (x : ℂ), HasDerivAt (fun u => (1 - ↑u) ^ x) (x * (1 - ↑t) ^ (x - 1) * -1) t
+⊢ s * (1 - ↑t) ^ (-1 - s) = s * (1 - ↑t) ^ (-s)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135e.lean:375:84: error: unsolved goals
+s : ℂ
+t : ℝ
+ht : t ∈ Set.Ioo 0 1
+hslit : 1 - ↑t ∈ slitPlane
+dP : ∀ (x : ℂ), HasDerivAt (fun u => (1 - ↑u) ^ x) (x * (1 - ↑t) ^ (x - 1) * -1) t
+⊢ s * (1 - ↑t) ^ (-2 - s) + s ^ 2 * (1 - ↑t) ^ (-2 - s) = ?m.218
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135e.lean:369:63: error: unsolved goals
+s : ℂ
+t : ℝ
+ht : t ∈ Set.Ioo 0 1
+hslit : 1 - ↑t ∈ slitPlane
+dP : ∀ (x : ℂ), HasDerivAt (fun u => (1 - ↑u) ^ x) (x * (1 - ↑t) ^ (x - 1) * -1) t
+p0 : (1 - ↑t) ^ (-s) = (1 - ↑t) ^ (-s - 1) * (1 - ↑t)
+p1 : (1 - ↑t) ^ (-s - 1) = (1 - ↑t) ^ (-s - 1 - 1) * (1 - ↑t)
+P : ℂ
+⊢ ↑t ^ 4 * s * P * 2 + ↑t ^ 4 * s ^ 2 * P * 2 - ↑t ^ 5 * s * P * 2 - ↑t ^ 5 * s ^ 2 * P * 2 = 0
+DECL DSS.Proposition2.wrong_R_ne 86
+DECL DSS.Proposition2.wrong_abel_Y 167
+DECL DSS.Proposition2.wrong_abel_const 59
+DECL DSS.Proposition2.wrong_basis 195
+DECL DSS.Proposition2.wrong_continuousAt_yr 279
+DECL DSS.Proposition2.wrong_hasDerivAt_muY 130
+DECL DSS.Proposition2.wrong_lspan_of_wr 35
+DECL DSS.Proposition2.wrong_lwr_deriv 20
+DECL DSS.Proposition2.wrong_muY_identity 144
+DECL DSS.Proposition2.wrong_muY_ne 162
+DECL DSS.Proposition2.wrong_muY_zero 313
+DECL DSS.Proposition2.wrong_multiple_of_wr 227
+DECL DSS.Proposition2.wrong_nd_loc 184
+DECL DSS.Proposition2.wrong_one_sub_sq_ne 125
+DECL DSS.Proposition2.wrong_selection 321
+DECL DSS.Proposition2.wrong_selection_odd 352
+DECL DSS.Proposition2.wrong_selection_of_tendsto 297
+DECL DSS.Proposition2.wrong_selection_zero 336
+DECL DSS.Proposition2.wrong_sq_lt_one_of_mem 159
+DECL DSS.Proposition2.wrong_tendsto_muY 317
+DECL DSS.Proposition2.wrong_wr_Y 120
+DECL DSS.Proposition2.wrong_wr_ne_of_ne 174
+DECL DSS.Proposition2.wrong_yr_eq 269
+DECL DSS.Proposition2.wrong_yr_ne 290
+DECL DSS.Proposition2.wrong_ysol_of_lop 73
+DECL DSS.Proposition2.wrong_ysol_of_sol 92
+DECL DSS.Proposition2.wrong_ysol_two 366
+DECL DSS.Proposition2.wrong_ysol_yr 274

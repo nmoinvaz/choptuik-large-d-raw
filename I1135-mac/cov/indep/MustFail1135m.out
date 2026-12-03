@@ -1,0 +1,237 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135m.lean:25:74: error: unsolved goals
+ν ξ : ℝ
+J : Jet
+hν : ν ≠ 0
+⊢ ξ * ν ^ 2 * J.cξ - ν ^ 2 * J.c * J.e + ν ^ 4 * J.c * J.e = ξ * ν ^ 2 * J.cξ - ν ^ 2 * J.c * J.e - ν ^ 4 * J.c * J.e
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135m.lean:32:104: error: unsolved goals
+ν ξ : ℝ
+J : Jet
+hν : ν ≠ 0
+⊢ ν ^ 2 * J.e * 4 - ν ^ 2 * J.y ^ 2 * 2 + ν ^ 4 * ξ * J.eξ * 4 - ν ^ 4 * J.e * 4 - ν ^ 4 * J.e * J.y ^ 2 * 2 +
+            ν ^ 4 * J.e ^ 2 * 4 -
+          ν ^ 4 * J.s ^ 2 * 2 -
+        ν ^ 6 * J.e * J.s ^ 2 * 2 -
+      ν ^ 6 * J.e ^ 2 * 4 =
+    ν ^ 2 * J.e * 4 - ν ^ 2 * J.y ^ 2 * 2 + ν ^ 4 * ξ * J.eξ * 4 - ν ^ 4 * J.e * 4 - ν ^ 4 * J.e * J.y ^ 2 * 2 -
+        ν ^ 4 * J.e * J.s ^ 2 * 2 -
+      ν ^ 4 * J.s ^ 2 * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135m.lean:41:52: error: unsolved goals
+ν ξ ω : ℝ
+J : Jet
+hν : ν ≠ 0
+⊢ ν * ξ * ω * J.yθ * 4 + ν * ξ ^ 2 * J.yξ * 4 - ν * J.c * J.s * 4 - ν ^ 3 * ξ * J.c * J.sξ * 4 -
+          ν ^ 3 * J.c * J.e * J.s * 4 +
+        ν ^ 3 * J.c * J.s * 4 +
+      ν ^ 5 * J.c * J.e * J.s * 4 =
+    ν * ξ * ω * J.yθ * 4 + ν * ξ ^ 2 * J.yξ * 4 - ν * J.c * J.s * 4 - ν ^ 3 * ξ * J.c * J.sξ * 4 + ν ^ 3 * J.c * J.s * 4
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135m.lean:50:30: error: unsolved goals
+ν ξ ω : ℝ
+J : Jet
+hν : ν ≠ 0
+⊢ -(ξ * ν ^ 2 * J.c * J.yξ * 4) + ξ * ν ^ 2 * ω * J.sθ * 4 + ξ ^ 2 * ν ^ 2 * J.sξ * 4 - ν ^ 2 * J.c * J.e * J.y * 4 +
+        ν ^ 2 * J.c * J.y * 4 +
+      ν ^ 4 * J.c * J.e * J.y * 4 =
+    -(ξ * ν ^ 2 * J.c * J.yξ * 4) + ξ * ν ^ 2 * ω * J.sθ * 4 + ξ ^ 2 * ν ^ 2 * J.sξ * 4 - ν ^ 2 * J.c * J.e * J.y * 4 +
+        ν ^ 2 * J.c * J.y * 4 +
+      ν ^ 3 * J.c * J.e * J.y * 4
+scratch1135/cov/indep/MustFail1135m.lean:61:2: error: unsolved goals
+case refine_1
+n : ℝ
+hn : 0 < n
+ξ : ℝ
+hs : √n ^ 2 = n
+h0 : √n ≠ 0
+⊢ n = n⁻¹
+scratch1135/cov/indep/MustFail1135m.lean:75:17: error: ring failed, ring expressions not equal
+ξ ω : ℝ
+J : Jet
+hη : J.e = J.y ^ 2 / 2
+h : ξ * J.cξ - J.c * (J.y ^ 2 / 2) = 0
+⊢ J.c * J.y ^ 2 * (-1 / 2) = 0
+scratch1135/cov/indep/MustFail1135m.lean:75:51: error: ring failed, ring expressions not equal
+ξ ω : ℝ
+J : Jet
+hη : J.e = J.y ^ 2 / 2
+h : ξ * J.cξ = J.c * J.y ^ 2
+⊢ J.c * J.y ^ 2 * (1 / 2) = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135m.lean:90:2: error: unsolved goals
+case e'_9
+ν : ℝ
+hν : ν ≠ 0
+F : ℝ → ℝ
+ξ : ℝ
+hF : DifferentiableAt ℝ F ξ
+h : HasDerivAt (F ∘ fun y => ν * y) (deriv F ξ * (ν * 1)) (ξ / ν)
+⊢ deriv F ξ = deriv F ξ * ν
+scratch1135/cov/indep/MustFail1135m.lean:110:2: error: unsolved goals
+case refine_1
+ν : ℝ
+Y S H C : ℝ → ℝ → ℝ
+hν : ν ≠ 0
+ξ θ : ℝ
+hY : DifferentiableAt ℝ (fun t => Y t θ) ξ
+hYθ : DifferentiableAt ℝ (fun t => Y ξ t) θ
+hS : DifferentiableAt ℝ (fun t => S t θ) ξ
+hSθ : DifferentiableAt ℝ (fun t => S ξ t) θ
+hH : DifferentiableAt ℝ (fun t => H t θ) ξ
+hC : DifferentiableAt ℝ (fun t => C t θ) ξ
+J : Jet := innerJet Y S H C ξ θ
+hx : ν * (ξ / ν) = ξ
+dY : HasDerivAt (fun x => Y (ν * x) θ) (ν * deriv (fun t => Y t θ) ξ) (ξ / ν)
+dS : HasDerivAt (fun x => S (ν * x) θ) (ν * deriv (fun t => S t θ) ξ) (ξ / ν)
+dH : HasDerivAt (fun x => H (ν * x) θ) (ν * deriv (fun t => H t θ) ξ) (ξ / ν)
+dC : HasDerivAt (fun x => C (ν * x) θ) (ν * deriv (fun t => C t θ) ξ) (ξ / ν)
+⊢ (Y ξ θ + ν * S ξ θ) / 2 =
+    mo ν
+      { y := Y ξ θ, yξ := deriv (fun t => Y t θ) ξ, yθ := deriv (fun t => Y ξ t) θ, s := S ξ θ,
+        sξ := deriv (fun t => S t θ) ξ, sθ := deriv (fun t => S ξ t) θ, e := H ξ θ, eξ := deriv (fun t => H t θ) ξ,
+        c := C ξ θ, cξ := deriv (fun t => C t θ) ξ }
+scratch1135/cov/indep/MustFail1135m.lean:110:19: warning: This simp argument is unused:
+  po
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pF, J, innerJet, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135m.lean:161:9: error: Application type mismatch: The argument
+  eq_c ξ J hν
+has type
+  Rc (xo ν ξ) (no ν) J.c (cxo ν J) (bo ν J) = Ic ξ J + ν ^ 2 * Q1c J
+but is expected to have type
+  Rc (ξ / ν) (1 / ν ^ 2) (innerJet Y S H C ξ θ).c (cxo ν (innerJet Y S H C ξ θ)) (bo ν (innerJet Y S H C ξ θ)) = Ic ξ J
+in the application
+  And.intro (eq_c ξ J hν)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135m.lean:173:95: error: unsolved goals
+A : Type u_1
+inst✝¹ : CommRing A
+inst✝ : Algebra ℝ A
+Pe : A →ₗ[ℝ] A
+ν : ℝ
+hν : ν ≠ 0
+ξ : ℝ
+e c cξ : A
+⊢ -1 + ν ^ 2 = -1 + ν
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135m.lean:183:69: error: unsolved goals
+A : Type u_1
+inst✝¹ : CommRing A
+inst✝ : Algebra ℝ A
+Pe : A →ₗ[ℝ] A
+ν : ℝ
+hν : ν ≠ 0
+ξ : ℝ
+y s e eξ : A
+⊢ -(ν ^ 2 * 2) = -2
+
+A : Type u_1
+inst✝¹ : CommRing A
+inst✝ : Algebra ℝ A
+Pe : A →ₗ[ℝ] A
+ν : ℝ
+hν : ν ≠ 0
+ξ : ℝ
+y s e eξ : A
+⊢ 1 - ν ^ 2 = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135m.lean:193:102: error: unsolved goals
+A : Type u_1
+inst✝¹ : CommRing A
+inst✝ : Algebra ℝ A
+Pe Po : A →ₗ[ℝ] A
+ν : ℝ
+hν : ν ≠ 0
+ξ ω : ℝ
+y yξ yθ s sξ sθ e c : A
+⊢ -2 + ν ^ 2 * 2 = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135m.lean:203:35: error: unsolved goals
+A : Type u_1
+inst✝¹ : CommRing A
+inst✝ : Algebra ℝ A
+Pe Po : A →ₗ[ℝ] A
+ν : ℝ
+hν : ν ≠ 0
+ξ ω : ℝ
+y yξ yθ s sξ sθ e c : A
+⊢ -2 + ν ^ 2 * 2 = -2 + ν * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135m.lean:216:84: error: unsolved goals
+case refine_1
+x n ω c cx b bx p px pθ m mx mθ : ℝ
+⊢ x * cx + n * c - n * c * b - c + c * b = x * cx + n * c - n * c * b
+DECL DSS.LemmaB50.wrong_eq_b 30
+DECL DSS.LemmaB50.wrong_eq_bM 178
+DECL DSS.LemmaB50.wrong_eq_c 23
+DECL DSS.LemmaB50.wrong_eq_cM 171
+DECL DSS.LemmaB50.wrong_eq_s 46
+DECL DSS.LemmaB50.wrong_eq_sM 198
+DECL DSS.LemmaB50.wrong_eq_y 37
+DECL DSS.LemmaB50.wrong_eq_yM 188
+DECL DSS.LemmaB50.wrong_hasDerivAt_scaled 83
+DECL DSS.LemmaB50.wrong_leading_inner 67
+DECL DSS.LemmaB50.wrong_lemmaB50 147
+DECL DSS.LemmaB50.wrong_model_id 212
+DECL DSS.LemmaB50.wrong_nu_of_n 55
+DECL DSS.LemmaB50.wrong_outer_jets 92

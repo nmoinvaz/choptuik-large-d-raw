@@ -1,0 +1,355 @@
+scratch1135/cov/indep/MustFail1135ga.lean:27:2: error: unsolved goals
+case zero
+u : ℂ → ℂ
+hu : ContDiffAt ℂ (↑0) u 0
+⊢ 0 = u 0
+scratch1135/cov/indep/MustFail1135ga.lean:29:4: error: unsolved goals
+case succ
+u : ℂ → ℂ
+m : ℕ
+hu : ContDiffAt ℂ (↑(m + 1)) u 0
+⊢ iteratedDeriv m u 0 = 0
+scratch1135/cov/indep/MustFail1135ga.lean:38:2: error: unsolved goals
+case succ.succ.zero
+⊢ False
+scratch1135/cov/indep/MustFail1135ga.lean:48:2: error: unsolved goals
+case succ.zero
+u : ℂ → ℂ
+hu : ContDiffAt ℂ (↑(0 + 1)) u 0
+⊢ 0 = u 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135ga.lean:50:4: error: unsolved goals
+case succ.succ
+u : ℂ → ℂ
+m : ℕ
+hu : ContDiffAt ℂ (↑(m + 1 + 1)) u 0
+⊢ ↑m * iteratedDeriv m u 0 * 3 + ↑m ^ 2 * iteratedDeriv m u 0 + iteratedDeriv m u 0 * 2 =
+    ↑m * iteratedDeriv m u 0 * 4 + ↑m ^ 2 * iteratedDeriv m u 0 + iteratedDeriv m u 0 * 4
+scratch1135/cov/indep/MustFail1135ga.lean:127:54: error: ring failed, ring expressions not equal
+a b c : ℂ
+hc : ∀ (m : ℕ), ↑m + 1 ≠ -c
+h : ℂ → ℂ
+hd : DifferentiableOn ℂ h (Metric.ball 0 1)
+hode : ∀ z ∈ Metric.ball 0 1, gaussOp a b c z (h z) (deriv h z) (deriv (deriv h) z) = 0
+h0 : h 0 = 0
+z : ℂ
+hz : z ∈ Metric.ball 0 1
+h0b : 0 ∈ Metric.ball 0 1
+a0 : AnalyticAt ℂ h 0
+a1 : AnalyticAt ℂ (deriv h) 0
+a2 : AnalyticAt ℂ (deriv (deriv h)) 0
+hrec : ∀ (m : ℕ), (↑m + c) * iteratedDeriv (m + 1) h 0 = (↑m + a) * (↑m + b) * iteratedDeriv m h 0
+m : ℕ
+ih : iteratedDeriv m h 0 = 0
+this : (↑m + c) * iteratedDeriv (m + 1) h 0 = 0
+e : ↑m + c = 0
+⊢ 1 = 0
+scratch1135/cov/indep/MustFail1135ga.lean:134:62: error: linarith failed to find a contradiction
+w : ℂ
+hw : ‖w‖ < 1
+a✝ : w.re - 1 ≤ 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135ga.lean:137:78: error: Application type mismatch: The argument
+  one_sub_slit hw
+has type
+  1 - w ∈ slitPlane
+but is expected to have type
+  w ∈ slitPlane
+in the application
+  slitPlane_ne_zero (one_sub_slit hw)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135ga.lean:141:71: error: unsolved goals
+s w : ℂ
+hw : ‖w‖ < 1
+⊢ s * (1 - w) ^ (-1 + s) = -(s * (1 - w) ^ (-1 + s))
+scratch1135/cov/indep/MustFail1135ga.lean:148:2: error: Type mismatch
+  HasDerivAt.mul (hasDerivAt_pw (c - a - b) hz) (hasDerivAt_F h hz)
+has type
+  HasDerivAt ((fun x => (1 - x) ^ (c - a - b)) * ₂F₁ (c - a) (c - b) c)
+    (-(c - a - b) * (1 - z) ^ (c - a - b - 1) * ₂F₁ (c - a) (c - b) c z +
+      (1 - z) ^ (c - a - b) * ((c - a) * (c - b) / c * ₂F₁ (c - a + 1) (c - b + 1) (c + 1) z))
+    z
+but is expected to have type
+  HasDerivAt (eg a b c) (-eg1 a b c z) z
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135ga.lean:157:2: error: unsolved goals
+case e'_9
+a b c : ℂ
+h : ND (c - a) (c - b) c
+z : ℂ
+hz : ‖z‖ < 1
+this :
+  HasDerivAt
+    ((fun y => -(c - a - b) * (1 - y) ^ (c - a - b - 1)) * ₂F₁ (c - a) (c - b) c +
+      (fun x => (1 - x) ^ (c - a - b)) * dF (c - a) (c - b) c)
+    (-(c - a - b) * (-(c - a - b - 1) * (1 - z) ^ (c - a - b - 1 - 1)) * ₂F₁ (c - a) (c - b) c z +
+        -(c - a - b) * (1 - z) ^ (c - a - b - 1) * ((c - a) * (c - b) / c * ₂F₁ (c - a + 1) (c - b + 1) (c + 1) z) +
+      (-(c - a - b) * (1 - z) ^ (c - a - b - 1) * dF (c - a) (c - b) c z +
+        (1 - z) ^ (c - a - b) * ddF (c - a) (c - b) c z))
+    z
+⊢ 1 - c * a * b * (1 - z) ^ (-1 + c - a - b) * c⁻¹ * ₂F₁ (1 + c - a) (1 + c - b) (1 + c) z * 6 -
+                                      c * a * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z * 2 -
+                                    c * a ^ 2 * (1 - z) ^ (-1 + c - a - b) * c⁻¹ *
+                                        ₂F₁ (1 + c - a) (1 + c - b) (1 + c) z *
+                                      2 -
+                                  c * b * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z * 2 -
+                                c * b ^ 2 * (1 - z) ^ (-1 + c - a - b) * c⁻¹ * ₂F₁ (1 + c - a) (1 + c - b) (1 + c) z *
+                                  2 -
+                              c * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z +
+                            c ^ 2 * a * (1 - z) ^ (-1 + c - a - b) * c⁻¹ * ₂F₁ (1 + c - a) (1 + c - b) (1 + c) z * 4 +
+                          c ^ 2 * b * (1 - z) ^ (-1 + c - a - b) * c⁻¹ * ₂F₁ (1 + c - a) (1 + c - b) (1 + c) z * 4 +
+                        c ^ 2 * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z -
+                      c ^ 3 * (1 - z) ^ (-1 + c - a - b) * c⁻¹ * ₂F₁ (1 + c - a) (1 + c - b) (1 + c) z * 2 +
+                    a * b * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z * 2 +
+                  a * b ^ 2 * (1 - z) ^ (-1 + c - a - b) * c⁻¹ * ₂F₁ (1 + c - a) (1 + c - b) (1 + c) z * 2 +
+                a * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z +
+              a ^ 2 * b * (1 - z) ^ (-1 + c - a - b) * c⁻¹ * ₂F₁ (1 + c - a) (1 + c - b) (1 + c) z * 2 +
+            a ^ 2 * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z +
+          b * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z +
+        b ^ 2 * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z +
+      (1 - z) ^ (c - a - b) * ddF (c - a) (c - b) c z =
+    -(c * a * b * (1 - z) ^ (-1 + c - a - b) * c⁻¹ * ₂F₁ (1 + c - a) (1 + c - b) (1 + c) z * 6) -
+                                      c * a * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z * 2 -
+                                    c * a ^ 2 * (1 - z) ^ (-1 + c - a - b) * c⁻¹ *
+                                        ₂F₁ (1 + c - a) (1 + c - b) (1 + c) z *
+                                      2 -
+                                  c * b * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z * 2 -
+                                c * b ^ 2 * (1 - z) ^ (-1 + c - a - b) * c⁻¹ * ₂F₁ (1 + c - a) (1 + c - b) (1 + c) z *
+                                  2 -
+                              c * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z +
+                            c ^ 2 * a * (1 - z) ^ (-1 + c - a - b) * c⁻¹ * ₂F₁ (1 + c - a) (1 + c - b) (1 + c) z * 4 +
+                          c ^ 2 * b * (1 - z) ^ (-1 + c - a - b) * c⁻¹ * ₂F₁ (1 + c - a) (1 + c - b) (1 + c) z * 4 +
+                        c ^ 2 * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z -
+                      c ^ 3 * (1 - z) ^ (-1 + c - a - b) * c⁻¹ * ₂F₁ (1 + c - a) (1 + c - b) (1 + c) z * 2 +
+                    a * b * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z * 2 +
+                  a * b ^ 2 * (1 - z) ^ (-1 + c - a - b) * c⁻¹ * ₂F₁ (1 + c - a) (1 + c - b) (1 + c) z * 2 +
+                a * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z +
+              a ^ 2 * b * (1 - z) ^ (-1 + c - a - b) * c⁻¹ * ₂F₁ (1 + c - a) (1 + c - b) (1 + c) z * 2 +
+            a ^ 2 * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z +
+          b * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z +
+        b ^ 2 * (1 - z) ^ (-2 + c - a - b) * ₂F₁ (c - a) (c - b) c z +
+      (1 - z) ^ (c - a - b) * ddF (c - a) (c - b) c z
+scratch1135/cov/indep/MustFail1135ga.lean:175:2: error: ring failed, ring expressions not equal
+a b c : ℂ
+h : ND (c - a) (c - b) c
+z : ℂ
+hz : ‖z‖ < 1
+hq : 1 - z ≠ 0
+e1 : (1 - z) ^ (c - a - b - 1) = (1 - z) ^ (c - a - b) / (1 - z)
+e2 : (1 - z) ^ (c - a - b - 1 - 1) = (1 - z) ^ (c - a - b) / (1 - z) / (1 - z)
+P u u1 u2 : ℂ
+hG : z * (1 - z) * u2 + (c - (c - a + (c - b) + 1) * z) * u1 - (c - a) * (c - b) * u = 0
+⊢ -1 + z = 0
+scratch1135/cov/indep/MustFail1135ga.lean:200:2: error: ring failed, ring expressions not equal
+a b c : ℂ
+h : ND a b c
+h' : ND (c - a) (c - b) c
+z : ℂ
+hz : ‖z‖ < 1
+H : ℂ → ℂ := ⋯
+hH : H = fun w => ₂F₁ a b c w - eg a b c w
+mb : ∀ {w : ℂ}, w ∈ Metric.ball 0 1 ↔ ‖w‖ < 1
+hD : ∀ {w : ℂ}, ‖w‖ < 1 → HasDerivAt H (dF a b c w - eg1 a b c w) w
+hD1 : ∀ {w : ℂ}, ‖w‖ < 1 → deriv H =ᶠ[𝓝 w] fun x => dF a b c x - eg1 a b c x
+hD2 : ∀ {w : ℂ}, ‖w‖ < 1 → deriv (deriv H) w = ddF a b c w - eg2 a b c w
+hz0 : ₂F₁ a b c z - (1 - z) ^ (c - a - b) * ₂F₁ (c - a) (c - b) c z = 0
+⊢ -((1 - z) ^ (a + b - c) * ₂F₁ (c - a) (c - b) c z) + ₂F₁ (c - a) (c - b) c z * (1 - z) ^ (c - a - b) = 0
+scratch1135/cov/indep/MustFail1135ga.lean:208:2: error: Type mismatch
+  e
+has type
+  ₂F₁ (c - a) (c - b) c z = (1 - z) ^ (a + b - c) * ₂F₁ a b c z
+but is expected to have type
+  ₂F₁ (c - a) (c - b) c z = (1 - z) ^ (c - a - b) * ₂F₁ a b c z
+scratch1135/cov/indep/MustFail1135ga.lean:216:96: error: unsolved goals
+a b c : ℂ
+h : ND a b c
+h' : ND (c - a) (c - b) c
+h1 : ND a b (a + b - c + 1)
+h2 : ND (c - a) (c - b) (c - a - b + 1)
+h0 : a + b - c ≠ 0
+A : ℂ
+B : ℂ := Gamma c * Gamma (a + b - c) / (Gamma a * Gamma b)
+hA :
+  ∀ᶠ (t : ℝ) in 𝓝[<] 1,
+    ₂F₁ a b c ↑t =
+      A * ₂F₁ a b (a + b - c + 1) (1 - ↑t) +
+        B * ((1 - ↑t) ^ (-(a + b - c)) * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t))
+hB : B = Gamma c * Gamma (a + b - c) / (Gamma a * Gamma b)
+e1 : c - a + (c - b) - c = c - a - b
+h2' : ND (c - a) (c - b) (c - a + (c - b) - c + 1)
+h0' : c - a + (c - b) - c ≠ 0
+hF :
+  (fun u => ₂F₁ (c - a) (c - b) c ↑u) =ᶠ[𝓝[<] 1] fun u =>
+    B * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑u) +
+      A * ((1 - ↑u) ^ (-(c - a + (c - b) - c)) * ₂F₁ a b (a + b - c + 1) (1 - ↑u))
+hAv : A = Gamma c * Gamma (c - a - b) / (Gamma (c - a) * Gamma (c - b))
+t : ℝ
+ht :
+  ₂F₁ a b c ↑t =
+    A * ₂F₁ a b (a + b - c + 1) (1 - ↑t) +
+      B * ((1 - ↑t) ^ (-(a + b - c)) * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t))
+⊢ Gamma c * Gamma (c - a - b) / (Gamma (c - a) * Gamma (c - b)) * ₂F₁ a b (a + b - c + 1) (1 - ↑t) +
+      B * ((1 - ↑t) ^ (-(a + b - c)) * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t)) =
+    Gamma c * Gamma (a + b - c) / (Gamma (c - a) * Gamma (c - b)) * ₂F₁ a b (a + b - c + 1) (1 - ↑t) +
+      B * ((1 - ↑t) ^ (-(a + b - c)) * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t))
+scratch1135/cov/indep/MustFail1135ga.lean:244:106: error: unsolved goals
+a b c : ℂ
+h : ND a b c
+k : ℕ
+hk : 0 < k
+hk0 : ↑k ≠ 0
+nk : ∀ (x : ℂ), ↑k ^ x ≠ 0
+hpow : ↑k ^ (a + b - c) = ↑k ^ a * ↑k ^ b / ↑k ^ c
+hf : ↑k.factorial ≠ 0
+hk1 : ↑k + 1 ≠ 0
+Pa : Polynomial.eval a (ascPochhammer ℂ (k + 1)) ≠ 0
+Pb : Polynomial.eval b (ascPochhammer ℂ (k + 1)) ≠ 0
+Pc : Polynomial.eval c (ascPochhammer ℂ (k + 1)) ≠ 0
+this✝¹ : ↑k ^ a ≠ 0
+this✝ : ↑k ^ b ≠ 0
+this : ↑k ^ c ≠ 0
+⊢ ↑k = ↑k + 1
+scratch1135/cov/indep/MustFail1135ga.lean:273:42: error: linarith failed to find a contradiction
+a b c : ℂ
+h : ND a b c
+hσ : 0 ≤ (c - a - b).re
+pole : ∀ {x : ℂ}, (∀ (k : ℕ), ↑k ≠ -x) → ∀ (k : ℕ), x ≠ -↑k
+hGa : Gamma a ≠ 0
+hGb : Gamma b ≠ 0
+hlim : Tendsto (fun k => c.GammaSeq k / (a.GammaSeq k * b.GammaSeq k)) atTop (𝓝 (Gamma c / (Gamma a * Gamma b)))
+M : ℝ := ‖Gamma c / (Gamma a * Gamma b)‖ + 1
+hM : ∀ᶠ (k : ℕ) in atTop, ‖c.GammaSeq k / (a.GammaSeq k * b.GammaSeq k)‖ < M
+hre : (a + b - c).re = -(c - a - b).re
+a✝ : -1 ≤ (a + b - c).re - 1
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135ga.lean:320:32: error: Application type mismatch: The argument
+  hR
+has type
+  Tendsto
+    (fun t =>
+      Gamma c * Gamma (c - a - b) / (Gamma (c - a) * Gamma (c - b)) * ₂F₁ a b (a + b - c + 1) (1 - ↑t) +
+        Gamma c * Gamma (a + b - c) / (Gamma a * Gamma b) *
+          ((1 - ↑t) ^ (-(a + b - c)) * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t)))
+    (𝓝[<] 1) (𝓝 (Gamma c * Gamma (c - a - b) / (Gamma (c - a) * Gamma (c - b))))
+but is expected to have type
+  Tendsto
+    (fun t =>
+      Gamma c * Gamma (c - a - b) / (Gamma (c - a) * Gamma (c - b)) * ₂F₁ a b (a + b - c + 1) (1 - ↑t) +
+        Gamma c * Gamma (a + b - c) / (Gamma a * Gamma b) *
+          ((1 - ↑t) ^ (-(a + b - c)) * ₂F₁ (c - a) (c - b) (c - a - b + 1) (1 - ↑t)))
+    (𝓝[<] 1) (𝓝 (Gamma c * Gamma (a + b - c) / (Gamma (c - a) * Gamma (c - b))))
+in the application
+  Tendsto.congr' (Eventually.mono (connection_full h h' h1 h2 h0) fun t ht => Eq.symm ht) hR
+scratch1135/cov/indep/MustFail1135ga.lean:326:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Gamma (-↑?n)
+in the target expression
+  (Gamma ↑m)⁻¹ = 0
+
+x : ℂ
+hx : ∀ (m : ℕ), x ≠ -↑m
+h0 : (Gamma x)⁻¹ ≠ 0
+y : ℂ
+hy : (Gamma y)⁻¹ ≠ 0
+m : ℕ
+e : y = ↑m
+⊢ (Gamma ↑m)⁻¹ = 0
+scratch1135/cov/indep/MustFail1135ga.lean:330:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?m.29‖ ≤ ‖?m.32‖
+in the target expression
+  ‖c + ↑j‖ < ‖cs c ε + ↑j‖
+
+c : ℂ
+ε : ℝ
+hε : 0 ≤ ε
+j : ℕ
+⊢ ‖c + ↑j‖ < ‖cs c ε + ↑j‖
+scratch1135/cov/indep/MustFail1135ga.lean:338:2: error: Type mismatch
+  prod_le_prod₀ (fun j x => norm_nonneg (c + ↑j)) fun j x => norm_le_cs c hε j
+has type
+  ∏ i ∈ ?m.48, ‖c + ↑i‖ ≤ ∏ i ∈ ?m.48, ‖cs c ε + ↑i‖
+but is expected to have type
+  ∏ b ∈ Finset.range k, ‖c + ↑b‖ < ∏ b ∈ Finset.range k, ‖cs c ε + ↑b‖
+scratch1135/cov/indep/MustFail1135ga.lean:343:29: error: ring failed, ring expressions not equal
+a b c : ℂ
+h : ND a b c
+ε : ℝ
+hε : 0 ≤ ε
+k : ℕ
+e : ↑k = cs c ε
+h1 : ‖c + ↑k‖ ≤ ‖cs c ε + ↑k‖
+⊢ cs c ε * 2 = 0
+scratch1135/cov/indep/MustFail1135ga.lean:351:2: error: Type mismatch
+  poch_norm_le_cs c hε k
+has type
+  ‖Polynomial.eval c (ascPochhammer ℂ k)‖ ≤ ‖Polynomial.eval (cs c ε) (ascPochhammer ℂ k)‖
+but is expected to have type
+  0 < ‖↑k.factorial‖⁻¹ * ‖Polynomial.eval a (ascPochhammer ℂ k)‖ * ‖Polynomial.eval b (ascPochhammer ℂ k)‖
+scratch1135/cov/indep/MustFail1135ga.lean:397:43: error: Application type mismatch: The argument
+  hR
+has type
+  Tendsto (fun ε => Gamma (cs c ε) * Gamma (cs c ε - a - b) / (Gamma (cs c ε - a) * Gamma (cs c ε - b))) (𝓝[>] 0)
+    (𝓝 (Gamma c * Gamma (c - a - b) / (Gamma (c - a) * Gamma (c - b))))
+but is expected to have type
+  Tendsto (fun x => Gamma (cs c x) * Gamma (cs c x - a - b) / (Gamma (cs c x - a) * Gamma (cs c x - b))) (𝓝[>] 0)
+    (𝓝 (Gamma c * Gamma (c - a - b + 1) / (Gamma (c - a) * Gamma (c - b))))
+in the application
+  tendsto_nhds_unique (Tendsto.congr' hE hL) hR
+scratch1135/cov/indep/MustFail1135ga.lean:403:26: error: Type mismatch
+  gauss_sum_int h h' hn
+has type
+  ₂F₁ a b c 1 = Gamma c * Gamma (c - a - b) / (Gamma (c - a) * Gamma (c - b))
+but is expected to have type
+  ₂F₁ a b c 1 = Gamma c * Gamma (c - a - b) / (Gamma a * Gamma b)
+scratch1135/cov/indep/MustFail1135ga.lean:404:20: error: Type mismatch
+  gauss_sum h h' hσ hn
+has type
+  ₂F₁ a b c 1 = Gamma c * Gamma (c - a - b) / (Gamma (c - a) * Gamma (c - b))
+but is expected to have type
+  ₂F₁ a b c 1 = Gamma c * Gamma (c - a - b) / (Gamma a * Gamma b)
+scratch1135/cov/indep/MustFail1135ga.lean:412:2: error: Type mismatch: After simplification, term
+  tendsto_nhds_unique (Tendsto.congr' e (Tendsto.const_mul A hg)) (Tendsto.const_mul A' hg)
+ has type
+  True
+but is expected to have type
+  A = A'
+DECL DSS.Proposition2.wrong_T_succ_seq 242
+DECL DSS.Proposition2.wrong_connection_full 210
+DECL DSS.Proposition2.wrong_euler 177
+DECL DSS.Proposition2.wrong_euler' 202
+DECL DSS.Proposition2.wrong_eventually_not_pole 322
+DECL DSS.Proposition2.wrong_first_coeff_eq 406
+DECL DSS.Proposition2.wrong_gauss_eg 159
+DECL DSS.Proposition2.wrong_gauss_sum 288
+DECL DSS.Proposition2.wrong_gauss_sum' 399
+DECL DSS.Proposition2.wrong_gauss_sum_int 353
+DECL DSS.Proposition2.wrong_gauss_unique 56
+DECL DSS.Proposition2.wrong_hasDerivAt_eg 144
+DECL DSS.Proposition2.wrong_hasDerivAt_eg1 150
+DECL DSS.Proposition2.wrong_hasDerivAt_pw 139
+DECL DSS.Proposition2.wrong_idz_mul 21
+DECL DSS.Proposition2.wrong_nd_cs 340
+DECL DSS.Proposition2.wrong_norm_T_cs 346
+DECL DSS.Proposition2.wrong_norm_le_cs 328
+DECL DSS.Proposition2.wrong_one_sub_ne' 136
+DECL DSS.Proposition2.wrong_one_sub_slit 132
+DECL DSS.Proposition2.wrong_poch_norm_le_cs 334
+DECL DSS.Proposition2.wrong_sqz_mul 41
+DECL DSS.Proposition2.wrong_summable_T_one 260
+DECL DSS.Proposition2.wrong_two_desc 33

@@ -1,0 +1,774 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zc.lean:25:72: error: unsolved goals
+w lam : ℝ
+⊢ 1 / 2 + I * ↑lam * ↑w * (1 / 2) = beta w lam
+scratch1135/cov/indep/MustFail1135zc.lean:26:30: warning: This simp argument is unused:
+  alpha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Route3Cancel.al]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zc.lean:29:73: error: unsolved goals
+w lam : ℝ
+⊢ 1 + I * ↑lam * ↑w * (1 / 2) = alpha w lam
+scratch1135/cov/indep/MustFail1135zc.lean:30:30: warning: This simp argument is unused:
+  beta
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Route3Cancel.be]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135zc.lean:33:103: error: unsolved goals
+w lam : ℝ
+m : ℕ
+⊢ (↑m + 1 + alpha w lam) * (↑m + 1 + beta w lam) / (↑m + 1 + 1) = (↑m + alpha w lam) * (↑m + beta w lam) / (↑m + 1)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zc.lean:37:91: error: unsolved goals
+w nu : ℝ
+j : ℕ
+⊢ ↑j * (4 + ↑j * 4)⁻¹ * 2 + I * ↑nu * ↑w * (4 + ↑j * 4)⁻¹ + (4 + ↑j * 4)⁻¹ * 2 =
+    I * ↑nu * ↑w * (4 + ↑(1 + ↑j) * 4)⁻¹ + ↑(1 + ↑j) * (4 + ↑(1 + ↑j) * 4)⁻¹ * 2 + (4 + ↑(1 + ↑j) * 4)⁻¹ * 2
+scratch1135/cov/indep/MustFail1135zc.lean:38:34: warning: This simp argument is unused:
+  Complex.ofReal_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Route3Cancel.cj, cj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135zc.lean:41:53: error: Type mismatch
+  prod_range_zero ?m.8
+has type
+  ∏ k ∈ range 0, ?m.8 k = 1
+but is expected to have type
+  T w lam 0 = 0
+scratch1135/cov/indep/MustFail1135zc.lean:44:93: error: Type mismatch
+  prod_range_succ ?m.20 ?m.21
+has type
+  ∏ x ∈ range (?m.21 + 1), ?m.20 x = (∏ x ∈ range ?m.21, ?m.20 x) * ?m.20 ?m.21
+but is expected to have type
+  T w lam (n + 1) = T w lam n * a w lam (n + 1)
+scratch1135/cov/indep/MustFail1135zc.lean:47:58: error: unsolved goals
+w lam : ℝ
+⊢ alpha w lam * beta w lam = ∏ m ∈ range 2, (↑m + alpha w lam) * (↑m + beta w lam) / (↑m + 1)
+scratch1135/cov/indep/MustFail1135zc.lean:48:20: warning: This simp argument is unused:
+  prod_range_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [T1, T, a, al_eq, be_eq, Nat.cast_zero, zero_add, div_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135zc.lean:48:53: warning: This simp argument is unused:
+  Nat.cast_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [T1, T, prod_range_one, a, al_eq, be_eq, zero_add, div_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135zc.lean:48:68: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [T1, T, prod_range_one, a, al_eq, be_eq, Nat.cast_zero, div_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135zc.lean:48:78: warning: This simp argument is unused:
+  div_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [T1, T, prod_range_one, a, al_eq, be_eq, Nat.cast_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135zc.lean:51:70: error: unsolved goals
+u v : ℕ → ℂ
+⊢ u 0 * v 0 / 8 = u 0 * v 0 / 16
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zc.lean:55:83: error: unsolved goals
+u v : ℕ → ℂ
+⊢ u 0 * v 1 * (1 / 16) + u 1 * v 0 * (1 / 16) = u 0 * v 1 * (1 / 8) + u 1 * v 0 * (1 / 8)
+scratch1135/cov/indep/MustFail1135zc.lean:63:80: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zc.lean:77:59: error: unsolved goals
+c : ℂ
+w lr : ℝ
+u v z : ℕ → ℂ
+j : ℕ
+hj : 2 ≤ j
+h1 : Icc 1 j = insert 1 (insert 2 (Icc 3 j))
+h2 : Icc 1 (j + 1) = insert 1 (insert 2 (insert (j + 1) (Icc 3 j)))
+m1 : 1 ∉ insert 2 (Icc 3 j)
+m2 : 2 ∉ Icc 3 j
+m3 : 1 ∉ insert 2 (insert (j + 1) (Icc 3 j))
+m4 : 2 ∉ insert (j + 1) (Icc 3 j)
+m5 : j + 1 ∉ Icc 3 j
+⊢ c * u 0 * v 0 * ↑(j - 1) * z (j - 1) * (1 / 4) + c * u 0 * v 0 * ↑lr * ↑w * I * z (j - 1) * (1 / 8) +
+                                  c * u 0 * v 0 * z (j - 1) * (1 / 8) +
+                                c * u 0 * ↑lr * ↑w * I * v 1 * z (j - 2) * (1 / 16) +
+                              c * u 0 * v 1 * ↑(j - 2) * z (j - 2) * (1 / 8) +
+                            c * u 0 * v 1 * z (j - 2) * (1 / 16) +
+                          c * v 0 * ↑lr * ↑w * I * u 1 * z (j - 2) * (1 / 16) +
+                        c * v 0 * u 1 * ↑(j - 2) * z (j - 2) * (1 / 8) +
+                      c * v 0 * u 1 * z (j - 2) * (1 / 16) +
+                    c *
+                      ∑ x ∈ Icc 3 j,
+                        (↑lr * ↑w * I * lapG u v x * z (j - x) + lapG u v x * ↑(j - x) * z (j - x) * 2 +
+                          lapG u v x * z (j - x)) +
+                  u 0 * v 0 * z j * (1 / 8) +
+                u 0 * z (j - 1) * v 1 * (1 / 16) +
+              u 0 * v j * (8 + ↑j * 8)⁻¹ * z 0 +
+            v 0 * z (j - 1) * u 1 * (1 / 16) +
+          v 0 * u j * (8 + ↑j * 8)⁻¹ * z 0 +
+        (∑ x ∈ Ioo 0 j, u x * v (j - x)) * (8 + ↑j * 8)⁻¹ * z 0 +
+      ∑ x ∈ Icc 3 j, lapG u v x * z (1 + j - x) =
+    c * u 0 * v 0 * ↑(j - 1) * z (j - 1) * (1 / 4) + c * u 0 * v 0 * ↑lr * ↑w * I * z (j - 1) * (1 / 8) +
+                                  c * u 0 * v 0 * z (j - 1) * (1 / 8) +
+                                c * u 0 * ↑lr * ↑w * I * v 1 * z (j - 2) * (1 / 16) +
+                              c * u 0 * v 1 * ↑(j - 2) * z (j - 2) * (1 / 8) +
+                            c * u 0 * v 1 * z (j - 2) * (1 / 16) +
+                          c * v 0 * ↑lr * ↑w * I * u 1 * z (j - 2) * (1 / 16) +
+                        c * v 0 * u 1 * ↑(j - 2) * z (j - 2) * (1 / 8) +
+                      c * v 0 * u 1 * z (j - 2) * (1 / 16) +
+                    c *
+                      ∑ x ∈ Icc 3 j,
+                        (↑lr * ↑w * I * lapG u v x * z (j - x) + lapG u v x * ↑(j - x) * z (j - x) * 2 +
+                          lapG u v x * z (j - x)) +
+                  u 0 * v 0 * z j * (1 / 8) +
+                u 0 * z (j - 1) * v 1 * (1 / 16) +
+              u 0 * v j * z 0 * (↑j)⁻¹ * (1 / 8) +
+            v 0 * z (j - 1) * u 1 * (1 / 16) +
+          v 0 * u j * z 0 * (↑j)⁻¹ * (1 / 8) +
+        (∑ x ∈ Ioo 0 j, u x * v (j - x)) * (8 + ↑j * 8)⁻¹ * z 0 +
+      ∑ x ∈ Icc 3 j, lapG u v x * z (1 + j - x)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zc.lean:98:91: error: unsolved goals
+w nu lp lq lr : ℝ
+dp dq dr : ℂ
+k : ℕ
+hj : 2 ≤ k + 2
+e1 : ↑(k + 2) - 1 = ↑(k + 1)
+e2 : ↑(k + 2) - 2 = ↑k
+B : ℂ
+h1 : a w nu (k + 2) ≠ 0
+h2 : a w lr (k + 1) ≠ 0
+h3 : a w lr k ≠ 0
+h4 : T w nu (k + 2) ≠ 0
+h5 : T w lr k ≠ 0
+h6 : ↑(k + 2) + 1 ≠ 0
+c : ℂ
+⊢ -(B * 384) - B * ↑k * 128 - c * dp * dq * ↑k * ↑lr * ↑w * I * dr * T w lr k * a w lr k * 16 -
+                                                c * dp * dq * ↑k * ↑lr * ↑w * I * dr * T w lr k * T w lq 1 * 8 -
+                                              c * dp * dq * ↑k * ↑lr * ↑w * I * dr * T w lr k * T w lp 1 * 8 -
+                                            c * dp * dq * ↑k * dr * T w lr k * a w lr k * 144 -
+                                          c * dp * dq * ↑k * dr * T w lr k * T w lq 1 * 56 -
+                                        c * dp * dq * ↑k * dr * T w lr k * T w lp 1 * 56 -
+                                      c * dp * dq * ↑k ^ 2 * dr * T w lr k * a w lr k * 32 -
+                                    c * dp * dq * ↑k ^ 2 * dr * T w lr k * T w lq 1 * 16 -
+                                  c * dp * dq * ↑k ^ 2 * dr * T w lr k * T w lp 1 * 16 -
+                                c * dp * dq * ↑lr * ↑w * I * dr * T w lr k * a w lr k * 48 -
+                              c * dp * dq * ↑lr * ↑w * I * dr * T w lr k * T w lq 1 * 24 -
+                            c * dp * dq * ↑lr * ↑w * I * dr * T w lr k * T w lp 1 * 24 -
+                          c * dp * dq * dr * T w lr k * a w lr k * 144 -
+                        c * dp * dq * dr * T w lr k * T w lq 1 * 24 -
+                      c * dp * dq * dr * T w lr k * T w lp 1 * 24 -
+                    dp * dq * ↑k * dr * T w lr k * a w lr k * T w lq 1 * 8 -
+                  dp * dq * ↑k * dr * T w lr k * a w lr k * T w lp 1 * 8 -
+                dp * dq * ↑k * dr * T w lr k * a w lr k * a w lr (1 + k) * 16 -
+              dp * dq * dr * T w lr k * a w lr k * T w lq 1 * 24 -
+            dp * dq * dr * T w lr k * a w lr k * T w lp 1 * 24 -
+          dp * dq * dr * T w lr k * a w lr k * a w lr (1 + k) * 48 -
+        dp * dq * dr * T w lq (2 + k) * 16 -
+      dp * dq * dr * T w lp (2 + k) * 16 =
+    B * 384 + B * ↑k * 128 - c * dp * dq * ↑k * ↑lr * ↑w * I * dr * T w lr k * a w lr k * 16 -
+                                                c * dp * dq * ↑k * ↑lr * ↑w * I * dr * T w lr k * T w lq 1 * 8 -
+                                              c * dp * dq * ↑k * ↑lr * ↑w * I * dr * T w lr k * T w lp 1 * 8 -
+                                            c * dp * dq * ↑k * dr * T w lr k * a w lr k * 144 -
+                                          c * dp * dq * ↑k * dr * T w lr k * T w lq 1 * 56 -
+                                        c * dp * dq * ↑k * dr * T w lr k * T w lp 1 * 56 -
+                                      c * dp * dq * ↑k ^ 2 * dr * T w lr k * a w lr k * 32 -
+                                    c * dp * dq * ↑k ^ 2 * dr * T w lr k * T w lq 1 * 16 -
+                                  c * dp * dq * ↑k ^ 2 * dr * T w lr k * T w lp 1 * 16 -
+                                c * dp * dq * ↑lr * ↑w * I * dr * T w lr k * a w lr k * 48 -
+                              c * dp * dq * ↑lr * ↑w * I * dr * T w lr k * T w lq 1 * 24 -
+                            c * dp * dq * ↑lr * ↑w * I * dr * T w lr k * T w lp 1 * 24 -
+                          c * dp * dq * dr * T w lr k * a w lr k * 144 -
+                        c * dp * dq * dr * T w lr k * T w lq 1 * 24 -
+                      c * dp * dq * dr * T w lr k * T w lp 1 * 24 -
+                    dp * dq * ↑k * dr * T w lr k * a w lr k * T w lq 1 * 8 -
+                  dp * dq * ↑k * dr * T w lr k * a w lr k * T w lp 1 * 8 -
+                dp * dq * ↑k * dr * T w lr k * a w lr k * a w lr (1 + k) * 16 -
+              dp * dq * dr * T w lr k * a w lr k * T w lq 1 * 24 -
+            dp * dq * dr * T w lr k * a w lr k * T w lp 1 * 24 -
+          dp * dq * dr * T w lr k * a w lr k * a w lr (1 + k) * 48 -
+        dp * dq * dr * T w lq (2 + k) * 16 -
+      dp * dq * dr * T w lp (2 + k) * 16
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zc.lean:119:105: error: unsolved goals
+w nu : ℝ
+j : ℕ
+h : ↑j + 1 ≠ 0
+⊢ 8 + ↑j * 24 + ↑j * ↑nu * ↑w * I * 16 + ↑j ^ 2 * 16 + ↑nu * ↑w * I * 12 + ↑nu ^ 2 * ↑w ^ 2 * I ^ 2 * 4 =
+    ↑j * ↑nu * ↑w * I * ↑(1 + j) * (1 + ↑(1 + j))⁻¹ * 16 + ↑j * ↑nu * ↑w * I * (1 + ↑(1 + j))⁻¹ * 12 +
+                        ↑j * ↑nu ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑(1 + j))⁻¹ * 4 +
+                      ↑j * ↑(1 + j) * (1 + ↑(1 + j))⁻¹ * 24 +
+                    ↑j * ↑(1 + j) ^ 2 * (1 + ↑(1 + j))⁻¹ * 16 +
+                  ↑j * (1 + ↑(1 + j))⁻¹ * 8 +
+                ↑nu * ↑w * I * ↑(1 + j) * (1 + ↑(1 + j))⁻¹ * 16 +
+              ↑nu * ↑w * I * (1 + ↑(1 + j))⁻¹ * 12 +
+            ↑nu ^ 2 * ↑w ^ 2 * I ^ 2 * (1 + ↑(1 + j))⁻¹ * 4 +
+          ↑(1 + j) * (1 + ↑(1 + j))⁻¹ * 24 +
+        ↑(1 + j) ^ 2 * (1 + ↑(1 + j))⁻¹ * 16 +
+      (1 + ↑(1 + j))⁻¹ * 8
+scratch1135/cov/indep/MustFail1135zc.lean:135:2: error: ring failed, ring expressions not equal
+ι : Type u_1
+inst✝ : Fintype ι
+M : Inputs ι
+w nu : ℝ
+j : ℕ
+h1 : a w nu j ≠ 0
+h2 : T w nu j ≠ 0
+hc : cj w nu ↑j * (2 * ↑j + 1 + ↑nu * ↑w * I) = a w nu j
+⊢ -(Sd M w nu j * 2) = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zc.lean:149:2: error: unsolved goals
+case pos
+ι : Type u_1
+inst✝ : Fintype ι
+M : Inputs ι
+w nu : ℝ
+j : ℕ
+r : ι
+h1 : a w nu j ≠ 0
+h2 : T w nu j ≠ 0
+h3 : a w (M.lam r) j ≠ 0
+h0 : nu - M.lam r = 0
+h0' : M.lam r = nu
+⊢ M.d r * M.F2 nu r * (↑j + alpha w nu)⁻¹ + M.d r * M.F2 nu r * (↑j + beta w nu)⁻¹ =
+    M.d r * M.F2 nu r * (↑j + alpha w nu)⁻¹ * 2 + M.d r * M.F2 nu r * (↑j + beta w nu)⁻¹ * 2
+scratch1135/cov/indep/MustFail1135zc.lean:170:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -((c * f p q r + g p q r) / x)
+in the target expression
+  -((c * c * f p q r + g p q r) / x) = h p q r + -(k p q r / x)
+
+case pos
+ι : Type u_1
+inst✝ : Fintype ι
+M : Inputs ι
+nu : ℝ
+c x : ℂ
+f g h k : ι → ι → ι → ℂ
+H : ∀ (p q r : ι), M.adm nu p q r → -(c * f p q r + g p q r) / x = h p q r - k p q r / x
+p : ι
+x✝² : p ∈ univ
+q : ι
+x✝¹ : q ∈ univ
+r : ι
+x✝ : r ∈ univ
+hA : M.adm nu p q r
+this : -((c * f p q r + g p q r) / x) = h p q r - k p q r / x
+⊢ -((c * c * f p q r + g p q r) / x) = h p q r + -(k p q r / x)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zc.lean:184:28: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+M : Inputs ι
+w nu : ℝ
+j : ℕ
+hj : 2 ≤ j
+e :
+  dR M w nu j =
+    d3 M w nu (j + 1) / T w nu (j + 1) - d3 M w nu j / T w nu j +
+      ∑ r,
+        (E M w nu r * Xf (M.d r) w (M.lam r) (j + 1) / T w nu (j + 1) -
+            E M w nu r * Xf (M.d r) w (M.lam r) j / T w nu j +
+          if M.lam r = nu then M.F2 nu r / 2 * M.d r * ((↑j + alpha w nu)⁻¹ + (↑j + beta w nu)⁻¹) else 0)
+⊢ (∑ x,
+          ∑ x_1,
+            ∑ x_2,
+              if M.adm nu x x_1 x_2 then
+                near w nu (M.lam x) (M.lam x_1) (M.lam x_2) (M.d x) (M.d x_1) (M.d x_2) ↑j * rho w (M.lam x_2) nu j +
+                    far w nu (M.d x) (M.d x_1) (M.d x_2) ↑j * rho w (M.lam x_1) nu j +
+                  far w nu (M.d x) (M.d x_1) (M.d x_2) ↑j * rho w (M.lam x) nu j
+              else 0) -
+        (∑ x,
+            ∑ x_1,
+              ∑ x_2,
+                if M.adm nu x x_1 x_2 then
+                  bI (cj w nu ↑j) w (M.lam x_2) (Xf (M.d x) w (M.lam x)) (Xf (M.d x_1) w (M.lam x_1))
+                    (Xf (M.d x_2) w (M.lam x_2)) j
+                else 0) *
+          (T w nu (1 + j))⁻¹ +
+      ∑ x, single w nu (M.lam x) 1 1 (M.F2 nu x) (M.d x) ↑j * rho w (M.lam x) nu j =
+    (∑ x,
+          ∑ x_1,
+            ∑ x_2,
+              if M.adm nu x x_1 x_2 then
+                near w nu (M.lam x) (M.lam x_1) (M.lam x_2) (M.d x) (M.d x_1) (M.d x_2) ↑j * rho w (M.lam x_2) nu j +
+                    far w nu (M.d x) (M.d x_1) (M.d x_2) ↑j * rho w (M.lam x_1) nu j +
+                  far w nu (M.d x) (M.d x_1) (M.d x_2) ↑j * rho w (M.lam x) nu j
+              else 0) +
+        (∑ x,
+            ∑ x_1,
+              ∑ x_2,
+                if M.adm nu x x_1 x_2 then
+                  bI (cj w nu ↑j) w (M.lam x_2) (Xf (M.d x) w (M.lam x)) (Xf (M.d x_1) w (M.lam x_1))
+                    (Xf (M.d x_2) w (M.lam x_2)) j
+                else 0) *
+          (T w nu (1 + j))⁻¹ +
+      ∑ x, single w nu (M.lam x) 1 1 (M.F2 nu x) (M.d x) ↑j * rho w (M.lam x) nu j
+scratch1135/cov/indep/MustFail1135zc.lean:197:0: error: Not a definitional equality: the left-hand side
+  Cg M w nu M.lam fam J
+is not definitionally equal to the right-hand side
+  M.C w nu 1 2 fam J
+scratch1135/cov/indep/MustFail1135zc.lean:199:107: error: Type mismatch
+  rfl
+has type
+  ?m.14 = ?m.14
+but is expected to have type
+  Cg M w nu M.lam fam J = M.C w nu 1 2 fam J
+scratch1135/cov/indep/MustFail1135zc.lean:203:47: error: typeclass instance problem is stuck
+  Fintype (?m.60 p)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Fintype` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+scratch1135/cov/indep/MustFail1135zc.lean:223:15: error: Function expected at
+  hS
+but this term has type
+  True
+
+Note: Expected a function because this term is being applied to the argument
+  r
+scratch1135/cov/indep/MustFail1135zc.lean:223:4: error: `simp` made no progress
+scratch1135/cov/indep/MustFail1135zc.lean:238:52: error: Application type mismatch: The argument
+  hS
+has type
+  True
+but is expected to have type
+  ∀ (r : ι), M.lam r ∈ S
+in the application
+  regroup M w nu M.lam S hS
+scratch1135/cov/indep/MustFail1135zc.lean:237:85: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+M : Inputs ι
+w nu : ℝ
+S : Finset ℝ
+hS : True
+j : ℕ
+hj : 2 ≤ j
+⊢ (∑ p,
+          ∑ q,
+            ∑ r,
+              if M.adm nu p q r then
+                near w nu (M.lam p) (M.lam q) (M.lam r) (M.d p) (M.d q) (M.d r) ↑j * rho w (M.lam r) nu j +
+                    far w nu (M.d p) (M.d q) (M.d r) ↑j * rho w (M.lam q) nu j +
+                  far w nu (M.d p) (M.d q) (M.d r) ↑j * rho w (M.lam p) nu j
+              else 0) +
+        ∑ r, single w nu (M.lam r) 1 1 (M.F2 nu r) (M.d r) ↑j * rho w (M.lam r) nu j +
+      rintM M w nu j =
+    ∑ fam ∈ S, M.C w nu 1 1 fam ↑j * rho w fam nu j + rintM M w nu j
+scratch1135/cov/indep/MustFail1135zc.lean:245:38: error: Application type mismatch: The argument
+  regroup M w nu id univ (fun r => mem_univ r) (fun r => rho w (M.lam r) nu j) ↑j
+has type
+  (∑ p,
+        ∑ q,
+          ∑ r,
+            if M.adm nu p q r then
+              near w nu (M.lam p) (M.lam q) (M.lam r) (M.d p) (M.d q) (M.d r) ↑j * rho w (M.lam (id r)) nu j +
+                  far w nu (M.d p) (M.d q) (M.d r) ↑j * rho w (M.lam (id q)) nu j +
+                far w nu (M.d p) (M.d q) (M.d r) ↑j * rho w (M.lam (id p)) nu j
+            else 0) +
+      ∑ r, single w nu (M.lam r) 1 1 (M.F2 nu r) (M.d r) ↑j * rho w (M.lam (id r)) nu j =
+    ∑ k, Cg M w nu id k ↑j * rho w (M.lam k) nu j
+but is expected to have type
+  (∑ p,
+        ∑ q,
+          ∑ r,
+            if M.adm nu p q r then
+              near w nu (M.lam p) (M.lam q) (M.lam r) (M.d p) (M.d q) (M.d r) ↑j * rho w (M.lam r) nu j +
+                  far w nu (M.d p) (M.d q) (M.d r) ↑j * rho w (M.lam q) nu j +
+                far w nu (M.d p) (M.d q) (M.d r) ↑j * rho w (M.lam p) nu j
+            else 0) +
+      ∑ r, single w nu (M.lam r) 1 1 (M.F2 nu r) (M.d r) ↑j * rho w (M.lam r) nu j =
+    ∑ r, Cg M w nu id r ↑j * rho w nu nu j
+in the application
+  congrArg (fun x => x + rintM M w nu j)
+    (regroup M w nu id univ (fun r => mem_univ r) (fun r => rho w (M.lam r) nu j) ↑j)
+scratch1135/cov/indep/MustFail1135zc.lean:250:2: error: Type mismatch
+  and_comm
+has type
+  ?m.23 ∧ ?m.24 ↔ ?m.24 ∧ ?m.23
+but is expected to have type
+  deg a + deg b + deg c = 1 ∧ lab mu a + lab mu b + lab mu c = nu ↔
+    lab (mu + 2) a + lab (mu + 2) b + lab (mu + 2) c = nu ∧ deg a + deg b + deg c = 1
+scratch1135/cov/indep/MustFail1135zc.lean:260:4: error: Tactic `rfl` failed: The left-hand side
+  bI (cj w nu ↑j) w ((M3 mu p).lam c) (Xf ((M3 mu p).d a) w ((M3 mu p).lam a)) (Xf ((M3 mu p).d b) w ((M3 mu p).lam b))
+    (Xf ((M3 mu p).d c) w ((M3 mu p).lam c)) j
+is not definitionally equal to the right-hand side
+  bI (cj w nu ↑j) w (lab mu c) (X w mu (2 * p) a) (X w mu (2 * p) b) (X w mu (2 * p) c) j
+
+case pos
+w nu mu : ℝ
+p : ℂ
+j : ℕ
+a : Fin 3
+x✝² : a ∈ univ
+b : Fin 3
+x✝¹ : b ∈ univ
+c : Fin 3
+x✝ : c ∈ univ
+h :
+  (M3 mu p).adm nu a b c ↔
+    lab mu (a, b, c).1 + lab mu (a, b, c).2.1 + lab mu (a, b, c).2.2 = nu ∧
+      deg (a, b, c).1 + deg (a, b, c).2.1 + deg (a, b, c).2.2 = 1
+h1 : (M3 mu p).adm nu a b c
+h2 : lab mu a + lab mu b + lab mu c = nu ∧ deg a + deg b + deg c = 1
+⊢ bI (cj w nu ↑j) w ((M3 mu p).lam c) (Xf ((M3 mu p).d a) w ((M3 mu p).lam a)) (Xf ((M3 mu p).d b) w ((M3 mu p).lam b))
+      (Xf ((M3 mu p).d c) w ((M3 mu p).lam c)) j =
+    bI (cj w nu ↑j) w (lab mu c) (X w mu (2 * p) a) (X w mu (2 * p) b) (X w mu (2 * p) c) j
+scratch1135/cov/indep/MustFail1135zc.lean:270:2: error: Tactic `rfl` failed: The left-hand side
+  Cg (M3 mu p) w nu id 0 ↑j * rho w ((M3 mu p).lam 0) nu j + Cg (M3 mu p) w nu id 1 ↑j * rho w ((M3 mu p).lam 1) nu j +
+      Cg (M3 mu p) w nu id 2 ↑j * rho w ((M3 mu p).lam 2) nu j +
+    rint w nu mu p j
+is not definitionally equal to the right-hand side
+  Cg (M3 mu p) w nu id 0 ↑j * rho w 1 nu j + Cg (M3 mu p) w nu id 1 ↑j * rho w 1 nu j +
+      Cg (M3 mu p) w nu id 2 ↑j * rho w mu nu j +
+    rint w nu mu p j
+
+w nu mu : ℝ
+p : ℂ
+j : ℕ
+hj : 2 ≤ j
+⊢ Cg (M3 mu p) w nu id 0 ↑j * rho w ((M3 mu p).lam 0) nu j + Cg (M3 mu p) w nu id 1 ↑j * rho w ((M3 mu p).lam 1) nu j +
+        Cg (M3 mu p) w nu id 2 ↑j * rho w ((M3 mu p).lam 2) nu j +
+      rint w nu mu p j =
+    Cg (M3 mu p) w nu id 0 ↑j * rho w 1 nu j + Cg (M3 mu p) w nu id 1 ↑j * rho w 1 nu j +
+        Cg (M3 mu p) w nu id 2 ↑j * rho w mu nu j +
+      rint w nu mu p j
+scratch1135/cov/indep/MustFail1135zc.lean:277:72: error: Tactic `decide` proved that the proposition
+  0 ≠ 0 ∧ 0 ≠ 1 ∧ 2 ≠ 1
+is false
+scratch1135/cov/indep/MustFail1135zc.lean:277:72: error: Tactic `decide` proved that the proposition
+  0 ≠ 0 ∧ 2 ≠ 1 ∧ 0 ≠ 1
+is false
+scratch1135/cov/indep/MustFail1135zc.lean:283:72: error: Tactic `decide` proved that the proposition
+  1 ≠ 1 ∧ 1 ≠ 0 ∧ 2 ≠ 0
+is false
+scratch1135/cov/indep/MustFail1135zc.lean:283:72: error: Tactic `decide` proved that the proposition
+  1 ≠ 1 ∧ 2 ≠ 0 ∧ 1 ≠ 0
+is false
+scratch1135/cov/indep/MustFail1135zc.lean:288:70: error: linarith failed to find a contradiction
+case «0».«2»
+nu : ℝ
+p : ℂ
+x✝¹ : (fun i => i) ⟨0, ⋯⟩ ∈ univ
+x✝ : (fun i => i) ⟨2, ⋯⟩ ∈ univ
+h : 1 + (nu - 2) = nu - 1
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zc.lean:288:70: error: linarith failed to find a contradiction
+case «2».«0»
+nu : ℝ
+p : ℂ
+x✝¹ : (fun i => i) ⟨2, ⋯⟩ ∈ univ
+x✝ : (fun i => i) ⟨0, ⋯⟩ ∈ univ
+h : nu - 2 + 1 = nu - 1
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zc.lean:293:70: error: linarith failed to find a contradiction
+case «1».«2»
+nu : ℝ
+p : ℂ
+x✝¹ : (fun i => i) ⟨1, ⋯⟩ ∈ univ
+x✝ : (fun i => i) ⟨2, ⋯⟩ ∈ univ
+h : -1 + (nu + 2) = nu + 1
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zc.lean:293:70: error: linarith failed to find a contradiction
+case «2».«1»
+nu : ℝ
+p : ℂ
+x✝¹ : (fun i => i) ⟨2, ⋯⟩ ∈ univ
+x✝ : (fun i => i) ⟨1, ⋯⟩ ∈ univ
+h : nu + 2 + -1 = nu + 1
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zc.lean:296:97: error: unsolved goals
+w nu lr : ℝ
+kE kP dr J : ℂ
+⊢ (if nu - lr = 0 then kP * 2⁻¹ * dr * ((J + Route3Cancel.al w nu)⁻¹ + (J + Route3Cancel.be w nu)⁻¹)
+    else -1 / (I * (↑nu - ↑lr) * ↑w) * kE * dr * (Route3Cancel.A w lr J / Route3Cancel.A w nu J - 1)) =
+    0
+scratch1135/cov/indep/MustFail1135zc.lean:312:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.218,
+    ∑ x_1 ∈ ?m.235 x,
+      ∑ x_2 ∈ ?m.252 x x_1,
+        if (M3 (nu - 2) p).adm nu x x_1 x_2 then
+          ((if id x_2 = 1 then
+                near w nu ((M3 (nu - 2) p).lam x) ((M3 (nu - 2) p).lam x_1) ((M3 (nu - 2) p).lam x_2)
+                  ((M3 (nu - 2) p).d x) ((M3 (nu - 2) p).d x_1) ((M3 (nu - 2) p).d x_2) J
+              else 0) +
+              if id x_1 = 1 then far w nu ((M3 (nu - 2) p).d x) ((M3 (nu - 2) p).d x_1) ((M3 (nu - 2) p).d x_2) J
+              else 0) +
+            if id x = 1 then far w nu ((M3 (nu - 2) p).d x) ((M3 (nu - 2) p).d x_1) ((M3 (nu - 2) p).d x_2) J else 0
+        else 0
+in the target expression
+  ((∑ p_1,
+        ∑ q,
+          ∑ r,
+            if (M3 (nu - 2) p).adm nu p_1 q r then
+              ((if id r = 0 then
+                    near w nu ((M3 (nu - 2) p).lam p_1) ((M3 (nu - 2) p).lam q) ((M3 (nu - 2) p).lam r)
+                      ((M3 (nu - 2) p).d p_1) ((M3 (nu - 2) p).d q) ((M3 (nu - 2) p).d r) J
+                  else 0) +
+                  if id q = 0 then far w nu ((M3 (nu - 2) p).d p_1) ((M3 (nu - 2) p).d q) ((M3 (nu - 2) p).d r) J
+                  else 0) +
+                if id p_1 = 0 then far w nu ((M3 (nu - 2) p).d p_1) ((M3 (nu - 2) p).d q) ((M3 (nu - 2) p).d r) J else 0
+            else 0) +
+      ∑ r,
+        if id r = 0 then single w nu ((M3 (nu - 2) p).lam r) 1 1 ((M3 (nu - 2) p).F2 nu r) ((M3 (nu - 2) p).d r) J
+        else 0) =
+    0
+
+w nu : ℝ
+p J : ℂ
+h0 :
+  ∀ (a b c : Fin 3),
+    (if (M3 (nu - 2) p).adm nu a b c then
+        ((if id c = 1 then
+              near w nu ((M3 (nu - 2) p).lam a) ((M3 (nu - 2) p).lam b) ((M3 (nu - 2) p).lam c) ((M3 (nu - 2) p).d a)
+                ((M3 (nu - 2) p).d b) ((M3 (nu - 2) p).d c) J
+            else 0) +
+            if id b = 1 then far w nu ((M3 (nu - 2) p).d a) ((M3 (nu - 2) p).d b) ((M3 (nu - 2) p).d c) J else 0) +
+          if id a = 1 then far w nu ((M3 (nu - 2) p).d a) ((M3 (nu - 2) p).d b) ((M3 (nu - 2) p).d c) J else 0
+      else 0) =
+      0
+⊢ ((∑ p_1,
+        ∑ q,
+          ∑ r,
+            if (M3 (nu - 2) p).adm nu p_1 q r then
+              ((if id r = 0 then
+                    near w nu ((M3 (nu - 2) p).lam p_1) ((M3 (nu - 2) p).lam q) ((M3 (nu - 2) p).lam r)
+                      ((M3 (nu - 2) p).d p_1) ((M3 (nu - 2) p).d q) ((M3 (nu - 2) p).d r) J
+                  else 0) +
+                  if id q = 0 then far w nu ((M3 (nu - 2) p).d p_1) ((M3 (nu - 2) p).d q) ((M3 (nu - 2) p).d r) J
+                  else 0) +
+                if id p_1 = 0 then far w nu ((M3 (nu - 2) p).d p_1) ((M3 (nu - 2) p).d q) ((M3 (nu - 2) p).d r) J else 0
+            else 0) +
+      ∑ r,
+        if id r = 0 then single w nu ((M3 (nu - 2) p).lam r) 1 1 ((M3 (nu - 2) p).F2 nu r) ((M3 (nu - 2) p).d r) J
+        else 0) =
+    0
+scratch1135/cov/indep/MustFail1135zc.lean:328:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.218,
+    ∑ x_1 ∈ ?m.235 x,
+      ∑ x_2 ∈ ?m.252 x x_1,
+        if (M3 (nu + 2) p).adm nu x x_1 x_2 then
+          ((if id x_2 = 0 then
+                near w nu ((M3 (nu + 2) p).lam x) ((M3 (nu + 2) p).lam x_1) ((M3 (nu + 2) p).lam x_2)
+                  ((M3 (nu + 2) p).d x) ((M3 (nu + 2) p).d x_1) ((M3 (nu + 2) p).d x_2) J
+              else 0) +
+              if id x_1 = 0 then far w nu ((M3 (nu + 2) p).d x) ((M3 (nu + 2) p).d x_1) ((M3 (nu + 2) p).d x_2) J
+              else 0) +
+            if id x = 0 then far w nu ((M3 (nu + 2) p).d x) ((M3 (nu + 2) p).d x_1) ((M3 (nu + 2) p).d x_2) J else 0
+        else 0
+in the target expression
+  ((∑ p_1,
+        ∑ q,
+          ∑ r,
+            if (M3 (nu + 2) p).adm nu p_1 q r then
+              ((if id r = 1 then
+                    near w nu ((M3 (nu + 2) p).lam p_1) ((M3 (nu + 2) p).lam q) ((M3 (nu + 2) p).lam r)
+                      ((M3 (nu + 2) p).d p_1) ((M3 (nu + 2) p).d q) ((M3 (nu + 2) p).d r) J
+                  else 0) +
+                  if id q = 1 then far w nu ((M3 (nu + 2) p).d p_1) ((M3 (nu + 2) p).d q) ((M3 (nu + 2) p).d r) J
+                  else 0) +
+                if id p_1 = 1 then far w nu ((M3 (nu + 2) p).d p_1) ((M3 (nu + 2) p).d q) ((M3 (nu + 2) p).d r) J else 0
+            else 0) +
+      ∑ r,
+        if id r = 1 then single w nu ((M3 (nu + 2) p).lam r) 1 1 ((M3 (nu + 2) p).F2 nu r) ((M3 (nu + 2) p).d r) J
+        else 0) =
+    0
+
+w nu : ℝ
+p J : ℂ
+h0 :
+  ∀ (a b c : Fin 3),
+    (if (M3 (nu + 2) p).adm nu a b c then
+        ((if id c = 0 then
+              near w nu ((M3 (nu + 2) p).lam a) ((M3 (nu + 2) p).lam b) ((M3 (nu + 2) p).lam c) ((M3 (nu + 2) p).d a)
+                ((M3 (nu + 2) p).d b) ((M3 (nu + 2) p).d c) J
+            else 0) +
+            if id b = 0 then far w nu ((M3 (nu + 2) p).d a) ((M3 (nu + 2) p).d b) ((M3 (nu + 2) p).d c) J else 0) +
+          if id a = 0 then far w nu ((M3 (nu + 2) p).d a) ((M3 (nu + 2) p).d b) ((M3 (nu + 2) p).d c) J else 0
+      else 0) =
+      0
+⊢ ((∑ p_1,
+        ∑ q,
+          ∑ r,
+            if (M3 (nu + 2) p).adm nu p_1 q r then
+              ((if id r = 1 then
+                    near w nu ((M3 (nu + 2) p).lam p_1) ((M3 (nu + 2) p).lam q) ((M3 (nu + 2) p).lam r)
+                      ((M3 (nu + 2) p).d p_1) ((M3 (nu + 2) p).d q) ((M3 (nu + 2) p).d r) J
+                  else 0) +
+                  if id q = 1 then far w nu ((M3 (nu + 2) p).d p_1) ((M3 (nu + 2) p).d q) ((M3 (nu + 2) p).d r) J
+                  else 0) +
+                if id p_1 = 1 then far w nu ((M3 (nu + 2) p).d p_1) ((M3 (nu + 2) p).d q) ((M3 (nu + 2) p).d r) J else 0
+            else 0) +
+      ∑ r,
+        if id r = 1 then single w nu ((M3 (nu + 2) p).lam r) 1 1 ((M3 (nu + 2) p).F2 nu r) ((M3 (nu + 2) p).d r) J
+        else 0) =
+    0
+scratch1135/cov/indep/MustFail1135zc.lean:332:65: error: Type mismatch
+  div_self (T_ne w nu j)
+has type
+  T w nu j / T w nu j = 1
+but is expected to have type
+  rho w nu nu j = 0
+scratch1135/cov/indep/MustFail1135zc.lean:341:44: error: Application type mismatch: The argument
+  hs
+has type
+  |s| = 2
+but is expected to have type
+  |s| = 1
+in the application
+  norm_T_pm ω s hs
+scratch1135/cov/indep/MustFail1135zc.lean:340:46: error: unsolved goals
+nu j : ℕ
+hnu : 1 ≤ nu
+hjn : max (2 * nu) 10 ≤ j
+s : ℝ
+hs : |s| = 2
+hW : ↑nu * ‖rho ω 1 (↑nu) (max (2 * nu) 10)‖ ≤ Wsup
+hnu' : 1 ≤ ↑nu
+⊢ ‖T ω s j‖ / ‖T ω (↑nu) j‖ = t ω j / ‖T ω (↑nu) j‖
+scratch1135/cov/indep/MustFail1135zc.lean:353:81: error: unsolved goals
+case e'_4
+nu j : ℕ
+p : ℝ
+hnu : 3 ≤ nu
+hj : 10 ≤ j
+hjn : 2 * nu ≤ j
+hC :
+  ∀ (i : Fin (Nat.succ 0).succ),
+    ‖![Cg (M3 (↑nu - 2) ↑p) ω (↑nu) id 2 ↑j, Cg (M3 (↑nu - 2) ↑p) ω (↑nu) id 0 ↑j] i‖ ≤
+      ![56383 / 100000, 92291 / 100000] i * |p| * ↑nu ^ ![1, 2] i / ↑j ^ 2
+hW : ↑nu * ‖rho ω 1 (↑nu) (max (2 * nu) 10)‖ ≤ Wsup
+hρ :
+  ∀ (i : Fin (Nat.succ 0).succ), ‖![rho ω (↑nu - 2) (↑nu) j, rho ω 1 (↑nu) j] i‖ * ↑nu ^ ![1, 2] i ≤ ![1, Wsup] i * ↑nu
+⊢ 284492 / 10000 * p * ↑nu = 284492 / 10000 * |p| * ↑nu
+scratch1135/cov/indep/MustFail1135zc.lean:372:75: error: unsolved goals
+case e'_4
+nu j : ℕ
+p : ℝ
+hnu : 3 ≤ nu
+hj : 10 ≤ j
+hjn : 2 * nu ≤ j
+hC :
+  ∀ (i : Fin (Nat.succ 0).succ.succ),
+    ‖![Cg (M3 ↑nu ↑p) ω (↑nu) id 2 ↑j, Cg (M3 ↑nu ↑p) ω (↑nu) id 1 ↑j, Cg (M3 ↑nu ↑p) ω (↑nu) id 0 ↑j] i‖ ≤
+      ![11028 / 10000, 10454 / 10000, 95300 / 100000] i * |p| * ↑nu ^ ![1, 2, 2] i / ↑j ^ 2
+hW : ↑nu * ‖rho ω 1 (↑nu) (max (2 * nu) 10)‖ ≤ Wsup
+hρ :
+  ∀ (i : Fin (Nat.succ 0).succ.succ),
+    ‖![rho ω (↑nu) (↑nu) j, rho ω (-1) (↑nu) j, rho ω 1 (↑nu) j] i‖ * ↑nu ^ ![1, 2, 2] i ≤ ![1, Wsup, Wsup] i * ↑nu
+⊢ 568735 / 10000 * p * ↑nu = 568735 / 10000 * |p| * ↑nu
+scratch1135/cov/indep/MustFail1135zc.lean:392:74: error: unsolved goals
+case e'_4
+nu j : ℕ
+p : ℝ
+hnu : 3 ≤ nu
+hj : 10 ≤ j
+hjn : 2 * nu ≤ j
+hC :
+  ∀ (i : Fin (Nat.succ 0).succ),
+    ‖![Cg (M3 (↑nu + 2) ↑p) ω (↑nu) id 2 ↑j, Cg (M3 (↑nu + 2) ↑p) ω (↑nu) id 1 ↑j] i‖ ≤
+      ![11776 / 10000, 26324 / 10000] i * |p| * ↑nu ^ ![1, 2] i / ↑j ^ 2
+hW : ↑nu * ‖rho ω 1 (↑nu) (max (2 * nu) 10)‖ ≤ Wsup
+hρ :
+  ∀ (i : Fin (Nat.succ 0).succ),
+    ‖![rho ω (↑nu + 2) (↑nu) j, rho ω (-1) (↑nu) j] i‖ * ↑nu ^ ![1, 2] i ≤ ![Psup, Wsup] i * ↑nu
+⊢ 4766110 * p * ↑nu = 4766110 * |p| * ↑nu
+DECL DSS.Route3Split.wrong_A_eq 32
+DECL DSS.Route3Split.wrong_Cg_lam 197
+DECL DSS.Route3Split.wrong_Cg_minus 299
+DECL DSS.Route3Split.wrong_Cg_plus 315
+DECL DSS.Route3Split.wrong_F2_minus 285
+DECL DSS.Route3Split.wrong_F2_plus 290
+DECL DSS.Route3Split.wrong_T1_eq 46
+DECL DSS.Route3Split.wrong_T_succ' 43
+DECL DSS.Route3Split.wrong_T_zero' 40
+DECL DSS.Route3Split.wrong_adm_M3 247
+DECL DSS.Route3Split.wrong_adm_minus 272
+DECL DSS.Route3Split.wrong_adm_plus 279
+DECL DSS.Route3Split.wrong_al_eq 24
+DECL DSS.Route3Split.wrong_be_eq 28
+DECL DSS.Route3Split.wrong_cj_eq 36
+DECL DSS.Route3Split.wrong_cj_mul 118
+DECL DSS.Route3Split.wrong_d3_step 125
+DECL DSS.Route3Split.wrong_lapG_one 50
+DECL DSS.Route3Split.wrong_lapG_succ 58
+DECL DSS.Route3Split.wrong_lapG_two 54
+DECL DSS.Route3Split.wrong_regroup 208
+DECL DSS.Route3Split.wrong_rho_self 331
+DECL DSS.Route3Split.wrong_rintM_M3 252
+DECL DSS.Route3Split.wrong_single_F2_zero 295
+DECL DSS.Route3Split.wrong_single_step 137
+DECL DSS.Route3Split.wrong_split_M3 265
+DECL DSS.Route3Split.wrong_split_family 234
+DECL DSS.Route3Split.wrong_split_index 241
+DECL DSS.Route3Split.wrong_split_sums 69
+DECL DSS.Route3Split.wrong_split_terms 174
+DECL DSS.Route3Split.wrong_sum3_comb 157
+DECL DSS.Route3Split.wrong_tail_split_minus 347
+DECL DSS.Route3Split.wrong_tail_split_plus 386
+DECL DSS.Route3Split.wrong_tail_split_zero 366
+DECL DSS.Route3Split.wrong_triple 91
+DECL DSS.Route3Split.wrong_weight_pm 334

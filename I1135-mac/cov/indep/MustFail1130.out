@@ -1,0 +1,171 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1130.lean:22:86: error: unsolved goals
+case a
+n x p m a c pτ mτ aτ px mx ax cx aτx axx : ℝ
+hx : x ≠ 0
+ha0 : a ≠ 0
+hc : x * cx = (n - 1) * c * (a ^ 2 - 1)
+hp : x * (x - c) * px = -x * pτ + x * cx * p - c * p + n * c * (p + m) / 2
+hm : x * (x + c) * mx = -x * mτ - x * cx * m + c * m - n * c * (p + m) / 2
+ha : x * ax = a * ((p ^ 2 + m ^ 2 + (n - 1) * (1 - a ^ 2)) / 2)
+hax : ax + x * axx = ax * ((p ^ 2 + m ^ 2 + (n - 1) * (1 - a ^ 2)) / 2) + a * (p * px + m * mx - (n - 1) * a * ax)
+haτ : x * aτx = aτ * ((p ^ 2 + m ^ 2 + (n - 1) * (1 - a ^ 2)) / 2) + a * (p * pτ + m * mτ - (n - 1) * a * aτ)
+⊢ x * a ^ 3 * aτ * 2 + x ^ 2 * ax * a ^ 3 * 2 - a ^ 4 * p ^ 2 * c + a ^ 4 * m ^ 2 * c = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1130.lean:37:77: error: unsolved goals
+case a
+n x p m a c pτ mτ aτ px mx ax cx aτx : ℝ
+hx : x ≠ 0
+ha0 : a ≠ 0
+hc : x * cx = (n - 1) * c * (a ^ 2 - 1)
+hp : x * (x - c) * px = -x * pτ + x * cx * p - c * p + n * c * (p + m) / 2
+hm : x * (x + c) * mx = -x * mτ - x * cx * m + c * m - n * c * (p + m) / 2
+hs : aτ = a * (-(c * (p ^ 2 - m ^ 2) / (2 * x)) - (p ^ 2 + m ^ 2 + (n - 1) * (1 - a ^ 2)) / 2)
+hsx :
+  aτx =
+    ax * (-(c * (p ^ 2 - m ^ 2) / (2 * x)) - (p ^ 2 + m ^ 2 + (n - 1) * (1 - a ^ 2)) / 2) +
+      a *
+        (-(cx * (p ^ 2 - m ^ 2) / (2 * x) + c * (p * px - m * mx) / x - c * (p ^ 2 - m ^ 2) / (2 * x ^ 2)) -
+          (p * px + m * mx - (n - 1) * a * ax))
+⊢ -(x * a ^ 2 * p * c * px * 4) - x * a ^ 2 * p ^ 2 * cx * 2 + x * a ^ 2 * m * c * mx * 4 + x * a ^ 2 * m ^ 2 * cx * 2 +
+                a ^ 2 * p ^ 2 * c * 2 -
+              a ^ 2 * m ^ 2 * c * 2 -
+            a ^ 4 * p ^ 2 * n * c * 2 +
+          a ^ 4 * p ^ 2 * c * 2 +
+        a ^ 4 * m ^ 2 * n * c * 2 -
+      a ^ 4 * m ^ 2 * c * 2 =
+    0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1130.lean:48:86: error: unsolved goals
+x ω j : ℝ
+hx : x ≠ 0
+hx1 : x ^ 2 ≠ 1
+hd : x ^ 2 - 1 ≠ 0
+hd' : x ^ 2 + 1 ≠ 0
+⊢ j - j * x ^ 4 + j ^ 2 - j ^ 2 * x ^ 2 * 2 + j ^ 2 * x ^ 4 =
+    -j - j * x ^ 2 * 2 - j * x ^ 4 + j ^ 2 + j ^ 2 * x ^ 2 * 2 + j ^ 2 * x ^ 4
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1130.lean:60:49: error: unsolved goals
+n x ω cz pz s X P M C Bt Pθ : ℝ
+hx : x ≠ 0
+hx1 : x ^ 2 ≠ 1
+hd : x ^ 2 - 1 ≠ 0
+hpx : x * ((s + 1) * X * P / x) = (s + 1) * X * P
+⊢ -(X * x * cz * n * pz * Bt * 2) + X * x * cz * pz * Bt * 2 - X * x * P * 2 - X * x * P * s * 2 + X * x * P * n * 2 -
+                            X * x * ω * Pθ * 2 -
+                          X * x ^ 2 * cz * P * s * 2 -
+                        X * x ^ 2 * cz * P * n -
+                      X * x ^ 2 * cz * n * M +
+                    X * x ^ 3 * cz * n * pz * Bt * 2 -
+                  X * x ^ 3 * cz * pz * Bt * 2 +
+                X * x ^ 3 * P * 2 +
+              X * x ^ 3 * P * s * 2 +
+            X * x ^ 3 * ω * Pθ * 2 +
+          X * cz * P * s * 2 -
+        X * cz * P * n +
+      X * cz * n * M =
+    -(X * x * cz * n * pz * Bt * 2) + X * x * cz * pz * Bt * 2 - X * x * P * s * 2 + X * x * P * n * 2 -
+                              X * x * ω * Pθ * 2 +
+                            X * x ^ 2 * cz * P * 2 -
+                          X * x ^ 2 * cz * P * s * 2 -
+                        X * x ^ 2 * cz * P * n -
+                      X * x ^ 2 * cz * n * M +
+                    X * x ^ 3 * cz * n * pz * Bt * 2 -
+                  X * x ^ 3 * cz * pz * Bt * 2 +
+                X * x ^ 3 * P * s * 2 +
+              X * x ^ 3 * ω * Pθ * 2 -
+            X * cz * P * 2 +
+          X * cz * P * s * 2 -
+        X * cz * P * n +
+      X * cz * n * M
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1130.lean:75:65: error: unsolved goals
+case e'_9
+n x ω c0 B0 p0 m0 p0x p0θ c1 B1 p1 m1 p1x p1θ E : ℝ
+hB : B0 ≠ 0
+lin : ∀ (u v : ℝ), HasDerivAt (fun ε => u + ε * v) v 0
+hc : HasDerivAt (fun ε => c0 + ε * (E * c1)) (E * c1) 0
+hp : HasDerivAt (fun ε => p0 + ε * (E * p1)) (E * p1) 0
+hinv :
+  HasDerivAt (fun y => 1 / (B0 + y * (E * B1))) ((0 * (B0 + 0 * (E * B1)) - 1 * (E * B1)) / (B0 + 0 * (E * B1)) ^ 2) 0
+hg :
+  HasDerivAt (fun i => (n - 1) * (c0 + i * (E * c1)) * (1 / (B0 + i * (E * B1)) - 1))
+    ((n - 1) * (E * c1) * (1 / (B0 + 0 * (E * B1)) - 1) +
+      (n - 1) * (c0 + 0 * (E * c1)) * ((0 * (B0 + 0 * (E * B1)) - 1 * (E * B1)) / (B0 + 0 * (E * B1)) ^ 2))
+    0
+h :
+  HasDerivAt
+    (fun i =>
+      x * (x - (c0 + i * (E * c1))) * (p0x + i * (E * (n * S0d x) * p1 + E * p1x)) + ω * x * (p0θ + i * (E * p1θ)) -
+            (n - 1) * (c0 + i * (E * c1)) * (1 / (B0 + i * (E * B1)) - 1) * (p0 + i * (E * p1)) +
+          (c0 + i * (E * c1)) * (p0 + i * (E * p1)) -
+        n / 2 * (c0 + i * (E * c1)) * (p0 + i * (E * p1) + (m0 + i * (E * m1))))
+    (x * -(E * c1) * (p0x + 0 * (E * (n * S0d x) * p1 + E * p1x)) +
+              x * (x - (c0 + 0 * (E * c1))) * (E * (n * S0d x) * p1 + E * p1x) +
+            ω * x * (E * p1θ) -
+          (((n - 1) * (E * c1) * (1 / (B0 + 0 * (E * B1)) - 1) +
+                (n - 1) * (c0 + 0 * (E * c1)) * ((0 * (B0 + 0 * (E * B1)) - 1 * (E * B1)) / (B0 + 0 * (E * B1)) ^ 2)) *
+              (p0 + 0 * (E * p1)) +
+            (n - 1) * (c0 + 0 * (E * c1)) * (1 / (B0 + 0 * (E * B1)) - 1) * (E * p1)) +
+        (E * c1 * (p0 + 0 * (E * p1)) + (c0 + 0 * (E * c1)) * (E * p1)) -
+      (n / 2 * (E * c1) * (p0 + 0 * (E * p1) + (m0 + 0 * (E * m1))) + n / 2 * (c0 + 0 * (E * c1)) * (E * p1 + E * m1)))
+    0
+hl : n / (x * (x ^ 2 - 1)) = n * S0d x
+⊢ -(E * x * c0 * p1x * B0 ^ 2 * 2) + E * x * c0 * n * S0d x * p1 * B0 ^ 2 * 2 - E * x * c1 * p0x * B0 ^ 2 * 2 +
+                              E * x * ω * p1θ * B0 ^ 2 * 2 +
+                            E * x ^ 2 * p1x * B0 ^ 2 * 2 -
+                          E * x ^ 2 * n * S0d x * p1 * B0 ^ 2 * 2 -
+                        E * c0 * n * p1 * B0 * 2 +
+                      E * c0 * n * p1 * B0 ^ 2 -
+                    E * c0 * n * B0 ^ 2 * m1 +
+                  E * c0 * n * B1 * p0 * 2 +
+                E * c0 * p1 * B0 * 2 -
+              E * c0 * B1 * p0 * 2 -
+            E * n * c1 * B0 * p0 * 2 +
+          E * n * c1 * B0 ^ 2 * p0 -
+        E * n * c1 * B0 ^ 2 * m0 +
+      E * c1 * B0 * p0 * 2 =
+    -(E * x * c0 * p1x * B0 ^ 2 * 2) - E * x * c0 * n * S0d x * p1 * B0 ^ 2 * 2 - E * x * c1 * p0x * B0 ^ 2 * 2 +
+                              E * x * ω * p1θ * B0 ^ 2 * 2 +
+                            E * x ^ 2 * p1x * B0 ^ 2 * 2 +
+                          E * x ^ 2 * n * S0d x * p1 * B0 ^ 2 * 2 -
+                        E * c0 * n * p1 * B0 * 2 +
+                      E * c0 * n * p1 * B0 ^ 2 -
+                    E * c0 * n * B0 ^ 2 * m1 +
+                  E * c0 * n * B1 * p0 * 2 +
+                E * c0 * p1 * B0 * 2 -
+              E * c0 * B1 * p0 * 2 -
+            E * n * c1 * B0 * p0 * 2 +
+          E * n * c1 * B0 ^ 2 * p0 -
+        E * n * c1 * B0 ^ 2 * m0 +
+      E * c1 * B0 * p0 * 2
+DECL DSS.Review1130.wrongA 16
+DECL DSS.Review1130.wrongBand 46
+DECL DSS.Review1130.wrongCentre 55
+DECL DSS.Review1130.wrongRowGp 68
+DECL DSS.Review1130.wrongS 31

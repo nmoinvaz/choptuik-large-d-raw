@@ -1,0 +1,651 @@
+scratch1135/cov/indep/MustFail1135l.lean:20:83: error: unsolved goals
+T : ℝ
+hT : 0 < T
+⊢ 1 = T
+scratch1135/cov/indep/MustFail1135l.lean:27:90: error: not a positivity goal
+scratch1135/cov/indep/MustFail1135l.lean:30:95: error: unsolved goals
+T ξ : ℝ
+hT : 0 < T
+hξ : 0 < ξ
+⊢ T * ξ = T * ξ ^ 2
+scratch1135/cov/indep/MustFail1135l.lean:35:89: error: unsolved goals
+T ξ : ℝ
+hT : 0 < T
+hξ : 0 < ξ
+⊢ 1 = 2
+scratch1135/cov/indep/MustFail1135l.lean:40:66: error: unsolved goals
+case e'_9
+T ξ : ℝ
+hT : 0 < T
+hξ : 0 < ξ
+h1 : HasDerivAt (fun ε => 2 * (sOf T ξ + ε)) 2 0
+hpos : 2 * (sOf T ξ + 0) ≠ 0
+h2 : HasDerivAt (fun x => √(2 * (sOf T ξ + x)) / T) (2 / (2 * √(2 * (sOf T ξ + 0))) / T) 0
+⊢ T = 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135l.lean:53:61: error: unsolved goals
+case e'_9
+T ξ u' : ℝ
+u : ℝ → ℝ
+hT : 0 < T
+hξ : 0 < ξ
+hu : HasDerivAt u u' ξ
+hs : 0 < sOf T ξ
+hφ : HasDerivAt (u ∘ fun ε => xiOf T (sOf T ξ + ε)) (u' * (1 / (T ^ 2 * ξ))) 0
+hq : HasDerivAt (fun ε => √(sOf T ξ + ε)) (1 / (2 * √(sOf T ξ + 0))) 0
+hq0 : √(sOf T ξ + 0) ≠ 0
+h :
+  HasDerivAt (fun y => √(sOf T ξ) * ((u ∘ fun ε => xiOf T (sOf T ξ + ε)) / fun ε => √(sOf T ξ + ε)) y)
+    (√(sOf T ξ) *
+      ((u' * (1 / (T ^ 2 * ξ)) * √(sOf T ξ + 0) - (u ∘ fun ε => xiOf T (sOf T ξ + ε)) 0 * (1 / (2 * √(sOf T ξ + 0)))) /
+        √(sOf T ξ + 0) ^ 2))
+    0
+hsq : √(sOf T ξ) ^ 2 = (T * ξ) ^ 2 / 2
+hq1 : 0 < √(sOf T ξ)
+⊢ ξ ^ 2 * u ξ * T ^ 2 + ξ ^ 3 * u' * T ^ 2 = -(ξ ^ 2 * u ξ * T ^ 2) + ξ ^ 3 * u' * T ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135l.lean:75:61: error: unsolved goals
+case e'_9
+T ξ v' : ℝ
+v : ℝ → ℝ
+hT : 0 < T
+hξ : 0 < ξ
+hv : HasDerivAt v v' ξ
+hs : 0 < sOf T ξ
+hφ : HasDerivAt (v ∘ fun ε => xiOf T (sOf T ξ + ε)) (v' * (1 / (T ^ 2 * ξ))) 0
+hq : HasDerivAt (fun ε => √2 * (sOf T ξ + ε)) (√2 * 1) 0
+hq0 : √2 * (sOf T ξ + 0) ≠ 0
+h :
+  HasDerivAt (fun y => √2 * sOf T ξ * ((v ∘ fun ε => xiOf T (sOf T ξ + ε)) / fun ε => √2 * (sOf T ξ + ε)) y)
+    (√2 * sOf T ξ *
+      ((v' * (1 / (T ^ 2 * ξ)) * (√2 * (sOf T ξ + 0)) - (v ∘ fun ε => xiOf T (sOf T ξ + ε)) 0 * (√2 * 1)) /
+        (√2 * (sOf T ξ + 0)) ^ 2))
+    0
+⊢ ξ ^ 2 * v ξ * T ^ 2 * (-1 / 2) + ξ ^ 3 * v' * T ^ 2 * (1 / 2) = -(ξ ^ 2 * v ξ * T ^ 2) + ξ ^ 3 * v' * T ^ 2 * (1 / 2)
+scratch1135/cov/indep/MustFail1135l.lean:92:106: error: unsolved goals
+case e'_9
+T ξ w' : ℝ
+w : ℝ → ℝ
+hT : 0 < T
+hξ : 0 < ξ
+hw : HasDerivAt w w' ξ
+h : HasDerivAt (w ∘ fun ε => xiOf T (sOf T ξ + ε)) (w' * (1 / (T ^ 2 * ξ))) 0
+⊢ ξ * w' - w ξ = ξ * w'
+scratch1135/cov/indep/MustFail1135l.lean:108:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(k + 1) * |b n| * (r ^ k * r) / r
+in the target expression
+  |b n| * (↑(k + 1) * |x| ^ k) ≤ ↑(k + 1) * |b n| * (r ^ k * r) / r ^ 2
+
+case inr
+b : ℕ → ℝ
+e : ℕ → ℕ
+r x : ℝ
+hr : 0 < r
+hx : |x| ≤ r
+n : ℕ
+h : e n > 0
+k : ℕ
+hk : e n = k + 1
+⊢ |b n| * (↑(k + 1) * |x| ^ k) ≤ ↑(k + 1) * |b n| * (r ^ k * r) / r ^ 2
+scratch1135/cov/indep/MustFail1135l.lean:118:2: error: Type mismatch
+  hasDerivAt_tsum_of_isPreconnected (Summable.div_const hu r) isOpen_Ioo isPreconnected_Ioo
+    (fun n z x => HasDerivAt.const_mul (b n) (hasDerivAt_pow (e n) z)) ?m.164 h0 ?m.165 (abs_lt.mp hx)
+has type
+  HasDerivAt (fun z => ∑' (n : ℕ), b n * z ^ e n) (∑' (n : ℕ), b n * (↑(e n) * x ^ (e n - 1))) x
+but is expected to have type
+  HasDerivAt (fun z => ∑' (n : ℕ), b n * z ^ e n) (∑' (n : ℕ), b n * x ^ (e n - 1)) x
+scratch1135/cov/indep/MustFail1135l.lean:135:80: error: Application type mismatch: The argument
+  hx
+has type
+  |x| < r
+but is expected to have type
+  |2 * x| < r
+in the application
+  abs_lt.mp hx
+scratch1135/cov/indep/MustFail1135l.lean:146:36: error: Application type mismatch: The argument
+  norm_deriv_term_le hr hx
+has type
+  ∀ (n : ℕ), ‖?m.73 n * (↑(?m.74 n) * x ^ (?m.74 n - 1))‖ ≤ ↑(?m.74 n) * |?m.73 n| * r ^ ?m.74 n / r
+but is expected to have type
+  ∀ (i : ℕ), ‖b i * (↑(e i) * x ^ (e i - 1)) + 1‖ ≤ ↑(e i) * |b i| * r ^ e i / r
+in the application
+  Summable.of_norm_bounded (Summable.div_const hu r) (norm_deriv_term_le hr hx)
+scratch1135/cov/indep/MustFail1135l.lean:154:2: error: unsolved goals
+case e_f.inl
+b : ℕ → ℝ
+e : ℕ → ℕ
+x : ℝ
+n : ℕ
+h : e n = 0
+⊢ 0 = b n
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135l.lean:155:2: error: unsolved goals
+case e_f.inr
+b : ℕ → ℝ
+e : ℕ → ℕ
+x : ℝ
+n : ℕ
+h : e n > 0
+k : ℕ
+hk : e n = k + 1
+⊢ x * x ^ k * b n * ↑(1 + k) = x * x ^ k * b n
+scratch1135/cov/indep/MustFail1135l.lean:158:0: error: Not a definitional equality: the left-hand side
+  yser d
+is not definitionally equal to the right-hand side
+  fun z => ∑' (j : ℕ), d j * z ^ (fun j => 2 * j) j
+scratch1135/cov/indep/MustFail1135l.lean:159:94: error: Type mismatch
+  rfl
+has type
+  ?m.51 = ?m.51
+but is expected to have type
+  yser d = fun z => ∑' (j : ℕ), d j * z ^ (fun j => 2 * j) j
+scratch1135/cov/indep/MustFail1135l.lean:161:0: error: Not a definitional equality: the left-hand side
+  cser g
+is not definitionally equal to the right-hand side
+  fun z => ∑' (m : ℕ), g m * z ^ (fun m => 2 * m + 1) m
+scratch1135/cov/indep/MustFail1135l.lean:162:98: error: Type mismatch
+  rfl
+has type
+  ?m.73 = ?m.73
+but is expected to have type
+  cser g = fun z => ∑' (m : ℕ), g m * z ^ (fun m => 2 * m + 1) m
+scratch1135/cov/indep/MustFail1135l.lean:168:2: error: Type mismatch: After simplification, term
+  hd
+ has type
+  Summable fun j => (2 * ↑j + 1) * |d j| * r ^ (2 * j + 1)
+but is expected to have type
+  Summable fun j => (2 * ↑j + 1) ^ 2 * |d j| * r ^ (2 * j + 1)
+scratch1135/cov/indep/MustFail1135l.lean:174:2: error: Type mismatch: After simplification, term
+  hg
+ has type
+  Summable fun m => 2 * ↑m * |g m| * r ^ (2 * m)
+but is expected to have type
+  Summable fun m => (2 * ↑m) ^ 2 * |g m| * r ^ (2 * m)
+scratch1135/cov/indep/MustFail1135l.lean:179:73: error: unsolved goals
+d : ℕ → ℝ
+r x : ℝ
+hd : Summable fun j => (2 * ↑j + 1) * |d j| * r ^ (2 * j + 1)
+hx : |x| < r
+h : HasDerivAt (fun z => ∑' (n : ℕ), d n * z ^ (2 * n + 1)) (∑' (n : ℕ), d n * (↑(2 * n + 1) * x ^ (2 * n + 1 - 1))) x
+j : ℕ
+⊢ x = 0 ∧ ¬j = 0 ∨ d j = 0
+scratch1135/cov/indep/MustFail1135l.lean:190:2: error: Type mismatch
+  hasDerivAt_series (fun n a => Decidable.byContradiction fun a_1 => wrong_hasDerivAt_cser._proof_1_1 n a a_1)
+    (hyp_c hg) hx
+has type
+  HasDerivAt (fun z => ∑' (n : ℕ), g n * z ^ (2 * n)) (∑' (n : ℕ), g n * (↑(2 * n) * x ^ (2 * n - 1))) x
+but is expected to have type
+  HasDerivAt (fun z => ∑' (m : ℕ), g m * z ^ (fun m => 2 * m) m) (∑' (m : ℕ), g m * (↑(2 * m) * x ^ (2 * m))) x
+scratch1135/cov/indep/MustFail1135l.lean:201:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (2 * (↑k + 1) + 1) * |d (k + 1)| * (r ^ (2 * k + 1) * r ^ 2) / r ^ 2
+in the target expression
+  2 * (↑k + 1) * |d (k + 1)| * |x| ^ (2 * k + 1) ≤ (2 * (↑k + 1) + 1) * |d (k + 1)| * (r ^ (2 * k + 1) * r ^ 2) / r ^ 3
+
+d : ℕ → ℝ
+r x : ℝ
+hr : 0 < r
+hx : |x| ≤ r
+k : ℕ
+⊢ 2 * (↑k + 1) * |d (k + 1)| * |x| ^ (2 * k + 1) ≤ (2 * (↑k + 1) + 1) * |d (k + 1)| * (r ^ (2 * k + 1) * r ^ 2) / r ^ 3
+scratch1135/cov/indep/MustFail1135l.lean:212:28: error: Application type mismatch: The argument
+  norm_aco_le hr hx
+has type
+  ∀ (k : ℕ), ‖aco ?m.124 k * x ^ (2 * k + 1)‖ ≤ (2 * ↑(k + 1) + 1) * |?m.124 (k + 1)| * r ^ (2 * (k + 1) + 1) / r ^ 2
+but is expected to have type
+  ∀ (i : ℕ), ‖aco d i * x ^ (2 * i + 1) + 1‖ ≤ (2 * ↑(i + 1) + 1) * |d (i + 1)| * r ^ (2 * (i + 1) + 1) / r ^ 2
+in the application
+  Summable.of_norm_bounded hs (norm_aco_le hr hx)
+scratch1135/cov/indep/MustFail1135l.lean:222:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 * (↑m + 1) * |g (m + 1)| * (r ^ (2 * m) * r ^ 2) / r ^ 2
+in the target expression
+  2 * (↑m + 1) * |g (m + 1)| * |x| ^ (2 * m) ≤ 2 * (↑m + 1) * |g (m + 1)| * (r ^ (2 * m) * r ^ 2) / r ^ 3
+
+g : ℕ → ℝ
+r x : ℝ
+hr : 0 < r
+hx : |x| ≤ r
+m : ℕ
+⊢ 2 * (↑m + 1) * |g (m + 1)| * |x| ^ (2 * m) ≤ 2 * (↑m + 1) * |g (m + 1)| * (r ^ (2 * m) * r ^ 2) / r ^ 3
+scratch1135/cov/indep/MustFail1135l.lean:233:28: error: Application type mismatch: The argument
+  norm_hco_le hr hx
+has type
+  ∀ (m : ℕ), ‖hco ?m.105 m * x ^ (2 * m)‖ ≤ 2 * ↑(m + 1) * |?m.105 (m + 1)| * r ^ (2 * (m + 1)) / r ^ 2
+but is expected to have type
+  ∀ (i : ℕ), ‖hco g i * x ^ (2 * i) + 1‖ ≤ 2 * ↑(i + 1) * |g (i + 1)| * r ^ (2 * (i + 1)) / r ^ 2
+in the application
+  Summable.of_norm_bounded hs (norm_hco_le hr hx)
+scratch1135/cov/indep/MustFail1135l.lean:238:77: error: unsolved goals
+case e'_6
+d : ℕ → ℝ
+r x : ℝ
+hd : Summable fun j => (2 * ↑j + 1) * |d j| * r ^ (2 * j + 1)
+hx : |x| < r
+hr : 0 < r
+h1 : HasSum (fun j => d j * ((2 * ↑j + 1) * x ^ (2 * j))) (∑' (j : ℕ), d j * ((2 * ↑j + 1) * x ^ (2 * j)))
+h2 : HasSum (fun j => d j * x ^ (2 * j + 1)) (yser d x)
+h3 :
+  HasSum (fun b => x * (d b * ((2 * ↑b + 1) * x ^ (2 * b))) - d b * x ^ (2 * b + 1))
+    (x * ∑' (j : ℕ), d j * ((2 * ↑j + 1) * x ^ (2 * j)) - yser d x)
+h4 :
+  HasSum (fun n => x * (d (n + 1) * ((2 * ↑(n + 1) + 1) * x ^ (2 * (n + 1)))) - d (n + 1) * x ^ (2 * (n + 1) + 1))
+    (x * ∑' (j : ℕ), d j * ((2 * ↑j + 1) * x ^ (2 * j)) - yser d x)
+h5 : HasSum (fun i => x ^ 2 * (aco d i * x ^ (2 * i + 1))) (x ^ 2 * ∑' (b : ℕ), aco d b * x ^ (2 * b + 1))
+⊢ x = x ^ 2
+scratch1135/cov/indep/MustFail1135l.lean:262:62: error: unsolved goals
+case e'_6
+g : ℕ → ℝ
+r x : ℝ
+hg : Summable fun m => 2 * ↑m * |g m| * r ^ (2 * m)
+hx : |x| < r
+hr : 0 < r
+h1 : HasSum (fun m => g m * (↑(2 * m) * x ^ (2 * m - 1))) (∑' (m : ℕ), g m * (↑(2 * m) * x ^ (2 * m - 1)))
+h3 : HasSum (fun i => x * (g i * (↑(2 * i) * x ^ (2 * i - 1)))) (x * ∑' (m : ℕ), g m * (↑(2 * m) * x ^ (2 * m - 1)))
+h4 :
+  HasSum (fun n => x * (g (n + 1) * (↑(2 * (n + 1)) * x ^ (2 * (n + 1) - 1))))
+    (x * ∑' (m : ℕ), g m * (↑(2 * m) * x ^ (2 * m - 1)))
+h5 : HasSum (fun i => x ^ 2 * (hco g i * x ^ (2 * i))) (x ^ 2 * ∑' (b : ℕ), hco g b * x ^ (2 * b))
+⊢ x = x ^ 2
+scratch1135/cov/indep/MustFail1135l.lean:280:81: error: unsolved goals
+g : ℕ → ℝ
+⊢ 2 * g 1 = g 1
+scratch1135/cov/indep/MustFail1135l.lean:288:66: error: unsolved goals
+T ξ r : ℝ
+d : ℕ → ℝ
+hT : 0 < T
+hd : Summable fun j => (2 * ↑j + 1) * |d j| * r ^ (2 * j + 1)
+hξ : 0 < ξ
+hξr : ξ < r
+hx : |ξ| < r
+h :
+  HasDerivAt (fun ε => √(sOf T ξ) * (yser d (xiOf T (sOf T ξ + ε)) / √(sOf T ξ + ε)))
+    (rexp (2 * tauOf T) / ξ ^ 2 * (ξ * deriv (yser d) ξ - yser d ξ)) 0
+⊢ rexp (tauOf T) * ∑' (k : ℕ), aco d k * ξ ^ (2 * k + 1) = (∑' (k : ℕ), aco d k * ξ ^ (2 * k + 1)) * rexp (2 * tauOf T)
+scratch1135/cov/indep/MustFail1135l.lean:299:62: error: unsolved goals
+T ξ r : ℝ
+g : ℕ → ℝ
+hT : 0 < T
+hg : Summable fun m => 2 * ↑m * |g m| * r ^ (2 * m)
+hξ : 0 < ξ
+hξr : ξ < r
+hx : |ξ| < r
+h : HasDerivAt (fun ε => cser g (xiOf T (sOf T ξ + ε))) (rexp (2 * tauOf T) / ξ ^ 2 * (ξ * deriv (cser g) ξ)) 0
+⊢ rexp (tauOf T) * ∑' (m : ℕ), hco g m * ξ ^ (2 * m) = (∑' (m : ℕ), hco g m * ξ ^ (2 * m)) * rexp (2 * tauOf T)
+scratch1135/cov/indep/MustFail1135l.lean:309:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -∑'[?m.59] (b : ?m.58), ?m.63 b
+in the target expression
+  ∑' (k : ℕ), aco d k * (-x) ^ (2 * k + 1) = ∑' (k : ℕ), aco d k * x ^ (2 * k + 1)
+
+d : ℕ → ℝ
+x : ℝ
+⊢ ∑' (k : ℕ), aco d k * (-x) ^ (2 * k + 1) = ∑' (k : ℕ), aco d k * x ^ (2 * k + 1)
+scratch1135/cov/indep/MustFail1135l.lean:316:11: error: No applicable extensionality theorem found for type
+  ℝ
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+scratch1135/cov/indep/MustFail1135l.lean:320:79: error: unsolved goals
+ν ω : ℝ
+h : 1 + Complex.I * ↑ν * ↑ω = 1
+this : True
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135l.lean:332:2: error: unsolved goals
+case e'_9
+p : ℂ
+ν θ : ℝ
+h :
+  HasDerivAt (fun y => p * Complex.exp (Complex.I * ↑ν * ↑(id y)))
+    (p * (Complex.exp (Complex.I * ↑ν * ↑(id θ)) * (Complex.I * ↑ν * ↑1))) θ
+⊢ ↑ν * p * Complex.exp (↑ν * Complex.I * ↑θ) = ↑ν * p * Complex.I * Complex.exp (↑ν * Complex.I * ↑θ)
+scratch1135/cov/indep/MustFail1135l.lean:346:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.95 = ?m.93 / (1 + Complex.I * ↑ν * ↑ω)
+in the target expression
+  p = q / (1 - Complex.I * ↑ν * ↑ω)
+
+case mp
+p q : ℂ
+ν ω : ℝ
+hne : 1 + Complex.I * ↑ν * ↑ω ≠ 0
+h :
+  ∀ (θ : ℝ),
+    p * Complex.exp (Complex.I * ↑ν * ↑θ) + ↑ω * (Complex.I * ↑ν * (p * Complex.exp (Complex.I * ↑ν * ↑θ))) =
+      q * Complex.exp (Complex.I * ↑ν * ↑θ)
+h0 : p + ↑ω * (Complex.I * ↑ν * p) = q
+⊢ p = q / (1 - Complex.I * ↑ν * ↑ω)
+scratch1135/cov/indep/MustFail1135l.lean:347:2: error: unsolved goals
+case mpr
+p q : ℂ
+ν ω : ℝ
+hne : 1 + Complex.I * ↑ν * ↑ω ≠ 0
+h : p = q / (1 - Complex.I * ↑ν * ↑ω)
+θ : ℝ
+⊢ q * (1 + Complex.I * ↑ν * ↑ω) / (1 - Complex.I * ↑ν * ↑ω) = q
+scratch1135/cov/indep/MustFail1135l.lean:357:10: error: typeclass instance problem is stuck
+  MeasureTheory.IsLocallyFiniteMeasure ?m.112
+
+Note: Lean will not try to resolve this typeclass instance problem because the fourth type argument to `MeasureTheory.IsLocallyFiniteMeasure` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+scratch1135/cov/indep/MustFail1135l.lean:358:4: error: Type mismatch
+  Continuous.intervalIntegrable (Continuous.smul hc hg) ?m.132 ?m.133
+has type
+  IntervalIntegrable ((fun x => (fourier (-n)) ↑x) • g) ?m.129 ?m.132 ?m.133
+but is expected to have type
+  IntervalIntegrable (fun x => (fourier (-n)) ↑x • f x) MeasureTheory.volume 0 L
+scratch1135/cov/indep/MustFail1135l.lean:352:96: error: unsolved goals
+case hg
+L : ℝ
+hL : 0 < L
+f g : ℝ → ℂ
+hf : Continuous f
+hg : Continuous g
+n : ℤ
+hc : Continuous fun x => (fourier (-n)) ↑x
+⊢ IntervalIntegrable (fun x => (fourier (-n)) ↑x • g x) MeasureTheory.volume 0 L
+scratch1135/cov/indep/MustFail1135l.lean:370:2: error: unsolved goals
+case inr
+L : ℝ
+hL : 0 < L
+P P' : ℝ → ℂ
+hP : ∀ (θ : ℝ), HasDerivAt P (P' θ) θ
+hP' : Continuous P'
+hper : P L = P 0
+n : ℤ
+hn : n ≠ 0
+h : fourierCoeffOn hL P n = 1 / (-2 * ↑π * Complex.I * ↑n) * -((↑L - ↑0) * fourierCoeffOn hL P' n)
+hn' : ↑n ≠ 0
+hL' : ↑L ≠ 0
+hπ : ↑π ≠ 0
+⊢ fourierCoeffOn hL P' n * ↑L * Complex.I = fourierCoeffOn hL P' n * ↑L
+scratch1135/cov/indep/MustFail1135l.lean:387:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.143 = ?m.141 / (1 + Complex.I * ↑?m.144 * ↑ω)
+in the target expression
+  fourierCoeffOn hL P n = fourierCoeffOn hL R n / (1 - Complex.I * ↑(2 * π * ↑n / L) * ↑ω)
+
+L ω : ℝ
+hL : 0 < L
+P P' R : ℝ → ℂ
+hP : ∀ (θ : ℝ), HasDerivAt P (P' θ) θ
+hP' : Continuous P'
+hper : P L = P 0
+hR : ∀ (θ : ℝ), P θ + ↑ω * P' θ = R θ
+n : ℤ
+hPc : Continuous P
+hRe : R = fun t => P t + ↑ω * P' t
+hadd : fourierCoeffOn hL (fun t => P t + ↑ω * P' t) n = fourierCoeffOn hL P n + fourierCoeffOn hL (fun t => ↑ω * P' t) n
+⊢ fourierCoeffOn hL P n = fourierCoeffOn hL R n / (1 - Complex.I * ↑(2 * π * ↑n / L) * ↑ω)
+scratch1135/cov/indep/MustFail1135l.lean:394:40: error: linarith failed to find a contradiction
+case h1
+ω L : ℝ
+hω : ω ≠ 0
+hL : L ≠ 0
+h : 1 - rexp (-L / ω) = 1 - rexp (-L)
+a✝ : rexp (-L / ω) < 1
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135l.lean:403:60: error: unsolved goals
+case e'_9
+ω L : ℝ
+R : ℝ → ℝ
+hω : ω ≠ 0
+hL : L ≠ 0
+hR : Continuous R
+hper : Function.Periodic R L
+θ : ℝ
+f : ℝ → ℝ := fun u => rexp (u / ω) * R u
+hf : f = fun u => rexp (u / ω) * R u
+hfc : Continuous f
+hG : (fun x => ∫ (u : ℝ) in x - L..x, f u) = fun x => (∫ (u : ℝ) in 0..x, f u) - ∫ (u : ℝ) in 0..x - L, f u
+hF0 : ∀ (x : ℝ), HasDerivAt (fun x => ∫ (u : ℝ) in 0..x, f u) (f x) x
+hGd : HasDerivAt (fun x => ∫ (u : ℝ) in x - L..x, f u) (f θ - f (θ - L)) θ
+hE : HasDerivAt (fun x => rexp (-x / ω)) (rexp (-θ / ω) * (-1 / ω)) θ
+hfL : f (θ - L) = rexp (-L / ω) * f θ
+G : ℝ := ∫ (u : ℝ) in θ - L..θ, rexp (u / ω) * R u
+hP :
+  HasDerivAt ((fun x => rexp (-x / ω) / (ω * (1 - rexp (-L / ω)))) * fun x => ∫ (u : ℝ) in x - L..x, f u)
+    (rexp (-θ / ω) * (-1 / ω) / (ω * (1 - rexp (-L / ω))) * G +
+      rexp (-θ / ω) / (ω * (1 - rexp (-L / ω))) * (f θ - f (θ - L)))
+    θ
+ha : rexp (θ / ω) = 1 / rexp (-θ / ω)
+e1 : ℝ
+he1 : e1 ≠ 0
+q : ℝ
+hne : 1 - q ≠ 0
+⊢ R θ * ω - R θ * ω * q + e1 * G = R θ * ω - R θ * ω * q - e1 * G
+scratch1135/cov/indep/MustFail1135l.lean:453:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (u : ℝ) in θ + L - L..θ + L, rexp (u / ω) * R u
+in the target expression
+  rexp (-(θ + L / 2) / ω) / (ω * (1 - rexp (-L / ω))) * ∫ (u : ℝ) in θ + L / 2 - L..θ + L / 2, rexp (u / ω) * R u =
+    rexp (-θ / ω) / (ω * (1 - rexp (-L / ω))) * ∫ (u : ℝ) in θ - L..θ, rexp (u / ω) * R u
+
+ω L : ℝ
+R : ℝ → ℝ
+hper : Function.Periodic R L
+θ : ℝ
+h1 : ∫ (u : ℝ) in θ + L - L..θ + L, rexp (u / ω) * R u = rexp (L / ω) * ∫ (u : ℝ) in θ - L..θ, rexp (u / ω) * R u
+⊢ rexp (-(θ + L / 2) / ω) / (ω * (1 - rexp (-L / ω))) * ∫ (u : ℝ) in θ + L / 2 - L..θ + L / 2, rexp (u / ω) * R u =
+    rexp (-θ / ω) / (ω * (1 - rexp (-L / ω))) * ∫ (u : ℝ) in θ - L..θ, rexp (u / ω) * R u
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135l.lean:461:57: error: unsolved goals
+ω L : ℝ
+R : ℝ → ℝ
+hω : ω ≠ 0
+hL : L ≠ 0
+hR : Continuous R
+hper : Function.Periodic R L
+θ : ℝ
+⊢ R θ = R θ * 2
+scratch1135/cov/indep/MustFail1135l.lean:500:4: error: linarith failed to find a contradiction
+case inr.h1
+ω L : ℝ
+hω : ω ≠ 0
+hL : L ≠ 0
+P Q R : ℝ → ℝ
+hP : Differentiable ℝ P
+hQ : Differentiable ℝ Q
+hPp : Function.Periodic P L
+hQp : Function.Periodic Q L
+hPR : ∀ (θ : ℝ), P θ + ω * deriv P θ = R θ
+hQR : ∀ (θ : ℝ), Q θ + ω * deriv Q θ = R θ
+hEd :
+  ∀ (x : ℝ),
+    HasDerivAt (fun x => rexp (x / ω) * (P x - Q x))
+      (rexp (x / ω) * (1 / ω) * (P x - Q x) + rexp (x / ω) * (deriv P x - deriv Q x)) x
+hE0 : ∀ (x : ℝ), deriv (fun x => rexp (x / ω) * (P x - Q x)) x = 0
+hEc : Differentiable ℝ fun x => rexp (x / ω) * (P x - Q x)
+θ : ℝ
+h1 : rexp ((θ + L) / ω) * (P θ - Q θ) = rexp (θ / ω) * (P θ - Q θ)
+hne : rexp ((θ + L) / ω) ≠ rexp (θ / ω)
+h2 : (rexp ((θ + L) / ω) - rexp (θ / ω)) * (P θ - Q θ) = 0
+h : P θ - Q θ = 0
+a✝ : P θ < (Q + 1) θ
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135l.lean:510:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ContDiff ?m.102 (?m.107 + 1) ?m.108
+in the target expression
+  ContDiff ℝ (↑0 + 2) (Psol ω L R)
+
+case zero
+ω L : ℝ
+R : ℝ → ℝ
+hω : ω ≠ 0
+hL : L ≠ 0
+hR0 : Continuous R
+hper : Function.Periodic R L
+hdiff : Differentiable ℝ (Psol ω L R)
+hderiv : deriv (Psol ω L R) = fun θ => (R θ - Psol ω L R θ) / ω
+hR : ContDiff ℝ (↑0) R
+⊢ ContDiff ℝ (↑0 + 2) (Psol ω L R)
+scratch1135/cov/indep/MustFail1135l.lean:515:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ContDiff ?m.114 (?m.119 + 1) ?m.120
+in the target expression
+  ContDiff ℝ (↑(k + 1) + 2) (Psol ω L R)
+
+case succ
+ω L : ℝ
+R : ℝ → ℝ
+hω : ω ≠ 0
+hL : L ≠ 0
+hR0 : Continuous R
+hper : Function.Periodic R L
+hdiff : Differentiable ℝ (Psol ω L R)
+hderiv : deriv (Psol ω L R) = fun θ => (R θ - Psol ω L R θ) / ω
+k : ℕ
+ih : ContDiff ℝ (↑k) R → ContDiff ℝ (↑k + 2) (Psol ω L R)
+hR : ContDiff ℝ (↑(k + 1)) R
+⊢ ContDiff ℝ (↑(k + 1) + 2) (Psol ω L R)
+scratch1135/cov/indep/MustFail1135l.lean:526:91: error: Application type mismatch: The argument
+  hR
+has type
+  ContDiff ℝ 1 R
+but is expected to have type
+  ContDiff ℝ (↑⊤) R
+in the application
+  contDiff_infty.mp hR
+scratch1135/cov/indep/MustFail1135l.lean:536:30: error: linarith failed to find a contradiction
+case mp.h1
+P : ℝ → ℝ
+c : ℝ → ℝ → ℝ
+ω θ h0 : ℝ
+hc : ∀ (t : ℝ), c 0 t = 1
+h1 : (fun t => c 0 t) = fun x => 1
+h : h0 + (P θ + ω * deriv P θ) * 1 + P θ * (0 * deriv (fun x => c x θ) 0 + ω * 0) = 0
+a✝ : P θ + ω * deriv P θ < h0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135l.lean:536:30: error: linarith failed to find a contradiction
+case mpr.h1
+P : ℝ → ℝ
+c : ℝ → ℝ → ℝ
+ω θ h0 : ℝ
+hc : ∀ (t : ℝ), c 0 t = 1
+h1 : (fun t => c 0 t) = fun x => 1
+h : P θ + ω * deriv P θ = h0
+a✝ : h0 + (P θ + ω * deriv P θ) * 1 + P θ * (0 * deriv (fun x => c x θ) 0 + ω * 0) < 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135l.lean:546:69: error: Application type mismatch: The argument
+  Psol_periodic hRp
+has type
+  Function.Periodic (Psol ?m.227 L fun θ => -2 * F θ ^ 2) L
+but is expected to have type
+  Psol ω L (fun θ => -2 * F θ ^ 2) 0 = 1
+in the application
+  And.intro (Psol_periodic hRp)
+scratch1135/cov/indep/MustFail1135l.lean:549:103: error: Application type mismatch: The argument
+  hQp
+has type
+  Q 0 = 1
+but is expected to have type
+  Function.Periodic Q L
+in the application
+  solution_unique hω (LT.lt.ne' hL) hQd
+    (fun θ => HasDerivAt.differentiableAt (hasDerivAt_Psol hω (LT.lt.ne' hL) hR hRp θ)) hQp
+scratch1135/cov/indep/MustFail1135l.lean:563:2: error: Type mismatch
+  fourier_solution hL (fun θ => HasDerivAt.ofReal_comp (hd θ))
+    (Continuous.comp Complex.continuous_ofReal (Continuous.div_const (Continuous.sub hR hPc) ω)) ?m.379 ?m.380 n
+has type
+  fourierCoeffOn hL (fun y => ↑(Psol ω L (fun θ => -2 * F θ ^ 2) y)) n =
+    fourierCoeffOn hL ?m.351 n / (1 + Complex.I * ↑(2 * π * ↑n / L) * ↑?m.290)
+but is expected to have type
+  fourierCoeffOn hL (fun θ => ↑(Psol ω L (fun θ => -2 * F θ ^ 2) θ)) n =
+    fourierCoeffOn hL (fun θ => ↑(-2 * F θ ^ 2)) n / (1 - Complex.I * ↑(2 * π * ↑n / L) * ↑ω)
+scratch1135/cov/indep/MustFail1135l.lean:584:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.263 + (?m.259 ?m.262 + ?m.261 * deriv ?m.259 ?m.262) * c 0 ?m.262 +
+      ?m.259 ?m.262 * (0 * deriv (fun x => c x ?m.262) 0 + ?m.261 * deriv (fun t => c 0 t) ?m.262) =
+    0
+in the target expression
+  2 * g 1 + (P θ + ω * deriv P θ) * c 0 θ + P θ * (0 * deriv (fun x => c x θ) 0 + ω * deriv (fun t => c 0 t) θ) = 1
+
+ω L θ : ℝ
+F : ℝ → ℝ
+hω : ω ≠ 0
+hL : 0 < L
+hF : Continuous F
+hFp : Function.Periodic F L
+g : ℕ → ℝ
+hg : g 1 = F θ ^ 2
+c : ℝ → ℝ → ℝ
+hc : ∀ (t : ℝ), c 0 t = 1
+P : ℝ → ℝ := Psol ω L fun θ => -2 * F θ ^ 2
+hR : Continuous fun θ => -2 * F θ ^ 2
+hRp : Function.Periodic (fun θ => -2 * F θ ^ 2) L
+⊢ 2 * g 1 + (P θ + ω * deriv P θ) * c 0 θ + P θ * (0 * deriv (fun x => c x θ) 0 + ω * deriv (fun t => c 0 t) θ) = 1
+DECL DSS.Lambda2Mode.wrong_Psol_contDiff 502
+DECL DSS.Lambda2Mode.wrong_Psol_periodic 441
+DECL DSS.Lambda2Mode.wrong_Psol_smooth 522
+DECL DSS.Lambda2Mode.wrong_Psol_solves 458
+DECL DSS.Lambda2Mode.wrong_c_shift_series 259
+DECL DSS.Lambda2Mode.wrong_centre_cancel 529
+DECL DSS.Lambda2Mode.wrong_cser_eq 161
+DECL DSS.Lambda2Mode.wrong_cshift_even 313
+DECL DSS.Lambda2Mode.wrong_delta_c 295
+DECL DSS.Lambda2Mode.wrong_delta_y 284
+DECL DSS.Lambda2Mode.wrong_exp_two_tau 19
+DECL DSS.Lambda2Mode.wrong_fourierCoeffOn_add 350
+DECL DSS.Lambda2Mode.wrong_fourierCoeffOn_deriv 360
+DECL DSS.Lambda2Mode.wrong_fourier_solution 380
+DECL DSS.Lambda2Mode.wrong_gauge_exists_unique 538
+DECL DSS.Lambda2Mode.wrong_gauge_fixes_centre 574
+DECL DSS.Lambda2Mode.wrong_gauge_harmonics 552
+DECL DSS.Lambda2Mode.wrong_harmonic_iff 335
+DECL DSS.Lambda2Mode.wrong_hasDerivAt_Psol 400
+DECL DSS.Lambda2Mode.wrong_hasDerivAt_cser 185
+DECL DSS.Lambda2Mode.wrong_hasDerivAt_harmonic 325
+DECL DSS.Lambda2Mode.wrong_hasDerivAt_series 112
+DECL DSS.Lambda2Mode.wrong_hasDerivAt_xiOf 38
+DECL DSS.Lambda2Mode.wrong_hasDerivAt_yser 176
+DECL DSS.Lambda2Mode.wrong_hser_zero 279
+DECL DSS.Lambda2Mode.wrong_hyp_c 170
+DECL DSS.Lambda2Mode.wrong_hyp_y 164
+DECL DSS.Lambda2Mode.wrong_mul_series_deriv 148
+DECL DSS.Lambda2Mode.wrong_norm_aco_le 192
+DECL DSS.Lambda2Mode.wrong_norm_deriv_term_le 100
+DECL DSS.Lambda2Mode.wrong_norm_hco_le 214
+DECL DSS.Lambda2Mode.wrong_one_add_I_ne_zero 319
+DECL DSS.Lambda2Mode.wrong_one_sub_exp_ne 391
+DECL DSS.Lambda2Mode.wrong_sOf_pos 26
+DECL DSS.Lambda2Mode.wrong_shift_c 90
+DECL DSS.Lambda2Mode.wrong_shift_sigma 72
+DECL DSS.Lambda2Mode.wrong_shift_y 50
+DECL DSS.Lambda2Mode.wrong_solution_unique 466
+DECL DSS.Lambda2Mode.wrong_sqrt_two_sOf 29
+DECL DSS.Lambda2Mode.wrong_summable_aco 207
+DECL DSS.Lambda2Mode.wrong_summable_hco 228
+DECL DSS.Lambda2Mode.wrong_summable_series 126
+DECL DSS.Lambda2Mode.wrong_summable_series_deriv 142
+DECL DSS.Lambda2Mode.wrong_xiOf_sOf 34
+DECL DSS.Lambda2Mode.wrong_y_shift_series 235
+DECL DSS.Lambda2Mode.wrong_yser_eq 158
+DECL DSS.Lambda2Mode.wrong_yshift_odd 306

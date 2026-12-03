@@ -1,0 +1,856 @@
+scratch1135/cov/indep/MustFail1135j.lean:25:86: error: Application type mismatch: The argument
+  h
+has type
+  (s, t) ∈ U
+but is expected to have type
+  (id s, t + 1) ∈ U
+in the application
+  IsOpen.mem_nhds hU h
+scratch1135/cov/indep/MustFail1135j.lean:29:86: error: Application type mismatch: The argument
+  h
+has type
+  (s, t) ∈ U
+but is expected to have type
+  (s + 1, id t) ∈ U
+in the application
+  IsOpen.mem_nhds hU h
+scratch1135/cov/indep/MustFail1135j.lean:34:29: error: Application type mismatch: The argument
+  h
+has type
+  (s, t) ∈ U
+but is expected to have type
+  (s + 1, t) ∈ U
+in the application
+  IsOpen.mem_nhds hU h
+scratch1135/cov/indep/MustFail1135j.lean:39:35: error: Application type mismatch: The argument
+  HasDerivAt.prodMk (hasDerivAt_id' s) (hasDerivAt_const s t)
+has type
+  HasDerivAt (fun x => (x, t)) (1, 0) s
+but is expected to have type
+  HasDerivAt (fun x => (x, t)) (0, 1) s
+in the application
+  HasFDerivAt.comp_hasDerivAt s ?m.64 (HasDerivAt.prodMk (hasDerivAt_id' s) (hasDerivAt_const s t))
+scratch1135/cov/indep/MustFail1135j.lean:44:35: error: Application type mismatch: The argument
+  HasDerivAt.prodMk (hasDerivAt_const t s) (hasDerivAt_id' t)
+has type
+  HasDerivAt (fun x => (s, x)) (0, 1) t
+but is expected to have type
+  HasDerivAt (Prod.mk s) (1, 0) t
+in the application
+  HasFDerivAt.comp_hasDerivAt t (DifferentiableAt.hasFDerivAt hF)
+    (HasDerivAt.prodMk (hasDerivAt_const t s) (hasDerivAt_id' t))
+scratch1135/cov/indep/MustFail1135j.lean:50:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ps g s t
+in the target expression
+  HasDerivAt (fun x => g x t) (pt g s t) s
+
+U : Set (ℝ × ℝ)
+g : ℝ → ℝ → ℝ
+hU : IsOpen U
+hg : SmoothOn U g
+s t : ℝ
+h : (s, t) ∈ U
+d : HasDerivAt (fun x => U2 g (x, t)) ((fderiv ℝ (U2 g) (s, t)) (1, 0)) s
+⊢ HasDerivAt (fun x => g x t) (pt g s t) s
+scratch1135/cov/indep/MustFail1135j.lean:57:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  pt g s t
+in the target expression
+  HasDerivAt (fun x => g s x) (ps g s t) t
+
+U : Set (ℝ × ℝ)
+g : ℝ → ℝ → ℝ
+hU : IsOpen U
+hg : SmoothOn U g
+s t : ℝ
+h : (s, t) ∈ U
+d : HasDerivAt (fun x => U2 g (s, x)) ((fderiv ℝ (U2 g) (s, t)) (0, 1)) t
+⊢ HasDerivAt (fun x => g s x) (ps g s t) t
+scratch1135/cov/indep/MustFail1135j.lean:65:2: error: Type mismatch
+  ContDiffOn.congr hd fun p hp => ?m.86
+has type
+  ContDiffOn ℝ ∞ ?m.82 U
+but is expected to have type
+  SmoothOn Set.univ (pt g)
+scratch1135/cov/indep/MustFail1135j.lean:73:2: error: Type mismatch
+  ContDiffOn.congr hd fun p hp => ?m.86
+has type
+  ContDiffOn ℝ ∞ ?m.82 U
+but is expected to have type
+  SmoothOn Set.univ (ps g)
+scratch1135/cov/indep/MustFail1135j.lean:98:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  pt (ps g) s t
+in the target expression
+  ((fderiv ℝ (fderiv ℝ (U2 g)) (s, t)) (1, 0)) (0, 1) = pt (pt g) s t
+
+U : Set (ℝ × ℝ)
+g : ℝ → ℝ → ℝ
+hU : IsOpen U
+hg : SmoothOn U g
+s t : ℝ
+h : (s, t) ∈ U
+hG : ContDiffAt ℝ ∞ (U2 g) (s, t)
+h2 : DifferentiableAt ℝ (fderiv ℝ (U2 g)) (s, t)
+k : ∀ (w : ℝ × ℝ), HasFDerivAt (fun p => (fderiv ℝ (U2 g) p) w) ((fderiv ℝ (fderiv ℝ (U2 g)) (s, t)).flip w) (s, t)
+e1 : ps (pt g) s t = ((fderiv ℝ (fderiv ℝ (U2 g)) (s, t)) (1, 0)) (0, 1)
+e2 : pt (ps g) s t = ((fderiv ℝ (fderiv ℝ (U2 g)) (s, t)) (0, 1)) (1, 0)
+⊢ ((fderiv ℝ (fderiv ℝ (U2 g)) (s, t)) (1, 0)) (0, 1) = pt (pt g) s t
+scratch1135/cov/indep/MustFail1135j.lean:104:2: error: Type mismatch
+  HasDerivAt.deriv (HasDerivAt.congr_of_eventuallyEq hd ?m.38)
+has type
+  deriv ?m.44 t = v
+but is expected to have type
+  pt g s t = 2 * v
+scratch1135/cov/indep/MustFail1135j.lean:109:2: error: Type mismatch
+  HasDerivAt.deriv (HasDerivAt.congr_of_eventuallyEq hd ?m.38)
+has type
+  deriv ?m.44 s = v
+but is expected to have type
+  ps g s t = 2 * v
+scratch1135/cov/indep/MustFail1135j.lean:114:61: error: Application type mismatch: The argument
+  h
+has type
+  (s, t) ∈ U
+but is expected to have type
+  (?m.33, s) ∈ U
+in the application
+  near_t hU h
+scratch1135/cov/indep/MustFail1135j.lean:117:66: error: unsolved goals
+s t : ℝ
+⊢ False
+scratch1135/cov/indep/MustFail1135j.lean:121:66: error: unsolved goals
+s t : ℝ
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:125:75: error: unsolved goals
+P1 P2 P3 P4 C0 C1 C2 C3 : ℝ
+h : C0 ≠ 0
+⊢ C0 * P1 * C1 * C2 * 40 + C0 * P2 * C1 ^ 2 * 60 - C0 ^ 2 * P1 * C3 * 4 + C0 ^ 2 * P1 ^ 3 * C1 * 16 -
+              C0 ^ 2 * P2 * C2 * 16 -
+            C0 ^ 2 * C1 * P3 * 24 -
+          C0 ^ 3 * P1 ^ 2 * P2 * 16 +
+        C0 ^ 3 * P4 * 4 -
+      P1 * C1 ^ 3 * 60 =
+    C0 ^ 2 * P1 ^ 3 * C1 * 4 - C0 ^ 3 * P1 ^ 2 * P2 * 4
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:133:75: error: unsolved goals
+P1 P2 P3 P4 C0 C1 C2 C3 : ℝ
+h : C0 ≠ 0
+⊢ C0 * P1 * P2 * C1 * 5 + C0 * P1 ^ 2 * C2 * 3 - C0 ^ 2 * P1 * P3 * 3 + C0 ^ 2 * P1 ^ 4 * 4 + C0 ^ 2 * P2 ^ 2 * 2 -
+      P1 ^ 2 * C1 ^ 2 * 7 =
+    -(C0 * P1 * P2 * C1 * 3) - C0 * P1 ^ 2 * C2 + C0 ^ 2 * P1 * P3 + P1 ^ 2 * C1 ^ 2 * 3
+scratch1135/cov/indep/MustFail1135j.lean:147:73: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hc : c s t ≠ 0
+d : HasDerivAt (fun y => pt Φ s y / c s y) ((pt (pt Φ) s t * c s t - pt Φ s t * pt c s t) / c s t ^ 2) t
+e : pt (fun s t => pt Φ s t / c s t) s t = (pt (pt Φ) s t * c s t - pt Φ s t * pt c s t) / c s t ^ 2
+⊢ pt (pt Φ) s t * c s t - pt Φ s t * pt c s t = -(pt (pt Φ) s t * c s t - pt Φ s t * pt c s t)
+scratch1135/cov/indep/MustFail1135j.lean:156:72: error: Type mismatch
+  B.eq_c s t h
+has type
+  ps c s t = pt Φ s t ^ 2 / c s t
+but is expected to have type
+  ps c s t = 2 * cS (jet c Φ s t)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:159:80: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hU : IsOpen U
+hc : c s t ≠ 0
+d0 : HasDerivAt (fun x => c s x) (pt c s t) t
+d1 : HasDerivAt (fun x => pt c s x) (pt (pt c) s t) t
+p1 : HasDerivAt (fun x => pt Φ s x) (pt (pt Φ) s t) t
+p2 : HasDerivAt (fun x => pt (pt Φ) s x) (pt (pt (pt Φ)) s t) t
+⊢ c s t ^ 2 * pt c s t ^ 2 * pt Φ s t * 3 - c s t ^ 3 * pt c s t * pt (pt Φ) s t * 3 -
+        c s t ^ 3 * pt (pt c) s t * pt Φ s t +
+      c s t ^ 4 * pt (pt (pt Φ)) s t =
+    c s t ^ 6 *
+      phiSTT
+        { P1 := pt Φ s t, P2 := pt (pt Φ) s t, P3 := pt (pt (pt Φ)) s t, P4 := pt (pt (pt (pt Φ))) s t, C0 := c s t,
+          C1 := pt c s t, C2 := pt (pt c) s t, C3 := pt (pt (pt c)) s t }
+scratch1135/cov/indep/MustFail1135j.lean:168:13: warning: This simp argument is unused:
+  phiST
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [jet]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:173:85: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hU : IsOpen U
+hc : c s t ≠ 0
+d0 : HasDerivAt (fun x => c s x) (pt c s t) t
+d1 : HasDerivAt (fun x => pt c s x) (pt (pt c) s t) t
+d2 : HasDerivAt (fun x => pt (pt c) s x) (pt (pt (pt c)) s t) t
+p1 : HasDerivAt (fun x => pt Φ s x) (pt (pt Φ) s t) t
+p2 : HasDerivAt (fun x => pt (pt Φ) s x) (pt (pt (pt Φ)) s t) t
+p3 : HasDerivAt (fun x => pt (pt (pt Φ)) s x) (pt (pt (pt (pt Φ))) s t) t
+k :
+  HasDerivAt
+    (fun y =>
+      (c s y ^ 2 * pt (pt (pt Φ)) s y - 3 * c s y * pt c s y * pt (pt Φ) s y - c s y * pt (pt c) s y * pt Φ s y +
+          3 * pt c s y ^ 2 * pt Φ s y) /
+        c s y ^ 4)
+    (((↑2 * c s t ^ (2 - 1) * pt c s t * pt (pt (pt Φ)) s t + c s t ^ 2 * pt (pt (pt (pt Φ))) s t -
+                ((3 * pt c s t * pt c s t + 3 * c s t * pt (pt c) s t) * pt (pt Φ) s t +
+                  3 * c s t * pt c s t * pt (pt (pt Φ)) s t) -
+              ((pt c s t * pt (pt c) s t + c s t * pt (pt (pt c)) s t) * pt Φ s t +
+                c s t * pt (pt c) s t * pt (pt Φ) s t) +
+            (3 * (↑2 * pt c s t ^ (2 - 1) * pt (pt c) s t) * pt Φ s t + 3 * pt c s t ^ 2 * pt (pt Φ) s t)) *
+          c s t ^ 4 -
+        (c s t ^ 2 * pt (pt (pt Φ)) s t - 3 * c s t * pt c s t * pt (pt Φ) s t - c s t * pt (pt c) s t * pt Φ s t +
+            3 * pt c s t ^ 2 * pt Φ s t) *
+          (↑4 * c s t ^ (4 - 1) * pt c s t)) /
+      (c s t ^ 4) ^ 2)
+    t
+⊢ -(c s t ^ 3 * pt c s t ^ 3 * pt Φ s t * 12) + c s t ^ 4 * pt c s t * pt (pt c) s t * pt Φ s t * 9 +
+              c s t ^ 4 * pt c s t ^ 2 * pt (pt Φ) s t * 12 -
+            c s t ^ 5 * pt c s t * pt (pt (pt Φ)) s t * 5 -
+          c s t ^ 5 * pt (pt c) s t * pt (pt Φ) s t * 4 -
+        c s t ^ 5 * pt (pt (pt c)) s t * pt Φ s t +
+      c s t ^ 6 * pt (pt (pt (pt Φ))) s t =
+    c s t ^ 8 *
+      phiST
+        { P1 := pt Φ s t, P2 := pt (pt Φ) s t, P3 := pt (pt (pt Φ)) s t, P4 := pt (pt (pt (pt Φ))) s t, C0 := c s t,
+          C1 := pt c s t, C2 := pt (pt c) s t, C3 := pt (pt (pt c)) s t }
+scratch1135/cov/indep/MustFail1135j.lean:186:13: warning: This simp argument is unused:
+  phiSTT
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [jet]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:191:74: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hU : IsOpen U
+hc : c s t ≠ 0
+d0 : HasDerivAt (fun x => c s x) (pt c s t) t
+p1 : HasDerivAt (fun x => pt Φ s x) (pt (pt Φ) s t) t
+⊢ pt Φ s t * pt (pt Φ) s t * c s t * 2 - pt Φ s t ^ 2 * pt c s t =
+    c s t ^ 2 *
+      cS
+        { P1 := pt Φ s t, P2 := pt (pt Φ) s t, P3 := pt (pt (pt Φ)) s t, P4 := pt (pt (pt (pt Φ))) s t, C0 := c s t,
+          C1 := pt c s t, C2 := pt (pt c) s t, C3 := pt (pt (pt c)) s t }
+scratch1135/cov/indep/MustFail1135j.lean:197:13: warning: This simp argument is unused:
+  cST
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [jet]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135j.lean:202:77: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+⊢ phiST (jet c Φ s t) = phiS (jet c Φ s t)
+scratch1135/cov/indep/MustFail1135j.lean:206:75: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+⊢ cST (jet c Φ s t) = cS (jet c Φ s t)
+scratch1135/cov/indep/MustFail1135j.lean:210:83: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hU : IsOpen U
+⊢ phiSTT (jet c Φ s t) = phiST (jet c Φ s t)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:215:80: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hU : IsOpen U
+hc : c s t ≠ 0
+e0 : HasDerivAt (fun x => c x t) (ps c s t) s
+e1 : HasDerivAt (fun x => pt c x t) (ps (pt c) s t) s
+q1 : HasDerivAt (fun x => pt Φ x t) (ps (pt Φ) s t) s
+q2 : HasDerivAt (fun x => pt (pt Φ) x t) (ps (pt (pt Φ)) s t) s
+⊢ pt Φ s t * c s t * pt c s t * pt (pt c) s t * 10 - pt Φ s t * c s t ^ 2 * pt (pt (pt c)) s t -
+                  pt Φ s t * pt c s t ^ 3 * 15 -
+                pt Φ s t ^ 2 * c s t ^ 3 * pt (pt Φ) s t * 4 +
+              pt Φ s t ^ 3 * c s t ^ 2 * pt c s t * 4 +
+            c s t * pt (pt Φ) s t * pt c s t ^ 2 * 15 -
+          c s t ^ 2 * pt (pt Φ) s t * pt (pt c) s t * 4 -
+        c s t ^ 2 * pt c s t * pt (pt (pt Φ)) s t * 6 +
+      c s t ^ 3 * pt (pt (pt (pt Φ))) s t =
+    -(pt Φ s t * c s t ^ 2 * pt c s t ^ 3 * 12) + pt Φ s t * c s t ^ 3 * pt c s t * pt (pt c) s t * 9 -
+              pt Φ s t * c s t ^ 4 * pt (pt (pt c)) s t +
+            c s t ^ 3 * pt (pt Φ) s t * pt c s t ^ 2 * 12 -
+          c s t ^ 4 * pt (pt Φ) s t * pt (pt c) s t * 4 -
+        c s t ^ 4 * pt c s t * pt (pt (pt Φ)) s t * 5 +
+      c s t ^ 5 * pt (pt (pt (pt Φ))) s t
+scratch1135/cov/indep/MustFail1135j.lean:224:13: warning: This simp argument is unused:
+  phiSS
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [phiSTT, phiST, cST, cS, jet]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:229:74: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hU : IsOpen U
+hc : c s t ≠ 0
+e0 : HasDerivAt (fun x => c x t) (ps c s t) s
+q1 : HasDerivAt (fun x => pt Φ x t) (ps (pt Φ) s t) s
+⊢ -(pt Φ s t * c s t * pt c s t * pt (pt Φ) s t * 6) + pt Φ s t * c s t ^ 2 * pt (pt (pt Φ)) s t * 2 -
+          pt Φ s t ^ 2 * c s t * pt (pt c) s t * 2 +
+        pt Φ s t ^ 2 * pt c s t ^ 2 * 6 -
+      pt Φ s t ^ 4 * c s t ^ 2 =
+    pt Φ s t ^ 2 * c s t ^ 4
+scratch1135/cov/indep/MustFail1135j.lean:235:13: warning: This simp argument is unused:
+  cSS
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [phiST, cS, jet]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:241:110: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hc : c s t ≠ 0
+⊢ c s t * pt Φ s t * pt c s t * pt (pt c) s t * 80 + c s t * pt (pt Φ) s t * pt c s t ^ 2 * 120 -
+                  c s t ^ 2 * pt Φ s t * pt (pt (pt c)) s t * 8 +
+                c s t ^ 2 * pt Φ s t ^ 3 * pt c s t * 32 -
+              c s t ^ 2 * pt (pt Φ) s t * pt (pt c) s t * 32 -
+            c s t ^ 2 * pt c s t * pt (pt (pt Φ)) s t * 48 -
+          c s t ^ 3 * pt Φ s t ^ 2 * pt (pt Φ) s t * 32 +
+        c s t ^ 3 * pt (pt (pt (pt Φ))) s t * 8 -
+      pt Φ s t * pt c s t ^ 3 * 120 =
+    c s t ^ 2 * pt Φ s t ^ 3 * pt c s t * 8 - c s t ^ 3 * pt Φ s t ^ 2 * pt (pt Φ) s t * 8
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:251:112: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hc : c s t ≠ 0
+⊢ c s t * pt Φ s t * pt (pt Φ) s t * pt c s t * 20 + c s t * pt Φ s t ^ 2 * pt (pt c) s t * 12 -
+            c s t ^ 2 * pt Φ s t * pt (pt (pt Φ)) s t * 12 +
+          c s t ^ 2 * pt Φ s t ^ 4 * 16 +
+        c s t ^ 2 * pt (pt Φ) s t ^ 2 * 8 -
+      pt Φ s t ^ 2 * pt c s t ^ 2 * 28 =
+    -(c s t * pt Φ s t * pt (pt Φ) s t * pt c s t * 12) - c s t * pt Φ s t ^ 2 * pt (pt c) s t * 4 +
+        c s t ^ 2 * pt Φ s t * pt (pt (pt Φ)) s t * 4 +
+      pt Φ s t ^ 2 * pt c s t ^ 2 * 12
+scratch1135/cov/indep/MustFail1135j.lean:261:104: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hc : c s t ≠ 0
+⊢ -(pt Φ s t ^ 2 * (c s t * pt (pt Φ) s t - pt Φ s t * pt c s t)) =
+    pt Φ s t ^ 2 * (c s t * pt (pt Φ) s t - pt Φ s t * pt c s t)
+scratch1135/cov/indep/MustFail1135j.lean:271:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ps (pt Φ) s t
+in the target expression
+  -1 * 0 * pt Φ s t ^ 2 / c s t ^ 3 + 2 * 1 * pt (ps Φ) s t * pt Φ s t / c s t ^ 2 - 0 / c s t + 0 / (2 * c s t ^ 2) +
+          0 / (2 * c s t ^ 2) -
+        0 * pt c s t / (2 * c s t ^ 3) -
+      0 * pt c s t / (2 * c s t ^ 3) =
+    2 * pt Φ s t * ps Φ s t / c s t ^ 2
+
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+⊢ -1 * 0 * pt Φ s t ^ 2 / c s t ^ 3 + 2 * 1 * pt (ps Φ) s t * pt Φ s t / c s t ^ 2 - 0 / c s t + 0 / (2 * c s t ^ 2) +
+          0 / (2 * c s t ^ 2) -
+        0 * pt c s t / (2 * c s t ^ 3) -
+      0 * pt c s t / (2 * c s t ^ 3) =
+    2 * pt Φ s t * ps Φ s t / c s t ^ 2
+scratch1135/cov/indep/MustFail1135j.lean:276:89: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+⊢ GE (jet c Φ s t) = GW (jet c Φ s t)
+scratch1135/cov/indep/MustFail1135j.lean:281:91: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+⊢ GW (jet c Φ s t) = GE (jet c Φ s t)
+scratch1135/cov/indep/MustFail1135j.lean:290:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ps (ps Φ) s t
+in the target expression
+  2 * ps c s t * pt (pt Φ) s t / c s t ^ 3 - 3 * ps c s t * pt Φ s t * pt c s t / c s t ^ 4 +
+                ps (fun s t => -ps Φ s t) s t -
+              pt (pt fun s t => -ps Φ s t) s t / c s t ^ 2 -
+            pt Φ s t * 0 / (2 * c s t ^ 2) -
+          pt Φ s t * 0 / (2 * c s t ^ 2) +
+        pt (ps c) s t * pt Φ s t / c s t ^ 3 +
+      pt (fun s t => -ps Φ s t) s t * pt c s t / c s t ^ 3 =
+    0
+
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hc : c s t ≠ 0
+⊢ 2 * ps c s t * pt (pt Φ) s t / c s t ^ 3 - 3 * ps c s t * pt Φ s t * pt c s t / c s t ^ 4 +
+                ps (fun s t => -ps Φ s t) s t -
+              pt (pt fun s t => -ps Φ s t) s t / c s t ^ 2 -
+            pt Φ s t * 0 / (2 * c s t ^ 2) -
+          pt Φ s t * 0 / (2 * c s t ^ 2) +
+        pt (ps c) s t * pt Φ s t / c s t ^ 3 +
+      pt (fun s t => -ps Φ s t) s t * pt c s t / c s t ^ 3 =
+    0
+scratch1135/cov/indep/MustFail1135j.lean:301:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  pt (ps Φ) s t
+in the target expression
+  -1 * ps c s t * pt Φ s t ^ 2 / c s t ^ 3 + 2 * 1 * pt (fun s t => -ps Φ s t) s t * pt Φ s t / c s t ^ 2 -
+              cSS (jet c Φ s t) / c s t +
+            0 / (2 * c s t ^ 2) +
+          0 / (2 * c s t ^ 2) -
+        0 * pt c s t / (2 * c s t ^ 3) -
+      0 * pt c s t / (2 * c s t ^ 3) =
+    0
+
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hc : c s t ≠ 0
+⊢ -1 * ps c s t * pt Φ s t ^ 2 / c s t ^ 3 + 2 * 1 * pt (fun s t => -ps Φ s t) s t * pt Φ s t / c s t ^ 2 -
+              cSS (jet c Φ s t) / c s t +
+            0 / (2 * c s t ^ 2) +
+          0 / (2 * c s t ^ 2) -
+        0 * pt c s t / (2 * c s t ^ 3) -
+      0 * pt c s t / (2 * c s t ^ 3) =
+    0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:308:110: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hc : c s t ≠ 0
+⊢ -(c s t ^ 2 * pt Φ s t ^ 3 * pt c s t * 8) + c s t ^ 3 * pt Φ s t ^ 2 * pt (pt Φ) s t * 8 =
+    c s t ^ 2 * pt Φ s t ^ 3 * pt c s t * 8 - c s t ^ 3 * pt Φ s t ^ 2 * pt (pt Φ) s t * 8
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:318:112: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hc : c s t ≠ 0
+⊢ pt Φ s t * c s t * pt c s t * pt (pt Φ) s t * 12 - pt Φ s t * c s t ^ 2 * pt (pt (pt Φ)) s t * 4 +
+        pt Φ s t ^ 2 * c s t * pt (pt c) s t * 4 -
+      pt Φ s t ^ 2 * pt c s t ^ 2 * 12 =
+    -(pt Φ s t * c s t * pt c s t * pt (pt Φ) s t * 12) + pt Φ s t * c s t ^ 2 * pt (pt (pt Φ)) s t * 4 -
+        pt Φ s t ^ 2 * c s t * pt (pt c) s t * 4 +
+      pt Φ s t ^ 2 * pt c s t ^ 2 * 12
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:327:77: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hU : IsOpen U
+hc : c s t ≠ 0
+k : HasDerivAt (fun y => 2 * pt Φ y t / c y t) ((2 * ps (pt Φ) s t * c s t - 2 * pt Φ s t * ps c s t) / c s t ^ 2) s
+e : ps (Yh c Φ) s t = (2 * ps (pt Φ) s t * c s t - 2 * pt Φ s t * ps c s t) / c s t ^ 2
+⊢ -(c s t * pt c s t * pt (pt Φ) s t * 6) - c s t * pt (pt c) s t * pt Φ s t * 2 + c s t ^ 2 * pt (pt (pt Φ)) s t * 2 -
+        c s t ^ 2 * pt Φ s t ^ 3 * 2 +
+      pt c s t ^ 2 * pt Φ s t * 6 =
+    c s t ^ 5 *
+      phiS
+        { P1 := pt Φ s t, P2 := pt (pt Φ) s t, P3 := pt (pt (pt Φ)) s t, P4 := pt (pt (pt (pt Φ))) s t, C0 := c s t,
+          C1 := pt c s t, C2 := pt (pt c) s t, C3 := pt (pt (pt c)) s t }
+scratch1135/cov/indep/MustFail1135j.lean:333:13: warning: This simp argument is unused:
+  YS
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [phiST, cS, jet]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135j.lean:342:2: error: Tactic `rfl` failed: The left-hand side
+  (fun x => 2 * deriv (fun x => ps Φ x t) x) s
+is not definitionally equal to the right-hand side
+  ps (ps Φ) s t
+
+Φ : ℝ → ℝ → ℝ
+s t : ℝ
+⊢ (fun x => 2 * deriv (fun x => ps Φ x t) x) s = ps (ps Φ) s t
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:345:111: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hc : c s t ≠ 0
+⊢ c s t * pt Φ s t * pt c s t * pt (pt c) s t * 40 + c s t * pt (pt Φ) s t * pt c s t ^ 2 * 60 -
+                  c s t ^ 2 * pt Φ s t * pt (pt (pt c)) s t * 4 +
+                c s t ^ 2 * pt Φ s t ^ 3 * pt c s t * 20 -
+              c s t ^ 2 * pt (pt Φ) s t * pt (pt c) s t * 16 -
+            c s t ^ 2 * pt c s t * pt (pt (pt Φ)) s t * 24 -
+          c s t ^ 3 * pt Φ s t ^ 2 * pt (pt Φ) s t * 20 +
+        c s t ^ 3 * pt (pt (pt (pt Φ))) s t * 4 -
+      pt Φ s t * pt c s t ^ 3 * 60 =
+    c s t * pt Φ s t * pt c s t * pt (pt c) s t * 40 + c s t * pt (pt Φ) s t * pt c s t ^ 2 * 60 -
+                  c s t ^ 2 * pt Φ s t * pt (pt (pt c)) s t * 4 +
+                c s t ^ 2 * pt Φ s t ^ 3 * pt c s t * 12 -
+              c s t ^ 2 * pt (pt Φ) s t * pt (pt c) s t * 16 -
+            c s t ^ 2 * pt c s t * pt (pt (pt Φ)) s t * 24 -
+          c s t ^ 3 * pt Φ s t ^ 2 * pt (pt Φ) s t * 12 +
+        c s t ^ 3 * pt (pt (pt (pt Φ))) s t * 4 -
+      pt Φ s t * pt c s t ^ 3 * 60
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:355:111: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hc : c s t ≠ 0
+⊢ -(c s t * pt Φ s t * pt c s t * pt (pt c) s t * 40) - c s t * pt (pt Φ) s t * pt c s t ^ 2 * 60 +
+                  c s t ^ 2 * pt Φ s t * pt (pt (pt c)) s t * 4 -
+                c s t ^ 2 * pt Φ s t ^ 3 * pt c s t * 12 +
+              c s t ^ 2 * pt (pt Φ) s t * pt (pt c) s t * 16 +
+            c s t ^ 2 * pt c s t * pt (pt (pt Φ)) s t * 24 +
+          c s t ^ 3 * pt Φ s t ^ 2 * pt (pt Φ) s t * 12 -
+        c s t ^ 3 * pt (pt (pt (pt Φ))) s t * 4 +
+      pt Φ s t * pt c s t ^ 3 * 60 =
+    c s t * pt Φ s t * pt c s t * pt (pt c) s t * 40 + c s t * pt (pt Φ) s t * pt c s t ^ 2 * 60 -
+                  c s t ^ 2 * pt Φ s t * pt (pt (pt c)) s t * 4 +
+                c s t ^ 2 * pt Φ s t ^ 3 * pt c s t * 20 -
+              c s t ^ 2 * pt (pt Φ) s t * pt (pt c) s t * 16 -
+            c s t ^ 2 * pt c s t * pt (pt (pt Φ)) s t * 24 -
+          c s t ^ 3 * pt Φ s t ^ 2 * pt (pt Φ) s t * 20 +
+        c s t ^ 3 * pt (pt (pt (pt Φ))) s t * 4 -
+      pt Φ s t * pt c s t ^ 3 * 60
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:366:100: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hc : c s t ≠ 0
+⊢ c s t * pt Φ s t * pt (pt Φ) s t * pt c s t * 8 + c s t * pt Φ s t ^ 2 * pt (pt c) s t * 8 -
+            c s t ^ 2 * pt Φ s t * pt (pt (pt Φ)) s t * 8 +
+          c s t ^ 2 * pt Φ s t ^ 4 * 16 +
+        c s t ^ 2 * pt (pt Φ) s t ^ 2 * 8 -
+      pt Φ s t ^ 2 * pt c s t ^ 2 * 16 =
+    -(c s t * pt Φ s t * pt (pt Φ) s t * pt c s t * 40) - c s t * pt Φ s t ^ 2 * pt (pt c) s t * 8 +
+          c s t ^ 2 * pt Φ s t * pt (pt (pt Φ)) s t * 8 +
+        c s t ^ 2 * pt (pt Φ) s t ^ 2 * 8 +
+      pt Φ s t ^ 2 * pt c s t ^ 2 * 32
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:377:75: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+hc : c s t ≠ 0
+⊢ -(c s t * pt Φ s t * pt (pt Φ) s t * pt c s t * 4) - c s t * pt Φ s t ^ 2 * pt (pt c) s t * 2 +
+            c s t ^ 2 * pt Φ s t * pt (pt (pt Φ)) s t * 2 -
+          c s t ^ 2 * pt Φ s t ^ 4 * 2 -
+        c s t ^ 2 * pt (pt Φ) s t ^ 2 +
+      pt Φ s t ^ 2 * pt c s t ^ 2 * 5 =
+    -(c s t * pt Φ s t * pt (pt Φ) s t * pt c s t * 8) - c s t * pt Φ s t ^ 2 * pt (pt c) s t * 2 +
+            c s t ^ 2 * pt Φ s t * pt (pt (pt Φ)) s t * 2 -
+          c s t ^ 2 * pt Φ s t ^ 4 * 2 +
+        c s t ^ 2 * pt (pt Φ) s t ^ 2 +
+      pt Φ s t ^ 2 * pt c s t ^ 2 * 7
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:388:105: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+⊢ Yh c Φ s t ^ 2 * Sh Φ s t * (-1 / 2) = Yh c Φ s t ^ 2 * Sh Φ s t * (-1 / 4)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:395:65: error: unsolved goals
+U : Set (ℝ × ℝ)
+c Φ : ℝ → ℝ → ℝ
+B : Background U c Φ
+s t : ℝ
+h : (s, t) ∈ U
+⊢ Yh c Φ s t * ps (Yh c Φ) s t * (1 / 2) + Yh c Φ s t ^ 4 * (1 / 8) =
+    Yh c Φ s t * ps (Yh c Φ) s t * (1 / 2) + Yh c Φ s t ^ 4 * (-1 / 8)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:403:82: error: unsolved goals
+s t : ℝ
+⊢ -2 = 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135j.lean:407:72: error: unsolved goals
+s t : ℝ
+⊢ -2 = 2
+scratch1135/cov/indep/MustFail1135j.lean:411:2: error: Type mismatch
+  inv_ne_zero (LT.lt.ne' (Real.sqrt_pos.mpr hw))
+has type
+  (√(1 - 2 * s - 2 * t))⁻¹ ≠ 0
+but is expected to have type
+  cw s t ≠ 1
+scratch1135/cov/indep/MustFail1135j.lean:414:87: error: unsolved goals
+s t : ℝ
+hw : 0 < 1 - 2 * s - 2 * t
+r0 : √(1 - 2 * s - 2 * t) ≠ 0
+⊢ 1 = √(1 - 2 * s - 2 * t)
+scratch1135/cov/indep/MustFail1135j.lean:421:87: error: unsolved goals
+s t : ℝ
+hw : 0 < 1 - 2 * s - 2 * t
+r0 : √(1 - 2 * s - 2 * t) ≠ 0
+⊢ 1 = √(1 - 2 * s - 2 * t)
+scratch1135/cov/indep/MustFail1135j.lean:431:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √(1 - 2 * s - 2 * t) ^ 2
+in the target expression
+  -(-2 / (1 - 2 * s - 2 * t)) / 2 = (√(1 - 2 * s - 2 * t) ^ 3)⁻¹
+
+s t : ℝ
+hw : 0 < 1 - 2 * s - 2 * t
+⊢ -(-2 / (1 - 2 * s - 2 * t)) / 2 = (√(1 - 2 * s - 2 * t) ^ 3)⁻¹
+scratch1135/cov/indep/MustFail1135j.lean:438:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  √(1 - 2 * s - 2 * t) ^ 2
+in the target expression
+  -(-2 / (1 - 2 * s - 2 * t)) / 2 = (√(1 - 2 * s - 2 * t) ^ 3)⁻¹
+
+s t : ℝ
+hw : 0 < 1 - 2 * s - 2 * t
+⊢ -(-2 / (1 - 2 * s - 2 * t)) / 2 = (√(1 - 2 * s - 2 * t) ^ 3)⁻¹
+scratch1135/cov/indep/MustFail1135j.lean:447:4: error: Type mismatch
+  ContDiffOn.div_const (ContDiffOn.neg (ContDiffOn.log hw fun p hp => LT.lt.ne' hp)) 2
+has type
+  ContDiffOn ℝ ∞ (fun x => -Real.log (1 - 2 * x.1 - 2 * x.2) / 2) Uw
+but is expected to have type
+  SmoothOn Uw fun s t => 2 * Φw s t
+scratch1135/cov/indep/MustFail1135j.lean:449:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  pt Φw (s, t).1 (s, t).2
+in the target expression
+  cw (s, t).1 (s, t).2 ^ 3 = pt (fun s t => 2 * Φw s t) s t ^ 2 / cw s t
+
+case refine_3
+hU : IsOpen Uw
+hw : ContDiffOn ℝ ∞ (fun p => 1 - 2 * p.1 - 2 * p.2) Uw
+s t : ℝ
+h : (s, t) ∈ Uw
+this : cw (s, t).1 (s, t).2 ≠ 0
+⊢ cw (s, t).1 (s, t).2 ^ 3 = pt (fun s t => 2 * Φw s t) s t ^ 2 / cw s t
+scratch1135/cov/indep/MustFail1135j.lean:457:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ps Φw (s, t).1 (s, t).2
+in the target expression
+  ps (fun s t => 2 * Φw s t) s t = pt (fun s t => pt (fun s t => 2 * Φw s t) s t / cw s t) s t / cw s t
+
+case refine_4
+hU : IsOpen Uw
+hw : ContDiffOn ℝ ∞ (fun p => 1 - 2 * p.1 - 2 * p.2) Uw
+s t : ℝ
+h : (s, t) ∈ Uw
+this : cw (s, t).1 (s, t).2 ≠ 0
+e : pt (fun s t => pt Φw s t / cw s t) s t = pt cw s t
+⊢ ps (fun s t => 2 * Φw s t) s t = pt (fun s t => pt (fun s t => 2 * Φw s t) s t / cw s t) s t / cw s t
+scratch1135/cov/indep/MustFail1135j.lean:462:2: error: 'show' tactic failed, pattern
+  0 < 1 - 2 * 0 - 2 * 0
+is not definitionally equal to target
+  (1, 0) ∈ Uw
+scratch1135/cov/indep/MustFail1135j.lean:466:34: error: unsolved goals
+⊢ False
+scratch1135/cov/indep/MustFail1135j.lean:470:97: error: unsolved goals
+⊢ False
+scratch1135/cov/indep/MustFail1135j.lean:475:100: error: unsolved goals
+k : HasDerivAt (fun i => cw i 0 ^ 2) (↑2 * cw 0 0 ^ (2 - 1) * ps cw 0 0) 0
+⊢ False
+DECL DSS.L2Forcing.wrong_F0E_heat 375
+DECL DSS.L2Forcing.wrong_F0W_heat 354
+DECL DSS.L2Forcing.wrong_F2E_heat 364
+DECL DSS.L2Forcing.wrong_F2W_heat 344
+DECL DSS.L2Forcing.wrong_GE_eq 279
+DECL DSS.L2Forcing.wrong_GW_eq 274
+DECL DSS.L2Forcing.wrong_G_E 267
+DECL DSS.L2Forcing.wrong_G_E_heat 392
+DECL DSS.L2Forcing.wrong_G_W 259
+DECL DSS.L2Forcing.wrong_G_W_heat 386
+DECL DSS.L2Forcing.wrong_S_s 338
+DECL DSS.L2Forcing.wrong_Y_s 326
+DECL DSS.L2Forcing.wrong_c_s 155
+DECL DSS.L2Forcing.wrong_c_ss 228
+DECL DSS.L2Forcing.wrong_c_st 190
+DECL DSS.L2Forcing.wrong_comm 76
+DECL DSS.L2Forcing.wrong_contDiffAt_of 31
+DECL DSS.L2Forcing.wrong_cw0 465
+DECL DSS.L2Forcing.wrong_cw_ne 409
+DECL DSS.L2Forcing.wrong_dw_s 401
+DECL DSS.L2Forcing.wrong_dw_t 405
+DECL DSS.L2Forcing.wrong_has_ps 46
+DECL DSS.L2Forcing.wrong_has_pt 53
+DECL DSS.L2Forcing.wrong_lapse_E 316
+DECL DSS.L2Forcing.wrong_lapse_W 306
+DECL DSS.L2Forcing.wrong_line_s 36
+DECL DSS.L2Forcing.wrong_line_t 41
+DECL DSS.L2Forcing.wrong_mem0 460
+DECL DSS.L2Forcing.wrong_near_s 23
+DECL DSS.L2Forcing.wrong_near_t 27
+DECL DSS.L2Forcing.wrong_phi_s 146
+DECL DSS.L2Forcing.wrong_phi_ss 214
+DECL DSS.L2Forcing.wrong_phi_st 158
+DECL DSS.L2Forcing.wrong_phi_stt 172
+DECL DSS.L2Forcing.wrong_ps_C1 205
+DECL DSS.L2Forcing.wrong_ps_P1 201
+DECL DSS.L2Forcing.wrong_ps_P2 209
+DECL DSS.L2Forcing.wrong_ps_cw 413
+DECL DSS.L2Forcing.wrong_ps_of_eq 106
+DECL DSS.L2Forcing.wrong_ps_zero 120
+DECL DSS.L2Forcing.wrong_ps_Φw 427
+DECL DSS.L2Forcing.wrong_pt_congr 111
+DECL DSS.L2Forcing.wrong_pt_cw 420
+DECL DSS.L2Forcing.wrong_pt_of_eq 101
+DECL DSS.L2Forcing.wrong_pt_zero 116
+DECL DSS.L2Forcing.wrong_pt_Φw 434
+DECL DSS.L2Forcing.wrong_smooth_ps 68
+DECL DSS.L2Forcing.wrong_smooth_pt 60
+DECL DSS.L2Forcing.wrong_sum_E 249
+DECL DSS.L2Forcing.wrong_sum_E_jet 132
+DECL DSS.L2Forcing.wrong_sum_W 239
+DECL DSS.L2Forcing.wrong_sum_W_jet 124
+DECL DSS.L2Forcing.wrong_translation_E 295
+DECL DSS.L2Forcing.wrong_translation_W 284
+DECL DSS.L2Forcing.wrong_wave 441
+DECL DSS.L2Forcing.wrong_wave_GE 474
+DECL DSS.L2Forcing.wrong_wave_GW 469

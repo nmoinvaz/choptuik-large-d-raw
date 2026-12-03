@@ -1,0 +1,1197 @@
+scratch1135/cov/indep/MustFail1135k.lean:24:2: error: Type mismatch: After simplification, term
+  HasDerivAt.const_add a (HasDerivAt.mul_const (hasDerivAt_id 0) b)
+ has type
+  HasDerivAt (fun x => x * b) b 0
+but is expected to have type
+  HasDerivAt (fun x => x * b) (2 * b) 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135k.lean:37:2: error: unsolved goals
+case e'_9
+n x w : ℝ
+u d : Pt
+L : ∀ (a b : ℝ), HasDerivAt (fun t => a + t * b) b 0
+h1 :
+  HasDerivAt ((fun y => x * (x - (u.c + y * d.c))) * fun t => u.px + t * d.px)
+    (x * -d.c * (u.px + 0 * d.px) + x * (x - (u.c + 0 * d.c)) * d.px) 0
+h2 : HasDerivAt (fun y => w * x * (u.pt + y * d.pt)) (w * x * d.pt) 0
+h3 :
+  HasDerivAt (((fun y => (n - 1) * (u.c + y * d.c)) * fun x => u.b + x * d.b - 1) * fun t => u.p + t * d.p)
+    (((n - 1) * d.c * (u.b + 0 * d.b - 1) + (n - 1) * (u.c + 0 * d.c) * d.b) * (u.p + 0 * d.p) +
+      ((fun y => (n - 1) * (u.c + y * d.c)) * fun x => u.b + x * d.b - 1) 0 * d.p)
+    0
+h4 : HasDerivAt ((fun t => u.c + t * d.c) * fun t => u.p + t * d.p) (d.c * (u.p + 0 * d.p) + (u.c + 0 * d.c) * d.p) 0
+h5 :
+  HasDerivAt ((fun y => n / 2 * (u.c + y * d.c)) * ((fun t => u.p + t * d.p) + fun t => u.m + t * d.m))
+    (n / 2 * d.c * ((fun t => u.p + t * d.p) + fun t => u.m + t * d.m) 0 + n / 2 * (u.c + 0 * d.c) * (d.p + d.m)) 0
+⊢ lin4 n x w u d =
+    -(x * d.c * u.px) - x * d.px * u.c + x * w * d.pt + x ^ 2 * d.px - d.c * n * u.b * u.p + d.c * n * u.p * (1 / 2) +
+                    d.c * n * u.m * (-1 / 2) +
+                  d.c * u.b * u.p -
+                u.c * n * u.b * d.p -
+              u.c * n * d.b * u.p +
+            u.c * n * d.p * (1 / 2) +
+          u.c * n * d.m * (-1 / 2) +
+        u.c * u.b * d.p +
+      u.c * d.b * u.p
+scratch1135/cov/indep/MustFail1135k.lean:37:15: warning: This simp argument is unused:
+  lin3
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.mul_apply, Pi.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135k.lean:50:2: error: unsolved goals
+case e'_9
+n x w : ℝ
+u d : Pt
+L : ∀ (a b : ℝ), HasDerivAt (fun t => a + t * b) b 0
+h1 :
+  HasDerivAt ((fun y => x * (x + (u.c + y * d.c))) * fun t => u.mx + t * d.mx)
+    (x * d.c * (u.mx + 0 * d.mx) + x * (x + (u.c + 0 * d.c)) * d.mx) 0
+h2 : HasDerivAt (fun y => w * x * (u.mt + y * d.mt)) (w * x * d.mt) 0
+h3 :
+  HasDerivAt (((fun y => (n - 1) * (u.c + y * d.c)) * fun x => u.b + x * d.b - 1) * fun t => u.m + t * d.m)
+    (((n - 1) * d.c * (u.b + 0 * d.b - 1) + (n - 1) * (u.c + 0 * d.c) * d.b) * (u.m + 0 * d.m) +
+      ((fun y => (n - 1) * (u.c + y * d.c)) * fun x => u.b + x * d.b - 1) 0 * d.m)
+    0
+h4 : HasDerivAt ((fun t => u.c + t * d.c) * fun t => u.m + t * d.m) (d.c * (u.m + 0 * d.m) + (u.c + 0 * d.c) * d.m) 0
+h5 :
+  HasDerivAt ((fun y => n / 2 * (u.c + y * d.c)) * ((fun t => u.p + t * d.p) + fun t => u.m + t * d.m))
+    (n / 2 * d.c * ((fun t => u.p + t * d.p) + fun t => u.m + t * d.m) 0 + n / 2 * (u.c + 0 * d.c) * (d.p + d.m)) 0
+⊢ lin3 n x w u d =
+    x * d.c * u.mx + x * d.mx * u.c + x * w * d.mt + x ^ 2 * d.mx + d.c * n * u.b * u.m + d.c * n * u.m * (-1 / 2) +
+                    d.c * n * u.p * (1 / 2) -
+                  d.c * u.b * u.m +
+                u.c * n * u.b * d.m +
+              u.c * n * d.b * u.m +
+            u.c * n * d.m * (-1 / 2) +
+          u.c * n * d.p * (1 / 2) -
+        u.c * u.b * d.m -
+      u.c * d.b * u.m
+scratch1135/cov/indep/MustFail1135k.lean:50:15: warning: This simp argument is unused:
+  lin4
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.mul_apply, Pi.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135k.lean:53:103: error: unsolved goals
+n x w E : ℝ
+u d : Pt
+⊢ -(x * u.c * E * d.px) - x * E * d.c * u.px + x * E * w * d.pt + x ^ 2 * E * d.px - u.c * E * n * u.b * d.p -
+                      u.c * E * n * d.b * u.p +
+                    u.c * E * n * d.p * (1 / 2) +
+                  u.c * E * n * d.m * (-1 / 2) +
+                u.c * E * u.b * d.p +
+              u.c * E * d.b * u.p -
+            E * d.c * n * u.b * u.p +
+          E * d.c * n * u.p * (1 / 2) +
+        E * d.c * n * u.m * (-1 / 2) +
+      E * d.c * u.b * u.p =
+    -(x * u.c * E ^ 2 * d.px) - x * E ^ 2 * d.c * u.px + x * E ^ 2 * w * d.pt + x ^ 2 * E ^ 2 * d.px -
+                        u.c * E ^ 2 * n * u.b * d.p -
+                      u.c * E ^ 2 * n * d.b * u.p +
+                    u.c * E ^ 2 * n * d.p * (1 / 2) +
+                  u.c * E ^ 2 * n * d.m * (-1 / 2) +
+                u.c * E ^ 2 * u.b * d.p +
+              u.c * E ^ 2 * d.b * u.p -
+            E ^ 2 * d.c * n * u.b * u.p +
+          E ^ 2 * d.c * n * u.p * (1 / 2) +
+        E ^ 2 * d.c * n * u.m * (-1 / 2) +
+      E ^ 2 * d.c * u.b * u.p
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135k.lean:57:103: error: unsolved goals
+n x w E : ℝ
+u d : Pt
+⊢ x * u.c * E * d.mx + x * E * d.c * u.mx + x * E * w * d.mt + x ^ 2 * E * d.mx + u.c * E * n * u.b * d.m +
+                      u.c * E * n * d.b * u.m +
+                    u.c * E * n * d.m * (-1 / 2) +
+                  u.c * E * n * d.p * (1 / 2) -
+                u.c * E * u.b * d.m -
+              u.c * E * d.b * u.m +
+            E * d.c * n * u.b * u.m +
+          E * d.c * n * u.m * (-1 / 2) +
+        E * d.c * n * u.p * (1 / 2) -
+      E * d.c * u.b * u.m =
+    x * u.c * E ^ 2 * d.mx + x * E ^ 2 * d.c * u.mx + x * E ^ 2 * w * d.mt + x ^ 2 * E ^ 2 * d.mx +
+                        u.c * E ^ 2 * n * u.b * d.m +
+                      u.c * E ^ 2 * n * d.b * u.m +
+                    u.c * E ^ 2 * n * d.m * (-1 / 2) +
+                  u.c * E ^ 2 * n * d.p * (1 / 2) -
+                u.c * E ^ 2 * u.b * d.m -
+              u.c * E ^ 2 * d.b * u.m +
+            E ^ 2 * d.c * n * u.b * u.m +
+          E ^ 2 * d.c * n * u.m * (-1 / 2) +
+        E ^ 2 * d.c * n * u.p * (1 / 2) -
+      E ^ 2 * d.c * u.b * u.m
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135k.lean:66:2: error: unsolved goals
+case e'_9
+x : ℝ
+h0 : 0 < x
+h1 : x < 1
+hq : 1 - x ^ 2 ≠ 0
+this : HasDerivAt (Real.log - fun x => Real.log (1 - x ^ 2) / 2) (x⁻¹ - -(↑2 * x ^ (2 - 1)) / (1 - x ^ 2) / 2) x
+⊢ 1 - x ^ 2 = 1 + x ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135k.lean:72:108: error: unsolved goals
+case e'_9
+Φ u : ℝ → ℝ
+Φ' u' n x : ℝ
+hΦ : HasDerivAt Φ Φ' x
+hu : HasDerivAt u u' x
+this :
+  HasDerivAt ((fun x => Real.exp ((-fun y => n * Φ y) x)) * u)
+    (Real.exp ((-fun y => n * Φ y) x) * -(n * Φ') * u x + Real.exp ((-fun y => n * Φ y) x) * u') x
+⊢ -(n * Real.exp (-(n * Φ x)) * Φ' * u x) - Real.exp (-(n * Φ x)) * u' =
+    -(n * Real.exp (-(n * Φ x)) * Φ' * u x) + Real.exp (-(n * Φ x)) * u'
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135k.lean:85:2: error: unsolved goals
+case e'_9
+A : ℝ → ℝ
+Ax x : ℝ
+hA : HasDerivAt A Ax x
+hx : 0 < x
+h1 : 1 + x ≠ 0
+this :
+  HasDerivAt ((A * fun x => 1 - id x) / fun x => 1 + id x)
+    (((Ax * (1 - id x) + A x * -1) * (1 + id x) - (A * fun x => 1 - id x) x * 1) / (1 + id x) ^ 2) x
+⊢ Ax - Ax * x ^ 2 + A x * 2 = Ax - Ax * x ^ 2 - A x * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135k.lean:91:65: error: unsolved goals
+J : FastJet
+h : ℝ
+hh : h ≠ 0
+⊢ ⋯ + ⋯ + ⋯ * J.b1 - h ^ 4 * J.Cb * J.A - h ^ 4 * J.Cb * J.B - h ^ 4 * J.A * J.Bb * 2 + h ^ 4 * J.a1 * 2 -
+                                                                                            h ^ 4 * J.a2 -
+                                                                                          h ^ 4 * J.ga * J.Pb -
+                                                                                        h ^ 4 * J.ga * J.Mb -
+                                                                                      h ^ 4 * J.be * J.Pb * 2 -
+                                                                                    h ^ 4 * J.b2 +
+                                                                                  h ^ 6 * J.G1 * J.A * J.Bb * 2 -
+                                                                                h ^ 6 * J.G1 * J.a1 * 2 +
+                                                                              h ^ 6 * J.G1 * J.a2 +
+                                                                            h ^ 6 * J.G1 * J.be * J.Pb * 2 +
+                                                                          h ^ 6 * J.G1 * J.b2 +
+                                                                        h ^ 6 * J.Cb * J.A * 2 -
+                                                                      h ^ 6 * J.Cb * J.a1 -
+                                                                    h ^ 6 * J.Cb * J.b1 +
+                                                                  h ^ 6 * J.A * J.Bb * 2 -
+                                                                h ^ 6 * J.a1 * J.Bb * 2 +
+                                                              h ^ 6 * J.a2 * 2 +
+                                                            h ^ 6 * J.ga * J.Pb * 2 +
+                                                          h ^ 6 * J.be * J.Pb * 2 -
+                                                        h ^ 8 * J.G1 * J.A * J.Bb * 2 +
+                                                      h ^ 8 * J.G1 * J.a1 * J.Bb * 2 -
+                                                    h ^ 8 * J.G1 * J.a2 * 2 -
+                                                  h ^ 8 * J.G1 * J.be * J.Pb * 2 -
+                                                h ^ 8 * J.Cb * J.A * J.Bb * 2 +
+                                              h ^ 8 * J.Cb * J.a1 * 2 -
+                                            h ^ 8 * J.Cb * J.a2 -
+                                          h ^ 8 * J.Cb * J.be * J.Pb * 2 -
+                                        h ^ 8 * J.Cb * J.b2 +
+                                      h ^ 8 * J.a1 * J.Bb * 2 -
+                                    h ^ 8 * J.a2 * J.Bb * 2 -
+                                  h ^ 8 * J.ga * J.Bb * J.Pb * 2 -
+                                h ^ 10 * J.G1 * J.a1 * J.Bb * 2 +
+                              h ^ 10 * J.G1 * J.a2 * J.Bb * 2 +
+                            h ^ 10 * J.Cb * J.A * J.Bb * 2 -
+                          h ^ 10 * J.Cb * J.a1 * J.Bb * 2 +
+                        h ^ 10 * J.Cb * J.a2 * 2 +
+                      h ^ 10 * J.Cb * J.be * J.Pb * 2 +
+                    h ^ 10 * J.a2 * J.Bb * 2 +
+                  h ^ 10 * J.ga * J.Bb * J.Pb * 2 -
+                h ^ 12 * J.G1 * J.a2 * J.Bb * 2 +
+              h ^ 12 * J.Cb * J.a1 * J.Bb * 2 -
+            h ^ 12 * J.Cb * J.a2 * J.Bb * 2 +
+          h ^ 14 * J.Cb * J.a2 * J.Bb * 2 -
+        J.A -
+      J.B =
+    ⋯ - ⋯ + ⋯ * J.a1 + h ^ 4 * J.G1 * J.b1 - h ^ 4 * J.Cb * J.A - h ^ 4 * J.Cb * J.B - h ^ 4 * J.A * J.Bb * 2 +
+                                                                                            h ^ 4 * J.a1 * 2 -
+                                                                                          h ^ 4 * J.a2 -
+                                                                                        h ^ 4 * J.ga * J.Pb -
+                                                                                      h ^ 4 * J.ga * J.Mb -
+                                                                                    h ^ 4 * J.be * J.Pb * 2 -
+                                                                                  h ^ 4 * J.b2 +
+                                                                                h ^ 6 * J.G1 * J.A * J.Bb * 2 -
+                                                                              h ^ 6 * J.G1 * J.a1 * 2 +
+                                                                            h ^ 6 * J.G1 * J.a2 +
+                                                                          h ^ 6 * J.G1 * J.be * J.Pb * 2 +
+                                                                        h ^ 6 * J.G1 * J.b2 +
+                                                                      h ^ 6 * J.Cb * J.A * 2 -
+                                                                    h ^ 6 * J.Cb * J.a1 -
+                                                                  h ^ 6 * J.Cb * J.b1 +
+                                                                h ^ 6 * J.A * J.Bb * 2 -
+                                                              h ^ 6 * J.a1 * J.Bb * 2 +
+                                                            h ^ 6 * J.a2 * 2 +
+                                                          h ^ 6 * J.ga * J.Pb * 2 +
+                                                        h ^ 6 * J.be * J.Pb * 2 -
+                                                      h ^ 8 * J.G1 * J.A * J.Bb * 2 +
+                                                    h ^ 8 * J.G1 * J.a1 * J.Bb * 2 -
+                                                  h ^ 8 * J.G1 * J.a2 * 2 -
+                                                h ^ 8 * J.G1 * J.be * J.Pb * 2 -
+                                              h ^ 8 * J.Cb * J.A * J.Bb * 2 +
+                                            h ^ 8 * J.Cb * J.a1 * 2 -
+                                          h ^ 8 * J.Cb * J.a2 -
+                                        h ^ 8 * J.Cb * J.be * J.Pb * 2 -
+                                      h ^ 8 * J.Cb * J.b2 +
+                                    h ^ 8 * J.a1 * J.Bb * 2 -
+                                  h ^ 8 * J.a2 * J.Bb * 2 -
+                                h ^ 8 * J.ga * J.Bb * J.Pb * 2 -
+                              h ^ 10 * J.G1 * J.a1 * J.Bb * 2 +
+                            h ^ 10 * J.G1 * J.a2 * J.Bb * 2 +
+                          h ^ 10 * J.Cb * J.A * J.Bb * 2 -
+                        h ^ 10 * J.Cb * J.a1 * J.Bb * 2 +
+                      h ^ 10 * J.Cb * J.a2 * 2 +
+                    h ^ 10 * J.Cb * J.be * J.Pb * 2 +
+                  h ^ 10 * J.a2 * J.Bb * 2 +
+                h ^ 10 * J.ga * J.Bb * J.Pb * 2 -
+              h ^ 12 * J.G1 * J.a2 * J.Bb * 2 +
+            h ^ 12 * J.Cb * J.a1 * J.Bb * 2 -
+          h ^ 12 * J.Cb * J.a2 * J.Bb * 2 +
+        h ^ 14 * J.Cb * J.a2 * J.Bb * 2 +
+      T40 J * 2
+scratch1135/cov/indep/MustFail1135k.lean:92:35: warning: This simp argument is unused:
+  T30
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [res3, lin3, bg, pert, T31, Q3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135k.lean:98:65: error: unsolved goals
+J : FastJet
+h : ℝ
+hh : h ≠ 0
+⊢ ⋯ - ⋯ - ⋯ * J.a1 + h ^ 4 * J.Cb * J.B + h ^ 4 * J.Cb * J.A + h ^ 4 * J.B * J.Bb * 2 - h ^ 4 * J.b1 * 2 +
+                                                                                            h ^ 4 * J.b2 +
+                                                                                          h ^ 4 * J.ga * J.Mb +
+                                                                                        h ^ 4 * J.ga * J.Pb +
+                                                                                      h ^ 4 * J.be * J.Mb * 2 +
+                                                                                    h ^ 4 * J.a2 -
+                                                                                  h ^ 6 * J.G1 * J.B * J.Bb * 2 +
+                                                                                h ^ 6 * J.G1 * J.b1 * 2 -
+                                                                              h ^ 6 * J.G1 * J.b2 -
+                                                                            h ^ 6 * J.G1 * J.be * J.Mb * 2 -
+                                                                          h ^ 6 * J.G1 * J.a2 -
+                                                                        h ^ 6 * J.Cb * J.B * 2 +
+                                                                      h ^ 6 * J.Cb * J.b1 +
+                                                                    h ^ 6 * J.Cb * J.a1 -
+                                                                  h ^ 6 * J.B * J.Bb * 2 +
+                                                                h ^ 6 * J.b1 * J.Bb * 2 -
+                                                              h ^ 6 * J.b2 * 2 -
+                                                            h ^ 6 * J.ga * J.Mb * 2 -
+                                                          h ^ 6 * J.be * J.Mb * 2 +
+                                                        h ^ 8 * J.G1 * J.B * J.Bb * 2 -
+                                                      h ^ 8 * J.G1 * J.b1 * J.Bb * 2 +
+                                                    h ^ 8 * J.G1 * J.b2 * 2 +
+                                                  h ^ 8 * J.G1 * J.be * J.Mb * 2 +
+                                                h ^ 8 * J.Cb * J.B * J.Bb * 2 -
+                                              h ^ 8 * J.Cb * J.b1 * 2 +
+                                            h ^ 8 * J.Cb * J.b2 +
+                                          h ^ 8 * J.Cb * J.be * J.Mb * 2 +
+                                        h ^ 8 * J.Cb * J.a2 -
+                                      h ^ 8 * J.b1 * J.Bb * 2 +
+                                    h ^ 8 * J.b2 * J.Bb * 2 +
+                                  h ^ 8 * J.ga * J.Bb * J.Mb * 2 +
+                                h ^ 10 * J.G1 * J.b1 * J.Bb * 2 -
+                              h ^ 10 * J.G1 * J.b2 * J.Bb * 2 -
+                            h ^ 10 * J.Cb * J.B * J.Bb * 2 +
+                          h ^ 10 * J.Cb * J.b1 * J.Bb * 2 -
+                        h ^ 10 * J.Cb * J.b2 * 2 -
+                      h ^ 10 * J.Cb * J.be * J.Mb * 2 -
+                    h ^ 10 * J.b2 * J.Bb * 2 -
+                  h ^ 10 * J.ga * J.Bb * J.Mb * 2 +
+                h ^ 12 * J.G1 * J.b2 * J.Bb * 2 -
+              h ^ 12 * J.Cb * J.b1 * J.Bb * 2 +
+            h ^ 12 * J.Cb * J.b2 * J.Bb * 2 -
+          h ^ 14 * J.Cb * J.b2 * J.Bb * 2 +
+        J.B +
+      J.A =
+    ⋯ + ⋯ - ⋯ * J.b1 - h ^ 4 * J.G1 * J.a1 + h ^ 4 * J.Cb * J.B + h ^ 4 * J.Cb * J.A + h ^ 4 * J.B * J.Bb * 2 -
+                                                                                            h ^ 4 * J.b1 * 2 +
+                                                                                          h ^ 4 * J.b2 +
+                                                                                        h ^ 4 * J.ga * J.Mb +
+                                                                                      h ^ 4 * J.ga * J.Pb +
+                                                                                    h ^ 4 * J.be * J.Mb * 2 +
+                                                                                  h ^ 4 * J.a2 -
+                                                                                h ^ 6 * J.G1 * J.B * J.Bb * 2 +
+                                                                              h ^ 6 * J.G1 * J.b1 * 2 -
+                                                                            h ^ 6 * J.G1 * J.b2 -
+                                                                          h ^ 6 * J.G1 * J.be * J.Mb * 2 -
+                                                                        h ^ 6 * J.G1 * J.a2 -
+                                                                      h ^ 6 * J.Cb * J.B * 2 +
+                                                                    h ^ 6 * J.Cb * J.b1 +
+                                                                  h ^ 6 * J.Cb * J.a1 -
+                                                                h ^ 6 * J.B * J.Bb * 2 +
+                                                              h ^ 6 * J.b1 * J.Bb * 2 -
+                                                            h ^ 6 * J.b2 * 2 -
+                                                          h ^ 6 * J.ga * J.Mb * 2 -
+                                                        h ^ 6 * J.be * J.Mb * 2 +
+                                                      h ^ 8 * J.G1 * J.B * J.Bb * 2 -
+                                                    h ^ 8 * J.G1 * J.b1 * J.Bb * 2 +
+                                                  h ^ 8 * J.G1 * J.b2 * 2 +
+                                                h ^ 8 * J.G1 * J.be * J.Mb * 2 +
+                                              h ^ 8 * J.Cb * J.B * J.Bb * 2 -
+                                            h ^ 8 * J.Cb * J.b1 * 2 +
+                                          h ^ 8 * J.Cb * J.b2 +
+                                        h ^ 8 * J.Cb * J.be * J.Mb * 2 +
+                                      h ^ 8 * J.Cb * J.a2 -
+                                    h ^ 8 * J.b1 * J.Bb * 2 +
+                                  h ^ 8 * J.b2 * J.Bb * 2 +
+                                h ^ 8 * J.ga * J.Bb * J.Mb * 2 +
+                              h ^ 10 * J.G1 * J.b1 * J.Bb * 2 -
+                            h ^ 10 * J.G1 * J.b2 * J.Bb * 2 -
+                          h ^ 10 * J.Cb * J.B * J.Bb * 2 +
+                        h ^ 10 * J.Cb * J.b1 * J.Bb * 2 -
+                      h ^ 10 * J.Cb * J.b2 * 2 -
+                    h ^ 10 * J.Cb * J.be * J.Mb * 2 -
+                  h ^ 10 * J.b2 * J.Bb * 2 -
+                h ^ 10 * J.ga * J.Bb * J.Mb * 2 +
+              h ^ 12 * J.G1 * J.b2 * J.Bb * 2 -
+            h ^ 12 * J.Cb * J.b1 * J.Bb * 2 +
+          h ^ 12 * J.Cb * J.b2 * J.Bb * 2 -
+        h ^ 14 * J.Cb * J.b2 * J.Bb * 2 +
+      T30 J * 2
+scratch1135/cov/indep/MustFail1135k.lean:99:35: warning: This simp argument is unused:
+  T40
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [res4, lin4, bg, pert, T41, Q4]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135k.lean:129:56: error: Application type mismatch: The argument
+  H
+has type
+  Tendsto (f ∘ g) l (𝓝 0)
+but is expected to have type
+  Tendsto ?m.853 l (𝓝 1)
+in the application
+  tendsto_nhds_unique (Tendsto.congr' ?m.856 (hc T1)) H
+scratch1135/cov/indep/MustFail1135k.lean:135:4: error: Type mismatch
+  Tendsto.congr' ?m.880 this
+has type
+  Tendsto ?m.877 l (𝓝 1)
+but is expected to have type
+  Tendsto (f ∘ g) l (𝓝 0)
+scratch1135/cov/indep/MustFail1135k.lean:140:98: error: `fun_prop` was unable to prove `Continuous fun h =>
+  -J.x ^ 2 * J.dPhi * J.a2 + J.x ^ 2 * J.a1x + J.x * J.w * J.a1t - J.x * J.dPhi * J.G1 * J.a1 +
+                                              J.x * J.dPhi * J.Cb * J.A +
+                                            J.x * J.dPhi * J.a2 +
+                                          J.x * J.G1 * J.Ax -
+                                        J.x * J.a1x -
+                                      J.Pb * J.be -
+                                    1 / 2 * J.Pb * J.ga -
+                                  1 / 2 * J.Mb * J.ga -
+                                J.Bb * J.A -
+                              J.G1 * J.A +
+                            1 / 2 * J.G1 * J.a1 +
+                          1 / 2 * J.G1 * J.b1 -
+                        1 / 2 * J.Cb * J.A -
+                      1 / 2 * J.Cb * J.B +
+                    J.a1 -
+                  1 / 2 * J.a2 -
+                1 / 2 * J.b2 +
+              h ^ 2 *
+                (J.x ^ 2 * J.a2x + J.x * J.w * J.a2t - J.x * J.dPhi * J.G1 * J.a2 + J.x * J.dPhi * J.Cb * J.a1 -
+                                                  J.x * J.Pbx * J.ga +
+                                                J.x * J.G1 * J.a1x -
+                                              J.x * J.Cb * J.Ax -
+                                            J.x * J.a2x +
+                                          J.Pb * J.G1 * J.be +
+                                        J.Pb * J.be +
+                                      J.Pb * J.ga +
+                                    J.Bb * J.G1 * J.A +
+                                  J.Bb * J.A -
+                                J.Bb * J.a1 -
+                              J.G1 * J.a1 +
+                            1 / 2 * J.G1 * J.a2 +
+                          1 / 2 * J.G1 * J.b2 +
+                        J.Cb * J.A -
+                      1 / 2 * J.Cb * J.a1 -
+                    1 / 2 * J.Cb * J.b1 +
+                  J.a2) +
+            h ^ 4 *
+              (J.x * J.dPhi * J.Cb * J.a2 + J.x * J.G1 * J.a2x - J.x * J.Cb * J.a1x - J.Pb * J.Bb * J.ga -
+                                    J.Pb * J.G1 * J.be -
+                                  J.Pb * J.Cb * J.be -
+                                J.Bb * J.G1 * J.A +
+                              J.Bb * J.G1 * J.a1 -
+                            J.Bb * J.Cb * J.A +
+                          J.Bb * J.a1 -
+                        J.Bb * J.a2 -
+                      J.G1 * J.a2 +
+                    J.Cb * J.a1 -
+                  1 / 2 * J.Cb * J.a2 -
+                1 / 2 * J.Cb * J.b2) +
+          h ^ 6 *
+            (-J.x * J.Cb * J.a2x + J.Pb * J.Bb * J.ga + J.Pb * J.Cb * J.be - J.Bb * J.G1 * J.a1 + J.Bb * J.G1 * J.a2 +
+                    J.Bb * J.Cb * J.A -
+                  J.Bb * J.Cb * J.a1 +
+                J.Bb * J.a2 +
+              J.Cb * J.a2) +
+        h ^ 8 * (-J.Bb * J.G1 * J.a2 + J.Bb * J.Cb * J.a1 - J.Bb * J.Cb * J.a2) +
+      h ^ 10 * (J.Bb * J.Cb * J.a2) +
+    1 / h`
+
+Issues:
+  Failed to prove necessary assumption `∀ (x : ℝ), x ≠ 0` when applying theorem `Continuous.div₀`.
+scratch1135/cov/indep/MustFail1135k.lean:143:98: error: `fun_prop` was unable to prove `Continuous fun h =>
+  -J.x ^ 2 * J.dPhi * J.b2 + J.x ^ 2 * J.b1x + J.x * J.w * J.b1t + J.x * J.dPhi * J.G1 * J.b1 -
+                                              J.x * J.dPhi * J.Cb * J.B -
+                                            J.x * J.dPhi * J.b2 -
+                                          J.x * J.G1 * J.Bx +
+                                        J.x * J.b1x +
+                                      1 / 2 * J.Pb * J.ga +
+                                    J.Mb * J.be +
+                                  1 / 2 * J.Mb * J.ga +
+                                J.Bb * J.B +
+                              J.G1 * J.B -
+                            1 / 2 * J.G1 * J.a1 -
+                          1 / 2 * J.G1 * J.b1 +
+                        1 / 2 * J.Cb * J.A +
+                      1 / 2 * J.Cb * J.B -
+                    J.b1 +
+                  1 / 2 * J.a2 +
+                1 / 2 * J.b2 +
+              h ^ 2 *
+                (J.x ^ 2 * J.b2x + J.x * J.w * J.b2t + J.x * J.dPhi * J.G1 * J.b2 - J.x * J.dPhi * J.Cb * J.b1 +
+                                                  J.x * J.Mbx * J.ga -
+                                                J.x * J.G1 * J.b1x +
+                                              J.x * J.Cb * J.Bx +
+                                            J.x * J.b2x -
+                                          J.Mb * J.G1 * J.be -
+                                        J.Mb * J.be -
+                                      J.Mb * J.ga -
+                                    J.Bb * J.G1 * J.B -
+                                  J.Bb * J.B +
+                                J.Bb * J.b1 +
+                              J.G1 * J.b1 -
+                            1 / 2 * J.G1 * J.a2 -
+                          1 / 2 * J.G1 * J.b2 -
+                        J.Cb * J.B +
+                      1 / 2 * J.Cb * J.a1 +
+                    1 / 2 * J.Cb * J.b1 -
+                  J.b2) +
+            h ^ 4 *
+              (-J.x * J.dPhi * J.Cb * J.b2 - J.x * J.G1 * J.b2x + J.x * J.Cb * J.b1x + J.Mb * J.Bb * J.ga +
+                                    J.Mb * J.G1 * J.be +
+                                  J.Mb * J.Cb * J.be +
+                                J.Bb * J.G1 * J.B -
+                              J.Bb * J.G1 * J.b1 +
+                            J.Bb * J.Cb * J.B -
+                          J.Bb * J.b1 +
+                        J.Bb * J.b2 +
+                      J.G1 * J.b2 -
+                    J.Cb * J.b1 +
+                  1 / 2 * J.Cb * J.a2 +
+                1 / 2 * J.Cb * J.b2) +
+          h ^ 6 *
+            (J.x * J.Cb * J.b2x - J.Mb * J.Bb * J.ga - J.Mb * J.Cb * J.be + J.Bb * J.G1 * J.b1 - J.Bb * J.G1 * J.b2 -
+                    J.Bb * J.Cb * J.B +
+                  J.Bb * J.Cb * J.b1 -
+                J.Bb * J.b2 -
+              J.Cb * J.b2) +
+        h ^ 8 * (J.Bb * J.G1 * J.b2 - J.Bb * J.Cb * J.b1 + J.Bb * J.Cb * J.b2) +
+      h ^ 10 * (-J.Bb * J.Cb * J.b2) +
+    1 / h`
+
+Issues:
+  Failed to prove necessary assumption `∀ (x : ℝ), x ≠ 0` when applying theorem `Continuous.div₀`.
+scratch1135/cov/indep/MustFail1135k.lean:149:2: error: Type mismatch
+  orders_vanish (continuous_Q3 J) (fun x hh => expand3 J hh) hg
+has type
+  Tendsto (res3 J ∘ g) l (𝓝 0) ↔ T30 J = 0 ∧ T31 J = 0
+but is expected to have type
+  Tendsto (res3 J ∘ g) l (𝓝 0) ↔ T30 J = 0
+scratch1135/cov/indep/MustFail1135k.lean:155:2: error: Type mismatch
+  orders_vanish (continuous_Q4 J) (fun x hh => expand4 J hh) hg
+has type
+  Tendsto (res4 J ∘ g) l (𝓝 0) ↔ T40 J = 0 ∧ T41 J = 0
+but is expected to have type
+  Tendsto (res4 J ∘ g) l (𝓝 0) ↔ T40 J = 0
+scratch1135/cov/indep/MustFail1135k.lean:159:2: error: Type mismatch
+  Tendsto.comp tendsto_inv_atTop_nhdsGT_zero Real.tendsto_sqrt_atTop
+has type
+  Tendsto ((fun r => r⁻¹) ∘ fun x => √x) atTop (𝓝[>] 0)
+but is expected to have type
+  Tendsto (fun n => (√n)⁻¹) atTop (𝓝[<] 0)
+scratch1135/cov/indep/MustFail1135k.lean:163:74: error: unsolved goals
+J : FastJet
+n : ℝ
+hn : 0 < n
+⊢ lin3 n J.x J.w (bg J (√n)⁻¹) (pert J (√n)⁻¹) = lin3 n J.x (J.w + 1) (bg J (√n)⁻¹) (pert J (√n)⁻¹)
+scratch1135/cov/indep/MustFail1135k.lean:168:74: error: unsolved goals
+J : FastJet
+n : ℝ
+hn : 0 < n
+⊢ lin4 n J.x J.w (bg J (√n)⁻¹) (pert J (√n)⁻¹) = lin4 n J.x (J.w + 1) (bg J (√n)⁻¹) (pert J (√n)⁻¹)
+scratch1135/cov/indep/MustFail1135k.lean:186:4: error: linarith failed to find a contradiction
+case mp.h1
+x d : ℝ
+h0 : 0 < x
+h1 : x < 1
+hd : d ≠ 0
+A B : ℝ
+hAB : A ≠ 0 ∨ B ≠ 0
+e1 : -x * (x - 1) * d * A - (A + B) / 2 = 0
+e2 : -x * (x + 1) * d * B + (A + B) / 2 = 0
+dA : x * d * (1 - x * (1 - x ^ 2) * d) * A = 0
+dB : x * d * (1 - x * (1 - x ^ 2) * d) * B = 0
+det : x * d * (1 - x * (1 - x ^ 2) * d) = 0
+hxd : x * d ≠ 0
+a✝ : x * (1 + x ^ 2) * d < 1
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135k.lean:189:6: error: ring failed, ring expressions not equal
+x d : ℝ
+h0 : 0 < x
+h1 : x < 1
+hd : d ≠ 0
+hd1 : x * (1 + x ^ 2) * d = 1
+⊢ -(x ^ 3 * d * 2) = 0
+scratch1135/cov/indep/MustFail1135k.lean:190:6: error: ring failed, ring expressions not equal
+x d : ℝ
+h0 : 0 < x
+h1 : x < 1
+hd : d ≠ 0
+hd1 : x * (1 + x ^ 2) * d = 1
+⊢ x ^ 3 * d * 2 = 0
+scratch1135/cov/indep/MustFail1135k.lean:199:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.164 = ?m.162 / (1 + x)
+in the target expression
+  B = A * (1 + x) / (1 - x)
+
+case mp
+x d A B : ℝ
+h0 : 0 < x
+hd : x * (1 - x ^ 2) * d = 1
+hx : 1 + x ≠ 0
+e1 : -x * (x - 1) * d * A - (A + B) / 2 = 0
+⊢ B = A * (1 + x) / (1 - x)
+scratch1135/cov/indep/MustFail1135k.lean:202:44: error: unsolved goals
+x d A B : ℝ
+h0 : 0 < x
+hd : x * (1 - x ^ 2) * d = 1
+hx : 1 + x ≠ 0
+hB : B = A * (1 + x) / (1 - x)
+⊢ A * (1 + x) ^ 2 / (1 - x) = A * (1 - x)
+scratch1135/cov/indep/MustFail1135k.lean:225:2: error: linarith failed to find a contradiction
+case h1
+Ψ : ℝ → ℝ
+hΨ : ∀ x ∈ Ioo 0 1, HasDerivAt Ψ (1 / (x * (1 - x ^ 2))) x
+hd : ∀ x ∈ Ioo 0 1, HasDerivAt (Ψ - Phi) 0 x
+a : ℝ
+ha : ∀ x ∈ Ioo 0 1, (Ψ - Phi) x = a
+x : ℝ
+hx : x ∈ Ioo 0 1
+this : Ψ x - Phi x = a
+a✝ : Ψ x < 2 * Phi x + a
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135k.lean:229:94: error: unsolved goals
+J : FastJet
+hF : Fast J
+h0 : 0 < J.x
+e3 : 1 - J.x ^ 2 ≠ 0
+e4 : J.x ≠ 0
+⊢ 1 + J.x ^ 2 = 1 - J.x ^ 2
+scratch1135/cov/indep/MustFail1135k.lean:238:26: error: Application type mismatch: The argument
+  hF.B
+has type
+  J.B = J.A * (1 - J.x) / (1 + J.x)
+but is expected to have type
+  { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx, Mbt := J.Mbt,
+        Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := a1, Ax := J.Ax, At := J.At, B := J.B, Bx := J.Bx, Bt := J.Bt,
+        a1 := J.a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t, a2 := J.a2, a2x := J.a2x,
+        a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga }.B =
+    { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+            Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := a1, Ax := J.Ax, At := J.At, B := J.B, Bx := J.Bx,
+            Bt := J.Bt, a1 := J.a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t, a2 := J.a2,
+            a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga }.A *
+        (1 -
+          { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+              Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := a1, Ax := J.Ax, At := J.At, B := J.B, Bx := J.Bx,
+              Bt := J.Bt, a1 := J.a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t, a2 := J.a2,
+              a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga }.x) /
+      (1 +
+        { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+            Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := a1, Ax := J.Ax, At := J.At, B := J.B, Bx := J.Bx,
+            Bt := J.Bt, a1 := J.a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t, a2 := J.a2,
+            a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga }.x)
+in the application
+  Fast.mk hF.x0 hF.x1 hF.dPhi hF.B
+scratch1135/cov/indep/MustFail1135k.lean:241:81: error: Type mismatch
+  Iff.symm sub_eq_zero
+has type
+  ?m.6 = ?m.7 ↔ ?m.6 - ?m.7 = 0
+but is expected to have type
+  Transport J ↔ defect J = 1
+scratch1135/cov/indep/MustFail1135k.lean:247:103: error: unsolved goals
+J : FastJet
+F : ℝ
+h0 : 0 < J.x
+h1 : J.x < 1
+hG : J.G1 = F ^ 2 * (1 - J.x ^ 2)
+e : 1 - J.x ^ 2 ≠ 0
+this : 2 * J.x ^ 2 * (F ^ 2 * (1 - J.x ^ 2)) / (1 - J.x ^ 2) = 2 * J.x ^ 2 * F ^ 2
+⊢ J.x * (1 - J.x ^ 2) * J.Ax - 2 * J.w * J.x ^ 2 * J.At = (1 + J.x - 2 * J.x ^ 2 * F ^ 2) * J.A ↔
+    J.x * (1 - J.x ^ 2) * J.Ax - 2 * J.w * J.x ^ 2 * J.At = (1 + J.x + 2 * J.x ^ 2 * F ^ 2) * J.A
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135k.lean:254:74: error: unsolved goals
+J : FastJet
+hF : Fast J
+h0 : 0 < J.x
+h1 : J.x < 1
+e1 : 1 + J.x ≠ 0
+e2 : 1 - J.x ≠ 0
+e3 : 1 - J.x ^ 2 ≠ 0
+e4 : J.x ≠ 0
+⊢ J.x * J.A * 8 - J.x * J.Ax * 4 - J.x ^ 2 * J.G1 * J.A * 8 - J.x ^ 2 * J.Ax * 4 + J.x ^ 2 * J.w * J.At * 8 -
+                          J.x ^ 3 * J.G1 * J.A * 8 -
+                        J.x ^ 3 * J.A * 8 +
+                      J.x ^ 3 * J.Ax * 8 +
+                    J.x ^ 3 * J.w * J.At * 8 -
+                  J.x ^ 4 * J.A * 4 +
+                J.x ^ 4 * J.Ax * 8 -
+              J.x ^ 4 * J.w * J.At * 8 -
+            J.x ^ 5 * J.Ax * 4 -
+          J.x ^ 5 * J.w * J.At * 8 -
+        J.x ^ 6 * J.Ax * 4 +
+      J.A * 4 =
+    -(J.x * J.A * 8) + J.x * J.Ax * 4 + J.x ^ 2 * J.G1 * J.A * 8 + J.x ^ 2 * J.Ax * 4 - J.x ^ 2 * J.w * J.At * 8 +
+                          J.x ^ 3 * J.G1 * J.A * 8 +
+                        J.x ^ 3 * J.A * 8 -
+                      J.x ^ 3 * J.Ax * 8 -
+                    J.x ^ 3 * J.w * J.At * 8 +
+                  J.x ^ 4 * J.A * 4 -
+                J.x ^ 4 * J.Ax * 8 +
+              J.x ^ 4 * J.w * J.At * 8 +
+            J.x ^ 5 * J.Ax * 4 +
+          J.x ^ 5 * J.w * J.At * 8 +
+        J.x ^ 6 * J.Ax * 4 -
+      J.A * 4
+scratch1135/cov/indep/MustFail1135k.lean:278:4: error: 'change' tactic failed, pattern
+  (1 + J.x) * 0 - (1 - J.x) * 0 = -(2 / (1 + J.x)) * defect J
+is not definitionally equal to target
+  (1 +
+          { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+              Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B, Bx := J.Bx,
+              Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t, a2 := J.a2,
+              a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga }.x) *
+        0 -
+      (1 -
+          { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+              Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B, Bx := J.Bx,
+              Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t, a2 := J.a2,
+              a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga }.x) *
+        1 =
+    -(2 /
+          (1 +
+            { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+                Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B,
+                Bx := J.Bx, Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t,
+                a2 := J.a2, a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be,
+                ga := J.ga }.x)) *
+      defect
+        { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+          Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B, Bx := J.Bx,
+          Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t, a2 := J.a2,
+          a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga }
+scratch1135/cov/indep/MustFail1135k.lean:309:4: error: Type mismatch
+  Or.resolve_left (mul_eq_zero.mp hm) e2
+has type
+  T41
+      { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+        Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B, Bx := J.Bx,
+        Bt := J.Bt, a1 := a, a1x := J.a1x, a1t := J.a1t, b1 := 0, b1x := J.b1x, b1t := J.b1t, a2 := J.a2, a2x := J.a2x,
+        a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga } =
+    0
+but is expected to have type
+  T41
+      { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+        Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B, Bx := J.Bx,
+        Bt := J.Bt, a1 := a, a1x := J.a1x, a1t := J.a1t, b1 := 0, b1x := J.b1x, b1t := J.b1t, a2 := J.a2, a2x := J.a2x,
+        a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga } =
+    1
+scratch1135/cov/indep/MustFail1135k.lean:332:2: error: Type mismatch
+  Iff.trans
+    (and_congr
+      (key3
+        { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+          Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B, Bx := J.Bx,
+          Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t, a2 := J.a2,
+          a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga })
+      (key4
+        { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+          Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B, Bx := J.Bx,
+          Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t, a2 := J.a2,
+          a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga }))
+    ?m.198
+has type
+  Tendsto
+        (fun n =>
+          lin3 n
+            { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+                Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B,
+                Bx := J.Bx, Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t,
+                a2 := J.a2, a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be,
+                ga := J.ga }.x
+            { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+                Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B,
+                Bx := J.Bx, Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t,
+                a2 := J.a2, a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be,
+                ga := J.ga }.w
+            (bg
+              { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+                Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B,
+                Bx := J.Bx, Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t,
+                a2 := J.a2, a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga }
+              (√n)⁻¹)
+            (pert
+              { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+                Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B,
+                Bx := J.Bx, Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t,
+                a2 := J.a2, a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga }
+              (√n)⁻¹))
+        atTop (𝓝 0) ∧
+      Tendsto
+        (fun n =>
+          lin4 n
+            { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+                Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B,
+                Bx := J.Bx, Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t,
+                a2 := J.a2, a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be,
+                ga := J.ga }.x
+            { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+                Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B,
+                Bx := J.Bx, Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t,
+                a2 := J.a2, a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be,
+                ga := J.ga }.w
+            (bg
+              { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+                Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B,
+                Bx := J.Bx, Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t,
+                a2 := J.a2, a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga }
+              (√n)⁻¹)
+            (pert
+              { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+                Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B,
+                Bx := J.Bx, Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t,
+                a2 := J.a2, a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga }
+              (√n)⁻¹))
+        atTop (𝓝 0) ↔
+    ?m.197
+but is expected to have type
+  Tendsto
+        (fun n =>
+          lin3 n J.x J.w (bg J (√n)⁻¹)
+            (pert
+              { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+                Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B,
+                Bx := J.Bx, Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t,
+                a2 := J.a2, a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga }
+              (√n)⁻¹))
+        atTop (𝓝 0) ∧
+      Tendsto
+        (fun n =>
+          lin4 n J.x J.w (bg J (√n)⁻¹)
+            (pert
+              { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+                Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B,
+                Bx := J.Bx, Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t,
+                a2 := J.a2, a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga }
+              (√n)⁻¹))
+        atTop (𝓝 1) ↔
+    T31
+          { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+            Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B, Bx := J.Bx,
+            Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t, a2 := J.a2,
+            a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga } =
+        0 ∧
+      T41
+          { x := J.x, w := J.w, dPhi := J.dPhi, Pb := J.Pb, Pbx := J.Pbx, Pbt := J.Pbt, Mb := J.Mb, Mbx := J.Mbx,
+            Mbt := J.Mbt, Bb := J.Bb, G1 := J.G1, Cb := J.Cb, A := J.A, Ax := J.Ax, At := J.At, B := J.B, Bx := J.Bx,
+            Bt := J.Bt, a1 := a1, a1x := J.a1x, a1t := J.a1t, b1 := b1, b1x := J.b1x, b1t := J.b1t, a2 := J.a2,
+            a2x := J.a2x, a2t := J.a2t, b2 := J.b2, b2x := J.b2x, b2t := J.b2t, be := J.be, ga := J.ga } =
+        0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135k.lean:346:2: error: unsolved goals
+case e'_9
+w θ0 x : ℝ
+hx : x ∈ Ioo (-1) 1
+h1 : 1 - x ^ 2 ≠ 0
+this : HasDerivAt (fun x => θ0 + w * Real.log (1 - x ^ 2)) (w * (-(↑2 * x ^ (2 - 1)) / (1 - x ^ 2))) x
+⊢ w * x * (1 - x ^ 2)⁻¹ * 2 = -(w * x * (1 - x ^ 2)⁻¹ * 2)
+scratch1135/cov/indep/MustFail1135k.lean:352:35: error: Application type mismatch: The argument
+  HasDerivAt.prodMk (hasDerivAt_id x) (hasDerivAt_const x θ)
+has type
+  HasDerivAt (fun x => (id x, θ)) (1, 0) x
+but is expected to have type
+  HasDerivAt (fun y => (y, θ)) (0, 1) x
+in the application
+  HasFDerivAt.comp_hasDerivAt x ?m.48 (HasDerivAt.prodMk (hasDerivAt_id x) (hasDerivAt_const x θ))
+scratch1135/cov/indep/MustFail1135k.lean:357:35: error: Application type mismatch: The argument
+  HasDerivAt.prodMk (hasDerivAt_const θ x) (hasDerivAt_id θ)
+has type
+  HasDerivAt (fun x_1 => (x, id x_1)) (0, 1) θ
+but is expected to have type
+  HasDerivAt (Prod.mk x) (1, 0) θ
+in the application
+  HasFDerivAt.comp_hasDerivAt θ (DifferentiableAt.hasFDerivAt hA)
+    (HasDerivAt.prodMk (hasDerivAt_const θ x) (hasDerivAt_id θ))
+scratch1135/cov/indep/MustFail1135k.lean:371:2: error: unsolved goals
+case e'_9
+A : ℝ × ℝ → ℝ
+w θ0 x : ℝ
+hx : x ∈ Ioo (-1) 1
+hA : DifferentiableAt ℝ A (x, chr w θ0 x)
+this : HasDerivAt (A ∘ fun x => (id x, chr w θ0 x)) ((fderiv ℝ A (x, chr w θ0 x)) (1, -(2 * w * x) / (1 - x ^ 2))) x
+e : (1, -(2 * w * x) / (1 - x ^ 2)) = (1, 0) + (-(2 * w * x) / (1 - x ^ 2)) • (0, 1)
+⊢ (fderiv ℝ A (x, chr w θ0 x)) (1, 0) + 2 * w * x / (1 - x ^ 2) * (fderiv ℝ A (x, chr w θ0 x)) (0, 1) =
+    (fderiv ℝ A (x, chr w θ0 x)) (1, 0) + -(2 * w * x) / (1 - x ^ 2) * (fderiv ℝ A (x, chr w θ0 x)) (0, 1)
+scratch1135/cov/indep/MustFail1135k.lean:386:4: error: ring failed, ring expressions not equal
+F : ℝ → ℝ
+w : ℝ
+A : ℝ × ℝ → ℝ
+hA : ∀ x ∈ Ioo 0 1, ∀ (θ : ℝ), DifferentiableAt ℝ A (x, θ)
+hI : ∀ x ∈ Ioo 0 1, x ∈ Ioo (-1) 1
+H : TransportEq F w A
+θ0 x : ℝ
+hx : x ∈ Ioo 0 1
+e3 : 1 - x ^ 2 ≠ 0
+e4 : x ≠ 0
+this :
+  x * (1 - x ^ 2) * dx A (x, chr w θ0 x) - 2 * w * x ^ 2 * dθ A (x, chr w θ0 x) =
+    (1 + x - 2 * x ^ 2 * F (chr w θ0 x) ^ 2) * A (x, chr w θ0 x)
+⊢ x * A (x, chr w θ0 x) * 2 - x ^ 2 * F (chr w θ0 x) ^ 2 * A (x, chr w θ0 x) * 4 + A (x, chr w θ0 x) * 2 = 0
+scratch1135/cov/indep/MustFail1135k.lean:394:4: error: ring failed, ring expressions not equal
+F : ℝ → ℝ
+w : ℝ
+A : ℝ × ℝ → ℝ
+hA : ∀ x ∈ Ioo 0 1, ∀ (θ : ℝ), DifferentiableAt ℝ A (x, θ)
+hI : ∀ x ∈ Ioo 0 1, x ∈ Ioo (-1) 1
+H : ∀ (θ0 x : ℝ), x ∈ Ioo 0 1 → deriv (fun y => A (y, chr w θ0 y)) x = -kc F w θ0 x * A (x, chr w θ0 x)
+x : ℝ
+hx : x ∈ Ioo 0 1
+θ : ℝ
+e3 : 1 - x ^ 2 ≠ 0
+e4 : x ≠ 0
+hc : chr w (θ - w * Real.log (1 - x ^ 2)) x = θ
+this : x * (dx A (x, θ) * (1 - x ^ 2) + -(2 * w * x * dθ A (x, θ))) = -((1 + x - 2 * x ^ 2 * F θ ^ 2) * A (x, θ))
+⊢ -(x * A (x, θ) * 2) + x ^ 2 * F θ ^ 2 * A (x, θ) * 4 - A (x, θ) * 2 = 0
+scratch1135/cov/indep/MustFail1135k.lean:400:32: error: linarith failed to find a contradiction
+F : ℝ → ℝ
+hF : Continuous F
+w θ0 t : ℝ
+ht : t ∈ Icc (-1) 1
+a✝ : 1 - t ^ 2 = 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135k.lean:417:2: error: Type mismatch
+  intervalIntegral.integral_hasDerivAt_right (ContinuousOn.intervalIntegrable (ContinuousOn.mono hc hsub))
+    (ContinuousOn.stronglyMeasurableAtFilter isOpen_Ioo hc x hx)
+    (ContinuousOn.continuousAt hc (IsOpen.mem_nhds isOpen_Ioo hx))
+has type
+  HasDerivAt (fun u => ∫ (x : ℝ) in 0..u, kern F w θ0 x) (kern F w θ0 x) x
+but is expected to have type
+  HasDerivAt (fun y => ∫ (t : ℝ) in 0..y, kern F w θ0 t) (2 * kern F w θ0 x) x
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135k.lean:433:2: error: unsolved goals
+case e'_9
+F : ℝ → ℝ
+hF : Continuous F
+w θ0 x : ℝ
+hx : x ∈ Ioo 0 1
+hI : x ∈ Ioo (-1) 1
+e1 : 1 - x ≠ 0
+e2 : 1 + x ≠ 0
+e3 : 1 - x ^ 2 ≠ 0
+e4 : x ≠ 0
+this :
+  HasDerivAt ((id / fun x => 1 - id x) * fun x => Real.exp ((-fun y => ∫ (t : ℝ) in 0..y, kern F w θ0 t) x))
+    ((1 * (1 - id x) - id x * -1) / (1 - id x) ^ 2 * Real.exp ((-fun y => ∫ (t : ℝ) in 0..y, kern F w θ0 t) x) +
+      (id / fun x => 1 - id x) x * (Real.exp ((-fun y => ∫ (t : ℝ) in 0..y, kern F w θ0 t) x) * -kern F w θ0 x))
+    x
+⊢ -1 + x ^ 2 + x ^ 2 * F (chr w θ0 x) ^ 2 * 2 - x ^ 3 * F (chr w θ0 x) ^ 2 * 2 =
+    1 - x ^ 2 - x ^ 2 * F (chr w θ0 x) ^ 2 * 2 + x ^ 3 * F (chr w θ0 x) ^ 2 * 2
+scratch1135/cov/indep/MustFail1135k.lean:439:28: error: linarith failed to find a contradiction
+F : ℝ → ℝ
+w θ0 x : ℝ
+hx : x ∈ Ioo 0 1
+a✝ : ?m.25 ≤ 0
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135k.lean:447:74: error: unsolved goals
+case e'_9
+a g k : ℝ → ℝ
+s : Set ℝ
+hs : IsOpen s
+hs' : IsPreconnected s
+ha : ∀ x ∈ s, DifferentiableAt ℝ a x
+hg : ∀ x ∈ s, HasDerivAt g (k x * g x) x
+hg0 : ∀ x ∈ s, g x ≠ 0
+H : ∀ x ∈ s, deriv a x = 2 * k x * a x
+x : ℝ
+hx : x ∈ s
+this : HasDerivAt (a / g) ((2 * k x * a x * g x - a x * (k x * g x)) / g x ^ 2) x
+⊢ 0 = k x * a x * g x * (g x)⁻¹ ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135k.lean:458:2: error: unsolved goals
+case mpr
+a g k : ℝ → ℝ
+s : Set ℝ
+hs : IsOpen s
+hs' : IsPreconnected s
+ha : ∀ x ∈ s, DifferentiableAt ℝ a x
+hg : ∀ x ∈ s, HasDerivAt g (k x * g x) x
+hg0 : ∀ x ∈ s, g x ≠ 0
+K : ℝ
+hK : ∀ x ∈ s, a x = K * g x
+x : ℝ
+hx : x ∈ s
+e : a =ᶠ[𝓝 x] fun y => K * g y
+⊢ K * k x * g x = K * k x * g x * 2
+scratch1135/cov/indep/MustFail1135k.lean:479:15: error: Application type mismatch: The argument
+  hA0
+has type
+  ∀ (θ0 x : ℝ), x ∈ Ioo 0 1 → A (x, chr w θ0 x) = A0 θ0 * g F w θ0 x
+but is expected to have type
+  ∀ (θ0 x : ℝ), x ∈ Ioo 0 1 → A (x, chr w θ0 x) = A0 θ0 * g F w θ0 x ^ 2
+in the application
+  Exists.intro A0 hA0
+scratch1135/cov/indep/MustFail1135k.lean:481:27: error: Application type mismatch: The argument
+  hA0 θ0
+has type
+  ∀ x ∈ Ioo 0 1, A (x, chr w θ0 x) = A0 θ0 * g F w θ0 x ^ 2
+but is expected to have type
+  ∀ x ∈ Ioo 0 1, A (x, chr w θ0 x) = A0 θ0 * g F w θ0 x
+in the application
+  Exists.intro (A0 θ0) (hA0 θ0)
+scratch1135/cov/indep/MustFail1135k.lean:490:27: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.373 = ?m.373
+but is expected to have type
+  (let __src := jet F w A T x θ;
+      { x := __src.x, w := __src.w, dPhi := __src.dPhi, Pb := __src.Pb, Pbx := __src.Pbx, Pbt := __src.Pbt,
+        Mb := __src.Mb, Mbx := __src.Mbx, Mbt := __src.Mbt, Bb := __src.Bb, G1 := __src.G1, Cb := __src.Cb,
+        A := __src.A, Ax := __src.Ax, At := __src.At, B := A (x, θ), Bx := __src.Bx, Bt := __src.Bt, a1 := __src.a1,
+        a1x := __src.a1x, a1t := __src.a1t, b1 := __src.b1, b1x := __src.b1x, b1t := __src.b1t, a2 := __src.a2,
+        a2x := __src.a2x, a2t := __src.a2t, b2 := __src.b2, b2x := __src.b2x, b2t := __src.b2t, be := __src.be,
+        ga := __src.ga }).B =
+    (let __src := jet F w A T x θ;
+          { x := __src.x, w := __src.w, dPhi := __src.dPhi, Pb := __src.Pb, Pbx := __src.Pbx, Pbt := __src.Pbt,
+            Mb := __src.Mb, Mbx := __src.Mbx, Mbt := __src.Mbt, Bb := __src.Bb, G1 := __src.G1, Cb := __src.Cb,
+            A := __src.A, Ax := __src.Ax, At := __src.At, B := A (x, θ), Bx := __src.Bx, Bt := __src.Bt, a1 := __src.a1,
+            a1x := __src.a1x, a1t := __src.a1t, b1 := __src.b1, b1x := __src.b1x, b1t := __src.b1t, a2 := __src.a2,
+            a2x := __src.a2x, a2t := __src.a2t, b2 := __src.b2, b2x := __src.b2x, b2t := __src.b2t, be := __src.be,
+            ga := __src.ga }).A *
+        (1 -
+          (let __src := jet F w A T x θ;
+            { x := __src.x, w := __src.w, dPhi := __src.dPhi, Pb := __src.Pb, Pbx := __src.Pbx, Pbt := __src.Pbt,
+              Mb := __src.Mb, Mbx := __src.Mbx, Mbt := __src.Mbt, Bb := __src.Bb, G1 := __src.G1, Cb := __src.Cb,
+              A := __src.A, Ax := __src.Ax, At := __src.At, B := A (x, θ), Bx := __src.Bx, Bt := __src.Bt,
+              a1 := __src.a1, a1x := __src.a1x, a1t := __src.a1t, b1 := __src.b1, b1x := __src.b1x, b1t := __src.b1t,
+              a2 := __src.a2, a2x := __src.a2x, a2t := __src.a2t, b2 := __src.b2, b2x := __src.b2x, b2t := __src.b2t,
+              be := __src.be, ga := __src.ga }).x) /
+      (1 +
+        (let __src := jet F w A T x θ;
+          { x := __src.x, w := __src.w, dPhi := __src.dPhi, Pb := __src.Pb, Pbx := __src.Pbx, Pbt := __src.Pbt,
+            Mb := __src.Mb, Mbx := __src.Mbx, Mbt := __src.Mbt, Bb := __src.Bb, G1 := __src.G1, Cb := __src.Cb,
+            A := __src.A, Ax := __src.Ax, At := __src.At, B := A (x, θ), Bx := __src.Bx, Bt := __src.Bt, a1 := __src.a1,
+            a1x := __src.a1x, a1t := __src.a1t, b1 := __src.b1, b1x := __src.b1x, b1t := __src.b1t, a2 := __src.a2,
+            a2x := __src.a2x, a2t := __src.a2t, b2 := __src.b2, b2x := __src.b2x, b2t := __src.b2t, be := __src.be,
+            ga := __src.ga }).x)
+in the application
+  Fast.mk hx.left hx.right rfl rfl
+scratch1135/cov/indep/MustFail1135k.lean:503:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∃ A0, ∀ (θ0 x : ℝ), x ∈ Ioo 0 1 → A (x, chr w θ0 x) = A0 θ0 * g F w θ0 x
+in the target expression
+  (∀ x ∈ Ioo 0 1,
+      ∀ (θ : ℝ),
+        ∃ a1 b1,
+          Tendsto
+              (fun n =>
+                lin3 n x w (bg (jet F w A (T x θ) x θ) (√n)⁻¹)
+                  (pert
+                    (let __src := jet F w A (T x θ) x θ;
+                    { x := __src.x, w := __src.w, dPhi := __src.dPhi, Pb := __src.Pb, Pbx := __src.Pbx,
+                      Pbt := __src.Pbt, Mb := __src.Mb, Mbx := __src.Mbx, Mbt := __src.Mbt, Bb := __src.Bb,
+                      G1 := __src.G1, Cb := __src.Cb, A := __src.A, Ax := __src.Ax, At := __src.At, B := __src.B,
+                      Bx := __src.Bx, Bt := __src.Bt, a1 := a1, a1x := __src.a1x, a1t := __src.a1t, b1 := b1,
+                      b1x := __src.b1x, b1t := __src.b1t, a2 := __src.a2, a2x := __src.a2x, a2t := __src.a2t,
+                      b2 := __src.b2, b2x := __src.b2x, b2t := __src.b2t, be := __src.be, ga := __src.ga })
+                    (√n)⁻¹))
+              atTop (𝓝 0) ∧
+            Tendsto
+              (fun n =>
+                lin4 n x w (bg (jet F w A (T x θ) x θ) (√n)⁻¹)
+                  (pert
+                    (let __src := jet F w A (T x θ) x θ;
+                    { x := __src.x, w := __src.w, dPhi := __src.dPhi, Pb := __src.Pb, Pbx := __src.Pbx,
+                      Pbt := __src.Pbt, Mb := __src.Mb, Mbx := __src.Mbx, Mbt := __src.Mbt, Bb := __src.Bb,
+                      G1 := __src.G1, Cb := __src.Cb, A := __src.A, Ax := __src.Ax, At := __src.At, B := __src.B,
+                      Bx := __src.Bx, Bt := __src.Bt, a1 := a1, a1x := __src.a1x, a1t := __src.a1t, b1 := b1,
+                      b1x := __src.b1x, b1t := __src.b1t, a2 := __src.a2, a2x := __src.a2x, a2t := __src.a2t,
+                      b2 := __src.b2, b2x := __src.b2x, b2t := __src.b2t, be := __src.be, ga := __src.ga })
+                    (√n)⁻¹))
+              atTop (𝓝 0)) ↔
+    ∃ A0, ∀ (θ0 x : ℝ), x ∈ Ioo 0 1 → A (x, chr w θ0 x) = A0 θ0 * x
+
+F : ℝ → ℝ
+hF : Continuous F
+w : ℝ
+A : ℝ × ℝ → ℝ
+hA : ∀ x ∈ Ioo 0 1, ∀ (θ : ℝ), DifferentiableAt ℝ A (x, θ)
+T : ℝ → ℝ → FastJet
+⊢ (∀ x ∈ Ioo 0 1,
+      ∀ (θ : ℝ),
+        ∃ a1 b1,
+          Tendsto
+              (fun n =>
+                lin3 n x w (bg (jet F w A (T x θ) x θ) (√n)⁻¹)
+                  (pert
+                    (let __src := jet F w A (T x θ) x θ;
+                    { x := __src.x, w := __src.w, dPhi := __src.dPhi, Pb := __src.Pb, Pbx := __src.Pbx,
+                      Pbt := __src.Pbt, Mb := __src.Mb, Mbx := __src.Mbx, Mbt := __src.Mbt, Bb := __src.Bb,
+                      G1 := __src.G1, Cb := __src.Cb, A := __src.A, Ax := __src.Ax, At := __src.At, B := __src.B,
+                      Bx := __src.Bx, Bt := __src.Bt, a1 := a1, a1x := __src.a1x, a1t := __src.a1t, b1 := b1,
+                      b1x := __src.b1x, b1t := __src.b1t, a2 := __src.a2, a2x := __src.a2x, a2t := __src.a2t,
+                      b2 := __src.b2, b2x := __src.b2x, b2t := __src.b2t, be := __src.be, ga := __src.ga })
+                    (√n)⁻¹))
+              atTop (𝓝 0) ∧
+            Tendsto
+              (fun n =>
+                lin4 n x w (bg (jet F w A (T x θ) x θ) (√n)⁻¹)
+                  (pert
+                    (let __src := jet F w A (T x θ) x θ;
+                    { x := __src.x, w := __src.w, dPhi := __src.dPhi, Pb := __src.Pb, Pbx := __src.Pbx,
+                      Pbt := __src.Pbt, Mb := __src.Mb, Mbx := __src.Mbx, Mbt := __src.Mbt, Bb := __src.Bb,
+                      G1 := __src.G1, Cb := __src.Cb, A := __src.A, Ax := __src.Ax, At := __src.At, B := __src.B,
+                      Bx := __src.Bx, Bt := __src.Bt, a1 := a1, a1x := __src.a1x, a1t := __src.a1t, b1 := b1,
+                      b1x := __src.b1x, b1t := __src.b1t, a2 := __src.a2, a2x := __src.a2x, a2t := __src.a2t,
+                      b2 := __src.b2, b2x := __src.b2x, b2t := __src.b2t, be := __src.be, ga := __src.ga })
+                    (√n)⁻¹))
+              atTop (𝓝 0)) ↔
+    ∃ A0, ∀ (θ0 x : ℝ), x ∈ Ioo 0 1 → A (x, chr w θ0 x) = A0 θ0 * x
+scratch1135/cov/indep/MustFail1135k.lean:510:86: error: unsolved goals
+⊢ False
+scratch1135/cov/indep/MustFail1135k.lean:511:2: error: unsolved goals
+⊢ False
+DECL DSS.Proposition3.wrong_Fast_dPhi_mul 227
+DECL DSS.Proposition3.wrong_Fast_with 236
+DECL DSS.Proposition3.wrong_Phi_unique 214
+DECL DSS.Proposition3.wrong_continuousOn_kern 396
+DECL DSS.Proposition3.wrong_continuous_Q3 139
+DECL DSS.Proposition3.wrong_continuous_Q4 142
+DECL DSS.Proposition3.wrong_expand3 89
+DECL DSS.Proposition3.wrong_expand4 96
+DECL DSS.Proposition3.wrong_fast_J0 508
+DECL DSS.Proposition3.wrong_fast_jet 483
+DECL DSS.Proposition3.wrong_g_ode 420
+DECL DSS.Proposition3.wrong_g_pos 437
+DECL DSS.Proposition3.wrong_hasDerivAt_B 78
+DECL DSS.Proposition3.wrong_hasDerivAt_E3 26
+DECL DSS.Proposition3.wrong_hasDerivAt_E4 39
+DECL DSS.Proposition3.wrong_hasDerivAt_Phi 60
+DECL DSS.Proposition3.wrong_hasDerivAt_along 359
+DECL DSS.Proposition3.wrong_hasDerivAt_chr 339
+DECL DSS.Proposition3.wrong_hasDerivAt_dx 349
+DECL DSS.Proposition3.wrong_hasDerivAt_dθ 354
+DECL DSS.Proposition3.wrong_hasDerivAt_fast 70
+DECL DSS.Proposition3.wrong_hasDerivAt_int_kern 409
+DECL DSS.Proposition3.wrong_hasDerivAt_line 22
+DECL DSS.Proposition3.wrong_leading_B 192
+DECL DSS.Proposition3.wrong_leading_iff 171
+DECL DSS.Proposition3.wrong_lin3_smul 52
+DECL DSS.Proposition3.wrong_lin4_smul 56
+DECL DSS.Proposition3.wrong_ode_multiples 441
+DECL DSS.Proposition3.wrong_orders_vanish 103
+DECL DSS.Proposition3.wrong_proposition3 311
+DECL DSS.Proposition3.wrong_proposition3_full 494
+DECL DSS.Proposition3.wrong_res3_sqrt 161
+DECL DSS.Proposition3.wrong_res3_tendsto_iff 145
+DECL DSS.Proposition3.wrong_res4_sqrt 166
+DECL DSS.Proposition3.wrong_res4_tendsto_iff 151
+DECL DSS.Proposition3.wrong_solv_identity 252
+DECL DSS.Proposition3.wrong_solvable_iff 265
+DECL DSS.Proposition3.wrong_tendsto_h 157
+DECL DSS.Proposition3.wrong_transport_F 243
+DECL DSS.Proposition3.wrong_transport_iff_char 373
+DECL DSS.Proposition3.wrong_transport_iff_defect 240
+DECL DSS.Proposition3.wrong_transport_iff_formula 465

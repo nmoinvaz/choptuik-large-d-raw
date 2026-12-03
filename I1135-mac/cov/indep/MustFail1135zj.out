@@ -1,0 +1,625 @@
+scratch1135/cov/indep/MustFail1135zj.lean:23:88: error: Tactic `decide` failed for proposition
+  famNu.cover 12 (38221 / 10000) (38222 / 10000) = true
+because its `Decidable` instance
+  instDecidableEqBool (famNu.cover 12 (38221 / 10000) (38222 / 10000)) true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match famNu.cover 12 (38221 / 10000) (38222 / 10000), true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+scratch1135/cov/indep/MustFail1135zj.lean:30:2: error: `simp` made no progress
+scratch1135/cov/indep/MustFail1135zj.lean:43:2: error: `simp` made no progress
+scratch1135/cov/indep/MustFail1135zj.lean:51:8: error: unsolved goals
+case nil
+B : Box
+s u w : ℝ
+h : B.mem s u w
+⊢ 0 ≤ loB B []
+scratch1135/cov/indep/MustFail1135zj.lean:56:4: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case cons
+B : Box
+s u w : ℝ
+h : B.mem s u w
+m : Mono
+P : List Mono
+ih : ev s u w P ≤ ↑(loB B P)
+hl : ↑(B.loM m) ≤ s ^ m.2.1 * u ^ m.2.2.1 * w ^ m.2.2.2
+hh : s ^ m.2.1 * u ^ m.2.2.1 * w ^ m.2.2.2 ≤ ↑(B.hiM m)
+⊢ ↑m.1 * (s ^ m.2.1 * u ^ m.2.2.1 * w ^ m.2.2.2) + ev s u w P ≤ ↑(loB B (m :: P))
+scratch1135/cov/indep/MustFail1135zj.lean:51:21: warning: This simp argument is unused:
+  hiB
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ev]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135zj.lean:55:19: warning: This simp argument is unused:
+  hiB
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ev]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135zj.lean:67:8: error: unsolved goals
+case nil
+B : Box
+s u w : ℝ
+h : B.mem s u w
+⊢ hiB B [] ≤ 0
+scratch1135/cov/indep/MustFail1135zj.lean:72:4: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case cons
+B : Box
+s u w : ℝ
+h : B.mem s u w
+m : Mono
+P : List Mono
+ih : ↑(hiB B P) ≤ ev s u w P
+hl : ↑(B.loM m) ≤ s ^ m.2.1 * u ^ m.2.2.1 * w ^ m.2.2.2
+hh : s ^ m.2.1 * u ^ m.2.2.1 * w ^ m.2.2.2 ≤ ↑(B.hiM m)
+⊢ ↑(hiB B (m :: P)) ≤ ↑m.1 * (s ^ m.2.1 * u ^ m.2.2.1 * w ^ m.2.2.2) + ev s u w P
+scratch1135/cov/indep/MustFail1135zj.lean:67:21: warning: This simp argument is unused:
+  loB
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ev]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135zj.lean:71:19: warning: This simp argument is unused:
+  loB
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ev]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135zj.lean:82:6: error: Failed to rewrite using equation theorems for `sqB`
+scratch1135/cov/indep/MustFail1135zj.lean:89:9: error: Tactic `unfold` failed to unfold `sqLo` in
+  ↑(sqB lo hi) ≤ x ^ 2
+scratch1135/cov/indep/MustFail1135zj.lean:105:8: error: unsolved goals
+case nil
+B : Box
+s u w : ℝ
+h : B.mem s u w
+hp : posP B [] = true
+⊢ ↑(hiP B []) ≤ 1
+scratch1135/cov/indep/MustFail1135zj.lean:112:48: error: Application type mismatch: The argument
+  ih0
+has type
+  0 ≤ ↑(loP B Fs)
+but is expected to have type
+  0 ≤ ↑(hiP B Fs)
+in the application
+  mul_le_mul h1 ih1 ih0
+scratch1135/cov/indep/MustFail1135zj.lean:119:8: error: unsolved goals
+case nil
+B : Box
+s u w : ℝ
+h : B.mem s u w
+hp : posP B [] = true
+⊢ 1 ≤ ↑(loP B [])
+scratch1135/cov/indep/MustFail1135zj.lean:126:30: error: Application type mismatch: The argument
+  mul_le_mul h1 ih1 ih0 (LE.le.trans h0 h1)
+has type
+  ev s u w F * evP s u w Fs ≤ ↑(hiB B F) * ↑(loP B Fs)
+but is expected to have type
+  ev s u w F * evP s u w Fs ≤ ↑(loP B (F :: Fs))
+in the application
+  ⟨mul_nonneg h0 ih0, mul_le_mul h1 ih1 ih0 (LE.le.trans h0 h1)⟩
+scratch1135/cov/indep/MustFail1135zj.lean:119:17: warning: This simp argument is unused:
+  hiP
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [evP]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135zj.lean:125:15: warning: This simp argument is unused:
+  hiP
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [evP, Rat.cast_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135zj.lean:125:25: warning: This simp argument is unused:
+  Rat.cast_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hiP, evP]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135zj.lean:140:2: error: linarith failed to find a contradiction
+f : Fam
+B : Box
+s u w : ℝ
+h : B.mem s u w
+hle : sqB (loB B f.nR) (hiB B f.nR) + sqB (loB B f.nI) (hiB B f.nI) ≤ f.K * loP B f.Fs
+hK : 0 ≤ f.K
+hpos : posP B f.Fs = true
+hP : ↑(loP B f.Fs) ≤ evP s u w f.Fs
+hR : ev s u w f.nR ^ 2 ≤ ↑(sqB (loB B f.nR) (hiB B f.nR))
+hI : ev s u w f.nI ^ 2 ≤ ↑(sqB (loB B f.nI) (hiB B f.nI))
+hle' : ↑(sqB (loB B f.nR) (hiB B f.nR)) + ↑(sqB (loB B f.nI) (hiB B f.nI)) ≤ ↑f.K * ↑(loP B f.Fs)
+hK' : 0 ≤ ↑f.K
+a✝ : ↑f.K * evP s u w f.Fs ≤ ev s u w f.nR ^ 2 + ev s u w f.nI ^ 2
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zj.lean:155:2: error: linarith failed to find a contradiction
+f : Fam
+B : Box
+s u w : ℝ
+h : B.mem s u w
+hlt : f.K * hiP B f.Fs < sqLo (loB B f.nR) (hiB B f.nR) + sqLo (loB B f.nI) (hiB B f.nI)
+hK : 0 ≤ f.K
+hpos : posP B f.Fs = true
+hP : evP s u w f.Fs ≤ ↑(hiP B f.Fs)
+hR : ↑(sqLo (loB B f.nR) (hiB B f.nR)) ≤ ev s u w f.nR ^ 2
+hI : ↑(sqLo (loB B f.nI) (hiB B f.nI)) ≤ ev s u w f.nI ^ 2
+hlt' : ↑f.K * ↑(hiP B f.Fs) < ↑(sqLo (loB B f.nR) (hiB B f.nR)) + ↑(sqLo (loB B f.nI) (hiB B f.nI))
+hK' : 0 ≤ ↑f.K
+a✝ : ev s u w f.nR ^ 2 + ev s u w f.nI ^ 2 ≤ ↑f.K * evP s u w f.Fs + 1
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zj.lean:169:4: error: linarith failed to find a contradiction
+f : Fam
+n : ℕ
+hn : 0 < n
+w0 w1 : ℚ
+hw0 : 0 ≤ w0
+hc : f.cover n w0 w1 = true
+s u w : ℝ
+hs0 : 0 ≤ s
+hs1 : s ≤ 1
+hu0 : 0 ≤ u
+hu1 : u ≤ 1 / 2
+hw : ↑w0 ≤ w
+hw' : w ≤ ↑w1
+hn' : 0 < ↑n
+ha0 : 0 ≤ 3 * ↑n * s
+hc0 : 0 ≤ 2 * ↑n * u
+a✝ : ↑n + 1 ≤ 3 * ↑n * s
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zj.lean:193:66: error: unsolved goals
+nu : ℝ
+p : ℂ
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zj.lean:202:36: error: unsolved goals
+w nu : ℝ
+p J : ℂ
+hF : (M3 nu p).F2 nu 2 = 1 / 2
+⊢ near w nu 1 (-1) nu (-I) I p J + far w nu (-I) p I J + near w nu (-1) 1 nu I (-I) p J + far w nu I p (-I) J +
+          far w nu p (-I) I J +
+        far w nu p I (-I) J +
+      single w nu nu 1 1 (1 / 2) p J =
+    near w nu 1 (-1) nu (-I) I p J + far w nu (-I) p I J + near w nu (-1) 1 nu I (-I) p J + far w nu I p (-I) J +
+          far w nu p (-I) I J +
+        far w nu p I (-I) J +
+      single w nu nu 1 1 1 p J
+scratch1135/cov/indep/MustFail1135zj.lean:212:2: error: ring failed, ring expressions not equal
+w : ℝ
+⊢ ↑w ^ 2 * (-1 / 4) = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zj.lean:217:100: error: unsolved goals
+w nu : ℝ
+p : ℂ
+j : ℝ
+hj : 2 < j
+e0 : ↑j ≠ 0
+e1 : ↑j + 1 ≠ 0
+e2 : ↑j + -1 ≠ 0
+a : ℂ
+e3 : ↑j + a ≠ 0
+e5 : ↑j + (a - 1) ≠ 0
+e7 : ↑j + (a - 2) ≠ 0
+b : ℂ
+e4 : ↑j + b ≠ 0
+e6 : ↑j + (b - 1) ≠ 0
+e8 : ↑j + (b - 2) ≠ 0
+i : ℂ
+⊢ ⋯ + ⋯ - ⋯ * 5120 + ⋯ * b ^ 2 * 512 + p * i ^ 2 * ↑j * ↑w ^ 2 * 256 - p * i ^ 2 * ↑j ^ 2 * 3072 -
+                                                                                              p * i ^ 2 * ↑j ^ 2 * a *
+                                                                                                1024 +
+                                                                                            p * i ^ 2 * ↑j ^ 2 * a * b *
+                                                                                              2048 -
+                                                                                          p * i ^ 2 * ↑j ^ 2 * b *
+                                                                                            1024 -
+                                                                                        p * i ^ 2 * ↑j ^ 2 * b *
+                                                                                            ↑w ^ 2 *
+                                                                                          256 +
+                                                                                      p * i ^ 2 * ↑j ^ 2 * b ^ 2 *
+                                                                                        1024 +
+                                                                                    p * i ^ 2 * ↑j ^ 2 * ↑w ^ 2 * 256 -
+                                                                                  p * i ^ 2 * ↑j ^ 3 * 1536 +
+                                                                                p * i ^ 2 * ↑j ^ 3 * a * 1024 +
+                                                                              p * i ^ 2 * ↑j ^ 3 * b * 2048 -
+                                                                            p * i ^ 2 * ↑j ^ 3 * ↑w ^ 2 * 256 +
+                                                                          p * i ^ 2 * ↑j ^ 4 * 1024 +
+                                                                        p * i ^ 2 * a * 3072 -
+                                                                      p * i ^ 2 * a * b * 4608 +
+                                                                    p * i ^ 2 * a * b ^ 2 * 1536 +
+                                                                  p * i ^ 2 * b * 4608 -
+                                                                p * i ^ 2 * b ^ 2 * 1536 -
+                                                              p * ↑j * 2048 +
+                                                            p * ↑j * a * 4608 -
+                                                          p * ↑j * a * b * 7168 +
+                                                        p * ↑j * a * b ^ 2 * 2560 -
+                                                      p * ↑j * a ^ 2 * 1536 +
+                                                    p * ↑j * a ^ 2 * b * 1024 +
+                                                  p * ↑j * b * 5632 -
+                                                p * ↑j * b ^ 2 * 3584 +
+                                              p * ↑j * b ^ 3 * 512 +
+                                            p * ↑j ^ 2 * 5120 -
+                                          p * ↑j ^ 2 * a * 5120 +
+                                        p * ↑j ^ 2 * a * b * 3584 +
+                                      p * ↑j ^ 2 * a ^ 2 * 512 -
+                                    p * ↑j ^ 2 * b * 7168 +
+                                  p * ↑j ^ 2 * b ^ 2 * 2048 -
+                                p * ↑j ^ 3 * 4096 +
+                              p * ↑j ^ 3 * a * 1536 +
+                            p * ↑j ^ 3 * b * 2560 +
+                          p * ↑j ^ 4 * 1024 -
+                        p * a * 1024 +
+                      p * a * b * 2560 -
+                    p * a * b ^ 2 * 2048 +
+                  p * a * b ^ 3 * 512 +
+                p * a ^ 2 * 1024 -
+              p * a ^ 2 * b * 1536 +
+            p * a ^ 2 * b ^ 2 * 512 -
+          p * b * 1024 +
+        p * b ^ 2 * 1536 -
+      p * b ^ 3 * 512 =
+    ⋯ + ⋯ + ⋯ * 1024 - ⋯ * b * 3584 + p * i ^ 2 * ↑j * ↑w ^ 2 * 256 - p * i ^ 2 * ↑j ^ 2 * 3072 -
+                                                                                              p * i ^ 2 * ↑j ^ 2 * a *
+                                                                                                1024 +
+                                                                                            p * i ^ 2 * ↑j ^ 2 * a * b *
+                                                                                              2048 -
+                                                                                          p * i ^ 2 * ↑j ^ 2 * a *
+                                                                                              ↑w ^ 2 *
+                                                                                            256 +
+                                                                                        p * i ^ 2 * ↑j ^ 2 * a ^ 2 *
+                                                                                          1024 -
+                                                                                      p * i ^ 2 * ↑j ^ 2 * b * 1024 +
+                                                                                    p * i ^ 2 * ↑j ^ 2 * ↑w ^ 2 * 256 -
+                                                                                  p * i ^ 2 * ↑j ^ 3 * 1536 +
+                                                                                p * i ^ 2 * ↑j ^ 3 * a * 2048 +
+                                                                              p * i ^ 2 * ↑j ^ 3 * b * 1024 -
+                                                                            p * i ^ 2 * ↑j ^ 3 * ↑w ^ 2 * 256 +
+                                                                          p * i ^ 2 * ↑j ^ 4 * 1024 +
+                                                                        p * i ^ 2 * a * 4608 -
+                                                                      p * i ^ 2 * a * b * 4608 -
+                                                                    p * i ^ 2 * a ^ 2 * 1536 +
+                                                                  p * i ^ 2 * a ^ 2 * b * 1536 +
+                                                                p * i ^ 2 * b * 3072 -
+                                                              p * ↑j * 2048 +
+                                                            p * ↑j * a * 5632 -
+                                                          p * ↑j * a * b * 7168 +
+                                                        p * ↑j * a * b ^ 2 * 1024 -
+                                                      p * ↑j * a ^ 2 * 3584 +
+                                                    p * ↑j * a ^ 2 * b * 2560 +
+                                                  p * ↑j * a ^ 3 * 512 +
+                                                p * ↑j * b * 4608 -
+                                              p * ↑j * b ^ 2 * 1536 +
+                                            p * ↑j ^ 2 * 5120 -
+                                          p * ↑j ^ 2 * a * 7168 +
+                                        p * ↑j ^ 2 * a * b * 3584 +
+                                      p * ↑j ^ 2 * a ^ 2 * 2048 -
+                                    p * ↑j ^ 2 * b * 5120 +
+                                  p * ↑j ^ 2 * b ^ 2 * 512 -
+                                p * ↑j ^ 3 * 4096 +
+                              p * ↑j ^ 3 * a * 2560 +
+                            p * ↑j ^ 3 * b * 1536 +
+                          p * ↑j ^ 4 * 1024 -
+                        p * a * 1024 +
+                      p * a * b * 2560 -
+                    p * a * b ^ 2 * 1536 +
+                  p * a ^ 2 * 1536 -
+                p * a ^ 2 * b * 2048 +
+              p * a ^ 2 * b ^ 2 * 512 -
+            p * a ^ 3 * 512 +
+          p * a ^ 3 * b * 512 -
+        p * b * 1024 +
+      p * b ^ 2 * 1024
+scratch1135/cov/indep/MustFail1135zj.lean:239:2: error: ring failed, ring expressions not equal
+J nu w p : ℂ
+⊢ -(nu ^ 2 * J * I ^ 2 * p * 8) - nu ^ 2 * J * I ^ 2 * p * w ^ 2 * 4 - nu ^ 2 * J * p * 6 +
+                                                          nu ^ 2 * J ^ 2 * I ^ 2 * p * 40 +
+                                                        nu ^ 2 * J ^ 2 * p * 10 -
+                                                      nu ^ 2 * J ^ 3 * I ^ 2 * p * 16 +
+                                                    nu ^ 2 * J ^ 3 * I ^ 2 * p * w ^ 2 * 4 +
+                                                  nu ^ 2 * J ^ 3 * p * 12 -
+                                                nu ^ 2 * J ^ 4 * I ^ 2 * p * 16 -
+                                              nu ^ 2 * J ^ 4 * p * 16 +
+                                            nu ^ 3 * J * I * p * w * 10 +
+                                          nu ^ 3 * J * I ^ 3 * p * w * 38 +
+                                        nu ^ 3 * J ^ 2 * I * p * w * 18 -
+                                      nu ^ 3 * J ^ 2 * I ^ 3 * p * w * 24 +
+                                    nu ^ 3 * J ^ 2 * I ^ 3 * p * w ^ 3 * 2 -
+                                  nu ^ 3 * J ^ 3 * I * p * w * 32 -
+                                nu ^ 3 * J ^ 3 * I ^ 3 * p * w * 24 -
+                              nu ^ 3 * I * p * w * 3 -
+                            nu ^ 3 * I ^ 3 * p * w * 6 +
+                          nu ^ 4 * J * I ^ 2 * p * w ^ 2 * 9 -
+                        nu ^ 4 * J * I ^ 4 * p * w ^ 2 * 14 -
+                      nu ^ 4 * J ^ 2 * I ^ 2 * p * w ^ 2 * 24 -
+                    nu ^ 4 * J ^ 2 * I ^ 4 * p * w ^ 2 * 12 +
+                  nu ^ 4 * I ^ 2 * p * w ^ 2 * (5 / 2) +
+                nu ^ 4 * I ^ 4 * p * w ^ 2 * 9 -
+              nu ^ 5 * J * I ^ 3 * p * w ^ 3 * 8 -
+            nu ^ 5 * J * I ^ 5 * p * w ^ 3 * 2 +
+          nu ^ 5 * I ^ 3 * p * w ^ 3 * (3 / 2) -
+        nu ^ 5 * I ^ 5 * p * w ^ 3 * 3 -
+      nu ^ 6 * I ^ 4 * p * w ^ 4 =
+    0
+scratch1135/cov/indep/MustFail1135zj.lean:253:2: error: Type mismatch
+  Pab_red (↑j) (↑nu) (↑w) p
+has type
+  64 * ↑nu ^ 2 * Pab (↑j) ((1 + I * ↑nu * ↑w) / 2) ((2 + I * ↑nu * ↑w) / 2) I (↑w) p =
+    p * (PRg ↑j ↑nu ↑w + I * PIg ↑j ↑nu ↑w)
+but is expected to have type
+  64 * ↑nu ^ 2 * Pab (↑j) (al w nu) (be w nu) I (↑w) p = p * (PRg ↑j ↑nu ↑w - I * PIg ↑j ↑nu ↑w)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zj.lean:257:95: error: unsolved goals
+j nu w : ℝ
+⊢ -(↑j * ↑nu ^ 2 * 4) - ↑j * ↑nu ^ 2 * ↑w ^ 2 * 8 + ↑j * ↑nu ^ 4 * ↑w ^ 2 * 46 + ↑j ^ 2 * ↑nu ^ 2 * 60 -
+              ↑j ^ 2 * ↑nu ^ 4 * ↑w ^ 2 * 24 -
+            ↑j ^ 3 * ↑nu ^ 2 * 56 +
+          ↑j ^ 3 * ↑nu ^ 2 * ↑w ^ 2 * 8 -
+        ↑nu ^ 4 * ↑w ^ 2 * 13 +
+      ↑nu ^ 6 * ↑w ^ 4 * 2 =
+    ↑(PIg j nu w)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zj.lean:264:95: error: unsolved goals
+j nu w : ℝ
+⊢ ↑j * ↑nu ^ 3 * ↑w * 56 - ↑j * ↑nu ^ 5 * ↑w ^ 3 * 12 - ↑j ^ 2 * ↑nu ^ 3 * ↑w * 84 + ↑j ^ 2 * ↑nu ^ 3 * ↑w ^ 3 * 4 +
+          ↑j ^ 3 * ↑nu ^ 3 * ↑w * 16 -
+        ↑nu ^ 3 * ↑w * 6 +
+      ↑nu ^ 5 * ↑w ^ 3 * 9 =
+    ↑(PRg j nu w)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zj.lean:272:111: error: unsolved goals
+w nu j : ℝ
+e :
+  Qc w nu ↑j =
+    ↑(2 * nu ^ 2) *
+      ((↑(2 * j + 1) + ↑(nu * w) * I) * (↑(2 * j + 2) + ↑(nu * w) * I) * (↑(2 * j - 1) + ↑(nu * w) * I) *
+          (↑(2 * j) + ↑(nu * w) * I) *
+        (↑(2 * j - 2) + ↑(nu * w) * I))
+⊢ nu ^ 4 * j ^ 2 * 256 - nu ^ 4 * j ^ 4 * 2560 + nu ^ 4 * j ^ 6 * 8448 - nu ^ 4 * j ^ 8 * 10240 +
+                                nu ^ 4 * j ^ 10 * 4096 +
+                              nu ^ 6 * j ^ 4 * w ^ 2 * 2240 -
+                            nu ^ 6 * j ^ 6 * w ^ 2 * 5120 +
+                          nu ^ 6 * j ^ 8 * w ^ 2 * 5120 +
+                        nu ^ 6 * w ^ 2 * 64 +
+                      nu ^ 8 * j ^ 2 * w ^ 4 * 560 +
+                    nu ^ 8 * j ^ 6 * w ^ 4 * 2560 +
+                  nu ^ 8 * w ^ 4 * 160 +
+                nu ^ 10 * j ^ 2 * w ^ 6 * 320 +
+              nu ^ 10 * j ^ 4 * w ^ 6 * 640 +
+            nu ^ 10 * w ^ 6 * 132 +
+          nu ^ 12 * j ^ 2 * w ^ 8 * 80 +
+        nu ^ 12 * w ^ 8 * 40 +
+      nu ^ 14 * w ^ 10 * 4 =
+    nu ^ 2 * j ^ 2 * 256 - nu ^ 2 * j ^ 4 * 2560 + nu ^ 2 * j ^ 6 * 8448 - nu ^ 2 * j ^ 8 * 10240 +
+                                nu ^ 2 * j ^ 10 * 4096 +
+                              nu ^ 4 * j ^ 4 * w ^ 2 * 2240 -
+                            nu ^ 4 * j ^ 6 * w ^ 2 * 5120 +
+                          nu ^ 4 * j ^ 8 * w ^ 2 * 5120 +
+                        nu ^ 4 * w ^ 2 * 64 +
+                      nu ^ 6 * j ^ 2 * w ^ 4 * 560 +
+                    nu ^ 6 * j ^ 6 * w ^ 4 * 2560 +
+                  nu ^ 6 * w ^ 4 * 160 +
+                nu ^ 8 * j ^ 2 * w ^ 6 * 320 +
+              nu ^ 8 * j ^ 4 * w ^ 6 * 640 +
+            nu ^ 8 * w ^ 6 * 132 +
+          nu ^ 10 * j ^ 2 * w ^ 8 * 80 +
+        nu ^ 10 * w ^ 8 * 40 +
+      nu ^ 12 * w ^ 10 * 4
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zj.lean:286:69: error: unsolved goals
+nu j w : ℝ
+hnu : nu ≠ 0
+hj : j ≠ 0
+⊢ -(nu * j * 4) - nu * j * w ^ 2 * 8 + nu * j ^ 2 * 60 - nu * j ^ 3 * 56 + nu * j ^ 3 * w ^ 2 * 8 +
+            nu ^ 3 * j * w ^ 2 * 46 -
+          nu ^ 3 * j ^ 2 * w ^ 2 * 24 -
+        nu ^ 3 * w ^ 2 * 13 +
+      nu ^ 5 * w ^ 4 * 2 =
+    nu ^ 2 * j * w ^ 2 * 46 - nu ^ 2 * j ^ 2 * w ^ 2 * 24 - nu ^ 2 * w ^ 2 * 13 + nu ^ 4 * w ^ 4 * 2 - j * 4 -
+            j * w ^ 2 * 8 +
+          j ^ 2 * 60 -
+        j ^ 3 * 56 +
+      j ^ 3 * w ^ 2 * 8
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zj.lean:294:69: error: unsolved goals
+nu j w : ℝ
+hnu : nu ≠ 0
+hj : j ≠ 0
+⊢ -(nu * w * 6) + nu * w * j * 56 - nu * w * j ^ 2 * 84 + nu * w * j ^ 3 * 16 + nu * w ^ 3 * j ^ 2 * 4 +
+        nu ^ 3 * w ^ 3 * 9 -
+      nu ^ 3 * w ^ 3 * j * 12 =
+    nu ^ 2 * w ^ 3 * 9 - nu ^ 2 * w ^ 3 * j * 12 - w * 6 + w * j * 56 - w * j ^ 2 * 84 + w * j ^ 3 * 16 +
+      w ^ 3 * j ^ 2 * 4
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zj.lean:304:52: error: unsolved goals
+nu j w : ℝ
+hnu : nu ≠ 0
+hj : j ≠ 0
+⊢ j * nu ^ 2 * w ^ 2 * 16 + j * nu ^ 4 * w ^ 4 * 40 + j * nu ^ 6 * w ^ 6 * 33 + j * nu ^ 8 * w ^ 8 * 10 +
+                                j * nu ^ 10 * w ^ 10 +
+                              j ^ 3 * 64 +
+                            j ^ 3 * nu ^ 4 * w ^ 4 * 140 +
+                          j ^ 3 * nu ^ 6 * w ^ 6 * 80 +
+                        j ^ 3 * nu ^ 8 * w ^ 8 * 20 -
+                      j ^ 5 * 640 +
+                    j ^ 5 * nu ^ 2 * w ^ 2 * 560 +
+                  j ^ 5 * nu ^ 6 * w ^ 6 * 160 +
+                j ^ 7 * 2112 -
+              j ^ 7 * nu ^ 2 * w ^ 2 * 1280 +
+            j ^ 7 * nu ^ 4 * w ^ 4 * 640 -
+          j ^ 9 * 2560 +
+        j ^ 9 * nu ^ 2 * w ^ 2 * 1280 +
+      j ^ 11 * 1024 =
+    j ^ 2 * 64 + j ^ 2 * nu ^ 4 * w ^ 4 * 140 + j ^ 2 * nu ^ 6 * w ^ 6 * 80 + j ^ 2 * nu ^ 8 * w ^ 8 * 20 -
+                                j ^ 4 * 640 +
+                              j ^ 4 * nu ^ 2 * w ^ 2 * 560 +
+                            j ^ 4 * nu ^ 6 * w ^ 6 * 160 +
+                          j ^ 6 * 2112 -
+                        j ^ 6 * nu ^ 2 * w ^ 2 * 1280 +
+                      j ^ 6 * nu ^ 4 * w ^ 4 * 640 -
+                    j ^ 8 * 2560 +
+                  j ^ 8 * nu ^ 2 * w ^ 2 * 1280 +
+                j ^ 10 * 1024 +
+              nu ^ 2 * w ^ 2 * 16 +
+            nu ^ 4 * w ^ 4 * 40 +
+          nu ^ 6 * w ^ 6 * 33 +
+        nu ^ 8 * w ^ 8 * 10 +
+      nu ^ 10 * w ^ 10
+scratch1135/cov/indep/MustFail1135zj.lean:313:39: error: linarith failed to find a contradiction
+nu j w : ℝ
+hnu : 0 < nu
+hj : 0 < j
+h :
+  ((2 * j + 1) ^ 2 + (nu * w) ^ 2) * ((2 * j + 2) ^ 2 + (nu * w) ^ 2) * ((2 * j - 1) ^ 2 + (nu * w) ^ 2) *
+        ((2 * j) ^ 2 + (nu * w) ^ 2) *
+      ((2 * j - 2) ^ 2 + (nu * w) ^ 2) =
+    j ^ 10 * evP (1 / nu) (nu / j) w famNu.Fs
+a✝ : 2 * j - 2 ≤ 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zj.lean:335:2: error: ring failed, ring expressions not equal
+nu j w p : ℝ
+hnu : 0 < nu
+hj : 2 < j
+hj0 : 0 < j
+hQ : Cg (M3 nu ↑p) w nu id 2 ↑j * Qc w nu ↑j = ↑p * (↑(PRg j nu w) + I * ↑(PIg j nu w))
+hN :
+  ‖Cg (M3 nu ↑p) w nu id 2 ↑j‖ ^ 2 * (4 * nu ^ 4 * (j ^ 10 * evP (1 / nu) (nu / j) w famNu.Fs)) =
+    p ^ 2 *
+      ((j ^ 3 * nu ^ 3 * ev (1 / nu) (nu / j) w famNu.nR) ^ 2 + (j ^ 3 * nu ^ 3 * ev (1 / nu) (nu / j) w famNu.nI) ^ 2)
+hk : nu ^ 4 * j ^ 6 ≠ 0
+⊢ nu ^ 4 * j ^ 9 * ‖Cg (M3 nu ↑p) w nu id 2 ↑j‖ ^ 2 * evP (1 / nu) (nu / j) w famNu.Fs * 4 -
+      nu ^ 4 * j ^ 10 * ‖Cg (M3 nu ↑p) w nu id 2 ↑j‖ ^ 2 * evP (1 / nu) (nu / j) w famNu.Fs * 4 =
+    0
+scratch1135/cov/indep/MustFail1135zj.lean:341:2: error: linarith failed to find a contradiction
+a✝ : 2 * Real.pi < 38222 / 10000 * 1.64389375
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zj.lean:347:2: error: linarith failed to find a contradiction
+a✝ : 38221 / 10000 * 1.64389375 < 2 * Real.pi
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zj.lean:351:69: error: unsolved goals
+case calc.step
+nu j : ℕ
+p : ℝ
+hnu : 3 ≤ nu
+hjn : 2 * nu ≤ j
+hnu' : 3 ≤ ↑nu
+hjn' : 2 * ↑nu ≤ ↑j
+hj : 2 < ↑j
+hj0 : 0 < ↑j
+hn0 : 0 < ↑nu
+hE : 0 < evP (1 / ↑nu) (↑nu / ↑j) ω famNu.Fs
+hsq :
+  ‖Cg (M3 ↑nu ↑p) ω (↑nu) id 2 ↑↑j‖ ^ 2 * (4 * ↑j ^ 4 * evP (1 / ↑nu) (↑nu / ↑j) ω famNu.Fs) =
+    p ^ 2 * ↑nu ^ 2 * (ev (1 / ↑nu) (↑nu / ↑j) ω famNu.nR ^ 2 + ev (1 / ↑nu) (↑nu / ↑j) ω famNu.nI ^ 2)
+hcov :
+  ev (1 / ↑nu) (↑nu / ↑j) ω famNu.nR ^ 2 + ev (1 / ↑nu) (↑nu / ↑j) ω famNu.nI ^ 2 ≤
+    4 * (11028 / 10000) ^ 2 * evP (1 / ↑nu) (↑nu / ↑j) ω famNu.Fs
+hK : ↑famNu.K = 4 * (11028 / 10000) ^ 2
+hpos : 0 < 4 * ↑j ^ 4 * evP (1 / ↑nu) (↑nu / ↑j) ω famNu.Fs
+⊢ (11028 / 10000 * |p| * ↑nu / ↑j ^ 2) ^ 2 * (4 * ↑j ^ 4 * evP (1 / ↑nu) (↑nu / ↑j) ω famNu.Fs) ≤
+    (1 * |p| * ↑nu / ↑j ^ 2) ^ 2 * (4 * ↑j ^ 4 * evP (1 / ↑nu) (↑nu / ↑j) ω famNu.Fs)
+scratch1135/cov/indep/MustFail1135zj.lean:388:2: error: Type mismatch: After simplification, term
+  C_zero_nu_le nu j p hnu hjn
+ has type
+  ‖Cg (M3 ↑nu ↑p) ω (↑nu) id 2 ↑j‖ ≤ 11028 / 10000 * |p| * ↑nu / ↑j ^ 2
+but is expected to have type
+  ‖Cg (M3 ↑nu ↑p) ω (↑nu) id 2 ↑j‖ ≤ |p| * ↑nu / ↑j ^ 2
+scratch1135/cov/indep/MustFail1135zj.lean:391:57: error: Tactic `decide` failed for proposition
+  famNu.bad boxCtl = true
+because its `Decidable` instance
+  instDecidableEqBool (famNu.bad boxCtl) true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match famNu.bad boxCtl, true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+DECL DSS.Route3Sup.wrong_C_zero_nu_le 349
+DECL DSS.Route3Sup.wrong_Cg_ab 214
+DECL DSS.Route3Sup.wrong_Cg_mul 249
+DECL DSS.Route3Sup.wrong_Cg_zero_nu 198
+DECL DSS.Route3Sup.wrong_F2_zero 192
+DECL DSS.Route3Sup.wrong_Fam.bad_sound 142
+DECL DSS.Route3Sup.wrong_Fam.cover_sound 157
+DECL DSS.Route3Sup.wrong_Fam.ok_sound 128
+DECL DSS.Route3Sup.wrong_PI_scale 292
+DECL DSS.Route3Sup.wrong_PIg_cast 262
+DECL DSS.Route3Sup.wrong_PR_scale 284
+DECL DSS.Route3Sup.wrong_PRg_cast 255
+DECL DSS.Route3Sup.wrong_Pab_red 234
+DECL DSS.Route3Sup.wrong_T1_sum 208
+DECL DSS.Route3Sup.wrong_boxCtl_bad 390
+DECL DSS.Route3Sup.wrong_evP_le_hiP 114
+DECL DSS.Route3Sup.wrong_evP_pos 310
+DECL DSS.Route3Sup.wrong_ev_le_hiB 48
+DECL DSS.Route3Sup.wrong_famNu_cover 22
+DECL DSS.Route3Sup.wrong_hC_zero 384
+DECL DSS.Route3Sup.wrong_le_hiM 35
+DECL DSS.Route3Sup.wrong_loB_le_ev 64
+DECL DSS.Route3Sup.wrong_loM_le 25
+DECL DSS.Route3Sup.wrong_loP_le_evP 100
+DECL DSS.Route3Sup.wrong_norm_C_sq 321
+DECL DSS.Route3Sup.wrong_prod_scale 300
+DECL DSS.Route3Sup.wrong_sqLo_le_sq 87
+DECL DSS.Route3Sup.wrong_sq_le_sqB 80
+DECL DSS.Route3Sup.wrong_sq_norm_Qc 269
+DECL DSS.Route3Sup.wrong_ω_ge 337
+DECL DSS.Route3Sup.wrong_ω_le 343

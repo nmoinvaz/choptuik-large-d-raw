@@ -1,0 +1,37 @@
+part 1: Lean's declared theorems against the parser's
+  FAIL review/MustFail1135d.lean: Lean only [], parser only ['DSS.Proposition2.wrong_wrV_continuousAt']
+  FAIL review/MustFail1135za.lean: Lean only [], parser only ['DSS.FastEigenvaluesM.wrong_mem_Ev_neg']
+  FAIL review/MustFail1135zc.lean: Lean only [], parser only ['DSS.Route3Split.wrong_sum4_comm']
+  FAIL review/MustFail1135zg.lean: Lean only [], parser only ['DSS.FastEigenvaluesM.wrong_mem_Od_neg']
+  68 files, 2034 theorems by Lean, 2038 by the parser, 4 files differ
+part 2: each break's statement against its target's module
+  ok   DSS.Krawczyk.Review.wrong1 -> DSS.Krawczyk.M1capd_check: ratio 0.490
+  ok   DSS.Krawczyk.Review.wrong2 -> DSS.Krawczyk.M3cert_check: ratio 0.453
+  ok   DSS.Krawczyk.Review.wrong3 -> DSS.Krawczyk.M5cert_check: ratio 0.837
+  ok   DSS.Review1130.wrongA -> DSS.MomentumConstraint.formA_identity: ratio 0.993
+  ok   DSS.Review1130.wrongS -> DSS.MomentumConstraint.formS_identity: ratio 0.996
+  ok   DSS.Review1130.wrongBand -> DSS.FactoredFormS.band_det: ratio 0.895
+  FAIL DSS.Review1130.wrongCentre -> DSS.FactoredFormS.centre_rows: ratio 0.705, closest DSS.FactoredFormS.centre_rows_control at 0.946
+  FAIL DSS.Review1130.wrongRowGp -> DSS.FactoredFormS.hasDerivAt_rowGp: ratio 0.931, closest DSS.FactoredFormS.hasDerivAt_rowGp_control at 0.967
+  ok   DSS.Review1133.wrong_EN -> DSS.FactoredBand1.hasDerivAt_EN: ratio 0.941
+  ok   DSS.Review1133.wrong_ENr -> DSS.FactoredBand1.hasDerivAt_ENr: ratio 0.946
+  ok   DSS.Review1133.wrong_conj -> DSS.FactoredBand1.conj_EN: ratio 0.967
+  ok   DSS.Review1133.wrong_conjr -> DSS.FactoredBand1.conj_ENr: ratio 0.979
+  ok   DSS.Review1133.wrong_eps -> DSS.FactoredBand1.eps_part_EN: ratio 0.988
+  ok   DSS.Review1133.wrong_map_pow -> DSS.FactoredBand1.split_map: ratio 0.982
+  ok   DSS.Review1133.wrong_map_binom -> DSS.FactoredBand1.split_map: ratio 0.987
+  ok   DSS.Review1133.wrong_inv_sign -> DSS.FactoredBand1.split_inv: ratio 0.968
+  ok   DSS.Review1133.wrong_b0 -> DSS.FactoredBand1.split_b0: ratio 0.972
+  ok   DSS.Proposition3.wrong_Fast_dPhi_mul -> DSS.Proposition3.Fast.dPhi_mul: ratio 0.984
+  ok   DSS.Proposition3.wrong_Fast_with -> DSS.Proposition3.Fast.with: ratio 0.974
+  ok   DSS.FastEigenvaluesM.wrong_RealProducts_invA -> DSS.FastEigenvaluesM.RealProducts.invA: ratio 0.981
+  ok   DSS.FastEigenvaluesM.wrong_RealProducts_jac -> DSS.FastEigenvaluesM.RealProducts.jac: ratio 0.997
+  19 of 21 mapped breaks have their target as the closest statement
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1135/lean/scratch1135/cov/indep/compare.py", line 103, in <module>
+    (r0, n0), rt = best(f, d, t)
+                   ~~~~^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1135/lean/scratch1135/cov/indep/compare.py", line 82, in best
+    s = statement(f, lean[f][d])
+                     ~~~~~~~^^^
+KeyError: 'DSS.Proposition2.wrong_wrV_continuousAt'

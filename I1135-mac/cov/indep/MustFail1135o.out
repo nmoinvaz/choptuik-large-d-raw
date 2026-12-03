@@ -1,0 +1,729 @@
+scratch1135/cov/indep/MustFail1135o.lean:23:66: error: unsolved goals
+r φ : ℝ
+⊢ r * Real.cos φ = r * Real.sin φ
+scratch1135/cov/indep/MustFail1135o.lean:27:66: error: unsolved goals
+r φ : ℝ
+⊢ r * Real.sin φ = r * Real.cos φ
+scratch1135/cov/indep/MustFail1135o.lean:32:67: error: Application type mismatch: The argument
+  hr
+has type
+  r ≤ 0
+but is expected to have type
+  0 ≤ r
+in the application
+  Complex.norm_of_nonneg hr
+scratch1135/cov/indep/MustFail1135o.lean:37:56: error: Application type mismatch: The argument
+  h2
+has type
+  φ ≤ 2 * Real.pi
+but is expected to have type
+  φ ≤ Real.pi
+in the application
+  ⟨h1, h2⟩
+scratch1135/cov/indep/MustFail1135o.lean:36:25: error: unsolved goals
+r : ℝ
+hr : 0 < r
+φ : ℝ
+h1 : -Real.pi < φ
+h2 : φ ≤ 2 * Real.pi
+⊢ (↑r * (cos ↑φ + sin ↑φ * I)).arg = φ
+scratch1135/cov/indep/MustFail1135o.lean:40:64: error: Type mismatch
+  norm_mul_exp_arg_mul_I x
+has type
+  ↑‖x‖ * cexp (↑x.arg * I) = x
+but is expected to have type
+  pol ‖x‖ (2 * x.arg) = x
+scratch1135/cov/indep/MustFail1135o.lean:47:2: error: ring failed, ring expressions not equal
+r φ : ℝ
+⊢ -1 + (1 + pol r φ * pol r φ).re ^ 2 + (1 + pol r φ * pol r φ).im ^ 2 + r ^ 2 * Real.cos φ ^ 2 * 2 -
+            r ^ 2 * Real.sin φ ^ 2 * 2 -
+          r ^ 4 * Real.cos φ ^ 2 * Real.sin φ ^ 2 * 2 -
+        r ^ 4 * Real.cos φ ^ 4 -
+      r ^ 4 * Real.sin φ ^ 4 =
+    0
+scratch1135/cov/indep/MustFail1135o.lean:45:13: warning: This simp argument is unused:
+  sub_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_im, one_re, one_im, pow_two, mul_re, mul_im, pol_re, pol_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135o.lean:45:21: warning: This simp argument is unused:
+  sub_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_re, one_re, one_im, pow_two, mul_re, mul_im, pol_re, pol_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135o.lean:45:29: warning: This simp argument is unused:
+  one_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_re, sub_im, one_im, pow_two, mul_re, mul_im, pol_re, pol_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135o.lean:45:37: warning: This simp argument is unused:
+  one_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_re, sub_im, one_re, pow_two, mul_re, mul_im, pol_re, pol_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135o.lean:45:54: warning: This simp argument is unused:
+  mul_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_re, sub_im, one_re, one_im, pow_two, mul_im, pol_re, pol_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135o.lean:45:62: warning: This simp argument is unused:
+  mul_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_re, sub_im, one_re, one_im, pow_two, mul_re, pol_re, pol_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135o.lean:45:70: warning: This simp argument is unused:
+  pol_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_re, sub_im, one_re, one_im, pow_two, mul_re, mul_im, pol_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135o.lean:45:78: warning: This simp argument is unused:
+  pol_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_re, sub_im, one_re, one_im, pow_two, mul_re, mul_im, pol_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135o.lean:50:87: error: unsolved goals
+z : ℂ
+⊢ Real.log ‖1 - z ^ 2‖ / 2 = Real.log ‖1 - z ^ 2‖ / 4
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135o.lean:54:92: error: unsolved goals
+r : ℝ
+hr : 0 ≤ r
+φ : ℝ
+⊢ Real.log r + Real.log ‖1 - pol r φ ^ 2‖ * (-1 / 2) = Real.log r + Real.log ‖1 - pol r (φ * 2) ^ 2‖ * (-1 / 2)
+scratch1135/cov/indep/MustFail1135o.lean:62:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Phi ?z).re
+in the target expression
+  (Phi ((starRingEnd ℂ) z)).im = (Phi z).im
+
+z : ℂ
+e : 1 - (starRingEnd ℂ) z ^ 2 = (starRingEnd ℂ) (1 - z ^ 2)
+⊢ (Phi ((starRingEnd ℂ) z)).im = (Phi z).im
+scratch1135/cov/indep/MustFail1135o.lean:72:17: error: ring failed, ring expressions not equal
+r φ : ℝ
+h1 : pol r φ ≠ 1
+h2 : pol r φ ≠ 2
+e : 1 - pol r φ ^ 2 = (1 - pol r φ) * (1 + pol r φ)
+h : 1 + pol r φ = 0
+⊢ -3 = 0
+scratch1135/cov/indep/MustFail1135o.lean:78:52: error: Application type mismatch: The argument
+  hc
+has type
+  Real.cos (2 * φ) ≤ 1
+but is expected to have type
+  ?m.33 ≤ 0
+in the application
+  neg_nonneg.mpr hc
+scratch1135/cov/indep/MustFail1135o.lean:84:33: error: Application type mismatch: The argument
+  hc
+has type
+  Real.cos (2 * α) ≤ 1
+but is expected to have type
+  Real.cos (2 * ?m.32) ≤ 0
+in the application
+  one_le_Q hc
+scratch1135/cov/indep/MustFail1135o.lean:110:2: error: linarith failed to find a contradiction
+r ψ₁ ψ₂ : ℝ
+h0 : 0 ≤ ψ₂
+h21 : ψ₂ ≤ ψ₁
+h1 : ψ₁ ≤ Real.pi / 2
+hQ : 0 < Q r ψ₂
+hc : Real.cos (2 * ψ₁) ≤ Real.cos (2 * ψ₂)
+hle : Q r ψ₂ ≤ Q r ψ₁
+h : Real.log (Q r ψ₂) ≤ Real.log (Q r ψ₁)
+a✝ : Real.log r - Real.log (Q r ψ₁) / 4 < Real.log r - Real.log (Q r ψ₂) / 4
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135o.lean:114:16: error: linarith failed to find a contradiction
+κ : ℝ
+hκ : κ ∈ Ioo 0 (Real.pi / 4)
+a✝ : Real.pi / 4 + κ / 2 ≤ Real.pi / 3
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135o.lean:118:16: error: linarith failed to find a contradiction
+κ : ℝ
+hκ : κ ∈ Ioo 0 (Real.pi / 4)
+a✝ : Real.pi / 3 ≤ Real.pi / 4 + κ / 2
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135o.lean:123:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 * alpha κ
+in the target expression
+  Real.cos (alpha κ) < 0
+
+κ : ℝ
+hκ : κ ∈ Ioo 0 (Real.pi / 4)
+e : 2 * alpha κ = κ + Real.pi / 2
+⊢ Real.cos (alpha κ) < 0
+scratch1135/cov/indep/MustFail1135o.lean:130:2: error: linarith failed to find a contradiction
+κ : ℝ
+hκ : κ ∈ Ioo 0 (Real.pi / 4)
+h : Real.cos (alpha κ) ^ 2 - Real.sin (alpha κ) ^ 2 < 0
+a✝ : Real.cos (alpha κ) ^ 2 ≤ 1 / 2
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135o.lean:136:2: error: ring failed, ring expressions not equal
+r φ : ℝ
+⊢ -(r * Real.cos φ * 4) = 0
+scratch1135/cov/indep/MustFail1135o.lean:143:2: error: linarith failed to find a contradiction
+κ δ R : ℝ
+hδ : 0 ≤ δ
+hx : 1 ∈ Sig κ δ R
+this : δ / 2 ≤ 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135o.lean:151:21: error: Application type mismatch: The argument
+  hκ
+has type
+  κ ∈ Ioo 0 (2 * Real.pi)
+but is expected to have type
+  ?m.48 ∈ Ioo 0 (Real.pi / 4)
+in the application
+  alpha_lt hκ
+scratch1135/cov/indep/MustFail1135o.lean:155:2: error: Type mismatch
+  norm_pos_iff.mp hx.left
+has type
+  x ≠ 0
+but is expected to have type
+  x ≠ 1
+scratch1135/cov/indep/MustFail1135o.lean:160:20: error: Application type mismatch: The argument
+  hδ
+has type
+  0 ≤ δ
+but is expected to have type
+  0 < δ
+in the application
+  @Sig_ne_one κ δ R hδ
+scratch1135/cov/indep/MustFail1135o.lean:175:2: error: linarith failed to find a contradiction
+κ δ R : ℝ
+hκ : κ ∈ Ioo 0 (Real.pi / 4)
+hδ : δ ∈ Ioo 0 4
+x : ℂ
+hx : x ∈ Sig κ δ R
+t : ℝ
+h0 : 0 < t
+h1 : t ≤ ‖x‖
+hα1 : Real.pi / 4 < alpha κ
+hα2 : alpha κ < Real.pi / 2
+harg : (pol t (alpha κ)).arg = alpha κ
+hs : 1 / 2 < Real.sin (alpha κ) ^ 2
+hq : 1 / 2 < ‖pol t (alpha κ) - 1‖ ^ 2
+a✝ : ‖pol t (alpha κ) - 1‖ < δ / 2
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135o.lean:186:42: error: Type mismatch
+  h1
+has type
+  ψ ≤ Real.pi
+but is expected to have type
+  ψ ≤ alpha κ
+scratch1135/cov/indep/MustFail1135o.lean:197:62: error: unsolved goals
+κ : ℝ
+x : ℂ
+⊢ 0 = x
+scratch1135/cov/indep/MustFail1135o.lean:202:15: error: Tactic `unfold` failed to unfold `plen` in
+  (if ‖x‖ ≤ ‖x‖ then pol ‖x‖ (alpha κ) else pol ‖x‖ (alpha κ - (‖x‖ - ‖x‖))) = x
+scratch1135/cov/indep/MustFail1135o.lean:215:42: error: `fun_prop` was unable to prove `Continuous fun τ =>
+  Real.arcsin
+    ((if τ ≤ ‖x‖ then ↑τ * cexp (↑(alpha κ) * I) else ↑‖x‖ * cexp (↑(alpha κ - (τ - ‖x‖)) * I)).im /
+      ‖if τ ≤ ‖x‖ then ↑τ * cexp (↑(alpha κ) * I) else ↑‖x‖ * cexp (↑(alpha κ - (τ - ‖x‖)) * I)‖)`
+
+Issues:
+  Failed to prove necessary assumption `∀ (x : ℝ × ℝ), x.2 ≠ 0` when applying theorem `Continuous.div₀`.
+  No theorems found for `ite` in order to prove `Continuous fun x_1 => if x_1 ≤ ‖x‖ then ↑x_1 * cexp (↑(alpha κ) * I) else ↑‖x‖ * cexp (↑(alpha κ - (x_1 - ‖x‖)) * I)`
+scratch1135/cov/indep/MustFail1135o.lean:215:68: error: `fun_prop` was unable to prove `Continuous fun τ =>
+  if 0 ≤ (if τ ≤ ‖x‖ then ↑τ * cexp (↑(alpha κ) * I) else ↑‖x‖ * cexp (↑(alpha κ - (τ - ‖x‖)) * I)).im then
+    Real.arcsin
+        ((-if τ ≤ ‖x‖ then ↑τ * cexp (↑(alpha κ) * I) else ↑‖x‖ * cexp (↑(alpha κ - (τ - ‖x‖)) * I)).im /
+          ‖if τ ≤ ‖x‖ then ↑τ * cexp (↑(alpha κ) * I) else ↑‖x‖ * cexp (↑(alpha κ - (τ - ‖x‖)) * I)‖) +
+      Real.pi
+  else
+    Real.arcsin
+        ((-if τ ≤ ‖x‖ then ↑τ * cexp (↑(alpha κ) * I) else ↑‖x‖ * cexp (↑(alpha κ - (τ - ‖x‖)) * I)).im /
+          ‖if τ ≤ ‖x‖ then ↑τ * cexp (↑(alpha κ) * I) else ↑‖x‖ * cexp (↑(alpha κ - (τ - ‖x‖)) * I)‖) -
+      Real.pi`
+
+Issues:
+  No theorems found for `ite` in order to prove `Continuous fun τ =>
+  if 0 ≤ (if τ ≤ ‖x‖ then ↑τ * cexp (↑(alpha κ) * I) else ↑‖x‖ * cexp (↑(alpha κ - (τ - ‖x‖)) * I)).im then
+    Real.arcsin
+        ((-if τ ≤ ‖x‖ then ↑τ * cexp (↑(alpha κ) * I) else ↑‖x‖ * cexp (↑(alpha κ - (τ - ‖x‖)) * I)).im /
+          ‖if τ ≤ ‖x‖ then ↑τ * cexp (↑(alpha κ) * I) else ↑‖x‖ * cexp (↑(alpha κ - (τ - ‖x‖)) * I)‖) +
+      Real.pi
+  else
+    Real.arcsin
+        ((-if τ ≤ ‖x‖ then ↑τ * cexp (↑(alpha κ) * I) else ↑‖x‖ * cexp (↑(alpha κ - (τ - ‖x‖)) * I)).im /
+          ‖if τ ≤ ‖x‖ then ↑τ * cexp (↑(alpha κ) * I) else ↑‖x‖ * cexp (↑(alpha κ - (τ - ‖x‖)) * I)‖) -
+      Real.pi`
+scratch1135/cov/indep/MustFail1135o.lean:224:27: error: Application type mismatch: The argument
+  h0
+has type
+  0 ≤ τ
+but is expected to have type
+  0 < τ
+in the application
+  ray_mem hκ hδ hx h0
+scratch1135/cov/indep/MustFail1135o.lean:238:70: error(lean.invalidField): Invalid field `le`: The environment does not contain `Real.le.le`, so it is not possible to project the field `le` from an expression
+  ha.left
+of type `Real.le✝ 0 a`
+scratch1135/cov/indep/MustFail1135o.lean:248:43: error(lean.invalidField): Invalid field `le`: The environment does not contain `Real.le.le`, so it is not possible to project the field `le` from an expression
+  ha.left
+of type `Real.le✝ 0 a`
+scratch1135/cov/indep/MustFail1135o.lean:262:24: error(lean.invalidField): Invalid field `le`: The environment does not contain `Real.le.le`, so it is not possible to project the field `le` from an expression
+  ha.left
+of type `Real.le✝ 0 a`
+scratch1135/cov/indep/MustFail1135o.lean:265:24: error(lean.invalidField): Invalid field `le`: The environment does not contain `Real.le.le`, so it is not possible to project the field `le` from an expression
+  ha.left
+of type `Real.le✝ 0 a`
+scratch1135/cov/indep/MustFail1135o.lean:266:24: error(lean.invalidField): Invalid field `le`: The environment does not contain `Real.le.le`, so it is not possible to project the field `le` from an expression
+  ha.left
+of type `Real.le✝ 0 a`
+scratch1135/cov/indep/MustFail1135o.lean:279:2: error: linarith failed to find a contradiction
+κ δ R n : ℝ
+hκ : κ ∈ Ioo 0 (Real.pi / 4)
+hδ : δ ∈ Ioo 0 (1 / 4)
+x : ℂ
+hx : x ∈ Sig κ δ R
+hn : n ≤ 0
+τ : ℝ
+hτ : τ ∈ Ioc 0 (plen κ x)
+hL : plen κ x ∈ Ioc 0 (plen κ x)
+h : (Phi (Ppath κ x τ)).re ≤ (Phi x).re
+a✝ : 0 < -(n * ((Phi x).re - (Phi (Ppath κ x τ)).re))
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135o.lean:288:2: error: linarith failed to find a contradiction
+κ δ R n : ℝ
+x : ℂ
+hx : x ∈ Sig κ δ R
+hn : n ≤ 0
+τ : ℝ
+hτ : τ ∈ Ioc 0 (plen κ x)
+hL : plen κ x ∈ Ioc 0 (plen κ x)
+h : (log (Ppath κ x τ)).re ≤ (log x).re
+a✝ : 0 < -(n * ((log x).re - (log (Ppath κ x τ)).re))
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135o.lean:291:83: error: unsolved goals
+u : ℂ
+⊢ 1 - u.re * 2 + u.re ^ 2 + u.im ^ 2 = 1 + u.re * 2 + u.re ^ 2 + u.im ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135o.lean:297:71: error: unsolved goals
+z : ℂ
+hz : z ≠ 0
+h1 : 1 - z ^ 2 ≠ 0
+⊢ Real.log ‖z‖ + Real.log ‖1 - z ^ 2‖ * (-1 / 2) = Real.log ‖z‖ * 2 - Real.log ‖1 - z ^ 2‖
+scratch1135/cov/indep/MustFail1135o.lean:316:6: error: linarith failed to find a contradiction
+case mp.inr.inl.h1
+z : ℂ
+hz : z ≠ 0
+h1 : 1 - z ^ 2 ≠ 0
+ha : 0 < normSq (z ^ 2)
+hb : 0 < normSq (1 - z ^ 2)
+h : Real.log (normSq (z ^ 2) / normSq (1 - z ^ 2)) / 4 = 0
+hq : Real.log (normSq (z ^ 2) / normSq (1 - z ^ 2)) = 0
+h0 : normSq (z ^ 2) = normSq (z ^ 2) + 1 - 2 * (z ^ 2).re
+a✝ : (z ^ 2).re < 1
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135o.lean:321:6: error: linarith failed to find a contradiction
+case h2
+z : ℂ
+hz : z ≠ 0
+h1 : 1 - z ^ 2 ≠ 0
+ha : 0 < normSq (z ^ 2)
+hb : 0 < normSq (1 - z ^ 2)
+h : (z ^ 2).re = 1
+a✝ : normSq (z ^ 2) + 1 - 2 * (z ^ 2).re < normSq (z ^ 2)
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135o.lean:336:21: error: linarith failed to find a contradiction
+z : ℂ
+hz : z ≠ 0
+h1 : 1 - z ^ 2 ≠ 0
+ha : 0 < normSq (z ^ 2)
+hb : 0 < normSq (1 - z ^ 2)
+h : (z ^ 2).re < 1
+a✝ : normSq (z ^ 2) + 1 - 2 * (z ^ 2).re ≤ normSq (z ^ 2)
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135o.lean:340:39: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Real.cos (2 * ?x)
+in the target expression
+  r * Real.cos φ * (r * Real.cos φ) - r * Real.sin φ * (r * Real.sin φ) = r ^ 2 * Real.cos φ
+
+r φ : ℝ
+⊢ r * Real.cos φ * (r * Real.cos φ) - r * Real.sin φ * (r * Real.sin φ) = r ^ 2 * Real.cos φ
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135o.lean:362:2: error: unsolved goals
+case mp
+r φ : ℝ
+hr : 0 < r
+h0 : 0 ≤ φ
+h1 : φ ≤ Real.pi / 2
+hne : pol r φ ≠ 1
+hz : pol r φ ≠ 0
+hm : pol r φ ≠ -1
+h1z : 1 - pol r φ ^ 2 ≠ 0
+hr2 : 0 < r ^ 2
+h : r ^ 2 * Real.cos (2 * φ) = 1 / 2
+hc : Real.cos (2 * φ) = 1 / (2 * r ^ 2)
+hle : 1 ≤ 2 * r ^ 2
+⊢ φ = φ * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135o.lean:372:54: error: unsolved goals
+r φ : ℝ
+hr : 0 < r
+h0 : 0 ≤ φ
+h1 : φ ≤ Real.pi / 2
+hne : pol r φ ≠ 1
+hz : pol r φ ≠ 0
+hm : pol r φ ≠ -1
+h1z : 1 - pol r φ ^ 2 ≠ 0
+hr2 : 0 < r ^ 2
+hle : 1 ≤ 2 * r ^ 2
+he : φ = 2 * curve r
+hy0 : 0 < 1 / (2 * r ^ 2)
+hy1 : 1 / (2 * r ^ 2) ≤ 1
+⊢ Real.arccos (r⁻¹ ^ 2 * (1 / 2)) * 2 = Real.arccos (r⁻¹ ^ 2 * (1 / 2))
+scratch1135/cov/indep/MustFail1135o.lean:382:2: error: Tactic `assumption` failed
+
+κ δ R : ℝ
+hκ : κ ∈ Ioo 0 (Real.pi / 4)
+hδ : 0 < δ
+x : ℂ
+hx : x ∈ Sig κ δ R
+hne : x ≠ 1
+h : (Phi x).re = 0 ↔ 1 ≤ 2 * ‖x‖ ^ 2 ∧ x.arg = curve ‖x‖
+⊢ (Phi x).re = 0 ↔ 1 ≤ ‖x‖ ^ 2 ∧ x.arg = curve ‖x‖
+scratch1135/cov/indep/MustFail1135o.lean:388:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 * (1 / √2) ^ 2
+in the target expression
+  Real.arccos (1 / (2 * 1 ^ 2)) / 2 = 0
+
+h : 2 * (1 / √2) ^ 2 = 1
+⊢ Real.arccos (1 / (2 * 1 ^ 2)) / 2 = 0
+scratch1135/cov/indep/MustFail1135o.lean:392:16: error: linarith failed to find a contradiction
+r : ℝ
+a✝ : Real.arccos (1 / (2 * r ^ 2)) / 2 ≤ 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135o.lean:398:16: error: linarith failed to find a contradiction
+r : ℝ
+hr : 0 < r
+this : Real.arccos (1 / (2 * r ^ 2)) < Real.pi / 2
+a✝ : Real.pi / 6 ≤ Real.arccos (1 / (2 * r ^ 2)) / 2
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135o.lean:403:30: error: Application type mismatch: The argument
+  hr
+has type
+  1 / 2 ≤ r
+but is expected to have type
+  1 / √2 ≤ ?m.53
+in the application
+  pow_le_pow_left₀ h0 hr
+scratch1135/cov/indep/MustFail1135o.lean:410:24: error: Application type mismatch: The argument
+  ha
+has type
+  a ∈ Ici (1 / 2)
+but is expected to have type
+  1 / √2 ≤ ?m.27
+in the application
+  two_sq_ge ha
+scratch1135/cov/indep/MustFail1135o.lean:426:26: error: Type mismatch
+  hr
+has type
+  r ∈ Ici 0
+but is expected to have type
+  0 < r
+scratch1135/cov/indep/MustFail1135o.lean:434:2: error: Type mismatch
+  this
+has type
+  Tendsto (fun a => (Real.arccos ∘ fun r => 1 / (2 * r ^ 2)) a / 2) atTop (𝓝 (Real.pi / 4))
+but is expected to have type
+  Tendsto curve atTop (𝓝 (Real.pi / 2))
+scratch1135/cov/indep/MustFail1135o.lean:443:2: error: linarith failed to find a contradiction
+z : ℂ
+h : z.re * z.re - z.im * z.im = 1 / 2
+hX : 0 ≤ z.re
+h7 : 7 / 10 ≤ z.re
+a✝ : (z.re - 1) * (z.re - 1) + (z.im - 0) * (z.im - 0) < 1 / 10
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135o.lean:457:90: error: Application type mismatch: The argument
+  h1
+has type
+  1 / 2 ≤ r
+but is expected to have type
+  1 / √2 ≤ r
+in the application
+  two_sq_ge h1
+scratch1135/cov/indep/MustFail1135o.lean:471:19: error: Application type mismatch: The argument
+  h1
+has type
+  1 / 2 ≤ r
+but is expected to have type
+  1 / √2 ≤ r
+in the application
+  two_sq_ge h1
+scratch1135/cov/indep/MustFail1135o.lean:475:23: error: Application type mismatch: The argument
+  two_sq_ge
+has type
+  1 / √2 ≤ ?m.42 → 1 ≤ 2 * ?m.42 ^ 2
+but is expected to have type
+  1 / 2 ≤ r → 1 ≤ 2 * r ^ 2
+in the application
+  { mp := fun h => ?m.40, mpr := two_sq_ge }
+scratch1135/cov/indep/MustFail1135o.lean:489:4: error: Type mismatch
+  Eq.symm (pol_norm_arg x)
+has type
+  x = pol ‖x‖ x.arg
+but is expected to have type
+  x = pol ‖x‖ (2 * x.arg)
+scratch1135/cov/indep/MustFail1135o.lean:494:25: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.158 = ?m.158
+but is expected to have type
+  2 * curve r = curve r
+in the application
+  ⟨two_sq_ge hr, rfl⟩
+scratch1135/cov/indep/MustFail1135o.lean:500:69: error: Application type mismatch: The argument
+  hκ
+has type
+  κ ∈ Ioo 0 (2 * Real.pi)
+but is expected to have type
+  κ ∈ Ioo 0 (Real.pi / 4)
+in the application
+  alpha_lt hκ
+scratch1135/cov/indep/MustFail1135o.lean:506:69: error: unsolved goals
+z : ℂ
+⊢ -((1 - (z ^ 2)⁻¹).arg / 2) = (1 - (z ^ 2)⁻¹).arg / 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135o.lean:510:83: error: unsolved goals
+z : ℂ
+hz : z ∈ Qup
+⊢ wC z = wC z + ↑Real.pi * I
+scratch1135/cov/indep/MustFail1135o.lean:515:33: error: linarith failed to find a contradiction
+X : ℝ
+h0 : 0 < X
+h1 : X < 2
+a✝ : 1 - X ^ 2 ≤ 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135o.lean:524:20: error: Application type mismatch: The argument
+  h1
+has type
+  X < 2
+but is expected to have type
+  X < 1
+in the application
+  Phi_real h0 h1
+scratch1135/cov/indep/MustFail1135o.lean:529:20: error: Application type mismatch: The argument
+  h1
+has type
+  X < 2
+but is expected to have type
+  X < 1
+in the application
+  Phi_real h0 h1
+scratch1135/cov/indep/MustFail1135o.lean:538:2: error: Type mismatch
+  h
+has type
+  Tendsto (fun x => Phi x - ↑Real.pi / 2 * I) (𝓝[Qup] ↑x) (𝓝 (wC ↑x))
+but is expected to have type
+  Tendsto (fun z => Phi z - ↑Real.pi / 2 * I) (𝓝[Qup] ↑x) (𝓝 (wC ↑x + ↑Real.pi * I))
+scratch1135/cov/indep/MustFail1135o.lean:565:25: error: Application type mismatch: The argument
+  hδ
+has type
+  0 ≤ δ
+but is expected to have type
+  0 < δ
+in the application
+  @Sig_ne_one κ δ R hδ
+scratch1135/cov/indep/MustFail1135o.lean:576:55: error: linarith failed to find a contradiction
+X : ℝ
+hX : 0 < X
+a✝ : X ^ 2 ≤ 1
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135o.lean:601:11: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does not have explicit fields, but 2 were provided
+scratch1135/cov/indep/MustFail1135o.lean:602:4: error: No goals to be solved
+scratch1135/cov/indep/MustFail1135o.lean:608:11: error: Tactic `cases` failed with a nested error:
+Dependent elimination failed: Failed to solve equation
+  Real.zero✝ = x.2
+at case `Eq.refl`
+scratch1135/cov/indep/MustFail1135o.lean:614:65: error: Application type mismatch: The argument
+  hX
+has type
+  0 < X
+but is expected to have type
+  1 < X
+in the application
+  w_pos hX
+scratch1135/cov/indep/MustFail1135o.lean:614:48: error: Type mismatch
+  hX
+has type
+  0 < X
+but is expected to have type
+  1 < X
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135o.lean:617:58: error: unsolved goals
+e : 1 - (I ^ 2)⁻¹ = ↑2
+⊢ ↑(Real.log 2) * (-1 / 2) = ↑(Real.log 2) * (1 / 2)
+scratch1135/cov/indep/MustFail1135o.lean:626:57: error(lean.invalidField): Invalid field `le`: The environment does not contain `Real.le.le`, so it is not possible to project the field `le` from an expression
+  h0
+of type `Real.le✝ 0 X`
+scratch1135/cov/indep/MustFail1135o.lean:627:57: error: Application type mismatch: The argument
+  h0
+has type
+  0 ≤ X
+but is expected to have type
+  0 < X
+in the application
+  abs_of_pos h0
+scratch1135/cov/indep/MustFail1135o.lean:628:51: error: Application type mismatch: The argument
+  h0
+has type
+  0 ≤ X
+but is expected to have type
+  0 < X
+in the application
+  abs_of_pos h0
+scratch1135/cov/indep/MustFail1135o.lean:634:64: error: unsolved goals
+r ψ : ℝ
+⊢ ↑r ^ 2 * cexp (↑ψ * I * 2) = ↑r ^ 2 * cexp (↑ψ * I)
+scratch1135/cov/indep/MustFail1135o.lean:647:64: error: linarith failed to find a contradiction
+κ δ R r ψ n : ℝ
+hκ : κ ∈ Ioo 0 (Real.pi / 4)
+hδ : δ ∈ Ioo 0 (1 / 4)
+hr : 0 < r
+hR : r ≤ R
+hψ : ψ ∈ Ioc (Real.pi / 4) (Real.pi / 2)
+hn : 0 < n
+hα : alpha κ < Real.pi / 2
+this : ψ ≤ Real.pi / 2
+a✝ : Real.pi / 2 + κ < 2 * ψ
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135o.lean:658:62: error: Type mismatch
+  hψ.right
+has type
+  ψ ≤ Real.pi / 2
+but is expected to have type
+  ψ ≤ alpha κ
+DECL DSS.LemmaB8.wrong_Ppath_continuous 212
+DECL DSS.LemmaB8.wrong_Ppath_end 200
+DECL DSS.LemmaB8.wrong_Ppath_mem 219
+DECL DSS.LemmaB8.wrong_Ppath_zero 196
+DECL DSS.LemmaB8.wrong_Q_eq 42
+DECL DSS.LemmaB8.wrong_Q_pos 64
+DECL DSS.LemmaB8.wrong_Q_pos_of_mem 157
+DECL DSS.LemmaB8.wrong_Sig_ne_neg_one 145
+DECL DSS.LemmaB8.wrong_Sig_ne_one 138
+DECL DSS.LemmaB8.wrong_Sig_ne_zero 153
+DECL DSS.LemmaB8.wrong_alpha_gt 112
+DECL DSS.LemmaB8.wrong_alpha_lt 116
+DECL DSS.LemmaB8.wrong_antiStokes_Sig 376
+DECL DSS.LemmaB8.wrong_antiStokes_polar 343
+DECL DSS.LemmaB8.wrong_arc_anti 100
+DECL DSS.LemmaB8.wrong_arc_mem 177
+DECL DSS.LemmaB8.wrong_arg_pol 34
+DECL DSS.LemmaB8.wrong_bkernel_le_one 281
+DECL DSS.LemmaB8.wrong_chi_continuousOn 540
+DECL DSS.LemmaB8.wrong_chi_edge 533
+DECL DSS.LemmaB8.wrong_chi_seg 513
+DECL DSS.LemmaB8.wrong_chi_upper 509
+DECL DSS.LemmaB8.wrong_cos_two_alpha 120
+DECL DSS.LemmaB8.wrong_curve_continuousOn 421
+DECL DSS.LemmaB8.wrong_curve_lt 394
+DECL DSS.LemmaB8.wrong_curve_mem 445
+DECL DSS.LemmaB8.wrong_curve_nonneg 390
+DECL DSS.LemmaB8.wrong_curve_start 384
+DECL DSS.LemmaB8.wrong_curve_strictMonoOn 407
+DECL DSS.LemmaB8.wrong_curve_tendsto 428
+DECL DSS.LemmaB8.wrong_im_wC 505
+DECL DSS.LemmaB8.wrong_kernel_le_one 270
+DECL DSS.LemmaB8.wrong_lemmaB81 228
+DECL DSS.LemmaB8.wrong_lemmaB81_log 253
+DECL DSS.LemmaB8.wrong_lemmaB82_antiStokes 481
+DECL DSS.LemmaB8.wrong_lemmaB82_stokes 581
+DECL DSS.LemmaB8.wrong_lemmaB82_stokes_pos 612
+DECL DSS.LemmaB8.wrong_normSq_one_sub 290
+DECL DSS.LemmaB8.wrong_norm_pol 30
+DECL DSS.LemmaB8.wrong_norm_pol_sub_one_sq 132
+DECL DSS.LemmaB8.wrong_norm_sub_one_sq_of_re 436
+DECL DSS.LemmaB8.wrong_one_le_Q 75
+DECL DSS.LemmaB8.wrong_one_le_two_sq_iff 473
+DECL DSS.LemmaB8.wrong_pol_im 26
+DECL DSS.LemmaB8.wrong_pol_norm_arg 39
+DECL DSS.LemmaB8.wrong_pol_re 22
+DECL DSS.LemmaB8.wrong_pol_sq 633
+DECL DSS.LemmaB8.wrong_ray_mem 162
+DECL DSS.LemmaB8.wrong_ray_mono 80
+DECL DSS.LemmaB8.wrong_re_Phi 49
+DECL DSS.LemmaB8.wrong_re_Phi_conj 59
+DECL DSS.LemmaB8.wrong_re_Phi_eq_zero_iff 304
+DECL DSS.LemmaB8.wrong_re_Phi_log_ratio 295
+DECL DSS.LemmaB8.wrong_re_Phi_neg_iff 324
+DECL DSS.LemmaB8.wrong_re_Phi_pol 53
+DECL DSS.LemmaB8.wrong_re_pos_of_Sig 496
+DECL DSS.LemmaB8.wrong_re_sq_pol 338
+DECL DSS.LemmaB8.wrong_real_mem 623
+DECL DSS.LemmaB8.wrong_sin_sq_alpha 126
+DECL DSS.LemmaB8.wrong_two_sq_ge 400
+DECL DSS.LemmaB8.wrong_udir_mem 640
+DECL DSS.LemmaB8.wrong_wC_I 616
+DECL DSS.LemmaB8.wrong_w_pos 574

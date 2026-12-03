@@ -1,0 +1,359 @@
+scratch1135/cov/indep/MustFail1135zb.lean:23:59: error: unsolved goals
+w θ0 : ℝ
+⊢ w = 0
+scratch1135/cov/indep/MustFail1135zb.lean:28:30: error: linarith failed to find a contradiction
+case mp.h1
+w θ0 θ x : ℝ
+h : θ0 + w * Real.log (1 - x ^ 2) = θ
+a✝ : θ0 < θ + w * Real.log (1 - x ^ 2)
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zb.lean:28:30: error: linarith failed to find a contradiction
+case mpr.h1
+w θ0 θ x : ℝ
+h : θ0 = θ + w * Real.log (1 - x ^ 2)
+a✝ : θ0 + w * Real.log (1 - x ^ 2) < θ
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zb.lean:33:2: error: Tactic `assumption` failed
+
+w θ0 : ℝ
+this : Tendsto (chr w θ0) (𝓝 0) (𝓝 θ0)
+⊢ Tendsto (chr w θ0) (𝓝 0) (𝓝 (θ0 + 1))
+scratch1135/cov/indep/MustFail1135zb.lean:39:53: error: linarith failed to find a contradiction
+case inl.left
+x : ℝ
+hx : x ∈ Ioo (-1) 1
+t : ℝ
+a : 0 ≤ t
+b : t ≤ x
+a✝ : t ≤ 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zb.lean:39:53: error: linarith failed to find a contradiction
+case inr.left
+x : ℝ
+hx : x ∈ Ioo (-1) 1
+t : ℝ
+a : x ≤ t
+b : t ≤ 0
+a✝ : t ≤ 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zb.lean:43:100: error: unsolved goals
+F : ℝ → ℝ
+w : ℝ
+hw : w ≠ 0
+θ0 t : ℝ
+⊢ t * F (chr w θ0 t) ^ 2 / (1 - t ^ 2) = -(t * F (chr w θ0 t) ^ 2 / (1 - t ^ 2))
+scratch1135/cov/indep/MustFail1135zb.lean:50:79: error: unsolved goals
+F : ℝ → ℝ
+hF : Continuous F
+w : ℝ
+hw : w ≠ 0
+θ0 x : ℝ
+hx : x ∈ Ioo (-1) 1
+hs : uIcc 0 x ⊆ Ioo (-1) 1
+hd : ∀ t ∈ uIcc 0 x, HasDerivAt (chr w θ0) (-(2 * w * t) / (1 - t ^ 2)) t
+hc : ContinuousOn (fun t => -(2 * w * t) / (1 - t ^ 2)) (uIcc 0 x)
+hsub :
+  ∫ (x : ℝ) in 0..x, ((fun θ => F θ ^ 2) ∘ chr w θ0) x * (-(2 * w * x) / (1 - x ^ 2)) =
+    ∫ (x : ℝ) in chr w θ0 0..chr w θ0 x, F x ^ 2
+⊢ ∫ (x : ℝ) in chr w θ0 x..θ0, F x ^ 2 = w ^ 2 * ∫ (x : ℝ) in chr w θ0 x..θ0, F x ^ 2
+scratch1135/cov/indep/MustFail1135zb.lean:67:2: error: Function expected at
+  ContinuousOn.intervalIntegrable ?m.51
+but this term has type
+  IntervalIntegrable ?m.48 ?m.46 ?m.49 ?m.50
+
+Note: Expected a function because this term is being applied to the argument
+  a
+scratch1135/cov/indep/MustFail1135zb.lean:67:2: error: Application type mismatch: The argument
+  ContinuousOn.pow hF 2
+has type
+  ContinuousOn (F ^ 2) (Ioi 0)
+but is expected to have type
+  ContinuousOn ?m.48 (uIcc ?m.49 ?m.50)
+in the application
+  ContinuousOn.intervalIntegrable (ContinuousOn.pow hF 2)
+scratch1135/cov/indep/MustFail1135zb.lean:77:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in θ..θ + 2 * Real.pi, F x ^ 2
+in the target expression
+  ((∫ (x : ℝ) in 0..θ, F x ^ 2) + ∫ (x : ℝ) in θ..θ + Real.pi, F x ^ 2) - avgF2 F * (θ + Real.pi) =
+    (∫ (φ : ℝ) in 0..θ, F φ ^ 2) - avgF2 F * θ
+
+F : ℝ → ℝ
+hF : Continuous F
+hp : Function.Periodic F (2 * Real.pi)
+θ : ℝ
+hp2 : Function.Periodic (fun θ => F θ ^ 2) (2 * Real.pi)
+hpi : 0 < Real.pi
+⊢ ((∫ (x : ℝ) in 0..θ, F x ^ 2) + ∫ (x : ℝ) in θ..θ + Real.pi, F x ^ 2) - avgF2 F * (θ + Real.pi) =
+    (∫ (φ : ℝ) in 0..θ, F φ ^ 2) - avgF2 F * θ
+scratch1135/cov/indep/MustFail1135zb.lean:84:2: error: Type mismatch
+  Continuous.sub (continuous_primitive (intervalIntegrable_sq hF) 0) (Continuous.mul continuous_const continuous_id)
+has type
+  Continuous ((fun b => ∫ (x : ℝ) in 0..b, F x ^ 2) - (fun x => ?m.36) * id)
+but is expected to have type
+  Continuous fun θ => ((∫ (φ : ℝ) in 0..θ, F φ ^ 2) - avgF2 F * θ)⁻¹
+scratch1135/cov/indep/MustFail1135zb.lean:90:23: error: Application type mismatch: The argument
+  hp
+has type
+  True
+but is expected to have type
+  Function.Periodic F (2 * Real.pi)
+in the application
+  Hosc_periodic hF hp
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zb.lean:98:47: error: unsolved goals
+F : ℝ → ℝ
+hF : Continuous F
+w : ℝ
+hw : w ≠ 0
+θ0 x : ℝ
+hx : x ∈ Ioo (-1) 1
+⊢ (∫ (x : ℝ) in 0..θ0, F x ^ 2) - w * Real.log (1 - x ^ 2) * avgF2 F -
+      ∫ (x : ℝ) in 0..θ0 + w * Real.log (1 - x ^ 2), F x ^ 2 =
+    (∫ (x : ℝ) in 0..θ0, F x ^ 2) + w * Real.log (1 - x ^ 2) * avgF2 F -
+      ∫ (x : ℝ) in 0..θ0 + w * Real.log (1 - x ^ 2), F x ^ 2
+scratch1135/cov/indep/MustFail1135zb.lean:112:29: error: Application type mismatch: The argument
+  hw
+has type
+  0 ≤ w
+but is expected to have type
+  ?m.127 ≠ 0
+in the application
+  int_kern_light_cone hF hw
+scratch1135/cov/indep/MustFail1135zb.lean:109:114: error: unsolved goals
+F : ℝ → ℝ
+hF : Continuous F
+hp : Function.Periodic F (2 * Real.pi)
+w : ℝ
+hw : 0 ≤ w
+C : ℝ
+hC : ∀ (θ : ℝ), |Hosc F θ| ≤ C
+θ0 x : ℝ
+hx : x ∈ Ioo (-1) 1
+⊢ |(∫ (t : ℝ) in 0..x, kern F w θ0 t) + avgF2 F * Real.log (1 - x ^ 2)| ≤ 2 * C / |w|
+scratch1135/cov/indep/MustFail1135zb.lean:120:106: error: unsolved goals
+F : ℝ → ℝ
+w θ0 x : ℝ
+⊢ x / (1 - x) = x / (1 + x)
+scratch1135/cov/indep/MustFail1135zb.lean:129:2: error: linarith failed to find a contradiction
+F : ℝ → ℝ
+w θ0 t : ℝ
+ht : t ∈ Ico 0 2
+this : 0 ≤ t
+a✝ : 1 - t ^ 2 < 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zb.lean:134:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Real.exp ?m.25 ≤ 1
+in the target expression
+  Real.exp (-∫ (t : ℝ) in 0..x, kern F w θ0 t) < 1
+
+F : ℝ → ℝ
+w θ0 x : ℝ
+hx : x ∈ Ico 0 1
+⊢ Real.exp (-∫ (t : ℝ) in 0..x, kern F w θ0 t) < 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zb.lean:147:2: error: unsolved goals
+case refine_2
+F : ℝ → ℝ
+hF : Continuous F
+hp : Function.Periodic F (2 * Real.pi)
+w : ℝ
+hw : w ≠ 0
+C : ℝ
+hC : ∀ (θ0 x : ℝ), x ∈ Ioo (-1) 1 → |(∫ (t : ℝ) in 0..x, kern F w θ0 t) + avgF2 F * Real.log (1 - x ^ 2)| ≤ C
+θ0 x : ℝ
+hx : x ∈ Ioo (-1) 1
+hq : 0 < 1 - x ^ 2
+⊢ -∫ (t : ℝ) in 0..x, kern F w θ0 t = (-∫ (t : ℝ) in 0..x, kern F w θ0 t) + Real.log (1 - x ^ 2) * avgF2 F
+scratch1135/cov/indep/MustFail1135zb.lean:159:53: error(lean.invalidField): Invalid field `le`: The environment does not contain `Real.le.le`, so it is not possible to project the field `le` from an expression
+  havg
+of type `Real.le✝ 0 (avgF2 F)`
+scratch1135/cov/indep/MustFail1135zb.lean:161:31: error(lean.invalidField): Invalid field `ne'`: The environment does not contain `Real.le.ne'`, so it is not possible to project the field `ne'` from an expression
+  havg
+of type `Real.le✝ 0 (avgF2 F)`
+scratch1135/cov/indep/MustFail1135zb.lean:161:4: error: Type mismatch: After simplification, term
+  this
+ has type
+  Tendsto (fun x => (1 - x ^ 2) ^ avgF2 F * Real.exp C) (𝓝[<] 1) (𝓝 (0 ^ avgF2 F * Real.exp C))
+but is expected to have type
+  Tendsto (fun x => (1 - x ^ 2) ^ avgF2 F * Real.exp C) (𝓝[<] 1) (𝓝 0)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zb.lean:172:61: error: unsolved goals
+n x : ℝ
+h0 : 0 < x
+h1 : x < 1
+hq : 0 < 1 - x ^ 2
+⊢ -(n * Real.log x) + n * Real.log (1 - x ^ 2) * (1 / 2) = n * Real.log x + n * Real.log (1 - x ^ 2) * (1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zb.lean:183:101: error: unsolved goals
+F : ℝ → ℝ
+w θ0 a0 n x : ℝ
+A : ℝ × ℝ → ℝ
+hx : x ∈ Ioo 0 1
+hA : A (x, chr w θ0 x) = a0 * g F w θ0 x
+h0 : 0 < x
+h1 : x < 1
+hq : 0 < 1 - x ^ 2
+e1 : 1 - x ≠ 0
+e2 : 1 + x ≠ 0
+hxn : 0 < x ^ n
+hqn : 0 < (1 - x ^ 2) ^ (n / 2)
+⊢ x * a0 * 2 - x ^ 3 * a0 * 2 = x * a0 - x ^ 3 * a0
+scratch1135/cov/indep/MustFail1135zb.lean:210:2: error: Type mismatch
+  Tendsto.congr' ?m.322 ht
+has type
+  Tendsto ?m.319 (𝓝[>] 0) (𝓝 (2 * a0))
+but is expected to have type
+  Tendsto (fun x => x ^ (n - 2) * fastDiff n A x (chr w θ0 x)) (𝓝[>] 0) (𝓝 a0)
+scratch1135/cov/indep/MustFail1135zb.lean:224:2: error: linarith failed to find a contradiction
+case h2
+F : ℝ → ℝ
+hF : Continuous F
+w θ0 a0 n : ℝ
+A : ℝ × ℝ → ℝ
+hA : ∀ x ∈ Ioo 0 1, A (x, chr w θ0 x) = a0 * g F w θ0 x
+h : Tendsto (fun x => x ^ (n - 2) * fastDiff n A x (chr w θ0 x)) (𝓝[>] 0) (𝓝 2)
+this : 2 * a0 = 2
+a✝ : 0 < a0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zb.lean:235:27: error: linarith failed to find a contradiction
+F : ℝ → ℝ
+hF : Continuous F
+w θ0 a0 n : ℝ
+hn : 2 ≤ n
+A : ℝ × ℝ → ℝ
+hA : ∀ x ∈ Ioo 0 1, A (x, chr w θ0 x) = a0 * g F w θ0 x
+C δ : ℝ
+hδ : 0 < δ
+hC : ∀ x ∈ Ioo 0 δ, |fastDiff n A x (chr w θ0 x)| ≤ C
+this : Tendsto (fun x => x ^ (n - 2)) (𝓝 0) (𝓝 (0 ^ (n - 2)))
+a✝ : n - 2 = 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zb.lean:248:66: error: linarith failed to find a contradiction
+F : ℝ → ℝ
+hF : Continuous F
+w θ0 a0 n : ℝ
+hn : 1 ≤ n
+A : ℝ × ℝ → ℝ
+hA : ∀ x ∈ Ioo 0 1, A (x, chr w θ0 x) = a0 * g F w θ0 x
+h0 : Tendsto (fun x => fastDiff n A x (chr w θ0 x)) (𝓝[>] 0) (𝓝 0)
+a✝ : n - 2 < 0
+⊢ False
+failed
+scratch1135/cov/indep/MustFail1135zb.lean:260:34: error: Application type mismatch: The argument
+  hn
+has type
+  2 ≤ n
+but is expected to have type
+  2 < n
+in the application
+  @regular_of_bounded F hF w (θ - w * Real.log (1 - x ^ 2)) (A0 (θ - w * Real.log (1 - x ^ 2))) n hn
+scratch1135/cov/indep/MustFail1135zb.lean:272:39: error: Application type mismatch: The argument
+  hn
+has type
+  1 ≤ n
+but is expected to have type
+  2 ≤ n
+in the application
+  @regular_of_tendsto_zero F hF w (θ - w * Real.log (1 - x ^ 2)) (A0 (θ - w * Real.log (1 - x ^ 2))) n hn
+scratch1135/cov/indep/MustFail1135zb.lean:292:39: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (1 - x ^ 2) ^ (?y + ?z)
+in the target expression
+  2 * A0 (θ - w * Real.log (1 - x ^ 2)) * x ^ (2 - n) * (1 - x ^ 2) ^ (n / 2 - 1) *
+      ((1 - x ^ 2) ^ avgF2 F * Real.exp ψ) =
+    2 * A0 (θ - w * Real.log (1 - x ^ 2)) * x ^ (2 - n) * (1 - x ^ 2) ^ (n / 2 - 1) * Real.exp ψ
+
+F : ℝ → ℝ
+hF : Continuous F
+hp : Function.Periodic F (2 * Real.pi)
+w : ℝ
+hw : w ≠ 0
+A : ℝ × ℝ → ℝ
+A0 : ℝ → ℝ
+hA0 : ∀ (θ0 x : ℝ), x ∈ Ioo 0 1 → A (x, chr w θ0 x) = A0 θ0 * g F w θ0 x
+C : ℝ
+hC :
+  ∀ (θ0 x : ℝ),
+    x ∈ Ioo (-1) 1 → ∃ ψ, |ψ| ≤ C ∧ Real.exp (-∫ (t : ℝ) in 0..x, kern F w θ0 t) = (1 - x ^ 2) ^ avgF2 F * Real.exp ψ
+n x : ℝ
+hx : x ∈ Ioo 0 1
+θ : ℝ
+hI : x ∈ Ioo (-1) 1
+hq : 0 < 1 - x ^ 2
+ψ : ℝ
+hψ : |ψ| ≤ C
+he : Real.exp (-∫ (t : ℝ) in 0..x, kern F w (θ - w * Real.log (1 - x ^ 2)) t) = (1 - x ^ 2) ^ avgF2 F * Real.exp ψ
+hc : chr w (θ - w * Real.log (1 - x ^ 2)) x = θ
+⊢ 2 * A0 (θ - w * Real.log (1 - x ^ 2)) * x ^ (2 - n) * (1 - x ^ 2) ^ (n / 2 - 1) *
+      ((1 - x ^ 2) ^ avgF2 F * Real.exp ψ) =
+    2 * A0 (θ - w * Real.log (1 - x ^ 2)) * x ^ (2 - n) * (1 - x ^ 2) ^ (n / 2 - 1) * Real.exp ψ
+scratch1135/cov/indep/MustFail1135zb.lean:296:100: error: unsolved goals
+⊢ False
+scratch1135/cov/indep/MustFail1135zb.lean:301:48: error: unsolved goals
+this : 0 < Real.pi
+⊢ 1 = 2
+scratch1135/cov/indep/MustFail1135zb.lean:307:52: error: unsolved goals
+this : 0 < Real.pi
+⊢ False
+scratch1135/cov/indep/MustFail1135zb.lean:313:59: error: linarith failed to find a contradiction
+a : ℝ
+ha : -1 < a
+a✝ : 0 ≤ -a
+⊢ False
+failed
+DECL DSS.Proposition3Cons.wrong_Hosc_bound 86
+DECL DSS.Proposition3Cons.wrong_Hosc_periodic 69
+DECL DSS.Proposition3Cons.wrong_a0_eq_zero_of_tendsto 218
+DECL DSS.Proposition3Cons.wrong_avgF2_one 306
+DECL DSS.Proposition3Cons.wrong_avgF2_sin 300
+DECL DSS.Proposition3Cons.wrong_centre_limit 196
+DECL DSS.Proposition3Cons.wrong_chr_eq_iff 25
+DECL DSS.Proposition3Cons.wrong_chr_zero 22
+DECL DSS.Proposition3Cons.wrong_consequence_i 276
+DECL DSS.Proposition3Cons.wrong_consequence_iii 252
+DECL DSS.Proposition3Cons.wrong_consequence_iii_vanish 264
+DECL DSS.Proposition3Cons.wrong_continuous_Hosc 81
+DECL DSS.Proposition3Cons.wrong_exists_log_eq 311
+DECL DSS.Proposition3Cons.wrong_exp_nPhi 170
+DECL DSS.Proposition3Cons.wrong_fastDiff_eq 178
+DECL DSS.Proposition3Cons.wrong_g_eq 118
+DECL DSS.Proposition3Cons.wrong_gravity_le_one 131
+DECL DSS.Proposition3Cons.wrong_gravity_light_cone 137
+DECL DSS.Proposition3Cons.wrong_gravity_tendsto_zero 152
+DECL DSS.Proposition3Cons.wrong_int_kern_eq 47
+DECL DSS.Proposition3Cons.wrong_int_kern_light_cone 93
+DECL DSS.Proposition3Cons.wrong_integral_sin_sq_two_pi 295
+DECL DSS.Proposition3Cons.wrong_intervalIntegrable_sq 64
+DECL DSS.Proposition3Cons.wrong_kern_eq_comp 41
+DECL DSS.Proposition3Cons.wrong_kern_nonneg 124
+DECL DSS.Proposition3Cons.wrong_light_cone_bound 105
+DECL DSS.Proposition3Cons.wrong_regular_of_bounded 226
+DECL DSS.Proposition3Cons.wrong_regular_of_tendsto_zero 242
+DECL DSS.Proposition3Cons.wrong_tendsto_chr 30
+DECL DSS.Proposition3Cons.wrong_uIcc_sub 35

@@ -1,0 +1,700 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:30:2: error: unsolved goals
+case e'_9
+n x : ℝ
+u d : Pt12
+L : ∀ (a b : ℝ), HasDerivAt (fun t => a + t * b) b 0
+h1 : HasDerivAt (fun y => x * (u.cx + y * d.cx)) (x * d.cx) 0
+h2 :
+  HasDerivAt ((fun y => (n - 1) * (u.c + y * d.c)) * fun x => u.b + x * d.b - 1)
+    ((n - 1) * d.c * (u.b + 0 * d.b - 1) + (n - 1) * (u.c + 0 * d.c) * d.b) 0
+⊢ x * d.cx + n * d.c - n * d.c * u.b - n * u.c * d.b =
+    x * d.cx + n * d.c - n * d.c * u.b - n * u.c * d.b - d.c + d.c * u.b + u.c * d.b
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:42:2: error: unsolved goals
+case e'_9
+n x : ℝ
+u d : Pt12
+L : ∀ (a b : ℝ), HasDerivAt (fun t => a + t * b) b 0
+h1 : HasDerivAt (fun y => x * (u.bx + y * d.bx)) (x * d.bx) 0
+h2 :
+  HasDerivAt
+    ((fun t => u.b + t * d.b) *
+      (((fun t => u.p + t * d.p) * fun t => u.p + t * d.p) + (fun t => u.m + t * d.m) * fun t => u.m + t * d.m))
+    (d.b * (((fun t => u.p + t * d.p) * fun t => u.p + t * d.p) + (fun t => u.m + t * d.m) * fun t => u.m + t * d.m) 0 +
+      (u.b + 0 * d.b) *
+        (d.p * (u.p + 0 * d.p) + (u.p + 0 * d.p) * d.p + (d.m * (u.m + 0 * d.m) + (u.m + 0 * d.m) * d.m)))
+    0
+h3 :
+  HasDerivAt ((fun y => (n - 1) * (u.b + y * d.b)) * fun x => u.b + x * d.b - 1)
+    ((n - 1) * d.b * (u.b + 0 * d.b - 1) + (n - 1) * (u.b + 0 * d.b) * d.b) 0
+⊢ x * d.bx * 2 + d.b * 2 - d.b * u.p ^ 2 * 2 - d.b * u.m ^ 2 * 2 - d.b * u.b * 4 + d.b * u.b * n * 4 - d.b * n * 2 -
+        u.p * u.b * d.p * 4 -
+      u.m * u.b * d.m * 4 =
+    x * d.bx + d.b - d.b * u.p ^ 2 - d.b * u.m ^ 2 - d.b * u.b * 2 + d.b * u.b * n * 2 - d.b * n - u.p * u.b * d.p * 2 -
+      u.m * u.b * d.m * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:46:101: error: unsolved goals
+n x E : ℝ
+u d : Pt12
+⊢ x * E * d.cx + E * n * d.c - E * n * d.c * u.b - E * n * u.c * d.b - E * d.c + E * d.c * u.b + E * u.c * d.b =
+    x * E ^ 2 * d.cx + E ^ 2 * n * d.c - E ^ 2 * n * d.c * u.b - E ^ 2 * n * u.c * d.b - E ^ 2 * d.c +
+        E ^ 2 * d.c * u.b +
+      E ^ 2 * u.c * d.b
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:51:103: error: unsolved goals
+n x E : ℝ
+u d : Pt12
+⊢ x * E * d.bx + E * d.b - E * d.b * u.p ^ 2 - E * d.b * u.m ^ 2 - E * d.b * u.b * 2 + E * d.b * u.b * n * 2 -
+          E * d.b * n -
+        E * u.p * u.b * d.p * 2 -
+      E * u.m * u.b * d.m * 2 =
+    x * E * d.bx + x * d.bx + E * d.b - E * d.b * u.p ^ 2 - E * d.b * u.m ^ 2 - E * d.b * u.b * 2 +
+                            E * d.b * u.b * n * 2 -
+                          E * d.b * n -
+                        E * u.p * u.b * d.p * 2 -
+                      E * u.m * u.b * d.m * 2 +
+                    d.b -
+                  d.b * u.p ^ 2 -
+                d.b * u.m ^ 2 -
+              d.b * u.b * 2 +
+            d.b * u.b * n * 2 -
+          d.b * n -
+        u.p * u.b * d.p * 2 -
+      u.m * u.b * d.m * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:56:113: error: unsolved goals
+h x dPhi p m b bx c cx u v be bex ga gax : ℝ
+hh : h ≠ 0
+⊢ -(h * x * dPhi * ga) + h * ga - h * ga * b - h * c * be + h ^ 3 * x * gax - h ^ 3 * ga + h ^ 3 * ga * b +
+      h ^ 3 * c * be =
+    h ^ 2 * x * gax - h ^ 2 * ga + h ^ 2 * ga * b + h ^ 2 * c * be - x * dPhi * ga + ga - ga * b - c * be
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:65:87: error: unsolved goals
+h x dPhi p m b bx c cx u v be bex ga gax : ℝ
+hh : h ≠ 0
+⊢ x * h ^ 2 * bex - x * dPhi * be + h ^ 2 * be - h ^ 2 * be * p ^ 2 - h ^ 2 * be * m ^ 2 - h ^ 2 * be * b * 2 -
+            h ^ 2 * p * b * u * 2 -
+          h ^ 2 * m * b * v * 2 -
+        be +
+      be * b * 2 =
+    x * h ^ 2 * bex - x * dPhi * be - h * be + h * be * b * 2 + h ^ 2 * be - h ^ 2 * be * p ^ 2 - h ^ 2 * be * m ^ 2 -
+          h ^ 2 * be * b * 2 -
+        h ^ 2 * p * b * u * 2 -
+      h ^ 2 * m * b * v * 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:74:105: error: unsolved goals
+h x w dPhi p px pt m mx mt b c u ux ut v vx vt be ga : ℝ
+hh : h ≠ 1
+⊢ -(x * c * h ^ 2 * ux * 2) + x * c * dPhi * u * 2 - x * h ^ 2 * ga * px * 2 + x * h ^ 2 * w * ut * 2 +
+                            x ^ 2 * h ^ 2 * ux * 2 -
+                          x ^ 2 * dPhi * u * 2 +
+                        c * h ^ 2 * u * b * 2 +
+                      c * h ^ 2 * be * p * 2 +
+                    c * u -
+                  c * u * b * 2 -
+                c * be * p * 2 -
+              c * v +
+            h ^ 2 * ga * b * p * 2 -
+          ga * b * p * 2 +
+        ga * p -
+      ga * m =
+    -(x * c * h ^ 2 * ux * 2) + x * c * h ^ 2 * dPhi * u * h⁻¹ ^ 2 * 2 - x * h ^ 2 * ga * px * 2 +
+                              x * h ^ 2 * w * ut * 2 +
+                            x ^ 2 * h ^ 2 * ux * 2 -
+                          x ^ 2 * h ^ 2 * dPhi * u * h⁻¹ ^ 2 * 2 +
+                        c * h ^ 2 * u * b * 2 -
+                      c * h ^ 2 * u * b * h⁻¹ ^ 2 * 2 +
+                    c * h ^ 2 * u * h⁻¹ ^ 2 +
+                  c * h ^ 2 * be * p * 2 -
+                c * h ^ 2 * be * p * h⁻¹ ^ 2 * 2 -
+              c * h ^ 2 * v * h⁻¹ ^ 2 +
+            h ^ 2 * ga * b * p * 2 -
+          h ^ 2 * ga * b * p * h⁻¹ ^ 2 * 2 +
+        h ^ 2 * ga * p * h⁻¹ ^ 2 -
+      h ^ 2 * ga * m * h⁻¹ ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:83:109: error: unsolved goals
+h x w dPhi p px pt m mx mt b c u ux ut v vx vt be ga : ℝ
+hh : h ≠ 0
+⊢ x * c * h ^ 2 * vx * 2 - x * c * dPhi * v * 2 + x * h ^ 2 * ga * mx * 2 + x * h ^ 2 * w * vt * 2 +
+                            x ^ 2 * h ^ 2 * vx * 2 -
+                          x ^ 2 * dPhi * v * 2 -
+                        c * h ^ 2 * v * b * 2 -
+                      c * h ^ 2 * be * m * 2 -
+                    c * v +
+                  c * v * b * 2 +
+                c * be * m * 2 +
+              c * u -
+            h ^ 2 * ga * b * m * 2 +
+          ga * b * m * 2 -
+        ga * m +
+      ga * p =
+    x * c * h ^ 2 * vx * 2 - x * c * dPhi * v * 2 + x * h ^ 2 * ga * mx * 2 + x * h ^ 2 * w * vt * 2 +
+                              x ^ 2 * h ^ 2 * vx * 2 -
+                            x ^ 2 * dPhi * v * 2 -
+                          c * h ^ 2 * v +
+                        c * h ^ 2 * u -
+                      c * v +
+                    c * v * b * 2 +
+                  c * be * m * 2 +
+                c * u -
+              h ^ 2 * ga * m +
+            h ^ 2 * ga * p +
+          ga * b * m * 2 -
+        ga * m +
+      ga * p
+scratch1135/cov/indep/MustFail1135zr.lean:94:95: error: unsolved goals
+R : Type u_1
+R' : Type u_2
+inst✝³ : CommRing R
+inst✝² : CommRing R'
+inst✝¹ : Algebra ℝ R
+inst✝ : Algebra ℝ R'
+φ : R →ₐ[ℝ] R'
+X : R
+x dPhi : ℝ
+b c be ga gax : R
+⊢ (algebraMap ℝ R') x * (φ X ^ 2 * φ gax - (algebraMap ℝ R') dPhi * φ ga) -
+      (1 - φ X ^ 2) * (φ ga * (φ b - 1) + φ c * φ be) =
+    ((algebraMap ℝ R') x + 1) * (φ X ^ 2 * φ gax - (algebraMap ℝ R') dPhi * φ ga) -
+      (1 - φ X ^ 2) * (φ ga * (φ b - 1) + φ c * φ be)
+scratch1135/cov/indep/MustFail1135zr.lean:104:103: error: unsolved goals
+R : Type u_1
+R' : Type u_2
+inst✝³ : CommRing R
+inst✝² : CommRing R'
+inst✝¹ : Algebra ℝ R
+inst✝ : Algebra ℝ R'
+φ : R →ₐ[ℝ] R'
+X : R
+x dPhi : ℝ
+p m b u v be bex : R
+⊢ (algebraMap ℝ R') x * (φ X ^ 2 * φ bex - (algebraMap ℝ R') dPhi * φ be) - φ X ^ 2 * φ be * (φ p ^ 2 + φ m ^ 2) -
+        2 * φ X ^ 2 * φ b * (φ p * φ u + φ m * φ v) +
+      (1 - φ X ^ 2) * φ be * (2 * φ b - 1) =
+    (algebraMap ℝ R') x * (φ X ^ 2 * φ bex - (algebraMap ℝ R') dPhi * φ be) - φ X ^ 2 * φ be * (φ p ^ 2 + φ m ^ 2) -
+        2 * φ X ^ 2 * φ b * (φ p * φ v + φ m * φ u) +
+      (1 - φ X ^ 2) * φ be * (2 * φ b - 1)
+scratch1135/cov/indep/MustFail1135zr.lean:115:98: error: unsolved goals
+R : Type u_1
+R' : Type u_2
+inst✝³ : CommRing R
+inst✝² : CommRing R'
+inst✝¹ : Algebra ℝ R
+inst✝ : Algebra ℝ R'
+φ : R →ₐ[ℝ] R'
+X : R
+x w dPhi : ℝ
+p px m b c u ux ut v be ga : R
+⊢ (algebraMap ℝ R') x * ((algebraMap ℝ R') x - φ c) * (φ X ^ 2 * φ ux - (algebraMap ℝ R') dPhi * φ u) -
+                  φ X ^ 2 * (algebraMap ℝ R') x * φ ga * φ px +
+                φ X ^ 2 * ((algebraMap ℝ R') w * (algebraMap ℝ R') x) * φ ut -
+              (1 - φ X ^ 2) * (φ ga * (φ b - 1) + φ c * φ be) * φ p -
+            (1 - φ X ^ 2) * φ c * (φ b - 1) * φ u +
+          φ X ^ 2 * (φ ga * φ p + φ c * φ u) -
+        (algebraMap ℝ R') (1 / 2) * φ ga * (φ p + φ m) -
+      (algebraMap ℝ R') (1 / 2) * φ c * (φ u + φ v) =
+    (algebraMap ℝ R') x * ((algebraMap ℝ R') x - φ c) * (φ X ^ 2 * φ ux - (algebraMap ℝ R') dPhi * φ v) -
+                  φ X ^ 2 * (algebraMap ℝ R') x * φ ga * φ px +
+                φ X ^ 2 * ((algebraMap ℝ R') w * (algebraMap ℝ R') x) * φ ut -
+              (1 - φ X ^ 2) * (φ ga * (φ b - 1) + φ c * φ be) * φ p -
+            (1 - φ X ^ 2) * φ c * (φ b - 1) * φ v +
+          φ X ^ 2 * (φ ga * φ p + φ c * φ v) -
+        (algebraMap ℝ R') (1 / 2) * φ ga * (φ p + φ m) -
+      (algebraMap ℝ R') (1 / 2) * φ c * (φ v + φ v)
+scratch1135/cov/indep/MustFail1135zr.lean:126:98: error: unsolved goals
+R : Type u_1
+R' : Type u_2
+inst✝³ : CommRing R
+inst✝² : CommRing R'
+inst✝¹ : Algebra ℝ R
+inst✝ : Algebra ℝ R'
+φ : R →ₐ[ℝ] R'
+X : R
+x w dPhi : ℝ
+p m mx b c u v vx vt be ga : R
+⊢ (algebraMap ℝ R') x * ((algebraMap ℝ R') x + φ c) * (φ X ^ 2 * φ vx - (algebraMap ℝ R') dPhi * φ v) +
+                  φ X ^ 2 * (algebraMap ℝ R') x * φ ga * φ mx +
+                φ X ^ 2 * ((algebraMap ℝ R') w * (algebraMap ℝ R') x) * φ vt +
+              (1 - φ X ^ 2) * (φ ga * (φ b - 1) + φ c * φ be) * φ m +
+            (1 - φ X ^ 2) * φ c * (φ b - 1) * φ v -
+          φ X ^ 2 * (φ ga * φ m + φ c * φ v) +
+        (algebraMap ℝ R') (1 / 2) * φ ga * (φ p + φ m) +
+      (algebraMap ℝ R') (1 / 2) * φ c * (φ u + φ v) =
+    (algebraMap ℝ R') x * ((algebraMap ℝ R') x + φ c) * (φ X ^ 2 * φ vx - (algebraMap ℝ R') dPhi * φ u) +
+                  φ X ^ 2 * (algebraMap ℝ R') x * φ ga * φ mx +
+                φ X ^ 2 * ((algebraMap ℝ R') w * (algebraMap ℝ R') x) * φ vt +
+              (1 - φ X ^ 2) * (φ ga * (φ b - 1) + φ c * φ be) * φ m +
+            (1 - φ X ^ 2) * φ c * (φ b - 1) * φ u -
+          φ X ^ 2 * (φ ga * φ m + φ c * φ u) +
+        (algebraMap ℝ R') (1 / 2) * φ ga * (φ p + φ m) +
+      (algebraMap ℝ R') (1 / 2) * φ c * (φ u + φ u)
+scratch1135/cov/indep/MustFail1135zr.lean:145:4: error: Type mismatch
+  S3_link h x w dPhi ?m.145 ?m.146 pt ?m.147 mx mt ?m.148 ?m.149 ?m.150 ?m.151 ?m.152 ?m.153 vx vt ?m.154 ?m.155 hh
+has type
+  S3 h x w dPhi ?m.145 ?m.146 ?m.147 ?m.148 ?m.149 ?m.150 ?m.151 ?m.152 ?m.153 ?m.154 ?m.155 =
+    h ^ 2 *
+      lin3 (1 / h ^ 2) x w
+        { p := ?m.145, px := ?m.146, pt := pt, m := ?m.147, mx := mx, mt := mt, b := ?m.148, c := ?m.149 }
+        (pert34 h dPhi ?m.150 ?m.151 ?m.152 ?m.153 vx vt ?m.154 ?m.155)
+but is expected to have type
+  S3 h x w dPhi (Polynomial.eval h p) (Polynomial.eval h px) (Polynomial.eval h m) (Polynomial.eval h b)
+      (Polynomial.eval h c) (Polynomial.eval h u) (Polynomial.eval h ux) (Polynomial.eval h ut) (Polynomial.eval h v)
+      (Polynomial.eval h be) (Polynomial.eval h ga) =
+    h *
+      lin3 (1 / h ^ 2) x w
+        { p := Polynomial.eval h p, px := Polynomial.eval h px, pt := pt, m := Polynomial.eval h m, mx := mx, mt := mt,
+          b := Polynomial.eval h b, c := Polynomial.eval h c }
+        (pert34 h dPhi (Polynomial.eval h u) (Polynomial.eval h ux) (Polynomial.eval h ut) (Polynomial.eval h v) vx vt
+          (Polynomial.eval h be) (Polynomial.eval h ga))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:151:64: error: unsolved goals
+X : ℝ⟦X⟧
+j : ℕ
+x w dPhi : ℝ
+p px m b c u ux ut v be ga : ℝ⟦X⟧
+⊢ -((algebraMap ℝ ℝ⟦X⟧) x * c * X ^ 2 * X ^ j * ux) + (algebraMap ℝ ℝ⟦X⟧) x * c * X ^ j * (algebraMap ℝ ℝ⟦X⟧) dPhi * u -
+                                    (algebraMap ℝ ℝ⟦X⟧) x * X ^ 2 * X ^ j * ga * px +
+                                  (algebraMap ℝ ℝ⟦X⟧) x ^ 2 * X ^ 2 * X ^ j * ux -
+                                (algebraMap ℝ ℝ⟦X⟧) x ^ 2 * X ^ j * (algebraMap ℝ ℝ⟦X⟧) dPhi * u +
+                              c * X ^ 2 * X ^ j * u * b +
+                            c * X ^ 2 * X ^ j * be * p +
+                          c * X ^ j * u -
+                        c * X ^ j * u * b -
+                      c * X ^ j * u * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) -
+                    c * X ^ j * be * p -
+                  c * X ^ j * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) * v +
+                X ^ 2 * X ^ j * ga * b * p +
+              X ^ 2 * X ^ j * (algebraMap ℝ ℝ⟦X⟧) (w * x) * ut -
+            X ^ j * ga * b * p +
+          X ^ j * ga * p -
+        X ^ j * ga * p * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) -
+      X ^ j * ga * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) * m =
+    (algebraMap ℝ ℝ⟦X⟧) x * c * X * X ^ j * (algebraMap ℝ ℝ⟦X⟧) dPhi * u -
+                                      (algebraMap ℝ ℝ⟦X⟧) x * c * X ^ 3 * X ^ j * ux -
+                                    (algebraMap ℝ ℝ⟦X⟧) x * X ^ 3 * X ^ j * ga * px -
+                                  (algebraMap ℝ ℝ⟦X⟧) x ^ 2 * X * X ^ j * (algebraMap ℝ ℝ⟦X⟧) dPhi * u +
+                                (algebraMap ℝ ℝ⟦X⟧) x ^ 2 * X ^ 3 * X ^ j * ux +
+                              c * X * X ^ j * u -
+                            c * X * X ^ j * u * b -
+                          c * X * X ^ j * u * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) -
+                        c * X * X ^ j * be * p -
+                      c * X * X ^ j * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) * v +
+                    c * X ^ 3 * X ^ j * u * b +
+                  c * X ^ 3 * X ^ j * be * p -
+                X * X ^ j * ga * b * p +
+              X * X ^ j * ga * p -
+            X * X ^ j * ga * p * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) -
+          X * X ^ j * ga * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) * m +
+        X ^ 3 * X ^ j * ga * b * p +
+      X ^ 3 * X ^ j * (algebraMap ℝ ℝ⟦X⟧) (w * x) * ut
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:158:58: error: unsolved goals
+X : ℝ⟦X⟧
+j : ℕ
+x w dPhi : ℝ
+p m mx b c u v vx vt be ga : ℝ⟦X⟧
+⊢ -((algebraMap ℝ ℝ⟦X⟧) x * c * X * X ^ j * (algebraMap ℝ ℝ⟦X⟧) dPhi * v) +
+                                      (algebraMap ℝ ℝ⟦X⟧) x * c * X ^ 2 * X ^ j * vx +
+                                    (algebraMap ℝ ℝ⟦X⟧) x * X ^ 2 * X ^ j * ga * mx -
+                                  (algebraMap ℝ ℝ⟦X⟧) x ^ 2 * X * X ^ j * (algebraMap ℝ ℝ⟦X⟧) dPhi * v +
+                                (algebraMap ℝ ℝ⟦X⟧) x ^ 2 * X ^ 2 * X ^ j * vx -
+                              c * X * X ^ j * v +
+                            c * X * X ^ j * v * b +
+                          c * X * X ^ j * v * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) -
+                        c * X ^ 2 * X ^ j * be * m -
+                      c * X ^ 3 * X ^ j * v * b +
+                    c * X ^ j * be * m +
+                  c * X ^ j * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) * u -
+                X ^ 2 * X ^ j * ga * b * m +
+              X ^ 2 * X ^ j * (algebraMap ℝ ℝ⟦X⟧) (w * x) * vt +
+            X ^ j * ga * b * m -
+          X ^ j * ga * m +
+        X ^ j * ga * m * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) +
+      X ^ j * ga * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) * p =
+    (algebraMap ℝ ℝ⟦X⟧) x * c * X ^ 2 * X ^ j * vx - (algebraMap ℝ ℝ⟦X⟧) x * c * X ^ j * (algebraMap ℝ ℝ⟦X⟧) dPhi * v +
+                                    (algebraMap ℝ ℝ⟦X⟧) x * X ^ 2 * X ^ j * ga * mx +
+                                  (algebraMap ℝ ℝ⟦X⟧) x ^ 2 * X ^ 2 * X ^ j * vx -
+                                (algebraMap ℝ ℝ⟦X⟧) x ^ 2 * X ^ j * (algebraMap ℝ ℝ⟦X⟧) dPhi * v -
+                              c * X ^ 2 * X ^ j * v * b -
+                            c * X ^ 2 * X ^ j * be * m -
+                          c * X ^ j * v +
+                        c * X ^ j * v * b +
+                      c * X ^ j * v * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) +
+                    c * X ^ j * be * m +
+                  c * X ^ j * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) * u -
+                X ^ 2 * X ^ j * ga * b * m +
+              X ^ 2 * X ^ j * (algebraMap ℝ ℝ⟦X⟧) (w * x) * vt +
+            X ^ j * ga * b * m -
+          X ^ j * ga * m +
+        X ^ j * ga * m * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) +
+      X ^ j * ga * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) * p
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:165:81: error: unsolved goals
+k : ℕ
+x dPhi : ℝ
+c : ℝ⟦X⟧
+hc0 : (coeff 0) c = 1
+b' be' ga' gax' : ℝ⟦X⟧
+hb' : 1 + X ^ 3 * b' - 1 = X ^ 3 * b'
+key :
+  S1 X x dPhi (1 + X ^ 3 * b') c (X ^ k * be') (X ^ k * ga') (X ^ k * gax') =
+    X ^ k *
+      ((algebraMap ℝ ℝ⟦X⟧) x * (X ^ 2 * gax' - (algebraMap ℝ ℝ⟦X⟧) dPhi * ga') -
+        (1 - X ^ 2) * (ga' * (X ^ 3 * b') + c * be'))
+hc0' : constantCoeff c = 1
+⊢ -(x * dPhi * constantCoeff ga') - constantCoeff be' = -(x * dPhi * constantCoeff ga') + constantCoeff be'
+scratch1135/cov/indep/MustFail1135zr.lean:202:84: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 3
+where
+ a := ↑k
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:186:76: error: unsolved goals
+k j : ℕ
+hk : k < j + 4
+x dPhi : ℝ
+b' p' m' u' v' be' bex' : ℝ⟦X⟧
+hb' : 1 + X ^ 3 * b' - 1 = X ^ 3 * b'
+key :
+  S2 X x dPhi (X * p') (X * m') (1 + X ^ 3 * b') (X ^ j * u') (X ^ j * v') (X ^ k * be') (X ^ k * bex') =
+    X ^ k *
+        ((algebraMap ℝ ℝ⟦X⟧) x * (X ^ 2 * bex' - (algebraMap ℝ ℝ⟦X⟧) dPhi * be') -
+            X ^ 2 * be' * (X ^ 2 * p' ^ 2 + X ^ 2 * m' ^ 2) +
+          (1 - X ^ 2) * be' * (1 + 2 * X ^ 3 * b')) -
+      X ^ (j + 3) * (2 * (1 + X ^ 3 * b') * (p' * u' + m' * v'))
+⊢ (-(x * dPhi * constantCoeff be') + constantCoeff be' -
+      if 3 + j ≤ k then
+        (coeff (k - (3 + j))) (X ^ 3 * b' * p' * u' * 2 + X ^ 3 * b' * m' * v' * 2 + p' * u' * 2 + m' * v' * 2)
+      else 0) =
+    -(x * dPhi * constantCoeff be') + constantCoeff be'
+scratch1135/cov/indep/MustFail1135zr.lean:202:91: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coeff_X_pow_mul', le_refl, ite_true, Nat.sub_self, show ¬j + 3 ≤ k by omega, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/cov/indep/MustFail1135zr.lean:202:102: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coeff_X_pow_mul', le_refl, ite_true, Nat.sub_self, show ¬j + 3 ≤ k by omega, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:214:91: error: unsolved goals
+x w dPhi : ℝ
+p' px m' b' c u ux ut v be' ga' : ℝ⟦X⟧
+⊢ -((algebraMap ℝ ℝ⟦X⟧) x * c * X ^ 2 * ux) + (algebraMap ℝ ℝ⟦X⟧) x * c * (algebraMap ℝ ℝ⟦X⟧) dPhi * u -
+                                    (algebraMap ℝ ℝ⟦X⟧) x * X ^ 5 * ga' * px +
+                                  (algebraMap ℝ ℝ⟦X⟧) x ^ 2 * X ^ 2 * ux -
+                                (algebraMap ℝ ℝ⟦X⟧) x ^ 2 * (algebraMap ℝ ℝ⟦X⟧) dPhi * u +
+                              c * X ^ 2 * u -
+                            c * X ^ 3 * u * b' -
+                          c * X ^ 4 * be' * p' +
+                        c * X ^ 5 * u * b' +
+                      c * X ^ 6 * be' * p' -
+                    c * u * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) -
+                  c * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) * v +
+                X ^ 2 * (algebraMap ℝ ℝ⟦X⟧) (w * x) * ut -
+              X ^ 4 * ga' * p' * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) -
+            X ^ 4 * ga' * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) * m' +
+          X ^ 6 * ga' * p' -
+        X ^ 7 * ga' * b' * p' +
+      X ^ 9 * ga' * b' * p' =
+    -((algebraMap ℝ ℝ⟦X⟧) x * c * X ^ 2 * ux) + (algebraMap ℝ ℝ⟦X⟧) x * c * (algebraMap ℝ ℝ⟦X⟧) dPhi * u -
+                                    (algebraMap ℝ ℝ⟦X⟧) x * X ^ 5 * ga' * px +
+                                  (algebraMap ℝ ℝ⟦X⟧) x ^ 2 * X ^ 2 * ux -
+                                (algebraMap ℝ ℝ⟦X⟧) x ^ 2 * (algebraMap ℝ ℝ⟦X⟧) dPhi * u +
+                              c * X ^ 2 * v -
+                            c * X ^ 3 * u * b' -
+                          c * X ^ 4 * be' * p' +
+                        c * X ^ 5 * u * b' +
+                      c * X ^ 6 * be' * p' -
+                    c * u * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) -
+                  c * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) * v +
+                X ^ 2 * (algebraMap ℝ ℝ⟦X⟧) (w * x) * ut -
+              X ^ 4 * ga' * p' * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) -
+            X ^ 4 * ga' * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) * m' +
+          X ^ 6 * ga' * p' -
+        X ^ 7 * ga' * b' * p' +
+      X ^ 9 * ga' * b' * p'
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:225:91: error: unsolved goals
+x w dPhi : ℝ
+p' m' mx b' c u v vx vt be' ga' : ℝ⟦X⟧
+⊢ (algebraMap ℝ ℝ⟦X⟧) x * c * X ^ 2 * vx - (algebraMap ℝ ℝ⟦X⟧) x * c * (algebraMap ℝ ℝ⟦X⟧) dPhi * v +
+                                    (algebraMap ℝ ℝ⟦X⟧) x * X ^ 5 * ga' * mx +
+                                  (algebraMap ℝ ℝ⟦X⟧) x ^ 2 * X ^ 2 * vx -
+                                (algebraMap ℝ ℝ⟦X⟧) x ^ 2 * (algebraMap ℝ ℝ⟦X⟧) dPhi * v -
+                              c * X ^ 2 * v +
+                            c * X ^ 3 * v * b' +
+                          c * X ^ 4 * be' * m' -
+                        c * X ^ 5 * v * b' -
+                      c * X ^ 6 * be' * m' +
+                    c * v * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) +
+                  c * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) * u +
+                X ^ 2 * (algebraMap ℝ ℝ⟦X⟧) (w * x) * vt +
+              X ^ 4 * ga' * m' * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) +
+            X ^ 4 * ga' * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) * p' -
+          X ^ 6 * ga' * m' +
+        X ^ 7 * ga' * b' * m' -
+      X ^ 9 * ga' * b' * m' =
+    (algebraMap ℝ ℝ⟦X⟧) x * c * X ^ 2 * vx - (algebraMap ℝ ℝ⟦X⟧) x * c * (algebraMap ℝ ℝ⟦X⟧) dPhi * v +
+                                    (algebraMap ℝ ℝ⟦X⟧) x * X ^ 5 * ga' * mx +
+                                  (algebraMap ℝ ℝ⟦X⟧) x ^ 2 * X ^ 2 * vx -
+                                (algebraMap ℝ ℝ⟦X⟧) x ^ 2 * (algebraMap ℝ ℝ⟦X⟧) dPhi * v +
+                              c * X ^ 2 * v +
+                            c * X ^ 3 * v * b' +
+                          c * X ^ 4 * be' * m' -
+                        c * X ^ 5 * v * b' -
+                      c * X ^ 6 * be' * m' +
+                    c * v * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) +
+                  c * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) * u +
+                X ^ 2 * (algebraMap ℝ ℝ⟦X⟧) (w * x) * vt +
+              X ^ 4 * ga' * m' * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) +
+            X ^ 4 * ga' * (algebraMap ℝ ℝ⟦X⟧) (1 / 2) * p' -
+          X ^ 6 * ga' * m' +
+        X ^ 7 * ga' * b' * m' -
+      X ^ 9 * ga' * b' * m'
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:233:71: error: unsolved goals
+x w dPhi : ℝ
+px c u ux ut v : ℝ⟦X⟧
+hc0 : (coeff 0) c = 1
+b' p' m' be' ga' : ℝ⟦X⟧
+hb' : 1 + X ^ 3 * b' - 1 = X ^ 3 * b'
+hc0' : constantCoeff c = 1
+⊢ x * dPhi * constantCoeff u - x ^ 2 * dPhi * constantCoeff u + constantCoeff u * (-1 / 2) +
+      constantCoeff v * (-1 / 2) =
+    x * dPhi * constantCoeff u - x ^ 2 * dPhi * constantCoeff u + constantCoeff u * (-1 / 2) + constantCoeff v * (1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:252:106: error: unsolved goals
+x w dPhi G1 : ℝ
+px c u ux ut v : ℝ⟦X⟧
+hc0 : (coeff 0) c = 1
+hc1 : (coeff 1) c = 0
+hc2 : (coeff 2) c = -G1
+b' p' m' be' ga' : ℝ⟦X⟧
+hb' : 1 + X ^ 3 * b' - 1 = X ^ 3 * b'
+⊢ -(x * constantCoeff ux) + x * dPhi * (coeff 2) u - x * dPhi * G1 * constantCoeff u + x * w * constantCoeff ut +
+                  x ^ 2 * constantCoeff ux -
+                x ^ 2 * dPhi * (coeff 2) u +
+              (coeff 2) u * (-1 / 2) +
+            G1 * constantCoeff u * (1 / 2) +
+          G1 * constantCoeff v * (1 / 2) +
+        constantCoeff u +
+      (coeff 2) v * (-1 / 2) =
+    -(x * constantCoeff ux) + x * dPhi * (coeff 2) u - x * dPhi * G1 * constantCoeff u + x * w * constantCoeff ut +
+                  x ^ 2 * constantCoeff ux -
+                x ^ 2 * dPhi * (coeff 2) u +
+              (coeff 2) u * (-1 / 2) +
+            G1 * constantCoeff u * (1 / 2) +
+          G1 * constantCoeff v * (1 / 2) -
+        constantCoeff u +
+      (coeff 2) v * (-1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:269:71: error: unsolved goals
+x w dPhi : ℝ
+mx c u v vx vt : ℝ⟦X⟧
+hc0 : (coeff 0) c = 1
+b' p' m' be' ga' : ℝ⟦X⟧
+hb' : 1 + X ^ 3 * b' - 1 = X ^ 3 * b'
+hc0' : constantCoeff c = 1
+⊢ -(x * dPhi * constantCoeff v) - x ^ 2 * dPhi * constantCoeff v + constantCoeff v * (1 / 2) +
+      constantCoeff u * (1 / 2) =
+    x * dPhi * constantCoeff v - x ^ 2 * dPhi * constantCoeff v + constantCoeff v * (1 / 2) + constantCoeff u * (1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+scratch1135/cov/indep/MustFail1135zr.lean:288:106: error: unsolved goals
+x w dPhi G1 : ℝ
+mx c u v vx vt : ℝ⟦X⟧
+hc0 : (coeff 0) c = 1
+hc1 : (coeff 1) c = 0
+hc2 : (coeff 2) c = -G1
+b' p' m' be' ga' : ℝ⟦X⟧
+hb' : 1 + X ^ 3 * b' - 1 = X ^ 3 * b'
+⊢ x * constantCoeff vx - x * dPhi * (coeff 2) v + x * dPhi * G1 * constantCoeff v + x * w * constantCoeff vt +
+                  x ^ 2 * constantCoeff vx -
+                x ^ 2 * dPhi * (coeff 2) v +
+              (coeff 2) v * (1 / 2) +
+            G1 * constantCoeff v * (-1 / 2) +
+          G1 * constantCoeff u * (-1 / 2) -
+        constantCoeff v +
+      (coeff 2) u * (1 / 2) =
+    x * constantCoeff vx - x * dPhi * (coeff 2) v + x * dPhi * G1 * constantCoeff v + x * w * constantCoeff vt +
+                  x ^ 2 * constantCoeff vx -
+                x ^ 2 * dPhi * (coeff 2) v +
+              (coeff 2) v * (1 / 2) +
+            G1 * constantCoeff v * (-1 / 2) +
+          G1 * constantCoeff u * (-1 / 2) +
+        constantCoeff v +
+      (coeff 2) u * (1 / 2)
+scratch1135/cov/indep/MustFail1135zr.lean:321:4: error: Application type mismatch: The argument
+  coeff2S3 x w dPhi G1 p px m b c u' ux' ut' v' (X ^ 3 * be') (X ^ 3 * ga') hb hc0 hc1 hc2 hp hm hbe3 hga3
+has type
+  (coeff 2) (S3 X x w dPhi p px m b c u' ux' ut' v' (X ^ 3 * be') (X ^ 3 * ga')) =
+    -x * (x - 1) * dPhi * (coeff 2) u' - ((coeff 2) u' + (coeff 2) v') / 2 - x * G1 * dPhi * (coeff 0) u' +
+            x * (x - 1) * (coeff 0) ux' +
+          w * x * (coeff 0) ut' +
+        (coeff 0) u' +
+      G1 * ((coeff 0) u' + (coeff 0) v') / 2
+but is expected to have type
+  (if j ≤ j + 1 then (coeff 1) (S3 X x w dPhi p px m b c u' ux' ut' v' (X ^ 3 * be') (X ^ 3 * ga')) else 0) =
+    -x * (x - 1) * dPhi * (coeff 2) u' - ((coeff 2) u' + (coeff 2) v') / 2 - x * G1 * dPhi * (coeff 0) u' +
+            x * (x - 1) * (coeff 0) ux' +
+          w * x * (coeff 0) ut' +
+        (coeff 0) u' +
+      G1 * ((coeff 0) u' + (coeff 0) v') / 2
+in the application
+  ⟨coeff0S3 x w dPhi p px m b c u' ux' ut' v' (X ^ 3 * be') (X ^ 3 * ga') hb hc0 hp hm hbe3 hga3,
+    coeff2S3 x w dPhi G1 p px m b c u' ux' ut' v' (X ^ 3 * be') (X ^ 3 * ga') hb hc0 hc1 hc2 hp hm hbe3 hga3⟩
+scratch1135/cov/indep/MustFail1135zr.lean:340:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  X ^ (j + 3) * ?f
+in the target expression
+  (coeff j)
+        (S4 X x w dPhi p m mx b c (X ^ j * u') (X ^ j * v') (X ^ j * vx') (X ^ j * vt') (X ^ j * (X ^ 3 * be'))
+          (X ^ (j + 1) * ga')) =
+      T40 (pjc x w dPhi G1 j (X ^ j * u') ux ut (X ^ j * v') (X ^ j * vx') (X ^ j * vt')) ∧
+    (coeff (j + 2))
+        (S4 X x w dPhi p m mx b c (X ^ j * u') (X ^ j * v') (X ^ j * vx') (X ^ j * vt') (X ^ j * (X ^ 3 * be'))
+          (X ^ (j + 1) * ga')) =
+      T41 (pjc x w dPhi G1 j (X ^ j * u') ux ut (X ^ j * v') (X ^ j * vx') (X ^ j * vt'))
+
+j : ℕ
+x w dPhi G1 : ℝ
+p m mx b c ux ut : ℝ⟦X⟧
+hb : X ^ 3 ∣ b - 1
+hc0 : (coeff 0) c = 1
+hc1 : (coeff 1) c = 0
+hc2 : (coeff 2) c = -G1
+hp : X ∣ p
+hm : X ∣ m
+u' v' vx' vt' be' ga' : ℝ⟦X⟧
+e3 : ∀ (f : ℝ⟦X⟧), X ^ (j + 3) * f = X ^ j * (X ^ 3 * f)
+hbe3 : X ^ 3 ∣ X ^ 3 * be'
+hga3 : X ^ 3 ∣ X ^ 3 * ga'
+⊢ (coeff j)
+        (S4 X x w dPhi p m mx b c (X ^ j * u') (X ^ j * v') (X ^ j * vx') (X ^ j * vt') (X ^ j * (X ^ 3 * be'))
+          (X ^ (j + 1) * ga')) =
+      T40 (pjc x w dPhi G1 j (X ^ j * u') ux ut (X ^ j * v') (X ^ j * vx') (X ^ j * vt')) ∧
+    (coeff (j + 2))
+        (S4 X x w dPhi p m mx b c (X ^ j * u') (X ^ j * v') (X ^ j * vx') (X ^ j * vt') (X ^ j * (X ^ 3 * be'))
+          (X ^ (j + 1) * ga')) =
+      T41 (pjc x w dPhi G1 j (X ^ j * u') ux ut (X ^ j * v') (X ^ j * vx') (X ^ j * vt'))
+DECL DSS.Proposition3Orders.wrong_S1_link 54
+DECL DSS.Proposition3Orders.wrong_S1_map 91
+DECL DSS.Proposition3Orders.wrong_S2_link 61
+DECL DSS.Proposition3Orders.wrong_S2_map 101
+DECL DSS.Proposition3Orders.wrong_S3_expand 206
+DECL DSS.Proposition3Orders.wrong_S3_link 70
+DECL DSS.Proposition3Orders.wrong_S3_map 111
+DECL DSS.Proposition3Orders.wrong_S3_shift 147
+DECL DSS.Proposition3Orders.wrong_S3_trunc 130
+DECL DSS.Proposition3Orders.wrong_S4_expand 217
+DECL DSS.Proposition3Orders.wrong_S4_link 79
+DECL DSS.Proposition3Orders.wrong_S4_map 122
+DECL DSS.Proposition3Orders.wrong_S4_shift 154
+DECL DSS.Proposition3Orders.wrong_coeff0S3 228
+DECL DSS.Proposition3Orders.wrong_coeff0S4 264
+DECL DSS.Proposition3Orders.wrong_coeff2S3 246
+DECL DSS.Proposition3Orders.wrong_coeff2S4 282
+DECL DSS.Proposition3Orders.wrong_coeffS1 161
+DECL DSS.Proposition3Orders.wrong_coeffS2 182
+DECL DSS.Proposition3Orders.wrong_coeffS3 300
+DECL DSS.Proposition3Orders.wrong_coeffS4 323
+DECL DSS.Proposition3Orders.wrong_hasDerivAt_E1 21
+DECL DSS.Proposition3Orders.wrong_hasDerivAt_E2 32
+DECL DSS.Proposition3Orders.wrong_lin1_smul 44
+DECL DSS.Proposition3Orders.wrong_lin2_smul 49
