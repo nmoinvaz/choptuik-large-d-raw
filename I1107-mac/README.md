@@ -153,5 +153,6 @@ over fit choices, not an error bar. The planted checks: a fold (1 + e/0.055)^½ 
 
 - `pin_rdf.svg`: rDF (Δ's gain on the residual) and max|F| against n on the pinned marches, accepted points only, with
   the visibility bar 1e-12 and jP 11's first visible point (n −39.76) marked. Drawn on the Mac by
-  `hp/i1107/plot_pin.py I1107-dh610/step3/pin -o pin_rdf.svg` (code 9640248a) from dh610's CSVs as of 23:25 UTC
-  (`checks3.csv`, `pin16j11/pinc.csv`, `pin16j9/pind.csv`).
+  `hp/i1107/plot_pin.py I1107-dh610/step3/pin -o pin_rdf.svg` from dh610's CSVs (`checks3.csv`, `pin16j11/pinc.csv`,
+  `pin16j9/pind.csv`): first at code 9640248a with the CSVs of 23:25 UTC, then with x_m^(1−n) (x_m 0.21875) added and
+  the CSVs of 01:10 UTC (jP 9 to n −52.9).

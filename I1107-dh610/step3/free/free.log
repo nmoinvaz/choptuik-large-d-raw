@@ -1,0 +1,10 @@
+exit a 0
+exit b 0
+exit bc 0
+exit c 1
+c: no result (list index out of range)
+A : Delta 1.32743964537679183, series 1.34285798195387715, diff -1.542e-02, max|F| 6.81e-05: FAIL
+B : Delta 1.3432202329479432, Delta_A diff +1.578e-02, max|F| 3.30e-05: FAIL
+BC: Delta 1.45916715991199102, its own (series) Delta diff +1.348e-05, max|F| 4.62e-16: fails B as required
+stage 2: not met: {'A': False, 'B': False, 'BC': True}
+judge2 exit 1

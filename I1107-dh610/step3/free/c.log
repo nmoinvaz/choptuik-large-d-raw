@@ -1,0 +1,57 @@
+{"at": -0.02515359168241966, "start": "pinc_0004_z0.npz", "e_start": -0.02515359168241966, "kr": 40, "mutate": "coupling"}
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/nathan/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/home/nathan/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/home/nathan/Source/choptuik-1107-pin0/hp/i1107/negn_dd.py", line 550, in _cols
+    F = p.residual(z1, (eh, el))
+  File "/home/nathan/Source/choptuik-1107-pin0/hp/i1107/negn_dd.py", line 508, in residual
+    Ph, Mhh, Ch = self.step_in(Ph, Mhh, Ch, om, n, eq)
+                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1107-pin0/hp/i1107/negn_dd.py", line 465, in step_in
+    S = self.regular_series(xa, Ph, Mhh, Ch, om, n, eq)
+  File "/home/nathan/Source/choptuik-1107-pin0/hp/i1107/negn_dd.py", line 424, in regular_series
+    ABi = inv_dd(Q.sub(Q.sub(Q.mul(om, self.De), Q.mul(nm1, self.I)), Q.diag(qk)))
+  File "/home/nathan/Source/choptuik-1107-pin0/hp/i1107/negn_dd.py", line 70, in inv_dd
+    h, l_ = Q.solve(A, (ej, z))
+            ~~~~~~~^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1107-pin0/hp/i1107/ddarr.py", line 128, in solve
+    h, l_ = md.dd_solve(np.ascontiguousarray(A[0], float), np.ascontiguousarray(A[1], float),
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        np.ascontiguousarray(b[0], float), np.ascontiguousarray(b[1], float))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-large-d/.venv/lib/python3.14/site-packages/multidouble/__init__.py", line 129, in dd_solve
+    return _md.dd_solve(_f64(ah, "ah"), _f64(al, "al"), _f64(bh, "bh"), _f64(bl, "bl"))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: singular or non-finite pivot at column 0 (NaN)
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1107-pin0/hp/i1107/negn_march.py", line 439, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/choptuik-1107-pin0/hp/i1107/negn_march.py", line 433, in main
+    {"pos": cmd_pos, "jump": cmd_jump, "neg": cmd_neg, "at": cmd_at, "remesh": cmd_remesh, "radius": cmd_radius,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     "jumptest": cmd_jumptest, "hp": cmd_hp, "fix": cmd_fix, "seed": cmd_seed}[a.cmd](a)
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/nathan/Source/choptuik-1107-pin0/hp/i1107/negn_march.py", line 310, in cmd_at
+    z, nF, hist = newton(prob, jac, z, e_t, it_max=a.it, tol=a.tol, log=log)
+                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1107-pin0/hp/i1107/negn_dd.py", line 609, in newton
+    J = jac(z, e)
+  File "/home/nathan/Source/choptuik-1107-pin0/hp/i1107/negn_dd.py", line 584, in __call__
+    res = self.pool.map(_cols, args) if self.pool else [_cols(a) for a in args]
+          ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/nathan/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/nathan/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/multiprocessing/pool.py", line 774, in get
+    raise self._value
+ValueError: singular or non-finite pivot at column 0 (NaN)
