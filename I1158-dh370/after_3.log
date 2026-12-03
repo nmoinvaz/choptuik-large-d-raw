@@ -1,0 +1,8 @@
+4 --load-B, B made at order 24, LOHNER_ORDER = 24: exit 0 (wanted 0) OK   rho_6a = 2.121e-01 < 1: True  => all J_D,mu(0.3) = 0 implies psi = 0 (whole jump): True
+4 mutation: B made at order 20, LOHNER_ORDER = 24 (refused): exit 1 (wanted 1) OK   LOHNER_ORDER = 24 differs from the order 20 that made the saved B: refused
+4 mutation: B without lohner_order (refused): exit 1 (wanted 1, output with "records no Lohner order") OK   the saved B records no Lohner order (saved before #1155): refused; save it again with --save-B
+FIXED-POINT GUARDS (ONLY=^4 (--load-B|mutation: B)): the controls that ran are as expected
+
+real	0m6.726s
+user	0m6.604s
+sys	0m0.106s

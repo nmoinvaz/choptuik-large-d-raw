@@ -1,0 +1,13 @@
+unit: q containing 0: no error; expected no error  OK
+unit: q = 1 +- 1e-9 (mutation): RuntimeError; expected RuntimeError  OK
+validated_int.Lohner.step, q[0] = 1 (mutation): RuntimeError; expected RuntimeError  OK
+LohnerM2.step, clean set: True; expected True  OK
+LohnerM2.step, q[0] = 1 (mutation): RuntimeError; expected RuntimeError  OK
+LohnerM.step, q[0] = 1 (mutation): RuntimeError; expected RuntimeError  OK
+AdjLohner.step, clean set: True; expected True  OK
+AdjLohner.step, q[0] = 1 (mutation): no error; expected RuntimeError  UNEXPECTED
+LOHNER GUARD SOME UNEXPECTED
+
+real	0m0.732s
+user	0m0.714s
+sys	0m0.016s

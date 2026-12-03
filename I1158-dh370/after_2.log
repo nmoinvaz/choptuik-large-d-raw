@@ -1,0 +1,6 @@
+4 orders recorded and equal (ray.json 12, row_00 12): exit 0 (wanted 0) OK   LEMMA 6b_1 CHECK: PASS
+4 mutation: ray.json 12, row_00.json 24: exit 3 (wanted 3) OK   Lohner order: FAIL: the runs were made with different Lohner orders: ray.json 12, row_00.json 24, row_01.json 12, row_02.json 12, row_03.jso
+4 mutation: ray.json not recorded, every row 24: exit 3 (wanted 3, output with "ray.json not recorded") OK   Lohner order: FAIL: the runs were made with different Lohner orders: ray.json not recorded (made at ORDER = 12
+4 ray.json not recorded, every row 12 (a stored run, accepted): exit 0 (wanted 0, output with "Lohner order: 12, 12 of 13") OK   LEMMA 6b_1 CHECK: PASS
+4 every run recorded at 24 (the order printed is 24): exit 0 (wanted 0, output with "Lohner order: 24, 13 of 13") OK   LEMMA 6b_1 CHECK: PASS
+FIXED-POINT GUARDS (ONLY=^4 (orders|mutation: ray|ray|every)): the controls that ran are as expected
