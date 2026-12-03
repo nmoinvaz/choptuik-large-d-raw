@@ -27,6 +27,6 @@ are identical to e095a329, the report's commit.
 Any difference from the report is listed in VERDICT.md, not explained away. Logs: `logs/NN_name.log`, `.rc`, `commands.txt`.
 
 Result: `VERDICT.md` (18 rows; one discrepancy, D1: the sprite's committed `gamma_tau_lowD.csv` has LF, the writer writes CRLF).
-Scripts: `run.sh` (rows 1 to 12 and 14 to 20 of `logs/commands.txt`), `ctl_gamma_tau.py` (the `gamma_tau_3044` item on any CSV).
+Scripts: `run.sh` and, after the fold of the CRLF commit, `run2.sh` (`logs2/`) (rows 1 to 12 and 14 to 20 of `logs/commands.txt`), `ctl_gamma_tau.py` (the `gamma_tau_3044` item on any CSV).
 The other commands are in `logs/commands.txt`. Removed as redundant copies: `all_values.csv` before and rebuilt (same
 md5 0fa17e207a442584ec1e6dff9958943c, `logs/md5_inputs.txt`) and `delta_dd_lowD.csv` before (unchanged by the rebuild).

@@ -1,0 +1,17 @@
+01_lowD_rebuild | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_lowD.py --raw /home/nathan/Source/raw-i1162 | exit 0 | 1 s
+02_lowD_verify | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_lowD.py --raw /home/nathan/Source/raw-i1162 --verify | exit 0 | 0 s
+03_lowD_mut_gamma | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_lowD.py --raw /home/nathan/Source/raw-i1162 --verify --mutate=tau_gamma | exit 1 | 0 s
+04_lowD_mut_sign | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_lowD.py --raw /home/nathan/Source/raw-i1162 --mutate=signchanges | exit 1 | 0 s
+05_tau_check | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_lowD_tau_check.py --raw /home/nathan/Source/raw-i1162 | exit 0 | 0 s
+06_tau_check_nosign | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_lowD_tau_check.py --raw /home/nathan/Source/raw-i1162 --mutate=nosign | exit 1 | 0 s
+07_tau_check_nopass | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_lowD_tau_check.py --raw /home/nathan/Source/raw-i1162 --mutate=nopass | exit 1 | 0 s
+08_tau_check_noF | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_lowD_tau_check.py --raw /home/nathan/Source/raw-i1162 --mutate=noF | exit 1 | 0 s
+09_tau_check_nopivot | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_lowD_tau_check.py --raw /home/nathan/Source/raw-i1162 --mutate=nopivot | exit 1 | 0 s
+10_tau_check_nogamma | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_lowD_tau_check.py --raw /home/nathan/Source/raw-i1162 --mutate=nogamma | exit 1 | 0 s
+11_tau_check_link | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_lowD_tau_check.py --raw /home/nathan/Source/raw-i1162 --mutate=link | exit 1 | 0 s
+12_tau_check_rootcheck | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_lowD_tau_check.py --raw /home/nathan/Source/raw-i1162 --mutate=rootcheck | exit 1 | 0 s
+13_av_rebuild | /home/nathan/Source/choptuik-large-d/.venv/bin/python make_all_values.py --out=/home/nathan/Source/raw-i1162/I1094-dh170/logs2/all_values.rebuilt.csv | exit 0 | 0 s
+14_dv_branch | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_delta_all.py /home/nathan/Source/raw-i1162 --verify | exit 1 | 4 s
+15_dv_branch_mut | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_delta_all.py /home/nathan/Source/raw-i1162 --verify --mutate=tau_gamma | exit 1 | 3 s
+16_cn_selftest | /home/nathan/Source/choptuik-large-d/.venv/bin/python check_numbers.py --selftest | exit 0 | 21 s
+done

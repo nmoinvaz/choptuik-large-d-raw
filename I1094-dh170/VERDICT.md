@@ -70,3 +70,14 @@ lines and the same output on unchanged origin/main.
    D 242.5664 as separate issues, as the report says; both are confirmed on main.
 3. Keep the report's steps 1 to 3 and 5 (merge `wip/mode-horizon-1083` and `wip/i1078-dm` before the README quotes this
    gamma; the M' 160 control and an M' 192 value; #1070's gamma at D 3.15 and 3.425; README text).
+
+## After t5's finishing order (2026-12-03 23:0x UTC)
+
+origin/main had not moved (3b0f778e on GitHub at 22:47 UTC; #1159's all_values.csv change, 2405b32c, is already in it), so
+the rebase onto it was a no-op and nothing conflicted. aa2c3e6d was folded into af470138 with `git commit --fixup` and
+`GIT_SEQUENCE_EDITOR=: git rebase --autosquash`: `wip/i1094-review` is now three commits, fa79a54a (the sprite's commit 1
+with the CRLF table), 3d0a3247, 78cb7cab; its tree equals aa2c3e6d's. Second pass (`run2.sh`, `logs2/`): rebuild leaves
+`delta_dd_lowD.csv` and `gamma_tau_lowD.csv` byte-identical to the committed files (D1 closed); `--verify` 45 of 45,
+`tau_gamma` 44 of 45; `signchanges` exit 1; `export_lowD_tau_check.py` PASS and its 7 mutations exit 1 with two WRONG
+lines each; `all_values.csv` rebuilds byte for byte (md5 0fa17e20); `export_delta_all.py --verify` prints the first pass's
+output; `check_numbers.py --selftest` 2369 of 2369. Pushed with `--force-with-lease` on its own branch.
