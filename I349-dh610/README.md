@@ -14,3 +14,37 @@ Part 1, Main results (README lines 85 to 189), predicted from the dh170 pass of 
   (dh170's time for `fast_eigenvalues`), within a factor 2.
 - `fixed_point`, `fixed_point_M`, `validated_int`, `krawczyk`: NOT RUN as named code with no quoted invocation or number, as before.
 A different verdict is a change since 2026-11-22 and is reported with its cause if one is known.
+
+## Part 0 results (2026-12-03, dh610)
+
+- **SETUP.md steps** (`setup.log`): `uv python install 3.14`, `uv venv --seed --python 3.14 .venv`, `uv pip install -r requirements.txt` all exit 0 (uv had 3.14 cached,
+  so the 0.8 s is not a first-install time). `git clone` of the raw-data repository beside the checkout, as SETUP.md says, was still running at 9.1 GB
+  on disk when this part was written. SETUP.md's table says "about 1 GB" of disk and "the raw-data repository's about 220 MB": both are off by an order
+  of magnitude. Reported, not fixed.
+- **The tool against today's README** (`rows_list.txt`): 110 rows, 1 stale span (`formula_refit`), 0 lost locators; only 7 rows run a script that changed since
+  d7d54ccf. The script is dh170's, with two changes in this copy (`reproduce_readme.py.diff`): the control's third plant target is now `| 1000 | 1.654240854146 | 0.499250 |`,
+  and the whole-README `files_named` check runs only when `--only` is absent or names it.
+- **Control** (`part0/control.md`, `control.log`): PASSED. A planted number flags `lowD_max` only; a changed command flags `lowD_max` only (STALE); a second planted number
+  flags `values_table` only; a command that exits 1 and a missing named file flag; the unplanted rows are OK. **The first attempt did not run**:
+  `AssertionError: the plant target of 'number planted in a second row' is not unique` (`part0/control_first_attempt.log`). Cause: README line 491 now reads
+  `| 1000 | 1.654240854146 | 0.499250 |`, with more digits of Delta than when the script was written, so the old target matched nothing. One string was updated and the control rerun.
+- **`--links`** (`part0/links.log`, exit 1): 28 external links (not fetched), 169 relative links, 18 images, 100 anchors resolve; 23 footnotes defined, 16 referenced; **7 broken:**
+  [^15], [^16], [^18] to [^22] are defined and never referenced (dh170's proposed fix 6 still stands).
+- **`--coverage`** (`part0/coverage.log`): 2 code spans that look like commands and are no row (line 279 `python3 ../formula_all.py --exact`, line 871 `hp/ladder_fit.py`). Its file-name check
+  ran while the raw clone was still downloading, so its 4 "not found anywhere" (`I200-mac/identity_check.py`, `_J1000_phys.json`, `I1087-mm5/`, `T76/`) are provisional and the check reruns when
+  the clone ends.
+
+## Part 1 results: Main results, README lines 85 to 189 (`part1/`, `part1/table.md`)
+
+4 OK, 4 NOT RUN, as predicted. None of the four run rows quotes a number, so each tests only "runs from its stated directory and exits 0".
+
+| row | README line | verdict | wall here | wall on dh170 |
+|---|---|---|---|---|
+| `largeD_formal_check` | 158 | OK | 10 s | 39 s |
+| `largeD_transport_sympy` | 160 | OK | 4 s | 18 s |
+| `heat_form` | 164 | OK | 1 s | 2 s |
+| `fast_eigenvalues` | 176 | OK | 1 s | 3 s |
+| `fixed_point`, `fixed_point_M`, `validated_int`, `krawczyk` | 167 | NOT RUN | | as before: named as code, no invocation or number quoted |
+
+The prediction of "within a factor 2" of dh170's times missed: dh610 is 2 to 4.5 times faster (i7-12700 against dh170's 8 threads and a busier machine). The verdicts did not change.
+No trend in this part, so no graph.

@@ -1,0 +1,8 @@
+1092c1092
+<     elif "files_named" not in done:
+---
+>     elif "files_named" not in done and (not args.only or "files_named" in args.only.split(",")):   # t5s: --only runs the named rows only
+1123c1123
+<         "number planted in a second row": ("| 1000 | 1.65424086 | 0.499250 |", "| 1000 | 1.65424086 | 0.499251 |", ["values_table"]),
+---
+>         "number planted in a second row": ("| 1000 | 1.654240854146 | 0.499250 |", "| 1000 | 1.654240854146 | 0.499251 |", ["values_table"]),

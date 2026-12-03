@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-i349/clone/reproduce_readme.py", line 1157, in <module>
+    sys.exit(main() or 0)
+             ~~~~^^
+  File "/home/nathan/Source/choptuik-i349/clone/reproduce_readme.py", line 815, in main
+    return cmd_control(ctx, readme, args)
+  File "/home/nathan/Source/choptuik-i349/clone/reproduce_readme.py", line 1128, in cmd_control
+    assert readme.count(a) == 1, f"the plant target of '{name}' is not unique in this README"
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: the plant target of 'number planted in a second row' is not unique in this README
+exit 1
