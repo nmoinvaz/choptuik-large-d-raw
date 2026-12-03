@@ -144,6 +144,15 @@ bash live_0303/run_h19_outer0.sh w/stop_rule_D50000.log --mutate    # h19_outer0
 `live_0303/run_0303/`. Its `drop_last` control at D 50000 exits 1 (did not fire): h19's fall of 0.83 widened the fit spread, so
 dropping h19 narrows it, and the control's test (verdict changes or spread widens) is not met. The threshold is unchanged.
 
+The graph of h19's shift against its band and rule (b)'s limits, and of the falls against D (`graph/i1146_h19.svg`, the numbers
+it draws in `graph/i1146_h19.out`), is made by
+
+```
+python3 -I graph/plot_i1146_h19.py far_shifts.csv live_0303/far_shifts_D50000_0303.csv live_0203b/h19_prediction.out live_0303/run_0303/stop_rule_D50000.log <hp dir> graph/i1146_h19.svg c63a3dded
+```
+
+The last argument is the data commit named in the graph's footnote.
+
 | file | what it holds |
 |---|---|
 | `live_0303/h19_outer0.py`, `.out` | h19's dDelta and shift against the registered band, rule (b) against the registered limit and the live fit, the outcome, and the end time against each prediction |
