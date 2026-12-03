@@ -68,3 +68,7 @@ The first exact probe built its double arguments with a libm pow, which differs 
 ## Step 3 runs (2026-12-03, commit 8656b9ab)
 
 MF (`bash audit_1159.sh <raw>/I1159-mac MF`, la=flint default, 09:2x–09:26 UTC), ML (`DETLA_LA=numpy`, to 09:30), MO (`DETLA_LA_OFF=cexp STEPS=box row`, to 09:36); every step exits 0 (MO skips krawczyk). Compared with I1159-dh370 F2, N2, O2 on #1159.
+
+## Row control and the review fixes (2026-12-03)
+
+MR2 at 8656b9ab: `DETLA_LA_OFF=qr,norms,argsort,inv,solve,matmul STEPS=row bash audit_1159.sh <raw>/I1159-mac MR2`, exit 0 (09:41 UTC); compare with I1159-dh370/RC_*. At 3f185696: `flint_probe.py --tiny > probe_tiny_mac.txt` (exit 0) and the design tables' hash (`design_hash_mac.txt`, 758d0deb283947a8, equal to dh370 and win2).
