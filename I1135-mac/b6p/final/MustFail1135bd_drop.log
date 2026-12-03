@@ -1,0 +1,90 @@
+review/MustFail1135bd.lean:31:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  IntervalIntegrable ?m.49 ?m.52 t 0
+in the target expression
+  IntervalIntegrable g volume 0 t
+
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+f : ℝ → V
+g : ℝ → ℝ
+t : ℝ
+ht : t ≤ 0
+hf : ContinuousOn f (Ioc 0 t)
+hfb : ∀ s ∈ Ioc 0 t, ‖f s‖ ≤ g s
+hg : IntervalIntegrable g volume 0 t
+⊢ IntervalIntegrable f volume 0 t
+review/MustFail1135bd.lean:61:44: error: Application type mismatch: The argument
+  h2
+has type
+  ∫ (s : ℝ) in 0..τ, wt n a s ≤ rexp (n * psi τ) * τ ^ (a + 1) / (n / 2 + a + 1)
+but is expected to have type
+  ∫ (x : ℝ) in 0..τ, wt n a x ≤ rexp (n * psi τ) * τ ^ (a + 1) / (n + a + 1)
+in the application
+  mul_le_mul_of_nonneg_left h2
+review/MustFail1135bd.lean:70:74: error: unsolved goals
+case calc.step
+V : Type u_1
+W : Type u_2
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace ℝ V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace ℝ W
+A : ℝ → W →L[ℝ] V
+G : ℝ → V →L[ℝ] W
+y : ℝ → V
+n a ρ α β T τ m : ℝ
+hn : 0 ≤ n
+ha : 0 ≤ a
+hρ : ρ < 1
+hα : 0 ≤ α
+hβ : 0 ≤ β
+hT1 : T < 1
+hG : ContinuousOn G (Ioc 0 T)
+hAb : ∀ τ ∈ Ioc 0 T, ‖A τ‖ ≤ α * (rexp (n * psi τ))⁻¹ * τ ^ (-(a + ρ))
+hGb : ∀ s ∈ Ioc 0 T, ‖G s‖ ≤ β * (rexp (n * psi s) * s ^ a)
+hτ : τ ∈ Ioc 0 T
+hy : ContinuousOn y (Ioc 0 τ)
+hyb : ∀ s ∈ Ioc 0 τ, ‖y s‖ ≤ m
+hI : ‖∫ (s : ℝ) in 0..τ, (G s) (y s)‖ ≤ β * m * (rexp (n * psi τ) * τ ^ (a + 1) / (n / 2 + a + 1))
+hm : 0 ≤ m
+hE : rexp (n * psi τ) ≠ 0
+hD : 0 < n / 2 + a + 1
+hpow : τ ^ (-(a + ρ)) * τ ^ (a + 1) = τ ^ (1 - ρ)
+hTρ : τ ^ (1 - ρ) ≤ T ^ (1 - ρ)
+⊢ α * β * T ^ (1 - ρ) / (n / 2 + a + 1) * m ≤ α * β * T / (n / 2 + a + 1) * m
+review/MustFail1135bd.lean:173:25: error: Application type mismatch: The argument
+  norm_nonneg k
+has type
+  0 ≤ ‖k‖
+but is expected to have type
+  0 ≤ ‖k‖ * 0
+in the application
+  gronwall_history (norm_nonneg k)
+review/MustFail1135bd.lean:174:22: error: Type mismatch
+  hfb r hrc τ ⟨hτ.left, LT.lt.le hτ.right⟩ M hM
+has type
+  ‖(A τ) (gint G k r τ)‖ ≤ K * (‖k‖ + M)
+but is expected to have type
+  ‖(A τ) (gint G k r τ)‖ ≤ K * (‖k‖ * 0 + M)
+review/MustFail1135bd.lean:403:37: error: Application type mismatch: The argument
+  rpow_nonneg (LT.lt.le ht.left) ?m.522
+has type
+  0 ≤ t ^ ?m.522
+but is expected to have type
+  0 ≤ t
+in the application
+  mul_nonneg
+    (le_of_lt
+      (div_pos
+        (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl (Nat.ble 1 1)))
+        (sub_pos_of_lt hρ1)))
+    (rpow_nonneg (LT.lt.le ht.left) ?m.522)
+review/MustFail1135bd.lean:404:2: error: unsolved goals
+case refine_3
+ρ T : ℝ
+hρ1 : ρ < 1
+h1ρ : 0 < 1 - ρ
+t : ℝ
+ht : t ∈ Ioo 0 T
+⊢ (1 - ρ)⁻¹ * t ^ (1 - ρ) ≤ (1 - ρ)⁻¹ * t

@@ -1,0 +1,7 @@
+#1135 row 15 check, part order, mut 'rho1'
+P1 ||W - I|| at t = 1e-20 <= 1e-9                              3.508e+00                    FAIL
+P1 max ||W(t0=1e-30) - W(t0=1e-40)|| on [1e-20, 1/2] <= 1e-9   8.597e+00                    FAIL
+P2 ||W - I||/t^(1-rho) max/min on [1e-20, 1e-4] <= 1.5         154.0490 (0.02827..4.355)    FAIL
+P3 ||W - I||/t at 1e-20 over 1e-4 >= 1e4                       6.836e+15                    PASS
+P3 control rho = 0: ||W - I||/t max/min on [1e-20, 1e-4] <= 5  2.9442                       PASS
+FAIL: 3

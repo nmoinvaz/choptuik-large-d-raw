@@ -1,0 +1,69 @@
+review/MustFail1135bc.lean:28:84: error: unsolved goals
+V : Type u_1
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace ℂ V
+ι : Type u_2
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+P : ι → V →L[ℂ] V
+hP : ∀ (i j : ι), P i * P j = if i = j then P i else 0
+α β : ι → ℂ
+i : ι
+x✝ : i ∈ Finset.univ
+⊢ (α i * β i) • P i = (α i + β i) • P i
+review/MustFail1135bc.lean:35:80: error: unsolved goals
+μ : ℂ
+t : ℝ
+ht : 0 < t
+⊢ μ.re = μ.im ∨ t = 0 ∨ t = 1 ∨ t = -1
+review/MustFail1135bc.lean:41:2: error: Type mismatch
+  HasDerivAt.cexp (HasDerivAt.const_mul μ (HasDerivAt.ofReal_comp (hasDerivAt_log (LT.lt.ne' ht))))
+has type
+  HasDerivAt (fun x => Complex.exp (μ * ↑(log x))) (Complex.exp (μ * ↑(log t)) * (μ * ↑t⁻¹)) t
+but is expected to have type
+  HasDerivAt (epow μ) (epow μ t * (μ * ↑t)) t
+review/MustFail1135bc.lean:61:2: error: 'change' tactic failed, pattern
+  t⁻¹ • (∑ i, μ i • P i) ((∑ i, epow (μ i) t • P i) v) = ↑t⁻¹ • (∑ i, μ i • P i) ((∑ i, epow (μ i) t • P i) v)
+is not definitionally equal to target
+  (t • gen μ P ∘SL pw μ P t) v =
+    ((ContinuousLinearMap.restrictScalarsL ℂ V V ℝ ℝ) (↑t⁻¹ • ((∑ i, μ i • P i) * ∑ i, epow (μ i) t • P i))) v
+review/MustFail1135bc.lean:68:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, (?α i * ?β i) • P i
+in the target expression
+  pw μ P t ∘SL pw ν P t = ContinuousLinearMap.restrictScalars ℝ (∑ i, (epow (μ i) t + epow (ν i) t) • P i)
+
+V : Type u_1
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace ℂ V
+ι : Type u_2
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+μ ν : ι → ℂ
+P : ι → V →L[ℂ] V
+hP : ∀ (i j : ι), P i * P j = if i = j then P i else 0
+t : ℝ
+⊢ pw μ P t ∘SL pw ν P t = ContinuousLinearMap.restrictScalars ℝ (∑ i, (epow (μ i) t + epow (ν i) t) • P i)
+review/MustFail1135bc.lean:77:2: error: `simp` made no progress
+review/MustFail1135bc.lean:84:2: error: Tactic `assumption` failed
+
+V : Type u_1
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace ℂ V
+ι : Type u_2
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+μ : ι → ℂ
+P : ι → V →L[ℂ] V
+hP : ∀ (i j : ι), P i * P j = if i = j then P i else 0
+hI : ∑ i, P i = 1
+t : ℝ
+this : pw μ P t ∘SL pw (-μ) P t = 1
+⊢ pw μ P t ∘SL pw μ P t = 1
+review/MustFail1135bc.lean:92:78: error: Application type mismatch: The argument
+  hμ i
+has type
+  (μ i).re ≤ a
+but is expected to have type
+  a ≤ (μ i).re
+in the application
+  rpow_le_rpow_of_exponent_ge ht.left ht.right (hμ i)

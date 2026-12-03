@@ -1,0 +1,75 @@
+scratch1135/b6p/review/dev_MustFail1135ba.lean:21:53: error: Type mismatch
+  exp_pos ?m.5
+has type
+  0 < rexp ?m.5
+but is expected to have type
+  1 < bw c₀ ρ t
+scratch1135/b6p/review/dev_MustFail1135ba.lean:24:65: error: unsolved goals
+c₀ ρ : ℝ
+hρ : ρ < 1
+⊢ 1 = 2
+scratch1135/b6p/review/dev_MustFail1135ba.lean:31:28: error: failed to prove positivity/nonnegativity/nonzeroness
+scratch1135/b6p/review/dev_MustFail1135ba.lean:37:59: error: linarith failed to find a contradiction
+c₀ ρ : ℝ
+hρ : ρ < 2
+a✝ : 1 - ρ < 0
+⊢ False
+failed
+scratch1135/b6p/review/dev_MustFail1135ba.lean:45:36: error: Application type mismatch: The argument
+  hc₀
+has type
+  -1 ≤ c₀
+but is expected to have type
+  0 ≤ c₀
+in the application
+  mul_le_mul_of_nonneg_left h hc₀
+scratch1135/b6p/review/dev_MustFail1135ba.lean:49:58: error: unsolved goals
+c₀ ρ t : ℝ
+hρ : ρ < 1
+ht : 0 < t
+h2 : 1 - ρ ≠ 0
+hp : HasDerivAt (fun y => 2 * (c₀ * y ^ (1 - ρ) / (1 - ρ))) (2 * (c₀ * ((1 - ρ) * t ^ (1 - ρ - 1)) / (1 - ρ))) t
+⊢ c₀ = c₀ * 2
+scratch1135/b6p/review/dev_MustFail1135ba.lean:72:2: error: linarith failed to find a contradiction
+case h1
+c₀ ρ t : ℝ
+hρ : ρ < 1
+ht : 0 ≤ t
+hint : IntervalIntegrable (fun τ => 2 * c₀ * τ ^ (-ρ) * bw c₀ ρ τ) volume 0 t
+hftc : ∫ (y : ℝ) in 0..t, 2 * c₀ * y ^ (-ρ) * bw c₀ ρ y = bw c₀ ρ t - 1
+h2 : ∫ (τ : ℝ) in 0..t, 2 * c₀ * τ ^ (-ρ) * bw c₀ ρ τ = 2 * ∫ (τ : ℝ) in 0..t, c₀ * τ ^ (-ρ) * bw c₀ ρ τ
+a✝ : ∫ (τ : ℝ) in 0..t, c₀ * τ ^ (-ρ) * bw c₀ ρ τ < bw c₀ ρ t - 1
+⊢ False
+failed
+scratch1135/b6p/review/dev_MustFail1135ba.lean:152:4: error: Type mismatch
+  mul_le_mul_of_nonneg_right (LE.le.trans (ContinuousMap.norm_coe_le_norm y ⟨t, ht⟩) hyb) (LT.lt.le (bw_pos c₀ ρ t))
+has type
+  ‖y ⟨t, ht⟩‖ * bw c₀ ρ t ≤ 2 * M * bw c₀ ρ t
+but is expected to have type
+  ‖y ⟨t, ht⟩‖ * bw c₀ ρ t ≤ 2 * M
+scratch1135/b6p/review/dev_MustFail1135ba.lean:168:79: error: linarith failed to find a contradiction
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : CompleteSpace E
+L : ℝ → E →L[ℝ] E
+y : ℝ → E
+T c₀ ρ C t : ℝ
+hρ : ρ ≤ 1
+hL : ContinuousOn L (Ioc 0 T)
+hLb : ∀ s ∈ Ioc 0 T, ‖L s‖ ≤ c₀ * s ^ (-ρ)
+hy : ContinuousOn y (Ioc 0 T)
+hyb : ∀ s ∈ Ioc 0 T, ‖y s‖ ≤ C
+ht0 : 0 ≤ t
+htT : t ≤ T
+a✝ : -ρ ≤ -1
+⊢ False
+failed
+scratch1135/b6p/review/dev_MustFail1135ba.lean:218:25: error: Application type mismatch: The argument
+  hxb
+has type
+  ∀ t ∈ Icc 0 T, ‖x t‖ ≤ 2 * ‖x₀‖ * bw c₀ ρ t
+but is expected to have type
+  ∀ t ∈ Icc 0 T, ‖x t‖ ≤ 2 * ‖x₀‖
+in the application
+  And.intro hxb

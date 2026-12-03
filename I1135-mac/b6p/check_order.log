@@ -1,0 +1,7 @@
+#1135 row 15 check, part order, mut None
+P1 ||W - I|| at t = 1e-20 <= 1e-9                              1.719e-14                    PASS
+P1 max ||W(t0=1e-30) - W(t0=1e-40)|| on [1e-20, 1/2] <= 1e-9   5.117e-14                    PASS
+P2 ||W - I||/t^(1-rho) max/min on [1e-20, 1e-4] <= 1.5         1.1865 (1.643..1.949)        PASS
+P3 ||W - I||/t at 1e-20 over 1e-4 >= 1e4                       5.275e+04                    PASS
+P3 control rho = 0: ||W - I||/t max/min on [1e-20, 1e-4] <= 5  2.9442                       PASS
+ALL PASS

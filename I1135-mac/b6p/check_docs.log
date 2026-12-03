@@ -1,0 +1,20 @@
+#1135 row 15 check, part docs, mut None
+integral_G: l(1/10) < 0.585                                    0.584795                     PASS
+integral_G: int_0^tau e^(2psi) >= e^(2psi(tau)) tau/2.17       0.0111111 / 0.0108096        PASS
+integral_G: int_0^tau e^(2psi) > e^(2psi(tau)) tau/3 (the break) 0.0111111 / 0.00781893       PASS
+integral_G: int <= e^(2psi(tau)) tau/(n/2 + 1) (the theorem)   0.0111111 / 0.0117284        PASS
+norm_AG: |A(tau) int_0^tau G y| > T (the break)                0.5 / 0.25                   PASS
+norm_AG: |A(tau) int_0^tau G y| <= T^(1-rho) (the theorem)     0.5 / 0.5                    PASS
+norm_kern: ||pwi E21 pw|| > kappa B = 2 (the break)            4                            PASS
+norm_kern: ||pwi E21 pw|| <= kappa^2 B = 4 (the theorem)       4                            PASS
+transport: residual of t u2' = u2/2 + t u1 at t = .1, .3, c' = 0, 1 9.86e-32                     PASS
+transport: ||W - I|| = 2t^(1/2) > 4 bw(1,1/2,1/2) t at t = 1e-4 (the break) 0.02 / 0.00676753            PASS
+continuous_bw: bw(1, 3/2, 1e-8) < 1e-100, bw(1, 3/2, 0) = 1    0                            PASS
+bw_pos: bw(0, 0, 1) = 1, not > 1                               1                            PASS
+one_le_bw: bw(-1, 0, 1) = e^-2 < 1                             0.135335                     PASS
+monotoneOn_bw: bw(-1, 0, 1) < bw(-1, 0, 0)                     0.135335 / 1                 PASS
+hasDerivAt_bw: bw' = 2 bw != bw at t = 1                       14.7781 / 7.38906            PASS
+integral_bw: int_0^1 bw = (bw(1) - 1)/2 != bw(1) - 1           3.19453 / 6.38906            PASS
+volterra: x(3) = e^3 > 2 = 2M                                  20.0855                      PASS
+intervalIntegrable_of_bound: int_1e-30^1 ds/s > 60             69.0776                      PASS
+ALL PASS

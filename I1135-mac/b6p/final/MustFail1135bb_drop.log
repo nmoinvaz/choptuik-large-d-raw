@@ -1,0 +1,55 @@
+review/MustFail1135bb.lean:27:85: error: unsolved goals
+case calc.step
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+T0 : V →L[ℝ] V
+a ρ κ B s : ℝ
+P : PowerFamily T0 a ρ κ
+T1 : ℝ → V →L[ℝ] V
+hs : s ∈ Ioc 0 1
+hB : ‖T1 s‖ ≤ B
+h1 : ‖P.pwi s‖ ≤ κ * s ^ (-(a + ρ))
+h2 : ‖P.pw s‖ ≤ κ * s ^ a
+hp1 : 0 ≤ κ * s ^ (-(a + ρ))
+hpow : s ^ (-(a + ρ)) * s ^ a = s ^ (-ρ)
+⊢ κ ^ 2 * B * s ^ (-ρ) ≤ κ * B * s ^ (-ρ)
+review/MustFail1135bb.lean:44:25: error: Application type mismatch: The argument
+  ht
+has type
+  t ∈ Ici 0
+but is expected to have type
+  0 < t
+in the application
+  P.deriv t ht
+review/MustFail1135bb.lean:51:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Module.Finite ℝ V
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+review/MustFail1135bb.lean:47:86: error: unsolved goals
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+f g : V →L[ℝ] V
+h : f ∘SL g = 1
+h1 : ↑f ∘ₗ ↑g = LinearMap.id
+⊢ g ∘SL f = 1
+review/MustFail1135bb.lean:58:28: error: linarith failed to find a contradiction
+X : Type u_2
+Y : Type u_3
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+inst✝¹ : NormedAddCommGroup Y
+inst✝ : NormedSpace ℝ Y
+f : X →L[ℝ] Y
+hf : ‖f‖ ≤ 2
+x : X
+a✝ : ‖x‖ < ‖f‖ * ‖x‖
+⊢ False
+failed
+review/MustFail1135bb.lean:61:53: error: Type mismatch
+  ContinuousLinearMap.norm_id_le
+has type
+  ‖ContinuousLinearMap.id ?m.22 ?m.23‖ ≤ 1
+but is expected to have type
+  ‖1‖ < 1

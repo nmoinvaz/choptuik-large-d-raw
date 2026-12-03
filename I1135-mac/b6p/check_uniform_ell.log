@@ -1,0 +1,23 @@
+/Users/nathan/venv-314/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2820: RuntimeWarning: overflow encountered in multiply
+  s = (x.conj() * x).real
+/Users/nathan/Source/choptuik-1135/lean/scratch1135/b6p/check_b6p_full.py:170: RuntimeWarning: divide by zero encountered in divide
+  nr = np.linalg.norm((KS + r) / e - KS, axis=1) / np.linalg.norm(KS, axis=0)
+/Users/nathan/Source/choptuik-1135/lean/scratch1135/b6p/check_b6p_full.py:170: RuntimeWarning: overflow encountered in divide
+  nr = np.linalg.norm((KS + r) / e - KS, axis=1) / np.linalg.norm(KS, axis=0)
+/Users/nathan/Source/choptuik-1135/lean/scratch1135/b6p/check_b6p_full.py:170: RuntimeWarning: invalid value encountered in divide
+  nr = np.linalg.norm((KS + r) / e - KS, axis=1) / np.linalg.norm(KS, axis=0)
+/Users/nathan/venv-314/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2820: RuntimeWarning: invalid value encountered in multiply
+  s = (x.conj() * x).real
+#1135 row 15 check, part uniform, mut 'ell'
+n =    4  n sup||r||/||k|| = 1e+40  n sup||v||/(e^(n psi) t ||k||) = 2.54869
+n =   16  n sup||r||/||k|| = inf  n sup||v||/(e^(n psi) t ||k||) = 3.02674
+n =   64  n sup||r||/||k|| = nan  n sup||v||/(e^(n psi) t ||k||) = 3.12647
+n =  256  n sup||r||/||k|| = nan  n sup||v||/(e^(n psi) t ||k||) = 3.14797
+n = 1024  n sup||r||/||k|| = nan  n sup||v||/(e^(n psi) t ||k||) = 3.1531
+P4 q_r(1024)/q_r(256) in [0.8, 1.25]                           nan                          FAIL
+P4 max_n q_r(n) <= 1.25 q_r(1024)                              nan                          FAIL
+P4 q_v(1024)/q_v(256) in [0.8, 1.25]                           1.0016                       PASS
+P4 max_n q_v(n) <= 1.25 q_v(1024)                              1.0000                       PASS
+planted Q = 0: sup||r|| <= 1e-9                                4.751e-15                    PASS
+accuracy: q_r, q_v(1024) at rtol 1e-9 against 1e-11, relative <= 1e-6 nan                          FAIL
+FAIL: 3

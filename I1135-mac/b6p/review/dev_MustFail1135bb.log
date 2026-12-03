@@ -1,0 +1,103 @@
+scratch1135/b6p/review/dev_MustFail1135bb.lean:27:85: error: unsolved goals
+case calc.step
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+T0 : V →L[ℝ] V
+a ρ κ B s : ℝ
+P : PowerFamily T0 a ρ κ
+T1 : ℝ → V →L[ℝ] V
+hs : s ∈ Ioc 0 1
+hB : ‖T1 s‖ ≤ B
+h1 : ‖P.pwi s‖ ≤ κ * s ^ (-(a + ρ))
+h2 : ‖P.pw s‖ ≤ κ * s ^ a
+hp1 : 0 ≤ κ * s ^ (-(a + ρ))
+hpow : s ^ (-(a + ρ)) * s ^ a = s ^ (-ρ)
+⊢ κ ^ 2 * B * s ^ (-ρ) ≤ κ * B * s ^ (-ρ)
+scratch1135/b6p/review/dev_MustFail1135bb.lean:44:25: error: Application type mismatch: The argument
+  ht
+has type
+  t ∈ Ici 0
+but is expected to have type
+  0 < t
+in the application
+  P.deriv t ht
+scratch1135/b6p/review/dev_MustFail1135bb.lean:51:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Module.Finite ℝ V
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+scratch1135/b6p/review/dev_MustFail1135bb.lean:47:86: error: unsolved goals
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+f g : V →L[ℝ] V
+h : f ∘SL g = 1
+h1 : ↑f ∘ₗ ↑g = LinearMap.id
+⊢ g ∘SL f = 1
+scratch1135/b6p/review/dev_MustFail1135bb.lean:58:28: error: linarith failed to find a contradiction
+X : Type u_2
+Y : Type u_3
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+inst✝¹ : NormedAddCommGroup Y
+inst✝ : NormedSpace ℝ Y
+f : X →L[ℝ] Y
+hf : ‖f‖ ≤ 2
+x : X
+a✝ : ‖x‖ < ‖f‖ * ‖x‖
+⊢ False
+failed
+scratch1135/b6p/review/dev_MustFail1135bb.lean:61:53: error: Type mismatch
+  ContinuousLinearMap.norm_id_le
+has type
+  ‖ContinuousLinearMap.id ?m.22 ?m.23‖ ≤ 1
+but is expected to have type
+  ‖1‖ < 1
+scratch1135/b6p/review/dev_MustFail1135bb.lean:149:4: error: unsolved goals
+case refine_6.calc.step
+V : Type u_1
+inst✝² : NormedAddCommGroup V
+inst✝¹ : NormedSpace ℝ V
+inst✝ : FiniteDimensional ℝ V
+T0 : V →L[ℝ] V
+a ρ κ B T : ℝ
+P : PowerFamily T0 a ρ κ
+T1 : ℝ → V →L[ℝ] V
+hρ : ρ < 1
+hB : 0 ≤ B
+hT0 : 0 < T
+hT1 : T ≤ 1
+hT1c : ContinuousOn T1 (Icc 0 T)
+hT1b : ∀ s ∈ Icc 0 T, ‖T1 s‖ ≤ B
+c₀ : ℝ := κ ^ 2 * B
+hc₀ : 0 ≤ c₀
+hsub : Ioc 0 T ⊆ Ioi 0
+hsub1 : ∀ s ∈ Ioc 0 T, s ∈ Ioc 0 1
+hK : ContinuousOn (kern P T1) (Ioc 0 T)
+hKb : ∀ s ∈ Ioc 0 T, ‖kern P T1 s‖ ≤ c₀ * s ^ (-ρ)
+C : (V →L[ℝ] V) →L[ℝ] (V →L[ℝ] V) →L[ℝ] V →L[ℝ] V := ContinuousLinearMap.compL ℝ V V V
+hC : ‖C‖ ≤ 1
+hCf : ‖C.flip‖ ≤ 1
+W : ℝ → V →L[ℝ] V
+hWc : ContinuousOn W (Icc 0 T)
+hWeq : ∀ t ∈ Icc 0 T, W t = 1 + ∫ (s : ℝ) in 0..t, (C (kern P T1 s)) (W s)
+hWb : ∀ t ∈ Icc 0 T, ‖W t‖ ≤ 2 * ‖1‖ * bw c₀ ρ t
+hW1 : ∀ t ∈ Icc 0 T, ‖W t - 1‖ ≤ 2 * ‖1‖ * bw c₀ ρ T * (c₀ * t ^ (1 - ρ) / (1 - ρ))
+hWd : ∀ t ∈ Ioo 0 T, HasDerivAt W ((C (kern P T1 t)) (W t)) t
+Z : ℝ → V →L[ℝ] V
+hZc : ContinuousOn Z (Icc 0 T)
+hZeq : ∀ t ∈ Icc 0 T, Z t = 1 + ∫ (s : ℝ) in 0..t, (-C.flip (kern P T1 s)) (Z s)
+hZb : ∀ t ∈ Icc 0 T, ‖Z t‖ ≤ 2 * ‖1‖ * bw c₀ ρ t
+hZd : ∀ t ∈ Ioo 0 T, HasDerivAt Z ((-C.flip (kern P T1 t)) (Z t)) t
+hW0 : W 0 = 1
+hZ0 : Z 0 = 1
+hZW : ∀ t ∈ Icc 0 T, Z t ∘SL W t = 1
+hWZ : ∀ t ∈ Icc 0 T, W t ∘SL Z t = 1
+hbw : ∀ t ∈ Icc 0 T, 2 * ‖1‖ * bw c₀ ρ t ≤ 2 * bw c₀ ρ T
+t : ℝ
+ht : t ∈ Ioc 0 T
+h1W : 1 ∘SL W t = W t
+h : ‖W t - 1‖ ≤ 2 * ‖1‖ * bw c₀ ρ T * (c₀ * t ^ (1 - ρ) / (1 - ρ))
+hn : ‖1‖ ≤ 1
+hg : 0 ≤ 2 * bw c₀ ρ T * (c₀ * t ^ (1 - ρ) / (1 - ρ))
+⊢ 2 * bw c₀ ρ T * (c₀ * t ^ (1 - ρ) / (1 - ρ)) ≤ 2 * bw c₀ ρ T * (c₀ * t / (1 - ρ))

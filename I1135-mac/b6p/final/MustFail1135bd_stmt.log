@@ -1,0 +1,205 @@
+review/MustFail1135bd.lean:31:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  IntervalIntegrable ?m.49 ?m.52 t 0
+in the target expression
+  IntervalIntegrable g volume 0 t
+
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+f : ℝ → V
+g : ℝ → ℝ
+t : ℝ
+ht : t ≤ 0
+hf : ContinuousOn f (Ioc 0 t)
+hfb : ∀ s ∈ Ioc 0 t, ‖f s‖ ≤ g s
+hg : IntervalIntegrable g volume 0 t
+⊢ IntervalIntegrable f volume 0 t
+review/MustFail1135bd.lean:61:44: error: Application type mismatch: The argument
+  h2
+has type
+  ∫ (s : ℝ) in 0..τ, wt n a s ≤ rexp (n * psi τ) * τ ^ (a + 1) / (n / 2 + a + 1)
+but is expected to have type
+  ∫ (x : ℝ) in 0..τ, wt n a x ≤ rexp (n * psi τ) * τ ^ (a + 1) / (n + a + 1)
+in the application
+  mul_le_mul_of_nonneg_left h2
+review/MustFail1135bd.lean:70:74: error: unsolved goals
+case calc.step
+V : Type u_1
+W : Type u_2
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace ℝ V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace ℝ W
+A : ℝ → W →L[ℝ] V
+G : ℝ → V →L[ℝ] W
+y : ℝ → V
+n a ρ α β T τ m : ℝ
+hn : 0 ≤ n
+ha : 0 ≤ a
+hρ : ρ < 1
+hα : 0 ≤ α
+hβ : 0 ≤ β
+hT1 : T < 1
+hG : ContinuousOn G (Ioc 0 T)
+hAb : ∀ τ ∈ Ioc 0 T, ‖A τ‖ ≤ α * (rexp (n * psi τ))⁻¹ * τ ^ (-(a + ρ))
+hGb : ∀ s ∈ Ioc 0 T, ‖G s‖ ≤ β * (rexp (n * psi s) * s ^ a)
+hτ : τ ∈ Ioc 0 T
+hy : ContinuousOn y (Ioc 0 τ)
+hyb : ∀ s ∈ Ioc 0 τ, ‖y s‖ ≤ m
+hI : ‖∫ (s : ℝ) in 0..τ, (G s) (y s)‖ ≤ β * m * (rexp (n * psi τ) * τ ^ (a + 1) / (n / 2 + a + 1))
+hm : 0 ≤ m
+hE : rexp (n * psi τ) ≠ 0
+hD : 0 < n / 2 + a + 1
+hpow : τ ^ (-(a + ρ)) * τ ^ (a + 1) = τ ^ (1 - ρ)
+hTρ : τ ^ (1 - ρ) ≤ T ^ (1 - ρ)
+⊢ α * β * T ^ (1 - ρ) / (n / 2 + a + 1) * m ≤ α * β * T / (n / 2 + a + 1) * m
+review/MustFail1135bd.lean:173:25: error: Application type mismatch: The argument
+  norm_nonneg k
+has type
+  0 ≤ ‖k‖
+but is expected to have type
+  0 ≤ ‖k‖ * 0
+in the application
+  gronwall_history (norm_nonneg k)
+review/MustFail1135bd.lean:174:22: error: Type mismatch
+  hfb r hrc τ ⟨hτ.left, LT.lt.le hτ.right⟩ M hM
+has type
+  ‖(A τ) (gint G k r τ)‖ ≤ K * (‖k‖ + M)
+but is expected to have type
+  ‖(A τ) (gint G k r τ)‖ ≤ K * (‖k‖ * 0 + M)
+review/MustFail1135bd.lean:190:10: error: unsolved goals
+case refine_1.calc.step
+Ws : Type u_1
+inst✝⁷ : NormedAddCommGroup Ws
+inst✝⁶ : NormedSpace ℝ Ws
+inst✝⁵ : FiniteDimensional ℝ Ws
+V : Type u_2
+inst✝⁴ : NormedAddCommGroup V
+inst✝³ : NormedSpace ℂ V
+inst✝² : FiniteDimensional ℂ V
+ι : Type u_3
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+μ : ι → ℂ
+P : ι → V →L[ℂ] V
+hP : ∀ (i j : ι), P i * P j = if i = j then P i else 0
+hI : ∑ i, P i = 1
+a ρ B T : ℝ
+hμ : ∀ (i : ι), a ≤ (μ i).re ∧ (μ i).re ≤ a + ρ
+ha : 0 ≤ a
+hρ : ρ < 1
+hB : 0 ≤ B
+hT0 : 0 < T
+hT1 : T < 1
+κ : ℝ := ∑ i, ‖P i‖
+hκ : κ = ∑ i, ‖P i‖
+hκ0 : 0 ≤ κ
+bU : ℝ := bw (κ ^ 2 * B) ρ T
+hbU : bU = bw (κ ^ 2 * B) ρ T
+bY : ℝ := bw (1 ^ 2 * B) 0 T
+hbY : bY = bw (1 ^ 2 * B) 0 T
+hbU0 : 0 ≤ bU
+hbY0 : 0 ≤ bY
+CU : ℝ := 2 * bU * κ
+hCU : CU = 2 * bU * κ
+CY : ℝ := 2 * bY * 1
+hCY : CY = 2 * bY * 1
+hCU0 : 0 ≤ CU
+hCY0 : 0 ≤ CY
+γ : ℝ := CU * B * CY
+hγ : γ = CU * B * CY
+hγ0 : 0 ≤ γ
+hTρ0 : 0 ≤ T ^ (1 - ρ)
+z : ℝ := 2 * (γ * γ * T ^ (1 - ρ)) * T
+hz : z = 2 * (γ * γ * T ^ (1 - ρ)) * T
+hz0 : 0 ≤ z
+Cr : ℝ := z * rexp z
+hCr : Cr = z * rexp z
+hCr0 : 0 ≤ Cr
+Cv : ℝ := 2 * CY * γ * (1 + Cr)
+hCv : Cv = 2 * CY * γ * (1 + Cr)
+hCv0 : 0 ≤ Cv
+h1ρ : 0 < 1 - ρ
+C1 : ℝ := 2 * bU * (κ ^ 2 * B) / (1 - ρ)
+hC1 : C1 = 2 * bU * (κ ^ 2 * B) / (1 - ρ)
+hC10 : 0 ≤ C1
+n : ℝ
+hn : 1 ≤ n
+T1 : ℝ → V →L[ℝ] V
+Q : ℝ → Ws →L[ℝ] V
+R : ℝ → V →L[ℝ] Ws
+S : ℝ → Ws →L[ℝ] Ws
+hT1c : ContinuousOn T1 (Icc 0 T)
+hQc : ContinuousOn Q (Icc 0 T)
+hRc : ContinuousOn R (Icc 0 T)
+hSc : ContinuousOn S (Icc 0 T)
+hb : ∀ s ∈ Icc 0 T, ‖T1 s‖ ≤ B ∧ ‖Q s‖ ≤ B ∧ ‖R s‖ ≤ B ∧ ‖S s‖ ≤ B
+k : V
+this : CompleteSpace V
+hn0 : 0 ≤ n
+U Uinv : ℝ → V →L[ℝ] V
+hUc : ContinuousOn U (Ioc 0 T)
+hUic : ContinuousOn Uinv (Ioc 0 T)
+hUinv : ∀ t ∈ Ioc 0 T, U t ∘SL Uinv t = 1 ∧ Uinv t ∘SL U t = 1
+hUd : ∀ t ∈ Ioo 0 T, HasDerivAt U (t⁻¹ • (gen μ P + t • T1 t) ∘SL U t) t
+hUb : ∀ t ∈ Ioc 0 T, ‖U t‖ ≤ (2 * bw ((∑ i, ‖P i‖) ^ 2 * B) ρ T * ∑ i, ‖P i‖) * t ^ a
+hUib : ∀ t ∈ Ioc 0 T, ‖Uinv t‖ ≤ (2 * bw ((∑ i, ‖P i‖) ^ 2 * B) ρ T * ∑ i, ‖P i‖) * t ^ (-(a + ρ))
+hUs :
+  ∀ t ∈ Ioc 0 T,
+    ‖(powerFamily μ P hP hI hμ).pwi t ∘SL U t - 1‖ ≤
+      2 * bw ((∑ i, ‖P i‖) ^ 2 * B) ρ T * ((∑ i, ‖P i‖) ^ 2 * B * t ^ (1 - ρ) / (1 - ρ))
+Y Yinv : ℝ → Ws →L[ℝ] Ws
+hYc : ContinuousOn Y (Ioc 0 T)
+hYic : ContinuousOn Yinv (Ioc 0 T)
+hYinv : ∀ t ∈ Ioc 0 T, Y t ∘SL Yinv t = 1 ∧ Yinv t ∘SL Y t = 1
+hYd : ∀ t ∈ Ioo 0 T, HasDerivAt Y (t⁻¹ • (0 + t • S t) ∘SL Y t) t
+hYb : ∀ t ∈ Ioc 0 T, ‖Y t‖ ≤ 2 * bw (1 ^ 2 * B) 0 T * 1 * t ^ 0
+hYib : ∀ t ∈ Ioc 0 T, ‖Yinv t‖ ≤ 2 * bw (1 ^ 2 * B) 0 T * 1 * t ^ (-(0 + 0))
+hYb' : ∀ s ∈ Ioc 0 T, ‖Y s‖ ≤ CY
+hYib' : ∀ s ∈ Ioc 0 T, ‖Yinv s‖ ≤ CY
+A : ℝ → Ws →L[ℝ] V := fun τ => (rexp (n * psi τ))⁻¹ • Uinv τ ∘SL Q τ ∘SL Y τ
+G : ℝ → V →L[ℝ] Ws := fun s => rexp (n * psi s) • Yinv s ∘SL R s ∘SL U s
+hEc : ContinuousOn (fun s => rexp (n * psi s)) (Ioc 0 T)
+hAc : ContinuousOn A (Ioc 0 T)
+hGc : ContinuousOn G (Ioc 0 T)
+hAb : ∀ τ ∈ Ioc 0 T, ‖A τ‖ ≤ γ * (rexp (n * psi τ))⁻¹ * τ ^ (-(a + ρ))
+hGb : ∀ s ∈ Ioc 0 T, ‖G s‖ ≤ γ * (rexp (n * psi s) * s ^ a)
+r : ℝ → V
+hrc : ContinuousOn r (Icc 0 T)
+hr0 : r 0 = 0
+hrd : ∀ t ∈ Ioo 0 T, HasDerivAt r ((A t) (gint G k r t)) t
+hrb : ∀ t ∈ Icc 0 T, ‖r t‖ ≤ ‖k‖ * (rexp (γ * γ * T ^ (1 - ρ) / (n / 2 + a + 1) * t) - 1)
+hK : γ * γ * T ^ (1 - ρ) / (n / 2 + a + 1) ≤ 2 * (γ * γ * T ^ (1 - ρ)) / n
+hrn : ∀ t ∈ Icc 0 T, ‖r t‖ ≤ Cr * ‖k‖ / n
+hm : ∀ s ∈ Icc 0 T, ‖k + r s‖ ≤ ‖k‖ + Cr * ‖k‖ / n
+hGI :
+  ∀ t ∈ Ioc 0 T,
+    IntervalIntegrable (fun s => (G s) (k + r s)) volume 0 t ∧
+      ‖gint G k r t‖ ≤ γ * (‖k‖ + Cr * ‖k‖ / n) * (rexp (n * psi t) * t ^ (a + 1) / (n / 2 + a + 1))
+hGcont : ContinuousOn (fun s => (G s) (k + r s)) (Ioc 0 T)
+hgd : ∀ t ∈ Ioo 0 T, HasDerivAt (gint G k r) ((G t) (k + r t)) t
+t : ℝ
+ht : t ∈ Ioc 0 T
+hp : 0 ≤ t ^ (1 - ρ)
+⊢ (C1 + Cr + Cv) * t ^ (1 - ρ) ≤ (C1 + Cr + Cv) * t
+review/MustFail1135bd.lean:403:37: error: Application type mismatch: The argument
+  rpow_nonneg (LT.lt.le ht.left) ?m.522
+has type
+  0 ≤ t ^ ?m.522
+but is expected to have type
+  0 ≤ t
+in the application
+  mul_nonneg
+    (le_of_lt
+      (div_pos
+        (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl (Nat.ble 1 1)))
+        (sub_pos_of_lt hρ1)))
+    (rpow_nonneg (LT.lt.le ht.left) ?m.522)
+review/MustFail1135bd.lean:404:2: error: unsolved goals
+case refine_3
+ρ T : ℝ
+hρ1 : ρ < 1
+h1ρ : 0 < 1 - ρ
+t : ℝ
+ht : t ∈ Ioo 0 T
+⊢ (1 - ρ)⁻¹ * t ^ (1 - ρ) ≤ (1 - ρ)⁻¹ * t
