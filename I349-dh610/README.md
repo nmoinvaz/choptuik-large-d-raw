@@ -182,3 +182,23 @@ by eight code commits (932fc680, 2681211c, 1f5f1e60, f8364b7f, e6e81b92, e2066b2
 The 18 that remain: 9 where the README names a script and quotes no invocation or quotes it without its arguments (7: `gamma_dd`, `modecount_test`, `gamma_m48_gap`, `track_c`, `amp_flint_par`, `hier_schur`, `arg_crossing`), or counts checks that need a kernel
 (2: `reproduce_sh` and `reproduce_sh_full` count 13 and 14 in the clean venv against the README's 14 and 15), 2 that need the Ecker data clone (`cmp_ecker`, `lowD_formula`), 3 quoted numbers (`gamma_compare`, `pert_check3`, `planted_dinf`), `formula_cut` (a failing check),
 `export_delta_all_verify` (the rebuilt table adds I966's order-293 chain rows), `singularity_type` (exits 1 by design), and `files_named` (29 file names written without their path).
+
+## Part 7: the record on wip/i349-record (t5's request: merge the script and the record, fix the code rows, rerun only the rows that were not OK)
+
+Branch `wip/i349-record` from main be4ba310; script imported as `reproduce_readme.py` (7afbb55d; `reproduce_readme.py` here is the committed version, with
+the singularity_type adapted rerun and the build-count text). Its control passes with four plants, each flagging exactly its own row (`record/control/control.log`): a changed number (`lowD_max`), a changed command (STALE),
+a second planted number (`values_table`) and a planted number in the new `formula_all.py --exact` row (`formula_exact`).
+`record/static/`: `--links` 0 broken (16 footnotes defined and referenced), `--coverage` 0 command-like spans without a row and one file name not found (`_J1000_phys.json`).
+
+Code fixes (one commit each, titles at most 72 characters except the import, 73):
+- `formula_cut.py` (6b05cfba): check (1) judges the tables as fitted (data_commit 437b82a5): 3.47 sigma on 1214 points, PASS; the 30 points the current tables added or moved are reported, not judged (largest 521 sigma, 5.2e-13 at D 6.25).
+  `--mutate` (1e-12 on c_10) makes check (1) read 999.89 sigma and exit 1 (`record/formula_cut_after.log`, `formula_cut_mutate.log`; `formula_cut_before.log` has the 521 sigma FAIL).
+- `singularity_type.py planted --clean` (52fd63d4): exit 0; with `--mutate=move` exit 1; the default planted run exits 1 as before (`record/singtype/`).
+- **Not fixed, stopped:** `export_delta_all.py --verify`. `record/export_seq/` has the rebuild (export, `track_c.py csv`, export again: `--verify` exits 0, 2458 of 2458 rows) and `5_check_numbers_rebuilt.log`: 2303 of 2327 checks pass, 24 pinned README and ALGORITHM.md numbers change
+  (the chain's reach 259.899 to 263.599, 343 chain_fit rows to 262, the figures' D 245.64 to 237.71, and the series' E values). Rebuilding changes the committed tables from 2539 to 2458 rows, 212 chain_fit rows replaced by 131 (I966-dh370's 76 and I903-win2's 55),
+  and 54 rows of D 151 to 215 take another state's Delta (largest change 1.7e-13). Skipping I966 and I903 in the exporter does not reproduce the committed table. A decision is needed, and the README would change.
+- The two Ecker rows need no code change: with `git clone --depth 1 https://github.com/EckerChristian/CriticalSpacetimeCrystal ecc` (0.5 GB on disk, 20 s) beside the checkout, the adapted runs exit 0 and print every quoted number (`record/ecker/`, `record/pass1/`).
+
+Rerun (`record/pass1/`, `record/pass2/`, `record/rerun_ids.txt`): the 30 rows that were FAIL or NOT RUN (`largeD_linear_poisson` left out: 60 min), 04:22 to 04:48 UTC on `runR`, a clone of the branch at 87792195, the 81 OK rows keeping their verdicts from the branch runs
+(`record/verdicts_branch_run.json`). Result: `formula_cut` FAIL to OK, the new row `formula_exact` OK (4 of 4 numbers), `ladder_fit` NOT RUN (named, no invocation), the other 27 as before. Merged by `make_record_table.py` (`record/record_table.md`):
+main 5617cb05 as cloned 70 OK, 29 FAIL, 11 NOT RUN (+ the 2 new rows); now **83 OK, 17 FAIL, 12 NOT RUN** of 112 rows. The same table is in `notes/REPRODUCTION.md` (bb26e780).

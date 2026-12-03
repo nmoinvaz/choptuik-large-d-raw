@@ -255,9 +255,14 @@ row("mutation_controls", "solver/proof/mutation_controls.py", py("solver/proof/m
 row("plot_delta", "cd solver/data && python3 ../plot_delta.py --raw ../../../choptuik-large-d-raw",
     py("../plot_delta.py", "--raw", "../../../choptuik-large-d-raw"), cwd="solver/data", est=2,
     files=["solver/delta.svg"], regen=["solver/delta.svg"])
-row("formula_refit", "python3 ../formula_all.py --refit", py("../formula_all.py", "--refit"), cwd="solver/data", est=2,
-    note="README: the coefficients move by up to 0.7% and the values by 1e-9 (fitted range), 1e-7 (D = 80) in another environment",
-    fix=dict(argv=py("../formula_all.py", "--refit"), cwd="solver/data", patch=("solver/formula_all.py", '    c, rec = coefficients()\n    print("stored', '    c, rec = coefficients()\n    pd, qd, pg, qg = c["a"], c["b"], c["e"], c["f"]\n    print("stored'), note="main() uses pd, qd, pg, qg that only refit_distance() defines: one line added to a scratch copy, so that the table and the values print"))
+row("formula_refit", "--refit", py("solver/formula_all.py", "--refit"), est=2,
+    note="README: the coefficients move by up to 0.7% and the values by 1e-9 (fitted range), 1e-7 (D = 80) in another environment")
+row("formula_exact", "python3 ../formula_all.py --exact", py("../formula_all.py", "--exact"), cwd="solver/data", est=1,
+    q=[Q("exact minimizer against the stored fit",
+         rx=r"stored Δ by ([\d.]+×10⁻⁹) on the fitted range, ([\d.]+×10⁻⁷)\s+at D = 61 and ([\d.]+×10⁻⁷) at D = 80, and from the stored γ by ([\d.]+×10⁻⁸)",
+         tok=lambda g: g)])
+row("ladder_fit", "hp/ladder_fit.py", py("hp/ladder_fit.py"), skip="named as the script that fitted hp/data/ladder_fit_real.json; the README quotes no "
+    "invocation, and its subcommands read the raw ladders (the quoted limit is in the committed file, which check_numbers.py reads)")
 row("formula_all", "solver/formula_all.py", py("../formula_all.py"), cwd="solver/data", est=2, files=["solver/data/formula_coefficients.json"],
     q=[Q("D = 4", rx=r"formula gives Δ = ([\d.]+) and γ = ([\d.]+),")],
     note="README gives the path from the root; the script reads data/ and runs from solver/data",
@@ -460,7 +465,9 @@ for f in ["struct_common", "struct_css", "struct_eqs", "struct_inner", "struct_o
         row(f, "solver/matter/struct_*.py", py(p), est=2, alias=[])
 row("plot_matter", "solver/plot_matter.py", py("solver/plot_matter.py"), est=2, files=["solver/matter.svg"], regen=["solver/matter.svg"])
 row("singularity_type", "hp/singularity_type.py planted", py("hp/singularity_type.py", "planted"), est=2,
-    q=[Q("sqrt exponent", rx=r"(returns an isolated planted square root)", tok=lambda g: ["0.5"])])
+    q=[Q("sqrt exponent", rx=r"(returns an isolated planted square root)", tok=lambda g: ["0.5"])],
+    fix=dict(argv=py("hp/singularity_type.py", "planted", "--clean"), cwd=".", note="planted exits 1 by its registered criteria "
+             "(the contaminated plants miss the 10% bar); --clean judges the isolated plants, the README's claim"))
 row("horizon_toy", "hp/horizon_toy.py", py("hp/horizon_toy.py"), est=2)
 row("plot_dropoffs", "hp/plot_dropoffs.py", py("hp/plot_dropoffs.py"), est=2, files=["hp/large_d_dropoffs.svg"], regen=["hp/large_d_dropoffs.svg"],
     fix=dict(argv=py("plot_dropoffs.py", "../../choptuik-large-d-raw/T76"), cwd="hp", note="the usage line in the script's docstring"))
@@ -731,7 +738,7 @@ def execute(ctx, r, readme):
         return {**res, "verdict": "NOT RUN", "reason": "needs a build (hpkernel or rustkernel): second pass", "deferred": True,
                 "tail": out.strip().split("\n")[-3:]}
     if ctx.pass2 and re.search(r"No module named '?rustkernel", out) and m["rc"] != 0:
-        return {**res, "verdict": "NOT RUN", "reason": "no existing build on this machine has rustkernel (the 5 venvs under ~/Source tried)",
+        return {**res, "verdict": "NOT RUN", "reason": "no existing build on this machine has rustkernel (the existing builds under ~/Source tried)",
                 "tail": out.strip().split("\n")[-3:]}
     judge(r, res, readme, out)
     if res["verdict"] == "FAIL" and r.fix and not r.need:
@@ -1113,7 +1120,7 @@ def cmd_run(ctx, rows, readme, args):
 def cmd_control(ctx, readme, args):
     """Controls. A changed README number, a changed README command, a failing command and a named file that is
     missing each flag their own row and no other: the rows run on the real README, then on copies of it."""
-    fast = ["lowD_max", "values_table", "heat_form", "rw_map", "plot_light_cone"]
+    fast = ["lowD_max", "values_table", "heat_form", "rw_map", "plot_light_cone", "formula_exact"]
     base_rows = [r for r in ROWS if r.id in fast]
     synthetic = [Row("ctl_exit", "ctl", ["false"]), Row("ctl_file", "ctl", ["true"], files=["hp/no_such_file.csv"]),
                  Row("ctl_ok", "ctl", ["true"])]
@@ -1121,6 +1128,7 @@ def cmd_control(ctx, readme, args):
         "number planted": ("| 3.755725 | 3.46677169 |", "| 3.755725 | 3.46677179 |", ["lowD_max"]),
         "command changed": ("python3 lowD_max.py`)", "python3 lowD_maxx.py`)", ["lowD_max"]),
         "number planted in a second row": ("| 1000 | 1.654240854146 | 0.499250 |", "| 1000 | 1.654240854146 | 0.499251 |", ["values_table"]),
+        "number planted in the --exact row": ("differs from the stored Δ by 9.8×10⁻⁹ on the fitted range", "differs from the stored Δ by 9.9×10⁻⁹ on the fitted range", ["formula_exact"]),
     }
     texts = {"real README": readme}
     lines = []
