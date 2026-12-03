@@ -22,5 +22,11 @@ run is on its log's second line. Terms: hp/trackb2/PLAN_STORED.md (step 0) and P
     D 4000's stopped attempts.
   - *.sh: the job scripts.
 - xi_move/: xi_move.py at T2's X* (D 1000, M 8, 282 bits) at xi1 0.10, 0.15 and 0.2.
+- sheet/: PLAN_XI.md amendment 5 (a), run by stored/achain.sh at 5d64225e. loop_D4000_r0.15.* and loop_D2000_r0.107.*
+  are the half loops about s (0.0024 in xi) with their judge lines; path010_D*.log are path_diag.py --xi1=0.10
+  --locate=40 at D 1000, 2000 and 4000. stored/start_M8_D2000.json is the D 2000 start (stored_start.py on
+  I1098-mac-a/ladder_records/D2000/release_ls_h25_D2000.0000.npz).
+- nested/: amendment 5 (b), the nested solves (b2_newton.py --levels=4) at xi1 0.10 (stored/bjob.sh for D 1000,
+  achain.sh's last step for D 4000).
 
 The judges' outputs and the graphs are in I1154-mac/verdicts and I1154-mac/graphs.

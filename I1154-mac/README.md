@@ -19,3 +19,9 @@ criteria are hp/trackb2/PLAN_START.md.
 - graphs/: stored_newton.svg (hp/trackb2/plot_stored.py: step 0's max|G| and Delta_8 drift) and xi_plane.svg
   (plot_xi_plane.py: B2's paths in the xi plane, the singular point s and where each loop stopped), drawn on this Mac
   from I1154-mm5/stored at choptuik-large-d 2a6438e7.
+- locate/: loc_check.py at 5d64225e, the planted check of the Domb-Sykes locator (free model from x 0.85) and its
+  control (lambda 0.8 judged against 0.3, must fail).
+- radius_prec/: radius_prec.py (committed as run at choptuik-large-d cb7731fc; the logs' header says 5d64225e+draft)
+  at the ray's first points at D 4000 and 2000: the same reading at 282 and 564 bits, and the e^(lam x) fingerprint.
+- verdicts/judge_sheet.txt: sheet_verdict.py over amendment 4's D 1000 loop and I1154-mm5/sheet.
+- graphs/sheet_vs_D.svg: plot_sheet.py, s against D.
