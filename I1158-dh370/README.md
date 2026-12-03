@@ -20,7 +20,7 @@ labels>` runs a subset) and `lohner_guard_check.py`.
 
 Item 1 also: `b7_adjoint_head.log` and `b7_adjoint_point_head.json` are the adjoint run at the parent, which equals the run at the
 commit (the guard changes no bits). Both differ from the stored `solver/proof/b7_adjoint_point.json` of 2026-10-23 (state radius
-9.145e-12 stored, 9.041e-12 here; 196 steps in both). Not investigated.
+9.041e-12 stored, 9.145e-12 here; 196 steps in both). The cause is under "b7_adjoint_point.json bisect" below.
 
 Item 6 runs on the stored C^1 rays of the excited zeros (raw `I1079-macm3/h2/lemma6b1_runs_M3_exc1` and `_exc2`), at h = 1e-11.
 
@@ -53,3 +53,50 @@ Comparison with F3, `step5_compare.py compare --stage=N --sha=1f1945fa8089f4b1 I
 
 Each problem is the one new line of `check`, `Lohner order: 12, N of N runs record it` for `Lohner order: ray.json 12, the rows' agree
 (ORDER = 12)` (item 2). No certificate output changed; the `c1check` logs (item 6), the jump logs and `cover_M5_g0.log` are equal.
+
+## Item 3, the stored pilot B (`pilot_B*/`)
+
+Question: did the run that made `solver/proof/lemmas_M_runs/lemma6a_pilot_M3_B.json` use `LOHNER_ORDER` 24, and does a rerun of its
+command reproduce the file apart from the key? No record gives the order: the file has no key, the documented command
+(`lemma6_jump_M.py --M=3 --pilot=1e-10 --save-B=...`) sets no `LOHNER_ORDER`, and the code default is 24. The rerun does not
+reproduce the file, so the key is not inserted and the stored file is restored (commit 43c8c104).
+
+- `pilot_B/`: the command at ba59bd7a (`run_pilot.sh`, `commit.txt`, `exit.txt` 0), default la (flint). `compare_pilot_B.py` against
+  the stored B (`lemma6a_pilot_M3_B_stored_4e987d15.json`): same keys but `lohner_order`, same M, xi, steps (389); 364 balls, all
+  overlap, 209 of them inside the stored ball; the stored radius is up to 14.6 times the regenerated one (the stored file is the
+  arb short form, which rounds midpoints into radii; later files are exact `[mid, rad]` pairs). Midpoints differ by up to 0.93 of the
+  stored radius. Scalars (`pilot_B/lemma6a_pilot_M3_xi0.2.json`) against the stored `lemmas_M_runs/lemma6a_pilot_M3_xi0.2.json`:
+
+| scalar | stored | regenerated, default la | regenerated, `DETLA_LA=numpy` |
+|---|---|---|---|
+| `H_max` | 10.722472161054611 | 10.717885911464691 | 10.721154019236565 |
+| `Gslow_inv_max` | 1.1269910465925932 | 1.1269850954413414 | 1.1269845217466354 |
+| `rho6a` | [0.03043539712 +/- 3.08e-12] | [0.03043281131 +/- 2.43e-13] | [0.03043876543 +/- 3.55e-12] |
+
+- `pilot_B_numpy/`: the same with `DETLA_LA=numpy` (the exact old LAPACK expressions). `pilot_B_old24/`, `pilot_B_old20/`: the code of
+  4e987d15 at `LOHNER_ORDER` 24 and 20. `pilot_B_537/`: the code of 537ee51b at orders 12 to 32. `pilot_B_orders/`: 4e987d15 code at
+  orders 12, 16, 20, 24, 28, 32 with `lines_o*.txt` (the step lines) against `stored_lines.txt`. Orders 16, 24, 28 and 32 give
+  identical output and orders 12 and 20 differ slightly, so no rerun can say which order made the stored file. None of these runs
+  reproduces the stored scalars: the pilot's B1 is a double-precision `y+(0.2)` from `lateral_np.py` (numpy/LAPACK), so it is not
+  reproducible bit for bit across machines.
+- `pilot_B_controls/`: `mutations_M.py`'s two `--load-B` controls (`jump_partial_M3`, `jump_coords_M3`) on the regenerated B (default
+  la and numpy; verdicts as stored: "NOT established", rho_6a below 1) and on the restored keyless file (`keyless_stored_*.log`:
+  refused, exit 1). Tail numbers on the regenerated B against `lemmas_M_runs/mutations_M.json`: final state radius 4.62e-07 to
+  9.07e-08; max radius of B 5.35e-03 to 1.07e-03 (numpy path 1.09e-03); `jump_coords_M3` rho_6a 0.8916 to 0.8711 (0.8713).
+
+## Item 6 on the raw clone (`before_6_rawclone.log`, `after_6_rawclone.log`)
+
+`git fetch origin` in the live raw clone, then `git archive origin/main I1079-macm3 | tar -x` (untracked; no tracked file touched).
+Before (parent code, no `c1_tol`): `--mutate=nov` at h = 1e-11 exits 3 ("outside: False") at the excited zeros 1 and 2. After
+(ba59bd7a): both fire and are caught, exit 0, as does the fundamental zero's control.
+
+## b7_adjoint_point.json bisect (`b7_adjoint_la/`)
+
+`run_b7_at_commit.sh <commit>` runs `b7_adjoint.py` from a `git archive` of the commit; `bisect.tsv` lists every commit that touches
+`b7_adjoint.py`, `validated_int.py`, `fixed_point.py`, `la.py` or `detla.py` between the stored file's commit and the branch head.
+
+- Bits are the stored file's through 618697c8; the first commit that differs is 1f88b37a (#1159 step 3), which sends the adjoint's
+  QR and matrix inverse (and other LAPACK, libm and arb calls) through `la.py`, whose default is flint (`detla.py`).
+- HEAD with `DETLA_LA=numpy` reproduces the stored file bit for bit apart from `sec` (`b7_adjoint_point_la_numpy.json`).
+- Size, stored to HEAD: state radius 9.041e-12 to 9.145e-12 (x1.0115); `chi_rad_rel` 2.398e-8 to 2.287e-8 (x0.9539); all 14 chi balls
+  overlap; midpoints agree to 1e-18 relative; the `y_xiL` text differs. Both enclosures are valid. Nothing was changed there.
