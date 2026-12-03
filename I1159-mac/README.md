@@ -36,3 +36,7 @@ qr_pivot's raw arguments (`MW_box.dump.tsv`), exit 0. For the dh370 counterpart 
 ## FLINT probe (2026-12-03, commit cd282938)
 
 `python3 solver/proof/flint_probe.py > flint_probe_mac.txt`: arb and acb functions (exp, sin, cos and others) at several precisions, printed exactly. For the diff with dh370 see #1159.
+
+## Fifth Mac run (2026-12-03, commit 07e219dc)
+
+`bash audit_1159_t.sh <raw>/I1159-mac MT2 484`: step 484 traced again with ctx.prec and ctx.cap per row (`MT2_*`).
