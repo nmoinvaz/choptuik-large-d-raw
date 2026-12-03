@@ -1,0 +1,80 @@
+1 vacuum guard                           g_D4_dx0.0002                            1.0013  bar 0.1  PASS
+1 vacuum guard                           g_D4_dx0.0004                            1.0000  bar 0.1  PASS
+1 vacuum guard                           g_D10_dx0.0002                           1.0065  bar 0.1  PASS
+1 vacuum guard                           g_D10_dx0.0004                           1.0000  bar 0.1  PASS
+1 vacuum guard                           g_D14_dx0.0002                           1.0136  bar 0.1  PASS
+1 vacuum guard                           g_D14_dx0.0004                           1.0000  bar 0.1  PASS
+1 vacuum guard                           g_D20.0437_dx0.0002                      1.0296  bar 0.1  PASS
+1 vacuum guard                           g_D20.0437_dx0.0004                      1.0000  bar 0.1  PASS
+1 vacuum guard                           g_D24.0797_dx0.0002                      1.0390  bar 0.1  PASS
+1 vacuum guard                           g_D24.0797_dx0.0004                      1.0000  bar 0.1  PASS
+1 vacuum guard                           g_D30.0688_dx0.0001                      1.0844  bar 0.1  PASS
+1 vacuum guard                           g_D30.0688_dx0.0002                      1.0669  bar 0.1  PASS
+1 vacuum guard                           g_D30.0688_dx0.0004                      1.0000  bar 0.1  PASS
+2 control rule R                         s2_D4_dx0.0004_w1                       -0.0195  bar 0.1  PASS
+2 control rule G                         s2_D4_dx0.0004_w1                       +0.0273  bar 0.06  PASS
+2 control rule R                         s2_D4_dx0.0002_w1                       -0.0101  bar 0.1  PASS
+2 control rule G                         s2_D4_dx0.0002_w1                       +0.0269  bar 0.06  PASS
+2 control rule R                         s2_D10_dx0.0004_w1                      -0.0286  bar 0.1  PASS
+2 control rule G                         s2_D10_dx0.0004_w1                      -0.0160  bar 0.06  PASS
+2 control rule R                         s2_D10_dx0.0002_w1                      -0.0477  bar 0.1  PASS
+2 control rule G                         s2_D10_dx0.0002_w1                      -0.0080  bar 0.06  PASS
+2 control rule R                         s2_D14_dx0.0004_w1                      -0.0048  bar 0.1  PASS
+2 control rule G                         s2_D14_dx0.0004_w1                      -0.0200  bar 0.06  PASS
+2 control rule R                         s2_D14_dx0.0002_w1                      -0.0170  bar 0.1  PASS
+2 control rule G                         s2_D14_dx0.0002_w1                      -0.0111  bar 0.06  PASS
+2 control rule R                         s2_D14_dx0.0002_w0.5                    +0.0489  bar 0.1  PASS
+2 control rule G                         s2_D14_dx0.0002_w0.5                    -0.0287  bar 0.06  PASS
+3 must fail: G vs 2/(D-2)                s2_D4_dx0.0004_w1                        0.5987  bar 0.06  fails, as it must
+3 must fail: G vs 2/(D-2)                s2_D4_dx0.0002_w1                        0.5991  bar 0.06  fails, as it must
+3 must fail: R at D 10 vs Delta(14)      s2_D10_dx0.0004_w1                       0.2001  bar 0.1  fails, as it must
+3 must fail: G vs 2/(D-2)                s2_D10_dx0.0004_w1                       0.1896  bar 0.06  fails, as it must
+3 must fail: R at D 10 vs Delta(14)      s2_D10_dx0.0002_w1                       0.1809  bar 0.1  fails, as it must
+3 must fail: G vs 2/(D-2)                s2_D10_dx0.0002_w1                       0.1976  bar 0.06  fails, as it must
+3 must fail: R at D 14 vs Delta(10)      s2_D14_dx0.0004_w1                       0.2334  bar 0.1  fails, as it must
+3 must fail: G vs 2/(D-2)                s2_D14_dx0.0004_w1                       0.2790  bar 0.06  fails, as it must
+3 must fail: R at D 14 vs Delta(10)      s2_D14_dx0.0002_w1                       0.2456  bar 0.1  fails, as it must
+3 must fail: G vs 2/(D-2)                s2_D14_dx0.0002_w1                       0.2879  bar 0.06  fails, as it must
+3 must fail: R at D 14 vs Delta(10)      s2_D14_dx0.0002_w0.5                     0.1797  bar 0.1  fails, as it must
+3 must fail: G vs 2/(D-2)                s2_D14_dx0.0002_w0.5                     0.2703  bar 0.06  fails, as it must
+3 planted DSS, as planned (reported)     72 signals                         max |err| 3.60e-02 over 71  bar 0.001  7 of 72 pass: FAIL (chi(0) stored every 0.3 dx)
+3 planted DSS window misses (reported)   1 signals                          D 4 dx 0.0004 phase 1.4  bar   gates only at the tested D
+3 planted DSS, resolution bar            72 signals                                       bar 0.05  72 of 72 pass
+3 planted CSS through rule R             18 signals                               kept 0  bar no triple  18 of 18 pass
+held-out rule R (#1152 stage 1)          s1_D3.05_dx0.0001_w1                    -0.0782  bar 0.1  pass
+held-out rule R (#1152 stage 1)          s1_D3.05_dx0.0002_w1                    -0.2556  bar 0.1  miss
+held-out rule R (#1152 stage 1)          s1_D3.05_dx0.0004_w0.5                     +nan  bar 0.1  miss
+held-out rule R (#1152 stage 1)          s1_D3.05_dx0.0004_w1                    -0.1543  bar 0.1  miss
+held-out rule R (#1152 stage 1)          s1_D3.1_dx0.0002_w1                     +0.0134  bar 0.1  pass
+held-out rule R (#1152 stage 1)          s1_D3.1_dx0.0004_w0.5                   +0.6303  bar 0.1  miss
+held-out rule R (#1152 stage 1)          s1_D3.1_dx0.0004_w1                     +0.2756  bar 0.1  miss
+4 test rule R                            s2_D20.0437_dx0.0004_w1                 -0.0259  bar 0.1  kept 2
+4 test rule G                            s2_D20.0437_dx0.0004_w1                 -0.0201  bar 0.06  CSS form +0.3428
+4 test rule R                            s2_D20.0437_dx0.0002_w0.5               +0.0378  bar 0.1  kept 2
+4 test rule G                            s2_D20.0437_dx0.0002_w0.5               -0.0330  bar 0.06  CSS form +0.3299
+4 test rule R                            s2_D20.0437_dx0.0002_w1                 -0.0372  bar 0.1  kept 2
+4 test rule G                            s2_D20.0437_dx0.0002_w1                 -0.0179  bar 0.06  CSS form +0.3450
+4 test dx pair                           s2_D20.0437_dx0.0004_w1 - s2_D20.0437_dx0.0002_w1       0.0114  bar 0.1  PASS
+4 test                                   D 20.0437                                        bar   DSS
+4 test rule R                            s2_D24.0797_dx0.0004_w1                 +0.0098  bar 0.1  kept 1
+4 test rule G                            s2_D24.0797_dx0.0004_w1                 -0.0310  bar 0.06  CSS form +0.3556
+4 test rule R                            s2_D24.0797_dx0.0002_w0.5               +0.1937  bar 0.1  kept 3
+4 test rule G                            s2_D24.0797_dx0.0002_w0.5               -0.0373  bar 0.06  CSS form +0.3494
+4 test rule R                            s2_D24.0797_dx0.0002_w1                 +0.0162  bar 0.1  kept 2
+4 test rule G                            s2_D24.0797_dx0.0002_w1                 -0.0022  bar 0.06  CSS form +0.3844
+4 test dx pair                           s2_D24.0797_dx0.0004_w1 - s2_D24.0797_dx0.0002_w1       0.0064  bar 0.1  PASS
+4 test                                   D 24.0797                                        bar   neither: reported as it is
+4 test rule R                            s2_D30.0688_dx0.0004_w1                 -0.1925  bar 0.1  kept 1
+4 test rule G                            s2_D30.0688_dx0.0004_w1                 -0.0294  bar 0.06  CSS form +0.3802
+4 test rule R                            s2_D30.0688_dx0.0002_w0.5               +0.1901  bar 0.1  kept 3
+4 test rule G                            s2_D30.0688_dx0.0002_w0.5               -0.0213  bar 0.06  CSS form +0.3883
+4 test rule R                            s2_D30.0688_dx0.0002_w1                 -0.0417  bar 0.1  kept 2
+4 test rule G                            s2_D30.0688_dx0.0002_w1                 -0.0347  bar 0.06  CSS form +0.3749
+4 test rule R                            s2_D30.0688_dx0.0001_w1                 -0.0364  bar 0.1  kept 3
+4 test rule G                            s2_D30.0688_dx0.0001_w1                 -0.0050  bar 0.06  CSS form +0.4046
+4 test dx pair                           s2_D30.0688_dx0.0004_w1 - s2_D30.0688_dx0.0002_w1       0.1508  bar 0.1  FAIL
+4 test dx pair                           s2_D30.0688_dx0.0002_w1 - s2_D30.0688_dx0.0001_w1       0.0053  bar 0.1  PASS
+4 test                                   D 30.0688                                        bar   neither: reported as it is
+verdict                                                                                   bar   D 20.0437: DSS; D 24.0797: neither: reported as it is; D 30.0688: neither: reported as it is
+VERDICT: D 20.0437: DSS; D 24.0797: neither: reported as it is; D 30.0688: neither: reported as it is
+verdict exit 0
