@@ -1,0 +1,177 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135wa.lean:30:33: error: unsolved goals
+a b : ℂ
+u v : ℕ → ℂ
+m x✝¹ : ℕ
+x✝ : x✝¹ ∈ range m
+⊢ a * u x✝¹ * b * v (m - 1 - x✝¹) = a * u x✝¹ * v (m - 1 - x✝¹)
+review/MustFail1135wa.lean:34:18: error: Type mismatch
+  mul_assoc c d ?m.18
+has type
+  c * d * ?m.18 = c * (d * ?m.18)
+but is expected to have type
+  Xf (c * d) w lam x✝ = c + Xf d w lam x✝
+review/MustFail1135wa.lean:39:93: error: unsolved goals
+ι : Type u_1
+M : Inputs ι
+hok : ∀ (n : ℕ), M.ok n = true → n = 1
+p : ℂ
+a b c : ι
+h : M.ok (M.g a + M.g b + M.g c) = true
+⊢ p = p ^ 2
+review/MustFail1135wa.lean:46:59: error: typeclass instance problem is stuck
+  AddCommMonoid ?m.67
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddCommMonoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail1135wa.lean:61:59: error: typeclass instance problem is stuck
+  AddCommMonoid ?m.67
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddCommMonoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail1135wa.lean:75:9: error: unsolved goals
+case zero
+ι : Type u_1
+inst✝ : Fintype ι
+M : Inputs ι
+hok : ∀ (n : ℕ), M.ok n = true → n = 1
+p : ℂ
+w nu : ℝ
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135wa.lean:76:14: error: unsolved goals
+case succ
+ι : Type u_1
+inst✝ : Fintype ι
+M : Inputs ι
+hok : ∀ (n : ℕ), M.ok n = true → n = 1
+p : ℂ
+w nu : ℝ
+j : ℕ
+ih : d3 (scale M p) w nu j = p * d3 M w nu j + 1
+⊢ cj w nu ↑j + cj w nu ↑j * ↑j * 2 + cj w nu ↑j * ↑j * p * d3 M w nu j * 2 + cj w nu ↑j * ↑nu * ↑w * I +
+            cj w nu ↑j * ↑nu * ↑w * I * p * d3 M w nu j +
+          cj w nu ↑j * p * d3 M w nu j -
+        cj w nu ↑j * p * Ss M w nu j -
+      p * Sd M w nu j =
+    1 + cj w nu ↑j * ↑j * p * d3 M w nu j * 2 + cj w nu ↑j * ↑nu * ↑w * I * p * d3 M w nu j +
+          cj w nu ↑j * p * d3 M w nu j -
+        cj w nu ↑j * p * Ss M w nu j -
+      p * Sd M w nu j
+review/MustFail1135wa.lean:85:34: error: typeclass instance problem is stuck
+  AddCommMonoid ?m.54
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddCommMonoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+review/MustFail1135wa.lean:101:2: error: unsolved goals
+case pos
+ι : Type u_1
+inst✝ : Fintype ι
+M : Inputs ι
+hok : ∀ (n : ℕ), M.ok n = true → n = 1
+p : ℂ
+w nu : ℝ
+r : ι
+j : ℕ
+hF : (scale M p).F2 nu r * (scale M p).d r = p * (M.F2 nu r * M.d r)
+h : nu - M.lam r = 0
+⊢ 0 = 0 + 1
+review/MustFail1135wa.lean:104:4: error: ring failed, ring expressions not equal
+ι : Type u_1
+inst✝ : Fintype ι
+M : Inputs ι
+hok : ∀ (n : ℕ), M.ok n = true → n = 1
+p : ℂ
+w nu : ℝ
+r : ι
+j : ℕ
+hF :
+  { lam := M.lam, d := fun r => p ^ M.g r * M.d r, g := M.g, ok := M.ok }.F2 nu r * (p ^ M.g r * M.d r) =
+    p * (M.F2 nu r * M.d r)
+h : ¬nu - M.lam r = 0
+⊢ -1 = 0
+review/MustFail1135wa.lean:111:9: error: typeclass instance problem is stuck
+  AddCommMonoid ?m.26
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddCommMonoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135wa.lean:126:2: error: unsolved goals
+case e_a
+ι : Type u_1
+inst✝ : Fintype ι
+M : Inputs ι
+hok : ∀ (n : ℕ), M.ok n = true → n = 1
+p : ℂ
+w nu : ℝ
+j : ℕ
+hE : ∀ (r : ι), E (scale M p) w nu r * Xf ((scale M p).d r) w (M.lam r) j = p * (E M w nu r * Xf (M.d r) w (M.lam r) j)
+⊢ p * d3 M w nu j * (T w nu j)⁻¹ =
+    p * d3 M w nu j * (T w nu j)⁻¹ + ∑ x, p * (T w nu j)⁻¹ * E M w nu x * Xf (M.d x) w (M.lam x) j
+review/MustFail1135wa.lean:127:4: error: Type mismatch
+  sum_congr rfl fun r x => ?m.58
+has type
+  Finset.sum ?m.55 ?m.52 = Finset.sum ?m.55 ?m.53
+but is expected to have type
+  ∑ r, E (scale M p) w nu r * Xf ((scale M p).d r) w ((scale M p).lam r) j / T w nu j = 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135wa.lean:136:51: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+M : Inputs ι
+hok : ∀ (n : ℕ), M.ok n = true → n = 1
+p : ℂ
+w nu : ℝ
+j : ℕ
+⊢ p * R M w nu (1 + j) - p * R M w nu j + p * dpsi M w nu j =
+    1 + p * R M w nu (1 + j) - p * R M w nu j + p * dpsi M w nu j
+review/MustFail1135wa.lean:141:79: error: unsolved goals
+case «2»
+mu : ℝ
+p : ℂ
+⊢ p = 2 * p
+review/MustFail1135wa.lean:148:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  n = 1
+but is expected to have type
+  n = 2
+review/MustFail1135wa.lean:157:63: error: unsolved goals
+mu : ℝ
+p : ℂ
+w nu : ℝ
+j : ℕ
+⊢ ‖p‖ * ‖dR (M3 mu 1) w nu j‖ = ‖p‖ * ‖dR (M3 mu 1) w nu j‖ + 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135wa.lean:161:66: error: unsolved goals
+c : ℂ
+⊢ c ^ 3 * (1 / 8) = c ^ 3 * (1 / 4)
