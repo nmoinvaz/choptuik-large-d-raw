@@ -32,7 +32,9 @@ lean/ and not proof/FORMAL.md). The runs of `run_final.sh` and `run_check.sh` we
 | `check_b2ker_exchange.log` | `--mutate=exchange` ((δu, δv) = (x a, d a) in Y_u; (3) and (4) must fail): 24 failures, parts 3 and 4 | 1 |
 | `check_b2ker_wit.log` | `--mutate=wit` (each mutated statement judged true; (5) must fail): 37 failures, part 5 | 1 |
 | `check_b2ker_witname.log` | `--mutate=witname` (the witness of `meo1` dropped; (5) must fail): 1 failure, part 5 | 1 |
-| `run_ci.sh` | `ci_review.py` and `check_numbers.py --selftest` at ecea3528, started 2026-12-03 03:46 UTC; its logs are added when it ends | |
+| `run_ci.sh`, `run_ci.out`, `ci_head.txt` | `ci_review.py` and `check_numbers.py --selftest` at ecea3528 (`ci_head.txt`: the head and the untracked paths under lean/ and proof/), 2026-12-03 03:46–06:03 UTC | 0 |
+| `ci_review.log` | `LEAN_NUM_THREADS=2 nice -n 10 python3 review/ci_review.py` (every review file as required, every control caught) | 0 |
+| `cn.log` | `python3 check_numbers.py --selftest` (2327 of 2327 checks pass, each rejects a value shifted by one unit) | 0 |
 
 `mkaxioms1135zt.py` and `mkmustfail1135zt.py` wrote the review files (`python3 scratch1135/b2ker/mkmustfail1135zt.py 17
 22`). `axcheck.py` is the copy of `I1135-mac/orders/`. `perbreak.py` is that copy with the review file's path as an
