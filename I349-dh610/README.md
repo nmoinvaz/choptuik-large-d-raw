@@ -161,3 +161,24 @@ Predicted from dh170 (`part6_predicted_dh170.json`): 2 OK, 4 FAIL, 5 NOT RUN, af
 - `reproduce_sh_hp`, `reproduce_sh_full_hp` FAIL on the held-out bar: `reproduce.py` has `hold = [d for d in Dc if d > 45]` with no upper limit, so the data now to D 67.77 gives 3.2e-12 against the README's <= 3e-12 (dh170's fix 1: cap at 61.03 gives 7.4e-13).
   Main's `reproduce.py` still has that line.
 - `test_bindings`: NOT RUN (none of the 10 builds on this machine has rustkernel).
+
+## Part 6 results (2026-12-03 03:31 to 03:47 UTC, 8 min pass 1 and 8 min pass 2 against the 2 h cap; `part6/`, `part6_pass2/`, `part6_merged.md`)
+
+Pass 1 in the clean venv: 1 OK (`git_clone_raw`, recorded from the setup: 7 min 53 s, 65758 files, 9.1 GiB; dh170 4 min 41 s, 36879 files), 2 FAIL, 8 NOT RUN. Pass 2 with `choptuik-large-d-967`'s interpreter: `hp_build_sh` OK (import check),
+`reproduce_sh_hp` and `reproduce_sh_full_hp` FAIL, `pip_install` and `test_bindings` NOT RUN (no existing build has rustkernel). **Merged: 2 OK, 4 FAIL, 5 NOT RUN: the predicted classes, every row the same as dh170's.**
+- The four `reproduce.sh` rows FAIL on one check: the held-out error of the 1/D series is 3.2e-12 on 813 points against the bar <= 3e-12 (`part6/logs/reproduce_sh.log` line 23), exit 1. dh170's cause, unchanged on main 5617cb05:
+  `reproduce.py` section 3 is titled "predict 45 < D <= 61.03" and its code is `hold = [d for d in Dc if d > 45]`, with the data now to D 67.77. Walls 264 s and 219 s in pass 1 (dh170 1037 s and 510 s), 211 s and 244 s in pass 2.
+  The README's check counts (14 and 15) hold only with hpkernel: the clean venv skips one check and counts 13 and 14, as dh170 found.
+- **Fixed by 150d0981** (`reproduce.py`: `hold = [d for d in Dc if 45 < d <= 61.03]`, as the section's title says). Rerun on a clean clone of the branch (`part6_fix/`): the held-out error is **7.4e-13 on 471 points**, and `reproduce_sh_hp` (14 checks) and `reproduce_sh_full_hp` (15 checks)
+  are **OK** with the existing build, exit 0, no failure. In the clean venv, `reproduce_sh` and `reproduce_sh_full` exit 0 with 12 of 13 and 13 of 14 checks passed, 0 failed, 1 skipped (no kernel): the row stays FAIL only on the count against the README's 14 and 15.
+  **Control** (`part6_fix/mutated_control/`): a copy with 1e-11 planted on the held-out points makes the same check read 1.0e-11 and fail, and `reproduce.sh` exits 1.
+- NOT RUN: `pip_install`, `cargo_test`, `build_sh_main` (no builds on this pass), `test_bindings` (no existing build has rustkernel), `states_module` (a module, no invocation quoted).
+
+## Summary of the rerun (parts 0 to 6, 110 rows including the whole-README `files_named`)
+
+On main 5617cb05 as cloned: **70 OK, 29 FAIL, 11 NOT RUN** (dh170 on d7d54ccf: 68, 32, 11 over 111 rows). Every row is in the class dh170 gave it except `check_numbers` and `check_numbers_selftest` (FAIL then, OK now) and `identity_check` (not in dh170's table; OK).
+Fixed on `wip/old-tasks-5` and rerun OK: 11 FAIL rows (`formula_all`, `rational_fit`, `plot_extrapolation`, `data_all`, `plot_echo`, `plot_solver_limits`, `plot_wave_family`, `plot_dropoffs`, `track_c_fold`, `reproduce_sh_hp`, `reproduce_sh_full_hp`),
+by eight code commits (932fc680, 2681211c, 1f5f1e60, f8364b7f, e6e81b92, e2066b21, e12460b7, 150d0981), so **81 OK, 18 FAIL, 11 NOT RUN** on the branch.
+The 18 that remain: 8 where the README names a script and quotes no invocation or quotes it without its arguments (`gamma_dd`, `modecount_test`, `gamma_m48_gap`, `track_c`, `amp_flint_par`, `hier_schur`, `arg_crossing`, and the clean-venv counts of
+`reproduce_sh` and `reproduce_sh_full` against 14 and 15), 2 that need the Ecker data clone (`cmp_ecker`, `lowD_formula`), 3 quoted numbers (`gamma_compare`, `pert_check3`, `planted_dinf`), `formula_cut` (a failing check),
+`export_delta_all_verify` (the rebuilt table adds I966's order-293 chain rows), `singularity_type` (exits 1 by design), and `files_named` (29 file names written without their path).
