@@ -1,0 +1,340 @@
+review/MustFail1135zs.lean:23:47: error: Type mismatch
+  IsOpen.prod isOpen_Ioo isOpen_univ
+has type
+  IsOpen[instTopologicalSpaceProd] (Ioo ?m.7 ?m.8 ×ˢ univ)
+but is expected to have type
+  IsClosed strip
+review/MustFail1135zs.lean:26:97: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ Icc 0 1
+but is expected to have type
+  x ∈ Ioo 0 1
+in the application
+  mk_mem_prod hx
+review/MustFail1135zs.lean:31:58: error: Application type mismatch: The argument
+  hi
+has type
+  i < k
+but is expected to have type
+  i < k - 1
+in the application
+  h i hi
+review/MustFail1135zs.lean:37:93: error: Application type mismatch: The argument
+  hf
+has type
+  ∀ q ∈ strip, q.1 < 1 / 2 → f q = 0
+but is expected to have type
+  ∀ x ∈ strip, f x = (fun x => 0) x
+in the application
+  eventually_of_mem (IsOpen.mem_nhds isOpen_strip hq) hf
+review/MustFail1135zs.lean:44:22: error: Function expected at
+  h i hi
+but this term has type
+  f i (1 / 2, 0) = 0
+
+Note: Expected a function because this term is being applied to the argument
+  q
+review/MustFail1135zs.lean:44:64: error: Application type mismatch: The argument
+  h i hi
+has type
+  f i (1 / 2, 0) = 0
+but is expected to have type
+  ∀ q ∈ strip, ?m.59 q = 0
+in the application
+  @dxt_zero ?m.59 (h i hi)
+review/MustFail1135zs.lean:45:33: error: Application type mismatch: The argument
+  h i hi
+has type
+  f i (1 / 2, 0) = 0
+but is expected to have type
+  ∀ q ∈ strip, ?m.68 q = 0
+in the application
+  @dxt_zero ?m.68 (h i hi)
+review/MustFail1135zs.lean:48:83: error: unsolved goals
+x : ℝ
+hx : x ∈ Ioo 0 1
+h1 : 1 - x ^ 2 ≠ 0
+h2 : x ≠ 0
+⊢ 1 + x ^ 2 = 1 - x ^ 2
+review/MustFail1135zs.lean:56:32: error: linarith failed to find a contradiction
+x : ℝ
+hx : x ∈ Icc 0 1
+a✝ : 1 - x ^ 2 ≤ 0
+⊢ False
+failed
+review/MustFail1135zs.lean:57:10: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ Icc 0 1
+but is expected to have type
+  x ∈ Ioo 0 1
+in the application
+  xdP hx
+review/MustFail1135zs.lean:67:21: error: linarith failed to find a contradiction
+x : ℝ
+hx : x ∈ Ioo 0 1
+h1 : 0 < 1 - x ^ 2
+h2 : 1 < 1 / (1 - x ^ 2)
+a✝ : 0 ≤ 2 - 1 / (1 - x ^ 2)
+⊢ False
+failed
+review/MustFail1135zs.lean:72:2: error: Type mismatch
+  mul_one_div_cancel (mul_ne_zero (LT.lt.ne' hx.left) h1)
+has type
+  x * (1 - x ^ 2) * (1 / (x * (1 - x ^ 2))) = 1
+but is expected to have type
+  x * (1 + x ^ 2) * dP x = 1
+review/MustFail1135zs.lean:86:55: error: Type mismatch
+  (ih i hi ?m.93 q hq).right
+has type
+  C i q = 0 ∧ U i q = 0
+but is expected to have type
+  ?m.87 i q = 0
+review/MustFail1135zs.lean:100:4: error: Type mismatch
+  Or.resolve_left (mul_eq_zero.mp this) (xdP_ne hx)
+has type
+  C k q = 0
+but is expected to have type
+  C k q = 0 ∧ U k q = 0
+review/MustFail1135zs.lean:125:42: error: Application type mismatch: The argument
+  Eq.symm s4.right
+has type
+  T41
+      (pjc q.1 w (dP q.1) (F q.2 ^ 2 * (1 - q.1 ^ 2)) j₀ (ser U q) (serx U q) (sert U q) (ser V q) (serx V q)
+        (sert V q)) =
+    0
+but is expected to have type
+  T41 (jetq F w j₀ U V q) = 0 ∧ U j₀ q = 0
+in the application
+  ⟨Eq.symm s4.left, Eq.symm s4.right⟩
+review/MustFail1135zs.lean:186:36: error: Application type mismatch: The argument
+  hn
+has type
+  2 ≤ n
+but is expected to have type
+  2 < ?m.163
+in the application
+  @consequence_iii F hF w ?m.163 hn
+review/MustFail1135zs.lean:202:102: error: unsolved goals
+k0 j : ℕ
+h : j ≠ k0 + 1
+f : ℝ × ℝ → ℝ
+q : ℝ × ℝ
+⊢ (if j = k0 then f else 0) q = 0
+review/MustFail1135zs.lean:203:14: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [wave]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zs.lean:206:76: error: unsolved goals
+k : ℕ
+a : ℝ
+⊢ (monomial k) a = (monomial (k + 1)) a
+review/MustFail1135zs.lean:213:16: error: Tactic `rfl` failed: The left-hand side
+  f q
+is not definitionally equal to the right-hand side
+  0
+
+case neg
+k0 : ℕ
+f : ℝ × ℝ → ℝ
+q : ℝ × ℝ
+j : ℕ
+h✝¹ : j = k0
+h✝ : ¬j = k0 + 1
+⊢ f q = 0
+review/MustFail1135zs.lean:213:16: error: Tactic `rfl` failed: The left-hand side
+  0 q
+is not definitionally equal to the right-hand side
+  f q
+
+case pos
+k0 : ℕ
+f : ℝ × ℝ → ℝ
+q : ℝ × ℝ
+j : ℕ
+h✝¹ : ¬j = k0
+h✝ : j = k0 + 1
+⊢ 0 q = f q
+review/MustFail1135zs.lean:220:4: error: Tactic `rfl` failed: The left-hand side
+  dx f q
+is not definitionally equal to the right-hand side
+  f q
+
+case pos
+k0 : ℕ
+f : ℝ × ℝ → ℝ
+q : ℝ × ℝ
+j : ℕ
+h✝ : j = k0
+⊢ dx f q = f q
+review/MustFail1135zs.lean:228:4: error: Tactic `rfl` failed: The left-hand side
+  dθ f q
+is not definitionally equal to the right-hand side
+  dx f q
+
+case pos
+k0 : ℕ
+f : ℝ × ℝ → ℝ
+q : ℝ × ℝ
+j : ℕ
+h✝ : j = k0
+⊢ dθ f q = dx f q
+review/MustFail1135zs.lean:232:105: error: unsolved goals
+case left
+q : ℝ × ℝ
+j : ℕ
+⊢ False
+review/MustFail1135zs.lean:237:34: error: linarith failed to find a contradiction
+x : ℝ
+hx : x ∈ Ioo 0 2
+θ : ℝ
+a✝ : 1 - x = 0
+⊢ False
+failed
+review/MustFail1135zs.lean:248:2: error: 'show' tactic failed, pattern
+  (1 * (1 - x) - x * (0 - 1)) / (1 - x) ^ 2 = 1 / (1 - x) ^ 2
+is not definitionally equal to target
+  (1 * ((fun x => 1) - id) x - id x * (0 - 1)) / ((fun x => 1) - id) x ^ 2 = 1 / (1 - (x, θ).1)
+review/MustFail1135zs.lean:262:2: error: 'show' tactic failed, pattern
+  (1 * (1 + x) - x * (0 + 1)) / (1 + x) ^ 2 = 1 / (1 + x) ^ 2
+is not definitionally equal to target
+  (1 * ((fun x => 1) + id) x - id x * (0 + 1)) / ((fun x => 1) + id) x ^ 2 = 1 / (1 + (x, θ).1)
+review/MustFail1135zs.lean:290:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  S3 X x 0 (dP x) 0 0 0 1 1 (C (x / (1 - x))) (C (1 / (1 - x) ^ 2)) (C at') (C (x / (1 + x))) 0 0
+in the target expression
+  S3 X x 0 (dP x) 0 0 0 1 1 (X ^ k0 * C (x / (1 - x))) (X ^ k0 * C (1 / (1 - x) ^ 2)) (X ^ k0 * C at')
+      (X ^ k0 * C (x / (1 - x))) 0 0 =
+    0
+
+x : ℝ
+hx : x ∈ Ioo 0 1
+k0 : ℕ
+at' : ℝ
+h1 : 1 - x ≠ 0
+h2 : 1 + x ≠ 0
+h3 : x ≠ 0
+h4 : 1 - x ^ 2 ≠ 0
+T0 : -x * (x - 1) * dP x * (x / (1 - x)) - 1 / 2 * (x / (1 - x) + x / (1 + x)) = 0
+T2 : x * (x - 1) * (1 / (1 - x) ^ 2) + x / (1 - x) = 0
+sh :
+  S3 X x 0 (dP x) 0 0 0 1 1 (X ^ k0 * C (x / (1 - x))) (X ^ k0 * C (1 / (1 - x) ^ 2)) (X ^ k0 * C at')
+      (X ^ k0 * C (x / (1 + x))) 0 0 =
+    X ^ k0 * S3 X x 0 (dP x) 0 0 0 1 1 (C (x / (1 - x))) (C (1 / (1 - x) ^ 2)) (C at') (C (x / (1 + x))) 0 0
+key :
+  S3 X x 0 (dP x) 0 0 0 1 1 (C (x / (1 - x))) (C (1 / (1 - x) ^ 2)) (C at') (C (x / (1 + x))) 0 0 =
+    C (-x * (x - 1) * dP x * (x / (1 - x)) - 1 / 2 * (x / (1 - x) + x / (1 + x))) +
+      X ^ 2 * C (x * (x - 1) * (1 / (1 - x) ^ 2) + x / (1 - x))
+⊢ S3 X x 0 (dP x) 0 0 0 1 1 (X ^ k0 * C (x / (1 - x))) (X ^ k0 * C (1 / (1 - x) ^ 2)) (X ^ k0 * C at')
+      (X ^ k0 * C (x / (1 - x))) 0 0 =
+    0
+review/MustFail1135zs.lean:284:22: warning: This simp argument is unused:
+  sh
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mono_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zs.lean:316:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  S4 X x 0 (dP x) 0 0 0 1 1 (C (x / (1 - x))) (C (x / (1 + x))) (C (1 / (1 + x) ^ 2)) (C vt') 0 0
+in the target expression
+  S4 X x 0 (dP x) 0 0 0 1 1 (X ^ k0 * C (x / (1 - x))) (X ^ k0 * C (x / (1 + x))) (X ^ k0 * C (1 / (1 - x) ^ 2))
+      (X ^ k0 * C vt') 0 0 =
+    0
+
+x : ℝ
+hx : x ∈ Ioo 0 1
+k0 : ℕ
+vt' : ℝ
+h1 : 1 - x ≠ 0
+h2 : 1 + x ≠ 0
+h3 : x ≠ 0
+h4 : 1 - x ^ 2 ≠ 0
+T0 : -x * (x + 1) * dP x * (x / (1 + x)) + 1 / 2 * (x / (1 - x) + x / (1 + x)) = 0
+T2 : x * (x + 1) * (1 / (1 + x) ^ 2) - x / (1 + x) = 0
+sh :
+  S4 X x 0 (dP x) 0 0 0 1 1 (X ^ k0 * C (x / (1 - x))) (X ^ k0 * C (x / (1 + x))) (X ^ k0 * C (1 / (1 + x) ^ 2))
+      (X ^ k0 * C vt') 0 0 =
+    X ^ k0 * S4 X x 0 (dP x) 0 0 0 1 1 (C (x / (1 - x))) (C (x / (1 + x))) (C (1 / (1 + x) ^ 2)) (C vt') 0 0
+key :
+  S4 X x 0 (dP x) 0 0 0 1 1 (C (x / (1 - x))) (C (x / (1 + x))) (C (1 / (1 + x) ^ 2)) (C vt') 0 0 =
+    C (-x * (x + 1) * dP x * (x / (1 + x)) + 1 / 2 * (x / (1 - x) + x / (1 + x))) +
+      X ^ 2 * C (x * (x + 1) * (1 / (1 + x) ^ 2) - x / (1 + x))
+⊢ S4 X x 0 (dP x) 0 0 0 1 1 (X ^ k0 * C (x / (1 - x))) (X ^ k0 * C (x / (1 + x))) (X ^ k0 * C (1 / (1 - x) ^ 2))
+      (X ^ k0 * C vt') 0 0 =
+    0
+review/MustFail1135zs.lean:310:22: warning: This simp argument is unused:
+  sh
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mono_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+review/MustFail1135zs.lean:327:2: error: unsolved goals
+case e'_13
+k0 : ℕ
+q : ℝ × ℝ
+hq : q ∈ strip
+hx : q.1 ∈ Ioo 0 1
+⊢ (monomial k0) (fV q) = (monomial k0) (q.1 / (1 - q.1))
+
+case e'_14
+k0 : ℕ
+q : ℝ × ℝ
+hq : q ∈ strip
+hx : q.1 ∈ Ioo 0 1
+⊢ (monomial k0) (1 / (1 + q.1) ^ 2) = (monomial k0) (1 / (1 - q.1) ^ 2)
+
+case e'_16
+k0 : ℕ
+q : ℝ × ℝ
+hq : q ∈ strip
+hx : q.1 ∈ Ioo 0 1
+⊢ (monomial k0) (fU q) = (monomial k0) (q.1 / (1 + q.1))
+review/MustFail1135zs.lean:328:2: error: unsolved goals
+case e'_13
+k0 : ℕ
+q : ℝ × ℝ
+hq : q ∈ strip
+hx : q.1 ∈ Ioo 0 1
+⊢ (monomial k0) (fV q) = (monomial k0) (q.1 / (1 - q.1))
+
+case e'_14
+k0 : ℕ
+q : ℝ × ℝ
+hq : q ∈ strip
+hx : q.1 ∈ Ioo 0 1
+⊢ (monomial k0) (fU q) = (monomial k0) (q.1 / (1 + q.1))
+
+case e'_15
+k0 : ℕ
+q : ℝ × ℝ
+hq : q ∈ strip
+hx : q.1 ∈ Ioo 0 1
+⊢ (monomial k0) (1 / (1 - q.1) ^ 2) = (monomial k0) (1 / (1 + q.1) ^ 2)
+review/MustFail1135zs.lean:334:15: error: unsolved goals
+x✝¹ : ℝ × ℝ
+x✝ : x✝¹ ∈ strip
+⊢ 0 = x✝¹.1 ^ 2 - 1
+review/MustFail1135zs.lean:342:4: error: Type mismatch
+  hf x hx θ
+has type
+  ContinuousAt f (x, θ)
+but is expected to have type
+  DifferentiableAt ℝ f (x, θ)
+review/MustFail1135zs.lean:353:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  2 / 2
+in the target expression
+  x ^ (-3) * (1 - x ^ 2) ^ (3 / 2) * (fU (x, θ) - fV (x, θ)) = 2
+
+x : ℝ
+hx : x ∈ Ioo 0 1
+θ : ℝ
+h0 : 0 < x
+h1 : 1 - x ≠ 0
+h2 : 1 + x ≠ 0
+h4 : 1 - x ^ 2 ≠ 0
+⊢ x ^ (-3) * (1 - x ^ 2) ^ (3 / 2) * (fU (x, θ) - fV (x, θ)) = 2
