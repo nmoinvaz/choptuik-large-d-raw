@@ -1,0 +1,19 @@
+check,what,value,bar,result
+P2,selftest worst relative error,7.309e-32,1e-30,PASS
+P2 control,selftest --mutate=prod,1.107e-16,1e-30,"fails, as it must"
+L2,L2_dd: g 2437.935415 against 1b's 2437.935415,2.834e-12,1e-06,PASS
+L2 control,L2_f64: g 2595.794437 against 1b's 2437.935415,6.475e-02,1e-06,"fails, as it must"
+T2,one against four threads,same bits,same bits,PASS
+T2 control,one thread against the float64 mode,t peak dchi_max t_dchi,same bits,"fails, as it must"
+A2,"D4 A 1e-10 against main at 1e-10: status 0/0, t","1.35e-12, dchi 0.00e+00",1e-06,PASS
+A2,"D4 A 0.09 against main at 0.09: status 0/0, t","1.16e-12, dchi 4.53e-14",1e-06,PASS
+A2,"D4 A 0.37 against main at 0.37: status 2/2, t","2.41e-15, dchi 4.49e-11",1e-06,PASS
+A2 control,"D4 A 1e-10 against main at 1.00001e-10: status 0/0, t","1.35e-12, dchi 1.00e-05",1e-06,"fails, as it must"
+A2 control,"D4 A 0.09 against main at 0.0900009: status 0/0, t","1.12e-12, dchi 1.20e-05",1e-06,"fails, as it must"
+A2 control,"D4 A 0.37 against main at 0.370004: status 2/2, t","1.46e-05, dchi 2.34e-05",1e-06,"fails, as it must"
+A2,"D14 A 1e-10 against main at 1e-10: status 0/0, t","9.18e-13, dchi 2.93e-08",1e-06,PASS
+A2,"D14 A 0.0017 against main at 0.0017: status 0/0, t","3.02e-13, dchi 4.12e-09",1e-06,PASS
+A2,"D14 A 0.0066 against main at 0.0066: status 2/2, t","2.52e-14, dchi 7.56e-10",1e-06,PASS
+A2 control,"D14 A 1e-10 against main at 1.00001e-10: status 0/0, t","9.18e-13, dchi 1.00e-05",1e-06,"fails, as it must"
+A2 control,"D14 A 0.0017 against main at 0.00170002: status 0/0, t","1.36e-13, dchi 1.33e-05",1e-06,"fails, as it must"
+A2 control,"D14 A 0.0066 against main at 0.00660007: status 2/2, t","2.75e-06, dchi 2.88e-05",1e-06,"fails, as it must"
