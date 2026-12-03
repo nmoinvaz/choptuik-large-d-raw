@@ -124,3 +124,29 @@ whose output is `h19_prediction.out`.
 | `live_0203b/h19_prediction.py`, `.out` | the pre-registration for h19 at D 50000, run at 07:01 UTC, before h19's first number: candidates for its shift, rule (b)'s limit, the end of outer 0 |
 | `live_0203b/far_shifts_D50000_0203b.csv` | D 50000's rows from `release_shifts.py` on the live logs (h13, h15, h17) |
 | `live_0203b/run_0203b/` | the stop rule and its controls on this input |
+
+## 2026-12-03: D 50000's h19 released at outer 0
+
+`live_0303/` holds the record of h19 at D 50000 after outer 0, whose target solve ended at 13:58:44 UTC. The three files in
+`D50000_live_0303/` are copies of the far point's `rls.log`, `nk.jsonl` and `release_ls.jsonl` from
+`I1098-mm5/ladder/D50000/tail` as read at 14:07 UTC (the run was alive; h21's outer 0 had started at 13:58:45 UTC). The
+other far points' logs are those of this repository's commit `f35f32e5d`.
+
+```
+bash live_0303/build_root_0303.sh <raw clone> f35f32e5d <new empty dir>     # the input tree
+python3 -I live_0303/run_0303/release_shifts.py <input tree> live_0303/far_shifts_D50000_0303.csv 50000:48:I1098-mm5/ladder/D50000/tail
+mkdir w && cp live_0303/run_0303/*.py live_0303/run_0303/run_stop_rule.sh w/ && bash w/run_stop_rule.sh <input tree>
+bash live_0303/run_h19_outer0.sh w/stop_rule_D50000.log             # h19_outer0.out, exit 0
+bash live_0303/run_h19_outer0.sh w/stop_rule_D50000.log --mutate    # h19_outer0_mutate.out, exit 0 when the control fires
+```
+
+`run_stop_rule.sh` writes `stop_rule_D*.log`, `control_*_D*.log` and `stop_rule_exits.txt` beside itself; they equal the files in
+`live_0303/run_0303/`. Its `drop_last` control at D 50000 exits 1 (did not fire): h19's fall of 0.83 widened the fit spread, so
+dropping h19 narrows it, and the control's test (verdict changes or spread widens) is not met. The threshold is unchanged.
+
+| file | what it holds |
+|---|---|
+| `live_0303/h19_outer0.py`, `.out` | h19's dDelta and shift against the registered band, rule (b) against the registered limit and the live fit, the outcome, and the end time against each prediction |
+| `live_0303/h19_outer0_mutate.out` | the control: with the shift set inside the band every verdict must read OK or pass |
+| `live_0303/far_shifts_D50000_0303.csv` | D 50000's rows from `release_shifts.py` on the live logs (h13, h15, h17, h19) |
+| `live_0303/run_0303/` | the stop rule and its controls on this input |

@@ -1,0 +1,23 @@
+consistency: nk target dDelta -4.107526e-26, release_ls dDelta_full -4.107526e-26, equal: True
+records at h19: 1 (outer 0 only), steps taken 0, done True, released_by 'residual and dDelta'
+outcome registered: released at outer 0 with no step: OK
+
+|dDelta_full| 1.0000e-29; registered at most 2.72e-29 (band 1.23e-30 to 2.72e-29): 0.368x the band's top, OK
+  against --ddelta 1e-25: 0.000 of the bar, released; the pending -4.107526e-26 is left untaken (delta_before == delta_after: True)
+|s_19| 1.0000e-29 against the band: -0.43 decades above its top, OK
+
+rule (b) at h19: fall |s_19|/|s_17| = 0.0002
+  registered limit 2.0440e-29 (rho_pre 4.1116e-04): |s_19| is 0.4892x it: pass
+  stop_rule.py on the live data: rho_pre 6.6190e-02 (limit 3.2905e-27): 0.00304x it: pass (its own line: (a) pass, (b) FAIL, (c) pass)
+  tail past h19 6.33e-29 to 1.25e-26, pending -4.11e-26
+  verdict of stop_rule.py: continue
+
+outer 0: started 06:39:56 UTC, target solve ended 13:58:44 UTC (26328 s; the log's own line 26329 s)
+  preconditioner formed at 13:10:32 UTC (GCR at 25 products, |r|/|b| 5.8e-01, Jacobian 9488.2 s), so the old one served until 10:32:23 UTC; 5 products after it, 2892.5 s
+end time against each prediction (positive = the stage ended later):
+  no-rebuild band 09:56 to 09:58 UTC (mine, registered 07:01): +241 min from the band's late end
+  rebuild case 13:37 UTC (mine, registered 07:01): +22 min
+  the run's printed 'predicted end 22:34 UTC' (57244 s, the last qq outer step): -515 min
+
+harmonic step size dh at outer 0 of each stage: h13 1.723e-09, h15 3.900e-18, h17 7.849e-19, h19 1.112e-17
+control --mutate: verdicts OK, OK, (b) pass; expected OK, OK, pass: fired
