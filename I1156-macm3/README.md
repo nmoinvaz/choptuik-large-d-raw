@@ -123,3 +123,14 @@ The verdict (`stage2/verdict/verdict.log`) uses the gate's criteria and bars unc
 - **Against #358's float64** (`summary/s2_vs_358.csv`): the same driver and data, with only the arithmetic changed.
   - At D 4 both give the same bits. The relative difference of A_lo then grows with D, to 2.754×10⁻⁶ at D 20.04 dx 2×10⁻⁴.
   - At D 20.04 dx 2×10⁻⁴, rule R moves from 1.5443 to 2.0739, and at dx 4×10⁻⁴ rule G moves from 0.3659 to 0.4537.
+
+## Stage 2, follow-up (a): arithmetic or module at D 20.04 (`stage2/s2a/`), and (b)'s estimate
+
+Registered on #1156 before the run (t5's word, 2026-12-03).
+
+| path | what |
+|---|---|
+| `stage2/code/s2a.sh` | the float64-mode (`ELL_DD_F64=1`) vacuum guard and bisection at D 20.043653, dx 2×10⁻⁴, width 1, on macbook-air-m3 |
+| `stage2/code/s2a_check.py` | the rule written first (arithmetic, module or neither); `s2a/selftest.log` (exit 0), `s2a/selftest_mutate_bar.log` (exit 1) |
+| `stage2/s2a/prof_f64mode_t1.log` | the float64 mode's cost per point and RK stage on one m3 thread |
+| `stage2/code/s2b_estimate.py`, `stage2/summary/s2b_estimate.csv` | (b)'s cost estimate per machine |
