@@ -1,4 +1,4 @@
-# I1157-win2: the octo-double mode matrix at M 48 and its LU on the D 55 state, its checks, their costs and #542's Beyn pre-check
+# I1157-win2: the octo-double mode matrix at M 48 and its LU on the D 55 state, its checks, their costs and #542's Beyn residues at the three controls
 
 Machine: win2 (Intel Core Ultra 7 265K, 20 cores, Windows; 15 threads at below-normal priority beside #1098's job).
 Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1157
@@ -37,3 +37,23 @@ multisolver 0.3.1, multidouble 6.4.0.
   conjugates), weights matched to the moments at the rounded nodes. max |S^-1 b| over the nodes 3.9e24. The sum's floor
   is 1.4e-82 of |r| with the octo-double solves, and 6.7e16 of |r| with the double-double solves and 5.9e11 with the
   trapezoid weights (controls, which fail #542's 1e-12 as they must). 225 s.
+- `beyn_o_phys.*`, `beyn_o_gauge.*`, `beyn_o_zero.*`: `hp/beyn_o_controls.py` (53ea659c), #542's Beyn residue at its
+  three controls on the D 55 state: 67 nodes on |lam - c| = 0.2 (phys, c = 2.04768412771239; gauge, c = 1 + <c1> =
+  0.8903164674) and 0.1 (zero, c = 0), 34 solved (`beyn_o_NAME_nodes/`: octo- and double-double solutions for two
+  probes), the residue in `beyn_o_NAME_x.npz`, the record in `beyn_o_NAME.json`; about 89 min each.
+
+  | | phys | gauge | zero |
+  |---|---|---|---|
+  | lam* | 2.04768412771209 | 0.89031646753511 | -4.99e-9 |
+  | probes, 1 - abs cos (gate 1e-6) | 4.1e-96 | 5.8e-53 | 1.7e-51 |
+  | sigma_true, Ruiz-scaled (gate 1e-18) | 6.2e-36 | 1.1e-28 | 1.1e-28 |
+  | 1 - abs cos(x, d/dtheta z) (gate 1e-6) | | | 0.998: FAIL |
+  | m1, m2, k* (Ruiz-scaled) | 0.038, 1.3e-3, 1 | 0.78, 2.2e-3, 23 | 0.98, 2.2e-4, 23 |
+  | r(40), r(64) | 3.4e-10, 9.0e-12 | 3.7e-9, 6.3e-11 | 1.9e-8, 3.9e-10 |
+  | trapezoid control, probes and lam* off | 6.8e-4, 1.2e-3: fires | 1.3e-9, 1.2e-6: does not fire | 1.7e-16, 4.4e-9: does not fire |
+  | 1/N and double-double controls | fire | fire | fire |
+  | exit | 0 | 1 | 1 |
+
+  The trapezoid control leaks about 1e-17 of max |S^-1 b| (7e24 to 8e25), under #542's gates wherever the residue is
+  large (6.8e13 at gauge, 3.8e16 at zero; 5.1e10 at phys). At zero the residue is a rank-one null vector at lam* =
+  -5e-9 but lies 98% on the weak ladder of p1 (k* 23), nearly orthogonal to d/dtheta z (m1 3e-19 in #542).
