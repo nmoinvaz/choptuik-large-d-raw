@@ -1,0 +1,10 @@
+far point D 50000, M 48: completed stages h13 -1.157e-17 (released, pending -1.97e-37), h15 -7.510e-25 (floor, pending -1.99e-25), h17 -4.971e-26 (released, pending +4.88e-49), h19 -4.108e-26 (released, pending -4.11e-26), h21 -8.068e-30 (released, pending -4.11e-26), h23 -5.149e-29 (released, pending -4.11e-26)
+references: D 10000 h13-h23; D 20000 h13-h23
+bar 2.10e-25 (bar/10 2.10e-26), ddelta 1e-25, mutate=planted
+planted: s_n = -1e-21 rho0^((n-15)/2), rho0 5.3361e-02 (geometric mean of 3 measured h15->h17 ratios); closed form: stop after h21
+  h17: s_N -5.336e-23, s_N-2 -1.000e-21, fall 5.336e-02; rho choices own 5.336e-02, D10000 5.336e-02, D20000 5.336e-02; rho_pre 5.336e-02; tail 3.01e-24 to 3.01e-24; pending +0.00e+00; (a) FAIL (bar/10 2.1e-26), (b) pass, (c) FAIL (ddelta 1e-25)
+  h19: s_N -2.847e-24, s_N-2 -5.336e-23, fall 5.336e-02; rho choices own 5.336e-02, D10000 5.336e-02, D20000 5.336e-02; rho_pre 5.336e-02; tail 1.61e-25 to 1.61e-25; pending +0.00e+00; (a) FAIL (bar/10 2.1e-26), (b) pass, (c) FAIL (ddelta 1e-25)
+  h21: s_N -1.519e-25, s_N-2 -2.847e-24, fall 5.336e-02; rho choices own 5.336e-02, D10000 5.336e-02, D20000 5.336e-02; rho_pre 5.336e-02; tail 8.56e-27 to 8.56e-27; pending +0.00e+00; (a) pass (bar/10 2.1e-26), (b) pass, (c) pass (ddelta 1e-25)
+tail past h23 (the last completed stage): 4.570e-28 to 4.570e-28 (rho 5.3361e-02 to 5.3361e-02, a spread over the fit choices own 5.3361e-02, D10000 5.3361e-02, D20000 5.3361e-02), plus the untaken pending +0.000e+00
+stop after h21
+control planted: expected stop after h21, got stop after h21: fired

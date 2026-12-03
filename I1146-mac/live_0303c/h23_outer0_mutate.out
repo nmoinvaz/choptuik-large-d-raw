@@ -1,0 +1,49 @@
+line() against stop_rule.py's printed lines (equal as text):
+  h17: True
+  h19: True
+  h21: False
+control (1): |s_21| x 100 disagrees with stop_rule.py's h21 line: fired
+
+consistency: nk target dDelta -4.113481e-26, release_ls dDelta_full -4.113481e-26, equal: True
+consistency: dDelta_full(h23) - dDelta_full(h21) = -5.148732e-29 against the CSV's shift -5.148732e-29 (carried -4.108333e-26), agree to 1e-6: True
+records at h23: 1 (outer 0 only), steps taken 0, done True, released_by 'harmonic step'; h21 was released_by 'harmonic step'
+harmonic step dh at outer 0: h21 8.580e-48, h23 1.055e-48
+
+|dDelta_full| 4.1135e-26 = 0.411 of --ddelta 1e-25: released (the untaken pending carried into it from h21: 4.1083e-26, 0.411 of --ddelta)
+|s_23| 1.0000e-31 = |dDelta_full(h23)| - carried: 1.000e-06 of --ddelta, 4.762e-07 of the bar 2.1e-25, 2.434e-06 of the carried pending
+
+rules at h23 (line() on the stop rule's own formulas; stop_rule.py returns at h21 and prints no h23 line):
+  h23: s_N -1.000e-31, s_N-2 -8.068e-30, fall 1.239e-02; rho choices own 1.762e-02, D10000 3.311e-02, D20000 5.922e-02; rho_pre 5.922e-02; tail 1.79e-33 to 6.29e-33; pending -4.11e-26; (a) pass (bar/10 2.1e-26), (b) pass, (c) pass (ddelta 1e-25)
+  (a) tail upper end 6.294e-33 against bar/10 2.10e-26: 2.997e-07 of it: pass
+  (b) fall |s_23|/|s_21| 1.2395e-02 against rho_pre 5.9217e-02: 0.209 of it: pass
+  (c) |pending| 4.1135e-26 + tail 6.294e-33 = 4.1135e-26 against --ddelta 1e-25: 0.411 of it: pass
+  verdict of stop_rule.py (all stages through h23 in): stop after h21; stages h23-h23 can be dropped: 2.6 h measured (h23 9514 s)
+
+the tail estimate printed after h21 (past h23): 2.641e-31 to 5.078e-31 (the sum of every later stage, fit choices)
+  |s_23| measured 1.0000e-31 = 0.1969 to 0.3786 times that estimate: below it
+  |s_23| / |s_21| = 0.0124: h23 is below h21's shift; signs s_21 -8.068e-30, s_23 -5.149e-29
+  stopping after h21 leaves pending -4.1083e-26 where h23 leaves -4.1135e-26: difference -5.148e-29 = 5.148e-04 of --ddelta, 2.451e-04 of the bar
+
+falls |s_k| / |s_previous harmonic| at D 50000 (h13 has no earlier stage):
+  h13: |s| 1.1573e-17
+  h15: |s| 7.5103e-25, fall 6.4894e-08
+  h17: |s| 4.9712e-26, fall 6.6193e-02
+  h19: |s| 4.1075e-26, fall 8.2626e-01
+  h21: |s| 8.0678e-30, fall 1.9641e-04
+  h23: |s| 1.0000e-31, fall 1.2395e-02
+the shifts of h19, h21, h23 at the lower D (random signs; the largest is an upper bound on the floor):
+  D 10000: h19 -5.0631e-32, h21 -3.3376e-32, h23 +1.4736e-31
+  D 20000: h19 +5.8527e-30, h21 +6.0775e-30, h23 -1.0289e-29
+  h23 at D 50000 1.0000e-31: 0.00972 to 0.0171 times D 20000's range (5.853e-30 to 1.029e-29), 0.679 to 3 times D 10000's (3.338e-32 to 1.474e-31)
+  h21 at D 50000 8.0678e-30: 0.784 to 1.38 times D 20000's range
+  at D 20000 the three stages' |s| span a factor 1.76; at D 50000 h21 and h23 differ by 0.0124
+  h19 at D 50000 4.1075e-26 is 4.11e+05 times h23's own shift
+
+outer 0: started 15:41:27 UTC, target solve ended 18:20:01 UTC (9514 s; the log's own figure 9514 s)
+  15 products in 9201.54 s = 613.44 s per product, refreshed False, central difference True, preconditioner formed during it: False; overhead 312 s
+  h21: 10 products in 5884.87 s = 588.49 s per product (h23's is +4.2%), central difference True; products h23/h21 1.50
+  residual res 1.103e-32 (h21 6.770e-33), eta 1e-26, target |F| 1.501e-66 (h21 1.474e-66)
+  the run's printed 'predicted end 07:35 UTC' (57244 s, the last qq outer step): the stage ended 795 min before it, 0.166 of the printed duration
+  no h23 time was registered, so there is no band to score
+control (2): s_23 = 1e-31: (b) at h23 pass, reading below h21; expected pass, below: fired
+control --mutate: both fired
