@@ -100,3 +100,21 @@ I1159-mac and I1159-win2.
 | control: Mac MO against F2 | 161 | 33 | |
 | F2 (flint) against N2 (numpy) | 823 | 35 | |
 | P2 (one ulp in a Q) against F2 | 0 (absorbed from step 6 on: P2's per-step state differs at steps 0 to 5) | | |
+
+## Fixes for the independent review 7374707002 (2026-12-03, commit 3f185696, then one reasons-only commit)
+
+dh370 F3 (flint) and N3 (`DETLA_LA=numpy`), box, Krawczyk and row 11 at 3f185696; Mac MF3, win2 WF3 (row) at the same commit;
+`probe_tiny_dh370.txt` (flint_probe.py --tiny), with `probe_tiny_mac.txt` and `probe_tiny_win2.txt` in their folders; RC is the
+row-11 control with `DETLA_LA_OFF=qr,norms,argsort,inv,solve,matmul` (Mac: MR2).
+
+| comparison (leaves of the JSON, timing aside) | box | row 11 | Krawczyk output |
+|---|---|---|---|
+| Mac MF3 against dh370 F3 (flint) | 0 | 0 | equal |
+| win2 WF3 against F3 | not run | 0 | not run |
+| N3 (numpy, new commit) against N2 (numpy, old commit) | 1 (the recorded sha of fixed_point_M.py) | 0 | equal |
+| N3 against the runs before step 3 (A) | 1 (the same sha) | 0 | equal |
+| F3 against F2 (flint, old commit) | 116, all in the final bases Q, QV, QW (the enclosures are equal) | 0 | equal |
+| row control, linear algebra off: dh370 RC against F2 | | 0 | |
+| row control: Mac MR2 against RC, and against F2 | | 0 and 0 | |
+| tiny-radius probe, Mac against dh370 | 10 of 280 lines (all at radius 1e-6 or 1e-5) | | |
+| tiny-radius probe, win2 against dh370 | 0 of 280 lines | | |
