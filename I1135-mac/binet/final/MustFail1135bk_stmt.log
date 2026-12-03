@@ -1,0 +1,223 @@
+review/MustFail1135bk.lean:24:56: error: unsolved goals
+case e_a.e_a
+κ : ℝ
+k : ℕ
+t : ℝ
+⊢ k = k + 1
+review/MustFail1135bk.lean:31:59: error: not a positivity goal
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135bk.lean:35:102: error: unsolved goals
+κ : ℝ
+hκ : 0 < κ
+k : ℕ
+h : ∫ (τ : ℝ) in Ioi 0, cexp (-↑κ * ↑τ) * ↑τ ^ k = ↑(1 / κ) ^ (↑k + 1) * Gamma (↑k + 1)
+⊢ (↑κ)⁻¹ * (↑κ)⁻¹ ^ k * ↑k.factorial = (↑κ)⁻¹ ^ k * ↑k.factorial
+review/MustFail1135bk.lean:47:8: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
+review/MustFail1135bk.lean:56:2: error: mod_cast has type
+  ∫ (x : ℝ) in Ioi 0, Real.exp (-κ * x) * x ^ k = ↑k.factorial / κ ^ (k + 1)
+but is expected to have type
+  ∫ (t : ℝ) in Ioi 0, Real.exp (-κ * t) * t ^ k = ↑k.factorial / κ ^ k
+review/MustFail1135bk.lean:121:2: error: Type mismatch
+  HasSum.tsum_eq hlog
+has type
+  ∑' (b : ℕ), (c / ↑κ) ^ (b + 1) / ↑(b + 1) = -log (1 - c / ↑κ)
+but is expected to have type
+  ∑' (i : ℕ), (c / ↑κ) ^ (i + 1) / ↑(i + 1) = log (1 - c / ↑κ)
+review/MustFail1135bk.lean:131:66: error: Application type mismatch: The argument
+  hc
+has type
+  ‖c‖ ≤ κ
+but is expected to have type
+  ?m.219 < ?m.218
+in the application
+  sub_pos.mpr hc
+review/MustFail1135bk.lean:146:41: error: unsolved goals
+β : ℂ
+κ : ℝ
+hκ : ‖β‖ + 2 < κ
+ha : 0 < κ - (‖β‖ + 2)
+⊢ ‖β‖ = ‖β‖ * (κ - (‖β‖ + 2)) / κ ^ 2
+review/MustFail1135bk.lean:161:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?r * ∫ (a : ?m.153), ?f a ∂?m.155
+in the target expression
+  ∫ (a : ℝ) in Ioi 0, cexp (-↑κ * ↑a) * F β ↑a - cexp (-↑(κ + 1) * ↑a) * F β ↑a =
+    (∫ (t : ℝ) in Ioi 0, cexp (-↑κ * ↑t) * ((cexp (β * ↑t) - 1) / ↑t)) +
+      ∫ (t : ℝ) in Ioi 0, cexp (-↑κ * ↑t) * ((cexp (-1 * ↑t) - 1) / ↑t)
+
+β : ℂ
+κ : ℝ
+hκ : ‖β‖ + 2 < κ
+hκ1 : ‖β‖ + 2 < κ + 1
+h1 : ‖β‖ < κ
+h2 : ‖-1‖ < κ
+⊢ ∫ (a : ℝ) in Ioi 0, cexp (-↑κ * ↑a) * F β ↑a - cexp (-↑(κ + 1) * ↑a) * F β ↑a =
+    (∫ (t : ℝ) in Ioi 0, cexp (-↑κ * ↑t) * ((cexp (β * ↑t) - 1) / ↑t)) +
+      ∫ (t : ℝ) in Ioi 0, cexp (-↑κ * ↑t) * ((cexp (-1 * ↑t) - 1) / ↑t)
+review/MustFail1135bk.lean:183:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(1 + 1 / κ) ^ ?y
+in the target expression
+  cexp (-(-log (1 - β / ↑κ) + β * -log ↑(1 + 1 / κ))) = 1 - β * ↑(1 / κ)
+
+β : ℂ
+κ : ℝ
+hκ : ‖β‖ + 2 < κ
+hκ0 : 0 < κ
+hz : ‖β / ↑κ‖ < 1
+hA : 1 - β / ↑κ ≠ 0
+eB : 1 - -1 / ↑κ = ↑(1 + 1 / κ)
+hB : ↑(1 + 1 / κ) ≠ 0
+⊢ cexp (-(-log (1 - β / ↑κ) + β * -log ↑(1 + 1 / κ))) = 1 - β * ↑(1 / κ)
+review/MustFail1135bk.lean:191:52: error: unsolved goals
+case calc.step
+β : ℂ
+hβ : β.im ≠ 0
+κ : ℝ
+hκ : ‖β‖ + 2 < κ
+r : ℝ → ℂ := fun x => Proposition4Rate.g β x * cexp (I β x)
+hr : r = fun x => Proposition4Rate.g β x * cexp (I β x)
+hstep : ∀ (x : ℝ), ‖β‖ + 2 < x → r x = r (x + 1)
+hper : ∀ (n : ℕ), r (κ + ↑n) = r κ
+hlimI : Tendsto (fun n => I β (κ + ↑n)) atTop (𝓝 0)
+hlim : Tendsto (fun n => r (κ + ↑n)) atTop (𝓝 1)
+hr1 : r κ = 1
+hr1' : Proposition4Rate.g β κ * cexp (I β κ) = 1
+⊢ cexp (-I β κ) = cexp (I β κ)
+review/MustFail1135bk.lean:227:2: error: Type mismatch
+  DifferentiableOn.hasFPowerSeriesOnBall (differentiableOn_H β hR) hR0
+has type
+  HasFPowerSeriesOnBall (H β) (cauchyPowerSeries (H β) 0 ↑R) 0 ↑R
+but is expected to have type
+  HasFPowerSeriesOnBall (H β) (cauchyPowerSeries (H β) 0 ↑R) 0 (2 * ↑R)
+review/MustFail1135bk.lean:234:2: error: Tactic `assumption` failed
+
+β : ℂ
+h : HasFPowerSeriesAt (H β) (cauchyPowerSeries (H β) 0 1) 0
+⊢ HasFPowerSeriesAt (H β) (hser β) 1
+review/MustFail1135bk.lean:239:99: error: unsolved goals
+case e_f.e_a
+β : ℂ
+ε τ : ℝ
+⊢ (↑ε)⁻¹ * ↑τ * (-1 / 2) + ↑τ * (-1 / 2) = -((↑ε)⁻¹ * ↑τ) + ↑τ * (-1 / 2)
+review/MustFail1135bk.lean:263:2: error: Type mismatch
+  h
+has type
+  (fun ε =>
+      (∫ (τ : ℝ) in Ioi 0, cexp (-↑τ / ↑ε) * H β ↑τ) -
+        ∑ m ∈ Finset.range N, (hser β).coeff m * Gamma (↑m + 1) * ↑ε ^ (↑m + 1)) =O[𝓝[>] 0]
+    fun ε => ε ^ (↑N + 1)
+but is expected to have type
+  (fun ε =>
+      (∫ (τ : ℝ) in Ioi 0, cexp (-↑τ / ↑ε) * H β ↑τ) -
+        ∑ m ∈ Finset.range N, (hser β).coeff m * Gamma (↑m + 1) * ↑ε ^ ↑m) =O[𝓝[>] 0]
+    fun ε => ε ^ (↑N + 1)
+review/MustFail1135bk.lean:270:4: error: Type mismatch
+  Tendsto.mono_left h nhdsWithin_le_nhds
+has type
+  Tendsto (fun ε => 2 * ε) (𝓝[?m.105] 0) (𝓝 0)
+but is expected to have type
+  Tendsto (fun ε => -2 * ε) (𝓝[>] 0) (𝓝 0)
+review/MustFail1135bk.lean:272:18: error: Application type mismatch: The argument
+  two_pos
+has type
+  0 < 2
+but is expected to have type
+  0 < -2
+in the application
+  mul_pos two_pos
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135bk.lean:277:51: error: unsolved goals
+β : ℂ
+N : ℕ
+hpow : (fun ε => (2 * ε) ^ (↑N + 1)) =O[𝓝[>] 0] fun ε => ε ^ (N + 1)
+ε : ℝ
+hs : ∀ m ∈ Finset.range N, (hser β).coeff m * Gamma (↑m + 1) * ↑(2 * ε) ^ (↑m + 1) = -(ell β (m + 1) * ↑ε ^ (m + 1))
+⊢ -I β (Proposition4Rate.kap ε) - ∑ x ∈ Finset.range N, -((hser β).coeff x * ↑x.factorial * ↑ε * ↑ε ^ x * 2 ^ x * 2) =
+    -I β (Proposition4Rate.kap ε) -
+      ∑ x ∈ Finset.range N, -(↑ε * ↑ε ^ x * (hser β).coeff x * ↑x.factorial * 2 ^ (x * 2) * 4)
+review/MustFail1135bk.lean:307:14: error: Type mismatch
+  L_asymp_succ β N
+has type
+  (fun ε => -I β (Proposition4Rate.kap ε) - ∑ j ∈ Finset.range (N + 1), ell β j * ↑ε ^ j) =O[𝓝[>] 0] fun ε =>
+    ε ^ (N + 1)
+but is expected to have type
+  (fun ε => -I β (Proposition4Rate.kap ε) - ∑ j ∈ Finset.range (N + 1), ell β (j + 1) * ↑ε ^ j) =O[𝓝[>] 0] fun ε =>
+    ε ^ (N + 1)
+review/MustFail1135bk.lean:319:2: error: linarith failed to find a contradiction
+β : ℂ
+hβ : β.im ≠ 0
+h0 : 0 < 1 / (2 * ‖β‖ + 3)
+ε : ℝ
+hε : ε ∈ Ioo 0 (1 / (2 * ‖β‖ + 3))
+h1 : 2 * ‖β‖ + 3 < 1 / ε
+⊢ False
+failed
+review/MustFail1135bk.lean:329:2: error: Tactic `rfl` failed: The left-hand side
+  cexp (-I β (Proposition4Rate.kap ε)) - ∑ j ∈ Finset.range N, pexp (ell β) j * ↑ε ^ j
+is not definitionally equal to the right-hand side
+  cexp (-I β (Proposition4Rate.kap ε)) - ∑ j ∈ Finset.range N, ell β j * ↑ε ^ j
+
+β : ℂ
+hβ : β.im ≠ 0
+N : ℕ
+ε : ℝ
+hε : Proposition4Rate.Q β ε = cexp (-I β (Proposition4Rate.kap ε))
+⊢ cexp (-I β (Proposition4Rate.kap ε)) - ∑ j ∈ Finset.range N, pexp (ell β) j * ↑ε ^ j =
+    cexp (-I β (Proposition4Rate.kap ε)) - ∑ j ∈ Finset.range N, ell β j * ↑ε ^ j
+review/MustFail1135bk.lean:332:52: error: unsolved goals
+β : ℂ
+⊢ False
+review/MustFail1135bk.lean:336:72: error: unsolved goals
+β : ℂ
+h : (hser β 0) 1 = H β 0
+⊢ (β ^ 2 + β) / 2 = β ^ 2 + β
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135bk.lean:342:68: error: unsolved goals
+β : ℂ
+⊢ -β - β ^ 2 = β * (-1 / 2) + β ^ 2 * (-1 / 2)
+review/MustFail1135bk.lean:369:11: error: unsolved goals
+case succ.calc.step
+β : ℂ
+R : NNReal
+hR0 : 0 < R
+hR : ↑R < 2 * Real.pi
+hRr : 0 < ↑R
+hRne : ↑R ≠ 0
+heq : hser β = cauchyPowerSeries (H β) 0 ↑R
+K : ℝ := max ((2 * Real.pi)⁻¹ * ∫ (θ : ℝ) in 0..2 * Real.pi, ‖H β (circleMap 0 (↑R) θ)‖) 0
+hK : K = max ((2 * Real.pi)⁻¹ * ∫ (θ : ℝ) in 0..2 * Real.pi, ‖H β (circleMap 0 (↑R) θ)‖) 0
+hK0 : 0 ≤ K
+hc : ∀ (m : ℕ), ‖(hser β).coeff m‖ ≤ K * (↑R)⁻¹ ^ m
+m : ℕ
+hf : ↑m.factorial ≤ ↑(m + 1).factorial
+⊢ K * ↑R * ↑(m + 1).factorial / (↑R / 2) ^ (m + 1) ≤ K * ↑R * ↑(m + 1).factorial / (↑R * 2) ^ (m + 1)
+review/MustFail1135bk.lean:390:26: error: Application type mismatch: The argument
+  hr
+has type
+  0 ≤ r
+but is expected to have type
+  0 < r
+in the application
+  pexp_bound hC hr
+review/MustFail1135bk.lean:393:10: error: Application type mismatch: The argument
+  bcoef_one β
+has type
+  bcoef β 1 = -(β * (β + 1))
+but is expected to have type
+  bcoef β 1 = -(β * (β + 1)) / 2
+in the application
+  And.intro (bcoef_one β)

@@ -1,0 +1,25 @@
+FAIL M_of_ne: N(2) = e^2 - 2 + e^-2 at beta = 1, not 0: 5.524391382
+FAIL F_ofReal: F(1) at beta = 1, against the changed N(1)/(1 - e): 2.350402387
+FAIL norm_F_le, norm_exp_mul_F_le: F(1/100) > 1 at beta = 1, bound e^0.03/2: 1.005016708
+FAIL norm_I_le: I(100) = 0.01005 at beta = 1, against 2e-4: 0.01005033585
+FAIL I_sub: at beta = 2, kappa = 5 the true right side matches, the changed one is off by log(6/5): -0.1823215568
+FAIL g_eq: g(4)^2 at beta = i, not 1: (1.287236395 - 0.3072106587j)
+FAIL hasFPowerSeriesAt_H: H(0) = 3, H(1) = 4.92 at beta = 2: 4.917349022
+FAIL I_kap: I(5.5) = 0.2007 and I(10.5) = 0.1001 at beta = 1: 0.1005872369
+FAIL control_b1, bcoef_one, bcoef_bound: b_1 = 1 - i at beta = i, not (1 - i)/2: (1.0 - 1.0j)
+FAIL control_frullani_sign: the integral at c = 1, kappa = 2 is log 2 = -log(1/2), not log(1/2): 0.6931471806
+FAIL control_step_term, step_factor: exp(-(I(4) - I(5))) = 15/16 at beta = 1, not 3/4: 0.9375
+FAIL control_F_analytic, differentiableAt_F: E(2 pi i) = 0 and M(2 pi i) != 0 at beta = i: (0.02528299303 + 5.175009186e-104j)
+FAIL M_of_ne: N(2) = e^2 - 2 + e^-2 at beta = 1, not 0
+FAIL F_ofReal: F(1) at beta = 1, against the changed N(1)/(1 - e)
+FAIL norm_F_le, norm_exp_mul_F_le: F(1/100) > 1 at beta = 1, bound e^0.03/2
+FAIL norm_I_le: I(100) = 0.01005 at beta = 1, against 2e-4
+FAIL I_sub: at beta = 2, kappa = 5 the true right side matches, the changed one is off by log(6/5)
+FAIL g_eq: g(4)^2 at beta = i, not 1
+FAIL hasFPowerSeriesAt_H: H(0) = 3, H(1) = 4.92 at beta = 2
+FAIL I_kap: I(5.5) = 0.2007 and I(10.5) = 0.1001 at beta = 1
+FAIL control_b1, bcoef_one, bcoef_bound: b_1 = 1 - i at beta = i, not (1 - i)/2
+FAIL control_frullani_sign: the integral at c = 1, kappa = 2 is log 2 = -log(1/2), not log(1/2)
+FAIL control_step_term, step_factor: exp(-(I(4) - I(5))) = 15/16 at beta = 1, not 3/4
+FAIL control_F_analytic, differentiableAt_F: E(2 pi i) = 0 and M(2 pi i) != 0 at beta = i
+12 failures

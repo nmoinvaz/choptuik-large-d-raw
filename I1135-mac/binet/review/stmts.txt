@@ -1,0 +1,211 @@
+===== Proposition4Binet 73
+-- DSS.Proposition4Binet.weight_le
+lemma weight_le {r : ℝ} (hr : 0 ≤ r) {i j : ℕ} (h : i ≤ j) :
+    r ^ j / (j.factorial : ℝ) ≤ r ^ i / (i.factorial : ℝ) * (r ^ (j - i) / ((j - i).factorial : ℝ))
+-- DSS.Proposition4Binet.norm_coeff_mul_le
+lemma norm_coeff_mul_le (f g : PowerSeries ℂ) (j : ℕ) :
+    ‖PowerSeries.coeff j (f * g)‖ ≤
+      ∑ i ∈ Finset.range (j + 1), ‖PowerSeries.coeff i f‖ * ‖PowerSeries.coeff (j - i) g‖
+-- DSS.Proposition4Binet.wsum_nonneg
+lemma wsum_nonneg (r : ℝ) (hr : 0 ≤ r) (n : ℕ) (f : PowerSeries ℂ) : 0 ≤ wsum r n f
+-- DSS.Proposition4Binet.wsum_mul
+lemma wsum_mul {r : ℝ} (hr : 0 ≤ r) (n : ℕ) (f g : PowerSeries ℂ) :
+    wsum r n (f * g) ≤ wsum r n f * wsum r n g
+-- DSS.Proposition4Binet.wsum_one
+lemma wsum_one (r : ℝ) (n : ℕ) : wsum r n 1 = 1
+-- DSS.Proposition4Binet.wsum_pow
+lemma wsum_pow {r : ℝ} (hr : 0 ≤ r) (n : ℕ) (f : PowerSeries ℂ) (k : ℕ) :
+    wsum r n (f ^ k) ≤ wsum r n f ^ k
+-- DSS.Proposition4Binet.term_le_wsum
+lemma term_le_wsum {r : ℝ} (hr : 0 ≤ r) (n : ℕ) (f : PowerSeries ℂ) :
+    ‖PowerSeries.coeff n f‖ * (r ^ n / (n.factorial : ℝ)) ≤ wsum r n f
+-- DSS.Proposition4Binet.pexp_bound
+theorem pexp_bound {ℓ : ℕ → ℂ} {C R r : ℝ} (hC : 0 ≤ C) (hr : 0 < r) (hrR : r < R)
+    (hℓ : ∀ j, ‖ℓ j‖ ≤ C * j.factorial / R ^ j) (n : ℕ) :
+    ‖pexp ℓ n‖ ≤ Real.exp (C / (1 - r / R)) * n.factorial / r ^ n
+-- DSS.Proposition4Binet.isBigO_cpow_nat
+lemma isBigO_cpow_nat (N : ℕ) :
+    (fun ε : ℝ => (ε : ℂ) ^ N) =O[𝓝[>] (0 : ℝ)] fun ε : ℝ => ε ^ N
+-- DSS.Proposition4Binet.pow_isBigO_pow
+lemma pow_isBigO_pow {m k : ℕ} (h : m ≤ k) :
+    (fun ε : ℝ => ε ^ k) =O[𝓝[>] (0 : ℝ)] fun ε : ℝ => ε ^ m
+-- DSS.Proposition4Binet.tendsto_pow_nhdsGT
+lemma tendsto_pow_nhdsGT {N : ℕ} (hN : 0 < N) :
+    Tendsto (fun ε : ℝ => ε ^ N) (𝓝[>] 0) (𝓝 0)
+-- DSS.Proposition4Binet.coeff_mk_pow_eq_zero
+lemma coeff_mk_pow_eq_zero {ℓ : ℕ → ℂ} (hℓ0 : ℓ 0 = 0) {d k : ℕ} (h : d < k) :
+    PowerSeries.coeff d (PowerSeries.mk ℓ ^ k) = 0
+-- DSS.Proposition4Binet.pexp_eq_sum
+lemma pexp_eq_sum {ℓ : ℕ → ℂ} (hℓ0 : ℓ 0 = 0) {d N : ℕ} (h : d < N) :
+    pexp ℓ d = ∑ k ∈ Finset.range N, PowerSeries.coeff d (PowerSeries.mk ℓ ^ k) / (k.factorial : ℂ)
+-- DSS.Proposition4Binet.coeff_trunc_pow
+lemma coeff_trunc_pow (f : PowerSeries ℂ) {N d : ℕ} (h : d < N) (k : ℕ) :
+    ((PowerSeries.trunc N f) ^ k).coeff d = PowerSeries.coeff d (f ^ k)
+-- DSS.Proposition4Binet.eval_trunc
+lemma eval_trunc (ℓ : ℕ → ℂ) (N : ℕ) (x : ℂ) :
+    (PowerSeries.trunc N (PowerSeries.mk ℓ)).eval x = ∑ j ∈ Finset.range N, ℓ j * x ^ j
+-- DSS.Proposition4Binet.exp_asymp
+theorem exp_asymp {L : ℝ → ℂ} {ℓ : ℕ → ℂ} (hℓ0 : ℓ 0 = 0)
+    (hL : ∀ N : ℕ, (fun ε : ℝ => L ε - ∑ j ∈ Finset.range N, ℓ j * (ε : ℂ) ^ j) =O[𝓝[>] (0 : ℝ)]
+      fun ε : ℝ => ε ^ N) (N : ℕ) :
+    (fun ε : ℝ => Complex.exp (L ε) - ∑ j ∈ Finset.range N, pexp ℓ j * (ε : ℂ) ^ j) =O[𝓝[>] (0 : ℝ)]
+      fun ε : ℝ => ε ^ N
+-- DSS.Proposition4Binet.hasDerivAt_one_sub_exp_neg
+lemma hasDerivAt_one_sub_exp_neg (t : ℂ) :
+    HasDerivAt (fun t : ℂ => 1 - Complex.exp (-t)) (Complex.exp (-t)) t
+-- DSS.Proposition4Binet.E_of_ne
+lemma E_of_ne {t : ℂ} (ht : t ≠ 0) : E t = (1 - Complex.exp (-t)) / t
+-- DSS.Proposition4Binet.E_zero
+lemma E_zero : E 0 = 1
+-- DSS.Proposition4Binet.differentiable_E
+lemma differentiable_E : Differentiable ℂ E
+-- DSS.Proposition4Binet.E_ne_zero
+lemma E_ne_zero {z : ℂ} (hz : ‖z‖ < 2 * Real.pi) : E z ≠ 0
+-- DSS.Proposition4Binet.exp_neg_lt_one
+lemma exp_neg_lt_one {t : ℝ} (ht : 0 < t) : Real.exp (-t) < 1
+-- DSS.Proposition4Binet.one_sub_exp_ofReal
+lemma one_sub_exp_ofReal {t : ℝ} : (1 : ℂ) - Complex.exp (-(t : ℂ)) = ((1 - Real.exp (-t) : ℝ) : ℂ)
+-- DSS.Proposition4Binet.E_ofReal_ne_zero
+lemma E_ofReal_ne_zero {t : ℝ} (ht : 0 < t) : E t ≠ 0
+-- DSS.Proposition4Binet.hasDerivAt_Nn
+lemma hasDerivAt_Nn (β t : ℂ) :
+    HasDerivAt (Nn β) (β * Complex.exp (β * t) - β * Complex.exp (-t)) t
+-- DSS.Proposition4Binet.Nn_zero
+lemma Nn_zero (β : ℂ) : Nn β 0 = 0
+-- DSS.Proposition4Binet.differentiable_Nn
+lemma differentiable_Nn (β : ℂ) : Differentiable ℂ (Nn β)
+-- DSS.Proposition4Binet.dslope_Nn_zero
+lemma dslope_Nn_zero (β : ℂ) : dslope (Nn β) 0 0 = 0
+-- DSS.Proposition4Binet.M_of_ne
+lemma M_of_ne (β : ℂ) {t : ℂ} (ht : t ≠ 0) : M β t = Nn β t / t ^ 2
+-- DSS.Proposition4Binet.differentiable_M
+lemma differentiable_M (β : ℂ) : Differentiable ℂ (M β)
+-- DSS.Proposition4Binet.Nn_sub
+lemma Nn_sub (β t : ℂ) : Nn β t - (β ^ 2 + β) / 2 * t ^ 2 =
+    (Complex.exp (β * t) - ∑ m ∈ Finset.range 3, (β * t) ^ m / (m.factorial : ℂ)) +
+      β * (Complex.exp (-t) - ∑ m ∈ Finset.range 3, (-t) ^ m / (m.factorial : ℂ))
+-- DSS.Proposition4Binet.M_zero
+lemma M_zero (β : ℂ) : M β 0 = (β ^ 2 + β) / 2
+-- DSS.Proposition4Binet.F_zero
+lemma F_zero (β : ℂ) : F β 0 = (β ^ 2 + β) / 2
+-- DSS.Proposition4Binet.differentiableAt_F
+lemma differentiableAt_F (β : ℂ) {z : ℂ} (hz : E z ≠ 0) : DifferentiableAt ℂ (F β) z
+-- DSS.Proposition4Binet.norm_exp_sub_one_sub_le
+lemma norm_exp_sub_one_sub_le (x : ℂ) : ‖Complex.exp x - 1 - x‖ ≤ ‖x‖ ^ 2 * Real.exp ‖x‖
+-- DSS.Proposition4Binet.norm_exp_sub_one_le'
+lemma norm_exp_sub_one_le' (x : ℂ) : ‖Complex.exp x - 1‖ ≤ ‖x‖ * Real.exp ‖x‖
+-- DSS.Proposition4Binet.F_ofReal
+lemma F_ofReal (β : ℂ) {t : ℝ} (ht : 0 < t) :
+    F β t = Nn β t / ((t * (1 - Real.exp (-t)) : ℝ) : ℂ)
+-- DSS.Proposition4Binet.norm_F_le
+lemma norm_F_le (β : ℂ) {t : ℝ} (ht : 0 < t) :
+    ‖F β t‖ ≤ (‖β‖ ^ 2 + ‖β‖) * Real.exp ((‖β‖ + 2) * t)
+-- DSS.Proposition4Binet.continuousOn_F
+lemma continuousOn_F (β : ℂ) : ContinuousOn (fun t : ℝ => F β t) (Ioi 0)
+-- DSS.Proposition4Binet.norm_cexp_neg_mul
+lemma norm_cexp_neg_mul (κ t : ℝ) : ‖Complex.exp (-(κ : ℂ) * t)‖ = Real.exp (-κ * t)
+-- DSS.Proposition4Binet.norm_exp_mul_F_le
+lemma norm_exp_mul_F_le (β : ℂ) (κ : ℝ) {t : ℝ} (ht : 0 < t) :
+    ‖Complex.exp (-(κ : ℂ) * t) * F β t‖ ≤ (‖β‖ ^ 2 + ‖β‖) * Real.exp (-(κ - (‖β‖ + 2)) * t)
+-- DSS.Proposition4Binet.integrableOn_F
+lemma integrableOn_F {β : ℂ} {κ : ℝ} (hκ : ‖β‖ + 2 < κ) :
+    IntegrableOn (fun t : ℝ => Complex.exp (-(κ : ℂ) * t) * F β t) (Ioi 0)
+-- DSS.Proposition4Binet.differentiableOn_H
+lemma differentiableOn_H (β : ℂ) {R : ℝ} (hR : R < 2 * Real.pi) :
+    DifferentiableOn ℂ (H β) (Metric.closedBall 0 R)
+-- DSS.Proposition4Binet.laplace_term
+lemma laplace_term (κ : ℝ) (k : ℕ) (t : ℝ) :
+    Complex.exp (-(t : ℂ) / ((1 / κ : ℝ) : ℂ)) * (t : ℂ) ^ ((k : ℂ) + 1 - 1) =
+      Complex.exp (-(κ : ℂ) * t) * (t : ℂ) ^ k
+-- DSS.Proposition4Binet.re_nat_add_one
+lemma re_nat_add_one (k : ℕ) : 0 < ((k : ℂ) + 1).re
+-- DSS.Proposition4Binet.laplace_nat
+lemma laplace_nat {κ : ℝ} (hκ : 0 < κ) (k : ℕ) :
+    ∫ t in Ioi (0 : ℝ), Complex.exp (-(κ : ℂ) * t) * (t : ℂ) ^ k = (k.factorial : ℂ) / (κ : ℂ) ^ (k + 1)
+-- DSS.Proposition4Binet.integrableOn_laplace_nat
+lemma integrableOn_laplace_nat {κ : ℝ} (hκ : 0 < κ) (k : ℕ) :
+    IntegrableOn (fun t : ℝ => Complex.exp (-(κ : ℂ) * t) * (t : ℂ) ^ k) (Ioi 0)
+-- DSS.Proposition4Binet.laplace_nat_real
+lemma laplace_nat_real {κ : ℝ} (hκ : 0 < κ) (k : ℕ) :
+    ∫ t in Ioi (0 : ℝ), Real.exp (-κ * t) * t ^ k = (k.factorial : ℝ) / κ ^ (k + 1)
+-- DSS.Proposition4Binet.frullani
+lemma frullani {c : ℂ} {κ : ℝ} (hc : ‖c‖ < κ) :
+    ∫ t in Ioi (0 : ℝ), Complex.exp (-(κ : ℂ) * t) * ((Complex.exp (c * t) - 1) / t) =
+      -Complex.log (1 - c / κ)
+-- DSS.Proposition4Binet.integrableOn_frullani
+lemma integrableOn_frullani {c : ℂ} {κ : ℝ} (hc : ‖c‖ < κ) :
+    IntegrableOn (fun t : ℝ => Complex.exp (-(κ : ℂ) * t) * ((Complex.exp (c * t) - 1) / t)) (Ioi 0)
+-- DSS.Proposition4Binet.norm_I_le
+lemma norm_I_le {β : ℂ} {κ : ℝ} (hκ : ‖β‖ + 2 < κ) :
+    ‖I β κ‖ ≤ (‖β‖ ^ 2 + ‖β‖) / (κ - (‖β‖ + 2))
+-- DSS.Proposition4Binet.I_sub
+lemma I_sub {β : ℂ} {κ : ℝ} (hκ : ‖β‖ + 2 < κ) :
+    I β κ - I β (κ + 1) = -Complex.log (1 - β / κ) + β * -Complex.log (1 - (-1) / κ)
+-- DSS.Proposition4Binet.step_factor
+lemma step_factor {β : ℂ} {κ : ℝ} (hκ : ‖β‖ + 2 < κ) :
+    Complex.exp (-(I β κ - I β (κ + 1))) = (1 - β * ((1 / κ : ℝ) : ℂ)) * ((1 + 1 / κ : ℝ) : ℂ) ^ β
+-- DSS.Proposition4Binet.g_eq
+theorem g_eq {β : ℂ} (hβ : β.im ≠ 0) {κ : ℝ} (hκ : ‖β‖ + 2 < κ) :
+    Proposition4Rate.g β κ = Complex.exp (-I β κ)
+-- DSS.Proposition4Binet.hasFPowerSeriesOnBall_H
+lemma hasFPowerSeriesOnBall_H (β : ℂ) {R : NNReal} (hR0 : 0 < R) (hR : (R : ℝ) < 2 * Real.pi) :
+    HasFPowerSeriesOnBall (H β) (cauchyPowerSeries (H β) 0 R) 0 R
+-- DSS.Proposition4Binet.hasFPowerSeriesAt_H
+lemma hasFPowerSeriesAt_H (β : ℂ) : HasFPowerSeriesAt (H β) (hser β) 0
+-- DSS.Proposition4Binet.I_kap
+lemma I_kap (β : ℂ) (ε : ℝ) :
+    I β (Proposition4Rate.kap ε) = ∫ τ in Ioi (0 : ℝ), Complex.exp (-τ / ((2 * ε : ℝ) : ℂ)) * H β τ
+-- DSS.Proposition4Binet.watson_H
+lemma watson_H (β : ℂ) (N : ℕ) :
+    (fun ε : ℝ => (∫ τ in Ioi (0 : ℝ), Complex.exp (-τ / ε) * H β τ) -
+        ∑ m ∈ Finset.range N, (hser β).coeff m * Gamma (m + 1) * (ε : ℂ) ^ ((m : ℂ) + 1))
+      =O[𝓝[>] 0] fun ε : ℝ => ε ^ ((N : ℝ) + 1)
+-- DSS.Proposition4Binet.tendsto_two_mul
+lemma tendsto_two_mul : Tendsto (fun ε : ℝ => 2 * ε) (𝓝[>] 0) (𝓝[>] 0)
+-- DSS.Proposition4Binet.L_asymp_succ
+lemma L_asymp_succ (β : ℂ) (N : ℕ) :
+    (fun ε : ℝ => -I β (Proposition4Rate.kap ε) - ∑ j ∈ Finset.range (N + 1), ell β j * (ε : ℂ) ^ j)
+      =O[𝓝[>] (0 : ℝ)] fun ε : ℝ => ε ^ (N + 1)
+-- DSS.Proposition4Binet.L_asymp
+lemma L_asymp (β : ℂ) (N : ℕ) :
+    (fun ε : ℝ => -I β (Proposition4Rate.kap ε) - ∑ j ∈ Finset.range N, ell β j * (ε : ℂ) ^ j)
+      =O[𝓝[>] (0 : ℝ)] fun ε : ℝ => ε ^ N
+-- DSS.Proposition4Binet.Q_eventually
+lemma Q_eventually {β : ℂ} (hβ : β.im ≠ 0) :
+    (fun ε : ℝ => Proposition4Rate.Q β ε) =ᶠ[𝓝[>] (0 : ℝ)]
+      fun ε => Complex.exp (-I β (Proposition4Rate.kap ε))
+-- DSS.Proposition4Binet.Q_asymp
+theorem Q_asymp {β : ℂ} (hβ : β.im ≠ 0) (N : ℕ) :
+    (fun ε : ℝ => Proposition4Rate.Q β ε - ∑ j ∈ Finset.range N, bcoef β j * (ε : ℂ) ^ j)
+      =O[𝓝[>] (0 : ℝ)] fun ε : ℝ => ε ^ N
+-- DSS.Proposition4Binet.bcoef_zero
+lemma bcoef_zero (β : ℂ) : bcoef β 0 = 1
+-- DSS.Proposition4Binet.hser_coeff_zero
+lemma hser_coeff_zero (β : ℂ) : (hser β).coeff 0 = (β ^ 2 + β) / 2
+-- DSS.Proposition4Binet.bcoef_one
+lemma bcoef_one (β : ℂ) : bcoef β 1 = -(β * (β + 1))
+-- DSS.Proposition4Binet.norm_ell_le
+lemma norm_ell_le (β : ℂ) {R : NNReal} (hR0 : 0 < R) (hR : (R : ℝ) < 2 * Real.pi) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ j, ‖ell β j‖ ≤ C * j.factorial / ((R : ℝ) / 2) ^ j
+-- DSS.Proposition4Binet.bcoef_bound
+theorem bcoef_bound (β : ℂ) {r : ℝ} (hr : 0 < r) (hrπ : r < Real.pi) :
+    ∃ D : ℝ, ∀ j, ‖bcoef β j‖ ≤ D * j.factorial / r ^ j
+-- DSS.Proposition4Binet.binet
+theorem binet {β : ℂ} (hβ : β.im ≠ 0) :
+    bcoef β 0 = 1 ∧ bcoef β 1 = -(β * (β + 1)) ∧
+      (∀ N : ℕ, (fun ε : ℝ => Proposition4Rate.Q β ε - ∑ j ∈ Finset.range N, bcoef β j * (ε : ℂ) ^ j)
+          =O[𝓝[>] (0 : ℝ)] fun ε : ℝ => ε ^ N) ∧
+      ∀ r : ℝ, 0 < r → r < Real.pi → ∃ D : ℝ, ∀ j, ‖bcoef β j‖ ≤ D * j.factorial / r ^ j
+-- DSS.Proposition4Binet.control_b1
+theorem control_b1 : ¬ ∀ β : ℂ, β.im ≠ 0 → bcoef β 1 = -(β * (β + 1)) / 2
+-- DSS.Proposition4Binet.control_frullani_sign
+theorem control_frullani_sign :
+    ¬ ∀ (c : ℂ) (κ : ℝ), ‖c‖ < κ →
+      ∫ t in Ioi (0 : ℝ), Complex.exp (-(κ : ℂ) * t) * ((Complex.exp (c * t) - 1) / t) =
+        Complex.log (1 - c / κ)
+-- DSS.Proposition4Binet.control_step_term
+theorem control_step_term :
+    ¬ ∀ (β : ℂ) (κ : ℝ), ‖β‖ + 2 < κ →
+      Complex.exp (-(I β κ - I β (κ + 1))) = 1 - β * ((1 / κ : ℝ) : ℂ)
+-- DSS.Proposition4Binet.control_F_analytic
+theorem control_F_analytic : ¬ AnalyticAt ℂ (F Complex.I) (2 * Real.pi * Complex.I)

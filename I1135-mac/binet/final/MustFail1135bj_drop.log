@@ -1,0 +1,174 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135bj.lean:22:76: error: unsolved goals
+case e'_9
+t : ℂ
+⊢ -cexp (-t) = cexp (-t)
+review/MustFail1135bj.lean:26:78: error: unsolved goals
+t : ℂ
+ht : t ≠ 0
+⊢ cexp (-t) = cexp t ∨ t = 0
+review/MustFail1135bj.lean:31:35: error: unsolved goals
+⊢ 1 = -1
+review/MustFail1135bj.lean:39:2: error: Type mismatch
+  (differentiableOn_dslope univ_mem).mpr hd
+has type
+  DifferentiableOn ℂ (dslope (fun t => 1 - cexp (-t)) ?m.86) univ
+but is expected to have type
+  DifferentiableOn ℂ (fun z => (1 - cexp (-z)) / z) univ
+review/MustFail1135bj.lean:52:2: error: linarith failed to find a contradiction
+case inr
+z : ℂ
+hz : ‖z‖ ≤ 2 * Real.pi
+hz0 : z ≠ 0
+h : 1 - cexp (-z) = 0
+n : ℤ
+hn : -z = ↑n * (2 * ↑Real.pi * Complex.I)
+hn0 : n ≠ 0
+hzn : ‖z‖ = |↑n| * (2 * Real.pi)
+h1 : 1 ≤ |↑n|
+⊢ False
+failed
+review/MustFail1135bj.lean:56:52: error: linarith failed to find a contradiction
+t : ℝ
+ht : 0 ≤ t
+a✝ : 0 ≤ -t
+⊢ False
+failed
+review/MustFail1135bj.lean:60:66: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(-?r)
+in the target expression
+  1 - cexp (-↑t) = 1 - cexp ↑t
+
+t : ℝ
+⊢ 1 - cexp (-↑t) = 1 - cexp ↑t
+review/MustFail1135bj.lean:64:18: error: mod_cast has type
+  ¬t = 0
+but is expected to have type
+  ¬↑t * Complex.I = 0
+review/MustFail1135bj.lean:65:28: error: mod_cast has type
+  ¬t = 0
+but is expected to have type
+  ¬↑t * Complex.I = 0
+review/MustFail1135bj.lean:66:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 - cexp (-↑?m.32)
+in the target expression
+  1 - cexp (-(↑t * Complex.I)) ≠ 0
+
+t : ℝ
+ht : 0 < t
+⊢ 1 - cexp (-(↑t * Complex.I)) ≠ 0
+review/MustFail1135bj.lean:78:2: error: Type mismatch
+  h
+has type
+  HasDerivAt ((fun x => cexp (β * x) - 1) - fun y => β * (1 - cexp (-y))) (β * cexp (β * t) - β * cexp (-t)) t
+but is expected to have type
+  HasDerivAt (Nn β) (β * cexp (β * t) + β * cexp (-t)) t
+review/MustFail1135bj.lean:81:46: error: unsolved goals
+β : ℂ
+⊢ 0 = β
+review/MustFail1135bj.lean:86:4: error: Type mismatch
+  HasDerivAt.differentiableAt (hasDerivAt_Nn β t)
+has type
+  DifferentiableAt ℂ (Nn β) t
+but is expected to have type
+  DifferentiableAt ℂ (fun t => Nn β t / t ^ 2) t
+review/MustFail1135bj.lean:89:64: error: unsolved goals
+β : ℂ
+⊢ 0 = β
+review/MustFail1135bj.lean:93:75: error: unsolved goals
+β t : ℂ
+ht : t ≠ 0
+⊢ Nn β t = t * Nn β t
+review/MustFail1135bj.lean:102:2: error: Type mismatch
+  (differentiableOn_dslope univ_mem).mpr ((differentiableOn_dslope univ_mem).mpr h)
+has type
+  DifferentiableOn ℂ (dslope (dslope (Nn β) ?m.63) ?m.52) univ
+but is expected to have type
+  DifferentiableOn ℂ (fun t => M β t / t) univ
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+review/MustFail1135bj.lean:107:85: error: unsolved goals
+β t : ℂ
+⊢ -1 - β + β * t ^ 2 * (1 / 2) + β * cexp (-t) + β ^ 2 * t ^ 2 * (-1 / 2) + cexp (β * t) =
+    -1 - β + β * t ^ 2 * (-1 / 2) + β * cexp (-t) + β ^ 2 * t ^ 2 * (-1 / 2) + cexp (β * t)
+review/MustFail1135bj.lean:147:88: error: Application type mismatch: The argument
+  hlim
+has type
+  Tendsto (M β) (𝓝[≠] 0) (𝓝 ((β ^ 2 + β) / 2))
+but is expected to have type
+  Tendsto (M β) (𝓝[?m.848] 0) (𝓝 ((β ^ 2 - β) / 2))
+in the application
+  tendsto_nhds_unique
+    (Tendsto.mono_left (ContinuousAt.tendsto (Continuous.continuousAt (Differentiable.continuous (differentiable_M β))))
+      nhdsWithin_le_nhds)
+    hlim
+review/MustFail1135bj.lean:150:52: error: unsolved goals
+β : ℂ
+⊢ (β ^ 2 + β) / 2 = β ^ 2 + β
+review/MustFail1135bj.lean:155:52: error: Application type mismatch: The argument
+  hz
+has type
+  M β z ≠ 0
+but is expected to have type
+  E z ≠ 0
+in the application
+  DifferentiableAt.div (differentiable_M β z) (differentiable_E z) hz
+review/MustFail1135bj.lean:159:2: error: Type mismatch: After simplification, term
+  norm_exp_sub_sum_le_norm_mul_exp x 2
+ has type
+  ‖cexp x - (1 + x)‖ ≤ ‖x‖ ^ 2 * Real.exp ‖x‖
+but is expected to have type
+  ‖cexp x - (1 + x)‖ ≤ ‖x‖ ^ 2 / 2
+review/MustFail1135bj.lean:163:2: error: Type mismatch: After simplification, term
+  norm_exp_sub_sum_le_norm_mul_exp x 1
+ has type
+  ‖cexp x - 1‖ ≤ ‖x‖ * Real.exp ‖x‖
+but is expected to have type
+  ‖cexp x - 1‖ ≤ ‖x‖
+review/MustFail1135bj.lean:167:57: error: unsolved goals
+β : ℂ
+t : ℝ
+ht : 0 < t
+ht0 : ↑t ≠ 0
+hu : ↑(1 - Real.exp (-t)) ≠ 0
+⊢ Nn β ↑t = Nn β ↑t * ↑(1 - Real.exp (-t)) / ↑(1 - Real.exp t)
+review/MustFail1135bj.lean:214:2: error: Type mismatch
+  ContinuousAt.continuousWithinAt
+    (ContinuousAt.comp (DifferentiableAt.continuousAt (differentiableAt_F β (E_ofReal_ne_zero ht)))
+      (Continuous.continuousAt continuous_ofReal))
+has type
+  ContinuousWithinAt (F β ∘ ofReal) ?m.53 x✝
+but is expected to have type
+  ContinuousWithinAt (fun t => F β (↑t * Complex.I)) (Ioi 0) x✝
+review/MustFail1135bj.lean:218:95: error: unsolved goals
+κ t : ℝ
+⊢ Real.exp (-κ * t) = Real.exp (κ * t)
+review/MustFail1135bj.lean:229:13: error: unsolved goals
+β : ℂ
+κ t : ℝ
+ht : 0 < t
+he : Real.exp (-κ * t) * Real.exp ((‖β‖ + 2) * t) = Real.exp (-(κ - (‖β‖ + 2)) * t)
+⊢ (‖β‖ ^ 2 + ‖β‖) * Real.exp (-(κ - (‖β‖ + 2)) * t) = (‖β‖ ^ 2 + ‖β‖) / 4 * Real.exp (-(κ - (‖β‖ + 2)) * t)
+review/MustFail1135bj.lean:239:61: error: Type mismatch
+  norm_exp_mul_F_le β κ ht
+has type
+  ‖cexp (-↑κ * ↑t) * F β ↑t‖ ≤ (‖β‖ ^ 2 + ‖β‖) * Real.exp (-(κ - (‖β‖ + 2)) * t)
+but is expected to have type
+  ‖cexp (-↑κ * ↑t) * F β ↑t‖ ≤ (‖β‖ ^ 2 + ‖β‖) * Real.exp (-(κ + 2 - ‖β‖) * t)
+review/MustFail1135bj.lean:245:84: error: Application type mismatch: The argument
+  hR
+has type
+  R ≤ 2 * Real.pi
+but is expected to have type
+  R < 2 * Real.pi
+in the application
+  lt_of_le_of_lt (mem_closedBall_zero_iff.mp hz) hR

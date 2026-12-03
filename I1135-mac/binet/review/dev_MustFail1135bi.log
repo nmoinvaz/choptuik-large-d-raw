@@ -1,0 +1,144 @@
+scratch1135/binet/review/dev_MustFail1135bi.lean:26:2: error: Tactic `apply` failed: could not unify the conclusion of `div_le_div_of_nonneg_left ?m.90 ?m.91`
+  ?m.87 / ?m.88 ≤ ?m.87 / ?m.89
+with the goal
+  r ^ (i + k) / ↑(i + k).factorial < r ^ (i + k) / (↑i.factorial * ↑k.factorial)
+
+Note: The full type of `div_le_div_of_nonneg_left ?m.90 ?m.91` is
+  ?m.89 ≤ ?m.88 → ?m.87 / ?m.88 ≤ ?m.87 / ?m.89
+
+r : ℝ
+hr : 0 ≤ r
+i k : ℕ
+h : i ≤ i + k
+⊢ r ^ (i + k) / ↑(i + k).factorial < r ^ (i + k) / (↑i.factorial * ↑k.factorial)
+scratch1135/binet/review/dev_MustFail1135bi.lean:35:25: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.70 = ?m.70
+but is expected to have type
+  Finset.range j.succ = Finset.range j
+in the application
+  Finset.sum_congr rfl
+scratch1135/binet/review/dev_MustFail1135bi.lean:39:34: error: failed to synthesize
+  Zero ?m.10
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+scratch1135/binet/review/dev_MustFail1135bi.lean:39:2: error: Type mismatch
+  Finset.sum_nonneg fun x x_1 => ?m.18
+has type
+  0 ≤ ∑ i ∈ ?m.14, ?m.13 i
+but is expected to have type
+  0 < wsum r n f
+scratch1135/binet/review/dev_MustFail1135bi.lean:43:50: error: unsolved goals
+case calc.step
+r : ℝ
+hr : 0 ≤ r
+n : ℕ
+f g : PowerSeries ℂ
+a : ℕ → ℝ := fun i => ‖(PowerSeries.coeff i) f‖ * (r ^ i / ↑i.factorial)
+ha : a = fun i => ‖(PowerSeries.coeff i) f‖ * (r ^ i / ↑i.factorial)
+b : ℕ → ℝ := fun i => ‖(PowerSeries.coeff i) g‖ * (r ^ i / ↑i.factorial)
+hb : b = fun i => ‖(PowerSeries.coeff i) g‖ * (r ^ i / ↑i.factorial)
+ha0 : ∀ (i : ℕ), 0 ≤ a i
+hb0 : ∀ (i : ℕ), 0 ≤ b i
+⊢ wsum r n f * wsum r n g < wsum r n f * wsum r n g
+scratch1135/binet/review/dev_MustFail1135bi.lean:78:2: error: unsolved goals
+r : ℝ
+n : ℕ
+⊢ n = 0
+scratch1135/binet/review/dev_MustFail1135bi.lean:87:9: error: unsolved goals
+case zero
+r : ℝ
+hr : 0 ≤ r
+n : ℕ
+f : PowerSeries ℂ
+⊢ 1 ≤ wsum r n f
+scratch1135/binet/review/dev_MustFail1135bi.lean:97:31: error: Application type mismatch: The argument
+  Finset.self_mem_range_succ n
+has type
+  n ∈ Finset.range (n + 1)
+but is expected to have type
+  n ∈ Finset.range (n - 1 + 1)
+in the application
+  Finset.single_le_sum (fun j x => ?m.56) (Finset.self_mem_range_succ n)
+scratch1135/binet/review/dev_MustFail1135bi.lean:104:21: error: Type mismatch
+  LE.le.trans hr ?m.68
+has type
+  0 ≤ ?m.67
+but is expected to have type
+  0 < R
+scratch1135/binet/review/dev_MustFail1135bi.lean:158:26: error: unsolved goals
+N : ℕ
+ε : ℝ
+⊢ |ε| ^ N ≤ |ε| ^ (N + 1)
+scratch1135/binet/review/dev_MustFail1135bi.lean:166:104: error: Application type mismatch: The argument
+  h
+has type
+  k ≤ m
+but is expected to have type
+  m ≤ k
+in the application
+  pow_le_pow_of_le_one (norm_nonneg ε) ?m.89 h
+scratch1135/binet/review/dev_MustFail1135bi.lean:172:18: error(lean.invalidField): Invalid field `ne'`: The environment does not contain `Nat.le.ne'`, so it is not possible to project the field `ne'` from an expression
+  hN
+of type `Nat.le 0 N`
+scratch1135/binet/review/dev_MustFail1135bi.lean:170:51: error: unsolved goals
+N : ℕ
+hN : 0 ≤ N
+h : Tendsto (fun ε => ε ^ N) (𝓝 0) (𝓝 (0 ^ N))
+⊢ Tendsto (fun ε => ε ^ N) (𝓝[>] 0) (𝓝 0)
+scratch1135/binet/review/dev_MustFail1135bi.lean:180:66: error: Application type mismatch: The argument
+  h
+has type
+  d ≤ k
+but is expected to have type
+  d < k
+in the application
+  PowerSeries.X_pow_dvd_iff.mp (pow_dvd_pow_of_dvd hX k) d h
+scratch1135/binet/review/dev_MustFail1135bi.lean:185:46: error: Application type mismatch: The argument
+  h
+has type
+  d ≤ N
+but is expected to have type
+  d + 1 ≤ N
+in the application
+  Finset.range_mono h
+scratch1135/binet/review/dev_MustFail1135bi.lean:193:50: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if d < N then (PowerSeries.coeff d) (↑((PowerSeries.trunc N) f) ^ k) else 0
+in the target expression
+  (PowerSeries.coeff d) (↑((PowerSeries.trunc N) f) ^ k) = (PowerSeries.coeff d) (f ^ k)
+
+f : PowerSeries ℂ
+N d : ℕ
+h : d ≤ N
+k : ℕ
+h1 :
+  (if d < N then (PowerSeries.coeff d) (↑((PowerSeries.trunc N) f) ^ k) else 0) =
+    if d < N then (PowerSeries.coeff d) (f ^ k) else 0
+⊢ (PowerSeries.coeff d) (↑((PowerSeries.trunc N) f) ^ k) = (PowerSeries.coeff d) (f ^ k)
+scratch1135/binet/review/dev_MustFail1135bi.lean:192:38: warning: This simp argument is unused:
+  ite_eq_left h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [PowerSeries.coeff_trunc] at h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+scratch1135/binet/review/dev_MustFail1135bi.lean:199:9: error: unsolved goals
+case zero
+ℓ : ℕ → ℂ
+x : ℂ
+⊢ 0 = ℓ 0
+scratch1135/binet/review/dev_MustFail1135bi.lean:202:28: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.73 = ?m.73
+but is expected to have type
+  Finset.range (n + 1) = Finset.range (n + 1 + 1)
+in the application
+  Finset.sum_congr rfl
+scratch1135/binet/review/dev_MustFail1135bi.lean:220:16: error: Type mismatch
+  H n
+has type
+  (fun ε => cexp (L ε) - ∑ j ∈ Finset.range (n + 1), pexp ℓ j * ↑ε ^ j) =O[𝓝[>] 0] fun ε => ε ^ (n + 1)
+but is expected to have type
+  (fun ε => cexp (L ε) - ∑ j ∈ Finset.range (n + 1), ℓ j * ↑ε ^ j) =O[𝓝[>] 0] fun ε => ε ^ (n + 1)
