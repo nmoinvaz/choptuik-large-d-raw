@@ -1,0 +1,76 @@
+== real
+P_13: 24 rows, D [6666, 8000, 10000, 20000, 32000, 50000] (largest six)
+P_15: 22 rows, D [4628, 5555, 6666, 8000, 20000, 50000] (largest six)
+P_17: 21 rows, D [4000, 4628, 5555, 6666, 8000, 50000] (largest six)
+P_19: 20 rows, D [3214, 4000, 4628, 5555, 6666, 8000] (largest six)
+limit check k  1: nodes D [10000, 20000, 32000, 50000]  |fit - _limit.csv| / |_limit.csv| 7.39e-30  ok
+limit check k  3: nodes D [10000, 20000, 32000, 50000]  |fit - _limit.csv| / |_limit.csv| 4.42e-30  ok
+limit check k  5: nodes D [10000, 20000, 32000, 50000]  |fit - _limit.csv| / |_limit.csv| 1.12e-30  ok
+limit check k  7: nodes D [10000, 20000, 32000, 50000]  |fit - _limit.csv| / |_limit.csv| 2.12e-30  ok
+limit check k  9: nodes D [10000, 20000, 32000, 50000]  |fit - _limit.csv| / |_limit.csv| 4.41e-30  ok
+limit check k 11: nodes D [10000, 20000, 32000, 50000]  |fit - _limit.csv| / |_limit.csv| 6.29e-30  ok
+limit check k 13: nodes D [10000, 20000, 32000, 50000]  |fit - _limit.csv| / |_limit.csv| 5.52e-31  ok
+limit check k 15: nodes D [6666, 8000, 20000, 50000]  |fit - _limit.csv| / |_limit.csv| 7.95e-31  ok
+limit check k 17: nodes D [5555, 6666, 8000, 50000]  |fit - _limit.csv| / |_limit.csv| 2.19e-30  ok
+limit check: 0 failure(s), worst 7.39e-30 against tolerance 1.0e-24
+A  k 13 nodes D [10000, 20000, 32000, 50000]: line error 5.33e-5 vs 1.1 x nominal spread 5.92e-5  pass;  control c2 x 2: error 0.000107  fires
+A  k 15 nodes D [6666, 8000, 20000, 50000]: line error 0.000155 vs 1.1 x nominal spread 0.000174  pass;  control c2 x 2: error 0.000309  fires
+A  k 17 nodes D [5555, 6666, 8000, 50000]: line error 0.000653 vs 1.1 x nominal spread 0.000732  pass;  control c2 x 2: error 0.0013  fires
+A  k 19 nodes D [4628, 5555, 6666, 8000]: line error 0.00753 vs 1.1 x nominal spread 0.00912  pass;  control c2 x 2: error 0.0145  fires
+B  k 13 D 100000: selected d 3 m 4, error  3.83e-59 vs stated eps   1.0e-28  within  tight ok;  control c2 x 2 at the target: error 8.46e-6 miss
+B  k 15 D  32000: selected d 3 m 4, error  6.55e-61 vs stated eps   1.0e-28  within  tight ok;  control c2 x 2 at the target: error 0.000147 miss
+B  k 15 D 100000: selected d 3 m 4, error  1.98e-60 vs stated eps   1.0e-28  within  tight ok;  control c2 x 2 at the target: error 1.53e-5 miss
+B  k 17 D  32000: selected d 3 m 4, error  3.91e-59 vs stated eps   1.0e-28  within  tight ok;  control c2 x 2 at the target: error 0.000243 miss
+B  k 17 D 100000: selected d 3 m 4, error  5.15e-59 vs stated eps   1.0e-28  within  tight ok;  control c2 x 2 at the target: error 2.55e-5 miss
+B  k 19 D  32000: selected d 3 m 4, error  6.18e-57 vs stated eps   1.0e-28  within  tight ok;  control c2 x 2 at the target: error 0.000351 miss
+B  k 19 D 100000: selected d 3 m 4, error  9.98e-57 vs stated eps   1.0e-28  within  tight ok;  control c2 x 2 at the target: error 3.7e-5 miss
+B control at D 32000: 3 miss(es) of 3  fires
+B control at D 100000: 4 miss(es) of 4  fires
+B2 k 13 D 100000: selected d 3 m 4, error  1.37e-10 vs stated eps  6.17e-10  within  eps/error 4.51
+B2 k 15 D  32000: selected d 3 m 4, error  8.99e-10 vs stated eps   2.53e-8  within  eps/error 28.2
+B2 k 15 D 100000: selected d 3 m 4, error   2.51e-9 vs stated eps   2.53e-8  within  eps/error 10.1
+B2 k 17 D  32000: selected d 3 m 4, error   2.96e-8 vs stated eps   6.89e-7  within  eps/error 23.3
+B2 k 17 D 100000: selected d 3 m 4, error   4.45e-8 vs stated eps   6.89e-7  within  eps/error 15.5
+B2 k 19 D  32000: selected d 3 m 4, error   0.00294 vs stated eps   0.00262  MISS    eps/error 0.892
+B2 k 19 D 100000: selected d 3 m 4, error   0.00557 vs stated eps   0.00483  MISS    eps/error 0.867
+
+failures 0, B2 misses 2
+exit 2
+== control --mutate (must exit 1)
+P_13: 24 rows, D [6666, 8000, 10000, 20000, 32000, 50000] (largest six)
+P_15: 22 rows, D [4628, 5555, 6666, 8000, 20000, 50000] (largest six)
+P_17: 21 rows, D [4000, 4628, 5555, 6666, 8000, 50000] (largest six)
+P_19: 20 rows, D [3214, 4000, 4628, 5555, 6666, 8000] (largest six)
+limit check k  1: nodes D [10000, 20000, 32000, 50000]  |fit - _limit.csv| / |_limit.csv| 7.39e-30  ok
+limit check k  3: nodes D [10000, 20000, 32000, 50000]  |fit - _limit.csv| / |_limit.csv| 4.42e-30  ok
+limit check k  5: nodes D [10000, 20000, 32000, 50000]  |fit - _limit.csv| / |_limit.csv| 1.12e-30  ok
+limit check k  7: nodes D [10000, 20000, 32000, 50000]  |fit - _limit.csv| / |_limit.csv| 2.12e-30  ok
+limit check k  9: nodes D [10000, 20000, 32000, 50000]  |fit - _limit.csv| / |_limit.csv| 4.41e-30  ok
+limit check k 11: nodes D [10000, 20000, 32000, 50000]  |fit - _limit.csv| / |_limit.csv| 6.29e-30  ok
+limit check k 13: nodes D [10000, 20000, 32000, 50000]  |fit - _limit.csv| / |_limit.csv| 1.78  FAIL
+limit check k 15: nodes D [6666, 8000, 20000, 50000]  |fit - _limit.csv| / |_limit.csv| 7.95e-31  ok
+limit check k 17: nodes D [5555, 6666, 8000, 50000]  |fit - _limit.csv| / |_limit.csv| 2.19e-30  ok
+limit check: 1 failure(s), worst 1.78 against tolerance 1.0e-24
+A  k 13 nodes D [10000, 20000, 32000, 50000]: line error 2.55 vs 1.1 x nominal spread 5.92e-5  FAIL;  control c2 x 2: error 0.000107  fires
+A  k 15 nodes D [6666, 8000, 20000, 50000]: line error 0.000155 vs 1.1 x nominal spread 0.000174  pass;  control c2 x 2: error 0.000309  fires
+A  k 17 nodes D [5555, 6666, 8000, 50000]: line error 0.000653 vs 1.1 x nominal spread 0.000732  pass;  control c2 x 2: error 0.0013  fires
+A  k 19 nodes D [4628, 5555, 6666, 8000]: line error 0.00753 vs 1.1 x nominal spread 0.00912  pass;  control c2 x 2: error 0.0145  fires
+B  k 13 D 100000: selected d 1 m 3, error     0.953 vs stated eps     0.907  MISS    tight FAIL;  control c2 x 2 at the target: error 0.953 miss
+B  k 15 D  32000: selected d 3 m 4, error  6.55e-61 vs stated eps   1.0e-28  within  tight ok;  control c2 x 2 at the target: error 0.000147 miss
+B  k 15 D 100000: selected d 3 m 4, error  1.98e-60 vs stated eps   1.0e-28  within  tight ok;  control c2 x 2 at the target: error 1.53e-5 miss
+B  k 17 D  32000: selected d 3 m 4, error  3.91e-59 vs stated eps   1.0e-28  within  tight ok;  control c2 x 2 at the target: error 0.000243 miss
+B  k 17 D 100000: selected d 3 m 4, error  5.15e-59 vs stated eps   1.0e-28  within  tight ok;  control c2 x 2 at the target: error 2.55e-5 miss
+B  k 19 D  32000: selected d 3 m 4, error  6.18e-57 vs stated eps   1.0e-28  within  tight ok;  control c2 x 2 at the target: error 0.000351 miss
+B  k 19 D 100000: selected d 3 m 4, error  9.98e-57 vs stated eps   1.0e-28  within  tight ok;  control c2 x 2 at the target: error 3.7e-5 miss
+B control at D 32000: 3 miss(es) of 3  fires
+B control at D 100000: 4 miss(es) of 4  fires
+B2 k 13 D 100000: selected d 1 m 3, error     0.953 vs stated eps     0.907  MISS    eps/error 0.952
+B2 k 15 D  32000: selected d 3 m 4, error  8.99e-10 vs stated eps   2.53e-8  within  eps/error 28.2
+B2 k 15 D 100000: selected d 3 m 4, error   2.51e-9 vs stated eps   2.53e-8  within  eps/error 10.1
+B2 k 17 D  32000: selected d 3 m 4, error   2.96e-8 vs stated eps   6.89e-7  within  eps/error 23.3
+B2 k 17 D 100000: selected d 3 m 4, error   4.45e-8 vs stated eps   6.89e-7  within  eps/error 15.5
+B2 k 19 D  32000: selected d 3 m 4, error   0.00294 vs stated eps   0.00262  MISS    eps/error 0.892
+B2 k 19 D 100000: selected d 3 m 4, error   0.00557 vs stated eps   0.00483  MISS    eps/error 0.867
+
+failures 4, B2 misses 3
+exit 1
