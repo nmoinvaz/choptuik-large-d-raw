@@ -25,3 +25,6 @@ criteria are hp/trackb2/PLAN_START.md.
   at the ray's first points at D 4000 and 2000: the same reading at 282 and 564 bits, and the e^(lam x) fingerprint.
 - verdicts/judge_sheet.txt: sheet_verdict.py over amendment 4's D 1000 loop and I1154-mm5/sheet.
 - graphs/sheet_vs_D.svg: plot_sheet.py, s against D.
+- verdicts/judge_nested.txt: b2_newton.py --judge --nested over I1154-mm5/nested (amendment 5 (b)).
+- graphs/nested_vs_plain.svg: plot_nested.py at choptuik-large-d a5bea170, the nested solves against step 0's
+  plain Newton.
