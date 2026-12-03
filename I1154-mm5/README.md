@@ -37,4 +37,9 @@ run is on its log's second line. Terms: hp/trackb2/PLAN_STORED.md (step 0) and P
   I1098-mac-a/ladder_records, and I1088-dh610/rls1000h13q's M 32 state for the bit check) are listed in
   inputs_SHA256SUMS.
 
+- m16/: (d)'s pilot, B2 at M 16, D 1000, xi1 0.10. start_M16_D1000.json is stored_start.py --M=16 on the D 1000
+  ladder state; pilot16.sh times one evaluation at M 16 (pilot_M16.log: the path's step matrix is singular) and at
+  M 8 (pilot_M8.*, 45 s); path_M16.log and path_M16_eta075.log are path_diag.py at M 16 with the path's step eta 0.15
+  and 0.075 (pathdiag16*.sh).
+
 The judges' outputs and the graphs are in I1154-mac/verdicts and I1154-mac/graphs.

@@ -30,3 +30,4 @@ criteria are hp/trackb2/PLAN_START.md.
   plain Newton.
 - verdicts/judge_hp8.txt: hp8_delta.py judge over I1154-mm5/hp8 and the nested records (amendment 6 (c)).
 - graphs/hp8_m8.svg: plot_hp8.py at choptuik-large-d 83e59132, (c)'s M 8 solves and the Jacobian's singular values.
+- verdicts/m_decay_D1000.txt: m_decay.py on the D 1000 ladder state, the harmonic decay and (d)'s predicted offsets.
