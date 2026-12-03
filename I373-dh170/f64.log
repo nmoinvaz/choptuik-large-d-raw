@@ -1,0 +1,9 @@
+ok   literal 6x7: production 2.613553540e+01 literal 2.613553540e+01 folded 2.613553540e+01 (rel 1.1e-16), phase row 2.0e-17
+ok   planted f64 6x7 (a = 1e+06): |J| 1.48363675e+05 vs 1.48363675e+05, |J^-1| 1.98632181e+01 vs 1.98632181e+01, kappa_w 2.946980e+06 vs 2.946980e+06 (rel 3.0e-10)
+D 10.0 grid [32, 61] cont10_D10.0000_32x61.npz f64 L 6945 |J|_w 1.2876e+02 |J^-1|_w 3.6716e+06 kappa_w 4.7275e+08 kappa_1 1.176e+15 kappa_2 3.254e+14 perturb change 6.3e-08 argmax J w1 sin m=30 n=61 / J^-1 E4 sin m=1 n=45 46.1 s
+D 4.0 grid [48, 61] res4_D4.0000_48x61.npz f64 L 10417 |J|_w 1.4234e+02 |J^-1|_w 4.6388e+02 kappa_w 6.6026e+04 kappa_1 1.041e+07 kappa_2 3.263e+06 perturb change -9.1e-13 argmax J w1 cos m=46 n=61 / J^-1 E2 cos m=0 n=1 124.2 s
+/home/nathan/Source/choptuik-373/solver/rt/rt_cond_w1.py:271: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 6.425590714067453e-17.
+  Jc[:, c:c + 512] *= 1 + perturb * rng.normal(size=Jc[:, c:c + 512].shape)
+/home/nathan/Source/choptuik-373/solver/rt/rt_cond_w1.py:271: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 6.425593365676247e-17.
+  Jc[:, c:c + 512] *= 1 + perturb * rng.normal(size=Jc[:, c:c + 512].shape)
+D 10.0 grid [48, 81] cont10_D10.0000_48x81.npz f64 L 13777 |J|_w 1.6960e+02 |J^-1|_w 3.6726e+06 kappa_w 6.2289e+08 kappa_1 2.943e+16 kappa_2 5.462e+15 perturb change -7.8e-07 argmax J w1 sin m=46 n=81 / J^-1 E4 sin m=1 n=45 265.4 s

@@ -1,0 +1,56 @@
+== 09:11:25 /home/nathan/Source/choptuik-large-d-raw-373/I373-dh170/sens.jsonl /home/nathan/Source/choptuik-large-d-raw-373/I91-mac/D4/res4_D4.0000_48x61.npz --sens
+ok   literal 6x7: production 2.613553540e+01 literal 2.613553540e+01 folded 2.613553540e+01 (rel 1.1e-16), phase row 2.0e-17
+ok   planted f64 6x7 (a = 1e+06): |J| 1.48363675e+05 vs 1.48363675e+05, |J^-1| 1.98632181e+01 vs 1.98632181e+01, kappa_w 2.946980e+06 vs 2.946980e+06 (rel 3.0e-10)
+D 4.0 grid [48, 61] res4_D4.0000_48x61.npz f64 L 10417 |J|_w 1.4234e+02 |J^-1|_w 4.6388e+02 kappa_w 6.6026e+04 kappa_1 1.041e+07 kappa_2 3.263e+06 argmax J w1 cos m=46 n=61 / J^-1 E2 cos m=0 n=1 75.6 s
+exit 0
+== 09:12:41 /home/nathan/Source/choptuik-large-d-raw-373/I373-dh170/sens.jsonl /home/nathan/Source/choptuik-large-d-raw-373/I91-mac/cont/cont10_D10.0000_32x61.npz --sens
+ok   literal 6x7: production 2.613553540e+01 literal 2.613553540e+01 folded 2.613553540e+01 (rel 1.1e-16), phase row 2.0e-17
+ok   planted f64 6x7 (a = 1e+06): |J| 1.48363675e+05 vs 1.48363675e+05, |J^-1| 1.98632181e+01 vs 1.98632181e+01, kappa_w 2.946980e+06 vs 2.946980e+06 (rel 3.0e-10)
+D 10.0 grid [32, 61] cont10_D10.0000_32x61.npz f64 L 6945 |J|_w 1.2876e+02 |J^-1|_w 3.6716e+06 kappa_w 4.7275e+08 kappa_1 1.176e+15 kappa_2 3.254e+14 argmax J w1 sin m=30 n=61 / J^-1 E4 sin m=1 n=45 29.7 s
+exit 0
+== 09:13:11 /home/nathan/Source/choptuik-large-d-raw-373/I373-dh170/sens.jsonl /home/nathan/Source/choptuik-large-d-raw-373/I91-mac/cont/cont10_D4.0000_48x81.npz --sens
+ok   literal 6x7: production 2.613553540e+01 literal 2.613553540e+01 folded 2.613553540e+01 (rel 1.1e-16), phase row 2.0e-17
+ok   planted f64 6x7 (a = 1e+06): |J| 1.48363675e+05 vs 1.48363675e+05, |J^-1| 1.98632181e+01 vs 1.98632181e+01, kappa_w 2.946980e+06 vs 2.946980e+06 (rel 3.0e-10)
+D 4.0 grid [48, 81] cont10_D4.0000_48x81.npz f64 L 13777 |J|_w 1.7301e+02 |J^-1|_w 4.6389e+02 kappa_w 8.0256e+04 kappa_1 2.711e+07 kappa_2 9.280e+06 argmax J w1 cos m=46 n=81 / J^-1 E2 cos m=0 n=1 157.4 s
+exit 0
+== 09:15:49 /home/nathan/Source/choptuik-large-d-raw-373/I373-dh170/sens.jsonl /home/nathan/Source/choptuik-large-d-raw-373/I91-mac/cont/cont10_D10.0000_48x81.npz --sens
+ok   literal 6x7: production 2.613553540e+01 literal 2.613553540e+01 folded 2.613553540e+01 (rel 1.1e-16), phase row 2.0e-17
+ok   planted f64 6x7 (a = 1e+06): |J| 1.48363675e+05 vs 1.48363675e+05, |J^-1| 1.98632181e+01 vs 1.98632181e+01, kappa_w 2.946980e+06 vs 2.946980e+06 (rel 3.0e-10)
+/home/nathan/Source/choptuik-373/solver/rt/rt_cond_w1.py:287: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 6.425590714067453e-17.
+  X = sl.inv(Jc, overwrite_a=True, check_finite=False)
+D 10.0 grid [48, 81] cont10_D10.0000_48x81.npz f64 L 13777 |J|_w 1.6960e+02 |J^-1|_w 3.6726e+06 kappa_w 6.2289e+08 kappa_1 2.943e+16 kappa_2 5.462e+15 argmax J w1 sin m=46 n=81 / J^-1 E4 sin m=1 n=45 154.4 s
+exit 0
+== 09:18:23 /home/nathan/Source/choptuik-large-d-raw-373/I373-dh170/mapped.jsonl --profile /home/nathan/Source/choptuik-large-d-raw-373/I91-mac/profiles/gg_D20.0437_M32_Ng64.npz --grid=24x21 --perturb=1.1e-16 --sens
+ok   literal 6x7: production 2.613553540e+01 literal 2.613553540e+01 folded 2.613553540e+01 (rel 1.1e-16), phase row 2.0e-17
+ok   planted f64 6x7 (a = 1e+06): |J| 1.48363675e+05 vs 1.48363675e+05, |J^-1| 1.98632181e+01 vs 1.98632181e+01, kappa_w 2.946980e+06 vs 2.946980e+06 (rel 3.0e-10)
+D 20.043653 grid [24, 21] gg_D20.0437_M32_Ng64.npz f64 L 1849 |J|_w 1.4652e+02 |J^-1|_w 8.8747e+08 kappa_w 1.3003e+11 kappa_1 5.152e+13 kappa_2 2.063e+13 resolved True perturb change 2.8e-08 argmax J w1 sin m=22 n=21 / J^-1 E2 cos m=0 n=21 6.7 s
+exit 0
+== 09:18:30 /home/nathan/Source/choptuik-large-d-raw-373/I373-dh170/mapped.jsonl --profile /home/nathan/Source/choptuik-large-d-raw-373/I91-mac/profiles/gg_D20.0437_M32_Ng64.npz --grid=32x41 --perturb=1.1e-16 --sens
+ok   literal 6x7: production 2.613553540e+01 literal 2.613553540e+01 folded 2.613553540e+01 (rel 1.1e-16), phase row 2.0e-17
+ok   planted f64 6x7 (a = 1e+06): |J| 1.48363675e+05 vs 1.48363675e+05, |J^-1| 1.98632181e+01 vs 1.98632181e+01, kappa_w 2.946980e+06 vs 2.946980e+06 (rel 3.0e-10)
+/home/nathan/Source/choptuik-373/solver/rt/rt_cond_w1.py:287: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.911386369007344e-17.
+  X = sl.inv(Jc, overwrite_a=True, check_finite=False)
+/home/nathan/Source/choptuik-373/solver/rt/rt_cond_w1.py:287: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.9113917108078246e-17.
+  X = sl.inv(Jc, overwrite_a=True, check_finite=False)
+D 20.043653 grid [32, 41] gg_D20.0437_M32_Ng64.npz f64 L 4705 |J|_w 1.7936e+02 |J^-1|_w 5.2881e+09 kappa_w 9.4846e+11 kappa_1 4.453e+16 kappa_2 4.278e+15 resolved True perturb change -1.9e-06 argmax J w1 sin m=30 n=41 / J^-1 E2 cos m=0 n=41 23.1 s
+exit 0
+== 09:18:54 /home/nathan/Source/choptuik-large-d-raw-373/I373-dh170/mapped.jsonl --profile /home/nathan/Source/choptuik-large-d-raw-373/I91-mac/profiles/gg_D20.0437_M32_Ng64.npz --grid=32x61 --perturb=1.1e-16 --sens
+ok   literal 6x7: production 2.613553540e+01 literal 2.613553540e+01 folded 2.613553540e+01 (rel 1.1e-16), phase row 2.0e-17
+ok   planted f64 6x7 (a = 1e+06): |J| 1.48363675e+05 vs 1.48363675e+05, |J^-1| 1.98632181e+01 vs 1.98632181e+01, kappa_w 2.946980e+06 vs 2.946980e+06 (rel 3.0e-10)
+/home/nathan/Source/choptuik-373/solver/rt/rt_cond_w1.py:287: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.374409190673156e-17.
+  X = sl.inv(Jc, overwrite_a=True, check_finite=False)
+/home/nathan/Source/choptuik-373/solver/rt/rt_cond_w1.py:287: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.3745006201896576e-17.
+  X = sl.inv(Jc, overwrite_a=True, check_finite=False)
+D 20.043653 grid [32, 61] gg_D20.0437_M32_Ng64.npz f64 L 6945 |J|_w 2.0307e+02 |J^-1|_w 4.8798e+08 kappa_w 9.9094e+10 kappa_1 9.890e+16 kappa_2 2.297e+15 resolved True perturb change -6.4e-05 argmax J w1 sin m=30 n=61 / J^-1 E2 cos m=0 n=38 55.6 s
+exit 0
+== 09:19:50 /home/nathan/Source/choptuik-large-d-raw-373/I373-dh170/mapped.jsonl --profile /home/nathan/Source/choptuik-large-d-raw-373/I91-mac/profiles/gg_D10_M48_Ng48.npz --grid=24x21 --perturb=1.1e-16 --sens
+ok   literal 6x7: production 2.613553540e+01 literal 2.613553540e+01 folded 2.613553540e+01 (rel 1.1e-16), phase row 2.0e-17
+ok   planted f64 6x7 (a = 1e+06): |J| 1.48363675e+05 vs 1.48363675e+05, |J^-1| 1.98632181e+01 vs 1.98632181e+01, kappa_w 2.946980e+06 vs 2.946980e+06 (rel 3.0e-10)
+D 10.0 grid [24, 21] gg_D10_M48_Ng48.npz f64 L 1849 |J|_w 7.0587e+01 |J^-1|_w 9.7363e+05 kappa_w 6.8725e+07 kappa_1 1.786e+10 kappa_2 5.982e+09 resolved True perturb change 1.4e-12 argmax J w1 sin m=22 n=21 / J^-1 E2 cos m=24 n=16 8.5 s
+exit 0
+== 09:19:58 /home/nathan/Source/choptuik-large-d-raw-373/I373-dh170/mapped.jsonl /home/nathan/Source/choptuik-large-d-raw-373/I91-mac/D4/res4_D4.0000_48x61.npz --grid=32x61 --perturb=1.1e-16 --sens
+ok   literal 6x7: production 2.613553540e+01 literal 2.613553540e+01 folded 2.613553540e+01 (rel 1.1e-16), phase row 2.0e-17
+ok   planted f64 6x7 (a = 1e+06): |J| 1.48363675e+05 vs 1.48363675e+05, |J^-1| 1.98632181e+01 vs 1.98632181e+01, kappa_w 2.946980e+06 vs 2.946980e+06 (rel 3.0e-10)
+D 4.0 grid [32, 61] res4_D4.0000_48x61.npz f64 L 6945 |J|_w 1.2634e+02 |J^-1|_w 4.6388e+02 kappa_w 5.8604e+04 kappa_1 1.028e+07 kappa_2 3.261e+06 resolved True perturb change 8.0e-13 argmax J w1 cos m=30 n=61 / J^-1 E2 cos m=0 n=1 50.3 s
+exit 0
+step3 done 09:20:49
