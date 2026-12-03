@@ -1,0 +1,31 @@
+# I1163-mm5: far points' F and one Newton step at an extrapolated start, D 20000 and D 50000 (#1163)
+
+Machine: macmini-m5-pro (Apple M5 Pro, 18 cores, 48 GB), runner of task #1163 under coordinator `nathans-macbook-air-m5-3/t5`.
+Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1163
+
+Code: branch `wip/i1163` of the code repository, `hp/i1163/` (builder 1c116c40: `common.py` and `fit.py` are copies of
+`wip/i1162` ddb3f858; main 021d7fc9 supplies `hp/harmonics_vs_D.py`). The solver is the far point's own:
+`choptuik-nk/hp` at 16166226 (read-only copy, `git archive`) over its kernel `site_A_d50k` (hpkernel `.so` sha256
+`7c6d3c5baff1cc553418f9281cab812e56196fe1e085fd849fdabed7ce70f8ec`), `HP_EXACT_RECIP=1 HP_EXACT_DMAT=1
+HP_HORIZON_RELAXED=1 OPENBLAS_NUM_THREADS=1`, one process at nice 10, 6 threads. Every record logs these.
+
+- `inputs_manifest.csv`: git blob, size and path of every input file (all from this repository; paths are relative to the
+  folder the inputs were copied into, `I1098-mac-a/…` = `I1098-mac-a/…` here, and so on).
+- `stageA/`: predicted states P (D 20000, D 50000), their per-block errors against the released states R, the builder's
+  checks (A1, A2) and their controls, then F of P, T, R and of the perturbed P (B1-B3).
+- `stageB/`, `stageC/`: one Newton step at D 20000 and at D 50000 (written when they run).
+
+Criteria, posted on #1163 before any run (comment 7372725285); each can fail:
+
+| id | check | pass |
+|---|---|---|
+| A1 | builder reproduces #1162's step 3 errors at D 50000 (`heldout.csv`, degree 2) and #1162's hindcast at D 20000 (`hindcast.csv`) | equal to the csv's six printed digits; control degree 1 differs 10x or more in at least 20 blocks |
+| A2 | builder fed R alone returns R | every entry equal to 1e-100; control 1e-6 on one entry fires |
+| B1 | T's max\|F\|, h13 step, dDelta equal the far point's first outer step | D 20000: 1.2578e-11, 2.6013e-9, -1.0027e-14. D 50000: 7.8028e-12, 1.7230e-9, -1.0898e-14. Equal to 3 digits |
+| B2 | R is a solution | max\|F\| <= 1e-45; \|h13 step\|, \|dDelta\| <= 1e-30 |
+| B3 | P with 1e-6 added to one block | that block's max\|F\| rises 10x or more; F(P+d) = F(P) + J d to 1e-3; control J d x (1+1e-3) fails |
+| B4 | each step solves its system by a different product | \|F + J d\|/\|F\| <= 1e-20; control d x (1+1e-6) gives above 1e-8 |
+| B5 | one-step rule | `NK.step` called once per state |
+
+Predictions: H1, P's h13 step within 1% of T's, dDelta of T's sign. H2, max\|F\| at P in 1e-12..1e-8 (D 50000) and
+1e-11..1e-7 (D 20000).
