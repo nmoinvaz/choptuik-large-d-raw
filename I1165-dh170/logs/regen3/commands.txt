@@ -1,0 +1,10 @@
+01_interp_check | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_delta_all.py /home/nathan/Source/raw-pinned --interp_check | exit 0 | start 23:15:31 UTC | 1 s
+02_interp_mut | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_delta_all.py /home/nathan/Source/raw-pinned --interp_check --mutate=interp | exit 1 | start 23:15:32 UTC | 1 s
+03_lam_mut_lam | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_delta_all.py /home/nathan/Source/raw-pinned --lam_screen --mutate=lam | exit 1 | start 23:15:33 UTC | 4 s
+04_lam_mut_lampred | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_delta_all.py /home/nathan/Source/raw-pinned --lam_screen --mutate=lam_pred | exit 1 | start 23:15:37 UTC | 4 s
+05_compare_pub | /home/nathan/Source/choptuik-large-d/.venv/bin/python compare_published.py | exit 0 | start 23:15:41 UTC | 0 s
+06_compare_gamma | /home/nathan/Source/choptuik-large-d/.venv/bin/python compare_gamma_published.py | exit 0 | start 23:15:41 UTC | 0 s
+07_track_c_planted | /home/nathan/Source/choptuik-large-d/.venv/bin/python track_c.py planted | exit 0 | start 23:15:41 UTC | 45 s
+08_cn_full | /home/nathan/Source/choptuik-large-d/.venv/bin/python check_numbers.py | exit 1 | start 23:16:26 UTC | 22 s
+09_cn_selftest | /home/nathan/Source/choptuik-large-d/.venv/bin/python check_numbers.py --selftest | exit 1 | start 23:16:48 UTC | 21 s
+done

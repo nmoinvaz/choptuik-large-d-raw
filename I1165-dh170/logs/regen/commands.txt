@@ -1,0 +1,9 @@
+01_track_c_csv | /home/nathan/Source/choptuik-large-d/.venv/bin/python track_c.py csv | exit 0 | start 23:09:34 UTC | 32 s
+02_track_c_real | /home/nathan/Source/choptuik-large-d/.venv/bin/python track_c.py real | exit 0 | start 23:10:06 UTC | 33 s
+03_export_write | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_delta_all.py /home/nathan/Source/raw-pinned | exit 0 | start 23:10:39 UTC | 3 s
+04_export_verify | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_delta_all.py /home/nathan/Source/raw-pinned --verify | exit 0 | start 23:10:42 UTC | 3 s
+05_export_mut_series | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_delta_all.py /home/nathan/Source/raw-pinned --verify --mutate=series | exit 1 | start 23:10:45 UTC | 4 s
+06_lam_screen | /home/nathan/Source/choptuik-large-d/.venv/bin/python export_delta_all.py /home/nathan/Source/raw-pinned --lam_screen | exit 0 | start 23:10:49 UTC | 3 s
+07_make_values | /home/nathan/Source/choptuik-large-d/.venv/bin/python make_all_values.py | exit 0 | start 23:10:52 UTC | 0 s
+08_fold | /home/nathan/Source/choptuik-large-d/.venv/bin/python track_c_fold.py run --out=data/track_c_fold.json | exit 0 | start 23:10:52 UTC | 274 s
+done

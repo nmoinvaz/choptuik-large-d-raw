@@ -1,0 +1,13 @@
+01_dd_check | /home/nathan/Source/choptuik-large-d/.venv/bin/python dd_parts.py check | exit 0 | start 22:54:37 UTC | 0 s
+02_dd_check_text | /home/nathan/Source/choptuik-large-d/.venv/bin/python dd_parts.py check --mutate=text | exit 1 | start 22:54:37 UTC | 0 s
+03_dd_check_source | /home/nathan/Source/choptuik-large-d/.venv/bin/python dd_parts.py check --mutate=source | exit 1 | start 22:54:37 UTC | 1 s
+04_dd_check_old | /home/nathan/Source/choptuik-large-d/.venv/bin/python dd_parts.py check --root=/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/bbf090d7-af56-436d-8e4b-04ac64149ad0/scratchpad/old1165 | exit 1 | start 22:54:38 UTC | 0 s
+controls and reruns next
+05_diff_stored | /home/nathan/Source/choptuik-large-d/.venv/bin/python parts_diff.py /home/nathan/Source/raw-i1162/I1165-dh170/logs/rerun_old /home/nathan/Source/raw-i1162/I1165-dh170/logs/rerun_new --stored=/home/nathan/Source/choptuik-1165rev/hp/data | exit 0 | start 23:07:02 UTC | 0 s
+06_diff_blind2 | /home/nathan/Source/choptuik-large-d/.venv/bin/python parts_diff.py /home/nathan/Source/raw-i1162/I1165-dh170/logs/rerun_old /home/nathan/Source/raw-i1162/I1165-dh170/logs/rerun_old --mutate=blind | exit 0 | start 23:07:02 UTC | 0 s
+07_quoted_self | /home/nathan/Source/choptuik-large-d/.venv/bin/python parts_quoted.py --selftest | exit 0 | start 23:07:02 UTC | 1 s
+08_quoted_self_mut | /home/nathan/Source/choptuik-large-d/.venv/bin/python parts_quoted.py --selftest --mutate=absent | exit 1 | start 23:07:03 UTC | 1 s
+09_quoted | /home/nathan/Source/choptuik-large-d/.venv/bin/python parts_quoted.py /home/nathan/Source/raw-i1162/I1165-dh170/logs/rerun_old /home/nathan/Source/raw-i1162/I1165-dh170/logs/rerun_new --min-digits=7 | exit 0 | start 23:07:04 UTC | 1 s
+10_items | /home/nathan/Source/choptuik-large-d/.venv/bin/python parts_items.py /home/nathan/Source/raw-i1162/I1165-dh170/logs/rerun_old /home/nathan/Source/raw-i1162/I1165-dh170/logs/rerun_new | exit 0 | start 23:07:05 UTC | 0 s
+11_items_same | /home/nathan/Source/choptuik-large-d/.venv/bin/python parts_items.py /home/nathan/Source/raw-i1162/I1165-dh170/logs/rerun_old /home/nathan/Source/raw-i1162/I1165-dh170/logs/rerun_new --mutate=same | exit 0 | start 23:07:05 UTC | 0 s
+done
