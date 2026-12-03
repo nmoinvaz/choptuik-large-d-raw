@@ -188,3 +188,27 @@ quad-double, `qdarr.py`, matched at x_m2 = 0.453125) that ran on the Mac. The re
   `neg16j11/fix1_0004` (n −72.3) and `fix320/fix3_0001` (n −55.9) evaluated by the mixed solver at matching points
   x_m2 = 0.25 to 0.453125, without Newton. At n −72.3 max|F| grows from 1.0e-24 at 0.25 to 1.2e-7 at 0.40625 and
   1.8e-3 at 0.453125. At n −55.9 it grows from 8.8e-17 (that state's own double-double residual) to 2.2e-3.
+- `jc0_n72_1e-11.*` and `jc0_n72_1e-12.*` (`negn_qd.py cols`, code 42a5a267, `code_jstep_c0.txt`): the columns
+  c0[0] and z[20] of the Jacobian at the stalled n −72.3 root (`c5b/pts/c5_n72_0000`) with steps 1e-11 and 1e-12,
+  beside dh610's at larger steps (`I1107-dh610/step3/qd/cols/jstep_n72_*.npz`). The c0 column's difference error falls
+  100× per 10× smaller step (truncation), 2.2e-7 at 1e-8 and about 7e-13 at 1e-11, hence `--jstep_c0 1e-11`
+  (amendment 13).
+- `series_err.txt` (`hp/i1107/series_err.py real_D16x.json -72.2776 -55.9056 -48.9 -43.57 -39.29`, code a95fdab0):
+  #1098's series at the C5 points with its last term, the next term's estimate and the coefficient band. Amendment 15's
+  bars are 3 × (last term + band): 1.3e-6 at n −39.3 and 3.5e-7 at n −43.6.
+- `xh/` (`negn_qd.py homotopy --dry --ks 320`, code 18372728): amendment 15's seeds `pin320/pts/pin_0003` (n −39.3)
+  and `pin_0002` (n −43.6) at x_m2 = 0.453125 with other horizon points and step counts, without Newton. max|F| does not
+  change (0.257 and 0.0485); the tails do.
+
+  | seed | x_h | outward, inward steps | tail h | tail o | tail r | file |
+  |---|---|---|---|---|---|---|
+  | n −39.3 | 0.6875 | 15, 15 | 1.1e-9 | 4.0e-51 | 5.3e-67 | `dry_xh_n39.txt` |
+  | n −39.3 | 0.71875 | 15, 17 | 2.8e-24 | 4.0e-51 | 3.3e-85 | `dry_xh_n39.txt` |
+  | n −39.3 | 0.75 | 15, 19 | 1.6e-40 | 4.0e-51 | 3.9e-88 | `dry_xh_n39.txt` |
+  | n −39.3 | 0.734375 | 10, 9 | 3.4e-32 | 8.5e-38 | 8.1e-67 | `dry_geom16.txt` |
+  | n −39.3 | 0.734375 | 8, 9 | 3.4e-32 | 2.5e-31 | 8.1e-67 | `dry_geom16.txt` |
+  | n −43.6 | 0.734375 | 10, 9 | 1.3e-39 | 1.1e-42 | 6.0e-67 | `dry_geom16.txt` |
+  | n −43.6 | 0.734375 | 8, 9 | 1.3e-39 | 6.3e-36 | 6.0e-67 | `dry_geom16.txt` |
+
+  At C5's registered geometry (x_h 0.6875, 6 and 6 steps; dh610's `c5f/dry_n39.txt` and `dry_n43.txt`) the tails are
+  h 1.1e-9 and 3.6e-17 and o 4.4e-24 and 5.0e-28, above the bars 1e-25 and 1e-30.

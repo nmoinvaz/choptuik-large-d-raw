@@ -134,8 +134,24 @@ has every exit code with its time, and `real_D16x.json` is #1098's series again.
   steps 1e-8, 1e-9 and 1e-10 (`.npz` holds the columns). The c0 block's error falls 100x for a 10x smaller step, so
   it is truncation-limited (2.2e-7 at 1e-8); the other blocks' are rounding-limited.
 - `run_a13.sh` (code `code13.txt`, amendment 13), with the c0 block's step at 1e-11 (`--jstep_c0`):
-  - `c5r/`: C5 restarted from the stalled n −72.3 state, every Jacobian kept in `c5r/jac_c5r_n72/`;
+  - `c5r/`: C5 restarted from the stalled n −72.3 state, every Jacobian kept in `c5r/jac_c5r_n72/`. FAIL: the fresh
+    step lowered max|F| (2.21e-7) at no λ down to 1/64 (`c5r_n72.log`);
   - `hom72/` was to be its second run; it stopped at once, its folder not made (`old/hom72_nodir.log`), so the
     line `hom72 exit 1` that `run_a13.sh` writes to `checks.txt` is that attempt's.
 - `run_b13.sh` (code `code13b.txt`): `hom72/`, the homotopy in x_m2 (stages 0.28125, 0.34375, 0.40625, 0.453125)
   from `neg16j11/fix1_0004`, with the same Jacobian (`hom72.log`).
+- `run_b56.sh` (code `code13c.txt`): `hom56/`, the same homotopy from `fix320/fix3_0001` (n −55.9, `hom56.log`).
+  Both homotopies stopped (`homotopy: stopped at stage 1` and `stage 0`): once family directions became visible, no
+  damped step along them lowered max|F|.
+- `run_a14.sh` (code `code14.txt`, amendment 14): `c5s/`, C5 with second-order corrections and every direction kept
+  (`--soc 4 --tau 1e-18`) from the stalled n −72.3 state and from `fix3_0001`; both FAIL at the first step (full steps
+  6.3e-2 and 0.12; `c5s_n72.log`, `c5s_n56.log`).
+
+`pin320/` (`run_pin320.sh`, amendment 15): seeds for C5 near n −40, the double-double family with Δ pinned to #1098's
+series (an input) from `fix320/fix3_0001` at ks 320 (`negn_pin.py --pin0`, Δe 2.5e-3 to e −0.0255; `pin.log`,
+`pin.csv`, states `pts/pin_*`). `old1/` is a first start, stopped after 13 s because it began before amendment 15
+was registered.
+
+`qd/` continued (amendment 15): `run_c5f.sh` (code `qd/code15.txt`) waits for the seed march and, if it ended at
+e_stop, runs for the seeds nearest n −39.3 and −43.6 (`qd/c5f_seeds.txt`): `homotopy --dry` (`qd/c5f/dry_*.txt`),
+C5 (`qd/c5f_*.log`, bar 1.3e-6 and 3.5e-7), its control (series moved by 1e-5), and C4 with its control (`qd/c4f/`).
