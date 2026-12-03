@@ -1,0 +1,6 @@
+PASS P1: planted exact curve in two parts at the qd D: read as f64 sigma(12) 4.8e-33; read as the parts' text sigma 4.81e-17
+     INFO the first part's decimal text minus the f64 it names, 53 qd rows: rms 3.14e-17, max 9.95e-17
+PASS P2: qd rows: sigma read as f64 4.84e-24, as the parts' text 2.97e-17 (the issue's 3.0e-17), from delta_all.csv's Delta column 4.84e-24; stated err 2.4e-23, sigma/err 0.2 (bar 10)
+PASS P3: dd runs, sigma as f64 (as text): up7 3.2e-21 (text 3.7e-17); up8 5.4e-20 (text 3.8e-17); up9 3.0e-19 (text 4.0e-17); up10 6.8e-19 (text 4.2e-17); up12 2.4e-18 (text 3.6e-17)
+PASS P4: up6 rows within their err of the reference curve: old (check only) 0.78, max(check, |est|) 0.87, proposed: check + |est| where unconverged 1.00; rms departure 1.60e-15
+all checks passed

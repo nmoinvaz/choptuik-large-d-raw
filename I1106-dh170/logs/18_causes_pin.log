@@ -1,0 +1,13 @@
+FAIL R1: qd rows: plateau p* 10, sigma 4.84e-24 (sigma(p): 6 4.58e-19, 8 7.14e-24, 10 4.84e-24, 12 4.79e-24, 14 4.88e-24, 16 4.97e-24, 18 5.11e-24, 20 5.14e-24, 22 5.10e-24, 24 5.23e-24); stated err 2.4e-23, ratio 2.0e-01
+FAIL R2: D rounding: sigma with the f64 abscissa 4.84e-24, decimal 9.32e-18, ratio 0.000
+FAIL R3: stored M 48 - M 32 (kfreeze 3 chain): D 20.04 1.7e-20; converged rows at D >= 60 80 2.3e-25, 100 2.9e-25, 150 3.1e-25; log-linear at D 68 2.2e-24, 73 8.6e-25
+PASS R4: 53 of 53 records with a final F (0 without): max 9.4e-52; starts spread max 8.9e-28, plan change max 7.5e-28
+PASS R5: 39 records at ks 130 (D 67.44-67.79): tail_h * sens max 2.9e-23, tail_c * sens max 8.3e-41
+FAIL R6: lag-1 autocorrelation -0.226; pin 5 (38) against pin 7 (15): t -48133195.41; correlation with plan_steps -0.214, steps -0.049, seconds -0.255 (bound 0.27)
+     R7 pilot4/d68.5_kt: |Delta - base| 1.99e-29
+     R7 pilot4/d71.0_kt: |Delta - base| 2.58e-29
+     R7 pilot4/d71.0_kt2: |Delta - base| 2.15e-29
+     R7 pilot4/d71.0_kt8: |Delta - base| 4.23e-29
+     R7 pilot4/d71.0_kt12: |Delta - base| 2.87e-29
+PASS R7: kt variants against base: max 4.2e-29
+FAILED: R1 R2 R3 R6

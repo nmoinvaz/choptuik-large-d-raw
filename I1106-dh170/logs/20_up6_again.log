@@ -1,0 +1,8 @@
+     INFO up6: 149 rows, |dDelta_est| above 1e-16 37, above 1e-15 19, max 9.1e-15; final |F| median 5.0e-15, max 1.7e-11; up7's median 2.8e-26
+PASS U1: p 10: 1.62e-15 -> +est 5.72e-18, -est 3.24e-15; p 12: 1.60e-15 -> +est 5.70e-18, -est 3.20e-15; p 14: 1.60e-15 -> +est 5.68e-18, -est 3.21e-15; p 16: 1.61e-15 -> +est 5.67e-18, -est 3.23e-15; residual on est: slope -0.927, r -0.963
+FAIL U2: up6 corrected: p* 10, sigma 5.72e-18
+FAIL U3: rows the rule changes: up6 34, local-up17 1; outside up6 1; up6 rows with |residual| <= err: 41 of 149
+     U4 uncorrected: up6 offset from up7 6.02e-15 +- 7.2e-16 (joint rms 1.24e-15)
+     U4 with +est: up6 offset from up7 6.24e-15 +- 3.4e-17 (joint rms 5.89e-17)
+FAIL U4: corrected offset 6.24e-15, 2 se 6.8e-17
+FAILED: U2 U3 U4

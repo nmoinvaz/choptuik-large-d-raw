@@ -1,0 +1,22 @@
+01_planted_200 | err_scatter.py planted --seeds=200 | exit 0 | 10 s
+02_planted_deg2 | err_scatter.py planted --seeds=60 --mutate=deg2 | exit 1 | 0 s
+03_planted_sign | err_scatter.py planted --seeds=60 --mutate=sign | exit 1 | 4 s
+04_planted_dround | err_scatter.py planted --seeds=60 --mutate=dround | exit 1 | 3 s
+05_table | err_scatter.py table --out=/home/nathan/Source/raw-i1162/I1106-dh170/logs/err_scatter_table.csv | exit 0 | 1 s
+06_premise | err_scatter.py premise | exit 0 | 1 s
+07_premise_decimal | err_scatter.py premise --mutate=decimal | exit 1 | 0 s
+08_premise_old | err_scatter.py premise --mutate=old | exit 1 | 1 s
+09_up6 | err_scatter.py up6 | exit 1 | 0 s
+10_up6_sign | err_scatter.py up6 --mutate=sign | exit 1 | 0 s
+11_up6_err | err_scatter.py up6 --mutate=err | exit 1 | 1 s
+12_causes | err_scatter.py causes /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/bbf090d7-af56-436d-8e4b-04ac64149ad0/scratchpad/rawview1106 | exit 1 | 0 s
+13_causes_err | err_scatter.py causes /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/bbf090d7-af56-436d-8e4b-04ac64149ad0/scratchpad/rawview1106 --mutate=err | exit 1 | 0 s
+14_causes_dround | err_scatter.py causes /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/bbf090d7-af56-436d-8e4b-04ac64149ad0/scratchpad/rawview1106 --mutate=dround | exit 1 | 0 s
+15_causes_M | err_scatter.py causes /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/bbf090d7-af56-436d-8e4b-04ac64149ad0/scratchpad/rawview1106 --mutate=M | exit 1 | 0 s
+16_causes_F | err_scatter.py causes /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/bbf090d7-af56-436d-8e4b-04ac64149ad0/scratchpad/rawview1106 --mutate=F | exit 1 | 0 s
+17_causes_tail | err_scatter.py causes /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/bbf090d7-af56-436d-8e4b-04ac64149ad0/scratchpad/rawview1106 --mutate=tail | exit 1 | 0 s
+18_causes_pin | err_scatter.py causes /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/bbf090d7-af56-436d-8e4b-04ac64149ad0/scratchpad/rawview1106 --mutate=pin | exit 1 | 0 s
+19_causes_kt | err_scatter.py causes /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/bbf090d7-af56-436d-8e4b-04ac64149ad0/scratchpad/rawview1106 --mutate=kt | exit 1 | 0 s
+20_up6_again | err_scatter.py up6 | exit 1 | 0 s
+21_premise_again | err_scatter.py premise | exit 0 | 1 s
+done
