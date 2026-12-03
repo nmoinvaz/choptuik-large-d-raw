@@ -42,5 +42,9 @@ run is on its log's second line. Terms: hp/trackb2/PLAN_STORED.md (step 0) and P
   M 8 (pilot_M8.*, 45 s); path_M16.log and path_M16_eta075.log are path_diag.py at M 16 with the path's step eta 0.15
   and 0.075 (pathdiag16*.sh). pilot_M16_eta075.log (pilot16c.sh) is the M 16 evaluation at eta 0.075: it also stops
   on a singular step matrix, after 7 min.
+  Option (1), why the M 16 path fails (ho_sing.py, one slot): hs_A (path step 0.075, with the step matrix's singular
+  values), hs_B (0.15) and hs_C (0.075 with arc chords 0.0375) by hsing.sh; hs_T (Newton with a fresh Jacobian at arc
+  steps 20, 22, 24) by htrace.sh; locate_M16_eta075.log (path_diag.py --locate=40, the Taylor series' radius along
+  the arc) by hloc.sh. The M 8 baseline is I1154-mac/hsing.
 
 The judges' outputs and the graphs are in I1154-mac/verdicts and I1154-mac/graphs.

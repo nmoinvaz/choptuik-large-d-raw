@@ -32,3 +32,5 @@ criteria are hp/trackb2/PLAN_START.md.
 - graphs/hp8_m8.svg: plot_hp8.py at choptuik-large-d 83e59132, (c)'s M 8 solves and the Jacobian's singular values.
 - verdicts/m_decay_D1000.txt: m_decay.py on the D 1000 ladder state, the harmonic decay and (d)'s predicted offsets.
 - graphs/m16_estimate.svg: (d)'s estimate, the harmonic decay and the Newton iterations per path step at M 8 and M 16 (hp/trackb2/plot_m16.py).
+- hsing/: ho_sing.py at M 8 (path step 0.15) on this Mac, the baseline for I1154-mm5/m16's hs_* runs.
+- graphs/m16_hsing.svg: why the M 16 path fails (hp/trackb2/plot_hsing.py).
