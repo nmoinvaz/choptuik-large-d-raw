@@ -60,3 +60,7 @@ The first exact probe built its double arguments with a libm pow, which differs 
 ## End-to-end stand-in run (2026-12-03 08:4x–08:54 UTC, commit 3f00dcca)
 
 `STANDIN=numpy.linalg.qr,numpy.argsort,numpy.linalg.eig,math.acos,certify_M_sys:LegM.xi,certify_M_sys:LegM.__init__ bash audit_1159.sh <raw>/I1159-mac MX`: LegM.xi and LegM.__init__ through detla.cexp; box, krawczyk and row 11 exit 0. Compared with I1159-dh370/SX_* on #1159.
+
+## Row-only stand-in run with the covering arcs through detla (2026-12-03, commit e7785df7)
+
+`STEPS=row STANDIN=...,lemma6_usys_M:UArc.xi,lemma6_usys_M:URay.__init__ bash audit_1159.sh <raw>/I1159-mac MY`. Compared with I1159-dh370/SY_* on #1159.
