@@ -57,3 +57,8 @@ multisolver 0.3.1, multidouble 6.4.0.
   The trapezoid control leaks about 1e-17 of max |S^-1 b| (7e24 to 8e25), under #542's gates wherever the residue is
   large (6.8e13 at gauge, 3.8e16 at zero; 5.1e10 at phys). At zero the residue is a rank-one null vector at lam* =
   -5e-9 but lies 98% on the weak ladder of p1 (k* 23), nearly orthogonal to d/dtheta z (m1 3e-19 in #542).
+- `diag/`: `hp/beyn_o_dtheta.py` (a15db7dc; `diag/dtheta_null.py` is the copy that ran, the same but for its usage
+  line and one wrapped line), whether d/dtheta z is a null vector of the octo-double S(0): |S(0) y| / |y| Ruiz-scaled
+  3.3e-12 for d/dtheta z and 2.7e-11 for the 0 control's residue x, S(0) d/dtheta z in the rows of blocks 20-23, and
+  1 - abs cos(x, d/dtheta z) 0.49 Ruiz-scaled with p1's harmonics 14..23 removed from both; 3 min. The findings are in
+  notes/OCTO_DOUBLE.md 7 (e64fdb54).
