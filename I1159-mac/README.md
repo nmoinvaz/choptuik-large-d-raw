@@ -28,3 +28,7 @@ eig, 24 calls; validated_int.py:281 qr, 2), 5046 downstream.
 
 `bash audit_1159_w.sh <raw>/I1159-mac MW`: the box run with LohnerM2.step's whole arb state hashed at each step and
 qr_pivot's raw arguments (`MW_box.dump.tsv`), exit 0. For the dh370 counterpart and the comparison see #1159.
+
+## Fourth Mac run (2026-12-03, commit 9bd0a34c)
+
+`bash audit_1159_t.sh <raw>/I1159-mac MT 484`: the repository calls inside LohnerM2.step call #484 traced with exact hashes (`MT_*`). For the comparison with dh370 see #1159.
