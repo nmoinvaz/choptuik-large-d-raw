@@ -25,3 +25,4 @@ WF3 at 3f185696 (flint, STEPS=row, after the review fixes): row 11 exit 0 (to 10
 Step 5 at runner 392f67d2 (F 46a332ed): stage 1 rerun 39 of 39; stage 2 51 of 51 steps as expected (to 11:53 UTC).
 
 Step 5 at F2 42579187 (step5-F2/): stage 1 39 of 39 (12:10 UTC), stage 2 51 of 51 (12:40 UTC); stage 3 running, its files here are partial until its end push.
+Stage 3 at F2: 28 of 56 steps as expected (13:58 UTC): jump_M5 exit 2 and cover_M5_row17 exit 1, the same two steps as on mm5; see #1159.
