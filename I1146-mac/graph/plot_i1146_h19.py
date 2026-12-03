@@ -40,6 +40,7 @@ s17 = abs(rows[(50000, 17)])
 lim_live = rho_live * s17
 meas = abs(rows[(50000, 19)])
 Ds = (10000, 20000, 50000)
+BAR10, DDELTA = 2.1e-26, 1e-25  # --bar 2.1e-25 over 10, and --ddelta, of run_stop_rule.sh
 fall = lambda D, n: abs(rows[(D, n)]) / abs(rows[(D, n - 2)])
 
 idx = lambda n: (n - 13) // 2
@@ -84,11 +85,17 @@ callout(svg, bx, ym(lg(meas)), f"D 50000 h19, released: {meas:.2e}", dx=70, dy=-
 print(f"h19 at D 50000: band {BAND[0]:.2e} to {BAND[1]:.2e}; limit registered {lim_reg:.4e} (rho_pre {rho_reg:.4e}), live {lim_live:.4e} "
       f"(rho_pre {rho_live:.4e}); measured {meas:.4e}: {meas / BAND[1]:.3g}x the band's top, {meas / lim_reg:.4g}x the registered "
       f"limit, {meas / lim_live:.3g}x the live limit")
+rho_last = abs(rows[(50000, 19)]) / abs(rows[(50000, 17)])
+t_last = meas * rho_last / (1 - rho_last)
+mm = re.search(r"h19: .*?rho choices own ([0-9.e+-]+), .*?tail ([0-9.e+-]+) to ([0-9.e+-]+);", rule)
+print(f"if the last fall {rho_last:.4f} repeated at every later stage, the tail from h21 on would sum to {t_last:.3e}: "
+      f"{t_last / BAR10:.1f}x bar/10 ({BAR10:.1e}), {t_last / DDELTA:.2f}x ddelta ({DDELTA:.0e}); stop_rule.py's tail upper end "
+      f"{float(mm.group(3)):.3e} uses the fitted own ratio {float(mm.group(1)):.4f}")
 legend(svg, WIDTH - 16, 96, [(n, c) for n, _, c, _ in names])
 
 # panel B
 y2 = caption(svg, X, y + HA + 62, "fall |s_N| / |s_(N-2)| of the release shift against D",
-             "rule (b) passes a stage whose fall is at most rho_pre, the largest fall fitted without it.")
+             "rule (b) passes a stage whose fall is at most rho_pre; the registration and stop_rule.py define rho_pre differently (dashed lines).")
 xb, yb = axes(svg, X, y2, W, HB, (7000, 70000, "log"), (1e-5, 2, "log"), "far point D", "fall of the shift (log10 scale)",
               xfmt=lambda v: f"{v:g}",
               yfmt=lambda v: f"{v:g}" if abs(math.log10(v) - round(math.log10(v))) < 1e-9 else "")
@@ -101,7 +108,7 @@ for name, n, color, shape in falls:
     for D, v in pts:
         marker(svg, shape, xb(D), yb(v), color, f"D {D}, {name}: {v:.4e}")
         print(f"{D:>6} {name:>11} {v:11.4e}")
-for v, label in ((rho_reg, f"rho_pre of the registration: {rho_reg:.2e}"), (rho_live, f"rho_pre on the live fit: {rho_live:.2e}")):
+for v, label in ((rho_reg, f"rho_pre of the registration, largest h17 to h19 fall at D 10000 and D 20000: {rho_reg:.2e}"), (rho_live, f"rho_pre of stop_rule.py, largest fitted ratio without s_19: {rho_live:.2e}")):
     py = yb(v)
     svg.add(f'<line x1="{X}" y1="{py:.1f}" x2="{X + W}" y2="{py:.1f}" stroke="{INK}" stroke-width="1.5" stroke-dasharray="4 3"/>')
     svg.add(f'<title>{label}</title>')
