@@ -202,3 +202,10 @@ Code fixes (one commit each, titles at most 72 characters except the import, 73)
 Rerun (`record/pass1/`, `record/pass2/`, `record/rerun_ids.txt`): the 30 rows that were FAIL or NOT RUN (`largeD_linear_poisson` left out: 60 min), 04:22 to 04:48 UTC on `runR`, a clone of the branch at 87792195, the 81 OK rows keeping their verdicts from the branch runs
 (`record/verdicts_branch_run.json`). Result: `formula_cut` FAIL to OK, the new row `formula_exact` OK (4 of 4 numbers), `ladder_fit` NOT RUN (named, no invocation), the other 27 as before. Merged by `make_record_table.py` (`record/record_table.md`):
 main 5617cb05 as cloned 70 OK, 29 FAIL, 11 NOT RUN (+ the 2 new rows); now **83 OK, 17 FAIL, 12 NOT RUN** of 112 rows. The same table is in `notes/REPRODUCTION.md` (bb26e780).
+
+## Part 8: hp/pinned_raw.sh and export_delta_all.py --verify (t5's step after the record; #1097)
+
+`record/pinned/`: `pinned_raw.log` (raw-pinned = raw worktree at a4f16c63 with 10 overlays from origin/main 24b25944a, 14 s, 2.0 GB; kept in place beside the raw clone until t5 merges),
+`1_verify.log` (`export_delta_all.py ../../raw-pinned --verify` from hp/ of wip/i349-record rebased on main 69460ef6: exit 1, 2537 of 2539 rows equal their sources; the chain_fit backbone is the committed one, 344 states to I603-win2 D 259.8997),
+`2_verify_tiebreak_scratch.log` (the same with `max(..., key=(abs diff, path))` in a scratch copy of hp/: still 2 rows).
+The two rows are delta_fits.csv D 74.0 and 75.0, label only (`states_d6`): committed `T140-win/pilot_d6/...`, rebuilt `T140-win/chain_d6/...`; every diff value equal; the two files are byte-identical (also pilot_d10 and chain_d10).
