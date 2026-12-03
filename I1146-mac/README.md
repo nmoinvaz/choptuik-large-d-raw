@@ -159,3 +159,51 @@ The last argument is the data commit named in the graph's footnote.
 | `live_0303/h19_outer0_mutate.out` | the control: with the shift set inside the band every verdict must read OK or pass |
 | `live_0303/far_shifts_D50000_0303.csv` | D 50000's rows from `release_shifts.py` on the live logs (h13, h15, h17, h19) |
 | `live_0303/run_0303/` | the stop rule and its controls on this input |
+
+## 2026-12-03: is h19's shift at D 50000 the patch's error being removed?
+
+`patch_vs_shift.py` is t5's test of 2026-12-03. The patch is the degree-3 fit in 1/n through D 4628, 5555, 6666 and 8000 whose
+values start each far point's tail. Its error without any step is p_k = |cubic − Q4| / |Q4|, where Q4 is the degree-4
+interpolation through D 4000 and those four (Q5 adds D 3214; |Q4 − Q5| / |Q5| is the spread over that choice, not an
+enclosure). The shift s_k is `release_shifts.py`'s (taken + pending − carried), from `far_shifts.csv` and
+`live_0303/far_shifts_D50000_0303.csv`. d_k is the distance of the held value from the released one (relative), from the tail
+states at D 50000 and from `harmonics_vs_D_k23.csv` of raw `I1161-mac` at D 10000 and 20000. A stage that took no step leaves the
+held value as the released one, so d_k is below 1e-25 there (h19 at all three D, h15 and h17 at D 10000, h17 at D 20000) and
+says nothing about the patch's error.
+
+Criteria, written before the first run (the docstring of `patch_vs_shift.py` has them): check V, that p_k predicts d_k where a
+step moved k ≥ 15 within [0.67, 1.5]; then g_k = |s_k| / e_k per D, with the verdict on its spread over D. V failed on the
+first run (D 50000, h17: p / d = 6.525), so the absolute scale of p_k is not used and g_k's numbers are printed in
+`patch_vs_shift.out` without a verdict. The scale-free R was written after that failure and before it was run:
+R_k(D) = [|s_k(D)| / |s_k(50000)|] / [p_k(D) / p_k(50000)] at D 10000 and 20000, which is 1 for a shift that is the patch's error
+with a gain independent of D. OK when both R lie in [1/3, 3], BAD when either is below 1/10 or above 10, WATCH between. The
+shifts of h19 at D 10000 and 20000 sit at their D's floor (the largest |s| of h19, h21, h23 there, which carry random signs), so
+those R are upper bounds. Controls: `--mutate` sets s_19 at the low D to its R = 1 value and R must read OK at h19; the planted
+run feeds synthetic R = 1 shifts (all OK) and the same with s_19 at the low D cut by 1e-3 (h19 BAD, h15 and h17 OK).
+
+Inputs not in this repository: the hp directory of the main repository's branch `wip/i1161-extrap-start` at `d50f2cfa`
+(`harmonics_vs_D.py`, `moved_flags.py`, used for `H.load`, `H.coeffs`, `cubic`, `rel`), `I1161-mac/harmonics_vs_D_k23.csv` at
+raw `920ffb535`, and the tail states of `I1098-mm5/ladder/D50000/tail` (`h13_M48_ph.npz`, `release_ls_h13`/`h15`/`h17`/`h19`
+`_D50000.0000.npz`) with the sha256 in `tail50000.sha256`. h19's state was copied from mm5 by `hc exec` and matches the hash on
+both sides; it is not in raw's main yet.
+
+```
+export PYTHON=<python with mpmath and numpy>
+bash run_patch_vs_shift.sh <hp dir> <dir with the five .npz> <harmonics_vs_D_k23.csv> > patch_vs_shift.out     # exit 1 while V is BAD
+bash run_patch_vs_shift.sh <hp dir> <dir with the five .npz> <harmonics_vs_D_k23.csv> --mutate > patch_vs_shift_mutate.out   # exit 0 when the control fires
+python3 -I graph/plot_i1146_patch.py patch_vs_shift.csv <hp dir of choptuik-large-d> graph/i1146_patch_vs_shift.svg <data commit> > graph/plot_i1146_patch.out
+```
+
+The normal run exits 1 because V is BAD, by the criteria as written; no threshold was changed. `patch_vs_shift.out` and
+`patch_vs_shift_mutate.out` were reproduced byte for byte by these commands.
+
+| file | what it holds |
+|---|---|
+| `patch_vs_shift.py`, `run_patch_vs_shift.sh` | the test and its runner |
+| `patch_vs_shift.out`, `patch_vs_shift.csv` | the cells (d_k, p_k, spread, |s_k|, at-floor flag), check V, R, the planted run |
+| `patch_vs_shift_mutate.out`, `.csv` | the `--mutate` control |
+| `tail50000.sha256` | hashes of the five tail states the test read |
+| `graph/plot_i1146_patch.py`, `.out`, `i1146_patch_vs_shift.svg` | the shifts against D with the R = 1 line, and R at the two lower D |
+
+The `drop_last` control of the stop rule is uninformative at D 50000 (t5, 2026-12-03): dropping a point there is no corruption.
+`slow` and `planted` remain its controls there.
