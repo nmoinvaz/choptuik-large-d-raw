@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="538" viewBox="0 0 900 538" font-family="system-ui, sans-serif">
 <style>@media (prefers-color-scheme: dark){[fill="#fcfcfb"]{fill:#201f1d}[stroke="#fcfcfb"]{stroke:#201f1d}[fill="#0b0b0b"]{fill:#e8e6e3}[stroke="#0b0b0b"]{stroke:#e8e6e3}[fill="#52514e"]{fill:#a8a49d}[stroke="#52514e"]{stroke:#a8a49d}[fill="#e7e6e2"]{fill:#343230}[stroke="#e7e6e2"]{stroke:#343230}[fill="#c98500"]{fill:#d69a2d}[stroke="#c98500"]{stroke:#d69a2d}[fill="#eb6834"]{fill:#dd5c26}[stroke="#eb6834"]{stroke:#dd5c26}[fill="#eda100"]{fill:#c08800}[stroke="#eda100"]{stroke:#c08800}[fill="#e87ba4"]{fill:#d1678f}[stroke="#e87ba4"]{stroke:#d1678f}[fill="#4a3aa7"]{fill:#7263cf}[stroke="#4a3aa7"]{stroke:#7263cf}[fill="#a6339a"]{fill:#c257b5}[stroke="#a6339a"]{stroke:#c257b5}[fill="#7a7668"]{fill:#948e82}[stroke="#7a7668"]{stroke:#948e82}}</style>
 <rect width="900" height="538" fill="#fcfcfb"/>
-<text x="16.0" y="28.0" font-size="15" fill="#0b0b0b" text-anchor="start" font-weight="bold">Delta shift per harmonic release at the far points; D 50000's h17 has not released</text>
+<text x="16.0" y="28.0" font-size="15" fill="#0b0b0b" text-anchor="start" font-weight="bold">Delta shift per harmonic release at the far points; D 50000's h17 is above rule (b)'s limit</text>
 <text x="96.0" y="58.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">|Delta shift| of each M 48 harmonic release</text>
-<text x="96.0" y="74.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">taken + pending − carried per release; D 50000's h17 is outer 0's own shift, not the stage's final shift.</text>
+<text x="96.0" y="74.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">taken + pending − carried per release; rule (b) limit at h17 is 0.0488 times the stage before.</text>
 <line x1="153.5" y1="104.0" x2="153.5" y2="434.0" stroke="#e7e6e2" stroke-width="1"/>
 <text x="153.5" y="449.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
 <line x1="383.5" y1="104.0" x2="383.5" y2="434.0" stroke="#e7e6e2" stroke-width="1"/>
@@ -47,15 +47,23 @@
 <g><rect x="493.0" y="355.4" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D 20000, h19: +5.853e-30</title></g>
 <g><rect x="608.0" y="355.1" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D 20000, h21: +6.078e-30</title></g>
 <g><rect x="723.0" y="350.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D 20000, h23: -1.029e-29</title></g>
-<polyline points="153.5,122.2 268.5,261.7" fill="none" stroke="#1baf7a" stroke-width="2"/>
+<polyline points="153.5,122.2 268.5,261.7 383.5,284.6" fill="none" stroke="#1baf7a" stroke-width="2"/>
 <g><polygon points="153.5,115.7 160.0,122.2 153.5,128.7 147.0,122.2" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D 50000, h13: -1.157e-17</title></g>
 <g><polygon points="268.5,255.2 275.0,261.7 268.5,268.2 262.0,261.7" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D 50000, h15: -7.510e-25</title></g>
-<circle cx="383.5" cy="287.0" r="5.5" fill="#fcfcfb" stroke="#1baf7a" stroke-width="2.5"/>
-<title>D 50000 h17 outer 0 own shift, predicted -3.760e-26</title>
-<g><polygon points="383.5,278.1 390.0,290.1 377.0,290.1" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D 50000 h17 outer 0 own shift, measured -4.9712e-26</title></g>
+<g><polygon points="383.5,278.1 390.0,284.6 383.5,291.1 377.0,284.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D 50000, h17: -4.971e-26</title></g>
+<line x1="383.5" y1="284.7" x2="383.5" y2="277.0" stroke="#1baf7a" stroke-width="2"/>
+<circle cx="383.5" cy="284.7" r="5.5" fill="#fcfcfb" stroke="#1baf7a" stroke-width="2.5"/>
+<title>D 50000 h17, pre-registered bookkept shift band end -4.900e-26</title>
+<circle cx="383.5" cy="277.0" r="5.5" fill="#fcfcfb" stroke="#1baf7a" stroke-width="2.5"/>
+<title>D 50000 h17, pre-registered bookkept shift band end -1.230e-25</title>
+<g><polygon points="383.5,278.1 390.0,284.6 383.5,291.1 377.0,284.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D 50000, h17: -4.9712e-26</title></g>
+<line x1="371.5" y1="287.2" x2="423.5" y2="287.2" stroke="#0b0b0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<title>stop rule (b) limit at h17, 0.048758 times |D 50000 h15 shift|: 3.6619e-26</title>
+<text x="427.5" y="301.2" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="normal">rule (b) limit 3.66e-26</text>
+<text x="397.5" y="281.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="normal">pre-registered band 4.9e-26 to 1.23e-25</text>
 <circle cx="383.5" cy="284.6" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
-<line x1="390.8" y1="277.8" x2="443.5" y2="228.6" stroke="#0b0b0b" stroke-width="1"/>
-<text x="447.5" y="232.6" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="bold">D 50000 h17, outer 0 only: 4.97e-26 (triangle), prediction 3.76e-26 (ring)</text>
+<line x1="390.6" y1="291.7" x2="443.5" y2="344.6" stroke="#0b0b0b" stroke-width="1"/>
+<text x="447.5" y="348.6" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="bold">D 50000 h17, released: 4.97e-26</text>
 <text x="884.0" y="96.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">D 50000</text>
 <circle cx="829.3" cy="92" r="4.5" fill="#1baf7a"/>
 <text x="813.3" y="96.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">D 20000</text>
@@ -63,8 +71,8 @@
 <text x="742.7" y="96.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">D 10000</text>
 <circle cx="688.0" cy="92" r="4.5" fill="#2a78d6"/>
 <text x="16.0" y="526.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">runs: mm5 (D 20000, D 50000) and dh170 (D 10000); graph drawn on the Mac</text>
-<text x="16.0" y="512.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">far_shifts.csv, release_shifts.py and the live release_ls.jsonl of D 50000, raw I1146-mac 3659dfe1e</text>
+<text x="16.0" y="512.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">far_shifts.csv (D 10000, D 20000), far_shifts_D50000_0203b.csv (D 50000, live logs), release_shifts.py, raw I1146-mac d764d4204</text>
 <text x="16.0" y="496.0" font-size="10" fill="#c98500" text-anchor="start" font-weight="normal">⚠</text>
-<text x="30.0" y="496.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">h17 at D 50000 is outer 0 only; its stage shift is final at release · h19-h23 at D 10000 and 20000 are 1e-29 to 1e-32 and change sign: magnitudes shown</text>
+<text x="30.0" y="496.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">h19-h23 at D 10000 and 20000 are 1e-29 to 1e-32 and change sign: magnitudes shown</text>
 <a href="https://github.com/nmoinvaz/choptuik-large-d"><text x="884" y="526" font-size="10" fill="#52514e" text-anchor="end" text-decoration="underline">github.com/nmoinvaz/choptuik-large-d</text></a>
 </svg>

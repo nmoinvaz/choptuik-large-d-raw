@@ -92,7 +92,7 @@ took 23549 s (an 8107 s Jacobian and 2 products at 7721 s) and its iteration 1 t
 The graph is drawn with `hp/data_graphs.py` of the main repository (commit `b88ef02a`):
 
 ```
-python3 -I graph/plot_i1146_shifts.py far_shifts.csv live_0203b/far_shifts_D50000_0203b.csv <hp dir> graph/i1146_shifts.svg <data commit>
+python3 -I graph/plot_i1146_shifts.py far_shifts.csv live_0203b/far_shifts_D50000_0203b.csv <hp dir> graph/i1146_shifts.svg d764d4204
 ```
 
 The last argument is the data commit named in the graph's footnote. The graph is the version after h17's release; the one at
