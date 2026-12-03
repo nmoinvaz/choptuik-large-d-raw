@@ -1,0 +1,20 @@
+D 50000 |s_17| 4.9712e-26; h17 -> h19 falls: D 10000 5.0365e-05, D 20000 4.1116e-04; rho_pre 4.1116e-04; rule (b) limit at h19 = rho_pre |s_17| = 2.0440e-29
+
+candidate                                         |s_19|    (b)
+A fall of D 10000                              2.504e-30   pass
+A fall of D 20000                              2.044e-29   pass
+B |s_19| of D 20000 x w ratio 2.6438           1.547e-29   pass
+B |s_21| of D 20000 x w ratio 2.6438           1.607e-29   pass
+B |s_23| of D 20000 x w ratio 2.6438           2.720e-29   FAIL
+C |s_19| of D 10000 x w ratio 36.8576          1.866e-30   pass
+C |s_21| of D 10000 x w ratio 36.8576          1.230e-30   pass
+C |s_23| of D 10000 x w ratio 36.8576          5.431e-30   pass
+
+bracket |s_19| 1.23e-30 to 2.72e-29; rule (b) limit 2.0440e-29 is inside it; candidates above the limit: 1 of 8 (A's upper end is the limit by construction)
+rule (a): tail at most hi x rho/(1-rho), rho up to D 50000's own fall 6.619e-02: 1.93e-30 against bar/10 2.10e-26 (10891x margin)
+h19 outer 0 dDelta_full expected = s_19 + carried pending +4.88e-49 = at most 2.72e-29 in size, against --ddelta 1e-25: no step, released at outer 0 (3676x margin); the same as D 10000 and D 20000, whose h19-h23 took 0 steps
+
+h19 outer 0 starts 06:39:56 UTC. Target-step seconds of earlier outers (stage, outer): h15 o0 11907 s, h17 o0 25038 s, h17 o1 11766 s
+  no preconditioner rebuild, as h15 outer 0 and h17 outer 1: ends 09:56 UTC to 09:58 UTC
+  with a rebuild, as h17 outer 0: ends 13:37 UTC
+  which case applies is not established: h15 outer 0 did not rebuild, h17 outer 0 did

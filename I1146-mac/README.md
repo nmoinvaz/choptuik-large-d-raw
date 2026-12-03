@@ -114,10 +114,13 @@ mkdir w && cp live_0203b/run_0203b/*.py live_0203b/run_0203b/run_stop_rule.sh w/
 ```
 
 The last command writes `stop_rule_D*.log`, `control_*_D*.log` and `stop_rule_exits.txt` beside `run_stop_rule.sh`; they equal
-the files in `live_0203b/run_0203b/`. The `h17_outer1.py` output is `h17_outer1.out`.
+the files in `live_0203b/run_0203b/`. The `h17_outer1.py` output is `h17_outer1.out`. The h19 pre-registration is
+`python3 -I live_0203b/h19_prediction.py far_shifts.csv live_0203b/far_shifts_D50000_0203b.csv live_0203b/D50000_live_0203b/rls.log`,
+whose output is `h19_prediction.out`.
 
 | file | what it holds |
 |---|---|
 | `live_0203b/h17_outer1.py`, `.out` | outer 1's dDelta, the stage's move and shift, rule (b) and the time, against the pre-registered prediction |
+| `live_0203b/h19_prediction.py`, `.out` | the pre-registration for h19 at D 50000, run at 07:01 UTC, before h19's first number: candidates for its shift, rule (b)'s limit, the end of outer 0 |
 | `live_0203b/far_shifts_D50000_0203b.csv` | D 50000's rows from `release_shifts.py` on the live logs (h13, h15, h17) |
 | `live_0203b/run_0203b/` | the stop rule and its controls on this input |
