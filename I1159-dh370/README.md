@@ -43,3 +43,20 @@ midpoints) and `math.acos`. Round 2 (`audit_1159_r2.sh`, commit 1aee23f6): `fixe
 Round 2 on dh370 (`R`, `R2` default twice, `RN` Nehalem): R against R2 identical in all four commands; R against RN: `fixed_point.py:275 eig`
 (6 calls) and `fixed_point_M.py:205 eig` (5 calls) are sources; `diag1` (`inv`, `einsum`, `abs`), `d2check` (`abs`) and `chart`
 (`solve`) agree at every record.
+
+## The cause of the divergence that the stand-ins left (2026-12-03)
+
+Mac side: I1159-mac (MS, MW, MT, MT2 runs and `flint_probe_*_mac.txt`), same commands, python-flint 0.9.0, FLINT 3.6.0.
+
+| step | file here | result |
+|---|---|---|
+| all four stand-ins, box | `SA_*`, `SN_*`; Mac `MS_*` | dh370 default == Nehalem at every record; Mac against dh370: 0 sources, 635 downstream; box JSON bit-identical (only timings differ) |
+| whole `LohnerM2.step` and `qr_pivot` logged with exact arb state hashes (`--wrap`, `--dump`) | `W_box.*`, `DB_box.*`; Mac `MW_box.*` | the first step with equal input state and different output state is call 484 (a second at 564) |
+| the repository calls inside step 484 (`--trace`) | `T_box.trace.tsv`, `T2_box.trace.tsv`; Mac `MT*`, `MT2*` | 2305 rows, same structure; `ctx.prec`/`ctx.cap` equal in every row; the first function with equal arguments and a different return value is `LegM.xi` (`certify_M_sys.py:220`), called by `apriori` with a wide ball `T = t0 + [0, h]` |
+| `flint_probe.py` (exact arguments, six precisions) | `flint_probe_dh370.txt` | 133 lines identical on both platforms |
+| `flint_probe.py --wide` | `flint_probe_wide_dh370.txt` | 437 of 1400 cases differ: arc `xi` 426, `sin` 4, `cos` 6, `acb exp` 1; real `exp`, `log`, `atan`, `sqrt`, `pow` of wide balls agree |
+| `flint_probe.py --all` | `flint_probe_all_dh370.txt` | 322 of 6040 cases differ, 16 of 72 functions: `arb` `sin`, `cos`, `sin_cos`, `sin_pi`, `cos_pi`; `acb` `sin`, `cos`, `tan`, `cot`, `sin_pi`, `cos_pi`, `exp_pi_i`, `sinh`, `cosh`, `tanh`, `gamma`; nothing differs for exact balls or radius 1e-30 |
+| `flint_probe.py --exact` (first version) | `flint_probe_exact_dh370.txt` | differs in about half of the blocks of doubles for all five functions at once and in no random block: the probe built its arguments with `10.0 ** x` (libm `pow`) |
+| `flint_probe.py --exact` (fixed, `math.ldexp`) | `flint_probe_exact2_dh370.txt` | 800 blocks of 500 exact arguments (`sin`, `cos`, `exp`, `atan`, `log`; 128, 256, 320, 1024 bits) identical on both platforms |
+
+The proposal for deterministic ball functions, with its measurements and controls, is on the issue (comment 7372414962).
