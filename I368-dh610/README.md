@@ -19,7 +19,7 @@ beta is the distance of the nearest singularity from the real tau axis, in units
 - Spread over fit windows (default 9..khi, 21:35, 21:63) is a spread over fit choices, not an error bar; the M 320 and M 384 values at the same D give
   the truncation's effect.
 
-## Results (2026-12-03, dh610; 24 stored states, M 256 to 384, D 3.04315 to 3.1; `beta_scan.py` at the checkout of wip/old-tasks-5, main 5617cb05)
+## Results (2026-12-03, dh610; the stored states listed in beta_scan.csv (M 256 to 384), D 3.04315 to 3.1; `beta_scan.py` at the checkout of wip/old-tasks-5, main 5617cb05)
 
 Controls: `lowD_spectrum.py --selftest` exit 0 (planted beta recovered to 1e-4 relative or better; its control fires). The D 3.7 reproduction gave beta = 0.1265 at
 the 21:35 window against LOW_D.md's 0.134: 5.6%, inside the 10% bar. Planted runs through the same fit and line code (`logs/controls_plant.log`):
@@ -40,6 +40,6 @@ against LOW_D.md's 0.93 and 1.09.
 |---|---|
 | `beta_scan.py`, `plot_beta.py` | the scan (with `--mutate=shift`, `--plant=closing|flat`) and the graph |
 | `beta_scan.csv` | beta, |F_1|, F_3/F_1, Delta per state and window |
-| `beta_scan_closing.csv`, `beta_scan_flat.csv`, `beta_scan_shift.csv` | the planted and mutated runs |
+| `beta_scan_closing.csv`, `beta_scan_flat.csv`, `beta_scan_mutate.csv` | the planted and mutated runs |
 | `beta_vs_D.svg` | the graph |
 | `logs/` | the table, the controls, the mutation |
