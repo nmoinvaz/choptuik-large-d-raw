@@ -1,0 +1,40 @@
+/home/nathan/Source/choptuik-1107-qd/hp/i1107/qdarr.py:25: RuntimeWarning: overflow encountered in multiply
+  p = a * b
+/home/nathan/Source/choptuik-1107-qd/hp/i1107/qdarr.py:32: RuntimeWarning: overflow encountered in multiply
+  return p, ((ah * bh - p) + ah * bl + al * bh) + al * bl
+/home/nathan/Source/choptuik-1107-qd/hp/i1107/qdarr.py:32: RuntimeWarning: invalid value encountered in subtract
+  return p, ((ah * bh - p) + ah * bl + al * bh) + al * bl
+/home/nathan/Source/choptuik-1107-qd/hp/i1107/qdarr.py:19: RuntimeWarning: invalid value encountered in add
+  s = a + b
+/home/nathan/Source/choptuik-1107-qd/hp/i1107/qdarr.py:19: RuntimeWarning: overflow encountered in add
+  s = a + b
+/home/nathan/Source/choptuik-1107-qd/hp/i1107/qdarr.py:21: RuntimeWarning: invalid value encountered in subtract
+  return s, (a - (s - bb)) + (b - bb)
+/home/nathan/Source/choptuik-1107-qd/hp/i1107/qdarr.py:20: RuntimeWarning: invalid value encountered in subtract
+  bb = s - a
+/home/nathan/Source/choptuik-1107-qd/hp/i1107/qdarr.py:29: RuntimeWarning: overflow encountered in multiply
+  t = _SPLIT * b
+/home/nathan/Source/choptuik-1107-qd/hp/i1107/qdarr.py:30: RuntimeWarning: invalid value encountered in subtract
+  bh = t - (t - b)
+/home/nathan/Source/choptuik-1107-qd/hp/i1107/qdarr.py:148: RuntimeWarning: overflow encountered in multiply
+  s1 = s1 + (a[0] * b[3] + a[1] * b[2] + a[2] * b[1] + a[3] * b[0] + q0 + q3 + q4 + q5)
+/home/nathan/Source/choptuik-1107-qd/hp/i1107/qdarr.py:148: RuntimeWarning: invalid value encountered in add
+  s1 = s1 + (a[0] * b[3] + a[1] * b[2] + a[2] * b[1] + a[3] * b[0] + q0 + q3 + q4 + q5)
+/home/nathan/Source/choptuik-1107-qd/hp/i1107/qdarr.py:148: RuntimeWarning: overflow encountered in add
+  s1 = s1 + (a[0] * b[3] + a[1] * b[2] + a[2] * b[1] + a[3] * b[0] + q0 + q3 + q4 + q5)
+{"start": "/home/nathan/Source/raw-i1107/I1107-dh610/step2/hp16j11/pts/hp_152051_z0.npz", "e": 0.015205060463074982, "n": 65.767578, "kr": null, "Delta_start": "1.791489786105362809499", "code": "d4a6ab20", "mutate": "qdstep", "F_start": NaN, "tail_c": 3.2845238025965563e-160, "canc_c": 1.0216055674314428, "tail_o": 1.8564780183234757e+20, "canc_o": 8.217557550662624, "tail_h": 8.06679733381001e-61, "canc_h": 1.7138383590666375}
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1107-qd/hp/i1107/negn_qd.py", line 582, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/choptuik-1107-qd/hp/i1107/negn_qd.py", line 577, in main
+    {"arith": cmd_arith, "steps": cmd_steps, "solve": cmd_solve, "lift": cmd_lift, "setup": cmd_setup,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     "march": cmd_march}[a.cmd](a)
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/nathan/Source/choptuik-1107-qd/hp/i1107/negn_qd.py", line 334, in cmd_solve
+    z1, nF, hist = Chord(prob, jac, log, tol=a.tol, tau=a.tau, refresh=a.it)(z, e)
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/nathan/Source/choptuik-1107-qd/hp/i1107/negn_qd.py", line 421, in __call__
+    raise ValueError("non-finite residual at the start")
+ValueError: non-finite residual at the start

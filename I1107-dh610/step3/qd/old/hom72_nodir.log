@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1107-qd2/hp/i1107/negn_qd.py", line 797, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/choptuik-1107-qd2/hp/i1107/negn_qd.py", line 792, in main
+    {"arith": cmd_arith, "steps": cmd_steps, "solve": cmd_solve, "lift": cmd_lift, "setup": cmd_setup, "cols": cmd_cols, "chordtest": cmd_chordtest, "homotopy": cmd_homotopy,
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     "march": cmd_march}[a.cmd](a)
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/nathan/Source/choptuik-1107-qd2/hp/i1107/negn_qd.py", line 466, in cmd_homotopy
+    log = logger(os.path.join(a.out, a.tag + ".jsonl")) if not a.dry else (lambda s_: None)
+          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1107-qd2/hp/i1107/negn_march.py", line 89, in logger
+    fh = open(path, "a")
+FileNotFoundError: [Errno 2] No such file or directory: '/home/nathan/Source/raw-i1107/I1107-dh610/step3/qd/hom72/hom72.jsonl'

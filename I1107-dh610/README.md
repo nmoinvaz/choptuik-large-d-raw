@@ -121,3 +121,21 @@ has every exit code with its time, and `real_D16x.json` is #1098's series again.
   series, and the control at the first root.
 - `c4/`: C4, the Jacobian's spectrum at C5's root, and its control.
 - `march/`: the march from C5's root toward e −0.065, run only if every check passes and every control fails.
+- `cols/`: single Jacobian columns at both C5 starts (`negn_qd.py cols`). `*_old` (code 331ab56a, W scaled at x_c):
+  the W columns are non-finite and the others finite. `*_new` (code 5b25f4fb, W scaled at x_m2): all finite.
+- `old/`: the logs of C5's first run (code d4a6ab20). At n −72.3 numpy's SVD of the Jacobian did not converge, because
+  the W columns overflowed; n −55.9 was stopped at 03:34 UTC before its Jacobian ended.
+- `run_qd3.sh` (code `code3.txt`): the rerun with W scaled at x_m2: the column test, C5 at both starts, C5's control,
+  C4 and its control, then the march with C4 at n −72.3 beside it.
+  Its column test passed (all finite). C5 at n −72.3 failed: max|F| 1.8e-3 → 4.8e-6 → 2.2e-7, then no damped step
+  lowered it, with Δ 1.490586, 9.0e-4 above the series (`c5_n72.log`, state `c5b/pts/`). C5 at n −55.9 took four
+  Jacobians from 2.2e-3 to 1.7e-3 and was stopped at 04:43 UTC (`c5_n56.log`).
+- `cols/jstep_n72_*` (code `cols/code_jstep.txt`): ten Jacobian columns at the stalled n −72.3 state with relative
+  steps 1e-8, 1e-9 and 1e-10 (`.npz` holds the columns). The c0 block's error falls 100x for a 10x smaller step, so
+  it is truncation-limited (2.2e-7 at 1e-8); the other blocks' are rounding-limited.
+- `run_a13.sh` (code `code13.txt`, amendment 13), with the c0 block's step at 1e-11 (`--jstep_c0`):
+  - `c5r/`: C5 restarted from the stalled n −72.3 state, every Jacobian kept in `c5r/jac_c5r_n72/`;
+  - `hom72/` was to be its second run; it stopped at once, its folder not made (`old/hom72_nodir.log`), so the
+    line `hom72 exit 1` that `run_a13.sh` writes to `checks.txt` is that attempt's.
+- `run_b13.sh` (code `code13b.txt`): `hom72/`, the homotopy in x_m2 (stages 0.28125, 0.34375, 0.40625, 0.453125)
+  from `neg16j11/fix1_0004`, with the same Jacobian (`hom72.log`).

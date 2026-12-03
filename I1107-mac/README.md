@@ -184,3 +184,7 @@ quad-double, `qdarr.py`, matched at x_m2 = 0.453125) that ran on the Mac. The re
   The first control passed because its diverged steps (tail 1.9e20) gave NaN values, which Python's max drops. At the
   n < 0 states, which are members of the double-double family and not roots of the mixed problem, the steps' tail at
   order 100 is 1.0e-38 and 1.2e-38, from a singularity of their centre solutions near x 0.5.
+- `hdry_n72.txt` and `hdry_n56.txt` (`negn_qd.py homotopy --dry --ks 320`, code 1024c348): the double-double states
+  `neg16j11/fix1_0004` (n −72.3) and `fix320/fix3_0001` (n −55.9) evaluated by the mixed solver at matching points
+  x_m2 = 0.25 to 0.453125, without Newton. At n −72.3 max|F| grows from 1.0e-24 at 0.25 to 1.2e-7 at 0.40625 and
+  1.8e-3 at 0.453125. At n −55.9 it grows from 8.8e-17 (that state's own double-double residual) to 2.2e-3.
