@@ -111,3 +111,12 @@ Pass 1 in the clean venv: **8 OK, 2 FAIL**, as predicted from the dh170 pass; ev
   machine; the README quotes 0.79 to 0.88 x 10^-8 (README line 861), which `check_numbers.py` reads from the committed `hp/data/planted_dinf.log` (7.85e-9 in its T1). The paragraph's other claims reproduce: the limit
   inside the range in all six (range -1.8e-9 to 2.05e-8 about the planted limit), the junk missed in all six (20), exit 1. Not fixed: a refreshed log and the README number go together
   (`check_numbers.py` pins one to the other), and whether the "correction applied above" moves is dh170's open question 2.
+
+## Part 4: Large D, README lines 892 to 1996 (40 rows). Written before the run
+
+Cap 2.5 h for the part (dh170: 67 min) and a row limit of 3600 s instead of 1800 s, because `largeD_linear_poisson` was stopped at 30 min in dh170's pass and the README quotes no time for it.
+Pass 1 only on `run/` (main 5617cb05); fixes, if any, are reruns on `run2` afterwards, as in part 3. Predicted from dh170 (`part4_predicted_dh170.json`): 33 OK, 5 FAIL, 2 NOT RUN.
+- FAIL: `plot_wave_family` (the `raw` argument required; the adapted command was OK, the same cause as `plot_echo` and `plot_solver_limits`), `hier_schur` and `amp_flint_par` (exit 1), `arg_crossing`
+  (exit 1 as quoted, OK adapted), `pert_check3` (worst deviation 2.1e-178 against the README's 10^-180 "in every harmonic through j = 11").
+- NOT RUN: `largeD_linear_poisson` (not finished in 30 min on dh170; given 60 min here), `amp_flint` (named as the legacy basis).
+- The other 33: OK, within about the dh170 times (this machine ran parts 2 and 3 in 0.25 to 0.7 of dh170's time).
