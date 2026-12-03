@@ -1,0 +1,12 @@
+$ cd /home/nathan/Source/choptuik-i349/run && python3 hp/compare/cmp_ecker.py   [threads 2, nice 19, load 10.3, 2026-12-03 01:25:05 UTC]
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-i349/run/hp/compare/cmp_ecker.py", line 20, in <module>
+    for d in sorted([e for e in os.listdir(root) if e.startswith("dim")], key=lambda s: float(s[3:])):
+                                ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'ecc/complete_data/FortranData/'
+$ cd /home/nathan/Source/choptuik-i349/run/hp/compare && python3 cmp_ecker.py   [threads 2, nice 19, load 10.3, 2026-12-03 01:25:06 UTC]
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-i349/run/hp/compare/cmp_ecker.py", line 20, in <module>
+    for d in sorted([e for e in os.listdir(root) if e.startswith("dim")], key=lambda s: float(s[3:])):
+                                ~~~~~~~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'ecc/complete_data/FortranData/'

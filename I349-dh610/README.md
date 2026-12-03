@@ -58,3 +58,18 @@ Predicted verdicts are dh170's for the same rows (`part2_predicted_dh170.json`):
 and `identity_check`, which dh170's table does not list. Rows whose script changed since d7d54ccf (`export_lowD`, `export_dd`, `plot_lowD_limits`, `track_c`) and the rows that
 read the raw clone (`export_delta_all`, `export_delta_all_verify`, `plot_delta`, `plot_echo`, `identity_check`) may differ: a different verdict is reported as a change with its cause if known.
 `formula_all` failed in dh170's pass with a NameError (`pd` undefined in `main()` since 90eeef5c): predicted to fail again unless main changed it.
+
+## Part 2 results (2026-12-03 01:25 to 01:29 UTC, 3.9 min against the 30 min cap; `part2/`, `part2_pass2/`, `part2_merged.md`)
+
+Pass 1 in the clean venv: 13 OK, 10 FAIL, 8 NOT RUN (the deferred rows), 2.4 min. Pass 2 with `choptuik-large-d-967`'s interpreter (d96a09a1, 940 commits behind main, import only): 4 OK, 4 FAIL, 1.5 min (`dd_D5` 80 s,
+246 s on dh170). **Merged: 17 OK, 14 FAIL, 0 NOT RUN.** Every row has the same verdict class as in the dh170 pass of 2026-11-22; none changed. The same 5 rows regenerate a file that differs from the committed one
+(`plot_physics`, `plot_delta`, `plot_lowD_limits`, `plot_lowD_logslope`, `export_delta_all`). `identity_check`, absent from dh170's table, is OK (2 s).
+
+The 14 FAIL rows and why (from each row's log):
+- **Command quoted without its directory or argument (9):** `rational_fit`, `plot_extrapolation`, `data_all` (`FileNotFoundError: scan_down_kc47.jsonl`: they run from `solver/data`), `plot_echo` (`raw` argument required),
+  `gamma_dd` and `modecount_test` (`IndexError`: a path argument), `gamma_m48_gap` and `track_c` (print their usage or description and exit 1), `cmp_ecker` and `lowD_formula` (need the Ecker data clone `ecc/`, which the README
+  does not name; 2 more, so 11 rows in this class).
+- **`formula_all`:** `NameError: name 'pd' is not defined` at `solver/formula_all.py:292` (`main()`): still present on main 5617cb05.
+- **`formula_cut`:** exit 1 on its check (1): 1236 points, largest |model - point| / sigma 521.30 at D 6.25 against the bar 3.5. Its checks (2) and (3) pass.
+- **`export_delta_all_verify`:** exit 1: 2438 of 2458 rows equal their sources, 20 do not (207 rows of `delta_fits.csv` rebuilt). The committed table differs from the rebuilt one.
+- **`gamma_compare`:** the README quotes (1.6 +- 2.2)e-6 for lambda_inf - 2 at 8 powers; the script prints +1.57e-06 +- 2.4e-06.
