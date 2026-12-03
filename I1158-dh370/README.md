@@ -59,7 +59,7 @@ Each problem is the one new line of `check`, `Lohner order: 12, N of N runs reco
 Question: did the run that made `solver/proof/lemmas_M_runs/lemma6a_pilot_M3_B.json` use `LOHNER_ORDER` 24, and does a rerun of its
 command reproduce the file apart from the key? No record gives the order: the file has no key, the documented command
 (`lemma6_jump_M.py --M=3 --pilot=1e-10 --save-B=...`) sets no `LOHNER_ORDER`, and the code default is 24. The rerun does not
-reproduce the file, so the key is not inserted and the stored file is restored (commit 43c8c104).
+reproduce the file, so the key is not inserted and the stored file is restored (commit 43c8c104); t5 then chose to regenerate it (below).
 
 - `pilot_B/`: the command at ba59bd7a (`run_pilot.sh`, `commit.txt`, `exit.txt` 0), default la (flint). `compare_pilot_B.py` against
   the stored B (`lemma6a_pilot_M3_B_stored_4e987d15.json`): same keys but `lohner_order`, same M, xi, steps (389); 364 balls, all
@@ -99,4 +99,30 @@ Before (parent code, no `c1_tol`): `--mutate=nov` at h = 1e-11 exits 3 ("outside
   QR and matrix inverse (and other LAPACK, libm and arb calls) through `la.py`, whose default is flint (`detla.py`).
 - HEAD with `DETLA_LA=numpy` reproduces the stored file bit for bit apart from `sec` (`b7_adjoint_point_la_numpy.json`).
 - Size, stored to HEAD: state radius 9.041e-12 to 9.145e-12 (x1.0115); `chi_rad_rel` 2.398e-8 to 2.287e-8 (x0.9539); all 14 chi balls
-  overlap; midpoints agree to 1e-18 relative; the `y_xiL` text differs. Both enclosures are valid. Nothing was changed there.
+  overlap; midpoints agree to 1e-18 relative; the `y_xiL` text differs. Both enclosures are valid. At the time nothing was changed
+  there; the file was regenerated afterwards (below).
+
+## Regenerations ordered by t5 (branch commits d789872c, aa6375cc, c42f6096)
+
+Both runs use the code of 43c8c104 (a `git archive`, one process, `nice 10`, `OPENBLAS_NUM_THREADS=1`) with python-flint 0.9.0, FLINT 3.6.0.
+
+- `pilot_B_regen/`: the documented pilot command at `LOHNER_ORDER=24` (`run_pilot_regen.sh`; exit 0, 22:47 to 22:51, 267 s against the
+  stored 3014 s). `lemma6a_pilot_M3_B.json` carries `lohner_order: 24` and is the file of commit d789872c; the xi0.2 json and log are
+  kept here only (the stored copies in the repository are unchanged). `H_max` 10.717885911464691, `Gslow_inv_max` 1.1269850954413414,
+  `rho6a` [0.03043281131 +/- 2.43e-13], as `pilot_B/` above.
+- `b7_regen/`: the four documented commands of `proof/B_chain.md` section 11 on the stored `b7_box_point.json`
+  (`run_b7_regen.sh`): `adjoint` (37 s) and `check` (10 min), then the same with `--mutate=transpose` (`adjoint_mutT`, `check_mutT`).
+  All four exit 0. The check passes (worst relative excess 0.00e+00), the transpose mutation is caught (5.56e+00, as in the stored
+  `b7_checks.log`). `b7_adjoint_point.json` is the file of commit aa6375cc: state radius 9.145e-12, `chi_rad_rel` 2.287e-8.
+  `b7_adjoint_point_mutT.json` (state radius 9.145e-12, `chi_rad_rel` 1.490e-8) was not committed: the repository keeps the stored
+  one (9.041e-12, 1.382e-8) and the stored `b7_point.log` and `b7_checks.log`, which therefore describe the older run.
+- `step5-b7/`: `step5_run.py 1 --commit=c42f6096 --only=b7_adjoint_point` (the inventory's new stage-1 step): exit 0 as expected, 37 s,
+  `b7_adjoint_point.json` (kept at the folder's root, as in `solver/proof/`). All 33 JSON leaves equal the committed file's.
+- `mutations_all/`: `mutations_M.py --all` in the checkout at d789872c..c42f6096 (`run_mutall.sh`; exit 0, 23:11 to 23:19,
+  `ALL VERDICTS AS EXPECTED: True`, 21 of 21 rows match). `mutations_M.json` is the file of commit 524b7153;
+  `mutations_M_stored_before.json` is the stored one before. Compared without the `sec` keys, 21 entries, two tails change:
+  `jump_partial_M3` (final state radius 4.62e-07 to 9.07e-08; max radius of B 5.35e-03 to 1.07e-03) and `jump_coords_M3` (the same
+  two numbers, `|H|` entries 2.35e+01 to 2.33e+01, `rho_6a` 8.916e-01 to 8.711e-01). The other differences are times printed in tails
+  (`cover_sign_M3`: `[88 s]` to `[183 s]` and `[94 s]` to `[195 s]`; `fp_m1`'s `start_data`: `(0 s)` to `(1 s)`) and the
+  double-precision diagnostic (b) of `usys_clean` and `usys_label` (M = 3: 3.3e-16 to 3.5e-16; M = 5: 1.2e-15 to 7.5e-16), which
+  `step5_compare.py` masks as machine-dependent.
