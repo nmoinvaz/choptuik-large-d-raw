@@ -6,7 +6,7 @@ and the fast part of its central signal against the coarser runs'.
 
 Reads STAGE1B_DIR/runs/dd_D40_dx{4e-4,2e-4,1e-4,5e-5}.json and _central.npy (ell_vac_dd.py's records). Writes
 STAGE1B_DIR/summary/d40_prediction.csv: the steps d1 = g(2e-4) - g(4e-4), d2 = g(1e-4) - g(2e-4), d3 = g(5e-5) - g(1e-4),
-d2/d3, and the verdict of the written rule (pass: status 0 and 3 <= d2/d3 <= 4.5, that is g(5e-5) in [8315.9, 8342.4]).
+d2/d3, the largest |chi(0)| / A per dx, and the verdict of the written rule (pass: status 0 and 3 <= d2/d3 <= 4.5, that is g(5e-5) in [8315.9, 8342.4]).
 Writes STAGE1B_DIR/summary/d40_fast.csv: per window of 0.25 in t and per dx, the largest |chi(0) - c(t)| / A, where c is
 a cubic fitted by least squares to chi(0) over each sub-window of width 0.03 (the part of chi(0) faster than about 0.03).
 With HP_DIR (holding hp/data_graphs.py) and DATA_COMMIT it draws STAGE1B_DIR/../graphs/d40_fast.svg.
@@ -26,6 +26,8 @@ MUT = "--mutate" in sys.argv
 args = [a for a in sys.argv[2:] if not a.startswith("--")]
 DXS = ("4e-4", "2e-4", "1e-4", "5e-5")
 rec = {dx: json.load(open(os.path.join(st, "runs", f"dd_D40_dx{dx}.json"))) for dx in DXS}
+cen = {dx: np.load(os.path.join(st, "runs", f"dd_D40_dx{dx}_central.npy")) for dx in DXS}  # t, chi(0) / A
+chimax = {dx: float(np.abs(cen[dx][:, 1]).max()) for dx in DXS}
 g = {dx: rec[dx]["g"] for dx in DXS}
 d1, d2 = g["2e-4"] - g["4e-4"], g["1e-4"] - g["2e-4"]
 q = d1 / d2
@@ -40,10 +42,11 @@ out = os.path.join(st, "summary", "d40_prediction" + ("_mutate" if MUT else "") 
 with open(out, "w", newline="") as fh:
     w = csv.writer(fh, lineterminator="\n")
     w.writerow(["D", "g_4e-4", "g_2e-4", "g_1e-4", "g_5e-5", "t_g_5e-5", "status_5e-5", "d1", "d2", "d3", "d1_over_d2",
-                "d2_over_d3", "predicted_g_5e-5", "pass_lo", "pass_hi", "verdict"])
+                "d2_over_d3", "predicted_g_5e-5", "pass_lo", "pass_hi", *(f"max_abs_chi_over_A_{dx}" for dx in DXS),
+                "verdict"])
     w.writerow([rec["5e-5"]["D"], *(f"{g[dx]:.6f}" for dx in DXS), f"{rec['5e-5']['t_g']:.6f}", rec["5e-5"]["status"],
                 f"{d1:.4f}", f"{d2:.4f}", f"{d3:.4f}", f"{q:.4f}", f"{ratio:.5f}", f"{g['1e-4'] + d2 / q:.2f}",
-                f"{lo:.2f}", f"{hi:.2f}", "PASS" if ok else "FAIL"])
+                f"{lo:.2f}", f"{hi:.2f}", *(f"{chimax[dx]:.2f}" for dx in DXS), "PASS" if ok else "FAIL"])
 print(f"d1 {d1:.4f}, d2 {d2:.4f}, d3 {d3:.4f}; d2/d3 {ratio:.5f} (pass 3-4.5; g(5e-5) {g['5e-5']:.4f} against "
       f"[{lo:.2f}, {hi:.2f}]) -> {'PASS' if ok else 'FAIL'}")
 
@@ -60,7 +63,6 @@ def fast(t, x, a, b, w=0.03):
 
 
 bins = np.round(np.arange(0.0, 7.0, 0.25), 2)
-cen = {dx: np.load(os.path.join(st, "runs", f"dd_D40_dx{dx}_central.npy")) for dx in DXS}
 fastv = {dx: [fast(cen[dx][:, 0], cen[dx][:, 1], a, a + 0.25) for a in bins] for dx in DXS}
 if not MUT:
     with open(os.path.join(st, "summary", "d40_fast.csv"), "w", newline="") as fh:
