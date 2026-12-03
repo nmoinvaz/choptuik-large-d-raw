@@ -141,3 +141,13 @@ Cap 20 min for the part (dh170: 2 min), row limit 1800 s; pass 1 in the clean ve
 - `check_numbers_selftest`: dh170 FAIL. Predicted OK now: `python3 check_numbers.py --selftest` printed 2293 of 2293 on this machine five times today (venv-i1050, with a kernel). A change from dh170 if so.
 - `mutation_controls`, `horizon_toy`, `plot_gamma`, `plot_modecount`: OK (the last two regenerate a figure that differs from the committed one).
 - `track_c_fold`, `plot_dropoffs`: FAIL as quoted (subcommand and directory not quoted; adapted OK). `singularity_type`: FAIL (exit 1).
+
+## Part 5 results (2026-12-03 03:15 to 03:22 UTC, 13 s of rows in pass 1 and 72 s in pass 2 against the 20 min cap; `part5/`, `part5_pass2/`, `part5_merged.md`)
+
+Pass 1 in the clean venv: 4 OK, 3 FAIL, 2 NOT RUN (the two `check_numbers` rows deferred for a kernel). Pass 2 with `choptuik-large-d-967`'s interpreter: `check_numbers_selftest` OK (26 s) and `check_numbers` OK (47 s).
+**Merged: 6 OK, 3 FAIL. Two rows changed class since dh170's pass: `check_numbers` and `check_numbers_selftest`, FAIL then and OK now** (2293 of 2293 checks pass; dh170 saw 2260 of 2262 and a failing selftest): main has changed since d7d54ccf.
+- `mutation_controls`, `horizon_toy`, `plot_gamma`, `plot_modecount`: OK, as predicted (the last two regenerate a figure that differs from the committed one, as for dh170).
+- **`singularity_type` FAIL, by design:** `planted` exits 1 because its contaminated plants fail the 10% bar. Its docstring records this from its first run on 2026-11-14 ("the contaminated ones FAIL the 10% bar... validated to 10% only for an isolated
+  singularity"), and the clean plants pass (mu +0.5 and -1.0 to 1e-9). The README's claim (line 2015) is that Dlog Pade "returns an isolated planted square root", which holds; the exit code is the documented non-validation of the contaminated cases.
+- **`plot_dropoffs` FAIL as quoted** (a folder argument not quoted): fixed by e2066b21 (the default is `T76` in the raw clone beside the checkout). **`track_c_fold` FAIL as quoted** (the `run` subcommand not quoted): fixed by e12460b7 (`run` is the default).
+  Rerun on a clean clone of the branch at e12460b7: both OK (`part5_fix/`; `track_c_fold` took 340 s, `plot_dropoffs` regenerates a figure that differs from the committed one by 5 lines). **After the fixes: 8 OK, 1 FAIL.**
