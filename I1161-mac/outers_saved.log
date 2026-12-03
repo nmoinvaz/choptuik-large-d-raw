@@ -1,0 +1,39 @@
+== stored inputs: stages that took a step, their patch error and own shift (M 48) ==
+     D  k |c| (sqrt n)    e_patch   own shift  carried in  G = |s|/(|c| e)
+ 20000 15   5.5517e-09  5.804e-08   2.919e-25   1.239e-38       9.0603e-10
+ 50000 15   5.4209e-09  1.584e-07   7.510e-25   1.968e-37       8.7452e-10
+ 50000 17   3.1271e-10  6.894e-07   4.971e-26   1.993e-25       2.3059e-10
+
+G_15 at D 20000 and D 50000 differ by 3.6% against 20%: OK
+
+== k = 13: step outers do not follow the start error ==
+     D    e_patch  outer-0 shift  outers above B
+ 10000  1.040e-09      1.230e-17               3
+ 20000  1.499e-08      1.184e-17               3
+ 32000  2.853e-08      1.167e-17               3
+ 50000  4.033e-08      1.157e-17               3
+
+== C2, bookkeeping with G in-sample: |own| + |carried in| against B for the stages that stepped ==
+  D 20000 h15: own 2.92e-25 + carried 1.24e-38 = 2.92e-25 -> step (observed: step); own alone step
+  D 50000 h15: own 7.51e-25 + carried 1.97e-37 = 7.51e-25 -> step (observed: step); own alone step
+  D 50000 h17: own 4.97e-26 + carried 1.99e-25 = 2.49e-25 -> step (observed: step); own alone skip
+
+== chain h15 then h17: step or skip with the patch start and the extrapolated start (e = eps, and 3 eps) ==
+     D  k   e patch     e ext        kind   s patch     s ext  patch    ext  ext 3eps
+ 32000 15  1.13e-07  2.53e-08         eps  5.59e-25  1.25e-25   step   step      step
+ 32000 17  5.17e-07  6.89e-07         eps  3.77e-26  5.03e-26   skip   skip      step
+ 50000 15  1.58e-07  2.53e-08 retro error  7.78e-25  1.24e-25   step   step      step
+ 50000 17  6.89e-07  2.83e-06 retro error  4.97e-26  2.04e-25   skip   step      step
+100000 15  2.08e-07  2.53e-08         eps  1.01e-24  1.23e-25   step   step      step
+100000 17  8.73e-07  6.89e-07         eps  6.23e-26  4.92e-26   skip   skip      step
+
+break-even start error B / (G |c|): a stage with nothing carried in and e below it takes no step
+  D 32000: k 15 2.02e-08, k 17 1.37e-06
+  D 50000: k 15 2.04e-08, k 17 1.39e-06
+  D 100000: k 15 2.05e-08, k 17 1.40e-06
+
+step outers and the hours they cost at the same D's measured step-outer seconds (no rebuild forecast):
+     D  patch  ext  ext 3eps  saved (ext)  saved (3eps)  hours saved (ext)   (3eps)
+ 32000      1    1         2            0            -1                0.0    -16.2
+ 50000      1    2         2           -1            -1              -15.9    -15.9
+100000      1    1         2            0            -1           unpriced unpriced
