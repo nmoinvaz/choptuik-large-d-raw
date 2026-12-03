@@ -84,3 +84,26 @@ states (+5.4e-4 jP 11 and +5.2e-4 jP 9 at n −72.3, +1.9e-4 jP 9 at −84.2), a
 At n −61.2 rDF is at its resolution, as at the family state: the residual of 4.0e-24 there comes from the held weak
 coordinates other than Δ. The marches (`pinb`) start from one state each: jP 11 from `pin_0001` (n −61.2), jP 9 from
 `start_0004` (a copy of `fix1_0004`, n −72.3); records `pin16j{11,9}/pinb.csv`, logs `pin16j{11,9}b.log`.
+
+`run_pin3.sh` (code f764382a, τ 4e-6, amendment 6) and its sequels (amendments 7–9). **The pinned states from n −61.2 on
+are roots of the ks-200 truncation only, so their rDF, max|F| and the "visible" point at n −39.76 measured the
+horizon series' truncation and are withdrawn** (amendment 10's discrepancy post):
+- `checks3.csv`: the gates at τ 4e-6 (checkA rDF 5.3e-4 pass, checkB 1.5e-19 fail, n −61.2 1.4e-19).
+- `pin16j11/pinc.csv`: n −52.9 to −39.76; `pin16j11/pine.csv` (`--free_try`, code 9ec8ddfe): the free chord at
+  n −39.76 does not move (1.3e-13), then pin_fail; `pin16j11/frat.csv` (`--free_at`, code 3ce77146): every start at
+  e −0.030 to −0.045 overflows. `pin16j9/pinc.csv`, `pind.csv` (`--pin0`, `run_pin9d.sh`, stopped 01:03): jP 9.
+- `dgap.txt`, `spec_*.txt` (`spec.py`), `nanstart.py`, `nanpin.txt`, `dscan.py`, `dscan2.py`: the starts' diagnostics.
+- `domain.txt` (`domain.py`): starts past e −0.0258 have horizon tails 5e-2 or overflow.
+- `tails_j11.txt`, `tails_j9.txt` (`tails.py`): the tails at the stored states; `ksdep_j11.txt` (`ksdep.py`): max|F|
+  re-evaluated at ks 260 and 320 (7.9e-17 at n −61.2, 1.1e-9 at −46.7, 6.3e-5 at −39.76; the free state at −72.3 keeps
+  2.7e-27).
+
+`free/` (`run_free.sh`, code d66af3bd, amendment 7): stage 2's free solves at n −39.76 (`a`, `b`, `bc`, `c`, `judge2.py`
+exit 1, `free.log`) and `spec2_visible.txt` (`spec2.py`: the full Jacobian's spectrum there).
+
+`fam/` (`run_fam.sh`, amendment 10): NEG_N.md 2.7's family test at ks 320 at jP 11's free state at n −72.3
+(`weakprobe4.py`, `fam_ks320.log`): every member up to ε 1e-3 re-solves to ≤ 5.8e-27, keeps it at ks 380, tails
+≤ 6e-52, Δ moved by ε v_Δ; the strong control is undone. The family is the ODE problem's in double-double.
+
+`fix320/` (`run_fix320.sh`, amendment 11): jP 11's free march continued at ks 320 from its fix1 states (n −84 to −59),
+`fix3.log`, `fix3.jsonl`, then `tails.txt` and `ksdep.txt` (ks 320 and 380) of its points.
