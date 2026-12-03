@@ -1,0 +1,17 @@
+× i1162-build.service - [systemd-run] /usr/bin/bash -lc "cd ~/Source/choptuik-nk16166226/hp && source ~/Source/venv-nk16166226/bin/activate && nice -n 10 ./build.sh > ~/Source/i1162-tailP/build.log 2>&1; echo \"build rc \$?\" >> ~/Source/i1162-tailP/build.log"
+     Loaded: loaded (/run/user/1000/systemd/transient/i1162-build.service; transient)
+  Transient: yes
+    Drop-In: /usr/lib/systemd/user/service.d
+             └─10-timeout-abort.conf
+     Active: failed (Result: oom-kill) since Thu 2026-12-03 13:04:58 PST; 1h 21min ago
+   Duration: 9min 19.320s
+ Invocation: 7d11df2988b64e9e90ed360f50cd7dd2
+    Process: 125918 ExecStart=/usr/bin/bash -lc cd ~/Source/choptuik-nk16166226/hp && source ~/Source/venv-nk16166226/bin/activate && nice -n 10 ./build.sh > ~/Source/i1162-tailP/build.log 2>&1; echo "build rc $?" >> ~/Source/i1162-tailP/build.log (code=killed, signal=TERM)
+   Main PID: 125918 (code=killed, signal=TERM)
+   Mem peak: 27.9G (swap: 6.7G)
+        CPU: 10min 1.504s
+
+Dec 03 12:55:39 dh170-fedora systemd[992]: Started i1162-build.service - [systemd-run] /usr/bin/bash -lc "cd ~/Source/choptuik-nk16166226/hp && source ~/Source/venv-nk16166226/bin/activate && nice -n 10 ./build.sh > ~/Source/i1162-tailP/build.log 2>&1; echo \"build rc \$?\" >> ~/Source/i1162-tailP/build.log".
+Dec 03 13:04:58 dh170-fedora systemd[992]: i1162-build.service: The kernel OOM killer killed some processes in this unit.
+Dec 03 13:04:58 dh170-fedora systemd[992]: i1162-build.service: Failed with result 'oom-kill'.
+Dec 03 13:04:58 dh170-fedora systemd[992]: i1162-build.service: Consumed 10min 1.504s CPU time over 9min 19.321s wall clock time, 27.9G memory peak, 6.7G memory swap peak.
