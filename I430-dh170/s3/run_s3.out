@@ -1,0 +1,15 @@
+commit 51018d4e9848e5c514b40aeb1bd8da43c47d3ffc 2026-12-03 11:24 UTC
+grid-validate exit 0
+PASS: 0 of 12 rows out of tolerance (limit 1e-20, c 1e-15 relative)
+control validate exponent: fired (exit 1)
+grid-planted exit 1
+  with|2/3|0|3: 48 fits, range -2.306e-07 .. 8.533e-08, centre -7.262e-08  (147 s, total 2772 s)
+R: no-term seed 1 against stored T1 differs by 1.16e-09 (tolerance 1e-13): False
+N: no-term null seeds hold the old test [True, True, True]; planted cells hold it [False, False, False, False] (wanted all True, then all False): True
+C1: truth inside the range in 10 of 10 cells: True
+C2: c0 inside [cmin, cmax] in 10 of 10 cells: True
+FAIL: ['R']
+control noterm: fired (exit 1, names C1)
+control seed2: fired (exit 1, names R)
+control exponent: fired (exit 1, names C1)
+finished 2026-12-03 12:19 UTC, validate 0, planted 1, controls bad 0
