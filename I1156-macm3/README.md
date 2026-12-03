@@ -88,3 +88,16 @@ of χ(0) still converges (its largest value grows 1123, 1150, 1164 ×A at dx 2×
 χ(0) appears at dx 5×10⁻⁵ alone: about 36·A at its largest, against at most 1.7×10⁻³·A at the three coarser dx, and it
 is above theirs from the first window (t < 0.25). The truncation reading is withdrawn; the cause of the fast part is
 not known.
+
+## Stage 2: #358's controls and tests on the double-double evolution (`stage2/`)
+
+The gate is posted on #1156 before any stage-2 run. The code is `solver/matter/ell_collapse_dd.py` on
+`wip/i1156-ellcollapse` (96f13780), run as `matter_dd/ell_collapse.py` under #358's `p358_evolve_v4.py` (unchanged).
+
+| path | what |
+|---|---|
+| `stage2/code/i1156_s2_verdict.py` | #358's `p358_verdict.py` with stage 2's tests, jobs and caps; `selftest.log` (PASS at the resolution bar, exit 0), `selftest_mutate_rule.log` (`--mutate=rule`, exit 1) |
+| `stage2/code/s2_checks.sh`, `s2_checks.py` | the gate's code checks P2, L2, T2, A2 and their controls |
+| `stage2/code/smoke.sh`, `smoke2.sh`, `prof.py` | development before the gate: dx 2×10⁻³ evolutions against main, threads, and the timing profile |
+| `stage2/smoke/` | the first version of the module (sha256 83d61588) at dx 2×10⁻³; `smoke.out` |
+| `stage2/smoke2/` | the committed version (sha256 5c5b7b30): selftest, dx 2×10⁻³ at 1 and 4 threads, `prof1.log`, `prof4.log` (m3), `prof_dh170_t1.log`, `prof_dh170_t8.log` (dh170-fedora) |
