@@ -40,6 +40,7 @@ run is on its log's second line. Terms: hp/trackb2/PLAN_STORED.md (step 0) and P
 - m16/: (d)'s pilot, B2 at M 16, D 1000, xi1 0.10. start_M16_D1000.json is stored_start.py --M=16 on the D 1000
   ladder state; pilot16.sh times one evaluation at M 16 (pilot_M16.log: the path's step matrix is singular) and at
   M 8 (pilot_M8.*, 45 s); path_M16.log and path_M16_eta075.log are path_diag.py at M 16 with the path's step eta 0.15
-  and 0.075 (pathdiag16*.sh).
+  and 0.075 (pathdiag16*.sh). pilot_M16_eta075.log (pilot16c.sh) is the M 16 evaluation at eta 0.075: it also stops
+  on a singular step matrix, after 7 min.
 
 The judges' outputs and the graphs are in I1154-mac/verdicts and I1154-mac/graphs.
