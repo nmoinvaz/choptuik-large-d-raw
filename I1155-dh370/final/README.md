@@ -30,8 +30,25 @@ re-stamped (hash and a `hash_note`, commit f3adabe4 of wip/old-tasks-2) and thes
 Controls of the guards: `fixed_point_guards.log` (solver/proof/fixed_point_guards.sh, exit 0, every verdict as expected) and
 `lohner_guard_check.log`.
 
+## start_cover_M2.py on the dh370 rerun box (M = 5)
+
+`run_start_cover_M5.sh` (02:49 to 02:52 UTC): stored rows exit 0 (COVERED), `--rerun` 0, `--selftest` 0, and the six mutations
+widen, edge, centre, cauchy, ray, trunc each exit 1. Logs `start_cover_M5*.log`.
+
 ## Lemma 6b1(5)
 
-`run_6b1_M5.sh`, from the pinned worktree choptuik-oldtasks-1155c at 79fe3026, started 2026-12-03 01:04 UTC; the ray and row 17 are
-done (`lemma6b1_runs_M5_cert/`, `cover_M5_cert_*.log`); the other rows and the check follow. Its data do not record the hash. The first
-attempt, stopped when the review's item 1 changed the file, is in `../aborted_6b1M5_b91479fd/`.
+`run_6b1_M5.sh`, from the pinned worktree choptuik-oldtasks-1155c at 79fe3026 (`fixed_point_M.py` 2db81976f88a795c), 2026-12-03
+01:04 to 06:05 UTC (ray 2436 s, row 17 pilot, rows 0-16 four at a time, the checks). All 366 discs of rows 0-17 certify
+(`cover_M5_cert_row*.log`, 366 lines `ok True`, none `ok False`).
+
+| command | exit |
+|---|---|
+| `check` | 0: LEMMA 6b_1 CHECK: PASS, 366 tiles, 1188 polar rectangles, 957 links (the stored counts) |
+| `check --drop=9,5` | 3 (expected) |
+| `check --mutate=g0` | 3 (expected) |
+| `c1check` | 0: every planted point inside its set |
+| `c1check --mutate=nov` | 3 (expected at h = 1e-18: the planted points equal x^ in doubles, as in I37-macm3) |
+| `mutate --j=0` | 0: the wrong-sign mutation certifies 0 of 38 discs of row 0 |
+
+Its data do not record the hash. The first attempt, stopped when the review's item 1 changed the file, is in
+`../aborted_6b1M5_b91479fd/`.

@@ -24,6 +24,6 @@ themselves: solver/proof/fixed_point_guards.sh and lohner_guard_check.py (lemmas
 | lemma 6a(3) at the stored box, 6a(5) at p^ (input I103) | rho_6a 4.135e-2 and 2.202e-1 (the pre-guard code gives 2.202e-1 here; macm3's I184 run gave 2.121e-1); partial exit 0, coords exit 2, swap exit 0 |
 | lemma 6b1(3), ray and rows 0-11, check | all 183 discs certified, check PASS (183 tiles, 579 polar rectangles, 461 links), c1check exit 0, c1check --mutate=nov exit 0 |
 
-Rerun with the final file after the review of #1155 (hash 2db81976f88a795c): final/README.md. Not rerun here: lemma 6b1(5) (about 20 h of process time; its rerun is in final/ when it ends), the first-order M = 5 runs of A_M.md 6.3, the M = 1 runs of validated_int.py.
+Rerun with the final file after the review of #1155 (hash 2db81976f88a795c): final/README.md. Lemma 6b1(5) was rerun there too (5 h): PASS, the first-order M = 5 runs of A_M.md 6.3, the M = 1 runs of validated_int.py.
 Graphs: diag_margin.svg (the guard's margin against M), rows_radius.svg (box radius along the rows of 6b1(3), stored against rerun);
 drawn by solver/proof/graph_1155.py at choptuik-large-d 34ba84c5.

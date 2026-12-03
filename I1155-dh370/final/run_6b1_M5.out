@@ -1,0 +1,30 @@
+2026-12-03 01:04:23 start ray
+ray exit 0
+2026-12-03 01:44:59 row 17 (pilot)
+row 17 exit 0
+2026-12-03 02:48:58 rows 0-16, four at a time
+row 3 exit 0
+row 1 exit 0
+row 0 exit 0
+row 2 exit 0
+row 5 exit 0
+row 4 exit 0
+row 7 exit 0
+row 6 exit 0
+row 10 exit 0
+row 11 exit 0
+row 8 exit 0
+row 9 exit 0
+row 12 exit 0
+row 13 exit 0
+row 14 exit 0
+row 15 exit 0
+row 16 exit 0
+2026-12-03 05:28:25 rows done
+check exit 0
+check --drop=9,5 exit 3 (3 expected)
+check --mutate=g0 exit 3 (3 expected)
+c1check exit 0
+c1check --mutate=nov exit 3 (3 expected at h = 1e-18: the planted points equal x^ in doubles, I37-macm3)
+mutate --j=0 exit 0 (0 expected)
+2026-12-03 06:05:29 end 6b1(5)
