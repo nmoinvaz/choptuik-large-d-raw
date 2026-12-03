@@ -1,0 +1,12 @@
+| id | README | command (dir) | exit | files | number printed vs quoted | wall | cpu | rss | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| plot_solver_limits | 738 | `hp/plot_solver_limits.py` (hp/) | 2 | all 2 exist | none quoted | 1 s | 0 s | 19 MB | FAIL: exit 2 || adapted `python3 plot_solver_limits.py ../../choptuik-large-d-raw` (hp/): exit 0, none quoted, OK |
+| rv2_noise | 767 | `hp/review/rv2_noise.py` | 0 | none named | rms: 1/1 (7.2×10⁻¹⁸=7.2e-18) | 1 s | 1 s | 42 MB | OK |
+| dd_fits_clean | 778 | `hp/dd_fits_mp.py --clean` | 0 | none named | dropped: 1/1 (25=25) | 268 s | 266 s | 41 MB | OK |
+| dd_fits_10_45 | 800 | `hp/dd_fits_mp.py 10 45 --clean --dmax=60.1` | 0 | none named | 1/D, degree 16: 3/3 (4.1×10⁻¹⁵=4.1e-15, 5.6×10⁻¹³=5.6e-13, 1.64389375=1.64389); 1/D, degree 18: 3/3 (4.1×10⁻¹⁵=4.1e-15, 1.6×10⁻¹²=1.6e-12, 1.64389377=1.64389); 1/(D-2), degree 18: 3/3 (4.0×10⁻¹⁵=4e-15, 3.1×10⁻¹²=3.1e-12, 1.64389377=1.64389); (D-2)^{-1/2}, degree 20: 3/3 (4.0×10⁻¹⁵=4e-15, 1.3×10⁻¹¹=1.3e-11, 1.638=1.63779); D^{-1/2}, degree 20: 3/3 (3.9×10⁻¹⁵=4e-15, 1.4×10⁻¹⁰=1.4e-10, 1.556=1.55601) | 74 s | 73 s | 30 MB | OK |
+| dd_fits_10_375 | 800 | `10 37.5 --clean --dmax=60.1` | 0 | none named | 1/D, degree 16: 1/1 (4.2×10⁻¹¹=4.2e-11); 1/D, degree 18: 1/1 (1.4×10⁻¹⁰=1.4e-10); 1/(D-2), degree 18: 1/1 (7.7×10⁻¹¹=7.7e-11); (D-2)^{-1/2}, degree 20: 1/1 (6.6×10⁻¹⁰=6.6e-10); D^{-1/2}, degree 20: 1/1 (5.3×10⁻⁹=5.3e-9) | 56 s | 56 s | 31 MB | OK |
+| dd_fits_mixed | 823 | `hp/dd_fits_mp.py 10 45 --clean --mixed --dmax=60.1` | 0 | none named | coefficient: 2/2 (3×10⁻⁵=0.0000323, 6×10⁻⁷=6.05e-7); limits: 2/2 (1.643893736=1.64389, 1.643893754=1.64389) | 42 s | 42 s | 30 MB | OK |
+| dd_fits_1e9 | 830 | `hp/dd_fits_mp.py 10 1e9 --clean --dmax=60.1` | 0 | none named | limits: 2/2 (1.643893744=1.64389, 1.643893753=1.64389) | 252 s | 251 s | 41 MB | OK |
+| dinf_budget | 835 | `hp/dinf_budget.py` | 0 | none named | range: 3/3 (1.643893744=1.64389, 1.643893763=1.64389, 1.643893754=1.64389) | 153 s | 152 s | 33 MB | OK |
+| planted_dinf | 856 | `hp/planted_dinf.py` | 1 | all 1 exist | centre: 0/2 MISMATCH (0.79×10⁻⁸<>8.4e-9, 0.88×10⁻⁸<>8.55e-9) | 842 s | 839 s | 34 MB | FAIL: centre: not printed: 0.79×10⁻⁸ (nearest printed 8.4e-9, 0 digits agree); 0.88×10⁻⁸ (nearest printed 8.55e-9, 1 digits agree) |
+| rv2_planted | 863 | `hp/review/rv2_planted.py` | 0 | none named | offset: 1/1 (0.78×10⁻⁸=7.83e-9) | 20 s | 19 s | 52 MB | OK |

@@ -100,3 +100,14 @@ Not fixed, with the cause (the 9 other FAIL rows):
 - **A quoted number (1):** `gamma_compare`: the README's (1.6 +- 2.2)e-6 against the printed +1.57e-6 +- 2.4e-6.
 - **`formula_cut`:** check (1) fails, 1236 points, largest |model - point| / sigma 521.30 at D 6.25 against 3.5. A science decision, not a fix.
 - **`export_delta_all --verify`:** `track_c.py csv` takes 37 s and regenerates `delta_series.csv` cell for cell as committed, so the series is not stale. The failure is the rebuilt table: the raw clone's order-293 chain (`I966-dh370/ks_chain3b`, D 253.76 to 263.60) adds `chain_fit` rows that the committed table (138 rows past D 253, from `I603-win2/chain_nsr`, to 259.899, none from I966) and the series do not have, so its own check finds 19 rows with no series value. Including or excluding those states is a decision about the table.
+
+## Part 3 results (2026-12-03 01:31 to 02:00 UTC, 28.5 min against the 2 h cap; `part3/`, `part3_fix/`)
+
+Pass 1 in the clean venv: **8 OK, 2 FAIL**, as predicted from the dh170 pass; every row has the same verdict class. Wall times against dh170's: `dd_fits_clean` 268 s (335), `dd_fits_1e9` 252 s (344), `dinf_budget` 153 s (214),
+`planted_dinf` 842 s (2382), the others under 80 s.
+- `plot_solver_limits` FAIL as quoted (`exit 2`, the `raw` argument required), fixed by f8364b7f (the default is the raw clone beside the checkout, as `plot_echo` in 1f5f1e60); rerun on a clean clone of the
+  branch at f8364b7f: OK (`part3_fix/`; the regenerated `hp/solver_limits.svg` differs from the committed one by 9 lines, a stale figure). **After the fix: 9 OK, 1 FAIL.**
+- `planted_dinf` FAIL on the README's number only. The six centre offsets print 8.40, 8.41, 9.36, 8.40, 8.55 and 8.44 x 10^-9 (`part3/logs/planted_dinf.log`), the same six numbers as dh170's pass on another
+  machine; the README quotes 0.79 to 0.88 x 10^-8 (README line 861), which `check_numbers.py` reads from the committed `hp/data/planted_dinf.log` (7.85e-9 in its T1). The paragraph's other claims reproduce: the limit
+  inside the range in all six (range -1.8e-9 to 2.05e-8 about the planted limit), the junk missed in all six (20), exit 1. Not fixed: a refreshed log and the README number go together
+  (`check_numbers.py` pins one to the other), and whether the "correction applied above" moves is dh170's open question 2.
