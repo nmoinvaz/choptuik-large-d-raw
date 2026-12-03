@@ -139,3 +139,5 @@ Registered on #1156 before the run (t5's word, 2026-12-03).
 | `stage2/s2a/` (results), `stage2/summary/s2a_arith_or_module.csv` | (a)'s guard and bisection in the float64 mode (`s2a.out`, all exit 0) and `s2a_check.log` (exit 0): **arithmetic**. Rule R reads 1.7919, −0.2820 from double-double's and +0.2476 from #358's float64 |
 | `stage2/s2b/g_D24.0797_dx0.0001*` | (b)'s vacuum guard at D 24.08, dx 1×10⁻⁴ (macbook-air-m3, 3 threads, exit 0) |
 | `stage2/code/s2b_enough.py` | whether a capped (b) job's bracket is enough for the registered reading, written before the jobs end; `s2b/enough_selftest.log` (exit 0), `s2b/enough_selftest_mutate_stop.log` (exit 1) |
+| `stage2/s2b/` (results), `stage2/summary/s2b.csv` | (b)'s two jobs (D 24.08 on dh170-fedora, 24941 s; D 30.07 on macbook-air-m3, 17147 s; both exit 0 and not capped) and `s2b_check.log` (exit 0). Both miss rule R (+0.1440, +0.1372) and pass rule G and their guards. `s2b_enough.py` was not applied, because no job was capped |
+| `stage2/graphs/s2b.svg` | `code/plot_s2b.py`: rule R − Δ against dx at D 24.08 and 30.07, widths 0.5 and 1 |
