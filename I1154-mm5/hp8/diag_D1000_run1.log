@@ -1,0 +1,21 @@
+# hp8_diag.py at 54d83e11, kernel site_m8 (6415a52e), 2026-12-03 05:53 UTC
+step 1: max|F| 1.513e-09
+step 2: max|F| 1.945e-12
+Newton step at this state: |dz| 7.536e-05 (dd), 7.536e-05 (qd); max|dz_dd - dz_qd| / |dz| 8.99e-16; Delta part -1.734247e-06 (dd), -1.734247e-06 (qd); pivots dd 1.9e-11..1.3e+00, qd 1.9e-11..1.3e+00
+  lam 1/1: max|F| 9.376e-09 (from 1.945e-12), ratio 4.82e+03
+  lam 1/2: max|F| 2.343e-09 (from 1.945e-12), ratio 1.20e+03
+  lam 1/4: max|F| 5.853e-10 (from 1.945e-12), ratio 3.01e+02
+  lam 1/8: max|F| 1.457e-10 (from 1.945e-12), ratio 7.49e+01
+  lam 1/16: max|F| 3.583e-11 (from 1.945e-12), ratio 1.84e+01
+  lam 1/32: max|F| 8.346e-12 (from 1.945e-12), ratio 4.29e+00
+  lam 1/64: max|F| 1.920e-12 (from 1.945e-12), ratio 9.87e-01
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/hp8_diag.py", line 91, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/hp8_diag.py", line 73, in main
+    A = np.asarray(J[0]).reshape(n, ld).T[:n, :n] if ld != n else np.asarray(J[0]).reshape(n, n).T
+                                                     ^^^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+exit 1
+2026-12-03 05:54 end

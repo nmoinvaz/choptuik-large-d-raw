@@ -1,0 +1,12 @@
+# hp8_delta.py at 417261e1, kernel site_m8 (6415a52e), 2026-12-03 05:50 UTC, host mac
+hp8_delta: D 4000.0, ladder state release_ls_h23_D4000.0000.npz (M 48, nodes [0.3, 0.4, 0.5, 0.6, 0.7035589258590665], kc 260, ks 4717, kt 36, kfreeze 23, Moebius a 9.995, 583 Taylor steps), Delta_ladder 1.646485794200099300903871150089939408625
+  S0 (bar 1e-20): the stored state's residual on the ladder's system, M 48, double-double: max|F| 9.206e-16 (blocks 1.2e-32 5.5e-30 5.0e-30 3.2e-30 2.2e-30 9.2e-16 2.3e-33); control, flux mutation (must exceed 1e-12): 5.455e-07; 24.4 s
+  start: the state truncated to M 8 (harmonics above 8 dropped, at most 1.17e-05 of a field, p1)
+    start: max|F| 2.421e+00, Delta 1.64648579420009930090387115008994
+    it 1: max|F| 2.421e+00 -> 4.709e-03 (cut 1.9e-03, lam 1), |dz| 1.29e-04, dDelta -1.047e-04, pivots 3.0e-01..7.4e+05, 26.7 s
+    it 2: max|F| 4.709e-03 -> 1.486e-03 (cut 3.2e-01, lam 1), |dz| 1.29e-04, dDelta -3.603e-07, pivots 9.7e-03..7.4e+05, 24.0 s
+  floor (step cut max|F| by less than 10x) after 2 steps: max|F| 1.486e-03; Delta_8^hp 1.646380704751528666330850323028738; est (pending step) -1.36e-07; discretization kc+20 +9.9e-24, ks+200 +9.9e-24, steps halved +9.9e-24; Delta_8^hp/Delta_ladder - 1 = -6.3827e-05
+  Delta_8^B2 1.646380845225820843680253346974496 (b2n_D4000.json): Delta_8^B2/Delta_8^hp - 1 = +8.532e-08
+  wrote /Users/nathan/Source/choptuik-large-d-raw/I1154-mm5/hp8/hp8_D4000.json (175 s)
+exit 0
+2026-12-03 05:53 end

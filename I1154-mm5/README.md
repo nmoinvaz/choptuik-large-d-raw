@@ -32,7 +32,8 @@ run is on its log's second line. Terms: hp/trackb2/PLAN_STORED.md (step 0) and P
 - hp8/: amendment 6 (c), hp's form S at M 8 on the ladder's layout. build8.sh and build8b.sh build hp at aefece8b (main's
   hp) and at 6415a52e (form S with M 8) on mm5 into ~/Source/i1154c/site and site_m8 (build_*_exits.txt);
   bits.sh runs fs_bits.py with both (bits_before/after.{json,log}, bits_compare.txt, bits_sites.txt: kernels and crate
-  versions). cjob.sh runs hp8_delta.py at each D (hp8_D*.{json,log}); its inputs (the ladder states and records of
+  versions). cjob.sh runs hp8_delta.py at each D (hp8_D*.{json,log}); diag.sh runs hp8_diag.py (diag_D*.log; diag_D1000_run1.log
+  stopped at the SVD on the Jacobian's return format, fixed in c1dbb328); its inputs (the ladder states and records of
   I1098-mac-a/ladder_records, and I1088-dh610/rls1000h13q's M 32 state for the bit check) are listed in
   inputs_SHA256SUMS.
 

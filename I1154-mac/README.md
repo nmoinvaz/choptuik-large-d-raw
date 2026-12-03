@@ -28,3 +28,5 @@ criteria are hp/trackb2/PLAN_START.md.
 - verdicts/judge_nested.txt: b2_newton.py --judge --nested over I1154-mm5/nested (amendment 5 (b)).
 - graphs/nested_vs_plain.svg: plot_nested.py at choptuik-large-d a5bea170, the nested solves against step 0's
   plain Newton.
+- verdicts/judge_hp8.txt: hp8_delta.py judge over I1154-mm5/hp8 and the nested records (amendment 6 (c)).
+- graphs/hp8_m8.svg: plot_hp8.py at choptuik-large-d 83e59132, (c)'s M 8 solves and the Jacobian's singular values.
