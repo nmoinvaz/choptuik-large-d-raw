@@ -72,3 +72,5 @@ MF (`bash audit_1159.sh <raw>/I1159-mac MF`, la=flint default, 09:2x–09:26 UTC
 ## Row control and the review fixes (2026-12-03)
 
 MR2 at 8656b9ab: `DETLA_LA_OFF=qr,norms,argsort,inv,solve,matmul STEPS=row bash audit_1159.sh <raw>/I1159-mac MR2`, exit 0 (09:41 UTC); compare with I1159-dh370/RC_*. At 3f185696: `flint_probe.py --tiny > probe_tiny_mac.txt` (exit 0) and the design tables' hash (`design_hash_mac.txt`, 758d0deb283947a8, equal to dh370 and win2).
+
+MF3 at 3f185696 (flint, after the review fixes): box, krawczyk and row 11 exit 0 (to 10:31 UTC).

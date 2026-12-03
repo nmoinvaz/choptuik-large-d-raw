@@ -15,3 +15,5 @@ WF (`bash audit_1159.sh <raw>/I1159-win2 WF`, la=flint default) in its own termi
 ## Row rerun and the review fixes (2026-12-03)
 
 WF row rerun at 8656b9ab (`STEPS=row`, 09:4x UTC, exit 0) with its run folder `WF_runs/` (row_11.json), which the first copy lost. At 3f185696: `probe_tiny_win2.txt` (exit 0) and `design_hash_win2.txt` (758d0deb283947a8).
+
+WF3 at 3f185696 (flint, STEPS=row, after the review fixes): row 11 exit 0 (to 10:30 UTC), with WF3_runs/.
