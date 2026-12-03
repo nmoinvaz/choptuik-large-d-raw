@@ -64,3 +64,7 @@ The first exact probe built its double arguments with a libm pow, which differs 
 ## Row-only stand-in run with the covering arcs through detla (2026-12-03, commit e7785df7)
 
 `STEPS=row STANDIN=...,lemma6_usys_M:UArc.xi,lemma6_usys_M:URay.__init__ bash audit_1159.sh <raw>/I1159-mac MY`. Compared with I1159-dh370/SY_* on #1159.
+
+## Step 3 runs (2026-12-03, commit 8656b9ab)
+
+MF (`bash audit_1159.sh <raw>/I1159-mac MF`, la=flint default, 09:2x–09:26 UTC), ML (`DETLA_LA=numpy`, to 09:30), MO (`DETLA_LA_OFF=cexp STEPS=box row`, to 09:36); every step exits 0 (MO skips krawczyk). Compared with I1159-dh370 F2, N2, O2 on #1159.

@@ -7,3 +7,7 @@ From `solver/proof/` of a fresh clone at 1e609188 (branch wip/1159-detla), 2026-
 `PY=<venv>/Scripts/python.exe bash probes_1159.sh <out> win2` (flint_probe.py plain, --wide, --all, --exact; all exit 0)
 and `STANDIN=numpy.linalg.qr,numpy.argsort,numpy.linalg.eig,math.acos bash audit_1159.sh <out> WS` (08:37–08:42 UTC, run in its own terminal on win2 after hc exec's 60 s limit cut the first attempt; box, krawczyk and row 11 exit 0).
 The Mac's files are in I1159-mac, dh370's in I1159-dh370.
+
+## Step 3 run (2026-12-03 09:21–09:27 UTC, commit 8656b9ab)
+
+WF (`bash audit_1159.sh <raw>/I1159-win2 WF`, la=flint default) in its own terminal on win2; box, krawczyk and row 11 exit 0.
