@@ -1,11 +1,11 @@
-# I1157-win2: the octo-double mode matrix at M 48 and its LU on the D 55 state, its checks and their costs
+# I1157-win2: the octo-double mode matrix at M 48 and its LU on the D 55 state, its checks, their costs and #542's Beyn pre-check
 
 Machine: win2 (Intel Core Ultra 7 265K, 20 cores, Windows; 15 threads at below-normal priority beside #1098's job).
 Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1157
 
 State: `I238-macm3/D55/hp_data_after/modecount_state_D55.0351_M48_kf23.npz` (D 55.0351, M 48, kf 23, L 1153).
-hp: branch `wip/i1157-mode-octo` (the commit is the first line of each log), multishoot 5.3.1, multisolver 0.3.1,
-multidouble 6.4.0.
+hp: branch `wip/i1157-mode-octo` (the commit is the first line of each log), multishoot 5.3.1 (5.3.2 from d8bbaad8),
+multisolver 0.3.1, multidouble 6.4.0.
 
 - `mode_o_check_agree.log`: `hp/mode_o_check.py --only agree` on the release build of multishoot 5.3.1 (agree passes;
   its JSON was lost to a serialization error since fixed). Each octo-double build took 748-987 s, 650-900 s of it on
@@ -28,3 +28,12 @@ multidouble 6.4.0.
 - `cores_released_agree_control.log`, `cores_cols_agree.log`: cores in use every 10 s (`process CPU seconds / 10`)
   during the release build's agree control build (two samplers interleaved, 1.0 core from 04:33 to 04:48 UTC) and
   during the patched build's agree (about 14.7 cores throughout).
+- `bits532_*.log`: the same bit-identity checks after hp's bump to multishoot 5.3.2 (d8bbaad8; 5.3.2 is the release of
+  `perf/column-tasks`): ref 72 of 72 and jets 28 of 28 outputs bit-identical, scaled passes; the jets control
+  (`--mutate=kappa`) differs in 28 of 28 and the scaled control fires.
+- `beyn_o_planted.log`, `beyn_o_planted.json`, `beyn_o_planted_nodes.npz`: `hp/beyn_o_planted.py`, #542's planted
+  pre-check in octo-double. The pencil is S0 = S(1.7) with column 988 replaced by tau y, so its one zero is tau = 0 with
+  residue r e_988, r = -2.275e-4. 67 nodes on |tau - 0.3| = 1 and on |tau - 3| = 1 (34 of each solved, the rest their
+  conjugates), weights matched to the moments at the rounded nodes. max |S^-1 b| over the nodes 3.9e24. The sum's floor
+  is 1.4e-82 of |r| with the octo-double solves, and 6.7e16 of |r| with the double-double solves and 5.9e11 with the
+  trapezoid weights (controls, which fail #542's 1e-12 as they must). 225 s.
