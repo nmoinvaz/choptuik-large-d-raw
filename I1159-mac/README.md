@@ -40,3 +40,7 @@ qr_pivot's raw arguments (`MW_box.dump.tsv`), exit 0. For the dh370 counterpart 
 ## Fifth Mac run (2026-12-03, commit 07e219dc)
 
 `bash audit_1159_t.sh <raw>/I1159-mac MT2 484`: step 484 traced again with ctx.prec and ctx.cap per row (`MT2_*`).
+
+## FLINT probe of wide balls (2026-12-03, commit eda7c04a)
+
+`python3 solver/proof/flint_probe.py --wide > flint_probe_wide_mac.txt`.
