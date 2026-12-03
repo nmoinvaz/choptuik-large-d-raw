@@ -120,3 +120,15 @@ Pass 1 only on `run/` (main 5617cb05); fixes, if any, are reruns on `run2` after
   (exit 1 as quoted, OK adapted), `pert_check3` (worst deviation 2.1e-178 against the README's 10^-180 "in every harmonic through j = 11").
 - NOT RUN: `largeD_linear_poisson` (not finished in 30 min on dh170; given 60 min here), `amp_flint` (named as the legacy basis).
 - The other 33: OK, within about the dh170 times (this machine ran parts 2 and 3 in 0.25 to 0.7 of dh170's time).
+
+## Part 4 results (2026-12-03 02:02 to 03:13 UTC, 70.5 min against the 2.5 h cap; `part4/`, `part4_pass2/`, `part4_merged.md`)
+
+Pass 1 in the clean venv: 29 OK, 4 FAIL, 7 NOT RUN (70 min). Pass 2 with `choptuik-large-d-967`'s interpreter (d96a09a1, 940 commits behind main), 12 s: `largeD_scaling`, `largeD_F`, `largeD_exponent`, `largeD_Fratios` OK, `plot_wave_family` FAIL.
+**Merged: 33 OK, 5 FAIL, 2 NOT RUN, every row in the same class as in the dh170 pass: none changed** (the predicted 33, 5, 2). The two rows that regenerate a file differing from the committed one are the same two.
+
+- **FAIL (5):** `amp_flint_par` and `hier_schur` (exit 1: the README names the script, quotes no invocation, and the bare name prints usage), `arg_crossing` (exit 1, needs the scan directory), `pert_check3`
+  (worst deviation 2.1e-178 against the README's 10^-180 "in every harmonic through j = 11"; 1.3e-180 at j = 1, 2 of 11 harmonics round to 10^-180), and `plot_wave_family` (`raw` argument required).
+  **`plot_wave_family` is fixed** by e6e81b92 (the default is the raw clone beside the checkout); rerun on a clean clone of the branch at e6e81b92 with the existing build: OK (`part4_fix/`).
+- **NOT RUN (2):** `amp_flint` (named as the legacy basis, no invocation or number quoted, the serial reference), and `largeD_linear_poisson`: **not finished in 60 min**, double dh170's limit (it was stopped by pid at 3610 s). It had printed its first two lines by then, and
+  the first, `x 0.5 k 30 ... rel 1.0e-19`, is the README's "splits it into the singulant tower at x = 0.5, k = 30 within 10^-19" (README line 1341); the second, `x 0.5 k 60`, has rel 7.1e-5 and the README quotes no k = 60 value for it. The README quotes no run time.
+- Walls against dh170's, for the OK rows over 20 s: `largeD_expand` 110 s (584), `harm_pred` 164 s (643), `struct_eqs` 141 s (376), `struct_symmetry` 39 s (227).
