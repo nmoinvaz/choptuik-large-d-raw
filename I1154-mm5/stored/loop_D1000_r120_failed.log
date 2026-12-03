@@ -1,0 +1,24 @@
+2026-12-03 01:38 start
+loop_mono.py at 6573a361: --start=/Users/nathan/Source/choptuik-large-d-raw/I1154-mm5/stored/start_M8_D1000.json --ra=4.4 --s=3.3325,4.5731 --out=/Users/nathan/Source/choptuik-large-d-raw/I1154-mm5/stored/loop_D1000.json
+D 1000: ray to x_a [2.48692 +/- 1.48e-6] + [3.72194 +/- 1.02e-6]j (|x| 4.4763), 49 Newton, unconverged None; s 3.3325,4.5731 at distance 1.200
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/loop_mono.py", line 162, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/loop_mono.py", line 157, in main
+    out = run_free(o) if o.get("model") == "free" else run_real(o)
+                                                       ~~~~~~~~^^^
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/loop_mono.py", line 123, in run_real
+    out[name] = loop(model, x, y, c, nseg, k, tol)
+                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/loop_mono.py", line 61, in loop
+    y = step(model, x, y, xb, k, tol, stats)
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/loop_mono.py", line 49, in step
+    yb, _, _ = PA.ho_step(model, xa, y, xb, k, tol, stats, ypred=yp, Ta=Ta)
+               ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/path.py", line 312, in ho_step
+    x = matmid(J).solve(acb_mat(len(g), 1, [mid(-v) for v in g]))
+  File "flint/types/acb_mat.pyx", line 451, in flint.types.acb_mat.acb_mat.solve
+ZeroDivisionError: singular matrix in solve()
+exit 1
+2026-12-03 01:39 end

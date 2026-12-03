@@ -1,0 +1,36 @@
+2026-12-03 00:32 start
+b2_newton.py at a74f2e84: --start=/Users/nathan/Source/choptuik-large-d-raw/I1154-mm5/stored/start_M8_D4000.json --xi1=0.10 --pilot --out=/Users/nathan/Source/choptuik-large-d-raw/I1154-mm5/stored/b2n_pilot_D4000.json
+A: D 4000, xi1 0.10, plain Newton, cap 1 evaluations and 14400 s CPU
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/b2_newton.py", line 162, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/b2_newton.py", line 158, in main
+    run(o)
+    ~~~^^^
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/b2_newton.py", line 87, in run
+    A, Xa = solve(D, o["xi1"], X0, X0, Dlad, maxeval, float(o.get("cap", "14400")), bits, "A")
+            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/b2_newton.py", line 56, in solve
+    G0, JG0, st0 = lv.ev(y)
+                   ~~~~~^^^
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/t2_xi.py", line 41, in ev
+    return super().ev(y)
+           ~~~~~~~~~~^^^
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/t2_levels.py", line 88, in ev
+    F, J, st = self.pb.evaluate(self.X_of(y))
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/t2_core.py", line 138, in evaluate
+    y, st, ex = PA.run(model, self.x0, self.phi0, sign=1, rc=self.rc, k=self.k, eta=self.eta, K0=K0,
+                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       tangent=(C_t, mk))
+                       ^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/path.py", line 378, in run
+    y_new, (wn, wd), _ = ho_step(model, xa, y, xb, k, tol, stats, ypred=yp)
+                         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-i1154/hp/trackb2/path.py", line 312, in ho_step
+    x = matmid(J).solve(acb_mat(len(g), 1, [mid(-v) for v in g]))
+  File "flint/types/acb_mat.pyx", line 451, in flint.types.acb_mat.acb_mat.solve
+ZeroDivisionError: singular matrix in solve()
+exit 1
+2026-12-03 00:39 end

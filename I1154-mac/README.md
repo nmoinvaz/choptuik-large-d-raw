@@ -7,3 +7,15 @@ criteria are hp/trackb2/PLAN_START.md.
 
 - gate1/: gate1_eps.py's log and JSON.
 - gate2/: t2b_probe.py at D 1000, 282 bits, xi1 0.10, 0.125, 0.15 and 0.175 (logs and JSON).
+- stored_diag/: step 0's pilot stop, taken apart on this Mac (branch wip/i1154-xi, hp/trackb2/path_diag.py,
+  path_tp.py and tp_check.py; terms hp/trackb2/PLAN_STORED.md amendment 1). diag_D4000.log is the real path at
+  D 4000 from the stored start with path.run's start, stopped by hand after three unconverged steps; diag_D1000_real.log
+  the same at D 1000, which converges; diag_D4000_star.log the manufactured X* at D 4000 (stopped by hand after three
+  converged steps). trace*.log take the first step apart (eta 0.15 and 0.10; trace2 adds the Taylor-series start).
+  tp_smoke_D4000.* is a development run of path_tp at D 4000 (its control row was not run); the registered check is
+  in I1154-mm5/stored.
+- verdicts/: the judges run on this Mac over I1154-mm5's records: b2_newton.py --judge (step 0), loop_mono.py
+  --judge (the monodromy check) and xi_move.py --judge ((1) at X*).
+- graphs/: stored_newton.svg (hp/trackb2/plot_stored.py: step 0's max|G| and Delta_8 drift) and xi_plane.svg
+  (plot_xi_plane.py: B2's paths in the xi plane, the singular point s and where each loop stopped), drawn on this Mac
+  from I1154-mm5/stored at choptuik-large-d 2a6438e7.
