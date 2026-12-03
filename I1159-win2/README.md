@@ -5,5 +5,5 @@ Machine: win2 (desktop-pc, Windows 11, Intel Core Ultra 7 265K), Git Bash, pytho
 
 From `solver/proof/` of a fresh clone at 1e609188 (branch wip/1159-detla), 2026-12-03, run by t5 over hc:
 `PY=<venv>/Scripts/python.exe bash probes_1159.sh <out> win2` (flint_probe.py plain, --wide, --all, --exact; all exit 0)
-and `STANDIN=numpy.linalg.qr,numpy.argsort,numpy.linalg.eig,math.acos bash audit_1159.sh <out> WS` (added when it ends).
+and `STANDIN=numpy.linalg.qr,numpy.argsort,numpy.linalg.eig,math.acos bash audit_1159.sh <out> WS` (08:37–08:42 UTC, run in its own terminal on win2 after hc exec's 60 s limit cut the first attempt; box, krawczyk and row 11 exit 0).
 The Mac's files are in I1159-mac, dh370's in I1159-dh370.
