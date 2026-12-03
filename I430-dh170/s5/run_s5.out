@@ -1,0 +1,18 @@
+commit 2ca4d73bf86de25ac92965578946495e29037e6d 2026-12-03 13:34 UTC
+gamma_validate exit 0
+q 2/3 lo 24 k 6: c differs 2.8e-08 SE, SE relatively 5.6e-09  ok
+q 2/3 lo 16 k 4: c differs 1.1e-11 SE, SE relatively 5.6e-12  ok
+PASS: 0 of 6 rows out of tolerance (c within 0.001 SE of the 60-digit solve, SE within 0.001 relatively)
+control exponent (gamma-validate): fired (exit 1, matches rows out of tolerance)
+gamma_planted exit 0
+q 2/3 cell lo 30 k 8 (informative: mean z -0.17, rms z 1.04; SE_res on the null 7.72e-05): G1 True G2 True G3 True (c0 >= 5 SE: ['1e-3']) G3b True
+q 2/3: informative cells [(30, 8)] of 20; others are truncation-limited (mean z / rms z): (16, 4): +34.8/34.8, (16, 5): +33.4/33.4, (16, 6): +32.4/32.4, (16, 7): +30.5/30.5, (16, 8): +18.9/18.9, (20, 4): +36.1/36.1, (20, 5): +34.2/34.2, (20, 6): +32.5/32.5, (20, 7): +27.9/27.9, (20, 8): +21.6/21.6, (24, 4): +39.0/39.0, (24, 5): +36.5/36.5, (24, 6): +33.4/33.4, (24, 7): +28.2/28.2, (24, 8): +8.9/9.0, (30, 4): +43.0/43.0, (30, 5): +40.6/40.6, (30, 6): +37.2/37.2, (30, 7): +9.8/10.0
+PASS: every graded criterion holds
+control null (gamma-planted): fired (exit 1, matches G1)
+control det (gamma-planted): fired (exit 1, matches G3)
+control exponent (gamma-planted): fired (exit 1, matches G2)
+gamma_real exit 0
+q 2/3 lo 30 k 7  : lam_inf-2 no term +5.47e-06 +- 5.4e-07, with -4.04e-05 +- 3.6e-05; c free +5.41e-03 +- 1.1e-04; fixed +2.02e-04 +- 5.1e-06 (z +39.6); dgamma(1000) -1.5e-07
+q 2/3 lo 30 k 8 *: lam_inf-2 no term +1.57e-06 +- 2.4e-06, with -1.33e-05 +- 2.2e-04; c free +1.92e-03 +- 3.9e-05; fixed +6.04e-05 +- 2.1e-06 (z +28.8); dgamma(1000) -4.0e-08
+* informative cell (planted null: mean z and rms z of the fixed fit's coefficient within bounds)
+finished 2026-12-03 13:34 UTC, planted 0, real 0, controls bad 0
