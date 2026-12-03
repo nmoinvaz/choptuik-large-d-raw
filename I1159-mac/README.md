@@ -56,3 +56,7 @@ qr_pivot's raw arguments (`MW_box.dump.tsv`), exit 0. For the dh370 counterpart 
 ## FLINT probe of exact arguments, rerun (2026-12-03, commit 481e2ab8)
 
 The first exact probe built its double arguments with a libm pow, which differs between platforms; this rerun builds them with ldexp. `flint_probe_exact2_mac.txt`.
+
+## End-to-end stand-in run (2026-12-03 08:4x–08:54 UTC, commit 3f00dcca)
+
+`STANDIN=numpy.linalg.qr,numpy.argsort,numpy.linalg.eig,math.acos,certify_M_sys:LegM.xi,certify_M_sys:LegM.__init__ bash audit_1159.sh <raw>/I1159-mac MX`: LegM.xi and LegM.__init__ through detla.cexp; box, krawczyk and row 11 exit 0. Compared with I1159-dh370/SX_* on #1159.
