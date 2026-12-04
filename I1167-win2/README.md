@@ -44,3 +44,5 @@ Part 4 (la.py's double-double path on multidouble 6.7.0, PR https://github.com/n
 fit_audit sweep of the other 241 fit scripts (t5's order of 4 Dec 2026, #1167): `fitaudit/` (README first).
 
 the fits of css_fit, near_amp and pade_twin_peak on la's double-double path, and the five failing self-checks (t5's order of 4 Dec 2026, #1167): `fits/` (README first).
+
+hp/stall_margin.py's selftest made deterministic and its bar set by a rule (t5's order of 4 Dec 2026, #1167): `stall/` (README first).

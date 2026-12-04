@@ -1,0 +1,11 @@
+the selftest's own realization, kappa 0.3, relative errors: {'sigma': '5.64e-11', 'c': '2.60e-13', 'F0': '3.81e-07', 'kappa': '3.81e-07', 'theta': '2.14e-06'} (the bar is 1e-6)
+kappa 0.3: over 60 realizations, max relative error: sigma 5.4e-10, c 6.9e-12, F0 1.2e-06, kappa 1.2e-06, theta 7.0e-06; theta above 1e-6 in 78%, F0 in 7%
+kappa 2.5: over 60 realizations, max relative error: sigma 5.9e-10, c 6.3e-13, F0 1.2e-07, kappa 1.2e-07, theta 2.7e-08; theta above 1e-6 in 0%, F0 in 0%
+--mutate=half_curv: selftest FAIL (fires); the smallest deviation it causes: see the lines 5
+    kappa 0.3: c 0.5 (planted 1): FIRE
+    kappa 0.3: kappa 0.15 (planted 0.3): FIRE
+    kappa 0.3: theta 0.15 (planted 0.15): FIRE
+--mutate=no_proj: selftest FAIL (fires); the smallest deviation it causes: see the lines 5
+    kappa 0.3: F0 0.00360555 (planted 3e-13): FIRE
+    kappa 0.3: kappa 3.60555e+09 (planted 0.3): FIRE
+    kappa 0.3: theta 0.15 (planted 0.15): FIRE

@@ -1,0 +1,96 @@
+##[group]Run cat > "$RUNNER_TEMP/stall_run.py" <<'PY'
+^[[36;1mcat > "$RUNNER_TEMP/stall_run.py" <<'PY'^[[0m
+^[[36;1mimport os, runpy, sys, types^[[0m
+^[[36;1msys.path[:0] = [os.path.abspath("hp/python"), os.path.abspath("hp")]^[[0m
+^[[36;1mstub = types.ModuleType("hpkernel._hpkernel")^[[0m
+^[[36;1mstub.Solver = object^[[0m
+^[[36;1msys.modules["hpkernel._hpkernel"] = stub^[[0m
+^[[36;1msys.argv = ["stall_margin.py"] + sys.argv[1:]^[[0m
+^[[36;1mrunpy.run_path("hp/stall_margin.py", run_name="__main__")^[[0m
+^[[36;1mPY^[[0m
+^[[36;1mpython "$RUNNER_TEMP/stall_run.py" --selftest --controls^[[0m
+^[[36;1mpython "$RUNNER_TEMP/stall_run.py" --noise 60^[[0m
+^[[36;1mif python "$RUNNER_TEMP/stall_run.py" --noise 60 --eta 1e-19; then echo "the rule did not fire at eta 1e-19"; exit 1; fi^[[0m
+shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  ONLY: m1_c1,ci_cover_ray,ci_cover_row11,ci_structure_M5,ci_structure_M5_chart,ci_plan_M5,ci_la_dd
+  STAGES: 1,4
+  pythonLocation: /Users/runner/hostedtoolcache/Python/3.14.10/arm64
+  PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.14.10/arm64/lib/pkgconfig
+  Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.14.10/arm64
+  Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.14.10/arm64
+  Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.14.10/arm64
+  CARGO_HOME: /Users/runner/.cargo
+  CARGO_INCREMENTAL: 0
+  CARGO_TERM_COLOR: always
+  LA_REQUIRE_DD: 1
+##[endgroup]
+  kappa 0.3: sigma 1e-06 (planted 1e-06): PASS
+  kappa 0.3: c 1 (planted 1): PASS
+  kappa 0.3: F0 3e-13 (planted 3e-13): PASS
+  kappa 0.3: kappa 0.3 (planted 0.3): PASS
+  kappa 0.3: theta 0.15 (planted 0.15): PASS
+  kappa 0.3: sigma_max 3 (planted 3): PASS
+  kappa 0.3: floor 1.58e-29 (c eta^2 / 2 sigma^2 = 5.00e-29): PASS
+  kappa 2.5: sigma 1e-06 (planted 1e-06): PASS
+  kappa 2.5: c 1 (planted 1): PASS
+  kappa 2.5: F0 2.5e-12 (planted 2.5e-12): PASS
+  kappa 2.5: kappa 2.5 (planted 2.5): PASS
+  kappa 2.5: theta 1.25 (planted 1.25): PASS
+  kappa 2.5: sigma_max 3 (planted 3): PASS
+  kappa 2.5: floor 1.58e-29 (c eta^2 / 2 sigma^2 = 5.00e-29): PASS
+  kappa 0.3: sigma 1e-06 (planted 1e-06): PASS
+  kappa 0.3: c 0.5 (planted 1): FIRE
+  kappa 0.3: F0 3e-13 (planted 3e-13): PASS
+  kappa 0.3: kappa 0.15 (planted 0.3): FIRE
+  kappa 0.3: theta 0.15 (planted 0.15): PASS
+  kappa 0.3: sigma_max 3 (planted 3): PASS
+  kappa 0.3: floor 7.88e-30 (c eta^2 / 2 sigma^2 = 5.00e-29): PASS
+  kappa 2.5: sigma 1e-06 (planted 1e-06): PASS
+  kappa 2.5: c 0.5 (planted 1): FIRE
+  kappa 2.5: F0 2.5e-12 (planted 2.5e-12): PASS
+  kappa 2.5: kappa 1.25 (planted 2.5): FIRE
+  kappa 2.5: theta 1.25 (planted 1.25): PASS
+  kappa 2.5: sigma_max 3 (planted 3): PASS
+  kappa 2.5: floor 7.88e-30 (c eta^2 / 2 sigma^2 = 5.00e-29): PASS
+  kappa 0.3: sigma 1e-06 (planted 1e-06): PASS
+  kappa 0.3: c 1 (planted 1): PASS
+  kappa 0.3: F0 0.00360555 (planted 3e-13): FIRE
+  kappa 0.3: kappa 3.60555e+09 (planted 0.3): FIRE
+  kappa 0.3: theta 0.15 (planted 0.15): PASS
+  kappa 0.3: sigma_max 3 (planted 3): PASS
+  kappa 0.3: floor 1.58e-29 (c eta^2 / 2 sigma^2 = 5.00e-29): PASS
+  kappa 2.5: sigma 1e-06 (planted 1e-06): PASS
+  kappa 2.5: c 1 (planted 1): PASS
+  kappa 2.5: F0 0.00360555 (planted 2.5e-12): FIRE
+  kappa 2.5: kappa 3.60555e+09 (planted 2.5): FIRE
+  kappa 2.5: theta 1.25 (planted 1.25): PASS
+  kappa 2.5: sigma_max 3 (planted 3): PASS
+  kappa 2.5: floor 1.58e-29 (c eta^2 / 2 sigma^2 = 5.00e-29): PASS
+controls: clean selftest PASS; half_curv fires; no_proj fires
+kappa 0.3, eta 1e-20, 60 realizations: relative error median / 95th percentile / maximum
+  sigma  2.66e-11 / 1.86e-10 / 2.32e-10
+  c      1.49e-13 / 4.65e-13 / 3.53e-12
+  F0     2.53e-07 / 6.44e-07 / 7.64e-07
+  kappa  2.53e-07 / 6.44e-07 / 7.64e-07
+  theta  1.41e-06 / 3.74e-06 / 4.27e-06
+kappa 2.5, eta 1e-20, 60 realizations: relative error median / 95th percentile / maximum
+  sigma  2.66e-11 / 1.86e-10 / 2.32e-10
+  c      1.61e-13 / 5.22e-13 / 8.57e-13
+  F0     2.80e-08 / 6.97e-08 / 1.21e-07
+  kappa  2.80e-08 / 6.98e-08 / 1.21e-07
+  theta  5.42e-09 / 1.42e-08 / 2.18e-08
+largest 95th percentile 3.74e-06; the bar of the rule, 10 x that: 3.7e-05; BAR = 4e-05: at least that (OK)
+kappa 0.3, eta 1e-19, 60 realizations: relative error median / 95th percentile / maximum
+  sigma  2.66e-11 / 1.86e-10 / 2.32e-10
+  c      2.27e-13 / 6.48e-13 / 8.10e-13
+  F0     2.55e-07 / 9.93e-07 / 1.22e-06
+  kappa  2.55e-07 / 9.93e-07 / 1.22e-06
+  theta  2.53e-06 / 6.66e-06 / 9.90e-06
+kappa 2.5, eta 1e-19, 60 realizations: relative error median / 95th percentile / maximum
+  sigma  2.66e-11 / 1.86e-10 / 2.32e-10
+  c      2.14e-13 / 6.59e-13 / 6.77e-12
+  F0     3.25e-08 / 1.16e-07 / 1.57e-07
+  kappa  3.24e-08 / 1.16e-07 / 1.57e-07
+  theta  2.55e-08 / 5.69e-08 / 8.08e-08
+largest 95th percentile 6.66e-06; the bar of the rule, 10 x that: 6.7e-05; BAR = 4e-05: BELOW THE RULE
