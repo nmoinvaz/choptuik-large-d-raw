@@ -1,0 +1,571 @@
+{
+ "hp/bench_variants.py": {
+  "first": "Benchmark of the Newton variants of the double-double solver over the whole range of D (notes/LARGE_D_MIXED.md",
+  "usage": [
+   "python bench_variants.py [--states=3.7,8.25,16.76,20,30,40,45,50,55,60] [--variants=dd,f64,f64h,f64g,f64hg]",
+   "python bench_variants.py --report [--out=...]          (table from the records)"
+  ]
+ },
+ "hp/chain_dM.py": {
+  "first": "The chain's truncation in tau (#636): a chain state at M = 32, resampled to M = 48 and its pinned system solved",
+  "usage": [
+   "cd hp && python3 chain_dM.py run RAW OUTDIR STATE [STATE ...] [--Mhi=48] [--threads=4] [--it=16] [--tol=1e-30]",
+   "cd hp && python3 chain_dM.py planted RAW OUTDIR [--threads=4] [--only=NAME,...] [--mutate=D|held] [--records=JSONL]"
+  ]
+ },
+ "hp/chain_front.py": {
+  "first": "The chain's front for the figures of the large-D chain (#659): the chain_fit row of data/delta_all.csv they are drawn",
+  "usage": [
+   "cd hp && python3 chain_front.py [top|fits]       prints D and the state"
+  ]
+ },
+ "hp/compare/cmp_ecker.py": {
+  "first": "Ecker et al. (CriticalSpacetimeCrystal repo, FortranData/dimX/{256,512}/Delta.out and DeltaList.dat) against our",
+  "usage": [
+   "python3 cmp_ecker.py ecc"
+  ]
+ },
+ "hp/compare/dd_D5.py": {
+  "first": "Independent double-double solve at D = 5, seeded from the f64 kc 47 (RK x2) solution, at tau resolutions M = 32, 48, 64,",
+  "usage": [
+   "python3 dd_D5.py [seedfile] [kc_of_seed]"
+  ]
+ },
+ "hp/compare_gamma_published.py": {
+  "first": "The published gamma and Delta below D = 14 that the 2025 review cites, against ours, in",
+  "usage": [
+   "cd hp && python3 compare_gamma_published.py                # writes the CSV",
+   "cd hp && python3 compare_gamma_published.py --verify DIR   # every quote against the papers' arXiv sources"
+  ]
+ },
+ "hp/compare_published.py": {
+  "first": "Every published value of Delta (data/published_delta.csv, and the rigorous enclosures with more digits than a float",
+  "usage": [
+   "cd hp && python3 compare_published.py"
+  ]
+ },
+ "hp/dd_fits_mp.py": {
+  "first": "Large-D model fits on the double-double values, done in mpmath so the fit itself adds no f64 rounding.",
+  "usage": [
+   "python3 dd_fits_mp.py [Dmin] [Dmax_fit] [--clean] [--pred=D1,D2,...] [--mixed] [--scan=DIR] [--dmax=D]"
+  ]
+ },
+ "hp/dd_parts.py": {
+  "first": "Stored parts of a Delta, read as the doubles they name (#1165, notes/DD_PARTS.md).",
+  "usage": [
+   "python3 dd_parts.py check [--mutate=text|source] [--root=DIR]    exit 1 on any failure",
+   "python3 dd_parts.py audit [RAW]                                  every site of #1165, what it reads, the size of the text reading"
+  ]
+ },
+ "hp/dinf_budget.py": {
+  "first": "Error budget for Delta_inf: how the large-D limit of the double-double points moves with the fit choices.",
+  "usage": [
+   "python3 dinf_budget.py            (about 3-6 minutes; nothing is written)"
+  ]
+ },
+ "hp/export_dd.py": {
+  "first": "Collect the double-double points from the continuation runs into hp/data/delta_dd.csv.",
+  "usage": [
+   "python3 export_dd.py [scan_dir] [--allow_drop] [--raw ROOT]"
+  ]
+ },
+ "hp/export_delta_all.py": {
+  "first": "Every computed value of Delta in one table, hp/data/delta_all.csv, one row per D from the low-D runs to the large-D",
+  "usage": [
+   "cd hp && python3 export_delta_all.py RAWDIR [--verify] [--mutate=dd|qd|pinned|pinned_qd|gap|neighbours|cross",
+   "cd hp && python3 export_delta_all.py RAWDIR --interp_check [--mutate=interp]"
+  ]
+ },
+ "hp/export_lowD.py": {
+  "first": "Collect every double-double point below D = 8.25 (the low-D runs, cloud and local) into hp/data/delta_dd_lowD.csv, one",
+  "usage": [
+   "cd hp && python3 export_lowD.py [--raw ROOT]",
+   "cd hp && python3 export_lowD.py [--raw ROOT] --verify [--mutate=tau_gamma|signchanges]"
+  ]
+ },
+ "hp/export_pinned_qd.py": {
+  "first": "The quad-double Delta_full1 of the pinned solutions as exact sums, hp/data/delta_pinned_qd.csv, one row per record",
+  "usage": [
+   "cd hp && python3 export_pinned_qd.py RAWDIR [--verify] [--mutate=repr]"
+  ]
+ },
+ "hp/export_qd.py": {
+  "first": "The quad-double values of Delta at large D into hp/data/delta_qd.csv: the full system (kfreeze 13) converged in",
+  "usage": [
+   "cd hp && python3 export_qd.py ../../choptuik-large-d-raw      (the raw-data clone; folders I940-dh610, I940-mac,"
+  ]
+ },
+ "hp/fold_cancel.py": {
+  "first": "The fold's square root cancels in lam_g - r Delta (#819): the combination's series at #818's bases, typed by",
+  "usage": [
+   "cd hp && python3 fold_cancel.py coeffs RAWDIR [--json=OUT]    the inputs: b1, b3, b5 of each series at each base",
+   "cd hp && python3 fold_cancel.py planted RAWDIR [--json=OUT]   the plants of the two series' sizes (exits 1 on a fail)"
+  ]
+ },
+ "hp/fold_mirror.py": {
+  "first": "The fold's mirror branch: the second sheet of Delta(D) at the square-root point D* = 259.9033, from chain_nsr's own",
+  "usage": [
+   "cd hp && python3 fold_mirror.py planted RAWDIR [--json=OUT] [--shift=0.01 --usable=..] [--bases=..] [--points=1]",
+   "cd hp && python3 fold_mirror.py real RAWDIR --planted=PLANTED.json [--json=OUT] [--csv=OUT]"
+  ]
+ },
+ "hp/fold_plan.py": {
+  "first": "Does the fold move with the plan? D* on #795's re-planned series by #829's two approximant families (#833).",
+  "usage": [
+   "cd hp && python3 fold_plan.py planted RAWDIR [--json=OUT]",
+   "cd hp && python3 fold_plan.py real RAWDIR --planted=PLANTED.json [--json=OUT]"
+  ]
+ },
+ "hp/fold_separation.py": {
+  "first": "The two folds' separation from free-D* fits, planted (#822): does #821's |D*(lam_g) - D*(Delta)| <= 8.3e-7 bound",
+  "usage": [
+   "cd hp && python3 fold_separation.py planted RAWDIR [--json=OUT]   the plants (exits 1 on a fail)",
+   "cd hp && python3 fold_separation.py real RAWDIR --planted=P.json [--json=OUT]   the real separation and the bound"
+  ]
+ },
+ "hp/fold_table.py": {
+  "first": "The square-root point of #603's branch near D 259.9 (notes/LARGE_D_WALL.md \"Where the series is singular\"): Delta's",
+  "usage": [
+   "cd hp && python3 fold_table.py RAWDIR [--out=data/fold_259.csv]"
+  ]
+ },
+ "hp/formula_cut.py": {
+  "first": "Delta(D) from hp/data/formula_cut.json (hp/formula_cut_fit.py), two ways, and the checks that it reproduces the data.",
+  "usage": [
+   "cd hp && python3 formula_cut.py [--table] [--mutate] [--max_sigma 3.5]"
+  ]
+ },
+ "hp/formula_cut_fit.py": {
+  "first": "Fit Delta(D) over every computed point, 3.04 <= D <= 67.8, as one Chebyshev series in the variable zeta that maps",
+  "usage": [
+   "cd hp && python3 formula_cut_fit.py [--K 28] [--ns -9] [--data-commit SHA] [--verify]"
+  ]
+ },
+ "hp/gamma_batch.py": {
+  "first": "Batch driver for gamma_dd.py: one process per state, N processes in parallel (each single-threaded).",
+  "usage": [
+   "python3 gamma_batch.py OUT.jsonl [--procs=N] [--m48=D1,D2,...] [--kf=none|13|auto] [STATE.npz ...]"
+  ]
+ },
+ "hp/gamma_compare.py": {
+  "first": "Compare the double-double gamma(D) (gamma_dd.py output) with the f64 points (solver/rational_fit.gamma_data,",
+  "usage": [
+   "python3 gamma_compare.py GAMMA_DD.jsonl [more.jsonl ...]"
+  ]
+ },
+ "hp/gamma_dd.py": {
+  "first": "The critical exponent gamma(D) = 1/lam at double-double precision, from saved double-double states.",
+  "usage": [
+   "python3 gamma_dd.py out.jsonl STATE.npz [STATE.npz ...] [--threads=N] [--M48 | --Mhi=64] [--kf=none|13|auto] [--fmax=1e-20] [--polish[=N]]"
+  ]
+ },
+ "hp/held_grip.py": {
+  "first": "The full equations' grip on each held harmonic, from held_schur.py's JSON files, as one CSV.",
+  "usage": [
+   "cd hp && python3 held_grip.py RAWDIR FILE.json [FILE.json ...] [-o data/held_grip.csv]"
+  ]
+ },
+ "hp/hopf_amp_mode.py": {
+  "first": "Two tests of the Hopf reading of the large-D limit (notes/ECHO_ANALOGUES.md; README, \"What repeats with that",
+  "usage": [
+   "python3 hopf_amp_mode.py RAWDIR OUT.jsonl [--threads 2] [--lo -1.2] [--hi 0.5] [--step 0.025] [--fine]"
+  ]
+ },
+ "hp/jet_singularity.py": {
+  "first": "The chain's Taylor series in D: noise in its middle orders, or a singularity of z(D) near the real axis (#634).",
+  "usage": [
+   "python3 jet_singularity.py planted [--case T3|T4] [--mutate drop_pole|drop_near]",
+   "python3 jet_singularity.py planted --case T4fit --jet JET.npz [--mutate drop_pole|drop_near] [--json OUT]"
+  ]
+ },
+ "hp/ks_vs_res.py": {
+  "first": "The horizon series' order ks of the runs behind notes/FACTORED_HORIZON.md's node law of D 40-61, against 1.9 Re s",
+  "usage": [
+   "cd hp && python3 ks_vs_res.py [--csv=data/ks_vs_res.csv] [--mutate=ks]"
+  ]
+ },
+ "hp/lam_fold_fit.py": {
+  "first": "lam_g past the top of notes/MODE_COUNT.md 10.4's fit (#815): the fold's square root, the 1/p_min term, or both.",
+  "usage": [
+   "cd hp && python3 lam_fold_fit.py planted RAWDIR [--json=OUT]   the plants first (exits 1 when a verdict is not the",
+   "cd hp && python3 lam_fold_fit.py real [--json=OUT]             the chain's states, with the verdict rule below"
+  ]
+ },
+ "hp/lam_gauge.py": {
+  "first": "The residual gauge rate lam_g = 1 + <c1> = 1 - (n - 1)<a_h^2 - 1> of a stored state, in mpmath from the state's",
+  "usage": [
+   "python3 hp/lam_gauge.py show STATE.npz ...           lam_g, Delta and mu = lam_g Delta / (4 pi) of each state",
+   "python3 hp/lam_gauge.py rt STATE_D4.npz              acceptance 1: lam_g against 4 pi mu_RT / (2 K_RT)"
+  ]
+ },
+ "hp/lam_gauge_fit.py": {
+  "first": "The D -> infinity behaviour of lam_g(D) (hp/data/lam_gauge.csv, from hp/lam_gauge.py table): least-squares",
+  "usage": [
+   "python3 hp/lam_gauge_fit.py planted [--mutate=limit]     the planted-truth test (run first; exits 1 on a fail)",
+   "python3 hp/lam_gauge_fit.py fit                          the fit of the real backbone"
+  ]
+ },
+ "hp/lam_singularity.py": {
+  "first": "The type of lam_g's nearest real singularity in D, from its own series at chain_nsr's bases from D 258.78 (#818),",
+  "usage": [
+   "cd hp && python3 lam_singularity.py control RAWDIR [--mutate=n]   the series' construction (exits 1 on a fail)",
+   "cd hp && python3 lam_singularity.py planted RAWDIR [--json=OUT]   plants of lam_g's size at each base (exits 1 on a"
+  ]
+ },
+ "hp/largeD_F_all.py": {
+  "first": "The centre profile F = sqrt(n) dp/dx(x = 0) of every given state, as largeD_F.py computes it for eleven states:",
+  "usage": [
+   "cd hp && python3 largeD_F_all.py OUT.csv STATE.npz [STATE.npz ...]"
+  ]
+ },
+ "hp/lowD_logslope.py": {
+  "first": "The local log-slope L(D) = (D - 3) Delta'/Delta of the low-D points (data/delta_dd_lowD.csv, the largest M at each",
+  "usage": [
+   "cd hp && python3 lowD_logslope.py [--Dmax=3.3]"
+  ]
+ },
+ "hp/near_amp.py": {
+  "first": "The amplitude of #782's near singularities in lam_g's and Delta's real series, against the fold's (#821): does #820's",
+  "usage": [
+   "cd hp && python3 near_amp.py planted RAWDIR [--json=OUT]   plants of known amplitude at each base (exits 1 on a fail)",
+   "cd hp && python3 near_amp.py real RAWDIR --planted=P.json [--json=OUT]   the real series at the usable bases"
+  ]
+ },
+ "hp/plan_split.py": {
+  "first": "Why the series' coefficients move by percent between two plans while D* does not (#736): the change of each",
+  "usage": [
+   "cd hp && python3 plan_split.py RAWDIR D0 [--threads=4] [--its=16] [--json=OUT] [--mutate=V]",
+   "cd hp && python3 plan_split.py RAWDIR posthoc [--dir=data] [--json=OUT]   post hoc, from the two runs' outputs"
+  ]
+ },
+ "hp/planted_dinf.py": {
+  "first": "Planted-truth test of the Delta_inf error bar (README: Delta_inf = 1.64389375 +- 1.5e-8, the range of the 48 fits",
+  "usage": [
+   "python3 planted_dinf.py [T1 T2 ...]     (about 4-6 minutes per plant; writes hp/data/planted_dinf.json)",
+   "python3 planted_dinf.py --selftest      (seconds; exit 1 if the real D grid is not the logged one, or if a check"
+  ]
+ },
+ "hp/plot_big_picture.py": {
+  "first": "The big picture of the large-D computation in six panels: the problem, and how the held-harmonics fit solves it.",
+  "usage": [
+   "cd hp && python3 plot_big_picture.py RAWDIR [-o .] [--front top|fits]"
+  ]
+ },
+ "hp/plot_dropoffs.py": {
+  "first": "large_d_dropoffs.svg: the drop-offs of the continuation's step in D, and the walls that set them.",
+  "usage": [
+   "cd hp && python3 plot_dropoffs.py [../../choptuik-large-d-raw/T76]      (that folder is the default)"
+  ]
+ },
+ "hp/plot_echo.py": {
+  "first": "The echo itself: the scalar field at the centre over one period of the discretely self-similar solution, p(tau, x)",
+  "usage": [
+   "python3 plot_echo.py [RAWDIR] [-o echo_shapes.svg]        RAWDIR defaults to ../../choptuik-large-d-raw, beside the checkout"
+  ]
+ },
+ "hp/plot_ladder_fit.py": {
+  "first": "#1098: the ladder's approach to Delta_inf and each point's leave-one-out residual, as one SVG (two panels).",
+  "usage": [
+   "cd hp && python3 plot_ladder_fit.py [data/ladder_fit_real.json] [ladder_fit.svg]"
+  ]
+ },
+ "hp/plot_lowD_limits.py": {
+  "first": "The limit D -> 3 of the echoing period: the two readings on one graph (README, \"A formula for 3 < D <= 4\").",
+  "usage": [
+   "python3 plot_lowD_limits.py [RAWDIR] [-o lowD_limits.svg]"
+  ]
+ },
+ "hp/plot_lowD_values.py": {
+  "first": "All our values below D = 4: Delta(D) and gamma(D) against the sqrt(D - 3) formula (README, hp/lowD_formula.py, a",
+  "usage": [
+   "cd hp && python3 export_lowD.py && python3 plot_lowD_values.py [-o lowD_values.svg]"
+  ]
+ },
+ "hp/plot_solver_limits.py": {
+  "first": "How far each solver reaches in D, what stops it, and the error of its Delta: one row per solver of",
+  "usage": [
+   "cd hp && python3 plot_solver_limits.py [RAWDIR] [-o solver_limits.svg]"
+  ]
+ },
+ "hp/pole_c_orders.py": {
+  "first": "notes/QUAD_DOUBLE.md 13.6's pole constant C against the horizon series' order count (#546).",
+  "usage": [
+   "python3 hp/pole_c_orders.py RAW"
+  ]
+ },
+ "hp/short_forms.py": {
+  "first": "The shortest 1/D series for Delta on a range of D, with its error.",
+  "usage": [
+   "cd hp && python3 short_forms.py [--selftest]"
+  ]
+ },
+ "hp/singularity_type.py": {
+  "first": "The type of the chain's nearest real singularity in D: a square-root point (a fold) or a pole (#782).",
+  "usage": [
+   "python3 singularity_type.py planted [--clean] [--mutate=move]",
+   "python3 singularity_type.py real JET.json [JET.json ...] [--D_min 256] [--json OUT]"
+  ]
+ },
+ "hp/step_test.py": {
+  "first": "How large a step in D does the large-D continuation tolerate, and do three changes enlarge it? (local task T43)",
+  "usage": [
+   "cd hp && python3 step_test.py --outdir data/step_test/pilot --D 60.0020 --variants base,node06 --max_points 8",
+   "cd hp && python3 step_test.py [--D 45.0507,50.0075,55.0351,60.0020]"
+  ]
+ },
+ "hp/taylor_predict.py": {
+  "first": "Measurement C of notes/QUAD_DOUBLE.md 13.13: a high-degree Taylor predictor built from the stored points of one",
+  "usage": [
+   "cd hp && python3 taylor_predict.py RAWDIR OUT.jsonl [--folder T75] [--degree 16] [--hs 0.5,1,2,3,4,5] [--threads N]"
+  ]
+ },
+ "hp/track_c.py": {
+  "first": "Track C (#801): Delta(D) at D 250-400 from a 1/n series matched to the data below D 245 (pre-registered on #801).",
+  "usage": [
+   "cd hp && python3 track_c.py planted [--out=FILE]         P0-P4 on the real D grid with noise N(0, sigma)",
+   "cd hp && python3 track_c.py real [--F=1] [--out=FILE]     the real data"
+  ]
+ },
+ "hp/track_c_fold.py": {
+  "first": "Could track C miss a fold of the continuum near D 260? The largest planted square root its fit and checks pass (#835).",
+  "usage": [
+   "cd hp && python3 track_c_fold.py [run] [--out=FILE] [--Ds=259,260,...]      (run is the default)"
+  ]
+ },
+ "hp/update_delta.py": {
+  "first": "Rebuild every Delta table from the raw-data repository and check the master table, in one command. The tables are",
+  "usage": [
+   "cd hp && python3 update_delta.py RAWDIR"
+  ]
+ },
+ "hp/wall_model.py": {
+  "first": "The large-D walls as the horizon series' off-solution radius against each layout's matching distance.",
+  "usage": [
+   "cd hp && python3 wall_model.py ../../choptuik-large-d-raw [--svg large_d_walls.svg] [--json data/large_d_walls.json]"
+  ]
+ },
+ "matter/sigma_ms/chain_table.py": {
+  "first": "Delta(D) of the multishoot kernel's chain at one coupling against sigdss's values (#916), from the raw records,",
+  "usage": [
+   "python3 matter/sigma_ms/chain_table.py ../choptuik-large-d-raw [--folder I916-mac] [--eta 0.3]         [--sigdss solver/matter/data/sigdss_m03up.jsonl,solver/matter/data/sigdss_m03hi.jsonl]         [--ref I913-mac] [--csv matter/sigma_ms/data/delta_D_eta0.3.csv] [--mutate closure|kink]",
+   "python3 matter/sigma_ms/chain_table.py ../choptuik-large-d-raw --folder I917-mac --eta 1 --also I652-mac         --Dmin 10 --D0 10.475 --ref I652-mac,I845-mac,I913-mac         --sigdss solver/matter/data/sigdss_m1up.jsonl,solver/matter/data/sigdss_m1hi.jsonl         --csv matter/sigma_ms/data/delta_D_eta1.csv                                  (#917)"
+  ]
+ },
+ "matter/sigma_ms/fit_min.py": {
+  "first": "eta_min and Delta_min of the sigma-model's Delta(eta) at D = 4 (#639 acceptance 4), from run_eta.py's records,",
+  "usage": [
+   "python3 fit_min.py --records <raw>/I639-mac/data/sm_records.jsonl [--out fit.json]",
+   "python3 fit_min.py --selftest"
+  ]
+ },
+ "matter/sigma_ms/mode_table.py": {
+  "first": "The growth rate lambda(D) of the sigma-model's DSS solution on the multishoot kernel (#918), from mode_lam.py's",
+  "usage": [
+   "python3 matter/sigma_ms/mode_table.py ../choptuik-large-d-raw [--folder I918-mac] [--Dmin 9]",
+   "python3 matter/sigma_ms/mode_table.py ../choptuik-large-d-raw --folder I928-mac --also I918-mac --Dfine 11         --csv matter/sigma_ms/data/lam_D.csv [--mutate gauge|sigdss]                                   (#928)"
+  ]
+ },
+ "matter/sigma_ms/tables.py": {
+  "first": "Delta(eta) of the multishoot kernel at M = 32 and 48 against sigdss's k_c 23 and 39 (#639 acceptance 2-4), from the",
+  "usage": [
+   "python3 matter/sigma_ms/tables.py ../choptuik-large-d-raw [--csv matter/sigma_ms/data/delta_eta.csv]"
+  ]
+ },
+ "reproduce.py": {
+  "first": "Reproduce the repository's headline numbers and checks, and say PASS / FAIL / SKIP for each.",
+  "usage": [
+   "python3 reproduce.py [--full]"
+  ]
+ },
+ "solver/data_all.py": {
+  "first": "All computed points D = 3.7 .. 40: (D, Delta, sigma, gamma) for fits over the whole range.",
+  "usage": []
+ },
+ "solver/eeg_profile/finiteD_ratios.py": {
+  "first": "Harmonic ratios of the finite-D echo profiles against the geometric model of arXiv:2611.07007v1, Eq. (16)",
+  "usage": [
+   "python3 finiteD_ratios.py [--csv OUT.csv]",
+   "python3 finiteD_ratios.py --mutate=reverse     theta -> -theta (conjugate harmonics): arg r_1 changes sign, so the"
+  ]
+ },
+ "solver/final_fit.py": {
+  "first": "Delta_inf from all step-converged data: x_K 0.6 RK x2 (Richardson with RK x1 where available, junk-solved above",
+  "usage": [
+   "python3 ../final_fit.py            (from solver/data)",
+   "python3 ../final_fit.py --range    the README's f64 range of Delta_inf on D <= 30.2 (limit_range)"
+  ]
+ },
+ "solver/formula_all.py": {
+  "first": "One formula for all D >= 4: rational functions of x = 1/n = 1/(D - 2), fitted on every computed point 4 <= D <= 30.2",
+  "usage": [
+   "python3 ../formula_all.py [--refit | --exact | --planted [--mutate]]  (from solver/data)"
+  ]
+ },
+ "solver/harmony/stokes/second_zero.py": {
+  "first": "(i) the type drift: 1/increment of sigma_k/sigma_{k+1} and the paper's tail bound C a^k/Gamma(k+b) at k <= 22;",
+  "usage": []
+ },
+ "solver/inner_amp/amp_flint_par.py": {
+  "first": "Faster, multi-process version of amp_flint.Amp: same problem, same JSON output, results agree within ball radii.",
+  "usage": [
+   "python3 amp_flint_par.py wf K J [prec_bits] [--procs N] [--fit phys [--mf LO:HI] [--fit-step S] [--phys-prec B]]"
+  ]
+ },
+ "solver/inner_amp/pilot_agreement.py": {
+  "first": "Agreement of the pilots at wf 1.00, (a) J 1000 / 960 bits and (b) J 1250 / 1280 bits, order by order, and at K 39",
+  "usage": [
+   "python3 pilot_agreement.py           # K 35, 37, 39 from scan{K}J1000/*_p960.json and scan{K}J1250/*.json",
+   "python3 pilot_agreement.py 39        # one K"
+  ]
+ },
+ "solver/inner_amp/planted_k16.py": {
+  "first": "Post-freeze follow-up of the planted-truth test at K = 16 (notes/PLANTED_SELECTION.md, section 8): sigma_16",
+  "usage": [
+   "nice -n 10 python3 planted_k16.py STAGE [--scratch DIR] [--mutate=...]"
+  ]
+ },
+ "solver/inner_amp/planted_k19.py": {
+  "first": "Post-freeze follow-up of the planted-truth test at K = 19 (notes/PLANTED_SELECTION.md, section 11): sigma_19",
+  "usage": [
+   "nice -n 10 python3 planted_k19.py STAGE [--scratch DIR] [--mutate=...] [--data DIR]"
+  ]
+ },
+ "solver/inner_amp/sigma_err_fit.py": {
+  "first": "sigma_err of an amp_flint_par.py file recomputed from its fit_info, for the files whose stored sigma_err is inf.",
+  "usage": [
+   "python3 sigma_err_fit.py FILE --a1-from FILE2        # errors of FILE; exit 1 if err_top > 1e-10 |sigma_top|",
+   "python3 sigma_err_fit.py FILE                        # FILE's own sigma_err must be finite (a1 from FILE itself)"
+  ]
+ },
+ "solver/matter/compare_published_matter.py": {
+  "first": "Every published value of matter/published_values.csv against ours, in matter/published_compare.csv.",
+  "usage": [
+   "python3 solver/matter/compare_published_matter.py RAW            write the table",
+   "python3 solver/matter/compare_published_matter.py RAW --check [--mutate=ours]"
+  ]
+ },
+ "solver/matter/css_fit.py": {
+  "first": "Fits of lambda(D), omega(D), |f(0)|(D) in powers of 1/n and their D = infinity limits (matter/CSS.md, section 7).",
+  "usage": [
+   "python3 css_fit.py [BG.jsonl] [GAMMA.jsonl]"
+  ]
+ },
+ "solver/matter/css_table.py": {
+  "first": "Markdown table of the CSS solution against D from the data files (matter/CSS.md, section 5).",
+  "usage": [
+   "python3 css_table.py [BG.jsonl] [GAMMA.jsonl] [D1,D2,...]"
+  ]
+ },
+ "solver/matter/ell_fit.py": {
+  "first": "Large-D fits of the l-multiplet's Delta(D) and lambda(D) = 1/gamma(D) in powers of 1/n (n = D - 2) and 1/D.",
+  "usage": [
+   "usage: python ell_fit.py [tag=l1_kc23r] [Dmin_list=6,8,10] [maxdeg=5]"
+  ]
+ },
+ "solver/matter/ell_table.py": {
+  "first": "Markdown table of the l = 1 results across D from the data files (D = 4 from the kc 47 run of #811, D >= 5 from the",
+  "usage": [
+   "usage: python ell_table.py"
+  ]
+ },
+ "solver/matter/ell_validate.py": {
+  "first": "l = 0 validation of dss_ell.DSSEll against the stored 4-field solutions of the main solver.",
+  "usage": [
+   "usage: python ell_validate.py D seedfile kc [Delta_ref_published]"
+  ]
+ },
+ "solver/matter/sigdss_diff.py": {
+  "first": "gamma of the sigma-model DSS solution minus gamma of the l = 1 multiplet (eta = infinity) at the same D, and fits of",
+  "usage": []
+ },
+ "solver/matter/sigdss_etac.py": {
+  "first": "D = 4: fit Delta(eta) near the DSS-CSS transition to Lechner et al.'s form Delta = -a ln(eta - eta_c) + b",
+  "usage": [
+   "usage: python sigdss_etac.py [eta_max]"
+  ]
+ },
+ "solver/matter/sigma_runs.py": {
+  "first": "Scans for SIGMA.md: CSS solutions of the self-gravitating hedgehog in D = n + 2 and their growing modes.",
+  "usage": [
+   "python3 sigma_runs.py d4            # D = 4: f_0 and f_1 against eta, lambda_1, gauge mode, mode count, horizons",
+   "python3 sigma_runs.py alpha         # D = 4: eta where f_0 / f_1 first get an apparent horizon outside the SSH"
+  ]
+ },
+ "solver/proof/b5_jump.py": {
+  "first": "Lemma B5(2) for M = 1 with certified constants (proof/B_chain.md, section 3).",
+  "usage": [
+   "python3 b5_jump.py [--label=b5_label.json] [--ustar=0.0081] [--h8log=b8m_h8_K4_L73.89.log] [--json=out.json]",
+   "python3 b5_jump.py --mutate=sum     drops the forcing term from the superposition: the consistency check against"
+  ]
+ },
+ "solver/proof/b5_threshold.py": {
+  "first": "Lemma B5(1) (proof/B5_inner.md, sections 5.2 and 7): numbers derived from the saved certificate",
+  "usage": [
+   "python3 b5_threshold.py [--margin=1e-7]",
+   "python3 b5_threshold.py --mutate=sum      drop the forcing term from the superposition: the check must fail"
+  ]
+ },
+ "solver/proof/b7_adjoint.py": {
+  "first": "Lemma P (proof/B_chain.md, section 8): the adjoint of the inner secant flow along the real axis from xi1 = 0.3 down",
+  "usage": [
+   "python3 b7_adjoint.py box [--hr=1.1e-8] [--hi=1e-8] [--out=b7_box.json]     lower-path run over X_C (state at 0.3)",
+   "python3 b7_adjoint.py adjoint --box=b7_box.json [--out=b7_adjoint.json]       the backward adjoint run"
+  ]
+ },
+ "solver/proof/b7_ift.py": {
+  "first": "Lemma B7 for M = 1 with explicit constants (proof/B_chain.md, section 8): the implicit function theorem that",
+  "usage": [
+   "python3 b7_ift.py [--adj=b7_adjoint.json] [--jump=b5_jump_d0_1e6.json] [--json=b7_ift.json]",
+   "python3 b7_ift.py --mutate=JD    Theorem A's centre value J_D(x^) shifted by 5e-11 (a wrong input: the zero of J_D"
+  ]
+ },
+ "solver/proof/b8m_lc_numcheck.py": {
+  "first": "Lemma LC (proof/B_chain.md section 13): numerical checks of the light-cone-gauge bootstrap at moderate n (double",
+  "usage": [
+   "python3 b8m_lc_numcheck.py n --log=b8m_lc_K4.log [--L0=73.89] [--mutate=...]"
+  ]
+ },
+ "solver/proof/b8m_lcj.py": {
+  "first": "Lemma J (proof/B_chain.md section 14): the outer jump is determined by its label (hypothesis (H-J)), M = 1.",
+  "usage": [
+   "python3 b8m_lcj.py [--log=b8m_lc_K4.log] [--L0=73.89] [--mutate=NAME]"
+  ]
+ },
+ "solver/proof/entire_cert.py": {
+  "first": "The amplitude series of the harmonic-1 multiplier as an entire function of x = A^2, and what a root certificate",
+  "usage": [
+   "python3 entire_cert.py [K] [--scan DIR]        (default K 12 on scan25phys; --scan ../inner_amp/scan35J1000 17"
+  ]
+ },
+ "solver/proof/homega_interp.py": {
+  "first": "(H_omega) measured: the interpolation error of sigma_k(omega) across the five nodes omega/omega_inf = 0.99, 0.995, 1.00,",
+  "usage": [
+   "python3 homega_interp.py planted",
+   "python3 homega_interp.py real [--mutate]      the five files named in FILES (the T93 pair copied into scan39J1250p960)"
+  ]
+ },
+ "solver/proof/la.py": {
+  "first": "The linear-algebra and ball-function switch of the certificates (#1159, step 3).",
+  "usage": []
+ },
+ "solver/proof/lemma6b1_cover.py": {
+  "first": "Lemma 6b_1 (proof/A_certify.md section 12): y+ is analytic on the annular sector",
+  "usage": [
+   "python3 lemma6b1_cover.py design                      print the rows and tiles (no computation)",
+   "python3 lemma6b1_cover.py ray [--h=1e-9]              the start box and the Lohner run along the start ray"
+  ]
+ },
+ "solver/proof/lemma6b1_cover_M.py": {
+  "first": "Lemma 6b_1 for M harmonics (proof/A_lemmas_M.md section 5): y+ is analytic on the annular sector",
+  "usage": [
+   "python3 lemma6b1_cover_M.py design --M=3                  rows and tiles (no computation)",
+   "python3 lemma6b1_cover_M.py probe --M=3                   NOT rigorous: discs at double-precision centre values"
+  ]
+ },
+ "solver/rt/mu_check.py": {
+  "first": "RT's echoing parameter mu from our horizon data: Delta = 4 pi mu / (1 - (n - 1) <a_h^2 - 1>) (gg_to_rt.py), against",
+  "usage": [
+   "python3 solver/rt/mu_check.py STATE.npz [--mutate=n]      (exit 1 when |mu - mu_RT| > --tol, default 1e-20)"
+  ]
+ }
+}
