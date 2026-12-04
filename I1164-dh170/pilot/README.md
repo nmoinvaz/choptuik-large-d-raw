@@ -1,6 +1,6 @@
 # I1164-dh170/pilot: the lemma 6a pilot's B on four BLAS kernels and SIMD levels, before and after det_ivp
 
-Machine: dh170 (x86-64 Linux, python 3.14.10, numpy 2.5.4, scipy 1.15.3 (see requirements), python-flint 0.9.0, FLINT 3.6.0,
+Machine: dh170 (x86-64 Linux, python 3.14.10, numpy 2.5.4, scipy 1.18.1, python-flint 0.9.0, FLINT 3.6.0,
 mpmath 1.3.0 with the Python backend). Only this machine was run. Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1164.
 Branch `wip/i1164`: the code is 51203f51 (`det_ivp.py`, `lemma6_jump_M.pilot_start`), the regenerated records 5f1dc10d.
 
