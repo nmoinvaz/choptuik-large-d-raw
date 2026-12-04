@@ -1,0 +1,29 @@
+ok   planted group 1 ball sin, cos, exp: all 3 found
+ok   planted group 2 an alias of numpy or scipy: all 6 found
+ok   planted group 3 numpy.linalg: all 12 found
+ok   planted group 4 a product: all 6 found
+ok   planted group 5 a numpy ufunc: all 8 found
+ok   planted group 6 libm: all 4 found
+ok   planted group 7 a float power: all 5 found
+ok   planted group 8 getattr: all 2 found
+ok   planted group 9 a bare reference: all 3 found
+ok   planted group 10 another ball function: all 4 found
+ok   planted group 11 a ball power: all 2 found
+ok   11 groups, 55 planted violations, all found
+ok   10 things that are not sites are not reported
+ok   a planted site in a certified function is an error, in an exempt one it is not, and a kind-specific exemption holds only for its kind
+ok   the repository has no site left outside the exemptions
+ok   every exemption matches a real site
+ok   control: a ball exp added to a certified module is reported
+ok   control: np.linalg.svd added to a certified module is reported
+ok   control: a float power added to a certified module is reported
+ok   control: getattr added to a certified module is reported
+ok   control: a site added to stored_set (the one function of fixed_point_M_b.py that the start cover reads) is reported
+ok   control: np.linalg.inv(D1) put back in place of the inverse in certify_M2_fd.py structure is reported
+ok   control: Dg @ T put back in place of the product Dg T in certify_M2_fd.py structure is reported
+ok   control: np.einsum("ia,ajk->ijk", Y, D2) put back in place of the contraction in certify_M2_fd.py structure is reported
+ok   control: DoH @ np.linalg.inv(DHH) put back in place of the leakage L in certify_M.py plan is reported
+ok   control: Doo - L @ DHo put back in place of the Schur complement S in certify_M.py plan is reported
+ok   control: -np.linalg.solve(DHH, DHo) put back in place of the tilt C in certify_M.py plan is reported
+ok   control: np.linalg.cond(D) put back in place of the condition of Dg in certify_M.py plan is reported
+SELFTEST PASS

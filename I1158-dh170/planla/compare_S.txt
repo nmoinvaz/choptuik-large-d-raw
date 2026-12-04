@@ -1,0 +1,40 @@
+## real M = 5 (M5_a), new log
+/home/nathan/Source/choptuik-1158pl/solver/proof/data/A_M_refine_M5_a.json: M = 5, la mode flint
+| path | singular values | max distance from exact |
+|---|---|---|
+| exact (arb, 300 bits) | 0.38254597, 0.20364385 | 0.00e+00 |
+| new (la.inv of the inverse's outer block) | 0.38254597, 0.20364385 | 0.00e+00 |
+| numpy mode of the new expression | 0.38257203, 0.20364323 | 2.61e-05 |
+| old (Doo - L DHo, float64) | 1.62059010, 0.12273211 | 1.24e+00 |
+ok   new within 1e-8 of exact (0.0e+00)
+ok   old farther than 100 x new (1.2e+00 against 0.0e+00)
+ok   plan/new_M5_a_default.log: printed S ['0.383', '0.204'] equals exact to 3 decimals ['0.383', '0.204']
+exit 0
+
+## control: the printed S of the OLD log must not equal exact to 3 decimals
+ok   old farther than 100 x new (1.2e+00 against 0.0e+00)
+FAIL plan/old_M5_a_default.log: printed S ['1.621', '0.123'] equals exact to 3 decimals ['0.383', '0.204']
+
+## control: old expression in place of the new one (must exit 1)
+| numpy mode of the new expression | 0.38257203, 0.20364323 | 2.61e-05 |
+| old (Doo - L DHo, float64) | 1.62059010, 0.12273211 | 1.24e+00 |
+FAIL new within 1e-8 of exact (1.2e+00)
+FAIL old farther than 100 x new (1.2e+00 against 1.2e+00)
+exit 1
+
+## M = 3 (M3_c): all paths agree
+| path | singular values | max distance from exact |
+|---|---|---|
+| exact (arb, 300 bits) | 0.44331060, 0.23763844 | 0.00e+00 |
+| new (la.inv of the inverse's outer block) | 0.44331060, 0.23763844 | 0.00e+00 |
+| numpy mode of the new expression | 0.44331060, 0.23763844 | 4.06e-11 |
+| old (Doo - L DHo, float64) | 0.44331060, 0.23763844 | 4.02e-12 |
+ok   new within 1e-8 of exact (0.0e+00)
+ok   old and numpy mode within 1e-8 of exact (4.0e-12, 4.1e-11): the paths agree
+ok   plan/new_M3_c_default.log: printed S ['0.443', '0.238'] equals exact to 3 decimals ['0.443', '0.238']
+exit 0
+
+## control: M = 3 with the old expression in place of the new (agree mode): passes, as every path agrees
+| old (Doo - L DHo, float64) | 0.44331060, 0.23763844 | 4.02e-12 |
+ok   new within 1e-8 of exact (4.0e-12)
+ok   old and numpy mode within 1e-8 of exact (4.0e-12, 4.1e-11): the paths agree

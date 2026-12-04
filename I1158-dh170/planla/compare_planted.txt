@@ -1,0 +1,15 @@
+planted_M5_a.json: M = 5, la mode flint
+| path | singular values | max distance from exact |
+|---|---|---|
+| exact (arb, 300 bits) | 0.41513599, 0.23486205 | 0.00e+00 |
+| new (la.inv of the inverse's outer block) | 0.41513599, 0.23486205 | 5.55e-17 |
+| numpy mode of the new expression | 0.41513412, 0.23486847 | 6.42e-06 |
+| old (Doo - L DHo, float64) | 1.64348920, 0.15617856 | 1.23e+00 |
+ok   new within 1e-8 of exact (5.6e-17)
+ok   old farther than 100 x new (1.2e+00 against 5.6e-17)
+ok   new within 1e-5 of the planted target (2.8e-06)
+ok   old farther than 1e-2 from the planted target (1.2e+00)
+FAIL new within 1e-8 of exact (1.2e+00)
+FAIL old farther than 100 x new (1.2e+00 against 1.2e+00)
+FAIL new within 1e-5 of the planted target (1.2e+00)
+ok   old farther than 1e-2 from the planted target (1.2e+00)

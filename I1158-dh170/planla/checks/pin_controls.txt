@@ -1,0 +1,22 @@
+## control 1: A_M.md with the old 5.45, 0.248 (section 2 table and 6.3) and the new log
+exit 1
+m5_plan_schur    0 of 4 pass
+   FAIL M = 3, larger singular value of S: computed 0.443, quoted 0.443 (unit 0.001); text missing: ["proof/A_M.md: '| outer Schur complement S, singular values | 0.443, 0.238 | 0.383, 0.204 |'"]
+   FAIL M = 3, smaller singular value of S: computed 0.238, quoted 0.238 (unit 0.001); text missing: ["proof/A_M.md: '| outer Schur complement S, singular values | 0.443, 0.238 | 0.383, 0.204 |'"]
+   FAIL M = 5, larger singular value of S: computed 0.383, quoted 0.383 (unit 0.001); text missing: ["proof/A_M.md: '| outer Schur complement S, singular values | 0.443, 0.238 | 0.383, 0.204 |'", "proof/A_M.md: 'outer Schur complement S with singular
+   FAIL M = 5, smaller singular value of S: computed 0.204, quoted 0.204 (unit 0.001); text missing: ["proof/A_M.md: '| outer Schur complement S, singular values | 0.443, 0.238 | 0.383, 0.204 |'", "proof/A_M.md: 'outer Schur complement S with singula
+2413 of 2417 checks pass
+
+## control 2: the log's old S line (5.454, 0.248) with the new A_M.md
+exit 1
+m5_plan_schur    2 of 4 pass
+   FAIL M = 5, larger singular value of S: computed 5.454, quoted 0.383 (unit 0.001)
+   FAIL M = 5, smaller singular value of S: computed 0.248, quoted 0.204 (unit 0.001)
+m5_enclosure     4 of 4 pass
+m3_enclosure     8 of 8 pass
+2415 of 2417 checks pass
+
+## restored: both files as regenerated and requoted
+exit 0
+m5_plan_schur    4 of 4 pass
+2417 of 2417 checks pass
