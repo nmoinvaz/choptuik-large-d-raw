@@ -1,0 +1,35 @@
+ok   numpy mode: qr, norms, argsort, inv, matmul are the old numpy calls
+ok   numpy mode: perron_vector is |Re evec| of the dominant eigenvalue
+ok   numpy mode: spectral_radius is the largest |eigenvalue|
+ok   numpy mode: sin, cos, exp, cexp are the ball methods
+ok   numpy mode: fpow is the float ** (the old expression)
+ok   flint mode: the functions are detla's
+ok   flint mode: spectral_radius is detla's Perron value and agrees with numpy's to 1e-13
+ok   flint mode differs from numpy mode where detla differs (qr: a different but valid Q)
+ok   flint mode: la.qr of a 40 x 40 matrix (the size of the M = 5 Lohner basis) is orthogonal and reproduces it
+ok   --la=numpy on the command line selects numpy mode and is removed from argv
+ok   the command line wins over DETLA_LA
+ok   DETLA_LA=numpy alone selects numpy mode
+ok   an unknown mode is refused
+ok   DETLA_LA_OFF=cexp sends cexp to the ball method (and the default does not, for this ball)
+ok   DETLA_LA_PERTURB_QR=1 changes Q[0, 0] by one ulp
+ok   guard, flint mode: the Hilbert matrix of order 10 (cond 3.5e13) is refused by inv and by solve
+ok   guard, flint mode: a well-conditioned matrix passes, with the bits of the unguarded call
+ok   guard, flint mode: rtol asks for less (Hilbert 10 passes at rtol 1e-2) and for more (the well-conditioned matrix fails at rtol 1e-16)
+ok   guard, numpy mode: the Hilbert matrix of order 10 (cond 3.5e13) is refused by inv and by solve
+ok   guard, numpy mode: a well-conditioned matrix passes, with the bits of the unguarded call
+ok   guard, numpy mode: rtol asks for less (Hilbert 10 passes at rtol 1e-2) and for more (the well-conditioned matrix fails at rtol 1e-16)
+ok   guard: a matrix with a NaN is refused (numpy mode returns NaN without an error)
+ok   guard: cond1 of the identity is 1 and of diag(1, 1e-6) is 1e6; norm1 is the largest column sum, summed exactly
+ok   guard: complex magnitudes do not overflow or underflow: |1e200| and |1e-200| and |(3 + 4j) 1e200| and |(3 + 4j) 1e-200| are exact to a rounding, cond1 of a 1 x 1 complex matrix of either scale is 1 and inv passes it; the naive sum of squares fails there
+ok   guard: a matrix near the top of the float range (2**1023 [[1, 1], [1, -1]], cond 2, inverse entries 2**-1024) has cond1 2 and passes inv with the bits of the unguarded call, as its unscaled counterpart does; the plain 1-norm of it overflows
+ok   guard: noise='mark' returns the inverse as a Noisy array with its cond, which arithmetic keeps, records the call and warns
+ok   guard: a noise mode other than raise and mark is a ValueError, and a matrix that is not square is the arithmetic's own error
+ok   control: with U = 0 the guard is blind and the refusal of the Hilbert matrix is not seen (the test above can fail)
+ok   DETLA_LA_COND_LOG records the condition number of each call and refuses nothing
+ok   every try around la.inv or la.solve (2: b5_bounds.py:511, b8m_lc.py:616) catches IllConditioned
+ok   control: b8m_lc.py without the name in its handler is found by the walk
+ok   b8m_lc.contraction_check: the matrix I - A / lam (A of spectral radius 2) is refused by la.solve ...
+ok   ... and contraction_check goes on with its fallback weights v = 1 (rho 2, theta finite)
+ok   control: an exception that the handler does not name escapes contraction_check, so the check above can fail
+SELFTEST PASS

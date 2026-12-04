@@ -1,0 +1,21 @@
+ok   equal folders, with another wall-clock key and other times, pass
+ok   control: one leaf changed in one machine's JSON is reported
+ok   control: one number changed in a text output is reported
+ok   control: a missing output is reported
+ok   control: a box with another fixed_point_M.py hash is reported
+ok   control: another exit status is reported
+ok   control: a folder without exit statuses is reported
+ok   control: a machine's own path in an output is reported
+ok   a Windows path separator after a repository directory is mapped, and nothing else about a path is
+ok   only the three wall-clock keys are ignored
+ok   the diagnostic mask hides the value after (b) and nothing else
+ok   step logs that differ only in the command line and the times pass
+ok   control: one number changed in a step log is reported
+ok   --only: a step that is not named is not looked at (z has no exit status in the folders)
+ok   several stages: the steps of every stage are chosen
+ok   hashes: folders that differ only in wall-clock keys, times and the command line have the same digests
+ok   control: one leaf changed in a JSON gives another digest, and the table marks the file
+ok   --only with an unknown id, and an empty selection, exit in compare, hashes and table; a valid subset does not
+ok   control: two folders that hold nothing of the chosen step are not equal: every owed file is a row of `missing`
+ok   control: a file that one folder lacks is reported by the table
+SELFTEST PASS

@@ -1,0 +1,43 @@
+la.py call sites	Scan for raw float64 linear algebra	﻿2026-12-04T08:02:34.0526202Z ##[group]Run python solver/proof/check_la_sites.py
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:34.0526700Z ^[[36;1mpython solver/proof/check_la_sites.py^[[0m
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:34.0527042Z ^[[36;1mpython solver/proof/check_la_sites.py --selftest^[[0m
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:34.0577644Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:34.0577967Z env:
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:34.0578224Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:34.0578594Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:34.0578943Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:34.0579278Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:34.0579586Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:34.0579917Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:34.0580187Z ##[endgroup]
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:37.4853161Z check_la_sites: 209 files (209 under solver/proof, 0 outside it), 795 sites, 795 exempt (107 in the 29 files of the claim of #1159, 688 outside it), 0 left, 0 stale exemptions
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5667141Z Traceback (most recent call last):
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5674808Z   File "/home/runner/work/choptuik-large-d/choptuik-large-d/solver/proof/check_la_sites.py", line 702, in <module>
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5675603Z ok   planted group 1 ball sin, cos, exp: all 3 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5676139Z     sys.exit(selftest() if "--selftest" in sys.argv else main())
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5676559Z              ^^^^^^^^^^
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5677287Z   File "/home/runner/work/choptuik-large-d/choptuik-large-d/solver/proof/check_la_sites.py", line 634, in selftest
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5678548Z     assert src.count(new) == 1, f"{new} is not in certify_M2_fd.py once: update this control with the code"
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5678914Z            ^^^^^^^^^^^^^^^^^^^
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5679179Z ok   planted group 2 an alias of numpy or scipy: all 6 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5679471Z ok   planted group 3 numpy.linalg: all 12 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5679736Z ok   planted group 4 a product: all 6 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5679980Z ok   planted group 5 a numpy ufunc: all 8 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5680223Z ok   planted group 6 libm: all 4 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5680460Z ok   planted group 7 a float power: all 5 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5680708Z ok   planted group 8 getattr: all 2 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5680959Z ok   planted group 9 a bare reference: all 3 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5681236Z ok   planted group 10 another ball function: all 4 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5681507Z ok   planted group 11 a ball power: all 2 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5681763Z ok   11 groups, 55 planted violations, all found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5682019Z ok   12 things that are not sites are not reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5682473Z ok   a planted site in a certified function is an error, in an exempt one it is not, and a kind-specific exemption holds only for its kind
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5682940Z ok   the repository has no site left outside the exemptions
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5683234Z ok   every exemption matches a real site
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5683508Z ok   control: a ball exp added to a certified module is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5683841Z ok   control: np.linalg.svd added to a certified module is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5684393Z ok   control: a float power added to a certified module is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5684893Z ok   control: getattr added to a certified module is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5685602Z ok   control: a site added to stored_set (the one function of fixed_point_M_b.py that the start cover reads) is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:46.5686452Z AssertionError: la.inv(D1) is not in certify_M2_fd.py once: update this control with the code
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:02:47.3982720Z ##[error]Process completed with exit code 1.

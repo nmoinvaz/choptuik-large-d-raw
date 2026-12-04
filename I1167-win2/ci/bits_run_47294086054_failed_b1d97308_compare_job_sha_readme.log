@@ -1,0 +1,38 @@
+compare the three platforms	The three platforms agree	﻿2026-12-04T08:06:34.3072617Z ##[group]Run set +e
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3073184Z ^[[36;1mset +e^[[0m
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3073700Z ^[[36;1mF="artifacts/step5-ubuntu-latest artifacts/step5-macos-latest artifacts/step5-windows-latest"^[[0m
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3074516Z ^[[36;1mpython solver/proof/step5_compare.py table --stage="$STAGES" --only="$ONLY" $F | tee "$RUNNER_TEMP/table.md"^[[0m
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3075091Z ^[[36;1mrc_table=${PIPESTATUS[0]}^[[0m
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3075715Z ^[[36;1m{ echo "### step 5 subset: sha256 of each output on the three runners"; echo; cat "$RUNNER_TEMP/table.md"; } >> "$GITHUB_STEP_SUMMARY"^[[0m
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3076899Z ^[[36;1mSHA=$(python -c "import hashlib; print(hashlib.sha256(open('solver/proof/fixed_point_M.py', 'rb').read()).hexdigest()[:16])")^[[0m
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3077727Z ^[[36;1mpython solver/proof/step5_compare.py compare --stage="$STAGES" --only="$ONLY" --sha="$SHA" $F^[[0m
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3078226Z ^[[36;1mrc_compare=$?^[[0m
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3078543Z ^[[36;1mecho "table exit $rc_table, compare exit $rc_compare"^[[0m
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3078996Z ^[[36;1mtest $rc_table -eq 0 -a $rc_compare -eq 0^[[0m
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3756080Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3756786Z env:
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3757176Z   ONLY: m1_c1,ci_cover_ray,ci_cover_row11,ci_structure_M5,ci_structure_M5_chart,ci_plan_M5
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3757630Z   STAGES: 1,4
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3757925Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3758401Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3758858Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3759271Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3759677Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3760096Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+compare the three platforms	The three platforms agree	2026-12-04T08:06:34.3760455Z ##[endgroup]
+compare the three platforms	The three platforms agree	2026-12-04T08:06:36.4111152Z | file | artifacts/step5-ubuntu-latest | artifacts/step5-macos-latest | artifacts/step5-windows-latest | |
+compare the three platforms	The three platforms agree	2026-12-04T08:06:36.4112086Z |---|---|---|---|---|
+compare the three platforms	The three platforms agree	2026-12-04T08:06:36.4112976Z | `data/A_M_point_M1.json` | `83859a6467d53f41` | `83859a6467d53f41` | `83859a6467d53f41` | equal |
+compare the three platforms	The three platforms agree	2026-12-04T08:06:36.4114305Z | `data/A_M_box_M1_1e-9.json` | `1938214bb8dc4ca5` | `1938214bb8dc4ca5` | `1938214bb8dc4ca5` | equal |
+compare the three platforms	The three platforms agree	2026-12-04T08:06:36.4115702Z | `step_logs/m1_c1.log` | `e90f5600ac9296b5` | `e90f5600ac9296b5` | `e90f5600ac9296b5` | equal |
+compare the three platforms	The three platforms agree	2026-12-04T08:06:36.4117474Z | `lemma6b1_runs_ci/ray.json` | `ec203e0f61312983` | `ec203e0f61312983` | `ec203e0f61312983` | equal |
+compare the three platforms	The three platforms agree	2026-12-04T08:06:36.4119066Z | `step_logs/ci_cover_ray.log` | `e7b14a474edf2364` | `e7b14a474edf2364` | `e7b14a474edf2364` | equal |
+compare the three platforms	The three platforms agree	2026-12-04T08:06:36.4120367Z | `lemma6b1_runs_ci/row_11.json` | `4563a545cc76ebfb` | `4563a545cc76ebfb` | `4563a545cc76ebfb` | equal |
+compare the three platforms	The three platforms agree	2026-12-04T08:06:36.4121761Z | `step_logs/ci_cover_row11.log` | `bc0857d91ef482d5` | `bc0857d91ef482d5` | `bc0857d91ef482d5` | equal |
+compare the three platforms	The three platforms agree	2026-12-04T08:06:36.4123180Z | `step_logs/ci_structure_M5.log` | `38443cedc762de35` | `38443cedc762de35` | `38443cedc762de35` | equal |
+compare the three platforms	The three platforms agree	2026-12-04T08:06:36.4124603Z | `step_logs/ci_structure_M5_chart.log` | `885988e5e030da36` | `885988e5e030da36` | `885988e5e030da36` | equal |
+compare the three platforms	The three platforms agree	2026-12-04T08:06:36.4125996Z | `step_logs/ci_plan_M5.log` | `1abefd46e246281e` | `1abefd46e246281e` | `1abefd46e246281e` | equal |
+compare the three platforms	The three platforms agree	2026-12-04T08:06:36.5059236Z 3 folders, stage [1, 4]: 6 steps, 4 output files and 6 step logs compared, 1596 JSON leaves per machine, 1 problems
+compare the three platforms	The three platforms agree	2026-12-04T08:06:36.5060765Z PROBLEM: artifacts/step5-windows-latest/README.md does not record the fixed_point_M.py hash 1f1945fa8089f4b1
+compare the three platforms	The three platforms agree	2026-12-04T08:06:36.5103481Z table exit 0, compare exit 1
+compare the three platforms	The three platforms agree	2026-12-04T08:06:36.5121014Z ##[error]Process completed with exit code 1.

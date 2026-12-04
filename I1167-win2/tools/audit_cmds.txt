@@ -1,0 +1,24 @@
+plan_M5a|certify_M.py plan --centre=data/A_M_refine_M5_a.json
+plan_M5b|certify_M.py plan --centre=data/A_M_refine_M5_b.json
+plan_M5c|certify_M.py plan --centre=data/A_M_refine_M5_c.json
+plan_M5d|certify_M.py plan --centre=data/A_M_refine_M5_d.json
+plan_M3a|certify_M.py plan --centre=data/A_M_refine_M3_a.json
+plan_M3b|certify_M.py plan --centre=data/A_M_refine_M3_b.json
+plan_M3c|certify_M.py plan --centre=data/A_M_refine_M3_c.json
+struct_M5|certify_M2_fd.py structure 5 --centre=data/A_M_refine_M5_d.json --fd=data/A_M2_fd_M5.json --chart=data/A_M2_chart_M5.json
+struct_M5_first|certify_M2_fd.py structure 5 --centre=data/A_M_refine_M5_d.json --fd=data/A_M2_fd_M5.json
+struct_M3|certify_M2_fd.py structure 3 --centre=data/A_M_refine_M3_c.json --fd=data/A_M2_fd_M3.json --chart=data/A_M2_chart_M3.json
+struct_M3_first|certify_M2_fd.py structure 3 --centre=data/A_M_refine_M3_c.json --fd=data/A_M2_fd_M3.json
+chart_M3|certify_M2.py chart 3 --centre=data/A_M_refine_M3_c.json --use_out --fd=data/A_M2_fd_M3.json --out=data/audit_chart_M3.json
+chart_M5|certify_M2.py chart 5 --centre=data/A_M_refine_M5_d.json --use_out --fd=data/A_M2_fd_M5.json --out=data/audit_chart_M5.json
+chart_M1|certify_M2.py chart 1 --centre=data/A_M_point_M1.json --fd=data/A_M2_fd_M1.json --out=data/audit_chart_M1.json
+b7_ift|b7_ift.py --adj=b7_adjoint.json --jump=b5_jump_d0_1e7.json --json=audit_b7_ift.json
+b7_ift_d0_1e6|b7_ift.py --adj=b7_adjoint.json --jump=b5_jump_d0_1e6.json
+b7_ift_d0_0|b7_ift.py --adj=b7_adjoint.json --jump=b5_jump.json
+lemma6_krawczyk|lemma6_path.py krawczyk --point=lemma6_path_point.json --box=lemma6_path_box_1e-9.json
+b5_bounds|b5_bounds.py
+b8m_lc|b8m_lc.py 4 73.89 --rA=2e-6 --rW=2e-6 --lip --log=audit_b8m_lc_K4.log
+m1_c1|certify_M.py m1
+path_point|lemma6_path.py point --out=audit_path_point.json
+path_box|lemma6_path.py box --h=1e-9 --out=audit_path_box.json
+box_M1|certify_M2.py box 1 --chart=data/A_M2_chart_M1.json --h=1e-6 --w=0 --out=data/audit_box_M1.json --log=logs/audit_box_M1.log

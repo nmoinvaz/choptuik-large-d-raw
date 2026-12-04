@@ -1,0 +1,21 @@
+nmoinvaz/choptuik-large-d#1170 #1167: lint scan of la sites, cross-platform bit test, conditioning guard in la.py
+
+PRRT_kwDOVPE7OM6_mg_0  solver/proof/la.py:168  coderabbitai (bot)  comment 4797360288
+  **<picture><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg" width="16" height="16" align="absmiddle" alt=""></picture> Minor** · **Functional Correctness** · **Quick win**
+
+  **Compute the condition number without overflowing an individual norm.**
+
+  In flint mode, let `s = 2.0**1023` and `A = s * np.array([[1., 1.], [1., -1.]])`. Its condition number is 2, and its inverse has representable entries `±2.0**-1024`.
+
+  However, `norm1(A)` returns infinity because its column sums overflow. Line 168 therefore produces infinity, and `inv(A)` raises `IllConditioned`. Before this change, the call returned the finite inverse.
+
+  Use scaled norms with separate exponents when computing their product. This must accept both `A` and its unscaled counterpart without changing the returned inverse.
+
+PRRT_kwDOVPE7OM6_mg_4  solver/proof/la.py:194  coderabbitai (bot)  comment 4797360296
+  **<picture><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/major-16.svg" width="16" height="16" align="absmiddle" alt=""></picture> Major** · **Stability & Availability** · **Quick win**
+
+  **Ill-conditioned solves can bypass the proof-check fallbacks.**
+
+  `la.solve` now raises `IllConditioned` when the 1-norm condition number exceeds the default threshold. That happens when `cond * 2**-53 > 1e-8`, which is a condition number above about `9.0e7`. `IllConditioned` is not caught by the `except (np.linalg.LinAlgError, ZeroDivisionError)` clauses around the solves. Those clauses route a failed solve to the failure path. For a nearly singular `I - L`, the exception now aborts the supersolution check in `b5_bounds.py` and the fallback in `contraction_check` in `b8m_lc.py`. Add the new exception to both handlers.
+
+2 threads (2 bot, 0 human), 0 review-body findings

@@ -1,0 +1,13 @@
+control: certify_M.py plan with RT = 1e-8 (the strict default) in place of 1.0
+== plan --centre=data/A_M_refine_M5_a.json
+    raise IllConditioned(msg)
+la.IllConditioned: la.inv: the 1-norm condition number of this 6 x 6 matrix is 3.523e+15, so its inv is good to about 3.9e-01 relative and 1.0e-08 was asked (pass rtol= to ask for less)
+exit 1
+== plan --centre=data/A_M_refine_M5_d.json
+    raise IllConditioned(msg)
+la.IllConditioned: la.inv: the 1-norm condition number of this 6 x 6 matrix is 3.523e+15, so its inv is good to about 3.9e-01 relative and 1.0e-08 was asked (pass rtol= to ask for less)
+exit 1
+== plan --centre=data/A_M_refine_M3_c.json
+ [ 0.004 -0.021]]
+   condition of Dg 4.73e+07; of the tilted, block-triangular Dg T: 4.59e+07
+exit 0

@@ -1,0 +1,30 @@
+nmoinvaz/choptuik-large-d#1170 #1167: lint scan of la sites, cross-platform bit test, conditioning guard in la.py
+
+PRRT_kwDOVPE7OM6_mSJt  solver/proof/la.py:142  coderabbitai (bot)  comment 4797260576
+  **<picture><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg" width="16" height="16" align="absmiddle" alt=""></picture> Minor** · **Functional Correctness** · **Quick win**
+
+  **Compute complex magnitudes without intermediate overflow or underflow.**
+
+  For `a = [[1e200+0j]]`, the condition number is 1. This expression returns infinity for `norm1(a)` and zero for `norm1(a^-1)`. Then `cond1` returns NaN, and `inv` raises `IllConditioned`.
+
+  Use an overflow-/underflow-safe magnitude calculation that preserves the deterministic-numerics contract. Check both large and small complex scales, as well as the existing `3+4j` case.
+
+PRRT_kwDOVPE7OM6_mSJw  solver/proof/step5_compare.py:99  coderabbitai (bot)  comment 4797260583
+  **<picture><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg" width="16" height="16" align="absmiddle" alt=""></picture> Minor** · **Functional Correctness** · **Quick win**
+
+  **Reject unknown IDs and empty step selections.**
+
+  With `--stage=4 --only=ci_plan_M55`, this selector returns no steps. Then `compare` checks no exits, outputs or logs and exits successfully. `table` also reports success.
+
+  Validate every requested ID against the selected stages. Reject an empty selection before any comparison. Keep valid subsets, such as `--only=ci_plan_M5`, supported.
+
+PRRT_kwDOVPE7OM6_mSJ2  solver/proof/step5_compare.py:216  coderabbitai (bot)  comment 4797260593
+  **<picture><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/amber-16.svg" width="16" height="16" align="absmiddle" alt=""></picture> Minor** · **Functional Correctness** · **Quick win**
+
+  **Include required files that are missing from every folder.**
+
+  For two empty folders and `--only=ci_plan_M5`, `hashes` returns no entries. This file list is empty, so `table` returns `bad=0` although both folders lack `step_logs/ci_plan_M5.log`.
+
+  Build the required file list from the selected inventory, not only from existing files. Preserve the allowance for absent outputs from expected-failure steps.
+
+3 threads (3 bot, 0 human), 0 review-body findings

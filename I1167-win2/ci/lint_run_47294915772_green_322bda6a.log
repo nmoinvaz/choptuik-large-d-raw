@@ -1,0 +1,479 @@
+la.py call sites	Set up job	﻿2026-12-04T08:08:19.6185180Z Current runner version: '2.338.2'
+la.py call sites	Set up job	2026-12-04T08:08:19.6204007Z ##[group]Runner Image Provisioner
+la.py call sites	Set up job	2026-12-04T08:08:19.6204744Z Hosted Compute Agent
+la.py call sites	Set up job	2026-12-04T08:08:19.6205219Z Version: 20261111.635
+la.py call sites	Set up job	2026-12-04T08:08:19.6205711Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+la.py call sites	Set up job	2026-12-04T08:08:19.6206267Z Build Date: 2026-11-11T01:49:01Z
+la.py call sites	Set up job	2026-12-04T08:08:19.6206765Z Worker ID: {d93419f3-d58c-4f60-8235-f0d6c39eec56}
+la.py call sites	Set up job	2026-12-04T08:08:19.6207273Z Region: us-west-2
+la.py call sites	Set up job	2026-12-04T08:08:19.6207693Z Cloud: AWS
+la.py call sites	Set up job	2026-12-04T08:08:19.6208073Z ##[endgroup]
+la.py call sites	Set up job	2026-12-04T08:08:19.6209039Z ##[group]Operating System
+la.py call sites	Set up job	2026-12-04T08:08:19.6209471Z Ubuntu
+la.py call sites	Set up job	2026-12-04T08:08:19.6209831Z 26.04.1
+la.py call sites	Set up job	2026-12-04T08:08:19.6210268Z LTS
+la.py call sites	Set up job	2026-12-04T08:08:19.6210635Z ##[endgroup]
+la.py call sites	Set up job	2026-12-04T08:08:19.6211036Z ##[group]Runner Image
+la.py call sites	Set up job	2026-12-04T08:08:19.6211461Z Image: ubuntu-26.04
+la.py call sites	Set up job	2026-12-04T08:08:19.6211853Z Version: 20261129.15.1
+la.py call sites	Set up job	2026-12-04T08:08:19.6212649Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+la.py call sites	Set up job	2026-12-04T08:08:19.6214187Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+la.py call sites	Set up job	2026-12-04T08:08:19.6214892Z ##[endgroup]
+la.py call sites	Set up job	2026-12-04T08:08:19.6215771Z ##[group]GITHUB_TOKEN Permissions
+la.py call sites	Set up job	2026-12-04T08:08:19.6217348Z Contents: read
+la.py call sites	Set up job	2026-12-04T08:08:19.6217797Z Metadata: read
+la.py call sites	Set up job	2026-12-04T08:08:19.6218226Z ##[endgroup]
+la.py call sites	Set up job	2026-12-04T08:08:19.6219704Z Secret source: Actions
+la.py call sites	Set up job	2026-12-04T08:08:19.6220390Z Cache mode: write
+la.py call sites	Set up job	2026-12-04T08:08:19.6220875Z Prepare workflow directory
+la.py call sites	Set up job	2026-12-04T08:08:19.6490907Z Prepare all required actions
+la.py call sites	Set up job	2026-12-04T08:08:19.6541516Z Getting action download info
+la.py call sites	Set up job	2026-12-04T08:08:19.9957516Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+la.py call sites	Set up job	2026-12-04T08:08:21.4657455Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+la.py call sites	Set up job	2026-12-04T08:08:21.7362762Z Complete job name: la.py call sites
+la.py call sites	Checkout repository	﻿2026-12-04T08:08:21.8079319Z ##[group]Run actions/checkout@v7
+la.py call sites	Checkout repository	2026-12-04T08:08:21.8080638Z with:
+la.py call sites	Checkout repository	2026-12-04T08:08:21.8081515Z   persist-credentials: false
+la.py call sites	Checkout repository	2026-12-04T08:08:21.8082528Z   repository: nmoinvaz/choptuik-large-d
+la.py call sites	Checkout repository	2026-12-04T08:08:21.8089918Z   token: ***
+la.py call sites	Checkout repository	2026-12-04T08:08:21.8090757Z   ssh-strict: true
+la.py call sites	Checkout repository	2026-12-04T08:08:21.8091556Z   ssh-user: git
+la.py call sites	Checkout repository	2026-12-04T08:08:21.8092317Z   clean: true
+la.py call sites	Checkout repository	2026-12-04T08:08:21.8093199Z   sparse-checkout-cone-mode: true
+la.py call sites	Checkout repository	2026-12-04T08:08:21.8094293Z   fetch-depth: 1
+la.py call sites	Checkout repository	2026-12-04T08:08:21.8095141Z   fetch-tags: false
+la.py call sites	Checkout repository	2026-12-04T08:08:21.8095944Z   show-progress: true
+la.py call sites	Checkout repository	2026-12-04T08:08:21.8096756Z   lfs: false
+la.py call sites	Checkout repository	2026-12-04T08:08:21.8097507Z   submodules: false
+la.py call sites	Checkout repository	2026-12-04T08:08:21.8098286Z   set-safe-directory: true
+la.py call sites	Checkout repository	2026-12-04T08:08:21.8099185Z   allow-unsafe-pr-checkout: false
+la.py call sites	Checkout repository	2026-12-04T08:08:21.8100275Z ##[endgroup]
+la.py call sites	Checkout repository	2026-12-04T08:08:26.1970915Z Syncing repository: nmoinvaz/choptuik-large-d
+la.py call sites	Checkout repository	2026-12-04T08:08:26.1972805Z ##[group]Getting Git version info
+la.py call sites	Checkout repository	2026-12-04T08:08:26.1973413Z Working directory is '/home/runner/work/choptuik-large-d/choptuik-large-d'
+la.py call sites	Checkout repository	2026-12-04T08:08:26.1974923Z [command]/usr/bin/git version
+la.py call sites	Checkout repository	2026-12-04T08:08:26.1975424Z git version 2.56.1
+la.py call sites	Checkout repository	2026-12-04T08:08:26.1982126Z ##[endgroup]
+la.py call sites	Checkout repository	2026-12-04T08:08:26.1990574Z Temporarily overriding HOME='/home/runner/work/_temp/729aa42f-1286-4bd5-bcab-eb8e2edb3852' before making global git config changes
+la.py call sites	Checkout repository	2026-12-04T08:08:26.1991741Z Adding repository directory to the temporary git global config as a safe directory
+la.py call sites	Checkout repository	2026-12-04T08:08:26.1994137Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/choptuik-large-d/choptuik-large-d
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2470636Z Deleting the contents of '/home/runner/work/choptuik-large-d/choptuik-large-d'
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2475852Z ##[group]Determining repository object format
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2477186Z ##[endgroup]
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2477946Z ##[group]Initializing the repository
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2484433Z [command]/usr/bin/git init /home/runner/work/choptuik-large-d/choptuik-large-d
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2654009Z hint: Using 'master' as the name for the initial branch. This default branch name
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2655658Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2656502Z hint: to use in all of your new repositories, which will suppress this warning,
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2657079Z hint: call:
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2657710Z hint:
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2658259Z hint: 	git config --global init.defaultBranch <name>
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2658714Z hint:
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2659282Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2660018Z hint: 'development'. The just-created branch can be renamed via this command:
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2660573Z hint:
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2660976Z hint: 	git branch -m <name>
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2661404Z hint:
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2661914Z hint: Disable this message with "git config set advice.defaultBranchName false"
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2682441Z Initialized empty Git repository in /home/runner/work/choptuik-large-d/choptuik-large-d/.git/
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2696526Z [command]/usr/bin/git remote add origin https://github.com/nmoinvaz/choptuik-large-d
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2772576Z ##[endgroup]
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2773125Z ##[group]Disabling automatic garbage collection
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2777271Z [command]/usr/bin/git config --local gc.auto 0
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2803084Z ##[endgroup]
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2804353Z ##[group]Setting up auth
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2804723Z Removing SSH command configuration
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2808297Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+la.py call sites	Checkout repository	2026-12-04T08:08:26.2832199Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+la.py call sites	Checkout repository	2026-12-04T08:08:26.5429899Z Removing HTTP extra header
+la.py call sites	Checkout repository	2026-12-04T08:08:26.5435342Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+la.py call sites	Checkout repository	2026-12-04T08:08:26.5459444Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+la.py call sites	Checkout repository	2026-12-04T08:08:26.5636867Z Removing includeIf entries pointing to credentials config files
+la.py call sites	Checkout repository	2026-12-04T08:08:26.5641048Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+la.py call sites	Checkout repository	2026-12-04T08:08:26.5665561Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+la.py call sites	Checkout repository	2026-12-04T08:08:26.5841120Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-5ffc30dc-486a-4522-bd8f-bd6ac142bc65.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+la.py call sites	Checkout repository	2026-12-04T08:08:26.5875511Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git.path /home/runner/work/_temp/git-credentials-5ffc30dc-486a-4522-bd8f-bd6ac142bc65.config
+la.py call sites	Checkout repository	2026-12-04T08:08:26.5895402Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5ffc30dc-486a-4522-bd8f-bd6ac142bc65.config
+la.py call sites	Checkout repository	2026-12-04T08:08:26.5921009Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5ffc30dc-486a-4522-bd8f-bd6ac142bc65.config
+la.py call sites	Checkout repository	2026-12-04T08:08:26.5941522Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5ffc30dc-486a-4522-bd8f-bd6ac142bc65.config
+la.py call sites	Checkout repository	2026-12-04T08:08:26.5958848Z ##[endgroup]
+la.py call sites	Checkout repository	2026-12-04T08:08:26.5959496Z ##[group]Fetching the repository
+la.py call sites	Checkout repository	2026-12-04T08:08:26.5964091Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +582eafff93a088280a0728b1434085b5f7237f91:refs/remotes/pull/1170/merge
+la.py call sites	Checkout repository	2026-12-04T08:08:28.4102696Z From https://github.com/nmoinvaz/choptuik-large-d
+la.py call sites	Checkout repository	2026-12-04T08:08:28.4104184Z  * [new ref]         582eafff93a088280a0728b1434085b5f7237f91 -> pull/1170/merge
+la.py call sites	Checkout repository	2026-12-04T08:08:28.4112307Z ##[endgroup]
+la.py call sites	Checkout repository	2026-12-04T08:08:28.4113132Z ##[group]Determining the checkout info
+la.py call sites	Checkout repository	2026-12-04T08:08:28.4118158Z ##[endgroup]
+la.py call sites	Checkout repository	2026-12-04T08:08:28.4118662Z [command]/usr/bin/git sparse-checkout disable
+la.py call sites	Checkout repository	2026-12-04T08:08:28.4165264Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+la.py call sites	Checkout repository	2026-12-04T08:08:28.4188576Z ##[group]Checking out the ref
+la.py call sites	Checkout repository	2026-12-04T08:08:28.4192076Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/1170/merge
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0544563Z Note: switching to 'refs/remotes/pull/1170/merge'.
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0544991Z 
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0545175Z You are in 'detached HEAD' state. You can look around, make experimental
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0545793Z changes and commit them, and you can discard any commits you make in this
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0546320Z state without impacting any branches by switching back to a branch.
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0546608Z 
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0546791Z If you want to create a new branch to retain commits you create, you may
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0547250Z do so (now or later) by using -c with the switch command. Example:
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0547482Z 
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0547594Z   git switch -c <new-branch-name>
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0547751Z 
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0547902Z Or undo this operation with:
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0548125Z 
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0548241Z   git switch -
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0548461Z 
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0548673Z Turn off this advice by setting config variable advice.detachedHead to false
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0548924Z 
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0549235Z HEAD is now at 582eaff Merge 322bda6a715bf1d6a641360d2c711ae09b608a07 into e423f28353f84eb91ae5bd32b12045b426f27ec0
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0574832Z ##[endgroup]
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0625462Z [command]/usr/bin/git log -1 --format=%H
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0647109Z 582eafff93a088280a0728b1434085b5f7237f91
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0655868Z ##[group]Removing auth
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0656214Z Removing SSH command configuration
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0656700Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0678341Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0895175Z Removing HTTP extra header
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0897972Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+la.py call sites	Checkout repository	2026-12-04T08:08:29.0919440Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1094717Z Removing includeIf entries pointing to credentials config files
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1098138Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1114028Z includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git.path
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1114937Z includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git/worktrees/*.path
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1115423Z includeif.gitdir:/github/workspace/.git.path
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1115840Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1120638Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git.path
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1135748Z /home/runner/work/_temp/git-credentials-5ffc30dc-486a-4522-bd8f-bd6ac142bc65.config
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1144310Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-5ffc30dc\-486a\-4522\-bd8f\-bd6ac142bc65\.config
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1164917Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git/worktrees/*.path
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1179931Z /home/runner/work/_temp/git-credentials-5ffc30dc-486a-4522-bd8f-bd6ac142bc65.config
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1185589Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-5ffc30dc\-486a\-4522\-bd8f\-bd6ac142bc65\.config
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1208356Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1224061Z /github/runner_temp/git-credentials-5ffc30dc-486a-4522-bd8f-bd6ac142bc65.config
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1228125Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-5ffc30dc\-486a\-4522\-bd8f\-bd6ac142bc65\.config
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1249600Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1265350Z /github/runner_temp/git-credentials-5ffc30dc-486a-4522-bd8f-bd6ac142bc65.config
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1270195Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-5ffc30dc\-486a\-4522\-bd8f\-bd6ac142bc65\.config
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1291522Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1464703Z Removing credentials config '/home/runner/work/_temp/git-credentials-5ffc30dc-486a-4522-bd8f-bd6ac142bc65.config'
+la.py call sites	Checkout repository	2026-12-04T08:08:29.1470526Z ##[endgroup]
+la.py call sites	Install Python	﻿2026-12-04T08:08:29.1668800Z ##[group]Run actions/setup-python@v7
+la.py call sites	Install Python	2026-12-04T08:08:29.1669105Z with:
+la.py call sites	Install Python	2026-12-04T08:08:29.1669333Z   python-version: 3.12
+la.py call sites	Install Python	2026-12-04T08:08:29.1669581Z   check-latest: false
+la.py call sites	Install Python	2026-12-04T08:08:29.1671507Z   token: ***
+la.py call sites	Install Python	2026-12-04T08:08:29.1671802Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+la.py call sites	Install Python	2026-12-04T08:08:29.1672179Z   update-environment: true
+la.py call sites	Install Python	2026-12-04T08:08:29.1672438Z   allow-prereleases: false
+la.py call sites	Install Python	2026-12-04T08:08:29.1672687Z   freethreaded: false
+la.py call sites	Install Python	2026-12-04T08:08:29.1672907Z ##[endgroup]
+la.py call sites	Install Python	2026-12-04T08:08:29.2538225Z ##[group]Installed versions
+la.py call sites	Install Python	2026-12-04T08:08:29.6822533Z Successfully set up CPython (3.12.16)
+la.py call sites	Install Python	2026-12-04T08:08:29.6823772Z ##[endgroup]
+la.py call sites	Scan for raw float64 linear algebra	﻿2026-12-04T08:08:29.6955230Z ##[group]Run python solver/proof/check_la_sites.py
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:29.6955821Z ^[[36;1mpython solver/proof/check_la_sites.py^[[0m
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:29.6956262Z ^[[36;1mpython solver/proof/check_la_sites.py --selftest^[[0m
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:29.7332399Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:29.7332777Z env:
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:29.7333103Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:29.7333487Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:29.7334048Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:29.7334451Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:29.7334795Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:29.7335138Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:29.7335437Z ##[endgroup]
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:33.5866390Z check_la_sites: 209 files (209 under solver/proof, 0 outside it), 795 sites, 795 exempt (107 in the 29 files of the claim of #1159, 688 outside it), 0 left, 0 stale exemptions
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5442654Z ok   planted group 1 ball sin, cos, exp: all 3 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5443272Z ok   planted group 2 an alias of numpy or scipy: all 6 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5443823Z ok   planted group 3 numpy.linalg: all 12 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5444220Z ok   planted group 4 a product: all 6 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5444518Z ok   planted group 5 a numpy ufunc: all 8 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5444830Z ok   planted group 6 libm: all 4 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5445124Z ok   planted group 7 a float power: all 5 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5445780Z ok   planted group 8 getattr: all 2 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5446102Z ok   planted group 9 a bare reference: all 3 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5446416Z ok   planted group 10 another ball function: all 4 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5446769Z ok   planted group 11 a ball power: all 2 found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5447070Z ok   11 groups, 55 planted violations, all found
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5447379Z ok   12 things that are not sites are not reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5447872Z ok   a planted site in a certified function is an error, in an exempt one it is not, and a kind-specific exemption holds only for its kind
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5448346Z ok   the repository has no site left outside the exemptions
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5448655Z ok   every exemption matches a real site
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5448989Z ok   control: a ball exp added to a certified module is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5449378Z ok   control: np.linalg.svd added to a certified module is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5449764Z ok   control: a float power added to a certified module is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5450110Z ok   control: getattr added to a certified module is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5450567Z ok   control: a site added to stored_set (the one function of fixed_point_M_b.py that the start cover reads) is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5451122Z ok   control: np.linalg.inv(D1) put back in place of the inverse in certify_M2_fd.py structure is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5451607Z ok   control: Dg @ T put back in place of the product Dg T in certify_M2_fd.py structure is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5452133Z ok   control: np.einsum("ia,ajk->ijk", Y, D2) put back in place of the contraction in certify_M2_fd.py structure is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5452714Z ok   control: DoH @ np.linalg.inv(DHH) put back in place of the leakage L in certify_M.py plan is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5453254Z ok   control: Doo - L @ DHo put back in place of the Schur complement S in certify_M.py plan is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5453952Z ok   control: -np.linalg.solve(DHH, DHo) put back in place of the tilt C in certify_M.py plan is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5454454Z ok   control: np.linalg.cond(D) put back in place of the condition of Dg in certify_M.py plan is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5454943Z ok   b5_bounds.py perron is routed: no function-wide exemption and none for a numpy.linalg call
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5455625Z ok   control: np.linalg.eig put back in place of the eigenvector in b5_bounds.py perron is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5456110Z ok   b5_bounds.py run is routed: no function-wide exemption and none for a numpy.linalg call
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5456589Z ok   control: np.linalg.solve put back in place of the solve in b5_bounds.py run is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5457047Z ok   b7_ift.py krawczyk is routed: no function-wide exemption and none for a numpy.linalg call
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5457506Z ok   control: np.linalg.inv put back in place of the inverse in b7_ift.py krawczyk is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5458005Z ok   b8m_lc.py contraction_check is routed: no function-wide exemption and none for a numpy.linalg call
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5458480Z ok   control: float put back in place of the radius in b8m_lc.py contraction_check is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5458956Z ok   control: np.linalg.solve put back in place of the solve in b8m_lc.py contraction_check is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5459421Z ok   every *.py under solver/proof is scanned, except la.py and detla.py
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5459746Z ok   a tree of one clean file has no site
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5460091Z ok   control: np.linalg.inv planted in a new top-level file is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5460484Z ok   control: np.linalg.inv planted in a new file in a new subdirectory is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5460901Z ok   control: np.linalg.inv planted in a step 5 script outside the root is reported
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5461270Z ok   the tree is clean again once the plants are removed
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5461592Z ok   control: a step 5 command that names a missing script is an error
+la.py call sites	Scan for raw float64 linear algebra	2026-12-04T08:08:53.5462010Z SELFTEST PASS
+la.py call sites	Planted raw inverse is reported	﻿2026-12-04T08:08:53.5587006Z ##[group]Run cat > solver/proof/zz_planted_la_site.py <<'PY'
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5587427Z ^[[36;1mcat > solver/proof/zz_planted_la_site.py <<'PY'^[[0m
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5587801Z ^[[36;1mimport numpy as np^[[0m
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5588089Z ^[[36;1m^[[0m
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5588304Z ^[[36;1m^[[0m
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5588517Z ^[[36;1mdef planted(a):^[[0m
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5589234Z ^[[36;1m    return np.linalg.inv(a)^[[0m
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5589519Z ^[[36;1mPY^[[0m
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5589920Z ^[[36;1mset +e; python solver/proof/check_la_sites.py > "$RUNNER_TEMP/planted.out"; rc=$?; set -e^[[0m
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5590349Z ^[[36;1mmv solver/proof/zz_planted_la_site.py "$RUNNER_TEMP/"^[[0m
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5590690Z ^[[36;1mcat "$RUNNER_TEMP/planted.out"^[[0m
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5590938Z ^[[36;1mtest $rc -eq 1^[[0m
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5591280Z ^[[36;1mgrep -q "SITE LEFT: zz_planted_la_site.py" "$RUNNER_TEMP/planted.out"^[[0m
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5609980Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5610436Z env:
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5610717Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5611092Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5611461Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5611833Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5612223Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5612602Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:53.5612981Z ##[endgroup]
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:56.1721460Z SITE LEFT: zz_planted_la_site.py:5 in planted: np.linalg.inv  np.linalg.inv
+la.py call sites	Planted raw inverse is reported	2026-12-04T08:08:56.1722228Z check_la_sites: 210 files (210 under solver/proof, 0 outside it), 796 sites, 795 exempt (107 in the 29 files of the claim of #1159, 688 outside it), 1 left, 0 stale exemptions
+la.py call sites	Post Install Python	﻿2026-12-04T08:08:56.1822548Z Post job cleanup.
+la.py call sites	Post Checkout repository	﻿2026-12-04T08:08:56.2866058Z Post job cleanup.
+la.py call sites	Post Checkout repository	2026-12-04T08:08:56.3565051Z [command]/usr/bin/git version
+la.py call sites	Post Checkout repository	2026-12-04T08:08:56.3599232Z git version 2.56.1
+la.py call sites	Post Checkout repository	2026-12-04T08:08:56.3627302Z Temporarily overriding HOME='/home/runner/work/_temp/d02ace76-68b1-4390-a9eb-f690ae2d8ada' before making global git config changes
+la.py call sites	Post Checkout repository	2026-12-04T08:08:56.3628092Z Adding repository directory to the temporary git global config as a safe directory
+la.py call sites	Post Checkout repository	2026-12-04T08:08:56.3631679Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/choptuik-large-d/choptuik-large-d
+la.py call sites	Post Checkout repository	2026-12-04T08:08:56.3658227Z Removing SSH command configuration
+la.py call sites	Post Checkout repository	2026-12-04T08:08:56.3663725Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+la.py call sites	Post Checkout repository	2026-12-04T08:08:56.3689443Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+la.py call sites	Post Checkout repository	2026-12-04T08:08:56.3881043Z Removing HTTP extra header
+la.py call sites	Post Checkout repository	2026-12-04T08:08:56.3885479Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+la.py call sites	Post Checkout repository	2026-12-04T08:08:56.3909604Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+la.py call sites	Post Checkout repository	2026-12-04T08:08:56.4128638Z Removing includeIf entries pointing to credentials config files
+la.py call sites	Post Checkout repository	2026-12-04T08:08:56.4133036Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+la.py call sites	Post Checkout repository	2026-12-04T08:08:56.4154208Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+la.py call sites	Complete job	﻿2026-12-04T08:08:56.4438237Z Cleaning up orphan processes
+Proof status	Set up job	﻿2026-12-04T08:08:19.2845738Z Current runner version: '2.338.2'
+Proof status	Set up job	2026-12-04T08:08:19.2872204Z ##[group]Runner Image Provisioner
+Proof status	Set up job	2026-12-04T08:08:19.2873167Z Hosted Compute Agent
+Proof status	Set up job	2026-12-04T08:08:19.2873743Z Version: 20261111.635
+Proof status	Set up job	2026-12-04T08:08:19.2874314Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Proof status	Set up job	2026-12-04T08:08:19.2875029Z Build Date: 2026-11-11T01:49:01Z
+Proof status	Set up job	2026-12-04T08:08:19.2875657Z Worker ID: {9e0082a0-522d-4a49-b73e-d3745354379f}
+Proof status	Set up job	2026-12-04T08:08:19.2876304Z Region: westus3
+Proof status	Set up job	2026-12-04T08:08:19.2876893Z Cloud: Azure
+Proof status	Set up job	2026-12-04T08:08:19.2877377Z ##[endgroup]
+Proof status	Set up job	2026-12-04T08:08:19.2878876Z ##[group]Operating System
+Proof status	Set up job	2026-12-04T08:08:19.2879461Z Ubuntu
+Proof status	Set up job	2026-12-04T08:08:19.2879977Z 26.04.1
+Proof status	Set up job	2026-12-04T08:08:19.2880502Z LTS
+Proof status	Set up job	2026-12-04T08:08:19.2880990Z ##[endgroup]
+Proof status	Set up job	2026-12-04T08:08:19.2881547Z ##[group]Runner Image
+Proof status	Set up job	2026-12-04T08:08:19.2882525Z Image: ubuntu-26.04
+Proof status	Set up job	2026-12-04T08:08:19.2883113Z Version: 20261129.15.1
+Proof status	Set up job	2026-12-04T08:08:19.2884111Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Proof status	Set up job	2026-12-04T08:08:19.2885735Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Proof status	Set up job	2026-12-04T08:08:19.2886615Z ##[endgroup]
+Proof status	Set up job	2026-12-04T08:08:19.2887788Z ##[group]GITHUB_TOKEN Permissions
+Proof status	Set up job	2026-12-04T08:08:19.2889901Z Contents: read
+Proof status	Set up job	2026-12-04T08:08:19.2890534Z Metadata: read
+Proof status	Set up job	2026-12-04T08:08:19.2891085Z ##[endgroup]
+Proof status	Set up job	2026-12-04T08:08:19.2893408Z Secret source: Actions
+Proof status	Set up job	2026-12-04T08:08:19.2894392Z Cache mode: write
+Proof status	Set up job	2026-12-04T08:08:19.2895094Z Prepare workflow directory
+Proof status	Set up job	2026-12-04T08:08:19.3309538Z Prepare all required actions
+Proof status	Set up job	2026-12-04T08:08:19.3383201Z Getting action download info
+Proof status	Set up job	2026-12-04T08:08:19.6248515Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Proof status	Set up job	2026-12-04T08:08:19.7161368Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+Proof status	Set up job	2026-12-04T08:08:19.8857793Z Complete job name: Proof status
+Proof status	Checkout repository	﻿2026-12-04T08:08:20.0308641Z ##[group]Run actions/checkout@v7
+Proof status	Checkout repository	2026-12-04T08:08:20.0309572Z with:
+Proof status	Checkout repository	2026-12-04T08:08:20.0310023Z   persist-credentials: false
+Proof status	Checkout repository	2026-12-04T08:08:20.0310538Z   repository: nmoinvaz/choptuik-large-d
+Proof status	Checkout repository	2026-12-04T08:08:20.0314714Z   token: ***
+Proof status	Checkout repository	2026-12-04T08:08:20.0315123Z   ssh-strict: true
+Proof status	Checkout repository	2026-12-04T08:08:20.0315534Z   ssh-user: git
+Proof status	Checkout repository	2026-12-04T08:08:20.0315966Z   clean: true
+Proof status	Checkout repository	2026-12-04T08:08:20.0316413Z   sparse-checkout-cone-mode: true
+Proof status	Checkout repository	2026-12-04T08:08:20.0316928Z   fetch-depth: 1
+Proof status	Checkout repository	2026-12-04T08:08:20.0317358Z   fetch-tags: false
+Proof status	Checkout repository	2026-12-04T08:08:20.0317801Z   show-progress: true
+Proof status	Checkout repository	2026-12-04T08:08:20.0318246Z   lfs: false
+Proof status	Checkout repository	2026-12-04T08:08:20.0318656Z   submodules: false
+Proof status	Checkout repository	2026-12-04T08:08:20.0319099Z   set-safe-directory: true
+Proof status	Checkout repository	2026-12-04T08:08:20.0319592Z   allow-unsafe-pr-checkout: false
+Proof status	Checkout repository	2026-12-04T08:08:20.0320406Z ##[endgroup]
+Proof status	Checkout repository	2026-12-04T08:08:20.3207260Z Syncing repository: nmoinvaz/choptuik-large-d
+Proof status	Checkout repository	2026-12-04T08:08:20.3210914Z ##[group]Getting Git version info
+Proof status	Checkout repository	2026-12-04T08:08:20.3212846Z Working directory is '/home/runner/work/choptuik-large-d/choptuik-large-d'
+Proof status	Checkout repository	2026-12-04T08:08:20.3215535Z [command]/usr/bin/git version
+Proof status	Checkout repository	2026-12-04T08:08:20.3216571Z git version 2.56.1
+Proof status	Checkout repository	2026-12-04T08:08:20.3238724Z ##[endgroup]
+Proof status	Checkout repository	2026-12-04T08:08:20.3250914Z Temporarily overriding HOME='/home/runner/work/_temp/bdb27e68-b0dc-461e-bad6-fd2c17fee58d' before making global git config changes
+Proof status	Checkout repository	2026-12-04T08:08:20.3254086Z Adding repository directory to the temporary git global config as a safe directory
+Proof status	Checkout repository	2026-12-04T08:08:20.3257161Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/choptuik-large-d/choptuik-large-d
+Proof status	Checkout repository	2026-12-04T08:08:20.3370848Z Deleting the contents of '/home/runner/work/choptuik-large-d/choptuik-large-d'
+Proof status	Checkout repository	2026-12-04T08:08:20.3381557Z ##[group]Determining repository object format
+Proof status	Checkout repository	2026-12-04T08:08:20.3384308Z ##[endgroup]
+Proof status	Checkout repository	2026-12-04T08:08:20.3386180Z ##[group]Initializing the repository
+Proof status	Checkout repository	2026-12-04T08:08:20.3388215Z [command]/usr/bin/git init /home/runner/work/choptuik-large-d/choptuik-large-d
+Proof status	Checkout repository	2026-12-04T08:08:20.3485799Z hint: Using 'master' as the name for the initial branch. This default branch name
+Proof status	Checkout repository	2026-12-04T08:08:20.3488852Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Proof status	Checkout repository	2026-12-04T08:08:20.3491245Z hint: to use in all of your new repositories, which will suppress this warning,
+Proof status	Checkout repository	2026-12-04T08:08:20.3493226Z hint: call:
+Proof status	Checkout repository	2026-12-04T08:08:20.3494291Z hint:
+Proof status	Checkout repository	2026-12-04T08:08:20.3495643Z hint: 	git config --global init.defaultBranch <name>
+Proof status	Checkout repository	2026-12-04T08:08:20.3499599Z hint:
+Proof status	Checkout repository	2026-12-04T08:08:20.3526686Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Proof status	Checkout repository	2026-12-04T08:08:20.3529719Z hint: 'development'. The just-created branch can be renamed via this command:
+Proof status	Checkout repository	2026-12-04T08:08:20.3532113Z hint:
+Proof status	Checkout repository	2026-12-04T08:08:20.3533834Z hint: 	git branch -m <name>
+Proof status	Checkout repository	2026-12-04T08:08:20.3535384Z hint:
+Proof status	Checkout repository	2026-12-04T08:08:20.3536996Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Proof status	Checkout repository	2026-12-04T08:08:20.3543804Z Initialized empty Git repository in /home/runner/work/choptuik-large-d/choptuik-large-d/.git/
+Proof status	Checkout repository	2026-12-04T08:08:20.3548550Z [command]/usr/bin/git remote add origin https://github.com/nmoinvaz/choptuik-large-d
+Proof status	Checkout repository	2026-12-04T08:08:20.3640876Z ##[endgroup]
+Proof status	Checkout repository	2026-12-04T08:08:20.3662917Z ##[group]Disabling automatic garbage collection
+Proof status	Checkout repository	2026-12-04T08:08:20.3674184Z [command]/usr/bin/git config --local gc.auto 0
+Proof status	Checkout repository	2026-12-04T08:08:20.3678808Z ##[endgroup]
+Proof status	Checkout repository	2026-12-04T08:08:20.3680762Z ##[group]Setting up auth
+Proof status	Checkout repository	2026-12-04T08:08:20.3682142Z Removing SSH command configuration
+Proof status	Checkout repository	2026-12-04T08:08:20.3683802Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Proof status	Checkout repository	2026-12-04T08:08:20.3723325Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Proof status	Checkout repository	2026-12-04T08:08:20.4262078Z Removing HTTP extra header
+Proof status	Checkout repository	2026-12-04T08:08:20.4268962Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Proof status	Checkout repository	2026-12-04T08:08:20.4306152Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Proof status	Checkout repository	2026-12-04T08:08:20.4544730Z Removing includeIf entries pointing to credentials config files
+Proof status	Checkout repository	2026-12-04T08:08:20.4549427Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Proof status	Checkout repository	2026-12-04T08:08:20.4579673Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Proof status	Checkout repository	2026-12-04T08:08:20.4811915Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-255e6086-a4ca-4edf-acb2-2d000ace06ee.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Proof status	Checkout repository	2026-12-04T08:08:20.4847088Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git.path /home/runner/work/_temp/git-credentials-255e6086-a4ca-4edf-acb2-2d000ace06ee.config
+Proof status	Checkout repository	2026-12-04T08:08:20.4874428Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-255e6086-a4ca-4edf-acb2-2d000ace06ee.config
+Proof status	Checkout repository	2026-12-04T08:08:20.4905424Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-255e6086-a4ca-4edf-acb2-2d000ace06ee.config
+Proof status	Checkout repository	2026-12-04T08:08:20.4933050Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-255e6086-a4ca-4edf-acb2-2d000ace06ee.config
+Proof status	Checkout repository	2026-12-04T08:08:20.4959210Z ##[endgroup]
+Proof status	Checkout repository	2026-12-04T08:08:20.4960160Z ##[group]Fetching the repository
+Proof status	Checkout repository	2026-12-04T08:08:20.4965262Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +582eafff93a088280a0728b1434085b5f7237f91:refs/remotes/pull/1170/merge
+Proof status	Checkout repository	2026-12-04T08:08:22.7584728Z From https://github.com/nmoinvaz/choptuik-large-d
+Proof status	Checkout repository	2026-12-04T08:08:22.7588258Z  * [new ref]         582eafff93a088280a0728b1434085b5f7237f91 -> pull/1170/merge
+Proof status	Checkout repository	2026-12-04T08:08:22.7592404Z ##[endgroup]
+Proof status	Checkout repository	2026-12-04T08:08:22.7594089Z ##[group]Determining the checkout info
+Proof status	Checkout repository	2026-12-04T08:08:22.7596627Z ##[endgroup]
+Proof status	Checkout repository	2026-12-04T08:08:22.7598148Z [command]/usr/bin/git sparse-checkout disable
+Proof status	Checkout repository	2026-12-04T08:08:22.7649195Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Proof status	Checkout repository	2026-12-04T08:08:22.7678308Z ##[group]Checking out the ref
+Proof status	Checkout repository	2026-12-04T08:08:22.7682724Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/1170/merge
+Proof status	Checkout repository	2026-12-04T08:08:23.4468696Z Note: switching to 'refs/remotes/pull/1170/merge'.
+Proof status	Checkout repository	2026-12-04T08:08:23.4469194Z 
+Proof status	Checkout repository	2026-12-04T08:08:23.4469501Z You are in 'detached HEAD' state. You can look around, make experimental
+Proof status	Checkout repository	2026-12-04T08:08:23.4470364Z changes and commit them, and you can discard any commits you make in this
+Proof status	Checkout repository	2026-12-04T08:08:23.4471052Z state without impacting any branches by switching back to a branch.
+Proof status	Checkout repository	2026-12-04T08:08:23.4471971Z 
+Proof status	Checkout repository	2026-12-04T08:08:23.4472405Z If you want to create a new branch to retain commits you create, you may
+Proof status	Checkout repository	2026-12-04T08:08:23.4473260Z do so (now or later) by using -c with the switch command. Example:
+Proof status	Checkout repository	2026-12-04T08:08:23.4473679Z 
+Proof status	Checkout repository	2026-12-04T08:08:23.4473889Z   git switch -c <new-branch-name>
+Proof status	Checkout repository	2026-12-04T08:08:23.4474220Z 
+Proof status	Checkout repository	2026-12-04T08:08:23.4474415Z Or undo this operation with:
+Proof status	Checkout repository	2026-12-04T08:08:23.4475056Z 
+Proof status	Checkout repository	2026-12-04T08:08:23.4475519Z   git switch -
+Proof status	Checkout repository	2026-12-04T08:08:23.4475826Z 
+Proof status	Checkout repository	2026-12-04T08:08:23.4476253Z Turn off this advice by setting config variable advice.detachedHead to false
+Proof status	Checkout repository	2026-12-04T08:08:23.4476899Z 
+Proof status	Checkout repository	2026-12-04T08:08:23.4477574Z HEAD is now at 582eaff Merge 322bda6a715bf1d6a641360d2c711ae09b608a07 into e423f28353f84eb91ae5bd32b12045b426f27ec0
+Proof status	Checkout repository	2026-12-04T08:08:23.4499377Z ##[endgroup]
+Proof status	Checkout repository	2026-12-04T08:08:23.4546844Z [command]/usr/bin/git log -1 --format=%H
+Proof status	Checkout repository	2026-12-04T08:08:23.4571557Z 582eafff93a088280a0728b1434085b5f7237f91
+Proof status	Checkout repository	2026-12-04T08:08:23.4580015Z ##[group]Removing auth
+Proof status	Checkout repository	2026-12-04T08:08:23.4580492Z Removing SSH command configuration
+Proof status	Checkout repository	2026-12-04T08:08:23.4584172Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Proof status	Checkout repository	2026-12-04T08:08:23.4612116Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Proof status	Checkout repository	2026-12-04T08:08:23.4845130Z Removing HTTP extra header
+Proof status	Checkout repository	2026-12-04T08:08:23.4845867Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Proof status	Checkout repository	2026-12-04T08:08:23.4872797Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Proof status	Checkout repository	2026-12-04T08:08:23.5104097Z Removing includeIf entries pointing to credentials config files
+Proof status	Checkout repository	2026-12-04T08:08:23.5107958Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Proof status	Checkout repository	2026-12-04T08:08:23.5130553Z includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git.path
+Proof status	Checkout repository	2026-12-04T08:08:23.5132148Z includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git/worktrees/*.path
+Proof status	Checkout repository	2026-12-04T08:08:23.5133145Z includeif.gitdir:/github/workspace/.git.path
+Proof status	Checkout repository	2026-12-04T08:08:23.5133848Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Proof status	Checkout repository	2026-12-04T08:08:23.5138031Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git.path
+Proof status	Checkout repository	2026-12-04T08:08:23.5158357Z /home/runner/work/_temp/git-credentials-255e6086-a4ca-4edf-acb2-2d000ace06ee.config
+Proof status	Checkout repository	2026-12-04T08:08:23.5169065Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-255e6086\-a4ca\-4edf\-acb2\-2d000ace06ee\.config
+Proof status	Checkout repository	2026-12-04T08:08:23.5202401Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git/worktrees/*.path
+Proof status	Checkout repository	2026-12-04T08:08:23.5222167Z /home/runner/work/_temp/git-credentials-255e6086-a4ca-4edf-acb2-2d000ace06ee.config
+Proof status	Checkout repository	2026-12-04T08:08:23.5230106Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-255e6086\-a4ca\-4edf\-acb2\-2d000ace06ee\.config
+Proof status	Checkout repository	2026-12-04T08:08:23.5264008Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Proof status	Checkout repository	2026-12-04T08:08:23.5282489Z /github/runner_temp/git-credentials-255e6086-a4ca-4edf-acb2-2d000ace06ee.config
+Proof status	Checkout repository	2026-12-04T08:08:23.5289007Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-255e6086\-a4ca\-4edf\-acb2\-2d000ace06ee\.config
+Proof status	Checkout repository	2026-12-04T08:08:23.5320672Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Proof status	Checkout repository	2026-12-04T08:08:23.5340595Z /github/runner_temp/git-credentials-255e6086-a4ca-4edf-acb2-2d000ace06ee.config
+Proof status	Checkout repository	2026-12-04T08:08:23.5347741Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-255e6086\-a4ca\-4edf\-acb2\-2d000ace06ee\.config
+Proof status	Checkout repository	2026-12-04T08:08:23.5377507Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Proof status	Checkout repository	2026-12-04T08:08:23.5599385Z Removing credentials config '/home/runner/work/_temp/git-credentials-255e6086-a4ca-4edf-acb2-2d000ace06ee.config'
+Proof status	Checkout repository	2026-12-04T08:08:23.5608644Z ##[endgroup]
+Proof status	Install Python	﻿2026-12-04T08:08:23.5858634Z ##[group]Run actions/setup-python@v7
+Proof status	Install Python	2026-12-04T08:08:23.5859009Z with:
+Proof status	Install Python	2026-12-04T08:08:23.5859351Z   python-version: 3.12
+Proof status	Install Python	2026-12-04T08:08:23.5859638Z   check-latest: false
+Proof status	Install Python	2026-12-04T08:08:23.5863111Z   token: ***
+Proof status	Install Python	2026-12-04T08:08:23.5863586Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+Proof status	Install Python	2026-12-04T08:08:23.5864052Z   update-environment: true
+Proof status	Install Python	2026-12-04T08:08:23.5864455Z   allow-prereleases: false
+Proof status	Install Python	2026-12-04T08:08:23.5864750Z   freethreaded: false
+Proof status	Install Python	2026-12-04T08:08:23.5865070Z ##[endgroup]
+Proof status	Install Python	2026-12-04T08:08:23.7036020Z ##[group]Installed versions
+Proof status	Install Python	2026-12-04T08:08:23.7152642Z Successfully set up CPython (3.12.16)
+Proof status	Install Python	2026-12-04T08:08:23.7153747Z ##[endgroup]
+Proof status	Proof status lint	﻿2026-12-04T08:08:23.7313979Z ##[group]Run python proof_status_lint.py
+Proof status	Proof status lint	2026-12-04T08:08:23.7314835Z ^[[36;1mpython proof_status_lint.py^[[0m
+Proof status	Proof status lint	2026-12-04T08:08:23.7315615Z ^[[36;1mset +e; python proof_status_lint.py --selftest; rc=$?; set -e^[[0m
+Proof status	Proof status lint	2026-12-04T08:08:23.7316342Z ^[[36;1mtest $rc -eq 1^[[0m
+Proof status	Proof status lint	2026-12-04T08:08:23.7362019Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Proof status	Proof status lint	2026-12-04T08:08:23.7362495Z env:
+Proof status	Proof status lint	2026-12-04T08:08:23.7362821Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Proof status	Proof status lint	2026-12-04T08:08:23.7363298Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Proof status	Proof status lint	2026-12-04T08:08:23.7363765Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Proof status	Proof status lint	2026-12-04T08:08:23.7364211Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Proof status	Proof status lint	2026-12-04T08:08:23.7364629Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Proof status	Proof status lint	2026-12-04T08:08:23.7365044Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Proof status	Proof status lint	2026-12-04T08:08:23.7365418Z ##[endgroup]
+Proof status	Proof status lint	2026-12-04T08:08:24.6828061Z proof_status_lint: 0 lines listed, 49 results in the reference
+Proof status	Proof status lint	2026-12-04T08:08:25.5702667Z proof/A_M2.md:563: review: A(M=5): reviewed (proof/A_M2_review.md; CAPD (#189, #208); the start-value lem): Theorem A(M = 5) has not been reviewed independently.
+Proof status	Proof status lint	2026-12-04T08:08:25.5705038Z proof/A_lemmas_M.md:1422: word: 6b1: certified, not proved (README.md): With these, lemma 6b₁ is proved.
+Proof status	Proof status lint	2026-12-04T08:08:25.5705769Z proof/B_chain.md:1013: open: B(1): certified (README.md): Theorem B(1) is open, future work.
+Proof status	Proof status lint	2026-12-04T08:08:25.5706354Z proof_status_lint: 3 lines listed, 49 results in the reference
+Proof status	Proof status lint	2026-12-04T08:08:25.5706875Z selftest: all 3 planted lines are listed (exit 1, as on any listed line)
+Proof status	Post Install Python	﻿2026-12-04T08:08:25.5870622Z Post job cleanup.
+Proof status	Post Checkout repository	﻿2026-12-04T08:08:25.7168925Z Post job cleanup.
+Proof status	Post Checkout repository	2026-12-04T08:08:25.8058340Z [command]/usr/bin/git version
+Proof status	Post Checkout repository	2026-12-04T08:08:25.8100904Z git version 2.56.1
+Proof status	Post Checkout repository	2026-12-04T08:08:25.8137137Z Temporarily overriding HOME='/home/runner/work/_temp/309aef67-b333-4a96-a9df-af31ed8da105' before making global git config changes
+Proof status	Post Checkout repository	2026-12-04T08:08:25.8138546Z Adding repository directory to the temporary git global config as a safe directory
+Proof status	Post Checkout repository	2026-12-04T08:08:25.8143044Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/choptuik-large-d/choptuik-large-d
+Proof status	Post Checkout repository	2026-12-04T08:08:25.8176865Z Removing SSH command configuration
+Proof status	Post Checkout repository	2026-12-04T08:08:25.8184219Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Proof status	Post Checkout repository	2026-12-04T08:08:25.8220367Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Proof status	Post Checkout repository	2026-12-04T08:08:25.8533410Z Removing HTTP extra header
+Proof status	Post Checkout repository	2026-12-04T08:08:25.8534490Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Proof status	Post Checkout repository	2026-12-04T08:08:25.8591414Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Proof status	Post Checkout repository	2026-12-04T08:08:25.8880526Z Removing includeIf entries pointing to credentials config files
+Proof status	Post Checkout repository	2026-12-04T08:08:25.8889121Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Proof status	Post Checkout repository	2026-12-04T08:08:25.8950537Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Proof status	Complete job	﻿2026-12-04T08:08:25.9364112Z Cleaning up orphan processes
