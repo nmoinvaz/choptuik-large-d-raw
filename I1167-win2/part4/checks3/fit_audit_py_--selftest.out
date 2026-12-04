@@ -1,0 +1,5 @@
+ok   a caller's rcond is passed on, so a deliberate rank cut returns numpy's [1, 0], and the call is not audited
+ok   without an rcond the call is numpy's own default (the same solution as numpy's, whichever numpy), and it is audited
+ok   a planted Vandermonde fit 40 x 22 (cond 4e+16) shows a float64 error of 1e+00
+ok   and a Vandermonde fit 40 x 4 (cond 2e+02) shows 2e-15
+SELFTEST PASS

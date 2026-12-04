@@ -1,0 +1,20 @@
+C:\Users\nathan\AppData\Local\Temp\claude\523dfab21076911b\1a0c5d8e-d913-46b1-bc96-29cee8f668ec\scratchpad\md670\dd_explore.py:58: RankWarning: Polyfit may be poorly conditioned
+  pf = np.polyfit(t, b, n - 1)[::-1]
+C:\Users\nathan\AppData\Local\Temp\claude\523dfab21076911b\1a0c5d8e-d913-46b1-bc96-29cee8f668ec\scratchpad\md670\dd_explore.py:58: RankWarning: Polyfit may be poorly conditioned
+  pf = np.polyfit(t, b, n - 1)[::-1]
+Hilbert solve, b = ones
+n= 8 cond1 3.88e+11  dd_solve 4.2e-17  numpy solve 3.5e-08  numpy inv 3.5e-08  (38 ms)
+n=10 cond1 5.60e+14  dd_solve 2.1e-17  numpy solve 7.8e-05  numpy inv 7.8e-05  (0 ms)
+n=11 cond1 2.09e+16  dd_solve 3.6e-17  numpy solve 2.5e-03  numpy inv 2.5e-03  (0 ms)
+n=12 cond1 7.62e+17  dd_solve 5.8e-17  numpy solve 5.2e-02  numpy inv 5.2e-02  (0 ms)
+n=13 cond1 1.10e+20  dd_solve 1.2e-16  numpy solve 8.6e-01  numpy inv 8.6e-01  (0 ms)
+Vandermonde least squares, m = 40 equispaced points in [0, 1], b = exp(t)
+n=12 cond2 1.18e+08  cond1(R) 1.91e+08  lstsq dd 9.6e-17  numpy lstsq 9.3e-10  np.polyfit 7.6e-09  steps 2  (3 ms)
+n=14 cond2 4.11e+09  cond1(R) 6.83e+09  lstsq dd 6.5e-17  numpy lstsq 2.6e-08  np.polyfit 5.6e-08  steps 2  (3 ms)
+n=16 cond2 1.49e+11  cond1(R) 2.55e+11  lstsq dd 7.9e-17  numpy lstsq 6.0e-07  np.polyfit 1.7e-06  steps 2  (4 ms)
+n=18 cond2 5.72e+12  cond1(R) 9.96e+12  lstsq dd 2.1e-17  numpy lstsq 2.7e-05  np.polyfit 8.1e-05  steps 2  (5 ms)
+n=20 cond2 2.33e+14  cond1(R) 4.13e+14  lstsq dd 5.1e-17  numpy lstsq 2.2e-03  np.polyfit 2.2e-03  steps 2  (7 ms)
+n=22 cond2 1.02e+16  cond1(R) 1.83e+16  lstsq dd 1.0e-16  numpy lstsq 7.3e-02  np.polyfit 7.2e-02  steps 2  (8 ms)
+eigh of Hilbert(8)
+dd   ['2.8e-17', '9.3e-18', '7.2e-17', '2.3e-17', '4.9e-17', '4.8e-17', '1.9e-17', '3.2e-17'] bound 758911959.6324371
+numpy ['4.9e-08', '2.3e-10', '3.3e-13', '1.8e-13', '4.9e-14', '7.0e-15', '3.9e-16', '2.9e-16']

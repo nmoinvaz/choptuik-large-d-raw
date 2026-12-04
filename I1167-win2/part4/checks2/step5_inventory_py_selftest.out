@@ -1,0 +1,16 @@
+ok   the steps are well formed (unique ids, `after` exists, no output twice)
+ok   every stored JSON is an output, not regenerated, or pending: none is unlisted
+ok   control: a stored JSON added to data/ that no step lists is found as unlisted
+ok   control: a step whose `after` does not exist is a problem
+ok   the centre P3 of the stage 2 covering is the one stored in lemma6b1_runs_M3_cert/ray.json
+ok   control: a step that waits for a step of another stage is a problem
+ok   every output is a path relative to solver/proof under data/, lemmas_M_runs/, lemma6b1_runs*/ or logs/, or is in ROOT_OUT
+ok   control: a file kept in solver/proof/ itself that ROOT_OUT does not list is refused
+ok   every ROOT_OUT file is the output of a step and is stored
+ok   stage 1 covers every stored file of its families: the M = 1 boxes, charts, point, the tables, the sectors, the M = 1 rows
+ok   every file of LONG is stored and no step lists it as an output
+ok   control: a LONG file that a step also lists is found
+ok   control: the M = 5 w0 and chart controls have a box step, d2check, d2mid and Krawczyk readers
+ok   every step of the CI subset exists in its stage, and its steps wait only for steps of the subset
+ok   control: a subset that names a step in the wrong stage is found
+SELFTEST PASS

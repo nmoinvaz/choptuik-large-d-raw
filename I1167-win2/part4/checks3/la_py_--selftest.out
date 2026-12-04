@@ -1,0 +1,64 @@
+ok   numpy mode: qr, norms, argsort, inv, matmul are the old numpy calls
+ok   numpy mode: perron_vector is |Re evec| of the dominant eigenvalue
+ok   numpy mode: spectral_radius is the largest |eigenvalue|
+ok   numpy mode: sin, cos, exp, cexp are the ball methods
+ok   numpy mode: fpow is the float ** (the old expression)
+ok   numpy mode: fcos and flog are libm's math.cos and math.log
+ok   numpy mode: log is the ball method and pow_pos is acb(x) ** y
+ok   numpy mode: pow_arb is the ball power x ** y of arb balls
+ok   numpy mode: gamma and hypgeom_u are the ball methods (c_exact is ignored)
+ok   flint mode: gamma and hypgeom_u are detla's, overlap the ball methods, and c_exact replaces the wide ball c
+ok   flint mode: log and pow_pos are detla's, an acb with the value of a real power, and enclose the ball methods' values
+ok   flint mode: pow_arb is detla's pow_pos, an arb, and encloses the ball power's value
+ok   flint mode: fcos and flog are detla's cos_mid and log_mid
+ok   flint mode: the functions are detla's
+ok   flint mode: spectral_radius is detla's Perron value and agrees with numpy's to 1e-13
+ok   flint mode differs from numpy mode where detla differs (qr: a different but valid Q)
+ok   flint mode: la.qr of a 40 x 40 matrix (the size of the M = 5 Lohner basis) is orthogonal and reproduces it
+ok   --la=numpy on the command line selects numpy mode and is removed from argv
+ok   the command line wins over DETLA_LA
+ok   DETLA_LA=numpy alone selects numpy mode
+ok   an unknown mode is refused
+ok   DETLA_LA_OFF=pow sends pow_pos to acb(x) ** y
+ok   DETLA_LA_OFF=pow sends pow_arb to x ** y (and the default, flint mode, does not give the same string for this ball)
+ok   DETLA_LA_OFF=cexp sends cexp to the ball method (and the default does not, for this ball)
+ok   DETLA_LA_PERTURB_QR=1 changes Q[0, 0] by one ulp
+ok   guard, flint mode: the Hilbert matrix of order 10 (cond 3.5e13) is refused by inv and by solve
+ok   guard, flint mode: a well-conditioned matrix passes, with the bits of the unguarded call
+ok   guard, flint mode: rtol asks for less (Hilbert 10 passes at rtol 1e-2) and for more (the well-conditioned matrix fails at rtol 1e-16)
+ok   guard, numpy mode: the Hilbert matrix of order 10 (cond 3.5e13) is refused by inv and by solve
+ok   guard, numpy mode: a well-conditioned matrix passes, with the bits of the unguarded call
+ok   guard, numpy mode: rtol asks for less (Hilbert 10 passes at rtol 1e-2) and for more (the well-conditioned matrix fails at rtol 1e-16)
+ok   guard: a matrix with a NaN is refused (numpy mode returns NaN without an error)
+ok   guard: cond1 of the identity is 1 and of diag(1, 1e-6) is 1e6; norm1 is the largest column sum, summed exactly
+ok   guard: complex magnitudes do not overflow or underflow: |1e200| and |1e-200| and |(3 + 4j) 1e200| and |(3 + 4j) 1e-200| are exact to a rounding, cond1 of a 1 x 1 complex matrix of either scale is 1 and inv passes it; the naive sum of squares fails there
+ok   guard: a matrix near the top of the float range (2**1023 [[1, 1], [1, -1]], cond 2, inverse entries 2**-1024) has cond1 2 and passes inv with the bits of the unguarded call, as its unscaled counterpart does; the plain 1-norm of it overflows
+ok   guard: noise='mark' returns the inverse as a Noisy array with its cond, which arithmetic keeps, records the call and warns
+ok   guard: a noise mode other than raise and mark is a ValueError, and a matrix that is not square is the arithmetic's own error
+ok   control: with U = 0 the guard is blind and the refusal of the Hilbert matrix is not seen (the test above can fail)
+ok   DETLA_LA_COND_LOG records the condition number of each call and refuses nothing
+ok   every try around la.inv or la.solve (2: b5_bounds.py:511, b8m_lc.py:616) catches IllConditioned
+ok   control: b8m_lc.py without the name in its handler is found by the walk
+ok   b8m_lc.contraction_check: the matrix I - A / lam (A of spectral radius 2) is refused by la.solve ...
+ok   ... and contraction_check goes on with its fallback weights v = 1 (rho 2, theta finite)
+ok   control: an exception that the handler does not name escapes contraction_check, so the check above can fail
+ok   dd_solve of the Hilbert matrix of order 11 (float64 entries, cond_1 1.2e+15): 4e-17 from mpmath, and every entry of dd_inv to 1e-16; np.linalg.solve 3e-03
+ok   dd_solve of the Hilbert matrix of order 12 (float64 entries, cond_1 4.0e+16): 6e-17 from mpmath, and every entry of dd_inv to 1e-16; np.linalg.solve 5e-02
+ok   lstsq and polyfit, Vandermonde 40 x 20 (cond_2 2.3e+14): 5e-17 and 5e-17 from mpmath; np.linalg.lstsq 2e-03, np.polyfit 2e-03
+ok   lstsq and polyfit, Vandermonde 40 x 22 (cond_2 1.0e+16): 1e-16 and 1e-16 from mpmath; np.linalg.lstsq 7e-02, np.polyfit 7e-02
+ok   lstsq and polyfit, Vandermonde 40 x 24 (cond_2 5.2e+17): 8e-17 and 8e-17 from mpmath; np.linalg.lstsq 9e-01, np.polyfit 9e-01
+ok   lstsq's (A^T A)^-1 of the 40 x 20 Vandermonde matrix (cond(A^T A) 5e28, past float64's 1e16 and the SVD route's reach) has the diagonal to 1e-14 of mpmath's, and its residual b - A x has the norm of mpmath's to 1e-10
+ok   eigh of the Hilbert matrix of order 8: every eigenvalue to 7e-17 relative from mpmath (the smallest is 1e-10), and the eigenvectors orthonormal; np.linalg.eigvalsh 5e-08
+ok   eigh's bound n |A| / gap is formed without overflow at the ends of the float range: diag(5e307, 1e308) has the bound 4 (n * scale would be inf), diag(-1e308, 1e308) has a gap of inf and the bound 0, diag(1e-300, 2e-300) the bound 4; all pass
+ok   the guard refuses what double-double cannot keep: the diagonal matrix of 1 and 1e-26 (cond 1e26, cond * 2**-106 = 1e-6) at the default rtol and passes it at rtol 1e-5; the dependent columns of lstsq (cond 5e31, no convergence) are refused even at rtol inf
+ok   control: with the unit roundoff set to 0 the guard is blind to cond 1e26 and the refusal above is not seen (it can fail)
+ok   noise='mark' returns the inverse as a Noisy array with its cond, records the call and warns
+ok   eigh refuses a repeated eigenvalue (gap 0, the eigenvectors are not determined) and accepts it at rtol inf
+ok   DETLA_LA_PERTURB_BALL=1 changes no result in flint mode (all twelve calls)
+ok   DETLA_LA_PERTURB_BALL=1 changes every result in numpy mode (all twelve calls: the planted platform switch)
+ok   DETLA_LA_PERTURB_BALL=40 changes no result in flint mode (all twelve calls)
+ok   DETLA_LA_PERTURB_BALL=40 changes every result in numpy mode (all twelve calls: the planted platform switch)
+ok   DETLA_LA_PERTURB_BALL=40 shifts a midpoint by 2^-40 of itself
+ok   flint mode: 0.6 / (0.0085 fcos 0.3) is the stored ln_n0_domain and n0exp of b5_bounds, flog(C7) is the stored lnC7 of b7_ift
+ok   control: one ulp off the stored constant is not equal to it (the stored check can fail)
+SELFTEST PASS

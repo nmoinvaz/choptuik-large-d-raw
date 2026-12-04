@@ -27,3 +27,16 @@ Folders and files:
 - `tools/`: the scripts that made the folders (`run_subset.sh`, `cmp_dh.py`, the call-site audit's `audit_*`).
 
 Compared with dh370's step 5 run at ba59bd7a (`I1158-dh370/step5`; `step5-main` does not exist in the raw repository): `cmp_dh.py`.
+
+Part 4 (la.py's double-double path on multidouble 6.7.0, PR https://github.com/nmoinvaz/choptuik-large-d/pull/1171, branch `wip/i1167-dd`): `part4/`
+
+- `part4/checks*/`: the selftests, the scan, `check_numbers.py --selftest` and `check_links.py` at the head (checks: first head, checks2: after the
+  rebase onto main 56a57533, checks3: the final head 2e4f6641), `gamma_free_fit_la_md670.out` (the two gamma checks in the multidouble 6.7.0 venv).
+- `part4/audit/`: `fit_audit.py` logs of the unmoved scripts of main (gamma_compare, values_table, lowD_max, dd_fits, rational_fit, fit_gamma,
+  fit_inf): one line per numpy lstsq or polyfit call with its condition and its float64 error against la.lstsq; the other scripts' logs are
+  empty (they need arguments, raw data, hpkernel or the ecc data, which this machine does not have).
+- `part4/outputs/`: each moved script's output before and after (`gamma_compare_old/new.txt`, `vt_*`, `lm_*`, `ddf_*`), `gamma_fit_old_new_mpmath.txt`
+  (numpy, la.lstsq and mpmath at 60 digits on lam_inf - 2 and its error), `dd_explore_planted.txt` (the planted problems; its `cond1` column
+  is mpmath's entrywise 1-norm of the matrix, not the induced one that la.cond1 and the selftest use).
+- `part4/subset-dd/`: the CI subset with the new step `ci_la_dd` on win2 (venv-md670: multidouble 6.7.0 at 6c4ca488, built here in 156 s).
+- `part4/tools/`: the scripts.

@@ -1,0 +1,24 @@
+2026-12-04 09:10:15 a: exit 0 (expected 0), 0.0 min
+2026-12-04 09:10:15 c: exit 3 (expected 0), 0.0 min
+2026-12-04 09:10:15 b: exit 0 (expected 0), 0.0 min, MISSING outputs ['data/planted_stored.json']
+2026-12-04 09:10:15 e: exit 1 (expected 1), 0.0 min
+2026-12-04 09:10:15 f: exit 0 (expected 0), 0.0 min
+2026-12-04 09:10:15 d: BLOCKED (waits for ['c'])
+2026-12-04 09:10:15 stage 99: 3 of 6 steps as expected, 3 not
+ok   a failed step (exit 3, 0 expected) makes the stage fail, and blocks its dependent
+ok   an expected failure (exit 1, 1 expected) is a pass and its dependent runs
+ok   a stored output is removed from the work copy when its step starts (step b exits 0 only if it is not there)
+ok   the outputs are collected under their relative paths
+ok   README.md starts with `# folder: what it holds`
+2026-12-04 09:10:15 a: exit 0 (expected 0), 0.0 min
+2026-12-04 09:10:15 c: exit 3 (expected 0), 0.0 min
+2026-12-04 09:10:15 b: exit 0 (expected 0), 0.0 min, MISSING outputs ['data/planted_stored.json']
+2026-12-04 09:10:15 d: BLOCKED (waits for ['c'])
+2026-12-04 09:10:15 stage 99: 3 of 6 steps as expected, 3 not
+ok   a resume skips the finished steps and reruns a done step whose output is gone (and what depends on none of the failures)
+ok   control: a work copy that holds another commit is refused
+ok   the work copy's source is the committed bytes even when core.autocrlf=true
+2026-12-04 09:10:15 x: STEP5_PLANT_ULP moved a leaf of plant.json by one ulp (a: 1.5 -> 1.5000000000000002)
+ok   STEP5_PLANT_ULP moves the first float leaf that is not a wall-clock key by one ulp and nothing else
+ok   control: an output without a float leaf is refused, so the planted run cannot be a silent no-op
+SELFTEST PASS

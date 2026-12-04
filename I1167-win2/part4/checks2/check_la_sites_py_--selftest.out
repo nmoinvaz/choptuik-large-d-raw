@@ -1,0 +1,98 @@
+ok   planted group 1 ball sin, cos, exp: all 3 found
+ok   planted group 2 an alias of numpy or scipy: all 6 found
+ok   planted group 3 numpy.linalg: all 12 found
+ok   planted group 4 a product: all 6 found
+ok   planted group 5 a numpy ufunc: all 8 found
+ok   planted group 6 libm: all 4 found
+ok   planted group 7 a float power: all 5 found
+ok   planted group 8 getattr: all 2 found
+ok   planted group 9 a bare reference: all 3 found
+ok   planted group 10 another ball function: all 4 found
+ok   planted group 11 a ball power: all 2 found
+ok   planted group 12 an exponent not proved int: all 8 found
+ok   12 groups, 63 planted violations, all found
+ok   13 things that are not sites are not reported
+ok   a planted site in a certified function is an error, in an exempt one it is not, and a kind-specific exemption holds only for its kind
+ok   the repository has no site left outside the exemptions
+ok   every exemption matches a real site
+ok   control: a ball exp added to a certified module is reported
+ok   control: np.linalg.svd added to a certified module is reported
+ok   control: a float power added to a certified module is reported
+ok   control: getattr added to a certified module is reported
+ok   control: a site added to stored_set (the one function of fixed_point_M_b.py that the start cover reads) is reported
+ok   control: np.linalg.inv(D1) put back in place of the inverse in certify_M2_fd.py structure is reported
+ok   control: Dg @ T put back in place of the product Dg T in certify_M2_fd.py structure is reported
+ok   control: np.einsum("ia,ajk->ijk", Y, D2) put back in place of the contraction in certify_M2_fd.py structure is reported
+ok   control: DoH @ np.linalg.inv(DHH) put back in place of the leakage L in certify_M.py plan is reported
+ok   control: Doo - L @ DHo put back in place of the Schur complement S in certify_M.py plan is reported
+ok   control: -np.linalg.solve(DHH, DHo) put back in place of the tilt C in certify_M.py plan is reported
+ok   control: np.linalg.cond(D) put back in place of the condition of Dg in certify_M.py plan is reported
+ok   b5_bounds.py perron is routed: no function-wide exemption and none for a numpy.linalg call
+ok   control: np.linalg.eig put back in place of the eigenvector in b5_bounds.py perron is reported
+ok   b5_bounds.py run is routed: no function-wide exemption and none for a numpy.linalg call
+ok   control: np.linalg.solve put back in place of the solve in b5_bounds.py run is reported
+ok   b7_ift.py krawczyk is routed: no function-wide exemption and none for a numpy.linalg call
+ok   control: np.linalg.inv put back in place of the inverse in b7_ift.py krawczyk is reported
+ok   b8m_lc.py contraction_check is routed: no function-wide exemption and none for a numpy.linalg call
+ok   control: float put back in place of the radius in b8m_lc.py contraction_check is reported
+ok   control: np.linalg.solve put back in place of the solve in b8m_lc.py contraction_check is reported
+ok   lin_check.py ref_exact is routed: no exemption for a ball power, exp, gamma or U
+ok   control: a.gamma... put back in place of gamma of a in lin_check.py ref_exact is reported
+ok   control: b.gamma... put back in place of gamma of b in lin_check.py ref_exact is reported
+ok   control: Y.hypgeom_u... put back in place of U in lin_check.py ref_exact is reported
+ok   control: acb... put back in place of the power of 2 in lin_check.py ref_exact is reported
+ok   control: acb... put back in place of the power of xi1 in lin_check.py ref_exact is reported
+ok   control: acb... put back in place of the power of Y in lin_check.py ref_exact is reported
+ok   control: ... put back in place of the exponential in lin_check.py ref_exact is reported
+ok   krawczyk.py normalization is routed: no exemption for a ball power, exp, gamma or U
+ok   control: a.gamma... put back in place of gamma of a in krawczyk.py normalization is reported
+ok   control: b.gamma... put back in place of gamma of b in krawczyk.py normalization is reported
+ok   control: acb... put back in place of U in krawczyk.py normalization is reported
+ok   control: acb... put back in place of the power of 2 in krawczyk.py normalization is reported
+ok   control: acb... put back in place of the power of x1 in krawczyk.py normalization is reported
+ok   control: acb... put back in place of the power of X in krawczyk.py normalization is reported
+ok   control: ... put back in place of the exponential in krawczyk.py normalization is reported
+ok   control: acb... put back in place of xi1 ** -A^2 in krawczyk.py normalization is reported
+ok   validated_int.py kappa is routed: no exemption for a ball power, exp, gamma or U
+ok   control: acb... put back in place of r1 ** -A^2 in validated_int.py kappa is reported
+ok   validated_int.py jump_ball is routed: no exemption for a ball power, exp, gamma or U
+ok   control: R1 * acb... put back in place of r1 ** -A^2 in validated_int.py jump_ball is reported
+ok   control: each of the 7 la.sin/cos/exp/log calls of b5_bounds.py, put back as the ball method, is reported
+ok   control: each of the 5 la.sin/cos/exp/log calls of b5_jump.py, put back as the ball method, is reported
+ok   control: each of the 3 la.sin/cos/exp/log calls of b5_label.py, put back as the ball method, is reported
+ok   control: each of the 2 la.sin/cos/exp/log calls of b7_adjoint.py, put back as the ball method, is reported
+ok   control: each of the 6 la.sin/cos/exp/log calls of b7_ift.py, put back as the ball method, is reported
+ok   control: each of the 8 la.sin/cos/exp/log calls of b8_bounds.py, put back as the ball method, is reported
+ok   control: each of the 9 la.sin/cos/exp/log calls of b8m_bounds.py, put back as the ball method, is reported
+ok   control: each of the 2 la.sin/cos/exp/log calls of b8m_h8.py, put back as the ball method, is reported
+ok   control: each of the 9 la.sin/cos/exp/log calls of b8m_lc.py, put back as the ball method, is reported
+ok   control: each of the 11 la.sin/cos/exp/log calls of entire_cert_omega.py, put back as the ball method, is reported
+ok   control: each of the 2 la.sin/cos/exp/log calls of entire_cert_rig.py, put back as the ball method, is reported
+ok   control: each of the 4 la.sin/cos/exp/log calls of route3_bound.py, put back as the ball method, is reported
+ok   control: each of the 11 la.sin/cos/exp/log calls of route3_head.py, put back as the ball method, is reported
+ok   control: each of the 1 la.sin/cos/exp/log calls of family_amps.py, put back as the ball method, is reported
+ok   control: each of the 1 la.pow_arb calls of b5_bounds.py, put back as `x ** y`, is reported
+ok   control: each of the 2 la.pow_arb calls of b5_jump.py, put back as `x ** y`, is reported
+ok   control: each of the 5 la.pow_arb calls of b5_label.py, put back as `x ** y`, is reported
+ok   control: each of the 2 la.pow_arb calls of b7_ift.py, put back as `x ** y`, is reported
+ok   b5_bounds.py has no exemption for a libm cos or log
+ok   control: math.cos put back in place of la.fcos in b5_bounds.py is reported
+ok   control: math.cos put back in place of la.fcos in b5_bounds.py is reported
+ok   b7_ift.py has no exemption for a libm cos or log
+ok   control: math.log put back in place of la.flog in b7_ift.py is reported
+ok   control: a raw np.linalg.lstsq added to gamma_compare.py is reported
+ok   a np.abs and np.median added to gamma_compare.py are not reported: only its fits are
+ok   control: a raw np.linalg.lstsq added to values_table.py is reported
+ok   a np.abs and np.median added to values_table.py are not reported: only its fits are
+ok   control: a raw np.linalg.lstsq added to lowD_max.py is reported
+ok   a np.abs and np.median added to lowD_max.py are not reported: only its fits are
+ok   control: a raw np.linalg.lstsq added to dd_fits.py is reported
+ok   a np.abs and np.median added to dd_fits.py are not reported: only its fits are
+ok   every *.py under solver/proof is scanned, except la.py and detla.py
+ok   a tree of one clean file has no site
+ok   control: np.linalg.inv planted in a new top-level file is reported
+ok   control: np.linalg.inv planted in a new file in a new subdirectory is reported
+ok   control: np.linalg.inv planted in a step 5 script outside the root is reported
+ok   the tree is clean again once the plants are removed
+ok   control: a step 5 command that names a missing script is an error
+SELFTEST PASS
