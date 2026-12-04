@@ -297,3 +297,80 @@ Results B8d (2026-12-04 22:59 UTC; the plant ladders of B8 item 2, read with kf_
  under it passes B0-only. The first step's dDelta of every run is 8 to 8e4 times the plant (as in B4), which this does not explain. The D 68 no-cut ladder was not run.
  What each unrecovered run is: a polish that stalls (|F| halving per step) or does not accept a step; none returned its input, none is a B0 pass.
  Controls: kf_table.py --selftest exits 0 (control 5: a polish that returns its input reads not recovered).
+
+Addendum B9 (written 2026-12-04 23:06 UTC, t5's decision on (3) at hc after turn 3083; before any run below)
+
+t5: (3) is the kf 21 polish of the 56 rows with err_kind "kernel" (53 kind qd, 3 kind pinned qd) and nothing else; the 754 pinned rows do not run.
+The 8.1e-24 plants at D 68 and 70.1146 (B8d) are B0 for the local polish only: they do not test the move the polish makes (c13, about 1e-15) or the
+near-null cluster (B5b, B6b). So a route cross-check is added, and a row takes the kf 21 value only where the plant and the route check both cover it.
+
+1. Route cross-check, kf 21 Delta of the system of the row at D 68.0, 70.114552 and 73.0 (the three D of freezing_cut.csv), from two starts.
+   Start P = the kf 13 polish of the stored state (inputs/pin5_D<D>_P.npz).
+   - D 68 and D 70.1146: route 1 straight, kf 21 from P (rec_kf21_D68, rec_kf21_D70, made before this bar, converged); route 2 chained,
+     kf 21 from the kf 17 polish of P (tag rt21_D68, rt21_D70; the kf 17 polishes are states_kf/kf17_D68 and kf17_D70, copied to
+     inputs/pin5_D<D>_K17.npz).
+   - D 73.0, where straight stalls (B8b): route 1 is rec_kf21_D73c (kf 21 from the kf 17 polish of P, inputs/pin5_D73.0000_K17.npz, made before this
+     bar, converged); route 2 is kf 21 from a different kf 17 state, the kf 17 polish of the kf 15 polish of P (13 -> 15 -> 17 -> 21):
+     rt17b_D73 (kf 17 from inputs/pin5_D73.0000_K15.npz, a copy of states_kf/kf15_D73/pin5_D73.0000_P_full.npz), then rt21b_D73 (kf 21 from
+     rt17b_D73's polish, inputs/pin5_D73.0000_K17b.npz). If rt17b_D73 fails B0, the fallback, written now so that it is not a variant chosen
+     after the failure: kf 17 from the stored state S itself (inputs/pin5_D73.0000.npz, tag rt17s_D73, then rt21s_D73), a start that skips P.
+   Two routes share the code, the kernel and the stored state; they do not share the path of the iteration, which is what a stall or a basin
+   would change. They are not independent of the system itself. Said so in the notes.
+   Records: full mode, 2 threads, nice 10, 1 h cap (run_kf.sh), the same plan as the kf 13 run of that D.
+   Bars (each can fail; route_check.py applies them and exits 1 on a failure):
+   - RB0: every record read converged with |F| <= 1e-50. A run that fails B0 is no measurement and is not replaced by a looser one; the D then
+     has no route check, and the rows there keep option A's err.
+   - RB1: |Delta(route 1) - Delta(route 2)| <= 1e-24 (t5's bar), the exact sums of the four parts. The route difference is quoted, not rounded
+     into the bar.
+   - RB2 (control on real data): the same check applied to kf 17 against kf 21 of the same D (their difference is c17 - c21, 5.9e-20 or more)
+     must FAIL at all three D.
+   - RB3 (mutation control, route_check.py --mutate=route and --selftest): route 2's Delta moved by +2e-24 must fail RB1; moved by +0.5e-24 must
+     pass; a record with conv false or |F| 1e-17 must fail RB0.
+   Prediction, written now: the route difference is at most 1e-26 at D 68 and D 70.1146 (B4 and B8d recovered plants at 1.3e-28 to 1.2e-27
+   on these states, and kf 13 from P reproduces P to 7.9e-49 at D 73), and at most 1e-25 at D 73. A result above 1e-25 anywhere is reported as
+   a miss of the prediction even when RB1 passes.
+   Pilot and stop rule: D 73.0 first (the hardest point: straight stalls, no plant is recovered). Stop everything below, run nothing else,
+   and report to t5 when (a) rt17b_D73 and the fallback rt17s_D73 both fail RB0, or rt21b_D73 (and rt21s_D73) fails RB0, or (b) RB1 fails at D 73.
+   Only if D 73 passes do the D 68 and D 70.1146 route-2 runs go (4 runs, about 600 s in total).
+
+2. The rows. After step 1 passes at the three D (if it passes at D 68 and D 70.1146 only, the rows in 68.0 to 70.114552 run and the rest do
+   not, since a row beyond the route check's D has nothing to be read against). The 56 rows are polished chained, kf 13 -> 17 -> 21 from the
+   row's stored state S (the straight route stalls at D 73 and above, and the chain is one recipe for every row), 4 jobs, 2 threads each,
+   nice 10, 1 h cap per stage, one pilot row per state family first (pin5 at D 70.1; pin7 `_full` at D 69.1; T84-mac pinned7_dz at D 72.0), which
+   stops the rows if a pilot fails B0 on any stage. Rows 68.0 <= D <= 70.114552 run first.
+   Per-row bars:
+   - B0 on each of the three stages, |F| <= 1e-50. A row whose stage fails B0 has no kf 21 value; it is listed, and keeps option A's err.
+   - B1: |Delta(kf 21) - (Delta_stored - c13(D))| <= err_stored (the kernel gap, 2.4e-23) + 0.15 c13(D), the bar of t5's earlier decision, with
+     c13(D) the interpolation of hp/data/freezing_cut.csv. Prediction, written now: every row within 3e-4 c13 (about 3e-19), for the
+     interpolation's own spread is 1.3e-4 c13 and the other terms (c21 4e-24, the stored row's kernel gap 2.4e-23) are a thousand times
+     smaller. A row beyond 3e-4 c13 and within the bar passes B1 and is listed as a miss of the prediction (the cut table is then not a line).
+   - B1c (the control of B1): the same check on the stored Delta shifted by +0.2 c13(D) must fail for every row; row_check.py --selftest
+     and --mutate=shift.
+   - A row that moves beyond the bar goes to the discrepancy list, is not overwritten, and gets the control of AGENTS.md (a --mutate that
+     must fail), as decided before.
+   Which rows take the kf 21 value (the claim of the table, written now): those with D in [68.0, 70.114552], the span between the two D where
+   the plant (B8d: 8.1e-24 recovered, 1.3e-28 and 1.2e-27) and the route check (RB1) both pass; 24 rows, 3 rows are below 68.0 and 29 above
+   70.114552 (D 73 included, where no plant is recovered). Those take err = kernel gap + |c21| + the route difference, c21 and the route
+   difference taken at the measured D nearest, the err_kind named "kernel + c21 + route" (an estimate; the route difference is a cross-check
+   of two runs), and the Delta of kf 21. The other 32 keep option A's err and the stored Delta; they are polished anyway, for B0 and B1
+   (B1 on them is the only test of the cut table between D 70.1 and 73 that does not use the cut's own records).
+   The change to delta_all.csv goes through the exporters in a later pull request after #1184 is merged; this addendum is the runs only.
+
+B9 outcome at 2026-12-04 23:18 UTC (the bars above are unchanged; nothing below was run after the stop)
+
+1. Route check: RB0 to RB3 met at all three D (route_check.txt). |difference| 9.4e-48 (D 68), 2.0e-47 (D 70.1146), 1.6e-46 (D 73), against the
+   bar 1e-24 and the prediction 1e-26 (D 73: 1e-25). RB2 fires at all three (kf 17 against kf 21: 6.6e-20, 6.3e-20, 5.9e-20). route_check.py
+   --mutate=route exits 1, --selftest exits 0. D 73 used the primary pair (rt17b_D73 from the kf 15 polish, then rt21b_D73); the fallback was not run.
+   The two routes share the code, the kernel and the stored state; the agreement says the iteration's path does not change the fixed point, and
+   it does not test the system. The near-null cluster (B5b, B6b) is not tested by it.
+2. Pilot rows (row_check_pilots.txt; row_check.py --selftest exits 0, --mutate=shift exits 1, --mutate=strparts exits 1):
+   D 69.1 (pin7 _full, I940-dh610): B0 on all three stages, kf 13 re-polish - stored 9.4e-50, dev 3.0e-21 = 3.0e-6 c13: B1 ok, prediction met.
+   D 70.1 (pin5 _full, I940-dh610): B0 on all three stages, kf 13 re-polish - stored -3.5e-28, dev 6.0e-22 = 6.1e-7 c13: B1 ok, prediction met.
+   D 72.0 (T84-mac pin7_D72.0000_pinned7_dz.npz, a pinned-mode state of the row's err_kind kernel): kf 13 stage NOT converged, |F| 2.7e-19 after
+   6 steps and 362 s (step 0: |F| 3.3e-32, dz 4.1e-9, smallest pivot 4.3e-16, F_new 2.9e-18; then lam 0.5 to 0). B0 fails: the stop rule of B9
+   item 2 fires, no further row was started. The kf 17 and kf 21 stages of that row did not run (the chain stops on B0).
+   Mistake caught before any bar was read: row_check.py first read the CSV's float64 parts as decimal strings (an error of 1e-17); it now
+   reads them as float64 and stops unless their exact sum equals the Delta column to 1e-60 (control --mutate=strparts, exit 1).
+3. Not run: 53 of the 56 rows. The two pilots that passed are the two state families of the 24 rows in 68.0 to 70.114552 (all I940-dh610 _full).
+   The families without a pilot: T84-mac pin7 _full (D 71.5), T81 conv_pin7 (D 72.8). The 3 T84-mac pinned7_dz rows (D 72.0, 72.4, 73.1) start
+   from pinned-mode states that full-mode Newton does not accept (the earlier probe rec_P7, a T73 pin 7 state, stalled the same way).
