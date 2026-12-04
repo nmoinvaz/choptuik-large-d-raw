@@ -1,0 +1,12 @@
+c1kr_M3_1e-9         exit 0 (expected 0)  logs/A_M_krawczyk_M3_1e-9.log              bytes equal, norm equal  (1209 bytes)
+c1ctl_M3_1e-9        exit 1 (expected 1)  logs/A_M_controls_M3_1e-9.log              bytes equal, norm equal  (1482 bytes)
+c1hier_M3_1e-9       exit 1 (expected 1)  logs/A_M_hier_M3_1e-9.log                  bytes equal, norm equal  (1161 bytes)
+c1hier_M3_1e-9_mut   exit 1 (expected 1)  logs/A_M_hier_M3_1e-9_mutate.log           bytes equal, norm equal  (1209 bytes)
+c1rc_M3_1e-9         exit 0 (expected 0)  logs/A_M_recheck_M3_1e-9.log               bytes equal, norm equal  (352 bytes)
+sc_M3_1e-9_rerun     exit 0 (expected 0)  logs/start_cover_M3_1e-9.log               bytes equal, norm equal  (5155 bytes)
+c1box_1e-9           exit 0 (expected 0)  logs/A_M_box_M3_1e-9.log                   bytes DIFFER, norm equal
+c1box_1e-9           data/A_M_box_M3_1e-9.json: 1881 leaves, 0 differ []
+control (one digit of a margin changed in the committed krawczyk log): fires
+control (controls log against the hier file): fires
+control (hier log against the hier-mutation file): fires
+CMP PASS
