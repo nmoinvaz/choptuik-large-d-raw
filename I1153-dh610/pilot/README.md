@@ -1,4 +1,4 @@
-# I1153-dh610/pilot: tilted-chart Newton solves at D 3.04315 (M 320, M 384) and the nochart control, pilot step P1 of #1153
+# I1153-dh610/pilot: tilted-chart Newton solves of #1153, P1 at D 3.04315 and P2/P3 at D 3.0430 and 3.0425 (M 320, M 384), and the nochart control
 
 Machine: dh610 (Fedora, Linux 7.3.3, i7-12700, 10 threads, nice 10). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1153
 
@@ -53,6 +53,50 @@ miss the first bar, it never produces a Delta.
 Each iteration costs 1310-1410 s at M 320 and 2360-2700 s at M 384, almost all in the Jacobian (`t_jac`); the LU is 1.5-3.4 s.
 The last step of each solve is at the floor: lam 0.125 at M 320 and 1/1024 at M 384, no change in Delta.
 
+## P2 and P3: D 3.0430 and 3.0425
+
+Code: `hp/i1153/pilot.py` (with `--D` and `--Delta0`, 4ddcb1bb) and `hp/i1153/p23_check.py` (9b0e817b) of origin/wip/i1153-pilot, with the
+same 448c64b8 native build. Started 2026-12-04 02:12 UTC (`start_time_p23.txt`), last solve ended 20:14 UTC.
+
+Each solve starts from the converged tilted state of the D above at the same M (3.043150 for 3.0430, then 3.0430 for 3.0425). D in the
+state is set to the new D and Delta is replaced by the series' M512 value (`I1153-mac/p3/pilot_predictions.csv`): 2.430367360516 at
+3.0430, 2.426271035955 at 3.0425. The state's saved tilted plan and valley index are reused, since planning from a state that does not
+solve the new D is irregular at the sonic line. Newton and its floor rule are P1's.
+
+    python3 i1153/pilot.py <state of the D above> <this folder> --D <D> --Delta0 <Delta> --threads 10
+        # units i1153p2-d30430-m320, i1153p2-d30430-m384, i1153p2-d30425-m320, i1153p2-d30425-m384
+    python3 -I i1153/p23_check.py <this folder> <pilot_predictions.csv> <oval.csv>              # p23_check.log
+
+One unit at a time, 10 threads at nice 10. `run_p23.sh` ran the first three with a 21600 s cap; it was stopped while the third ran,
+and `run_p23b.sh` ran the fourth with a 36000 s cap (3.0430 M 384 had used 19919 s of 21600 s). Solves 1-3 were not interrupted.
+
+Checks run first (`selftest_p2/`): `pilot.py --selftest_reuse` reproduces the stored P1 state bit for bit (`reuse_none`), and each of
+`--mutate=noD` and `--mutate=noDelta` fires; P1's `--selftest` after the edit is unchanged; `p23_check.py --selftest` and `--mutate=bar`
+(exits 1).
+
+| | 3.0430 M 320 | 3.0430 M 384 | 3.0425 M 320 | 3.0425 M 384 |
+|---|---|---|---|---|
+| stop reason | floor | floor | tol | tol |
+| Newton steps (wall) | 5 (7368 s) | 6 (19919 s) | 6 (12920 s) | 6 (24702 s) |
+| \|F\| per state | 2.1e-2, 1.0e-4, 5.1e-8, 7.8e-15, 1.4e-27, 1.1e-27 | 2.1e-2, 1.0e-4, 5.2e-8, 8.2e-15, 1.3e-26, 3.0e-28, 2.2e-28 | 6.9e-2, 1.1e-3, 6.5e-6, 1.1e-10, 8.2e-20, 5.3e-28, 2.1e-29 | 6.9e-2, 1.1e-3, 6.6e-6, 1.1e-10, 4.6e-20, 1.1e-27, 9.4e-29 |
+| time per step | 1238-1548 s | 2829-3517 s | 1683-1854 s | 3397-3577 s |
+| min(c - x + omega x_theta), the margin, least over states | 1.104e-3 | 1.141e-3 | 1.064e-3 | 1.101e-3 |
+| min(c - x) of the converged state | -6.870e-6 | -6.913e-6 | -3.545e-5 | -3.529e-5 |
+| oval.csv gap_line | -6.834e-6 | -6.834e-6 | -3.531e-5 | -3.531e-5 |
+| least <c - x> along the segment | 0.027088 | 0.027088 | 0.027031 | 0.027031 |
+| \|Delta - series\| | 1.033e-10 | 8.2e-13 | 1.122e-10 | 4.2e-12 |
+| tilted steps used (own plan of the converged state) | 1409 (814) | 1512 (886) | 1409 (841) | 1512 (906) |
+| peak RSS | 2248 MB | 3334 MB | 2332 MB | 3361 MB |
+
+| D | \|Delta(384) - Delta(320)\| | the x chart's above the closing |
+|---|---|---|
+| 3.0430 | 1.042e-10 | 1.0e-10 |
+| 3.0425 | 1.164e-10 | 1.0e-10 |
+
+Bars (`p23_check.py`, exit code 0): every solve converged, the margin stays positive at every state, min(c - x) of the converged state is
+negative, and |Delta - series| <= 1e-8: all four pass. At 3.0425 the last call to Newton, made with |F| already below tol, spent a full step
+(1843 s at M 320, 3373 s at M 384) before returning "converged" with the state unchanged.
+
 ## Files
 
 - `pilot_D3.043150_M<M>.{json,jsonl,log}`: the result, one record per state (F, Delta, profile fields, step and timings), the log.
@@ -61,3 +105,6 @@ The last step of each solve is at the floor: lam 0.125 at M 320 and 1/1024 at M 
 - `i1153p1-*.out`, `i1153p1-*.rc`: stdout and pilot.py's exit code per unit: m320 0, m384 0, ctl 1 (pilot.py exits 1 when it does
   not converge).
 - `p1_check.log`, `run_p1.sh`, `start_time.txt`, `selftest/`.
+- `pilot_D<D>_M<M>.{json,jsonl,log,npz}` and `_ckpt.npz` for D 3.0430 and 3.0425: as above, one set per solve.
+- `i1153p2-*.out`, `i1153p2-*.rc`: stdout and exit code per unit, all 0.
+- `run_p23.sh`, `run_p23b.sh`, `start_time_p23.txt`, `p23_check.log`, `selftest_p2/`.
