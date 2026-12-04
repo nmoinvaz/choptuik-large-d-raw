@@ -86,8 +86,10 @@ after 31 min (rustc 23 GB, the machine at 30 of 31 GB), past the 30 min allowed.
   float either. V1 forms each pivot's modulus with `hypot_f64` (double-double, rounded once; error measured at 2.644 u², not
   proved) and V0 with libm `hypot`; both give the same bits here, so glibc's `hypot` agrees with `hypot_f64` at this pivot.
 - The Mac run (`mac_run.sh`, below) forms both points with the old module and V1 on macOS, on a plan compared with
-  dh170's (`plan_compare.py`; dh170's: `plan_d30m64_v0.json`, sha256 49ee78f3ef229818, 33 ends). Not run yet: the reading of
-  each outcome is in the post on #1169.
+  dh170's (`plan_compare.py`; dh170's: `plan_d30m64_v0.json`, sha256 49ee78f3ef229818, 33 ends). t5 ran it on mm5 (macOS arm64;
+  raw `I1169-mm5`, #1169 comment 7415411393): the plan is equal in all 33 ends and the matrix hashes equal dh170's; bfe5fd54's
+  module reproduces the stored values at both points (4 of 4 floats each) and V1 gives dh170's Linux values. The stored
+  macOS values differ from Linux's only through the per-pivot libm, which V1 removes.
 
 ## How often libm is not the correctly rounded value
 
@@ -162,8 +164,19 @@ one (node 4, end 4, up) gives `...57aa0`. One end at a time, one ulp: several en
 
 ## `modecount_check.py --quick` on both builds
 
-Not yet written: the V1 run, the mutation controls and the plan-end scan were still running at the first push (14:10 UTC
-4 Dec). V0's run exited 1 (check 5 at lambda 4.0479+4.7981i, `check_v0.log`, `check_v0.jsonl`).
+V0 and V1 each run the check (`run_check_one.sh`, D 30.0688 M64 state, `--quick --regress_n=4`) in its own checkout: V0 `check_v0.log`
+(exit 1), V1 `checkb_v1.log` (exit 1). Both fail the same single check: check 5 at lambda 4.0479+4.7981i, where three of four head
+floats equal the cached ones (the `pmin` of #473's file differs in its last bit, finding 1). Their logs are equal line for line
+apart from the elapsed times, and their records (`check_v0.jsonl`, `checkb_v1.jsonl`, 193 values each) differ only in 7 timings:
+every ln|det|, arg det, zero and `pmin` of real LU and complex LU is the same bit for bit, so 6.4.0's libm and V1's libm-free routines
+agree through check 2 (hp's real-LU `mode_det`), check 4's zero search and checks 5 and 6 on this machine.
+
+Controls: `--mutate=dmat` (`mut_v0.log`, `mut_v1.log`) moves the complex kernel's `dmat` entry one ulp. Each exits 1 with 5 checks failed
+(check 2, the matrices at 1.7 differ, and check 5 at all four points, against one failed point without the mutation), as the
+mutation's own message requires, so the check can fail.
+
+Finding 1 is closed: on macOS, bfe5fd54's module reproduces the stored values and V1 gives this machine's (`I1169-mm5`, #1169 comment
+7415411393). That run is t5's; this folder holds the Linux side.
 
 ## Not covered
 
