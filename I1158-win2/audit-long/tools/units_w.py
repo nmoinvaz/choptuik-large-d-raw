@@ -36,8 +36,9 @@ for m in ("w0", "chart"):
           ("krawczyk", f"$PY certify_M2.py krawczyk --box={bx} > logs/A_M2_krawczyk_M5_1e-10_mut_{m}.log 2>&1")),
       [f"logs/A_M2_{k}_M5_1e-10_mut_{m}.log" for k in ("box", "d2check", "d2mid", "krawczyk")], 5 * H, keep=[bx, "box.out"])
 
-# the M = 3 outer series at K = 100 (stored run 2243 s)
-U("w_b3_outer_M3_K100", "b3", seq(("outer", "$PY b3_outer_M.py 3 100 > b3_outer_M3_K100.log 2>&1")),
+# the M = 3 outer series at K = 100 (stored run 2243 s). No command is recorded; the stored JSON records prec 512 (the script's default
+# is 400: a first run of this unit without --prec compared 3598 of 10810 leaves different, the radii, and is kept in results_old/superseded/)
+U("w_b3_outer_M3_K100", "b3", seq(("outer", "$PY b3_outer_M.py 3 100 --prec=512 > b3_outer_M3_K100.log 2>&1")),
   ["b3_outer_M3_K100.log", "b3_outer_M3_K100.json"], 3 * H)
 
 # the M = 5 hierarchical truncation (about 85 min); the cut log is the first run, cut by a container restart: every one of its lines

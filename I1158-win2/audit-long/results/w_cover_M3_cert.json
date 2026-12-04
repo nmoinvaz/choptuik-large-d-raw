@@ -1,0 +1,31 @@
+{
+ "id": "w_cover_M3_cert",
+ "fam": "lemma6b1_M",
+ "cmd": "$PY lemma6b1_cover_M.py ray --c1 --M=3 --h=1.1e-9 --tag=_cert --x=2.7264758856311463335934955261561100705557331671411,1.0156030948577872100059533565790022881883333496973,0.14441947847010155933389143095194965903793037966287,0.011087425888116783540971263261694760868044985018780 > lemmas_M_runs/cover_M3_cert_ray.log 2>&1; echo \"ray $?\" >> rcs.txt; $PY lemma6b1_cover_M.py row --M=3 --h=1.1e-9 --tag=_cert --x=2.7264758856311463335934955261561100705557331671411,1.0156030948577872100059533565790022881883333496973,0.14441947847010155933389143095194965903793037966287,0.011087425888116783540971263261694760868044985018780 --j=11 > lemmas_M_runs/cover_M3_cert_row11.log 2>&1; echo \"row11 $?\" >> rcs.txt; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 296.8,
+ "timed_out": false,
+ "files": {
+  "lemmas_M_runs/cover_M3_cert_ray.log": {
+   "status": "differs",
+   "lines": 13,
+   "new_lines": 12,
+   "differ": 6,
+   "max_rel": 0.7108433734939759,
+   "structural": 2,
+   "example": "line 8: new 'ray |u| 102.16 -> 79.6: 95 steps, T s, state set over X radius 1.26e-08' stored 'M = 3 (C^1): resumed at row 6 (|u| = 102.16), set radius 7.49e-09'",
+   "kind": ""
+  },
+  "lemmas_M_runs/cover_M3_cert_row11.log": {
+   "status": "differs",
+   "lines": 12,
+   "new_lines": 12,
+   "differ": 6,
+   "max_rel": 0.03571428571428575,
+   "structural": 0,
+   "example": "line 1: new 'M = 3 row 11 (|u| = 26.98, r = 6, n = 50) disc 0/11: ok True, Lam 0.179, box radius 5.0e-0' stored 'M = 3 row 11 (|u| = 26.98, r = 6, n = 50) disc 0/11: ok True, Lam 0.179, box radius 5.1e-0'",
+   "kind": ""
+  }
+ }
+}

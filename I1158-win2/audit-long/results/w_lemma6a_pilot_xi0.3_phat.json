@@ -1,0 +1,29 @@
+{
+ "id": "w_lemma6a_pilot_xi0.3_phat",
+ "fam": "lemma6a",
+ "cmd": "$PY lemma6_jump_M.py --M=3 --pilot=1e-10 --xi1=0.3 --rho=0.2 --x=2.7264758856311463335934955261561100705557331671411,1.0156030948577872100059533565790022881883333496973,0.14441947847010155933389143095194965903793037966287,0.011087425888116783540971263261694760868044985018780 --json=lemmas_M_runs/lemma6a_pilot_M3_xi0.3_phat.json > lemmas_M_runs/lemma6a_pilot_M3_xi0.3_phat.log 2>&1; echo \"pilot $?\" >> rcs.txt; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 222.6,
+ "timed_out": false,
+ "files": {
+  "lemmas_M_runs/lemma6a_pilot_M3_xi0.3_phat.log": {
+   "status": "differs",
+   "lines": 6,
+   "new_lines": 6,
+   "differ": 3,
+   "max_rel": 0.23715415019762845,
+   "structural": 0,
+   "example": "line 3: new 'start box at xi1 = 0.3 (y+ and sigma(y+)): radius 5.06e-09' stored 'start box at xi1 = 0.3 (y+ and sigma(y+)): radius 3.86e-09'",
+   "kind": ""
+  },
+  "lemmas_M_runs/lemma6a_pilot_M3_xi0.3_phat.json": {
+   "status": "differs",
+   "leaves": 22,
+   "differ": 12,
+   "max_rel": 0.17381974248927037,
+   "structural": 9,
+   "example": "/Gslow_inv_max"
+  }
+ }
+}

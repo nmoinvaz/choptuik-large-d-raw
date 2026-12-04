@@ -1,0 +1,30 @@
+{
+ "id": "w_A_M2_box_M5_1e-10_mut_w0",
+ "fam": "A_M2",
+ "cmd": "mkdir -p S; $PY certify_M2.py box 5 --chart=data/A_M2_chart_M5.json --h=1e-10 --w=1e-18,1e-19 --mutate=w0 --out=S/w0.json --log=logs/A_M2_box_M5_1e-10_mut_w0.log > box.out 2>&1; echo \"box $?\" >> rcs.txt; $PY certify_M2.py d2check --box=S/w0.json --fd=data/A_M2_fd_M5.json > logs/A_M2_d2check_M5_1e-10_mut_w0.log 2>&1; echo \"d2check $?\" >> rcs.txt; $PY review_M2_d2mid.py S/w0.json data/A_M2_fd_M5.json > logs/A_M2_d2mid_M5_1e-10_mut_w0.log 2>&1; echo \"d2mid $?\" >> rcs.txt; $PY certify_M2.py krawczyk --box=S/w0.json > logs/A_M2_krawczyk_M5_1e-10_mut_w0.log 2>&1; echo \"krawczyk $?\" >> rcs.txt; exit 0",
+ "exit": 124,
+ "expected_exit": 0,
+ "sec": 1800.1,
+ "timed_out": true,
+ "files": {
+  "logs/A_M2_box_M5_1e-10_mut_w0.log": {
+   "status": "differs",
+   "lines": 126,
+   "new_lines": 79,
+   "differ": 59,
+   "max_rel": 0.0404858299595141,
+   "structural": 48,
+   "example": "line 1: new \"C2 box run M = 5, chart data/A_M2_chart_M5.json, h = 1e-10, w = ['1e-18', '1e-19']; start:\" stored \"C2 box run M = 5, chart data/A_M2_chart_M5.json, h = 1e-10, w = ['1e-18', '1e-19']; start:\"",
+   "kind": ""
+  },
+  "logs/A_M2_d2check_M5_1e-10_mut_w0.log": {
+   "status": "no output"
+  },
+  "logs/A_M2_d2mid_M5_1e-10_mut_w0.log": {
+   "status": "no output"
+  },
+  "logs/A_M2_krawczyk_M5_1e-10_mut_w0.log": {
+   "status": "no output"
+  }
+ }
+}

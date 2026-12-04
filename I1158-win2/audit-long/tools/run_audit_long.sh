@@ -9,7 +9,7 @@ cd $L/tools || exit 1
 [ -z "$(git -C /d/choptuik-i1158w status --short | head -1)" ] || { echo "STOP: the checkout is not clean"; exit 2; }
 [ -e $L/audit.done ] && { echo "STOP: audit.done exists"; exit 2; }
 echo "$(date -u '+%F %T') UTC start: 14 units, --jobs=6, checkout $(git -C /d/choptuik-i1158w rev-parse HEAD)"
-C:/Users/nathan/Source/venv-main1157/Scripts/python.exe -u audit_run_win.py units_w.py --jobs=6 --out=D:/choptuik-i1098-raw-live/I1158-win2/audit-long
+C:/Users/nathan/Source/venv-main1157/Scripts/python.exe -u audit_run_win.py units_w.py --jobs=6 --timeout=86400 --out=D:/choptuik-i1098-raw-live/I1158-win2/audit-long
 rc=$?
 echo "$(date -u '+%F %T') UTC runner exit $rc"
 touch $L/audit.done
