@@ -142,7 +142,7 @@ NOTES = [
     ("logs/start_cover_M3_1e-9.log", "DISCREPANCY: the stored log (fixed_point_M.py 589e5a81) has N 94, main's (1f1945fa) takes N 95 for this box; with --rerun main passes with N 95 (values at N 94 and 95 agree to 3.5e-67), without it main prints NOT COVERED because N is not the row's 94"),
     ("lemmas_M_runs/arc_diagnostic_M*_row11.log", "script changed since the log was made"),
     ("lemmas_M_runs/probe_M3.log", "script changed since the log was made"),
-    ("lemmas_M_runs/fixed_point_guards.log", "script changed: main prints 11 more guards"),
+    ("lemmas_M_runs/fixed_point_guards.log", "script changed: main prints 16 more guards (35 against 19; one stored message is a prefix of the new one)"),
     ("lemmas_M_runs/estimate_M3.*", "script changed; planning estimates"),
     ("lemmas_M_runs/lemma6_sector_M[35]_*.log", "one check's label text changed in the script, numbers equal"),
     ("trunc_hier_M[13]_*.json", "main's file has a new `dps` key; every other leaf equal"),
