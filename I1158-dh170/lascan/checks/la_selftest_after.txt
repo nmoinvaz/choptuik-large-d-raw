@@ -1,0 +1,17 @@
+ok   numpy mode: qr, norms, argsort, inv, matmul are the old numpy calls
+ok   numpy mode: perron_vector is |Re evec| of the dominant eigenvalue
+ok   numpy mode: spectral_radius is the largest |eigenvalue|
+ok   numpy mode: sin, cos, exp, cexp are the ball methods
+ok   numpy mode: fpow is the float ** (the old expression)
+ok   flint mode: the functions are detla's
+ok   flint mode: spectral_radius is detla's Perron value and agrees with numpy's to 1e-13
+ok   flint mode differs from numpy mode where detla differs (qr: a different but valid Q)
+ok   flint mode: la.qr of a 40 x 40 matrix (the size of the M = 5 Lohner basis) is orthogonal and reproduces it
+ok   --la=numpy on the command line selects numpy mode and is removed from argv
+ok   the command line wins over DETLA_LA
+ok   DETLA_LA=numpy alone selects numpy mode
+ok   an unknown mode is refused
+ok   DETLA_LA_OFF=cexp sends cexp to the ball method (and the default does not, for this ball)
+ok   DETLA_LA_PERTURB_QR=1 changes Q[0, 0] by one ulp
+SELFTEST PASS
+rc=0

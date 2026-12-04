@@ -1,0 +1,17 @@
+cos(0.3): math 0.955336489125606, correctly rounded 0.955336489125606
+ok   math.cos(kappa) is the correctly rounded value
+ok   stored ln_n0_domain = kappa1 / (Z * cos): 73.88834834386486 equals the formula with the libm value
+ok   stored ln_n0_domain equals the formula with the correctly rounded value
+  ln_n0_domain: cos one ulp up -> 73.88834834386486, down -> 73.88834834386488
+  ln_n0_domain: one ulp up is absorbed by the division: True
+ok   control: cos one ulp down changes ln_n0_domain
+ok   stored n0exp = kappa1 / (Z * cos): 73.88834834386486 equals the formula with the libm value
+ok   stored n0exp equals the formula with the correctly rounded value
+  n0exp: cos one ulp up -> 73.88834834386486, down -> 73.88834834386488
+  n0exp: one ulp up is absorbed by the division: True
+ok   control: cos one ulp down changes n0exp
+log(C7 = 2.89366074780378e+29): math 67.8374900921125, correctly rounded 67.8374900921125, stored 67.8374900921125
+ok   math.log(C7) is the correctly rounded value
+ok   stored lnC7 equals math.log(C7)
+ok   control: the neighbour of one ulp is not the stored lnC7
+PASS

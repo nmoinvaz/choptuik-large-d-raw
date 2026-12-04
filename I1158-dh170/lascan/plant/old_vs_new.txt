@@ -1,0 +1,13 @@
+== old scanner, clean tree ==
+check_la_sites: 29 files, 107 sites, 107 exempt, 0 left, 0 stale exemptions; 74 scripts with a main are outside the scan (the claim does not cover them)
+exit 0
+== old scanner, planted np.linalg.inv in new_unlisted.py ==
+check_la_sites: 29 files, 107 sites, 107 exempt, 0 left, 0 stale exemptions; 74 scripts with a main are outside the scan (the claim does not cover them)
+exit 0
+== new scanner, clean tree ==
+check_la_sites: 209 files (209 under solver/proof, 0 outside it), 795 sites, 795 exempt (107 in the 29 files of the claim of #1159, 688 outside it), 0 left, 0 stale exemptions
+exit 0
+== new scanner, planted np.linalg.inv in new_unlisted.py ==
+SITE LEFT: new_unlisted.py:5 in f: np.linalg.inv  np.linalg.inv
+check_la_sites: 210 files (210 under solver/proof, 0 outside it), 796 sites, 795 exempt (107 in the 29 files of the claim of #1159, 688 outside it), 1 left, 0 stale exemptions
+exit 1
