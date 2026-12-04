@@ -15,3 +15,16 @@ For each of the 107 checks of `check_numbers.py` (2423 items): the stored files 
   file names found in its source.
 - `scripts/`: the scripts that made the inventory (`cn_extract.py` the check list by ast, `inventory.py` the first lookup, `addcommit.py` the commit that added each stored file and the scripts changed with it, `usage.py`
   the producers' usage lines, `inventory2.py` the rule, `inventory3.py` the hand-resolved producers and the CSV, `closure.py` the import closure and census). They read win2's scratch files by absolute path; the CSV is the record.
+
+## audit/ (step 2, 4 Dec 2026)
+
+The instrumentation is `solver/proof/float64_audit.py` on branch `wip/i1175-audit` of choptuik-large-d (bar and scope committed first, 1df4492d, before any run on a repository script; code 1100c7b2). Scope as t5 ordered it
+(hc of 4 Dec): the issue's list, scipy's `solve`, `lstsq` and `lu_*`, BLAS products and numpy reductions (references exact), `scipy.optimize` and `scipy.integrate` as tolerance rows, `check_numbers.py` as a script.
+
+- `selftest/`: `clean.txt` (32 checks, exit 0) and, for each of the 11 families switched off with `--mutate=FAMILY`, the run that must fail (`mutate_*.txt`); `exit_codes.txt` has every exit code (clean 0, every control 1).
+  The checks: wrappers return numpy's bits; three planted errors (a Vandermonde fit of cond 1e16, an FFT with a small bin under a 1e12 larger signal, a cancelling Chebyshev sum) are reported as the routine's own result
+  gives them; 51 routines on well-conditioned cases (real and complex, numpy and scipy, `@` and `.dot` through the hook) agree with their references to 1e-12, which tests the references themselves; tolerance rows
+  have the arguments given and the defaults.
+- `pilot_check_numbers/`: `check_numbers.py` run under the audit (`cn_audit.log`, `cn_audit.json`: every site, its calls, audited calls, largest error, condition number and the rows kept; `via` names the check): 21.1 s against 15.9 s
+  plain, stdout identical to the plain run, 2423 of 2423 pass. A pilot of the instrument, not step 3: the table of step 4 is built from the step-3 runs.
+- `small_scripts/`: `solver/final_fit.py --range`, `hp/lowD_logslope.py`, `solver/formula_all.py --exact` under the audit (stdout identical to the plain runs for the first two).

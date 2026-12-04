@@ -1,0 +1,33 @@
+ok   every wrapped call returns numpy's own bits (42 outputs)
+ok   planted: a Vandermonde fit 40 x 22 (cond 1e16) shows its float64 error ((3.8431025738706136e+16, 0.9694587489397265))
+ok   planted: np.polyfit of degree 3 is audited once at its own site and its error is small
+ok   a call made inside numpy (polyfit's lstsq) is not counted: one np.linalg.lstsq row
+ok   planted: an FFT of 1e8 cos + 1e-4 cos (n 256) reports its normwise error (about 1e-16) and its componentwise error at the small bin (above 1e-8) ((2.384610065280504e-16, 0.335823461073933))
+ok   planted: a 16 x 16 fft2 of 1e8 cos + 1e-4 cos is audited (normwise error about 1e-16) ((3.3547929810165762e-31, 0.00016871941960519654))
+ok   scipy.fft.rfft is audited
+ok   np.fft.ifft is audited
+FAIL planted: a cancelling Chebyshev sum [1e16, 1, -1e16] at x = 1 (exact 1) reports its float64 error as numpy's own value gives it (None)
+ok   np.sin(1e22) is within 1 ulp and its condition number (about 1e22) is recorded ((6.077996950920505e-17, 6.139571270529419e+21))
+ok   np.exp and np.power are audited within 1 ulp
+ok   math.sin(1e22) and math.log(1.0000001) are audited
+ok   planted: the inverse of the 12 x 12 Hilbert matrix (cond 1e16) shows its float64 error ((4.040211722258571e+16, 0.05322309982058899))
+ok   planted: the eigenvalues of the 8 x 8 Hilbert matrix: normwise error about 1e-16, relative error of the smallest above 1e-8 ((9.541517466423464e-17, 4.903209943480514e-08, 15257575698.870047))
+ok   planted: svd of the 8 x 8 Hilbert matrix is audited with cond above 1e9 ((15257575698.870047, 3.3975800786238704e-10))
+ok   det, slogdet, qr, cholesky and eig are each audited
+ok   planted: a non-normal 8 x 8 (diagonal 1 to 8, 30 above it) has eigenvalue condition numbers above 1e6 (154000141.8474324)
+ok   scipy.linalg.solve, lstsq and lu_factor + lu_solve are audited
+ok   planted: np.dot of [1e16, 1, 1, -1e16] (exact 2): the recorded error against the result is |0.0 - 2| / 2, against sum |x| it is below 1e-15 ((9.999999999999999e-17, 1.0))
+ok   planted: np.sum of [1e16, 1, 1, -1e16] (exact 2): the recorded error against the result is |0.0 - 2| / 2, against sum |x| it is below 1e-15 ((9.999999999999999e-17, 1.0))
+ok   planted: np.matmul of [1e16, 1, 1, -1e16] (exact 2): the recorded error against the result is |0.0 - 2| / 2, against sum |x| it is below 1e-15 ((9.999999999999999e-17, 1.0))
+ok   np.mean and np.cumsum are audited
+ok   planted: np.linalg.norm of [3e200, 4e200] overflows to inf and the audit reports an infinite error; norm of [3, 4, 12] is exact to 1 ulp ([inf, 0.0])
+ok   `@` and `.dot` and `.sum` through the import hook are audited
+ok   scipy.optimize.brentq with xtol 1e-3 is a tolerance row: tol_abs 1e-3, explicit
+ok   scipy.integrate.quad with its defaults is a tolerance row: epsrel and epsabs 1.49e-8, not explicit
+ok   scipy.integrate.solve_ivp with its defaults: rtol 1e-3, atol 1e-6
+FAIL well-conditioned: every routine of the list has a row at the planted sites (45 of 51) (missing ['np.polynomial.chebval', 'np.polynomial.polynomial.polyval', 'np.polynomial.legval', 'np.polynomial.hermval', 'np.polynomial.lagval', 'np.polyval'])
+ok   well-conditioned: no float64 error above 1e-12 (1e-10 for the eigenvalues of a non-symmetric matrix), so the references agree with numpy and scipy ([])
+ok   well-conditioned: scipy and numpy variants and the complex cases are audited, not skipped (60 rows, skipped {})
+ok   scipy.optimize.curve_fit is a tolerance row with its default xtol 1.49e-8; minimize with tol 1e-6 and odeint with its defaults are rows too
+ok   the calls the audit does not take are counted, with the reason
+SELFTEST FAIL (control: --mutate=poly switches that family off)

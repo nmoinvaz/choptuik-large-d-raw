@@ -1,0 +1,393 @@
+{
+ "bar": {
+  "ok": 10.0,
+  "watch": 1.0
+ },
+ "dps": 50,
+ "sites": [
+  {
+   "func": "np.linalg.lstsq",
+   "where": "final_fit.py:90",
+   "calls": 24,
+   "audited": 8,
+   "max_err": 8.850703618848368e-06,
+   "max_err_result": 0.00021355390160300428,
+   "max_cond": 1537783191251.408,
+   "shapes": [
+    [
+     61,
+     9
+    ],
+    [
+     61,
+     10
+    ],
+    [
+     61,
+     11
+    ],
+    [
+     61,
+     12
+    ],
+    [
+     56,
+     9
+    ],
+    [
+     56,
+     10
+    ]
+   ],
+   "tol": null,
+   "rows": [
+    {
+     "func": "np.linalg.lstsq",
+     "where": "final_fit.py:90",
+     "via": "main_range>limit_range>weighted_series",
+     "shape": [
+      61,
+      9
+     ],
+     "cond": 264443859.6276265,
+     "err": 6.151396501938907e-09,
+     "err_result": 3.3469994436460857e-07
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "final_fit.py:90",
+     "via": "main_range>limit_range>weighted_series",
+     "shape": [
+      61,
+      10
+     ],
+     "cond": 3191601141.56,
+     "err": 5.2526075127268795e-08,
+     "err_result": 2.855031792739754e-06
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "final_fit.py:90",
+     "via": "main_range>limit_range>weighted_series",
+     "shape": [
+      61,
+      11
+     ],
+     "cond": 34448983968.29064,
+     "err": 3.456934174767377e-07,
+     "err_result": 1.4071260212347463e-05
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "final_fit.py:90",
+     "via": "main_range>limit_range>weighted_series",
+     "shape": [
+      61,
+      12
+     ],
+     "cond": 325281387625.294,
+     "err": 2.3693291269740065e-06,
+     "err_result": 0.00012289306116821533
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "final_fit.py:90",
+     "via": "main_range>limit_range>weighted_series",
+     "shape": [
+      61,
+      12
+     ],
+     "cond": 210864412459.8621,
+     "err": 1.1166033545416773e-06,
+     "err_result": 0.00021355390160300428
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "final_fit.py:90",
+     "via": "main_range>limit_range>weighted_series",
+     "shape": [
+      56,
+      12
+     ],
+     "cond": 1537783191251.408,
+     "err": 8.850703618848368e-06,
+     "err_result": 3.319895519094642e-05
+    }
+   ]
+  },
+  {
+   "func": "np.sum",
+   "where": "final_fit.py:91",
+   "calls": 24,
+   "audited": 20,
+   "max_err": 2.0824029251388524e-16,
+   "max_err_result": 2.0824029251388524e-16,
+   "max_cond": 1.0,
+   "shapes": [
+    [
+     61
+    ],
+    [
+     56
+    ]
+   ],
+   "tol": null,
+   "rows": [
+    {
+     "func": "np.sum",
+     "where": "final_fit.py:91",
+     "via": "main_range>limit_range>weighted_series",
+     "shape": [
+      61
+     ],
+     "cond": 1.0,
+     "err": 2.1890291246554604e-17,
+     "err_result": 2.1890291246554604e-17,
+     "reference": "exact"
+    },
+    {
+     "func": "np.sum",
+     "where": "final_fit.py:91",
+     "via": "main_range>limit_range>weighted_series",
+     "shape": [
+      61
+     ],
+     "cond": 1.0,
+     "err": 1.9192253808713547e-16,
+     "err_result": 1.9192253808713547e-16,
+     "reference": "exact"
+    },
+    {
+     "func": "np.sum",
+     "where": "final_fit.py:91",
+     "via": "main_range>limit_range>weighted_series",
+     "shape": [
+      61
+     ],
+     "cond": 1.0,
+     "err": 2.5822705264343166e-17,
+     "err_result": 2.5822705264343166e-17,
+     "reference": "exact"
+    },
+    {
+     "func": "np.sum",
+     "where": "final_fit.py:91",
+     "via": "main_range>limit_range>weighted_series",
+     "shape": [
+      61
+     ],
+     "cond": 1.0,
+     "err": 2.0824029251388524e-16,
+     "err_result": 2.0824029251388524e-16,
+     "reference": "exact"
+    },
+    {
+     "func": "np.sum",
+     "where": "final_fit.py:91",
+     "via": "main_range>limit_range>weighted_series",
+     "shape": [
+      61
+     ],
+     "cond": 1.0,
+     "err": 9.754591071421351e-17,
+     "err_result": 9.754591071421351e-17,
+     "reference": "exact"
+    }
+   ]
+  },
+  {
+   "func": "@",
+   "where": "final_fit.py:91",
+   "calls": 24,
+   "audited": 8,
+   "max_err": 1.390764856534239e-16,
+   "max_err_result": 1.837254545751073e-16,
+   "max_cond": 2.0354544559849903,
+   "shapes": [
+    [
+     [
+      61,
+      9
+     ],
+     [
+      9
+     ]
+    ],
+    [
+     [
+      61,
+      10
+     ],
+     [
+      10
+     ]
+    ],
+    [
+     [
+      61,
+      11
+     ],
+     [
+      11
+     ]
+    ],
+    [
+     [
+      61,
+      12
+     ],
+     [
+      12
+     ]
+    ],
+    [
+     [
+      56,
+      9
+     ],
+     [
+      9
+     ]
+    ],
+    [
+     [
+      56,
+      10
+     ],
+     [
+      10
+     ]
+    ]
+   ],
+   "tol": null,
+   "rows": [
+    {
+     "func": "@",
+     "where": "final_fit.py:91",
+     "via": "main_range>limit_range>weighted_series",
+     "shape": [
+      61,
+      9,
+      1
+     ],
+     "cond": 1.3534377169352292,
+     "err": 1.390764856534239e-16,
+     "err_result": 1.4372607630221035e-16
+    },
+    {
+     "func": "@",
+     "where": "final_fit.py:91",
+     "via": "main_range>limit_range>weighted_series",
+     "shape": [
+      61,
+      10,
+      1
+     ],
+     "cond": 1.40634488732049,
+     "err": 1.332925502183454e-16,
+     "err_result": 1.837254545751073e-16
+    },
+    {
+     "func": "@",
+     "where": "final_fit.py:91",
+     "via": "main_range>limit_range>weighted_series",
+     "shape": [
+      61,
+      11,
+      1
+     ],
+     "cond": 1.4801116809466954,
+     "err": 1.18155229282576e-16,
+     "err_result": 1.223659741583682e-16
+    },
+    {
+     "func": "@",
+     "where": "final_fit.py:91",
+     "via": "main_range>limit_range>weighted_series",
+     "shape": [
+      61,
+      12,
+      1
+     ],
+     "cond": 1.4835509640994968,
+     "err": 8.659092446638725e-17,
+     "err_result": 1.2846204947437552e-16
+    },
+    {
+     "func": "@",
+     "where": "final_fit.py:91",
+     "via": "main_range>limit_range>weighted_series",
+     "shape": [
+      61,
+      12,
+      1
+     ],
+     "cond": 1.8570792833002554,
+     "err": 5.4213911473938945e-17,
+     "err_result": 9.49502104810489e-17
+    }
+   ]
+  },
+  {
+   "func": "np.exp",
+   "where": "final_fit.py:80",
+   "calls": 8,
+   "audited": 8,
+   "max_err": 9.702265622024529e-17,
+   "max_err_result": 9.702265622024529e-17,
+   "max_cond": 2.983229999999999,
+   "shapes": [
+    []
+   ],
+   "tol": null,
+   "rows": [
+    {
+     "func": "np.exp",
+     "where": "final_fit.py:80",
+     "via": "main_range>step_converged",
+     "shape": [],
+     "cond": 1.3175999999999999,
+     "err": 4.577304169215191e-17,
+     "err_result": 4.577304169215191e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "final_fit.py:80",
+     "via": "main_range>step_converged",
+     "shape": [],
+     "cond": 1.533599999999999,
+     "err": 1.5967072435518852e-17,
+     "err_result": 1.5967072435518852e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "final_fit.py:80",
+     "via": "main_range>step_converged",
+     "shape": [],
+     "cond": 1.7496000000000003,
+     "err": 4.281289439328721e-17,
+     "err_result": 4.281289439328721e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "final_fit.py:80",
+     "via": "main_range>step_converged",
+     "shape": [],
+     "cond": 1.9116000000000006,
+     "err": 7.416504677964842e-18,
+     "err_result": 7.416504677964842e-18
+    },
+    {
+     "func": "np.exp",
+     "where": "final_fit.py:80",
+     "via": "main_range>step_converged",
+     "shape": [],
+     "cond": 2.122199999999999,
+     "err": 9.702265622024529e-17,
+     "err_result": 9.702265622024529e-17
+    }
+   ]
+  }
+ ],
+ "skipped": []
+}
