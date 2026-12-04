@@ -114,6 +114,29 @@ A first control run was discarded: the check searched the log for the text `Newt
 `no Newton call`; it now matches `^<time> Newton call N of at most`. The Newton call that the check saves is a full Jacobian,
 1843 s at M 320 and 3373 s at M 384.
 
+## Step 2: replanning at the converged state (2026-12-04)
+
+Code: `hp/i1153/pilot.py --replan` (94f93a6a), `replan_check.py` (c6b0026e), same build. `--replan` plans the valley segment again at
+the start state (a converged one, no `--D`) on the true chart; the other segments keep their plan. `replan_check.py` compares the
+replanned run with the stored run at the same D and M: converged, |Δ(new) − Δ(stored)| ≤ 1e-10 at M 320 and 1e-11 at M 384
+(written before the run), margin > 0, min(c − x) < 0.
+
+| State | Tilted steps, stored → replanned | Replan | Start \|F\| on the new plan | Newton steps | Δ(new) − Δ(stored) | Check |
+|---|---|---|---|---|---|---|
+| D 3.0425, M 320 | 1409 → 841 | 7 s | 2.11e-29 | 0 | 0 (same bits) | rc 0 (`replan_check_M320.log`) |
+| D 3.0425, M 384 | 1512 → 906 | 30 s | 9.42e-29 | 0 | 0 (same bits) | rc 0 (`replan_check_M384.log`) |
+
+Both starts are below `--tol` (1e-28), so step 1's pre-check returns before any Newton call, and the Δ bar passes with a difference of
+exactly 0. What the run measures is the residual of the same state on a plan with 40% fewer steps, an independent discretization of the
+integration, equal to the stored plan's to the tolerance of the plan (tol_step 1e-30). The Δ bar alone cannot fail on a state that
+passes this residual test.
+
+Control (`replan_ctl_D3.0425_M320.{log,jsonl}`, `--tol_step 1e-6`, a coarse plan of 267 steps): start |F| 2.51e-06. One Newton step
+(λ = 0.25, 867 s) moved Δ by 1.129e-10, over the M 320 bar. I stopped it by hand after that step (20:48 UTC; `control_partial.txt`):
+it is not the planned run to convergence, and `replan_check.py` was not run on it. The chain script that waited for it, `run_p4b.sh`,
+stopped with "did not converge" (`p4b_stopped.txt`); `run_p4c.sh` replaced it. The M 384 replan ran by hand (unit `i1153p4-m384`,
+rc 0) because the chain runs the M 320 states only.
+
 ## Files
 
 - `pilot_D3.043150_M<M>.{json,jsonl,log}`: the result, one record per state (F, Delta, profile fields, step and timings), the log.
@@ -126,3 +149,8 @@ A first control run was discarded: the check searched the log for the text `Newt
 - `i1153p2-*.out`, `i1153p2-*.rc`: stdout and exit code per unit, all 0.
 - `run_p23.sh`, `run_p23b.sh`, `start_time_p23.txt`, `p23_check.log`, `selftest_p2/`.
 - `selftest_p4/`, `start_time_p4.txt`: step 1's check, its control and the start of the 30 h budget.
+- `replan_D3.0425_M<M>.{json,jsonl,log,npz}`, `replan_check_M<M>.{log,rc}`, `i1153p4-m320.{out,rc}`, `i1153p4-m384.{out,rc}`: step 2.
+- `replan_ctl_D3.0425_M320.{log,jsonl}`, `_ckpt.npz`, `control_partial.txt`, `i1153p4-ctl-m320.out`: the stopped control.
+- `run_p4_replan.sh` (stopped before its first control ended), `run_p4b.sh` (stopped by the control), `run_p4c.sh` (step 2 at M 320,
+  then step 3's D 3.03 at M 320), `p4b_stopped.txt`.
+- `probe_D3.0300_M320.*`, `probeA_D3.0425_M320.*`: `--it_max 0` probes (no Newton call) of the D 3.03 start and of a replan with A = 2.5e-3.
