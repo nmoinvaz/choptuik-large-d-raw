@@ -73,3 +73,157 @@ recovers at all, the plant is added to P, the polished state, at 8.1e-24, 8.1e-2
 A plant is recovered when the run converges and its polished Delta equals P's to 1e-24 (B2b's criterion). The largest
 recovered plant is the detection limit of a planted control at D 70; if none is recovered, no planted control of the
 full-mode polish exists at D 70 and the polished D 70 value rests on B0 and B1 alone.
+
+## Addendum B5 (written 2026-12-04 21:34 UTC, before any run of diag1176.py; t5's diagnostic, cap 1 h, so it ends by 22:36 UTC)
+
+Hypothesis (t5, 21:31): at D 70 a near-null direction of J along S - P is why the planted polish fails. D 70.114552, full
+mode, kfreeze 13, 2 threads, nice 10. S = inputs/pin5_D70.1146.npz, P = states/pin5_D70.1146_full.npz. Every norm is the
+Euclidean norm over the L components of the state, the four parts summed, in f64 after the exact difference S - P.
+u = (S - P) / |S - P|.
+
+- (a) d = the first Newton step (Solver.newton_q's step, the vector newton_qd adds at lam) from the planted start
+  S + 8.1e-16 in Delta (10 x err, exact sum, the plan built from that start as in rec_D70p). f_par = |d . u| / |d| (the
+  norm, not its square) and f_perp = |d - (d . u) u| / |d|. (a) holds iff f_par > 0.99.
+- (b) v = the right singular vector of J's smallest singular value sigma_min at P (newton_q at P on S's plan, the plan P
+  was solved on), by inverse iteration on (J^T J)^-1 (qlu_solve, transpose first) from a random unit vector (seed 0), until
+  successive iterates differ by under 1e-8 rad or 40 iterations. theta = arccos |v . u|. (b) holds iff theta < 1 degree.
+- The hypothesis holds iff (a) and (b) hold. If it holds, the sweep's control above D 67.7 is the 1e-3 err plant on the
+  polished state, judged by B2b, B0 refusing every unconverged polish. If not, report and stop.
+
+Controls, each able to fail:
+
+- K1 (the diagnostic is the run's step): d's Delta component equals rec_D70p's first dDelta (-6.319260781928611e-11) and
+  |F| at the start equals its 1.5035801194910869e-09, both to 1e-9 relative. If not, stop: it is not the run's step.
+- K2 (the projector, no solver; --selftest): d = -c (S - P) gives f_par = 1 to 1e-12; u rotated by 5 and 10 degrees
+  toward a random orthogonal unit vector gives cos 5 and cos 10 degrees to 1e-12, and the 10 degree one fails (a)'s 0.99;
+  a random vector fails (a).
+- K3 (the estimator): seeds 0 and 1 give vectors within 1e-4 rad; sigma_min from the Rayleigh quotient of (J^T J)^-1
+  equals |J v| from residual_q differences, (F(P + eps v) - F(P)) / eps at eps 1e-24, 1e-27 and 1e-30, to 5% at the
+  smallest eps that agrees with its neighbour to 1e-3; the same difference on a random unit vector must read at least 10 x
+  sigma_min (it fires if the difference does not tell v from a random vector).
+- K4 (J against F, beyond the hypothesis; reported, no pass bar): g = (F(S + eps e_Delta) - F(S)) / eps at eps 1e-24 and
+  1e-27, and J(S)^-1 g, which must be e_Delta; and d_S, the first step from S unplanted, with |d_pl - (d_S - s e_Delta)| / |d_pl|
+  (the linear model of the planted step), s = 8.1e-16.
+- K5 (the plan, beyond the hypothesis; reported): the plan is built from the start, and the planted records' plan_steps
+  differ from the unplanted ones (D 70: 15 against 10; D 10: 34 against 30). Compare the segments of the plans of S and of
+  the planted start, and F(S) on each. If they differ, K5b runs newton_qd from the planted start with S's plan set, so the
+  planted and the unplanted polish solve the same discrete system; it is judged by B0 and B2b (planted polish equals P to
+  1e-24). K5b is run only if the plans differ.
+
+Reported without a bar: sigma_min, sigma_u = |J u|, |S - P| in 2- and max-norm, the Delta components of u, v, d, f_par of
+d_S, |d . v| / |d|, and the five largest components (index, value) of d, u and v.
+
+## Addendum B6 (written 2026-12-04 21:39 UTC, before any run of run_kf.sh; t5's premise check of the freezing cut, cap 1 h)
+
+Question (t5, ERR_SCATTER.md lines 122-138): the polish solves the kfreeze-13 system (p1's harmonics above 13 frozen). Is the
+cut's effect on Delta larger than the 2.4e-23 the qd rows carry? Same M 32 (kt 36, kc 146, ks 130), full mode, 2 threads,
+nice 10, the plan built from the start as in every pilot run.
+
+- D 70.114552: Delta_13 = the polished state P (inputs/pin5_D70.1146_P.npz, rec_D70, converged at kfreeze 13). Delta_15 and
+  Delta_17 = qd_window.py --mode full --kfreeze 15 and 17 started from P (the harmonics freed by the release start at P's values).
+- D 68.0: pin5_D68.0000 (T73/t73 at raw 8c1149fce; #940 converged it at kfreeze 13 in 124 s) polished at kfreeze 13, then
+  the polished state released to 15 and 17 as above. Delta_13 is that polish.
+- Bar: the cut dominates iff |Delta_15 - Delta_13| > 1e-20 at either D. Then the sweep does not start; the report gives the
+  cut by D and the cost per row of a release to the kfreeze where Delta stops moving at 1e-23. If both are below 1e-20, the
+  sweep goes as decided, with the measured |Delta_15 - Delta_13| added to each polish row's err.
+- Measured and reported: s15 = |Delta_15 - Delta_13| and s17 = |Delta_17 - Delta_15|, the exact sum of the four parts.
+  s15 is a lower bound of the kf 13 cut only if Delta moves monotonically with the cut, which s17 and the control R2 test.
+- A measurement counts only if the release polish meets B0 (converged, |F| <= 1e-50). An unconverged release is reported as
+  no measurement, not as a small s15.
+- R1 (the release is real, each release run): the start |F| of the released system exceeds 1e-45 (P's |F| at kfreeze 13 is
+  9.5e-54), so the system the solver sees changed. If the start |F| is not above 1e-45 the run did not release anything.
+- R2 (sensitivity, D 70 only): a kfreeze 11 polish from P (a coarser cut) must move Delta from Delta_13 by at least s15. If
+  it does not, Delta does not move monotonically with the cut and s15 is not a size of the cut; reported.
+
+## Addendum B5b (written 2026-12-04 21:40 UTC, after B5's main run and before the subspace run; amended bar)
+
+B5's main run: (a) holds (f_par 0.9952); (b) does not hold as written (theta 33.5 degrees), but the control K3 FAILED: seeds 0
+and 1 reach vectors 11.9 degrees apart at the same sigma (3.797408e-24 to 7 digits), so the weakest singular value is a cluster
+and one right vector is not defined; K3's difference quotients at eps 1e-24 to 1e-30 also fail (second-order terms exceed
+sigma_min). The original (b) is not met and stays reported as not met. B5b repairs the estimator, as an amendment made after
+seeing the data, not as a replacement for (b):
+
+- Block inverse iteration on (J^T J)^-1 (qlu_solve, transpose first) with 32 random start vectors (seed 0; seed 1 for the
+  control), 60 iterations, Rayleigh-Ritz each iteration; Ritz values sigma_i = 1 / sqrt(rho_i). Reported: sigma_1 .. sigma_32.
+- sigma_eff(u) = (u^T (J^T J)^-1 u)^(-1/2), a quantity of the inverse only (no difference quotient). (b') holds iff
+  sigma_eff(u) <= 10 sigma_min AND the angle of u to the span of the Ritz vectors with sigma_i <= 10 sigma_min is under 1 degree.
+- K3' (the estimator): the spans of the Ritz vectors with sigma_i <= 10 sigma_min from seeds 0 and 1 agree to a largest
+  principal angle under 1e-4 rad; the same angle against a random subspace of that dimension must read over 1 degree.
+- Reported with it: the fraction of the planted step's norm inside that span, and sigma_eff of the planted step d.
+
+## Addendum B6b (written 2026-12-04 21:42 UTC, after the first three B6 runs, before the next ones)
+
+B6 first result (rec_kf13_D68, rec_kf15_D70, rec_kf17_D70, all converged, B0 met, R1 met with start |F| 4.8e-33 and 6.3e-33):
+Delta_15 - Delta_13 = -9.948e-16 at D 70, 1e5 times the 1e-20 bar. The cut dominates by the rule written above; the sweep does
+not start. Delta_17 - Delta_15 = +3.39e-18. What t5's rule then asks for is the cut by D and the cost of the release to the
+kfreeze where Delta stops moving at 1e-23. Runs, all full mode, 2 threads, nice 10, from the kfreeze-13 polish of that D (P70 =
+inputs/pin5_D70.1146_P.npz; P68 = inputs/pin5_D68.0000_P.npz, the rec_kf13_D68 state):
+
+- kf 19, 21, 23, 25 and -1 (no cut) at D 70 and at D 68; kf 15 and 17 at D 68 too. A run that fails B0 is reported as such and
+  retried once from the next lower converged release (labeled chained).
+- Cut size at K: c(K) = Delta(K) - Delta(-1), Delta(-1) the no-cut polish. Convergence of the sequence: s(K) = |Delta(K) - Delta(K-2)|.
+  "Stops moving at 1e-23": the smallest K with s(K') <= 1e-23 for every listed K' >= K (and c(K) <= 1e-23, where the no-cut run is
+  the reference). If no listed K meets it, the report says that and gives the last s.
+- The error of this reading: the spread of a converged polish at fixed kfreeze from different starts, here P against the chained
+  start where both exist (B4's plants returned to P at 9e-29 or less); it is not an enclosure of the cut.
+- R3 (the release is the cause, not the start): kf 13 polish from P reproduces P, |Delta - Delta_P| <= 1e-24 at D 70 and D 68.
+- R2 (above) kf 11 from P at D 70: |Delta_11 - Delta_13| >= |Delta_15 - Delta_13|.
+- R4 (pattern): s(K) falls with K from K = 17 on. A K where it does not is reported; no fit is made.
+- Cost: seconds, Newton steps and the plan steps of each run, against the kf 13 run at the same D (117 s at D 70 in the pilot,
+  138 s at D 68 in R0 above, each at 3 to 4 jobs on 8 threads).
+
+## Addendum B7 (written 2026-12-04 21:44 UTC, t5's follow-up to B6, before the no-cut runs are read; kfn_D70 and kfn_D68 of the B6b queue have not started)
+
+t5 (hc): no sweep at kfreeze 13. Three items, bars here.
+
+1. No-cut polish cost (kfn_D70, kfn_D68 of the queue; kfreeze -1, all harmonics free, from P of that D). Bar: B0 met and seconds
+   <= 2 x the kf 13 run of that D (117 s at D 70, 138 s at D 68, so 234 s and 276 s; at the same load of 3 jobs plus the diagnostic).
+   Both met: the sweep is a no-cut polish of the pinned rows and the qd rows, with err = the largest of the kernel gap (2.4e-23)
+   and |Delta(no cut) - Delta(highest kf run)| at that D, labeled an estimate. Not met: reported, no proposal for the sweep's form.
+2. The near-null cluster without the cut (D 70): (a) one planted run, plant +8.1e-16 (10 x the D 70 row's err 8.1e-17, the pilot's
+   B2 size) added to the no-cut polish Pn (inputs/pin5_D70.1146_Pn.npz), qd_window --mode full --kfreeze -1 --plant 8.1e-16
+   (rec_kfn_D70p). Bars as the pilot's B2: B0; (a) the first step's dDelta is -S to 1e-3 relative; (b) the planted polish equals Pn's
+   Delta to 1e-24. Any of them failing is reported as the plant not being recovered, as at kf 13.
+   (b) the weakest singular values of J at Pn by diag1176.py sing (B5b's block inverse iteration, 32 vectors, seeds 0 and 1). The
+   estimator's control is the same call at P of kf 13, which must read sigma_min 3.7974e-24 to 5 digits (B5's), and its seeds'
+   weak spans must agree (K3': largest principal angle under 1e-4 rad within the cluster). The cluster "remains" iff sigma_min(no
+   cut) <= 3.8e-23 (10 x the kf 13 value); "gone" iff >= 3.8e-21 (1000 x); between, "reduced"; the eight weakest values are
+   quoted either way.
+3. Table of the cut by D: c(K) = Delta(K) - Delta(no cut), K = 13, 15, ..., 25 at D 68 and D 70, from kf_table.py; the 56 qd rows
+   and the pinned rows' err against c(13); the interpolation in D for rows between is proposed after the table is read.
+
+## Addendum B7b (written 2026-12-04 21:52 UTC, after kfn_D70 and kf23_D70 ended not converged; before any run below)
+
+Read so far at D 70 (rec_kfn_D70, rec_kf23_D70): the no-cut polish from P takes one Newton step (dDelta -9.913393474e-16, 183 s for
+the step against 22 s at kf 21) and then no trial is accepted (|F| 6.7e-33, pivot 1.4e-20): B0 fails, so B7 item 1 is not met. kf 23
+steps down by halves (lam 0.5, |F| 9e-17 -> 1.1e-17 over four steps, then none accepted): B0 fails, so its Delta is no
+measurement. kf 15 to 21 converge (s(21) = 2.4e-22). B7 item 2 asked for the planted run on the no-cut polish, which does not exist.
+Amendment, same bars with these substitutions, written before the runs:
+
+- Chained retries (B6b): kfn_D70c and kf23_D70c from the kf 21 polish (inputs/pin5_D70.1146_K21.npz), kfreeze -1 and 23. B0 and
+  R1 as before. A converged chained run is a measurement labeled chained; one that fails B0 again is reported as such.
+- Planted control (B7 item 2a) on the kf 21 polish K21 as the proxy of the no-cut polish: qd_window --mode full --kfreeze 21
+  --plant 8.1e-16 from K21 (rec_kf21p_D70). Bars as B7: B0, first step's dDelta = -S to 1e-3 relative, planted polish = K21's
+  Delta to 1e-24. It tests whether the near-null cluster survives the release to kf 21, not the no-cut system.
+- Singular values (B7 item 2b), diag1176.py sing at K21 with kfreeze 21 and with kfreeze -1 (J of the no-cut system at the state
+  K21), and at P with kfreeze 13 as the control (3.7974e-24 to 5 digits, K3' under 1e-4 rad). Cluster rule as in B7 against
+  sigma_min(13) = 3.7974e-24.
+
+## Addendum B7c (written 2026-12-04 22:12 UTC, after the B7b runs were read; before the four runs below)
+
+Read from B7b (not a run bar): the chained no-cut polish from K21 converged at D 70 (rec_kfn_D70c: 4 steps, 89 s, |F| 8.9e-54,
+Delta - Delta(21) = -3.876e-24), so a no-cut polish Pn exists and B7 item 2a can be run on it as written. The planted run on K21
+at kf 21 did not converge (first dDelta -6.406e-11 for a plant of -8.1e-16). Runs, all as B6's (full mode, 2 threads, nice 10):
+
+- kfnp_D70: plant 8.1e-16 on Pn (inputs/pin5_D70.1146_Pn.npz), --kfreeze -1. Bars as B7 item 2a: B0; first step's dDelta = -S to
+  1e-3 relative; planted polish = Pn's Delta to 1e-24. Any failing reads as the plant not recovered.
+- kfn_D68c: no-cut from the kf 21 polish at D 68 (inputs/pin5_D68.0000_K21.npz), the D 68 counterpart of kfn_D70c. B0 and R1.
+- kf21S_D70, kf21S_D68: kf 21 polish from the stored pin-5 state S itself (inputs/pin5_D70.1146.npz, pin5_D68.0000.npz), the
+  recipe a sweep would run per row. Bars: B0; |Delta - Delta(21 from P)| <= 1e-24 (the start does not matter); seconds reported
+  against the kf 13 run of that D (117 s, 138 s) and against two stages (kf 13 then kf 21).
+
+## Note B7d (2026-12-04 22:13 UTC; a recording change, no new bar)
+
+diag_sing_*.json holds the 8 weakest values; the released systems' 8 weakest (kf 21: 4.4e-31 to 3.9e-26; no cut: 2.2e-34 to 2.0e-33) are
+below the kf 13 cluster, so the second pass (diag_sing32_*.json) records all 32 values of the block to see where the kf 13 pairs
+(3.797e-24, 7.96e-22, 3.13e-19, 2.61e-16, each twice) sit in the released spectra. Same estimator, same states, same seeds.

@@ -36,3 +36,25 @@ Probes, not bar rows (no bar applies; none is in `pilot.jsonl`)
 `superseded_rounded_plant/`: the first planted runs, whose plant was added to the leading f64 of Delta only and was
 rounded (0.89x of the request at D 10, lost at D 70). `--plant` now adds the plant as an exact sum over the four parts;
 the old records are kept as the control that the new check can tell the two apart.
+
+Second part (22:00 to 23:00 UTC 4 Dec: B5, B5b, B6, B6b, B7, B7b, B7c, B7d of BAR.md; each bar was written before its runs)
+
+- `diag1176.py`: B5 (`main`, `k5b`), B5b (`subspace`, block inverse iteration), `sing STATE KF OUT` (weakest singular values of J at a
+  stored state of the system at kfreeze KF, -1 = no cut), `--selftest`. `diag_B5.json`, `diag_B5_k5b.json`, `diag_B5b.json`,
+  `diag_sing_*.json` (8 weakest values), `diag_sing32_*.json` (all 32 of the block), and `run_diag_*.log`, `run_sing*.log`.
+- `run_kf.sh TAG STATE KFREEZE [PLANT]`: one full-mode polish at a freezing cut; `rec_kf<K>_D<n>.jsonl` its record (K n = no cut;
+  suffix P = kf 13 from P, p = planted, S = from the stored state, c = chained from the kf 21 polish), `states_kf/<TAG>/` its
+  polished state, `run_kf*.log` its log. `queue_kf.txt`, `queue2.txt`, `queue3.txt`, `q4.txt` are the command lists and `sched.sh` runs
+  one list's lines when fewer than 4 of my python jobs run. The three logs `run_kf19_D70.log`, `run_kf21_D70.log`,
+  `run_kf23_D70.log` end in "-threads: command not found, exit 127": `run_kf.sh` was edited while they ran. Their records and states are
+  complete; do not read their exit lines.
+- `kf_table.py [DIR]`, `--selftest`: the cut table by D with R1 to R4, the 1e-23 reading and the labeled chained rows; exits 1 when
+  a control or a B0 of kf 13 to 21 fails.
+- `inputs/pin5_D68.0000.npz` (the stored state of row D 68, T73/t73 at raw 8c1149fce), `pin5_D68.0000_P.npz` (its kf 13 polish),
+  `pin5_D70.1146_P.npz`, `pin5_D70.1146_K21.npz` (the kf 21 polish of P), `pin5_D70.1146_Pn.npz` (the chained no-cut polish),
+  `pin5_D68.0000_K21.npz`.
+- `err_vs_cut.py DELTA_ALL.csv`, `--selftest`, `err_vs_cut.txt`: the kf 13 cut c(D) at D 68 and 70 against the stored err of the 56 qd rows
+  and the 834 pinned T73/T75 rows of `hp/data/delta_all.csv` (branch wip/i1176-pilot 8ca00723, sha256 856809e3e3ba3e97...).
+  `kf_table.txt` is the output of `kf_table.py`.
+- `diag_sing32_kf13_P.json` (control), `diag_sing32_kf21_K21.json`, `diag_sing32_kfn_K21.json`: the resolved values of the block (an entry of
+  1e150 is an unresolved direction of the block's strong end, to be ignored).
