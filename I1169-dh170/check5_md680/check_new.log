@@ -1,0 +1,19 @@
+complex LU vs numpy slogdet (n = 7, 40, 129): max error 8.4e-13
+  series truncation (solution): centre 6.8e-62 (ratio 0.730 at 0.15), horizon 4.9e-32 (ratio 0.414 at 0.3)
+D 30.068824: M 64, kfreeze None, |F| 1.7e-26; omega 3.198742; lam_g = 1 + <c1> = 0.826484043522
+  lam 1.7: hp sign -1 ln|det| -1867.596569054886 (92.9 s) | cx ln|det| -1867.596569054886 arg -3.142e+00 (122.2 s): d ln +0.0e+00, sign ok
+  M(1.7): 0 of 3211264 entries differ from hpkernel's in a bit, max |M_cx - M_hp| = 0.0e+00 (max |M| 3.1e+04), max |Im M_cx| = 0.0e+00: pass; control (cx one ulp above 1.7): 393216 differ, fires
+  real zero near gauge value 0.826484043522: 0.826484043522 (diff -2.2e-16)
+  5. lambda 0.124+0.0i: ln|det| -2032.395783208271 (cached -2032.395783208271), arg 3.594209374568891e-10 (3.594209374568891e-10); four floats equal 4 of 4: pass
+  5. lambda 6.182+1.8659325815414238i: ln|det| -1389.5067128926719 (cached -1389.5067128926719), arg -2.264450431311303 (-2.264450431311303); four floats equal 4 of 4: pass
+  5. lambda 4.047931818181818+4.79811235253509i: ln|det| -1611.3784230275685 (cached -1611.3784230275685), arg -2.6882555282664384 (-2.6882555282664384); four floats equal 4 of 4: pass
+  5. lambda -0.096+1.466089885496833i: ln|det| -2053.5221588523414 (cached -2053.5221588523414), arg -0.5700971425368024 (-0.5700971425368024); four floats equal 4 of 4: pass
+  5. control, lambda 0.12400000000000001+0.0i: ln|det| -2032.3957832084016 (cached -2032.395783208271), arg 3.594209374568891e-10 (3.594209374568891e-10); four floats equal 2 of 4
+  6. lambda 1.7+0.0i: blocked ln|det| -1867.5965690548855, unblocked -1867.5965690548855; four floats equal 4 of 4: pass
+  6. lambda 0.9+0.4i: blocked ln|det| -1950.8246405636864, unblocked -1950.8246405636864; four floats equal 4 of 4: pass
+  6. lambda 2.5-1.1i: blocked ln|det| -1781.5908048342474, unblocked -1781.5908048342474; four floats equal 4 of 4: pass
+  6. lambda 0.8264840435223194+0.05i: blocked ln|det| -1960.722221586238, unblocked -1960.722221586238; four floats equal 4 of 4: pass
+  6. control (blocked one ulp above), lambda 1.7+0.0i: blocked ln|det| -1867.5965690549012, unblocked -1867.5965690548855; four floats equal 2 of 4
+  6. pivots at lambda 1.7+0.0i: 0 ln|u_kk|, 0 arg u_kk, 0 rows of 1792 differ: pass
+  6. control (blocked one ulp above), pivots at lambda 1.7+0.0i: 89 ln|u_kk|, 0 arg u_kk, 0 rows of 1792 differ
+all checks pass
