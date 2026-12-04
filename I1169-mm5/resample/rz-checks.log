@@ -1,0 +1,17 @@
+start 2026-12-04 20:17:07 UTC
+/Users/nathan/Source/raw-wt-i1169/I1169-dh170/resample/ref_resample_exact.json
+b91daef1 bits: compare resample_z's sha256 lines on the three platforms
+hpkernel dir /Users/nathan/venv-rz/lib/python3.14/site-packages/hpkernel
+resample_check rc 0
+    stored 48->8                       n   448 above   448 below    0 bad    0 not correctly rounded     0 max 0.5 ulp, 0.957 u_b, 0.00 s, sha256 1d9adfda5f1e7812
+    stored 48->16                      n   896 above   896 below    0 bad    0 not correctly rounded     0 max 0.499 ulp, 0.97 u_b, 0.00 s, sha256 fc98cf24bff82a7f
+    stored 48->32                      n  1792 above  1792 below    0 bad    0 not correctly rounded     0 max 0.5 ulp, 0.951 u_b, 0.01 s, sha256 ef948cbb8680f8e5
+    stored 80->96                      n  5376 above  5376 below    0 bad    0 not correctly rounded     0 max 0.5 ulp, 0.996 u_b, 0.02 s, sha256 742c8490e3243962
+    stored 80->128                     n  7168 above  7168 below    0 bad    0 not correctly rounded     0 max 0.5 ulp, 0.993 u_b, 0.03 s, sha256 cf4d082e5fbce956
+PASS: every bar holds
+ref exact rc 0
+resample: exact, hpkernel.driver 1fa735394478 (/Users/nathan/venv-rz/lib/python3.14/site-packages/hpkernel/driver.py)
+PASS: 192 outputs bit-identical
+ref numpy control rc 1
+FAIL: 120 of 192 outputs differ
+rz checks done 2026-12-04 20:39:30 UTC

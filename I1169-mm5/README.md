@@ -10,3 +10,9 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1169. Run by t5 with `I1169-
 - `md680/`: PR #1173 (154aa4ea, multidouble 6.8.0) built natively on mm5 (`venv-md680`, multidouble package 6462310b) and run with dh170's
   commands (comment 7419309192): `ref` T81 72 of 72, `scaled`, `jets` against `I1169-dh170/jets_md680` 28 of 28, `la_dd_bits` equal to dh170's
   6.8.0 lines, `modecount_check --quick` with the new check-5 cache exit 0; every control fails as it should (`md680-checks.log`).
+- `lu/`: PR #1174 (6ead98ad) on the 6.8.0 build (`venv-md680`): `highm_check.py lu` against `I1169-dh170/lu/lu_md680.json` 31 of 31,
+  control `--mutate=norefine --Ms=32` 16 of 20 differ (exit 1).
+- `resample/`: PR #1179, first on b91daef1 (driver 1fa735394478): `resample_check.py` PASS with dh170's five sha256 lines, `ref` at
+  M 8-128 against `I1169-dh170/resample/ref_resample_exact.json` 192 of 192, `--resample=numpy` 120 of 192 differ; then on the head
+  63dbe887 (driver 0f21c336852e): `resample_check.py` the same five lines, `ref --Ms=8,16,32` 72 of 72 (`rz-head.log`). Run in a copy
+  of the 6.8.0 venv (`venv-rz`) with the branch's driver.py over the installed one.
