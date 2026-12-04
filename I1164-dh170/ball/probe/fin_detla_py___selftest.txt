@@ -1,0 +1,62 @@
+ok   D1 the bounds of the derivation hold at 10^4 points
+ok   D1 control: with cos rho replaced by sin rho in the lower end the bound check fails
+ok   D2 soundness: 0 of 32400 points outside the ball of sin, cos, exp (10800 per function)
+ok   D2 control: dropping the sin delta term puts 19447 of 32400 points outside
+ok   D3 tightness: worst ratio 1.249 (bound 1.4) and 1.0039 on the arc's xi (bound 1.05)
+ok   D3 control: the bound cos delta in [sin rho, 1] gives ratio 6.4e+31 and 5.1e+02
+ok   D4 two evaluations of every helper agree
+ok   D4 the stored vectors (data/detla_vectors.json) are reproduced bit for bit
+ok   D4 control: one ulp changed in one stored vector no longer matches
+ok   D4 control: one unit changed in the mantissa of sin m no longer matches
+ok   D5 qr_mid: |QR - A| and |Q^H Q - I| below 1e-14, R diagonal positive
+ok   D5 perron_mid against eig to 1e-14, positive unit vector
+ok   D5 perron_mid on the planted 19 x 19 matrix of row 17 disc 9 (eigenvalue ratio 0.99955, power iteration needs 2.3e5 steps): converges, positive unit vector, equal to mpmath's eigenvector (60 digits, QR algorithm) to 1e-15 and its eigenvalue to 1e-14
+ok   D5 control: power iteration (400 steps instead of squarings) on the planted matrix raises 'no convergence', the original failure
+ok   D5 perron_mid on [[1, 4e-50], [1e-50, 1]] (gap 1e-50) returns (2, 1)/sqrt 5 to 1e-15
+ok   D5 control: without the minimum of 150 squarings the same matrix returns (0.7071, 0.7071), an unconverged vector
+ok   D5 perron_mid on two blocks with the same dominant eigenvalue, coupled by 1e-50, equals mpmath's eigenvector to 1e-15
+ok   D5 perron_mid on the graded 2 x 2, D = diag(2^-300, 1), gap 1e-50, equals D (2, 1)/sqrt 5 to 1e-14 componentwise
+ok   D5 control: with the absolute stop test (and the minimum of 150 squarings) the graded 2 x 2 returns an unconverged vector, off by 3.5e+04 relative
+ok   D5 perron_mid on D B D^-1 with D = diag(2^-e, 1, 2^e), e = 160 and 500 (entries over 96 and 300 decades) equals D u to 1e-14 componentwise
+ok   D5 perron_mid raises ValueError for an infinite entry, an empty matrix, a result above float64 (1e308), a zero entry and a non-square matrix
+ok   D5 inv_mid and solve_mid by the residual
+ok   D5 norms_mid is the correctly rounded exact norm
+ok   D5 argsort_stable equals a stable sort, ties by index
+ok   D5 matmul_mid is the correctly rounded exact product
+ok   D5 acos_mid is the nearest float64 to acos
+ok   D5 acos_mid raises ValueError for NaN, inf and values outside [-1, 1], as math.acos; the end points are exact
+ok   D5 cos_mid and log_mid are the nearest float64 to cos and log at 3000 points each (cos on [-50, 50], log over 1e-300 to 1e300) and at the constants the certificates use
+ok   D5 control: one ulp added to the result is found at every one of 400 points
+ok   D5 cos_mid raises ValueError for NaN and inf, log_mid for x <= 0, NaN and inf
+ok   D5 pow_mid is the nearest float64 to x ** y at 6000 points (x log-uniform over 1e-30 to 1e30, y in [-3, 3], and the exponents 2, 1/2, 1/24, 1/23, 3 that the code uses)
+ok   D5 control: one ulp added to the result is found at every one of 200 points
+ok   D5 pow_mid raises ValueError for x <= 0, NaN, inf and a result out of range
+ok   D5 control: a planted wrong sign (R -> -R) breaks the positive-diagonal check
+ok   D5 qr_mid at n = 40 (real, two kinds) and n = 20 (complex): residual and orthogonality below 1e-14
+ok   D5 control: without re-centering the n = 40 case raises (the failure of the earlier version)
+ok   D5 a vanishing column raises NumericalDependence, a ValueError (Lohner.step rejects the step and counts the cause)
+ok   D5 control: a swapped tie is not the stable order
+ok   D7 the bound |log(1 + u)| <= q / (1 - q) of detla.log holds at 10^4 points
+ok   D7 control: the bound q (without the factor 1 / (1 - q)) fails
+ok   D7 soundness: 0 of 13440 points outside the ball of log, x ** y (y real), x ** y (y complex), x from 0.001 to 100.3, radius 1e-77 to 0.1 x
+ok   D7 control: dropping the q / (1 - q) term puts 5635 of 13440 points outside
+ok   D7 log raises ValueError for a ball wider than half its midpoint and for a negative ball; pow_pos for a complex base
+ok   D7 pow_pos of an exact base and exponent equals exp(y log x)
+ok   D8 soundness: 0 of 1120 points outside the ball of rgamma, 0 of 816 outside gamma, 0 of 1120 outside hypgeom_u (70 balls: Re a 1/2 and 1, Im a 0 to 10, radius 1e-77 to 1/8, z 0.6 to 50 with radius 0 to 1e-4 z, c 1/2, 3/2, 5/2; corners and random points, mpmath at 400 bits)
+ok   D8 gamma is defined for 51 of the 70 balls (the others have a ball of 1 / Gamma that contains 0: ValueError)
+ok   D8 control: dropping the parameter term rho 2 M / R of rgamma puts 1072 of 1120 points outside
+ok   D8 control: dropping the parameter term of hypgeom_u puts 781 of 1120 points outside
+ok   D8 control: dropping the argument term eps Mz of hypgeom_u puts 175 of 1120 points outside
+ok   D8 control: dropping M of rgamma (M / 10^4) puts 1068 of 1120 points outside
+ok   D8 control: dropping M and Mz of hypgeom_u (M / 10^4) puts 809 of 1120 points outside
+ok   D8 the bounds hold on the circles |a' - m| = R and at m: |1 / Gamma| <= M (slack 1.2), Gamma(x) / |Gamma| <= S (1.15), |U| <= M (1.2), |dU/dz| <= Mz (2.0); slack = smallest bound / value
+ok   D8 control: M / 10^4 violates a bound on the circles
+ok   D8 control: S without the cosh factor violates a bound on the circles
+ok   D8 tightness at a = 1/2 - 1.4849 i, z = 12.5: radius of ours / largest true change of 1/Gamma and U = 103 and 375 (rho 1e-12), 103 and 375 (rho 1e-8) (bound 1000)
+ok   D8 rgamma raises ValueError for a ball wider than 1/4 and for a midpoint with Re <= 1/4; hypgeom_u for z at or below c - 1 - Re a + 1/4, a non-real z and an inexact c; gamma for a ball of 1 / Gamma that contains 0
+ok   D8 gamma and rgamma of an exact parameter are FLINT's; U at exact arguments equals FLINT's
+ok   D6 no import of scipy, math, cmath or numpy.linalg, and no numpy.linalg or transcendental in the helpers
+ok   D6 __all__ is the provided list
+ok   D6 control: an added import of numpy.linalg is found
+ok   D6 control: an added np.linalg call in the helpers is found
+SELFTEST PASS

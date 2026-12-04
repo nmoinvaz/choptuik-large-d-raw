@@ -1,0 +1,15 @@
+A.1 rc=0 t=1s :: b5_label.py --json=b5_label.json
+A.2 rc=0 t=7s :: b5_label.py check
+A.3 rc=0 t=0s :: b5_jump.py --json=b5_jump.json
+A.4 rc=0 t=0s :: b5_jump.py --h8log=b8m_h8_K4_L73.89_d0_1e7.log --json=b5_jump_d0_1e7.json
+A.5 rc=0 t=0s :: b5_jump.py --h8log=b8m_h8_K4_L73.89_d0_1e6.log --json=b5_jump_d0_1e6.json
+C.1 rc=1 t=35s :: b8_bounds.py 4 73.89
+C.2 rc=0 t=17s :: b8m_bounds.py 4 73.89
+C.3 rc=0 t=1s :: b5_bounds.py --kappa=0.3 --Z=0.0085 --json=b5_bounds_k0.3_Z0.0085.json
+C.4 rc=0 t=4s :: b8m_h8.py 4 73.89 --log=b8m_scan_K4_box.log --rA=2e-6 --rW=2e-6
+B.1 rc=0 t=223s :: b7_adjoint.py point --out=b7_box_point.json
+B.2 rc=0 t=47s :: b7_adjoint.py adjoint --box=b7_box_point.json --out=b7_adjoint_point.json
+B.3 rc=0 t=2s :: b7_ift.py --adj=b7_adjoint.json --jump=b5_jump_d0_1e7.json --json=b7_ift.json
+B.4 rc=0 t=1s :: b7_ift.py --adj=b7_adjoint.json --jump=b5_jump_d0_1e6.json
+B.5 rc=0 t=1s :: b7_ift.py --adj=b7_adjoint.json --jump=b5_jump.json
+done
