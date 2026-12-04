@@ -14,6 +14,9 @@
 #      ladder_record.py --kstar_json reads
 # v4: the re-converge's cap is KSTAR_CAP (200h by default; v3's 3 h ended D 10000's, whose target step alone took 1.9 h,
 # once hold_timeouts.sh had quit on an earlier "job rc" line), and a finished gain.log is reused on a restart.
+# v5: h<k*>'s record is its release record or, when release_ls ended it at its Delta floor ("not released": D 50000's h15,
+# done false with ddelta_floor; v4 stopped with exit 4, "no release record of h15"), that floor record: kstar_summary.py v2,
+# whose f_before() the guard below calls too.
 # The final and h<k*> states are matched by name (release_ls_h<k>_D<D>.npz, nothing after D): a Newton-Krylov
 # release writes its preconditioner beside each state as _pc.npz, which sorted last and failed D 10000's k* (v3).
 #
@@ -48,13 +51,15 @@ if $PY -c "import json, sys; sys.exit(0 if json.load(open('$O/kstar.json'))['bou
   nice -n 10 timeout ${KSTAR_CAP:-200h} $PY -u form_s.py release_ls $RK $O --harm $K --kmax $KM --jac qq --res od --tol 1e-62 \
     --tol_h 1e-50 --ddelta 1e-40 --threads $T --outer 4 --inner_chord $IC --commit $COMMIT $EXTRA > $O/rls.log 2>&1
   echo "reconv rc $? $(date -u +%H:%M:%S)" >> $O/run.log
-  $PY - $TD/release_ls.jsonl $O/release_ls.jsonl $K >> $O/run.log 2>&1 <<'PYEOF' || exit 6
+  $PY - $TD/release_ls.jsonl $O/release_ls.jsonl $K $TOOLS >> $O/run.log 2>&1 <<'PYEOF' || exit 6
 import json, sys
+sys.path.insert(0, sys.argv[4])
+from kstar_summary import f_before
 rec = lambda p: [json.loads(x) for x in open(p) if x.strip()]
-fb = [r for r in rec(sys.argv[1]) if r.get("harm") == int(sys.argv[3]) and r.get("done")][-1]["F"]
+fb = f_before(rec(sys.argv[1]), int(sys.argv[3]))[0]
 f0 = rec(sys.argv[2])[0]["F"]
 ok = f0 <= 100 * fb
-print(f"k* system check: the re-converge starts at |F| {f0:.3e}, the tail released h{sys.argv[3]} at {fb:.3e}: "
+print(f"k* system check: the re-converge starts at |F| {f0:.3e}, the tail's h{sys.argv[3]} record is at {fb:.3e}: "
       + ("the same system" if ok else "a different system (exit 6; kstar.json keeps the bound before)"))
 sys.exit(0 if ok else 1)
 PYEOF

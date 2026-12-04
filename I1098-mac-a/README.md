@@ -33,3 +33,12 @@ Machine: the Mac (macOS, M-series laptop, 2 threads at nice 10). Issue: https://
   so that it runs on any machine, and the D 300 horizon runs on the fastmul5 kernel (f350aa62). The runs are u
   ks + 200 and ks + 400; Moebius ks 800; a 16 and a 4, each at ks 600 and ks 800; and Moebius with the relaxed products
   off. Each starts from one of mm5's wave-1 states (I1098-mm5/fix).
+- `tools/kstar_stage.sh` v5 (v4 kept as `tools/kstar_stage_v4.sh`): h<k*>'s record may be the Delta-floor record ("not
+  released", `done: false` with `ddelta_floor`), which v4 rejected with exit 4 ("no release record of h15") at D 50000,
+  where release_ls ended h15 at its Delta floor; the guard calls the same function. Checks, each with controls that fire:
+  `tools/kstar_stage_stub_test.sh` (stub form_s; v4 as control needs v4 and `kstar_summary_v1.py` copied into a scratch
+  folder as `kstar_stage.sh` and `kstar_summary.py`, since the stage reads `kstar_summary.py` from its own folder) and its log.
+- `tools/kstar_summary.py` v2 (v1 kept as `tools/kstar_summary_v1.py`): `f_before()` takes h15's release record or, if
+  there is none, its last Delta-floor record, and `kstar.json` says which (`F_before_record`); v1 accepted only
+  `done: true`. Checks: `tools/kstar_summary_test.py` and its log (D 50000's floor record against the log's number, six
+  stored points bit for bit). Both from `I1098-mm5/ladder/D50000/kstar_r` (run there, rc 0, #1098).
