@@ -1,0 +1,21 @@
+float64_audit: np.exp      ()               cond  1.32e+00  err  4.58e-17  err_result  4.58e-17  at final_fit.py:80 via main_range>step_converged
+float64_audit: np.exp      ()               cond  1.53e+00  err  1.60e-17  err_result  1.60e-17  at final_fit.py:80 via main_range>step_converged
+float64_audit: np.exp      ()               cond  1.75e+00  err  4.28e-17  err_result  4.28e-17  at final_fit.py:80 via main_range>step_converged
+float64_audit: np.exp      ()               cond  2.12e+00  err  9.70e-17  err_result  9.70e-17  at final_fit.py:80 via main_range>step_converged
+float64_audit: np.linalg.lstsq (61, 9)          cond  2.64e+08  err  6.15e-09  err_result  3.35e-07  at final_fit.py:90 via main_range>limit_range>weighted_series
+float64_audit: @           (61, 9, 1)       cond  1.35e+00  err  1.39e-16  err_result  1.44e-16  at final_fit.py:91 via main_range>limit_range>weighted_series
+float64_audit: np.sum      (61,)            cond  1.00e+00  err  2.19e-17  err_result  2.19e-17  at final_fit.py:91 via main_range>limit_range>weighted_series
+float64_audit: np.linalg.lstsq (61, 10)         cond  3.19e+09  err  5.25e-08  err_result  2.86e-06  at final_fit.py:90 via main_range>limit_range>weighted_series
+float64_audit: @           (61, 10, 1)      cond  1.41e+00  err  1.33e-16  err_result  1.84e-16  at final_fit.py:91 via main_range>limit_range>weighted_series
+float64_audit: np.sum      (61,)            cond  1.00e+00  err  1.92e-16  err_result  1.92e-16  at final_fit.py:91 via main_range>limit_range>weighted_series
+float64_audit: np.linalg.lstsq (61, 11)         cond  3.44e+10  err  3.46e-07  err_result  1.41e-05  at final_fit.py:90 via main_range>limit_range>weighted_series
+float64_audit: @           (61, 11, 1)      cond  1.48e+00  err  1.18e-16  err_result  1.22e-16  at final_fit.py:91 via main_range>limit_range>weighted_series
+float64_audit: np.sum      (61,)            cond  1.00e+00  err  2.58e-17  err_result  2.58e-17  at final_fit.py:91 via main_range>limit_range>weighted_series
+float64_audit: np.linalg.lstsq (61, 12)         cond  3.25e+11  err  2.37e-06  err_result  1.23e-04  at final_fit.py:90 via main_range>limit_range>weighted_series
+float64_audit: np.sum      (61,)            cond  1.00e+00  err  2.08e-16  err_result  2.08e-16  at final_fit.py:91 via main_range>limit_range>weighted_series
+float64_audit: np.linalg.lstsq (56, 12)         cond  1.54e+12  err  8.85e-06  err_result  3.32e-05  at final_fit.py:90 via main_range>limit_range>weighted_series
+float64_audit: 44 calls audited at 4 sites, 0 tolerance sites, 0 calls not audited
+float64_audit:   worst np.linalg.lstsq        err  8.85e-06 err_result  2.14e-04 cond  1.54e+12 (8 of 24 calls audited) at final_fit.py:90
+float64_audit:   worst np.sum                 err  2.08e-16 err_result  2.08e-16 cond  1.00e+00 (20 of 24 calls audited) at final_fit.py:91
+float64_audit:   worst @                      err  1.39e-16 err_result  1.84e-16 cond  2.04e+00 (8 of 24 calls audited) at final_fit.py:91
+float64_audit:   worst np.exp                 err  9.70e-17 err_result  9.70e-17 cond  2.98e+00 (8 of 8 calls audited) at final_fit.py:80

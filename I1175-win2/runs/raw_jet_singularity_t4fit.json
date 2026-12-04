@@ -1,0 +1,535 @@
+{
+ "bar": {
+  "ok": 10.0,
+  "watch": 1.0
+ },
+ "dps": 50,
+ "sites": [
+  {
+   "func": "np.linalg.lstsq",
+   "where": "jet_singularity.py:388",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 2.5944394925210008e-15,
+   "max_err_result": 1.4265644348996922e-13,
+   "max_cond": 3927.2423599715007,
+   "shapes": [
+    [
+     20,
+     8
+    ]
+   ],
+   "tol": null,
+   "err_last": 2.5944394925210008e-15,
+   "cond_last": 3927.2423599715007,
+   "by_via": {
+    "main>planted>planted_t4fit": {
+     "audited": 1,
+     "max_err": 2.5944394925210008e-15,
+     "max_err_result": 1.4265644348996922e-13,
+     "max_cond": 3927.2423599715007
+    }
+   },
+   "rows": [
+    {
+     "func": "np.linalg.lstsq",
+     "where": "jet_singularity.py:388",
+     "via": "main>planted>planted_t4fit",
+     "shape": [
+      20,
+      8
+     ],
+     "cond": 3927.2423599715007,
+     "err": 2.5944394925210008e-15,
+     "err_result": 1.4265644348996922e-13,
+     "err_fitted": 7.601753928306644e-15,
+     "err_first": 1.4265644348996922e-13,
+     "err_last": 6.46065658628117e-15
+    }
+   ],
+   "err_median": 2.5944394925210008e-15,
+   "err_p90": 2.5944394925210008e-15
+  },
+  {
+   "func": "np.polyfit",
+   "where": "jet_singularity.py:165",
+   "calls": 10,
+   "audited": 5,
+   "max_err": 1.8812391252796432e-15,
+   "max_err_result": 1.8812391252796432e-15,
+   "max_cond": 95.14500212082307,
+   "shapes": [
+    [
+     13
+    ]
+   ],
+   "tol": null,
+   "err_last": 1.8812391252796432e-15,
+   "cond_last": 95.14500212082307,
+   "by_via": {
+    "main>planted>planted_t4fit>root_radius": {
+     "audited": 2,
+     "max_err": 1.8812391252796432e-15,
+     "max_err_result": 1.8812391252796432e-15,
+     "max_cond": 95.14500212082307
+    },
+    "main>planted>planted_t4fit>stable_poles>root_radius": {
+     "audited": 3,
+     "max_err": 1.8812391252796432e-15,
+     "max_err_result": 1.8812391252796432e-15,
+     "max_cond": 95.14500212082307
+    }
+   },
+   "rows": [
+    {
+     "func": "np.polyfit",
+     "where": "jet_singularity.py:165",
+     "via": "main>planted>planted_t4fit>root_radius",
+     "shape": [
+      13,
+      2
+     ],
+     "cond": 95.14500212082307,
+     "err": 1.805845626961768e-15,
+     "err_result": 1.805845626961768e-15,
+     "err_fitted": 1.8615582832483756e-16,
+     "err_first": 3.4069472080600005e-16,
+     "err_last": 1.805845626961768e-15
+    },
+    {
+     "func": "np.polyfit",
+     "where": "jet_singularity.py:165",
+     "via": "main>planted>planted_t4fit>stable_poles>root_radius",
+     "shape": [
+      13,
+      2
+     ],
+     "cond": 95.14500212082307,
+     "err": 1.805845626961768e-15,
+     "err_result": 1.805845626961768e-15,
+     "err_fitted": 1.8615582832483756e-16,
+     "err_first": 3.4069472080600005e-16,
+     "err_last": 1.805845626961768e-15
+    },
+    {
+     "func": "np.polyfit",
+     "where": "jet_singularity.py:165",
+     "via": "main>planted>planted_t4fit>root_radius",
+     "shape": [
+      13,
+      2
+     ],
+     "cond": 95.14500212082307,
+     "err": 1.8812391252796432e-15,
+     "err_result": 1.8812391252796432e-15,
+     "err_fitted": 4.0309519455510603e-16,
+     "err_first": 0.0,
+     "err_last": 1.8812391252796432e-15
+    },
+    {
+     "func": "np.polyfit",
+     "where": "jet_singularity.py:165",
+     "via": "main>planted>planted_t4fit>stable_poles>root_radius",
+     "shape": [
+      13,
+      2
+     ],
+     "cond": 95.14500212082307,
+     "err": 1.8812391252796432e-15,
+     "err_result": 1.8812391252796432e-15,
+     "err_fitted": 4.0309519455510603e-16,
+     "err_first": 0.0,
+     "err_last": 1.8812391252796432e-15
+    },
+    {
+     "func": "np.polyfit",
+     "where": "jet_singularity.py:165",
+     "via": "main>planted>planted_t4fit>stable_poles>root_radius",
+     "shape": [
+      13,
+      2
+     ],
+     "cond": 95.14500212082307,
+     "err": 1.8812391252796432e-15,
+     "err_result": 1.8812391252796432e-15,
+     "err_fitted": 4.0309519455510603e-16,
+     "err_first": 0.0,
+     "err_last": 1.8812391252796432e-15
+    }
+   ],
+   "err_median": 1.8812391252796432e-15,
+   "err_p90": 1.8812391252796432e-15
+  },
+  {
+   "func": "np.log",
+   "where": "jet_singularity.py:165",
+   "calls": 10,
+   "audited": 10,
+   "max_err": 9.799668820998779e-17,
+   "max_err_result": 9.799668820998779e-17,
+   "max_cond": 0.04701657959600771,
+   "shapes": [
+    [
+     13
+    ]
+   ],
+   "tol": null,
+   "err_last": 6.395564196650023e-17,
+   "cond_last": 0.04214783991350784,
+   "by_via": {
+    "main>planted>planted_t4fit>root_radius": {
+     "audited": 5,
+     "max_err": 9.799668820998779e-17,
+     "max_err_result": 9.799668820998779e-17,
+     "max_cond": 0.04701657959600771
+    },
+    "main>planted>planted_t4fit>stable_poles>root_radius": {
+     "audited": 5,
+     "max_err": 9.799668820998779e-17,
+     "max_err_result": 9.799668820998779e-17,
+     "max_cond": 0.04701657959600771
+    }
+   },
+   "rows": [
+    {
+     "func": "np.log",
+     "where": "jet_singularity.py:165",
+     "via": "main>planted>planted_t4fit>root_radius",
+     "shape": [
+      13
+     ],
+     "cond": 0.04701657959600771,
+     "err": 8.123408658277696e-17,
+     "err_result": 8.123408658277696e-17
+    },
+    {
+     "func": "np.log",
+     "where": "jet_singularity.py:165",
+     "via": "main>planted>planted_t4fit>stable_poles>root_radius",
+     "shape": [
+      13
+     ],
+     "cond": 0.04701657959600771,
+     "err": 8.123408658277696e-17,
+     "err_result": 8.123408658277696e-17
+    },
+    {
+     "func": "np.log",
+     "where": "jet_singularity.py:165",
+     "via": "main>planted>planted_t4fit>root_radius",
+     "shape": [
+      13
+     ],
+     "cond": 0.04214783996399821,
+     "err": 9.799668820998779e-17,
+     "err_result": 9.799668820998779e-17
+    },
+    {
+     "func": "np.log",
+     "where": "jet_singularity.py:165",
+     "via": "main>planted>planted_t4fit>stable_poles>root_radius",
+     "shape": [
+      13
+     ],
+     "cond": 0.04214783996399821,
+     "err": 9.799668820998779e-17,
+     "err_result": 9.799668820998779e-17
+    },
+    {
+     "func": "np.log",
+     "where": "jet_singularity.py:165",
+     "via": "main>planted>planted_t4fit>root_radius",
+     "shape": [
+      13
+     ],
+     "cond": 0.04214783991350784,
+     "err": 6.395564196650023e-17,
+     "err_result": 6.395564196650023e-17
+    }
+   ],
+   "err_median": 8.123408658277696e-17,
+   "err_p90": 9.799668820998779e-17
+  },
+  {
+   "func": "@",
+   "where": "jet_singularity.py:389",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 6.348277179635188e-17,
+   "max_err_result": 2.056499484636171e-16,
+   "max_cond": 7.941782285519322,
+   "shapes": [
+    [
+     [
+      20,
+      8
+     ],
+     [
+      8
+     ]
+    ]
+   ],
+   "tol": null,
+   "err_last": 6.348277179635188e-17,
+   "cond_last": 7.941782285519322,
+   "by_via": {
+    "main>planted>planted_t4fit": {
+     "audited": 1,
+     "max_err": 6.348277179635188e-17,
+     "max_err_result": 2.056499484636171e-16,
+     "max_cond": 7.941782285519322
+    }
+   },
+   "rows": [
+    {
+     "func": "@",
+     "where": "jet_singularity.py:389",
+     "via": "main>planted>planted_t4fit",
+     "shape": [
+      20,
+      8,
+      1
+     ],
+     "cond": 7.941782285519322,
+     "err": 6.348277179635188e-17,
+     "err_result": 2.056499484636171e-16
+    }
+   ],
+   "err_median": 6.348277179635188e-17,
+   "err_p90": 6.348277179635188e-17
+  },
+  {
+   "func": "np.exp",
+   "where": "jet_singularity.py:165",
+   "calls": 10,
+   "audited": 10,
+   "max_err": 4.5813552270146024e-17,
+   "max_err_result": 4.5813552270146024e-17,
+   "max_cond": 1.3034813360167623,
+   "shapes": [
+    []
+   ],
+   "tol": null,
+   "err_last": 2.849941261561508e-17,
+   "cond_last": 1.298454068518386,
+   "by_via": {
+    "main>planted>planted_t4fit>root_radius": {
+     "audited": 5,
+     "max_err": 4.5813552270146024e-17,
+     "max_err_result": 4.5813552270146024e-17,
+     "max_cond": 1.3034813360167623
+    },
+    "main>planted>planted_t4fit>stable_poles>root_radius": {
+     "audited": 5,
+     "max_err": 4.5813552270146024e-17,
+     "max_err_result": 4.5813552270146024e-17,
+     "max_cond": 1.3034813360167623
+    }
+   },
+   "rows": [
+    {
+     "func": "np.exp",
+     "where": "jet_singularity.py:165",
+     "via": "main>planted>planted_t4fit>root_radius",
+     "shape": [],
+     "cond": 1.3034813360167623,
+     "err": 2.504161274575568e-18,
+     "err_result": 2.504161274575568e-18
+    },
+    {
+     "func": "np.exp",
+     "where": "jet_singularity.py:165",
+     "via": "main>planted>planted_t4fit>stable_poles>root_radius",
+     "shape": [],
+     "cond": 1.3034813360167623,
+     "err": 2.504161274575568e-18,
+     "err_result": 2.504161274575568e-18
+    },
+    {
+     "func": "np.exp",
+     "where": "jet_singularity.py:165",
+     "via": "main>planted>planted_t4fit>root_radius",
+     "shape": [],
+     "cond": 1.2984540383924454,
+     "err": 4.5813552270146024e-17,
+     "err_result": 4.5813552270146024e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "jet_singularity.py:165",
+     "via": "main>planted>planted_t4fit>stable_poles>root_radius",
+     "shape": [],
+     "cond": 1.2984540383924454,
+     "err": 4.5813552270146024e-17,
+     "err_result": 4.5813552270146024e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "jet_singularity.py:165",
+     "via": "main>planted>planted_t4fit>root_radius",
+     "shape": [],
+     "cond": 1.298454068518386,
+     "err": 2.849941261561508e-17,
+     "err_result": 2.849941261561508e-17
+    }
+   ],
+   "err_median": 2.849941261561508e-17,
+   "err_p90": 4.5813552270146024e-17
+  },
+  {
+   "func": "np.mean",
+   "where": "jet_singularity.py:399",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 2.2138117439456288e-17,
+   "max_err_result": 2.2138117439456288e-17,
+   "max_cond": 1.0,
+   "shapes": [
+    [
+     20
+    ]
+   ],
+   "tol": null,
+   "err_last": 2.2138117439456288e-17,
+   "cond_last": 1.0,
+   "by_via": {
+    "main>planted>planted_t4fit": {
+     "audited": 1,
+     "max_err": 2.2138117439456288e-17,
+     "max_err_result": 2.2138117439456288e-17,
+     "max_cond": 1.0
+    }
+   },
+   "rows": [
+    {
+     "func": "np.mean",
+     "where": "jet_singularity.py:399",
+     "via": "main>planted>planted_t4fit",
+     "shape": [
+      20
+     ],
+     "cond": 1.0,
+     "err": 2.2138117439456288e-17,
+     "err_result": 2.2138117439456288e-17,
+     "reference": "exact"
+    }
+   ],
+   "err_median": 2.2138117439456288e-17,
+   "err_p90": 2.2138117439456288e-17
+  },
+  {
+   "func": "np.mean",
+   "where": "jet_singularity.py:409",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 2.2138117439456288e-17,
+   "max_err_result": 2.2138117439456288e-17,
+   "max_cond": 1.0,
+   "shapes": [
+    [
+     20
+    ]
+   ],
+   "tol": null,
+   "err_last": 2.2138117439456288e-17,
+   "cond_last": 1.0,
+   "by_via": {
+    "main>planted>planted_t4fit": {
+     "audited": 1,
+     "max_err": 2.2138117439456288e-17,
+     "max_err_result": 2.2138117439456288e-17,
+     "max_cond": 1.0
+    }
+   },
+   "rows": [
+    {
+     "func": "np.mean",
+     "where": "jet_singularity.py:409",
+     "via": "main>planted>planted_t4fit",
+     "shape": [
+      20
+     ],
+     "cond": 1.0,
+     "err": 2.2138117439456288e-17,
+     "err_result": 2.2138117439456288e-17,
+     "reference": "exact"
+    }
+   ],
+   "err_median": 2.2138117439456288e-17,
+   "err_p90": 2.2138117439456288e-17
+  },
+  {
+   "func": "np.sqrt",
+   "where": "jet_singularity.py:399",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 1.2644782411790166e-17,
+   "max_err_result": 1.2644782411790166e-17,
+   "max_cond": 0.5,
+   "shapes": [
+    []
+   ],
+   "tol": null,
+   "err_last": 1.2644782411790166e-17,
+   "cond_last": 0.5,
+   "by_via": {
+    "main>planted>planted_t4fit": {
+     "audited": 1,
+     "max_err": 1.2644782411790166e-17,
+     "max_err_result": 1.2644782411790166e-17,
+     "max_cond": 0.5
+    }
+   },
+   "rows": [
+    {
+     "func": "np.sqrt",
+     "where": "jet_singularity.py:399",
+     "via": "main>planted>planted_t4fit",
+     "shape": [],
+     "cond": 0.5,
+     "err": 1.2644782411790166e-17,
+     "err_result": 1.2644782411790166e-17
+    }
+   ],
+   "err_median": 1.2644782411790166e-17,
+   "err_p90": 1.2644782411790166e-17
+  },
+  {
+   "func": "np.sqrt",
+   "where": "jet_singularity.py:409",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 1.2644782411790166e-17,
+   "max_err_result": 1.2644782411790166e-17,
+   "max_cond": 0.5,
+   "shapes": [
+    []
+   ],
+   "tol": null,
+   "err_last": 1.2644782411790166e-17,
+   "cond_last": 0.5,
+   "by_via": {
+    "main>planted>planted_t4fit": {
+     "audited": 1,
+     "max_err": 1.2644782411790166e-17,
+     "max_err_result": 1.2644782411790166e-17,
+     "max_cond": 0.5
+    }
+   },
+   "rows": [
+    {
+     "func": "np.sqrt",
+     "where": "jet_singularity.py:409",
+     "via": "main>planted>planted_t4fit",
+     "shape": [],
+     "cond": 0.5,
+     "err": 1.2644782411790166e-17,
+     "err_result": 1.2644782411790166e-17
+    }
+   ],
+   "err_median": 1.2644782411790166e-17,
+   "err_p90": 1.2644782411790166e-17
+  }
+ ],
+ "skipped": []
+}

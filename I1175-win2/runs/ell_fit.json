@@ -1,0 +1,599 @@
+{
+ "bar": {
+  "ok": 10.0,
+  "watch": 1.0
+ },
+ "dps": 50,
+ "sites": [
+  {
+   "func": "np.linalg.lstsq",
+   "where": "ell_fit.py:31",
+   "calls": 4,
+   "audited": 4,
+   "max_err": 1.7578786559426328e-14,
+   "max_err_result": 3.331260490399475e-14,
+   "max_cond": 3830.1282193944267,
+   "shapes": [
+    [
+     4,
+     3
+    ]
+   ],
+   "tol": null,
+   "err_last": 2.7538893911517085e-15,
+   "cond_last": 3830.1282193944267,
+   "by_via": {
+    "fit": {
+     "audited": 4,
+     "max_err": 1.7578786559426328e-14,
+     "max_err_result": 3.331260490399475e-14,
+     "max_cond": 3830.1282193944267
+    }
+   },
+   "rows": [
+    {
+     "func": "np.linalg.lstsq",
+     "where": "ell_fit.py:31",
+     "via": "fit",
+     "shape": [
+      4,
+      3
+     ],
+     "cond": 1151.4198561268759,
+     "err": 1.7578786559426328e-14,
+     "err_result": 3.331260490399475e-14,
+     "err_fitted": 4.422817501003894e-16,
+     "err_first": 2.7105727870912573e-15,
+     "err_last": 1.7578786559426328e-14
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "ell_fit.py:31",
+     "via": "fit",
+     "shape": [
+      4,
+      3
+     ],
+     "cond": 1151.4198561268759,
+     "err": 1.6400663553057961e-15,
+     "err_result": 2.4653431439551507e-15,
+     "err_fitted": 1.8566525130459766e-16,
+     "err_first": 6.319182271130027e-16,
+     "err_last": 1.6400663553057961e-15
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "ell_fit.py:31",
+     "via": "fit",
+     "shape": [
+      4,
+      3
+     ],
+     "cond": 3830.1282193944267,
+     "err": 9.94186513310015e-15,
+     "err_result": 2.291779324331208e-14,
+     "err_fitted": 1.8636874180771327e-14,
+     "err_first": 1.855864872812103e-14,
+     "err_last": 9.94186513310015e-15
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "ell_fit.py:31",
+     "via": "fit",
+     "shape": [
+      4,
+      3
+     ],
+     "cond": 3830.1282193944267,
+     "err": 2.7538893911517085e-15,
+     "err_result": 9.704666391832767e-15,
+     "err_fitted": 7.873962285319616e-15,
+     "err_first": 9.704666391832767e-15,
+     "err_last": 2.7538893911517085e-15
+    }
+   ],
+   "err_median": 9.94186513310015e-15,
+   "err_p90": 1.7578786559426328e-14
+  },
+  {
+   "func": "np.linalg.lstsq",
+   "where": "ell_fit.py:35",
+   "calls": 2,
+   "audited": 2,
+   "max_err": 9.070605165592514e-15,
+   "max_err_result": 9.070605165592514e-15,
+   "max_cond": 3950.105803832498,
+   "shapes": [
+    [
+     4,
+     3
+    ]
+   ],
+   "tol": null,
+   "err_last": 5.856693632072018e-15,
+   "cond_last": 3950.105803832498,
+   "by_via": {
+    "fit": {
+     "audited": 2,
+     "max_err": 9.070605165592514e-15,
+     "max_err_result": 9.070605165592514e-15,
+     "max_cond": 3950.105803832498
+    }
+   },
+   "rows": [
+    {
+     "func": "np.linalg.lstsq",
+     "where": "ell_fit.py:35",
+     "via": "fit",
+     "shape": [
+      4,
+      3
+     ],
+     "cond": 1226.419291917586,
+     "err": 9.070605165592514e-15,
+     "err_result": 9.070605165592514e-15,
+     "err_fitted": 6.760726421065719e-16,
+     "err_first": 1.4864214468473213e-15,
+     "err_last": 9.070605165592514e-15
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "ell_fit.py:35",
+     "via": "fit",
+     "shape": [
+      4,
+      3
+     ],
+     "cond": 3950.105803832498,
+     "err": 5.856693632072018e-15,
+     "err_result": 7.807057719846535e-15,
+     "err_fitted": 1.3807445619418803e-14,
+     "err_first": 7.807057719846535e-15,
+     "err_last": 5.856693632072018e-15
+    }
+   ],
+   "err_median": 9.070605165592514e-15,
+   "err_p90": 9.070605165592514e-15
+  },
+  {
+   "func": "np.linalg.solve",
+   "where": "ell_fit.py:90",
+   "calls": 7,
+   "audited": 5,
+   "max_err": 1.7443768609147259e-16,
+   "max_err_result": 9.314153157153003e-14,
+   "max_cond": 1152.0000000000005,
+   "shapes": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "tol": null,
+   "err_last": 1.7443768609147259e-16,
+   "cond_last": 1152.0000000000005,
+   "by_via": {
+    "": {
+     "audited": 5,
+     "max_err": 1.7443768609147259e-16,
+     "max_err_result": 9.314153157153003e-14,
+     "max_cond": 1152.0000000000005
+    }
+   },
+   "rows": [
+    {
+     "func": "np.linalg.solve",
+     "where": "ell_fit.py:90",
+     "via": "",
+     "shape": [
+      2,
+      2
+     ],
+     "cond": 32.00000000000001,
+     "err": 1.1873431308055287e-17,
+     "err_result": 1.2374071170290017e-16,
+     "err_fitted": 5.0018833686311226e-17,
+     "err_first": 1.2374071170290017e-16,
+     "err_last": 0.0
+    },
+    {
+     "func": "np.linalg.solve",
+     "where": "ell_fit.py:90",
+     "via": "",
+     "shape": [
+      2,
+      2
+     ],
+     "cond": 50.00000000000001,
+     "err": 1.2549758603564675e-17,
+     "err_result": 3.813828109534762e-16,
+     "err_fitted": 5.780793084770319e-17,
+     "err_first": 3.813828109534762e-16,
+     "err_last": 0.0
+    },
+    {
+     "func": "np.linalg.solve",
+     "where": "ell_fit.py:90",
+     "via": "",
+     "shape": [
+      2,
+      2
+     ],
+     "cond": 71.99999999999996,
+     "err": 9.197194120814966e-18,
+     "err_result": 9.314153157153003e-14,
+     "err_fitted": 4.596327754873679e-17,
+     "err_first": 9.314153157153003e-14,
+     "err_last": 0.0
+    },
+    {
+     "func": "np.linalg.solve",
+     "where": "ell_fit.py:90",
+     "via": "",
+     "shape": [
+      2,
+      2
+     ],
+     "cond": 98.0,
+     "err": 0.0,
+     "err_result": 0.0,
+     "err_fitted": 0.0,
+     "err_first": 0.0,
+     "err_last": 0.0
+    },
+    {
+     "func": "np.linalg.solve",
+     "where": "ell_fit.py:90",
+     "via": "",
+     "shape": [
+      3,
+      3
+     ],
+     "cond": 1152.0000000000005,
+     "err": 1.7443768609147259e-16,
+     "err_result": 1.4041946584029819e-15,
+     "err_fitted": 9.403540733026509e-17,
+     "err_first": 9.71439428727132e-16,
+     "err_last": 1.7443768609147259e-16
+    }
+   ],
+   "err_median": 1.1873431308055287e-17,
+   "err_p90": 1.7443768609147259e-16
+  },
+  {
+   "func": "@",
+   "where": "ell_fit.py:32",
+   "calls": 4,
+   "audited": 4,
+   "max_err": 1.1794180002677056e-16,
+   "max_err_result": 1.1794180002677056e-16,
+   "max_cond": 2.5724930651016025,
+   "shapes": [
+    [
+     [
+      4,
+      3
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "tol": null,
+   "err_last": 5.662927209235784e-17,
+   "cond_last": 2.5724930651016025,
+   "by_via": {
+    "fit": {
+     "audited": 4,
+     "max_err": 1.1794180002677056e-16,
+     "max_err_result": 1.1794180002677056e-16,
+     "max_cond": 2.5724930651016025
+    }
+   },
+   "rows": [
+    {
+     "func": "@",
+     "where": "ell_fit.py:32",
+     "via": "fit",
+     "shape": [
+      4,
+      3,
+      1
+     ],
+     "cond": 1.0,
+     "err": 1.1794180002677056e-16,
+     "err_result": 1.1794180002677056e-16
+    },
+    {
+     "func": "@",
+     "where": "ell_fit.py:32",
+     "via": "fit",
+     "shape": [
+      4,
+      3,
+      1
+     ],
+     "cond": 1.8169858198530204,
+     "err": 5.998628038061169e-17,
+     "err_result": 7.474160580965105e-17
+    },
+    {
+     "func": "@",
+     "where": "ell_fit.py:32",
+     "via": "fit",
+     "shape": [
+      4,
+      3,
+      1
+     ],
+     "cond": 1.816636688445168,
+     "err": 4.0630349111693125e-17,
+     "err_result": 7.028789973480604e-17
+    },
+    {
+     "func": "@",
+     "where": "ell_fit.py:32",
+     "via": "fit",
+     "shape": [
+      4,
+      3,
+      1
+     ],
+     "cond": 2.5724930651016025,
+     "err": 5.662927209235784e-17,
+     "err_result": 9.313899665248466e-17
+    }
+   ],
+   "err_median": 5.998628038061169e-17,
+   "err_p90": 1.1794180002677056e-16
+  },
+  {
+   "func": "np.mean",
+   "where": "ell_fit.py:38",
+   "calls": 6,
+   "audited": 6,
+   "max_err": 8.672231009871141e-17,
+   "max_err_result": 8.672231009871141e-17,
+   "max_cond": 1.0,
+   "shapes": [
+    [
+     4
+    ]
+   ],
+   "tol": null,
+   "err_last": 4.7630135923413924e-17,
+   "cond_last": 1.0,
+   "by_via": {
+    "fit": {
+     "audited": 6,
+     "max_err": 8.672231009871141e-17,
+     "max_err_result": 8.672231009871141e-17,
+     "max_cond": 1.0
+    }
+   },
+   "rows": [
+    {
+     "func": "np.mean",
+     "where": "ell_fit.py:38",
+     "via": "fit",
+     "shape": [
+      4
+     ],
+     "cond": 1.0,
+     "err": 3.05662151938558e-17,
+     "err_result": 3.05662151938558e-17,
+     "reference": "exact"
+    },
+    {
+     "func": "np.mean",
+     "where": "ell_fit.py:38",
+     "via": "fit",
+     "shape": [
+      4
+     ],
+     "cond": 1.0,
+     "err": 4.0623685734487685e-17,
+     "err_result": 4.0623685734487685e-17,
+     "reference": "exact"
+    },
+    {
+     "func": "np.mean",
+     "where": "ell_fit.py:38",
+     "via": "fit",
+     "shape": [
+      4
+     ],
+     "cond": 1.0,
+     "err": 3.1170804116302397e-17,
+     "err_result": 3.1170804116302397e-17,
+     "reference": "exact"
+    },
+    {
+     "func": "np.mean",
+     "where": "ell_fit.py:38",
+     "via": "fit",
+     "shape": [
+      4
+     ],
+     "cond": 1.0,
+     "err": 3.4493231240495765e-17,
+     "err_result": 3.4493231240495765e-17,
+     "reference": "exact"
+    },
+    {
+     "func": "np.mean",
+     "where": "ell_fit.py:38",
+     "via": "fit",
+     "shape": [
+      4
+     ],
+     "cond": 1.0,
+     "err": 8.672231009871141e-17,
+     "err_result": 8.672231009871141e-17,
+     "reference": "exact"
+    }
+   ],
+   "err_median": 4.0623685734487685e-17,
+   "err_p90": 8.672231009871141e-17
+  },
+  {
+   "func": "@",
+   "where": "ell_fit.py:36",
+   "calls": 2,
+   "audited": 2,
+   "max_err": 7.120699818833376e-17,
+   "max_err_result": 1.6110512520434873e-16,
+   "max_cond": 3.7586770724896126,
+   "shapes": [
+    [
+     [
+      4,
+      3
+     ],
+     [
+      3
+     ]
+    ]
+   ],
+   "tol": null,
+   "err_last": 4.121856493268061e-17,
+   "cond_last": 3.7586770724896126,
+   "by_via": {
+    "fit": {
+     "audited": 2,
+     "max_err": 7.120699818833376e-17,
+     "max_err_result": 1.6110512520434873e-16,
+     "max_cond": 3.7586770724896126
+    }
+   },
+   "rows": [
+    {
+     "func": "@",
+     "where": "ell_fit.py:36",
+     "via": "fit",
+     "shape": [
+      4,
+      3,
+      1
+     ],
+     "cond": 2.8719366567343996,
+     "err": 7.120699818833376e-17,
+     "err_result": 1.6110512520434873e-16
+    },
+    {
+     "func": "@",
+     "where": "ell_fit.py:36",
+     "via": "fit",
+     "shape": [
+      4,
+      3,
+      1
+     ],
+     "cond": 3.7586770724896126,
+     "err": 4.121856493268061e-17,
+     "err_result": 1.2876577632257073e-16
+    }
+   ],
+   "err_median": 7.120699818833376e-17,
+   "err_p90": 7.120699818833376e-17
+  },
+  {
+   "func": "np.sqrt",
+   "where": "ell_fit.py:38",
+   "calls": 6,
+   "audited": 6,
+   "max_err": 6.37720467052303e-17,
+   "max_err_result": 6.37720467052303e-17,
+   "max_cond": 0.5,
+   "shapes": [
+    []
+   ],
+   "tol": null,
+   "err_last": 4.756520688125632e-17,
+   "cond_last": 0.5,
+   "by_via": {
+    "fit": {
+     "audited": 6,
+     "max_err": 6.37720467052303e-17,
+     "max_err_result": 6.37720467052303e-17,
+     "max_cond": 0.5
+    }
+   },
+   "rows": [
+    {
+     "func": "np.sqrt",
+     "where": "ell_fit.py:38",
+     "via": "fit",
+     "shape": [],
+     "cond": 0.5,
+     "err": 2.3458345892468712e-17,
+     "err_result": 2.3458345892468712e-17
+    },
+    {
+     "func": "np.sqrt",
+     "where": "ell_fit.py:38",
+     "via": "fit",
+     "shape": [],
+     "cond": 0.5,
+     "err": 3.371532242154219e-17,
+     "err_result": 3.371532242154219e-17
+    },
+    {
+     "func": "np.sqrt",
+     "where": "ell_fit.py:38",
+     "via": "fit",
+     "shape": [],
+     "cond": 0.5,
+     "err": 2.810491425124481e-17,
+     "err_result": 2.810491425124481e-17
+    },
+    {
+     "func": "np.sqrt",
+     "where": "ell_fit.py:38",
+     "via": "fit",
+     "shape": [],
+     "cond": 0.5,
+     "err": 6.37720467052303e-17,
+     "err_result": 6.37720467052303e-17
+    },
+    {
+     "func": "np.sqrt",
+     "where": "ell_fit.py:38",
+     "via": "fit",
+     "shape": [],
+     "cond": 0.5,
+     "err": 4.873397314700774e-17,
+     "err_result": 4.873397314700774e-17
+    }
+   ],
+   "err_median": 4.756520688125632e-17,
+   "err_p90": 6.37720467052303e-17
+  },
+  {
+   "func": "ndarray.sum",
+   "where": "ell_fit.py:46",
+   "calls": 6,
+   "audited": 0,
+   "max_err": 0.0,
+   "max_err_result": 0.0,
+   "max_cond": 0.0,
+   "shapes": [
+    [
+     5
+    ]
+   ],
+   "tol": null
+  }
+ ],
+ "skipped": [
+  {
+   "func": "ndarray.sum",
+   "reason": "integer or boolean array (exact)",
+   "count": 6
+  }
+ ]
+}

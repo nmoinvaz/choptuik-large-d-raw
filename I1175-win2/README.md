@@ -28,3 +28,12 @@ The instrumentation is `solver/proof/float64_audit.py` on branch `wip/i1175-audi
 - `pilot_check_numbers/`: `check_numbers.py` run under the audit (`cn_audit.log`, `cn_audit.json`: every site, its calls, audited calls, largest error, condition number and the rows kept; `via` names the check): 21.1 s against 15.9 s
   plain, stdout identical to the plain run, 2423 of 2423 pass. A pilot of the instrument, not step 3: the table of step 4 is built from the step-3 runs.
 - `small_scripts/`: `solver/final_fit.py --range`, `hp/lowD_logslope.py`, `solver/formula_all.py --exact` under the audit (stdout identical to the plain runs for the first two).
+
+## runs/ and table/ (steps 3 and 4, 4 Dec 2026)
+
+- `runs/`: every run of step 3 (117): `specs.txt` (name | working directory | cap | script | arguments; `@RAW@` is the sparse raw checkout, `@OUT@` this folder), `run_one.sh`, and per run `NAME.log` (the audit's log), `NAME.json` (its sites: calls, audited calls, largest error,
+  median, 90th percentile, last call, the aggregate by calling chain, the kept rows), `NAME.out` and `NAME.err` (the script's own), `NAME.exit`, `NAME.time`. `plain_compare*.txt`: the same run without the audit, exit codes and stdout compared (109 pairs).
+  `chain.sh`, `plain_chain.sh`: the stage scripts of K 19 to 22 in their order. `superseded/`: the first, unordered runs of those stages and the first runs of four long scripts with an earlier version of the audit. `not_run.json`: why a producer has no valid run.
+- `table/`: `float64_audit.csv` (the table of step 4, also `data/float64_audit.csv` on branch `wip/i1175-audit`), `scripts.csv` (one row per run), `items.json` (every item of `check_numbers.py`), `cn_audit.json` (the pilot: `check_numbers.py` under the audit),
+  `outdiff_run5.json` (regenerated files against the committed ones), `build_table.py`, `gen_step3.py`, `outdiff.py`, `export_items.py` (the scratch versions; the table script of record is `solver/proof/float64_audit_table.py`).
+- Slips: my first parallel run of the stage scripts broke their order (superseded); two commands of this session wrote to or removed `/tmp...` at the drive root (denied, nothing written); one sparse-checkout command ran in the wrong worktree (restored, see the #1169 notes).

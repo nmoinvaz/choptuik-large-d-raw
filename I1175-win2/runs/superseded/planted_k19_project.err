@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "D:\choptuik-i1175\solver\proof\float64_audit.py", line 1858, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\choptuik-i1175\solver\proof\float64_audit.py", line 1848, in main
+    run_script(args[0], args[1:], rewrite=rewrite)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\choptuik-i1175\solver\proof\float64_audit.py", line 1482, in run_script
+    exec(code, mod.__dict__)
+    ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\choptuik-i1175-run5\solver\inner_amp\planted_k19.py", line 986, in <module>
+    main()
+    ~~~~^^
+  File "D:\choptuik-i1175-run5\solver\inner_amp\planted_k19.py", line 976, in main
+    {"converge": lambda: stage_converge(a.mutate), "plants": lambda: stage_plants(a.scratch),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     "real": lambda: stage_real(a.scratch, a.mutate), "ring": lambda: stage_ring(a.scratch), "calib": stage_calib,
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     "recomplete": stage_recomplete, "project": stage_project, "combine": stage_combine, "table": stage_table,
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     "plants-check": plants_check}[a.stage]()
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\choptuik-i1175-run5\solver\inner_amp\planted_k19.py", line 852, in stage_project
+    real = by[REAL19]
+           ~~^^^^^^^^
+KeyError: 'N0 scan39J1000'

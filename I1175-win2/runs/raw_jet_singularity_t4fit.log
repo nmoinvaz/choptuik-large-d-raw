@@ -1,0 +1,25 @@
+float64_audit: np.linalg.lstsq (20, 8)          cond  3.93e+03  err  2.59e-15  err_result  1.43e-13  at jet_singularity.py:388 via main>planted>planted_t4fit
+float64_audit: @           (20, 8, 1)       cond  7.94e+00  err  6.35e-17  err_result  2.06e-16  at jet_singularity.py:389 via main>planted>planted_t4fit
+float64_audit: np.log      (13,)            cond  4.70e-02  err  8.12e-17  err_result  8.12e-17  at jet_singularity.py:165 via main>planted>planted_t4fit>root_radius
+float64_audit: np.polyfit  (13, 2)          cond  9.51e+01  err  1.81e-15  err_result  1.81e-15  at jet_singularity.py:165 via main>planted>planted_t4fit>root_radius
+float64_audit: np.exp      ()               cond  1.30e+00  err  2.50e-18  err_result  2.50e-18  at jet_singularity.py:165 via main>planted>planted_t4fit>root_radius
+float64_audit: np.mean     (20,)            cond  1.00e+00  err  2.21e-17  err_result  2.21e-17  at jet_singularity.py:399 via main>planted>planted_t4fit
+float64_audit: np.sqrt     ()               cond  5.00e-01  err  1.26e-17  err_result  1.26e-17  at jet_singularity.py:399 via main>planted>planted_t4fit
+float64_audit: np.log      (13,)            cond  4.70e-02  err  8.12e-17  err_result  8.12e-17  at jet_singularity.py:165 via main>planted>planted_t4fit>stable_poles>root_radius
+float64_audit: np.polyfit  (13, 2)          cond  9.51e+01  err  1.81e-15  err_result  1.81e-15  at jet_singularity.py:165 via main>planted>planted_t4fit>stable_poles>root_radius
+float64_audit: np.exp      ()               cond  1.30e+00  err  2.50e-18  err_result  2.50e-18  at jet_singularity.py:165 via main>planted>planted_t4fit>stable_poles>root_radius
+float64_audit: np.mean     (20,)            cond  1.00e+00  err  2.21e-17  err_result  2.21e-17  at jet_singularity.py:409 via main>planted>planted_t4fit
+float64_audit: np.sqrt     ()               cond  5.00e-01  err  1.26e-17  err_result  1.26e-17  at jet_singularity.py:409 via main>planted>planted_t4fit
+float64_audit: np.log      (13,)            cond  4.21e-02  err  9.80e-17  err_result  9.80e-17  at jet_singularity.py:165 via main>planted>planted_t4fit>root_radius
+float64_audit: np.polyfit  (13, 2)          cond  9.51e+01  err  1.88e-15  err_result  1.88e-15  at jet_singularity.py:165 via main>planted>planted_t4fit>root_radius
+float64_audit: np.exp      ()               cond  1.30e+00  err  4.58e-17  err_result  4.58e-17  at jet_singularity.py:165 via main>planted>planted_t4fit>root_radius
+float64_audit: 31 calls audited at 9 sites, 0 tolerance sites, 0 calls not audited
+float64_audit:   worst np.linalg.lstsq        err  2.59e-15 err_result  1.43e-13 cond  3.93e+03 (1 of 1 calls audited) at jet_singularity.py:388
+float64_audit:   worst np.polyfit             err  1.88e-15 err_result  1.88e-15 cond  9.51e+01 (5 of 10 calls audited) at jet_singularity.py:165
+float64_audit:   worst np.log                 err  9.80e-17 err_result  9.80e-17 cond  4.70e-02 (10 of 10 calls audited) at jet_singularity.py:165
+float64_audit:   worst @                      err  6.35e-17 err_result  2.06e-16 cond  7.94e+00 (1 of 1 calls audited) at jet_singularity.py:389
+float64_audit:   worst np.exp                 err  4.58e-17 err_result  4.58e-17 cond  1.30e+00 (10 of 10 calls audited) at jet_singularity.py:165
+float64_audit:   worst np.mean                err  2.21e-17 err_result  2.21e-17 cond  1.00e+00 (1 of 1 calls audited) at jet_singularity.py:399
+float64_audit:   worst np.mean                err  2.21e-17 err_result  2.21e-17 cond  1.00e+00 (1 of 1 calls audited) at jet_singularity.py:409
+float64_audit:   worst np.sqrt                err  1.26e-17 err_result  1.26e-17 cond  5.00e-01 (1 of 1 calls audited) at jet_singularity.py:399
+float64_audit:   worst np.sqrt                err  1.26e-17 err_result  1.26e-17 cond  5.00e-01 (1 of 1 calls audited) at jet_singularity.py:409

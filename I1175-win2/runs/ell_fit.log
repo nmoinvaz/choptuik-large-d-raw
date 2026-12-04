@@ -1,0 +1,32 @@
+float64_audit: np.linalg.lstsq (4, 3)           cond  1.15e+03  err  1.76e-14  err_result  3.33e-14  at ell_fit.py:31 via fit
+float64_audit: @           (4, 3, 1)        cond  1.00e+00  err  1.18e-16  err_result  1.18e-16  at ell_fit.py:32 via fit
+float64_audit: np.mean     (4,)             cond  1.00e+00  err  3.06e-17  err_result  3.06e-17  at ell_fit.py:38 via fit
+float64_audit: np.sqrt     ()               cond  5.00e-01  err  2.35e-17  err_result  2.35e-17  at ell_fit.py:38 via fit
+float64_audit: np.linalg.lstsq (4, 3)           cond  1.23e+03  err  9.07e-15  err_result  9.07e-15  at ell_fit.py:35 via fit
+float64_audit: @           (4, 3, 1)        cond  2.87e+00  err  7.12e-17  err_result  1.61e-16  at ell_fit.py:36 via fit
+float64_audit: np.mean     (4,)             cond  1.00e+00  err  4.06e-17  err_result  4.06e-17  at ell_fit.py:38 via fit
+float64_audit: np.sqrt     ()               cond  5.00e-01  err  3.37e-17  err_result  3.37e-17  at ell_fit.py:38 via fit
+float64_audit: np.linalg.lstsq (4, 3)           cond  1.15e+03  err  1.64e-15  err_result  2.47e-15  at ell_fit.py:31 via fit
+float64_audit: @           (4, 3, 1)        cond  1.82e+00  err  6.00e-17  err_result  7.47e-17  at ell_fit.py:32 via fit
+float64_audit: np.mean     (4,)             cond  1.00e+00  err  3.12e-17  err_result  3.12e-17  at ell_fit.py:38 via fit
+float64_audit: np.sqrt     ()               cond  5.00e-01  err  2.81e-17  err_result  2.81e-17  at ell_fit.py:38 via fit
+float64_audit: np.linalg.lstsq (4, 3)           cond  3.83e+03  err  9.94e-15  err_result  2.29e-14  at ell_fit.py:31 via fit
+float64_audit: @           (4, 3, 1)        cond  1.82e+00  err  4.06e-17  err_result  7.03e-17  at ell_fit.py:32 via fit
+float64_audit: np.sqrt     ()               cond  5.00e-01  err  6.38e-17  err_result  6.38e-17  at ell_fit.py:38 via fit
+float64_audit: np.linalg.lstsq (4, 3)           cond  3.95e+03  err  5.86e-15  err_result  7.81e-15  at ell_fit.py:35 via fit
+float64_audit: @           (4, 3, 1)        cond  3.76e+00  err  4.12e-17  err_result  1.29e-16  at ell_fit.py:36 via fit
+float64_audit: np.mean     (4,)             cond  1.00e+00  err  8.67e-17  err_result  8.67e-17  at ell_fit.py:38 via fit
+float64_audit: np.linalg.solve (2, 2)           cond  3.20e+01  err  1.19e-17  err_result  1.24e-16  at ell_fit.py:90
+float64_audit: np.linalg.solve (2, 2)           cond  5.00e+01  err  1.25e-17  err_result  3.81e-16  at ell_fit.py:90
+float64_audit: np.linalg.solve (2, 2)           cond  7.20e+01  err  9.20e-18  err_result  9.31e-14  at ell_fit.py:90
+float64_audit: np.linalg.solve (3, 3)           cond  1.15e+03  err  1.74e-16  err_result  1.40e-15  at ell_fit.py:90
+float64_audit: 29 calls audited at 8 sites, 0 tolerance sites, 6 calls not audited
+float64_audit:   worst np.linalg.lstsq        err  1.76e-14 err_result  3.33e-14 cond  3.83e+03 (4 of 4 calls audited) at ell_fit.py:31
+float64_audit:   worst np.linalg.lstsq        err  9.07e-15 err_result  9.07e-15 cond  3.95e+03 (2 of 2 calls audited) at ell_fit.py:35
+float64_audit:   worst np.linalg.solve        err  1.74e-16 err_result  9.31e-14 cond  1.15e+03 (5 of 7 calls audited) at ell_fit.py:90
+float64_audit:   worst @                      err  1.18e-16 err_result  1.18e-16 cond  2.57e+00 (4 of 4 calls audited) at ell_fit.py:32
+float64_audit:   worst np.mean                err  8.67e-17 err_result  8.67e-17 cond  1.00e+00 (6 of 6 calls audited) at ell_fit.py:38
+float64_audit:   worst @                      err  7.12e-17 err_result  1.61e-16 cond  3.76e+00 (2 of 2 calls audited) at ell_fit.py:36
+float64_audit:   worst np.sqrt                err  6.38e-17 err_result  6.38e-17 cond  5.00e-01 (6 of 6 calls audited) at ell_fit.py:38
+float64_audit:   worst ndarray.sum            err  0.00e+00 err_result  0.00e+00 cond  0.00e+00 (0 of 6 calls audited) at ell_fit.py:46
+float64_audit:   not audited: ndarray.sum (integer or boolean array (exact)) x 6

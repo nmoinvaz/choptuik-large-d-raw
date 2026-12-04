@@ -1,0 +1,14 @@
+float64_audit: scipy.optimize.least_squares tolerance rel 1e-08 abs None (given {}, defaults {'xtol': 1e-08, 'ftol': 1e-08, 'gtol': 1e-08}) at sigdss_etac.py:19
+float64_audit: np.log      (9,)             cond  2.85e-01  err  9.18e-17  err_result  9.18e-17  at sigdss_etac.py:18
+float64_audit: np.log      (9,)             cond  2.85e-01  err  9.18e-17  err_result  9.18e-17  at sigdss_etac.py:18
+float64_audit: np.log      (9,)             cond  2.85e-01  err  9.18e-17  err_result  9.18e-17  at sigdss_etac.py:18
+float64_audit: np.log      (9,)             cond  2.91e-01  err  9.57e-17  err_result  9.57e-17  at sigdss_etac.py:18
+float64_audit: np.log      (9,)             cond  2.91e-01  err  9.73e-17  err_result  9.73e-17  at sigdss_etac.py:18
+float64_audit: np.log      (9,)             cond  2.87e-01  err  1.05e-16  err_result  1.05e-16  at sigdss_etac.py:18
+float64_audit: scipy.optimize.least_squares tolerance rel 1e-08 abs None (given {}, defaults {'xtol': 1e-08, 'ftol': 1e-08, 'gtol': 1e-08}) at sigdss_etac.py:19
+float64_audit: 24 calls audited at 4 sites, 1 tolerance sites, 9 calls not audited
+float64_audit:   worst np.log                 err  1.05e-16 err_result  1.05e-16 cond  3.45e-01 (24 of 96 calls audited) at sigdss_etac.py:18
+float64_audit:   worst ndarray.sum            err  0.00e+00 err_result  0.00e+00 cond  0.00e+00 (0 of 3 calls audited) at sigdss_etac.py:16
+float64_audit:   worst ndarray.sum            err  0.00e+00 err_result  0.00e+00 cond  0.00e+00 (0 of 3 calls audited) at sigdss_etac.py:22
+float64_audit:   worst ndarray.sum            err  0.00e+00 err_result  0.00e+00 cond  0.00e+00 (0 of 3 calls audited) at sigdss_etac.py:24
+float64_audit:   not audited: ndarray.sum (integer or boolean array (exact)) x 9

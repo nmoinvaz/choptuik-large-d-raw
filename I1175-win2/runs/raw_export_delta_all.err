@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "D:\choptuik-i1175\solver\proof\float64_audit.py", line 1858, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\choptuik-i1175\solver\proof\float64_audit.py", line 1848, in main
+    run_script(args[0], args[1:], rewrite=rewrite)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\choptuik-i1175\solver\proof\float64_audit.py", line 1482, in run_script
+    exec(code, mod.__dict__)
+    ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\choptuik-i1175-run5\hp\export_delta_all.py", line 1373, in <module>
+    sys.exit(0 if verify(rows, opts.get("mutate", "")) else 1)
+                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\choptuik-i1175-run5\hp\export_delta_all.py", line 1200, in verify
+    want = load_state(r["state"])[1]
+           ~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\choptuik-i1175-run5\hp\export_delta_all.py", line 466, in load_state
+    z = np.load(os.path.join(RAW, p))
+  File "C:\Users\nathan\Source\venv-i1169\Lib\site-packages\numpy\lib\_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\choptuik-i1175-raw\\I19-win2/crawl/anm_pin3_D214.6000.npz'

@@ -1,0 +1,135 @@
+{
+ "bar": {
+  "ok": 10.0,
+  "watch": 1.0
+ },
+ "dps": 50,
+ "sites": [
+  {
+   "func": "np.linalg.lstsq",
+   "where": "singularity_type.py:93",
+   "calls": 42,
+   "audited": 9,
+   "max_err": 6.529362720509238e-13,
+   "max_err_result": 0.003077191986585643,
+   "max_cond": 10357.732104211731,
+   "shapes": [
+    [
+     17,
+     3
+    ],
+    [
+     16,
+     3
+    ],
+    [
+     15,
+     3
+    ],
+    [
+     14,
+     3
+    ],
+    [
+     13,
+     3
+    ],
+    [
+     12,
+     3
+    ]
+   ],
+   "tol": null,
+   "err_last": 1.12421939071306e-13,
+   "cond_last": 5510.08058779728,
+   "by_via": {
+    "planted>ratio_fit": {
+     "audited": 9,
+     "max_err": 6.529362720509238e-13,
+     "max_err_result": 0.003077191986585643,
+     "max_cond": 10357.732104211731
+    }
+   },
+   "rows": [
+    {
+     "func": "np.linalg.lstsq",
+     "where": "singularity_type.py:93",
+     "via": "planted>ratio_fit",
+     "shape": [
+      17,
+      3
+     ],
+     "cond": 2048.757212976521,
+     "err": 1.3907806145956405e-13,
+     "err_result": 0.0005348233989094003,
+     "err_fitted": 1.3828698901100326e-14,
+     "err_first": 1.1950440637038428e-14,
+     "err_last": 0.0005348233989094003
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "singularity_type.py:93",
+     "via": "planted>ratio_fit",
+     "shape": [
+      16,
+      3
+     ],
+     "cond": 2883.155798647112,
+     "err": 3.555524672945146e-13,
+     "err_result": 0.003077191986585643,
+     "err_fitted": 3.374105405143631e-15,
+     "err_first": 9.09272657166823e-16,
+     "err_last": 0.003077191986585643
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "singularity_type.py:93",
+     "via": "planted>ratio_fit",
+     "shape": [
+      15,
+      3
+     ],
+     "cond": 4002.6423764495594,
+     "err": 9.748741317201319e-14,
+     "err_result": 0.0005246515609868487,
+     "err_fitted": 3.259555436006251e-16,
+     "err_first": 2.5979218776184263e-16,
+     "err_last": 0.0005246515609868487
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "singularity_type.py:93",
+     "via": "planted>ratio_fit",
+     "shape": [
+      14,
+      3
+     ],
+     "cond": 5510.08058779728,
+     "err": 7.748431097992576e-14,
+     "err_result": 0.0003687734041071957,
+     "err_fitted": 3.871160576535701e-16,
+     "err_first": 0.0,
+     "err_last": 0.0003687734041071957
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "singularity_type.py:93",
+     "via": "planted>ratio_fit",
+     "shape": [
+      13,
+      3
+     ],
+     "cond": 7554.569093646366,
+     "err": 6.529362720509238e-13,
+     "err_result": 0.001472987372710742,
+     "err_fitted": 1.0429276002872767e-15,
+     "err_first": 3.247402347018909e-15,
+     "err_last": 0.001472987372710742
+    }
+   ],
+   "err_median": 1.3907806145956405e-13,
+   "err_p90": 6.529362720509238e-13
+  }
+ ],
+ "skipped": []
+}
