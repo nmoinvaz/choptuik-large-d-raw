@@ -1,0 +1,38 @@
+inputs: |J_D(x^)| <= 3.6464e-12; ||J(X)^-1||_inf <= 44.353; min over bd X of |J_D| >= 2.69365e-11
+        sup||l~||_1 <= 1.62541e-6, Cauchy radius 1.0e-8 -> |D l~| <= 162.541
+        eps_L = 0.35269175, ||V|| = 1.2426138, ||V^-1|| = 1.4809563, ||R|| <= 0.649043
+        C_E = e^76.941743 (mu = hi; b5_jump.py has e^76.941743)
+   ln n =  74.00: Krawczyk False (margins -2.45e-03, -1.78e-03), degree False (3.9273e-06 vs 2.3546e+01), |Q| <= 4.76e-05
+   ln n =  76.00: Krawczyk False (margins -3.31e-04, -2.41e-04), degree False (3.9273e-06 vs 3.1866e+00), |Q| <= 6.44e-06
+   ln n =  78.00: Krawczyk False (margins -4.48e-05, -3.26e-05), degree False (3.9273e-06 vs 4.3126e-01), |Q| <= 8.71e-07
+   ln n =  80.00: Krawczyk False (margins -6.07e-06, -4.41e-06), degree False (3.9273e-06 vs 5.8365e-02), |Q| <= 1.18e-07
+   ln n =  82.00: Krawczyk False (margins -8.21e-07, -5.96e-07), degree False (3.9273e-06 vs 7.8988e-03), |Q| <= 1.60e-08
+   ln n =  84.00: Krawczyk False (margins -1.10e-07, -7.98e-08), degree False (3.9273e-06 vs 1.0690e-03), |Q| <= 2.16e-09
+   ln n =  86.00: Krawczyk False (margins -1.42e-08, -9.96e-09), degree False (3.9273e-06 vs 1.4467e-04), |Q| <= 2.92e-10
+   ln n =  88.00: Krawczyk False (margins -1.18e-09, -5.08e-10), degree False (3.9273e-06 vs 1.9579e-05), |Q| <= 3.96e-11
+   ln n =  90.00: Krawczyk True (margins 5.82e-10, 7.71e-10), degree True (3.9273e-06 vs 2.6498e-06), |Q| <= 5.35e-12
+   ln n =  92.00: Krawczyk True (margins 8.20e-10, 9.45e-10), degree True (3.9273e-06 vs 3.5861e-07), |Q| <= 7.25e-13
+   ln n =  94.00: Krawczyk True (margins 8.53e-10, 9.68e-10), degree True (3.9273e-06 vs 4.8532e-08), |Q| <= 9.81e-14
+   ln n =  96.00: Krawczyk True (margins 8.57e-10, 9.71e-10), degree True (3.9273e-06 vs 6.5681e-09), |Q| <= 1.33e-14
+   ln n =  98.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True (3.9273e-06 vs 8.8890e-10), |Q| <= 1.80e-15
+   ln n = 100.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True (3.9273e-06 vs 1.2030e-10), |Q| <= 2.43e-16
+   ln n = 102.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True (3.9273e-06 vs 1.6281e-11), |Q| <= 3.29e-17
+   ln n = 104.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True (3.9273e-06 vs 2.2034e-12), |Q| <= 4.45e-18
+   ln n = 106.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True (3.9273e-06 vs 2.9819e-13), |Q| <= 6.03e-19
+   ln n = 108.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True (3.9273e-06 vs 4.0356e-14), |Q| <= 8.15e-20
+   ln n = 110.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True (3.9273e-06 vs 5.4616e-15), |Q| <= 1.10e-20
+   ln n =  89.40: Krawczyk True, degree False (3.92725e-06 vs 4.82818e-06)
+   ln n =  89.45: Krawczyk True, degree False (3.92725e-06 vs 4.59271e-06)
+   ln n =  89.50: Krawczyk True, degree False (3.92725e-06 vs 4.36872e-06)
+   ln n =  89.55: Krawczyk True, degree False (3.92725e-06 vs 4.15566e-06)
+   ln n =  89.60: Krawczyk True, degree False (3.92725e-06 vs 3.95298e-06)
+   ln n =  89.65: Krawczyk True, degree True (3.92725e-06 vs 3.76019e-06)
+   ln n =  89.70: Krawczyk True, degree True (3.92725e-06 vs 3.57681e-06)
+   ln n =  89.75: Krawczyk True, degree True (3.92725e-06 vs 3.40236e-06)
+   ln n =  89.80: Krawczyk True, degree True (3.92725e-06 vs 3.23643e-06)
+   ln n =  89.85: Krawczyk True, degree True (3.92725e-06 vs 3.07859e-06)
+   ln n =  89.90: Krawczyk True, degree True (3.92725e-06 vs 2.92844e-06)
+   ln n =  89.95: Krawczyk True, degree True (3.92725e-06 vs 2.78562e-06)
+=> both tests pass for every ln n >= 89.65 on the 0.05 grid up to 110 (monotone in C_E/n with Y fixed, hence for every n >= e^89.65); C7 = 2.89834e+29 = e^67.8391
+claim (n0 = e^89.75, C7 = e^67.84) CONFIRMED by this implementation
+exit 0

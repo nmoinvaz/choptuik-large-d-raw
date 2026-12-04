@@ -136,3 +136,44 @@ diff <(grep -v '^#' probe_la_<machine>.txt) <(grep -v '^#' probe/probe_la_dh170.
 
 The probe output has 580 lines (280 at small radii and 300 `exact k=` lines). The `exact k=` lines are the ones that must
 agree bit for bit. A difference on a line at small radius is the known Mac result and is not new.
+
+## Decision (a) applied: the b5_bounds regeneration and its cascade (t5, 4 Dec)
+
+t5 chose option 1 (apply the patch and cascade). `wip/i1164` at b183eaf8 (4 commits on 34749229; listed in
+`cascade/commits.txt`; the quote and pin edits are folded into them, `cascade/quotes_and_pins.patch`).
+
+| Item | Old | New |
+|---|---|---|
+| Lambda | 0.9663 | 0.9664 |
+| R_Phi | 91.46 | 91.59 |
+| T_F | 4.15 | 4.151 |
+| super-solution x (P, Phi, C, v) | (392.0, 91809, 20.77, 29.16) | (392.7, 91961, 20.78, 29.16) |
+| x_Phi (b5_jump) | (39784.4, 38775.8) | (39861.1, 38848.8) |
+| C_E, d0 = 0 / 1e6 / 1e7 | e^76.9145 / e^76.916 / e^76.9399 | e^76.9164 / e^76.9182 / e^76.9417 |
+| C7, d0 = 0 / 1e6 / 1e7 | 2.8211e29 / 2.8264e29 / 2.8937e29 | 2.8265e29 / 2.8318e29 / 2.8991e29 |
+| b5_threshold ln n at kappa1 = 0.6 (delta_ref) | 284.75 | 284.76 |
+
+Every verdict holds: `b5_jump*`, `b7_ift*` and `b5_bounds` report ok, the B7 threshold stays n0 = e^89.75, and
+C7 stays below e^67.84 (d0 = 1e7) and e^67.82 (d0 = 0, 1e6). Pins updated in `check_numbers.py` (C7 / 1e29 2.89 to 2.90,
+d0 = 0 2.8211 to 2.8265, d0 = 1e6 2.8264 to 2.8318); `check_numbers.py --selftest` 2417 of 2417, 4 of 4 input mutations;
+`check_links.py` 1289, 0 broken; `step5_inventory.py --selftest` exit 0.
+
+Independent cross-checks against the new files (`cascade/`), none sharing code with b5_bounds or b7_ift:
+
+* `review_p2/p2_b7.py` (mpmath): its own C_E = e^76.941743 equals b5_jump's; both tests pass for every ln n >= 89.65 on its
+  grid (n0 = e^89.75 stands); C7 = 2.89834e29 = e^67.8391. Mutations JD, conj, CE5 each caught.
+* `review_p2c/p2c_b5_compare.py I1019-mac/b5`: certified here and in b5_bounds for every super-solution case; the ratios
+  move in the fourth digit (Perron 0.9738, R_Phi 0.5413 against 0.5421).
+* `b5_path.py`: |W_P| 0.376 against 169.9, |W_Phi|/(eps|z|) 126.3 against 3.98e4, |W_C| 3.40 against 8.24, all within.
+
+Prose requoted: `proof/B5_inner.md` (section 5.2 tables and the five quotes), `proof/C_selection.md:725`,
+`proof/B_chain.md` (C_E, x_Phi, C7), `notes/P7_scope.md`, `notes/PROOF_QUEUE.md`, `notes/LAYER_B_DOCS.md`,
+`notes/P2_remaining.md` (line 20 and the table). Left as review history: `P2_remaining.md` lines 500, 543-545, 676,
+`CONSISTENCY_AUDIT.md`, `P2_review.md`, `P2b_review.md`, `P2b_progress.md`, and the strings "(B5: 0.9663)" and "(4.15)" of
+`review_p2c/p2c_b5.py`.
+
+README and `paper/math/main.tex` quote only e^{76.94}, e^{73.89} and e^{67.84}. All three print the same at their
+precision (ln C_E 76.9417, 73.89, ln C7 67.8391), so no text change is proposed. Neither file was edited.
+
+Still open: Mac and win2 runs of the probe; the independent review before merge; b8_bounds.py's pre-existing
+ValueError (control C1).
