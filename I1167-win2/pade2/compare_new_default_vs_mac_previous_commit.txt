@@ -1,0 +1,22 @@
+2808 floats, 2669 differ; the largest relative differences:
+  9.00e-01  /0.99/twins_ctx/arc/23/snap_t: 471312157002.6821 vs 47131215700.25595
+  8.74e-01  /1.0/twins/arcjump/23/M50/gap: 1.1745815282101125e-06 vs 9.340442335361694e-06
+  7.89e-01  /1.0/twins/chord2/23/M50/gap: 5.3136806222864384e-06 vs 2.5148868993488046e-05
+  7.88e-01  /1.01/twins/arc/23/gap: 1.009181652711589e-06 vs 4.753979039989702e-06
+  7.68e-01  /1.0/twins_ctx/chord2/23/gap: 6.450561871376455e-07 vs 2.7815108161545478e-06
+  7.33e-01  /1.0/twins_ctx/arc/31/lb_by_stage_thr/0:0: -9220.761175890224 vs -2465.861131051725
+  floats that differ, not counting seconds: 2633; largest relative 9.00e-01 at /0.99/twins_ctx/arc/23/snap_t
+    P_lo: 42 differ, largest relative 2.8e-04
+    P_hi: 42 differ, largest relative 8.2e-11
+    tau_ipm: 36 differ, largest relative 6.6e-12
+    chi_check: 27 differ, largest relative 2.2e-16
+    gap: 42 differ, largest relative 8.7e-01
+    snap_t: 36 differ, largest relative 9.0e-01
+criterion (every float equal except seconds): FAIL, 2633 fields, first /0.99/twins_ctx/arc/23/snap_t
+| 0.99 | 23 | 2.870 | 2.654 | 4.413 | 2.461 | 0.925 | 1.663 | 1.54 |
+| 0.99 | 31 | 2.870 | 2.667 | 4.810–4.843 | 2.467 | 0.929 | 1.804–1.816 | 1.69 |
+| 1.00 | 23 | 2.922 | 2.699 | 4.089 | 2.529 | 0.924 | 1.515 | 1.40 |
+| 1.00 | 31 | 2.922 | 2.711 | 4.395–4.404 | 2.537–2.538 | 0.928 | 1.621–1.625 | 1.51 |
+| 1.01 | 23 | 2.998 | 2.763 | 3.831 | 2.647 | 0.922 | 1.387 | 1.28 |
+| 1.01 | 31 | 2.998 | 2.776 | 4.023–4.045 | 2.658 | 0.926 | 1.449–1.457 | 1.35 |
+P_gap 6.20e-07 ('twins', '1.01', 1e-08) to 6.82e-03 ('twins', '0.99', 0.0001); P0 0.922 to 0.929; rho(n 31) 1.449 to 1.816; chi at 250 digits at most 0.999999999

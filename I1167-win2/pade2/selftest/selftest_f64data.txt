@@ -1,0 +1,6 @@
+selftest planted separable, weights 1e-30..1e30: P* = 3.1000000000e+00; P_hi 3.1000000010e+00 (rel 3.3e-10), P_lo 3.0999999999e+00 (rel 2.0e-11), both within 1e-6 and on their side of P*: True; twin chi 0.999999999 (<= 1); PASS
+selftest planted Chebyshev T_10, S = 100: P* = 1.9335937500e-03; P_hi 1.9335937500e-03 (rel 1.2e-11), P_lo 1.9335937499e-03 (rel 3.3e-11), both within 1e-6 and on their side of P*: True; twin chi 0.999999999 (<= 1); PASS
+selftest planted 8-term chord density, n 23: own peak 3.720660; P in [3.349514, 3.349538] (P_lo <= P_hi <= own, gap 7.0e-06 <= 0.01), chi at 250 digits 0.999999998 (<= 1): PASS
+selftest whitening basis, the same problem with its entries moved by 1e-16: P_lo changes by 4.1e-06, P_hi by 2.1e-10 (<= 1e-12): FAIL
+selftest data independent of numpy's lstsq, polyfit and log10 moved by 4e-16 (stages rel, plant, target, Ab, reduced, at n 23 and 31): all equal: PASS
+selftest: FAIL

@@ -1,0 +1,49 @@
+﻿2026-12-04T15:35:05.6171257Z ##[group]Run A=artifacts
+^[[36;1mA=artifacts^[[0m
+^[[36;1mpython solver/inner_amp/pade_case_compare.py $A/step5-ubuntu-latest/pade_case.txt $A/step5-macos-latest/pade_case.txt $A/step5-windows-latest/pade_case.txt^[[0m
+^[[36;1mfor os in ubuntu macos windows; do^[[0m
+^[[36;1m  python solver/inner_amp/pade_case_compare.py --expect-different $A/step5-$os-latest/pade_case.txt $A/step5-$os-latest/pade_case_floatdata.txt | tail -n 1^[[0m
+^[[36;1mdone^[[0m
+^[[36;1mpython solver/inner_amp/pade_case_compare.py $A/step5-ubuntu-latest/pade_case_floatdata.txt $A/step5-macos-latest/pade_case_floatdata.txt $A/step5-windows-latest/pade_case_floatdata.txt || true^[[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  ONLY: m1_c1,ci_cover_ray,ci_cover_row11,ci_structure_M5,ci_structure_M5_chart,ci_plan_M5,ci_la_dd
+  STAGES: 1,4
+  pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+##[endgroup]
+artifacts/step5-ubuntu-latest/pade_case.txt against artifacts/step5-macos-latest/pade_case.txt: 2 cases, equal to the criterion
+artifacts/step5-ubuntu-latest/pade_case.txt against artifacts/step5-windows-latest/pade_case.txt: 2 cases, equal to the criterion
+control: the comparison fires, as it must
+control: the comparison fires, as it must
+control: the comparison fires, as it must
+artifacts/step5-ubuntu-latest/pade_case_floatdata.txt against artifacts/step5-macos-latest/pade_case_floatdata.txt: 2 cases, 18 differences
+    ('0.99', '23', 'chord2'): data stage Ab differs (d68f9e3eafb9 vs b48ff5c3203d)
+    ('0.99', '23', 'chord2'): data stage plant differs (f32b21171fd5 vs b8f3d93aa266)
+    ('0.99', '23', 'chord2'): data stage reduced differs (ff9cb45d8ee6 vs 0737f0026733)
+    ('0.99', '23', 'chord2'): data stage rel differs (fcc5340275be vs 342190f06ee6)
+    ('0.99', '23', 'chord2'): data stage target differs (1bbf1be1f52a vs ea73b0c28e1a)
+    ('0.99', '23', 'chord2'): P_hi 2.6540302260120843 vs 2.6540302259993607 (relative 4.8e-12)
+    ('0.99', '23', 'chord2'): P_lo 2.6540183539471807 vs 2.6540222163905574 (relative 1.5e-06)
+    ('0.99', '23', 'chord2'): snap_t 1077206159270.9703 vs 1077206159270.8264
+    ('0.99', '23', 'chord2'): tau 2.654030225995261 vs 2.6540302259928823 (relative 9.0e-13)
+    ('0.99', '31', 'arcjump'): data stage Ab differs (032b180b5bb4 vs c96b4c53052a)
+    ('0.99', '31', 'arcjump'): data stage plant differs (fff6dbe7f350 vs b41a50528394)
+    ('0.99', '31', 'arcjump'): data stage reduced differs (80ace745f19a vs 58caba4eed71)
+artifacts/step5-ubuntu-latest/pade_case_floatdata.txt against artifacts/step5-windows-latest/pade_case_floatdata.txt: 2 cases, 16 differences
+    ('0.99', '23', 'chord2'): data stage Ab differs (d68f9e3eafb9 vs 6b96ae97294c)
+    ('0.99', '23', 'chord2'): data stage plant differs (f32b21171fd5 vs 0838729f93d0)
+    ('0.99', '23', 'chord2'): data stage reduced differs (ff9cb45d8ee6 vs 25e1bd9c7e24)
+    ('0.99', '23', 'chord2'): data stage target differs (1bbf1be1f52a vs be9620b4ffef)
+    ('0.99', '23', 'chord2'): P_hi 2.6540302260120843 vs 2.6540302260087643 (relative 1.3e-12)
+    ('0.99', '23', 'chord2'): P_lo 2.6540183539471807 vs 2.654013876657959 (relative 1.7e-06)
+    ('0.99', '23', 'chord2'): snap_t 1077206159270.9703 vs 1077206159270.9443
+    ('0.99', '23', 'chord2'): tau 2.654030225995261 vs 2.6540302260128175 (relative 6.6e-12)
+    ('0.99', '31', 'arcjump'): data stage Ab differs (032b180b5bb4 vs e577f80270cf)
+    ('0.99', '31', 'arcjump'): data stage plant differs (fff6dbe7f350 vs 3db864c35856)
+    ('0.99', '31', 'arcjump'): data stage reduced differs (80ace745f19a vs 5d6304d0f79b)
+    ('0.99', '31', 'arcjump'): data stage target differs (29a5b04e46df vs d203e71cddf7)
