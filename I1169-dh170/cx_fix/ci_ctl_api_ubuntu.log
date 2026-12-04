@@ -1,0 +1,424 @@
+﻿2026-12-04T12:11:28.0389532Z Current runner version: '2.338.2'
+2026-12-04T12:11:28.0417665Z ##[group]Runner Image Provisioner
+2026-12-04T12:11:28.0418497Z Hosted Compute Agent
+2026-12-04T12:11:28.0419121Z Version: 20261111.635
+2026-12-04T12:11:28.0419708Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T12:11:28.0420411Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T12:11:28.0421095Z Worker ID: {e93c446f-e2a1-4eea-81c3-ec17a2a75fbd}
+2026-12-04T12:11:28.0421760Z Region: centralus
+2026-12-04T12:11:28.0422303Z Cloud: Azure
+2026-12-04T12:11:28.0422812Z ##[endgroup]
+2026-12-04T12:11:28.0424277Z ##[group]Operating System
+2026-12-04T12:11:28.0424953Z Ubuntu
+2026-12-04T12:11:28.0425422Z 26.04.1
+2026-12-04T12:11:28.0425934Z LTS
+2026-12-04T12:11:28.0426430Z ##[endgroup]
+2026-12-04T12:11:28.0426981Z ##[group]Runner Image
+2026-12-04T12:11:28.0427793Z Image: ubuntu-26.04
+2026-12-04T12:11:28.0428319Z Version: 20261129.15.1
+2026-12-04T12:11:28.0429626Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-04T12:11:28.0431115Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-04T12:11:28.0432084Z ##[endgroup]
+2026-12-04T12:11:28.0433134Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T12:11:28.0435118Z Contents: read
+2026-12-04T12:11:28.0435698Z Metadata: read
+2026-12-04T12:11:28.0436308Z ##[endgroup]
+2026-12-04T12:11:28.0438736Z Secret source: Actions
+2026-12-04T12:11:28.0439554Z Cache mode: write
+2026-12-04T12:11:28.0440343Z Prepare workflow directory
+2026-12-04T12:11:28.0818489Z Prepare all required actions
+2026-12-04T12:11:28.0864975Z Getting action download info
+2026-12-04T12:11:28.2954149Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-04T12:11:28.4292072Z Download action repository 'dtolnay/rust-toolchain@stable' (SHA:39008827e6b4319a349e9a42dfc90579dd25f1ca)
+2026-12-04T12:11:28.7071855Z Complete job name: hp ubuntu-latest
+2026-12-04T12:11:28.7747062Z ##[group]Run actions/checkout@v7
+2026-12-04T12:11:28.7747797Z with:
+2026-12-04T12:11:28.7748066Z   persist-credentials: false
+2026-12-04T12:11:28.7748383Z   repository: nmoinvaz/choptuik-large-d
+2026-12-04T12:11:28.7750550Z   token: ***
+2026-12-04T12:11:28.7750806Z   ssh-strict: true
+2026-12-04T12:11:28.7751061Z   ssh-user: git
+2026-12-04T12:11:28.7751307Z   clean: true
+2026-12-04T12:11:28.7751567Z   sparse-checkout-cone-mode: true
+2026-12-04T12:11:28.7751873Z   fetch-depth: 1
+2026-12-04T12:11:28.7752123Z   fetch-tags: false
+2026-12-04T12:11:28.7752390Z   show-progress: true
+2026-12-04T12:11:28.7752650Z   lfs: false
+2026-12-04T12:11:28.7752893Z   submodules: false
+2026-12-04T12:11:28.7753159Z   set-safe-directory: true
+2026-12-04T12:11:28.7753454Z   allow-unsafe-pr-checkout: false
+2026-12-04T12:11:28.7753823Z env:
+2026-12-04T12:11:28.7754063Z   CARGO_TERM_COLOR: always
+2026-12-04T12:11:28.7754332Z ##[endgroup]
+2026-12-04T12:11:29.1813548Z Syncing repository: nmoinvaz/choptuik-large-d
+2026-12-04T12:11:29.1815038Z ##[group]Getting Git version info
+2026-12-04T12:11:29.1815522Z Working directory is '/home/runner/work/choptuik-large-d/choptuik-large-d'
+2026-12-04T12:11:29.1816219Z [command]/usr/bin/git version
+2026-12-04T12:11:29.1886139Z git version 2.56.1
+2026-12-04T12:11:29.1902989Z ##[endgroup]
+2026-12-04T12:11:29.1919093Z Temporarily overriding HOME='/home/runner/work/_temp/96c662ee-b8d9-443f-9539-102ad7320aae' before making global git config changes
+2026-12-04T12:11:29.1948645Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T12:11:29.1949985Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/choptuik-large-d/choptuik-large-d
+2026-12-04T12:11:29.2110343Z Deleting the contents of '/home/runner/work/choptuik-large-d/choptuik-large-d'
+2026-12-04T12:11:29.2112635Z ##[group]Determining repository object format
+2026-12-04T12:11:29.2114397Z ##[endgroup]
+2026-12-04T12:11:29.2115379Z ##[group]Initializing the repository
+2026-12-04T12:11:29.2117897Z [command]/usr/bin/git init /home/runner/work/choptuik-large-d/choptuik-large-d
+2026-12-04T12:11:29.2360560Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T12:11:29.2361362Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T12:11:29.2362600Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T12:11:29.2363209Z hint: call:
+2026-12-04T12:11:29.2363483Z hint:
+2026-12-04T12:11:29.2363853Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T12:11:29.2364376Z hint:
+2026-12-04T12:11:29.2364826Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T12:11:29.2365414Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T12:11:29.2365873Z hint:
+2026-12-04T12:11:29.2366292Z hint: 	git branch -m <name>
+2026-12-04T12:11:29.2366775Z hint:
+2026-12-04T12:11:29.2368138Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T12:11:29.2372537Z Initialized empty Git repository in /home/runner/work/choptuik-large-d/choptuik-large-d/.git/
+2026-12-04T12:11:29.2382323Z [command]/usr/bin/git remote add origin https://github.com/nmoinvaz/choptuik-large-d
+2026-12-04T12:11:29.2640794Z ##[endgroup]
+2026-12-04T12:11:29.2641730Z ##[group]Disabling automatic garbage collection
+2026-12-04T12:11:29.2642447Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T12:11:29.2677960Z ##[endgroup]
+2026-12-04T12:11:29.2678804Z ##[group]Setting up auth
+2026-12-04T12:11:29.2679482Z Removing SSH command configuration
+2026-12-04T12:11:29.2680617Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T12:11:29.2714435Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T12:11:29.3243357Z Removing HTTP extra header
+2026-12-04T12:11:29.3256946Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T12:11:29.3332201Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T12:11:29.3678989Z Removing includeIf entries pointing to credentials config files
+2026-12-04T12:11:29.3682640Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T12:11:29.3741497Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T12:11:29.3997070Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-bca952b5-4c3f-4d7e-b14d-11e08cba7d73.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T12:11:29.4035208Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git.path /home/runner/work/_temp/git-credentials-bca952b5-4c3f-4d7e-b14d-11e08cba7d73.config
+2026-12-04T12:11:29.4065867Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-bca952b5-4c3f-4d7e-b14d-11e08cba7d73.config
+2026-12-04T12:11:29.4136506Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-bca952b5-4c3f-4d7e-b14d-11e08cba7d73.config
+2026-12-04T12:11:29.4223951Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-bca952b5-4c3f-4d7e-b14d-11e08cba7d73.config
+2026-12-04T12:11:29.4856116Z ##[endgroup]
+2026-12-04T12:11:29.4856941Z ##[group]Fetching the repository
+2026-12-04T12:11:29.4862830Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2b00cb8138591988066457cc548a09aaba9bf195:refs/remotes/origin/wip/i1169-ctl-api
+2026-12-04T12:11:32.5393024Z From https://github.com/nmoinvaz/choptuik-large-d
+2026-12-04T12:11:32.5403584Z  * [new ref]         2b00cb8138591988066457cc548a09aaba9bf195 -> origin/wip/i1169-ctl-api
+2026-12-04T12:11:32.5406617Z [command]/usr/bin/git branch --list --remote origin/wip/i1169-ctl-api
+2026-12-04T12:11:32.5433277Z   origin/wip/i1169-ctl-api
+2026-12-04T12:11:32.5463443Z [command]/usr/bin/git rev-parse refs/remotes/origin/wip/i1169-ctl-api
+2026-12-04T12:11:32.5523765Z 2b00cb8138591988066457cc548a09aaba9bf195
+2026-12-04T12:11:32.5530565Z ##[endgroup]
+2026-12-04T12:11:32.5532073Z ##[group]Determining the checkout info
+2026-12-04T12:11:32.5533638Z ##[endgroup]
+2026-12-04T12:11:32.5574983Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T12:11:32.5727266Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T12:11:32.5777907Z ##[group]Checking out the ref
+2026-12-04T12:11:32.5794049Z [command]/usr/bin/git checkout --progress --force -B wip/i1169-ctl-api refs/remotes/origin/wip/i1169-ctl-api
+2026-12-04T12:11:33.2082324Z Switched to a new branch 'wip/i1169-ctl-api'
+2026-12-04T12:11:33.2090221Z branch 'wip/i1169-ctl-api' set up to track 'origin/wip/i1169-ctl-api'.
+2026-12-04T12:11:33.2110940Z ##[endgroup]
+2026-12-04T12:11:33.2153254Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T12:11:33.2187974Z 2b00cb8138591988066457cc548a09aaba9bf195
+2026-12-04T12:11:33.2200898Z ##[group]Removing auth
+2026-12-04T12:11:33.2201299Z Removing SSH command configuration
+2026-12-04T12:11:33.2205482Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T12:11:33.2254434Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T12:11:33.2845460Z Removing HTTP extra header
+2026-12-04T12:11:33.2846571Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T12:11:33.2899902Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T12:11:33.3538168Z Removing includeIf entries pointing to credentials config files
+2026-12-04T12:11:33.3545877Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T12:11:33.3595575Z includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git.path
+2026-12-04T12:11:33.3596086Z includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git/worktrees/*.path
+2026-12-04T12:11:33.3596469Z includeif.gitdir:/github/workspace/.git.path
+2026-12-04T12:11:33.3596922Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-04T12:11:33.3607138Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git.path
+2026-12-04T12:11:33.3649340Z /home/runner/work/_temp/git-credentials-bca952b5-4c3f-4d7e-b14d-11e08cba7d73.config
+2026-12-04T12:11:33.3665901Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-bca952b5\-4c3f\-4d7e\-b14d\-11e08cba7d73\.config
+2026-12-04T12:11:33.3722160Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git/worktrees/*.path
+2026-12-04T12:11:33.3767622Z /home/runner/work/_temp/git-credentials-bca952b5-4c3f-4d7e-b14d-11e08cba7d73.config
+2026-12-04T12:11:33.3783235Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/choptuik-large-d/choptuik-large-d/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-bca952b5\-4c3f\-4d7e\-b14d\-11e08cba7d73\.config
+2026-12-04T12:11:33.3851901Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-04T12:11:33.3906235Z /github/runner_temp/git-credentials-bca952b5-4c3f-4d7e-b14d-11e08cba7d73.config
+2026-12-04T12:11:33.3952515Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-bca952b5\-4c3f\-4d7e\-b14d\-11e08cba7d73\.config
+2026-12-04T12:11:33.3985021Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-04T12:11:33.4012451Z /github/runner_temp/git-credentials-bca952b5-4c3f-4d7e-b14d-11e08cba7d73.config
+2026-12-04T12:11:33.4029690Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-bca952b5\-4c3f\-4d7e\-b14d\-11e08cba7d73\.config
+2026-12-04T12:11:33.4165390Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T12:11:33.4842818Z Removing credentials config '/home/runner/work/_temp/git-credentials-bca952b5-4c3f-4d7e-b14d-11e08cba7d73.config'
+2026-12-04T12:11:33.4916240Z ##[endgroup]
+2026-12-04T12:11:33.5466445Z ##[group]Run dtolnay/rust-toolchain@stable
+2026-12-04T12:11:33.5466752Z with:
+2026-12-04T12:11:33.5466945Z   toolchain: stable
+2026-12-04T12:11:33.5467126Z env:
+2026-12-04T12:11:33.5468630Z   CARGO_TERM_COLOR: always
+2026-12-04T12:11:33.5468802Z ##[endgroup]
+2026-12-04T12:11:33.5515703Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-04T12:11:33.5586336Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-04T12:11:33.5588746Z if [[ -z $toolchain ]]; then
+2026-12-04T12:11:33.5590535Z   # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070
+2026-12-04T12:11:33.5594192Z   echo "'toolchain' is a required input" >&2
+2026-12-04T12:11:33.5596282Z   exit 1
+2026-12-04T12:11:33.5596514Z elif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then
+2026-12-04T12:11:33.5596795Z   if [[ Linux == macOS ]]; then
+2026-12-04T12:11:33.5597173Z     echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT
+2026-12-04T12:11:33.5597644Z   else
+2026-12-04T12:11:33.5597881Z     echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT
+2026-12-04T12:11:33.5598144Z   fi
+2026-12-04T12:11:33.5598337Z elif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then
+2026-12-04T12:11:33.5598653Z   echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT
+2026-12-04T12:11:33.5598926Z elif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then
+2026-12-04T12:11:33.5599227Z   echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT
+2026-12-04T12:11:33.5599520Z else
+2026-12-04T12:11:33.5599647Z   delimiter=EOF
+2026-12-04T12:11:33.5599838Z   while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done
+2026-12-04T12:11:33.5611276Z   printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT
+2026-12-04T12:11:33.5611559Z fi
+2026-12-04T12:11:33.5646243Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T12:11:33.5646477Z env:
+2026-12-04T12:11:33.5646628Z   CARGO_TERM_COLOR: always
+2026-12-04T12:11:33.5646780Z   toolchain: stable
+2026-12-04T12:11:33.5646917Z ##[endgroup]
+2026-12-04T12:11:33.5782162Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=26]
+2026-12-04T12:11:33.5785868Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-04T12:11:33.5849346Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-04T12:11:33.5849686Z echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-04T12:11:33.5882256Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T12:11:33.5882529Z env:
+2026-12-04T12:11:33.5882679Z   CARGO_TERM_COLOR: always
+2026-12-04T12:11:33.5882828Z ##[endgroup]
+2026-12-04T12:11:33.5982610Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=19]
+2026-12-04T12:11:33.5984853Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-04T12:11:33.6010249Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-04T12:11:33.6010555Z if ! command -v rustup &>/dev/null; then
+2026-12-04T12:11:33.6011041Z   curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y
+2026-12-04T12:11:33.6011466Z   echo "$CARGO_HOME/bin" >> $GITHUB_PATH
+2026-12-04T12:11:33.6011643Z fi
+2026-12-04T12:11:33.6041814Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T12:11:33.6042352Z env:
+2026-12-04T12:11:33.6042494Z   CARGO_TERM_COLOR: always
+2026-12-04T12:11:33.6042648Z   CARGO_HOME: /home/runner/.cargo
+2026-12-04T12:11:33.6042804Z ##[endgroup]
+2026-12-04T12:11:33.6143191Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=15]
+2026-12-04T12:11:33.6145545Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-04T12:11:33.6153377Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-04T12:11:33.6182579Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-04T12:11:33.6204590Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-04T12:11:33.6205000Z set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-04T12:11:33.6205269Z flags=()
+2026-12-04T12:11:33.6205453Z for t in ${targets//,/ }; do flags+=(--target "$t"); done
+2026-12-04T12:11:33.6205717Z for c in ${components//,/ }; do flags+=(--component "$c"); done
+2026-12-04T12:11:33.6206008Z if [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi
+2026-12-04T12:11:33.6206255Z log=$(mktemp)
+2026-12-04T12:11:33.6206406Z trap 'rm -f "$log"' EXIT
+2026-12-04T12:11:33.6206567Z for attempt in 1 2 3 4 5; do
+2026-12-04T12:11:33.6206910Z   if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then
+2026-12-04T12:11:33.6207233Z     break
+2026-12-04T12:11:33.6207558Z   else
+2026-12-04T12:11:33.6207684Z     status=$?
+2026-12-04T12:11:33.6207828Z   fi
+2026-12-04T12:11:33.6208033Z   if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \
+2026-12-04T12:11:33.6208391Z       || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then
+2026-12-04T12:11:33.6208673Z     exit "$status"
+2026-12-04T12:11:33.6208815Z   fi
+2026-12-04T12:11:33.6209026Z   echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2
+2026-12-04T12:11:33.6209269Z   sleep 30
+2026-12-04T12:11:33.6209395Z done
+2026-12-04T12:11:33.6239618Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T12:11:33.6239817Z env:
+2026-12-04T12:11:33.6239942Z   CARGO_TERM_COLOR: always
+2026-12-04T12:11:33.6240098Z   CARGO_HOME: /home/runner/.cargo
+2026-12-04T12:11:33.6240262Z   toolchain: stable
+2026-12-04T12:11:33.6240390Z   targets: 
+2026-12-04T12:11:33.6240508Z   components: 
+2026-12-04T12:11:33.6240646Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-04T12:11:33.6240793Z ##[endgroup]
+2026-12-04T12:11:33.9396488Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+2026-12-04T12:11:34.0620583Z 
+2026-12-04T12:11:34.0738116Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-04T12:11:34.0738565Z 
+2026-12-04T12:11:34.0805902Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=462]
+2026-12-04T12:11:34.0811318Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-04T12:11:34.0828393Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-04T12:11:34.0828655Z rustup default "$toolchain" --force-non-host
+2026-12-04T12:11:34.0857132Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T12:11:34.0857420Z env:
+2026-12-04T12:11:34.0857543Z   CARGO_TERM_COLOR: always
+2026-12-04T12:11:34.0857689Z   CARGO_HOME: /home/runner/.cargo
+2026-12-04T12:11:34.0857838Z   toolchain: stable
+2026-12-04T12:11:34.0857964Z ##[endgroup]
+2026-12-04T12:11:34.0997004Z info: using existing install for stable-x86_64-unknown-linux-gnu
+2026-12-04T12:11:34.1033025Z info: default toolchain set to stable-x86_64-unknown-linux-gnu
+2026-12-04T12:11:34.1035171Z 
+2026-12-04T12:11:34.1167099Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-04T12:11:34.1167613Z 
+2026-12-04T12:11:34.1193322Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=38]
+2026-12-04T12:11:34.1197044Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-04T12:11:34.1215529Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-04T12:11:34.1216059Z DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-04T12:11:34.1216478Z HASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')
+2026-12-04T12:11:34.1216793Z echo "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT
+2026-12-04T12:11:34.1246077Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T12:11:34.1246285Z env:
+2026-12-04T12:11:34.1246412Z   CARGO_TERM_COLOR: always
+2026-12-04T12:11:34.1246565Z   CARGO_HOME: /home/runner/.cargo
+2026-12-04T12:11:34.1246717Z   toolchain: stable
+2026-12-04T12:11:34.1246847Z ##[endgroup]
+2026-12-04T12:11:34.2080684Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=88]
+2026-12-04T12:11:34.2094758Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-04T12:11:34.2112006Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-04T12:11:34.2112251Z if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-04T12:11:34.2112447Z   echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV
+2026-12-04T12:11:34.2112628Z fi
+2026-12-04T12:11:34.2161666Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T12:11:34.2162526Z env:
+2026-12-04T12:11:34.2163003Z   CARGO_TERM_COLOR: always
+2026-12-04T12:11:34.2163499Z   CARGO_HOME: /home/runner/.cargo
+2026-12-04T12:11:34.2163979Z ##[endgroup]
+2026-12-04T12:11:34.2227011Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=13]
+2026-12-04T12:11:34.2229018Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-04T12:11:34.2243645Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-04T12:11:34.2243883Z if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-04T12:11:34.2244085Z   echo CARGO_TERM_COLOR=always >> $GITHUB_ENV
+2026-12-04T12:11:34.2244276Z fi
+2026-12-04T12:11:34.2272190Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T12:11:34.2272388Z env:
+2026-12-04T12:11:34.2272517Z   CARGO_TERM_COLOR: always
+2026-12-04T12:11:34.2272665Z   CARGO_HOME: /home/runner/.cargo
+2026-12-04T12:11:34.2272947Z   CARGO_INCREMENTAL: 0
+2026-12-04T12:11:34.2273080Z ##[endgroup]
+2026-12-04T12:11:34.2345879Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=11]
+2026-12-04T12:11:34.2384827Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-04T12:11:34.2417979Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-04T12:11:34.2418313Z # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-04T12:11:34.2418719Z if [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then
+2026-12-04T12:11:34.2419142Z   if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then
+2026-12-04T12:11:34.2419474Z     touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true
+2026-12-04T12:11:34.2419780Z     echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV
+2026-12-04T12:11:34.2420256Z   elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then
+2026-12-04T12:11:34.2420588Z     touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true
+2026-12-04T12:11:34.2420877Z     echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV
+2026-12-04T12:11:34.2421077Z   fi
+2026-12-04T12:11:34.2421200Z fi
+2026-12-04T12:11:34.2452275Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T12:11:34.2452511Z env:
+2026-12-04T12:11:34.2452660Z   CARGO_TERM_COLOR: always
+2026-12-04T12:11:34.2452854Z   CARGO_HOME: /home/runner/.cargo
+2026-12-04T12:11:34.2453005Z   CARGO_INCREMENTAL: 0
+2026-12-04T12:11:34.2453138Z   toolchain: stable
+2026-12-04T12:11:34.2453266Z ##[endgroup]
+2026-12-04T12:11:34.2873068Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=48]
+2026-12-04T12:11:34.2876854Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-04T12:11:34.2892725Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-04T12:11:34.2893194Z # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-04T12:11:34.2893587Z if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then
+2026-12-04T12:11:34.2893887Z   echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV
+2026-12-04T12:11:34.2894077Z fi
+2026-12-04T12:11:34.2922917Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T12:11:34.2923116Z env:
+2026-12-04T12:11:34.2923243Z   CARGO_TERM_COLOR: always
+2026-12-04T12:11:34.2923403Z   CARGO_HOME: /home/runner/.cargo
+2026-12-04T12:11:34.2923556Z   CARGO_INCREMENTAL: 0
+2026-12-04T12:11:34.2923688Z   toolchain: stable
+2026-12-04T12:11:34.2923838Z ##[endgroup]
+2026-12-04T12:11:34.3211630Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=33]
+2026-12-04T12:11:34.3216453Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-04T12:11:34.3251134Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-04T12:11:34.3251388Z rustc +"$toolchain" --version --verbose
+2026-12-04T12:11:34.3280421Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T12:11:34.3280619Z env:
+2026-12-04T12:11:34.3280751Z   CARGO_TERM_COLOR: always
+2026-12-04T12:11:34.3280905Z   CARGO_HOME: /home/runner/.cargo
+2026-12-04T12:11:34.3281060Z   CARGO_INCREMENTAL: 0
+2026-12-04T12:11:34.3281202Z   toolchain: stable
+2026-12-04T12:11:34.3281328Z ##[endgroup]
+2026-12-04T12:11:34.3465378Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-04T12:11:34.3466032Z binary: rustc
+2026-12-04T12:11:34.3467268Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-04T12:11:34.3472564Z commit-date: 2026-11-25
+2026-12-04T12:11:34.3474401Z host: x86_64-unknown-linux-gnu
+2026-12-04T12:11:34.3475798Z release: 1.100.1
+2026-12-04T12:11:34.3476268Z LLVM version: 23.1.5
+2026-12-04T12:11:34.3490122Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=27]
+2026-12-04T12:11:34.3539215Z ##[group]Run cargo check --locked --all-targets --manifest-path hp/Cargo.toml
+2026-12-04T12:11:34.3539549Z cargo check --locked --all-targets --manifest-path hp/Cargo.toml
+2026-12-04T12:11:34.3577825Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-04T12:11:34.3578395Z env:
+2026-12-04T12:11:34.3578859Z   CARGO_TERM_COLOR: always
+2026-12-04T12:11:34.3579377Z   CARGO_HOME: /home/runner/.cargo
+2026-12-04T12:11:34.3580170Z   CARGO_INCREMENTAL: 0
+2026-12-04T12:11:34.3580655Z ##[endgroup]
+2026-12-04T12:11:35.6162190Z     Updating crates.io index
+2026-12-04T12:11:36.3249919Z  Downloading crates ...
+2026-12-04T12:11:36.4055696Z   Downloaded crossbeam-deque v0.8.8
+2026-12-04T12:11:36.4073233Z   Downloaded crossbeam-epoch v0.9.21
+2026-12-04T12:11:36.4133452Z   Downloaded either v1.19.0
+2026-12-04T12:11:36.4148548Z   Downloaded crossbeam-utils v0.8.23
+2026-12-04T12:11:36.4242113Z   Downloaded rayon-core v1.13.0
+2026-12-04T12:11:36.4288215Z   Downloaded rayon v1.12.0
+2026-12-04T12:11:36.4364551Z   Downloaded multishoot v5.3.2
+2026-12-04T12:11:36.5505347Z   Downloaded multisolver v0.3.1
+2026-12-04T12:11:36.5710462Z   Downloaded multidouble v6.4.0
+2026-12-04T12:11:36.6424884Z    Compiling crossbeam-utils v0.8.23
+2026-12-04T12:11:36.6427197Z    Compiling crossbeam-epoch v0.9.21
+2026-12-04T12:11:36.6438270Z    Compiling crossbeam-deque v0.8.8
+2026-12-04T12:11:36.6438642Z    Compiling rayon-core v1.13.0
+2026-12-04T12:11:41.7216698Z     Checking either v1.19.0
+2026-12-04T12:11:42.9265431Z     Checking rayon v1.12.0
+2026-12-04T12:11:44.9739186Z     Checking multidouble v6.4.0
+2026-12-04T12:11:47.1779913Z     Checking multisolver v0.3.1
+2026-12-04T12:11:47.7371245Z     Checking multishoot v5.3.2
+2026-12-04T12:11:48.5566996Z     Checking hpkernel v0.1.0 (/home/runner/work/choptuik-large-d/choptuik-large-d/hp)
+2026-12-04T12:11:48.9641914Z error[E0061]: this function takes 5 arguments but 4 arguments were supplied
+2026-12-04T12:11:48.9642318Z     --> src/form_s.rs:1037:19
+2026-12-04T12:11:48.9642498Z      |
+2026-12-04T12:11:48.9642735Z 1037 |         let lus = horizon_lus(ctx, &ah, delta, true)?;
+2026-12-04T12:11:48.9643174Z      |                   ^^^^^^^^^^^----------------------- argument #5 of type `Rate` is missing
+2026-12-04T12:11:48.9643468Z      |
+2026-12-04T12:11:48.9643665Z note: function defined here
+2026-12-04T12:11:48.9643855Z     --> src/model.rs:1137:8
+2026-12-04T12:11:48.9644018Z      |
+2026-12-04T12:11:48.9644449Z 1137 | pub fn horizon_lus<const B: usize>(ctx: &Ctx<B>, a0: &Fl<DV, B>, delta: DD, par: bool, rate: Rate) -> Result<Vec<PeriodicLu>, Stri...
+2026-12-04T12:11:48.9644942Z      |        ^^^^^^^^^^^                                                                     ----------
+2026-12-04T12:11:48.9645209Z help: provide the argument
+2026-12-04T12:11:48.9645388Z      |
+2026-12-04T12:11:48.9645655Z 1037 |         let lus = horizon_lus(ctx, &ah, delta, true, /* Rate */)?;
+2026-12-04T12:11:48.9645986Z      |                                                    ++++++++++++
+2026-12-04T12:11:48.9646133Z 
+2026-12-04T12:11:49.0345871Z error[E0061]: this function takes 5 arguments but 4 arguments were supplied
+2026-12-04T12:11:49.0347029Z     --> src/form_s.rs:1037:19
+2026-12-04T12:11:49.0347462Z      |
+2026-12-04T12:11:49.0347812Z 1037 |         let lus = horizon_lus(ctx, &ah, delta, true)?;
+2026-12-04T12:11:49.0355061Z      |                   ^^^^^^^^^^^----------------------- argument #5 of type `multishoot::Rate` is missing
+2026-12-04T12:11:49.0355591Z      |
+2026-12-04T12:11:49.0355846Z note: function defined here
+2026-12-04T12:11:49.0356170Z     --> src/model.rs:1137:8
+2026-12-04T12:11:49.0356442Z      |
+2026-12-04T12:11:49.0357120Z 1137 | pub fn horizon_lus<const B: usize>(ctx: &Ctx<B>, a0: &Fl<DV, B>, delta: DD, par: bool, rate: Rate) -> Result<Vec<PeriodicLu>, Stri...
+2026-12-04T12:11:49.0358142Z      |        ^^^^^^^^^^^                                                                     ----------
+2026-12-04T12:11:49.0358602Z help: provide the argument
+2026-12-04T12:11:49.0358889Z      |
+2026-12-04T12:11:49.0359314Z 1037 |         let lus = horizon_lus(ctx, &ah, delta, true, /* Rate */)?;
+2026-12-04T12:11:49.0359827Z      |                                                    ++++++++++++
+2026-12-04T12:11:49.0360059Z 
+2026-12-04T12:11:49.3366719Z For more information about this error, try `rustc --explain E0061`.
+2026-12-04T12:11:49.3641041Z error: could not compile `hpkernel` (lib) due to 1 previous error
+2026-12-04T12:11:49.3641859Z warning: build failed, waiting for other jobs to finish...
+2026-12-04T12:11:49.8099302Z error: could not compile `hpkernel` (lib test) due to 1 previous error
+2026-12-04T12:11:49.8300555Z ##[error]Process completed with exit code 101.
+2026-12-04T12:11:49.8425156Z Post job cleanup.
+2026-12-04T12:11:49.9313368Z [command]/usr/bin/git version
+2026-12-04T12:11:49.9359501Z git version 2.56.1
+2026-12-04T12:11:49.9386651Z Temporarily overriding HOME='/home/runner/work/_temp/496bf525-8c81-41df-8013-b3ac5bac4064' before making global git config changes
+2026-12-04T12:11:49.9387844Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T12:11:49.9390446Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/choptuik-large-d/choptuik-large-d
+2026-12-04T12:11:49.9425418Z Removing SSH command configuration
+2026-12-04T12:11:49.9430713Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T12:11:49.9465015Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T12:11:49.9992587Z Removing HTTP extra header
+2026-12-04T12:11:49.9995322Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T12:11:50.0091148Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T12:11:50.0460315Z Removing includeIf entries pointing to credentials config files
+2026-12-04T12:11:50.0466533Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T12:11:50.0506532Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T12:11:50.1020630Z Cleaning up orphan processes
