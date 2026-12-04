@@ -1,0 +1,8 @@
+mode numpy; text of structure() against the reference's rounded and exact tables; entries of YD2 that differ in bits from the rounded reference
+M  chart   mode   vs rounded  vs exact  bits differing
+1  first   numpy  equal       equal     4 of 8
+3  first   numpy  equal       equal     62 of 64
+3  second  numpy  DIFFER      DIFFER    64 of 64
+5  first   numpy  DIFFER      DIFFER    216 of 216
+5  second  numpy  DIFFER      DIFFER    216 of 216
+control (the old float64 path must differ from the reference at M = 5): FIRED
