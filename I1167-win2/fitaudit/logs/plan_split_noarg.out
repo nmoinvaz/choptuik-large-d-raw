@@ -1,0 +1,31 @@
+Why the series' coefficients move by percent between two plans while D* does not (#736): the change of each
+coefficient z_k between #686's two series at a base, split over the weakest right singular vectors of the chain's
+pinned system at that state (near_null.py's) and over the rest.
+
+    cd hp && python3 plan_split.py RAWDIR D0 [--threads=4] [--its=16] [--json=OUT] [--mutate=V]
+    cd hp && python3 plan_split.py RAWDIR posthoc [--dir=data] [--json=OUT]   post hoc, from the two runs' outputs
+
+RAWDIR is a clone of the raw-data repository. At D0 (252.2497 or 252.6135):
+  the state   I603-win2/chain/anm_pin3_D<D0>.npz
+  kept plan   I685-dh370/repro/jet_pin3_D<D0>.npz   (#603's records reproduced bit for bit, the stored plan)
+  new plan    I686-dh370/newplan/jet_pin3_D<D0>.npz (--keep_plan 0, the plan made again at the state)
+Each series holds z_0..z_24 in eight parts; here they are summed in f64 (the parts' two leading terms carry the
+coefficients to 1e-16 relative, far below the changes split here).
+
+The weak vectors: for each plan the pinned system at the state is factored in octo-double (Solver.newton_o) and
+near_null.subspace gives the k = 4 weakest right singular vectors V and their sigma, as near_null.py does: the kept plan
+is the state's stored plan, the new one Solver.plan at 1e-32, 0.05. The kept plan's v_1 is checked as near_null.py checks
+it, ||J v_1|| / sigma_1 within 1e-2 of 1 with J the exact octo-double Jacobian and the product at 140 digits.
+
+The split, k = 1..24 (5..13 the issue's range): dz_k = z_k(new) - z_k(kept), its share on span(V), ||V^T dz_k|| /
+||dz_k||, each vector's component, and ||dz_k|| / ||z_k||; also the share of z_k itself on span(V). For both plans' V.
+
+Planted (fixed before the real split was read): a copy of the kept series with P_k = |dz_k| (0.6 v_2 + 0.8 g_k)
+added to z_k's leading part at k = 5..13, v_2 the kept plan's second vector and g_k a random unit vector (seed 736 + k)
+orthogonal to span(V). The same loading and split, applied to the copy against the kept series, must return a share of
+0.6 and V^T dz = (0, 0.6 |dz_k|, 0, 0) to 1e-8 relative at every k. Control: --mutate=V projects on V with its second
+column replaced by a random unit vector, and the planted check must fail. Exit 1 when a check fails.
+
+Reading (fixed before the real split was read): at k = 7 and 13, a share above 0.9 on both plans' span(V) at both bases
+says the plan's change lies on the weak directions; below 0.5 says it does not; otherwise it is mixed.
+

@@ -1,0 +1,32 @@
+The held harmonics of the large-D chain (anm_run.py, kfreeze 3: p1's odd harmonics 5-13) from a fit of the
+full-system states, and the bias that each way of holding them puts into Delta (notes/HELD_HARMONICS.md).
+
+The fit: for each held coefficient v (a_k cos + b_k sin of p1 on the half grid), sqrt(n) v as a Chebyshev series of
+degree --deg in x = 1/n (n = D - 2), least squares on the full-system states (every harmonic solved): the
+double-double states of hp/data/states and T12-win, T13-win (D >= --Dmin), and the quad-double states of T84-mac and
+T81 (68.5-73.0). The scaling is the centre's, p ~ x F(theta) / sqrt(n) with F analytic in 1/n (README, "How the
+solution scales with D"). pinning.HeldFit evaluates the JSON and its Taylor coefficients in D; anm_run.py --held_fit
+holds the harmonics on it.
+
+The bias of a held value h against the full system's h_full at the same D is, to first order, s . (h - h_full), with
+s = dDelta/dh the pinned system's response (one quad-double LU, `sens`). The pinned solution with h = h_full is the full
+solution, so this is the whole bias to first order in h - h_full.
+
+    cd hp && python3 held_fit.py fit RAWDIR OUT.json [--deg=8] [--deg_hi=DEG] [--Dmin=30] [--Dmax=73.01]
+    cd hp && python3 held_fit.py sens RAWDIR OUT.json STATE [STATE ...] [--threads=2] [--octo=1]
+    cd hp && python3 held_fit.py planted RAWDIR SENS.json [--deg=8] [--deg_hi=DEG] [--mutate=scale5]
+    cd hp && python3 held_fit.py check RAWDIR FIT.json [--mutate=jet]
+    cd hp && python3 held_fit.py series RAWDIR SENS.json FIT.json [--plant=0]
+
+`sens` (kernel needed) writes s at each state with the state's own p1 coefficients. `planted` (criteria fixed before
+the first run, notes/HELD_HARMONICS.md 2): with the full-system quad-double states as truth,
+  P1 the fit on D <= 71.0 predicts 71.5, 72.8, 73.0: |bias| <= 1e-12 at each;
+  P2 the fit on the double-double states alone (D <= 61.03) predicts 68.5-73.0, 7.5-12 units ahead: |bias| <= 1e-10;
+  B1 the chain's trend (anm_run.py --trend T75 from T75's 73.27 state) at the same D, reported;
+  B2 the trend's rule (power law in n per coefficient, fitted as anm_run.py fits it) on the double-double states
+     58-61.03, relative to the 61.03 state, at 68.5-73.0, reported.
+--mutate=scale5 multiplies every fitted value of harmonic 5 by 1 + 1e-6 (the control: P1 must fail). Exit 1 when P1 or P2
+fails. `series`: at each chain state of SENS.json, Delta_chain + s . (h_fit - h_chain), against the 1/D series of
+degree 20 fitted on the double-double points D <= 67.77 (chain_vs_series.py's reference); --plant adds to h_fit's
+harmonic-5 cosine coefficient (the control: it must move the column by s_5a times the plant).
+

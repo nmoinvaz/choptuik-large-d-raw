@@ -1,0 +1,37 @@
+Checks of the ANM step tied to the re-seed (hp/step_rule.py, anm_run.py --a_rule reseed).
+
+    python3 step_rule_check.py planted [--mutate none|tail10|noretry]
+    python3 step_rule_check.py offline RAW [--leg I903-win2/ks_chain/leg07_D222.0000_ks240] [--mutate none|tail10]
+        [--h_max 1] [--a_grow 1.25] [--a_hold 1] [--D_max D]
+    python3 step_rule_check.py pilot RAW --jet JET --state STATE --as A1,A2,.. --scale S [--N N] [--refuse A,..]
+        [--threads 4] [--out OUT.jsonl]
+
+`planted` runs the rule on synthetic data with a known answer, no files: (1) series with |z_k| = C 3^k / k!, the law of
+the chain's a_h tail at orders 12-24, whose estimated error e_N+1 a^(N+1) must lie within a factor 2 of the exact tail
+sum for a <= 2 at N 24 and 31; (2) the solved a must meet its equation to 1e-12; (3) a chain against a planted edge
+(the re-seed accepts while the error is at most s* delta_pole) must keep its mean step at least 0.85 of the edge's and
+refuse at most once per two bases. --mutate tail10 multiplies the coefficients the estimate reads by 10 and must fail
+(1); noretry keeps the level after a refusal and must fail (3).
+
+`offline` reads one leg of the chain in the raw-data repository: anm_run.jsonl, the series saved with --save_jet 1, the
+states and the predictions saved with --save_pred 1. Criteria, each must hold:
+- A, the estimate: at every attempt whose target D has a converged state in the leg, the prediction's a_h error,
+  summed exactly from the saved series against that state, is within a factor 2 of the rule's estimate wherever the
+  estimate is at least 1e-38 (below that the series' rounding, about 1e-40 to 1e-39, dominates).
+- B, the prediction: where a saved prediction was made from the leg's series (its meta a equal to an attempt's), the
+  prediction summed here equals it to 1e-60 in every row.
+- C, one level: the estimated levels err(a) / delta_pole(D + a) of the attempts whose re-seed succeeded all lie below
+  those of the attempts whose re-seed failed, so one level s classifies every attempt of the leg as the chain's
+  outcome. Its window and middle s_mid are printed.
+- D, the replay: the leg's own step rule (a0 = h_max, --a_grow, --a_hold, halving; the defaults are #903's flags),
+  run against the edge s_mid, takes exactly the leg's recorded steps.
+It then prints the steps --a_rule reseed would take against the same edge at N 24 and at N 31 (the series' a_h norms
+past order 24 extrapolated with the two-step ratios linear in the order, and bounded with them constant), the
+refusals, and the wall per unit of D, from the leg's own costs. --mutate tail10 multiplies the rule's input
+coefficients at orders N-4..N by 10 (the predictions and states are not touched) and must fail A. Exit 1 on failure.
+
+`pilot` (needs hpkernel) re-seeds predictions summed from a saved series (anm_run.py --save_jet) at the steps --as, at
+the series' first N orders, with the chain's re-seed (reseed.Reseeder, quad-double polish from the prediction's own
+data). The rule's own step at level --scale is tried with them. Every a whose estimated level err(a) / delta_pole(D + a)
+is at most --scale must re-seed, and every a in --refuse must fail, else exit 1. One record per a goes to --out.
+

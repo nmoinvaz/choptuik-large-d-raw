@@ -1,0 +1,29 @@
+The gauge rate lam_g past the comparison frontier (#807): #787's screen departures on #603's states, D 250.47 to
+259.7, against #805's weak-pivot law (notes/LARGE_D_WALL.md "The chain past the comparison frontier"). Tests and pass
+criteria were pre-registered on #807.
+
+    cd hp && python3 lam_frontier.py jet RAWDIR [--out=F]       test J for lam_g: chain_nsr's jets continued to the states
+    cd hp && python3 lam_frontier.py law RAWDIR [--out=F]       test L: lam_g - R(D) times p_min, bounded within 3?
+    cd hp && python3 lam_frontier.py screen RAWDIR [--out=F]    #787's screen on lam_g and on lam_g - R
+    cd hp && python3 lam_frontier.py pred RAWDIR [--out=F]      the proposed rule: lam_g(state) - lam_g(prediction)
+    cd hp && python3 lam_frontier.py posthoc RAWDIR [--out=F]   post hoc: S and E past the frontier only, end windows
+
+RAWDIR is a clone of the raw-data repository (I603-win2/ at 1a3c1d04 or later). lam_g is hp/lam_gauge.py's,
+1 - (n - 1)<a_h^2 - 1>, n = D - 2. p_min is the state's smallest LU pivot, pivots[0] of the record of the step from it
+(frontier_audit.record_info).
+
+jet: each jet of chain_nsr (25 orders, eight parts) gives a_h(D_b + a) = sum z_n a^n and lam_J at 200 digits; every
+other state with T <= 1e-12 (T: the change of lam_J from order 22 to 23 and from 23 to 24, the larger) passes when
+|lam - lam_J| <= 10 T + 1e-30. Control: each jet's lam_J at its next state's D equals the prediction file's lam_g to
+1e-60, and with --mutate=n (n in place of n - 1 in lam_J only) it must not. Plants (scalar, exact jets, the same
+comparison): W and S must pass, N and N1 must fail. Exits 1 when a verdict differs from the expected one.
+law: R, least squares in 1/(D - 2) of degree K on chain_fit's backbone states from A to 245.64 (central K 8, A 150;
+spread over K 6, 8, 10 and A 150, 200); a state enters when |lam - R| >= 3 spread; the windowed maximum (windows of 3
+in D) of |lam - R| p_min over 250.47-259.7 passes when its largest and smallest are within a factor 3. Plants first:
+R + W and R + S scaled so that their screen departure at 256.5686 is -2.8e-9, and R + fixed per-state errors of 1e-10;
+W must pass, S and the errors must fail. Exits 1 when a plant's verdict differs from the expected one.
+screen: export_delta_all.lam_screen's polynomial (degree SCREEN_DEG through SCREEN_N neighbours) on lam_g and on
+lam_g - R, per state, and the literal reading's statistic (the screen's departure times p_min).
+pred: |lam_g(state) - lam_g(prediction file)| <= 1e-20 at every state with a prediction; --mutate=lam adds 1e-10 to
+the lam_g of the state nearest D 240, and the check must fail. Exits 1 when it fails.
+

@@ -1,0 +1,17 @@
+export_delta_all	25	hp	export_delta_all.py D:/choptuik-large-d-raw --verify
+highm_jac	15	hp	highm_diag.py jac data/lowD_states/highm_D3.7000_M128.npz 128
+highm_radius	15	hp	highm_diag.py radius data/lowD_states/highm_D3.7000_M160.npz 160
+modecount_D8	15	hp	modecount_wind.py data/modecount_state_D8.2500_M32.npz --M=32
+modecount_D30	20	hp	modecount_wind.py data/modecount_state_D30.0688_M48.npz --M=48
+largeD_Fratios	15	hp	largeD_Fratios.py
+step_test_report	10	hp	step_test.py --report
+anm_resolve73	15	hp	anm_run.py D:/choptuik-large-d-raw C:/Users/nathan/AppData/Local/Temp/claude/523dfab21076911b/1a0c5d8e-d913-46b1-bc96-29cee8f668ec/scratchpad/fitaudit/scratch_out/resolve73 --state T81/conv_pin5_D73.0000_D73.000000.npz --kfreeze 13 --N 24 --corrector od --tol_od 1e-60 --qd_it 12 --threads 2 --steps 0 --save_base 1 --exact_recip 0
+hier_M5	15	solver/inner_stokes	hier.py 5 2.72 1.0 --fixA
+l2_c2_planted_lam	15	solver/inner_pert	l2_c2.py 1 --planted-lam
+entire_cert_default	15	solver/proof	entire_cert.py
+entire_cert_17	15	solver/proof	entire_cert.py 17 --scan ../inner_amp/scan35J1000
+b8m_numcheck	15	solver/proof	b8m_numcheck.py 1000 4
+b5_path	5	solver/proof	b5_path.py --n=1e8
+p2b_lcj_cells	15	solver/proof/review_p2b	p2b_lcj.py --h=p2b_lc_cells.json
+p2c_theta0_cert	15	solver/proof/review_p2c	p2c_theta0.py --h=cert
+reproduce	25	.	reproduce.py

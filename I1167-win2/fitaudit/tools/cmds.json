@@ -1,0 +1,2504 @@
+{
+ "solver/inner_stokes/hier.py": {
+  "nums": 164,
+  "lines": 115,
+  "found": [
+   [
+    "README.md",
+    2210,
+    "hier.py  M A wf [--fixA] [--x=...] [--schur] ..."
+   ]
+  ],
+  "doc": ""
+ },
+ "solver/inner_pert/l2_c2.py": {
+  "nums": 116,
+  "lines": 41,
+  "found": [
+   [
+    "notes/L2_MODE.md",
+    590,
+    "l2_c2.py  --checks"
+   ],
+   [
+    "notes/L2_MODE.md",
+    592,
+    "l2_c2.py  --checks --mutate=ident"
+   ],
+   [
+    "notes/L2_MODE.md",
+    593,
+    "l2_c2.py  1 --planted-lam"
+   ],
+   [
+    "notes/L2_MODE.md",
+    594,
+    "l2_c2.py  $M --forcing=l2,l2_ctrl,l0,sym --lamcheck; done"
+   ],
+   [
+    "notes/L2_MODE.md",
+    596,
+    "l2_c2.py  $M --forcing=l2,l0,G,sym --lamcheck; done"
+   ],
+   [
+    "notes/L2_MODE.md",
+    597,
+    "l2_c2.py  5 --forcing=l0,sym --mutate=gsign"
+   ]
+  ],
+  "doc": "python3 l2_c2.py --checks                 the graph checks (seconds): evaluator against SymForce, the l = 0"
+ },
+ "hp/anm_run.py": {
+  "nums": 110,
+  "lines": 114,
+  "found": [
+   [
+    "notes/EXACT_RECIP.md",
+    189,
+    "anm_run.py  $RAW $OUT/resolve241_r$R --state I603-win2/chain/anm_pin3_D241.9602.npz --kfreeze 3 \\"
+   ],
+   [
+    "notes/EXACT_RECIP.md",
+    213,
+    "anm_run.py  $RAW $OUT/resolve251_r$R --state I966-dh370/ks_chain3b/leg06_D251.2845_ks293/anm_pin3_D251.8782.npz \\"
+   ],
+   [
+    "notes/EXACT_RECIP.md",
+    235,
+    "anm_run.py  $RAW $OUT/resolve73_r$R --state T81/conv_pin5_D73.0000_D73.000000.npz --kfreeze 13 --N 24 \\"
+   ],
+   [
+    "notes/EXACT_RECIP.md",
+    307,
+    "anm_run.py  $RAW $OUT/resolve251_r1b --state I966-dh370/ks_chain3b/leg06_D251.2845_ks293/anm_pin3_D251.8782.npz \\"
+   ],
+   [
+    "notes/EXACT_RECIP.md",
+    357,
+    "anm_run.py  $RAW $OUT/resolve${T}_r$R --state I966-dh370/ks_chain3b/$S.npz $F --exact_recip $R \\"
+   ],
+   [
+    "notes/EXACT_RECIP.md",
+    404,
+    "anm_run.py  $RAW $OUT/resolve${T}_r1b --state I966-dh370/ks_chain3b/$S.npz $F --exact_recip 1 \\"
+   ]
+  ],
+  "doc": "python3 anm_run.py RAWDIR OUTDIR --state T75/pin7_D73.2657.npz --kfreeze 3 [--N 24] [--eps 1e-16] [--h_max 2]"
+ },
+ "solver/inner_stokes/hier_nb.py": {
+  "nums": 106,
+  "lines": 16,
+  "found": [
+   [
+    "proof/B_tail_M7.md",
+    99,
+    "hier_nb.py  7 2.718579189229888 0.9992284031945021 --x=0.1492035749173264,0.01471905249087869,0.008405346906375517,0.0014703451817031647 --pretune --fixA --schur --predict --floor --procs 2 --verbose=2"
+   ],
+   [
+    "proof/B_tail_M7.md",
+    270,
+    "hier_nb.py  7 2.719219 1.000022 --x=\u2026 --xi1=0.14 S > logs/hier_nb_M7_local_xi014_zero.log"
+   ],
+   [
+    "proof/B_tail_M7.md",
+    274,
+    "hier_nb.py  9 2.719219 1.000022 --x=0.148977988,0.014770713,0.008424206,0.001511189,0.000474205,0.00012168 --xi1=0.15 S --verbose=2 > logs/hier_nb_M9_pilot_xi015_at_M7zero.log"
+   ],
+   [
+    "proof/B_tail_M7.md",
+    632,
+    "hier_nb.py  selftest"
+   ],
+   [
+    "proof/B_tail_M7.md",
+    633,
+    "hier_nb.py  selftest --mutate=radius"
+   ],
+   [
+    "proof/B_tail_M7.md",
+    634,
+    "hier_nb.py  7 2.718579189229888 0.9992284031945021 --x=0.1492035749173264,0.01471905249087869,0.008405346906375517,0.0014703451817031647 --pretune --fixA --schur --predict --floor --procs 2 --verbose=2"
+   ]
+  ],
+  "doc": "python3 hier_nb.py selftest [--mutate=radius]       lazy against full residual (the mutation must fail)"
+ },
+ "hp/lowD_highM.py": {
+  "nums": 85,
+  "lines": 39,
+  "found": [],
+  "doc": ""
+ },
+ "check_numbers.py": {
+  "nums": 69,
+  "lines": 75,
+  "found": [
+   [
+    "notes/LAYER_B_DOCS.md",
+    53,
+    "check_numbers.py  --selftest"
+   ],
+   [
+    "notes/LIT_REVIEW.md",
+    2115,
+    "check_numbers.py  --selftest"
+   ],
+   [
+    "notes/LIT_REVIEW.md",
+    2232,
+    "check_numbers.py  --selftest"
+   ],
+   [
+    "notes/LOADER_FIX.md",
+    19,
+    "check_numbers.py  --selftest"
+   ],
+   [
+    "notes/LOADER_FIX.md",
+    64,
+    "check_numbers.py  --full"
+   ],
+   [
+    "notes/OCTO_DOUBLE.md",
+    306,
+    "check_numbers.py  --selftest"
+   ]
+  ],
+  "doc": "python3 check_numbers.py [--selftest] [--full]       # exit status 0 only if every check passes"
+ },
+ "hp/track_c.py": {
+  "nums": 67,
+  "lines": 22,
+  "found": [
+   [
+    "notes/DD_PARTS.md",
+    130,
+    "track_c.py  csv"
+   ],
+   [
+    "notes/REPRODUCTION.md",
+    76,
+    "track_c.py  real"
+   ],
+   [
+    "notes/REPRODUCTION.md",
+    96,
+    "track_c.py  real"
+   ],
+   [
+    "notes/REPRODUCTION.md",
+    200,
+    "track_c.py  real"
+   ]
+  ],
+  "doc": "cd hp && python3 track_c.py planted [--out=FILE]         P0-P4 on the real D grid with noise N(0, sigma)"
+ },
+ "solver/inner_stokes/m7_outer.py": {
+  "nums": 55,
+  "lines": 15,
+  "found": [
+   [
+    "proof/B_tail_M7.md",
+    172,
+    "m7_outer.py  --fit logs/\u2026"
+   ],
+   [
+    "proof/B_tail_M7.md",
+    272,
+    "m7_outer.py  --local logs/hier_nb_M7_local_xi014_zero.log logs/hier_nb_M7_local_xi014_zero_repeat.log -- logs/hier_nb_M7_local_xi014_dA.log logs/hier_nb_M7_local_xi014_dw.log"
+   ],
+   [
+    "proof/B_tail_M7.md",
+    641,
+    "m7_outer.py  --fit logs/hier_nb_M7_fixA_h3_xi015_at_M5zero.log logs/hier_nb_M7_fixA_xi015_newton1.log logs/hier_nb_M7_fixA_xi015_newton2.log logs/hier_nb_M7_fixA_xi015_newton2_repeat_a.log logs/hier_nb_M7_fixA_xi015_newton2_repeat_b.log logs/hier_nb_M7_fixA_xi015_newton3.log logs/hier_nb_M7_fixA_xi015_local_dA.log logs/hier_nb_M7_fixA_xi015_local_dw.log logs/hier_nb_M7_fixA_xi015_fit3.log logs/hier_nb_M7_fixA_xi015_fit3_repeat.log"
+   ]
+  ],
+  "doc": "python3 m7_outer.py LOG_BASE LOG_DA LOG_DW [LOG_NEXT ...]"
+ },
+ "solver/proof/entire_cert_omega.py": {
+  "nums": 49,
+  "lines": 16,
+  "found": [
+   [
+    "proof/P5_cert.md",
+    18,
+    "entire_cert_omega.py  planted"
+   ],
+   [
+    "proof/P5_cert.md",
+    19,
+    "entire_cert_omega.py  planted --mutate=box"
+   ],
+   [
+    "proof/P5_cert.md",
+    20,
+    "entire_cert_omega.py  real"
+   ]
+  ],
+  "doc": ""
+ },
+ "hp/step_spread.py": {
+  "nums": 47,
+  "lines": 7,
+  "found": [],
+  "doc": "cd hp && python3 step_spread.py RAW STATE [--threads 3] [--rel 1e-65[,REL...]] [--seeds 1,2,3,4] [--blocks m_h,a_h]"
+ },
+ "solver/final_fit.py": {
+  "nums": 44,
+  "lines": 10,
+  "found": [
+   [
+    "notes/CONSISTENCY_AUDIT.md",
+    1155,
+    "final_fit.py  --range"
+   ],
+   [
+    "notes/CONSISTENCY_AUDIT.md",
+    1156,
+    "final_fit.py  --plant"
+   ],
+   [
+    "notes/CONSISTENCY_AUDIT.md",
+    1157,
+    "final_fit.py  --plant --mutate"
+   ],
+   [
+    "notes/CONSISTENCY_AUDIT.md",
+    1158,
+    "final_fit.py  --plant --seeds 40"
+   ]
+  ],
+  "doc": ""
+ },
+ "solver/proof/review_p2c/p2c_b8_boot.py": {
+  "nums": 41,
+  "lines": 9,
+  "found": [
+   [
+    "notes/P2_remaining.md",
+    945,
+    "p2c_b8_boot.py  --check=identities"
+   ],
+   [
+    "notes/P2_remaining.md",
+    946,
+    "p2c_b8_boot.py  --check=identities --mutate=drop_rho2"
+   ],
+   [
+    "notes/P2_remaining.md",
+    947,
+    "p2c_b8_boot.py  --check=instances --L0=73.89"
+   ],
+   [
+    "notes/P2_remaining.md",
+    948,
+    "p2c_b8_boot.py  --check=instances --L0=73.89 --mutate=bound_W2"
+   ],
+   [
+    "notes/P2_remaining.md",
+    949,
+    "p2c_b8_boot.py  --check=kernel --mutate=kappa"
+   ],
+   [
+    "notes/P2_remaining.md",
+    950,
+    "p2c_b8_boot.py  --L0=62"
+   ]
+  ],
+  "doc": "python3 p2c_b8_boot.py --check=identities [--mutate=drop_rho2|drop_W2|sign]"
+ },
+ "solver/proof/review_p2b/p2b_lc.py": {
+  "nums": 38,
+  "lines": 6,
+  "found": [
+   [
+    "proof/P2b_review.md",
+    366,
+    "p2b_lc.py  --mode=cells --log=p2b_lc_cells.log"
+   ],
+   [
+    "proof/P2b_review.md",
+    367,
+    "p2b_lc.py  --mode=box --crude_d --notesH --log=p2b_lc_box_crude_d_notesH.log"
+   ],
+   [
+    "proof/P2b_review.md",
+    368,
+    "p2b_lc.py  --mode=box --crude_d --notesH --mutate=rho4"
+   ]
+  ],
+  "doc": "python3 p2b_lc.py [--mode=cells|box] [--ln_n0=73.89] [--mutate=...] [--hfrom=FILE] [--log=FILE]"
+ },
+ "hp/lowD_dd.py": {
+  "nums": 27,
+  "lines": 29,
+  "found": [
+   [
+    "notes/LOW_D.md",
+    247,
+    "lowD_dd.py  hp/data/lowD_dd_local.jsonl --start hp/data/lowD_states/lowDv_D3.7000_M80.npz --nodes"
+   ],
+   [
+    "notes/LOW_D.md",
+    257,
+    "lowD_dd.py  hp/data/lowD_dd_local.jsonl --start S --nodes <S's nodes> --Ms 128 --kcs 100 --ks 250"
+   ],
+   [
+    "notes/MIXED_PRECISION.md",
+    270,
+    "lowD_dd.py  OUT.jsonl --start data/lowD_states/lowDv_D3.7000_M48.npz --D 3.69 --Ms 48 --nodes 0.005,0.01,0.02,0.05,0.1,0.16,0.23,0.3,0.4,0.5,0.6,0.7,0.8 --kcs 100 --ks 250 --tol_step 1e-30 --tol 1e-28 --tag mixedsmoke_dd"
+   ],
+   [
+    "notes/MIXED_PRECISION.md",
+    271,
+    "lowD_dd.py  OUT.jsonl --start data/lowD_states/lowDv_D3.7000_M48.npz --D 3.69 --Ms 48 --nodes 0.005,0.01,0.02,0.05,0.1,0.16,0.23,0.3,0.4,0.5,0.6,0.7,0.8 --kcs 100 --ks 250 --tol_step 1e-30 --tol 1e-28 --tag mixedsmoke_f64 --jac f64"
+   ]
+  ],
+  "doc": "python3 lowD_dd.py OUT.jsonl --seed F64.npy [--kc_seed 47] --Ms 64,96 [options]"
+ },
+ "hp/scan_hp.py": {
+  "nums": 26,
+  "lines": 25,
+  "found": [],
+  "doc": "python3 scan_hp.py OUT.jsonl START.npz D_END [--dD 0.5] [--M 48] [--kt 36] [--kc 40] [--ks 100]"
+ },
+ "reproduce.py": {
+  "nums": 25,
+  "lines": 17,
+  "found": [
+   [
+    "notes/LEAN_REVIEW_1077.md",
+    167,
+    "reproduce.py  mirror"
+   ],
+   [
+    "notes/LEAN_REVIEW_1077.md",
+    168,
+    "reproduce.py  all"
+   ],
+   [
+    "notes/LEAN_REVIEW_1077.md",
+    169,
+    "reproduce.py  controls"
+   ]
+  ],
+  "doc": "python3 reproduce.py [--full]"
+ },
+ "hp/crawl_probe.py": {
+  "nums": 24,
+  "lines": 14,
+  "found": [
+   [
+    "notes/CRAWL.md",
+    43,
+    "crawl_probe.py  selftest"
+   ],
+   [
+    "notes/CRAWL.md",
+    44,
+    "crawl_probe.py  iterate RAW I603-win2/chain_ns/anm_pin3_D253.8825.npz --a 0.05429687500004832 \\"
+   ],
+   [
+    "notes/CRAWL.md",
+    47,
+    "crawl_probe.py  probe RAW RAW/I700-mac/crawl_iter_D253.9368.npz --out RAW/I700-mac --threads 2 --rungs 6 --arms U,E"
+   ],
+   [
+    "notes/CRAWL.md",
+    48,
+    "crawl_probe.py  fixrun RAW RAW/I700-mac/crawl_iter_D253.9368.npz --out RAW/I700-mac --threads 2 --switch 0 --steps 4"
+   ],
+   [
+    "notes/CRAWL.md",
+    347,
+    "crawl_probe.py  chord RAW I603-win2/chain_ns/anm_pin3_D253.8825.npz --a 0.05429687500004832 \\"
+   ],
+   [
+    "notes/CRAWL.md",
+    493,
+    "crawl_probe.py  anm RAW RAW/I752-mac/R --stop 1 --attempts 2 --state I742-win/L/anm_pin13_D117.0000.npz \\"
+   ]
+  ],
+  "doc": "python3 crawl_probe.py selftest [--mutate shift|comp|smooth|control|coarse]"
+ },
+ "solver/proof/b5_numeric.py": {
+  "nums": 24,
+  "lines": 7,
+  "found": [
+   [
+    "proof/B5_inner.md",
+    629,
+    "b5_numeric.py  residual"
+   ],
+   [
+    "proof/B5_inner.md",
+    630,
+    "b5_numeric.py  lip --Z=0.0085 --kappa=0.3"
+   ]
+  ],
+  "doc": "python3 b5_numeric.py lip [--Z=0.008] [--kappa=0.2]"
+ },
+ "hp/singularity_type.py": {
+  "nums": 21,
+  "lines": 10,
+  "found": [
+   [
+    "notes/REPRODUCTION.md",
+    281,
+    "singularity_type.py  planted --clean"
+   ]
+  ],
+  "doc": "python3 singularity_type.py planted [--clean] [--mutate=move]"
+ },
+ "hp/export_delta_all.py": {
+  "nums": 20,
+  "lines": 29,
+  "found": [
+   [
+    "notes/CONSISTENCY_AUDIT.md",
+    79,
+    "export_delta_all.py  ../../choptuik-large-d-raw"
+   ],
+   [
+    "notes/ERR_SCATTER.md",
+    56,
+    "export_delta_all.py  RAW --verify"
+   ],
+   [
+    "notes/REPRODUCTION.md",
+    117,
+    "export_delta_all.py  ../../raw-pinned --verify"
+   ],
+   [
+    "notes/REPRODUCTION.md",
+    198,
+    "export_delta_all.py  ../raw-pinned --verify"
+   ],
+   [
+    "README.md",
+    528,
+    "export_delta_all.py  ../../choptuik-large-d-raw"
+   ],
+   [
+    "README.md",
+    531,
+    "export_delta_all.py  ../../raw-pinned --verify"
+   ]
+  ],
+  "doc": "cd hp && python3 export_delta_all.py RAWDIR [--verify] [--mutate=dd|qd|pinned|pinned_qd|gap|neighbours|cross"
+ },
+ "solver/inner_stokes/nested.py": {
+  "nums": 20,
+  "lines": 5,
+  "found": [],
+  "doc": ""
+ },
+ "solver/supercrit/layer_tau.py": {
+  "nums": 19,
+  "lines": 8,
+  "found": [
+   [
+    "notes/SUPERCRITICAL.md",
+    694,
+    "layer_tau.py  --pertau --csv=<dir>/layer_tau.csv"
+   ],
+   [
+    "notes/SUPERCRITICAL.md",
+    695,
+    "layer_tau.py  --planted --bare-start"
+   ]
+  ],
+  "doc": "python3 layer_tau.py --csv=<dir>/layer_tau.csv"
+ },
+ "hp/highm_diag.py": {
+  "nums": 19,
+  "lines": 7,
+  "found": [
+   [
+    "notes/HIGH_M.md",
+    128,
+    "highm_diag.py  jac"
+   ],
+   [
+    "notes/HIGH_M.md",
+    141,
+    "highm_diag.py  radius"
+   ],
+   [
+    "notes/HIGH_M.md",
+    163,
+    "highm_diag.py  start"
+   ],
+   [
+    "notes/HIGH_M.md",
+    192,
+    "highm_diag.py  orders STATE M --orders=... [--newton]"
+   ]
+  ],
+  "doc": "cd hp && python3 highm_diag.py jac STATE.npz M            (the state's meta must have its plan, segs)"
+ },
+ "solver/proof/review_p2c/p2c_theta0.py": {
+  "nums": 18,
+  "lines": 7,
+  "found": [
+   [
+    "notes/P2_remaining.md",
+    120,
+    "p2c_theta0.py  --planted"
+   ],
+   [
+    "notes/P2_remaining.md",
+    121,
+    "p2c_theta0.py  --planted --mutate=perron"
+   ],
+   [
+    "notes/P2_remaining.md",
+    122,
+    "p2c_theta0.py  --h=cert --log=p2c_theta0_cert.log"
+   ],
+   [
+    "notes/P2_remaining.md",
+    123,
+    "p2c_theta0.py  --h=p2b_lc_cells.json --log=p2c_theta0_own.log"
+   ],
+   [
+    "notes/P2_remaining.md",
+    124,
+    "p2c_theta0.py  --h=cert --mutate=gaininv"
+   ],
+   [
+    "notes/P2_remaining.md",
+    125,
+    "p2c_theta0.py  --h=cert --mutate=nodecay"
+   ]
+  ],
+  "doc": "python3 p2c_theta0.py [--h=p2b_lc_cells.json|cert] [--rate=full|half] [--mutate=nodecay] [--log=FILE]"
+ },
+ "solver/supercrit/formal_check.py": {
+  "nums": 17,
+  "lines": 10,
+  "found": [
+   [
+    "notes/SUPERCRITICAL.md",
+    680,
+    "formal_check.py  logs/expand_K1_free.pkl tau"
+   ],
+   [
+    "notes/SUPERCRITICAL.md",
+    681,
+    "formal_check.py  logs/expand_K2_zero_css.pkl css"
+   ],
+   [
+    "notes/SUPERCRITICAL.md",
+    687,
+    "formal_check.py  logs/expand_K2_zero_fconst.pkl tauf"
+   ],
+   [
+    "notes/SUPERCRITICAL.md",
+    688,
+    "formal_check.py  logs/expand_K2_zero.pkl tau"
+   ]
+  ],
+  "doc": "python3 formal_check.py logs/expand_K2_zero_css.pkl css           # K = 2, beta = 1.3, f = 0.9"
+ },
+ "hp/largeD_Fratios.py": {
+  "nums": 17,
+  "lines": 2,
+  "found": [],
+  "doc": "\"\"\"python3 largeD_Fratios.py: Ratios of F's odd harmonics F_{nu+2}/F_nu on the double-double solutions, D = 12-60, extrapolated in 1/n:"
+ },
+ "solver/matter/css_fit.py": {
+  "nums": 16,
+  "lines": 2,
+  "found": [],
+  "doc": "python3 css_fit.py [BG.jsonl] [GAMMA.jsonl]"
+ },
+ "hp/jet_singularity.py": {
+  "nums": 15,
+  "lines": 8,
+  "found": [],
+  "doc": "python3 jet_singularity.py planted [--case T3|T4] [--mutate drop_pole|drop_near]"
+ },
+ "hp/step_test.py": {
+  "nums": 15,
+  "lines": 6,
+  "found": [],
+  "doc": ""
+ },
+ "hp/lowD_formula.py": {
+  "nums": 15,
+  "lines": 5,
+  "found": [
+   [
+    "notes/REPRODUCTION.md",
+    93,
+    "lowD_formula.py  ../ecc"
+   ],
+   [
+    "notes/REPRODUCTION.md",
+    193,
+    "lowD_formula.py  ../ecc"
+   ],
+   [
+    "README.md",
+    426,
+    "lowD_formula.py  ../ecc"
+   ]
+  ],
+  "doc": "python3 lowD_formula.py ecc"
+ },
+ "solver/inner_pert/first_order_fits.py": {
+  "nums": 13,
+  "lines": 6,
+  "found": [
+   [
+    "notes/FIRST_ORDER.md",
+    457,
+    "first_order_fits.py"
+   ]
+  ],
+  "doc": "python3 first_order_fits.py"
+ },
+ "solver/proof/entire_cert.py": {
+  "nums": 12,
+  "lines": 10,
+  "found": [
+   [
+    "proof/P5_scope.md",
+    41,
+    "entire_cert.py  17 --scan ../inner_amp/scan35J1000"
+   ]
+  ],
+  "doc": "python3 entire_cert.py [K] [--scan DIR]        (default K 12 on scan25phys; --scan ../inner_amp/scan35J1000 17"
+ },
+ "solver/formula_all.py": {
+  "nums": 12,
+  "lines": 9,
+  "found": [
+   [
+    "notes/FORMULA_FORMS.md",
+    88,
+    "formula_all.py  --refit"
+   ],
+   [
+    "README.md",
+    279,
+    "formula_all.py  --exact"
+   ]
+  ],
+  "doc": ""
+ },
+ "solver/inner_amp/pade_geometry.py": {
+  "nums": 12,
+  "lines": 8,
+  "found": [],
+  "doc": "python3 pade_geometry.py selftest"
+ },
+ "solver/rt/gg_to_rt.py": {
+  "nums": 12,
+  "lines": 7,
+  "found": [
+   [
+    "notes/RT_FORMULATION.md",
+    428,
+    "gg_to_rt.py  profile RAW/T106-mac/m48_states/D4.0000.npz PROF4.npz 48"
+   ]
+  ],
+  "doc": "python3 gg_to_rt.py profile STATE.npz OUT.npz [Ng]      (venv with hpkernel: dense profiles at Chebyshev x)"
+ },
+ "hp/form_s.py": {
+  "nums": 11,
+  "lines": 7,
+  "found": [],
+  "doc": "python3 form_s.py check STATE.npz [STATE.npz ...] [--kfreeze none|13] [--plan_tol 1e-32] [--it_max 12]"
+ },
+ "hp/stall_margin.py": {
+  "nums": 11,
+  "lines": 6,
+  "found": [
+   [
+    "notes/RT_FORMULATION.md",
+    440,
+    "stall_margin.py  OUT.jsonl STATE.npz --k 2 --threads 2"
+   ]
+  ],
+  "doc": "python3 stall_margin.py --selftest [--mutate=half_curv|no_proj]"
+ },
+ "hp/jump.py": {
+  "nums": 11,
+  "lines": 5,
+  "found": [],
+  "doc": "python3 jump.py guess OUT.npz --D 250 --states 'GLOB' [--Dmin 226 --Dmax 245.64 --deg 3 --kfreeze 13"
+ },
+ "hp/modecount_wind.py": {
+  "nums": 10,
+  "lines": 7,
+  "found": [
+   [
+    "notes/MODE_COUNT.md",
+    651,
+    "modecount_wind.py"
+   ]
+  ],
+  "doc": "python3 modecount_wind.py STATE.npz [--M=N] [--kf=none|13] [--threads=N] [--tag=NAME] [--h0=0.4] [--tol=0.785]"
+ },
+ "hp/lowered_lu.py": {
+  "nums": 10,
+  "lines": 6,
+  "found": [
+   [
+    "notes/LARGE_D_WALL.md",
+    1277,
+    "lowered_lu.py  scope RAW --at 448fdb5f"
+   ],
+   [
+    "notes/LARGE_D_WALL.md",
+    1317,
+    "lowered_lu.py  planted"
+   ],
+   [
+    "notes/LARGE_D_WALL.md",
+    1345,
+    "lowered_lu.py  measure --planted 40 --n 48 && python3 lowered_lu.py measure --planted 62 --n 48"
+   ],
+   [
+    "notes/LARGE_D_WALL.md",
+    1346,
+    "lowered_lu.py  measure --planted 40 --n 48 --mutate scale"
+   ],
+   [
+    "notes/LARGE_D_WALL.md",
+    1347,
+    "lowered_lu.py  measure RAW STATE --threads 10 --out OUT.json"
+   ],
+   [
+    "notes/LARGE_D_WALL.md",
+    1348,
+    "lowered_lu.py  measure RAW I966-dh370/ks_chain3b/leg02_D247.2801_ks293/anm_pin3_D250.7060.npz --mutate scale"
+   ]
+  ],
+  "doc": "python3 lowered_lu.py scope RAW [--at COMMIT]"
+ },
+ "hp/lowD_gamma.py": {
+  "nums": 10,
+  "lines": 5,
+  "found": [
+   [
+    "notes/LOW_D.md",
+    158,
+    "lowD_gamma.py  <out> <state> --lam0=<guess>"
+   ]
+  ],
+  "doc": "python3 lowD_gamma.py OUT.jsonl STATE.npz [STATE.npz ...] [--threads=2] [--polish=N] [--lam0=L] [--xtol=1e-11]"
+ },
+ "solver/series_factory.py": {
+  "nums": 10,
+  "lines": 3,
+  "found": [],
+  "doc": ""
+ },
+ "solver/inner_pert/first_order_hier.py": {
+  "nums": 9,
+  "lines": 9,
+  "found": [
+   [
+    "notes/FIRST_ORDER.md",
+    455,
+    "first_order_hier.py  5"
+   ]
+  ],
+  "doc": ""
+ },
+ "solver/supercrit/layer.py": {
+  "nums": 9,
+  "lines": 6,
+  "found": [
+   [
+    "notes/SUPERCRITICAL.md",
+    683,
+    "layer.py"
+   ]
+  ],
+  "doc": "python3 layer.py"
+ },
+ "solver/supercrit/momentum_check.py": {
+  "nums": 9,
+  "lines": 4,
+  "found": [
+   [
+    "notes/SUPERCRITICAL.md",
+    693,
+    "momentum_check.py  logs/expand_K2_zero_fconst.pkl tauf"
+   ]
+  ],
+  "doc": "python3 momentum_check.py logs/expand_K2_zero_css.pkl css"
+ },
+ "solver/inner_pert/l2_c2_review_num.py": {
+  "nums": 8,
+  "lines": 19,
+  "found": [
+   [
+    "notes/L2_C2_REVIEW.md",
+    696,
+    "l2_c2_review_num.py  checks"
+   ],
+   [
+    "notes/L2_C2_REVIEW.md",
+    697,
+    "l2_c2_review_num.py  checks --mutate=bg"
+   ],
+   [
+    "notes/L2_C2_REVIEW.md",
+    698,
+    "l2_c2_review_num.py  c2"
+   ],
+   [
+    "notes/L2_C2_REVIEW.md",
+    699,
+    "l2_c2_review_num.py  c2 --mutate=fc"
+   ],
+   [
+    "notes/L2_C2_REVIEW.md",
+    700,
+    "l2_c2_review_num.py  c2 --r1=0.25"
+   ],
+   [
+    "notes/L2_C2_REVIEW.md",
+    701,
+    "l2_c2_review_num.py  c2 --delta=0.3927"
+   ]
+  ],
+  "doc": "python3 l2_c2_review_num.py checks [--mutate=bg|lin|dlam|ser|fc]"
+ },
+ "solver/supercrit/css_bvp.py": {
+  "nums": 8,
+  "lines": 10,
+  "found": [
+   [
+    "notes/SUPERCRITICAL.md",
+    679,
+    "css_bvp.py  1.5 1.0"
+   ],
+   [
+    "notes/SUPERCRITICAL.md",
+    689,
+    "css_bvp.py  1 0.8"
+   ]
+  ],
+  "doc": "python3 css_bvp.py [beta f]              (defaults 1, 0.8)"
+ },
+ "solver/proof/feasibility.py": {
+  "nums": 8,
+  "lines": 9,
+  "found": [],
+  "doc": "python3 feasibility.py"
+ },
+ "solver/proof/review_p2b/p2b_lcj.py": {
+  "nums": 8,
+  "lines": 6,
+  "found": [
+   [
+    "proof/P2b_review.md",
+    370,
+    "p2b_lcj.py  --h=p2b_lc_cells.json --log=p2b_lcj_cells.log"
+   ],
+   [
+    "proof/P2b_review.md",
+    371,
+    "p2b_lcj.py  --h=cert --tag=cert --log=p2b_lcj_cert.log"
+   ],
+   [
+    "proof/P2b_review.md",
+    372,
+    "p2b_lcj.py  --h=p2b_lc_cells.json --mutate=omega"
+   ]
+  ],
+  "doc": "python3 p2b_lcj.py --h=p2b_lc_cells.json [--mutate=noend|omega|shape]"
+ },
+ "solver/proof/b8m_numcheck.py": {
+  "nums": 8,
+  "lines": 5,
+  "found": [
+   [
+    "proof/B8_constants.md",
+    622,
+    "b8m_numcheck.py  1000 4 --log=b8m_scan_K4_box.log"
+   ],
+   [
+    "proof/B8_constants.md",
+    623,
+    "b8m_numcheck.py  1000 4 --log=b8m_scan_K4_box.log --load=b8m_numcheck_n1000.npz --mutate=weight"
+   ],
+   [
+    "proof/B8_constants.md",
+    624,
+    "b8m_numcheck.py  1000 4 --log=b8m_scan_K4_box.log --load=b8m_numcheck_n1000.npz --mutate=kernel"
+   ],
+   [
+    "proof/B8_constants.md",
+    625,
+    "b8m_numcheck.py  1000 4 --mutate=tau"
+   ]
+  ],
+  "doc": "python3 b8m_numcheck.py n [K] [--log=b8m_scan_K4_box.log] [--L0=73.89] [--mutate=...]"
+ },
+ "hp/lowD_ecker.py": {
+  "nums": 8,
+  "lines": 3,
+  "found": [
+   [
+    "notes/LOW_D.md",
+    54,
+    "lowD_ecker.py  <ecc> --fields"
+   ],
+   [
+    "notes/LOW_D.md",
+    177,
+    "lowD_ecker.py  <ecc>"
+   ]
+  ],
+  "doc": "python3 lowD_ecker.py ecc [--dmax=4.0]"
+ },
+ "solver/proof/b5_path.py": {
+  "nums": 8,
+  "lines": 3,
+  "found": [
+   [
+    "proof/B5_inner.md",
+    639,
+    "b5_path.py  --n=1e8"
+   ]
+  ],
+  "doc": "python3 b5_path.py [--n=1e8] [--Zt=0.008]"
+ },
+ "hp/branch_radius.py": {
+  "nums": 8,
+  "lines": 2,
+  "found": [],
+  "doc": "cd hp && python3 branch_radius.py RAWDIR [--folder T75] [--degree 16] [--out OUT.json]"
+ },
+ "solver/constr_test.py": {
+  "nums": 8,
+  "lines": 2,
+  "found": [],
+  "doc": ""
+ },
+ "solver/gamma_series.py": {
+  "nums": 8,
+  "lines": 1,
+  "found": [],
+  "doc": ""
+ },
+ "solver/dss.py": {
+  "nums": 7,
+  "lines": 10,
+  "found": [],
+  "doc": ""
+ },
+ "solver/rt/rt_trunc_fit.py": {
+  "nums": 7,
+  "lines": 7,
+  "found": [
+   [
+    "notes/RT_FORMULATION.md",
+    1519,
+    "rt_trunc_fit.py  --planted"
+   ],
+   [
+    "notes/RT_FORMULATION.md",
+    1529,
+    "rt_trunc_fit.py  RAW/I106-mac/cont/cont_40x79.jsonl --second \\"
+   ],
+   [
+    "notes/RT_FORMULATION.md",
+    1533,
+    "rt_trunc_fit.py  RAW/I106-mac/cont/cont_40x79.jsonl --at 70,80,90,100,150,190 \\"
+   ]
+  ],
+  "doc": ""
+ },
+ "hp/reseed_check.py": {
+  "nums": 7,
+  "lines": 6,
+  "found": [
+   [
+    "notes/RESEED.md",
+    401,
+    "reseed_check.py  summary"
+   ]
+  ],
+  "doc": "python3 reseed_check.py basin STATE.npz OUT.jsonl --family A|B|P --arm plain|reseed|elim [--seeds 1,2,3]"
+ },
+ "solver/inner_pert/first_order_run.py": {
+  "nums": 7,
+  "lines": 6,
+  "found": [
+   [
+    "notes/FIRST_ORDER.md",
+    457,
+    "first_order_run.py  3"
+   ]
+  ],
+  "doc": ""
+ },
+ "solver/proof/pm_dryrun.py": {
+  "nums": 7,
+  "lines": 5,
+  "found": [],
+  "doc": ""
+ },
+ "solver/plot_delta.py": {
+  "nums": 7,
+  "lines": 4,
+  "found": [
+   [
+    "notes/FORMULA_FORMS.md",
+    91,
+    "plot_delta.py  --raw DIR"
+   ],
+   [
+    "solver/CONTEXT.md",
+    144,
+    "plot_delta.py  -o ../delta.svg"
+   ],
+   [
+    "solver/README.md",
+    38,
+    "plot_delta.py"
+   ],
+   [
+    "README.md",
+    214,
+    "plot_delta.py  --raw ../../../choptuik-large-d-raw"
+   ]
+  ],
+  "doc": ""
+ },
+ "solver/proof/review_p2/p2_lc_fix.py": {
+  "nums": 7,
+  "lines": 4,
+  "found": [],
+  "doc": ""
+ },
+ "solver/cmp_setups.py": {
+  "nums": 7,
+  "lines": 3,
+  "found": [
+   [
+    "solver/CONTEXT.md",
+    143,
+    "cmp_setups.py  [kc]"
+   ]
+  ],
+  "doc": ""
+ },
+ "solver/ne_solver.py": {
+  "nums": 7,
+  "lines": 2,
+  "found": [],
+  "doc": ""
+ },
+ "solver/supercrit/layer_tau_cmp.py": {
+  "nums": 6,
+  "lines": 4,
+  "found": [
+   [
+    "notes/SUPERCRITICAL.md",
+    696,
+    "layer_tau_cmp.py  <dir> 100,400,1600,6400,25600"
+   ]
+  ],
+  "doc": "python3 layer_tau_cmp.py <scratch directory> [n list, default 100,400,1600,6400]"
+ },
+ "hp/sonic_valley.py": {
+  "nums": 6,
+  "lines": 2,
+  "found": [],
+  "doc": "cd hp && python3 sonic_valley.py gap OUT.jsonl STATE.npz [STATE.npz ...] [--D D] [--plan stored|own|FILE.json]"
+ },
+ "solver/refit_rk.py": {
+  "nums": 6,
+  "lines": 2,
+  "found": [],
+  "doc": ""
+ },
+ "hp/series_singularity.py": {
+  "nums": 6,
+  "lines": 1,
+  "found": [],
+  "doc": "python3 series_singularity.py SERIES.npz K1 K2 [SERIES2.npz K1 K2 ...]    D*, mu and the fit's residual per window"
+ },
+ "solver/supercrit/static_front.py": {
+  "nums": 5,
+  "lines": 9,
+  "found": [
+   [
+    "notes/SUPERCRITICAL.md",
+    698,
+    "static_front.py"
+   ]
+  ],
+  "doc": "python3 static_front.py"
+ },
+ "solver/rt/rt_mpsolve.py": {
+  "nums": 5,
+  "lines": 7,
+  "found": [
+   [
+    "notes/RT_FORMULATION.md",
+    656,
+    "rt_mpsolve.py  --selftest"
+   ],
+   [
+    "notes/RT_FORMULATION.md",
+    657,
+    "rt_mpsolve.py  --selftest --inner gcr --precond lu_f64"
+   ],
+   [
+    "notes/RT_FORMULATION.md",
+    658,
+    "rt_mpsolve.py  --selftest_best"
+   ]
+  ],
+  "doc": ""
+ },
+ "hp/fold_cancel.py": {
+  "nums": 5,
+  "lines": 2,
+  "found": [],
+  "doc": "cd hp && python3 fold_cancel.py coeffs RAWDIR [--json=OUT]    the inputs: b1, b3, b5 of each series at each base"
+ },
+ "hp/lowD_gamma_extrap.py": {
+  "nums": 5,
+  "lines": 2,
+  "found": [
+   [
+    "notes/LOW_D.md",
+    163,
+    "lowD_gamma_extrap.py  <ecc>"
+   ]
+  ],
+  "doc": "python3 lowD_gamma_extrap.py ECC [--target=3.5]"
+ },
+ "solver/fit_ne.py": {
+  "nums": 5,
+  "lines": 2,
+  "found": [
+   [
+    "solver/CONTEXT.md",
+    142,
+    "fit_ne.py"
+   ]
+  ],
+  "doc": ""
+ },
+ "solver/lowD_horizon.py": {
+  "nums": 5,
+  "lines": 2,
+  "found": [
+   [
+    "notes/LOW_D.md",
+    102,
+    "lowD_horizon.py  <state>"
+   ]
+  ],
+  "doc": "python3 lowD_horizon.py STATE.npy [--Ks=60,90,120] [--D=...]"
+ },
+ "hp/near_null_eq.py": {
+  "nums": 5,
+  "lines": 1,
+  "found": [],
+  "doc": "cd hp && python3 near_null_eq.py RAWDIR STATE [--k=4] [--its=16] [--threads=2] [--tol=1e-12] [--plant=SEED]"
+ },
+ "hp/plan_split.py": {
+  "nums": 5,
+  "lines": 1,
+  "found": [],
+  "doc": "cd hp && python3 plan_split.py RAWDIR D0 [--threads=4] [--its=16] [--json=OUT] [--mutate=V]"
+ },
+ "solver/beyond_lc/sens_fit.py": {
+  "nums": 4,
+  "lines": 7,
+  "found": [],
+  "doc": "Usage: python3 sens_fit.py [--mutate=exp]   (the mutation replaces s by a planted e^{n/2} n^2 law and must be"
+ },
+ "hp/horizon_radius.py": {
+  "nums": 4,
+  "lines": 5,
+  "found": [],
+  "doc": ""
+ },
+ "solver/inner_pert/second_order_fits.py": {
+  "nums": 4,
+  "lines": 5,
+  "found": [
+   [
+    "notes/SECOND_ORDER.md",
+    765,
+    "second_order_fits.py  --planted"
+   ],
+   [
+    "notes/SECOND_ORDER.md",
+    766,
+    "second_order_fits.py  \"--fixed=10.4023,-50.06\""
+   ]
+  ],
+  "doc": "python3 second_order_fits.py --planted"
+ },
+ "hp/near_amp.py": {
+  "nums": 4,
+  "lines": 2,
+  "found": [],
+  "doc": "cd hp && python3 near_amp.py planted RAWDIR [--json=OUT]   plants of known amplitude at each base (exits 1 on a fail)"
+ },
+ "solver/ne_dd.py": {
+  "nums": 4,
+  "lines": 2,
+  "found": [],
+  "doc": ""
+ },
+ "solver/coeff_stab.py": {
+  "nums": 4,
+  "lines": 1,
+  "found": [],
+  "doc": ""
+ },
+ "solver/inner_pert/ainf_from_states.py": {
+  "nums": 3,
+  "lines": 7,
+  "found": [
+   [
+    "notes/EEG_PROFILE.md",
+    463,
+    "ainf_from_states.py  planted $F/fields/fields_D*.npz --summary=data/ainf_from_states.json"
+   ],
+   [
+    "notes/EEG_PROFILE.md",
+    464,
+    "ainf_from_states.py  planted $F/fields/fields_D*.npz --family=alt12,cpx7 --mutate=offset \\"
+   ],
+   [
+    "notes/EEG_PROFILE.md",
+    466,
+    "ainf_from_states.py  states $F/fields/fields_D*.npz --chains=$F/fields_t140_d6,$F/fields_t140_d10 \\"
+   ],
+   [
+    "notes/EEG_PROFILE.md",
+    468,
+    "ainf_from_states.py  controls $F/fields/fields_D*.npz --summary=data/ainf_from_states.json"
+   ],
+   [
+    "notes/EEG_PROFILE.md",
+    469,
+    "ainf_from_states.py  planted $F/fields/fields_D*.npz --family=alt12,cpx7 --noise=8.85e-10 \\"
+   ],
+   [
+    "notes/EEG_PROFILE.md",
+    471,
+    "ainf_from_states.py  selection"
+   ]
+  ],
+  "doc": "python3 ainf_from_states.py planted FIELDS... [--family=alt12,cpx7,alt20] [--noise=SIGMA --seeds=20]"
+ },
+ "hp/taylor_predict.py": {
+  "nums": 3,
+  "lines": 4,
+  "found": [],
+  "doc": "cd hp && python3 taylor_predict.py RAWDIR OUT.jsonl [--folder T75] [--degree 16] [--hs 0.5,1,2,3,4,5] [--threads N]"
+ },
+ "solver/inner_pert/second_order_run.py": {
+  "nums": 3,
+  "lines": 4,
+  "found": [
+   [
+    "notes/SECOND_ORDER.md",
+    761,
+    "second_order_run.py  1 --raw=$RAW"
+   ]
+  ],
+  "doc": ""
+ },
+ "solver/scan_ne.py": {
+  "nums": 3,
+  "lines": 4,
+  "found": [
+   [
+    "solver/CONTEXT.md",
+    141,
+    "scan_ne.py  out.jsonl D_from D_end h hmax [xK] [seed prefixes] [kc]"
+   ]
+  ],
+  "doc": "usage: python3 scan_ne.py out.jsonl D_from D_end h hmax [xK=0.6|0.7] [seed prefixes, comma separated] [kc=23]"
+ },
+ "solver/rt/rt_solve_mapped.py": {
+  "nums": 3,
+  "lines": 2,
+  "found": [
+   [
+    "notes/RT_FORMULATION.md",
+    437,
+    "rt_solve_mapped.py  OUT.jsonl --profile PROF.npz --grids 24x21,32x41 --mp 192"
+   ]
+  ],
+  "doc": ""
+ },
+ "hp/modecount_test_zeros.py": {
+  "nums": 3,
+  "lines": 1,
+  "found": [],
+  "doc": "python3 modecount_test_zeros.py STATE.npz --re=LO,HI --im=LO,HI [--panel=0.1] [--gl=8] [--tol=0.785]"
+ },
+ "hp/held_fit.py": {
+  "nums": 2,
+  "lines": 11,
+  "found": [],
+  "doc": "cd hp && python3 held_fit.py fit RAWDIR OUT.json [--deg=8] [--deg_hi=DEG] [--Dmin=30] [--Dmax=73.01]"
+ },
+ "solver/eeg_profile/tuned_profile.py": {
+  "nums": 2,
+  "lines": 5,
+  "found": [
+   [
+    "notes/EEG_PROFILE.md",
+    571,
+    "tuned_profile.py"
+   ],
+   [
+    "notes/EEG_PROFILE.md",
+    572,
+    "tuned_profile.py  --A 2.71918"
+   ],
+   [
+    "notes/EEG_PROFILE.md",
+    573,
+    "tuned_profile.py  --plant"
+   ],
+   [
+    "notes/EEG_PROFILE.md",
+    574,
+    "tuned_profile.py  --plant --mutate=drift"
+   ]
+  ],
+  "doc": "python3 tuned_profile.py [--A 2.72] [JSON ...]     default JSON: scan45J1250 and scan45J1500 (K = 45, omega_inf)"
+ },
+ "solver/inner_amp/planted_k19.py": {
+  "nums": 2,
+  "lines": 5,
+  "found": [
+   [
+    "notes/PLANTED_SELECTION.md",
+    1876,
+    "planted_k19.py  STAGE"
+   ]
+  ],
+  "doc": "nice -n 10 python3 planted_k19.py STAGE [--scratch DIR] [--mutate=...] [--data DIR]"
+ },
+ "solver/inner_amp/pade_second_set.py": {
+  "nums": 2,
+  "lines": 4,
+  "found": [
+   [
+    "notes/PADE_FAR_END.md",
+    1370,
+    "pade_second_set.py  --selftest"
+   ],
+   [
+    "notes/PADE_FAR_END.md",
+    1427,
+    "pade_second_set.py  report OUTDIR"
+   ]
+  ],
+  "doc": "python3 pade_second_set.py --selftest [--mutate=secmom|nest|agree]"
+ },
+ "solver/inner_amp/planted_k22.py": {
+  "nums": 2,
+  "lines": 4,
+  "found": [
+   [
+    "notes/PLANTED_SELECTION.md",
+    2978,
+    "planted_k22.py  STAGE"
+   ]
+  ],
+  "doc": "nice -n 10 python3 planted_k22.py STAGE [--scratch DIR] [--mutate=...] [--data DIR]"
+ },
+ "hp/lam_fold_fit.py": {
+  "nums": 2,
+  "lines": 3,
+  "found": [
+   [
+    "notes/MODE_COUNT.md",
+    906,
+    "lam_fold_fit.py  planted RAW --json=hp/data/lam_fold_planted.json"
+   ],
+   [
+    "notes/MODE_COUNT.md",
+    907,
+    "lam_fold_fit.py  real --json=hp/data/lam_fold.json"
+   ]
+  ],
+  "doc": "cd hp && python3 lam_fold_fit.py planted RAWDIR [--json=OUT]   the plants first (exits 1 when a verdict is not the"
+ },
+ "hp/modecount_moment.py": {
+  "nums": 2,
+  "lines": 3,
+  "found": [],
+  "doc": "python3 modecount_moment.py TAG STATE.npz [BOX ...] [--data=DIR] [--out=FILE] [--wtol=1e-6] [--mutate=nok]"
+ },
+ "hp/pole_test.py": {
+  "nums": 2,
+  "lines": 3,
+  "found": [],
+  "doc": "cd hp && python3 pole_test.py OUT.jsonl STATE.npz [STATE.npz ...] [--threads N] [--control horizon_radius.jsonl]"
+ },
+ "hp/series_forms_check.py": {
+  "nums": 2,
+  "lines": 3,
+  "found": [],
+  "doc": "python3 series_forms_check.py RAWDIR OUT.jsonl --state anm-mac/elimq_pilot/anm_pin3_D131.0559.npz [--trend T75]"
+ },
+ "solver/colloc_tests.py": {
+  "nums": 2,
+  "lines": 3,
+  "found": [],
+  "doc": "python3 colloc_tests.py OUT.jsonl TEST STATE.npz [STATE.npz ...] [--Nu 24] [--deltas 1e-6,1e-4,1e-3,1e-2]"
+ },
+ "solver/smooth_junk.py": {
+  "nums": 2,
+  "lines": 3,
+  "found": [],
+  "doc": ""
+ },
+ "solver/junk_solve.py": {
+  "nums": 2,
+  "lines": 2,
+  "found": [],
+  "doc": "python junk_solve.py D z.npy xK [kc] [workers] [h] [out.npy]"
+ },
+ "hp/newton_od_toy.py": {
+  "nums": 2,
+  "lines": 1,
+  "found": [],
+  "doc": "cd hp && python3 newton_od_toy.py [--mutate=quiet]"
+ },
+ "hp/plot_lowD.py": {
+  "nums": 2,
+  "lines": 1,
+  "found": [],
+  "doc": "cd hp && python3 plot_lowD.py [-o lowD.svg]"
+ },
+ "hp/pole_bc.py": {
+  "nums": 2,
+  "lines": 1,
+  "found": [],
+  "doc": "cd hp && python3 pole_bc.py planted [--mutate=b]"
+ },
+ "hp/step_rule_check.py": {
+  "nums": 2,
+  "lines": 1,
+  "found": [],
+  "doc": "python3 step_rule_check.py planted [--mutate none|tail10|noretry]"
+ },
+ "solver/harmony/stokes/second_zero.py": {
+  "nums": 2,
+  "lines": 1,
+  "found": [],
+  "doc": ""
+ },
+ "solver/independent_second_zero/second_zero.py": {
+  "nums": 2,
+  "lines": 1,
+  "found": [],
+  "doc": "python3 second_zero.py real --dir <raw clone>/I82-win2 [--out FILE]"
+ },
+ "solver/inner_borel/inner_zero.py": {
+  "nums": 2,
+  "lines": 1,
+  "found": [],
+  "doc": "python3 inner_zero.py A0 wf0 [J]\"\"\""
+ },
+ "solver/inner_stokes/full_M.py": {
+  "nums": 2,
+  "lines": 1,
+  "found": [],
+  "doc": ""
+ },
+ "solver/inner_amp/pade_twin_count.py": {
+  "nums": 1,
+  "lines": 5,
+  "found": [
+   [
+    "notes/PADE_FAR_END.md",
+    407,
+    "pade_twin_count.py  --selftest"
+   ]
+  ],
+  "doc": "python3 pade_twin_count.py --selftest [--mutate=moment|planted|errtail|quad]"
+ },
+ "solver/fast.py": {
+  "nums": 1,
+  "lines": 3,
+  "found": [],
+  "doc": ""
+ },
+ "solver/inner_amp/planted_k18.py": {
+  "nums": 1,
+  "lines": 3,
+  "found": [
+   [
+    "notes/PLANTED_SELECTION.md",
+    1613,
+    "planted_k18.py  STAGE"
+   ]
+  ],
+  "doc": "nice -n 10 python3 planted_k18.py STAGE [--scratch DIR] [--mutate=...] [--data DIR]"
+ },
+ "solver/inner_pert/second_order_hier.py": {
+  "nums": 1,
+  "lines": 3,
+  "found": [
+   [
+    "notes/SECOND_ORDER.md",
+    762,
+    "second_order_hier.py  5 --raw=$RAW --lam-gauge"
+   ]
+  ],
+  "doc": ""
+ },
+ "solver/lowD_spectrum.py": {
+  "nums": 1,
+  "lines": 3,
+  "found": [
+   [
+    "notes/LOW_D.md",
+    53,
+    "lowD_spectrum.py  <state> --fit=21:35 --json=lowD_spectrum.jsonl"
+   ]
+  ],
+  "doc": "python3 lowD_spectrum.py STATE [STATE ...] [--fit=KLO:KHI] [--json=out.jsonl]"
+ },
+ "hp/plot_dropoffs.py": {
+  "nums": 1,
+  "lines": 2,
+  "found": [],
+  "doc": "cd hp && python3 plot_dropoffs.py [../../choptuik-large-d-raw/T76]      (that folder is the default)"
+ },
+ "solver/scan_long5.py": {
+  "nums": 1,
+  "lines": 2,
+  "found": [],
+  "doc": ""
+ },
+ "hp/frontier_audit.py": {
+  "nums": 1,
+  "lines": 1,
+  "found": [],
+  "doc": "cd hp && python3 frontier_audit.py table RAWDIR TRACKC_REAL_JSON --out=TABLE.json"
+ },
+ "solver/consensus.py": {
+  "nums": 1,
+  "lines": 1,
+  "found": [],
+  "doc": ""
+ },
+ "solver/inner_stokes/continue_M.py": {
+  "nums": 1,
+  "lines": 1,
+  "found": [],
+  "doc": ""
+ },
+ "solver/plot_spectrum.py": {
+  "nums": 1,
+  "lines": 1,
+  "found": [],
+  "doc": "python3 plot_spectrum.py [-o spectrum.svg]"
+ },
+ "solver/independent_eeg_eq16/check.py": {
+  "nums": 0,
+  "lines": 23,
+  "found": [],
+  "doc": ""
+ },
+ "solver/inner_pert/nnlo_vs_solution.py": {
+  "nums": 0,
+  "lines": 13,
+  "found": [
+   [
+    "notes/SECOND_ORDER.md",
+    777,
+    "nnlo_vs_solution.py  planted RAW/I126-mac/fields/fields_D*.npz"
+   ],
+   [
+    "notes/SECOND_ORDER.md",
+    778,
+    "nnlo_vs_solution.py  compare RAW/I126-mac/fields/fields_D*.npz \\"
+   ],
+   [
+    "notes/SECOND_ORDER.md",
+    780,
+    "nnlo_vs_solution.py  compare RAW/I126-mac/fields/fields_D*.npz --mutate=pi3x1.01"
+   ],
+   [
+    "notes/SECOND_ORDER.md",
+    781,
+    "nnlo_vs_solution.py  compare RAW/I126-mac/fields/fields_D*.npz --mutate=pi3x1.2"
+   ],
+   [
+    "notes/SECOND_ORDER.md",
+    782,
+    "nnlo_vs_solution.py  figs RAW/I126-mac/fields/fields_D*.npz"
+   ]
+  ],
+  "doc": "python3 nnlo_vs_solution.py extract OUT_DIR STATE.npz ...       # fields of each state -> OUT_DIR/fields_D*.npz"
+ },
+ "solver/rt/rt_model.py": {
+  "nums": 0,
+  "lines": 7,
+  "found": [],
+  "doc": ""
+ },
+ "hp/kantorovich_log.py": {
+  "nums": 0,
+  "lines": 6,
+  "found": [
+   [
+    "notes/CORRECTOR_BASIN.md",
+    152,
+    "kantorovich_log.py  selftest"
+   ],
+   [
+    "notes/CORRECTOR_BASIN.md",
+    153,
+    "kantorovich_log.py  selftest --mutate F"
+   ],
+   [
+    "notes/CORRECTOR_BASIN.md",
+    154,
+    "kantorovich_log.py  selftest --mutate nofloor"
+   ],
+   [
+    "notes/CORRECTOR_BASIN.md",
+    155,
+    "kantorovich_log.py  analyse data/corrector_attempts.csv --train I603-win2 --held I461-win2-crawlJ,I603-win2-new --h_star 0.31"
+   ]
+  ],
+  "doc": "python3 kantorovich_log.py selftest [--mutate F] [--log OUT]"
+ },
+ "solver/rt/rt_cost_fit.py": {
+  "nums": 0,
+  "lines": 6,
+  "found": [
+   [
+    "notes/RT_FORMULATION.md",
+    963,
+    "rt_cost_fit.py  --planted"
+   ],
+   [
+    "notes/RT_FORMULATION.md",
+    964,
+    "rt_cost_fit.py  RAW/I145-mac/cont/cont_32x101.jsonl RAW/I145-mac/fol/fol_32x121.jsonl \\"
+   ]
+  ],
+  "doc": ""
+ },
+ "solver/beyond_lc/series_radius.py": {
+  "nums": 0,
+  "lines": 4,
+  "found": [],
+  "doc": "upper half of the computed orders (a root test). Usage: python3 series_radius.py [--mutate]"
+ },
+ "solver/inner_amp/pade_twin_peak.py": {
+  "nums": 0,
+  "lines": 4,
+  "found": [],
+  "doc": "python3 pade_twin_peak.py --selftest [--mutate=radius|noproj|dual]"
+ },
+ "solver/inner_amp/planted_k20.py": {
+  "nums": 0,
+  "lines": 4,
+  "found": [
+   [
+    "notes/PLANTED_SELECTION.md",
+    2308,
+    "planted_k20.py  STAGE"
+   ]
+  ],
+  "doc": "nice -n 10 python3 planted_k20.py STAGE [--scratch DIR] [--mutate=...] [--data DIR]"
+ },
+ "solver/inner_amp/planted_k21.py": {
+  "nums": 0,
+  "lines": 4,
+  "found": [
+   [
+    "notes/PLANTED_SELECTION.md",
+    2620,
+    "planted_k21.py  STAGE"
+   ]
+  ],
+  "doc": "nice -n 10 python3 planted_k21.py STAGE [--scratch DIR] [--mutate=...] [--data DIR]"
+ },
+ "solver/inner_pert/nnlo_closed_form.py": {
+  "nums": 0,
+  "lines": 4,
+  "found": [
+   [
+    "notes/SECOND_ORDER.md",
+    402,
+    "nnlo_closed_form.py  planted ../../../choptuik-large-d-raw/I126-mac/fields/fields_D*.npz"
+   ],
+   [
+    "notes/SECOND_ORDER.md",
+    403,
+    "nnlo_closed_form.py  compare ../../../choptuik-large-d-raw/I126-mac/fields/fields_D*.npz \\"
+   ],
+   [
+    "notes/SECOND_ORDER.md",
+    405,
+    "nnlo_closed_form.py  controls ../../../choptuik-large-d-raw/I126-mac/fields/fields_D*.npz \\"
+   ]
+  ],
+  "doc": "python3 nnlo_closed_form.py compare FIELDS... [--json=F] [--figs=figs.json] [--mutate=k1x0|k2x-1|k1x<s>|k2x<s>]"
+ },
+ "solver/rt/rt_summary.py": {
+  "nums": 0,
+  "lines": 4,
+  "found": [
+   [
+    "notes/RT_FORMULATION.md",
+    439,
+    "rt_summary.py  RAW/I91-mac"
+   ]
+  ],
+  "doc": ""
+ },
+ "hp/err_scatter.py": {
+  "nums": 0,
+  "lines": 3,
+  "found": [],
+  "doc": "cd hp && python3 err_scatter.py planted [--seeds=200] [--mutate=deg2|sign|dround]"
+ },
+ "hp/profile_newton.py": {
+  "nums": 0,
+  "lines": 3,
+  "found": [
+   [
+    "notes/MIXED_PRECISION.md",
+    295,
+    "profile_newton.py  --mixed --solve"
+   ]
+  ],
+  "doc": "cd hp && python3 profile_newton.py [state.npz ...] [--threads=2] [--json=out.json] [--mixed] [--solve] [--variants=..] [--step_variants=..]"
+ },
+ "solver/beyond_lc/toy_table.py": {
+  "nums": 0,
+  "lines": 3,
+  "found": [
+   [
+    "notes/BEYOND_LIGHT_CONE.md",
+    328,
+    "toy_table.py"
+   ]
+  ],
+  "doc": "Usage: python3 toy_table.py [--selftest]   (--selftest feeds a planted e^{0.5 n} n^2 kappa and a planted n^3 kappa"
+ },
+ "solver/eeg_profile/finiteD_ratios.py": {
+  "nums": 0,
+  "lines": 3,
+  "found": [
+   [
+    "notes/EEG_PROFILE.md",
+    575,
+    "finiteD_ratios.py"
+   ]
+  ],
+  "doc": "python3 finiteD_ratios.py [--csv OUT.csv]"
+ },
+ "solver/factored_s/interior_s.py": {
+  "nums": 0,
+  "lines": 3,
+  "found": [
+   [
+    "notes/FACTORED_FORM_S.md",
+    314,
+    "interior_s.py  --planted"
+   ],
+   [
+    "notes/FACTORED_FORM_S.md",
+    325,
+    "interior_s.py  STATE.npz --K 300 --out D.json"
+   ]
+  ],
+  "doc": ""
+ },
+ "hp/i1107/negn_march.py": {
+  "nums": 0,
+  "lines": 2,
+  "found": [],
+  "doc": "python3 negn_march.py pos  OUT --state STATE.npz --M 16 --kc 220 --ks 160 --xm 0.46875 --jP 7 --e_stop 0.008"
+ },
+ "hp/lowD_series.py": {
+  "nums": 0,
+  "lines": 2,
+  "found": [
+   [
+    "notes/LOW_D.md",
+    107,
+    "lowD_series.py  <state>"
+   ]
+  ],
+  "doc": "python3 lowD_series.py STATE.npz [--kc=200] [--ks=300] [--xc=0.005,0.01,0.02] [--uh=0.2,0.3,0.4] [--threads=2]"
+ },
+ "hp/stall_summary.py": {
+  "nums": 0,
+  "lines": 2,
+  "found": [],
+  "doc": "cd hp && python3 stall_summary.py ../../choptuik-large-d-raw/T76"
+ },
+ "solver/inner_amp/planted_estimators.py": {
+  "nums": 0,
+  "lines": 2,
+  "found": [],
+  "doc": "python3 planted_estimators.py DIR [K]      prints the estimates for one scan directory"
+ },
+ "solver/inner_amp/planted_k14.py": {
+  "nums": 0,
+  "lines": 2,
+  "found": [
+   [
+    "notes/PLANTED_SELECTION.md",
+    591,
+    "planted_k14.py  STAGE"
+   ]
+  ],
+  "doc": "nice -n 10 python3 planted_k14.py STAGE [--scratch DIR] [--mutate=...]"
+ },
+ "solver/inner_amp/planted_k15.py": {
+  "nums": 0,
+  "lines": 2,
+  "found": [
+   [
+    "notes/PLANTED_SELECTION.md",
+    938,
+    "planted_k15.py  STAGE"
+   ]
+  ],
+  "doc": "nice -n 10 python3 planted_k15.py STAGE [--scratch DIR] [--mutate=...]"
+ },
+ "solver/inner_amp/planted_k17.py": {
+  "nums": 0,
+  "lines": 2,
+  "found": [
+   [
+    "notes/PLANTED_SELECTION.md",
+    1356,
+    "planted_k17.py  STAGE"
+   ]
+  ],
+  "doc": "nice -n 10 python3 planted_k17.py STAGE [--scratch DIR] [--mutate=...] [--data DIR]"
+ },
+ "solver/plot_selection.py": {
+  "nums": 0,
+  "lines": 2,
+  "found": [],
+  "doc": "python3 plot_selection.py [-o selection.svg] [--frame T]   # animated (SMIL, 42 s loop); --frame: one still"
+ },
+ "solver/proof/review/rv_jump_xi1.py": {
+  "nums": 0,
+  "lines": 2,
+  "found": [
+   [
+    "proof/A_review.md",
+    465,
+    "rv_jump_xi1.py"
+   ]
+  ],
+  "doc": "python3 rv_jump_xi1.py"
+ },
+ "hp/form_s_lastnode.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": "python3 form_s_lastnode.py ratio OUTDIR --D 2828.4271247461903 --states_s S1,S2,S3 --xl 0.700,0.703,0.705,0.70677,0.709"
+ },
+ "hp/hopf_amp_mode.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": "python3 hopf_amp_mode.py RAWDIR OUT.jsonl [--threads 2] [--lo -1.2] [--hi 0.5] [--step 0.025] [--fine]"
+ },
+ "hp/horizon_toy_nl/calib.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": ""
+ },
+ "hp/i1107/negn_cont.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": "python3 negn_cont.py planted bratu|pole [--criteria bratu|pole] [--path arc|fix] [--out OUT.jsonl]"
+ },
+ "hp/lam_frontier.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": "cd hp && python3 lam_frontier.py jet RAWDIR [--out=F]       test J for lam_g: chain_nsr's jets continued to the states"
+ },
+ "hp/plot_collocation_idea.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": "cd hp && python3 plot_collocation_idea.py [-o collocation_idea.svg]"
+ },
+ "hp/plot_stall_kappa.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": "cd hp && python3 plot_stall_kappa.py ../../choptuik-large-d-raw/T76"
+ },
+ "solver/basics/free_field.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": "Usage: python3 free_field.py [--omega=3.73] [--x=0.70710678] [--mutate=A]"
+ },
+ "solver/dd_solver.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": ""
+ },
+ "solver/deriv_diag.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": ""
+ },
+ "solver/formula_fit.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": ""
+ },
+ "solver/independent_second_zero/fit_arc.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": "python3 fit_arc.py <dir with I82-win2's sigF_w1.09/1.10/1.11_K45_J1500_p1280.json> [--out arc_fit.json]"
+ },
+ "solver/inner_amp/planted_k16.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [
+   [
+    "notes/PLANTED_SELECTION.md",
+    1123,
+    "planted_k16.py  STAGE"
+   ]
+  ],
+  "doc": "nice -n 10 python3 planted_k16.py STAGE [--scratch DIR] [--mutate=...]"
+ },
+ "solver/inner_amp/planted_plants.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": ""
+ },
+ "solver/inner_amp/planted_post.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": "nice -n 10 python3 planted_post.py [--scratch DIR]"
+ },
+ "solver/lit_gaps_dss/mc_states.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": ""
+ },
+ "solver/matter/dss_ell.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": ""
+ },
+ "solver/plot_convergence.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": ""
+ },
+ "solver/plot_gamma.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": "python3 plot_gamma.py [-o gamma.svg]"
+ },
+ "solver/scan_long4.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": ""
+ },
+ "solver/spec_c.py": {
+  "nums": 0,
+  "lines": 1,
+  "found": [],
+  "doc": ""
+ },
+ "hp/compare_interp.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 compare_interp.py SCAN.jsonl [...]"
+ },
+ "hp/delta_range.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "cd hp && python3 delta_range.py RAW STATE.npz [STATE.npz ...] [--threads=3] [--ds=12:36:2] [--out=CSV]"
+ },
+ "hp/form_s_fine.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 form_s_fine.py jump OUTDIR --D 2828 --states_s S1,S2,S3 [--deg 2 --mob 8 --x_end 0.95 --c 4 --ks 150]"
+ },
+ "hp/harmonics_darboux.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 harmonics_darboux.py OUT.csv STATE.npz [STATE.npz ...]     # each state's highest released harmonic is K"
+ },
+ "hp/i1087/held_control.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "hp/i1087/sv.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "hp/i1107/negn_solve.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 negn_solve.py state STATE.npz --M 16 ...     # map an hp form A state (zh, zl, meta) and solve at its D"
+ },
+ "hp/jump_test.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "cd hp && python3 jump_test.py [--fit=36,45] [--targets=47.0082,50.0075,55.0351,60.0020] [--deg=4,6]"
+ },
+ "hp/proto/taylor_proto.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "hp/trackb2/g0_diag.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "dump:   python3 g0_diag.py dump STATE.npz [...] --out DIR [--K 200] [--P 1536]"
+ },
+ "hp/trackb2/g0_sing.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 g0_sing.py STATE.npz [STATE.npz ...] [--K 200] [--P 1536] [--out DIR] [--mutate=plant|pole]"
+ },
+ "solver/harmony/dss_explosions/shape_limit.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/harmony/implosion/shoot_pilot.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/inner_amp/sigma1_fit.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/inner_amp/stokes_amp2.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 stokes_amp2.py wf K J        (wf = omega / omega_inf)"
+ },
+ "solver/inner_pert/ell_lam.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 ell_lam.py ident          ELL = 0 against the base commit's first_order_jet.py (S and dS at the l = 0 M = 1"
+ },
+ "solver/inner_pert/g_fits.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 g_fits.py\"\"\""
+ },
+ "solver/inner_stokes/nested_ell.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 nested_ell.py ident                   demixed_ell at l = 0 against inner_np.residual_demixed (bit for bit)"
+ },
+ "solver/matter/complex_css.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 complex_css.py root D LAM [--R=0.85,0.6]                  secant root of det M from LAM, at each radius"
+ },
+ "solver/matter/complex_imag.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 complex_imag.py check STATE.npz                     background reconstruction, series, lambda = 0 mode"
+ },
+ "solver/matter/complex_imag_dd.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 complex_imag_dd.py check STATE.npz [--dd=N] [--tol=1e-20] [--K=32] [--out=F]"
+ },
+ "solver/matter/complex_osc_fit.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/matter/css_gamma.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 css_gamma.py BG.jsonl OUT.jsonl [LAMBDA_AT_FIRST_D]"
+ },
+ "solver/matter/css_inf_jump.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 css_inf_jump.py derive                     the ODEs from the PDE and the exact modes (sympy)"
+ },
+ "solver/matter/css_lateral.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 css_lateral.py D KAPPA OMEGA F0 [R]        Newton on the jump, started at (OMEGA, F0)"
+ },
+ "solver/matter/css_model.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/matter/css_pert.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 css_pert.py D KAPPA OMEGA F0 LAM_RE [LAM_IM] [RFRAC]     root of det M(lambda) from the given start"
+ },
+ "solver/matter/ell1_roots.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 ell1_roots.py RAWDIR --commit=HASH [--out=matter/ell1_roots.csv] [--best=matter/ell1_best.csv]"
+ },
+ "solver/matter/ell_fit.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "usage: python ell_fit.py [tag=l1_kc23r] [Dmin_list=6,8,10] [maxdeg=5]\"\"\""
+ },
+ "solver/matter/ell_guess.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "usage: python ell_guess.py n l slices.npz [pass]   (pass = run: do the evolutions and save slices; fit: transform)"
+ },
+ "solver/matter/ell_march.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "usage: python ell_march.py tag l kc seed.npy D_seed D_end \"targets\" [--dinit 0.05] [--dmax 1] [--dmin 0.002]"
+ },
+ "solver/matter/ell_refine.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "usage: python ell_refine.py src kc_src tag kc l \"D1,D2,...\" lam0 [--kappa 0.5] [--rk 1] [--no-gamma] [--tol 1e-11]"
+ },
+ "solver/matter/ell_scan.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "usage: python ell_scan.py out_tag l kc seed.npy D_seed \"D1,D2,...\" [--Ks 16] [--u0 0.01] [--rk 1] [--N N]"
+ },
+ "solver/matter/plot_sigma_delta.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/matter/sigdss_band.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/matter/sigdss_diff.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/matter/sigdss_fit.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "usage: python sigdss_fit.py FILE.jsonl [FILE2.jsonl ...] --eps EPS [--kc KC] [--Dmin a,b,..] [--mmax 5] [--key lam]"
+ },
+ "solver/matter/sigdss_run.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/matter/sigdss_solver.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/matter/sigma_css.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 sigma_css.py flat        # eta = 0, D = 4..7 against Bizon-Chmaj-Tabor 2000 / Biernat-Bizon-Maliborski 2017"
+ },
+ "solver/matter/sigma_fold.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 sigma_fold.py NAME ETA D0 q0 c00 U10 lam0 [h] [steps] [dir]"
+ },
+ "solver/matter/sigma_inner.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 sigma_inner.py check"
+ },
+ "solver/newton_tsvd.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/proof/check_la_sites.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 check_la_sites.py              exit 0 if no site is left, 1 with the sites listed"
+ },
+ "solver/proof/detla_audit.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 detla_audit.py [--log=PREFIX] [--perturb=NAME:N] [--drop=NAME] -- script.py args..."
+ },
+ "solver/proof/la_dd_bits.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": "python3 la_dd_bits.py"
+ },
+ "solver/scratch/convert_xk.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/convert_xk_cs.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/diag_lm.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/fit_g.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/fit_large_D.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/gamma_worker.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/growth_mode.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/jac_acc.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/node_test.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/noise30.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/plot_delta2.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/plot_delta_matplotlib_old.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/polish.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/pred_test.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/residual_wiggle.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/scan_D4.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/scan_long.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/scan_long2.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/scan_long3.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/sd_artifact.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/sdelta_exact.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/selection.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/selection2.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/series_fit.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/series_fit2.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/series_sing.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/sing_track.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/test_c3.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/test_c8.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ },
+ "solver/scratch/test_long.py": {
+  "nums": 0,
+  "lines": 0,
+  "found": [],
+  "doc": ""
+ }
+}

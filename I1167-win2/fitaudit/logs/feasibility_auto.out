@@ -1,0 +1,17 @@
+|sigma_k/sigma_k+1|, k = 3..11: [4.17  4.951 5.591 6.158 6.723 7.31  7.911 8.514 9.11 ]
+linear fit: ratio = 0.6041 k + 2.487  (increments [0.782 0.639 0.568 0.565 0.587 0.602 0.603 0.596])
+terms |sigma_k| x0^k at x0 = 7.396: [  1.    6.7  22.7  52.   92.2 137.7 182.2 218.8 240.8 243.6 227.7 197.8
+ 160.6]
+  model: terms fall below 0.01 at k ~ 28 (K = 2k + 1 ~ 57)
+  model: terms fall below 1e-06 at k ~ 37 (K = 2k + 1 ~ 75)
+  model: terms fall below 1e-10 at k ~ 44 (K = 2k + 1 ~ 89)
+
+M = 5 outer Jacobian (Re/Im rows; columns A, w/w_inf):
+[[ 3493.5  1968.7]
+ [-2169.7  6394.7]]
+singular values 6814, 3906 (condition 1.74); |d2 r_1/dw2| ~ 133232
+  box radius 0.001 in (A, w/w_inf): enclosure error of r_1 must be below ~3.91 (curvature term 0.13)
+  box radius 0.0001 in (A, w/w_inf): enclosure error of r_1 must be below ~0.391 (curvature term 0.0013)
+  box radius 1e-06 in (A, w/w_inf): enclosure error of r_1 must be below ~0.00391 (curvature term 1.3e-07)
+  for comparison: double-precision floor of r_1 with --schur at M = 5 is ~8e-7; the M = 3 -> 5 change of the
+  zero is 0.0164 in w/w_inf, i.e. a truncation effect of ~60 in r_1; M = 5 -> 7 is expected ~20x smaller.

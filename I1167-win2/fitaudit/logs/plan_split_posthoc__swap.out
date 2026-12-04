@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "C:\Users\nathan\AppData\Local\Temp\claude\523dfab21076911b\1a0c5d8e-d913-46b1-bc96-29cee8f668ec\scratchpad\fitaudit\work\solver\proof\fit_audit.py", line 209, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\nathan\AppData\Local\Temp\claude\523dfab21076911b\1a0c5d8e-d913-46b1-bc96-29cee8f668ec\scratchpad\fitaudit\work\solver\proof\fit_audit.py", line 201, in main
+    runpy.run_path(script, run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "plan_split.py", line 250, in <module>
+    sys.exit(posthoc(pos[0]))
+             ~~~~~~~^^^^^^^^
+  File "plan_split.py", line 206, in posthoc
+    zk = load_series(os.path.join(raw, "I685-dh370/repro/jet_pin3_D%s.npz" % D0))[0]
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "plan_split.py", line 52, in load_series
+    d = np.load(path)
+  File "C:\Users\nathan\Source\venv-i1167fa\Lib\site-packages\numpy\lib\_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:/choptuik-large-d-raw\\I685-dh370/repro/jet_pin3_D252.2497.npz'

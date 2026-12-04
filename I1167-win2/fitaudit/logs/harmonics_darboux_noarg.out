@@ -1,0 +1,24 @@
+planted: a 1.42882 (truth 1.4288095), beta 0.499757 (truth 0.5)
+  k 15: law 1.07e-6, geometric 0.0658
+  k 17: law 3.15e-6, geometric 0.114
+  k 19: law 6.29e-6, geometric 0.165
+  k 21: law 1.05e-5, geometric 0.218
+  k 23: law 1.56e-5, geometric 0.27
+planted: PASS
+Traceback (most recent call last):
+  File "C:\Users\nathan\AppData\Local\Temp\claude\523dfab21076911b\1a0c5d8e-d913-46b1-bc96-29cee8f668ec\scratchpad\fitaudit\work\solver\proof\fit_audit.py", line 209, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\nathan\AppData\Local\Temp\claude\523dfab21076911b\1a0c5d8e-d913-46b1-bc96-29cee8f668ec\scratchpad\fitaudit\work\solver\proof\fit_audit.py", line 201, in main
+    runpy.run_path(script, run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "harmonics_darboux.py", line 108, in <module>
+    main()
+    ~~~~^^
+  File "harmonics_darboux.py", line 79, in main
+    out, states = sys.argv[1], sys.argv[2:]
+                  ~~~~~~~~^^^
+IndexError: list index out of range

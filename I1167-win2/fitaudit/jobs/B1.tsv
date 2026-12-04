@@ -1,0 +1,30 @@
+final_range	10	solver/data	../final_fit.py --range
+final_plant	15	solver/data	../final_fit.py --plant
+formula_refit	10	solver/data	../formula_all.py --refit
+first_order_fits	10	solver/inner_pert	first_order_fits.py
+entire_omega_planted	10	solver/proof	entire_cert_omega.py planted
+entire_omega_real	15	solver/proof	entire_cert_omega.py real
+b5_lip	10	solver/proof	b5_numeric.py lip
+b5_residual	10	solver/proof	b5_numeric.py residual
+b5_sizes	10	solver/proof	b5_numeric.py sizes
+sing_planted_clean	10	hp	singularity_type.py planted --clean
+sing_planted	10	hp	singularity_type.py planted
+jet_planted	15	hp	jet_singularity.py planted
+p2c_boot_identities	10	solver/proof/review_p2c	p2c_b8_boot.py --check=identities
+p2c_boot_instances	10	solver/proof/review_p2c	p2c_b8_boot.py --check=instances --L0=73.89
+p2b_lc_cells	20	solver/proof/review_p2b	p2b_lc.py --mode=cells
+p2c_theta0_planted	10	solver/proof/review_p2c	p2c_theta0.py --planted
+hier_nb_selftest	15	solver/inner_stokes	hier_nb.py selftest
+crawl_selftest	10	hp	crawl_probe.py selftest
+stall_selftest	10	hp	stall_margin.py --selftest
+lowered_lu_planted	10	hp	lowered_lu.py planted
+l2_c2_checks	15	solver/inner_pert	l2_c2.py --checks
+l2_c2_review_selftest	15	solver/inner_pert	l2_c2_review_num.py selftest
+pade_geometry_selftest	10	solver/inner_amp	pade_geometry.py selftest
+check_numbers	25	.	check_numbers.py
+track_c_planted	10	hp	track_c.py planted --out=planted_track_c.txt
+track_c_real	10	hp	track_c.py real
+nested_M3	15	solver/inner_stokes	nested.py 2.7264758856 1.0156030949
+hier_M3	15	solver/inner_stokes	hier.py 3 2.7264758856 1.0156030949
+first_order_hier_1	15	solver/inner_pert	first_order_hier.py 1
+first_order_hier_3	15	solver/inner_pert	first_order_hier.py 3

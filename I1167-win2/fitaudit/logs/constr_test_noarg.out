@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Users\nathan\AppData\Local\Temp\claude\523dfab21076911b\1a0c5d8e-d913-46b1-bc96-29cee8f668ec\scratchpad\fitaudit\work\solver\proof\fit_audit.py", line 209, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\nathan\AppData\Local\Temp\claude\523dfab21076911b\1a0c5d8e-d913-46b1-bc96-29cee8f668ec\scratchpad\fitaudit\work\solver\proof\fit_audit.py", line 201, in main
+    runpy.run_path(script, run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "constr_test.py", line 4, in <module>
+    print(f"{len(D)} points D = {D.min():.2f}..{D.max():.2f}")
+                                 ~~~~~^^
+  File "C:\Users\nathan\Source\venv-i1167fa\Lib\site-packages\numpy\_core\_methods.py", line 45, in _amin
+    return umr_minimum(a, axis, None, out, keepdims, initial, where)
+ValueError: zero-size array to reduction operation minimum which has no identity

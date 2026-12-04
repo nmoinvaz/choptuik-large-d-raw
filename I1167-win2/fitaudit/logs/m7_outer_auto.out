@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "C:\Users\nathan\AppData\Local\Temp\claude\523dfab21076911b\1a0c5d8e-d913-46b1-bc96-29cee8f668ec\scratchpad\fitaudit\work\solver\proof\fit_audit.py", line 209, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\nathan\AppData\Local\Temp\claude\523dfab21076911b\1a0c5d8e-d913-46b1-bc96-29cee8f668ec\scratchpad\fitaudit\work\solver\proof\fit_audit.py", line 201, in main
+    runpy.run_path(script, run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "m7_outer.py", line 112, in <module>
+    local(sys.argv[2:])
+    ~~~~~^^^^^^^^^^^^^^
+  File "m7_outer.py", line 42, in local
+    cen = [point(f, True) for f in args[:k]]
+           ~~~~~^^^^^^^^^
+  File "m7_outer.py", line 28, in point
+    txt = open(fn).read()
+          ~~~~^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'logs/hier_nb_M7_local_xi014_zero.log'

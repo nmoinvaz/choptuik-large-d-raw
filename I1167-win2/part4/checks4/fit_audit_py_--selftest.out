@@ -1,0 +1,8 @@
+ok   a caller's rcond is passed on, so a deliberate rank cut returns numpy's [1, 0], and the call is not audited
+ok   without an rcond the call is numpy's own default (the same solution as numpy's, whichever numpy), and it is audited
+ok   a planted Vandermonde fit 40 x 22 (cond 4e+16) shows a float64 error of 1e+00
+ok   and a Vandermonde fit 40 x 4 (cond 2e+02) shows 2e-15
+ok   np.polyfit with its default rcond is audited (a Vandermonde fit of degree 21, float64 error 2e-01)
+ok   np.polyfit with an rcond of the caller's is not audited
+ok   a shape the double-double comparison does not take (b of two dimensions, fewer rows than columns) is reported as not audited, and the result is numpy's
+SELFTEST PASS

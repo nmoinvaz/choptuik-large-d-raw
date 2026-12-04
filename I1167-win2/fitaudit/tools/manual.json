@@ -1,0 +1,86 @@
+{
+ "css_fit.py": {
+  "verdict": "BAD",
+  "basis": "swap",
+  "digits": "3 (matter/CSS.md:347-348, the section 7 table)",
+  "moves": "the two parenthesized K = 7 entries: (1.70e-5) -> 4.48e-6 at D >= 24, (8.27e-6) -> 1.50e-6 at D >= 30; the quoted range 0.8-1.7e-5 would read 0.15-1.7e-5. K <= 6 entries and css_fit_k1.json's summary lines do not move"
+ },
+ "near_amp.py": {
+  "verdict": "BAD",
+  "basis": "swap (posthoc)",
+  "digits": "2 (notes/LARGE_D_WALL.md:887)",
+  "moves": "the upper ends of the plant fit's a2 range 1.1e4 -> 3.1e4 and a3 range 7.6e9 -> 8.2e10 (eps 1e-5); the residual range 1.3e-5 -> 8.7e-6. The quoted fold D* 259.903301-259.903306 and |D*(lam_g)-D*(Delta)| <= 8.3e-7 do not move; the planted recoveries (worst 14%) move at the 3rd digit"
+ },
+ "pade_twin_peak.py": {
+  "verdict": "BAD",
+  "basis": "swap (selftest)",
+  "digits": "2 (notes/PADE_FAR_END.md:858: 6.8e-10, 2.0e-8, 1.9e-4)",
+  "moves": "selftest margins: this run prints 3.3e-10 and 2.3e-8 where the note has 6.8e-10 and 2.0e-8, and dd moves 2.3e-8 to 2.4e-8 and P_lo's 9th digit; the criteria (1e-6) are not close. The real stage is refused by its frozen rule (exit 1)"
+ },
+ "formula_all.py": {
+  "verdict": "BAD (disclosed)",
+  "basis": "swap (--refit)",
+  "digits": "README:282 says the refit depends on the BLAS library",
+  "moves": "the refit's coefficients move at the 3rd digit (4.0366e+01 -> 4.0327e+01) and its distance from the stored formula 4.3e-9 -> 5.0e-8 at D 61; the quoted figures (9.8e-9, 1.8e-7, 3.4e-7) are the mpmath --exact run's"
+ },
+ "final_fit.py": {
+  "verdict": "OK",
+  "basis": "swap",
+  "digits": "6 (README:364: 1.64395 +- 0.00008)",
+  "moves": "c0 moves by 3e-9 (1.643881894 -> 1.643881897); the bound (1.7e-4) is not reached, the measured max-norm error of the coefficient vector is 8.8e-6"
+ },
+ "check_numbers.py": {
+  "verdict": "OK",
+  "basis": "swap",
+  "digits": "each check at its quoted unit",
+  "moves": "default and --full under dd: output identical, 2450 of 2450 pass; its 31 fit calls are final_fit.py:90 (24), check_numbers.py:659 (3) and hopf_amp_mode.py (4)"
+ },
+ "series_factory.py": {
+  "verdict": "OK",
+  "basis": "swap",
+  "digits": "no fit result quoted (solver/notes.md names the script)",
+  "moves": "c0 1.631687 -> 1.631686 against its printed +- 1e-4"
+ },
+ "coeff_stab.py": {
+  "verdict": "OK",
+  "basis": "swap",
+  "digits": "no fit result quoted (solver/notes.md names the script)",
+  "moves": "c3..c5 move at the 7th digit (-11549.1963 -> -11549.2013)"
+ },
+ "lam_fold_fit.py": {
+  "verdict": "OK",
+  "basis": "swap (real, 361 s each)",
+  "digits": "2 (notes/MODE_COUNT.md:854-856: r values and D*)",
+  "moves": "the quoted r(S), r(W), r(C), r(C_even) and D* do not move; the unquoted C_even/C of the post hoc rows moves 2.0e3 -> 1.9e3 and 3.7e3 -> 3.6e3; the verdicts 'both' and 'neither' are the same"
+ },
+ "plot_gamma.py": {
+  "verdict": "OK",
+  "basis": "measured, direct",
+  "digits": "none quoted (a figure)",
+  "moves": "the coefficient vector differs by 100% (cond 1.4e15), the fitted curve over the data by 1.8e-8; the extrapolation to 1/n = 0.25 would differ by 1.4e2, the figure ends well inside"
+ },
+ "p2c_theta0.py": {
+  "verdict": "OK",
+  "basis": "swap + measured",
+  "digits": "7 (certified theta0 = 1.000105e-12)",
+  "moves": "cond 5.4e21 (the Perron weights), measured error 2.1e-16, printed numbers move at the 16th digit; the bound is useless there"
+ },
+ "kantorovich_log.py": {
+  "verdict": "OK",
+  "basis": "swap (selftest and analyse)",
+  "digits": "notes/CORRECTOR_BASIN.md quotes the analyse output",
+  "moves": "analyse: 10995 calls, median cond 1.9, p99 2.6e4, one singular call (cond 2.7e302); output identical under dd"
+ },
+ "continue_M.py": {
+  "verdict": "OK",
+  "basis": "swap",
+  "digits": "one line of notes/INNER_STOKES.md",
+  "moves": "cond 5.1e18 at continue_M.py:53; printed numbers unchanged under dd"
+ },
+ "fit_ne.py": {
+  "verdict": "OK",
+  "basis": "swap",
+  "digits": "5 (L = 1.6351)",
+  "moves": "L unchanged; only the residual rms (4e-16 vs 2e-16) at the noise floor changes"
+ }
+}

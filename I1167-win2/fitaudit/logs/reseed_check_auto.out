@@ -1,0 +1,24 @@
+The basin and jump tests of the re-seed (notes/RESEED.md 3.3, 3.4).
+
+    python3 reseed_check.py basin STATE.npz OUT.jsonl --family A|B|P --arm plain|reseed|elim [--seeds 1,2,3]
+        [--pred_base BASE.npz --pred_h H] (family P)
+        [--deltas 1e-12,1e-11,...,1e-2] [--threads 2] [--mutate none|skip] [--qd_it 12]
+    python3 reseed_check.py summary OUT.jsonl ...
+    python3 reseed_check.py rungs RAWDIR BASE.npz OUT.jsonl [--h 5]   (the cached jump series of BASE; amendment 9)
+    python3 reseed_check.py floorflip RAWDIR BASE.npz OUT.jsonl [--h 0] [--trials 20]   (amendment 9)
+    python3 reseed_check.py firststep STATE.npz OUT.jsonl [--deltas 1e-12,1e-14] [--groups centre,nodes,data,Delta,all]
+    python3 reseed_check.py jump RAWDIR STATE.npz OUT.jsonl [--hs 2,5,10] [--arms reseed,elim,plain] [--threads 2]
+
+basin: the truth (a converged chain state) perturbed by delta along a random direction per seed (family A: the centre
+data and every node state, each entry by delta r S, r uniform in +-[0.5, 1], S the max |z| of its field block; family
+B: also the horizon data, and Delta by the factor 1 + delta r; family P: along the jump test's prediction error, the
+cached series of --pred_base summed at --pred_h minus the truth, max norm 1, one direction), then the chain's corrector (hpkernel.driver.newton_qd on
+pinning.PinnedQ, tol 1e-28, 12 steps, 8 halvings, acceptance "dz"), after the re-seed (hp/reseed.py) in the arm
+reseed. Per seed delta rises until the first failure. A run converged back to the truth when newton_qd converged,
+max |z - z_truth| <= 1e-20 and |Delta - Delta_truth| <= 1e-24. One record per run in OUT.jsonl.
+
+jump: from STATE (the chain's latest), the chain's quad-double series (anm_run.py coefficients_q, N 24, the held
+harmonics on the T75 trend as anm_run.py --trend T75 holds them) summed at D + h, re-seeded (arm reseed) or not
+(plain), corrected at D + h; Delta against the chain's state at that D when the chain has one, else against the
+formula.
+

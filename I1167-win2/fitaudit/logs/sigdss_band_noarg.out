@@ -1,0 +1,30 @@
+How well does a sigdss state fix Delta? The width of Delta at the residual floor (#859).
+
+    python3 solver/matter/sigdss_band.py width STATE --D D --eps EPS [--kc 15] [--json OUT] [--mutate dcol]
+    python3 solver/matter/sigdss_band.py walk STATE --D D --eps EPS [--kc 15] [--maxjac 100] [--dtol 1e-9]
+        [--settle 3] [--out OUT.npy] [--json OUT]
+    python3 solver/matter/sigdss_band.py profile STATE --D D --eps EPS --deltas D1,D2,... [--kc 15] [--maxjac 30]
+        [--settle 3] [--json OUT] [--mutate dfree]
+
+STATE is a sigdss solution (.npy), or NPZ@D for the entry of a sigdss_run.py continuation file (v, Z) at that D.
+
+width: at STATE, sigdss's complex-step Jacobian J (sigdss_solver.jacobian, with the RK steps frozen from STATE as
+sigdss_run.py does) and |F| (2-norm). g = |e_Delta^T J^-1|, the largest move of Delta per unit residual, by the SVD
+(sqrt(sum_i V[Delta, i]^2 / s_i^2)) and by a solve with J^T. W = g |F| is how far Delta can move at the state's own
+residual. Printed beside it: the three smallest singular values with their vectors' Delta part, and Newton's Delta
+step -(J^-1 F)_Delta. Check (exit 1): the two g agree to 1e-6 relative. Control: --mutate dcol scales J's Delta column
+by 1e-6, which raises g by 1e6 where the Delta column is not near-null; the coordinator's acceptance reads it.
+
+walk: Levenberg-Marquardt (sigdss_solver.lm, the steps frozen once from STATE, no stall stop), one Jacobian at a time,
+until Delta moves less than --dtol in each of --settle (3) Jacobians in a row (settled), a Jacobian does not lower |F|
+(stalled), or --maxjac Jacobians. Per Jacobian: |F|, Delta, its change.
+
+profile: the least |F| at fixed Delta (#907). For each Delta of --deltas in the order given, Delta is set and held,
+and Levenberg-Marquardt runs on the other unknowns only (J without its Delta column; the steps frozen once from STATE,
+as in walk), from the previous point's minimizer (the first from STATE). It stops when |F| falls by less than 1% in
+each of --settle Jacobians in a row, when a Jacobian does not lower |F|, or at --maxjac. A solution of the system
+shows as a dip of the least |F| to the residual floor; two solutions as two dips. Per point: the least |F|, the
+Jacobians used, and the three smallest singular values of J without its Delta column. Check (exit 1): every point
+ends with Delta exactly at its target. Control: --mutate dfree keeps the Delta column, so Delta moves and the check
+fails.
+

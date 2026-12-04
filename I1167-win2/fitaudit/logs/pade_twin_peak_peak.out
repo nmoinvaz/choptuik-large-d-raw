@@ -1,0 +1,37 @@
+The smallest chord twin by peak density (issue #672).
+
+#669 (pade_twin_size.py size; notes/PADE_FAR_END.md 8) minimised the chord twin's coefficient norm subject to chi <= 1,
+and that measure failed its calibration: chord2's smallest twin by norm peaks higher than chord2. Here the size is the
+peak density on #548's grid, P(c) = max_j |phi(s_j)|, phi(s) = (1-s)^ex sum_{m<M} c_m T_m(2s-1), s_j = j/200, j < 200,
+for the chord twin of pade_twin_size.py (M = 40 terms, exact Beta moments, the planted zero factor).
+
+Problem. With A the n x M matrix of the twin's columns and b the target, rows weighted by 1/err_k (#670's errors,
+F = 1), and Phi the J x M matrix of phi on the grid,
+    P* = min_c max_j |(Phi c)_j|  subject to  |(A c - b)_k| <= 1 for every k < n,
+a second-order cone program (each |.| of a complex number is a cone in R^3).
+
+Coordinates. A = U S V (mpmath svd_c, full V). w = V c. For i < n with s_i >= 1 the unknown is y_i = s_i (w - w0)_i, for
+i < n with s_i < 1 and for the null directions i >= n it is (w - w0)_i, with w0 = (U^H b)_i / s_i the least-norm
+interpolant. In these unknowns x the residual is U D x (D_i = 1 or s_i) and the density a + G x with bounded entries,
+so the cone program is solved in double precision (numpy) by a log-barrier Newton method (Boyd and Vandenberghe 2004,
+Convex Optimization, Cambridge University Press, ch. 11), with the radius 1 - 1e-9.
+
+Bracket. P_hi is the peak of an explicit twin c = V^H (w0 + E x), rebuilt at 150 digits, whose chi is recomputed from c
+(at 150 digits, and at 250 with the 250-digit basis). P_lo is a dual bound (ibid. ch. 5): for any lambda in C^J with
+||lambda||_1 = 1 and Phi^H lambda = A^H mu, every feasible c has max_j |(Phi c)_j| >= Re(lambda^H Phi c) =
+Re(mu^H (b + r)) >= Re(mu^H b) - ||mu||_1. lambda comes from the barrier's central path, lambda_j ~ (Phi c)_j / (tau^2 -
+|(Phi c)_j|^2), projected at 150 digits onto the complement of Phi V^H_i for the null directions and the directions with
+s_i < thr, so that mu = U (v / s) exists, v = V Phi^H lambda; P_lo is the largest bound over thr in THRESH and over the
+last three centred stages. The smallest twin lies in [P_lo, P_hi].
+
+Context. The grid of 200 points leaves room between its points: the minimiser can bulge between s = 0 and 0.005, and
+its polynomial factor can grow near s = 1, where (1-s)^ex hides it. So the same minimisation is repeated on s = j/1000,
+and each twin's peak is also given on s = j/2000. Neither is judged.
+
+    python3 pade_twin_peak.py --selftest [--mutate=radius|noproj|dual]
+    python3 pade_twin_peak.py peak OUTDIR [--mutate=scale] [--allow_unraw]
+    python3 pade_twin_peak.py peak_real OUTDIR [--allow_unraw]        (reads OUTDIR/peak_plants.json)
+
+Exit 1 when a frozen control fails, or when a frozen rule forbids the real stage. Numerical evidence, not a bound on
+the real series.
+

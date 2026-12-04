@@ -1,0 +1,43 @@
+1. ratio law sigma_k/sigma_{k+1} = (k + beta)/kappa_*  (entire, order 1, type |kappa_*| in x)
+   w/w_inf 0.99: increments k = 7..11: 0.4201-0.3937j 0.4559-0.3859j 0.4679-0.3891j 0.4660-0.3891j 0.4594-0.3835j
+      fit k = 6..11: kappa_* = 1.2711+1.0806j (|kappa_*| 1.6684, arg 0.7046), beta = 4.100-1.564j
+   w/w_inf 1.0: increments k = 7..11: 0.4135-0.3888j 0.4544-0.3805j 0.4691-0.3860j 0.4676-0.3882j 0.4605-0.3838j
+      fit k = 6..11: kappa_* = 1.2793+1.0805j (|kappa_*| 1.6746, arg 0.7013), beta = 4.160-1.599j
+   w/w_inf 1.01: increments k = 7..11: 0.4059-0.3836j 0.4526-0.3745j 0.4704-0.3823j 0.4695-0.3870j 0.4618-0.3841j
+      fit k = 6..11: kappa_* = 1.2887+1.0804j (|kappa_*| 1.6817, arg 0.6977), beta = 4.226-1.640j
+2. Prony: a_k = k! sigma_k = sum_i c_i kappa_i^k (w = w_inf); exponents spread along an arc
+   m 3: rel. resid 0.00083; kappa_i = (0.7396 + 0.3143j), (0.8047 + 0.6697j), (1.039 + 0.947j)
+   m 4: rel. resid 1.2e-5; kappa_i = (0.7539 + 0.2207j), (0.7913 + 0.4906j), (0.9095 + 0.7553j), (1.128 + 0.972j)
+   m 5: rel. resid 3.1e-8; kappa_i = (0.7507 + 0.1613j), (0.7916 + 0.3737j), (0.8646 + 0.6096j), (1.0 + 0.8102j), (1.206 + 0.9953j)
+3. resummed zero: G_K = e^{-kbar x} S_1 truncated at x^K (kbar minimising the last two terms at x0)
+   (the plain Taylor truncation, kbar = 0, gives A0 = 1.99, 2.15, ..., 2.53 for K = 6..12: useless)
+   K 9: kbar (0.94374 + 0.50279j), last terms 8.1e-03; A0(w_inf) = 2.714936-0.002837i; real zero at w/w_inf = 0.99767
+   K 10: kbar (1.0169 + 0.46379j), last terms 2.9e-03; A0(w_inf) = 2.722354+0.000540i; real zero at w/w_inf = 1.00035
+   K 11: kbar (0.95098 + 0.50656j), last terms 1.0e-03; A0(w_inf) = 2.719857-0.000188i; real zero at w/w_inf = 0.99987
+   K 12: kbar (0.8931 + 0.55005j), last terms 3.6e-04; A0(w_inf) = 2.719429-0.000167i; real zero at w/w_inf = 0.99988
+4. zeros of G_12 at w_inf with |x| < 16: (7.3953 - 0.00090895j), (11.363 + 1.0578j), (11.402 + 5.2538j), (13.34 - 2.8658j), (-13.643 - 3.8624j), (-14.263 + 1.1743j), (-11.809 - 9.2168j), (10.374 + 11.394j)
+   (the second zero moves with K: 10.09, 10.90, 11.36 for K = 10, 11, 12 - not converged)
+   terms |g_k| x0^k: 1.0e+00 1.1e+00 8.3e-01 7.6e-01 4.0e-01 2.3e-01 1.2e-01 3.8e-02 2.4e-02 3.1e-03 3.4e-03 1.4e-15 3.6e-04
+5. certificate margins
+   Rouche disc |x - x0| = 0.001: min |G_K| on the circle 5.72e-5 -> the tail (and coefficient errors) must be below this on the circle
+   Rouche disc |x - x0| = 0.01: min |G_K| on the circle 0.00057 -> the tail (and coefficient errors) must be below this on the circle
+   Rouche disc |x - x0| = 0.1: min |G_K| on the circle 0.00555 -> the tail (and coefficient errors) must be below this on the circle
+   2D Jacobian of (Re G, Im G) in (A, w/w_inf): [[-0.2903, 0.3733], [-0.1117, -0.3313]], singular values 0.527, 0.262
+   box radius 0.01: total enclosure error of G must be below ~2.6e-03
+   box radius 0.001: total enclosure error of G must be below ~2.6e-04
+   box radius 0.0001: total enclosure error of G must be below ~2.6e-05
+6. type bound calibrated on the computed orders (a hypothesis, not a bound), and its tail at x0
+   S_1 form, |sigma_k| Gamma(k + 4.16) / 1.6746^k for k = 4..12: 27.3 26.9 26.3 25.9 25.7 25.5 25.3 25.2 25.0; C = max = 27.3
+   its prediction for the next orders, |sigma_k| <= C a^k / Gamma(k + b): k 13: 6.78e-10, k 14: 6.62e-11
+   the tail sum_(k>K) C a^k x0^k / Gamma(k + b) at x0, for the truncation orders K:
+      K 12: 400.0
+   G form with kbar (0.8931 + 0.5501j): r = max |t - kbar| over the arc = 0.656 (at t = (1.279 + 1.081j)); |g_k| k! / r^k for k = 4..12: 0.02 0.01 0.01 0.00 0.00 0.00 0.00 0.00 0.00; C_G = max = 0.02
+   sharpened, |g_k| Gamma(k + 4.16) / r^k for k = 4..12: 5.0 4.8 4.8 3.1 4.6 1.5 4.4 0.0 4.3; C_G' = max = 5.0
+   the G tail beyond K = 12 at x0: 3.45e-03 with r^k/k!, 1.75e-04 sharpened; the sharpened tail against the Rouche minimum of |G_12| on the circles:
+      rho 0.001: min |G_K| 5.72e-05, tail / min = 3.05  (the tail alone does not fit)
+      rho 0.01: min |G_K| 5.70e-04, tail / min = 0.31  (the tail alone fits)
+      rho 0.1: min |G_K| 5.55e-03, tail / min = 0.03  (the tail alone fits)
+   at the nodes, each on its own series: |sigma_12| / (bound calibrated on k <= 11), and the k <= 12 calibration's ratio at k = 12
+      wf 0.99: k <= 11 (a 1.6718, b 4.13, C 25.8): 0.924; k <= 12 (a 1.6684, b 4.10, C 24.5): 0.920
+      wf 1.0: k <= 11 (a 1.6809, b 4.21, C 29.7): 0.920; k <= 12 (a 1.6746, b 4.16, C 27.3): 0.916
+      wf 1.01: k <= 11 (a 1.6913, b 4.30, C 34.8): 0.915; k <= 12 (a 1.6817, b 4.23, C 30.8): 0.911

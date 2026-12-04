@@ -1,0 +1,52 @@
+m7_outer_auto	5	solver/inner_stokes	m7_outer.py  --local logs/hier_nb_M7_local_xi014_zero.log logs/hier_nb_M7_local_xi014_zero_repeat.log -- logs/hier_nb_M7_local_xi014_dA.log logs/hier_nb_M7_local_xi014_dw.log
+step_spread_auto	5	hp	step_spread.py --selftest
+lowD_dd_auto	5	hp	lowD_dd.py  hp/data/lowD_dd_local.jsonl --start hp/data/lowD_states/lowDv_D3.7000_M80.npz --nodes
+layer_tau_auto	5	solver/supercrit	layer_tau.py  --planted --bare-start
+formal_check_auto	5	solver/supercrit	formal_check.py  logs/expand_K1_free.pkl tau
+lowD_formula_auto	5	hp	lowD_formula.py  ../ecc
+lowD_gamma_auto	5	hp	lowD_gamma.py --selftest
+layer_auto	5	solver/supercrit	layer.py
+momentum_check_auto	5	solver/supercrit	momentum_check.py  logs/expand_K2_zero_fconst.pkl tauf
+css_bvp_auto	5	solver/supercrit	css_bvp.py  1.5 1.0
+feasibility_auto	5	solver/proof	feasibility.py
+rt_trunc_fit_auto	5	solver/rt	rt_trunc_fit.py  --planted
+reseed_check_auto	5	hp	reseed_check.py  summary
+first_order_run_auto	5	solver/inner_pert	first_order_run.py  3
+plot_delta_auto	5	solver	plot_delta.py  -o ../delta.svg
+static_front_auto	5	solver/supercrit	static_front.py
+rt_mpsolve_auto	5	solver/rt	rt_mpsolve.py  --selftest
+fit_ne_auto	5	solver	fit_ne.py
+horizon_radius_auto	5	hp	horizon_radius.py selftest
+second_order_fits_auto	5	solver/inner_pert	second_order_fits.py  --planted
+ainf_from_states_auto	5	solver/inner_pert	ainf_from_states.py  selection
+modecount_test_zeros_auto	5	hp	modecount_test_zeros.py --selftest
+tuned_profile_auto	5	solver/eeg_profile	tuned_profile.py
+pade_second_set_auto	5	solver/inner_amp	pade_second_set.py  --selftest
+lam_fold_fit_auto	5	hp	lam_fold_fit.py  real --json=hp/data/lam_fold.json
+pade_twin_count_auto	5	solver/inner_amp	pade_twin_count.py  --selftest
+lowD_spectrum_auto	5	solver	lowD_spectrum.py --selftest
+kantorovich_log_auto	5	hp	kantorovich_log.py  selftest
+rt_cost_fit_auto	5	solver/rt	rt_cost_fit.py  --planted
+pade_twin_peak_auto	5	solver/inner_amp	pade_twin_peak.py --selftest
+nnlo_closed_form_auto	5	solver/inner_pert	nnlo_closed_form.py  planted ../../../choptuik-large-d-raw/I126-mac/fields/fields_D*.npz
+profile_newton_auto	5	hp	profile_newton.py  --mixed --solve
+toy_table_auto	5	solver/beyond_lc	toy_table.py
+finiteD_ratios_auto	5	solver/eeg_profile	finiteD_ratios.py
+interior_s_auto	5	solver/factored_s	interior_s.py  --planted
+stall_summary_auto	5	hp	stall_summary.py ../../choptuik-large-d-raw/T76
+rv_jump_xi1_auto	5	solver/proof/review	rv_jump_xi1.py
+plot_stall_kappa_auto	5	hp	plot_stall_kappa.py ../../choptuik-large-d-raw/T76
+delta_range_auto	5	hp	delta_range.py --selftest
+stokes_amp2_auto	5	solver/inner_amp	stokes_amp2.py wf K J        (wf = omega / omega_inf)
+g_fits_auto	5	solver/inner_pert	g_fits.py"""
+nested_ell_auto	5	solver/inner_stokes	nested_ell.py ident                   demixed_ell at l = 0 against inner_np.residual_demixed (bit for bit)
+complex_css_auto	5	solver/matter	complex_css.py selftest
+complex_imag_auto	5	solver/matter	complex_imag.py selftest
+complex_imag_dd_auto	5	solver/matter	complex_imag_dd.py selftest
+ell1_roots_auto	5	solver/matter	ell1_roots.py selftest
+sigma_css_auto	5	solver/matter	sigma_css.py flat
+sigma_inner_auto	5	solver/matter	sigma_inner.py check
+check_la_sites_auto	5	solver/proof	check_la_sites.py              exit 0 if no site is left, 1 with the sites listed
+detla_audit_auto	5	solver/proof	detla_audit.py selftest
+la_dd_bits_auto	5	solver/proof	la_dd_bits.py
+anm_resolve73_u	15	hp	anm_run.py D:/choptuik-large-d-raw C:/Users/nathan/AppData/Local/Temp/claude/523dfab21076911b/1a0c5d8e-d913-46b1-bc96-29cee8f668ec/scratchpad/fitaudit/scratch_out/resolve73 --state T81/conv_pin5_D73.0000_D73.000000.npz --kfreeze 13 --N 24 --corrector od --tol_od 1e-60 --qd_it 12 --threads 2 --steps 0 --save_base 1 --exact_recip 0 --allow_unraw

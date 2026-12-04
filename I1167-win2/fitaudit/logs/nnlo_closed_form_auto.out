@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "C:\Users\nathan\AppData\Local\Temp\claude\523dfab21076911b\1a0c5d8e-d913-46b1-bc96-29cee8f668ec\scratchpad\fitaudit\work\solver\proof\fit_audit.py", line 209, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\nathan\AppData\Local\Temp\claude\523dfab21076911b\1a0c5d8e-d913-46b1-bc96-29cee8f668ec\scratchpad\fitaudit\work\solver\proof\fit_audit.py", line 201, in main
+    runpy.run_path(script, run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "nnlo_closed_form.py", line 511, in <module>
+    sys.exit(cmd_planted(rest))
+             ~~~~~~~~~~~^^^^^^
+  File "nnlo_closed_form.py", line 457, in cmd_planted
+    recs = planted_records(sorted([NV.load_fields(f) for f in files], key=lambda r: r["D"]), F, scale)
+                                   ~~~~~~~~~~~~~~^^^
+  File "C:\Users\nathan\AppData\Local\Temp\claude\523dfab21076911b\1a0c5d8e-d913-46b1-bc96-29cee8f668ec\scratchpad\fitaudit\work\solver\inner_pert\nnlo_vs_solution.py", line 170, in load_fields
+    z = np.load(path)
+  File "C:\Users\nathan\Source\venv-i1167fa\Lib\site-packages\numpy\lib\_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../../../choptuik-large-d-raw/I126-mac/fields/fields_D*.npz'

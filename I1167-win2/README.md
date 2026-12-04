@@ -40,3 +40,5 @@ Part 4 (la.py's double-double path on multidouble 6.7.0, PR https://github.com/n
   is mpmath's entrywise 1-norm of the matrix, not the induced one that la.cond1 and the selftest use).
 - `part4/subset-dd/`: the CI subset with the new step `ci_la_dd` on win2 (venv-md670: multidouble 6.7.0 at 6c4ca488, built here in 156 s).
 - `part4/tools/`: the scripts.
+
+fit_audit sweep of the other 241 fit scripts (t5's order of 4 Dec 2026, #1167): `fitaudit/` (README first).

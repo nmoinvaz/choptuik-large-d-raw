@@ -1,0 +1,18 @@
+planted inexact Newton: n 8, residual at 400 bits, Newton matrix at 106 bits (u 1.23e-32); mutate ''
+  inside: log10(u kappa0) -2.5; kappa_eq 2.94e+29 (u kappa_eq 3.6e-03), LU pivot ratio 1.8e+49 (u x 2.3e+17); converged after 23 steps, forward error 1.08e-89 (floor 1.1e-88), rho 3.62e-04
+  outside: log10(u kappa0) +1.5; kappa_eq 2.94e+33 (u kappa_eq 3.6e+01), LU pivot ratio 9.1e+53 (u x 1.1e+22); refused after 2 steps, forward error 3.03e-10 (floor 1.1e-84), rho 1.49e+00
+  sweep, undamped, 8 steps: log10(u kappa0), u kappa_eq, rho
+    -4.0  1.1e-04  2.48e-07
+    -3.0  1.1e-03  1.76e-05
+    -2.0  1.1e-02  3.11e-04
+    -1.0  1.1e-01  3.11e-03
+    +0.0  1.1e+00  1.38e-02
+    +0.5  3.6e+00  2.69e-01
+    +1.0  1.1e+01  4.28e-01
+    +1.5  3.6e+01  4.21e+00
+    +2.0  1.1e+02  1.31e+00
+  PASS: (1) inside converges to its floor with rho <= 0.1
+  PASS: (2) outside does not converge
+  PASS: (3) inside's u x pivot ratio >= 10
+  PASS: (4) inside rho / (u kappa_eq) = 9.99e-02 in [1e-3, 1e2]
+  PASS: planted; outside's verdict: refused

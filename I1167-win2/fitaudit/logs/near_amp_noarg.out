@@ -1,0 +1,31 @@
+The amplitude of #782's near singularities in lam_g's and Delta's real series, against the fold's (#821): does #820's
+bound, |D*(lam_g) - D*(Delta)| < 1e-6 when that amplitude is at most 0.01, apply?
+
+    cd hp && python3 near_amp.py planted RAWDIR [--json=OUT]   plants of known amplitude at each base (exits 1 on a fail)
+    cd hp && python3 near_amp.py real RAWDIR --planted=P.json [--json=OUT]   the real series at the usable bases
+    cd hp && python3 near_amp.py posthoc RAWDIR [--json=OUT]   post hoc: a common fold offset in plants, and D* free
+
+RAWDIR is a clone of the raw-data repository (I603-win2/chain_nsr, as hp/fold_cancel.py reads it); the bases are
+#818's 26 (hp/data/lam_singularity.json).
+
+The fit, at each base, s = 259.9033 - D0, orders k = 4..24 by least squares, each order weighted by 1/|c_k|:
+    c_k = sum_{j = 1, 3, 5} b_j s^(j/2) binom(j/2, k) (-1)^k s^-k                (the fold, as fold_cancel.coeffs)
+          + A2 binom(1/2, k) (-1)^k s2^-k + 2 Re[A3 binom(1/2, k) (-1)^k s3^-k]   (#782's near singularities)
+with s2 = 260.17 - D0, s3 = 259.47 + 1.17i - D0, and A3 complex: eight real parameters. The amplitudes are read as
+#820's plant defines them, against the fold's: a2 = |A2|/(b1 sqrt(s)) and a3 = |A3|/(b1 sqrt(s)).
+
+planted (fixed before the real series were fitted by this script): at each base, each series built from
+fold_cancel's median b (hp/data/fold_cancel_coeffs.json), the near singularities at a = 0, 0.003, 0.01, 0.03 and 0.3
+of the fold's amplitude (A2 = A3 = a b1 sqrt(s), #820's plant), a regular part (lam_g: lam_singularity.regular, 10.4's
+reference fit and #815's entire term; Delta: the same divided by r = 0.020646, so that its size against the fold is
+lam_g's), and relative noise 1e-12. A base is usable when every a > 0 is recovered to 30% (a2 and a3 within 0.3 a of a)
+in both series. planted passes when 4 or more bases are usable; exit 1 otherwise. a = 0 is reported, the fit's floor.
+
+real: a2 and a3 of both series at the usable bases. #820's conditional bound applies when every one of them is at
+most 0.01; otherwise it does not apply. Reported beside it: a2 at every base where a2 alone is recovered.
+
+The lowest order (#821, plants only, before the real fit): with the regular part in the plant, orders 4-24 (the issue's
+text) recover no base, since the near terms absorb the regular part's low orders (a = 0 reads a2 up to 0.2 and a3 0.5
+to 2.8; without the regular part every plant is exact). --kmin=K starts the fit at order K: K = 8 and 10 give 0 and 1
+usable bases, K = 12 gives 8 (259.4928 to 259.6462) and K = 14 gives 7. The registered fit is K = 12.
+

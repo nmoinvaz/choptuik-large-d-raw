@@ -1,0 +1,15 @@
+ok   the program runs under the logger
+ok   two runs agree: no source
+ok   the perturbed run changes the output (the check can fail)
+ok   a planted difference in one QR is found as the only source
+ok   a planted difference in one inverse is found as the only source
+ok   a run with the qr stand-in works and is reproducible
+ok   the stand-in's QR is a different function from numpy's (it is a source against the plain run)
+ok   an unknown stand-in is refused
+ok   --wrap logs the wrapped function, two runs agree
+ok   flint balls are hashed by value: arb('0.1') and arb('0.2') give different input hashes
+ok   --trace logs the repository calls inside the chosen call, innermost first
+ok   a dropped wrapper is reported unwrapped by the monitoring
+ok   the full run reports no unwrapped linalg site
+ok   ndarray methods are found by the monitoring only
+SELFTEST PASS

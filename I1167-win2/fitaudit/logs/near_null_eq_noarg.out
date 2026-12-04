@@ -1,0 +1,54 @@
+The weakest directions of the chain's Newton system with its rows and columns equilibrated, at a stored state (#502).
+
+    cd hp && python3 near_null_eq.py RAWDIR STATE [--k=4] [--its=16] [--threads=2] [--tol=1e-12] [--plant=SEED]
+        [--cr_sets]   (with --plant and --cr_floor: compare the floored fit's weights for J and J S, #613)
+        [--refine=3] [--jv=1] [--cr_floor=0] [--json=OUT] [--mutate=rows_only|sigma]
+
+The pinned system is factored once in octo-double exactly as near_null.py does it (the same make_solver call and plan,
+Solver.newton_o, the LU kept), and J is the exact octo-double Jacobian (Solver.jacobian_o), whose f64 leading part
+gives the norms. Diagonal row and column scalings D_r, D_c make J_eq = D_r J D_c, whose singular values come from
+near_null.subspace on (J_eq^T J_eq)^-1, with the solves J_eq^-1 b = D_c^-1 J^-1 D_r^-1 b and J_eq^-T b = D_r^-1 J^-T
+D_c^-1 b through the octo-double LU (Solver.olu_solve). Printed for each scaling, as near_null prints them: sigma_1..k,
+their convergence (the change over the last two iterations), the top (block, harmonic) components and the Delta share
+of v_i (the scaled unknowns) and of D_c v_i (the direction in z), and the ranges of D_r and D_c.
+
+Three scalings. "Ruiz" is Ruiz's iteration [1] from J: every row and column divided by the square root of its
+max-norm until all are within --tol of 1. Its fixed point is not unique. (1, a; b, 1) with a, b < 1 is equilibrated,
+and so is (1, ta; b/t, 1) for b <= t <= 1/a, so the matrix it reaches depends on where it starts, and a column scaling
+of J moves its sigma, at any tolerance (the spread of its scalings under the planted scaling below is printed at three
+tolerances). "Curtis-Reid" is Curtis and Reid's scaling [2]: rho, gamma minimize the sum over J's nonzeros of
+(log|J_ij| - rho_i - gamma_j)^2, D_r = e^-rho, D_c = e^-gamma, from the normal equations (dense, minimum-norm least
+squares). The problem is linear in the logs and its solution is unique up to D_r t, D_c / t on a connected pattern,
+so D_r J D_c does not depend on the scales of J's rows and columns. "Curtis-Reid + Ruiz", the result, is Ruiz's
+iteration started from the Curtis-Reid scaling: its start does not depend on those scales, so neither does its fixed
+point, and every row and column of J_eq has max-norm 1 to --tol. The 2-norm (doubly stochastic) scaling is unique
+too, but on these Jacobians, whose entries span 1e-43 to 1e37, Ruiz's 2-norm iteration converges only like 1/k and
+Newton's method for it has a Hessian singular in f64 (#502), so it is not used.
+
+--cr_floor=F (default 0, the scaling as before): Curtis-Reid's fit weights each entry by its margin below F times the
+smaller of its row's and its column's max-norm in the equilibrated matrix, clipped to [1e-8, 1] (curtis_reid). At F = 0
+the fit's equal weight on every nonzero log|J_ij| lets entries 40 orders below their row steer the scales: at #489's
+0.8 start, dropping the 168 entries below 1e-40 of their row max moves D_c by 2 orders (#504, hp/eq_test.py
+sensitivity). A floor of 1e-12 leaves only entries that matter to the scale (#580), and the weights do not depend on
+the scales of J's rows and columns (#613).
+
+Check (exit 1 on failure), --plant=SEED: a planted column scaling. J S with S_j = 10^u_j, u_j uniform in [-20, 20]
+(numpy default_rng(SEED)), is scaled from |J_0| S by the same three methods, and its sigma come from the same
+subspace iteration (the same start) with the solves (J S)^-1 b = S^-1 J^-1 b and (J S)^-T b = J^-T S^-1 b. The
+result's sigma_1..k of J S must equal those of J to 1e-3 relative. The other two scalings' are printed beside them and
+are not part of the check. At D 242.36 the result's agree to 1e-14 at both layouts, and Ruiz's from J differ by 0.97
+to 1.0. Control: --mutate=rows_only scales the rows only (rho alone in Curtis-Reid, rows alone in Ruiz), for J and for
+J S, and the check must fail. It does, and the rows-only J S is so ill-scaled that its solves leave the f64 range,
+so the iteration prints its sigma as 0. Curtis-Reid alone shows the leak in range, 8.3e-60 for J and 2.2e-76 for J S
+at 0.3-0.7.
+
+Check (exit 1 on failure), --jv=1: ||J_eq v_1|| / sigma_1 within 1e-2 of 1 for the result, as near_null.py checks it.
+v_1 is refined by --refine steps of inverse iteration through the LU with the scalings applied at 140 digits (mpmath),
+and J_eq v_1 is D_r times the eight-part Jacobian times D_c v_1, summed at 140 digits. Control: --mutate=sigma reports
+sigma_1 1.05 times too large to the comparison, and the check must fail.
+
+[1] D. Ruiz, "A scaling algorithm to equilibrate both rows and columns norms in matrices", Rutherford Appleton
+    Laboratory report RAL-TR-2001-034, 2001.
+[2] A. R. Curtis and J. K. Reid, "On the automatic scaling of matrices for Gaussian elimination", J. Inst. Maths
+    Applics 10 (1972) 118-124.
+

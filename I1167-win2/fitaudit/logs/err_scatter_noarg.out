@@ -1,0 +1,36 @@
+Scatter of the quad-double and continuation double-double rows of Delta about smooth fits, the checks for what
+could cause it, and the file the err rules read (#1106, notes/ERR_SCATTER.md; the bars there were fixed before the
+first run of this script).
+
+    cd hp && python3 err_scatter.py planted [--seeds=200] [--mutate=deg2|sign|dround]
+    cd hp && python3 err_scatter.py table [--out=data/err_scatter.csv]
+    cd hp && python3 err_scatter.py up6 [--mutate=sign|err]
+    cd hp && python3 err_scatter.py causes RAW [--mutate=err|dround|M|F|tail|pin|kt]
+    cd hp && python3 err_scatter.py premise [--mutate=decimal|old]
+
+Estimator: rows by D, fitted by a polynomial of degree p in e = 1/(D - 2) (Chebyshev basis over the rows' e, least
+squares by normal equations in arb at 256 bits), at the f64 value of D, which is what the solver was given.
+sigma(p) = sqrt(sum r^2 / (n - p - 1)). The headline is sigma(p*) at the smallest even p >= 6 with sigma(p)/sigma(p+2)
+and sigma(p+2)/sigma(p+4) both below 1.15 (a plateau); no plateau, no value. It is the rows' scatter, an estimate of
+their noise about a smooth curve (anything the polynomial cannot follow counts in it), not a bound.
+
+planted   E1-E4 on synthetic rows at the real D (truth 1.6439 + 0.9 e / (1 + 18 e), noise N(0, s0)), no real data.
+table     the scatter of every sample with a plateau (the qd rows, each continuation dd run alone, up6 with its
+          dDelta_est added) written to data/err_scatter.csv, which hp/err_rules.py reads.
+up6       U1-U4: up6's scatter without and with its own Newton correction dDelta_est, its offset from up7, and the new
+          dd err rule against the rows' departures.
+causes    R1-R7: candidate causes of the qd rows' scatter against stored data (RAW is a clone of the raw-data
+          repository, read only).
+
+premise   P1-P4, written after the first real-data runs (notes/ERR_SCATTER.md, "After the first run"): the 3e-17 of the
+          issue is the rms difference between each stored part's decimal text and the f64 it names (a part read with
+          mp.mpf(text) instead of mp.mpf(float(text))); a planted exact curve reproduces it, and the rows' real scatter
+          read as f64 is 4.8e-24. P4 checks the proposed dd rule on up6 against a reference curve fitted to the rows
+          corrected by +dDelta_est.
+
+Each check prints PASS or FAIL; the exit code is 1 if any fails. --mutate changes one input so that a check must
+fail: deg2 fits degree 2 (E1), sign flips the correction's sign (E3, U1), dround swaps the abscissas (E4, R2), err
+puts the stated err at 3e-17 (R1) or applies the old dd rule (U3), M puts a 1e-15 row in the stored M differences
+(R3), F a record's F of 1e-20 (R4), tail a tail of 1e-34 (R5), pin an offset of 1e-16 on the pin 7 rows (R6), kt a
+1e-15 move of a kt variant (R7).
+

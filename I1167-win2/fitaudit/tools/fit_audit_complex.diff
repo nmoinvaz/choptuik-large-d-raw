@@ -1,0 +1,32 @@
+49a50,63
+> def embed(a, b):
+>     """a, b real as float64 arrays; complex ones (the audit of the repository takes their real parts) as the real system [[Re, -Im], [Im, Re]]
+>     [x_re; x_im] = [b_re; b_im], whose solution is the complex one and whose conditioning is the complex matrix's (up to a factor 2)"""
+>     a, b = np.asarray(a), np.asarray(b)
+>     if not (np.iscomplexobj(a) or np.iscomplexobj(b)):
+>         return np.asarray(a, dtype=float), np.asarray(b, dtype=float), False
+>     a, b = a.astype(complex), b.astype(complex)
+>     return np.block([[a.real, -a.imag], [a.imag, a.real]]), np.concatenate([b.real, b.imag], axis=0), True
+> 
+> 
+> def unembed(x, n):
+>     return x[:n] + 1j * x[n:2 * n] if x.ndim == 1 else x[:n] + 1j * x[n:2 * n]
+> 
+> 
+54c68,69
+<     a2, b2 = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+---
+>     a2, b2, cx = embed(a, b)
+>     n_cols = np.asarray(a).shape[1] if np.ndim(a) == 2 else 0
+62c77
+<             note("lstsq", a2.shape, f.cond, rel(out[0], f.x), caller())
+---
+>             note("lstsq" + ("c" if cx else ""), np.asarray(a).shape, f.cond, rel(out[0], unembed(f.x, n_cols) if cx else f.x), caller())
+82c97
+<     a2, b2 = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+---
+>     a2, b2, cx = embed(a, b)
+85c100
+<         note("solve", a2.shape, la.cond1(a2), rel(out, x), caller())
+---
+>         note("solve" + ("c" if cx else ""), np.asarray(a).shape, la.cond1(a2), rel(out, unembed(x, np.asarray(a).shape[0]) if cx else x), caller())

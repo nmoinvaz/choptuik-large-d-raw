@@ -1,0 +1,11 @@
+profile_newton_auto	5	hp	profile_newton.py  --mixed --solve
+nested_ell_auto	5	solver/inner_stokes	nested_ell.py ident                   demixed_ell at l = 0 against inner_np.residual_demixed (bit for bit)
+complex_css_auto	5	solver/matter	complex_css.py selftest
+complex_imag_auto	5	solver/matter	complex_imag.py selftest
+complex_imag_dd_auto	5	solver/matter	complex_imag_dd.py selftest
+ell1_roots_auto	5	solver/matter	ell1_roots.py selftest
+sigma_css_auto	5	solver/matter	sigma_css.py flat
+sigma_inner_auto	5	solver/matter	sigma_inner.py check
+check_la_sites_auto	5	solver/proof	check_la_sites.py              exit 0 if no site is left, 1 with the sites listed
+detla_audit_auto	5	solver/proof	detla_audit.py selftest
+la_dd_bits_auto	5	solver/proof	la_dd_bits.py

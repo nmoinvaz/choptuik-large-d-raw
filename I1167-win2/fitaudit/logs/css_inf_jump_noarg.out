@@ -1,0 +1,36 @@
+Growth rates of the D = infinity CSS solution (kappa = 0) as zeros of the perturbation's Stokes jump (#771).
+
+A second implementation, written without reading css_inner_pert.py or css_inner_pert_eqs.py. Everything below is
+derived here from the inner PDE of matter/CSS.md section 8 (kappa = 0, the free complex scalar):
+
+    c F_s = d_t(F_t / c),    c c_s = 2 F_t Fbar_t .
+
+Background: F = T^{i w} f(xi), Fbar = T^{-i w} ft(xi), c = b(xi), with T = -t, xi = sqrt(2 s) / T (CSS.md's ansatz).
+Perturbation: F += eps T^{i w - lam} u(xi), Fbar += eps T^{-i w - lam} v(xi), c += eps T^{-lam} w(xi): growth e^{lam tau},
+tau = -ln(-t). F and Fbar are independent functions, so complex lam is allowed; on the real axis ft = conj(f).
+sympy derives the ODEs (equations()); the exact solutions of the linear system are checked symbolically in `derive`:
+s-translation (lam = 2), t-translation (lam = 1), the phase (lam = 0), the shift F -> F + const (lam = i w) and the time
+reparametrizations t -> T(t), c -> c / T' at every lam, (u, v, w) = (g, gt, xi b' + (lam - 1) b). The last are gauge:
+the condition w(0) = 0 (c = 1 at s = 0, the background's normalization) removes them except at lam = 1.
+
+xi = 0 is an irregular singular point with the fast mode exp(-b^2 / (2 xi^2)) (the heat kernel). The selection rule asks
+that the Stokes jump of the regular formal solution vanish (STRUCTURE.md section 7). Here:
+  - formal power series at xi = 0, solved order by order from the polynomial forms of the ODEs (series_solve);
+  - lateral solutions: the optimally truncated series at xi0 = r0 e^{+-i alpha}, integrated (DOP853) along the ray to
+    r1 e^{+-i alpha} and the arc to r1; the jump is upper minus lower at xi = r1;
+  - background: Newton on (|f(0)|, w), with f(0) real and b(0) = 1, for a zero jump of f;
+  - perturbation: data (u(0), v(0)) = (1, 0) and (0, 1), w(0) = 0; the growth rates are the zeros of the 2 x 2
+    determinant of the jumps of (u, v), D(lam), normalized by exp(-1/r1^2).
+Planted check (`planted`): y'' of 2F0(a, beta;; 2 xi^2), whose ODE has the same singular point and fast mode; the
+jump is compared with its exact value (2 i sin(pi beta) / Gamma(a)) x^-beta int_{1/x}^inf e^-t t^{a-1} (t - 1/x)^-beta dt,
+x = 2 r1^2, and its zeros in a must be a = 0, -1, -2, ...
+
+    python3 css_inf_jump.py derive                     the ODEs from the PDE and the exact modes (sympy)
+    python3 css_inf_jump.py planted [--mutate=coef]    the 2F0 test (jump against the exact value, zeros in a);
+                                                       the control (one coefficient off by 0.1%) must fail
+    python3 css_inf_jump.py bg [--r1=0.3]              the background selection, from CSS.md's (|f(0)|, w)
+    python3 css_inf_jump.py det LAM [LAM ...]          D(lam)
+    python3 css_inf_jump.py root LAM0 [--r1=...]       a zero of D by the secant method from LAM0
+Options: --r0=0.1 --r1=0.3 --alpha=0.375 (in units of pi) --rtol=1e-13 --N=140 (series orders) --out=FILE
+--atol=A (DOP853's absolute tolerance; default 1e-30 + rtol 1e-6)
+

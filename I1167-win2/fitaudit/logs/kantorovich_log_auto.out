@@ -1,0 +1,43 @@
+== log format: old
+kantorovich_log selftest: planted Newton histories in mpmath (dps 110), parsed from their printed log
+  (P1) quadratic fold, sigma 1e-28, c 1: planted omega 1.000e+28 (max norm)
+    h_0 = omega |dz_0| 1.61e-06: theta_0 8.125e-07, [h_0] 1.625e-06, [omega]_0 1.016e+28, ratio 1.02
+    h_0 = omega |dz_0| 6.26e-05: theta_0 3.175e-05, [h_0] 6.349e-05, [omega]_0 1.008e+28, ratio 1.01
+    h_0 = omega |dz_0| 1.08e-02: theta_0 5.273e-03, [h_0] 1.055e-02, [omega]_0 9.587e+27, ratio 0.959
+    h_0 = omega |dz_0| 8.01e-02: theta_0 4.000e-02, [h_0] 8.000e-02, [omega]_0 1.000e+28, ratio 1
+    h_0 = omega |dz_0| 1.85e-01: theta_0 8.947e-02, [h_0] 1.789e-01, [omega]_0 9.418e+27, ratio 0.942
+    h_0 = omega |dz_0| 3.63e-01: theta_0 1.722e-01, [h_0] 3.444e-01, [omega]_0 9.568e+27, ratio 0.957
+    h_0 = omega |dz_0| 6.90e-01: theta_0 2.899e-01, [h_0] 5.797e-01, [omega]_0 8.402e+27, ratio 0.84 (not judged, h_0 > 0.5)
+    h_0 = omega |dz_0| 2.14e+00: theta_0 4.619e-01, [h_0] 9.238e-01, [omega]_0 4.399e+27, ratio 0.44 (not judged, h_0 > 0.5)
+    h_0 = omega |dz_0| 7.40e+00: theta_0 5.000e-01, [h_0] 1.000e+00, [omega]_0 1.351e+27, ratio 0.135 (not judged, h_0 > 0.5)
+    h_0 = omega |dz_0| 2.61e+01: theta_0 5.000e-01, [h_0] 1.000e+00, [omega]_0 3.846e+26, ratio 0.0385 (not judged, h_0 > 0.5)
+  (P1) PASS: [omega]_0 within a factor 2 of the planted omega for every h_0 <= 0.5
+  (P4) PASS: 3 of 3 planted trial lines parsed, with their lam, verdict and |dz_t| / |dz|
+  (P2) quad: planted order beta 1, fitted 0.991 +- 0.002 (standard error), gamma -7.32e-03: ok
+  (P2) cubic: planted order beta 2, fitted 1.984 +- 0.030 (standard error), gamma -6.07e-03: ok
+  (P2) PASS: the fitted beta within 0.2 of the planted order for both
+  (P3) planted p 25, k 0.05, floor 1e-35 (x 0.7-1.4): fitted p 25.00, k 0.0502, floor 1.03e-35, rms 0.06 dex
+  (P3) PASS: p within 1.5 and the floor within a factor 2
+selftest PASS
+== log format: new
+kantorovich_log selftest: planted Newton histories in mpmath (dps 110), parsed from their printed log
+  (P1) quadratic fold, sigma 1e-28, c 1: planted omega 1.000e+28 (max norm)
+    h_0 = omega |dz_0| 1.61e-06: theta_0 8.075e-07, [h_0] 1.615e-06, [omega]_0 1.003e+28, ratio 1
+    h_0 = omega |dz_0| 6.26e-05: theta_0 3.131e-05, [h_0] 6.262e-05, [omega]_0 1.000e+28, ratio 1
+    h_0 = omega |dz_0| 1.08e-02: theta_0 5.370e-03, [h_0] 1.074e-02, [omega]_0 9.945e+27, ratio 0.995
+    h_0 = omega |dz_0| 8.01e-02: theta_0 3.995e-02, [h_0] 7.990e-02, [omega]_0 9.975e+27, ratio 0.998
+    h_0 = omega |dz_0| 1.85e-01: theta_0 9.135e-02, [h_0] 1.827e-01, [omega]_0 9.876e+27, ratio 0.988
+    h_0 = omega |dz_0| 3.63e-01: theta_0 1.708e-01, [h_0] 3.416e-01, [omega]_0 9.410e+27, ratio 0.941
+    h_0 = omega |dz_0| 6.90e-01: theta_0 2.841e-01, [h_0] 5.681e-01, [omega]_0 8.234e+27, ratio 0.823 (not judged, h_0 > 0.5)
+    h_0 = omega |dz_0| 2.14e+00: theta_0 4.523e-01, [h_0] 9.047e-01, [omega]_0 4.227e+27, ratio 0.423 (not judged, h_0 > 0.5)
+    h_0 = omega |dz_0| 7.40e+00: theta_0 4.959e-01, [h_0] 9.919e-01, [omega]_0 1.340e+27, ratio 0.134 (not judged, h_0 > 0.5)
+    h_0 = omega |dz_0| 2.61e+01: theta_0 4.981e-01, [h_0] 9.962e-01, [omega]_0 3.817e+26, ratio 0.0382 (not judged, h_0 > 0.5)
+  (P1) PASS: [omega]_0 within a factor 2 of the planted omega for every h_0 <= 0.5
+  (P4) PASS: 3 of 3 planted trial lines parsed, with their lam, verdict and |dz_t| / |dz|
+  (P2) quad: planted order beta 1, fitted 1.000 +- 0.000 (standard error), gamma -3.52e-04: ok
+  (P2) cubic: planted order beta 2, fitted 2.001 +- 0.001 (standard error), gamma +1.82e-03: ok
+  (P2) PASS: the fitted beta within 0.2 of the planted order for both
+  (P3) planted p 25, k 0.05, floor 1e-35 (x 0.7-1.4): fitted p 25.00, k 0.0501, floor 1.03e-35, rms 0.06 dex
+  (P3) PASS: p within 1.5 and the floor within a factor 2
+selftest PASS
+selftest on both formats: PASS (old PASS, new PASS)

@@ -1,0 +1,27 @@
+chain_fit's error past its comparison frontier (#805): #603's states from D 245 to 259.7 against track C's series
+(#801, notes/LARGE_D_WALL.md "Track C"); notes/LARGE_D_WALL.md "The chain past the comparison frontier".
+
+    cd hp && python3 frontier_audit.py table RAWDIR TRACKC_REAL_JSON --out=TABLE.json
+    cd hp && python3 frontier_audit.py jet RAWDIR --table=TABLE.json [--real=0] [--jets=253.9266,254.3086] [--out=F]
+    cd hp && python3 frontier_audit.py causes --table=TABLE.json [--out=F]
+    cd hp && python3 frontier_audit.py rule RAWDIR TRACKC_REAL_JSON [--out=F]
+    cd hp && python3 frontier_audit.py held RAWDIR [--out=F]
+    cd hp && python3 frontier_audit.py envelope RAWDIR TRACKC_REAL_JSON --table=TABLE.json [--out=F]
+    cd hp && python3 frontier_audit.py planted RAWDIR TRACKC_REAL_JSON --table=TABLE.json [--out=F]
+
+RAWDIR is a clone of the raw-data repository (I603-win2/ at 1a3c1d04 or later); TRACKC_REAL_JSON is I801-mac/real.json.
+
+table: per state from 240 to 255.8, chain - series, a local cubic residual of Delta in 1/(D - 2) through its six
+nearest neighbours, the accepted attempt's octo-double Newton steps and max|F| and first Delta correction (logs), the
+step's a, refusals and move (records), and the state's LU pivots and series' last norm (the record of the step from it).
+jet (test J, pre-registered on #805): the stored series of chain_nsr's bases continued to the states below them, at 200
+digits; the states are one analytic function where |state - J| <= 10 T + 1e-30, T the last three terms' largest. The
+plants W (an entire oscillating term growing as 1/p_min) and S (a square-root pair at 258.6 +- 2.79i) must pass and N
+(W plus per-state errors c (refused + 0.2)/p_min) must fail, and each jet must return its next prediction to 1e-60;
+exit 1 otherwise. causes (test 2): Spearman rho of |local residual| p_min against per-state quantities, a permutation p;
+its plants fail on this grid (every one names a: a smooth term's local residual scales as the span^4), exit 1.
+rule (test 3): err = max(fits extrapolated, K/p_min), K = 2 max |chain - series| p_min over 245.6-253.53, tested on
+the states from 253.64 to 259.74; exit 1 when one is not covered. held: data/delta_fits.csv's degree differences
+against each chain_fit state's p_min. envelope (post hoc): log|v| on log(1/p_min) and the range of |v| p_min's windowed
+maximum, for the chain and the plants. planted (exploratory, superseded by jet): candidates ranked by log-log fits.
+
