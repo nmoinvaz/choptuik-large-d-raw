@@ -1,0 +1,12 @@
+#!/bin/bash
+# run1176.sh TAG STATE KFREEZE [PLANT]: one polish of one stored state; the record goes to $F/rec_TAG.jsonl.
+# MODE=pinned selects the pinned system (default full). nice 10, two threads, one hour at most (the pilot's stop rule).
+F=$HOME/Source/choptuik-large-d-raw/I1176-dh170
+PY=$HOME/Source/choptuik-1169-bump-venv/bin/python
+tag=$1; state=$2; kf=$3; plant=${4:-0}
+cd $HOME/Source/choptuik-1176/hp || exit 1
+date -u "+%Y-%m-%d %H:%M:%S start $tag" 
+nice -n 10 timeout 3600 $PY qd_window.py $F/rec_$tag.jsonl $F/inputs/$state --mode ${MODE:-full} --kfreeze $kf --threads 2 \
+    --states $F/states --plant $plant
+echo "exit $?"
+date -u "+%Y-%m-%d %H:%M:%S end $tag"

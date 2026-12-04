@@ -1,0 +1,55 @@
+raw revision origin/main = 8c1149fcee1135a0b75f2ac6b36ff1db998b9123
+rows with D in [8.25, 73.0]: 2008
+  dd      check             1199
+  pinned  pins neighbours    357
+  pinned  dd-qd gap          289
+  pinned  pins               108
+  qd      kernel              53
+  pinned  kernel               2
+
+rows with no own stored state (not polishable from a stored state):
+  dd      check             1038
+
+rows with their own state: 915
+kind    err_kind         class        state shape               rows   s/row   job-h  seconds from
+dd      check            dd up14      M32 n769 kc420 ks100        57     327    5.18  line in D, D 40 to D 60 (estimate)
+dd      check            dd up23      M32 n769 kc420 ks127        18     328    1.64  line in D, D 40 to D 60 (estimate)
+dd      check            dd up7       M32 n769 kc420 ks100        10     213    0.59  line in D, D 40 to D 60 (estimate)
+dd      check            dd up6       M32 n769 kc414 ks100         9     202    0.51  line in kc, estimate
+dd      check            dd up17      M32 n769 kc420 ks127         9     328    0.82  line in D, D 40 to D 60 (estimate)
+dd      check            dd up        M48 n2113 kc60 ks100         8     200    0.44  measured (D 10)
+dd      check            dd up15      M32 n769 kc420 ks100         7     328    0.64  line in D, D 40 to D 60 (estimate)
+dd      check            dd up2       M32 n1153 kc80 ks100         6      96    0.16  line in kc, estimate
+dd      check            dd up8       M32 n769 kc420 ks100         6     256    0.43  line in D, D 40 to D 60 (estimate)
+dd      check            dd up12      M32 n769 kc420 ks100         6     319    0.53  line in D, D 40 to D 60 (estimate)
+dd      check            dd up16      M32 n769 kc420 ks127         6     328    0.55  line in D, D 40 to D 60 (estimate)
+dd      check            dd up4       M32 n769 kc330 ks100         3     175    0.15  line in kc, estimate
+dd      check            dd up10      M32 n769 kc420 ks100         3     291    0.24  line in D, D 40 to D 60 (estimate)
+dd      check            dd up20      M32 n769 kc420 ks127         3     328    0.27  line in D, D 40 to D 60 (estimate)
+dd      check            dd up3       M32 n769 kc260 ks100         2     153    0.09  line in kc, estimate
+dd      check            dd up13      M32 n769 kc420 ks100         2     326    0.18  line in D, D 40 to D 60 (estimate)
+dd      check            dd up22      M32 n769 kc420 ks127         2     328    0.18  line in D, D 40 to D 60 (estimate)
+dd      check            dd up9       M32 n769 kc420 ks100         1     277    0.08  line in D, D 40 to D 60 (estimate)
+dd      check            dd up11      M32 n769 kc420 ks100         1     302    0.08  line in D, D 40 to D 60 (estimate)
+dd      check            dd up16      M32 n769 kc420 ks100         1     328    0.09  line in D, D 40 to D 60 (estimate)
+dd      check            dd up18      M32 n769 kc420 ks127         1     328    0.09  line in D, D 40 to D 60 (estimate)
+pinned  dd-qd gap        pin7         M32 n769 kc146 ks130       149     117    4.84  pin 5's, if it converged (P7 did not)
+pinned  dd-qd gap        pin5         M32 n769 kc146 ks130       140     117    4.55  measured (D 70.114552)
+pinned  pins             pin7         M32 n769 kc146 ks130       108     117    3.51  pin 5's, if it converged (P7 did not)
+pinned  pins neighbours  pin7         M32 n769 kc146 ks130       179     117    5.82  pin 5's, if it converged (P7 did not)
+pinned  pins neighbours  pin5         M32 n769 kc146 ks130       178     117    5.79  measured (D 70.114552)
+
+job-hours if every row converged at its class's measured seconds (2 threads per job); the pinned rows' expected cost, with the full system's basin closing with D, is sweep_basin.py's:
+  dd      check              161 rows   12.94 job-h
+  pinned  dd-qd gap          289 rows    9.39 job-h
+  pinned  pins               108 rows    3.51 job-h
+  pinned  pins neighbours    357 rows   11.60 job-h
+
+dd rows with a state: 12.94 job-h = 4.31 h at J=3 and 3.24 h at J=4 concurrent 2-thread jobs on dh170 (i7-7700, 4 cores, 8 threads; the pilot ran J = 3, J = 4 is not measured)
+
+state files by folder of REV (or hp/data/states):
+  dd      T12-win/scratch/t12                         84
+  dd      hp/data/states                              53
+  dd      T13-win/scratch/t13                         24
+  pinned  T73/t73                                    395
+  pinned  T75                                        359
