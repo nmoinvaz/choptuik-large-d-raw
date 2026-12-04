@@ -67,7 +67,7 @@ record); `pilot` 2 in `w_lemma6a_pilot_xi0.3` (G_slow not proved at the hier.py 
   each shown by a control below:
   1. **The stored run is shorter or resumed (P, R; 8 files).** Hull row 11 (3 logs): the stored run stopped after disc 6; its 7 lines
      are equal to the printed digits, main goes on to disc 7 (fails) and the traceback. M = 5 boxes (3 logs): the stored run stops at arc step
-     800 of 863; on its 116 progress lines `t`, `h` and the state radius are equal (one line each of two logs differs, 0.16 % and 0.77 %). The
+     650 (3e-11) or 800 (the 1e-12 runs) of 863; on its 110 or 116 progress lines `t`, `h` and the state radius are equal (one line each of two logs differs, 0.16 % and 0.77 %). The
      certified cover (2 logs): the stored ray log is a resumed run, "resumed at row 6, set radius 7.49e-09", and its row 11 starts from that
      ray.json; the uninterrupted rerun equals dh370's step 5 F3 run on Fedora (below).
   2. **The linear-algebra switch of #1159 (L; 21 files, 3 of them also P).** Main with `DETLA_LA=numpy` gives the same output as the code before the switch
@@ -123,7 +123,7 @@ nothing (the first `qr` call does not reach the output): kept in `perturb_ctl_N1
 |---|---|---|---|---|
 | `logs/A_M_box_M5_1e-12a.log` | differs 55/118 rel 0.66 13 struct | differs 51/118 rel 0.018 8 struct | differs 56/118 rel 0.64 13 struct | P+L: stored run stops at arc step 800 (new: arc to its end, then the real leg); three new report lines `leg: N steps rejected` shift the line-by-line comparison of every run at main, so its 0.5 to 1 is not the numeric size, the matched lines below are; t, h, state radius equal on 116 of 116 lines; derivative radius equal on 73, max 13% (numpy mode 1.8%) |
 | `logs/A_M_box_M5_1e-12b.log` | differs 55/118 rel 0.66 13 struct | differs 51/118 rel 0.018 8 struct | differs 56/118 rel 0.64 13 struct | P+L: as 1e-12a; state radius 115 of 116 equal (one line 0.16%, flint only) |
-| `logs/A_M_box_M5_3e-11.log` | differs 54/112 rel 0.51 19 struct | differs 53/112 rel 0.049 14 struct | differs 57/112 rel 0.51 19 struct | P+L: stored run stops at arc step 800 (new: arc to its end, then the real leg); three new report lines `leg: N steps rejected` shift the line-by-line comparison of every run at main, so its 0.5 to 1 is not the numeric size, the matched lines below are; 110 lines; state radius 109 equal (one line 0.77%, numpy mode 0.37%); derivative radius equal on 74, max 9.6% (numpy 71, 4.9%) |
+| `logs/A_M_box_M5_3e-11.log` | differs 54/112 rel 0.51 19 struct | differs 53/112 rel 0.049 14 struct | differs 57/112 rel 0.51 19 struct | P+L: stored run stops at arc step 650 (new: arc to its end, then the real leg); three new report lines `leg: N steps rejected` shift the line-by-line comparison of every run at main, so its 0.5 to 1 is not the numeric size, the matched lines below are; 110 lines; state radius 109 equal (one line 0.77%, numpy mode 0.37%); derivative radius equal on 74, max 9.6% (numpy 71, 4.9%) |
 | `logs/A_M2_box_M5_1e-10_mut_w0.log` | differs 62/126 rel 1 10 struct | differs 55/126 rel 0.094 1 struct | differs 60/126 rel 1 10 struct | L: stored run complete (122 progress lines; the three new `steps rejected` lines shift the line comparison); V(X) radius equal on 122 of 122; V0 radius equal on 89, max 10%; W radius on 70, max 12% (numpy: 100, 9.4%; 72, 5.8%) |
 | `logs/A_M2_d2check_M5_1e-10_mut_w0.log` | differs 7/7 rel 0.83 | differs 7/7 rel 0.17 | differs 7/7 rel 0.83 | L: midpoint form fails (exit 1), as the stored log says; ratio 0.152 stored, 0.159 new |
 | `logs/A_M2_d2mid_M5_1e-10_mut_w0.log` | differs 19/20 rel 0.85 | differs 19/20 rel 0.4 | differs 19/20 rel 0.85 | L: enclosure digits; verdict lines unchanged |
@@ -155,6 +155,12 @@ nothing (the first `qr` call does not reach the output): kept in `perturb_ctl_N1
 | `lemmas_M_runs/cover_M3_row11_h1e-8_hullrestart.log` | differs 14/5 rel 0 14 struct | differs 14/5 rel 0 14 struct | differs 14/5 rel 0 14 struct | P: as cover_M3_row11.log, at h = 1e-8 |
 | `lemma6b1_runs_M3/ray_h1e-8.json` | differs 247/414 rel 0.056 5 struct | differs 23/414 rel 0.028 5 struct | differs 23/414 rel 0.028 5 struct | L: as ray.json |
 | `lemma6b1_runs_M3/ray_partial_h1e-8.json` | differs 247/414 rel 0.056 5 struct | differs 23/414 rel 0.028 5 struct | differs 23/414 rel 0.028 5 struct | L: as ray.json |
+
+## Regeneration (t5's next order, 4 Dec 2026)
+
+The 14 units were rerun at origin/main 24430df0 and 21 of the 27 differing files committed on `wip/i1158-long` (the six pilot files are not:
+they are platform-dependent): `../long-regen/README.md`. Correction to the first post: the stored `A_M_box_M5_3e-11.log` stops at arc step
+650, not 800 (the two 1e-12 logs at 800).
 
 ## Slips, kept in the folder (nothing was loosened to pass)
 

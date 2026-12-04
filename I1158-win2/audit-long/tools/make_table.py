@@ -6,7 +6,7 @@ import os
 
 L = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 rows = list(csv.DictReader(open(os.path.join(L, "checks", "three_way.tsv"), encoding="utf-8"), delimiter="\t"))
-BOXN = "stored run stops at arc step 800 (new: arc to its end, then the real leg); three new report lines `leg: N steps rejected` shift the line-by-line comparison of every run at main, so its 0.5 to 1 is not the numeric size, the matched lines below are"
+BOXN = "stored run stops at arc step 650 (3e-11) or 800 (1e-12a, 1e-12b) of 863 (new: arc to its end, then the real leg); three new report lines `leg: N steps rejected` shift the line-by-line comparison of every run at main, so its 0.5 to 1 is not the numeric size, the matched lines below are"
 CAUSE = {
     "b3_outer_M3_K100.log": "E: no result digit in it (order, run time), structural controls fire",
     "b3_outer_M3_K100.json": "E: bit-identical at --prec=512 in all three runs",

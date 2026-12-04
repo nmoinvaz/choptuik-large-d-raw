@@ -1,0 +1,51 @@
+{
+ "id": "w_A_M2_box_M5_1e-10_mut_chart",
+ "fam": "A_M2",
+ "cmd": "mkdir -p S; $PY certify_M2.py box 5 --chart=data/A_M2_chart_M5.json --h=1e-10 --w=1e-18,1e-19 --mutate=chart --out=S/chart.json --log=logs/A_M2_box_M5_1e-10_mut_chart.log > box.out 2>&1; echo \"box $?\" >> rcs.txt; $PY certify_M2.py d2check --box=S/chart.json --fd=data/A_M2_fd_M5.json > logs/A_M2_d2check_M5_1e-10_mut_chart.log 2>&1; echo \"d2check $?\" >> rcs.txt; $PY review_M2_d2mid.py S/chart.json data/A_M2_fd_M5.json > logs/A_M2_d2mid_M5_1e-10_mut_chart.log 2>&1; echo \"d2mid $?\" >> rcs.txt; $PY certify_M2.py krawczyk --box=S/chart.json > logs/A_M2_krawczyk_M5_1e-10_mut_chart.log 2>&1; echo \"krawczyk $?\" >> rcs.txt; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 2789.4,
+ "timed_out": false,
+ "files": {
+  "logs/A_M2_box_M5_1e-10_mut_chart.log": {
+   "status": "differs",
+   "lines": 126,
+   "new_lines": 129,
+   "differ": 63,
+   "max_rel": 0.9999999410423454,
+   "structural": 10,
+   "example": "line 1: new \"C2 box run M = 5, chart data/A_M2_chart_M5.json, h = 1e-10, w = ['1e-18', '1e-19']; start:\" stored \"C2 box run M = 5, chart data/A_M2_chart_M5.json, h = 1e-10, w = ['1e-18', '1e-19']; start:\"",
+   "kind": ""
+  },
+  "logs/A_M2_d2check_M5_1e-10_mut_chart.log": {
+   "status": "differs",
+   "lines": 7,
+   "new_lines": 7,
+   "differ": 7,
+   "max_rel": 0.3370473537604457,
+   "structural": 0,
+   "example": "line 1: new \"D2 check M = 5 (['chart']): Y l W(X) contains Y D^2 gt(0) from the finite differences: Tru\" stored \"D2 check M = 5 (['chart']): Y l W(X) contains Y D^2 gt(0) from the finite differences: Tru\"",
+   "kind": ""
+  },
+  "logs/A_M2_d2mid_M5_1e-10_mut_chart.log": {
+   "status": "differs",
+   "lines": 20,
+   "new_lines": 20,
+   "differ": 19,
+   "max_rel": 0.8451380552220888,
+   "structural": 0,
+   "example": "line 2: new 'o    oo       1.50e+01   2.70e+08   1.95e-03   6.81e+03    2.57e-02              3.81e-07' stored 'o    oo       1.50e+01   2.46e+08   8.04e-04   6.80e+03    2.34e-02              1.54e-06'",
+   "kind": ""
+  },
+  "logs/A_M2_krawczyk_M5_1e-10_mut_chart.log": {
+   "status": "differs",
+   "lines": 23,
+   "new_lines": 23,
+   "differ": 17,
+   "max_rel": 0.3151515151515152,
+   "structural": 1,
+   "example": "line 1: new 'Krawczyk (C^2) M = 5: K(X) in int X: True; relative margins +0.862, +0.889, +0.472, +0.490' stored 'Krawczyk (C^2) M = 5: K(X) in int X: True; relative margins +0.874, +0.882, +0.417, +0.463'",
+   "kind": ""
+  }
+ }
+}
