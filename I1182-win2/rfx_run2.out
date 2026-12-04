@@ -1,0 +1,20 @@
+route exact: real 42 bases, 26 meet; planted 39 discriminate; 1764 windows, largest relative difference of a0, a1, a2 from exact: 0.0e+00, 0.0e+00, 0.0e+00
+route la   : real 42 bases, 26 meet; planted 39 discriminate; 1764 windows, largest relative difference of a0, a1, a2 from exact: 0.0e+00, 0.0e+00, 0.0e+00
+route f64  : real 42 bases, 26 meet; planted 39 discriminate; 1764 windows, largest relative difference of a0, a1, a2 from exact: 8.2e-13, 7.8e-08, 9.0e-08
+route prod : real 42 bases, 26 meet; planted 39 discriminate
+
+ratio items (low, high)            quoted            exact route             la                      f64                     stored (other platform)
+lam D*                             259.9028 259.9033   259.9028400 259.9032890   259.9028400 259.9032890   259.9028400 259.9032890   259.9028400 259.9032890
+lam mu                             0.5080 0.5510   0.5078172 0.5506829   0.5078172 0.5506829   0.5078172 0.5506829   0.5078172 0.5506829
+delta D*                           259.9029 259.9033   259.9029201 259.9032956   259.9029201 259.9032956   259.9029201 259.9032956   259.9029201 259.9032956
+delta mu                           0.5040 0.5410   0.5042676 0.5407095   0.5042676 0.5407095   0.5042676 0.5407095   0.5042676 0.5407095
+
+largest |item - exact item| in units of the item: la 0.0e+00, f64 8.6e-11 (margin = 1 / that)
+planted problem (2, -3, 1 on k = 2..64): exact route returns it exactly; la off by 0.0e+00, f64 by 4.9e-15
+  criterion 1 planted problem: PASS
+  criterion 2 hits, verdict and discriminating bases equal the stored: PASS
+  criterion 3 the eight ratio items round to the quoted: PASS
+  criterion 4 margins of those items >= 10: PASS
+  criterion 5 prod equals la bit for bit: PASS
+PASS: every criterion holds
+exit 0
