@@ -1,0 +1,30 @@
+Delta 3.4652014470696213  z length 2689
+
+node x, then x - c at grid 0..47 summarized: min |x-c| and its grid, grid points with x-c of each sign
+ node  0 x 0.005: min|x-c| 0.0720 at grid 44; x-c in [-0.3403, -0.0720]; x-c<0 at 48 of 48 grid points; c in [0.0770, 0.3453]; a in [1.001, 1.005]
+ node  1 x 0.010: min|x-c| 0.0674 at grid 44; x-c in [-0.3357, -0.0674]; x-c<0 at 48 of 48 grid points; c in [0.0774, 0.3457]; a in [1.002, 1.019]
+ node  2 x 0.020: min|x-c| 0.0587 at grid 44; x-c in [-0.3272, -0.0587]; x-c<0 at 48 of 48 grid points; c in [0.0787, 0.3472]; a in [1.008, 1.071]
+ node  3 x 0.050: min|x-c| 0.0385 at grid 45; x-c in [-0.3180, -0.0385]; x-c<0 at 48 of 48 grid points; c in [0.0885, 0.3680]; a in [1.070, 1.302]
+ node  4 x 0.100: min|x-c| 0.0294 at grid 47; x-c in [-0.3177, -0.0294]; x-c<0 at 48 of 48 grid points; c in [0.1294, 0.4177]; a in [1.182, 1.598]
+ node  5 x 0.160: min|x-c| 0.0604 at grid  1; x-c in [-0.3309, -0.0604]; x-c<0 at 48 of 48 grid points; c in [0.2204, 0.4909]; a in [1.247, 1.686]
+ node  6 x 0.230: min|x-c| 0.1119 at grid  2; x-c in [-0.3435, -0.1119]; x-c<0 at 48 of 48 grid points; c in [0.3419, 0.5735]; a in [1.267, 1.616]
+ node  7 x 0.300: min|x-c| 0.1494 at grid  3; x-c in [-0.3446, -0.1494]; x-c<0 at 48 of 48 grid points; c in [0.4494, 0.6446]; a in [1.263, 1.536]
+ node  8 x 0.400: min|x-c| 0.1753 at grid  4; x-c in [-0.3279, -0.1753]; x-c<0 at 48 of 48 grid points; c in [0.5753, 0.7279]; a in [1.250, 1.457]
+ node  9 x 0.500: min|x-c| 0.1768 at grid  5; x-c in [-0.2944, -0.1768]; x-c<0 at 48 of 48 grid points; c in [0.6768, 0.7944]; a in [1.236, 1.406]
+ node 10 x 0.600: min|x-c| 0.1610 at grid  5; x-c in [-0.2490, -0.1610]; x-c<0 at 48 of 48 grid points; c in [0.7610, 0.8490]; a in [1.223, 1.370]
+ node 11 x 0.700: min|x-c| 0.1328 at grid  6; x-c in [-0.1949, -0.1328]; x-c<0 at 48 of 48 grid points; c in [0.8328, 0.8949]; a in [1.213, 1.343]
+ node 12 x 0.800: min|x-c| 0.0953 at grid  6; x-c in [-0.1345, -0.0953]; x-c<0 at 48 of 48 grid points; c in [0.8953, 0.9345]; a in [1.204, 1.322]
+
+harmonic spectrum of the error (rows: harmonics of the 96-point full grid, fraction of the 2-norm squared in bands)
+ block 10 field a, k 5    qd error  max |e|  3.22e+06 at grid  7; band energy k0-7 0.18 8-15 0.72 16-23 0.10 24-32 0.00; top harmonics [6, 8, 10, 12]
+ block 10 field a, k 5    response  max |e|  8.72e+07 at grid  7; band energy k0-7 0.18 8-15 0.72 16-23 0.10 24-32 0.00; top harmonics [6, 8, 10, 12]
+   corr(qd error, response) over the 48 grid points: -1.000
+ block 11 field a, k 1    qd error  max |e|   6.1e+05 at grid  6; band energy k0-7 0.51 8-15 0.48 16-23 0.00 24-32 0.00; top harmonics [4, 6, 8, 10]
+ block 11 field a, k 1    response  max |e|  8.44e+07 at grid  5; band energy k0-7 0.52 8-15 0.47 16-23 0.00 24-32 0.00; top harmonics [4, 6, 8, 10]
+   corr(qd error, response) over the 48 grid points: +0.608
+ block 12 field a, k 3    qd error  max |e|  3.23e+05 at grid  8; band energy k0-7 0.38 8-15 0.60 16-23 0.02 24-32 0.00; top harmonics [4, 6, 8, 10]
+ block 12 field a, k 3    response  max |e|  1.09e+07 at grid  5; band energy k0-7 0.38 8-15 0.60 16-23 0.02 24-32 0.00; top harmonics [4, 6, 8, 10]
+   corr(qd error, response) over the 48 grid points: -0.588
+ block 10 field p, k 5    qd error  max |e|  2.51e+05 at grid  4; band energy k0-7 0.09 8-15 0.19 16-23 0.02 24-32 0.18; top harmonics [31, 33, 35, 37]
+ block 10 field p, k 5    response  max |e|  3.21e+06 at grid  5; band energy k0-7 0.29 8-15 0.65 16-23 0.07 24-32 0.00; top harmonics [7, 9, 11, 13]
+   corr(qd error, response) over the 48 grid points: -0.527
