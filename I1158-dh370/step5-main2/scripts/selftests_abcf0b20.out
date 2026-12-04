@@ -1,0 +1,40 @@
+== step5_inventory.py selftest
+ok   every ROOT_OUT file is the output of a step and is stored
+ok   stage 1 covers every stored file of its families: the M = 1 boxes, charts, point, the tables, the sectors, the M = 1 rows
+ok   every file of LONG is stored and no step lists it as an output
+ok   control: a LONG file that a step also lists is found
+ok   control: the M = 5 w0 and chart controls have a box step, d2check, d2mid and Krawczyk readers
+ok   every step of the CI subset exists in its stage, and its steps wait only for steps of the subset
+ok   control: a subset that names a step in the wrong stage is found
+SELFTEST PASS
+rc=0
+== step5_inventory.py check
+NOTE: output with no stored counterpart (a new file): lemma6b1_runs_M5_cert/row_12.json
+NOTE: output with no stored counterpart (a new file): lemma6b1_runs_M5_cert/row_13.json
+NOTE: output with no stored counterpart (a new file): lemma6b1_runs_M5_cert/row_14.json
+NOTE: output with no stored counterpart (a new file): lemma6b1_runs_M5_cert/row_15.json
+NOTE: output with no stored counterpart (a new file): lemma6b1_runs_M5_cert/row_16.json
+NOTE: output with no stored counterpart (a new file): lemmas_M_runs/lemma6b1_check_M5_cert.json
+NOTE: output with no stored counterpart (a new file): lemma6b1_runs_ci/ray.json
+NOTE: output with no stored counterpart (a new file): lemma6b1_runs_ci/row_11.json
+rc=0
+== step5_run.py selftest
+2026-12-04 23:01:20 stage 99: 3 of 6 steps as expected, 3 not
+ok   a resume skips the finished steps and reruns a done step whose output is gone (and what depends on none of the failures)
+ok   control: a work copy that holds another commit is refused
+ok   the work copy's source is the committed bytes even when core.autocrlf=true
+2026-12-04 23:01:20 x: STEP5_PLANT_ULP moved a leaf of plant.json by one ulp (a: 1.5 -> 1.5000000000000002)
+ok   STEP5_PLANT_ULP moves the first float leaf that is not a wall-clock key by one ulp and nothing else
+ok   control: an output without a float leaf is refused, so the planted run cannot be a silent no-op
+SELFTEST PASS
+rc=0
+== step5_compare.py selftest
+ok   --only: a step that is not named is not looked at (z has no exit status in the folders)
+ok   several stages: the steps of every stage are chosen
+ok   hashes: folders that differ only in wall-clock keys, times and the command line have the same digests
+ok   control: one leaf changed in a JSON gives another digest, and the table marks the file
+ok   --only with an unknown id, and an empty selection, exit in compare, hashes and table; a valid subset does not
+ok   control: two folders that hold nothing of the chosen step are not equal: every owed file is a row of `missing`
+ok   control: a file that one folder lacks is reported by the table
+SELFTEST PASS
+rc=0
