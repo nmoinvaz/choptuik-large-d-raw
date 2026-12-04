@@ -8,7 +8,7 @@ origin/main 0e744d5c, not merged, no PR). venv-i1167fa as in `../pade2/README.md
 
 `P_fine` (the explicit twin's peak on s = j/2000) and `P_own_fine` (chord2's own) were evaluated with numpy's `chebval` and the complex power `(1 - s) ** complex(ex)`: libm's cpow
 and fused multiply-adds (arm64) differ in the last bit between platforms. They are now `fine_peak`: Clenshaw in 60-digit mpmath and the correctly rounded float of the maximum.
-The float64 value was itself noisy: the twins' coefficients reach 3e6 to 4e6 and cancel, so the numpy peak is off from the exact one by up to 3.8e-10 relative (36 `P_fine`
+The float64 value was itself noisy: the twins' coefficients reach 1e6 to 1e7 (max|c| 2.9e6 and 4.4e6 on the two I measured) and cancel, so the numpy peak is off from the exact one by up to 3.8e-10 relative (36 `P_fine`
 floats changed by that much; the 4 `P_own_fine` by 3e-16: `compare_new_vs_previous_head_pade2.txt`). Nothing else in the peak stage's JSON changed: the second table and
 the summary line are the same (`second_table.txt` against `../pade2/second_table.txt`). I looked for other numpy or libm steps in the file: `np.sqrt` (correctly rounded), `math.sqrt`,
 `np.max` and `np.abs` (exact) and the exact `np.arange(FINE) / FINE`, which no longer feeds a result.
