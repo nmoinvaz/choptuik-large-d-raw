@@ -28,7 +28,7 @@ def b(d):
     return next(i for i in range(len(edges) - 1) if edges[i] <= d < edges[i + 1])
 
 
-rows = [r for r in csv.DictReader(open(csv_path)) if r["kind"] == "pinned" and r["err_kind"] != "kernel" and float(r["D"]) <= 73.0]
+rows = [r for r in csv.DictReader(open(csv_path)) if r["kind"] == "pinned" and not r["err_kind"].startswith("kernel") and float(r["D"]) <= 73.0]
 nrow = defaultdict(int)
 for r in rows:
     nrow[b(float(r["D"]))] += 1

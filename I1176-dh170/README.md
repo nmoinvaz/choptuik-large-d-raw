@@ -58,3 +58,14 @@ Second part (22:00 to 23:00 UTC 4 Dec: B5, B5b, B6, B6b, B7, B7b, B7c, B7d of BA
   `kf_table.txt` is the output of `kf_table.py`.
 - `diag_sing32_kf13_P.json` (control), `diag_sing32_kf21_K21.json`, `diag_sing32_kfn_K21.json`: the resolved values of the block (an entry of
   1e150 is an unresolved direction of the block's strong end, to be ignored).
+
+Third part (22:20 to 23:30 UTC 4 Dec: B8, B8b, B8c of BAR.md; the cut at D 73 and the plant ladders)
+
+- D 73.0 (state `inputs/pin5_D73.0000.npz`, I940-dh610/runs/states/pin5_D73.0000_full.npz): `rec_kf13_D73`, `rec_kf13P_D73` (R3), `rec_kf15_D73`, `rec_kf17_D73`
+  converged; `rec_kf21_D73` (kf 21 from P73) did not (B0 fails, |F| halves per step), so the kf 21 value is `rec_kf21_D73c` (from the kf 17 polish
+  `inputs/pin5_D73.0000_K17.npz`) and the no-cut value `rec_kfn_D73c` (from `inputs/pin5_D73.0000_K21.npz`), both labeled chained. `chain_D73.sh` is
+  that chain. `hp/freezing_cut.py` of the pull request reads these.
+- Plant ladders (B8): `b8_ladder.txt`, `b8_ladder2.txt`, `b8_ladder3.txt` are the command lists, `sched_bg.sh LIST` runs one list's lines when fewer
+  than 4 of my python jobs run (`sched_*.log`). Records `rec_kf21q22_*` and `rec_kf21q24_*` (kf 21 with a plant of 8.1e-22 and 8.1e-24), `rec_kfnq*`
+  (no cut), at D 68, 70 and 73. `rec_kf21q_*` is the 8.1e-20 plant. `inputs/pin5_D73.0000_Pn.npz` is the no-cut polish of D 73.
+- `kf_table.py` reads the chained rows and the plants; its output is `kf_table.txt`. `err_vs_cut.py` is the 22:26 UTC report's script and is kept as it ran.

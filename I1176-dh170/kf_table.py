@@ -23,6 +23,7 @@ BAR_STOP = mp.mpf("1e-23")
 BAR_R3 = mp.mpf("1e-24")
 BAR_R1 = 1e-45
 BAR_B0 = 1e-50
+BAR_REC = mp.mpf("1e-24")   # B4: a plant is recovered when the polish returns the unplanted Delta to this
 KS = [13, 15, 17, 19, 21, 23, 25, -1]
 
 
@@ -39,13 +40,19 @@ def load(d):
 
 
 def key(tag):
-    """kf<K>[P|p]_D<n>[c]: P = kf 13 from P (R3), p = planted, S = from the stored state, c = chained from the kf 21 polish; K n = no cut"""
-    m = re.fullmatch(r"kf(n|\d+)([PpS]?)_(D\d+)(c?)", tag)
-    return m.group(3), -1 if m.group(1) == "n" else int(m.group(1)), m.group(2) + m.group(4)
+    """kf<K>[P|p|q<n>|S]_D<n>[c]: P = kf 13 from P (R3), p = planted 10 err, q = planted 8.1e-20 (q22, q24: 8.1e-22, 8.1e-24),
+    S = from the stored state, c = chained from the kf 21 polish; K n = no cut"""
+    m = re.fullmatch(r"kf(n|\d+)(P|p|q\d*|S)?_(D\d+)(c?)", tag)
+    return m.group(3), -1 if m.group(1) == "n" else int(m.group(1)), (m.group(2) or "") + m.group(4)
 
 
 def valid(r):
     return bool(r["conv"]) and r["F"] <= BAR_B0
+
+
+def recovered(r, ref):
+    """B8 item 2: a planted polish is recovered iff it is a measurement (B0) and returns the unplanted Delta ref to 1e-24"""
+    return valid(r) and abs(delta(r) - ref) <= BAR_REC
 
 
 def released(r):
@@ -68,7 +75,7 @@ def table(recs, D, base):
 def main(d):
     recs = load(d)
     bad = 0
-    for D, base_tag in (("D70", "D70"), ("D68", "kf13_D68")):
+    for D, base_tag in (("D70", "D70"), ("D68", "kf13_D68"), ("D73", "kf13_D73")):
         base = json.loads(open(os.path.join(d, f"rec_{base_tag}.jsonl")).readline()) if base_tag == "D70" else recs[base_tag]
         rows = table(recs, D, base)
         rows[13] = base
@@ -123,16 +130,21 @@ def main(d):
             d, k, sfx = key(tag)
             if d == D and sfx == "c":
                 dk = delta(r)
-                print(f"  chained kf {k:>3} from the kf 21 polish: conv {r['conv']} steps {r['steps']} |F| {r['F']:.2e} {r['seconds']} s, "
+                src = "kf 17" if D == "D73" and k == 21 else "kf 21"   # kf 21 from P stalls at D 73 (B8b)
+                print(f"  chained kf {k:>3} from the {src} polish: conv {r['conv']} steps {r['steps']} |F| {r['F']:.2e} {r['seconds']} s, "
                       f"Delta - Delta(21) {mp.nstr(dk - delta(rows[21]), 6)}" + ("" if r["conv"] and r["F"] <= BAR_B0 else "   (B0 FAIL: no measurement)"))
             if d == D and sfx == "S":
                 dk = delta(r)
                 print(f"  kf {k:>3} from the stored state S: conv {r['conv']} steps {r['steps']} |F| {r['F']:.2e} {r['seconds']} s, "
                       f"Delta - Delta(21 from P) {mp.nstr(dk - delta(rows[21]), 4)}" + ("" if r["conv"] and r["F"] <= BAR_B0 else "   (B0 FAIL)"))
-            if d == D and sfx == "p":
+            if d == D and (sfx == "p" or sfx.startswith("q")):
                 dq = delta(r)
-                print(f"  planted kf {k} (plant {r['plant']:g}): conv {r['conv']} steps {r['steps']} |F| {r['F']:.2e}, first dDelta {r['hist'][0].get('dDelta'):.4e}, "
-                      f"polish - Delta({k}) {mp.nstr(dq - delta(rows[k]), 4)}")
+                ref = delta(rows[k]) if k in rows else None
+                ok = ref is not None and recovered(r, ref)
+                print(f"  planted kf {k} (plant {r['plant']:g}{', 10 err' if sfx == 'p' else ''}): conv {r['conv']} steps {r['steps']} |F| {r['F']:.2e}, "
+                      f"first dDelta {r['hist'][0].get('dDelta'):.4e}, {r['seconds']} s, polish - Delta({k}) "
+                      f"{mp.nstr(dq - ref, 4) if ref is not None else 'no unplanted record'}: "
+                      f"{'recovered' if ok else 'NOT recovered'}")
         tag = f"kf13P_{D}"
         if tag in recs:
             e = abs(delta(recs[tag]) - d13)
@@ -154,9 +166,15 @@ def selftest():
     f2 = verdict(mp.mpf(2e-20)) == "CUT DOMINATES"
     flipped = verdict(delta(mk(0.0)) - delta(mk(-1.5e-20))) == "CUT DOMINATES" and verdict(delta(mk(0.0)) - delta(mk(-0.9e-20))) == "below the bar"
     f4 = not released(dict(hist=[dict(F=9e-54)])) and released(dict(hist=[dict(F=4.8e-33)]))
+    ref = delta(mk(0.0))
+    rec = dict(Delta_q=[1.0, 0.0, 0.0, 0.0], conv=True, F=1e-53)
+    f5 = recovered(rec, ref) and not recovered(dict(rec, Delta_q=[1.0, 8.1e-20, 0.0, 0.0]), ref) \
+        and not recovered(dict(rec, Delta_q=[1.0, 0.0, 0.0, 0.0], conv=False), ref) \
+        and not recovered(dict(rec, F=1e-17), ref) and recovered(dict(rec, Delta_q=[1.0, 0.0, 9e-25, 0.0]), ref)
+    print(f"control 5 (a polish that returns its planted input, a plain failure and |F| 1e-17 read not recovered; the unplanted Delta and 0.9e-24 read recovered): {f5}")
     print(f"control 1 (0.5e-20 reads below): {f1}; control 2 (2e-20 reads dominating): {f2}; control 3 (planted -1.5e-20 and -0.9e-20 "
           f"flip the verdict): {flipped}; control 4 (R1 fires on a converged start): {f4}")
-    return 0 if f1 and f2 and flipped and f4 else 1
+    return 0 if f1 and f2 and flipped and f4 and f5 else 1
 
 
 if __name__ == "__main__":

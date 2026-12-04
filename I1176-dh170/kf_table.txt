@@ -11,10 +11,14 @@ D70: kfreeze  conv  steps  plan  seconds   start|F|   Delta - Delta(13)   s(K)=|
   B6: Delta15 - Delta13 = -9.94797e-16: CUT DOMINATES
   stops moving at 1e-23: next release moves Delta by <= 1e-23 from K = 21; within 1e-23 of the no-cut Delta from K = 21
   kf  21 from the stored state S: conv False steps 8 |F| 2.22e-18 471 s, Delta - Delta(21 from P) -1.826e-22   (B0 FAIL)
-  planted kf 21 (plant 8.1e-16): conv False steps 4 |F| 1.82e-07, first dDelta -6.4059e-11, polish - Delta(21) -1.141e-10
+  planted kf 21 (plant 8.1e-16, 10 err): conv False steps 4 |F| 1.82e-07, first dDelta -6.4059e-11, 343 s, polish - Delta(21) -1.141e-10: NOT recovered
+  planted kf 21 (plant 8.1e-22): conv False steps 4 |F| 1.88e-16, first dDelta 4.7820e-19, 448 s, polish - Delta(21) 4.745e-19: NOT recovered
+  planted kf 21 (plant 8.1e-24): conv True steps 6 |F| 7.14e-54, first dDelta 4.0221e-22, 208 s, polish - Delta(21) 1.229e-27: recovered
+  planted kf 21 (plant 8.1e-20): conv False steps 3 |F| 9.87e-18, first dDelta 1.0910e-16, 329 s, polish - Delta(21) -2.652e-18: NOT recovered
   chained kf  23 from the kf 21 polish: conv True steps 4 |F| 7.14e-54 49 s, Delta - Delta(21) -3.83351e-24
   chained kf  -1 from the kf 21 polish: conv True steps 4 |F| 8.92e-54 89 s, Delta - Delta(21) -3.87558e-24
-  planted kf -1 (plant 8.1e-16): conv False steps 1 |F| 1.50e-09, first dDelta 3.3479e-11, polish - Delta(-1) 8.1e-16
+  planted kf -1 (plant 8.1e-16, 10 err): conv False steps 1 |F| 1.50e-09, first dDelta 3.3479e-11, 280 s, polish - Delta(-1) 8.1e-16: NOT recovered
+  planted kf -1 (plant 8.1e-20): conv False steps 6 |F| 1.36e-07, first dDelta 3.9899e-16, 663 s, polish - Delta(-1) 1.622e-11: NOT recovered
   R3: kf 13 from P reproduces P to 8.905e-29 (bar 0.000000000000000000000001): ok
   R2: |Delta11 - Delta13| = 3.736e-14 vs s15 9.948e-16: ok
 
@@ -30,5 +34,20 @@ D68: kfreeze  conv  steps  plan  seconds   start|F|   Delta - Delta(13)   s(K)=|
   B6: Delta15 - Delta13 = -1.0412e-15: CUT DOMINATES
   stops moving at 1e-23: next release moves Delta by <= 1e-23 from K = 21; within 1e-23 of the no-cut Delta from K = 21
   kf  21 from the stored state S: conv False steps 5 |F| 3.00e-17 410 s, Delta - Delta(21 from P) 8.597e-24   (B0 FAIL)
+  planted kf 21 (plant 8.1e-22): conv True steps 6 |F| 5.69e-54, first dDelta 2.5981e-19, 180 s, polish - Delta(21) 1.838e-29: recovered
+  planted kf 21 (plant 8.1e-24): conv True steps 5 |F| 2.84e-54, first dDelta -6.1515e-23, 154 s, polish - Delta(21) -1.328e-28: recovered
+  planted kf 21 (plant 8.1e-20): conv False steps 3 |F| 1.37e-17, first dDelta 1.1047e-17, 328 s, polish - Delta(21) 2.296e-19: NOT recovered
   chained kf  -1 from the kf 21 polish: conv True steps 4 |F| 5.22e-54 94 s, Delta - Delta(21) -4.01805e-24
   R3: kf 13 from P reproduces P to 4.161e-28 (bar 0.000000000000000000000001): ok
+
+D73: kfreeze  conv  steps  plan  seconds   start|F|   Delta - Delta(13)   s(K)=|Delta(K)-Delta(prev)|   cut c(K)=Delta(K)-Delta(no cut)
+   13  True    3 10     71  1.36e-35             0.0           -       9.3e-16
+   15  True    6 10    154  1.61e-33    -9.32548e-16   9.325e-16    -2.582e-18
+   17  True    6 10    156  2.14e-33    -9.30025e-16   2.523e-18    -5.886e-20
+   21c True    5 10    144  8.91e-36    -9.29966e-16   5.886e-20     3.604e-24
+   -1c True    4 10    100  8.91e-36    -9.29966e-16   3.604e-24           0.0
+  B6: Delta15 - Delta13 = -9.32548e-16: CUT DOMINATES
+  stops moving at 1e-23: next release moves Delta by <= 1e-23 from K = none of the listed K; within 1e-23 of the no-cut Delta from K = 21
+  chained kf  21 from the kf 17 polish: conv True steps 5 |F| 2.03e-53 144 s, Delta - Delta(21) 0.0
+  chained kf  -1 from the kf 21 polish: conv True steps 4 |F| 2.29e-53 100 s, Delta - Delta(21) -3.60392e-24
+  R3: kf 13 from P reproduces P to 7.943e-49 (bar 0.000000000000000000000001): ok

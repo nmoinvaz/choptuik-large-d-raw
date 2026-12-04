@@ -227,3 +227,58 @@ at kf 21 did not converge (first dDelta -6.406e-11 for a plant of -8.1e-16). Run
 diag_sing_*.json holds the 8 weakest values; the released systems' 8 weakest (kf 21: 4.4e-31 to 3.9e-26; no cut: 2.2e-34 to 2.0e-33) are
 below the kf 13 cluster, so the second pass (diag_sing32_*.json) records all 32 values of the block to see where the kf 13 pairs
 (3.797e-24, 7.96e-22, 3.13e-19, 2.61e-16, each twice) sit in the released spectra. Same estimator, same states, same seeds.
+
+## Addendum B8 (written 2026-12-04 22:28 UTC, t5's go at turn 3080 on the offers; before any run below)
+
+t5: (1) the cut at D 73.0 and the two 8.1e-20 plants (kf 21, no cut); c(D) is then measured at D 68, 70.1146 and 73 and interpolated over
+67.7 to 73.3. The runs are those of B6 and B7 at D 73.0. Start S = inputs/pin5_D73.0000.npz, a copy of
+I940-dh610/runs/states/pin5_D73.0000_full.npz (the state of the row D 73.0 of delta_all.csv, kind qd, err 2.4e-23, kfreeze 13).
+
+1. The cut at D 73.0. Runs (full mode, 2 threads, nice 10): kf13_D73 (kf 13 from S), then from its polish P73 (inputs/pin5_D73.0000_P.npz):
+   kf13P_D73, kf15_D73, kf17_D73, kf21_D73; then kfn_D73c (no cut, chained from the kf 21 polish). Bars as B6 and B7: B0 on every run
+   that is read as a measurement; R1 (a release starts with |F| above 1e-45); R3 (kf 13 from P equals P to 1e-24); R4 (s(K) falls with K
+   from 17); B1 for kf13_D73 (|Delta - Delta stored| <= 2.4e-23). c(K) = Delta(K) - Delta(no cut, chained).
+   Predictions, written now: c(13) = +9.29e-16 if the line through D 68 and D 70.1146 continues (slope -2.16e-17 per unit D), +9.913e-16
+   if it is held. Reading: |c - 9.29e-16| <= 2% of c reads "the line continues"; |c - 9.913e-16| <= 2% reads "held"; elsewhere the
+   cut bends and the three points' interpolation is quoted with its spread. A run that fails B0 is no measurement and is not
+   replaced by a looser one.
+2. Planted control of the kf 21 polish and the no-cut polish: plant +8.1e-20 (1e-3 x the D 70 row's err 8.1e-17, the largest plant
+   B4 recovered at kf 13) added to Delta of the polished state of that system: kf21q_D70 (K21 at D 70, kfreeze 21), kfnq_D70 (Pn,
+   kfreeze -1), kf21q_D68 (K21 at D 68), kf21q_D73 (K21 at D 73). Recovered iff B0 and |Delta(planted polish) - Delta(unplanted polish
+   of the same state)| <= 1e-24 (B4's criterion); the first step's dDelta against -S is quoted. Not recovered: the ladder 8.1e-22 and
+   8.1e-24 on the same state, so that the largest recovered plant of each system is known; no ladder run when the first one is recovered.
+   Mutation control (kf_table.py --selftest): a record whose polished Delta is the unplanted Delta + S (a polish that returns its input) must read
+   "not recovered", and one at the unplanted Delta must read "recovered".
+3. Seconds are quoted against the kf 13 run of that D, for the sweep's cost.
+
+B8 result, first part (22:35 UTC, before the ladder runs): kf21q_D70 and kf21q_D68 (8.1e-20 plant on the kf 21 polish) did NOT converge
+(3 steps, 328-329 s, |F| 9.9e-18 and 1.4e-17): not recovered. The ladder of item 2 runs for kf 21 at D 70 and D 68 (8.1e-22 and 8.1e-24, tags
+kf21q22_D* and kf21q24_D*, list b8_ladder.txt); the same bar (B0 and |polish - unplanted Delta| <= 1e-24). A plant that is not recovered at 8.1e-24 means
+the control cannot reach the system's basin at any size above the rounding and is reported as such.
+
+Addendum B8b (2026-12-04 22:39 UTC, after kf21_D73 was read; before the runs below)
+
+kf21_D73 (kf 21 from P73, one stage) did NOT converge: 7 steps, 531 s, |F| 2.26e-18, Newton's |F| halving per step from step 2 on (7.2e-17, 3.6e-17,
+1.8e-17, ...), as kf 23 and 25 from P at D 70 and kf 21 from the stored state at D 68 and 70. B0 fails: it is no measurement and is not replaced by a
+looser one. kf15_D73 and kf17_D73 converged (6 steps, 154 and 156 s, |F| 3.8e-53 and 3.2e-53); kf13P_D73 reproduces P73 (R3 read in kf_table.txt).
+Chained runs, as B7b did at D 70, labeled "c" everywhere (rows of freezing_cut.csv say which record they come from):
+ 1. kf21_D73c: kf 21 from the kf 17 polish (inputs/pin5_D73.0000_K17.npz, a copy of states_kf/kf17_D73/pin5_D73.0000_P_full.npz).
+ 2. kfn_D73c: no cut from the kf 21 polish of step 1 (inputs/pin5_D73.0000_K21.npz) when step 1 passes B0.
+ 3. If step 1 fails B0: kf19_D73c from the K17 state, then kf21_D73c from the kf 19 polish, then step 2. Each stage's start is the previous stage's
+    polish. A stage that fails B0 stops the chain and the cut at D 73 is reported as c(13), c(15), c(17) only (no c(21), no no-cut value).
+Bars: B0 on every record read as a measurement; R1 on each release; c(K) = Delta(K) - Delta(no cut, chained); the 8.1e-20 plant at D 73 (kf21q_D73,
+kfnq_D73) only after the D 70 and D 68 ladders show which plant sizes the kf 21 and no-cut polishes recover.
+Predictions, written now (c(13) at D 73 and what the three points give): the line through D 68 and D 70.1146 continues to 9.29e-16, held is
+9.913e-16 (B8 item 1). The interpolation spread is the difference between the quadratic through the three points and the piecewise-linear line.
+
+Results B8c (2026-12-04 22:45 UTC; D 73 cut)
+ kf21_D73c (kf 21 from the kf 17 polish): converged, 5 steps, 144 s, |F| 2.0e-53 (B0 met). kfn_D73c (no cut from its polish): converged, 4 steps,
+ 100 s, |F| 2.3e-53 (B0 met). R3: kf 13 from P73 reproduces P73 to 7.9e-49. kf_table.txt reads these as the labeled chained rows (21c, -1c).
+ c(K) at D 73.0 = Delta(kf K) - Delta(no cut, chained): c13 +9.2997e-16, c15 -2.5823e-18, c17 -5.8860e-20, c21 +3.6039e-24 (chained from kf 17).
+ Predictions of B8b: the line through D 68 and D 70.1146 continues to 9.291e-16, the measured 9.2997e-16 is 0.09% above it (met); the held
+ value 9.913e-16 would be 6.6% above the measurement (not met). So c(13) is linear in D over 68 to 73 and the interpolation, not the hold, is what
+ the rows take. Interpolation spread (quadratic through the three points minus the piecewise-linear line): at most 1.25e-19 (0.013% of c) over
+ D 67.7 to 73.3, at D 71.56; slopes -2.157e-17 and -2.127e-17 per unit D. The 0.3 beyond D 68 and D 73 are the end segments continued
+ (an extrapolation, quadratic and linear differ there by 1e-19 at most).
+ hp/data/freezing_cut.csv of the pull request is made by `python3 freezing_cut.py RAWDIR` from rec_kf13_D68, rec_D70, rec_kf13_D73 and their kf 15,
+ 17, 21 and chained no-cut records.

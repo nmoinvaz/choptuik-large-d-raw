@@ -7,6 +7,8 @@ delta_all.csv that were solved at kf 13 against it.
 
 The no-cut Delta is the chained polish (from the kf 21 polish; BAR.md B7b, B7c), the kf 13 Delta is P's own. c(D) between the two
 measured D is the straight line; outside it is held at the nearest measured value (an estimate: nothing is measured above D 70.1).
+Kept as the 22:26 UTC report's script, run on delta_all.csv before the cut was in its err. The three-point c(D) (D 73 measured, B8c)
+and the rows' new err are hp/freezing_cut.py's of the pull request.
 Rows: err_kind 'kernel' (the qd rows) and source T73 or T75 (the pinned rows).
 """
 import csv
