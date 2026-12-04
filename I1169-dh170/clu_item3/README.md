@@ -79,6 +79,32 @@ after 31 min (rustc 23 GB, the machine at 30 of 31 GB), past the 30 min allowed.
   1.0877727272727267+4.79811235253509i (arg det 0x1.b634323558aa0p+0, the stored 0x1.b634323559aa0p+0, 2^-40 apart) and
   the stored value at 0.124 (4 of 4 floats). So the version of `modecount_cx` and multidouble does not explain the one
   differing float. What is left is the platform (libm) or the `hpkernel` side, which was not rebuilt; see the next section.
+- #473, check 5's `pmin` (`run_pmin.sh`, `pmin_b473.{json,log}`, `pmin_v1.{json,log}`, `check_v0.log`): at lambda
+  4.047931818181818+4.79811235253509i the stored min |u_kk| is 0x1.bd344c627b4f8p-15, and V0's `modecount_check.py --quick`
+  exits 1 on it (check 5). bfe5fd54's module, V0 and V1 all give 0x1.bd344c627b4f7p-15 on Linux: one ulp below the stored
+  value (relative 1.28e-16), with ln|det|, arg det and max |u_kk| equal to the stored. So a version does not explain this
+  float either. V1 forms each pivot's modulus with `hypot_f64` (double-double, rounded once; error measured at 2.644 u², not
+  proved) and V0 with libm `hypot`; both give the same bits here, so glibc's `hypot` agrees with `hypot_f64` at this pivot.
+- The Mac run (`mac_run.sh`, below) forms both points with the old module and V1 on macOS, on a plan compared with
+  dh170's (`plan_compare.py`; dh170's: `plan_d30m64_v0.json`, sha256 49ee78f3ef229818, 33 ends). Not run yet: the reading of
+  each outcome is in the post on #1169.
+
+## How often libm is not the correctly rounded value
+
+`libm_probe.py 20000 1`: 20000 random pivots (parts built by `ldexp`, so no libm call makes them), the platform's `hypot`
+(numpy), `log` and `atan2` against mpmath at 200 bits rounded once. `libm_linux.json` stores dh170's outputs, which another
+platform compares with (`--against`); `libm_probe_linux.log` is the run, `libm_probe_linux_against.log` the same platform
+against its own file.
+
+| function | differs from the correctly rounded value, of 20000 | at most | controls (formulas that round twice) differ |
+|---|---|---|---|
+| `hypot` | 92 | 1 ulp | 3389 |
+| `ln` | 3 | 1 ulp | 19999 |
+| `atan2` | 25 | 1 ulp | 19993 |
+
+glibc 2.44 on x86-64, numpy 2.5.4. The counts are of this seed and these inputs, not an estimate of a rate over pivots
+(the pivots of a real elimination are not these inputs). The comparison is itself checked: the outputs against themselves
+differ at 0 and with one moved by an ulp at 1, and the run exits 1 if not. V1 forms none of the three with libm.
 
 ## Why one ulp of the sum is cheap to move
 
@@ -116,6 +142,24 @@ moves by at most 1.11e-7 turn, against a room of 0.49996 turn. No winding count 
 the signs of the pivots and the interchanges (`sign_ln_det`), not from `ln_f64`, so no sign test moves. This is arithmetic
 on stored records and a bound taken as 5e-10, not a run of the counts on V1.
 
+## The Mac run on dh170 from nothing, and the plan-end scan
+
+`mac_run.sh` was run on dh170 as a clean room, in new `WORK` and `OUT` directories (`cleanroom_dh170/`): `setup` and `build` from
+nothing (`setup_build.log`: V1 407 s, b473 383 s at load 9), `libm` alone (`libm_probe.log`: its outputs equal `libm_linux.json`), and
+`run` alone (`run_stage.log`). `all` was not run as one command. The plan equals dh170's (`plan_compare.log`: 33 of 33 ends, sha256
+`49ee78f3ef229818`). The two modules agree with each other and with the earlier runs:
+
+| point | quantity | stored (macOS) | b473 | V1 | matrix sha256 (both) |
+|---|---|---|---|---|---|
+| 1.0877727272727267+4.79811235253509i | arg det | `0x1.b634323559aa0p+0` | `...58aa0p+0` | `...58aa0p+0` | `0ca658036af16309` |
+| 4.047931818181818+4.79811235253509i | min \|u_kk\| | `0x1.bd344c627b4f8p-15` | `...4f7p-15` | `...4f7p-15` | `64d51c593b43d0e2` |
+
+At each point three of the four head floats equal the stored ones (`det_b473.log`, `det_v1.log`).
+
+`segscan_table.txt` (`run_segscan.sh`, exits in `segscan/exits.txt`): the arg point with the plan unmoved and with each of the 18
+powf-derived ends moved one ulp up and down, 37 runs. None gives the stored `...59aa0`: 35 of the 36 moved runs give `...58aa0` and
+one (node 4, end 4, up) gives `...57aa0`. One end at a time, one ulp: several ends together and larger moves are not covered.
+
 ## `modecount_check.py --quick` on both builds
 
 Not yet written: the V1 run, the mutation controls and the plan-end scan were still running at the first push (14:10 UTC
@@ -141,6 +185,18 @@ Commands, from this folder (`HPDIR` is a built hp checkout, the venv `~/Source/c
     ./run_check.sh TAG [opts]         # modecount_check.py --quick on V0 then V1
     ./run_check_one.sh TAG V [opts]   # one build, refuses to overwrite its log
     python3 -I winding_margin.py RAW_DIR [--eps=E] [--json=OUT]   # the margins above
+    python3 -I sample_det.py HPDIR STATE EVALS OUT.json --M=64 --points=RE,IM:RE,IM [--matrix]   # det M's four head
+                                      # floats at chosen lambda against the stored evals; --matrix adds the sha256 of M;
+                                      # exits 1 if a head float differs from the stored (`d30m64_*.json`, `pmin_*.json`)
+    ./run_pmin.sh b473|v1             # the pmin point of check 5, one build
+    python3 -I plan_probe.py HPDIR STATE OUT.json --M=64   # the plan (Taylor segment ends, hex) and its sha256
+    python3 -I plan_compare.py A.json B.json   # PLAN EQUAL or the ends that differ in ulps; exit 1 if they differ
+    ./run_segscan.sh, python3 -I segscan_table.py segscan   # each powf-derived plan end moved one ulp, det at the arg point
+    python3 -I libm_probe.py [N] [SEED] [--out=F] [--against=F]   # libm against the correctly rounded value (above)
+    PY=... HP=... RAW=... WORK=... OUT=... ./mac_run.sh setup|build|libm|run|all   # the run for another machine
+                                      # (`item3_640_clu.patch`: b96e7ba as `git format-patch`, applies to multidouble 6.4.0)
+
+`cleanroom_dh170/`: the Mac run's stages on dh170 from nothing; `segscan/` and `segscan_table.txt`: the plan-end scan.
 
 Sequence of runs: `exits.txt`. `compare.py` first took a change of arg det as pi-shifted before wrapping, which rounds a
 change below 4e-16 to zero; it reduces before shifting now, and every `*_v0_v1.json` was recomputed with it.

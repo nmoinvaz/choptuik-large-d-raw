@@ -8,7 +8,7 @@
 # (item3_640_clu.patch, applied to the 6.4.0 tag). Both are driven by their own commit's Python (modecount_common.py) on the
 # hpkernel of PY, which makes the plan (libm powf) and the Taylor segments the matrix is built on.
 #
-#   PY=<venv python> HP=<hp checkout> RAW=<raw-data clone> WORK=<new dir> OUT=<new dir> ./mac_run.sh [setup|build|run|all]
+#   PY=<venv python> HP=<hp checkout> RAW=<raw-data clone> WORK=<new dir> OUT=<new dir> ./mac_run.sh [setup|build|libm|run|all]
 #
 # PY is the venv python that has hpkernel (main's: dh170's was built from f3ef2182, whose hp/src, hp/python and Cargo.toml
 # equal main's), numpy and mpmath, with cargo on PATH; HP is a git checkout of choptuik-large-d that has both commits (git
@@ -16,6 +16,8 @@
 # multidouble clone; OUT
 # receives the logs and json (a task folder of the raw clone, to be pushed). MD_URL gives another remote for multidouble
 # (default SSH), JOBS the cargo jobs (default 4). Each stage skips what is already done and refuses to overwrite an output.
+# `libm` runs libm_probe.py: this platform's hypot, ln and atan2 (the functions 6.4.0's clu_logdet takes from libm) against
+# the correctly rounded value and against dh170's glibc outputs (libm_linux.json), on inputs no libm call makes.
 # `run` first compares the plan with dh170's (plan_compare.py: PLAN EQUAL or PLAN DIFFERS with the ends): if it differs,
 # the det values below it are on another plan and are read with that, not against the stored value alone.
 set -eu
@@ -56,6 +58,13 @@ build() {
   done
 }
 
+libm() {
+  [ -e "$OUT/libm.json" ] && { echo "$OUT/libm.json exists"; return; }
+  "$PY" -I "$here/libm_probe.py" 20000 1 --against="$here/libm_linux.json" --out="$OUT/libm.json" 2>&1 |
+    tee "$OUT/libm_probe.log" || true
+  echo "libm_probe exit ${PIPESTATUS[0]}" | tee -a "$OUT/libm_probe.log"
+}
+
 run() {
   "$PY" -I -c "import hpkernel, numpy, mpmath, platform; print('hpkernel', hpkernel.__file__); print('numpy', numpy.__version__, platform.platform())"
   ls -l "$("$PY" -I -c 'import hpkernel, os; print(os.path.dirname(hpkernel.__file__))')"/*.so
@@ -72,12 +81,14 @@ run() {
   for v in b473 v1; do
     echo "== $v"; grep -h '  lambda \|arg det\|pmin\|matrix sha' "$OUT/det_$v.log" | cut -c1-200
   done
+  [ -e "$OUT/libm_probe.log" ] && { echo "== libm"; grep -h 'differs\|control\|exit' "$OUT/libm_probe.log" | cut -c1-220; }
   echo "== dh170, Linux x86-64: arg point ...58aa0p+0 and pmin point ...b4f7p-15 with b473, V0 and v1 alike"
 }
 
 case $stage in
   setup) setup ;;
   build) build ;;
+  libm) libm ;;
   run) run ;;
-  all) setup; build; run ;;
+  all) setup; build; libm; run ;;
 esac
