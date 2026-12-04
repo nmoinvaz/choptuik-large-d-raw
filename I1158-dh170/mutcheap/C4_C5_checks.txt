@@ -1,0 +1,37 @@
+## C4 stale log against new log (name, verdict, exit)
+old names: 11 equal: 8 differ: ['fp_series_M3', 'fp_series_M5', 'fp_cdrop_M3']
+   fp_series_M3 old ('caught', 3, 'MISMATCH') new ('caught', 0, 'OK')
+   fp_series_M5 old ('caught', 3, 'MISMATCH') new ('caught', 0, 'OK')
+   fp_cdrop_M3 old ('caught', 1, 'MISMATCH') new ('caught', 0, 'OK')
+names only in new: ['S_series_M3_box', 'S_series_M5_box'] [('caught', 0, 'OK'), ('caught', 0, 'OK')]
+C4 PASS
+
+## C5 JSON after the run
+ M solver/proof/lemmas_M_runs/mutations_M.json
+ M solver/proof/lemmas_M_runs/mutations_cheap.log
+ solver/proof/lemmas_M_runs/mutations_M.json    | 28 +++++++++++++-------------
+ solver/proof/lemmas_M_runs/mutations_cheap.log | 26 +++++++++++++-----------
+ 2 files changed, 28 insertions(+), 26 deletions(-)
+entries old/new: 21 21 same names: True all matches: True
+non-cheap entries byte-equal: True ['cover_check_M3', 'cover_drop_M3', 'cover_sign_M3', 'c1_truth_M3', 'c1_nov_M3', 'jump_partial_M3', 'jump_swap_M3', 'jump_coords_M3']
+  fp_series_M3     changed fields: ['sec']
+  fp_series_M5     changed fields: ['sec']
+  fp_cdrop_M3      changed fields: ['sec']
+  fp_diagpath_M3   changed fields: ['sec']
+  fp_control_r0    changed fields: ['sec']
+  fp_m1            changed fields: ['tail', 'sec']
+  usys_label       changed fields: ['sec']
+  usys_clean       changed fields: ['sec']
+  S_series_M3      changed fields: ['sec']
+  S_series_M3_box  changed fields: ['sec']
+  S_series_M5_box  changed fields: ['sec']
+  S_control_rp     changed fields: ['sec']
+  disc_m1          changed fields: ['sec']
+  cover_check_M3   changed fields: []
+  cover_drop_M3    changed fields: []
+  cover_sign_M3    changed fields: []
+  c1_truth_M3      changed fields: []
+  c1_nov_M3        changed fields: []
+  jump_partial_M3  changed fields: []
+  jump_swap_M3     changed fields: []
+  jump_coords_M3   changed fields: []

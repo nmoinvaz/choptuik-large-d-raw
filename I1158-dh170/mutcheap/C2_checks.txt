@@ -1,0 +1,30 @@
+## C2 new log
+mutations_cheap_new.log: 13 entries, 13 OK
+PASS
+rc=0
+
+## C2 control 1: stale log of 4e987d15 (must fail)
+rc=1 (stale)
+
+## C2 control 2: one OK changed to MISMATCH (must fail)
+1c1
+< fp_diagpath_M3   expected caught  exit 0: OK   (0.3 s)  MUTATION diagpath: refused (the diag split
+---
+> fp_diagpath_M3   expected caught  exit 0: MISMATCH   (0.3 s)  MUTATION diagpath: refused (the diag
+  FAIL: fp_diagpath_M3: tag MISMATCH disagrees with expected caught and exit 0
+  FAIL: fp_diagpath_M3: MISMATCH (expected caught, exit 0)
+FAIL (2 problems)
+rc=1
+
+## C2 control 3: one line dropped (must fail)
+mut_one_dropped.txt: 12 entries, 12 OK
+  FAIL: entry names ['fp_series_M3', 'fp_series_M5', 'fp_cdrop_M3', 'fp_diagpath_M3', 'fp_control_r0', 'fp_m1', 'usys_label', 'usys_clean', 'S_series_M3_box', 'S_series_M5_box', 'S_control_rp', 'disc_m1'] differ from CHEAP's ['fp_series_M3', 'fp_series_M5', 'fp_cdrop_M3', 'fp_diagpath_M3', 'fp_control_r0', 'fp_m1', 'usys_label', 'usys_clean', 'S_series_M3', 'S_series_M3_box', 'S_series_M5_box', 'S_control_rp', 'disc_m1']
+FAIL (1 problems)
+rc=1
+
+## C2 control 4: an exit code edited but the OK tag kept (must fail)
+mut_exit_edited.txt: 13 entries, 13 OK
+  FAIL: fp_series_M3: tag OK disagrees with expected caught and exit 3
+  FAIL: fp_series_M3: JSON has expected caught exit 0
+FAIL (2 problems)
+rc=1
