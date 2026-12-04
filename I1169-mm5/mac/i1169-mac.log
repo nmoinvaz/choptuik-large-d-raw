@@ -1,0 +1,162 @@
+start 2026-12-04 14:51:31 UTC
+Preparing worktree (detached HEAD bfe5fd54)
+HEAD is now at bfe5fd54 Merge wip/i265: the series gate after the solve, and --centre_tol (#265, #270)
+Preparing worktree (detached HEAD 90fa4f57)
+HEAD is now at 90fa4f57 Bump modecount_cx's pins to multidouble 6.4.0 and multishoot 5.1.0
+ 1 file changed, 391 insertions(+), 17 deletions(-)
+ Downloading crates ...
+  Downloaded multidouble v4.0.0
+   Compiling target-lexicon v0.13.5
+   Compiling autocfg v1.5.1
+   Compiling crossbeam-utils v0.8.23
+   Compiling proc-macro2 v1.0.107
+   Compiling crossbeam-epoch v0.9.21
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling num-traits v0.2.19
+   Compiling crossbeam-deque v0.8.8
+   Compiling libc v0.2.191
+   Compiling pyo3-build-config v0.30.1
+   Compiling rayon-core v1.13.0
+   Compiling pyo3-macros-backend v0.30.1
+   Compiling syn v3.0.9
+   Compiling matrixmultiply v0.3.11
+   Compiling heck v0.5.0
+   Compiling pyo3-ffi v0.30.1
+   Compiling pyo3 v0.30.1
+   Compiling rawpointer v0.2.1
+   Compiling either v1.19.0
+   Compiling num-integer v0.1.47
+   Compiling rayon v1.12.0
+   Compiling num-complex v0.4.6
+   Compiling numpy v0.30.0
+   Compiling once_cell v1.21.4
+   Compiling ndarray v0.17.2
+   Compiling rustc-hash v2.1.3
+   Compiling multidouble v4.0.0
+   Compiling pyo3-macros v0.30.1
+   Compiling hpkernel v0.1.0 (/Users/nathan/scratch/i1169-mac/cx-b473/hp)
+   Compiling modecount_cx v0.1.0 (/Users/nathan/scratch/i1169-mac/cx-b473/hp/modecount_cx)
+    Finished `release` profile [optimized] target(s) in 57.27s
+modecount_cx ok /Users/nathan/scratch/i1169-mac/cx-b473/hp/modecount_cx/build/modecount_cx.cpython-314-darwin.so
+real 57.47
+user 67.35
+sys 2.19
+     Locking 1 package to highest compatible version
+      Adding multidouble v6.4.0 (/Users/nathan/scratch/i1169-mac/multidouble-640)
+   Compiling target-lexicon v0.13.5
+   Compiling autocfg v1.5.1
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling proc-macro2 v1.0.107
+   Compiling crossbeam-deque v0.8.8
+   Compiling unicode-ident v1.0.27
+   Compiling rayon-core v1.13.0
+   Compiling quote v1.0.47
+   Compiling num-traits v0.2.19
+   Compiling pyo3-macros-backend v0.30.1
+   Compiling libc v0.2.191
+   Compiling pyo3-build-config v0.30.1
+   Compiling either v1.19.0
+   Compiling syn v3.0.9
+   Compiling matrixmultiply v0.3.11
+   Compiling heck v0.5.0
+   Compiling pyo3-ffi v0.30.1
+   Compiling rayon v1.12.0
+   Compiling pyo3 v0.30.1
+   Compiling rawpointer v0.2.1
+   Compiling num-integer v0.1.47
+   Compiling num-complex v0.4.6
+   Compiling numpy v0.30.0
+   Compiling once_cell v1.21.4
+   Compiling ndarray v0.17.2
+   Compiling rustc-hash v2.1.3
+   Compiling multidouble v6.4.0 (/Users/nathan/scratch/i1169-mac/multidouble-640)
+   Compiling pyo3-macros v0.30.1
+   Compiling multisolver v0.3.1
+   Compiling multishoot v5.1.0
+   Compiling hpkernel v0.1.0 (/Users/nathan/scratch/i1169-mac/cx-v1/hp)
+   Compiling modecount_cx v0.1.0 (/Users/nathan/scratch/i1169-mac/cx-v1/hp/modecount_cx)
+    Finished `release` profile [optimized] target(s) in 40.85s
+modecount_cx ok /Users/nathan/scratch/i1169-mac/cx-v1/hp/modecount_cx/build/modecount_cx.cpython-314-darwin.so
+real 41.04
+user 61.93
+sys 2.02
+macOS-27.2.1-arm64-arm-64bit-Mach-O, numpy 2.5.4, python 3.14.10, N 20000 seed 1
+hypot  differs from the correctly rounded value at 3333 of 20000 (at most 1 ulp); control 3389 of 20000; outputs sha256 f6089a38f707692f; differs from /Users/nathan/Source/raw-wt-i1169/I1169-dh170/clu_item3/libm_linux.json at 3339 of 20000
+ln     differs from the correctly rounded value at 1 of 20000 (at most 1 ulp); control 19999 of 20000; outputs sha256 7f85a8988b5e18ba; differs from /Users/nathan/Source/raw-wt-i1169/I1169-dh170/clu_item3/libm_linux.json at 817 of 20000
+atan2  differs from the correctly rounded value at 199 of 20000 (at most 1 ulp); control 19961 of 20000; outputs sha256 5f3b87bb8d3169f8; differs from /Users/nathan/Source/raw-wt-i1169/I1169-dh170/clu_item3/libm_linux.json at 210 of 20000
+control of the comparison: own outputs against themselves 0 differ (must be 0); one moved by an ulp 1 (must be 1)
+libm_probe exit 0
+hpkernel /Users/nathan/venv-i1157/lib/python3.14/site-packages/hpkernel/__init__.py
+numpy 2.5.4 macOS-27.2.1-arm64-arm-64bit-Mach-O
+-rwxr-xr-x  1 nathan  staff  69552328 Dec  4 03:25 /Users/nathan/venv-i1157/lib/python3.14/site-packages/hpkernel/_hpkernel.cpython-314-darwin.so
+Traceback (most recent call last):
+  File "/Users/nathan/Source/raw-wt-i1169/I1169-dh170/clu_item3/plan_probe.py", line 51, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/raw-wt-i1169/I1169-dh170/clu_item3/plan_probe.py", line 39, in main
+    zh, zl, meta, kf, _ = mc.prepare(os.path.abspath(state), int(opts["M"]) if "M" in opts else None, 1, kf, print)
+                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/scratch/i1169-mac/cx-v1/hp/modecount_common.py", line 200, in prepare
+    zh, zl, meta = load(path)
+                   ~~~~^^^^^^
+  File "/Users/nathan/venv-i1157/lib/python3.14/site-packages/hpkernel/driver.py", line 409, in load
+    d = np.load(path)
+  File "/Users/nathan/venv-i1157/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nathan/Source/raw-wt-i1169/I609-macm3/states/modecount_state_D30.0688_M64.npz'
+dh170 plan (Linux x86-64, hpkernel of f3ef2182): sha256 49ee78f3ef229818, 33 ends, segments per node [8, 6, 6, 6, 7]
+Traceback (most recent call last):
+  File "/Users/nathan/Source/raw-wt-i1169/I1169-dh170/clu_item3/plan_compare.py", line 39, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/raw-wt-i1169/I1169-dh170/clu_item3/plan_compare.py", line 20, in main
+    a, b = (json.load(open(p)) for p in sys.argv[1:3])
+    ^^^^
+  File "/Users/nathan/Source/raw-wt-i1169/I1169-dh170/clu_item3/plan_compare.py", line 20, in <genexpr>
+    a, b = (json.load(open(p)) for p in sys.argv[1:3])
+                      ~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nathan/Source/raw-wt-i1169/I1169-mm5/mac/plan.json'
+Traceback (most recent call last):
+  File "/Users/nathan/Source/raw-wt-i1169/I1169-dh170/clu_item3/sample_det.py", line 93, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/raw-wt-i1169/I1169-dh170/clu_item3/sample_det.py", line 56, in main
+    st = setup(os.path.abspath(state), M=int(opts["M"]) if "M" in opts else None,
+               threads=int(opts.get("threads", 1)), kf=kf, fmax=float(opts.get("fmax", 1e-15)), log=log)
+  File "/Users/nathan/scratch/i1169-mac/cx-b473/hp/modecount_common.py", line 227, in setup
+    zh, zl, meta, kf, saved = prepare(path, M, threads, kf, log, fit, centre_tol)
+                              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/scratch/i1169-mac/cx-b473/hp/modecount_common.py", line 200, in prepare
+    zh, zl, meta = load(path)
+                   ~~~~^^^^^^
+  File "/Users/nathan/venv-i1157/lib/python3.14/site-packages/hpkernel/driver.py", line 409, in load
+    d = np.load(path)
+  File "/Users/nathan/venv-i1157/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nathan/Source/raw-wt-i1169/I609-macm3/states/modecount_state_D30.0688_M64.npz'
+Traceback (most recent call last):
+  File "/Users/nathan/Source/raw-wt-i1169/I1169-dh170/clu_item3/sample_det.py", line 93, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/raw-wt-i1169/I1169-dh170/clu_item3/sample_det.py", line 56, in main
+    st = setup(os.path.abspath(state), M=int(opts["M"]) if "M" in opts else None,
+               threads=int(opts.get("threads", 1)), kf=kf, fmax=float(opts.get("fmax", 1e-15)), log=log)
+  File "/Users/nathan/scratch/i1169-mac/cx-v1/hp/modecount_common.py", line 227, in setup
+    zh, zl, meta, kf, saved = prepare(path, M, threads, kf, log, fit, centre_tol)
+                              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/scratch/i1169-mac/cx-v1/hp/modecount_common.py", line 200, in prepare
+    zh, zl, meta = load(path)
+                   ~~~~^^^^^^
+  File "/Users/nathan/venv-i1157/lib/python3.14/site-packages/hpkernel/driver.py", line 409, in load
+    d = np.load(path)
+  File "/Users/nathan/venv-i1157/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nathan/Source/raw-wt-i1169/I609-macm3/states/modecount_state_D30.0688_M64.npz'
+
+== plan
+i1169mac rc 1
