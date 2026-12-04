@@ -1,0 +1,5 @@
+/Users/nathan/Source/choptuik-large-d-raw/I1157-mm5/bits/bits_1157_mm5.sh: line 74:  5770 Terminated: 15          ( while true; do
+    a=$(avail); if awk "BEGIN {exit !($a < $KILL_GB)}"; then
+        echo "watchdog $(t): $a GB left, killing the build" >> $O/exits.txt; pkill -f "$W/"; exit 0;
+    fi; sleep 3;
+done )
