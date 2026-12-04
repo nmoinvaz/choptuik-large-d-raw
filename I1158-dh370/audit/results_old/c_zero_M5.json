@@ -1,0 +1,28 @@
+{
+ "id": "c_zero_M5",
+ "fam": "lemmas_M",
+ "cmd": "$PY refine_zero_M.py --M=5 --A=2.718579189 --wf=0.999228404 --x=0.149203575,0.014719052,0.008405347,0.001470345 --json=lemmas_M_runs/zero_M5.json > lemmas_M_runs/zero_M5.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 164.2,
+ "timed_out": false,
+ "files": {
+  "lemmas_M_runs/zero_M5.log": {
+   "status": "differs",
+   "lines": 19,
+   "new_lines": 18,
+   "differ": 18,
+   "max_rel": 1.1081255771006464,
+   "structural": 6,
+   "example": "line 1: new '   level 5 solved: |r_5| 6.18e-10  (19 residuals, T s)  [25 s total]' stored '   level 5 solved: |r_5| 4.45e-10  (22 residuals, T s)  [271 s total]'"
+  },
+  "lemmas_M_runs/zero_M5.json": {
+   "status": "differs",
+   "leaves": 25,
+   "differ": 18,
+   "max_rel": 1.7847207797999791,
+   "structural": 0,
+   "example": "/r_demixed_0.2[0]"
+  }
+ }
+}

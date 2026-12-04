@@ -1,0 +1,21 @@
+{
+ "id": "c_ec_K19",
+ "fam": "entire_cert",
+ "cmd": "$PY entire_cert.py 19 --scan ../inner_amp/scan39J1250 > logs/entire_cert_K19.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 0.4,
+ "timed_out": false,
+ "files": {
+  "logs/entire_cert_K19.log": {
+   "status": "differs",
+   "lines": 54,
+   "new_lines": 10,
+   "differ": 54,
+   "max_rel": 0.0,
+   "structural": 54,
+   "example": "line 1: new 'Traceback (most recent call last):' stored '1. ratio law sigma_k/sigma_{k+1} = (k + beta)/kappa_*  (entire, order 1, type |kappa_*| in'",
+   "kind": ""
+  }
+ }
+}

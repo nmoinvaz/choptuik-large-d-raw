@@ -1,0 +1,17 @@
+{
+ "id": "f_eco_probe",
+ "fam": "entire_cert",
+ "cmd": "( $PY entire_cert_omega_probe.py; echo \"exit $?\" ) > logs/entire_cert_omega_probe.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 0.4,
+ "timed_out": false,
+ "files": {
+  "logs/entire_cert_omega_probe.log": {
+   "status": "equal",
+   "lines": 54,
+   "differ": 0,
+   "example": ""
+  }
+ }
+}

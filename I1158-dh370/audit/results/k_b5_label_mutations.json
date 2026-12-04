@@ -1,0 +1,15 @@
+{
+ "id": "k_b5_label_mutations",
+ "fam": "b5",
+ "cmd": "( for m in Ct2 scale; do $PY b5_label.py check --mutate=$m 2>&1 | grep -E 'FAIL|MUTATION'; echo \"exit $?\"; done; $PY b5_jump.py --mutate=sum 2>&1 | tail -n 1 ) > b5_label_mutations.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 6.1,
+ "timed_out": false,
+ "files": {
+  "b5_label_mutations.log": {
+   "status": "equal",
+   "lines": 6
+  }
+ }
+}

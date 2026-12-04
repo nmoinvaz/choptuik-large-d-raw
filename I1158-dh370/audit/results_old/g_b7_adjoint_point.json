@@ -1,0 +1,21 @@
+{
+ "id": "g_b7_adjoint_point",
+ "fam": "b7",
+ "cmd": "$PY b7_adjoint.py adjoint --box=b7_box_point.json --out=b7_adjoint_point_new.json > b7_point_adjoint.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 37.7,
+ "timed_out": false,
+ "files": {
+  "b7_point.log": {
+   "status": "equal",
+   "lines": 8,
+   "differ": 0,
+   "example": ""
+  },
+  "b7_adjoint_point.json": {
+   "status": "equal",
+   "leaves": 33
+  }
+ }
+}

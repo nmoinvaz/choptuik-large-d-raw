@@ -1,0 +1,21 @@
+{
+ "id": "am_A_M_controls_M1",
+ "fam": "A_M",
+ "cmd": "$PY certify_M.py controls --box=data/A_M_box_M1_1e-9.json > logs/A_M_controls_M1.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 0.2,
+ "timed_out": false,
+ "files": {
+  "logs/A_M_controls_M1.log": {
+   "status": "differs",
+   "lines": 10,
+   "new_lines": 10,
+   "differ": 6,
+   "max_rel": 0.0027472527472527496,
+   "structural": 0,
+   "example": "line 1: new 'C0 clean: expected pass, got pass (relative margins +8.64e-01, +9.77e-01)  OK' stored 'C0 clean: expected pass, got pass (relative margins +8.63e-01, +9.76e-01)  OK'",
+   "kind": ""
+  }
+ }
+}

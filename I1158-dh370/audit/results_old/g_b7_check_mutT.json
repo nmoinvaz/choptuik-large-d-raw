@@ -1,0 +1,17 @@
+{
+ "id": "g_b7_check_mutT",
+ "fam": "b7",
+ "cmd": "$PY b7_adjoint.py check --adj=b7_adjoint_point.json --start=b7_box_point.json --mutate=transpose > b7_checks_mutT.log 2>&1",
+ "exit": 3,
+ "expected_exit": 1,
+ "sec": 626.4,
+ "timed_out": false,
+ "files": {
+  "b7_checks.log": {
+   "status": "differs",
+   "lines": 9,
+   "differ": 1,
+   "example": "MUTATION transpose: the check must FAIL: NOT caught"
+  }
+ }
+}

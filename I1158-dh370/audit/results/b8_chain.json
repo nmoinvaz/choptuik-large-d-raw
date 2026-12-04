@@ -1,0 +1,174 @@
+{
+ "id": "b8_chain",
+ "fam": "b8",
+ "cmd": "b8_chain_regen.sh",
+ "exit": 0,
+ "expected_exit": 0,
+ "files": {
+  "b5_jump.json": {
+   "status": "equal",
+   "leaves": 16
+  },
+  "b5_jump.log": {
+   "status": "equal",
+   "lines": 16
+  },
+  "b5_jump_d0_1e6.json": {
+   "status": "equal",
+   "leaves": 16
+  },
+  "b5_jump_d0_1e6.log": {
+   "status": "equal",
+   "lines": 16
+  },
+  "b5_jump_d0_1e7.json": {
+   "status": "equal",
+   "leaves": 16
+  },
+  "b5_jump_d0_1e7.log": {
+   "status": "equal",
+   "lines": 16
+  },
+  "b5_threshold.log": {
+   "status": "equal",
+   "lines": 29
+  },
+  "b7_ift.json": {
+   "status": "equal",
+   "leaves": 1024
+  },
+  "b7_ift.log": {
+   "status": "equal",
+   "lines": 41
+  },
+  "b7_ift_d0_0.log": {
+   "status": "equal",
+   "lines": 41
+  },
+  "b7_ift_d0_1e6.log": {
+   "status": "equal",
+   "lines": 41
+  },
+  "b7_ift_mutJD.log": {
+   "status": "equal",
+   "lines": 42
+  },
+  "b8m_atoms_K4.log": {
+   "status": "equal",
+   "lines": 106
+  },
+  "b8m_h8_K4_L104.68_k0.85.log": {
+   "status": "equal",
+   "lines": 12
+  },
+  "b8m_h8_K4_L73.89.log": {
+   "status": "equal",
+   "lines": 12
+  },
+  "b8m_h8_K4_L73.89_d0_1e6.log": {
+   "status": "equal",
+   "lines": 12
+  },
+  "b8m_h8_K4_L73.89_d0_1e7.log": {
+   "status": "equal",
+   "lines": 12
+  },
+  "b8m_lc_K4.log": {
+   "status": "differs",
+   "leaves": 260,
+   "differ": 24,
+   "max_rel": 1.0361849095490626e-14,
+   "structural": 0,
+   "example": "0/lip/perron_float",
+   "kind": "JSON lines"
+  },
+  "b8m_lc_K4.out": {
+   "status": "differs",
+   "lines": 44,
+   "differ": 1,
+   "max_rel": 1.0361849095490626e-14,
+   "kind": "JSON lines by leaf, run times ignored"
+  },
+  "b8m_lc_K4_mut_rho2L.log": {
+   "status": "equal",
+   "leaves": 121,
+   "kind": "JSON lines, run times ignored"
+  },
+  "b8m_lc_K4_mut_rho2L.out": {
+   "status": "equal",
+   "lines": 2,
+   "differ": 0,
+   "max_rel": 0.0,
+   "kind": "JSON lines by leaf, run times ignored"
+  },
+  "b8m_lc_lip.json": {
+   "status": "equal",
+   "leaves": 1624
+  },
+  "b8m_lc_lipcheck.log": {
+   "status": "equal",
+   "lines": 1
+  },
+  "b8m_lc_numcheck_mut.log": {
+   "status": "equal",
+   "lines": 10
+  },
+  "b8m_lc_numcheck_n1e3.log": {
+   "status": "differs",
+   "lines": 6,
+   "new_lines": 6,
+   "differ": 1,
+   "max_rel": 0.1785714285714287,
+   "structural": 0,
+   "example": "line 2: new '(1) R_c(1) (Cauchy mean on |x - 1| = 0.02): |R_c(1)|_1 = 5.985e-18 = 4.94e-08 |d|; jump of' stored '(1) R_c(1) (Cauchy mean on |x - 1| = 0.02): |R_c(1)|_1 = 5.985e-18 = 4.94e-08 |d|; jump of'",
+   "kind": ""
+  },
+  "b8m_lcj.json": {
+   "status": "equal",
+   "leaves": 41
+  },
+  "b8m_lcj.log": {
+   "status": "equal",
+   "lines": 13
+  },
+  "b8m_lcj_mutations.log": {
+   "status": "equal",
+   "lines": 4
+  },
+  "b8m_scan_K4_box.log": {
+   "status": "equal",
+   "leaves": 202,
+   "kind": "JSON lines, run times ignored"
+  },
+  "b8m_scan_K4_box.out": {
+   "status": "equal",
+   "leaves": 202,
+   "kind": "JSON lines, run times ignored"
+  },
+  "b8m_scan_K4_d0.log": {
+   "status": "equal",
+   "leaves": 169,
+   "kind": "JSON lines, run times ignored"
+  },
+  "b8m_scan_K4_d0_1e6.log": {
+   "status": "equal",
+   "leaves": 47,
+   "kind": "JSON lines, run times ignored"
+  },
+  "b8m_scan_K4_d0_1e7.log": {
+   "status": "equal",
+   "leaves": 47,
+   "kind": "JSON lines, run times ignored"
+  },
+  "b8m_scan_K4_fixedZ.log": {
+   "status": "equal",
+   "leaves": 48,
+   "kind": "JSON lines, run times ignored"
+  },
+  "b8m_scan_K4_k0.85.log": {
+   "status": "equal",
+   "leaves": 48,
+   "kind": "JSON lines, run times ignored"
+  }
+ }
+}

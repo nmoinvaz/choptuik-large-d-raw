@@ -1,0 +1,15 @@
+{
+ "id": "j_b7_checks",
+ "fam": "b7",
+ "cmd": "( $PY b7_adjoint.py check --adj=b7_adjoint_point.json --start=b7_box_point.json; echo \"exit $?\"; $PY b7_adjoint.py adjoint --box=b7_box_point.json --out=b7_adjoint_point_mutT.json --mutate=transpose > b7_adjoint_mutT.out 2>&1; $PY b7_adjoint.py check --adj=b7_adjoint_point_mutT.json --start=b7_box_point.json --mutate=transpose; echo \"exit $?\"; $PY b7_ift.py --adj=b7_adjoint.json --jump=b5_jump_d0_1e7.json --mutate=JD 2>&1 | tail -n 2; echo \"exit $?\" ) > b7_checks.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 1237.3,
+ "timed_out": false,
+ "files": {
+  "b7_checks.log": {
+   "status": "equal",
+   "lines": 19
+  }
+ }
+}

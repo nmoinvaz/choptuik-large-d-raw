@@ -1,0 +1,24 @@
+{
+ "id": "b7_mutT",
+ "fam": "b7",
+ "cmd": "$PY b7_adjoint.py adjoint --box=b7_box_point.json --out=b7_adjoint_point_mutT.json --mutate=transpose > b7_adjoint_point_mutT.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 53.3,
+ "timed_out": false,
+ "files": {
+  "b7_adjoint_point_mutT.json": {
+   "status": "equal",
+   "leaves": 33
+  },
+  "b7_adjoint_mutT.log": {
+   "status": "differs",
+   "lines": 8,
+   "new_lines": 8,
+   "differ": 8,
+   "max_rel": 0.0738255033557047,
+   "structural": 0,
+   "example": "line 1: new 'adjoint run 0.3 -> 0.09: 196 steps, T s; state radius at 0.09 9.15e-12; chi relative radiu' stored 'adjoint run 0.3 -> 0.09: 196 steps, T s; state radius at 0.09 9.04e-12; chi relative radiu'"
+  }
+ }
+}

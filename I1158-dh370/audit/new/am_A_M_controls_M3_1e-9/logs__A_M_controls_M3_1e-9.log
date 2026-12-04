@@ -1,0 +1,11 @@
+C0 clean: expected pass, got fail (relative margins +9.46e-01, +9.71e-01, -8.77e+01, -8.77e+01)  UNEXPECTED
+C1 jump sign flipped, D_nu + conj D_-nu: expected fail, got fail (relative margins -6.97e+08, -3.58e+08, -9.20e+06, -1.19e+07)  OK
+C2 conjugation dropped, D_nu - D_-nu: expected fail, got fail (relative margins -1.41e+08, -5.39e+08, -7.70e+05, -1.65e+07)  OK
+C3 -conj J (null: same zeros): expected pass, got fail (relative margins +9.46e-01, +9.71e-01, -8.77e+01, -8.77e+01)  UNEXPECTED
+C4 J_nu -> (nu + 1) J_nu (null: same zeros): expected pass, got fail (relative margins +9.46e-01, +9.71e-01, -8.77e+01, -8.77e+01)  UNEXPECTED
+C5 zero planted outside, moved by 2h in A: expected fail, got fail (relative margins -1.05e+00, +9.71e-01, -8.77e+01, -8.77e+01)  OK
+C6 zero planted inside, moved by (h/2, -3h/10, w/4, ...): expected pass, got fail (relative margins +4.46e-01, +6.71e-01, -8.79e+01, -8.80e+01)  UNEXPECTED
+C6b zero planted inside, moved by half the clean margins (alternating signs): expected pass, got fail (relative margins +4.73e-01, +4.86e-01, -8.77e+01, -8.77e+01)  UNEXPECTED
+C7 g(p^) widened by 1e3 h |S| in the outer components: expected fail, got fail (relative margins -1.03e+03, -9.94e+02, -8.77e+01, -8.77e+01)  OK
+C8 zero planted outside in the first higher-harmonic coordinate, moved by 2w: expected fail, got fail (relative margins +9.46e-01, +9.71e-01, -8.97e+01, -8.77e+01)  OK
+CONTROLS SOME UNEXPECTED

@@ -1,0 +1,15 @@
+{
+ "id": "b3_scan_M5",
+ "fam": "b3",
+ "cmd": "$PY b3_scan_all.py --set=M5 > b3_scan_M5.log 2>&1",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 39.8,
+ "timed_out": false,
+ "files": {
+  "b3_scan_M5.log": {
+   "status": "equal",
+   "lines": 80
+  }
+ }
+}

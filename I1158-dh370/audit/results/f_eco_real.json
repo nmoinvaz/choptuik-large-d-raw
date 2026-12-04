@@ -1,0 +1,23 @@
+{
+ "id": "f_eco_real",
+ "fam": "entire_cert",
+ "cmd": "( $PY entire_cert_omega.py real; echo \"exit $?\"; for m in box tail homega holdout node node10 holdT coef; do echo; echo \"=== mutate: $m\"; $PY entire_cert_omega.py real --mutate=$m; echo \"exit $?\"; done ) > logs/entire_cert_omega_real.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 9.7,
+ "timed_out": false,
+ "files": {
+  "logs/entire_cert_omega_real.log": {
+   "status": "equal",
+   "lines": 263
+  },
+  "logs/entire_cert_omega_real.json": {
+   "status": "differs",
+   "leaves": 402,
+   "differ": 7,
+   "max_rel": 7.416534685261976e-16,
+   "structural": 0,
+   "example": "/HT/b_raw"
+  }
+ }
+}

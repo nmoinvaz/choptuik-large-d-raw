@@ -196,3 +196,14 @@ Code of origin/main 130ec6b3 (the 12 later commits touch only `hp/`, `notes/` an
   (`run_step5_path.sh`): all five exit as expected (`exits.tsv`): the point 151 s, each b7_ift 1 s. `lemma6_path_point.json` and
   `b7_ift.json` equal the committed files (0 leaves differ by `step5_compare.load_leaves`; a planted 1e-7 change to `state_rad` is seen as
   1 leaf); the four step logs equal the committed logs (the d0 logs apart from the appended `exit 0`).
+- `audit/`: the audit of every stored output under `solver/proof` (530 files: `data/`, `logs/`, `lemma*_runs*/`, top-level logs and
+  records; the 83 `review_*/` records and 19 `capd_check/` files, external code, are listed only). 166 units rerun at
+  `wip/i1158-audit` b28418ba, one process each, 1.84 h of unit time, every exit as expected; `audit.tsv` has one row per stored file
+  with its status (equal, differs with the size, not reproducible, skipped, in `step5_inventory`, listed), cause and command.
+  `audit/README.md` lists the tools and how to rebuild the table.
+- `step5-box/`: `step5_run.py` at f0284586 (`run_step5_box.sh`) for the box regeneration of part 1: ten steps (the point, the box, four
+  `b7_ift`, the jump, its coordinates and swap, the Krawczyk step), every exit as expected (`exits.tsv`; `lemma6_jump_swap` exits 2 as
+  expected). Its `README.md` is written by `step5_run.py` and names #1159 in its issue line.
+- `lemma6a_bisect/`: `run.sh` runs `lemma6_jump.py --box=lemma6_path_box_1e-9.json` on the stored box at 618697c8 (before the la switch),
+  at 1f88b37a and at main (exit 0 each). The final state radius is 2.08e-09, 2.38e-09 and 2.38e-09: the la switch moves it, and main
+  equals 1f88b37a.

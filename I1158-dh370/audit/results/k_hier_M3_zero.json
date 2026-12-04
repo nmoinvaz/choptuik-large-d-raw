@@ -1,0 +1,21 @@
+{
+ "id": "k_hier_M3_zero",
+ "fam": "lemmas_M",
+ "cmd": "$PY -u ../inner_stokes/hier.py 3 2.7265 1.0156 --x=0.1445,0.01118 --xi1=0.2 --procs 1 > lemmas_M_runs/hier_M3_zero.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 76.0,
+ "timed_out": false,
+ "files": {
+  "lemmas_M_runs/hier_M3_zero.log": {
+   "status": "differs",
+   "lines": 25,
+   "new_lines": 25,
+   "differ": 22,
+   "max_rel": 1.0,
+   "structural": 5,
+   "example": "line 4: new '   level 3 solved: |r_3| 5.53e-11  (12 residuals, T s)  [6 s total]' stored '   level 3 solved: |r_3| 9.49e-11  (17 residuals, T s)  [45 s total]'",
+   "kind": ""
+  }
+ }
+}

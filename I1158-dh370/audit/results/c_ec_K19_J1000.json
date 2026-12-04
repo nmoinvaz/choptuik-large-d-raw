@@ -1,0 +1,15 @@
+{
+ "id": "c_ec_K19_J1000",
+ "fam": "entire_cert",
+ "cmd": "$PY entire_cert.py 19 --scan ../inner_amp/scan39J1000 > logs/entire_cert_K19.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 5.4,
+ "timed_out": false,
+ "files": {
+  "logs/entire_cert_K19.log": {
+   "status": "equal",
+   "lines": 54
+  }
+ }
+}

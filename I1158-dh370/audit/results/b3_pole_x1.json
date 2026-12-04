@@ -1,0 +1,15 @@
+{
+ "id": "b3_pole_x1",
+ "fam": "b3",
+ "cmd": "$PY b3_pole_stability.py b3_outer_M3_K100.json B0 --x=1 --target=0.711,0.0 --r=0.3 --Ks=100,97,94,90,86,80 > b3_pole_stability_M3_B0_x1.log 2>&1",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 30.6,
+ "timed_out": false,
+ "files": {
+  "b3_pole_stability_M3_B0_x1.log": {
+   "status": "equal",
+   "lines": 6
+  }
+ }
+}

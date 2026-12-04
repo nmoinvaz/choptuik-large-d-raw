@@ -1,0 +1,24 @@
+{
+ "id": "b3_outer_M5",
+ "fam": "b3",
+ "cmd": "$PY b3_outer_M.py 5 70 --prec=400 --out=b3_outer_M5_K70.json > b3_outer_M5_K70.log 2>&1",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 134.9,
+ "timed_out": false,
+ "files": {
+  "b3_outer_M5_K70.json": {
+   "status": "equal",
+   "leaves": 11350
+  },
+  "b3_outer_M5_K70.log": {
+   "status": "differs",
+   "lines": 15,
+   "new_lines": 15,
+   "differ": 14,
+   "max_rel": 1.0,
+   "structural": 0,
+   "example": "line 1: new '  order 5  0.0s' stored '  order 5  0.1s'"
+  }
+ }
+}

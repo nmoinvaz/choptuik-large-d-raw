@@ -1,0 +1,15 @@
+{
+ "id": "i_h8_centre",
+ "fam": "b8",
+ "cmd": "( $PY b8m_h8.py 4 73.89 --centre; echo \"exit $?\"; echo '--- mutate=xc'; $PY b8m_h8.py 4 73.89 --centre --mutate=xc; echo \"exit $?\" ) > b8m_h8_centre.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 0.4,
+ "timed_out": false,
+ "files": {
+  "b8m_h8_centre.log": {
+   "status": "equal",
+   "lines": 16
+  }
+ }
+}

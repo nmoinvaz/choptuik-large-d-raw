@@ -1,0 +1,29 @@
+{
+ "id": "c_zero_M3",
+ "fam": "lemmas_M",
+ "cmd": "$PY refine_zero_M.py --M=3 --A=2.726475886 --wf=1.015603095 --x=0.144419478,0.011087426 --json=lemmas_M_runs/zero_M3.json > lemmas_M_runs/hier_M3_zero.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 7.3,
+ "timed_out": false,
+ "files": {
+  "lemmas_M_runs/hier_M3_zero.log": {
+   "status": "differs",
+   "lines": 25,
+   "new_lines": 7,
+   "differ": 25,
+   "max_rel": 0.9999999999065579,
+   "structural": 24,
+   "example": "line 1: new 'level 3 it 0: |r_3| 2.932e-10  lam 1  x [2.726475886, 1.015603095, 0.144419478, 0.01108742' stored 'M 3, xi1 0.2, full selection, procs 1; start x [2.7265, 1.0156, 0.1445, 0.01118]'",
+   "kind": ""
+  },
+  "lemmas_M_runs/zero_M3.json": {
+   "status": "differs",
+   "leaves": 17,
+   "differ": 12,
+   "max_rel": 1.5689852187822633,
+   "structural": 0,
+   "example": "/r_demixed_0.2[0]"
+  }
+ }
+}

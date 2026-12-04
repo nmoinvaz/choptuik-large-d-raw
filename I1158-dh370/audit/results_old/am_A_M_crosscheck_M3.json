@@ -1,0 +1,20 @@
+{
+ "id": "am_A_M_crosscheck_M3",
+ "fam": "A_M",
+ "cmd": "$PY certify_M.py crosscheck 3 > logs/A_M_crosscheck_M3.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 66.4,
+ "timed_out": false,
+ "files": {
+  "logs/A_M_crosscheck_M3.log": {
+   "status": "differs",
+   "lines": 3,
+   "new_lines": 3,
+   "differ": 3,
+   "max_rel": 0.11764705882352947,
+   "structural": 0,
+   "example": "line 1: new '   J_1(0.2): this code -2.522593984520e-01+6.937703960807e-02j, inner_np -2.522593984519e-' stored '   J_1(0.2): this code -2.522593984520e-01+6.937703960807e-02j, inner_np -2.522593984519e-'"
+  }
+ }
+}

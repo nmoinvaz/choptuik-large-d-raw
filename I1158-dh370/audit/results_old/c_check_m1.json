@@ -1,0 +1,20 @@
+{
+ "id": "c_check_m1",
+ "fam": "lemmas_M",
+ "cmd": "$PY fixed_point_M.py --check-m1 > lemmas_M_runs/check_m1.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 1.9,
+ "timed_out": false,
+ "files": {
+  "lemmas_M_runs/check_m1.log": {
+   "status": "differs",
+   "lines": 8,
+   "new_lines": 8,
+   "differ": 2,
+   "max_rel": 1.0,
+   "structural": 0,
+   "example": "line 1: new '  relative differences of the upper bounds: lip 6e-51, F 0e+00, rho 1e-21, selfmap 6e-22' stored '  relative differences of the upper bounds: lip 8e-17, F 0e+00, rho 3e-17, selfmap 7e-17'"
+  }
+ }
+}

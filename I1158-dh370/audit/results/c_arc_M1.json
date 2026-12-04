@@ -1,0 +1,21 @@
+{
+ "id": "c_arc_M1",
+ "fam": "lemmas_M",
+ "cmd": "$PY lemma6b1_estimate_M.py --M=1 --arc=24.94 --h=1e-9 > lemmas_M_runs/arc_diagnostic_M1_row11.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 5.0,
+ "timed_out": false,
+ "files": {
+  "lemmas_M_runs/arc_diagnostic_M1_row11.log": {
+   "status": "differs",
+   "lines": 13,
+   "new_lines": 13,
+   "differ": 13,
+   "max_rel": 0.0,
+   "structural": 13,
+   "example": "line 1: new 'M = 1, arc |u| = 24.94: true spread over x^ +- 1e-09 vs the hull growth of a box restarted' stored 'M = 1, arc |u| = 24.94: true spread over x^ +- 1e-09 vs the hull growth of a box restarted'",
+   "kind": ""
+  }
+ }
+}

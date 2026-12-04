@@ -1,0 +1,19 @@
+{
+ "id": "b3_outer_m1_centre",
+ "fam": "b3",
+ "cmd": "$PY b3_outer_m1.py 120 --gauge=centre --prec=640 --xs=0.5,0.7071067811865475244,0.8,0.95,1 --out=b3_outer_m1_centre_K120.json > b3_outer_m1_centre_K120.log 2>&1",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 82.4,
+ "timed_out": false,
+ "files": {
+  "b3_outer_m1_centre_K120.json": {
+   "status": "equal",
+   "leaves": 10451
+  },
+  "b3_outer_m1_centre_K120.log": {
+   "status": "equal",
+   "lines": 13
+  }
+ }
+}

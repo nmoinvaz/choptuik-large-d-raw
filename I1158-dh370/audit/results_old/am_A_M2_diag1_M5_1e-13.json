@@ -1,0 +1,20 @@
+{
+ "id": "am_A_M2_diag1_M5_1e-13",
+ "fam": "A_M",
+ "cmd": "$PY certify_M2.py diag1 --box=data/A_M_box_M5_1e-13.json --fd=data/A_M2_fd_M5.json > logs/A_M2_diag1_M5_1e-13.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 0.2,
+ "timed_out": false,
+ "files": {
+  "logs/A_M2_diag1_M5_1e-13.log": {
+   "status": "differs",
+   "lines": 30,
+   "new_lines": 30,
+   "differ": 19,
+   "max_rel": 0.3402777777777778,
+   "structural": 0,
+   "example": "line 1: new 'Krawczyk M = 5: K(X) in int X: False; relative margins -13.833, -12.312, +0.363, +0.367, -' stored 'Krawczyk M = 5: K(X) in int X: False; relative margins -13.713, -11.788, +0.293, +0.332, -'"
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "c_trunc_M3",
+ "fam": "trunc",
+ "cmd": "$PY amp_trunc.py 3 13 500 > trunc_M3.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 164.7,
+ "timed_out": false,
+ "files": {
+  "trunc_M3.log": {
+   "status": "equal",
+   "lines": 8
+  },
+  "trunc_M3_K13_J500_w1.0000.json": {
+   "status": "equal",
+   "leaves": 30
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "b7_point",
+ "fam": "b7",
+ "cmd": "$PY b7_adjoint.py point --out=b7_box_point.json > b7_point.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 245.6,
+ "timed_out": false,
+ "files": {
+  "b7_point.log": {
+   "status": "differs",
+   "lines": 9,
+   "new_lines": 1,
+   "differ": 8,
+   "max_rel": 0.0,
+   "structural": 8,
+   "example": "line 2: new '' stored 'adjoint run 0.3 -> 0.09: 196 steps, T s; state radius at 0.09 9.15e-12; chi relative radiu'"
+  },
+  "b7_box_point.json": {
+   "status": "equal",
+   "leaves": 26
+  }
+ }
+}

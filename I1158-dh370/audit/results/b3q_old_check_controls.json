@@ -1,0 +1,21 @@
+{
+ "id": "b3q_old_check_controls",
+ "fam": "b3",
+ "cmd": "$PY b3_checks_all.py --only=b3_old_check_controls > drv.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 3.6,
+ "timed_out": false,
+ "files": {
+  "b3_old_check_controls.log": {
+   "status": "equal",
+   "lines": 10
+  },
+  "b3_checks_all.log": {
+   "status": "differs",
+   "lines": 2,
+   "differ": 1,
+   "example": "ALL AS EXPECTED"
+  }
+ }
+}

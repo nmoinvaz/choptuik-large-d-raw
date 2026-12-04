@@ -1,0 +1,15 @@
+{
+ "id": "b5_numeric_residual",
+ "fam": "b5",
+ "cmd": "$PY b5_numeric.py residual > b5_numeric_residual.log 2>&1; echo \"exit $?\" >> b5_numeric_residual.log; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 0.7,
+ "timed_out": false,
+ "files": {
+  "b5_numeric_residual.log": {
+   "status": "equal",
+   "lines": 23
+  }
+ }
+}

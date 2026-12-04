@@ -1,0 +1,21 @@
+{
+ "id": "b3q_crosscheck_m1_mut_omega_S",
+ "fam": "b3",
+ "cmd": "$PY b3_checks_all.py --only=b3_crosscheck_m1_mut_omega_S > drv.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 0.4,
+ "timed_out": false,
+ "files": {
+  "b3_crosscheck_m1_mut_omega_S.log": {
+   "status": "equal",
+   "lines": 1
+  },
+  "b3_checks_all.log": {
+   "status": "differs",
+   "lines": 2,
+   "differ": 1,
+   "example": "ALL AS EXPECTED"
+  }
+ }
+}

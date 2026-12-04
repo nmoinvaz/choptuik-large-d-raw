@@ -1,0 +1,26 @@
+{
+ "id": "b3q_crosscheck_M",
+ "fam": "b3",
+ "cmd": "$PY b3_checks_all.py --only=b3_crosscheck_M > drv.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 0.4,
+ "timed_out": false,
+ "files": {
+  "b3_crosscheck_M.log": {
+   "status": "differs",
+   "lines": 14,
+   "new_lines": 14,
+   "differ": 3,
+   "max_rel": 0.527027027027027,
+   "structural": 0,
+   "example": "line 8: new '2. M = 3, x = 0.8, order 1: differences / (|value| + size of order) D1 D3 S1 S3 1.5e-16 6.' stored '2. M = 3, x = 0.8, order 1: differences / (|value| + size of order) D1 D3 S1 S3 1.5e-16 6.'"
+  },
+  "b3_checks_all.log": {
+   "status": "differs",
+   "lines": 2,
+   "differ": 1,
+   "example": "ALL AS EXPECTED"
+  }
+ }
+}

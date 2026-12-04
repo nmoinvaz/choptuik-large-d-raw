@@ -1,0 +1,24 @@
+{
+ "id": "c_eco_planted",
+ "fam": "entire_cert",
+ "cmd": "$PY entire_cert_omega.py planted > logs/entire_cert_omega_planted.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 2.4,
+ "timed_out": false,
+ "files": {
+  "logs/entire_cert_omega_planted.log": {
+   "status": "differs",
+   "lines": 355,
+   "new_lines": 49,
+   "differ": 355,
+   "max_rel": 2.0,
+   "structural": 340,
+   "example": "line 1: new '(H_T) rule at K 22 (the three nodes), kbar [0.886775 +/- 3e-11] + [0.509322 +/- 3e-11]j: f' stored 'entire_cert_omega planted; python-flint 0.9.0, FLINT 3.6.0, 300 bits'"
+  },
+  "logs/entire_cert_omega_planted.json": {
+   "status": "equal",
+   "leaves": 294
+  }
+ }
+}

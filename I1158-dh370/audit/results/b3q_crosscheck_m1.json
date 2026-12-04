@@ -1,0 +1,27 @@
+{
+ "id": "b3q_crosscheck_m1",
+ "fam": "b3",
+ "cmd": "$PY b3_checks_all.py --only=b3_crosscheck_m1 > drv.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 0.4,
+ "timed_out": false,
+ "files": {
+  "b3_crosscheck_m1.log": {
+   "status": "differs",
+   "lines": 1,
+   "new_lines": 1,
+   "differ": 1,
+   "max_rel": 0.07228915662650606,
+   "structural": 0,
+   "example": "line 1: new 'max relative difference over k <= 12, x = 0.5, 0.8, D/G/B: 3.32e-14' stored 'max relative difference over k <= 12, x = 0.5, 0.8, D/G/B: 3.08e-14'",
+   "kind": ""
+  },
+  "b3_checks_all.log": {
+   "status": "differs",
+   "lines": 2,
+   "differ": 1,
+   "example": "ALL AS EXPECTED"
+  }
+ }
+}

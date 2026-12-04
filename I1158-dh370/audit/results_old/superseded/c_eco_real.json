@@ -1,0 +1,28 @@
+{
+ "id": "c_eco_real",
+ "fam": "entire_cert",
+ "cmd": "$PY entire_cert_omega.py real > logs/entire_cert_omega_real.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 1.9,
+ "timed_out": false,
+ "files": {
+  "logs/entire_cert_omega_real.log": {
+   "status": "differs",
+   "lines": 263,
+   "new_lines": 43,
+   "differ": 263,
+   "max_rel": 1.5,
+   "structural": 247,
+   "example": "line 1: new \"  PASS  K49: J1250: sigma_0..sigma_22 equal scan45J1250's w_inf strings (23 of 23)\" stored 'entire_cert_omega real; python-flint 0.9.0, FLINT 3.6.0, 300 bits'"
+  },
+  "logs/entire_cert_omega_real.json": {
+   "status": "differs",
+   "leaves": 402,
+   "differ": 7,
+   "max_rel": 7.416534685261976e-16,
+   "structural": 0,
+   "example": "/HT/b_raw"
+  }
+ }
+}

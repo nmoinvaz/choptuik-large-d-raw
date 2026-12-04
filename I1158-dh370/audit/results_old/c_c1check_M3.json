@@ -1,0 +1,20 @@
+{
+ "id": "c_c1check_M3",
+ "fam": "lemmas_M",
+ "cmd": "$PY lemma6b1_cover_M.py c1check --M=3 --h=1.1e-9 --tag=_cert --x=2.7264758856311463335934955261561100705557331671411,1.0156030948577872100059533565790022881883333496973,0.14441947847010155933389143095194965903793037966287,0.011087425888116783540971263261694760868044985018780 > lemmas_M_runs/c1check_M3_cert.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 13.5,
+ "timed_out": false,
+ "files": {
+  "lemmas_M_runs/c1check_M3_cert.log": {
+   "status": "differs",
+   "lines": 5,
+   "new_lines": 5,
+   "differ": 2,
+   "max_rel": 0.009842519685039483,
+   "structural": 0,
+   "example": "line 3: new 'row 9 (|u| = 47.14): set radius 5.41e-08; centre in, x0+h in, x0-h in, x1+h in, x1-h in, x' stored 'row 9 (|u| = 47.14): set radius 5.46e-08; centre in, x0+h in, x0-h in, x1+h in, x1-h in, x'"
+  }
+ }
+}

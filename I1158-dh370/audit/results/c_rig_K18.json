@@ -1,0 +1,21 @@
+{
+ "id": "c_rig_K18",
+ "fam": "entire_cert",
+ "cmd": "$PY entire_cert_rig.py real ../inner_amp/scan37J1000 18 12.0 0.774 4.46 --rho=1e-3 > logs/entire_cert_rig_K18.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 0.9,
+ "timed_out": false,
+ "files": {
+  "logs/entire_cert_rig_K18.log": {
+   "status": "differs",
+   "lines": 5,
+   "new_lines": 5,
+   "differ": 1,
+   "max_rel": 0.048442906574394436,
+   "structural": 0,
+   "example": "line 3: new '   w/w_inf 1.0: disc |x - x0| < 0.001 at x0 = [7.3940830 +/- 3.47e-8] + [-1.0285166e-5 +/-' stored '   w/w_inf 1.0: disc |x - x0| < 0.001 at x0 = [7.3940830 +/- 3.47e-8] + [-1.0285166e-5 +/-'",
+   "kind": ""
+  }
+ }
+}

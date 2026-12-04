@@ -1,0 +1,20 @@
+{
+ "id": "b3_double_noise",
+ "fam": "b3",
+ "cmd": "$PY b3_double_noise.py > b3_double_noise.log 2>&1",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 7.2,
+ "timed_out": false,
+ "files": {
+  "b3_double_noise.log": {
+   "status": "differs",
+   "lines": 9,
+   "new_lines": 8,
+   "differ": 1,
+   "max_rel": 0.0,
+   "structural": 1,
+   "example": "line 9: new '' stored ' 33   4.384e+29             6.989e+45          6.3e-17    2.33e-04'"
+  }
+ }
+}

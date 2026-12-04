@@ -1,0 +1,28 @@
+{
+ "id": "b7_adjoint",
+ "fam": "b7",
+ "cmd": "$PY b7_adjoint.py adjoint --box=b7_box.json --out=b7_adjoint.json > b7_adjoint.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 49.7,
+ "timed_out": false,
+ "files": {
+  "b7_adjoint.json": {
+   "status": "differs",
+   "leaves": 33,
+   "differ": 30,
+   "max_rel": 0.2867383512544803,
+   "structural": 0,
+   "example": "/chi[0][0]"
+  },
+  "b7_adjoint.log": {
+   "status": "differs",
+   "lines": 8,
+   "new_lines": 8,
+   "differ": 8,
+   "max_rel": 0.1521739130434783,
+   "structural": 0,
+   "example": "line 1: new 'adjoint run 0.3 -> 0.09: 196 steps, T s; state radius at 0.09 5.43e-08; chi relative radiu' stored 'adjoint run 0.3 -> 0.09: 196 steps, T s; state radius at 0.09 6.24e-08; chi relative radiu'"
+  }
+ }
+}

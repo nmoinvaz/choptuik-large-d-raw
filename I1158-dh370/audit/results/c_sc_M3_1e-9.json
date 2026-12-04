@@ -1,0 +1,21 @@
+{
+ "id": "c_sc_M3_1e-9",
+ "fam": "start_cover",
+ "cmd": "$PY start_cover_M2.py --box=data/A_M_box_M3_1e-9.json --rerun > logs/start_cover_M3_1e-9.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 15.6,
+ "timed_out": false,
+ "files": {
+  "logs/start_cover_M3_1e-9.log": {
+   "status": "differs",
+   "lines": 39,
+   "new_lines": 41,
+   "differ": 23,
+   "max_rel": 0.999999999999976,
+   "structural": 7,
+   "example": "line 2: new 'certificate: ray 5pi/16, r0 0.0741, diag splitting, N 95 (from the centre run at p^; the r' stored 'certificate: ray 5pi/16, r0 0.0741, diag splitting, N 94 (from the centre run at p^; the r'",
+   "kind": ""
+  }
+ }
+}

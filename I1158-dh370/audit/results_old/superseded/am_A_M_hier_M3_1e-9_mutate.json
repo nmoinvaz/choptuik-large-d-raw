@@ -1,0 +1,21 @@
+{
+ "id": "am_A_M_hier_M3_1e-9_mutate",
+ "fam": "A_M",
+ "cmd": "$PY certify_M.py krawczyk --box=data/A_M_box_M3_1e-9.json --hier --mutate=hier > logs/A_M_hier_M3_1e-9_mutate.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 0.1,
+ "timed_out": false,
+ "files": {
+  "logs/A_M_hier_M3_1e-9_mutate.log": {
+   "status": "differs",
+   "lines": 13,
+   "new_lines": 8,
+   "differ": 11,
+   "max_rel": 1.0005132943229649,
+   "structural": 5,
+   "example": "line 1: new 'Krawczyk M = 3 [mutation hier]: K(X) in int X: False; relative margins +0.946, +0.971, -87' stored 'Krawczyk M = 3 [mutation hier]: K(X) in int X: True; relative margins +0.946, +0.971, +0.0'",
+   "kind": ""
+  }
+ }
+}
