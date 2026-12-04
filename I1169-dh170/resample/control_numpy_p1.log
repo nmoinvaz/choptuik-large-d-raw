@@ -1,0 +1,46 @@
+resample_check: method numpy, mutation none, cases ['det', 'p1a', 'p1b']
+p1a: 1144 failing entries in 1488 judged, 0 s elapsed
+    p1a 48->8                          n     8 above     8 below    0 bad    0 not correctly rounded     0 max 0 ulp, 0 u_b
+    p1a 48->8                          n     8 above     8 below    0 bad    0 not correctly rounded     0 max 0 ulp, 0 u_b
+    p1a 48->16                         n    16 above    16 below    0 bad    0 not correctly rounded     0 max 0 ulp, 0 u_b
+    p1a 48->16                         n    16 above    16 below    0 bad    0 not correctly rounded     0 max 0 ulp, 0 u_b
+    p1a 48->32                         n    32 above    32 below    0 bad   22 not correctly rounded    22 max 30 ulp, 44.8 u_b
+    p1a 48->32                         n    32 above    32 below    0 bad   21 not correctly rounded    21 max 52 ulp, 44.3 u_b
+    p1a 48->48                         n    48 above    48 below    0 bad   29 not correctly rounded    29 max 202 ulp, 55.7 u_b
+    p1a 48->48                         n    48 above    48 below    0 bad   27 not correctly rounded    27 max 176 ulp, 55.5 u_b
+    p1a 48->64                         n    64 above    64 below    0 bad   52 not correctly rounded    52 max 1.59e+03 ulp, 34.9 u_b
+    p1a 48->64                         n    64 above    64 below    0 bad   52 not correctly rounded    52 max 1.39e+03 ulp, 34.6 u_b
+    p1a 48->96                         n    96 above    96 below    0 bad   76 not correctly rounded    76 max 202 ulp, 55.7 u_b
+    p1a 48->96                         n    96 above    96 below    0 bad   72 not correctly rounded    72 max 176 ulp, 55.5 u_b
+    p1a 48->128                        n   128 above   128 below    0 bad  109 not correctly rounded   109 max 1.59e+03 ulp, 63.8 u_b
+    p1a 48->128                        n   128 above   128 below    0 bad  108 not correctly rounded   108 max 1.39e+03 ulp, 64.2 u_b
+    p1a 80->48                         n    48 above    48 below    0 bad   39 not correctly rounded    39 max 254 ulp, 71.3 u_b
+    p1a 80->48                         n    48 above    48 below    0 bad   42 not correctly rounded    42 max 223 ulp, 71.5 u_b
+    p1a 80->80                         n    80 above    80 below    0 bad   38 not correctly rounded    38 max 226 ulp, 62.3 u_b
+    p1a 80->80                         n    80 above    80 below    0 bad   46 not correctly rounded    46 max 198 ulp, 62.4 u_b
+    p1a 80->96                         n    96 above    96 below    0 bad   87 not correctly rounded    87 max 181 ulp, 82.2 u_b
+    p1a 80->96                         n    96 above    96 below    0 bad   87 not correctly rounded    87 max 157 ulp, 82 u_b
+    p1a 80->128                        n   128 above   128 below    0 bad  118 not correctly rounded   118 max 211 ulp, 75 u_b
+    p1a 80->128                        n   128 above   128 below    0 bad  119 not correctly rounded   119 max 184 ulp, 75.6 u_b
+p1b: 4495 failing entries in 4608 judged, 0 s elapsed
+    p1b 48->48 seed 1                  183 of 192 entries differ from the input
+    p1b 48->96 seed 1                  183 of 192 entries differ from the input
+    p1b 48->144 seed 1                 186 of 192 entries differ from the input
+    p1b 48->48 seed 2                  188 of 192 entries differ from the input
+    p1b 48->96 seed 2                  188 of 192 entries differ from the input
+    p1b 48->144 seed 2                 188 of 192 entries differ from the input
+    p1b 48->48 seed 3                  187 of 192 entries differ from the input
+    p1b 48->96 seed 3                  187 of 192 entries differ from the input
+    p1b 48->144 seed 3                 185 of 192 entries differ from the input
+    p1b 80->80 seed 1                  312 of 320 entries differ from the input
+    p1b 80->160 seed 1                 312 of 320 entries differ from the input
+    p1b 80->240 seed 1                 315 of 320 entries differ from the input
+    p1b 80->80 seed 2                  315 of 320 entries differ from the input
+    p1b 80->160 seed 2                 315 of 320 entries differ from the input
+    p1b 80->240 seed 2                 315 of 320 entries differ from the input
+    p1b 80->80 seed 3                  312 of 320 entries differ from the input
+    p1b 80->160 seed 3                 312 of 320 entries differ from the input
+    p1b 80->240 seed 3                 312 of 320 entries differ from the input
+  det: twice the same True; with rfft, exp, cos, sin patched to raise: exact path runs True and gives the same bits True; numpy path raises True
+det: 0 failing entries in 0 judged, 0 s elapsed
+FAIL: 5639 failing entries or checks

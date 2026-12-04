@@ -1,0 +1,16 @@
+ref table: equal hashes of 24 per M
+   M  new=numpy   new=mac   new=win   mac=win  numpy=mac  numpy=win
+   8       0/24      0/24      0/24      0/24       1/24       0/24
+  16       0/24      0/24      0/24      0/24       0/24       0/24
+  32       0/24       n/a       n/a       n/a        n/a        n/a
+  48      24/24     24/24     24/24     24/24      24/24      24/24
+  64      24/24     24/24     24/24     24/24      24/24      24/24
+  80      24/24     24/24     24/24     24/24      24/24      24/24
+  96       0/24      0/24      0/24      0/24       0/24       0/24
+ 128       0/24      0/24      0/24      0/24       0/24       0/24
+
+jets: equal hashes per M, and whether the plan and the input record equal
+   M  new=md680  new=old6.4   plan  input
+  32       0/12        0/12  False  False
+  48      12/12        6/12   True   True
+  64        4/4         4/4   True   True
