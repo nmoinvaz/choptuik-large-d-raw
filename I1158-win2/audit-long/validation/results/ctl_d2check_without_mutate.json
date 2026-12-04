@@ -1,0 +1,21 @@
+{
+ "id": "ctl_d2check_without_mutate",
+ "fam": "control",
+ "cmd": "$PY certify_M2.py d2check --box=data/A_M2_box_M5_1e-10.json --fd=data/A_M2_fd_M5.json > logs/A_M2_d2check_M5_1e-10_mutate_fd.log 2>&1; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 0.3,
+ "timed_out": false,
+ "files": {
+  "logs/A_M2_d2check_M5_1e-10_mutate_fd.log": {
+   "status": "differs",
+   "lines": 7,
+   "new_lines": 7,
+   "differ": 7,
+   "max_rel": 0.99999838,
+   "structural": 0,
+   "example": "line 1: new 'D2 check M = 5 (no mutation): Y l W(X) contains Y D^2 gt(0) from the finite differences: T' stored 'D2 check M = 5 (no mutation, FD scaled): Y l W(X) contains Y D^2 gt(0) from the finite dif'",
+   "kind": ""
+  }
+ }
+}
