@@ -1,0 +1,18 @@
+| # | check | result | |
+|---|---|---|---|
+| B1 | rows only in the stored file: none | 0 [] | OK |
+| B2 | rows only in the new file: all delta_qd.csv | 46 rows, sources ['delta_qd.csv'] | OK |
+| B3 | chain rows: same set, Delta equal as text | 101 shared, 101 Delta differ ['74.0', '75.0', '76.0'] | FAIL |
+| B4 | shared delta_qd rows: |dDelta| <= 1.1e-15 | 7 rows, max 1.000e-15 | OK |
+| B5 | residual and spread columns: <= 1 printed unit + 1.1e-15 | 108 shared rows, 606 cells beyond, worst 9022.52 of the limit | FAIL |
+
+B6 (reported): fit lines, stored | new
+  fit 1/D degree 16: residual 1.4e-14  |  fit 1/D degree 16: residual 1.4e-14
+  fit 1/D degree 18: residual 4.4e-15  |  fit 1/D degree 18: residual 4.4e-15
+  fit 1/D degree 20: residual 4.3e-15  |  fit 1/D degree 20: residual 4.3e-15
+  fit 1/n degree 16: residual 5.9e-13  |  fit 1/n degree 16: residual 5.9e-13
+  fit 1/n degree 18: residual 2.6e-14  |  fit 1/n degree 18: residual 2.6e-14
+  fit 1/n degree 20: residual 4.3e-15  |  fit 1/n degree 20: residual 4.3e-15
+  fit on 1165 double-double points 10 <= D <= 67.77; plant 1.0e-09  |  fit on 1165 double-double points 10 <= D <= 67.77; plant 1.1e-09   <- differs
+shared rows by parts_diff.compare_text: numbers differ, 1080 numbers, 834 differ, max abs 4.66e+01, max rel 1.94e+00
+verdict: FAIL
