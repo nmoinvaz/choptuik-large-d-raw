@@ -52,6 +52,18 @@ If the headroom falls under 8 GB, the build (mine, the lower priority) is stoppe
 `commit_watch.ps1`, `push_main1157.sh` (own push worktree, not the D 100000 one); outputs `build.log`, `build.times`, `commit.log`,
 `cargo_lock_report.txt`, `versions.txt`, `exit_codes.txt`, `bits_*.log`.
 
-## Status
+## Result (2026-12-04)
 
-Staged 2026-12-04 00:2x UTC; not yet started.
+Build and checks ran 00:17:39 to 01:15:36 UTC, every check as the criteria above.
+
+| step | result |
+|---|---|
+| build (`hp/build.sh`, fat release) | exit 0 after 3040 s (00:17:39-01:08:19); rustc peak working set 5.92 GB; commit charge peak 40.0 GB (with the D 100000 tail beside it), minimum headroom 67.9 GB, no alert |
+| import | `hpkernel avx2 multidouble avx2`; Cargo.lock multidouble 6.4.0, multishoot 5.3.2, multisolver 0.3.1; Python package multidouble 6.4.0 from commit 372709037a (direct_url.json) |
+| ref (T45-win, M 48, 64, 80) | exit 0 (64 s): PASS, 72 outputs bit-identical |
+| scaled (T81) | exit 0 (436 s): PASS, 22 of 22 bit-identical; control (scale wrong at order 7, M 192): Newton step differs, fires |
+| jets (anm-mac) | exit 0 (130 s): PASS, 28 outputs bit-identical; the M 32 input differs from the reference's (this machine's 21b5b259, the reference's 710ec990), the known numpy resampling; M 48 and M 64 inputs are the same |
+| jets `--mutate=kappa` | exit 1 (130 s): FAIL as it must, 28 of 28 outputs differ |
+
+`bits_ref.log`, `bits_scaled.log`, `bits_jets.log`, `bits_jets_control.log` hold the per-output lines. `build.times.dry_run` and
+`commit.log.once_test` are the dry run's and the sampler test's output.
