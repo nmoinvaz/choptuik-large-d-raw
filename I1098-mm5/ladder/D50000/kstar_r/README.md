@@ -65,3 +65,28 @@ States (sha256): tail h23 `24e9b8d137b85fc9`, tail h15 `6a7f3236f7ab1620`.
 | bound_after = gain x F_after + abs(shift) | about 2.0e-25 | above 1.2145e-24 |
 
 The steps are read in rls.log at each predicted line, not in the summary.
+
+## Result (job rc 0 at 2026-12-04 11:04:18 UTC, written 2026-12-04 11:06 UTC)
+
+`kstar.json`: released, F_after 2.619179753707121e-78, Delta_after 1.644101239472611795919200123635491004597.
+Numbers below are computed from `kstar.json`, `release_ls.jsonl` and `mem.log` by script.
+
+| quantity | predicted | got | verdict |
+|---|---|---|---|
+| F_before | 4.2347e-58 | 4.2347164893961384e-58 (`F_before_record`: Delta floor at outer 1, not released) | as predicted |
+| bound_before = gain x F_before | 1.2145e-24 (re-converge) | 1.2145230412335465e-24 | as predicted |
+| outer 0 first \|F\| (guard, at most 4.23e-56) | 4.2e-58 | 4.23e-58, ratio 1.0 (the stage's own check: "the same system") | passed |
+| h15 step, outer 0 | about 3.0e-19, dDelta -1.99e-25 (+-0.3e-25) | 3.2104e-19, dDelta -2.1152e-25 | inside the bar's dDelta range; the step is 7% above "about 3.0e-19" |
+| outer 0 target-step time | about 4 h (2-8 h) | 9584 s = 2.7 h | inside |
+| whole re-converge | about 30 h (20-50 h) | 38 725 s = 10.8 h (00:18:53 to 11:04:18) | below the predicted range, see below |
+| outer 1 | not predicted separately | step 1.93e-39, dDelta -2.12e-46, "released" by residual and dDelta, 9105 s | released at outer 1 of 4 |
+| F_after | at or below 1e-62 | 2.619179753707121e-78 | passed |
+| shift of Delta | -1.99e-25 (+-0.3e-25) | -2.11518004488843e-25 (Delta_start minus Delta_after, by script) | inside |
+| bound_after = gain x F_after + abs(shift) | about 2.0e-25 (at most 1.2145e-24) | 2.11518004488843e-25 (gain x F_after = 7.5e-45) | passed |
+| k* rule's verdict | | rc 0, "released": true | |
+
+The 30 h prediction took each outer step to cost as outer 0 did (29 619 s: the target step 9584 s, then the trial
+solve and its target 20 035 s). Outer 1's step, 1.93e-39, was below the release threshold, so it ran the Jacobian and
+the target step only (9105 s) and released. The code's own line "predicted end 16:46 UTC" in rls.log made the same
+assumption. kstar_r's memory (`mem.log`, 645 one-minute samples): peak rss 28.77 GB at 01:15 UTC (outer 0's target
+solve), lowest free+inactive of the machine 9.0 GB at 01:23 UTC beside the #1146 h19 fix (about 7 GB).
