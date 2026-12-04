@@ -22,7 +22,8 @@ eighth and has no old file (t5, 4 Dec 2026).
 | compare_tables.py, compare_tables.txt | equal hashes per M between the exact file, the numpy control, the stored Mac and Windows files, and between the jets files (`python3 -I compare_tables.py <raw clone root>`, exit 0 when the expected pattern holds) |
 | jets_resample_exact.json, _inputs.npz, .log | `highm_check.py jets --Ms=32,48,64 --save=` on this machine's own plans and inputs, with the exact resample (M 32's input is the exact resample) |
 | jets_compare_md680_exact.log | the exact driver against `../jets_md680/jets_md680.json` (stored plans and inputs): PASS, 28 of 28, exit 0; the M 32 input line reads DIFFERENT, which is the point of this task and does not enter the hashes |
-| jets_compare_resample_exact.log | the exact driver against `jets_resample_exact.json` (the file made above, a reproducibility run) |
+| jets_compare_resample_exact.log | the exact driver against `jets_resample_exact.json` (the file made above, a reproducibility run): PASS, 28 of 28, exit 0 |
+| lu_resample_exact.json, .log | `highm_check.py lu --threads=4 --inputs=jets_resample_exact.json --save=` at M 32 and 48 on the exact inputs (M 32 input sha 45a3907043cbce9e, plan 59c72ee221b7616b; M 48 input 3ea9b762941f6ae2, plan 74a6203d3b5b1d6c), 31 hashes; against `../lu/lu_md680.json`: M 48 11 of 11 equal, M 32 0 of 20 equal |
 
 The ref table's wall times, exact against numpy, in s: M 8 0 / 0, 16 2 / 2, 32 11 / 10, 48 13 / 13, 64 34 / 32, 80 68 / 65, 96 336 / 322, 128 615 / 623.
 The exact resample itself takes 0.00 to 0.09 s per M (`check_exact.log`, the stored states), so it is not a cost next to a ref run.
