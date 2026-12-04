@@ -1,0 +1,16 @@
+# written 2026-12-04 16:12:47 UTC, before the M 48 octo-double jets exist (the build is running)
+Scoring of the M 48 qd jets (t5's order B), same script as M 32 (bump/jetsize/jet_size.py --od48=...):
+- Truth: the octo-double jet (residual_jet_o) of the same stored M 48 state, from a throwaway build of the 6.8.0 bump with
+  Solver.residual_jet_o also instantiated at M 48 (m48o.patch). Its 6.4.0 counterpart cannot be formed (no 6.4.0 build with
+  the M 48 instantiation); at M 32 the octo jets of 6.4.0 and 6.8.0 agree to 2^-422 s_k, so the truth is read as build-free.
+- Bar: an output (M 48, nout 8 or 20; the qd jet of one build) is OK when max over orders of |x - od| / s_k <= 2^-200, s_k the
+  largest |od| entry of order k. One rule is added for M 48 and fixed here: at order 0 the scale is max(s_0, s_1), because the
+  state is a converged solution and F_0 is a cancellation (s_0 = 2^-99.6 against terms of order 1), which no qd arithmetic can
+  meet at 2^-200 of s_0. The plain-bar reading (s_0 at order 0) is printed beside it, not hidden.
+- 6.8.0 passes at M 48 when both nout read OK under that rule. 6.4.0 is scored the same way and reported.
+- Controls that must fire: dd jets BAD; a qd jet against itself exactly 0; the octo jet cut to four parts OK; one entry of
+  order 1 (and of order 0 on the s_1 scale) moved by 2^-190 BAD, by 1 u OK; the throwaway build's own qd jet at M 48 equal to
+  the bump build's bit for bit (the one source change is the octo instantiation).
+- What I have seen before this was written: the qd 6.8.0 - qd 6.4.0 change at M 48 (2^-209 absolute at order 0; 2^-182 to 2^-195
+  s_k for k >= 1), not any distance from an octo jet at M 48. The rule above is justified by s_0's size alone.
+- Stop rule of the build: 60 min or 20 GB (unit i1169m48o, MemoryMax 20G, timeout 3600).

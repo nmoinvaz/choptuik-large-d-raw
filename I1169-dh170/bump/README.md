@@ -11,3 +11,4 @@ Branch `bump/multidouble-6.8` of choptuik-large-d, commit c93191b2 on d9312649. 
 - `la_dd_*`, `la_selftest.log`, `fit_audit_selftest.log`, `names_check*`, `cargo_check_*`, `cx_build.log`: the other checks of the bump.
 - `check_bump.log`, `det_bump.*`: `modecount_check.py --quick` and `sample_det.py` on the bump build (when present).
 - `tamper_note.txt`, `ref_main_tampered.json`, `scaled_main_tampered.json`: the tampered references of the controls.
+- Added 4 Dec 16:40 UTC: `check_bump.*`, `det_bump.*` and `exit_codes.txt` are complete (`modecount_check_quick 1` at check 5, `sample_det 1`); `jetsize/jet_size_table_m48.txt`, `m48_orders.txt`, `m48_where.txt` and the scripts `jet_dump_o48.py`, `m48_orders.py`, `m48_where.py` score the M 48 qd jets against the octo-double jets of `../m48o/`.

@@ -68,8 +68,13 @@ def diff(a, b):
     return [[x - y for x, y in zip(ra, rb)] for ra, rb in zip(a, b)]
 
 
-def verdict(err, ref):
+def verdict(err, ref, k0=False):
+    """largest |err| / s_k over the orders and whether it is within the bar. k0: the order-0 scale is max(s_0, s_1) (M 48:
+    F_0 is the converged residual, 2^-99.6, a cancellation that measures no term's size, so no qd arithmetic can meet
+    2^-200 of it; rule fixed before the M 48 octo jets were formed)"""
     s = scale(ref)
+    if k0:
+        s[0] = max(s[0], s[1])
     worst = max(max(abs(e) for e in row) / sk if sk else 0.0 for row, sk in zip(err, s))
     return worst, worst <= BAR
 
@@ -138,65 +143,86 @@ def main():
         say(f"   nout {n}: M 32 max {m32:.3g} median {md32:.3g}; M 48 max {m48:.3g} median {md48:.3g}; "
             f"ratio M48/M32 max {m48 / m32:.3g}, median {md48 / md32:.3g}")
     say()
-    say("2. distance from the octo-double jet of the same state (M 32 only: the octo kernel is built for M 32)")
-    say(f"{'nout':>4} {'jet':<10} {'max |x-od| / (u s_k)':>22} {'max |x-od| qd ulps':>20} {'median qd ulps':>15} "
-        f"{'entries off':>12} {'verdict':>8}")
+    od = {(32, n): new[f"od_32_{n}"] for n in (8, 20)}
+    for opt_ in [a for a in sys.argv[1:] if a.startswith("--od48=")]:
+        e = np.load(opt_[7:])
+        say(f"M 48 octo jets: {opt_[7:]} (hpkernel {e['hpkernel']})")
+        for n in (8, 20):
+            if f"od_48_{n}" in e.files:
+                od[(48, n)] = e[f"od_48_{n}"]
+            if f"qd_48_{n}" in e.files:
+                same = bool((e[f"qd_48_{n}"] == new[f"qd_48_{n}"]).all())
+                say(f"   cross-check: that build's qd jet at M 48, nout {n}, equals the 6.8.0 bump build's bit for bit: {same}")
+                bad |= not same
+        say()
+    say("2. distance from the octo-double jet of the same state (M 32; M 48 where the M 48 octo jet was formed)")
+    say(f"{'M':>3} {'nout':>4} {'jet':<10} {'max |x-od| / (u s_k)':>22} {'max qd ulps':>12} {'median ulps':>12} {'off':>7} "
+        f"{'bar':>5}   {'k0 scale s_1: max / (u s_k)':>28} {'bar':>5}")
     res = {}
-    for n in (8, 20):
-        od = exact(new[f"od_32_{n}"])
+    for (M, n) in sorted(od):
+        odv = exact(od[(M, n)])
         # the od jet's own parts sum to the truth to 2^-420; the qd jets are read against it
-        for name, arr in (("qd 6.8.0", new[f"qd_32_{n}"]), ("qd 6.4.0", old[f"qd_32_{n}"]),
-                          ("dd 6.8.0", new[f"dd_32_{n}"]), ("dd 6.4.0", old[f"dd_32_{n}"])):
-            err = diff(exact(arr), od)
-            mu, ulm, med, cnt = stats(err, od)
-            w, ok = verdict(err, od)
-            res[(n, name)] = (w, ok, err)
-            say(f"{n:>4} {name:<10} {w / U:>22.4g} {ulm:>20.4g} {med:>15.4g} {cnt:>12} {'OK' if ok else 'BAD':>8}")
+        for name, arr in (("qd 6.8.0", new[f"qd_{M}_{n}"]), ("qd 6.4.0", old[f"qd_{M}_{n}"]),
+                          ("dd 6.8.0", new[f"dd_{M}_{n}"]), ("dd 6.4.0", old[f"dd_{M}_{n}"])):
+            err = diff(exact(arr), odv)
+            mu, ulm, med, cnt = stats(err, odv)
+            w, ok = verdict(err, odv)
+            w2, ok2 = verdict(err, odv, k0=True)
+            res[(M, n, name)] = (w, ok, err, ok2)
+            say(f"{M:>3} {n:>4} {name:<10} {w / U:>22.4g} {ulm:>12.4g} {med:>12.4g} {cnt:>7} {'OK' if ok else 'BAD':>5}   "
+                f"{w2 / U:>28.4g} {'OK' if ok2 else 'BAD':>5}")
         # which is closer, entry by entry
-        en, eo = res[(n, "qd 6.8.0")][2], res[(n, "qd 6.4.0")][2]
+        en, eo = res[(M, n, "qd 6.8.0")][2], res[(M, n, "qd 6.4.0")][2]
         nn = sum(abs(x) < abs(y) for rn, ro in zip(en, eo) for x, y in zip(rn, ro))
         oo = sum(abs(x) > abs(y) for rn, ro in zip(en, eo) for x, y in zip(rn, ro))
-        say(f"{n:>4} entries where 6.8.0 is closer to od: {nn}, 6.4.0 is closer: {oo}, equal: "
+        say(f"{M:>3} {n:>4} entries where 6.8.0 is closer to od: {nn}, 6.4.0 is closer: {oo}, equal: "
             f"{sum(len(r) for r in en) - nn - oo}")
-    say("   per order k at nout 20 (M 32): log2 of the largest |x - od| / s_k, and s_k itself, log2")
-    od = exact(new["od_32_20"])
-    en, eo = diff(exact(new["qd_32_20"]), od), diff(exact(old["qd_32_20"]), od)
-    sk = scale(od)
-    for k in range(20):
-        lg = lambda e: math.log2(max(abs(x) for x in e[k]) / sk[k]) if any(e[k]) else -math.inf
-        say(f"   k {k:>2}  log2 s_k {math.log2(sk[k]) - S:7.1f}  6.8.0 {lg(en):7.1f}  6.4.0 {lg(eo):7.1f}  (u s_k is 2^-212)")
+    for M in (32, 48):
+        if (M, 20) not in od:
+            continue
+        say(f"   per order k at M {M}, nout 20: log2 of the largest |x - od| / s_k, and s_k itself, log2")
+        odv = exact(od[(M, 20)])
+        en, eo = res[(M, 20, "qd 6.8.0")][2], res[(M, 20, "qd 6.4.0")][2]
+        sk = scale(odv)
+        for k in range(20):
+            lg = lambda e: math.log2(max(abs(x) for x in e[k]) / sk[k]) if any(e[k]) else -math.inf
+            say(f"   k {k:>2}  log2 s_k {math.log2(sk[k]) - S:7.1f}  6.8.0 {lg(en):7.1f}  6.4.0 {lg(eo):7.1f}  (u s_k is 2^-212)")
+        if M == 48:
+            l0 = lambda e: math.log2(max(abs(x) for x in e[0]) / max(sk[0], sk[1])) if any(e[0]) else -math.inf
+            say(f"   k  0 on the scale s_1 (log2 {math.log2(max(sk[0], sk[1])) - S:.1f}): 6.8.0 {l0(en):.1f}  6.4.0 {l0(eo):.1f}")
     say()
-    say("   the truth itself: the octo-double jets of the two builds (6.4.0 and 6.8.0 route the same products differently)")
+    say("   the truth itself: the octo-double jets of the two builds (6.4.0 and 6.8.0 route the same products differently), M 32")
     for n in (8, 20):
         w, _ = verdict(diff(exact(new[f"od_32_{n}"]), exact(old[f"od_32_{n}"])), exact(new[f"od_32_{n}"]))
         say(f"   nout {n}: max |od 6.8.0 - od 6.4.0| / s_k = {w:.3e} = 2^{math.log2(w) if w else -math.inf:.1f} "
             f"(the qd bar is 2^-200, one qd u is 2^-212)")
     say()
     say("3. controls")
-    # the dd jets must read BAD against the bar, the qd jets' own exact differences with themselves must be zero
-    for n in (8, 20):
-        c1 = not res[(n, "dd 6.8.0")][1] and not res[(n, "dd 6.4.0")][1]
-        z = diff(exact(new[f"qd_32_{n}"]), exact(new[f"qd_32_{n}"]))
+    for (M, n) in sorted(od):
+        k0 = M == 48
+        c1 = not res[(M, n, "dd 6.8.0")][1] and not res[(M, n, "dd 6.4.0")][1]
+        z = diff(exact(new[f"qd_{M}_{n}"]), exact(new[f"qd_{M}_{n}"]))
         c2 = all(x == 0 for r in z for x in r)
-        say(f"   nout {n}: dd jets read BAD {c1}; qd against itself exactly 0 {c2}")
+        say(f"   M {M} nout {n}: dd jets read BAD {c1}; qd against itself exactly 0 {c2}")
         bad |= not (c1 and c2)
         # planted: the octo jet cut to its first four parts is a qd jet with no arithmetic error beyond the cut; it must
-        # read OK, and with one entry moved by 2^-190 s_0 BAD, by 1 u OK (a build's own jet is not the base: 6.4.0's is BAD)
-        od = exact(new[f"od_32_{n}"])
-        s = scale(od)
-        k = 0
-        i = max(range(len(od[k])), key=lambda j: abs(od[k][j]))
-        cut = diff(exact(new[f"od_32_{n}"][:, :4, :]), od)
-        w0, ok0 = verdict(cut, od)
-        say(f"   nout {n}: the octo jet cut to four parts: worst {w0 / U:.4g} u, {'OK' if ok0 else 'BAD'} (must be OK)")
+        # read OK, and with one entry of order 1 moved by 2^-190 s_1 BAD, by 1 u OK (a build's own jet is not the base: 6.4.0's is BAD)
+        odv = exact(od[(M, n)])
+        s = scale(odv)
+        cut = diff(exact(od[(M, n)][:, :4, :]), odv)
+        w0, ok0 = verdict(cut, odv, k0=k0)
+        say(f"   M {M} nout {n}: the octo jet cut to four parts: worst {w0 / U:.4g} u, {'OK' if ok0 else 'BAD'} (must be OK)")
         bad |= not ok0
-        for name, sh, want in (("2^-190 s_0", 190, False), ("2^-212 s_0 (1 u)", 212, True)):
-            plant = [list(r) for r in cut]
-            plant[k][i] += s[k] >> sh
-            w, ok = verdict(plant, od)
-            say(f"   nout {n}: that with entry (0, {i}) moved by {name}: worst {w / U:.4g} u, {'OK' if ok else 'BAD'} "
-                f"(must be {'OK' if want else 'BAD'})")
-            bad |= ok != want
+        for kk in ((1, 0) if k0 else (0, 1)):
+            i = max(range(len(odv[kk])), key=lambda j: abs(odv[kk][j]))
+            sc = max(s[kk], s[1]) if (kk == 0 and k0) else s[kk]
+            for name, sh, want in (("2^-190", 190, False), ("2^-212 (1 u)", 212, True)):
+                plant = [list(r) for r in cut]
+                plant[kk][i] += sc >> sh
+                w, ok = verdict(plant, odv, k0=k0)
+                say(f"   M {M} nout {n}: that with entry (order {kk}, {i}) moved by {name} of its order's scale: worst {w / U:.4g} u, "
+                    f"{'OK' if ok else 'BAD'} (must be {'OK' if want else 'BAD'})")
+                bad |= ok != want
     say()
     say("CONTROL FAILED" if bad else "controls fire as planned")
     if any(a.startswith("--out=") for a in sys.argv[1:]):

@@ -1,0 +1,23 @@
+diff --git a/hp/src/python.rs b/hp/src/python.rs
+index c7d00179..46735083 100644
+--- a/hp/src/python.rs
++++ b/hp/src/python.rs
+@@ -559,6 +559,18 @@ impl<const B: usize> Api for Ctx<B> {
+             n if OJET_LANES.contains(&n) && n >= need => n,
+             n => return Err(format!("lanes must be 0 or one of {OJET_LANES:?} holding {need} coefficients, not {n}")),
+         };
++        // M 48 for the two counts the jets' truth check needs (#1169); not on main
++        let me: &mut dyn std::any::Any = self;
++        if let Some(c) = me.downcast_mut::<Ctx<6>>() {
++            c.mutate = mutate;
++            let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| match n {
++                8 => model::residual_jet_in::<Octo, 8, _>(c, &zs, true, nout).map(parts),
++                20 => model::residual_jet_in::<Octo, 20, _>(c, &zs, true, nout).map(parts),
++                _ => Err(format!("the octo-double jet at M 48 is built for 8 and 20 coefficients, not {n}")),
++            }));
++            c.mutate = 0;
++            return r.unwrap_or_else(|p| std::panic::resume_unwind(p));
++        }
+         od_sizes!(self, mutate, |c| match n {
+             8 => model::residual_jet_in::<Octo, 8, _>(c, &zs, true, nout).map(parts),
+             12 => model::residual_jet_in::<Octo, 12, _>(c, &zs, true, nout).map(parts),
