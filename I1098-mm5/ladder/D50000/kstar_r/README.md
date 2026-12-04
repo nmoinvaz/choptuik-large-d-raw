@@ -50,7 +50,7 @@ NK, as far_point3.sh step 5). Differences from the order and from far_point3.sh:
 
 States (sha256): tail h23 `24e9b8d137b85fc9`, tail h15 `6a7f3236f7ab1620`.
 
-## Bar and predictions, written 2026-12-04 00:20 UTC before the start
+## Bar and predictions, written 2026-12-04 00:18 UTC, before the start at 00:18:53
 
 | quantity | predicted | stop or fail if |
 |---|---|---|
