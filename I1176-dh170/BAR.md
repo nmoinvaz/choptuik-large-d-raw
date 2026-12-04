@@ -282,3 +282,18 @@ Results B8c (2026-12-04 22:45 UTC; D 73 cut)
  (an extrapolation, quadratic and linear differ there by 1e-19 at most).
  hp/data/freezing_cut.csv of the pull request is made by `python3 freezing_cut.py RAWDIR` from rec_kf13_D68, rec_D70, rec_kf13_D73 and their kf 15,
  17, 21 and chained no-cut records.
+
+Results B8d (2026-12-04 22:59 UTC; the plant ladders of B8 item 2, read with kf_table.py; the bar was B8's: B0 and |polish - unplanted Delta| <= 1e-24)
+ | system | D | plant 8.1e-20 | plant 8.1e-22 | plant 8.1e-24 |
+ |---|---|---|---|---|
+ | kf 21 | 68.0 | no (3 steps, \|F\| 1.4e-17) | yes (polish - Delta(21) 1.8e-29) | yes (1.3e-28) |
+ | kf 21 | 70.114552 | no (\|F\| 9.9e-18) | no (\|F\| 1.9e-16) | yes (1.2e-27) |
+ | kf 21 | 73.0 | no (\|F\| 8.3e-17) | no (\|F\| 6.1e-20) | no (\|F\| 1.9e-17) |
+ | no cut | 70.114552 | no (\|F\| 1.4e-7) | no (\|F\| 5.4e-15) | yes (4.0e-28) |
+ | no cut | 73.0 | no (\|F\| 6.5e-5) | not run (8.1e-24 failed) | no (\|F\| 5.1e-16) |
+ The 8.1e-20 plant (1e-3 x the D 70 row's err, recovered at kf 13 in B4) is NOT recovered at kf 21 or with no cut at any D, so item 2's control as written
+ fails at every D where it was run. The largest plant recovered is 8.1e-22 at kf 21 D 68, 8.1e-24 at kf 21 D 70 and with no cut at D 70, and none at D 73
+ (kf 21 and no cut). 8.1e-24 is 0.34 of the kernel gap 2.4e-23. A smaller plant cannot stand in for the control: the criterion is 1e-24, so a plant
+ under it passes B0-only. The first step's dDelta of every run is 8 to 8e4 times the plant (as in B4), which this does not explain. The D 68 no-cut ladder was not run.
+ What each unrecovered run is: a polish that stalls (|F| halving per step) or does not accept a step; none returned its input, none is a B0 pass.
+ Controls: kf_table.py --selftest exits 0 (control 5: a polish that returns its input reads not recovered).

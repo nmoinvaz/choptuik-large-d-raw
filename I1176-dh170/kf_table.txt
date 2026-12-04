@@ -18,6 +18,8 @@ D70: kfreeze  conv  steps  plan  seconds   start|F|   Delta - Delta(13)   s(K)=|
   chained kf  23 from the kf 21 polish: conv True steps 4 |F| 7.14e-54 49 s, Delta - Delta(21) -3.83351e-24
   chained kf  -1 from the kf 21 polish: conv True steps 4 |F| 8.92e-54 89 s, Delta - Delta(21) -3.87558e-24
   planted kf -1 (plant 8.1e-16, 10 err): conv False steps 1 |F| 1.50e-09, first dDelta 3.3479e-11, 280 s, polish - Delta(-1) 8.1e-16: NOT recovered
+  planted kf -1 (plant 8.1e-22): conv False steps 5 |F| 5.44e-15, first dDelta -3.3712e-18, 400 s, polish - Delta(-1) -1.087e-15: NOT recovered
+  planted kf -1 (plant 8.1e-24): conv True steps 8 |F| 1.15e-53, first dDelta 1.0993e-20, 223 s, polish - Delta(-1) 4.036e-28: recovered
   planted kf -1 (plant 8.1e-20): conv False steps 6 |F| 1.36e-07, first dDelta 3.9899e-16, 663 s, polish - Delta(-1) 1.622e-11: NOT recovered
   R3: kf 13 from P reproduces P to 8.905e-29 (bar 0.000000000000000000000001): ok
   R2: |Delta11 - Delta13| = 3.736e-14 vs s15 9.948e-16: ok
@@ -49,5 +51,10 @@ D73: kfreeze  conv  steps  plan  seconds   start|F|   Delta - Delta(13)   s(K)=|
   B6: Delta15 - Delta13 = -9.32548e-16: CUT DOMINATES
   stops moving at 1e-23: next release moves Delta by <= 1e-23 from K = none of the listed K; within 1e-23 of the no-cut Delta from K = 21
   chained kf  21 from the kf 17 polish: conv True steps 5 |F| 2.03e-53 144 s, Delta - Delta(21) 0.0
+  planted kf 21 (plant 8.1e-22): conv False steps 3 |F| 6.14e-20, first dDelta 6.8582e-19, 302 s, polish - Delta(21) -7.289e-21: NOT recovered
+  planted kf 21 (plant 8.1e-24): conv False steps 2 |F| 1.88e-17, first dDelta -3.6722e-21, 299 s, polish - Delta(21) -1.828e-21: NOT recovered
+  planted kf 21 (plant 8.1e-20): conv False steps 3 |F| 8.27e-17, first dDelta -3.6691e-16, 293 s, polish - Delta(21) -1.141e-17: NOT recovered
   chained kf  -1 from the kf 21 polish: conv True steps 4 |F| 2.29e-53 100 s, Delta - Delta(21) -3.60392e-24
+  planted kf -1 (plant 8.1e-24): conv False steps 3 |F| 5.14e-16, first dDelta -3.8304e-19, 379 s, polish - Delta(-1) -2.976e-19: NOT recovered
+  planted kf -1 (plant 8.1e-20): conv False steps 6 |F| 6.52e-05, first dDelta 3.4068e-15, 462 s, polish - Delta(-1) 2.185e-8: NOT recovered
   R3: kf 13 from P reproduces P to 7.943e-49 (bar 0.000000000000000000000001): ok

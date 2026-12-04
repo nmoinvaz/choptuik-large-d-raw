@@ -69,3 +69,5 @@ Third part (22:20 to 23:30 UTC 4 Dec: B8, B8b, B8c of BAR.md; the cut at D 73 an
   than 4 of my python jobs run (`sched_*.log`). Records `rec_kf21q22_*` and `rec_kf21q24_*` (kf 21 with a plant of 8.1e-22 and 8.1e-24), `rec_kfnq*`
   (no cut), at D 68, 70 and 73. `rec_kf21q_*` is the 8.1e-20 plant. `inputs/pin5_D73.0000_Pn.npz` is the no-cut polish of D 73.
 - `kf_table.py` reads the chained rows and the plants; its output is `kf_table.txt`. `err_vs_cut.py` is the 22:26 UTC report's script and is kept as it ran.
+- `sweep_kf21.py SWEEP_BASIN.TXT`, `sweep_kf21.txt`: the kf 21 polish's cost of the 754 pinned rows, from `sweep_basin.txt` and the measured staged cost (BAR.md B6; kf 17 stage at D 73); no new run.
+- Fourth part (23:00 UTC 4 Dec): BAR.md B8d, the plant ladders at D 68, 70.1146 and 73 (`rec_kf21q*`, `rec_kfnq*`, `b8_ladder4.txt`); `kf_table.txt` regenerated.
