@@ -1,0 +1,13 @@
+# Proposed entries for NOTES in I1158-dh370/audit/classify.py (win2's rows of the 34 skipped files). Text only: no file of the repository
+# or of dh370's folder was edited. Format as in classify.py: (glob, note).
+("b3_outer_M3_K100.*", "rerun at main with --prec=512 (the stored JSON records prec 512; the script's default 400 gives 3598 of 10810 leaves different): equal"),
+("trunc_hier_M5_K13_J500_w1.0000.json", "main's JSON has one more key, dps; the other 41 leaves are equal"),
+("lemmas_M_runs/cover_M3_row11*.log", "stored run stopped after disc 6 (1090 s) and its 7 lines are equal to the printed digits; main goes on to disc 7 (ok False) and ends in RuntimeError: step size underflow, exit 1 (the hull method fails on row 11)"),
+("lemma6b1_runs_M3/ray*.json", "the log is equal; start sets and leg radii differ by up to 5 % in 242 more leaves of 414 than with --la=numpy, whose output equals 4d24b2c6's"),
+("logs/A_M_box_M5_*.log", "stored run stops at arc step 800 of 863; on its 116 progress lines t, h and the state radius are equal (one line 0.2 to 0.8 %), the derivative radius differs on 36 to 43 lines, up to 13 % (1.8 % with --la=numpy); main prints three more report lines (steps rejected), which shift a line-by-line comparison"),
+("lemmas_M_runs/cover_M3_cert_*.log", "the stored ray log is a resumed run (row 6, set radius 7.49e-09 reloaded); an uninterrupted run at main equals dh370's F3 run (Fedora) line for line, and the JSON leaf for leaf except sec"),
+("logs/A_M2_*_M5_1e-10_mut_*.log", "stored run complete; V(X) radius equal on 122 of 122 progress lines, V0 and W radii up to 10 % and 12 %; d2check exits 1 (the midpoint form fails), as stored"),
+("lemmas_M_runs/lemma6a_pilot_M3_*", "new keys lohner_order and x_box in the JSON; rho6a and the enclosure radii move with the la switch (flint 0.03043281120 +/- 5.9e-13, --la=numpy 0.03039643579 +/- 2.9e-12, stored 0.03043539712 +/- 3.1e-12); verdict lines unchanged"),
+# and for the unit table: b3_outer_M3_K100: $PY b3_outer_M.py 3 100 --prec=512
+# classify.py itself: fnmatch.fnmatch is case-insensitive on Windows, so ("b3_crosscheck_M*.log", ...) also matches b3_crosscheck_m1.log
+# there; fnmatch.fnmatchcase in both places (lines 194 and 309) gives the same table on every platform.

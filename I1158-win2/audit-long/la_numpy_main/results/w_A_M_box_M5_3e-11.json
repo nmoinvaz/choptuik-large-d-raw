@@ -1,0 +1,21 @@
+{
+ "id": "w_A_M_box_M5_3e-11",
+ "fam": "A_M",
+ "cmd": "$PY certify_M.py box 5 --centre=data/A_M_refine_M5_d.json --use_out --h=3e-11 --w=3e-17,3e-21 --out=data/A_M_box_M5_3e-11.json --log=logs/A_M_box_M5_3e-11.log > box.out 2>&1; echo \"box $?\" >> rcs.txt; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 955.1,
+ "timed_out": false,
+ "files": {
+  "logs/A_M_box_M5_3e-11.log": {
+   "status": "differs",
+   "lines": 112,
+   "new_lines": 129,
+   "differ": 57,
+   "max_rel": 0.5083488795227895,
+   "structural": 19,
+   "example": "line 64: new '   ray t 0.498630 h 8.21e-04 steps 1575  state radius 1.26e-11  derivative radius 8.31e-07' stored '   ray t 0.498630 h 8.21e-04 steps 1575  state radius 1.26e-11  derivative radius 8.32e-07'",
+   "kind": ""
+  }
+ }
+}

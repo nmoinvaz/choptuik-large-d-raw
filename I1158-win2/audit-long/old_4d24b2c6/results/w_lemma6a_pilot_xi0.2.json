@@ -1,0 +1,37 @@
+{
+ "id": "w_lemma6a_pilot_xi0.2",
+ "fam": "lemma6a",
+ "cmd": "$PY lemma6_jump_M.py --M=3 --pilot=1e-10 --xi1=0.2 --rho=0.2 --save-B=lemmas_M_runs/lemma6a_pilot_M3_B.json --json=lemmas_M_runs/lemma6a_pilot_M3_xi0.2.json > lemmas_M_runs/lemma6a_pilot_M3_xi0.2.log 2>&1; echo \"pilot $?\" >> rcs.txt; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 174.4,
+ "timed_out": false,
+ "files": {
+  "lemmas_M_runs/lemma6a_pilot_M3_xi0.2.log": {
+   "status": "differs",
+   "lines": 25,
+   "new_lines": 6,
+   "differ": 22,
+   "max_rel": 0.0,
+   "structural": 22,
+   "example": "line 4: new 'backward along the real axis 0.2 -> 0.067: 389 steps, T s; final state radius 9.07e-08; ma' stored '   real t 0.107593 h 8.67e-03  max state radius 2.07e-07  [T s]'",
+   "kind": ""
+  },
+  "lemmas_M_runs/lemma6a_pilot_M3_xi0.2.json": {
+   "status": "differs",
+   "leaves": 18,
+   "differ": 8,
+   "max_rel": 0.0487012987012987,
+   "structural": 5,
+   "example": "/Gslow_inv_max"
+  },
+  "lemmas_M_runs/lemma6a_pilot_M3_B.json": {
+   "status": "differs",
+   "leaves": 733,
+   "differ": 728,
+   "max_rel": 1.0191467186541827,
+   "structural": 0,
+   "example": "/B[0][0][0][0]"
+  }
+ }
+}

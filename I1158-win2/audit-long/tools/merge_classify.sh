@@ -14,7 +14,7 @@ RAW=/d/choptuik-i1157-raw-push
 M=/d/choptuik-i1158-audit-work/merge_$MODE
 PYW=C:/Users/nathan/Source/venv-main1157/Scripts/python.exe
 cd $RAW && git fetch -q origin main || exit 1
-rm -rf "$M" 2>/dev/null; mkdir -p $M && cd $M || exit 1
+[ -e "$M" ] && mv "$M" "$M.old_$(date +%s)"; mkdir -p $M && cd $M || exit 1
 git -C $RAW archive origin/main I1158-dh370/audit | tar -x -C $M
 git -C $RAW archive origin/main I1159-dh370/step5-F3/step_logs | tar -x -C $M
 A=$M/I1158-dh370/audit
