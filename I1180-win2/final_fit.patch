@@ -1,0 +1,27 @@
+diff --git a/solver/final_fit.py b/solver/final_fit.py
+index 7e15e4d2..6d1e0a00 100644
+--- a/solver/final_fit.py
++++ b/solver/final_fit.py
+@@ -33,6 +33,9 @@ import numpy as np
+ 
+ from data_best import load as old_load
+ 
++sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "proof"))
++import la  # noqa: E402     double-double least squares (multidouble, requirements-dd.txt)
++
+ 
+ def step_converged(Dmin=8.0, hi_from=30.2, hi_junk=1.2e-15, hi_refined=True):
+     """(D, Delta, sigma, gamma) arrays: x_K 0.6 RK x2 (+ Richardson) up to hi_from, x_K 0.7 RK x3+ junk-solved above,
+@@ -87,10 +90,10 @@ def weighted_series(x, y, w, m, c0=None):
+     sc = x.max()
+     A = np.vander(x / sc, m + 1, increasing=True)
+     if c0 is None:
+-        c, *_ = np.linalg.lstsq(A * w[:, None], y * w, rcond=None)
++        c = la.lstsq(A * w[:, None], y * w, cov=False).x
+         chi = np.sum(((A @ c - y) * w) ** 2) / (len(y) - m - 1)
+     else:
+-        c, *_ = np.linalg.lstsq(A[:, 1:] * w[:, None], (y - c0) * w, rcond=None)
++        c = la.lstsq(A[:, 1:] * w[:, None], (y - c0) * w, cov=False).x
+         chi = np.sum(((A[:, 1:] @ c - (y - c0)) * w) ** 2) / (len(y) - m)
+         c = np.r_[c0, c]
+     return c / sc ** np.arange(m + 1), chi
