@@ -97,6 +97,23 @@ Bars (`p23_check.py`, exit code 0): every solve converged, the margin stays posi
 negative, and |Delta - series| <= 1e-8: all four pass. At 3.0425 the last call to Newton, made with |F| already below tol, spent a full step
 (1843 s at M 320, 3373 s at M 384) before returning "converged" with the state unchanged.
 
+## Step 1: a converged state returns at once (2026-12-04)
+
+Code: `hp/i1153/pilot.py` and `hp/i1153/tol_check.py` at 40ed0cfc of origin/wip/i1153-pilot, same 448c64b8 native build. The budget of
+30 h started 2026-12-04 20:18 UTC (`start_time_p4.txt`). `pilot.py` tests |F| < `--tol` before each Newton call; `--no_tol_check`
+is the control (Newton first, as the P2/P3 runs did). `tol_check.py` runs pilot.py on the converged D 3.0425 M 320 state (no `--D`)
+and checks: exit 0 within 600 s, reason tol, 0 Newton steps, 0 Newton calls, no log line `Newton call N of at most`, and the saved
+state's hi and lo words, D and M equal to the input's bit for bit.
+
+| Run | Result |
+|---|---|
+| `selftest_p4/tol_pos` (`tol_check.log`, rc 0) | all six checks pass; 38 s; log `|F| 2.11e-29 < 1e-28: no Newton call` |
+| `selftest_p4/tol_ctl` with `--no_tol_check` (`tol_check_control.log`, rc 1) | six checks fail; Newton call 1 starts and is killed at the 420 s cap |
+
+A first control run was discarded: the check searched the log for the text `Newton call`, which also matched the new line
+`no Newton call`; it now matches `^<time> Newton call N of at most`. The Newton call that the check saves is a full Jacobian,
+1843 s at M 320 and 3373 s at M 384.
+
 ## Files
 
 - `pilot_D3.043150_M<M>.{json,jsonl,log}`: the result, one record per state (F, Delta, profile fields, step and timings), the log.
@@ -108,3 +125,4 @@ negative, and |Delta - series| <= 1e-8: all four pass. At 3.0425 the last call t
 - `pilot_D<D>_M<M>.{json,jsonl,log,npz}` and `_ckpt.npz` for D 3.0430 and 3.0425: as above, one set per solve.
 - `i1153p2-*.out`, `i1153p2-*.rc`: stdout and exit code per unit, all 0.
 - `run_p23.sh`, `run_p23b.sh`, `start_time_p23.txt`, `p23_check.log`, `selftest_p2/`.
+- `selftest_p4/`, `start_time_p4.txt`: step 1's check, its control and the start of the 30 h budget.
