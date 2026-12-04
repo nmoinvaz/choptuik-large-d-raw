@@ -1,0 +1,20 @@
+# versions before the build (2026-12-04 06:22:10 UTC)
+worktree: C:\choptuik-main-avx512 at e423f28353f84eb91ae5bd32b12045b426f27ec0, hp tree e5d20eb81d362abce480053ab72a81cdbef9f1d5
+venv: C:\choptuik-main-avx512-venv, Python 3.14.10
+rustc 1.95.0 (59807616e 2026-04-14)
+binary: rustc
+host: x86_64-pc-windows-msvc
+LLVM version: 22.1.2
+cargo 1.95.0 (f2d3ce0bd 2026-03-21)
+maturin maturin 1.16.0
+cpu: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz
+-- rustc --print cfg -C target-cpu=native, avx512 features:
+target_feature="avx2" target_feature="avx512bitalg" target_feature="avx512bw" target_feature="avx512cd" target_feature="avx512dq" target_feature="avx512f" target_feature="avx512ifma" target_feature="avx512vbmi" target_feature="avx512vbmi2" target_feature="avx512vl" target_feature="avx512vnni" target_feature="avx512vp2intersect" target_feature="avx512vpopcntdq" target_feature="fma" 
+-- native cpu name rustc picks:
+Available CPUs for this target:
+    native                  - Select the CPU of the current host (currently tigerlake).
+    alderlake
+-- Cargo.lock crates:
+name = "multidouble"	version = "6.4.0"
+name = "multishoot"	version = "5.3.2"
+name = "multisolver"	version = "0.3.1"
