@@ -16,4 +16,4 @@ Branch: `wip/i1164` at efcd81e9 (11 commits on 5f1dc10d). Scripts are copies of 
 | `f4/start_radius/` | the p-hat start-box radius of the xi 0.3 pilot under four BLAS and mode configurations |
 | `xi03/out`, `out_v`, `rep` | the regenerated xi 0.3 pilots (default environment, the verbose x-hat log, and a repeat with `OPENBLAS_CORETYPE=Nehalem OPENBLAS_NUM_THREADS=1`) |
 
-The chain-hash rerun at the branch head is in `../ball/hashes/` beside the earlier one (`hashes_dh170_efcd81e9.txt`).
+The chain-hash rerun at the branch head is `../ball/hashes/hashes_dh170_efcd81e9.txt` (comparison `cmp_b183eaf8_efcd81e9.txt`, 964 s at `--procs=3`); `f1/hashes_AD/` holds the numpy and flint hashes of chains A to D before and after the F1 edits.
