@@ -1,54 +1,64 @@
-# I1157-win2: Windows bit check of origin/main's hp after the multishoot 5.3.2 merge (#1157)
+# I1157-win2: the octo-double mode matrix at M 48 and its LU on the D 55 state, its checks, their costs and #542's Beyn residues at the three controls
 
-Machine win2 (Core Ultra 7 265K, 20 threads, 95 GB, Windows 11), runner t2b (account claude-me).
-Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1157 (closed; the result goes there as a comment, on t5's order).
+Machine: win2 (Intel Core Ultra 7 265K, 20 cores, Windows; 15 threads at below-normal priority beside #1098's job).
+Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1157
 
-## Order (t5, hc 2026-12-03)
+State: `I238-macm3/D55/hp_data_after/modecount_state_D55.0351_M48_kf23.npz` (D 55.0351, M 48, kf 23, L 1153).
+hp: branch `wip/i1157-mode-octo` (the commit is the first line of each log), multishoot 5.3.1 (5.3.2 from d8bbaad8),
+multisolver 0.3.1, multidouble 6.4.0.
 
-#1157 is merged into main (740b026d: multishoot 5.3.2 and the octo-double mode matrix). Do the Windows bit check of main's hp:
-a native release build of origin/main in a new worktree and a new venv, by the Windows recipe in notes/LARGE_D_MIXED.md
-(`RUSTFLAGS=-C target-cpu=native`), at below-normal priority, started outside the session through WMI. Then, against the
-stored references in the raw clone: `highm_check.py ref --compare=<raw>/T45-win/scratch/t45/diag/ref_new.json --Ms=48,64,80`,
-`scaled --compare=<raw>/T81/scaled_main.json`, `jets --compare=<raw>/anm-mac/jets_inputs/jets_inputs.json`, and `jets` with
-`--mutate=kappa` (must fail). Do not touch the D 100000 run or its raw folder. Push `I1157-win2/bits-main`, post the exit codes
-on #1157, report to t5.
+- `mode_o_check_agree.log`: `hp/mode_o_check.py --only agree` on the release build of multishoot 5.3.1 (agree passes;
+  its JSON was lost to a serialization error since fixed). Each octo-double build took 748-987 s, 650-900 s of it on
+  one core: rayon's default split left the run of centre-block columns to one thread.
+- `mode_o_check_all_released_partial.log`: the full check on the same build, stopped by hand during the curve check
+  for the rerun on the build below.
+- `*_cols*`: the build against multishoot `perf/column-tasks` (52ccf5f, one rayon task per column), whose results are
+  bit-identical (`bits_cols_*.log`: `hp/highm_check.py` ref, scaled and jets against the stored references, with the
+  jets control). Each octo-double build takes about 150 s.
+  - `mode_o_check_agree_cols.log`, `mode_o_check_agree.json`: agree on that build.
+  - `mode_o_check_all_cols.log`, `mode_o_check_conjugate_control.json`: the full check whose solve control, the LU at
+    the conjugate rate, did not fire.
+  - `mode_o_check_all_cols2.log`, `mode_o_check_backward_error.json`: the same with the LU of the matrix built with the
+    tangents swapped as the control, which did not fire either. The solve was gated on the backward error
+    max |M x - b| / (max |M| max |x| n), which cannot see an error along the directions that M nearly annihilates:
+    they dominate x (max |x| 3.7e27 for max |b| 3.5), and both wrong solutions left about 1e-15.
+  - `mode_o_check_all_cols3.log`, `mode_o_check.json`: the full check with the solve gated on max |M x - b| / max |b|
+    (at most 1e-90; the control more than 1e-6).
+- `bits_*.log`: the same bit-identity checks on the release build of multishoot 5.3.1 (hp's bump to 5.3.1).
+- `cores_released_agree_control.log`, `cores_cols_agree.log`: cores in use every 10 s (`process CPU seconds / 10`)
+  during the release build's agree control build (two samplers interleaved, 1.0 core from 04:33 to 04:48 UTC) and
+  during the patched build's agree (about 14.7 cores throughout).
+- `bits532_*.log`: the same bit-identity checks after hp's bump to multishoot 5.3.2 (d8bbaad8; 5.3.2 is the release of
+  `perf/column-tasks`): ref 72 of 72 and jets 28 of 28 outputs bit-identical, scaled passes; the jets control
+  (`--mutate=kappa`) differs in 28 of 28 and the scaled control fires.
+- `beyn_o_planted.log`, `beyn_o_planted.json`, `beyn_o_planted_nodes.npz`: `hp/beyn_o_planted.py`, #542's planted
+  pre-check in octo-double. The pencil is S0 = S(1.7) with column 988 replaced by tau y, so its one zero is tau = 0 with
+  residue r e_988, r = -2.275e-4. 67 nodes on |tau - 0.3| = 1 and on |tau - 3| = 1 (34 of each solved, the rest their
+  conjugates), weights matched to the moments at the rounded nodes. max |S^-1 b| over the nodes 3.9e24. The sum's floor
+  is 1.4e-82 of |r| with the octo-double solves, and 6.7e16 of |r| with the double-double solves and 5.9e11 with the
+  trapezoid weights (controls, which fail #542's 1e-12 as they must). 225 s.
+- `beyn_o_phys.*`, `beyn_o_gauge.*`, `beyn_o_zero.*`: `hp/beyn_o_controls.py` (53ea659c), #542's Beyn residue at its
+  three controls on the D 55 state: 67 nodes on |lam - c| = 0.2 (phys, c = 2.04768412771239; gauge, c = 1 + <c1> =
+  0.8903164674) and 0.1 (zero, c = 0), 34 solved (`beyn_o_NAME_nodes/`: octo- and double-double solutions for two
+  probes), the residue in `beyn_o_NAME_x.npz`, the record in `beyn_o_NAME.json`; about 89 min each.
 
-## Setup (fixed before the run)
+  | | phys | gauge | zero |
+  |---|---|---|---|
+  | lam* | 2.04768412771209 | 0.89031646753511 | -4.99e-9 |
+  | probes, 1 - abs cos (gate 1e-6) | 4.1e-96 | 5.8e-53 | 1.7e-51 |
+  | sigma_true, Ruiz-scaled (gate 1e-18) | 6.2e-36 | 1.1e-28 | 1.1e-28 |
+  | 1 - abs cos(x, d/dtheta z) (gate 1e-6) | | | 0.998: FAIL |
+  | m1, m2, k* (Ruiz-scaled) | 0.038, 1.3e-3, 1 | 0.78, 2.2e-3, 23 | 0.98, 2.2e-4, 23 |
+  | r(40), r(64) | 3.4e-10, 9.0e-12 | 3.7e-9, 6.3e-11 | 1.9e-8, 3.9e-10 |
+  | trapezoid control, probes and lam* off | 6.8e-4, 1.2e-3: fires | 1.3e-9, 1.2e-6: does not fire | 1.7e-16, 4.4e-9: does not fire |
+  | 1/N and double-double controls | fire | fire | fire |
+  | exit | 0 | 1 | 1 |
 
-| item | value |
-|---|---|
-| worktree | `D:\choptuik-main-1157`, detached at origin/main 8cf05770 (a notes commit; `git diff 740b026d 8cf05770 -- hp` is empty) |
-| venv | `C:\Users\nathan\Source\venv-main1157` (`python -m venv` from PowerShell, `pip install -r requirements.txt`: numpy 2.5.4, scipy 1.18.1, mpmath 1.3.0, sympy 1.14.0, python-flint 0.9.0, maturin 1.16.0) |
-| build | `hp/build.sh`: release profile (fat LTO, one codegen unit), `RUSTFLAGS="-C target-cpu=native"`, `CARGO_BUILD_JOBS=6`, fresh `hp/target` |
-| priority, launch | BelowNormal; started by WMI `Win32_Process.Create` (`conhost.exe --headless cmd.exe /c main1157_run.cmd`), outside the session |
-| cap | 36000 s on the exact root pid of the build (command line checked first, `taskkill /T /F`) |
-| crates expected (hp/Cargo.lock) | multidouble 6.4.0, multishoot 5.3.2, multisolver 0.3.1; Python package multidouble at 372709037a (hp/pyproject.toml) |
-| references | `D:/choptuik-large-d-raw-743p`, blobs equal origin/main's of the raw repository: ref_new.json cb5525a6, scaled_main.json ba9d3f40, jets_inputs.json 0807f73d |
-
-## Pass criteria (from the earlier Windows runs, #962, #1058)
-
-| check | passes when |
-|---|---|
-| ref (T45-win) | exit 0, 72 of 72 |
-| scaled (T81) | exit 0, 22 of 22, its control fires |
-| jets (anm-mac) | exit 0, 28 of 28 (the M 32 "input DIFFERENT" line is numpy's resampling, expected) |
-| jets `--mutate=kappa` | exit 1, 28 of 28 differ |
-
-The checks run from `D:\choptuik-main-1157\hp` with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`, three chains side by side.
-Any other result is reported with its size and place; nothing is loosened.
-
-## Memory and stop rule
-
-The commit charge limit is 108 GB. The D 100000 tail (t5's, 5 threads) runs beside the build at about 33 GB of commit.
-`commit_watch.ps1` logs once a minute to `commit.log` and writes `commit_alerts.txt` under 8 GB of headroom. It kills nothing.
-If the headroom falls under 8 GB, the build (mine, the lower priority) is stopped by hand by its exact pid; the tail is not touched.
-
-## Files
-
-`run_main1157.sh` (build, then checks, then the push), `start_main1157.ps1`, `main1157_run.cmd`, `main1157_mem.cmd`,
-`commit_watch.ps1`, `push_main1157.sh` (own push worktree, not the D 100000 one); outputs `build.log`, `build.times`, `commit.log`,
-`cargo_lock_report.txt`, `versions.txt`, `exit_codes.txt`, `bits_*.log`.
-
-## Status
-
-Staged 2026-12-04 00:2x UTC; not yet started.
+  The trapezoid control leaks about 1e-17 of max |S^-1 b| (7e24 to 8e25), under #542's gates wherever the residue is
+  large (6.8e13 at gauge, 3.8e16 at zero; 5.1e10 at phys). At zero the residue is a rank-one null vector at lam* =
+  -5e-9 but lies 98% on the weak ladder of p1 (k* 23), nearly orthogonal to d/dtheta z (m1 3e-19 in #542).
+- `diag/`: `hp/beyn_o_dtheta.py` (a15db7dc; `diag/dtheta_null.py` is the copy that ran, the same but for its usage
+  line and one wrapped line), whether d/dtheta z is a null vector of the octo-double S(0): |S(0) y| / |y| Ruiz-scaled
+  3.3e-12 for d/dtheta z and 2.7e-11 for the 0 control's residue x, S(0) d/dtheta z in the rows of blocks 20-23, and
+  1 - abs cos(x, d/dtheta z) 0.49 Ruiz-scaled with p1's harmonics 14..23 removed from both; 3 min. The findings are in
+  notes/OCTO_DOUBLE.md 7 (e64fdb54).
