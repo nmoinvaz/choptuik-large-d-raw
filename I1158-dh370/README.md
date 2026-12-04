@@ -158,3 +158,41 @@ only `.py` change after it is `step5_inventory.py`), python-flint 0.9.0, FLINT 3
   as expected (`exits.tsv`), 151 s and 36 s. Both outputs equal the committed files (canonical JSON without `sec`: box b211eace,
   adjoint e11d0f77; all 26 and 33 leaves equal by `step5_compare.load_leaves`; a planted change to `state_rad` is seen as 1 leaf). The box
   is also bit-equal to `b7_regen2/b7_box_point.json`, so one machine reproduces it across runs.
+
+## Order of t5 after #1158 closed: lemma6_path_point.json and what reads it (branch wip/i1158-path, commits 72d9cc21, 21861908, 8d4e892e, 7bef2fca)
+
+Code of origin/main 130ec6b3 (the 12 later commits touch only `hp/`, `notes/` and `findings.csv`), python-flint 0.9.0, FLINT 3.6.0, `nice 10`,
+`OPENBLAS_NUM_THREADS=1`. All times from `date -u`, 2026-12-04.
+
+- `path_regen/`: `run_path_regen.sh` runs `lemma6_path.py point` (exit 0, 00:02:23 to 00:04:59, 156 s) and, beside it as a premise check,
+  `box --h=1e-9` (exit 0, 162 s) from a git archive of main. `lemma6_path_point.json` and `lemma6_path_box_1e-9.json` are the outputs,
+  `lemma6_path_point_stored.json` the committed point it replaces (md5 ef6ab685). Steps [303, 322, 47] as stored.
+
+  | file | state radius stored | regenerated | balls overlapping | worst midpoint difference | radius ratio new/stored |
+  |---|---|---|---|---|---|
+  | point | 1.7967875673235513e-16 | 1.687224140973519e-16 | 34 of 34 | 8.7e-32 relative | 0.839 to 1.08 (median 0.934) |
+  | box, h = 1e-9 (not committed) | 5.199241974451763e-10 | 5.199107559403227e-10 | 53 of 53 | 1.07e-32 relative | 0.943 to 1.04 |
+
+  `Dm1` radius 4.42e-17 to 4.08e-17, `Dp1` 1.59e-17 to 1.47e-17, `eta0` 5.2487e-32 as stored to 4 digits; the box's `V_rad` 1.1325e-3 to
+  1.0964e-3. The cause of the difference between the stored files and this machine is not found (the same one as for the b7 box, see
+  `b7_regen2/bisect_point/`).
+- `path_regen/krawczyk/`: `lemma6_path.py krawczyk` (exit 0 each, seconds). `stored_stored`: J_D(x^) radius 6.0e-17, margins 8.570e-10 and
+  9.712e-10. `newpt_storedbox`: radius 5.6e-17, margins 8.570e-10 and 9.712e-10, sub-box 1.2e-10 (margins 2.60e-13, 1.08e-10), zero in
+  A [2.5421480476133818042, 2.5421480476197399075], w/winf [0.77699401360743863482, 0.77699401361200927990] (stored point: A
+  [2.5421480476133816075, 2.5421480476197401043], w/winf [0.77699401360743849126, 0.77699401361200942346]). `newpt_newbox`: margins 8.574e-10 and 9.716e-10. The J_D midpoint
+  is the same (1.054739676e-12 - 3.490429414e-12i).
+- `path_regen/ift_base/`: `run_ift.sh` with the stored inputs at main: all four logs and `b7_ift.json` byte-equal to the committed ones, exit 0
+  (`inputs.md5`, `times.txt`). `path_regen/ift_new/`: the same with the new point (inputs.md5 differ in `lemma6_path_point.json` only): exit
+  0 each, 1 to 2 s; the four logs are byte-equal to the stored ones (the d0 logs with the `exit 0` line the stored layout appends), and
+  `b7_ift.json` differs in 233 of 1024 leaves: `minbd` 2.625552901779269e-11 to 2.6255535105167532e-11 and the margins in rows 27 to 144
+  (at most 1.9e-6 relative). `ln_n0` 89.75, `C7`, `lnC7`, `lnorm`, `dl`, `invJ` and `adj`, `jump` are equal.
+- `path_regen/p2_base/` and `p2_new/`: `run_p2b7.sh` composes the five sections of `review_p2/p2_b7.log` (default, `--mutate=JD`, `conj`,
+  `CE5`, `--mu=lo --nsub=40`). All sections exit 0. The new log (new point, new `b7_ift.json`) is byte-equal to the baseline (stored
+  inputs, main): the point moves no digit it prints. Both differ from the committed `review_p2/p2_b7.log` (dd908ea9, 2026-10-23) in
+  `eps_L` (0.35269174 to 0.35269175) and in the `b5_jump.py has e^76.939...` text (e^76.939659 to e^76.939855): that log predates
+  8447a826 (2026-11-04, P2b fix F6, `mu_lo` to `mu_hi` in `b5_jump.py`, `b5_label.json` rerun), not the point. The committed log is a
+  review record and is not replaced. JD, conj and CE5 controls are caught, the claim n0 = e^89.75, C7 = e^67.84 is confirmed.
+- `step5-path/`: `step5_run.py 1 --commit=7bef2fca --only=lemma6_path_point,b7_ift,b7_ift_mutJD,b7_ift_d0_1e6,b7_ift_d0_0 --jobs=1`
+  (`run_step5_path.sh`): all five exit as expected (`exits.tsv`): the point 151 s, each b7_ift 1 s. `lemma6_path_point.json` and
+  `b7_ift.json` equal the committed files (0 leaves differ by `step5_compare.load_leaves`; a planted 1e-7 change to `state_rad` is seen as
+  1 leaf); the four step logs equal the committed logs (the d0 logs apart from the appended `exit 0`).
