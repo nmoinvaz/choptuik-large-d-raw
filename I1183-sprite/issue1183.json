@@ -1,0 +1,97 @@
+{
+  "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1183",
+  "repository_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d",
+  "labels_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1183/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1183/comments",
+  "events_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1183/events",
+  "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1183",
+  "id": 6801930889,
+  "node_id": "I_kwDOVPE7OM8AAAABlW06iQ",
+  "number": 1183,
+  "title": "Regenerated outputs that differ with no float64 cause: planted_checks_k20/k21, and ell_fit.json and sigdss_etac_d4.json without recorded arguments",
+  "user": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 13024430923,
+      "node_id": "LA_kwDOVPE7OM8AAAADCFELSw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/area:%20digits%20and%20error%20bars",
+      "name": "area: digits and error bars",
+      "color": "ededed",
+      "default": false,
+      "description": "Area of the work",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-04T21:42:14Z",
+  "updated_at": "2026-12-04T21:42:14Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "OWNER",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "From the float64 audit of #1175 ([step 1](https://github.com/nmoinvaz/choptuik-large-d/issues/1175#issuecomment-7422637124), [step 2](https://github.com/nmoinvaz/choptuik-large-d/issues/1175#issuecomment-7423111116), [step 3](https://github.com/nmoinvaz/choptuik-large-d/issues/1175#issuecomment-7424497113), [step 4](https://github.com/nmoinvaz/choptuik-large-d/issues/1175#issuecomment-7424514696)). The audit wraps every numpy and scipy routine on a quoted number's path and compares each call with an exact or double-double reference: `solver/proof/float64_audit.py` and `data/float64_audit.csv` on branch `wip/i1175-audit` (89b435ae); raw `I1175-win2/` of the raw-data repository.\n\nIn step 3 the producing scripts of the checks were rerun in clean worktrees of main (stdout the same with and without the audit) and their outputs compared with the committed files: [step 3's comment](https://github.com/nmoinvaz/choptuik-large-d/issues/1175#issuecomment-7424497113), `I1175-win2/table/outdiff_run5.json` and `outdiff_run6_planted.json`. Most files regenerate to the last digit. These do not, and the audit finds no float64 cause for them. This issue has no fit of the kind #1175's other three issues have, so nothing goes into `QUOTED_FITS`.\n\n**1. `solver/inner_amp/planted_checks_k20.json` and `planted_checks_k21.json`.** Rerun in the order of the docstring (`planted_k20.py` and `planted_k21.py`, one chain per K, fresh tree): 59 of 3735 numbers differ (K 20) and 67 of 3712 (K 21). The largest leaves are `noise_shift`: relative 2.1e-6 and 7.4e-7 (K 20), 7.0e-7 and 2.3e-7 (K 21), for instance `K20 project/noise_shift[0]` -4.1596770472551725e-10 -> -4.1596681654709755e-10. That is 8.9e-17 absolute, under one rounding step of a number near 1. Every other leaf differs by 1.1e-11 relative or less (the ring tests' `truth`, `sigma_rel`, `tau_rel` and `G`). The audited `np.polyfit` error on these paths is 4e-12 relative, so it does not explain the 2e-6 by itself. `planted_checks_k19.json` (4145 numbers stored, 3412 regenerated) and `planted_results_k19.jsonl` (82361 against 87091) also differ in the count of numbers; I have not looked at why.\n\n**2. `solver/matter/data/ell_fit.json` and `sigdss_etac_d4.json`: no recorded arguments.** `check_numbers.py` reads `sigdss_etac_d4.json[\"fits\"][\"0.195\"]` (line 660) and `ell_fit.json` (line 612). `sigdss_etac.py` takes `eta_max` as its one argument; the default is 0.2, so the default call writes the key \"0.2\", not \"0.195\", and `matter/SIGMA_DSS.md` gives no command. `python sigdss_etac.py 0.195` writes the key \"0.195\": 14 of 75 numbers then differ from the stored file, by 8e-8 relative at most (the `max_rel_err` residuals; a, b, eta_c to 1e-16). For `ell_fit.py` the default call (`l1_kc23r 6,8,10 5`) writes 101 numbers against the stored 169 and other fits (Dmin 6, 8, 10; the stored ones are Dmin 5 and 6, degree 2 and 3). `python ell_fit.py l1_kc23r 5,6 3` writes the same 169 numbers, 83 of which differ, by 7e-13 relative at most. Both commands are my reconstruction from the stored files' contents; no document records them.\n\nAGENTS.md: documented commands must run as written. So `matter/SIGMA_DSS.md`, `matter/ELL.md` and the two scripts' docstrings need the arguments, and `check_numbers.py`'s two readers need a documented command that writes the key they read.\n\n**To do.**\n1. Find what moves `noise_shift` in K 20 and 21: compare the stage on a second machine, and the stage scripts' `git log` against the stored file's commit, and say whether it is the platform's float64 or a change of code.\n2. Record the arguments of the two matter fits in the docs and the docstrings, with the command and a number it prints.\n3. Say why K 19's counts differ.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1183/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1183/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

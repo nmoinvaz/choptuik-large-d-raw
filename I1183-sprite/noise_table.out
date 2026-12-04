@@ -1,0 +1,18 @@
+
+K20 project/noise_shift = [min, max] over 20 seeds; also in units of 2^-52 = 2.220e-16
+| source | min | max | min / 2^-52 | max / 2^-52 |
+|---|---|---|---|---|
+| committed (Mac, 2026-10-31) | -4.1596770472551725e-10 | 2.988496117239947e-10 | -1873352 | 1345899 |
+| Linux default kernel (Haswell) | -4.1596681654709755e-10 | 2.9884983376859964e-10 | -1873348 | 1345900 |
+| Linux OPENBLAS_CORETYPE=Nehalem | -4.159672606363074e-10 | 2.988496117239947e-10 | -1873350 | 1345899 |
+| Linux OPENBLAS_CORETYPE=Sandybridge | -4.159672606363074e-10 | 2.988496117239947e-10 | -1873350 | 1345899 |
+| exact 3-node fit and root (mpmath), rounded once | -4.159670385917025e-10 | 2.9885005581320456e-10 | -1873349 | 1345901 |
+
+K21 project/noise_shift = [min, max] over 20 seeds; also in units of 2^-52 = 2.220e-16
+| source | min | max | min / 2^-52 | max / 2^-52 |
+|---|---|---|---|---|
+| committed (Mac, 2026-11-02) | -9.874234763174172e-10 | 9.49556877571922e-10 | -4446960 | 4276424 |
+| Linux default kernel (Haswell) | -9.874232542728123e-10 | 9.495575437057369e-10 | -4446959 | 4276427 |
+| Linux OPENBLAS_CORETYPE=Nehalem | -9.874234763174172e-10 | 9.49557099616527e-10 | -4446960 | 4276425 |
+| Linux OPENBLAS_CORETYPE=Sandybridge | -9.874234763174172e-10 | 9.49557099616527e-10 | -4446960 | 4276425 |
+| exact 3-node fit and root (mpmath), rounded once | -9.874230322282074e-10 | 9.495575437057369e-10 | -4446958 | 4276427 |
