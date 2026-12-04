@@ -1,0 +1,6 @@
+kstar_gain.py on D 622's final state, kfreeze 13: gain 3.688249e+24 against the stored 1.0508e+28: DIFFERS
+    D 622 (kfreeze 13): od max |F| 6.328e-10; Delta's gain 3.6882e+24 (qd solve), 5.3571e+23 (dd solve); first-order bound 2.33e+15 (788 s)
+gainq.py --kfreeze 15: gain 1.050818069082130e+28, |F| 4.562130031446730e-11 against kstar_gain.py's 3.688249e+24, 6.327911e-10: DIFFERS
+    D 622 (kfreeze 15): od max |F| 4.562e-11; Delta's gain 1.0508e+28 (qd solve), 6.0892e+23 (dd solve); first-order bound 4.79e+17; largest |g| entries at rows [np.int64(755), np.int64(611), np.int64(803), np.int64(659), np.int64(656)] (794 s)
+FAIL: a comparison does not hold
+exit 1
