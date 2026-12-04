@@ -1,0 +1,99 @@
+start 2026-12-04 17:12:56 UTC
+Preparing worktree (detached HEAD 154aa4ea)
+HEAD is now at 154aa4ea hp: move to multidouble 6.8.0
+154aa4ea hp: move to multidouble 6.8.0
+/opt/homebrew/bin/uv
+Using CPython 3.14.10
+Creating virtual environment with seed packages at: /Users/nathan/venv-md680
+ + pip==26.3
+Activate with: source /Users/nathan/venv-md680/bin/activate
+WARNING: Skipping multidouble as it is not installed.
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded multidouble v6.8.0
+🍹 Building a mixed python/rust project
+🐍 Found CPython 3.14 at /Users/nathan/venv-md680/bin/python
+🔗 Found pyo3 bindings
+📡 Using build options features from pyproject.toml
+💻 Using `MACOSX_DEPLOYMENT_TARGET=11.0` for aarch64-apple-darwin by default
+   Compiling target-lexicon v0.13.5
+   Compiling autocfg v1.5.1
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling proc-macro2 v1.0.107
+   Compiling crossbeam-deque v0.8.8
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling rayon-core v1.13.0
+   Compiling libc v0.2.191
+   Compiling pyo3-macros-backend v0.30.1
+   Compiling either v1.19.0
+   Compiling heck v0.5.0
+   Compiling rawpointer v0.2.1
+   Compiling once_cell v1.21.4
+   Compiling rustc-hash v2.1.3
+   Compiling num-traits v0.2.19
+   Compiling matrixmultiply v0.3.11
+   Compiling pyo3-build-config v0.30.1
+   Compiling syn v3.0.9
+   Compiling pyo3-ffi v0.30.1
+   Compiling pyo3 v0.30.1
+   Compiling numpy v0.30.0
+   Compiling num-integer v0.1.47
+   Compiling num-complex v0.4.6
+   Compiling ndarray v0.17.2
+   Compiling rayon v1.12.0
+   Compiling multidouble v6.8.0
+   Compiling pyo3-macros v0.30.1
+   Compiling multisolver v0.3.1
+   Compiling multishoot v5.3.2
+   Compiling hpkernel v0.1.0 (/Users/nathan/Source/choptuik-md680/hp)
+    Finished `release` profile [optimized] target(s) in 18m 52s
+📦 Built wheel for CPython 3.14 to /Users/nathan/Source/choptuik-md680/hp/dist/hpkernel-0.1.0-cp314-cp314-macosx_11_0_arm64.whl
+Processing ./dist/hpkernel-0.1.0-cp314-cp314-macosx_11_0_arm64.whl
+Installing collected packages: hpkernel
+Successfully installed hpkernel-0.1.0
+Collecting multidouble @ git+https://github.com/nmoinvaz/multidouble@6462310b5ac4b4ac6e27468b0411a3dba4378297#subdirectory=python
+  Cloning https://github.com/nmoinvaz/multidouble (to revision 6462310b5ac4b4ac6e27468b0411a3dba4378297) to /private/var/folders/8w/p53ytxyd4qdc9bwtxm84x5j40000gn/T/pip-install-u6djr8ph/multidouble_bd65d199090c443cacf82857fe4d996d
+  Running command git clone --filter=blob:none --quiet https://github.com/nmoinvaz/multidouble /private/var/folders/8w/p53ytxyd4qdc9bwtxm84x5j40000gn/T/pip-install-u6djr8ph/multidouble_bd65d199090c443cacf82857fe4d996d
+  Running command git rev-parse -q --verify '6462310b5ac4b4ac6e27468b0411a3dba4378297^{commit}'
+  6462310b5ac4b4ac6e27468b0411a3dba4378297
+  Running command git checkout -q 6462310b5ac4b4ac6e27468b0411a3dba4378297
+  Resolved https://github.com/nmoinvaz/multidouble to commit 6462310b5ac4b4ac6e27468b0411a3dba4378297
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: multidouble
+  Building wheel for multidouble (pyproject.toml): started
+  Building wheel for multidouble (pyproject.toml): finished with status 'done'
+  Created wheel for multidouble: filename=multidouble-6.8.0-cp314-cp314-macosx_11_0_arm64.whl size=1048846 sha256=b73692950877b9c88293546228bf0a678c1884f91d248ef9b7302d01c01453d4
+  Stored in directory: /Users/nathan/Library/Caches/pip/wheels/36/31/eb/1a17eedb60b05246297768c2580750c4a7a0b02d51202e5121
+Successfully built multidouble
+Installing collected packages: multidouble
+Successfully installed multidouble-6.8.0
+hpkernel neon multidouble neon
+     1168.06 real      1185.52 user         9.09 sys
+         15409430528  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             3436444  page reclaims
+                3684  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                 150  messages sent
+                1901  messages received
+                  99  signals received
+                2126  voluntary context switches
+               73383  involuntary context switches
+            44109893  instructions retired
+            21571200  cycles elapsed
+             2621848  peak memory footprint
+build rc 0
+/Users/nathan/venv-md680/lib/python3.14/site-packages/hpkernel/__init__.py
+{"subdirectory": "python", "url": "https://github.com/nmoinvaz/multidouble", "vcs_info": {"commit_id": "6462310b5ac4b4ac6e27468b0411a3dba4378297", "requested_revision": "6462310b5ac4b4ac6e27468b0411a3dba4378297", "vcs": "git"}}
+md680 build done 2026-12-04 17:32:26 UTC

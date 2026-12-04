@@ -1,0 +1,36 @@
+start 2026-12-04 17:41:57 UTC
+1bf31d3f6 I1169-dh170: check 5's cache for multidouble 6.8.0, new passes and old fails
+/Users/nathan/Source/raw-wt-i1169/I1169-dh170/check5_md680/modecount_D30.0688_M64_evals_md680.jsonl
+/Users/nathan/Source/raw-wt-i1169/I1169-dh170/jets_md680/jets_md680.json
+/Users/nathan/Source/raw-wt-i1169/I473-macm3/data/modecount_D30.0688_M64_evals.jsonl
+/Users/nathan/Source/raw-wt-i1169/I609-macm3/states/modecount_state_D30.0688_M64.npz
+/Users/nathan/Source/raw-wt-i1169/T81/ref_main.json
+154aa4ea hp: move to multidouble 6.8.0
+modecount_cx build rc 0
+/Users/nathan/venv-md680/lib/python3.14/site-packages/hpkernel/__init__.py /Users/nathan/venv-md680/lib/python3.14/site-packages/multidouble/__init__.py
+ref_T81 rc 0
+  M =  80 mixed_solve_t_lo         87d8b6c8aba1f76f bit-identical
+PASS: 72 outputs bit-identical
+ref_T81_tampered rc 1
+  M =  48 mixed_solve_t_lo         28abbf4c3d65498c bit-identical
+FAIL: 1 of 24 outputs differ
+scaled rc 0
+control (scale wrong at order 7, M = 192): Newton step differs: fires
+PASS
+scaled_tampered rc 1
+control (scale wrong at order 7, M = 192): Newton step differs: fires
+FAIL
+jets rc 0
+  M =  64 jet_dd_n20_lo      713716db483623db bit-identical
+PASS: 28 outputs bit-identical
+jets_kappa rc 1
+  M =  64 jet_dd_n20_lo      6a52eff635e3212a DIFFERS from 713716db483623db
+FAIL: 28 of 28 outputs differ
+la_dd_bits diff rc 0
+mc_new rc 0
+  6. control (blocked one ulp above), pivots at lambda 1.7+0.0i: 89 ln|u_kk|, 0 arg u_kk, 0 rows of 1792 differ
+all checks pass
+mc_old rc 1
+FAIL: check 5 failed at 4.047931818181818+4.79811235253509i
+1 failed
+md680 checks done 2026-12-04 18:16:33 UTC
