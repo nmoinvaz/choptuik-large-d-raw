@@ -1,0 +1,12 @@
+b5_path.py --n=1e8 --mutate=stokes
+b5_system.py --mutate=epsCB
+b5_system.py --mutate=theta
+b5_system.py --mutate=t5
+b5_formulas.py --mutate=res
+b5_numeric.py residual --mutate=offsol
+b5_bounds.py check --mutate=res
+b5_bounds.py check --mutate=jacP
+b5_bounds.py --kappa=0.3 --Z=0.0085 --mutate=jac
+b5_bounds.py --kappa=0.3 --Z=0.0085 --mutate=series
+b5_data.py --mutate=gauge
+b5_threshold.py --mutate=sum

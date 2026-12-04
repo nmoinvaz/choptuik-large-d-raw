@@ -1,0 +1,106 @@
+def ball_fixture(n, rho, seed=3703):
+    """acceptance 4's planted ball: n x n, exact dyadic midpoints k/1024 (|k| <= 1024) with row i scaled by r_i and column j by
+    c_j (products of a power of 2 and of 3), real and imaginary radii of unequal size, about rho times an entry's scale.
+    Returns (G, rr, ri): the acb_mat and the radii read back from its entries as mp matrices"""
+    rng = np.random.default_rng(seed)
+    ctx.prec = L6J.POST_PREC
+
+    def scale():
+        return arb(2) ** int(rng.integers(-12, 13)) * arb(3) ** int(rng.integers(0, 7))
+    r, c = [scale() for _ in range(n)], [scale() for _ in range(n)]
+
+    def part(s):
+        return arb(arb(int(rng.integers(-1024, 1025))) / 1024 * s, arb(float(rho * rng.uniform(0.1, 1.0))) * s)
+    G = acb_mat([[acb(part(r[i] * c[j]), part(r[i] * c[j])) for j in range(n)] for i in range(n)])
+    rr, ri = mp.matrix(n, n), mp.matrix(n, n)
+    for i in range(n):
+        for j in range(n):
+            rr[i, j], ri[i, j] = to_mpf(G[i, j].real.rad()), to_mpf(G[i, j].imag.rad())
+    return G, rr, ri
+
+
+def corner(A, rr, ri, sre, sim):
+    """the matrix mid + sre * rr + i sim * ri (entrywise signs sre, sim), a member of the ball"""
+    n = A.rows
+    return mp.matrix([[A[i, j] + mp.mpc(sre[i][j] * rr[i, j], sim[i][j] * ri[i, j]) for j in range(n)] for i in range(n)])
+
+
+def max_abs(X):
+    return max(abs(X[i, j]) for i in range(X.rows) for j in range(X.cols))
+
+
+def sgn(x):
+    return 1 if x >= 0 else -1
+
+
+def ball_controls(mutate=None):
+    """acceptance 4: the quantities of a real run that its radius-0 planted check never reaches (rad_np, Weyl's delta, the
+    inverse bounds of inv(), of the scaled inverse and of the preconditioned solve), on a planted ball, against mpmath"""
+    mp.mp.dps = DPS
+    n = BALL_N
+    G, rr, ri = ball_fixture(n, BALL_RHO)
+    A = mid_mp(G)
+    G0 = acb_mat([[G[i, j].mid() for j in range(n)] for i in range(n)])
+    out, oks = {}, []
+
+    def line(name, ok, text):
+        oks.append(ok)
+        out[name] = ok
+        print(f"  {name}: {text}: {'OK' if ok else 'FAIL'}")
+    print(f"SELFTEST (a planted {n} x {n} ball, radii about {BALL_RHO:g} of an entry's scale, rows and columns scaled over "
+          f"a factor of about 1e{round(math.log10(2 ** 24 * 3 ** 6))}; truths from mpmath at {DPS} digits):")
+    R = rad_np(G)
+    Rt = mp.matrix([[rr[i, j] + ri[i, j] for j in range(n)] for i in range(n)])
+    lo = all(mp.mpf(R[i, j]) >= Rt[i, j] for i in range(n) for j in range(n))
+    hi = max(mp.mpf(R[i, j]) / Rt[i, j] for i in range(n) for j in range(n)) - 1
+    line("rad_np", lo and hi <= BALL_TRUTH_TOL, f"R >= the exact radii rr + ri, and at most {mp.nstr(hi, 2)} above "
+         f"(tolerance {BALL_TRUTH_TOL:g})")
+    delta = weyl_delta(R, mutate)
+    sig_R = max(mp.svd_r(Rt, compute_uv=False))
+    d_err = abs(delta / sig_R - 1)
+    line("weyl delta", d_err <= BALL_WEYL_TOL, f"delta {delta:.6e} against mpmath's sigma_max(R) {mp.nstr(sig_R, 8)}, relative "
+         f"difference {mp.nstr(d_err, 2)} (tolerance {BALL_WEYL_TOL:g})")
+    s, U, Vh, _ = svd_sorted(A)
+    w = [[mp.conj(U[i, 0]) * mp.conj(Vh[0, j]) for j in range(n)] for i in range(n)]
+    corners = [("aligned", corner(A, rr, ri, [[sgn(w[i][j].real) for j in range(n)] for i in range(n)],
+                                 [[-sgn(w[i][j].imag) for j in range(n)] for i in range(n)]))]
+    rng = np.random.default_rng(3704)
+    for k in range(2):
+        corners.append((f"random {k + 1}", corner(A, rr, ri, rng.choice([-1, 1], (n, n)).tolist(),
+                                                  rng.choice([-1, 1], (n, n)).tolist())))
+    shifts = {}
+    for name, C in corners:
+        sC = svd_sorted(C)[0]
+        shifts[name] = max(abs(sC[k] - s[k]) for k in range(n))
+    worst = max(shifts.values())
+    line("weyl corners", worst <= delta * (1 + BALL_WEYL_TOL),
+         "largest |sigma_k(corner) - sigma_k(mid)|: " + ", ".join(f"{k} {mp.nstr(v, 3)}" for k, v in shifts.items())
+         + f" against delta {delta:.3e} (ratio {mp.nstr(worst / delta, 3)})")
+    Ai = A ** -1
+    t0 = max_abs(Ai)
+    i0, j0 = max(((i, j) for i in range(n) for j in range(n)), key=lambda t: abs(Ai[t[0], t[1]]))
+    ph = Ai[i0, j0] / abs(Ai[i0, j0])
+    t = [[mp.conj(ph) * Ai[i0, k] * Ai[l, j0] for k in range(n)] for l in range(n)]  # t[l][k], entry (k, l) of the ball
+    Cw = corner(A, rr, ri, [[-sgn(t[l][k].real) for l in range(n)] for k in range(n)],
+                [[sgn(t[l][k].imag) for l in range(n)] for k in range(n)])
+    tw = max_abs(Cw ** -1)
+    gain = tw / t0 - 1
+    line("fixture", gain >= BALL_MIN_GAIN, f"first-order worst corner's largest inverse entry {mp.nstr(tw, 10)} exceeds the "
+         f"midpoint's {mp.nstr(t0, 10)} by {mp.nstr(gain, 3)} (at least {BALL_MIN_GAIN:g}, or the checks below are blunt)")
+    for name, fn in (("inv()", ball_inv_max), ("scaled inverse", lambda X: scaled_ball_inv_max(X, mutate)),
+                     ("precond solve", lambda X: precond_inv_max(X, mutate))):
+        b0, b1 = fn(G0), fn(G)
+        e0 = None if b0 is None else abs(b0 / t0 - 1)
+        line(f"{name}, radius 0", e0 is not None and e0 <= BALL_TRUTH_TOL,
+             f"bound {'not proved' if b0 is None else f'{b0:.10e}'} against mpmath's largest inverse entry "
+             f"{mp.nstr(t0, 10)} (tolerance {BALL_TRUTH_TOL:g})")
+        ok1 = b1 is not None and b1 >= tw * (1 - BALL_TRUTH_TOL) and b1 <= BALL_SLACK * tw
+        line(f"{name}, ball", ok1, f"bound {'not proved' if b1 is None else f'{b1:.10e}'}, between the worst corner's inverse "
+             f"{mp.nstr(tw, 10)} and {BALL_SLACK:g} times it")
+        out[f"{name}_bounds"] = [b0, b1]
+    ok = all(oks)
+    print("SELFTEST " + ("PASSED" if ok else "FAILED") + (f"   [MUTATION {mutate}]" if mutate in ("scaled", "precond", "weyl")
+                                                         else ""))
+    return ok, {"checks": out, "ok": ok}
+
+

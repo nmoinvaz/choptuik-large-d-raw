@@ -1,0 +1,25 @@
+E 1 entire_cert_rig.py planted rc 0
+F 1 route3_head.py --lemmas rc 0
+A 1 b5_label.py --json=b5_label.json rc 0
+E 2 entire_cert_omega.py planted rc 0
+A 2 b5_label.py check rc 0
+A 3 b5_jump.py --json=b5_jump.json rc 0
+A 4 b5_jump.py --h8log=b8m_h8_K4_L73.89_d0_1e7.log --json=b5_jump_d0_1e7.json rc 0
+A 5 b5_jump.py --h8log=b8m_h8_K4_L73.89_d0_1e6.log --json=b5_jump_d0_1e6.json rc 0
+E 3 entire_cert_omega.py real rc 0
+C 1 b8_bounds.py 4 73.89 rc 1
+F 2 route3_head.py --check rc 0
+F 3 route3_bound.py --lemmas rc 0
+F 4 route3_head.py --scope rc 0
+C 2 b8m_bounds.py 4 73.89 rc 0
+C 3 b5_bounds.py --kappa=0.3 --Z=0.0085 --json=b5_bounds_k0.3_Z0.0085.json rc 0
+C 4 b8m_h8.py 4 73.89 --log=b8m_scan_K4_box.log --rA=2e-6 --rW=2e-6 rc 0
+B 1 b7_adjoint.py point --out=b7_box_point.json rc 0
+G 1 route3_bound.py --constants rc 0
+B 2 b7_adjoint.py adjoint --box=b7_box_point.json --out=b7_adjoint_point.json rc 0
+B 3 b7_ift.py --adj=b7_adjoint.json --jump=b5_jump_d0_1e7.json --json=b7_ift.json rc 0
+B 4 b7_ift.py --adj=b7_adjoint.json --jump=b5_jump_d0_1e6.json rc 0
+B 5 b7_ift.py --adj=b7_adjoint.json --jump=b5_jump.json rc 0
+D 1 b8m_lc.py 4 73.89 --rA=2e-6 --rW=2e-6 --lip rc 0
+G 2 route3_bound.py --check rc 0
+DONE

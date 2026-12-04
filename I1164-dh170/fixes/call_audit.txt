@@ -1,0 +1,31 @@
+# call_audit.txt: the arguments of the exempt ball calls (F2 of #1164), measured at the sites the chains reach
+# machine dh170, python-flint 0.9.0, FLINT 3.6.0, la flint mode, run from a copy of the tree of wip/i1164 made before the scanner
+# commits (la.py, detla.py and the audited scripts are byte-equal to the working tree's)
+# call_audit.py wraps every X.<name>(...) of the scripts (names gamma lgamma asin sinh hypgeom_u rgamma digamma zeta; 12 and 13
+# without hypgeom_u and rgamma), records the number of calls and the largest radius of X and of the arguments. 1 to 8: run_audit.sh;
+# 9 to 11: run_audit2.sh; 12 and 13 by hand with the same hook. 11 was stopped: it does not reach P_closed (--lemmas, 13 does)
+#  1 entire_cert_rig.py planted        2 entire_cert_omega.py planted     3 b8m_bounds.py 4 73.89
+#  4 b8m_lc.py 4 73.89 --rA=2e-6 --rW=2e-6 --lip     5 route3_head.py --lemmas     6 route3_bound.py --constants
+#  7 route3_head.py --scope            8 entire_cert_omega.py real        9 entire_cert_omega_probe.py
+# 10 route3_head.py --check           11 route3_bound.py --check (stopped)  12 exact_sigma.py   13 route3_bound.py --lemmas
+# route3_bound.py:276 and :277 are mpmath's sinh (module type): not ball calls, no radius
+site call type calls max_radius commands
+b8m_bounds.py:50 asin arb 1 5.43e-80 3
+b8m_lc.py:82 asin arb 1 5.43e-80 4
+entire_cert_omega.py:321 gamma arb 274 1.68e-89 2,8
+entire_cert_omega.py:339 gamma arb 30 1.68e-89 2,8
+entire_cert_omega.py:366 gamma arb 98400 2.52e-88 2,8
+entire_cert_omega.py:656 gamma arb 300 6.3e-89 2
+entire_cert_omega.py:823 gamma arb 3420 1.62e-89 2,8
+entire_cert_omega_probe.py:90 gamma arb 21 1.62e-89 9
+entire_cert_omega_probe.py:96 gamma arb 1 1.62e-89 9
+entire_cert_rig.py:113 gamma arb 18 0 1
+entire_cert_rig.py:44 gamma arb 300 0 1
+entire_cert_rig.py:56 gamma arb 171 0 1
+exact_sigma.py:160 digamma acb 2 3.32e-77 12
+exact_sigma.py:222 digamma acb 10 3.32e-77 12
+route3_bound.py:151 sinh arb 6 5.22e-36 13
+route3_bound.py:276 sinh module 3 - 13
+route3_bound.py:277 sinh module 3 - 13
+route3_head.py:210 sinh arb 82792 1.25e-73 10
+route3_head.py:95 sinh arb 20 1.5e-74 7
