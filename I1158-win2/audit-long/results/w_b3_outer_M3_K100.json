@@ -1,0 +1,23 @@
+{
+ "id": "w_b3_outer_M3_K100",
+ "fam": "b3",
+ "cmd": "$PY b3_outer_M.py 3 100 > b3_outer_M3_K100.log 2>&1; echo \"outer $?\" >> rcs.txt; exit 0",
+ "exit": 0,
+ "expected_exit": 0,
+ "sec": 106.2,
+ "timed_out": false,
+ "files": {
+  "b3_outer_M3_K100.log": {
+   "status": "equal",
+   "lines": 21
+  },
+  "b3_outer_M3_K100.json": {
+   "status": "differs",
+   "leaves": 10810,
+   "differ": 3598,
+   "max_rel": 1.0,
+   "structural": 0,
+   "example": "/g0/0[0][2]"
+  }
+ }
+}
