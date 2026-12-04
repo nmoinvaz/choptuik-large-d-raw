@@ -1,0 +1,14 @@
+983dd23bccb7758610b1c113f15e4d26d8113108
+2026-12-04 02:24:23 start b7_adjoint.py box --hr=1.1e-8 --hi=1e-8 --out=b7_box.json
+2026-12-04 02:27:00 exit 0: b7_adjoint.py box --hr=1.1e-8 --hi=1e-8 --out=b7_box.json > b7_box.log
+2026-12-04 02:27:00 start b7_adjoint.py adjoint --box=b7_box.json --out=b7_adjoint.json
+2026-12-04 02:27:36 exit 0: b7_adjoint.py adjoint --box=b7_box.json --out=b7_adjoint.json > b7_adjoint.log
+2026-12-04 02:27:36 start b7_ift.py --adj=b7_adjoint.json --jump=b5_jump_d0_1e7.json --json=b7_ift.json
+2026-12-04 02:27:37 exit 0: b7_ift.py --adj=b7_adjoint.json --jump=b5_jump_d0_1e7.json --json=b7_ift.json > b7_ift.log
+2026-12-04 02:27:37 start b7_ift.py --adj=b7_adjoint.json --jump=b5_jump_d0_1e7.json --mutate=JD
+2026-12-04 02:27:37 exit 0: b7_ift.py --adj=b7_adjoint.json --jump=b5_jump_d0_1e7.json --mutate=JD > b7_ift_mutJD.log
+2026-12-04 02:27:37 start b7_ift.py --adj=b7_adjoint.json --jump=b5_jump_d0_1e6.json
+2026-12-04 02:27:38 exit 0: b7_ift.py --adj=b7_adjoint.json --jump=b5_jump_d0_1e6.json > b7_ift_d0_1e6.log
+2026-12-04 02:27:38 start b7_ift.py --adj=b7_adjoint.json --jump=b5_jump.json
+2026-12-04 02:27:38 exit 0: b7_ift.py --adj=b7_adjoint.json --jump=b5_jump.json > b7_ift_d0_0.log
+2026-12-04 02:27:38 done bad=0 seconds=195
