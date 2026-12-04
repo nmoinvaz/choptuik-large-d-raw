@@ -1,7 +1,7 @@
 # I1158-dh170/m2la verdict: the structure block through la.py, and why mutations_cheap.log has 3 MISMATCH lines
 
 Branch `wip/i1158-m2la` = 954b9670, four commits on origin/main 983dd23b, worktree `~/Source/choptuik-1158m2la`. Run on dh170
-(Linux x86-64, python-flint 0.9.0), 2026-12-04 02:20 to 02:50 UTC, `nice -n 10`, one process. The criteria are in `README.md`,
+(Linux x86-64, python-flint 0.9.0), 2026-12-04 02:25 to 02:43 UTC, `nice -n 10`, one process. The criteria are in `README.md`,
 written before the runs. Report = #1158's newest comment.
 
 ## Verdict
