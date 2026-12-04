@@ -1,0 +1,300 @@
+diff --git a/hp/form_s.py b/hp/form_s.py
+index bedaed5b..2e314a97 100644
+--- a/hp/form_s.py
++++ b/hp/form_s.py
+@@ -1270,7 +1270,8 @@ def cmd_release_ls(argv):
+     one was formed since the last save; --nk_pc PATH starts from a saved one, by default the _pc.npz beside the start
+     state when it exists. --nk_jvp diff (octo-double differences, the default) or exact (the kernel's jvp_s in
+     quad-double, PR #1118), --nk_hexp (h = 2^-hexp), --nk_central, --nk_max (products per solve), --nk_mutate
+-    none|delta|scale (the jvp's controls)."""
++    none|delta|scale (the jvp's controls), --nk_floor_stop 1 (default; 0: a step rejected at the floor is solved again with
++    the central difference, as before #1098)."""
+     from octo_corrector import delta_digits, load_o, save_o
+     from pinning import band_coeffs, band_field
+     from raw_out import pop_allow, require_raw
+@@ -1279,7 +1280,7 @@ def cmd_release_ls(argv):
+     pos, o = opts(argv, dict(harm="5", outer="6", tol="1e-40", tol_h="1e-38", it_in="6", halvings="6", threads="2",
+                              tries="6", jac="auto", tc="", commit="", res="od", jac_by="", held_delta="", kmax="13",
+                              ddelta="1e-25", inner_chord="1", inner="newton", target="jac", nk_hexp="210",
+-                             nk_central="0", nk_max="25", nk_pc="auto", nk_mutate="none", nk_jvp="diff"))
++                             nk_central="0", nk_max="25", nk_pc="auto", nk_mutate="none", nk_jvp="diff", nk_floor_stop="1"))
+     path, outdir = pos[0], pos[1]
+     os.makedirs(outdir, exist_ok=True)
+     log = os.path.join(outdir, "release_ls.jsonl")
+@@ -1319,7 +1320,8 @@ def cmd_release_ls(argv):
+         if pcp == "auto":
+             pcp = path[:-4] + "_pc.npz" if os.path.exists(path[:-4] + "_pc.npz") else ""
+         nk = NK(os.path.join(outdir, "nk.jsonl"), meta, hexp=int(o["nk_hexp"]), central=o["nk_central"] == "1",
+-                max_products=int(o["nk_max"]), pc_path=pcp, mutate=o["nk_mutate"], jvp=o["nk_jvp"])
++                max_products=int(o["nk_max"]), pc_path=pcp, mutate=o["nk_mutate"], jvp=o["nk_jvp"],
++                floor_stop=o["nk_floor_stop"] == "1")
+ 
+     def resid(sx, z):
+         return sx.residual_s([np.ascontiguousarray(z[q]) for q in range(npart)])
+diff --git a/hp/form_s_nk.py b/hp/form_s_nk.py
+index dcb50c96..1086bb9d 100644
+--- a/hp/form_s_nk.py
++++ b/hp/form_s_nk.py
+@@ -357,14 +357,18 @@ class NK:
+     formed at the first step that needs it and reused across inner steps, trials, outer steps and harmonics; formed
+     again, and the step solved again, when a GCR solve reaches max_products. A Newton step that is rejected or ends at a
+     floor above tol is solved again with a more accurate product (the central difference, or after the quad-double
+-    exact product the octo-double one), which then stays on for the run. jvp: make_jvp's "diff", "exact" or "exact8".
++    exact product the octo-double one), which then stays on for the run. The exception, floor_stop: a step rejected
++    after an accepted one of the same inner solve and larger than it is the residual's floor (noise through the
++    near-null directions), not a product's error: the loop ends there with floor set, and the more accurate product
++    is switched on for the later solves without solving that step again (#1098: the retry returned the same step in
++    every recorded run). jvp: make_jvp's "diff", "exact" or "exact8".
+     One record per solve
+     and per preconditioner in log (jsonl). meta: the start state's (D_str and the layout, for the saved
+     preconditioner's hash); pc_path: a saved preconditioner to start from, refused if its layout hash differs."""
+ 
+     def __init__(self, log, meta, hexp=HEXP, central=False, max_products=25, pc_parts=4, pc_path="", mutate="none",
+-                 verbose=True, jvp="diff"):
+-        self.log, self.meta, self.jvp = log, meta, jvp
++                 verbose=True, jvp="diff", floor_stop=True):
++        self.log, self.meta, self.jvp, self.floor_stop = log, meta, jvp, bool(floor_stop)
+         self.hexp, self.central, self.max_products = int(hexp), bool(central), int(max_products)
+         self.pc_parts, self.mutate, self.verbose = int(pc_parts), mutate, verbose
+         self.layout = layout_hash(meta)
+@@ -451,6 +455,21 @@ class NK:
+                   f"{' (refreshed)' if info['refreshed'] else ''}", flush=True)
+         return d
+ 
++    def _raise_product(self, tag, why, shown):
++        """the next more accurate product, for the solves from here on: the central difference (its truncation is
++        h^2 |F'''| where the forward one's is h |F''|), or from the quad-double exact product the octo-double one; one
++        record, and False when there is none left"""
++        if self.central or self.jvp == "exact8":
++            return False
++        if self.jvp == "exact":
++            self.jvp, what = "exact8", "the octo-double exact product"
++        else:
++            self.central, what = True, "the central difference"
++        self._rec(dict(event="escalate", to=what, tag=tag, why=why))
++        if self.verbose:
++            print(f"    nk {tag}: {shown}; {what} from here on", flush=True)
++        return True
++
+     def newton(self, s, z8, tol, it_max, halvings, kf, tag, floor_cut=10.0, floor_dz=1e-12):
+         """newton_o_s's loop with the Newton-Krylov step, octo-double residual: (z8, converged, records), the records
+         with newton_o_s's keys F, F_new, dz, dDelta, accepted, floor, cut"""
+@@ -489,26 +508,26 @@ class NK:
+                     lam *= 0.5
+                 cut = nF / nt if acc else float("nan")
+                 floor = bool(acc and floor_cut > 0 and cut < floor_cut and lam == 1.0 and nt > tol and dz <= floor_dz)
++                # a step rejected after an accepted one, and larger than it: a Newton step falls with |F|, this one is
++                # the floor's noise through the near-null directions (D 10000 to D 100000: |dz| 1e-12 after 1e-17),
++                # and a more accurate product returns the same step, so it is not solved again
++                at_floor = bool(self.floor_stop and not acc and recs and dz > recs[-1]["dz"])
++                if at_floor:
++                    self._raise_product(f"{tag} it {it}", "floor, rejected after an accepted step", "step rejected")
++                    break
+                 if (acc and not floor) or attempt == 1 or self.central or self.jvp == "exact8":
+                     break
+-                # a rejected step or a floor above tol: a more accurate product from here on, the central difference
+-                # (its truncation is h^2 |F'''| where the forward one's is h |F''|) or the octo-double exact one
+-                if self.jvp == "exact":
+-                    self.jvp, what = "exact8", "the octo-double exact product"
+-                else:
+-                    self.central, what = True, "the central difference"
+-                self._rec(dict(event="escalate", to=what, tag=f"{tag} it {it}",
+-                               why="rejected" if not acc else f"floor, cut {cut:.2f}x"))
+-                if self.verbose:
+-                    print(f"    nk {tag} it {it}: step {'rejected' if not acc else f'cut |F| {cut:.2f}x'}; {what} from "
+-                          f"here on", flush=True)
++                # a rejected step or a floor above tol: a more accurate product from here on
++                self._raise_product(f"{tag} it {it}", "rejected" if not acc else f"floor, cut {cut:.2f}x",
++                                    "step rejected" if not acc else f"step cut |F| {cut:.2f}x")
+             rec = dict(it=it, F=nF, dz=dz, dDelta=float(np.asarray(d[0])[-1]), products=info["products"],
+                        gcr_res=info["res"][-1] if info["res"] else None, eta=eta, refreshed=info["refreshed"],
+                        central=self.central, trials=trials, accepted=acc, nk=True)
+             if acc:
+                 z8, nF, F = zt, nt, Ft
+                 conv = nF <= tol
+-            rec.update(F_new=nF, cut=cut, floor=floor and not conv, Delta=delta_digits(z8, 40), s=round(time.time() - t0, 1),
++            rec.update(F_new=nF, cut=cut, floor=(floor or at_floor) and not conv, Delta=delta_digits(z8, 40),
++                       s=round(time.time() - t0, 1),
+                        utc=time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime()))
+             recs.append(rec)
+             self._rec(dict(event="newton", tag=tag, kfreeze=kf, **{k: v for k, v in rec.items() if k != "trials"},
+diff --git a/hp/form_s_nk_floor_test.py b/hp/form_s_nk_floor_test.py
+new file mode 100644
+index 00000000..84601e16
+--- /dev/null
++++ b/hp/form_s_nk_floor_test.py
+@@ -0,0 +1,174 @@
++#!/usr/bin/env python3
++"""Planted truth for NK.newton's floor rule (#1098, the D 100000 tail's outer 0: 110212 of 197364 s went to inner it 2,
++a step rejected at |F| 8e-40 and solved again with the central difference, which returned the same step to 1e-11).
++
++A stub NK (no kernel, no Jacobian): the state is [t, Delta] in eight parts, F = |t| / 2, and each solve is scripted.
++
++  a. floor: it 0 takes t from 3.2e-9 to 2.5e-18 (F 1.6e-9 -> 1.25e-18), it 1 to 1.6e-39 (F 8e-40, |dz| 2.5e-18), and the step
++     of it 2 is the floor's noise, |dz| 3.3e-13, rejected at every lam of the halvings, forward or central alike (the
++     logs of D 10000, 32000, 50000 and 100000). Pass: three solves (no solve again), the last record rejected with floor
++     set, the loop not converged, the central difference on for the later solves, one escalate record that says floor.
++  b. product error: the first step is rejected with the forward difference (the stub returns 1e-3, and F grows) and exact with
++     the central one. Pass: the retry still happens (two solves of it 0), it is accepted and the solve converges.
++  c. smaller than the step before: it 1 is rejected by the forward product with |dz| 1e-12, below it 0's 3.2e-9 (a
++     Newton step falls with F, so this is not the floor's noise). Pass: the retry still happens and converges.
++
++    python3 form_s_nk_floor_test.py [--mutate none|retry|never] [--nk_dir DIR]
++
++--mutate retry: floor_stop off, the rule before #1098 (a must fail: four solves); never: no escalation at all (b must
++fail); --nk_dir DIR: import form_s_nk from DIR (the unfixed file from git, which has no floor_stop: a must fail).
++Exit 1 when a check fails (with a --mutate: the control fires), 0 when all pass.
++"""
++import inspect
++import os
++import sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++args = sys.argv[1:]
++opt = dict(a.lstrip("-").split("=", 1) if "=" in a else (a.lstrip("-"), "1") for a in args)
++if "nk_dir" in opt:
++    sys.path.insert(0, os.path.abspath(opt["nk_dir"]))
++sys.path.insert(1, HERE)
++import mpmath as mp  # noqa: E402
++import numpy as np  # noqa: E402
++import form_s_nk  # noqa: E402
++from form_s_nk import NK  # noqa: E402
++
++mutate = opt.get("mutate", "none")
++if mutate not in ("none", "retry", "never"):
++    raise SystemExit(f"--mutate {mutate}: none, retry or never")
++L = 2
++
++
++def split8(x):
++    """an mpf as eight non-overlapping doubles summing to it"""
++    out = []
++    with mp.workprec(700):
++        x = mp.mpf(x)
++        for _ in range(8):
++            f = float(x)
++            out.append(f)
++            x -= mp.mpf(f)
++    return out
++
++
++def state(t, delta=1.0):
++    """[t, Delta] in eight parts"""
++    parts = split8(t)
++    z = [np.array([p, 0.0]) for p in parts]
++    z[0][1] = delta
++    return tuple(z)
++
++
++def tval(z):
++    with mp.workprec(700):
++        return mp.fsum(mp.mpf(float(p[0])) for p in z)
++
++
++def step(z, t_target):
++    """the octo-double step from z to t = t_target (Delta unchanged)"""
++    with mp.workprec(700):
++        parts = split8(mp.mpf(t_target) - tval(z))
++    return tuple(np.array([p, 0.0]) for p in parts)
++
++
++class Stub:
++    """F(z) = |t| / 2 in octo-double's leading part"""
++
++    def __init__(self):
++        self.n = 0
++
++    def residual_s(self, parts):
++        self.n += 1
++        t = tval(parts)
++        F = np.zeros(L)
++        F[0] = float(abs(t) / 2)
++        return [F] + [np.zeros(L) for _ in range(7)]
++
++
++class StubNK(NK):
++    def __init__(self, script, floor_stop):
++        kw = {"floor_stop": floor_stop} if "floor_stop" in inspect.signature(NK.__init__).parameters else {}
++        super().__init__(None, dict(M=1, D_str="1", nodes=[0.0], kc=1, ks=1), verbose=False, **kw)
++        self.script, self.calls, self.events = script, [], []
++        if mutate == "never":
++            self.central = True  # the escalation is off: its break test needs only this
++
++    def _rec(self, rec):
++        self.events.append(rec)
++
++    def solve(self, s, z8, F8, eta, kf, tag, step_tol=1e-12):
++        self.calls.append((tag, self.central))
++        info = dict(products=1, res=[1e-30], changes=[1e-30], converged=True, refreshed=False, jvp_resid=1, t_jvp=0.0,
++                    t_pc=0.0, jvp="Stub", n_lo=0)
++        return self.script(self, z8), info
++
++
++def script_floor(nk, z8):
++    t = float(tval(z8))
++    if t > 1e-9:
++        return step(z8, 2.5e-18)
++    if t > 1e-30:
++        return step(z8, 1.6e-39)
++    return (np.array([3.3e-13, 0.0]),) + tuple(np.zeros(L) for _ in range(7))
++
++
++def script_product(nk, z8):
++    if not nk.central:
++        return (np.array([1e-3, 0.0]),) + tuple(np.zeros(L) for _ in range(7))
++    return step(z8, 1e-60)
++
++
++def script_small(nk, z8):
++    t = float(tval(z8))
++    if t > 1e-9:
++        return step(z8, 2.5e-18)
++    if not nk.central:
++        return (np.array([1e-12, 0.0]),) + tuple(np.zeros(L) for _ in range(7))
++    return step(z8, 1e-60)
++
++
++def run(script, t0):
++    nk = StubNK(script, floor_stop=mutate != "retry")
++    z, conv, recs = nk.newton(Stub(), state(t0), 1e-48, 6, 6, 11, "stub inner")
++    return nk, z, conv, recs
++
++
++bad = []
++
++
++def check(ok, what):
++    print(f"  {'ok  ' if ok else 'FAIL'} {what}")
++    if not ok:
++        bad.append(what)
++
++
++print(f"form_s_nk_floor_test: NK from {form_s_nk.__file__}, mutate {mutate}, floor_stop "
++      f"{'present' if 'floor_stop' in inspect.signature(NK.__init__).parameters else 'absent (the unfixed file)'}")
++print("a. the step after the floor is rejected")
++nk, z, conv, recs = run(script_floor, 3.2e-9)
++Fs = [r["F"] for r in recs]
++print(f"     F per iteration {['%.2e' % x for x in Fs]}, F_new {recs[-1]['F_new']:.2e}, solves {len(nk.calls)} "
++      f"{[c for c in nk.calls]}")
++check(len(recs) == 3 and [r["accepted"] for r in recs] == [True, True, False], "three iterations, the last rejected")
++check(abs(recs[1]["F_new"] / 8e-40 - 1) < 1e-6, "the loop stops at F 8e-40, not above it")
++check(len(nk.calls) == 3, f"three solves, the rejected step is not solved again (got {len(nk.calls)})")
++check(bool(recs[-1].get("floor")) and not conv, "the last record has floor set and the solve is not converged")
++check(nk.central and sum(1 for e in nk.events if e["event"] == "escalate") == 1, "the central difference is on for the later solves, one record")
++check(any("floor" in e.get("why", "") for e in nk.events), "the escalate record says floor")
++
++print("b. the first step is rejected by a forward product's error")
++nk, z, conv, recs = run(script_product, 3.2e-9)
++print(f"     solves {nk.calls}, iterations {len(recs)}, converged {conv}")
++check(len(nk.calls) >= 2 and nk.calls[0] == ("stub inner it 0", False) and nk.calls[1] == ("stub inner it 0", True),
++      "it 0 is solved again with the central difference")
++check(conv and recs[0]["accepted"], "the retried step is accepted and the solve converges")
++
++print("c. the rejected step is smaller than the step before")
++nk, z, conv, recs = run(script_small, 3.2e-9)
++print(f"     solves {nk.calls}, iterations {len(recs)}, converged {conv}")
++check(len(nk.calls) >= 3 and nk.calls[1][1] is False and nk.calls[2] == ("stub inner it 1", True), "it 1 is solved again with the central difference")
++check(conv and recs[-1]["accepted"], "the retried step is accepted and the solve converges")
++
++print("PASS" if not bad else f"FAIL: {len(bad)} check(s) failed{' (the control fires)' if mutate != 'none' or 'nk_dir' in opt else ''}")
++sys.exit(1 if bad else 0)

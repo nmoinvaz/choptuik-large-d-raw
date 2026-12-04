@@ -1,0 +1,18 @@
+form_s_nk_floor_test: NK from D:\choptuik-i1098-nkfloor\hp\form_s_nk.py, mutate retry, floor_stop present
+a. the step after the floor is rejected
+     F per iteration ['1.60e-09', '1.25e-18', '8.00e-40'], F_new 8.00e-40, solves 4 [('stub inner it 0', False), ('stub inner it 1', False), ('stub inner it 2', False), ('stub inner it 2', True)]
+  ok   three iterations, the last rejected
+  ok   the loop stops at F 8e-40, not above it
+  FAIL three solves, the rejected step is not solved again (got 4)
+  FAIL the last record has floor set and the solve is not converged
+  ok   the central difference is on for the later solves, one record
+  FAIL the escalate record says floor
+b. the first step is rejected by a forward product's error
+     solves [('stub inner it 0', False), ('stub inner it 0', True)], iterations 1, converged True
+  ok   it 0 is solved again with the central difference
+  ok   the retried step is accepted and the solve converges
+c. the rejected step is smaller than the step before
+     solves [('stub inner it 0', False), ('stub inner it 1', False), ('stub inner it 1', True)], iterations 2, converged True
+  ok   it 1 is solved again with the central difference
+  ok   the retried step is accepted and the solve converges
+FAIL: 3 check(s) failed (the control fires)

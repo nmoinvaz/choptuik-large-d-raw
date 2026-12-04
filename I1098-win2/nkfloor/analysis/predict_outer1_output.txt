@@ -1,0 +1,22 @@
+R first 1504 s, rest 2778 s; it 2 = 29049 fwd solve + 10387 trials + 61006 central solve + 9770 trials = 110212 (logged 110212.0)
+the retry (central solve + its 7 trials) 70776 s = 64% of it 2, 36% of outer 0
+outer 0 stopped at the floor after the forward step's trials: 126588 s (35.2 h), without it 2: 87152 s (24.2 h)
+products: forward s/product {'target': 1450.9, 'it0': 1471.4, 'it1': 1443.8, 'it2': 1383.3} central it 2 2905.0
+  F(z) first                                      1504 s  cum      1504 s  04 Dec 15:45
+  target GCR 25 products, central                72626 s  cum     74130 s  05 Dec 11:56
+  PC refresh (Jacobian, as outer 0's)            45180 s  cum    119309 s  06 Dec 00:29
+  target solve, 2 products                        5810 s  cum    125119 s  06 Dec 02:05
+  inner start residual                            1450 s  cum    126569 s  06 Dec 02:30
+  it 0: 4 products + trial                       13070 s  cum    139640 s  06 Dec 06:07
+  it 1: 18 products + trial                      53741 s  cum    193380 s  06 Dec 21:03
+  it 2: 21.3 products + trial                    63424 s  cum    256804 s  07 Dec 14:40
+  it 3: 22.3 products + trial                    66329 s  cum    323133 s  08 Dec 09:06
+  target F after                                  1450 s  cum    324583 s  08 Dec 09:30
+outer 1 as running: 324583 s (90.2 h), ends 2026-12-08 09:30 UTC; ratio to outer 0 1.64 (earlier tails: 1.64, 1.54, 1.65)
+   by ratio 1.54: 2026-12-08 03:46
+   by ratio 1.64: 2026-12-08 09:15
+   by ratio 1.65: 2026-12-08 09:48
+printed prediction (outer 0's 197364 s): 2026-12-06 22:09:58
+with the fix from the start: outer 0 ends 2026-12-03 19:40 (earlier by 19.7 h); outer 1 (same cost) ends 2026-12-07 13:50
+cap 1440000 s from the tail start 2026-12-02 08:31:09: 2026-12-19 00:31:09
+outer 2 (0.84-0.91 of outer 0): ['10 Dec 07:33', '10 Dec 09:12', '10 Dec 11:23']
