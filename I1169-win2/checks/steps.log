@@ -1,0 +1,33 @@
+2026-12-04 18:21:00 UTC start: hp 154aa4ea02a6ee5bbfe6575b35993d12830509e7, raw reference worktree 060fb0acb, sha256 of the references: 
+2026-12-04 18:21:00 UTC START cx_build (expect exit 0): bash -c cd modecount_cx && cargo fetch --locked && cd .. && bash modecount_build.sh
+2026-12-04 18:21:00 UTC START ref_T45win (expect exit 0): /c/Users/nathan/Source/venv-i1169/Scripts/python.exe -X utf8 highm_check.py ref --compare=D:/choptuik-i1169-raw-ref/T45-win/scratch/t45/diag/ref_new.json --Ms=48,64,80
+2026-12-04 18:21:00 UTC START jets (expect exit 0): /c/Users/nathan/Source/venv-i1169/Scripts/python.exe -X utf8 highm_check.py jets --compare=D:/choptuik-i1169-raw-ref/I1169-dh170/jets_md680/jets_md680.json
+2026-12-04 18:21:00 UTC chains A 60723 B 60725 C 60727 D 60730 running
+2026-12-04 18:22:00 UTC END   ref_T45win exit 0 expect 0 as-expected after 60 s
+2026-12-04 18:22:00 UTC START ref_T45win_control (expect exit 1): /c/Users/nathan/Source/venv-i1169/Scripts/python.exe -X utf8 highm_check.py ref --compare=D:/choptuik-i1169-raw-ref/I1169-dh170/bump/ref_T45win_tampered.json --Ms=48
+2026-12-04 18:22:06 UTC END   ref_T45win_control exit 1 expect 1 as-expected after 6 s
+2026-12-04 18:22:06 UTC START scaled (expect exit 0): /c/Users/nathan/Source/venv-i1169/Scripts/python.exe -X utf8 highm_check.py scaled --compare=D:/choptuik-i1169-raw-ref/T81/scaled_main.json
+2026-12-04 18:23:04 UTC END   jets exit 0 expect 0 as-expected after 124 s
+2026-12-04 18:23:04 UTC START jets_kappa (expect exit 1): /c/Users/nathan/Source/venv-i1169/Scripts/python.exe -X utf8 highm_check.py jets --compare=D:/choptuik-i1169-raw-ref/I1169-dh170/jets_md680/jets_md680.json --mutate=kappa
+2026-12-04 18:23:20 UTC END   cx_build exit 0 expect 0 as-expected after 140 s
+2026-12-04 18:23:21 UTC START check5_old (expect exit 1): c5 old D:/choptuik-i1169-raw-ref/I473-macm3/data/modecount_D30.0688_M64_evals.jsonl
+2026-12-04 18:23:21 UTC START check5_new (expect exit 0): c5 new D:/choptuik-i1169-raw-ref/I1169-dh170/check5_md680/modecount_D30.0688_M64_evals_md680.jsonl
+2026-12-04 18:25:09 UTC END   jets_kappa exit 1 expect 1 as-expected after 125 s
+2026-12-04 18:25:09 UTC START la_dd_bits_run (expect exit 0): la_run
+2026-12-04 18:25:10 UTC END   la_dd_bits_run exit 0 expect 0 as-expected after 1 s
+2026-12-04 18:25:10 UTC START la_dd_bits_diff (expect exit 0): la_diff /d/choptuik-i1169-raw-ref/I1169-dh170/bump/la_dd_bits_6.8.0.txt
+2026-12-04 18:25:10 UTC END   la_dd_bits_diff exit 0 expect 0 as-expected after 0 s
+2026-12-04 18:25:11 UTC START la_dd_bits_control (expect exit 1): la_diff /d/choptuik-i1098-raw-live/I1169-win2/checks/la_dd_bits_6.8.0_first_digit_changed.txt
+2026-12-04 18:25:11 UTC END   la_dd_bits_control exit 1 expect 1 as-expected after 0 s
+2026-12-04 18:25:11 UTC START jets_old (expect exit 1): /c/Users/nathan/Source/venv-i1169/Scripts/python.exe -X utf8 highm_check.py jets --compare=/d/choptuik-i1169-raw-ref/anm-mac/jets_inputs/jets_inputs.json
+2026-12-04 18:27:10 UTC END   jets_old exit 1 expect 1 as-expected after 120 s
+2026-12-04 18:29:14 UTC END   scaled exit 0 expect 0 as-expected after 428 s
+2026-12-04 18:29:14 UTC START scaled_control (expect exit 1): /c/Users/nathan/Source/venv-i1169/Scripts/python.exe -X utf8 highm_check.py scaled --compare=D:/choptuik-i1169-raw-ref/I1169-dh170/bump/scaled_main_tampered.json
+2026-12-04 18:36:58 UTC END   scaled_control exit 1 expect 1 as-expected after 464 s
+2026-12-04 18:36:58 UTC START ref_T81 (expect exit 0): /c/Users/nathan/Source/venv-i1169/Scripts/python.exe -X utf8 highm_check.py ref --compare=D:/choptuik-i1169-raw-ref/T81/ref_main.json --Ms=48,64,80
+2026-12-04 18:38:04 UTC END   ref_T81 exit 0 expect 0 as-expected after 66 s
+2026-12-04 18:38:04 UTC START ref_T81_control (expect exit 1): /c/Users/nathan/Source/venv-i1169/Scripts/python.exe -X utf8 highm_check.py ref --compare=D:/choptuik-i1169-raw-ref/I1169-dh170/bump/ref_main_tampered.json --Ms=48
+2026-12-04 18:38:11 UTC END   ref_T81_control exit 1 expect 1 as-expected after 7 s
+2026-12-04 18:56:16 UTC END   check5_new exit 0 expect 0 as-expected after 1975 s
+2026-12-04 18:56:46 UTC END   check5_old exit 1 expect 1 as-expected after 2005 s
+2026-12-04 18:56:47 UTC all chains ended; exit_codes.txt written
