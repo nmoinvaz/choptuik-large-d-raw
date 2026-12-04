@@ -1,0 +1,8 @@
+load_B_M3 | exit base 0 port 0 | log same | json 18 and 18 leaves, 0 differ
+load_B_M3_lo24 | exit base 0 port 0 | log same | json 18 and 18 leaves, 0 differ
+load_B_M3_lo32 | exit base 1 port 1 | log same | json -
+pilot | exit base 0 port 0 | log same | json 18 and 18 leaves, 0 differ
+pilot_partial | exit base 0 port 0 | log same | json -
+pilot_coords | exit base 0 port 0 | log same | json 18 and 18 leaves, 0 differ
+pilot_swap | exit base 1 port 1 | log DIFFERS (6 lines) | json -
+centre_selftest | exit base 0 port 0 | log same | json -

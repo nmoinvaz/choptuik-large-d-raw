@@ -1,0 +1,15 @@
+planted_M3 | --planted --M=3 | exit 0 (wanted 0) OK
+planted_M3_mut_plant | --planted --M=3 --mutate=plant | exit 1 (wanted 1) OK
+planted_M5 | --planted --M=5 | exit 0 (wanted 0) OK
+planted_M5_mut_plant | --planted --M=5 --mutate=plant | exit 1 (wanted 1) OK
+planted_M5_rad1e-6 | --planted --M=5 --plant-rad=1e-6 | exit 1 (wanted 1) OK
+M3_cert | --B=/home/nathan/Source/raw-i1162/I1159-dh370/step5-F3/lemmas_M_runs/lemma6a_M3_cert_B.json --bound=1.62 --attribute --top=9 | exit 0 (wanted 0) OK
+M3_cert_mut_gs | --B=/home/nathan/Source/raw-i1162/I1159-dh370/step5-F3/lemmas_M_runs/lemma6a_M3_cert_B.json --bound=1.62 --attribute --top=9 --mutate=gs | exit 2 (wanted 2) OK
+M5_1e-16 | --B=/home/nathan/Source/raw-i1162/I97-macm3/B_M5_sub1e-16.json --bound=1.28e3 --attribute | exit 0 (wanted 0) OK
+M5_1e-16_mut_gs | --B=/home/nathan/Source/raw-i1162/I97-macm3/B_M5_sub1e-16.json --bound=1.28e3 --attribute --mutate=gs | exit 2 (wanted 2) OK
+M5_1e-18 | --B=/home/nathan/Source/raw-i1162/I103-macm3/B_M5_sub1e-18.json --bound=5.92 | exit 0 (wanted 0) OK
+M5_1e-18_top13 | --B=/home/nathan/Source/raw-i1162/I103-macm3/B_M5_sub1e-18.json --bound=5.92 --top=13 | exit 0 (wanted 0) OK
+M5_1e-20w | --B=/home/nathan/Source/raw-i1162/I103-macm3/B_M5_sub1e-20w.json --bound=1.56 --attribute | exit 0 (wanted 0) OK
+M5_1e-14 | --B=/home/nathan/Source/raw-i1162/I97-macm3/B_M5_sub1e-14_verbose.json | exit 0 (wanted 0) OK
+malformed | --B=/home/nathan/Source/raw-i1162/I97-macm3/lemma6a_M5_sub1e-16.json | exit 3 (wanted 3) OK
+done

@@ -1,0 +1,9 @@
+   M = 5 export, no x, no --x (the I103 file): refused (the box file has no centre "x" and --x is not given: the centre would fall back to the stored zero (pass --x=<the file's p>)); expected refused  OK
+   M = 5 export, --x = its p: accepted; expected accepted  OK
+   M = 5 export, --x one digit off its p: refused (the centre is not the box file's "p" (the point certificate's p^)); expected refused  OK
+   M = 3 file with x = p: accepted; expected accepted  OK
+   M = 3 file with x = p, --x the same: accepted; expected accepted  OK
+   M = 3 file with x = p, --x one digit off: refused (the box file's "x" and --x differ); expected refused  OK
+   M = 3 file without x, no --x: refused (the box file has no centre "x" and --x is not given: the centre would fall back to the stored zero (pass --x=<the file's p>)); expected refused  OK
+   M = 3 file, x one digit off its p: refused (the centre is not the box file's "p" (the point certificate's p^)); expected refused  OK
+CENTRE GUARD ALL AS EXPECTED

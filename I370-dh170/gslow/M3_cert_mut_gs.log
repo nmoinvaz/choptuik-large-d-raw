@@ -1,0 +1,74 @@
+gslow_svd.py: DIAGNOSTIC, NOT A CERTIFICATE (the midpoint of G_slow only). python-flint/FLINT versions: 0.9.0/3.6.0, mpmath 1.3.0
+PLANTED (M = 3, 9 x 9, s = 1e2 .. 1e-3, smallest pair on row p(+3) and column C(-4), B radius 0, through load_B and slow_fast):
+  singular values: max relative error 3.66e-48 (sigma_8; tolerance 1.0e-12): OK
+  smallest pair: top row p(+3) weight 1.0, top column C(-4) weight 1.0: OK
+  largest |inverse| entry 1000.0 at C(-4), p(+3); |value s_min - 1| = 1.34e-51: OK
+PLANTED CHECK PASSED
+
+B = /home/nathan/Source/raw-i1162/I1159-dh370/step5-F3/lemmas_M_runs/lemma6a_M3_cert_B.json: M = 3, xi1 = 0.3, xi_a = 0.067, 449 steps, exact form; max radius of B 1.97e-03
+ball inverse of the reloaded G_slow (arb's inv(), lemma6_jump_M's bound): G_slow^-1 entries <= 1.618741e+00
+the same ball inverted by arb's preconditioned solve (solve(I, algorithm='precond'), for comparison; lemma6_jump_M uses inv()): entries <= 1.695880e+00
+the same ball scaled exactly by powers of two (rows, then columns, to about unit 2-norm), inverted by inv() and scaled back: entries <= 1.618741e+00
+max radius of G_slow 2.70e-02; Weyl radius delta = || |G_slow - mid| ||_2 <= 8.105e-02
+midpoint drift: max |mid(T_a B) - mid(T_a mid(B))| over G_slow = 1.56e-11 (arb's midpoint rounding in the ball product; the analysis below is of mid(T_a B))
+[MUTATION gs] the midpoint's smallest singular value divided by 1.0e+4 after G_slow is formed: the bound check must fail
+midpoint of G_slow (9 x 9): SVD residual |U S V^H - A|_1/|A|_1 = 1.08e-50
+  singular values (descending): 31.4981, 31.2734, 4.88283, 1.7896, 0.852613, 0.850704, 0.634492, 0.606926, 3.80925e-5
+  condition number sigma_max/sigma_min = 826885.0; 1/sigma_min = 26251.9
+  largest |G_slow^-1| entry of the midpoint = 15768.852, at row S(-1) (a u-component), column c(+0) (a slow row)
+  sigma_9 = 3.80925e-5:
+    rows (left vector): c(+0) 0.956  (these 1: 0.956)
+      summed over +-mu: c|0| 0.956, c|2| 0.00409, c|4| 0.00185, p|1| 0.0385, p|3| 2.15e-5
+    columns (right vector): S(-1) 0.378, S(+1) 0.378, C(+0) 0.235  (these 3: 0.99)
+      summed over +-mu: C|0| 0.235, C|2| 0.00892, C|4| 0.000373, S|1| 0.755, S|3| 0.000755
+  sigma_8 = 0.606926:
+    rows (left vector): c(+2) 0.474, c(-2) 0.474, c(+4) 0.0165  (these 3: 0.964)
+      summed over +-mu: c|0| 0.00225, c|2| 0.948, c|4| 0.0331, p|1| 0.0164, p|3| 0.000428
+    columns (right vector): C(+2) 0.257, C(-2) 0.257, S(+3) 0.213, S(-3) 0.213, S(+1) 0.029  (these 5: 0.968)
+      summed over +-mu: C|0| 0.000796, C|2| 0.513, C|4| 0.00229, S|1| 0.058, S|3| 0.425
+  sigma_7 = 0.634492:
+    rows (left vector): c(-2) 0.485, c(+2) 0.485  (these 2: 0.97)
+      summed over +-mu: c|0| 0.00156, c|2| 0.97, c|4| 0.0277, p|1| 0.00026, p|3| 0.000623
+    columns (right vector): C(-2) 0.27, C(+2) 0.27, S(-3) 0.223, S(+3) 0.223  (these 4: 0.985)
+      summed over +-mu: C|0| 0.000655, C|2| 0.54, C|4| 0.00228, S|1| 0.0116, S|3| 0.446
+  sigma_6 = 0.850704:
+    rows (left vector): c(-4) 0.484, c(+4) 0.484  (these 2: 0.969)
+      summed over +-mu: c|0| 0.000917, c|2| 0.0291, c|4| 0.969, p|1| 0.000724, p|3| 0.000438
+    columns (right vector): C(-4) 0.458, C(+4) 0.458, C(-2) 0.0229, C(+2) 0.0229  (these 4: 0.961)
+      summed over +-mu: C|0| 0.00155, C|2| 0.0457, C|4| 0.916, S|1| 0.00309, S|3| 0.0341
+  sigma_5 = 0.852613:
+    rows (left vector): c(+4) 0.483, c(-4) 0.483  (these 2: 0.966)
+      summed over +-mu: c|0| 0.00108, c|2| 0.0329, c|4| 0.966, p|1| 7.08e-5, p|3| 0.000371
+    columns (right vector): C(+4) 0.459, C(-4) 0.459, C(+2) 0.0248, C(-2) 0.0248  (these 4: 0.967)
+      summed over +-mu: C|0| 0.00111, C|2| 0.0495, C|4| 0.918, S|1| 0.00128, S|3| 0.0304
+  sigma_4 = 1.7896:
+    rows (left vector): p(+1) 0.491, p(-1) 0.491  (these 2: 0.982)
+      summed over +-mu: c|0| 0.000109, c|2| 0.0148, c|4| 0.00206, p|1| 0.982, p|3| 0.00125
+    columns (right vector): S(-1) 0.467, S(+1) 0.467, S(+3) 0.0169  (these 3: 0.951)
+      summed over +-mu: C|0| 0.00108, C|2| 0.0258, C|4| 0.00484, S|1| 0.934, S|3| 0.0339
+  sigma_3 = 4.88283:
+    rows (left vector): p(-1) 0.48, p(+1) 0.48  (these 2: 0.96)
+      summed over +-mu: c|0| 0.0385, c|2| 0.000204, c|4| 0.000165, p|1| 0.96, p|3| 0.00085
+    columns (right vector): C(+0) 0.75, S(+1) 0.116, S(-1) 0.116  (these 3: 0.981)
+      summed over +-mu: C|0| 0.75, C|2| 0.000171, C|4| 0.00586, S|1| 0.231, S|3| 0.0126
+  sigma_2 = 31.2734:
+    rows (left vector): p(-3) 0.499, p(+3) 0.499  (these 2: 0.998)
+      summed over +-mu: c|0| 1.16e-6, c|2| 0.00063, c|4| 0.000364, p|1| 0.000553, p|3| 0.998
+    columns (right vector): S(-3) 0.256, S(+3) 0.256, C(-2) 0.205, C(+2) 0.205, C(-4) 0.0381  (these 5: 0.96)
+      summed over +-mu: C|0| 5.33e-5, C|2| 0.409, C|4| 0.0761, S|1| 0.00228, S|3| 0.513
+  sigma_1 = 31.4981:
+    rows (left vector): p(+3) 0.499, p(-3) 0.499  (these 2: 0.998)
+      summed over +-mu: c|0| 1.99e-5, c|2| 0.000606, c|4| 0.000362, p|1| 0.00144, p|3| 0.998
+    columns (right vector): S(+3) 0.252, S(-3) 0.252, C(+2) 0.204, C(-2) 0.204, C(+4) 0.0375, C(-4) 0.0375  (these 6: 0.987)
+      summed over +-mu: C|0| 0.00997, C|2| 0.408, C|4| 0.0749, S|1| 0.00279, S|3| 0.505
+  sigma_min/delta = 4.700e-04; delta >= sigma_min: Weyl's bound does not exclude a singular matrix in the ball
+  row 2-norms: p(-3) 31.4, p(-1) 3.74, p(+1) 3.74, p(+3) 31.4, c(-4) 1.04, c(-2) 1.01, c(+0) 0.97, c(+2) 1.01, c(+4) 1.04
+  column 2-norms: S(-3) 22.4, S(-1) 2.6, S(+1) 2.6, S(+3) 22.4, C(-4) 8.67, C(-2) 20.1, C(+0) 5.28, C(+2) 20.1, C(+4) 8.67
+  condition number after scaling rows, then columns, to unit 2-norm: 46514.8
+attribution of arb's inv() bound to the widths of groups of rows and columns (field, |harmonic|):
+  rows, radii of one group set to 0 -> inv() bound: c|0| 1.61, c|2| 1.61, c|4| 1.62, p|1| 1.58, p|3| 1.62
+  rows, radii kept in one group only -> inv() bound: c|0| 1.57, c|2| 1.57, c|4| 1.57, p|1| 1.6, p|3| 1.57
+  columns, radii of one group set to 0 -> inv() bound: C|0| 1.6, C|2| 1.61, C|4| 1.62, S|1| 1.6, S|3| 1.61
+  columns, radii kept in one group only -> inv() bound: C|0| 1.58, C|2| 1.57, C|4| 1.57, S|1| 1.58, S|3| 1.58
+BOUND CHECK: midpoint's largest |G_slow^-1| entry 15768.852 <= 1.62 (the run's rigorous bound): False; ratio 9733.86   [MUTATION gs]
+exit 2

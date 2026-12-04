@@ -1,0 +1,12 @@
+4 orders recorded and equal (ray.json 12, row_00 12): exit 0 (wanted 0) OK   LEMMA 6b_1 CHECK: PASS
+4 mutation: ray.json 12, row_00.json 24: exit 3 (wanted 3) OK   Lohner order: FAIL: the runs were made with different Lohner orders: ray.json 12, row_00.json 24, row_01.json 12, row_02.json 12, row_03.jso
+4 mutation: ray.json not recorded, every row 24: exit 3 (wanted 3, output with "ray.json not recorded") OK   Lohner order: FAIL: the runs were made with different Lohner orders: ray.json not recorded (made at ORDER = 12
+4 ray.json not recorded, every row 12 (a stored run, accepted): exit 0 (wanted 0, output with "Lohner order: 12, 12 of 13") OK   LEMMA 6b_1 CHECK: PASS
+4 every run recorded at 24 (the order printed is 24): exit 0 (wanted 0, output with "Lohner order: 24, 13 of 13") OK   LEMMA 6b_1 CHECK: PASS
+4 --load-B, B made at order 24, LOHNER_ORDER = 24: exit 0 (wanted 0) OK   rho_6a = 2.121e-01 < 1: True  => all J_D,mu(0.3) = 0 implies psi = 0 (whole jump): True
+4 mutation: B made at order 20, LOHNER_ORDER = 24 (refused): exit 0 (wanted 1) UNEXPECTED   rho_6a = 2.121e-01 < 1: True  => all J_D,mu(0.3) = 0 implies psi = 0 (whole jump): True
+4 mutation: B without lohner_order (refused): exit 1 (wanted 1, output with "records no Lohner order") OK   the saved B records no Lohner order (saved before #1155): refused; save it again with --save-B
+4 mutation: a firing guard under --mutate=swap: exit 2 (wanted 2, output with "Lohner guard fired") OK   a Lohner guard fired (the Lohner set's centre is outside its box: 0 is not in q[0] = [1.0000000 +/- 2e-12]): l
+4 a firing guard, no mutation: exit 2 (wanted 2, output with "Lohner guard fired") OK   a Lohner guard fired (the Lohner set's centre is outside its box: 0 is not in q[0] = [1.0000000 +/- 2e-12]): l
+4 --mutate=swap without the fault: its own failure: exit 0 (wanted 0, output with "step size underflow") OK   backward integration failed (step size underflow at t = 0.06811416894197464; last rejection: no a priori enclo
+FIXED-POINT GUARDS (ONLY=^4 ): SOME UNEXPECTED
