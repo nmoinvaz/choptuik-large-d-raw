@@ -61,7 +61,7 @@ rerun, not only S. The old path on the same `Dg` gives S 1.621, 0.123 (default a
 - x86-64 Linux, one machine, four OpenBLAS kernels. ARM and Windows were not run; the regenerated text does not depend on BLAS, but
   that is shown here only across the four x86 kernels.
 - `check_la_sites.py` covers the import closure of its entries; 74 scripts with a main are outside the scan.
-- No other document was searched for a quote of 5.45 beyond A_M.md's two places (section 2 table, 6.3) and the section 8 row.
+- `git grep` of every .md and .tex at d89a9936 finds no quote of this S besides A_M.md (section 2 table, 6.3, the section 8 row); the other hits of 5.45 are unrelated numbers.
 
 ## Files
 
