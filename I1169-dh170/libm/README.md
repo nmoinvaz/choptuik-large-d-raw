@@ -12,3 +12,5 @@ Two builds: the bump build (multidouble 6.8.0, `~/Source/choptuik-1169-bump-venv
 - `pow_cr.py`, `pow_cr.log`: glibc `pow` against the correctly rounded value at the arguments of `plan_path`, k = kt - 1 and kt, kt = 36, 100000 samples each (`python pow_cr.py 36 100000`, seed 5, arb at 400 bits).
 - `log2_margin.py`, `log2_margin.log` (`cd hp && python log2_margin.py`): the distance of log2 of the series scales' arguments to the rounding boundary, over the 11 node sets of the 255 stored low-D states.
 - `which_resampled.py`, `which_resampled.log` (`cd hp && python which_resampled.py`): which M of the B list start from a state at another M, so pass through `driver.resample_z`. M 48, 64 and 80 do not; M 8, 16, 32, 96 and 128 do.
+
+Not what the notes say: `notes/HIGH_M.md` 9.5 and 9.7 and AGENTS.md call the plan at M 48, 64 and 80 "stored". The states `data/lowD_states/lowDv_D3.7000_M{48,64,80}.npz` carry no plan (meta keys D, M, kc, ks, kt, nodes), and the Mac's `T81/ref_save.log` ran from those same file names, so every plan in the B list is computed by `plan_path`, on all three machines.
