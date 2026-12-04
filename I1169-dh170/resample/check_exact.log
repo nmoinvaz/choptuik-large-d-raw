@@ -1,5 +1,5 @@
 resample_check: method exact, mutation none, cases ['bound', 'det', 'p1a', 'p1b', 'p2', 'stored']
-p1a: 0 failing entries in 1488 judged, 1 s elapsed
+p1a: 0 failing entries in 1488 judged, 0 s elapsed
     p1a 48->8                          n     8 above     8 below    0 bad    0 not correctly rounded     0 max 0 ulp, 0 u_b
     p1a 48->8                          n     8 above     8 below    0 bad    0 not correctly rounded     0 max 0 ulp, 0 u_b
     p1a 48->16                         n    16 above    16 below    0 bad    0 not correctly rounded     0 max 0 ulp, 0 u_b
@@ -23,7 +23,7 @@ p1a: 0 failing entries in 1488 judged, 1 s elapsed
     p1a 80->128                        n   128 above   128 below    0 bad    0 not correctly rounded     0 max 0.488 ulp, 0.441 u_b
     p1a 80->128                        n   128 above   128 below    0 bad    0 not correctly rounded     0 max 0.469 ulp, 0.591 u_b
 p1b: 0 failing entries in 4608 judged, 1 s elapsed
-p2: 0 failing entries in 8928 judged, 11 s elapsed
+p2: 0 failing entries in 8928 judged, 7 s elapsed
     p2 48->8 seed 1 odd                n     8 above     8 below    0 bad    0 not correctly rounded     0 max 0.497 ulp, 0.378 u_b
     p2 48->8 seed 1 even               n     8 above     8 below    0 bad    0 not correctly rounded     0 max 0.446 ulp, 0.232 u_b
     p2 48->8 seed 1 odd                n     8 above     8 below    0 bad    0 not correctly rounded     0 max 0.463 ulp, 0.507 u_b
@@ -132,16 +132,16 @@ p2: 0 failing entries in 8928 judged, 11 s elapsed
     p2 80->160 seed 3 even             n   160 above   160 below    0 bad    0 not correctly rounded     0 max 0.498 ulp, 0.289 u_b
     p2 80->160 seed 3 odd              n   160 above   160 below    0 bad    0 not correctly rounded     0 max 0.492 ulp, 0.349 u_b
     p2 80->160 seed 3 even             n   160 above   160 below    0 bad    0 not correctly rounded     0 max 0.496 ulp, 0.327 u_b
-stored: 0 failing entries in 15680 judged, 36 s elapsed
+stored: 0 failing entries in 15680 judged, 20 s elapsed
     stored 48->8                       n   448 above   448 below    0 bad    0 not correctly rounded     0 max 0.5 ulp, 0.957 u_b, 0.00 s, sha256 1d9adfda5f1e7812
     stored 48->16                      n   896 above   896 below    0 bad    0 not correctly rounded     0 max 0.499 ulp, 0.97 u_b, 0.01 s, sha256 fc98cf24bff82a7f
-    stored 48->32                      n  1792 above  1792 below    0 bad    0 not correctly rounded     0 max 0.5 ulp, 0.951 u_b, 0.02 s, sha256 ef948cbb8680f8e5
-    stored 80->96                      n  5376 above  5376 below    0 bad    0 not correctly rounded     0 max 0.5 ulp, 0.996 u_b, 0.09 s, sha256 742c8490e3243962
-    stored 80->128                     n  7168 above  7168 below    0 bad    0 not correctly rounded     0 max 0.5 ulp, 0.993 u_b, 0.08 s, sha256 cf4d082e5fbce956
-bound: 0 failing entries in 31176 judged, 36 s elapsed
-    bound                              0 of 31176 entries not fixed by the bound
+    stored 48->32                      n  1792 above  1792 below    0 bad    0 not correctly rounded     0 max 0.5 ulp, 0.951 u_b, 0.01 s, sha256 ef948cbb8680f8e5
+    stored 80->96                      n  5376 above  5376 below    0 bad    0 not correctly rounded     0 max 0.5 ulp, 0.996 u_b, 0.04 s, sha256 742c8490e3243962
+    stored 80->128                     n  7168 above  7168 below    0 bad    0 not correctly rounded     0 max 0.5 ulp, 0.993 u_b, 0.06 s, sha256 cf4d082e5fbce956
+bound: 0 failing entries in 31728 judged, 20 s elapsed
+    bound                              0 of 31728 entries not fixed by the bound
   det: twice the same True; with rfft, exp, cos, sin patched to raise: exact path runs True and gives the same bits True; numpy path raises True
-det: 0 failing entries in 0 judged, 36 s elapsed
+det: 0 failing entries in 0 judged, 20 s elapsed
   size new against numpy, 48->8: 310 of 449 entries differ, max 117 ulp, median 1 ulp, max 5.951 u_b
   size new against numpy, 48->16: 645 of 897 entries differ, max 99 ulp, median 1 ulp, max 6.809 u_b
   size new against numpy, 48->32: 1351 of 1793 entries differ, max 274 ulp, median 1 ulp, max 14.82 u_b

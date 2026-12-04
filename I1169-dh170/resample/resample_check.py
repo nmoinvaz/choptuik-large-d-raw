@@ -234,7 +234,7 @@ def case_bound(tally):
         z = zh + zl
         parity = ["odd", "even"] + ["odd", "odd", "even", "even"] * K + ["odd", "even"]
         for M_new in news:
-            blocks += [(src, M_old, M_new, odd) for (src, odd) in blocks_of(z, M_old, parity)[:-1]]
+            blocks += [(src, M_old, M_new, odd) for (src, odd) in blocks_of(z, M_old, parity)]
     for seed in (1, 2, 3):
         z = np.concatenate([wide(np.random.default_rng(seed * 10 + j), 48) for j in range(4)])
         blocks += [(z[j * 48:(j + 1) * 48], 48, M_new, odd) for j, odd in ((0, True), (1, False)) for M_new in (8, 32, 96)]
@@ -252,7 +252,8 @@ def case_det():
     z = zh + zl
     a = resample_z(z, 48, 32, K)[0]
     b = resample_z(z, 48, 32, K)[0]
-    saved = (np.fft.rfft, np.exp, math.cos, math.sin)
+    drv._resample_kernel.cache_clear()  # the patched call must build the table, not read the cached one
+    saved =(np.fft.rfft, np.exp, math.cos, math.sin)
 
     def boom(*args, **kw):
         raise RuntimeError("called")
@@ -280,13 +281,18 @@ def case_det():
 def main():
     global METHOD
     opts = opts_of(sys.argv[1:])
-    METHOD = "numpy" if opts.get("method") == "numpy" else "exact"
-    mut = {"table": 1, "weight": 2, "topk": 3, "parity": 4}[opts["mutate"]] if "mutate" in opts else 0
+    METHOD = opts.get("method", "exact")
+    if METHOD not in ("exact", "numpy"):
+        sys.exit(f"resample_check: --method must be exact or numpy, not {METHOD!r}")
+    mut ={"table": 1, "weight": 2, "topk": 3, "parity": 4}[opts["mutate"]] if "mutate" in opts else 0
     drv._RS_MUT = mut
     if "bits" in opts:
         drv._RS_BITS = int(opts["bits"])
-    only = set(str(opts.get("only", "p1a,p1b,p2,stored,bound,det")).split(","))
-    Ms = [int(v) for v in str(opts.get("Ms", "8,16,32,96,128")).split(",")]
+    names = ("p1a", "p1b", "p2", "stored", "bound", "det")
+    only = set(str(opts.get("only", ",".join(names))).split(","))
+    if only - set(names):
+        sys.exit(f"resample_check: --only names unknown cases {sorted(only - set(names))}, the cases are {','.join(names)}")
+    Ms =[int(v) for v in str(opts.get("Ms", "8,16,32,96,128")).split(",")]
     print(f"resample_check: method {METHOD}, mutation {opts.get('mutate', 'none')}, cases {sorted(only)}", flush=True)
     tally, sizes, res = [], [], {}
     t0 = time.time()
