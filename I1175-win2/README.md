@@ -37,3 +37,7 @@ The instrumentation is `solver/proof/float64_audit.py` on branch `wip/i1175-audi
 - `table/`: `float64_audit.csv` (the table of step 4, also `data/float64_audit.csv` on branch `wip/i1175-audit`), `scripts.csv` (one row per run), `items.json` (every item of `check_numbers.py`), `cn_audit.json` (the pilot: `check_numbers.py` under the audit),
   `outdiff_run5.json` (regenerated files against the committed ones), `build_table.py`, `gen_step3.py`, `outdiff.py`, `export_items.py` (the scratch versions; the table script of record is `solver/proof/float64_audit_table.py`).
 - Slips: my first parallel run of the stage scripts broke their order (superseded); two commands of this session wrote to or removed `/tmp...` at the drive root (denied, nothing written); one sparse-checkout command ran in the wrong worktree (restored, see the #1169 notes).
+
+## runs2/ (the table on current main, 4 Dec 2026)
+
+`runs2/` is the run directory of the table in `data/float64_audit.csv` on branch `wip/i1175-audit` (rebased on main 5f6039a5): the 117 runs, 64 of them rerun on newer main; `runs2/RERUN.txt` says which and how to rebuild the table from it.
