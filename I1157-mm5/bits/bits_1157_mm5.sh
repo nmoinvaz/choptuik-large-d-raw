@@ -3,7 +3,7 @@
 # 0.3.1) native release build with hp/build.sh (fat LTO, about 24 GB), then AGENTS.md's bit checks against the stored
 # references (raw T81/ref_main.json, T81/scaled_main.json, anm-mac/jets_inputs/jets_inputs.json, blob-checked below):
 # ref at M 48/64/80, scaled, jets, and the control jets --mutate=kappa, which must fail. The build waits until the
-# machine has memory for it beside the k* re-converge and the #1146 h19 fix; a watchdog kills the build, never the
+# k* re-converge has ended and the machine has memory for it; a watchdog kills the build, never the
 # other jobs, if memory runs out. Detached; the last line of exits.txt is "done".
 #
 #     bits_1157_mm5.sh
@@ -12,12 +12,13 @@ set -u
 export PATH=$HOME/.cargo/bin:/opt/homebrew/bin:$PATH
 O=$HOME/Source/choptuik-large-d-raw/I1157-mm5/bits; R=$HOME/Source/i1157-bits/refs
 W=$HOME/Source/choptuik-i1157; V=$HOME/venv-i1157; PY=$V/bin/python
-GATE_GB=33; KILL_GB=1.5; GATE_CAP_H=30
+GATE_GB=33; KILL_GB=1.5; GATE_CAP_H=72
+K=$HOME/Source/choptuik-large-d-raw/I1098-mm5/ladder/D50000/kstar_r
 t() { date -u '+%F %T'; }
 avail() {  # free + inactive + speculative, in GB
   vm_stat | awk '/page size of/ {ps=$8} /Pages free/ {f=$3} /Pages inactive/ {i=$3} /Pages speculative/ {s=$3} END {printf "%.1f", (f+i+s)*ps/2^30}'
 }
-echo "start $(t)" > $O/exits.txt
+echo "start $(t) (gate v2: also waits for the k* re-converge to end)" > $O/exits.txt
 H() { git hash-object --no-filters "$1"; }
 for f in ref_main.json:7fa3eba95cc3e7c91920f1766e043fffdac7f94c scaled_main.json:ba9d3f408b83facc918fbbaf6d6c5a0186d68487 \
          jets_inputs.json:0807f73d786b5e6f82c586799644ce2168cd6129; do
@@ -30,7 +31,8 @@ echo "commit 8fd4c93b, refs blob-checked $(t)" >> $O/exits.txt
 ok=0; n=0
 while [ $ok -lt 3 ]; do
   a=$(avail)
-  if awk "BEGIN {exit !($a >= $GATE_GB)}"; then ok=$((ok+1)); else ok=0; fi
+  # the re-converge peaks at 28.8 GB (its NK products), so the build never runs beside it
+  if grep -q "^job rc" $K/run.log && awk "BEGIN {exit !($a >= $GATE_GB)}"; then ok=$((ok+1)); else ok=0; fi
   n=$((n+1)); [ $((n % 10)) = 1 ] && echo "gate $(t): $a GB free+inactive (need $GATE_GB)" >> $O/gate.log
   [ $n -gt $((GATE_CAP_H * 60)) ] && { echo "gate: never reached $GATE_GB GB in $GATE_CAP_H h, exit 7 $(t)" >> $O/exits.txt; exit 7; }
   [ $ok -lt 3 ] && sleep 60

@@ -10,10 +10,12 @@ at commit 372709037a16. Build: `hp/build.sh` (release profile, fat LTO, `-C targ
 `T81/ref_main.json` (7fa3eba9), `T81/scaled_main.json` (ba9d3f40), `anm-mac/jets_inputs/jets_inputs.json` (0807f73d),
 blob-checked by `bits_1157_mm5.sh` before the build.
 
-Memory rule: the build peaks at about 24 GB and shares the machine with the D 50000 k* re-converge (#1098, about 7.4 GB
-at its peak so far) and the #1146 h19 fix (about 7.4 GB). `bits_1157_mm5.sh` waits until free + inactive + speculative
-memory is 33 GB or more on three samples a minute apart, so the build starts when the h19 fix ends. A watchdog kills
-only this build, and only if less than 1.5 GB is left.
+Memory rule (changed 2026-12-04 02:22 UTC): the build peaks at about 24 GB. The D 50000 k* re-converge (#1098) peaks at
+28.8 GB in its Newton-Krylov target solve (mem.log of its folder; 7.4 GB was the Jacobian phase's peak, the first
+number I posted), so the two do not fit in 48 GB and the build never runs beside it. `bits_1157_mm5.sh` waits for the
+re-converge's `job rc` line and then for free + inactive + speculative memory of 33 GB or more on three samples a
+minute apart. A watchdog kills only this build, and only if less than 1.5 GB is left. The first version of the gate
+(memory only) was stopped before it opened.
 
 ## Bar (written 2026-12-04 00:27 UTC, before the build)
 
