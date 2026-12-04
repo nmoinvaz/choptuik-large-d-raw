@@ -21,7 +21,7 @@ mp.mp.dps = 80
 HERE = os.path.dirname(os.path.abspath(__file__))
 D68, D70 = 68.0, 70.114552
 BINS = [(67.0, 68.5), (68.5, 69.5), (69.5, 70.5), (70.5, 71.5), (71.5, 72.5), (72.5, 73.5)]
-MARGIN = 0.15  # 3 x the 4.6% that c(13) changes between the measured D, for the part held beyond D 70.1
+MARGIN = 0.15  # about 3 x the 4.4% that c(13) changes between the measured D, for the part held beyond D 70.1
 
 
 def delta(r):
