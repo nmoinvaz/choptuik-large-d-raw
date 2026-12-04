@@ -15,7 +15,7 @@ at its peak so far) and the #1146 h19 fix (about 7.4 GB). `bits_1157_mm5.sh` wai
 memory is 33 GB or more on three samples a minute apart, so the build starts when the h19 fix ends. A watchdog kills
 only this build, and only if less than 1.5 GB is left.
 
-## Bar (written 2026-12-04 00:28 UTC, before the build)
+## Bar (written 2026-12-04 00:27 UTC, before the build)
 
 | stage | predicted | fails if |
 |---|---|---|
