@@ -25,8 +25,21 @@ n_diff = sum(1 for r in out if r[0] > 0)
 print(f"{len(out)} floats, {n_diff} differ; the largest relative differences:")
 for r, p, a, b in out[:6]:
     print(f"  {r:.2e}  {p}: {a!r} vs {b!r}")
-key = [r for r in out if r[0] > 0 and any(k in r[1] for k in ("P_lo", "P_hi", "tau_ipm", "gap", "chi"))]
-print(f"  among P_lo, P_hi, tau_ipm, gap and chi: {len(key)} differ, largest {key[0][0]:.2e} at {key[0][1]}" if key else "  P_lo, P_hi, tau_ipm, gap and chi: identical")
+# the criterion, written before the Mac run: every P_lo, P_hi, tau_ipm and chi_check of the two files agrees to 1e-12 relative and every
+# gap (a difference of two close numbers) to 1e-13 absolute. Exit 1 otherwise. The seconds fields are timings and are not compared.
+REL, ABS_GAP = 1e-12, 1e-13
+bad = []
+for r, p, a, b in out:
+    leaf = p.rsplit("/", 1)[-1]
+    if leaf in ("P_lo", "P_hi", "tau_ipm", "chi_check") and r > REL:
+        bad.append((r, p, a, b))
+    elif leaf == "gap" and abs(a - b) > ABS_GAP:
+        bad.append((abs(a - b), p, a, b))
+key = [r for r in out if r[0] > 0 and r[1].rsplit("/", 1)[-1] in ("P_lo", "P_hi", "tau_ipm", "gap", "chi_check")]
+print(f"  P_lo, P_hi, tau_ipm, gap and chi_check: {len(key)} differ, largest {key[0][0]:.2e} at {key[0][1]}" if key else
+      "  P_lo, P_hi, tau_ipm, gap and chi_check: identical")
+print(f"criterion (P_lo, P_hi, tau_ipm, chi_check within {REL:g} relative, gap within {ABS_GAP:g} absolute): "
+      + ("FAIL, %d fields, first %s" % (len(bad), bad[0][1]) if bad else "PASS"))
 
 
 def rng(lo, hi):
@@ -52,3 +65,4 @@ for wf, nd in T["nodes"].items():
 print("\n".join(rows))
 print(f"P_gap {min(gaps)[0]:.2e} {min(gaps)[1:]} to {max(gaps)[0]:.2e} {max(gaps)[1:]}; P0 {min(p0):.3f} to {max(p0):.3f}; rho(n 31) {min(rho31):.3f} to {max(rho31):.3f}; "
       f"chi at 250 digits at most {max(chis):.9f}")
+sys.exit(1 if bad else 0)

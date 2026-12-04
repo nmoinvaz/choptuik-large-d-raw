@@ -1,0 +1,18 @@
+^[[36;1m  if python solver/inner_amp/pade_twin_peak.py --selftest --mutate=$m > "$RUNNER_TEMP/mut_$m.txt"; then echo "--mutate=$m did not fail"; exit 1; fi^[[0m
+selftest planted separable, weights 1e-30..1e30: P* = 3.1000000000e+00; P_hi 3.1000000010e+00 (rel 3.3e-10), P_lo 3.0999999999e+00 (rel 2.0e-11), both within 1e-6 and on their side of P*: True; twin chi 0.999999999 (<= 1); PASS
+selftest planted Chebyshev T_10, S = 100: P* = 1.9335937500e-03; P_hi 1.9335937500e-03 (rel 1.2e-11), P_lo 1.9335937499e-03 (rel 3.3e-11), both within 1e-6 and on their side of P*: True; twin chi 0.999999999 (<= 1); PASS
+selftest planted 8-term chord density, n 23: own peak 3.720660; P in [3.349527, 3.349538] (P_lo <= P_hi <= own, gap 3.3e-06 <= 0.01), chi at 250 digits 0.999999998 (<= 1): PASS
+selftest platform independence, the same problem with the whitening basis moved by 1e-16: P_lo changes by 4.4e-16, P_hi by 0.0e+00 (<= 1e-12): PASS
+selftest: PASS
+selftest planted 8-term chord density, n 23: own peak 3.720660; P in [3.349177, 3.349188] (P_lo <= P_hi <= own, gap 3.5e-06 <= 0.01), chi at 250 digits 1.049999998 (<= 1): FAIL
+selftest platform independence, the same problem with the whitening basis moved by 1e-16: P_lo changes by 2.2e-16, P_hi by 0.0e+00 (<= 1e-12): PASS
+selftest: FAIL
+selftest planted 8-term chord density, n 23: own peak 3.720660; P in [3.337490, 3.349538] (P_lo <= P_hi <= own, gap 3.6e-03 <= 0.01), chi at 250 digits 0.999999998 (<= 1): PASS
+selftest platform independence, the same problem with the whitening basis moved by 1e-16: P_lo changes by 0.0e+00, P_hi by 0.0e+00 (<= 1e-12): PASS
+selftest: FAIL
+selftest planted 8-term chord density, n 23: own peak 3.720660; P in [3.357190, 3.349538] (P_lo <= P_hi <= own, gap -2.3e-03 <= 0.01), chi at 250 digits 0.999999998 (<= 1): FAIL
+selftest platform independence, the same problem with the whitening basis moved by 1e-16: P_lo changes by 0.0e+00, P_hi by 0.0e+00 (<= 1e-12): PASS
+selftest: FAIL
+selftest planted 8-term chord density, n 23: own peak 3.720660; P in [3.349518, 3.349538] (P_lo <= P_hi <= own, gap 5.9e-06 <= 0.01), chi at 250 digits 0.999999998 (<= 1): PASS
+selftest platform independence, the same problem with the whitening basis moved by 1e-16: P_lo changes by 3.1e-06, P_hi by 2.6e-10 (<= 1e-12): FAIL
+selftest: FAIL
