@@ -1,0 +1,18 @@
+planted_M3 | --planted --M=3 | exit 0 (wanted 0) OK
+planted_M5 | --planted --M=5 | exit 0 (wanted 0) OK
+selftest | --selftest | exit 0 (wanted 0) OK
+planted_M5_mut_labels | --planted --M=5 --mutate=labels | exit 1 (wanted 1) OK
+planted_M3_mut_labels | --planted --M=3 --mutate=labels | exit 1 (wanted 1) OK
+selftest_mut_scaled | --selftest --mutate=scaled | exit 4 (wanted 4) OK
+selftest_mut_precond | --selftest --mutate=precond | exit 4 (wanted 4) OK
+selftest_mut_weyl | --selftest --mutate=weyl | exit 4 (wanted 4) OK
+selftest_mut_weyl_half | --selftest --mutate=weyl_half | exit 4 (wanted 4) OK
+planted_M5_mut_plant | --planted --M=5 --mutate=plant | exit 1 (wanted 1) OK
+planted_M5_rad1e-6 | --planted --M=5 --plant-rad=1e-6 | exit 1 (wanted 1) OK
+M3_mut_gs | --B=I1159-dh370/step5-F3/lemmas_M_runs/lemma6a_M3_cert_B.json --bound=1.62 --mutate=gs | exit 2 (wanted 2) OK
+malformed | --B=I97-macm3/lemma6a_M5_sub1e-16.json | exit 3 (wanted 3) OK
+M5_1e-18 | --B=I103-macm3/B_M5_sub1e-18.json --bound=5.92 --json=M5_1e-18.json | exit 0 (wanted 0) OK
+M5_1e-16 | --B=I97-macm3/B_M5_sub1e-16.json --bound=1.28e3 --attribute | exit 0 (wanted 0) OK
+M5_1e-18_mut_scaled | --B=I103-macm3/B_M5_sub1e-18.json --bound=5.92 --mutate=scaled | exit 4 (wanted 4) OK
+M5_1e-18_mut_labels | --B=I103-macm3/B_M5_sub1e-18.json --bound=5.92 --mutate=labels | exit 1 (wanted 1) OK
+done

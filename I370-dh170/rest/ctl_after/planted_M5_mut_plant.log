@@ -1,0 +1,9 @@
+gslow_svd.py: DIAGNOSTIC, NOT A CERTIFICATE (the midpoint of G_slow only). python-flint/FLINT versions: 0.9.0/3.6.0, mpmath 1.3.0
+[MUTATION plant] sigma_7 = 0.316228 moved by 1.0e-6 relative after the matrix is built: the planted check must fail
+PLANTED (M = 5, 13 x 13, s = 1e2 .. 1e-3, smallest pair on row p(+5) and column C(-6), B radius 0, through load_B and slow_fast):
+  singular values: max relative error 1.0e-6 (sigma_7; tolerance 1.0e-12): FAIL
+  smallest pair: top row p(+5) weight 1.0, top column C(-6) weight 1.0: OK
+  largest |inverse| entry 1000.0 at C(-6), p(+5); |value s_min - 1| = 1.34e-51: OK
+  layout against lemma6_usys_M.SysXiM.pack [D, S, C]: slow rows = D and C slots, u-columns = S and C slots: OK; labels = the slots' fields and harmonics: OK; slow_fast's row factors 1/xi_a (p), 1 (c): OK
+PLANTED CHECK FAILED   [MUTATION plant]
+exit 1

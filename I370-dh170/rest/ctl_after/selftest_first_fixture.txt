@@ -1,0 +1,9 @@
+First version of the selftest's fixture (BALL_RHO 1e-6, rows and columns scaled by 2^a 3^b with |a| <= 12, 0 <= b <= 6), exit 4 on
+unmutated code: inv() and the scaled inverse could not prove the ball ("not proved"), so their ball rows FAILED; every other row OK.
+The tolerances were not touched afterwards; the fixture's scaling range and radius were reduced (see README, part 1, "after the first run").
+  weyl corners: ... aligned 1.33e+4, random 1 4.5e+3, random 2 1.25e+4 against delta 1.808e+04 (ratio 0.735): OK
+  fixture: first-order worst corner's largest inverse entry 510.2993266 exceeds the midpoint's 510.2777643 by 4.23e-5: OK
+  inv(), radius 0: OK   scaled inverse, radius 0: OK   precond solve, radius 0: OK
+  inv(), ball: bound not proved: FAIL
+  scaled inverse, ball: bound not proved: FAIL
+  precond solve, ball: bound 5.1032084656e+02, between the worst corner's inverse 510.2993266 and 2 times it: OK

@@ -1,0 +1,10 @@
+planted_labels | gslow_svd_labels.py --planted --M=5 | exit 0
+planted_scaled | gslow_svd_scaled.py --planted --M=5 | exit 0
+planted_weyl | gslow_svd_weyl.py --planted --M=5 | exit 0
+planted_precond | gslow_svd_precond.py --planted --M=5 | exit 0
+B1e-18_labels | gslow_svd_labels.py --B=I103-macm3/B_M5_sub1e-18.json --bound=5.92 | exit 0
+B1e-18_scaled | gslow_svd_scaled.py --B=I103-macm3/B_M5_sub1e-18.json --bound=5.92 | exit 0
+B1e-18_weyl | gslow_svd_weyl.py --B=I103-macm3/B_M5_sub1e-18.json --bound=5.92 | exit 0
+B1e-18_precond | gslow_svd_precond.py --B=I103-macm3/B_M5_sub1e-18.json --bound=5.92 | exit 0
+B1e-18_unmutated | gslow_svd.py --B=I103-macm3/B_M5_sub1e-18.json --bound=5.92 | exit 0
+done

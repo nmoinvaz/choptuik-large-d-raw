@@ -1,0 +1,38 @@
+gslow_svd.py: DIAGNOSTIC, NOT A CERTIFICATE (the midpoint of G_slow only). python-flint/FLINT versions: 0.9.0/3.6.0, mpmath 1.3.0
+PLANTED (M = 5, 13 x 13, s = 1e2 .. 1e-3, smallest pair on row p(+5) and column C(-6), B radius 0, through load_B and slow_fast):
+  singular values: max relative error 2.76e-48 (sigma_11; tolerance 1.0e-12): OK
+  smallest pair: top row p(+5) weight 1.0, top column C(-6) weight 1.0: OK
+  largest |inverse| entry 1000.0 at C(-6), p(+5); |value s_min - 1| = 1.34e-51: OK
+PLANTED CHECK PASSED
+
+B = /home/nathan/Source/raw-i1162/I103-macm3/B_M5_sub1e-18.json: M = 5, xi1 = 0.3, xi_a = 0.067, 615 steps, exact form; max radius of B 3.24e-05
+ball inverse of the reloaded G_slow (arb's inv(), lemma6_jump_M's bound): G_slow^-1 entries <= 5.918645e+00
+the same ball inverted by arb's preconditioned solve (solve(I, algorithm='precond'), for comparison; lemma6_jump_M uses inv()): entries <= 1.538105e+00
+the same ball scaled exactly by powers of two (rows, then columns, to about unit 2-norm), inverted by inv() and scaled back: entries <= 1.538266e+00
+max radius of G_slow 1.52e-04; Weyl radius delta = || |G_slow - mid| ||_2 <= 5.329e-04
+midpoint drift: max |mid(T_a B) - mid(T_a mid(B))| over G_slow = 1.38e-13 (arb's midpoint rounding in the ball product; the analysis below is of mid(T_a B))
+midpoint of G_slow (13 x 13): SVD residual |U S V^H - A|_1/|A|_1 = 1.25e-50
+  singular values (descending): 566.744, 566.738, 28.8847, 28.7159, 4.76492, 1.76897, 0.854718, 0.85455, 0.743578, 0.741594, 0.631028, 0.602971, 0.385694
+  condition number sigma_max/sigma_min = 1469.41; 1/sigma_min = 2.59273
+  largest |G_slow^-1| entry of the midpoint = 1.5381054, at row S(-1) (a u-component), column c(+0) (a slow row)
+  sigma_13 = 0.385694:
+    rows (left vector): c(+0) 0.953  (these 1: 0.953)
+      summed over +-mu: c|0| 0.953, c|2| 0.00491, c|4| 0.00246, c|6| 5.85e-6, p|1| 0.0396, p|3| 2.63e-5, p|5| 7.46e-8
+    columns (right vector): S(-1) 0.375, S(+1) 0.375, C(+0) 0.24  (these 3: 0.99)
+      summed over +-mu: C|0| 0.24, C|2| 0.00881, C|4| 0.000587, C|6| 2.62e-6, S|1| 0.75, S|3| 0.000369, S|5| 0.000384
+  sigma_12 = 0.602971:
+    rows (left vector): c(-2) 0.46, c(+2) 0.46, c(-4) 0.0292, c(+4) 0.0292  (these 4: 0.979)
+      summed over +-mu: c|0| 0.00301, c|2| 0.92, c|4| 0.0583, c|6| 0.00113, p|1| 0.0168, p|3| 0.000495, p|5| 3.45e-6
+    columns (right vector): C(-2) 0.246, C(+2) 0.246, S(-3) 0.216, S(+3) 0.216, S(-1) 0.0293  (these 5: 0.954)
+      summed over +-mu: C|0| 0.00102, C|2| 0.492, C|4| 0.00959, C|6| 0.00135, S|1| 0.0587, S|3| 0.433, S|5| 0.00506
+  sigma_11 = 0.631028:
+    rows (left vector): c(+2) 0.472, c(-2) 0.472, c(-4) 0.0262  (these 3: 0.97)
+      summed over +-mu: c|0| 0.0011, c|2| 0.944, c|4| 0.0524, c|6| 0.00176, p|1| 0.000163, p|3| 0.000725, p|5| 3.33e-6
+    columns (right vector): C(+2) 0.26, C(-2) 0.26, S(+3) 0.225, S(-3) 0.225  (these 4: 0.969)
+      summed over +-mu: C|0| 0.000888, C|2| 0.519, C|4| 0.0104, C|6| 0.00179, S|1| 0.0114, S|3| 0.45, S|5| 0.00623
+  sigma_min/delta = 7.238e+02; every matrix in the ball has |G^-1|_2 <= 1/(sigma_min - delta) = 2.5963e+00
+  row 2-norms: p(-5) 567.0, p(-3) 29.4, p(-1) 3.67, p(+1) 3.67, p(+3) 29.4, p(+5) 567.0, c(-6) 4.21, c(-4) 3.93, c(-2) 1.04, c(+0) 1.04, c(+2) 1.04, c(+4) 3.93, c(+6) 4.21
+  column 2-norms: S(-5) 477.0, S(-3) 53.6, S(-1) 3.43, S(+1) 3.43, S(+3) 53.6, S(+5) 477.0, C(-6) 148.0, C(-4) 262.0, C(-2) 37.9, C(+0) 5.52, C(+2) 37.9, C(+4) 262.0, C(+6) 148.0
+  condition number after scaling rows, then columns, to unit 2-norm: 12.4089
+BOUND CHECK: midpoint's largest |G_slow^-1| entry 1.5381054 <= 5.92 (the run's rigorous bound): True; ratio 0.259815
+exit 0

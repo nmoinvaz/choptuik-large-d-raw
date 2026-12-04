@@ -1,0 +1,14 @@
+gslow_svd.py: DIAGNOSTIC, NOT A CERTIFICATE (the midpoint of G_slow only). python-flint/FLINT versions: 0.9.0/3.6.0, mpmath 1.3.0
+SELFTEST (a planted 13 x 13 ball, radii about 1e-11 of an entry's scale, rows and columns scaled by 2^a 3^b, |a| <= 12, 0 <= b <= 6; truths from mpmath at 50 digits):
+  rad_np: R >= the exact radii rr + ri, and at most 1.2e-15 above (tolerance 1e-12): OK
+  weyl delta: delta 1.808118e-01 against mpmath's sigma_max(R) 0.18081179, relative difference 1.2e-15 (tolerance 1e-09): OK
+  weyl corners: largest |sigma_k(corner) - sigma_k(mid)|: aligned 0.133, random 1 0.045, random 2 0.125 against delta 1.808e-01 (ratio 0.735): OK
+  fixture: first-order worst corner's largest inverse entry 510.2777645 exceeds the midpoint's 510.2777643 by 4.23e-10 (at least 1e-10, or the checks below are blunt): OK
+  inv(), radius 0: bound 5.1027776427e+02 against mpmath's largest inverse entry 510.2777643 (tolerance 1e-12): OK
+  inv(), ball: bound 4.7221435059e+04, at least the worst corner's inverse 510.2777645: OK
+  scaled inverse, radius 0: bound 5.1027776427e+02 against mpmath's largest inverse entry 510.2777643 (tolerance 1e-12): OK
+  scaled inverse, ball: bound 5.1317802143e+02, at least the worst corner's inverse 510.2777645 and at most 2 times it: OK
+  precond solve, radius 0: bound 5.1027776427e+02 against mpmath's largest inverse entry 510.2777643 (tolerance 1e-12): OK
+  precond solve, ball: bound 5.1036289930e+02, at least the worst corner's inverse 510.2777645 and at most 2 times it: OK
+SELFTEST PASSED
+exit 0
