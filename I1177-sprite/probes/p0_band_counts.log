@@ -1,0 +1,16 @@
+rows in the table: 2539
+weak pivot rows, whole table: 127, D 246.2616..259.8994, err 2.1e-10..1.5e+00
+fits extrapolated rows, whole table: 26, D 258.9957..259.7148, err 2.8e-02..1.4e-01
+  (issue #1177 says 127 + 26 = 153 rows 'in D 253-260': the 127 span D 246.26-259.90)
+D in [246, 253): 15 rows with kind chain_fit/series/chain, 0 with err > 1e-6; {('chain_fit', 'weak pivot'): 15}
+D in [253, 260): 138 rows with kind chain_fit/series/chain, 138 with err > 1e-6; {('chain_fit', 'weak pivot'): 112, ('chain_fit', 'fits extrapolated'): 26}
+D in [260, 0): 12 rows with kind chain_fit/series/chain, 0 with err > 1e-6; {('series', 'series fits'): 12}
+
+band D 253-260: 139 rows; err > 1e-6: 138; max err 1.5 at D 259.89922
+  by err_kind: {'weak pivot': 112, 'fits extrapolated': 26, 'series fits': 1}
+  by source  : {'I603-win2/chain/anm_run.jsonl': 9, 'I603-win2/chain_nat/anm_run.jsonl': 3, 'I603-win2/chain_ns/anm_run.jsonl': 5, 'I603-win2/chain_nsr/anm_run.jsonl': 121, 'data/delta_series.csv': 1}
+  the one non-chain_fit row: [('260.0', 'series', '9.99e-11', 'series fits', 'data/delta_series.csv:track_c')]
+  chain_fit rows: D 253.0682..259.8994; err at D<255: 3.0e-06..4.4e-05; 257-258.5: 2.3e-03..1.3e-02; >259.5: 9.1e-02..1.5e+00
+
+weak pivot rows with a stored pivot: 127 of 127; err * p_min: min 4.243e-37 max 4.560e-37 (rule: K = 4.4e-37, err printed to 2 digits)
+  rows where err*p_min differs from 4.4e-37 by > 3%: 7

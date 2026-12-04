@@ -1,0 +1,23 @@
+D* held at 259.91330383 (MUTATED +0.01)
+
+REAL: ln p = a + b(D-D*) + alpha ln(D*-D), alpha free; and alpha fixed at 0 (smooth) and 1/2 (fold)
+window            n    alpha        b   rms(ln) |   rms a=0   max a=0 |  rms a=.5  max a=.5
+D>=259.00        86    0.734   -0.975    0.0807 |    0.4347    0.8643 |    0.1582    0.4019
+D>=259.30        80    0.784   -0.476    0.0587 |    0.3921    0.8216 |    0.1523    0.3827
+D>=259.60        69    0.797   -0.275    0.0629 |    0.2808    0.5920 |    0.1199    0.3176
+D>=259.80        52    1.086    6.412    0.0330 |    0.1837    0.3819 |    0.1030    0.2466
+D>=259.85        41    1.383   16.589    0.0215 |    0.1193    0.2486 |    0.0780    0.1783
+
+D* scanned (alpha free), D >= 259.6: best D*, alpha, rms
+  best D* 259.9025 alpha 0.440 rms 0.02582 (scan 259.8996..259.93 step 1e-4; D* from Delta series: 259.90330)
+
+PLANTED (same states, same code, noise 0.02 in ln, 200 seeds): alpha recovered, window D >= 259.6, D* = 259.91330
+  fold alpha 1/2     alpha_hat mean 0.499 sd 0.008 (range 0.480..0.518)
+  no fold (alpha 0)  alpha_hat mean 0.001 sd 0.007 (range -0.019..0.020)
+  alpha 1            alpha_hat mean 0.999 sd 0.008 (range 0.981..1.019)
+
+VERDICT RULE (written before the run): fold if alpha_hat (D >= 259.6, D* from Delta's series) is within 0.1 of 0.5 AND the
+  planted no-fold (alpha 0) and alpha-1 truths fall outside 0.5 +- 0.1 AND the mutation (D* + 0.01) moves alpha_hat out of 0.5 +- 0.1.
+  real alpha_hat = 0.797  ->  OUTSIDE
+
+p_min / sqrt(D* - D) at D >= 259.85: min 2.436e-36 max 4.532e-36  (ratio max/min 1.860), n=41

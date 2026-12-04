@@ -1,0 +1,31 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+`~/out1177/REPORT.md` is written. I read the stored files and made no solves. The `~/w1177` worktree is unchanged, and nothing was committed, pushed or posted. I used 33 of the 50 API calls.
+
+**Band counts.** The CSV has 138 chain_fit rows in D 253–260: 112 "weak pivot" and 26 "fits extrapolated". All 138 have err above 1e-6, and the maximum is 1.5. The issue's "127 + 26" counts the whole table, because the 127 weak-pivot rows start at D 246.26.
+
+**1. What the weak pivot is.**
+- **Matrix and pivot:** it is `pivots[0]`, the smallest LU pivot of #603's pinned M = 32, ks = 130 matrix (form A, octo-double). It falls from 9.8e-19 at D 225.13 to 2.9e-37 at D 259.8994.
+- **Smooth fall:** the slope of ln p_min steepens from −1.24 (D 240–246) to −1.64 (D 252–258) as ks − σ_R, the gap between the horizon-series order and the series' singular exponent, falls through 0 at D 256.8. That is loss of conditioning in the order-130 formulation.
+- **Fold:** from about D 259, p_min goes as √(D* − D) with D* = 259.9033. A fit to the stored pivots gives exponent 0.498 for D ≥ 259.80. Planted controls recover 0.5, 0 and 1 to ±0.004, and moving D* by 0.01 fails the fit as it should.
+- **What it is not:** the fold belongs to the order-130 system, not to the continuum. The order-293 chain has no real fold there, and its pivot is 1e16–1e17 times larger at the same D. I found no evidence for a gauge direction.
+
+**2. What was tried.** Section 2 of the report has the table with comment ids.
+- **#902:** raising the order at fixed state gives only a partial lift of Δ's grip.
+- **#903:** the ln 10 bar was missed. The lift is +21.7 at order 135, D 254.7.
+- **#966:** the order-293 chain passes the fold but sits 1e-9 to 1e-6 off the direct values, then meets a singularity at D 265.08.
+- **#1087:** full form-S solves at D 263, 265.08 and 267 show neither wall.
+- **#603:** the exact projector let the chain reach the fold but did not change the pivot's trend.
+
+**3. Is a direct solve well posed there.** Form S, as the ladder runs it, is well posed at D 250 and D 263–267. No form-S solve exists between D 250 and D 263, so the band is untested. The stored data show no need for bordering, deflation or another parameter. I also checked the table's weak-pivot err against the direct-solve prediction (independent of track C): all 138 rows are covered, worst at 0.65 of err.
+
+**4. Pilot.** Three solves in form S at the exact D of stored rows: 255.05502978, 258.06797468 and 259.89943950. The predicted Δ and bar B1 (about 1e-19) are posted from `hp/i1087/predict.py`, with its controls firing. The rest of the bar and controls are in section 4. The six stand-ins fail B1 and the prediction itself passes, so the bar can fail. Cost is about 23 thread-hours, 3 to 4 hours wall on mm5 or a machine with the fastmul7 build.
+
+**Caveats and discrepancies** (full list in section 6):
+- **Pivot trend:** the quoted "e^−1.44D" fall holds only over D 246–253.5 and steepens afterwards. `hp/data/chain_pivots.csv` ends at D 237.76, so band pivots exist only in the raw `anm_run.jsonl` records.
+- **Envelope margin:** against the direct solves the envelope's margin is 1.53, not 2.
+- **Backbone risk:** if #1097 moves the backbone to the order-293 chain, the band rows would be 1e-9 to 1e-6 off the ladder prediction. Whether the exporter would quote an err that large is not checked.
+- **Not done:** the pilot's conditioning bar (B3) needs `sv.py` at D 250, which needs the hp kernel, so it was not run.
+- **Mistakes of mine:** I made three errors, all fixed and listed in the report.
+
+I copied the fetched files, probes and logs into `~/out1177` with sha256 hashes. They need filing as `I1177-sprite/` in the raw-data repository, which this machine cannot do.
+exit 0
