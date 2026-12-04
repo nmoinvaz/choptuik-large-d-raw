@@ -1,0 +1,909 @@
+diff --git a/solver/rt/rt_centre.py b/solver/rt/rt_centre.py
+new file mode 100644
+index 00000000..4be38742
+--- /dev/null
++++ b/solver/rt/rt_centre.py
+@@ -0,0 +1,498 @@
++"""The centre xi = 0 of the RT equations (issue #424): which terms are singular there, the Frobenius exponents and the
++order-by-order Taylor recursion of a smooth solution (sympy), and the planted checks of the centre rows of rt_model.py
++(`centre=Kc`).
++
++    python3 solver/rt/rt_centre.py symbolic [STATE.npz] [--mutate=coef|omega4]
++    python3 solver/rt/rt_centre.py exponents STATE.npz [STATE.npz ...]
++    python3 solver/rt/rt_centre.py planted --raw RAW [--Kc 1] [--mutate=taylor|forcing] [--out LOG.jsonl]
++
++symbolic. The equations are EEG's Eq. (5) as rt_eqs_check.py transcribes and checks them (rt_horizon.Omegas, a copy;
++Omega_5 copied from rt_eqs_check.py). In the parity-extended form the unknowns are m_i = omega_i^- on [-1, 1] (i = 2, 3,
++4), omega_i^+(t, xi) = -m_i(t, -xi), and omega_1 odd in xi; the rows are (1 + P) Omega_1^+ / xi on xi > 0 and
++Omega_{2,3,4}^+ / xi. Write m_i = e_i + o_i with e_i even and o_i odd in xi, so omega_i^+ = o_i - e_i.
++  A. Parity forms. The even and odd parts in xi of each row, from the values at +xi and -xi. The script checks that
++     every 1/xi term acts on an odd combination only: mu ((D - 3) omega_1 + 2 o_2) in Omega_2^+ / xi, -mu (D - 3)(D - 2)
++     omega_1 / 2 in Omega_3^+ / xi, mu (D - 2) o_4 in Omega_4^+ / xi, none in (1 + P) Omega_1^+ / xi (whose omega_1'
++     carries the factor 2 mu xi: characteristic at xi = 0). So for a polynomial (smooth) state the division by xi is
++     exact, and the collocated rows' (m(xi) - m(-xi)) / xi is exactly the polynomial o / xi.
++  B. Frobenius exponents at xi = 0. The linearization at a background with e_i(0) = eps_i (o_i and omega_1 vanish at
++     xi = 0), on o_i ~ C_i xi^r, omega_1 ~ B xi^r, d_t -> i k: the leading coefficients of the three even parts
++     (order xi^(r - 1)) and of (1 + P) Omega_1^+ / xi (order xi^r) form M(r) C = 0. det M(r) factors into
++     (r + 2) [o_2], (r + D - 2) [o_4] and mu r^2 + (mu + i k + eps_2 - eps_3) r - eps_2 (D - 3)(D - 2) [omega_1 with
++     o_3]. The even parts have exponent 0 (the free data e_i(0, t)). With a t-dependent background the scalar
++     operator on omega_1's coefficient is first order in t, so its Floquet exponent takes the means <eps_j>.
++  C. The Taylor recursion (orders 0..T - 1 of the rows, fields to order T, coefficients functions of t): order 0 of each
++     Omega_i^+ vanishes identically (exact division); at order n of Omega_i^+ / xi the top coefficient is m_{i, n+1}
++     with mu (n + 1 + sigma_i [n + 1 odd]), sigma = (2, 0, D - 2), and omega_1's b_{n+1} with mu (D - 3) (i = 2) and
++     -mu (D - 3)(D - 2) / 2 (i = 3); at order n + 1 (n even) of (1 + P) Omega_1^+ / xi the top terms are
++     2 b_{n+1}' + (2 mu (n + 2) + 2 (c_{2,0} - c_{3,0})) b_{n+1} - 4 c_{2,0} c_{3,n+1} + 4 c_{4,0} c_{4,n+1}.
++     Eliminating c_{3,n+1} leaves 2 d_t + (2 / (n + 1)) P(n + 1) on b_{n+1}, with P(r) the k = 0 quadratic of B: the
++     recursion is B's indicial polynomial at r = n + 1, so the smooth solution is fixed order by order by e_i(0, t)
++     unless n + 1 is a root (a resonance).
++  D. The code: rt_model.centre_series (f64) against C's coefficients for t-dependent polynomial coefficients (harmonics
++     1 and 1/2, exact for both), D = 50.007491, mu = 0.13: max relative difference below 1e-12.
++  E. With a state: the centre values eps_j(t) = omega_j^-(t, 0) (barycentric), their means, Omega_5^+(t, 0) =
++     -2 mu (eps_2 - eps_3) (checked symbolically), and the exponents of B per harmonic.
++Fails (exit 1) when any of A-D does not hold. --mutate=coef runs D with rt_model's coefficient (D - 3)(D - 2)/2 of
++Omega_3 scaled by 1 + 1e-3, and --mutate=omega4 scales sympy's mu (D - 2)/2 of Omega_4 by 1 + 1e-3 (the equations
++mutated on the code side and on the symbolic side): each must exit 1.
++
++exponents. For each state, the centre values and the roots r of B for k = 0..N_t / 2 (k = N_t / 2 is the periodic
++fields' Nyquist mode, whose discrete d_t is 0).
++
++planted (criteria written before the first run, here and in the README of the raw folder of #424):
++  (a) At a manufactured analytic state (rt_horizon.manufactured: Chebyshev degree <= 9 in xi, harmonics <= 2 and 5/2,
++      mu = 0.13, D = 50.007491, on 16 x 41), the unscaled centre rows (orders 0..2 Kc - 1; (1 + P) Omega_1^+ / xi at
++      odd orders) of rt_model (f64) and rt_mp (arb, 192 bits) equal sympy's Taylor coefficients at xi = 0 of the rows of
++      the closed forms at three t: relative error below 1e-30 in arb, and in f64 the rows as scaled in the residual
++      within 1e-12 of N.
++  (b) Through newton_mp with the LUdd preconditioner (rt_run.py's path), the forced system F_c(z) - F_c(z*) = 0, with z*
++      the D = 50.007491 root of I145-mac resampled to 32 x 41 and the centre rows Kc, started from z* plus 1e-6 of a
++      smooth perturbation, returns z* to max|z - z*| < 1e-30 within 10 Newton steps.
++  (c) Each centre row equals the Taylor coefficient at xi = 0 of the polynomial through the collocated rows (unchanged
++      formulas; exact here, since the manufactured rows have degree < N) to 1e-30 relative (arb).
++--mutate=taylor scales the coefficient 2 (D - 1) of Omega_2 in the centre series by 1 + 1e-3; (a) and (c) must then fail
++and the script exit 1. (b) passes under it, as it must: the forced system of the mutated rows still has the root z*.
++--mutate=forcing, (b)'s control (added after the first runs), forms F_c(z*) without the centre rows, so that z* is no
++root of the system solved; (b) must then fail and the script exit 1.
++"""
++import os
++for _v in ("VECLIB_MAXIMUM_THREADS", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
++    os.environ.setdefault(_v, "2")
++import sys
++import json
++import argparse
++import numpy as np
++import sympy as sp
++
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++from rt_horizon import Omegas, t, X, mu, manufactured
++
++DTEST = 50.007491
++
++
++def omega5_plus(w2p, w3p, w4p, Dw2p):
++    """EEG Eq. (5e) for s = +1, copied from rt_eqs_check.py (RT's Omega_2#)."""
++    return X * (Dw2p + mu * w2p) + 2 * mu * (w2p - w3p) + X * (2 * w3p * w2p - w2p ** 2 - w4p ** 2)
++
++
++def equations(Dn, mutate=None):
++    """EEG's Omega_i^+ (i = 1..4) on generic pointwise symbols: M_j = omega_j^-, P_j = omega_j^+, DM_j = D^+ M_j, W =
++    omega_1, DW = D^+ omega_1. --mutate=omega4 scales the centre coefficient mu (D - 2)/2 of Omega_4."""
++    M = {j: sp.Symbol(f"M{j}") for j in (2, 3, 4)}
++    P = {j: sp.Symbol(f"P{j}") for j in (2, 3, 4)}
++    DM = {j: sp.Symbol(f"DM{j}") for j in (2, 3, 4)}
++    W, DW = sp.Symbol("W"), sp.Symbol("DW")
++    lut = {M[j]: DM[j] for j in (2, 3, 4)}
++    lut[W] = DW
++
++    def Dop(s, f):
++        assert s == 1
++        return lut[f]
++
++    O = Omegas(1, W, {1: P[2], -1: M[2]}, {1: P[3], -1: M[3]}, {1: P[4], -1: M[4]}, Dop, Dn)
++    if mutate == "omega4":
++        O[3] = O[3] + sp.Rational(1, 1000) * mu / 2 * (Dn - 2) * (P[4] + M[4])
++    return O, M, P, DM, W, DW
++
++
++# ------------------------------------------------------------------------------------------------ A and B
++def parity_and_frobenius(Dn, mutate):
++    fails = []
++    O, M, P, DM, W, DW = equations(Dn, mutate)
++    J = (2, 3, 4)
++    e = {j: sp.Symbol(f"e{j}") for j in J}
++    o = {j: sp.Symbol(f"o{j}") for j in J}
++    ex = {j: sp.Symbol(f"ex{j}") for j in J}           # d_xi e_j (odd), d_xi o_j (even)
++    ox = {j: sp.Symbol(f"ox{j}") for j in J}
++    et = {j: sp.Symbol(f"et{j}") for j in J}
++    ot = {j: sp.Symbol(f"ot{j}") for j in J}
++    w, wx, wt = sp.symbols("w wx wt")
++    plus = {W: w, DW: wt + mu * (1 + X) * wx}
++    minus = {W: -w, DW: -wt + mu * (1 - X) * wx}
++    for j in J:
++        plus.update({M[j]: e[j] + o[j], P[j]: o[j] - e[j], DM[j]: et[j] + ot[j] + mu * (1 + X) * (ex[j] + ox[j])})
++        minus.update({M[j]: e[j] - o[j], P[j]: -e[j] - o[j], DM[j]: et[j] - ot[j] + mu * (1 - X) * (-ex[j] + ox[j])})
++    Op = [sp.expand(Oi.subs(plus, simultaneous=True)) for Oi in O]
++    Om = [sp.expand(Oi.subs(X, -X).subs(minus, simultaneous=True)) for Oi in O]
++    rows = {"E1": sp.expand((Op[0] + Om[0]) / X)}
++    for i in J:
++        rows[f"E{i}e"] = sp.expand((Op[i - 1] / X - Om[i - 1] / X) / 2)
++        rows[f"E{i}o"] = sp.expand((Op[i - 1] / X + Om[i - 1] / X) / 2)
++    # E(-xi) = O(-xi) / (-xi): the even part is (E(xi) + E(-xi)) / 2 = (O(xi) - O(-xi)) / (2 xi)
++    want_sing = {"E2e": mu * ((Dn - 3) * w + 2 * o[2]), "E3e": -mu * (Dn - 3) * (Dn - 2) * w / 2,
++                 "E4e": mu * (Dn - 2) * o[4], "E2o": 0, "E3o": 0, "E4o": 0, "E1": 0}
++    evens = set(e.values()) | set(ex.values()) | set(et.values())
++    print("  A. the 1/xi terms of each row (coefficient of xi^-1), in the even and odd parts:")
++    okA = True
++    for name, R in rows.items():
++        poly = sp.expand(R * X)
++        lowest = min(sp.Poly(poly, X).monoms())[0] if poly != 0 else 0
++        c = poly.subs(X, 0)
++        good = lowest >= 0 and sp.simplify(c - want_sing[name]) == 0 and not (c.free_symbols & evens)
++        print(f"     {name}: {sp.factor(c) if c != 0 else 0}  ({'ok' if good else 'FAIL'})")
++        okA &= good
++    # the coefficient of d_xi on each part: mu on the odd and even parts of m_j, 2 mu xi on omega_1 (characteristic)
++    cx = {f"E{j}e": (ox[j], mu) for j in J}
++    cx.update({f"E{j}o": (ex[j], mu) for j in J})
++    cx["E1"] = (wx, 2 * mu * X)
++    for name, (sym, want) in cx.items():
++        good = sp.simplify(sp.diff(rows[name], sym) - want) == 0
++        okA &= good
++        if not good:
++            print(f"     d_xi coefficient in {name}: {sp.diff(rows[name], sym)} (want {want}) FAIL")
++    print(f"  A: every 1/xi acts on an odd part, d_xi has the coefficients mu (m_j) and 2 mu xi (omega_1): "
++          f"{'ok' if okA else 'FAIL'}")
++    if not okA:
++        fails.append("A parity forms")
++
++    # B. Frobenius: linearize at the centre background, perturbation ~ xi^r
++    r, k = sp.symbols("r k")
++    eps = {j: sp.Symbol(f"eps{j}") for j in J}
++    C = {j: sp.Symbol(f"C{j}") for j in J}
++    A = {j: sp.Symbol(f"A{j}") for j in J}
++    Bc = sp.Symbol("B")
++    bg = {w: 0, wx: 0, wt: 0}
++    for j in J:
++        bg.update({e[j]: eps[j], o[j]: 0, ex[j]: 0, ox[j]: 0, et[j]: 0, ot[j]: 0})
++    # delta s = coefficient * xi^(r + shift): (coefficient, shift)
++    pert = {w: (Bc, 0), wx: (r * Bc, -1), wt: (sp.I * k * Bc, 0)}
++    for j in J:
++        pert.update({o[j]: (C[j], 0), ox[j]: (r * C[j], -1), ot[j]: (sp.I * k * C[j], 0),
++                     e[j]: (A[j], 1), ex[j]: ((r + 1) * A[j], 0), et[j]: (sp.I * k * A[j], 1)})
++
++    def lead(R, power):
++        """Coefficient of xi^(r + power) in the linearization of R at the background."""
++        tot = 0
++        for s_, (cf, sh) in pert.items():
++            d = sp.diff(R, s_)
++            if d == 0:
++                continue
++            tot += sp.expand(d.subs(bg, simultaneous=True) * cf * X ** (sh - power))
++        tot = sp.expand(tot)
++        low = [m[0] for m in sp.Poly(sp.expand(tot * X ** 4), X).monoms()] if tot != 0 else []
++        return sp.expand(tot.subs(X, 0)) if (not low or min(low) >= 4) else None
++
++    Lrows = [lead(rows["E2e"], -1), lead(rows["E3e"], -1), lead(rows["E4e"], -1), lead(rows["E1"], 0)]
++    okB = all(L is not None for L in Lrows)
++    unk = [C[2], C[3], C[4], Bc]
++    Mr = sp.Matrix(4, 4, lambda a, b: sp.diff(Lrows[a], unk[b]) if okB else 0)
++    print("  B. M(r) on (C_2, C_3, C_4, B), rows: even parts of Omega_{2,3,4}^+/xi at xi^(r-1), "
++          "(1+P)Omega_1^+/xi at xi^r:")
++    for a in range(4):
++        print("     [" + ",  ".join(str(sp.factor(Mr[a, b])) for b in range(4)) + "]")
++    det = sp.factor(Mr.det())
++    quad = mu * r ** 2 + (mu + sp.I * k + eps[2] - eps[3]) * r - eps[2] * (Dn - 3) * (Dn - 2)
++    want = (r + 2) * (r + Dn - 2) * quad
++    ratio = sp.simplify(det / want)
++    okdet = okB and ratio.free_symbols <= {mu} and ratio != 0
++    print(f"     det M(r) = {det}")
++    print(f"     = {ratio} (r + 2)(r + D - 2)(mu r^2 + (mu + i k + eps2 - eps3) r - eps2 (D - 3)(D - 2)): "
++          f"{'ok' if okdet else 'FAIL'}")
++    # the even parts: e_j ~ A_j xi^rho alone, odd parts of the rows at xi^(rho - 1)
++    rho = sp.Symbol("rho")
++    okE = True
++    for j in J:
++        Rj = rows[f"E{j}o"]
++        tot = sp.expand(sp.diff(Rj, ex[j]).subs(bg, simultaneous=True) * rho * A[j])
++        okE &= sp.simplify(tot - mu * rho * A[j]) == 0
++    print(f"     even parts: mu rho A_j at xi^(rho - 1), exponent 0 (the free data e_j(0, t)): "
++          f"{'ok' if okE else 'FAIL'}")
++    if not (okdet and okE):
++        fails.append("B exponents")
++    return fails, quad, (r, k, eps)
++
++
++# ------------------------------------------------------------------------------------------------ C
++def recursion(Dn, mutate, quad, rke, T=6):
++    fails = []
++    r, k, eps = rke
++    J = (2, 3, 4)
++    c = {j: [sp.Function(f"c{j}_{n}")(t) for n in range(T + 1)] for j in J}
++    b = {n: sp.Function(f"b_{n}")(t) for n in range(1, T + 1, 2)}
++    m = {j: sum(c[j][n] * X ** n for n in range(T + 1)) for j in J}
++    p = {j: -m[j].subs(X, -X) for j in J}
++    w1 = sum(b[n] * X ** n for n in b)
++    Dop = lambda s, f: s * sp.diff(f, t) + mu * (1 + s * X) * sp.diff(f, X)
++    O = Omegas(1, w1, {1: p[2], -1: m[2]}, {1: p[3], -1: m[3]}, {1: p[4], -1: m[4]}, Dop, Dn)
++    if mutate == "omega4":
++        O[3] = O[3] + sp.Rational(1, 1000) * mu / 2 * (Dn - 2) * (p[4] + m[4])
++    O = [sp.expand(Oi) for Oi in O]
++    ok0 = all(sp.expand(O[i - 1].subs(X, 0)) == 0 for i in J)
++    E1full = sp.expand(O[0] + O[0].subs(X, -X))
++    ok0 &= sp.expand(E1full.subs(X, 0)) == 0
++    print(f"  C. order 0 of Omega_{{2,3,4}}^+ and of (1 + P) Omega_1^+ vanishes identically (exact division by xi): "
++          f"{'ok' if ok0 else 'FAIL'}")
++    co = lambda E, n: sp.expand(E).coeff(X, n)
++    E = {i: (lambda n, i=i: co(O[i - 1], n + 1)) for i in J}     # order n of Omega_i^+ / xi
++    E1 = lambda n: co(E1full, n + 1)
++    sigma = {2: 2, 3: 0, 4: Dn - 2}
++    bco = {2: mu * (Dn - 3), 3: -mu * (Dn - 3) * (Dn - 2) / 2, 4: 0}
++    okC = ok0
++    higher = lambda n: [c[j][mm] for j in J for mm in range(n + 2, T + 1)] + [b[mm] for mm in b if mm > n + 1]
++    for n in range(T - 1):
++        odd = (n + 1) % 2 == 1
++        for i in J:
++            En = E[i](n)
++            for j in J:
++                want = mu * (n + 1 + (sigma[i] if odd else 0)) if i == j else 0
++                okC &= sp.simplify(sp.diff(En, c[j][n + 1]) - want) == 0
++            if odd:
++                okC &= sp.simplify(sp.diff(En, b[n + 1]) - bco[i]) == 0
++            okC &= all(sp.diff(En, h) == 0 for h in higher(n))
++        if odd:
++            R1 = E1(n + 1)
++            d_b = sp.diff(R1, b[n + 1])
++            d_bt = sp.diff(R1, sp.Derivative(b[n + 1], t))
++            okC &= sp.simplify(d_b - (2 * mu * (n + 2) + 2 * (c[2][0] - c[3][0]))) == 0 and d_bt == 2
++            okC &= sp.simplify(sp.diff(R1, c[3][n + 1]) + 4 * c[2][0]) == 0
++            okC &= sp.simplify(sp.diff(R1, c[4][n + 1]) - 4 * c[4][0]) == 0
++            okC &= sp.diff(R1, c[2][n + 1]) == 0
++            okC &= all(sp.diff(R1, h) == 0 for h in higher(n + 1) if h is not b.get(n + 1))
++            # eliminate c_{3,n+1} with the order-n row of Omega_3: the operator on b_{n+1}
++            red = sp.simplify(d_b + sp.diff(R1, c[3][n + 1]) * (-bco[3]) / (mu * (n + 1)))
++            P = quad.subs({k: 0, eps[2]: c[2][0], eps[3]: c[3][0]}).subs(r, n + 1)
++            okC &= sp.simplify(red - 2 * P / (n + 1)) == 0
++    print(f"  C. orders 0..{T - 2}: top coefficients mu (n + 1 + sigma_i [n + 1 odd]), sigma = (2, 0, D - 2), "
++          f"omega_1's "
++          f"b_(n+1) as stated, and the operator on b_(n+1) equal to 2 d_t + (2 / (n + 1)) P(n + 1) with B's quadratic: "
++          f"{'ok' if okC else 'FAIL'}")
++    if not okC:
++        fails.append("C recursion")
++    return fails, O, E1full, (c, b, T)
++
++
++# ------------------------------------------------------------------------------------------------ D
++def code_check(Dn, O, E1full, cb, coef_mut):
++    """rt_model.centre_series (f64) against the sympy coefficients for t-dependent coefficients."""
++    from rt_model import RT, centre_series
++    c, b, T = cb
++    rng = np.random.default_rng(424)
++    Nt = 8
++    rt = RT(DTEST, Nt, 21, coef_mut=coef_mut)
++    tg = rt.t
++    mu_v = 0.13
++    # coefficient functions: a + b cos t + g sin t (periodic), a cos t/2 + b sin t/2 (antiperiodic)
++    amp = {}
++    subs = {}
++    for j in (2, 3, 4):
++        for n in range(T + 1):
++            A_, B_, G_ = (sp.Rational(int(v), 64) for v in rng.integers(-64, 65, 3))
++            f = A_ * sp.cos(t / 2) + B_ * sp.sin(t / 2) if j == 4 else A_ + B_ * sp.cos(t) + G_ * sp.sin(t)
++            subs[c[j][n]] = f
++            amp[(j, n)] = np.array([float(f.subs(t, tv)) for tv in tg])
++    for n in b:
++        A_, B_, G_ = (sp.Rational(int(v), 64) for v in rng.integers(-64, 65, 3))
++        f = A_ + B_ * sp.cos(t) + G_ * sp.sin(t)
++        subs[b[n]] = f
++        amp[(1, n)] = np.array([float(f.subs(t, tv)) for tv in tg])
++    arr = lambda j: np.stack([amp.get((j, n), np.zeros(Nt)) for n in range(T + 1)], axis=-1)[None]
++    w1a = np.stack([amp[(1, n)] if n in b else np.zeros(Nt) for n in range(T + 1)], axis=-1)[None]
++    R = centre_series(w1a, arr(2), arr(3), arr(4), np.array(mu_v)[None, None, None], DTEST, coef_mut, rt.dt)
++    worst = 0.0
++    vals = {mu: sp.Rational(13, 100), Dn: sp.Rational(DTEST)}
++    for idx, (name, Oi) in enumerate((("E1", E1full), ("E2", O[1]), ("E3", O[2]), ("E4", O[3]))):
++        Oi = sp.expand(Oi)
++        for n in range(T):
++            ex_ = Oi.coeff(X, n + 1).subs(subs).doit().subs(vals)
++            f = sp.lambdify(t, ex_, "mpmath")
++            for a_, tv in enumerate(tg):
++                ref = float(f(tv))
++                got = R[idx][0, a_, n]
++                worst = max(worst, abs(got - ref) / (1 + abs(ref)))
++    ok = worst < 1e-12
++    print(f"  D. rt_model.centre_series against C (orders 0..{T - 1}, all four rows, {Nt} t, D = {DTEST}, mu = 0.13, "
++          f"coef_mut {coef_mut}): max relative difference {worst:.1e} (< 1e-12: {'ok' if ok else 'FAIL'})")
++    return [] if ok else ["D code vs symbolic"]
++
++
++# ------------------------------------------------------------------------------------------------ E
++def centre_values(path):
++    from rt_model import RT
++    d = np.load(path)
++    z = d["zh"] if "zh" in d else d["z"]
++    D, Nt, N = float(d["D"]), int(d["Nt"]), int(d["N"])
++    rt = RT(D, Nt, N)
++    w1, w2, w3, w4, muv = rt.unpack(z)
++    mv = float(muv[0, 0, 0])
++    e2, e3, e4 = (f[0] @ rt.r0 for f in (w2, w3, w4))
++    d0, _ = rt.delta(z)
++    return dict(D=D, Nt=Nt, N=N, mu=mv, Delta=float(d0), e2=e2, e3=e3, e4=e4)
++
++
++def exponent_table(v, out=print):
++    D, mv = v["D"], v["mu"]
++    nu2, nu3 = v["e2"].mean(), v["e3"].mean()
++    d23 = (v["e2"] - v["e3"]).mean()
++    out(f"  D {D}, {v['Nt']}x{v['N']}: mu {mv:.15f}, Delta {v['Delta']:.15f}; <eps2> = <omega_2^-(t,0)> {nu2:.15f}, "
++        f"<eps3> {nu3:.15f} (mu - Delta/(4 pi) = {mv - v['Delta'] / (4 * np.pi):.15f}), <eps2 - eps3> {d23:.2e}, "
++        f"max_t |eps2 - eps3| {np.abs(v['e2'] - v['e3']).max():.2e} (Omega_5^+(t, 0) = -2 mu (eps2 - eps3): "
++        f"{2 * mv * np.abs(v['e2'] - v['e3']).max():.2e})")
++    sign = ("negative, so the k = 0 roots are complex with Re r = -1/2" if nu2 < 0
++            else "positive: one real root r > 0, a bounded branch")
++    out(f"  <eps2>/mu = {nu2 / mv:.6f}: {sign}")
++    out("  | k | r_1 | r_2 | max Re r |")
++    out("  |---|---|---|---|")
++    worst = -np.inf
++    for kk in range(v["Nt"] // 2 + 1):
++        ke = 0 if kk == v["Nt"] // 2 else kk           # Nyquist of the periodic fields: discrete d_t = 0
++        rts = np.roots([mv, mv + 1j * ke + d23, -nu2 * (D - 3) * (D - 2)])
++        worst = max(worst, rts.real.max())
++        out(f"  | {kk}{' (Nyquist, d_t = 0)' if kk == v['Nt'] // 2 else ''} | {rts[0]:.4f} | {rts[1]:.4f} | "
++            f"{rts.real.max():+.4f} |")
++    out(f"  the largest Re r over the harmonics: {worst:+.4f}; o_2: -2; o_4: -(D - 2) = {-(D - 2):.4f}")
++    return worst
++
++
++def omega5_centre():
++    """Omega_5^+ at xi = 0 equals -2 mu (eps2 - eps3) for every parity-extended state."""
++    e2, e3, e4, o2, o3, o4, D2 = sp.symbols("e2 e3 e4 o2 o3 o4 D2")
++    O5 = omega5_plus(o2 - e2, o3 - e3, o4 - e4, D2)
++    return sp.simplify(O5.subs({X: 0, o2: 0, o3: 0, o4: 0}) + 2 * mu * (e2 - e3)) == 0
++
++
++def symbolic(state=None, mutate=None):
++    Dn = sp.Symbol("D")
++    fails, quad, rke = parity_and_frobenius(Dn, mutate)
++    f2, O, E1full, cb = recursion(Dn, mutate, quad, rke)
++    fails += f2
++    fails += code_check(Dn, O, E1full, cb, 1.0 + 1e-3 if mutate == "coef" else 1.0)
++    ok5 = omega5_centre()
++    print(f"  E. Omega_5^+(t, 0) = -2 mu (omega_2^-(t, 0) - omega_3^-(t, 0)) for a parity-extended state: "
++          f"{'ok' if ok5 else 'FAIL'}")
++    if not ok5:
++        fails.append("E Omega_5 at the centre")
++    if state:
++        exponent_table(centre_values(state))
++    return fails
++
++
++# ------------------------------------------------------------------------------------------------ planted
++def planted(raw, Kc=1, mutate=None, out=None):
++    import flint
++    from rt_model import RT
++    from rt_mp import RTmp, interp_matrix
++    import rt_mpsolve as mps
++    arb = flint.arb
++    flint.ctx.prec = 192
++    cm = 1 + 1e-3 if mutate == "taylor" else 1.0
++    D = DTEST
++    rng = np.random.default_rng(163)
++    rt = RT(D, 16, 41, centre=Kc, centre_mut=cm)
++    exprs, mu_s, xs, vals, valm = manufactured(rt, rng)
++    z = rt.pack(vals["w1"], vals["w2"], vals["w3"], vals["w4"], float(mu_s))
++    # sympy: the rows of the closed forms, Taylor coefficients at xi = 0 on three t
++    w = {nm: exprs[nm].subs(xs, X) for nm in exprs}
++    refl = lambda e_: -e_.subs(X, -X)
++    W2, W3, W4 = ({1: refl(w[nm]), -1: w[nm]} for nm in ("w2", "w3", "w4"))
++    Dop = lambda s, f: s * sp.diff(f, t) + mu * (1 + s * X) * sp.diff(f, X)
++    O = Omegas(1, w["w1"], W2, W3, W4, Dop, sp.Rational(D))
++    T2 = 2 * Kc
++    want = {}
++    for idx, Oi in enumerate((O[0] + O[0].subs(X, -X), O[1], O[2], O[3])):
++        for a in (1, 6, 11):
++            e_ = sp.expand(Oi.subs({mu: mu_s, t: 2 * sp.pi * a / rt.Nt}))
++            poly = sp.Poly(e_, X)
++            want[(idx, a)] = [sp.N(poly.coeff_monomial(X ** (n + 1)), 70) for n in range(T2)]
++    Rf = rt.centre_rows(z[None, :])
++    rm = RTmp(D, 16, 41, prec=192, centre=Kc, centre_mut=cm)
++    zo = rt.pack(valm["w1"], valm["w2"], valm["w3"], valm["w4"], flint.arb(mu_s.p) / mu_s.q)
++    w1m, w2m, w3m, w4m, mum = rm.unpack_m(zo)
++    Rm = rm.centre_rows_m(w1m, w2m, w3m, w4m, mum)
++    ea = ef = 0.0
++    for idx in range(4):
++        for a in (1, 6, 11):
++            for n in range(T2):
++                if idx == 0 and n % 2 == 0:
++                    continue                              # (1 + P) Omega_1^+ / xi is odd: its rows are odd orders
++                ref = float(want[(idx, a)][n])
++                scale = max(1.0, abs(ref))
++                refm = arb(str(want[(idx, a)][n]))
++                ea = max(ea, abs(float((Rm[idx][a, n] - refm).mid())) / scale)
++                ef = max(ef, abs(Rf[idx][0, a, n] - ref) * rt.cscale[n] / rt.N)
++    ca, cf = ea < 1e-30, ef < 1e-12
++    print(f"(a) centre rows against sympy's Taylor coefficients at xi = 0 (orders 0..{T2 - 1}, three t): arb {ea:.1e} "
++          f"(< 1e-30: {ca}), f64 rows as scaled in the residual, relative to N {ef:.1e} (< 1e-12: {cf})")
++    # (c) against the Taylor coefficients of the polynomial through the collocated rows (unchanged formulas)
++    r0 = RTmp(D, 16, 41, prec=192)
++    F0 = r0.residual_m(zo)
++    nf, n1, N, Nt = rt.nf, rt.n1, rt.N, rt.Nt
++    TCm = rm.TCmT                                        # (N + 1, 2 Kc + 1): f -> Taylor coefficients at 0
++    e0 = 0.0
++    half = len(rt.pos)
++    for idx in range(4):
++        for a in range(Nt):
++            if idx == 0:
++                v = F0[a * half:(a + 1) * half]
++                full = np.empty(N + 1, dtype=object)
++                full[rt.pos] = v
++                full[rt.rev[rt.pos]] = [-x_ for x_ in v]  # (1 + P) Omega_1^+ / xi is odd
++            else:
++                full = F0[n1 + (idx - 1) * nf + a * (N + 1): n1 + (idx - 1) * nf + (a + 1) * (N + 1)]
++            tc = full.dot(TCm)
++            for n in range(T2):
++                if idx == 0 and n % 2 == 0:
++                    continue
++                ref = tc[n]
++                e0 = max(e0, abs(float((Rm[idx][a, n] - ref).mid())) / max(1.0, abs(float(ref.mid()))))
++    cc = e0 < 1e-30
++    print(f"(c) centre rows against the Taylor coefficients at xi = 0 of the collocated rows' polynomial: {e0:.1e} "
++          f"(< 1e-30: {cc})")
++    # (b) Newton through newton_mp on the forced system, from the D = 50 root resampled to 32 x 41
++    d = np.load(os.path.join(raw, "I145-mac", "cont", "cont_32x101_D50.0075_32x101.npz"))
++    src = RT(float(d["D"]), int(d["Nt"]), int(d["N"]))
++    rtb = RT(D, 32, 41, centre=Kc, centre_mut=cm)
++    rmb = RTmp(D, 32, 41, prec=192, centre=Kc, centre_mut=cm)
++    zs = src.resample_to(d["zh"], rtb)
++    zso = mps.obj(zs)
++    # --mutate=forcing (the control of (b)): the forcing from the rows without the centre rows, so z* is no root
++    fstar = (RTmp(D, 32, 41, prec=192) if mutate == "forcing" else rmb).residual_m(zso)
++    resid = lambda x: rmb.residual_m(x) - fstar
++    co = RT(D, 8, 11)
++    T8, X8 = np.meshgrid(co.t, co.xi, indexing="ij")
++    pf = co.pack(np.sin(np.pi * X8 / 2) * np.cos(T8), np.cos(T8) * X8 ** 2, np.sin(T8) * (1 - X8),
++                 np.cos(T8 / 2) * (1 + X8 ** 3), 0.3)
++    pert = 1e-6 * co.resample_to(pf, rtb)
++    J = rtb.jacobian(zs + pert)
++    P = mps.LUdd(J, overwrite=True)
++    x, ok, info = mps.newton_mp(None, mps.obj(zs + pert), P, tol=1e-50, it_max=10, residual=resid, max_products=120,
++                                log=print, full_below=1e-4, stall_any=False)
++    err = mps.amax(mps.mids(x - zso))
++    steps = len(info["res"]) - 1
++    cb_ = err < 1e-30 and steps <= 10
++    print(f"(b) forced system at D = {D} on 32x41 with Kc = {Kc}: max|z - z*| {err:.1e} after {steps} Newton steps "
++          f"(< 1e-30 within 10: {cb_}); products {info['products']}")
++    passed = ca and cf and cb_ and cc
++    if out:
++        with open(out, "a") as f:
++            f.write(json.dumps(dict(test="planted_centre", mutate=mutate, Kc=Kc, err_arb=ea, err_f64=ef,
++                                    err_colloc=e0, err_newton=err, steps=steps, products=info["products"],
++                                    crit=[bool(ca), bool(cf), bool(cb_), bool(cc)])) + "\n")
++    print("PASS" if passed else "FAIL")
++    return passed
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("what", choices=["symbolic", "exponents", "planted"])
++    ap.add_argument("states", nargs="*")
++    ap.add_argument("--mutate", default=None, choices=["coef", "omega4", "taylor", "forcing"])
++    ap.add_argument("--Kc", type=int, default=1)
++    ap.add_argument("--out", default=None)
++    ap.add_argument("--raw", default=None, help="planted: the raw-data repository (its I145-mac/cont state at D 50.01)")
++    a = ap.parse_args()
++    if a.what == "symbolic":
++        fails = symbolic(a.states[0] if a.states else None, a.mutate)
++        print("exit", 1 if fails else 0, fails)
++        sys.exit(1 if fails else 0)
++    if a.what == "exponents":
++        for path in a.states:
++            exponent_table(centre_values(path))
++        sys.exit(0)
++    if not a.raw:
++        ap.error("planted needs --raw")
++    sys.exit(0 if planted(a.raw, a.Kc, a.mutate, a.out) else 1)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/solver/rt/rt_model.py b/solver/rt/rt_model.py
+index 8fb4aef2..b93c407b 100644
+--- a/solver/rt/rt_model.py
++++ b/solver/rt/rt_model.py
+@@ -24,6 +24,19 @@ at the K points next to xi = -1 (j = N - 1 .. N - K) are replaced by the Taylor
+ residuals at xi = -1 (order 0 is the row at xi = -1 itself), computed from the fields' Taylor coefficients there by
+ truncated series products. An analytic solution satisfies them; a branch with Re lambda < K violates the order
+ ceil(Re lambda) row. The residual stays exactly quadratic. Row n is scaled so that its largest entry is N^2.
++
++Centre rows (issue #424, `centre=Kc`, default 0 = the collocation above). At xi = 0 every 1/xi of the rows acts on an
++odd combination ((omega_2^+ + omega_2^-), (omega_4^+ + omega_4^-), omega_1), so the collocated division is exact for
++polynomials; the centre's Frobenius exponents are -2 (odd part of omega_2), -(D - 2) (odd part of omega_4) and the two
++roots of mu r^2 + (mu + i k + <omega_2^- - omega_3^->) r - <omega_2^-> (D - 3)(D - 2) = 0 (omega_1 with the odd part of
++omega_3), with the means at xi = 0 (rt_centre.py, sympy). With Kc > 0 the collocated rows of Omega_{2,3,4}^+ / xi at
++the 2 Kc points nearest xi = 0 (Kc on each side, j = (N + 1)/2 - Kc .. (N - 1)/2 + Kc) are replaced by the Taylor
++coefficients of orders 0..2 Kc - 1 of the same rows at xi = 0, and the rows of (1 + P) Omega_1^+ / xi at the Kc points
++of xi > 0 nearest 0 by its (odd) Taylor coefficients of orders 1, 3, .., 2 Kc - 1. They are computed from the fields'
++Taylor coefficients at xi = 0 (orders 0..2 Kc, the rows of Dx^n / n! interpolated to xi = 0) by truncated series
++products, the division by xi done exactly as a shift of the series. The residual stays exactly quadratic. Row n is
++scaled so that its largest field coefficient (order n + 1) has largest entry N, the size of a collocated derivative
++near the centre.
+ """
+ import numpy as np
+ 
+@@ -90,8 +103,51 @@ def horizon_series(m2, m3, m4, p2, p4, a1, mu, D, cm, Dp, tm=1.0):
+     return [-np.cumsum(O, axis=-1) for O in (O2, O3, O4)]
+ 
+ 
++def xshift(a):
++    """xi a for a series in xi (last axis), truncated at the same length."""
++    out = a * 0
++    out[..., 1:] = a[..., :-1]
++    return out
++
++
++def centre_series(w1, m2, m3, m4, mu, D, cm, Dt, cmut=1.0):
++    """Taylor coefficients at xi = 0 of (1 + P) Omega_1^+ / xi and Omega_{2,3,4}^+ / xi (issue #424), from those of the
++    fields at xi = 0 (last axis, orders 0..T): w1 = omega_1 (odd), m_i = omega_i^- (the unknowns); omega_i^+ = -P m_i
++    has the coefficients -(-1)^n m_{i,n}. Dt(S, anti) is d_t on the coefficients. The formulas are rt_model.RT.omegas
++    with products as series products and D^+ = d_t + mu (1 + xi) d_xi, whose order n needs order n + 1; Omega_i^+ is
++    formed to order T and divided by xi exactly (its order 0 vanishes for every state: the 1/xi terms act on odd
++    combinations). Returns four arrays of orders 0..T - 1; rows of the odd (1 + P) Omega_1^+ / xi are its odd orders.
++    cmut scales the coefficient 2 (D - 1) of Omega_2 (the planted check's control)."""
++    T1 = m2.shape[-1]
++    sgn = np.array([(-1.0) ** n for n in range(T1)])
++    nn = np.arange(T1)
++
++    def Dp(S, anti=False):
++        """D^+ S to order T - 1 (order T, which needs S_{T+1}, is left 0: xshift drops it)."""
++        out = Dt(S, anti) + mu * nn * S
++        out[..., :-1] = out[..., :-1] + mu * nn[1:] * S[..., 1:]
++        out[..., -1] = out[..., -1] * 0
++        return out
++
++    if isinstance(sgn[0], float) and m2.dtype == object:
++        sgn = np.array([type(m2.flat[0])(int(v)) for v in sgn], dtype=object)
++    p2, p3, p4 = -sgn * m2, -sgn * m3, -sgn * m4
++    X, S = xshift, smul
++    O1 = (X(Dp(w1) + mu * w1) + mu * (D - 2) * w1
++          + X((D - 3) * (S(w1, w1) + S(p2, p2) + S(m2, m2) - 2 * S(m2, p2 + w1)) - 2 * (D - 1) * S(w1, p2)
++              + 4 * S(p3, w1 + p2 - m2) - 4 * S(p4, p4)) / 4)
++    O2 = (X(Dp(m2) + mu * m2) + mu * ((D - 3) * w1 + p2 + m2)
++          + X((D - 3) * (S(w1, w1) + S(p2, p2) + S(m2, m2) - 2 * S(w1, p2 + m2)) - 2 * (D - 1) * cmut * S(p2, m2)) / 4)
++    O3 = (X(Dp(m3) + mu * m3) - mu / 2 * (D - 3) * (D - 2) * cm * w1
++          + X((D - 2) * ((D - 3) * (S(p2 + m2, w1) - S(w1, w1) / 2 - S(p2 - m2, p2 - m2) / 2) - 2 * S(p4, m4))) / 4)
++    O4 = (X(Dp(m4, True) + mu * m4) + mu / 2 * (D - 2) * (p4 + m4)
++          - X((D - 2) * (S(p4, m2) + S(m4, p2))) / 2)
++    E1 = (1 + sgn) * O1                                  # (1 + P) Omega_1^+
++    return [E[..., 1:] for E in (E1, O2, O3, O4)]       # / xi: order 0 of each vanishes
++
++
+ class RT:
+-    def __init__(self, D, Nt, N, coef_mut=1.0, horizon=0, taylor_mut=1.0):
++    def __init__(self, D, Nt, N, coef_mut=1.0, horizon=0, taylor_mut=1.0, centre=0, centre_mut=1.0):
+         assert Nt % 2 == 0 and N % 2 == 1
+         self.D, self.Nt, self.N = float(D), Nt, N
+         self.coef_mut = coef_mut           # the --mutate=coef control: one coefficient of Omega_3 scaled
+@@ -116,6 +172,10 @@ class RT:
+         self.taylor_mut = taylor_mut
+         if self.K:
+             self._horizon_setup()
++        self.Kc = int(centre)
++        self.centre_mut = centre_mut
++        if self.Kc:
++            self._centre_setup()
+ 
+     def _horizon_setup(self):
+         """TR[n] . f = f^(n)(-1) / n! for Lobatto values f (row N of Dx^n over n!), and the row scales. The rows are
+@@ -149,6 +209,41 @@ class RT:
+         return horizon_series(T(w2), T(w3), T(w4), T(-self.P(w2)), T(-self.P(w4)), T(w1), mu, self.D,
+                               self.coef_mut, Dp, self.taylor_mut)
+ 
++    def _centre_setup(self):
++        """TC[n] . f = f^(n)(0) / n! for Lobatto values f (the barycentric row to xi = 0 times Dx^n, over n!), n = 0..2 Kc,
++        computed at 200 bits (mpmath) and rounded; the replaced points and the row scales (issue #424)."""
++        import mpmath
++        Kc, N = self.Kc, self.N
++        assert 1 <= Kc and 2 * Kc < (N + 1) // 2, "centre rows: 1 <= Kc and 2 Kc < (N + 1) / 2"
++        with mpmath.workprec(200):
++            x = [mpmath.cos(mpmath.pi * j / N) for j in range(N + 1)]
++            c = [(2 if j in (0, N) else 1) * (-1) ** j for j in range(N + 1)]
++            Dm = [[mpmath.mpf(c[i]) / c[j] / (x[i] - x[j]) if i != j else 0 for j in range(N + 1)] for i in range(N + 1)]
++            for i in range(N + 1):
++                Dm[i][i] = -mpmath.fsum(Dm[i][j] for j in range(N + 1) if j != i)
++            w = [mpmath.mpf((-1) ** j) * (mpmath.mpf(1) / 2 if j in (0, N) else 1) for j in range(N + 1)]
++            r = [w[j] / (0 - x[j]) for j in range(N + 1)]
++            sr = mpmath.fsum(r)
++            r = [v / sr for v in r]
++            rows = [[float(v) for v in r]]
++            for n in range(1, 2 * Kc + 1):
++                r = [mpmath.fsum(r[i] * Dm[i][j] for i in range(N + 1)) / n for j in range(N + 1)]
++                rows.append([float(v) for v in r])
++        self.TC = np.array(rows)
++        # row n (order n of the equations) is led by the field coefficients of order n + 1
++        self.cscale = np.array([float(N) / np.abs(self.TC[n + 1]).max() for n in range(2 * Kc)])
++        h = (N + 1) // 2                                  # xi_{h - 1} > 0 > xi_h are the points nearest 0
++        self.crows = np.arange(h - Kc, h + Kc)            # orders 0..2 Kc - 1 of Omega_{2,3,4}^+ / xi
++        self.crows1 = np.arange(h - Kc, h)                # (1 + P) Omega_1^+ / xi on xi > 0: orders 1, 3, ..
++        self.corders1 = np.arange(1, 2 * Kc, 2)
++
++    def centre_rows(self, z):
++        """The Taylor coefficients at xi = 0 (orders 0..2 Kc - 1) of (1 + P) Omega_1^+ / xi and Omega_{2,3,4}^+ / xi,
++        each (B, Nt, 2 Kc)."""
++        w1, w2, w3, w4, mu = self.unpack(z)
++        T = lambda f: f @ self.TC.T
++        return centre_series(T(w1), T(w2), T(w3), T(w4), mu, self.D, self.coef_mut, self.dt, self.centre_mut)
++
+     # ---------------------------------------------------------------- layout
+     def unpack(self, z):
+         """z (B, L) -> w1, w2, w3, w4 (B, Nt, N+1), mu (B, 1, 1)."""
+@@ -217,6 +312,13 @@ class RT:
+             for E, R in zip((E2, E3, E4), self.horizon_rows(z)):
+                 for n, j in enumerate(self.hrows, start=1):
+                     E[:, :, j] = self.tscale[n] * R[:, :, n]
++        if self.Kc:
++            C1, C2, C3, C4 = self.centre_rows(z)
++            for E, R in zip((E2, E3, E4), (C2, C3, C4)):
++                for n, j in enumerate(self.crows):
++                    E[:, :, j] = self.cscale[n] * R[:, :, n]
++            for n, j in zip(self.corders1, self.crows1):
++                E1[:, :, list(self.pos).index(j)] = self.cscale[n] * C1[:, :, n]
+         F = np.concatenate([E1.reshape(B, -1), E2.reshape(B, -1), E3.reshape(B, -1),
+                             E4.reshape(B, -1), ph[:, None]], axis=1)
+         if forcing is not None:
+diff --git a/solver/rt/rt_mp.py b/solver/rt/rt_mp.py
+index a028d1cf..033ba304 100644
+--- a/solver/rt/rt_mp.py
++++ b/solver/rt/rt_mp.py
+@@ -18,7 +18,7 @@ import flint
+ import scipy.linalg as sl
+ 
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+-from rt_model import RT, horizon_series
++from rt_model import RT, horizon_series, centre_series
+ 
+ arb = flint.arb
+ 
+@@ -28,8 +28,9 @@ def obj(a):
+ 
+ 
+ class RTmp(RT):
+-    def __init__(self, D, Nt, N, prec=160, coef_mut=1.0, horizon=0, taylor_mut=1.0):
+-        super().__init__(D, Nt, N, coef_mut=coef_mut, horizon=horizon, taylor_mut=taylor_mut)
++    def __init__(self, D, Nt, N, prec=160, coef_mut=1.0, horizon=0, taylor_mut=1.0, centre=0, centre_mut=1.0):
++        super().__init__(D, Nt, N, coef_mut=coef_mut, horizon=horizon, taylor_mut=taylor_mut, centre=centre,
++                         centre_mut=centre_mut)
+         flint.ctx.prec = prec
+         self.prec = prec
+         pi = arb.pi()
+@@ -84,6 +85,15 @@ class RTmp(RT):
+             self.TRmT = np.array(rows, dtype=object).T.copy()
+             self.tscale_m = [arb(float(v)) for v in self.tscale]
+             self.tm_m = arb(taylor_mut)
++        if self.Kc:
++            # issue #424: the Taylor rows at xi = 0 in arb (the interpolation row to 0 times Dx^n, over n!), the f64
++            # path's scales exactly
++            rows = [self.r0m]
++            for n in range(1, 2 * self.Kc + 1):
++                rows.append(self.DxT.dot(rows[-1]) / n)
++            self.TCmT = np.array(rows, dtype=object).T.copy()
++            self.cscale_m = [arb(float(v)) for v in self.cscale]
++            self.cmut_m = arb(centre_mut)
+ 
+     # ---------------------------------------------------------------- object-array versions
+     def unpack_m(self, z):
+@@ -126,6 +136,13 @@ class RTmp(RT):
+             for E, R in zip((E2, E3, E4), self.horizon_rows_m(w1, w2, w3, w4, mu)):
+                 for n, j in enumerate(self.hrows, start=1):
+                     E[:, j] = self.tscale_m[n] * R[:, n]
++        if self.Kc:
++            C1, C2, C3, C4 = self.centre_rows_m(w1, w2, w3, w4, mu)
++            for E, R in zip((E2, E3, E4), (C2, C3, C4)):
++                for n, j in enumerate(self.crows):
++                    E[:, j] = self.cscale_m[n] * R[:, n]
++            for n, j in zip(self.corders1, self.crows1):
++                E1[:, list(self.pos).index(j)] = self.cscale_m[n] * C1[:, n]
+         return np.concatenate([E1.ravel(), E2.ravel(), E3.ravel(), E4.ravel(), [ph]])
+ 
+     def horizon_rows_m(self, w1, w2, w3, w4, mu):
+@@ -136,6 +153,12 @@ class RTmp(RT):
+         Dp = lambda S, anti=False: (self.Dant if anti else self.Dper).dot(S) + mu * nn * S
+         return horizon_series(T(w2), T(w3), T(w4), T(-P(w2)), T(-P(w4)), T(w1), mu, self.Dm, self.cm, Dp, self.tm_m)
+ 
++    def centre_rows_m(self, w1, w2, w3, w4, mu):
++        """rt_model.RT.centre_rows in arb: each (Nt, 2 Kc)."""
++        T = lambda f: f.dot(self.TCmT)
++        Dt = lambda S, anti=False: (self.Dant if anti else self.Dper).dot(S)
++        return centre_series(T(w1), T(w2), T(w3), T(w4), mu, self.Dm, self.cm, Dt, self.cmut_m)
++
+     def delta_m(self, z):
+         w1, w2, w3, w4, mu = self.unpack_m(z)
+         pi = arb.pi()
+diff --git a/solver/rt/rt_mpsolve.py b/solver/rt/rt_mpsolve.py
+index e79d2ed1..00251c18 100644
+--- a/solver/rt/rt_mpsolve.py
++++ b/solver/rt/rt_mpsolve.py
+@@ -78,6 +78,10 @@ def _multidouble():
+         import multidouble as mod
+     if not hasattr(mod, "dd_dot"):
+         raise ImportError(f"multidouble at {mod.__file__} has no dd_dot (an older package); set MULTIDOUBLE_SITE")
++    if not hasattr(mod, "_dd_dot"):
++        # the package at hp/pyproject.toml's commit (6.4.0) exports only the checked dd_dot; its Rust function is the
++        # unchecked one the triangular solves call (issue #424)
++        mod._dd_dot = getattr(getattr(mod, "_md", None), "dd_dot", mod.dd_dot)
+     return mod
+ 
+ 
+diff --git a/solver/rt/rt_roots.py b/solver/rt/rt_roots.py
+index ba6f1d1c..c529f0c3 100644
+--- a/solver/rt/rt_roots.py
++++ b/solver/rt/rt_roots.py
+@@ -19,7 +19,8 @@ B(z, z) = (F(2 z) - 2 F(z) + F(0)) / 2 by another route. --mutate=mid takes zm =
+ then fail (exit 1).
+ 
+ Issue #163: the residual is that of the discretization the states were solved with, their `horizon` K (rt_run.py
+---horizon; 0 when the state has no such field), and two states with different K are refused.
++--horizon; 0 when the state has no such field), and two states with different K are refused. Issue #424: the same for
++the centre rows Kc (`centre`, rt_run.py --centre).
+ """
+ import os
+ import sys
+@@ -45,6 +46,12 @@ def horizon_of(path):
+     return int(d["horizon"]) if "horizon" in d else 0
+ 
+ 
++def centre_of(path):
++    """The centre rows Kc the state was solved with (issue #424; 0 for states without the field)."""
++    d = np.load(path)
++    return int(d["centre"]) if "centre" in d else 0
++
++
+ def pair_B(rm, z1, z2, s):
+     """F(z1), F(z2), F(z1 + s e) and B(e, e) = 2 (F(z1) + F(z2) - 2 F(z1 + s e)) (exact for s = 1/2)."""
+     F1, F2 = rm.residual_m(z1), rm.residual_m(z2)
+@@ -69,8 +76,12 @@ def main():
+     if horizon_of(a.b if a.mutate != "same" else a.a) != K:
+         print(f"the states were solved with different horizon rows; exit 1")
+         sys.exit(1)
+-    print(f"horizon rows K = {K}")
+-    rm = RTmp(D, Nt, N, prec=a.prec, horizon=K)
++    Kc = centre_of(a.a)
++    if centre_of(a.b if a.mutate != "same" else a.a) != Kc:
++        print(f"the states were solved with different centre rows; exit 1")
++        sys.exit(1)
++    print(f"horizon rows K = {K}, centre rows Kc = {Kc}")
++    rm = RTmp(D, Nt, N, prec=a.prec, horizon=K, centre=Kc)
+     # planted: z and z + 1e-20 along mu
+     zp = za.copy()
+     zp[-1] = zp[-1] + arb("1e-20")
+diff --git a/solver/rt/rt_run.py b/solver/rt/rt_run.py
+index 9e4f176f..6da5dbf3 100644
+--- a/solver/rt/rt_run.py
++++ b/solver/rt/rt_run.py
+@@ -42,6 +42,11 @@ exclude a singular branch s^lambda with Re lambda < K). The default 0 is the col
+ and records carry `horizon`. --mutate=norows runs the same command with the rows dropped (K = 0), the control that
+ must bring back the collocation's miss. --resample_mp resamples the start in xi exactly in arb (rt_mp.resample_xi_m)
+ instead of in f64, whose rounding of about 1e-17 the horizon rows amplify to a residual of about 1e-11.
++
++Issue #424 adds --centre Kc: the discretization with centre rows (rt_model.py), the Taylor coefficients at xi = 0 of
++the rows, orders 0..2 Kc - 1, in place of the collocated rows at the 2 Kc points nearest xi = 0 (Kc for (1 + P)
++Omega_1^+ / xi). The default 0 is the collocation. --mutate=nocentre runs the same command with the centre rows dropped
++(Kc = 0), the control that must bring back the collocation's miss. States and records carry `centre`.
+ """
+ import os
+ for _v in ("VECLIB_MAXIMUM_THREADS", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+@@ -125,6 +130,9 @@ def main():
+     ap.add_argument("--horizon", type=int, default=0,
+                     help="issue #163: K > 0 replaces the collocated rows of Omega_2,3,4 at the K points next to xi = -1 "
+                     "by the Taylor coefficients of orders 1..K at xi = -1 (rt_model.py); --mutate=norows drops them")
++    ap.add_argument("--centre", type=int, default=0,
++                    help="issue #424: Kc > 0 replaces the collocated rows at the 2 Kc points nearest xi = 0 by the "
++                    "Taylor coefficients of orders 0..2 Kc - 1 at xi = 0 (rt_model.py); --mutate=nocentre drops them")
+     ap.add_argument("--solver", default="f64", choices=["f64", "mp"])
+     ap.add_argument("--mp", type=int, default=0, help="bits of the arb residual (f64 solver: final solves only, 0: none;"
+                     " mp solver: every solve, default 192)")
+@@ -156,7 +164,8 @@ def main():
+     os.makedirs(a.out, exist_ok=True)
+     coef = 1.0 + 1e-3 if a.mutate == "coef" else 1.0
+     HK = 0 if a.mutate == "norows" else a.horizon          # --mutate=norows drops the horizon rows
+-    tag = a.tag + (f"_mut{a.mutate}" if a.mutate in ("coef", "norows") else "")
++    KC = 0 if a.mutate == "nocentre" else a.centre          # --mutate=nocentre drops the centre rows (issue #424)
++    tag = a.tag + (f"_mut{a.mutate}" if a.mutate in ("coef", "norows", "nocentre") else "")
+     log = open(os.path.join(a.out, f"{tag}.log"), "a")
+     rec = open(os.path.join(a.out, f"{tag}.jsonl"), "a")
+ 
+@@ -175,14 +184,14 @@ def main():
+         f = os.path.join(a.out, f"{tag}_D{D:.4f}_{rt.Nt}x{rt.N}.npz")
+         if z.dtype == object:
+             zh, zl = mps.to_dd(z)
+-            np.savez(f, z=zh, zh=zh, zl=zl, D=D, Nt=rt.Nt, N=rt.N, horizon=rt.K)
++            np.savez(f, z=zh, zh=zh, zl=zl, D=D, Nt=rt.Nt, N=rt.N, horizon=rt.K, centre=rt.Kc)
+         else:
+-            np.savez(f, z=z, D=D, Nt=rt.Nt, N=rt.N, horizon=rt.K)
++            np.savez(f, z=z, D=D, Nt=rt.Nt, N=rt.N, horizon=rt.K, centre=rt.Kc)
+ 
+     def solve_mp(rt, z, D, label):
+         """rt_mpsolve.newton_mp at D on rt's grid from z (f64 or arb). Returns (z_arb, ok, record)."""
+         t0 = time.time()
+-        rm = RTmp(D, rt.Nt, rt.N, prec=a.mp, coef_mut=coef, horizon=HK)
++        rm = RTmp(D, rt.Nt, rt.N, prec=a.mp, coef_mut=coef, horizon=HK, centre=KC)
+         zf = mps.to_f64(z) if z.dtype == object else z
+         J = rt.jacobian(zf)
+         t_jac = time.time() - t0
+@@ -208,7 +217,7 @@ def main():
+                  t_refresh=round(info["t_refresh"], 1), t_newton=round(sum(info["secs"]), 1),
+                  secs=round(time.time() - t0, 1), label=label, mutate=a.mutate, step_secs=info["secs"],
+                  t_prod=info["t_prod"], t_prec=info["t_prec"], pred_order=a.pred_order, rss_peak_gb=rss_peak_gb(),
+-                 newton_tol=a.newton_tol, horizon=rt.K)
++                 newton_tol=a.newton_tol, horizon=rt.K, centre=rt.Kc)
+         rec.write(json.dumps(r) + "\n")
+         rec.flush()
+         say(f"  {label} D {D:.6f} grid {rt.Nt}x{rt.N} L {rt.L}: {len(info['res']) - 1} Newton steps, max|F| "
+@@ -228,7 +237,7 @@ def main():
+         if a.mp and label in ("start", "end"):
+             # the residual in arb (rt_mp.py), f64 Jacobian: removes f64's rounding along the weak direction
+             from rt_mp import RTmp, newton_mixed, to_f64
+-            rm = RTmp(D, rt.Nt, rt.N, prec=a.mp, coef_mut=coef, horizon=HK)
++            rm = RTmp(D, rt.Nt, rt.N, prec=a.mp, coef_mut=coef, horizon=HK, centre=KC)
+             zm, ok, mp_hist = newton_mixed(rm, z, tol=1e-28, it_max=40, log=lambda s: None)
+             dm0, dm1 = rm.delta_m(zm)
+             d0, d1 = float(dm0.mid()), float(dm1.mid())
+@@ -267,8 +276,8 @@ def main():
+         D0 = a.D_start if a.D_start is not None else Ds
+         src = RT(Ds, Nts, Ns)
+         say(f"== {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())} UTC  start {a.start} (D {Ds}, {Nts}x{Ns}) "
+-            f"D_start {D0} grids {grids} solver {a.solver} prec {a.mp} mutate {a.mutate} horizon {HK}")
+-        rt = RT(D0, *grids[0], coef_mut=coef, horizon=HK)
++            f"D_start {D0} grids {grids} solver {a.solver} prec {a.mp} mutate {a.mutate} horizon {HK} centre {KC}")
++        rt = RT(D0, *grids[0], coef_mut=coef, horizon=HK, centre=KC)
+         z = zh if (Nts, Ns) == grids[0] else src.resample_to(zh, rt)
+         zlo = zl if (Nts, Ns) == grids[0] else src.resample_to(zl, rt)
+         if a.solver == "mp":
+@@ -285,14 +294,14 @@ def main():
+         D0 = g.D
+         say(f"== {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())} UTC  profile {a.profile} D {D0} grids {grids} "
+             f"mutate {a.mutate}  map: lam {g.lam:.15f} mu {g.mu:.15f} {g.check}")
+-        rt = RT(D0, *grids[0], coef_mut=coef, horizon=HK)
++        rt = RT(D0, *grids[0], coef_mut=coef, horizon=HK, centre=KC)
+         z, err, s = g.to_rt_phased(rt)
+         say(f"  mapped initial guess: inversion error {err:.1e}, t shift {s:.4f}, max|F(z0)| "
+             f"{np.abs(rt.residual(z)[0]).max():.2e}")
+     states = {}
+     for i, gr in enumerate(grids):
+         if i > 0:
+-            new = RT(D0, *gr, coef_mut=coef, horizon=HK)
++            new = RT(D0, *gr, coef_mut=coef, horizon=HK, centre=KC)
+             zf = mps.to_f64(z) if z.dtype == object else z
+             z = rt.resample_to(zf, new)
+             rt = new
+@@ -313,7 +322,7 @@ def main():
+ 
+     # ------------------------------------------------ continuation in D
+     cg = tuple(int(v) for v in a.cont_grid.split("x")) if a.cont_grid else grids[0]
+-    rtc = RT(D0, *cg, coef_mut=coef, horizon=HK)
++    rtc = RT(D0, *cg, coef_mut=coef, horizon=HK, centre=KC)
+     if cg in states:
+         zc = states[cg]
+     else:
+@@ -334,7 +343,7 @@ def main():
+     for Dn in Ds_:
+         off = a.extras_off_path and Dn in extras
+         zg = predict(hist, Dn, a.pred_order)
+-        rtn = RT(Dn, *cg, coef_mut=coef, horizon=HK)
++        rtn = RT(Dn, *cg, coef_mut=coef, horizon=HK, centre=KC)
+         zn, ok, r = solve(rtn, zg, Dn, "extra" if off else "cont")
+         if not ok:
+             say("  continuation step failed; stopping")
+@@ -353,7 +362,7 @@ def main():
+         for gr in grids:
+             if gr == cg:
+                 continue
+-            new = RT(D, *gr, coef_mut=coef, horizon=HK)
++            new = RT(D, *gr, coef_mut=coef, horizon=HK, centre=KC)
+             zz, ok, r = solve(new, rtc.resample_to(mps.to_f64(zc), new), D, "end")
+             save(zz, D, new)
+             if checks is None or any(abs(D - c) < 1e-9 for c in checks):
+@@ -365,7 +374,7 @@ def main():
+             if gr == cg:
+                 zz, ok, r = solve(rtc, zc, D, "end")
+             else:
+-                new = RT(D, *gr, coef_mut=coef, horizon=HK)
++                new = RT(D, *gr, coef_mut=coef, horizon=HK, centre=KC)
+                 zz, ok, r = solve(new, rtc.resample_to(zc, new), D, "end")
+                 save(zz, D, new)
+         check(r, f"D = {D}")

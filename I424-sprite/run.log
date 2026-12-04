@@ -1,0 +1,44 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+The report is drafted in `~/out424/REPORT.md`. The only thing left is the control for planted check (b) (`--mutate=forcing`). It has run about 9 minutes against 73 s for the same check without the mutation, so its Newton loop is probably running to its 10-step limit, which would itself count as the control firing. I'll fill in its result when it ends.
+
+I've written `~/out424/REPORT.md`. The treatment does not make the D 50.01 roots unique: the acceptance fails on both grids, and the control fires on both.
+
+**What I tried.** The sympy analysis found no bounded singular solution at the centre ξ = 0. Every 1/ξ term acts on an odd combination of the unknowns, so the division by ξ is exact for the polynomials the solver uses. Every possible singular behaviour there (its exponent) has a negative real part: −2, −(D − 2), and a pair of roots between −1 and −0.011 for D 30 to 60. The polynomial basis therefore already excludes them. I predicted the failure in the criteria before running anything.
+
+The treatment is `--centre Kc`. It replaces the equations at the 2Kc grid points nearest ξ = 0 by their Taylor coefficients at ξ = 0, so Kc = 1 imposes the equations at the centre itself. `--mutate=nocentre` drops it. With the default Kc = 0 the residual is bit-identical to main.
+
+**Acceptance at D 50.007491.** hp's value is line 520 of `hp/data/delta_all.csv` (from `up8`, err 2×10⁻¹⁵). The table gives Δ − hp for the two starts; every entry is a difference between computed values, not an error bar.
+
+| grid | rows | start a | start b | a − b | verdict |
+|---|---|---|---|---|---|
+| 32x121 | Kc = 1 | −2.875e-12 | −2.871e-12 | −3.9e-15 | fails |
+| 32x121 | none | −2.898e-12 | −2.898e-12 | +4.0e-16 | control fires |
+| 32x123 | Kc = 1 | −5.710e-12 | −5.702e-12 | −8.8e-15 | fails |
+| 32x123 | none | −5.733e-12 | −5.730e-12 | −2.6e-15 | control fires |
+
+- **Effect of the rows:** they move each root by only 2–3×10⁻¹⁴, and they widen the gap between the two starts, as #163's horizon rows did.
+- **Agreement with #163:** without the rows, the roots repeat #163's to 7×10⁻¹⁵ but not bit for bit, since they ran on another machine.
+- **Solve time:** each solve took 7–8 minutes and 1.8 GB, far under the 2 h cap; the pilot took 470 s.
+- **Kc = 3:** it changes nothing material (−2.84e-12 and −5.80e-12, start a only).
+
+**Planted checks** passed before the solves, for Kc = 1 and Kc = 3. The rows match sympy's Taylor coefficients to about 1e-50, and the solver recovers a planted root to about 1e-42. Each check has a control that makes it fail. The control for the solver-recovery check was missing in the first runs; I added `--mutate=forcing` at the end. It fails as it should (Newton does not converge, exit 1), and a rerun without it repeats the first run's numbers.
+
+**Discrepancies:**
+1. **Main's `rt_mpsolve.py` does not run with the multidouble package `hp/pyproject.toml` names.** The code calls `md._dd_dot`, which package 6.4.0 does not have. I added a 4-line fallback to the package's Rust `dd_dot`; the self-test passes (exit 0). Someone should confirm that is the function #145's and #163's Mac runs used.
+2. **notes/P7_scope.md §3.2, row 3 lists only two of the three 1/ξ terms.** It omits Ω₃'s term, which couples ω₁ to ω₃'s odd part. Its conclusion still stands. For the same reason, §13.1's centre exponent for ω₁, −1 − ik/μ, holds only without that coupling.
+3. **The constraint residual Ω₅ (about 3×10⁻¹²) is spread across the whole grid.** It is not concentrated at the centre, as an earlier line of my draft said; I corrected the draft.
+4. **Three early planted logs are mislabelled duplicates of the Kc = 1 run.** My shell (zsh) did not split their arguments. They are in `checks/discarded_unsplit_args/` with a note, and I reran them correctly.
+
+I did not run `check_numbers.py --selftest`: it needs hpkernel, which is not built here. No README number changed. Library versions are in the report.
+
+Everything is in `~/out424`:
+- `REPORT.md`
+- `README.md`: the criteria, written before the runs, with the results appended
+- `RT_FORMULATION_s15_draft.md`: a proposed notes §15, with a one-sentence README proposal in the report
+- `w424.diff`, plus `scripts/rt_centre.py.copy` for the new untracked file
+- the raw output: `acc/`, `checks/`, `fit/`
+
+`mdsite/` is the multidouble build and should not go into the raw repository. The code changes are uncommitted in `~/w424`.
+
+That expiry notice is a leftover and changes nothing. The watch I set on the forcing control never fired because its process check matched its own command line. The control itself had already finished (exit 1, it fails as it should), and its result is in the report.
+exit 0

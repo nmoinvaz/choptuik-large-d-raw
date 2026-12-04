@@ -1,0 +1,46 @@
+== 2026-12-03 03:27:40 UTC rt_centre.py symbolic /home/sprite/raw/I145-mac/cont/cont_32x101_D50.0075_32x101.npz --mutate=omega4 (worktree w424 at b88ef02a + uncommitted changes)
+  A. the 1/xi terms of each row (coefficient of xi^-1), in the even and odd parts:
+     E1: 0  (ok)
+     E2e: mu*(D*w + 2*o2 - 3*w)  (ok)
+     E2o: 0  (ok)
+     E3e: -mu*w*(D - 3)*(D - 2)/2  (ok)
+     E3o: 0  (ok)
+     E4e: 1001*mu*o4*(D - 2)/1000  (FAIL)
+     E4o: 0  (ok)
+  A: every 1/xi acts on an odd part, d_xi has the coefficients mu (m_j) and 2 mu xi (omega_1): FAIL
+  B. M(r) on (C_2, C_3, C_4, B), rows: even parts of Omega_{2,3,4}^+/xi at xi^(r-1), (1+P)Omega_1^+/xi at xi^r:
+     [mu*(r + 2),  0,  0,  mu*(D - 3)]
+     [0,  mu*r,  0,  -mu*(D - 3)*(D - 2)/2]
+     [0,  0,  mu*(1001*D + 1000*r - 2002)/1000,  0]
+     [0,  -4*eps2,  4*eps4,  2*(eps2 - eps3 + I*k + mu*r + mu)]
+     det M(r) = mu**3*(r + 2)*(1001*D + 1000*r - 2002)*(-D**2*eps2 + 5*D*eps2 + eps2*r - 6*eps2 - eps3*r + I*k*r + mu*r**2 + mu*r)/500
+     = mu**3*(1001*D + 1000*r - 2002)/(500*(D + r - 2)) (r + 2)(r + D - 2)(mu r^2 + (mu + i k + eps2 - eps3) r - eps2 (D - 3)(D - 2)): FAIL
+     even parts: mu rho A_j at xi^(rho - 1), exponent 0 (the free data e_j(0, t)): ok
+  C. order 0 of Omega_{2,3,4}^+ and of (1 + P) Omega_1^+ vanishes identically (exact division by xi): ok
+  C. orders 0..4: top coefficients mu (n + 1 + sigma_i [n + 1 odd]), sigma = (2, 0, D - 2), omega_1's b_(n+1) as stated, and the operator on b_(n+1) equal to 2 d_t + (2 / (n + 1)) P(n + 1) with B's quadratic: FAIL
+  D. rt_model.centre_series against C (orders 0..5, all four rows, 8 t, D = 50.007491, mu = 0.13, coef_mut 1.0): max relative difference 5.7e-03 (< 1e-12: FAIL)
+  E. Omega_5^+(t, 0) = -2 mu (omega_2^-(t, 0) - omega_3^-(t, 0)) for a parity-extended state: ok
+  D 50.007491, 32x101: mu 0.129189625721106, Delta 1.841631133202268; <eps2> = <omega_2^-(t,0)> -0.017362723379429, <eps3> -0.017362723379429 (mu - Delta/(4 pi) = -0.017362723379429), <eps2 - eps3> -2.17e-19, max_t |eps2 - eps3| 1.20e-11 (Omega_5^+(t, 0) = -2 mu (eps2 - eps3): 3.11e-12)
+  <eps2>/mu = -0.134397: negative, so the k = 0 roots are complex with Re r = -1/2
+  | k | r_1 | r_2 | max Re r |
+  |---|---|---|---|
+  | 0 | -0.5000+17.4082j | -0.5000-17.4082j | -0.5000 |
+  | 1 | -0.6085-21.7039j | -0.3915+13.9633j | -0.3915 |
+  | 2 | -0.7031-26.7932j | -0.2969+11.3121j | -0.2969 |
+  | 3 | -0.7774-32.5377j | -0.2226+9.3160j | -0.2226 |
+  | 4 | -0.8322-38.7796j | -0.1678+7.8174j | -0.1678 |
+  | 5 | -0.8717-45.3833j | -0.1283+6.6805j | -0.1283 |
+  | 6 | -0.9000-52.2467j | -0.1000+5.8033j | -0.1000 |
+  | 7 | -0.9206-59.2975j | -0.0794+5.1136j | -0.0794 |
+  | 8 | -0.9358-66.4854j | -0.0642+4.5609j | -0.0642 |
+  | 9 | -0.9472-73.7754j | -0.0528+4.1104j | -0.0528 |
+  | 10 | -0.9560-81.1429j | -0.0440+3.7373j | -0.0440 |
+  | 11 | -0.9628-88.5701j | -0.0372+3.4240j | -0.0372 |
+  | 12 | -0.9682-96.0443j | -0.0318+3.1576j | -0.0318 |
+  | 13 | -0.9725-103.5558j | -0.0275+2.9286j | -0.0275 |
+  | 14 | -0.9760-111.0976j | -0.0240+2.7298j | -0.0240 |
+  | 15 | -0.9789-118.6641j | -0.0211+2.5557j | -0.0211 |
+  | 16 (Nyquist, d_t = 0) | -0.5000+17.4082j | -0.5000-17.4082j | -0.5000 |
+  the largest Re r over the harmonics: -0.0211; o_2: -2; o_4: -(D - 2) = -48.0075
+exit 1 ['A parity forms', 'B exponents', 'C recursion', 'D code vs symbolic']
+== exit 1, wall 4 s

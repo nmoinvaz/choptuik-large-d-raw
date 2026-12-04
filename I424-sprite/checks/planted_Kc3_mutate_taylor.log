@@ -1,0 +1,10 @@
+== 2026-12-03 03:35:09 UTC rt_centre.py planted --raw ~/raw --Kc 3 --mutate=taylor
+(a) centre rows against sympy's Taylor coefficients at xi = 0 (orders 0..5, three t): arb 9.9e-04 (< 1e-30: False), f64 rows as scaled in the residual, relative to N 2.0e-05 (< 1e-12: False)
+(c) centre rows against the Taylor coefficients at xi = 0 of the collocated rows' polynomial: 1.1e-03 (< 1e-30: False)
+    newton_mp it 0: max|F| 5.635e-04 -> 1.749e-09, 6 products to 5.6e-34, step 1, max|dz| 2.0e-06, 2.04 s (products 1.5 s, precond 0.3 s)
+    newton_mp it 1: max|F| 1.749e-09 -> 5.473e-19, 8 products to 1.2e-31, step 1, max|dz| 1.1e-09, 2.75 s (products 2.1 s, precond 0.4 s)
+    newton_mp it 2: max|F| 5.473e-19 -> 3.138e-36, 8 products to 3.7e-31, step 1, max|dz| 1.6e-18, 2.85 s (products 2.2 s, precond 0.4 s)
+    newton_mp it 3: max|F| 3.138e-36 -> 1.070e-56, 9 products to 7.5e-35, step 1, max|dz| 4.6e-35, 3.38 s (products 2.6 s, precond 0.5 s)
+(b) forced system at D = 50.007491 on 32x41 with Kc = 3: max|z - z*| 5.6e-48 after 4 Newton steps (< 1e-30 within 10: True); products [6, 8, 8, 9]
+FAIL
+== exit 1, wall 40 s
