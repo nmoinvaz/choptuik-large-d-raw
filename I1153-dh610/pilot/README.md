@@ -137,6 +137,28 @@ it is not the planned run to convergence, and `replan_check.py` was not run on i
 stopped with "did not converge" (`p4b_stopped.txt`); `run_p4c.sh` replaced it. The M 384 replan ran by hand (unit `i1153p4-m384`,
 rc 0) because the chain runs the M 320 states only.
 
+## Step 3: below the closing, M 320 (2026-12-04 on)
+
+Code: `hp/i1153/pilot.py` (`--min_cut`, `--gate_calls`, `--gate_F`: 6bf4504a; `gate_check.py` passes, and fails under `--mutate=cut`
+and `--mutate=gate`), `series_at.py` (ab45d572, the start Δ0 from the M 512 series; its control recomputes the five stored M512
+predictions to 1e-12 and fails under `--mutate`), `p5_check.py`. t5's rule for the jump 3.0425 → 3.03: stop when a call cuts |F|
+by less than 2, or when |F| is not below 1e-3 after 3 calls; then step through D 3.040 and 3.035, each from the converged state
+above it, with Δ0 from the series.
+
+The jump started on the stored 1409-step plan (`pilot_D3.0300_M320`, killed 20:59:48 UTC in its first call; its log and stdout
+are in `stopped_stored_plan/`), then ran on the 841-step replan (`replan_D3.0425_M320.npz`). The start |F| is 2.0985645782013638
+on both plans, to every digit.
+
+| Run | Call | \|F\| | Cut | Line search λ | Full step dz | Δ | Call time |
+|---|---|---|---|---|---|---|
+| `p5r_D3.0300_M320`, 841 steps | start | 2.0986 | | | | 2.313268307356 (series) | |
+| | 1 | 1.9678 | 1.07 | 0.0625 | 964 | 2.31655070 | 1369 s |
+
+The rule stopped it after call 1 (reason `cut`, 21:23:55 UTC, rc 1, `i1153p5r-d3030-m320.rc`). `run_p5s.sh` then started the steps
+(unit `i1153p5s-m320`): D 3.040 (Δ0 2.405351653076, tail estimate 2.3e-10), D 3.035 (2.361133864600, 2.5e-8), D 3.030 (2.313268307356)
+from the converged state above, replanning a converged state whose own plan outgrows the plan it used. `run_p4c.sh` (the first
+chain, which would have gone on to the stored-plan jump) was stopped by hand at 20:59:48 UTC.
+
 ## Files
 
 - `pilot_D3.043150_M<M>.{json,jsonl,log}`: the result, one record per state (F, Delta, profile fields, step and timings), the log.
@@ -153,4 +175,8 @@ rc 0) because the chain runs the M 320 states only.
 - `replan_ctl_D3.0425_M320.{log,jsonl}`, `_ckpt.npz`, `control_partial.txt`, `i1153p4-ctl-m320.out`: the stopped control.
 - `run_p4_replan.sh` (stopped before its first control ended), `run_p4b.sh` (stopped by the control), `run_p4c.sh` (step 2 at M 320,
   then step 3's D 3.03 at M 320), `p4b_stopped.txt`.
+- `p5r_D3.0300_M320.{json,jsonl,log,_fail.npz}`, `i1153p5r-d3030-m320.{out,rc}`, `stopped_stored_plan/`: the jump.
+- `p5s_D<D>_M<M>.*`, `p5sr_D<D>_M<M>.*`, `i1153p5s-d<D>-m<M>*.{out,rc}`, `run_p5s.sh`, `p5s_stopped_M<M>.txt`, `p5s_done_M<M>.txt`:
+  the stepped solves, their replans after a plan that did not close, the chain and its end.
+- `probeR_D3.0300_M320.*`: the `--it_max 0` probe of the 3.03 start on the 841-step plan.
 - `probe_D3.0300_M320.*`, `probeA_D3.0425_M320.*`: `--it_max 0` probes (no Newton call) of the D 3.03 start and of a replan with A = 2.5e-3.
