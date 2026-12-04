@@ -10,7 +10,7 @@ Code under test: `wip/i1158-b7`, from origin/main 983dd23b. Python 3.14.10, nump
   `adj_storedbox` is the adjoint on the stored `box_stored.json` (the audit's unit read this one: 32 of 33 leaves equal to the new one).
 - `ctl1/`: item 1 controls. `run_ctl1.sh` runs the point check (PASS), the transpose mutation (`b7_adjoint_mutT.log`,
   `b7_adjoint_point_mutT.json`, check FAIL with relative excess 5.56, caught) and the JD mutation; `b7_checks.log` equals the stored
-  `solver/proof/b7_checks.log` to 150 columns. `b7_adjoint_mutT.log` differs from the stored one in radii only (not committed: not in the row).
+  `solver/proof/b7_checks.log` to 150 columns. `check_numbers_oldtext.log`: the new `b7_chain` check with `proof/B_chain.md` as at 983dd23b, 3 of 13 FAIL, exit 1. `b7_adjoint_mutT.log` differs from the stored one in radii only (not committed: not in the row).
 - `item2/`: `run_item2.sh`, `item2.out`; `lemma6a_M3_cert.log`/`.json` (rho_6a 4.121e-02, 324 s), `lemma6a_M3_cert_B.json` (the saved B, not committed
   to the main repository); `ctl_partial.log` (`--mutate=partial`, caught) and `ctl_coords.log` (`--mutate=coords`, exit 2, rho_6a 1.058).
 - `item3/`: why `start_cover_M3_1e-9` moved from N 94 to N 95. `A_M_box_M3_1e-9_550b8a4f.json` is the stored box (about `A_M_refine_M3_a`),
