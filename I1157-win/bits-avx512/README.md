@@ -48,8 +48,22 @@ Total 31.8 GB; 22.1 GB available and 33.1 GB commit headroom at the start, with 
 
 ## Files
 
-`go_bits.cmd` (build, ISA gate, the checks and their exit codes), `mem_watch.ps1`, `versions_prebuild.txt`; outputs `build.log`, `build.start`, `build.end`, `build.exit`, `isa.txt`, `check_*.log`, `check_*.exit`, `driver.end`, `memory_log.csv`, `versions.txt`.
+`go_bits.cmd` (build, ISA gate, the checks and their exit codes), `mem_watch.ps1`, `versions_prebuild.txt`, `ref_new_tampered.note.txt`; outputs `build.log`, `build.start`, `build.end`, `build.exit`, `isa.txt`, `check_*.log`, `check_*.exit`, `driver.end`, `memory_log.csv`, `versions.txt`. Added after the driver ended: `go_control48.ps1`, `ref_new_tampered48.note.txt`, `check_ref_control48.log`, `.exit`, `.err` (the second control, below).
 
 ## Result
 
-Pushed 2026-12-04 06:24:45 UTC. Not built yet.
+Pushed 2026-12-04 08:04:48 UTC. Built and checked. All four ordered checks passed as the criteria above say; the one extra control I added did not fire the first time, for a reason in my setup, and fires when set up correctly (below). Clock: build 06:25:00 to 07:39:26 UTC, checks to 08:02:06, second control 08:03:37.
+
+| step | result |
+|---|---|
+| build | exit 0; cargo `release` finished in 72 m 41 s, build.sh in 74 m 26 s (4 jobs, BelowNormal, beside the other project's python.exe); rustc working set peak 6191 MB, cargo + rustc 7017 MB, lowest available memory 13906 MB; the watcher never fired |
+| ISA | `hpkernel.isa()` prints `avx512` (`isa.txt`), multidouble's Python package too |
+| crates | multidouble 6.4.0, multishoot 5.3.2, multisolver 0.3.1 (`versions.txt`); checkout e423f283, `hp/` tree e5d20eb8, clean |
+| ref (T45-win `ref_new.json`, M 48, 64, 80) | exit 0, `PASS: 72 outputs bit-identical` |
+| scaled (T81 `scaled_main.json`) | exit 0, 22 of 22 bit-identical, control (scale wrong at order 7, M = 192) fires |
+| jets (anm-mac `jets_inputs.json`) | exit 0, `PASS: 28 outputs bit-identical`; the M 32 input line says DIFFERENT (numpy's resampling), M 48 and M 64 inputs the same; it does not decide |
+| jets `--mutate=kappa` | exit 1, `FAIL: 28 of 28 outputs differ` |
+| extra control, first try (`ref --Ms=48` against `ref_new_tampered.json`) | exit 0, `PASS: 24 outputs bit-identical`: did not fire. Cause: the one changed hash is in the reference's "8" entry (residual_hi of M = 8), and `ref` compares only the entries of the M it ran (`--Ms=48`), so it never looked at it. My setup was wrong (I had assumed the first hash was M 48's); it says nothing about the build. `check_ref_control.log` and `.exit` are kept as they were |
+| extra control, second (`ref --Ms=48` against `ref_new_tampered48.json`, the same change inside the "48" entry) | exit 1, `FAIL: 1 of 24 outputs differ`, naming `M = 48 residual_hi 8fe09f6cbd109d1d DIFFERS from 0fe09f6cbd109d1d`. The first run of it (08:03:16) wrote an empty `.exit` (PowerShell 5.1 returns no exit code unless the process handle is taken first, see `go_control48.ps1`) and was run again; the log is the same |
+
+Reading: the AVX-512 build of main's hp (multishoot 5.3.2) is bit-identical to the stored references on all 72 + 22 + 28 outputs, and the two checks that can fail (jets with kappa, `ref` with one changed byte) do. Nothing differs, so nothing was retried and no bar was changed. Not run here: `ref --Ms=...` at other M, the Linux and ARM builds (#1157's other lines).
