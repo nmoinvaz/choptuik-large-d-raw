@@ -1,0 +1,103 @@
+new: jets_new.npz (hpkernel /home/nathan/Source/choptuik-1169-bump-venv/lib/python3.14/site-packages/hpkernel/__init__.py)
+old: jets_old.npz (hpkernel /home/nathan/Source/choptuik-1157/.venv/lib/python3.14/site-packages/hpkernel/__init__.py)
+units: qd ulp = 2^(floor(log2|x|) - 211) per entry; u s_k = 2^-212 x max |x| of the same jet order; bar 6.223e-61 = 2^-200 s_k
+
+1. the change, new - old (exact), per differing output (qd part q of the qd jet at nout)
+  M nout  q  entries differing   max |d| qd ulps (of the entry)    max |d| / (u s_k)
+ 32    8  0                  0                                -                    -
+ 32    8  1                  0                                -                    -
+ 32    8  2                  0                                -                    -
+ 32    8  3              12316                          1.4e+10             1.01e+04
+ 32   20  0                  0                                -                    -
+ 32   20  1                  0                                -                    -
+ 32   20  2                  0                                -                    -
+ 32   20  3              32732                          1.4e+10             2.48e+04
+ 48    8  0                  0                                -                    -
+ 48    8  1               1113                         5.68e+33             6.09e+30
+ 48    8  2               1400                         7.23e+32             6.09e+30
+ 48    8  3              18068                         9.45e+11             1.19e+08
+ 48   20  0                  0                                -                    -
+ 48   20  1               1113                         5.68e+33             6.09e+30
+ 48   20  2               1400                         7.23e+32             6.09e+30
+ 48   20  3              49351                         9.45e+11             1.19e+09
+
+   largest change over the parts, and the ratio of M 48's to M 32's (t5's condition for reading M 48 by M 32)
+   nout 8: M 32 1.4e+10 qd ulps, 1.01e+04 u s_k; M 48 5.68e+33 qd ulps, 6.09e+30 u s_k; ratio M48/M32 4.07e+23 (ulps), 6.03e+26 (u s_k)
+   nout 20: M 32 1.4e+10 qd ulps, 2.48e+04 u s_k; M 48 5.68e+33 qd ulps, 6.09e+30 u s_k; ratio M48/M32 4.07e+23 (ulps), 2.46e+26 (u s_k)
+
+   M 48 nout 20 per order k: log2 s_k (the largest entry, new), log2 of the largest |new - old| / s_k, entries differing
+   k  0  log2 s_k   -99.6  change  -109.7   1813 of 2689
+   k  1  log2 s_k    -0.5  change  -187.3   2532 of 2689
+   k  2  log2 s_k    16.4  change  -193.8   2590 of 2689
+   k  3  log2 s_k    26.5  change  -187.4   2576 of 2689
+   k  4  log2 s_k    42.3  change  -192.0   2589 of 2689
+   k  5  log2 s_k    53.3  change  -185.2   2594 of 2689
+   k  6  log2 s_k    70.7  change  -189.9   2587 of 2689
+   k  7  log2 s_k    83.1  change  -193.2   2600 of 2689
+   k  8  log2 s_k    91.2  change  -181.9   2608 of 2689
+   k  9  log2 s_k   111.4  change  -195.2   2602 of 2689
+   k 10  log2 s_k   118.5  change  -188.1   2612 of 2689
+   k 11  log2 s_k   132.2  change  -187.7   2601 of 2689
+   k 12  log2 s_k   146.1  change  -194.4   2611 of 2689
+   k 13  log2 s_k   153.7  change  -187.6   2609 of 2689
+   k 14  log2 s_k   167.4  change  -191.2   2619 of 2689
+   k 15  log2 s_k   177.7  change  -191.8   2614 of 2689
+   k 16  log2 s_k   187.3  change  -189.2   2604 of 2689
+   k 17  log2 s_k   200.5  change  -192.2   2600 of 2689
+   k 18  log2 s_k   208.9  change  -185.1   2602 of 2689
+   k 19  log2 s_k   225.9  change  -192.5   2601 of 2689
+   (at k 0 the state is a converged solution, so F_0 is its small residual and s_0 is no scale for the terms)
+
+   the same ratio over the orders k >= 1 only (k 0 excluded), per order, in u s_k: max and median over k
+   nout 8: M 32 max 1.01e+04 median 3.93e+03; M 48 max 1.19e+08 median 4.65e+06; ratio M48/M32 max 1.18e+04, median 1.19e+03
+   nout 20: M 32 max 2.48e+04 median 1.95e+04; M 48 max 1.19e+09 median 4.65e+06; ratio M48/M32 max 4.79e+04, median 239
+
+2. distance from the octo-double jet of the same state (M 32 only: the octo kernel is built for M 32)
+nout jet          max |x-od| / (u s_k)   max |x-od| qd ulps  median qd ulps  entries off  verdict
+   8 qd 6.8.0                    797.9            1.101e+09           2.494        14336       OK
+   8 qd 6.4.0                 1.09e+04            1.416e+10           10.65        14336      BAD
+   8 dd 6.8.0                4.522e+36            3.496e+46        3.28e+33        14338      BAD
+   8 dd 6.4.0                4.522e+36            3.496e+46        3.28e+33        14338      BAD
+   8 entries where 6.8.0 is closer to od: 10064, 6.4.0 is closer: 2252, equal: 2028
+  20 qd 6.8.0                     1447            1.101e+09           11.91        35840       OK
+  20 qd 6.4.0                2.624e+04            1.416e+10           100.2        35840      BAD
+  20 dd 6.8.0                1.847e+37            3.496e+46       4.317e+34        35842      BAD
+  20 dd 6.4.0                1.847e+37            3.496e+46       4.317e+34        35842      BAD
+  20 entries where 6.8.0 is closer to od: 28067, 6.4.0 is closer: 4665, equal: 3128
+   per order k at nout 20 (M 32): log2 of the largest |x - od| / s_k, and s_k itself, log2
+   k  0  log2 s_k    -8.5  6.8.0  -204.7  6.4.0  -201.6  (u s_k is 2^-212)
+   k  1  log2 s_k    -0.5  6.8.0  -209.8  6.4.0  -206.1  (u s_k is 2^-212)
+   k  2  log2 s_k    -0.2  6.8.0  -206.5  6.4.0  -203.0  (u s_k is 2^-212)
+   k  3  log2 s_k     0.8  6.8.0  -203.4  6.4.0  -200.4  (u s_k is 2^-212)
+   k  4  log2 s_k     3.8  6.8.0  -203.0  6.4.0  -199.6  (u s_k is 2^-212)
+   k  5  log2 s_k     7.1  6.8.0  -203.1  6.4.0  -199.9  (u s_k is 2^-212)
+   k  6  log2 s_k     9.4  6.8.0  -202.4  6.4.0  -198.6  (u s_k is 2^-212)
+   k  7  log2 s_k    12.4  6.8.0  -203.0  6.4.0  -199.2  (u s_k is 2^-212)
+   k  8  log2 s_k    15.0  6.8.0  -202.4  6.4.0  -198.4  (u s_k is 2^-212)
+   k  9  log2 s_k    16.7  6.8.0  -201.7  6.4.0  -197.7  (u s_k is 2^-212)
+   k 10  log2 s_k    19.6  6.8.0  -202.3  6.4.0  -198.1  (u s_k is 2^-212)
+   k 11  log2 s_k    21.7  6.8.0  -201.7  6.4.0  -197.5  (u s_k is 2^-212)
+   k 12  log2 s_k    23.5  6.8.0  -201.5  6.4.0  -197.3  (u s_k is 2^-212)
+   k 13  log2 s_k    26.0  6.8.0  -201.8  6.4.0  -197.4  (u s_k is 2^-212)
+   k 14  log2 s_k    28.4  6.8.0  -201.8  6.4.0  -197.4  (u s_k is 2^-212)
+   k 15  log2 s_k    30.3  6.8.0  -201.7  6.4.0  -197.6  (u s_k is 2^-212)
+   k 16  log2 s_k    32.4  6.8.0  -202.3  6.4.0  -197.6  (u s_k is 2^-212)
+   k 17  log2 s_k    34.7  6.8.0  -202.0  6.4.0  -197.7  (u s_k is 2^-212)
+   k 18  log2 s_k    36.6  6.8.0  -201.8  6.4.0  -197.7  (u s_k is 2^-212)
+   k 19  log2 s_k    38.2  6.8.0  -201.7  6.4.0  -197.6  (u s_k is 2^-212)
+
+   the truth itself: the octo-double jets of the two builds (6.4.0 and 6.8.0 route the same products differently)
+   nout 8: max |od 6.8.0 - od 6.4.0| / s_k = 5.382e-128 = 2^-422.8 (the qd bar is 2^-200, one qd u is 2^-212)
+   nout 20: max |od 6.8.0 - od 6.4.0| / s_k = 7.982e-128 = 2^-422.2 (the qd bar is 2^-200, one qd u is 2^-212)
+
+3. controls
+   nout 8: dd jets read BAD True; qd against itself exactly 0 True
+   nout 8: the octo jet cut to four parts: worst 0.09492 u, OK (must be OK)
+   nout 8: that with entry (0, 400) moved by 2^-190 s_0: worst 4.194e+06 u, BAD (must be BAD)
+   nout 8: that with entry (0, 400) moved by 2^-212 s_0 (1 u): worst 1.036 u, OK (must be OK)
+   nout 20: dd jets read BAD True; qd against itself exactly 0 True
+   nout 20: the octo jet cut to four parts: worst 0.09492 u, OK (must be OK)
+   nout 20: that with entry (0, 400) moved by 2^-190 s_0: worst 4.194e+06 u, BAD (must be BAD)
+   nout 20: that with entry (0, 400) moved by 2^-212 s_0 (1 u): worst 1.036 u, OK (must be OK)
+
+controls fire as planned

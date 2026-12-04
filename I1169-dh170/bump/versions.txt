@@ -1,0 +1,29 @@
+## git
+HEAD d931264983cb7776590956be9be9227f7715a9ed
+base d931264983cb7776590956be9be9227f7715a9ed (merge-base d931264983cb7776590956be9be9227f7715a9ed)
+kernel files differing from f3ef2182 (the hpkernel of the 1157 venv): 0 diff lines in hp/src and hp/python
+ hp/modecount_cx/Cargo.lock | 4 ++--
+ hp/modecount_cx/Cargo.toml | 2 +-
+ requirements-dd.txt        | 4 ++++
+ 3 files changed, 7 insertions(+), 3 deletions(-)
+## hp/Cargo.lock
+name = "multidouble"
+version = "6.8.0"
+--
+name = "multishoot"
+version = "5.3.2"
+--
+name = "multisolver"
+version = "0.3.1"
+## hpkernel
+/home/nathan/Source/choptuik-1169-bump-venv/lib/python3.14/site-packages/hpkernel/__init__.py
+isa avx2 avx2
+/home/nathan/Source/choptuik-1169-bump-venv/lib/python3.14/site-packages/multidouble/__init__.py
+## crate strings in the .so
+multidouble-6.8.0
+multishoot-5.3.2
+## python multidouble
+{"subdirectory": "python", "url": "https://github.com/nmoinvaz/multidouble", "vcs_info": {"commit_id": "6462310b5ac4b4ac6e27468b0411a3dba4378297", "requested_revision": "6462310b5ac4b4ac6e27468b0411a3dba4378297", "vcs": "git"}}
+## cpu
+model name	: Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz
+avx2 fma 

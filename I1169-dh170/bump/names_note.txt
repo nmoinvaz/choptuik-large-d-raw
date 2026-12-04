@@ -1,0 +1,3 @@
+names_check.py (ast over every .py in the worktree, 66 files, 29 names from multidouble's package) on the 6.8.0 package: exit 1 with one name, `_dd_dot` in solver/rt/rt_mpsolve.py.
+Not a missing name: rt_mpsolve.py sets `mod._dd_dot = mod._md.dd_dot` itself when the package has no `_dd_dot` (the 6.8.0 package has `dd_dot` and `_md.dd_dot`, checked), and rt_mp_cost.py reads it after that import.
+The control (--extra=no_such_name_xyz) exits 1 and names that one too.
