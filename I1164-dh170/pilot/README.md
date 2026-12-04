@@ -11,7 +11,7 @@ Command, from `solver/proof`, one BLAS thread, `nice -n 10`:
 
 | folder | code | ENV | B hash (`det_ivp.py --hash`, "sec" dropped) |
 |---|---|---|---|
-| `old/` | `lemma6_jump_M.py` at b183eaf8 (scipy DOP853 over `NP.rhs`) | `OPENBLAS_CORETYPE=Haswell` | be85c96542270205 (= the stored dh370 B) |
+| `old/` | `lemma6_jump_M.py` before 51203f51 (scipy DOP853 over `NP.rhs`) | `OPENBLAS_CORETYPE=Haswell` | be85c96542270205 (= the stored dh370 B) |
 | `old/` | same | `OPENBLAS_CORETYPE=Nehalem` | 982bbf4fef3bc0d7 |
 | `old/` | same | `OPENBLAS_CORETYPE=Sandybridge` | 465bdb85f48b0903 |
 | `new/` | 51203f51 (det_ivp) | none | c25ff73cdb072f35 |
@@ -29,5 +29,6 @@ before `lemma6_jump_M.py` was edited, so it ran the unedited file.
 expected, coords rho_6a 8.711e-01 as stored), `cmpB.py` (leaf comparison of two B files), `nh.py`.
 
 Old B against old B: all 364 leaves differ between any two kernels (median relative midpoint difference 4.7e-14 to 6.7e-14).
-New B against the stored (old Haswell) B: 364 of 364 differ, median 3.7e-14, rho_6a 0.03043281016 against 0.03043539712 in the
-stored json before 5f1dc10d (its log read 3.044e-02).
+New B against the stored (old Haswell) B: 364 of 364 differ, median 3.7e-14. rho_6a: old path 0.03043281131 (Haswell),
+0.03043280485 (Nehalem), 0.03043280632 (Sandybridge); new path 0.03043281016. The stored xi0.2 json before 5f1dc10d
+(0.03043539712, 3014 s) came from older code than the stored B, so it is not a comparison for this change.
