@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""RB0 to RB3 of BAR.md B9 item 1: the kf 21 Delta of one system from two routes must agree to 1e-24.
+"""RB0 to RB3 of BAR.md B9 item 1 and B11 item 6: the kf 21 Delta of one system from two routes must agree to 1e-24.
 
-    python3 -I route_check.py [DIR] [--Ds 73,68,70]   the bars at the given D (default all three); exits 1 when one fails
+    python3 -I route_check.py [DIR] [--Ds 73,68,70,71.5]   the bars at the given D (default all four); exits 1 when one fails
     python3 -I route_check.py [DIR] --mutate=route    route 2's Delta moved by +2e-24: must exit 1
     python3 -I route_check.py --selftest              controls on synthetic records
 
 Pairs (D 68 and D 70: kf 21 straight from P against kf 21 from the kf 17 polish of P; D 73: kf 21 from the kf 17 polish of P against
 kf 21 from a kf 17 polish reached through the kf 15 polish, or through the stored state when that failed B0):
     D68  kf21_D68   rt21_D68        D70  kf21_D70   rt21_D70        D73  kf21_D73c   rt21b_D73 (else rt21s_D73)
+    D71.5  rwD71.5_k21 (kf 13 -> 17 -> 21)   rt21b_D71.5 (kf 13 -> 15 -> 17 -> 21, from the same kf 13 polish)
 RB2 applies the same check to kf 17 against kf 21 of the same D, whose Delta differ by 5.9e-20 or more: it must fail.
 Delta is the exact sum of the four parts.
 """
@@ -21,10 +22,11 @@ mp.mp.dps = 80
 HERE = os.path.dirname(os.path.abspath(__file__))
 BAR_ROUTE = mp.mpf("1e-24")
 BAR_B0 = 1e-50
-PRED = {"D68": mp.mpf("1e-26"), "D70": mp.mpf("1e-26"), "D73": mp.mpf("1e-25")}
+PRED = {"D68": mp.mpf("1e-26"), "D70": mp.mpf("1e-26"), "D73": mp.mpf("1e-25"), "D71.5": mp.mpf("1e-25")}
 PAIRS = {"D68": ("kf21_D68", ["rt21_D68"], "kf17_D68"),
          "D70": ("kf21_D70", ["rt21_D70"], "kf17_D70"),
-         "D73": ("kf21_D73c", ["rt21b_D73", "rt21s_D73"], "kf17_D73")}
+         "D73": ("kf21_D73c", ["rt21b_D73", "rt21s_D73"], "kf17_D73"),
+         "D71.5": ("rwD71.5_k21", ["rt21b_D71.5"], "rwD71.5_k17")}
 
 
 def delta(r):
@@ -96,8 +98,8 @@ if __name__ == "__main__":
     if "--selftest" in a:
         sys.exit(selftest())
     mut = next((x.partition("=")[2] for x in a if x.startswith("--mutate=")), "")
-    Ds = [68, 70, 73]
+    Ds = ["68", "70", "73", "71.5"]
     if "--Ds" in a:
-        Ds = [int(x) for x in a[a.index("--Ds") + 1].split(",")]
+        Ds = a[a.index("--Ds") + 1].split(",")
     pos = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or a[i - 1] != "--Ds")]
     sys.exit(main(pos[0] if pos else HERE, Ds, mut))
