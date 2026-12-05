@@ -1,0 +1,115 @@
+== chain HX: heights, local pair slopes d ln h / d ln eps
+   D        eps      |p|        |m|        a-1        e        
+   3.20000  0.20000  1.6100     1.3041     2.3726     3.8419   
+   3.15000  0.15000  1.7989     1.4431     3.0699     4.6133   
+   3.10000  0.10000  2.0970     1.6654     4.3563     5.9563   
+   3.07500  0.07500  2.3315     1.8419     5.5395     7.1226   
+   3.05000  0.05000  2.6955     2.1174     7.6994     9.1300   
+   3.04500  0.04500  2.7967     2.1941     8.3740     9.7317   
+   3.04250  0.04250  2.8528     2.2367     8.7623     10.0734  
+   3.03800  0.03800  2.9650     2.3219     9.5709     10.7752  
+   3.03600  0.03600  3.0205     2.3640     9.9856     11.1304  
+   3.03300  0.03300  3.1113     2.4329     10.6883    11.7251  
+   local pair slopes (negative of the exponent), at the geometric-mean eps:
+   eps 0.17321  0.3855     0.3521     0.8956     0.6361   
+   eps 0.12247  0.3782     0.3534     0.8631     0.6301   
+   eps 0.08660  0.3685     0.3501     0.8353     0.6216   
+   eps 0.06124  0.3578     0.3438     0.8120     0.6124   
+   eps 0.04743  0.3499     0.3381     0.7971     0.6058   
+   eps 0.04373  0.3474     0.3361     0.7929     0.6038   
+   eps 0.04019  0.3449     0.3341     0.7887     0.6018   
+   eps 0.03699  0.3425     0.3321     0.7847     0.5998   
+   eps 0.03447  0.3406     0.3304     0.7815     0.5982   
+   fit over eps 0.045..0.033 (D 3.045..3.033): |p| 0.3438  |m| 0.3332  a-1 0.7869  e 0.6009
+   control: reproduces result.md's laws (0.3438, 0.3332, 0.7869, 0.6009) to 5e-4: PASS
+   drift = max - min of the last three pair slopes: |p| 0.0044  |m| 0.0037  a-1 0.0072  e 0.0035
+
+== chain LX: heights, local pair slopes d ln h / d ln eps
+   D        eps      |p|        |m|        a-1        e        
+   3.20000  0.20000  1.6100     1.3041     2.3726     3.8419   
+   3.15000  0.15000  1.7989     1.4431     3.0699     4.6133   
+   3.10000  0.10000  2.0970     1.6654     4.3563     5.9563   
+   3.07500  0.07500  2.3315     1.8419     5.5395     7.1226   
+   3.05000  0.05000  2.6955     2.1174     7.6994     9.1300   
+   3.04500  0.04500  2.7967     2.1941     8.3740     9.7317   
+   3.04250  0.04250  2.8528     2.2367     8.7623     10.0734  
+   3.04000  0.04000  2.9132     2.2826     9.1921     10.4481  
+   3.03875  0.03875  2.9452     2.3069     9.4249     10.6495  
+   3.03500  0.03500  3.0497     2.3862     10.2083    11.3199  
+   3.03250  0.03250  3.1275     2.4453     10.8162    11.8326  
+   3.03100  0.03100  3.1779     2.4835     11.2211    12.1708  
+   local pair slopes (negative of the exponent), at the geometric-mean eps:
+   eps 0.17321  0.3855     0.3520     0.8956     0.6361   
+   eps 0.12247  0.3782     0.3534     0.8631     0.6301   
+   eps 0.08660  0.3685     0.3501     0.8353     0.6216   
+   eps 0.06124  0.3578     0.3438     0.8120     0.6124   
+   eps 0.04743  0.3499     0.3381     0.7971     0.6058   
+   eps 0.04373  0.3474     0.3362     0.7929     0.6038   
+   eps 0.04123  0.3457     0.3348     0.7899     0.6024   
+   eps 0.03937  0.3443     0.3337     0.7877     0.6013   
+   eps 0.03683  0.3424     0.3321     0.7845     0.5998   
+   eps 0.03373  0.3399     0.3300     0.7805     0.5978   
+   eps 0.03174  0.3383     0.3285     0.7779     0.5964   
+   fit over eps 0.045..0.033 (D 3.045..3.033): |p| 0.3427  |m| 0.3324  a-1 0.7851  e 0.6000
+   control: reproduces result.md's laws (0.3427, 0.3324, 0.7851, 0.6000) to 5e-4: PASS
+   drift = max - min of the last three pair slopes: |p| 0.0041  |m| 0.0036  a-1 0.0066  e 0.0033
+
+== chain HX comparison. exponents (Ap, Am, beta, delta) = 0.3438 0.3332 0.7869 0.6009; tol = max(0.004, drift) = 0.0044 0.0040 0.0072 0.0040
+   B1/B3 (p>=m): Ap = beta - 1/2                                  residual +0.0570 | tol(drift) 0.0116 -> outside | tol(spread) 0.0080 -> outside
+   B1/B3/B5 (m>=p): Am = beta - 1/2                               residual +0.0463 | tol(drift) 0.0112 -> outside | tol(spread) 0.0080 -> outside
+   a-equation: delta = 2 beta - 1                                 residual +0.0271 | tol(drift) 0.0184 -> outside | tol(spread) 0.0120 -> outside
+   identity e >= p^2: delta = 2 max(Ap, Am) (no balance needed)   residual -0.0868 | tol(drift) 0.0128 -> outside | tol(spread) 0.0120 -> outside
+   mutated relation (control): Ap = beta + 1/2                    residual -0.9430 | tol(drift) 0.0116 -> outside | tol(spread) 0.0080 -> outside
+
+== chain LX comparison. exponents (Ap, Am, beta, delta) = 0.3427 0.3324 0.7851 0.6000; tol = max(0.004, drift) = 0.0041 0.0040 0.0066 0.0040
+   B1/B3 (p>=m): Ap = beta - 1/2                                  residual +0.0577 | tol(drift) 0.0108 -> outside | tol(spread) 0.0080 -> outside
+   B1/B3/B5 (m>=p): Am = beta - 1/2                               residual +0.0473 | tol(drift) 0.0106 -> outside | tol(spread) 0.0080 -> outside
+   a-equation: delta = 2 beta - 1                                 residual +0.0299 | tol(drift) 0.0173 -> outside | tol(spread) 0.0120 -> outside
+   identity e >= p^2: delta = 2 max(Ap, Am) (no balance needed)   residual -0.0855 | tol(drift) 0.0123 -> outside | tol(spread) 0.0120 -> outside
+   mutated relation (control): Ap = beta + 1/2                    residual -0.9423 | tol(drift) 0.0108 -> outside | tol(spread) 0.0080 -> outside
+
+== residual trend of each relation against eps (local pair slopes; HX chain): is a relation approached or left as eps falls?
+   eps(mid)     0.1732   0.1225   0.0866   0.0612   0.0474   0.0437   0.0402   0.0370   0.0345
+   Ap - (beta - 1/2)     -0.0101  +0.0151  +0.0332  +0.0457  +0.0527  +0.0546  +0.0563  +0.0578  +0.0591   | last 3 increments +0.0017 +0.0016 +0.0012
+   Am - (beta - 1/2)     -0.0435  -0.0098  +0.0149  +0.0317  +0.0409  +0.0433  +0.0454  +0.0474  +0.0489   | last 3 increments +0.0022 +0.0019 +0.0015
+   delta - (2 beta - 1)  -0.1551  -0.0961  -0.0489  -0.0117  +0.0115  +0.0180  +0.0244  +0.0304  +0.0353   | last 3 increments +0.0064 +0.0060 +0.0048
+   delta - 2 Ap          -0.1349  -0.1263  -0.1154  -0.1032  -0.0940  -0.0911  -0.0881  -0.0853  -0.0829   | last 3 increments +0.0030 +0.0029 +0.0024
+   delta - 2 Am          -0.0680  -0.0766  -0.0787  -0.0752  -0.0704  -0.0685  -0.0664  -0.0643  -0.0625   | last 3 increments +0.0021 +0.0021 +0.0018
+
+== identity check e_max >= p_max^2 and e_max >= m_max^2 (pointwise e = p^2 + m^2 >= p^2), HX chain
+   D 3.20000  e_max 3.8419  p_max^2 2.5922  m_max^2 1.7006  e_max/p_max^2 1.4821  e_max/(p_max^2+m_max^2) 0.8950
+   D 3.15000  e_max 4.6133  p_max^2 3.2359  m_max^2 2.0825  e_max/p_max^2 1.4257  e_max/(p_max^2+m_max^2) 0.8674
+   D 3.10000  e_max 5.9563  p_max^2 4.3973  m_max^2 2.7735  e_max/p_max^2 1.3545  e_max/(p_max^2+m_max^2) 0.8306
+   D 3.07500  e_max 7.1226  p_max^2 5.4358  m_max^2 3.3925  e_max/p_max^2 1.3103  e_max/(p_max^2+m_max^2) 0.8068
+   D 3.05000  e_max 9.1300  p_max^2 7.2655  m_max^2 4.4832  e_max/p_max^2 1.2566  e_max/(p_max^2+m_max^2) 0.7771
+   D 3.04500  e_max 9.7317  p_max^2 7.8214  m_max^2 4.8142  e_max/p_max^2 1.2442  e_max/(p_max^2+m_max^2) 0.7702
+   D 3.04250  e_max 10.0734  p_max^2 8.1383  m_max^2 5.0028  e_max/p_max^2 1.2378  e_max/(p_max^2+m_max^2) 0.7666
+   D 3.03800  e_max 10.7752  p_max^2 8.7915  m_max^2 5.3913  e_max/p_max^2 1.2256  e_max/(p_max^2+m_max^2) 0.7597
+   D 3.03600  e_max 11.1304  p_max^2 9.1233  m_max^2 5.5884  e_max/p_max^2 1.2200  e_max/(p_max^2+m_max^2) 0.7566
+   D 3.03300  e_max 11.7251  p_max^2 9.6803  m_max^2 5.9191  e_max/p_max^2 1.2112  e_max/(p_max^2+m_max^2) 0.7516
+   e_max/p_max^2 ~ eps^0.0868 over eps 0.045..0.033; it falls to 1 at eps = 3.63e-03 if the power continues (an upper bound on how far the fitted laws can hold)
+
+== a-peak: g_pk = eps (a_pk^2 - 1) (equals e at the a-peak), a_pk = 1 + h(a-1); local pair slopes of ln g_pk, ln(a_pk^2 - 1), ln e_max
+   chain HX  (pairs, eps mid): 0.1732  0.1225  0.0866  0.0612  0.0474  0.0437  0.0402  0.0370  0.0345
+      g_pk exponent (-slope)      : 0.4099  0.4208  0.4287  0.4333  0.4353  0.4357  0.4359  0.4361  0.4362
+      (a_pk^2-1) exponent/2 = beta': 0.7049  0.7104  0.7143  0.7167  0.7177  0.7178  0.7180  0.7181  0.7181
+      (a_pk - 1) exponent beta    : 0.8956  0.8631  0.8353  0.8120  0.7971  0.7929  0.7887  0.7847  0.7815
+      e_max exponent delta        : 0.6361  0.6301  0.6216  0.6124  0.6058  0.6038  0.6018  0.5998  0.5982
+      e_max/g_pk                  : 1.852  1.976  2.151  2.274  2.445  2.489  2.513  2.561  2.583  2.620
+   chain LX  (pairs, eps mid): 0.1732  0.1225  0.0866  0.0612  0.0474  0.0437  0.0412  0.0394  0.0368  0.0337  0.0317
+      g_pk exponent (-slope)      : 0.4099  0.4208  0.4287  0.4333  0.4353  0.4357  0.4359  0.4360  0.4361  0.4362  0.4362
+      (a_pk^2-1) exponent/2 = beta': 0.7049  0.7104  0.7143  0.7167  0.7177  0.7178  0.7179  0.7180  0.7181  0.7181  0.7181
+      (a_pk - 1) exponent beta    : 0.8956  0.8631  0.8353  0.8120  0.7971  0.7929  0.7899  0.7877  0.7845  0.7805  0.7779
+      e_max exponent delta        : 0.6361  0.6301  0.6216  0.6124  0.6058  0.6038  0.6024  0.6013  0.5998  0.5978  0.5964
+      e_max/g_pk                  : 1.852  1.976  2.151  2.274  2.445  2.489  2.513  2.539  2.552  2.595  2.626  2.646
+
+== positions: x_pk exponent kappa at each field's own peak (local pair slope of ln x_pk, HX)
+   |p|  kappa local: 0.718  0.637  0.556  0.481  0.430  0.415  0.400  0.385  0.373
+   |p|  w_x/x_pk exponent local: 0.449  0.436  0.431  0.431  0.433  0.433  0.435  0.436  0.437
+   |m|  kappa local: 0.882  0.761  0.652  0.557  0.495  0.477  0.459  0.442  0.429
+   |m|  w_x/x_pk exponent local: 0.641  0.536  0.476  0.442  0.426  0.422  0.419  0.416  0.414
+   a-1  kappa local: 0.758  0.680  0.604  0.534  0.485  0.470  0.455  0.441  0.429
+   a-1  w_x/x_pk exponent local: 0.387  0.441  0.474  0.490  0.498  0.499  0.500  0.501  0.501
+   e    kappa local: 0.658  0.595  0.537  0.483  0.445  0.433  0.420  0.408  0.397
+   e    w_x/x_pk exponent local: 0.531  0.555  0.588  0.618  0.628  0.629  0.628  0.626  0.624
+controls: PASS

@@ -1,0 +1,108 @@
+{
+  "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1214",
+  "repository_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d",
+  "labels_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1214/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1214/comments",
+  "events_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1214/events",
+  "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1214",
+  "id": 6814680251,
+  "node_id": "I_kwDOVPE7OM8AAAABli_Euw",
+  "number": 1214,
+  "title": "Low D: which terms balance as D → 3? A dominant-balance reading of #1204",
+  "user": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 12997259213,
+      "node_id": "LA_kwDOVPE7OM8AAAADBrJvzQ",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/running",
+      "name": "running",
+      "color": "d93f0b",
+      "default": false,
+      "description": "A runner has started this task",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13024431223,
+      "node_id": "LA_kwDOVPE7OM8AAAADCFEMdw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/area:%20low%20D",
+      "name": "area: low D",
+      "color": "ededed",
+      "default": false,
+      "description": "Area of the work",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-05T17:00:52Z",
+  "updated_at": "2026-12-05T17:00:52Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "OWNER",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "**What.** Find which terms of the field equations balance as D → 3, using the scalings #1204 measured, and whether one balance fits all four exponents.\n\n**Why.** #1204 found no scaling collapse down to ε = D − 3 = 0.031. Its fields grow like |p| ∝ ε^(−0.344), |m| ∝ ε^(−0.333), a − 1 ∝ ε^(−0.787) and e ∝ ε^(−0.601) (fit spread ≤ 0.004; the exponents are still moving), with widths O(1), and e = ε(a² − 1) exactly at the a − 1 peak. Every gravity term carries the factor n − 1 = ε. t5's guess, (D − 3)|∂φ|² = O(1) (narrow pulses with |∂φ| ∝ ε^(−1/2)), is contradicted (#1204 comment 7441334401). The balance the data show would set the inner problem whose solvability fixes Δ(3) and γ(3).\n\n**Steps.**\n1. The equations hp solves (`solver/dss.py`'s header: a_x, c_x, the p and m equations; `hp/src/model.rs` for hp's form), in the variables #1204 measured.\n2. Insert p, m ∝ ε^α, a − 1 ∝ ε^β, c-related quantities ∝ ε^γ' and e ∝ ε^δ, with O(1) widths, and list every consistent dominant balance with its exponent relations (sympy). Write the list before comparing it with the measured exponents.\n3. A planted check of the method, run first: a toy system with a known balance (or the equations at a D where the scaling is known), from which the method must recover the exponents, and a mutated toy (one term's power changed) that it must reject.\n4. Compare with #1204's exponents: which balance fits all four within their drift, or none (then say which exponent is off and by how much).\n\n**Acceptance (each can fail).** The planted toy is recovered and the mutation is rejected. Verdict: \"balance … predicts α = …, β = …, δ = …, within the measured drift\", or \"no balance fits\", with numbers.\n\n**Where.** A sprite (Sonnet, desk; t5 reviews). Data: raw I1204-dh170 (e148d8adb) and #1204's comments.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1214/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1214/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

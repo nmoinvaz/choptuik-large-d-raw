@@ -1,0 +1,9 @@
+T1/T2 (k=1, kc=1)        max(a-1) ~ eps^-0.8012 (predicted -0.8000, -beta)  -ln c(0) ~ eps^-0.6092 (predicted -0.6000)
+T1 mutated (k=2, kc=2)   max(a-1) ~ eps^-1.3001 (predicted -1.3000, -beta)  -ln c(0) ~ eps^-0.6196 (predicted -0.6000)
+T2 mutated (k=1, kc=2)   max(a-1) ~ eps^-0.8012 (predicted -0.8000, -beta)  -ln c(0) ~ eps^0.3908 (predicted 0.4000)
+T1 recovered (|-slope - 0.80| <= 0.02)                                   PASS
+T1 mutated: new relation recovered (|-slope - 1.30| <= 0.02)             PASS
+T1 mutated: unmutated prediction 0.80 rejected (|-slope - 0.80| >= 0.1)  PASS
+T2 recovered (|slope(-ln c) + 0.60| <= 0.03)                             PASS
+T2 mutated: new exponent recovered (|slope - 0.40| <= 0.03)              PASS
+T2 mutated: unmutated -0.60 rejected (|slope + 0.60| > 0.5)              PASS

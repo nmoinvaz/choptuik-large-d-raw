@@ -1,0 +1,38 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+**Verdict: no balance fits #1204's four exponents.** `~/out1214/REPORT.md` has the verdicts first. `~/w1214` is untouched, and I committed, pushed and posted nothing.
+
+**Planted check: PASS.**
+- The enumerator recovers β = α₀ + k/2: 0.80 for the toy and 1.30 for the mutated toy.
+- The numerics fit −0.8012 and −1.3001, so the mutation rejects the unmutated 0.80.
+- The toy for the c-equation passes in the same way: −0.609 against −0.60 predicted, and +0.391 against +0.40 when mutated.
+
+**What the equations give (O(1) widths, as step 2 specifies).**
+- Of 60 consistent balances, 6 allow growing fields.
+- All six have the a-equation balancing a·e against ε·a·(a²−1), and none has a power-law balance for c.
+- They impose one relation only: δ = 2·max(Ap, Am) = 2β − 1. They do not fix α.
+- #1204's measured values leave residuals of +0.057 on Ap, +0.046 on Am and +0.027 on δ.
+- Those residuals are 4 to 14 times the tolerances (0.011 to 0.018) and grow as ε falls.
+- The balance list was written to `balances.txt` before any exponent was compared.
+
+**Findings beyond the four-exponent check.**
+- **e ≥ p².** Because e = p² + m², any asymptotic law needs δ ≥ 2Ap. #1204's δ = 0.601 is 0.087 below 2Ap = 0.688. These exponents therefore cannot all be asymptotic.
+- **Sonic point.** At all four peaks c/x is 1.3 to 2.6, so the pulses sit inside the sonic point. Every growing-field balance needs c ≪ x.
+- **Widths.** The relative widths w_x/x_pk are clean powers, ε^0.42 to ε^0.63, not O(1). #1204 reads them as O(1). This is a discrepancy with #1204.
+- **G/c at the p and m peaks.** The value of about 0.7 to 0.8 there follows from the peak condition, g = 1 − (n/2)(1 + m/p). It is not evidence of a balance.
+- **Different regimes at different peaks.** The a-equation is a-peak: aE ≈ εa(a²−1); other peaks: 2xa_x ≈ aE. So no single local balance ties the height exponents together.
+
+**Extension with narrowing widths (post hoc, run under the same rules).**
+- There are 1448 consistent growing-field rows, and none passes the box test.
+- The closest balance misses by a uniform distance of 0.020, five times the fit spread. It lies in the c ≪ x regime, which the data are not in.
+- In the data's regime the closest miss is 0.046.
+- My first test checked only equalities and passed 74 rows vacuously. I replaced it before drawing any conclusion. The amendment and the original log are kept.
+
+**Not done.**
+- Term sizes exist only for ε ≥ 0.045, from six straight-chart states.
+- Below D 3.045 the march needs I1153's tilted-chart reader, and no state exists below D 3.031.
+
+**Disclosures.**
+- I added a finite-difference control while coding that was not in my pre-registered list. Its 3-point version failed marginally (1.3e-3 against 1e-3), so I changed the stencil to 5-point and left the tolerance alone.
+- My first LX height fit used the wrong window. I fixed the window, not the tolerance.
+- I saved a project memory entry, `project-1214-dominant-balance.md`.
+exit 0

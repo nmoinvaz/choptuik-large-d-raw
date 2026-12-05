@@ -1,0 +1,34 @@
+{
+ "T1/T2 (k=1, kc=1)": {
+  "k": 1,
+  "kc": 1,
+  "fit_h_slope": -0.8012370404078516,
+  "fit_L_slope": -0.6091607549883444,
+  "pred_beta": 0.8,
+  "pred_L": -0.6
+ },
+ "T1 mutated (k=2, kc=2)": {
+  "k": 2,
+  "kc": 2,
+  "fit_h_slope": -1.3000886843005293,
+  "fit_L_slope": -0.6196401571628325,
+  "pred_beta": 1.3,
+  "pred_L": -0.6
+ },
+ "T2 mutated (k=1, kc=2)": {
+  "k": 1,
+  "kc": 2,
+  "fit_h_slope": -0.8012370404076863,
+  "fit_L_slope": 0.3908392450116533,
+  "pred_beta": 0.8,
+  "pred_L": 0.3999999999999999
+ },
+ "checks": {
+  "T1 recovered (|-slope - 0.80| <= 0.02)": true,
+  "T1 mutated: new relation recovered (|-slope - 1.30| <= 0.02)": true,
+  "T1 mutated: unmutated prediction 0.80 rejected (|-slope - 0.80| >= 0.1)": true,
+  "T2 recovered (|slope(-ln c) + 0.60| <= 0.03)": true,
+  "T2 mutated: new exponent recovered (|slope - 0.40| <= 0.03)": true,
+  "T2 mutated: unmutated -0.60 rejected (|slope + 0.60| > 0.5)": true
+ }
+}

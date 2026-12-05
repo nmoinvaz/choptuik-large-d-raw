@@ -1,0 +1,108 @@
+{
+  "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1204",
+  "repository_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d",
+  "labels_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1204/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1204/comments",
+  "events_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1204/events",
+  "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1204",
+  "id": 6813077524,
+  "node_id": "I_kwDOVPE7OM8AAAABlhdQFA",
+  "number": 1204,
+  "title": "Low D: narrow pulses near D = 3, a scaling collapse and an inner equation",
+  "user": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 13024431223,
+      "node_id": "LA_kwDOVPE7OM8AAAADCFEMdw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/area:%20low%20D",
+      "name": "area: low D",
+      "color": "ededed",
+      "default": false,
+      "description": "Area of the work",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13104815255,
+      "node_id": "LA_kwDOVPE7OM8AAAADDRuclw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/dh170",
+      "name": "dh170",
+      "color": "5319e7",
+      "default": false,
+      "description": "runs on dh170 (Fedora 45, i7-7700, 8 threads, 31 GB)",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 3,
+  "created_at": "2026-12-05T14:46:43Z",
+  "updated_at": "2026-12-05T16:42:35Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "OWNER",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "**What.** Test whether the solution near D = 3 is a train of narrow pulses whose shape converges after rescaling, and if so derive the pulse's equation.\n\n**Why.** notes/LOW_D.md section 6 records the spectrum flattening (decay rate β from 0.157 at D 4 to about 0.03 at 3.046) and the field's first harmonic growing like (D − 3)^(−1.09). #1195's rescaling (B = (D − 3)β) failed (#1193's E2: min B ∝ ε^1.4). A scaling collapse would give an inner problem whose solvability fixes the laws of Δ and γ asymptotically, instead of brute force at M 512.\n\n**Steps.**\n1. From stored converged states at D 3.2, 3.15, 3.1, 3.075, 3.05, 3.045 (and the tilted-chart states below D_c): locate each field's peak in (x, θ), measure its height h(D) and widths in θ and x (half-maximum and second-moment), and fit their laws in ε = D − 3.\n2. Rescale each profile by its own h and widths; report the largest difference between rescaled profiles at successive D, and whether it falls as ε falls. Control: a planted family with a known collapse, and the same with a planted drift in shape, which must be flagged.\n3. If the profiles collapse, derive the leading-order inner equations by inserting the measured scalings into the field equations (by hand, checked with sympy), and state which terms balance.\n\n**Acceptance (each can fail).** The planted collapse is found and the planted drift is flagged; on the real data: \"collapse to … at ε …, with scalings …\" or \"no collapse\", with numbers.\n\n**Where.** Steps 1–2: dh170 after its #1177 check at D 330 (about 15:00 UTC), desk on stored states. Step 3: t5 reviews.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1204/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1204/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

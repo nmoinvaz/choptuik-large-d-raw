@@ -1,0 +1,137 @@
+E1 enumeration (balance_ext.py): 1448 consistent (case, balance) rows, all with delta > 0, beta > 0, Ap > 0, Am > 0.
+314 distinct dominant sets (a-eq, c-eq, p-eq, m-eq).
+
+By a-equation and c-equation dominant sets (rows):
+   a {A1,A2}        c {C1}           202 rows
+   a {A1}           c {C1}           202 rows
+   a {A1,A2}        c {C1,C2}        186 rows
+   a {A1}           c {C1,C2}        186 rows
+   a {A1,A3}        c {C1,C2}        112 rows
+   a {A1,A3}        c {C1}           112 rows
+   a {A2,A3}        c {C1,C2}        112 rows
+   a {A2,A3}        c {C1}           112 rows
+   a {A1,A2,A3}     c {C1,C2}        112 rows
+   a {A1,A2,A3}     c {C1}           112 rows
+
+By case of x against c (rows): kap<gam 288, kap>gam 312, kap=gam,zeta=kap 300, kap=gam,zeta>kap 548
+
+Distinct sets of relations on (Ap, Am, beta, rp, ra, sg), with the number of rows and the dominant a/c sets that give it:
+   [ 74 rows] none   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [ 10 rows] -Am + Ap + 2*beta = 1   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta>kap,kap>gam
+   [  6 rows] -Am + Ap + rp = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [  8 rows] -Am + Ap + sg = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  6 rows] -Am + Ap - 2*beta = -1   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap<gam,kap>gam
+   [ 14 rows] -Am + Ap - rp = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [  4 rows] -Am + Ap - sg = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 60 rows] -Am + Ap = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [ 30 rows] Am - beta = -1/2   | a/c sets a{A2,A3} c{C1,C2}; a{A2,A3} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [ 38 rows] Am - ra/2 = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [ 30 rows] Ap - beta = -1/2   | a/c sets a{A2,A3} c{C1,C2}; a{A2,A3} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [ 36 rows] Ap - ra/2 = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [ 60 rows] beta - ra/2 = 1/2   | a/c sets a{A1,A3} c{C1,C2}; a{A1,A3} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [ 12 rows] beta - rp/2 = 1/2   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [ 16 rows] beta - sg/2 = 1/2   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 20 rows] rp - sg = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  2 rows] sg = 0   | a/c sets a{A1} c{C1} | x-vs-c cases kap=gam,zeta>kap
+   [  2 rows] -Am + Ap + 2*beta = 1; rp - sg = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap<gam
+   [  8 rows] -Am + Ap + rp = 0; beta - rp/2 = 1/2   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [  8 rows] -Am + Ap + sg = 0; beta - sg/2 = 1/2   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  4 rows] -Am + Ap + sg = 0; rp - sg = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  2 rows] -Am + Ap - 2*beta = -1; rp - sg = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap<gam
+   [  6 rows] -Am + Ap - rp = 0; beta - rp/2 = 1/2   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [  4 rows] -Am + Ap - rp = 0; beta - sg/2 = 1/2   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta>kap
+   [  2 rows] -Am + Ap - rp = 0; sg = 0   | a/c sets a{A1} c{C1} | x-vs-c cases kap=gam,zeta>kap
+   [  4 rows] -Am + Ap - sg = 0; beta - sg/2 = 1/2   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  4 rows] -Am + Ap - sg = 0; rp - sg = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 60 rows] -Am + Ap = 0; beta - ra/2 = 1/2   | a/c sets a{A1,A3} c{C1,C2}; a{A1,A3} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [ 12 rows] -Am + Ap = 0; beta - rp/2 = 1/2   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [ 16 rows] -Am + Ap = 0; beta - sg/2 = 1/2   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 16 rows] -Am + Ap = 0; rp - sg = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  4 rows] -Am + Ap = 0; rp = 0   | a/c sets a{A1} c{C1} | x-vs-c cases kap>gam
+   [  4 rows] -Am + Ap = 0; sg = 0   | a/c sets a{A1} c{C1} | x-vs-c cases kap=gam,zeta>kap
+   [ 12 rows] -ra + rp = 0; beta - ra/2 = 1/2   | a/c sets a{A1,A3} c{C1,C2}; a{A1,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [  6 rows] Am + 2*beta - ra/2 = 1; Ap - ra/2 = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap<gam,kap>gam
+   [ 60 rows] Am - beta = -1/2; Ap - beta = -1/2   | a/c sets a{A2,A3} c{C1,C2}; a{A2,A3} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [  8 rows] Am - beta = -1/2; rp - sg = 0   | a/c sets a{A2,A3} c{C1,C2}; a{A2,A3} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 14 rows] Am - ra/2 + rp = 0; Ap - ra/2 = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [  4 rows] Am - ra/2 + sg = 0; Ap - ra/2 = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 10 rows] Am - ra/2 = 0; Ap + 2*beta - ra/2 = 1   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta>kap,kap>gam
+   [  6 rows] Am - ra/2 = 0; Ap - ra/2 + rp = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [  8 rows] Am - ra/2 = 0; Ap - ra/2 + sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 60 rows] Am - ra/2 = 0; Ap - ra/2 = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [ 30 rows] Am - ra/2 = 0; beta - ra/2 = 1/2   | a/c sets a{A1,A2,A3} c{C1,C2}; a{A1,A2,A3} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [  6 rows] Am - ra/2 = 0; beta - rp/2 = 1/2   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [  8 rows] Am - ra/2 = 0; beta - sg/2 = 1/2   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 10 rows] Am - ra/2 = 0; rp - sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  6 rows] Am - rp/2 = 0; beta - rp/2 = 1/2   | a/c sets a{A2,A3} c{C1,C2}; a{A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [  8 rows] Am - sg/2 = 0; beta - sg/2 = 1/2   | a/c sets a{A2,A3} c{C1,C2}; a{A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  8 rows] Ap - beta = -1/2; rp - sg = 0   | a/c sets a{A2,A3} c{C1,C2}; a{A2,A3} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 30 rows] Ap - ra/2 = 0; beta - ra/2 = 1/2   | a/c sets a{A1,A2,A3} c{C1,C2}; a{A1,A2,A3} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [  6 rows] Ap - ra/2 = 0; beta - rp/2 = 1/2   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [  8 rows] Ap - ra/2 = 0; beta - sg/2 = 1/2   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 10 rows] Ap - ra/2 = 0; rp - sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  2 rows] Ap - ra/2 = 0; sg = 0   | a/c sets a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta>kap
+   [  6 rows] Ap - rp/2 = 0; beta - rp/2 = 1/2   | a/c sets a{A2,A3} c{C1,C2}; a{A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [  8 rows] Ap - sg/2 = 0; beta - sg/2 = 1/2   | a/c sets a{A2,A3} c{C1,C2}; a{A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 16 rows] beta - ra/2 = 1/2; rp - sg = 0   | a/c sets a{A1,A3} c{C1,C2}; a{A1,A3} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 16 rows] beta - sg/2 = 1/2; ra - sg = 0   | a/c sets a{A1,A3} c{C1,C2}; a{A1,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  8 rows] beta - sg/2 = 1/2; rp - sg = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  4 rows] beta = 1/2; sg = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta>kap
+   [  4 rows] -Am + Ap + sg = 0; beta - sg/2 = 1/2; rp - sg = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  4 rows] -Am + Ap - rp = 0; beta = 1/2; sg = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta>kap
+   [  4 rows] -Am + Ap - sg = 0; beta - sg/2 = 1/2; rp - sg = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 12 rows] -Am + Ap = 0; -ra + rp = 0; beta - ra/2 = 1/2   | a/c sets a{A1,A3} c{C1,C2}; a{A1,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [ 16 rows] -Am + Ap = 0; beta - ra/2 = 1/2; rp - sg = 0   | a/c sets a{A1,A3} c{C1,C2}; a{A1,A3} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 16 rows] -Am + Ap = 0; beta - sg/2 = 1/2; ra - sg = 0   | a/c sets a{A1,A3} c{C1,C2}; a{A1,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  8 rows] -Am + Ap = 0; beta - sg/2 = 1/2; rp - sg = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  8 rows] -Am + Ap = 0; beta = 1/2; rp = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap>gam
+   [  8 rows] -Am + Ap = 0; beta = 1/2; sg = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta>kap
+   [  4 rows] -Am + Ap = 0; rp = 0; sg = 0   | a/c sets a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  6 rows] -ra + rp = 0; Am - ra/2 = 0; beta - ra/2 = 1/2   | a/c sets a{A1,A2,A3} c{C1,C2}; a{A1,A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [  6 rows] -ra + rp = 0; Ap - ra/2 = 0; beta - ra/2 = 1/2   | a/c sets a{A1,A2,A3} c{C1,C2}; a{A1,A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [  2 rows] Am + 2*beta - ra/2 = 1; Ap - ra/2 = 0; rp - sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap<gam
+   [ 16 rows] Am - beta = -1/2; Ap - beta = -1/2; rp - sg = 0   | a/c sets a{A2,A3} c{C1,C2}; a{A2,A3} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  6 rows] Am - ra/2 + rp = 0; Ap - ra/2 = 0; beta - rp/2 = 1/2   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [  4 rows] Am - ra/2 + rp = 0; Ap - ra/2 = 0; beta - sg/2 = 1/2   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta>kap
+   [  2 rows] Am - ra/2 + rp = 0; Ap - ra/2 = 0; sg = 0   | a/c sets a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta>kap
+   [  4 rows] Am - ra/2 + sg = 0; Ap - ra/2 = 0; beta - sg/2 = 1/2   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  4 rows] Am - ra/2 + sg = 0; Ap - ra/2 = 0; rp - sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  2 rows] Am - ra/2 = 0; Ap + 2*beta - ra/2 = 1; rp - sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap<gam
+   [  8 rows] Am - ra/2 = 0; Ap - ra/2 + rp = 0; beta - rp/2 = 1/2   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [  8 rows] Am - ra/2 = 0; Ap - ra/2 + sg = 0; beta - sg/2 = 1/2   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  4 rows] Am - ra/2 = 0; Ap - ra/2 + sg = 0; rp - sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 60 rows] Am - ra/2 = 0; Ap - ra/2 = 0; beta - ra/2 = 1/2   | a/c sets a{A1,A2,A3} c{C1,C2}; a{A1,A2,A3} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap,kap>gam
+   [ 12 rows] Am - ra/2 = 0; Ap - ra/2 = 0; beta - rp/2 = 1/2   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [ 16 rows] Am - ra/2 = 0; Ap - ra/2 = 0; beta - sg/2 = 1/2   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 16 rows] Am - ra/2 = 0; Ap - ra/2 = 0; rp - sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  4 rows] Am - ra/2 = 0; Ap - ra/2 = 0; rp = 0   | a/c sets a{A1,A2} c{C1} | x-vs-c cases kap>gam
+   [  4 rows] Am - ra/2 = 0; Ap - ra/2 = 0; sg = 0   | a/c sets a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta>kap
+   [  8 rows] Am - ra/2 = 0; beta - ra/2 = 1/2; rp - sg = 0   | a/c sets a{A1,A2,A3} c{C1,C2}; a{A1,A2,A3} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  4 rows] Am - ra/2 = 0; beta - sg/2 = 1/2; rp - sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 12 rows] Am - rp/2 = 0; Ap - rp/2 = 0; beta - rp/2 = 1/2   | a/c sets a{A2,A3} c{C1,C2}; a{A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [ 16 rows] Am - sg/2 = 0; Ap - sg/2 = 0; beta - sg/2 = 1/2   | a/c sets a{A2,A3} c{C1,C2}; a{A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  8 rows] Am - sg/2 = 0; beta - sg/2 = 1/2; ra - sg = 0   | a/c sets a{A1,A2,A3} c{C1,C2}; a{A1,A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  4 rows] Am - sg/2 = 0; beta - sg/2 = 1/2; rp - sg = 0   | a/c sets a{A2,A3} c{C1,C2}; a{A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  8 rows] Ap - ra/2 = 0; beta - ra/2 = 1/2; rp - sg = 0   | a/c sets a{A1,A2,A3} c{C1,C2}; a{A1,A2,A3} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  4 rows] Ap - ra/2 = 0; beta - sg/2 = 1/2; rp - sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  4 rows] Ap - ra/2 = 0; beta = 1/2; sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta>kap
+   [  8 rows] Ap - sg/2 = 0; beta - sg/2 = 1/2; ra - sg = 0   | a/c sets a{A1,A2,A3} c{C1,C2}; a{A1,A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  4 rows] Ap - sg/2 = 0; beta - sg/2 = 1/2; rp - sg = 0   | a/c sets a{A2,A3} c{C1,C2}; a{A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  8 rows] beta - sg/2 = 1/2; ra - sg = 0; rp - sg = 0   | a/c sets a{A1,A3} c{C1,C2}; a{A1,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  8 rows] -Am + Ap = 0; beta - sg/2 = 1/2; ra - sg = 0; rp - sg = 0   | a/c sets a{A1,A3} c{C1,C2}; a{A1,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  8 rows] -Am + Ap = 0; beta = 1/2; rp = 0; sg = 0   | a/c sets a{A1} c{C1,C2}; a{A1} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 12 rows] -ra + rp = 0; Am - ra/2 = 0; Ap - ra/2 = 0; beta - ra/2 = 1/2   | a/c sets a{A1,A2,A3} c{C1,C2}; a{A1,A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap>gam
+   [  4 rows] Am - ra/2 + rp = 0; Ap - ra/2 = 0; beta = 1/2; sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta>kap
+   [  4 rows] Am - ra/2 + sg = 0; Ap - ra/2 = 0; beta - sg/2 = 1/2; rp - sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  4 rows] Am - ra/2 = 0; Ap - ra/2 + sg = 0; beta - sg/2 = 1/2; rp - sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 16 rows] Am - ra/2 = 0; Ap - ra/2 = 0; beta - ra/2 = 1/2; rp - sg = 0   | a/c sets a{A1,A2,A3} c{C1,C2}; a{A1,A2,A3} c{C1} | x-vs-c cases kap<gam,kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  8 rows] Am - ra/2 = 0; Ap - ra/2 = 0; beta - sg/2 = 1/2; rp - sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  8 rows] Am - ra/2 = 0; Ap - ra/2 = 0; beta = 1/2; rp = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap>gam
+   [  8 rows] Am - ra/2 = 0; Ap - ra/2 = 0; beta = 1/2; sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta>kap
+   [  4 rows] Am - ra/2 = 0; Ap - ra/2 = 0; rp = 0; sg = 0   | a/c sets a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [ 16 rows] Am - sg/2 = 0; Ap - sg/2 = 0; beta - sg/2 = 1/2; ra - sg = 0   | a/c sets a{A1,A2,A3} c{C1,C2}; a{A1,A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  8 rows] Am - sg/2 = 0; Ap - sg/2 = 0; beta - sg/2 = 1/2; rp - sg = 0   | a/c sets a{A2,A3} c{C1,C2}; a{A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  4 rows] Am - sg/2 = 0; beta - sg/2 = 1/2; ra - sg = 0; rp - sg = 0   | a/c sets a{A1,A2,A3} c{C1,C2}; a{A1,A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  4 rows] Ap - sg/2 = 0; beta - sg/2 = 1/2; ra - sg = 0; rp - sg = 0   | a/c sets a{A1,A2,A3} c{C1,C2}; a{A1,A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  8 rows] Am - ra/2 = 0; Ap - ra/2 = 0; beta = 1/2; rp = 0; sg = 0   | a/c sets a{A1,A2} c{C1,C2}; a{A1,A2} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
+   [  8 rows] Am - sg/2 = 0; Ap - sg/2 = 0; beta - sg/2 = 1/2; ra - sg = 0; rp - sg = 0   | a/c sets a{A1,A2,A3} c{C1,C2}; a{A1,A2,A3} c{C1} | x-vs-c cases kap=gam,zeta=kap,kap=gam,zeta>kap
