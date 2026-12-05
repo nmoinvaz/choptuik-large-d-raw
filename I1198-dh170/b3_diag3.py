@@ -7,6 +7,9 @@ accepted one (as newton_qd stops) or the last (stalled):
   - each trial: max |F|, 2-norm ratio of F, the Armijo test of ls "F", max |dz| ratio (the rule of ls "dz"), the ratio of the same correction
     with the weak Delta-free directions of the iterate removed, the Delta part of the correction.
 --weak-only: the first block only (no trials). Control: its lam sequence and F_new must reproduce the polish's record (--rec REC.jsonl).
+--path=F: accept the first lam whose trial passes ls "F" (finite, Armijo on the 2-norm of F, finite Newton step there) and follow that path, as
+newton_qd(ls="F") does; default dz. --noweak skips the weak-direction block (needed only for the spectra). --ref=ROOT.npz records, per iterate, the
+exact Delta(iterate) - Delta(ROOT), and --ref_shift=X adds X to the reference's Delta (the control that must make B3 miss).
 Run from ~/Source/choptuik-1198/hp with the venv's python (it imports hpkernel from there)."""
 import json
 import os
@@ -21,6 +24,8 @@ from hpkernel.driver import load_q, make_solver, qd_axpy, qmax, weak_subspace_q 
 out, path, kf, plant, threads = sys.argv[1], sys.argv[2], int(sys.argv[3]), float(sys.argv[4]), int(sys.argv[5])
 opt = dict(a.lstrip("-").split("=", 1) if "=" in a else (a.lstrip("-"), "1") for a in sys.argv[6:])
 steps, W, weak_only = int(opt.get("steps", 7)), int(opt.get("w", 8)), "weak-only" in opt
+PATH, NOWEAK = opt.get("path", "dz"), "noweak" in opt
+assert PATH in ("dz", "F")
 DELTA_MAX = 1e-2    # newton_qd's delta_max: a weak direction below it is Delta-free ("junk")
 z, m = load_q(path)
 z = [np.ascontiguousarray(p) for p in z]
@@ -54,6 +59,15 @@ def weak(W):
     return X[:, order], sig[order]
 
 
+def exact_delta(zz):
+    return sum(Fraction(float(p[-1])) for p in zz)
+
+
+ref_delta = None
+if "ref" in opt:
+    ref_delta = exact_delta(load_q(opt["ref"])[0]) + Fraction(float(opt.get("ref_shift", 0.0)))
+
+
 def vec(d):
     return np.asarray(d[0]) + np.asarray(d[1])
 
@@ -67,7 +81,10 @@ for it in range(steps):
     d = st[:4]
     dv = vec(d)
     nd, nf, n2 = float(np.abs(d[0]).max()), qmax(st[4:6]), n2f(st)
-    X, sig = weak(W)
+    if NOWEAK:
+        X, sig = np.zeros((L, 0)), np.zeros(0)
+    else:
+        X, sig = weak(W)
     free = np.abs(X[-1, :]) < DELTA_MAX
     c = X.T @ dv
     Pf = X[:, free] @ c[free] if free.any() else np.zeros(L)
@@ -76,7 +93,9 @@ for it in range(steps):
                proj=[float(x) for x in c], free_share_max=float(np.abs(Pf).max() / max(np.abs(dv).max(), 1e-300)),
                free_share_2=float(np.linalg.norm(Pf) / max(np.linalg.norm(dv), 1e-300)),
                free_delta_part=float(Pf[-1]), t=round(time.time() - t0))
-    print(json.dumps({k: blk[k] for k in ("it", "F", "dz", "dDelta", "piv", "free_share_max", "free_share_2", "t")}), flush=True)
+    if ref_delta is not None:
+        blk["Delta_minus_ref"] = float(exact_delta(z) - ref_delta)
+    print(json.dumps({k: blk[k] for k in ("it", "F", "dz", "dDelta", "piv", "free_share_max", "free_share_2", "t", "Delta_minus_ref") if k in blk}), flush=True)
     print("   sigma", " ".join(f"{x:.2e}" for x in sig[:W]), "| |Delta comp|", " ".join(f"{x:.1e}" for x in np.abs(X[-1, :])), flush=True)
     rec["iters"].append(blk)
     json.dump(rec, open(out, "w"), indent=1)
@@ -98,7 +117,8 @@ for it in range(steps):
                      free_part_ratio=float(np.abs(Pt).max()) / max(float(np.abs(Pf).max()), 1e-300),
                      dDelta=float(stt[0][-1] + stt[1][-1]),
                      accepted=bool(np.isfinite(stt[0]).all() and np.isfinite(stt[4]).all()
-                                   and (float(np.abs(stt[0]).max()) < nd or qmax(stt[4:6]) <= 1e-50)))
+                                   and ((t["armijo"]) if PATH == "F" else
+                                        (float(np.abs(stt[0]).max()) < nd or qmax(stt[4:6]) <= 1e-50))))
         except ValueError as e:
             t.update(exception=repr(e), accepted=False)
         blk["trials"].append(t)

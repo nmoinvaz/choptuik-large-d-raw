@@ -327,3 +327,203 @@ reaches |F| <= 1e-50 within 10 steps and |dDelta of the last step| <= 1e-24, at 
 the F path must also recover (otherwise A is a different test, not a bar). A negative control that must fail: the same F path with the reference Delta
 shifted by +1e-12 (B3 must then miss). If the F path stalls at C, the cause is the junk 2-cycle and option C is the next step. No prediction is made for
 convergence at C: I have no preview of it, both outcomes are reported as found.
+
+## 11. t5's word after report 2 (hc: C first, A's preview second as a diagnostic, chains held) and what is run, written before any of it
+
+C: a polish from a different start with the standard newton_qd (ls "dz"), no planted shift, compared with the stored polish of C
+(states_kf/k13_D67/up70_D67.7422_full.npz, from the stored input, B0: |F| 5.35e-54, 6 steps, shift13 -1.94e-17).
+
+Starts (mk_start.py: a neighbouring up70 state's z, C's meta, so the same D 67.74217 and the same layout; zeroth order in D). The stored qd kf 21 states
+at D 67.742203 are not in the raw clone or main (delta_kf21.csv has the rows only), so that start is not available. Same-layout neighbours only (nodes, kt, kc,
+ks, M equal to C's; D 67.7405 has kc 152 and is left out):
+
+| start | its D | dD to C | distance from C's root: max abs dz (unknown index 0, the leading Delta-like unknown), Delta offset, 2-norm |
+|---|---|---|---|
+| S1 up70_D67.7417 | 67.741681 | -4.9e-4 | 1.382e-6, +1.030e-6, 1.22e-5 |
+| S3 up70_D67.7485 | 67.748515 | +6.3e-3 | 1.796e-5, -1.337e-5, 1.58e-4 |
+| S2 up70_D67.7224 | 67.722443 | -1.97e-2 | 5.584e-5, +4.158e-5, 4.92e-4 |
+
+These distances are measured from the files (exact sums of the four parts), not predicted. For comparison the stored polish started 2.5e-10 away (its first dz) with
+|F| 2.9e-22; the plants' first corrections were 2.3e-10 (1e-18) and 3.1e-6 (5e-15) with |F| 8.8e-13 and 4.4e-9. The starts are displaced along the solution
+family (z moves with D at first order), not specifically along the weak directions, so they test the basin and the uniqueness of the root, not the weak
+directions one by one. They carry |F| about 1e-6 to 1e-4 (not measured before the run), above the unplanted start's 2.9e-22, so they are closer to the plants than to
+the stored polish in F.
+
+Pass bar (comparison by cmp_roots.py, exact): B0 on the start's polish (conv and |F| <= 1e-50, within it_max 10) and |Delta(start's polish) - Delta(stored polish)| <= 1e-24.
+Why 1e-24: B3's bar; two polishes both at |F| <= 1e-50 with the weakest sigma 7.6e-24 of C (Ritz, W 8) and |Delta component| <= 1e-4 of the weak
+directions agree in Delta to about 1e-50/7.6e-24 x 1e-4 = 1e-31 if the root is unique, so 1e-24 is a factor 1e7 above what uniqueness predicts and 1e9 below c13's
+1.04e-15. Readings, fixed now:
+- PASS (<= 1e-24): the root is reached from a different start by the chain's own rule; Delta at kf 13 near D 67.74 is determined to 1e-24; the planted stalls are then
+  the line search or the plant's Delta direction, not a weak determination of Delta.
+- Between 1e-24 and 1e-17: both converged and the Delta differs: reported as a measured weak determination of that size. c13 (1.04e-15; its stored-row estimate carries a
+  3.1e-17 spread over fit choices) inherits it; a gap above 1e-18 is above 1e-3 of c13 and is stated as such in the post.
+- Above 1e-17 (1% of c13), or no B0 within 10 steps, or a stall: that is the finding t5 named (Delta weakly determined, c13 inherits it); the polish's last |F|, step
+  count and refused trials are reported, and S1 is replayed with b3_diag3 only on t5's word.
+Predictions that can fail (written now): S1 converges to B0 with |gap| <= 1e-24 (the unplanted polish from a 2.5e-10 start did); S2 and S3 reach B0 but may need
+more than 10 steps (their first corrections are 1e-5 to 1e-4); I have no preview of whether the dz rule stalls here as it did at the plants, so a stall is a finding,
+not a surprise. Control that must fail: `cmp_roots.py REF REF --mutate=shift` exits 1 (done: exit 1 at +1.0e-20; REF against itself exits 0). The pipeline's ability to fail
+is also shown by the plants of section 10c.
+Runs: run_kf.sh nb13_D67.7417_D67 start_nb67.7417.npz 13, likewise 67.7485 and 67.7224, 2 threads each (6 in all), nice 10, about 2 to 10 min each.
+
+A's preview (after C, diagnostic only): b3_diag3.py gets --path={dz,F}; with F the replay accepts the first lam with Armijo (the 2-norm test of ls "F") and follows
+that path; no other change. Plants 1e-18 and 5e-15 at C and 1e-18 at D 40 (root start), up to 10 steps, --weak off. Pass bar as written in 10d: |F| <= 1e-50 within 10 steps and
+the last |dDelta| <= 1e-24; at D 40 also 1e-15, 1e-17, 5e-15 if time. Control that must fail: the same path with the reference Delta shifted by +1e-12 must miss B3.
+
+## 11a. Result of the three zeroth-order starts (S1, S3, S2; 09:55 to 10:01 UTC 5 Dec; written 10:03, before the runs of 11b)
+
+| start | max abs dz from root | first \|F\| | first Newton dz | lam | seconds | plan_steps |
+|---|---|---|---|---|---|---|
+| S1 D 67.7417 | 1.38e-6 | 1.64e17 | 1.27e16 | 0.0 (none of 9 trials accepted) | 368 | 27 |
+| S3 D 67.7485 | 1.80e-5 | 5.76e25 | 1.01e25 | 0.0 | 369 | 29 |
+| S2 D 67.7224 | 5.58e-5 | 6.76e31 | 1.72e29 | 0.0 | 341 | 29 |
+
+None converged; no state was saved (qd_window saves only a converged polish). By the bar of 11 they fail (no B0). The reading I fixed in 11 for that case ("the finding t5
+named: Delta weakly determined, c13 inherits it") does not follow and I withdraw it for these three: the starts have |F| of 1e17 to 1e32, 39 to 54 orders above the
+unplanted start's 2.9e-22 and 26 to 41 above the 5e-15 plant's 4.4e-9, and F grows roughly as dz^8 to dz^12 between them (1.4e-6 to 5.6e-5), so these are far outside
+Newton's quadratic region, where no line search can work. They say nothing about the uniqueness of the root. My 11 prediction for S2/S3 (B0 with more than 10 steps) is
+falsified: no step was accepted at the first iterate. The choice of a zeroth-order move in D was the error: 1e-6 is 5000 times the unplanted start's distance.
+
+## 11b. Closer different starts: the neighbours moved to C's D by a polynomial in D (written 10:03 UTC, before these runs; I3 first launch failed, permission denied; launched 10:05)
+
+mk_interp.py: exact rational Lagrange interpolation in D through the same-layout neighbours of 11, split into four float64 parts, C's meta. The error is of second order
+(a line) or third order (a parabola) in the D spacing. Its control: one neighbour reproduces mk_start.py's S1 (1.3820e-6, +1.0304e-6: done, same digits).
+Distances from C's root, measured from the files (exact), before the run:
+
+| start | built from | max abs dz | Delta offset | 2-norm |
+|---|---|---|---|---|
+| I1 line | 67.7417, 67.7485 (weights 0.928, 0.072) | 1.826e-9 | +9.35e-11 | 6.56e-9 |
+| I2 line, extrapolated | 67.7224, 67.7417 (weights -0.025, 1.025) | 2.091e-9 | -2.91e-10 | 7.20e-9 |
+| I3 parabola | all three (weights -0.006, 0.952, 0.054) | 1.734e-9 | -2.63e-14 | 6.51e-9 |
+
+The unplanted start (C's input) is 2.5e-10 from the root (its first dz) and polished in 6 steps. These starts are 7 to 8 times farther in dz, and 1.5e-14 to 3e-10 in Delta
+(the plants are 1e-18 to 5e-15 in Delta only). The starts are real dd states of other D, not plants: the weak directions carry whatever the neighbours' dd solutions hold
+(their own cut error is about 1e-15 in Delta). They test the root's uniqueness along the solution family, which is t5's question; the Delta offset of I3 is below c13.
+Pass bar, unchanged from 11 and for the same reason: B0 (conv, |F| <= 1e-50, within it_max 10) and |Delta(polish) - Delta(k13_D67)| <= 1e-24 (cmp_roots.py, exact;
+uniqueness predicts 1e-31; 1e-24 is 1e9 below c13 = 1.04e-15). Readings fixed now, replacing the withdrawn one:
+- B0 and gap <= 1e-24 for at least one start: Delta at kf 13 near D 67.74 is reproduced from a different dd start by the chain's own rule, to the bar. Reported with
+  how many of the three did it.
+- B0 and 1e-24 < gap <= 1e-17: a measured weak determination of that size; reported with the gap (c13 = 1.04e-15 inherits it; above 1e-18 it is above 1e-3 of c13).
+- B0 and gap > 1e-17: Delta is weakly determined at kf 13 here and c13 inherits it: the finding t5 named, supported by a converged polish, not by a stall.
+- No B0 (stall or it_max): the start's reach is too short for the dz rule at C. That says the same thing the plants said (the rule cannot polish from a weak-direction
+  offset at C) and is not a statement about Delta; I do not read it as weak determination. The last |F| and the lam sequence are reported, and the root's start-independence is
+  then not tested by C at all; the plants' F-path preview (11c) and t5's word decide what comes next.
+Prediction that can fail: I3 (parabola) converges to B0 and agrees to 1e-24. Basis: it is 1.7e-9 from the root with a Delta offset of 2.6e-14. No basis beyond that;
+the 1e-18 plant is 2.3e-10 away in its first correction and stalls, so a miss is likely at least as probable as a hit.
+Control that must fail: `cmp_roots.py REF REF --mutate=shift` exits 1 at 1e-20 (done), and the plants of 10c are the existing controls of the polish's ability to fail.
+Runs: run_kf.sh nbI3_D67, nbI1_D67, nbI2_D67 (inputs/start_I3.npz etc.), 2 threads each, nice 10; I3 first (the preview's 3 threads run now, so 5 in all),
+I1 and I2 when the preview ends.
+
+## 11c. A's preview (replays by b3_diag3.py --path=F --noweak --ref=ROOT --steps=10, one thread each; started 10:03 UTC)
+b3_diag3.py gained --path={dz,F}, --noweak (no weak-direction block: no sigma in these runs) and --ref=ROOT (records Delta(iterate) - Delta(ROOT), exact). On the F
+path the replay takes the first lam passing newton_qd's ls "F" test (finite trial, 2-norm Armijo, finite Newton step), and follows it. The criteria of 10d stand:
+recovered iff |F| <= 1e-50 within 10 steps and |Delta - Delta(ROOT)| <= 1e-24 at the end (B3's bar); the runs are the 1e-18 and 5e-15 plants at C (root start) and the
+1e-18 plant at D 40 (root start). The D 40 plants that recovered under dz (1e-15, 1e-17, 1e-21, 5e-15) are run after if time allows. Negative control: the same json
+read against a reference Delta shifted by +1e-12 must miss B3 (a post-processing check, summ_F.py). A replay is not newton_qd(ls="F"): newton_qd's F branch is the same
+test, but the replay's dz/step table is the replay's, so a convergence there is a preview, not the polish's bit-for-bit path; I run no qd_window with --ls F in this task.
+
+## 11d. Result of I3 and the next start: the neighbours' polished roots, moved to C's D (written 10:10 UTC, before these runs)
+
+I3 (the parabola through the three neighbours' dd states, 1.7e-9 from C's root): conv False, first |F| 1.642e-5, first Newton dz 2.0e-2, no trial accepted (lam 0.0 at it 0),
+229 s, plan_steps not read. Under 11b's reading that is "no B0": the reach is too short, not weak determination. I1 and I2 are in the same distance class (1.8e-9 and
+2.1e-9 against 1.7e-9) and I3 is the best of the three, so I do not run them (a deviation from 11b, stated; they stay available). The first |F| per unit of start distance is 1e4 here
+against 1e-12 at C's own input (2.9e-22 at 2.5e-10): the error of a neighbour's dd state is in directions that F sees, the input's error is not. Interpolating dd states
+carries each state's own dd error (about 1e-9 in z, not measured per state), which a polynomial in D does not remove: line, extrapolated line and parabola have the same 1.7e-9 to 2.1e-9.
+
+t5's wording was "the neighbouring up70 state's root moved to this D". The root is the polished qd kf 13 state of that neighbour, not its dd state. Next:
+1. polish each neighbour at kf 13 from its own dd state at its own D with the chain's polish (run_kf.sh, copies in inputs/ named nbroot_<D>.npz = the stored up70 state;
+   2 threads; 67.7417 and 67.7485 first, 67.7224 when the preview's threads free). Each is the case of C's own unplanted polish (input to root: 6 steps, 2.5e-10), so I expect
+   B0 for each (prediction that can fail; the neighbours' dd states are of the same run).
+2. interpolate between the polished roots to C's D (mk_interp.py: a line through 67.7417 and 67.7485, then the parabola with 67.7224) and measure the distance from C's root before
+   the polish (written then, in 11e). The prediction that can fail: the line is closer than 1e-9 to C's root in max|dz|, since the dd error is gone and what is left is the second-order
+   error of the family, 0.5 z'' (dD1)(dD2) with dD1 = 4.9e-4, dD2 = 6.3e-3; the parabola is closer than the line.
+3. polish from that start at C with the same rule and the bar of 11b: B0 and |Delta - Delta(k13_D67)| <= 1e-24. A neighbour that does not converge ends this route (a finding about
+   the neighbour, reported); its distance is then not claimed.
+Readings fixed now are those of 11b. Note on what the route proves: the start descends from other dd states through their own polishes and a polynomial in D, sharing with the
+stored root only the code (qd_window, newton_qd) and the equations; that is the independence t5 asked for: start-independence, not code-independence.
+
+## 11e. The neighbours' polished roots, and the moved starts M1 and M2 (written 10:16 UTC, before the runs of M1 and M2; M1 launched 10:16:50)
+
+Neighbour polishes at kf 13 from their own stored dd state (the chain's polish, run_kf.sh nbroot_<D>, no plant, 2 threads), not ones I planned results for:
+
+| neighbour | converged | steps | seconds | first \|F\| | first dz | note |
+|---|---|---|---|---|---|---|
+| 67.7417 | yes, \|F\| 3.55e-54 | 9 | 244 | 1.17e-21 | 1.71e-9 | lam 0.5 at it 1; state saved |
+| 67.7485 | no, stalled at \|F\| 1.53e-19 | 2 | 260 | 3.86e-21 | 2.29e-9 | it 0 took lam 1 (F rose to 1.5e-19, dz fell to 1.15e-10), then no trial accepted at it 1 |
+| 67.7224 | running (started 10:15:55) | | | | | |
+| C (stored polish) | yes, 5.35e-54 | 6 | | 2.9e-22 | 2.5e-10 | the reference |
+
+So of the unplanted polishes of up70 states at D 67.74 and its neighbours, the dz rule stalls one of three so far, at a first |F| of the same size (1e-21) and a first dz of the same size
+(1e-9) as the two that converge. That is about 7485's own start, a measured fact, not a reading about Delta; 7224's result follows.
+The first dz of each own-D dd state (1.7e-9, 2.3e-9, 2.5e-10) is as large as the distance of I3 (1.7e-9), while F is 1e-21 against I3's 1.6e-5: a dd state's offset from its own
+root lies in directions F barely sees, and interpolating dd states did not cancel the part that F sees.
+
+Moved starts (mk_move.py): z = root(7417) + (z_dd(A) - z_dd(B)) / (D_A - D_B) x (D_C - D_7417), exact. The dd states supply only the slope along the family (their offsets
+from roots, 1e-9 and F-invisible, enter at the weight t); the root supplies the point.
+
+| start | slope from | weight t | max abs dz from C's root | Delta offset | 2-norm |
+|---|---|---|---|---|---|
+| M1 | dd 7485 minus dd 7417 | 0.07155 | 1.471e-10 | +9.353e-11 | 9.56e-10 |
+| M2 | dd 7417 minus dd 7224 | 0.02542 | 3.923e-10 | -2.909e-10 | 2.95e-9 |
+
+C's own input is 2.5e-10 from C's root (max abs, first dz) and converged in 6 steps. M1 is closer than that in max norm (1.5e-10, with a Delta offset of 9.4e-11) and 2-norm of the
+same order as the plants' scale; M2 is 1.6 times farther in max norm and 3 times in 2-norm. Bar and readings: those of 11b (B0 and |Delta - Delta(k13_D67)| <= 1e-24, cmp_roots.py;
+the reading of a stall is the one of 11b: reach too short for the rule, not weak determination). Prediction that can fail: M1 converges to B0 within 10 steps and agrees to 1e-24
+(basis: it is in the range where C's own input and 7417's own state converge, 1.7e-9 and 2.5e-10; 7485's own start at 2.3e-9 did not). M2: no prediction (one of three own-D starts
+stalled; the weak directions carry another offset). M1 first (the threads are 2 + 2 + 2 of the 6), M2 when the preview's D 40 replays end.
+
+## 11f. 7224's root and the start R2 (written 10:19 UTC, before R2's run; launched 10:19:53)
+
+67.7224 converged: |F| 5.84e-53, 6 steps, 115 s, first |F| 5.96e-22, first dz 4.5e-10, state saved. The unplanted polishes at D 67.74 and its two neighbours: C, 7417, 7224 converge, 7485 stalls.
+R2: the line through the polished roots of 7224 and 7417, evaluated at C's D (weights -0.0254 and 1.0254; mk_interp.py): max abs dz from C's root 3.407e-10, Delta offset -2.909e-10, 2-norm
+2.94e-9. The same line through the dd states (I2) was 2.09e-9: with the dd offsets removed the max norm is 6 times smaller (the 2-norm is the same), so what is left is the
+curvature of the family along the extrapolation. R2 shares nothing with the stored root except the code and the equations (its two ingredients are polished roots of two
+other states). Bar and readings: those of 11b. Prediction that can fail: R2 converges to B0 and agrees to 1e-24 (the weakest basis of the three starts: 1.4 times farther than M1 in
+max norm, 3 times in 2-norm; I make it as a prediction and a miss is likely).
+
+## 11g. Results of test C and A's preview (written 10:28 UTC 5 Dec; nothing runs)
+
+### C: starts different from the stored input, polished at kf 13 at D 67.74217 (standard newton_qd, ls "dz", no plant). Bar: B0 and |Delta - Delta(k13_D67)| <= 1e-24.
+
+| start | max abs dz from C's root | first \|F\| | first Newton dz | plan_steps | result |
+|---|---|---|---|---|---|
+| stored input (the reference polish) | 2.5e-10 | 2.9e-22 | 2.5e-10 | 12 | converged, 6 steps (B0) |
+| S1 dd 7417, zeroth order | 1.38e-6 | 1.64e17 | 1.27e16 | 27 | no step accepted (lam 0.0 at it 0) |
+| S3 dd 7485, zeroth order | 1.80e-5 | 5.76e25 | 1.01e25 | 29 | same |
+| S2 dd 7224, zeroth order | 5.58e-5 | 6.76e31 | 1.72e29 | 29 | same |
+| I3 parabola through the three dd states | 1.73e-9 | 1.64e-5 | 2.0e-2 | 17 | same |
+| M1 root(7417) + dd secant slope (7485, 7417) | 1.47e-10 | 4.00e-2 | 1.02e2 | 21 | same |
+| R2 line through the roots of 7224 and 7417 | 3.41e-10 | 1.24e-1 | 2.61e2 | 21 | same |
+| (plants of 10c, from the root) 1e-18 / 5e-15 | 0 in z, Delta 1e-18 / 5e-15 | 8.8e-13 / 4.4e-9 | 2.3e-10 / 3.1e-6 | 13 | stall at 2.7e-14 / 4.3e-10 |
+
+Not run: I1, I2 (same distance class as I3). No different start reached B0, so no Delta comparison exists: the bar is not met and not failed; start-independence at C is untested.
+Predictions against the result: I3 converges (11b): falsified. M1 converges (11e): falsified. R2 converges (11f): falsified. Each neighbour polishes (11d): 7417 and 7224 yes, 7485 no.
+
+The own-D polishes of the neighbours (the standard polish from a stored dd state at its own D):
+
+| D | converged | steps | first \|F\| | first dz | shift13 = Delta(root) - Delta(stored dd state) |
+|---|---|---|---|---|---|
+| 67.7224 | yes, 5.8e-53 | 6 | 6.0e-22 | 4.5e-10 | +7.37e-17 |
+| 67.7417 | yes, 3.6e-54 | 9 | 1.2e-21 | 1.7e-9 | -1.98e-16 |
+| 67.7422 (C) | yes, 5.4e-54 | 6 | 2.9e-22 | 2.5e-10 | -1.94e-17 |
+| 67.7485 | no, stalled at 1.5e-19 | 2 | 3.9e-21 | 2.3e-9 | not available |
+
+shift13 at 67.7417 exceeds the chain's B1 (|shift13| <= 1e-16); an exact difference of two converged polishes (B0 holds for each), measured at three D, not an enclosure.
+
+What the table says. A start that reaches the quadratic region has |F| of 1e-21 or lower (the own-D dd states, whose offsets from their roots are 2.5e-10 to 2.3e-9 but lie in directions F barely sees).
+Every start made by moving a state in D has |F| of 1e-5 or more, even when it is 1.5e-10 from the root in max norm (M1, F 4.0e-2): the max-norm distance does not decide, the
+component along the directions F sees does. The planner's plan_steps rise with that (12, then 17, 21, 27, 29). That is my reading of the mechanism (an error in an F-visible direction is amplified
+by the shooting by 1e8 or more); I did not measure the directions. Not a statement about Delta: with these starts the polish cannot start.
+
+### A's preview: b3_diag3.py --path=F --noweak --ref=ROOT, one thread each, 10 steps; B3 = |F| <= 1e-50 and |Delta - Delta(ROOT)| <= 1e-24 (summ_F.py; the +1e-12 shifted reference must miss: it does, exit 1, for every D 40 run)
+
+| D | plant | recovered on the F path | last \|F\| | blocks | Delta - ref | dz path (10c / PLAN4) |
+|---|---|---|---|---|---|---|
+| 40 | 1e-18 | yes | 2.0e-58 | 4 | -9.9e-28 | stalled |
+| 40 | 1e-15 | yes | 2.7e-58 | 5 | +1.8e-27 | recovered |
+| 40 | 5e-15 | yes | 2.3e-58 | 6 | +1.8e-27 | recovered |
+| 67.74217 (C) | 1e-18 | no | 1.6e-20 after 10 blocks | 10 | wanders, +-1e-16 | stalled |
+| 67.74217 (C) | 5e-15 | no, no trial passes Armijo at block 5 | 6.8e-12 | 5 | -1.3e-10 | stalled |
+
+At C on the F path the 1e-18 plant creeps (|F| 1.5e-19, 1.2e-19, 9.2e-20 ... 2.3e-20, 1.6e-20 with dz 1e-9 to 3e-9 and Delta-ref of +-1e-16): not converged at 10 steps. So the dz rule is not the only cause
+of the stalls at C; at D 40 it is the cause of the 1e-18 stall (the F path recovers it). 1e-17 and 1e-21 at D 40 were not run. The replay is not newton_qd(ls="F") bit for bit (same acceptance test, the replay's own bookkeeping); no qd_window run with ls "F" was made.
+Under 10d's rule A is therefore not a fix for C: the diff stays proposed and unapplied.
