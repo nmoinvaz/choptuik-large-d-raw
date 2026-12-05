@@ -21,3 +21,8 @@ Written 2026-12-05 03:25 UTC, before any refit of the constants. Known at this p
 - K4: the constant a4 moved by one part in 1e6 in the solution handed to E: E must fail.
 
 **Output.** `hp/data/formula_refit.json` (the constants and every number above), `hp/formula_refit.py`, `notes/FORMULA_REFIT.md` with the README lines it would change, proposed and not edited. `solver/data/formula_coefficients.json` and the README are not touched. The gamma constants are not refitted.
+
+## Addendum, 03:20 UTC 5 Dec, before the fit ran
+
+- The time in the header ("03:25 UTC") is wrong: the file was committed at 03:15 UTC (raw `a676ac03f`).
+- E as written compares the last Gauss-Newton step's solutions. At the converged constants the step is zero, so that comparison would be vacuous. E is applied to one step from the converged constants moved by 1e-3 relative: the two steps (la.lstsq's and the normal equations') are compared component by component, and must agree to 1e-9 of the largest. K4 moves a4 by one part in 1e6 on the mpmath side only. Nothing else changed.
