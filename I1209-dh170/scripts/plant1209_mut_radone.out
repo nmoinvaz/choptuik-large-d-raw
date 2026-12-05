@@ -1,0 +1,76 @@
+  kappa 5.5 M 320: worst |m - m_true| 1.11e-16, worst |theta_min - theta0| 6.88e-12
+  kappa 5.5 M 384: worst |m - m_true| 8.33e-17, worst |theta_min - theta0| 4.48e-12
+  kappa 200 M 320: worst |m - m_true| 2.83e-15, worst |theta_min - theta0| 2.36e-10
+  kappa 200 M 384: worst |m - m_true| 1.92e-15, worst |theta_min - theta0| 1.52e-10
+ok   (1) reader precision at nu 0: |m - m_true| <= 1e-10 and |theta_min - theta0| <= 1e-6 at kappa 5.5 and 200, M 320 and 384
+plant  nu      class      primary D0 spread (12 variants; n none)      m30 spread          secondary D0 spread (9)
+P1    0       UNDECIDED  [3.02950, 3.02950] n none 4                  [0.0000, 0.0050]  [3.02950, 3.03297]
+ok   (2) P1 nu 0: true zero 3.0295 inside the fit-choice spread [3.02950, 3.02950] n none 4
+ok   (2) P1 nu 0: own-family window-4 zero 3.029500 within 2e-4 of 3.0295
+ok   (3) P1 nu 0: not CHART'S (UNDECIDED)
+P1    1e-06   UNDECIDED  [3.02950, 3.02950] n none 4                  [0.0000, 0.0050]  [3.02950, 3.03297]
+ok   (2) P1 nu 1e-06: true zero 3.0295 inside the fit-choice spread [3.02950, 3.02950] n none 4
+ok   (2) P1 nu 1e-06: own-family window-4 zero 3.029500 within 2e-4 of 3.0295
+ok   (3) P1 nu 1e-06: not CHART'S (UNDECIDED)
+P1    0.0001  UNDECIDED  [3.02950, 3.02950] n none 4                  [0.0000, 0.0050]  [3.02950, 3.03297]
+ok   (2) P1 nu 0.0001: true zero 3.0295 inside the fit-choice spread [3.02950, 3.02950] n none 4
+ok   (3) P1 nu 0.0001: not CHART'S (UNDECIDED)
+P1    0.001   UNDECIDED  [3.02949, 3.02951] n none 4                  [0.0000, 0.0050]  [3.02949, 3.03296]
+ok   (3) P1 nu 0.001: not CHART'S (UNDECIDED)
+P2    0       PHYSICAL   [3.02208, 3.02950] n none 0                  [0.0268, 0.0515]  [3.01973, 3.02950]
+ok   (2) P2 nu 0: true zero 3.0295 inside the fit-choice spread [3.02208, 3.02950] n none 0
+ok   (2) P2 nu 0: own-family window-4 zero 3.029500 within 2e-4 of 3.0295
+ok   (3) P2 nu 0: not CHART'S (PHYSICAL)
+P2    1e-06   PHYSICAL   [3.02208, 3.02950] n none 0                  [0.0268, 0.0515]  [3.01973, 3.02950]
+ok   (2) P2 nu 1e-06: true zero 3.0295 inside the fit-choice spread [3.02208, 3.02950] n none 0
+ok   (2) P2 nu 1e-06: own-family window-4 zero 3.029500 within 2e-4 of 3.0295
+ok   (3) P2 nu 1e-06: not CHART'S (PHYSICAL)
+P2    0.0001  PHYSICAL   [3.02209, 3.02950] n none 0                  [0.0268, 0.0515]  [3.01973, 3.02950]
+ok   (2) P2 nu 0.0001: true zero 3.0295 inside the fit-choice spread [3.02209, 3.02950] n none 0
+ok   (3) P2 nu 0.0001: not CHART'S (PHYSICAL)
+P2    0.001   UNDECIDED  [3.02209, 3.02953] n none 0                  [0.0261, 0.0515]  [3.01970, 3.02951]  (M-pair difference above 1e-3 and the secondary is mixed: capped)
+ok   (3) P2 nu 0.001: not CHART'S (UNDECIDED)
+P1b   0       UNDECIDED  [3.01500, 3.02681] n none 0                  [0.1265, 0.1500]  [3.01500, 3.02760]
+ok   (3) P1b nu 0: not flagged PHYSICAL (UNDECIDED)
+P1b   1e-06   UNDECIDED  [3.01500, 3.02681] n none 0                  [0.1265, 0.1500]  [3.01500, 3.02760]
+ok   (3) P1b nu 1e-06: not flagged PHYSICAL (UNDECIDED)
+P1b   0.0001  UNDECIDED  [3.01500, 3.02681] n none 0                  [0.1265, 0.1500]  [3.01496, 3.02760]
+ok   (3) P1b nu 0.0001: not flagged PHYSICAL (UNDECIDED)
+P1b   0.001   UNDECIDED  [3.01485, 3.02683] n none 0                  [0.1262, 0.1499]  [3.01331, 3.02765]
+ok   (3) P1b nu 0.001: not flagged PHYSICAL (UNDECIDED)
+P3    0       UNDECIDED  [3.00100, 3.02007] n none 0                  [0.0557, 0.0580]  [3.00100, 3.02082]
+ok   (3) P3 nu 0: not flagged PHYSICAL (UNDECIDED)
+P3    1e-06   UNDECIDED  [3.00100, 3.02007] n none 0                  [0.0557, 0.0580]  [3.00100, 3.02082]
+ok   (3) P3 nu 1e-06: not flagged PHYSICAL (UNDECIDED)
+P3    0.0001  UNDECIDED  [3.00081, 3.02007] n none 0                  [0.0557, 0.0580]  [3.00093, 3.02082]
+ok   (3) P3 nu 0.0001: not flagged PHYSICAL (UNDECIDED)
+P3    0.001   UNDECIDED  [2.99611, 3.02003] n none 0                  [0.0558, 0.0581]  [2.99109, 3.02087]
+ok   (3) P3 nu 0.001: not flagged PHYSICAL (UNDECIDED)
+P4    0       CHARTS     [2.93114, 3.01538] n none 4                  [0.0713, 0.0801]  [2.97545, 3.01914]
+ok   (3) P4 nu 0: not flagged PHYSICAL (CHARTS)
+P4    1e-06   CHARTS     [2.93114, 3.01538] n none 4                  [0.0713, 0.0801]  [2.97545, 3.01914]
+ok   (3) P4 nu 1e-06: not flagged PHYSICAL (CHARTS)
+P4    0.0001  CHARTS     [2.93131, 3.01536] n none 4                  [0.0714, 0.0801]  [2.97549, 3.01914]
+ok   (3) P4 nu 0.0001: not flagged PHYSICAL (CHARTS)
+P4    0.001   CHARTS     [2.92962, 3.01524] n none 4                  [0.0714, 0.0802]  [2.97543, 3.01922]
+ok   (3) P4 nu 0.001: not flagged PHYSICAL (CHARTS)
+layout check, tolerance 1e-12:
+ok   (4a) layout check on P1 D 3.031 kappa 5.5 M 320: max difference 0.00e+00
+ok   (4a) layout check on P1 D 3.031 kappa 5.5 M 384: max difference 0.00e+00
+ok   (4a) layout check on P1 D 3.031 kappa 200 M 320: max difference 0.00e+00
+ok   (4a) layout check on P1 D 3.031 kappa 200 M 384: max difference 0.00e+00
+  stored c0 changed by relative 1e-12: difference 3.15e-13 -> passes
+  stored c0 changed by relative 1e-11: difference 3.15e-12 -> fails
+  stored c0 changed by relative 1e-10: difference 3.15e-11 -> fails
+  stored c0 changed by relative 1e-09: difference 3.15e-10 -> fails
+ok   (4b) c0 changed by relative 1e-9 in the stored array fails the layout check (smallest failing in the table: 1e-11)
+ok   (4c) c0 read from the p1 slice fails the layout check
+FAIL (5a) synthetic series with parity oscillation: R 0.13 vs rho 0.07 within 1e-3 relative
+  R(lam 1e-3) 3.30559e-07 (window range 6.11e-08), R(lam 1e-4) 3.30559e-08 (6.11e-09), ratio 10.000000
+ok   (5b) R(c0 x 1e-3) / R(c0 x 1e-4) = 10.00000, 10 within 1%
+ok   (5c) R moves by 7.97e-10 relative under a 2.2e-16 random input change (<= 1e-6)
+  R at the plant P1 D 3.031: 0.00033056, m 0.015, R/m 0.02204
+FAIL (5d) synthetic C series (even k only): R_C nan vs rho 0.07 within 1e-3 relative
+FAIL (5e) R_C moves by nan relative under a 2.2e-16 random input change (<= 1e-6)
+  R_C at the plant P1 D 3.031: nan (window range nan)
+FAILED: 3
