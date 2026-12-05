@@ -11,7 +11,7 @@ while true; do
     grep -q "^job rc" $O/job.log 2>/dev/null && continue
     # stage, log with the first start time, limit in seconds (2 x predicted)
     if [ -s $O/kstar/run.log ]; then st=kstar; lim=1680; t0=$(head -1 $O/kstar/run.log | grep -o '([0-9:]*)' | tr -d '()')
-    elif [ -s $O/tail/rls.log ]; then st=tail; lim=10800; t0=$(grep -m1 -o 'starts [0-9:]*' $O/tail/rls.log | cut -d' ' -f2)
+    elif [ -s $O/tail/rls.log ]; then st=tail; lim=8400; t0=$(grep -m1 -o 'starts [0-9:]*' $O/tail/rls.log | cut -d' ' -f2)
     elif [ -s $O/rls13/rls.log ]; then st=rls13; lim=1440; t0=$(grep -m1 -o 'starts [0-9:]*' $O/rls13/rls.log | cut -d' ' -f2)
     elif [ -s $O/rls/rls.log ]; then st=rls; lim=1440; t0=$(grep -m1 -o 'starts [0-9:]*' $O/rls/rls.log | cut -d' ' -f2)
     else st=pre; lim=120; t0=$(grep -m1 -o '^start [0-9-]* [0-9:]*' $O/pre.log | cut -d' ' -f3); fi
