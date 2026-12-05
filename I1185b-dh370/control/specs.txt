@@ -1,0 +1,121 @@
+dinf_budget|hp|1800|hp/dinf_budget.py|
+planted_dinf_selftest|hp|1800|hp/planted_dinf.py|--selftest
+dd_parts_check|hp|1800|hp/dd_parts.py|check
+formula_cut_table|hp|1800|hp/formula_cut.py|--table
+formula_cut_fit_verify|hp|1800|hp/formula_cut_fit.py|--verify
+compare_published|hp|1800|hp/compare_published.py|
+lam_gauge_fit_planted|hp|1800|hp/lam_gauge_fit.py|planted
+lam_gauge_fit_fit|hp|1800|hp/lam_gauge_fit.py|fit
+lam_fold_fit_real|hp|1800|hp/lam_fold_fit.py|real --mutate=noscale
+track_c_real|hp|1800|hp/track_c.py|real --F=1
+track_c_fold_run|hp|1800|hp/track_c_fold.py|run
+singularity_type_planted|hp|1800|hp/singularity_type.py|planted
+chain_front_fits|hp|1800|hp/chain_front.py|fits
+ks_vs_res|hp|1800|hp/ks_vs_res.py|
+gamma_compare|hp|1800|hp/gamma_compare.py|data/gamma_dd.jsonl data/local/gamma_dd.jsonl
+final_fit_range|solver/data|1800|solver/final_fit.py|--range
+final_fit_full|solver/data|1800|solver/final_fit.py|
+formula_all_exact|solver/data|1800|solver/formula_all.py|--exact
+formula_all_planted|solver/data|1800|solver/formula_all.py|--planted
+tuned_profile|solver/eeg_profile|1800|solver/eeg_profile/tuned_profile.py|--A 2.72
+finiteD_ratios|solver/eeg_profile|1800|solver/eeg_profile/finiteD_ratios.py|
+second_zero|solver/harmony/stokes|1800|solver/harmony/stokes/second_zero.py|
+pilot_agreement|solver/inner_amp|1800|solver/inner_amp/pilot_agreement.py|
+first_order_fits|solver/inner_pert|1800|solver/inner_pert/first_order_fits.py|
+css_fit|solver/matter|1800|solver/matter/css_fit.py|
+css_table|solver/matter|1800|solver/matter/css_table.py|
+ell_fit|solver/matter|1800|solver/matter/ell_fit.py|l1_kc23r 5,6 3
+ell_table|solver/matter|1800|solver/matter/ell_table.py|
+sigdss_etac|solver/matter|1800|solver/matter/sigdss_etac.py|0.195
+homega_interp_planted|solver/proof|1800|solver/proof/homega_interp.py|planted
+sigma_ms_fit_min_selftest|matter/sigma_ms|1800|matter/sigma_ms/fit_min.py|--selftest
+raw_plot_dropoffs|hp|1800|hp/plot_dropoffs.py|@RAW@/T76
+raw_wall_model|hp|1800|hp/wall_model.py|@RAW@ --json @OUT@/raw_wall_model.result.json --svg @OUT@/raw_wall_model.svg
+raw_pole_c_orders|.|1800|hp/pole_c_orders.py|@RAW@
+raw_fold_table|hp|1800|hp/fold_table.py|@RAW@ --out=@OUT@/raw_fold_table.csv
+raw_fold_separation_planted|hp|1800|hp/fold_separation.py|planted @RAW@ --json=@OUT@/raw_fold_separation_planted.result.json
+raw_fold_cancel_coeffs|hp|1800|hp/fold_cancel.py|coeffs @RAW@ --json=@OUT@/raw_fold_cancel_coeffs.result.json
+raw_fold_plan_planted|hp|1800|hp/fold_plan.py|planted @RAW@ --json=@OUT@/raw_fold_plan_planted.result.json
+raw_lam_singularity_control|hp|1800|hp/lam_singularity.py|control @RAW@
+raw_near_amp_planted|hp|1800|hp/near_amp.py|planted @RAW@ --json=@OUT@/raw_near_amp_planted.result.json
+raw_jet_singularity_t4fit|hp|1800|hp/jet_singularity.py|planted --case T4fit --jet @RAW@/I712-dh370/repro/jet_pin3_D255.7661.npz --json @OUT@/raw_jet_t4fit.result.json
+raw_export_lowD|hp|1800|hp/export_lowD.py|--raw @RAW@
+raw_export_pinned_qd|hp|1800|hp/export_pinned_qd.py|@RAW@
+raw_export_qd|hp|1800|hp/export_qd.py|@RAW@
+raw_plot_echo|hp|1800|hp/plot_echo.py|@RAW@ -o @OUT@/raw_plot_echo.svg
+raw_compare_published_matter|.|1800|solver/matter/compare_published_matter.py|@RAW@
+raw_sigma_ms_tables|.|1800|matter/sigma_ms/tables.py|@RAW@ --csv @OUT@/raw_sigma_ms_delta_eta.csv
+raw_sigma_ms_mode_table|.|1800|matter/sigma_ms/mode_table.py|@RAW@ --folder I918-mac --Dmin 9
+raw_sigma_ms_chain_table|.|1800|matter/sigma_ms/chain_table.py|@RAW@ --folder I916-mac --eta 0.3
+raw_fold_mirror_planted|hp|1800|hp/fold_mirror.py|planted @RAW@ --json=@OUT@/raw_fold_mirror_planted.result.json
+raw_lam_fold_fit_planted|hp|1800|hp/lam_fold_fit.py|planted @RAW@ --json=@OUT@/raw_lam_fold_fit_planted.result.json
+proof_certify_M_krawczyk_M3|solver/proof|1800|solver/proof/certify_M.py|krawczyk --box=data/A_M_box_M3_1e-10.json --hier
+proof_certify_M_recheck_M3|solver/proof|1800|solver/proof/certify_M_recheck.py|data/A_M_box_M3_1e-10.json
+proof_b7_ift|solver/proof|1800|solver/proof/b7_ift.py|--json @OUT@/proof_b7_ift.result.json
+proof_b8m_lc_K4|solver/proof|1800|solver/proof/b8m_lc.py|4 73.89 --rA=2e-6 --rW=2e-6 --lip --log=@OUT@/proof_b8m_lc_K4.result.log
+proof_entire_cert_K20|solver/proof|1800|solver/proof/entire_cert.py|20 --scan ../inner_amp/scan41J1250
+proof_entire_cert_K21|solver/proof|1800|solver/proof/entire_cert.py|21 --scan ../inner_amp/scan43J1250
+proof_entire_cert_K22|solver/proof|1800|solver/proof/entire_cert.py|22 --scan ../inner_amp/scan45J1250
+proof_homega_interp_real|solver/proof|1800|solver/proof/homega_interp.py|real
+inner_amp_sigma_err_fit_K45|solver/inner_amp|1800|solver/inner_amp/sigma_err_fit.py|scan45J1250/sigF_w1.0000_K45_J1250_p1280.json --a1-from scan39J1000/sigF_w1.0000_K39_J1000_p960.json
+sigdss_diff|solver/matter|1800|solver/matter/sigdss_diff.py|
+first_order_hier_M1|solver/inner_pert|1800|solver/inner_pert/first_order_hier.py|1
+first_order_hier_M3|solver/inner_pert|1800|solver/inner_pert/first_order_hier.py|3
+planted_k22_converge|solver/inner_amp|1800|solver/inner_amp/planted_k22.py|converge --scratch @OUT@/scratch_k22_converge
+planted_k22_real|solver/inner_amp|1800|solver/inner_amp/planted_k22.py|real --scratch @OUT@/scratch_k22_real
+planted_k22_combine|solver/inner_amp|1800|solver/inner_amp/planted_k22.py|combine --scratch @OUT@/scratch_k22_combine
+planted_k22_plants|solver/inner_amp|1800|solver/inner_amp/planted_k22.py|plants --scratch @OUT@/scratch_k22_plants
+planted_k22_ring|solver/inner_amp|1800|solver/inner_amp/planted_k22.py|ring --scratch @OUT@/scratch_k22_ring
+planted_k22_calib|solver/inner_amp|1800|solver/inner_amp/planted_k22.py|calib --scratch @OUT@/scratch_k22_calib
+planted_k22_recomplete|solver/inner_amp|1800|solver/inner_amp/planted_k22.py|recomplete --scratch @OUT@/scratch_k22_recomplete
+planted_k22_project|solver/inner_amp|1800|solver/inner_amp/planted_k22.py|project --scratch @OUT@/scratch_k22_project
+planted_k22_table|solver/inner_amp|1800|solver/inner_amp/planted_k22.py|table --scratch @OUT@/scratch_k22_table
+planted_k21_converge|solver/inner_amp|1800|solver/inner_amp/planted_k21.py|converge --scratch @OUT@/scratch_k21_converge
+planted_k21_real|solver/inner_amp|1800|solver/inner_amp/planted_k21.py|real --scratch @OUT@/scratch_k21_real
+planted_k21_combine|solver/inner_amp|1800|solver/inner_amp/planted_k21.py|combine --scratch @OUT@/scratch_k21_combine
+planted_k21_plants|solver/inner_amp|1800|solver/inner_amp/planted_k21.py|plants --scratch @OUT@/scratch_k21_plants
+planted_k21_ring|solver/inner_amp|1800|solver/inner_amp/planted_k21.py|ring --scratch @OUT@/scratch_k21_ring
+planted_k21_calib|solver/inner_amp|1800|solver/inner_amp/planted_k21.py|calib --scratch @OUT@/scratch_k21_calib
+planted_k21_recomplete|solver/inner_amp|1800|solver/inner_amp/planted_k21.py|recomplete --scratch @OUT@/scratch_k21_recomplete
+planted_k21_project|solver/inner_amp|1800|solver/inner_amp/planted_k21.py|project --scratch @OUT@/scratch_k21_project
+planted_k21_table|solver/inner_amp|1800|solver/inner_amp/planted_k21.py|table --scratch @OUT@/scratch_k21_table
+planted_k20_converge|solver/inner_amp|1800|solver/inner_amp/planted_k20.py|converge --scratch @OUT@/scratch_k20_converge
+planted_k20_real|solver/inner_amp|1800|solver/inner_amp/planted_k20.py|real --scratch @OUT@/scratch_k20_real
+planted_k20_combine|solver/inner_amp|1800|solver/inner_amp/planted_k20.py|combine --scratch @OUT@/scratch_k20_combine
+planted_k20_plants|solver/inner_amp|1800|solver/inner_amp/planted_k20.py|plants --scratch @OUT@/scratch_k20_plants
+planted_k20_ring|solver/inner_amp|1800|solver/inner_amp/planted_k20.py|ring --scratch @OUT@/scratch_k20_ring
+planted_k20_calib|solver/inner_amp|1800|solver/inner_amp/planted_k20.py|calib --scratch @OUT@/scratch_k20_calib
+planted_k20_recomplete|solver/inner_amp|1800|solver/inner_amp/planted_k20.py|recomplete --scratch @OUT@/scratch_k20_recomplete
+planted_k20_project|solver/inner_amp|1800|solver/inner_amp/planted_k20.py|project --scratch @OUT@/scratch_k20_project
+planted_k20_table|solver/inner_amp|1800|solver/inner_amp/planted_k20.py|table --scratch @OUT@/scratch_k20_table
+planted_k19_converge|solver/inner_amp|1800|solver/inner_amp/planted_k19.py|converge --scratch @OUT@/scratch_k19_converge --nodes scan41J1250
+planted_k19_real|solver/inner_amp|1800|solver/inner_amp/planted_k19.py|real --scratch @OUT@/scratch_k19_real --nodes scan41J1250
+planted_k19_combine|solver/inner_amp|1800|solver/inner_amp/planted_k19.py|combine --scratch @OUT@/scratch_k19_combine --nodes scan41J1250
+planted_k19_plants|solver/inner_amp|1800|solver/inner_amp/planted_k19.py|plants --scratch @OUT@/scratch_k19_plants --nodes scan41J1250
+planted_k19_ring|solver/inner_amp|1800|solver/inner_amp/planted_k19.py|ring --scratch @OUT@/scratch_k19_ring --nodes scan41J1250
+planted_k19_calib|solver/inner_amp|1800|solver/inner_amp/planted_k19.py|calib --scratch @OUT@/scratch_k19_calib --nodes scan41J1250
+planted_k19_recomplete|solver/inner_amp|1800|solver/inner_amp/planted_k19.py|recomplete --scratch @OUT@/scratch_k19_recomplete --nodes scan41J1250
+planted_k19_project|solver/inner_amp|1800|solver/inner_amp/planted_k19.py|project --scratch @OUT@/scratch_k19_project --nodes scan41J1250
+planted_k19_table|solver/inner_amp|1800|solver/inner_amp/planted_k19.py|table --scratch @OUT@/scratch_k19_table --nodes scan41J1250
+lowD_logslope|hp|1800|hp/lowD_logslope.py|
+short_forms_selftest|hp|1800|hp/short_forms.py|--selftest
+compare_gamma_published|hp|1800|hp/compare_gamma_published.py|
+lam_gauge_show|.|1800|hp/lam_gauge.py|show hp/data/states/up_D10.0000.npz
+largeD_F_all|hp|1800|hp/largeD_F_all.py|@OUT@/largeD_F_all.csv data/states/up_D10.0000.npz
+gamma_dd_one_state|hp|1800|hp/gamma_dd.py|@OUT@/gamma_dd_one.jsonl data/states/up_D10.0000.npz --threads=1
+plot_lowD_values|hp|1800|hp/plot_lowD_values.py|-o @OUT@/lowD_values.svg
+plot_lowD_limits|hp|1800|hp/plot_lowD_limits.py|@RAW@ -o @OUT@/lowD_limits.svg
+plot_solver_limits|hp|1800|hp/plot_solver_limits.py|@RAW@ -o @OUT@/solver_limits.svg
+proof_certify_M2_krawczyk_M5|solver/proof|1800|solver/proof/certify_M2.py|krawczyk --box=data/A_M2_box_M5_1e-10.json --shrink --hier
+proof_certify_M2_fd_structure_M5|solver/proof|1800|solver/proof/certify_M2_fd.py|structure 5 --centre=data/A_M_refine_M5_d.json --fd=data/A_M2_fd_M5.json
+proof_b5_jump|solver/proof|1800|solver/proof/b5_jump.py|--json @OUT@/proof_b5_jump.result.json
+proof_b7_adjoint_box|solver/proof|1800|solver/proof/b7_adjoint.py|box --out=@OUT@/proof_b7_box.result.json
+proof_lemma6b1_cover_design|solver/proof|1800|solver/proof/lemma6b1_cover.py|design
+proof_lemma6b1_cover_M_design|solver/proof|1800|solver/proof/lemma6b1_cover_M.py|design --M=5
+raw_export_delta_all|hp|1800|hp/export_delta_all.py|@RAW@ --verify
+raw_export_dd|hp|1800|hp/export_dd.py|--raw @RAW@
+rv2_fits|hp/review|1800|hp/review/rv2_fits.py|
+kf21_rows_selftest|hp|1800|hp/kf21_rows.py|--selftest
+planted_dinf_w67_selftest|hp|1800|hp/planted_dinf_w67.py|selftest
+rv2_planted_w67|hp/review|1800|hp/review/rv2_planted.py|--window=67.767091
+formula_refit_dlo10|hp|1800|hp/formula_refit.py|--dlo=10 --out=/dev/null
