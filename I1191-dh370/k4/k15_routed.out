@@ -1,0 +1,11 @@
+real arg crossings k = 10..15: 1.0002993, 1.0001971, 1.0001089, 1.0000458, 1.0000261, 1.0000190
+real arg_15 - 1 = +1.896e-05
+  zero at 1.0: predicted arg_15 - 1 = +1.486e-05; real - predicted = +4.11e-06; back-test (real - predicted) at k = 12, 13, 14: -2.1e-05, -1.4e-05, +6.8e-06
+  zero at 0.99998: predicted arg_15 - 1 = +1.228e-05; real - predicted = +6.69e-06; back-test (real - predicted) at k = 12, 13, 14: -1.9e-05, -1.1e-05, +1.3e-05
+  zero at 0.99995: predicted arg_15 - 1 = +1.043e-05; real - predicted = +8.53e-06; back-test (real - predicted) at k = 12, 13, 14: -1.6e-05, -6.4e-06, +1.8e-05
+  log-linear trend of arg_k - 1 (zero at 1) over k = 4-14: x0.528 per order; at k = 15: 1.364e-05
+  log-linear trend of arg_k - 1 (zero at 1) over k = 4-15: x0.535 per order; at k = 15: 1.503e-05
+  Aitken on k-2..k, k = 6..15: 1.000068, 1.000662, 1.000168, 0.999762, 1.000044, 1.000135, 0.999559, 0.999886, 1.000017, 1.000015
+  arc plants (28): model through k = 13, 14 with the true w_t misses arg_15 by -5.9e-06 ... +1.9e-05
+  favoured: zero at 1 (|arg_15 - prediction|: zero at 1 4.1e-06, lower 6.7e-06); model error 2.1e-05; decisive: False
+  arg_15 under sigma_err noise (20 seeds): shift -9.0e-10 ... +1.1e-09
