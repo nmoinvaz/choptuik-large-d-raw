@@ -1,0 +1,43 @@
+
+HINDCAST D 50000 from D 10000, 20000, 32000  (bar B = 2.1e-25, theta = 0.01 B = 2.1e-27; shift in Delta units, miss in units of B)
+  n       actual |            F1:pl_all          F2:pl_last2          F3:node_all         F4:node_last       F5:ratio_chain         F6:floor_max |      central
+ 15   -7.510e-25 |           -2.562e-24           -9.906e-25           -7.660e-25           -7.643e-25           -2.562e-24               -      |   -9.906e-25
+ 17   -4.971e-26 |           -1.362e-25           -5.424e-26           -3.913e-26           -3.955e-26           -1.362e-25               -      |   -5.424e-26
+ 19   -4.108e-26 |            3.122e-27            3.122e-27            1.538e-29            1.547e-29            8.986e-28            1.029e-29 |    1.179e-28
+ 21   -8.068e-30 |            5.911e-27            5.911e-27            1.598e-29            1.607e-29            1.701e-27            1.029e-29 |    1.653e-28
+ 23   -5.149e-29 |           -2.818e-27           -2.818e-27           -2.703e-29           -2.720e-29           -8.113e-28           -1.029e-29 |   -1.486e-28
+miss / B (signed difference):
+ 15              |            8.623e+00            1.141e+00            7.130e-02            6.334e-02            8.623e+00                    - |    1.141e+00
+ 17              |            4.118e-01            2.156e-02            5.039e-02            4.839e-02            4.118e-01                    - |    2.156e-02
+ 19              |            2.105e-01            2.105e-01            1.957e-01            1.957e-01            1.999e-01            1.956e-01 |    1.962e-01
+ 21              |            2.819e-02            2.819e-02            1.145e-04            1.149e-04            8.141e-03            8.741e-05 |    8.258e-04
+ 23              |            1.318e-02            1.318e-02            1.164e-04            1.156e-04            3.618e-03            1.962e-04 |    4.622e-04
+
+V1 (central miss < 0.01 B for every n): fails at [15, 17, 19]; misses/B: h15 1.14, h17 0.0216, h19 0.196, h21 0.000826, h23 0.000462
+V2 (central stop n* = 19; every omitted m >= n* has |s| < theta 2.1e-27): FAIL, omitted failing: [19]
+V3 F1       pl_all: n* = None, omitted all below theta: True, failing []
+V3 F2     pl_last2: n* = None, omitted all below theta: True, failing []
+V3 F3     node_all: n* = 19, omitted all below theta: False, failing [19]
+V3 F4    node_last: n* = 19, omitted all below theta: False, failing [19]
+V3 F5  ratio_chain: n* = 19, omitted all below theta: False, failing [19]
+V3 F6    floor_max: n* = 19, omitted all below theta: False, failing [19]
+V3 count: 0 of 6 choices stop somewhere and omit nothing above theta
+
+VERDICT: NOT SAFE  (bar 2.1e-25)
+
+SUPPORTING HINDCAST D 32000 from D 10000, 20000 (h15, h17 only; not in the verdict)  (bar B = 2.1e-25, theta = 0.01 B = 2.1e-27; shift in Delta units, miss in units of B)
+  n       actual |            F1:pl_all          F2:pl_last2          F3:node_all         F4:node_last       F5:ratio_chain         F6:floor_max |      central
+ 15   -5.464e-25 |           -1.720e-24           -1.720e-24           -5.518e-25           -5.517e-25           -1.720e-24               -      |   -1.720e-24
+ 17   -2.827e-26 |           -8.587e-26           -8.587e-26           -2.690e-26           -2.690e-26           -8.587e-26               -      |   -8.587e-26
+ 19       -      |            1.466e-28            1.466e-28            1.100e-29            1.106e-29            1.466e-28            1.029e-29 |    4.027e-29
+ 21       -      |            2.072e-28            2.072e-28            1.142e-29            1.149e-29            2.072e-28            1.029e-29 |    4.878e-29
+ 23       -      |           -1.831e-28           -1.831e-28           -1.933e-29           -1.944e-29           -1.831e-28           -1.029e-29 |   -5.967e-29
+miss / B (signed difference):
+ 15              |            5.588e+00            5.588e+00            2.591e-02            2.565e-02            5.588e+00                    - |    5.588e+00
+ 17              |            2.743e-01            2.743e-01            6.535e-03            6.525e-03            2.743e-01                    - |    2.743e-01
+
+Sensitivity of the verdict to the bar:
+  B = 2.1e-25: NOT SAFE, V1 fails [15, 17, 19], central n* 19, V2 omitted failing [19]
+  B = 2.198e-25: NOT SAFE, V1 fails [15, 17, 19], central n* 19, V2 omitted failing [19]
+  B = 4.5e-25: NOT SAFE, V1 fails [15, 17, 19], central n* 19, V2 omitted failing [19]
+  B = 4.37e-26: NOT SAFE, V1 fails [15, 17, 19], central n* 19, V2 omitted failing [19]

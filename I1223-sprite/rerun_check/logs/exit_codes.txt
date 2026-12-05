@@ -1,0 +1,14 @@
+shifts 0
+check_reader 1 (1 expected: one stale CSV row)
+shifts --mutate=carried 0
+check_reader on the carried mutation 1 (1 expected: the control fires)
+planted 0 (0 expected)
+planted --mutate=sign 0 (1 expected, except sign: 0, the control does not fire)
+planted --mutate=sign_last 1 (1 expected, except sign: 0, the control does not fire)
+planted --mutate=sign_p2 1 (1 expected, except sign: 0, the control does not fire)
+planted --mutate=wrong 1 (1 expected, except sign: 0, the control does not fire)
+hindcast 0
+hindcast --mutate=drop_last 0 (0 expected)
+predict 0
+extras 0
+margin 0

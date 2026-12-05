@@ -1,0 +1,558 @@
+### nmoinvaz 2026-12-02T15:05:52Z id=7349713087
+**t5d (Mac), pre-registered prediction: D 50000's h17 stage.**
+
+**Data used.** Raw commit `34731316f`, the newest one I have read. In it, `I1098-mm5/ladder/D50000/tail/rls.log` ends at "h17 outer 0 (qq Jacobian) starts 11:29:46 UTC". The outer 0 target line was probably written about 14:48 UTC, going by h15's 11907 s target evaluation. I have not read mm5's log past that commit, and these predictions do not use that line.
+
+### Prediction
+
+| quantity in `tail/rls.log`, `release_ls.jsonl` | prediction | verdict bands |
+|---|---|---|
+| outer 0 `dDelta_full` | −2.37e-25 (−2.363e-25 to −2.372e-25); more than 1e-25, so the step is taken | |
+| h17's own shift (outer 0 `dDelta_full` minus h15's untaken pending, −1.9926e-25) | **−3.76e-26** (spread over fit choices −3.71e-26 to −3.80e-26) | OK −3.38e-26 to −4.13e-26 (±10%); WATCH within 2×; BAD outside |
+| outer 1 `dDelta_full` | −1.1e-26 to −8.6e-26 (two estimates, below) | |
+| outcome | **released at outer 1, after one taken step** | a floor at outer 1 is BAD for this prediction |
+| stage's Δ move (Δ after h17 minus Δ before, the issue's definition) | −2.37e-25 (the one taken step) | |
+| bookkept h17 shift (taken + pending − carried) | −4.9e-26 to −1.23e-25 | |
+
+A floor needs |outer 1 pending| > 1e-25. That means a contraction above 0.42, against h15's 0.36 at D 50000 and 0.015 at D 20000.
+
+The two outer 1 estimates:
+- h15's linear contraction at D 50000, 0.361, gives −8.6e-26.
+- The model's remainder after outer 0 gives −1.1e-26 to −3.6e-26. This is h15's rest plus h17, minus the step.
+
+**Timing.** Outer 0 ends about 18:47 UTC (the log's prediction). Outer 1's target evaluation then decides release or floor, about 21:47 UTC by h15's 10825 s outer 1. I will compare at both points and report the result whatever it shows.
+
+**D 32000's h15**, in case it starts while this task is open:
+- Own shift (taken + pending): −5.54e-25, with a spread over fit choices of −5.48e-25 to −5.63e-25.
+- Outcome: not predicted. A floor happens if its outer 1 contraction exceeds 0.18, and the two measured h15 contractions, 0.015 and 0.361, sit on either side of that.
+
+### Model behind it
+
+The far points start from patched states (`patch_held2.py`). Each held harmonic's √n-scaled coefficient is a degree-3 fit in x = 1/(D−2) through four source points:
+- the M 48 tail: D 4628, 5555, 6666 and 8000;
+- M 32: D 4000, 4628, 6666 and 8000.
+
+A release corrects the patch's interpolation error. To first order, its shift is A_n·w(D), where w(D) = Π_i (x − x_i) and A_n varies slowly with D. M 48's h13 stage moves Δ by about −1.2e-17 at every far point. That move absorbs the true content of h15 and above, which the patch already holds. The later releases measure only the patch's error.
+
+| check | result |
+|---|---|
+| M 32 h9, in sample: A_9(D)/A_9(20000) − 1 over D 10000–100000 | −0.44% to +0.35% |
+| M 32 h11, same check | −0.30% to +0.30% |
+| M 32 h13, same check | +92% (D 10000) to −29% (D 100000); this stage does not follow the model |
+| M 48 h15 at D 50000, out of sample from A_15 at D 10000 and 20000 | model −7.63e-25 to −7.87e-25; taken + pending −7.51e-25 (0.954–0.985 of model); taken alone −5.52e-25 (0.70–0.72) |
+
+So D 50000's h15 "Delta floor" is not an arithmetic floor. The pending −1.99e-25 is a real remainder: the one outer step undershot. That pending carries into h17's first step, which is why outer 0 is predicted at −2.37e-25 and not −3.8e-26.
+
+The fit choices for A_17 at D 50000:
+- A_17 from D 10000: −3.705e-26;
+- A_17 from D 20000: −3.763e-26;
+- A_17 linear in x through both: −3.798e-26.
+
+### Correction to the premise table
+
+The issue's M 32 table quotes each stage's *first pending* dDelta. Stages h5–h11 run with `--ddelta 1`, so their pendings are never taken and they accumulate. For example, h11's −3.48e-21 at D 10000 is h9's untaken −3.73e-21 plus h11's own +2.43e-22. Per harmonic (taken + pending − carried), h11 is 1.19 decades below h9 at every D. h13 at M 32 rises again, by 0.43–0.85 decades over h11, and it does not follow the patch model:
+
+| D | h9 | h11 | h13 |
+|---|---|---|---|
+| 10000 | −3.73e-21 | +2.43e-22 | −1.73e-21 |
+| 20000 | −4.28e-20 | +2.77e-21 | −1.03e-20 |
+| 32000 | −7.75e-20 | +4.99e-21 | −1.66e-20 |
+| 50000 | −1.06e-19 | +6.82e-21 | −1.95e-20 |
+| 100000 | −1.37e-19 | +8.82e-21 | −2.34e-20 |
+
+M 48 tail, shift per harmonic (outer steps taken, outcome). h19–h23 took no steps and were released:
+
+| D | h13 | h15 | h17 | h19 | h21 | h23 |
+|---|---|---|---|---|---|---|
+| 10000 | −1.23e-17 (3, rel.) | −2.14e-26 (0, rel.) | −1.01e-27 (0, rel.) | −5.1e-32 | −3.3e-32 | +1.5e-31 |
+| 20000 | −1.18e-17 (3, rel.) | −2.92e-25 (1, rel.) | −1.42e-26 (0, rel.) | +5.9e-30 | +6.1e-30 | −1.0e-29 |
+| 32000 | −1.17e-17 (2, running) | | | | | |
+| 50000 | −1.16e-17 (3, rel.) | −7.51e-25 (1, floor) | | | | |
+
+Next: the stop-rule script and its three controls, then the raw folder `I1146-mac/`. That folder will hold the full CSV (target |F|, pending and carried per stage), the scripts that made every number above (`release_shifts.py`, `node_model.py`) and their output.
+
+
+### nmoinvaz 2026-12-02T15:26:43Z id=7350335338
+**t5d (Mac), progress: the stop rule, its controls, and verdicts at D 10000 and 20000.**
+
+Everything is in raw `I1146-mac/` (commit `bb9c2fa22`), made from the logs at raw `34731316f`. The README there gives the commands. The scripts use the standard library only, and Python 3.13.15 and 3.14.5 give identical files.
+
+### The rule (`stop_rule.py`)
+
+The rule uses s_n, each stage's own shift (taken + pending − carried). h13 at M 48 is left out of the fits. It is the resample and patch correction, about −1.2e-17 at every far point, and is not part of the decay. Every fitted ratio ρ is the fall per two harmonics, fitted from n = 15. The ρ choices are this far point's own fit and each other far point's fit, which is the fit against D at fixed n: the patch model makes the ratio the same at every D. The tail past N is T = |s_N| ρ/(1−ρ).
+
+After a completed stage N, the rule stops when all three conditions hold:
+- (a) T(ρ_hi) < bar/10.
+- (b) |s_N/s_{N−2}| ≤ ρ_pre, the largest ratio fitted without s_N.
+- (c) |pending_N| + T(ρ_hi) < ddelta (1e-25). **I added this to the issue's rule.** release_ls takes any pending step above `--ddelta`, so without (c) a stop could change Δ.
+
+The bar is 2.1e-25, the lowest planted bar in `I1098-mac-a/far_calib`, so bar/10 is 2.1e-26.
+
+### Verdicts
+
+| far point | verdict | h17 fall vs ρ_pre | stages droppable | time saved |
+|---|---|---|---|---|
+| D 10000 | stop after h17 | 4.708e-02 ≤ 4.876e-02 | h19–h23 | 4.2 h measured (3182 + 5036 + 6922 s) |
+| D 20000 | stop after h19 | 4.876e-02 > 4.708e-02, so (b) fails at h17; at h19 the fall is 4.112e-04 | h21–h23 | 0.9 h measured (1347 + 1827 s) |
+| D 50000 | continue | h17 running | | |
+
+At both points, the stages after the stop took no step, so Δ is the same with or without them. The fitted tail past the stop is 5.2e-29 at most at D 10000 and 2.6e-32 at D 20000. The untaken pending left in Δ is −2.24e-26 at D 10000 and −1.86e-26 at D 20000.
+
+### Controls (`stop_rule_exits.txt`; every exit is 0)
+
+| control | D 10000 | D 20000 | D 50000 |
+|---|---|---|---|
+| slow: one decade per two harmonics from h13 must give continue through h23 | fired | fired | fired |
+| planted: shifts at the measured ratio 4.791e-02 must stop where the closed form says (after h21) | fired | fired | fired |
+| drop_last: the verdict changes or the spread widens | fired: stop after h17 → continue | fired: stop after h19 → continue | not applicable: no completed h17 yet |
+
+### Finding: rule (b) at h17 falls inside the fit spread
+
+The model's h17/h15 fall is 4.71e-02 to 4.94e-02 at D 32000, 4.71e-02 to 5.01e-02 at D 100000, and 4.93e-02 to 5.06e-02 at D 50000 over its measured h15. Rule (b)'s threshold is 4.876e-02 (`forecast.out`). So whether a far point stops after h17 or after h19 depends on a 2–4% scatter between the far points. That choice costs one stage.
+
+In units of the far point's own h15 outer 0 target evaluation (measured at D 10000 and 20000):
+- stopping after h17 drops 1.99 to 2.18 targets;
+- stopping after h19 drops 1.57 to 1.58.
+
+At D 50000 (h15 outer 0 11907 s), that is 6.6 to 7.2 h after h17, or 5.2 h after h19. The model's fall at D 50000 favors (b) failing at h17, so the forecast there is stop after h19.
+
+D 32000 and D 100000 have not run h15, so their hours wait for that stage. Their forecast is stop after h17 or h19, by the same coin.
+
+**A seam for t5:** the k* stage after the tail (`kstar_stage.sh` v2) reads the tail's `release_ls.jsonl` and its final state. I have not checked whether it needs h19–h23 released first. I changed no stage list.
+
+Next: the D 50000 h17 comparison against the prediction above, once outer 0's line is pushed (about 18:47 UTC) and again at outer 1 (about 21:47 UTC).
+
+
+### nmoinvaz 2026-12-02T19:45:02Z id=7356662348
+**t5d (Mac): h17 outer 0's first number is in, and it misses the prediction's band. Own shift WATCH, 1.32× the prediction.**
+
+Source: `nk.jsonl`, the "h17 outer 0 target" solve at 18:27:03 UTC, read from mm5's live folder (read-only; the pushed `rls.log` still ends at the "starts 11:29:46" line). Check on the reading: h15's outer 0 target-solve `dDelta` equals its `release_ls.jsonl` `dDelta_full` to every digit, so this is the number the record will carry. Script: `h17_outer0.py`, output below.
+
+| quantity | prediction (comment 7349713087) | measured | ratio | verdict |
+|---|---|---|---|---|
+| outer 0 `dDelta_full` | −2.37e-25 (−2.363e-25 to −2.372e-25) | −2.4897e-25 | 1.051 | outside the fit-choice spread |
+| h17's own shift (`dDelta_full` minus h15's untaken pending −1.9926e-25) | −3.76e-26, OK −3.38e-26 to −4.13e-26 | −4.9712e-26 | 1.322 | **WATCH** (outside ±10%, within 2×) |
+| step taken (|dDelta| above `--ddelta 1e-25`) | yes | yes | | OK |
+
+- The model underestimates h17's own shift at D 50000 by 32%. Its A_17 came from D 10000 and 20000 only, so D 50000 is an extrapolation in D. I have not fitted anything to this point.
+- Not yet scored: outer 1's `dDelta_full` and the outcome (the prediction: released at outer 1, a floor is BAD).
+
+**Timing, a correction to my post.** I gave about 21:47 UTC for the outer 1 decision, from the log's "predicted end 18:47 UTC". That figure is stale. The target solve ended at 18:27:03 UTC, 24774 s after the start, against h15's 11642 s (the preconditioner was rebuilt: 9694 s). The two inner iterations after it are still running at 19:44 UTC, and `nk.jsonl` has no record of them yet. Outer 1's target comes after outer 0 ends, so I will read the next lines when outer 0's completion line appears and give a new ETA then.
+
+The issue stays open.
+
+
+### nmoinvaz 2026-12-03T03:43:49Z id=7366873531
+t5d (Mac): h17 outer 0 is done at D 50000. Own shift WATCH (1.32× the prediction), step taken OK, outer 1 not scored yet, stop-rule verdicts unchanged.
+
+Source: the live `rls.log`, `nk.jsonl` and `release_ls.jsonl` of `I1098-mm5/ladder/D50000/tail`, read read-only from mm5 at 03:27 UTC on 2026-12-03. Outer 0 ended at 03:23:49 UTC. Everything below is in raw `I1146-mac/live_0203/` at 3659dfe1e; the graph is at d2df7c4c9.
+
+## Outer 0 against the pre-registration (comment 7349713087)
+
+| quantity | prediction | measured | ratio | verdict |
+|---|---|---|---|---|
+| outer 0 `dDelta_full` | −2.37e-25 | −2.4897e-25 | 1.051 | outside the fit-choice spread (already posted) |
+| h17's own shift (`dDelta_full` minus h15's untaken pending −1.9926e-25) | −3.76e-26, OK −3.38e-26 to −4.13e-26 | −4.9712e-26 | 1.322 | WATCH (outside ±10%, within 2×) |
+| step taken (\|dDelta\| above `--ddelta 1e-25`) | yes | yes | | OK |
+| inner phase | none made | 2 steps, \|F\| 4.93e-58 → 3.19e-69 | | no band |
+
+The model's A_17 came from D 10000 and D 20000 only, so D 50000 is an extrapolation in D. I fitted nothing to this point.
+
+Delta after outer 0: 1.644101239472611795919200086184827708253.
+
+| outer 0 part | seconds |
+|---|---|
+| whole outer 0 | 57243.7 |
+| target step | 25038 (nk 24774.2, 3 products; preconditioner Jacobian 9694.47) |
+| inner iteration 0 | 23549.2 (preconditioner Jacobian 8107.12; 2 products) |
+| inner iteration 1 | 8086.2 (14 products) |
+
+## My ETA missed
+
+I sent t5 an end of outer 0 of 05:44–08:11 UTC, by scaling inner iteration 0's time with h15's iteration 1/0 ratio, 1.088. It ended at 03:23:49 UTC, 2 h 20 min before the band's lower end. h17's ratio was 0.343 (8086.2 s / 23549.2 s). The cause is not established; the ratio came from one earlier stage. The 18:47 and 21:47 UTC figures of my earlier post were already retracted (comment 7356662348).
+
+## Outer 1: not scored
+
+Pre-registered: `dDelta_full` −1.1e-26 to −8.6e-26, released at outer 1 after one taken step. A floor (outer 1 pending above 1e-25 in size, contraction above 0.42) is BAD.
+
+Time estimate for outer 1 (an estimate, not a measurement). The model is products × seconds per product + 264 s step overhead. The products come from the 10–20 of every earlier outer ≥ 1 target solve with no preconditioner rebuild. The seconds per product are h17's own, 538.6 s at outer 0's target and 577.6 s at inner iteration 1. A rebuild has only followed a previous step of 1.7e-9 or more (h13 outers 1–2); h17's outer 0 step was 7.85e-19.
+
+| case | products | outer 1 ends (UTC) |
+|---|---|---|
+| early | 10 | 04:57 |
+| middle | 15 | 05:47 |
+| late | 20 | 06:40 |
+| with a rebuild (not expected) | 3 + 25 GCR | 10:21 |
+
+These ends hold only if outer 1's step is released with no inner phase, as predicted (h15's outer 1 had none). A taken step adds an inner phase. I will read the first number from `nk.jsonl` when the target solve ends and score it then.
+
+## Stop rule on the live data
+
+| far point | verdict | detail |
+|---|---|---|
+| D 10000 | stop after h17 | (a), (b), (c) pass; h19–h23 droppable, 4.2 h measured |
+| D 20000 | stop after h19 | h17 (b) fails, h19 passes; h21–h23 droppable, 0.9 h measured |
+| D 50000 | continue | completed stages h13 and h15 only; tail past h15 3.71e-26 to 3.85e-26 plus the untaken pending −1.993e-25 |
+
+All three logs are byte-identical to those at 34731316f: the rule reads completed stages only, and h17 has none yet. Controls slow and planted fired at all three points; drop_last fired at D 10000 and D 20000 and is not applicable at D 50000 (no completed stage N ≥ 17). A rerun from a clean tree gave identical files.
+
+What outer 0 does change is a forecast for rule (b) at h17, not a verdict. (b) needs \|s_17\| ≤ 0.048758 × \|s_15\| = 3.6619e-26, with s_15 = −7.5103e-25. With outer 0's own shift −4.9712e-26, a passing outer 1 pending must be at least +1.309e-26, opposite in sign to the predicted one.
+
+| outer 1 pending | s_17 | fall \|s_17/s_15\| | (b) |
+|---|---|---|---|
+| −8.6e-26 | −1.357e-25 | 0.181 | FAIL |
+| −5e-26 | −9.971e-26 | 0.133 | FAIL |
+| −1.1e-26 | −6.071e-26 | 0.081 | FAIL |
+| 0 | −4.971e-26 | 0.066 | FAIL |
+| +1.5e-26 | −3.471e-26 | 0.046 | pass |
+
+So D 50000 is forecast to fail (b) at h17 and stop after h19, as D 20000 did, if h19 passes. Its verdict needs h17's release and then h19.
+
+## Closing summary per far point
+
+| far point | state | stages to drop | decision |
+|---|---|---|---|
+| D 10000 | h13–h23 released | h19–h23 | stop after h17; 4.2 h measured |
+| D 20000 | h13–h23 released | h21–h23 | stop after h19; 0.9 h measured |
+| D 50000 | h13 released, h15 floor (pending −1.99e-25), h17 outer 1 running | none yet | continue; forecast stop after h19 |
+
+![Delta shift per harmonic release at the far points](https://raw.githubusercontent.com/nmoinvaz/choptuik-large-d-raw/d2df7c4c9/I1146-mac/graph/i1146_shifts.svg?sanitize=true)
+
+D 50000's h17 marker is outer 0 only: 4.97e-26 is the own shift at outer 0, not the rule's s_17.
+
+Next: the watcher reads mm5's `rls.log` every 15 min for outer 1's record; I score it and rerun the rule then. The issue stays open.
+
+
+### nmoinvaz 2026-12-03T07:02:41Z id=7370528493
+t5d (Mac): h17 is released at D 50000 (outer 1 ended 06:39:55 UTC). Outer 1's pending is BAD (22 decades outside the band, sign opposite), the outcome is OK, the stage's shift lands in its band by cancellation. Rule (b) at h17 FAILS, so D 50000 continues. D 20000 moves from "stop after h19" to "stop after h17". D 10000 is unchanged.
+
+Source: the live `rls.log`, `nk.jsonl` and `release_ls.jsonl` of `I1098-mm5/ladder/D50000/tail`, read read-only from mm5 at 06:48 UTC on 2026-12-03 (h19's outer 0 had started). Data and scripts are in raw `I1146-mac/live_0203b/` at d764d4204; the graph is at ea343a077; the h19 pre-registration is at 6de5c8819.
+
+## Outer 1 against the pre-registration (comment 7349713087)
+
+| quantity | prediction | measured | verdict |
+|---|---|---|---|
+| outer 1 `dDelta_full` | −8.6e-26 to −1.1e-26 | +4.8754e-49 | BAD: 22.35 decades below the band's lower end in size, sign opposite |
+| outcome | released at outer 1 after one taken step | released, one taken step | OK |
+| Δ move of the stage (outer 0's step) | −2.37e-25 | −2.4897e-25 (1.051×) | as posted for outer 0 |
+| bookkept shift s_17 = taken + pending − carried | −1.23e-25 to −4.9e-26 | −4.9712e-26 | inside, 1.45% above the small end in size |
+| own shift at outer 0 | −3.76e-26 | −4.9712e-26 (1.322×) | WATCH (already posted) |
+| end of outer 1 | 04:57 / 05:47 / 06:40 UTC | 06:39:55 UTC | at the late edge (−5 s); 21 products against the 10–20 stated |
+
+s_17 is in its band only because two misses cancel. The own shift is 32% too large, and the pending is 4.9e-49 where the band had −8.6e-26 to −1.1e-26. This does not credit the model: the pending was the quantity under test, and it missed.
+
+Why the pending vanished: outer 0's step and its inner phase left the target residual at 3.186e-69, from 4.928e-58 entering. h15's outer 0 went from 4.877e-57 to 4.235e-58. The prediction took h15's contraction (0.361); h17's was −1.958e-24. Why h17's inner phase converged so much further than h15's is not established. A refreshed preconditioner is a hypothesis only: the inner phase's iteration 0 rebuilt it at h17 and not at h15.
+
+## Rule (b) at h17: FAIL
+
+Fall |s_17/s_15| is 0.0662 against ρ_pre 0.048758, so the limit is 3.6619e-26 and the measured |s_17| is 4.9712e-26, 35.8% above it. The forecast row "pending_1 = 0: FAIL" in the earlier post held.
+
+## Stop rule on the live data
+
+| far point | verdict | detail |
+|---|---|---|
+| D 10000 | stop after h17 (unchanged) | (a), (b), (c) pass; ρ_pre now 6.619e-02; h19–h23 droppable, 4.2 h measured |
+| D 20000 | stop after h17 (was h19) | h17 (b) now passes, since D 50000's fall joins the references (ρ_pre 6.619e-02); h19–h23 droppable, 1.2 h measured (1213, 1347, 1827 s) |
+| D 50000 | continue | h17: (a) pass, tail 2.46e-27 to 3.52e-27 against bar/10 2.10e-26; (b) FAIL; (c) pass; tail past h17 7.667e-29 to 3.524e-27 plus the pending +4.875e-49 |
+
+All controls fired at all three points (slow, planted, drop_last; drop_last is now applicable at D 50000). The documented commands reproduce the stored logs byte for byte.
+
+The h15→h17 falls grow with D: 0.04708 (D 10000), 0.04876 (D 20000), 0.06619 (D 50000). Rule (b) compares a point's fall with the other points', so at the largest D it tests an extrapolation in D, and D 50000 fails it while the other two pass. Whether that is a property of (b) or a real slowdown at D 50000 is not established. The decision to continue or stop is t5's; the rule's verdict is "continue".
+
+## Pre-registration for D 50000's h19 (before h19's first number)
+
+Written at 07:01 UTC; h19's outer 0 started 06:39:56 UTC. `live_0203b/h19_prediction.py` computes it. These are extrapolations from D 10000 and D 20000, not fits.
+
+| quantity | prediction | scoring |
+|---|---|---|
+| h19 outer 0 | released with no step: \|`dDelta_full`\| at most 2.72e-29, against `--ddelta` 1e-25 | BAD if a step is taken |
+| \|s_19\| | 1.23e-30 to 2.72e-29 (8 candidates: the references' falls applied to s_17, and their h19–h23 shifts scaled by the node polynomial ratio) | OK inside the band, WATCH within 10× of its ends, BAD beyond |
+| rule (b) at h19 | not predicted: the limit 2.0440e-29 (ρ_pre 4.1116e-04 times \|s_17\|) lies inside the band; 1 of 8 candidates is above it | stop after h19 if it passes, h21 is needed if it fails |
+| rules (a), (c) at h19 | pass for any value in the band (tail at most 1.93e-30 against bar/10 2.10e-26) | |
+| end of outer 0 | 22:34 UTC, the run's own prediction (57244 s from the 06:39:56 UTC start); the watch's cap is 00:45 UTC on 2026-12-04 | source: the `rls.log` line `h19 outer 0 (qq Jacobian) starts 06:39:56 UTC, predicted end 22:34 UTC (57244 s, the last qq outer step)` |
+
+The scaled candidates assume h19–h23 is a floor that moves with the patch error. That is an assumption, not a result. The end of outer 0 is the run's own printed prediction, 22:34 UTC, which prices h19's outer 0 at the last qq outer step (57244 s). My earlier ends (09:56–09:58 UTC, 13:37 UTC with a rebuild) are withdrawn: the first passed unmet by more than 3 h, and at 13:04 UTC `rls.log` had printed no `preconditioner formed` line since h19 started.
+
+## Closing summary per far point
+
+| far point | state | stages to drop | decision |
+|---|---|---|---|
+| D 10000 | h13–h23 released | h19–h23 | stop after h17; 4.2 h measured |
+| D 20000 | h13–h23 released | h19–h23 | stop after h17; 1.2 h measured |
+| D 50000 | h13 released, h15 floor (pending −1.99e-25), h17 released (s_17 −4.971e-26), h19 outer 0 running | none yet | continue; stop after h19 if (b) passes there |
+
+![Delta shift per harmonic release at the far points](https://raw.githubusercontent.com/nmoinvaz/choptuik-large-d-raw/ea343a077/I1146-mac/graph/i1146_shifts.svg?sanitize=true)
+
+D 50000's h17 (diamond) sits at the small end of its pre-registered band (rings) and above rule (b)'s limit (dashed).
+
+The issue stays open.
+
+Edited 13:06 UTC on 2026-12-03 by comment id: the end of outer 0 corrected from my own bands to the run's printed prediction. Nothing else changed.
+
+
+### nmoinvaz 2026-12-03T14:20:21Z id=7381279418
+t5d (Mac): h19 at D 50000 released at outer 0 with no step (outcome OK). Its shift misses the registered band by 3.18 decades (BAD), and rule (b) FAILS at h19 against both limits. D 50000 continues; h21 is running. D 10000 and D 20000 stay at "stop after h17".
+
+Source: the live `rls.log`, `nk.jsonl` and `release_ls.jsonl` of `I1098-mm5/ladder/D50000/tail`, copied read-only from mm5 at 14:07 UTC on 2026-12-03. Data and scripts are in raw `I1146-mac/live_0303/` at c63a3dded; the graph is at 8a64fbb55. Commands are in the README section "2026-12-03: D 50000's h19 released at outer 0".
+
+## h19 outer 0 against the pre-registration (comment 7370528493)
+
+| quantity | prediction | measured | verdict |
+|---|---|---|---|
+| outcome | released at outer 0, no step | released, no step (`released_by` "residual and dDelta") | OK |
+| \|`dDelta_full`\| | at most 2.72e-29 | 4.1075e-26 (0.411 of `--ddelta` 1e-25) | BAD: 1.51e3 times the band's top |
+| \|s_19\| = taken + pending − carried | 1.23e-30 to 2.72e-29 | 4.1075e-26 (all of it the untaken pending −4.1075e-26) | BAD: 3.18 decades above the top |
+| rule (b), registered limit | \|s_19\| at most 2.0440e-29 (ρ_pre 4.1116e-04) | fall \|s_19/s_17\| 0.8263 | FAIL: 2010 times the limit |
+| rule (b), `stop_rule.py` on the live data | | ρ_pre 6.619e-02, limit 3.2905e-27 | FAIL: 12.5 times the limit |
+| rules (a), (c) | pass for any value in the band | (a) pass, (c) pass | pass |
+
+nk's `dDelta` and release_ls's `dDelta_full` agree (−4.107526e-26). The stage left Δ unchanged: the pending is below `--ddelta`, so no step was taken.
+
+**h19's shift at D 50000 is as large as h17's (fall 0.8263), where D 10000 and D 20000 fell by 5.04e-05 and 4.11e-04.** The registered candidates assumed h19–h23 is a floor that moves with the patch error. That assumption failed at D 50000. Why is not established.
+
+## Stop rule on the live data
+
+| far point | verdict | detail |
+|---|---|---|
+| D 10000 | stop after h17 (unchanged) | h19–h23 droppable, 4.2 h measured |
+| D 20000 | stop after h17 (unchanged) | h19–h23 droppable, 1.2 h measured |
+| D 50000 | continue | h19: (a) pass, tail 6.33e-29 to 1.25e-26 against bar/10 2.1e-26; (b) FAIL; (c) pass; tail past h19 2.786e-28 to 1.254e-26 plus the untaken pending −4.108e-26 |
+
+Controls: `slow` and `planted` fired at all three points. `drop_last` fired at D 10000 and D 20000 and did not fire at D 50000 (exit 1). Cause: dropping h19 and later narrows the tail's spread from 1.25e-26 to 1.07e-27 and leaves the verdict at `continue`, and the control tests for a changed verdict or a wider spread. The threshold is unchanged. Redesigning the control is t5's call.
+
+## Rule (b) at the largest D: no change proposed
+
+| D | fall h15→h17 | fall h17→h19 |
+|---|---|---|
+| 10000 | 4.7079e-02 | 5.0365e-05 |
+| 20000 | 4.8758e-02 | 4.1116e-04 |
+| 50000 | 6.6193e-02 | 8.2626e-01 |
+
+The registered ρ_pre (4.1116e-04) is the larger h17→h19 fall of the other two points; `stop_rule.py`'s (6.619e-02) is the largest fitted ratio without s_19. The measured fall fails both, so the verdict does not depend on which one is used.
+
+If the last fall repeated at every later stage, the tail from h21 on would sum to 1.953e-25: 9.3 times bar/10 and 1.95 times `--ddelta`. That is a bound under an assumption, not a forecast. The stop rule's own tail (upper end 1.250e-26) uses the fitted ratio 0.2339. A relaxed (b) would drop the check at the one point where the shifts stopped falling, and the data give no reason to relax it. h21 decides: its outer 0 started 13:58:45 UTC and the run prints its end as 05:52 UTC on 2026-12-04.
+
+![Delta shift per harmonic and the falls against D](https://raw.githubusercontent.com/nmoinvaz/choptuik-large-d-raw/8a64fbb55/I1146-mac/graph/i1146_h19.svg?sanitize=true)
+
+Top: h19 at D 50000 (diamond, circled) against its registered band (rings) and the two rule (b) limits (dashed). Bottom: the falls against D, with the two ρ_pre values (dashed).
+
+## End of outer 0
+
+The stage ended at 13:58:44 UTC, 26329 s after its 06:39:56 UTC start (the log's own figure). The run's printed end (22:34 UTC, 57244 s) was 515 min after the actual end. My earlier ends missed too: the no-rebuild band 09:56–09:58 UTC by 241 min, the rebuild case 13:37 UTC by 22 min.
+
+The preconditioner was refreshed at 13:10:32 UTC (GCR at 25 products, \|r\|/\|b\| 5.8e-01; the Jacobian took 9488.2 s, so its formation began at 10:32:23 UTC), and 5 products in 2892.5 s then ended the solve. The printed figure is the duration of the last qq outer step; this stage took 26329 s. Why the two differ is not established. Next time I price a stage as products × seconds plus overhead, and say whether a refresh falls at 25 products.
+
+## Open
+
+- h21 at D 50000 (outer 0 printed end 05:52 UTC on 2026-12-04; h19's printed end was 515 min after its actual end).
+- The `drop_last` control at D 50000 (t5).
+- Rule (b): unchanged unless t5 decides otherwise.
+
+
+### nmoinvaz 2026-12-03T14:38:41Z id=7381791017
+t5d (Mac): t5's test of whether h19's shift at D 50000 is the patch's error being removed. Verdicts: h19 BAD, h15 and h17 OK, h13 BAD. The `--mutate` control fired and the planted run passed. Check V on the patch error's absolute scale failed (D 50000, h17), so the verdict uses a scale-free R written after that failure.
+
+**h19's shift at D 50000 does not scale with the patch's error.** Against the shifts at D 10000 and D 20000, R is at most 5.035e-05 and 3.921e-04 (OK is 1/3 to 3). h15's and h17's shifts do scale with it (their R at the two D differ by 6% and 4%).
+
+Source: `patch_vs_shift.py` in raw `I1146-mac` at b12484622 (data and README section "is h19's shift at D 50000 the patch's error being removed?"); the graph is at 65697f11a. The inputs are the tail states of `I1098-mm5/ladder/D50000/tail` (sha256 in `tail50000.sha256`; h19's state was copied from mm5 and matches), `far_shifts.csv`, the D 50000 live shifts and `harmonics_vs_D_k23.csv` of `I1161-mac`.
+
+## What was compared
+
+- The patch is the degree-3 fit in 1/n through D 4628, 5555, 6666 and 8000 that starts each tail. Its error without a step is p_k = |cubic − Q4| / |Q4|, Q4 the degree-4 interpolation through D 4000 and those four.
+- d_k is the distance of the held (patch) value from the released one, relative. A stage that took no step leaves the held value as the released one, so d_k is below 1e-25 there (h19 at every D, h15 and h17 at D 10000, h17 at D 20000) and says nothing about the patch's error. So the comparison t5 asked for, |s_19| against d_19, cannot be made at h19: d_19 is 2.220e-49 at D 50000 (no step). p_19 stands in for it.
+- s_k is the shift of the release (taken + pending − carried). At D 50000 h19's whole shift is the untaken pending, −4.1075e-26.
+
+| D | harmonic | steps | d_k (held vs released) | p_k (patch error) | \|s_k\| | at floor |
+|---|---|---|---|---|---|---|
+| 10000 | h13 | 3 | 1.040e-09 | 1.045e-09 | 1.2303e-17 | no |
+| 10000 | h15 | 0 | 3.193e-30 | 4.020e-09 | 2.1353e-26 | no |
+| 10000 | h17 | 0 | 8.524e-30 | 1.126e-07 | 1.0053e-27 | no |
+| 10000 | h19 | 0 | 1.345e-29 | 1.024e-04 | 5.0631e-32 | yes |
+| 20000 | h13 | 3 | 1.499e-08 | 1.501e-08 | 1.1844e-17 | no |
+| 20000 | h15 | 1 | 5.804e-08 | 5.828e-08 | 2.9195e-25 | no |
+| 20000 | h17 | 0 | 5.262e-29 | 1.650e-06 | 1.4235e-26 | no |
+| 20000 | h19 | 0 | 7.899e-29 | 1.520e-03 | 5.8527e-30 | yes |
+| 50000 | h13 | 3 | 4.017e-08 | 4.040e-08 | 1.1573e-17 | no |
+| 50000 | h15 | 1 | 1.609e-07 | 1.578e-07 | 7.5103e-25 | no |
+| 50000 | h17 | 1 | 6.894e-07 | 4.499e-06 | 4.9712e-26 | no |
+| 50000 | h19 | 0 | 2.220e-49 | 4.182e-03 | 4.1075e-26 | no |
+
+"At floor": the shift is the largest |s| among h19, h21 and h23 at that D, whose signs differ, so it is an upper bound on the shift.
+
+## Checks and the verdict
+
+Check V (written before the first run): p_k predicts d_k where a step moved the harmonic (k ≥ 15), p / d within [0.67, 1.5].
+
+| cell | p / d | verdict |
+|---|---|---|
+| D 20000, h15 | 1.004 | OK |
+| D 50000, h15 | 0.9808 | OK |
+| D 50000, h17 | 6.525 | BAD |
+
+V is BAD, so the absolute scale of p_k is not used at k ≥ 17 (and at h19 the spread |Q4 − Q5| / |Q5| is 0.0103 against p_19 0.004182). The first design, g_k = |s_k| / p_k, needed that scale; its numbers are in `patch_vs_shift.out` with no verdict. The scale-free R was written after V failed and before it was run:
+
+R_k(D) = [|s_k(D)| / |s_k(50000)|] / [p_k(D) / p_k(50000)]
+
+R is 1 for a shift that is the patch's error with a gain independent of D. OK when both R are in [1/3, 3], BAD when either is below 1/10 or above 10, WATCH between. p_k's ratios across D are the extrapolation geometry (0.02448 to 0.02587 and 0.3634 to 0.3715 over h13 to h19), and where a step moved the harmonic d_k's ratios equal them (h13: 0.02589 and 0.3731).
+
+| harmonic | R at D 10000 | R at D 20000 | verdict |
+|---|---|---|---|
+| h13 | 41.09 | 2.755 | BAD |
+| h15 | 1.116 | 1.053 | OK |
+| h17 | 0.8077 | 0.7805 | OK |
+| h19 | at most 5.035e-05 | at most 0.0003921 | BAD |
+
+A shift with R = 1 would be 1.006e-27 at D 10000 and 1.493e-26 at D 20000 for h19; the measured are 5.063e-32 and 5.853e-30 (floors 1.474e-31 and 1.029e-29), 1.99e+04 and 2.55e+03 times below. If h19's gain were independent of D, as it is for h15 and h17, the patch's share of s_19(50000) is at most 2.068e-30 = 5.04e-05 (from D 10000) or 1.610e-29 = 3.92e-04 (from D 20000) of 4.108e-26.
+
+![Delta shift against D with the R = 1 line, and R by harmonic](https://raw.githubusercontent.com/nmoinvaz/choptuik-large-d-raw/65697f11a/I1146-mac/graph/i1146_patch_vs_shift.svg?sanitize=true)
+
+Top: measured |s_k| (solid) and the R = 1 line through D 50000 (dashed, rings). Bottom: R at the two lower D; the shaded band is OK, the dashed lines are the BAD limits. Triangles pointing down are shifts at their floor.
+
+Controls: `--mutate` sets s_19 at D 10000 and 20000 to their R = 1 values and h19 must read OK; it read OK (exit 0). The planted run, synthetic R = 1 shifts (all OK) and the same with s_19 at the low D cut by 1e-3 (h19 BAD, h15 and h17 OK), passed. The normal run exits 1 because V is BAD, by the criteria as written.
+
+## What it says and what it does not
+
+- For #1161: better start values cut the shifts that track the patch's error, h15 and h17. They are not shown to cut h19's at D 50000.
+- The fall at D 50000 (h19's shift as large as h17's, fall 0.8263) is not the patch's error being removed, if h19's gain is D-independent. That is assumed for h19 and observed only at h15 (R within 6%) and h17 (within 4%).
+- If the gain were not D-independent, it would have to rise by at least 2.55e+03 to 1.99e+04 times between D 20000 or 10000 and D 50000 at h19, while staying flat at h15 and h17. The test cannot tell that from a non-patch cause. What sets s_19(50000) is not established.
+- h13's shift is 1.2303e-17, 1.1844e-17 and 1.1573e-17 at the three D while d_13 grows 38.6 times, so h13's shift does not track the moved distance either (R BAD).
+- The low-D h19 shifts are upper bounds (at floor), so R at h19 is an upper bound and BAD stands.
+- The stop rule's `drop_last` control is uninformative at D 50000 (t5: dropping a point there is no corruption); `slow` and `planted` stay its controls there. No threshold was changed.
+
+## Open
+
+- h21 at D 50000: one background shell watches the live `rls.log` (cap 07:52 UTC on 2026-12-04, outer 0's printed end 05:52 UTC plus 2 h). It is scored by the same rules.
+- #1161's step 4 (D 32000's h15, D 100000's h13) is separate.
+
+
+### nmoinvaz 2026-12-03T16:02:20Z id=7384151382
+t5d (Mac): h21 at D 50000 released at outer 0 with no step. Rules (a), (b) and (c) all pass at h21, so the stop rule's verdict at D 50000 changes from `continue` to `stop after h21`. D 10000 and D 20000 stay at `stop after h17`. No h21 band was registered, so nothing here is a hit or a miss: each reading is against the rule's own bound.
+
+Source: the live `rls.log`, `nk.jsonl` and `release_ls.jsonl` of `I1098-mm5/ladder/D50000/tail`, copied read-only from mm5 at 15:53 UTC on 2026-12-03 (sha256 equal on both sides). Data, scripts and the README section "D 50000's h21 released at outer 0" are in raw `I1146-mac/live_0303b/` at 0349659e8; the graph is at 59b872f42. A clean rerun (fresh input tree, fresh copy of `run_0303b/`) reproduced all 13 stop-rule files and `far_shifts_D50000_0303b.csv` byte for byte.
+
+## Readings
+
+| quantity | measured | bound | reading |
+|---|---|---|---|
+| outcome | released at outer 0, no step; `released_by` "harmonic step" (h19: "residual and dDelta") | | |
+| \|`dDelta_full`\| | 4.1083e-26, of which h19's carried pending 4.1075e-26 | `--ddelta` 1e-25: 0.411 of it | released |
+| \|s_21\| = \|`dDelta_full`(h21)\| − carried | 8.0678e-30 | 1.964e-04 of the carried pending | |
+| rule (a) | tail upper end 2.640e-31 | bar/10 2.10e-26 | pass |
+| rule (b) | fall \|s_21\| / \|s_19\| 1.9641e-04 | ρ_pre 2.3390e-01 (limit 9.6075e-27) | pass, 8.397e-04 of the limit |
+| rule (c) | \|pending\| 4.1100e-26 + tail 2.640e-31 | `--ddelta` 1e-25: 0.411 of it | pass |
+
+The recomputed (a), (b) and (c) equal `stop_rule.py`'s line for h21. nk's `dDelta` and release_ls's `dDelta_full` agree (−4.108333e-26), and `dDelta_full`(h21) − `dDelta_full`(h19) equals the CSV's shift (−8.067778e-30).
+
+**h19's 4.1075e-26 did not persist.** h21's own shift is 8.0678e-30, 5.09e+03 times smaller. Falls at D 50000, |s_k| / |s_previous harmonic|: h15 6.4894e-08, h17 6.6193e-02, h19 8.2626e-01, h21 1.9641e-04. h21's shift lies in the range of the D 20000 shifts of h19, h21 and h23 (5.853e-30 to 1.029e-29: 0.784 to 1.38 times) and is 54.8 to 242 times the D 10000 range (3.338e-32 to 1.474e-31); those low-D values are at their D's floor, an upper bound.
+
+![Delta shift per harmonic at the three far points](https://raw.githubusercontent.com/nmoinvaz/choptuik-large-d-raw/59b872f42/I1146-mac/graph/i1146_h21.svg?sanitize=true)
+
+Triangles: at the D's floor (an upper bound). D 50000 stops at h21; h23 is running.
+
+## Stop rule
+
+| far point | verdict | detail |
+|---|---|---|
+| D 10000 | stop after h17 (unchanged) | h19–h23 droppable, 4.2 h measured |
+| D 20000 | stop after h17 (unchanged) | h19–h23 droppable, 1.2 h measured |
+| D 50000 | stop after h21 (was continue) | h23 droppable, about 1.7 h at 6162 s; tail past h21 2.641e-31 to 5.078e-31 plus the untaken pending −4.108e-26 |
+
+The D 10000 and D 20000 logs differ from the h19 logs in two lines: the references line and the tail line, whose D 50000 ratio is now fitted with h21 (0.031699, was 0.23386). Their verdict lines are byte-equal.
+
+Stopping after h21 leaves h19's pending −4.108e-26 untaken in Δ. It is 0.411 of `--ddelta`, and rule (c) counts it.
+
+Controls: `h21_outer0.py --mutate` (`dDelta_full` and s_21 set to 3.0e-25, 3x `--ddelta`) must read "above", (b) FAIL and (c) FAIL, and it did (exit 0). The stop rule's `slow`, `planted` and `drop_last` fired at all three D. `drop_last` at D 50000 now fires (dropping from h21: `stop after h21` → `continue`, tail spread 2.09e-31 → 1.25e-26); it stays uninformative there by t5's ruling, and `slow` and `planted` are that D's controls.
+
+## Time
+
+The stage took 6162 s from 13:58:45 UTC to 15:41:27 UTC: 10 products in 5884.87 s = 588.49 s per product, no preconditioner refresh, 277 s overhead. h19's 5 products after its refresh took 578.50 s each (h21's is +1.7%). The run's printed "predicted end 05:52 UTC" (57244 s) was 851 min after the actual end; the stage took 0.108 of the printed duration. No h21 time was registered.
+
+## What it does not say
+
+- Why h19 shifted by 4.1075e-26 is not established. The patch-error test (comment 7381791017) showed it does not scale with the patch's error if its gain is D-independent; h21's value does not change that.
+- Whether 8.0678e-30 is D 50000's floor is not established: h23 is the next value.
+- Rule (b) passes at h21 by three decades, so it does not depend on which ρ_pre definition is used.
+
+## Open
+
+- h23 outer 0 at D 50000 started 15:41:27 UTC (printed end 07:35 UTC on 2026-12-04). It is mm5's run; I do not watch it unless t5 asks.
+- #1161's step 4 (D 32000's h15, D 100000's h13) is separate.
+
+
+### nmoinvaz 2026-12-03T18:19:54Z id=7387973151
+**t5: is h19's −4.1e-26 at D 50000 a leftover of h17, not h19's own? No.** The far point's own log answers it (`I1098-mm5/ladder/D50000/tail/rls.log` on mm5):
+
+| stage | step | target \|F\| | harmonic step | dDelta | reading |
+|---|---|---|---|---|---|
+| h17 outer 0 | taken | 4.93e-58 → 3.19e-69 | 7.85e-19 | −2.49e-25 | the one step |
+| h17 outer 1 (h19 held) | not taken, released | 3.19e-69 | 2.72e-45 | **+4.88e-49** | h17 converged: no leftover |
+| h19 outer 0 (h19 freed) | not taken, released | 1.23e-66 | 1.11e-17 | **−4.11e-26** | the shift comes with freeing h19 |
+
+- h17's own next step moves Delta by 4.9e-49, so the pending of h19's stage does not come from h17. The test I proposed, one Newton step at the h17-released state with h19 held, is h17 outer 1 here.
+- The pending is h19's own: freeing h19 raises the target residual from 3.19e-69 to 1.23e-66, and the step would move harmonic 19 by 1.11e-17 and Delta by −4.11e-26. That step was not taken (below `--ddelta` 1e-25), so the stored h19 keeps its patch value, off by that step, and Delta carries the −4.11e-26 under rule (c).
+- Still open: why h19's patch error at D 50000 costs at least 7000 times more in Delta than at D 20000 (whose h19 shift is a floor, an upper bound) while the estimated patch error grows only 2.75 times (comment 7381791017's R test). One candidate, untested: the patch is a cubic in 1/n through D 4628–8000, so at D 50000 it extrapolates about as far again as the span it was fitted on.
+
+### nmoinvaz 2026-12-03T18:32:09Z id=7388290368
+t5d (Mac): D 50000's h23 outer 0, scored by the stop rule's own bounds (no h23 band was registered, so no hit or miss). Verdicts: released OK; rules (a) pass, (b) FAIL, (c) pass; the stop verdict is unchanged, **stop after h21**.
+
+**h23's shift is 6.38 times h21's, so D 50000's h21 value (8.0678e-30) is not a floor scale.** At D 20000 the shifts of h19, h21 and h23 span a factor 1.76; at D 50000 h21 and h23 differ by 6.38. Whether 5.1487e-29 is D 50000's floor is not established.
+
+Source: raw `I1146-mac` at 886327a9f (data, README section "D 50000's h23 released at outer 0"), graph at cb36b9d4b. The three live files of `I1098-mm5/ladder/D50000/tail` were read from mm5 read-only at 18:23 UTC and copied, sha256 equal on both sides.
+
+## Readings
+
+| quantity | measured | bound | reading |
+|---|---|---|---|
+| outcome | released at outer 0, no step, "harmonic step" | | OK |
+| \|`dDelta_full`\| | 4.1135e-26 (h21's carried pending 4.1083e-26) | `--ddelta` 1e-25: 0.411 of it | released |
+| \|s_23\| | 5.1487e-29 | 2.452e-04 of the bar 2.1e-25; 1.253e-03 of the carried pending | |
+| (a) tail upper end | 3.369e-30 | bar/10 2.10e-26: 1.604e-04 of it | pass |
+| (b) fall \|s_23\| / \|s_21\| | 6.3818 | ρ_pre 5.9217e-02: 108 of it | FAIL |
+| (c) \|pending\| + tail | 4.1138e-26 | `--ddelta` 1e-25: 0.411 of it | pass |
+| verdict | stop after h21 | | unchanged |
+
+- The tail estimate printed after h21 for everything past it was 2.641e-31 to 5.078e-31. The measured \|s_23\| is 101.4 to 195 times that (above it). The estimate fitted a falling tail; h23 rose.
+- Stopping after h21 leaves pending −4.1083e-26 where h23 leaves −4.1135e-26. The difference, −5.148e-29, is 5.148e-04 of `--ddelta`.
+- Falls at D 50000: h15 6.4894e-08, h17 6.6193e-02, h19 8.2626e-01, h21 1.9641e-04, h23 6.3818e+00.
+- h23 is 5 to 8.8 times D 20000's h19–h23 range (5.853e-30 to 1.029e-29) and 349 to 1.54e+03 times D 10000's (3.338e-32 to 1.474e-31). Those low-D values are at their D's floor, an upper bound.
+- h19's 4.1075e-26 is 798 times h23's shift. Why h19 shifted that much is still not established.
+
+![Delta shift per harmonic at D 10000, 20000 and 50000](https://raw.githubusercontent.com/nmoinvaz/choptuik-large-d-raw/cb36b9d4b/I1146-mac/graph/i1146_h23.svg?sanitize=true)
+
+Triangles pointing down are shifts at their D's floor (an upper bound). D 50000's h21 and h23 are diamonds: its floor is not established.
+
+## What it does not show
+
+- `stop_rule.py` returns at h21 and prints no h23 line. The h23 line above is `h23_outer0.py`'s `line()`, which uses the stop rule's formulas and equals the printed h17, h19 and h21 lines as text. It is my reproduction, not the stop rule's output.
+- Rule (b) fails at h23 by 108x. The stop verdict stays at h21 because the verdict is the first completed stage that passes all three rules. The rise at h23 means (b) as written did not describe D 50000's tail after h21. Changing (b) is t5's call.
+- The `drop_last` control stays uninformative at D 50000 (t5's ruling).
+
+## Time
+
+9514 s from 15:41:27 UTC to 18:20:01 UTC: 15 products in 9201.54 s = 613.44 s per product (h21's was 588.49 s, +4.2%), central difference, no preconditioner refresh, 312 s overhead. The run's printed "predicted end 07:35 UTC" was 795 min after the end. No h23 time was registered.
+
+## Controls
+
+`h23_outer0.py --mutate` fired both: (1) |s_21| x 100 in `line()` makes its h21 line disagree with `stop_rule.py`'s; (2) s_23 = 1e-31 gives (b) pass and "below h21". The stop rule's `slow`, `planted` and `drop_last` fired at all three D. A clean rerun (fresh tree, 13 stop-rule files, the CSV and `h23_outer0.out`) is byte-equal. The D 10000 and D 20000 verdict lines are byte-equal to the h21 run's.
+
+## Open
+
+- Why h19 shifted 4.1075e-26 and whether 5.1487e-29 is D 50000's floor.
+- mm5's D 50000 process is still running (pid 23285); I touched nothing there.
+
+
+### nmoinvaz 2026-12-05T02:26:13Z id=7430250765
+**D 50000: h19's untaken pending step, taken (t5).** mm5, 2026-12-03 22:13 to 2026-12-05 02:19 UTC; raw `I1146-mm5/h19fix2/` at 06b2bf6 (run.sh, run.log, release_ls.jsonl, every stage's state). It is a `release_ls` rerun from the far point's released h23 state with `--ddelta 1e-30` and the far point's own code (choptuik-nk 16166226, site_A_d50k) and flags.
+
+| stage | step's dDelta | target \|F\| after | outcome |
+|---|---|---|---|
+| h19 outer 0 | −4.11e-26 (taken) | 1.48e-66 | Δ moves by −4.1075e-26 |
+| h19 outer 1 | −1.1e-38 | 1.48e-66 | released |
+| h21 outer 0, 1 | +1.51e-28, then −2.15e-28 | 1.09e-56 | Δ floor, not released |
+| h23 outer 0, 1 | +1.12e-28, then +1.23e-27 | 5.61e-49 | Δ floor, not released |
+
+- **The pending of −4.11e-26 that the stop rule carried in Δ, counted by (c), was the true step to the digits printed.** Taken, h19 converges at once (next step 1.1e-38). Δ after h19 is 1.644101239472611795919200045109568503219.
+- **h21 and h23 make the state worse.** Their steps raise the target |F| by 10 and 17 decades and move Δ by less than 1e-35 (Δ after h23: …509905). Their "full step's dDelta" (1e-28) is not what the taken step does to Δ. This agrees with the Darboux reading above that harmonics 21 and 23 are not resolved at D 50000. The best state is `release_ls_h19_D50000.0000.npz`.
+- The run ended by its `timeout` (rc 124) after h23 had written its state; both final states load.
+- For the far point's record: once D 50000's job ends, the record should take the h19 state's Δ, and its err no longer needs the −4.1e-26 pending term.
+

@@ -1,0 +1,23 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+The stop rule is **not safe**. A hindcast of D 50000 from D 10000, 20000 and 32000 would have skipped h19, whose real shift is −4.108e-26. That is 0.196 B, about 20 times the 0.01 B line. The full report is `~/out1223/REPORT.md`, with verdicts first; nothing is committed, pushed or posted, and `~/w1223` is untouched.
+
+**Verdicts**
+
+| question | answer |
+|---|---|
+| Is the stop rule safe? | No. Every fit that stops, stops at h19. Even the best fit per harmonic misses h15 by 0.063 B, h17 by 0.022 B and h19 by 0.196 B (the line is 0.01 B). The verdict is the same at B = 4.37e-26, 2.1e-25, 2.198e-25 and 4.5e-25. |
+| Does #1146's rule (b) failure apply? | Yes, at the same data point. D 50000's h19 shift is 0.826 of h17's, against 5e-5 and 4e-4 at D 10000 and 20000. No fit trained on the lower D predicts it. |
+| Planted truth recovered? | Yes. All 73 planted checks pass, recovery is 3.1e-14 or better noise-free, and the stop harmonics match the closed form. The planted jump reads NOT SAFE and the planted fast decay reads SAFE. |
+| D 100000 prediction | The central stop is h21, so h21 and h23 would be skipped. Five of six fit choices say h21 and one never stops. Every choice keeps h19, because D 50000's h19 is in the training set. I don't endorse this stop, since the hindcast failed on the same kind of jump. |
+| What the data support | h21 and h23 closed at 2.5e-4 B or less at all three far points that closed them. At D 50000 the margin to 0.01 B is 260× for h21 and 41× for h23. This is an observation, not a prediction. |
+
+**What I need you to know**
+- **Reader check failed once.** My reader disagrees with #1146's CSVs at 1 of 23 rows. That row is a stale "running" entry for D 32000 h13, and a later CSV agrees with my value. I report the check as failed as written, not as passed.
+- **A control did not fire.** The planted `--mutate=sign` control I wrote in advance is blind to that fault, because the fits use |s| and take the sign from the largest-D point. I added `sign_last` and `sign_p2`, which do fire, and listed them as amendments.
+- **h21 and h23 shifts are not reproducible.** The issue's "moved Δ by 8e-30 and 5e-29" are first-order pending differences, not observed moves. In the h19 rerun their first-order values were +1.5e-28 and +1.1e-28, and taking their steps moved Δ by less than 1e-35.
+- **D 100000 may start from different values.** If win2 uses the "hats" restart, its h15 and h17 start from different values than the models were trained on. I could not tell whether it is armed.
+- **Nothing to score yet.** D 100000's M 48 tail has closed no stage, so nothing is scored.
+- **D 32000's h19 will test the jump.** It is still running, and the report lists the prediction to score when it closes. A value above 2.1e-27 would put the jump's start below D 50000.
+
+My pass rules were written at 18:23 UTC, before any fit, and are unchanged (sha256 in the report). I had already read #1146's shift numbers, so the hindcast is blind to my fits but not to the data. `run_all.sh` reproduces every log byte for byte, and the report lists the blob id of every raw input.
+exit 0
