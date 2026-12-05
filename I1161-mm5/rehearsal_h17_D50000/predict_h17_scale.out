@@ -1,0 +1,14 @@
+C1 h15: hat vs k* here 1.98563e-9, CSV truth_err 1.98563e-9, relative difference 9.56e-7 ok
+   |c15| unscaled 4.848736e-11, truth_err x |c| = 9.6278e-20, eps 1.30712e-8, patch_err 1.57922e-7
+C1 h17: hat vs k* here 2.99214e-6, CSV truth_err 2.99214e-6, relative difference 3.94e-7 ok
+   |c17| unscaled 2.796983e-12, truth_err x |c| = 8.36896e-18, eps 2.38147e-6, patch_err 8.17969e-7
+C2 h15 dh from the CSV 9.6278e-20 against rehearsal 1's posted 4.81389e-20: 1.0 FAIL
+ratios dh / (distance of the held value to k* x |c|): old h15 0.5094, old h17 0.3431, rehearsal 1 h15 0.4388; median 0.4388, range 0.3431 to 0.5094
+old tail: own pending of stage 17 4.97123e-26 at dh 7.84887e-19: G17 = 6.3337e-8 per unit dh
+h15 secants (whole pending over dh): old outer 0 1.4147e-7 at dh 3.9002e-18, old outer 1 6.6409e-7 at dh 3.0004e-19, rehearsal 1 5.9992e-7 at dh 4.2243e-20; falling as dh^-0.6029; small over large 4.241
+
+6a  hat vs k* h17 2.99214e-6 = 1.256 eps (eps 2.38147e-6): predicted WATCH; plain patch vs k* h17 8.17969e-7 = 0.3435 eps; hat error / patch error 3.658
+6b  dh of stage 17 outer 0: central 3.672e-18, band 2.871e-18 to 4.263e-18; hat distance x |c17| 8.369e-18
+6c  own pending of stage 17 outer 0 (|dDelta_full(17, 0)| - |carried|): central 9.17e-26, band 4.59e-26 to 1.14e-24; cap 1e-25: central below it, band straddles it
+15  dh of stage 15 outer 0: rehearsal 1's 4.22427e-20 (same hat), band 15%; pending recorded, no bar (h17's hat shifts it)
+check: FAIL
