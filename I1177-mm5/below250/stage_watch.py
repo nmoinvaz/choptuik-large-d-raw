@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Sentinel beside a below250 run (README.md): prints EVENT lines and exits at the first new one; re-run it to wait for the next.
 
-    python3 -I stage_watch.py JOBDIR PID LIMIT10     LIMIT10: ten times the guess's predicted distance in Delta
+    python3 -I stage_watch.py JOBDIR PID LIMIT10 [--scale=F]    LIMIT10: ten times the guess's predicted distance in Delta;
+                                                     F multiplies every predicted stage time (the table's, from D 259.8994)
     python3 -I stage_watch.py --times JOBDIR [LIMIT10]   every event of a finished job, with its stage times (no state file)
     python3 -I stage_watch.py --selftest             planted logs: each rule fires on its fault and stays quiet on a healthy log
 
@@ -99,6 +100,10 @@ def scan(d, now, limit10, pid_alive=True):
 def main():
     if sys.argv[1:] == ["--selftest"]:
         sys.exit(selftest())
+    for a in sys.argv[1:]:
+        if a.startswith("--scale="):
+            STAGES[:] = [(n, t * float(a[8:])) for n, t in STAGES]
+    sys.argv = [a for a in sys.argv if not a.startswith("--scale=")]
     if sys.argv[1:2] == ["--times"]:
         for k, t, stop in scan(sys.argv[2], dt.datetime.now(dt.timezone.utc), float(sys.argv[3]) if len(sys.argv) > 3 else 1e9, False):
             print(f"{'STOP ' if stop else ''}{k}: {t}")

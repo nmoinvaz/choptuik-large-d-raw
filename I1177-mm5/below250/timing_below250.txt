@@ -1,12 +1,13 @@
-| stage | D 259.8994 (s) | D 245.6366 (s) | ratio |
+| stage | ref D 259.8994 (s) | P1 D 245.6366 (s) | P2 D 228.1312 (s) |
 |---|---|---|---|
-| jump | 16 | 10 | 0.62 |
-| gate_rls | 687 | 515 | 0.75 |
-| rls13 | 459 | 387 | 0.84 |
-| tail | 3741 | 2962 | 0.79 |
-| kstar | 603 | 464 | 0.77 |
-| total | 5506 (91.8 min) | 4338 (72.3 min) | 0.79 |
+| jump | 16 | 10 | 11 |
+| gate_rls | 687 | 515 | 713 |
+| rls13 | 459 | 387 | 390 |
+| tail | 3741 | 2962 | 3462 |
+| kstar | 603 | 464 | 629 |
+| total | 5506 (91.8 min) | 4338 (72.3 min) | 5205 (86.8 min) |
+| total / previous column | | 0.79 | 1.20 |
 
-total ~ D^p, p = 4.22 from the two totals
-predicted total at D 228.13125, 4 threads, alone on the machine: 3174 s = 53 min
-predicted total at D 216.13125, 4 threads, alone on the machine: 2527 s = 42 min
+total ~ D^p, p = 4.22 from the reference and P1 totals
+P2 D 228.13125: predicted total 3174 s = 53 min (4 threads, alone); measured 5205 s = 87 min, 1.64 x the prediction
+P3 D 216.13125: predicted total 2527 s = 42 min (4 threads, alone); not finished
