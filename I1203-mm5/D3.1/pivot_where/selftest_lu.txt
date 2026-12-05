@@ -1,0 +1,8 @@
+ok   selftest: shared prefix found: P 40 (planted 40)
+ok   selftest: A's extremes at the planted columns: found (10, 20), planted (10, 20)
+ok   selftest: B's extremes at the planted columns: found (10, 20), planted (10, 20)
+ok   selftest: prefix pivots bit-identical: pivots k < P of A and B
+ok   selftest: own pivots differ: pivots k >= P of A and B
+FAIL selftest: float64 LU against the planted pmin, pmax, ln|det|: pmin 1.000000e-06 (planted 1e-6), pmax 1.000000e+03 (1e3), sum ln -7.600902460 (-6.907755279)
+ok   selftest: a stored row reproduced bit for bit: ln -6.907755278982137 against -6.907755278982137
+pivot_where --selftest --mutate=lu: FAIL
