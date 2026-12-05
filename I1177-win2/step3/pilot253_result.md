@@ -42,5 +42,5 @@ All pass. No step reached twice its predicted time; no log was read for that rea
 
 ## What it says, and not
 
-One more point on the fit's side of the table: the fit's value matches a full solve at the band's low end, where no direct solve existed, to 1.2e-22, 0.09% of E. Nine direct solves from D 253.068 to 267 now sit within 2.1e-22 of the fit.
+One more point on the fit's side of the table: the fit's value matches a full solve at the band's low end, where no direct solve existed, to 1.2e-22, 0.09% of E. Nine direct solves from D 253.068 to 267 now sit within 2.0e-22 of the fit.
 Stop rule 5 does not apply (nothing failed). It does not test D 250 to 253 (the fit's data end at the record D 250) or non-analytic terms; the caveats of `notes/LADDER_BAND.md` stand.
