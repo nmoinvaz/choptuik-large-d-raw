@@ -21,7 +21,7 @@ e.PINNED = ((("a/pin7.jsonl",), ("a/pin5.jsonl",), "pins"),)
 e.pinned_state = lambda f, r: ""
 e.pinned_qd = lambda: {81.0: [(7, mp.mpf("1.6"), "q/pin7.jsonl", {"D": 81.0, "state": "x.npz"}),
                               (5, mp.mpf("1.6") + mp.mpf("5e-30"), "q/pin5.jsonl", {"D": 81.0, "state": "x.npz"})]}
-e.kf21_rows.moves = lambda: {}
+e.kf21_rows.moves = lambda: {81.0: 5e-23}
 rows = e.pinned_rows(79.0)
 for r in rows:
     r["D"] = str(r["D"])
