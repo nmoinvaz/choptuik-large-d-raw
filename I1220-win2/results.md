@@ -26,4 +26,4 @@ The jump holds harmonics 5-13 at the start's values (`--held 1`). The chain's ar
 | 228.13125 | 1.6888468398416212629 | 1.6888468398381705565 | +3.45e-12 | 1.5e-22, +1.60e-10 / 2.9e-24, -1.8e-13 |
 
 At D 206 today's full solve ended at 1.693616144903736113: the chain-started held jump sits 2.1e-12 above it, the degree-2 one 4.4e-13 above. So the stages after the jump (h5-h11, h13, the tail) start 5 times
-farther in Delta and about 30 times higher in the full system's max abs F; they are not run here, and no result of this test says they converge in as few steps.
+farther in Delta and about 27 times higher in the full system's max abs F; they are not run here, and no result of this test says they converge in as few steps.
