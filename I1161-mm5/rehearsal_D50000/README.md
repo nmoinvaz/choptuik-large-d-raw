@@ -53,7 +53,7 @@ A HIT in 5b/5d with 5c above its bar would say the G of the re-converged state d
 The re-converge and its gate took 7907 s (step 2's end to step 4's end), 2.2 h at D 50000 on mm5 at 10 threads. These are the
 rehearsal's seconds. The cost table's are the old tail's, and for the same operation (h15's two inner NK steps, 12 and 13 products in both) the
 old tail took 13824.1 s against 7376.6 s here: f = 1.874. `ev_hats.py` multiplies by f before its D 100000 scale of 5.39. Its first
-version did not and gave R = 11.8 h; the corrected R is 22.2 h (added 2026-12-05 12:00 UTC, after step 5).
+version did not and gave R = 11.8 h; the corrected R is 22.2 h (added 2026-12-05 11:35 UTC, after step 5).
 Step 5 (the release; bars 5a to 5d) is the next section.
 
 `h13_hat15.npz` was written by `patch_hats.py` blob eb5798d6 (the scripts' hashes are in `run.log`'s first line), which holds the hat at
