@@ -1,0 +1,137 @@
+start 07:02:12
+exports:
+  ok   export_qd.py /home/nathan/Source/raw-pinned-d50000: exit 0;   D  73.0000 Delta 1.7812396819309262 +3.994048e-18 +4.553e-35  solutions 1 spread - plan - err 2.4e-23 (kerne
+  ok   export_lowD.py --raw /home/nathan/Source/raw-pinned-d50000: exit 0; wrote /home/nathan/Source/choptuik-1098d50000/hp/data/gamma_tau_lowD.csv: 3 rows at D 3.044375, M' 96 to 160, 
+  ok   export_dd.py --raw /home/nathan/Source/raw-pinned-d50000: exit 0; 1263 points, D = 3.0431 .. 67.7671 -> /home/nathan/Source/choptuik-1098d50000/hp/data/delta_dd.csv; of them 34
+  ok   freezing_cut.py /home/nathan/Source/raw-pinned-d50000: exit 0;   D  73.000000 c13 9.2996612e-16 c15 -2.5823061e-18 c17 -5.8860039e-20 c21 3.6039152e-24
+  ok   kf21_rows.py /home/nathan/Source/raw-pinned-d50000: exit 0;   left out: D 73.1: B0 fails at rwD73.1_k17, rwD73.1_k21
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000: exit 0;   series  D 260.0 to 390.0
+  ok   track_c.py csv: exit 0;   D 400.0: Delta 1.669658064105, E 2.91e-10 (series fits)
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000: exit 0;   series  D 260.0 to 390.0
+checks of the master table:
+  ok   freezing_cut.py /home/nathan/Source/raw-pinned-d50000 --verify: exit 0; verify: 3 rows against /home/nathan/Source/raw-pinned-d50000: OK
+  ok   freezing_cut.py /home/nathan/Source/raw-pinned-d50000 --mutate=point: exit 1; verify: 3 rows against /home/nathan/Source/raw-pinned-d50000: 1 differ
+  ok   kf21_rows.py /home/nathan/Source/raw-pinned-d50000 --verify: exit 0; verify: 57 rows (56 kf21, 1 onestep) against /home/nathan/Source/raw-pinned-d50000: OK
+  ok   kf21_rows.py /home/nathan/Source/raw-pinned-d50000 --mutate=point: exit 1; verify: 57 rows (56 kf21, 1 onestep) against /home/nathan/Source/raw-pinned-d50000: 1 differ
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify: exit 0; verify: 2539 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=dd: exit 1; verify: 2537 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=qd: exit 1; verify: 2536 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=pinned: exit 1; verify: 2537 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=pinned_qd: exit 1; verify: 2537 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=gap: exit 1; verify: 2538 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=neighbours: exit 1; verify: 2538 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=cross: exit 1; verify: 2536 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=chain_fit: exit 1; verify: 2536 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  skip export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=chain: exit 2; no chain rows, so nothing to mutate
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=held: exit 1; verify: 2537 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=frontier: exit 1; verify: 2535 of 2540 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  skip export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=projector: exit 2; no projector rows, so nothing to mutate
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=t85: exit 1; verify: 2538 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=fits: exit 1; verify: 2537 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=fits_table: exit 1; verify: 2538 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=half: exit 1; verify: 2537 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  skip export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=qd_neighbours: exit 2; no qd_neighbours rows, so nothing to mutate
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=dm_neighbours: exit 1; verify: 2538 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  skip export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=one_sided: exit 2; no one_sided rows, so nothing to mutate
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=direct: exit 1; verify: 2537 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=series: exit 1; verify: 2537 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=weak_pivot: exit 1; verify: 2403 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=M: exit 1; verify: 2538 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=seconds: exit 1; verify: 2538 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=Delta: exit 1; verify: 2538 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=tau_gamma: exit 1; verify: 2539 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 44 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=cut_back: exit 1; verify: 2537 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=cut_pinned: exit 1; verify: 2538 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=kf21: exit 1; verify: 2535 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=onestep: exit 1; verify: 2538 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=unconverged: exit 1; verify: 2537 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=columns: exit 1; verify: 2538 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=missing: exit 1; verify: 2538 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify --mutate=companion: exit 1; verify: 2538 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --verify: exit 0; verify: 2539 of 2539 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  FAIL err_classes.py check: exit 1; verify: 2539 rows, 21 err_kinds in the table, 55 registry lines, 37 problems
+ojector: hp/export_delta_all.py:721 does not hold 'big[pe[1]] = pe[0]'
+DIFFERS: C3 projector first order: hp/export_delta_all.py:293 does not hold 'return val, "projector first order" if first else "projector"'
+DIFFERS: C3 residual first order: hp/export_delta_all.py:910 does not hold 'terms.append((abs(r["delta_bound_first_order"]), "residual first order"))'
+DIFFERS: C3 discretization: hp/export_delta_all.py:914 does not hold 'terms.append((max(disc), "discretization"))'
+DIFFERS: C3 last release: hp/export_delta_all.py:918 does not hold 'terms.append((abs(last), "last release"))'
+DIFFERS: C3 err_resid: hp/ladder_record.py:160 does not hold 'rec.update(err_resid=float(o["gain"]) * float(Fk)'
+DIFFERS: C3 err_tail: hp/ladder_record.py:128 does not hold 'err_tail = pend_sum + (rem or 0.0)'
+DIFFERS: C3 err_xcheck_horizon: hp/ladder_record.py:169 does not hold 'xc[name.strip()] = (float(val), basis.strip())'
+DIFFERS: C3 err_xcheck_M: hp/ladder_record.py:171 does not hold 'dm = abs(mp.mpf(rec["Delta"]) - mp.mpf(o["M_ref"]))'
+DIFFERS: C3 err_xcheck_machine: hp/ladder_record.py:169 does not hold 'xc[name.strip()] = (float(val), basis.strip())'
+DIFFERS: C3 err_xcheck_kernel: hp/ladder_record.py:169 does not hold 'xc[name.strip()] = (float(val), basis.strip())'
+DIFFERS: C3 err_steps: hp/ladder_record.py:45 does not hold 'err_steps=(0.0,'
+DIFFERS: C3 err_ks: hp/ladder_record.py:47 does not hold 'err_ks=(0.0,'
+DIFFERS: C3 err_kc: hp/ladder_record.py:49 does not hold 'err_kc=(0.0,'
+DIFFERS: C3 err_kt: hp/ladder_record.py:50 does not hold 'err_kt=(0.0,'
+DIFFERS: C3 err_arith: hp/ladder_record.py:51 does not hold 'err_arith=(1e-30,'
+DIFFERS: C3 none recorded: hp/export_delta_all.py:940 does not hold 'return "", "none recorded"'
+DIFFERS: C3 one-step: hp/export_delta_all.py:542 does not hold '(kf21_rows.ONESTEP, move)'
+DIFFERS: C3 one-step + cut: hp/export_delta_all.py:540 does not hold 'kf21_rows.ONESTEP'
+verify: 2539 rows, 21 err_kinds in the table, 55 registry lines, 37 problems
+  FAIL err_classes.py controls: exit 1; verify: control renamed_both  trips C10,C3,C5
+verify: control termclass     trips C10,C13,C3        
+verify: control colsum        trips C10,C13,C3        
+verify: control terms         trips C10,C11,C13,C3    
+verify: control rule          trips C10,C11,C13,C3    
+verify: control twounits      trips C10,C11,C13,C3    
+verify: control missing       trips C12,C13,C3        
+verify: control companion     trips C13,C3            
+verify: control class         trips C10,C2,C3,C4,C5,C6
+verify: control basis         trips C10,C3,C5,C6      
+verify: control row           trips C11,C3,C6         
+verify: control unregistered  trips C1,C3             
+verify: control line          trips C3                
+verify: control shares        trips C3,C4             
+verify: control rename        trips C10,C3,C5,C6,C7   
+verify: control xcheck        trips C10,C3,C6,C8      
+verify: control constant      trips C10,C3,C5          MISSES C9
+verify: control renamed_both  trips C10,C3,C5         
+  ok   export_gamma.py --verify: exit 0; verify: 102 rows (lowD 32, tau 3, dd 67), 12 with an err, 0 differences
+  ok   export_gamma.py --verify --mutate=terms: exit 1; verify: 102 rows (lowD 32, tau 3, dd 67), 12 with an err, 1 differences (mutate=terms)
+  ok   export_gamma.py --verify --mutate=missing: exit 1; verify: 102 rows (lowD 32, tau 3, dd 67), 12 with an err, 1 differences (mutate=missing)
+  ok   export_gamma.py --verify --mutate=gamma: exit 1; verify: 102 rows (lowD 32, tau 3, dd 67), 12 with an err, 1 differences (mutate=gamma)
+  ok   export_gamma.py --verify --mutate=drop: exit 1; verify: 102 rows (lowD 32, tau 3, dd 67), 12 with an err, 1 differences (mutate=drop)
+  FAIL err_classes.py check --table=data/gamma_all.csv: exit 1; verify: 102 rows, 2 err_kinds in the table, 55 registry lines, 37 problems
+projector: hp/export_delta_all.py:721 does not hold 'big[pe[1]] = pe[0]'
+DIFFERS: C3 projector first order: hp/export_delta_all.py:293 does not hold 'return val, "projector first order" if first else "projector"'
+DIFFERS: C3 residual first order: hp/export_delta_all.py:910 does not hold 'terms.append((abs(r["delta_bound_first_order"]), "residual first order"))'
+DIFFERS: C3 discretization: hp/export_delta_all.py:914 does not hold 'terms.append((max(disc), "discretization"))'
+DIFFERS: C3 last release: hp/export_delta_all.py:918 does not hold 'terms.append((abs(last), "last release"))'
+DIFFERS: C3 err_resid: hp/ladder_record.py:160 does not hold 'rec.update(err_resid=float(o["gain"]) * float(Fk)'
+DIFFERS: C3 err_tail: hp/ladder_record.py:128 does not hold 'err_tail = pend_sum + (rem or 0.0)'
+DIFFERS: C3 err_xcheck_horizon: hp/ladder_record.py:169 does not hold 'xc[name.strip()] = (float(val), basis.strip())'
+DIFFERS: C3 err_xcheck_M: hp/ladder_record.py:171 does not hold 'dm = abs(mp.mpf(rec["Delta"]) - mp.mpf(o["M_ref"]))'
+DIFFERS: C3 err_xcheck_machine: hp/ladder_record.py:169 does not hold 'xc[name.strip()] = (float(val), basis.strip())'
+DIFFERS: C3 err_xcheck_kernel: hp/ladder_record.py:169 does not hold 'xc[name.strip()] = (float(val), basis.strip())'
+DIFFERS: C3 err_steps: hp/ladder_record.py:45 does not hold 'err_steps=(0.0,'
+DIFFERS: C3 err_ks: hp/ladder_record.py:47 does not hold 'err_ks=(0.0,'
+DIFFERS: C3 err_kc: hp/ladder_record.py:49 does not hold 'err_kc=(0.0,'
+DIFFERS: C3 err_kt: hp/ladder_record.py:50 does not hold 'err_kt=(0.0,'
+DIFFERS: C3 err_arith: hp/ladder_record.py:51 does not hold 'err_arith=(1e-30,'
+DIFFERS: C3 none recorded: hp/export_delta_all.py:940 does not hold 'return "", "none recorded"'
+DIFFERS: C3 one-step: hp/export_delta_all.py:542 does not hold '(kf21_rows.ONESTEP, move)'
+DIFFERS: C3 one-step + cut: hp/export_delta_all.py:540 does not hold 'kf21_rows.ONESTEP'
+verify: 102 rows, 2 err_kinds in the table, 55 registry lines, 37 problems
+  ok   export_lowD.py --raw /home/nathan/Source/raw-pinned-d50000 --verify_picks: exit 0; verify: 170 of 170 clean rows have both series tails at most 1e-12
+  ok   export_lowD.py --raw /home/nathan/Source/raw-pinned-d50000 --mutate=pick: exit 1; verify: 169 of 170 clean rows have both series tails at most 1e-12
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --interp_check: exit 0; verify: 16 of 16 interpolated values within 1e-14 of their states
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --interp_check --mutate=interp: exit 1; verify: 0 of 16 interpolated values within 1e-14 of their states
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --lam_screen: exit 0; verify: lam screen, 344 of 344 backbone states within 1e-11 of their neighbours' polynomial or, 145 past D 250
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --lam_screen --mutate=lam: exit 1; verify: lam screen, 338 of 344 backbone states within 1e-11 of their neighbours' polynomial or, 145 past D 250
+  ok   export_delta_all.py /home/nathan/Source/raw-pinned-d50000 --lam_screen --mutate=lam_pred: exit 1; verify: lam screen, 343 of 344 backbone states within 1e-11 of their neighbours' polynomial or, 145 past D 250
+  ok   compare_published.py: exit 0;   EEG2026: 237 values, 237 compared, 106 within the stated uncertainty and our err; largest |diff| 2.01e-03 at
+  ok   compare_gamma_published.py: exit 0;   Bland2007: 21 values, 19 within their uncertainty; largest |diff| 1.22e-01 (Delta at D 5.0, periodicity of t
+tables:
+  freezing_cut.csv: 3 -> 3 rows, 0 new, 0 changed, 0 gone
+  delta_kf21.csv: 57 -> 57 rows, 0 new, 0 changed, 0 gone
+  delta_qd.csv: 53 -> 53 rows, 0 new, 0 changed, 0 gone
+  delta_dd_lowD.csv: 65 -> 65 rows, 0 new, 0 changed, 0 gone
+  gamma_tau_lowD.csv: 1 -> 1 rows, 0 new, 0 changed, 0 gone
+  delta_dd.csv: 1263 -> 1263 rows, 0 new, 0 changed, 0 gone
+  delta_all.csv: 2539 -> 2539 rows, 0 new, 1 changed, 0 gone
+  delta_err_terms.csv: 2539 -> 2539 rows, 0 new, 1 changed, 0 gone
+  delta_fits.csv: 220 -> 220 rows, 0 new, 0 changed, 0 gone
+  delta_series.csv: 170 -> 170 rows, 0 new, 0 changed, 0 gone
+FAILED

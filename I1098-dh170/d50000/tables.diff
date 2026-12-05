@@ -1,0 +1,20 @@
+diff --git a/hp/data/delta_all.csv b/hp/data/delta_all.csv
+index 81d07d6d..1198f9eb 100644
+--- a/hp/data/delta_all.csv
++++ b/hp/data/delta_all.csv
+@@ -2537,4 +2537,4 @@ D,Delta,M,kind,seconds,err,err_kind,source,published_ref,published_Delta,publish
+ 8000.0,1.64519021227104726086785096266598692600951050225420558038644809149,48,direct,65975,7.0e-26,"ladder err_sum (first order to k*, estimator past it, cross-checks)",I1098-mac-a/ladder_records/D8000/direct_s.jsonl:1,,,,I1098-mac-a/ladder_records/D8000/release_ls_h23_D8000.0000.npz,1.6451902122710473,-7.553304665781266e-17,4.291173047682397e-33,-3.087895716020483e-49
+ 10000.0,1.644930989750304408592326264127502935250806408687818586216422083368,48,direct,,4.4e-26,"ladder err_sum (first order to k*, estimator past it, cross-checks)",I1098-mac-a/ladder_records/D10000/direct_s.jsonl:1,,,,I1098-mac-a/ladder_records/D10000/release_ls_h23_D10000.0000.npz,1.6449309897503044,2.4347498448563153e-17,7.941465778876102e-34,7.499741758846283e-50
+ 20000.0,1.644412438391850587614423322259381020717179048783007525924979302424265,48,direct,,5.5e-26,"ladder err_sum (first order to k*, estimator past it, cross-checks)",I1098-mac-a/ladder_records/D20000/direct_s.jsonl:1,,,,I1098-mac-a/ladder_records/D20000/release_ls_h23_D20000.0000.npz,1.6444124383918506,3.773531436047915e-18,3.349601901828268e-34,-8.647083451111905e-53
+-50000.0,1.644101238847922219139403432362086469532728079465526922405243118063,32,direct,,,held bias not estimated,I1088-mm5/L50000/direct_s.jsonl:1,,,,I1088-mm5/L50000/lastnode_D50000.0000_step.npz,1.6441012388479221,7.736687498416176e-17,2.9786318561130726e-33,1.282927060844254e-49
++50000.0,1.644101239472611795919200045109568503218548719427442624134322523967,48,direct,,2.2e-25,"ladder err_sum (first order to k*, estimator past it, cross-checks)",I1098-mm5/ladder/D50000/record/direct_s.jsonl:1,,,,I1098-mm5/ladder/D50000/record/release_ls_h19_D50000.0000.npz,1.6441012394726118,2.079162491624647e-17,-9.234909052670783e-34,-4.349237145519837e-50
+diff --git a/hp/data/delta_err_terms.csv b/hp/data/delta_err_terms.csv
+index 1518139e..cac5f16b 100644
+--- a/hp/data/delta_err_terms.csv
++++ b/hp/data/delta_err_terms.csv
+@@ -2537,4 +2537,4 @@ D,err_bound,err_estimator,err_xcheck,err_rule,err_class,err_terms
+ 8000.0,,2.4e-26,4.6e-26,sum,estimator,err_resid:estimator:2.6e-32;err_tail:estimator:2.4e-26;err_xcheck_M:cross-check:4.6e-26;err_steps:estimator:0.0e+00;err_ks:estimator:0.0e+00;err_kc:estimator:0.0e+00;err_kt:estimator:0.0e+00;err_arith:estimator:1.0e-30;missing:err_xcheck_horizon|err_xcheck_machine|err_xcheck_kernel
+ 10000.0,,4.4e-26,,sum,estimator,err_resid:estimator:2.1e-26;err_tail:estimator:2.2e-26;err_steps:estimator:0.0e+00;err_ks:estimator:0.0e+00;err_kc:estimator:0.0e+00;err_kt:estimator:0.0e+00;err_arith:estimator:1.0e-30;missing:err_xcheck_horizon|err_xcheck_M|err_xcheck_machine|err_xcheck_kernel
+ 20000.0,,5.5e-26,,sum,estimator,err_resid:estimator:3.2e-26;err_tail:estimator:2.3e-26;err_steps:estimator:0.0e+00;err_ks:estimator:0.0e+00;err_kc:estimator:0.0e+00;err_kt:estimator:0.0e+00;err_arith:estimator:1.0e-30;missing:err_xcheck_horizon|err_xcheck_M|err_xcheck_machine|err_xcheck_kernel
+-50000.0,,,,max,,"missing:held bias, first order"
++50000.0,,2.2e-25,,sum,estimator,err_resid:estimator:2.1e-25;err_tail:estimator:8.3e-27;err_steps:estimator:0.0e+00;err_ks:estimator:0.0e+00;err_kc:estimator:0.0e+00;err_kt:estimator:0.0e+00;err_arith:estimator:1.0e-30;missing:err_xcheck_horizon|err_xcheck_M|err_xcheck_machine|err_xcheck_kernel
