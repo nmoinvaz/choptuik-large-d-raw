@@ -1,0 +1,18 @@
+rb_test start 2026-12-05 23:00:21 UTC; mutate '-'; kernel {'path': '/Users/nathan/venv-i1157/lib/python3.14/site-packages/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble-6.4.0', 'multishoot-5.3.2']}; python-flint 0.9.0; worktree /Users/nathan/Source/choptuik-1129 at 7ef20bd5; args --planted=/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/96af23f0-8bc6-4d46-89e9-788d95b17db4/scratchpad/i1129raw/planted --nmax=24 --ritz_k=28 --cache=/Users/nathan/Source/choptuik-large-d-raw/I1230-mm5/rb_test/rb_F.json --out=/Users/nathan/Source/choptuik-large-d-raw/I1230-mm5/rb_test/rb_test.json
+hpkernel.__file__ /Users/nathan/venv-i1157/lib/python3.14/site-packages/hpkernel/__init__.py
+state /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/96af23f0-8bc6-4d46-89e9-788d95b17db4/scratchpad/i1129raw/planted/start/D1000_zJ0.5.npz: D 1000.0 N 499 M 48 L 289 kfreeze 31 kc 200; F_full ks 1517 a 8.0, F_noB ks 498 a 2.0
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-large-d-raw/I1230-mm5/rb_test/rb_test.py", line 193, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/choptuik-large-d-raw/I1230-mm5/rb_test/rb_test.py", line 107, in main
+    sA, sF = q.solver(mt, D, N - 1, q.A0M), q.solver(mt, D, ksf, q.AF)
+             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/96af23f0-8bc6-4d46-89e9-788d95b17db4/scratchpad/i1129raw/planted/planted_s2.py", line 71, in solver
+    s = form_s.make_solver_s(D, int(mt["M"]), mt["nodes"], kt=int(mt.get("kt", 36)), kc=KC, ks=ks, threads=2,
+                             kfreeze=KFREEZE, segs=None, mob=a)
+  File "/Users/nathan/Source/choptuik-1129/hp/form_s.py", line 98, in make_solver_s
+    s = make_solver(D, M, nodes=nodes, kt=kt, kc=kc, ks=ks, threads=threads, kfreeze=kfreeze)
+  File "/Users/nathan/venv-i1157/lib/python3.14/site-packages/hpkernel/driver.py", line 97, in make_solver
+    s = Solver(M, float(nh[0]), float(nl[0]), dh, dl, ph, pl, nodes, segs or [], kt, kc, ks, threads, a, b, match_node)
+ValueError: need at least two nodes
