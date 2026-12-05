@@ -1,0 +1,205 @@
+{
+ "bar": {
+  "ok": 10.0,
+  "watch": 1.0
+ },
+ "dps": 50,
+ "sites": [
+  {
+   "func": "np.fft.rfft",
+   "where": "largeD_profiles.py:48",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 3.607108928004206e-16,
+   "max_err_result": 5.063529992691612e-07,
+   "max_cond": 1.0,
+   "shapes": [
+    [
+     96
+    ]
+   ],
+   "tol": null,
+   "err_last": 3.607108928004206e-16,
+   "cond_last": 1.0,
+   "by_via": {
+    "harmonics": {
+     "audited": 1,
+     "max_err": 3.607108928004206e-16,
+     "max_err_result": 5.063529992691612e-07,
+     "max_cond": 1.0
+    }
+   },
+   "rows": [
+    {
+     "func": "np.fft.rfft",
+     "where": "largeD_profiles.py:48",
+     "via": "harmonics",
+     "shape": [
+      96
+     ],
+     "cond": 1.0,
+     "err": 3.607108928004206e-16,
+     "err_result": 5.063529992691612e-07,
+     "N": 96
+    }
+   ],
+   "err_median": 3.607108928004206e-16,
+   "err_p90": 3.607108928004206e-16
+  },
+  {
+   "func": "np.mean",
+   "where": "largeD_F_all.py:40",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 1.954792798985453e-16,
+   "max_err_result": 1.954792798985453e-16,
+   "max_cond": 1.0,
+   "shapes": [
+    [
+     48
+    ]
+   ],
+   "tol": null,
+   "err_last": 1.954792798985453e-16,
+   "cond_last": 1.0,
+   "by_via": {
+    "": {
+     "audited": 1,
+     "max_err": 1.954792798985453e-16,
+     "max_err_result": 1.954792798985453e-16,
+     "max_cond": 1.0
+    }
+   },
+   "rows": [
+    {
+     "func": "np.mean",
+     "where": "largeD_F_all.py:40",
+     "via": "",
+     "shape": [
+      48
+     ],
+     "cond": 1.0,
+     "err": 1.954792798985453e-16,
+     "err_result": 1.954792798985453e-16,
+     "reference": "exact"
+    }
+   ],
+   "err_median": 1.954792798985453e-16,
+   "err_p90": 1.954792798985453e-16
+  },
+  {
+   "func": "np.mean",
+   "where": "largeD_F_all.py:39",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 7.521539335387269e-17,
+   "max_err_result": 7.521539335387269e-17,
+   "max_cond": 1.0,
+   "shapes": [
+    [
+     48
+    ]
+   ],
+   "tol": null,
+   "err_last": 7.521539335387269e-17,
+   "cond_last": 1.0,
+   "by_via": {
+    "": {
+     "audited": 1,
+     "max_err": 7.521539335387269e-17,
+     "max_err_result": 7.521539335387269e-17,
+     "max_cond": 1.0
+    }
+   },
+   "rows": [
+    {
+     "func": "np.mean",
+     "where": "largeD_F_all.py:39",
+     "via": "",
+     "shape": [
+      48
+     ],
+     "cond": 1.0,
+     "err": 7.521539335387269e-17,
+     "err_result": 7.521539335387269e-17,
+     "reference": "exact"
+    }
+   ],
+   "err_median": 7.521539335387269e-17,
+   "err_p90": 7.521539335387269e-17
+  },
+  {
+   "func": "np.sqrt",
+   "where": "largeD_F_all.py:36",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 6.835808657661923e-17,
+   "max_err_result": 6.835808657661923e-17,
+   "max_cond": 0.5,
+   "shapes": [
+    []
+   ],
+   "tol": null,
+   "err_last": 6.835808657661923e-17,
+   "cond_last": 0.5,
+   "by_via": {
+    "": {
+     "audited": 1,
+     "max_err": 6.835808657661923e-17,
+     "max_err_result": 6.835808657661923e-17,
+     "max_cond": 0.5
+    }
+   },
+   "rows": [
+    {
+     "func": "np.sqrt",
+     "where": "largeD_F_all.py:36",
+     "via": "",
+     "shape": [],
+     "cond": 0.5,
+     "err": 6.835808657661923e-17,
+     "err_result": 6.835808657661923e-17
+    }
+   ],
+   "err_median": 6.835808657661923e-17,
+   "err_p90": 6.835808657661923e-17
+  },
+  {
+   "func": "np.sqrt",
+   "where": "largeD_F_all.py:39",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 6.835808657661923e-17,
+   "max_err_result": 6.835808657661923e-17,
+   "max_cond": 0.5,
+   "shapes": [
+    []
+   ],
+   "tol": null,
+   "err_last": 6.835808657661923e-17,
+   "cond_last": 0.5,
+   "by_via": {
+    "": {
+     "audited": 1,
+     "max_err": 6.835808657661923e-17,
+     "max_err_result": 6.835808657661923e-17,
+     "max_cond": 0.5
+    }
+   },
+   "rows": [
+    {
+     "func": "np.sqrt",
+     "where": "largeD_F_all.py:39",
+     "via": "",
+     "shape": [],
+     "cond": 0.5,
+     "err": 6.835808657661923e-17,
+     "err_result": 6.835808657661923e-17
+    }
+   ],
+   "err_median": 6.835808657661923e-17,
+   "err_p90": 6.835808657661923e-17
+  }
+ ],
+ "skipped": []
+}
