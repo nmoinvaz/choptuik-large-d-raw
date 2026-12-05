@@ -1,0 +1,16 @@
+use row  : 162 rows,  12 with the decimal equal to the double (shift <= 1e-30), |shift|/E median 6.41, max 1.5e+06, 138 above 1 E, 108 above 3 E
+use check:  12 rows,   4 with the decimal equal to the double (shift <= 1e-30), |shift|/E median 3.83, max 54.7, 7 above 1 E, 6 above 3 E
+use open :   1 rows,   1 with the decimal equal to the double (shift <= 1e-30), |shift|/E median 5.28e-15, max 5.28e-15, 0 above 1 E, 0 above 3 E
+largest |shift|/E:
+  D   2828.4271247461903 row   E 8.45e-26  (D_dec - D_f)/ulp +0.215  shift +1.267e-19 = +1.5e+06 E
+  D    5656.854249492381 row   E 6.85e-26  (D_dec - D_f)/ulp -0.345  shift -1.016e-19 = -1.48e+06 E
+  D    259.7147685161124 row   E 7.23e-20  (D_dec - D_f)/ulp +0.496  shift +4.251e-18 = +58.8 E
+  D    259.7719259903524 row   E 7.18e-20  (D_dec - D_f)/ulp +0.491  shift +4.206e-18 = +58.5 E
+  D    259.8764766196102 row   E 7.11e-20  (D_dec - D_f)/ulp +0.471  shift +4.034e-18 = +56.7 E
+  D               265.08 check E 4.21e-20  (D_dec - D_f)/ulp +0.280  shift +2.304e-18 = +54.7 E
+  D    259.8068461572129 row   E 7.16e-20  (D_dec - D_f)/ulp +0.457  shift +3.915e-18 = +54.7 E
+  D     259.419256816927 row   E 7.44e-20  (D_dec - D_f)/ulp +0.443  shift +3.806e-18 = +51.2 E
+the three rows:
+  D                400.0 row   E 9.08e-24  (D_dec - D_f)/ulp +0.000  shift -1.958e-40 = -2.16e-17 E
+  D   2828.4271247461903 row   E 8.45e-26  (D_dec - D_f)/ulp +0.215  shift +1.267e-19 = +1.5e+06 E
+  D    5656.854249492381 row   E 6.85e-26  (D_dec - D_f)/ulp -0.345  shift -1.016e-19 = -1.48e+06 E
