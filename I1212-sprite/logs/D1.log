@@ -1,0 +1,22 @@
+# id: D1
+# dir: /home/sprite/w1212
+# cmd: /home/sprite/venv/bin/python check_numbers.py ladder_fit_band
+# start: 2026-12-05 16:53
+Traceback (most recent call last):
+  File "/home/sprite/w1212/check_numbers.py", line 4923, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w1212/check_numbers.py", line 4884, in main
+    groups = [(fn.__name__, fn()) for fn in CHECKS]
+                            ~~^^
+  File "/home/sprite/w1212/check_numbers.py", line 500, in hopf_law
+    import hopf_amp_mode as H
+  File "/home/sprite/w1212/hp/hopf_amp_mode.py", line 35, in <module>
+    from gamma_dd import best_solver  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w1212/hp/gamma_dd.py", line 57, in <module>
+    from hpkernel.driver import dd_from_mp, make_solver, load, lm_solve, newton_solve, plow_odd, resample_z  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'hpkernel'
+EXIT 1
+# end: 2026-12-05 16:53

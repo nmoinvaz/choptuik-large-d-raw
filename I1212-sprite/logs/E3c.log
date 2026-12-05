@@ -1,0 +1,19 @@
+# id: E3c
+# dir: /home/sprite/w1212/hp
+# cmd: /home/sprite/venv/bin/python i1087/predict.py /home/sprite/out1212/raw-clone/I1098-mac-a/ladder_records --targets=5656.854249 --seeds=40 --shift_record=5555 --out=/home/sprite/out1212/pred5656
+# start: 2026-12-05 17:06
+ladder: 22 records, D 250, 300, 360, 432, 519, 622, 747, 896, 1000, 1291, 1549, 2000, 2231, 2828, 3214, 4000, 4628, 5555, 6666, 8000, 10000, 20000
+rule on the real records: D0 250, central (at x = 0) ['1/D', 0, 12], 12 candidates
+  planted T1 done
+  planted T2 done
+  planted T3 done
+  planted T4 done
+  planted T5 done
+D 5656.854249: Delta_pred 1.645726967109547628390122459084002575340 +- 6.85e-26 (F_t 2.07 x max(h 1.62e-26, s 3.31e-26)); central 1/D/0/12; candidates' range -6.19e-27 .. +2.62e-26
+    candidates less the central: 1/D/0/13 -6.19e-27, 1/(D-1)/0/13 -6.14e-27, 1/(D-2)/0/13 -6.09e-27, 1/D/1/12 -5.19e-27, 1/(D-1)/1/12 -5.12e-27, 1/(D-2)/1/12 -5.00e-27, 1/D/0/12 +0.00e+00, 1/(D-1)/0/12 +3.85e-28, 1/(D-2)/0/12 +1.14e-27, 1/D/1/11 +6.64e-27, 1/(D-1)/1/11 +1.32e-26, 1/(D-2)/1/11 +2.62e-26
+    planted: T1 quoted 100% cover 95% (n 20) |err| max 7.3e-26; T2 quoted 98% cover 100% (n 19) |err| max 8.3e-26; T3 quoted 100% cover 100% (n 20) |err| max 8.2e-26; T4 quoted 100% cover 100% (n 20) |err| max 8.3e-26; T5 quoted 98% cover 100% (n 19) |err| max 7.9e-26
+    check (T1-T3 cover >= 90%): PASS; control tight (F_t/10: T1 10%, T2 26%, T3 30%): fired
+control shift (D 5555 + 6.8e-25): fired (no quote)
+exit 0: checks PASS, controls tight fired, shift fired
+EXIT 0
+# end: 2026-12-05 17:06

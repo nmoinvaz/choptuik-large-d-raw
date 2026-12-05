@@ -1,0 +1,21 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+Report is at `~/out1212/REPORT.md`. The worktree `~/w1212` is clean. Nothing was committed, pushed or posted.
+
+**Control: passes.** The comparator flagged every quote altered by ±1 in its last digit (88 of 88), and the pass rule was written to REPORT.md before the comparison ran on the real logs.
+
+**Numbers:** 88 quoted numbers across the two notes (49 FORMULA_FORMS, 12 of its cut section, 27 LADDER_BAND). All 88 match the printed values to the digits quoted. One is a rounding boundary: the note's ρ max 3.6×10⁹ against a printed 3.55×10⁹. The printed value has only three digits, so the match is decided by round-half-even alone.
+
+**Commands (27 rows in the report):**
+- **Match:** `formula.py`, `series_digits.py --check`, `formula_cut_fit.py --verify` (byte for byte), `formula_cut.py` and its `--mutate` control (fails at 999.89σ, as the note says), `plot_delta.py --raw` (4.3e-08), the regenerated `ladder_fit_band.csv` (1750 of 1750 fields equal to the stored file), `track_c.py chain_rows` and its `--mutate=old`, `err_classes.py check` and `--mutate=terms`.
+- **Differs:** `formula_all.py --refit` prints refit distances 2× to 9× away from the Mac values quoted in FORMULA_FORMS.md. The note says the refit is machine-dependent.
+- **Fails as written:** `jump.py series_check` (both forms) and `check_numbers.py ladder_fit_band` need `hpkernel`, which this sprite lacks. I ran `series_check` through a stub. I ran `ladder_fit_band` alone through its function: 83 of 83 pass, and its shift control fires.
+- **Not completed:** `short_forms.py` ran to the 600 s limit and was killed with no output. The `--selftest` runs about 10 minutes and passes.
+- **Not run:** `export_delta_all.py --verify` needs the pinned raw tree (30,057 files). I did not fetch it.
+
+**Discrepancy to look at:** the ladder fit's Δ at D 2828.427 and D 5656.854 depends on the target list. Running one target alone gives Δ 3.3×10⁻¹³ and 1.6×10⁻¹³ away from the stored file. The E values there are about 8×10⁻²⁶, so the run-to-run spread is about 10¹³ times E. D 1414 agrees to all digits. The note's held-bias rows are not changed at the digits quoted, but the claim that E bounds the fit's variation does not hold for these two D. I did not diagnose the cause.
+
+**Deviations from the commands as written:**
+- `python3` on the sprite has no numpy, so every script ran with `~/venv/bin/python`.
+- The raw-data repository was fetched into my own sparse, blobless clone (`~/out1212/raw-clone`). I did not touch `~/raw`.
+- Outputs went to `~/out1212`, not the tracked files (`--out`, `-o`).
+exit 0

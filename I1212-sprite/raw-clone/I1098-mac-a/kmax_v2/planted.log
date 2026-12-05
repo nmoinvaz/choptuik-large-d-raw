@@ -1,0 +1,19 @@
+PASS geometric r 0.013, unpatched: exit 0 (want 0); c19 +2.197e-20, c21 +2.856e-22, c23 +3.713e-24; r 0.013 (bar 0.05); the geometric remainder past h21 3.76e-24 (information; err_tail is the record's); h23: 0 steps, pending +3.71e-24: kmax 23 suffices
+PASS geometric r 0.1, unpatched: exit 2 (want 2); c19 +1.000e-17, c21 +1.000e-18, c23 +1.000e-19; r 0.1 (bar 0.05); the geometric remainder past h21 1.11e-19 (information; err_tail is the record's); h23: 0 steps, pending +1.00e-19: extend to h25
+PASS patched, changes 1e-29 (noise): exit 0 (want 0); c19 +6.000e-30, c21 +6.000e-30, c23 -1.000e-29; |c21|, |c23| at or below the floor 1e-27: r not measured; remainder past h23 at the bar rate 5.26e-31 (information; err_tail is the record's); h23: 0 steps, pending -1.40e-26: kmax 23 suffices
+PASS control: patched, h23 turn 5e-27: exit 2 (want 2); c19 +6.000e-30, c21 +6.000e-30, c23 +5.000e-27; r 1 (bar 0.05); the geometric remainder past h21 inf (information; err_tail is the record's); h23: 0 steps, pending -8.99e-27: extend to h25
+PASS control: patched, c21 3e-27: exit 2 (want 2); c19 +6.000e-30, c21 +3.000e-27, c23 -1.000e-29; r 500 (bar 0.05); the geometric remainder past h21 inf (information; err_tail is the record's); h23: 0 steps, pending -1.10e-26: extend to h25
+PASS control: patched, h23 took a step: exit 2 (want 2); c19 +6.000e-30, c21 +6.000e-30, c23 -1.000e-29; |c21|, |c23| at or below the floor 1e-27: r not measured; remainder past h23 at the bar rate 5.26e-31 (information; err_tail is the record's); h23: 1 steps, pending +1.00e-40: extend to h25
+PASS control: patched, --floor 1e-31: exit 2 (want 2); c19 +6.000e-30, c21 +6.000e-30, c23 -1.000e-29; r 1 (bar 0.05); the geometric remainder past h21 inf (information; err_tail is the record's); h23: 0 steps, pending -1.40e-26: extend to h25
+PASS stored D1291/tail_release_ls.jsonl: v1 exit 0, v2 exit 0, |dr| 0.0e+00
+PASS stored D1549/tail_release_ls.jsonl: v1 exit 0, v2 exit 0, |dr| 0.0e+00
+PASS stored D2000/tail_release_ls.jsonl: v1 exit 0, v2 exit 0, |dr| 0.0e+00
+PASS stored D2231/tail_release_ls.jsonl: v1 exit 0, v2 exit 0, |dr| 0.0e+00
+PASS stored D2828/tail_release_ls.jsonl: v1 exit 0, v2 exit 0, |dr| 0.0e+00
+PASS stored D3214/tail_release_ls.jsonl: v1 exit 0, v2 exit 0, |dr| 3.0e-04
+PASS stored D4000/tail_release_ls.jsonl: v1 exit 0, v2 exit 0, |dr| 0.0e+00
+PASS stored D4628/tail_release_ls.jsonl: v1 exit 0, v2 exit 0, |dr| 3.0e-04
+PASS stored D5555/tail_release_ls.jsonl: v1 exit 1, v2 exit 1, |dr| 0.0e+00
+PASS stored D6666/tail_release_ls.jsonl: v1 exit 1, v2 exit 1, |dr| 0.0e+00
+PASS stored D8000/tail_release_ls.jsonl: v1 exit 0, v2 exit 0, |dr| 1.0e-04
+18 of 18 pass

@@ -1,0 +1,21 @@
+ladder X (given: D 250, 300, 360, 432, 519, 622, 747, 896, 1000, 1291, 1549, 2000, 2231, 2828, 3214, 4000, 4628, 5555, 6666, 8000, 10000, 20000, 50000): 23 points, D 250, 300, 360, 432, 519, 622, 747, 896, 1000, 1291, 1549, 2000, 2231, 2828, 3214, 4000, 4628, 5555, 6666, 8000, 10000, 20000, 50000
+    worst: 2.55 T2 sigma 1e-25 g7: err +6.16e-25 h 1.54e-25 s 2.41e-25 K 14 D0 250 central 1/(D-1); candidates 1/(D-1)/1/13 1/(D-2)/0/14 1/D/0/14 1/(D-1)/0/14 1/(D-2)/1/15 1/(D-2)/1/14 1/(D-1)/1/14 1/D/1/14 1/(D-2)/0/15 1/(D-1)/0/15 1/D/0/15 1/D/1/13
+    worst: 2.29 T3 sigma 1e-25 g9: err +3.75e-25 h 1.03e-25 s 1.63e-25 K 13 D0 250 central 1/D; candidates 1/D/0/14 1/(D-1)/0/14 1/(D-2)/0/14 1/D/1/13 1/(D-1)/1/13 1/(D-2)/1/13 1/D/0/13 1/(D-1)/0/13 1/(D-2)/0/13 1/D/1/12 1/(D-1)/1/12 1/(D-2)/1/12
+    worst: 2.05 T1 sigma 1e-25 g9: err +2.57e-25 h 8.87e-26 s 1.25e-25 K 11 D0 250 central 1/(D-2); candidates 1/D/0/11 1/D/1/11 1/(D-1)/1/11 1/(D-1)/0/12 1/D/0/12 1/(D-2)/0/12 1/(D-2)/1/11 1/(D-1)/0/11 1/(D-2)/1/12 1/(D-1)/1/12 1/D/1/12 1/(D-2)/0/13
+    worst: 1.94 T4 sigma 1e-25 g6: err +3.14e-25 h 1.62e-25 s 1.49e-25 K 11 D0 300 central 1/D; candidates 1/D/2/12 1/(D-1)/2/12 1/(D-2)/2/12 1/D/1/14 1/(D-1)/1/14 1/(D-2)/1/14 1/D/2/11 1/(D-1)/2/11 1/(D-2)/2/11 1/(D-2)/1/15 1/(D-1)/1/15 1/D/1/15
+    worst: 1.91 T3 sigma 1e-25 g7: err +3.78e-25 h 8.74e-26 s 1.98e-25 K 14 D0 250 central 1/(D-1); candidates 1/(D-1)/1/13 1/(D-2)/1/13 1/D/1/13 1/D/0/13 1/(D-1)/0/13 1/(D-2)/0/14 1/(D-1)/0/14 1/D/0/14 1/(D-2)/0/13 1/D/1/12 1/(D-1)/1/12 1/(D-2)/1/12
+    worst: 1.86 T4 sigma 1e-25 g7: err +6.01e-25 h 1.42e-25 s 3.22e-25 K 16 D0 250 central 1/(D-2); candidates 1/D/0/15 1/(D-1)/0/15 1/(D-2)/0/15 1/D/1/14 1/(D-1)/1/14 1/(D-2)/1/14 1/(D-2)/0/16 1/(D-1)/0/16 1/D/0/16 1/(D-2)/1/13 1/(D-1)/1/13 1/D/1/13
+  F = 2.55 (largest |err| / max(h, s) over 52 calibration cases of T1+T2+T3+T4)
+  T1 sigma 1e-25: quoted 100%  F*E med 3.3e-25  90% 4.0e-25  |err| med 9.1e-26 max 2.6e-25  cover(val) 100%  sys ok  K* 12  D0 250
+  T1: sigma needed for F*E (90%) <= 1e-20: 1e-25 (K* 12, D0 250)
+  T2 sigma 1e-25: quoted 100%  F*E med 6.9e-25  90% 9.0e-25  |err| med 1.6e-25 max 6.2e-25  cover(val) 100%  sys ok  K* 14  D0 250
+  T2: sigma needed for F*E (90%) <= 1e-20: 1e-25 (K* 14, D0 250)
+  T3 sigma 1e-25: quoted 100%  F*E med 4.2e-25  90% 5.1e-25  |err| med 1.0e-25 max 4.7e-25  cover(val) 100%  sys ok  K* 13  D0 250
+  T3: sigma needed for F*E (90%) <= 1e-20: 1e-25 (K* 13, D0 250)
+  T4 sigma 1e-25: quoted 100%  F*E med 8.0e-25  90% 8.2e-25  |err| med 2.0e-25 max 6.0e-25  cover(val) 100%  sys ok  K* 14  D0 250
+  T4: sigma needed for F*E (90%) <= 1e-20: 1e-25 (K* 14, D0 250)
+  T5 sigma 1e-25: quoted 100%  F*E med 4.9e-25  90% 6.4e-25  |err| med 2.0e-25 max 5.8e-25  cover(val)  90%  sys ok  K* 13  D0 250
+  T5: sigma needed for F*E (90%) <= 1e-20: 1e-25 (K* 13, D0 250)
+table: sigma per point needed for Delta_inf to 1e-20 (F max(h, s), 90th percentile over seeds)
+  lad  ladder                                       F  T1            T2            T3            T4            T5          
+  X    given: D 250, 300, 360, 432, 519, 622, 747, 896, 1000, 1291, 1549, 2000, 2231, 2828, 3214, 4000, 4628, 5555, 6666, 8000, 10000, 20000, 50000  2.55  1e-25 K12     1e-25 K14     1e-25 K13     1e-25 K14     1e-25 K13   

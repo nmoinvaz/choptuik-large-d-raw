@@ -1,0 +1,15 @@
+# id: A2
+# dir: /home/sprite/w1212/hp
+# cmd: /home/sprite/venv/bin/python short_forms.py --selftest
+# start: 2026-12-05 17:03
+planted, D 70-100, 3 terms: miss 1.9e-04 within spread 1.5e-03: ok
+planted, D 70-100, 4 terms: miss 1.4e-16 within spread 1.1e-15: ok
+planted, D 70-100, 5 terms: miss 1.3e-16 within spread 1.3e-15: ok
+planted, D 100-200, 3 terms: miss 3.5e-04 within spread 2.8e-03: ok
+planted, D 100-200, 4 terms: miss 5.0e-15 within spread 1.5e-14: ok
+planted, D 100-200, 5 terms: miss 1.4e-14 within spread 1.9e-13: ok
+control 1 (plus 0.01/sqrt(D)), D 100-200, 8 terms: spread 1.1e-05 against the analytic case's 7.6e-11 (miss 2.7e-06): widens, as it must
+control 2: a value off by twice the spread is outside it: ok
+selftest ok
+EXIT 0
+# end: 2026-12-05 17:13

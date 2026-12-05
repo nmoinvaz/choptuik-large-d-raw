@@ -1,0 +1,21 @@
+PASS D 50000 h15: floor record F 4.2347e-58 (Delta floor at outer 1, not released) = the log's 4.23e-58 to 3 digits
+PASS control: F of the floor record times 10 must differ from the log's number
+PASS D 50000 h13 still takes its release record
+PASS control: no h15 record exits
+PASS control: a stop with done false and no ddelta_floor exits
+PASS control: h17's records do not stand in for h15
+PASS a release after a floor stop is taken
+PASS a floor stop after a release is taken
+PASS D10000: F_before 6.319508e-56 (release) = stored 6.319508e-56
+PASS control: D10000: F times (1 + 1e-9) must differ from stored
+PASS D1549: F_before 1.578191e-53 (release) = stored 1.578191e-53
+PASS control: D1549: F times (1 + 1e-9) must differ from stored
+PASS D2000: F_before 4.983906e-53 (release) = stored 4.983906e-53
+PASS control: D2000: F times (1 + 1e-9) must differ from stored
+PASS D4628: F_before 7.438867e-52 (release) = stored 7.438867e-52
+PASS control: D4628: F times (1 + 1e-9) must differ from stored
+PASS D6666y: F_before 4.327777e-53 (release) = stored 4.327777e-53
+PASS control: D6666y: F times (1 + 1e-9) must differ from stored
+PASS D8000: F_before 2.994697e-54 (release) = stored 2.994697e-54
+PASS control: D8000: F times (1 + 1e-9) must differ from stored
+ALL PASS
