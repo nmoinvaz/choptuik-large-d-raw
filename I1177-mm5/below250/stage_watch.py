@@ -2,13 +2,15 @@
 """Sentinel beside a below250 run (README.md): prints EVENT lines and exits at the first new one; re-run it to wait for the next.
 
     python3 -I stage_watch.py JOBDIR PID LIMIT10     LIMIT10: ten times the guess's predicted distance in Delta
+    python3 -I stage_watch.py --times JOBDIR [LIMIT10]   every event of a finished job, with its stage times (no state file)
     python3 -I stage_watch.py --selftest             planted logs: each rule fires on its fault and stays quiet on a healthy log
 
-Events (state in JOBDIR/watch_reported.json): END <stage> (a stage's rc line, a nonzero rc is also STOP), LATE <stage> (a stage
+Events (state in JOBDIR/watch_reported.json): TAIL <h> (a tail harmonic's state is written), END <stage> (a stage's rc line, a nonzero rc is also STOP), LATE <stage> (a stage
 past twice its predicted time; the job is not killed, the log is read), GUESS (the recorded guess's distance against LIMIT10;
 over it, or a jump that did not converge, is STOP), DIED (PID gone without an end line). Exit 0 for events, 2 if one is STOP.
 Predicted times (s) are D 259.8994's at 4 threads on mm5 (jump: the 3-source runs' 14 to 21 s)."""
 import datetime as dt
+import glob
 import json
 import os
 import re
@@ -69,6 +71,12 @@ def scan(d, now, limit10, pid_alive=True):
             if wait > 2 * pred:
                 ev.append((f"LATE {name}", f"{name} has run {wait:.0f} s, over twice its predicted {pred:.0f} s: read the log", False))
             break
+    # the tail's progress: one event per harmonic's released state (its file's time, UTC)
+    for f in sorted(glob.glob(f"{d}/tail/release_ls_h*_D*.npz")):
+        m = re.search(r"release_ls_h(\d+)_D[0-9.]+\.npz$", f)
+        if m:
+            t = dt.datetime.fromtimestamp(os.path.getmtime(f), dt.timezone.utc)
+            ev.append((f"TAIL h{m.group(1)}", f"h{m.group(1)} state written {t:%H:%M:%S} UTC", False))
     # the guess's distance, once the jump has ended
     jl = rd(f"{d}/jump/jump.log")
     if "jump" in ends:
@@ -91,6 +99,10 @@ def scan(d, now, limit10, pid_alive=True):
 def main():
     if sys.argv[1:] == ["--selftest"]:
         sys.exit(selftest())
+    if sys.argv[1:2] == ["--times"]:
+        for k, t, stop in scan(sys.argv[2], dt.datetime.now(dt.timezone.utc), float(sys.argv[3]) if len(sys.argv) > 3 else 1e9, False):
+            print(f"{'STOP ' if stop else ''}{k}: {t}")
+        sys.exit(0)
     d, pid, lim = sys.argv[1], int(sys.argv[2]), float(sys.argv[3])
     rep_path = f"{d}/watch_reported.json"
     rep = set(json.load(open(rep_path))) if os.path.exists(rep_path) else set()
@@ -132,6 +144,13 @@ def selftest():
         ([f"  converged; Delta {1.6856769196843907708799510000 + dist:.28f}; saved x.npz"] if conv else [])
     lim = 4.28e-9
     R = {"rls h5-h11": (0, 700), "rls h13": (0, 1100)}
+    def make_tail():
+        d = make(pre(20), [f"rls h5-h11 rc 0 {hms(700)}", f"rls h13 rc 0 {hms(1100)}"], JL(4.28e-10))
+        os.makedirs(f"{d}/tail")
+        open(f"{d}/tail/release_ls_h15_D245.6366.npz", "w").write("x")
+        open(f"{d}/tail/release_ls_h15_D245.6366_step.npz", "w").write("x")
+        return d
+
     quiet = lambda g: not [k for k in g if k.startswith(("LATE", "STOP", "END"))]
     has = lambda w: (lambda g: w in g)
     guess_ok = lambda g: "GUESS" in g and not any(k.startswith("STOP") for k in g)
@@ -146,6 +165,7 @@ def selftest():
              ("healthy: h5-h11 ended at 700 s", make(pre(20), [f"rls h5-h11 rc 0 {hms(700)}"], JL(4.28e-10)), 710, has("END gate_rls")),
              ("planted: h13 rc 3", make(pre(20), [f"rls h5-h11 rc 0 {hms(700)}", f"rls h13 rc 3 {hms(1100)}"], JL(4.28e-10)), 1110,
               has("STOP END rls13")),
+             ("healthy: tail h15 state written", make_tail(), 1500, has("TAIL h15")),
              ("planted: process gone mid-tail (gone)", make(pre(20), [f"rls h5-h11 rc 0 {hms(700)}", f"rls h13 rc 0 {hms(1100)}"], JL(4.28e-10)), 1500,
               has("STOP DIED"))]
     bad = 0
@@ -159,4 +179,5 @@ def selftest():
     return 1 if bad else 0
 
 
-main()
+if __name__ == "__main__":
+    main()

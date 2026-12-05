@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Grade a below250 pilot against the bars the desk wrote before the run (desk_below250.json).
 
-    python3 -I grade_below250.py PILOT JOBDIR RECORD [--mutate=delta|F|rc|gate]     PILOT: 1, 2 or 3 (desk_below250.json's plan)
+    python3 -I grade_below250.py PILOT JOBDIR RECORD [--desk=FILE] [--mutate=delta|F|rc|gate]     PILOT: 1, 2 or 3
+        FILE is the desk json whose plan has the pilot (default desk_below250.json: pilots 1 to 3 as written before P1's run;
+        desk_below250_p2.json: pilots 2 and 3 with P1's solve in the pool and B3_bar 1e-19)
     python3 -I grade_below250.py --selftest                                       planted records: each bar fires on its fault
     python3 -I grade_below250.py --stored RAW                                     B2d's ratio at the stored M 48 solves
 
@@ -12,7 +14,8 @@ RECORD is JOBDIR's record.jsonl (tools/make_records.sh). Bars:
   B2d  err_xcheck_M / err_sum >= 0.5: the M cross-check is at least half of err_sum, as in the six stored M 48 solves
        (0.70 to 0.99, `--stored RAW`); a lower share means another term (err_tail, err_resid, ...) has outgrown it.
        Replaces step3_plan.md 4's err_xcheck_M <= err_sum, which cannot fail: err_sum contains err_xcheck_M (t5, 12-05).
-  B3   err_sum <= 3e-20 (the largest of the stored solves is 1.4e-20)
+  B3   err_sum <= the plan's B3_bar, 3e-20 if it has none (the first desk: the largest of the stored solves was 1.4e-20; P1's is
+       2.6e-20; the p2 desk's bar is 1e-19, 4 x P1's, since err_xcheck_M scatters from 1.4e-21 to 2.5e-20 with no trend in D)
   G    the recorded guess within 10 x its predicted distance (stage_watch.py's rule), from jump.log
 Exit 1 if a bar fails; every row is printed."""
 import json
@@ -43,7 +46,8 @@ def grade(plan, rec, job):
     out.append(("B2c", ok, f"gate's last change {g[-1]:.2e}" if g else "no gate line"))
     share = float(rec["err_xcheck_M"]) / float(rec["err_sum"])
     out.append(("B2d", share >= 0.5, f"err_xcheck_M {float(rec['err_xcheck_M']):.2e} / err_sum {float(rec['err_sum']):.2e} = {share:.3f} (bar >= 0.5)"))
-    out.append(("B3", float(rec["err_sum"]) <= 3e-20, f"err_sum {float(rec['err_sum']):.2e}"))
+    b3 = plan.get("B3_bar", 3e-20)
+    out.append(("B3", float(rec["err_sum"]) <= b3, f"err_sum {float(rec['err_sum']):.2e} vs {b3:.0e}"))
     jl = open(f"{job}/jump/jump.log").read().splitlines() if os.path.exists(f"{job}/jump/jump.log") else []
     ms = next((re.match(r"\s+start: max \|F\| \S+, Delta (\S+)", l) for l in jl if "start: max" in l), None)
     mc = next((re.match(r"\s+converged; Delta ([0-9.]+);", l) for l in jl if l.lstrip().startswith("converged;")), None)
@@ -83,6 +87,13 @@ def selftest():
                  ("planted: xcheck share 0.49", {**good, "err_xcheck_M": 4.4e-21}, {"B2d"}),
                  ("planted: err_sum 5e-20, share 0.8", {**good, "err_sum": 5e-20, "err_xcheck_M": 4e-20}, {"B3"})]
         bad = 0
+        for name, rec, want, pl in (
+                ("B3_bar 1e-19: err_sum 8e-20 passes", {**good, "err_sum": 8e-20, "err_xcheck_M": 6e-20}, set(), {**plan, "B3_bar": 1e-19}),
+                ("B3_bar 1e-19: err_sum 2e-19 fails", {**good, "err_sum": 2e-19, "err_xcheck_M": 1.5e-19}, {"B3"}, {**plan, "B3_bar": 1e-19})):
+            got = {n for n, ok, _ in grade(pl, rec, d) if not ok}
+            ok = got == want
+            bad += not ok
+            print(f"{'ok  ' if ok else 'FAIL'} {name}: failed {sorted(got) or 'none'}")
         for name, rec, want in cases:
             got = {n for n, ok, _ in grade(plan, rec, d) if not ok}
             ok = got == want
@@ -98,7 +109,7 @@ def selftest():
             ok = got == {want}
             bad += not ok
             print(f"{'ok  ' if ok else 'FAIL'} {name}: failed {sorted(got) or 'none'}")
-    n = len(cases) + 3
+    n = len(cases) + 5
     print(f"selftest: {n - bad} of {n} ok")
     return 1 if bad else 0
 
@@ -114,7 +125,8 @@ if sys.argv[1:2] == ["--stored"]:
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 pilot, job, recpath = int(args[0]), args[1], args[2]
 mut = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--mutate=")), "")
-plan = json.load(open(f"{HERE}/desk_below250.json"))["plan"][pilot - 1]
+desk = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--desk=")), "desk_below250.json")
+plan = next(p for p in json.load(open(f"{HERE}/{desk}"))["plan"] if p["pilot"] == pilot)
 rec = json.loads([l for l in open(recpath) if l.strip()][-1])
 if mut == "delta":
     rec["Delta"] = str(Decimal(rec["Delta"]) + Decimal("1e-10"))
