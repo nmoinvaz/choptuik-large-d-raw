@@ -1,0 +1,84 @@
+exports:
+  ok   export_qd.py C:\Users\nathan\Source\raw-pinned-i1177: exit 0;   D  73.0000 Delta 1.7812396819309262 +3.994048e-18 +4.553e-35  solutions 1 spread - plan - err 2.4e-23 (kerne
+  ok   export_lowD.py --raw C:\Users\nathan\Source\raw-pinned-i1177: exit 0; wrote D:\choptuik-i1178g\hp\data\gamma_tau_lowD.csv: 3 rows at D 3.044375, M' 96 to 160, 1 resolved
+  ok   export_dd.py --raw C:\Users\nathan\Source\raw-pinned-i1177: exit 0; 1263 points, D = 3.0431 .. 67.7671 -> D:\choptuik-i1178g\hp\data\delta_dd.csv; of them 342 from T48 above 61.0
+  ok   freezing_cut.py C:\Users\nathan\Source\raw-pinned-i1177: exit 0;   D  73.000000 c13 9.2996612e-16 c15 -2.5823061e-18 c17 -5.8860039e-20 c21 3.6039152e-24
+  ok   kf21_rows.py C:\Users\nathan\Source\raw-pinned-i1177: exit 0;   left out: D 73.1: B0 fails at rwD73.1_k17, rwD73.1_k21
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177: exit 0;   direct  D 100.0 to 50000.0
+  ok   track_c.py csv: exit 0;   D 400.0: Delta 1.669658064105, E 2.58e-10 (series fits)
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177: exit 0;   direct  D 100.0 to 50000.0
+checks of the master table:
+  ok   freezing_cut.py C:\Users\nathan\Source\raw-pinned-i1177 --verify: exit 0; verify: 3 rows against C:\Users\nathan\Source\raw-pinned-i1177: OK
+  ok   freezing_cut.py C:\Users\nathan\Source\raw-pinned-i1177 --mutate=point: exit 1; verify: 3 rows against C:\Users\nathan\Source\raw-pinned-i1177: 1 differ
+  ok   kf21_rows.py C:\Users\nathan\Source\raw-pinned-i1177 --verify: exit 0; verify: 57 rows (56 kf21, 1 onestep) against C:\Users\nathan\Source\raw-pinned-i1177: OK
+  ok   kf21_rows.py C:\Users\nathan\Source\raw-pinned-i1177 --mutate=point: exit 1; verify: 57 rows (56 kf21, 1 onestep) against C:\Users\nathan\Source\raw-pinned-i1177: 1 differ
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify: exit 0; verify: 2544 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=dd: exit 1; verify: 2542 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=qd: exit 1; verify: 2541 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=pinned: exit 1; verify: 2542 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=pinned_qd: exit 1; verify: 2542 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=gap: exit 1; verify: 2543 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=neighbours: exit 1; verify: 2543 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=cross: exit 1; verify: 2541 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=chain_fit: exit 1; verify: 2541 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  skip export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=chain: exit 2; no chain rows, so nothing to mutate
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=held: exit 1; verify: 2541 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=frontier: exit 1; verify: 2540 of 2545 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  skip export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=projector: exit 2; no projector rows, so nothing to mutate
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=t85: exit 1; verify: 2543 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=fits: exit 1; verify: 2542 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=fits_table: exit 1; verify: 2543 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=half: exit 1; verify: 2542 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  skip export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=qd_neighbours: exit 2; no qd_neighbours rows, so nothing to mutate
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=dm_neighbours: exit 1; verify: 2543 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  skip export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=one_sided: exit 2; no one_sided rows, so nothing to mutate
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=direct: exit 1; verify: 2542 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=series: exit 1; verify: 2543 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=weak_pivot: exit 1; verify: 2534 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=M: exit 1; verify: 2543 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=seconds: exit 1; verify: 2543 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=Delta: exit 1; verify: 2543 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=tau_gamma: exit 1; verify: 2544 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 44 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=cut_back: exit 1; verify: 2542 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=cut_pinned: exit 1; verify: 2543 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=kf21: exit 1; verify: 2540 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=onestep: exit 1; verify: 2543 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=unconverged: exit 1; verify: 2542 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=columns: exit 1; verify: 2543 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=missing: exit 1; verify: 2543 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=companion: exit 1; verify: 2543 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=ladder_fit: exit 1; verify: 2543 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=ladder_D: exit 1; verify: 2532 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=rank: exit 1; verify: 2539 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify --mutate=replaced_file: exit 1; verify: 2543 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --verify: exit 0; verify: 2544 of 2544 rows equal their sources, 220 rows of delta_fits.csv rebuilt, 45 of 45 cells of gamma_tau
+  ok   err_classes.py check: exit 0; verify: bound 0 err_kinds / 0 rows; estimator 14 err_kinds / 2306 rows; cross-check 5 err_kinds / 238 rows; no
+  ok   err_classes.py controls: exit 0; verify: control renamed_both  trips C10,C5
+  ok   export_gamma.py --verify: exit 0; verify: 102 rows (lowD 32, tau 3, dd 67), 12 with an err, 0 differences
+  ok   export_gamma.py --verify --mutate=terms: exit 1; verify: 102 rows (lowD 32, tau 3, dd 67), 12 with an err, 1 differences (mutate=terms)
+  ok   export_gamma.py --verify --mutate=missing: exit 1; verify: 102 rows (lowD 32, tau 3, dd 67), 12 with an err, 1 differences (mutate=missing)
+  ok   export_gamma.py --verify --mutate=gamma: exit 1; verify: 102 rows (lowD 32, tau 3, dd 67), 12 with an err, 1 differences (mutate=gamma)
+  ok   export_gamma.py --verify --mutate=drop: exit 1; verify: 102 rows (lowD 32, tau 3, dd 67), 12 with an err, 1 differences (mutate=drop)
+  ok   err_classes.py check --table=data/gamma_all.csv: exit 0; verify: bound 0 err_kinds / 0 rows; estimator 1 err_kinds / 4 rows; cross-check 1 err_kinds / 8 rows; none 0 e
+  ok   export_lowD.py --raw C:\Users\nathan\Source\raw-pinned-i1177 --verify_picks: exit 0; verify: 170 of 170 clean rows have both series tails at most 1e-12
+  ok   export_lowD.py --raw C:\Users\nathan\Source\raw-pinned-i1177 --mutate=pick: exit 1; verify: 169 of 170 clean rows have both series tails at most 1e-12
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --interp_check: exit 0; verify: 16 of 16 interpolated values within 1e-14 of their states
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --interp_check --mutate=interp: exit 1; verify: 0 of 16 interpolated values within 1e-14 of their states
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --lam_screen: exit 0; verify: lam screen, 344 of 344 backbone states within 1e-11 of their neighbours' polynomial or, 145 past D 250
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --lam_screen --mutate=lam: exit 1; verify: lam screen, 338 of 344 backbone states within 1e-11 of their neighbours' polynomial or, 145 past D 250
+  ok   export_delta_all.py C:\Users\nathan\Source\raw-pinned-i1177 --lam_screen --mutate=lam_pred: exit 1; verify: lam screen, 343 of 344 backbone states within 1e-11 of their neighbours' polynomial or, 145 past D 250
+  ok   compare_published.py: exit 0;   EEG2026: 237 values, 237 compared, 106 within the stated uncertainty and our err; largest |diff| 2.01e-03 at
+  ok   compare_gamma_published.py: exit 0;   Bland2007: 21 values, 19 within their uncertainty; largest |diff| 1.22e-01 (Delta at D 5.0, periodicity of t
+tables:
+  freezing_cut.csv: 3 -> 3 rows, 0 new, 0 changed, 0 gone
+  delta_kf21.csv: 57 -> 57 rows, 0 new, 0 changed, 0 gone
+  delta_qd.csv: 53 -> 53 rows, 0 new, 0 changed, 0 gone
+  delta_dd_lowD.csv: 65 -> 65 rows, 0 new, 0 changed, 0 gone
+  gamma_tau_lowD.csv: 1 -> 1 rows, 0 new, 0 changed, 0 gone
+  delta_dd.csv: 1263 -> 1263 rows, 0 new, 0 changed, 0 gone
+  delta_all.csv: 2544 -> 2544 rows, 0 new, 0 changed, 0 gone
+  delta_err_terms.csv: 2544 -> 2544 rows, 0 new, 0 changed, 0 gone
+  delta_fits.csv: 220 -> 220 rows, 0 new, 0 changed, 0 gone
+  delta_series.csv: 170 -> 170 rows, 0 new, 0 changed, 0 gone
+done
+update_delta rc 0 

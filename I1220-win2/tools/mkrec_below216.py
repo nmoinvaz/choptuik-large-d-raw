@@ -23,9 +23,9 @@ os.makedirs(out, exist_ok=True)
 shutil.copyfile(sp, os.path.join(out, state))
 shutil.copyfile(rec_path, os.path.join(out, "direct_s.jsonl"))
 ks = os.path.join(run, "tail", "release_ls.jsonl")
-src_run = f"I1220-win2/{name}" if kind == "chain" else f"I1177-win2/below216/{name}"
+src_run = f"I1220-win2/{name}" if "I1220-win2" in run.replace(os.sep, "/") else f"I1177-win2/below216/{name}"
 how = ("the jump started from the stored chain state at this D (T138-win2/chain"
-       + ("_o" if float(dstr) > 173.5 else "") + "), the h5 to h13 release and the tail from it (#1220)") if kind == "chain" else \
+       + ("_o" if float(dstr.split("_")[0]) > 173.5 else "") + "), the h5 to h13 release and the tail from it (#1220)") if kind == "chain" else \
     "the degree-2 guess from the three nearest M 32 h13 states, the jump, h5-h11, h13, the M 48 tail and k* (#1177's walk below D 216)"
 open(os.path.join(out, "README.md"), "w", encoding="utf-8").write(
     f"# I1177-win2/below216_records/D{dstr}/record: the ladder record of the full solve at D {dstr} below D 216, for the Delta tables\n\n"
