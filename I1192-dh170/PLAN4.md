@@ -106,3 +106,10 @@ rejection of lam 1 at step 1 does not predict a stall: it predicts only a half s
 The five sizes at kf 13: 5e-15, 1e-15, 1e-17 and 1e-21 recovered, 1e-18 not. No size between recovers or fails by a trend (1e-17 recovers, 1e-18
 does not, 1e-21 does). B3's bar is unchanged and not met for 1e-18 at kf 13. Both variants are reported as extra plants in
 freezing_cut_dd.py --checks (kf 13 only); only 1e-18 gates.
+
+## Correction at 08:47 UTC 5 Dec (to the 08:31 addendum)
+
+The sentence "the planted Delta is recovered to the bar at the rejected full step" is wrong as written. The full-step trial's dDelta (+2.9e-24 at
+step 1, diag_pl13_1e-18_D40.json) is the Delta part of the Newton correction at that trial: the Delta still to be removed after the full step.
+It exceeds B3's 1e-24, so the bar is not met at the rejected full step; it is met only if a following step is taken. The cause (the acceptance rule
+rejects the full step and then every trial of step 2) does not change.
