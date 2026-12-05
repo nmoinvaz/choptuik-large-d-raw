@@ -1,0 +1,9 @@
+bash chain.sh D40 up7_D40.0201.npz
+bash chain.sh D60 up14_D60.3063.npz
+bash chain.sh D55 up10_D55.0351.npz
+bash chain.sh D25 up4_D25.0797.npz
+bash chain.sh D10 up_D10.0000.npz
+bash run_kf.sh ks_D10 up_D10.0000.npz -1 > run_ks_D10.log 2>&1; bash run_kf.sh ks_D25 up4_D25.0797.npz -1 > run_ks_D25.log 2>&1
+bash extras.sh route
+bash extras.sh p13
+bash extras.sh p21
