@@ -71,3 +71,6 @@ Criteria: I1220-win2/criteria.md sections 10 to 12 (pushed 3486d0a44). Start: la
 Tail = step 3's 59.3 min x 0.67 x 1.2 (growth over 37.5 of D, taken at 0.5%/D after step 3's tail ran 13% under its 0.63%/D prediction) = 47.7 min; k* 8.6 x 0.67 x 1.2 = 6.9 min; total 54.6 min (45 to 65) at 6 threads, 82 min if only 4 were free.
 Predicted final Delta 1.7118670266139148 +- 5e-17 (the h13 state's 1.7118670266139150226 and the tail's shift -1.3e-16 to -2.3e-16 as at D 206 and D 196); #1206 formula (K 48) 1.711867026613914796452512, K 56 1.7118670266139137964; fit C 1.711867026613915345829887, E 2.2654e-15.
 B1 share |direct - C| / E: about 0.2 (the final minus C of 4e-16 to 1.7e-15 is 0.2 to 0.8 of E: the fit's extrapolation to D 150 is untested; B1 may fail). err_sum 3e-20 to 6e-20 (bar 1e-19).
+
+Correction to the D 150 paragraph above (written before its run, 19:50 UTC): the predicted final Delta 1.7118670266139148 against C 1.7118670266139153458 is |direct - C| = 5.5e-16 +- 5e-17, 0.24 E (E 2.2654e-15); B1 passes by a wide margin if the prediction holds. The sentence "4e-16 to 1.7e-15 ... 0.2 to 0.8 of E" is replaced by this.
+D 179.5 started 19:45:36 UTC at 6 threads; its guess is -2.7297e-8 off (model -2.7297e-8). D 150's tail starts next, 6 threads, 19:5x UTC.
