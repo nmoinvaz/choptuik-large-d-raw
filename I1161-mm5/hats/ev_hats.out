@@ -1,0 +1,83 @@
+EV of the hats at D 100000 (ev_hats.py; hours against the plain tail)
+
+Inputs, each from a file:
+  cost scale 5.39 (D 100000's h13 outer 0 over D 50000's; crude, two machines)
+  D 50000 tail seconds (I1098-mm5/ladder/D50000/tail/rls.log):
+    h15 target     11907 s =  11.9 ks  ->    17.8 h at D 100000
+    h15            37083 s =  37.1 ks  ->    55.5 h at D 100000
+    h17 target     25038 s =  25.0 ks  ->    37.5 h at D 100000
+    h17            69010 s =  69.0 ks  ->   103.3 h at D 100000
+    h19-23         42005 s =  42.0 ks  ->    62.9 h at D 100000
+  baseline after h13: 221.7 h, end 12-16 03:53 UTC if h13 ends 12-06 22:09
+  h15 saving if no step: 37.7 h; h17 saving if no step: 65.8 h
+  f = 1.874: h15's inner NK steps, products 12+13, took 6620.9+7203.2 s in the old tail and 3530.5+3846.1 s in the rehearsal
+  R, the re-converge: rehearsal 7907 s (2 NK steps, measured) x f 1.874 x 5.39 = 22.2 h (without f: 11.8 h); cap of 6 iterations 66.6 h
+  k 15 held-out error / its stated eps: heldout D 50000 0.152, heldout D 32000 0.225, retro D 50000 0.427, D 32000 released-state prediction 0.025
+  step threshold 15: 2.050e-08 = 7.87 eps (eps 2.604e-09); worst held-out ratio 0.427 -> threshold is 18 x worst
+  P15 (hat error under the threshold): 3 held-out ratios 0.959; 4, retro included 0.971
+  h17: eps 8.180e-07, patch offset 1.27 eps, G17 7.3e-08 (derived), |c17| 9.788e-13, carry 0.03 B
+
+1. The cases (hours against the plain tail; R counted)
+| strategy | success | h15 hat misses | re-converge fails |
+|---|---|---|---|
+| h15 alone, h17 steps | +15.5 | -22.2 | -22.2 to -66.6 |
+| h15 alone, h17 skips on the patch | +81.3 | -22.2 | -22.2 to -66.6 |
+| h15 + h17, h17 skips on the hat | +81.3 | -22.2 | -22.2 to -66.6 |
+| h15 + h17, h17's hat misses (steps) | +15.5 | -22.2 | -22.2 to -66.6 |
+
+   success column: h15 releases at outer 0 with no step. Misses cost the re-converge: the stage then steps as the plain one.
+
+2. h15 alone, expected saving (h17 steps, as on the plain tail): EV = (1-q)(P15 G15 - R) - q L
+| P15 | q 0 | q 0.1, L=R | q 0.1, L=cap | q 0.2, L=R | q 0.2, L=cap |
+|---|---|---|---|---|---|
+| t, 3 held-out 0.959 | +14.0 | +10.3 | +5.9 | +6.7 | -2.1 |
+| t, 4 incl. retro 0.971 | +14.4 | +10.7 | +6.3 | +7.1 | -1.8 |
+| 0.90 0.900 | +11.7 | +8.3 | +3.9 | +5.0 | -3.9 |
+| 0.80 0.800 | +8.0 | +5.0 | +0.5 | +1.9 | -6.9 |
+| 0.60 0.600 | +0.4 | -1.8 | -6.3 | -4.1 | -13.0 |
+   break-even P15 = R/G15 = 0.589 at q 0; at q 0.2, L=cap: 1.030
+   break-even failure probability q* of the re-converge (P15 0.959): 0.386 if a failure costs R, 0.173 if it runs to the cap
+
+3. h17: P(h17 skips) at its step threshold; hat vs patch (rice model: error rms kappa x eps, patch = hat + offset)
+| kappa | G17 x | threshold (eps) | P hat | P patch | dP | h17 hat adds (h) at P15 0.96 |
+|---|---|---|---|---|---|---|
+| 1.0 | 0.5 | 3.32 | 1.000 | 0.997 | +0.003 | +0.2 |
+| 1.0 | 1.0 | 1.66 | 0.936 | 0.619 | +0.317 | +20.0 |
+| 1.0 | 2.0 | 0.83 | 0.498 | 0.158 | +0.339 | +21.4 |
+| 0.3 | 0.5 | 3.32 | 1.000 | 1.000 | +0.000 | +0.0 |
+| 0.3 | 1.0 | 1.66 | 1.000 | 0.963 | +0.037 | +2.4 |
+| 0.3 | 2.0 | 0.83 | 1.000 | 0.015 | +0.984 | +62.1 |
+| 0.1 | 0.5 | 3.32 | 1.000 | 1.000 | +0.000 | +0.0 |
+| 0.1 | 1.0 | 1.66 | 1.000 | 1.000 | +0.000 | +0.0 |
+| 0.1 | 2.0 | 0.83 | 1.000 | 0.000 | +1.000 | +63.1 |
+   h17's hat is not rehearsed (the rehearsal patches k 15 only) and k 17 has no held-out check at its own distance.
+
+4. h15 + h17 expected saving, P15 = 0.959, q 0.1, L=cap (EV A = h15 alone with the patch's chance at h17; EV B = both hats)
+| kappa | G17 x | EV A | EV B | B - A | extra failure probability that cancels B - A |
+|---|---|---|---|---|---|
+| 1.0 | 0.5 | +62.6 | +62.7 | +0.2 | 0.001 |
+| 1.0 | 1.0 | +41.1 | +59.1 | +18.0 | 0.129 |
+| 1.0 | 2.0 | +14.9 | +34.2 | +19.3 | 0.172 |
+| 0.3 | 0.5 | +62.7 | +62.7 | +0.0 | 0.000 |
+| 0.3 | 1.0 | +60.6 | +62.7 | +2.1 | 0.015 |
+| 0.3 | 2.0 | +6.8 | +62.7 | +55.9 | 0.389 |
+| 0.1 | 0.5 | +62.7 | +62.7 | +0.0 | 0.000 |
+| 0.1 | 1.0 | +62.7 | +62.7 | +0.0 | 0.000 |
+| 0.1 | 2.0 | +5.9 | +62.7 | +56.8 | 0.396 |
+
+Worst case over the grid (t-based P15, q up to 0.2, L up to the cap): h15 alone, h17 steps -2.1 h; with the patch's h17 chance -2.1 h.
+Worst case, both hats (t-based P15, q up to 0.2, L up to the cap, kappa and G17 over the grid): +23.0 h.
+Central case (P15 0.959, q 0.1, L = cap, kappa 0.3, G17 x 1): h15 alone +60.6 h (h17 steps: +5.9 h), h15 + h17 +62.7 h.
+h15 alone (h17 steps) stays above zero at q 0.2, L = cap, P15 0.959 up to a re-converge of 20.7 h (measured 22.2 h).
+
+5. After the rehearsal's step 5 (post-hoc readings of one point; see the module docstring)
+   measured pending dDelta at outer 0 2.5342e-26 = 0.253 B; G15 (D 50000) 8.7452e-10, |c| sqrt(n) 5.4209e-09, e 1.9856e-09 -> model G |c| e = 9.4133e-27, rho = 2.69
+| reading | h15 step threshold (eps) | P15 (3 held-out) | h15 alone: central | h15 alone: worst | both hats: central (kappa 0.3) | both hats: worst |
+|---|---|---|---|---|---|---|
+| posted: linear G, carry 0.03 B | 7.87 | 0.959 | +5.9 | -2.1 | +62.7 | +23.0 |
+| A: additive part c0 = 1.59e-26 | 6.62 | 0.956 | +5.8 | -2.2 | +62.5 | +14.6 |
+| B: G larger by rho = 2.69 | 2.92 | 0.937 | +5.2 | -2.8 | +56.1 | -0.1 |
+   central: q 0.1, L = cap; worst: q up to 0.2, L up to the cap, both P15 estimates (and kappa 1, 0.3, 0.1 and G17 x 0.5, 1, 2 of the reading's own G17 for both hats).
+   h17's pending carry under A and B is the measured 0.25 B at D 50000; at D 100000 it is not measured.
+Model: errors log-normal in units of eps (k 15, 4 points) and 2-D Gaussian (k 17); both are assumptions, not measurements. kappa, q and the
+G17 factor are scenarios. 'Expected' is under those assumptions, not a probability measured at D 100000.

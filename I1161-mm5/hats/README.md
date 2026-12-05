@@ -21,6 +21,7 @@ Read `HATS_PROCEDURE.md` first: arming on win2, what the log shows, disarming, t
 | `tools/` | copies of the four tools on the branch, as win2 fetches them |
 | `controls.sh`, `controls/` | the tools' controls at D 50000 and their stored outputs (30 controls, every output equal to the stored one) |
 | `make_pins.sh` | after any edit: re-writes the blob pins in the script and the ps1 |
+| `ev_hats.py`, `ev_hats.out`, `ev_hats_selftest*.out` | gate 4's expected saving in hours (`--selftest`: 14 checks, 0 FAIL; each of four planted faults fails its own check); R in the cost table's units (f = 1.874) |
 | `../rehearsal_D50000/` | the whole pipeline at D 50000 (patch, re-converge, gate, release), bars written before the run |
 
 ## Controls
