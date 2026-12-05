@@ -1,4 +1,4 @@
-# I1192 plan 2: two more nodes for the verdict on the 2e-15 constant (written 06:50 UTC 5 Dec, before any of these runs)
+# I1192 plan 2: two more nodes for the verdict on the 2e-15 constant (written 06:41 UTC 5 Dec, before any of these runs)
 
 t5's request (hc, after report 1): (1) the lowest frozen row, (2) D ~47 where c13 changes sign. If (1) exceeds 2e-15, find the D where
 |c13| crosses 2e-15 (one or two more nodes) and report which rows' err is too small. Change no err before t5 answers. Report the full
