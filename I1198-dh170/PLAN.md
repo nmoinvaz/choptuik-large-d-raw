@@ -668,5 +668,5 @@ D 60.3 and A (1.19e-15 and 1.16e-15), covered by continuity, an assumption.
 Limitation, stated plainly: the start-independence control passes at D 40 (4 of 5 plants recover, #1192) and is unmet near D 67.7: no planted shift is
 recovered at C (0 of 4 under the `dz` rule; the Armijo preview recovers none of the two tried either), and no second start reaches the basin. Nodes A and B have no
 planted control of their own. So these e values are polishes from the stored state at each node, with its own start-independence not shown below D 67.7 or at D 62 and 65.
-At A and B all eight stages converged quadratically in 4 to 6 steps and the unplanted shift13 is small (3.6e-19 and -1.3e-17), the case in which the D 40 plants recover too;
+At A and B all eight stages converged quadratically in 4 to 6 steps and the unplanted shift13 is small (3.6e-19 and -1.3e-17);
 the one non-quadratic stall I saw in the unplanted polishes (D 67.7485) is a state that is not a row.
