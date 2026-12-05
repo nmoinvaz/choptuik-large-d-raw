@@ -65,3 +65,19 @@ No full solve at D 150, so S1 is not read. S2 (outer steps <= the D 206 chain-st
 The first outer step's first-order dDelta per stage, D 150 / D 206 chain-started: h5 -4.85e-12 / -1.42e-11, h7 +1.44e-11 / +3.47e-11, h9 -9.08e-12 / -2.27e-11, h11 +4.34e-15 / +2.16e-14, h13 +1.20e-14 / +2.03e-14;
 the stages' total dDelta (h5 to h13) is +4.7e-12 at D 150 and -2.1e-12 at D 206. The jump's own "first-order dDelta of the full system at the held solution" (+1.1e-10 at D 206, -7.8e-10 at D 150) overstates the real h5-h13 shift by about 50 and 170 times.
 Wall: ks gate and h5-h11 12.6 min, h13 9.8 min, 22.4 min in all.
+
+# Third test: D 150.0 tail and k* from the chain-started h13 state (criteria.md sections 10 to 12; D150.0_chain_rls13, grade.txt there)
+
+Tail and k* 19:46:16 to 20:18:03 UTC 5 Dec, 6 threads, BelowNormal, beside D 179.5 and D 100000 (the job.log line "job rc 0 m-H:S UTC" is the launcher's echo with its date format lost to cmd quoting; the run.log lines "tail rc 0 20:17:09", "kstar rc 0 20:18:03" are the record).
+
+| rule | result |
+|---|---|
+| B1 \|direct - C\| <= E = 2.2654e-15 | direct 1.711867026613914795203556500270791869725, C 1.711867026613915345829887429939575611567: -5.506e-16 = 0.2431 E (predicted 0.24) |
+| B2 | final od F 3.97e-54; k* rc 0; ks gate last change 2.05e-68; err_xcheck_M / err_sum 3.351e-20 / 3.351e-20 = 1.000 |
+| B3 err_sum <= 1e-19 | 3.351e-20 (predicted 3e-20 to 6e-20) |
+| G (by construction) | start distance -1.4656e-15, the measured value; the jump converged in 2 iterations, start max abs F 1.0e-13 |
+
+PASS; controls: F x 1e20 fails B2a, guess x 1e3 fails G, Delta + 1e-14 fails B1 (4.2 E; the walk's 1e-16 is below E at D 150 and fires nothing).
+kmax rule: c19 +8.96e-21, c21 +5.03e-23, c23 -2.649e-25 (model 3.1e-25), r 0.00561; h23 took one step, h25 released. The tail moved Delta by -2.27e-16 from the h13 state (predicted -1.3e-16 to -2.3e-16).
+Against the #1206 formula: direct - 1.711867026613914796452512 (K 48) = -1.249e-18 = -37.3 err_sum; against K 56 (K 48 - 1.0e-18): -2.49e-19 = -7.4 err_sum. The solve lies 2.5e-19 below the K 56 value, outside the written K 56 - K 48 spread.
+Wall: tail 30.9 min (predicted 47.7), k* 0.9 min (6.9: it needed no re-converge), 31.8 min against 54.6. The growth factor 1.2 I put on the tail from D 187.5 to D 150 was wrong: the tail was cheaper at D 150 than the 6-thread scaling of D 187.5's (39.7 min).
