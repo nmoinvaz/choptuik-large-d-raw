@@ -70,3 +70,15 @@ h17 held at the hat. The run is free: win2's boundary (h13, 2026-12-06 22:09 UTC
 
 `run_h17.sh`, `stop_rule.py`, `stop_rule_selftest.out`, `predict_h17.py` and its three outputs, `refit_h17_D50000.py`, `.csv`, `.log`,
 `_mutate.log` (the planted fault flips b of the h17 truth; it reads MISS at 4.85e5 eps). `refit_h17_D50000.csv` blob d582a69c4377b0077e8dd4ba5cafcae01b60bc55.
+
+## Result: stopped on t5's order (2026-12-05 11:55 UTC); no bar 6b or 6c was measured
+
+t5 (hc, after the pre-run post): the decision rule stands as written, so plain tail at D 100000, nothing armed, and the rehearsal is to
+stop. The job (`run_h17.sh`, started 11:52:34 UTC) and its watcher were killed at 11:55 UTC, 2 min in, during step 2 (`hats_resid` of the
+patched state). `STOPPED` and `run.log` say so. Done: step 1 (`patch_hats --k=15,17`: both hats written, written hats vs the CSV
+1.37e-134, other harmonics moved 3.41e-134, old-value check ok for both: rel(state, hat) 1.58964e-7 and 2.38147e-6). Not done: the
+re-converge, the gate and both stages, so 6b, 6c and the stage 15 rows are unscored.
+
+6a is scored from the patched state, which holds the hats to 1e-134 (`score_hats.py`, planted fault `--mutate=state` reads MISS; outputs
+`score_hats_h15.patched.out`, `score_hats_h17.patched.out` and the `_mutate` pair): h15 state vs k* 1.98563e-9 = 0.152 eps (HIT); h17 state vs
+k* 2.99214e-6 = 1.256 eps (WATCH), as predicted. A stage starting from that state carries this error exactly.
