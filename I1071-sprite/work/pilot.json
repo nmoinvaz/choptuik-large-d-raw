@@ -1,0 +1,703 @@
+{
+ "origin/wip/i1178-kstar-gain": {
+  "branch": "origin/wip/i1178-kstar-gain",
+  "mb": "15921653d8504eeda1803b06a8cfdd6a605ddb31",
+  "mb_behind": 6,
+  "ahead": 1,
+  "n_plus": 1,
+  "n_minus": 0,
+  "commits": [
+   {
+    "hash": "2ebee7b6ad7c6fe9758aad8e19af49f50b6c1e09",
+    "date": "2026-12-04T15:19:16-08:00",
+    "subject": "kstar_gain.py: bring in the k* stage's gain, gainq.py's computation",
+    "body": "The k* records' err_resid takes its gain from kstar_gain.py of the\nraw-data repository (I1098-mac-a/tools, b53380d34), which was not in hp/.\nkstar_gain_check.py reproduces D 622's stored gain at kfreeze 15 to its\ndigits and requires gainq.py to give the same gain and |F| on that state.",
+    "files": [
+     [
+      "A",
+      "hp/kstar_gain.py",
+      null
+     ],
+     [
+      "A",
+      "hp/kstar_gain_check.py",
+      null
+     ]
+    ],
+    "issues": []
+   }
+  ],
+  "files": {
+   "hp/kstar_gain.py": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 2988,
+    "kind": "text",
+    "target": "hp/kstar_gain.py",
+    "main_has_path": false,
+    "n_added": 41,
+    "n_same_path": 0,
+    "n_elsewhere": 21,
+    "n_missing": 20,
+    "elsewhere_files": [
+     [
+      "hp/gainq.py",
+      7
+     ],
+     [
+      "hp/dmat_check.py",
+      3
+     ],
+     [
+      "hp/cols_in_flight_check.py",
+      2
+     ]
+    ],
+    "missing_sample": [
+     "default kfreeze (15 here, 13 there) and in the last line's digits (6 here, 15 there). kstar_gain_check.py runs both on one state.",
+     "Provenance: I1098-mac-a/tools/kstar_gain.py of the raw-data repository, added in b53380d34 (2026-11-26, git blob e74b4fc7), with",
+     "the k* stage. One change here: the folder of this file is put on sys.path, where the original relied on PYTHONPATH (SITE:HP) for",
+     "It is hp/gainq.py's computation, line for line: the same system, the same quad-double solve, the same gain. They differ in the",
+     "The last line reads \"gain_qd G F_od F\" for the scripts that call it: the k* stage (kstar_stage.sh of I1098-mac-a/tools in the",
+     "raw-data repository) takes err_resid's gain from it at the tail's final state, and writes it to the stage's kstar.json, which"
+    ]
+   },
+   "hp/kstar_gain_check.py": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 3394,
+    "kind": "text",
+    "target": "hp/kstar_gain_check.py",
+    "main_has_path": false,
+    "n_added": 48,
+    "n_same_path": 0,
+    "n_elsewhere": 16,
+    "n_missing": 32,
+    "elsewhere_files": [
+     [
+      "hp/gainq_check.py",
+      9
+     ],
+     [
+      "check_links.py",
+      4
+     ],
+     [
+      "hp/adjoint_split.py",
+      2
+     ]
+    ],
+    "missing_sample": [
+     "RAWDIR is a clone of the raw-data repository. D 622's k* stage (I1098-mac-a/ladder_records/D622/kstar.json) took its gain, 1.0508e+28,",
+     "print(f\"gainq.py --kfreeze 15: gain {gg}, |F| {fg} against kstar_gain.py's {gk}, {fk}: {'the same' if c2 else 'DIFFERS'}\\n    {lg}\")",
+     "2. gainq.py gives the same gain and the same |F| as kstar_gain.py: its values, rounded to the 6 decimals that kstar_gain.py prints,",
+     "release_ls_h23_D622.0000.npz). The script runs kstar_gain.py and gainq.py --kfreeze 15 on that state, two processes at once, and",
+     "Control: --mutate=kfreeze runs kstar_gain.py at kfreeze 13 against the stored kfreeze-15 gain and against gainq.py at 15: both",
+     "\"\"\"Reproduces the gain of a stored k* stage with hp/kstar_gain.py, and compares it with hp/gainq.py on the same state (#1178)."
+    ]
+   }
+  }
+ },
+ "origin/wip/ks-chain-keep-plan": {
+  "branch": "origin/wip/ks-chain-keep-plan",
+  "mb": "9bcab50f8468c0b70b79bbb5e2b7198f4ea2c91f",
+  "mb_behind": 1379,
+  "ahead": 9,
+  "n_plus": 1,
+  "n_minus": 8,
+  "commits": [
+   {
+    "hash": "eb7c3ae2b43d83202468c0f322c2ae1387e45604",
+    "date": "2026-11-20T20:37:24-08:00",
+    "subject": "anm_run: --reseed_o_bar, skip the corrector after a refinement that ends above a bar",
+    "body": "Near the D 260.85 crossing two attempts were refused after 1.6 to 2 h of corrector whose octo-double refinement had ended at 4.3e-14 and 1.8e-5, while every accepted attempt ended at 1.5e-21 or below. The opt-in bar refuses such an attempt before its corrector and halves the step as a refused corrector does; the default 0 leaves runs unchanged.",
+    "files": [
+     [
+      "M",
+      "hp/anm_run.py",
+      null
+     ]
+    ],
+    "issues": []
+   }
+  ],
+  "files": {
+   "hp/anm_run.py": {
+    "statuses": [
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": false,
+    "same_as_mb": false,
+    "size": 87579,
+    "kind": "text",
+    "target": "hp/anm_run.py",
+    "main_has_path": true,
+    "n_added": 43,
+    "n_same_path": 41,
+    "n_elsewhere": 0,
+    "n_missing": 2,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "[--held_o 0] [--reseed_o 0] [--reseed_qd_bar 1e-24] [--proj_start u0] [--reseed_o_stop 0] [--proj_o 0 --proj_o_bar 0] [--reseed_o_bar 0] [--a0 0] [--a_grow 2] [--a_hold 0] [--lam_stall 0] [--od_floor_delta 0] [--save_base 0] [--save_jet 0] [--held_from STATE]",
+     "proj_start=opt[\"proj_start\"], od_stop=bool(opt[\"reseed_o_stop\"]))"
+    ]
+   }
+  }
+ },
+ "origin/wip/lowd-sonic": {
+  "branch": "origin/wip/lowd-sonic",
+  "mb": "276aa1cda01725708a0400f73da9023e06e00a83",
+  "mb_behind": 1259,
+  "ahead": 18,
+  "n_plus": 18,
+  "n_minus": 0,
+  "commits": [
+   {
+    "hash": "bfc35057e7162cef134daf2c78bbfc469716a6d7",
+    "date": "2026-11-21T10:50:03-08:00",
+    "subject": "lowd_sonic: march the low-D equations on warped curves through the sonic valley (#997)",
+    "body": "",
+    "files": [
+     [
+      "A",
+      "solver/lowd_sonic/band.py",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "5990bec9bad3db589e9c75e9b58a56b05c3e4c60",
+    "date": "2026-11-21T10:54:32-08:00",
+    "subject": "lowd_sonic: hybrid solve with the warped band, and the pass criteria (#997)",
+    "body": "",
+    "files": [
+     [
+      "A",
+      "notes/LOW_D_SONIC.md",
+      null
+     ],
+     [
+      "A",
+      "solver/lowd_sonic/hybrid.py",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "155b6e732a132ab3173339df9a4be82384f8e6d7",
+    "date": "2026-11-21T11:04:55-08:00",
+    "subject": "lowd_sonic: band Jacobian by differences, node changes, the segment check (#997)",
+    "body": "",
+    "files": [
+     [
+      "M",
+      "solver/lowd_sonic/hybrid.py",
+      null
+     ],
+     [
+      "A",
+      "solver/lowd_sonic/segment.py",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "d6cd4a55a5f30dcaeb76a3f4b25ed0c610667152",
+    "date": "2026-11-21T11:05:47-08:00",
+    "subject": "lowd_sonic: a solution replaces a history state at its D (#997)",
+    "body": "",
+    "files": [
+     [
+      "M",
+      "solver/lowd_sonic/hybrid.py",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "e383c4583dd64a1f25ac14bed7dee65f46f557d8",
+    "date": "2026-11-21T11:10:48-08:00",
+    "subject": "lowd_sonic: Anderson mixing of the chord steps, hp's Jacobian at any M (#997)",
+    "body": "",
+    "files": [
+     [
+      "A",
+      "solver/lowd_sonic/ecker_gap.py",
+      null
+     ],
+     [
+      "M",
+      "solver/lowd_sonic/hybrid.py",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "1b83e969471b22014c872a140a318c98fe989583",
+    "date": "2026-11-21T11:12:09-08:00",
+    "subject": "lowd_sonic: the integrator's reference, the Vienna data reader (#997)",
+    "body": "",
+    "files": [
+     [
+      "M",
+      "solver/lowd_sonic/band.py",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "27d3ea7d4d2582499b0490688cedc440cd2040da",
+    "date": "2026-11-21T11:16:29-08:00",
+    "subject": "LOW_D_SONIC: stage 0, the formulation and the planted checks (#997)",
+    "body": "",
+    "files": [
+     [
+      "M",
+      "notes/LOW_D_SONIC.md",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "f52b568eebbcc13c8c9fb0c382fbbefedda615db",
+    "date": "2026-11-21T11:22:28-08:00",
+    "subject": "LOW_D_SONIC: discrepancies with the notes (#997)",
+    "body": "",
+    "files": [
+     [
+      "M",
+      "notes/LOW_D_SONIC.md",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "643f03fdccb577c4da4b602e9442b6c98a83deed",
+    "date": "2026-11-21T11:52:09-08:00",
+    "subject": "lowd_sonic: hp's LU with the band rows corrected by Woodbury, for any M (#997)",
+    "body": "",
+    "files": [
+     [
+      "M",
+      "solver/lowd_sonic/hybrid.py",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "bc3e5994828b0b9a3c8799b6299927cb52c020f2",
+    "date": "2026-11-21T11:52:41-08:00",
+    "subject": "LOW_D_SONIC: the chord forms, and why the plain one fails at M 320 (#997)",
+    "body": "",
+    "files": [
+     [
+      "M",
+      "solver/lowd_sonic/hybrid.py",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "58fe1c46c773b36fa203417c6e5450a9d6213f65",
+    "date": "2026-11-21T11:53:00-08:00",
+    "subject": "LOW_D_SONIC: the Woodbury form of the Newton matrix (#997)",
+    "body": "",
+    "files": [
+     [
+      "M",
+      "notes/LOW_D_SONIC.md",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "bbe07b9b6fc119bcddc09d868b63354a8a123e6f",
+    "date": "2026-11-21T13:19:31-08:00",
+    "subject": "lowd_sonic: replan hp's segments at each D, report the non-finite blocks, keep the band Jacobian (#997)",
+    "body": "",
+    "files": [
+     [
+      "M",
+      "solver/lowd_sonic/hybrid.py",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "78e00d85bbe3edfe798cbf6220f8b89f274a2d81",
+    "date": "2026-11-21T14:50:07-08:00",
+    "subject": "lowd_sonic: split hp's plan outside the band, replanning off by default (#997)",
+    "body": "",
+    "files": [
+     [
+      "M",
+      "solver/lowd_sonic/hybrid.py",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "3482ecd1862e7fbaa3e4e5740d157acd9d69b445",
+    "date": "2026-11-21T15:32:44-08:00",
+    "subject": "lowd_sonic: the plan is split before the Jacobian, so both share it (#997)",
+    "body": "",
+    "files": [
+     [
+      "M",
+      "solver/lowd_sonic/hybrid.py",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "d29f929d680501965a52c83458874dd075ded9d0",
+    "date": "2026-11-21T15:33:08-08:00",
+    "subject": "LOW_D_SONIC: R1, and the attempts before the run of record (#997)",
+    "body": "",
+    "files": [
+     [
+      "M",
+      "notes/LOW_D_SONIC.md",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "6d555b240906dc907151752814c8b6f191ad8419",
+    "date": "2026-11-21T16:55:47-08:00",
+    "subject": "lowd_sonic: Jacobian per D and per N iterations, resampling of the start (#997)",
+    "body": "",
+    "files": [
+     [
+      "M",
+      "solver/lowd_sonic/hybrid.py",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "db36e67654cec582692a77e32b9d6e990a2eeefc",
+    "date": "2026-11-21T18:21:57-08:00",
+    "subject": "lowd_sonic: redesign the warp from a start below the closing; the records' summary (#997)",
+    "body": "",
+    "files": [
+     [
+      "M",
+      "solver/lowd_sonic/hybrid.py",
+      null
+     ],
+     [
+      "A",
+      "solver/lowd_sonic/summary.py",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   },
+   {
+    "hash": "12c246e0bc36fa2e16c5cebe082316c0bb1e7d48",
+    "date": "2026-11-21T18:35:48-08:00",
+    "subject": "LOW_D_SONIC: verdicts, the M 320 stall and the M 128 continuation below the closing (#997)",
+    "body": "",
+    "files": [
+     [
+      "M",
+      "notes/LOW_D_SONIC.md",
+      null
+     ]
+    ],
+    "issues": [
+     997
+    ]
+   }
+  ],
+  "files": {
+   "solver/lowd_sonic/band.py": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 9495,
+    "kind": "text",
+    "target": "solver/lowd_sonic/band.py",
+    "main_has_path": false,
+    "n_added": 152,
+    "n_same_path": 0,
+    "n_elsewhere": 9,
+    "n_missing": 143,
+    "elsewhere_files": [
+     [
+      "solver/dss.py",
+      2
+     ],
+     [
+      "solver/proof/b5_numeric.py",
+      1
+     ],
+     [
+      "solver/basics/derive.py",
+      1
+     ]
+    ],
+    "missing_sample": [
+     "x (x - c) p_x = -omega x p_theta + G p - c p + (n/2) c (p + m),   x (x + c) m_x = -omega x m_theta - G m + c m - (n/2) c (p + m),",
+     "which one marches is the device of Gundlach's tau-dependent radial coordinate zeta = ln x - xi_0(tau) (PRD 55, 695 (1997)),",
+     "with R_p, R_m the right-hand sides above. The marching is singular only where g_p or g_m vanishes, where the warped curve",
+     "sin^2(pi (zeta - x_A) / (x_B - x_A)) on the band x_A <= zeta <= x_B (so the band's ends are curves of constant x) and phi",
+     "is tangent to a characteristic, so a phi with omega b phi_theta > x - c wherever c - x is small keeps it regular through",
+     "which is singular where x = c, where a curve of constant x is tangent to a characteristic of p. Here the same fields of"
+    ]
+   },
+   "notes/LOW_D_SONIC.md": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 22412,
+    "kind": "text",
+    "target": "notes/LOW_D_SONIC.md",
+    "main_has_path": false,
+    "n_added": 198,
+    "n_same_path": 0,
+    "n_elsewhere": 3,
+    "n_missing": 195,
+    "elsewhere_files": [
+     [
+      "ALGORITHM.md",
+      2
+     ],
+     [
+      "README.md",
+      1
+     ]
+    ],
+    "missing_sample": [
+     "| (iii) hp's gauge marched on warped curves x = \u03b6 + b(\u03b6) \u03c6(\u03b8) (`solver/lowd_sonic/band.py`) | curves chosen to stay off the characteristics | **no, where a warp exists** | The marching is singular only where g_p = c \u2212 x + \u03c9 h_\u03b8 or g_m = c + x \u2212 \u03c9 h_\u03b8 vanishes. Through a valley or a small patch of c < x a periodic \u03c6 with \u03c9 b \u03c6_\u03b8 > x \u2212 c keeps g_p > 0. The device is Gundlach's \u03c4-dependent radial coordinate \u03b6 = ln x \u2212 \u03be\u2080(\u03c4) (PRD 55, 695 (1997), Sec. II.3), there used to put the horizon on \u03b6 = 0. |",
+     "| (i) Ecker, Ecker, Grumiller & Jechtl (Vienna), their code and data | curves of constant x in the same gauge | **yes, the same one** | Their V equation has the denominator f \u2212 x (`code/delta/inner/derivs.f`), with f_x = (D \u2212 3) f (1 \u2212 1/a\u00b2)/x and f = 1 at x = 1 (`rightdata.f`): f is our c and x our x. Their exported D 3.046 fields have min (f \u2212 x) = 1.640\u00d710\u207b\u2074 at x 0.014596, where hp's gaps give 1.62\u00d710\u207b\u2074. Their data stop at 3.046. |",
+     "| (ii) Reiterer\u2013Trubowitz (`solver/rt/`) | none: a global Fourier \u00d7 Chebyshev collocation in (t, \u03be) | **no, by construction** | The curves of constant \u03be have tangent \u2202_t, with g_tt = \u2212e^{\u22122\u03b6}(1 \u2212 \u03be\u00b2) < 0 for \\|\u03be\\| < 1 (RT_FORMULATION.md \u00a71): timelike everywhere inside, whatever the solution. The characteristics d\u03be/dt = \u00b1\u03bc(1 \u00b1 \u03be) are tangent to them only at \u03be = \u22131, the horizon. |",
+     "| R2 at M 128, a Jacobian at every D | converged at all ten D from 3.045 to 3.040, six of them below the closing, with the patch c < x crossed (min c \u2212 x down to \u22121.79\u00d710\u207b\u2074) and min g_p \u2265 9.9\u00d710\u207b\u2074 | converge at D \u2264 3.043 with min(c \u2212 x) < 0 | OK at M 128 only (WATCH: one M, and not the pre-registered protocol) |",
+     "| Stage 0 (i), the Vienna code and data | their gauge and marching are hp's; their own D 3.046 fields show the valley (min f \u2212 x 1.640\u00d710\u207b\u2074 at x 0.0146); no solution below 3.046 | \u2014 | the closing exists there (BAD as a route) |",
+     "p_\\zeta = -\\frac{h_\\zeta\\,(R_p - \\omega x\\, p_\\theta)}{x\\, g_p},\\qquad m_\\zeta = \\frac{h_\\zeta\\,(R_m - \\omega x\\, m_\\theta)}{x\\, g_m},\\qquad g_p = c - x + \\omega h_\\theta,\\quad g_m = c + x - \\omega h_\\theta,"
+    ]
+   },
+   "solver/lowd_sonic/hybrid.py": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 26525,
+    "kind": "text",
+    "target": "solver/lowd_sonic/hybrid.py",
+    "main_has_path": false,
+    "n_added": 372,
+    "n_same_path": 0,
+    "n_elsewhere": 44,
+    "n_missing": 328,
+    "elsewhere_files": [
+     [
+      "hp/anm_lowd.py",
+      5
+     ],
+     [
+      "hp/adjoint_split.py",
+      3
+     ],
+     [
+      "hp/pinning.py",
+      2
+     ]
+    ],
+    "missing_sample": [
+     "Jacobian is formed again at every N-th iteration within a D (N = 1 is Newton's method). --band_jac FILE.npy: the band's Jacobian T is loaded from",
+     "[--warp none|test|design|FILE.npy] [--jac band|hp|wood] [--aa_m m] [--A 1.5e-3] [--eps0 2e-3] [--kappa 1.0] [--tol 1e-12] [--it_max 40]",
+     "FILE when it exists (it depends only on the start state, phi and the plan), and saved there otherwise. --replan 1: at each D",
+     "I997-mac-sonic/real/real_attempt2_jac_hp_aa8.log). --jac wood (any M): hp's LU, with its band rows replaced by the warped",
+     "planted checks), design (from the start state's unwarped band at its D: omega b phi_theta = softplus(eps0 - g*) minus its",
+     "default: Solver.plan is not local to a segment (the moved s_A changed the steps elsewhere, 1088 outside the band against"
+    ]
+   },
+   "solver/lowd_sonic/segment.py": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 3708,
+    "kind": "text",
+    "target": "solver/lowd_sonic/segment.py",
+    "main_has_path": false,
+    "n_added": 62,
+    "n_same_path": 0,
+    "n_elsewhere": 19,
+    "n_missing": 43,
+    "elsewhere_files": [
+     [
+      "hp/anm_lowd.py",
+      4
+     ],
+     [
+      "check_links.py",
+      2
+     ],
+     [
+      "hp/proto/taylor_proto.py",
+      1
+     ]
+    ],
+    "missing_sample": [
+     "The node state of an hp state at x_A is marched to x_B on the curves of the chosen warp (band.py), with steps of kappa",
+     "over the largest transport rate, and compared with hp's node state at x_B, which hp's Taylor integration of the same",
+     "node state reproduces to its residual. The warp changes only the curves marched on, so a converged state (in its tau",
+     "resolution) must come back to rounding whatever phi. Exit 1 when max |difference| / max |field| > --tol (the record",
+     "\"\"\"One segment of an hp state marched by band.py, against hp's own next node (notes/LOW_D_SONIC.md, check P1).",
+     "python3 segment.py OUT.jsonl STATE.npz --band 0.01,0.02 [--warp none|test|design] [--A 1.5e-3] [--eps0 2e-3]"
+    ]
+   },
+   "solver/lowd_sonic/ecker_gap.py": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 2838,
+    "kind": "text",
+    "target": "solver/lowd_sonic/ecker_gap.py",
+    "main_has_path": false,
+    "n_added": 39,
+    "n_same_path": 0,
+    "n_elsewhere": 10,
+    "n_missing": 29,
+    "elsewhere_files": [
+     [
+      "hp/lowD_ecker.py",
+      4
+     ],
+     [
+      "check_links.py",
+      2
+     ],
+     [
+      "solver/proof/b8m_formal.py",
+      1
+     ]
+    ],
+    "missing_sample": [
+     "print(f\"{os.path.basename(fn)}: Delta {d['Delta']}, {len(xs)} x samples; min (f - x) {best[0]:.4e} at x {best[1]:.6f} \"",
+     "our c_x, and f = 1 at x = 1, so f is our c and x is our x). Prints (1) min over their exported tau samples of f - x at",
+     "each exported x of plots/fields_<D>_0.json, the smallest over x and where; (2) per D of complete_data/CppData/*.json,",
+     "print(\"CppData (D, Ntau, NLeft, NRight, XLeft, XMid, XRight, converged, mismatch, Delta, file), lowest 6 D and every\"",
+     "the tau points, the left and right step counts, the matching point and Delta, lowest D first; (3) every D below 3.046",
+     "Their inner code marches V with the denominator f - x (code/delta/inner/derivs.f; f_x = (D - 3) f (1 - 1/a^2) / x is"
+    ]
+   },
+   "solver/lowd_sonic/summary.py": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1607,
+    "kind": "text",
+    "target": "solver/lowd_sonic/summary.py",
+    "main_has_path": false,
+    "n_added": 23,
+    "n_same_path": 0,
+    "n_elsewhere": 6,
+    "n_missing": 17,
+    "elsewhere_files": [
+     [
+      "check_numbers.py",
+      2
+     ],
+     [
+      "hp/compare_interp.py",
+      1
+     ],
+     [
+      "hp/lowD_highM_report.py",
+      1
+     ]
+    ],
+    "missing_sample": [
+     "print(f\"min(c - x) changes sign between D {b} and {a}; the line through them is zero at D {a - ga * (a - b) / (ga - gb):.6f}\")",
+     "print(f\"{d:9.5f} {r['M']:4d} {r['Delta']:20.16f} {d1:>12} {d2:>12} {r['min_c_minus_x']:12.4e} {r['min_gp']:10.3e} {r['its']}\")",
+     "\"\"\"Table of hybrid.py records (the converged D of one or more OUT.jsonl files, sorted by D): Delta, its first and second",
+     "differences in D, the band's smallest c - x (on the warped curves' step points) and smallest g_p, and the zero of the",
+     "print(f\"{'D':>9} {'M':>4} {'Delta':>20} {'dDelta/dD':>12} {'d2Delta/dD2':>12} {'min(c-x)':>12} {'min g_p':>10} its\")",
+     "d2 = f\"{2 * (fa / ((a - b) * (a - c)) + fb / ((b - a) * (b - c)) + fc / ((c - a) * (c - b))):12.4f}\""
+    ]
+   }
+  }
+ }
+}

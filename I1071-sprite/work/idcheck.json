@@ -1,0 +1,3059 @@
+{
+ "origin/claude/qd-horizon-on-main": {
+  "n_ids": 48,
+  "n_in_main": 20,
+  "missing_ex": [
+   [
+    "# multidouble's PR #22 (FieldSolve::solve_lanes_refine, Fl<QV, B>::load_parts) until it is released; then \"=1.6.0\", the",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# same code. hp/pyproject.toml's Python package (release 1.5.1's commit) already has qd_add_dd.",
+    "hp/Cargo.toml"
+   ],
+   [
+    "residual_qdh_agrees",
+    "hp/src/qd_residual.rs"
+   ],
+   [
+    "residual_qd_agrees",
+    "hp/src/qd_residual.rs"
+   ],
+   [
+    "--require_controls",
+    "hp/predictor_diag.py"
+   ],
+   [
+    "pinned_tangent",
+    "hp/pinning.py"
+   ],
+   [
+    "--pin_tangent",
+    "hp/predictor_diag.py"
+   ],
+   [
+    "accept_stall",
+    "hp/scan_hp.py"
+   ]
+  ]
+ },
+ "origin/claude/qd-mac-on-main": {
+  "n_ids": 51,
+  "n_in_main": 23,
+  "missing_ex": [
+   [
+    "# multidouble's PR #22 (FieldSolve::solve_lanes_refine, Fl<QV, B>::load_parts) until it is released; then \"=1.6.0\", the",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# same code. hp/pyproject.toml's Python package (release 1.5.1's commit) already has qd_add_dd.",
+    "hp/Cargo.toml"
+   ],
+   [
+    "residual_qdh_agrees",
+    "hp/src/qd_residual.rs"
+   ],
+   [
+    "residual_qd_agrees",
+    "hp/src/qd_residual.rs"
+   ],
+   [
+    "--require_controls",
+    "hp/predictor_diag.py"
+   ],
+   [
+    "pinned_tangent",
+    "hp/pinning.py"
+   ],
+   [
+    "--pin_tangent",
+    "hp/predictor_diag.py"
+   ],
+   [
+    "accept_stall",
+    "hp/scan_hp.py"
+   ]
+  ]
+ },
+ "origin/docs/agents-coordinate-over-herdr": {
+  "n_ids": 1,
+  "n_in_main": 0,
+  "missing_ex": [
+   [
+    "--outlive-parent",
+    "AGENTS.md"
+   ]
+  ]
+ },
+ "origin/feat/i1153-tilt": {
+  "n_ids": 21,
+  "n_in_main": 7,
+  "missing_ex": [
+   [
+    "taylor_coeffs_tilted",
+    "hp/src/model.rs"
+   ],
+   [
+    "tilt_hp_mismatch",
+    "hp/src/model.rs"
+   ],
+   [
+    "tilt_untouched",
+    "hp/src/tilt_tests.rs"
+   ],
+   [
+    "tilt_hp_check",
+    "hp/src/tilt_tests.rs"
+   ],
+   [
+    "synth_parity",
+    "hp/src/tilt_tests.rs"
+   ],
+   [
+    "beta_series",
+    "hp/src/model.rs"
+   ],
+   [
+    "tilt_chart",
+    "hp/src/tilt_tests.rs"
+   ],
+   [
+    "tilt_scan",
+    "hp/src/tilt_tests.rs"
+   ]
+  ]
+ },
+ "origin/feat/i523-hp-on-multishoot": {
+  "n_ids": 26,
+  "n_in_main": 23,
+  "missing_ex": [
+   [
+    "jacobian_f64_hdd",
+    "hp/src/model.rs"
+   ],
+   [
+    "prepare_rate",
+    "hp/src/model.rs"
+   ],
+   [
+    "prep_ok",
+    "hp/src/model.rs"
+   ]
+  ]
+ },
+ "origin/feat/inner-mp": {
+  "n_ids": 78,
+  "n_in_main": 24,
+  "missing_ex": [
+   [
+    "# |J^-1| |dJ| |dv| <= FLOOR_TAU ulps of v. dJ: central-difference noise, FLOOR_NOISE max|r| / h per entry (max|r| at",
+    "solver/inner_stokes/value_mp.py"
+   ],
+   [
+    "# #1084: a refresh is skipped when the fresh Jacobian's step is predicted to round to the stale one's v, i.e. when",
+    "solver/inner_stokes/value_mp.py"
+   ],
+   [
+    "# ------------------------------------------------------------------------------------------- the multipliers",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "# ------------------------------------------------------------------------------------------- the count",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "# ------------------------------------------------------------------------------------------- selftest",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "# the Jacobian's base point, h its step), and drift, FLOOR_DRIFT |J| max_k |v_k - vJ_k| / |v_k|",
+    "solver/inner_stokes/value_mp.py"
+   ],
+   [
+    "selftest_m3accept",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "_probe_inner_np",
+    "solver/inner_stokes/argcount.py"
+   ]
+  ]
+ },
+ "origin/feat/jet-run-sizes": {
+  "n_ids": 0,
+  "n_in_main": 0,
+  "missing_ex": []
+ },
+ "origin/feat/mode-equil": {
+  "n_ids": 2,
+  "n_in_main": 0,
+  "missing_ex": [
+   [
+    "equilibrate_pow2",
+    "hp/src/python.rs"
+   ],
+   [
+    "mode_equil",
+    "hp/src/python.rs"
+   ]
+  ]
+ },
+ "origin/fix/project-start-pred": {
+  "n_ids": 1,
+  "n_in_main": 1,
+  "missing_ex": []
+ },
+ "origin/hp/mixed-corrector": {
+  "n_ids": 4,
+  "n_in_main": 3,
+  "missing_ex": [
+   [
+    "--od_lu",
+    "hp/anm_run.py"
+   ]
+  ]
+ },
+ "origin/hp/resample-exact": {
+  "n_ids": 18,
+  "n_in_main": 18,
+  "missing_ex": []
+ },
+ "origin/perf/cauchy-cache-chunks": {
+  "n_ids": 2,
+  "n_in_main": 0,
+  "missing_ex": [
+   [
+    "# multidouble's f64 matrix products by chunks of 8 columns (MatLane::dmat_apply), for every crate in the graph, until",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# its release; removed then, with the pin moved to it (#998)",
+    "hp/Cargo.toml"
+   ]
+  ]
+ },
+ "origin/perf/hp-link-time": {
+  "n_ids": 3,
+  "n_in_main": 2,
+  "missing_ex": [
+   [
+    "--timings",
+    ".github/workflows/hp_link_time.yml"
+   ]
+  ]
+ },
+ "origin/wip/ac38-subagent": {
+  "n_ids": 49,
+  "n_in_main": 17,
+  "missing_ex": [
+   [
+    "# ------------------------------------------------------------------ the tuned D = infinity profile (tuned_profile.py)",
+    "solver/eeg_profile/finiteD_series.py"
+   ],
+   [
+    "# ------------------------------------------------------------------ information, after the real run (post hoc)",
+    "solver/eeg_profile/finiteD_series.py"
+   ],
+   [
+    "# ------------------------------------------------------------------ the data's precision",
+    "solver/eeg_profile/finiteD_series.py"
+   ],
+   [
+    "# ------------------------------------------------------------------ the finite-D form",
+    "solver/eeg_profile/finiteD_series.py"
+   ],
+   [
+    "# ------------------------------------------------------------------ real data",
+    "solver/eeg_profile/finiteD_series.py"
+   ],
+   [
+    "# ------------------------------------------------------------------ the fits",
+    "solver/eeg_profile/finiteD_series.py"
+   ],
+   [
+    "best_intercept",
+    "solver/eeg_profile/finiteD_series.py"
+   ],
+   [
+    "odd_harmonics",
+    "solver/eeg_profile/finiteD_series.py"
+   ]
+  ]
+ },
+ "origin/wip/ac53-subagent": {
+  "n_ids": 9,
+  "n_in_main": 0,
+  "missing_ex": [
+   [
+    "# ------------------------------------------------------------------ the order past the NNLO (agent-comms#53)",
+    "solver/inner_pert/nnlo_vs_solution.py"
+   ],
+   [
+    "n3lo_mut_field",
+    "solver/inner_pert/nnlo_vs_solution.py"
+   ],
+   [
+    "cmd_planted4",
+    "solver/inner_pert/nnlo_vs_solution.py"
+   ],
+   [
+    "--n3lo_mut",
+    "solver/inner_pert/nnlo_closed_form.py"
+   ],
+   [
+    "verdict_n3",
+    "solver/inner_pert/nnlo_closed_form.py"
+   ],
+   [
+    "n3lo_terms",
+    "solver/inner_pert/nnlo_vs_solution.py"
+   ],
+   [
+    "term_sizes",
+    "solver/inner_pert/nnlo_vs_solution.py"
+   ],
+   [
+    "cmd_seam",
+    "solver/inner_pert/nnlo_vs_solution.py"
+   ]
+  ]
+ },
+ "origin/wip/anm-reseed-step": {
+  "n_ids": 41,
+  "n_in_main": 41,
+  "missing_ex": []
+ },
+ "origin/wip/arc-lib": {
+  "n_ids": 3,
+  "n_in_main": 3,
+  "missing_ex": []
+ },
+ "origin/wip/argcount-m3-bounds": {
+  "n_ids": 49,
+  "n_in_main": 10,
+  "missing_ex": [
+   [
+    "# ------------------------------------------------------------------------------------------- the multipliers",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "# ------------------------------------------------------------------------------------------- the count",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "# ------------------------------------------------------------------------------------------- selftest",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "selftest_m3accept",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "_probe_inner_np",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "selftest_seed",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "--m3noisecap",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "last_records",
+    "solver/inner_stokes/argcount_samebits.py"
+   ]
+  ]
+ },
+ "origin/wip/bench-local": {
+  "n_ids": 2,
+  "n_in_main": 2,
+  "missing_ex": []
+ },
+ "origin/wip/dmat-corr": {
+  "n_ids": 110,
+  "n_in_main": 110,
+  "missing_ex": []
+ },
+ "origin/wip/dup-eval": {
+  "n_ids": 14,
+  "n_in_main": 14,
+  "missing_ex": []
+ },
+ "origin/wip/ell1-highD": {
+  "n_ids": 92,
+  "n_in_main": 36,
+  "missing_ex": [
+   [
+    "# I1025-win: the l = 1 DSS solution at k_c 63 from D 17 to 20, its growth rate, and the eigenvalues near it on the Mac's k_c 47 and 55 states (logs, records, states)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# states) and $LOGS (logs); the publish step copies them into the raw clone's I1025-win/. No job writes in the raw clone.",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "#   RAW=... LOGS=... bash ell_win1025.sh publish     (copies the outputs into $RAW/I1025-win/; then commit as usual)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# #1025 on a second machine: k_c 63 at D 17 and 17.5 (re-solves of the Mac's k_c 55 states, with lambda), the k_c 63",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "#   P1 k_c 63 starts, then the continuation; P2 lambda on the continuation's states; P3a, P3b the eigenvalue scans.",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# P2: lambda at k_c 63 on the continuation's half-integer states, once the starts have theirs (same tag: the guess",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# Inputs: the raw clone's I1025-mac/out (states and lambda from the Mac). Outputs: this worktree's data/ (records,",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# continuation from D 17.5 to 20 (ell_leap --fold, psi-constraint bar 1e-2), lambda at k_c 63 on its half-integer",
+    "solver/matter/ell_win1025.sh"
+   ]
+  ]
+ },
+ "origin/wip/ell1-kappa-mm": {
+  "n_ids": 211,
+  "n_in_main": 62,
+  "missing_ex": [
+   [
+    "# I1025-win: the l = 1 DSS solution at k_c 63 from D 17 to 20, its growth rate, and the eigenvalues near it on the Mac's k_c 47 and 55 states (logs, records, states)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# from matrixmultiply; the products are exact, so the bits are the same either way. Needs Rust (cargo), maturin, and access to crates.io on the first build.",
+    "solver/matter/ellrs/build.sh"
+   ],
+   [
+    "# per output field: (input field, coefficient key) and the d/dtau term's (input field, key); fields p, m, a, c, psi = 0..4",
+    "solver/matter/ell_fastm.py"
+   ],
+   [
+    "# states) and $LOGS (logs); the publish step copies them into the raw clone's I1025-win/. No job writes in the raw clone.",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# macOS: the Ozaki products by Accelerate's cblas_dgemm (on the AMX/SME units) instead of matrixmultiply; each product",
+    "solver/matter/ellrs/Cargo.toml"
+   ],
+   [
+    "#   RAW=... LOGS=... bash ell_win1025.sh publish     (copies the outputs into $RAW/I1025-win/; then commit as usual)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# #1025 on a second machine: k_c 63 at D 17 and 17.5 (re-solves of the Mac's k_c 55 states, with lambda), the k_c 63",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# On macOS the Ozaki products come from Accelerate's dgemm (ELLRS_FEATURES=accelerate, the default there), elsewhere",
+    "solver/matter/ellrs/build.sh"
+   ]
+  ]
+ },
+ "origin/wip/ell1-rust-b12": {
+  "n_ids": 209,
+  "n_in_main": 61,
+  "missing_ex": [
+   [
+    "# I1025-win: the l = 1 DSS solution at k_c 63 from D 17 to 20, its growth rate, and the eigenvalues near it on the Mac's k_c 47 and 55 states (logs, records, states)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# from matrixmultiply; the products are exact, so the bits are the same either way. Needs Rust (cargo), maturin, and access to crates.io on the first build.",
+    "solver/matter/ellrs/build.sh"
+   ],
+   [
+    "# per output field: (input field, coefficient key) and the d/dtau term's (input field, key); fields p, m, a, c, psi = 0..4",
+    "solver/matter/ell_fastm.py"
+   ],
+   [
+    "# states) and $LOGS (logs); the publish step copies them into the raw clone's I1025-win/. No job writes in the raw clone.",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# macOS: the Ozaki products by Accelerate's cblas_dgemm (on the AMX/SME units) instead of matrixmultiply; each product",
+    "solver/matter/ellrs/Cargo.toml"
+   ],
+   [
+    "#   RAW=... LOGS=... bash ell_win1025.sh publish     (copies the outputs into $RAW/I1025-win/; then commit as usual)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# #1025 on a second machine: k_c 63 at D 17 and 17.5 (re-solves of the Mac's k_c 55 states, with lambda), the k_c 63",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# On macOS the Ozaki products come from Accelerate's dgemm (ELLRS_FEATURES=accelerate, the default there), elsewhere",
+    "solver/matter/ellrs/build.sh"
+   ]
+  ]
+ },
+ "origin/wip/ell1-speed": {
+  "n_ids": 146,
+  "n_in_main": 44,
+  "missing_ex": [
+   [
+    "# I1025-win: the l = 1 DSS solution at k_c 63 from D 17 to 20, its growth rate, and the eigenvalues near it on the Mac's k_c 47 and 55 states (logs, records, states)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# per output field: (input field, coefficient key) and the d/dtau term's (input field, key); fields p, m, a, c, psi = 0..4",
+    "solver/matter/ell_fastm.py"
+   ],
+   [
+    "# states) and $LOGS (logs); the publish step copies them into the raw clone's I1025-win/. No job writes in the raw clone.",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "#   RAW=... LOGS=... bash ell_win1025.sh publish     (copies the outputs into $RAW/I1025-win/; then commit as usual)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# #1025 on a second machine: k_c 63 at D 17 and 17.5 (re-solves of the Mac's k_c 55 states, with lambda), the k_c 63",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "#   P1 k_c 63 starts, then the continuation; P2 lambda on the continuation's states; P3a, P3b the eigenvalue scans.",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# P2: lambda at k_c 63 on the continuation's half-integer states, once the starts have theirs (same tag: the guess",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# Inputs: the raw clone's I1025-mac/out (states and lambda from the Mac). Outputs: this worktree's data/ (records,",
+    "solver/matter/ell_win1025.sh"
+   ]
+  ]
+ },
+ "origin/wip/exact-recip-1043-4204c9f9": {
+  "n_ids": 62,
+  "n_in_main": 59,
+  "missing_ex": [
+   [
+    "recip_lane_parts",
+    "hp/src/model.rs"
+   ],
+   [
+    "recip_parts",
+    "hp/src/model.rs"
+   ],
+   [
+    "recip_lane",
+    "hp/src/model.rs"
+   ]
+  ]
+ },
+ "origin/wip/excited-zeros": {
+  "n_ids": 27,
+  "n_in_main": 9,
+  "missing_ex": [
+   [
+    "# ------------------------------------------------------------------------------------------- the multipliers",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "# ------------------------------------------------------------------------------------------- the count",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "# ------------------------------------------------------------------------------------------- selftest",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "_probe_inner_np",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "jumps_probe",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "locate_many",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "Multiplier",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "cell_edges",
+    "solver/inner_stokes/argcount.py"
+   ]
+  ]
+ },
+ "origin/wip/excited-zeros-m3": {
+  "n_ids": 37,
+  "n_in_main": 9,
+  "missing_ex": [
+   [
+    "# ------------------------------------------------------------------------------------------- the multipliers",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "# EXCITED_ZEROS_M3: proposed text for DIRECTION_REVIEW.md on #1021's M \u2265 5 tests of the excited M = 3 zeros",
+    "notes/EXCITED_ZEROS_M3.md"
+   ],
+   [
+    "# ------------------------------------------------------------------------------------------- the count",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "# ------------------------------------------------------------------------------------------- selftest",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "## Proposed text (after \u00a72.3's **First experiment.**)",
+    "notes/EXCITED_ZEROS_M3.md"
+   ],
+   [
+    "_probe_inner_np",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "last_records",
+    "solver/inner_stokes/argcount_samebits.py"
+   ],
+   [
+    "jumps_probe",
+    "solver/inner_stokes/argcount.py"
+   ]
+  ]
+ },
+ "origin/wip/f64-residual": {
+  "n_ids": 2,
+  "n_in_main": 1,
+  "missing_ex": [
+   [
+    "residual_f64",
+    "hp/src/model.rs"
+   ]
+  ]
+ },
+ "origin/wip/gpu-feasibility": {
+  "n_ids": 29,
+  "n_in_main": 6,
+  "missing_ex": [
+   [
+    "# octo-double lanes: needs multidouble's feat/octo-double branch through a [patch] (notes/GPU_FEASIBILITY.md)",
+    "hp/gpu_probe/Cargo.toml"
+   ],
+   [
+    "# rank-1 update's kernel) per thread and on N threads, and the kernels whose instructions count.py counts.",
+    "hp/gpu_probe/Cargo.toml"
+   ],
+   [
+    "# CPU side of notes/GPU_FEASIBILITY.md: throughput of multidouble's lane axpy y + l t (the QDLu",
+    "hp/gpu_probe/Cargo.toml"
+   ],
+   [
+    "# GPUs for multidouble's arithmetic: a feasibility study for the solver (2026-11-05)",
+    "notes/GPU_FEASIBILITY.md"
+   ],
+   [
+    "## 1. The machines' GPUs, and what to ask the Windows runners",
+    "notes/GPU_FEASIBILITY.md"
+   ],
+   [
+    "## 6. Software routes from Rust, and bit identity",
+    "notes/GPU_FEASIBILITY.md"
+   ],
+   [
+    "## 3. What multidouble's operations cost",
+    "notes/GPU_FEASIBILITY.md"
+   ],
+   [
+    "## 4. Measurements on the Mac's GPU",
+    "notes/GPU_FEASIBILITY.md"
+   ]
+  ]
+ },
+ "origin/wip/hp-adopt-md": {
+  "n_ids": 54,
+  "n_in_main": 48,
+  "missing_ex": [
+   [
+    "# qd_logdet's control, which mode_qd.py passes), from the repository at main's 495670d7 (6.0.0 with nmoinvaz/multidouble",
+    "hp/pyproject.toml"
+   ],
+   [
+    "# WIP until multidouble's next release: its main with the series module (#186) and recip (#188, #191); then the version",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# multidouble: its Python package (the double-double helpers, dd_matvec and qd_axpy the driver and the checks use, and",
+    "hp/pyproject.toml"
+   ],
+   [
+    "# #193 and #194; the package is not on PyPI) until the release that carries them; hp/Cargo.toml's crate is patched to",
+    "hp/pyproject.toml"
+   ],
+   [
+    "# a9f0d6e (5.1.0 with the series and recip modules) until multishoot and multisolver take multidouble 6",
+    "hp/pyproject.toml"
+   ],
+   [
+    "# above is bumped and this patch removed",
+    "hp/Cargo.toml"
+   ]
+  ]
+ },
+ "origin/wip/hp-adopt-md6": {
+  "n_ids": 27,
+  "n_in_main": 27,
+  "missing_ex": []
+ },
+ "origin/wip/hp-adopt-periodic": {
+  "n_ids": 27,
+  "n_in_main": 27,
+  "missing_ex": []
+ },
+ "origin/wip/hp-md6": {
+  "n_ids": 68,
+  "n_in_main": 68,
+  "missing_ex": []
+ },
+ "origin/wip/hp-recip-md": {
+  "n_ids": 4,
+  "n_in_main": 2,
+  "missing_ex": [
+   [
+    "# multidouble's recip module (recip::recip_parts, the types' recip_int and from_ratio; #1099) from its pull request",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# nmoinvaz/multidouble#188 until its release; then the version above is bumped and this patch removed",
+    "hp/Cargo.toml"
+   ]
+  ]
+ },
+ "origin/wip/i1078-dm": {
+  "n_ids": 44,
+  "n_in_main": 12,
+  "missing_ex": [
+   [
+    "# the plan (section 6): the root at D 3.15 on hmax 0.001 against 0.05, both layouts; criterion 4 on that plan",
+    "notes/MODE_HORIZON.md"
+   ],
+   [
+    "# The mode determinant near D 3: where its sign is lost, and a matched determinant (#1083)",
+    "notes/MODE_HORIZON.md"
+   ],
+   [
+    "## 2. Where the sign is lost: the sonic valley, not the horizon block",
+    "notes/MODE_HORIZON.md"
+   ],
+   [
+    "## 4. Pass criteria (fixed before the prototype's checks run)",
+    "notes/MODE_HORIZON.md"
+   ],
+   [
+    "## 1. M(\u03bb) is an Evans matrix in multiple-shooting form",
+    "notes/MODE_HORIZON.md"
+   ],
+   [
+    "## 6. Results on the Mac (hpkernel build of 2026-11-08)",
+    "notes/MODE_HORIZON.md"
+   ],
+   [
+    "## 5. The prototype and its runs",
+    "notes/MODE_HORIZON.md"
+   ],
+   [
+    "## 3. The matched determinant",
+    "notes/MODE_HORIZON.md"
+   ]
+  ]
+ },
+ "origin/wip/i1080-x2": {
+  "n_ids": 73,
+  "n_in_main": 24,
+  "missing_ex": [
+   [
+    "# ------------------------------------------------------------------------------------------- the multipliers",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "# ------------------------------------------------------------------------------------------- the count",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "# ------------------------------------------------------------------------------------------- selftest",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "selftest_m3accept",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "_probe_inner_np",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "selftest_seed",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "--m3noisecap",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "last_records",
+    "solver/inner_stokes/argcount_samebits.py"
+   ]
+  ]
+ },
+ "origin/wip/i1098-nk-floor": {
+  "n_ids": 175,
+  "n_in_main": 127,
+  "missing_ex": [
+   [
+    "# multidouble's series module (series::mullow, series::Relaxed, Lane::block_mul; #1096) from its main at the merge of",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# options take their value after \"=\": a value after a space would leave nk_dir at \"1\" and test the fixed file, so the",
+    "hp/form_s_nk_floor_test.py"
+   ],
+   [
+    "# nmoinvaz/multidouble#186 until its release; then the version above is bumped and this patch removed",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# control would pass without having run",
+    "hp/form_s_nk_floor_test.py"
+   ],
+   [
+    "--nk_floor_stop",
+    "hp/form_s.py"
+   ],
+   [
+    "_raise_product",
+    "hp/form_s_nk.py"
+   ],
+   [
+    "script_product",
+    "hp/form_s_nk_floor_test.py"
+   ],
+   [
+    "--nk_central",
+    "hp/form_s.py"
+   ]
+  ]
+ },
+ "origin/wip/i1098-sing": {
+  "n_ids": 49,
+  "n_in_main": 15,
+  "missing_ex": [
+   [
+    "# ---------------------------------------------------------------- planted truths: T1 background plus one singularity",
+    "hp/sing_core.py"
+   ],
+   [
+    "# ---------------------------------------------------------------- weighted least squares in arb",
+    "hp/sing_core.py"
+   ],
+   [
+    "cmd_quadcalib",
+    "hp/sing_types.py"
+   ],
+   [
+    "front_summary",
+    "hp/sing_types.py"
+   ],
+   [
+    "accepted_fits",
+    "hp/sing_types.py"
+   ],
+   [
+    "cmd_alphaprof",
+    "hp/sing_types.py"
+   ],
+   [
+    "cmd_families",
+    "hp/sing_types.py"
+   ],
+   [
+    "cmd_quadscan",
+    "hp/sing_types.py"
+   ]
+  ]
+ },
+ "origin/wip/i1101-weakdir": {
+  "n_ids": 271,
+  "n_in_main": 69,
+  "missing_ex": [
+   [
+    "# I1025-win: the l = 1 DSS solution at k_c 63 from D 17 to 20, its growth rate, and the eigenvalues near it on the Mac's k_c 47 and 55 states (logs, records, states)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# from matrixmultiply; the products are exact, so the bits are the same either way. Needs Rust (cargo), maturin, and access to crates.io on the first build.",
+    "solver/matter/ellrs/build.sh"
+   ],
+   [
+    "# per output field: (input field, coefficient key) and the d/dtau term's (input field, key); fields p, m, a, c, psi = 0..4",
+    "solver/matter/ell_fastm.py"
+   ],
+   [
+    "# states) and $LOGS (logs); the publish step copies them into the raw clone's I1025-win/. No job writes in the raw clone.",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# macOS: the Ozaki products by Accelerate's cblas_dgemm (on the AMX/SME units) instead of matrixmultiply; each product",
+    "solver/matter/ellrs/Cargo.toml"
+   ],
+   [
+    "#   RAW=... LOGS=... bash ell_win1025.sh publish     (copies the outputs into $RAW/I1025-win/; then commit as usual)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# #1025 on a second machine: k_c 63 at D 17 and 17.5 (re-solves of the Mac's k_c 55 states, with lambda), the k_c 63",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# On macOS the Ozaki products come from Accelerate's dgemm (ELLRS_FEATURES=accelerate, the default there), elsewhere",
+    "solver/matter/ellrs/build.sh"
+   ]
+  ]
+ },
+ "origin/wip/i1103-kc-math": {
+  "n_ids": 168,
+  "n_in_main": 49,
+  "missing_ex": [
+   [
+    "# I1025-win: the l = 1 DSS solution at k_c 63 from D 17 to 20, its growth rate, and the eigenvalues near it on the Mac's k_c 47 and 55 states (logs, records, states)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# per output field: (input field, coefficient key) and the d/dtau term's (input field, key); fields p, m, a, c, psi = 0..4",
+    "solver/matter/ell_fastm.py"
+   ],
+   [
+    "# states) and $LOGS (logs); the publish step copies them into the raw clone's I1025-win/. No job writes in the raw clone.",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "#   RAW=... LOGS=... bash ell_win1025.sh publish     (copies the outputs into $RAW/I1025-win/; then commit as usual)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# #1025 on a second machine: k_c 63 at D 17 and 17.5 (re-solves of the Mac's k_c 55 states, with lambda), the k_c 63",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "#   P1 k_c 63 starts, then the continuation; P2 lambda on the continuation's states; P3a, P3b the eigenvalue scans.",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# P2: lambda at k_c 63 on the continuation's half-integer states, once the starts have theirs (same tag: the guess",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# Inputs: the raw clone's I1025-mac/out (states and lambda from the Mac). Outputs: this worktree's data/ (records,",
+    "solver/matter/ell_win1025.sh"
+   ]
+  ]
+ },
+ "origin/wip/i1105-u0": {
+  "n_ids": 169,
+  "n_in_main": 49,
+  "missing_ex": [
+   [
+    "# I1025-win: the l = 1 DSS solution at k_c 63 from D 17 to 20, its growth rate, and the eigenvalues near it on the Mac's k_c 47 and 55 states (logs, records, states)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# per output field: (input field, coefficient key) and the d/dtau term's (input field, key); fields p, m, a, c, psi = 0..4",
+    "solver/matter/ell_fastm.py"
+   ],
+   [
+    "# states) and $LOGS (logs); the publish step copies them into the raw clone's I1025-win/. No job writes in the raw clone.",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "#   RAW=... LOGS=... bash ell_win1025.sh publish     (copies the outputs into $RAW/I1025-win/; then commit as usual)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# #1025 on a second machine: k_c 63 at D 17 and 17.5 (re-solves of the Mac's k_c 55 states, with lambda), the k_c 63",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "#   P1 k_c 63 starts, then the continuation; P2 lambda on the continuation's states; P3a, P3b the eigenvalue scans.",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# P2: lambda at k_c 63 on the continuation's half-integer states, once the starts have theirs (same tag: the guess",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# Inputs: the raw clone's I1025-mac/out (states and lambda from the Mac). Outputs: this worktree's data/ (records,",
+    "solver/matter/ell_win1025.sh"
+   ]
+  ]
+ },
+ "origin/wip/i1111-stage2": {
+  "n_ids": 301,
+  "n_in_main": 77,
+  "missing_ex": [
+   [
+    "# I1025-win: the l = 1 DSS solution at k_c 63 from D 17 to 20, its growth rate, and the eigenvalues near it on the Mac's k_c 47 and 55 states (logs, records, states)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# from matrixmultiply; the products are exact, so the bits are the same either way. Needs Rust (cargo), maturin, and access to crates.io on the first build.",
+    "solver/matter/ellrs/build.sh"
+   ],
+   [
+    "# per output field: (input field, coefficient key) and the d/dtau term's (input field, key); fields p, m, a, c, psi = 0..4",
+    "solver/matter/ell_fastm.py"
+   ],
+   [
+    "# states) and $LOGS (logs); the publish step copies them into the raw clone's I1025-win/. No job writes in the raw clone.",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# macOS: the Ozaki products by Accelerate's cblas_dgemm (on the AMX/SME units) instead of matrixmultiply; each product",
+    "solver/matter/ellrs/Cargo.toml"
+   ],
+   [
+    "#   RAW=... LOGS=... bash ell_win1025.sh publish     (copies the outputs into $RAW/I1025-win/; then commit as usual)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# #1025 on a second machine: k_c 63 at D 17 and 17.5 (re-solves of the Mac's k_c 55 states, with lambda), the k_c 63",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# On macOS the Ozaki products come from Accelerate's dgemm (ELLRS_FEATURES=accelerate, the default there), elsewhere",
+    "solver/matter/ellrs/build.sh"
+   ]
+  ]
+ },
+ "origin/wip/i1115-eig": {
+  "n_ids": 342,
+  "n_in_main": 84,
+  "missing_ex": [
+   [
+    "# I1025-win: the l = 1 DSS solution at k_c 63 from D 17 to 20, its growth rate, and the eigenvalues near it on the Mac's k_c 47 and 55 states (logs, records, states)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# from matrixmultiply; the products are exact, so the bits are the same either way. Needs Rust (cargo), maturin, and access to crates.io on the first build.",
+    "solver/matter/ellrs/build.sh"
+   ],
+   [
+    "# per output field: (input field, coefficient key) and the d/dtau term's (input field, key); fields p, m, a, c, psi = 0..4",
+    "solver/matter/ell_fastm.py"
+   ],
+   [
+    "# states) and $LOGS (logs); the publish step copies them into the raw clone's I1025-win/. No job writes in the raw clone.",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# macOS: the Ozaki products by Accelerate's cblas_dgemm (on the AMX/SME units) instead of matrixmultiply; each product",
+    "solver/matter/ellrs/Cargo.toml"
+   ],
+   [
+    "#   RAW=... LOGS=... bash ell_win1025.sh publish     (copies the outputs into $RAW/I1025-win/; then commit as usual)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# #1025 on a second machine: k_c 63 at D 17 and 17.5 (re-solves of the Mac's k_c 55 states, with lambda), the k_c 63",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# On macOS the Ozaki products come from Accelerate's dgemm (ELLRS_FEATURES=accelerate, the default there), elsewhere",
+    "solver/matter/ellrs/build.sh"
+   ]
+  ]
+ },
+ "origin/wip/i1116-coll": {
+  "n_ids": 361,
+  "n_in_main": 86,
+  "missing_ex": [
+   [
+    "# I1025-win: the l = 1 DSS solution at k_c 63 from D 17 to 20, its growth rate, and the eigenvalues near it on the Mac's k_c 47 and 55 states (logs, records, states)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# from matrixmultiply; the products are exact, so the bits are the same either way. Needs Rust (cargo), maturin, and access to crates.io on the first build.",
+    "solver/matter/ellrs/build.sh"
+   ],
+   [
+    "# per output field: (input field, coefficient key) and the d/dtau term's (input field, key); fields p, m, a, c, psi = 0..4",
+    "solver/matter/ell_fastm.py"
+   ],
+   [
+    "# states) and $LOGS (logs); the publish step copies them into the raw clone's I1025-win/. No job writes in the raw clone.",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# macOS: the Ozaki products by Accelerate's cblas_dgemm (on the AMX/SME units) instead of matrixmultiply; each product",
+    "solver/matter/ellrs/Cargo.toml"
+   ],
+   [
+    "#   RAW=... LOGS=... bash ell_win1025.sh publish     (copies the outputs into $RAW/I1025-win/; then commit as usual)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# #1025 on a second machine: k_c 63 at D 17 and 17.5 (re-solves of the Mac's k_c 55 states, with lambda), the k_c 63",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# On macOS the Ozaki products come from Accelerate's dgemm (ELLRS_FEATURES=accelerate, the default there), elsewhere",
+    "solver/matter/ellrs/build.sh"
+   ]
+  ]
+ },
+ "origin/wip/i1117-jvp-s": {
+  "n_ids": 55,
+  "n_in_main": 51,
+  "missing_ex": [
+   [
+    "# multidouble's series module (series::mullow, series::Relaxed, Lane::block_mul; #1096) from its main at the merge of",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# nmoinvaz/multidouble#186 until its release; then the version above is bumped and this patch removed",
+    "hp/Cargo.toml"
+   ],
+   [
+    "jvp_s_in",
+    "hp/src/form_s.rs"
+   ],
+   [
+    "exact_jv",
+    "hp/jvp_s_check.py"
+   ]
+  ]
+ },
+ "origin/wip/i1117-nk": {
+  "n_ids": 145,
+  "n_in_main": 92,
+  "missing_ex": [
+   [
+    "### 4b. Added before their runs (2026-11-28 22:00 UTC): the exact product",
+    "notes/FORM_S_NK.md"
+   ],
+   [
+    "## 4. Pass criteria (written before the test runs, 2026-11-28 21:20 UTC)",
+    "notes/FORM_S_NK.md"
+   ],
+   [
+    "### 4c. Criterion 5 made exact before its run (2026-11-29 03:54 UTC)",
+    "notes/FORM_S_NK.md"
+   ],
+   [
+    "# Form S releases by Newton\u2013Krylov with a reused Jacobian (#1117)",
+    "notes/FORM_S_NK.md"
+   ],
+   [
+    "## 2. When the preconditioner is refreshed",
+    "notes/FORM_S_NK.md"
+   ],
+   [
+    "## 3. What is saved for restarts",
+    "notes/FORM_S_NK.md"
+   ],
+   [
+    "## 6. Recommendation",
+    "notes/FORM_S_NK.md"
+   ],
+   [
+    "## 1. The step",
+    "notes/FORM_S_NK.md"
+   ]
+  ]
+ },
+ "origin/wip/i1117-nk-fastmul7": {
+  "n_ids": 165,
+  "n_in_main": 127,
+  "missing_ex": [
+   [
+    "# multidouble's series module (series::mullow, series::Relaxed, Lane::block_mul; #1096) from its main at the merge of",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# nmoinvaz/multidouble#186 until its release; then the version above is bumped and this patch removed",
+    "hp/Cargo.toml"
+   ],
+   [
+    "--nk_central",
+    "hp/form_s.py"
+   ],
+   [
+    "cmd_jvpcheck",
+    "hp/form_s_nk.py"
+   ],
+   [
+    "--nk_mutate",
+    "hp/form_s.py"
+   ],
+   [
+    "scale_parts",
+    "hp/form_s_nk.py"
+   ],
+   [
+    "cmd_jvpprec",
+    "hp/form_s_nk.py"
+   ],
+   [
+    "save_beside",
+    "hp/form_s_nk.py"
+   ]
+  ]
+ },
+ "origin/wip/i1119-cuts": {
+  "n_ids": 59,
+  "n_in_main": 59,
+  "missing_ex": []
+ },
+ "origin/wip/i1119-mem": {
+  "n_ids": 128,
+  "n_in_main": 125,
+  "missing_ex": [
+   [
+    "# multidouble's series module (series::mullow, series::Relaxed, Lane::block_mul; #1096), its tiling of pairs past 8192",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# terms (nmoinvaz/multidouble#210), Relaxed::release_below and Dun, Qun (#219; #224 on release/5.1 at 70ef52d) until",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# the release; then the version above is bumped and this patch removed",
+    "hp/Cargo.toml"
+   ]
+  ]
+ },
+ "origin/wip/i1119-relax": {
+  "n_ids": 65,
+  "n_in_main": 52,
+  "missing_ex": [
+   [
+    "# RELAXED_RANGE: the cost of form S's relaxed series product at large D, and the tiling that removes its cliff",
+    "notes/RELAXED_RANGE.md"
+   ],
+   [
+    "## 7. The digit width of the float FFT against its length (step 2)",
+    "notes/RELAXED_RANGE.md"
+   ],
+   [
+    "### 7.3 Widths, proved and measured",
+    "notes/RELAXED_RANGE.md"
+   ],
+   [
+    "## 6. Timings and the hp residual",
+    "notes/RELAXED_RANGE.md"
+   ],
+   [
+    "### 7.1 What the check needs",
+    "notes/RELAXED_RANGE.md"
+   ],
+   [
+    "### 7.5 The width rule",
+    "notes/RELAXED_RANGE.md"
+   ],
+   [
+    "## 4. The error bound",
+    "notes/RELAXED_RANGE.md"
+   ],
+   [
+    "### 7.4 What follows",
+    "notes/RELAXED_RANGE.md"
+   ]
+  ]
+ },
+ "origin/wip/i1122-inline": {
+  "n_ids": 50,
+  "n_in_main": 48,
+  "missing_ex": [
+   [
+    "# multidouble's series module (series::mullow, series::Relaxed, Lane::block_mul; #1096) from its main at the merge of",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# nmoinvaz/multidouble#186 until its release; then the version above is bumped and this patch removed",
+    "hp/Cargo.toml"
+   ]
+  ]
+ },
+ "origin/wip/i1124-a": {
+  "n_ids": 50,
+  "n_in_main": 48,
+  "missing_ex": [
+   [
+    "# multidouble's series module (series::mullow, series::Relaxed, Lane::block_mul; #1096) from its main at the merge of",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# nmoinvaz/multidouble#186 until its release; then the version above is bumped and this patch removed",
+    "hp/Cargo.toml"
+   ]
+  ]
+ },
+ "origin/wip/i1124-resid": {
+  "n_ids": 51,
+  "n_in_main": 49,
+  "missing_ex": [
+   [
+    "# multidouble's series module (series::mullow, series::Relaxed, Lane::block_mul; #1096) from its main at the merge of",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# nmoinvaz/multidouble#186 until its release; then the version above is bumped and this patch removed",
+    "hp/Cargo.toml"
+   ]
+  ]
+ },
+ "origin/wip/i1124-team": {
+  "n_ids": 68,
+  "n_in_main": 68,
+  "missing_ex": []
+ },
+ "origin/wip/i1125-fit": {
+  "n_ids": 32,
+  "n_in_main": 14,
+  "missing_ex": [
+   [
+    "# ---- the leave-one-out bar ------------------------------------------------------------------------------------------",
+    "hp/ladder_d1e6.py"
+   ],
+   [
+    "# ---- held-out points (leave-one-out and forward) --------------------------------------------------------------------",
+    "hp/ladder_d1e6.py"
+   ],
+   [
+    "# ---- drop-one move of Delta(Dt) -------------------------------------------------------------------------------------",
+    "hp/ladder_d1e6.py"
+   ],
+   [
+    "cmd_dropbar",
+    "hp/ladder_d1e6.py"
+   ],
+   [
+    "--valseeds",
+    "hp/ladder_d1e6.py"
+   ],
+   [
+    "cmd_loobar",
+    "hp/ladder_d1e6.py"
+   ],
+   [
+    "--calseeds",
+    "hp/ladder_d1e6.py"
+   ],
+   [
+    "loo_stats",
+    "hp/ladder_d1e6.py"
+   ]
+  ]
+ },
+ "origin/wip/i1127-ell-mc": {
+  "n_ids": 17,
+  "n_in_main": 7,
+  "missing_ex": [
+   [
+    "# x E_x = d_tau (x a_x / a) + x d_x (RH - flux), with x d_x (a_tau / a) = d_tau (x a_x / a) = d_tau RH",
+    "solver/matter/ell_mc_check.py"
+   ],
+   [
+    "# H_tau = d_tau (x a_x / a) - d_tau RH = x d_x (a_tau / a) - d_tau RH = x d_x (flux - RH) - d_tau RH",
+    "solver/matter/ell_formS_check.py"
+   ],
+   [
+    "# ---- S1: the periodic linear equation for B = 1/a^2 (H = 0)",
+    "solver/matter/ell_formS_check.py"
+   ],
+   [
+    "# K_x along the x-equations (x K_x = 0 claimed)",
+    "solver/matter/ell_mc_check.py"
+   ],
+   [
+    "unknown_parts",
+    "solver/matter/ell_mc_states.py"
+   ],
+   [
+    "# ---- S2, S3",
+    "solver/matter/ell_formS_check.py"
+   ],
+   [
+    "quantities",
+    "solver/matter/ell_mc_states.py"
+   ],
+   [
+    "epscheck",
+    "solver/matter/ell_mc_states.py"
+   ]
+  ]
+ },
+ "origin/wip/i1129-factored": {
+  "n_ids": 101,
+  "n_in_main": 69,
+  "missing_ex": [
+   [
+    "# multidouble's series module (series::mullow, series::Relaxed, Lane::block_mul; #1096) from its main at the merge of",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# 5. the band-1 equation, exact, theta-free (omega terms dropped), AB and XX times (1 + a t) to clear z's denominator",
+    "hp/derive_band1.py"
+   ],
+   [
+    "# ---------------------------------------------------------------- mpmath: form S's centre series from its equations",
+    "hp/factored_check.py"
+   ],
+   [
+    "# nmoinvaz/multidouble#186 until its release; then the version above is bumped and this patch removed",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# ---------------------------------------------------------------- mpmath: A_0 (mobius_mp.py)",
+    "hp/factored_check.py"
+   ],
+   [
+    "# 3. the eps^k part is E_N^k times an E-free expression, and the eps^1 part is E_N L_E[Y_1]",
+    "hp/derive_band1.py"
+   ],
+   [
+    "# The hooked series' defect is affine in \u03ba below order 2N (#1129, H3)",
+    "lean/DSS/HookDefect.lean"
+   ],
+   [
+    "# 4. the split's map and its inverse",
+    "hp/derive_band1.py"
+   ]
+  ]
+ },
+ "origin/wip/i1131-connection": {
+  "n_ids": 25,
+  "n_in_main": 6,
+  "missing_ex": [
+   [
+    "# Band 1's amplitude and Prop. 4's light-cone coefficient (#1131)",
+    "notes/BAND1_CONNECTION.md"
+   ],
+   [
+    "## 1. What carries over from Prop. 4 and what is new",
+    "notes/BAND1_CONNECTION.md"
+   ],
+   [
+    "## 4. Disagreements, limits and readings",
+    "notes/BAND1_CONNECTION.md"
+   ],
+   [
+    "## 2. The model (steps 1 and 2)",
+    "notes/BAND1_CONNECTION.md"
+   ],
+   [
+    "## 3. The real series (step 3)",
+    "notes/BAND1_CONNECTION.md"
+   ],
+   [
+    "## 5. Recommended tasks",
+    "notes/BAND1_CONNECTION.md"
+   ],
+   [
+    "## 6. Commands",
+    "notes/BAND1_CONNECTION.md"
+   ],
+   [
+    "b0_weights",
+    "solver/factored_s/connection/gauss_b0.py"
+   ]
+  ]
+ },
+ "origin/wip/i1135-breakfix": {
+  "n_ids": 0,
+  "n_in_main": 0,
+  "missing_ex": []
+ },
+ "origin/wip/i1135-head": {
+  "n_ids": 0,
+  "n_in_main": 0,
+  "missing_ex": []
+ },
+ "origin/wip/i1135-prop3u": {
+  "n_ids": 1,
+  "n_in_main": 0,
+  "missing_ex": [
+   [
+    "withTail",
+    "lean/wip/Proposition3Bdd.lean"
+   ]
+  ]
+ },
+ "origin/wip/i1152-below": {
+  "n_ids": 3,
+  "n_in_main": 3,
+  "missing_ex": []
+ },
+ "origin/wip/i1153-lowerD": {
+  "n_ids": 11,
+  "n_in_main": 4,
+  "missing_ex": [
+   [
+    "# LOW_D_CONTINUE: continuing the family through the sonic closing toward D = 3 (#1153)",
+    "notes/LOW_D_CONTINUE.md"
+   ],
+   [
+    "## 7. Discrepancies and what was not shown (reported, not fixed)",
+    "notes/LOW_D_CONTINUE.md"
+   ],
+   [
+    "## 4. The pilot, with its criteria written first",
+    "notes/LOW_D_CONTINUE.md"
+   ],
+   [
+    "## 1. The closing as the probes see it",
+    "notes/LOW_D_CONTINUE.md"
+   ],
+   [
+    "## 3. The pick, and what it takes",
+    "notes/LOW_D_CONTINUE.md"
+   ],
+   [
+    "## 6. Literature read for (d)",
+    "notes/LOW_D_CONTINUE.md"
+   ],
+   [
+    "## 5. The link to #1152",
+    "notes/LOW_D_CONTINUE.md"
+   ]
+  ]
+ },
+ "origin/wip/i1153-pilot": {
+  "n_ids": 59,
+  "n_in_main": 33,
+  "missing_ex": [
+   [
+    "taylor_coeffs_tilted",
+    "hp/src/model.rs"
+   ],
+   [
+    "tilt_hp_mismatch",
+    "hp/src/model.rs"
+   ],
+   [
+    "--selftest_reuse",
+    "hp/i1153/pilot.py"
+   ],
+   [
+    "tilt_untouched",
+    "hp/src/tilt_tests.rs"
+   ],
+   [
+    "--no_tol_check",
+    "hp/i1153/pilot.py"
+   ],
+   [
+    "selftest_reuse",
+    "hp/i1153/pilot.py"
+   ],
+   [
+    "tilt_hp_check",
+    "hp/src/tilt_tests.rs"
+   ],
+   [
+    "synth_parity",
+    "hp/src/tilt_tests.rs"
+   ]
+  ]
+ },
+ "origin/wip/i1154-xi": {
+  "n_ids": 0,
+  "n_in_main": 0,
+  "missing_ex": []
+ },
+ "origin/wip/i1156-ellcollapse": {
+  "n_ids": 24,
+  "n_in_main": 12,
+  "missing_ex": [
+   [
+    "# ---- double-double scalars (numba reads F64 and MUT_PROD once, when it compiles) ----",
+    "solver/matter/ell_vac_dd.py"
+   ],
+   [
+    "# ---- setup in decimal ----",
+    "solver/matter/ell_vac_dd.py"
+   ],
+   [
+    "# ---- the evolution ----",
+    "solver/matter/ell_collapse_dd.py"
+   ],
+   [
+    "# ---- evolution ----",
+    "solver/matter/ell_vac_dd.py"
+   ],
+   [
+    "# ---- selftest ----",
+    "solver/matter/ell_vac_dd.py"
+   ],
+   [
+    "_rk_update",
+    "solver/matter/ell_collapse_dd.py"
+   ],
+   [
+    "_grid_dec",
+    "solver/matter/ell_collapse_dd.py"
+   ],
+   [
+    "dd_array",
+    "solver/matter/ell_vac_dd.py"
+   ]
+  ]
+ },
+ "origin/wip/i1157-mode-octo": {
+  "n_ids": 3,
+  "n_in_main": 3,
+  "missing_ex": []
+ },
+ "origin/wip/i1161-extrap-start": {
+  "n_ids": 25,
+  "n_in_main": 6,
+  "missing_ex": [
+   [
+    "h13_outers_above_bar",
+    "hp/outers_saved.py"
+   ],
+   [
+    "--main_limit",
+    "hp/extrap_tail.py"
+   ],
+   [
+    "step_seconds",
+    "hp/outers_saved.py"
+   ],
+   [
+    "limit_check",
+    "hp/extrap_tail.py"
+   ],
+   [
+    "load_shifts",
+    "hp/outers_saved.py"
+   ],
+   [
+    "line_limit",
+    "hp/extrap_tail.py"
+   ],
+   [
+    "read_rows",
+    "hp/extrap_tail.py"
+   ],
+   [
+    "load_pool",
+    "hp/extrap_tail.py"
+   ]
+  ]
+ },
+ "origin/wip/i1162": {
+  "n_ids": 29,
+  "n_in_main": 16,
+  "missing_ex": [
+   [
+    "# tail name -> dict(jsonl files in outer order (outer numbers renumbered per file), start, released, log)",
+    "hp/i1162/work.py"
+   ],
+   [
+    "add_harmonics",
+    "hp/i1162/fit.py"
+   ],
+   [
+    "block_slices",
+    "hp/i1162/fit.py"
+   ],
+   [
+    "alternatives",
+    "hp/i1162/fit.py"
+   ],
+   [
+    "blocks_graph",
+    "hp/i1162/step4_graph.py"
+   ],
+   [
+    "block_names",
+    "hp/i1162/fit.py"
+   ],
+   [
+    "read_jsonl",
+    "hp/i1162/work.py"
+   ],
+   [
+    "law_graph",
+    "hp/i1162/step4_graph.py"
+   ]
+  ]
+ },
+ "origin/wip/i1163": {
+  "n_ids": 69,
+  "n_in_main": 26,
+  "missing_ex": [
+   [
+    "#     IN=<inputs> RAW=<raw folder's stage dir> LOCAL=<pc dir> PC0=<pc npz> ./run_step.sh TAG:STATE.npz [TAG:STATE.npz ...]",
+    "hp/i1163/run_step.sh"
+   ],
+   [
+    "# The far point's code and kernel through far_eval.py, one process at a time, nice 10, 6 threads. Exit codes are logged.",
+    "hp/i1163/run_stageA.sh"
+   ],
+   [
+    "# The preconditioner chain: PC0 attached to the first state; a state that refreshes it saves the new one to LOCAL (not",
+    "hp/i1163/run_step.sh"
+   ],
+   [
+    "# Stage A of #1163: F of R at D 20000, F of P and of P + d (b3) at D 20000, then T, R, and P with its b3 at D 50000.",
+    "hp/i1163/run_stageA.sh"
+   ],
+   [
+    "# the far point's environment, set before numpy and the kernel load; the far point's hp first on the path, as its",
+    "hp/i1163/far_eval.py"
+   ],
+   [
+    "# Stage B/C of #1163: F, one NK step and B4 at each state of one D, one process at a time, nice 10, 6 threads.",
+    "hp/i1163/run_step.sh"
+   ],
+   [
+    "# `cd $HP` made it, and nothing from this script's directory (the far modules' names include `common`, `fit`)",
+    "hp/i1163/far_eval.py"
+   ],
+   [
+    "# Copy of wip/i1162 ddb3f858 hp/i1162/common.py (blob fc48eaa0), unchanged below this line.",
+    "hp/i1163/common.py"
+   ]
+  ]
+ },
+ "origin/wip/i1164": {
+  "n_ids": 21,
+  "n_in_main": 21,
+  "missing_ex": []
+ },
+ "origin/wip/i1165-sprite": {
+  "n_ids": 12,
+  "n_in_main": 11,
+  "missing_ex": [
+   [
+    "### Quoted numbers that move (`hp/parts_items.py`, 13 of 31 items)",
+    "notes/DD_PARTS.md"
+   ]
+  ]
+ },
+ "origin/wip/i1169-ctl-api": {
+  "n_ids": 3,
+  "n_in_main": 3,
+  "missing_ex": []
+ },
+ "origin/wip/i1169-ctl-apitest": {
+  "n_ids": 3,
+  "n_in_main": 3,
+  "missing_ex": []
+ },
+ "origin/wip/i1169-ctl-cxpin": {
+  "n_ids": 3,
+  "n_in_main": 3,
+  "missing_ex": []
+ },
+ "origin/wip/i1169-ctl-pin": {
+  "n_ids": 3,
+  "n_in_main": 3,
+  "missing_ex": []
+ },
+ "origin/wip/i1169-hp-testprobe": {
+  "n_ids": 5,
+  "n_in_main": 3,
+  "missing_ex": [
+   [
+    "--version",
+    ".github/workflows/build.yml"
+   ],
+   [
+    "--no-run",
+    ".github/workflows/build.yml"
+   ]
+  ]
+ },
+ "origin/wip/i1175-audit": {
+  "n_ids": 101,
+  "n_in_main": 25,
+  "missing_ex": [
+   [
+    "# ------------------------------------------------------------ numpy's lstsq, solve, polyfit (as fit_audit.py, here under the same log and rows)",
+    "solver/proof/float64_audit.py"
+   ],
+   [
+    "# ------------------------------------------------------------ tolerances (scipy.optimize and scipy.integrate: rows, not wrapped internals)",
+    "solver/proof/float64_audit.py"
+   ],
+   [
+    "# ------------------------------------------------------------ `@`, `.dot`, `.sum`, `.mean`, `.cumsum`: the import hook",
+    "solver/proof/float64_audit.py"
+   ],
+   [
+    "# ------------------------------------------------------------ elementwise: numpy ufuncs and the math module",
+    "solver/proof/float64_audit.py"
+   ],
+   [
+    "# ------------------------------------------------------------ the wrappers and their installation",
+    "solver/proof/float64_audit.py"
+   ],
+   [
+    "# scipy's solve, lstsq, lu_factor + lu_solve (numpy's lstsq, solve and polyfit are fit_audit's)",
+    "solver/proof/float64_audit.py"
+   ],
+   [
+    "# ------------------------------------------------------------ np.polynomial evaluators",
+    "solver/proof/float64_audit.py"
+   ],
+   [
+    "# ------------------------------------------------------------ products and reductions",
+    "solver/proof/float64_audit.py"
+   ]
+  ]
+ },
+ "origin/wip/i1176-pilot": {
+  "n_ids": 2,
+  "n_in_main": 2,
+  "missing_ex": []
+ },
+ "origin/wip/i1178-a": {
+  "n_ids": 1,
+  "n_in_main": 1,
+  "missing_ex": []
+ },
+ "origin/wip/i1178-kstar-gain": {
+  "n_ids": 6,
+  "n_in_main": 6,
+  "missing_ex": []
+ },
+ "origin/wip/i1182-ratio-fit": {
+  "n_ids": 0,
+  "n_in_main": 0,
+  "missing_ex": []
+ },
+ "origin/wip/i252": {
+  "n_ids": 4,
+  "n_in_main": 4,
+  "missing_ex": []
+ },
+ "origin/wip/i259": {
+  "n_ids": 7,
+  "n_in_main": 1,
+  "missing_ex": [
+   [
+    "series_matrix_c",
+    "hp/modecount_cx/src/lib.rs"
+   ],
+   [
+    "series_matrix",
+    "hp/modecount_cx/src/lib.rs"
+   ],
+   [
+    "ccs_range",
+    "hp/modecount_cx/src/lib.rs"
+   ],
+   [
+    "horner_qd",
+    "hp/modecount_cx/src/lib.rs"
+   ],
+   [
+    "dtau_s",
+    "hp/modecount_cx/src/lib.rs"
+   ],
+   [
+    "dmat_q",
+    "hp/modecount_cx/src/lib.rs"
+   ]
+  ]
+ },
+ "origin/wip/i349-reproduction": {
+  "n_ids": 83,
+  "n_in_main": 82,
+  "missing_ex": [
+   [
+    "### How this work was done",
+    "notes/REPRODUCTION.md"
+   ]
+  ]
+ },
+ "origin/wip/i370-sprite": {
+  "n_ids": 27,
+  "n_in_main": 27,
+  "missing_ex": []
+ },
+ "origin/wip/i372-sprite": {
+  "n_ids": 2,
+  "n_in_main": 2,
+  "missing_ex": []
+ },
+ "origin/wip/i499-coordinator": {
+  "n_ids": 0,
+  "n_in_main": 0,
+  "missing_ex": []
+ },
+ "origin/wip/i501-subagent-runs": {
+  "n_ids": 7,
+  "n_in_main": 7,
+  "missing_ex": []
+ },
+ "origin/wip/i502-subagent": {
+  "n_ids": 11,
+  "n_in_main": 11,
+  "missing_ex": []
+ },
+ "origin/wip/i504-subagent": {
+  "n_ids": 12,
+  "n_in_main": 12,
+  "missing_ex": []
+ },
+ "origin/wip/i523-subagent": {
+  "n_ids": 26,
+  "n_in_main": 23,
+  "missing_ex": [
+   [
+    "jacobian_f64_hdd",
+    "hp/src/model.rs"
+   ],
+   [
+    "prepare_rate",
+    "hp/src/model.rs"
+   ],
+   [
+    "prep_ok",
+    "hp/src/model.rs"
+   ]
+  ]
+ },
+ "origin/wip/i538-subagent": {
+  "n_ids": 0,
+  "n_in_main": 0,
+  "missing_ex": []
+ },
+ "origin/wip/i634-subagent": {
+  "n_ids": 1,
+  "n_in_main": 1,
+  "missing_ex": []
+ },
+ "origin/wip/i639-subagent": {
+  "n_ids": 12,
+  "n_in_main": 12,
+  "missing_ex": []
+ },
+ "origin/wip/i668": {
+  "n_ids": 70,
+  "n_in_main": 27,
+  "missing_ex": [
+   [
+    "### 19.6 Development, round 1: both presets score above 1, and a \u03c7\u00b2 gate is added",
+    "notes/PADE_FAR_END.md"
+   ],
+   [
+    "# ---------------------------------------------------------------- the judged run",
+    "solver/inner_amp/pade_far_floor.py"
+   ],
+   [
+    "## 19. An error-weighted far-end estimator, recalibrated on #547's plants (#668)",
+    "notes/PADE_FAR_END.md"
+   ],
+   [
+    "# ---------------------------------------------------------------- the estimator",
+    "solver/inner_amp/pade_farend_w.py"
+   ],
+   [
+    "# ---------------------------------------------------------------- the members",
+    "solver/inner_amp/pade_farend_w.py"
+   ],
+   [
+    "# ---------------------------------------------------------------- the family",
+    "solver/inner_amp/pade_far_floor.py"
+   ],
+   [
+    "# ---------------------------------------------------------------- one plant",
+    "solver/inner_amp/pade_far_floor.py"
+   ],
+   [
+    "### 19.8 Development, round 2 results, the choice of E6, and the freeze",
+    "notes/PADE_FAR_END.md"
+   ]
+  ]
+ },
+ "origin/wip/i713-subagent": {
+  "n_ids": 1,
+  "n_in_main": 1,
+  "missing_ex": []
+ },
+ "origin/wip/i744": {
+  "n_ids": 3,
+  "n_in_main": 0,
+  "missing_ex": [
+   [
+    "ksw_homotopy_ends_and_middle",
+    "hp/src/jvp_tests.rs"
+   ],
+   [
+    "set_ks_w",
+    "hp/src/python.rs"
+   ],
+   [
+    "with_ks",
+    "hp/src/jvp_tests.rs"
+   ]
+  ]
+ },
+ "origin/wip/i749": {
+  "n_ids": 0,
+  "n_in_main": 0,
+  "missing_ex": []
+ },
+ "origin/wip/i791": {
+  "n_ids": 0,
+  "n_in_main": 0,
+  "missing_ex": []
+ },
+ "origin/wip/i800": {
+  "n_ids": 7,
+  "n_in_main": 0,
+  "missing_ex": [
+   [
+    "ksw_homotopy_ends_and_middle",
+    "hp/src/jvp_tests.rs"
+   ],
+   [
+    "ksw_tail_ends_and_middle",
+    "hp/src/jvp_tests.rs"
+   ],
+   [
+    "set_ks_w_from",
+    "hp/src/python.rs"
+   ],
+   [
+    "--ks_w_from",
+    "hp/anm_run.py"
+   ],
+   [
+    "with_tail",
+    "hp/src/jvp_tests.rs"
+   ],
+   [
+    "set_ks_w",
+    "hp/src/python.rs"
+   ],
+   [
+    "with_ks",
+    "hp/src/jvp_tests.rs"
+   ]
+  ]
+ },
+ "origin/wip/i801": {
+  "n_ids": 14,
+  "n_in_main": 13,
+  "missing_ex": [
+   [
+    "## The 1.1e-10 at D 215 (#313, resolved in #801)",
+    "notes/BIAS.md"
+   ]
+  ]
+ },
+ "origin/wip/i816": {
+  "n_ids": 2,
+  "n_in_main": 2,
+  "missing_ex": []
+ },
+ "origin/wip/inexact-newton": {
+  "n_ids": 28,
+  "n_in_main": 28,
+  "missing_ex": []
+ },
+ "origin/wip/junk-projector-od": {
+  "n_ids": 2,
+  "n_in_main": 0,
+  "missing_ex": [
+   [
+    "junk_refine_o",
+    "hp/octo_corrector.py"
+   ],
+   [
+    "--junk_f64",
+    "hp/octo_corrector.py"
+   ]
+  ]
+ },
+ "origin/wip/ks-chain-keep-plan": {
+  "n_ids": 5,
+  "n_in_main": 5,
+  "missing_ex": []
+ },
+ "origin/wip/l1-branch-overlap": {
+  "n_ids": 114,
+  "n_in_main": 38,
+  "missing_ex": [
+   [
+    "# I1025-win: the l = 1 DSS solution at k_c 63 from D 17 to 20, its growth rate, and the eigenvalues near it on the Mac's k_c 47 and 55 states (logs, records, states)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# states) and $LOGS (logs); the publish step copies them into the raw clone's I1025-win/. No job writes in the raw clone.",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "#   RAW=... LOGS=... bash ell_win1025.sh publish     (copies the outputs into $RAW/I1025-win/; then commit as usual)",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# #1025 on a second machine: k_c 63 at D 17 and 17.5 (re-solves of the Mac's k_c 55 states, with lambda), the k_c 63",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "#   P1 k_c 63 starts, then the continuation; P2 lambda on the continuation's states; P3a, P3b the eigenvalue scans.",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# P2: lambda at k_c 63 on the continuation's half-integer states, once the starts have theirs (same tag: the guess",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# Inputs: the raw clone's I1025-mac/out (states and lambda from the Mac). Outputs: this worktree's data/ (records,",
+    "solver/matter/ell_win1025.sh"
+   ],
+   [
+    "# continuation from D 17.5 to 20 (ell_leap --fold, psi-constraint bar 1e-2), lambda at k_c 63 on its half-integer",
+    "solver/matter/ell_win1025.sh"
+   ]
+  ]
+ },
+ "origin/wip/large-d-factored": {
+  "n_ids": 116,
+  "n_in_main": 33,
+  "missing_ex": [
+   [
+    "# 4. the Hamiltonian equation, not imposed in form S: with B = 1 + X, 2z B_z = (n-1)(1 - B) - q_H B, q_H = (U^2 + z V^2)/2,",
+    "solver/factored/check_s.py"
+   ],
+   [
+    "#   git -C ../choptuik-large-d-raw show origin/main:T138-win2/chain/anm_pin3_D100.0000.npz > STATES/anm_pin3_D100.0000.npz",
+    "solver/factored/run_track_b.sh"
+   ],
+   [
+    "#    lowest orders must hold to 1e-12 relative; the same data resampled to 8 points (not a solution there) is printed,",
+    "solver/factored/check_s.py"
+   ],
+   [
+    "# 4. horizon recurrence in w = 1 - z for one theta-mode (D -> i lam), constant g, c = 1 + c1 w + c2 w^2, G = g + ...",
+    "solver/factored/derive_factored.py"
+   ],
+   [
+    "#   bash solver/factored/run_m10.sh OUT STATES \"200:anm_pin3_D200.0000.npz 245.1366177558899:anm_pin3_D245.1366.npz\"",
+    "solver/factored/run_m10.sh"
+   ],
+   [
+    "# no continuation in D). The Delta seed is the reference value at D (table or series rows of hp/data/delta_all.csv,",
+    "solver/factored/run_jumps.sh"
+   ],
+   [
+    "# Jumps in D for form S at M points (#1088): each D is solved from the previous D's solution rescaled (solve_dd.py,",
+    "solver/factored/run_jumps.sh"
+   ],
+   [
+    "#    at order k: (2k + n - 1) X_k + (q_H B)_k = 0. On hp's data at hp's grid (a solution to about 1e-12 there) the",
+    "solver/factored/check_s.py"
+   ]
+  ]
+ },
+ "origin/wip/large-d-fastmul": {
+  "n_ids": 105,
+  "n_in_main": 103,
+  "missing_ex": [
+   [
+    "# multidouble's series module (series::mullow, series::Relaxed, Lane::block_mul; #1096) from its pull request's",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# branch until its release; then the version above is bumped and this patch removed",
+    "hp/Cargo.toml"
+   ]
+  ]
+ },
+ "origin/wip/large-d-fastmul2": {
+  "n_ids": 47,
+  "n_in_main": 45,
+  "missing_ex": [
+   [
+    "# multidouble's series module (series::mullow, series::Relaxed, Lane::block_mul; #1096) from its pull request's",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# branch until its release; then the version above is bumped and this patch removed",
+    "hp/Cargo.toml"
+   ]
+  ]
+ },
+ "origin/wip/large-d-fastmul3": {
+  "n_ids": 47,
+  "n_in_main": 45,
+  "missing_ex": [
+   [
+    "# multidouble's series module (series::mullow, series::Relaxed, Lane::block_mul; #1096) from its main at the merge of",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# nmoinvaz/multidouble#186 until its release; then the version above is bumped and this patch removed",
+    "hp/Cargo.toml"
+   ]
+  ]
+ },
+ "origin/wip/large-d-fastmul4": {
+  "n_ids": 48,
+  "n_in_main": 46,
+  "missing_ex": [
+   [
+    "# multidouble's series module (series::mullow, series::Relaxed, Lane::block_mul; #1096) from its main at the merge of",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# nmoinvaz/multidouble#186 until its release; then the version above is bumped and this patch removed",
+    "hp/Cargo.toml"
+   ]
+  ]
+ },
+ "origin/wip/large-d-fastmul5": {
+  "n_ids": 48,
+  "n_in_main": 46,
+  "missing_ex": [
+   [
+    "# multidouble's series module (series::mullow, series::Relaxed, Lane::block_mul; #1096) from its main at the merge of",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# nmoinvaz/multidouble#186 until its release; then the version above is bumped and this patch removed",
+    "hp/Cargo.toml"
+   ]
+  ]
+ },
+ "origin/wip/large-d-fastmul6": {
+  "n_ids": 50,
+  "n_in_main": 48,
+  "missing_ex": [
+   [
+    "# multidouble's series module (series::mullow, series::Relaxed, Lane::block_mul; #1096) from its main at the merge of",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# nmoinvaz/multidouble#186 until its release; then the version above is bumped and this patch removed",
+    "hp/Cargo.toml"
+   ]
+  ]
+ },
+ "origin/wip/large-d-fastmul7": {
+  "n_ids": 69,
+  "n_in_main": 69,
+  "missing_ex": []
+ },
+ "origin/wip/large-d-form-s": {
+  "n_ids": 20,
+  "n_in_main": 12,
+  "missing_ex": [
+   [
+    "--ctl_mutate",
+    "hp/horizon_mp_check.py"
+   ],
+   [
+    "--mob_scan",
+    "hp/horizon_mp_check.py"
+   ],
+   [
+    "mp_mobius",
+    "hp/horizon_mp_check.py"
+   ],
+   [
+    "--ctl_bar",
+    "hp/horizon_mp_check.py"
+   ],
+   [
+    "--ctl_dmh",
+    "hp/ks_gate.py"
+   ],
+   [
+    "--mp_mob",
+    "hp/horizon_mp_check.py"
+   ],
+   [
+    "--u_scan",
+    "hp/horizon_mp_check.py"
+   ],
+   [
+    "--ks_min",
+    "hp/ks_gate.py"
+   ]
+  ]
+ },
+ "origin/wip/large-d-inner": {
+  "n_ids": 95,
+  "n_in_main": 39,
+  "missing_ex": [
+   [
+    "# y = B z, B = blockdiag(T, I_M, I_M, 1); F_z = A F_y, A = [[Tinv/2, Tinv xs/2, 0, 0], [0, I, 0, 0], [0, 0, I, 0], [0, 0, 0, 1]]",
+    "solver/inner_large_d/release_dd.py"
+   ],
+   [
+    "# ---------------------------------------------------------------- resampling between M (solver/factored/fseries.py)",
+    "solver/inner_large_d/mobius_s.py"
+   ],
+   [
+    "# ---------------------------------------------------------------- collocation in theta (solver/factored/fseries.py)",
+    "solver/inner_large_d/mobius_s.py"
+   ],
+   [
+    "# Copied unchanged from solver/factored/lsnewton.py on wip/large-d-factored (Track B of #1088, commit 77e86e79).",
+    "solver/inner_large_d/lsnewton.py"
+   ],
+   [
+    "# harmonics of p1: C_nu with p1 = sum 2 Re(C_nu e^{i nu theta}), theta_j = pi j / M (antiperiodic doubled grid)",
+    "solver/inner_large_d/seed_closed.py"
+   ],
+   [
+    "# Copied unchanged from solver/factored/ddnp.py on wip/large-d-factored (Track B of #1088, commit 77e86e79).",
+    "solver/inner_large_d/ddnp.py"
+   ],
+   [
+    "# ---------------------------------------------------------------- harmonic coordinates",
+    "solver/inner_large_d/release_dd.py"
+   ],
+   [
+    "# LARGE_D_INNER: a horizon variable whose rounding does not grow with D (#1090)",
+    "notes/LARGE_D_INNER.md"
+   ]
+  ]
+ },
+ "origin/wip/layer-a-cert-m": {
+  "n_ids": 110,
+  "n_in_main": 110,
+  "missing_ex": []
+ },
+ "origin/wip/layer-a-cert-m5": {
+  "n_ids": 110,
+  "n_in_main": 110,
+  "missing_ex": []
+ },
+ "origin/wip/layer-a-lemmas-m": {
+  "n_ids": 107,
+  "n_in_main": 107,
+  "missing_ex": []
+ },
+ "origin/wip/layer-a-m7-tail": {
+  "n_ids": 35,
+  "n_in_main": 35,
+  "missing_ex": []
+ },
+ "origin/wip/layer-b-docs": {
+  "n_ids": 11,
+  "n_in_main": 11,
+  "missing_ex": []
+ },
+ "origin/wip/lit-gaps-eeg": {
+  "n_ids": 29,
+  "n_in_main": 3,
+  "missing_ex": [
+   [
+    "# The closed-form seed (notes/SECOND_ORDER.md 1.2): relative rms of Omega 2.81e-4 at D 200, falling like eps^3.02,",
+    "solver/lit_gaps/eeg_consistency.py"
+   ],
+   [
+    "# LIT_GAPS_EEG: the large-D papers of Ecker, Ecker and Grumiller and their inputs, read for the large-D quest",
+    "notes/LIT_GAPS_EEG.md"
+   ],
+   [
+    "# eps = 1/(D - 1). An extrapolation of a measured law, not a bound.",
+    "solver/lit_gaps/eeg_consistency.py"
+   ],
+   [
+    "## 3. The explicit large-D model as a seed at any D (question 2)",
+    "notes/LIT_GAPS_EEG.md"
+   ],
+   [
+    "## 7. Proposed corrections to our notes (for the coordinator)",
+    "notes/LIT_GAPS_EEG.md"
+   ],
+   [
+    "### 1.2 EEG, arXiv:2601.14358 (read from the PDF, pages 2\u20134)",
+    "notes/LIT_GAPS_EEG.md"
+   ],
+   [
+    "### 4.4 EEG's NLO condition against EEG26b's own profile",
+    "notes/LIT_GAPS_EEG.md"
+   ],
+   [
+    "### 4.1 EEG26b's Table I and its convergence statement",
+    "notes/LIT_GAPS_EEG.md"
+   ]
+  ]
+ },
+ "origin/wip/lit-gaps-larged": {
+  "n_ids": 19,
+  "n_in_main": 2,
+  "missing_ex": [
+   [
+    "# LIT_GAPS_LARGED: large-D gravity methods and asymptotics against the DSS problem",
+    "notes/LIT_GAPS_LARGED.md"
+   ],
+   [
+    "## 2. Question 1: a D-uniform formulation, and whether the EFT applies at the SSH",
+    "notes/LIT_GAPS_LARGED.md"
+   ],
+   [
+    "## 3. Question 2: \u0394\u2082, \u0394\u2083 from n-independent problems, and the harmonics",
+    "notes/LIT_GAPS_LARGED.md"
+   ],
+   [
+    "### 4.2 Rozali and Way's heat-type equations against our inner problem",
+    "notes/LIT_GAPS_LARGED.md"
+   ],
+   [
+    "### 2.2 Where the large-D structure is uniform: the Rozali\u2013Way region",
+    "notes/LIT_GAPS_LARGED.md"
+   ],
+   [
+    "### 3.2 What the asymptotics literature offers for the orders",
+    "notes/LIT_GAPS_LARGED.md"
+   ],
+   [
+    "### 4.3 Published claims that our numbers contradict",
+    "notes/LIT_GAPS_LARGED.md"
+   ],
+   [
+    "### 4.1 Clark and Pimentel's CSS against our DSS",
+    "notes/LIT_GAPS_LARGED.md"
+   ]
+  ]
+ },
+ "origin/wip/loader-fix": {
+  "n_ids": 13,
+  "n_in_main": 11,
+  "missing_ex": [
+   [
+    "### The held-out table (R1, R2): changes in the second digit",
+    "notes/LOADER_FIX.md"
+   ],
+   [
+    "### Other numbers from R1\u2013R7",
+    "notes/LOADER_FIX.md"
+   ]
+  ]
+ },
+ "origin/wip/low-d": {
+  "n_ids": 47,
+  "n_in_main": 46,
+  "missing_ex": [
+   [
+    "# guesses for lam = 1/gamma: f64 kc 47 values (scan_lowD3_kc47.jsonl) and D = 4",
+    "hp/lowD_gamma.py"
+   ]
+  ]
+ },
+ "origin/wip/lowd-sonic": {
+  "n_ids": 48,
+  "n_in_main": 21,
+  "missing_ex": [
+   [
+    "# LOW_D_SONIC: getting the low-D solution below the sonic closing (#997, experiment (b))",
+    "notes/LOW_D_SONIC.md"
+   ],
+   [
+    "## 1. Stage 0: does the closing exist in each candidate's coordinates?",
+    "notes/LOW_D_SONIC.md"
+   ],
+   [
+    "## Pass criteria, written before the runs (2026-11-21 18:55 UTC)",
+    "notes/LOW_D_SONIC.md"
+   ],
+   [
+    "## 6. Discrepancies with the notes (reported, not fixed)",
+    "notes/LOW_D_SONIC.md"
+   ],
+   [
+    "## 5. What it means for hp, and what is proposed",
+    "notes/LOW_D_SONIC.md"
+   ],
+   [
+    "## 2. The formulation",
+    "notes/LOW_D_SONIC.md"
+   ],
+   [
+    "## 4. The real test",
+    "notes/LOW_D_SONIC.md"
+   ],
+   [
+    "## 3. Planted truth",
+    "notes/LOW_D_SONIC.md"
+   ]
+  ]
+ },
+ "origin/wip/m752-854": {
+  "n_ids": 6,
+  "n_in_main": 1,
+  "missing_ex": [
+   [
+    "--od_keep_projected",
+    "hp/anm_run.py"
+   ],
+   [
+    "--keep_projected",
+    "hp/octo_corrector.py"
+   ],
+   [
+    "keep_check",
+    "hp/newton_od_toy.py"
+   ],
+   [
+    "newton_at",
+    "hp/octo_corrector.py"
+   ],
+   [
+    "ProjRS",
+    "hp/newton_od_toy.py"
+   ]
+  ]
+ },
+ "origin/wip/m7-radius": {
+  "n_ids": 1,
+  "n_in_main": 1,
+  "missing_ex": []
+ },
+ "origin/wip/series-par-at": {
+  "n_ids": 11,
+  "n_in_main": 9,
+  "missing_ex": [
+   [
+    "# multidouble's order-k Cauchy sums by lane vector (cs_lane_at, cs_at_splits), for every crate in the graph, until its",
+    "hp/Cargo.toml"
+   ],
+   [
+    "# release; removed then, with the pin moved to it",
+    "hp/Cargo.toml"
+   ]
+  ]
+ },
+ "origin/wip/series-split": {
+  "n_ids": 4,
+  "n_in_main": 4,
+  "missing_ex": []
+ },
+ "origin/wip/sigma-dss": {
+  "n_ids": 13,
+  "n_in_main": 13,
+  "missing_ex": []
+ },
+ "origin/wip/supercritical": {
+  "n_ids": 35,
+  "n_in_main": 35,
+  "missing_ex": []
+ },
+ "origin/wip/supercrit-nnlo": {
+  "n_ids": 0,
+  "n_in_main": 0,
+  "missing_ex": []
+ },
+ "origin/wip/t101-mac": {
+  "n_ids": 47,
+  "n_in_main": 24,
+  "missing_ex": [
+   [
+    "residual_qdh_agrees",
+    "hp/src/qd_residual.rs"
+   ],
+   [
+    "--require_controls",
+    "hp/predictor_diag.py"
+   ],
+   [
+    "pinned_tangent",
+    "hp/pinning.py"
+   ],
+   [
+    "--pin_tangent",
+    "hp/predictor_diag.py"
+   ],
+   [
+    "accept_stall",
+    "hp/scan_hp.py"
+   ],
+   [
+    "residual_qdh",
+    "hp/src/model.rs"
+   ],
+   [
+    "--save_seeds",
+    "hp/predictor_diag.py"
+   ],
+   [
+    "--pin_from",
+    "hp/scan_hp.py"
+   ]
+  ]
+ },
+ "origin/wip/tau-map": {
+  "n_ids": 35,
+  "n_in_main": 24,
+  "missing_ex": [
+   [
+    "# [s0, L, None] when every solver of the run is on the mapped tau grid of tau_map.py (lowD_highM.py --tau_map, which",
+    "hp/lowD_dd.py"
+   ],
+   [
+    "# also replaces make_solver); solve_point then writes it into the meta of its states. None: the uniform grid.",
+    "hp/lowD_dd.py"
+   ],
+   [
+    "## Step 5, the test: procedure and criteria (2026-11-05, written before the runs)",
+    "notes/LOW_D_SPEEDUP.md"
+   ],
+   [
+    "## Step 5, the test: results so far (2026-11-05, interim)",
+    "notes/LOW_D_SPEEDUP.md"
+   ],
+   [
+    "install_tau_map",
+    "hp/lowD_highM.py"
+   ],
+   [
+    "--own_plan",
+    "hp/tau_map_solve.py"
+   ],
+   [
+    "--tau_map",
+    "notes/LOW_D_SPEEDUP.md"
+   ],
+   [
+    "_tau_meta",
+    "hp/lowD_dd.py"
+   ]
+  ]
+ },
+ "origin/wip/value-mp-floor": {
+  "n_ids": 78,
+  "n_in_main": 24,
+  "missing_ex": [
+   [
+    "# |J^-1| |dJ| |dv| <= FLOOR_TAU ulps of v. dJ: central-difference noise, FLOOR_NOISE max|r| / h per entry (max|r| at",
+    "solver/inner_stokes/value_mp.py"
+   ],
+   [
+    "# #1084: a refresh is skipped when the fresh Jacobian's step is predicted to round to the stale one's v, i.e. when",
+    "solver/inner_stokes/value_mp.py"
+   ],
+   [
+    "# ------------------------------------------------------------------------------------------- the multipliers",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "# ------------------------------------------------------------------------------------------- the count",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "# ------------------------------------------------------------------------------------------- selftest",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "# the Jacobian's base point, h its step), and drift, FLOOR_DRIFT |J| max_k |v_k - vJ_k| / |v_k|",
+    "solver/inner_stokes/value_mp.py"
+   ],
+   [
+    "selftest_m3accept",
+    "solver/inner_stokes/argcount.py"
+   ],
+   [
+    "_probe_inner_np",
+    "solver/inner_stokes/argcount.py"
+   ]
+  ]
+ },
+ "origin/wip/xf-757": {
+  "n_ids": 0,
+  "n_in_main": 0,
+  "missing_ex": []
+ },
+ "origin/wip/xf-884": {
+  "n_ids": 3,
+  "n_in_main": 1,
+  "missing_ex": [
+   [
+    "_read_state",
+    "hp/octo_corrector.py"
+   ],
+   [
+    "--held_src",
+    "hp/truth_restep.py"
+   ]
+  ]
+ },
+ "origin/wip/xf-900": {
+  "n_ids": 3,
+  "n_in_main": 1,
+  "missing_ex": [
+   [
+    "_read_state",
+    "hp/octo_corrector.py"
+   ],
+   [
+    "--held_src",
+    "hp/truth_restep.py"
+   ]
+  ]
+ },
+ "origin/wip/xf-902": {
+  "n_ids": 3,
+  "n_in_main": 1,
+  "missing_ex": [
+   [
+    "unchanged",
+    "hp/near_null.py"
+   ],
+   [
+    "--save_v",
+    "hp/near_null.py"
+   ]
+  ]
+ },
+ "origin/wip/xf-kappa": {
+  "n_ids": 32,
+  "n_in_main": 32,
+  "missing_ex": []
+ },
+ "origin/wip/xsolve": {
+  "n_ids": 6,
+  "n_in_main": 4,
+  "missing_ex": [
+   [
+    "jac_column",
+    "hp/src/xsolve.rs"
+   ],
+   [
+    "lus_of",
+    "hp/src/xsolve.rs"
+   ]
+  ]
+ },
+ "origin/wip/mode-horizon-1083": {
+  "n_ids": 40,
+  "n_in_main": 11,
+  "missing_ex": [
+   [
+    "# the plan (section 6): the root at D 3.15 on hmax 0.001 against 0.05, both layouts; criterion 4 on that plan",
+    "notes/MODE_HORIZON.md"
+   ],
+   [
+    "# The mode determinant near D 3: where its sign is lost, and a matched determinant (#1083)",
+    "notes/MODE_HORIZON.md"
+   ],
+   [
+    "## 2. Where the sign is lost: the sonic valley, not the horizon block",
+    "notes/MODE_HORIZON.md"
+   ],
+   [
+    "## 4. Pass criteria (fixed before the prototype's checks run)",
+    "notes/MODE_HORIZON.md"
+   ],
+   [
+    "## 1. M(\u03bb) is an Evans matrix in multiple-shooting form",
+    "notes/MODE_HORIZON.md"
+   ],
+   [
+    "## 6. Results on the Mac (hpkernel build of 2026-11-08)",
+    "notes/MODE_HORIZON.md"
+   ],
+   [
+    "## 5. The prototype and its runs",
+    "notes/MODE_HORIZON.md"
+   ],
+   [
+    "## 3. The matched determinant",
+    "notes/MODE_HORIZON.md"
+   ]
+  ]
+ },
+ "origin/wip/od-broyden": {
+  "n_ids": 34,
+  "n_in_main": 34,
+  "missing_ex": []
+ },
+ "origin/wip/old-tasks-4": {
+  "n_ids": 5,
+  "n_in_main": 5,
+  "missing_ex": []
+ },
+ "origin/wip/pade-duals-requote": {
+  "n_ids": 0,
+  "n_in_main": 0,
+  "missing_ex": []
+ },
+ "origin/wip/plan-auto": {
+  "n_ids": 66,
+  "n_in_main": 64,
+  "missing_ex": [
+   [
+    "edge_orders",
+    "hp/src/plan_auto.rs"
+   ],
+   [
+    "panic_text",
+    "hp/src/plan_auto.rs"
+   ]
+  ]
+ },
+ "origin/wip/planted-selection-k13": {
+  "n_ids": 5,
+  "n_in_main": 5,
+  "missing_ex": []
+ },
+ "origin/wip/qd-horizon": {
+  "n_ids": 55,
+  "n_in_main": 26,
+  "missing_ex": [
+   [
+    "residual_qdh_agrees",
+    "hp/src/qd_residual.rs"
+   ],
+   [
+    "residual_qd_agrees",
+    "hp/src/qd_residual.rs"
+   ],
+   [
+    "--require_controls",
+    "hp/predictor_diag.py"
+   ],
+   [
+    "pinned_tangent",
+    "hp/pinning.py"
+   ],
+   [
+    "--pin_tangent",
+    "hp/predictor_diag.py"
+   ],
+   [
+    "accept_stall",
+    "hp/scan_hp.py"
+   ],
+   [
+    "residual_qdh",
+    "hp/src/model.rs"
+   ],
+   [
+    "--save_seeds",
+    "hp/predictor_diag.py"
+   ]
+  ]
+ },
+ "origin/wip/qd-mac": {
+  "n_ids": 24,
+  "n_in_main": 13,
+  "missing_ex": [
+   [
+    "residual_qdh_agrees",
+    "hp/src/qd_residual.rs"
+   ],
+   [
+    "accept_stall",
+    "hp/scan_hp.py"
+   ],
+   [
+    "residual_qdh",
+    "hp/src/model.rs"
+   ],
+   [
+    "horizon_qv",
+    "hp/src/qd_residual.rs"
+   ],
+   [
+    "correction",
+    "hp/qdh_delta_check.py"
+   ],
+   [
+    "QdhSolver",
+    "hp/python/hpkernel/driver.py"
+   ],
+   [
+    "qd_add_dd",
+    "hp/src/python.rs"
+   ],
+   [
+    "qv_diff",
+    "hp/src/qd_residual.rs"
+   ]
+  ]
+ },
+ "origin/wip/qd-mode-1082": {
+  "n_ids": 24,
+  "n_in_main": 5,
+  "missing_ex": [
+   [
+    "# the four rates of #1078 comment 7120204793 (dh370, state blob 6a0f83d2 of the raw-data repository)",
+    "hp/mode_qd_decide.py"
+   ],
+   [
+    "# the double-double-entry rows of that comment (sign, ln|det|): the selftest's jagged case",
+    "hp/mode_qd_decide.py"
+   ],
+   [
+    "mode_q_rate_zero_is_the_jacobian_block",
+    "hp/src/mode_tests.rs"
+   ],
+   [
+    "mode_q_agrees_with_double_double",
+    "hp/src/mode_tests.rs"
+   ],
+   [
+    "mode_q_agrees_with_octo_double",
+    "hp/src/mode_tests.rs"
+   ],
+   [
+    "mode_q_double_is_mode_matrix",
+    "hp/src/mode_tests.rs"
+   ],
+   [
+    "mode_q_refinement_converged",
+    "hp/src/mode_tests.rs"
+   ],
+   [
+    "mode_matrix_in",
+    "hp/src/model.rs"
+   ]
+  ]
+ },
+ "origin/wip/quad-double": {
+  "n_ids": 120,
+  "n_in_main": 44,
+  "missing_ex": [
+   [
+    "# deliberate breakage of the quad-double algorithms, for the controls of their accuracy tests (qd::mutate)",
+    "hp/Cargo.toml"
+   ],
+   [
+    "qd_diag_accurate_add",
+    "hp/src/qd_tests.rs"
+   ],
+   [
+    "qd_diag_accumulator",
+    "hp/src/qd_tests.rs"
+   ],
+   [
+    "ieee_add_qd_literal",
+    "hp/src/qd_tests.rs"
+   ],
+   [
+    "quick_three_accum",
+    "hp/src/qd.rs"
+   ],
+   [
+    "qd_accumulator",
+    "hp/src/qd_tests.rs"
+   ],
+   [
+    "qd_decimal_io",
+    "hp/src/qd_tests.rs"
+   ],
+   [
+    "divrem_small",
+    "hp/src/exact.rs"
+   ]
+  ]
+ },
+ "origin/wip/review-a3": {
+  "n_ids": 18,
+  "n_in_main": 18,
+  "missing_ex": []
+ },
+ "origin/wip/sa-922": {
+  "n_ids": 0,
+  "n_in_main": 0,
+  "missing_ex": []
+ },
+ "origin/wip/sa-926": {
+  "n_ids": 7,
+  "n_in_main": 7,
+  "missing_ex": []
+ },
+ "origin/wip/sa-927": {
+  "n_ids": 20,
+  "n_in_main": 20,
+  "missing_ex": []
+ },
+ "origin/wip/mixed-precision": {
+  "n_ids": 73,
+  "n_in_main": 59,
+  "missing_ex": [
+   [
+    "panel_getf2_f64",
+    "hp/src/linalg.rs"
+   ],
+   [
+    "solve_lanes_hi",
+    "hp/src/linalg.rs"
+   ],
+   [
+    "jacobian_lanes",
+    "hp/src/model.rs"
+   ],
+   [
+    "tile_rows_f64",
+    "hp/src/linalg.rs"
+   ],
+   [
+    "f64_lu_solves",
+    "hp/src/linalg.rs"
+   ],
+   [
+    "jac_columns_n",
+    "hp/src/model.rs"
+   ],
+   [
+    "dmat_apply",
+    "hp/src/lane.rs"
+   ],
+   [
+    "factor_f64",
+    "hp/src/linalg.rs"
+   ]
+  ]
+ },
+ "origin/wip/mode-count": {
+  "n_ids": 56,
+  "n_in_main": 50,
+  "missing_ex": [
+   [
+    "clu_logdet",
+    "hp/modecount_cx/src/lib.rs"
+   ],
+   [
+    "from_vri",
+    "hp/modecount_cx/src/lib.rs"
+   ],
+   [
+    "from_vt",
+    "hp/modecount_cx/src/lib.rs"
+   ],
+   [
+    "tan_im",
+    "hp/modecount_cx/src/lib.rs"
+   ],
+   [
+    "tan_re",
+    "hp/modecount_cx/src/lib.rs"
+   ],
+   [
+    "pts_of",
+    "hp/modecount_moment.py"
+   ]
+  ]
+ },
+ "origin/wip/modecount-local": {
+  "n_ids": 0,
+  "n_in_main": 0,
+  "missing_ex": []
+ }
+}

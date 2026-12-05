@@ -1,0 +1,45 @@
+
+## 8. Reproduce, and what I could not do
+
+Pin the snapshot first (`origin/main` has moved; `5f6039a5` is what the worktree is on). Git commands run in `~/w1071`, python commands in `~/out1071`:
+
+```
+SNAP=5f6039a5
+git -C ~/w1071 fetch origin '+refs/heads/*:refs/remotes/origin/*'
+cd ~/out1071; mkdir -p work api
+git -C ~/w1071 for-each-ref refs/remotes/origin --format='%(refname:short)' | grep -v -e '^origin$' -e '^origin/HEAD$' -e '^origin/main$' | sort > work/all_branches.txt
+while read b; do printf '%s\t%s\t%s\t%s\n' "$b" "$(git -C ~/w1071 cherry $SNAP "$b" | grep -c '^+')" "$(git -C ~/w1071 rev-list --count $SNAP.."$b")" "$(git -C ~/w1071 log -1 --format=%cI "$b")"; done < work/all_branches.txt > work/cherry.tsv
+awk -F'\t' '$2>0{print $1}' work/cherry.tsv > work/plus_branches.txt           # 161 lines
+python3 -I scripts/collect2.py ~/w1071 $SNAP work/analysis2_all.json --branches work/plus_branches.txt   # about 15 min on one process for 130 branches
+python3 -I scripts/classify.py work/analysis2_all.json --json work/classes.json > work/classes.txt
+python3 -I scripts/idcheck.py ~/w1071 $SNAP work/analysis2_all.json work/idcheck.json
+python3 -I scripts/subjmatch.py ~/w1071 $SNAP work/analysis2_all.json work/subjmatch.json
+python3 -I scripts/quoted.py ~/w1071 $SNAP work/analysis2_all.json work/quoted.json
+python3 -I scripts/mergetree.py ~/w1071 $SNAP work/plus_branches.txt work/mergetree.json
+python3 -I scripts/signals2.py > /dev/null; python3 -I scripts/auto_rule.py
+# issue states: curl 'https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues?state=all&per_page=100&page=N&sort=created&direction=asc' > api/issues_pN.json, N = 1..10
+python3 -I scripts/issues_map.py work/analysis2_all.json; python3 -I scripts/stacks.py work/analysis2_all.json work/plus_sets.json
+python3 -I scripts/assemble.py; python3 -I scripts/extras.py; python3 -I scripts/generate_report.py
+bash control/build_control.sh "$(git -C ~/w1071 rev-parse --git-common-dir)" /tmp/ctl2     # the planted control
+```
+
+`collect2.py` was run as one process for the first 130 branches (15 minutes, stopped there) and as three more for the rest; the pieces `work/analysis2*.json`
+are merged into `analysis2_all.json`, the file every later step reads. `scripts/overrides.py` holds the hand decisions; `rec.py`, `show_bad.py`,
+`notes_view.py`, `wide.py`, `table_signals.py` and `brief.py` are the viewers I read the branches with. The control, rebuilt from
+`control/build_control.sh`, gives the same four tree ids as the one in `control/control_output.txt` (`92005f36468e`, `2c2c8f9f7e28`,
+`c702a7bad4b8`, `eef3ea46915e`).
+
+Not done, and why:
+
+* **I did not judge whether a MISSING result still holds** (#1071's step 2 asks for review of what still holds): I checked only that main lacks it.
+  Reviewing the @MISSING@ MISSING branches' results is the merge pass proper.
+* **The per-branch "finding or number"** is from the commit messages for most branches, and from the notes' verdict tables only for `lowd-sonic`,
+  `large-d-inner`, `large-d-factored` and `i668`; I did not read the other notes through.
+* **The raw-data repository was not cloned** (no class depends on it, and its size is unknown). One root listing (1000 entries, the API cap) shows
+  folders for the runs the MISSING notes name (`I997-mac-sonic`, `I1090-mac`, `I1115-mac`, `I1116-mac`, `I1088-mac`, `I668-macm3`, `I1162-*` and
+  others); `T69` and `T71` of the qd family are past the cap and were not checked.
+* **Nothing was built or run.** hp (Rust) was not built (instruction); the branches' Python tools were not run. A clean `merge-tree` is a textual statement.
+* **Binary files** (530 `.npz` on the qd family) were compared by blob only: they differ from main's where main has the path, and are absent where it has none.
+* **`wip/i1178-b`** appeared after the snapshot and is not classified.
+* **`git merge-tree --write-tree`** writes tree objects into the repository's object store (no refs, no commits). The only other writes to `.git`
+  are the two fetches (remote-tracking refs and objects); the `refs/later/*` refs of the second one were deleted.

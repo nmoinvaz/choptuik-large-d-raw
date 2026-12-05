@@ -1,0 +1,206 @@
+{
+ "sens": {
+  "HI=0.85,LO=0.25": {
+   "MISSING": 77,
+   "PART": 52,
+   "IN": 32
+  },
+  "HI=0.9,LO=0.35": {
+   "MISSING": 77,
+   "PART": 55,
+   "IN": 29
+  },
+  "HI=0.95,LO=0.45": {
+   "MISSING": 78,
+   "PART": 64,
+   "IN": 19
+  }
+ },
+ "crosstab": {
+  "IN->IN": 29,
+  "MISSING->IN": 4,
+  "MISSING->MISSING": 62,
+  "MISSING->PART": 4,
+  "MISSING->SCRATCH": 1,
+  "MISSING->STALE": 6,
+  "PART->IN": 41,
+  "PART->PART": 7,
+  "PART->SCRATCH": 5,
+  "PART->STALE": 2
+ },
+ "plus_per_class": {
+  "MISSING": 1597,
+  "STALE": 33,
+  "IN": 327,
+  "SCRATCH": 12,
+  "PART": 88
+ },
+ "coauthored": {
+  "claude/qd-horizon-on-main": 23,
+  "claude/qd-mac-on-main": 43,
+  "feat/jet-run-sizes": 1,
+  "wip/f64-residual": 1,
+  "wip/t101-mac": 22,
+  "wip/tau-map": 4,
+  "wip/qd-horizon": 23,
+  "wip/qd-mac": 24
+ },
+ "closed_only": [
+  "feat/mode-equil",
+  "wip/i1078-dm",
+  "wip/i1117-jvp-s",
+  "wip/i1117-nk",
+  "wip/i1117-nk-fastmul7",
+  "wip/i1119-relax",
+  "wip/i1125-fit",
+  "wip/i1127-ell-mc",
+  "wip/i1129-factored",
+  "wip/i1131-connection",
+  "wip/i1154-xi",
+  "wip/i1156-ellcollapse",
+  "wip/i259",
+  "wip/i668",
+  "wip/i713-subagent",
+  "wip/i744",
+  "wip/i800",
+  "wip/m752-854",
+  "wip/mode-horizon-1083",
+  "wip/qd-mode-1082",
+  "wip/xf-884",
+  "wip/xf-900",
+  "wip/xf-902"
+ ],
+ "open_any": [
+  "feat/i1153-tilt",
+  "feat/inner-mp",
+  "wip/argcount-m3-bounds",
+  "wip/ell1-highD",
+  "wip/ell1-kappa-mm",
+  "wip/ell1-rust-b12",
+  "wip/ell1-speed",
+  "wip/excited-zeros",
+  "wip/excited-zeros-m3",
+  "wip/i1080-x2",
+  "wip/i1098-nk-floor",
+  "wip/i1098-sing",
+  "wip/i1101-weakdir",
+  "wip/i1103-kc-math",
+  "wip/i1105-u0",
+  "wip/i1111-stage2",
+  "wip/i1115-eig",
+  "wip/i1116-coll",
+  "wip/i1135-breakfix",
+  "wip/i1135-prop3u",
+  "wip/i1153-lowerD",
+  "wip/i1153-pilot",
+  "wip/i1161-extrap-start",
+  "wip/i1162",
+  "wip/i1163",
+  "wip/i1176-pilot",
+  "wip/l1-branch-overlap",
+  "wip/large-d-factored",
+  "wip/lit-gaps-eeg",
+  "wip/lit-gaps-larged",
+  "wip/lowd-sonic",
+  "wip/value-mp-floor"
+ ],
+ "no_issue": [
+  "claude/qd-horizon-on-main",
+  "claude/qd-mac-on-main",
+  "feat/jet-run-sizes",
+  "fix/project-start-pred",
+  "hp/mixed-corrector",
+  "wip/ac38-subagent",
+  "wip/ac53-subagent",
+  "wip/bench-local",
+  "wip/f64-residual",
+  "wip/gpu-feasibility",
+  "wip/large-d-form-s",
+  "wip/large-d-inner",
+  "wip/m7-radius",
+  "wip/modecount-local",
+  "wip/qd-horizon",
+  "wip/qd-mac",
+  "wip/t101-mac",
+  "wip/tau-map"
+ ],
+ "cited": {
+  "feat/jet-run-sizes": [
+   1,
+   [
+    "notes/LOW_D.md:526:more than double, so branch `feat/jet-run-sizes` keeps them at M 32, 48, 64, 320 and 384, the sizes the runs use. `ref`"
+   ]
+  ],
+  "hp/mixed-corrector": [
+   1,
+   [
+    "notes/OCTO_DOUBLE.md:250:`hp/mixed-corrector` (not merged) solves each step through the quad-double LU, with F \u2212 c in octo-double"
+   ]
+  ],
+  "wip/i1098-sing": [
+   3,
+   [
+    "notes/DD_PARTS.md:68:`hp/sing_data.py:38` is on `wip/i1098-sing`, not in this branch: it reads `delta_all.csv` rows as text, and the same",
+    "notes/ERR_SCATTER.md:72:`wip/i1098-sing` reads the parts so, and so do 19 lines in 13 files of main (list below). The work stopped here:"
+   ]
+  ],
+  "wip/i1129-factored": [
+   1,
+   [
+    "proof/FORMAL.md:191:`hp/derive_band1.py`, which is on branch `wip/i1129-factored` (97e30d72), not in main. Row 38 holds at a point for"
+   ]
+  ],
+  "wip/i744": [
+   2,
+   [
+    "notes/FACTORED_HORIZON.md:332:The order-132 term weighted by w (`--ks 132 --ks_w W`, branch `wip/i744`, each rung from the last's base) converges in",
+    "notes/FACTORED_HORIZON.md:365:**Stage 1, at D 245.1366** (win2's build of wip/i744, extended): the tail 131..250 climbed in w from #696's r130k base"
+   ]
+  ],
+  "wip/large-d-inner": [
+   1,
+   [
+    "notes/FACTORED_FORM_S.md:306:`git show origin/wip/large-d-inner:solver/inner_large_d/mobius_mp.py`. The checks without a state:"
+   ]
+  ],
+  "wip/lit-gaps-eeg": [
+   1,
+   [
+    "notes/LARGE_D_BASICS.md:315:(notes/LIT_GAPS_EEG.md on wip/lit-gaps-eeg) finds no step near D 157: the excess grows linearly from D 68.1 at"
+   ]
+  ],
+  "wip/m752-854": [
+   1,
+   [
+    "notes/CRAWL.md:697:    `wip/m752-854` 394e45b0, not merged).** With `keep_projected`, newton_od under ElimO steps from the projected point."
+   ]
+  ],
+  "wip/qd-horizon": [
+   4,
+   [
+    "notes/CONSISTENCY_AUDIT.md:1945:  themselves: `hp/full_step_check.py` (on wip/qd-horizon, QUAD_DOUBLE.md \u00a712) and `hp/src/qd.rs` (moved to multidouble,",
+    "notes/QUAD_DOUBLE.md:566:Jacobian or LU resolves that direction. Done on `wip/qd-horizon` (be10434, 37468e6): `residual_qd`, the residual with"
+   ]
+  ],
+  "wip/t101-mac": [
+   1,
+   [
+    "notes/QUAD_DOUBLE.md:982:With the pinned double-double scan of T84 and T85 (`scan_hp.py` of wip/qd-horizon, patched on wip/t101-mac 0129a65 so"
+   ]
+  ]
+ },
+ "merge_tree": {
+  "conflicts": 23,
+  "clean": 50
+ },
+ "agree": {
+  "MISSING total": 62,
+  "MISSING: code/doc coverage < 0.35": 61,
+  "MISSING: identifiers in main < 0.6": 55,
+  "MISSING: no + commit has a same-subject commit in main": 57,
+  "IN total": 74,
+  "IN: identifiers in main >= 0.85 (or none)": 69,
+  "IN: every + commit has a same-subject commit in main": 39,
+  "IN: code/doc coverage >= 0.85 (or no code/doc)": 53
+ }
+}

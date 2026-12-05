@@ -1,0 +1,3043 @@
+{
+ "origin/wip/mixed-precision": {
+  "branch": "origin/wip/mixed-precision",
+  "mb": "52c6a65d2a7469c3570ccabf6c49230403c565e6",
+  "mb_behind": 4535,
+  "ahead": 5,
+  "n_plus": 5,
+  "n_minus": 0,
+  "commits": [
+   {
+    "hash": "444377d6574d26ce7776719538f521d3cec4593b",
+    "date": "2026-10-22T15:15:31-07:00",
+    "subject": "hp: f64 Jacobian lanes (Fu, Dtn<N>) and Solver.jacobian_f64 / newton_mixed (WIP)",
+    "body": "f64 vector lane F8 and its dual Fu on V8; Dtn<N>: double-double value with N f64 tangents\n(batched columns). Generic jacobian_lanes shared with the dd Jacobian; DMat f64 copy; f64\nhorizon solves with the dd LU's hi parts; interleaved Cauchy sums for f64 lanes. Default\ndd path bit-identical (mixed_check.py ref). Rust bench bench_jac (dump_ctx.py input).\n\nCo-Authored-By: Nathan Moinvaziri <nathan@nathanm.com>",
+    "files": [
+     [
+      "A",
+      "hp/dump_ctx.py",
+      null
+     ],
+     [
+      "A",
+      "hp/mixed_check.py",
+      null
+     ],
+     [
+      "M",
+      "hp/src/field.rs",
+      null
+     ],
+     [
+      "M",
+      "hp/src/lane.rs",
+      null
+     ],
+     [
+      "M",
+      "hp/src/linalg.rs",
+      null
+     ],
+     [
+      "M",
+      "hp/src/model.rs",
+      null
+     ],
+     [
+      "M",
+      "hp/src/python.rs",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "274f47d84f9e680c51170a8e384d37affb2ad9d5",
+    "date": "2026-10-22T15:53:47-07:00",
+    "subject": "hp: batched f64 lanes (Fun<N>), f64 blocked LU, series tail cut for f64 tangents; mixed_check tiers and controls",
+    "body": "newton_mixed(tangents=4, dd_base=False, lu=f64) by default; Solver.lu_factor; driver.newton_solve\njac=f64 with a fallback to the exact Jacobian; lowD_dd.py --jac; profile_newton.py --mixed --solve.\n\nCo-Authored-By: Nathan Moinvaziri <nathan@nathanm.com>",
+    "files": [
+     [
+      "M",
+      "hp/lowD_dd.py",
+      null
+     ],
+     [
+      "M",
+      "hp/mixed_check.py",
+      null
+     ],
+     [
+      "M",
+      "hp/profile_newton.py",
+      null
+     ],
+     [
+      "M",
+      "hp/python/hpkernel/driver.py",
+      null
+     ],
+     [
+      "M",
+      "hp/src/lane.rs",
+      null
+     ],
+     [
+      "M",
+      "hp/src/linalg.rs",
+      null
+     ],
+     [
+      "M",
+      "hp/src/model.rs",
+      null
+     ],
+     [
+      "M",
+      "hp/src/python.rs",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "2e6612c2af8a85acac81be2a55c5161f5ec880d0",
+    "date": "2026-10-22T16:26:28-07:00",
+    "subject": "mixed precision: take the last computed step at convergence (newton_solve jac=f64); mixed_diag.py; note draft",
+    "body": "Co-Authored-By: Nathan Moinvaziri <nathan@nathanm.com>",
+    "files": [
+     [
+      "A",
+      "hp/mixed_diag.py",
+      null
+     ],
+     [
+      "M",
+      "hp/python/hpkernel/driver.py",
+      null
+     ],
+     [
+      "A",
+      "notes/MIXED_PRECISION.md",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "0e4878c4d7b51a1b8bc83e41af2757d7fe86e01c",
+    "date": "2026-10-22T17:08:53-07:00",
+    "subject": "Mixed-precision Newton: verification logs, timings and notes/MIXED_PRECISION.md",
+    "body": "f64 Jacobian 9.5-10.5x faster than the double-double one at D = 3.7, M = 48/64/80\n(2 threads), a mixed step 9.1-9.8x, a whole solve to |F| <= 1e-28 7.4-8.7x; same\nsolution (Delta to <= 1.4e-30, z to the level of two exact solves). Default path\nbit-identical. mixed_check.py agree: --kfreeze/--match_node layouts.\n\nCo-Authored-By: Nathan Moinvaziri <nathan@nathanm.com>",
+    "files": [
+     [
+      "A",
+      "hp/data/mixed_precision/agree_production_dd4.json",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_production_dd4.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_production_f64x1.json",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_production_f64x1.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_production_f64x4.json",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_production_f64x4.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_production_f64x4_kfreeze13.json",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_production_f64x4_kfreeze13.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_strict_dd4.json",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_strict_dd4.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_strict_f64x1.json",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_strict_f64x1.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_strict_f64x4.json",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_strict_f64x4.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_strict_f64x4_kfreeze13.json",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_strict_f64x4_kfreeze13.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_strict_f64x4_match_node8.json",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/agree_strict_f64x4_match_node8.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/bench_M48.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/bench_M48_444377d.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/bench_M80.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/cargo_test.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/controls.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/converge_M64.json",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/converge_M64.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/converge_M64_from_M48.json",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/converge_M64_from_M48.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/converge_M80.json",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/converge_M80.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/converge_M80_without_last_step.json",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/converge_M80_without_last_step.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/diag.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/lowD_dd_jac_dd.jsonl",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/lowD_dd_jac_dd.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/lowD_dd_jac_f64.jsonl",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/lowD_dd_jac_f64.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/lowD_dd_renoded_start_jac_dd.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/lowD_dd_renoded_start_jac_f64.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/profile.json",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/profile.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/profile_earlier_run.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/proto_test_dd.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/ref_compare.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/mixed_precision/ref_save_parent_build.log",
+      null
+     ],
+     [
+      "M",
+      "hp/mixed_check.py",
+      null
+     ],
+     [
+      "M",
+      "notes/MIXED_PRECISION.md",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "982a918ddcd8bbb45c70ed717f557eda059f90bf",
+    "date": "2026-10-22T17:09:36-07:00",
+    "subject": "hp: crate doc lists the f64 lanes and the f64 LU; note: layout lines for the README",
+    "body": "Co-Authored-By: Nathan Moinvaziri <nathan@nathanm.com>",
+    "files": [
+     [
+      "M",
+      "hp/src/lib.rs",
+      null
+     ]
+    ],
+    "issues": []
+   }
+  ],
+  "files": {
+   "hp/dump_ctx.py": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1496,
+    "kind": "identical"
+   },
+   "hp/mixed_check.py": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 17519,
+    "n_sh": 2140,
+    "n_sh_same": 2116,
+    "n_sh_global": 2116,
+    "n_sh_either": 2116,
+    "kind": "text",
+    "target": "hp/mixed_check.py",
+    "main_has_path": true,
+    "n_added": 236,
+    "n_same_path": 234,
+    "n_elsewhere": 0,
+    "n_missing": 2,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "lam = 0.3, a Jacobian with frozen harmonics and one with an inward matching node) at the D = 3.7, M = 48 state",
+     "against a file written by an earlier build (--save writes it; --compare exits 1 on any differing bit)."
+    ]
+   },
+   "hp/src/field.rs": {
+    "statuses": [
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": false,
+    "same_as_mb": false,
+    "size": 8187,
+    "n_sh": 242,
+    "n_sh_same": 2,
+    "n_sh_global": 2,
+    "n_sh_either": 2,
+    "kind": "text",
+    "target": "hp/src/field.rs",
+    "main_has_path": true,
+    "n_added": 26,
+    "n_same_path": 1,
+    "n_elsewhere": 2,
+    "n_missing": 23,
+    "elsewhere_files": [
+     [
+      "hp/src/cols_tests.rs",
+      1
+     ],
+     [
+      "matter/sigma_ms/src/model.rs",
+      1
+     ]
+    ],
+    "missing_sample": [
+     "fn cs_il<T: Lane, const B: usize>(x: &[Fl<T, B>], y: &[Fl<T, B>], k: usize, lo: usize, hi: usize, w: impl Fn(usize) -> f64, weighted: bool) -> Fl<T, B> {",
+     "/// interleaved, for the f64 lanes, whose single accumulation chains are latency-bound; each lane vector still sums its",
+     "/// Constant M x M double-double matrix stored by columns (column j as a field over the rows), with a copy of the",
+     "/// sum_{j=lo..=hi} (w(j) x[j]) y[k-j] (weights only if weighted) with the B lane vectors' accumulations",
+     "/// out = D f with the double-double columns (accumulated by `Lane::accc`)",
+     "/// out = D f (in the lane type's precision: `Lane::dmat_apply`)"
+    ]
+   },
+   "hp/src/lane.rs": {
+    "statuses": [
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": false,
+    "same_as_mb": false,
+    "size": 23435,
+    "n_sh": 1786,
+    "n_sh_same": 0,
+    "n_sh_global": 6,
+    "n_sh_either": 6,
+    "kind": "text",
+    "target": "hp/src/lane.rs",
+    "main_has_path": true,
+    "n_added": 222,
+    "n_same_path": 0,
+    "n_elsewhere": 10,
+    "n_missing": 212,
+    "elsewhere_files": [
+     [
+      "src/scalar.rs",
+      5
+     ],
+     [
+      "hp/src/fill_bench.rs",
+      2
+     ],
+     [
+      "hp/modecount_cx/src/lib.rs",
+      1
+     ]
+    ],
+    "missing_sample": [
+     "//! * `F8`, `Fu`: the same in plain f64 (one `V8` per value / tangent), for the mixed-precision Newton's f64 Jacobian.",
+     "/// Dual number with a double-double value and N plain-f64 tangents: the base trajectory to double-double accuracy,",
+     "//! * `Dtn<N>`: a double-double value with N plain-f64 tangents: N Jacobian columns from one evaluation, the base",
+     "/// D f for a constant matrix D (field::DMat::apply). The default multiplies by the double-double columns; the",
+     "/// values in plain f64 (`F8`, `Fu`): double-double constants and inputs enter rounded to their hi parts",
+     "/// Dual number with a plain-f64 value and N plain-f64 tangents (Fu with N columns per evaluation)."
+    ]
+   },
+   "hp/src/linalg.rs": {
+    "statuses": [
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": false,
+    "same_as_mb": false,
+    "size": 46594,
+    "n_sh": 1072,
+    "n_sh_same": 0,
+    "n_sh_global": 5,
+    "n_sh_either": 5,
+    "kind": "text",
+    "target": "hp/src/linalg.rs",
+    "main_has_path": false,
+    "n_added": 147,
+    "n_same_path": 0,
+    "n_elsewhere": 6,
+    "n_missing": 141,
+    "elsewhere_files": [
+     [
+      "matter/sigma_ms/src/model.rs",
+      2
+     ],
+     [
+      "hp/modecount_cx/src/lib.rs",
+      2
+     ],
+     [
+      "hp/src/mode_tests.rs",
+      1
+     ]
+    ],
+    "missing_sample": [
+     "fn tile_rows_f64<const R: usize, const W: usize>(ch: &mut [f64], cols: &[usize], nto: &[usize], nt: &[f64], rows: &[(usize, usize)], pk: &[f64], jb: usize) {",
+     "fn panel_getf2_f64(n: usize, ld: usize, j0: usize, jb: usize, pa: &mut [f64], perm: &mut [usize]) -> Result<(), String> {",
+     "fn gemm_f64(jb: usize, ch: &mut [f64], cols: &[usize], nto: &[usize], nt: &[f64], rows: &[(usize, usize)], pk: &[f64]) {",
+     "/// n eps |L| |U|), stored with lo = 0 so that the double-double solves (solve, solve_t, solve_many, chord) use these",
+     "/// The blocked LU of `factor_blocked` (the same panels, row swaps, skipped zero blocks and register tiles) in plain",
+     "/// Solve A x = b in plain f64 with the hi parts of the factors (an f64 LU of A, accurate to about one ulp of its"
+    ]
+   },
+   "hp/src/model.rs": {
+    "statuses": [
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": false,
+    "same_as_mb": false,
+    "size": 40552,
+    "n_sh": 2419,
+    "n_sh_same": 963,
+    "n_sh_global": 1039,
+    "n_sh_either": 1039,
+    "kind": "text",
+    "target": "hp/src/model.rs",
+    "main_has_path": true,
+    "n_added": 243,
+    "n_same_path": 106,
+    "n_elsewhere": 16,
+    "n_missing": 121,
+    "elsewhere_files": [
+     [
+      "matter/sigma_ms/src/model.rs",
+      9
+     ],
+     [
+      "hp/modecount_cx/src/test_field.rs",
+      5
+     ],
+     [
+      "hp/src/cols_tests.rs",
+      1
+     ]
+    ],
+    "missing_sample": [
+     "fn jacobian_lanes<T: Lane, const B: usize>(ctx: &Ctx<B>, zh: &[f64], zl: &[f64], par: bool) -> Result<(Vec<f64>, Vec<f64>, usize), String> {",
+     "fn time_cols<T: Lane, const B: usize>(ctx: &Ctx<B>, zh: &[f64], zl: &[f64], lus: &[DDLu], tasks: &[(usize, usize, usize)]) -> f64 {",
+     "let gc: Vec<Vec<Vec<DD>>> = if par { groups.par_iter().map(group).collect() } else { groups.iter().map(group).collect() };",
+     "let ctx = Ctx::<B> { n, d, phase, nodes, segs, kt, kc, ks, freeze: None, match_node: k - 1, lam: DD::ZERO, mutate: 0 };",
+     "/// to the f64 rounding level, and the series orders kc, ks are set for double-double values): the series stops after",
+     "/// Jacobian columns by forward-mode duals of the dual lane type T (one evaluation per column, a unit tangent on one"
+    ]
+   },
+   "hp/src/python.rs": {
+    "statuses": [
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": false,
+    "same_as_mb": false,
+    "size": 34317,
+    "n_sh": 781,
+    "n_sh_same": 668,
+    "n_sh_global": 668,
+    "n_sh_either": 668,
+    "kind": "text",
+    "target": "hp/src/python.rs",
+    "main_has_path": true,
+    "n_added": 89,
+    "n_same_path": 83,
+    "n_elsewhere": 0,
+    "n_missing": 6,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "let (jh, ld) = api.jacobian_f64(h, l, 0, F64Jac { tangents, dd_base })?;",
+     "#[pyo3(signature = (zh, zl, tangents=4, dd_base=false, lu=\"f64\"))]",
+     "#[pyo3(signature = (zh, zl, mutate=0, tangents=4, dd_base=false))]",
+     "let how = F64Jac { tangents, dd_base };",
+     "let (b, fh, fl, lu) = res;",
+     "Ok((b, fh, fl, lu))"
+    ]
+   },
+   "hp/lowD_dd.py": {
+    "statuses": [
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": false,
+    "same_as_mb": false,
+    "size": 22119,
+    "n_sh": 91,
+    "n_sh_same": 79,
+    "n_sh_global": 80,
+    "n_sh_either": 80,
+    "kind": "text",
+    "target": "hp/lowD_dd.py",
+    "main_has_path": true,
+    "n_added": 8,
+    "n_same_path": 7,
+    "n_elsewhere": 1,
+    "n_missing": 0,
+    "elsewhere_files": [
+     [
+      "hp/data/lowD_highM/logs/pilot.log",
+      1
+     ]
+    ],
+    "missing_sample": []
+   },
+   "hp/profile_newton.py": {
+    "statuses": [
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": false,
+    "same_as_mb": false,
+    "size": 7952,
+    "kind": "identical"
+   },
+   "hp/python/hpkernel/driver.py": {
+    "statuses": [
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": false,
+    "same_as_mb": false,
+    "size": 22384,
+    "n_sh": 290,
+    "n_sh_same": 209,
+    "n_sh_global": 211,
+    "n_sh_either": 211,
+    "kind": "text",
+    "target": "hp/python/hpkernel/driver.py",
+    "main_has_path": true,
+    "n_added": 26,
+    "n_same_path": 19,
+    "n_elsewhere": 0,
+    "n_missing": 7,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "def newton_solve(s, zh, zl, tol=1e-28, it_max=12, chord=0, verbose=True, ls=True, max_halvings=10, jac=\"dd\", mixed=None):",
+     "error of about that step's size in the near-null directions, which |F| does not see.\"\"\"",
+     "dh, dl, Fh, Fl, pmin, pmax = s.newton_mixed(zh, zl, **(mixed or {}))",
+     "accepted, lam, th, tl = search(zh, zl, dh, dl, n0)",
+     "if not accepted and jac == \"f64\":",
+     "return accepted, lam, th, tl"
+    ]
+   },
+   "hp/mixed_diag.py": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 6496,
+    "n_sh": 954,
+    "n_sh_same": 946,
+    "n_sh_global": 946,
+    "n_sh_either": 946,
+    "kind": "text",
+    "target": "hp/mixed_diag.py",
+    "main_has_path": true,
+    "n_added": 87,
+    "n_same_path": 86,
+    "n_elsewhere": 0,
+    "n_missing": 1,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "f64 lanes stop the series by themselves once the tangent terms are below f64 rounding, model.rs Tail)."
+    ]
+   },
+   "notes/MIXED_PRECISION.md": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 28566,
+    "n_sh": 4670,
+    "n_sh_same": 4649,
+    "n_sh_global": 4649,
+    "n_sh_either": 4649,
+    "kind": "text",
+    "target": "notes/MIXED_PRECISION.md",
+    "main_has_path": true,
+    "n_added": 299,
+    "n_same_path": 292,
+    "n_elsewhere": 0,
+    "n_missing": 7,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "radius, k \u2265 8). The saved states' orders kc = 100 and ks = 250 are set for double-double values; the f64 tangents",
+     "need 30\u201340 and 50\u201360 of them (section 3, \"orders\"). The horizon block is 35% of the double-double Jacobian's time",
+     "- The centre and horizon series stop early for f64 tangents (`Tail` in `model.rs`). They stop once the tangent",
+     "terms max |c_k| r^k of four consecutive orders are all below 2\u207b\u2076\u2070 of the largest so far (r the evaluation",
+     "> 1.2\u20131.35\u00d7 on top of the f64 lanes; [notes/MIXED_PRECISION.md](notes/MIXED_PRECISION.md))",
+     ">   ([notes/MIXED_PRECISION.md](notes/MIXED_PRECISION.md); `hp/lowD_dd.py --jac f64`)."
+    ]
+   },
+   "hp/data/mixed_precision/agree_production_dd4.json": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1157,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_production_dd4.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 728,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_production_f64x1.json": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1136,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_production_f64x1.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 730,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_production_f64x4.json": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1138,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_production_f64x4.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 730,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_production_f64x4_kfreeze13.json": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1172,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_production_f64x4_kfreeze13.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 742,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_strict_dd4.json": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1133,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_strict_dd4.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 739,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_strict_f64x1.json": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1135,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_strict_f64x1.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 741,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_strict_f64x4.json": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1137,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_strict_f64x4.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 741,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_strict_f64x4_kfreeze13.json": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1173,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_strict_f64x4_kfreeze13.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 753,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_strict_f64x4_match_node8.json": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1186,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/agree_strict_f64x4_match_node8.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 755,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/bench_M48.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 2964,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/bench_M48_444377d.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 2443,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/bench_M80.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 2965,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/cargo_test.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 631,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/controls.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 2666,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/converge_M64.json": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 4418,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/converge_M64.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 4964,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/converge_M64_from_M48.json": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1775,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/converge_M64_from_M48.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 2182,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/converge_M80.json": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 3087,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/converge_M80.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 3902,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/converge_M80_without_last_step.json": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 3091,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/converge_M80_without_last_step.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 3840,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/diag.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 4521,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/lowD_dd_jac_dd.jsonl": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 900,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/lowD_dd_jac_dd.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 969,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/lowD_dd_jac_f64.jsonl": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 914,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/lowD_dd_jac_f64.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 995,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/lowD_dd_renoded_start_jac_dd.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 2058,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/lowD_dd_renoded_start_jac_f64.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 2058,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/profile.json": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 8863,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/profile.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 2112,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/profile_earlier_run.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1534,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/proto_test_dd.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 176,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/ref_compare.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1140,
+    "kind": "identical"
+   },
+   "hp/data/mixed_precision/ref_save_parent_build.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 882,
+    "kind": "identical"
+   },
+   "hp/src/lib.rs": {
+    "statuses": [
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": false,
+    "same_as_mb": false,
+    "size": 1002,
+    "n_sh": 53,
+    "n_sh_same": 40,
+    "n_sh_global": 40,
+    "n_sh_either": 40,
+    "kind": "text",
+    "target": "hp/src/lib.rs",
+    "main_has_path": true,
+    "n_added": 4,
+    "n_same_path": 3,
+    "n_elsewhere": 0,
+    "n_missing": 1,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "//! * `model`: centre series, Taylor stepping in x, horizon series, residual and Jacobian (double-double or f64)."
+    ]
+   }
+  }
+ },
+ "origin/wip/mode-count": {
+  "branch": "origin/wip/mode-count",
+  "mb": "78de00bd1aef792f156abb3d09efcb14764e6349",
+  "mb_behind": 4735,
+  "ahead": 18,
+  "n_plus": 18,
+  "n_minus": 0,
+  "commits": [
+   {
+    "hash": "05767e4e8886677662bda4c1e179c90391282fe6",
+    "date": "2026-10-21T22:29:08-07:00",
+    "subject": "mode count (WIP): complex-lambda growth-mode determinant (hp/modecount_cx, a crate on top of the hp kernel) and the argument-principle scripts",
+    "body": "hpkernel's Solver.mode_det takes lambda as a real double-double (lam_hi, lam_lo), so complex lambda needs the\nmode matrix with a complex tangent; modecount_cx repeats the lambda-dependent parts of hp/src/model.rs for that and\nadds a complex double-double LU. Checked at D = 30: real-lambda matrices bitwise equal to hpkernel's, Cauchy-Riemann\nto 1e-6 (h = 1e-5).\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0153nshFY7Jok53P4PMRbvz1",
+    "files": [
+     [
+      "A",
+      "hp/modecount_build.sh",
+      null
+     ],
+     [
+      "A",
+      "hp/modecount_check.py",
+      null
+     ],
+     [
+      "A",
+      "hp/modecount_common.py",
+      null
+     ],
+     [
+      "A",
+      "hp/modecount_cx/.gitignore",
+      null
+     ],
+     [
+      "A",
+      "hp/modecount_cx/Cargo.lock",
+      null
+     ],
+     [
+      "A",
+      "hp/modecount_cx/Cargo.toml",
+      null
+     ],
+     [
+      "A",
+      "hp/modecount_cx/src/lib.rs",
+      null
+     ],
+     [
+      "A",
+      "hp/modecount_f64.py",
+      null
+     ],
+     [
+      "A",
+      "hp/modecount_queue.sh",
+      null
+     ],
+     [
+      "A",
+      "hp/modecount_table.py",
+      null
+     ],
+     [
+      "A",
+      "hp/modecount_wind.py",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "92640322a3d2d16e5d2319e6456f62022e61e367",
+    "date": "2026-10-21T22:45:00-07:00",
+    "subject": "mode count: check hp/data/seeds/local/up23_D61.0264.npz --quick (exit 0)",
+    "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0153nshFY7Jok53P4PMRbvz1",
+    "files": [
+     [
+      "A",
+      "hp/data/modecount_check.jsonl",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_check.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_queue.done",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_queue.log",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_check.py",
+      null
+     ],
+     [
+      "A",
+      "hp/modecount_jobs.sh",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_queue.sh",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_wind.py",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "fb81ae2393cf7003a5db357ef1763b9f21c16076",
+    "date": "2026-10-22T00:07:04-07:00",
+    "subject": "mode count: hp/data/seeds/local/up23_D61.0264.npz --lam=2.043532530673195 (exit 0)",
+    "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0153nshFY7Jok53P4PMRbvz1",
+    "files": [
+     [
+      "A",
+      "hp/data/modecount_D61.0264_M32.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_D61.0264_M32_evals.jsonl",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.done",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_results.jsonl",
+      null
+     ],
+     [
+      "A",
+      "hp/modecount_circle.py",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_common.py",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_f64.py",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_table.py",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_wind.py",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "9b0a7ed161f5ea9b568d3b93824fb360f5aee93b",
+    "date": "2026-10-22T00:48:59-07:00",
+    "subject": "mode count (WIP): D = 45 evaluations so far; expected zeros corrected (the gauge zero is lam_g + 2ik omega only), all horizon resonances factored out, circle and table scripts",
+    "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0153nshFY7Jok53P4PMRbvz1",
+    "files": [
+     [
+      "A",
+      "hp/data/modecount_D45.0507_M32.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_D45.0507_M32_evals.jsonl",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.log",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_jobs.sh",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "5d990fc1d9df9a5bd642ef164e210bb5b93b6b88",
+    "date": "2026-10-22T02:35:46-07:00",
+    "subject": "mode count: hp/data/states/up7_D45.0507.npz (exit 0)",
+    "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0153nshFY7Jok53P4PMRbvz1",
+    "files": [
+     [
+      "M",
+      "hp/data/modecount_D45.0507_M32.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_D45.0507_M32_evals.jsonl",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.done",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_results.jsonl",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "87fb2eca566eb99bb601a339fe3338f014cdcb4a",
+    "date": "2026-10-22T02:53:55-07:00",
+    "subject": "WIP: snapshot after a container restart (coordinator)",
+    "body": "Co-Authored-By: Nathan Moinvaziri <nathan@nathanm.com>",
+    "files": [
+     [
+      "A",
+      "hp/data/modecount_D30.0688_M32.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_D30.0688_M32_evals.jsonl",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.log",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_jobs.sh",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "a764ffdc0f657c524f84422a8da9ab43022afccd",
+    "date": "2026-10-22T03:06:04-07:00",
+    "subject": "WIP: mode count, notes/MODE_COUNT.md draft (method; D = 61 and 45 counts), runs restarted after the container restart",
+    "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0153nshFY7Jok53P4PMRbvz1",
+    "files": [
+     [
+      "M",
+      "hp/data/modecount_D30.0688_M32.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_D30.0688_M32_evals.jsonl",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.log",
+      null
+     ],
+     [
+      "A",
+      "notes/MODE_COUNT.md",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "728aedd99d8800837ae017d119e8605eef33f80c",
+    "date": "2026-10-22T04:22:19-07:00",
+    "subject": "mode count: hp/data/states/up6_D30.0688.npz --lam=2.079747703853 (exit 0)",
+    "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0153nshFY7Jok53P4PMRbvz1",
+    "files": [
+     [
+      "M",
+      "hp/data/modecount_D30.0688_M32.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_D30.0688_M32_evals.jsonl",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.done",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_results.jsonl",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "4444cd621d806e42ea98da10b8686794e243294c",
+    "date": "2026-10-22T04:22:25-07:00",
+    "subject": "mode count: hp/data/seeds/local/up23_D61.0264.npz --lam=2.043532530673195 --v2 (exit 0)",
+    "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0153nshFY7Jok53P4PMRbvz1",
+    "files": [
+     [
+      "M",
+      "hp/data/modecount_D61.0264_M32.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.done",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_results.jsonl",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "627348e506e9ab22c20acbaa82ca600233b1f76e",
+    "date": "2026-10-22T06:30:53-07:00",
+    "subject": "WIP: snapshot when the usage limit stopped the agent (coordinator)",
+    "body": "Co-Authored-By: Nathan Moinvaziri <nathan@nathanm.com>",
+    "files": [
+     [
+      "A",
+      "hp/data/modecount_D61.0264_M16.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_D61.0264_M16_evals.jsonl",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.log",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "14afba6c858ddf4332d8802c020c11463da0ec04",
+    "date": "2026-10-22T07:44:47-07:00",
+    "subject": "WIP: mode count at D = 30, 45, 61 (M 32) done; setup refuses unconverged backgrounds (the M = 16 D = 61 run is void), f64 real-axis scan, M = 48 resolution jobs, commit trailer per .claude/settings.json",
+    "body": "Co-Authored-By: Nathan Moinvaziri <nathan@nathanm.com>",
+    "files": [
+     [
+      "A",
+      "hp/data/modecount_f64_D4.0000_kc39.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.log",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_common.py",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_f64.py",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_jobs.sh",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_queue.sh",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "4d69a02f9582651b13b4704117f5de4089f29405",
+    "date": "2026-10-22T07:55:07-07:00",
+    "subject": "mode count: f64 --realscan=0.05 (exit 0)",
+    "body": "Co-Authored-By: Nathan Moinvaziri <nathan@nathanm.com>",
+    "files": [
+     [
+      "M",
+      "hp/data/modecount_check.jsonl",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_f64_D4.0000_kc39.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.done",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.log",
+      null
+     ],
+     [
+      "A",
+      "hp/modecount_lowD.py",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "0ec5d95c6ff89a4454fe1ae58f6166e6dc3fba62",
+    "date": "2026-10-22T08:08:45-07:00",
+    "subject": "mode count: hp/data/states/up6_D30.0688.npz --M=48 --h0=0.6 --lam=2.079747703853 (exit 1)",
+    "body": "Co-Authored-By: Nathan Moinvaziri <nathan@nathanm.com>",
+    "files": [
+     [
+      "M",
+      "hp/data/modecount_queue.log",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "2a42cc3e8df1aea3e9b21bd4e6814e3c9c37128b",
+    "date": "2026-10-22T08:32:17-07:00",
+    "subject": "WIP: mode count, planted-zero test of the count (all cases pass), D = 4 real-axis scan, M = 48 resolution run started, notes being written",
+    "body": "Co-Authored-By: Nathan Moinvaziri <nathan@nathanm.com>",
+    "files": [
+     [
+      "A",
+      "hp/data/modecount_D30.0688_M48.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_D30.0688_M48_evals.jsonl",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_planted.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_state_D30.0688_M48.npz",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_common.py",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_jobs.sh",
+      null
+     ],
+     [
+      "A",
+      "hp/modecount_planted.py",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_wind.py",
+      null
+     ],
+     [
+      "M",
+      "notes/MODE_COUNT.md",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "cd4ac52d9cd6a2addfedb69377c62fffa5b223d2",
+    "date": "2026-10-22T09:47:49-07:00",
+    "subject": "mode count: hp/data/states/up6_D30.0688.npz --M=48 --h0=0.6 --lam=2.079747703853 --fmax=1e-15 (exit 0)",
+    "body": "Co-Authored-By: Nathan Moinvaziri <nathan@nathanm.com>",
+    "files": [
+     [
+      "M",
+      "hp/data/modecount_D30.0688_M48.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_D30.0688_M48_evals.jsonl",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.done",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_results.jsonl",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "30b12389b4042131d8fbee0326f93a16bc1429e5",
+    "date": "2026-10-22T10:02:05-07:00",
+    "subject": "WIP: mode count M = 48 at D = 30 finds an extra conjugate pair near 4.267 +- 1.324i absent at M = 32; moment locator, detrended circle test with and without the kfreeze-13 cut running",
+    "body": "Co-Authored-By: Nathan Moinvaziri <nathan@nathanm.com>",
+    "files": [
+     [
+      "M",
+      "hp/data/modecount_D30.0688_M48.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_D30.0688_M48_evals.jsonl",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_circle_run.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.log",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_circle.py",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_common.py",
+      null
+     ],
+     [
+      "A",
+      "hp/modecount_moment.py",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "83a02540f581a51fbffaa520ccbd85095ba9ff20",
+    "date": "2026-10-22T10:26:12-07:00",
+    "subject": "mode count: hp/data/seeds/local/up23_D61.0264.npz --M=48 --h0=0.6 --lam=2.043532530673195 --fmax=1e-15 (exit 1)",
+    "body": "Co-Authored-By: Nathan Moinvaziri <nathan@nathanm.com>",
+    "files": [
+     [
+      "M",
+      "hp/data/modecount_D30.0688_M48.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_D30.0688_M48_evals.jsonl",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_D30.0688_M48_kf13.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_D30.0688_M48_kf13_evals.jsonl",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_circle_run.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_circles.jsonl",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_state_D30.0688_M48_kf13.npz",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_state_D61.0264_M48_kf13.npz",
+      null
+     ],
+     [
+      "M",
+      "hp/modecount_jobs.sh",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "e2f6fa98d6f3a99aa98a62744acb9bbe3793b947",
+    "date": "2026-10-22T10:34:38-07:00",
+    "subject": "notes/MODE_COUNT.md: argument-principle count of det M(lambda) at D = 30, 45, 61 (one physical unstable mode; zeros lam = 0, the gauge mode 1 + <c1>, lam_phys), M = 48 check at D = 30 with one open pair, D = 4 real-axis scan, local-machine task list",
+    "body": "Co-Authored-By: Nathan Moinvaziri <nathan@nathanm.com>",
+    "files": [
+     [
+      "M",
+      "hp/data/modecount_D45.0507_M32.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_queue.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_results.jsonl",
+      null
+     ],
+     [
+      "A",
+      "hp/modecount_local.sh",
+      null
+     ],
+     [
+      "M",
+      "notes/MODE_COUNT.md",
+      null
+     ]
+    ],
+    "issues": []
+   }
+  ],
+  "files": {
+   "hp/modecount_build.sh": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 744,
+    "n_sh": 83,
+    "n_sh_same": 62,
+    "n_sh_global": 62,
+    "n_sh_either": 62,
+    "kind": "text",
+    "target": "hp/modecount_build.sh",
+    "main_has_path": true,
+    "n_added": 10,
+    "n_same_path": 7,
+    "n_elsewhere": 0,
+    "n_missing": 3,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "python3 -c \"import sys; sys.path.insert(0, 'build'); import modecount_cx; print('modecount_cx ok', modecount_cx.__file__)\"",
+     "RUSTFLAGS=\"-C target-cpu=native\" nice -n 10 cargo build --release --offline",
+     "cp target/release/libmodecount_cx.so build/modecount_cx.so"
+    ]
+   },
+   "hp/modecount_check.py": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 5217,
+    "n_sh": 705,
+    "n_sh_same": 595,
+    "n_sh_global": 603,
+    "n_sh_either": 603,
+    "kind": "text",
+    "target": "hp/modecount_check.py",
+    "main_has_path": true,
+    "n_added": 79,
+    "n_same_path": 66,
+    "n_elsewhere": 0,
+    "n_missing": 13,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "2. at real lambda: ln|det| and arg det against hpkernel's Solver.mode_det (sign, ln|det|), and the matrices entry by",
+     "st = setup(args[0], M=int(opts[\"M\"]) if \"M\" in opts else None, threads=int(opts.get(\"threads\", 1)), log=log)",
+     "python3 modecount_check.py STATE.npz [--M=N] [--threads=N] [--quick] [--out=hp/data/modecount_check.jsonl]",
+     "rec[\"matrix_diff_real_lambda\"] = dict(max_abs_diff=float(dm), max_entry=float(sc), max_imag=float(imx))",
+     "log(f\"  M(1.7): max |M_cx - M_hp| = {dm:.1e} (max |M| {sc:.1e}), max |Im M_cx| = {imx:.1e}\")",
+     "dm = np.abs((np.asarray(rh) - np.asarray(mh)) + (np.asarray(rl) - np.asarray(ml))).max()"
+    ]
+   },
+   "hp/modecount_common.py": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 5878,
+    "n_sh": 820,
+    "n_sh_same": 700,
+    "n_sh_global": 711,
+    "n_sh_either": 711,
+    "kind": "text",
+    "target": "hp/modecount_common.py",
+    "main_has_path": true,
+    "n_added": 84,
+    "n_same_path": 74,
+    "n_elsewhere": 3,
+    "n_missing": 7,
+    "elsewhere_files": [
+     [
+      "hp/modecount_check.py",
+      1
+     ],
+     [
+      "hp/highm_gmres_check.py",
+      1
+     ],
+     [
+      "hp/chain_dM.py",
+      1
+     ]
+    ],
+    "missing_sample": [
+     "s = make_solver(D, M, nodes=meta[\"nodes\"], kt=meta.get(\"kt\", 36), kc=meta.get(\"kc\", 420), ks=meta.get(\"ks\", 100),",
+     "# a state resampled to M tau points is re-converged once and kept in hp/data/modecount_state_D<D>_M<M>.npz",
+     "saved = os.path.join(HERE, \"data\", f\"modecount_state_D{D:.4f}_M{M}\" + (f\"_kf{kf}\" if kf else \"\") + \".npz\")",
+     "\"\"\"Load a state, rebuild the layout (optionally resampled to M tau points and re-converged), polish.\"\"\"",
+     "def setup(path, M=None, threads=1, kf=\"default\", fmax=1e-20, log=print):",
+     "zh2, zl2 = resample_z(np.asarray(zh) + np.asarray(zl), M0, M, K)"
+    ]
+   },
+   "hp/modecount_cx/.gitignore": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 15,
+    "kind": "identical"
+   },
+   "hp/modecount_cx/Cargo.lock": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 7286,
+    "n_sh": 546,
+    "n_sh_same": 535,
+    "n_sh_global": 535,
+    "n_sh_either": 535,
+    "kind": "text",
+    "target": "hp/modecount_cx/Cargo.lock",
+    "main_has_path": true,
+    "n_added": 95,
+    "n_same_path": 95,
+    "n_elsewhere": 0,
+    "n_missing": 0,
+    "elsewhere_files": [],
+    "missing_sample": []
+   },
+   "hp/modecount_cx/Cargo.toml": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 558,
+    "n_sh": 76,
+    "n_sh_same": 70,
+    "n_sh_global": 70,
+    "n_sh_either": 70,
+    "kind": "text",
+    "target": "hp/modecount_cx/Cargo.toml",
+    "main_has_path": true,
+    "n_added": 9,
+    "n_same_path": 9,
+    "n_elsewhere": 0,
+    "n_missing": 0,
+    "elsewhere_files": [],
+    "missing_sample": []
+   },
+   "hp/modecount_cx/src/lib.rs": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 36939,
+    "n_sh": 5125,
+    "n_sh_same": 842,
+    "n_sh_global": 2963,
+    "n_sh_either": 2963,
+    "kind": "text",
+    "target": "hp/modecount_cx/src/lib.rs",
+    "main_has_path": true,
+    "n_added": 588,
+    "n_same_path": 109,
+    "n_elsewhere": 246,
+    "n_missing": 233,
+    "elsewhere_files": [
+     [
+      "hp/modecount_cx/src/test_field.rs",
+      209
+     ],
+     [
+      "matter/sigma_ms/src/model.rs",
+      27
+     ],
+     [
+      "src/scalar.rs",
+      4
+     ]
+    ],
+    "missing_sample": [
+     "fn mode_det(&self, py: Python<'_>, zh: PyReadonlyArray1<'_, f64>, zl: PyReadonlyArray1<'_, f64>, lr_hi: f64, li_hi: f64, lr_lo: f64, li_lo: f64) -> PyResult<(f64, f64, f64, f64)> {",
+     "pub fn clu_logdet(n: usize, ld: usize, mut rh: Vec<f64>, mut rl: Vec<f64>, mut ih: Vec<f64>, mut il: Vec<f64>, par: bool) -> Result<(f64, f64, f64, f64), String> {",
+     "fn horizon_series_c<const B: usize>(cx: &Cx<B>, m0: &Fl<Dc, B>, a0: &Fl<Dc, B>, omega: Dc, lus: &[DDLu], lus2: &[DDLu]) -> [Vec<Fl<Dc, B>>; 4] {",
+     "fn block_state_c<const B: usize>(cx: &Cx<B>, b: usize, inp: &[Fl<Dc, B>], delta: Dc, lus: &[DDLu], lus2: &[DDLu]) -> State<Dc, B> {",
+     "fn horizon_lus_c<const B: usize>(ctx: &Ctx<B>, a0: &Fl<DV, B>, delta: DD, lr: DD, li: DD, par: bool) -> Result<Vec<DDLu>, String> {",
+     "//!   linearisation is real-linear in the tangent and every rule is the real dual rule applied to re and im separately;"
+    ]
+   },
+   "hp/modecount_f64.py": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 11925,
+    "kind": "identical"
+   },
+   "hp/modecount_queue.sh": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1657,
+    "kind": "identical"
+   },
+   "hp/modecount_table.py": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 3017,
+    "kind": "identical"
+   },
+   "hp/modecount_wind.py": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 17240,
+    "n_sh": 2403,
+    "n_sh_same": 1905,
+    "n_sh_global": 1912,
+    "n_sh_either": 1912,
+    "kind": "text",
+    "target": "hp/modecount_wind.py",
+    "main_has_path": true,
+    "n_added": 222,
+    "n_same_path": 177,
+    "n_elsewhere": 2,
+    "n_missing": 43,
+    "elsewhere_files": [
+     [
+      "hp/modecount_f64.py",
+      1
+     ],
+     [
+      "hp/data/modecount_queue.log",
+      1
+     ]
+    ],
+    "missing_sample": [
+     "\"full\": ((ph(\"R1\") + ph(\"R2\") + ph(\"T\") - ph(\"L2\") - ph(\"L1\")) / math.pi, (aL, aR, -y2, y2), [\"R1\", \"R2\", \"T\", \"L2\", \"L1\"]),",
+     "\"B1\": ((ph(\"R1\") + ph(\"H1\") + ph(\"H2\") + ph(\"H3\") - ph(\"L1\")) / math.pi, (aL, aR, -y1, y1), [\"R1\", \"H1\", \"H2\", \"H3\", \"L1\"]),",
+     "halves are checked to add up to the whole (a hidden 2 pi turn would show as a mismatch). Every evaluation is appended",
+     "\"U0\": ((-ph(\"H0\") + ph(\"L2\") + ph(\"T0\") - ph(\"V0b\")) / (2 * math.pi), (aLL, aL, y1, y2), [\"H0\", \"L2\", \"T0\", \"V0b\"]),",
+     "log(f\"  edge {name}: {len(ts)} points, phase change of g {e['dphi']:+.6f}, max step {e['max_step']:.3f} rad \"",
+     "rec = dict(info, tag=tag, aLL=aLL, aL=aL, a1=a1, a2=a2, aR=aR, y1=y1, y2=y2, h0=h0, tol=tol, trend=list(pc),"
+    ]
+   },
+   "hp/data/modecount_check.jsonl": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 4837,
+    "n_sh": 452,
+    "n_sh_same": 452,
+    "n_sh_global": 452,
+    "n_sh_either": 452,
+    "kind": "text",
+    "target": "hp/data/modecount_check.jsonl",
+    "main_has_path": true,
+    "n_added": 3,
+    "n_same_path": 3,
+    "n_elsewhere": 0,
+    "n_missing": 0,
+    "elsewhere_files": [],
+    "missing_sample": []
+   },
+   "hp/data/modecount_check.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1512,
+    "kind": "identical"
+   },
+   "hp/data/modecount_queue.done": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 368,
+    "kind": "identical"
+   },
+   "hp/data/modecount_queue.log": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 51647,
+    "kind": "identical"
+   },
+   "hp/modecount_jobs.sh": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 2341,
+    "kind": "identical"
+   },
+   "hp/data/modecount_D61.0264_M32.log": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 13568,
+    "kind": "identical"
+   },
+   "hp/data/modecount_D61.0264_M32_evals.jsonl": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 21604,
+    "n_sh": 1744,
+    "n_sh_same": 1744,
+    "n_sh_global": 1744,
+    "n_sh_either": 1744,
+    "kind": "text",
+    "target": "hp/data/modecount_D61.0264_M32_evals.jsonl",
+    "main_has_path": true,
+    "n_added": 125,
+    "n_same_path": 125,
+    "n_elsewhere": 0,
+    "n_missing": 0,
+    "elsewhere_files": [],
+    "missing_sample": []
+   },
+   "hp/data/modecount_results.jsonl": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 113669,
+    "n_sh": 7050,
+    "n_sh_same": 7050,
+    "n_sh_global": 7050,
+    "n_sh_either": 7050,
+    "kind": "text",
+    "target": "hp/data/modecount_results.jsonl",
+    "main_has_path": true,
+    "n_added": 6,
+    "n_same_path": 6,
+    "n_elsewhere": 0,
+    "n_missing": 0,
+    "elsewhere_files": [],
+    "missing_sample": []
+   },
+   "hp/modecount_circle.py": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 5018,
+    "n_sh": 635,
+    "n_sh_same": 416,
+    "n_sh_global": 433,
+    "n_sh_either": 433,
+    "kind": "text",
+    "target": "hp/modecount_circle.py",
+    "main_has_path": true,
+    "n_added": 70,
+    "n_same_path": 51,
+    "n_elsewhere": 2,
+    "n_missing": 17,
+    "elsewhere_files": [
+     [
+      "hp/modecount_f64.py",
+      1
+     ],
+     [
+      "hp/data/modecount_queue.log",
+      1
+     ]
+    ],
+    "missing_sample": [
+     "log(f\"  circle |lam - ({cr:.6f} {ci:+.6f}i)| = {R}: winding of det M {w:+.6f}, {len(ts) - 1} points (+2 for beta), \"",
+     "\"\"\"Winding number of det M(lambda) on small circles (notes/MODE_COUNT.md): a local test of a single zero or pole.",
+     "Each evaluation goes to hp/data/modecount_<tag>_evals.jsonl (the same cache as modecount_wind.py for that state).",
+     "rec = dict(D=st.D, M=st.M, kfreeze=st.kf, F=st.F, tag=tag, center=[cr, ci], R=R, winding=w, points=len(ts) - 1,",
+     "tag = opts.get(\"tag\", f\"D{st.D:.4f}_M{st.M}\" + (\"\" if \"kf\" not in opts else f\"_kf{opts['kf']}\"))",
+     "bisected once more and checked against the whole. --kf=13 gives the tag a \"_kf13\" suffix."
+    ]
+   },
+   "hp/data/modecount_D45.0507_M32.log": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 17613,
+    "kind": "identical"
+   },
+   "hp/data/modecount_D45.0507_M32_evals.jsonl": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 17827,
+    "kind": "identical"
+   },
+   "hp/data/modecount_D30.0688_M32.log": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 7411,
+    "kind": "identical"
+   },
+   "hp/data/modecount_D30.0688_M32_evals.jsonl": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 16733,
+    "kind": "identical"
+   },
+   "notes/MODE_COUNT.md": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 33953,
+    "n_sh": 6184,
+    "n_sh_same": 5952,
+    "n_sh_global": 5971,
+    "n_sh_either": 5971,
+    "kind": "text",
+    "target": "notes/MODE_COUNT.md",
+    "main_has_path": true,
+    "n_added": 320,
+    "n_same_path": 283,
+    "n_elsewhere": 0,
+    "n_missing": 37,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "\u22121.5 \u2026 0.8 on every edge: no edge passes near an unaccounted zero or pole of g (one at distance d from an edge would pull ln|g| down by",
+     "| `hp/modecount_circle.py` | winding of det M on small circles, with a local linear detrending \u2192 `hp/data/modecount_circles.jsonl` |",
+     "Im \u03bb = 0 to y2 = 3\u03c9/2, and at a1 (between \u03bb_g and \u03bb_phys) and a2 = \u03bb_phys + 0.6 from Im \u03bb = 0 to y1 = \u03c9/2; horizontal edges",
+     "the exact Jacobian of the multiple-shooting residual for perturbations $`\\propto e^{\\lambda\\tau}`$, periodic in \u03c4, with \u0394",
+     "a perturbation's singular branch at the light cone, $`\\sigma = (n/2 - \\lambda)/\\lambda_g - 1`$, is an integer there. They",
+     "to |F| = 9\u00d710\u207b\u00b9\u2078. Everything points to an artifact of the solver's weakly coupled high-harmonic directions, but a third"
+    ]
+   },
+   "hp/data/modecount_D61.0264_M16.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 4359,
+    "kind": "identical"
+   },
+   "hp/data/modecount_D61.0264_M16_evals.jsonl": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 39710,
+    "kind": "identical"
+   },
+   "hp/data/modecount_f64_D4.0000_kc39.log": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 1536,
+    "kind": "identical"
+   },
+   "hp/modecount_lowD.py": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 2709,
+    "n_sh": 331,
+    "n_sh_same": 325,
+    "n_sh_global": 328,
+    "n_sh_either": 328,
+    "kind": "text",
+    "target": "hp/modecount_lowD.py",
+    "main_has_path": true,
+    "n_added": 36,
+    "n_same_path": 36,
+    "n_elsewhere": 0,
+    "n_missing": 0,
+    "elsewhere_files": [],
+    "missing_sample": []
+   },
+   "hp/data/modecount_D30.0688_M48.log": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 6850,
+    "kind": "identical"
+   },
+   "hp/data/modecount_D30.0688_M48_evals.jsonl": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 30162,
+    "kind": "identical"
+   },
+   "hp/data/modecount_planted.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 910,
+    "n_sh": 173,
+    "n_sh_same": 104,
+    "n_sh_global": 104,
+    "n_sh_either": 104,
+    "kind": "text",
+    "target": "hp/data/modecount_planted.log",
+    "main_has_path": true,
+    "n_added": 8,
+    "n_same_path": 0,
+    "n_elsewhere": 0,
+    "n_missing": 8,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "PASS B1a, near an edge (0.05 from Re = aL): B0 0, U0 0, B1a 2, B1b 0, B1c 0, B1 2, U 0, full 2; 134 evaluations, max step 0.392",
+     "PASS B1b, second mode next to lam_phys: B0 0, U0 0, B1a 0, B1b 2, B1c 0, B1 2, U 0, full 2; 236 evaluations, max step 0.444",
+     "PASS U, other-sector real mode: B0 0, U0 0, B1a 0, B1b 0, B1c 0, B1 0, U 1, full 2; 100 evaluations, max step 0.391",
+     "PASS B0, slowly growing pair: B0 2, U0 0, B1a 0, B1b 0, B1c 0, B1 0, U 0, full 0; 136 evaluations, max step 0.387",
+     "PASS U, near the top edge: B0 0, U0 0, B1a 0, B1b 0, B1c 0, B1 0, U 1, full 2; 101 evaluations, max step 0.392",
+     "PASS B1c, complex pair: B0 0, U0 0, B1a 0, B1b 0, B1c 2, B1 2, U 0, full 2; 202 evaluations, max step 0.397"
+    ]
+   },
+   "hp/data/modecount_state_D30.0688_M48.npz": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 19666,
+    "kind": "identical"
+   },
+   "hp/modecount_planted.py": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 3474,
+    "n_sh": 531,
+    "n_sh_same": 376,
+    "n_sh_global": 386,
+    "n_sh_either": 386,
+    "kind": "text",
+    "target": "hp/modecount_planted.py",
+    "main_has_path": true,
+    "n_added": 51,
+    "n_same_path": 35,
+    "n_elsewhere": 1,
+    "n_missing": 15,
+    "elsewhere_files": [
+     [
+      "hp/beyn_o_controls.py",
+      1
+     ]
+    ],
+    "missing_sample": [
+     "criteria, fixed before running: in every box, wind(g) equals the number of planted extra zeros inside it (counting the",
+     "horizon poles on Im = +-omega, +-3 omega, +-5 omega, exp(57 lam + 0.3 lam^2) growth, copies 2 i k omega of the zeros),",
+     "The synthetic determinant has the structure found for the DSS problem at D = 30 (omega, lam_g, lam_phys, the rows of",
+     "(same geometry, trend, factors, sampling and bookkeeping), with an evaluation cache in a temporary directory. Pass",
+     "and each case plants extra zeros at known places. The count runs through the same code path as on the real det M",
+     "rec = W.count(det_for(extra), info, POLES, {}, lambda m: None, f\"planted{i}\", os.path.join(tmp, \"res.jsonl\"))"
+    ]
+   },
+   "hp/data/modecount_circle_run.log": {
+    "statuses": [
+     "A",
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 644,
+    "kind": "identical"
+   },
+   "hp/modecount_moment.py": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 3761,
+    "n_sh": 589,
+    "n_sh_same": 131,
+    "n_sh_global": 146,
+    "n_sh_either": 146,
+    "kind": "text",
+    "target": "hp/modecount_moment.py",
+    "main_has_path": true,
+    "n_added": 58,
+    "n_same_path": 19,
+    "n_elsewhere": 0,
+    "n_missing": 39,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "return complex(e[\"lnabs\"], e[\"arg\"]) + complex(np.sum(np.log(lam - Q)) - np.sum(np.log(lam - Kz))) - complex(np.polyval(pc, lam))",
+     "r = [x for x in (json.loads(l) for l in open(os.path.join(DATA, \"modecount_results.jsonl\"))) if x[\"tag\"] == tag][-1]",
+     "pts += sorted((complex(x, 0) for x, _, _ in r[\"real_axis\"] if r[\"a2\"] < x <= r[\"aR\"] + 1e-12), key=lambda z: z.real)",
+     "For the upper half of a box symmetric about the real axis (B1c: R1, H1, V2 and the real axis from a2 to aR) or for",
+     "python3 modecount_moment.py TAG STATE.npz [BOX]          BOX: B1c (default) or U; prints winding and sum of zeros",
+     "lam g'/g); the integral uses the trapezoid rule on the samples. With one zero inside this is its location, to the"
+    ]
+   },
+   "hp/data/modecount_D30.0688_M48_kf13.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 245,
+    "n_sh": 32,
+    "n_sh_same": 32,
+    "n_sh_global": 32,
+    "n_sh_either": 32,
+    "kind": "text",
+    "target": "hp/data/modecount_D30.0688_M48_kf13.log",
+    "main_has_path": true,
+    "n_added": 2,
+    "n_same_path": 2,
+    "n_elsewhere": 0,
+    "n_missing": 0,
+    "elsewhere_files": [],
+    "missing_sample": []
+   },
+   "hp/data/modecount_D30.0688_M48_kf13_evals.jsonl": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 3122,
+    "n_sh": 246,
+    "n_sh_same": 246,
+    "n_sh_global": 246,
+    "n_sh_either": 246,
+    "kind": "text",
+    "target": "hp/data/modecount_D30.0688_M48_kf13_evals.jsonl",
+    "main_has_path": true,
+    "n_added": 18,
+    "n_same_path": 18,
+    "n_elsewhere": 0,
+    "n_missing": 0,
+    "elsewhere_files": [],
+    "missing_sample": []
+   },
+   "hp/data/modecount_circles.jsonl": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 660,
+    "kind": "identical"
+   },
+   "hp/data/modecount_state_D30.0688_M48_kf13.npz": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 19662,
+    "kind": "identical"
+   },
+   "hp/data/modecount_state_D61.0264_M48_kf13.npz": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 19670,
+    "kind": "identical"
+   },
+   "hp/modecount_local.sh": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 2931,
+    "n_sh": 380,
+    "n_sh_same": 368,
+    "n_sh_global": 368,
+    "n_sh_either": 368,
+    "kind": "text",
+    "target": "hp/modecount_local.sh",
+    "main_has_path": true,
+    "n_added": 30,
+    "n_same_path": 29,
+    "n_elsewhere": 0,
+    "n_missing": 1,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "\"python3 hp/modecount_circle.py hp/data/states/up6_D30.0688.npz 4.267,1.324,0.35 --M=64 --fmax=1e-15 && python3 hp/modecount_circle.py hp/data/states/up6_D30.0688.npz 4.267,1.324,0.35 --M=64 --fmax=1e-15 --kf=13\""
+    ]
+   }
+  }
+ },
+ "origin/wip/modecount-local": {
+  "branch": "origin/wip/modecount-local",
+  "mb": "52fa7cc06b3e9aac1c6652a1086d33442a247a7b",
+  "mb_behind": 4557,
+  "ahead": 5,
+  "n_plus": 5,
+  "n_minus": 0,
+  "commits": [
+   {
+    "hash": "6957d388bd64ea459bc962234a07f6d91cad220f",
+    "date": "2026-10-22T11:11:03-07:00",
+    "subject": "modecount: D = 16.76 at M = 32, wind(g) = 0 in every box",
+    "body": "The local count (T37 job 1) finds only the expected zeros of det M in the contour, the gauge zero and lambda_phys = 2.1278, so one unstable mode at D = 16.76. 73 determinant evaluations.",
+    "files": [
+     [
+      "A",
+      "hp/data/modecount_D16.7600_M32.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_D16.7600_M32_evals.jsonl",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_results.jsonl",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "423fbe546a53ae2d6980be3db1ad37841e8622ef",
+    "date": "2026-10-22T11:30:43-07:00",
+    "subject": "modecount: D = 8.25 at M = 32, wind(g) = 0 in every box",
+    "body": "The local count (T37 job 2) converges the D = 8.25 background at M = 32 (|F| 7.5e-8 -> 8.6e-28) and finds only the expected zeros of det M, the gauge zero and lambda_phys = 2.2317: one unstable mode. 68 determinant evaluations.",
+    "files": [
+     [
+      "A",
+      "hp/data/modecount_D8.2500_M32.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_D8.2500_M32_evals.jsonl",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_results.jsonl",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_state_D8.2500_M32.npz",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "a356a87cfdbf36bff9b003035c0b586a64d9d6ba",
+    "date": "2026-10-22T12:40:36-07:00",
+    "subject": "modecount: D = 30 at M = 48 with the cut, wind(g) = 0 in every box",
+    "body": "The full local count (T37 job 5) at kfreeze 13 finds only the expected zeros of det M in the contour, the gauge zero and lambda_phys = 2.0797, so the pair seen at M = 48 without the cut does not appear with it.",
+    "files": [
+     [
+      "M",
+      "hp/data/modecount_D30.0688_M48_kf13.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_D30.0688_M48_kf13_evals.jsonl",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_results.jsonl",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "cb26013ef59bc01689e301e81d5321d0b5cad839",
+    "date": "2026-10-22T13:00:40-07:00",
+    "subject": "modecount: D = 61 at M = 32 in a taller and a wider strip, wind(g) = 0",
+    "body": "T37 jobs 8 and 9 extend the D = 61 count to Im lambda up to 3.5 omega and Re lambda up to 12; wind(g) = 0 in every box of both, so only the expected zeros of det M lie in either contour.",
+    "files": [
+     [
+      "A",
+      "hp/data/modecount_D61.0264_M32_Im3.5.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_D61.0264_M32_Re12.log",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_D61.0264_M32_evals.jsonl",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_results.jsonl",
+      null
+     ]
+    ],
+    "issues": []
+   },
+   {
+    "hash": "d3a6bc50bdc3e89a81ba70b6c40859775c9ab0d2",
+    "date": "2026-10-22T13:46:12-07:00",
+    "subject": "modecount: D = 45 at M = 48 with the cut, wind(g) = 0 in every box",
+    "body": "The local count (T37 job 7) converges the D = 45 background at M = 48, kfreeze 13 (|F| 3.3e-9 -> 2.0e-18) and finds only the expected zeros of det M in the contour: one unstable mode.",
+    "files": [
+     [
+      "A",
+      "hp/data/modecount_D45.0507_M48.log",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_D45.0507_M48_evals.jsonl",
+      null
+     ],
+     [
+      "M",
+      "hp/data/modecount_results.jsonl",
+      null
+     ],
+     [
+      "A",
+      "hp/data/modecount_state_D45.0507_M48_kf13.npz",
+      null
+     ]
+    ],
+    "issues": []
+   }
+  ],
+  "files": {
+   "hp/data/modecount_D16.7600_M32.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 6225,
+    "kind": "identical"
+   },
+   "hp/data/modecount_D16.7600_M32_evals.jsonl": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 12551,
+    "kind": "identical"
+   },
+   "hp/data/modecount_results.jsonl": {
+    "statuses": [
+     "M"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": false,
+    "same_as_mb": false,
+    "size": 224867,
+    "n_sh": 7816,
+    "n_sh_same": 6585,
+    "n_sh_global": 6585,
+    "n_sh_either": 6585,
+    "kind": "text",
+    "target": "hp/data/modecount_results.jsonl",
+    "main_has_path": true,
+    "n_added": 6,
+    "n_same_path": 5,
+    "n_elsewhere": 0,
+    "n_missing": 1,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "{\"D\": 45.050722, \"M\": 48, \"kfreeze\": 13, \"F\": 2.0212276095560127e-18, \"state\": \"up7_D45.0507.npz\", \"solver\": \"dd (hp + modecount_cx)\", \"Delta\": 1.8623794272009004, \"omega\": 3.373740718679986, \"lam_g\": 0.8713662036978396, \"lam_f\": 2.056738610147195, \"tag\": \"D45.0507_M48\", \"aLL\": -0.1295, \"aL\": 0.3, \"a1\": 1.2213662036978397, \"a2\": 2.6567386101471953, \"aR\": 6.2765, \"y1\": 1.686870359339993, \"y2\": 5.060611078019979, \"h0\": 0.6, \"tol\": 0.7853981633974483, \"trend\": [-0.25193472565189723, 41.31560571627305, 1724.1555204199628], \"expected_zeros\": [[0.0, -6.747481437359972], [0.0, 0.0], [0.0, 6.747481437359972], [0.8713662036978396, -6.747481437359972], [0.8713662036978396, 0.0], [0.8713662036978396, 6.747481437359972], [2.056738610147195, -6.747481437359972], [2.056738610147195, 0.0], [2.056738610147195, 6.747481437359972]], \"n_candidate_poles_factored\": 404, \"real_axis\": [[0.3, 473.62189327583593, 1], [0.5, 480.7135461554365, 1], [1.0, 497.7232565565085, -1], [1.2213662036978397, 506.517925835362, -1], [1.5, 516.7216022278377, -1], [2.0, 532.8196431319468, -1], [2.5, 552.8195102474142, 1], [2.6567386101471953, 558.6813161390909, 1], [3.0, 571.212321282075, 1], [3.5, 589.0141467565328, 1], [4.0, 606.4468441566645, 1], [4.5, 623.5793012520083, 1], [5.0, 640.4418760049599, 1], [5.5, 657.0501772092359, 1], [6.0, 673.412917307269, 1], [6.2765, 682.3580260144884, 1]], \"real_sign_changes\": [[0.5, 1.0], [2.0, 2.5]], \"evaluations\": 81, \"new_evaluations\": 81, \"sec_per_eval\": 60.2775186844814, \"edges\": {\"R1\": {\"name\": \"Re=aR, Im 0->y1\", \"z0\": [6.2765, 0.0], \"z1\": [6.2765, 1.686870359339993], \"points\": 4, \"dphi\": -0.14016406579393959, \"max_step\": 0.0479741036294854, \"max_raw_step\": 0.7440320248973507, \"max_hspace\": 0.5622901197799978, \"min_hspace\": 0.5622901197799977, \"min_lng\": -0.0397878340297666, \"max_lng\": 0.01870830083362307, \"min_lndet\": 682.3580260144884, \"verified\": 0, \"verify_mismatch\": 0, \"samples\": [[0.0, -0.039788, 0.0, 682.358026, 0.0], [0.3333333333, -0.033363, -0.045734, 682.508719, -0.733793], [0.6666666667, -0.013972, -0.09219, 682.959724, -1.471382], [1.0, 0.018708, -0.140164, 683.708193, -2.215414]]}, \"V2\": {\"name\": \"Re=a2, Im 0->y1\", \"z0\": [2.6567386101471953, 0.0], \"z1\": [2.6567386101471953, 1.686870359339993], \"points\": 4, \"dphi\": 0.11274119474929023, \"max_step\": 0.0499668348249358, \"max_raw_step\": 1.7845076429167577, \"max_hspace\": 0.5622901197799978, \"min_hspace\": 0.5622901197799977, \"min_lng\": -0.009587998304368739, \"max_lng\": 0.007963920636029798, \"min_lndet\": 558.6813161390909, \"verified\": 0, \"verify_mismatch\": 0, \"samples\": [[0.0, -0.009588, 0.0, 558.681316, 0.0], [0.3333333333, -0.009121, 0.027263, 559.173423, 1.784508], [0.6666666667, -0.005434, 0.062774, 560.117085, 3.092451], [1.0, 0.007964, 0.112741, 561.243258, -2.1254]]}, \"V1\": {\"name\": \"Re=a1, Im 0->y1\", \"z0\": [1.2213662036978397, 0.0], \"z1\": [1.2213662036978397, 1.686870359339993], \"points\": 4, \"dphi\": 0.06896827349389767, \"max_step\": 0.06819721064320561, \"max_raw_step\": 1.863462740453805, \"max_hspace\": 0.5622901197799978, \"min_hspace\": 0.5622901197799977, \"min_lng\": -0.20067876652296945, \"max_lng\": -0.042606693752759384, \"min_lndet\": 506.517925835362, \"verified\": 0, \"verify_mismatch\": 0, \"samples\": [[0.0, -0.042607, 0.0, 506.517926, -3.141593], [0.3333333333, -0.064016, -0.013714, 507.519828, -1.27813], [0.6666666667, -0.122609, 0.000771, 508.884758, -0.009254], [1.0, -0.200679, 0.068968, 510.217811, 1.207036]]}, \"L1\": {\"name\": \"Re=aL, Im 0->y1\", \"z0\": [0.3, 0.0], \"z1\": [0.3, 1.686870359339993], \"points\": 4, \"dphi\": -0.19062097298358793, \"max_step\": 0.12915336035724323, \"max_raw_step\": 1.2228807524222702, \"max_hspace\": 0.5622901197799978, \"min_hspace\": 0.5622901197799977, \"min_lng\": -0.3680352889484766, \"max_lng\": 0.07083555071972114, \"min_lndet\": 473.62189327583593, \"verified\": 0, \"verify_mismatch\": 0, \"samples\": [[0.0, 0.070836, 0.0, 473.621893, 0.0], [0.3333333333, 0.018286, -0.129153, 474.812215, 1.222881], [0.6666666667, -0.134356, -0.21032, 476.143368, 2.146076], [1.0, -0.368035, -0.190621, 477.302521, -3.015396]]}, \"V0\": {\"name\": \"Re=aLL, Im 0->y1\", \"z0\": [-0.1295, 0.0], \"z1\": [-0.1295, 1.686870359339993], \"points\": 4, \"dphi\": -0.442039030257785, \"max_step\": 0.22335756613023605, \"max_raw_step\": 1.0480971139329327, \"max_hspace\": 0.5622901197799978, \"min_hspace\": 0.5622901197799977, \"min_lng\": -0.41984413777845475, \"max_lng\": 0.2099019119445984, \"min_lndet\": 458.20475508706056, \"verified\": 0, \"verify_mismatch\": 0, \"samples\": [[0.0, 0.209902, 0.0, 458.204755, -3.141593], [0.3333333333, 0.138281, -0.223358, 459.898903, 2.324708], [0.6666666667, -0.074893, -0.392757, 461.022648, 3.001423], [1.0, -0.419844, -0.442039, 461.969112, -2.233665]]}, \"H1\": {\"name\": \"Im=y1, Re aR->a2\", \"z0\": [6.2765, 1.686870359339993], \"z1\": [2.6567386101471953, 1.686870359339993], \"points\": 8, \"dphi\": 0.2529052605286921, \"max_step\": 0.0397397532611663, \"max_raw_step\": 1.0667421022579475, \"max_hspace\": 0.5171087699789724, \"min_hspace\": 0.5171087699789719, \"min_lng\": 0.007963920636029798, \"max_lng\": 0.09828572857941253, \"min_lndet\": 561.2432576518557, \"verified\": 0, \"verify_mismatch\": 0, \"samples\": [[0.0, 0.018708, -0.140164, 683.708193, -2.215414], [0.1428571429, 0.057856, -0.102909, 666.936673, -1.387713], [0.2857142857, 0.084624, -0.064081, 649.917009, -0.54975], [0.4285714286, 0.098286, -0.024341, 632.650095, 0.304712], [0.5714285714, 0.09813, 0.015312, 615.138252, 1.185439], [0.7142857143, 0.083459, 0.053313, 597.387448, 2.107377], [0.8571428571, 0.053599, 0.087147, 579.412189, 3.091043], [1.0, 0.007964, 0.112741, 561.243258, -2.1254]]}, \"H2\": {\"name\": \"Im=y1, Re a2->a1\", \"z0\": [2.6567386101471953, 1.686870359339993], \"z1\": [1.2213662036978397, 1.686870359339993], \"points\": 4, \"dphi\": -0.04377292125638377, \"max_step\": 0.04412173194167934, \"max_raw_step\": 1.1421588185380287, \"max_hspace\": 0.4784574688164519, \"min_hspace\": 0.47845746881645185, \"min_lng\": -0.20067876652296945, \"max_lng\": 0.007963920636029798, \"min_lndet\": 510.2178109862504, \"verified\": 0, \"verify_mismatch\": 0, \"samples\": [[0.0, 0.007964, 0.112741, 561.243258, -2.1254], [0.3333333333, -0.048606, 0.1234, 544.303658, -1.05863], [0.6666666667, -0.11869, 0.11309, 527.284838, 0.064877], [1.0, -0.200679, 0.068968, 510.217811, 1.207036]]}, \"H3\": {\"name\": \"Im=y1, Re a1->aL\", \"z0\": [1.2213662036978397, 1.686870359339993], \"z1\": [0.3, 1.686870359339993], \"points\": 3, \"dphi\": -0.25958924629682656, \"max_step\": 0.16702843966059788, \"max_raw_step\": 1.072772959674289, \"max_hspace\": 0.4606831018489198, \"min_hspace\": 0.4606831018489198, \"min_lng\": -0.3680352891790335, \"max_lng\": -0.20067876652296945, \"min_lndet\": 477.3025210036236, \"verified\": 0, \"verify_mismatch\": 0, \"samples\": [[0.0, -0.200679, 0.068968, 510.217811, 1.207036], [0.5, -0.286411, -0.023593, 493.761507, 2.279809], [1.0, -0.368035, -0.190621, 477.302521, -3.015396]]}, \"H0\": {\"name\": \"Im=y1, Re aL->aLL\", \"z0\": [0.3, 1.686870359339993], \"z1\": [-0.1295, 1.686870359339993], \"points\": 3, \"dphi\": -0.25141805726990185, \"max_step\": 0.13913816575055193, \"max_raw_step\": 0.4116068563293567, \"max_hspace\": 0.21475, \"min_hspace\": 0.21475, \"min_lng\": -0.41984413777845475, \"max_lng\": -0.3680352889484766, \"min_lndet\": 461.9691121354823, \"verified\": 0, \"verify_mismatch\": 0, \"samples\": [[0.0, -0.368035, -0.190621, 477.302521, -3.015396], [0.5, -0.398748, -0.302901, 469.633691, -2.603789], [1.0, -0.419844, -0.442039, 461.969112, -2.233665]]}, \"R2\": {\"name\": \"Re=aR, Im y1->y2\", \"z0\": [6.2765, 1.686870359339993], \"z1\": [6.2765, 5.060611078019979], \"points\": 7, \"dphi\": -0.3768247885219935, \"max_step\": 0.07862511352865198, \"max_raw_step\": 0.7612437218792607, \"max_hspace\": 0.5622901197799979, \"min_hspace\": 0.5622901197799974, \"min_lng\": 0.01870830083362307, \"max_lng\": 0.5196477282406704, \"min_lndet\": 682.1273061849162, \"verified\": 0, \"verify_mismatch\": 0, \"samples\": [[0.0, 0.018708, -0.140164, 683.708193, -2.215414], [0.1666666667, 0.065142, -0.190576, 684.750156, -2.966698], [0.3333333333, 0.125849, -0.244478, 686.065824, 2.55904], [0.5, 0.201313, -0.303006, 687.010292, 1.79812], [0.6666666667, 0.291925, -0.367296, 685.53908, 1.036877], [0.8333333333, 0.397965, -0.438364, 683.696505, 0.278456], [1.0, 0.519648, -0.516989, 682.127306, -0.474453]]}, \"L2\": {\"name\": \"Re=aL, Im y1->y2\", \"z0\": [0.3, 1.686870359339993], \"z1\": [0.3, 5.060611078019979], \"points\": 9, \"dphi\": 2.117150734105131, \"max_step\": 0.37897125698038536, \"max_raw_step\": 2.18108776114898, \"max_hspace\": 0.5622901197799979, \"min_hspace\": 0.28114505988999855, \"min_lng\": -0.8751191589919927, \"max_lng\": 0.5355153993416479, \"min_lndet\": 475.76855626543465, \"verified\": 2, \"verify_mismatch\": 0, \"samples\": [[0.0, -0.368035, -0.190621, 477.302521, -3.015396], [0.1666666667, -0.6361, -0.012484, 478.441599, -1.660209], [0.3333333333, -0.841703, 0.366487, 479.700996, -0.045692], [0.4166666667, -0.875119, 0.625084, 480.366439, -2.226354], [0.5, -0.83822, 0.908363, 480.693621, 2.173966], [0.5833333333, -0.72403, 1.189487, 480.110315, 0.290972], [0.6666666667, -0.539555, 1.441581, 479.18888, -1.890116], [0.8333333333, -0.032279, 1.794009, 477.418194, -0.277808], [1.0, 0.535515, 1.92653, 475.768556, 1.072413]]}, \"V0b\": {\"name\": \"Re=aLL, Im y1->y2\", \"z0\": [-0.1295, 1.686870359339993], \"z1\": [-0.1295, 5.060611078019979], \"points\": 13, \"dphi\": 2.853637817625902, \"max_step\": 0.3808727523967548, \"max_raw_step\": 2.30799376679947, \"max_hspace\": 0.5622901197799975, \"min_hspace\": 0.14057252994499927, \"min_lng\": -1.4109210437700312, \"max_lng\": 0.5273699066699464, \"min_lndet\": 460.44029916877, \"verified\": 4, \"verify_mismatch\": 0, \"samples\": [[0.0, -0.419844, -0.442039, 461.969112, -2.233665], [0.1666666667, -0.859602, -0.280784, 462.878216, -0.847995], [0.25, -1.084269, -0.085764, 463.363131, 3.127979], [0.3333333333, -1.277356, 0.202601, 463.913815, 0.915936], [0.4166666667, -1.395603, 0.583474, 464.623443, -1.282925], [0.4583333333, -1.410921, 0.80057, 465.104252, -2.545153], [0.5, -1.390334, 1.026278, 465.45218, 1.978405], [0.5416666667, -1.332105, 1.25146, 464.976265, 0.218788], [0.5833333333, -1.237949, 1.466974, 464.36751, -1.043413], [0.6666666667, -0.961894, 1.841433, 463.402257, 3.040938], [0.75, -0.610779, 2.118836, 462.596478, 0.828677], [0.8333333333, -0.227947, 2.298009, 461.857074, -1.479317], [1.0, 0.52737, 2.411599, 460.440299, -0.098123]]}, \"T\": {\"name\": \"Im=y2, Re aR->aL\", \"z0\": [6.2765, 5.060611078019979], \"z1\": [0.3, 5.060611078019979], \"points\": 12, \"dphi\": 2.4435186153879656, \"max_step\": 0.37537654723326597, \"max_raw_step\": 1.9644287722820266, \"max_hspace\": 0.5976500000000006, \"min_hspace\": 0.2988249999999996, \"min_lng\": 0.5196477282406704, \"max_lng\": 0.7315546484308015, \"min_lndet\": 475.76855626552714, \"verified\": 1, \"verify_mismatch\": 0, \"samples\": [[0.0, 0.519648, -0.516989, 682.127306, -0.474453], [0.1, 0.598417, -0.374759, 662.723576, -1.992093], [0.2, 0.659044, -0.223437, 642.989085, 2.759541], [0.3, 0.701436, -0.062298, 622.925582, 1.203476], [0.4, 0.725592, 0.110509, 602.538485, -0.394941], [0.5, 0.731555, 0.29859, 581.843317, -2.063385], [0.6, 0.719424, 0.508336, 560.87928, 2.447993], [0.7, 0.689569, 0.750688, 539.719901, 0.55967], [0.8, 0.643475, 1.044127, 518.446528, -1.404759], [0.9, 0.586458, 1.419504, 497.114459, 2.917787], [0.95, 0.558291, 1.652555, 486.440712, 1.971874], [1.0, 0.535515, 1.92653, 475.768556, 1.072413]]}, \"T0\": {\"name\": \"Im=y2, Re aL->aLL\", \"z0\": [0.3, 5.060611078019979], \"z1\": [-0.1295, 5.060611078019979], \"points\": 3, \"dphi\": 0.48506902625086923, \"max_step\": 0.25750877887676893, \"max_raw_step\": 0.6063103377525536, \"max_hspace\": 0.21475, \"min_hspace\": 0.21475, \"min_lng\": 0.526317455773551, \"max_lng\": 0.5355153993416479, \"min_lndet\": 460.44029916877, \"verified\": 0, \"verify_mismatch\": 0, \"samples\": [[0.0, 0.535515, 1.92653, 475.768556, 1.072413], [0.5, 0.526317, 2.15409, 468.102282, 0.466103], [1.0, 0.52737, 2.411599, 460.440299, -0.098123]]}}, \"boxes\": {\"B0\": {\"rect\": [-0.1295, 0.3, -1.686870359339993, 1.686870359339993], \"winding_g\": 1.3672144390717838e-12, \"winding_g_int\": 0, \"expected_zeros_inside\": 1, \"expected_zeros\": [[0.0, 0.0]], \"candidate_poles_inside\": 0, \"candidate_poles\": [], \"winding_det\": 1, \"zeros_upper_bound\": 1, \"pole_min_dist_to_edge\": 1.6918181260292895, \"expected_zero_min_dist_to_edge\": 0.1295, \"max_step\": 0.22335756613023605, \"max_raw_step\": 1.2228807524222702, \"max_hspace\": 0.5622901197799978, \"min_lng\": -0.41984413777845475, \"min_lndet\": 458.20475508706056, \"points\": 11, \"verify_mismatch\": 0}, \"U0\": {\"rect\": [-0.1295, 0.3, 1.686870359339993, 5.060611078019979], \"winding_g\": 0.0, \"winding_g_int\": 0, \"expected_zeros_inside\": 0, \"expected_zeros\": [], \"candidate_poles_inside\": 0, \"candidate_poles\": [], \"winding_det\": 0, \"zeros_upper_bound\": 0, \"pole_min_dist_to_edge\": 0.1292940924459886, \"expected_zero_min_dist_to_edge\": 1.686870359339993, \"max_step\": 0.3808727523967548, \"max_raw_step\": 2.30799376679947, \"max_hspace\": 0.5622901197799979, \"min_lng\": -1.4109210437700312, \"min_lndet\": 460.44029916877, \"points\": 28, \"verify_mismatch\": 0}, \"B1a\": {\"rect\": [0.3, 1.2213662036978397, -1.686870359339993, 1.686870359339993], \"winding_g\": 5.750555950474713e-11, \"winding_g_int\": 0, \"expected_zeros_inside\": 1, \"expected_zeros\": [[0.871366, 0.0]], \"candidate_poles_inside\": 0, \"candidate_poles\": [], \"winding_det\": 1, \"zeros_upper_bound\": 1, \"pole_min_dist_to_edge\": 1.6868703593399854, \"expected_zero_min_dist_to_edge\": 0.3, \"max_step\": 0.16702843966059788, \"max_raw_step\": 1.863462740453805, \"max_hspace\": 0.5622901197799978, \"min_lng\": -0.3680352891790335, \"min_lndet\": 473.62189327583593, \"points\": 11, \"verify_mismatch\": 0}, \"B1b\": {\"rect\": [1.2213662036978397, 2.6567386101471953, -1.686870359339993, 1.686870359339993], \"winding_g\": -3.155110244011809e-13, \"winding_g_int\": 0, \"expected_zeros_inside\": 1, \"expected_zeros\": [[2.056739, 0.0]], \"candidate_poles_inside\": 0, \"candidate_poles\": [], \"winding_det\": 1, \"zeros_upper_bound\": 1, \"pole_min_dist_to_edge\": 1.6868703593399916, \"expected_zero_min_dist_to_edge\": 0.3500000000000001, \"max_step\": 0.06819721064320561, \"max_raw_step\": 1.863462740453805, \"max_hspace\": 0.5622901197799978, \"min_lng\": -0.20067876652296945, \"min_lndet\": 506.517925835362, \"points\": 12, \"verify_mismatch\": 0}, \"B1c\": {\"rect\": [2.6567386101471953, 6.2765, -1.686870359339993, 1.686870359339993], \"winding_g\": -4.627495024550653e-12, \"winding_g_int\": 0, \"expected_zeros_inside\": 0, \"expected_zeros\": [], \"candidate_poles_inside\": 0, \"candidate_poles\": [], \"winding_det\": 0, \"zeros_upper_bound\": 0, \"pole_min_dist_to_edge\": 1.6868703593399734, \"expected_zero_min_dist_to_edge\": 0.6000000000000001, \"max_step\": 0.0499668348249358, \"max_raw_step\": 1.7845076429167577, \"max_hspace\": 0.5622901197799978, \"min_lng\": -0.0397878340297666, \"min_lndet\": 558.6813161390909, \"points\": 16, \"verify_mismatch\": 0}, \"B1\": {\"rect\": [0.3, 6.2765, -1.686870359339993, 1.686870359339993], \"winding_g\": 5.2562553455795295e-11, \"winding_g_int\": 0, \"expected_zeros_inside\": 2, \"expected_zeros\": [[0.871366, 0.0], [2.056739, 0.0]], \"candidate_poles_inside\": 0, \"candidate_poles\": [], \"winding_det\": 2, \"zeros_upper_bound\": 2, \"pole_min_dist_to_edge\": 1.6868703593399734, \"expected_zero_min_dist_to_edge\": 0.3, \"max_step\": 0.16702843966059788, \"max_raw_step\": 1.2228807524222702, \"max_hspace\": 0.5622901197799978, \"min_lng\": -0.3680352891790335, \"min_lndet\": 473.62189327583593, \"points\": 23, \"verify_mismatch\": 0}, \"U\": {\"rect\": [0.3, 6.2765, 1.686870359339993, 5.060611078019979], \"winding_g\": -3.416113629071997e-11, \"winding_g_int\": 0, \"expected_zeros_inside\": 0, \"expected_zeros\": [], \"candidate_poles_inside\": 7, \"candidate_poles\": [[5.840769, 3.373741], [4.969403, 3.373741], [4.098037, 3.373741], [3.226671, 3.373741], [2.355305, 3.373741], [1.483938, 3.373741], [0.612572, 3.373741]], \"winding_det\": -7, \"zeros_upper_bound\": 0, \"pole_min_dist_to_edge\": 0.31257211125184287, \"expected_zero_min_dist_to_edge\": 1.686870359339993, \"max_step\": 0.37897125698038536, \"max_raw_step\": 2.18108776114898, \"max_hspace\": 0.5976500000000006, \"min_lng\": -0.8751191589919927, \"min_lndet\": 475.76855626543465, \"points\": 43, \"verify_mismatch\": 0}, \"full\": {\"rect\": [0.3, 6.2765, -5.060611078019979, 5.060611078019979], \"winding_g\": -1.5759719125644646e-11, \"winding_g_int\": 0, \"expected_zeros_inside\": 2, \"expected_zeros\": [[0.871366, 0.0], [2.056739, 0.0]], \"candidate_poles_inside\": 14, \"candidate_poles\": [[5.840769, -3.373741], [5.840769, 3.373741], [4.969403, -3.373741], [4.969403, 3.373741], [4.098037, -3.373741], [4.098037, 3.373741], [3.226671, -3.373741], [3.226671, 3.373741], [2.355305, -3.373741], [2.355305, 3.373741], [1.483938, -3.373741], [1.483938, 3.373741], [0.612572, -3.373741], [0.612572, 3.373741]], \"winding_det\": -12, \"zeros_upper_bound\": 2, \"pole_min_dist_to_edge\": 0.31257211125184287, \"expected_zero_min_dist_to_edge\": 0.3, \"max_step\": 0.37897125698038536, \"max_raw_step\": 2.18108776114898, \"max_hspace\": 0.5976500000000006, \"min_lng\": -0.8751191589919927, \"min_lndet\": 473.62189327583593, \"points\": 36, \"verify_mismatch\": 0}}, \"time\": \"2026-10-22 13:45:56\"}"
+    ]
+   },
+   "hp/data/modecount_D8.2500_M32.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 6113,
+    "kind": "identical"
+   },
+   "hp/data/modecount_D8.2500_M32_evals.jsonl": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 11827,
+    "kind": "identical"
+   },
+   "hp/data/modecount_state_D8.2500_M32.npz": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 23854,
+    "kind": "identical"
+   },
+   "hp/data/modecount_D30.0688_M48_kf13.log": {
+    "statuses": [
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": false,
+    "same_as_mb": false,
+    "size": 6642,
+    "kind": "identical"
+   },
+   "hp/data/modecount_D30.0688_M48_kf13_evals.jsonl": {
+    "statuses": [
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": false,
+    "same_as_mb": false,
+    "size": 16672,
+    "kind": "identical"
+   },
+   "hp/data/modecount_D61.0264_M32_Im3.5.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 6845,
+    "kind": "identical"
+   },
+   "hp/data/modecount_D61.0264_M32_Re12.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 6426,
+    "kind": "identical"
+   },
+   "hp/data/modecount_D61.0264_M32_evals.jsonl": {
+    "statuses": [
+     "M"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": false,
+    "same_as_mb": false,
+    "size": 49412,
+    "kind": "identical"
+   },
+   "hp/data/modecount_D45.0507_M48.log": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 6414,
+    "n_sh": 864,
+    "n_sh_same": 0,
+    "n_sh_global": 451,
+    "n_sh_either": 451,
+    "kind": "text",
+    "target": "hp/data/modecount_D45.0507_M48.log",
+    "main_has_path": false,
+    "n_added": 41,
+    "n_same_path": 0,
+    "n_elsewhere": 5,
+    "n_missing": 36,
+    "elsewhere_files": [
+     [
+      "hp/data/modecount_D45.0507_M32.log",
+      4
+     ],
+     [
+      "hp/data/modecount_D16.7600_M32.log",
+      1
+     ]
+    ],
+    "missing_sample": [
+     "candidate poles with |Im| < y2, Re in (-1, 9): [(6.7121, -3.3737), (4.9694, -3.3737), (1.4839, -3.3737), (7.5835, -3.3737), (2.3553, -3.3737), (8.4549, -3.3737), (5.8408, -3.3737), (-0.2588, -3.3737), (0.6126, -3.3737), (3.2267, -3.3737), (4.098, -3.3737), (4.098, 3.3737), (3.2267, 3.3737), (0.6126, 3.3737), (-0.2588, 3.3737), (5.8408, 3.3737), (8.4549, 3.3737), (2.3553, 3.3737), (7.5835, 3.3737), (1.4839, 3.3737), (4.9694, 3.3737), (6.7121, 3.3737)]",
+     "box full Re (0.300, 6.277) Im (-5.061, +5.061): winding of g -0.000000 -> 0; expected zeros inside 2, candidate poles inside 14 -> winding of det M -12, zeros of det M <= 2; max phase step 0.379 rad, nearest pole / expected zero to the edge 0.313 / 0.300",
+     "box B0   Re (-0.130, 0.300) Im (-1.687, +1.687): winding of g +0.000000 -> 0; expected zeros inside 1, candidate poles inside 0 -> winding of det M 1, zeros of det M <= 1; max phase step 0.223 rad, nearest pole / expected zero to the edge 1.692 / 0.130",
+     "box U0   Re (-0.130, 0.300) Im (+1.687, +5.061): winding of g +0.000000 -> 0; expected zeros inside 0, candidate poles inside 0 -> winding of det M 0, zeros of det M <= 0; max phase step 0.381 rad, nearest pole / expected zero to the edge 0.129 / 1.687",
+     "box B1   Re (0.300, 6.277) Im (-1.687, +1.687): winding of g +0.000000 -> 0; expected zeros inside 2, candidate poles inside 0 -> winding of det M 2, zeros of det M <= 2; max phase step 0.167 rad, nearest pole / expected zero to the edge 1.687 / 0.300",
+     "box B1a  Re (0.300, 1.221) Im (-1.687, +1.687): winding of g +0.000000 -> 0; expected zeros inside 1, candidate poles inside 0 -> winding of det M 1, zeros of det M <= 1; max phase step 0.167 rad, nearest pole / expected zero to the edge 1.687 / 0.300"
+    ]
+   },
+   "hp/data/modecount_D45.0507_M48_evals.jsonl": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 13769,
+    "n_sh": 1128,
+    "n_sh_same": 0,
+    "n_sh_global": 0,
+    "n_sh_either": 0,
+    "kind": "text",
+    "target": "hp/data/modecount_D45.0507_M48_evals.jsonl",
+    "main_has_path": false,
+    "n_added": 81,
+    "n_same_path": 0,
+    "n_elsewhere": 0,
+    "n_missing": 81,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "{\"re\": 1.2213662036978397, \"im\": 1.1245802395599953, \"lnabs\": 508.8847579084326, \"arg\": -0.009254001589354743, \"pmin\": 9.074590271995047e-10, \"pmax\": 28668.318351553335, \"sec\": 65.36}",
+     "{\"re\": 1.2213662036978397, \"im\": 0.5622901197799977, \"lnabs\": 507.51982776624925, \"arg\": -1.2781299130973878, \"pmin\": 9.153846674766369e-10, \"pmax\": 28668.145942484523, \"sec\": 63.28}",
+     "{\"re\": 0.7606831018489199, \"im\": 1.686870359339993, \"lnabs\": 493.76150703685715, \"arg\": 2.2798090160143403, \"pmin\": 3.5948144311201093e-10, \"pmax\": 28687.269264147668, \"sec\": 50.98}",
+     "{\"re\": 2.1782811413307432, \"im\": 1.686870359339993, \"lnabs\": 544.3036575227759, \"arg\": -1.0586295071778054, \"pmin\": 6.0046743464174785e-09, \"pmax\": 28629.592433636546, \"sec\": 50.02}",
+     "{\"re\": 0.30000000000000004, \"im\": 1.686870359339993, \"lnabs\": 477.3025210036236, \"arg\": -3.015396162590555, \"pmin\": 1.4515149305298956e-10, \"pmax\": 28705.86827841458, \"sec\": 49.57}",
+     "{\"re\": 0.5988249999999997, \"im\": 5.060611078019979, \"lnabs\": 486.4407122804317, \"arg\": 1.9718737547886676, \"pmin\": 2.1809401634369208e-10, \"pmax\": 28697.885577680176, \"sec\": 50.97}"
+    ]
+   },
+   "hp/data/modecount_state_D45.0507_M48_kf13.npz": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 19670,
+    "kind": "binary_differs",
+    "main_has_path": false
+   }
+  }
+ }
+}

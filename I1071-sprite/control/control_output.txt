@@ -1,0 +1,40 @@
+# control: ~/out1071/ctl_repo (a clone sharing the object store; refs local to it), origin/main = 5f6039a59e45cf4e5abd1f3229e4e2f050add234
+## git cherry origin/main ctl/1071-control
++ 6751359ef427c7403e9c139b991489721ebdf7e2 CTL_1071_NEW.md: a planted finding absent from main (control, #1071)
++ bf51e61427305e88bcb48168ec015895894529dc hp: tabulate the freezing cut's size at D 68, 70.1 and 73 (control: cherry-picked from main with 
+## git cherry origin/main ctl/1071-mut10
++ 87ed5d117cb0fe551e3cb27a23744f78be33cd0f hp: tabulate the freezing cut's size (control: every 10th token replaced)
+## git cherry origin/main ctl/1071-mut4
++ fdc8a4a282ff51bb6bd98ebef566e68e42d8e462 hp: tabulate the freezing cut's size (control: every 4th token replaced)
+## git cherry origin/main ctl/1071-plain
+- 8eec9af77fbec94bc827149fb6a03ccf7a753227 hp: tabulate the freezing cut's size at D 68, 70.1 and 73
+
+## classifier (collect2.py + classify.py), per commit and file
+== ctl/1071-control: 2 commit(s) whose patch is not in main (git cherry '+'), merge base 15921653, main is 6 commits ahead of it
+   commit 6751359e CTL_1071_NEW.md: a planted finding absent from main (control, #1071)
+      notes/CTL_1071_NEW.md              -> MISSING  coverage=0.00  new 7-word shingles=169  in main (same file)=0
+   commit bf51e614 hp: tabulate the freezing cut's size at D 68, 70.1 and 73 (control: cherry-picked from mai
+      hp/data/freezing_cut.csv           -> IN       coverage=1.00  new 7-word shingles=-  in main (same file)=-
+      hp/freezing_cut.py                 -> IN       coverage=0.97  new 7-word shingles=1098  in main (same file)=1068
+== ctl/1071-mut10: 1 commit(s) whose patch is not in main (git cherry '+'), merge base 15921653, main is 6 commits ahead of it
+   commit 87ed5d11 hp: tabulate the freezing cut's size (control: every 10th token replaced)
+      hp/data/freezing_cut.csv           -> IN       coverage=1.00  new 7-word shingles=-  in main (same file)=-
+      hp/freezing_cut.py                 -> MISSING  coverage=0.30  new 7-word shingles=1096  in main (same file)=330
+== ctl/1071-mut4: 1 commit(s) whose patch is not in main (git cherry '+'), merge base 15921653, main is 6 commits ahead of it
+   commit fdc8a4a2 hp: tabulate the freezing cut's size (control: every 4th token replaced)
+      hp/data/freezing_cut.csv           -> IN       coverage=1.00  new 7-word shingles=-  in main (same file)=-
+      hp/freezing_cut.py                 -> MISSING  coverage=0.00  new 7-word shingles=1096  in main (same file)=0
+== ctl/1071-plain: 0 commit(s) whose patch is not in main (git cherry '+'), merge base 15921653, main is 6 commits ahead of it
+
+## branch-level suggestion
+ctl/1071-control                               PART     lacking= 0.13
+      MISSING  cov=0.00 sh=169 same=0 lines=9/9  notes/CTL_1071_NEW.md
+      IN       cov=1.00 sh=- same=- lines=-/-  hp/data/freezing_cut.csv
+      IN       cov=0.97 sh=1098 same=1068 lines=115/3  hp/freezing_cut.py
+ctl/1071-mut10                                 MISSING  lacking= 0.70
+      IN       cov=1.00 sh=- same=- lines=-/-  hp/data/freezing_cut.csv
+      MISSING  cov=0.30 sh=1096 same=330 lines=115/72  hp/freezing_cut.py
+ctl/1071-mut4                                  MISSING  lacking= 1.00
+      IN       cov=1.00 sh=- same=- lines=-/-  hp/data/freezing_cut.csv
+      MISSING  cov=0.00 sh=1096 same=0 lines=114/104  hp/freezing_cut.py
+ctl/1071-plain                                 IN       lacking= 0.00

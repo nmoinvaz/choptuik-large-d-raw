@@ -1,0 +1,264 @@
+{
+ "ctl/1071-control": {
+  "branch": "ctl/1071-control",
+  "mb": "15921653d8504eeda1803b06a8cfdd6a605ddb31",
+  "mb_behind": 6,
+  "ahead": 2,
+  "n_plus": 2,
+  "n_minus": 0,
+  "commits": [
+   {
+    "hash": "6751359ef427c7403e9c139b991489721ebdf7e2",
+    "date": "2026-12-04T23:44:29Z",
+    "subject": "CTL_1071_NEW.md: a planted finding absent from main (control, #1071)",
+    "body": "",
+    "files": [
+     [
+      "A",
+      "notes/CTL_1071_NEW.md",
+      null
+     ]
+    ],
+    "issues": [
+     1071
+    ]
+   },
+   {
+    "hash": "bf51e61427305e88bcb48168ec015895894529dc",
+    "date": "2026-12-04T23:44:30Z",
+    "subject": "hp: tabulate the freezing cut's size at D 68, 70.1 and 73 (control: cherry-picked from main with 3 wording edits)",
+    "body": "",
+    "files": [
+     [
+      "A",
+      "hp/data/freezing_cut.csv",
+      null
+     ],
+     [
+      "A",
+      "hp/freezing_cut.py",
+      null
+     ]
+    ],
+    "issues": []
+   }
+  ],
+  "files": {
+   "notes/CTL_1071_NEW.md": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 918,
+    "n_sh": 169,
+    "n_sh_same": 0,
+    "n_sh_global": 0,
+    "n_sh_either": 0,
+    "kind": "text",
+    "target": "notes/CTL_1071_NEW.md",
+    "main_has_path": false,
+    "n_added": 9,
+    "n_same_path": 0,
+    "n_elsewhere": 0,
+    "n_missing": 9,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "This file exists only to test the merge-pass classifier. It states a planted result: the zero-crossing of the planted",
+     "y = -1.4297 and y = 2.0716, and the continued fraction of the larger one begins [2; 13, 1, 1, 6, 2, 9]. The control",
+     "critical point at x = sqrt(2/3). Every number in this paragraph is an invention of the control and appears nowhere",
+     "[1.9, 2.4], and the basin's left edge sits at x = 1.5174 where the first iterate lands on the other side of the",
+     "function g(x) = x^3 - 2 x - 5 near x = 2.0945514815 has a Newton basin of attraction that contains the interval",
+     "quotes these digits so that the classifier sees several long lines of prose that were never committed to main."
+    ]
+   },
+   "hp/data/freezing_cut.csv": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 620,
+    "kind": "identical"
+   },
+   "hp/freezing_cut.py": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 7631,
+    "n_sh": 1098,
+    "n_sh_same": 1068,
+    "n_sh_global": 1068,
+    "n_sh_either": 1068,
+    "kind": "text",
+    "target": "hp/freezing_cut.py",
+    "main_has_path": true,
+    "n_added": 115,
+    "n_same_path": 112,
+    "n_elsewhere": 0,
+    "n_missing": 3,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "RAWDIR is a local clone of the raw-data repository (I1176-dh170/rec_*.jsonl). Without an option it writes data/freezing_cut.csv;",
+     "(kfreeze 13). Releasing them shifts Delta by c(13) = Delta(kfreeze 13) - Delta(no cut), roughly 1e-15, which the rows' err",
+     "between the measured D the cut is interpolated, not computed."
+    ]
+   }
+  }
+ },
+ "ctl/1071-mut10": {
+  "branch": "ctl/1071-mut10",
+  "mb": "15921653d8504eeda1803b06a8cfdd6a605ddb31",
+  "mb_behind": 6,
+  "ahead": 1,
+  "n_plus": 1,
+  "n_minus": 0,
+  "commits": [
+   {
+    "hash": "87ed5d117cb0fe551e3cb27a23744f78be33cd0f",
+    "date": "2026-12-04T23:44:38Z",
+    "subject": "hp: tabulate the freezing cut's size (control: every 10th token replaced)",
+    "body": "",
+    "files": [
+     [
+      "A",
+      "hp/data/freezing_cut.csv",
+      null
+     ],
+     [
+      "A",
+      "hp/freezing_cut.py",
+      null
+     ]
+    ],
+    "issues": []
+   }
+  ],
+  "files": {
+   "hp/data/freezing_cut.csv": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 620,
+    "kind": "identical"
+   },
+   "hp/freezing_cut.py": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 7618,
+    "n_sh": 1096,
+    "n_sh_same": 330,
+    "n_sh_global": 330,
+    "n_sh_either": 330,
+    "kind": "text",
+    "target": "hp/freezing_cut.py",
+    "main_has_path": true,
+    "n_added": 115,
+    "n_same_path": 43,
+    "n_elsewhere": 0,
+    "n_missing": 72,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "RAWDIR is QX120 clone of the raw-data repository (I1176-dh170/rec_*.jsonl). Without an option QX130 writes data/freezing_cut.csv;",
+     "sys.exit(f\"{os.path.join(raw, FOLDER, f'rec_{tag}.jsonl')}: not QX480 measurement (missing, or no convergence to |F| 1e-50)\")",
+     "\"\"\"The freezing cut's size by D, hp/data/freezing_cut.csv, QX10 its interpolation for the rows of data/delta_all.csv (#1176).",
+     "The no-cut value is the polish chained from the QX180 21 polish, which at D 73 is itself chained QX190 the kf 17 polish (a",
+     "Columns: D; c13, QX220 c17, c21, the exact differences Delta(kfreeze K) - Delta(no QX230 to 8 digits (an estimate of the",
+     "(the kernel gap 2.4e-23, the pins' QX70 dd-qd spreads) does not contain. c(K) is measured at QX80 D where the same state"
+    ]
+   }
+  }
+ },
+ "ctl/1071-mut4": {
+  "branch": "ctl/1071-mut4",
+  "mb": "15921653d8504eeda1803b06a8cfdd6a605ddb31",
+  "mb_behind": 6,
+  "ahead": 1,
+  "n_plus": 1,
+  "n_minus": 0,
+  "commits": [
+   {
+    "hash": "fdc8a4a282ff51bb6bd98ebef566e68e42d8e462",
+    "date": "2026-12-04T23:44:39Z",
+    "subject": "hp: tabulate the freezing cut's size (control: every 4th token replaced)",
+    "body": "",
+    "files": [
+     [
+      "A",
+      "hp/data/freezing_cut.csv",
+      null
+     ],
+     [
+      "A",
+      "hp/freezing_cut.py",
+      null
+     ]
+    ],
+    "issues": []
+   }
+  ],
+  "files": {
+   "hp/data/freezing_cut.csv": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": true,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 620,
+    "kind": "identical"
+   },
+   "hp/freezing_cut.py": {
+    "statuses": [
+     "A"
+    ],
+    "same_blob_as_main": false,
+    "new_over_mb": true,
+    "same_as_mb": false,
+    "size": 7538,
+    "n_sh": 1096,
+    "n_sh_same": 0,
+    "n_sh_global": 0,
+    "n_sh_either": 0,
+    "kind": "text",
+    "target": "hp/freezing_cut.py",
+    "main_has_path": true,
+    "n_added": 114,
+    "n_same_path": 10,
+    "n_elsewhere": 0,
+    "n_missing": 104,
+    "elsewhere_files": [],
+    "missing_sample": [
+     "Columns: D; c13, QX220 c17, c21, the QX224 differences Delta(kfreeze K) QX228 Delta(no cut) to QX232 digits (an estimate QX236 the",
+     "at(D) is QX268 piecewise-linear interpolation of QX272 through the measured QX276 continued with the QX280 segments' slopes over",
+     "The QX20 and pinned rows QX24 D 67.7 to QX28 are solutions of QX32 full system with QX36 p1 harmonics above QX40 pinned to zero",
+     "\"\"\"err QX776 err_kind with the QX780 in: the row's QX784 plus c13(D), labeled; QX788 string, kind) as QX792 CSV prints them\"\"\"",
+     "ok1 QX920 abs(f(68.0) - 1.0e-15) QX924 1e-30 and abs(f(70.0) QX928 0.8e-15) < 1e-30 QX932 abs(f(73.0) - 0.2e-15) QX936 1e-30",
+     "The QX172 value is the QX176 chained from the QX180 21 polish, which QX184 D 73 is QX188 chained from the QX192 17 polish (a"
+    ]
+   }
+  }
+ },
+ "ctl/1071-plain": {
+  "branch": "ctl/1071-plain",
+  "mb": "15921653d8504eeda1803b06a8cfdd6a605ddb31",
+  "mb_behind": 6,
+  "ahead": 1,
+  "n_plus": 0,
+  "n_minus": 1,
+  "commits": [],
+  "files": {}
+ }
+}
