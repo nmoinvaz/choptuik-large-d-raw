@@ -1,0 +1,25 @@
+real: 48 fits, range 1.643893744961837766 .. 1.6438937506488754607, half-range 2.84e-09; spread by upper end: D <= 65.0: 5.55e-09 (24 fits), D <= 67.767091: 2.29e-09 (24 fits)
+calibration (seed 1): offsets T1 +2.57e-09, T2 +2.57e-09, T3 +1.68e-09, T4 +2.57e-09, T5 +2.63e-09; o = +2.405e-09; largest |offset - o| 7.29e-10
+bar B = 3.0e-09 (the old bar 1.5e-08)
+  T1 seed 1: range -2.11e-10 .. +5.36e-09, centre - o - L +1.68e-10, junk caught False
+  T1 seed 2: range -5.24e-10 .. +5.35e-09, centre - o - L +9.96e-12, junk caught True
+  T1 seed 3: range -1.33e-10 .. +5.34e-09, centre - o - L +1.97e-10, junk caught False
+  T2 seed 1: range -2.11e-10 .. +5.36e-09, centre - o - L +1.69e-10, junk caught False
+  T2 seed 2: range -5.24e-10 .. +5.36e-09, centre - o - L +1.19e-11, junk caught True
+  T2 seed 3: range -1.33e-10 .. +5.34e-09, centre - o - L +1.99e-10, junk caught False
+  T3 seed 1: range -2.32e-10 .. +3.58e-09, centre - o - L -7.29e-10, junk caught False
+  T3 seed 2: range -4.95e-10 .. +3.59e-09, centre - o - L -8.57e-10, junk caught True
+  T3 seed 3: range -1.75e-10 .. +3.59e-09, centre - o - L -6.96e-10, junk caught False
+  T4 seed 1: range -2.11e-10 .. +5.36e-09, centre - o - L +1.68e-10, junk caught False
+  T4 seed 2: range -5.24e-10 .. +5.35e-09, centre - o - L +1.01e-11, junk caught True
+  T4 seed 3: range -1.33e-10 .. +5.34e-09, centre - o - L +1.97e-10, junk caught False
+  T5 seed 1: range -2.05e-10 .. +5.47e-09, centre - o - L +2.25e-10, junk caught False
+  T5 seed 2: range -5.19e-10 .. +5.46e-09, centre - o - L +6.75e-11, junk caught True
+  T5 seed 3: range -1.23e-10 .. +5.45e-09, centre - o - L +2.57e-10, junk caught False
+  T6 seed 1: range -1.86e-10 .. +5.40e-09, centre - o - L +2.03e-10, junk caught False  (info)
+  T6 seed 2: range -5.00e-10 .. +5.40e-09, centre - o - L +4.54e-11, junk caught True  (info)
+  T6 seed 3: range -1.00e-10 .. +5.38e-09, centre - o - L +2.37e-10, junk caught False  (info)
+held-out grading (ten runs): G1 and G2 hold in 10 of 10
+controls: K1 (against L + 2B) fails: True; K2 (B / 10) fails: True; K3 grid checks pass: True, its mutations fire: True; K4 (T6 at 1e-3, seed 2) fails G2: True
+VERDICT: PASS: B = 3.0e-09, correction o = +2.405e-09
+  real centre 1.64389374781, less o: 1.6438937454 +- 3.0e-09

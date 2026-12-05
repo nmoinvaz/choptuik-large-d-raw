@@ -1,0 +1,57 @@
+1192 dd rows, D 10.0 .. 67.767091; 1008 above 30.2
+fit:
+    step 1: largest relative move 9.83e-01
+    step 2: largest relative move 5.80e-01
+    step 3: largest relative move 1.91e-02
+    step 4: largest relative move 1.32e-05
+    step 5: largest relative move 4.75e-08
+    step 6: largest relative move 3.50e-09
+    step 7: largest relative move 6.69e-10
+    step 8: largest relative move 1.42e-09
+    step 9: largest relative move 4.20e-09
+    step 10: largest relative move 3.64e-09
+    step 11: largest relative move 5.83e-10
+    step 12: largest relative move 1.27e-10
+    step 13: largest relative move 1.21e-10
+    step 14: largest relative move 1.35e-09
+    step 15: largest relative move 3.73e-10
+    step 16: largest relative move 2.03e-09
+    step 17: largest relative move 3.73e-09
+    step 18: largest relative move 4.46e-10
+    step 19: largest relative move 1.46e-10
+    step 20: largest relative move 1.82e-09
+    step 21: largest relative move 1.59e-09
+    step 22: largest relative move 3.44e-09
+    step 23: largest relative move 2.28e-09
+    step 24: largest relative move 1.99e-09
+    step 25: largest relative move 3.55e-10
+    step 26: largest relative move 1.54e-09
+    step 27: largest relative move 2.79e-09
+    step 28: largest relative move 9.26e-10
+    step 29: largest relative move 2.13e-09
+    step 30: largest relative move 4.55e-10
+    step 31: largest relative move 5.76e-10
+    step 32: largest relative move 4.61e-09
+    step 33: largest relative move 3.90e-09
+    step 34: largest relative move 3.51e-09
+    step 35: largest relative move 1.16e-09
+    step 36: largest relative move 1.89e-09
+    step 37: largest relative move 1.17e-09
+    step 38: largest relative move 1.98e-09
+    step 39: largest relative move 4.85e-10
+    step 40: largest relative move 4.50e-10
+stored constants: max error D 30.2-67.78 5.84e-08, D 4-30.2 8.06e-09
+refit (40 steps): max error D 30.2-67.78 1.72e-12, D 4-30.2 1.53e-11; rows of D <= 30.2 beyond max(err, 1e-11): 2 (worst 1.53 x)
+A1 True; A2 False; B (14 printed digits: max error 1.73e-12) True
+C planted fit, seeds 1-3: max |refit - truth| 2.03e-16, 2.10e-16, 1.48e-16 -> True
+K2 (outside structure 1e-9): 1.00e-09, 1.00e-09, 1.00e-09; fails C: True
+  held out D 49.022384 (nearest 49.0): formula - computed +1.11e-12
+  held out D 34.993266 (nearest 35.0): formula - computed -8.75e-13
+  held out D 42.04394 (nearest 42.0): formula - computed -1.10e-12
+  held out D 56.01171 (nearest 56.0): formula - computed +4.83e-13
+  held out D 63.003281 (nearest 63.0): formula - computed -7.61e-13
+D held out D 49.022384: |1.11e-12| <= 3 x 1.72e-12: True; K3 (data + 1e-10) fails D: True
+E la.lstsq against 60-digit normal equations: steps differ by 3.96e-17 of the largest -> True; K4 (a4 moved 1e-6): 1.58e-04, fails E: True
+K1 without b2 (11 steps): max error D 30.2-67.78 1.43e-10; fails A1: True
+CRITERIA: A1 True, A2 False, B True, C True, D True, E True; CONTROLS: K1 True, K2 True, K3 True, K4 True
+VERDICT: FAIL
