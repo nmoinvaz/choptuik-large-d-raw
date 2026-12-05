@@ -104,3 +104,23 @@ and the need at n = 328 is about 1040 at check256's 3.18 n). Whether the cost go
 
 `D330.0/` has the layout of `check256/D256.5686101485725/` (guess, jump, rls, rls13, tail, kstar, run.log, job.log, pre.log, guard.log), `record.jsonl` (make_record_dh170.sh, ladder_record.py of d40a9c62)
 and `grade.txt`. Raw output stays in this folder of the raw-data repository; nothing is written elsewhere.
+
+## Change of the verdict (t5, hc after the launch; written 2026-12-05 12:49 UTC, while the solve is in its M 32 release, before any Delta of the final state)
+
+t5's order: at D 330 the fit's E (2.18e-22) is below this recipe's own err_sum (3.64e-22 at D 256.57, 1.5e-21 at D 253.07), so `|direct - C| <= E` alone can fail on the solve's error, not the fit's.
+Grade both. **The verdict is now |Delta_direct - C| <= E + err_sum**, err_sum of this run's record. The bar of the section "The pass bar, fixed now", `|diff| <= E`, is reported as written on a second line and does not set the exit status.
+The prediction `|diff| <= 1e-22` stays as written. B2 (|F| <= 1e-48, k* rc 0, ks gate change <= 1e-64, err_xcheck_M <= err_sum) and stop rule 3 are as before, with B1 now this verdict.
+
+Premise check, my error. The section "The pass bar" said err_sum is expected near 1.7e-25. That figure is from the ladder records of D 300 and D 360 (err_sum 1.67e-25 and 1.72e-25: M 32 finals at kfreeze 31 and 23,
+err_xcheck_M 7.3e-26 and 4.8e-26). This recipe ends at M 48 after a kfree 13 release, and its err_xcheck_M includes the pending at release: at D 256.57 err_sum was 3.642e-22 (err_xcheck_M 2.729e-22,
+err_resid 9.1e-23, err_tail 2.0e-25; check256/D256.5686101485725/record.jsonl). t5's reading is right and my 1.7e-25 is withdrawn.
+Written before the result: err_sum of this run between 1e-22 and 1.5e-21 (this recipe's two values so far), so E + err_sum between 3.2e-22 and 1.7e-21 (1.5 to 8 E).
+The E-only line can therefore fail at a diff my prediction (<= 1e-22) allows only above 2.18e-22; a diff in 2.18e-22 .. E + err_sum reads FAIL on the second line and PASS on the verdict, and I report it so.
+
+`grade_330.py` is changed to this verdict. Controls, run at this time: `--selftest` exits 0 (11 planted cases: C +-0.5 E pass both lines; C +-1.5 E pass the verdict and fail the E-only line at err_sum 3.6e-22;
++-1.05 (E + err_sum), +3 E, series + 2 err, a wrong D, |F| 1e-40 and err_xcheck_M above err_sum fail); with the verdict mutated to `bar = True` the selftest exits 1; with it mutated back to E alone the
+selftest exits 1 (the two +-1.5 E cases read WRONG); a planted record at C + 1.5 E exits 0 and with `--mutate=shiftC` (now C + 3 (E + err_sum), so it fires at any err_sum) exits 1.
+
+Observed before this change was written (not used by it): the jump converged from the guess at 12:48:07 UTC. Guess less jump Delta -1.9769e-8 (`guess_dist.log`), against the written -1.9768e-8 (held; stop 1.98e-7, inside).
+The ks gate chose ks 790, not the 990 or 1090 written under "Predicted times" (a miss; check256 had 810), so the cost per step is likely nearer 1.0 than 1.3 times check256's. The times above stay as written, and I report the
+measured ones against them.
