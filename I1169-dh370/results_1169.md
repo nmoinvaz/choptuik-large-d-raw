@@ -46,3 +46,6 @@ dd helpers they use are unchanged).
 
 The ref reference is regenerated in ref_md690/ref_md690.json (192 hashes, same plan inputs as the old one: the stored states, resample exact). The scaled,
 lu and jets references are not regenerated: they pass.
+
+Later check, 2026-12-05 01:5x UTC: ref of this build against the old T81/ref_main.json at M 48, 64 and 80 (checks/bits_ref_T81_main.log): FAIL, 48 of 72
+differ (the segs hash at all three M, 16 of 24 hashes each). The old file holds the plans of libm's pow.
