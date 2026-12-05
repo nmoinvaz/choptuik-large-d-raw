@@ -90,3 +90,27 @@ max-norm distance between the two h13 states (scale_s, Delta excluded); wall tim
 
 The stored chain state T138-win2/chain/anm_pin3_D150.0000.npz, the chain-started jump of the first test (X_D150.0/jump), the same pipeline at 4 threads (KMAX 23, TRIES 10, STOP_AFTER=rls13).
 No full solve exists at D 150, so S1 cannot be read: the rule there is S3, and S2 against the D 206 chain-started run's own outer steps per harmonic + 1 (not today's). The first outer step's first-order dDelta per stage is reported.
+
+# Third test (t5's order after the second): D 150.0 from the chain-started h13 state, the tail and k* to a full solve (written before the run)
+
+Question: does the chain start at D 150 give a full solve that the walk's grading accepts, with the tail and k* run from the chain-started h13 state of the second test (D150.0_chain_rls13/rls13/release_ls_h13_D150.0000.npz)?
+
+## 10. The run
+
+`ladder_tail_1220.sh 150.0 146 THREADS I1220-win2/D150.0_chain_rls13 48 25` (TRIES is not used: the gate has run). It executes the pinned ladder_point2.sh's tail lines as they are (resample to M 48, h13 re-converge, h15 to h25 released with the qq Jacobian, tol 1e-48, ddelta 1e-25),
+then kstar_stage.sh (k* 15). KMAX 25: the c23 model gives 3.1e-25 at D 150 (2.329e-26 (263/D)^4.584), over the cap 1e-25, as at D 187.5. HP d40a9c62 + ks_gate 3b3bfc60, the tools' blobs checked. The record is made by make_records_win2.sh as for every walk point.
+The grader is grade_below216.py with `--dir=D150.0_chain_rls13` and the grid row of D 150.0 (grid146.csv: C 1.711867026613915345829887429939575611567 from the ladder fit extrapolated below D 216, E 2.265432932749273e-15).
+
+## 11. Pass rule, as the walk grades its points (each can fail)
+
+* **B1** |direct - C| <= E = 2.2654e-15.
+* **B2a** the final octo-double max abs F <= 1e-48; **B2b** the k* stage rc 0; **B2c** the ks gate's last change <= 1e-64 (the kept gate: 2.05e-68 at ks 780); **B2d** err_xcheck_M / err_sum >= 0.5.
+* **B3** err_sum <= 1e-19.
+* **G** the start's Delta distance from its converged jump <= 10 times the measured 1.466e-15 of the first test (X_D150.0/jump, the jump kept in this run): identical by construction, so G is not an independent check here, and it is listed to keep the walk's grading complete.
+PASS when all hold. Controls: the grader's mutations (Delta + 1e-16 fails B1 is the walk's; with E = 2.3e-15 the mutation here is Delta + 1e-14, F x 1e20 fails B2a, G mutation x 1e3 fails G).
+Reported, not in the rule: direct - the #1206 formula (Amendment 7, K 48, issuecomment-7443930522: 1.711867026613914796452512; K 56 - K 48 = -1.0e-18) with the solve's err_sum; the tail's and k*'s wall time against the prediction pushed before the launch;
+the kmax rule's c19, c21, c23, c25; the tail's outer steps per harmonic against D 187.5's and D 196's. No threshold moves after the run.
+
+## 12. What the tail from the chain-started state does not prove
+
+One point at D 150. B1 reads the fit's extrapolation below D 216 (not validated there; the walk's D 206 to 187.5 shares of E were 0.079 to about 0.12). A second path to the same Delta, the formula, is reported but is not a check of this one.
