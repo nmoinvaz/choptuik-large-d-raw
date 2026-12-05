@@ -4,7 +4,7 @@
 # gain and kstar.json, and the M cross-check taken from the tail's own h13 re-converge (its first record's dDelta_full is
 # the M 32 to 48 shift at kfree 13; the second's is the pending at release).
 #
-#     bash hp/i1087/make_records.sh RAWDIR/I1087-mm5 [D ...]      (default D: 263 265.08 267)
+#     HP=... PY=... PYTHONPATH=SITE:HP bash make_record_dh170.sh RAWDIR/I1177-dh170/check256 [D ...]      (default D: 256.5686101485725)
 #
 # HP overrides the code directory (the runs' own: mm5's ~/Source/choptuik-1087/hp at d40a9c62, with PYTHONPATH the fastmul7
 # site). Writes RAWDIR/I1087-mm5/D<D>/record.jsonl (replaced) and prints each record's Delta and err_sum. PYTHONPATH must give an
@@ -31,7 +31,7 @@ EOF
   [ -e "$P/record.jsonl.new" ] && mv "$P/record.jsonl.new" "$P/record.jsonl.new.$(date +%s)"
   $PY $HP/ladder_record.py $FINAL $P/record.jsonl.new $P/tail/release_ls.jsonl --start $P/tail/h13_M48.npz \
     --kstar 15 --gain $GAIN --kstar_json $P/kstar/kstar.json \
-    --xcheck "M|$MSHIFT|the h13 re-converge at M 48 from the M 32 h13 state resampled (Delta kept) moved Delta by this, the M 32 to 48 shift at kfree 13 as measured, its own pending at release $MPEND (I1177-win2/rerun/D$d/tail)" \
+    --xcheck "M|$MSHIFT|the h13 re-converge at M 48 from the M 32 h13 state resampled (Delta kept) moved Delta by this, the M 32 to 48 shift at kfree 13 as measured, its own pending at release $MPEND (I1177-dh170/check256/D$d/tail)" \
     --note "D $d held-out full solve of #1177 on dh170 (the second check of option C, I1177-dh170/check256/criteria.md): ladder_new.sh, the jump, h5-h11 and h13 at M 32, h13 resampled to M 48 and re-converged, then the tail through h$KMAX, and the k* stage (D$d/kstar); seeds: the M 32 states (rls13) of D 255.055, 258.068 (pilot) and 259.0 (win2 rerun)" || exit 1
   mv -f "$P/record.jsonl.new" "$P/record.jsonl"
   $PY -c "
