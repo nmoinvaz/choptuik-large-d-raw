@@ -1,0 +1,5 @@
+The D 3.030 M 320 replan (p5yr, 4922 tilted steps, A 2.5e-3) was stopped at 2026-12-05 19:41:58 UTC by t5's order (#1153), 3.5 min into Newton call 2 (started 19:38:26).
+Reached: state 1 after call 1 (checkpoint p5yr_D3.0300_M320_ckpt.npz): max|F| 9.10e-12, from 1.21e-11 (a cut of 1.33x; lam 0.25, |dz| 1.77e-5, dDelta 3.98e-15), Delta 2.3132677466802880 (p5y's 2.3132677466802840: +4.0e-15), margin 9.185e-05, min(c-x) -7.963e-04, own plan 4922 steps = steps used.
+The pilot's own floor rule needs |F| < 1e-20 as well as a cut below 10x, so it did not fire. The stop is t5's: a step that cut max|F| by less than 10x.
+Bar 1 (converged, floor or tol) is not reached on the 4922-step plan. No threshold was changed.
+The D 3.030 M 320 point is the p5y state (converged on its 2103-step plan, |F| 1.11e-28). Bar 5 FAILS for it: its own plan has 4922 steps against 2103 used; the plan error is 1.2e-11 in max|F| on the 4922-step plan, and Delta moves 4.0e-15 per call there (an estimator).

@@ -370,6 +370,20 @@ steps, margin +9.185e-5. So the floor is not the plan: t5's bar (|F| at least 10
 - Max \|F\| 1.495e-7 is in residual block 6 (segment xi 0.005 to 0.01, the mismatch at node 6), field a, theta index 12, harmonic 32 of 320.
   The valley block 7 has 3.75e-8 (a, theta 44, harmonic 59); blocks 2 to 5 have 1.9e-13 or less. min(c - x) -7.963e-4 is at xi 0.012450
   (theta 26), the margin minimum +9.185e-5 at xi 0.012971 (theta 46).
+- Control at the converged 3.031 state with a 1e-7 perturbation (`diag031c_*`, `jac_diag.py --perturb 1e-7`, 5695 s under load): the
+  f64 step passes its model bar of 1e-2 (actual \|F(z + dz)\| 1.6e-3 of \|F\|, model 7e-12) and the step scaled by 1.5 fails it, as it must.
+  The smallest singular values of the first J, in cos/sin pairs with all the mass in the centre unknowns (p1, c0):
+
+  | pair | 3.031 | 3.030 | ratio |
+  |---|---|---|---|
+  | 0 | 2.78e-8 | 1.39e-9 | 0.050 |
+  | 1 | 4.61e-8 | 6.06e-9 | 0.131 |
+  | 2 | 7.18e-8 | 1.35e-8 | 0.19 |
+  | 3 | 1.07e-7 | 2.73e-8 | 0.255 |
+
+  The same pairs sit in the centre unknowns at 3.031, but the smallest is 20x larger there, so the conditioning falls with D. A straight
+  line through the lowest pair's two values reaches zero near D 3.0299 (two points, not a trend). Norm 19 against sigma_min 1.4e-9 gives
+  cond about 1e10, so the f64 LU cuts \|F\| by about 1e-6 per call.
 - Reading: the cut rule stopped a solve whose third call paid the quadratic remainder of a large step along a near-null direction
   (sigma_min 1.4e-9, centre unknowns p1 and c0), not a floor. A call from the fail state cuts \|F\| by 1e6.
 - Replanning all 20 segments (`blk030p_*`, `jac_diag.py --blocks_only --replan_all`): steps 2103 -> 4929 in the valley and 361 -> 711 in
@@ -380,6 +394,37 @@ steps, margin +9.185e-5. So the floor is not the plan: t5's bar (|F| at least 10
 t5 (hc, 14:44 UTC) approved a new solve from `p5x_D3.0300_M320_fail.npz`: `run_q030c.sh`, unit `i1153p5q-d3030c-m320`, tag `p5y`, A 2.5e-3,
 2103 steps, the same rules (2x cut per call, margin, no larger A, 1e-28), then one replan (tag `p5yr`) and `p5_check.py 3.03`. The gate
 count restarts at this state, so it is a new solve, not a waiver of the cut rule in the second attempt.
+
+### D 3.030, M 320, converged on 2103 steps; the replan stopped (2026-12-05 14:45 to 19:42 UTC)
+
+`run_q030c.sh` (unit `i1153p5q-d3030c-m320`, tag `p5y`, 10 threads, A 2.5e-3, 2103 steps) converged by the floor rule at call 4 (11769 s).
+Every call took lam 1.
+
+| call | max \|F\| after | \|dz\| | t_jac (s) |
+|---|---|---|---|
+| 0 (start, the second attempt's fail state) | 1.495e-7 | | |
+| 1 | 1.563e-13 | 6.68e-7 | 5388 |
+| 2 | 1.032e-19 | 7.76e-10 | 2099 |
+| 3 | 3.168e-28 | 1.78e-19 | 1908 |
+| 4 | 1.111e-28 | 1.07e-23 | 1970 |
+
+Delta 2.3132677466802840158901721211689694477871114269052 (series M 512, k <= 8: 2.313268307356, tail 5.59e-7); margin +9.185e-5, min(c-x)
+-7.963e-4 at the end state. The floor rule fired at call 4 (below 1e-20, cut 2.9x). Its own plan has 4922 steps against the 2103 it was
+solved on.
+
+The replan (tag `p5yr`, 4922 steps, 10 threads, the unit's second stage) started at max \|F\| 1.21e-11 (the 2103-step state on the finer
+plan; margin, min(c-x) and Delta as in p5y). Call 1 took 5807 s (t_jac 5445 s, other agents' jobs on the machine): max \|F\|
+9.10e-12 (a cut of 1.33x), lam 0.25, \|dz\| 1.77e-5, dDelta +3.98e-15, Delta 2.3132677466802880. The full and half steps did not
+lower the 2-norm. t5 (hc, 19:41 UTC) stopped call 2, 3.5 min after it began (`i1153p5q-d3030c-m320-replan-stopped.txt`), since a step
+that cuts max \|F\| by less than 10x is the floor of a run. The pilot's own floor rule needs \|F\| below 1e-20 as well and did not fire.
+
+Result as it stands, with no relabeling and no threshold changed:
+
+- The D 3.030 M 320 point is the p5y state, converged (floor rule) on its 2103-step plan.
+- Bar 5 (own plan <= steps used) FAILS for it: 4922 > 2103. The plan error is 1.2e-11 in max \|F\| on the 4922-step plan.
+- Bar 1 (converged, floor or tol) is not reached on the 4922-step plan: the replan ended at max \|F\| 9.10e-12.
+- Delta moves 4.0e-15 per replan call (an estimator, not an enclosure), far below the point's sigma of about 5e-9 (t5).
+- The replan's state after call 1 is `p5yr_D3.0300_M320_ckpt.npz`; the stop left no `p5yr` json or npz.
 
 ## Files
 
@@ -426,3 +471,4 @@ count restarts at this state, so it is a new solve, not a waiver of the cut rule
 - `run_q030b.sh`, `p5x_D3.0300_M320.*` (checkpoint and fail state of the second 3.030 attempt, cut at call 3), `run_replan030b.sh`, `p5xp_D3.0300_M320.*`: its replan onto 4929 steps with no Newton call (|F| unchanged).
 - `run_jac_diag.sh`, `i1153diag030.{out,rc}`, `i1153diag031c.{out,rc}`, `diag/`: the Jacobian diagnostics at the 3.030 fail state (`diag030_*`), the same on the 3.031 state with a 1e-7 perturbation as the control (`diag031c_*`), and the F-by-block runs (`blk030_*`, `blk030p_*`, the latter with every segment replanned).
 - `run_q030c.sh`, `p5y_D3.0300_M320.*`, `p5yr_D3.0300_M320.*`, `i1153p5q-d3030c-m320*.{out,rc}`: the third 3.030 solve (from the second attempt's fail state) and its replan.
+- `i1153p5q-d3030c-m320-replan-stopped.txt`: the stop note of the replan (t5's order, 19:41:58 UTC) with the max |F| and Delta it reached.
