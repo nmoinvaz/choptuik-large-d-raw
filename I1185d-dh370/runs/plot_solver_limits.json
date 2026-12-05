@@ -1,0 +1,364 @@
+{
+ "bar": {
+  "ok": 10.0,
+  "watch": 1.0
+ },
+ "dps": 50,
+ "sites": [
+  {
+   "func": "math.hypot",
+   "where": "data_graphs.py:352",
+   "calls": 5,
+   "audited": 5,
+   "max_err": 1.0917119287503183e-16,
+   "max_err_result": 1.0917119287503183e-16,
+   "max_cond": 1.0,
+   "shapes": [],
+   "tol": null,
+   "err_last": 1.0917119287503183e-16,
+   "cond_last": 1.0,
+   "by_via": {
+    "main>callout": {
+     "audited": 5,
+     "max_err": 1.0917119287503183e-16,
+     "max_err_result": 1.0917119287503183e-16,
+     "max_cond": 1.0
+    }
+   },
+   "rows": [
+    {
+     "func": "math.hypot",
+     "where": "data_graphs.py:352",
+     "via": "main>callout",
+     "shape": [],
+     "cond": 1.0,
+     "err": 6.608252667471235e-17,
+     "err_result": 6.608252667471235e-17
+    },
+    {
+     "func": "math.hypot",
+     "where": "data_graphs.py:352",
+     "via": "main>callout",
+     "shape": [],
+     "cond": 1.0,
+     "err": 1.6938851475889718e-19,
+     "err_result": 1.6938851475889718e-19
+    },
+    {
+     "func": "math.hypot",
+     "where": "data_graphs.py:352",
+     "via": "main>callout",
+     "shape": [],
+     "cond": 1.0,
+     "err": 3.84106835936427e-17,
+     "err_result": 3.84106835936427e-17
+    },
+    {
+     "func": "math.hypot",
+     "where": "data_graphs.py:352",
+     "via": "main>callout",
+     "shape": [],
+     "cond": 1.0,
+     "err": 7.693432214205588e-18,
+     "err_result": 7.693432214205588e-18
+    },
+    {
+     "func": "math.hypot",
+     "where": "data_graphs.py:352",
+     "via": "main>callout",
+     "shape": [],
+     "cond": 1.0,
+     "err": 1.0917119287503183e-16,
+     "err_result": 1.0917119287503183e-16
+    }
+   ],
+   "err_median": 3.84106835936427e-17,
+   "err_p90": 1.0917119287503183e-16
+  },
+  {
+   "func": "math.atan2",
+   "where": "data_graphs.py:198",
+   "calls": 2,
+   "audited": 1,
+   "max_err": 3.8981718325193755e-17,
+   "max_err_result": 3.8981718325193755e-17,
+   "max_cond": 1.0,
+   "shapes": [],
+   "tol": null,
+   "err_last": 3.8981718325193755e-17,
+   "cond_last": 1.0,
+   "by_via": {
+    "main>better_hint>better_arrow": {
+     "audited": 1,
+     "max_err": 3.8981718325193755e-17,
+     "max_err_result": 3.8981718325193755e-17,
+     "max_cond": 1.0
+    }
+   },
+   "rows": [
+    {
+     "func": "math.atan2",
+     "where": "data_graphs.py:198",
+     "via": "main>better_hint>better_arrow",
+     "shape": [],
+     "cond": 1.0,
+     "err": 3.8981718325193755e-17,
+     "err_result": 3.8981718325193755e-17
+    }
+   ],
+   "err_median": 3.8981718325193755e-17,
+   "err_p90": 3.8981718325193755e-17
+  },
+  {
+   "func": "math.log10",
+   "where": "data_graphs.py:361",
+   "calls": 2,
+   "audited": 2,
+   "max_err": 2.4749206380066834e-17,
+   "max_err_result": 2.4749206380066834e-17,
+   "max_cond": 0.2282049114186687,
+   "shapes": [],
+   "tol": null,
+   "err_last": 2.4749206380066834e-17,
+   "cond_last": 0.2282049114186687,
+   "by_via": {
+    "main>axes>ticks>nice_ticks>nice_step": {
+     "audited": 2,
+     "max_err": 2.4749206380066834e-17,
+     "max_err_result": 2.4749206380066834e-17,
+     "max_cond": 0.2282049114186687
+    }
+   },
+   "rows": [
+    {
+     "func": "math.log10",
+     "where": "data_graphs.py:361",
+     "via": "main>axes>ticks>nice_ticks>nice_step",
+     "shape": [],
+     "cond": 0.2282049114186687,
+     "err": 2.4749206380066834e-17,
+     "err_result": 2.4749206380066834e-17
+    },
+    {
+     "func": "math.log10",
+     "where": "data_graphs.py:361",
+     "via": "main>axes>ticks>nice_ticks>nice_step",
+     "shape": [],
+     "cond": 0.2282049114186687,
+     "err": 2.4749206380066834e-17,
+     "err_result": 2.4749206380066834e-17
+    }
+   ],
+   "err_median": 2.4749206380066834e-17,
+   "err_p90": 2.4749206380066834e-17
+  },
+  {
+   "func": "math.log10",
+   "where": "data_graphs.py:302",
+   "calls": 10072,
+   "audited": 39,
+   "max_err": 2.249801758701302e-18,
+   "max_err_result": 2.249801758701302e-18,
+   "max_cond": 0.4342944819032518,
+   "shapes": [],
+   "tol": null,
+   "err_last": 1.2064182537147677e-18,
+   "cond_last": 0.014476482730108394,
+   "by_via": {
+    "main>axes>__call__": {
+     "audited": 20,
+     "max_err": 2.249801758701302e-18,
+     "max_err_result": 2.249801758701302e-18,
+     "max_cond": 0.4342944819032518
+    },
+    "main>__call__": {
+     "audited": 19,
+     "max_err": 1.2064182537147677e-18,
+     "max_err_result": 1.2064182537147677e-18,
+     "max_cond": 0.014476482730108394
+    }
+   },
+   "rows": [
+    {
+     "func": "math.log10",
+     "where": "data_graphs.py:302",
+     "via": "main>axes>__call__",
+     "shape": [],
+     "cond": 0.014476482730108394,
+     "err": 1.2064182537147677e-18,
+     "err_result": 1.2064182537147677e-18
+    },
+    {
+     "func": "math.log10",
+     "where": "data_graphs.py:302",
+     "via": "main>axes>__call__",
+     "shape": [],
+     "cond": 0.014476482730108394,
+     "err": 1.2064182537147677e-18,
+     "err_result": 1.2064182537147677e-18
+    },
+    {
+     "func": "math.log10",
+     "where": "data_graphs.py:302",
+     "via": "main>axes>__call__",
+     "shape": [],
+     "cond": 0.4342944819032518,
+     "err": 0.0,
+     "err_result": 0.0
+    },
+    {
+     "func": "math.log10",
+     "where": "data_graphs.py:302",
+     "via": "main>axes>__call__",
+     "shape": [],
+     "cond": 0.014476482730108394,
+     "err": 1.2064182537147677e-18,
+     "err_result": 1.2064182537147677e-18
+    },
+    {
+     "func": "math.log10",
+     "where": "data_graphs.py:302",
+     "via": "main>axes>__call__",
+     "shape": [],
+     "cond": 0.017371779276130074,
+     "err": 6.6872438054633725e-19,
+     "err_result": 6.6872438054633725e-19
+    },
+    {
+     "func": "math.log10",
+     "where": "data_graphs.py:302",
+     "via": "main>axes>__call__",
+     "shape": [],
+     "cond": 0.02895296546021679,
+     "err": 2.249801758701302e-18,
+     "err_result": 2.249801758701302e-18
+    }
+   ],
+   "err_median": 1.2064182537147677e-18,
+   "err_p90": 1.2064182537147677e-18
+  },
+  {
+   "func": "math.log10",
+   "where": "plot_solver_limits.py:149",
+   "calls": 26,
+   "audited": 20,
+   "max_err": 2.249801758701302e-18,
+   "max_err_result": 2.249801758701302e-18,
+   "max_cond": 0.04342944819032518,
+   "shapes": [],
+   "tol": null,
+   "err_last": 1.5822302257731133e-18,
+   "cond_last": 0.04342944819032518,
+   "by_via": {
+    "main>axes": {
+     "audited": 20,
+     "max_err": 2.249801758701302e-18,
+     "max_err_result": 2.249801758701302e-18,
+     "max_cond": 0.04342944819032518
+    }
+   },
+   "rows": [
+    {
+     "func": "math.log10",
+     "where": "plot_solver_limits.py:149",
+     "via": "main>axes",
+     "shape": [],
+     "cond": 0.014476482730108394,
+     "err": 1.2064182537147677e-18,
+     "err_result": 1.2064182537147677e-18
+    },
+    {
+     "func": "math.log10",
+     "where": "plot_solver_limits.py:149",
+     "via": "main>axes",
+     "shape": [],
+     "cond": 0.014476482730108394,
+     "err": 1.2064182537147677e-18,
+     "err_result": 1.2064182537147677e-18
+    },
+    {
+     "func": "math.log10",
+     "where": "plot_solver_limits.py:149",
+     "via": "main>axes",
+     "shape": [],
+     "cond": 0.014476482730108394,
+     "err": 1.2064182537147677e-18,
+     "err_result": 1.2064182537147677e-18
+    },
+    {
+     "func": "math.log10",
+     "where": "plot_solver_limits.py:149",
+     "via": "main>axes",
+     "shape": [],
+     "cond": 0.014476482730108394,
+     "err": 1.2064182537147677e-18,
+     "err_result": 1.2064182537147677e-18
+    },
+    {
+     "func": "math.log10",
+     "where": "plot_solver_limits.py:149",
+     "via": "main>axes",
+     "shape": [],
+     "cond": 0.017371779276130074,
+     "err": 6.6872438054633725e-19,
+     "err_result": 6.6872438054633725e-19
+    },
+    {
+     "func": "math.log10",
+     "where": "plot_solver_limits.py:149",
+     "via": "main>axes",
+     "shape": [],
+     "cond": 0.02895296546021679,
+     "err": 2.249801758701302e-18,
+     "err_result": 2.249801758701302e-18
+    }
+   ],
+   "err_median": 1.2064182537147677e-18,
+   "err_p90": 2.249801758701302e-18
+  },
+  {
+   "func": "math.hypot",
+   "where": "data_graphs.py:192",
+   "calls": 2,
+   "audited": 2,
+   "max_err": 0.0,
+   "max_err_result": 0.0,
+   "max_cond": 1.0,
+   "shapes": [],
+   "tol": null,
+   "err_last": 0.0,
+   "cond_last": 1.0,
+   "by_via": {
+    "main>better_hint>better_arrow": {
+     "audited": 2,
+     "max_err": 0.0,
+     "max_err_result": 0.0,
+     "max_cond": 1.0
+    }
+   },
+   "rows": [
+    {
+     "func": "math.hypot",
+     "where": "data_graphs.py:192",
+     "via": "main>better_hint>better_arrow",
+     "shape": [],
+     "cond": 1.0,
+     "err": 0.0,
+     "err_result": 0.0
+    },
+    {
+     "func": "math.hypot",
+     "where": "data_graphs.py:192",
+     "via": "main>better_hint>better_arrow",
+     "shape": [],
+     "cond": 1.0,
+     "err": 0.0,
+     "err_result": 0.0
+    }
+   ],
+   "err_median": 0.0,
+   "err_p90": 0.0
+  }
+ ],
+ "skipped": []
+}

@@ -1,0 +1,804 @@
+{
+ "bar": {
+  "ok": 10.0,
+  "watch": 1.0
+ },
+ "dps": 50,
+ "sites": [
+  {
+   "func": "np.polyfit",
+   "where": "finiteD_ratios.py:95",
+   "calls": 66,
+   "audited": 8,
+   "max_err": 1.1010933361886598e-12,
+   "max_err_result": 1.1010933361886598e-12,
+   "max_cond": 1388427.9088081252,
+   "shapes": [
+    [
+     12
+    ]
+   ],
+   "tol": null,
+   "err_last": 7.159865515252657e-16,
+   "cond_last": 111.70126072369835,
+   "by_via": {
+    "ext": {
+     "audited": 8,
+     "max_err": 1.1010933361886598e-12,
+     "max_err_result": 1.1010933361886598e-12,
+     "max_cond": 1388427.9088081252
+    }
+   },
+   "rows": [
+    {
+     "func": "np.polyfit",
+     "where": "finiteD_ratios.py:95",
+     "via": "ext",
+     "shape": [
+      12,
+      2
+     ],
+     "cond": 104.53329772295952,
+     "err": 5.044492432532584e-16,
+     "err_result": 5.044492432532584e-16,
+     "err_fitted": 4.4045296797984313e-16,
+     "err_first": 5.044492432532584e-16,
+     "err_last": 3.595564515393529e-16
+    },
+    {
+     "func": "np.polyfit",
+     "where": "finiteD_ratios.py:95",
+     "via": "ext",
+     "shape": [
+      12,
+      3
+     ],
+     "cond": 12157.581929177299,
+     "err": 1.7183423570452359e-15,
+     "err_result": 1.7183423570452359e-15,
+     "err_fitted": 5.920623969230033e-16,
+     "err_first": 1.7183423570452359e-15,
+     "err_last": 7.546030184406649e-16
+    },
+    {
+     "func": "np.polyfit",
+     "where": "finiteD_ratios.py:95",
+     "via": "ext",
+     "shape": [
+      12,
+      4
+     ],
+     "cond": 1388427.9088081252,
+     "err": 1.1010933361886598e-12,
+     "err_result": 1.1010933361886598e-12,
+     "err_fitted": 3.877846326551648e-16,
+     "err_first": 1.1010933361886598e-12,
+     "err_last": 2.7785530489565437e-15
+    },
+    {
+     "func": "np.polyfit",
+     "where": "finiteD_ratios.py:95",
+     "via": "ext",
+     "shape": [
+      12,
+      2
+     ],
+     "cond": 111.70126072369835,
+     "err": 4.710588295457342e-16,
+     "err_result": 4.710588295457342e-16,
+     "err_fitted": 2.675060498633026e-16,
+     "err_first": 4.710588295457342e-16,
+     "err_last": 0.0
+    },
+    {
+     "func": "np.polyfit",
+     "where": "finiteD_ratios.py:95",
+     "via": "ext",
+     "shape": [
+      12,
+      3
+     ],
+     "cond": 12157.581929177299,
+     "err": 4.013918382096636e-15,
+     "err_result": 4.013918382096636e-15,
+     "err_fitted": 1.5474346439783444e-15,
+     "err_first": 4.013918382096636e-15,
+     "err_last": 2.0971478256334808e-16
+    }
+   ],
+   "err_median": 1.7183423570452359e-15,
+   "err_p90": 1.1010933361886598e-12
+  },
+  {
+   "func": "np.fft.rfft",
+   "where": "largeD_profiles.py:48",
+   "calls": 16,
+   "audited": 6,
+   "max_err": 8.873053374292725e-16,
+   "max_err_result": 0.00033751097384144483,
+   "max_cond": 1.0,
+   "shapes": [
+    [
+     96
+    ],
+    [
+     64
+    ]
+   ],
+   "tol": null,
+   "err_last": 7.6774249529541e-16,
+   "cond_last": 1.0,
+   "by_via": {
+    "harmonics": {
+     "audited": 6,
+     "max_err": 8.873053374292725e-16,
+     "max_err_result": 0.00033751097384144483,
+     "max_cond": 1.0
+    }
+   },
+   "rows": [
+    {
+     "func": "np.fft.rfft",
+     "where": "largeD_profiles.py:48",
+     "via": "harmonics",
+     "shape": [
+      96
+     ],
+     "cond": 1.0,
+     "err": 4.897721999029343e-16,
+     "err_result": 1.0901913887304965e-05,
+     "N": 96
+    },
+    {
+     "func": "np.fft.rfft",
+     "where": "largeD_profiles.py:48",
+     "via": "harmonics",
+     "shape": [
+      96
+     ],
+     "cond": 1.0,
+     "err": 8.873053374292725e-16,
+     "err_result": 0.00033751097384144483,
+     "N": 96
+    },
+    {
+     "func": "np.fft.rfft",
+     "where": "largeD_profiles.py:48",
+     "via": "harmonics",
+     "shape": [
+      64
+     ],
+     "cond": 1.0,
+     "err": 3.5314043484903207e-16,
+     "err_result": 3.761138575577267e-08,
+     "N": 64
+    },
+    {
+     "func": "np.fft.rfft",
+     "where": "largeD_profiles.py:48",
+     "via": "harmonics",
+     "shape": [
+      64
+     ],
+     "cond": 1.0,
+     "err": 2.859281509639521e-16,
+     "err_result": 2.7007575001776542e-08,
+     "N": 64
+    },
+    {
+     "func": "np.fft.rfft",
+     "where": "largeD_profiles.py:48",
+     "via": "harmonics",
+     "shape": [
+      64
+     ],
+     "cond": 1.0,
+     "err": 6.035061246576335e-16,
+     "err_result": 1.764509763276757e-06,
+     "N": 64
+    }
+   ],
+   "err_median": 6.035061246576335e-16,
+   "err_p90": 8.873053374292725e-16
+  },
+  {
+   "func": "np.sum",
+   "where": "finiteD_ratios.py:48",
+   "calls": 16,
+   "audited": 16,
+   "max_err": 2.4621362034993337e-16,
+   "max_err_result": 2.4621362034993337e-16,
+   "max_cond": 1.0,
+   "shapes": [
+    [
+     8
+    ]
+   ],
+   "tol": null,
+   "err_last": 3.038031531498649e-17,
+   "cond_last": 1.0,
+   "by_via": {
+    "paper_fit": {
+     "audited": 16,
+     "max_err": 2.4621362034993337e-16,
+     "max_err_result": 2.4621362034993337e-16,
+     "max_cond": 1.0
+    }
+   },
+   "rows": [
+    {
+     "func": "np.sum",
+     "where": "finiteD_ratios.py:48",
+     "via": "paper_fit",
+     "shape": [
+      8
+     ],
+     "cond": 1.0,
+     "err": 6.429689060727327e-17,
+     "err_result": 6.429689060727327e-17,
+     "reference": "exact"
+    },
+    {
+     "func": "np.sum",
+     "where": "finiteD_ratios.py:48",
+     "via": "paper_fit",
+     "shape": [
+      8
+     ],
+     "cond": 1.0,
+     "err": 7.802805593614999e-17,
+     "err_result": 7.802805593614999e-17,
+     "reference": "exact"
+    },
+    {
+     "func": "np.sum",
+     "where": "finiteD_ratios.py:48",
+     "via": "paper_fit",
+     "shape": [
+      8
+     ],
+     "cond": 1.0,
+     "err": 9.407656853451385e-17,
+     "err_result": 9.407656853451385e-17,
+     "reference": "exact"
+    },
+    {
+     "func": "np.sum",
+     "where": "finiteD_ratios.py:48",
+     "via": "paper_fit",
+     "shape": [
+      8
+     ],
+     "cond": 1.0,
+     "err": 1.2562513203264317e-16,
+     "err_result": 1.2562513203264317e-16,
+     "reference": "exact"
+    },
+    {
+     "func": "np.sum",
+     "where": "finiteD_ratios.py:48",
+     "via": "paper_fit",
+     "shape": [
+      8
+     ],
+     "cond": 1.0,
+     "err": 2.0661772161175025e-16,
+     "err_result": 2.0661772161175025e-16,
+     "reference": "exact"
+    },
+    {
+     "func": "np.sum",
+     "where": "finiteD_ratios.py:48",
+     "via": "paper_fit",
+     "shape": [
+      8
+     ],
+     "cond": 1.0,
+     "err": 2.4621362034993337e-16,
+     "err_result": 2.4621362034993337e-16,
+     "reference": "exact"
+    }
+   ],
+   "err_median": 5.889291371404096e-17,
+   "err_p90": 2.0661772161175025e-16
+  },
+  {
+   "func": "math.sqrt",
+   "where": "finiteD_ratios.py:52",
+   "calls": 411,
+   "audited": 24,
+   "max_err": 1.0669257468487623e-16,
+   "max_err_result": 1.0669257468487623e-16,
+   "max_cond": 0.5,
+   "shapes": [],
+   "tol": null,
+   "err_last": 5.4659983474021407e-17,
+   "cond_last": 0.5,
+   "by_via": {
+    "paper_fit>res": {
+     "audited": 24,
+     "max_err": 1.0669257468487623e-16,
+     "max_err_result": 1.0669257468487623e-16,
+     "max_cond": 0.5
+    }
+   },
+   "rows": [
+    {
+     "func": "math.sqrt",
+     "where": "finiteD_ratios.py:52",
+     "via": "paper_fit>res",
+     "shape": [],
+     "cond": 0.5,
+     "err": 4.934019884897561e-17,
+     "err_result": 4.934019884897561e-17
+    },
+    {
+     "func": "math.sqrt",
+     "where": "finiteD_ratios.py:52",
+     "via": "paper_fit>res",
+     "shape": [],
+     "cond": 0.5,
+     "err": 9.428014892650775e-17,
+     "err_result": 9.428014892650775e-17
+    },
+    {
+     "func": "math.sqrt",
+     "where": "finiteD_ratios.py:52",
+     "via": "paper_fit>res",
+     "shape": [],
+     "cond": 0.5,
+     "err": 4.934019884897561e-17,
+     "err_result": 4.934019884897561e-17
+    },
+    {
+     "func": "math.sqrt",
+     "where": "finiteD_ratios.py:52",
+     "via": "paper_fit>res",
+     "shape": [],
+     "cond": 0.5,
+     "err": 1.0449789000352914e-16,
+     "err_result": 1.0449789000352914e-16
+    },
+    {
+     "func": "math.sqrt",
+     "where": "finiteD_ratios.py:52",
+     "via": "paper_fit>res",
+     "shape": [],
+     "cond": 0.5,
+     "err": 1.9485699010257953e-17,
+     "err_result": 1.9485699010257953e-17
+    },
+    {
+     "func": "math.sqrt",
+     "where": "finiteD_ratios.py:52",
+     "via": "paper_fit>res",
+     "shape": [],
+     "cond": 0.5,
+     "err": 1.0669257468487623e-16,
+     "err_result": 1.0669257468487623e-16
+    }
+   ],
+   "err_median": 6.358692393227314e-17,
+   "err_p90": 1.0449789000352914e-16
+  },
+  {
+   "func": "np.sqrt",
+   "where": "finiteD_ratios.py:69",
+   "calls": 16,
+   "audited": 16,
+   "max_err": 9.029263164528175e-17,
+   "max_err_result": 9.029263164528175e-17,
+   "max_cond": 0.5,
+   "shapes": [
+    []
+   ],
+   "tol": null,
+   "err_last": 2.511556189095022e-17,
+   "cond_last": 0.5,
+   "by_via": {
+    "": {
+     "audited": 16,
+     "max_err": 9.029263164528175e-17,
+     "max_err_result": 9.029263164528175e-17,
+     "max_cond": 0.5
+    }
+   },
+   "rows": [
+    {
+     "func": "np.sqrt",
+     "where": "finiteD_ratios.py:69",
+     "via": "",
+     "shape": [],
+     "cond": 0.5,
+     "err": 6.033251668893847e-17,
+     "err_result": 6.033251668893847e-17
+    },
+    {
+     "func": "np.sqrt",
+     "where": "finiteD_ratios.py:69",
+     "via": "",
+     "shape": [],
+     "cond": 0.5,
+     "err": 5.793758576800781e-17,
+     "err_result": 5.793758576800781e-17
+    },
+    {
+     "func": "np.sqrt",
+     "where": "finiteD_ratios.py:69",
+     "via": "",
+     "shape": [],
+     "cond": 0.5,
+     "err": 7.855157902268964e-18,
+     "err_result": 7.855157902268964e-18
+    },
+    {
+     "func": "np.sqrt",
+     "where": "finiteD_ratios.py:69",
+     "via": "",
+     "shape": [],
+     "cond": 0.5,
+     "err": 2.515317398578706e-17,
+     "err_result": 2.515317398578706e-17
+    },
+    {
+     "func": "np.sqrt",
+     "where": "finiteD_ratios.py:69",
+     "via": "",
+     "shape": [],
+     "cond": 0.5,
+     "err": 3.841326283445252e-17,
+     "err_result": 3.841326283445252e-17
+    },
+    {
+     "func": "np.sqrt",
+     "where": "finiteD_ratios.py:69",
+     "via": "",
+     "shape": [],
+     "cond": 0.5,
+     "err": 9.029263164528175e-17,
+     "err_result": 9.029263164528175e-17
+    }
+   ],
+   "err_median": 3.89260900109517e-17,
+   "err_p90": 6.356170640730718e-17
+  },
+  {
+   "func": "np.exp",
+   "where": "finiteD_ratios.py:53",
+   "calls": 411,
+   "audited": 24,
+   "max_err": 5.5107156168306635e-17,
+   "max_err_result": 5.5107156168306635e-17,
+   "max_cond": 0.0,
+   "shapes": [
+    [
+     4
+    ]
+   ],
+   "tol": null,
+   "err_last": 3.4779911960823135e-17,
+   "cond_last": NaN,
+   "by_via": {
+    "paper_fit>res": {
+     "audited": 24,
+     "max_err": 5.5107156168306635e-17,
+     "max_err_result": 5.5107156168306635e-17,
+     "max_cond": 0.0
+    }
+   },
+   "rows": [
+    {
+     "func": "np.exp",
+     "where": "finiteD_ratios.py:53",
+     "via": "paper_fit>res",
+     "shape": [
+      4
+     ],
+     "cond": NaN,
+     "err": 5.5107156168306635e-17,
+     "err_result": 5.5107156168306635e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "finiteD_ratios.py:53",
+     "via": "paper_fit>res",
+     "shape": [
+      4
+     ],
+     "cond": NaN,
+     "err": 5.5107156168306635e-17,
+     "err_result": 5.5107156168306635e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "finiteD_ratios.py:53",
+     "via": "paper_fit>res",
+     "shape": [
+      4
+     ],
+     "cond": NaN,
+     "err": 4.269115451178987e-17,
+     "err_result": 4.269115451178987e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "finiteD_ratios.py:53",
+     "via": "paper_fit>res",
+     "shape": [
+      4
+     ],
+     "cond": NaN,
+     "err": 4.956489253866546e-17,
+     "err_result": 4.956489253866546e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "finiteD_ratios.py:53",
+     "via": "paper_fit>res",
+     "shape": [
+      4
+     ],
+     "cond": NaN,
+     "err": 4.956489253866546e-17,
+     "err_result": 4.956489253866546e-17
+    }
+   ],
+   "err_median": 4.862975409552222e-17,
+   "err_p90": 5.5107156168306635e-17
+  },
+  {
+   "func": "np.exp",
+   "where": "finiteD_ratios.py:73",
+   "calls": 128,
+   "audited": 23,
+   "max_err": 3.632164213971011e-30,
+   "max_err_result": 3.632164213971011e-30,
+   "max_cond": 0.0,
+   "shapes": [
+    []
+   ],
+   "tol": null,
+   "err_last": 3.632164213971011e-30,
+   "cond_last": NaN,
+   "by_via": {
+    "": {
+     "audited": 23,
+     "max_err": 3.632164213971011e-30,
+     "max_err_result": 3.632164213971011e-30,
+     "max_cond": 0.0
+    }
+   },
+   "rows": [
+    {
+     "func": "np.exp",
+     "where": "finiteD_ratios.py:73",
+     "via": "",
+     "shape": [],
+     "cond": NaN,
+     "err": 1.8602225649510047e-32,
+     "err_result": 1.8602225649510047e-32
+    },
+    {
+     "func": "np.exp",
+     "where": "finiteD_ratios.py:73",
+     "via": "",
+     "shape": [],
+     "cond": NaN,
+     "err": 5.088331732191223e-32,
+     "err_result": 5.088331732191223e-32
+    },
+    {
+     "func": "np.exp",
+     "where": "finiteD_ratios.py:73",
+     "via": "",
+     "shape": [],
+     "cond": NaN,
+     "err": 9.187879818235761e-32,
+     "err_result": 9.187879818235761e-32
+    },
+    {
+     "func": "np.exp",
+     "where": "finiteD_ratios.py:73",
+     "via": "",
+     "shape": [],
+     "cond": NaN,
+     "err": 1.5402724780986113e-31,
+     "err_result": 1.5402724780986113e-31
+    },
+    {
+     "func": "np.exp",
+     "where": "finiteD_ratios.py:73",
+     "via": "",
+     "shape": [],
+     "cond": NaN,
+     "err": 3.004477443485562e-30,
+     "err_result": 3.004477443485562e-30
+    },
+    {
+     "func": "np.exp",
+     "where": "finiteD_ratios.py:73",
+     "via": "",
+     "shape": [],
+     "cond": NaN,
+     "err": 3.632164213971011e-30,
+     "err_result": 3.632164213971011e-30
+    }
+   ],
+   "err_median": 9.187879818235761e-32,
+   "err_p90": 3.632164213971011e-30
+  },
+  {
+   "func": "scipy.optimize.least_squares",
+   "where": "finiteD_ratios.py:55",
+   "calls": 16,
+   "audited": 16,
+   "max_err": 0.0,
+   "max_err_result": 0.0,
+   "max_cond": 0.0,
+   "shapes": [],
+   "tol": {
+    "func": "scipy.optimize.least_squares",
+    "where": "finiteD_ratios.py:55",
+    "via": "paper_fit",
+    "tolerances": {
+     "xtol": 1e-15,
+     "ftol": 1e-15,
+     "gtol": 1e-15
+    },
+    "defaults": {
+     "xtol": 1e-08,
+     "ftol": 1e-08,
+     "gtol": 1e-08
+    },
+    "tol_rel": 1e-15,
+    "tol_abs": null,
+    "explicit": true
+   },
+   "by_via": {
+    "paper_fit": {
+     "tol_rel": 1e-15,
+     "tol_abs": null,
+     "explicit": true
+    }
+   },
+   "rows": [
+    {
+     "func": "scipy.optimize.least_squares",
+     "where": "finiteD_ratios.py:55",
+     "via": "paper_fit",
+     "tolerances": {
+      "xtol": 1e-15,
+      "ftol": 1e-15,
+      "gtol": 1e-15
+     },
+     "defaults": {
+      "xtol": 1e-08,
+      "ftol": 1e-08,
+      "gtol": 1e-08
+     },
+     "tol_rel": 1e-15,
+     "tol_abs": null,
+     "explicit": true
+    },
+    {
+     "func": "scipy.optimize.least_squares",
+     "where": "finiteD_ratios.py:55",
+     "via": "paper_fit",
+     "tolerances": {
+      "xtol": 1e-15,
+      "ftol": 1e-15,
+      "gtol": 1e-15
+     },
+     "defaults": {
+      "xtol": 1e-08,
+      "ftol": 1e-08,
+      "gtol": 1e-08
+     },
+     "tol_rel": 1e-15,
+     "tol_abs": null,
+     "explicit": true
+    },
+    {
+     "func": "scipy.optimize.least_squares",
+     "where": "finiteD_ratios.py:55",
+     "via": "paper_fit",
+     "tolerances": {
+      "xtol": 1e-15,
+      "ftol": 1e-15,
+      "gtol": 1e-15
+     },
+     "defaults": {
+      "xtol": 1e-08,
+      "ftol": 1e-08,
+      "gtol": 1e-08
+     },
+     "tol_rel": 1e-15,
+     "tol_abs": null,
+     "explicit": true
+    },
+    {
+     "func": "scipy.optimize.least_squares",
+     "where": "finiteD_ratios.py:55",
+     "via": "paper_fit",
+     "tolerances": {
+      "xtol": 1e-15,
+      "ftol": 1e-15,
+      "gtol": 1e-15
+     },
+     "defaults": {
+      "xtol": 1e-08,
+      "ftol": 1e-08,
+      "gtol": 1e-08
+     },
+     "tol_rel": 1e-15,
+     "tol_abs": null,
+     "explicit": true
+    },
+    {
+     "func": "scipy.optimize.least_squares",
+     "where": "finiteD_ratios.py:55",
+     "via": "paper_fit",
+     "tolerances": {
+      "xtol": 1e-15,
+      "ftol": 1e-15,
+      "gtol": 1e-15
+     },
+     "defaults": {
+      "xtol": 1e-08,
+      "ftol": 1e-08,
+      "gtol": 1e-08
+     },
+     "tol_rel": 1e-15,
+     "tol_abs": null,
+     "explicit": true
+    },
+    {
+     "func": "scipy.optimize.least_squares",
+     "where": "finiteD_ratios.py:55",
+     "via": "paper_fit",
+     "tolerances": {
+      "xtol": 1e-15,
+      "ftol": 1e-15,
+      "gtol": 1e-15
+     },
+     "defaults": {
+      "xtol": 1e-08,
+      "ftol": 1e-08,
+      "gtol": 1e-08
+     },
+     "tol_rel": 1e-15,
+     "tol_abs": null,
+     "explicit": true
+    }
+   ]
+  },
+  {
+   "func": "np.polyval",
+   "where": "finiteD_ratios.py:95",
+   "calls": 66,
+   "audited": 0,
+   "max_err": 0.0,
+   "max_err_result": 0.0,
+   "max_cond": 0.0,
+   "shapes": [
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ]
+   ],
+   "tol": null
+  }
+ ],
+ "skipped": [
+  {
+   "func": "np.polyval",
+   "reason": "dtype or ndim",
+   "count": 22
+  }
+ ]
+}
