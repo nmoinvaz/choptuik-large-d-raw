@@ -1,0 +1,40 @@
+ok   every wrapped call returns numpy's own bits (43 outputs)
+ok   planted: a Vandermonde fit 40 x 22 (cond 1e16) shows its float64 error ((3.843273925362564e+16, 0.9699206597635661))
+ok   planted: the same fit's coefficients are wrong at 0.97 but its fitted values are right (err_fitted below 1e-8), and the first and last components' errors are recorded ((5.8408757984231344e-15, 3.2356339829676653e-12, 35.13341321108044))
+ok   planted: np.polyfit of degree 3 is audited once at its own site and its error is small
+ok   a call made inside numpy (polyfit's lstsq) is not counted: one np.linalg.lstsq row
+ok   planted: an FFT of 1e8 cos + 1e-4 cos (n 256) reports its normwise error (about 1e-16) and its componentwise error at the small bin (above 1e-8) ((3.631649772125133e-16, 3.2101642005327464e-05))
+ok   planted: a 16 x 16 fft2 of 1e8 cos + 1e-4 cos is audited (normwise error about 1e-16) ((2.8746734076251608e-31, 0.0))
+ok   scipy.fft.rfft is audited
+ok   np.fft.ifft is audited
+ok   planted: a cancelling Chebyshev sum [1e16, 1, -1e16] at x = 1 (exact 1) reports its float64 error as numpy's own value gives it ((1.0, 2e+16, 0.0))
+ok   np.sin(1e22) is within 1 ulp and its condition number (about 1e22) is recorded ((6.077996950920505e-17, 6.139571270529419e+21))
+ok   np.exp of complex128 is audited (the condition number is not defined there) ([6.908895226729736e-17])
+ok   np.exp and np.power are audited within 1 ulp
+ok   math.sin(1e22) and math.log(1.0000001) are audited
+ok   planted: the inverse of the 12 x 12 Hilbert matrix (cond 1e16) shows its float64 error ((4.040211722258571e+16, 0.05322309982058899))
+ok   planted: the eigenvalues of the 8 x 8 Hilbert matrix: normwise error about 1e-16, relative error of the smallest above 1e-8 ((7.904927019125301e-17, 4.166776221383618e-08, 15257575698.870047))
+ok   planted: svd of the 8 x 8 Hilbert matrix is audited with cond above 1e9 ((15257575698.870047, 3.402363076107981e-10))
+ok   det, slogdet, qr, cholesky and eig are each audited
+ok   planted: a non-normal 8 x 8 (diagonal 1 to 8, 30 above it) has eigenvalue condition numbers above 1e6 (154000141.8474324)
+ok   scipy.linalg.solve, lstsq and lu_factor + lu_solve are audited
+ok   planted: np.dot of [1e16, 1, 1, -1e16] (exact 2): the recorded error against the result is |0.0 - 2| / 2, against sum |x| it is below 1e-15 ((9.999999999999999e-17, 1.0))
+ok   planted: np.sum of [1e16, 1, 1, -1e16] (exact 2): the recorded error against the result is |0.0 - 2| / 2, against sum |x| it is below 1e-15 ((9.999999999999999e-17, 1.0))
+ok   planted: np.matmul of [1e16, 1, 1, -1e16] (exact 2): the recorded error against the result is |0.0 - 2| / 2, against sum |x| it is below 1e-15 ((9.999999999999999e-17, 1.0))
+ok   np.mean and np.cumsum are audited
+ok   planted: np.linalg.norm of [3e200, 4e200] overflows to inf and the audit reports an infinite error; norm of [3, 4, 12] is exact to 1 ulp ([inf, 0.0])
+ok   `@` and `.dot` and `.sum` through the import hook are audited
+ok   scipy.optimize.brentq with xtol 1e-3 is a tolerance row: tol_abs 1e-3, explicit
+ok   scipy.integrate.quad with its defaults is a tolerance row: epsrel and epsabs 1.49e-8, not explicit
+ok   scipy.integrate.solve_ivp with its defaults: rtol 1e-3, atol 1e-6
+ok   well-conditioned: every routine of the list has a row at the planted sites (51 of 51) (missing [])
+ok   well-conditioned: no float64 error above 1e-12 (1e-10 for the eigenvalues of a non-symmetric matrix), so the references agree with numpy and scipy ([])
+ok   well-conditioned: scipy and numpy variants and the complex cases are audited, not skipped (66 rows, skipped {})
+ok   scipy.optimize.curve_fit is a tolerance row with its default xtol 1.49e-8; minimize with tol 1e-6 and odeint with its defaults are rows too
+ok   the calls the audit does not take are counted, with the reason
+ok   planted stages: `fit` and `norm` have audited calls in a full run and `table` has none ({'fit': 1, 'norm': 1, 'table': 0})
+ok   planted stages: every stage with calls in a full run saw them, so the coverage is complete and no stage is named (complete [])
+ok   planted stages: `fit` saw no call although a full run has some: the coverage is partial and names `fit` and not `table` (partial ['fit'])
+ok   a path to this file with `..` in it: the calls of a script are attributed to the script and not to this file (['tiny.py:3', 'tiny.py:4'] rc 0)
+SELFTEST PASS
+exit 0
