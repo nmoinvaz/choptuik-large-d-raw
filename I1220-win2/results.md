@@ -57,3 +57,11 @@ PASS. The first outer step's first-order dDelta per stage (what the release move
 h11 +2.16e-14 / +1.11e-16, h13 +2.03e-14 / +1.13e-16: 50 to 6000 times larger, as the held jump's 2.1e-12 mismatch predicted (their sum, -2.1e-12, is the drop from the held jump to the h13 state).
 Wall: ks gate and h5-h11 15.4 min (today 10.3), h13 7.3 min (today 6.7): 22.7 min against 17.0, 33% more. This run overlapped D 187.5's h13 stage and tail at 4 threads each; today's D 206 ran beside D 100000 only,
 so the contention share of the 33% is not separated.
+
+# D 150.0 the same way (criteria.md section 9; D150.0_chain_rls13, grade.txt there)
+
+Run 18:54:37 to 19:16:59 UTC 5 Dec, 4 threads, beside D 187.5's tail and D 100000. State T138-win2/chain/anm_pin3_D150.0000.npz, jump X_D150.0/jump.
+No full solve at D 150, so S1 is not read. S2 (outer steps <= the D 206 chain-started run's + 1: limits h5 4, h7 4, h9 4, h11 3, h13 5): h5 3, h7 3, h9 2, h11 2, h13 4: pass. S3: both stages rc 0, stopped after rls13: pass.
+The first outer step's first-order dDelta per stage, D 150 / D 206 chain-started: h5 -4.85e-12 / -1.42e-11, h7 +1.44e-11 / +3.47e-11, h9 -9.08e-12 / -2.27e-11, h11 +4.34e-15 / +2.16e-14, h13 +1.20e-14 / +2.03e-14;
+the stages' total dDelta (h5 to h13) is +4.7e-12 at D 150 and -2.1e-12 at D 206. The jump's own "first-order dDelta of the full system at the held solution" (+1.1e-10 at D 206, -7.8e-10 at D 150) overstates the real h5-h13 shift by about 50 and 170 times.
+Wall: ks gate and h5-h11 12.6 min, h13 9.8 min, 22.4 min in all.
