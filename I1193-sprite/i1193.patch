@@ -1,0 +1,56 @@
+diff --git a/solver/factored/fseries_s.py b/solver/factored/fseries_s.py
+index 89e71aff..20cfc617 100644
+--- a/solver/factored/fseries_s.py
++++ b/solver/factored/fseries_s.py
+@@ -60,7 +60,9 @@ class FactoredS(Factored):
+         return np.linalg.solve(A, rhs)
+ 
+     # ------------------------------------------------------------------ centre
+-    def centre(self, p1, c0, om):
++    def centre(self, p1, c0, om, lam=1.0):
++        """lam rescales z = lam zeta: the arrays hold lam^k times the coefficients, so that the terms of a series of radius
++        about lam stay of order one (a radius of 3e-4 overflows float64 at order 80). lam = 1 is the plain recursion."""
+         n, K, M = self.n, self.kc, self.M
+         dt = np.result_type(p1, c0, om)
+         Z = lambda: np.zeros((K + 1, M), dt)  # noqa: E731
+@@ -70,13 +72,13 @@ class FactoredS(Factored):
+         for k in range(1, K + 1):
+             j = np.arange(1, k)[:, None]
+             wts = 2 * (k - j) * c[1:k] + G[1:k] + (n - 1) * c[1:k]
+-            num = 2 * (k - 1) * V[k - 1] + om * (V[k - 1] @ self.Dt) + V[k - 1]
++            num = lam * (2 * (k - 1) * V[k - 1] + om * (V[k - 1] @ self.Dt) + V[k - 1])
+             if k > 1:
+                 num = num - np.einsum("jm,jm->m", wts, U[k - 1:0:-1])
+-            U[k] = num / (c0 * (2 * k + n - 1))
++            U[k] = num / (c0 * (2 * k + n - (0 if self.mutate == "ccoef" else 1)))
+             W[k] = cauchy(U, V, k, 1, k)  # U_0 = 0, so V_k is not needed
+             cW = cauchy(c, W, k, 0, k - 1)
+-            qs[k] = 0.5 * (cauchy(U, U, k, 1, k - 1) + cauchy(V, V, k - 1, 0, k - 1)) - cW
++            qs[k] = 0.5 * (cauchy(U, U, k, 1, k - 1) + lam * cauchy(V, V, k - 1, 0, k - 1)) - cW
+             if self.mutate == "noslave":
+                 qs[k] = 0.0 * qs[k]
+             rhs = qs[k] + cauchy(qs, X, k, 1, k)
+@@ -93,12 +95,13 @@ class FactoredS(Factored):
+             if self.noise and self.noise_where in ("both", "centre"):
+                 U[k] = U[k] * (1 + self.noise * self.rng.standard_normal(M))
+                 V[k] = V[k] * (1 + self.noise * self.rng.standard_normal(M))
+-        zp = self.zK ** np.arange(K + 1)
++        zp = (self.zK / lam) ** np.arange(K + 1)
+         out = {nm: zp @ Xs for nm, Xs in (("U", U), ("V", V), ("c", c), ("beta", beta))}
+         Xs = zp @ X
+         out["alpha"] = 1 / np.sqrt(1 + Xs) - 1
+         out["tail"] = max(np.max(np.abs((Y[-1] * zp[-1]).real)) for Y in (U, V, c, X))
+         out["series"] = (U, V, c, X)
++        out["lam"] = lam
+         return out
+ 
+     # ------------------------------------------------------------------ horizon
+@@ -156,7 +159,7 @@ class FactoredS(Factored):
+             cgz = (c[J] - G[J]) - lam * (c[J - 1] - G[J - 1])
+             r2 = (-2 * np.einsum("jm,jm->m", fk, Ur) - lam * om * DU[k - 1] + om * np.einsum("jm,jm->m", cz, DVr)
+                   + np.einsum("jm,jm->m", cgz, Vr) - np.einsum("jm,jm->m", H[J], Ur))
+-            Qk = (r1 - r2) / (2 * k * (1 - g))
++            Qk = (r1 - r2) / (2 * k * (1.0 if self.mutate == "hcoef" else 1 - g))
+             # q_S at order k: Q_0 Q_k plus the terms without U_k, V_k
+             U2p = self.pair(U, U, k, 1, k - 1)
+             V2p = self.pair(V, V, k, 1, k - 1)

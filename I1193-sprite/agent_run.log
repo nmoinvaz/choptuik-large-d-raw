@@ -1,0 +1,47 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+The two series don't overlap at any D from 4 to 3.04, and B/(D−3) doesn't tend to a limit. I did the desk work on stored states with no solves. The report is `~/out1193/REPORT.md`, the scripts are in `~/out1193/scripts/`, and the patch is `~/out1193/i1193.patch`.
+
+**Brief inconsistency.** The brief's first paragraph says `~/w1185b` and `~/out1185b`, but its task section says `~/out1193`. I used `~/w1193` and `~/out1193` and left `~/out1185b/REPORT.md` (the #1185b report) alone.
+
+**D 3.035 skipped.** There is no D 3.035 state in the raw-data repository: the `p5x`/`p5xr` files return 404. I used the tilted D 3.0425 and 3.0400 states from `I1153-dh610/pilot/` instead. They read like any other stored state, since the tilt only affects marching inside the 0.01 to 0.02 band.
+
+**E1: radii and overlap.**
+- The centre series (in z = x²) converges only for x below 1.45e-2 at D 4, 6.9e-3 at D 3.7, 6.0e-4 at D 3.1 and 2.7e-4 at D 3.045.
+- The horizon series converges only above x = 0.61 (D 4), 0.83 (3.7), 0.92 (3.1) and 0.96 (3.05 to 3.04).
+- Margin (centre radius minus horizon lower edge) is −0.60 at D 4 and −0.96 at D 3.04.
+- Cutting the data to 8 to 64 harmonics leaves a gap of at least 0.069.
+- The radii are Domb–Sykes fits. Summing the series at hp's stored nodes brackets each radius.
+- The valley doesn't limit the centre series; its tau strip does (a singularity at imaginary x). The centre radius is 0.12 to 0.018 of the valley position. Radii shrink as M grows, so the stored-M values are upper values.
+
+**E2: scaling of B.**
+- min B/(D−3) is 0.47 at D 4, peaks at 0.51 near D 3.5, then falls to 0.24 at D 3.04, still decreasing. B_h/(D−3) rises from 0.7 to 2.9.
+- Locally min B goes as ε^1.4 and B_h as ε^0.7, with ε = D−3.
+- The sympy check of the hand derivation passes, and all five mutated versions fail. But q_S is not regular: ε·max q_S stays at about 1.3, so q_S grows like 1/ε.
+- The valley sits at x = 0.0145 at D 3.045, matching the value in LOW_D.md §17.
+
+**σ.** Re σ falls from +0.63 (D 4) to −0.25 (D 3.04) and crosses 0 near D 3.28. Im σ_j is −3.0 to −3.8 at j = 1 and never zero, so σ is never an integer and no logarithms appear in the horizon series. The horizon solve's smallest singular value is at least 1.7 at every D.
+
+**Controls.**
+- The planted control passes at D 4 and D 3.7, and all five mutated recursions fail it.
+- The estimators recover known radii (synthetic sequences) and are scale-invariant. The two controls that first failed (the weak `ds_nokcorr` control and an uninformative two-singularity test) were fixed in the script before the final run.
+- My marching of the stored equations reproduces the next stored node to 1e-10 or better.
+
+**What the follow-ups should do.**
+- **#1194:** its blocking condition (overlap at D 3.1 and 3.035) is false. Don't start it as written.
+- **#1195:** its blocking condition (B/(D−3) tends to a limit) is false. Step 1's symbolic check is already done in `derive_beta.py`.
+- **#1196:** its premise is wrong. The centre series stops far short of the valley, at an imaginary-x singularity.
+- **#1197:** blocked by #1194.
+
+**Not done.**
+- The valley position below the closing isn't measured; I quote dh610's own numbers for it.
+- The M → ∞ radii are not computed, only the trend with M.
+- Nothing is pushed, since I have no credentials.
+
+**Discrepancies.**
+- `check_s.py` as documented prints FAIL on the low-D states. The cause is τ truncation and a float64 overflow in the centre series, not a code defect.
+- The issue's premises about the valley and about B ∝ ε are contradicted, as above.
+
+Section 9 of the report lists the rest.
+
+I also saved a memory note, `project-1193-form-s-low-d.md`.
+exit 0

@@ -1,0 +1,20 @@
+d4hm_p1_D4.0000_M128.npz: D 4.0000 M 128  x_c 0.01454  rho_w 0.6236  centre nodes [0.01]  horizon nodes [0.7]
+bars: U,V,c <= 1e-06, X <= 1e-05
+  mutate=none     centre: U,V,c 3.9e-08 X 1.5e-06 [pass]   horizon: U,V,c 7.9e-15 X 4.3e-14 [pass]   -> OK (passes)
+  mutate=ccoef    centre: U,V,c 2.5e-01 X 4.1e-01 [FAIL]   horizon: U,V,c 7.9e-15 X 4.3e-14 [pass]   -> OK (caught)
+  mutate=hcoef    centre: U,V,c 3.9e-08 X 1.5e-06 [pass]   horizon: U,V,c 2.1e-01 X 2.3e-01 [FAIL]   -> OK (caught)
+  mutate=noslave  centre: U,V,c 6.3e-03 X 1.0e+00 [FAIL]   horizon: U,V,c 4.2e-02 X 1.8e-01 [FAIL]   -> OK (caught)
+  mutate=evenD    centre: U,V,c 5.7e-03 X 6.2e-01 [FAIL]   horizon: U,V,c 4.2e-02 X 2.0e-01 [FAIL]   -> OK (caught)
+  mutate=sigma    centre: U,V,c 3.9e-08 X 1.5e-06 [pass]   horizon: U,V,c 1.1e-01 X 3.3e-02 [FAIL]   -> OK (caught)
+PLANTED CONTROL PASS
+exit 0
+highm15_D3.7000_M256.npz: D 3.7000 M 256  x_c 0.00688  rho_w 0.3052  centre nodes [0.0025, 0.005]  horizon nodes [0.9]
+bars: U,V,c <= 1e-11, X <= 1e-09
+  mutate=none     centre: U,V,c 5.9e-13 X 5.9e-11 [pass]   horizon: U,V,c 3.9e-14 X 1.7e-14 [pass]   -> OK (passes)
+  mutate=ccoef    centre: U,V,c 2.7e-01 X 4.8e-01 [FAIL]   horizon: U,V,c 3.9e-14 X 1.7e-14 [pass]   -> OK (caught)
+  mutate=hcoef    centre: U,V,c 5.9e-13 X 5.9e-11 [pass]   horizon: U,V,c 5.7e-02 X 4.9e-02 [FAIL]   -> OK (caught)
+  mutate=noslave  centre: U,V,c 3.4e-03 X 1.0e+00 [FAIL]   horizon: U,V,c 6.2e-03 X 4.8e-02 [FAIL]   -> OK (caught)
+  mutate=evenD    centre: U,V,c 2.7e-03 X 5.2e-01 [FAIL]   horizon: U,V,c 1.5e-02 X 1.5e-01 [FAIL]   -> OK (caught)
+  mutate=sigma    centre: U,V,c 5.9e-13 X 5.9e-11 [pass]   horizon: U,V,c 1.4e-02 X 1.2e-03 [FAIL]   -> OK (caught)
+PLANTED CONTROL PASS
+exit 0

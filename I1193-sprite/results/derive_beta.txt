@@ -1,0 +1,48 @@
+### --mutate=0
+1. (w d - eps - q) X - q = eps [(w d - q - eps) beta + 1] identically          PASS
+   at eps = 0 the claim reads: Eq(omega*Derivative(beta(theta), theta) - beta(theta)*q(theta) + 1, 0)
+2. G = eps c (a^2 - 1) = c (1/beta - eps) identically                          PASS
+   nodes of lowDhm_x0.000157-0.975_D3.0500_M384.npz: max |R0| / terms = 4.35e-05 (hp's tau truncation); |R0 - eps R_beta + w D(1)| / terms = 4.98e-13 (w D(1) alone: 9.6e-12; rounding scale of the products 2.6e-13); |G - c(1/beta - eps)|/|G| = 2.35e-14
+3. numeric: R0 = eps R_beta - w D(1) to 100x the rounding scale of the products, and G = c (1/beta - eps) to 1e-13, on the nodes PASS
+ALL PASS
+exit code 0
+### --mutate=1
+1. (w d - eps - q) X - q = eps [(w d - q - eps) beta + 1] identically          FAIL
+   at eps = 0 the claim reads: Eq(omega*Derivative(beta(theta), theta) - beta(theta)*q(theta) + 1, 0)
+2. G = eps c (a^2 - 1) = c (1/beta - eps) identically                          FAIL
+   nodes of lowDhm_x0.000157-0.975_D3.0500_M384.npz: max |R0| / terms = 4.35e-05 (hp's tau truncation); |R0 - eps R_beta + w D(1)| / terms = 3.50e-02 (w D(1) alone: 9.6e-12; rounding scale of the products 2.6e-13); |G - c(1/beta - eps)|/|G| = 2.35e-14
+3. numeric: R0 = eps R_beta - w D(1) to 100x the rounding scale of the products, and G = c (1/beta - eps) to 1e-13, on the nodes FAIL
+SOME FAIL
+exit code 1
+### --mutate=2
+1. (w d - eps - q) X - q = eps [(w d - q - eps) beta + 1] identically          FAIL
+   at eps = 0 the claim reads: Eq(omega*Derivative(beta(theta), theta) - beta(theta)*q(theta) - 1, 0)
+2. G = eps c (a^2 - 1) = c (1/beta - eps) identically                          FAIL
+   nodes of lowDhm_x0.000157-0.975_D3.0500_M384.npz: max |R0| / terms = 4.35e-05 (hp's tau truncation); |R0 - eps R_beta + w D(1)| / terms = 4.98e-13 (w D(1) alone: 9.6e-12; rounding scale of the products 2.6e-13); |G - c(1/beta - eps)|/|G| = 2.35e-14
+3. numeric: R0 = eps R_beta - w D(1) to 100x the rounding scale of the products, and G = c (1/beta - eps) to 1e-13, on the nodes PASS
+SOME FAIL
+exit code 1
+### --mutate=3
+1. (w d - eps - q) X - q = eps [(w d - q - eps) beta + 1] identically          FAIL
+   at eps = 0 the claim reads: Eq(omega*Derivative(beta(theta), theta) - beta(theta)*q(theta) + 1, 0)
+2. G = eps c (a^2 - 1) = c (1/beta - eps) identically                          PASS
+   nodes of lowDhm_x0.000157-0.975_D3.0500_M384.npz: max |R0| / terms = 4.35e-05 (hp's tau truncation); |R0 - eps R_beta + w D(1)| / terms = 4.98e-13 (w D(1) alone: 9.6e-12; rounding scale of the products 2.6e-13); |G - c(1/beta - eps)|/|G| = 2.35e-14
+3. numeric: R0 = eps R_beta - w D(1) to 100x the rounding scale of the products, and G = c (1/beta - eps) to 1e-13, on the nodes PASS
+SOME FAIL
+exit code 1
+### --mutate=4
+1. (w d - eps - q) X - q = eps [(w d - q - eps) beta + 1] identically          FAIL
+   at eps = 0 the claim reads: Eq(omega*Derivative(beta(theta), theta) - beta(theta)*q(theta) + 1, 0)
+2. G = eps c (a^2 - 1) = c (1/beta - eps) identically                          PASS
+   nodes of lowDhm_x0.000157-0.975_D3.0500_M384.npz: max |R0| / terms = 4.35e-05 (hp's tau truncation); |R0 - eps R_beta + w D(1)| / terms = 4.98e-13 (w D(1) alone: 9.6e-12; rounding scale of the products 2.6e-13); |G - c(1/beta - eps)|/|G| = 2.35e-14
+3. numeric: R0 = eps R_beta - w D(1) to 100x the rounding scale of the products, and G = c (1/beta - eps) to 1e-13, on the nodes PASS
+SOME FAIL
+exit code 1
+### --mutate=5
+1. (w d - eps - q) X - q = eps [(w d - q - eps) beta + 1] identically          PASS
+   at eps = 0 the claim reads: Eq(omega*Derivative(beta(theta), theta) - beta(theta)*q(theta) + 1, 0)
+2. G = eps c (a^2 - 1) = c (1/beta - eps) identically                          FAIL
+   nodes of lowDhm_x0.000157-0.975_D3.0500_M384.npz: max |R0| / terms = 4.35e-05 (hp's tau truncation); |R0 - eps R_beta + w D(1)| / terms = 4.98e-13 (w D(1) alone: 9.6e-12; rounding scale of the products 2.6e-13); |G - c(1/beta - eps)|/|G| = 2.35e-14
+3. numeric: R0 = eps R_beta - w D(1) to 100x the rounding scale of the products, and G = c (1/beta - eps) to 1e-13, on the nodes PASS
+SOME FAIL
+exit code 1

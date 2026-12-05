@@ -1,0 +1,28 @@
+A. synthetic sequences, estimator on [K/2, K], K = 240, relative noise 1e-3
+   rho 0.3  g -0.5: ds 0.3 ls3 0.3 (exponent ds -0.52 ls3 -0.51) max rel err 8.19e-05
+   rho 0.3  g  0.5: ds 0.3 ls3 0.3 (exponent ds 0.47 ls3 0.49) max rel err 1.40e-04
+   rho 0.3  g  1.5: ds 0.3 ls3 0.3 (exponent ds 1.50 ls3 1.48) max rel err 6.62e-05
+   rho 0.3  g  2.5: ds 0.3 ls3 0.3 (exponent ds 2.51 ls3 2.49) max rel err 2.86e-05
+   rho 1    g -0.5: ds 1 ls3 0.9999 (exponent ds -0.51 ls3 -0.51) max rel err 5.74e-05
+   rho 1    g  0.5: ds 1 ls3 1 (exponent ds 0.51 ls3 0.50) max rel err 7.73e-05
+   rho 1    g  1.5: ds 1 ls3 1 (exponent ds 1.50 ls3 1.50) max rel err 8.21e-06
+   rho 1    g  2.5: ds 1 ls3 1 (exponent ds 2.54 ls3 2.50) max rel err 1.34e-04
+   rho 7    g -0.5: ds 6.999 ls3 7 (exponent ds -0.52 ls3 -0.51) max rel err 7.87e-05
+   rho 7    g  0.5: ds 7 ls3 7 (exponent ds 0.49 ls3 0.50) max rel err 4.35e-06
+   rho 7    g  1.5: ds 7 ls3 7 (exponent ds 1.51 ls3 1.49) max rel err 4.57e-05
+   rho 7    g  2.5: ds 7.001 ls3 7 (exponent ds 2.54 ls3 2.49) max rel err 1.55e-04
+   worst 1.55e-04 (bar 3e-2): PASS
+   control ds_nokcorr at K = 24, g = 2.5 (the 1/k term matters at short K): ds 1.004, mutated 0.9329 (error 6.7%, must exceed 5%; unmutated 0.4%): fires
+   at K = 240 the dropped term is (g-1)/k = 0.6%: the real runs do not depend on it
+B. a conjugate pair of singularities at modulus 1 (|cos(0.9 k + 0.3)| k^0.5 + 0.05): the windows' spread flags it
+   ds in windows K/3, K/2, 2K/3: 0.823 0.985 1.649 (relative spread 0.84; the real runs' spreads are in REPORT.md)
+C. invariance of the recursion's radius under the series scale (D 3.7 M 128)
+   centre lam 2e-05: rho_z 7.70726e-05 (scaled units 3.8536)
+   centre lam 8e-05: rho_z 7.70726e-05 (scaled units 0.9634)
+   centre lam 3e-04: rho_z 7.70726e-05 (scaled units 0.2569)
+   spread of rho_z over scales 7.52e-13 (bar 2e-2); control, rho in scaled units (scale forgotten) spreads by 14.0 (must exceed 10): PASS
+   horizon wK 0.50: rho_w 0.55560
+   horizon wK 0.30: rho_w 0.55560
+   horizon wK 0.15: rho_w 0.55560
+   spread of rho_w over wK 4.14e-06 (bar 5e-2): PASS
+ESTIMATOR CONTROLS PASS
