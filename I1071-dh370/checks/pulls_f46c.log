@@ -1,0 +1,7 @@
+real J1250 wf 0.99: SPREAD; 4/5/5 lp 2 chi2/nu 43.5 share(k>=21) 0.09 peak k 17 max pull 5.3; 4/4/6 lp 2 chi2/nu 64.0 share(k>=21) 0.08 peak k 17 max pull 6.4; 4/5/6 lp 1 chi2/nu 73.7 share(k>=21) 0.11 peak k 20 max pull 7.0
+real J1250 wf 1.0: SPREAD; 4/5/5 lp 2 chi2/nu 34.0 share(k>=21) 0.13 peak k 20 max pull 4.7; 4/4/6 lp 2 chi2/nu 48.0 share(k>=21) 0.14 peak k 20 max pull 5.9; 4/5/6 lp 1 chi2/nu 82.5 share(k>=21) 0.15 peak k 20 max pull 7.6
+real J1250 wf 1.01: SPREAD; 4/5/5 lp 2 chi2/nu 36.3 share(k>=21) 0.23 peak k 18 max pull 5.1; 4/4/6 lp 2 chi2/nu 42.0 share(k>=21) 0.26 peak k 20 max pull 5.5; 5/5/6 lp 0 chi2/nu 96.2 share(k>=21) 0.32 peak k 20 max pull 7.9
+real J1500 wf 1.0: SPREAD; 4/5/5 lp 2 chi2/nu 35.6 share(k>=21) 0.13 peak k 20 max pull 4.9; 4/4/6 lp 2 chi2/nu 44.5 share(k>=21) 0.14 peak k 20 max pull 5.8; 4/5/6 lp 1 chi2/nu 80.3 share(k>=21) 0.16 peak k 20 max pull 7.6
+control D1: rms pull per k 3:0.00 4:0.00 5:0.00 6:0.00 7:0.00 8:0.00 9:0.00 10:0.00 11:0.00 12:0.00 13:0.01 14:0.03 15:0.06 16:0.57 17:0.86 18:0.66 19:0.50 20:0.39 21:0.32 22:0.10
+control D1 (weights at 1.0 x the measured errors): every rms pull within (0.3, 3.0): False
+verdicts: {'J1250 wf 0.99': 'SPREAD', 'J1250 wf 1.0': 'SPREAD', 'J1250 wf 1.01': 'SPREAD', 'J1500 wf 1.0': 'SPREAD'}  overall SPREAD

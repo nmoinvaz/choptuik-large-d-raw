@@ -1,0 +1,35 @@
+PLANTED: T1 plus Gaussian noise of 5.0e-17
+1434 points; 25 with |deviation| > 3.0e-16 (D < 16.5: the local polynomial's truncation, not noise)
+  dd        D   8- 16:   29 points (25 above thr), median |dev| 2.32e-17, rms 2.33e-17; table err 1.0e-16-1.0e-16
+  dd        D  16- 22:   78 points (0 above thr), median |dev| 4.11e-17, rms 4.94e-17; table err 1.0e-16-1.0e-16  [planted: expect 5.00e-17, PASS]
+  dd        D  22- 30:   77 points (0 above thr), median |dev| 3.38e-17, rms 5.03e-17; table err 1.0e-16-1.0e-16  [planted: expect 5.00e-17, PASS]
+  dd        D  30- 36:  110 points (0 above thr), median |dev| 3.05e-17, rms 4.68e-17; table err 1.0e-16-2.0e-15  [planted: expect 5.00e-17, PASS]
+  dd        D  36- 50:  156 points (0 above thr), median |dev| 2.78e-17, rms 4.56e-17; table err 2.0e-15-2.0e-15  [planted: expect 5.00e-17, PASS]
+  dd        D  50- 60:  301 points (0 above thr), median |dev| 3.39e-17, rms 4.84e-17; table err 2.0e-15-2.0e-15  [planted: expect 5.00e-17, PASS]
+  dd        D  60- 68:  444 points (0 above thr), median |dev| 3.73e-17, rms 5.34e-17; table err 2.0e-15-2.0e-15  [planted: expect 5.00e-17, PASS]
+  qd        D  60- 68:    3 points (0 above thr), median |dev| 8.13e-17, rms 7.60e-17; table err 2.4e-23-2.4e-23
+  qd        D  68- 74:   50 points (0 above thr), median |dev| 4.16e-17, rms 6.18e-17; table err 2.4e-23-2.4e-23  [planted: expect 5.00e-17, PASS]
+  chain_fit D  74-120:   46 points (0 above thr), median |dev| 4.11e-17, rms 4.64e-17; table err 1.4e-15-4.0e-12  [planted: expect 5.00e-17, PASS]
+  chain_fit D 120-200:   83 points (0 above thr), median |dev| 2.84e-17, rms 4.12e-17; table err 4.2e-12-2.8e-11  [planted: expect 5.00e-17, PASS]
+  chain_fit D 200-246:   57 points (0 above thr), median |dev| 3.58e-17, rms 5.51e-17; table err 2.8e-11-4.0e-11  [planted: expect 5.00e-17, PASS]
+junctions (second run's offset from the first, J 12 points each side, degree 8):
+  dd:up                  D   16.750 | dd:up2                 D   16.760: offset -5.54e-17 +- 5.6e-17
+  dd:up2                 D   21.350 | dd:up3                 D   21.600: offset +1.41e-16 +- 1.6e-16
+  dd:up4                 D   26.580 | dd:up5                 D   26.595: offset -1.47e-17 +- 3.9e-17
+  dd:up6                 D   35.203 | dd:up7                 D   35.353: offset -1.64e-16 +- 1.0e-16
+  dd:up7                 D   45.336 | dd:up8                 D   45.360: offset -1.90e-17 +- 6.3e-17
+  dd:up8                 D   51.261 | dd:up9                 D   51.301: offset -3.30e-17 +- 7.2e-17
+  dd:up9                 D   53.741 | dd:up10                D   53.791: offset +1.79e-17 +- 9.1e-17
+  dd:up10                D   55.660 | dd:up11                D   55.700: offset -7.92e-17 +- 9.3e-17
+  dd:up11                D   56.295 | dd:up12                D   56.330: offset -1.91e-16 +- 8.5e-17
+  dd:local-up14          D   60.815 | dd:local-up15          D   60.824: offset -1.63e-17 +- 1.1e-16
+  dd:local-up15          D   60.883 | dd:local-up16          D   60.892: offset +1.27e-16 +- 8.5e-17
+  dd:local-up16          D   60.926 | dd:local-up17          D   60.930: offset +1.46e-16 +- 4.8e-17
+  dd:local-up23          D   61.026 | dd:T48-pilotB          D   61.040: offset -1.34e-16 +- 9.0e-17
+  dd:T48-pilotB          D   61.626 | dd:T48-up70            D   61.659: offset -3.07e-17 +- 1.0e-16
+  dd:T48-up70            D   67.767 | qd:data                D   67.800: offset -3.97e-16 +- 2.4e-16
+  qd:data                D   73.000 | chain_fit:T138-win2    D   74.000: offset +2.70e-17 +- 1.4e-16
+  chain_fit:T138-win2    D  214.500 | chain_fit:I19-win2     D  214.600: offset -7.09e-17 +- 6.5e-17
+  chain_fit:I19-win2     D  215.031 | chain_fit:I461-win2    D  215.131: offset -7.68e-18 +- 6.2e-17
+  chain_fit:I461-win2    D  225.131 | chain_fit:I603-win2    D  226.131: offset +1.53e-16 +- 9.8e-17
+planted check: PASS

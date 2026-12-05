@@ -1,0 +1,26 @@
+G1: PASS
+    N 124  s (0.0 + 3.44j)  log10_hN 1.808  dev -78.298
+    N 499  s (0.0 + 3.44j)  log10_hN 2.709  dev -78.546
+    N 499  s (0.3 + 1.7j)  log10_hN 4.792  dev -77.166
+    N 4999  s (0.3 + 1.7j)  log10_hN 6.895  dev -76.848
+G2: PASS
+    a 0  log10_b0 2.483  transform_vs_cauchy -75.938  direct_vs_cauchy -75.938
+    a 0.500  log10_b0 2.245  transform_vs_cauchy -75.804  direct_vs_cauchy -75.804
+    a 2  log10_b0 1.833  transform_vs_cauchy -90.750  direct_vs_cauchy -90.750
+    a 8  log10_b0 1.183  transform_vs_cauchy -85.114  direct_vs_cauchy -85.114
+G3: PASS
+    s (0.0 + 3.44j)  a 0.500  log10_r_499 -3.984  log10_r_4999 -5.984  slope -1.998
+    s (0.0 + 3.44j)  a 1  log10_r_499 -3.474  log10_r_4999 -5.473  slope -1.997
+    s (0.0 + 3.44j)  a 2  log10_r_499 -2.910  log10_r_4999 -4.906  slope -1.994
+    s (0.3 + 1.7j)  a 0.500  log10_r_499 -4.905  log10_r_4999 -6.906  slope -1.999
+    s (0.3 + 1.7j)  a 1  log10_r_499 -4.493  log10_r_4999 -6.493  slope -1.999
+    s (0.3 + 1.7j)  a 2  log10_r_499 -3.982  log10_r_4999 -5.983  slope -1.999
+G4: PASS
+    s (0.0 + 3.44j)  N 499  D 1000  J25 9  worst_err_vs_next 0.001
+    s (0.0 + 3.44j)  N 4999  D 10000  J25 6  worst_err_vs_next 0.000
+    s (0.0 + 3.44j)  N 49999  D 100000  J25 5  worst_err_vs_next 0.000
+    s (0.0 + 3.44j)  N 499999  D 1000000  J25 4  worst_err_vs_next 0.000
+    s (0.3 + 1.7j)  N 499  D 1000  J25 8  worst_err_vs_next 0.000
+    s (0.3 + 1.7j)  N 4999  D 10000  J25 6  worst_err_vs_next 0.000
+    s (0.3 + 1.7j)  N 49999  D 100000  J25 5  worst_err_vs_next 0.000
+    s (0.3 + 1.7j)  N 499999  D 1000000  J25 4  worst_err_vs_next 0.000
