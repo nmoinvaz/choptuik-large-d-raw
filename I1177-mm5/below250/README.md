@@ -90,7 +90,7 @@ and kstar.json files:
 
 The gain falls with D, so the bound shrinks below 250 and the re-converge rule (gain x F > 1e-27, F about 1e-49) fires with
 4 orders to spare at every stored point (P1: gain x F = 3.0e-22). err_xcheck_M scatters 1.4e-21 to 2.5e-20 over the seven M 48
-solves (an eighth, D 259.0, is 2.0e-21), with no trend over D 253 to 263; P1's, the largest, is at the low-D end, and one point
+solves (the six stored, D 253.068 to 263, and P1), with no trend over D 253 to 263; P1's, the largest, is at the low-D end, and one point
 cannot say whether it starts a rise. It sets err_sum. The ks gate lands at about 3.2 n (800 to 810), in steps of 100 from 1.2 n, and the horizon a = max(8, n/400) is
 8 for every n below 3200. No item stops form S above D 216 on these readings.
 
