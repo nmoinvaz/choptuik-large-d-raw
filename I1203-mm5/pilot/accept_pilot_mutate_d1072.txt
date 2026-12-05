@@ -1,0 +1,18 @@
+tmap_tmap_tmap_lowDhm_x0.000157-0.975_D3.0500_M384_L0.4_M160_s1.9635_L0.4_M128_s1.9635_L0.4_M96_s1.9635.npz  M' 96
+  FAIL 1 one sign change: 3 change(s) over 18 D_m evaluations, lam 4.9 to 7.95
+  FAIL 2 pivot ratio: smallest D_m ratio 3.22e-37 (bar 1e-20), 18 evaluations
+  FAIL 3 root in its interval: root 6.125169893224386, interval [(6.1251698932193825, 6.125169893224386), (6.211449999999999, 6.248625893224386), (6.248625893224386, 6.3046)]
+  ok   4 |F| outward plan: largest F_out 8.09e-30 (bar 1e-27)
+  ok   5 D_out against D_m: not used: D_out's smallest ratio 1.29e-23 fails the gate 1e-20
+  ok   6 gamma = 1/lam: largest |gamma - 1/lam| 0.0e+00 (bar 1e-15) over 1 record(s)
+  logged: lam 6.125169893224386, gamma 0.16326077764899094, 18 D_m evaluations, F_m 4.64e-29 (0.0464 x 1e-27)
+tmap_tmap_lowDhm_x0.000157-0.975_D3.0500_M384_L0.4_M160_s1.9635_L0.4_M128_s1.9635.npz  M' 128
+  FAIL 1 one sign change: 2 change(s) over 7 D_m evaluations, lam 6.12417 to 6.248626139637507
+  FAIL 2 pivot ratio: smallest D_m ratio 3.22e-37 (bar 1e-20), 7 evaluations
+  FAIL 3 root in its interval: root 6.125170139637507, interval [(6.125170139632504, 6.125170139637507), (6.12617, 6.248626139637507)]
+  ok   4 |F| outward plan: largest F_out 5.01e-29 (bar 1e-27)
+  ok   5 D_out against D_m: not run: no D_out evaluation in the records
+  ok   6 gamma = 1/lam: largest |gamma - 1/lam| 0.0e+00 (bar 1e-15) over 1 record(s)
+  logged: lam 6.125170139637507, gamma 0.16326077108107578, 7 D_m evaluations, F_m 3.14e-27 (3.14 x 1e-27)
+  gamma(M' 128) - gamma(M' 96) at D 3.05: -6.568e-09 (a resolution change from one method, not a bound)
+check --mutate=d1072: FAIL
