@@ -527,3 +527,111 @@ by the shooting by 1e8 or more); I did not measure the directions. Not a stateme
 At C on the F path the 1e-18 plant creeps (|F| 1.5e-19, 1.2e-19, 9.2e-20 ... 2.3e-20, 1.6e-20 with dz 1e-9 to 3e-9 and Delta-ref of +-1e-16): not converged at 10 steps. So the dz rule is not the only cause
 of the stalls at C; at D 40 it is the cause of the 1e-18 stall (the F path recovers it). 1e-17 and 1e-21 at D 40 were not run. The replay is not newton_qd(ls="F") bit for bit (same acceptance test, the replay's own bookkeeping); no qd_window run with ls "F" was made.
 Under 10d's rule A is therefore not a fix for C: the diff stays proposed and unapplied.
+
+## 12. t5's third order (hc received after my turn 3184): desk comparison, the stall's pending step, then the chains at A and B (written 10:30 UTC 5 Dec, before the chains and before the comparison)
+
+t5: (i) dd row minus qd kf 21 row where both exist, with the qd rows' err; at the real stall (D 67.7485, |F| 1.5e-19) the pending
+Newton step's dDelta (stop and report if above 3e-15); (ii) the chains at up70_D62.0098 and up70_D65.0117, each polish gated by B0, a
+failing node reported as failed and not retried with a changed rule; report each c13 with its kind of number and the limitation
+(start-independence passes at D 40, unmet near D 67.7); (iii) options 1 and 2 (cut-back studies) written here as open.
+
+Facts found before any new computation (read from main's hp/data and from the records of section 11):
+- D 67.7485 (and D 67.7417) is not one of the 342 rows. delta_dd.csv has rows at 67.74217 and 67.756966 only; the two states come from
+  the continuation's test records (up70.jsonl lines 334-344, kc 146 ks 130, `dnp` corrector). The stall is on a stored state of the same
+  run and layout, not on a published row. My earlier "1 of 4 unplanted polishes stalls" counts two rows (7224, C) and two non-row states.
+- The stalled record (rec_nbroot_67.7485.jsonl): it 0 applied lam 1 with dDelta -3.33e-16 and raised |F| 3.9e-21 -> 1.5e-19; it 1 has the
+  pending step dz 1.15e-10, dDelta -1.96e-17, lam 0.0 (no trial accepted).
+
+### 12a. The pending step at the stall
+
+Reading: the pending dDelta is the first-order Delta change the unaccepted Newton step would make. Pre-run bar: |pending dDelta| <= 3e-15
+(t5's stop line); it is -1.96e-17, so no stop. Calibration (planted truth: converged polishes where the answer is known): for 7224, 7417
+and C, compare the first step's dDelta and the sum of the applied lam*dDelta with the exact shift13 (an exact difference of converged
+polishes). Prediction before: the first step's dDelta equals shift13 within 30% at the three (the step is Newton, F is 1e-21). If it
+does not, the pending value at 7485 is not a bound and I say so. What the stall can hide: first order only, -1.96e-17 left after
+-3.33e-16 applied; beyond first order it is unmeasured (the lam 1 step raised |F| 40-fold). An estimator, not an enclosure.
+
+### 12b. dd row minus qd kf 21 row
+
+No D belongs to both sets: the kf 21 rows (delta_kf21.csv, 56 rows, D 67.742203, 67.8, 67.9, ...) and the 6 dd rows of D 67.70-67.77
+(67.709291, 67.722443, 67.74217, 67.756966, 67.761016, 67.767091) differ in D; step 0 (section 7) already did the one near pair
+(67.742203 vs 67.74217) by interpolating the dd rows, e_A = +1.0378e-15. New: interpolate the kf 21 rows (err 3.1e-19, "kf21 vs cut",
+a spread over cut levels, not an enclosure) to each of the 6 dd rows, Lagrange through the n nearest kf 21 rows (n 5..9, mpmath 60
+digits), and subtract. Control (planted truth through the same code): leave each kf 21 row of D <= 68.6 out and predict it from the
+others, the same n; a choice enters the spread only if its largest miss is <= 3e-16 (step 0's rule). Mutation: add +3e-15 to the dd
+rows, e must rise by 3.0e-15 +- 3e-16, and `--mutate=plant` (shift left out) must exit 1. The pinned dd rows (T73/T75, D 67.767578-67.795044,
+not among the 342) go in a separate block.
+Predictions (before): e = c13 - shift13 with c13 = 1.043e-15 (pin family, slope -2.157e-17 per D): 67.74217 -> 1.04e-15 to 1.06e-15
+(step 0 and the chain), 67.722443 -> 0.97e-15 (shift13 +7.4e-17 measured in 11d), the other four in [0.74e-15, 1.34e-15] (|shift13| <= 3e-16).
+Pass: |e| + spread <= 3e-15 at every row. What it shares with the dd rows: the equations (hp model.rs), the layout kc 146 ks 130 M 32 kt 36
+and the hp kernel, so it does not test the layout's own errors (the "check" part of 2e-15); it tests the precision, the cut and the polish.
+
+### 12c. The chains (go from t5's (ii))
+
+`chain.sh D62 up70_D62.0098.npz` and `chain.sh D65 up70_D65.0117.npz` (kf 13 -> 17 -> 21 -> no cut; each stage from the previous
+polish; B0 = converged and |F| <= 1e-50; a stage that fails B0 stops that chain and the node is reported as failed, no retry with other settings;
+standard `dz` rule, nothing changed). 2 jobs x 2 threads, nice 10, about 35-45 min. Predictions as section 4: c13 A 1.166e-15
+[0.99e-15, 1.34e-15], B 1.101e-15 [0.94e-15, 1.27e-15], |shift13| <= 3e-16, acceptance P1-P4 of section 5 (P4 and e_nodes.py only after both chains
+and only with t5's word; this order names the chains). Kind of number reported with each c13: an exact difference of two converged
+polishes at one node (B0), not a spread and not an enclosure. Stated with each: the start-independence control passes at D 40 (4 of 5
+plants recover, #1192) and is unmet near D 67.7 (section 11g), so the chain's c13 at A and B inherits that; node A (D 62) and B (D 65) have
+no planted control of their own.
+
+### 12d. Open, deferred by t5: the cut-back studies
+
+| option | what it would show | cost | my prediction |
+|---|---|---|---|
+| 1 kf 13 -> 17 -> 21 at C, then cut back to kf 13 and polish with the standard rule | start-independence at C by a different start on the same family: the offset of the cut-back start is c13 = 1e-15 on the family | 2 chain stages, about 10 min at 2 threads | stalls like the 1e-15 plant at C (can fail) |
+| 2 the same cut-back at D 40 from the stored #1192 kf 17 and kf 21 states | whether a cut-back start recovers where the plants do (it must, if the D 40 control is to carry over); no chain, stored inputs | about 5 min | recovers to 1e-24 |
+
+Option 1 would settle whether the stall at C is an offset-size effect or a property of the layout; option 2 only whether the cut-back start is a valid control.
+
+### 12b-rev. The interpolation control failed as written; the revision (written 10:32 UTC, before any e was computed)
+
+As written (leave out each kf 21 row of D <= 68.6, bar 3e-16, same n) the control passes for no n: largest misses n 4 5.2e-12, n 5 3.0e-14,
+n 6 5.5e-16, n 7 6.4e-16, n 8 9.7e-16, n 9 6.9e-16 (s12_kf21.log, first run). The cause is one row: leaving out the first kf 21 row
+(D 67.742203) is an extrapolation by 0.058 below the next node, which no use needs (the dd rows lie 3e-5 to 0.033 below it, or between
+the first two nodes). Every other left-out row misses by <= 2.5e-16 at n 6-9 (67.8: 1.6e-16 to 2.5e-16; D >= 67.9: <= 1.1e-16); n 4 and 5 fail
+everywhere. The threshold is not loosened. The revision changes the control's set, not its bar: (a) the pass rule for n is the largest
+miss over the kf 21 rows of D 67.8-68.6 (interior interpolation, with the gap to the next node 0.158 when 67.8 is left out, wider than the
+0.058 gap the dd rows between the first two nodes use), bar 3e-16; (b) the first row's left-out miss is kept as a conservative
+extrapolation check: for a dd row below the first node its miss is scaled by the ratio of the Lagrange node products at that D to the
+node product of the left-out case (about 0.16 at D 67.709, 0.07 at 67.722, 1e-3 at 67.74217), an estimate, and added to that row's
+bar sum; (c) the as-written failure stays on record and the script prints it. Mutation and plant controls unchanged. A revision made
+after seeing the failure, not before it; disclosed in the report.
+
+### 12e. Results of (i) (written 10:32 UTC; the chains run beside it, k13 stages of D62 and D65 converged in 65 and 67 s)
+
+12a. The pending step at the stall of D 67.7485 (not a row; nearest rows 67.74217 and 67.756966):
+
+| polish (own D, stored state) | first dDelta | sum of applied lam*dDelta = shift13 | ratio | end |
+|---|---|---|---|---|
+| 67.7224 (row) | +7.398e-17 | +7.371e-17 | 1.004 | converged |
+| 67.7417 (no row) | -1.988e-16 | -1.983e-16 | 1.003 | converged |
+| 67.74217 = C (row) | -1.938e-17 | -1.937e-17 | 1.001 | converged |
+| 67.7485 (no row) | -3.330e-16 (applied, lam 1) | -3.330e-16 | 1.000 | stalled, |F| 1.5e-19 |
+
+Calibration held (prediction: within 30%; it is 0.4%): the first Newton step carries the shift13 of the three converged polishes to 0.4%,
+and their second dDelta is 3e-3 to 1e-3 of the first. At 7485 the pending step at the stall is dDelta -1.96e-17 (dz 1.15e-10, lam 0.0), 5.9% of the
+first, so the iteration is not quadratic there; the lam 1 step raised |F| 40-fold (3.9e-21 -> 1.5e-19). First-order reading: the stored state is
+about 3.5e-16 from its own root in Delta (-3.33e-16 applied, -1.96e-17 pending); 8.5 times inside 3e-15, 100 times inside the pending-step stop line.
+Not an enclosure: beyond first order the stall's Delta is unmeasured. The stop line (3e-15) is not reached.
+
+12b. dd row minus kf 21 row interpolated to the row's D (s12_kf21.py, s12_kf21.log; planted +3e-15 recovered as 3.0e-15 at every row; the
+--mutate=plant control fires, exit 1: s12_kf21_mutate_plant.log). n 6-9 pass the revised control (largest miss 1.7e-16 to 2.5e-16); the
+control as written fails (12b-rev). The half range is over n 6-9 plus, for the two rows below the first kf 21 node, the scaled edge term.
+
+| D | e = dd - kf 21 | half range + edge | |e| + spread | prediction |
+|---|---|---|---|---|
+| 67.709291 | +7.89e-16 | 3.0e-16 | 1.09e-15 | held |
+| 67.722443 | +9.47e-16 | 1.2e-16 | 1.07e-15 | held (0.94e-15 to 1.00e-15; c13 - shift13 = 0.97e-15) |
+| 67.74217 | +1.0735e-15 | 1.1e-19 | 1.07e-15 | MISSED by 1.3e-17 over the band edge 1.06e-15 |
+| 67.756966 | +1.019e-15 | 1.5e-17 | 1.03e-15 | held |
+| 67.761016 | +1.046e-15 | 1.6e-17 | 1.06e-15 | held |
+| 67.767091 | +1.078e-15 | 1.6e-17 | 1.09e-15 | held |
+| pinned 67.767578 to 67.795044 (5 rows, not among the 342) | +1.04e-15 to +1.10e-15 | <= 1.6e-17 | <= 1.12e-15 | none written |
+
+At D 67.74217 three numbers: step 0 (dd rows interpolated to the qd D) +1.0378e-15, chain c13 - shift13 = +1.0619e-15, this one +1.0735e-15; they
+span 3.6e-17. Every row is 2.7 times inside 3e-15 or better (largest bar sum 1.09e-15 at D 67.709, 1.12e-15 at the pinned rows). The qd rows' err
+is 3.1e-19, a spread over cut levels, not an enclosure. Shared with the dd rows: the equations (hp model.rs), the layout kc 146 ks 130 M 32 kt 36 and the hp
+kernel, so this is not an independent check of the layout's own errors. It tests the precision, the cut and the polish, at 67.71 to 67.80 only.

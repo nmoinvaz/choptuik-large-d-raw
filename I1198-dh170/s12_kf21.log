@@ -1,0 +1,26 @@
+leave-one-out, largest miss per n (bar 3e-16): as written = all kf 21 rows of D <= 68.6; revised (PLAN 12b-rev) = D 67.8-68.6;
+edge = the first row (D 67.742203) left out, an extrapolation by 0.058
+   n 4: as written 5.17e-12 OUT   revised 2.13e-12 out   edge 5.17e-12
+   n 5: as written 3.03e-14 OUT   revised 1.07e-14 out   edge 3.03e-14
+   n 6: as written 5.54e-16 OUT   revised 1.74e-16 in   edge 5.54e-16
+   n 7: as written 6.44e-16 OUT   revised 1.83e-16 in   edge 6.44e-16
+   n 8: as written 9.7e-16 OUT   revised 2.51e-16 in   edge 9.7e-16
+   n 9: as written 6.89e-16 OUT   revised 1.65e-16 in   edge 6.89e-16
+CONTROL AS WRITTEN FAILS for every n (cause: the edge row, see PLAN.md 12b-rev); the exit status below is the revised control's
+
+dd rows of D 67.70-67.77 (T48-up70, among the 342): e = dd row - kf 21 row interpolated to the row's D (n over [6, 7, 8, 9]); kf 21 err 3.1e-19 (spread over cut levels)
+      D          e (n mid)     half range + edge    planted rise    bar |e|+spread    prediction
+    67.709291    7.8925e-16     3.0e-16       3.0e-15   1.088e-15 ok  held
+    67.722443    9.4715e-16     1.2e-16       3.0e-15    1.07e-15 ok  held
+     67.74217    1.0735e-15     1.1e-19       3.0e-15   1.074e-15 ok  MISSED
+    67.756966    1.0188e-15     1.5e-17       3.0e-15   1.034e-15 ok  held
+    67.761016    1.0459e-15     1.6e-17       3.0e-15   1.062e-15 ok  held
+    67.767091    1.0782e-15     1.6e-17       3.0e-15   1.094e-15 ok  held
+
+pinned dd rows of D 67.7-67.8 (T73/T75, not among the 342): e = dd row - kf 21 row interpolated to the row's D (n over [6, 7, 8, 9]); kf 21 err 3.1e-19 (spread over cut levels)
+      D          e (n mid)     half range + edge    planted rise    bar |e|+spread    prediction
+    67.767578    1.1022e-15     1.6e-17       3.0e-15   1.118e-15 ok  n/a
+    67.771973    1.0925e-15     1.5e-17       3.0e-15   1.107e-15 ok  n/a
+    67.779785    1.0483e-15     1.2e-17       3.0e-15    1.06e-15 ok  n/a
+    67.787232    1.0376e-15     7.5e-18       3.0e-15   1.045e-15 ok  n/a
+    67.795044     1.051e-15     2.9e-18       3.0e-15   1.054e-15 ok  n/a
