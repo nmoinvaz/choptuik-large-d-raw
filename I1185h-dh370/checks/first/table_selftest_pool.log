@@ -1,0 +1,25 @@
+  lam_fold         status 'audited', verdict 'BAD', tol '', coverage 'complete' '': WRONG, expected ('audited', 'OK', ())
+  lam_fold_planted status 'audited', verdict 'BAD', tol '', coverage 'complete' '': WRONG, expected ('audited', 'BAD', ())
+  c_ok             status 'audited', verdict 'OK', tol '', coverage 'complete' '': ok
+  c_watch          status 'audited', verdict 'WATCH', tol '', coverage 'complete' '': ok
+  c_bad            status 'audited', verdict 'BAD', tol '', coverage 'complete' '': ok
+  f64_dinf_exact   status 'audited', verdict 'OK', tol '', coverage 'complete' '': ok
+  s_ok             status 'audited', verdict 'OK', tol '', coverage 'complete' '': ok
+  s_notrun         status 'not run', verdict 'NOT RUN', tol '', coverage 'check only' '': ok
+  published_gamma  status 'transcription', verdict 'TRANSCRIPTION', tol '', coverage '-' '': ok
+  c_nofp           status 'audited, no float64 call', verdict 'OK', tol '', coverage 'complete' '': ok
+  c_tol            status 'tolerance', verdict '', tol 'OK', coverage 'complete' '': ok
+  c_tolbad         status 'tolerance', verdict '', tol 'BAD', coverage 'complete' '': ok
+  s_staged         status 'audited', verdict 'OK', tol '', coverage 'partial' 'norm': ok
+  s_staged_ok      status 'audited', verdict 'OK', tol '', coverage 'complete' '': ok
+  c_unlisted       builder exit 2: ok
+  no anchor        builder exit 2: ok
+  c_ok             cited as 'hp/a.py_1:fn': ok
+  c_watch          cited as 'hp/a.py_2:fn': ok
+  s_ok             cited as 'hp/r.py:main': ok
+  s_staged         cited as 'hp/s.py:stage': ok
+  c_tol            cited as 'scipy.optimize.least_squares at hp/x.py:tol': ok
+  run ran          cited as 'hp/r.py:main': ok
+  run staged_fit   cited as 'hp/s.py:stage': ok
+selftest: FAIL (2 rows)
+exit 1 seconds 3
