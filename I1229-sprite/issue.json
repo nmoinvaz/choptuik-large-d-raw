@@ -1,0 +1,97 @@
+{
+  "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1229",
+  "repository_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d",
+  "labels_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1229/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1229/comments",
+  "events_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1229/events",
+  "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1229",
+  "id": 6817301909,
+  "node_id": "I_kwDOVPE7OM8AAAABllfFlQ",
+  "number": 1229,
+  "title": "Data: track_c.py keys rows by round(D, 6): fix it, list the moved quotes",
+  "user": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 13024430923,
+      "node_id": "LA_kwDOVPE7OM8AAAADCFELSw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/area:%20digits%20and%20error%20bars",
+      "name": "area: digits and error bars",
+      "color": "ededed",
+      "default": false,
+      "description": "Area of the work",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-05T20:42:57Z",
+  "updated_at": "2026-12-05T20:42:57Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "OWNER",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "**Goal.** Fix the defect #1224 found, and list every quoted number it moves. Desk task: a patch and a report, nothing committed or pushed.\n\n#1224 (raw `I1224-sprite/REPORT.md`, verdicts 1–5; read it first) found that `hp/track_c.py` keys rows by `round(D, 6)`. That moves 12 chain_fit rows at D 239.03–245.64, whose D strings have 7–13 decimals, by up to 2.5σ of their err. Track C's Δ(250), Δ(300), Δ(400) and its limit move by −2.7e-12, −1.8e-12, −3.3e-12 and −4.8e-11 (0.01–0.03 E), changing quoted digits in README.md:574–576, notes/LARGE_D_WALL.md:625–628 and 1536, `hp/data/delta_series.csv` and `data/float64_audit.csv`. It also found that the right rule is \"read D the way the row was solved\" (direct, ladder_fit and chain rows at the exact decimal; qd and kf21 at the double; dd at `round(D, 6)` as a float), via its proposed `hp/exact_d.py`.\n\n**Steps.**\n1. On current main, apply only the track_c.py keying fix (rows keyed by their own D string, read the way each row was solved). Keep the change minimal and separate from #1224's other proposals.\n2. Rerun `track_c.py` as its documented command does, regenerate `hp/data/delta_series.csv`, and run `check_numbers.py` (it fails 14 items per #1224). For each failing item: file:line, old value, new value, and the change in units of the quoted E.\n3. Write the proposed text changes for README.md and the notes as a diff (only t5 edits the README; propose, do not apply there).\n4. A control that must fail: the fix with one chain_fit row's key rounded again must reproduce the old value of at least one moved number.\n\n**Report** `REPORT.md`: the patch (`git diff`), the table of moved numbers, the proposed text diff, the control's result. Light CPU only, `nice -n 10`.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1229/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1229/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

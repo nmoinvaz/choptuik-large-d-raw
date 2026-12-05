@@ -1,0 +1,21 @@
+K1: PASS  1255 dd and qd rows (before the dd clean): key == float(D string) and == old key; deviations: []
+K2: PASS  190 chain_fit rows: DX key, string kept, exact() = the decimal to 1e-55; deviations: []
+K3: PASS  12 chain_fit rows have round(float(D),6) != float(D); keys only in new: 12, only in old: 12; both lists equal the expected ones: True
+K4: PASS  rows per kind old {'qd': 56, 'chain_fit': 190, 'dd': 1159}, new {'qd': 56, 'chain_fit': 190, 'dd': 1159}; keys 1405 / 1405
+control K (--mutate=round6): keys equal the old keys: True  -> K3 on them would FAIL (the check can fail: PASS)
+
+the moved chain_fit rows: D string, old key, shift (decimal - old key), Delta, err, slope, z = slope*shift/err
+  239.02578125       old 239.025781   shift +2.50e-07  Delta 1.686820040969580  err 3.60e-11  slope -1.778e-04  z -1.235
+  239.5140625        old 239.514062   shift +5.00e-07  Delta 1.686733473686208  err 3.50e-11  slope -1.772e-04  z -2.531
+  240.1244140625     old 240.124414   shift +6.25e-08  Delta 1.686625754466583  err 3.40e-11  slope -1.759e-04  z -0.323
+  240.5058837890625  old 240.505884   shift -2.11e-07  Delta 1.686558704681183  err 3.50e-11  slope -1.756e-04  z +1.058
+  240.887353515625   old 240.887354   shift -4.84e-07  Delta 1.686491865031648  err 3.60e-11  slope -1.747e-04  z +2.351
+  241.36419067382812 old 241.364191   shift -3.26e-07  Delta 1.686408609470958  err 3.80e-11  slope -1.744e-04  z +1.497
+  241.96023712158203 old 241.960237   shift +1.22e-07  Delta 1.686304996664197  err 3.80e-11  slope -1.733e-04  z -0.554
+  242.7052951812744  old 242.705295   shift +1.81e-07  Delta 1.686176188872704  err 3.40e-11  slope -1.722e-04  z -0.918
+  243.6366177558899  old 243.636618   shift -2.44e-07  Delta 1.686016275506437  err 2.90e-11  slope -1.710e-04  z +1.440
+  244.6366177558899  old 244.636618   shift -2.44e-07  Delta 1.685845911397564  err 3.80e-11  slope -1.700e-04  z +1.092
+  245.1366177558899  old 245.136618   shift -2.44e-07  Delta 1.685761245195318  err 3.70e-11  slope -1.690e-04  z +1.115
+  245.6366177558899  old 245.636618   shift -2.44e-07  Delta 1.685676920112342  err 4.00e-11  slope -1.693e-04  z +1.033
+largest |z|: D 239.5140625 z -2.531
+exit 0

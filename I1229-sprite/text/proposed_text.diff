@@ -1,0 +1,124 @@
+--- a/README.md
++++ b/README.md
+@@ -573,5 +573,5 @@
+   ([Is the period analytic in 1/D?](#is-the-period-analytic-in-1d)).
+-- **Δ for D = 250–400** is the 1/n series fitted to the rows up to D = 245.64 (track C, `hp/track_c.py real`): 1.684955205950
+-  ± 8.54×10⁻¹¹ at D = 250, 1.678171015415 ± 1.35×10⁻¹⁰ at 300 and 1.669658064105 ± 2.58×10⁻¹⁰ at 400. Its limit,
+-  1.6438937453 ± 2.26×10⁻⁹, lies inside the Δ∞ above. Each ± is a spread over fit choices, calibrated on planted
++- **Δ for D = 250–400** is the 1/n series fitted to the rows up to D = 245.64 (track C, `hp/track_c.py real`): 1.684955205947
++  ± 8.70×10⁻¹¹ at D = 250, 1.678171015413 ± 1.45×10⁻¹⁰ at 300 and 1.669658064102 ± 2.86×10⁻¹⁰ at 400. Its limit,
++  1.6438937452 ± 2.66×10⁻⁹, lies inside the Δ∞ above. Each ± is a spread over fit choices, calibrated on planted
+   functions. It is not a bound, and it is conditional on Δ being analytic in 1/n below D = 245, up to exponentially
+--- a/notes/LARGE_D_WALL.md
++++ b/notes/LARGE_D_WALL.md
+@@ -616,4 +616,4 @@
+ - The error is E = max(h, s): h is half the range of those fits, and s the central fit's propagated data error.
+-- On the real data D₀ = 10, with 19 fits used (χ²/dof 0.14–3.4). The central fit's residuals on D 150–245 are at most
+-  2.7σ (rms 0.44σ, at most 9.6×10⁻¹¹).
++- On the real data D₀ = 10, with 19 fits used (χ²/dof 0.06–3.3). The central fit's residuals on D 150–245 are at most
++  0.72σ (rms 0.10σ, at most 2.9×10⁻¹¹).
+ - **Error kind:** a spread over fit choices, calibrated on planted functions. It is not a bound, and it is conditional
+@@ -624,6 +624,6 @@
+ |---|---|---|
+-| 250 | 1.684955205950 | 8.54×10⁻¹¹ |
+-| 300 | 1.678171015415 | 1.35×10⁻¹⁰ |
+-| 400 | 1.669658064105 | 2.58×10⁻¹⁰ |
+-| ∞ | 1.6438937453 | 2.26×10⁻⁹ |
++| 250 | 1.684955205947 | 8.70×10⁻¹¹ |
++| 300 | 1.678171015413 | 1.45×10⁻¹⁰ |
++| 400 | 1.669658064102 | 2.86×10⁻¹⁰ |
++| ∞ | 1.6438937452 | 2.66×10⁻⁹ |
+ 
+@@ -634,2 +634,5 @@
+     them.
++  - **Why they moved again.** The twelve chain_fit rows at D 239.03–245.64 are fitted at their own D, not at D rounded to
++    6 decimals (#1229). That moved Δ(250), Δ(300), Δ(400) and the limit by −2.7×10⁻¹², −1.8×10⁻¹², −3.3×10⁻¹² and
++    −4.8×10⁻¹¹, 0.01–0.03 E, and E up by 2–18%.
+ 
+@@ -1534,5 +1537,5 @@
+ ```text
+-- **Δ for D = 250–400** is the 1/n series fitted to the rows up to D = 245.64 (track C, `hp/track_c.py`): 1.684955205950
+-  ± 8.54×10⁻¹¹ at D = 250, 1.678171015415 ± 1.35×10⁻¹⁰ at 300 and 1.669658064105 ± 2.58×10⁻¹⁰ at 400. Its limit,
+-  1.6438937453 ± 2.26×10⁻⁹, lies inside the Δ∞ above. Each ± is a spread over fit choices, calibrated on planted
++- **Δ for D = 250–400** is the 1/n series fitted to the rows up to D = 245.64 (track C, `hp/track_c.py`): 1.684955205947
++  ± 8.70×10⁻¹¹ at D = 250, 1.678171015413 ± 1.45×10⁻¹⁰ at 300 and 1.669658064102 ± 2.86×10⁻¹⁰ at 400. Its limit,
++  1.6438937452 ± 2.66×10⁻⁹, lies inside the Δ∞ above. Each ± is a spread over fit choices, calibrated on planted
+   functions. It is not a bound, and it is conditional on Δ being analytic in 1/n below D = 245, up to exponentially
+--- a/notes/QUADRATIC_FORMULA.md
++++ b/notes/QUADRATIC_FORMULA.md
+@@ -259,3 +259,3 @@
+ | README (48 fits to D 61.03) | 1.643893746 ± 1.5×10⁻⁸ | fit spread, corrected by a planted test |
+-| track C (1/n series to D 245.64, `hp/data/delta_series.csv`) | 1.6438937453 ± 2.26×10⁻⁹ | series fits |
++| track C (1/n series to D 245.64, `hp/data/delta_series.csv`) | 1.6438937452 ± 2.66×10⁻⁹ | series fits |
+ | quadratic (7,7,7), all points to D 245.64 | 1.643893745128 | none calibrated |
+--- a/check_numbers.py
++++ b/check_numbers.py
+@@ -3485,4 +3485,4 @@
+     t_wp = [(W, "column is 4.4×10⁻³⁷/p_min (err_kind \"weak pivot\")")]
+-    t_ser = [(W, "1.684955205950\n  ± 8.54×10⁻¹¹ at D = 250, 1.678171015415 ± 1.35×10⁻¹⁰ at 300 and 1.669658064105 ± 2.58×10⁻¹⁰ at 400.")]
+-    t_lim = [(W, "1.6438937453 ± 2.26×10⁻⁹, lies inside the Δ∞ above.")]
++    t_ser = [(W, "1.684955205947\n  ± 8.70×10⁻¹¹ at D = 250, 1.678171015413 ± 1.45×10⁻¹⁰ at 300 and 1.669658064102 ± 2.86×10⁻¹⁰ at 400.")]
++    t_lim = [(W, "1.6438937452 ± 2.66×10⁻⁹, lies inside the Δ∞ above.")]
+     t_fold = [(W, "at eight bases from D = 259.26 to 259.67 place a square-root"),
+@@ -3495,10 +3495,10 @@
+             ("the weak pivot's K", WP_K, 4.4e-37, 0.1e-37, t_wp),
+-            ("the series at D 250", val(ser["250.0"]), 1.684955205950, 1e-12, t_ser),
+-            ("its E at D 250", float(ser["250.0"]["E"]), 8.54e-11, 0.01e-11, t_ser),
+-            ("the series at D 300", val(ser["300.0"]), 1.678171015415, 1e-12, t_ser),
+-            ("its E at D 300", float(ser["300.0"]["E"]), 1.35e-10, 0.01e-10, t_ser),
+-            ("the series at D 400", val(ser["400.0"]), 1.669658064105, 1e-12, t_ser),
+-            ("its E at D 400", float(ser["400.0"]["E"]), 2.58e-10, 0.01e-10, t_ser),
+-            ("the series' limit", val(lim), 1.6438937453, 1e-10, t_lim),
+-            ("the limit's E", float(lim["E"]), 2.26e-9, 0.01e-9, t_lim),
++            ("the series at D 250", val(ser["250.0"]), 1.684955205947, 1e-12, t_ser),
++            ("its E at D 250", float(ser["250.0"]["E"]), 8.70e-11, 0.01e-11, t_ser),
++            ("the series at D 300", val(ser["300.0"]), 1.678171015413, 1e-12, t_ser),
++            ("its E at D 300", float(ser["300.0"]["E"]), 1.45e-10, 0.01e-10, t_ser),
++            ("the series at D 400", val(ser["400.0"]), 1.669658064102, 1e-12, t_ser),
++            ("its E at D 400", float(ser["400.0"]["E"]), 2.86e-10, 0.01e-10, t_ser),
++            ("the series' limit", val(lim), 1.6438937452, 1e-10, t_lim),
++            ("the limit's E", float(lim["E"]), 2.66e-9, 0.01e-9, t_lim),
+             ("the limit inside Delta_inf's bar (1 = yes)", int(abs(val(lim) - DINF) <= BAR), 1, 1, t_lim),
+@@ -3533,4 +3533,4 @@
+     items = []
+-    for D, v, e, ue in ((250.0, "1.684955205950", "8.54×10⁻¹¹", 1e-12), (300.0, "1.678171015415", "1.35×10⁻¹⁰", 1e-12),
+-                        (400.0, "1.669658064105", "2.58×10⁻¹⁰", 1e-12)):
++    for D, v, e, ue in ((250.0, "1.684955205947", "8.70×10⁻¹¹", 1e-12), (300.0, "1.678171015413", "1.45×10⁻¹⁰", 1e-12),
++                        (400.0, "1.669658064102", "2.86×10⁻¹⁰", 1e-12)):
+         r = rows[D]
+--- a/data/float64_audit.csv
++++ b/data/float64_audit.csv
+@@ -2000,10 +2000,10 @@
+ proposed_readme,the weak pivot's K,4.4e-37,1e-38,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+-proposed_readme,the series at D 250,1.68495520595,1e-12,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+-proposed_readme,its E at D 250,8.54e-11,1e-13,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+-proposed_readme,the series at D 300,1.678171015415,1e-12,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+-proposed_readme,its E at D 300,1.35e-10,1e-12,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+-proposed_readme,the series at D 400,1.669658064105,1e-12,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+-proposed_readme,its E at D 400,2.58e-10,1e-12,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+-proposed_readme,the series' limit,1.6438937453,1e-10,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+-proposed_readme,the limit's E,2.26e-09,1e-11,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
++proposed_readme,the series at D 250,1.684955205947,1e-12,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
++proposed_readme,its E at D 250,8.7e-11,1e-13,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
++proposed_readme,the series at D 300,1.678171015413,1e-12,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
++proposed_readme,its E at D 300,1.45e-10,1e-12,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
++proposed_readme,the series at D 400,1.669658064102,1e-12,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
++proposed_readme,its E at D 400,2.86e-10,1e-12,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
++proposed_readme,the series' limit,1.6438937452,1e-10,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
++proposed_readme,the limit's E,2.66e-09,1e-11,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+ proposed_readme,the limit inside Delta_inf's bar (1 = yes),1.0,1.0,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+@@ -2023,8 +2023,8 @@
+ proposed_readme,"the new plan's shift of D*, the largest",0.011,0.001,C,hp/export_delta_all.py;hp/track_c.py;hp/fold_table.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+-series_rows,the series' Delta at D 250,1.68495520595,1e-12,C,hp/track_c.py;hp/export_delta_all.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+-series_rows,the series' E at D 250,8.539999999999998e-11,1e-12,C,hp/track_c.py;hp/export_delta_all.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+-series_rows,the series' Delta at D 300,1.678171015415,1e-12,C,hp/track_c.py;hp/export_delta_all.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+-series_rows,the series' E at D 300,1.3500000000000002e-10,1e-12,C,hp/track_c.py;hp/export_delta_all.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+-series_rows,the series' Delta at D 400,1.669658064105,1e-12,C,hp/track_c.py;hp/export_delta_all.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+-series_rows,the series' E at D 400,2.5800000000000004e-10,1e-12,C,hp/track_c.py;hp/export_delta_all.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
++series_rows,the series' Delta at D 250,1.684955205947,1e-12,C,hp/track_c.py;hp/export_delta_all.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
++series_rows,the series' E at D 250,8.699999999999998e-11,1e-12,C,hp/track_c.py;hp/export_delta_all.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
++series_rows,the series' Delta at D 300,1.678171015413,1e-12,C,hp/track_c.py;hp/export_delta_all.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
++series_rows,the series' E at D 300,1.45e-10,1e-12,C,hp/track_c.py;hp/export_delta_all.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
++series_rows,the series' Delta at D 400,1.669658064102,1e-12,C,hp/track_c.py;hp/export_delta_all.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
++series_rows,the series' E at D 400,2.86e-10,1e-12,C,hp/track_c.py;hp/export_delta_all.py,complete,,"audited, no float64 call",,,,,,,,,OK,,,,,,,,,,,,,,,"the audited runs reached no routine of the list on the path (mpmath, flint, python or stored data)",
+ full_solves,"Delta_inf of the 20-point fit, past 1.6438937451",2.5357513722869e-11,1e-24,S,hp/ladder_fit.py;hp/export_delta_all.py,partial,,audited,raw_export_delta_all,7.417401845737264e-17,7.417401845737264e-17,60.99063495102203,np.exp,hp/export_delta_all.py:projector_err,49,531.6692254122738,OK,531.6692254122738,OK,,,,3.5602588595784754e-17,6.832067107335299e-17,3.567411405679328e-17,314,,,,,, ...

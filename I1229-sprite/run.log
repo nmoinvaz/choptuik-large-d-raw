@@ -1,0 +1,33 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+`hp/track_c.py` now keys each row by its own D, and `hp/data/delta_series.csv` is regenerated. The full report is in `~/out1229/REPORT.md`. Nothing is committed or pushed. The changes are uncommitted in `~/w1229`.
+
+**The fix.** Each row is read the way it was solved: dd and qd rows at the double, chain_fit rows at the decimal of their D string, nothing rounded. The patch is 38 lines added and 9 removed, with no new file. The regenerated `delta_series.csv` is byte-equal to #1224's.
+
+**What moves.** The Δ shifts stay inside the quoted E. Δ(250), Δ(300), Δ(400) and the limit move by −2.69e-12, −1.83e-12, −3.28e-12 and −4.81e-11, which is 0.013–0.031 of the old E. E grows by 1.9%, 7.4%, 10.9% and 17.7%. All 170 rows of the file change.
+
+**`check_numbers.py`.** The same 14 items fail as in #1224. The report lists file:line, old value, new value and change in units of E for each.
+
+**Numbers `check_numbers.py` does not see:**
+- `notes/QUADRATIC_FORMULA.md:260` (the limit).
+- `notes/LARGE_D_WALL.md:617-618` (the central fit's residuals).
+- 12 series rows in `hp/data/delta_replaced.csv`, which I rebuilt without raw data.
+- `hp/data/track_c_fold.json` and the fold numbers in `README.md:2080` and `notes/LARGE_D_WALL.md:666-684`.
+
+**Control.**
+- **All rows:** with every chain_fit key rounded again, the csv is byte-equal to the old one and all 14 items pass again.
+- **One row:** the row I picked beforehand (D 239.5140625, largest |z| 2.53) restores 0 of 14 items, so the control as you worded it is not met.
+- **Sweep:** two other rows restore one coarse item each, E(250) in `series_rows`. No single row restores a Δ item.
+
+**Proposed text.** The diffs are in `~/out1229/text/` and are not applied to `~/w1229`. The main diff covers `README.md`, `notes/LARGE_D_WALL.md`, `notes/QUADRATIC_FORMULA.md`, `check_numbers.py` and 14 cells of `data/float64_audit.csv`. On a copy of the tree it makes `hp/checks_partial.py` pass 2583 of 2583 items. The fold refresh is a separate diff on top, also 2583 of 2583.
+
+**Problems found beyond this fix:**
+- The stored `track_c_fold.json` does not reproduce on unpatched main. 12 of the 18 items of `check_numbers.track_c_fold` fail on a fresh run of the old code.
+- `check_numbers.py` never reruns `track_c.py`, so a revert of the fix passes every check.
+
+**Not done.**
+- **Raw-data tools:** `export_delta_all.py RAWDIR --verify` needs the raw clone, and `hp/jump.py series_check` needs hpkernel. I rebuilt the 12 `delta_replaced.csv` rows with the exporter's own functions instead.
+- **Other `load_real` users:** I left `track_c_direct.py` and `trackc_at.py` alone.
+- **Files not applied to `~/w1229`:** `~/out1229/delta_replaced.diff` and the refreshed `track_c_fold.json`. The rebuilt `hp/data/delta_replaced.csv` is not applied either.
+
+I used 2 API calls and one `git ls-remote`, and the raw output of these runs is not in the raw-data repository.
+exit 0

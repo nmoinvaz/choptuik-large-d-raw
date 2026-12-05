@@ -1,0 +1,6 @@
+a = 0: D0 10, 124 accepted, 7 at D_min 10, 19 used; against the stored rows: 300 3.0e-30 (E 1.35e-10), 400 3.1e-30 (E 2.58e-10), inf 4.8e-30 (E 2.26e-09) -> reproduced
+D*_p 259.903 a +: |a|_max 2.31e-10 (set by the D_min-10 fits 1/(D-2) K18, 1/(D-1) K18, 1/D K16), first change of any fit 1.54e-10; 0.9x: D0 10, 5 at D_min 10, resid 7.06, shift/E 250 2.51, 300 2.68, 400 2.59, inf 1.53; 1.1x: D0 20, 2 at D_min 10 -> verified
+D*_p 259.903 a -: |a|_max 2.19e-10 (set by the D_min-10 fits 1/(D-2) K18, 1/(D-1) K18, 1/D K16), first change of any fit 6.48e-11; 0.9x: D0 10, 5 at D_min 10, resid 8.09, shift/E 250 2.25, 300 2.42, 400 2.35, inf 1.40; 1.1x: D0 20, 3 at D_min 10 -> verified
+a = 0.035 at D*_p 259.903 (the chain's fold): D0 None, 0 of 135 accepted, 0 at D_min 10 -> flagged
+checks: a = 0 reproduces; the chain's fold flagged; bounds all verified
+nice -n 10 ~/venv/bin/python track_c_fold.py run --Ds=259.903   86.36s user 0.52s system 98% cpu 1:28.00 total
