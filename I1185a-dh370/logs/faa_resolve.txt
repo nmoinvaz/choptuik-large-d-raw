@@ -1,0 +1,26 @@
+  line 2 is in <module>: ok
+  line 6 is in f: ok
+  line 13 is in C.m.inner: ok
+  line 16 is in C: ok
+  line 14 is in C.m: ok
+  a lambda belongs to its def: ok
+  a defined function resolves: ok
+  <module> resolves: ok
+  a function that is not there does not: WRONG 
+  a file that is not there does not: WRONG 
+  a line number is not an anchor: WRONG 
+  a table whose rows are the items and whose anchors resolve is fresh: ok
+  a check with an item and no row is found: ok
+  a check with a row and no item is found: ok
+  a check with a row too many is found: ok
+  a label that moved with the data is not staleness: ok
+  a renamed function is found in `where`: WRONG ([], [], [])
+  a renamed function is found in `tol_func`: WRONG ([], [], [])
+  a missing file is found in the runs table: WRONG ([], [], [])
+  a renamed function is found in the registry: WRONG ([], [], [])
+  two runs of one script in two commits resolve to the function of each: ok
+  a site with `fn` is left to the table: ok
+  a file of the run's script's directory is found: ok
+  a line whose statement lacks the audited call stops the resolution: ok
+  two files of one name, the script in neither, stop the resolution: ok
+selftest: FAIL (7)

@@ -1,0 +1,34 @@
+== audit
+SELFTEST PASS
+audit --mutate=ufunc exit 1
+audit --mutate=math exit 1
+audit --mutate=poly exit 1
+audit --mutate=fft exit 1
+audit --mutate=linalg exit 1
+audit --mutate=scipy_linalg exit 1
+audit --mutate=fit exit 1
+audit --mutate=blas exit 1
+audit --mutate=reduce exit 1
+audit --mutate=tol exit 1
+audit --mutate=rewrite exit 1
+audit --mutate=stage exit 1
+audit --mutate=anchor exit 1
+== table
+selftest: PASS
+table --mutate=margin exit 1
+table --mutate=exclude exit 1
+table --mutate=notrun exit 1
+table --mutate=transcription exit 1
+table --mutate=resolved exit 1
+table --mutate=stages exit 1
+table --mutate=anchors exit 1
+== stages
+selftest: PASS
+== anchors
+selftest: PASS
+anchors --mutate=resolve exit 1
+anchors --mutate=guard exit 1
+anchors --mutate=stale exit 1
+SELFTESTS DONE
+la_sites exit 0
+la_sites_selftest exit 0
