@@ -1,0 +1,28 @@
+mutated: the ladder record's row at D 250.0 given the kind chain_fit
+DIFFERS: chain_fit D 250.0: its run holds the harmonics on a trend
+chain: skipped anm_pin3 states outside anm_run.py runs in I874-mac, I900-mac, anm-mac/stall153
+chain_fit: 344 states from T81/conv_pin5_D73.0000_D73.000000.npz to I603-win2/chain_nsr/anm_pin3_D259.8997.npz
+chain: 313 states from T75/pin7_D73.2657.npz to T129-win2/chain5/anm_pin3_D214.8840.npz
+fit d6: 202 states from T81/conv_pin5_D73.0000_D73.000000.npz to I608-dh610/restart3_d6/anm_pin3_D253.7855.npz
+fit d10: 215 states from T81/conv_pin5_D73.0000_D73.000000.npz to I608-dh610/restart3_d10/anm_pin3_D253.8974.npz
+chain_fit D 259.89965274348674 (I603-win2/chain_nsr/anm_pin3_D259.8997.npz): no LU pivot stored yet, so the row waits for it
+DIFFERS: chain_fit D 250.0: err_terms 'err_resid:estimator:4.5e-30;err_tail:estimator:2.1e-25;err_steps:estimator:0.0e+00;err_ks:estimator:0.0e+00;err_kc:estimator:0.0e+00;err_kt:estimator:0.0e+00;err_arith:estimator:1.0e-30;missing:err_xcheck_horizon|err_xcheck_M|err_xcheck_machine|err_xcheck_kernel' against None
+DIFFERS: data/ladder_fit_band.csv was predicted from other ladder records (input 18761d4732b3, the table's e4c765e1d184): rerun i1087/predict.py and ladder_band.py
+  ladder_fit: 148 rows, 10 check D of the file hold direct solves
+  weak pivot: 15 of 16 chain_fit rows past 245.64 within their err of the series; largest |chain - series|/err 0.502 at D 252.61346756517887
+  M: 1194 of 2541 rows carry it from their source
+Traceback (most recent call last):
+  File "D:\choptuik-i1178g\hp\export_delta_all.py", line 1693, in <module>
+    ok = verify(rows, "" if opts.get("mutate") == "companion" else opts.get("mutate", ""))
+  File "D:\choptuik-i1178g\hp\export_delta_all.py", line 1567, in verify
+    want = row_seconds(r)
+  File "D:\choptuik-i1178g\hp\export_delta_all.py", line 1124, in row_seconds
+    hit = [x for x in _recs(os.path.join(d, "anm_run.jsonl"))
+                      ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\choptuik-i1178g\hp\export_delta_all.py", line 1075, in _recs
+    _RECS[f] = records(f)
+               ~~~~~~~^^^
+  File "D:\choptuik-i1178g\hp\export_delta_all.py", line 444, in records
+    return [json.loads(line) for line in open(os.path.join(RAW, f)) if line.strip()]
+                                         ~~~~^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\nathan\\Source\\raw-pinned-i1177\\I1098-mac-a/ladder_records/D250\\anm_run.jsonl'
