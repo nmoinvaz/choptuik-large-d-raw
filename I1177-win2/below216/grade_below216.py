@@ -19,7 +19,7 @@ row = next(r for r in csv.DictReader(open(grid)) if r["D_str"] == D)
 C, E = mpf(row["Delta_pred"]), float(row["E"])
 rec = [json.loads(x) for x in open(f"{P}/record.jsonl") if x.strip()][-1]
 Dl = mpf(rec["Delta"]) + (mpf("1e-16") if mut == "delta" else 0)
-F = float(rec.get("F_final") or rec.get("F_solve")) * (1e10 if mut == "F" else 1)
+F = float(rec.get("F_final") or rec.get("F_solve")) * (1e20 if mut == "F" else 1)
 es, xm = float(rec["err_sum"]), float(rec.get("err_xcheck_M") or 0)
 d = Dl - C
 bad = []

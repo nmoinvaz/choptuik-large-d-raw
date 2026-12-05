@@ -17,3 +17,15 @@ Basis: mm5's P3 at 4 threads (guess + jump 13 s, ks gate + h5-h11 759 s, h13 428
 Guess distance: −2.93e-8 (the model), stop if the recorded guess is off the converged jump by more than 2.9e-7 or the jump does not converge. B1 |direct − C| ≤ E = 1.0187938315024635e-17, C 1.693616144903736113642057552040350077554,
 predicted share of E 0.076 to 0.078 (|direct − C| 7.8e-19 to 8.0e-19); B2, B3 as in `../step3/plan_below216.md` section 5. c23 model 7.1e-26 (cap 1e-25 not reached: KMAX 23).
 Sources (M 32 h13 states): P3 `release_ls_h13_D216.1312.npz` (blob 3dd11cbb), P2 `..._D228.1312.npz` (c49818ae), P1 `..._D245.6366.npz` (364bdd67).
+
+## Step 1 actual (D 206.0, 4 threads): 15:47:20 to 17:04:34 UTC, 77.2 min
+
+guess + jump 14 s; ks gate + h5-h11 10.3 min (predicted 14); h13 6.7 min (8.5); tail 51.8 min (66); k* 8.1 min (10.5); total 77.2 min (100): 0.77 of the prediction at every stage, none late.
+direct − C −8.06e-19 = 0.0791 E (predicted band 0.076 to 0.078); err_sum 6.44e-20; c23 −7.02e-26 (model 7.14e-26), r 0.00753; the guess 2.9292e-8 off (model 2.93e-8).
+
+## Step 2, D 196.0 (degree 2, KMAX 23, 6 threads: the one later step at 6, to measure the scaling), written before the run
+
+Sources (M 32 h13): D 206.0 (blob 9c457c5b), P3 (3dd11cbb), P2 (c49818ae). Guess distance with D 206's real Delta: −2.9294e-8 (limit 2.93e-7). C 1.696119945010719994220678571260734638682, E 2.5410962020015883e-17, predicted share of E 0.098 to 0.101
+(the log-log slope of the share against 250 − D is 1.04, 1.13, 1.18 over the four solves; |direct − C| 2.5e-18 to 2.6e-18). c23 model 9.0e-26 (the model read 1.7% high at D 206; the cap 1e-25 is 12% above it): KMAX 23, h25 if the kmax rule says so after h23.
+Stage times: step 1's actuals grown by 1 + 0.0063 (206 − 196) = 1.063, as at 4 threads: guess + jump 15 s, ks gate + h5-h11 11 min, h13 7 min, tail 55 min, k* 8.5 min, total 82 min at 4 threads; at 6 threads the scaling is unmeasured
+(0.65 to 1.0 of that: 53 to 82 min). The sentinel's 2x limits are twice the 4-thread figures (22, 14, 110, 17 min; job 165 min), so a 6-thread run inside them is not late; the point of this step is the measured ratio to 82 min.
