@@ -1,0 +1,43 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+Steps 1–4 of #1196 are done and the report is in `~/out1196/REPORT.md`. On the closing, the answer is "undetermined".
+
+**Verdict**
+- **Direction.** The nearest singularity of every low-D disc is a conjugate pair at x_a ± iR, perpendicular to the real axis (φ ≈ 1.57 rad; checked by sign pattern and a two-term recurrence fit). This holds for all 52 discs at D 3.04–3.1.
+- **Radius.** In float64, R ≈ 0.11·g/ω (range 0.085–0.134), where g is the gap min c − x_a at the disc's own point. At the valley R falls as the gap closes: 1.3e-4 (D 3.1), 1.5e-5 (D 3.05), 4.6e-6 (D 3.045).
+- **What limits each disc.** Neither the center series' strip singularity nor the valley: R is 10–1000× below √(x_a² + x_c²).
+- **z − c² for complex θ.** It does not vanish where the data can be evaluated (|Im θ| ≲ 0.04). The smallest |x − c|/g there is 0.62–1.0. A local quadratic model puts the complex zero at |Im θ| = √(2g/κ) ≥ 0.065, outside that range. That zero position is extrapolated, not measured.
+- **The closing.** The pair reaches the real axis at the valley as g → 0, but the same pair with the same law sits at every x_a. The discs cannot tell whether it belongs to the solution or to the x-chart (the "wall" of LOW_D_SONIC).
+
+**What changed the reading**
+- **Float64 radii are floor-limited.** Beyond order 5–10 the float64 Taylor coefficients are noise, and R falls as 1/M.
+- **50-digit check.** The same recursion in mpmath at 50 digits on the stored double-double nodes gives radii 1.26–1.72× larger.
+- **M trend.** At D 3.7 the exact radius levels off with M (1.9e-2, 9.1e-3, 8.8e-3 at M 128, 192, 256). At D 3.0812 it is still falling at M 320 (8.9e-4, 5.9e-4, 5.0e-4 at M 192, 256, 320).
+- **Consequence.** No low-D radius here is M-converged, so none should be quoted as the solution's radius.
+
+**Controls (step 4)**
+- **Chain against hp's plans.** My float64 order-36 Taylor steps, chained along hp's stored plans, reproduce every stored node: 5.1e-15 at D 4 and ≤ 1.4e-13 at D 3.1–3.04. The bar was 1e-9.
+- **Planted disc sums at D 4.** The disc about x_a = 0.02 reproduces the stored node at 0.01 (0.63 R away) to 6e-15. It diverges at node 0.05 (1.9 R away), as it should.
+- **Marcher comparison.** The low-D disc sums agree with the DOP853 marcher to ≤ 4.4e-10.
+- **Mutations.** Five mutated recursions, 16 runs in total, all fail by 4–8 orders over the bars.
+- **Estimators.** The estimator controls pass.
+
+**Not done**
+- No exact-arithmetic discs at the valley points. Marched data carry a 1e-13 floor, so they can't serve as exact data.
+- No exact discs above M 384.
+- No Padé.
+- No valley disc below the closing, because there the band meets x = c. A gap ladder down to g = 1.5e-4 replaces it.
+- Nothing pushed (no credentials).
+
+**What should follow**
+1. Exact discs from hp's own double-double (or wider) kernel at D 3.045, M 384 and 512.
+2. Discs in the warped chart at D 3.04. If their radius stays finite while the x-chart R → 0, the closing is the chart's wall and the verdict becomes "no".
+3. A θ-resolved state (M ≥ 600) just above the closing.
+
+**Discrepancies**
+- The #1193 claim that real-axis discs are limited only by √(x_a² + x_c²) is a true upper bound but not what hp's marching faces. hp's plan steps are 0.21–0.46 of R.
+- Domb–Sykes and the ratio test on the sup norm are unreliable for a pair at ±i, so I used the two-term fit as the headline.
+- D 4 has no node at x_a = 0.005; I marched back from 0.01.
+- The brief names `~/w1185b` and `~/out1185b` in its first paragraph; I used `~/w1196` and `~/out1196`.
+
+The checkout is unchanged, so `~/out1196/i1196.patch` is empty. Scripts are in `~/out1196/scripts/`, results in `~/out1196/results/` and `tables/`. I also saved a memory note on the float64-floor finding.
+exit 0
