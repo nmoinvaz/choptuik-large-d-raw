@@ -1,0 +1,28 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+I've written `~/out1200/REPORT.md` with verdicts first. #1200: nothing kinked, and g crosses zero at D_c = 3.0431231. #1201: undecided under the rule. Nothing was committed, pushed or posted, and `~/w1200` is clean.
+
+## #1200: the family is smooth through the closing
+- **g(D)**: no kink in any of the four resolved windows (18–28 rows). The largest |z| was 3.3, against the rule's 6. The kink g could still hide is ≤ 5.4×10⁻⁹ to 1.5×10⁻⁸ for a slope jump, 6.6×10⁻⁹ to 2.6×10⁻⁸ for |u|^{3/2}, and 1.4×10⁻⁸ to 2.6×10⁻⁸ for u ln|u|, at 3σ. These are the kink term's size at |D − D_c| = 0.01.
+- **Δ(D)**: no kink either, in the one window where a smooth fit reaches the noise (D ≤ 3.05) and in D ≤ 3.125 under the conservative error model. The 3σ limits are about 5×10⁻⁹ to 1.35×10⁻⁸.
+- **D_c** = 3.0431231, with spread over fit choices ±3×10⁻⁸ and estimator sd 4–8×10⁻⁹. This is 3.1×10⁻⁶ above #926's 3.043120, and 1.1×10⁻⁶ above the top of its quoted spread.
+- **g′(D_c)** = 0.056816 and g″(D_c) = −0.4601, identical to six digits in four windows.
+
+How g is defined: the continuum minimum of c − x on both charts. The runners' `min(c − x)` is a grid minimum, up to 4×10⁻⁷ higher. I recomputed g from the stored states in float64. It matches hp's own double-double stepper to 8.5×10⁻¹¹. Four rows (D 3.04335–3.044375) are hp's stored records, because those states are not in the raw repository.
+
+## #1201: undecided by the pre-registered rule
+- **Planted identification** misses the 90 % bar in the only window where a family fits at the noise (ε ≤ 0.05): 65 % for the finite-limit truth, 24 % for the power-law truth, 79 % for the third. The leave-one-out verdict itself is "finite" in all 15 cells.
+- **The proposed power law is excluded.** The χ² of the power-law fit is 5.6×10⁴ at p = 0.15 against 17 at p = 0.02, and the fit's p sits at its lower bound. Planted p = 0.1 or 0.15 data are called "power" 100/100, and the real rows never are.
+- **Predictions** in the resolved window: Δ(3.02) = 2.2033, Δ(3.01) = 2.064, and Δ(3) ≈ 1.85 for the finite-limit family. Δ(3) spreads 1.82–1.87 over error models and windows, with a planted selection bias of −0.03.
+- **Next D that decides it: 3.010.** One extra point of error 10⁻⁶ there identifies all three planted truths at ≥ 90 %.
+
+## Things that went wrong or were changed
+- **Smooth part in w.** I switched the smooth part of the fits to a polynomial in w = √(D−3) − √(D_c−3) instead of u = D − D_c. A polynomial in D − D_c cannot reach noise level because D = 3 sits 0.043 from D_c. Kink terms stay in u.
+- **Amendment 2: |z| ≥ 6.** The pre-registered |z| ≥ 5 gave 7.0 % and 5.7 % false positives in window 3.0625. I raised it to 6.
+- **Amendments 3 and 4 are additive.** The rule's pairwise check for the extra point failed its own planted test. I added an identification-with-extra-point run and a fixed-p run. Neither changes the verdict word.
+- **The `noerr` control failed as written.** With all σ = 10⁻⁶ the verdict stays "finite", because the rule never requires the winning leave-one-out score to sit at the noise level. It is reported as a defect of the rule, not repaired.
+- **Process cap.** One launch of six processes was refused under the four-process cap, and I reran it as one sequential script.
+
+Beyond the controls above, the report also discusses: a borderline "resolved" label on window 3.1; the "Δ(3) ≈ 1.7" in #1201 being the one-term √ε estimate; and the "differ by 0.009 at 3.02" appearing only in the misfit 0.7 window.
+
+Everything is in `~/out1200/`: `REPORT.md` (the pass rules are Appendix A, from `PROTOCOL.md`), `scripts/reproduce.sh` for the commands in order, and `results/`. To push into the raw-data repository as `I1200-sprite/`: scripts, results, `PROTOCOL.md`, `REPORT.md`.
+exit 0

@@ -1,0 +1,108 @@
+{
+  "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1200",
+  "repository_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d",
+  "labels_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1200/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1200/comments",
+  "events_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1200/events",
+  "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1200",
+  "id": 6813076120,
+  "node_id": "I_kwDOVPE7OM8AAAABlhdKmA",
+  "number": 1200,
+  "title": "Low D: is the family smooth through the sonic closing? g(D) and Δ(D) across D 3.0431",
+  "user": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 12997259213,
+      "node_id": "LA_kwDOVPE7OM8AAAADBrJvzQ",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/running",
+      "name": "running",
+      "color": "d93f0b",
+      "default": false,
+      "description": "A runner has started this task",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13024431223,
+      "node_id": "LA_kwDOVPE7OM8AAAADCFEMdw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/area:%20low%20D",
+      "name": "area: low D",
+      "color": "ededed",
+      "default": false,
+      "description": "Area of the work",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-05T14:46:36Z",
+  "updated_at": "2026-12-05T14:46:36Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "OWNER",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "**What.** Test whether the critical family is smooth (analytic in D) through the sonic closing at D_c ≈ 3.0431, using the valley's gap g(D) = min over the domain of (c − x) and Δ(D) on both sides.\n\n**Why.** It is the main physics claim behind #1153: below D_c the tilted chart continues *the same* family. A kink or a non-analytic term at D_c would mean the continuation is a different object. Related: #997 (Δ's Taylor series at D 3.1 continued below D*).\n\n**What the data suggest (rough, from runner reports and #1196; the task recomputes them from the stored states).** g crosses zero linearly, with a slope that drifts smoothly:\n\n| D | g | g / (D − 3.0431) |\n|---|---|---|\n| 3.1 | 2.83e-3 | 0.050 |\n| 3.05 | 3.81e-4 | 0.055 |\n| 3.045 | 1.06e-4 | 0.056 |\n| 3.033 (M 384, tilted) | −6.03e-4 | 0.060 |\n| 3.031 (M 320, tilted) | −7.31e-4 | 0.060 |\n| 3.030 (M 320, tilted, not converged) | −7.96e-4 | 0.061 |\n\n**Steps.**\n1. Recompute g(D) from every stored converged state on both sides (above: `hp/data/delta_dd_lowD.csv`'s states in raw T82-win, I1153-*; below: the tilted-chart states in raw I1153-dh610, I1153-macm3), with the same definition of g on both charts (say how the tilted chart's c − x is evaluated).\n2. Before fitting, write the models and the pass rule: (a) smooth: a polynomial in (D − D_c) of degree k chosen by leave-one-out; (b) smooth + kink: add |D − D_c|^(3/2), or (D − D_c) ln|D − D_c|, or a jump in slope. Planted truths: the smooth fit plus each kink term at several sizes, with the data's own errors as noise; report the smallest kink each test detects.\n3. The same for Δ(D): the double-double rows 3.04315–3.1 (`delta_dd_lowD.csv`, best rows) and the tilted-chart rows below D_c (3.0425 down to 3.031; 3.030 when #1153 converges it), each with its error (resolution change, tail estimate).\n4. Report D_c from g's zero with its spread over fit choices.\n\n**Acceptance (each can fail).** The planted kinks above a stated size are detected and the smooth plants are not flagged; on the real data the smooth model is or is not preferred, with the size of the largest kink the data exclude. A control that fires on real data is a result, not a threshold to move.\n\n**Where.** Desk work on stored states: a sprite (light), then t5 reviews.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1200/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1200/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}
