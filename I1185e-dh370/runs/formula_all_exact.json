@@ -1,0 +1,94 @@
+{
+ "bar": {
+  "ok": 10.0,
+  "watch": 1.0
+ },
+ "dps": 50,
+ "sites": [
+  {
+   "func": "np.exp",
+   "where": "final_fit.py:84",
+   "calls": 24,
+   "audited": 20,
+   "max_err": 9.702265622024529e-17,
+   "max_err_result": 9.702265622024529e-17,
+   "max_cond": 2.983229999999999,
+   "shapes": [
+    []
+   ],
+   "tol": null,
+   "err_last": 7.416504677964842e-18,
+   "cond_last": 1.9116000000000006,
+   "by_via": {
+    "main>exact_refit>data>load_all>step_converged": {
+     "audited": 8,
+     "max_err": 9.702265622024529e-17,
+     "max_err_result": 9.702265622024529e-17,
+     "max_cond": 2.983229999999999
+    },
+    "main>exact_refit>gamma_data>data>load_all>step_converged": {
+     "audited": 8,
+     "max_err": 9.702265622024529e-17,
+     "max_err_result": 9.702265622024529e-17,
+     "max_cond": 2.983229999999999
+    },
+    "main>exact_restart_spread>data>load_all>step_converged": {
+     "audited": 4,
+     "max_err": 4.577304169215191e-17,
+     "max_err_result": 4.577304169215191e-17,
+     "max_cond": 1.9116000000000006
+    }
+   },
+   "rows": [
+    {
+     "func": "np.exp",
+     "where": "final_fit.py:84",
+     "via": "main>exact_refit>data>load_all>step_converged",
+     "shape": [],
+     "cond": 1.3175999999999999,
+     "err": 4.577304169215191e-17,
+     "err_result": 4.577304169215191e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "final_fit.py:84",
+     "via": "main>exact_refit>data>load_all>step_converged",
+     "shape": [],
+     "cond": 1.533599999999999,
+     "err": 1.5967072435518852e-17,
+     "err_result": 1.5967072435518852e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "final_fit.py:84",
+     "via": "main>exact_refit>data>load_all>step_converged",
+     "shape": [],
+     "cond": 1.7496000000000003,
+     "err": 4.281289439328721e-17,
+     "err_result": 4.281289439328721e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "final_fit.py:84",
+     "via": "main>exact_refit>data>load_all>step_converged",
+     "shape": [],
+     "cond": 1.9116000000000006,
+     "err": 7.416504677964842e-18,
+     "err_result": 7.416504677964842e-18
+    },
+    {
+     "func": "np.exp",
+     "where": "final_fit.py:84",
+     "via": "main>exact_refit>data>load_all>step_converged",
+     "shape": [],
+     "cond": 2.122199999999999,
+     "err": 9.702265622024529e-17,
+     "err_result": 9.702265622024529e-17
+    }
+   ],
+   "err_median": 4.281289439328721e-17,
+   "err_p90": 9.702265622024529e-17
+  }
+ ],
+ "skipped": []
+}

@@ -1,0 +1,35 @@
+5 points, D = 5.0 .. 9.0
+  D   5.00  Delta 0.783343900  lambda 4.6401735  gamma 0.2155092
+  D   6.00  Delta 0.911528087  lambda 3.7655548  gamma 0.2655651
+  D   7.00  Delta 0.963987801  lambda 3.3814294  gamma 0.2957329
+  D   8.00  Delta 0.983790466  lambda 3.1625287  gamma 0.3162027
+  D   9.00  Delta 0.988204599  lambda 3.0185374  gamma 0.3312863
+
+variable 1/n, D >= 5.0 (5 points)
+  deg 2: lambda_inf free 2.65761 (rms 6.6e-03) | lambda_inf = 2: rms 1.8e-03 (ratio 0.3) | Delta_inf 0.93017 (rms 1.7e-03)
+  deg 3: lambda_inf free 2.14649 (rms 1.1e-04) | lambda_inf = 2: rms 3.4e-04 (ratio 3.0) | Delta_inf 0.79657 (rms 9.2e-05)
+
+variable 1/n, D >= 6.0 (4 points)
+  deg 2: lambda_inf free 2.45754 (rms 1.0e-03) | lambda_inf = 2: rms 6.5e-04 (ratio 0.6) | Delta_inf 0.87845 (rms 4.0e-04)
+
+variable 1/D, D >= 5.0 (5 points)
+  deg 2: lambda_inf free 3.95333 (rms 1.6e-02) | lambda_inf = 2: rms 7.0e-03 (ratio 0.4) | Delta_inf 0.63512 (rms 5.1e-04)
+  deg 3: lambda_inf free 0.55490 (rms 1.3e-03) | lambda_inf = 2: rms 6.5e-04 (ratio 0.5) | Delta_inf 0.74150 (rms 2.3e-05)
+
+variable 1/D, D >= 6.0 (4 points)
+  deg 2: lambda_inf free 3.03898 (rms 2.3e-03) | lambda_inf = 2: rms 7.5e-04 (ratio 0.3) | Delta_inf 0.66353 (rms 9.3e-05)
+
+l = 1 against l = 0 at the same D:
+  D  5.00  lambda_0 2.420564  lambda_1 - lambda_0 2.219610  n (lambda_1 - lambda_0) 6.6588
+  D  6.00  lambda_0 2.325152  lambda_1 - lambda_0 1.440403  n (lambda_1 - lambda_0) 5.7616
+  D  7.00  lambda_0 2.272773  lambda_1 - lambda_0 1.108657  n (lambda_1 - lambda_0) 5.5433
+  D  8.00  lambda_0 2.238557  lambda_1 - lambda_0 0.923972  n (lambda_1 - lambda_0) 5.5438
+  D  9.00  lambda_0 2.213933  lambda_1 - lambda_0 0.804605  n (lambda_1 - lambda_0) 5.6322
+  delta = c + a/n (+ b/n^2) on consecutive windows:
+    n = [3.0, 4.0]: c = -0.8972, coefficients [-0.8972, 9.3505]
+    n = [4.0, 5.0]: c = -0.2183, coefficients [-0.2183, 6.6349]
+    n = [5.0, 6.0]: c = +0.0005, coefficients [0.0005, 5.5405]
+    n = [6.0, 7.0]: c = +0.0884, coefficients [0.0884, 5.0134]
+    n = [3.0, 4.0, 5.0]: c = +0.8000, coefficients [0.8, -2.5301, 20.3667]
+    n = [4.0, 5.0, 6.0]: c = +0.4383, coefficients [0.4383, 0.7253, 13.1325]
+    n = [5.0, 6.0, 7.0]: c = +0.3080, coefficients [0.308, 2.1581, 9.2248]

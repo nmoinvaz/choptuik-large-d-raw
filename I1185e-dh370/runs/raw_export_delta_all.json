@@ -1,0 +1,389 @@
+{
+ "bar": {
+  "ok": 10.0,
+  "watch": 1.0
+ },
+ "dps": 50,
+ "sites": [
+  {
+   "func": "np.polyfit",
+   "where": "export_delta_all.py:770",
+   "fn": "hp/export_delta_all.py:extrapolate_fits",
+   "calls": 2,
+   "audited": 2,
+   "max_err": 4.1931635644354915e-13,
+   "max_err_result": 4.304826160868931e-13,
+   "max_cond": 1659328.2272661328,
+   "shapes": [
+    [
+     6
+    ]
+   ],
+   "tol": null,
+   "err_last": 4.1931635644354915e-13,
+   "cond_last": 1659328.2272661328,
+   "by_via": {
+    "verify>chain_rows>extrapolate_fits": {
+     "audited": 1,
+     "max_err": 4.1931635644354915e-13,
+     "max_err_result": 4.304826160868931e-13,
+     "max_cond": 1659328.2272661328
+    },
+    "verify>build>chain_rows>extrapolate_fits": {
+     "audited": 1,
+     "max_err": 4.1931635644354915e-13,
+     "max_err_result": 4.304826160868931e-13,
+     "max_cond": 1659328.2272661328
+    }
+   },
+   "rows": [
+    {
+     "func": "np.polyfit",
+     "where": "export_delta_all.py:770",
+     "via": "verify>chain_rows>extrapolate_fits",
+     "shape": [
+      6,
+      2
+     ],
+     "cond": 1659328.2272661328,
+     "err": 4.1931635644354915e-13,
+     "err_result": 4.304826160868931e-13,
+     "err_fitted": 1.031601239818555e-14,
+     "err_first": 4.304826160868931e-13,
+     "err_last": 4.1931635644354915e-13
+    },
+    {
+     "func": "np.polyfit",
+     "where": "export_delta_all.py:770",
+     "via": "verify>build>chain_rows>extrapolate_fits",
+     "shape": [
+      6,
+      2
+     ],
+     "cond": 1659328.2272661328,
+     "err": 4.1931635644354915e-13,
+     "err_result": 4.304826160868931e-13,
+     "err_fitted": 1.031601239818555e-14,
+     "err_first": 4.304826160868931e-13,
+     "err_last": 4.1931635644354915e-13
+    }
+   ],
+   "err_median": 4.1931635644354915e-13,
+   "err_p90": 4.1931635644354915e-13
+  },
+  {
+   "func": "np.exp",
+   "where": "export_delta_all.py:775",
+   "fn": "hp/export_delta_all.py:extrapolate_fits",
+   "calls": 248,
+   "audited": 23,
+   "max_err": 8.137158807131405e-17,
+   "max_err_result": 8.137158807131405e-17,
+   "max_cond": 15.2301518110404,
+   "shapes": [
+    []
+   ],
+   "tol": null,
+   "err_last": 3.848076642191891e-18,
+   "cond_last": 15.016619455575096,
+   "by_via": {
+    "verify>chain_rows>extrapolate_fits": {
+     "audited": 22,
+     "max_err": 8.137158807131405e-17,
+     "max_err_result": 8.137158807131405e-17,
+     "max_cond": 15.2301518110404
+    },
+    "verify>build>chain_rows>extrapolate_fits": {
+     "audited": 1,
+     "max_err": 3.848076642191891e-18,
+     "max_err_result": 3.848076642191891e-18,
+     "max_cond": 15.016619455575096
+    }
+   },
+   "rows": [
+    {
+     "func": "np.exp",
+     "where": "export_delta_all.py:775",
+     "via": "verify>chain_rows>extrapolate_fits",
+     "shape": [],
+     "cond": 15.2301518110404,
+     "err": 2.4682199896893685e-17,
+     "err_result": 2.4682199896893685e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "export_delta_all.py:775",
+     "via": "verify>chain_rows>extrapolate_fits",
+     "shape": [],
+     "cond": 15.191327746410252,
+     "err": 3.708350120646961e-17,
+     "err_result": 3.708350120646961e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "export_delta_all.py:775",
+     "via": "verify>chain_rows>extrapolate_fits",
+     "shape": [],
+     "cond": 15.113679617150183,
+     "err": 1.1676958542166153e-17,
+     "err_result": 1.1676958542166153e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "export_delta_all.py:775",
+     "via": "verify>chain_rows>extrapolate_fits",
+     "shape": [],
+     "cond": 15.016619455575096,
+     "err": 3.848076642191891e-18,
+     "err_result": 3.848076642191891e-18
+    },
+    {
+     "func": "np.exp",
+     "where": "export_delta_all.py:775",
+     "via": "verify>chain_rows>extrapolate_fits",
+     "shape": [],
+     "cond": 14.895294253606153,
+     "err": 6.088631931024953e-17,
+     "err_result": 6.088631931024953e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "export_delta_all.py:775",
+     "via": "verify>chain_rows>extrapolate_fits",
+     "shape": [],
+     "cond": 14.554067123068535,
+     "err": 8.137158807131405e-17,
+     "err_result": 8.137158807131405e-17
+    }
+   ],
+   "err_median": 3.708350120646961e-17,
+   "err_p90": 6.137330816959228e-17
+  },
+  {
+   "func": "np.exp",
+   "where": "export_delta_all.py:291",
+   "fn": "hp/export_delta_all.py:projector_err",
+   "calls": 314,
+   "audited": 24,
+   "max_err": 7.417401845737264e-17,
+   "max_err_result": 7.417401845737264e-17,
+   "max_cond": 60.99063495102203,
+   "shapes": [
+    []
+   ],
+   "tol": null,
+   "err_last": 3.567411405679328e-17,
+   "cond_last": 47.514084915317994,
+   "by_via": {
+    "verify>chain_rows>projector_err": {
+     "audited": 23,
+     "max_err": 7.417401845737264e-17,
+     "max_err_result": 7.417401845737264e-17,
+     "max_cond": 60.99063495102203
+    },
+    "verify>build>chain_rows>projector_err": {
+     "audited": 1,
+     "max_err": 3.567411405679328e-17,
+     "max_err_result": 3.567411405679328e-17,
+     "max_cond": 47.514084915317994
+    }
+   },
+   "rows": [
+    {
+     "func": "np.exp",
+     "where": "export_delta_all.py:291",
+     "via": "verify>chain_rows>projector_err",
+     "shape": [],
+     "cond": 60.99063495102203,
+     "err": 7.393731730218853e-17,
+     "err_result": 7.393731730218853e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "export_delta_all.py:291",
+     "via": "verify>chain_rows>projector_err",
+     "shape": [],
+     "cond": 60.85170144549931,
+     "err": 1.514686236126252e-17,
+     "err_result": 1.514686236126252e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "export_delta_all.py:291",
+     "via": "verify>chain_rows>projector_err",
+     "shape": [],
+     "cond": 60.71276793997658,
+     "err": 1.4328427986610562e-17,
+     "err_result": 1.4328427986610562e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "export_delta_all.py:291",
+     "via": "verify>chain_rows>projector_err",
+     "shape": [],
+     "cond": 60.573834434453865,
+     "err": 8.021282299088402e-18,
+     "err_result": 8.021282299088402e-18
+    },
+    {
+     "func": "np.exp",
+     "where": "export_delta_all.py:291",
+     "via": "verify>chain_rows>projector_err",
+     "shape": [],
+     "cond": 60.43490092893114,
+     "err": 4.753095889423086e-17,
+     "err_result": 4.753095889423086e-17
+    },
+    {
+     "func": "np.exp",
+     "where": "export_delta_all.py:291",
+     "via": "verify>chain_rows>projector_err",
+     "shape": [],
+     "cond": 56.68369627981765,
+     "err": 7.417401845737264e-17,
+     "err_result": 7.417401845737264e-17
+    }
+   ],
+   "err_median": 3.5602588595784754e-17,
+   "err_p90": 6.832067107335299e-17
+  },
+  {
+   "func": "np.log",
+   "where": "export_delta_all.py:769",
+   "fn": "hp/export_delta_all.py:extrapolate_fits",
+   "calls": 2,
+   "audited": 2,
+   "max_err": 4.407558775736767e-17,
+   "max_err_result": 4.407558775736767e-17,
+   "max_cond": 0.06415410370042939,
+   "shapes": [
+    [
+     6
+    ]
+   ],
+   "tol": null,
+   "err_last": 4.407558775736767e-17,
+   "cond_last": 0.06415410370042939,
+   "by_via": {
+    "verify>chain_rows>extrapolate_fits": {
+     "audited": 1,
+     "max_err": 4.407558775736767e-17,
+     "max_err_result": 4.407558775736767e-17,
+     "max_cond": 0.06415410370042939
+    },
+    "verify>build>chain_rows>extrapolate_fits": {
+     "audited": 1,
+     "max_err": 4.407558775736767e-17,
+     "max_err_result": 4.407558775736767e-17,
+     "max_cond": 0.06415410370042939
+    }
+   },
+   "rows": [
+    {
+     "func": "np.log",
+     "where": "export_delta_all.py:769",
+     "via": "verify>chain_rows>extrapolate_fits",
+     "shape": [
+      6
+     ],
+     "cond": 0.06415410370042939,
+     "err": 4.407558775736767e-17,
+     "err_result": 4.407558775736767e-17
+    },
+    {
+     "func": "np.log",
+     "where": "export_delta_all.py:769",
+     "via": "verify>build>chain_rows>extrapolate_fits",
+     "shape": [
+      6
+     ],
+     "cond": 0.06415410370042939,
+     "err": 4.407558775736767e-17,
+     "err_result": 4.407558775736767e-17
+    }
+   ],
+   "err_median": 4.407558775736767e-17,
+   "err_p90": 4.407558775736767e-17
+  },
+  {
+   "func": "np.log",
+   "where": "export_delta_all.py:291",
+   "fn": "hp/export_delta_all.py:projector_err",
+   "calls": 628,
+   "audited": 25,
+   "max_err": 4.038259257099022e-17,
+   "max_err_result": 4.038259257099022e-17,
+   "max_cond": 0.02367726278565149,
+   "shapes": [
+    []
+   ],
+   "tol": null,
+   "err_last": 4.038259257099022e-17,
+   "cond_last": 0.02367726278565149,
+   "by_via": {
+    "verify>chain_rows>projector_err": {
+     "audited": 24,
+     "max_err": 4.038259257099022e-17,
+     "max_err_result": 4.038259257099022e-17,
+     "max_cond": 0.02367726278565149
+    },
+    "verify>build>chain_rows>projector_err": {
+     "audited": 1,
+     "max_err": 4.038259257099022e-17,
+     "max_err_result": 4.038259257099022e-17,
+     "max_cond": 0.02367726278565149
+    }
+   },
+   "rows": [
+    {
+     "func": "np.log",
+     "where": "export_delta_all.py:291",
+     "via": "verify>chain_rows>projector_err",
+     "shape": [],
+     "cond": 0.016395959819126997,
+     "err": 1.568311025269811e-17,
+     "err_result": 1.568311025269811e-17
+    },
+    {
+     "func": "np.log",
+     "where": "export_delta_all.py:291",
+     "via": "verify>chain_rows>projector_err",
+     "shape": [],
+     "cond": 0.02367726278565149,
+     "err": 4.038259257099022e-17,
+     "err_result": 4.038259257099022e-17
+    },
+    {
+     "func": "np.log",
+     "where": "export_delta_all.py:291",
+     "via": "verify>chain_rows>projector_err",
+     "shape": [],
+     "cond": 0.016395959819126997,
+     "err": 1.568311025269811e-17,
+     "err_result": 1.568311025269811e-17
+    },
+    {
+     "func": "np.log",
+     "where": "export_delta_all.py:291",
+     "via": "verify>chain_rows>projector_err",
+     "shape": [],
+     "cond": 0.02367726278565149,
+     "err": 4.038259257099022e-17,
+     "err_result": 4.038259257099022e-17
+    },
+    {
+     "func": "np.log",
+     "where": "export_delta_all.py:291",
+     "via": "verify>chain_rows>projector_err",
+     "shape": [],
+     "cond": 0.016395959819126997,
+     "err": 1.568311025269811e-17,
+     "err_result": 1.568311025269811e-17
+    }
+   ],
+   "err_median": 4.038259257099022e-17,
+   "err_p90": 4.038259257099022e-17
+  }
+ ],
+ "skipped": []
+}
