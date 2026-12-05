@@ -1,0 +1,28 @@
+PASS R1 K48 D4 {'diff': '1.5558e-60', 'value': '3.4455', 'im': '0.0'}
+PASS C1 K48 D4 (control: must exceed 1e-30) {'diff': '2.9527e+17'}
+PASS R1 K48 D10 {'diff': '2.1781e-60', 'value': '2.5211', 'im': '0.0'}
+PASS C1 K48 D10 (control: must exceed 1e-30) {'diff': '1.2702e+36'}
+PASS R1 K48 D1000 {'diff': '0.0', 'value': '1.6542', 'im': '0.0'}
+PASS C1 K48 D1000 (control: must exceed 1e-30) {'diff': '5.5904e+126'}
+PASS R1 K56 D4 {'diff': '4.045e-60', 'value': '3.4455', 'im': '0.0'}
+PASS C1 K56 D4 (control: must exceed 1e-30) {'diff': '5.3831e+22'}
+PASS R1 K56 D10 {'diff': '1.5558e-60', 'value': '2.5211', 'im': '0.0'}
+PASS C1 K56 D10 (control: must exceed 1e-30) {'diff': '2.9298e+44'}
+PASS R1 K56 D1000 {'diff': '4.6673e-61', 'value': '1.6542', 'im': '0.0'}
+PASS C1 K56 D1000 (control: must exceed 1e-30) {'diff': '1.6875e+150'}
+PASS R2 K48 D10+1i {'diff': '0.0', 'value_re': '2.514', 'value_im': '-0.07732'}
+PASS C2 K48 (control, half-plane branch: must exceed 1e-30) {'diff': '1.5747e+36'}
+   note: the plain other branch is conjugate-symmetric, diff 0.0
+PASS R2 K56 D10+1i {'diff': '0.0', 'value_re': '2.514', 'value_im': '-0.07732'}
+PASS C2 K56 (control, half-plane branch: must exceed 1e-30) {'diff': '3.7645e+44'}
+   note: the plain other branch is conjugate-symmetric, diff 0.0
+PASS R3 branch: max |zeta| (<1) and max |zeta - zeta_hp| (<=1e-50) {'max_abs_zeta': '0.53005', 'diff': '6.2238e-61'}
+PASS R4 60 vs 100 digits, max relative difference (<=1e-30) {'diff': '4.4211e-58'}
+PASS R5 B_round max over grid (<=1e-16) {'B_round': '1.3552e-45'}
+PASS R6 K48 dDelta/dD at 10, analytic vs central difference {'diff': '1.0284e-41', 'deriv': '-0.077966', 'im': '0.0'}
+PASS C3 K48 (control, no 2/(3-D_s): must differ by >1e-25) {'diff': '0.67051'}
+PASS R7 K48 Im Delta(10+1e-6i)/1e-6 vs derivative (<=1e-10) {'diff': '6.5119e-16'}
+PASS R6 K56 dDelta/dD at 10, analytic vs central difference {'diff': '8.2927e-42', 'deriv': '-0.077966', 'im': '0.0'}
+PASS C3 K56 (control, no 2/(3-D_s): must differ by >1e-25) {'diff': '0.67051'}
+PASS R7 K56 Im Delta(10+1e-6i)/1e-6 vs derivative (<=1e-10) {'diff': '6.5119e-16'}
+ALL PASS

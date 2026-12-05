@@ -1,0 +1,28 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+`~/out1227/REPORT.md` is written, with verdicts first. The checks pass except one, R10, which I explain below. I committed, pushed and posted nothing, and `~/w1227` is unchanged (`git status` is clean).
+
+**Answer for #1225.** Use K 48 as the comparison value and K 56 − K 48 as its spread over fit choices. At about 1e-12 the continuation is a usable target up to Im D ≈ 3.5 on Re D = 10 and Im D ≈ 10 on Re D = 20. On Re D = 50 it held for every Im D tried, up to 5000. On Re D = 5 it holds only to Im D ≈ 0.2.
+
+- **Pilot values.** The point 5 + 1i is good only to about 1e-10 (spread 7.3e-11). Every other pilot point has a spread of 1.6e-14 or less. dΔ/dD at D 10 is −0.077966422399878 (K 56 − K 48 difference 1.2e-16).
+- **Where the spread passes a level.** It first passes 1e-12 / 1e-10 / 1e-6 at Im D = 0.23 / 1.06 / 3.23 on Re D = 5. On Re D = 10 it passes 3.5 / 5.8 and never reaches 1e-6. On Re D = 20 it passes 10.8 / 22.4 and never reaches 1e-6. On Re D = 50 the largest spread is 4.8e-14.
+- **Planted test.** The planted error grows with Im D like the real spread. The planted K 48 error is 0.2–1.2 times the planted spread at the pilot points, except 10 + 1e-6i, where both sit at the f64 floor.
+- **Caveat.** The spread is a difference between two fit choices, not a bound. The planted truth is singular only at the cut end, so none of this shows that Δ(D) has no singularity near the axis. #1225's complex solves are the test of that.
+
+**Step 1 evaluator.**
+- It matches the independent real python-flint evaluator to 4e-60 at D 4, 10 and 1000.
+- Δ(conj D) − conj Δ(D) is exactly 0 at 10 + 1i.
+- The other branch fails by at least 2.9e17.
+- The plain other branch is conjugate-symmetric, so it cannot test the symmetry. I used a half-plane branch error as that control, and it fires (≥ 1.6e36).
+
+**What failed or went against my own expectations:**
+- **R10 failed.** The planted pipeline on an exact cubic, with fits at 256 bits, shows continuation errors up to 6.5e-24. The same check at 1024 bits passes, so the cause is the 256-bit solve. For the real rows this is 1.6e-18 of the spread or less.
+- **My first planted-test expectations were wrong.** I expected the literal √(1−ζ) truth to fail the fit-quality bar; it passed. My calibrated variant should also have been ζ_s = 1.000, the same truth; my bisection never tested 1.000 and ran 1.001. The results do not depend on it. Both amendments are in the report.
+
+**Discrepancies with the notes.**
+- The K 56 file's `Delta_3` is 13.607, outside the README's "1.87–2.13" for Δ(3). K 48 gives 2.04. Both are extrapolations past the data end at D = 3.031, so Δ(3) is not determined by this fit. Complex D near 3 inherits that.
+- Single coefficients are fragile. Dropping one row changes some of them by order 1 relative, and the stored coefficients differ from a 1024-bit solve by up to 8.5e-19 (K 56). The formula's values are stable.
+
+**Not done.** I planted no truth with off-axis singularities, because the issue asked for one planted test. The scan above Im D 8 was added after the pre-registered scan found no crossing on Re D = 20 and 50. I put nothing in the raw-data repo, since the task gave `~/out1227` as the output folder and forbade pushing.
+
+Everything is in `~/out1227`. Each number in the report comes from a script and JSON file listed in its last section.
+exit 0
