@@ -1,0 +1,17 @@
+  states: 0 form A, 1 form S (D 255.055)
+guess at D 255.05502977642467 from 1 states, D 255.0550 .. 255.0550, degree 0 in 1/n; degree -1 differs by 0.00e+00 (unknowns), 0.00e+00 (Delta)
+  74 Taylor steps; the guess's max |F| per block 1.6e-10 2.1e-10 3.7e-10 8.0e-10 1.7e-09 1.0e-08 1.0e-16
+  p1's harmonics 5-13 at the guess's values (kfreeze 3 with the held offset)
+  ladder stage 0: dd residual, at most 12 steps
+  start: max |F| 1.001e-08, Delta 1.684149679383447395508710542344488203526
+  it 0 starts 23:19:39 UTC
+  it 0: |F| 1.001e-08 -> 8.290e-17, |dz| 1.93e-08, dDelta -1.929e-08, lam 1, Delta's gain 1.24e+09, gain |F| 1.02e-07, 3.5 s (J and solves 3 s), Delta 1.684149660088858995332089694588747668664
+  it 1 starts 23:19:43 UTC, predicted end 23:19 UTC (4 s)
+  it 1: |F| 8.290e-17 -> 1.211e-19, |dz| 5.92e-10, dDelta +1.805e-10, lam 1, Delta's gain 1.22e+09, gain |F| 1.48e-10, 3.9 s (J and solves 4 s), Delta 1.684149660269406385459873000283320133825
+  it 2 starts 23:19:46 UTC, predicted end 23:19 UTC (4 s)
+  it 2: |F| 1.211e-19 -> 2.060e-29, |dz| 4.44e-18, dDelta -1.269e-18, lam 1, Delta's gain 1.22e+09, gain |F| 2.52e-20, 3.5 s (J and solves 4 s), Delta 1.684149660269406384191014191636078280578
+  end state: qd max |F| 3.407e-29; Delta's first-order bound gain |F| 4.17e-20 (gain 1.22e+09, the last step's Jacobian)
+  the full system (kfreeze 13) at the held solution: max |F| 2.840e-24, first-order dDelta +2.777e-13 (Delta's gain sum |dDelta/dF| 6.20e+21)
+  discretization (bars 1e-25): top harmonic 7.0e-17 relative (n2m); kc+20: |dF| 0.0e+00, gain |dF| 0.0e+00; ks+200: |dF| 3.4e-37, gain |dF| 4.2e-28; steps halved: |dF| 2.3e-63, gain |dF| 2.8e-54: over the 1e-25 bar: theta (M 32): top harmonic 7.0e-17
+  Hamiltonian code check (form A's residual in double-double, a slaved): segment blocks' max |F| 1: a 3.4e-22, p/m/c 3.2e-20; 2: a 5.8e-22, p/m/c 5.1e-20; 3: a 6.9e-22, p/m/c 5.8e-20; 4: a 6.2e-22, p/m/c 5.1e-20
+  converged; Delta 1.684149660269406384191014191636078280578; saved /Users/nathan/Source/raw-i1177/I1177-mm5/D255.05502977642467/jump/jump_s_D255.0550.npz
