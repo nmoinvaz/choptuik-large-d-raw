@@ -1,0 +1,24 @@
+D 3.1
+| M' | lam | gamma | n sign changes | smallest pivot ratio |
+|---|---|---|---|---|
+| 96 | 4.988390125187734 | 0.20046547581568028 | 1 | 1.23e-14 |
+| 128 | 4.988390103341279 | 0.20046547669361078 | 1 | 1.01e-16 |
+ok   S7: M' change of gamma: gamma(128) - gamma(96) = +8.779e-10, lam change -2.185e-08 (a resolution change from one method, not a bound; bar 1e-06)
+ok   S5: M' 96 root in the band: lam 4.988390125187734, band (4.8141, 5.1118)
+
+ln(measured lam / predicted lam), M' 96 root; the spread over families is a spread over fit choices, not an error bar
+| family | predicted lam | ln miss |
+|---|---|---|
+| quad | 4.8118 | +0.0360 |
+| cubic | 4.9608 | +0.0055 |
+| power | 4.9948 | -0.0013 |
+| offset | 4.7416 | +0.0507 |
+measured lam 4.988390 against the spread of the four families [4.7416, 4.9948]: inside
+
+gamma(M' 96) 0.20046547581568028; my cubic 0.201580 (ln miss -0.0055)
+  gamma(M' 96) - #1207 0.200477 = -1.152e-05, 0.01 of its spread 0.00082 (a spread over fit choices)
+  against Ecker et al. 512 modes 0.200572328: -1.069e-04 (information; the M' change beside it is +8.779e-10)
+
+gamma(M' 128) 0.20046547669361078; my cubic 0.201580 (ln miss -0.0055)
+ok   #1207 gamma at M' 128 within its spread: gamma(M' 128) - #1207 0.200477 = -1.152e-05, 0.01 of its spread 0.00082 (a spread over fit choices)
+  against Ecker et al. 512 modes 0.200572328: -1.069e-04 (information; the M' change beside it is +8.779e-10)
