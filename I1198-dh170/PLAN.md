@@ -480,7 +480,7 @@ curvature of the family along the extrapolation. R2 shares nothing with the stor
 other states). Bar and readings: those of 11b. Prediction that can fail: R2 converges to B0 and agrees to 1e-24 (the weakest basis of the three starts: 1.4 times farther than M1 in
 max norm, 3 times in 2-norm; I make it as a prediction and a miss is likely).
 
-## 11g. Results of test C and A's preview (written 10:28 UTC 5 Dec; nothing runs)
+## 11g. Results of test C and A's preview (written 10:26 UTC 5 Dec; nothing runs; the comment follows)
 
 ### C: starts different from the stored input, polished at kf 13 at D 67.74217 (standard newton_qd, ls "dz", no plant). Bar: B0 and |Delta - Delta(k13_D67)| <= 1e-24.
 
