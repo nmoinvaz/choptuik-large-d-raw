@@ -1,0 +1,34 @@
+abscissa rows with |P(D_dec) - P(D_float)| / err >= 8: [253.06821491606533, 255.05502977642467, 256.5686101485725, 258.06797467813294, 259.89943950473935, 259.903, 265.08]
+rows with that ratio < 2: 30 of 37; the ratio of the seven: 250:0, 253.068:43.4, 255.055:55.7, 256.569:1.08e+04, 258.068:23.4, 259:0, 259.899:43.1
+  P4 D 250.0: not resolvable at 30 err, sd of the shift 8.39e+06 err, 4 sd = 3.35e+07 err
+  P4 D 253.06821491606533: not resolvable at 30 err, sd of the shift 691 err, 4 sd = 2.76e+03 err
+  P4 D 255.05502977642467: not resolvable at 30 err, sd of the shift 51.2 err, 4 sd = 205 err
+  P4 D 256.5686101485725: not resolvable at 30 err, sd of the shift 1.47e+03 err, 4 sd = 5.9e+03 err
+  P4 D 258.06797467813294: not resolvable at 30 err, sd of the shift 44.4 err, 4 sd = 178 err
+  P4 D 259.0: not resolvable at 30 err, sd of the shift 108 err, 4 sd = 432 err
+  P4 D 259.89943950473935: not resolvable at 30 err, sd of the shift 40.1 err, 4 sd = 160 err
+  P4 D 259.903: not resolvable at 30 err, sd of the shift 40 err, 4 sd = 160 err
+  PASS  P1 shift 30 + noise x100: removes exactly {263, 622}: 19 of 20 (need >= 18)
+  PASS  P2 null: removes nothing: 19 of 20 (need >= 18)
+  PASS  P3 reading F names every row of the abscissa set: 20 of 20 (need >= 18)
+  PASS  P3 reading F names a row with ratio < 2 (seeds): 0 of 20 (need <= 2)
+  PASS  P3 reading S removes nothing: 19 of 20 (need >= 18)
+  PASS  M1 shift 0.3, noise x1: either row removed (seeds): 0 of 20 (need <= 2)
+  PASS  M2 digit: names D 300: 20 of 20 (need >= 18)
+  PASS  P4 null D 250.0: |median z| <= 4: 20 of 20 (need >= 18)
+  PASS  P4 null D 253.06821491606533: |median z| <= 4: 20 of 20 (need >= 18)
+  PASS  P4 null D 255.05502977642467: |median z| <= 4: 20 of 20 (need >= 18)
+  PASS  P4 null D 256.5686101485725: |median z| <= 4: 20 of 20 (need >= 18)
+  PASS  P4 null D 258.06797467813294: |median z| <= 4: 20 of 20 (need >= 18)
+  PASS  P4 null D 259.0: |median z| <= 4: 20 of 20 (need >= 18)
+  PASS  P4 null D 259.89943950473935: |median z| <= 4: 20 of 20 (need >= 18)
+  PASS  P4 null D 259.903: |median z| <= 4: 20 of 20 (need >= 18)
+  PASS  P4 null D 263.0: |median z| <= 4: 20 of 20 (need >= 18)
+  FAIL  P4 D 263.0 resolvable (sd 8.8 err < 7.5): 0 of 20 (need >= 1)
+  PASS  P4 null D 265.08: |median z| <= 4: 20 of 20 (need >= 18)
+  FAIL  P4 shift +30 err D 265.08 (sd 5.27 err): z > 4: 15 of 20 (need >= 18)
+planted check: FAIL
+
+real	0m7.386s
+user	0m25.099s
+sys	0m0.707s

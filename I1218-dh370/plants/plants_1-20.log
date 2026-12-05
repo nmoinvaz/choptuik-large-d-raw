@@ -1,0 +1,44 @@
+abscissa rows with |P(D_dec) - P(D_float)| / err >= 8: [253.06821491606533, 255.05502977642467, 256.5686101485725, 258.06797467813294, 259.89943950473935, 259.903, 265.08]
+rows with that ratio < 2: 30 of 37; the ratio of the seven: 250:0, 253.068:43.4, 255.055:55.7, 256.569:1.08e+04, 258.068:23.4, 259:0, 259.899:43.1
+  P5 D 250.0: unresolved in S (median 1 - h < 0.0011), not tested
+  PASS  P1 shift 30 + noise x100: removes exactly {263, 4628}: 19 of 20 (need >= 18)
+  PASS  P2 null: removes nothing: 19 of 20 (need >= 18)
+  PASS  P3 reading F names every row of the abscissa set: 20 of 20 (need >= 18)
+  PASS  P3 reading F names a row with ratio < 2 (seeds): 0 of 20 (need <= 2)
+  PASS  P3 reading S removes nothing: 19 of 20 (need >= 18)
+  PASS  M1 shift 0.3, noise x1: either row removed (seeds): 0 of 20 (need <= 2)
+  PASS  M2 digit: names D 300: 20 of 20 (need >= 18)
+  PASS  P4 null D 250.0: |median z| <= 4 (sd of the prediction 8.39e+06 err): 20 of 20 (need >= 18)
+  PASS  P4 null D 253.06821491606533: |median z| <= 4 (sd of the prediction 691 err): 20 of 20 (need >= 18)
+  PASS  P4 null D 255.05502977642467: |median z| <= 4 (sd of the prediction 51.2 err): 20 of 20 (need >= 18)
+  PASS  P4 null D 256.5686101485725: |median z| <= 4 (sd of the prediction 1.47e+03 err): 20 of 20 (need >= 18)
+  PASS  P4 null D 258.06797467813294: |median z| <= 4 (sd of the prediction 44.4 err): 20 of 20 (need >= 18)
+  PASS  P4 null D 259.0: |median z| <= 4 (sd of the prediction 108 err): 20 of 20 (need >= 18)
+  PASS  P4 null D 259.89943950473935: |median z| <= 4 (sd of the prediction 40.1 err): 20 of 20 (need >= 18)
+  PASS  P4 null D 259.903: |median z| <= 4 (sd of the prediction 40 err): 20 of 20 (need >= 18)
+  PASS  P4 null D 263.0: |median z| <= 4 (sd of the prediction 8.8 err): 20 of 20 (need >= 18)
+  PASS  P4 null D 265.08: |median z| <= 4 (sd of the prediction 5.27 err): 20 of 20 (need >= 18)
+  PASS  P5 null D 253.06821491606533: verdict consistent: 20 of 20 (need >= 18)
+  PASS  P5 abscissa D 253.06821491606533 (ratio 43.4): abscissa: 20 of 20 (need >= 18)
+  PASS  P5 null D 255.05502977642467: verdict consistent: 20 of 20 (need >= 18)
+  PASS  P5 abscissa D 255.05502977642467 (ratio 55.7): abscissa: 20 of 20 (need >= 18)
+  PASS  P5 null D 256.5686101485725: verdict consistent: 20 of 20 (need >= 18)
+  PASS  P5 abscissa D 256.5686101485725 (ratio 1.08e+04): abscissa: 20 of 20 (need >= 18)
+  PASS  P5 null D 258.06797467813294: verdict consistent: 20 of 20 (need >= 18)
+  PASS  P5 abscissa D 258.06797467813294 (ratio 23.4): abscissa: 20 of 20 (need >= 18)
+  PASS  P5 null D 259.0: verdict consistent: 20 of 20 (need >= 18)
+  PASS  P5 abscissa D 259.0 (ratio 0): consistent: 20 of 20 (need >= 18)
+  PASS  P5 null D 259.89943950473935: verdict consistent: 20 of 20 (need >= 18)
+  PASS  P5 abscissa D 259.89943950473935 (ratio 43.1): abscissa: 20 of 20 (need >= 18)
+  PASS  P5 null D 259.903: verdict consistent: 20 of 20 (need >= 18)
+  PASS  P5 abscissa D 259.903 (ratio 478): abscissa: 20 of 20 (need >= 18)
+  PASS  P5 null D 263.0: verdict consistent: 20 of 20 (need >= 18)
+  PASS  P5 abscissa D 263.0 (ratio 0): consistent: 20 of 20 (need >= 18)
+  PASS  P5 null D 265.08: verdict consistent: 20 of 20 (need >= 18)
+  PASS  P5 abscissa D 265.08 (ratio 250): abscissa: 20 of 20 (need >= 18)
+  PASS  P5 shift D 263 +30 err (sd 1 err): understated, offset within 4 sd: 20 of 20 (need >= 18)
+planted check: PASS
+
+real	0m14.509s
+user	0m47.883s
+sys	0m0.755s

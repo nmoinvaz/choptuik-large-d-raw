@@ -97,3 +97,86 @@ Per-row verdicts (consistent / abscissa / understated by f / unresolved) with th
 the abscissa prediction; the answer to H_D, H_s, H_M, H_model; one message to t5. A change of a row goes to a CSV on a
 branch for t5 (`hp/update_delta.py`), not into main. A change of how the rows are read is code on `wip/i1218-rows`.
 Out of scope: set B's failure at D_min <= 150.
+
+## 6. Amendment A1 (2026-12-05, after the base fit and a 2-seed trial of the plants, before any fit of the real rows' y)
+
+The 2-seed trial of section 4 (seeds 1-2) removed {263} in P1, not {263, 622}, and its M2 matched D 300 by the float
+300.0 while the mutated string is 300.0000000000001. Causes:
+
+* **P1's noisy row.** The leverage 1 - h of D 622 in the 37-row fit is 0.37 (K 11), 0.017 (K 14), 5.6e-6 (K 19): its
+  leave-one-out sd is 1.6 to 420 err, so a noise of 100 err cannot be named by any leave-one-out rule. The choice of
+  622 was mine and carried no leverage check. Rows whose smallest 1 - h over K 11..19 is below 1e-3 cannot be tested by
+  step 1a at an offset below 130 err: D 250 (4.9e-11), 300 (1.5e-12), 360 (1.7e-11), 432 (7.3e-10), 519 (3.0e-8), 622 (5.6e-6),
+  747 (5.2e-5). For D 250 only step 1c can give a verdict. The rows' y were not used for this table.
+* **M2's match** was a code error (a float equality against the mutated string); the check matches |D - 300| < 1e-9.
+
+Changes, no threshold touched:
+
+* The noisy row of P1 and M1 is **D 4628**: the row with err < 1e-20 outside the window D 250-267 and outside the seven,
+  with the largest smallest 1 - h over K 11..19 (0.905; the next, D 3214, 0.835). P1 reads: removes exactly {263, 4628}
+  in at least 18 of 20 seeds.
+* **P4 (step 1c's path, the one that gives the verdicts).** In P2's data, reading S, the base fit (D >= 267, K 11..19)
+  predicts each of the ten rows below 267, median over the accepted K. Null: for every row, |median z| <= 4 in at least
+  18 of 20 seeds. Shift: y of one row at a time raised by 30 err (the base fit does not contain these rows): the rows
+  whose median sd of the shift is below 7.5 err ("resolvable at 30 err") get median z > 4 in at least 18 of 20 seeds;
+  D 263 and D 265.08 must be resolvable, else the check cannot test the path. The other rows are printed with their
+  smallest shift that reaches 4 sd (4 sd / err), and their verdict can only be consistent or unresolved.
+
+## 7. Amendment A2 (2026-12-05, after the 20-seed planted run under A1 failed, before any fit of the real rows' y)
+
+The run under A1 (`plants/plants_1-20_A1_FAIL.log`) passed P1 (19 of 20), P2 (19), P3 (20, 0, 19), M1 (0), M2 (20) and the P4
+null for all ten rows, and **failed P4's shift rules**: D 263 is not resolvable at 30 err (the base fit's prediction sd
+there is 8.8 err) and D 265.08 (5.3 err) is named in 15 of 20 seeds. Cause: the verdict statistic of section 3 was the
+base-fit prediction z, and I wrote that before knowing its sd. Extrapolated from D >= 267 the sd of the prediction at the
+seven rows is 40 to 8.4e6 err (D 250: 8.4e6, 253.07: 691, 255.06: 51, 256.57: 1470, 258.07: 44, 259: 108, 259.899: 40,
+259.903: 40; 4 sd is 160 err and more), so step 1c cannot name an offset of the size H_D predicts (23 to 1e4 err; for
+four of the seven below 4 sd) and its verdict would read "unresolved" for most rows whatever the data. The rows are
+resolved only in the 37-row fit, where D 250 and the err 1e-25 rows at D >= 300 pin the polynomial from both sides, and
+that is the statistic of step 1a, which has its own planted checks (P1, P3, M1, M2: all pass). The P4 failure is not
+cured by a larger shift or a looser z: no threshold is changed.
+
+Changes:
+
+* **Verdict statistic** (replaces the base-fit z of section 3, in the same words otherwise). For each of the ten rows
+  below 267: z = median over K 11..19 of |z_loo| in the fit of the 37 rows, reading F and reading S (1a's z_loo);
+  f = median of |z_loo| / sqrt(1 - h) = the leave-one-out deviation in err; the signed observed offset y - P_(-i)(D) with its sd
+  err / sqrt(1 - h). **unresolved** when the median 1 - h is below 1.1e-3 (the 4 sd of the offset is then 120 err or more):
+  of the ten that is D 250 only. Verdicts by z_F and z_S as in section 3 (consistent, abscissa, understated by f).
+* **The abscissa account** is tested with the clean fit (the 30 rows without the seven, K 11..19): the predicted offset of
+  a row in reading F is P_clean(D_dec) - P_clean(D_float); it holds when it differs from the observed offset in reading F
+  by at most 4 sd of the observed offset.
+* **D 250 and H_M**: its leave-one-out z is blind (1 - h about 1e-10). H_M is rejected if a passing subset of 1b, reading S,
+  contains D 250, and accepted for D 250 as understated when every passing subset leaves it out.
+* **P4 stays as a null calibration of step 1c** (|median z| <= 4 for the ten rows in at least 18 of 20 seeds; passed) and
+  its resolution table is part of the report. Its shift rules are dropped: step 1c no longer gives verdicts.
+* **P5, a planted check of the new verdict table (step 1d)**, written before it is run. Truth as section 4 (the base
+  polynomial K = 14 at the decimal D, y = P + err N(0,1)), seeds 1..20; per row below 267 whose median 1 - h in reading S
+  is at least 1.1e-3:
+  * P5-null (P2's data): verdict "consistent" in at least 18 of 20 seeds.
+  * P5-abscissa (P3's data: y at the decimal, the table reads F and S): rows with |P(D_dec) - P(D_float)| / err >= 8
+    get "abscissa" with the account holding (observed offset in F within 4 sd of the clean fit's predicted offset) in at
+    least 18 of 20 seeds; rows with that ratio < 2 get "consistent" in at least 18 of 20.
+  * P5-shift (P1's data, D 263 +30 err, D 4628 noise x100): D 263 gets "understated" with its observed offset (reading S)
+    within 4 sd of +30 err in at least 18 of 20 seeds.
+* Step 1b also reports how many passing subsets keep D 250.
+
+## 8. Amendment A3 (2026-12-05, after the 20-seed run under A2 failed in P5, before any fit of the real rows' y)
+
+The run under A2 (`plants/plants_1-20_A2_FAIL.log`) passed P1-P4, M1, M2 and P5-null (20 of 20 for every row) and P5-shift
+(D 263: understated, offset within 4 sd of +30 err, sd 1 err), and **failed P5-abscissa**: 0 of 20 for every row, also for
+rows with ratio 0. The per-seed table (`plants_1-20_A2_FAIL.json`) shows reading S behaving (observed offset N(0, sd)) and
+every row labeled "abscissa" in reading F. Cause: in reading F the biased rows (ratio >= 8) contaminate the 37-row fit,
+so the one-shot leave-one-out z_F of a clean row (D 259.0, 263) also exceeds 4, and the offset against that fit
+differs from the clean fit's predicted one. The sequential deletion of 1a does not have this (P3: it names exactly the
+rows with ratio >= 8 and none with ratio < 2, 20 of 20). The `account` test of A2 compared with a polynomial of the
+contaminated fit and is dropped. No threshold is changed.
+
+Changes:
+
+* **Verdict** per row below 267, reading S for the size and the deletion of 1a for reading F:
+  **unresolved** if the median 1 - h in S is below 1.1e-3; else **understated by f** if z_S > 4 (f and the signed offset
+  with its sd from the S reading); else **abscissa** if the deletion rounds of 1a in reading F name the row; else
+  **consistent**. The clean fit's predicted abscissa offset P_clean(D_dec) - P_clean(D_float) is reported beside the
+  row, in err and in sd of the S reading's offset (its separation); it is not a test.
+* **P5-abscissa** reads: rows with ratio >= 8 get "abscissa" and rows with ratio < 2 get "consistent", each in at least
+  18 of 20 seeds; P5-null and P5-shift as in A2.
