@@ -1,0 +1,15 @@
+  lam_fold         status 'audited', verdict 'BAD', tol '', coverage 'complete' '': ok
+  c_ok             status 'audited', verdict 'OK', tol '', coverage 'complete' '': ok
+  c_watch          status 'audited', verdict 'WATCH', tol '', coverage 'complete' '': ok
+  c_bad            status 'audited', verdict 'BAD', tol '', coverage 'complete' '': ok
+  f64_dinf_exact   status 'audited', verdict 'OK', tol '', coverage 'complete' '': ok
+  s_ok             status 'audited', verdict 'OK', tol '', coverage 'complete' '': ok
+  s_notrun         status 'not run', verdict 'NOT RUN', tol '', coverage 'check only' '': ok
+  published_gamma  status 'transcription', verdict 'TRANSCRIPTION', tol '', coverage '-' '': ok
+  c_nofp           status 'audited, no float64 call', verdict 'OK', tol '', coverage 'complete' '': ok
+  c_tol            status 'tolerance', verdict '', tol 'OK', coverage 'complete' '': ok
+  c_tolbad         status 'tolerance', verdict '', tol 'BAD', coverage 'complete' '': ok
+  s_staged         status 'audited', verdict 'OK', tol '', coverage 'partial' 'norm': ok
+  s_staged_ok      status 'audited', verdict 'OK', tol '', coverage 'complete' '': ok
+  c_unlisted       builder exit 1: WRONG, expected exit 2, the check named and no table
+selftest: FAIL (1 rows)

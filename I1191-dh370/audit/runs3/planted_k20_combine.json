@@ -1,0 +1,224 @@
+{
+ "bar": {
+  "ok": 10.0,
+  "watch": 1.0
+ },
+ "dps": 50,
+ "sites": [
+  {
+   "func": "np.polyfit",
+   "where": "planted_k14.py:732",
+   "calls": 11,
+   "audited": 5,
+   "max_err": 1.1151014182105805e-12,
+   "max_err_result": 2.5895785553965347e-12,
+   "max_cond": 86229.43021425587,
+   "shapes": [
+    [
+     3
+    ]
+   ],
+   "tol": null,
+   "err_last": 1.0617222296570264e-12,
+   "cond_last": 86229.43021425587,
+   "by_via": {
+    "main>stage_combine>G_at": {
+     "audited": 5,
+     "max_err": 1.1151014182105805e-12,
+     "max_err_result": 2.5895785553965347e-12,
+     "max_cond": 86229.43021425587
+    }
+   },
+   "rows": [
+    {
+     "func": "np.polyfit",
+     "where": "planted_k14.py:732",
+     "via": "main>stage_combine>G_at",
+     "shape": [
+      3,
+      3
+     ],
+     "cond": 86229.43021425587,
+     "err": 1.0220612650949937e-12,
+     "err_result": 2.385006161606009e-12,
+     "err_fitted": 2.742347244298458e-14,
+     "err_first": 2.385006161606009e-12,
+     "err_last": 5.156482358411259e-13
+    },
+    {
+     "func": "np.polyfit",
+     "where": "planted_k14.py:732",
+     "via": "main>stage_combine>G_at",
+     "shape": [
+      3,
+      3
+     ],
+     "cond": 86229.43021425587,
+     "err": 1.1151014182105805e-12,
+     "err_result": 2.5895785553965347e-12,
+     "err_fitted": 2.3127779950594926e-14,
+     "err_first": 2.5895785553965347e-12,
+     "err_last": 5.622199937995577e-13
+    },
+    {
+     "func": "np.polyfit",
+     "where": "planted_k14.py:732",
+     "via": "main>stage_combine>G_at",
+     "shape": [
+      3,
+      3
+     ],
+     "cond": 86229.43021425587,
+     "err": 1.076387954978815e-12,
+     "err_result": 2.4189983859140787e-12,
+     "err_fitted": 1.524150370015237e-14,
+     "err_first": 2.4189983859140787e-12,
+     "err_last": 5.428439120949542e-13
+    },
+    {
+     "func": "np.polyfit",
+     "where": "planted_k14.py:732",
+     "via": "main>stage_combine>G_at",
+     "shape": [
+      3,
+      3
+     ],
+     "cond": 86229.43021425587,
+     "err": 1.0951940656262566e-12,
+     "err_result": 2.555181845475135e-12,
+     "err_fitted": 1.3208635133884199e-14,
+     "err_first": 2.555181845475135e-12,
+     "err_last": 5.522627004549024e-13
+    },
+    {
+     "func": "np.polyfit",
+     "where": "planted_k14.py:732",
+     "via": "main>stage_combine>G_at",
+     "shape": [
+      3,
+      3
+     ],
+     "cond": 86229.43021425587,
+     "err": 1.0617222296570264e-12,
+     "err_result": 2.469620428724531e-12,
+     "err_fitted": 2.9343231363997325e-14,
+     "err_first": 2.469620428724531e-12,
+     "err_last": 5.355286537889648e-13
+    }
+   ],
+   "err_median": 1.076387954978815e-12,
+   "err_p90": 1.1151014182105805e-12
+  },
+  {
+   "func": "scipy.optimize.minimize",
+   "where": "planted_k14.py:721",
+   "calls": 60,
+   "audited": 60,
+   "max_err": 0.0,
+   "max_err_result": 0.0,
+   "max_cond": 0.0,
+   "shapes": [],
+   "tol": {
+    "func": "scipy.optimize.minimize",
+    "where": "planted_k14.py:721",
+    "via": "main>stage_combine>kbar_minima",
+    "tolerances": {
+     "xatol": 1e-07,
+     "fatol": 1e-15
+    },
+    "defaults": {},
+    "tol_rel": null,
+    "tol_abs": null,
+    "explicit": true
+   },
+   "by_via": {
+    "main>stage_combine>kbar_minima": {
+     "tol_rel": null,
+     "tol_abs": null,
+     "explicit": true
+    }
+   },
+   "rows": [
+    {
+     "func": "scipy.optimize.minimize",
+     "where": "planted_k14.py:721",
+     "via": "main>stage_combine>kbar_minima",
+     "tolerances": {
+      "xatol": 1e-07,
+      "fatol": 1e-15
+     },
+     "defaults": {},
+     "tol_rel": null,
+     "tol_abs": null,
+     "explicit": true
+    },
+    {
+     "func": "scipy.optimize.minimize",
+     "where": "planted_k14.py:721",
+     "via": "main>stage_combine>kbar_minima",
+     "tolerances": {
+      "xatol": 1e-07,
+      "fatol": 1e-15
+     },
+     "defaults": {},
+     "tol_rel": null,
+     "tol_abs": null,
+     "explicit": true
+    },
+    {
+     "func": "scipy.optimize.minimize",
+     "where": "planted_k14.py:721",
+     "via": "main>stage_combine>kbar_minima",
+     "tolerances": {
+      "xatol": 1e-07,
+      "fatol": 1e-15
+     },
+     "defaults": {},
+     "tol_rel": null,
+     "tol_abs": null,
+     "explicit": true
+    },
+    {
+     "func": "scipy.optimize.minimize",
+     "where": "planted_k14.py:721",
+     "via": "main>stage_combine>kbar_minima",
+     "tolerances": {
+      "xatol": 1e-07,
+      "fatol": 1e-15
+     },
+     "defaults": {},
+     "tol_rel": null,
+     "tol_abs": null,
+     "explicit": true
+    },
+    {
+     "func": "scipy.optimize.minimize",
+     "where": "planted_k14.py:721",
+     "via": "main>stage_combine>kbar_minima",
+     "tolerances": {
+      "xatol": 1e-07,
+      "fatol": 1e-15
+     },
+     "defaults": {},
+     "tol_rel": null,
+     "tol_abs": null,
+     "explicit": true
+    },
+    {
+     "func": "scipy.optimize.minimize",
+     "where": "planted_k14.py:721",
+     "via": "main>stage_combine>kbar_minima",
+     "tolerances": {
+      "xatol": 1e-07,
+      "fatol": 1e-15
+     },
+     "defaults": {},
+     "tol_rel": null,
+     "tol_abs": null,
+     "explicit": true
+    }
+   ]
+  }
+ ],
+ "skipped": []
+}

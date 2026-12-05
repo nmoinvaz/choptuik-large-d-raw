@@ -1,0 +1,460 @@
+{
+ "bar": {
+  "ok": 10.0,
+  "watch": 1.0
+ },
+ "dps": 50,
+ "sites": [
+  {
+   "func": "np.polyfit",
+   "where": "entire_cert.py:190",
+   "calls": 14,
+   "audited": 5,
+   "max_err": 4.542605859989071e-12,
+   "max_err_result": 1.0611438863500643e-10,
+   "max_cond": 86229.43021425587,
+   "shapes": [
+    [
+     3
+    ]
+   ],
+   "tol": null,
+   "err_last": 9.061128986942225e-13,
+   "cond_last": 86229.43021425587,
+   "by_via": {
+    "main>resummed": {
+     "audited": 5,
+     "max_err": 4.542605859989071e-12,
+     "max_err_result": 1.0611438863500643e-10,
+     "max_cond": 86229.43021425587
+    }
+   },
+   "rows": [
+    {
+     "func": "np.polyfit",
+     "where": "entire_cert.py:190",
+     "via": "main>resummed",
+     "shape": [
+      3,
+      3
+     ],
+     "cond": 86229.43021425587,
+     "err": 4.542605859989071e-12,
+     "err_result": 1.01525453602497e-11,
+     "err_fitted": 4.186330107420447e-14,
+     "err_first": 2.2564439718491853e-12,
+     "err_last": 4.165070232311132e-12
+    },
+    {
+     "func": "np.polyfit",
+     "where": "entire_cert.py:190",
+     "via": "main>resummed",
+     "shape": [
+      3,
+      3
+     ],
+     "cond": 86229.43021425587,
+     "err": 2.9468810844561804e-12,
+     "err_result": 7.650231592983486e-12,
+     "err_fitted": 1.296412790959035e-13,
+     "err_first": 7.650231592983486e-12,
+     "err_last": 1.8351126840681874e-12
+    },
+    {
+     "func": "np.polyfit",
+     "where": "entire_cert.py:190",
+     "via": "main>resummed",
+     "shape": [
+      3,
+      3
+     ],
+     "cond": 86229.43021425587,
+     "err": 2.358630208589658e-12,
+     "err_result": 1.0611438863500643e-10,
+     "err_fitted": 3.029307512099208e-14,
+     "err_first": 1.0611438863500643e-10,
+     "err_last": 1.201758572474675e-12
+    },
+    {
+     "func": "np.polyfit",
+     "where": "entire_cert.py:190",
+     "via": "main>resummed",
+     "shape": [
+      3,
+      3
+     ],
+     "cond": 86229.43021425587,
+     "err": 2.0399477661381624e-12,
+     "err_result": 1.8387163468587223e-11,
+     "err_fitted": 2.7780808493666118e-14,
+     "err_first": 1.8387163468587223e-11,
+     "err_last": 1.0277964001346792e-12
+    },
+    {
+     "func": "np.polyfit",
+     "where": "entire_cert.py:190",
+     "via": "main>resummed",
+     "shape": [
+      3,
+      3
+     ],
+     "cond": 86229.43021425587,
+     "err": 9.061128986942225e-13,
+     "err_result": 1.908244871491263e-12,
+     "err_fitted": 1.5121601977867777e-14,
+     "err_first": 1.908244871491263e-12,
+     "err_last": 4.572289546634372e-13
+    }
+   ],
+   "err_median": 2.358630208589658e-12,
+   "err_p90": 4.542605859989071e-12
+  },
+  {
+   "func": "np.linalg.lstsq",
+   "where": "entire_cert.py:96",
+   "calls": 9,
+   "audited": 5,
+   "max_err": 1.642215057055013e-15,
+   "max_err_result": 1.642215057055013e-15,
+   "max_cond": 48.99018366201636,
+   "shapes": [
+    [
+     16,
+     2
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     15,
+     2
+    ]
+   ],
+   "tol": null,
+   "err_last": 1.298550712392829e-15,
+   "cond_last": 46.44530833858966,
+   "by_via": {
+    "main>type_bound>ratio_fit": {
+     "audited": 5,
+     "max_err": 1.642215057055013e-15,
+     "max_err_result": 1.642215057055013e-15,
+     "max_cond": 48.99018366201636
+    }
+   },
+   "rows": [
+    {
+     "func": "np.linalg.lstsq",
+     "where": "entire_cert.py:96",
+     "via": "main>type_bound>ratio_fit",
+     "shape": [
+      16,
+      2
+     ],
+     "cond": 47.07390934664839,
+     "err": 5.004667919951224e-16,
+     "err_result": 5.529431378581393e-16,
+     "err_fitted": 3.72642395938604e-16,
+     "err_first": 4.999041924951555e-16,
+     "err_last": 5.070393478891785e-16
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "entire_cert.py:96",
+     "via": "main>type_bound>ratio_fit",
+     "shape": [
+      6,
+      2
+     ],
+     "cond": 48.99018366201636,
+     "err": 1.5384605324715695e-15,
+     "err_result": 1.5384605324715695e-15,
+     "err_fitted": 2.0275897699419247e-16,
+     "err_first": 0.0,
+     "err_last": 1.7137364523408861e-15
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "entire_cert.py:96",
+     "via": "main>type_bound>ratio_fit",
+     "shape": [
+      8,
+      2
+     ],
+     "cond": 45.825756949558404,
+     "err": 1.6306886089580326e-15,
+     "err_result": 1.6306886089580326e-15,
+     "err_fitted": 7.426520704601404e-16,
+     "err_first": 1.4592505128328395e-15,
+     "err_last": 7.53639910087865e-16
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "entire_cert.py:96",
+     "via": "main>type_bound>ratio_fit",
+     "shape": [
+      15,
+      2
+     ],
+     "cond": 46.44530833858966,
+     "err": 1.642215057055013e-15,
+     "err_result": 1.642215057055013e-15,
+     "err_fitted": 4.750961464617676e-16,
+     "err_first": 1.2454148670961272e-16,
+     "err_last": 1.0305106155604314e-15
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "entire_cert.py:96",
+     "via": "main>type_bound>ratio_fit",
+     "shape": [
+      15,
+      2
+     ],
+     "cond": 46.44530833858966,
+     "err": 1.298550712392829e-15,
+     "err_result": 1.298550712392829e-15,
+     "err_fitted": 4.306689084267526e-16,
+     "err_first": 1.2448051814167995e-16,
+     "err_last": 8.5687768812958e-16
+    }
+   ],
+   "err_median": 1.5384605324715695e-15,
+   "err_p90": 1.642215057055013e-15
+  },
+  {
+   "func": "np.linalg.lstsq",
+   "where": "entire_cert.py:67",
+   "calls": 3,
+   "audited": 3,
+   "max_err": 5.416881138557183e-16,
+   "max_err_result": 5.529431378581393e-16,
+   "max_cond": 47.07390934664839,
+   "shapes": [
+    [
+     16,
+     2
+    ]
+   ],
+   "tol": null,
+   "err_last": 5.416881138557183e-16,
+   "cond_last": 47.07390934664839,
+   "by_via": {
+    "main>ratio_law": {
+     "audited": 3,
+     "max_err": 5.416881138557183e-16,
+     "max_err_result": 5.529431378581393e-16,
+     "max_cond": 47.07390934664839
+    }
+   },
+   "rows": [
+    {
+     "func": "np.linalg.lstsq",
+     "where": "entire_cert.py:67",
+     "via": "main>ratio_law",
+     "shape": [
+      16,
+      2
+     ],
+     "cond": 47.07390934664839,
+     "err": 4.0271685804368366e-16,
+     "err_result": 5.264513283707893e-16,
+     "err_fitted": 4.4053484611675044e-16,
+     "err_first": 6.250264082070225e-16,
+     "err_last": 1.6909569515666823e-16
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "entire_cert.py:67",
+     "via": "main>ratio_law",
+     "shape": [
+      16,
+      2
+     ],
+     "cond": 47.07390934664839,
+     "err": 5.004667919951224e-16,
+     "err_result": 5.529431378581393e-16,
+     "err_fitted": 3.72642395938604e-16,
+     "err_first": 4.999041924951555e-16,
+     "err_last": 5.070393478891785e-16
+    },
+    {
+     "func": "np.linalg.lstsq",
+     "where": "entire_cert.py:67",
+     "via": "main>ratio_law",
+     "shape": [
+      16,
+      2
+     ],
+     "cond": 47.07390934664839,
+     "err": 5.416881138557183e-16,
+     "err_result": 5.416881138557183e-16,
+     "err_fitted": 2.894303428676238e-16,
+     "err_first": 4.997728865351024e-16,
+     "err_last": 1.688623851632892e-16
+    }
+   ],
+   "err_median": 5.004667919951224e-16,
+   "err_p90": 5.416881138557183e-16
+  },
+  {
+   "func": "np.linalg.svd",
+   "where": "entire_cert.py:219",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 8.179503379233824e-17,
+   "max_err_result": 1.4024668686198894e-16,
+   "max_cond": 2.023763664939734,
+   "shapes": [
+    [
+     2,
+     2
+    ]
+   ],
+   "tol": null,
+   "err_last": 8.179503379233824e-17,
+   "cond_last": 2.023763664939734,
+   "by_via": {
+    "main>zeros_and_margins": {
+     "audited": 1,
+     "max_err": 8.179503379233824e-17,
+     "max_err_result": 1.4024668686198894e-16,
+     "max_cond": 2.023763664939734
+    }
+   },
+   "rows": [
+    {
+     "func": "np.linalg.svd",
+     "where": "entire_cert.py:219",
+     "via": "main>zeros_and_margins",
+     "shape": [
+      2,
+      2
+     ],
+     "cond": 2.023763664939734,
+     "err": 8.179503379233824e-17,
+     "err_result": 1.4024668686198894e-16,
+     "err_values": 8.179503379233824e-17,
+     "err_vectors": 0.0
+    }
+   ],
+   "err_median": 8.179503379233824e-17,
+   "err_p90": 8.179503379233824e-17
+  },
+  {
+   "func": "scipy.optimize.minimize",
+   "where": "entire_cert.py:177",
+   "calls": 14,
+   "audited": 14,
+   "max_err": 0.0,
+   "max_err_result": 0.0,
+   "max_cond": 0.0,
+   "shapes": [],
+   "tol": {
+    "func": "scipy.optimize.minimize",
+    "where": "entire_cert.py:177",
+    "via": "main>resummed>best_kbar",
+    "tolerances": {
+     "xatol": 1e-07,
+     "fatol": 1e-15
+    },
+    "defaults": {},
+    "tol_rel": null,
+    "tol_abs": null,
+    "explicit": true
+   },
+   "by_via": {
+    "main>resummed>best_kbar": {
+     "tol_rel": null,
+     "tol_abs": null,
+     "explicit": true
+    }
+   },
+   "rows": [
+    {
+     "func": "scipy.optimize.minimize",
+     "where": "entire_cert.py:177",
+     "via": "main>resummed>best_kbar",
+     "tolerances": {
+      "xatol": 1e-07,
+      "fatol": 1e-15
+     },
+     "defaults": {},
+     "tol_rel": null,
+     "tol_abs": null,
+     "explicit": true
+    },
+    {
+     "func": "scipy.optimize.minimize",
+     "where": "entire_cert.py:177",
+     "via": "main>resummed>best_kbar",
+     "tolerances": {
+      "xatol": 1e-07,
+      "fatol": 1e-15
+     },
+     "defaults": {},
+     "tol_rel": null,
+     "tol_abs": null,
+     "explicit": true
+    },
+    {
+     "func": "scipy.optimize.minimize",
+     "where": "entire_cert.py:177",
+     "via": "main>resummed>best_kbar",
+     "tolerances": {
+      "xatol": 1e-07,
+      "fatol": 1e-15
+     },
+     "defaults": {},
+     "tol_rel": null,
+     "tol_abs": null,
+     "explicit": true
+    },
+    {
+     "func": "scipy.optimize.minimize",
+     "where": "entire_cert.py:177",
+     "via": "main>resummed>best_kbar",
+     "tolerances": {
+      "xatol": 1e-07,
+      "fatol": 1e-15
+     },
+     "defaults": {},
+     "tol_rel": null,
+     "tol_abs": null,
+     "explicit": true
+    },
+    {
+     "func": "scipy.optimize.minimize",
+     "where": "entire_cert.py:177",
+     "via": "main>resummed>best_kbar",
+     "tolerances": {
+      "xatol": 1e-07,
+      "fatol": 1e-15
+     },
+     "defaults": {},
+     "tol_rel": null,
+     "tol_abs": null,
+     "explicit": true
+    },
+    {
+     "func": "scipy.optimize.minimize",
+     "where": "entire_cert.py:177",
+     "via": "main>resummed>best_kbar",
+     "tolerances": {
+      "xatol": 1e-07,
+      "fatol": 1e-15
+     },
+     "defaults": {},
+     "tol_rel": null,
+     "tol_abs": null,
+     "explicit": true
+    }
+   ]
+  }
+ ],
+ "skipped": []
+}

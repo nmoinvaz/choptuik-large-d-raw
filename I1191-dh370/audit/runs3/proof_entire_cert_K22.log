@@ -1,0 +1,18 @@
+float64_audit: np.linalg.lstsq (16, 2)          cond  4.71e+01  err  4.03e-16  err_result  5.26e-16  at entire_cert.py:67 via main>ratio_law
+float64_audit: np.linalg.lstsq (16, 2)          cond  4.71e+01  err  5.00e-16  err_result  5.53e-16  at entire_cert.py:67 via main>ratio_law
+float64_audit: np.linalg.lstsq (16, 2)          cond  4.71e+01  err  5.42e-16  err_result  5.42e-16  at entire_cert.py:67 via main>ratio_law
+float64_audit: scipy.optimize.minimize tolerance rel None abs None (given {'xatol': 1e-07, 'fatol': 1e-15}, defaults {}) at entire_cert.py:177
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  4.54e-12  err_result  1.02e-11  at entire_cert.py:190 via main>resummed
+float64_audit: scipy.optimize.minimize tolerance rel None abs None (given {'xatol': 1e-07, 'fatol': 1e-15}, defaults {}) at entire_cert.py:177
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  2.95e-12  err_result  7.65e-12  at entire_cert.py:190 via main>resummed
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  2.36e-12  err_result  1.06e-10  at entire_cert.py:190 via main>resummed
+float64_audit: np.linalg.svd (2, 2)           cond  2.02e+00  err  8.18e-17  err_result  1.40e-16  at entire_cert.py:219 via main>zeros_and_margins
+float64_audit: np.linalg.lstsq (16, 2)          cond  4.71e+01  err  5.00e-16  err_result  5.53e-16  at entire_cert.py:96 via main>type_bound>ratio_fit
+float64_audit: np.linalg.lstsq (6, 2)           cond  4.90e+01  err  1.54e-15  err_result  1.54e-15  at entire_cert.py:96 via main>type_bound>ratio_fit
+float64_audit: np.linalg.lstsq (8, 2)           cond  4.58e+01  err  1.63e-15  err_result  1.63e-15  at entire_cert.py:96 via main>type_bound>ratio_fit
+float64_audit: np.linalg.lstsq (15, 2)          cond  4.64e+01  err  1.64e-15  err_result  1.64e-15  at entire_cert.py:96 via main>type_bound>ratio_fit
+float64_audit: 14 calls audited at 4 sites, 1 tolerance sites, 0 calls not audited
+float64_audit:   worst np.polyfit             err  4.54e-12 err_result  1.06e-10 cond  8.62e+04 (5 of 14 calls audited) at entire_cert.py:190
+float64_audit:   worst np.linalg.lstsq        err  1.64e-15 err_result  1.64e-15 cond  4.90e+01 (5 of 9 calls audited) at entire_cert.py:96
+float64_audit:   worst np.linalg.lstsq        err  5.42e-16 err_result  5.53e-16 cond  4.71e+01 (3 of 3 calls audited) at entire_cert.py:67
+float64_audit:   worst np.linalg.svd          err  8.18e-17 err_result  1.40e-16 cond  2.02e+00 (1 of 1 calls audited) at entire_cert.py:219

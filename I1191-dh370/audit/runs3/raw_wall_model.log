@@ -1,0 +1,24 @@
+float64_audit: math.log    ()               cond  2.71e-01  err  1.32e-17  err_result  1.32e-17  at wall_model.py:39 via main>fit_power
+float64_audit: math.log    ()               cond  2.63e-01  err  5.65e-17  err_result  5.65e-17  at wall_model.py:39 via main>fit_power
+float64_audit: math.log    ()               cond  2.56e-01  err  3.24e-17  err_result  3.24e-17  at wall_model.py:39 via main>fit_power
+float64_audit: math.log    ()               cond  2.50e-01  err  7.53e-17  err_result  7.53e-17  at wall_model.py:39 via main>fit_power
+float64_audit: math.log    ()               cond  2.33e-01  err  8.82e-17  err_result  8.82e-17  at wall_model.py:39 via main>fit_power
+float64_audit: math.exp    ()               cond  9.38e-01  err  3.51e-17  err_result  3.51e-17  at wall_model.py:43 via main>fit_power
+float64_audit: math.exp    ()               cond  2.05e+00  err  3.13e-17  err_result  3.13e-17  at wall_model.py:43 via main>fit_power
+float64_audit: math.exp    ()               cond  2.05e+00  err  1.58e-17  err_result  1.58e-17  at wall_model.py:43 via main>fit_power
+float64_audit: math.exp    ()               cond  1.93e+00  err  6.16e-17  err_result  6.16e-17  at wall_model.py:43 via main>fit_power
+float64_audit: math.exp    ()               cond  1.57e+00  err  6.21e-17  err_result  6.21e-17  at wall_model.py:43 via main>fit_power
+float64_audit: math.log10  ()               cond  2.89e-01  err  4.62e-17  err_result  4.62e-17  at data_graphs.py:361 via main>axes>ticks>nice_ticks>nice_step
+float64_audit: math.log10  ()               cond  5.46e-01  err  2.73e-18  err_result  2.73e-18  at data_graphs.py:361 via main>axes>ticks>nice_ticks>nice_step
+float64_audit: math.hypot  ()               cond  1.00e+00  err  1.01e-16  err_result  1.01e-16  at data_graphs.py:352 via main>callout
+float64_audit: math.hypot  ()               cond  1.00e+00  err  4.84e-17  err_result  4.84e-17  at data_graphs.py:352 via main>callout
+float64_audit: math.hypot  ()               cond  1.00e+00  err  3.70e-17  err_result  3.70e-17  at data_graphs.py:352 via main>callout
+float64_audit: math.hypot  ()               cond  1.00e+00  err  0.00e+00  err_result  0.00e+00  at data_graphs.py:192 via main>better_hint>better_arrow
+float64_audit: math.atan2  ()               cond  1.00e+00  err  3.90e-17  err_result  3.90e-17  at data_graphs.py:198 via main>better_hint>better_arrow
+float64_audit: 34 calls audited at 6 sites, 0 tolerance sites, 0 calls not audited
+float64_audit:   worst math.hypot             err  1.01e-16 err_result  1.01e-16 cond  1.00e+00 (3 of 3 calls audited) at data_graphs.py:352
+float64_audit:   worst math.log               err  8.82e-17 err_result  8.82e-17 cond  3.15e+00 (22 of 90 calls audited) at wall_model.py:39
+float64_audit:   worst math.exp               err  6.21e-17 err_result  6.21e-17 cond  2.05e+00 (5 of 5 calls audited) at wall_model.py:43
+float64_audit:   worst math.log10             err  4.62e-17 err_result  4.62e-17 cond  5.46e-01 (2 of 2 calls audited) at data_graphs.py:361
+float64_audit:   worst math.atan2             err  3.90e-17 err_result  3.90e-17 cond  1.00e+00 (1 of 1 calls audited) at data_graphs.py:198
+float64_audit:   worst math.hypot             err  0.00e+00 err_result  0.00e+00 cond  1.00e+00 (1 of 1 calls audited) at data_graphs.py:192
