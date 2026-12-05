@@ -139,3 +139,25 @@ Made after a first look at planted seeds 1 to 10 of both sets, which were run wi
    not a correction of the number, carries the location.
 4. The resolution rule of section 6 (smallest D_s step between neighbours whose 5 to 95 percent bands do not overlap) is
    unchanged.
+
+### A2, 2026-12-05 (before the real rows; no real row has been fitted)
+
+Made after the seeds 21 to 40 of A1 had been run once (their files are kept in `kmax36/`), and after the `prec` control did
+not fire. Code at `e3283d6e`.
+
+1. Section 3 said 256 bits "gives the same coefficients up to K = 24". That is wrong. Against a 1024-bit fit of the same
+   plant (S[-11], seed 21) the relative error of u_1..u_K is, set B: 256 bits 6e-6 at K = 20, 3.0 at K = 22, 1e10 at K = 24;
+   384 bits 1e-26 at K = 26, 1e-15 at K = 30, 2e-10, 6e-5 and 80 at K = 32, 34 and 36. Set A: 384 bits 8e-27 at K = 30 and
+   0.04 at K = 32. So 384 bits is adequate to K = 30 and not beyond. K runs from 8 to 30 (was 36).
+2. The `prec` control is: the 384-bit coefficients of u_1..u_K agree with a 768-bit fit to 1e-10 at every K from 8 to 30,
+   and the 128-bit mutation differs by more than 1e-6. (The first form compared 256 bits at K = 20 and 30 and could not
+   fire: the 256-bit loss depends on the rounding of the matrix inverse and is not monotone in K.) The 256-bit value is
+   logged only.
+3. The rate is read on seeds 41 to 60 (fresh), because 21 to 40 were looked at before A2. The calibration seeds 1 to 10
+   are rerun at K <= 30. The rates of A1's K <= 36 runs on seeds 21 to 40 are in `kmax36/summary_*.txt` and agree with the
+   new ones on which plants are identified (S[-7], S[-11], S[-16.2], R50 at least 18 of 20 on both sets).
+4. P[-11] is identified in 19 of 20 runs of set A and 14 of 20 of set B (levels disagree in 6), and S[-11] and P[-11]
+   quote D_s -10.2 and -10.8 on B, bands overlapping. The two are not told apart by location; the type is not resolved
+   (A1 item 2). The grid's resolution is its spacing, 2 in D_s: every neighbouring pair of S[D_s] from -3 to -30 has
+   disjoint 5 to 95 percent bands on both sets.
+
