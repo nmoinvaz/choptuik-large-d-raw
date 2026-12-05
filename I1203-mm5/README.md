@@ -1,7 +1,7 @@
 # I1203-mm5: γ at low D (3.05 to 3.3) on the τ-mapped grid: step 1, which γ(3.044375) is right
 
 Machine: mm5 (Mac mini M5 Pro, 18 cores, 48 GB). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1203
-Step 1 written 2026-12-05 15:35 UTC by the clock. No run has started. Code read: origin/main 0ba3e99b (worktree `choptuik-i1203`).
+Step 1 written 2026-12-05 15:35 UTC by the clock. Step 2 (criteria.md) follows it. No run has started. Code read: origin/main 0ba3e99b (worktree `choptuik-i1203`).
 Raw records read at choptuik-large-d-raw c0dcbf6b2.
 
 ## Step 1 verdict
@@ -71,3 +71,6 @@ fails it (ratio 3.2e-37).
 
 - `step1_check.py`, `step1_check.txt`, `step1_check_mutate_fourout.txt`, `step1_check_mutate_shiftgamma.txt`
 - `desk_gamma_3044.py`, `desk_gamma_3044.txt`, `desk_gamma_3044_mutate_swap.txt`, `desk_gamma_3044_mutate_planted.txt`
+- Step 2: `criteria.md` (the predictions and the pilot's pass and stop rules, written before any run), `predict_lambda.py`, `predict_lambda.txt`,
+  `predict_lambda_mutate_lowfamily.txt`, `predict_lambda_mutate_shiftdata.txt`, `predict_lambda_mutate_shiftheld.txt`
+  (`~/venv-314/bin/python -I predict_lambda.py CODE RAW REV [--mutate=...]`, CODE a checkout of the code repo, RAW a clone of this repository)

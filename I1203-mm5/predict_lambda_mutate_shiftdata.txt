@@ -1,0 +1,35 @@
+fit data (D, gamma): 4.0: 0.3739607160, 3.7: 0.3486501896, 3.6: 0.3368409842, 3.5: 0.3385048619, 3.044375: 0.1579347401
+rms ln residual on the fit data: quad 1.35e-02, cubic 6.08e-03, power 3.23e-02, offset 1.82e-02
+
+held-out misses, ln(predicted gamma / stored gamma) (bar 0.03 on the primary law)
+| family | D 3.15 | D 3.1 | largest |
+|---|---|---|---|
+| quad | +0.0772 | +0.0711 | 0.0772 |
+| cubic | +0.3566 | +0.3684 | 0.3684 |
+| power | -0.0044 | +0.0053 | 0.0053 |
+| offset | +0.0546 | +0.0569 | 0.0569 |
+ok   primary law passes the held-out bar: primary power, largest held-out miss 0.0053, bar 0.03
+
+predictions at the grid, gamma and lambda = 1/gamma
+| D | quad lam | cubic lam | power lam | offset lam | primary gamma | primary lam | lam spread over families (min to max) | band exp(+-3S), S 0.0100 |
+|---|---|---|---|---|---|---|---|---|
+| 3.3 | 3.3685 | 2.9592 | 3.6241 | 3.4578 | 0.275934 | 3.6241 | 2.9592 to 3.6241 | 3.5170 to 3.7344 |
+| 3.2 | 3.7428 | 2.9804 | 4.0688 | 3.8421 | 0.245772 | 4.0688 | 2.9804 to 4.0688 | 3.9486 to 4.1927 |
+| 3.1 | 4.6434 | 3.4492 | 4.9592 | 4.7101 | 0.201646 | 4.9592 | 3.4492 to 4.9592 | 4.8126 to 5.1102 |
+| 3.075 | 5.1453 | 3.9963 | 5.3837 | 5.1828 | 0.185746 | 5.3837 | 3.9963 to 5.3837 | 5.2246 to 5.5477 |
+| 3.05 | 6.0245 | 5.5622 | 6.0444 | 6.0178 | 0.165442 | 6.0444 | 5.5622 to 6.0444 | 5.8658 to 6.2285 |
+
+references at the grid D with stored values (information): D 3.1 Ecker lam = 4.9857, D 3.05 published gamma 0.16 +- 0.005 -> lam 6.06 to 6.45
+FAIL primary law at D 3.05 within the published 0.16 +- 0.005: primary gamma 0.16544
+
+planted truth: truth family (rows) against fitted family (columns), largest |ln miss| over the grid D and the held-out D
+| truth \ fit | quad | cubic | power | offset |
+|---|---|---|---|---|
+| quad | 1.44e-15 | 1.11e-15 | 8.35e-02 | 2.62e-02 |
+ok   planted quad: its own family returns its grid values to 1e-09: largest ln miss 1.44e-15
+| cubic | 2.97e-01 | 8.88e-16 | 3.63e-01 | 3.12e-01 |
+ok   planted cubic: its own family returns its grid values to 1e-09: largest ln miss 8.88e-16
+| power | 1.22e-15 | 3.55e-15 | 4.44e-16 | 2.22e-16 |
+ok   planted power: its own family returns its grid values to 1e-09: largest ln miss 4.44e-16
+| offset | 1.55e-02 | 4.47e-03 | 6.01e-02 | 1.33e-15 |
+ok   planted offset: its own family returns its grid values to 1e-06: largest ln miss 1.33e-15
