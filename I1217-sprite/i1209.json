@@ -1,0 +1,119 @@
+{
+  "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1209",
+  "repository_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d",
+  "labels_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1209/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1209/comments",
+  "events_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1209/events",
+  "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1209",
+  "id": 6814316383,
+  "node_id": "I_kwDOVPE7OM8AAAABlio3Xw",
+  "number": 1209,
+  "title": "Low D: does the sonic band reach the centre near D 3.030? min c(τ, 0) against D",
+  "user": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 12997259213,
+      "node_id": "LA_kwDOVPE7OM8AAAADBrJvzQ",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/running",
+      "name": "running",
+      "color": "d93f0b",
+      "default": false,
+      "description": "A runner has started this task",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13024431223,
+      "node_id": "LA_kwDOVPE7OM8AAAADCFEMdw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/area:%20low%20D",
+      "name": "area: low D",
+      "color": "ededed",
+      "default": false,
+      "description": "Area of the work",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13104815255,
+      "node_id": "LA_kwDOVPE7OM8AAAADDRuclw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/dh170",
+      "name": "dh170",
+      "color": "5319e7",
+      "default": false,
+      "description": "runs on dh170 (Fedora 45, i7-7700, 8 threads, 31 GB)",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 1,
+  "created_at": "2026-12-05T16:27:47Z",
+  "updated_at": "2026-12-05T17:00:04Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "OWNER",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "**What.** Find whether the sonic band reaches the regular centre as D falls below 3.031: min over τ of c(τ, 0), the centre value of c, against D on the converged states, and where its zero would be.\n\n**Why.** The regular centre expansion divides by c₀(τ)²: in `solver/dss.py` `centre_series` the P, M step's determinant is m11 m22 − m12 m21 = −c₀² (k − 1)(k + n − 1). If min_τ c₀ → 0, every centre coefficient blows up and the centre turns sonic. dh610's near-null pairs at D 3.031 and 3.030 (#1153) live only in the centre unknowns p1 and c0, and the smallest fell 20× from 3.031 to 3.030 (a two-point line reaches zero near D 3.02995). Δ shows no fold there: its slope grows 1.069× from 3.036–3.033 to 3.031–3.030, against 1.064 for a √(D − 3) law and about 2.9 for a fold at 3.02995. So the wall is either physical (the centre turns sonic) or the chart's.\n\n**Steps.**\n1. Confirm that hp's centre series (the equations hp solves, `hp/src/model.rs` and the notes it cites, not only `solver/dss.py`) has the same c₀² factor. Check it symbolically, or say how it differs.\n2. On every converged state from D 3.045 (x-chart) down to 3.030 (tilted chart; raw I1153-dh610, I1153-macm3, I1153-mac, and your #1204 reader): compute min_τ c(τ, 0), the τ where it sits, the centre series' radius in x (from its coefficients' ratios), and dh610's lowest singular value where one exists.\n3. Write the pass rules first: the extrapolation of min c₀ and its spread over fit choices, labelled as such. Planted check: a synthetic c₀(τ; D) with a known zero, run through the same reader and fit.\n4. Verdict: \"min c₀ heads to 0 near D … (the wall is physical)\", or \"min c₀ stays at or above … down to 3.030 (the wall is the chart's)\". Also give the trend of the centre radius.\n\n**Acceptance (each can fail).** The plant's zero is recovered within the stated spread, and a plant whose c₀ stays positive is not flagged. The real verdict comes with numbers.\n\n**Where.** dh170 (desk, on stored states; it has #1204's tilted reader).\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1209/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1209/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

@@ -1,0 +1,108 @@
+{
+  "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1217",
+  "repository_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d",
+  "labels_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1217/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1217/comments",
+  "events_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1217/events",
+  "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1217",
+  "id": 6814687676,
+  "node_id": "I_kwDOVPE7OM8AAAABli_hvA",
+  "number": 1217,
+  "title": "Low D: what makes the tilted chart's centre unknowns nearly singular below D 3.031?",
+  "user": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 12997259213,
+      "node_id": "LA_kwDOVPE7OM8AAAADBrJvzQ",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/running",
+      "name": "running",
+      "color": "d93f0b",
+      "default": false,
+      "description": "A runner has started this task",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13024431223,
+      "node_id": "LA_kwDOVPE7OM8AAAADCFEMdw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/area:%20low%20D",
+      "name": "area: low D",
+      "color": "ededed",
+      "default": false,
+      "description": "Area of the work",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-05T17:01:32Z",
+  "updated_at": "2026-12-05T17:01:32Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "OWNER",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "**What.** Find what makes the tilted chart's centre unknowns nearly singular below D 3.031, now that #1209 has ruled out the sonic band reaching the centre (min c₀ ≥ 0.0098 at D 3.030).\n\n**Why.** dh610's diagnostics (#1153): the smallest singular values of the first Jacobian come in cos/sin pairs, with all their weight in the centre unknowns p1 and c0 and none on nodes 5 and 6. The smallest is 2.78e-8 at D 3.031 and 1.39e-9 at D 3.030, a 20× fall for 0.001 in D. Δ shows no fold there (#1209's issue text), so the cause sits in how the unknowns are posed, and a march to D 3.010 (#1201) needs it removed.\n\n**Hypotheses, each with a test on stored data (write the pass rule before reading the real numbers):**\n1. The centre series' truncation (K_c terms) or radius: the series at the matching point converges more slowly as D falls. Test: the coefficient ratios of the stored centre series at D 3.036 to 3.030, against the matching point.\n2. A harmonic of the pair that the solution's symmetry should exclude (p, m odd and a, c even under θ → θ + π): read the singular vectors' Fourier content where they are stored (dh610's diag files, raw I1153-dh610; say if they are not stored).\n3. The tilt h(θ) near the centre: the near-null directions follow the chart's own parameter. Test: compare the pair's weight against the tilt's harmonics at the two D.\n4. Any other cause the data point to.\n\n**Acceptance (can fail).** Each hypothesis is marked \"supported\", \"ruled out\" or \"not testable with the stored data\", with the numbers. A planted check of the reading code comes first (a synthetic singular vector with known harmonic content).\n\n**Where.** A sprite (Sonnet, desk; t5 reviews).\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1217/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1217/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}
