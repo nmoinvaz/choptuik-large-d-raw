@@ -46,7 +46,9 @@ c13 - shift13, and the constant 2e-15 covers the node iff |c13 - shift13| <= 2e-
 
 - Node A inside 2e-15: the constant covers the low end, no crossing run.
 - Node A outside: the constant does not cover the rows from D 35.353229 up to the crossing. The rows' count comes from delta_all.csv
-  (rows with D in [35.353229, D_cross): 13 below D 36.073, 29 below 38.0204, 41 below 38.9, 43 below 39.0019, 55 below 40.02).
+  (rows with D in [35.353229, D_cross), freezing_cut_dd.rows_in: 6 below D 36.073, 22 below 38.0204, 34 below 38.9, 35 below 39.0019,
+  48 below 40.02). Correction at 06:43 UTC: the first version of this line gave 13, 29, 41, 43, 55: it counted the 7 up6 rows of
+  D 35.02 to 35.20, which carry the constant but are unfrozen. The selftest's row-count control found it.
 - Between two nodes both inside the bar, the cut is assumed not to leave it: an assumption, not a measurement (the piecewise-linear
   c13 failed B5 leave-one-out at D 40 and 55). Node B tests it at the sign change.
 - The error bar of each node is a difference of two converged polishes (B0, with the plant and route bounds of plan 1 at D 40); the
