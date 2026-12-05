@@ -1,0 +1,9 @@
+# I1189-win2: part 2b (the window from D 10): criteria, written before it ran
+
+Written after part 2's result and before part 2b ran (see the commit time of this file in the raw repository).
+
+**Part 2's result (D 4-67.78, criteria_part2.md, run 03:17 UTC).** The Gauss-Newton fit converged in 10 steps. A1 FAILS: max error over D 30.2-67.78 is 1.47e-9 (the stored constants: 5.84e-8). A2 FAILS: 213 of the 214 rows of D <= 30.2 miss max(err, 1e-11), the max error there is 7.2e-6 (the stored constants: 8.1e-9). B, C, D, E and K1, K2, K4 pass. K3 did not fire, because D's bar (3 x 1.47e-9) is above the 1e-10 shift: the control is insensitive at that error, and the verdict is VOID as written, and FAIL on A1 and A2 in any case. Cause (read from the numbers, not tested): 11 constants cannot follow D 4-8, where Delta bends, to the 1e-12 that the rows at D >= 8.25 are given; the fit trades the two ranges. My earlier linearized refit (3.3e-12 above D 30.2) used D >= 10 only, which I flagged as a caveat.
+
+**Part 2b changes one thing: the data window starts at D = 10.** Everything else is part 2's: the same form, weights 1/max(err, 1e-12), Gauss-Newton from the stored constants through la.lstsq, criteria A1, A2, B, C, D, E and controls K1 to K4 with the same thresholds, applied to the rows with 10 <= D <= 67.78 (A2: the rows with 10 <= D <= 30.2). The held-out row is the same (nearest D = 49.0), C's planted data are at the D of these rows. Reported as information, not graded: the max error of the refitted form at 4 <= D < 10, to show how far below D 10 it stops being a formula for those rows.
+
+**If it passes,** the proposal is a formula for D >= 10 beside the stored one for 4 <= D <= 30.2, not a replacement: the README's "one formula for every D >= 4" would then be two forms (as notes/FORMULA_FORMS.md already keeps forms by range), and that is a decision for the owner of the README.
