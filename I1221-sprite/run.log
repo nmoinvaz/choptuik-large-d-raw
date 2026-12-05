@@ -1,0 +1,28 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+The M 48 tail's shift of Δ is predictable to under 0.1 E down to D 179.5 under the rules I registered before any fit. At D 150 the registered rule fails on one control, though every other number there passes.
+
+- **Data:** all 16 distinct stored full solves (D 196 to 330) have the stage logs, so the split exists for every row. The win2 folders `below250_records`, `pilot_records`, `check256_records` and `check330_records` hold only a copy of the record. The logs sit in `I1177-mm5` and `I1177-dh170`.
+- **The shift:** T = Δ_full − Δ_M32(h13) runs from −1.394e-16 (D 196) to −6.32e-17 (D 330). h15 carries 99.5% of it, and the M 32 → M 48 step at h13 is only about 1e-25. The tail is 3594 of 5343 s (67%) of the D 216.13 solve, so the issue's premise holds.
+- **Targets:** the bar is 0.0045 E at D 187.5 and D 179.5, and 0.0032 E at D 150.
+
+| D* | T_pred | bar u | E | u/E |
+|---|---|---|---|---|
+| 187.5 | −1.506e-16 | 2.5e-19 | 5.6e-17 | 0.0045 |
+| 179.5 | −1.628e-16 | 5.3e-19 | 1.19e-16 | 0.0045 |
+| 150 | −2.276e-16 | 7.3e-18 | 2.27e-15 | 0.0032 |
+
+- **Planted truth:** recovered in all 102 scenarios at 90% coverage. The `sign` control (40/40), the `mutate` control and the extraction's mutation control all fire.
+- **D 150 fails:** control (a) does not fire there. With the bar divided by 10, coverage is still 0.95. The bar is simply wide: 7.3e-18 against a planted error of 5.6e-18. At D 150 |T| is 0.100 E, so a prediction of zero would miss by 0.1005 E.
+- **Real rows:** leave-one-out misses are at most 4.0e-4 E from D 196 to 267. The extrapolation matrix (fit on D ≥ D_c, predict the rows below) has misses at most 1.4e-4 E in 15 of 15 cells, with gaps up to 57 in D. The one failure is D 330, which misses by 1.38 E. It lies above the use range.
+- **Independent check:** exact-rational Lagrange interpolation agrees with the fit to 1e-21 to 9e-21 at D 187.5 and 179.5.
+- **Predictions are frozen:** `predictions_1221.json`, sha256 `74a14e64…ba83`, at 18:29:43 UTC. Neither D 187.5 nor D 179.5 was on origin at 18:29, 18:33 or 18:37 UTC. `compare_arrival.py` is ready (selftest passes).
+
+One discrepancy for you: `err_xcheck_M` is the first pending dDelta of the h13 re-converge, not the shift it produced. In all 16 records it is 2.8e3 to 7.2e5 times the realized M 32 → M 48 shift (about 1e-25). The cause is `hp/i1087/make_records.sh`. It makes up 70–99.95% of err_sum, so the issue's noise setting overstates the real scatter of T by 340× or more. I changed nothing.
+
+Open items:
+- No stored row lies below D 196, so a feature of T there can only show up when win2's D 187.5 and 179.5 solves arrive.
+- The M 32-only check's own error (err_resid at kfree 13, no k* stage) is not assessed.
+- The 3× speed-up covers the tail alone. With the k* stage also skipped it would be 4.4×.
+
+Everything is in `~/out1221`. Open `REPORT.md` first; `run_all.sh` reruns every command in a fresh directory and reproduces all seven outputs. `~/w1221` is unchanged.
+exit 0

@@ -1,0 +1,108 @@
+{
+  "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1221",
+  "repository_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d",
+  "labels_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1221/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1221/comments",
+  "events_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1221/events",
+  "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1221",
+  "id": 6815638755,
+  "node_id": "I_kwDOVPE7OM8AAAABlj5k4w",
+  "number": 1221,
+  "title": "Speed: predict the M 48 tail's shift of Δ across D (desk)",
+  "user": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 12997259213,
+      "node_id": "LA_kwDOVPE7OM8AAAADBrJvzQ",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/running",
+      "name": "running",
+      "color": "d93f0b",
+      "default": false,
+      "description": "A runner has started this task",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13024430923,
+      "node_id": "LA_kwDOVPE7OM8AAAADCFELSw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/area:%20digits%20and%20error%20bars",
+      "name": "area: digits and error bars",
+      "color": "ededed",
+      "default": false,
+      "description": "Area of the work",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-05T18:15:48Z",
+  "updated_at": "2026-12-05T18:15:48Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "OWNER",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "**What.** Desk test: can the M 48 tail's shift of Δ be predicted across D well enough that a check below D 216 needs only the M 32 stages?\n\n**Why.** The M 48 tail (h13–h23) is 67% of a full solve's time at D 216. It moves Δ by −8.9e-17 (D 258), −9.1e-17 (255), −1.08e-16 (228) and −1.18e-16 (216), smoothly in D. If a fit predicts the shift to within 0.1 E at a check's D (E is 1.2e-16 at D 180 and 2e-15 at D 150), the check runs about 3× faster.\n\n**Steps.** Write the pass rules into REPORT.md before any fit touches the real data.\n1. From the stored full solves (raw `I1177-win2/below250_records`, `below216`, `pilot_records`, `check256_records`, `rerun`, and `I1087-mm5`; `hp/ladder_record.py` reads their `per_harmonic` fields), extract the tail's total shift (the M 32 → M 48 step and h13–h23 at M 48) per D. Say which records lack the split.\n2. Planted truth first: a smooth shift with noise at the records' err_sum, through the same code.\n3. Leave-one-out over the real rows: predict each row's tail shift from the others, with z = miss / (stated error). Report the miss as a fraction of the ladder fit's E at that D (`hp/data/ladder_fit_band.csv`).\n4. Extrapolate to D 179.5 and 150, with the spread over fit choices. win2's D 187.5 and 179.5 solves arrive tonight: write the predictions into the report before they do.\n\n**Acceptance (can fail).** Planted truth recovered. A verdict: the tail is predictable to < 0.1 E down to D …, or it is not, with numbers. Record what the predicted check would share with the ladder fit (independence).\n\n**Where.** A sprite (Sonnet, desk; t5 reviews).\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1221/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1221/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}
