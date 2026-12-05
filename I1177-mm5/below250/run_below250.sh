@@ -11,7 +11,7 @@ R=$HOME/Source/raw-i1177/I1177-mm5
 TOOLS=$R/tools
 export HP=$HOME/Source/choptuik-1087/hp SITE=$HOME/Source/fastmul7-site PY=$HOME/venv-314/bin/python COMMIT=d40a9c62
 export KSTAR_CAP=${KSTAR_CAP:-12h}
-[ -n "$D" ] && [ -n "$T" ] && [ "$(echo "$SRC" | tr ',' '\n' | wc -l)" = 3 ] || { echo "usage: run_below250.sh D THREADS S1,S2,S3"; exit 1; }
+[ -n "$D" ] && [ -n "$T" ] && [ "$(echo "$SRC" | tr ',' '\n' | wc -l | tr -d ' ')" = 3 ] || { echo "usage: run_below250.sh D THREADS S1,S2,S3"; exit 1; }
 for s in $(echo "$SRC" | tr ',' ' '); do [ -s "$s" ] || { echo "no source state $s"; exit 1; }; done
 O=$R/below250/D$D
 mkdir -p $O

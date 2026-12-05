@@ -52,9 +52,13 @@ Bars of pilot 1 (`grade_below250.py 1 JOBDIR RECORD` prints each):
 | B2a | final od \|F\| <= 1e-48 |
 | B2b | k* stage rc 0 |
 | B2c | ks gate's last octo-double change <= 1e-64 |
-| B2d | err_xcheck_M <= err_sum (step3_plan.md 4's wording; err_sum contains err_xcheck_M, so this cannot fail) |
+| B2d | err_xcheck_M / err_sum >= 0.5 (the six stored M 48 solves: 0.70 to 0.99, `grade_below250.py --stored RAW`) |
 | B3 | err_sum <= 3e-20 (the stored solves' largest is 1.4e-20) |
 | G | the recorded guess's distance (jump.log start Delta minus converged Delta) <= 4.28e-9, and the jump converges |
+
+B2d as first written (err_xcheck_M <= err_sum, step3_plan.md 4's wording) could not fail, since err_sum contains
+err_xcheck_M. t5 pointed this out at 12:18 UTC on 12-05, with pilot 1 running (started 12:17:40) and its result unread; it is replaced by the
+share bar above. A share under 0.5 means another term of err_sum (err_tail, err_resid) has outgrown the M cross-check.
 
 Predicted: the series is 2.36e-11 above the row, so B1 passes at 0.59 of its bar if the series is right, and the direct
 value sits near the top of the row's band. A B1 miss by more than that means the row, not the solve, is off.
@@ -108,3 +112,12 @@ Cost at n = 243.6 against n = 257.9 should be the same or 5 to 15% lower (a gues
    stops the chain (G; `stage_watch.py` raises it when the jump ends).
 3. B1, B1s, B2 and B3 are graded by `grade_below250.py` after `tools/make_records.sh`; a miss is reported and the next D waits.
 4. The sentinel wakes me at each stage end and at twice a stage's predicted time. Nothing runs under 12 GB of headroom.
+
+## Pilot 1 (D 245.6366177558899), log
+
+- 12:16:51 UTC: the first launch exited at once on `run_below250.sh`'s usage check (macOS `wc -l` pads its count with spaces,
+  so `= 3` failed); no solve ran. Fixed (`tr -d ' '`), relaunched at 12:17:40. Sources: `inputs/D250_h31.npz`, win2's
+  `release_ls_h13_D253.0682.npz`, mm5's `release_ls_h13_D255.0550.npz`. 4 threads.
+- 12:17:50: guess and jump done in 10 s (predicted 25 s). The jump converged in 2 iterations from start |F| 1.296e-8:
+  the recorded guess is 4.516e-10 from the converged jump Delta, 1.06 x the predicted 4.28e-10 (the series' 4.52e-10), under
+  the 4.28e-9 limit. Rule G holds. ks gate landed at 790 (3.2 n).

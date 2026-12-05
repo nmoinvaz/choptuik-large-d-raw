@@ -3,12 +3,15 @@
 
     python3 -I grade_below250.py PILOT JOBDIR RECORD [--mutate=delta|F|rc|gate]     PILOT: 1, 2 or 3 (desk_below250.json's plan)
     python3 -I grade_below250.py --selftest                                       planted records: each bar fires on its fault
+    python3 -I grade_below250.py --stored RAW                                     B2d's ratio at the stored M 48 solves
 
 RECORD is JOBDIR's record.jsonl (tools/make_records.sh). Bars:
   B1   |Delta - chain_fit row| <= the row's err (a fit spread over fit choices, not a bound)
   B1s  |Delta - series| <= the desk's B1s bar (the series is an estimator from the stored direct solves)
   B2a  final F, od precision, <= 1e-48          B2b  k* stage rc 0         B2c  ks gate's last change <= 1e-64
-  B2d  err_xcheck_M <= err_sum (as in step3_plan.md 4; err_sum contains err_xcheck_M, so it cannot fail)
+  B2d  err_xcheck_M / err_sum >= 0.5: the M cross-check is at least half of err_sum, as in the six stored M 48 solves
+       (0.70 to 0.99, `--stored RAW`); a lower share means another term (err_tail, err_resid, ...) has outgrown it.
+       Replaces step3_plan.md 4's err_xcheck_M <= err_sum, which cannot fail: err_sum contains err_xcheck_M (t5, 12-05).
   B3   err_sum <= 3e-20 (the largest of the stored solves is 1.4e-20)
   G    the recorded guess within 10 x its predicted distance (stage_watch.py's rule), from jump.log
 Exit 1 if a bar fails; every row is printed."""
@@ -38,7 +41,8 @@ def grade(plan, rec, job):
     g = [float(m.group(1)) for l in gl if (m := re.search(r"octo-double residual change (\S+) \(bar", l))]
     ok = bool(g) and g[-1] <= 1e-64 and any(l.startswith("gate ks ") for l in gl)
     out.append(("B2c", ok, f"gate's last change {g[-1]:.2e}" if g else "no gate line"))
-    out.append(("B2d", float(rec["err_xcheck_M"]) <= float(rec["err_sum"]), f"err_xcheck_M {float(rec['err_xcheck_M']):.2e} vs err_sum {float(rec['err_sum']):.2e}"))
+    share = float(rec["err_xcheck_M"]) / float(rec["err_sum"])
+    out.append(("B2d", share >= 0.5, f"err_xcheck_M {float(rec['err_xcheck_M']):.2e} / err_sum {float(rec['err_sum']):.2e} = {share:.3f} (bar >= 0.5)"))
     out.append(("B3", float(rec["err_sum"]) <= 3e-20, f"err_sum {float(rec['err_sum']):.2e}"))
     jl = open(f"{job}/jump/jump.log").read().splitlines() if os.path.exists(f"{job}/jump/jump.log") else []
     ms = next((re.match(r"\s+start: max \|F\| \S+, Delta (\S+)", l) for l in jl if "start: max" in l), None)
@@ -75,8 +79,9 @@ def selftest():
                  ("planted: Delta 1e-14 off the series, inside the row", {**good, "Delta": "1.685676920145983207534650"}, {"B1s"}),
                  ("planted: F_final 1e-40", {**good, "F_final": 1e-40}, {"B2a"}),
                  ("planted: F_final in qd", {**good, "F_check_precision": "qd"}, {"B2a"}),
-                 ("planted: xcheck over err_sum", {**good, "err_xcheck_M": 2e-20}, {"B2d"}),
-                 ("planted: err_sum 5e-20", {**good, "err_sum": 5e-20}, {"B3"})]
+                 ("planted: xcheck share 0.11", {**good, "err_xcheck_M": 1e-21}, {"B2d"}),
+                 ("planted: xcheck share 0.49", {**good, "err_xcheck_M": 4.4e-21}, {"B2d"}),
+                 ("planted: err_sum 5e-20, share 0.8", {**good, "err_sum": 5e-20, "err_xcheck_M": 4e-20}, {"B3"})]
         bad = 0
         for name, rec, want in cases:
             got = {n for n, ok, _ in grade(plan, rec, d) if not ok}
@@ -100,6 +105,12 @@ def selftest():
 
 if sys.argv[1:] == ["--selftest"]:
     sys.exit(selftest())
+if sys.argv[1:2] == ["--stored"]:
+    for name in ("I1177-win2/pilot253/D253.06821491606533", "I1177-mm5/D255.05502977642467", "I1177-mm5/D258.06797467813294",
+                 "I1177-win2/rerun/D259.0", "I1177-mm5/D259.89943950473935", "I1087-mm5/D263"):
+        r = json.loads([l for l in open(f"{sys.argv[2]}/{name}/record.jsonl") if l.strip()][-1])
+        print(f"{name}: err_xcheck_M {float(r['err_xcheck_M']):.4e} err_sum {float(r['err_sum']):.4e} share {float(r['err_xcheck_M']) / float(r['err_sum']):.3f}")
+    sys.exit(0)
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 pilot, job, recpath = int(args[0]), args[1], args[2]
 mut = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--mutate=")), "")
