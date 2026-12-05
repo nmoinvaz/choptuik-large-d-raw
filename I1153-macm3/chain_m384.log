@@ -62,3 +62,34 @@
 09:23:05 quadratic start from D 3.036 (q384p_D3.0360_M384.npz), D 3.038 (q384_D3.0380_M384.npz) and D 3.0425 (replan_D3.0425_M384.npz): a 2.65384615385, b -0.512820512821
 09:23:39 state 0: |F| 1.21e-01 Delta 2.3424618806240001 (-7.01e-17); 1600 tilted steps, margin 2.552e-04, min(c-x) -6.174e-04, <c-x> 0.0261, end rel 6.44e-03 (29 s)
 09:23:39 Newton call 1 of at most 12
+  newton 0: |F| 1.21e-01 |dz| 2.19e+01 lam 1 dDelta -7.65e-04 Delta 2.341697265022756 piv 4.0e-05..3.0e+01  t 3739.8s
+10:26:30 state 1: |F| 2.39e-03 Delta 2.3416972650227557 (+6.92e-17); 1600 tilted steps, margin 2.704e-04, min(c-x) -5.993e-04, <c-x> 0.0261, end rel 2.28e-04 (31 s)
+10:26:30 Newton call 2 of at most 12
+  newton 0: |F| 2.39e-03 |dz| 2.18e+01 lam 1 dDelta +7.63e-04 Delta 2.342460298196424 piv 4.0e-05..1.6e+01  t 3803.3s
+11:30:25 state 2: |F| 2.77e-04 Delta 2.3424602981964235 (-1.73e-16); 1600 tilted steps, margin 2.663e-04, min(c-x) -6.033e-04, <c-x> 0.0261, end rel 1.94e-05 (32 s)
+11:30:25 Newton call 3 of at most 12
+  newton 0: |F| 2.77e-04 |dz| 4.50e-01 lam 1 dDelta +1.46e-06 Delta 2.342461758206778 piv 4.0e-05..1.9e+01  t 3705.2s
+12:32:41 state 3: |F| 8.96e-08 Delta 2.3424617582067784 (+5.98e-17); 1600 tilted steps, margin 2.663e-04, min(c-x) -6.033e-04, <c-x> 0.0261, end rel 8.55e-09 (30 s)
+12:32:41 Newton call 4 of at most 12
+  newton 0: |F| 8.96e-08 |dz| 6.72e-04 lam 1 dDelta +2.45e-08 Delta 2.342461782677490 piv 4.0e-05..2.6e+01  t 3717.0s
+13:35:08 state 4: |F| 1.88e-11 Delta 2.3424617826774901 (+1.03e-17); 1600 tilted steps, margin 2.663e-04, min(c-x) -6.033e-04, <c-x> 0.0261, end rel 4.21e-14 (30 s)
+13:35:08 Newton call 5 of at most 12
+  newton 0: |F| 1.88e-11 |dz| 1.70e-07 lam 1 dDelta +2.64e-15 Delta 2.342461782677493 piv 4.0e-05..2.6e+01  t 3699.2s
+14:37:18 state 5: |F| 5.23e-19 Delta 2.3424617826774927 (-1.32e-17); 1600 tilted steps, margin 2.663e-04, min(c-x) -6.033e-04, <c-x> 0.0261, end rel 4.99e-20 (30 s)
+14:37:18 |F| 5.23e-19 < 1e-12: no Newton call
+14:37:43 the converged state's own plan: 2772 tilted steps, 1600 used
+14:37:43 q384_D3.0330_M384: tol, converged True, Delta 2.3424617826774927077514840230872848228712952120019, |F| 5.23e-19, 5 steps, 18878 s
+14:37:43 UTC measured 0.1207, K3 8.47e+05 (predicted 0.09795, ratio 1.23); in 0.1-0.4, so start_max 0.4 was used
+14:37:43 UTC D 3.030 from 3.033;3.036;3.038: P3 1.4400e-07, predicted start |F| 0.1219 (K3 8.47e+05)
+14:37:43 UTC $ /Users/nathan/Source/venv-macm3-i1153/bin/python3 /Users/nathan/Source/choptuik-i1153m3/hp/i1153/pilot.py /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384_D3.0330_M384.npz /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384 --replan --it_max 0 --A 2.5e-3 --tag q384a --threads 8
+14:37:43 q384a_D3.0330_M384: /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384_D3.0330_M384.npz, mutate none, threads 8, A 0.0025, hp rev 8190f39e
+14:38:07 replan at the state: 1600 tilted steps -> 2005 (19 s), A 0.0025
+14:38:44 state 0: |F| 6.69e-08 Delta 2.3424617826774927 (-1.32e-17); 2005 tilted steps, margin 4.281e-04, min(c-x) -6.033e-04, <c-x> 0.0261, end rel 6.38e-09 (37 s)
+14:38:44 q384a_D3.0330_M384: it_max, converged False, Delta 2.3424617826774927077514840230872848228712952120019, |F| 6.69e-08, 0 steps, 61 s
+14:38:44 UTC $ /Users/nathan/Source/venv-macm3-i1153/bin/python3 /Users/nathan/Source/choptuik-i1153m3/hp/i1153/pilot.py /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384a_D3.0330_M384_fail.npz /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384 --D 3.030 --Delta0 2.313268307356 --prev /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384p_D3.0360_M384.npz --prev2 /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384_D3.0380_M384.npz --it_max 12 --tag q384 --threads 8 --start_max 0.4 --min_cut 2 --gate_calls 3 --gate_F 1e-3 --A 2.5e-3
+14:38:44 q384_D3.0300_M384: /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384a_D3.0330_M384_fail.npz, mutate none, threads 8, A 0.0025, hp rev 8190f39e
+14:38:44 quadratic start from D 3.033 (q384a_D3.0330_M384_fail.npz), D 3.036 (q384p_D3.0360_M384.npz) and D 3.038 (q384_D3.0380_M384.npz): a 2.2, b -1.8
+14:39:18 state 0: |F| inf Delta 2.3132683073560001 (-8.64e-17); 2005 tilted steps, margin -, min(c-x) -, <c-x> -, end rel inf (29 s)
+14:39:18 the start's residual is not finite on the reused plan: no Newton step
+14:39:18 q384_D3.0300_M384: nonfinite start, converged False, Delta 2.3132683073559999999999999999999986908491537800611, |F| inf, 0 steps, 34 s
+14:39:18 UTC STOP: D 3.030: pilot.py rc 1, reason nonfinite start
