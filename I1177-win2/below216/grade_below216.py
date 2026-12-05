@@ -1,5 +1,5 @@
 """#1177 below D 216: grade one solve against the bars of I1177-win2/step3/plan_below216.md section 5, as written before its run.
-python grade_below216.py RAWFOLDER D GRID_CSV PRED_GUESS_DIST [--mutate=delta|F|guess]
+python grade_below216.py RAWFOLDER D GRID_CSV PRED_GUESS_DIST [--mutate=delta|F|guess] [--dir=NAME]
 RAWFOLDER holds D<D>/ with record.jsonl, run.log, kstar/, jump/ (a point of run_point_deg.sh, records made by make_records_win2.sh).
 Prints each bar; exit 0 when B1, B2, B3 and G hold. B1 |direct - C| <= E from GRID_CSV (the fit's value and E at D, plan_below216/grid146.csv);
 also reports the share of E, the difference against E + err_sum, and c19, c21, c23 from kmax_rule.py."""
@@ -14,7 +14,8 @@ from mpmath import mp, mpf
 mp.dps = 60
 raw, D, grid, pred = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
 mut = next((a.split("=")[1] for a in sys.argv[5:] if a.startswith("--mutate=")), "")
-P = f"{raw}/D{D}"
+dirname = next((a.split("=")[1] for a in sys.argv[5:] if a.startswith("--dir=")), f"D{D}")      # the run's folder under RAWFOLDER (default D<D>)
+P = f"{raw}/{dirname}"
 row = next(r for r in csv.DictReader(open(grid)) if r["D_str"] == D)
 C, E = mpf(row["Delta_pred"]), float(row["E"])
 rec = [json.loads(x) for x in open(f"{P}/record.jsonl") if x.strip()][-1]

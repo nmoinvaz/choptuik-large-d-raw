@@ -48,3 +48,26 @@ Predicted share of E 0.120 to 0.125 (slope 1.2 to 1.3 from 0.1020 at 54 below 25
 c23 model 1.066e-25 from D 196's value (1.081e-25 from D 206's): above the cap 1e-25, so h23 takes a full step and h25 is the released harmonic; KMAX 25.
 Stage times at 4 threads = D 196's 6-thread actuals / 0.67 x 1.054 (growth over 8.5 of D): guess + jump 20 s; ks gate + h5-h11 12 min; h13 6.8 min; tail 68 min (the h15-h21 part 57 min, the h23 step and h25's check 11 min); k* 9.5 min; total 97 min (start 18:09, end about 19:46 UTC). The sentinel's 2x limits (22, 14, 110, 17 min; job 165) stand.
 After it: D 179.5 (sources D 187.5, D 196, D 206; KMAX 25, TRIES 10), then the report.
+
+## Step 3 actual (D 187.5, 4 threads, KMAX 25, TRIES 10): 18:09:21 to 19:44:10 UTC, 94.8 min (predicted 97)
+
+guess + jump 14 s; ks gate (820) + h5-h11 10.9 min (12); M 32 h13 16.0 min (6.8: 6 outer steps, D 196 and D 206 had 3; the I1220 side runs overlapped it for 18:20 to 18:36, the contention share is not separated); tail 59.3 min (68); k* 8.6 min (9.5).
+direct 1.698455386500742255428141775780489119411, C 1.698455386500742262317076686319794243689: direct - C -6.889e-18 = 0.1232 E (predicted 0.120 to 0.125); err_sum 4.662e-20 (predicted 4e-20 to 7e-20); final od F 9.5e-53;
+c19 +4.94e-21, c21 +3.45e-23, c23 -1.050e-25 (model 1.07e-25), h23 took one step, h25 released; guess -2.6924e-8 as modelled. All bars pass; the controls fire (Delta + 1e-16 fails B1, F x 1e20 fails B2a, guess x 1e3 fails G).
+Against the #1206 formula (K 48): direct - 1.698455386500742255475187 = -4.705e-20 = -1.009 err_sum; against K 56 (K 48 - 4.2e-20): -5.0e-21.
+Share trend vs 250 - D: 0.0066, 0.036, 0.058, 0.079, 0.102, 0.123 at 4.4, 21.9, 33.9, 44.0, 54.0, 62.5; log-log slope 1.05, 1.09, 1.19, 1.24, 1.41.
+
+## Step 4, D 179.5 (degree 2, KMAX 25, TRIES 10, 6 threads), written before the run
+
+Sources (M 32 h13): D 187.5 (blob fbc83c55), D 196.0 (a6911992), D 206.0 (9c457c5b). Guess distance with D 187.5's real Delta: -2.7297e-8 (limit 2.73e-7). C 1.700852723883173495809261044863463083058, E 1.190e-16.
+Predicted share of E 0.14 to 0.15 (slope 1.3 to 1.5 from 0.123 at 62.5 below 250): |direct - C| 1.7e-17 to 1.8e-17; err_sum 3.5e-20 to 6e-20; gate ks about 830 to 870. c23 model 1.30e-25 (D 187.5's -1.050e-25 scaled by (187.5/179.5)^4.584 = 1.22: 1.28e-25), above the cap: h23 takes a full step, KMAX 25.
+Stage times at 6 threads = step 3's 4-thread actuals x 0.67 (measured 4 to 6 threads) x 1.05 (growth over 8 of D): guess + jump 12 s; ks gate + h5-h11 7.7 min; M 32 h13 4.8 to 11 min (3 to 6 outer steps); tail 41.7 min; k* 6.0 min; total 61 to 67 min, 64 central (start about 19:55, end about 21:00 UTC).
+D 150's run beside it (6 threads, below) and D 100000 put 19 of 20 logical processors to work: a slowdown of up to 15% is possible (73 min). The sentinel's limits stand (22, 17, 110, 17 min, 2x); the job cap is 165 min.
+After it: the report, and I stop (t5's order).
+
+## D 150.0 tail and k* from the chain-started h13 state (I1220-win2/D150.0_chain_rls13, 6 threads), written before the run
+
+Criteria: I1220-win2/criteria.md sections 10 to 12 (pushed 3486d0a44). Start: ladder_tail_1220.sh 150.0 146 6 ... 48 25 at the chain-started h13 state (Delta 1.71186702661391502261), KMAX 25 (c23 model 3.1e-25).
+Tail = step 3's 59.3 min x 0.67 x 1.2 (growth over 37.5 of D, taken at 0.5%/D after step 3's tail ran 13% under its 0.63%/D prediction) = 47.7 min; k* 8.6 x 0.67 x 1.2 = 6.9 min; total 54.6 min (45 to 65) at 6 threads, 82 min if only 4 were free.
+Predicted final Delta 1.7118670266139148 +- 5e-17 (the h13 state's 1.7118670266139150226 and the tail's shift -1.3e-16 to -2.3e-16 as at D 206 and D 196); #1206 formula (K 48) 1.711867026613914796452512, K 56 1.7118670266139137964; fit C 1.711867026613915345829887, E 2.2654e-15.
+B1 share |direct - C| / E: about 0.2 (the final minus C of 4e-16 to 1.7e-15 is 0.2 to 0.8 of E: the fit's extrapolation to D 150 is untested; B1 may fail). err_sum 3e-20 to 6e-20 (bar 1e-19).
