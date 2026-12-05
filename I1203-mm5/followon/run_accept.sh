@@ -5,10 +5,13 @@
 O=$1; H=$(cd "$(dirname "$0")" && pwd); A=$H/../pilot/accept_step3m.py
 cd $O
 F="step2/scanA_m96.jsonl step2/scanB_m96.jsonl step2/root_m96.jsonl step3/root_m128.jsonl"
+MUTS="d1072 secondflip rootout gamma fout"
+# where D_out passed the gate in scan A its root was searched (run_root_both_m96.sh): check 5 then compares it with D_m's, and --mutate=dout must fail it
+[ -f step2/root_both_m96.jsonl ] && F="$F step2/root_both_m96.jsonl" && MUTS="$MUTS dout"
 mkdir -p accept
 python3 -I $A check $F > accept/check.txt 2>&1; echo "check rc $?"
 bad=0
-for m in d1072 secondflip rootout gamma fout; do
+for m in $MUTS; do
   python3 -I $A check $F --mutate=$m --control=$H/control_I1083_four_out.jsonl > accept/check_mutate_$m.txt 2>&1; rc=$?
   if [ $rc = 1 ] && grep -q '^  FAIL' accept/check_mutate_$m.txt && ! grep -q Traceback accept/check_mutate_$m.txt; then echo "--mutate=$m rc 1 fired ($(grep -c '^  FAIL' accept/check_mutate_$m.txt) FAIL lines)"; else echo "--mutate=$m rc $rc NOT FIRED"; bad=1; fi
 done

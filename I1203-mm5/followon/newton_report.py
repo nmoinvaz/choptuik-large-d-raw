@@ -13,7 +13,7 @@ the new state's own matched plan, so Delta lam includes the plan's change (955 m
 hmax 0.001 against 0.05 at D 3.044375).
 
 Checks (each can fail): control B (det_old reproduces the stored sign and ln|det| at lam_b to 1e-9); the stored bracket has its one sign
-change at lam_a, lam_b; the linear model stays valid (|f_new - 1| below 0.5); the pivot ratio of det_new is above 1e-20 (a determinant
+change at lam_a, lam_b; the linear model stays inside the stored bracket's range (|f_new - 1| below |f_a| + 1, a root move below 5e-12); the pivot ratio of det_new is above 1e-20 (a determinant
 that lost its gate is no measurement). Decision rule, written before the run (criteria_followon.md): F_m cut by 100x or more and
 |Delta lam| below 1e-11: F_m at this size does not move the root; |Delta lam| above 1e-9: F_m matters; in between: the figure, no label.
 Controls: --plant=DLAM moves det_new's (sign, ln) as if the root moved by DLAM, and the estimator must return DLAM to 1e-6 relative
@@ -56,7 +56,7 @@ check("stored bracket", a is not None and b is not None and a["sign"] == -1 and 
 fa = a["sign"] * math.exp(a["ln"] - b["ln"])
 fprime = (1.0 - fa) / (LB - LA)
 lam_old = LB - 1.0 / fprime
-print(f"stored bracket: f(lam_a) {fa:.1f}, f' {fprime:.6e} per unit lam, stored root {lam_old!r} ({LB - lam_old:.3e} below lam_b)")
+print(f"stored bracket: f(lam_a) {fa:.1f}, f' {fprime:.6e} per unit lam; the stored root lies 1/f' = {1.0 / fprime:.3e} below lam_b (below one double, {math.ulp(LB):.2e})")
 
 nw = rows(os.path.join(ND, "newton.jsonl"))
 v = next(r for r in nw if r["kind"] == "verdict")
@@ -75,6 +75,8 @@ dln_ctl = ln_old - b["ln"]
 check("control B: the stored state's D_m reproduced at lam_b", old["sign"] == b["sign"] and abs(dln_ctl) <= 1e-9,
       f"sign {old['sign']:+.0f} (stored {b['sign']:+.0f}), ln {old['ln']!r} (stored {b['ln']!r}), difference {dln_ctl:+.2e} (bar 1e-9); "
       f"pivot ratio {old['pmin'] / old['pmax']:.2e}")
+if plant is not None:
+    new = dict(old)                                      # a synthetic det_new: the stored state's pivots, the root moved by plant
 ratio_new = new["pmin"] / new["pmax"]
 check("pivot ratio of det_new", ratio_new > 1e-20, f"{ratio_new:.2e} (bar 1e-20)")
 
@@ -83,10 +85,13 @@ if plant is not None:
     f_new = 1.0 - plant * fprime                          # the root moved by plant, through the same linear model
 fp_est = fprime * (1.01 if mut == "fprime" else 1.0)
 dlam = -(f_new - 1.0) / fp_est
-check("linear model valid", abs(f_new - 1.0) < 0.5, f"f_new(lam_b) {f_new!r} (the stored state's is 1), |f_new - 1| {abs(f_new - 1.0):.3e}")
-# resolution: the rerun's ln noise (control B) and the double of lam
-res_ln = max(abs(dln_ctl), 1e-16) / fprime
-print(f"resolution: the rerun's ln difference {abs(dln_ctl):.2e} is a Delta lam of {res_ln:.2e}; one double of lam is {math.ulp(LB):.2e}")
+check("linear model valid", abs(f_new - 1.0) <= abs(fa) + 1.0,
+      f"f_new(lam_b) {f_new!r} (the stored state's is 1), |f_new - 1| {abs(f_new - 1.0):.3e}; the stored bracket interpolates up to {abs(fa) + 1.0:.0f} (|Delta lam| {(abs(fa) + 1.0) / fprime:.1e})")
+# resolution: control B is bit-exact (same matrix), so it bounds nothing for the new state's matrix; the new LU's own rounding does:
+# dd carries about 1e-32 relative, so its smallest pivot is good to about 1e-32 / pivot ratio
+res_rel = 1e-32 / ratio_new
+print(f"resolution: the new determinant's pivot ratio {ratio_new:.2e} leaves its smallest pivot good to about {res_rel:.1e} relative, "
+      f"a Delta lam of {res_rel / fprime:.1e}; the relative change of f seen is {abs(f_new - 1.0):.1e}")
 if plant is not None:
     check("planted shift returned", abs(dlam - plant) <= 1e-6 * abs(plant), f"planted {plant:.3e}, returned {dlam:.6e}")
 
@@ -101,8 +106,8 @@ if abs(dlam) > 1e-9:
 elif cut >= 100 and abs(dlam) < 1e-11:
     label = "F_m at this size does not move the root"
 else:
-    label = (f"in between by the written rule: no label (cut {cut:.1f}x, below the rule's 100x, which this Newton's floor of "
-             f"{fm1:.1e} could not reach; |Delta lam| {abs(dlam):.2e} is {'below' if abs(dlam) < 1e-11 else 'above'} 1e-11)")
+    label = (f"in between by the written rule: no label (cut {cut:.1f}x, below the rule's 100x; the last call cut F_m by "
+             f"{calls[-1]['F_before'] / calls[-1]['F_after']:.1f}x, below the floor rule's 10x, at {fm1:.1e}; |Delta lam| {abs(dlam):.2e} is {'below' if abs(dlam) < 1e-11 else 'above'} 1e-11)")
 print(f"decision rule: {label}")
 print(f"newton_report{(' --plant=' + str(plant)) if plant is not None else ''}{(' --mutate=' + mut) if mut else ''}: {'PASS' if not bad else 'FAIL'}")
 sys.exit(1 if bad else 0)

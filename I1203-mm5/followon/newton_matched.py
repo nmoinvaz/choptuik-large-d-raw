@@ -98,7 +98,7 @@ for k in range(ncalls if mut != "skip" else 0):
         say(f"floor: the call cut F_m by {cut:.2f}x (below 10x): stop")
         break
 
-dz = np.abs((zh + zl) - (z0h + z0l))
+dz = np.abs((zh - z0h) + (zl - z0l))                  # difference the parts first: an f64 sum zh + zl drops the low part
 new = os.path.join(OUT, "states", os.path.splitext(os.path.basename(STATE))[0] + "_matchednewton.npz")
 segs_out = MM.planned(case.out, zh, zl, case.hmax)
 T.save_state(new, zh, zl, meta, case.M, tuple(meta["map"]) if meta.get("map") else None, segs_out)

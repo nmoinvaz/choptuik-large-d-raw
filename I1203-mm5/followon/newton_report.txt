@@ -1,0 +1,13 @@
+ok   stored bracket: lam_a 6.125170139632504 sign -1.0, lam_b 6.125170139637507 sign 1.0
+stored bracket: f(lam_a) -29664.3, f' 5.929363e+15 per unit lam; the stored root lies 1/f' = 1.687e-16 below lam_b (below one double, 8.88e-16)
+ok   F_m bar 1e-27 after: F_m 3.137e-27 -> 6.745e-29, a cut of 46.5x in 2 call(s): 3.14e-27->1.09e-28, 1.09e-28->6.74e-29
+ok   control B: the stored state's D_m reproduced at lam_b: sign +1 (stored +1), ln 945.6751859528508 (stored 945.6751859528508), difference +0.00e+00 (bar 1e-9); pivot ratio 5.23e-15
+FAIL pivot ratio of det_new: 1.55e-26 (bar 1e-20)
+ok   linear model valid: f_new(lam_b) 0.9999873347172177 (the stored state's is 1), |f_new - 1| 1.267e-05; the stored bracket interpolates up to 29665 (|Delta lam| 5.0e-12)
+resolution: the new determinant's pivot ratio 1.55e-26 leaves its smallest pivot good to about 6.5e-07 relative, a Delta lam of 1.1e-22; the relative change of f seen is 1.3e-05
+
+F_m 3.137e-27 -> 6.745e-29 (cut 46.5x); F_out 5.009e-29 -> 6.745e-29; calls' |dz| 3.44e-24, 2.77e-25; Delta of the state changes by +2.465e-31
+D_m at lam_b on the new state: sign +1, ln 945.6751732874878 (stored 945.6751859528508), f_new 0.9999873347172177
+Delta lam (new root - stored root) = +2.136e-21; Delta gamma = -5.693e-23; against the M' 96 to 128 change of lam +2.464e-07: 8.67e-15 of it
+decision rule: in between by the written rule: no label (cut 46.5x, below the rule's 100x; the last call cut F_m by 1.6x, below the floor rule's 10x, at 6.7e-29; |Delta lam| 2.14e-21 is below 1e-11)
+newton_report: FAIL
