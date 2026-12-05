@@ -1,0 +1,11 @@
+ok   S1: Delta_h13 chain-started 1.6936161449037362408944176493 - today 1.6936161449037362408944176493 = -1.9454e-32; bar err_sum 6.4440e-20: 0.00 err_sum
+ok   S2: outer steps h5 3 (limit 4, today 3), h7 3 (limit 3, today 2), h9 3 (limit 3, today 2), h11 2 (limit 2, today 1), h13 4 (limit 4, today 3)
+ok   S3: rls h5-h11 rc 0, rls h13 rc 0, stopped after rls13
+info first outer step's first-order dDelta per stage (chain-started / today): h5 -1.420e-11 / -2.890e-13; h7 +3.470e-11 / -1.490e-13; h9 -2.270e-11 / -3.960e-15; h11 +2.160e-14 / +1.110e-16; h13 +2.030e-14 / +1.130e-16
+info total dDelta per stage (sum of the outer steps' dDelta; chain-started / today): h5 -1.420e-11 / -2.890e-13; h7 +3.470e-11 / -1.490e-13; h9 -2.270e-11 / -3.960e-15; h11 +2.160e-14 / +1.110e-16; h13 +4.010e-14 / +2.260e-16
+info scaled max |z_chain - z_today| (Delta excluded, exact parts' difference): 4.665e-24; raw 3.266e-25
+info run stage times: start 2026-12-05 18:31:20 UTC | ks gate (bar 1e-64): 740 (ks 740 -> 840: octo-double residual change 3.45e-65 (bar 1e-64)) | rls h5-h11 rc 0 18:46:43 | rls h13 rc 0 18:54:02
+info today stage times: start 2026-12-05 15:47:34 UTC | ks gate (bar 1e-64): 740 (ks 740 -> 840: octo-double residual change 3.45e-65 (bar 1e-64)) | rls h5-h11 rc 0 15:57:53 | rls h13 rc 0 16:04:37
+control K1 (D 196 h13 Delta as the reference): |diff| 2.504e-03 vs bar 6.444e-20: FIRES
+mutation: none
+failed: none

@@ -40,3 +40,20 @@ Run 18:25:30 to 18:26:40 UTC, same script and 4 threads (X_D180.0, X_D150.0, X_D
 
 (Delta distance: |start Delta - converged Delta| of the same run, from jump.log; the first Newton step moves Delta by -3.0e-13 at D 180, -8.7e-12 at D 150, -2.9e-11 at D 100, then back by about as much: the converged Delta is near the start's.)
 The held-harmonic mismatch of the chain state grows as D falls: the full system's first-order dDelta at the held solution is +1.1e-10 at D 206, +8e-11 at D 180, -7.8e-10 at D 150 and -1.2e-6 at D 100 (the degree-2 start at D 206: -4.2e-13).
+
+# Second test: D 206.0 through h13 from the chain-started jump (criteria.md sections 6 to 8; D206.0_chain_rls13, grade.txt there)
+
+Run 18:31:17 to 18:54:02 UTC 5 Dec, 4 threads, BelowNormal, beside D 187.5's M 32 h13 stage and tail and D 100000.
+
+| rule | result |
+|---|---|
+| S1 \|Delta_h13 chain-started - today\| <= 6.444e-20 (today's err_sum) | -1.9e-32 (3e-13 of err_sum): 1.6936161449037362408944176493 both; the two h13 states differ by 3.3e-25 at most in any unknown (4.7e-24 scaled) |
+| S2 outer steps per harmonic <= today's + 1 | h5 3 (today 3), h7 3 (2), h9 3 (2), h11 2 (1), h13 4 (3): every harmonic at today's + 0 or + 1, h7, h9, h11, h13 at the limit |
+| S3 both stages rc 0, stopped after rls13 | pass |
+| K1 D 196's h13 Delta as the reference | fires (2.5e-3 off) |
+| K2 mutations: Delta + 2e-19, outer steps + 2 | S1 and S2 fail |
+
+PASS. The first outer step's first-order dDelta per stage (what the release moves Delta by), chain-started against today's: h5 -1.42e-11 / -2.89e-13, h7 +3.47e-11 / -1.49e-13, h9 -2.27e-11 / -3.96e-15,
+h11 +2.16e-14 / +1.11e-16, h13 +2.03e-14 / +1.13e-16: 50 to 6000 times larger, as the held jump's 2.1e-12 mismatch predicted (their sum, -2.1e-12, is the drop from the held jump to the h13 state).
+Wall: ks gate and h5-h11 15.4 min (today 10.3), h13 7.3 min (today 6.7): 22.7 min against 17.0, 33% more. This run overlapped D 187.5's h13 stage and tail at 4 threads each; today's D 206 ran beside D 100000 only,
+so the contention share of the 33% is not separated.

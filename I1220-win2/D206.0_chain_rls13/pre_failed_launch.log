@@ -1,0 +1,25 @@
+start 2026-12-05 18:30:56 UTC
+D C:UsersnathanSourcei1177-run, x_l 0.7, a , ks , gate from ks0 , kc 146, threads 4, Python commit d40a9c62; sources C:/Users/nathan/Source/raw-i1177-win2/I1220-win2/D206.0_chain_rls13/guess/guess_D206.0000.npz
+Traceback (most recent call last):
+  File "D:\choptuik-i1177\hp\form_s_lastnode.py", line 332, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "D:\choptuik-i1177\hp\form_s_lastnode.py", line 204, in main
+    Dt, rows, z8, sh, meta = setup(o, xl, thr)
+                             ~~~~~^^^^^^^^^^^^
+  File "D:\choptuik-i1177\hp\form_s_lastnode.py", line 73, in setup
+    Dt = mp.mpf(o["D"])
+  File "C:\Users\nathan\Source\venv-i1177\Lib\site-packages\mpmath\ctx_mp_python.py", line 79, in __new__
+    v._mpf_ = mpf_pos(cls.mpf_convert_arg(val, prec, rounding), prec, rounding)
+                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\venv-i1177\Lib\site-packages\mpmath\ctx_mp_python.py", line 86, in mpf_convert_arg
+    if isinstance(x, basestring): return from_str(x, prec, rounding)
+                                         ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\venv-i1177\Lib\site-packages\mpmath\libmp\libmpf.py", line 1331, in from_str
+    man, exp = str_to_man_exp(x, base=10)
+               ~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\venv-i1177\Lib\site-packages\mpmath\libmp\libmpf.py", line 1294, in str_to_man_exp
+    float(x)
+    ~~~~~^^^
+ValueError: could not convert string to float: 'c:usersnathansourcei1177-run'
+no guess
