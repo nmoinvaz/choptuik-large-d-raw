@@ -32,3 +32,33 @@
 06:13:49 quadratic start from D 3.038 (q384_D3.0380_M384.npz), D 3.0425 (replan_D3.0425_M384.npz) and D 3.043 (pilot_D3.0430_M384.npz): a 1.02222222222, b -5.2
 06:14:14 state 0: |F| 6.26e-02 Delta 2.3702492839320000 (+3.82e-17); 906 tilted steps, margin 5.425e-04, min(c-x) -4.256e-04, <c-x> 0.0264, end rel 3.51e-03 (20 s)
 06:14:14 Newton call 1 of at most 12
+  newton 0: |F| 6.26e-02 |dz| 4.02e+00 lam 1 dDelta -1.98e-04 Delta 2.370051345184437 piv 4.6e-05..2.2e+01  t 2786.9s
+07:01:00 state 1: |F| 5.86e-04 Delta 2.3700513451844372 (+7.44e-17); 906 tilted steps, margin 5.500e-04, min(c-x) -4.168e-04, <c-x> 0.0264, end rel 5.71e-05 (19 s)
+07:01:00 Newton call 2 of at most 12
+  newton 0: |F| 5.86e-04 |dz| 4.64e+00 lam 1 dDelta +1.98e-04 Delta 2.370249180307731 piv 4.6e-05..3.7e+01  t 2782.1s
+07:47:41 state 2: |F| 1.60e-05 Delta 2.3702491803077312 (-1.09e-16); 906 tilted steps, margin 5.489e-04, min(c-x) -4.177e-04, <c-x> 0.0264, end rel 1.27e-06 (19 s)
+07:47:41 Newton call 3 of at most 12
+  newton 0: |F| 1.60e-05 |dz| 1.86e-02 lam 1 dDelta +9.20e-08 Delta 2.370249272335474 piv 4.6e-05..4.1e+01  t 2757.4s
+08:33:58 state 3: |F| 3.39e-10 Delta 2.3702492723354744 (+1.94e-16); 906 tilted steps, margin 5.489e-04, min(c-x) -4.177e-04, <c-x> 0.0264, end rel 3.30e-11 (19 s)
+08:33:58 Newton call 4 of at most 12
+  newton 0: |F| 3.39e-10 |dz| 1.62e-06 lam 1 dDelta +7.63e-11 Delta 2.370249272411782 piv 4.6e-05..4.1e+01  t 2753.7s
+09:20:11 state 4: |F| 3.32e-18 Delta 2.3702492724117818 (+1.79e-16); 906 tilted steps, margin 5.489e-04, min(c-x) -4.177e-04, <c-x> 0.0264, end rel 2.37e-19 (19 s)
+09:20:11 |F| 3.32e-18 < 1e-12: no Newton call
+09:20:26 the converged state's own plan: 1600 tilted steps, 906 used
+09:20:26 q384_D3.0360_M384: tol, converged True, Delta 2.3702492724117820282298199816221129115913896603480, |F| 3.32e-18, 4 steps, 11196 s
+09:20:26 UTC measured 0.06255, K3 6.87e+05 (predicted 0.05397, ratio 1.16)
+09:20:26 UTC D 3.033 from 3.036;3.038;3.0425: P3 1.4250e-07, predicted start |F| 0.09795 (K3 6.87e+05)
+09:20:26 UTC $ /Users/nathan/Source/venv-macm3-i1153/bin/python3 /Users/nathan/Source/choptuik-i1153m3/hp/i1153/pilot.py /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384_D3.0360_M384.npz /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384 --D 3.033 --Delta0 2.342461880624 --prev /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384_D3.0380_M384.npz --prev2 /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-dh610/pilot/replan_D3.0425_M384.npz --it_max 12 --tag q384 --threads 8 --start_max 0.4 --min_cut 2 --gate_calls 3 --gate_F 1e-3 --tol 1e-12
+09:20:26 q384_D3.0330_M384: /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384_D3.0360_M384.npz, mutate none, threads 8, A 0.00145, hp rev 8190f39e
+09:20:26 quadratic start from D 3.036 (q384_D3.0360_M384.npz), D 3.038 (q384_D3.0380_M384.npz) and D 3.0425 (replan_D3.0425_M384.npz): a 2.65384615385, b -0.512820512821
+09:20:41 state 0: |F| inf Delta 2.3424618806240001 (-7.01e-17); 906 tilted steps, margin -, min(c-x) -, <c-x> -, end rel inf (10 s)
+09:20:41 the start's residual is not finite on the reused plan: no Newton step
+09:20:41 q384_D3.0330_M384: nonfinite start, converged False, Delta 2.3424618806239999999999999999999979355236975166297, |F| inf, 0 steps, 15 s
+09:20:41 UTC STOP: D 3.033: pilot.py rc 1, reason nonfinite start
+--- restart 2026-12-05 09:23:05 UTC: D 3.033 nonfinite start (09:20:41) on the reused 906-step plan; recovery: replan of q384_D3.0360 (906 -> 1600 steps, no Newton call), probe state 0 |F| 1.21e-01 margin 2.552e-04; chain from q384p_D3.0360, ladder 3.033 3.030
+09:23:05 UTC D 3.033 from 3.036;3.038;3.0425: P3 1.4250e-07, predicted start |F| 0.09795 (K3 6.87e+05)
+09:23:05 UTC $ /Users/nathan/Source/venv-macm3-i1153/bin/python3 /Users/nathan/Source/choptuik-i1153m3/hp/i1153/pilot.py /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384p_D3.0360_M384.npz /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384 --D 3.033 --Delta0 2.342461880624 --prev /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384_D3.0380_M384.npz --prev2 /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-dh610/pilot/replan_D3.0425_M384.npz --it_max 12 --tag q384 --threads 8 --start_max 0.4 --min_cut 2 --gate_calls 3 --gate_F 1e-3 --tol 1e-12
+09:23:05 q384_D3.0330_M384: /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384p_D3.0360_M384.npz, mutate none, threads 8, A 0.00145, hp rev 8190f39e
+09:23:05 quadratic start from D 3.036 (q384p_D3.0360_M384.npz), D 3.038 (q384_D3.0380_M384.npz) and D 3.0425 (replan_D3.0425_M384.npz): a 2.65384615385, b -0.512820512821
+09:23:39 state 0: |F| 1.21e-01 Delta 2.3424618806240001 (-7.01e-17); 1600 tilted steps, margin 2.552e-04, min(c-x) -6.174e-04, <c-x> 0.0261, end rel 6.44e-03 (29 s)
+09:23:39 Newton call 1 of at most 12
