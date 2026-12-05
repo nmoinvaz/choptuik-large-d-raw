@@ -117,3 +117,39 @@ Revision of step 1: the chain at node C repeats what step 0 and #1176 give, so C
 and with plants 1e-18 and 5e-15, as section 4) and the full chains run at A (D 62.0098) and B (D 65.0117). Cost: pilot 8 min on
 6 threads, then two chains on 4 threads, about 31-40 min; 45 min wall, about 3 thread-hours. Acceptance P1-P4 as in section 5 with
 e at C taken from step 0 (P3: A, B, C and the D 60.3063 node on a line within 3e-16; P4 with the same four points).
+
+## 8. Go from t5 and the run's criteria (written 09:04 UTC 5 Dec, before the pilot has a result and before any chain)
+
+t5 (hc after the post): approved as planned, pilot with plants first, then the chain at A and B on 6 threads, P4 into rv2_planted's
+verdict; stop and report if the pilot's plants fail. The pilot started 09:02:59 UTC (three kf 13 jobs at up70_D67.7422, 2 threads each).
+Inputs in inputs/ (sha256, first 16): up70_D62.0098 2348a776f0d6bc8f, up70_D65.0117 e96cd68619336c80, up70_D67.7422 6e20af619a5a4a80.
+run_kf.sh and chain.sh are #1192's, with the folder and worktree paths changed.
+
+Pilot pass (all three): B0 (converged, |F| <= 1e-50); the two planted polishes return to the unplanted Delta within 1e-24
+(BAR_PLANT); c13 of the unplanted run within [0.89e-15, 1.20e-15] once the no-cut polish exists (c13 needs the chain, so at the pilot
+only B0, the plant bar, and shift13 <= 3e-16 are read). A failure of the plants stops the work and is reported (t5).
+
+P4 mechanics, fixed now. e(D) is the stored rows' offset from the no-cut value; the planted point is N1 + e(D), the sign of N3's
++3e-15. The option is `--plant_e=SPEC` of hp/review/rv2_planted.py, SPEC either `const:X` or `nodes:D1=e1,D2=e2,...` (piecewise linear, flat
+beyond the ends); it adds the plant "N5 N1 + e(D) above 60.1" (the same D > 60.1 mask as N3, so below the first node e is the first node's
+value). Nodes: D 60.306291 (c13 - shift13 of the #1192 record), A, B, C. The verdict grades N5 beside N1-N3 when its record is in the
+directory: S needs |centre - o - L| <= B = 3.0e-9 for N1, N2, N3 and N5; N5 is not part of the old inside-the-range rule.
+Controls, before the real e: Z `--plant_e=const:0` must reproduce N1's centre (+3.42e-9, the stored log) to 1e-12; K `--plant_e=const:3e-15`
+must reproduce N3's (+5.43e-11) to 1e-12; `--mutate=e_sign` on K must miss N3's centre by more than 1e-10 (the control that fires).
+A control that fails voids the P4 reading; no threshold changes.
+
+## 9. Pilot result at C = up70_D67.7422 (written 09:09 UTC 5 Dec; the three runs ended 09:04:56, 09:08:20 and 09:08:39)
+
+| run | plant | converged | |F| at the end | steps | seconds | first step's dDelta | stop |
+|---|---|---|---|---|---|---|---|
+| k13_D67 | 0 | yes | 5.35e-54 | 6 (plan 12) | 117 | -1.94e-17 | |F| <= 1e-50 |
+| pl13_1e-18_D67 | 1e-18 | NO | 2.74e-14 | 6 (plan 13) | 340 | -1.60e-15 | no trial accepted (lam 0) |
+| pl13_5e-15_D67 | 5e-15 | NO | 4.29e-10 | 5 (plan 15) | 321 | -6.84e-11 | no trial accepted (lam 0) |
+
+Unplanted: shift13 = -1.94e-17, inside the bar of section 4 (3e-16); first |F| 2.9e-22, quadratic from step 3. Planted: the first |F| is
+8.8e-13 (1e-18) and 4.4e-9 (5e-15) against 2.9e-22, the first correction 2.3e-10 and 3.1e-6 against 2.5e-10 for the unplanted state, the
+smallest pivot 6.2e-10 and 6.5e-8 against 1.3e-15; lam halves each step and then every trial is refused. Section 8's rule: a failed
+plant stops the work and is reported. The chains at A and B were NOT started.
+Known before this run, not stated in section 8: I1192-dh170 B3 (kf 13, D 40.0201) did not recover the 1e-18 plant either (conv False, |F|
+9.4e-17, 2 steps), cause a line-search acceptance artifact (newton_qd accepts a trial only when the correction at the trial is smaller in
+max norm; the near-null direction carries it), while 1e-17, 1e-15 and 5e-15 recovered there. 5e-15 failing at C is new.
