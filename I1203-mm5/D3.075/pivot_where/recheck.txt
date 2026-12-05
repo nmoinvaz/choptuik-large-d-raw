@@ -1,0 +1,8 @@
+--- --recheck --expect=own
+ok   extremes (recheck of pivot_where.json), expect=own: D_out k (0, 2112), D_m k (0, 1746), P 2112
+pivot_where --recheck: PASS
+rc 0
+--- --recheck --expect=shared
+FAIL extremes (recheck of pivot_where.json), expect=shared: D_out k (0, 2112), D_m k (0, 1746), P 2112
+pivot_where --recheck: FAIL
+rc 1

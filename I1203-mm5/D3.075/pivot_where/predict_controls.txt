@@ -1,0 +1,24 @@
+--- pivot_predict.py pivot_where.json --P=2496
+FAIL P: predicted 2496, found 2112
+pivot_predict: FAIL
+rc 1
+--- pivot_predict.py pivot_where.json --pmin=own
+FAIL pmin: predicted own; D_out k 0, D_m k 0, P 2112
+pivot_predict: FAIL
+rc 1
+--- pivot_predict.py pivot_where.json --pmax_out=shared
+FAIL pmax_out: predicted shared; D_out largest at k 2112, P 2112
+pivot_predict: FAIL
+rc 1
+--- pivot_predict.py pivot_where.json --own_ratio_out=1e-7:1e-6
+FAIL own_ratio_out: predicted [1e-07, 1e-06], found 1.501e-08
+pivot_predict: FAIL
+rc 1
+--- the D 3.1 JSON scored with D 3.075's predictions (P and pmax_out and ratio should fail)
+FAIL P: predicted 2112, found 2496
+ok   pmin: predicted shared; D_out k 0, D_m k 0, P 2496
+FAIL pmax_out: predicted own; D_out largest at k 2112, P 2496
+ok   own_min_out: predicted [0.3, 1.0], found 0.4552 (k 2690)
+FAIL own_ratio_out: predicted [1e-08, 1e-07], found 0.0006291
+pivot_predict: FAIL
+rc 1

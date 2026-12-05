@@ -1,0 +1,37 @@
+  seg  1 [0.000313, 0.000625]    2 steps: sum_j Tp 0.945242, max_j Tp 0.0213 (j 5), sum_j Tm 0.908851, max_j Tm 0.0200
+  seg  2 [0.000625, 0.001250]    3 steps: sum_j Tp 1.931742, max_j Tp 0.0440 (j 5), sum_j Tm 1.785843, max_j Tm 0.0389
+  seg  3 [0.001250, 0.002500]    6 steps: sum_j Tp 4.024668, max_j Tp 0.0942 (j 5), sum_j Tm 3.438195, max_j Tm 0.0734
+  seg  4 [0.002500, 0.005000]   13 steps: sum_j Tp 8.770367, max_j Tp 0.2188 (j 5), sum_j Tm 6.378330, max_j Tm 0.1320
+  seg  5 [0.005000, 0.010000]   34 steps: sum_j Tp 21.250957, max_j Tp 0.6434 (j 5), sum_j Tm 10.927609, max_j Tm 0.2186
+  seg  6 [0.010000, 0.020000]  150 steps: sum_j Tp 62.651068, max_j Tp 3.8442 (j 8), sum_j Tm 15.291951, max_j Tm 0.3085
+  seg  7 [0.020000, 0.050000]   67 steps: sum_j Tp 42.391493, max_j Tp 1.5812 (j 11), sum_j Tm 18.534547, max_j Tm 0.2999
+  seg  8 [0.050000, 0.100000]   29 steps: sum_j Tp 23.334068, max_j Tp 0.2845 (j 21), sum_j Tm 13.666081, max_j Tm 0.1562
+  seg  9 [0.100000, 0.160000]   23 steps: sum_j Tp 20.324583, max_j Tp 0.2245 (j 28), sum_j Tm 10.669624, max_j Tm 0.1147
+  seg 10 [0.160000, 0.230000]   21 steps: sum_j Tp 20.814035, max_j Tp 0.2235 (j 33), sum_j Tm 9.465202, max_j Tm 0.1000
+  seg 11 [0.230000, 0.300000]   17 steps: sum_j Tp 19.995688, max_j Tp 0.2123 (j 34), sum_j Tm 7.775985, max_j Tm 0.0816
+  seg 12 [0.300000, 0.400000]   20 steps: sum_j Tp 29.193167, max_j Tp 0.3083 (j 32), sum_j Tm 9.353927, max_j Tm 0.0979
+  seg 13 [0.400000, 0.500000]   17 steps: sum_j Tp 31.804472, max_j Tp 0.3352 (j 32), sum_j Tm 7.997896, max_j Tm 0.0836
+  seg 14 [0.500000, 0.600000]   15 steps: sum_j Tp 36.702595, max_j Tp 0.3866 (j 33), sum_j Tm 7.054801, max_j Tm 0.0736
+  seg 15 [0.600000, 0.700000]   14 steps: sum_j Tp 45.242830, max_j Tp 0.4765 (j 34), sum_j Tm 6.348770, max_j Tm 0.0662
+  seg 16 [0.700000, 0.800000]   19 steps: sum_j Tp 61.525971, max_j Tp 0.6479 (j 36), sum_j Tm 5.794144, max_j Tm 0.0604
+  seg 17 [0.800000, 0.900000]   31 steps: sum_j Tp 102.105095, max_j Tp 1.0749 (j 38), sum_j Tm 5.343419, max_j Tm 0.0557
+  seg 18 [0.900000, 0.950000]   30 steps: sum_j Tp 100.277173, max_j Tp 1.0554 (j 40), sum_j Tm 2.526968, max_j Tm 0.0263
+tmap_tmap_tmap_lowDhm_x0.000313-0.95_D3.0750_M320_L0.5_M160_s1.9635_L0.5_M128_s1.9635_L0.5_M96_s1.9635.npz: D 3.075 M 96 K 19; outward plan 511 steps, |F| 9.24e-29; match node 5 (x 0.01), matched plan 510 steps, |F| 9.24e-29
+    out lam 5.4206: sign -1 ln|det| 3017.332923024 pivots 2.10e-04..1.55e+07 (372.6 s)
+    m   lam 5.4206: sign -1 ln|det| 632.901266637 pivots 2.10e-04..3.81e+01 (380.1 s)
+ok   kernel: D_out rerun reproduces the stored scan A row: pmin 0.00020957086443224116 ln 3017.3329230240715 (stored 0.00020957086443224116, 3017.3329230240715)
+ok   kernel: D_m rerun reproduces the stored scan A row: pmin 0.00020957086443224116 ln 632.9012666373296 (stored 0.00020957086443224116, 632.9012666373296)
+matrix 7680 x 7680 (M 96, K 19, match node 5); the two matrices' first differing column P = 2112
+differing columns [[2112, 7487]] (5376 of 7680); differing rows [[2304, 7295]] (4992 of 7680)
+ok   lu64 D_out: float64 LU against the kernel's dd LU: pmin 2.095709e-04 (kernel 2.095709e-04), pmax 1.553909e+07 (1.553909e+07), sum ln 3017.332923 (3017.332923)
+  D_out: smallest |u_kk| 2.0957e-04 at column k 0 (original row 95); largest 1.5539e+07 at k 2112 (row 2313); ratio 1.349e-11
+        k < P (2112): min 2.0957e-04 (k 0), max 3.8104e+01 (k 1746), sum ln -350.859444
+        k >= P (5568): min 2.3321e-01 (k 2708), max 1.5539e+07 (k 2112), sum ln 3368.192367; own ratio 1.501e-08
+ok   lu64 D_m: float64 LU against the kernel's dd LU: pmin 2.095709e-04 (kernel 2.095709e-04), pmax 3.810423e+01 (3.810423e+01), sum ln 632.901267 (632.901267)
+  D_m: smallest |u_kk| 2.0957e-04 at column k 0 (original row 95); largest 3.8104e+01 at k 1746 (row 2015); ratio 5.500e-06
+        k < P (2112): min 2.0957e-04 (k 0), max 3.8104e+01 (k 1746), sum ln -350.859444
+        k >= P (5568): min 9.0325e-01 (k 7536), max 2.1616e+01 (k 2996), sum ln 983.760710; own ratio 4.179e-02
+ok   prefix: pivots k < P bit-identical in the two matrices: 2112 pivots; largest |difference| 0.00e+00
+FAIL extremes: the same columns in both matrices, inside the shared prefix: D_out k (0, 2112), D_m k (0, 1746), P 2112
+ln|D_out| - ln|D_m|: 2384.431656 in float64 (kernel 2384.431656); from k < P 0.000e+00, from k >= P 2384.431656
+pivot_where: FAIL
