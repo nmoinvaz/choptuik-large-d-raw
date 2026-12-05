@@ -38,8 +38,9 @@ PLANTS = {
 }
 
 
-def zeta_mp(D):
-    n = mp.mpf(D) - 2
+def zeta_mp(r):
+    """zeta at the row's D: the exact decimal of its string, or with D_READER=float (the first run's reader) its double"""
+    n = (mp.mpf(r.D) if R.D_READER == "float" else mp.mpf(r.Ds)) - 2
     u = (2 * n - (1 + NS_PLANT)) / (1 - NS_PLANT)
     return u - mp.sqrt(u * u - 1)
 
@@ -48,7 +49,7 @@ def plant_values(name, rows):
     F = PLANTS[name]
     vals = []
     for r in rows:
-        z = zeta_mp(r.D)
+        z = zeta_mp(r)
         vals.append(BASE + mp.mpf("0.8") * z * (1 + z / 2) + A * F(z))
     assert abs(BASE + A * F(mp.mpf(0)) - (BASE + A)) < mp.mpf("1e-70"), "F(0) must be 1"
     return vals

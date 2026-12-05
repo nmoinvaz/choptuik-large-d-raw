@@ -188,3 +188,48 @@ the bars and are predicted by the final fit and reported. H_t, D 1414 and the di
 Same bars as the rule: max |z| over H_t and over H_d' at most 3.5, Delta_inf within E of the ladder's, precision valid, smallest K that passes
 at K and the next scan K, n_s as in the scan. It can fail (H_t, H_d', Delta_inf) and cannot turn the pre-registered result into a pass: the
 report gives both. Code path and plants are as for the primary scan (only the row set differs).
+
+### Amendment 6 (the reader only: D parsed exactly; the rerun of the registered rule, 18:16 UTC 5 Dec, before any rerun fit)
+
+Order (t5, 5 Dec, after #1219, issue reopened): rerun the registered rule (Amendments 1-4, not 5) with every D read as the exact decimal of its
+table string. #1219 (raw I1219-dh170, comment 7442883644) found that the tables' D strings are exact decimals (the direct solves and the
+ladder band are made at them) and that this run read them with float(): the fit's basis, the plants' sample points, the leave-one-out and the
+held-out z (they take their rows from the same loader), final_report's gap rows and eval_check. The float differs from the string by up to
+0.46 ulp at the D 245.6-265.08 direct rows (D 259.903: -0.352 ulp, a shift of -3.1e-18 in Delta).
+
+Changed (the reader and nothing else):
+- Row D for the basis, the plants and every evaluation = the exact decimal of the table's string: the direct rows' and the gap rows' `D` column
+  of delta_all.csv, the tilted rows' `D` of step1/tilted_points.csv, the dd and lowD rows' `D` (the script keys them by round(float, 6) and the
+  string is that float's repr for all 1263 + 174 rows, checked by `reader_check.py`). It is taken as the midpoint of arb(string) at 1024 bits,
+  the same number at 256 and 1024 bits. Roles (H_t, H_d, the seven excluded rows, D 1414) are still found by the float, as before.
+- `D_READER=float` (an environment variable of `hp/formula_cut_refit.py`, default `exact`) restores the old reader.
+- The code is branch wip/i1206-exactd of the code repository (from wip/i1206 8a74707d); the scripts of this folder read `R.D_READER`.
+
+Not changed: the rows and their sigma, the floors, the seven exclusions, H_t and H_d, the K list, the n_s list (n_s itself stays the double
+nearest the decimal, n_s_exact in the JSON), the form, 256 and 1024 bits, rules (a)-(d) with z at 3.5, the selection rule, the plants (closed
+forms and seeds, now sampled at the exact D), Delta_inf(ladder) and E, the sigma model of the tilted rows. Amendment 5's variant is not run.
+
+What is run, in the folder `exactD/`: `reader_check.py`; step 1 (checks 1-4, and the tilted CSV must be byte-equal to `step1/tilted_points.csv`);
+the plants (`plants.py`: four plants, five seeds, coefficient rule, mutated and misspecified); `scan_real.py` at the six n_s and the five variants
+of Amendment 4 (floors 1e-23 and 1e-21, tilted sigma x1/3 and x3, excluded rows in); the leave-one-out and held-out diagnostics of Amendments 3
+and 4; coefficient files at n_s -18.2 for the selected K, or, if none passes, for the K of the smallest W and for K 32 and 48 as before;
+`final_report.py`, `eval_check.py` and `gap_by_D.py` on them. New: `rows_below650.py` writes, for every direct row below D 650, its own
+column of z (z of the registered statistic where the row is in H_d: D 263, 300, 432; the leave-one-out z of the all-rows fit for the rows in the
+fit; the final fit's prediction for the excluded rows), at the K of the rerun's smallest W and at K 32, 40, 48.
+
+Controls (must be able to fail):
+- Reader mutation: `D_READER=float` on `scan_real.py` (primary) and `plants.py` must reproduce the old outputs (`real_primary.out`,
+  `real/scan_primary.json`, `plants/plants.out`): the same W, z and selected K to the printed digits. If it does not, the old result is not
+  reproduced by the code and the rerun's comparison stops there.
+- `reader_check.py`: exact reader equals the string to 1e-60 on every row; the float reader must be off by at least 0.3 ulp on some row (it is,
+  by construction at D 259.903 and 245.6366); under `D_READER=float` the check must exit 1.
+- `eval_check.py` keeps its n_s control (decimal n_s must exceed the producer's bound) and gains the float-D control on the tilted rows.
+
+Expectations written before the run (they can fail, nothing below is a bar): (E1) the registered rule still fails at every n_s. The rows the
+reader moves are the non-integer D in 245.6-265.08 (shift 0.03 to 0.46 ulp, 1.5e-19 to 4.3e-18); the registered fit carries D 245.64, 259.903
+and 265.08 at sigma 1e-20 and the misfit of the others at D 263-622 is at integer D (250, 263, 267, 300, 330, 360, 432, 519, 622), which the
+reader does not move. For the formula of the drop650 fit, the miss at D 259.903 falls from 593 to 115 sigma, at 265.08 from 184 to 67, at
+256.57 from 8.6e3 to 2.2e3, and D 250, 300, 360, 432, 519 stay at 5e3 to 5e6 sigma (#1219 `trace/direct_rows_K40_drop650.out`). So I expect
+H_d (D 300, 432) to stay above the bar at every K. (E2) The tilted rows and the dd rows move by under 1e-4 sigma (#1219 measured 1.2e-5 at most
+on the tilted rows); the dd rows' effect is measured in this rerun and reported. If the rule passes at some K, that K is reported with its W and
+nothing else is built on it before t5 reads it.

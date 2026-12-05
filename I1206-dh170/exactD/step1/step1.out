@@ -1,0 +1,20 @@
+m(D) = exp(669.5438 + -227.5799 D) from 8 rows; slope -227.6 per unit D
+  D 3.0425: measured pair difference 1.1639e-10, model 1.1710e-10, ratio 1.006
+  D 3.043: measured pair difference 1.0416e-10, model 1.0451e-10, ratio 1.003
+check (3): model within 25% of the pairs: PASS; control (slope halved) fires (fails the check)
+
+stored formula_cut.json (n_s -9, K 28) against the rows the fit reads:
+        D    M      sigma      kind  formula - Delta  in sigma  with c0+1e-9
+    3.031  320  4.812e-09   model3x      -1.8474e-07    -38.39        -38.19
+   3.0325  320  3.420e-09   model3x      -1.1071e-07    -32.37        -32.08
+    3.033  384  3.052e-09   model3x      -9.1880e-08    -30.10        -29.77
+    3.035  320  1.936e-09   model3x      -4.4777e-08    -23.13        -22.61
+    3.036  384  1.542e-09   model3x      -2.9914e-08    -19.40        -18.75
+    3.038  384  9.783e-10   model3x      -1.2883e-08    -13.17        -12.15
+  3.03875  320  8.248e-10   model3x      -9.3833e-09    -11.38        -10.16
+     3.04  320  6.206e-10   model3x      -5.0582e-09     -8.15         -6.54
+   3.0425  384  1.164e-10      pair      -9.3603e-10     -8.04          0.55
+    3.043  384  1.042e-10      pair      -5.8515e-10     -5.62          3.98
+check (4): max |r| 38.39 > 3.5: FAIL; control max |r| 38.19: fires
+
+(D, M) set: 14 converged; raw /home/nathan/Source/choptuik-large-d-raw-push at 49c08b4e2

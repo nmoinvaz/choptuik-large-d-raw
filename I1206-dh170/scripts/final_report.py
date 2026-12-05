@@ -36,13 +36,13 @@ def gap_rows(commit):
     out = []
     for r in csv.DictReader(blob.splitlines()):
         if r["kind"] in GAP_KINDS and r["err"]:
-            out.append(R.Row(float(r["D"]), arb(r["Delta"]), float(r["err"]), r["kind"], r["source"]))
+            out.append(R.Row(float(r["D"]), r["D"], arb(r["Delta"]), float(r["err"]), r["kind"], r["source"]))
     return out
 
 
-def formula_at(c, ns, bits, D):
+def formula_at(c, ns, bits, row):
     ctx.prec = bits
-    x = 2 * R.zeta(D, ns) - 1
+    x = 2 * R.zeta(row, ns) - 1
     T = [arb(1), x]
     for _ in range(len(c) - 2):
         T.append(2 * x * T[-1] - T[-2])
@@ -52,7 +52,7 @@ def formula_at(c, ns, bits, D):
 def main():
     ns, K, tag = float(arg("--ns", -18.2)), int(arg("--K", 32)), arg("--tag", "primary")
     floor, tscale = float(arg("--floor", 1e-25)), float(arg("--tilted-scale", 1))
-    out = os.path.join(HERE, "..", "final")
+    out = arg("--out", os.path.join(HERE, "..", "final"))
     os.makedirs(out, exist_ok=True)
     drop = float(arg("--drop-below", 0))
     rows = SR.load(floor, tscale, False, drop=drop)
@@ -80,8 +80,8 @@ def main():
     cst = [arb(c) for c in stored["c"]]
     kinds = {}
     for g in gap:
-        d = formula_at(cf, ns, bits, g.D) - g.y
-        ds = formula_at(cst, stored["n_s"], bits, g.D) - g.y
+        d = formula_at(cf, ns, bits, g) - g.y
+        ds = formula_at(cst, stored["n_s"], bits, g) - g.y
         kinds.setdefault(g.group, []).append((g.D, float(d / arb(g.sigma)), float(ds / arb(g.sigma)), float(d)))
     rep["gap"] = {}
     print("\ngap check, (formula - Delta) / err over the rows of each other table (the refit, then the stored n_s -9 formula):")

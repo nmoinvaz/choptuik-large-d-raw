@@ -1,0 +1,22 @@
+final fit n_s -18.2 K 48 (1275 rows): Delta_inf - ladder = -0.0741 E
+excluded direct rows and D 1414 as predictions: D, sigma, r/sigma, v, z
+    250.0000  2.10e-25  -1.16e+03  1.24e+08    -0.10  (excl)
+    253.0682  1.50e-21     -0.138       1.5    -0.09  (excl)
+    255.0550  1.40e-20    -0.0132    0.0125    -0.01  (excl)
+    256.5686  3.60e-22     -0.469      14.9    -0.12  (excl)
+    258.0680  8.70e-21    -0.0177      0.02    -0.02  (excl)
+    259.0000  2.90e-21    -0.0502     0.154    -0.05  (excl)
+    259.8994  6.30e-21    -0.0219    0.0281    -0.02  (excl)
+   1414.0000  5.30e-10      0.566  1.75e-32     0.57  (fit)
+
+gap check, (formula - Delta) / err over the rows of each other table (the refit, then the stored n_s -9 formula):
+  qd           56 rows D   67.742-  73.000: refit max |r|   3.4e+07 at D 68.150, median 2.96e+03; stored max |r|  9.69e+07 at D 70.115
+  pinned      835 rows D   67.768-  73.266: refit max |r|      43.7 at D 73.121, median 0.122; stored max |r|      44.2 at D 73.121
+  chain_fit   189 rows D   74.000- 245.137: refit max |r|     0.294 at D 78.000, median 0.0788; stored max |r|      4.98 at D 74.000
+  ladder_fit  162 rows D  246.262-5656.854: refit max |r|     0.202 at D 2828.427, median 0.00467; stored max |r|  1.07e+15 at D 5656.854
+
+held-out fit: max|zHt| 0.133, max|zHd| 0.595, dDinf/E -0.245
+  c_1 + 10 sigma_j: fires ['a', 'b', 'c']; max|zHt| 3.07e+08 max|zHd| 1.08e+25 dDinf/E -1.62e+24
+  c_24 + 10 sigma_j: fires ['a', 'b', 'c']; max|zHt| 1.43e+06 max|zHd| 1.42e+23 dDinf/E 3e+22
+  c_48 + 10 sigma_j: fires ['b', 'c']; max|zHt| 0.133 max|zHd| 1.48e+13 dDinf/E 2.44e+12
+written /home/nathan/Source/choptuik-large-d-raw/I1206-dh170/exactD/final/final_primary_K48.json

@@ -15,13 +15,19 @@ import sys
 import mpmath as mp
 
 mp.mp.dps = 60
+D_READER = os.environ.get("D_READER", "exact")     # as hp/formula_cut_refit.py: exact = the decimal of the table's string, float = the double
+assert D_READER in ("exact", "float")
 HERE = os.path.dirname(os.path.abspath(__file__))
 HP = os.path.expanduser("~/Source/choptuik-1206")
 arg = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d  # noqa: E731
 
 
+def dm(D):
+    return mp.mpf(D) if D_READER == "exact" else mp.mpf(float(D))
+
+
 def delta_at(c, ns, D):
-    u = (2 * (mp.mpf(D) - 2) - (1 + ns)) / (1 - ns)
+    u = (2 * (dm(D) - 2) - (1 + ns)) / (1 - ns)
     x = 2 * (u - mp.sqrt(u * u - 1)) - 1
     t0, t1, s = mp.mpf(1), x, c[0] + c[1] * x
     for k in range(2, len(c)):
@@ -34,9 +40,9 @@ def main():
     j = json.load(open(sys.argv[1]))
     commit = arg("--commit", "fae52d9b")
     blob = subprocess.run(["git", "-C", HP, "show", f"{commit}:hp/data/delta_all.csv"], check=True, capture_output=True, text=True).stdout
-    direct = [(float(r["D"]), mp.mpf(r["Delta"]), max(float(r["err"]), 1e-25)) for r in csv.DictReader(blob.splitlines())
+    direct = [(r["D"], mp.mpf(r["Delta"]), max(float(r["err"]), 1e-25)) for r in csv.DictReader(blob.splitlines())
               if r["kind"] == "direct" and float(r["D"]) >= 650 and float(r["D"]) != 1414.0]
-    tilted = [(float(r["D"]), mp.mpf(r["Delta"]), float(r["sigma"])) for r in csv.DictReader(open(arg("--tilted", os.path.join(HERE, "..", "step1", "tilted_points.csv"))))]
+    tilted = [(r["D"], mp.mpf(r["Delta"]), float(r["sigma"])) for r in csv.DictReader(open(arg("--tilted", os.path.join(HERE, "..", "step1", "tilted_points.csv"))))]
     c = [mp.mpf(v) for v in j["c"]]
     res = {}
     for label, ns in (("n_s_exact", mp.mpf(j["n_s_exact"])), ("control, decimal n_s", mp.mpf(str(j["n_s"])))):
@@ -44,12 +50,18 @@ def main():
         for name, rows in (("direct D>=650", direct), ("tilted", tilted)):
             m = max(((abs(delta_at(c, ns, D) - dl) / s, D) for D, dl, s in rows))
             out[name] = (float(m[0]), m[1])
-            print(f"{os.path.basename(sys.argv[1])}  {label:22s} {name:14s} max |r|/sigma {float(m[0]):10.3g} at D {m[1]:g}  ({len(rows)} rows)")
+            print(f"{os.path.basename(sys.argv[1])}  {label:22s} {name:14s} max |r|/sigma {float(m[0]):10.3g} at D {float(m[1]):g}  ({len(rows)} rows, D reader {D_READER})")
         res[label] = out
+    # the reader control: the same evaluation at the double of D instead of the decimal of its string must move some row
+    ns = mp.mpf(j["n_s_exact"])
+    mv = {}
+    for name, rows in (("direct D>=650", direct), ("tilted", tilted)):
+        mv[name] = max(float(abs(delta_at(c, ns, D) - delta_at(c, ns, mp.mpf(float(D)))) / s) for D, dl, s in rows)
+        print(f"{os.path.basename(sys.argv[1])}  control, float D: max |formula(D string) - formula(float D)|/sigma {mv[name]:10.3g}  ({name})")
     top = j["max_abs_residual_over_sigma"]     # the producer's max over every row it fitted, so it bounds the same quantity on a subset
     ok = max(res["n_s_exact"][g][0] for g in res["n_s_exact"]) <= top * 1.001
-    ctl = res["control, decimal n_s"]["direct D>=650"][0] > top
-    print(f"producer's max |r|/sigma over all its rows {top:.3g}: evaluation {'within it' if ok else 'EXCEEDS it'}; control {'fires' if ctl else 'DOES NOT FIRE'}")
+    ctl = res["control, decimal n_s"]["direct D>=650"][0] > top and mv["tilted"] > 0
+    print(f"producer's max |r|/sigma over all its rows {top:.3g}: evaluation {'within it' if ok else 'EXCEEDS it'}; controls (decimal n_s, float D) {'fire' if ctl else 'DO NOT FIRE'}")
     sys.exit(0 if ok and ctl else 1)
 
 

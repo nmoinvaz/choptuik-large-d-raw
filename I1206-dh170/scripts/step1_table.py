@@ -64,7 +64,7 @@ def stored():
 
 
 def formula(c, ns, D):
-    u = (2 * (mp.mpf(D) - 2) - (1 + ns)) / (1 - ns)
+    u = (2 * ((mp.mpf(repr(D)) if os.environ.get("D_READER", "exact") == "exact" else mp.mpf(D)) - 2) - (1 + ns)) / (1 - ns)
     r = mp.sqrt(u * u - 1)
     z = u - r if abs(u - r) <= abs(u + r) else u + r
     x = 2 * z - 1

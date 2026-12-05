@@ -1,0 +1,18 @@
+D reader float
+dd and lowD tables at fae52d9b: 1437 D strings, 0 that are not the repr of their double []
+group     rows   max reader error (ulp)  max float shift (ulp)  rows moved > 0.03 ulp
+dd        1236                      0.5                  0.500                   1090
+direct      36                    0.461                  0.461                      6
+tilted      10                     0.44                  0.440                     10
+largest float shifts: 35.024756 0.500 ulp (dd), 3.04335 0.499 ulp (dd), 58.499174 0.499 ulp (dd), 34.487641 0.499 ulp (dd), 63.82836 0.498 ulp (dd), 63.70336 0.498 ulp (dd)
+FAIL: dd D 3.04315: reader 0.451 ulp from the string
+FAIL: dd D 3.04335: reader 0.499 ulp from the string
+FAIL: dd D 3.04355: reader 0.45 ulp from the string
+FAIL: dd D 3.04375: reader 0.4 ulp from the string
+FAIL: dd D 3.044375: reader 0.12 ulp from the string
+FAIL: dd D 3.045: reader 0.16 ulp from the string
+FAIL: dd D 3.0475: reader 0.28 ulp from the string
+FAIL: dd D 3.05: reader 0.4 ulp from the string
+FAIL: dd D 3.05625: reader 0.2 ulp from the string
+FAIL: dd D 3.06875: reader 0.2 ulp from the string
+reader_check: FAIL (1282 rows)
