@@ -1,0 +1,322 @@
+{
+ "bar": {
+  "ok": 10.0,
+  "watch": 1.0
+ },
+ "dps": 50,
+ "sites": [
+  {
+   "func": "math.hypot",
+   "where": "data_graphs.py:352",
+   "calls": 3,
+   "audited": 3,
+   "max_err": 1.0134151094824653e-16,
+   "max_err_result": 1.0134151094824653e-16,
+   "max_cond": 1.0,
+   "shapes": [],
+   "tol": null,
+   "err_last": 3.695623740294373e-17,
+   "cond_last": 1.0,
+   "by_via": {
+    "main>callout": {
+     "audited": 3,
+     "max_err": 1.0134151094824653e-16,
+     "max_err_result": 1.0134151094824653e-16,
+     "max_cond": 1.0
+    }
+   },
+   "rows": [
+    {
+     "func": "math.hypot",
+     "where": "data_graphs.py:352",
+     "via": "main>callout",
+     "shape": [],
+     "cond": 1.0,
+     "err": 1.0134151094824653e-16,
+     "err_result": 1.0134151094824653e-16
+    },
+    {
+     "func": "math.hypot",
+     "where": "data_graphs.py:352",
+     "via": "main>callout",
+     "shape": [],
+     "cond": 1.0,
+     "err": 4.837844470069744e-17,
+     "err_result": 4.837844470069744e-17
+    },
+    {
+     "func": "math.hypot",
+     "where": "data_graphs.py:352",
+     "via": "main>callout",
+     "shape": [],
+     "cond": 1.0,
+     "err": 3.695623740294373e-17,
+     "err_result": 3.695623740294373e-17
+    }
+   ],
+   "err_median": 4.837844470069744e-17,
+   "err_p90": 1.0134151094824653e-16
+  },
+  {
+   "func": "math.log",
+   "where": "wall_model.py:39",
+   "calls": 90,
+   "audited": 22,
+   "max_err": 8.821593775329272e-17,
+   "max_err_result": 8.821593775329272e-17,
+   "max_cond": 3.152955611204574,
+   "shapes": [],
+   "tol": null,
+   "err_last": 1.6617415343304315e-17,
+   "cond_last": 0.9738022320880777,
+   "by_via": {
+    "main>fit_power": {
+     "audited": 22,
+     "max_err": 8.821593775329272e-17,
+     "max_err_result": 8.821593775329272e-17,
+     "max_cond": 3.152955611204574
+    }
+   },
+   "rows": [
+    {
+     "func": "math.log",
+     "where": "wall_model.py:39",
+     "via": "main>fit_power",
+     "shape": [],
+     "cond": 0.2710481819705037,
+     "err": 1.3162401519138216e-17,
+     "err_result": 1.3162401519138216e-17
+    },
+    {
+     "func": "math.log",
+     "where": "wall_model.py:39",
+     "via": "main>fit_power",
+     "shape": [],
+     "cond": 0.26261959295169757,
+     "err": 5.650105732745665e-17,
+     "err_result": 5.650105732745665e-17
+    },
+    {
+     "func": "math.log",
+     "where": "wall_model.py:39",
+     "via": "main>fit_power",
+     "shape": [],
+     "cond": 0.25561243009733764,
+     "err": 3.242585560069086e-17,
+     "err_result": 3.242585560069086e-17
+    },
+    {
+     "func": "math.log",
+     "where": "wall_model.py:39",
+     "via": "main>fit_power",
+     "shape": [],
+     "cond": 0.24950273881662757,
+     "err": 7.531677886118972e-17,
+     "err_result": 7.531677886118972e-17
+    },
+    {
+     "func": "math.log",
+     "where": "wall_model.py:39",
+     "via": "main>fit_power",
+     "shape": [],
+     "cond": 0.24423739601679068,
+     "err": 6.983141672107744e-17,
+     "err_result": 6.983141672107744e-17
+    },
+    {
+     "func": "math.log",
+     "where": "wall_model.py:39",
+     "via": "main>fit_power",
+     "shape": [],
+     "cond": 0.23287805659489674,
+     "err": 8.821593775329272e-17,
+     "err_result": 8.821593775329272e-17
+    }
+   ],
+   "err_median": 3.242585560069086e-17,
+   "err_p90": 6.983141672107744e-17
+  },
+  {
+   "func": "math.exp",
+   "where": "wall_model.py:43",
+   "calls": 5,
+   "audited": 5,
+   "max_err": 6.214849897067792e-17,
+   "max_err_result": 6.214849897067792e-17,
+   "max_cond": 2.0544219351640374,
+   "shapes": [],
+   "tol": null,
+   "err_last": 6.214849897067792e-17,
+   "cond_last": 1.568920622914311,
+   "by_via": {
+    "main>fit_power": {
+     "audited": 5,
+     "max_err": 6.214849897067792e-17,
+     "max_err_result": 6.214849897067792e-17,
+     "max_cond": 2.0544219351640374
+    }
+   },
+   "rows": [
+    {
+     "func": "math.exp",
+     "where": "wall_model.py:43",
+     "via": "main>fit_power",
+     "shape": [],
+     "cond": 0.9378994787602593,
+     "err": 3.5062532677311603e-17,
+     "err_result": 3.5062532677311603e-17
+    },
+    {
+     "func": "math.exp",
+     "where": "wall_model.py:43",
+     "via": "main>fit_power",
+     "shape": [],
+     "cond": 2.0484452617959485,
+     "err": 3.130124424010532e-17,
+     "err_result": 3.130124424010532e-17
+    },
+    {
+     "func": "math.exp",
+     "where": "wall_model.py:43",
+     "via": "main>fit_power",
+     "shape": [],
+     "cond": 2.0544219351640374,
+     "err": 1.58212061456177e-17,
+     "err_result": 1.58212061456177e-17
+    },
+    {
+     "func": "math.exp",
+     "where": "wall_model.py:43",
+     "via": "main>fit_power",
+     "shape": [],
+     "cond": 1.9333852431932106,
+     "err": 6.164004608183922e-17,
+     "err_result": 6.164004608183922e-17
+    },
+    {
+     "func": "math.exp",
+     "where": "wall_model.py:43",
+     "via": "main>fit_power",
+     "shape": [],
+     "cond": 1.568920622914311,
+     "err": 6.214849897067792e-17,
+     "err_result": 6.214849897067792e-17
+    }
+   ],
+   "err_median": 3.5062532677311603e-17,
+   "err_p90": 6.214849897067792e-17
+  },
+  {
+   "func": "math.log10",
+   "where": "data_graphs.py:361",
+   "calls": 2,
+   "audited": 2,
+   "max_err": 4.6194593809046815e-17,
+   "max_err_result": 4.6194593809046815e-17,
+   "max_cond": 0.5456783339686457,
+   "shapes": [],
+   "tol": null,
+   "err_last": 2.7319978700553327e-18,
+   "cond_last": 0.5456783339686457,
+   "by_via": {
+    "main>axes>ticks>nice_ticks>nice_step": {
+     "audited": 2,
+     "max_err": 4.6194593809046815e-17,
+     "max_err_result": 4.6194593809046815e-17,
+     "max_cond": 0.5456783339686457
+    }
+   },
+   "rows": [
+    {
+     "func": "math.log10",
+     "where": "data_graphs.py:361",
+     "via": "main>axes>ticks>nice_ticks>nice_step",
+     "shape": [],
+     "cond": 0.28853900817779266,
+     "err": 4.6194593809046815e-17,
+     "err_result": 4.6194593809046815e-17
+    },
+    {
+     "func": "math.log10",
+     "where": "data_graphs.py:361",
+     "via": "main>axes>ticks>nice_ticks>nice_step",
+     "shape": [],
+     "cond": 0.5456783339686457,
+     "err": 2.7319978700553327e-18,
+     "err_result": 2.7319978700553327e-18
+    }
+   ],
+   "err_median": 4.6194593809046815e-17,
+   "err_p90": 4.6194593809046815e-17
+  },
+  {
+   "func": "math.atan2",
+   "where": "data_graphs.py:198",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 3.8981718325193755e-17,
+   "max_err_result": 3.8981718325193755e-17,
+   "max_cond": 1.0,
+   "shapes": [],
+   "tol": null,
+   "err_last": 3.8981718325193755e-17,
+   "cond_last": 1.0,
+   "by_via": {
+    "main>better_hint>better_arrow": {
+     "audited": 1,
+     "max_err": 3.8981718325193755e-17,
+     "max_err_result": 3.8981718325193755e-17,
+     "max_cond": 1.0
+    }
+   },
+   "rows": [
+    {
+     "func": "math.atan2",
+     "where": "data_graphs.py:198",
+     "via": "main>better_hint>better_arrow",
+     "shape": [],
+     "cond": 1.0,
+     "err": 3.8981718325193755e-17,
+     "err_result": 3.8981718325193755e-17
+    }
+   ],
+   "err_median": 3.8981718325193755e-17,
+   "err_p90": 3.8981718325193755e-17
+  },
+  {
+   "func": "math.hypot",
+   "where": "data_graphs.py:192",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 0.0,
+   "max_err_result": 0.0,
+   "max_cond": 1.0,
+   "shapes": [],
+   "tol": null,
+   "err_last": 0.0,
+   "cond_last": 1.0,
+   "by_via": {
+    "main>better_hint>better_arrow": {
+     "audited": 1,
+     "max_err": 0.0,
+     "max_err_result": 0.0,
+     "max_cond": 1.0
+    }
+   },
+   "rows": [
+    {
+     "func": "math.hypot",
+     "where": "data_graphs.py:192",
+     "via": "main>better_hint>better_arrow",
+     "shape": [],
+     "cond": 1.0,
+     "err": 0.0,
+     "err_result": 0.0
+    }
+   ],
+   "err_median": 0.0,
+   "err_p90": 0.0
+  }
+ ],
+ "skipped": []
+}

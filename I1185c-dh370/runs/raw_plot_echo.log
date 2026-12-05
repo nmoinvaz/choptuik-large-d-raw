@@ -1,0 +1,23 @@
+float64_audit: np.fft.rfft (768,)           cond  1.00e+00  err  6.91e-16  err_result  2.50e-10  at plot_echo.py:65 via main
+float64_audit: ndarray.sum (384,)           cond  1.00e+00  err  1.06e-16  err_result  1.06e-16  at plot_echo.py:67 via main
+float64_audit: np.sin      (768,)           cond  7.67e+02  err  1.02e-16  err_result  1.02e-16  at plot_echo.py:72 via main
+float64_audit: np.fft.rfft (96,)            cond  1.00e+00  err  5.78e-16  err_result  2.31e-13  at plot_echo.py:65 via main
+float64_audit: ndarray.sum (48,)            cond  1.00e+00  err  4.80e-17  err_result  4.80e-17  at plot_echo.py:67 via main
+float64_audit: np.sin      (96,)            cond  9.49e+01  err  9.66e-17  err_result  9.66e-17  at plot_echo.py:72 via main
+float64_audit: np.fft.rfft (128,)           cond  1.00e+00  err  8.57e-16  err_result  1.90e-05  at plot_echo.py:65 via main
+float64_audit: ndarray.sum (64,)            cond  1.00e+00  err  1.15e-16  err_result  1.15e-16  at plot_echo.py:67 via main
+float64_audit: np.sin      (128,)           cond  2.57e+16  err  8.34e-17  err_result  8.34e-17  at plot_echo.py:72 via main
+float64_audit: math.log10  ()               cond  6.21e-01  err  4.89e-17  err_result  4.89e-17  at data_graphs.py:361 via main>axes>ticks>nice_ticks>nice_step
+float64_audit: math.log10  ()               cond  1.15e+00  err  7.64e-18  err_result  7.64e-18  at data_graphs.py:361 via main>axes>ticks>nice_ticks>nice_step
+float64_audit: math.sin    ()               cond  1.00e+00  err  7.58e-17  err_result  7.58e-17  at plot_echo.py:83 via main
+float64_audit: math.sin    ()               cond  1.00e+00  err  1.10e-16  err_result  1.10e-16  at plot_echo.py:83 via main
+float64_audit: math.sin    ()               cond  9.99e-01  err  4.12e-17  err_result  4.12e-17  at plot_echo.py:83 via main
+float64_audit: math.hypot  ()               cond  1.00e+00  err  5.73e-17  err_result  5.73e-17  at data_graphs.py:352 via main>callout
+float64_audit: math.hypot  ()               cond  1.00e+00  err  8.46e-18  err_result  8.46e-18  at data_graphs.py:352 via main>callout
+float64_audit: 45 calls audited at 6 sites, 0 tolerance sites, 0 calls not audited
+float64_audit:   worst np.fft.rfft            err  8.57e-16 err_result  1.90e-05 cond  1.00e+00 (4 of 7 calls audited) at plot_echo.py:65
+float64_audit:   worst ndarray.sum            err  1.15e-16 err_result  1.15e-16 cond  1.00e+00 (7 of 7 calls audited) at plot_echo.py:67
+float64_audit:   worst math.sin               err  1.10e-16 err_result  1.10e-16 cond  3.42e+00 (23 of 401 calls audited) at plot_echo.py:83
+float64_audit:   worst np.sin                 err  1.02e-16 err_result  1.02e-16 cond  2.57e+16 (7 of 7 calls audited) at plot_echo.py:72
+float64_audit:   worst math.hypot             err  5.73e-17 err_result  5.73e-17 cond  1.00e+00 (2 of 2 calls audited) at data_graphs.py:352
+float64_audit:   worst math.log10             err  4.89e-17 err_result  4.89e-17 cond  1.15e+00 (2 of 2 calls audited) at data_graphs.py:361
