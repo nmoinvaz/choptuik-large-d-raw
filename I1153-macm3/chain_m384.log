@@ -93,3 +93,26 @@
 14:39:18 the start's residual is not finite on the reused plan: no Newton step
 14:39:18 q384_D3.0300_M384: nonfinite start, converged False, Delta 2.3132683073559999999999999999999986908491537800611, |F| inf, 0 steps, 34 s
 14:39:18 UTC STOP: D 3.030: pilot.py rc 1, reason nonfinite start
+--- 2026-12-05 14:46:23 UTC: D 3.032 feeder at A 2.5e-3 (t5 hc): probeq384T state 0 |F| 2.99e-02 margin 3.279e-04; run_feeder_3032.sh
+14:46:23 q384_D3.0320_M384: /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384a_D3.0330_M384_fail.npz, mutate none, threads 8, A 0.0025, hp rev 8190f39e
+14:46:23 quadratic start from D 3.033 (q384a_D3.0330_M384_fail.npz), D 3.036 (q384p_D3.0360_M384.npz) and D 3.038 (q384_D3.0380_M384.npz): a 0.6, b -0.4
+14:47:03 state 0: |F| 2.99e-02 Delta 2.3328946243750002 (-1.70e-16); 2005 tilted steps, margin 3.279e-04, min(c-x) -6.701e-04, <c-x> 0.0261, end rel 1.31e-03 (35 s)
+14:47:03 Newton call 1 of at most 12
+  newton 0: |F| 2.99e-02 |dz| 7.15e-01 lam 1 dDelta -3.92e-05 Delta 2.332855427818174 piv 4.4e-05..4.9e+01  t 4384.7s
+16:00:44 state 1: |F| 1.23e-04 Delta 2.3328554278181741 (-1.44e-16); 2005 tilted steps, margin 3.308e-04, min(c-x) -6.667e-04, <c-x> 0.0261, end rel 1.16e-05 (37 s)
+16:00:44 Newton call 2 of at most 12
+  newton 0: |F| 1.23e-04 |dz| 9.84e-01 lam 1 dDelta +3.90e-05 Delta 2.332894440207422 piv 4.4e-05..4.0e+01  t 4641.6s
+17:18:44 state 2: |F| 7.33e-07 Delta 2.3328944402074221 (-1.11e-16); 2005 tilted steps, margin 3.305e-04, min(c-x) -6.669e-04, <c-x> 0.0261, end rel 4.05e-08 (38 s)
+17:18:44 Newton call 3 of at most 12
+  newton 0: |F| 7.33e-07 |dz| 1.13e-03 lam 1 dDelta +2.33e-09 Delta 2.332894442535344 piv 4.4e-05..7.3e+01  t 5859.5s
+18:57:02 state 3: |F| 6.19e-13 Delta 2.3328944425353435 (-9.31e-17); 2005 tilted steps, margin 3.305e-04, min(c-x) -6.669e-04, <c-x> 0.0261, end rel 5.87e-14 (38 s)
+18:57:02 |F| 6.19e-13 < 1e-12: no Newton call
+18:57:27 the converged state's own plan: 2391 tilted steps, 2005 used
+18:57:27 q384_D3.0320_M384: tol, converged True, Delta 2.3328944425353434112353729469486421012042078162031, |F| 6.19e-13, 3 steps, 15064 s
+=== restart marker: D 3.030 chain launched 2026-12-05 19:00 UTC ===
+19:00:46 UTC D 3.030 from 3.032;3.033;3.036: P3 3.6000e-08, predicted start |F| 0.04479 (K3 1.24e+06)
+19:00:46 UTC $ /Users/nathan/Source/venv-macm3-i1153/bin/python3 /Users/nathan/Source/choptuik-i1153m3/hp/i1153/pilot.py /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384a_D3.0320_M384_fail.npz /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384 --D 3.030 --Delta0 2.313268307356 --prev /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384_D3.0330_M384.npz --prev2 /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384p_D3.0360_M384.npz --it_max 12 --tag q384 --threads 8 --start_max 0.4 --min_cut 2 --gate_calls 3 --gate_F 1e-3 --A 2.5e-3
+19:00:46 q384_D3.0300_M384: /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384a_D3.0320_M384_fail.npz, mutate none, threads 8, A 0.0025, hp rev 8190f39e
+19:00:46 quadratic start from D 3.032 (q384a_D3.0320_M384_fail.npz), D 3.033 (q384_D3.0330_M384.npz) and D 3.036 (q384p_D3.0360_M384.npz): a 3.5, b -0.5
+19:01:32 state 0: |F| 5.72e-02 Delta 2.3132683073560001 (-8.64e-17); 2391 tilted steps, margin 1.262e-04, min(c-x) -8.018e-04, <c-x> 0.0260, end rel 2.07e-03 (42 s)
+19:01:32 Newton call 1 of at most 12

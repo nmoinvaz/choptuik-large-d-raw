@@ -17,3 +17,8 @@ CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 (AGENTS.m
 Result (build.log, build_rss.log): exit 0, 02:56:30 to 03:04:55 UTC, 505.7 s wall, 1377 s user; largest process 8.42e9 bytes (7.84 GiB, time -l maximum
 resident set size); sum over the build's process tree sampled every 15 s peaks at 7.25 GiB. Not a clean-cache time (dependency crates from the stopped build).
 hpkernel.__file__ = ~/Source/venv-macm3-i1153/lib/python3.14/site-packages/hpkernel/__init__.py (hpkernel neon, multidouble neon).
+
+## Log (UTC, 2026-12-05)
+- 14:47-18:57: D 3.032 at M 384, A 2.5e-3, feeder to |F| < 1e-12 (run_feeder_3032.sh, m384/q384_D3.0320_M384.*): 3 calls, start |F| 2.986e-2, final 6.19e-13, 251 min.
+- 18:58: Z1 replanned onto 2391 steps (m384/q384a_D3.0320_M384.*, rc 1 as expected); 18:59-19:00 probe of D 3.030 (m384/probeq384U_*): state 0 |F| 5.72e-2, finite.
+- 19:00: run_chain_3030.sh (chain_q.py, ladder 3.030, A_last 2.5e-3, exit code in chain3030.exit); call 1 began 19:01:32.
