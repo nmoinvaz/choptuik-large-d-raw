@@ -114,3 +114,26 @@ the kmax rule's c19, c21, c23, c25; the tail's outer steps per harmonic against 
 ## 12. What the tail from the chain-started state does not prove
 
 One point at D 150. B1 reads the fit's extrapolation below D 216 (not validated there; the walk's D 206 to 187.5 shares of E were 0.079 to about 0.12). A second path to the same Delta, the formula, is reported but is not a check of this one.
+
+# Fourth test (t5's order after D 150): D 180.0 by two methods, side by side (written before the runs)
+
+Question: do the chain-started full solve and the walk's degree-2 full solve give the same Delta at the same D? An independent check of the chain start (one method at D 150 cannot rule out a bias of the chain's held values).
+
+## 13. The two runs, 6 threads each, started together once D 179.5 has ended
+
+* **W (walk)**: folder `D180.0_walk`: `run_point_deg.sh 180.0 6 D180.0_walk` with RAWR in I1220-win2, SRC the h13 states of D 179.5 (blob bb60a01f), D 187.5 (fbc83c55) and D 196.0 (a6911992) (degree 2 in 1/(D-2), as every walk step), DEG 2, KMAX 25, TRIES 10. The guess is 5.3e-10 above the fit's C (a half step from D 179.5).
+* **C (chain)**: folder `D180.0_chain`: `jump/` is X_D180.0/jump of the first test (the jump from T138-win2/chain_o/anm_pin3_D180.0000.npz, converged in 2 iterations, start distance 1.2e-14, kept by ladder_new.sh), `guess/guess_D180.0000.npz` the chain state as placeholder (not read),
+  then the pipeline from the ks gate on without STOP_AFTER: `run_point_deg.sh 180.0 6 D180.0_chain` with KMAX 25, TRIES 10.
+Both: HP d40a9c62 + ks_gate 3b3bfc60, records by make_records_win2.sh, the walk's grader (grade_below216.py, grid row of D 180.0: C 1.700696732542635977827572257878582444048, E 1.1344e-16).
+
+## 14. Pass rule (each part can fail)
+
+* **A** |Delta_chain - Delta_walk| <= err_sum_chain + err_sum_walk, the two records' Delta (eight parts summed exactly) and err_sum.
+* **B** each solve passes B1 to B3 as the walk grades (B1 |direct - C| <= E, B2a to B2d, B3 err_sum <= 1e-19); G is the walk's for W and the measured start distance of the first test for C (by construction).
+Verdict: PASS when A and both B hold; FAIL on A alone is "the two methods disagree" and the table gets neither row (t5's rule); a B failure is reported as such. No threshold moves after the run.
+Control (must fail): Delta_chain moved by 3 x (err_sum_chain + err_sum_walk) in the grader fails A.
+Reported, not in the rule: each Delta minus the #1206 formula where t5 has posted it; each stage's wall time against the prediction pushed before the launch; the outer steps per harmonic of the two runs side by side; the h13 state's Delta difference (the second test found -1.9e-32 at D 206).
+
+## 15. Prediction (written before the runs)
+
+The h13 states agreed to 1.9e-32 at D 206 and the tail is the same system from there, so |Delta_chain - Delta_walk| is expected far below the bar (the bar is about 8e-20 to 1e-19): predicted under 1e-21. If it is not, the ranking of what differs is: the held values past h13 at the resample, the ks gate (same ks 810 to 830 expected), the discretization (plans differ: the chain start plans from its own state).
