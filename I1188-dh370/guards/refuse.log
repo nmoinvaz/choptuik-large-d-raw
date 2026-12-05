@@ -1,0 +1,196 @@
+2026-12-05 07:14:10
+== refused: output outside a raw task folder
+$ nice -n 10 /home/nathan/Source/venv-1169/bin/python argcount.py --M=1 --A=0.5,6 --wf=0.2,3 --nA=4 --nwf=4 --out=/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside/ac
+/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside/ac/points_M1_r0.17.jsonl: not in a task folder of the raw-data repository. Raw output goes there (AGENTS.md): git clone https://github.com/nmoinvaz/choptuik-large-d-raw ../choptuik-large-d-raw, and write into ../choptuik-large-d-raw/<task>-<machine>/; --allow_unraw writes it anyway
+exit 1
+
+$ nice -n 10 /home/nathan/Source/venv-1169/bin/python value_mp.py batch /home/nathan/Source/i1188-dh370-work/points_M3_r0.17.jsonl /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside/rows.jsonl --points=9,9
+/home/nathan/Source/i1188-dh370-work/points_M3_r0.17.jsonl: not in a task folder of the raw-data repository. Raw output goes there (AGENTS.md): git clone https://github.com/nmoinvaz/choptuik-large-d-raw ../choptuik-large-d-raw, and write into ../choptuik-large-d-raw/<task>-<machine>/; --allow_unraw writes it anyway
+exit 1
+
+$ nice -n 10 /home/nathan/Source/venv-1169/bin/python value_mp.py batch /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside/cache_copy.jsonl /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside/rows.jsonl --points=9,9
+/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside/cache_copy.jsonl: not in a task folder of the raw-data repository. Raw output goes there (AGENTS.md): git clone https://github.com/nmoinvaz/choptuik-large-d-raw ../choptuik-large-d-raw, and write into ../choptuik-large-d-raw/<task>-<machine>/; --allow_unraw writes it anyway
+exit 1
+
+$ nice -n 10 /home/nathan/Source/venv-1169/bin/python zero_mp.py 2.5 1.2 /home/nathan/Source/i1188-dh370-work/points_M3_r0.17.jsonl /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside/zero.jsonl
+/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside/zero.jsonl: not in a task folder of the raw-data repository. Raw output goes there (AGENTS.md): git clone https://github.com/nmoinvaz/choptuik-large-d-raw ../choptuik-large-d-raw, and write into ../choptuik-large-d-raw/<task>-<machine>/; --allow_unraw writes it anyway
+exit 1
+
+$ nice -n 10 /home/nathan/Source/venv-1169/bin/python start_path.py --out=/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside/start.jsonl
+/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside/start.jsonl: not in a task folder of the raw-data repository. Raw output goes there (AGENTS.md): git clone https://github.com/nmoinvaz/choptuik-large-d-raw ../choptuik-large-d-raw, and write into ../choptuik-large-d-raw/<task>-<machine>/; --allow_unraw writes it anyway
+exit 1
+
+== nothing written outside:
+total 1504
+drwxr-xr-x. 3 nathan nathan      80 Dec  4 23:14 .
+drwxr-xr-x. 4 nathan nathan      80 Dec  4 23:14 ..
+drwxr-xr-x. 2 nathan nathan      40 Dec  4 23:14 ac
+-rw-r--r--. 1 nathan nathan 1539301 Dec  4 23:14 cache_copy.jsonl
+
+== let through: --allow_unraw outside (timeout 25 s: exit 124 means the writer got past the guard and was working)
+$ nice -n 10 /home/nathan/Source/venv-1169/bin/python value_mp.py batch /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside/cache_copy.jsonl /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside/rows.jsonl --points=9,9 --allow_unraw
+valued 0 of 0 points (skipped 1); rows in /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside/rows.jsonl
+exit 0
+
+$ timeout 25 nice -n 10 /home/nathan/Source/venv-1169/bin/python argcount.py --M=1 --A=0.5,6 --wf=0.2,3 --nA=4 --nwf=4 --out=/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside/ac --allow_unraw
+  point A 0.5123456 wf 0.90654321: R 1.26746+0.200371j, |r3| 4.7e-21, 2 CPU s
+  point A 0.5123456 wf 1.60654321: R 1.38046+0.103792j, |r3| 2.3e-19, 1 CPU s
+  point A 0.5123456 wf 0.20654321: R 0.963234+0.231748j, |r3| 1.1e-22, 3 CPU s
+  point A 0.5123456 wf 2.30654321: R 1.45321+0.0489296j, |r3| 1.1e-17, 1 CPU s
+  point A 0.5123456 wf 3.00654321: R 1.50846+0.0124097j, |r3| 5.3e-16, 1 CPU s
+  point A 1.8873456 wf 0.20654321: R 0.68186-0.626156j, |r3| 2.2e-25, 1 CPU s
+  point A 1.8873456 wf 0.90654321: R -5.87759+18.5678j, |r3| 1.3e-22, 1 CPU s
+  point A 1.8873456 wf 1.60654321: R 42.3892+61.4895j, |r3| 3.6e-20, 1 CPU s
+  point A 1.8873456 wf 2.30654321: R 153.197+65.0981j, |r3| 5.1e-18, 1 CPU s
+  point A 1.8873456 wf 3.00654321: R 270.524+32.8721j, |r3| 5e-16, 1 CPU s
+  point A 3.2623456 wf 0.20654321: R -70.9757-0.805666j, |r3| 3.5e-30, 1 CPU s
+  point A 3.2623456 wf 0.90654321: R -535.648+721.365j, |r3| 2.6e-27, 1 CPU s
+  point A 3.2623456 wf 1.60654321: R -161446+421008j, |r3| 8.3e-23, 1 CPU s
+  point A 3.2623456 wf 2.30654321: R 3.0757e+06+4.32826e+06j, |r3| 1.3e-19, 1 CPU s
+  point A 3.2623456 wf 3.00654321: R 1.95285e+07+8.42889e+06j, |r3| 4.2e-17, 1 CPU s
+  point A 4.6373456 wf 0.20654321: R 7.04233e+09-4.82771e+07j, |r3| 1.8e-33, 1 CPU s
+  point A 4.6373456 wf 0.90654321: R -3.2446e+08-2.71494e+08j, |r3| 1.7e-30, 1 CPU s
+  point A 4.6373456 wf 1.60654321: R -1.92411e+11+2.42062e+11j, |r3| 3.8e-27, 1 CPU s
+  point A 4.6373456 wf 2.30654321: R -1.3118e+11+4.4154e+13j, |r3| 8.1e-20, 1 CPU s
+  point A 4.6373456 wf 3.00654321: R 4.54386e+14+5.53136e+14j, |r3| 3.7e-11, 1 CPU s
+  point A 6.0123456 wf 0.20654321: no value: |R| 8.72e+34 within 10 sigma (1.83e+20) or max|Y| 160, 1 CPU s
+  point A 6.0123456 wf 0.90654321: R 4.60785e+18-1.05974e+18j, |r3| 9.3e-24, 1 CPU s
+  point A 6.0123456 wf 1.60654321: R -1.86503e+18+1.19726e+19j, |r3| 1.3e-16, 1 CPU s
+  point A 6.0123456 wf 2.30654321: R -5.27093e+22+3.8778e+22j, |r3| 5.9e-09, 1 CPU s
+  point A 6.0123456 wf 3.00654321: R 3.12409e+24+2.19744e+24j, |r3| 0.11, 1 CPU s
+  point A 1.1998456 wf 0.20654321: R -0.267034+0.885398j, |r3| 2e-23, 2 CPU s
+  point A 1.8873456 wf 0.55654321: R -4.43397+0.508044j, |r3| 6.9e-24, 2 CPU s
+  point A 1.1998456 wf 0.90654321: R 2.60663+2.9374j, |r3| 2.3e-21, 1 CPU s
+  point A 1.8873456 wf 1.25654321: R 9.07422+45.9424j, |r3| 2.4e-21, 1 CPU s
+  point A 1.1998456 wf 1.60654321: R 5.3459+2.3028j, |r3| 1.7e-19, 1 CPU s
+  point A 1.8873456 wf 1.95654321: R 98.5772+64.5538j, |r3| 4.5e-19, 1 CPU s
+  point A 2.5748456 wf 0.20654321: R 2.72548-3.18858j, |r3| 3.7e-27, 1 CPU s
+  point A 3.2623456 wf 0.55654321: R -47.6618-127.841j, |r3| 1.1e-28, 1 CPU s
+  point A 2.5748456 wf 1.60654321: R 82.6223+3090.48j, |r3| 2.6e-21, 1 CPU s
+  point A 2.5748456 wf 2.30654321: R 11391.3+8997.69j, |r3| 1.1e-18, 1 CPU s
+  point A 3.2623456 wf 1.95654321: R 284922+1.52727e+06j, |r3| 4.1e-21, 2 CPU s
+  point A 3.2623456 wf 2.65654321: R 8.49743e+06+6.17962e+06j, |r3| 2.8e-18, 1 CPU s
+  point A 4.6373456 wf 0.55654321: R -6.77664e+07-1.6033e+08j, |r3| 1.5e-31, 1 CPU s
+  point A 3.9498456 wf 0.20654321: R -365451+41651.1j, |r3| 7.4e-31, 2 CPU s
+  point A 3.9498456 wf 0.90654321: R 68707.2+93100.6j, |r3| 1.6e-29, 1 CPU s
+  point A 4.6373456 wf 1.25654321: R 9.09287e+08+4.71339e+09j, |r3| 5.8e-30, 1 CPU s
+  point A 4.6373456 wf 1.95654321: R -3.97486e+12+3.64963e+12j, |r3| 1.9e-24, 1 CPU s
+  point A 4.6373456 wf 2.65654321: R 3.82801e+13+1.994e+14j, |r3| 2.8e-15, 1 CPU s
+  point A 3.9498456 wf 2.30654321: R 2.4859e+09+7.4847e+09j, |r3| 8.3e-21, 2 CPU s
+  point A 5.3248456 wf 0.90654321: R -4.30211e+12-3.41698e+12j, |r3| 7.6e-31, 1 CPU s
+exit 124
+
+$ timeout 25 nice -n 10 /home/nathan/Source/venv-1169/bin/python zero_mp.py 2.5 1.2 /home/nathan/Source/i1188-dh370-work/points_M3_r0.17.jsonl /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside/zero.jsonl --allow_unraw
+/home/nathan/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-py10c87n', '/mp-swuac0lx', '/mp-8y9piber', '/mp-fwj_qu4r', '/mp-k9aokic0', '/mp-1c83fbff'}
+  warnings.warn(
+start (2.5, 1.2); F_3 from the cache record at (2.5123456, 1.20654321), distance 1.40e-02
+exit 124
+
+$ timeout 25 nice -n 10 /home/nathan/Source/venv-1169/bin/python start_path.py --out=/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside/start.jsonl --allow_unraw
+/home/nathan/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-wg_2eyac', '/mp-n2amjruz', '/mp-5k5cqhve', '/mp-_hi0c202', '/mp-c_fkgdua', '/mp-nlxhcajc'}
+  warnings.warn(
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1188/solver/inner_stokes/start_path.py", line 84, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/nathan/Source/choptuik-1188/solver/inner_stokes/start_path.py", line 39, in main
+    import hier_nb  # noqa: F401                    numba backend and LazyHier, installed into hier
+    ^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1188/solver/inner_stokes/hier_nb.py", line 33, in <module>
+    import inner_nb                                         # noqa: E402
+    ^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1188/solver/inner_stokes/inner_nb.py", line 28, in <module>
+    import numba as nb
+ModuleNotFoundError: No module named 'numba'
+exit 1
+
+== let through: a task folder of a planted raw-data checkout
+$ nice -n 10 /home/nathan/Source/venv-1169/bin/python value_mp.py batch /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/planted_raw/I9999-test/cache_copy.jsonl /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/planted_raw/I9999-test/rows.jsonl --points=9,9
+valued 0 of 0 points (skipped 1); rows in /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/planted_raw/I9999-test/rows.jsonl
+exit 0
+
+$ timeout 25 nice -n 10 /home/nathan/Source/venv-1169/bin/python argcount.py --M=1 --A=0.5,6 --wf=0.2,3 --nA=4 --nwf=4 --out=/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/planted_raw/I9999-test/ac
+  point A 0.5123456 wf 0.90654321: R 1.26746+0.200371j, |r3| 4.7e-21, 2 CPU s
+  point A 0.5123456 wf 1.60654321: R 1.38046+0.103792j, |r3| 2.3e-19, 1 CPU s
+  point A 0.5123456 wf 0.20654321: R 0.963234+0.231748j, |r3| 1.1e-22, 3 CPU s
+  point A 0.5123456 wf 2.30654321: R 1.45321+0.0489296j, |r3| 1.1e-17, 1 CPU s
+  point A 1.8873456 wf 0.20654321: R 0.68186-0.626156j, |r3| 2.2e-25, 1 CPU s
+  point A 0.5123456 wf 3.00654321: R 1.50846+0.0124097j, |r3| 5.3e-16, 2 CPU s
+  point A 1.8873456 wf 0.90654321: R -5.87759+18.5678j, |r3| 1.3e-22, 1 CPU s
+  point A 1.8873456 wf 2.30654321: R 153.197+65.0981j, |r3| 5.1e-18, 1 CPU s
+  point A 1.8873456 wf 1.60654321: R 42.3892+61.4895j, |r3| 3.6e-20, 2 CPU s
+  point A 1.8873456 wf 3.00654321: R 270.524+32.8721j, |r3| 5e-16, 1 CPU s
+  point A 3.2623456 wf 0.90654321: R -535.648+721.365j, |r3| 2.6e-27, 1 CPU s
+  point A 3.2623456 wf 0.20654321: R -70.9757-0.805666j, |r3| 3.5e-30, 2 CPU s
+  point A 3.2623456 wf 1.60654321: R -161446+421008j, |r3| 8.3e-23, 1 CPU s
+  point A 3.2623456 wf 3.00654321: R 1.95285e+07+8.42889e+06j, |r3| 4.2e-17, 1 CPU s
+  point A 3.2623456 wf 2.30654321: R 3.0757e+06+4.32826e+06j, |r3| 1.3e-19, 2 CPU s
+  point A 4.6373456 wf 0.20654321: R 7.04233e+09-4.82771e+07j, |r3| 1.8e-33, 1 CPU s
+  point A 4.6373456 wf 1.60654321: R -1.92411e+11+2.42062e+11j, |r3| 3.8e-27, 1 CPU s
+  point A 4.6373456 wf 0.90654321: R -3.2446e+08-2.71494e+08j, |r3| 1.7e-30, 2 CPU s
+  point A 4.6373456 wf 2.30654321: R -1.3118e+11+4.4154e+13j, |r3| 8.1e-20, 1 CPU s
+  point A 6.0123456 wf 0.20654321: no value: |R| 8.72e+34 within 10 sigma (1.83e+20) or max|Y| 160, 1 CPU s
+  point A 4.6373456 wf 3.00654321: R 4.54386e+14+5.53136e+14j, |r3| 3.7e-11, 2 CPU s
+  point A 6.0123456 wf 0.90654321: R 4.60785e+18-1.05974e+18j, |r3| 9.3e-24, 1 CPU s
+  point A 6.0123456 wf 2.30654321: R -5.27093e+22+3.8778e+22j, |r3| 5.9e-09, 1 CPU s
+  point A 6.0123456 wf 1.60654321: R -1.86503e+18+1.19726e+19j, |r3| 1.3e-16, 2 CPU s
+  point A 6.0123456 wf 3.00654321: R 3.12409e+24+2.19744e+24j, |r3| 0.11, 1 CPU s
+  point A 1.1998456 wf 0.20654321: R -0.267034+0.885398j, |r3| 2e-23, 2 CPU s
+  point A 1.8873456 wf 0.55654321: R -4.43397+0.508044j, |r3| 6.9e-24, 2 CPU s
+  point A 1.1998456 wf 0.90654321: R 2.60663+2.9374j, |r3| 2.3e-21, 2 CPU s
+  point A 1.8873456 wf 1.25654321: R 9.07422+45.9424j, |r3| 2.4e-21, 2 CPU s
+  point A 1.1998456 wf 1.60654321: R 5.3459+2.3028j, |r3| 1.7e-19, 2 CPU s
+  point A 1.8873456 wf 1.95654321: R 98.5772+64.5538j, |r3| 4.5e-19, 2 CPU s
+  point A 2.5748456 wf 0.20654321: R 2.72548-3.18858j, |r3| 3.7e-27, 2 CPU s
+  point A 3.2623456 wf 0.55654321: R -47.6618-127.841j, |r3| 1.1e-28, 2 CPU s
+  point A 2.5748456 wf 1.60654321: R 82.6223+3090.48j, |r3| 2.6e-21, 2 CPU s
+  point A 3.2623456 wf 1.95654321: R 284922+1.52727e+06j, |r3| 4.1e-21, 2 CPU s
+exit 124
+
+$ timeout 25 nice -n 10 /home/nathan/Source/venv-1169/bin/python zero_mp.py 2.5 1.2 /home/nathan/Source/i1188-dh370-work/points_M3_r0.17.jsonl /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/planted_raw/I9999-test/zero.jsonl
+/home/nathan/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-pldh_ny9', '/mp-g7hukqxp', '/mp-1cnf__nv', '/mp-ttdrhgyg', '/mp-zc9wbmel', '/mp-ohb6tlla'}
+  warnings.warn(
+start (2.5, 1.2); F_3 from the cache record at (2.5123456, 1.20654321), distance 1.40e-02
+exit 124
+
+$ timeout 25 nice -n 10 /home/nathan/Source/venv-1169/bin/python start_path.py --out=/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/planted_raw/I9999-test/start.jsonl
+/home/nathan/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-ixgzl7er', '/mp-iww_nr2l', '/mp-_3eir0dh', '/mp-i53hgt7a', '/mp-iokga1lu', '/mp-g_db0rg8'}
+  warnings.warn(
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1188/solver/inner_stokes/start_path.py", line 84, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/nathan/Source/choptuik-1188/solver/inner_stokes/start_path.py", line 39, in main
+    import hier_nb  # noqa: F401                    numba backend and LazyHier, installed into hier
+    ^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1188/solver/inner_stokes/hier_nb.py", line 33, in <module>
+    import inner_nb                                         # noqa: E402
+    ^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1188/solver/inner_stokes/inner_nb.py", line 28, in <module>
+    import numba as nb
+ModuleNotFoundError: No module named 'numba'
+exit 1
+
+== the writer at the planted checkout's root (not a task folder) is refused
+$ nice -n 10 /home/nathan/Source/venv-1169/bin/python value_mp.py batch /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/planted_raw/cache_copy.jsonl /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/planted_raw/rows.jsonl --points=9,9
+/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/planted_raw/cache_copy.jsonl: not in a task folder of the raw-data repository. Raw output goes there (AGENTS.md): git clone https://github.com/nmoinvaz/choptuik-large-d-raw ../choptuik-large-d-raw, and write into ../choptuik-large-d-raw/<task>-<machine>/; --allow_unraw writes it anyway
+exit 1
+
+== files written:
+/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/outside:
+total 1508
+drwxr-xr-x. 3 nathan nathan     100 Dec  4 23:14 .
+drwxr-xr-x. 4 nathan nathan      80 Dec  4 23:14 ..
+drwxr-xr-x. 2 nathan nathan      60 Dec  4 23:14 ac
+-rw-r--r--. 1 nathan nathan 1539301 Dec  4 23:14 cache_copy.jsonl
+-rw-r--r--. 1 nathan nathan      77 Dec  4 23:14 rows.jsonl
+
+/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/planted_raw/I9999-test:
+total 1508
+drwxr-xr-x. 3 nathan nathan     100 Dec  4 23:15 .
+drwxr-xr-x. 4 nathan nathan     100 Dec  4 23:15 ..
+drwxr-xr-x. 2 nathan nathan      60 Dec  4 23:15 ac
+-rw-r--r--. 1 nathan nathan 1539301 Dec  4 23:15 cache_copy.jsonl
+-rw-r--r--. 1 nathan nathan      77 Dec  4 23:15 rows.jsonl
+{"A": 9.0, "wf": 9.0, "skipped": "no float64 F_3 to start from", "fu": "mp"}
+2026-12-05 07:15:51

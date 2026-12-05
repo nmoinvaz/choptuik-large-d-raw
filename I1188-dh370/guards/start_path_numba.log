@@ -1,0 +1,32 @@
+$ timeout 40 ~/Source/venv-i1080-numba/bin/python start_path.py --out=$SCR/planted_raw/I9999-test/start.jsonl
+
+Why: at the second excited M = 3 zero x2 the fixed-(A, w_f) M = 5 solve from (B_3, C_3, 0, 0) or the seed file's B_5,
+C_5 (about 0.03) does not converge (#1080): the M = 5 solution has B_5 near 0.49 and B_3 0.088 above its M = 3 value,
+and the level-3 and level-5 Newton steps over that distance cross a near-fold of r_5 in (B_5, C_5). Along a path from
+x1, whose M = 5 solution is known near its M = 3 harmonics (macm3's x1fm), each step moves the harmonics by about 0.01.
+
+    python -u start_path.py M A0 WF0 A1 WF1 --v0=B3,C3[,B5,C5,...] [--n=20] [--xi1=0.2] [--floor_max=1e-3]
+                            [--h3=1e-4] [--out=ROWS.jsonl] [--allow_unraw] [--ref=B3,C3,... --tol=T] [--mutate=end]
+  --out         ROWS lies in a task folder of the raw-data repository (hp/raw_out.py), or --allow_unraw
+  --h3=REL      level-3 finite-difference step (hier_nb.py's --h3; hier's 1e-6 makes the C_3 column noise near x2,
+                where C_3 is about -0.002 and the float64 floor of r_3 about 5e-2)
+  --ref, --tol  the check: exit 0 iff every component of the end's harmonics is within T of --ref
+  --mutate=end  the control: the path ends at A1 + 0.01 (a point off the reference), so the check must fail
+Rows (one per step): t, A, wf, |r_1|, |r_3|, ..., |r_M| (Schur-corrected, at xi1), the solved harmonics v (repr), seconds.
+
+exit 2
+
+$ start_path.py --out=$SCR/outside/start.jsonl (numba venv)
+$SCR/outside/start.jsonl: not in a task folder of the raw-data repository. Raw output goes there 
+exit 1
+$ start_path.py 3 2.5123456 1.20654321 2.5123456 1.20654321 --v0=0.08486703599337765,0.006765327991142952 --n=1 --out=$SCR/planted_raw/I9999-test/start2.jsonl
+{"t": 0.0, "A": 2.5123456, "wf": 1.20654321, "r": [1105.858643283315, 2.1064899997039153e-11], "v": [0.08486703608590913, 0.0067653281668653325], "sec": 12.9}
+{"t": 1.0, "A": 2.5123456, "wf": 1.20654321, "r": [1105.858643283315, 2.1064899997039153e-11], "v": [0.08486703608590913, 0.0067653281668653325], "sec": 0.3}
+exit 0
+
+real	0m14.367s
+user	0m15.014s
+sys	0m0.201s
+-rw-r--r--. 1 nathan nathan 317 Dec  4 23:17 /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/16c44757-acbf-4043-aa1c-562de3859f04/scratchpad/i1188/planted_raw/I9999-test/start2.jsonl
+{"t": 0.0, "A": 2.5123456, "wf": 1.20654321, "r": [1105.858643283315, 2.1064899997039153e-11], "v": [0.08486703608590913, 0.0067653281668653325], "sec": 12.9}
+{"t": 1.0, "A": 2.5123456, "wf": 1.20654321, "r": [1105.858643283315, 2.1064899997039153e-11], "v": [0.08486703608590913, 0.0067653281668653325], "sec": 0.3}
