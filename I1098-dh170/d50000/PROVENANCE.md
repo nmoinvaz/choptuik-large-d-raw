@@ -35,6 +35,9 @@ accurately. It did not measure or bound how far the held system's Delta sits fro
 exists in #1088 or in its raw folder. The new record's Delta is also +1.9321e-10 off Track C's value in the opposite
 direction from the old row's −8.179e-10; both are inside Track C's own ±1.82e-9, which says nothing about either.
 
+The move has two parts that these records do not separate. The old row is the held system at M 32, the new record is the
+full system at M 48. So +6.2469e-10 is the held-to-full change and the M 32 to M 48 change together.
+
 ## Observed offsets of held rows from full rows at the same D (not a bound)
 
 `held_vs_full.py RAWDIR` (this folder) on the pinned tree; `held_vs_full.log` is its output. Delta of a row is the sum of its
@@ -57,6 +60,12 @@ The four valid `lastnode` rows (the method of the old D 50000 row) form a smooth
 8000), −4.2e-11 (to 20000) and −1.7e-11 (to 50000). The D 50000 offset continues it. That is a pattern across four points
 of one method, not a bound.
 
-Two things the pattern does not cover. The held row at D 2828 (method fine, valid False) lies +4.6e-8 above its full row, 74
-times the D 50000 offset and of the opposite sign; I have not found the cause. At D 250 and 300 the offsets are positive.
-So the family's held-to-full offset is not uniformly small or negative, and nothing here bounds it at D 50000.
+Every pair above except D 250 and 300 is held at M 32 against full at M 48 (D 250 and 300: both M 32), so each offset
+carries the M change as well as the held-to-full change.
+
+Two things the pattern does not cover:
+- **Unexplained, not worked on:** the held row at D 2828 (method fine, valid False) lies +4.6e-8 above its full row, 74 times
+  the D 50000 offset and of the opposite sign. The cause is not known.
+- At D 250 and 300, with both rows at M 32, the offsets are positive (+5.5e-12, +9.7e-12).
+
+So the offset is not uniformly small or negative, and nothing here bounds it at D 50000.

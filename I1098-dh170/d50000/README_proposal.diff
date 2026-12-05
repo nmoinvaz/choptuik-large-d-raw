@@ -1,5 +1,5 @@
 diff --git a/README.md b/README.md
-index 980b01eb..072e4c2e 100644
+index 49069aae..731790be 100644
 --- a/README.md
 +++ b/README.md
 @@ -15,7 +15,7 @@ Choptuik's critical solution is the universal threshold between dispersal and bl
@@ -10,7 +10,7 @@ index 980b01eb..072e4c2e 100644
 +(numerical evidence). Full solves of the whole system, one D at a time, reach from D = 250 to 5×10⁴.
  
  - One rational formula in 1/(D − 2) fits its echo period Δ(D) and critical exponent γ(D) for every D ≥ 4.
- - If Δ is analytic in 1/D, its limit is Δ∞ = 1.643893746 ± 1.5×10⁻⁸. That is finite, against the published
+ - If Δ is analytic in 1/D, its limit is Δ∞ = 1.6438937454 ± 3.0×10⁻⁹. That is finite, against the published
 @@ -90,7 +90,7 @@ Each ± says what kind of bar it is.
  
  | Result | Value | Status | The bar | Where |
@@ -18,7 +18,7 @@ index 980b01eb..072e4c2e 100644
 -| Δ(D), γ(D) computed | 1199 double-double points, D = 8.25–67.77; 67 values of γ; points below D = 4 to 3.044; 25 full solves, D = 250–2×10⁴ | numerical evidence | below D = 8.25 the change from the next resolution, per point; above, the size of the resolution and freezing checks near each D; for the full solves an error sum, a first-order estimate up to the released harmonics and an extrapolated tail past them | [Values](#values), [Below D = 4](#below-d--4-and-the-limit-d--3) |
 +| Δ(D), γ(D) computed | 1199 double-double points, D = 8.25–67.77; 67 values of γ; points below D = 4 to 3.044; 26 full solves, D = 250–5×10⁴ | numerical evidence | below D = 8.25 the change from the next resolution, per point; above, the size of the resolution and freezing checks near each D; for the full solves an error sum, a first-order estimate up to the released harmonics and an extrapolated tail past them | [Values](#values), [Below D = 4](#below-d--4-and-the-limit-d--3) |
  | One formula for all D ≥ 4 | a rational function of 1/(D − 2), 11 constants for Δ and 9 for γ | numerical evidence (an empirical fit) | its misfit on points it never saw | [The formula](#the-formula) |
- | The limit of Δ | Δ∞ = 1.643893746 ± 1.5×10⁻⁸ | conditional on Δ analytic in 1/D | the spread of 48 fit choices, corrected by a planted-truth test | [Is the period analytic in 1/D?](#is-the-period-analytic-in-1d) |
+ | The limit of Δ | Δ∞ = 1.6438937454 ± 3.0×10⁻⁹ | conditional on Δ analytic in 1/D | the spread of 48 fit choices, corrected by a planted-truth test; an estimator range, not a bound | [Is the period analytic in 1/D?](#is-the-period-analytic-in-1d) |
  | The limit of Δ from the full solves | Δ∞ = 1.643893745125357513722869 ± 5.9×10⁻²⁴, from 20 full solves, D = 250–8000 | conditional on Δ analytic in 1/D | the spread of up to 12 candidate fits times a factor of 2.7 calibrated on planted truths; an estimator, not a bound | [Is the period analytic in 1/D?](#is-the-period-analytic-in-1d) |
 @@ -519,8 +519,8 @@ The kinds of computation are:
  - full solves of the whole system at one D each (kind direct), from D = 250 to 5×10⁴, in quad- and octo-double, with
@@ -26,44 +26,62 @@ index 980b01eb..072e4c2e 100644
    is an error sum, a first-order estimate up to the released harmonics and an extrapolated tail past them, no bound
 -  (err_kind "ladder err_sum"), 4.7×10⁻²⁶ to 2.1×10⁻²⁵ on the 20 solves of the fit below.
 -  Four held the high harmonics instead (err_kind "held bias"), and D = 5×10⁴ has no error estimate yet;
-+  (err_kind "ladder err_sum"), 4.7×10⁻²⁶ to 2.1×10⁻²⁵ on the 20 solves of the fit below and 2.2×10⁻²⁵ at D = 5×10⁴.
-+  Four held the high harmonics instead (err_kind "held bias");
++  (err_kind "ladder err_sum"), 4.7×10⁻²⁶ to 2.1×10⁻²⁵ on the 20 solves of the fit below and 2.2×10⁻²⁵ at
++  D = 5×10⁴. Four held the high harmonics instead (err_kind "held bias");
  - the 1/n series fitted to these rows up to D = 245.64 (track C), every 10 from D = 260 to 390 where no full solve was
    made (kind series).
  
-@@ -892,6 +892,8 @@ fits. On the 20 solves from D = 250 to 8000, if Δ is analytic in 1/D
+@@ -891,7 +891,7 @@ one planted junk point placed at its 10⁻¹⁵ threshold in the other two. That
+ These limits are the Δ∞ quoted in [The formula](#the-formula) and [Values](#values).
+ 
+ **The limit from the full solves.** Full solves of the whole system at one D each (kind direct in
+-[`hp/data/delta_all.csv`](hp/data/delta_all.csv)) reach from D = 250 to 2×10⁴. [`hp/ladder_fit.py`](hp/ladder_fit.py)
++[`hp/data/delta_all.csv`](hp/data/delta_all.csv)) reach from D = 250 to 5×10⁴. [`hp/ladder_fit.py`](hp/ladder_fit.py)
+ fits them by a rule fixed on planted truths before any real point was fitted: polynomials in 1/D, 1/(D − 1) and
+ 1/(D − 2), the degree and the lowest point chosen by nested tests, and the value the median of up to 12 candidate
+ fits. On the 20 solves from D = 250 to 8000, if Δ is analytic in 1/D
+@@ -911,6 +911,9 @@ fits. On the 20 solves from D = 250 to 8000, if Δ is analytic in 1/D
    rule run without it. The difference over its spread (the point's error, the prediction's and its truncation) is
    +0.51 at D = 10⁴ and −0.38 at 2×10⁴, against an alarm at 10.
  - **All 22 solves** give the same 25 digits, with a bar of 7.8×10⁻²⁵ (F = 2.84, calibrated on that ladder).
-+- **The solve at D = 5×10⁴**, Δ = 1.644101239472611795919200 (error sum 2.2×10⁻²⁵), is in neither fit. Its error sum is
-+  an estimate. As at D = 10⁴ and 2×10⁴, it has no cross-check term (horizon, M, machine, kernel): the records carry none.
++- **The solve at D = 5×10⁴**, Δ = 1.644101239472611795919200 (error sum 2.2×10⁻²⁵), is in neither fit. The error
++  sums at D = 10⁴, 2×10⁴ and 5×10⁴ are first-order estimates, not bounds, and have no cross-check term (horizon,
++  M, machine, kernel): their records carry none.
  
  ## Large D: what the 1/D expansion can and cannot see
  
 diff --git a/check_numbers.py b/check_numbers.py
-index 413d8c3d..2b32ed25 100644
+index ed63ed1a..073b1224 100644
 --- a/check_numbers.py
 +++ b/check_numbers.py
-@@ -3384,8 +3384,9 @@ def full_solves():
-              (P, "$\\Delta = 1.644930989750304408592326$ (error sum $4.4\\times10^{-26}$)")]
+@@ -3367,7 +3367,7 @@ def series_rows():
+ 
+ @check
+ def full_solves():
+-    """the full solves of D 250-2e4 (#1098): Delta_inf of the ladder fit of record (20 points, D 250-8000,
++    """the full solves of D 250-5e4 (#1098): Delta_inf of the ladder fit of record (20 points, D 250-8000,
+     hp/data/ladder_fit_real.json) and of all 22 (hp/data/ladder_fit_real22.json), their bars E = F max(h, s), F and the
+     far points' leave-one-out scores; the far points' Delta, Delta(1000) and the full solves' count and error sums from
+     hp/data/delta_all.csv. A value of 25 digits is compared by its part past a common prefix, computed at 50 digits"""
+@@ -3403,7 +3403,9 @@ def full_solves():
      t_20k = [(R, "Δ = 1.644412438391850587614423 (5.5×10⁻²⁶)"),
               (P, "$\\Delta = 1.644412438391850587614423$ ($5.5\\times10^{-26}$)")]
-+    t_50k = [(R, "Δ = 1.644101239472611795919200 (error sum 2.2×10⁻²⁵)"), (R, "and 2.2×10⁻²⁵ at D = 5×10⁴.")]
      t_1k = [(R, "| 1000 | 1.654240854146 | 0.499250 |"), (P, "1000 & 1.654240854146 & 0.499250")]
 -    t_n = [(R, "25 full solves, D = 250–2×10⁴")]
-+    t_n = [(R, "26 full solves, D = 250–5×10⁴")]
++    t_50k = [(R, "Δ = 1.644101239472611795919200 (error sum 2.2×10⁻²⁵)"), (R, "and 2.2×10⁻²⁵ at\n  D = 5×10⁴.")]
++    t_n = [(R, "26 full solves, D = 250–5×10⁴"), (P, "reach from $D = 250$ to $5\\times10^4$"),
++           (M, "and by full solves to $D = 5\\times10^4$")]
      t_err = [(R, "4.7×10⁻²⁶ to 2.1×10⁻²⁵ on the 20 solves"), (P, "$4.7\\times10^{-26}$ to $2.1\\times10^{-25}$")]
      t_held = [(R, "Four held the high harmonics instead")]
      return [("Delta_inf of the 20-point fit, past 1.6438937451", tail(j20["Delta_inf"], BASE), tail(DI, BASE), 1e-24,
-@@ -3410,10 +3411,13 @@ def full_solves():
-             ("Delta(2e4), past 1.6444124383", tail(rows[20000.0]["Delta"], "1.6444124383"),
+@@ -3429,9 +3431,12 @@ def full_solves():
               tail("1.644412438391850587614423", "1.6444124383"), 1e-24, t_20k),
              ("its error sum", float(rows[20000.0]["err"]), 5.5e-26, 0.1e-26, t_20k),
+             ("Delta(1000), a full solve", float(rows[1000.0]["Delta"]), 1.654240854146, 1e-12, t_1k),
+-            ("full solves with an error sum", len(full), 25, 1, t_n),
 +            ("Delta(5e4), past 1.6441012394", tail(rows[50000.0]["Delta"], "1.6441012394"),
 +             tail("1.644101239472611795919200", "1.6441012394"), 1e-24, t_50k),
 +            ("its error sum", float(rows[50000.0]["err"]), 2.2e-25, 0.1e-25, t_50k),
-             ("Delta(1000), a full solve", float(rows[1000.0]["Delta"]), 1.654240854146, 1e-12, t_1k),
--            ("full solves with an error sum", len(full), 25, 1, t_n),
 +            ("full solves with an error sum", len(full), 26, 1, t_n),
              ("their lowest D", min(float(r["D"]) for r in full), 250, 1, t_n),
 -            ("their highest D", max(float(r["D"]) for r in full), 20000, 1, t_n),
