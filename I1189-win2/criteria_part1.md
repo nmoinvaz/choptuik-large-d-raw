@@ -24,3 +24,7 @@ Written 2026-12-05 03:11 UTC, before `planted_dinf.py` was run at the new window
 - K4: T6 at |s h(0.1)| = 1e-3 instead of 1e-6, seed 2: G2 must fail.
 
 **What the bar is.** If it passes: an estimator range, not a bound and not a calibrated error: the spread of 48 fit choices, its centre corrected by the planted offset, its half-width fixed by the planted tests. Conditional on Delta being analytic in 1/D. Under the README's wording for the old one: "an estimator range, not a calibrated error".
+
+## Addendum, 03:13 UTC 5 Dec, before any plant ran (the runs started 03:13:16)
+
+K3 as written listed "the whole uncut table changes the grid fingerprint". The new window is the whole table (the last dd row is D 67.767091), so that control cannot fire. It is replaced, before any plant ran, by "the old window's rows (D <= 61.03) give another fingerprint", which can. Nothing else changed.
