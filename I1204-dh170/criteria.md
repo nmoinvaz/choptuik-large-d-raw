@@ -1,0 +1,129 @@
+# I1204 steps 1 and 2: criteria, written before any collapse metric was computed on real data
+
+Written and pushed 14:59 UTC 5 Dec 2026 by the dh170 agent. Issue #1204. Step 3 (the inner equations) is a proposal only and has no criteria here.
+
+## What was seen before this was written (disclosure)
+
+One throwaway march of the D 3.1, M 320 state (`lowDhm_x0.000313-0.975_D3.1000_M320_rn.npz`), printing where each field peaks, and
+a check of the ranges of a and c at D 3.2, 3.1 and 3.045. Nothing else. What it showed, which shaped the definitions below:
+
+- The march reproduces every stored next node to 1e-10 (relative), 19 segments.
+- At D 3.1 the global peaks sit at: e = p^2 + m^2 max 5.96 at x 0.0254; |p| 2.10 at x 0.0234; |m| 1.67 at x 0.0159; a max 5.36 at x 0.0303.
+- The ridge of each field's maximum over theta moves in theta as x grows (the pulse is sheared, not a blob). The profile in x rises slowly
+  and falls steeply. The half-maximum width in theta of e is about 40% of the period at D 3.1: the pulse is not narrow there.
+- a > 1 everywhere in x in [0.0025, 0.3] (min 1.003 at D 3.2, 1.009 at 3.1, 1.022 at 3.045); c stays in [0.012, 0.66]. At D 3.045 the
+  DOP853 march prints overflow warnings in rejected stages; its result is finite.
+
+Not looked at before this file: any other D's peaks, widths or profiles, and any collapse metric.
+
+## Data
+
+State = a stored converged low-D state; period of every field in theta is pi (p, m antiperiodic under theta -> theta + pi, a, c periodic),
+all fields on the half grid theta_j = pi j / M, j = 0..M-1.
+
+| D | chain H (highest M) | chain L (next lower M) |
+|---|---|---|
+| 3.2 | M 192, `lowDhm_x0.000625-0.9_D3.2000_M192.npz` | M 160, `lowDhm_x0.000625-0.9_D3.2000_M160.npz` |
+| 3.15 | M 256, `lowDhm_x0.000625-0.9_D3.1500_M256.npz` | M 192, `lowDhm_x0.000625-0.9_D3.1500_M192.npz` |
+| 3.1 | M 320, `lowDhm_x0.000313-0.95_D3.1000_M320.npz` | M 256, `lowDhm_x0.000313-0.95_D3.1000_M256.npz` |
+| 3.075 | M 320, `lowDhm_x0.000313-0.95_D3.0750_M320.npz` | M 256, `lowDhm_x0.000313-0.95_D3.0750_M256.npz` |
+| 3.05 | M 384, `lowDhm_x0.000157-0.975_D3.0500_M384.npz` | M 320, `lowDhm_x0.000157-0.975_D3.0500_M320.npz` |
+| 3.045 | M 384, raw `T82-win/states/lowDhm_x0.000157-0.975_D3.0450_M384.npz` | M 320, same folder, `..._M320.npz` |
+
+Files are in `hp/data/lowD_states/` of the code checkout unless a raw folder is named. Chain H is the csv's `best` row at each D
+(`hp/data/delta_dd_lowD.csv`; Delta equal to every digit of the csv). epsilon = D - 3 exactly. The primary verdict set is these six D, as
+the issue lists them. Other stored D (3.25, 3.175, 3.125, 3.1125, 3.0875, 3.06875, 3.0625, 3.0475, 3.044375, 3.04375) are a secondary set,
+reported separately and not verdict-setting. The tilted-chart states below D* = 3.04312 are a third stage with its own section at the end,
+written before that stage runs.
+
+The same-D node-set check: D 3.1 M 320 has three stored files of equal Delta (`x0.000313-0.95`, `x0.000313-0.95_p1`, `x0.000313-0.975_rn`);
+the measurements are repeated on the other two and their spread is the node-set (re-noding) error of the pipeline, reported.
+
+## The pipeline (one code path for real and planted states)
+
+1. **Sampling.** March the x-equations (hp/src/model.rs header; I1193's `march.py`, DOP853, rtol 1e-12, atol 1e-14) from each stored node in
+   [0.0025, 0.3] to the next node, with t_eval on `X_GRID = geomspace(0.0025, 0.3, 1800)`. A grid point is marched from the node at or
+   below it. Output: p, m, a on `X_GRID` x half grid.
+2. **Evaluator.** f(x, theta) at any x in the grid range and any theta: exact Fourier sum over theta (the half grid's full-period extension:
+   odd for p, m with the sign flip over pi), cubic spline in ln x. |p|, |m|, e = p^2 + m^2 are formed after interpolating p and m.
+3. **Fields** (four): |p|, |m|, a - 1, e. c is excluded (bounded in [0.01, 0.7], its valley of c - x closes at D* = 3.04312, not at D = 3, so
+   it has no height law in D - 3). q_S is excluded (its maximum sits at x about 0.006, apart from the others' ridge at D 3.1).
+4. **Peak.** Global maximum of f over x in X_GRID range and theta in [0, pi/2] (the fold of the mirror images theta -> pi - theta; every
+   field is even about theta = 0 and pi/2), coarse on the grid with 4M theta points, refined by Nelder-Mead on (ln x, theta), xatol 1e-9.
+   Height h = f at the refined peak; (x_pk, theta_pk).
+5. **Widths, two definitions.** Along x = x_pk (theta) and along theta = theta_pk (x), the contiguous interval around the peak where
+   f >= h/2 (linear interpolation of the crossings on a dense grid, 16 M theta points, 20000 ln x points).
+   - FWHM: w_theta, w_x. Primary.
+   - second moment: sigma of g = (f - h/2)_+ over the same interval. Secondary.
+   An interval touching the end of its range (the x grid, or all of the period) is flagged `open` and the state's widths are not used.
+6. **Rescaled profile.** R(xi, eta) = f(x_pk + w_x xi, theta_pk + w_theta eta) / h, window xi in [-min(1, 0.98 (x_pk - 0.0025)/w_x), 1],
+   eta in [-min(1, 0.49 pi / w_theta), +same]. Variant S (subtracted): (f - b)/(h - b), b the minimum of f over theta at x = x_pk. The primary
+   verdict uses R (unsubtracted); S is reported beside it.
+7. **Pair metric.** For successive D (descending, five pairs) on the common window of the two states, 41 x 41 points:
+   Delta_k = max |R_k - R_(k+1)| (sup, in units of h), and the RMS. r_k = Delta_k / ln(eps_k / eps_(k+1)) (the change of shape per e-fold of eps).
+   A pair is valid only if the common window contains [-0.5, 0.5] x [-0.5, 0.5].
+8. **Laws.** log y = a + s log eps for y in h, x_pk, theta_pk, w_x, w_theta, sigma_x, sigma_theta by least squares over the six D of chain H.
+   Error bars, named: (i) "end spread" = the range of s over the fits that drop the first or the last D (a spread over fit choices);
+   (ii) "M spread" = |s(H) - s(L)| (a resolution difference); (iii) the OLS standard error is printed and not used as an error bar (the six
+   points are not independent noise). A law is called a power law only when the local slopes dlog y / dlog eps between successive D vary by
+   at most 0.1 over the last four pairs; otherwise "not a pure power law at these eps", with the local slopes listed.
+
+## Outcome rule for a field (T = 0.01)
+
+Using the last three valid pairs of chain H (r_a, r_b, r_c with eps descending) and q = the slope of log r against log eps_mid over all five pairs:
+
+- **COLLAPSE to T**: r_a, r_b, r_c all < T.
+- **DRIFT (no collapse)**: r_a, r_b, r_c all >= T and q <= 0.2 (r does not fall faster than eps^0.2 as eps falls).
+- **CONVERGING, NOT YET**: otherwise (some r >= T and q > 0.2): reported as a slow algebraic approach, exponent q; this is numerical evidence
+  and not a collapse claim.
+- **UNRESOLVED**: fewer than two of the last three pairs are valid, or the resolution rule below fails.
+
+Resolution rule. Chain L is run through the same code. The chain H outcome is accepted only if (a) chain L gives the same outcome class and
+(b) each r_k agrees between H and L within max(T/2, 30%). Otherwise the field is UNRESOLVED, and the disagreement is quoted.
+
+The overall statement, "the solution collapses": all of |p|, |m|, a - 1 are COLLAPSE (e is derived from p and m and is reported only).
+"No collapse": any of the three DRIFT. Anything else is stated per field with its numbers.
+
+## Checks that must be able to fail (all through the same code path)
+
+C1. **March reproduces the stored next node**, every segment used, every state: relative error <= 1e-8. Control `--mutate=flip` (omega -> -omega)
+    must exceed 1e-3 or go non-finite. A state failing C1 in a segment is not used there; its D is dropped from the verdict set and reported.
+C2. **Evaluator**: re-marching to exactly (x_pk) with t_eval gives h within 1e-8 relative of the evaluator's h.
+C3. **Planted collapse PC.** p, m, a built on each state's own grids and M (the six D, M of chain H), with
+    u = (x - x_c)/s_x, theta_r(x) = theta_c + sh u s_th, amplitude A(u) = exp(-u^2/2) for u > 0 and exp(-u^2/8) for u < 0 (slow rise, steep fall),
+    angular profile exp(k (cos 2 phi - 1)) with sigma_phi = s_th (k = 1/(4 s_th^2)), antiperiodic version cos(phi) exp(...) for p and m with the
+    mirror pulse at -theta_r so that p, m are odd. Scalings: x_c = 0.0254 (e/0.1)^0.43, s_x = 0.012 (e/0.1)^0.43, s_th = 0.40 (e/0.1)^0.70,
+    sh = 0.7, heights h_p = 2.1 (e/0.1)^-0.40, h_m = 1.7 (e/0.1)^-0.40, a - 1 = 4.3 (e/0.1)^-0.70 A P; theta_c: p 1.03, m -0.39 (that is 2.75),
+    a 0.18. No background (p, m, a - 1 vanish away from the pulse). Must show: every field COLLAPSE with all five r_k <= 1e-3 (the pipeline's
+    own floor); the fitted exponents of h (p, m, a - 1), x_pk and w_x, w_theta within 0.01 of the planted ones (for e: the planted
+    exponents are 2 x 0.40 for h and the same for the widths); chain L (same planted family on the lower M) gives the same.
+C4. **Planted drift PD.** PC with an additive drift in a - 1 only: + d ln(0.1/e) G(u, v) added to the bracket that h_a multiplies
+    (u as above, v = (theta - theta_r(x))/s_th), G = sqrt(e) u exp(-u^2/2) exp(-v^2/2) (max 1, G = 0 at the peak),
+    d in {0.1, 0.03, 0.01, 0.003, 0.001}. Must show: the field a - 1 reads DRIFT at d >= 0.03 (not at d = 0.001, COLLAPSE
+    there); |p|, |m|, e still COLLAPSE (the drift is only in a); the realized r_k of a - 1 within a factor 2 of d at d >= 0.03. The
+    detection limit is quoted as the smallest d flagged and what r it gives.
+C5. **Planted algebraic convergence PA.** PC plus a constant background 0.8 added to a - 1 (so the relative background falls as e^0.7).
+    Must read CONVERGING for a - 1 with q = 0.7 +- 0.2 in the unsubtracted R, and variant S must give r_k at most one third of R's at every pair.
+C6. **Mutation of the rescale.** `--mutate=swapw` (w_x and w_theta exchanged in the window) applied to PC: PC must then not read COLLAPSE
+    (the control fires). `--mutate=nowidth` (a window of fixed half widths 0.01 in x and 0.5 in theta around the peak, no division by the widths,
+    still by h) on PC: must not read COLLAPSE.
+C7. **Resolution on real data.** The same-D profile difference between chain H and chain L at each D, reported; the rule above uses it. The
+    node-set spread at D 3.1 (three files) is reported and must be <= T/3 in sup R for a field to be resolved at that D.
+
+A control that fires unexpectedly on real data stops the work until the cause is known. No threshold is loosened to make a control pass;
+a change to anything above is written under "Amendments" with a clock reading, before the run it affects.
+
+## Report format
+
+Per field and per width definition: table of h, x_pk, theta_pk, w_x, w_theta (and the sigmas) against D, the laws with the named error bars,
+the five pairs' Delta and r (R and S), the outcome per the rule above, and the sentence the issue asks for: "collapse to T at eps ..., with
+scalings ..." or "no collapse", with numbers. What is not a collapse claim is labeled as numerical evidence.
+
+## Stage 3 (tilted chart, D below D* = 3.04312): to be written before it runs
+
+Left open here. The reading tool for the band [0.01, 0.02] is the I1153 tilt (`hp/i1153/pilot.py` `tilt_chart`, `Warp`/`Band` in
+`solver/lowd_sonic/band.py`); its criteria are added under this heading after the primary verdict, before that run.
+
+## Amendments
+
+(none yet)
