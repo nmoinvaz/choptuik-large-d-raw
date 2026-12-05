@@ -1,0 +1,97 @@
+{
+  "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1228",
+  "repository_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d",
+  "labels_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1228/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1228/comments",
+  "events_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1228/events",
+  "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1228",
+  "id": 6817301184,
+  "node_id": "I_kwDOVPE7OM8AAAABllfCwA",
+  "number": 1228,
+  "title": "Formula: which direct solves in D 67.8-216 cut the formula's gap error",
+  "user": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 13024430923,
+      "node_id": "LA_kwDOVPE7OM8AAAADCFELSw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/area:%20digits%20and%20error%20bars",
+      "name": "area: digits and error bars",
+      "color": "ededed",
+      "default": false,
+      "description": "Area of the work",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-05T20:42:53Z",
+  "updated_at": "2026-12-05T20:42:53Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "OWNER",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "**Goal.** Choose the next direct solves for the gap D 67.8–216: which D would most reduce the cut formula's error there. Desk task.\n\n**Background.** #1206 Amendment 7 (raw `I1206-mac/`, its README and `scripts/`) fitted Δ(D) on every row: n_s −18.2, K 48. Its error in the gap is set by distance to data: at D 187.5 its prediction missed the direct solve by 4.7e-20 (1.0 err_sum), at D 150 by 1.25e-18 (37 err_sum), beyond the K 56 − K 48 spread written with it (#1206 comments 7444272525 and 7444736750). Full direct solves now exist at D 206, 196, 187.5, 150 (raw `I1177-win2/below216_records/` at 41085c67a); D 179.5 and D 180 follow. win2's chain start makes a direct solve at any D that has a stored continuation state (raw `T138-win2/`, `I1220-win2/`), about 54 min each.\n\n**Steps.**\n1. Reproduce Amendment 7's final K 48 fit on the sprite with `I1206-mac/scripts/final_a7.py` (main as HP_DIR, python-flint) and check its Δ∞ and max |r|/σ against `I1206-mac/final/final_K48.out`.\n2. Add the new direct rows (206, 196, 187.5, 150, with err_sum as σ) as fit rows and refit at K 48 and K 56. Report Δ∞, max |r|/σ, and the K 56 − K 48 spread on a grid D = 70, 80, …, 240.\n3. Leave-one-out over the new rows: each one's miss in err_sum units.\n4. List the D of every stored continuation state that a chain start can use (from the raw folders' READMEs), and for each candidate D estimate how much adding a direct solve there would shrink the largest gap spread, by refitting with a synthetic row at the formula's own value and σ 5e-20 (state that this is a design estimate, not a measurement).\n5. Recommend the next 3–5 D, in order.\n\n**Report** `REPORT.md`. python-flint fits of about a minute each; at most 2 processes, `nice -n 10`.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1228/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1228/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

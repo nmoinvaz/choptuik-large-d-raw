@@ -1,0 +1,15 @@
+## Appendix B: changes to the written rules, and checks added after the first results (all made after seeing a result)
+
+| # | what | why | where |
+|---|---|---|---|
+| 1 | E0(b): the coefficient part was dropped from the rank-1 against rebuild check; only values and Delta_inf are compared | at cond 1e51 to 1e55 a 256-bit solve fixes the coefficients only to 1e-24 (K 48) and 6e-19 (K 56) (rebuild at 256 against 1024 bits); the values are good to 1e-36. As written the rule FAILED on coefficients (4.4e-25 and 2.0e-19) | `step2/diag2b.out`, results E0 |
+| 2 | Step 4: greedy on J replaced by an exhaustive search over sets with the Woodbury update, scored by the worse of three synthetic values (P, Q, M) and, later, of two fit pairs | the greedy stalls on a plateau of two equal peaks and the exchange search lands in local optima | `step4/step4b_*`, `step4c_*`, `step4d_*` |
+| 3 | The sensitivity list of five unstored D (68 to 72) in run 1 | to see whether the optimum lies below the lowest stored state; the recommendation uses stored D only | `step4/step4_{A,B}.out` |
+| 4 | Candidate set `chain100` (D ≥ 100) and the pair K 56 / K 64 | the tested range of chain starts is D ≥ 100; K 64 shows how far the spread is from an order-to-order change | `step4d64_*`, `step4j*`, `k64.out` |
+| 5 | Rules written in the script's docstring before the run, not in this file first: C4w (Woodbury against the full solve at most 1e-6 relative, sign-flip control changes it by more than 1e-3; `step4c.py`), the radius audit (at most 1e-30; `audit_radius.py`), the K 64 precision rule (512 against 1024 bits at most 1e-30; `k64.py`) | added in the course of the work | the scripts |
+| 6 | `fitlib.py` got a guard after the runs of steps 2 to 4: a ball solution of radius above 1e-30 is solved again with `algorithm="precond"` | `arb_mat.solve` at 512 bits returned a K 48 fit with radius 1.15e9 and no exception (`step2/diag_solve512.out`: the default picks `lu` at 512 bits and `precond` at 256). `fitlib_v1.py` is the version of steps 2 to 4 (256 bits, where the guard never fires: radius at most 1.7e-43 / 6.5e-40, `step2/audit_radius.out`) | `scripts/fitlib.py` |
+| 7 | `step4.py` got the environment options `CANDS` and `OBJ` after run 1 (`step4_v1_all.py` is the first version) | the stored-only and chain-only runs | scripts |
+| 8 | K 64 run repeated with K 48 and K 56 at 256 bits | the first run had them at 512 bits, where the K 48 solve is wrong (item 6); the K 64 numbers of the first run are the same as of the second (512 and 1024 bits) | `step2/k64.out` |
+
+Process: at most 2 python processes at a time, all under `nice -n 10`, each run under 20 minutes (the longest: the 4-set exhaustive searches, 146 s each, and the K 64 run, a few minutes). Two runs were killed on purpose: the step 4b exchange searches (superseded) and step 4c's 5-set exhaustive search for P (5.0e8 sets).
+Python was always run with `-I`; the raw clone was read only through files named in this report, no code from it was run except `final_a7.py` and `scan_lib.py` (read first; copies `cmp`-identical).

@@ -1,0 +1,28 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+The report is written to `~/out1228/REPORT.md`. `~/w1228` is unchanged, and nothing was committed, pushed or posted. The recommendation in it is a design estimate, not a measurement.
+
+**Recommendation, in order:** D 74, 78, 92, 120, then 125 (D 72.8 as the fifth if T81's state can start a solve). They are stored `anm_pin3` states of `T138-win2/chain`. The four-set takes the worse of two fit-pair spreads, K 56 − K 48 and K 64 − K 56, and of three synthetic values. By that measure it cuts the largest spread in D 67.8–216 about 77-fold (9.2e-17 to 1.2e-18), and the fifth row takes it to 6.6e-19.
+
+- **Step 1:** Amendment 7's K 48 fit reproduces bit for bit: Δ∞ 1.643893745125357513722869, max |r|/σ 0.8314, all 49 coefficients. Both controls fire.
+- **Step 2, new rows in the fit:** K 56 takes the four rows at no cost. K 48 pays +15.2 in χ² and shifts old high-D rows by up to 1.3σ. K 56 − K 48 falls from about 1.2e-16 at D 70–80 to at most 4.2e-18 from D 90 up (grid table in the report).
+- **Step 3, leave-one-out:** At D 206, 196, 187.5 and 150, K 48 misses by 0.13, 0.41, 1.01 and 37.3 err_sum; K 56 misses by 0.01, 0.04, 0.10 and 6.2. The truth lies beyond K 56 at all four D, so the K 56–K 48 interval never contained it, though only by 10–20% of its width. The issue's 4.7e-20 and 1.25e-18 reproduce to 0.1%.
+- **Step 4, where the spread sits:** The largest spread is at the left end, D 67.8–90.
+  - **Single rows:** A single new row lowers it only for D ≤ 92, best at the lowest stored state. Rows at D 93–150 raise it.
+  - **Sets of rows:** The sets act as units, because removing any one of the four costs a factor 3–26.
+  - **D 179.5 and 180:** They do not lower it.
+- **If only D ≥ 100 is allowed:** The best sets are 10–30 times worse than the D 74 and 78 sets.
+
+**Caveats**
+- The real error below D 140 is probably larger than the K 56 − K 48 spread says. K 64 − K 56 is 1.5–44 times larger there.
+- Chain starts below D 100 are untested. Run the cheap jump-and-ks-gate test at D 74, 78 and 92 first.
+- T81's D 72.8 and 73.0 states are pin 7 and pin 5 layouts, not the chain's pin 3, so they may not start a solve.
+
+**Discrepancies and defects**
+- The rank-1 check I wrote failed as written on the coefficients. They are only good to about 1e-24 (K 48) and 6e-19 (K 56) at 256 bits, while the fitted values are good to 1e-36. I amended the rule to values only, after seeing the result.
+- `arb_mat.solve` at 512 bits silently returns a wrong K 48 fit, because `formula_cut_refit.System.solve` never checks the solution radius. The 256- and 1024-bit runs that A7 used are right, and I audited every 256-bit solve I used.
+- `I1220-win2/criteria.md` lists the chain states as D 100–173.5; the raw folder holds 101 files from D 74.0 to 173.5.
+- The "−2.49e-19 = −7.4 err_sum" in #1206 and `I1220-win2/results.md` should be −2.08e-19 = −6.2 err_sum; it used the rounded 1.0e-18 spread.
+- The #1206 comment on D 187.5 says the miss lies "within the spread"; it is 11% outside.
+
+The report has verdicts first, then results as tables, pass rules as written before each check, amendments, and a table mapping every number to its file and command.
+exit 0
