@@ -1,0 +1,86 @@
+{
+ "Delta_inf": "1.643893745125357513722869",
+ "E": 5.923160593653703e-24,
+ "digits": 23.443320235257605,
+ "basis": [
+  "pi",
+  "pi^2",
+  "ln2",
+  "ln3",
+  "zeta3",
+  "euler",
+  "Gamma(1/4)",
+  "sqrt2",
+  "sqrt3",
+  "catalan"
+ ],
+ "targets": {
+  "Delta_inf": [],
+  "omega_inf": [],
+  "Delta_inf^2": [],
+  "exp(Delta_inf)": [],
+  "ln(Delta_inf)": []
+ },
+ "controls": {
+  "planted": [
+   {
+    "plant": "(3 pi - 2 ln2 + 1)/5",
+    "found": {
+     "rel": [
+      -5,
+      1,
+      3,
+      -2
+     ],
+     "names": [
+      "T",
+      "1",
+      "pi",
+      "ln2"
+     ],
+     "H": 36291,
+     "residual": "2.59e-23"
+    }
+   },
+   {
+    "plant": "(7 zeta3 - 4)/3",
+    "found": {
+     "rel": [
+      3,
+      4,
+      -7
+     ],
+     "names": [
+      "T",
+      "1",
+      "zeta3"
+     ],
+     "H": 3261445,
+     "residual": "4.87e-24"
+    }
+   },
+   {
+    "plant": "(2 sqrt2 + sqrt3 - euler)/2",
+    "found": {
+     "rel": [
+      -2,
+      0,
+      2,
+      1,
+      -1
+     ],
+     "names": [
+      "T",
+      "1",
+      "sqrt2",
+      "sqrt3",
+      "euler"
+     ],
+     "H": 2441,
+     "residual": "8.3e-24"
+    }
+   }
+  ],
+  "random_hits": 0
+ }
+}
