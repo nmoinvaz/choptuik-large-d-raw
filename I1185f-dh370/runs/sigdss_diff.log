@@ -1,0 +1,25 @@
+float64_audit: np.linalg.lstsq (5, 1)           cond  1.00e+00  err  1.43e-16  err_result  1.43e-16  at sigdss_diff.py:34
+float64_audit: @           (5, 1, 1)        cond  1.00e+00  err  0.00e+00  err_result  0.00e+00  at sigdss_diff.py:35
+float64_audit: np.mean     (5,)             cond  1.00e+00  err  8.65e-17  err_result  8.65e-17  at sigdss_diff.py:35
+float64_audit: np.sqrt     ()               cond  5.00e-01  err  7.64e-17  err_result  7.64e-17  at sigdss_diff.py:35
+float64_audit: np.linalg.lstsq (5, 2)           cond  1.80e+01  err  1.85e-15  err_result  2.92e-15  at sigdss_diff.py:34
+float64_audit: @           (5, 2, 1)        cond  1.54e+00  err  5.83e-17  err_result  8.96e-17  at sigdss_diff.py:35
+float64_audit: np.mean     (5,)             cond  1.00e+00  err  6.11e-17  err_result  6.11e-17  at sigdss_diff.py:35
+float64_audit: np.sqrt     ()               cond  5.00e-01  err  4.39e-17  err_result  4.39e-17  at sigdss_diff.py:35
+float64_audit: np.linalg.lstsq (5, 3)           cond  4.12e+02  err  1.17e-14  err_result  2.05e-14  at sigdss_diff.py:34
+float64_audit: @           (5, 3, 1)        cond  4.16e+00  err  1.38e-17  err_result  3.68e-17  at sigdss_diff.py:35
+float64_audit: np.mean     (5,)             cond  1.00e+00  err  2.12e-17  err_result  2.12e-17  at sigdss_diff.py:35
+float64_audit: np.sqrt     ()               cond  5.00e-01  err  3.57e-17  err_result  3.57e-17  at sigdss_diff.py:35
+float64_audit: np.mean     (4,)             cond  1.00e+00  err  1.18e-16  err_result  1.18e-16  at sigdss_diff.py:35
+float64_audit: np.sqrt     ()               cond  5.00e-01  err  9.20e-17  err_result  9.20e-17  at sigdss_diff.py:35
+float64_audit: np.mean     (3,)             cond  1.00e+00  err  1.35e-16  err_result  1.35e-16  at sigdss_diff.py:35
+float64_audit: @           (3, 2, 1)        cond  1.06e+00  err  7.87e-17  err_result  8.34e-17  at sigdss_diff.py:35
+float64_audit: 48 calls audited at 7 sites, 0 tolerance sites, 50 calls not audited
+float64_audit:   worst np.linalg.lstsq        err  1.17e-14 err_result  2.05e-14 cond  1.15e+03 (8 of 16 calls audited) at sigdss_diff.py:34
+float64_audit:   worst np.mean                err  1.35e-16 err_result  1.35e-16 cond  1.00e+00 (16 of 16 calls audited) at sigdss_diff.py:35
+float64_audit:   worst np.sqrt                err  9.20e-17 err_result  9.20e-17 cond  5.00e-01 (16 of 16 calls audited) at sigdss_diff.py:35
+float64_audit:   worst @                      err  7.87e-17 err_result  8.96e-17 cond  4.16e+00 (8 of 16 calls audited) at sigdss_diff.py:35
+float64_audit:   worst ndarray.sum            err  0.00e+00 err_result  0.00e+00 cond  0.00e+00 (0 of 18 calls audited) at sigdss_diff.py:31
+float64_audit:   worst ndarray.sum            err  0.00e+00 err_result  0.00e+00 cond  0.00e+00 (0 of 16 calls audited) at sigdss_diff.py:36
+float64_audit:   worst ndarray.sum            err  0.00e+00 err_result  0.00e+00 cond  0.00e+00 (0 of 16 calls audited) at sigdss_diff.py:37
+float64_audit:   not audited: ndarray.sum (integer or boolean array (exact)) x 50

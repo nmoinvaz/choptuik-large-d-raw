@@ -1,0 +1,131 @@
+{
+ "bar": {
+  "ok": 10.0,
+  "watch": 1.0
+ },
+ "dps": 50,
+ "sites": [
+  {
+   "func": "math.exp",
+   "where": "gamma_dd.py:144",
+   "calls": 5,
+   "audited": 5,
+   "max_err": 6.172628494761449e-17,
+   "max_err_result": 6.172628494761449e-17,
+   "max_cond": 22.856585755449032,
+   "shapes": [],
+   "tol": null,
+   "err_last": 1.563560432815515e-17,
+   "cond_last": 19.034740348146556,
+   "by_via": {
+    "main>find_lam": {
+     "audited": 5,
+     "max_err": 6.172628494761449e-17,
+     "max_err_result": 6.172628494761449e-17,
+     "max_cond": 22.856585755449032
+    }
+   },
+   "rows": [
+    {
+     "func": "math.exp",
+     "where": "gamma_dd.py:144",
+     "via": "main>find_lam",
+     "shape": [],
+     "cond": 5.5536765782533735,
+     "err": 2.571063189309232e-17,
+     "err_result": 2.571063189309232e-17
+    },
+    {
+     "func": "math.exp",
+     "where": "gamma_dd.py:144",
+     "via": "main>find_lam",
+     "shape": [],
+     "cond": 5.5536765782533735,
+     "err": 1.7286869081614047e-17,
+     "err_result": 1.7286869081614047e-17
+    },
+    {
+     "func": "math.exp",
+     "where": "gamma_dd.py:144",
+     "via": "main>find_lam",
+     "shape": [],
+     "cond": 8.950211435177948,
+     "err": 6.172628494761449e-17,
+     "err_result": 6.172628494761449e-17
+    },
+    {
+     "func": "math.exp",
+     "where": "gamma_dd.py:144",
+     "via": "main>find_lam",
+     "shape": [],
+     "cond": 22.856585755449032,
+     "err": 1.0329465906623303e-18,
+     "err_result": 1.0329465906623303e-18
+    },
+    {
+     "func": "math.exp",
+     "where": "gamma_dd.py:144",
+     "via": "main>find_lam",
+     "shape": [],
+     "cond": 19.034740348146556,
+     "err": 1.563560432815515e-17,
+     "err_result": 1.563560432815515e-17
+    }
+   ],
+   "err_median": 1.7286869081614047e-17,
+   "err_p90": 6.172628494761449e-17
+  },
+  {
+   "func": "scipy.optimize.brentq",
+   "where": "gamma_dd.py:145",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 0.0,
+   "max_err_result": 0.0,
+   "max_cond": 0.0,
+   "shapes": [],
+   "tol": {
+    "func": "scipy.optimize.brentq",
+    "where": "gamma_dd.py:145",
+    "via": "main>find_lam",
+    "tolerances": {
+     "xtol": 1e-14,
+     "rtol": 1e-15
+    },
+    "defaults": {
+     "xtol": 2e-12,
+     "rtol": 8.881784197001252e-16
+    },
+    "tol_rel": 1e-15,
+    "tol_abs": 1e-14,
+    "explicit": true
+   },
+   "by_via": {
+    "main>find_lam": {
+     "tol_rel": 1e-15,
+     "tol_abs": 1e-14,
+     "explicit": true
+    }
+   },
+   "rows": [
+    {
+     "func": "scipy.optimize.brentq",
+     "where": "gamma_dd.py:145",
+     "via": "main>find_lam",
+     "tolerances": {
+      "xtol": 1e-14,
+      "rtol": 1e-15
+     },
+     "defaults": {
+      "xtol": 2e-12,
+      "rtol": 8.881784197001252e-16
+     },
+     "tol_rel": 1e-15,
+     "tol_abs": 1e-14,
+     "explicit": true
+    }
+   ]
+  }
+ ],
+ "skipped": []
+}
