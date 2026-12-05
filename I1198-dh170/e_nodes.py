@@ -7,6 +7,7 @@ e is an exact difference of converged polishes (B0): Delta(stored row) - Delta(n
 when its four records (kf 13, 17, 21, none) pass B0; a missing record stops. --mutate=p3 moves e at the middle node by 5e-16, which P3
 must refuse (exit 1). Prints the --plant_e node spec of hp/review/rv2_planted.py.
 """
+import csv
 import os
 import sys
 
@@ -29,8 +30,18 @@ for tag, (name, c_pred, lo, hi) in NODES.items():
     try:
         r13, r17, r21, rn = (F.record(RAW, f"k{k}_{tag}") for k in (13, 17, 21, "n"))
     except SystemExit as ex:
-        print(f"node {name} ({tag}): {ex}")
-        bad += 1
+        if name != "C":
+            print(f"node {name} ({tag}): {ex}")
+            bad += 1
+            continue
+        # node C has no chain (PLAN.md section 7): c13 of #1176 on the pin family (delta_kf21.csv) less the pilot's kf 13 shift
+        c13 = next(float(q["c13"]) for q in csv.DictReader(open(os.path.join(os.getcwd(), "data", "delta_kf21.csv"))) if q["D"] == "67.742203")
+        sh = float(F.shift(F.record(RAW, "k13_D67")))
+        e = c13 - sh
+        print(f"node C (D67) pilot only: c13 {c13:+.4e} (#1176, pin family)  shift13 {sh:+.2e}  e {e:+.4e}  c13 in band {lo <= c13 <= hi}  P1 {abs(e) <= BAR_E}")
+        bad += abs(e) > BAR_E
+        pts.append((67.74217, e, name))
+        print(f"  step 0 (stored rows against the qd kf 21 row): pilot e - {E_STEP0:.4e} = {e - E_STEP0:+.2e}, bar {BAR_STEP0:.0e}: {abs(e - E_STEP0) <= BAR_STEP0}")
         continue
     dn = F.total(rn["Delta_q"])
     c = [float(F.total(r["Delta_q"]) - dn) for r in (r13, r17, r21)]

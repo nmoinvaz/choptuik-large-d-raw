@@ -1,0 +1,8 @@
+node A D 62.009781: c13 +1.1575e-15 c17 -6.98e-20 c21 +3.71e-24  shift13 +3.55e-19  e +1.1572e-15  P2 c13 in [9.90e-16, 1.34e-15] True  |shift13| <= 3e-16 True  B2 True  P1 True
+node B D 65.011736: c13 +1.1001e-15 c17 -6.89e-20 c21 +4.05e-24  shift13 -1.30e-17  e +1.6131e-15  P2 c13 in [9.40e-16, 1.27e-15] True  |shift13| <= 3e-16 True  B2 True  P1 True
+  independent (kf 15 record, e_B = 1.215e-15 + c15, c15 unmeasured and small): e - 1.215e-15 = +3.98e-16, bar 5e-16: True
+node C (D67) pilot only: c13 +1.0425e-15 (#1176, pin family)  shift13 -1.94e-17  e +1.0619e-15  c13 in band True  P1 True
+  step 0 (stored rows against the qd kf 21 row): pilot e - 1.0378e-15 = +2.41e-17, bar 2e-16: True
+node D60 D 60.306291 (I1192-dh170, freezing_cut_dd.csv): c13 +1.1845e-15  shift13 -3.40e-18  e +1.1879e-15
+P3 line through 4 nodes: slope +2.541e-18 per D; residuals D60 -5.8e-17, A -9.3e-17, B +3.5e-16, C -2.0e-16; max 3.5e-16, bar 3e-16: False
+--plant_e=nodes:60.306291=1.187859e-15,62.009781=1.157161e-15,65.011736=1.613135e-15,67.74217=1.061878e-15

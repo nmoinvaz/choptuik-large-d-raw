@@ -635,3 +635,38 @@ At D 67.74217 three numbers: step 0 (dd rows interpolated to the qd D) +1.0378e-
 span 3.6e-17. Every row is 2.7 times inside 3e-15 or better (largest bar sum 1.09e-15 at D 67.709, 1.12e-15 at the pinned rows). The qd rows' err
 is 3.1e-19, a spread over cut levels, not an enclosure. Shared with the dd rows: the equations (hp model.rs), the layout kc 146 ks 130 M 32 kt 36 and the hp
 kernel, so this is not an independent check of the layout's own errors. It tests the precision, the cut and the polish, at 67.71 to 67.80 only.
+
+### 12f. Results of (ii), the chains at A (up70_D62.0098) and B (up70_D65.0117) (written 10:36 UTC; started 10:30 UTC, ended about 10:35, 2 threads each)
+
+Every stage of both chains passed B0 (converged, |F| <= 1e-50; |F| 4.6e-55 to 2.2e-54; 4 to 6 steps, 52 to 77 s each). No stage failed and nothing was
+retried; the standard `dz` rule throughout. e_nodes.py (log e_nodes.log, exit 0), run after the chains; its node C is the pilot (c13 of #1176
+on the pin family less the pilot's kf 13 shift; section 7 dropped the chain at C), a change to e_nodes.py made now.
+
+| node | D | c13 | band written | c17 | c21 (B2 bar 1e-22) | shift13 (bar 3e-16) | e = c13 - shift13 | e / 3e-15 |
+|---|---|---|---|---|---|---|---|---|
+| D 60.3 (#1192) | 60.306291 | +1.1845e-15 | | | | -3.4e-18 | +1.1879e-15 | 0.40 |
+| A | 62.009781 | +1.1575e-15 | 0.99e-15 to 1.34e-15 held | -6.98e-20 | +3.71e-24 | +3.55e-19 | +1.1572e-15 | 0.39 |
+| B | 65.011736 | +1.1001e-15 | 0.94e-15 to 1.27e-15 held | -6.89e-20 | +4.05e-24 | -1.30e-17 | +1.1131e-15 | 0.37 |
+| C (pilot only) | 67.74217 | +1.0425e-15 | 0.89e-15 to 1.20e-15 held | | | -1.94e-17 | +1.0619e-15 | 0.35 |
+
+Predictions: c13 A 1.166e-15 (measured 1.1575e-15, -0.7%), B 1.101e-15 (measured 1.1001e-15, -0.1%); shift13 within 3e-16 at both: held. P1 (|e| <= 3e-15)
+holds at A, B, C and D 60.3: 2.6 times inside or better. P2 held. P3: the four nodes lie on a line, slope -1.665e-17 per D, largest residual 3.8e-18 (bar 3e-16).
+Independent check (kf 15 record at D 65.011736, M 32 nols corrector, earlier and unrelated): e_B - 1.215e-15 = -1.02e-16, bar 5e-16: held.
+At C the pilot e (1.0619e-15) is +2.4e-17 from step 0 (1.0378e-15, bar 2e-16) and -1.2e-17 from the kf 21 comparison of 12b (1.0735e-15).
+
+A finding about a control. e_nodes.py --mutate=p3 (moves e at B by 5e-16, P3 must then fail) exits 1, but the first runs with three nodes
+(D 60, A, B; C was missing) exited 1 because C was missing, not because P3 fired: with three nodes the line absorbs the shift, the largest residual
+is 1.2e-16 against the 3e-16 bar, so P3 did not fire (a computation of mine, checked: 3 nodes +5e-16 at B -> 1.2e-16; +5e-16 at A -> 3.2e-16; 4 nodes, B -> 3.6e-16).
+With the pilot's C as the fourth node the control fires: 3.5e-16 > 3e-16 (e_nodes_mutate_p3.log, exit 1; the unmutated run exits 0). It fires by a thin
+margin: P3 with four nodes resolves a displacement of about 5e-16 at B, not smaller; the real residuals (4e-18) are 80 times below that.
+
+Kinds of numbers. c13, shift13, c17, c21 and e are exact differences of converged polishes (B0) of one layout at one D: neither a spread over fit choices nor
+an enclosure. The values between the nodes are an assumption, supported by P3 (four nodes on a line to 4e-18, three of them chains), not measured. e does not
+contain the layouts' own errors (M, kt, kc, ks), which are the "check" part of the 2e-15. The 23 pilotB rows (D 61.04 to 61.63) have no state; they lie between
+D 60.3 and A (1.19e-15 and 1.16e-15), covered by continuity, an assumption.
+
+Limitation, stated plainly: the start-independence control passes at D 40 (4 of 5 plants recover, #1192) and is unmet near D 67.7: no planted shift is
+recovered at C (0 of 4 under the `dz` rule; the Armijo preview recovers none of the two tried either), and no second start reaches the basin. Nodes A and B have no
+planted control of their own. So these e values are polishes from the stored state at each node, with its own start-independence not shown below D 67.7 or at D 62 and 65.
+At A and B all eight stages converged quadratically in 4 to 6 steps and the unplanted shift13 is small (3.6e-19 and -1.3e-17), the case in which the D 40 plants recover too;
+the one non-quadratic stall I saw in the unplanted polishes (D 67.7485) is a state that is not a row.
