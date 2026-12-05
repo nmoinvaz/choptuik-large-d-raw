@@ -1,5 +1,5 @@
 """#1177 below D 216: grade one solve against the bars of I1177-win2/step3/plan_below216.md section 5, as written before its run.
-python grade_below216.py RAWFOLDER D GRID_CSV PRED_GUESS_DIST [--mutate=delta|F|guess] [--dir=NAME]
+python grade_below216.py RAWFOLDER D GRID_CSV PRED_GUESS_DIST [--mutate=delta|F|guess] [--dir=NAME] [--dmut=1e-16]
 RAWFOLDER holds D<D>/ with record.jsonl, run.log, kstar/, jump/ (a point of run_point_deg.sh, records made by make_records_win2.sh).
 Prints each bar; exit 0 when B1, B2, B3 and G hold. B1 |direct - C| <= E from GRID_CSV (the fit's value and E at D, plan_below216/grid146.csv);
 also reports the share of E, the difference against E + err_sum, and c19, c21, c23 from kmax_rule.py."""
@@ -19,7 +19,8 @@ P = f"{raw}/{dirname}"
 row = next(r for r in csv.DictReader(open(grid)) if r["D_str"] == D)
 C, E = mpf(row["Delta_pred"]), float(row["E"])
 rec = [json.loads(x) for x in open(f"{P}/record.jsonl") if x.strip()][-1]
-Dl = mpf(rec["Delta"]) + (mpf("1e-16") if mut == "delta" else 0)
+dmut = next((a.split("=")[1] for a in sys.argv[5:] if a.startswith("--dmut=")), "1e-16")      # the Delta control's size (1e-16 for the walk; 1e-14 where E is 2e-15, as at D 150)
+Dl = mpf(rec["Delta"]) + (mpf(dmut) if mut == "delta" else 0)
 F = float(rec.get("F_final") or rec.get("F_solve")) * (1e20 if mut == "F" else 1)
 es, xm = float(rec["err_sum"]), float(rec.get("err_xcheck_M") or 0)
 d = Dl - C
