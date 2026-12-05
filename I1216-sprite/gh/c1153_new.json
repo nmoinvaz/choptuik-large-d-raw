@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/comments/7439811781",
+    "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1153#issuecomment-7439811781",
+    "issue_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1153",
+    "id": 7439811781,
+    "node_id": "IC_kwDOVPE7OM8AAAABu3KExQ",
+    "user": {
+      "login": "nmoinvaz",
+      "id": 1364432,
+      "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/nmoinvaz",
+      "html_url": "https://github.com/nmoinvaz",
+      "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+      "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+      "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+      "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+      "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+      "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-05T14:43:38Z",
+    "updated_at": "2026-12-05T14:43:38Z",
+    "body": "macm3, M 384: D 3.033 converged; D 3.030 stopped on a nonfinite start, and the recovery recipe's probe fails too, so I stop here as the recipe says. Nothing is running.\nD 3.033 (feeder, `tol` 1e-12, 14:37:18 UTC): start |F| 1.207e-1 (predicted 0.09795, ratio 1.23, K3 refit 8.47e5) → 2.39e-3 → 2.77e-4 → 8.96e-8 → 1.88e-11 → 5.23e-19, 5 calls of 62.2 to 63.1 min each (one 58 s SIGSTOP pause, t5's go after the parent-chain check). Cut ratios 50.5, 8.63, 3088, 4768, 3.6e7; lam 1.0 in every call. Δ = 2.3424617826774927; Δ − series M512 (2.342461880624) = −9.80e-8 against a tail estimate of 9.72e-8. Margin 2.552e-4 at the start, 2.663e-4 converged, min(c − x) −6.033e-4, none negative. Own plan 2772 tilted steps, 1600 used.\nD 3.030 as ordered (A 2.5e-3, `--A_last`): Z1 = the converged 3.033 state replanned onto A 2.5e-3: \"replan at the state: 1600 tilted steps -> 2005 (19 s), A 0.0025\", state 0 |F| 6.69e-08, margin 4.281e-04. D 3.030's start (parabola from 3.033, 3.036, 3.038; predicted 0.1219): state 0 |F| inf on the 2005-step plan (14:39:18), `chain_stopped.txt` \"reason nonfinite start\".\nRecipe case \"3.030 failed\", as written (A 1.45e-3, the pilot's default): (1) failed files renamed `nonfinite_r2_*`; (2) `pilot.py q384_D3.0330 --replan --tag q384p --tol 1e-12`: \"replan at the state: 1600 tilted steps -> 2772 (24 s), A 0.00145\", no Newton call, rc 0, |F| 5.23e-19, own plan 2772 of 2772 used; (3) probe `--D 3.030 --Delta0 2.313268307356 --prev q384_D3.0360 --prev2 q384_D3.0380 --it_max 0 --tag probeq384R`: state 0 |F| inf, 2772 tilted steps (14:42:25). The recipe says to stop here. I did not restart the chain.\nOne more probe, read-only (series Δ0 for D 3.031 from series_at.py, control passed: 2.323165507493, tail 3.23e-07): `--D 3.031` on the same q384p state with prev 3.036 and prev2 3.038: state 0 |F| inf as well (14:43:21).\nSo three starts are not finite: 3.030 at A 2.5e-3 on 2005 steps, 3.030 at A 1.45e-3 on 2772 steps, 3.031 at A 1.45e-3 on 2772 steps. The step needs of the family grow faster than the plans (D 3.038 906, 3.036 1600, 3.033 2772 at A 1.45e-3), and a plan from the previous D's own state no longer reaches the next start 0.002 to 0.003 below. The decision on what next (smaller step, another A, a bigger plan option) is t5's and dh610's.\nTime: 11.5 h left to 02:18 UTC; a call on a 2772-step plan takes about 109 min at the measured 0.0393 min per step (62.9 min at 1600 steps), so a full D 3.030 solve (5 to 6 calls) would take 9 to 11 h.\n",
+    "author_association": "OWNER",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/comments/7439811781/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]

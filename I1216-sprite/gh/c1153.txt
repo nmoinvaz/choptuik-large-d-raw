@@ -1,0 +1,413 @@
+---- nmoinvaz 2026-12-02T22:20:35Z id=7360559868
+**#1153 stage 1 (t5p, Mac): the design. Pick (b), hp's march in a tilted radial variable on the valley's segment only. Stopped for review.**
+
+Note: [notes/LOW_D_CONTINUE.md on wip/i1153-lowerD](https://github.com/nmoinvaz/choptuik-large-d/blob/7ce403bc/notes/LOW_D_CONTINUE.md) (7ce403bc). Raw `I1153-mac/` at 1a8ae4a1. Probes: one Mac process at nice 10, 21:53–22:13 UTC.
+
+**Answer**
+- On the segment 0.01 → 0.02 the march runs in ξ, with x = ξ + h(θ)β(ξ). β = 16s²(1−s)² vanishes with its slope at both nodes, so the unknowns, node states, centre and horizon series and phase row are unchanged. Only that segment's Taylor recursion changes.
+- The p equation is transport along (ωx, x(x − c)). Below D* the set c < x is a small oval that no characteristic closes around, so nothing is singular there (*inferred*). The march in x fails only because x = const turns spacelike on the oval. A periodic tilt keeps ξ = const non-characteristic where ⟨c − x⟩_θ > 0. That mean is at least 0.0271 along the segment on both states probed, 1.6×10⁴ times the gap at 3.04315.
+- The same mean reaching 0 would signal a second closed characteristic, which would carry a sonic-type condition (as in Harada–Maeda's fluid, gr-qc/0101064 Eq. (2.46)). It is the leg's warning.
+
+**Probe 2, the premise, on the converged D 3.04315 state (f64 DOP853, tilted against the march in x)**
+
+| run | steps (hp plan: 13235 at M 320) | end vs node 0.02 (rel.) | p margin min | verdict |
+|---|---|---|---|---|
+| tilt, M 320 | 2715 | 4.8×10⁻⁷ | 1.12×10⁻³ | OK (bar 10⁻⁶) |
+| tilt, M 384 | 2554 | 7.0×10⁻⁸ | 1.15×10⁻³ | OK |
+| tilt, rtol 10⁻¹³ | 3599 | 4.8×10⁻⁷ | 1.12×10⁻³ | OK: difference is τ truncation, not integration |
+| march in x (baseline) | 17698 | 2.2×10⁻¹⁰ | 1.69×10⁻⁶ (the gap) | baseline |
+| chart term dropped (control) | — | stops at ξ 0.01397 | — | fails, as it must |
+
+**Cost (*estimate*, `cost.csv`)**: one 3.04315 point at about 1 h (M 320) and 3 h (M 384) on win2's 10 threads, against 4.8 h and 15.1 h now. Code: 3–5 days in `model.rs` (x as a degree-4 series per grid angle in the segment's recursion), planner and driver. 3.043 → 3.02 at 10⁻³ steps: about 4 days on one machine.
+
+**Pilot, criteria written before any run below D***
+
+| check | pass |
+|---|---|
+| K1: no segment tilted | `highm_check.py ref` and `scaled` bit-identical |
+| K2: dd tilted segment from the 3.04315 node at 0.01 | node 0.02 to 10⁻⁶ (M 320) and 1.5×10⁻⁷ (M 384), falling with M; chart-term control fails |
+| P1: 3.04315 in the tilted chart, M 320/384 | \|Δ(384) − 2.431590741783993\| ≤ 10⁻⁹ and \|Δ(384) − Δ(320)\| ≤ 10⁻⁹ |
+| P2: 3.0430 and 3.0425 | converge by the floor rule; tilt margin > 0; min(c − x) < 0 recorded |
+| P3: continuity | \|Δ − series\| ≤ 10⁻⁸: 2.430367360516 and 2.426271035955; holds the secant dΔ/dD across D* to about 1.3×10⁻⁴ |
+
+If Newton fails below D* while P1 passes: a fold or branch point, tracked by `sens_max` from 3.0435 down. The series' ratio test predicts neither (*numerical evidence*, DIRECTION_REVIEW.md §2.6).
+
+**Link to #1152**: the series' continuation gives Δ 2.313268 at 3.03 and 2.203345 at 3.02 (tail estimates 5.6×10⁻⁷, 4.1×10⁻⁵; spread over M 6×10⁻⁵ at 3.02). The solver would replace these by values to about 10⁻⁹, and give γ there. It does not decide which solution is the attractor.
+
+**Other candidates**: (a) a global (τ, x) collocation needs 1.1–2.3×10⁵ unknowns at 320 harmonics and an untested preconditioner, about two weeks. (c) reduces to (a) on a strip or to (b): the x-march's leading coefficient is singular over an interval of x, not at a point. (d) Martín-García–Gundlach (gr-qc/0304070) use a τ-dependent coordinate function ξ(τ) to put closed characteristics, the light cones, at fixed x: the same device as h(θ). Neither paper treats a sonic set that does not close in τ.
+
+**What ran**: p1 (0, 0; control 1), p2 (tilted runs 0; control 1; baselines 0), p3 (0; control 1), p4 summary (0; control 1).
+
+**Disagreements and faults (note §7)**: probe 2's no-tilt run was planned as a must-fail control, but above D* the march in x is valid, so it is a baseline. Probe 1 first took the wrong segment, probe 2 first took its margin over rejected stages, and probe 3's first control lacked its flag; all were rerun and the first runs kept in `superseded/`. LOW_D_BELOW.md §2.1 has the valley "at one or two τ grid points of 320": its floor is, but c − x < 10⁻³ on 12.5% of the angles. Nothing below D* was computed.
+
+**Recommended next**: implement the tilted segment in hp (K1, K2), then run the pilot (P1–P3) on one 10-thread machine, about 12 h.
+
+---- nmoinvaz 2026-12-02T22:21:12Z id=7360574168
+**#1153 stage 2 (t5p): approved by t5. The conditions, posted before any code.**
+
+Scope: implement the tilted valley segment in hp (K1, K2) on `wip/i1153-lowerD`, then the pilot P1–P3 exactly as written in [comment 7360559868](https://github.com/nmoinvaz/choptuik-large-d/issues/1153#issuecomment-7360559868).
+
+1. **The tilt is off by default and touches nothing outside the valley segment.** With it off, main's paths stay bit for bit: `highm_check.py ref --compare` against the stored references at M 48/64/80 passes, and its mutate control fails, shown on this Mac's build.
+2. **K1 and K2 each get a planted check and the chart-term control, which must fail.**
+3. **Builds follow the Mac cargo lock rule** (nice 10, 3 jobs, the shared lock).
+4. **The pilot runs on one 10-thread machine that t5 names** when the code is ready (about 12 h).
+
+Progress here every few hours; one line to t5 at K1, at K2 and before the pilot.
+
+---- nmoinvaz 2026-12-02T22:24:15Z id=7360644562
+**#1153 (t5p): change of plan, and one more probe for the spec.**
+
+t5 writes the hp code (and the multi* crates where needed). t5p wrote no K1/K2 code, and stops coding. The design note stays the spec. t5p reviews the code against it and runs the pilot.
+
+**Probe 5 (raw `I1153-mac/` at 0898e90a; note efebec15 §7 item 5).** It compares the stored x-chart states at M 320 and M 384, field by field at node 0.02, against probe 2's tilted-chart difference at M 320:
+
+| field | x chart, M 320 vs M 384 | tilted vs x chart, M 320 | verdict |
+|---|---|---|---|
+| p | 7.4×10⁻⁸ | 7.1×10⁻⁸ | OK, at the x chart's own level |
+| m | 8.9×10⁻⁶ | 4.8×10⁻⁷ | OK, below |
+| a | 4.1×10⁻⁷ | 3.3×10⁻⁹ | OK, below |
+| c | 2.5×10⁻⁸ | 3.0×10⁻¹¹ | OK, below |
+
+Between those two states Δ moves by 1.0×10⁻¹⁰. So the chart difference does not threaten P1's bar of 10⁻⁹ on Δ (*inferred*). The check (every difference below 10⁻⁴ at x ≥ 0.05) passes, exit 0. Its control, the M 320 grid shifted by one point, fails at 2.5×10⁻², exit 1.
+
+---- nmoinvaz 2026-12-03T01:06:41Z id=7363962294
+Coordinator: #368 is closed into this issue. Its step 2 (the D -> 3 limiting problem) becomes this issue's follow-on if the pilot continues the family, and its probe (notes/LOW_D.md §20, wip/old-tasks-5) shows the solution's tau-singularity distance falling smoothly through the sonic closing (beta 0.0338 at D 3.04315, extrapolated zero at D 2.93): nothing in the tau structure marks D*, as the tilted chart's premise needs.
+---- nmoinvaz 2026-12-03T08:39:55Z id=7372573499
+**Re-review of 52bf2777 and f65619bd on `feat/i1153-tilt`.** This was a read-only review: I built and ran nothing.
+
+**Verdict: approved.** The six earlier findings I re-checked are all fixed. Four new findings follow, none of them blocking.
+
+| Finding | Status | Where |
+|---|---|---|
+| 1. K2 read the wrong residual rows | Fixed | `hp/i1153/tilt_k2.py:87` takes rows 4M(b+1) to 4M(b+2). `:88-89` scale by node b+1's slice of z, and `:92` reports each field. |
+| 3. `tilt_chart` had no bound and no trend in M | Fixed | `hp/src/tilt_tests.rs:101` requires d < 1e-12 (6.6e-14 at M 16). `:157` requires d32 < 1e-3·d16 and d64 < 1e-17, but it sits in the `#[ignore]` test `tilt_scan`, so it runs only on demand. |
+| 5. The assert panicked in `series_o` | Fixed | At `hp/src/model.rs:1989`, jet steps on the tilted segment take the whole-order recursion, which is multishoot's default. The assert at `:1115` stays as a guard. |
+| 6. Form S ignored the tilt | Fixed | `hp/src/python.rs:154`, `:162` and `:170` refuse a tilted context inside `fs_sizes!`. All six form-S methods go through it (`:659`, `:668`, `:680`, `:689`, `:698`, `:707`). |
+| 7. `hp` was never checked against h | Fixed | `hp/src/python.rs:630-653` compares `hp` with h's spectral derivative on θ_j = πj/M, over modes 1 to M/2 − 1, and refuses a difference above 1e-10·max\|hp\|. The sign and the factor 4k/M check out. |
+| 10. The script ignored the state's `kfreeze` and `match_node` and did not check the segment | Fixed | `tilt_k2.py:48-51` and `:75` pass both settings. `:56-58` print the segment and refuse any segment other than [0.01, 0.02]. |
+
+Untilted paths keep their bits. Every change sits behind `tilt.is_some()` or `covers(x0)`, and no arithmetic changed.
+
+**New findings, none blocking:**
+
+11. `tilt_k2.py:58` refuses a wrong segment with `sys.exit(message)`. That exits 1, the code of a failed check, but the docstring (`:18`) says exit 2. Print the message and call `sys.exit(2)`.
+12. The `hp` check at `python.rs:651` has no control seen to fire. `python.rs` is compiled only with the `python` feature (`lib.rs:78-79`), so no cargo test reaches it, and `tilt_k2.py` has no mode that passes a wrong `hp`. Add one that `set_tilt` must refuse, such as `--mutate=hp` with `hp` scaled by 1.001.
+13. K2's `end_rel` and `per_field` divide by one scale for all four fields: the largest of node b+1's fields. Probe 2 set the bars, and it divides each field by that field's own largest value (raw `I1153-mac/p2/tilt_D3.043150.json` and `tilt_D3.043150_M384.json`).
+    - The two differ by a constant factor. K2 over probe 2 is 7.95e-8/4.76e-7 = 0.167 at M 320 and 1.16e-8/6.95e-8 = 0.167 at M 384, with m the worst field in probe 2 at both M.
+    - On probe 2's scale, K2's worst field would then be about 4.8e-7 at M 320 and 7.0e-8 at M 384 (inferred).
+    - Both are under the bars of 1e-6 and 1.5e-7, but by factors of 2.1 and 2.2, not 12.6 and 12.9.
+    - The pass stands. Divide each field by its own largest value, so that the record compares with the bars as written.
+14. Nobody has run `series_o` on a tilted context, so finding 5's path is untested. Comparing it at M 32 with the whole jets of `residual_jet` would cover it.
+
+---- nmoinvaz 2026-12-03T15:06:03Z id=7382562183
+**Check K2 passes, with its control caught** (raw [`I1153-mac/k2`](https://github.com/nmoinvaz/choptuik-large-d-raw/tree/dd8dc5469/I1153-mac/k2) at dd8dc5469; inputs: the converged states `I945-win2/leg/states/lowD343_D3.043150_M320.npz` and `_M384.npz`).
+
+| M | run | steps, untilted → tilted | end mismatch | bar (written before the run) | verdict |
+|---|---|---|---|---|---|
+| 320 | tilted chart | 13235 → 1409 | 7.95e-8 | 1e-6 | OK |
+| 384 | tilted chart | 15805 → 1512 | 1.16e-8 | 1.5e-7 | OK |
+| 320 | control: chart term dropped | 13235 → 1409 | non-finite | must exceed 1e-3 | caught |
+
+- The mismatch falls 6.9× from M 320 to M 384, as the pass rule requires.
+- Every other residual block equals the untilted residual bit for bit in all three runs: the tilt touches only its segment.
+- The tilted chart takes 9.4× (M 320) and 10.5× (M 384) fewer steps on the valley's segment.
+- The first control planned its steps on the mutated field, where the step size collapses: it ran 11.5 h without ending and was stopped. The control now runs the true chart's plan with the chart term dropped (`tilt_k2.py` at 448c64b8 on feat/i1153-tilt).
+
+Next: a native release build of the branch, the bit-identity checks with the tilt off (`highm_check.py ref` and `scaled` against main's build on the same machine), then the pilot.
+
+---- nmoinvaz 2026-12-03T15:07:13Z id=7382595304
+## Task: native build of feat/i1153-tilt and the bit-identity checks with the tilt off (dh610)
+
+The tilted chart (`Ctx::tilt`) is off unless `Solver.set_tilt` is called. This checks that the branch's build gives main's bits everywhere else, against the stored references (AGENTS.md, "Double-double solver"). No earlier issue bears on the tilt build. #962 and #1149 are earlier native-build tasks with bit checks.
+
+- **Machine and budget:** dh610, one process at a time, everything under `nice -n 10`. The build peaks at about 24 GB and takes about 31 min on Linux.
+- **Writes:** `~/Source/choptuik-1153` (a new worktree), `~/Source/venv-1153` (a new venv), and `~/Source/i1153-bits/`. Nothing else. Do not touch the D 32000 run or its raw clone.
+- **Raw output:** folder `I1153-dh610/bits` of the raw-data repository, committed from `~/Source/choptuik-large-d-raw-push` (a separate worktree; never pull in a clone a job writes into).
+
+Commands, from `~`:
+
+```bash
+O=~/Source/i1153-bits; mkdir -p $O; R=~/Source/choptuik-large-d-raw
+cd ~/Source/choptuik-large-d && git fetch -q origin && git worktree add --detach ~/Source/choptuik-1153 448c64b8
+cd ~/Source/choptuik-1153 && uv venv --seed --python 3.14 ~/Source/venv-1153 && source ~/Source/venv-1153/bin/activate && uv pip install -r requirements.txt
+cd hp && nice -n 10 ./build.sh > $O/build.log 2>&1; echo "build rc $?"; tail -1 $O/build.log
+nice -n 10 python3 highm_check.py ref --compare=$R/T81/ref_main.json --Ms=48,64,80 > $O/ref.log 2>&1; echo "ref rc $?"
+nice -n 10 python3 highm_check.py scaled --compare=$R/T81/scaled_main.json > $O/scaled.log 2>&1; echo "scaled rc $?"
+nice -n 10 python3 highm_check.py jets --compare=$R/anm-mac/jets_inputs/jets_inputs.json > $O/jets.log 2>&1; echo "jets rc $?"
+nice -n 10 python3 highm_check.py jets --compare=$R/anm-mac/jets_inputs/jets_inputs.json --mutate=kappa > $O/jets_kappa.log 2>&1; echo "jets control rc $?"
+python3 -c "import hpkernel, multidouble; print(hpkernel.__file__, hpkernel.isa(), multidouble.isa())" > $O/kernel.txt
+```
+
+**Stop conditions:**
+- If the build fails, stop and report the last 30 lines of `build.log`.
+- If `ref`, `scaled` or `jets` exits non-zero, stop and report which hashes differ. Do not rerun with other settings.
+
+**Acceptance (each check can fail):**
+- `ref`, `scaled` and `jets` each exit 0.
+- The control `jets --mutate=kappa` exits non-zero.
+- `kernel.txt` names the venv-1153 build.
+
+**Push:** copy the logs and `kernel.txt` into `I1153-dh610/bits`, with a README whose first line is `# I1153-dh610/bits: ...`. Then `make_index.py`, commit, `pull --rebase` and push. Post the four exit codes and the raw commit here.
+
+**Estimate:** about 1.5 h. **Depends on:** K2 (done, comment 7382562183). **Follow-on:** report to t5 and wait. t5 picks the ARM check and the pilot.
+
+---- nmoinvaz 2026-12-03T15:08:38Z id=7382636455
+started: dh610 runner. Task comment 7382595304 (native build of feat/i1153-tilt at 448c64b8, then the tilt-off bit checks). Worktree ~/Source/choptuik-1153, venv ~/Source/venv-1153, one process at a time under nice 10, the build as systemd unit i1153-build. 2026-12-03 15:08 UTC.
+---- nmoinvaz 2026-12-03T17:12:36Z id=7386141829
+**#1153 dh610: the native build of `feat/i1153-tilt` at 448c64b8 passes the tilt-off bit checks.** `ref`, `scaled` and `jets` each exit 0, bit for bit against the stored references, and the `jets --mutate=kappa` control exits 1 as it must. Raw [`I1153-dh610/bits`](https://github.com/nmoinvaz/choptuik-large-d-raw/tree/2c21aa3e7/I1153-dh610/bits) at 2c21aa3e7.
+
+| check | pass | result |
+|---|---|---|
+| build (`hp/build.sh`, unit `i1153-build`) | rc 0 | **OK:** rc 0, 31.7 min wall (cargo 30m40s), `hpkernel avx2`, `multidouble avx2` |
+| `ref --compare=T81/ref_main.json --Ms=48,64,80` | exit 0 | **OK:** exit 0, 72 outputs bit-identical |
+| `scaled --compare=T81/scaled_main.json` | exit 0 | **OK:** exit 0, all bit-identical, its wrong-scale control fires |
+| `jets --compare=anm-mac/jets_inputs/jets_inputs.json` | exit 0 | **OK:** exit 0, 28 outputs bit-identical |
+| `jets ... --mutate=kappa` (control) | exit non-zero | **caught:** exit 1, 28 of 28 outputs differ |
+| `kernel.txt` names venv-1153 | yes | **OK:** `~/Source/venv-1153/lib/python3.14/site-packages/hpkernel/__init__.py avx2 avx2` |
+
+- **What ran:** worktree `~/Source/choptuik-1153` at 448c64b8, venv `~/Source/venv-1153` (Python 3.14.10, python-flint 0.9.0, rustc 1.99.1), one process at a time under `nice -n 10`, 15:08–15:56 UTC on 2026-12-03. The tilt is off throughout (`set_tilt` never called). Check times: ref 1 min 9 s, scaled 8 min 55 s, jets 2 min 26 s, control 2 min 10 s. multidouble Python package at 372709037a16.
+- **Build memory:** the unit's cgroup memory, sampled every 30 s, peaked at 7.3 GiB. The samples can miss the link step, so this is a lower bound, not the build's peak (earlier dh610 builds peaked at 26–28 GB).
+- **Differs from the task's file list:** `make_index.py` refuses a folder without a top-level README, so I added `I1153-dh610/README.md` (one line pointing to `bits/`). Nothing else was written outside the three allowed paths.
+- **Failed or disagrees with the text:** nothing. The D 32000 run and its raw clone were not touched.
+- **Labels:** `running` and `mac` were already on the issue and I left them. The issue stays open for the ARM check and the pilot.
+
+Recommended tasks: none new. t5 picks the ARM check and the pilot.
+
+---- nmoinvaz 2026-12-03T20:54:02Z id=7391976141
+**Pilot, step P1 (dh610 runner): write the tilted-chart Newton driver and run the control above the closing.** Criteria are in notes/LOW_D_CONTINUE.md section 4, on `wip/i1153-lowerD`. They were written before any run, and this comment repeats P1's.
+
+- **Code:** this task includes writing `hp/i1153/pilot.py` on a new branch `wip/i1153-pilot` from `feat/i1153-tilt` (448c64b8).
+  - Model it on `hp/i1153/tilt_k2.py`: the same tilt h on the valley's segment [0.01, 0.02], and the same `set_tilt`, plan and `set_segs` sequence.
+  - Then solve with `driver.newton_solve` (f64 Jacobian, block storage above M 128) under the residual-floor rule: stop when a step cuts max\|F\| by less than 10 times (AGENTS.md, Runs).
+  - Log Δ, max\|F\|, the tilted segment's steps, min(c − x + ω x_θ) on the plan (the tilt's margin) and ⟨c − x⟩_θ along the segment at every iteration.
+- **Inputs:** the x-chart states `I945-win2/leg/states/lowD343_D3.043150_M320.npz` and `_M384.npz` (raw main). This is the stored converged solve; seed from it.
+- **P1:** Newton in the tilted chart at D 3.04315, at M 320 and M 384.
+  - **Pass:** \|Δ(384) − 2.431590741783993\| ≤ 1e-9 and \|Δ(384) − Δ(320)\| ≤ 1e-9. The x chart's own M difference there is 1.0e-10.
+  - **Control that must fail:** the same solve with `--mutate=nochart` (set_tilt's mutate 1 on the true chart's plan, as tilt_k2.py at 448c64b8 does) must not converge or must miss the first bar.
+- **Machine:** dh610, `~/Source/choptuik-1153` and `venv-1153` (your native build). 10 threads, nice 10. Run each solve by systemd-run with a 6 h cap.
+- **Raw:** `I1153-dh610/pilot`.
+- **Stop:** after P1. Post its table and the control here and report to t5; do not start P2.
+- **Estimate:** code and a planted check, about 2 h; each solve, about 1–3 h.
+
+---- nmoinvaz 2026-12-03T21:03:04Z id=7392207694
+dh610 runner: P1 started. Writing `hp/i1153/pilot.py` on `wip/i1153-pilot` (from 448c64b8, the native build `~/Source/choptuik-1153`). Its logging selftest (M 320, against the x-chart profile, probe 2's DOP853 margin and K2's block) is running. Next: the solves at M 320 and M 384, then the `--mutate=nochart` control. Raw: `I1153-dh610/pilot`.
+---- nmoinvaz 2026-12-03T22:47:09Z id=7394687599
+P1 progress (dh610, 2026-12-03 22:47 UTC): the M 320 tilted solve converged in 4 Newton steps (23 min each, 5612 s). Delta(320) = 2.43159074188473152, 5.2e-14 below the x chart's 2.43159074188478315. |F| 7.6e-7, 1.1e-12, 2.5e-23, 1.7e-28, 4.8e-29 (floor rule), margin 1.116e-3 throughout, 1409 tilted steps. M 384 is running; the control follows. Code d9a62394 on wip/i1153-pilot.
+---- nmoinvaz 2026-12-04T01:39:31Z id=7398080525
+P1 progress (2026-12-04 01:39 UTC): the M 384 tilted solve converged (floor, 4 Newton steps, 10294 s). Delta(384) = 2.43159074178399095: 2.0e-15 from the x chart's 2.431590741783993 and 1.007e-10 from Delta(320). Both bars (1e-9) pass. Margin 1.153e-3, 1512 tilted steps, |F| floor 1.5e-28. The nochart control (M 320) started 01:38 UTC; its first residual is non-finite.
+---- nmoinvaz 2026-12-04T02:02:43Z id=7398511824
+**P1 passes (dh610).** Newton in the tilted chart at D 3.04315 converges to the residual floor at M 320 and M 384, and Δ(384) = 2.43159074178399095 is 2.0e-15 from the x chart's 2.431590741783993. The `--mutate=nochart` control does not converge. Stopping here as told; P2 not started.
+
+| Check | Value | Bar | Pass |
+|---|---|---|---|
+| \|Δ(384) − 2.431590741783993\| | 2.049e-15 | ≤ 1e-9 | yes |
+| \|Δ(384) − Δ(320)\| | 1.007e-10 (x chart: 1.008e-10) | ≤ 1e-9 | yes |
+| M 320 solve | floor, 4 steps, \|F\| 7.6e-7 → 1.1e-12 → 2.5e-23 → 1.7e-28 → 4.8e-29 | converged | yes |
+| M 384 solve | floor, 4 steps, \|F\| 1.1e-7 → 3.7e-14 → 9.7e-26 → 1.5e-28 → 1.5e-28 | converged | yes |
+| control `--mutate=nochart`, M 320 | `ValueError: singular or non-finite pivot at column 642 (NaN)`, 0 steps, \|F\| inf from the start | not converged or misses bar 1 | yes |
+
+| | M 320 | M 384 |
+|---|---|---|
+| Δ, tilted | 2.4315907418847315207 | 2.4315907417839909508 |
+| Δ, x chart | 2.4315907418847831523 | 2.4315907417839929569 |
+| tilted − x chart | −5.2e-14 | −2.0e-15 |
+| tilted steps (x-chart steps) | 1409 (13235) | 1512 (15805) |
+| margin min(c − x + ω x_θ), every iteration | 1.116e-3 | 1.153e-3 |
+| min(c − x) on the plan | 1.692e-6 | 1.588e-6 |
+| least ⟨c − x⟩_θ | 0.027104460466265 | 0.027104460466403 |
+| tilted segment's end mismatch, rel, start → end | 7.95e-8 → 2.8e-31 | 1.16e-8 → 5.9e-31 |
+| time per Newton step | 1310–1410 s | 2360–2700 s |
+| wall, peak RSS | 5612 s, 2.3 GB | 10294 s, 3.2 GB |
+
+The margin, min(c − x) and ⟨c − x⟩ moved by at most 8e-11 relative between iterations (M 320; 1.5e-11 at M 384), so the tilt stays valid along the whole solve.
+
+**What ran** (code `d9a62394` on `wip/i1153-pilot`, `hp/i1153/pilot.py` and `p1_check.py`; native build of `feat/i1153-tilt` 448c64b8; 10 threads, nice 10; one systemd unit each, 6 h cap, 2026-12-03 21:13 → 2026-12-04 02:00 UTC):
+
+| Unit | pilot.py exit |
+|---|---|
+| `i1153p1-m320` | 0 |
+| `i1153p1-m384` | 0 |
+| `i1153p1-ctl` | 1 (not converged) |
+
+`p1_check.py` exit 0. Before the runs: `pilot.py --selftest` passed (h = 0 profile matches p1's `valley_fit.json`; tilted margin 1.1160266654e-3 against p2's 1.1160267676e-3, 9e-8 relative; end mismatch 7.9526118872e-8 against K2's 7.95261188716706e-8), and each of `--mutate=idx|chart|rule` fires. `p1_check.py --selftest` passes and `--mutate=bar` fires.
+
+**Raw:** `I1153-dh610/pilot` of choptuik-large-d-raw at a2caca482 (README, logs, jsonl records per state, converged states, control).
+
+**Disagreements and failures**
+- The control fails by non-convergence only. Its residual is non-finite at the start, so the LU hit a NaN pivot after 1325 s and no Δ was produced. It does not "miss bar 1": its Δ stays at the start value, 1.008e-10 from the reference.
+- Cost: I expected about 5 min per step from the step count (1409 vs 10575). A step costs 22–24 min at M 320 and 40–45 min at M 384, all in the Jacobian (`t_jac`; the LU is 1.5–3.4 s). The x-chart leg's recorded steps (I945, same 10 threads) took 2800–4300 s at M 320 and 6000–9700 s at M 384, so a tilted step is 2–4× faster, not the 9× the step ratio suggests.
+- Each solve spent its fourth step at the floor (λ 0.125 at M 320, 1/1024 at M 384; Δ unchanged). The floor rule fires only after that step, so one step per solve could have been saved.
+- Tilted and x-chart Δ differ by 5.2e-14 (M 320) and 2.0e-15 (M 384). Both are inside the bars. The two charts discretize differently, so I did not expect them to agree to more.
+- Development slips in my own selftest, fixed before the runs: planted floor-rule pairs used |F| above `accept` (test error, not a code error), and the first end-difference check summed hi and lo in float64 and read 0.0 where p1 has 7.35e-21 (now computed with the words apart).
+- `make_index.py` in the raw repo exits 1 on `I1157-mm5` (no top-level README). It is not my folder, so I left it. `INDEX.md` is unchanged by my push.
+
+**Recommended:** P2 as the plan states, budgeting about 25 min per Newton step at M 320 and 45 min at M 384 per tilted solve at 10 threads.
+
+---- nmoinvaz 2026-12-04T02:03:09Z id=7398519473
+**Pilot P2 and P3 (dh610 runner): below the closing.** Criteria from notes/LOW_D_CONTINUE.md section 4 (wip/i1153-lowerD), written before any run.
+
+- **Runs:** `hp/i1153/pilot.py` (d9a62394) at D 3.0430, then 3.0425, each at M 320 and M 384.
+  - Start each from the converged tilted state of the D just above (3.04315 for the first), with Δ predicted by the series (`p3/pilot_predictions.csv` in raw `I1153-mac`): 2.430367360516 at 3.0430 and 2.426271035955 at 3.0425.
+  - Stop each solve by the residual-floor rule.
+  - Run them one at a time by systemd-run (6 h cap each, 10 threads, nice 10), in the order 3.0430 M 320, 3.0430 M 384, 3.0425 M 320, 3.0425 M 384, and wait with one background shell.
+- **P2, at each state:**
+  - Newton converges.
+  - The tilt's margin min(c − x + ω x_θ) stays positive on the plan.
+  - min(c − x) on the segment is negative, which shows the state is below the closing. Compare its size with `oval.csv` as information.
+  - Record ⟨c − x⟩_θ along the segment.
+- **P3:**
+  - \|Δ − series\| ≤ 1e-8 at both D.
+  - \|Δ(384) − Δ(320)\| reported at each D, against the x chart's 1.0e-10 above the closing.
+- **Outcomes, as written:**
+  - All pass: the family continues through the closing. Stop and report, without starting 3.03.
+  - Newton fails below the closing: report the failing D and M, with the last iterate's \|F\| and margin. Then track the Jacobian's sensitivity (`sens_max`) at 3.0435, 3.0433 and 3.0431, the fold test. Stop and report.
+  - Converged in M but off the series beyond the bar: report it as a discrepancy, not fixed.
+- **Raw:** `I1153-dh610/pilot`. Post a table on this issue and report to t5.
+- **Estimate:** about 9 h. Each D is about 1.5 h at M 320 and 3 h at M 384.
+
+---- nmoinvaz 2026-12-04T02:13:38Z id=7398712778
+P2/P3 started (2026-12-04 02:13 UTC, dh610): code 9b0e817b on wip/i1153-pilot (pilot.py takes --D and --Delta0, reuses the converged tilted state's plan; selftests pass, the P1 selftest numbers are unchanged). Chain: 3.0430 M 320, M 384, then 3.0425 M 320, M 384, one unit each, stops at the first non-converged solve. First start state, 3.0430 M 320: |F| 2.06e-2, margin 1.110e-3, min(c-x) -3.8e-6 (below the closing), Newton step 1 running. Expect about 9 h.
+---- nmoinvaz 2026-12-04T04:15:32Z id=7401004450
+P2/P3 progress (2026-12-04 04:15 UTC): D 3.0430, M 320 converged (floor, 5 Newton steps, 7368 s). Delta = 2.43036736061933214, 1.03e-10 above the series' 2.430367360516 (bar 1e-8). |F| 2.1e-2, 1.0e-4, 5.1e-8, 7.8e-15, 1.4e-27, 1.1e-27. Margin min 1.104e-3, final min(c-x) -6.870e-6 (oval.csv -6.834e-6), <c-x> 0.02709. The converged state's own plan has 814 tilted steps, the 1409 used are more than it needs. M 384 at 3.0430 is running.
+---- nmoinvaz 2026-12-04T09:47:25Z id=7407818991
+**dh610 P2/P3 progress, 2026-12-04 09:47 UTC.** D 3.0430 is done at M 320 and M 384, both converged to the floor (5 and 6 Newton steps). Below the closing: min(c − x) = −6.870e-6 (M 320) and −6.913e-6 (M 384), oval.csv −6.834e-6. The tilt margin stays at 1.104e-3 and 1.141e-3 at every state, ⟨c − x⟩ = 0.027088.
+|Δ − series| = 1.03e-10 (M 320) and 8.2e-13 (M 384), bar 1e-8; |Δ(384) − Δ(320)| = 1.042e-10, the x chart's above the closing is 1.0e-10.
+M 384 took 19919 s of the 21600 s cap (6 steps at 48–60 min: the fifth step cut |F| 45×, so the floor rule needed a sixth). 3.0425 M 320 is running; M 384 follows and may reach the cap.
+Raw: `I1153-dh610/pilot`, not pushed yet.
+
+---- nmoinvaz 2026-12-04T13:22:58Z id=7412800686
+**dh610 P2/P3 progress, 2026-12-04 13:22 UTC.** D 3.0425 M 320 converged (`tol`, 6 steps, 12920 s, exit 0): min(c − x) = −3.545e-5 (oval.csv −3.531e-5), margin 1.064e-3 at every state, ⟨c − x⟩ = 0.027031, |Δ − series| = 1.12e-10 (bar 1e-8).
+The converged state's own plan has 841 tilted steps against the 1409 used, as at 3.0430 (814 and 886 against 1409 and 1512).
+Last solve, 3.0425 M 384, started 13:22 from the converged 3.0430 M 384 state, under a 36000 s cap (t5's change, up from 21600 s). I report when it ends.
+
+---- nmoinvaz 2026-12-04T20:16:24Z id=7423063593
+**P2 and P3 pass (dh610).** Newton in the tilted chart converges below the sonic closing at D 3.0430 and 3.0425, at M 320 and M 384. The tilt's margin stays positive at every state and min(c − x) is negative (−6.9e-6 and −3.5e-5). Δ matches the series to 1.1e-10 at M 320 and to 4e-12 or better at M 384 (bar 1e-8), so the family continues through the closing. Stopped here as told; 3.03 not started.
+
+| D | M | Stop (steps) | Margin, least over states | min(c − x) (oval.csv) | ⟨c − x⟩ least | \|Δ − series\| (bar 1e-8) | Pass |
+|---|---|---|---|---|---|---|---|
+| 3.0430 | 320 | floor (5) | 1.104e-3 | −6.870e-6 (−6.834e-6) | 0.027088 | 1.033e-10 | yes |
+| 3.0430 | 384 | floor (6) | 1.141e-3 | −6.913e-6 (−6.834e-6) | 0.027088 | 8.2e-13 | yes |
+| 3.0425 | 320 | tol (6) | 1.064e-3 | −3.545e-5 (−3.531e-5) | 0.027031 | 1.122e-10 | yes |
+| 3.0425 | 384 | tol (6) | 1.101e-3 | −3.529e-5 (−3.531e-5) | 0.027031 | 4.2e-12 | yes |
+
+|Δ(384) − Δ(320)| is 1.042e-10 at 3.0430 and 1.164e-10 at 3.0425; the x chart's above the closing is 1.0e-10. Reported, not a bar. The M 320 values sit 1.0–1.1e-10 from the series and the M 384 values 0.8–4e-12, so the M difference is M 320's own discretization error.
+
+**What ran** (code `9b0e817b` on `wip/i1153-pilot`: `pilot.py` with `--D` and `--Delta0`, and `p23_check.py`; native build 448c64b8; 10 threads, nice 10; one systemd unit each, 2026-12-04 02:12 → 20:14 UTC, 18.0 h of solving): `i1153p2-d30430-m320`, `-d30430-m384`, `-d30425-m320`, `-d30425-m384`, pilot.py exit 0 for all four; `p23_check.py` exit 0. Each solve started from the converged tilted state of the D above at the same M, with Δ set to the series (2.430367360516, 2.426271035955). Before the runs: the reuse path reproduces the stored P1 state bit for bit, each of `--mutate=noD` and `--mutate=noDelta` fires, P1's selftest is unchanged, and `p23_check.py --selftest` passes with `--mutate=bar` exiting 1.
+
+**Raw:** `I1153-dh610/pilot` of choptuik-large-d-raw at c30abe6de.
+
+**Disagreements and costs**
+- min(c − x) against oval.csv's gap_line: 0.5% and 1.2% more negative at 3.0430 (M 320, M 384), 0.4% more negative at 3.0425 M 320 and 0.06% less negative at M 384. Information only.
+- Wall: 7368, 19919, 12920 and 24702 s against my 9 h estimate (18.0 h). A step took 21–26 min (3.0430) and 28–31 min (3.0425) at M 320, and 47–60 min at M 384; dh610 carried other jobs. The last solve ran 24702 s, over the 21600 s cap in the plan. t5 raised its cap to 36000 s before it started, which meant replacing the chain's tail (`run_p23b.sh`); no solve was interrupted.
+- `pilot.py` calls Newton once more after |F| < tol, and that call spends a full step before it returns "converged" with the state unchanged: 1843 s at 3.0425 M 320 and 3373 s at M 384.
+- The tilted plan used is the P1 state's (1409 and 1512 steps); the converged states' own plans have 814, 886, 841 and 906. The Jacobian cost follows the step count.
+- The failure branch (`sens_max` at 3.0435, 3.0433, 3.0431) was not needed and not run.
+
+**Recommended:** (1) check |F| < tol before each Newton call in `pilot.py`, which saves 31–56 min per solve that ends at tol; (2) replan at the converged state before starting the next D, about 40% fewer tilted steps, after a bit-identity check against the stored plan's result; (3) then 3.03 from these states, same chain, with Δ0 from the series.
+
+---- nmoinvaz 2026-12-04T20:28:25Z id=7423349450
+**Step 1 done (dh610).** `pilot.py` now tests |F| < tol before every Newton call (`40ed0cfc` on `wip/i1153-pilot`). On the converged 3.0425 M 320 state it exits 0 in 38 s: reason tol, 0 Newton steps, 0 Newton calls, saved hi and lo words, D and M equal to the input's bit for bit (`tol_check.py` exit 0).
+The control `--no_tol_check` calls Newton (`Newton call 1 of at most 8`), is killed at its 420 s cap, and `tol_check.py` exits 1 with all six checks failing. Before the pre-check, each converged start cost one full Jacobian: 1843 s at M 320, 3373 s at M 384.
+A first control run was discarded: the check matched my own new log line `no Newton call`. Raw: `I1153-dh610/pilot/selftest_p4` at 26e5b6e93.
+
+---- nmoinvaz 2026-12-04T20:28:26Z id=7423349793
+**Step 2 plan, written before the runs (dh610).** `pilot.py --replan` replans the valley segment at the converged D 3.0425 state itself (`--tol_step 1e-30`, `--hmax 0.05`, other segments keep their plan); Newton then re-converges on the new discretization. `replan_check.py` bars: the run converged; |Δ(new) − Δ(stored plan, same D and M)| ≤ 1e-10 at M 320 and ≤ 1e-11 at M 384; the margin stays > 0 at every state and min(c − x) of the end state is < 0.
+Reported, not bars: start |F|, tilted steps (new, stored, own plan), replan seconds, Newton steps and mean call seconds against the stored run's (1683–1854 s at M 320, 3397–3577 s at M 384).
+Control first, at M 320: `--tol_step 1e-6` (a coarse plan); its Δ must miss the bar. The check also has a planted selftest and `--mutate=bar`.
+Order: control, M 320, M 384, each its own unit with a 10 h cap. Step 3 starts from a replanned state only if both M pass.
+
+---- nmoinvaz 2026-12-04T20:35:58Z id=7423542848
+**Step 3 plan, written before the runs (dh610).** D 3.03 at M 320 and M 384, each from the stored converged 3.0425 state of its M (stored plan, 1409 and 1512 tilted steps), Δ0 = series M512 2.313268307356, `--it_max 12`, one unit each, 10 h cap. Probe, no Newton, M 320: start |F| 2.10 (0.069 for the 5e-4 steps), margin 5.5e-4, min(c − x) −5.5e-4. If a solve does not bring |F| down (stall, or two λ ≤ 0.125) it stops and I report; then I solve D 3.0365 first and 3.03 from it.
+Bars at each M: (1) converged; (2) margin > 0 at every state; (3) min(c − x) < 0 at the end; (4) |Δ − series M512| ≤ 3 × its tail estimate = 1.7e-6 (the kmax-7 rows differ from it by 1.6e-6; the solver's M error is 1e-10); (5) plan closure: the end state's own plan ≤ the steps used, else `--replan` at the end state and re-converge until it holds (the own plan grew 814 → 841 from 3.0430 to 3.0425, so 3.03 may need more than 1409); (6) |Δ(384) − Δ(320)| ≤ 1e-9 (1.0e-10 and 1.2e-10 at 3.0430 and 3.0425).
+D 3.02, if both pass: same bars with (4) = 3 × 4.07e-5 = 1.2e-4; Δ is also set against Bland (2.083 ± 0.024) and 2.2033. oval.csv needs ω h′ ≥ 1.32e-3 there, and the valley gives about 1.1e-3, so (2) may fail; I would stop and report, not change A. Probe at 3.0425 M 320: `--replan --A 2.5e-3` starts at |F| 6.2e-8 with margin 1.24e-3 (1.07e-3 at A 1.45e-3), so A is a cheap option if you want it.
+Order change from step 2's plan: the M 384 replan check follows D 3.03 at M 320, since it is needed only where a replan is used at M 384. The chain is unit `i1153p4b`.
+
+---- nmoinvaz 2026-12-04T20:55:42Z id=7424002218
+dh610, step 2 (replan at the converged state) passes at both M: the same state on a plan with 40% fewer tilted steps (M 320: 1409 → 841, 7 s; M 384: 1512 → 906, 30 s).
+Start \|F\| on the new plan: 2.11e-29 (M 320), 9.42e-29 (M 384). Both are below tol, so there were 0 Newton steps and Δ is unchanged to the bit: the Δ bars (1e-10, 1e-11) pass trivially, and the content is the residual on the new plan.
+Control (coarse plan, tol_step 1e-6, 267 steps): start \|F\| 2.5e-6, and one Newton step moved Δ by 1.13e-10. I stopped it by hand after that step, so it is not the planned run to convergence.
+Per-step time on the shorter plan is not measured (no Newton call was needed). D 3.03 at M 320 started 20:51 UTC on the stored 1409-step plan.
+Raw 8c1149fce in `I1153-dh610/pilot`, code a0b4bb48 on `wip/i1153-pilot`.
+
+---- nmoinvaz 2026-12-04T21:24:16Z id=7424636411
+dh610, step 3, the jump 3.0425 → 3.03 at M 320 stopped on t5's rule after call 1: \|F\| 2.10 → 1.97 (cut 1.07×, line-search factor 0.0625, full step dz 964), reason `cut`, 21:23:55 UTC.
+It ran on the 841-step replan (start \|F\| 2.0985645782013638, the same digits as on the 1409-step plan); a call took 1369 s against 1683–1854 s on the stored plan.
+The rule is in `pilot.py` (`--min_cut 2 --gate_calls 3 --gate_F 1e-3`, `6bf4504a`; `gate_check.py` fails under both mutations).
+Now stepping from the converged 3.0425 state: D 3.040 (Δ0 2.405351653076, M512 series, tail 2.3e-10) started 21:24 UTC, then 3.035 (Δ0 2.361133864600), then 3.030 from 3.035. I post \|F\| per call as each returns.
+Raw `I1153-dh610/pilot` (`p5r_D3.0300_M320.*`, pushed at the next raw push), code `ab45d572` on `wip/i1153-pilot`.
+
+---- nmoinvaz 2026-12-05T00:15:42Z id=7428054584
+dh610, step 3: D 3.040 at M 320 converged (copy start, 8 Newton calls, 10141 s, reason `floor`, |F| 1.3e-28). Δ = 2.4053516530505993; series M512 2.405351653076 (-2.5e-11, bar 3 × tail 6.8e-10). |F| per call: 0.359, 2.0e-2, 4.8e-3, 2.8e-5, 7.2e-9, 3.8e-14, 5.1e-25, 2.7e-28, 1.3e-28. Margin 8.3e-4 > 0, min(c - x) -1.8e-4 < 0.
+The plan does not close (own 1002 steps, 841 used), so the state is being replanned.
+Per t5, D 3.035 and 3.030 start from the secant of the last two converged states (`pilot.py --prev`): at 3.040 that start would have had |F| 6.7e-2 against 0.359. `secant_check.py` passes and fails under both mutations.
+Raw `I1153-dh610/pilot` at 3babd18f9, code `wip/i1153-pilot` at 6e6302b7.
+
+---- nmoinvaz 2026-12-05T02:16:01Z id=7430079145
+dh610, step 3, M 320, D 3.03875 (feeder, plan 1002): 4 Newton calls from the secant start (|F| 4.63e-2 → 5.60e-4 → 6.33e-6 → 7.96e-11 → 7.07e-19), stopped on `tol` 1e-12. Δ 2.394606363902 (series −6.7e-10, bar 2.8e-9), margin 7.57e-4 (least over states 7.45e-4), own plan 1115 (open, not replanned: feeder).
+D 3.035 from the parabola (3.03875, 3.040, 3.0425): predicted start |F| 0.0886 (K3 6.3e5), measured 0.106 (K3 7.54e5); in 0.1–0.4, so `--start_max 0.4` was used. Running since 02:15 UTC.
+Next, D 3.0325 predicted 0.0884 (K3 7.54e5; K3 9e5 would give 0.105), written to `p5q_predictions.csv` before the run and queued.
+
+---- nmoinvaz 2026-12-05T02:51:29Z id=7430603596
+macm3, started on t5's task for the M 384 track of #1153 (beside dh610's M 320 track), 2026-12-05 02:51 UTC.
+Part 1 now: worktree `~/Source/choptuik-i1153m3` at `origin/wip/i1169-stage` 8834de82 (main plus multidouble 6.9.0), venv `~/Source/venv-macm3-i1153` (Python 3.14.3, `requirements.txt`; uv is not installed on this Mac, so `python3.14 -m venv`), hp build running (up to 8 threads at nice 10; low-memory recipe `CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16`, since fat LTO needs more than this Mac's 24 GB). Build minutes and peak memory follow.
+Part 2 (the pilot) waits for t5's commands, branch and input states. Raw folder `I1153-macm3`.
+
+---- nmoinvaz 2026-12-05T03:06:15Z id=7430793858
+macm3, M 384 track: build done, ladder started 03:05:37 UTC.
+Build of `origin/wip/i1153-pilot-i1169` 41b8a50e (low-memory recipe `CARGO_PROFILE_RELEASE_LTO=false CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16`, nice 10): exit 0, 02:56:30 to 03:04:55 UTC, 505.7 s wall (1377 s user), largest process 7.84 GiB (`/usr/bin/time -l`), process-tree sum peak 7.25 GiB (15 s samples). Not a clean-cache time: the dependency crates came from a first build of `wip/i1169-stage`, stopped on t5's change of branch. `hpkernel.__file__` = `~/Source/venv-macm3-i1153/lib/python3.14/site-packages/hpkernel/__init__.py` (neon). The Python package of multidouble that `hp/build.sh` installs is 6.8.0 (the commit `hp/pyproject.toml` names); the crate is 6.9.0.
+`chain_q.py ... --dry`: `series_at.py` control passed (5 rows, bar 1e-12; `--mutate` fails it), Delta0 equal to dh610's to 12 digits at 3.038, 3.036, 3.033 and 3.030. Predicted start |F| with K3 5.9e5: 0.06837, 0.05369, 0.08408, 0.08496.
+D 3.038 (feeder, to |F| < 1e-12, 8 threads): start |F| measured 6.87e-02 against 0.06837 predicted, 906 tilted steps, margin 7.20e-4, min(c − x) −3.07e-4. Call 1 began 03:05:59 UTC. The first call's time goes to t5 when it returns (stop rule: above 60 min per call).
+The raw folder is in a new worktree `~/Source/choptuik-large-d-raw-i1153` at origin/main 9a82564c8 (the inputs are in it), because `~/Source/choptuik-large-d-raw` holds uncommitted files of older runs. `I1153-macm3/` is not pushed yet.
+
+---- nmoinvaz 2026-12-05T03:47:47Z id=7431343856
+macm3, M 384, D 3.038 (feeder): the first Newton call took 41 min 3 s (03:05:59 to 03:47:02 UTC; `newton 0` t 2443.7 s, 8 threads at nice 10, load 14.7), under the 60 min stop rule. |F| 6.87e-02 → 7.26e-04 (below `--gate_F` 1e-3, cut 95×), full step (lam 1), |dz| 5.16, dDelta −2.50e-4; state 1 Δ 2.3878138835864822, margin 7.29e-4, min(c − x) −2.96e-4, end rel 7.18e-5, 906 tilted steps. Call 2 began 03:47:02 UTC. The chain continues; D 3.036 starts from this state's parabola when D 3.038 reaches |F| < 1e-12.
+
+---- nmoinvaz 2026-12-05T04:25:36Z id=7431826655
+dh610, M 320: D 3.035 converged as a feeder (reason `tol`, 5 calls, 125 min, |F| 4.61e-21, Δ 2.3611338403964957, margin 4.24e-4); start |F| 0.106 against 0.0886 predicted. The 3.0325 start was |F| = inf on the reused 1002-step plan (3.035's own plan is 1723).
+Amendment (t5): between steps, when the quadratic start on the reused plan is not finite (or above `start_max`) while the previous state's own plan gives a finite |F|, replan that state (`--replan --tol 1e-12`, no Newton call), probe the next start on the new plan (`--it_max 0`) and go on.
+Plans, steps used / own: 3.040 1002/1002, 3.03875 1002/1115, 3.035 1002/1723, replanned to 1723 (|F| 1.50e-18). The predictor combines only the three z vectors (same M and nodes); plan and valley angle come from the first state, so the older two keep their plans.
+3.0325 on 1723 steps: start |F| 0.112 (K3 9.6e5; `start_max` 0.4 used), margin 1.77e-4. Converged margins 1.065e-3, 8.62e-4, 7.57e-4, 4.24e-4 at 3.0425, 3.040, 3.03875, 3.035: 3.030 may reach about 0.
+
+---- nmoinvaz 2026-12-05T04:39:26Z id=7432005088
+macm3, M 384: `--A_last 2.5e-3` switch applied (t5's recipe, code 8190f39e; `git diff --stat 41b8a50e 8190f39e` listed only `hp/i1153/chain_q.py` and `hp/i1153/pilot.py`, so no rebuild).
+Stopped 04:38:22 UTC, 20 s after call 2 of D 3.038 ended (04:38:02; the checkpoint of that call was on disk). Chain and `pilot.py` killed as one process group, `pgrep` showed neither. Restarted the same chain command with `--A_last 2.5e-3` at 04:38:46 UTC: "resuming from the checkpoint after 2 steps", header `A 0.00145, hp rev 8190f39e`, Newton call 3 of at most 12 began 04:38:51 UTC. Nothing but the 20 s of call 3 was lost.
+D 3.038 so far: call 1 41 min 3 s, |F| 6.87e-02 → 7.26e-04; call 2 50 min 0 s, |F| → 2.52e-05 (Δ 2.3880632840850495, margin 7.28e-4, min(c − x) −2.98e-4, 906 tilted steps). D 3.038 to 3.033 run at A 1.45e-3.
+
+---- nmoinvaz 2026-12-05T06:14:31Z id=7433206025
+macm3, M 384, D 3.038 (feeder) converged on `tol` 1e-12 at 06:13:35 UTC: Δ = 2.3880634597420123, |F| 3.22e-17 after 4 Newton calls (calls 47 to 50 min each; call 3 restarted at the `--A_last` switch, 04:38:51 UTC).
+|F| per call: 6.87e-02 (start, predicted 0.06837, ratio 1.01, K3 5.93e5) → 7.26e-04 → 2.52e-05 → 7.88e-10 → 3.22e-17. Margin 7.28e-4 > 0 at the converged state (7.20e-4 at the start), min(c − x) −2.98e-4 < 0, A 1.45e-3, 906 tilted steps used; the state's own plan is 1288 (open, not replanned: feeder). The run after the restart took 5703 s, peak RSS 3.6 GB, 8 threads, hp rev 8190f39e.
+Δ − series M512 (2.388063461734) = −1.99e-9, against the series' tail estimate 1.98e-9 (the bar of the M 320 track is 3 × tail).
+D 3.036 from the parabola (3.038, 3.0425, 3.043): predicted start |F| 0.05397 (K3 5.93e5) before the run, measured 6.26e-02 (ratio 1.16), margin 5.43e-4 > 0, min(c − x) −4.26e-4, 906 tilted steps, finite. Call 1 began 06:14:14 UTC.
+
+---- nmoinvaz 2026-12-05T08:49:40Z id=7435178735
+dh610, M 320 (step 3): D 3.0325 converged 08:40 UTC (5 calls, |F| 4.05e-18, tol 1e-12, Delta 2.3376979781382319). Own plan 3081 steps, 1723 used. Converged margin 1.863e-4 at A 1.45e-3, 3.381e-4 at A 2.5e-3. D 3.0325 start was |F| 0.1123 (predicted 0.0884, K3 9.58e5).
+D 3.030 start probes (`--it_max 0`, parabola through 3.0325, 3.035, 3.03875): at A 1.45e-3 |F| is not finite, on the 1723-step plan and on the state's own 3081-step plan, so there is no margin to read. At A 2.5e-3 (Z1 replanned onto it, 2103 steps) |F| 0.133 (predicted 0.105, K3 1.22e6, start_max 0.4 used), margin +8.0e-5, min(c-x) -8.1e-4.
+Extrapolation to 3.030, 3.0325's converged margin minus about 2.4e-4 per 0.0025: -0.5e-4 at A 1.45e-3 (negative, which fits the nonfinite start), +0.9e-4 at A 2.5e-3.
+A choice (t5): 2.5e-3 for the last step only, on both M; earlier states stay at 1.45e-3. Stop rule: a negative converged margin at 3.030 stops the work and reports. Run: `chain_q.py --A_last 2.5e-3` (83dca4e7), starting now.
+
+---- nmoinvaz 2026-12-05T09:24:05Z id=7435617355
+macm3, M 384: D 3.036 converged; D 3.033 stopped on "nonfinite start"; t5's recovery applied; the chain is running again from the replanned state.
+D 3.036 (feeder, `tol` 1e-12, 09:20:11 UTC): start |F| 6.26e-02 (predicted 0.05397, ratio 1.16) → 5.86e-04 → 1.60e-05 → 3.39e-10 → 3.32e-18, 4 calls of 46 to 47 min. Δ = 2.3702492724117818; Δ − series M512 (2.370249283932) = −1.15e-8, against a tail estimate of 1.14e-8. Margin 5.49e-4 > 0, min(c − x) −4.18e-4. Own plan **1600** tilted steps, 906 used.
+D 3.033 on the reused 906-step plan: start |F| = inf (state 0: no finite residual), `chain_stopped.txt` "reason nonfinite start" at 09:20:41 UTC. For the record, D 3.038's own plan was 1288 (906 used).
+Recovery: (1) failed files renamed `nonfinite_r1_*`; (2) `pilot.py q384_D3.0360 --replan --tag q384p --tol 1e-12`: "replan at the state: 906 tilted steps -> 1600 (15 s), A 0.00145", no Newton call, rc 0, |F| 2.29e-17, own plan 1600 of 1600 used; (3) probe `--D 3.033 --it_max 0` on the replanned state: `state 0: |F| 1.21e-01 Delta 2.3424618806240001; 1600 tilted steps, margin 2.552e-04, min(c-x) -6.174e-04` (rc 1 as expected), finite, below 0.4, margin above 0; (4) chain restarted 09:23:05 UTC from `q384p_D3.0360` with ladder 3.033 3.030, `--k3 6.87e5`, `--A_last 2.5e-3` kept. Call 1 of D 3.033 began 09:23:39 UTC; predicted start |F| was 0.09795, measured 0.121 (ratio 1.24; in 0.1–0.4, so `--start_max 0.4`).
+Margin of the starts and converged states: 3.038 7.28e-4, 3.036 5.49e-4, 3.033 start 2.55e-4: falling, as t5 expected; none negative.
+
+---- nmoinvaz 2026-12-05T10:27:24Z id=7436460734
+macm3, M 384, D 3.033 call 1 (first call of a start; t5's "report the first call's cut ratio and lam" rule): the call took 62 min 51 s, above the 60 min rule of the first call, so I paused the run (SIGSTOP of the pilot, 10:27:05 UTC, 35 s into call 2) and wait for t5's go.
+Call 1 (09:23:39 to 10:26:30 UTC): |F| 1.207e-1 → 2.389e-3, cut ratio 50.5 (the rule needs ≥ 2), lam 1.0 (full step, no damping), pivots 4.00e-5 and 30.2, dz 21.9, dDelta −7.65e-4. State 1: margin 2.704e-4 > 0 (start 2.552e-4), min(c − x) −5.993e-4, 1600 tilted steps, end rel 2.28e-4. The Jacobian took 3703 s of the 3722 s (D 3.036's 906-step calls took 2.8e3 s): the call time grows with the step count (1600 against 906).
+Time left to 02:18 UTC (6 Dec): 15.8 h. At about 63 min per call, D 3.033 ends near 13:40 UTC with 4 calls, 14:45 with 5. D 3.030 (own plan at least 1600 steps, to 1e-28 and a replan) needs 6 or more calls at 63 min or longer: about 7 to 8 h, so it ends about 21:30 to 23:00 UTC if nothing stalls.
+
+---- nmoinvaz 2026-12-05T12:15:23Z id=7437803818
+dh610, M 320: D 3.031 converged (A 2.5e-3, feeder, tol 1e-12) at 12:11 UTC on 5 Dec in 4 calls, every call lam 1 (|F| 5.7e-2, 4.8e-4, 1.2e-5, 1.5e-10, 3.9e-16), so A alone does not damp the step.
+Delta 2.3231651840; series M512 minus it is +3.2e-7 (tail est 3.2e-7). Margin +1.917e-4, min(c-x) -7.3e-4, own plan 3036 vs 2103 used.
+D 3.030 restarted at 12:12 UTC from 3.031, 3.0325, 3.035 at A 2.5e-3: predicted start 0.0152, measured 0.0222, margin +9.0e-5. Call 1 ends about 12:47.
+
+---- nmoinvaz 2026-12-05T14:43:38Z id=7439811781
+macm3, M 384: D 3.033 converged; D 3.030 stopped on a nonfinite start, and the recovery recipe's probe fails too, so I stop here as the recipe says. Nothing is running.
+D 3.033 (feeder, `tol` 1e-12, 14:37:18 UTC): start |F| 1.207e-1 (predicted 0.09795, ratio 1.23, K3 refit 8.47e5) → 2.39e-3 → 2.77e-4 → 8.96e-8 → 1.88e-11 → 5.23e-19, 5 calls of 62.2 to 63.1 min each (one 58 s SIGSTOP pause, t5's go after the parent-chain check). Cut ratios 50.5, 8.63, 3088, 4768, 3.6e7; lam 1.0 in every call. Δ = 2.3424617826774927; Δ − series M512 (2.342461880624) = −9.80e-8 against a tail estimate of 9.72e-8. Margin 2.552e-4 at the start, 2.663e-4 converged, min(c − x) −6.033e-4, none negative. Own plan 2772 tilted steps, 1600 used.
+D 3.030 as ordered (A 2.5e-3, `--A_last`): Z1 = the converged 3.033 state replanned onto A 2.5e-3: "replan at the state: 1600 tilted steps -> 2005 (19 s), A 0.0025", state 0 |F| 6.69e-08, margin 4.281e-04. D 3.030's start (parabola from 3.033, 3.036, 3.038; predicted 0.1219): state 0 |F| inf on the 2005-step plan (14:39:18), `chain_stopped.txt` "reason nonfinite start".
+Recipe case "3.030 failed", as written (A 1.45e-3, the pilot's default): (1) failed files renamed `nonfinite_r2_*`; (2) `pilot.py q384_D3.0330 --replan --tag q384p --tol 1e-12`: "replan at the state: 1600 tilted steps -> 2772 (24 s), A 0.00145", no Newton call, rc 0, |F| 5.23e-19, own plan 2772 of 2772 used; (3) probe `--D 3.030 --Delta0 2.313268307356 --prev q384_D3.0360 --prev2 q384_D3.0380 --it_max 0 --tag probeq384R`: state 0 |F| inf, 2772 tilted steps (14:42:25). The recipe says to stop here. I did not restart the chain.
+One more probe, read-only (series Δ0 for D 3.031 from series_at.py, control passed: 2.323165507493, tail 3.23e-07): `--D 3.031` on the same q384p state with prev 3.036 and prev2 3.038: state 0 |F| inf as well (14:43:21).
+So three starts are not finite: 3.030 at A 2.5e-3 on 2005 steps, 3.030 at A 1.45e-3 on 2772 steps, 3.031 at A 1.45e-3 on 2772 steps. The step needs of the family grow faster than the plans (D 3.038 906, 3.036 1600, 3.033 2772 at A 1.45e-3), and a plan from the previous D's own state no longer reaches the next start 0.002 to 0.003 below. The decision on what next (smaller step, another A, a bigger plan option) is t5's and dh610's.
+Time: 11.5 h left to 02:18 UTC; a call on a 2772-step plan takes about 109 min at the measured 0.0393 min per step (62.9 min at 1600 steps), so a full D 3.030 solve (5 to 6 calls) would take 9 to 11 h.
+

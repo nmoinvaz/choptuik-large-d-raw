@@ -1,0 +1,32 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+The plan is written, and nothing was run on hp. The stored chart cannot be marched below about D 3.028, because the node at x = 0.01 reaches c = x near D 3.027.
+
+`~/out1216/REPORT.md` has verdicts first, then tables, the plan, stop rules and the reproduce commands. The pass rules and amendments are in Appendix A. I committed, pushed and posted nothing, and `~/w1216` is clean.
+
+**What I found**
+- **Scenario:** (a), as #1209 reported. Scenario (b) is written as a branch with a trigger (S6, and #1209's c₀ reader rerun on new states).
+- **The wall:** the tilt vanishes at the nodes, so margin ≤ min(c − x) at node 0.01, which I call G6. G6 falls linearly to zero at D_n = 3.0271 ± 0.0004 (spread over three fits). The fits predicted G6(3.030) to within 1% to 7% of the stored state.
+- **Other markers nearby:** the stored chart's margin reaches zero near 3.029. The pole fit of the start-residual constant K3 gives D_p = 3.0293. I did not show that the near-null centre directions come from the node wall.
+- **Chart change:** re-node by deleting the node at 0.01 and tilting the merged segment [0.005, 0.02], before D 3.028. Design h′ per state with `design_phi`. On the stored D 3.031 state, a designed tilt gives margin 4.3e-4, against the chart's 1.9e-4.
+- **Steps follow the margin alone:** N ∝ m^−0.77, and the A 2.5e-3 hold-outs fall on the same curve.
+- **Centre unknowns:** a diagnostic gates any change of unknowns. `kfreeze` is refused with block storage (`hp/src/model.rs:1946`), so deflation in the step comes first.
+- **M for 1e-6 at D 3.010:** M 232 to 279 across six model combinations. M 320 is enough. The final point should be M 320 plus an M 384 check, which measures e(320) directly.
+- **Cost on dh610 at M 320:** 37 to 69 call-hours (5 Newton calls per point), or 22 to 41 with chord steps. That is 48 to 112 wall-hours in the plain case.
+- **Per 0.001 of D:** 1.3 to 5.6 call-hours.
+- **macm3:** it should stop its M 384 march, which would cost 94 to 162 more call-hours. It does the gates and the M 384 final point instead, about 10 to 15 machine-hours.
+
+**Failed checks, reported as such**
+- R2 (call time against steps) is outside its ±35% rule, so cost is quoted as an envelope.
+- R5 (margin model in A and κ) is unusable; the A 2.5e-3 hold-outs miss by 56% to 100% or more.
+- The first designed tilt failed. A second design failed at ε₀ = 1e-3.
+- R7e ran away and gave nothing usable.
+- The first R8 control was vacuous and I replaced it.
+
+**Discrepancies**
+- **Frontier:** the task says 3.030 (M 320) and 3.032 (M 384). The pushed data end at 3.031 and 3.033, and the D 3.030 attempts are unconverged. I used only pushed data.
+- **σ_min:** the "20× fall from 3.031 to 3.030" is not checkable. Only the 3.030 values are pushed; the `diag031c` files named in dh610's README are absent from the raw repository.
+- **#1201's "M ≥ 384":** conservative by my model, but my model under-predicts the tilted pairs by 1.9×.
+- **Tilt code:** it is not on main. Whether it accepts a segment other than [0.01, 0.02] is unverified, so the re-noding cost has two cases (1–2 days driver-only, or 3–5 days plus a rebuild).
+
+I used 11 unauthenticated API calls. Two headings in an early draft carried guessed clock times; I corrected them from file times.
+exit 0

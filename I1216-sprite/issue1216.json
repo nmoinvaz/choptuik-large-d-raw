@@ -1,0 +1,108 @@
+{
+  "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1216",
+  "repository_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d",
+  "labels_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1216/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1216/comments",
+  "events_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1216/events",
+  "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1216",
+  "id": 6814681235,
+  "node_id": "I_kwDOVPE7OM8AAAABli_Ikw",
+  "number": 1216,
+  "title": "Low D: a costed plan to reach D 3.010, the point that decides Δ(3)",
+  "user": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 12997259213,
+      "node_id": "LA_kwDOVPE7OM8AAAADBrJvzQ",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/running",
+      "name": "running",
+      "color": "d93f0b",
+      "default": false,
+      "description": "A runner has started this task",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13024431223,
+      "node_id": "LA_kwDOVPE7OM8AAAADCFEMdw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/area:%20low%20D",
+      "name": "area: low D",
+      "color": "ededed",
+      "default": false,
+      "description": "Area of the work",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 1,
+  "created_at": "2026-12-05T17:00:57Z",
+  "updated_at": "2026-12-05T17:01:31Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "OWNER",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "**What.** A costed plan, with no runs, to reach D 3.010 on the tilted chart at the resolution #1201 needs: one converged point with error about 1e-6 there decides between a finite Δ(3) and a power law (#1201's result, 7441652028).\n\n**Why.** #1153's march is at D 3.030 (M 320, dh610) and 3.032 (M 384, macm3). The smallest singular value of the first Jacobian fell 20× from D 3.031 to 3.030, and a two-point line reaches zero near D 3.02995. #1209 tests whether that wall is physical (the sonic band reaching the centre) or the chart's.\n\n**Steps.**\n1. From #1153's records (raw I1153-dh610, I1153-macm3, I1153-mac) and comments: per-call times at M 320 and 384, calls per step in D, step sizes, margins, the M 320 vs M 384 differences in Δ by D, and the σ_min values.\n2. Predict, with stated models: the cost per 0.001 in D as D falls; the M needed for an error of 1e-6 at D 3.010; total machine-hours on dh610 and macm3 at their current loads.\n3. Two scenarios. (a) The wall is the chart's: what change of chart or of unknowns (#1153's design, the warped chart of #1199) avoids it, and its cost. (b) The wall is physical: then D 3.010 is not on this family, and the report says what that would mean for #1201.\n4. Stop rules for each leg, written into the plan.\n\n**Acceptance (can fail).** Each predicted number comes with its model and the data it rests on; the plan states which #1209 outcome selects which scenario.\n\n**Where.** A sprite (Sonnet, desk; t5 reviews).\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1216/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1216/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

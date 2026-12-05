@@ -1,0 +1,48 @@
+M-exponent of the per-call time, three dh610 pairs (load-corrected): [3.26 2.98 3.37]
+macm3 M 384 N 906: logged 2750 s (load 28); dh610-model at load 10 1582 s; ratio 1.74
+macm3 M 384 N 1600: logged 3696 s (load 16.6); dh610-model at load 10 2900 s; ratio 1.27
+R6 out-of-sample: fit on N<=1409 states (49 calls): gamma 1.41; predicted call-seconds of D 3.0325 and 3.031 27210, logged 22941, ratio 1.19
+R6 control (t doubled): ratio 2.37
+yield inputs are in REPORT (computed there from logged timestamps)
+
+D-points needed (K3 growth rho per unit D; F0 0.12):
+{'rho': 70, 'to_3.025': np.float64(2.3678), 'to_3.02': np.float64(5.0286), 'to_3.015': np.float64(8.0187), 'to_3.01': np.float64(11.3788), 'h_at_3.010': np.float64(0.0014)}
+{'rho': 100, 'to_3.025': np.float64(2.4292), 'to_3.02': np.float64(5.2989), 'to_3.015': np.float64(8.6891), 'to_3.01': np.float64(12.6942), 'h_at_3.010': np.float64(0.0011)}
+{'rho': 160, 'to_3.025': np.float64(2.5583), 'to_3.02': np.float64(5.8985), 'to_3.015': np.float64(10.2595), 'to_3.01': np.float64(15.9532), 'h_at_3.010': np.float64(0.0008)}
+{'rho': 250, 'to_3.025': np.float64(2.7694), 'to_3.02': np.float64(6.9702), 'to_3.015': np.float64(13.3425), 'to_3.01': np.float64(23.0086), 'h_at_3.010': np.float64(0.0004)}
+
+hours to D 3.010 from 3.030 (5 Newton calls per point, or 3 Jacobians + chords; yield 0.75)
+M 320 dh610 N 1517 (tilted 0.) rho 100 5 Newton calls        pts  12.7 t_call 1529-2251 s  call-h 27-40  wall-h (yield 0.86..0.65) 31-61
+M 320 dh610 N 1517 (tilted 0.) rho 100 3 Jacobians + chords  pts  12.7 t_call 1529-2251 s  call-h 16-24  wall-h (yield 0.86..0.65) 19-37
+M 320 dh610 N 1517 (tilted 0.) rho 160 5 Newton calls        pts  16.0 t_call 1529-2251 s  call-h 34-50  wall-h (yield 0.86..0.65) 39-77
+M 320 dh610 N 1517 (tilted 0.) rho 160 3 Jacobians + chords  pts  16.0 t_call 1529-2251 s  call-h 20-30  wall-h (yield 0.86..0.65) 24-46
+M 320 dh610 N 2057 (relayout ) rho 100 5 Newton calls        pts  12.7 t_call 2114-3113 s  call-h 37-55  wall-h (yield 0.86..0.65) 43-84
+M 320 dh610 N 2057 (relayout ) rho 100 3 Jacobians + chords  pts  12.7 t_call 2114-3113 s  call-h 22-33  wall-h (yield 0.86..0.65) 26-51
+M 320 dh610 N 2057 (relayout ) rho 160 5 Newton calls        pts  16.0 t_call 2114-3113 s  call-h 47-69  wall-h (yield 0.86..0.65) 54-106
+M 320 dh610 N 2057 (relayout ) rho 160 3 Jacobians + chords  pts  16.0 t_call 2114-3113 s  call-h 28-41  wall-h (yield 0.86..0.65) 33-64
+M 384 macm3 N 1731 (tilted 0.) rho 100 5 Newton calls        pts  12.7 t_call 4006-5488 s  call-h 71-97  wall-h (yield 0.86..0.65) 82-149
+M 384 macm3 N 1731 (tilted 0.) rho 100 3 Jacobians + chords  pts  12.7 t_call 4006-5488 s  call-h 42-58  wall-h (yield 0.86..0.65) 49-89
+M 384 macm3 N 1731 (tilted 0.) rho 160 5 Newton calls        pts  16.0 t_call 4006-5488 s  call-h 89-122  wall-h (yield 0.86..0.65) 103-187
+M 384 macm3 N 1731 (tilted 0.) rho 160 3 Jacobians + chords  pts  16.0 t_call 4006-5488 s  call-h 53-73  wall-h (yield 0.86..0.65) 62-112
+M 384 macm3 N 2271 (relayout ) rho 100 5 Newton calls        pts  12.7 t_call 5349-7328 s  call-h 94-129  wall-h (yield 0.86..0.65) 110-199
+M 384 macm3 N 2271 (relayout ) rho 100 3 Jacobians + chords  pts  12.7 t_call 5349-7328 s  call-h 57-78  wall-h (yield 0.86..0.65) 66-119
+M 384 macm3 N 2271 (relayout ) rho 160 5 Newton calls        pts  16.0 t_call 5349-7328 s  call-h 119-162  wall-h (yield 0.86..0.65) 138-250
+M 384 macm3 N 2271 (relayout ) rho 160 3 Jacobians + chords  pts  16.0 t_call 5349-7328 s  call-h 71-97  wall-h (yield 0.86..0.65) 83-150
+
+cumulative points (rho 100 / 160) to stop D, with #1201 identification of one extra point (F, P, Q):
+  stop 3.02: points 5.3 / 5.9   identification 0.87 / 0.21 / 0.94
+  stop 3.015: points 8.7 / 10.3   identification 1.00 / 0.86 / 0.94
+  stop 3.01: points 12.7 / 16.0   identification 1.00 / 0.97 / 1.00
+  stop 3.025: points 2.4 / 2.6   identification 0.59 / 0.20 / 0.71
+
+cost per 0.001 of D, M 320 dh610, relayout N, 5 calls, load 10-15 (call-hours): 
+  rho 100 D 3.03: h 0.0022  points/0.001 0.45  call-hours/0.001 1.31-1.93
+  rho 100 D 3.025: h 0.0019  points/0.001 0.53  call-hours/0.001 1.55-2.28
+  rho 100 D 3.02: h 0.0016  points/0.001 0.62  call-hours/0.001 1.83-2.69
+  rho 100 D 3.015: h 0.0014  points/0.001 0.74  call-hours/0.001 2.16-3.18
+  rho 100 D 3.01: h 0.0011  points/0.001 0.87  call-hours/0.001 2.55-3.76
+  rho 160 D 3.03: h 0.0022  points/0.001 0.45  call-hours/0.001 1.31-1.93
+  rho 160 D 3.025: h 0.0017  points/0.001 0.58  call-hours/0.001 1.71-2.52
+  rho 160 D 3.02: h 0.0013  points/0.001 0.76  call-hours/0.001 2.23-3.29
+  rho 160 D 3.015: h 0.0010  points/0.001 0.99  call-hours/0.001 2.92-4.30
+  rho 160 D 3.01: h 0.0008  points/0.001 1.30  call-hours/0.001 3.81-5.61
