@@ -112,4 +112,30 @@ file here and the command that made it is in `README.md`.
 
 ## Amendments
 
-(none yet; no real row has been fitted)
+### A1, 2026-12-05 (before any rate run; no real row has been fitted)
+
+Made after a first look at planted seeds 1 to 10 of both sets, which were run with the code at `ad04d868` (branch
+`wip/i1205-delta-end`). Seeds 21 to 40 and the real rows have not been run. The constants below are frozen from here.
+
+1. Drift statistic (replaces section 4 item 3 and the drifting and finite rules). The first form (thirds of k = 3..N,
+   finite needs |g| <= 3 s_g and 3 s_g <= 0.3) judged every finite plant "unresolved": the formal errors are far below the
+   truncation bias of the last orders (a_10, a_11 off by 10 to 100% of their value) and the G background still shows at
+   k < 6. Now: a_k = k r_k - (k-1) r_(k-1) for k = 3..N; the sd of a_k comes from 30 draws of the refit at K + 1 (its
+   covariance carries the truncation of K), seeded; Na is the largest k such that every k' in 6..k has sd(a_k') <= 0.10
+   |a_k'|, and the level is "unresolved" unless Na >= 9; g = (mean of a_k over the upper half of 6..Na - the same over the
+   lower half) / the upper mean, with sd s_g from the draws. Verdicts, in order: complex (sign change of u_k at k >= 6);
+   drifting (g >= 0.2 and g >= 3 s_g); finite (g >= -0.3 and g + 3 s_g <= 0.2); otherwise unresolved. The ratio fit uses
+   the orders 1..Na, with windows range(max(5, Na // 3), Na - 2).
+2. Identification of S and P plants (replaces the first sentence of section 6). All usable levels read "finite" and the
+   median s of the usable levels is within 15% of the true r. The type is no longer part of it: on seeds 1 to 10 the ratio
+   fit's exponent leaves the S band [0.25, 0.75] for S[-7] to S[-30] in every run and reads P[-11] as P in 0 of 10 (set A)
+   and 5 of 10 (set B) runs, so these data (N of 10 to 11 orders) do not give the type. The type, from the median exponent
+   of the finite levels, is reported with its rate ("typed") for each plant. "End at" or "a pole at" is written only if S[-11]
+   and P[-11] are each typed right in at least 18 of 20 runs of seeds 21 to 40; otherwise the location is quoted and the
+   type is stated "not resolved".
+3. The radius reads biased toward a smaller |D_s| on seeds 1 to 10 (S[-7]: -6.7 on A and B; S[-11]: -9.5 on A, -10.3 on B;
+   S[-16.2]: -15.0, -15.2). The real set's D_s is therefore quoted as read, with the 5 to 95 percent band of every plant's
+   read of seeds 21 to 40, and the plants whose band holds the real reading are listed (`real --plants_files`). That list,
+   not a correction of the number, carries the location.
+4. The resolution rule of section 6 (smallest D_s step between neighbours whose 5 to 95 percent bands do not overlap) is
+   unchanged.
