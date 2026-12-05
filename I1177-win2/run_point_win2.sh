@@ -9,9 +9,11 @@ RB=/c/Users/nathan/Source/i1177-run
 TOOLS=$RB/tools
 export HP=D:/choptuik-i1177/hp SITE=C:/Users/nathan/Source/site_d100k PY=C:/Users/nathan/Source/venv-i1177/Scripts/python.exe COMMIT=d40a9c62
 export PYTHONDONTWRITEBYTECODE=1 KSTAR_CAP=${KSTAR_CAP:-12h}
-SRC=$R/inputs/release_ls_h23_D255.0550.npz,$R/inputs/release_ls_h23_D258.0680.npz,$R/inputs/release_ls_h23_D259.8994.npz
-O=$R/D$D
-OB=$RB/D$D
+SRC=$R/inputs_m32/release_ls_h13_D255.0550.npz,$R/inputs_m32/release_ls_h13_D258.0680.npz,$R/inputs_m32/release_ls_h13_D259.8994.npz   # the pilot's M 32 states (rls13); form_s_lastnode.py reads M 32 layouts only
+RAWR=C:/Users/nathan/Source/raw-i1177-win2/I1177-win2/rerun      # a task folder of a raw-data clone: hp/raw_out.py refuses any other output path
+RAWB=/c/Users/nathan/Source/raw-i1177-win2/I1177-win2/rerun
+O=$RAWR/D$D
+OB=$RAWB/D$D
 mkdir -p $OB
 for pair in ladder_new.sh:3039e5b9b92dc98280a0e9e52b55f71a00b6165d kmax_rule.py:ea7e47764830fba3a851916e844ecb5511c89693; do
   f=${pair%%:*}; b=${pair##*:}
