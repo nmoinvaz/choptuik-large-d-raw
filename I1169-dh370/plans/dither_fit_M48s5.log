@@ -1,0 +1,10 @@
+k 35: window +-3.6e-13, 6459 doubles; after 150 dithers 1 consistent with the new build's points
+   all 150 new points: 1 candidates
+   e = 6.782172672253357e+38: glibc pow reproduces 150 of 150 old points
+   tol 1e-30: x = tol/e = 1.474453760357819e-69
+     exact x^(1/35) = 0.01079914721706119822045489963610423840475
+     powr rounded    = 0.010799147217061197  (-0.4722 ulps from exact)
+     libm pow(x,1/k) = 0.0107991472170612  (0.5278 ulps from exact)
+     points: x0 + h_new = 0.1707991472170612 (new build 0.1707991472170612); x0 + h_old = 0.17079914721706121 (old build 0.17079914721706121)
+   over the 150 dithers: libm pow is more than 0.5 ulp from the exact root in 129, worst 1.38 ulps
+k 36: window +-3.7e-13, 4808 doubles; after 2 dithers 0 consistent with the new build's points
