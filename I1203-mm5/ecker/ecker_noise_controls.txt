@@ -1,0 +1,18 @@
+--- ecker_noise.py GammaList.dat --selftest
+ok   selftest: smooth curve, all residuals: largest |residual| 3.70e-09 over 32 points (bar 1e-8)
+ok   selftest: planted +1e-4 at one interior point: D 3.1080: residual +1.000e-04 (planted +1.000e-04)
+ok   selftest: planted +1e-4 at D 3.1: residual +1.000e-04 (planted +1.000e-04)
+ecker_noise --selftest: PASS
+rc 0
+--- ecker_noise.py GammaList.dat --selftest --mutate=linear
+FAIL selftest: smooth curve, all residuals: largest |residual| 2.79e-05 over 32 points (bar 1e-8)
+FAIL selftest: planted +1e-4 at one interior point: D 3.1080: residual +1.022e-04 (planted +1.000e-04)
+FAIL selftest: planted +1e-4 at D 3.1: residual +7.211e-05 (planted +1.000e-04)
+ecker_noise --selftest --mutate=linear: FAIL
+rc 1
+--- ecker_noise.py GammaList.dat --selftest --mutate=nodetect
+ok   selftest: smooth curve, all residuals: largest |residual| 3.70e-09 over 32 points (bar 1e-8)
+FAIL selftest: planted +1e-4 at one interior point: D 3.1080: residual -2.070e-10 (planted +1.000e-04)
+FAIL selftest: planted +1e-4 at D 3.1: residual -3.697e-09 (planted +1.000e-04)
+ecker_noise --selftest --mutate=nodetect: FAIL
+rc 1
