@@ -87,3 +87,14 @@ Third part (22:20 to 23:30 UTC 4 Dec: B8, B8b, B8c of BAR.md; the cut at D 73 an
   `row_check_all.txt` / `row_check_all.csv` are `row_check.py` on all 56 rows (55 take the kf 21 value; `--c13 c13_points.csv` writes the measured c13).
   `c13_fit.py c13_points.csv freezing_cut.csv` (`c13_fit.txt`; `--selftest`) is item (e): F1 fails at 1.53e-5 c13, so the cut table keeps its three nodes.
   `hp/kf21_rows.py` of the pull request reads these records.
+- Seventh part (05:25 to 05:50 UTC 5 Dec), t5's two questions before the push (hc, after the 05:25 UTC report):
+  - `update_delta_controls/`: `main_skips.sh` runs the six update_delta controls (chain, projector, qd_neighbours, one_sided, cut_qd, cut_pinned) on a
+    detached worktree of main 95673449 with the pinned raw tree (`main_skips.out`, `main_skip_<control>.log`): chain, projector, qd_neighbours and
+    one_sided exit 2 on main too (no rows of the kind), cut_qd and cut_pinned exit 1 (fire). `cut_back.log` is the replacement for cut_qd on this branch
+    (`export_delta_all.py --verify --mutate=cut_back`: the cut added back to the kfreeze 21 rows' Delta; exit 1, "verify: 2537 of 2539 rows equal their sources").
+    `update_delta_branch.log` and `update_delta_final.log` are `update_delta.py` on the branch (the second after the cut_back change: exit 0, 0 rows changed
+    on the rerun, the four controls above skipped, cut_back and cut_pinned fire).
+  - `series_attribution/`: `series_decomp.py` (VARIANTS=old,new,newval_oldsig,oldval_newsig; `series_decomp.log`, and old_plus2,new_noN in
+    `series_decomp2.log`) feeds `track_c.load_real` the rows of main's `delta_all.csv` (`delta_all_head.csv`) and of the branch with the values or the
+    err of the changed rows swapped. `track_c_real.log` and `track_c_real_old.log` are `track_c.py real` on the branch and on main.
+  - `PROPOSED_README.md` and `proposed_quotes.patch`: the old and new lines of the series quotes (t5 edits the README).

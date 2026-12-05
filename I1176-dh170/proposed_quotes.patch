@@ -1,0 +1,91 @@
+diff --git a/README.md b/README.md
+index b46ef01e..980b01eb 100644
+--- a/README.md
++++ b/README.md
+@@ -548,9 +548,9 @@ Where the values in the table come from:
+ - **Δ(1000)** is a full solve (kind direct). **γ(1000) and D = ∞** assume analyticity in 1/D. The half-integer
+   series differ there by 3×10⁻⁶ and more. The second ∞ row is the full solves' limit
+   ([Is the period analytic in 1/D?](#is-the-period-analytic-in-1d)).
+-- **Δ for D = 250–400** is the 1/n series fitted to the rows up to D = 245.64 (track C, `hp/track_c.py real`): 1.684955205953
+-  ± 9.7×10⁻¹¹ at D = 250, 1.678171015420 ± 1.51×10⁻¹⁰ at 300 and 1.669658064122 ± 2.55×10⁻¹⁰ at 400. Its limit,
+-  1.6438937453 ± 1.92×10⁻⁹, lies inside the Δ∞ above. Each ± is a spread over fit choices, calibrated on planted
++- **Δ for D = 250–400** is the 1/n series fitted to the rows up to D = 245.64 (track C, `hp/track_c.py real`): 1.684955205949
++  ± 8.46×10⁻¹¹ at D = 250, 1.678171015414 ± 1.42×10⁻¹⁰ at 300 and 1.669658064105 ± 2.91×10⁻¹⁰ at 400. Its limit,
++  1.6438937452 ± 3.05×10⁻⁹, lies inside the Δ∞ above. Each ± is a spread over fit choices, calibrated on planted
+   functions. It is not a bound, and it is conditional on Δ being analytic in 1/n below D = 245, up to exponentially
+   small terms ([notes/LARGE_D_WALL.md](notes/LARGE_D_WALL.md), "Track C"). The full solves at D = 250, 300 and 400 lie
+   inside these bars, and the full solves' Δ∞ inside the limit's.
+diff --git a/hp/parts_quoted.py b/hp/parts_quoted.py
+index d0336fb7..066dbee5 100644
+--- a/hp/parts_quoted.py
++++ b/hp/parts_quoted.py
+@@ -85,11 +85,11 @@ def find(tok, idx):
+ def selftest(mutate=None):
+     docs = list(corpus())
+     idx = index(docs)
+-    got = find("9.87654321e-99" if mutate == "absent" else "1.684955205953", idx)
+-    sup = find("9.7e-11", idx)
++    got = find("9.87654321e-99" if mutate == "absent" else "1.684955205949", idx)
++    sup = find("8.46e-11", idx)
+     none = find("9.87654321e-99", idx)
+     ok = any(r == "README.md" for r, _ in got) and any(r == "README.md" for r, _ in sup) and not none
+-    print(f"selftest: README's 1.684955205953 found {len(got)}x, 9.7e-11 as 9.7×10⁻¹¹ found {len(sup)}x, the absent number {len(none)}x: "
++    print(f"selftest: README's 1.684955205949 found {len(got)}x, 8.46e-11 as 8.46×10⁻¹¹ found {len(sup)}x, the absent number {len(none)}x: "
+           + ("ok" if ok else "FAIL"))
+     return 0 if ok else 1
+ 
+diff --git a/notes/LARGE_D_WALL.md b/notes/LARGE_D_WALL.md
+index dac43fe1..fe740acd 100644
+--- a/notes/LARGE_D_WALL.md
++++ b/notes/LARGE_D_WALL.md
+@@ -614,18 +614,18 @@ amendments made on planted functions before any fit to the real data.
+   bits on delta_all.csv's dd, qd and chain_fit rows up to D 245.64, accepted at χ²/dof ≤ 4.
+ - The fit starts at D₀, the smallest D_min with at least 5 accepted fits, and also uses the next D_min.
+ - The error is E = max(h, s): h is half the range of those fits, and s the central fit's propagated data error.
+-- On the real data D₀ = 10, with 19 fits used (χ²/dof 0.24–2.7). The central fit's residuals on D 150–245 are at most
+-  2.8σ (rms 0.44σ, at most 9.7×10⁻¹¹).
++- On the real data D₀ = 10, with 19 fits used (χ²/dof 0.14–3.4). The central fit's residuals on D 150–245 are at most
++  2.7σ (rms 0.44σ, at most 9.6×10⁻¹¹).
+ - **Error kind:** a spread over fit choices, calibrated on planted functions. It is not a bound, and it is conditional
+   on Δ being analytic in 1/n below 245 up to exponentially small terms, and on chain_fit lying within its stated errors.
+   Those errors are themselves spreads over the held fit's degree.
+ 
+ | D | Δ | E |
+ |---|---|---|
+-| 250 | 1.684955205953 | 9.7×10⁻¹¹ |
+-| 300 | 1.678171015420 | 1.51×10⁻¹⁰ |
+-| 400 | 1.669658064122 | 2.55×10⁻¹⁰ |
+-| ∞ | 1.6438937453 | 1.9×10⁻⁹ |
++| 250 | 1.684955205949 | 8.46×10⁻¹¹ |
++| 300 | 1.678171015414 | 1.42×10⁻¹⁰ |
++| 400 | 1.669658064105 | 2.91×10⁻¹⁰ |
++| ∞ | 1.6438937452 | 3.05×10⁻⁹ |
+ 
+ - **In the table.** These are the series rows of `hp/data/delta_all.csv`, kind series, every 10 from D 250 to 400
+   (#804). `hp/track_c.py csv` refits them whenever the table is rebuilt (`hp/update_delta.py`).
+@@ -1532,9 +1532,9 @@ harmonics 5–13 of the centre field on a fit, to D = 259.74, below a fold of it
+ **4. Values, a bullet after "D = 1000 and ∞ assume analyticity in 1/D"** (line 562):
+ 
+ ```text
+-- **Δ for D = 250–400** is the 1/n series fitted to the rows up to D = 245.64 (track C, `hp/track_c.py`): 1.684955205953
+-  ± 9.7×10⁻¹¹ at D = 250, 1.678171015420 ± 1.51×10⁻¹⁰ at 300 and 1.669658064122 ± 2.55×10⁻¹⁰ at 400. Its limit,
+-  1.6438937453 ± 1.92×10⁻⁹, lies inside the Δ∞ above. Each ± is a spread over fit choices, calibrated on planted
++- **Δ for D = 250–400** is the 1/n series fitted to the rows up to D = 245.64 (track C, `hp/track_c.py`): 1.684955205949
++  ± 8.46×10⁻¹¹ at D = 250, 1.678171015414 ± 1.42×10⁻¹⁰ at 300 and 1.669658064105 ± 2.91×10⁻¹⁰ at 400. Its limit,
++  1.6438937452 ± 3.05×10⁻⁹, lies inside the Δ∞ above. Each ± is a spread over fit choices, calibrated on planted
+   functions. It is not a bound, and it is conditional on Δ being analytic in 1/n below D = 245, up to exponentially
+   small terms ([notes/LARGE_D_WALL.md](notes/LARGE_D_WALL.md), "Track C").
+ ```
+diff --git a/notes/QUADRATIC_FORMULA.md b/notes/QUADRATIC_FORMULA.md
+index 2efc4b23..f96fcbf5 100644
+--- a/notes/QUADRATIC_FORMULA.md
++++ b/notes/QUADRATIC_FORMULA.md
+@@ -257,7 +257,7 @@ err of all 190 chain rows up to D 245.64 (largest miss 2.4×10⁻¹¹, at D 245.
+ | source | Δ∞ | the bar's kind |
+ |---|---|---|
+ | README (48 fits to D 61.03) | 1.643893746 ± 1.5×10⁻⁸ | fit spread, corrected by a planted test |
+-| track C (1/n series to D 245.64, `hp/data/delta_series.csv`) | 1.6438937453 ± 1.9×10⁻⁹ | series fits |
++| track C (1/n series to D 245.64, `hp/data/delta_series.csv`) | 1.6438937452 ± 3.05×10⁻⁹ | series fits |
+ | quadratic (7,7,7), all points to D 245.64 | 1.643893745128 | none calibrated |
+ | quadratic (7,7,8), points to D 67.77 only | 1.643893745129 | none calibrated |
+ | the 7 quadratic forms with N ≥ 21, all points | 1.643893745012 to 1.643893745128 | spread over forms |
