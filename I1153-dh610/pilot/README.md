@@ -159,6 +159,49 @@ The rule stopped it after call 1 (reason `cut`, 21:23:55 UTC, rc 1, `i1153p5r-d3
 from the converged state above, replanning a converged state whose own plan outgrows the plan it used. `run_p4c.sh` (the first
 chain, which would have gone on to the stored-plan jump) was stopped by hand at 20:59:48 UTC.
 
+### D 3.040, M 320 (2026-12-04 21:24 to 2026-12-05 00:13 UTC)
+
+`p5s_D3.0400_M320` started from the 3.0425 state copied (D and Δ0 replaced, plan 841), as the chain `run_p5s.sh` ran it, with no
+stop rule of its own. The start |F| is 0.3592 with the series' Δ0 2.405351653076. Reason `floor`, rc 0, 8 Newton calls, 10141 s,
+|F| 1.27e-28 at the end. The code revision the json records (6e6302b7) is the HEAD at its end; the run started on ab45d572, and the
+later commits only add `--prev` and `--start_max`.
+
+| Call | \|F\| | Cut | λ | dz | dΔ | Call time |
+|---|---|---|---|---|---|---|
+| start | 0.3592 | | | | | |
+| 1 | 2.019e-2 | 17.8 | 1 | 90.1 | +2.48e-3 | 1288 s |
+| 2 | 4.812e-3 | 4.2 | 1 | 55.0 | -2.88e-3 | 1329 s |
+| 3 | 2.774e-5 | 173 | 1 | 4.61 | +4.0e-4 | 1408 s |
+| 4 | 7.238e-9 | 3.8e3 | 1 | 5.6e-2 | +8.8e-7 | 1194 s |
+| 5 | 3.750e-14 | 1.9e5 | 1 | 2.3e-4 | +1.5e-10 | 1207 s |
+| 6 | 5.141e-25 | 7.3e10 | 1 | 1.0e-10 | +4.7e-16 | 1179 s |
+| 7 | 2.699e-28 | 1.9e3 | 1 | 6.9e-21 | +5.7e-28 | 1151 s |
+| 8 | 1.267e-28 | 2.1 | 0.5 | 1.3e-25 | +3e-31 | 1165 s |
+
+| Quantity | Value |
+|---|---|
+| Δ | 2.4053516530505993052 |
+| series M512 Δ(3.040) | 2.405351653076 (tail estimate 2.28e-10, bar 3 × tail 6.8e-10) |
+| Δ − series | -2.5e-11 |
+| min(c − x + ω x_θ), the margin, least over states | 8.31e-4 (the state after call 1; 8.62e-4 at the end) |
+| min(c − x) of the converged state | -1.795e-4 |
+| tilted steps used, own plan of the converged state | 841, 1002 |
+
+The own plan (1002) is longer than the 841 steps used, so the plan does not close (p5_check.py bar 5): the converged state is
+replanned (`p5sr_D3.0400_M320`, unit `i1153p5s-d30400-m320-replan`) before the next D.
+
+The secant predictor (t5's instruction after call 2, for D 3.040 and every later step): the start is z(D) = z1 + r (z1 − z2), r = (D − D1)/(D1 −
+D2), in double-double, from the last two converged states, with Δ0 from the series (`pilot.py --prev`, 96daca5f; `--start_max`
+ends a fresh run whose start |F| is not below it before any Newton call). At D 3.040 from 3.0425 and 3.0430 (r = 5) the start
+|F| is 6.66e-2, against 0.359 for the copy (`probeX_D3.0400_M320.*`, no Newton call). `secant_check.py` (6e6302b7; logs
+`secant_check*.log`, rc 0, and rc 1 under `--mutate=Dswap` and `--mutate=zswap`): on planted quadratic families in double-double the
+prediction is the line through the two states to 2e-31; on the stored states the prediction of D 3.04315 from 3.0430 and 3.0425
+(r = 0.3) has a z error 2.89e-2 against 2.16 for the copy and |F| 8.5e-4 against 2.06e-2; the stored 3.04315 state's |F| is 4.8e-29
+on the plan. `probeSa` (`--start_max 0.1`: runs on, reason `it_max`) and `probeSb` (`--start_max 0.05`: reason `start`) test the
+start rule. The copy solve was not stopped: its call 3 was under t5's 1e-3 gate. The copy chain `i1153p5s-m320` was stopped by hand at 22:33 UTC
+(`systemctl --user stop`; the solve's own unit ran on), so that D 3.035 and 3.030 start from the predictor. `run_p5x.sh` runs the later steps (unit
+`i1153p5x-m320`).
+
 ## Files
 
 - `pilot_D3.043150_M<M>.{json,jsonl,log}`: the result, one record per state (F, Delta, profile fields, step and timings), the log.
@@ -179,4 +222,8 @@ chain, which would have gone on to the stored-plan jump) was stopped by hand at 
 - `p5s_D<D>_M<M>.*`, `p5sr_D<D>_M<M>.*`, `i1153p5s-d<D>-m<M>*.{out,rc}`, `run_p5s.sh`, `p5s_stopped_M<M>.txt`, `p5s_done_M<M>.txt`:
   the stepped solves, their replans after a plan that did not close, the chain and its end.
 - `probeR_D3.0300_M320.*`: the `--it_max 0` probe of the 3.03 start on the 841-step plan.
+- `p5x_D<D>_M<M>.*`, `p5xr_D<D>_M<M>.*`, `i1153p5x-d<D>-m<M>*.{out,rc}`, `run_p5x.sh`, `p5x_stopped_M<M>.txt`, `p5x_done_M<M>.txt`:
+  the steps from the secant predictor, their replans, the chain and its end.
+- `probeX_D3.0400_M320.*`, `probeSa_*`, `probeSb_*`, `i1153probe*.{out,rc}`: the secant start at D 3.040 (no Newton call) and the
+  `--start_max` control. `secant_check*.{log,rc}`: the predictor's check and its two mutations.
 - `probe_D3.0300_M320.*`, `probeA_D3.0425_M320.*`: `--it_max 0` probes (no Newton call) of the D 3.03 start and of a replan with A = 2.5e-3.
