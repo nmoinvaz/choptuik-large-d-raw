@@ -1,0 +1,47 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+The report is at `~/out1215/REPORT.md`. It has the verdicts, the proposed `LIT_REVIEW` addendum (three tables, grades, "what it does not contain"), the search ledger, the gap statement and the discrepancies. Nothing was committed or posted, and `~/w1215` is clean.
+
+**Verdicts**
+
+- **Q1: found, but only as an asserted view.**
+  - Four works say the large-D series for black-hole quantities is asymptotic, not convergent: Emparan–Suzuki–Tanabe (arXiv:1502.02820), the Emparan–Herzog review (arXiv:2003.11394), Emparan et al. (arXiv:1802.08191) and Casalderrey-Solana–Herzog–Meiring (arXiv:1810.02314).
+  - They give a far-zone argument with non-perturbative corrections of size $`n^{-n}`$ to $`n^{-n/2}`$, plus one numerical sign: loss of convergence at fourth order in 1802.08191.
+  - Only Casalderrey-Solana et al. discuss a Borel transform, as an expectation they did not compute.
+  - Nothing found on a radius of convergence, Borel summability, singularities in the 1/D plane, or late-order coefficients.
+- **Q2: found, partial.**
+  - Δ and γ are computed at non-integer real D by Bland et al. (D = 3.5), Ecker–Ecker–Grumiller–Jechtl (arXiv:2602.10185, D from 3.05 to 5.5) and Ecker–Ecker–Grumiller (arXiv:2611.07007, steps of 1/2).
+  - Nothing found on complex D or on the singularities of Δ(D).
+  - The closest analytic-structure statement is Kol's merger exponents, with a branch point at D = 10.
+- **Q3: nothing found for the question as posed**, in any field.
+  - The general fact is textbook Frobenius and Bessel theory (DLMF §2.7(i), §10.4, §10.8).
+  - Near misses are listed in the report, among them logarithms in Fefferman–Graham expansions at even boundary dimension.
+
+**Most relevant finding for #1205.** Ecker–Ecker–Grumiller–Jechtl, Sec. 7 (arXiv:2602.10185) state that the centre Taylor expansion has poles 1/(D − 1) and call D = 1 special. They do not mention D = −1, −3, … or the P, M poles at D = 0, −2, …, and they make no claim that Δ(D) is singular there.
+
+I also checked the D-dimensional Emden series (arXiv:cond-mat/0204303) with sympy. Its denominators vanish at D = 0, −2, −4, −6, and the paper does not comment on that.
+
+**Cautions for t5**
+
+- The literature's divergence mechanism ($`n^{-n}`$ corrections) is not #1205's string of branch points at ε = −1/j.
+- A pole in a Taylor coefficient need not make Δ(D) singular. In the linear Bessel case the Γ-normalised solution is entire in the order. That reading is my inference from DLMF 10.2.2.
+- No sentence of the form "not found in print" is supported beyond the sources listed; the gap statement says what was not read.
+
+**Checks**
+
+- The identifier checker has a control that fires. 22 claims were checked; 3 failed in the first run (my wrong title, plus two journal-reference formats) and passed after correction. Three further papers were checked in a later run.
+- The quote checker has a control that fires; all 102 quotes matched the stored text.
+- My first recall of Sorkin–Oren's arXiv number was wrong (gr-qc/0502034 is another paper; the correct number is hep-th/0502034), caught by the checker.
+
+**Discrepancies flagged in the report**
+
+- AGENTS.md says the shell reaches no websites. On this sprite it reached arXiv, INSPIRE, Crossref and DLMF. `LIT_REVIEW.md` and `REF_CHECK.md` also record INSPIRE as blocked.
+- Emparan–Herzog Sec. X.C was marked unread in `LIT_REVIEW.md`. I read it; it has nothing on convergence.
+- arXiv:2611.07007, Ref. [36] names Nathan Moinvaziri and this repository. Nothing in `LIT_REVIEW.md` records it.
+- Ecker et al.'s conjecture Δ → 0 at large D conflicts with their later Δ∞ ≳ 1.6439.
+
+**Not done**
+
+- Most papers were searched by pattern and read only at the named passages. The `Read` column of each table says which.
+- Not opened: Heller et al. (arXiv:1302.0697), Aniceto et al., Olver's book, Fefferman–Graham, Joseph–Lundgren, the atomic dimensional-scaling literature, and the stat-mech complex-dimension literature.
+- I did not clone the raw-data repository or write a folder there. Texts and records are in `~/out1215/src/` (120 MB, not pushed).
+exit 0
