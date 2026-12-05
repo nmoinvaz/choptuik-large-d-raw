@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """#1203: where the smallest and largest LU pivots of D_out's and D_m's mode matrices sit, at one lam.
 
-    python3 pivot_where.py STATE LAM OUT.json [--stored=SCAN_A.jsonl] [--threads=N] [--hmax=0.05]
-    python3 pivot_where.py --selftest [--mutate=plant|prefix|lu|stored]
+    python3 pivot_where.py STATE LAM OUT.json --expect=shared|own [--stored=SCAN_A.jsonl] [--threads=N] [--hmax=0.05]
+    python3 pivot_where.py --recheck=OUT.json --expect=shared|own
+    python3 pivot_where.py --selftest [--mutate=plant|prefix|lu|stored|expect]
 
 Run it from hp/ of the code checkout with its interpreter (it imports mode_matched).
 
@@ -19,12 +20,15 @@ Checks (each can fail; exit 1 on a failure):
   kernel   the kernel's own mode_det (a fresh matrix and its double-double LU) reproduces --stored's pmin, pmax, ln|det| bit for bit
   lu64     the float64 LU's smallest and largest |u_kk| and sum ln|u_kk| agree with the kernel's to 1e-6 relative (ln to 1e-9 relative)
   prefix   the float64 LU's pivots k < P are bit-identical in the two matrices (the argument above)
-  extremes the 2 extremes of D_out lie at the same (k, row) as D_m's iff both are inside the prefix
+  extremes --expect=shared: all four extremes (smallest and largest pivot of D_out and of D_m) lie at k < P and D_out's are D_m's columns;
+           --expect=own: at least one extreme lies at k >= P. The expectation is an argument of the run (the outcome predicted before it),
+           so the exit code is 1 only when a check failed. --recheck re-evaluates this check on a stored OUT.json without recomputing.
 --selftest runs the same checks on two synthetic matrices that share their first P columns, with planted pivots at known
 columns (the locator must return them), and a mutation for each check, each of which must fail it: --mutate=plant moves the claimed
 position by one, --mutate=prefix scales column P - 1 of B by 1 + 1e-9 after P is found, --mutate=lu halves column 0 of A after the
-planted pmin, pmax and ln|det| are fixed, --mutate=stored perturbs the stored row's ln|det| by 1e-9. The real-data run has no mutation
-flags: its mutations are these (the same expressions).
+planted pmin, pmax and ln|det| are fixed, --mutate=stored perturbs the stored row's ln|det| by 1e-9, --mutate=expect asks the extremes
+check for the wrong outcome. The real-data run has no mutation flags: its mutations are these (the same expressions); the extremes
+check's controls on real data are --recheck on a stored JSON with the other --expect.
 """
 import json
 import math
@@ -103,6 +107,13 @@ def describe(d, perm, P, tag):
     return r
 
 
+def extremes_ok(res, P, expect):
+    """res[w] holds kmin, kmax for w in out, m. shared: every extreme at k < P and D_out's columns are D_m's. own: some extreme at k >= P."""
+    inside = all(res[w][q] < P for w in ("out", "m") for q in ("kmin", "kmax"))
+    same = (res["out"]["kmin"], res["out"]["kmax"]) == (res["m"]["kmin"], res["m"]["kmax"])
+    return (same and inside) if expect == "shared" else not inside
+
+
 def selftest():
     rng = np.random.default_rng(7)
     n, P = 60, 40
@@ -130,6 +141,15 @@ def selftest():
     check("selftest: A's extremes at the planted columns", (ra["kmin"], ra["kmax"]) == want, f"found {(ra['kmin'], ra['kmax'])}, planted {want}")
     check("selftest: B's extremes at the planted columns", (rb["kmin"], rb["kmax"]) == want, f"found {(rb['kmin'], rb['kmax'])}, planted {want}")
     check("selftest: prefix pivots bit-identical", np.array_equal(dA[:p], dB[:p]), "pivots k < P of A and B")
+    want_x = "own" if mut == "expect" else "shared"
+    check(f"selftest: extremes of A and B, expect={want_x}", extremes_ok(dict(out=ra, m=rb), p, want_x), f"A k {(ra['kmin'], ra['kmax'])}, B k {(rb['kmin'], rb['kmax'])}, P {p}")
+    C = A.copy()
+    C[:, P:] = np.diag(np.full(n, 5.0))[:, P:] + 0.01 * np.tril(rng.standard_normal((n, n)), -1)[:, P:]
+    C[50, 50] = 1e4                                         # a larger pivot among C's own columns
+    dC, pmC, lnC = lu_pivots(C)
+    rc = describe(dC, pmC, p, "C")
+    check("selftest: extremes of C and A, expect=own", extremes_ok(dict(out=rc, m=ra), p, "own") and not extremes_ok(dict(out=rc, m=ra), p, "shared"),
+          f"C k {(rc['kmin'], rc['kmax'])}, A k {(ra['kmin'], ra['kmax'])}, P {p}")
     check("selftest: own pivots differ", not np.array_equal(dA[p:], dB[p:]), "pivots k >= P of A and B")
     check("selftest: float64 LU against the planted pmin, pmax, ln|det|", lu64_ok(ra, lnA, truth),
           f"pmin {ra['pmin']:.6e} (planted 1e-6), pmax {ra['pmax']:.6e} (1e3), sum ln {lnA:.9f} ({truth['ln']:.9f})")
@@ -142,6 +162,15 @@ def main():
         selftest()
         print(f"pivot_where --selftest{(' --mutate=' + mut) if mut else ''}: {'PASS' if not bad else 'FAIL'}")
         sys.exit(1 if bad else 0)
+    if "recheck" in opt:
+        d = json.load(open(opt["recheck"]))
+        ok = extremes_ok(dict(out=d["out"], m=d["mat"]), d["P"], opt.get("expect"))
+        check(f"extremes (recheck of {os.path.basename(opt['recheck'])}), expect={opt.get('expect')}", ok,
+              f"D_out k ({d['out']['kmin']}, {d['out']['kmax']}), D_m k ({d['mat']['kmin']}, {d['mat']['kmax']}), P {d['P']}")
+        print(f"pivot_where --recheck: {'PASS' if not bad else 'FAIL'}")
+        sys.exit(1 if bad else 0)
+    if opt.get("expect") not in ("shared", "own"):
+        sys.exit("pivot_where: --expect=shared|own is required (the outcome predicted before the run)")
     path, lam, outp = args[0], float(args[1]), args[2]
     sys.path.insert(0, os.getcwd())                         # run from hp/
     import mode_matched as mm
@@ -187,15 +216,13 @@ def main():
     dO, dM = desc["out"][0], desc["m"][0]
     check("prefix: pivots k < P bit-identical in the two matrices", P == 0 or np.array_equal(dO[:P], dM[:P]),
           f"{P} pivots; largest |difference| {float(np.abs(dO[:P] - dM[:P]).max()) if P else 0.0:.2e}")
-    same = (res["out"]["kmin"], res["out"]["kmax"]) == (res["m"]["kmin"], res["m"]["kmax"])
-    inside = all(res[w][q] < P for w in ("out", "m") for q in ("kmin", "kmax"))
-    check("extremes: the same columns in both matrices, inside the shared prefix", same and inside,
+    check(f"extremes, expect={opt['expect']}", extremes_ok(res, P, opt["expect"]),
           f"D_out k ({res['out']['kmin']}, {res['out']['kmax']}), D_m k ({res['m']['kmin']}, {res['m']['kmax']}), P {P}")
     gap = desc["out"][2] - desc["m"][2]
     own_gap = res["out"]["own"]["sum_ln"] - res["m"]["own"]["sum_ln"]
     print(f"ln|D_out| - ln|D_m|: {gap:.6f} in float64 (kernel {kern['out']['ln'] - kern['m']['ln']:.6f}); from k < P "
           f"{res['out']['shared']['sum_ln'] - res['m']['shared']['sum_ln']:.3e}, from k >= P {own_gap:.6f}", flush=True)
-    json.dump(dict(state=os.path.basename(path), lam=lam, n=n, M=c.M, K=c.K, match_node=c.m, P=P, differing_cols=cols, differing_rows=rows,
+    json.dump(dict(state=os.path.basename(path), lam=lam, n=n, M=c.M, K=c.K, match_node=c.m, P=P, differing_cols=cols, differing_rows=rows, expect=opt["expect"],
                    kernel=kern, out=res["out"], mat=res["m"], gap_f64=gap, gap_own=own_gap, checks_failed=bad,
                    info=n_info), open(outp, "w"), indent=1)
     print(f"pivot_where: {'PASS' if not bad else 'FAIL'}")
