@@ -1,0 +1,13 @@
+faithfulness (layout A against lib1204.sample_state at D 3.1000): bit for bit
+control: D 3.0500 layout Bp (nodes (0.0025, 0.005, 0.02, 0.1, 0.23, 0.3)), node 0.01 times 1 + 1e-2 cos 2 theta in the field's own component, A with it, Bp without
+   absp  (component p) sup R 0.183 (R): FIRES
+   absm  (component m) sup R 0.00671 (R): FIRES
+   am1   (component a) sup R 0.00407 (R): FIRES
+   e     (component p) sup R 0.279 (R): FIRES
+control: D 3.1000 layout B (nodes (0.0025, 0.01, 0.05, 0.16, 0.3)), node 0.02 times 1 + 1e-2 cos 2 theta in the field's own component, A with it, B without
+   absp  (component p) sup R -: not covered (not required)
+   absm  (component m) sup R -: DOES NOT FIRE
+   am1   (component a) sup R 0.0215 (S): FIRES
+   e     (component p) sup R 0.143 (R): FIRES
+controls FAILED: stop
+exit 1

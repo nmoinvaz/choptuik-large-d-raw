@@ -203,3 +203,57 @@ the run says DRIFT (q <= 0.2 is the line, T = 0.01 and the real-data outcome rul
 - The secondary D set (3.25, 3.175, 3.125, 3.1125, 3.0875, 3.06875, 3.0625, 3.0475, 3.044375, 3.04375) is not run before the primary verdict is
   written; it is reported separately if run.
 
+
+## Amendment 5 (15:35 UTC 05 Dec 2026, after the real-data run of 15:30 UTC, before the check below)
+
+The real-data run (`scripts/real_primary.log`, exit 0) printed a node-set spread of 0 for |m| and e at D 3.1. It is vacuous: the three
+stored files share every node at or below x = 0.3 (file 1 against file 2 differ by at most 6.9e-18, file 1 against file 3 by exactly 0), and the
+pipeline reads nothing above 0.3 (XMAX). The check as written could not fail. For |p| and a - 1 it printed "NOT resolved" only because R is
+undefined there (open interval or window short of XMIN), not because the files differ.
+
+Replacement (C7b), written before it is run:
+- Layout B marches the same state from every second node of the pipeline's range (x = 0.0025, 0.01, 0.05, 0.16, 0.3 for the nodes at or
+  below 0.3), so each segment is twice as long and the nodes 0.005, 0.02, 0.1, 0.23 are not used. Same integrator and tolerances.
+- At each of the six D of chain H and each field: sup R of layout B against layout A (the pipeline's), same window rule as the pairs
+  (variant R with FWHM widths, 41 x 41); a field with an open R at that D is measured with S. Bar sup R <= T/3 = 0.003333, as C7.
+- Control (must fail): the D 3.1 state with the p node at x = 0.02 (used by A, skipped by B) multiplied by 1 + 1e-3 on the whole half grid; sup R
+  of B against A on that state must exceed T/3 for |p|.
+- Consequence if a field fails the bar at a D: its pairs through that D are invalid for that field and the outcome is recomputed (UNRESOLVED
+  if fewer than two of the last three are valid). The primary outcomes in `real_primary.log` stand otherwise. Nothing else is changed.
+- The three-file spread stays in the log, labeled as the vacuous check it is.
+
+Amendment 5b (15:35 UTC 05 Dec 2026, still before C7b has been run): the control's corruption is a shape change, p at the node x = 0.02 multiplied by
+1 + 1e-2 cos(2 theta_j) on the half grid, not the uniform factor 1 + 1e-3 written above: a uniform factor on p is absorbed by R = f/h, so that
+control could stay silent for a reason that says nothing about the check. The bar (T/3) and the requirement (sup R > T/3 for |p|) are unchanged.
+Faithfulness control for the layout sampler, also required: with every node kept (skip 1) it must reproduce `lib1204.sample_state` bit for bit.
+
+Amendment 5c (15:37 UTC 05 Dec 2026, after the first c7b run stopped at its control, `scripts/c7b_run1.out`, and before the rerun): the Amendment 5b control did
+not fire for |p| because |p| has no R (nor S) at D 3.1 (open half-height interval in theta), so it could not be evaluated there, and the p
+corruption moved |m| by only 1.7e-3 (e 0.143, a - 1 0.0119). Cause: the control was placed where |p| is unmeasurable, and |m| does not follow p
+at first order. Nothing about the bar is changed. The control moves to D 3.05 (chain H, M 384), where all four fields have R or S, and corrupts the
+field's own component at the node x = 0.005 (used by layout A, skipped by B, below every peak at this D: 0.0105 to 0.0205), by
+1 + 1e-2 cos(2 theta_j): p for |p| and e, m for |m|, a for a - 1. Requirement: sup R (or S) of B against A exceeds T/3 for each of the four
+fields under its own corruption. A field that does not fire is reported as not covered by the check at that D.
+Layout B nodes at every D of chain H: 0.0025, 0.01, 0.05, 0.16, 0.3 (A: 0.0025, 0.005, 0.01, 0.02, 0.05, 0.1, 0.16, 0.23, 0.3 in all six).
+
+Amendment 5d (15:40 UTC 05 Dec 2026, after the second c7b run, `scripts/c7b_run2.out`, and before the next): that run's control fired for |p| (5.9e-3) and
+|m| (5.4e-3), missed a - 1 (2.7e-3, bar 3.33e-3) and read e at 2.8e-9, the uncorrupted value. Cause, checked on the grids
+(corrupt p: the field changes by 7.8e-3 at x = 0.0099, and by 0 at (x_pk, theta_pk) of e): each segment is marched from its own stored node, so a node
+that A uses and B skips changes only the field in A's segment that starts at it, here [0.005, 0.01]. The pulses at D 3.05 lie in [0.01, 0.02], whose
+segment starts at the node 0.01, kept by A and B alike: A and B march it identically (the |dh|/h = 0 entries). Layout B cannot test the pulses
+at D 3.05 and 3.045 by construction, so C7b at D <= 3.075 with B alone would pass without having looked.
+Changes (bars unchanged, T/3 = 0.003333):
+- A second layout B' keeps x = 0.0025, 0.005, 0.02, 0.1, 0.23, 0.3 and skips 0.01, 0.05, 0.16. A field's C7b value at a D is the larger of its sup R
+  against B and against B'.
+- Controls, each field under the corruption of its own component by 1 + 1e-2 cos(2 theta): B' at D 3.05 with the node 0.01 (all four fields must
+  fire); B at D 3.1 with the node 0.02 (|m|, a - 1 and e must fire; |p| has no R or S at D 3.1 and is reported as not covered). A field that does
+  not fire in a control has not been tested by that layout at that D: the bar cannot be read as passed for it, and this is reported.
+- Run 2's control is kept as `c7b_run2.out`. Its e result is what it measured, a node that A and B read the same way.
+
+Amendment 5e (15:42 UTC 05 Dec 2026, after the third c7b run, `scripts/c7b_run3.out`, and before the next): B' fired for all four fields at D 3.05 (|p| 0.183,
+|m| 6.7e-3, a - 1 4.1e-3, e 0.279). B at D 3.1 fired for a - 1 (0.0215, S) and e (0.143) and did not fire for |m|: the corrupted |m| pulse has no R
+there (its half-height interval is open), and B shares the node 0.01 with A, below the |m| peak (0.0159), so B reaches only the part of its window
+above x = 0.02. The Amendment 5d requirement that B fire for |m| at D 3.1 is replaced by what its last bullet already says: coverage is per
+layout and field. Requirement now: every field fires in at least one layout's control (it does: |p|, |m| in B', a - 1 and e in both), and a field
+that does not fire in a layout's control is reported as not covered by that layout. Bars, window rule and the max over the two layouts are unchanged.
+Disclosed: each control runs at one D (B' at 3.05, B at 3.1) and its coverage is taken to hold at the other D, which this amendment does not test.

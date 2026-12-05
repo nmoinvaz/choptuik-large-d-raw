@@ -1,0 +1,38 @@
+faithfulness (skip 1 against lib1204.sample_state at D 3.1000): bit for bit
+control (D 3.0500, node 0.005 times 1 + 1e-2 cos 2 theta in the field's own component, A with it, B without); layout B nodes [0.0025, 0.01, 0.05, 0.16, 0.3]
+   absp  (component p) sup R 0.00594 (R) (bar 0.003333): FIRES
+   absm  (component m) sup R 0.00536 (R) (bar 0.003333): FIRES
+   am1   (component a) sup R 0.00269 (R) (bar 0.003333): DOES NOT FIRE
+   e     (component p) sup R 2.8e-09 (R) (bar 0.003333): DOES NOT FIRE
+D 3.2000 M 192 layout B nodes ['0.0025', '0.01', '0.05', '0.16', '0.3']
+   absp  sup R -  |dh|/h 3.16e-12  FAIL (not resolved)
+   absm  sup R -  |dh|/h 3.41e-16  FAIL (not resolved)
+   am1   sup R 7.64e-08 (S)  |dh|/h 3.35e-14  ok
+   e     sup R 1.89e-07 (R)  |dh|/h 3.49e-11  ok
+D 3.1500 M 256 layout B nodes ['0.0025', '0.01', '0.05', '0.16', '0.3']
+   absp  sup R -  |dh|/h 1.87e-12  FAIL (not resolved)
+   absm  sup R -  |dh|/h 9.85e-15  FAIL (not resolved)
+   am1   sup R 3.03e-08 (S)  |dh|/h 4.34e-14  ok
+   e     sup R 2.31e-07 (R)  |dh|/h 1.06e-12  ok
+D 3.1000 M 320 layout B nodes ['0.0025', '0.01', '0.05', '0.16', '0.3']
+   absp  sup R -  |dh|/h 3.77e-13  FAIL (not resolved)
+   absm  sup R 1.23e-12 (R)  |dh|/h 0.00e+00  ok
+   am1   sup R 2.96e-08 (S)  |dh|/h 1.26e-13  ok
+   e     sup R 6.06e-07 (R)  |dh|/h 2.41e-12  ok
+D 3.0750 M 320 layout B nodes ['0.0025', '0.01', '0.05', '0.16', '0.3']
+   absp  sup R -  |dh|/h 4.57e-15  FAIL (not resolved)
+   absm  sup R 9.73e-13 (R)  |dh|/h 0.00e+00  ok
+   am1   sup R 2.74e-08 (S)  |dh|/h 8.21e-14  ok
+   e     sup R 7.5e-08 (R)  |dh|/h 4.35e-12  ok
+D 3.0500 M 384 layout B nodes ['0.0025', '0.01', '0.05', '0.16', '0.3']
+   absp  sup R 1.5e-09 (R)  |dh|/h 0.00e+00  ok
+   absm  sup R 4.11e-13 (R)  |dh|/h 0.00e+00  ok
+   am1   sup R 1.01e-08 (R)  |dh|/h 7.20e-14  ok
+   e     sup R 2.8e-09 (R)  |dh|/h 0.00e+00  ok
+D 3.0450 M 384 layout B nodes ['0.0025', '0.01', '0.05', '0.16', '0.3']
+   absp  sup R 5.19e-10 (R)  |dh|/h 0.00e+00  ok
+   absm  sup R 3.15e-08 (R)  |dh|/h 8.72e-14  ok
+   am1   sup R 2.29e-12 (R)  |dh|/h 0.00e+00  ok
+   e     sup R 5.29e-10 (R)  |dh|/h 0.00e+00  ok
+bar T/3 = 0.003333: 6 of 24 field-D entries fail
+exit 2

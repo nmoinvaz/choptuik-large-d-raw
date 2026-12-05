@@ -1,0 +1,42 @@
+faithfulness (layout A against lib1204.sample_state at D 3.1000): bit for bit
+control: D 3.0500 layout Bp (nodes (0.0025, 0.005, 0.02, 0.1, 0.23, 0.3)), node 0.01 times 1 + 1e-2 cos 2 theta in the field's own component, A with it, Bp without
+   absp  (component p) sup R 0.183 (R): fires
+   absm  (component m) sup R 0.00671 (R): fires
+   am1   (component a) sup R 0.00407 (R): fires
+   e     (component p) sup R 0.279 (R): fires
+control: D 3.1000 layout B (nodes (0.0025, 0.01, 0.05, 0.16, 0.3)), node 0.02 times 1 + 1e-2 cos 2 theta in the field's own component, A with it, B without
+   absp  (component p) sup R -: not covered (not required)
+   absm  (component m) sup R -: not covered (not required)
+   am1   (component a) sup R 0.0215 (S): fires
+   e     (component p) sup R 0.143 (R): fires
+coverage: absp by Bp, absm by Bp, am1 by B+Bp, e by B+Bp
+D 3.2000
+   absp  B -  Bp -  max |dh|/h 3.2e-12  NOT RESOLVED (no R or S, or above the bar)
+   absm  B -  Bp -  max |dh|/h 3.4e-16  NOT RESOLVED (no R or S, or above the bar)
+   am1   B 7.64e-08 (S)  Bp 4.2e-08 (S)  max |dh|/h 3.4e-14  ok
+   e     B 1.89e-07 (R)  Bp 2.9e-09 (R)  max |dh|/h 3.5e-11  ok
+D 3.1500
+   absp  B -  Bp -  max |dh|/h 1.9e-12  NOT RESOLVED (no R or S, or above the bar)
+   absm  B -  Bp -  max |dh|/h 9.8e-15  NOT RESOLVED (no R or S, or above the bar)
+   am1   B 3.03e-08 (S)  Bp 3.48e-11 (S)  max |dh|/h 4.3e-14  ok
+   e     B 2.31e-07 (R)  Bp 1.87e-09 (R)  max |dh|/h 1.1e-12  ok
+D 3.1000
+   absp  B -  Bp -  max |dh|/h 3.8e-13  NOT RESOLVED (no R or S, or above the bar)
+   absm  B 1.23e-12 (R)  Bp 3.88e-08 (R)  max |dh|/h 2.0e-14  ok
+   am1   B 2.96e-08 (S)  Bp 2e-12 (S)  max |dh|/h 1.3e-13  ok
+   e     B 6.06e-07 (R)  Bp 2.92e-10 (R)  max |dh|/h 2.4e-12  ok
+D 3.0750
+   absp  B -  Bp -  max |dh|/h 1.0e-12  NOT RESOLVED (no R or S, or above the bar)
+   absm  B 9.73e-13 (R)  Bp 1.54e-07 (R)  max |dh|/h 1.6e-15  ok
+   am1   B 2.74e-08 (S)  Bp 3.03e-13 (S)  max |dh|/h 8.2e-14  ok
+   e     B 7.5e-08 (R)  Bp 1.65e-10 (R)  max |dh|/h 4.3e-12  ok
+D 3.0500
+   absp  B 1.5e-09 (R)  Bp 1.66e-07 (R)  max |dh|/h 6.0e-14  ok
+   absm  B 4.11e-13 (R)  Bp 3.08e-07 (R)  max |dh|/h 3.5e-14  ok
+   am1   B 1.01e-08 (R)  Bp 4.06e-13 (R)  max |dh|/h 7.2e-14  ok
+   e     B 2.8e-09 (R)  Bp 1.44e-07 (R)  max |dh|/h 8.3e-14  ok
+D 3.0450
+   absp  B 5.19e-10 (R)  Bp 4.36e-07 (R)  max |dh|/h 2.5e-15  ok
+   absm  B 3.15e-08 (R)  Bp 4.06e-08 (R)  max |dh|/h 8.7e-14  ok
+   am1   B 2.29e-12 (R)  Bp 3.2e-08 (R)  max |dh|/h 5.5e-14  ok
+   e     B 5.29e-10 (R)  Bp 1.12e-06 (R)  max |dh|/h 2.1e-13  ok
