@@ -59,3 +59,22 @@ c13 - shift13, and the constant 2e-15 covers the node iff |c13 - shift13| <= 2e-
 
 Two chains of four stages, about 25 min each at 2 threads; started by sched.sh list2.txt as slots free after the plan-1 jobs (the
 first scheduler has launched its last line). The crossing nodes only after A's result.
+
+## Addendum at 07:27 UTC 5 Dec: nodes A and B done, crossing nodes started (written before the D 38 and D 39 runs)
+
+| node | measured c13 | predicted | verdict |
+|---|---|---|---|
+| A, D 36.0732 | -5.3092e-15 | between -2.3e-15 and -6.0e-15 | inside the band; the offset of the stored row, -5.3092e-15, exceeds 2e-15: not covered |
+| B, D 47.0082 | +7.4061e-16 | \|c13\| < 1.0e-15 | inside the band; covered |
+
+A exceeds 2e-15, so the crossing nodes run. The model of the first paragraph (rate 0.2235 per D from D 25 and D 40) gave -3.76e-15 at
+D 36.07: the measured value is 1.41 times larger, so the model's crossing (D 38.90) is too early. Refit through the two measured
+nodes D 36.0732 and D 40.0201 only: rate ln(5.3092/1.5571)/3.9469 = 0.3108 per D, |c13| = 2e-15 at D 39.21, 2.9e-15 at D 38.0204 and
+2.1e-15 at D 39.0019. A guess from two points, not a fit. The pass bands stay those written above (D 38.0204: |c13| 2.0e-15 to
+3.0e-15, negative; D 39.0019: 1.5e-15 to 2.4e-15, negative); a node outside its band is a miss.
+
+Reading of the result, fixed now: if the offset at D 39.0019 exceeds 2e-15 the crossing lies between D 39.0019 and D 40.0201, and the
+rows with a too small err number at least 35 and at most 48 (rows with the constant err in [35.353229, D 39.0019) and
+[35.353229, D 40.0201)). If it is inside 2e-15, the crossing lies between D 38.0204 and D 39.0019, and the count is between 22 and 35.
+There is no stored state between the integer-D files, so no third node unless t5 asks. Below D 36.0732 the offset is not measured;
+the same two-node rate puts it at 6.6e-15 at D 35.353, a prediction, not a measurement.
