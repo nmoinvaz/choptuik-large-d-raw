@@ -11,4 +11,4 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1206
 - `diag/`: leave-one-out (`diag_real_loo.out`) and the held-out statistic's plant check. `final/`: the final reports, gap checks by D, the
   independent evaluation (`eval_check_*.out`) and the ladder rows' D-shift test.
 - `coef/`: the three coefficient files (copies of `hp/data/formula_cut_refit_ns-18.2_*.json` at `wip/i1206`) and the fit logs.
-- `run_*.log`: the driver logs. The clock of the run is 5 Dec 2026, 16:00 to 18:00 UTC.
+- `run_*.log`: the driver logs.
