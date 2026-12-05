@@ -89,3 +89,10 @@ Both end between 21:55 and 22:15 UTC. C 1.70069673254263597782757225787858244404
 D 179.5 result (graded after the D 180 pair's launch): direct 1.700852723883173478566077830762556148487, C 1.700852723883173495809261044863463083058: -1.724e-17 = 0.1449 E (predicted 0.14 to 0.15); err_sum 1.203e-20 (predicted 3.5e-20 to 6e-20: a third of it; err_xcheck_M 1.199e-20);
 final od F 4.5e-53; gate 810 to 910 6.95e-71; guess -2.7298e-8 as modelled, 3 iterations; c19 +5.53e-21, c21 +3.72e-23, c23 -1.261e-25 (model 1.28e-25), h23 one step, h25 released. All bars pass; controls fire (Delta + 3e-16 fails B1: the walk's 1e-16 stays within E = 1.19e-16, F x 1e20 fails B2a, guess x 1e3 fails G).
 #1206 formula (K 48) 1.700852723883173478662129: direct - formula = -9.605e-20 = -7.98 err_sum; against K 56 (K 48 - 8.6e-20): -1.005e-20 = -0.84 err_sum.
+
+## D 180.0 by two methods: actual (grade_pair.txt in I1220-win2)
+
+Walk 20:48:27 to 21:47:47 UTC, 59.3 min (predicted 68); chain 20:48:27 to 21:43:46, 55.3 min (predicted 74): gate + h5-h13 15.6 min (23), tail 34.8 (45), k* 4.9 (6). The walk: gate + h5-h11 6.5, h13 7.9, tail 39.3, k* 5.5. The second test's +33% for the chain-started h5-h13 stages (22.7 against 17.0 min) was not repeated: 15.6 min against the walk's 14.4 (+8%).
+|Delta_chain - Delta_walk| 1.445e-37, bar 6.677e-20, PASS; err_sum 3.338e-20 each (predicted 3.5e-20 to 5.5e-20); share of E 0.1435 (predicted 0.15 to 0.16). direct - K 48 -9.19e-20 = -2.75 err_sum, direct - K 56 -9.7e-21 = -0.29 err_sum.
+Note before the D 100 launch (21:48 UTC): the D 100 prediction's sentence that the M shift "crosses zero near D 183 and grows in magnitude below" rested on D 179.5 and D 150; D 180.0 (-3.33e-20) is not on that line (D 179.5 is -1.20e-20), so the M shift is not a smooth trend and the linear extrapolation to D 100 (-4e-19) is weaker than I wrote. The prediction text stands as pushed (07a0d806c); the range 1e-19 to 5e-19 is probably too high, and B3 may well pass at D 100: unknown.
+D 100.0 started 21:48:56 UTC at 6 threads beside D 100000, as predicted before the launch (07a0d806c): 58 min, end about 22:47.

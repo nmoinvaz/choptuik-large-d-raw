@@ -93,7 +93,7 @@ Both started 20:48:25 UTC, 6 threads each, beside D 100000. Walk: degree 2 from 
 | B1 \|direct - C\| (C 1.700696732542635977827572, E 1.1344e-16) | 1.628e-17 = 0.1435 E | 1.628e-17 = 0.1435 E |
 | B2: final od F; gate; err_xcheck_M / err_sum | 5.9e-53; 6.94e-71; 0.999 | 5.9e-53; 6.94e-71; 0.999 |
 | wall (predicted) | 59.3 min (68): gate + h5-h11 6.5, h13 7.9, tail 39.3, k* 5.5 | 55.3 min (74): gate + h5-h13 15.6, tail 34.8, k* 4.9 |
-| outer steps h5 h7 h9 h11 h13 | read from the logs | read from the logs |
+| outer steps h5 h7 h9 h11 h13 | 2 2 2 1 5 (D 179.5 walk: 3 2 2 2 4) | 3 3 2 2 4 |
 
 Rule A: |chain - walk| = 1.445e-37 against the bar 6.677e-20 (the two err_sums): PASS, 2e-18 of the bar. Control: chain + 3 x bar fails A (3.0000 bars). Both pass B1 to B3. Predicted difference under 1e-21; found 1.4e-37.
 Against the #1206 formula (D 180.0: K 48 1.700696732542635961638244637, K 56 1.700696732542635961556086692): direct - K 48 = -9.189e-20 = -2.753 err_sum; direct - K 56 = -9.735e-21 = -0.292 err_sum (both solves, to the last printed digits).
