@@ -1,0 +1,6 @@
+39c39
+<   [ -s $GS ] || nice -n 10 $PY -u form_s_lastnode.py guess $O/guess --D $D --mob $A --ks $KS --kc $KC --deg 2 \
+---
+>   [ -s $GS ] || nice -n 10 $PY -u form_s_lastnode.py guess $O/guess --D $D --mob $A --ks $KS --kc $KC --deg ${DEG:-2} \
+46a47
+> [ "${STOP_AFTER:-}" = jump ] && exit 0      # the degree test (#1177 below D 216): the guess and the jump only

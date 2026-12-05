@@ -74,3 +74,37 @@ Totals at 3 threads beside D 100000, sequential: four steps to D 179.5, 8.5 to 9
 ## 7. What I ask t5 to decide
 
 (a) First step D 206 under the recipe (section 2) or the degree-3 test first (section 4); (b) h25 by (i) or (ii); (c) 4 threads for step 1; (d) whether the chain stops at D 180 (the fourth step, or the first or second of the degree-3 option) or goes on to D 150.
+
+## 8. Step 0, the degree-3 test: its pass rule and controls, written before the run (t5's order of 16:0x UTC: (a) the test first, (b) KMAX 25 from the first step that needs it, (c) step 1 at 4 threads and one later step at 6, (d) stop at D 180 and report)
+
+The run. `run_point_deg.sh` (this folder's `below216/`) calls `tools_deg/ladder_new.sh`, a copy of the pinned `ladder_new.sh` (blob 3039e5b9) with two edits and nothing else, which the script checks (the copy less its two edits hashes to 3039e5b9; the copy is blob ce3beb8a9cbcdbf6e3c2d719b6d609a9c2f12172):
+`--deg 2` of the guess becomes `--deg ${DEG:-2}`, and the line `[ "${STOP_AFTER:-}" = jump ] && exit 0` follows the converged-jump check. `form_s_lastnode.py` and the rest of the pinned tools are not touched (ladder_point2.sh, kstar_stage.sh and kmax_rule.py by blob).
+Same HP (d40a9c62 + ks_gate 3b3bfc60), kernel (`site_d100k`), venv, 4 threads. The jump is the recipe's (`form_s.py jump`, dd then qd, at most 12 steps); no tail.
+
+The cases (sources are M 32 h13 states except D 250's h31; blobs: P1 364bdd67, P2 c49818ae, P3 3dd11cbb, D 253.068 9b89cda8, D 250 32b25094, D 255.055 6a144742):
+| case | D | degree | sources |
+|---|---|---|---|
+| P3 deg 2 | 216.13125 | 2 | P2, P1, D 250 (mm5's) |
+| P3 deg 3 | 216.13125 | 3 | P2, P1, D 250, D 253.068 |
+| P3 deg 3 shifted | 216.13125 | 3 | the same with D 250's zh multiplied by 1 + 1e-7 |
+| P2 deg 2 | 228.13125 | 2 | P1, D 250, D 253.068 (mm5's) |
+| P2 deg 3 | 228.13125 | 3 | P1, D 250, D 253.068, D 255.055 |
+| P2 deg 3 shifted | 228.13125 | 3 | the same with D 250's zh multiplied by 1 + 1e-7 |
+
+mm5's degree-2 numbers (their `pre.log`/`jump.log`): the guess's max |F| per block (double-double, seven blocks)
+P3: 4.5e-10 4.7e-10 7.2e-10 1.4e-09 3.0e-09 2.5e-08 6.6e-17; P2: 1.1e-09 7.9e-10 8.4e-10 1.2e-09 1.9e-09 1.2e-07 2.9e-16.
+The jump: three dd iterations (it 0 to it 2), end state qd max |F| 5.3e-29 (P3) and 2.4e-29 (P2), converged; start Delta off the converged Delta by 2.98e-8 (P3) and 1.82e-8 (P2); the model's degree-3 prediction is +2.08e-10 and +8.73e-11.
+
+Pass rule (both P3 and P2 must meet all of it):
+- R1: each of the seven per-block max |F| of the degree-3 guess is at most mm5's degree-2 value in the same block.
+- R2: the jump converges in at most three dd iterations (mm5's), with "converged" in its log and a qd end state of max |F| at most 1e-28.
+- Setup check, before R1 and R2 count: the degree-2 cases reproduce mm5's guess |F| per block to two digits and converge in three iterations (win2's kernel against mm5's), and their converged Delta equals mm5's to 1e-18 (the end state's first-order Delta bound is 7e-20 and 3e-20; P3 1.691313033268791525275652300278453648937, P2 1.688846839838170556543138893765397417816, the held jump's values). If the setup check fails the test is void and I report that.
+- Control: each degree-3 shifted case must fail R1 (some block's |F| above mm5's). If a shifted case passes R1 the rule cannot fail and the test is void.
+- The Delta distance of the degree-3 guess from its converged Delta is reported against the model's +2.08e-10 (P3) and +8.73e-11 (P2); it is information, not part of the rule.
+
+Pass: the chain runs at degree 3 with P3, P2, P1 and D 250 as the sources of step 1, which is D 180.0 only (then stop and report; D 154.5 waits for you). Fail, or a void test: the degree-2 chain of section 2, D 206 first (needs your word again after the report).
+
+Step 1 if it passes (D 180.0, 4 threads, KMAX 25 since the c23 model gives 1.32e-25 against the cap 1e-25, `ladder_new_deg.sh` with DEG=3, a copy of the same tools):
+guess − C +9.03e-9 (the model, from the four sources), C 1.700696732542635977827572257878582444048, E 1.1343729421193525e-16 (F_t 1.00), predicted share of E 0.124 to 0.132 (|direct − C| 1.4e-17 to 1.5e-17), B1 |direct − C| ≤ E; G: the guess more than 10 times 9.0e-9 off the converged jump, or a jump that does not converge, stops it;
+B2 and B3 as in section 5; the stage times are written before the run in `predicted_times.md` (mm5's P3 stages scaled by 1 + 0.0063 (245.64 − D) = 1.41 and win2's factor for 4 threads, about 1.0 to 1.15: about 105 to 130 min with h25), the log read at twice each.
+One message per solve; the raw folder `I1177-win2/below216/D180.0`.
