@@ -1,0 +1,1419 @@
+From 03adcc483482561647669e5eb242e0502378951d Mon Sep 17 00:00:00 2001
+From: Nathan Moinvaziri <nathan@nathanm.com>
+Date: Fri, 4 Dec 2026 23:21:15 -0800
+Subject: [PATCH] Quote Delta_inf as 1.6438937454 +- 3.0e-9 from the fits to D
+ 67.77
+
+The 48 fits of hp/dinf_budget.py now read the 1199 rows to D = 67.767091,
+with the planted-truth test of hp/planted_dinf_w67.py (#1189). The
+README, both papers, the checks, the figures and the scripts that take
+the value follow it. Scripts that test the old window keep its numbers.
+---
+ README.md                               |  91 +++++++++++++--------
+ check_numbers.py                        | 104 +++++++++++++++---------
+ hp/dinf_budget.py                       |  56 +++++++++----
+ hp/dinf_check.py                        |  10 ++-
+ hp/error_methods.svg                    |   2 +-
+ hp/fractional_powers.py                 |   5 +-
+ hp/planted_dinf.py                      |  19 +++--
+ hp/planted_dinf_w67.py                  |   4 +-
+ hp/plot_error_methods.py                |   2 +-
+ notes/CLOSED_FORMS.md                   |   2 +-
+ notes/DINF_ANALYTIC.md                  |   4 +-
+ notes/DINF_WINDOW.md                    |  10 ++-
+ notes/FORMULA_FORMS.md                  |   4 +-
+ notes/LARGE_D_BASICS.md                 |   9 +-
+ notes/LARGE_D_WALL.md                   |   2 +-
+ notes/LIT_GAPS_DSS.md                   |   2 +-
+ notes/LIT_GAPS_EEG.md                   |   4 +-
+ notes/PLANTED_SELECTION.md              |   4 +-
+ notes/SECOND_ORDER.md                   |   6 +-
+ paper/math/main.tex                     |  16 ++--
+ paper/physics/main.tex                  |  42 ++++++----
+ reproduce_readme.py                     |  21 ++---
+ solver/delta.svg                        |   6 +-
+ solver/delta_print.svg                  |   4 +-
+ solver/extrapolation.svg                |   4 +-
+ solver/inner_pert/nnlo_closed_form.py   |   2 +-
+ solver/inner_pert/second_order_eeg.py   |   4 +-
+ solver/inner_pert/second_order_fits.py  |  11 +--
+ solver/inner_pert/second_order_table.py |   2 +-
+ solver/lit_gaps/eeg_consistency.py      |   4 +-
+ solver/lit_gaps/nlo_condition_check.py  |   4 +-
+ solver/physics.svg                      |   2 +-
+ solver/plot_delta.py                    |  10 +--
+ solver/plot_extrapolation.py            |   4 +-
+ solver/plot_physics.py                  |   2 +-
+ 35 files changed, 272 insertions(+), 206 deletions(-)
+
+diff --git a/README.md b/README.md
+index 980b01eb..e3d6b6f9 100644
+--- a/README.md
++++ b/README.md
+@@ -4,7 +4,7 @@
+ 
+ Papers (drafts, not yet reviewed):
+ 
+-- **Physics:** [*Choptuik's echo period and critical exponent at large dimension: evidence for Δ∞ = 1.643893746 and an
++- **Physics:** [*Choptuik's echo period and critical exponent at large dimension: evidence for Δ∞ = 1.643893745 and an
+   r²-shift symmetry behind γ∞ = 1/2*](paper/physics/dss_physics.pdf). The computed Δ(D) and γ(D), the formula, the
+   limit D → ∞, the large-D picture and other matter.
+ - **Mathematics:** [*The echo period of Choptuik's critical solution at large dimension: a selection rule and a
+@@ -18,7 +18,7 @@ harmonics 5–13 of the centre field on a fit, to D = 259.899, below a fold of i
+ (numerical evidence). Full solves of the whole system, one D at a time, reach from D = 250 to 2×10⁴.
+ 
+ - One rational formula in 1/(D − 2) fits its echo period Δ(D) and critical exponent γ(D) for every D ≥ 4.
+-- If Δ is analytic in 1/D, its limit is Δ∞ = 1.643893746 ± 1.5×10⁻⁸. That is finite, against the published
++- If Δ is analytic in 1/D, its limit is Δ∞ = 1.6438937454 ± 3.0×10⁻⁹. That is finite, against the published
+   conjecture Δ → 0. Under the same assumption the full solves from D = 250 to 8000 give
+   Δ∞ = 1.643893745125357513722869 ± 5.9×10⁻²⁴, inside that bar.
+ - γ → 1/2 is explained by an exact symmetry of the D = ∞ equations.
+@@ -92,7 +92,7 @@ Each ± says what kind of bar it is.
+ |---|---|---|---|---|
+ | Δ(D), γ(D) computed | 1199 double-double points, D = 8.25–67.77; 67 values of γ; points below D = 4 to 3.044; 25 full solves, D = 250–2×10⁴ | numerical evidence | below D = 8.25 the change from the next resolution, per point; above, the size of the resolution and freezing checks near each D; for the full solves an error sum, a first-order estimate up to the released harmonics and an extrapolated tail past them | [Values](#values), [Below D = 4](#below-d--4-and-the-limit-d--3) |
+ | One formula for all D ≥ 4 | a rational function of 1/(D − 2), 11 constants for Δ and 9 for γ | numerical evidence (an empirical fit) | its misfit on points it never saw | [The formula](#the-formula) |
+-| The limit of Δ | Δ∞ = 1.643893746 ± 1.5×10⁻⁸ | conditional on Δ analytic in 1/D | the spread of 48 fit choices, corrected by a planted-truth test | [Is the period analytic in 1/D?](#is-the-period-analytic-in-1d) |
++| The limit of Δ | Δ∞ = 1.6438937454 ± 3.0×10⁻⁹ | conditional on Δ analytic in 1/D | the spread of 48 fit choices, corrected by a planted-truth test; an estimator range, not a bound | [Is the period analytic in 1/D?](#is-the-period-analytic-in-1d) |
+ | The limit of Δ from the full solves | Δ∞ = 1.643893745125357513722869 ± 5.9×10⁻²⁴, from 20 full solves, D = 250–8000 | conditional on Δ analytic in 1/D | the spread of up to 12 candidate fits times a factor of 2.7 calibrated on planted truths; an estimator, not a bound | [Is the period analytic in 1/D?](#is-the-period-analytic-in-1d) |
+ | The limit of γ | γ∞ = 1/2 to about 5×10⁻⁷ | numerical evidence; explained given Conjecture 1 and one unstable mode | fit spread | [Proposition 5](#proposition-5-the-unstable-mode-at-infinite-d-is-exact), [GAMMA.md](GAMMA.md) |
+ | The 1/D expansion fixes no period | Propositions 1–4 | proved (parts checked symbolically) | — | [Large D](#large-d-what-the-1d-expansion-can-and-cannot-see) |
+@@ -332,9 +332,9 @@ As D → ∞ (ε → 0):
+ ```
+ 
+ ```math
+-\Delta_\infty = 1.643893746 \pm 0.000000015,
++\Delta_\infty = 1.6438937454 \pm 0.0000000030,
+ \qquad
+-\omega_\infty = \frac{2\pi}{\Delta_\infty} = 3.82213590 \pm 0.00000004,
++\omega_\infty = \frac{2\pi}{\Delta_\infty} = 3.822135904 \pm 0.000000007,
+ \qquad
+ \gamma_\infty = \frac{1}{2} .
+ ```
+@@ -491,7 +491,7 @@ power law Δ = c (D − 3)^α holds the local exponent (D − 3)Δ′/Δ at α f
+ | 70 | 1.78693476494 | 0.490552 |
+ | 100 | 1.7450264844 | 0.493134 |
+ | 1000 | 1.654240854146 | 0.499250 |
+-| ∞ | 1.643893746 ± 0.000000015 | 1/2 (free fits: to about 5×10⁻⁷) |
++| ∞ | 1.6438937454 ± 0.0000000030 | 1/2 (free fits: to about 5×10⁻⁷) |
+ | ∞, full solves | 1.643893745125357513722869 ± 5.9×10⁻²⁴ | |
+ 
+ **Every value of Δ** we computed, from D = 3.04375 to 5×10⁴, is in
+@@ -774,10 +774,10 @@ number types, and why their precision has to grow with D.
+ 
+ </details>
+ 
+-- **How good the values are.** Δ is computed at 1199 points from D = 8.25 to 67.77.
+-  The 857 points up to D = 61.03 fit smooth curves to about 4×10⁻¹⁵ (degree 18–20 on D ≤ 60.1), not 10⁻²⁰, with an
+-  estimated error per point of 10⁻¹⁶ to a few 10⁻¹⁵. The 342 above them, from the continuation toward D = 70, are not
+-  used in the fits.
++- **How good the values are.** Δ is computed at 1199 points from D = 8.25 to 67.77. The 857 points up to D = 61.03 fit
++  smooth curves to about 4×10⁻¹⁵ (degree 18–20 on D ≤ 60.1), not 10⁻²⁰, with an estimated error per point of 10⁻¹⁶ to a
++  few 10⁻¹⁵. The 342 above them, from the continuation toward D = 70, carry up to 2×10⁻¹⁵ and enter only the 48 fits of
++  Δ∞ ([below](#is-the-period-analytic-in-1d)), not these smooth-curve fits.
+   - Points between D = 27 and 35.2, solved before the freezing, carry up to 10⁻¹⁴ from the weak directions. About 25 of
+     them sit visibly off their neighbours, and `hp/dd_fits_mp.py --clean` drops them (25 on today's file with
+     `--dmax=60.1`). The cleaning leaves errors up to 5×10⁻¹⁵ there.
+@@ -803,7 +803,8 @@ on the cleaned double-double points 10 ≤ D ≤ 45 (or ≤ 37.5) and compared w
+ it never saw. The table and the figure use the points up to D = 60.1, the data when they were made
+ (`hp/dd_fits_mp.py 10 45 --clean --dmax=60.1`, and `10 37.5 --clean --dmax=60.1` for the fourth column, on today's
+ file). The 94 points above 60.1, solved to a looser tolerance, are tested separately. They lie within 2.6×10⁻¹⁵ of the
+-degree-18 fit on D ≤ 60.1 (checks table above).
++degree-18 fit on D ≤ 60.1 (checks table above). The 342 points above D = 61.03 are not held out: they enter the 48 fits
++of Δ∞ below.
+ 
+ ![How well each model predicts double-double points it never saw](hp/heldout.svg)
+ 
+@@ -822,9 +823,10 @@ Every model fits its range to the level of the points, so the fit alone decides
+ - Their limits also jump with the degree, from 1.644 to 1.677 for $`(D-2)^{-1/2}`$ and from 1.64 to 2.63 for
+   $`D^{-1/2}`$ at degree 20–24 on the points to D = 60.1. So they give no usable Δ∞.
+ - Adding one non-analytic term ($`D^{-1/2}`$, $`D^{-3/2}`$, $`\ln D / D`$, $`\ln D / D^2`$ or $`e^{-D/4}`$) to the
+-  degree-16 series does not degrade the prediction (1.2–3.2×10⁻¹³ at D = 60) and keeps the limit within the quoted bar
+-  (1.643893736 to 1.643893754). The term's coefficient is not determined, since $`D^{-1/2}`$ gets 3×10⁻⁵ at degree 14
+-  and 6×10⁻⁷ at degree 16 (`hp/dd_fits_mp.py 10 45 --clean --mixed --dmax=60.1`).
++  degree-16 series does not degrade the prediction (1.2–3.2×10⁻¹³ at D = 60) and keeps the limit within 1×10⁻⁸ of the
++  quoted value (1.643893736 to 1.643893754; these fits end at D = 45, so they are not held to the bar of the fits to D =
++  67.77). The term's coefficient is not determined, since $`D^{-1/2}`$ gets 3×10⁻⁵ at degree 14 and 6×10⁻⁷ at degree 16
++  (`hp/dd_fits_mp.py 10 45 --clean --mixed --dmax=60.1`).
+ 
+ The transseries test and the data range of these fits are in [notes/DINF_FITS.md](notes/DINF_FITS.md).
+ 
+@@ -835,19 +837,22 @@ for 1/D at degree 16, 1.5×10⁻¹⁴ for 1/(D-2) at degree 18). Their limits ru
+ = 61.03.
+ 
+ The quoted limit comes from 48 fit choices. They vary the model (1/D, 1/(D-2)), the degree (the two lowest that reach
+-the noise), the lower and upper fit ends (D ≥ 10, 12, 15; D ≤ 60.1, 61.03) and cleaning on or off. Over them the limit
+-ranges over 1.643893744–1.643893763 (`hp/dinf_budget.py`), centred on 1.643893754. Fitting on D ≤ 45 alone pins it only
+-to 2.5×10⁻⁷. In synthetic data with a known limit (below) that centre comes out 0.8×10⁻⁸ too high every time, so the
+-quoted value is the centre less 0.8×10⁻⁸:
++the noise), the lower and upper fit ends (D ≥ 10, 12, 15; D ≤ 65.0, 67.77) and cleaning on or off. Over them the limit
++ranges over 1.6438937450–1.6438937506 (`hp/dinf_budget.py`), centred on 1.6438937478. Fitting on D ≤ 45 alone pins it
++only to 2.5×10⁻⁷. In synthetic data with a known limit (below) that centre comes out 1.7–2.6×10⁻⁹ too high, 2.4×10⁻⁹ on
++average, so the quoted value is the centre less 2.4×10⁻⁹:
+ 
+ ```math
+-\Delta_\infty = 1.643893746 \pm 0.000000015 .
++\Delta_\infty = 1.6438937454 \pm 0.0000000030 .
+ ```
+ 
+ The bar is an estimator range, not a calibrated error. It contains the planted limit in every graded case of both tests
+-and the whole 48-fit range except its top 2×10⁻⁹, which comes from an under-resolved fit. An independent review
+-([notes/NUMERICS_REVIEW.md](notes/NUMERICS_REVIEW.md)) found it fragile. Other reasonable rules for choosing the fits,
+-or removing the 168 points the runs themselves flag, widen it to 0.7–1×10⁻⁷.
++and the 48-fit range except its top 2.2×10⁻⁹, which is one fit: 1/(D-2) at degree 18 on D ≥ 10, D ≤ 65.0, uncleaned,
++the lower of the two degrees used, which the next degree moves by 4.6×10⁻⁹. Its size is set by the length of the fitted
++window: the same kind of 24 fits spread 1.2×10⁻⁸ on D ≤ 61.03, 5.5×10⁻⁹ on D ≤ 65.0 and 2.3×10⁻⁹ on D ≤ 67.77. Other
++reasonable rules for choosing the fits, or removing the 168 points the runs themselves flag, widened the bar of the fits
++on D ≤ 61.03 to 0.7–1×10⁻⁷ ([notes/NUMERICS_REVIEW.md](notes/NUMERICS_REVIEW.md) found it fragile); they have not been
++run on the window to D = 67.77.
+ 
+ The analytic form is the natural default. The large-D expansion of the equations has no other scale, and the only
+ structure the data show is a singularity on the negative D axis, near D ≈ −9 to −11. Nothing in the points up to D = 61
+@@ -857,17 +862,31 @@ But it is not proven. The period is selected by an exponentially small effect th
+ Ecker, Ecker and Grumiller conjecture Δ → 0 ([above](#relation-to-ecker-ecker--grumiller)). A proof needs the D → ∞
+ equations themselves.
+ 
+-A planted-truth test checks that bar ([`hp/planted_dinf.py`](hp/planted_dinf.py), log in
+-[`hp/data/planted_dinf.log`](hp/data/planted_dinf.log)). Synthetic Δ(D) with a known limit was put on the real D grid,
+-with noise and junk points like the real ones. Five extra structures were added, from a pole far away to a complex pole
+-pair and a log branch point near the data, plus one term outside the fitted model class. All six went through exactly
+-the same 48-fit procedure, and in all six the known limit lands inside the reported range. The range's centre sits
+-0.79–0.88×10⁻⁸ above it every time, which is the correction applied above. A second test with a truth not made by the
+-fitting code (the rational formula, carrying the real data's residual pattern) finds the same offset, 0.78×10⁻⁸
+-([`hp/review/rv2_planted.py`](hp/review/rv2_planted.py)).
+-
+-One of the pre-set criteria failed in every case. The cleaning step missed one of the 20 planted junk points, the one
+-placed at its 10⁻¹⁵ threshold. That is a limit of the cleaning, not of the bar.
++A planted-truth test checks that bar ([`hp/planted_dinf_w67.py`](hp/planted_dinf_w67.py), result in
++[`hp/data/planted_dinf_w67.json`](hp/data/planted_dinf_w67.json), notes in
++[notes/DINF_WINDOW.md](notes/DINF_WINDOW.md)). Synthetic Δ(D) with a known limit was put on the real D grid, the 1199
++points, with noise and junk points like the real ones. Five extra structures were added, from a pole far away to a
++complex pole pair and a log branch point near the data, plus one term outside the fitted model class. All six plants
++(these five and a plain one) went through exactly the same 48-fit procedure, with the pass rules written before the
++first run. One seed set the correction and the bar. In the five plants inside the model class the range's centre sits
++1.7–2.6×10⁻⁹ above the planted limit, 2.4×10⁻⁹ on average, which is the correction applied above. The bar is the larger
++of half the real range and the largest deviation from that average (7×10⁻¹⁰), rounded up to one figure. Two other seeds
++were held out, ten graded runs. In all ten the planted limit lies inside the range and the corrected centre lies within
++the bar of it, at most 8.6×10⁻¹⁰ away. The four controls fire: the same runs graded against a limit shifted by two bars
++and against a tenth of the bar, a grid with one row more, and the plant outside the model class at 10⁻³, which the bar
++does not cover.
++
++A second test with a truth not made by the fitting code (the rational formula, with the real data's residual pattern,
++with independent noise per band, and with a coherent 3×10⁻¹⁵ added above D = 60.1) puts the planted limit inside the
++range in all three, with the centre 3.4×10⁻⁹, −1.6×10⁻¹⁰ and +5×10⁻¹¹ above it
++([`hp/review/rv2_planted.py`](hp/review/rv2_planted.py) with `--window=67.767091`). The corrected value is within the
++bar of the planted limit in all three, the worst by 2.6×10⁻⁹. The margin is thin, and the offset depends on the noise
++structure: the first plant would fall outside the bar without the correction. The bar is conditional on the points above
++D = 60.1 being good to about 3×10⁻¹⁵, since a coherent error ten times larger puts the centre 1.8×10⁻⁸ below the planted
++limit.
++
++The junk criterion, which is not part of the pass rule, holds in one of the three seeds. The cleaning step misses the
++one planted junk point placed at its 10⁻¹⁵ threshold in the other two. That is a limit of the cleaning, not of the bar.
+ 
+ These limits are the Δ∞ quoted in [The formula](#the-formula) and [Values](#values).
+ 
+@@ -885,7 +904,7 @@ fits. On the 20 solves from D = 250 to 8000, if Δ is analytic in 1/D
+ - **The bar** is the larger of the candidates' half range and the central fit's propagated data error, times a factor
+   F = 2.7 calibrated on planted truths: rational ones, a nearer complex pole pair, a branch point and exponentially
+   small terms (run planted_X_s20 of [`hp/i1108/wfit.csv`](hp/i1108/wfit.csv)). It is an estimator, not a bound. The
+-  value lies inside the bar of the D ≤ 61 fits.
++  value lies inside the bar of the D ≤ 67.77 fits.
+ - **The far points.** The solves at D = 10⁴, Δ = 1.644930989750304408592326 (error sum 4.4×10⁻²⁶), and at
+   D = 2×10⁴, Δ = 1.644412438391850587614423 (5.5×10⁻²⁶), came after that fit. In the fit of all 22 solves
+   ([`hp/data/ladder_fit_real22.json`](hp/data/ladder_fit_real22.json)) each is compared with the prediction of the
+@@ -1456,7 +1475,7 @@ A computer-assisted certificate of the inner zero has a concrete route ([proof/A
+ fact taken from the literature. Then the one-harmonic selection condition has exactly one zero in the box (2.5421480475,
+ 0.7769940136) ± 10⁻⁹ in (A, ω/ω∞), it is simple, and it lies at A ∈ [2.54214804761338, 2.54214804761975], ω/ω∞ ∈
+ [0.776994013607438, 0.776994013612010]. Here ω∞ is the codes' reference value 2π/1.64389375, which differs from 2π/Δ∞ by
+-2.4×10⁻⁹ relative. The proof is computer-assisted in ball arithmetic:
++2.8×10⁻⁹ relative. The proof is computer-assisted in ball arithmetic:
+ - a validated Lohner integrator and Krawczyk's test certify one jump component at one radius (§9, redone on a lower
+   path in §11);
+ - an independent review checked it ([proof/A_review.md](proof/A_review.md)), and a separate C++ implementation with CAPD
+@@ -1711,7 +1730,7 @@ This is Weber's classical Stokes constant $`\sqrt{2\pi}/\Gamma(-\nu_W)`$ with $`
+   Taken together over the last nine orders, **ω*/ω∞ = 0.999975–1.00005, Δ∞ = 1.64387 ± 0.00006 (1.64381–1.64393) from
+   the D = ∞ inner equations alone** (the last two orders alone give 0.9999984–1.0000016). This is an estimator range
+   over nine orders, the planted functions and the ring-free completions, not a bound. It uses no input from the finite-D
+-  solutions, and their value, 1.643893746, lies inside it.
++  solutions, and their value, 1.6438937454, lies inside it.
+ 
+   The range assumes no zeros of S₁ nearer than x₀. Every ring that put zeros there was rejected. The rings just beyond
+   x₀ fitted to all the known coefficients put the zero inside the range, and survived one coefficient at a time
+diff --git a/check_numbers.py b/check_numbers.py
+index 413d8c3d..945b1237 100644
+--- a/check_numbers.py
++++ b/check_numbers.py
+@@ -122,7 +122,7 @@ def data_points():
+     rows = [r for r in list(open(os.path.join(ROOT, "hp/data/delta_dd.csv")))[1:] if ",lowD" not in r]
+     D = [float(r.split(",")[0]) for r in rows]
+     txt = [("README.md", "Δ is computed at 1199 points from D = 8.25 to 67.77"),
+-           ("README.md", "The 857 points up to D = 61.03 fit smooth")]
++           ("README.md", "The 857 points up to D = 61.03 fit")]
+     fit = [d for d in D if d <= 61.03]
+     return [("double-double points", len(D), 1199, 1, txt),
+             ("lowest D", min(D), 8.25, 0.01, txt),
+@@ -976,51 +976,66 @@ def gamma_tau_3044(path=None):
+             ("lambda * gamma, M' 160", float(rows[-1]["lam"]) * g[160], 1.0, 1e-12, [])]
+ 
+ 
+-DINF, BAR = 1.643893746, 1.5e-8
+-RANGE = (1.643893744, 1.643893763)
+-BIAS = 0.8e-8   # the correction applied to the centre of the 48-fit range (README, "Is the period analytic in 1/D?")
++DINF, BAR = 1.6438937454, 3.0e-9
++RANGE = (1.6438937450, 1.6438937506)   # the 48 fits of the window to D 67.767091 (hp/data/planted_dinf_w67.json, "real")
++BIAS = 2.405e-9   # the correction applied to the centre of the 48-fit range (README, "Is the period analytic in 1/D?"): the planted test's o
++W67 = "hp/data/planted_dinf_w67.json"
+ 
+ 
+ def planted_offsets():
+-    """Centre minus planted limit, from the repository's planted test (T1-T6) and the review's independent one (N1-N3)."""
+-    rep = [float(m.group(1)) for m in re.finditer(r"centre off by ([0-9.e+-]+)",
+-                                                   open(os.path.join(ROOT, "hp/data/planted_dinf.log")).read())]
+-    rev = {m.group(1): float(m.group(2)) for m in re.finditer(r"^(N[0-9]) .*?centre off by ([0-9.e+-]+)",
+-                                                             open(os.path.join(ROOT, "hp/review/rv2_planted.log")).read(), re.M)}
+-    return rep, rev
++    """Centre minus planted limit at the window to D 67.767091: seed 1 of the plants T1-T5 (hp/data/planted_dinf_w67.json), the
++    independent test's N1-N3 (hp/review/rv2_planted_w67.log), and the largest |centre - o - L| of the ten held-out runs."""
++    t = json.load(open(os.path.join(ROOT, W67)))
++    rep = [t["runs"][f"T{i}_s1"]["centre_minus_L"] for i in range(1, 6)]
++    held = max(abs(t["runs"][f"T{i}_s{s}"]["centre_minus_L"] - t["o"]) for i in range(1, 6) for s in (2, 3))
++    log = open(os.path.join(ROOT, "hp/review/rv2_planted_w67.log"), encoding="utf-8").read()
++    rev = {m.group(1): float(m.group(2)) for m in re.finditer(r"^(N[0-9]) .*?centre off by ([+-][0-9.e+-]+);", log, re.M)}
++    return rep, rev, held
+ 
+ 
+ @check
+ def dinf_quotes():
+-    """Delta_inf is the centre of the 48-fit range less the planted-truth offset; the bar contains the fit range but its
+-    top 2e-9 and every graded plant; every quote of Delta_inf in the README and the papers carries the same value and bar."""
+-    rep, rev = planted_offsets()
+-    # the 48-fit range to 11 digits, as the review's independent refit prints it (the quoted selection: factor 2.5, two
+-    # lowest degrees); the full mode below recomputes the 9-digit RANGE with the repository's own code
+-    m = re.search(r"factor\s+2\.5\s+lowest 2\s+48 fits\s+([0-9.]+) \.\. ([0-9.]+)",
+-                  open(os.path.join(ROOT, "hp/review/rv2_fits_rules.log")).read())
+-    lo, hi = float(m.group(1)), float(m.group(2))
++    """Delta_inf is the centre of the 48-fit range (the fits to D <= 65.0 and 67.767091) less the planted-truth offset o of
++    hp/planted_dinf_w67.py; the bar B holds every graded plant (T1-T5, the independent test's N1-N3) and the fit range but its
++    top 2.2e-9; every quote of Delta_inf in the README and the papers carries the same value and bar."""
++    rep, rev, held = planted_offsets()
++    t = json.load(open(os.path.join(ROOT, W67)))
++    lo, hi = float(t["real"]["lo"]), float(t["real"]["hi"])
+     centre = (lo + hi) / 2
+-    readme = [("README.md", "1.643893744–1.643893763")]
+-    items = [("fit range, low end", lo, RANGE[0], 1e-9, readme), ("fit range, high end", hi, RANGE[1], 1e-9, readme),
+-             ("centre of the fit range", centre, 1.643893754, 1e-9, [("README.md", "centred on 1.643893754")]),
+-             ("planted offset, repository test, lowest (7.85e-9: half-way, so a 2e-10 unit)", min(rep), 0.79e-8, 0.02e-8, [("README.md", "0.79–0.88×10⁻⁸")]),
+-             ("planted offset, repository test, highest", max(rep), 0.88e-8, 0.01e-8, [("README.md", "0.79–0.88×10⁻⁸")]),
+-             ("planted offset, independent test (N1)", rev["N1"], 0.78e-8, 0.01e-8, [("README.md", "0.78×10⁻⁸")]),
+-             ("correction within the measured offsets", min(max(BIAS, min(rep + [rev["N1"]])), max(rep)), BIAS, 1e-12, []),
+-             ("Delta_inf = centre less the correction", centre - BIAS, DINF, 1e-9, readme),
++    readme = [("README.md", "1.6438937450–1.6438937506")]
++    # the spread of the 24 fits of each upper end, the old window's (D <= 61.03) from the stored run of dinf_budget.py on it
++    old = float(re.search(r"D <= 61\.03 \(all data\)\s+24 fits:.*?spread ([0-9.e+-]+)",
++                          open(os.path.join(ROOT, "hp/data/loader_fix/R8_dinf_budget.log"), encoding="utf-8").read()).group(1))
++    items = [("fit range, low end", lo, RANGE[0], 1e-10, readme), ("fit range, high end", hi, RANGE[1], 1e-10, readme),
++             ("centre of the fit range", centre, 1.6438937478, 1e-10, [("README.md", "centred on 1.6438937478")]),
++             ("planted offset, seed 1, lowest of T1-T5", min(rep), 1.7e-9, 0.1e-9, [("README.md", "centre comes out 1.7–2.6×10⁻⁹ too high")]),
++             ("planted offset, seed 1, highest of T1-T5", max(rep), 2.6e-9, 0.1e-9, [("README.md", "centre comes out 1.7–2.6×10⁻⁹ too high")]),
++             ("correction o = the mean planted offset", t["o"], BIAS, 1e-12, [("README.md", "the centre less 2.4×10⁻⁹:")]),
++             ("correction, quoted", BIAS, 2.4e-9, 0.1e-9, [("README.md", "2.4×10⁻⁹ on")]),
++             ("correction within the measured offsets", min(max(BIAS, min(rep)), max(rep)), BIAS, 1e-12, []),
++             ("Delta_inf = centre less the correction", centre - BIAS, DINF, 1e-10, readme),
+              ("bar reaches the bottom of the fit range", max(DINF - BAR, RANGE[0]), RANGE[0], 1e-12, []),
+-             ("fit range above the bar (quoted 2e-9)", RANGE[1] - (DINF + BAR), 2e-9, 1e-9, []),
+-             ("bar contains every graded plant", max(BAR, max(abs(o - BIAS) for o in rep + [rev[k] for k in ("N1", "N2", "N3")])),
+-              BAR, 1e-12, [])]
+-    pat = re.compile(r"1\.643893746\s*(?:±|\\pm)\s*([0-9.]+)(?:\s*(?:×|\\times)\s*10\^?\{?([⁻\-−]?[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)\}?)?")
+-    old = re.compile(r"1\.64389375\s*(?:±|\\pm)")
++             ("fit range above the bar (quoted 2.2e-9)", RANGE[1] - (DINF + BAR), 2.2e-9, 0.1e-9, [("README.md", "except its top 2.2×10⁻⁹")]),
++             ("bar contains every graded plant", max(BAR, max(abs(o - BIAS) for o in rep + [rev[k] for k in ("N1", "N2", "N3")])), BAR, 1e-12, []),
++             ("largest deviation of the seed-1 offsets from o", max(abs(o - BIAS) for o in rep), 7e-10, 1e-10, [("README.md", "(7×10⁻¹⁰), rounded up to one figure")]),
++             ("largest |centre - o - L| of the ten held-out runs", held, 8.6e-10, 0.1e-10, [("README.md", "at most 8.6×10⁻¹⁰ away")]),
++             ("independent test N1: centre about the planted limit", rev["N1"], 3.4e-9, 0.1e-9, [("README.md", "3.4×10⁻⁹, −1.6×10⁻¹⁰ and +5×10⁻¹¹ above it")]),
++             ("independent test N2", rev["N2"], -1.6e-10, 0.1e-10, [("README.md", "3.4×10⁻⁹, −1.6×10⁻¹⁰ and +5×10⁻¹¹ above it")]),
++             ("independent test N3", rev["N3"], 5e-11, 1e-11, [("README.md", "3.4×10⁻⁹, −1.6×10⁻¹⁰ and +5×10⁻¹¹ above it")]),
++             ("independent test: the worst |centre - o - L| of N1-N3", max(abs(rev[k] - BIAS) for k in ("N1", "N2", "N3")), 2.6e-9, 0.1e-9,
++              [("README.md", "the worst by 2.6×10⁻⁹")]),
++             ("independent test N4 (ten times N3's error): centre below the planted limit", -rev["N4"], 1.8e-8, 0.1e-8, [("README.md", "puts the centre 1.8×10⁻⁸ below the")]),
++             ("spread of the 24 fits of upper end D <= 61.03", old, 1.2e-8, 0.1e-8, [("README.md", "spread 1.2×10⁻⁸ on D ≤ 61.03")]),
++             ("spread of the 24 fits of upper end D <= 65.0", t["real"]["spread_65.0"], 5.5e-9, 0.1e-9, [("README.md", "5.5×10⁻⁹ on D ≤ 65.0")]),
++             ("spread of the 24 fits of upper end D <= 67.767091", t["real"]["spread_67.767091"], 2.3e-9, 0.1e-9, [("README.md", "2.3×10⁻⁹ on D ≤ 67.77")])]
++    pat = re.compile(r"1\.6438937454\s*(?:±|\\pm)\s*([0-9.]+)(?:\s*(?:×|\\times)\s*10\^?\{?([⁻\-−]?[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)\}?)?")
++    old_q = re.compile(r"1\.64389375\s*(?:±|\\pm)|1\.643893746")
+     sup = str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹−", "-0123456789-")
+     for doc in ("README.md", "paper/physics/main.tex", "paper/math/main.tex"):
+         for m in pat.finditer(DOCS[doc]):
+             v = float(m.group(1)) * (10 ** int(m.group(2).translate(sup)) if m.group(2) else 1)
+             items.append((f"bar quoted in {doc}: '{m.group(0)}'", BAR, v, 1e-10, []))
+-        items.append((f"old quote 1.64389375 ± left in {doc}", len(old.findall(DOCS[doc])), 0, 1, []))
++        items.append((f"old quote (1.64389375 ± or 1.643893746) left in {doc}", len(old_q.findall(DOCS[doc])), 0, 1, []))
+     return items
+ 
+ 
+@@ -1118,8 +1133,11 @@ def formula_refit_dd(shift=None):
+ def omega_quotes():
+     w = 2 * math.pi / DINF
+     dw = 2 * math.pi * BAR / DINF ** 2
+-    items = [("omega_inf = 2 pi / Delta_inf", w, 3.82213590, 1e-8, [("README.md", "3.82213590")])]
+-    pat = re.compile(r"3\.82213590\s*(?:±|\\pm)\s*([0-9.]+)(?:\s*(?:×|\\times)\s*10\^?\{?([⁻\-−]?[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)\}?)?")
++    ref = 2 * math.pi / 1.64389375   # the codes' reference value (README Theorem A(M = 1), paper/math Section numbers)
++    items = [("omega_inf = 2 pi / Delta_inf", w, 3.822135904, 1e-9, [("README.md", "3.822135904")]),
++             ("the codes' reference 2 pi / 1.64389375 differs from 2 pi / Delta_inf by (relative)", abs(ref - w) / w, 2.8e-9, 0.1e-9,
++              [("README.md", "2.8×10⁻⁹ relative."), ("paper/math/main.tex", "$2\\pi/\\Dinf$ by $2.8\\times10^{-9}$ relative)")])]
++    pat = re.compile(r"3\.822135904\s*(?:±|\\pm)\s*([0-9.]+)(?:\s*(?:×|\\times)\s*10\^?\{?([⁻\-−]?[0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)\}?)?")
+     sup = str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹−", "-0123456789-")
+     for doc in ("README.md", "paper/physics/main.tex", "paper/math/main.tex"):
+         for m in pat.finditer(DOCS[doc]):
+@@ -1137,7 +1155,7 @@ def selection_range():
+     """The selection rule's estimator range from the D = infinity inner problem (notes/PLANTED_SELECTION.md section 14.9,
+     the headline of solver/inner_amp/planted_checks_k22.json, the union of the K = 21 headline and the K = 22 range),
+     the K = 22, 21, 20, 19, 18, 17 and 16 ranges alone, the unions of each pair of neighbouring orders, and the Delta_inf
+-    range the headline gives with the finite-D value 1.643893746 (dinf_quotes): Delta = 1.643893746 / (omega* / omega_inf)."""
++    range the headline gives with the finite-D value 1.6438937454 (dinf_quotes): Delta = 1.6438937454 / (omega* / omega_inf)."""
+     c22 = json.load(open(os.path.join(ROOT, "solver/inner_amp/planted_checks_k22.json")))["K22 combine"]
+     lo, hi = c22["headline"]
+     lo22, hi22 = c22["range22"]
+@@ -3304,7 +3322,7 @@ def proposed_readme():
+             ("its E at D 400", float(ser["400.0"]["E"]), 2.91e-10, 0.01e-10, t_ser),
+             ("the series' limit", val(lim), 1.6438937452, 1e-10, t_lim),
+             ("the limit's E", float(lim["E"]), 3.05e-9, 0.01e-9, t_lim),
+-            ("the limit inside Delta_inf's bar (1 = yes)", int(abs(val(lim) - 1.643893746) <= 1.5e-8), 1, 1, t_lim),
++            ("the limit inside Delta_inf's bar (1 = yes)", int(abs(val(lim) - DINF) <= BAR), 1, 1, t_lim),
+             ("bases on the chain's plan", len(kept), 8, 1, t_fold),
+             ("their first D", min(float(r["D0"]) for r in kept), 259.26, 0.01, t_fold),
+             ("their last D", max(float(r["D0"]) for r in kept), 259.67, 0.01, t_fold),
+@@ -3396,7 +3414,7 @@ def full_solves():
+             ("its lowest D", d20[0], 250, 1, t_dinf),
+             ("its highest D", d20[-1], 8000, 1, t_dinf),
+             ("its checks pass (1 = yes)", int(j20["ok"]), 1, 1, t_dinf),
+-            ("inside the D <= 61 bar (1 = yes)", int(abs(float(j20["Delta_inf"]) - DINF) <= BAR), 1, 1, t_dinf),
++            ("inside the D <= 67.77 bar (1 = yes)", int(abs(float(j20["Delta_inf"]) - DINF) <= BAR), 1, 1, t_dinf),
+             ("Delta_inf of the 22-point fit, past 1.6438937451", tail(j22["Delta_inf"], BASE), tail(DI, BASE), 1e-24,
+              t_22),
+             ("its bar E", j22["E"], 7.8e-25, 0.1e-25, t_22),
+@@ -4632,11 +4650,17 @@ def full_dinf():
+     import dd_fits_mp as F
+     import dinf_budget as B
+     pts, _ = F.load_points()
+-    rows = B.grid(pts, sorted(pts), verbose=False, dmaxes=(60.1, 61.03))
++    rows = B.grid(pts, sorted(pts), verbose=False, dmaxes=B.UPPERS[B.DSNAP])
+     lo, hi, n = B.quoted(rows)
++    top = max((r for r in rows if r[7] and r[0] > 50), key=lambda r: r[5])
++    nxt = [r for r in rows if r[:4] == top[:4] and r[4] == top[4] + 2][0]
+     return [("fits in the quoted selection", n, 48, 1, []),
+-            ("lowest limit", float(lo), RANGE[0], 1e-9, []),
+-            ("highest limit", float(hi), RANGE[1], 1e-9, [])]
++            ("lowest limit", float(lo), RANGE[0], 1e-10, []),
++            ("highest limit", float(hi), RANGE[1], 1e-10, []),
++            ("the highest fit is 1/(D-2), degree 18, D >= 10, D <= 65.0, uncleaned (1 = yes)",
++             int((top[0], top[1], top[2], top[3], top[4]) == (65.0, 10, False, "1/n", 18)), 1, 1,
++             [("README.md", "1/(D-2) at degree 18 on D ≥ 10, D ≤ 65.0, uncleaned")]),
++            ("the next degree moves the highest fit by", float(top[5] - nxt[5]), 4.6e-9, 0.1e-9, [("README.md", "next degree moves by 4.6×10⁻⁹")])]
+ 
+ 
+ def evaluate(items, shift=False):
+diff --git a/hp/dinf_budget.py b/hp/dinf_budget.py
+index a9d68527..a4ebb836 100644
+--- a/hp/dinf_budget.py
++++ b/hp/dinf_budget.py
+@@ -1,10 +1,11 @@
+ #!/usr/bin/env python3
+ """Error budget for Delta_inf: how the large-D limit of the double-double points moves with the fit choices.
+ 
+-    python3 dinf_budget.py            (about 3-6 minutes; nothing is written)
++    python3 dinf_budget.py                 (about 3-6 minutes; nothing is written)
++    python3 dinf_budget.py --dsnap=61.03   the old window of the rows (the 1.5e-8 bar of before 2026-12-05)
+ 
+ Grid: model (series in 1/D, in 1/(D-2)) x degree (14, 16, 18, 20, 22) x lower end of the fit (D >= 10, 12, 15) x
+-upper end / data snapshot (D <= 45, 60.1, 61.03) x cleaning (dd_fits_mp.clean on / off). Each fit is the same
++upper end / data snapshot (D <= 45, 65.0, 67.767091; with --dsnap=61.03: 45, 60.1, 61.03) x cleaning (dd_fits_mp.clean on / off). Each fit is the same
+ least-squares Chebyshev fit as hp/dd_fits_mp.py (60 digits), solved through the normal equations of the degree-22
+ basis so one Gram matrix serves every degree of a group (the Chebyshev basis on the fitted range is well conditioned,
+ and at 60 digits the squared condition number costs nothing; checked against dd_fits_mp.fit below). The limit is
+@@ -27,14 +28,17 @@ import dd_fits_mp as F  # noqa: E402
+ mp.mp.dps = 60
+ DEGS = (14, 16, 18, 20, 22)
+ DMAX = 22
+-DSNAP = 61.03          # upper end of the data snapshot: no fit reads a row above it
++DSNAP_OLD = 61.03      # the old window's end: the 857 rows the bar of 1.5e-8 was derived on (hp/planted_dinf.py)
++DSNAP = 67.767091      # upper end of the data snapshot: no fit reads a row above it (the 1199 rows of the bar of 3.0e-9, #1189)
++UPPERS = {DSNAP_OLD: (60.1, DSNAP_OLD), DSNAP: (65.0, DSNAP)}   # the two upper ends of the 48 fits, per snapshot
+ 
+ 
+ def load_snapshot(pts=None, dsnap=None):
+     """(points, D list) of the data set behind the 48 fits: the table's rows up to D = DSNAP, which is every row a fit
+     reads. Rows above it enter no fit, and planted_dinf.py draws its noise along this list, so a table that grows above
+-    DSNAP must not change it. main() here and planted_dinf.py both take their rows from this function. dsnap moves the end
+-    (planted_dinf_w67.py, the window to D 67.767091, #1189)."""
++    DSNAP must not change it. main() here and the planted tests take their rows from this function. dsnap moves the end:
++    planted_dinf.py passes DSNAP_OLD (its logged grid is the 857 rows of D <= 61.03), planted_dinf_w67.py and the default
++    are the window to D 67.767091 (#1189)."""
+     pts = F.load_points()[0] if pts is None else pts
+     allD = sorted(d for d in pts if d <= (DSNAP if dsnap is None else dsnap))
+     return {d: pts[d] for d in allD}, allD
+@@ -66,18 +70,21 @@ def fits_all_degrees(pts, Ds, model):
+ 
+ def main():
+     T0 = time.time()
+-    pts, allD = load_snapshot()
++    dsnap = float(next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--dsnap=")), DSNAP))
++    if dsnap not in UPPERS:
++        raise SystemExit(f"--dsnap must be one of {sorted(UPPERS)}")
++    pts, allD = load_snapshot(dsnap=dsnap)
+     # consistency check of the normal-equation solve against dd_fits_mp.fit (QR) on one case
+     Ds = [d for d in allD if 10 <= d <= 45]
+     ev, res, _ = F.fit(pts, Ds, "1/D", 16)
+     chk = fits_all_degrees(pts, Ds, "1/D")[16]
+     print(f"check vs dd_fits_mp.fit (1/D, degree 16, 10 <= D <= 45): limit differs by {mp.nstr(abs(chk[0] - F.limit(ev)), 2)}, "
+           f"max residual {mp.nstr(chk[1], 3)} vs {mp.nstr(res, 3)}", flush=True)
+-    rows = grid(pts, allD, T0)
+-    report(rows, T0)
++    rows = grid(pts, allD, T0, dmaxes=(45,) + UPPERS[dsnap])
++    report(rows, T0, dsnap)
+ 
+ 
+-def grid(pts, allD, T0=None, verbose=True, dmaxes=(45, 60.1, DSNAP)):
++def grid(pts, allD, T0=None, verbose=True, dmaxes=(45,) + UPPERS[DSNAP]):
+     """The fit grid: one row (dmax, dmin, clean, model, deg, limit, max residual, used) per fit. Shared with
+     planted_dinf.py, which runs synthetic data through exactly this path."""
+     T0 = T0 or time.time()
+@@ -104,30 +111,43 @@ def grid(pts, allD, T0=None, verbose=True, dmaxes=(45, 60.1, DSNAP)):
+ 
+ 
+ def quoted(rows):
+-    """The selection behind the quoted bar (README): the used fits on D <= 60.1 and 61.03, any cleaning, any Dmin."""
++    """The selection behind the quoted bar (README): the used fits on the two upper ends of the snapshot, any cleaning,
++    any Dmin."""
+     L = [r[5] for r in rows if r[7] and r[0] > 50]
+     return min(L), max(L), len(L)
+ 
+ 
+-def report(rows, T0):
++def report(rows, T0, dsnap=DSNAP):
++    u1, u2 = UPPERS[dsnap]
+     print("\n* = reaches the noise floor (max residual within 2.5x of the group's best); "
+           "+ = one of the two lowest such degrees, used below")
+     print("\nSpread of the limits used (+):")
+     for label, sel in (("all fits", lambda r: True),
+                        ("D <= 45 (fit range of the held-out test)", lambda r: r[0] == 45),
+-                       ("D <= 60.1 snapshot", lambda r: r[0] == 60.1),
+-                       ("D <= 61.03 (all data)", lambda r: r[0] == 61.03),
+-                       ("D <= 61.03, cleaned", lambda r: r[0] == 61.03 and r[2]),
+-                       ("D <= 61.03, cleaned, D >= 10", lambda r: r[0] == 61.03 and r[2] and r[1] == 10),
+-                       ("D <= 60.1 and 61.03, any cleaning, any Dmin", lambda r: r[0] > 50),
++                       (f"D <= {u1} snapshot", lambda r: r[0] == u1),
++                       (f"D <= {u2} (all data)", lambda r: r[0] == u2),
++                       (f"D <= {u2}, cleaned", lambda r: r[0] == u2 and r[2]),
++                       (f"D <= {u2}, cleaned, D >= 10", lambda r: r[0] == u2 and r[2] and r[1] == 10),
++                       (f"D <= {u1} and {u2}, any cleaning, any Dmin", lambda r: r[0] > 50),
+                        ("  model 1/D only", lambda r: r[0] > 50 and r[3] == "1/D"),
+                        ("  model 1/(D-2) only", lambda r: r[0] > 50 and r[3] == "1/n"),
+                        ("  cleaning off only", lambda r: r[0] > 50 and not r[2]),
+                        ("  D >= 15 only", lambda r: r[0] > 50 and r[1] == 15)):
+         L = [r[5] for r in rows if r[7] and sel(r)]
+         if L:
+-            print(f"  {label:42s} {len(L):3d} fits: {mp.nstr(min(L), 10)} .. {mp.nstr(max(L), 10)}   "
+-                  f"spread {mp.nstr(max(L) - min(L), 2)}, centre {mp.nstr((max(L) + min(L)) / 2, 10)}")
++            print(f"  {label:42s} {len(L):3d} fits: {mp.nstr(min(L), 11, strip_zeros=False)} .. {mp.nstr(max(L), 11, strip_zeros=False)}   "
++                  f"spread {mp.nstr(max(L) - min(L), 2)}, centre {mp.nstr((max(L) + min(L)) / 2, 11, strip_zeros=False)}")
++    lo, hi, n = quoted(rows)
++    centre = (lo + hi) / 2
++    if dsnap == DSNAP:
++        # the quoted value: the centre less the correction of the planted-truth test at this window (planted_dinf_w67.py)
++        import json
++        t = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "planted_dinf_w67.json")))
++        o = mp.mpf(t["o"])
++        print(f"\nQuoted: the centre of the {n} fits {mp.nstr(centre, 11, strip_zeros=False)} less the planted-truth correction "
++              f"{mp.nstr(o, 4)} (hp/data/planted_dinf_w67.json) = {mp.nstr(centre - o, 11, strip_zeros=False)} +- {t['B']:.1e}")
++    else:
++        print(f"\nQuoted (the old bar): the centre {mp.nstr(centre, 10)} less 0.8e-8 = {mp.nstr(centre - mp.mpf('0.8e-8'), 10)} +- 1.5e-8")
+     print(f"\n({time.time() - T0:.0f} s)")
+ 
+ 
+diff --git a/hp/dinf_check.py b/hp/dinf_check.py
+index 38543fb0..59e04942 100644
+--- a/hp/dinf_check.py
++++ b/hp/dinf_check.py
+@@ -21,7 +21,9 @@ in planted_dinf.py.
+   bst  the median lies within 1.5e-8 of the planted limit for T1-T5.
+   aic  the mean lies within 0.3e-8 of the planted limit with no offset, and within 2 standard deviations, for T1-T5.
+ A method that fails a graded plant is dropped. Then the real value is printed next to the README's
+-1.643893746 +- 1.5e-8, and a disagreement is reported, not fixed.
++1.6438937454 +- 3.0e-9, and a disagreement is reported, not fixed. The methods and their frozen criteria are those of #906:
++the plants are planted_dinf.py's, on the rows of D <= 61.03, and BAR_BST and BAR_AIC are the pass rules of that test, so
++the real value printed here is the estimate from those rows.
+ 
+     python3 dinf_check.py bst|aic [--plants T1,T2,...] [--real 0|1] [--mutate MUT] [--noise fixed|est]
+ 
+@@ -46,8 +48,8 @@ import dinf_budget as B  # noqa: E402
+ import planted_dinf as P  # noqa: E402
+ 
+ mp.mp.dps = 60
+-README = (mp.mpf("1.643893746"), mp.mpf("1.5e-8"))
+-BAR_BST = mp.mpf("1.5e-8")
++README = (mp.mpf("1.6438937454"), mp.mpf("3.0e-9"))
++BAR_BST = mp.mpf("1.5e-8")      # the frozen pass rule of the #906 test on the rows of D <= 61.03
+ BAR_AIC = mp.mpf("0.3e-8")
+ 
+ 
+@@ -216,7 +218,7 @@ def main():
+             print(f"real: {n} fits, mean {mp.nstr(est, 12)}, sd {mp.nstr(sd, 2)}, largest weight {mp.nstr(top, 3)}; "
+                   f"noise {mp.nstr(NOISE['lo'], 3)}, {mp.nstr(NOISE['hi'], 3)}\n    heaviest: {desc}")
+         dev = est - README[0]
+-        print(f"against the README's {mp.nstr(README[0], 10)} +- {mp.nstr(README[1], 2)}: {mp.nstr(dev, 3)} "
++        print(f"against the README's {mp.nstr(README[0], 11)} +- {mp.nstr(README[1], 2)}: {mp.nstr(dev, 3)} "
+               f"({'inside' if abs(dev) <= README[1] else 'OUTSIDE'} the bar) ({time.time() - T0:.0f} s)", flush=True)
+     return 1 if bad else 0
+ 
+diff --git a/hp/error_methods.svg b/hp/error_methods.svg
+index badeea77..69ea69c2 100644
+--- a/hp/error_methods.svg
++++ b/hp/error_methods.svg
+@@ -167,7 +167,7 @@
+ <polygon points="797.0,516.0 790.0,512.0 790.0,520.0" fill="#52514e"/>
+ <rect x="1078.0" y="490.0" width="190.0" height="52.0" rx="4" fill="#fcfcfb" stroke="#52514e" stroke-width="1"/>
+ <rect x="1078.0" y="490.0" width="6" height="52.0" rx="2" fill="#eb6834"/>
+-<text x="1092.0" y="506.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="normal">Δ∞ = 1.643893746 ± 1.5e-8,</text>
++<text x="1092.0" y="506.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="normal">Δ∞ = 1.6438937454 ± 3.0e-9,</text>
+ <text x="1092.0" y="520.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="normal">fit spread, corrected by</text>
+ <text x="1092.0" y="534.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="normal">a planted-truth test</text>
+ <line x1="1053.0" y1="516.0" x2="1069.0" y2="516.0" stroke="#52514e" stroke-width="1"/>
+diff --git a/hp/fractional_powers.py b/hp/fractional_powers.py
+index ebd14e7a..27cebbef 100644
+--- a/hp/fractional_powers.py
++++ b/hp/fractional_powers.py
+@@ -67,6 +67,7 @@ C0S = ("0", "1e-5", "1e-4", "1e-3", "1e-2", "1e-1")
+ Z_MAX, RMS_MAX, MEAN_MAX, X_TOL, RATIO_MIN, CHI_SEEDS = 3.5, 1.6, 1.0, 1e-6, 20.0, 0.9
+ NULL_DRAWS, NULL_SEED, NULL_Q = 4000, 12345, 0.99
+ BAR, GRID_LIM_TOL, GRID_C_TOL, GRID_R_TOL, GRID_MAX_S, EXP_SHIFT = 1.5e-8, 1e-20, 1e-15, 1e-13, 900, mp.mpf("0.1")
++# BAR is the bar of the 48 fits on D <= 60.1 and 61.03 (dinf_budget.py --dsnap=61.03), the window of every grid here
+ 
+ 
+ def load_err():
+@@ -631,8 +632,8 @@ def t1_check(a):
+ 
+ 
+ REAL_GRIDS = (("no", None), ("with", "1/3"), ("with", "2/3"))
+-README_RANGE, README_CENTRE, README_TOL = (1.643893744, 1.643893763), 1.643893754, 1e-9  # README, 9 places
+-README_Q = 1.643893746  # the quoted Delta_inf
++README_RANGE, README_CENTRE, README_TOL = (1.643893744, 1.643893763), 1.643893754, 1e-9  # the 48 fits on D <= 60.1 and 61.03, 9 places
++README_Q = 1.643893746  # the quoted Delta_inf of those fits (their centre less 0.8e-8)
+ NULL_SEEDS, S4_Z, S4_LOO_MAX = range(4, 11), 3.0, 1
+ UNIT = 1e-8  # x unit of the graph
+ 
+diff --git a/hp/planted_dinf.py b/hp/planted_dinf.py
+index fc1af4b7..444171f0 100644
+--- a/hp/planted_dinf.py
++++ b/hp/planted_dinf.py
+@@ -1,6 +1,7 @@
+ #!/usr/bin/env python3
+-"""Planted-truth test of the Delta_inf error bar (README: Delta_inf = 1.64389375 +- 1.5e-8, the range of the 48 fits
+-of hp/dinf_budget.py on D <= 60.1 and 61.03).
++"""Planted-truth test of the Delta_inf error bar of the 48 fits of hp/dinf_budget.py on D <= 60.1 and 61.03
++(dinf_budget.py --dsnap=61.03; 1.64389375 +- 1.5e-8). The README's quoted bar is that of the window to D = 67.77, tested by
++planted_dinf_w67.py with the same plants and the same production path.
+ 
+ Real data cannot grade the pipeline, because the answer is unknown. Here synthetic Delta(D) with a KNOWN limit is
+ generated on exactly the real D grid (the 857 rows of D <= 61.03 that the 48 fits read, dinf_budget.load_snapshot),
+@@ -72,8 +73,8 @@ def grid_checks(extra_row=None):
+     real = dict(table)
+     if extra_row is not None:
+         real[extra_row] = mp.mpf(0)
+-    got = grid_fingerprint(B.load_snapshot(real)[1])
+-    base = B.load_snapshot(table)[1]
++    got = grid_fingerprint(B.load_snapshot(real, dsnap=B.DSNAP_OLD)[1])
++    base = B.load_snapshot(table, dsnap=B.DSNAP_OLD)[1]
+     changed = lambda allD: grid_fingerprint(allD) != (GRID_N, GRID_SHA)  # noqa: E731
+     return [(f"real D grid is the logged one: {got[0]} rows, {got[1]} (logged {GRID_N}, {GRID_SHA})",
+              got == (GRID_N, GRID_SHA)),
+@@ -81,7 +82,7 @@ def grid_checks(extra_row=None):
+             ("control: one row less is seen", changed(base[:-1])),
+             ("control: the whole table, uncut, is seen", changed(sorted(table))),
+             ("control: a row above the snapshot's end changes nothing",
+-             grid_fingerprint(B.load_snapshot({**table, B.DSNAP + 1: mp.mpf(0)})[1]) == (GRID_N, GRID_SHA))]
++             grid_fingerprint(B.load_snapshot({**table, B.DSNAP_OLD + 1: mp.mpf(0)}, dsnap=B.DSNAP_OLD)[1]) == (GRID_N, GRID_SHA))]
+ 
+ 
+ def selftest():
+@@ -116,8 +117,8 @@ def main():
+         sys.exit(selftest())
+     T0 = time.time()
+     which = sys.argv[1:] or list(PLANTS)
+-    real, allD = B.load_snapshot()
+-    base = F.clean(real, [d for d in allD if 10 <= d <= B.DSNAP], verbose=False)
++    real, allD = B.load_snapshot(dsnap=B.DSNAP_OLD)
++    base = F.clean(real, [d for d in allD if 10 <= d <= B.DSNAP_OLD], verbose=False)
+     ev, res, _ = F.fit(real, base, "1/D", 18)
+     L = F.limit(ev)
+     print(f"base: degree-18 1/D fit to the real cleaned points, residual {mp.nstr(res, 3)}; planted limit "
+@@ -128,9 +129,9 @@ def main():
+     for name in which:
+         h, size = PLANTS[name]
+         pts, junk = make(allD, ev, h, size)
+-        kept = F.clean(pts, [d for d in allD if 10 <= d <= B.DSNAP], verbose=False)
++        kept = F.clean(pts, [d for d in allD if 10 <= d <= B.DSNAP_OLD], verbose=False)
+         caught = all(d not in kept for d in junk)
+-        rows = B.grid(pts, allD, verbose=False, dmaxes=(60.1, B.DSNAP))
++        rows = B.grid(pts, allD, verbose=False, dmaxes=(60.1, B.DSNAP_OLD))
+         lo, hi, nfit = B.quoted(rows)
+         c = (lo + hi) / 2
+         floor = max(r[6] for r in rows if r[7] and r[0] > 50)
+diff --git a/hp/planted_dinf_w67.py b/hp/planted_dinf_w67.py
+index 3853aee7..8e87e6bc 100644
+--- a/hp/planted_dinf_w67.py
++++ b/hp/planted_dinf_w67.py
+@@ -168,10 +168,10 @@ def grid_checks(extra_row=None):
+     ne = lambda allD: P.grid_fingerprint(allD) != (GRID_N, GRID_SHA)  # noqa: E731
+     return [(f"this window's D grid is the logged one: {got[0]} rows, {got[1]} (logged {GRID_N}, {GRID_SHA})", got == (GRID_N, GRID_SHA)),
+             ("the old window's grid (D <= 61.03) is unchanged: " f"{P.GRID_N} rows, {P.GRID_SHA}",
+-             P.grid_fingerprint(B.load_snapshot(table)[1]) == (P.GRID_N, P.GRID_SHA)),
++             P.grid_fingerprint(B.load_snapshot(table, dsnap=B.DSNAP_OLD)[1]) == (P.GRID_N, P.GRID_SHA)),
+             ("control: one row more inside the grid is seen", ne(sorted(base + [base[len(base) // 2] + 1e-6]))),
+             ("control: one row less is seen", ne(base[:-1])),
+-            ("control: the old window's rows are another grid", ne(B.load_snapshot(table)[1])),
++            ("control: the old window's rows are another grid", ne(B.load_snapshot(table, dsnap=B.DSNAP_OLD)[1])),
+             ("control: a row above the end changes nothing",
+              P.grid_fingerprint(snapshot({**table, DSNAP + 1: mp.mpf(0)})[1]) == (GRID_N, GRID_SHA))]
+ 
+diff --git a/hp/plot_error_methods.py b/hp/plot_error_methods.py
+index 56213c01..8b99dade 100644
+--- a/hp/plot_error_methods.py
++++ b/hp/plot_error_methods.py
+@@ -70,7 +70,7 @@ ROWS = [
+      (["Newton on the full system in", "double- and quad-double"], None, False),
+      (["Two resolutions M, or two starts,", "a spread, not a bound", "(1e-22 to 4e-10; 1e-28 in qd)"], "two", False),
+      (["1/D and 1/n series (degree 16–20),", "rational in 1/(D − 2), cut-plane", "ζ-series: 48 fit choices"], None, False),
+-     (["Δ∞ = 1.643893746 ± 1.5e-8,", "fit spread, corrected by", "a planted-truth test"], "fits", False)),
++     (["Δ∞ = 1.6438937454 ± 3.0e-9,", "fit spread, corrected by", "a planted-truth test"], "fits", False)),
+     (["This project", "ANM chain, D 74–215"],
+      (["Taylor steps in D, harmonics 5–13", "held on a fit of 138 full states"], None, False),
+      (["Spread over the held fit's degree,", "1e-15 to 1e-11; release step:", "bias 1e-14 to 3e-12"], "fits", False),
+diff --git a/notes/CLOSED_FORMS.md b/notes/CLOSED_FORMS.md
+index c873bcb2..b1e721c2 100644
+--- a/notes/CLOSED_FORMS.md
++++ b/notes/CLOSED_FORMS.md
+@@ -19,7 +19,7 @@ folder.
+ 
+ | Candidate | Value | − double-double limit | f64 test: $`\chi^2/\mathrm{dof}`$; held-out rms | Double-double test: held-out error (× free) | Verdict |
+ |---|---|---|---|---|---|
+-| none (free fit) | 1.643893746 ± 0.000000015 | | 0.62 .. 3.4; 1.5×10⁻⁶ | 4.8×10⁻¹³ | |
++| none (free fit) | 1.6438937454 ± 0.0000000030 | | 0.62 .. 3.4; 1.5×10⁻⁶ | 4.8×10⁻¹³ | |
+ | $`\frac{5}{7}\sqrt{G}\, j_{0,1}`$ | 1.6439747 | +8.1×10⁻⁵ | 0.62 .. 8.6; 1.4×10⁻⁶ | 6.3×10⁻¹¹ (130×) | **ruled out** (passed the f64 test) |
+ | $`\frac{7}{5}\,(\ln 2)^{-2}\,\pi^{-1/2}`$ | 1.6440014 | +1.1×10⁻⁴ | 0.62 .. 18; 1.3×10⁻⁶ | 1.1×10⁻¹⁰ (230×) | **ruled out** (passed the f64 test) |
+ | $`\frac{7}{2}\sqrt{\ln 2/\pi}`$ | 1.6440152 | +1.2×10⁻⁴ | 0.62 .. 26; 1.2×10⁻⁶ | 1.3×10⁻¹⁰ (280×) | **ruled out** (passed the f64 test) |
+diff --git a/notes/DINF_ANALYTIC.md b/notes/DINF_ANALYTIC.md
+index 84e1e126..b38fd99d 100644
+--- a/notes/DINF_ANALYTIC.md
++++ b/notes/DINF_ANALYTIC.md
+@@ -236,7 +236,7 @@ No WKB or matched limit of the inner problem itself was found. The weights $`e^{
+ supply no small parameter.
+ 
+ The approximations available, all numerical, against $`\Delta = 1.64387`$ (from the papers' numbers;
+-$`\Delta = 1.643893746/(\omega/\omega_\infty)`$):
++$`\Delta = 1.6438937454/(\omega/\omega_\infty)`$):
+ 
+ | approximation | $`\omega/\omega_\infty`$ | $`\Delta`$ | minus 1.64387 | closed form? |
+ |---|---|---|---|---|
+@@ -331,7 +331,7 @@ Costin–Tanveer are not repeated).
+   *Not there:* any analytic value of $`\Delta_\infty`$ (it is an input of the model), Stokes phenomena, the heat
+   equation. Rozali and Way appear only as a future matching target, and a first-principles derivation "will likely
+   require to add instanton corrections" $`e^{-1/\varepsilon}`$. **A discrepancy:** their $`D = \infty`$ entry, 1.643911,
+-  is $`1.7\times10^{-5}`$ above the finite-$`D`$ limit of eq. (4), 1.643893746 ± 1.5×10⁻⁸, about 1100 times its bar,
++  is $`1.7\times10^{-5}`$ above the finite-$`D`$ limit of eq. (4), 1.6438937454 ± 3.0×10⁻⁹, about 5800 times its bar,
+   while their finite-$`D`$ values agree with ours in all six printed decimals at $`D = 20`$, 40 and 50 (README table:
+   2.112080154580, 1.888568197910, 1.841659503007) and with the repository's formula
+   (solver/data/formula_coefficients.json, fitted on $`D \le 30.2`$) to $`3\times10^{-6}`$ at $`D = 200`$ (1.695090
+diff --git a/notes/DINF_WINDOW.md b/notes/DINF_WINDOW.md
+index 95598861..c4afd788 100644
+--- a/notes/DINF_WINDOW.md
++++ b/notes/DINF_WINDOW.md
+@@ -47,16 +47,18 @@ calibrated error, and it is conditional on Δ being analytic in 1/D: K4 shows th
+ D = 10 is not covered. Its size is set by the real half-range, so by the window: the spread falls from 1.2×10⁻⁸ to
+ 5.6×10⁻⁹ to 2.3×10⁻⁹ as the end moves from 61.03 to 65.0 to 67.767.
+ 
+-## README and other lines this would change (proposed, none edited)
++## README and other lines this changed (the headline patch, #1189)
+ 
+-| where | now | proposed |
++Every line changed, with its old and new text, is in `I1189-win2/proposed_headline_lines.md` of the raw-data repository.
++
++| where | before | after |
+ |---|---|---|
+ | README 7, 21, 95, 335, 494, 844, 1714; `check_numbers.py` 979, 3228; `hp/dinf_check.py` 49–50; `hp/fractional_powers.py` 69, 635; `hp/plot_error_methods.py` 73; `notes/CLOSED_FORMS.md` 22; `notes/DINF_ANALYTIC.md` 334 | Δ∞ = 1.643893746 ± 1.5×10⁻⁸ | Δ∞ = 1.6438937454 ± 3×10⁻⁹ |
+ | README 837–842 | the 48 fits "D ≤ 60.1, 61.03", range 1.643893744–1.643893763, centre 1.643893754, 0.8×10⁻⁸ too high | upper ends D ≤ 65.0 and 67.767, range 1.6438937450–1.6438937506, centre 1.6438937478, 2.4×10⁻⁹ too high |
+ | README 845–880 (the planted test paragraphs) | "the planted offsets 0.79–0.88×10⁻⁸", "contains the whole 48-fit range except its top 2×10⁻⁹" | offsets 1.7–2.6×10⁻⁹ at seed 1; the bar contains the planted limits at the corrected centre in 10 of 10 held-out runs; the second test (`rv2_planted.py`) at the window: see the last section |
+ | README 888 | "The value lies inside the bar of the D ≤ 61 fits." | "…of the D ≤ 67.77 fits" (1.643893745125 is 3×10⁻¹⁰ below the new value) |
+ | README 772–787, 802–806 | 857 points to D = 61.03; "94 points above 60.1" | 1199 points to D = 67.767; the rows above 61.03 carry up to 2×10⁻¹⁵ (their `check` err) |
+-| `hp/dinf_budget.py` | `DSNAP = 61.03` | `load_snapshot(dsnap=…)` added, default unchanged; a decision whether the budget moves to 67.767 is the owner's |
++| `hp/dinf_budget.py` | `DSNAP = 61.03` | `DSNAP = 67.767091`, so `python3 dinf_budget.py` prints the quoted number; `--dsnap=61.03` keeps the old window (its range 1.6438937444 to 1.6438937631); `hp/planted_dinf.py` passes `DSNAP_OLD` |
+ 
+ ## The second test at the window (`hp/review/rv2_planted.py --window=67.767091`): the bar survives
+ 
+@@ -85,7 +87,7 @@ structures and B has to cover its spread; without the correction the bar around
+ (3.42×10⁻⁹). N4 is outside S's reach: a coherent error of 3×10⁻¹⁴ in the rows above D 60.1, ten times N3's, moves the
+ centre by −1.8×10⁻⁸. The README puts the error of those rows at up to 3×10⁻¹⁵, and the bar is conditional on that.
+ 
+-README line it would change (proposed, not edited): README 866, "A second test with a truth not made by the fitting code
++README line changed: README 866, "A second test with a truth not made by the fitting code
+ (the rational formula, carrying the real data's residual pattern) finds the same offset, 0.78×10⁻⁸": at the window to D
+ 67.77 the same test gives offsets +3.4×10⁻⁹, −1.6×10⁻¹⁰ and +5×10⁻¹¹ for its three graded plants, all inside the range,
+ with the control outside, and the corrected value 1.6438937454 ± 3.0×10⁻⁹ holds for all three.
+diff --git a/notes/FORMULA_FORMS.md b/notes/FORMULA_FORMS.md
+index f5481a67..09497b4c 100644
+--- a/notes/FORMULA_FORMS.md
++++ b/notes/FORMULA_FORMS.md
+@@ -131,8 +131,8 @@ Every fitted point lies within 3.47 times its error (χ²/dof 0.152). The larges
+ | 30–67.8 | 987 | 5.4×10⁻¹⁵ |
+ 
+ The integral equals the series to 10⁻⁵⁸ at D = 3.1–1000. With c₁₀ shifted by 10⁻¹², the first check fails at 1000
+-times the error (`--mutate`, the control). The series gives Δ∞ = 1.643893745, against the README's 1.643893746 ±
+-1.5×10⁻⁸, and Δ(3) = 1.919.
++times the error (`--mutate`, the control). The series gives Δ∞ = 1.643893745, against the README's 1.6438937454 ±
++3.0×10⁻⁹, and Δ(3) = 1.919.
+ 
+ **What it is not.** It is a fit. Its error between D 4 and 8.25, where only four resolved points lie, is not
+ established: the unresolved M 48 rows there differ from it by up to 5.3×10⁻⁹ (at D 4.25), inside their own
+diff --git a/notes/LARGE_D_BASICS.md b/notes/LARGE_D_BASICS.md
+index 2fb65606..01f85222 100644
+--- a/notes/LARGE_D_BASICS.md
++++ b/notes/LARGE_D_BASICS.md
+@@ -322,7 +322,7 @@ is recovered at D 155. So the cause is open.
+ 5×10⁻¹⁰ there):
+ 
+ - Orders 135 and 142, D 226–251.8: −1.02×10⁻⁸ to −7.9×10⁻⁹, smooth and slowly shrinking. That is within the D ≤ 61
+-  extrapolation's own uncertainty, of the size of Δ∞'s ±1.5×10⁻⁸.
++  extrapolation's own uncertainty, of the size of ±1.5×10⁻⁸ (the spread of the fits on D ≤ 61.03).
+ - Order 293, D 238.8–253.8: scatter of ±(0.5–8)×10⁻⁹ about zero. It differs from orders 135/142 by about 1.5×10⁻⁸ at
+   the same D. **Discrepancy, not explained**: the chains' other flags differ, and this review did not separate them.
+ - **Order 293 from D 254: a growing oscillation.** Extrema +4.0×10⁻⁸ (256.85), −9.4×10⁻⁸ (258.69), +2.7×10⁻⁷ (260.93)
+@@ -379,9 +379,10 @@ What the derivation gives:
+   them with an O(1) coupling, Δ(D) would carry a period-2 or period-4 term of 10⁻¹⁰. The D ≤ 61 fits' residual of
+   4×10⁻¹⁵ rules that out at D ≤ 61 (numerical evidence). The coupling at D → ∞ is not known.
+ 
+-So the derivation **supports** the assumption behind Δ∞ = 1.643893746 ± 1.5×10⁻⁸: Δ analytic in 1/D up to terms that are
+-exponentially small in ω, not in D. That is a conjecture with numerical support, not proved. It predicts no half-integer
+-powers and no logs. Since Δ∞ is fitted on D ≤ 61.03 only, none of the large-D chain's issues (§5, §6.3) touch it.
++So the derivation **supports** the assumption behind Δ∞ = 1.6438937454 ± 3.0×10⁻⁹: Δ analytic in 1/D up to terms that
++are exponentially small in ω, not in D. That is a conjecture with numerical support, not proved. It predicts no
++half-integer powers and no logs. Since Δ∞ is fitted on D ≤ 67.77 only, none of the large-D chain's issues (§5, §6.3)
++touch it.
+ 
+ ## 9. What I could not check
+ 
+diff --git a/notes/LARGE_D_WALL.md b/notes/LARGE_D_WALL.md
+index fe740acd..a009033f 100644
+--- a/notes/LARGE_D_WALL.md
++++ b/notes/LARGE_D_WALL.md
+@@ -633,7 +633,7 @@ amendments made on planted functions before any fit to the real data.
+     the fit. That moved the values from #801's by at most 2×10⁻¹², well inside E, and the central fit's residuals with
+     them.
+ 
+-- **Against D = ∞.** The limit lies inside the fitted Δ∞ = 1.643893746 ± 1.5×10⁻⁸, and inside the inner problem's
++- **Against D = ∞.** The limit lies inside the fitted Δ∞ = 1.6438937454 ± 3.0×10⁻⁹, and inside the inner problem's
+   1.64387 ± 6×10⁻⁵. The slope is Δ₁ = 10.375285 (fits 10.37109–10.37529). The fitted value is 10.3753, and the inner
+   problem at M = 5 gives 10.402 (FIRST_ORDER.md).
+ 
+diff --git a/notes/LIT_GAPS_DSS.md b/notes/LIT_GAPS_DSS.md
+index 6bf00508..4d57bf2e 100644
+--- a/notes/LIT_GAPS_DSS.md
++++ b/notes/LIT_GAPS_DSS.md
+@@ -324,7 +324,7 @@ such.
+ 
+ | claim | source | ours | verdict |
+ |---|---|---|---|
+-| Δ has a minimum near D ≃ 12 | Sorkin–Oren, Sec. V | Δ falls monotonically: 2.4496 (D 11), 2.3892 (12), 2.3374 (13), 2.2924 (14), 1.6829 (263.60); Δ∞ = 1.643893746 ± 1.5×10⁻⁸ | contradicted (`hp/data/delta_all.csv`, README) |
++| Δ has a minimum near D ≃ 12 | Sorkin–Oren, Sec. V | Δ falls monotonically: 2.4496 (D 11), 2.3892 (12), 2.3374 (13), 2.2924 (14), 1.6829 (263.60); Δ∞ = 1.6438937454 ± 3.0×10⁻⁹ | contradicted (`hp/data/delta_all.csv`, README) |
+ | γ has a maximum near D ≈ 11 | Sorkin–Oren, Sec. V | γ rises: 0.45559 (10), 0.45876 (11), 0.46141 (12), 0.46564 (14), 0.48935 (61.03) | contradicted (`hp/data/gamma_dd.jsonl`); Bland et al. also see no maximum |
+ | Δ → "just below 2.4" | Bland et al., Sec. IV | 2.2924 at D 14; Δ∞ = 1.6439 | contradicted |
+ | γ → 0.466, γ = 0.466(1 − e^{−0.408D}) | Bland et al., Introduction and Sec. IV | 0.46737 at D 15, 0.48935 at D 61.03 | contradicted from D 15 on |
+diff --git a/notes/LIT_GAPS_EEG.md b/notes/LIT_GAPS_EEG.md
+index d78a09d4..b3c3d302 100644
+--- a/notes/LIT_GAPS_EEG.md
++++ b/notes/LIT_GAPS_EEG.md
+@@ -374,7 +374,7 @@ Eq. (20) then gives Δ ≈ 0. This is a reading, not a statement of theirs.
+   good as μ₀.
+ - **μ₀ and the ∞ entry are biased high** (`eeg_consistency.py`):
+   - 4π × 0.130818 = 1.6439075 is 1.37×10⁻⁵ above our Δ∞, which is 2.2 times the rounding of μ₀'s last digit (6.3×10⁻⁶).
+-  - Table I's ∞ entry, 1.643911, is 1.73×10⁻⁵ above. That is 1150 times our ±1.5×10⁻⁸, a spread over fit choices,
++  - Table I's ∞ entry, 1.643911, is 1.73×10⁻⁵ above. That is 5750 times our ±3.0×10⁻⁹, a spread over fit choices,
+     conditional on analyticity in 1/D.
+   - Both are consistent with a fit that inherits the table's bias, which grows with D (§4.1).
+ - **The printed NNLO.** EEG26b's Π₃ (S46) is wrong (#142), and β is printed for β̃ from (S43) on. This was known and is
+@@ -390,7 +390,7 @@ Eq. (20) then gives Δ ≈ 0. This is a reading, not a statement of theirs.
+ ## 5. Connections to our results (question 4)
+ 
+ - **Δ∞.**
+-  - EEG26b's Δ₀ ≈ 1.6439 and Eq. (8) agree with Δ∞ = 1.643893746 ± 1.5×10⁻⁸ in their printed digits.
++  - EEG26b's Δ₀ ≈ 1.6439 and Eq. (8) agree with Δ∞ = 1.6438937454 ± 3.0×10⁻⁹ in their printed digits.
+   - Their extra digits (1.643911) do not (§4.5).
+   - The μ₀ implied by ours is Δ∞/4π = 0.130816908.
+ - **The identity.** EEG26b's Eq. (3) is RT_FORMULATION §2's Δ = 4πμ/(1 − (n − 1)⟨a_h² − 1⟩), with ⟨ψ₋₁²⟩ = ḡ. That note
+diff --git a/notes/PLANTED_SELECTION.md b/notes/PLANTED_SELECTION.md
+index e83d67bc..535905e3 100644
+--- a/notes/PLANTED_SELECTION.md
++++ b/notes/PLANTED_SELECTION.md
+@@ -823,7 +823,7 @@ A ring of fifteen or more zeros remains possible: the re-glued completions of se
+ - This is an *estimator range* over two orders, five plant shapes and four ring-free completions. It is not a
+   confidence interval and not a bound.
+ - At K = 14 alone the range is 0.99998–1.00005 (Δ∞ = 1.64381–1.64393).
+-- The finite-D value, ω*/ω∞ = 1 (Δ∞ = 1.643893746), lies inside both. The 4×10⁻⁵ gap that section 5.4 reported is gone.
++- The finite-D value, ω*/ω∞ = 1 (Δ∞ = 1.6438937454), lies inside both. The 4×10⁻⁵ gap that section 5.4 reported is gone.
+ - Within the range:
+   - the ring-free completions, the most stable element (0.999957 → 0.999983 and 0.999982 → 0.999993 from K = 13 to 14),
+     sit 0.7–4×10⁻⁵ below 1;
+@@ -849,7 +849,7 @@ A ring of fifteen or more zeros remains possible: the re-glued completions of se
+ >   ([notes/PLANTED_SELECTION.md](PLANTED_SELECTION.md) §6). Taken together, **ω*/ω∞ = 0.99992–1.00005,
+ >   Δ∞ = 1.6439 ± 0.0001 (1.64381–1.64403) from the D = ∞ inner equations alone**. This is an estimator range over two
+ >   orders, five plant shapes and four completions, not a bound, and it uses no input from the finite-D solutions.
+->   Their value, 1.643893746, lies inside it. The range assumes no zeros besides x₀ within |x| ≈ 12. A ring of fifteen
++>   Their value, 1.6438937454, lies inside it. The range assumes no zeros besides x₀ within |x| ≈ 12. A ring of fifteen
+ >   or more zeros is still possible, and σ₁₅ is its test. The rule itself is still a conjecture (hypotheses H1–H2,
+ >   gaps (a)–(c)). Tightening the number needs more orders, approximants that model the competing singularity
+ >   explicitly (differential or algebraic approximants), or M = 7, which evaluates the multiplier at real amplitude
+diff --git a/notes/SECOND_ORDER.md b/notes/SECOND_ORDER.md
+index f1849f87..392d5827 100644
+--- a/notes/SECOND_ORDER.md
++++ b/notes/SECOND_ORDER.md
+@@ -162,7 +162,7 @@ c_6 &= \tfrac{1}{16}\tilde\beta^6 - \tfrac{11}{12}\tilde\beta^4 - \tfrac{37}{24}
+ 
+ with $`N_0 = \langle\tilde\beta_0^2\rangle`$ (their (S59), *checked symbolically*) and
+ $`\langle\Omega_2(\tau,1)\rangle = -\langle\tilde\beta'^2\rangle - \langle\tilde\beta^4\rangle`$ from (S41). With
+-N₀ = 2⟨F²⟩ = 7.416425 of the tuned D = ∞ profile (EEG_PROFILE.md §3.5), Δ∞ = 1.643893746 and Δ₁ = 10.37528:
++N₀ = 2⟨F²⟩ = 7.416425 of the tuned D = ∞ profile (EEG_PROFILE.md §3.5), Δ∞ = 1.6438937454 and Δ₁ = 10.37528:
+ μ₀ = 0.1308169 and μ₁ = −0.14456, against EEG's fits 0.130818 and −0.1449 (*numerical evidence*; the 0.2% in μ₁ is
+ within what their printed digits of Δ₁ allow).
+ 
+@@ -302,7 +302,7 @@ over fit choices, below).
+ | 5 | 0.000756 − 0.004212i | −0.0294 − 0.7766i ± 0.0004 | −0.249 − 11.07i ± 0.09 |
+ | 7 | 0.0000613 − 0.0002377i | 0.0051 − 0.0869i ± 0.0002 | −0.129 − 2.955i ± 0.07 |
+ 
+-So the fundamental's amplitude is A(n) = 2.71918 + 14.529/n − 32.84/n² + …. The period is Δ∞ = 1.643893746 (README),
++So the fundamental's amplitude is A(n) = 2.71918 + 14.529/n − 32.84/n² + …. The period is Δ∞ = 1.6438937454 (README),
+ Δ₁ = 10.3753 (FIRST_ORDER.md, the fit row) and Δ₂ = −49.1685 (Summary above), all from the double-double fits. The time
+ origin is aligned on each state's fundamental, one gauge number per state. K₂'s higher harmonics are large next to
+ F's: |K₂,₇|/(2n²) exceeds |F₇| for n below about 78, so the 1/n series of the high harmonics converges slowly. Their
+@@ -529,7 +529,7 @@ at M = 3).
+ 
+ | | M = 1 | M = 3 | M = 5 | fit (double-double) |
+ |---|---|---|---|---|
+-| Δ* (n = ∞) | 2.115710 | 1.618638 | 1.645163 | 1.643893746 |
++| Δ* (n = ∞) | 2.115710 | 1.618638 | 1.645163 | 1.6438937454 |
+ | Δ₁ (FIRST_ORDER.md) | 14.998 | 9.886 | 10.4023 | 10.37528 |
+ | ω₂ | 213.60 | 251.34 | 268.89 ± 0.42 | 266.57 |
+ | **Δ₂** | **−45.859** | **−44.422** | **−50.06 ± 0.18** | **−49.1685** [−49.16867, −49.16780] |
+diff --git a/paper/math/main.tex b/paper/math/main.tex
+index 3687fc7d..a66090ef 100644
+--- a/paper/math/main.tex
++++ b/paper/math/main.tex
+@@ -59,7 +59,7 @@ a selection rule and a computer-assisted proof}
+ 
+ \begin{abstract}
+ Choptuik's critical solution of spherical scalar-field collapse is discretely self-similar, with an echo period $\Delta$
+-that depends on the spacetime dimension $D = n + 2$; computed to $D = 61$, it approaches $1.643893746$ as $D \to \infty$, if it is
++that depends on the spacetime dimension $D = n + 2$; computed to $D = 67.77$, it approaches $1.6438937454$ as $D \to \infty$, if it is
+ analytic in $1/D$. We study the
+ limit as a selection problem of exponential asymptotics. Within a scaling ansatz measured on the solutions, the $1/n$
+ expansion of the self-similar field equations is unobstructed to all orders for any period and any time profile, so the
+@@ -99,8 +99,8 @@ can be posed in any number $D = n + 2$ of spacetime dimensions, with $n$ enterin
+ review~\cite{GundlachReview2025} for the physics.
+ 
+ This paper is about the limit $n \to \infty$. In the companion paper~\cite{companion} the critical solution is
+-computed up to $D = 61$, and by full solves to $D = 2\times10^4$, and the echo period approaches a finite limit,
+-$\Dinf = 1.643893746$ if $\Delta$ is analytic in $1/D$ (Section~\ref{sec:numbers}).
++computed up to $D = 67.77$, and by full solves to $D = 2\times10^4$, and the echo period approaches a finite limit,
++$\Dinf = 1.6438937454$ if $\Delta$ is analytic in $1/D$ (Section~\ref{sec:numbers}).
+ The questions here are mathematical. Why does the expansion of the equations in powers of $1/n$ not determine $\Dinf$?
+ What does? And what can be proved about it?
+ 
+@@ -238,9 +238,9 @@ exact symmetry $m(x) = p(-x)$.
+ 
+ \subsection{Numerical input}
+ \label{sec:numbers}
+-The companion paper~\cite{companion} computes the critical solution at 857 values $8.25 \le D \le 61.03$ in
++The companion paper~\cite{companion} computes the critical solution at 1199 values $8.25 \le D \le 67.77$ in
+ double-double arithmetic~\cite{Dekker1971}. If $\Delta$ is analytic in $1/D$, which held-out tests there support but do not prove,
+-$\Dinf = 1.643893746$ and $2\pi/\Dinf = 3.82213590$, to about $10^{-8}$ (an estimator range rather than a calibrated
++$\Dinf = 1.6438937454$ and $2\pi/\Dinf = 3.822135904$, to about $3\times10^{-9}$ (an estimator range rather than a calibrated
+ error; its construction is described there). Full solves of the whole system at $250 \le D \le 8000$ give, under the
+ same assumption, $\Dinf = 1.643893745125357513722869 \pm 5.9\times10^{-24}$ (a spread over fit choices times a factor
+ calibrated on planted truths, not a bound), inside that bar. The growth rate $\lambda$ of the unstable mode, $\lambda = 1/\gamma$
+@@ -251,7 +251,7 @@ and $n\,(1 - \langle c(0)\rangle)$ and $\langle F^2\rangle$ approach a common li
+ mean over $\theta$); the measured values are tabulated in~\cite{companion}. None of these numbers is used in a
+ proof below. Where an exact value of $\winf$ is needed, as in Theorem~\ref{thm:A}, we \emph{define}
+ $\winf := 2\pi/1.64389375$, the reference value used in all the codes; this is a convention (it differs from
+-$2\pi/\Dinf$ by $2.4\times10^{-9}$ relative), and the theorem is equally a statement about $\omega$ itself.
++$2\pi/\Dinf$ by $2.8\times10^{-9}$ relative), and the theorem is equally a statement about $\omega$ itself.
+ 
+ \subsection{The scaling at large \texorpdfstring{$n$}{n}}
+ \label{sec:ansatz}
+@@ -2252,7 +2252,7 @@ last nine orders, and read as a value of the echo period,
+ \[
+ \Dinf = 1.64387 \pm 0.00006 \qquad (1.64381\text{--}1.64393)
+ \]
+-from the $D = \infty$ inner equations alone, with no input from the finite-$D$ solutions, against $1.643893746$ from
++from the $D = \infty$ inner equations alone, with no input from the finite-$D$ solutions, against $1.6438937454$ from
+ them~\cite{companion}, which lies inside the range. The range holds only if $S_1$ has no zeros closer to the origin
+ than $x_0$; every ring with such zeros constructed so far has been rejected.
+ 
+@@ -2370,7 +2370,7 @@ $g(\hx)$ and $J(X)$; at $M = 3$ and $5$ also the products $Y g$ and $Y\,Dg$, for
+ \footnotesize
+ 
+ \bibitem{companion} N. Moinvaziri, \emph{Choptuik's echo period and critical exponent at large dimension: evidence for
+-$\Delta_\infty = 1.643893746$ and an $r^2$-shift symmetry behind $\gamma_\infty = 1/2$}, in preparation.
++$\Delta_\infty = 1.643893745$ and an $r^2$-shift symmetry behind $\gamma_\infty = 1/2$}, in preparation.
+ 
+ \bibitem{repo} N. Moinvaziri, \emph{choptuik-large-d} (data, code and derivation scripts),
+ \url{https://github.com/nmoinvaz/choptuik-large-d}.
+diff --git a/paper/physics/main.tex b/paper/physics/main.tex
+index dfada5eb..bfe1bae4 100644
+--- a/paper/physics/main.tex
++++ b/paper/physics/main.tex
+@@ -18,7 +18,7 @@
+ \begin{document}
+ 
+ \title{Choptuik's echo period and critical exponent at large dimension:\\
+-evidence for $\Delta_\infty = 1.643893746$ and an $r^2$-shift symmetry behind $\gamma_\infty = 1/2$}
++evidence for $\Delta_\infty = 1.643893745$ and an $r^2$-shift symmetry behind $\gamma_\infty = 1/2$}
+ 
+ \author{Nathan Moinvaziri}
+ \email{nathan@nathanm.com}
+@@ -27,11 +27,11 @@ evidence for $\Delta_\infty = 1.643893746$ and an $r^2$-shift symmetry behind $\
+ 
+ \begin{abstract}
+ We compute the echo period $\Delta(D)$ of Choptuik's critical solution of massless scalar collapse in $D$ dimensions at
+-857 points $8.25 \le D \le 61.03$ with a double-double (about 32-digit) solver, and the critical exponent $\gamma$ of the
++1199 points $8.25 \le D \le 67.77$ with a double-double (about 32-digit) solver, and the critical exponent $\gamma$ of the
+ black-hole radius at 67 points up to $D = 61$; an independent double-precision solver covers $3.6 \le D \le 40$. One
+ rational function of $1/(D-2)$ reproduces both for all $D \ge 4$ and agrees with the published values; a
+ $6\times10^{-5}$ difference at $D = 5$ is traced to resolution in the published data. Held-out tests support, but do not
+-prove, analyticity in $1/D$, which gives $\Dinf = 1.643893746 \pm 1.5\times10^{-8}$; an approach to $\Delta = 0$, as
++prove, analyticity in $1/D$, which gives $\Dinf = 1.6438937454 \pm 3.0\times10^{-9}$; an approach to $\Delta = 0$, as
+ conjectured in the literature, is excluded by the data if it is a power law (exponent at least $0.01$) and disfavoured if
+ it is logarithmic. Full solves at $250 \le D \le 8000$ give, under the same assumption,
+ $\Dinf = 1.643893745125357513722869 \pm 5.9\times10^{-24}$, inside that bar.
+@@ -81,12 +81,12 @@ $\Delta \to 5/2$.
+ This paper computes $\Delta(D)$ and $\gamma(D)$ to high precision up to $D = 61$, asks what happens as $D \to \infty$,
+ and explains what it can from the structure of the equations at large $D$. It reports:
+ \begin{enumerate}
+-\item $\Delta(D)$ at 857 points $8.25 \le D \le 61.03$ from a double-double (about 32-digit) solver, $\gamma(D)$ at 67
++\item $\Delta(D)$ at 1199 points $8.25 \le D \le 67.77$ from a double-double (about 32-digit) solver, $\gamma(D)$ at 67
+ points up to $D = 61$, and both for $3.6 \le D \le 40$ from an independent double-precision solver; one rational
+ function of $1/(D-2)$ that reproduces them for all $D \ge 4$; and the comparison with published values, including a
+ $6\times10^{-5}$ difference at $D = 5$ that the published higher-resolution data trace to resolution
+ (Sec.~\ref{sec:results}).
+-\item Held-out tests that support analyticity of $\Delta$ in $1/D$, giving $\Dinf = 1.643893746 \pm 1.5\times10^{-8}$; a
++\item Held-out tests that support analyticity of $\Delta$ in $1/D$, giving $\Dinf = 1.6438937454 \pm 3.0\times10^{-9}$; a
+ power-law approach to $\Delta = 0$ (exponent at least $0.01$) is excluded and a logarithmic one disfavoured by the data
+ to $D = 61$; given analyticity, nine constants tested as closed forms for $\Dinf$ are excluded; and $\gamma_\infty = 1/2$
+ to about $5\times10^{-7}$ (Sec.~\ref{sec:limit}).
+@@ -141,7 +141,7 @@ Fourier modes in $\tau$ (23--47 modes), with the integration-step error extrapol
+ extrapolated in the mode count. Above $D \approx 26$ rounding at $10^{-16}$ in the residual moves $\Delta$ by
+ $10^{-7}$--$10^{-6}$ at $D = 30$--$40$.
+ 
+-\emph{Double-double solver} ($8.25 \le D \le 61.03$ for the fits, and the values at $D = 4$--$8$ of Table~\ref{tab:values}): double-double arithmetic~\cite{Dekker1971} (about 32 digits) on SIMD vectors;
++\emph{Double-double solver} ($8.25 \le D \le 67.77$ for the fits, and the values at $D = 4$--$8$ of Table~\ref{tab:values}): double-double arithmetic~\cite{Dekker1971} (about 32 digits) on SIMD vectors;
+ Taylor series in $x$ of order 36 with truncation $10^{-32}$; centre and horizon series to $10^{-33}$; collocation in
+ $\tau$ on the half period (32 points); an exact Jacobian by forward-mode duals~\cite{Wengert1964} with a double-double LU; continuation in
+ $D$ with deflated Newton steps. The Jacobian has a ladder of near-null directions (high $\tau$-harmonics of the centre
+@@ -258,7 +258,7 @@ $D$ & $\Delta$ & $\gamma$ & $D$ & $\Delta$ & $\gamma$ \\ \hline
+ 10 & 2.521078919562 & 0.4555879375 & 70 & 1.78693476494 & 0.490552 \\
+ 12 & 2.389188553641 & 0.4614055891 & 100 & 1.7450264844 & 0.493134 \\
+ 15 & 2.253098407194 & 0.4673655689 & 1000 & 1.654240854146 & 0.499250 \\
+- & & & $\infty$ & $1.643893746 \pm 1.5\times10^{-8}$ & $1/2$ (fits: $\pm5\times10^{-7}$) \\
++ & & & $\infty$ & $1.6438937454 \pm 3.0\times10^{-9}$ & $1/2$ (fits: $\pm5\times10^{-7}$) \\
+ \end{tabular}
+ \end{ruledtabular}
+ \end{table}
+@@ -357,22 +357,28 @@ $10 \le D \le 37.5$ (top) and $10 \le D \le 45$ (bottom); shaded: the level of t
+ Fitted on all cleaned points, power series in $1/D$ of degree 16--20 and in $1/(D-2)$ of degree 18--20 fit to the
+ noise and give limits from $1.643893744$ to $1.643893753$ (snapshot $D \le 60.1$) and from $1.643893745$ to
+ $1.643893752$ (all 823 cleaned points to $D = 61.03$). Over 48 choices of model ($1/D$, $1/(D-2)$), degree, fit range
+-and cleaning, the limit ranges over $1.643893744$--$1.643893763$, centred on $1.643893754$; fitting on $D \le 45$ alone
++(upper ends $D \le 65.0$ and $D \le 67.77$, on 1199 points) and cleaning, the limit ranges over
++$1.6438937450$--$1.6438937506$, centred on $1.6438937478$; fitting on $D \le 45$ alone
+ pins it only to $2.5\times10^{-7}$. A spread over fit choices is not an error with a stated coverage, so we tested the
+ procedure on synthetic data with a known limit: the real $D$ grid, noise and junk points like the real ones, and added
+ structures ranging from a distant pole to a complex pole pair and a logarithmic branch point near the data, plus one
+-term outside the fitted model class. In all six cases the 48 fits put the known limit inside their range, with the
+-centre $0.79$--$0.88\times10^{-8}$ above it. A second test, whose planted truth is not made by the fitting code (the
+-rational formula of Sec.~\ref{sec:results} carrying the real data's residual pattern), finds $0.78\times10^{-8}$. We
+-therefore lower the centre by $0.8\times10^{-8}$ and quote, if $\Delta$ is analytic in $1/D$,
++term outside the fitted model class, with the pass rules written before the first run. In the five graded cases the 48
++fits put the known limit inside their range, with the centre $1.7$--$2.6\times10^{-9}$ above it; two further seeds,
++held out, grade the correction and the bar. A second test, whose planted truth is not made by the fitting code (the
++rational formula of Sec.~\ref{sec:results} with the real data's residual pattern, independent noise per band, and a
++coherent $3\times10^{-15}$ above $D = 60.1$), finds $+3.4\times10^{-9}$, $-1.6\times10^{-10}$ and $+5\times10^{-11}$. We
++therefore lower the centre by $2.4\times10^{-9}$ and quote, if $\Delta$ is analytic in $1/D$,
+ \begin{equation}
+-\Dinf = 1.643893746 \pm 1.5\times10^{-8}, \qquad \omega_\infty = 2\pi/\Dinf = 3.82213590 \pm 4\times10^{-8},
++\Dinf = 1.6438937454 \pm 3.0\times10^{-9}, \qquad \omega_\infty = 2\pi/\Dinf = 3.822135904 \pm 7\times10^{-9},
+ \label{eq:dinf}
+ \end{equation}
+ and $\Delta(D) \approx \Dinf + 10.37/n + \dots$. The bar is an estimator range, not a calibrated error: it contains
+-the planted limit in every graded case of both tests and the 48-fit range except its top $2\times10^{-9}$, which comes from an under-resolved fit. Other
+-reasonable rules for choosing the fits, or removing the points the runs themselves flag, widen it to
+-$0.7$--$1\times10^{-7}$ (an independent review of the numerics, in the repository). Analyticity is the natural default, since the large-$D$ expansion of the equations has
++the planted limit in every graded case of both tests and the 48-fit range except its top $2.2\times10^{-9}$, which is one
++fit, the lower of the two degrees used, moved by $4.6\times10^{-9}$ by the next. The margin of the second test is thin
++and its offset depends on the noise structure, and the bar is conditional on the points above $D = 60.1$ being good to
++about $3\times10^{-15}$. Other reasonable rules for choosing the fits, or removing the points the runs themselves flag,
++widened the bar of the fits on $D \le 61.03$ to $0.7$--$1\times10^{-7}$ (an independent review of the numerics, in the
++repository); they have not been run on the window to $D = 67.77$. Analyticity is the natural default, since the large-$D$ expansion of the equations has
+ no other scale, but it is not proven: as Sec.~\ref{sec:picture} explains, the period is selected by an effect that the
+ $1/D$ expansion does not see.
+ 
+@@ -430,7 +436,7 @@ $G$ is Catalan's constant, $j_{\nu,k}$ the $k$-th zero of $J_\nu$.}
+ \begin{ruledtabular}
+ \begin{tabular}{llll}
+ Candidate & value & minus $\Dinf$ & held-out error (ratio) \\ \hline
+-none (free fit) & $1.643893746 \pm 1.5\times10^{-8}$ & & $4.8\times10^{-13}$ \\
++none (free fit) & $1.6438937454 \pm 3.0\times10^{-9}$ & & $4.8\times10^{-13}$ \\
+ $\tfrac57\sqrt{G}\,j_{0,1}$ & 1.6439747 & $+8.1\times10^{-5}$ & $6.3\times10^{-11}$ (130) \\
+ $\tfrac75(\ln2)^{-2}\pi^{-1/2}$ & 1.6440014 & $+1.1\times10^{-4}$ & $1.1\times10^{-10}$ (230) \\
+ $\tfrac72\sqrt{\ln2/\pi}$ & 1.6440152 & $+1.2\times10^{-4}$ & $1.3\times10^{-10}$ (280) \\
+@@ -646,7 +652,7 @@ at fourteen to twenty-two orders, at $\omega/\omega_\infty = 0.999975$--$1.00005
+ \begin{equation}
+ \Dinf = 1.64387 \pm 0.00006
+ \end{equation}
+-from the $D = \infty$ inner equations alone, against $1.643893746$ from the finite-$D$ solutions, which lies inside
++from the $D = \infty$ inner equations alone, against $1.6438937454$ from the finite-$D$ solutions, which lies inside
+ the range. The $\pm0.00006$ is the range of estimators calibrated on planted functions of the same class and of the
+ ring-free completions of the series, over those orders, not an error bound, and it assumes the selection function
+ has no zeros closer to the origin than the selected one. The fourteenth to twenty-second coefficients rejected every
+diff --git a/reproduce_readme.py b/reproduce_readme.py
+index 2409474a..1279968a 100644
+--- a/reproduce_readme.py
++++ b/reproduce_readme.py
+@@ -349,26 +349,15 @@ row("dd_fits_10_375", "10 37.5 --clean --dmax=60.1", py("hp/dd_fits_mp.py", "10"
+     q=[trow(A_TAB, m, [3], m.replace("\\", "")) for m in MODELS])
+ row("dd_fits_mixed", "hp/dd_fits_mp.py 10 45 --clean --mixed --dmax=60.1", py("hp/dd_fits_mp.py", "10", "45", "--clean", "--mixed", "--dmax=60.1"), est=3,
+     q=[Q("coefficient", rx=r"gets (3×10⁻⁵) at degree 14\s+and (6×10⁻⁷) at degree 16"),
+-       Q("limits", rx=r"quoted bar\s+\(([\d.]+) to ([\d.]+)\)")])
++       Q("limits", rx=r"of the\s+quoted value\s+\(([\d.]+) to ([\d.]+);")])
+ row("dd_fits_1e9", "hp/dd_fits_mp.py 10 1e9 --clean --dmax=60.1", py("hp/dd_fits_mp.py", "10", "1e9", "--clean", "--dmax=60.1"), est=3,
+     q=[Q("limits", rx=r"Their limits run from ([\d.]+) to ([\d.]+) on 10 ≤ D ≤\s+60\.1")])
+ row("dinf_budget", "hp/dinf_budget.py", py("hp/dinf_budget.py"), est=3,
+     q=[Q("range", rx=r"ranges over ([\d.]+)–([\d.]+) \(`hp/dinf_budget\.py`\), centred on ([\d.]+)\.")])
+-def planted_dinf_claims(out):
+-    """README: the known limit inside the reported range in all six, and a pre-set criterion (the junk) failed in every case."""
+-    out = out.split("$ cd ")[-1]  # the last run: a failing first run from the root is followed by one from hp/
+-    n_in, n_junk = out.count("inside range True"), out.count("junk caught False")
+-    return n_in == 6 and n_junk == 6, f"inside range True in {n_in} of 6, junk caught False in {n_junk} of 6 (README: all six; every case)"
+-
+-
+-row("planted_dinf", "hp/planted_dinf.py", py("hp/planted_dinf.py"), est=3, files=["hp/data/planted_dinf.log"], expect_rc=1,
+-    post=planted_dinf_claims, note="README: one of the pre-set criteria failed in every case, so exit 1 is expected",
+-    q=[Q("centre", rx=r"centre sits\s+([\d.]+)–([\d.]+)×10⁻⁸ above it", tok=lambda g: [g[0] + "×10⁻⁸", g[1] + "×10⁻⁸"]),
+-       # 8e-9: the correction the README applies to the centre of the 48-fit range ("less 0.8×10⁻⁸")
+-       Q("largest offset less the correction (derived)", rx=r"differs from that by at most ([\d.]+)×10⁻⁸", tok=lambda g: [g[0] + "×10⁻⁸"],
+-         extra=lambda t: [max(Decimal(a) for a in re.findall(r"centre off by ([\d.e+-]+)", t)) - Decimal("8e-9")])])
+-row("rv2_planted", "hp/review/rv2_planted.py", py("hp/review/rv2_planted.py"), est=3,
+-    q=[Q("offset", rx=r"finds\s+(?:the same offset,\s+)?([\d.]+)×10⁻⁸", tok=lambda g: [g[0] + "×10⁻⁸"])])
++row("planted_dinf_w67", "hp/planted_dinf_w67.py", py("hp/planted_dinf_w67.py", "selftest"), est=1, files=["hp/data/planted_dinf_w67.json"],
++    note="the grid checks and their mutation; the numbers the README quotes from the planted runs (hp/data/planted_dinf_w67.json) are checked by check_numbers.py (dinf_quotes, planted_grid_w67)")
++row("rv2_planted", "hp/review/rv2_planted.py", py("hp/review/rv2_planted.py", "--window=67.767091"), est=3,
++    q=[Q("offsets", rx=r"with the centre ([\d.]+×10⁻⁹), (−[\d.]+×10⁻¹⁰) and \+([\d.]+×10⁻¹¹) above it", tok=lambda g: [g[0], g[1], g[2]])])
+ 
+ # --- large D: the checks of the propositions
+ row("largeD_scaling", "hp/largeD_scaling.py", py("hp/largeD_scaling.py"), est=2)
+diff --git a/solver/delta.svg b/solver/delta.svg
+index fc8f0f65..00daec18 100644
+--- a/solver/delta.svg
++++ b/solver/delta.svg
+@@ -3,7 +3,7 @@
+ <rect width="1140" height="920" fill="#fcfcfb"/>
+ <text x="16.0" y="28.0" font-size="15" fill="#0b0b0b" text-anchor="start" font-weight="bold">Choptuik echo period Δ(D) and critical exponent γ(D) of massless scalar collapse</text>
+ <text x="16.0" y="48.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="normal">One rational formula in 1/(D−2) for all D ≥ 4, fitted on the computed points 4 ≤ D ≤ 30.2; the 8 hollow points above are held out and match it to 2e-06,</text>
+-<text x="16.0" y="66.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="normal">and the double-double points (green) up to D = 68 to 6e-08, the pinned runs (amber) to D = 78.1 to 5e-06.  Δ∞ = 1.643893746 from the double-double points, γ∞ = 1/2</text>
++<text x="16.0" y="66.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="normal">and the double-double points (green) up to D = 68 to 6e-08, the pinned runs (amber) to D = 78.1 to 5e-06.  Δ∞ = 1.6438937454 from the double-double points, γ∞ = 1/2</text>
+ <text x="16.0" y="84.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="normal">Shading (top): how well Δ is known in each range, the median error from the next resolution, nearby checks or two runs; grey trace: the error per point, right axis</text>
+ <text x="78.0" y="100.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">Δ levels off at Δ∞ ≈ 1.6439 instead of falling to zero</text>
+ <line x1="78.0" y1="426.4" x2="1062.0" y2="426.4" stroke="#e7e6e2" stroke-width="1"/>
+@@ -248,7 +248,7 @@
+ <g><polygon points="1033.5,384.2 1038.2,388.9 1033.5,393.6 1028.8,388.9" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>D = 76.8000, Δ = 1.7746469185511 (pinned double-double run T85-mac x80, after one full-system step; formula +1.0e-07)</title></g>
+ <g><polygon points="1042.7,384.4 1047.4,389.1 1042.7,393.8 1038.0,389.1" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>D = 77.5120, Δ = 1.7734815178820 (pinned double-double run T85-mac x80, after one full-system step; formula +1.6e-07)</title></g>
+ <g><polygon points="1050.4,384.5 1055.1,389.2 1050.4,393.9 1045.7,389.2" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>D = 78.1049, Δ = 1.7725268462134 (pinned double-double run T85-mac x80, after one full-system step; formula +2.5e-07)</title></g>
+-<text x="608.8" y="422.7" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="normal">Δ∞ = 1.643893746  (double-double; formula limit 1.643898)</text>
++<text x="608.8" y="422.7" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="normal">Δ∞ = 1.6438937454  (double-double; formula limit 1.643898)</text>
+ <text x="608.8" y="398.6" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">π²/6 = 1.6449</text>
+ <g><circle cx="83.0" cy="116.0" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>in the fit</title></g>
+ <text x="92.0" y="120.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">in the fit</text>
+@@ -396,7 +396,7 @@
+ <g><polygon points="99.0,786.7 103.5,791.2 99.0,795.7 94.5,791.2" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>D = 71.8000, Δ = 1.7834622856612 (pinned run T75 pin5)</title></g>
+ <g><polygon points="98.1,787.4 102.6,791.9 98.1,796.4 93.6,791.9" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>D = 75.0000, Δ = 1.7776889111985 (pinned run T85-mac x80)</title></g>
+ <g><polygon points="97.3,788.1 101.8,792.6 97.3,797.1 92.8,792.6" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>D = 78.1049, Δ = 1.7725268462134 (pinned run T85-mac x80)</title></g>
+-<g><polygon points="78.0,803.0 84.0,809.0 78.0,815.0 72.0,809.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = ∞: Δ∞ = 1.643893746 ± 1.5e-8 (double-double points, analytic in 1/D; the formula's own limit is 1.643898)</title></g>
++<g><polygon points="78.0,803.0 84.0,809.0 78.0,815.0 72.0,809.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = ∞: Δ∞ = 1.6438937454 ± 3.0e-9 (double-double points, analytic in 1/D; the formula's own limit is 1.643898)</title></g>
+ <text x="90.0" y="827.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="normal">D = ∞:  Δ∞ = 1.643894</text>
+ <text x="460.7" y="595.7" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">D=4</text>
+ <text x="335.1" y="651.2" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">D=6</text>
+diff --git a/solver/delta_print.svg b/solver/delta_print.svg
+index 6fd87c7e..35ec92ad 100644
+--- a/solver/delta_print.svg
++++ b/solver/delta_print.svg
+@@ -173,7 +173,7 @@
+ <g><polygon points="583.0,256.5 587.7,261.2 583.0,265.9 578.3,261.2" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 66.4721, Δ = 1.7942690548784 (double-double, never in the fit; formula -7.8e-08)</title></g>
+ <g><polygon points="587.2,256.6 591.9,261.3 587.2,266.0 582.5,261.3" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 66.9758, Δ = 1.7931759339167 (double-double, never in the fit; formula -7.6e-08)</title></g>
+ <g><polygon points="591.5,256.7 596.2,261.4 591.5,266.1 586.8,261.4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 67.4908, Δ = 1.7920748030133 (double-double, never in the fit; formula -7.5e-08)</title></g>
+-<text x="72.6" y="294.3" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="normal">Δ∞ = 1.643893746  (double-double; formula limit 1.643897)</text>
++<text x="72.6" y="294.3" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="normal">Δ∞ = 1.6438937454  (double-double; formula limit 1.643897)</text>
+ <text x="72.6" y="270.2" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">π²/6 = 1.6449</text>
+ <g><circle cx="61.0" cy="32.0" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>in the fit</title></g>
+ <text x="70.0" y="36.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">in the fit</text>
+@@ -314,7 +314,7 @@
+ <g><polygon points="70.7,577.4 75.2,581.9 70.7,586.4 66.2,581.9" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 55.4726, Δ = 1.8229042118984 (double-double)</title></g>
+ <g><polygon points="69.5,578.9 74.0,583.4 69.5,587.9 65.0,583.4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 60.4745, Δ = 1.8086343920677 (double-double)</title></g>
+ <g><polygon points="68.5,580.2 73.0,584.7 68.5,589.2 64.0,584.7" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 65.4825, Δ = 1.7964637577868 (double-double)</title></g>
+-<g><polygon points="56.0,595.4 62.0,601.4 56.0,607.4 50.0,601.4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = ∞: Δ∞ = 1.643893746 ± 1.5e-8 (double-double points, analytic in 1/D; the formula's own limit is 1.643897)</title></g>
++<g><polygon points="56.0,595.4 62.0,601.4 56.0,607.4 50.0,601.4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = ∞: Δ∞ = 1.6438937454 ± 3.0e-9 (double-double points, analytic in 1/D; the formula's own limit is 1.643897)</title></g>
+ <text x="68.0" y="619.4" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="normal">D = ∞:  Δ∞ = 1.643894</text>
+ <text x="266.2" y="420.9" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">D=4</text>
+ <text x="198.1" y="468.4" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">D=6</text>
+diff --git a/solver/extrapolation.svg b/solver/extrapolation.svg
+index b97d9d51..a57a5220 100644
+--- a/solver/extrapolation.svg
++++ b/solver/extrapolation.svg
+@@ -4,7 +4,7 @@
+ <text x="16.0" y="28.0" font-size="15" fill="#0b0b0b" text-anchor="start" font-weight="bold">The large-D forms the f64 points allowed, and the one the double-double points leave</text>
+ <text x="16.0" y="48.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="normal">Every curve reproduces the f64 Δ for D = 4–40 to its precision; they agree to 1e-5 up to D ≈ 60 and fan out above D ≈ 100 toward different limits.</text>
+ <text x="16.0" y="66.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="normal">The double-double points up to D = 68 decide it: fitted to them, half-integer series predict unseen points 20–250× worse than the 1/D series (README).</text>
+-<text x="16.0" y="84.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">The analytic family (blue) is the one left, with Δ∞ = 1.643893746; the faded curves are ruled out.</text>
++<text x="16.0" y="84.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">The analytic family (blue) is the one left, with Δ∞ = 1.6438937454; the faded curves are ruled out.</text>
+ <rect x="84.0" y="186" width="117.5" height="480" fill="#efeeea"/>
+ <text x="142.7" y="200.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">computed</text>
+ <text x="142.7" y="214.0" font-size="10" fill="#52514e" text-anchor="middle" font-weight="normal">(D = 4–68)</text>
+@@ -64,7 +64,7 @@
+ <line x1="84.0" y1="611.3" x2="904.0" y2="611.3" stroke="#7a7668" stroke-width="1" stroke-dasharray="2 3" stroke-opacity="0.7"/>
+ <text x="910.0" y="625.1" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">π²/6 = 1.6449</text>
+ <line x1="84.0" y1="612.2" x2="904.0" y2="612.2" stroke="#2a78d6" stroke-width="1" stroke-opacity="0.9"/>
+-<text x="910.0" y="638.1" font-size="10" fill="#0b0b0b" text-anchor="start" font-weight="normal">Δ∞ (double-double) = 1.643893746</text>
++<text x="910.0" y="638.1" font-size="10" fill="#0b0b0b" text-anchor="start" font-weight="normal">Δ∞ (double-double) = 1.6438937454</text>
+ <line x1="84.0" y1="615.7" x2="904.0" y2="615.7" stroke="#7a7668" stroke-width="1" stroke-dasharray="2 3" stroke-opacity="0.7"/>
+ <text x="910.0" y="651.1" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">2π/j₁,₁ = 1.6398</text>
+ <line x1="84.0" y1="634.0" x2="904.0" y2="634.0" stroke="#7a7668" stroke-width="1" stroke-dasharray="2 3" stroke-opacity="0.7"/>
+diff --git a/solver/inner_pert/nnlo_closed_form.py b/solver/inner_pert/nnlo_closed_form.py
+index e6a589b2..73dd6b56 100644
+--- a/solver/inner_pert/nnlo_closed_form.py
++++ b/solver/inner_pert/nnlo_closed_form.py
+@@ -38,7 +38,7 @@ import nnlo_vs_solution as NV            # noqa: E402
+ 
+ FIELDS = NV.FIELDS
+ A_TUNED = 2.71918                        # the tuned profile's fundamental amplitude, |F_1| = A/2
+-DELTA_SERIES = (1.643893746, 10.3753, -49.1685)    # Delta_inf (README), Delta_1, Delta_2 (FIRST_ORDER.md 6, SECOND_ORDER.md)
++DELTA_SERIES = (1.6438937454, 10.3753, -49.1685)    # Delta_inf (README), Delta_1, Delta_2 (FIRST_ORDER.md 6, SECOND_ORDER.md)
+ TEST_D = (40.020065, 60.001952, 100.0, 200.0)
+ NU_MAX = 31                              # odd harmonics fitted (the M = 32 grid resolves nu <= 31)
+ A1_M5 = 14.453173450552613               # M = 5 inner run's 1/n coefficient of A (data/first_order_hier_M5_xi0.2.json)
+diff --git a/solver/inner_pert/second_order_eeg.py b/solver/inner_pert/second_order_eeg.py
+index bd068b0b..bbbd16fe 100644
+--- a/solver/inner_pert/second_order_eeg.py
++++ b/solver/inner_pert/second_order_eeg.py
+@@ -293,13 +293,13 @@ def check_C():
+     Om2_1 = eeg_coeffs([b] + [b.diff(tau, k) for k in range(1, 5)])["Om2"].subs(x, 1)
+     print(f"   Omega_2(tau, 1) = {sp.expand(Om2_1)}  ->  <Omega_2(1)> = -<beta~'^2> - <beta~^4>")
+     # numbers: N0 = <beta~_0^2> = 2 <F^2> of the tuned D = infinity profile (solver/eeg_profile/tuned_profile.py,
+-    # data/tuned_profile_A2.71918.txt), Delta_0 = 1.643893746 (README), Delta_1 = 10.37528 (first_order_fits.py)
++    # data/tuned_profile_A2.71918.txt), Delta_0 = 1.6438937454 (README), Delta_1 = 10.37528 (first_order_fits.py)
+     import os
+     import re
+     here = os.path.dirname(os.path.abspath(__file__))
+     txt = open(os.path.join(here, "..", "eeg_profile", "data", "tuned_profile_A2.71918.txt")).read()
+     N0v = float(re.search(r"<bt\^2> = N0 = ([0-9.]+)", txt).group(1))
+-    D0v, D1v = 1.643893746, 10.37528
++    D0v, D1v = 1.6438937454, 10.37528
+     mu0 = D0v / (4 * float(sp.pi))
+     mu1 = (D1v - D0v * N0v) / (4 * float(sp.pi))
+     print(f"   numbers: N0 = {N0v} (tuned profile), mu_0 = Delta_0/(4 pi) = {mu0:.7f} (EEG fit 0.130818), "
+diff --git a/solver/inner_pert/second_order_fits.py b/solver/inner_pert/second_order_fits.py
+index a1bc31b6..7360c2b3 100644
+--- a/solver/inner_pert/second_order_fits.py
++++ b/solver/inner_pert/second_order_fits.py
+@@ -13,10 +13,10 @@ Planted truth (--planted), run before the real data, with the criteria fixed bef
+   P1  the estimator of Delta_2: on the README's rational formula in 1/n (known Taylor coefficients) at the same D,
+       noise 1e-14 (as first_order_fits.py --planted), every fit with max|res| <= 1e-13 recovers Delta_2 within 2e-3.
+   P2  the fixed fit: with the planted Delta_1, Delta_2 held fixed, every fixed fit with max|res| <= 1e-13 recovers
+-      Delta_inf within 1.5e-8 (the README's bar), and the spread of those Delta_inf is not larger than the spread of
++      Delta_inf within BAR = 3.0e-9 (the README's bar), and the spread of those Delta_inf is not larger than the spread of
+       the free fits on the same data.
+   P3  control, must fire: with Delta_1 held 0.027 too high (the M = 5 derivation's distance from the fit), every fixed
+-      fit misses the residual criterion (max|res| > 1e-13) or moves Delta_inf by more than 1.5e-8.
++      fit misses the residual criterion (max|res| > 1e-13) or moves Delta_inf by more than BAR.
+   P4  lambda_2: on 1/gamma from the README's rational gamma(D) at the double-double growth-rate points (as
+       first_order_fits.py --planted, noise 1e-12), the estimator's fits (LAM_DEGS on D >= 24, 30, lambda_inf = 2
+       fixed) recover the planted 1/n^2 coefficient within 0.02 (criterion fixed before the first run of P4).
+@@ -50,6 +50,7 @@ from first_order_fits import polyfit, DEGS  # noqa: E402
+ 
+ mp.mp.dps = 60
+ RES = mp.mpf("1e-13")
++BAR = 3.0e-9          # the README's bar of Delta_inf (hp/data/planted_dinf_w67.json)
+ DEG_MAX16 = 16          # the highest degree on D >= 16 (see History above)
+ LAM_DEGS = (10, 11)     # the lambda_2 estimator's degrees (see History above)
+ 
+@@ -172,8 +173,8 @@ def planted():
+         err = r["D0"] - D0t
+         flag = ""
+         if r["res"] <= RES:
+-            flag = "ok" if abs(err) <= 1.5e-8 else "MISS"
+-            p2 &= abs(err) <= 1.5e-8
++            flag = "ok" if abs(err) <= BAR else "MISS"
++            p2 &= abs(err) <= BAR
+         print(f"  fixed D >= {r['Dmin']:2d} deg {r['deg']:2d}: Delta_inf - planted {mp.nstr(err, 3):>10s}  max|res| {mp.nstr(r['res'], 2)}  {flag}")
+     gf = [r["D0"] - D0t for r in fx if r["res"] <= RES]
+     flo, fhi = spread(gf)
+@@ -183,7 +184,7 @@ def planted():
+     print(f"P2: {'PASS' if p2 else 'FAIL'}")
+     print("P3 (control, must fire): Delta_1 held 0.027 too high", flush=True)
+     fx3 = fixed_rows(Ds, syn, D1t + mp.mpf("0.027"), D2t, verbose=False)
+-    fired = all(r["res"] > RES or abs(r["D0"] - D0t) > 1.5e-8 for r in fx3)
++    fired = all(r["res"] > RES or abs(r["D0"] - D0t) > BAR for r in fx3)
+     for r in fx3:
+         print(f"  fixed D >= {r['Dmin']:2d} deg {r['deg']:2d}: Delta_inf - planted {mp.nstr(r['D0'] - D0t, 3):>10s}  max|res| {mp.nstr(r['res'], 2)}")
+     print(f"P3: {'fires (PASS)' if fired else 'does not fire (FAIL)'}")
+diff --git a/solver/inner_pert/second_order_table.py b/solver/inner_pert/second_order_table.py
+index 3ce6d3a6..5bf98163 100644
+--- a/solver/inner_pert/second_order_table.py
++++ b/solver/inner_pert/second_order_table.py
+@@ -64,6 +64,6 @@ if len(L2) >= 3:
+     print(f"  error ratios: M3/M1 {(l3 - FIT['L2']) / (L2[1][0] - FIT['L2']):+.3f}, M5/M3 {(l5 - FIT['L2']) / (l3 - FIT['L2']):+.3f}")
+     for r in (-0.05, -0.2):
+         print(f"  M -> infinity reading with r = {r}: {l5 + (-r / (1 - r)) * (l3 - l5):.3f}")
+-Dinf = 1.643893746
++Dinf = 1.6438937454
+ print(f"\nfit in omega: omega_1 = {-2 * np.pi * FIT['D1'] / Dinf ** 2:.4f}, "
+       f"omega_2 = 2 pi (Delta_1^2/Delta_inf^3 - Delta_2/Delta_inf^2) = {2 * np.pi * (FIT['D1'] ** 2 / Dinf ** 3 - FIT['D2'] / Dinf ** 2):.3f}")
+diff --git a/solver/lit_gaps/eeg_consistency.py b/solver/lit_gaps/eeg_consistency.py
+index 588dcaad..ad9b1351 100644
+--- a/solver/lit_gaps/eeg_consistency.py
++++ b/solver/lit_gaps/eeg_consistency.py
+@@ -2,7 +2,7 @@
+ 
+ Inputs, all printed below with their sources:
+   EEG26b: Table I's D -> inf entry 1.643911 (SM), mu_0 0.130818 and mu_1 -0.1449 (Eq. (7)), Delta_1 10.37 (Eq. (9)).
+-  Ours:   Delta_inf 1.643893746 +- 1.5e-8 (README), Delta_1 10.3753 (notes/FIRST_ORDER.md, fit row), the tuned D = inf
++  Ours:   Delta_inf 1.6438937454 +- 3.0e-9 (README), Delta_1 10.3753 (notes/FIRST_ORDER.md, fit row), the tuned D = inf
+           profile F (notes/SECOND_ORDER.md 1.2, harmonics nu <= 7, b = sum 2 Re(c_nu e^{i nu th})).
+ Relations used:
+   Delta = 4 pi mu / (1 - gbar)       (EEG26b Eq. (3); notes/RT_FORMULATION.md 2, gbar = (n-1)<a_h^2 - 1>)
+@@ -16,7 +16,7 @@ import math
+ import sys
+ 
+ mutate = '--mutate=norm' in sys.argv
+-dinf_ours, dinf_err = 1.643893746, 1.5e-8
++dinf_ours, dinf_err = 1.6438937454, 3.0e-9
+ d1_ours = 10.3753
+ dinf_eeg, mu0_eeg, mu1_eeg, d1_eeg = 1.643911, 0.130818, -0.1449, 10.37
+ F = {1: complex(0, -1.35959), 3: complex(0.007383, -0.074488), 5: complex(0.000756, -0.004212),
+diff --git a/solver/lit_gaps/nlo_condition_check.py b/solver/lit_gaps/nlo_condition_check.py
+index 84808b66..d7463140 100644
+--- a/solver/lit_gaps/nlo_condition_check.py
++++ b/solver/lit_gaps/nlo_condition_check.py
+@@ -9,7 +9,7 @@ second derivative vanishes there. Profiles:
+   laiwen   2610.04960 Eq. (4) (= 2601.14358 Eq. (21)): cos 2 pi tau + sin(6 pi tau)/15.9476, Delta = 1. Built to satisfy
+            Eq. (20), so it is the planted control: |R| must be below 1e-4 at every zero.
+   tuned    the D = infinity tuned profile F of notes/SECOND_ORDER.md 1.2 (harmonics nu <= 7, b = sum 2 Re(c e^{i nu th})),
+-           Delta = 1.643893746.
++           Delta = 1.6438937454.
+ 
+ Usage: python3 nlo_condition_check.py [--mutate=drop3]
+   --mutate=drop3: removes the third harmonic from the laiwen control; its |R| must then exceed 0.1 (exit 1 otherwise).
+@@ -58,7 +58,7 @@ def zeros_R(f_th, Delta, label):
+ def main():
+     mutate = '--mutate=drop3' in sys.argv
+     zeros_R(eeg16, mp.mpf('1.6439'), "2611.07007 Eq. (16)")
+-    zeros_R(tuned, mp.mpf('1.643893746'), "tuned D = inf profile F (SECOND_ORDER 1.2)")
++    zeros_R(tuned, mp.mpf('1.6438937454'), "tuned D = inf profile F (SECOND_ORDER 1.2)")
+     c3 = 0 if mutate else 1 / mp.mpf('15.9476')
+     # Lai-Wen: tau-period 1 = Delta, th = 2 pi tau
+     lw = lambda th: mp.cos(th) + c3 * mp.sin(3 * th)
+diff --git a/solver/physics.svg b/solver/physics.svg
+index df283a5a..f54dec2e 100644
+--- a/solver/physics.svg
++++ b/solver/physics.svg
+@@ -38,7 +38,7 @@
+ <g><circle cx="473.0" cy="183.5" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 6: Delta = 3.0095, e^Delta = 20.28</title></g>
+ <g><circle cx="275.5" cy="225.2" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 10: Delta = 2.5211, e^Delta = 12.44</title></g>
+ <g><circle cx="165.8" cy="247.3" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 20: Delta = 2.1121, e^Delta = 8.27</title></g>
+-<g><circle cx="78.0" cy="263.8" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = infinity: Delta = 1.643893746, e^Delta = 5.175</title></g>
++<g><circle cx="78.0" cy="263.8" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = infinity: Delta = 1.6438937454, e^Delta = 5.175</title></g>
+ <text x="858.0" y="142.7" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">31× at D = 4</text>
+ <text x="86.0" y="241.8" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="normal">5.2× at D = ∞</text>
+ <text x="78.0" y="310.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">Digits of fine-tuning that one more echo costs, Δ / (γ ln 10)</text>
+diff --git a/solver/plot_delta.py b/solver/plot_delta.py
+index ff1a98c0..86fbab71 100644
+--- a/solver/plot_delta.py
++++ b/solver/plot_delta.py
+@@ -55,8 +55,8 @@ DARK = {
+ 
+ REPO_URL = "https://github.com/nmoinvaz/choptuik-large-d"
+ # Delta_inf from the double-double points (hp/dd_fits_mp.py: power series in 1/D and 1/(D-2), degree 16-20, on
+-# 10 <= D <= 60), if Delta is analytic in 1/D; README.
+-DINF_DD = 1.643893746  # the quoted value: centre of the 48-fit range less the planted-truth bias (README)
++# 10 <= D <= 67.77), if Delta is analytic in 1/D; README.
++DINF_DD = 1.6438937454  # the quoted value: centre of the 48-fit range less the planted-truth offset (README)
+ DD_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "hp", "data", "delta_dd.csv")
+ 
+ 
+@@ -384,7 +384,7 @@ def main():
+                  size=12)
+         svg.text(16, 66, f"and the double-double points (green) up to D = {dd_max:.0f} to {dd_err:.0e}"
+                          + (f", the pinned runs (amber) to D = {pin_max:.1f} to {pin_err:.0e}" if pin else "")
+-                         + f".  Δ∞ = {DINF_DD:.9f} from the double-double points, γ∞ = 1/2", size=12)
++                         + f".  Δ∞ = {DINF_DD:.10f} from the double-double points, γ∞ = 1/2", size=12)
+         svg.text(16, 84, "Shading (top): how well Δ is known in each range, the median error from the next resolution, nearby checks or "
+                          "two runs; grey trace: the error per point, right axis", size=12)
+ 
+@@ -452,7 +452,7 @@ def main():
+         marker(svg, A.sx(d), A.sy(v), SERIES[3], f"D = {d:.4f}, Δ = {v:.13f} (pinned double-double run {run}, after "
+                                                   f"one full-system step; formula {fR(d) - v:+.1e})", shape="diamond", r=3.2)
+     xa = A.sx(5) if P else A.sx(44)                 # print: left, clear of the band and the diamonds
+-    svg.text(xa, A.sy(DINF_DD) + 16, f"Δ∞ = {DINF_DD:.9f}  (double-double; formula limit {dinf:.6f})",
++    svg.text(xa, A.sy(DINF_DD) + 16, f"Δ∞ = {DINF_DD:.10f}  (double-double; formula limit {dinf:.6f})",
+              size=11, fill=INK)
+     svg.text(xa, A.sy(zeta2) - 8, f"π²/6 = {zeta2:.4f}", size=10)
+     A.key("dot", SERIES[0], "in the fit")
+@@ -477,7 +477,7 @@ def main():
+         marker(svg, B.sx(1 / d), B.sy(v), SERIES[2], f"D = {d:.4f}, Δ = {v:.13f} (double-double)", shape="diamond", r=3.0)
+     for d, v, run in pin[::4]:
+         marker(svg, B.sx(1 / d), B.sy(v), SERIES[3], f"D = {d:.4f}, Δ = {v:.13f} (pinned run {run})", shape="diamond", r=3.0)
+-    marker(svg, B.sx(0), B.sy(DINF_DD), SERIES[1], f"D = ∞: Δ∞ = {DINF_DD:.9f} ± 1.5e-8 (double-double points, analytic "
++    marker(svg, B.sx(0), B.sy(DINF_DD), SERIES[1], f"D = ∞: Δ∞ = {DINF_DD:.10f} ± 3.0e-9 (double-double points, analytic "
+                                                    f"in 1/D; the formula's own limit is {dinf:.6f})", shape="diamond")
+     svg.text(B.sx(0) + 12, B.sy(DINF_DD) + 18, f"D = ∞:  Δ∞ = {DINF_DD:.6f}", size=11, fill=INK)
+     for d in (4, 6, 10, 20):
+diff --git a/solver/plot_extrapolation.py b/solver/plot_extrapolation.py
+index cd5a3cb4..50c5e081 100644
+--- a/solver/plot_extrapolation.py
++++ b/solver/plot_extrapolation.py
+@@ -92,7 +92,7 @@ def main():
+     svg.text(16, 66, f"The double-double points up to D = {Dtop:.0f} decide it: fitted to them, half-integer series predict "
+                      "unseen points 20–250× worse than the 1/D series (README).",
+              size=12)
+-    svg.text(16, 84, f"The analytic family (blue) is the one left, with Δ∞ = {DINF_DD:.9f}; the faded curves are ruled out.",
++    svg.text(16, 84, f"The analytic family (blue) is the one left, with Δ∞ = {DINF_DD:.10f}; the faded curves are ruled out.",
+              size=12, fill=INK)
+     sx = lambda d: px + (math.log10(d) - LX0) / (LX1 - LX0) * pw
+     sy = lambda v: py + ph - (v - Y0) / (Y1 - Y0) * ph
+@@ -125,7 +125,7 @@ def main():
+                  opacity=0.9 if dd_ref else 0.7)
+         yl = max(sy(v) + 4, ys_lab[-1] + 13) if ys_lab else sy(v) + 4
+         ys_lab.append(yl)
+-        svg.text(px + pw + 6, yl, f"{name} = {v:.9f}" if name.startswith("Δ∞") else f"{name} = {v:.4f}", size=10,
++        svg.text(px + pw + 6, yl, f"{name} = {v:.10f}" if name.startswith("Δ∞") else f"{name} = {v:.4f}", size=10,
+                  fill=INK if name.startswith("Δ∞") else INK_SOFT)
+     # models
+     dd = np.logspace(LX0, LX1, 700)
+diff --git a/solver/plot_physics.py b/solver/plot_physics.py
+index e1aa284a..58a33525 100644
+--- a/solver/plot_physics.py
++++ b/solver/plot_physics.py
+@@ -32,7 +32,7 @@ A = [float(v) for v in _C["a"]]
+ B = [1] + [float(v) for v in _C["b"]]
+ E = [float(v) for v in _C["e"]]
+ Fq = [1] + [float(v) for v in _C["f"]]
+-DINF = 1.643893746
++DINF = 1.6438937454
+ 
+ 
+ def poly(c, x):
+-- 
+2.47.1.windows.1
+
