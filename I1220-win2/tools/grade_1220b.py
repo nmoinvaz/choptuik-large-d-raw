@@ -54,7 +54,9 @@ if "--d150" in sys.argv:
     # D 150 (criteria section 9): no full solve to compare, so S3 and S2 against the D 206 chain-started run's outer steps + 1; REF_DIR is that run
     sr, pr = stage_steps(run)
     s6, p6 = stage_steps(ref)
-    ok("S2", all(sr.get(h, 99) <= s6[h] + 1 for h in (5, 7, 9, 11, 13)), "outer steps " + ", ".join(f"h{h} {sr.get(h)} (limit {s6[h] + 1})" for h in (5, 7, 9, 11, 13)))
+    slack = int(next((x.split("=")[1] for x in sys.argv[3:] if x.startswith("--slack=")), "1"))      # outer steps allowed above the reference run's (1 at D 150, 2 at D 100)
+    add = 3 if mut == "steps" else 0
+    ok("S2", all(sr.get(h, 99) + add <= s6[h] + slack for h in (5, 7, 9, 11, 13)), "outer steps " + ", ".join(f"h{h} {sr.get(h)}{'+' + str(add) if add else ''} (limit {s6[h] + slack})" for h in (5, 7, 9, 11, 13)))
     rl = open(f"{run}/run.log", encoding="utf-8").read()
     s3 = bool(re.search(r"rls h5-h11 rc 0", rl)) and bool(re.search(r"rls h13 rc 0", rl)) and "stopped after rls13" in rl
     ok("S3", s3, "rls h5-h11 rc 0, rls h13 rc 0, stopped after rls13" if s3 else "a stage did not end rc 0 or the run did not stop after rls13")

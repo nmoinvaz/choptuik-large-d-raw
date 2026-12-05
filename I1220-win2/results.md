@@ -81,3 +81,21 @@ PASS; controls: F x 1e20 fails B2a, guess x 1e3 fails G, Delta + 1e-14 fails B1 
 kmax rule: c19 +8.96e-21, c21 +5.03e-23, c23 -2.649e-25 (model 3.1e-25), r 0.00561; h23 took one step, h25 released. The tail moved Delta by -2.27e-16 from the h13 state (predicted -1.3e-16 to -2.3e-16).
 Against the #1206 formula: direct - 1.711867026613914796452512 (K 48) = -1.249e-18 = -37.3 err_sum; against K 56 (K 48 - 1.0e-18): -2.49e-19 = -7.4 err_sum. The solve lies 2.5e-19 below the K 56 value, outside the written K 56 - K 48 spread.
 Wall: tail 30.9 min (predicted 47.7), k* 0.9 min (6.9: it needed no re-converge), 31.8 min against 54.6. The growth factor 1.2 I put on the tail from D 187.5 to D 150 was wrong: the tail was cheaper at D 150 than the 6-thread scaling of D 187.5's (39.7 min).
+
+# Fourth test: D 180.0 by two methods (criteria.md sections 13 to 15; D180.0_walk, D180.0_chain, grade_pair.txt)
+
+Both started 20:48:25 UTC, 6 threads each, beside D 100000. Walk: degree 2 from the h13 states of D 179.5, 187.5, 196 (guess +5.298e-10 from C, model +5.298e-10; jump 2 iterations); chain: the stored chain_o D 180.0 state's kept jump (start distance 1.2e-14, 2 iterations).
+
+| | walk | chain |
+|---|---|---|
+| Delta | 1.700696732542635961546351275156348977894 | 1.700696732542635961546351275156348978039 |
+| err_sum | 3.3383e-20 | 3.3383e-20 |
+| B1 \|direct - C\| (C 1.700696732542635977827572, E 1.1344e-16) | 1.628e-17 = 0.1435 E | 1.628e-17 = 0.1435 E |
+| B2: final od F; gate; err_xcheck_M / err_sum | 5.9e-53; 6.94e-71; 0.999 | 5.9e-53; 6.94e-71; 0.999 |
+| wall (predicted) | 59.3 min (68): gate + h5-h11 6.5, h13 7.9, tail 39.3, k* 5.5 | 55.3 min (74): gate + h5-h13 15.6, tail 34.8, k* 4.9 |
+| outer steps h5 h7 h9 h11 h13 | read from the logs | read from the logs |
+
+Rule A: |chain - walk| = 1.445e-37 against the bar 6.677e-20 (the two err_sums): PASS, 2e-18 of the bar. Control: chain + 3 x bar fails A (3.0000 bars). Both pass B1 to B3. Predicted difference under 1e-21; found 1.4e-37.
+Against the #1206 formula (D 180.0: K 48 1.700696732542635961638244637, K 56 1.700696732542635961556086692): direct - K 48 = -9.189e-20 = -2.753 err_sum; direct - K 56 = -9.735e-21 = -0.292 err_sum (both solves, to the last printed digits).
+The part of err_sum: err_xcheck_M, the signed M 32 to 48 shift of the h13 re-converge: -3.334e-20 at D 180.0 (err_resid 4.0e-23, err_tail 2.2e-27). The M shift by D: +6.44e-20 (206), +5.31e-20 (196), +4.66e-20 (187.5), -3.33e-20 (180.0), -1.20e-20 (179.5), -3.35e-20 (150): not a smooth trend (180.0 and 179.5 differ by 2.1e-20 in half a step),
+so the note that it "crosses zero near D 183 and grows below" in the D 100 prediction is not supported by the D 180.0 point; the D 179.5 value is the low one of the series, not a monotone drop.
