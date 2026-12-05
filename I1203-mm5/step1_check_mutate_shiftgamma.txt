@@ -1,0 +1,19 @@
+ok   csv M' 96 gamma = 1/lam: gamma 0.15793476925904296 lam 6.3317279956246395 1/lam 0.15793476925904296
+ok   csv M' 128 gamma = 1/lam: gamma 0.1579347405150509 lam 6.331729147993894 1/lam 0.1579347405150509
+FAIL csv M' 160 gamma = 1/lam: gamma 0.1579347411232502 lam 6.331729163701495 1/lam 0.1579347401232502
+ok   D_m four rates on one line: signs [-1, -1, -1, -1], residual 6.06e-13 (bar 1e-6), pivot ratio 5.22e-08 (bar 1e-20)
+ok   D_out four rates NOT on one line (the unmatched one is noise): signs [1, 1, -1, 1], ln|det| [3600.029, 3604.178, 3601.213, 3596.729], pivot ratio 3.2e-37 (bar 1e-20)
+ok   D 3.15 roots: gamma D_m 0.22738712648456882, D_out 0.22738712648460102, #1072 0.22738712648455378: differences +1.5e-14, +4.7e-14
+ok   D_m scan at M' 96: one sign change, pivot ratios resolved: 37 points lam 4.5 to 7.5, change [(6.3, 6.4)], smallest pivot ratio 5.68e-12
+ok   D_m has no sign change at #1072's lam: D_m at lam [5.1, 5.2] signs [-1, -1]; #1072's lam 5.140803
+ok   matched roots = the table: M' 96, 128, 160
+ok   one sign change each: 1, 1, 1
+ok   hmax 0.001 root = hmax 0.05 root at M' 96: 6.3317279956246395 and 6.3317279956246395
+     matched gamma: M' 96 0.15793476925904296, 128 0.1579347405150509 (-2.874e-08), 160 0.1579347401232502 (-3.918e-10)
+     #1072 (unmatched): M' 96 0.19451970603534682, 128 0.19452215190758035; its lam 5.140802680792423 lies where D_m = -1 (four, above)
+     difference matched M' 160 minus #1072 M' 128: -0.03659
+     |F| of the two plans (bar 1e-27 on both, win2's criterion 1; the table gate reads F_out):
+       M' 96: F_out 1.775e-29, F_m 1.046e-26 (10.5 x the bar)
+       M' 128: F_out 3.471e-29, F_m 2.630e-27 (2.6 x the bar)
+       M' 160: F_out 8.046e-29, F_m 2.442e-26 (24.4 x the bar)
+     F_m within the bar: NO (a miss of the stated criterion; reported, not a check of this script)

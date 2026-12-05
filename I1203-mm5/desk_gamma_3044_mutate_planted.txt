@@ -1,0 +1,26 @@
+local exponent p = d ln gamma / d ln(D - 3) between consecutive points
+| from D | to D | p |
+|---|---|---|
+| 4.0 | 3.7 | 0.2929 |
+| 3.7 | 3.6 | 0.2826 |
+| 3.6 | 3.5 | 0.2759 |
+| 3.5 | 3.15 | 0.2482 |
+| 3.15 | 3.1 | 0.2160 |
+| 3.1 | 3.044375 (matched) | 0.1916 |
+| 3.1 | 3.044375 (unmatched) | -0.0328 |
+
+the recipe predicting a known point from the three nearest points above it
+| target D | from D | predicted | actual | ln(pred/actual) |
+|---|---|---|---|---|
+| 3.5 | [4.0, 3.7, 3.6] | 0.410047 | 0.410047 | +0.0000 |
+| 3.15 | [3.7, 3.6, 3.5] | 0.304129 | 0.304129 | -0.0000 |
+| 3.1 | [3.6, 3.5, 3.15] | 0.278626 | 0.278626 | +0.0000 |
+
+prediction at D 3.044375 from D [3.5, 3.15, 3.1]: gamma 0.238450
+  matched   0.238450 (planted truth): ln(value/prediction) +0.0000 = 0.0 x the largest leave-out error 0.0000
+  unmatched 0.286140 (planted wrong value): ln(value/prediction) +0.1823 = 18875937821583.0 x the largest leave-out error 0.0000
+  matched   carried to D 3.05 with its own exponent 0.1916: 0.2440; published 0.16 (two digits, half-unit 0.005): outside by 16.8 half-units
+  unmatched carried to D 3.05 with its own exponent -0.0328: 0.2850; published 0.16 (two digits, half-unit 0.005): outside by 25.0 half-units
+pass line: |ln(value/prediction)| <= 3 x the largest leave-out error (information, not a proof)
+candidate matched: PASS
+planted: recipe exact to 1e-12, the true value passes, the +20% wrong value fails
