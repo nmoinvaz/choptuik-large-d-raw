@@ -1,0 +1,23 @@
+P3b qd, Delta - dDelta (X-true by construction): rms over big rows
+  k 10: X 1.38e-20  F 1.09e-17  X/F 0.001
+  k 11: X 4.80e-22  F 1.08e-17  X/F 0.000
+  k 12: X 4.24e-22  F 1.08e-17  X/F 0.000
+  k 13: X 4.18e-22  F 1.08e-17  X/F 0.000
+  k 14: X 4.17e-22  F 1.08e-17  X/F 0.000
+P3b PASS
+
+P2b dd rows D 45-60.1: 33 rows with |dDelta| >= 1e-17, 12 with both |e| < 1e-15
+  median |e_X| 9.37e-18  median |e_F| 2.06e-17  median(|e_F|-|e_X|) +1.21e-17  F better in 2, X better in 10, two-sided sign test p 0.039
+P2b X-true
+  control (Delta - dDelta, X-true by construction): F better in 0, X better in 12, median +1.22e-17
+
+P4 direct rows D >= 250: 35 rows; err range 4.4e-26 .. 5.3e-10
+  K 12: chi2/dof X     0.0451   F   2.81e+06
+  K 13: chi2/dof X     0.0351   F   3.92e+05
+  K 14: chi2/dof X     0.0289   F   3.35e+05
+  K 15: chi2/dof X     0.0275   F   3.52e+05
+  K 16: chi2/dof X     0.0286   F   3.71e+05
+  K 17: chi2/dof X     0.0298   F   3.91e+05
+  K 18: chi2/dof X     0.0316   F   3.44e+05
+  K 19: chi2/dof X     0.0337   F   2.39e+05
+P4 X-true

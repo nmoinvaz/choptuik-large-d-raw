@@ -1,0 +1,108 @@
+{
+  "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1219",
+  "repository_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d",
+  "labels_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1219/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1219/comments",
+  "events_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1219/events",
+  "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1219",
+  "id": 6815360146,
+  "node_id": "I_kwDOVPE7OM8AAAABljokkg",
+  "number": 1219,
+  "title": "Data: ladder_fit rows at D 2828.43 and 5656.85 are off by 1e-19 (D's last bit)",
+  "user": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 13024430923,
+      "node_id": "LA_kwDOVPE7OM8AAAADCFELSw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/area:%20digits%20and%20error%20bars",
+      "name": "area: digits and error bars",
+      "color": "ededed",
+      "default": false,
+      "description": "Area of the work",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13104815255,
+      "node_id": "LA_kwDOVPE7OM8AAAADDRuclw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/dh170",
+      "name": "dh170",
+      "color": "5319e7",
+      "default": false,
+      "description": "runs on dh170 (Fedora 45, i7-7700, 8 threads, 31 GB)",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 1,
+  "created_at": "2026-12-05T17:53:33Z",
+  "updated_at": "2026-12-05T18:09:56Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "OWNER",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "**What.** Two `ladder_fit` rows of `hp/data/delta_all.csv`, at D 2828.4271247461903 and 5656.854249492381 (the doubles nearest 2000√2 and 4000√2), differ from every smooth formula by 1.3e-19 and 1.0e-19. Their err is 8.4e-26 and 6.8e-26. The direct row at D 2828.0 fits within 1σ (#1206, comment 7442581204). Find where the Δ and the D disagree, fix it on a branch, and add a check that would have caught it.\n\n**Lead.** The gaps equal a shift of D by −0.22 and +0.35 of D's last bit (dh170). The double differs from the exact 2000√2 by such a fraction. So the predicted Δ was probably evaluated at a D other than the stored double: an mpmath √2, a record's decimal D, or a different rounding. The rows come from `data/ladder_fit_band.csv:predict` (the \"held-bias rows of D 400, 2828.43 and 5656.85\", `hp/i1087/ladder_band.py`'s docstring). D 400 belongs to the same group: check it too.\n\n**Steps.** Write the pass rule first, in raw `I<this issue>-dh170/criteria.md`.\n1. Trace the D that the predict run used for each of the three rows (the record, `predict.py`'s parsing, the band file) and compare it with the table's D, bit for bit.\n2. Re-evaluate the ladder fit at the table's double D for the three rows; the new Δ must fit a smooth formula, as the direct row at 2828.0 does.\n3. Check whether a ladder point itself (`hp/data/ladder_fit_real.json`'s `points`) was solved at an irrational D and stored as a double. If so, say how much the fit moves.\n4. A check, in `export_delta_all.py --verify` or the band's builder, that every predicted row's Δ is evaluated at the double in its D column. Its control: the current rows must fail it.\n\n**Acceptance (each can fail).** The control fires on the current rows. The corrected rows fit within their err (or the cause turns out to lie elsewhere, with numbers). Changes go on a branch from main for t5, not into main.\n\n**Where.** dh170. At most 6 threads, runs under 20 min.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1219/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1219/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

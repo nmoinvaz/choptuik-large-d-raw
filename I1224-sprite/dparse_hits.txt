@@ -1,0 +1,1079 @@
+check_numbers.py:65:    return freezing_cut.at(float(r["D"]))
+check_numbers.py:368:            gam.setdefault(float(r["D"]), {})[int(r["M"])] = float(r["gamma"])
+check_numbers.py:375:    dl = {float(r["D"]): sum(float(r[f"Delta_q{i}"] or 0) for i in range(4))
+check_numbers.py:383:        k = (r["published_ref"], float(r["D"]), r["quantity"])
+check_numbers.py:448:            v = [float(j[s["ours_key"]]) for j in rec if abs(float(j["D"]) - float(r["D"])) < 1e-9
+check_numbers.py:737:            ("formula_cut Delta_inf", float(J["Delta_inf"]), 1.643893745, 1e-9, txt)]
+check_numbers.py:838:    up6 = [float(r["D"]) for r in unc if r["run"] == "up6"]
+check_numbers.py:846:            ("the other row's D", next((float(r["D"]) for r in unc if r["run"] != "up6"), 0.0), 60.962646, 1e-6, [(N, "(D 60.962646, where the")]),
+check_numbers.py:847:            ("smallest unconverged err", min((float(r["Delta_err"]) for r in unc), default=0.0), 2e-16, 1e-17, [(N, "their err is 2e-16 to 9.2e-15")]),
+check_numbers.py:848:            ("largest unconverged err", max((float(r["Delta_err"]) for r in unc), default=0.0), 9.2e-15, 1e-16, [(N, "their err is 2e-16 to 9.2e-15")]),
+check_numbers.py:849:            ("rows with |dDelta_est| above err", sum(est(r) > float(r["Delta_err"]) for r in rows), 0, 1, [(N, "After it no row has |dDelta_est| above its err")]),
+check_numbers.py:860:            if float(r["D"]) == 3.7 and r["status"] == "clean"}
+check_numbers.py:902:        D, M = float(r["D"]), int(r["M"])
+check_numbers.py:904:            best[D] = (M, float(r["Delta_hi"]) + float(r["Delta_lo"] or 0))
+check_numbers.py:1125:    E = [float(r["E"]) for r in rows if 253 < float(r["D"]) < 260]
+check_numbers.py:1141:    items = [("ladder_fit rows of D 253 to 260 in the table", sum(r["kind"] == "ladder_fit" and 253 < float(r["D"]) < 260 for r in tab), 133, 1, [(L, "The other 133 take the ladder fit's value")]),
+check_numbers.py:1143:             ("chain_fit rows of D 253 to 260 kept in delta_replaced.csv", sum(r["kind"] == "chain_fit" and float(r["D"]) > 253 for r in rep), 138, 1, [(L, "The 138 chain_fit rows they replace")]),
+check_numbers.py:1152:            t = by[r["D"]] if r["D"] in by else next(x for x in tab if abs(float(x["D"]) - float(r["D"])) < 1e-9)
+check_numbers.py:1157:            txt, qd, qe = quoted[next(k for k in quoted if abs(float(k) - float(r["D"])) < 1e-9)]
+check_numbers.py:1158:            items += [(f"direct - fit at D {float(r['D']):g}", d, qd, last(qd, 2), [(L, txt)]),
+check_numbers.py:1159:                      (f"its E at D {float(r['D']):g}", float(r["E"]), qe, 0.005 * qe, [(L, txt)])]
+check_numbers.py:1160:    items += [("the largest |direct - fit| at the eleven checks from D 253", max(abs(d) for d, r in zip(diffs, [x for x in band if x["use"] == "check"]) if float(r["D"]) > 250), 2.0e-22, 0.05e-22, [(L, "The largest |direct − fit| is 2.0×10⁻²²"), ("README.md", "from it by at most 2.0×10⁻²²")]),
+check_numbers.py:1162:    near = [float(r["err"]) for r in tab if r["kind"] == "direct" and 253 <= float(r["D"]) <= 267]
+check_numbers.py:1174:    items += [("ladder_fit rows of D 260 to 390 in the table", sum(r["kind"] == "ladder_fit" and 260 <= float(r["D"]) <= 390 for r in tab), 11, 1,
+check_numbers.py:1204:    low = [r for r in rep if r["kind"] == "chain_fit" and 246 < float(r["D"]) < 250]
+check_numbers.py:1214:              ("ladder_fit rows of D 246 to 250 in the table", sum(r["kind"] == "ladder_fit" and 246 < float(r["D"]) < 250 for r in tab), 8, 1,
+check_numbers.py:1224:    up = [r for r in rep if r["kind"] == "chain_fit" and 250 < float(r["D"]) < 253]
+check_numbers.py:1229:    allE = [float(r["E"]) for r in rows if 216 < float(r["D"]) < 260]
+check_numbers.py:1230:    items += [("ladder_fit rows of D 250 to 253 in the table", sum(r["kind"] == "ladder_fit" and 250 < float(r["D"]) < 253 for r in tab), 7, 1,
+check_numbers.py:1239:              ("ladder_fit rows of D 216 to 260 in the table", sum(r["kind"] == "ladder_fit" and 216 < float(r["D"]) < 260 for r in tab), 182, 1,
+check_numbers.py:1241:              ("chain_fit rows of D 216 to 260 kept in delta_replaced.csv", sum(r["kind"] == "chain_fit" and 216 < float(r["D"]) < 260 for r in rep), 190, 1,
+check_numbers.py:1246:    spread = [r for r in rep if r["kind"] == "chain_fit" and 216 < float(r["D"]) < 245.5 and r["D"] not in ("228.13125", "216.13125")]
+check_numbers.py:1253:    items += [("ladder_fit rows of D 217 to 246 in the table", sum(r["kind"] == "ladder_fit" and 216 < float(r["D"]) < 246 for r in tab), 34, 1,
+check_numbers.py:1255:              ("chain_fit rows of D 216 to 246 kept in delta_replaced.csv", sum(r["kind"] == "chain_fit" and 216 < float(r["D"]) < 245.5 for r in rep), 36, 1,
+check_numbers.py:1296:        D = float(r["D"])
+check_numbers.py:1643:    C = {(float(r["D"]), int(r["orders"])): float(r["C_R136"]) for r in rows}
+check_numbers.py:2807:         if abs(float(r["D"]) - 3.5) < 1e-9 and r["gamma"]}
+check_numbers.py:2838:    D = max(float(r["D"]) for r in rows)
+check_numbers.py:3002:        at = lambda D: [r for r in bb if abs(float(r["D"]) - D) < 1e-6][0]
+check_numbers.py:3010:            r = [x for x in rows if x["lam_RT"] and abs(float(x["D"]) - D) < 1e-6][0]
+check_numbers.py:3014:        ntop = mp.mpf(top["D_str"]) - 2
+check_numbers.py:3018:        nfit = mp.mpf(fit["D_str"]) - 2
+check_numbers.py:3019:        past = len([r for r in bb if mp.mpf(r["D_str"] or r["D"]) > LF.DMAX])
+check_numbers.py:3020:        nl = lambda r: (mp.mpf(r["D_str"] or r["D"]) - 2) * (1 - mp.mpf(r["lam_g"]))
+check_numbers.py:3021:        mumin = min((r for r in bb if 30 < float(r["D"]) < 50), key=lambda r: mp.mpf(r["mu"]))
+check_numbers.py:3022:        mumax = max((r for r in bb if float(r["D"]) > 50), key=lambda r: mp.mpf(r["mu"]))
+check_numbers.py:3025:        below = next((float(r["D"]) for r in bb if float(r["D"]) > 50 and mp.mpf(r["mu"]) < mp.mpf(mumin["mu"])), 0.0)
+check_numbers.py:3028:            groups.setdefault(round(float(r["D"]), 6), []).append(r)
+check_numbers.py:3067:            ("the fit's top D", float(fit["D"]), 244.64, 0.01, t_fit + [(N, "10.4's fit stops at D = 244.64")]),
+check_numbers.py:3071:            ("the frontier's D", float(top["D"]), 259.74, 0.01, t_top + [(N, "from D = 4 to 259.74")]),
+check_numbers.py:3076:            ("D of the mu minimum", float(mumin["D"]), 38.02, 0.01, t_min),
+check_numbers.py:3078:            ("D of the mu maximum past 50", float(mumax["D"]), 256.01, 0.01, t_max),
+check_numbers.py:3080:            ("D of the n(1 - lam_g) maximum", float(nlmax["D"]), 258.60, 0.01, t_nl),
+check_numbers.py:3113:                and abs(float(r["D"]) - D) < 1e-3][0]
+check_numbers.py:3267:        d32, d48, k39 = float(r["Delta_M32"]), float(r["Delta_M48"]), float(r["Delta_kc39"])
+check_numbers.py:3315:            ("Delta_min, M 32", float(f32["Delta_min"]), 0.45980938351, 1e-11, tf),
+check_numbers.py:3316:            ("Delta_min, M 48", float(f48["Delta_min"]), 0.45980936174, 1e-11, tf),
+check_numbers.py:3336:        if r["M"] != "32" or r["nodes"] != "21" or not 6 <= float(r["D"]) <= 11 or not r["lam"]:
+check_numbers.py:3338:        k = (r["eta"], float(r["D"]))
+check_numbers.py:3357:    gd = [float(r["gauge_diff"]) for r in rows if 6 <= float(r["D"]) <= 11 and r["gauge_diff"]]
+check_numbers.py:3375:            lam[(r["eta"], float(r["D"]))] = float(r["lam"])
+check_numbers.py:3376:            if float(r["D"]) > 11:
+check_numbers.py:3381:        de = {float(r["D"]): r for r in _csv.DictReader(open(os.path.join(d, f"delta_D_eta{eta}.csv")))}
+check_numbers.py:3419:    fit = [float(r["D"]) for r in chain_fit_rows()]       # the table's and the replaced ones: a direct solve (D 245.64) holds the last row's D
+check_numbers.py:3442:    top = max(float(r["D"]) for r in rows if measured(r))
+check_numbers.py:3443:    past = [r for r in rows if float(r["D"]) > top + 1e-9]
+check_numbers.py:3463:    reach = max(float(r["D"]) for r in fit)
+check_numbers.py:3464:    fits_top = max(float(r["D"]) for r in fit if r["err_kind"].startswith("fits") and r["err_kind"] != "fits extrapolated")
+check_numbers.py:3506:            ("their first D", min(float(r["D0"]) for r in kept), 259.26, 0.01, t_fold),
+check_numbers.py:3507:            ("their last D", max(float(r["D0"]) for r in kept), 259.67, 0.01, t_fold),
+check_numbers.py:3530:    rows = {float(r["D"]): dict(r, err=r["E"]) for r in csv.DictReader(open(os.path.join(ROOT, "hp/data/delta_series.csv")))
+check_numbers.py:3561:    rows = {float(r["D"]): r for r in csv.DictReader(open(os.path.join(ROOT, "hp/data/delta_all.csv")))}
+check_numbers.py:3600:            ("inside the D <= 67.77 bar (1 = yes)", int(abs(float(j20["Delta_inf"]) - DINF) <= BAR), 1, 1, t_dinf),
+check_numbers.py:3619:            ("their lowest D", min(float(r["D"]) for r in full), 216.13, 0.01, t_n),
+check_numbers.py:3620:            ("their highest D", max(float(r["D"]) for r in full), 50000, 1, t_n),
+check_numbers.py:3633:    rows = [r for r in delta_all_rows(precut) if r["kind"] == "pinned" and float(r["D"]) >= 73.1 - 1e-9]
+check_numbers.py:3636:    front = max(rows, key=lambda r: float(r["D"]))
+check_numbers.py:3659:             and float(r["D"]) < 71.0]
+check_numbers.py:3660:    half = [r for r in rows if r["kind"] == "chain_fit" and float(r["D"]) in (173.5, 190.5)
+check_numbers.py:4002:            ("the lowest D", min(float(r["D"]) for r in rows), 40.02, 0.01, t),
+check_numbers.py:4003:            ("the highest D", max(float(r["D"]) for r in rows), 60.00, 0.01, t),
+check_numbers.py:4018:    at = {(r["kind"], float(r["D"])): r for r in rows}
+check_numbers.py:4021:    kgap = {float(r["D"]): float(r["err"]) for r in csv.DictReader(open(os.path.join(ROOT, "hp/data/delta_qd.csv")))}
+check_numbers.py:4024:    m64 = [r for r in rows if r["source"] == "data/delta_dd.csv:lowD-M64" and 4.25 <= float(r["D"]) <= 8.2]
+check_numbers.py:4063:    da = {round(float(r["D"]), 6): r for r in delta_all_rows()}
+check_numbers.py:4065:        da.pop(round(float(r["D"]), 6), None)
+check_numbers.py:4070:    qd = {round(float(r["D"]), 6): r for r in csv.DictReader(open(os.path.join(ROOT, "hp/data/delta_qd.csv")))}
+check_numbers.py:4072:    row = lambda r: da.get(round(float(r["D"]), 6))  # noqa: E731
+check_numbers.py:4076:    stored = lambda r: delta(qd[round(float(r["D"]), 6)], parts) + Fraction(move)  # noqa: E731
+check_numbers.py:4077:    c13 = lambda r: freezing_cut.at(float(r["D"]))  # noqa: E731
+check_numbers.py:4078:    sub = [r for r in out if round(float(r["D"]), 6) in qd]
+check_numbers.py:4087:             sum(off(r, float(r["kgap"]) + abs(freezing_cut.nearest(float(r["D"]), col="c21")[0]) + float(r["route"]) + shift)
+check_numbers.py:4098:             sum(off(r, max(float(r["kgap"] or 2.4e-23), abs(float(r["move"]))) + freezing_cut.at(float(r["D"])) + shift)
+check_numbers.py:4109:    rows = {(round(float(r["D"]), 4), int(r["pin"])): r
+check_numbers.py:4134:    rows = {(round(float(r["D"]), 4), int(r["pin"])): r
+check_numbers.py:4181:        D = float(c[0])
+check_numbers.py:4215:                   sum(float(r["dz"]) < float(rows[(round(float(r["D"]), 4), 5)]["dz"]) for r in qd if r["pin"] == "7"), 4,
+check_numbers.py:4217:        sp = {round(float(r["D"]), 4): r.get("spread_nov5") or r["spread"]
+check_numbers.py:4250:        r = min(rows, key=lambda r: abs(float(r["D"]) - D))
+check_numbers.py:4255:            out.append((f"{c} at D {float(r['D']):.2f}", float(r[c]), float(s), unit, txt))
+check_numbers.py:4296:                                                   if not l.startswith("#")) if abs(float(r["D"]) - 4.0) < 1e-9}
+check_numbers.py:4297:    dec = lambda x: Decimal(Fraction(float(x)).numerator) / Decimal(Fraction(float(x)).denominator)  # noqa: E731
+check_numbers.py:4326:    row = [r for r in rd("hp/data/delta_all.csv") if float(r["D"]) == 4.0]
+check_numbers.py:4436:    err = {float(r["D"]): float(r["err"]) for r in csv.DictReader(open(os.path.join(ROOT, "hp/data/delta_all.csv")))
+check_numbers.py:4468:    return (float(Decimal(lo).quantize(q, rounding=ROUND_FLOOR)), float(Decimal(hi).quantize(q, rounding=ROUND_CEILING)))
+hp/adjoint_split.py:99:        self.D = mp.mpf(m["D_str"])
+hp/anm_lowd.py:102:    D0 = float(meta["D"])
+hp/anm_lowd.py:138:        Dc = float(mc["D"]); h = Dc - D0
+hp/anm_lowd_pilot.py:82:    D0, Dt = float(meta["D"]), a.target
+hp/anm_lowd_pilot.py:88:        if abs(float(mr["D"]) - Dt) > 1e-12:
+hp/anm_run.py:571:    D, M, nodes = (mp.mpf(m["D_str"]) if "D_str" in m else mp.mpf(float(m["D"]))), int(m["M"]), list(m["nodes"])
+hp/anm_run.py:601:                 meta=json.dumps(dict(D=dz0_at.get("D"), D_str=dz0_at.get("D_str"), a=dz0_at.get("a"), M=M, nodes=nodes, kfreeze=kf, source=opt["state"])))
+hp/anm_run.py:718:            ns.append(float(mm["D"]) - 2.0)
+hp/anm_run.py:750:        Df = mp.mpf(fm["D_str"]) if "D_str" in fm else mp.mpf(float(fm["D"]))
+hp/anm_run.py:876:                    save_o(p, last_q["z8"], dict(D=float(D), D_str=str(D), M=M, nodes=nodes, kt=kt, kc=kc, ks=ks, kfreeze=kf,
+hp/anm_run.py:1119:                     meta=json.dumps(dict(D=float(D), D_str=str(D), M=M, N=N, kfreeze=kf, parts=len(jet[0]),
+hp/anm_run.py:1128:        room = float(opt["D_max"] - D)
+hp/anm_run.py:1180:                    dz0_at.update(D=float(Dn), D_str=str(Dn), a=float(a))
+hp/anm_run.py:1184:                               dict(D=float(Dn), D_str=str(Dn), M=M, nodes=nodes, kt=kt, kc=kc, ks=ks, kfreeze=kf, pin_held=ks_held,
+hp/anm_run.py:1235:            att = dict(attempt=attempt, a=a, D=float(Dn), D_str=str(Dn), F_pred=Fp, F_final=Fc, tol=tol, steps=nsteps, accepted=accepted, t_corr=t_corr,
+hp/anm_run.py:1268:        meta_out = dict(D=float(D), D_str=str(D), M=M, nodes=nodes, kt=kt, kc=kc, ks=ks, kfreeze=kf, pin_held=ks_held, N=N, a=a, source=opt["state"],
+hp/anm_step.py:63:    D0, M, nodes = float(m["D"]), int(m["M"]), list(m["nodes"])
+hp/api_bits.py:140:        D = m.get("D_str", repr(float(m["D"])))
+hp/arclength.py:439:                                                      converged=conv, D=float(Dc), corrector=crec))
+hp/arclength.py:451:            rec.update(a=a, D=float(Dc), D_str=mp.nstr(Dc, 40), Delta=mp.nstr(xc[-1], 40), tD_end=float(abs(tD)),
+hp/arclength.py:737:            dD = abs(mp.mpf(meta["D_str"]) - D)
+hp/arclength.py:739:                raise SystemExit(f"--arc_jet {path}: its D {meta['D_str']} / N {meta.get('N')} are not the base's "
+hp/arclength.py:767:                     meta=json.dumps(dict(D_str=mp.nstr(D, 34), N=N, parts=8, jet="o", norms=norms, pivots=(float(pmin), float(pmax)),
+hp/arclength.py:830:        save_o(p, z8, dict(D=float(D), D_str=mp.nstr(D, 34), M=c["M"], nodes=c["nodes"], kt=c["kt"], kc=c["kc"], ks=c["ks"],
+hp/arclength.py:1095:        dist.append(max(vmax(vadd(x, xt, -1)), abs(mp.mpf(r["D_str"]) - Dt)))
+hp/arclength.py:1105:    errs = [(st, float(abs(mp.mpf(t["D"]) - Ds)), float(vmax(vadd([mp.mpf(v) for v in t["x"]], xs, -1)))) for st, t in tr]
+hp/arclength.py:1159:    """(D, Delta) of an eight-part state file (save_o's keys zh, zl, z2..z7, meta D_str), each its parts' exact sum"""
+hp/arclength.py:1163:    return mp.mpf(meta["D_str"]), mp.fsum(mp.mpf(float(f[k][-1])) for k in keys if k in f)
+hp/arclength.py:1171:    Db = dd_round(mp.mpf(meta["D_str"]))
+hp/bench_variants.py:107:    D = float(spec)
+hp/bmode_check.py:63:        D, F = float(row['D']), float(row['F'])
+hp/chain_dM.py:306:    D = mp.mpf(meta["D_str"]) if "D_str" in meta else mp.mpf(float(meta["D"]))
+hp/chain_dM.py:321:    rec = dict(state=st, D=float(D), D_str=str(D), M0=M0, K=K, parts=len(parts), kfreeze=kf, held_ks=ks,
+hp/chain_dM.py:459:    """{D_str: record} of the accepted, unmutated records from chain_dM.jsonl files, with dlam set: M 48 - M 32 by this
+hp/chain_dM.py:468:            out[r["D_str"]] = r
+hp/chain_dM.py:483:    pts = sorted((float(r["D"]), r) for r in recs.values())
+hp/chain_dM.py:507:            key = r["D_str"] or r["D"]
+hp/chain_dM.py:512:                elif mode == "shift" and r["kind"] == "chain" and float(r["D"]) >= 73:
+hp/chain_dM.py:513:                    r["lam_g"] = mp.nstr(mp.mpf(r["lam_g"]) + dlam_at(float(r["D"])), 40)
+hp/chain_dM.py:561:TABLE_COLS = ["role", "rule", "mutate", "D", "D_str", "state", "kfreeze", "parts", "F32", "F48", "conv48", "est32", "est48", "dDelta", "dlam",
+hp/chain_dM.py:595:                        r["D"], r["D_str"], r["state"], r["kfreeze"], r["parts"], g(a, "F", ".3e"), f"{b['F']:.3e}",
+hp/chain_front.py:34:    r = max(rows, key=lambda r: float(r["D"]))
+hp/chain_front.py:35:    return float(r["D"]), r["state"]
+hp/chain_monitor.py:171:            if float(r["D"]) >= 100:
+hp/chain_monitor.py:176:    last = max((float(x["D"]) for x in out), default=-math.inf)
+hp/chain_monitor.py:181:            d.setdefault(round(float(r["D_to"]), 6), {})[r["chain"]] = (r["D_to"], Decimal(r["Delta"])
+hp/chain_monitor.py:182:                                                                         + Decimal(r["Delta_lo"] or "0"))
+hp/chain_vs_series.py:36:    ref[float(r["D"])] = dd_parts.total(r)      # the parts are repr() of f64: read the doubles
+hp/chain_vs_series.py:44:        D = mp.mpf(m.get("D_str", repr(m["D"])))
+hp/cols_in_flight_check.py:25:    D = mp.mpf(m["D_str"])
+hp/compare/cmp_ecker.py:21:    D = float(d[3:])
+hp/compare_gamma_published.py:252:        if r["gamma"] and (float(r["D"]) not in gam or int(r["M"]) > gam[float(r["D"])][2]):
+hp/compare_gamma_published.py:253:            gam[float(r["D"])] = (float(r["gamma"]), f"data/delta_dd_lowD.csv M{r['M']}", int(r["M"]))
+hp/compare_gamma_published.py:261:        dl[float(r["D"])] = (sum(float(r[f"Delta_q{i}"]) for i in range(4) if r[f"Delta_q{i}"] != ""), "data/delta_all.csv")
+hp/compare_published.py:37:    return [(r["D"], str(Decimal(r["factor"]) * Decimal(r["value"])),
+hp/compare_published.py:54:    by_d = {round(float(r["D"]), 6): r for r in rows}
+hp/compare_published.py:57:        kinds[r["kind"]].append((mp.mpf(r["D"]), value(r)))
+hp/compare_published.py:73:            near = min(rows, key=lambda r: abs(float(r["D"]) - d))
+hp/crawl_probe.py:281:    D = mp.mpf(m["D_str"])
+hp/crawl_probe.py:337:    return dict(M=M, K=len(nodes), nodes=nodes, D=mp.mpf(meta["D_str"]), Dn=Dn, m=meta, sn=sn, so=so, rs=rs,
+hp/crawl_probe.py:381:    name = os.path.join(out, f"crawl_iter_D{float(att['Dn']):.4f}.npz")
+hp/crawl_probe.py:410:    meta = dict(raw_base=base, a=a, D_str=str(att["D"]), Dn_str=str(att["Dn"]), jet=jet, pred=pred, threads=threads,
+hp/crawl_probe.py:774:        s = make_solver(mp.mpf(m["D_str"]), M, nodes=nodes, kt=m.get("kt", 36), kc=m.get("kc", 146), ks=m.get("ks", 130),
+hp/crawl_probe.py:779:        recs.append(dict(state=path, D=m["D_str"], **report(f"{path} (D {m['D_str']})", PinnedO(s, sp.ch, sp.cl, c8=sp.c8),
+hp/crawl_probe.py:888:        a = float(Dn - mp.mpf(m0["D_str"]))
+hp/crawl_probe.py:892:        meta = dict(mode="anm", raw_base=state, a=a, D_str=m0["D_str"], Dn_str=str(Dn), M=int(m0["M"]), nodes=list(m0["nodes"]),
+hp/crawl_probe.py:1146:    name = os.path.join(out, f"chord_trace_D{float(att['Dn']):.4f}.npz")
+hp/dd_fits.py:25:    pts[round(float(r["D"]), 6)] = float(r["Delta_hi"]) + float(r["Delta_lo"])
+hp/dd_parts.py:204:    D = float(r["D"])
+hp/dd_parts.py:215:        "eeg_gap.py:47": [r for r in da if r["kind"] == "dd" and 10 <= float(r["D"]) <= 61.1],
+hp/dd_parts.py:216:        "eeg_gap.py:67": [r for r in da if r["published_ref"] == "EEG2026" and float(r["D"]) >= 62],
+hp/delta_correction_check.py:165:    rows = {round(float(r["D"]), 4): r for r in csv.DictReader(open(path)) if r["run"] == run}
+hp/delta_range.py:115:        D = mp.mpf(meta["D_str"])
+hp/delta_range.py:125:    return dict(state=path, D=float(D), D_str=meta["D_str"], u0=u0, est=est,
+hp/delta_range.py:131:    mp.mp.dps = 60      # pinned_o parses D_str at the caller's precision before #831: at 15 digits D is rounded
+hp/dmat_check.py:48:        D = mp.mpf(meta["D_str"])
+hp/dump_ctx.py:28:        nh, nl = dd_from_mp([mp.mpf(m["D"]) - 2])
+hp/dz0_weak.py:268:    D = mp.mpf(mb["D_str"]) + mp.mpf(md["a"]) + (mp.mpf("1e-6") if mutate == "D" else 0)
+hp/dz0_weak.py:269:    if abs(D - mp.mpf(md["D"])) > (mp.mpf("1e-5") if mutate == "D" else mp.mpf("1e-9")):
+hp/dz0_weak.py:280:    rec = dict(dz0=dzf, base=base, D=float(D), a=md.get("a"), k=k, mutate=mutate)
+hp/eq_test.py:141:    D = mp.mpf(meta["D_str"])
+hp/eq_test.py:157:    rec = dict(test=opt["test"], state=path, D_str=meta["D_str"], rel=opt["rel"], seed=opt["seed"], S=Sname,
+hp/err_classes.py:463:            Ds = [float(r["D"]) for r in hit]
+hp/err_classes.py:516:    return Decimal(0) if d == 0 else Decimal(1).scaleb(d.as_tuple().exponent) / 2
+hp/err_scatter.py:121:        out.append((r["D"], float(r["D"]), y, r))
+hp/err_scatter.py:129:            y = arb(float(r["Delta_hi"])) + arb(float(r["Delta_lo"]))
+hp/err_scatter.py:130:            out.append((r["D"], float(r["D"]), y, r))
+hp/err_scatter.py:277:        D = float(r["D"])
+hp/err_scatter.py:334:    dm = {float(r["D"]): abs(float(r["dDelta"])) for r in rows}
+hp/err_scatter.py:441:    d0 = [float(arb(r["Delta_q0"]) - arb(float(r["Delta_q0"]))) for *_, r in q]
+hp/exact_recip_check.py:81:    D = meta.get("D_str", meta["D"])
+hp/exact_recip_check.py:196:    rec = dict(cmd="miss", state=os.path.basename(path), D=tr.seg.D_str, ks=tr.seg.K, prec=prec, tol=tol, mutate=mutate,
+hp/exact_recip_check.py:199:    print(f"miss {os.path.basename(path)} D {tr.seg.D_str[:12]} ks {tr.seg.K} ({prec} bits{', --mutate=planted at k ' + str(k) if mutate else ''}): "
+hp/exact_recip_check.py:221:        print(f"plant {os.path.basename(path)} D {tr.seg.D_str[:12]} K {K}{' (transcription at ' + str(Kp) + ')' if mutate else ''}: "
+hp/exact_recip_check.py:224:    rec = dict(cmd="plant", state=os.path.basename(path), D=tr.seg.D_str, ks=tr.seg.K, prec=prec, tol=tol, mutate=mutate,
+hp/exact_recip_check.py:237:    return dl, str(meta.get("D_str", meta["D"])), meta
+hp/exact_recip_check.py:253:        rows = sorted((r for r in rows if r["err"]), key=lambda r: abs(float(r["D"]) - float(mp.mpf(Da))))[:3]
+hp/exact_recip_check.py:290:    rec = dict(cmd="bits", state=os.path.basename(path), D=str(meta.get("D_str", meta["D"])), exact_recip=mode, hashes=out,
+hp/exact_recip_check.py:329:    print(f"gain {os.path.basename(path)} D {tr.seg.D_str[:12]} ks {tr.seg.K} K {K} ({prec} bits), max |dR| against an exact 1/k:")
+hp/exact_recip_check.py:332:    return dict(cmd="gain", state=os.path.basename(path), D=tr.seg.D_str, ks=tr.seg.K, K=K, prec=prec, moves=out), True
+hp/export_dd.py:69:        rows[round(float(r["D"]), 6)] = (dict(D=float(r["D"]), Delta=float(r["Delta_hi"]), Delta_lo=float(r["Delta_lo"]),
+hp/export_delta_all.py:284:    pts = sorted((float(r["D"]), abs(float(r["shift"])), r["kind"]) for r in csv.DictReader(open(PROJ)))
+hp/export_delta_all.py:316:        return dict([err_rules.check_term(float(r["D"])), ("unconverged", abs(float(r["dDelta_est"])))]), "sum", []
+hp/export_delta_all.py:318:        return dict([err_rules.check_term(float(r["D"]))]), "max", [] if r["dDelta_est"] else ["unconverged"]
+hp/export_delta_all.py:319:    return {ek.removesuffix(" one-sided"): float(r["Delta_err"])}, "max", []
+hp/export_delta_all.py:325:        DD_SECONDS[(round(float(r["D"]), 6), r["run"])] = r.get("seconds") or ""
+hp/export_delta_all.py:348:    D = float(D)
+hp/export_delta_all.py:404:    two = sorted((float(r["D"]), float(r["spread"])) for r in qd if r["spread"])
+hp/export_delta_all.py:411:        D = float(r["D"])
+hp/export_delta_all.py:521:    rows = [r for r in rows if round(float(r["D"]), 6) not in qd]
+hp/export_delta_all.py:525:        ref[round(float(r["D"]), 6)].append(total([r[f"Delta_q{i}"] for i in range(4)]))
+hp/export_delta_all.py:537:        if round(float(r["D"]), 6) in onestep:
+hp/export_delta_all.py:539:            move = onestep[round(float(r["D"]), 6)]
+hp/export_delta_all.py:557:        k, ek, terms = round(float(r["D"]), 6), grp[r["source"].partition(":D")[0]], {}
+hp/export_delta_all.py:764:    fr = [(float(r["D"]), float(r["err"])) for r in rows if r["kind"] == "chain_fit" and r["err_kind"].startswith("fits")]
+hp/export_delta_all.py:765:    basis = [(float(r["D"]), float(r["err"])) for r in rows if r["kind"] == "chain_fit"
+hp/export_delta_all.py:774:        if r["kind"] == "chain_fit" and float(r["D"]) > fr[-1][0] + TOL_D:
+hp/export_delta_all.py:775:            est = float(np.exp(icpt + slope * float(r["D"])))
+hp/export_delta_all.py:804:        if r["kind"] == "chain_fit" and float(r["D"]) > WP_FROM + TOL_D:
+hp/export_delta_all.py:805:            p = pmin.get(round(float(r["D"]), 6))
+hp/export_delta_all.py:825:                    for r in sorted(sel, key=lambda r: float(r["D"])))
+hp/export_delta_all.py:892:DIRECT_TERMS = {}       # D_str -> (terms, rule, missing) of the direct record direct_err last read
+hp/export_delta_all.py:901:    DIRECT_TERMS.pop(r["D_str"], None)
+hp/export_delta_all.py:905:        DIRECT_TERMS[r["D_str"]] = (t, "sum", [n for n in LADDER_TERMS if r.get(n) is None])
+hp/export_delta_all.py:907:    D = float(r["D_str"])
+hp/export_delta_all.py:921:        same = [x.get("full_dDelta_first_order") for _, x in recs if abs(float(x["D_str"]) - D) < TOL_D
+hp/export_delta_all.py:923:        lower = sorted(((float(x["D_str"]), x["full_dDelta_first_order"]) for _, x in recs
+hp/export_delta_all.py:924:                        if D / DIRECT_BORROW - TOL_D <= float(x["D_str"]) < D - TOL_D
+hp/export_delta_all.py:934:            DIRECT_TERMS[r["D_str"]] = ({}, "max", ["held bias, first order"])
+hp/export_delta_all.py:939:        DIRECT_TERMS[r["D_str"]] = ({}, "max", dropped)
+hp/export_delta_all.py:942:    DIRECT_TERMS[r["D_str"]] = ({n: float(v) for v, n in terms}, "max", dropped)
+hp/export_delta_all.py:954:        k = round(float(r["D_str"]), 9)
+hp/export_delta_all.py:963:        terms, rule, missing = DIRECT_TERMS.get(r["D_str"], (None, "max", []))
+hp/export_delta_all.py:964:        out.append(dict(D=r["D_str"], Delta_q0=q[0], Delta_q1=q[1], Delta_q2=q[2], Delta_q3=q[3], kind="direct",
+hp/export_delta_all.py:1036:    hit = pub.get(round(float(r["D"]), 6))
+hp/export_delta_all.py:1046:    fit = [float(r["D"]) for r in rows if r["kind"] == "chain_fit"]
+hp/export_delta_all.py:1052:    D = float(r["D"])
+hp/export_delta_all.py:1108:                DD_SECONDS[(round(float(x["D"]), 6), x["run"])] = x.get("seconds") or ""
+hp/export_delta_all.py:1110:        return DD_SECONDS.get((round(float(r["D"]), 6), run), "")
+hp/export_delta_all.py:1125:               if any(a.get("accepted") and (a.get("D_str") == m.get("D_str")
+hp/export_delta_all.py:1126:                                             or round(float(a.get("D", -1)), 9) == round(float(m["D"]), 9))
+hp/export_delta_all.py:1132:                LADDER_SECONDS[round(float(x["D"]), 6)] = x["seconds"]
+hp/export_delta_all.py:1133:        return LADDER_SECONDS.get(round(float(r["D"]), 6), "")
+hp/export_delta_all.py:1158:    sel = sorted((float(r["D"]), r["D"], r["Delta"], r["err"]) for r in rows
+hp/export_delta_all.py:1185:    dmax = max(float(r["D"]) for r in dd)
+hp/export_delta_all.py:1189:    band_D = {round(float(x["D"]), 9) for x in ladder_band()}
+hp/export_delta_all.py:1192:        k = round(float(r["D"]), 9)
+hp/export_delta_all.py:1209:    REPLACED[:] = sorted(({**full(r), "replaced_by": by} for r, by in lost if by in ("ladder_fit", "direct")), key=lambda r: float(r["D"]))
+hp/export_delta_all.py:1240:        r["err"], r["err_kind"] = format(err_rules.check_size(float(r["D"])), ".0e"), "check"
+hp/export_delta_all.py:1275:        was = max(float(r["err"]) - freezing_cut.at(float(r["D"])), 0.0)
+hp/export_delta_all.py:1281:        r["err"], r["err_kind"] = f"{float(r['err']) + freezing_cut.at(float(r['D'])):.1e}", r["err_kind"] + freezing_cut.SUFFIX
+hp/export_delta_all.py:1298:                  and any(abs(x["D"] - float(r["D"])) < TOL_D for x in records(p5) if "Delta_full1" in x)), None)
+hp/export_delta_all.py:1302:        s = next(x for x in records(p5) if "Delta_full1" in x and abs(x["D"] - float(r["D"])) < TOL_D)
+hp/export_delta_all.py:1332:        ld = {round(float(x["D_str"]), 9) for _, x in direct_records() if x.get("method") == "ladder" and x.get("err_sum") is not None}
+hp/export_delta_all.py:1333:        r = next((r for r in rows if r["kind"] == "direct" and round(float(r["D"]), 9) in ld), None)
+hp/export_delta_all.py:1349:        r["D"] = fmt(max(float(x["D"]) for x in rows if x["kind"] == "chain_fit") - 1)
+hp/export_delta_all.py:1394:        r["Delta_q1"] = fmt(float(r["Delta_q1"]) + np.spacing(float(r["Delta_q1"])))
+hp/export_delta_all.py:1407:    lerr.update({float(r["D"]): (format(abs(float(r["change_from_lower_M"])), ".1e"), "dM") for r in lowd
+hp/export_delta_all.py:1424:                 else lerr.get(float(r["D"]), ("", "")) if s["run"].startswith("lowD-") else (s["Delta_err"], s["err_kind"]))
+hp/export_delta_all.py:1513:        miss = sorted((d for d in ser if not any(abs(float(r["D"]) - float(d)) < TOL_D for r in rows)), key=float)
+hp/export_delta_all.py:1543:    past = [r for r in rows + repl_wp if r["kind"] == "chain_fit" and float(r["D"]) > WP_FROM + TOL_D]
+hp/export_delta_all.py:1547:            if WP_CHECK[0] - TOL_D <= float(r["D"]) <= WP_CHECK[1] + TOL_D:
+hp/export_delta_all.py:1592:    ladder_D = {round(float(x["D_str"]), 9) for _, x in direct_records() if x.get("method") == "ladder" and x.get("err_sum") is not None}
+hp/export_delta_all.py:1595:        if round(float(r["D"]), 9) in ladder_D:
+hp/export_delta_all.py:1638:        return mp.mpf(LG.lam_g(parts, meta)), mp.mpf(meta.get("D_str", repr(float(meta["D"]))))
+hp/export_lowD.py:240:            by[float(r["D"])][int(r["M"])] = (float(r["Delta_hi"]), float(r["Delta_lo"] or 0))
+hp/export_pinned_qd.py:59:        qd = {round(float(r["D"]), 6): exact([float(r[f"Delta_q{i}"]) for i in range(4)])
+hp/export_qd.py:136:    print(f"  D {float(r['D']):8.4f} Delta {r['Delta_q0']} {float(r['Delta_q1']):+.6e} {float(r['Delta_q2']):+.3e}  solutions "
+hp/extrap_tail.py:87:    return {(int(float(r["D"])), int(r["k"])): (r["a_k_sqrt_n"], r["b_k_sqrt_n"]) for r in csv.DictReader(open(path))}
+hp/factored_horizon.py:198:    D: an mpf or a string (D_str); x_k: the last node (f64)."""
+hp/factored_horizon.py:207:        self.D_str = str(D)
+hp/factored_horizon.py:638:    D = meta.get("D_str", meta["D"])
+hp/factored_horizon.py:675:    rec = dict(cmd="check", state=os.path.basename(path), D=seg.D_str, parts_stored=meta["parts"], prec=prec,
+hp/factored_horizon.py:678:    print(f"check {os.path.basename(path)} D {seg.D_str[:12]} ({meta['parts']} parts, {prec} bits"
+hp/factored_horizon.py:736:    print(f"gain {os.path.basename(path)} D {seg.D_str[:12]} n {fmt(seg.n)} K {seg.K} M {seg.M} prec {prec}: "
+hp/factored_horizon.py:752:            return dict(cmd="gain", state=os.path.basename(path), D=seg.D_str, prec=prec, ref_hist=ref["hist"],
+hp/factored_horizon.py:759:        return dict(cmd="gain", state=os.path.basename(path), D=seg.D_str, prec=prec, ref_hist=ref["hist"], ok=True), True
+hp/factored_horizon.py:776:            return dict(cmd="gain", state=os.path.basename(path), D=seg.D_str, prec=prec, start=start, accel=accel,
+hp/factored_horizon.py:795:    return dict(cmd="gain", state=os.path.basename(path), D=seg.D_str, prec=prec, mem=mem, warm=warm, mode=mode,
+hp/factored_horizon.py:824:    print(f"p1 {os.path.basename(path)} D {seg.D_str[:12]} prec {prec} gamma by {mode}, 1/k {'dd' if RECIP_DD[0] else 'exact'}"
+hp/factored_horizon.py:830:    rec = dict(cmd="p1", state=os.path.basename(path), D=seg.D_str, prec=prec, mode=mode, mutate=mutate, move=move,
+hp/factored_horizon.py:870:    print(f"loop {os.path.basename(path)} D {seg.D_str[:12]} prec {prec}: |g(y*) - y*| {fmt(amax(vsub(g0, y0)))} "
+hp/factored_horizon.py:895:    return dict(cmd="loop", state=os.path.basename(path), D=seg.D_str, prec=prec, fp_star=float(amax(vsub(g0, y0))),
+hp/factored_horizon.py:990:    print(f"curvjac {os.path.basename(path)} D {seg.D_str[:12]} prec {prec}, exact 1/k: a(u0) - a(node) with the stored "
+hp/factored_horizon.py:997:    return dict(cmd="curvjac", state=os.path.basename(path), D=seg.D_str, prec=prec, rebase_hist=hist,
+hp/factored_horizon.py:1030:    rec = dict(cmd="curv", state=os.path.basename(path), D=seg.D_str, prec=prec, move=name, recip="exact",
+hp/factored_horizon.py:1078:        print(f"curvplant {os.path.basename(path)} D {seg.D_str[:12]} along {name}: planted |2 c dR/dD| "
+hp/factored_horizon.py:1106:    print(f"curv {os.path.basename(path)} D {seg.D_str[:12]} along {name}: Q_fact {rec['Q_fact']:.3e} (t^2 check "
+hp/factored_horizon.py:1130:    rec = dict(cmd="curvx", state=os.path.basename(path), D=seg.D_str, prec=prec, t=str(t), recip="exact",
+hp/factored_horizon.py:1198:    """the identity of the data a rung's Jacobian is taken at: sha256 of D_str, M, the nodes and the exact sums of the
+hp/factored_horizon.py:1202:    key = json.dumps([str(meta.get("D_str", meta["D"])), int(meta["M"]), list(meta["nodes"])]
+hp/factored_horizon.py:1217:    rec = dict(cmd="raisecheck_old", state=os.path.basename(path), D=seg.D_str, prec=prec, ks=ks, moves=[])
+hp/factored_horizon.py:1245:    rec = dict(cmd="raisecheck", state=os.path.basename(path), D=seg.D_str, prec=prec, ks=ks, recip="dd", rows=rows,
+hp/factored_horizon.py:1248:    print(f"raisecheck {os.path.basename(path)} D {seg.D_str[:12]} ks {ks} (state's {meta.get('ks')}), {prec} bits, "
+hp/factored_raise.py:533:    print(f"state {opt['state']}: D {meta.get('D_str', meta['D'])}, ks {meta.get('ks')} -> {ks}"
+hp/factored_raise.py:548:    name = f"{'raise' if conv else 'lastiter'}_pin{kf}_D{float(meta['D']):.4f}.npz"
+hp/fold_est_903.py:307:        np.savez(os.path.join(od, "jet_pin3_D%.4f.npz" % float(Db)), meta=json.dumps(dict(D_str=b, plant_shift=s)), **z)
+hp/fold_mirror.py:166:    return mp.mpf(m["D_str"]), [mp.fsum(mp.mpf(float(z[k][n][-1])) for k in ks) for n in range(z[ks[0]].shape[0])]
+hp/fold_mirror.py:174:        D = mp.mpf(meta["D_str"])
+hp/fold_mirror.py:623:        table.append(dict(D=float(D), mirror=mp.nstr(mean, 17), err=float(err), mirror_M1=mp.nstr(v1, 17),
+hp/fold_table.py:48:    out = sorted(rows.values(), key=lambda r: (r["plan"], float(r["D0"])))
+hp/form_s.py:237:        D = mp.mpf(meta["D_str"])
+hp/form_s.py:304:    rec = dict(D_str=meta["D_str"], form="S", system=system, M=int(meta["M"]), K=len(meta["nodes"]),
+hp/form_s.py:342:        D = mp.mpf(meta["D_str"])
+hp/form_s.py:418:        if abs(float(r["D"]) - D) < 1e-6:
+hp/form_s.py:450:            D = mp.mpf(meta.get("D_str", repr(meta["D"])))
+hp/form_s.py:501:            D = mp.mpf(meta.get("D_str", repr(meta["D"])))
+hp/form_s.py:587:            D = mp.mpf(meta.get("D_str", repr(meta["D"])))
+hp/form_s.py:979:            if form == "S" or float(o["Dmin"]) <= m["D"] <= float(o["Dmax"]):
+hp/form_s.py:994:        Dt = mp.mpf(o["D"])
+hp/form_s.py:1045:    meta = dict(D=float(Dt), D_str=mp.nstr(Dt, 50), M=M, nodes=nodes, kt=kw["kt"], kc=kw["kc"], ks=ks, kfreeze=kf, form="S", hmob=mob,
+hp/form_s.py:1052:        fh.write(json.dumps(dict(start="guess", D_str=meta["D_str"], ks=ks, kc=kw["kc"], kfreeze=kf, deg=deg,
+hp/form_s.py:1236:        D = mp.mpf(meta["D_str"])
+hp/form_s.py:1331:        D = mp.mpf(meta["D_str"])
+hp/form_s.py:1497:            sd = jump.series_delta(meta["D_str"]) or jump.series_delta(str(int(round(float(D)))))
+hp/form_s.py:1544:        D = mp.mpf(meta["D_str"])
+hp/form_s.py:1649:        sd = jump.series_delta(meta["D_str"]) or jump.series_delta(str(int(round(float(D)))))
+hp/form_s.py:1693:        D = mp.mpf(meta["D_str"])
+hp/form_s.py:1789:        D = mp.mpf(meta["D_str"])
+hp/form_s.py:1799:    rec = dict(D_str=meta["D_str"], mob=mob, ks_u=meta["ks"], ks_t=ks_t, Delta_u=Du)
+hp/form_s_fine.py:219:        Dt = mp.mpf(o["D"])
+hp/form_s_fine.py:231:            Dm = mp.mpf(m["D_str"])
+hp/form_s_fine.py:234:        rows.append((float(m["D"]), np.asarray(zi[0]) + np.asarray(zi[1]), ov, m))
+hp/form_s_fine.py:294:    meta = dict(D=float(Dt), D_str=mp.nstr(Dt, 50), M=M, nodes=nodes, kt=kw["kt"], kc=kw["kc"], ks=kw["ks"], kfreeze=3,
+hp/form_s_fine.py:300:        fh.write(json.dumps(dict(start="guess", D_str=meta["D_str"], K=K, L=L, blocks_max=[float(x) for x in b],
+hp/form_s_hybrid.py:43:        D = mp.mpf(mf["D_str"])
+hp/form_s_hybrid.py:79:        fh.write(json.dumps(dict(start="hybrid guess", D_str=mf["D_str"], blocks=b, node07_diff=float(np.abs(node4_ser - node4_fine).max()),
+hp/form_s_lastnode.py:60:            Dm = mp.mpf(m["D_str"])
+hp/form_s_lastnode.py:69:        rows.append((float(m["D"]), head, m))
+hp/form_s_lastnode.py:86:        Dt = mp.mpf(o["D"])
+hp/form_s_lastnode.py:109:    meta = dict(D=float(Dt), D_str=mp.nstr(Dt, 50), M=M, nodes=nodes, kt=kw["kt"], kc=kw["kc"], ks=ks, kfreeze=3, form="S",
+hp/form_s_lastnode.py:159:        for name, meta in (("m32", dict(M=32, D_str="10")), ("m48", dict(M=48, D_str="10")), ("none", dict(D_str="10"))):
+hp/form_s_lastnode.py:213:                fh.write(json.dumps(dict(D_str=meta["D_str"], xl=xl, blocks=b, ratio=r, ks=meta["ks"], states=meta["states"],
+hp/form_s_lastnode.py:224:            Dt = mp.mpf(meta["D_str"])
+hp/form_s_lastnode.py:228:        line = dict(state=os.path.basename(o["state"]), D_str=meta["D_str"], full_F=fF, full_dDelta_first_order=dD1,
+hp/form_s_lastnode.py:235:            mine = [r for r in recs_in if r.get("state") == os.path.basename(o["state"]) or r.get("D_str") == meta["D_str"]]
+hp/form_s_lastnode.py:237:                raise SystemExit(f"no record of {os.path.basename(o['state'])} or D {meta['D_str']} in {o['record']}")
+hp/form_s_lastnode.py:248:            Dt = mp.mpf(meta["D_str"])
+hp/form_s_lastnode.py:281:            fh.write(json.dumps(dict(state=os.path.basename(o["state"]), D_str=meta["D_str"], check=check, F=Fc,
+hp/form_s_relaxed.py:44:        Dt = mp.mpf(meta["D_str"])
+hp/form_s_relaxed.py:96:                rec = dict(state=os.path.basename(path), D=float(meta["D"]), ks=ks, parts=p, max_h=scale,
+hp/form_s_relaxed.py:154:                rec = dict(state=os.path.basename(path), D=float(meta["D"]), ks=ks, parts=p, cols=len(cols), max_J=scale,
+hp/form_s_relaxed.py:176:            r = dict(state=os.path.basename(path), D=float(meta["D"]), ks=ks, kind=kind, parts=p,
+hp/formula_cut.py:94:    m48 = [(float(r["D"]), float(r["Delta_hi"]) + float(r["Delta_lo"] or 0))
+hp/formula_cut.py:96:           if r["M"] == "48" and r["resolved"] == "0" and 4.0 < float(r["D"]) < 8.25 and float(r["D"]) not in (5.0, 6.0, 8.0)]
+hp/formula_cut_fit.py:54:        D = round(float(r["D"]), 6)
+hp/formula_cut_fit.py:56:            err = float(r["Delta_err"]) if r["Delta_err"] else (1.2e-9 if r["run"] == "lowD-M80" else 1e-12)
+hp/formula_cut_fit.py:58:            err = float(r["Delta_err"])
+hp/formula_cut_fit.py:59:        pts[D] = (float(r["Delta_hi"]), float(r["Delta_lo"]), max(err, 1e-15), r["run"])
+hp/formula_cut_fit.py:62:            D = round(float(r["D"]), 6)
+hp/formula_cut_fit.py:65:                pts[D] = (float(r["Delta_hi"]), float(r["Delta_lo"] or 0), max(abs(float(c)) if c else 1.2e-9, 1e-15), "lowD-M" + r["M"])
+hp/formula_refit.py:50:        if r["kind"] == "dd" and DLO <= float(r["D"]) <= DHI:
+hp/formula_refit.py:52:            out.append((float(r["D"]), d, float(r["err"])))
+hp/freeze_jac.py:50:    u = make_solver(m.get("D_str", repr(float(m["D"]))), M, nodes=nodes, kt=m.get("kt", 36), kc=m.get("kc", 146),
+hp/freeze_jac.py:64:    print(f"{st}: D {float(m['D']):.10g}, nodes {nodes}, L {L}; max|E_lo| "
+hp/freeze_jac.py:78:    rec = dict(state=st, D=float(m["D"]), h=h, mutate=mut, vectors=[])
+hp/freeze_jac.py:107:        s = make_solver(m.get("D_str", repr(float(m["D"]))), M, nodes=nodes, kt=m.get("kt", 36), kc=m.get("kc", 146),
+hp/freeze_round.py:83:    D = m.get("D_str", repr(float(m["D"])))
+hp/freeze_round.py:92:    rec = dict(state=st, D=float(m["D"]), M=M, nodes=nodes, kfreeze=kf, dps=mp.mp.dps, mutate=mutate)
+hp/freeze_round.py:105:    print(f"{st}: D {float(m['D']):.10g}, M {M}, nodes {nodes}, kfreeze {kf}, L {L}", flush=True)
+hp/freezing_cut.py:122:    return interp([float(r["D"]) for r in rows], [float(r[col]) for r in rows], D)
+hp/freezing_cut.py:127:    r = min(_rows(rows), key=lambda r: abs(float(r["D"]) - D))
+hp/freezing_cut.py:128:    return float(r[col]), float(r["D"])
+hp/freezing_cut.py:184:        print(f"  D {float(r['D']):10.6f} c13 {r['c13']} c15 {r['c15']} c17 {r['c17']} c21 {r['c21']}")
+hp/freezing_cut_dd.py:146:    return interp([float(r["D"]) for r in rows], [float(r[col]) for r in rows], D)
+hp/freezing_cut_dd.py:196:                   if r["source"].startswith("data/delta_dd.csv") and r["err_kind"].startswith("check") and lo <= float(r["D"]) < hi)
+hp/freezing_cut_dd.py:409:        print(f"  D {float(r['D']):10.6f} c13 {r['c13']} c17 {r['c17']} c21 {r['c21']} shift13 {r['shift13']}")
+hp/frontier_audit.py:254:    """(D as mpf from D_str, Delta as the exact sum of the stored parts) of a state or prediction file"""
+hp/frontier_audit.py:257:    return mp.mpf(m["D_str"]), mp.fsum(mp.mpf(float(z[k][-1])) for k in PARTS if k in z.files)
+hp/frontier_audit.py:265:    return mp.mpf(m["D_str"]), [mp.fsum(mp.mpf(float(z[k][n][-1])) for k in ks) for n in range(z[ks[0]].shape[0])]
+hp/frontier_audit.py:285:        rows.append(dict(D=float(D), d=float(dd), T=float(T), ratio=float(abs(dd) / (10 * T + mp.mpf("1e-30")))))
+hp/frontier_audit.py:441:            r["v"] = f(mp.mpf(r["D"]), i) if name == "N" else f(mp.mpf(r["D"]))
+hp/frontier_audit.py:498:    fits = {round(float(r["D"]), 5): r for r in csv.DictReader(open(os.path.join(here, "data", "delta_fits.csv")))}
+hp/frontier_audit.py:502:        D = float(r["D"])
+hp/frontier_audit.py:552:                r["v"] = f(mp.mpf(r["D"])) + (cN * eps[round(r["D"], 6)] if name == "N" else 0)
+hp/full_release.py:70:    D, M = (mp.mpf(m["D_str"]) if "D_str" in m else mp.mpf(float(m["D"]))), int(m["M"])
+hp/gainq.py:45:    D = mp.mpf(meta["D_str"])
+hp/gamma_cut_fit.py:54:        D = round(float(r["D"]), 6)
+hp/harmonics_darboux.py:84:        n = mp.mpf(meta["D_str"]) - 2
+hp/harmonics_darboux.py:89:        print(f"D {meta['D_str']} (h{K}): a {mp.nstr(law[2], 6)}, beta {mp.nstr(law[1], 5)}, d {mp.nstr(law[3], 4)}; "
+hp/harmonics_darboux.py:95:            rows.append(dict(D=meta["D_str"], k=k, abs_sqrt_n=mp.nstr(mags[k], 12), law_rel=mp.nstr(el, 4),
+hp/harmonics_pairs.py:39:        n = mp.mpf(meta["D_str"]) - 2
+hp/harmonics_pairs.py:40:        ks = [k for k in range(1, 18, 2) if k <= rel[D] and k not in H.HELD.get(meta["D_str"], ())]
+hp/harmonics_vs_D.py:78:        n = mp.mpf(meta["D_str"]) - 2
+hp/harmonics_vs_D.py:79:        use = [k for k in ks if k <= released and k < M and k not in HELD.get(meta["D_str"], ())]
+hp/harmonics_vs_D.py:83:            rows.append(dict(D=meta["D_str"], n=n, k=k, a=a, b=b, released=released, M=M, src=os.path.basename(path)))
+hp/held_fit.py:72:    D = mp.mpf(m["D_str"]) if "D_str" in m else mp.mpf(repr(float(m["D"])))
+hp/held_fit.py:106:    n = np.array([float(r["D"]) - 2.0 for r in pts])
+hp/held_fit.py:136:    ns = np.array([float(r["D"]) - 2.0 for r in pts_trend])
+hp/held_fit.py:145:    n0 = float(base["D"]) - 2.0
+hp/held_fit.py:160:    D = mp.mpf(m["D_str"]) if "D_str" in m else mp.mpf(repr(float(m["D"])))
+hp/held_fit.py:234:    sens_by = {round(float(r["D"]), 4): r for r in sens}
+hp/held_fit.py:305:        for r in sorted(sens, key=lambda r: float(r["D"])):
+hp/held_fit.py:306:            D = mp.mpf(r["D"])
+hp/held_grip.py:44:            rows.append(dict(D=f"{float(d['D']):.6f}", harmonic=r["harmonic"], sigma_exact=f"{float(r['sigma']):.6e}",
+hp/held_homotopy.py:212:    D = m.get("D_str", repr(float(m["D"])))
+hp/held_homotopy.py:231:    print(f"{a.state}: D {float(m['D']):.10g}, nodes {nodes}, L {L}, mode {a.mode}, mutate '{a.mutate}'; pinned max|F| "
+hp/held_homotopy.py:293:        rec = dict(kind="probe", state=a.state, mode=a.mode, mutate=a.mutate, D=float(m["D"]), nodes=nodes, L=L,
+hp/held_plan_check.py:13:A and B are paths relative to RAWDIR, four-part states with D_str in their meta (anm_run.py's saves). The control is
+hp/held_plan_check.py:50:    assert ma["D_str"] == mb["D_str"], (ma["D_str"], mb["D_str"])
+hp/held_plan_check.py:51:    D, M = mp.mpf(ma["D_str"]), int(ma["M"])
+hp/held_schur.py:79:    D = mp.mpf(m["D_str"]) if "D_str" in m else mp.mpf(repr(float(m["D"])))
+hp/held_spread.py:45:    return mp.mpf(meta["D_str"]) if "D_str" in meta else mp.mpf(float(meta["D"]))
+hp/hopf_amp_mode.py:56:        D, A, f1 = float(r["D"]), float(r["max_p1"]), float(r["first_harmonic_power_fraction"])
+hp/horizon_mp_check.py:51:        D = mp.mpf(meta["D_str"])
+hp/horizon_mp_check.py:78:        D = mp.mpf(meta["D_str"])
+hp/horizon_mp_check.py:182:    ks_mob = int(o["ks_mob"]) or form_s.ks_mob(float(meta["D"])) + 130
+hp/horizon_radius.py:75:mp.mp.dps = 60               # D_str has 50 digits; mp.mpf at the default 15 would move n by 1e-14 (12.4's dD)
+hp/horizon_radius.py:250:        self.D = mp.mpf(meta["D_str"])
+hp/horizon_radius.py:356:    D_str, exactly: the relative error of a_h and m_h (max over lanes; a_h's lane mean, the mass direction of 13.6),
+hp/horizon_radius.py:358:    beside each, the re-seed's outcome at that D from the chain's records (the attempt with the same D_str)"""
+hp/horizon_radius.py:366:                    outcome.setdefault(at["D_str"], []).append(bool(at["reseed"]["ok"]))
+hp/horizon_radius.py:371:        if meta["D_str"] != ms["D_str"]:
+hp/horizon_radius.py:372:            print(f"{os.path.basename(pred)}: D_str differs from {os.path.basename(state)}, skipped", flush=True)
+hp/horizon_radius.py:380:        n = float(meta["D"]) - 2.0
+hp/horizon_radius.py:382:        rec = dict(pred=os.path.basename(pred), D=float(meta["D"]), a=meta.get("a"), G=G,
+hp/horizon_radius.py:385:                   reseed_ok=outcome.get(meta["D_str"]))
+hp/horizon_radius.py:401:    if meta["D_str"] != ms["D_str"]:
+hp/horizon_radius.py:402:        raise SystemExit(f"the prediction's D {meta['D_str']} is not the state's {ms['D_str']}")
+hp/horizon_radius.py:403:    D = mp.mpf(meta["D_str"])
+hp/horizon_radius.py:419:    rec = dict(pred=os.path.basename(pred_path), state=os.path.basename(state_path), D=float(D), ok=bool(diag["ok"]),
+hp/horizon_radius.py:439:    if meta["D_str"] != ms["D_str"]:
+hp/horizon_radius.py:440:        raise SystemExit(f"the prediction's D {meta['D_str']} is not the state's {ms['D_str']}")
+hp/horizon_radius.py:441:    rs = Reseeder(meta, mp.mpf(meta["D_str"]), threads=threads, qd=True)
+hp/horizon_radius.py:450:    rec = dict(pred=os.path.basename(pred_path), D=float(meta["D"]), converged=bool(conv), seconds=round(time.time() - t0, 1),
+hp/horizon_radius.py:497:            D = float(meta["D"])
+hp/horizon_radius.py:509:                    rec = dict(state=name, folder=os.path.basename(os.path.dirname(path)), D=D, D_str=meta["D_str"],
+hp/i1087/chain_vs_ladder.py:4:step's accepted attempt: D_str, Delta), or from held_control.py's control_<arm>.csv (its converged rows). A point is
+hp/i1087/chain_vs_ladder.py:38:                        pts.append((a["D_str"], a["Delta"], "", os.path.relpath(p)))
+hp/i1087/chain_vs_ladder.py:53:    pred = [(float(r["D"]), mp.mpf(r["Delta_pred"]), r["E"]) for r in csv.DictReader(open(argv[0]))]
+hp/i1087/chain_vs_ladder.py:61:    rows.sort(key=lambda r: float(r["D"]))
+hp/i1087/chain_vs_ladder.py:64:        print(f"{float(r['D']):12.6f} {r['diff']:>13} {float(r['E']):8.1e} {r['err_row']:>8}")
+hp/i1087/diag_map.py:31:        D = mp.mpf(m["D_str"])
+hp/i1087/diag_map.py:69:        D = mp.mpf(m["D_str"])
+hp/i1087/held_control.py:112:    rows = [r for r in rows if float(r["D"]) <= float(o["Dmax"]) + 1e-12]
+hp/i1087/held_control.py:114:    Ds = [float(r["D"]) for r in rows]
+hp/i1087/held_control.py:159:        D0 = mp.mpf(mA["D_str"])
+hp/i1087/held_control.py:227:                   dict(D=float(Dt), D_str=mp.nstr(Dt, 50), M=M, nodes=nodes, kt=kw["kt"], kc=kw["kc"], ks=ks,
+hp/i1087/ladder_band.py:47:        if r["D_str"] in seen:
+hp/i1087/ladder_band.py:48:            raise SystemExit(f"D {r['D_str']} twice")
+hp/i1087/ladder_band.py:49:        seen.add(r["D_str"])
+hp/i1087/ladder_band.py:50:    rows.sort(key=lambda r: float(r["D_str"]))
+hp/i1087/ladder_band.py:55:            w.writerow(dict(D=r["D_str"], Delta=r["Delta_pred"], E=r["E"], F=r["F"], h=r["h"], s=r["s"], central=r["central"],
+hp/i1087/ladder_band.py:56:                            n_cands=r["n_cands"], n_records=r["n_records"], use=use_of(r["D_str"]), input=fp))
+hp/i1087/ladder_band.py:57:    n = {u: sum(1 for r in rows if use_of(r["D_str"]) == u) for u in ("row", "check", "open")}
+hp/i1087/plot_control.py:57:    chain = [(float(r["D"]), float(r["diff"])) for r in rows(f"{raw}/I1087-mac/chain/chain_vs_ladder.csv")
+hp/i1087/plot_control.py:59:    armm = [(float(r["D"]), float(r["diff"])) for r in rows(f"{raw}/I1087-mm5/control_M/armM_vs_pred.csv")]
+hp/i1087/plot_control.py:60:    full = [(float(r["D"]), float(r["diff"])) for r in rows(f"{raw}/I1087-mm5/delta_direct.csv")]
+hp/i1087/plot_control.py:104:    arm = [(float(r["D"]), float(r["gain"]), float(r["sigma_Delta"])) for r in rows(f"{raw}/I1087-mm5/control_M/control_M.csv")]
+hp/i1087/plot_control.py:108:        full.append((float(r["D"]), float(r["gain"]), float(r["sigma3"])))
+hp/i1087/predict.py:189:        rows.append(dict(D=key, D_str=DSTR[key], Delta_pred=val, E=E, F=F, h=r["h"], s=r["s"], D0=real["D0"],
+hp/i1087/sv.py:5:The solver is the state's own: its D_str, M, nodes, kt, kc, ks, plan (segs), Moebius a (hmob) and kfreeze (--kfreeze
+hp/i1087/sv.py:89:        D = mp.mpf(m.get("D_str", repr(m["D"])))
+hp/i1107/negn_poscheck.py:27:        D = mp.mpf(r["D"])
+hp/i1162/common.py:44:    """every released state under raw as dicts (D_str, n, h, path, tail), sorted by n then h"""
+hp/i1162/common.py:52:            out.append(dict(D_str=m.group(2) + ".0", h=int(m.group(1)), path=p, tail="_tail" in p))
+hp/i1162/common.py:54:        s["n"] = mp.mpf(s["D_str"]) - 2
+hp/i1162/common.py:91:        s["n"] = mp.mpf(meta["D_str"]) - 2
+hp/i1162/fit.py:56:    """the states that feed block name for the target {D_str, n, h}, one per D (its highest h), sorted by n.
+hp/i1162/fit.py:62:        if variant == "issue" and s["D_str"] not in ISSUE_SET[target["D_str"]]:
+hp/i1162/fit.py:64:        if s["D_str"] not in best or s["h"] > best[s["D_str"]]["h"]:
+hp/i1162/fit.py:65:            best[s["D_str"]] = s
+hp/i1162/fit.py:68:        ins = [s for s in ins if mp.mpf(s["D_str"]) >= NODE4_MIN_D]
+hp/i1162/heldout.py:21:TARGETS = [dict(D_str="50000.0", h=17), dict(D_str="32000.0", h=13)]
+hp/i1162/heldout.py:40:            out[name] = (fit.values(ins[-1], name, g), None, [ins[-1]["D_str"]]) if ins else None
+hp/i1162/heldout.py:45:        out[name] = (res[0], res[1], [s["D_str"][:-2] for s in ins]) if res else None
+hp/i1162/heldout.py:63:        t["n"] = mp.mpf(t["D_str"]) - 2
+hp/i1162/heldout.py:64:        t["state"] = next(s for s in S if s["D_str"] == t["D_str"] and s["h"] == t["h"])
+hp/i1162/heldout.py:72:            store[(tgt["D_str"], variant, deg)] = P
+hp/i1162/heldout.py:73:            base = dict(target=tgt["D_str"], set=variant, deg=deg)
+hp/i1162/heldout.py:129:    wrong = next(t for t in TARGETS if t["D_str"] == "32000.0")["state"]
+hp/i1162/heldout.py:137:            tr = fit.values(next(t for t in TARGETS if t["D_str"] == D)["state"], name, g)
+hp/i1162/heldout.py:163:            rs = [r for r in rows if r["target"] == tgt["D_str"] and r["set"] == variant and r["deg"] == deg]
+hp/i1162/heldout.py:166:                print(f"{tgt['D_str'][:-2]:>7s} {variant:>6s} {deg:>3d}  no block predicted")
+hp/i1162/heldout.py:177:            print(f"{tgt['D_str'][:-2]:>7s} {variant:>6s} {deg:>3d}  {worst['block']:>11s} {mp.nstr(wr, 3):>9s}  "
+hp/i1162/hindcast.py:67:        if s["D_str"] not in best or s["h"] > best[s["D_str"]]["h"]:
+hp/i1162/hindcast.py:68:            best[s["D_str"]] = s
+hp/i1162/hindcast.py:74:        return dict(D_str=D, n=mp.mpf(D) - 2)
+hp/i1162/hindcast.py:89:            rows[(D, b)] = dict(target=D[:-2], block=b, inputs=" ".join(s["D_str"][:-2] for s in ins), deg=deg,
+hp/i1162/layout.py:54:              + ", ".join(f"D {s['D_str']} (M {s['M']})" for s in left_out))
+hp/i1162/layout.py:57:        tgt = next(s for s in S if s["D_str"] == "10000.0")
+hp/i1162/layout.py:65:    print(f"{len(S)} released states, D {S[0]['D_str']} to {S[-1]['D_str']}\n\ncheck 1: one vector")
+hp/i1162/layout.py:72:            bad.append(f"D {s['D_str']} h{s['h']}: length {len(s['z'])} is not 3M(K+1)+1 = {3 * M * (K + 1) + 1}")
+hp/i1162/layout.py:86:            w.writerow([m["D_str"], mp.nstr(s["n"], 12), s["h"], s["M"], s["K"], len(s["z"]), m.get("form"), m.get("kt"),
+hp/i1162/layout.py:92:    skip = {"D", "D_str", "nodes", "segs"}
+hp/i1162/layout.py:128:                w.writerow([i, s["meta"]["D_str"], mp.nstr(s["n"], 12), repr(x), int(mv)])
+hp/i1162/layout.py:133:            v[s["D_str"]] = s
+hp/i1162/layout.py:140:            print(f"    D {s['D_str']:>8s}  x {mp.nstr(x, 16)}  n (1/sqrt(2) - x) {mp.nstr(s['n'] * (1 / mp.sqrt(2) - x), 8)}{note}")
+hp/i1162/layout.py:142:        pts = [s for s in allp if mp.mpf(s["D_str"]) >= dmin]
+hp/i1162/layout.py:174:    by_h = {s["h"]: s for s in S if s["D_str"] == "50000.0"}
+hp/i1162/layout_graph.py:25:        seen[float(r["D"])] = (float(r["n"]), float(r["x"]))
+hp/i1162/net_k13.py:54:        released_delta[int(float(sp["D"]))] = fit.values(b, "Delta", g)[0]
+hp/i1162/net_k13.py:55:        r0 = outer0[str(int(float(sp["D"])))]
+hp/i1162/net_k13.py:57:        rows.append(dict(D=int(float(sp["D"])), start_patched="yes" if a["meta"].get("held") else "no (M 32 values)",
+hp/i1162/net_k13.py:77:                D = int(float(sp["D"]))
+hp/i1162/planted.py:24:TARGETS = [dict(D_str="50000.0", h=17), dict(D_str="32000.0", h=13)]
+hp/i1162/planted.py:52:        tgt["n"] = mp.mpf(tgt["D_str"]) - 2
+hp/i1162/planted.py:59:                    rows.append(dict(target=tgt["D_str"], variant=variant, block=name, inputs=len(ns), deg="", check="",
+hp/i1162/planted.py:88:                base = dict(target=tgt["D_str"], variant=variant, block=name, inputs=len(ns), c2=mp.nstr(c2, 6))
+hp/i1162/work.py:83:def load_state(raw, rel, D_str):
+hp/i1162/work.py:84:    s = dict(path=os.path.join(raw, rel), D_str=D_str, h=17, n=mp.mpf(D_str) - 2)
+hp/i1163/common.py:45:    """every released state under raw as dicts (D_str, n, h, path, tail), sorted by n then h"""
+hp/i1163/common.py:53:            out.append(dict(D_str=m.group(2) + ".0", h=int(m.group(1)), path=p, tail="_tail" in p))
+hp/i1163/common.py:55:        s["n"] = mp.mpf(s["D_str"]) - 2
+hp/i1163/common.py:92:        s["n"] = mp.mpf(meta["D_str"]) - 2
+hp/i1163/f_table.py:39:    F.sort(key=lambda r: (float(r["D_str"]), order[r["tag"][0]]))
+hp/i1163/f_table.py:44:            w.writerow([r["tag"], r["D_str"], r["Fmax"], *[r["blocks"][k] for k in BLOCKS], r["s"]])
+hp/i1163/f_table.py:50:            w.writerow([r["tag"], r["D_str"], r["tag"].split("_")[-1], r["Fmax"], r["dFmax"],
+hp/i1163/f_table.py:55:        print(f"| {r['tag']} | {r['D_str'][:-2]} | {r['Fmax']:.4e} | " + " | ".join(f"{r['blocks'][k]:.2e}" for k in BLOCKS) + " |")
+hp/i1163/far_eval.py:118:            self.D = mp.mpf(meta["D_str"])
+hp/i1163/far_eval.py:150:                    D_str=self.meta["D_str"], layout=self.layout, kfreeze=HARM, held=self.held_tg, M=self.M,
+hp/i1163/fit.py:57:    """the states that feed block name for the target {D_str, n, h}, one per D (its highest h), sorted by n.
+hp/i1163/fit.py:63:        if variant == "issue" and s["D_str"] not in ISSUE_SET[target["D_str"]]:
+hp/i1163/fit.py:65:        if s["D_str"] not in best or s["h"] > best[s["D_str"]]["h"]:
+hp/i1163/fit.py:66:            best[s["D_str"]] = s
+hp/i1163/fit.py:69:        ins = [s for s in ins if mp.mpf(s["D_str"]) >= NODE4_MIN_D]
+hp/i1163/graph_F.py:40:            if float(r["D"]) != float(D):
+hp/i1163/graph_step.py:27:    Ds = sorted({int(float(r["D"])) for r in rows})
+hp/i1163/graph_step.py:44:            if int(float(r["D"])) != D:
+hp/i1163/predict_state.py:41:META_KEEP = ("D", "D_str", "M", "nodes", "kt", "kc", "ks", "hmob", "form", "parts", "segs", "plan_tol", "xl")
+hp/i1163/predict_state.py:86:def released(S, D_str):
+hp/i1163/predict_state.py:88:    return max((s for s in S if s["D_str"] == D_str), key=lambda s: s["h"])
+hp/i1163/predict_state.py:102:    tgt = dict(D_str=tg["D"], n=n_t)
+hp/i1163/predict_state.py:119:        rows.append(dict(block=name, how=how, deg=d, inputs=" ".join(s["D_str"][:-2] for s in ins),
+hp/i1163/predict_state.py:224:    tg = dict(D=R["D_str"], inputs=[R["D_str"]], variant="ladder", oracle_n4=False, R=R)
+hp/i1163/predict_state.py:321:    n = mp.mpf(meta["D_str"]) - 2
+hp/i1163/step_table.py:64:            w.writerow([t, s["D_str"], s["F"], s["dh"], s["dDelta_full"], pc["products"], pc["refreshes"],
+hp/import_precision.py:15:(C) Reseeder keeps D: at the default 15 digits, Reseeder(meta, D) with D_str as a string, and with D parsed at 60
+hp/import_precision.py:16:digits, stores D within 1e-45 of D_str.
+hp/import_precision.py:186:    """(C): at 15 digits, Reseeder stores D_str's digits whether D comes as the string or as a 60-digit mpf"""
+hp/import_precision.py:210:    return ok == "1", f"|D - D_str| {err} (bound 1e-45)"
+hp/jac_tangents_check.py:39:    print(f"jac_tangents_check {state}: D {meta.get('D_str', meta.get('D'))!s:.18}, {info['plan']} plan, n {ns}, "
+hp/jet_by_order_check.py:146:    print(f"jet_by_order_check {state}: D {meta.get('D_str', meta.get('D'))!s:.18}, {info['plan']} plan, N {N}, Np {Np}, "
+hp/jet_check.py:67:    D, M, nodes = float(m["D"]), int(m["M"]), list(m["nodes"])
+hp/jet_lanes_check.py:51:    print(f"jet_lanes_check {series}: N {N}, D {meta['D_str'][:16]}, series of {meta.get('state')}; solver from {state} "
+hp/jet_lowd_check.py:92:    D0, M, nodes, segs = float(meta["D"]), meta["M"], meta["nodes"], meta["segs"]
+hp/jet_lowd_check.py:152:        Ds.append(float(m["D"])); Zs.append(v(h, l))
+hp/jet_scale.py:29:    D, M, nout = mp.mpf(m["D_str"]), int(m["M"]), int(opt["nout"])
+hp/jet_singularity.py:378:        D0 = mp.mpf(m["D_str"]) if "D_str" in m else mp.mpf(m["D"])
+hp/jet_singularity.py:614:    D = mp.mpf(m["D_str"])
+hp/jet_singularity.py:633:        meta = dict(D=float(D), D_str=str(D), M=M, N=N, kfreeze=kf, jet=("q" if sp["name"] == "qd" else "o"),
+hp/jet_singularity.py:783:    D0 = mp.mpf(m["D_str"])
+hp/jet_singularity.py:789:        a = float(mp.mpf(ms["D_str"]) - D0)
+hp/jet_singularity.py:799:        print(f"  D0 {float(D0):.4f} -> {ms['D_str'][:10]} (a {a:.4f}): max|z - series| {emax:.2e}, Delta {edelta:+.2e}; "
+hp/jet_singularity.py:820:                by_target[a["D_str"]] = (r, a)
+hp/jet_singularity.py:827:        if pm["D_str"] not in by_target or not os.path.exists(sp):
+hp/jet_singularity.py:829:        r, att = by_target[pm["D_str"]]
+hp/jet_singularity.py:845:        out.append(dict(D=pm["D_str"], a=a, err_max=emax, err_delta=float(e[-1]), mid=mid, trunc=trunc, factor=fac))
+hp/jet_singularity.py:846:        print(f" {float(pm['D_str']):10.4f}  {a:.4f}  {emax:.2e}       {float(e[-1]):+.2e}       {mid:.2e}            {trunc:.2e}   {fac:.1e}",
+hp/jet_singularity.py:867:    h = float(mp.mpf(m2["D_str"]) - mp.mpf(m1["D_str"]))
+hp/jet_singularity.py:868:    if float(mp.mpf(h)) != float(mp.mpf(m2["D_str"]) - mp.mpf(m1["D_str"])) or h != h:
+hp/jet_singularity.py:916:            out.append(dict(D0=base, a=float(m.group(1)), D=float(m.group(2)), steps=int(m.group(3)),
+hp/jet_singularity.py:977:    pr = [dict(D=float(r[0]), a=float(r[1]), err=float(r[2]), mid=float(r[4]), factor=float(r[6])) for r in rows]
+hp/jump.py:122:            if r["kind"] == "series" and abs(float(r["D"]) - float(D)) < 1e-9:
+hp/jump.py:136:        held |= {float(r["D"]) for r in csv.DictReader(open(os.path.join(HERE, "data", f))) if r["kind"] == "series"}
+hp/jump.py:358:        return mp.mpf(meta["D_str"])
+hp/jump.py:392:        if float(o["Dmin"]) <= m["D"] <= float(o["Dmax"]):
+hp/jump.py:400:        Dt = mp.mpf(o["D"])
+hp/jump.py:432:    meta = dict(D=float(Dt), D_str=mp.nstr(Dt, 50), M=M, nodes=m0["nodes"], kt=int(m0.get("kt", 36)),
+hp/jump.py:532:    print(f"solve at D {meta['D_str'][:20]}: ks {meta['ks']}, kc {meta['kc']}, kfreeze {kf}, "
+hp/jump.py:535:        fh.write(json.dumps(dict(start=path, D_str=meta["D_str"], ks=meta["ks"], kc=meta["kc"], kfreeze=kf,
+hp/kantorovich_log.py:78:            hdr = dict(step=int(m[1]), D=float(m[2]), piv_lo=float(m[3]), piv_hi=float(m[4]), z1=float(m[5]),
+hp/kantorovich_log.py:133:            cur.update(a3=float(m[1]), D=float(m[2]), F_pred=float(m[3]), corrector=m[4], steps=int(m[5]),
+hp/kantorovich_log.py:160:        at["a"], at["D"] = float(r["a"]), float(r["D"])
+hp/kf21_rows.py:170:    c21 = {float(r["D"]): mp.mpf(r["c21"]) for r in freezing_cut.load()}
+hp/kf21_rows.py:216:    taken = {float(r["D"]) for r in out}
+hp/kf21_rows.py:264:    return {round(float(r["D"]), 6): float(r["err"]) for r in load() if r["use"] == "onestep"}
+hp/ks_chain.py:45:    pts = sorted({(float(r["D"]), float(r["Re_s"])) for r in csv.DictReader(open(path)) if r["Re_s"]})
+hp/ks_gate.py:44:        D = mp.mpf(meta["D_str"])
+hp/ks_vs_res.py:38:    n = float(m["D"]) - 2.0
+hp/ks_vs_res.py:40:    return float(m["D"]), int(m["ks"]), n / (2.0 * (1.0 + (n - 1.0) * (1.0 - float(np.mean(ah)) ** 2))) - 1.0
+hp/ks_vs_res.py:51:        D = float(json.loads(str(z["meta"]))["D"])
+hp/kstar_gain.py:38:    D = mp.mpf(meta["D_str"])
+hp/ladder_fit.py:769:            print("full record %s (D %s) left out: %s" % (src, r["D_str"], ek))
+hp/ladder_fit.py:771:        D = round(float(r["D_str"]), 9)
+hp/ladder_fit.py:775:            best[D] = (key, (v, float(e), src, ek, r["D_str"]))
+hp/ladder_fit.py:920:            fh.write(json.dumps(dict(D_str=repr(float(d)), system="full", valid=True, Delta_parts=parts,
+hp/ladder_record.py:145:    rec = dict(D_str=meta["D_str"], form="S", system="full", method="ladder", M=int(meta["M"]), kfreeze=meta.get("kfreeze"),
+hp/ladder_record.py:206:    keys = ("D_str", "Delta", "kstar", "err_resid", "err_tail") + tuple(f"err_xcheck_{n}" for n in XCHECKS) + ("err_sum",)
+hp/lam_fold_fit.py:100:        D = mp.mpf(r["D_str"]) if r["D_str"] else mp.mpf(float(r["D"]))
+hp/lam_frontier.py:61:        D = mp.mpf(meta["D_str"]) if "D_str" in meta else mp.mpf(meta["D"])
+hp/lam_frontier.py:79:        if r["kind"] == "chain_fit" and lo <= float(r["D"]) <= FRONT + 1e-9 and r["state"]:
+hp/lam_frontier.py:101:    return mp.mpf(m["D_str"]), c, M
+hp/lam_frontier.py:140:        rows.append(dict(D=float(D), d=float(d), T=float(T), ratio=float(abs(d) / (10 * T + mp.mpf("1e-30")))))
+hp/lam_frontier.py:158:    tab = [dict(D=float(D), min_pivot=pm[round(float(D), 6)]) for D, _, _ in st
+hp/lam_frontier.py:292:        rows.append(dict(D=float(D), dl=float(dl), spread=float(spread), p_min=pm[round(float(D), 6)],
+hp/lam_frontier.py:318:    tab = [dict(D=float(D), min_pivot=pm[round(float(D), 6)]) for D, _ in past if 245.6 <= D <= 255.8
+hp/lam_frontier.py:365:        rows.append(dict(D=float(D), screen=screen_dep(pts, i), screen_dl=screen_dep(dl, i), screen_R=screen_dep(Rv, i),
+hp/lam_frontier.py:433:    tab = [dict(D=float(D), min_pivot=pm[round(float(D), 6)]) for D, _ in past if 245.6 <= D <= 255.8
+hp/lam_gauge.py:8:n = D - 2 from meta D_str when the state has it (the chain's D in mpmath precision), else from the float D, which is
+hp/lam_gauge.py:97:        D = mp.mpf(meta["D_str"]) if "D_str" in meta else mp.mpf(meta["D"])
+hp/lam_gauge.py:157:        print(f"{p}: D {m.get('D_str', m['D'])} M {r['M']} K {r['K']} parts {len(r['parts'])}")
+hp/lam_gauge.py:214:    D, grid = float(d["D"]), [int(d["Nt"]), int(d["N"])]
+hp/lam_gauge.py:435:        row = dict(D=repr(float(meta["D"])), D_str=meta.get("D_str", ""), lam_g=s(lg), Delta=s(De), mu=s(mu),
+hp/lam_gauge.py:440:                   _lam=lg, _Dkey=round(float(meta["D"]), 6))
+hp/lam_gauge.py:472:    cols = ["D", "D_str", "lam_g", "Delta", "mu", "lam_g_f64", "M", "K", "parts", "kfreeze", "pin_held", "F",
+hp/lam_gauge.py:545:        r = min(rows, key=lambda r: abs(float(r["D"]) - t))
+hp/lam_gauge.py:547:        n = (mp.mpf(r["D_str"]) if r["D_str"] else mp.mpf(float(r["D"]))) - 2
+hp/lam_gauge.py:549:        print(f"| {float(r['D']):.6g} | {mp.nstr(lg, 16)} | {mp.nstr(n * (1 - lg), 8)} | {mp.nstr(mp.mpf(r['mu']), 12)} "
+hp/lam_gauge_fit.py:88:    pts = sorted((mp.mpf(r["D_str"]) if r["D_str"] else mp.mpf(float(r["D"])), mp.mpf(r["lam_g"])) for r in rows)
+hp/lam_gauge_fit.py:105:        D = mp.mpf(r["D_str"]) if r["D_str"] else mp.mpf(float(r["D"]))
+hp/largeD_continuation.py:101:        nxt = sorted((float(r["D"]), float(r["Delta_hi"]), float(r["Delta_lo"])) for r in rows
+hp/largeD_continuation.py:102:                     if r["run"] == "up13" and float(r["D"]) > D0 + 1e-9)[:2]
+hp/largeD_mixed_check.py:244:        D = float(label.split()[1])
+hp/lowD_ecker.py:36:        D = float(os.path.basename(fn).split("_")[1])
+hp/lowD_ecker.py:73:        D = float(os.path.basename(d)[3:])
+hp/lowD_fixed_plan.py:59:    D0, base = float(c["D0"]), str(c["state"])
+hp/lowD_fixed_plan.py:75:        refs[round(float(m["D"]), 9)] = (p, h, l)
+hp/lowD_fixed_plan.py:79:        hist.append((float(m["D"]), p, np.asarray(h) + np.asarray(l)))
+hp/lowD_logslope.py:27:        D, M = float(r["D"]), int(r["M"])
+hp/lowD_logslope.py:29:            best[D] = (M, float(r["Delta_hi"]) + float(r["Delta_lo"] or 0))
+hp/lowD_plan_probe.py:42:    ph, pl = evaluate(Zh, Zl, Dt - float(c["D0"]))
+hp/lowD_plan_probe.py:90:    D0 = float(meta["D"])
+hp/lowD_taylor_leg.py:69:        D0 = float(meta["D"])
+hp/lowD_taylor_leg.py:130:        if float(meta["D"]) == target:
+hp/lowered_lu.py:487:    meta = dict(D_str="planted", ks=None, nodes=[])
+hp/lowered_lu.py:518:    print(f"{path}: D {meta['D_str'][:16]}, L {L}, ks {meta.get('ks')}, nodes {meta['nodes']}; system {info}", flush=True)
+hp/lowered_lu.py:519:    rec = dict(state=path, D_str=meta["D_str"], ks=meta.get("ks"), L=L, mutate=opt["mutate"], seconds={}, rho={})
+hp/mixed_largeD.py:40:        D = float(re.search(r"_D([0-9.]+)\.npz$", p).group(1))
+hp/modecount_f64.py:61:    D = float(Dl[0])
+hp/modecount_f64.py:117:    D = float(opts.get("D", 4.0))
+hp/modecount_lowD.py:38:    D = float(re.findall(r"D([0-9.]+)\.npy", path)[0])
+hp/modecount_pivots.py:140:        nh, nl = dd_from_mp([mp.mpf(meta["D"]) - 2])
+hp/moved_flags.py:68:            rows.setdefault((int(float(r["D"])), int(r["k"])), (mp.mpf(r["a_k_sqrt_n"]), mp.mpf(r["b_k_sqrt_n"])))
+hp/moved_flags.py:70:    n = mp.mpf(meta["D_str"]) - 2
+hp/near_null.py:161:    D = m.get("D_str", repr(float(m["D"])))
+hp/near_null.py:176:    print(f"{st}: D {float(m['D']):g}, L {L}, octo-double LU {time.time() - t0:.0f} s, pivots {out[3]:.1e}..{out[4]:.1e}", flush=True)
+hp/near_null.py:221:    rec = {"state": st, "D": float(m["D"]), "pivots": [out[3], out[4]], "vectors": []}
+hp/near_null_eq.py:262:    D = m.get("D_str", repr(float(m["D"])))
+hp/near_null_eq.py:270:    print(f"{st}: D {float(m['D']):g}, L {L}, octo-double LU {time.time() - t0:.0f} s, pivots {out[3]:.1e}..{out[4]:.1e}",
+hp/near_null_eq.py:289:    rec = dict(state=st, D=float(m["D"]), L=L, pivots=[out[3], out[4]], tol=tol, cr_floor=floor, k=k, its=its, mutate=mutate,
+hp/octo_corrector.py:957:    """the state's D from its D_str (50 digits) at 60 digits or more, whatever the caller's precision (#831)"""
+hp/octo_corrector.py:960:        return mp.mpf(meta["D_str"])
+hp/octo_corrector.py:1121:    rec = dict(test="planted", state=path, D_str=meta["D_str"], rel=opt["rel"], seed=opt["seed"], mutate_offset=opt["mutate_offset"],
+hp/octo_corrector.py:1134:            md = dict(D=float(D), D_str=meta["D_str"], a=0.0, M=int(meta["M"]), nodes=meta["nodes"],
+hp/octo_corrector.py:1159:            save_o(opt["out"] + ".npz", zo, dict(meta, D_str=meta["D_str"], planted=True))
+hp/octo_corrector.py:1227:    rec = dict(test="wall", pred=path, D_str=meta["D_str"], mutate_offset=opt["mutate_offset"], mutate=opt["mutate"],
+hp/octo_corrector.py:1235:        save_o(opt["out"] + ".npz", zo, dict(meta, D_str=meta["D_str"], prediction=False, corrected="od"))
+hp/octo_hashes.py:36:    print("state", state, "D", meta.get("D_str", meta.get("D")), info["plan"])
+hp/od_broyden_ab.py:9:fixed before the runs: (1) the last corrector run of each log converged; (2) the states are at the same D (D_str) and
+hp/od_broyden_ab.py:166:    """(Delta as the exact sum of its eight parts, every entry so summed, D_str) of a saved state"""
+hp/od_broyden_ab.py:173:    return z[-1], z, meta.get("D_str")
+hp/od_broyden_ab.py:227:    print(f"(2) D_str A {Dsa}, B {Dsb} ({'same' if sameD else 'DIFFERENT'}); |Delta_B - Delta_A| {mp.nstr(dD, 5)} (bound "
+hp/ojet_check.py:82:    D, M, nodes = (mp.mpf(m["D_str"]) if "D_str" in m else mp.mpf(float(m["D"]))), int(m["M"]), list(m["nodes"])
+hp/outers_saved.py:50:            c.setdefault((int(float(r["D"])), int(r["k"])), float(r["abs_sqrt_n"]))
+hp/parts_diff.py:53:    s = lambda r: Fraction(float(r["Delta_q0"])) + Fraction(float(r["Delta_q1"] or 0))      # noqa: E731
+hp/plan_auto_gain.py:262:    D = mp.mpf(meta["D_str"]) if "D_str" in meta else mp.mpf(meta["D"])
+hp/plan_auto_gain.py:290:        rec = dict(cmd="abo", state=a.state, D=float(D), M=M, arm=name, kt=k, steps=nsteps(sg), cost=nsteps(sg) * (k * k + a.w * k),
+hp/plan_floor.py:67:        D, M, nodes = float(m["D"]), int(m["M"]), list(m["nodes"])
+hp/plan_split.py:64:    D = m.get("D_str", repr(float(m["D"])))
+hp/plan_state.py:42:    s = make_solver(m.get("D_str", repr(float(m["D"]))), M, nodes=nodes, kt=m.get("kt", 36), kc=m.get("kc", 146),
+hp/plan_state.py:59:    print(f"{a.state}: D {float(m['D']):.10g}, nodes {nodes}; plan {how}, {sum(len(sg) - 1 for sg in segs)} steps; pinned "
+hp/plot_big_picture.py:93:    rows += [r for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_replaced.csv"))) if float(r["D"]) <= D_top + 1e-9]   # the chain row a direct solve outranks (D 245.64)
+hp/plot_big_picture.py:95:    dfull = sorted((float(r["D"]), float(r["Delta_q0"])) for r in rows if r["kind"] in full_kinds)
+hp/plot_big_picture.py:96:    dchain = sorted((float(r["D"]), float(r["Delta_q0"])) for r in rows if r["kind"] == "chain_fit"
+hp/plot_big_picture.py:97:                    and float(r["D"]) <= D_top + 1e-9)                      # the chain to the front the figure is drawn at
+hp/plot_big_picture.py:99:    err_full = sorted((float(r["D"]), float(r["err"])) for r in rows if r["kind"] == "dd" and r["err_kind"].startswith(("check", "unconverged")))
+hp/plot_big_picture.py:100:    err_chain = sorted((float(r["D"]), float(r["err"])) for r in rows if r["kind"] == "chain_fit" and r["err_kind"].startswith("fits")
+hp/plot_big_picture.py:105:    D_front = float(mf["D"])
+hp/plot_big_picture.py:110:    gD = sorted({float(r["D"]) for r in grip})
+hp/plot_big_picture.py:113:    pts = [p for p in full_states(a.raw) if float(p["D"]) >= float(fitd["Dmin"]) - 1e-6]
+hp/plot_big_picture.py:121:    fit_miss = max(abs(sq_a5(float(p["D"]), p["c"]["5a"]) - sq_a5(float(p["D"]), fit.values(float(p["D"]), [5])[0][0])) for p in pts)
+hp/plot_big_picture.py:128:        print(f"   D {D:g}: " + " ".join(f"{r['harmonic']}:{float(r['sigma_exact']):.2e}" for r in grip if float(r["D"]) == D))
+hp/plot_big_picture.py:206:        rr = [r for r in grip if float(r["D"]) == D]
+hp/plot_big_picture.py:221:    h13 = [r for r in grip if float(r["D"]) == D3 and int(r["harmonic"]) == 13]
+hp/plot_big_picture.py:242:    Dg = np.linspace(float(fitd["Dmin"]), XHI, 300)
+hp/plot_big_picture.py:244:    vals = [sq_a5(float(p["D"]), p["c"]["5a"]) for p in pts] + [v for _, v in curve]
+hp/plot_big_picture.py:254:        D = float(p["D"])
+hp/plot_conditioning.py:87:    cond = [(float(r["D"]), float(r["pivot_max"]) / float(r["pivot_min"])) for r in piv]
+hp/plot_conditioning.py:88:    pmin = [(float(r["D"]), float(r["pivot_min"])) for r in piv]
+hp/plot_conditioning.py:89:    pmax = [(float(r["D"]), float(r["pivot_max"])) for r in piv]
+hp/plot_conditioning.py:90:    rows = [*csv.DictReader(open(os.path.join(HERE, "data", "delta_all.csv"))), *(r for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_replaced.csv"))) if float(r["D"]) <= 245.65)]   # D 245.64: its chain row a direct solve outranks
+hp/plot_conditioning.py:91:    fits = [(float(r["D"]), float(r["err"])) for r in rows if r["kind"] == "chain_fit" and r["err_kind"].startswith("fits")]
+hp/plot_echo.py:44:    return float(m["D"]), M, delta, p1
+hp/plot_echo_harmonics.py:55:    M, D = int(meta["M"]), float(meta["D"])
+hp/plot_error_methods.py:176:    rows += [r for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_replaced.csv"))) if r["kind"] == "chain_fit" and float(r["D"]) <= xaxis[1]]   # the chain's rows a direct solve or the ladder fit outranks
+hp/plot_error_methods.py:180:    steps = sorted((float(r["D"]), abs(float(r["dDelta"])))
+hp/plot_error_methods.py:188:        if r["err"] and float(r["err"]) > 0 and float(r["D"]) <= xaxis[1] and r["kind"] in shape:
+hp/plot_error_methods.py:189:            b = (r["kind"], int(60 * math.log(float(r["D"]) / 3) / math.log(220 / 3)))
+hp/plot_error_methods.py:192:    ours = sorted((float(r["D"]), float(r["err"]), r["kind"], r["err_kind"]) for r in best.values())
+hp/plot_error_methods.py:193:    diffs = {ref: [(float(p["D"]), abs(float(p["diff"]))) for p in pub if p["published_ref"] == ref and p["diff"]]
+hp/plot_errors.py:52:    low = [dict(D=float(r["D"]), run=r["run"], err=float(r["Delta_err"])) for r in rows
+hp/plot_errors.py:96:    newton = [(float(r["D"]), float(r["dDelta_est"])) for r in rows
+hp/plot_errors.py:153:        ds = [float(r["D"]) for r in up6]
+hp/plot_errors.py:174:    fits = [dict(D=float(f["D"]), v=float(f["Delta_minus_fit"]), fitted=f["fitted"] == "1")
+hp/plot_fit_steps.py:97:    pts = [p for p in full_states(a.raw) if float(p["D"]) >= float(fitd["Dmin"]) - 1e-6]
+hp/plot_fit_steps.py:102:        p = min(pts, key=lambda r: abs(float(r["D"]) - D0))
+hp/plot_fit_steps.py:104:        ex.append((float(p["D"]), coeffs(np.asarray(z[:M], float), M, ks)))
+hp/plot_fit_steps.py:107:    D_front = float(mf["D"])
+hp/plot_fit_steps.py:111:    Dgrid = np.linspace(float(fitd["Dmin"]), XHI, 220)
+hp/plot_fit_steps.py:124:    chain = [(float(r["D_to"]), float(r["Delta"]) + float(r["Delta_lo"] or 0)) for r in rows_of(att) if r["accepted"]]
+hp/plot_fit_steps.py:224:    alldots = pa.capture(svg, lambda: [marker(svg, "circle", xR(float(r["D"])), yR(r["c"]["5a"]), SERIES[2],
+hp/plot_fit_steps.py:225:                                              f"D {float(r['D']):.2f}: a5 {r['c']['5a']:.6e}") for r in pts])
+hp/plot_harmonics.py:67:    M, D_state = int(meta["M"]), float(meta["D"])
+hp/plot_harmonics.py:73:    pts = [p for p in full_states(a.raw) if float(p["D"]) >= fits_dmin()]
+hp/plot_harmonics.py:122:    data_D = [float(p["D"]) for p in pts]
+hp/plot_ladder_fit.py:35:    dinf = Decimal(d["Delta_inf"])
+hp/plot_ladder_fit.py:38:        D = float(k)
+hp/plot_ladder_fit.py:39:        rows.append(dict(D=D, dd=float(Decimal(p["Delta"]) - dinf), sigma=p["sigma"],
+hp/plot_lowD_sqrt.py:33:        by_d.setdefault(float(r["D"]), {})[int(r["M"])] = r
+hp/plot_lowD_sqrt.py:40:        out.append((D, float(r["Delta_hi"]) + float(r["Delta_lo"]), top, r["resolved"] == "1"))
+hp/plot_lowD_values.py:43:            if r["status"] == "clean" and float(r["D"]) <= 4.0]       # the file holds every record below 8.25; the figure ends at 4
+hp/plot_lowD_values.py:46:        by_d.setdefault(float(r["D"]), {})[int(r["M"])] = (float(r["Delta_hi"]) + float(r["Delta_lo"]), r,
+hp/plot_lowD_values.py:47:                                                           float(r["Delta_hi"]), float(r["Delta_lo"]))
+hp/plot_lowD_values.py:50:        if r["gamma"] and int(r["M"]) >= gam.get(float(r["D"]), (0, 0))[0]:
+hp/plot_lowD_values.py:51:            gam[float(r["D"])] = (int(r["M"]), float(r["gamma"]))
+hp/plot_point_spacing.py:41:    return sorted({round(float(r["D"]), 6) for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_dd.csv")))
+hp/plot_point_spacing.py:42:                   if float(r["D"]) <= 4.0001})
+hp/plot_point_spacing.py:50:        if float(r["D"]) > 4.0001 and not r["run"].startswith("T48-"):   # T48's rows: read from its own files below
+hp/plot_point_spacing.py:51:            groups[r["run"]].append(round(float(r["D"]), 6))
+hp/plot_solve_times.py:70:    best = {float(r["D"]): (int(r["M"]), r["source"])
+hp/plot_solve_times.py:110:            low[float(r["D"])].update(total=float(r["seconds"]), n=int(r["solves"]))
+hp/plot_solve_times.py:112:            low[float(r["D"])].update(final=float(r["seconds"]), M=int(r["M"]))
+hp/plot_solve_times.py:113:    large = [(r["machine"], r["run"], float(r["D"]), float(r["seconds"]), r["its"]) for r in rows
+hp/plot_solver_limits.py:49:            out[k].append(float(r["D"]))
+hp/plot_solver_limits.py:51:                err[k].append((float(r["D"]), float(r["err"])))
+hp/plot_solver_limits.py:61:            D = float(r["D"])
+hp/plot_wave_family.py:90:    out = [(float(p["D"]), "full", p["path"]) for p in full_states(raw) if float(p["D"]) >= 38.0]
+hp/plot_wave_family.py:96:                D = float(f[len("anm_pin3_D"):-4])
+hp/plot_wave_family.py:110:        delta, D = float(z[0][-1]) + float(z[1][-1]), float(m["D"])
+hp/pole_c_orders.py:39:            D = float(w[0])
+hp/prof_release.py:33:        Dt = mp.mpf(meta["D_str"])
+hp/prof_release.py:41:        r = dict(state=os.path.basename(path), D=float(meta["D"]), ks=ks, kind=kind, relaxed=mode, seconds=round(sec, 2),
+hp/proj_shift.py:59:    D = mp.mpf(meta["D_str"])
+hp/proj_shift.py:70:    rec = dict(state=path, system=info, D_str=meta["D_str"], switch=float(opt["switch"]), reseed_o=int(opt["reseed_o"]),
+hp/proto/check_series.py:11:D = float(re.findall(r"D([0-9.]+)\.npy", f)[0]); n = D - 2
+hp/proto/check_step.py:11:D = float(re.findall(r"D([0-9.]+)\.npy", f)[0]); n = D - 2
+hp/published_vs_series.py:32:        if r["published_ref"] == "EEG2026" and float(r["D"]) >= Dmin and r["ours_Delta"]]
+hp/published_vs_series.py:37:    D = mp.mpf(r["D"])
+hp/published_vs_series.py:38:    if i % every and float(r["D"]) not in (80.0, 100.0, 150.0, 200.0):
+hp/python/hpkernel/driver.py:131:    D = float(re.findall(r"D([0-9.]+)\.npy", path)[0])
+hp/qd_remainder.py:29:    qd[float(r["D"])] = dd_parts.total(r)      # the parts are repr() of f64: read the doubles
+hp/qd_window.py:49:    D, M = float(m["D"]) + dshift, int(m["M"])
+hp/qjet_check.py:89:    D, M, nodes = (mp.mpf(m["D_str"]) if "D_str" in m else mp.mpf(float(m["D"]))), int(m["M"]), list(m["nodes"])
+hp/recip_check.py:44:        D = mp.mpf(meta["D_str"])
+hp/reduced_cubic.py:209:        D = mp.mpf(mb["D_str"]) + mp.mpf(md["a"])
+hp/reduced_cubic.py:210:        if abs(D - mp.mpf(md["D"])) > mp.mpf("1e-9"):
+hp/reduced_cubic.py:263:        self.meta = dict(dz0=dzf, base=base, D=float(D), D_str=mp.nstr(D, 30), a_step=md.get("a"), L=L,
+hp/relaxed_build_check.py:21:    D = mp.mpf(m["D_str"])
+hp/release_held.py:11:The state is converged as scan_qd.py converges a start: make_solver at the state's D (its D_str when present), M,
+hp/release_held.py:68:    D = m.get("D_str", repr(float(m["D"])))
+hp/release_held.py:78:    print(f"{os.path.basename(path)}: D {float(m['D']):.6f}, M {M}, kfreeze {kf}, perturb {eps:g}; full-system |F| at the "
+hp/release_held.py:92:    rec = dict(state=path, D=float(m["D"]), D_str=str(D), M=M, kfreeze=kf, perturb=eps, held_ks=ks, F_start=f0,
+hp/release_held.py:103:        save_q(os.path.join(os.path.dirname(os.path.abspath(out)), f"released_kf{kf}_D{float(m['D']):.4f}"
+hp/release_pairs.py:44:    fit = {round(float(r["D"]), 6): r for r in csv.DictReader(open(os.path.join(HERE, "data", "release_steps.csv")))}
+hp/release_planted.py:111:        print("result " + json.dumps(dict(state=st, D=float(D), harm=opt["harm"], part=opt["part"], delta=dl_true, bias=float(b),
+hp/release_steps.py:36:    return dict(state=m1[1], D=float(m1[2]), residual=float(m1[3]), Delta=m1[4], dDelta=float(m2[1]),
+hp/renode_o.py:93:    D = m.get("D_str", repr(float(m["D"])))
+hp/renode_o.py:102:    print(f"{a.state}: D {float(m['D']):.10g}, nodes {old}, its pinned max|F| {fmax(F0):.2e}", flush=True)
+hp/reseed.py:867:    D = mp.mpf(meta["D_str"])
+hp/reseed.py:946:    rec = dict(test="unit", state=path, D=float(D), D_str=meta["D_str"], G=G, phi=phi, mutate=opt["mutate"], rows=opt["rows"], floor_rule=opt["floor_rule"],
+hp/reseed.py:965:    D = mp.mpf(meta["D_str"])
+hp/reseed.py:1001:    D = mp.mpf(meta["D_str"])
+hp/reseed.py:1030:    D = mp.mpf(meta["D_str"])
+hp/reseed.py:1065:    D = mp.mpf(meta["D_str"])
+hp/reseed_check.py:76:    D = mp.mpf(meta["D_str"])
+hp/reseed_check.py:90:        cz = np.load(os.path.join(os.path.dirname(out), "..", "jump", f"series_D{float(mb['D']):.4f}_N24.npz"))
+hp/reseed_check.py:94:        if abs(mp.mpf(mb["D_str"]) + mp.mpf(opt["pred_h"]) - D) > mp.mpf(10) ** -40:
+hp/reseed_check.py:106:            rec = dict(test="basin", state=path, D=float(D), D_str=meta["D_str"], family=opt["family"], arm=opt["arm"], mutate=opt["mutate"],
+hp/reseed_check.py:158:    D = mp.mpf(meta["D_str"])
+hp/reseed_check.py:188:                rec = dict(test="firststep", state=path, D=float(D), delta=delta, group=g, arm=arm, e=float(np.max(np.abs(e))),
+hp/reseed_check.py:247:    D0 = mp.mpf(meta["D_str"])
+hp/reseed_check.py:271:            f.write(json.dumps(dict(test="rungs", base=path, h=h, D=float(Dn), D_str=str(Dn), G=G, rule=rule, ok=diag["ok"],
+hp/reseed_check.py:293:    D0 = mp.mpf(meta["D_str"])
+hp/reseed_check.py:327:        rec = dict(test="floorflip", base=path, h=opt["h"], D=float(Dn), G=G, trial=t, move=opt["move"], size=opt["size"])
+hp/reseed_check.py:355:        ns.append(float(mm["D"]) - 2.0)
+hp/reseed_check.py:379:    D0 = mp.mpf(meta["D_str"])
+hp/reseed_check.py:446:            if abs(mp.mpf(cm["D_str"]) - Dn) < mp.mpf(10) ** -40:
+hp/reseed_check.py:452:            rec = dict(test="jump", base=path, D0=float(D0), D0_str=str(D0), h=h, D=float(Dn), D_str=str(Dn), arm=arm, k_opt=k_opt,
+hp/reseed_hist.py:30:    rs = Reseeder(meta, mp.mpf(meta["D_str"]), threads=opt["threads"], qd=True)
+hp/reseed_hist.py:40:    print(f"reseed_hist {args[0]}: D {meta['D_str']}, threads {opt['threads']}, re-seed "
+hp/reseed_start_check.py:7:RECORDS.jsonl is the chain's anm_run.jsonl, whose attempts carry the re-seed's outcome (reseed.ok) and D_str;
+hp/reseed_start_check.py:50:    outcome = {}                         # D_str -> list of re-seed outcomes of the attempts at that D
+hp/reseed_start_check.py:58:                outcome.setdefault(str(at["D_str"]), []).append(bool(rsd["ok"]))
+hp/reseed_start_check.py:63:        outs = outcome.get(str(m["D_str"]))
+hp/reseed_start_check.py:75:        D = mp.mpf(m["D_str"])
+hp/reseed_start_check.py:82:        rec = dict(pred=os.path.basename(p), D=float(m["D"]), chain_ok=was_ok, pred_ok=res["pred"][0],
+hp/resolution_check.py:85:    D, M0 = mp.mpf(m["D_str"]) if "D_str" in m else mp.mpf(float(m["D"])), int(m["M"])
+hp/series_forms_check.py:59:    D, M, N, kf = mp.mpf(m["D_str"]), int(m["M"]), opt["N"], opt["kfreeze"]
+hp/series_forms_check.py:70:            ns.append(float(mm["D"]) - 2.0); vals.append(band_coeffs(dd["zh"][:M], dd["zl"][:M], M, ks_held))
+hp/series_forms_check.py:105:    rec = dict(state=opt["state"], D=float(D), D_str=m["D_str"], N=N, trend=opt["trend"])
+hp/series_singularity.py:31:    return float(d["D0"]), np.asarray(d["delta_hi"], dtype=float) + np.asarray(d["delta_lo"], dtype=float)
+hp/series_split_check.py:71:    print(f"series_split_check {state}: D {meta.get('D_str', meta.get('D'))!s:.18}, ks {meta.get('ks')}, {info['plan']} "
+hp/sing_core.py:45:    D, k = float(p["D"]), p["kind"]
+hp/sing_core.py:66:    sel = sorted((p for p in pts if p["kind"] == kind), key=lambda p: 1 / (float(p["D"]) - 2))
+hp/sing_core.py:69:    es = [1 / (float(p["D"]) - 2) for p in sel]
+hp/sing_core.py:82:    pts = [p for p in json.load(open(path))["points"] if p["kind"] in kinds and Dmin <= float(p["D"]) <= Dmax and
+hp/sing_core.py:93:        D = mp.mpf(p["D"])
+hp/sing_data.py:43:pts.sort(key=lambda p: float(p["D"]))
+hp/sing_noise.py:40:    e = [1 / (mp.mpf(p["D"]) - 2) for p in pts]
+hp/sing_noise.py:71:        e = [1 / (mp.mpf(p["D"]) - 2) for p in sel]
+hp/sing_noise.py:92:    pts.sort(key=lambda p: float(p["D"]))
+hp/sing_noise.py:97:            p["Delta"] = mp.nstr(S.t1(1 / (mp.mpf(p["D"]) - 2)) + mp.mpf(rng.gauss(0, size)), 40)
+hp/sing_types.py:208:            sel = [p for p in allp if p["kind"] == kind and lo <= float(p["D"]) < hi]
+hp/sing_types.py:217:            out.append(dict(kind=kind, band=[lo, hi], n=len(sel), D=float(w[2]["D"]), dev=w[0], range=w[1],
+hp/stall_summary.py:32:    sens = {round(float(r["D"]), 2): float(r["max_dDelta_dF"])
+hp/step_rule_check.py:232:            states[meta["D_str"]] = (parts, meta)
+hp/step_rule_check.py:235:            preds[meta["D_str"]] = (parts, meta)
+hp/step_rule_check.py:261:            row = dict(D0=r["D0"], a=a, D=float(at["D_str"]), accepted=bool(at["accepted"]), reseed_ok=bool(rs.get("ok")),
+hp/step_rule_check.py:264:            if at["D_str"] in states:
+hp/step_rule_check.py:270:                tru = mp_rows(states[at["D_str"]][0], ah)
+hp/step_rule_check.py:272:            pq = preds.get(at["D_str"])
+hp/step_rule_check.py:388:    D = mp.mpf(jmeta["D_str"])
+hp/step_rule_check.py:389:    if abs(float(D) - float(smeta["D"])) > 1e-9:
+hp/step_rule_check.py:390:        raise SystemExit(f"the series' D {jmeta['D_str']} is not the state's {smeta['D_str']}")
+hp/step_rule_check.py:398:    print(f"pilot: series {opt['jet']} at D {jmeta['D_str']}, N {N} of {jmeta['N']}, e_N+1 {rule.e_next:.2e} "
+hp/step_spread.py:164:        D = float(mp.mpf(rec["D_str"]))
+hp/step_spread.py:216:            key = (rec["D_str"], tuple(rec.get("blocks", ["m_h", "a_h"])), r["seed"])
+hp/step_spread.py:227:    for (D_str, bls, seed), pts in sorted(groups.items()):
+hp/step_spread.py:231:        print(f"  D {mp.nstr(mp.mpf(D_str), 10)}, {', '.join(bls)}, seed {seed}: the unperturbed step "
+hp/step_spread.py:238:        out.append(dict(D_str=D_str, blocks=list(bls), seed=seed, devs=devs, p=ps, reading=reading, same_start=same))
+hp/step_spread.py:291:    print(f"step_spread {path}: D {mp.nstr(mp.mpf(meta['D_str']), 15)}, M {M}, K {K}, L {L}; rel "
+hp/step_spread.py:376:    rec = dict(state=path, system=info, D_str=meta["D_str"], rel=rel if len(rels) == 1 else rels, seeds=seeds,
+hp/step_test.py:246:            if not r["run"].startswith("lowD") and float(r["D"]) >= 37:     # above the first kfreeze-13 points
+hp/step_test.py:247:                pts.append((float(r["D"]), float(r["Delta_hi"]) + float(r["Delta_lo"])))
+hp/tangents_check.py:32:    D = mp.mpf(m["D_str"])
+hp/taylor_mp_check.py:76:        D = mp.mpf(meta["D_str"])
+hp/taylor_mp_check.py:92:        D = mp.mpf(meta["D_str"])
+hp/taylor_predict.py:89:                rec = dict(folder=folder, degree=degree, D_last=float(D_last), h=h, D=float(Dt), predictor=name)
+hp/track_c.py:68:        D = float(r["D"])
+hp/track_c.py:335:    return [r["D"] for r in sorted(rows, key=lambda r: float(r["D"])) if r["kind"] == "chain_fit" and float(r["D"]) > DMAX + 1e-9]
+hp/track_c.py:365:    for r in out[:1] + [o for o in out if o["use"] == "row" and float(o["D"]) in (300.0, 400.0)]:
+hp/track_c.py:388:    got = ([r["D"] for r in table if r["kind"] == "chain_fit" and float(r["D"]) > DMAX + 1e-9] if args.get("mutate") == "old"
+hp/track_c_direct.py:73:            print(f"direct: {src} (D {r['D_str']}, {r['system']}) left out: {ek}")
+hp/track_c_direct.py:75:        D = round(float(r["D_str"]), 6)
+hp/trackb2/b2_newton.py:96:    D = int(float(st["D_str"]))
+hp/trackb2/fs_bits.py:38:        D = mp.mpf(meta["D_str"])
+hp/trackb2/fs_bits.py:44:    out = dict(state=os.path.basename(o["state"]), M=M, D=meta["D_str"], kfreeze=meta.get("kfreeze"), entry=e,
+hp/trackb2/g0_diag.py:43:            n = arb(mt["D_str"]) - 2
+hp/trackb2/g0_diag.py:47:        out = dict(state=path.rsplit("/", 1)[-1], D=mt["D_str"], M=M, K=K, P=P, u=[], c=[])
+hp/trackb2/g0_sing.py:119:        n = arb(mt["D_str"]) - 2
+hp/trackb2/g0_sing.py:174:        D = float(mt["D"])
+hp/trackb2/gate1_eps.py:38:        D, err = mp.mpf(r["D"]), mp.mpf(r["err"])
+hp/trackb2/ho_sing.py:130:    D = int(float(st["D_str"]))
+hp/trackb2/hp8_delta.py:150:        D = mp.mpf(meta["D_str"])
+hp/trackb2/hp8_delta.py:158:        "steps), Delta_ladder %s" % (meta["D_str"], os.path.basename(o["state"]), M0, nodes, kw["kc"], kw["ks"], kw["kt"],
+hp/trackb2/hp8_delta.py:160:    out = dict(D=float(D), D_str=meta["D_str"], state=os.path.basename(o["state"]), M0=M0, M=M1, nodes=nodes, mob=mob,
+hp/trackb2/hp8_delta.py:229:        b2[int(round(float(A["D"])))] = A
+hp/trackb2/hp8_diag.py:39:        D = mp.mpf(meta["D_str"])
+hp/trackb2/loop_mono.py:159:    D = int(float(st["D_str"]))
+hp/trackb2/m_decay.py:59:        meta["D_str"], os.path.basename(o["state"]), M0))
+hp/trackb2/path_diag.py:136:    D = int(float(st["D_str"]))
+hp/trackb2/plot_hp8.py:48:    return float(Decimal(a) / Decimal(b) - 1)
+hp/trackb2/radius_prec.py:27:    D = int(float(st["D_str"]))
+hp/trackb2/stored_start.py:58:    Ms, D = int(meta["M"]), mp.mpf(meta["D_str"])
+hp/trackb2/stored_start.py:70:        meta["D_str"], Ms, mp.nstr(Dl, 40), rec["Delta"], float(dD), rec.get("err_sum") or float("nan")))
+hp/trackb2/stored_start.py:93:    out = dict(D_str=meta["D_str"], M_state=Ms, M=M, Delta_ladder=rec["Delta"], err_sum=rec.get("err_sum"),
+hp/trackb2/tp_check.py:47:    D = int(float(st["D_str"]))
+hp/truth_restep.py:110:    print(f"truth_restep store {path}: D {meta['D_str'][:16]}, {n} steps, then the step at z_{n}; max|z_h| {zh!r}; "
+hp/truth_restep.py:147:    print(f"truth_restep check {path}: D {meta['D_str'][:16]}; max|z_h| {zh!r}; read in {info['read']} of "
+hp/wall_model.py:79:        walls["0.7 plain"] = max(float(r["D"]) for r in csv.DictReader(fh) if r["run"] == "T48-up70")
+hp/weak_corrector.py:63:    D = mp.mpf(md["D_str"]) if md.get("D_str") else mp.mpf(mb["D_str"]) + mp.mpf(md["a"])
+hp/weak_corrector.py:67:    rec = dict(dz0=dzf, base=base, D=float(D), a=md.get("a"), mode=mode, k=k, tol=tol, split_at=split_at)
+hp/weak_curv.py:77:    D = m.get("D_str", repr(float(m["D"])))
+hp/weak_curv.py:86:    print(f"{st}: D {float(m['D']):.10g}, L {L}, octo-double LU {time.time() - t0:.0f} s, pivots {out[3]:.1e}..{out[4]:.1e}",
+hp/weak_curv.py:110:    rec = dict(state=st, D=float(m["D"]), k=k, h=h, sigma=[float(x) for x in hist[-1]], sigma_B=[float(x) for x in svB])
+hp/xsolve_bits.py:49:        D = m.get("D_str", repr(float(m["D"])))
+make_all_values.py:114:                   err_kind=r["err_kind"], method="hybrid det sign scan" if num(r["D"]) and float(r["D"]) >= 18.9 else "brentq on det M",
+matter/sigma_ms/chain_table.py:81:        D = float(r["D"])
+matter/sigma_ms/chain_table.py:134:    allref = [r for r in allref if str(r["eta"]) == a.eta and float(r["D"]) == a.D0 and r["converged"]
+matter/sigma_ms/mode_lam.py:81:        D = float(meta.get("D", 4.0))
+matter/sigma_ms/mode_table.py:118:        key = (str(r["eta"]), float(r["D"]), int(r["M"]), int(r["K"]))
+matter/sigma_ms/renode.py:31:                       D=float(meta.get("D", 4.0)))
+matter/sigma_ms/review_922/rv_states.py:55:                   float(meta.get("D", 4.0)))
+matter/sigma_ms/review_922/rv_states.py:59:                                              ks=meta["ks"], threads=a.threads, D=float(meta.get("D", 4.0)))
+matter/sigma_ms/review_922/rv_states.py:66:            row = dict(folder=folder, file=os.path.basename(path), eta=str(meta["eta"]), D=float(meta.get("D", 4.0)),
+matter/sigma_ms/run_eta.py:151:                D1, D2 = float(m1.get("D", 4.0)), float(m2.get("D", 4.0))
+matter/sigma_ms/smdriver.py:571:                    threads=threads, D=float(meta.get("D", 4.0)))
+matter/sigma_ms/smdriver.py:584:        n = mp.mpf(float(meta.get("D", 4.0))) - 2
+matter/sigma_ms/to_sigdss.py:140:        S = make(float(opt["D"]), float(opt["eps"]), zs, kc=kc)
+reproduce_readme.py:43:        return Decimal(mant) * Decimal(10) ** int(m.group(2).translate(SUP))
+reproduce_readme.py:418:    return [Decimal(x) * Decimal(y) for x, y in zip(a.groups(), b.groups())] if a and b else []
+reproduce_readme.py:463:         extra=lambda t: [Decimal(a) / Decimal(b) for a, b in re.findall(r"x 1\.00: (-?[\d.]+) \(pred (-?[\d.]+)\)", t)])])
+solver/basics/eeg_gap.py:48:    pts = [(mp.mpf(r["D"]), mp.mpf(float(r["Delta_q0"])) + mp.mpf(float(r["Delta_q1"] or 0)) + shift)
+solver/basics/eeg_gap.py:49:           for r in rows if r["kind"] == "dd" and 10 <= float(r["D"]) <= 61.1]
+solver/basics/eeg_gap.py:65:        if r["published_ref"] != "EEG2026" or float(r["D"]) < 62:
+solver/basics/eeg_gap.py:67:        D = mp.mpf(r["D"])
+solver/basics/eeg_gap.py:68:        ch = mp.mpf(float(r["Delta_q0"])) + mp.mpf(float(r["Delta_q1"] or 0))
+solver/beyond_lc/sens_fit.py:26:    D = np.array([float(r['D']) for r in rows])
+solver/det_test.py:9:D = float(sys.argv[1]); z0 = np.load(sys.argv[2]); xk = float(sys.argv[3])
+solver/dss_colloc.py:293:            coef = [Decimal(float(ch[k, q, t])) + Decimal(float(cl[k, q, t])) for k in range(nk)]   # c_k sigma^k
+solver/factored/fseries_sdd.py:250:    D = float(opts["D"])
+solver/factored/fseries_sdd.py:255:        y[3 * M] = float(opts["Delta"])
+solver/factored/fsolve.py:137:    D = float(opts["D"])
+solver/factored/fsolve.py:149:        y[4 * M] = float(opts["Delta"])
+solver/factored/galsolve.py:20:D = float(opts["D"])
+solver/factored/galsolve.py:74:    y[-1] = float(opts["Delta"])
+solver/factored/solve_dd.py:26:D = float(opts["D"])
+solver/factored/solve_dd.py:35:    y[3 * M] = float(opts["Delta"])
+solver/factored_horizon_sympy.py:421:                rows[float(r["D"])] = (float(r["Re_s"]), int(r["k_peak"]))
+solver/factored_horizon_sympy.py:429:            out.append((float(r["D"]), float(r["Delta_q0"])))
+solver/factored_horizon_sympy.py:550:                D = float(r["D"])
+solver/factored_s/band0_s.py:98:    n = float(mt["D"]) - 2
+solver/factored_s/band1_dir.py:104:    N = int((float(mt["D"]) - 2) // 2)
+solver/factored_s/connection/b0_direct_cmp.py:28:    N = int(round(float(z["D"]) / 2)) - 1
+solver/factored_s/connection/b0_direct_cmp.py:34:        assert float(d["D"]) == float(z["D"]) and int(d["K"]) >= N, (path, float(d["D"]), int(d["K"]))
+solver/factored_s/connection/b0_real.py:93:    D = float(z["D"])
+solver/factored_s/derive_s.py:401:        Dv, M, nv = float(mt["D"]), int(mt["M"]), float(mt["D"]) - 2
+solver/factored_s/interior_s.py:425:    M, D = int(mt["M"]), float(mt["D"])
+solver/factored_s/profile_s.py:305:    D, M, a = float(mt["D"]), int(mt["M"]), float(mt.get("hmob", 0.0) if hmob is None else hmob)
+solver/factored_s/profile_s.py:371:    n = float(mt0["D"]) - 2
+solver/floor_anat2.py:9:D = float(sys.argv[1]); z = np.load(sys.argv[2]); xm = float(sys.argv[3])
+solver/floor_anatomy.py:4:D = float(sys.argv[1]); z = np.load(sys.argv[2])
+solver/floor_test.py:12:D = float(sys.argv[1]); z0 = np.load(sys.argv[2]); variants = sys.argv[3].split(",")
+solver/gamma_root.py:14:    Ds, f = item.split(":"); D = float(Ds); t0 = time.time()
+solver/harmony/brownian/fit_dinf.py:13:data = sorted((mp.mpf(r['D']), mp.mpf(r['alpha_max'])) for r in recs)
+solver/harmony/brownian/fit_log.py:5:data = sorted((mp.mpf(r['D']), mp.mpf(r['alpha_max'])) for r in map(json.loads, open('sweep_D.jsonl')))
+solver/harmony/dss_explosions/compare.py:8:pts = sorted((float(r['D']), float(r['Delta_q0'])) for r in rows)
+solver/inner_large_d/hp_mob_check.py:149:        if abs(float(meta["D"]) - D) > 1e-9 or int(meta["M"]) != M:
+solver/inner_large_d/mobius_s.py:72:        self.D = float(D)
+solver/inner_large_d/mobius_sdd.py:30:        self.D = float(D)
+solver/inner_large_d/pairing_test.py:18:D, M = float(opts["D"]), int(opts["M"])
+solver/inner_large_d/release_dd.py:38:D = float(opts["D"])
+solver/inner_large_d/seed_closed.py:21:D, M = float(opts["D"]), int(opts["M"])
+solver/inner_pert/nnlo_vs_solution.py:94:    D, M, nodes = float(meta["D"]), int(meta["M"]), list(meta["nodes"])
+solver/inner_pert/nnlo_vs_solution.py:171:    r = dict(D=float(z["D"]), Delta=float(z["Delta"]), M=int(z["M"]), xs=z["xs"], path=path,
+solver/junk_delta.py:8:D = float(sys.argv[1]); seed = np.load(sys.argv[2]); xk = float(sys.argv[3])
+solver/lit_gaps/eeg_gap_shape.py:24:            x = float(row['D'])
+solver/lit_gaps_dss/pole_mc.py:82:        n = mp.mpf(m.get("D_str", repr(D))) - 2
+solver/lowD_f64.py:127:        D = float(re.findall(r"D([0-9.]+)\.npy", a.seed)[0])
+solver/lowD_horizon.py:30:    D = float(opts.get("D", re.findall(r"D([0-9.]+)\.npy", f)[0]))
+solver/lowD_spectrum.py:33:    D = float(re.findall(r"D([0-9.]+)\.npy", path)[0])
+solver/lowD_svd.py:54:        D = float(re.findall(r"D([0-9.]+)\.npy", f)[0])
+solver/lowd_sonic/ecker_gap.py:54:                D = float(p[0])
+solver/lowd_sonic/hybrid.py:273:    D0, M, nodes = float(meta["D"]), int(meta["M"]), list(meta["nodes"])
+solver/lowd_sonic/hybrid.py:282:        hist.append((float(hm["D"]), hh + hl))
+solver/lowd_sonic/segment.py:45:    M, nodes, D = meta["M"], list(meta["nodes"]), float(meta["D"])
+solver/match_test.py:10:D = float(sys.argv[1]); z = np.load(sys.argv[2]); x7 = sys.argv[3] == "0.7"; matches = [float(x) for x in sys.argv[4].split(",")]
+solver/matter/compare_published_matter.py:43:        if abs(float(r["D"]) - D) < 1e-9 and ("kappa" not in r or abs(float(r["kappa"]) - kappa) < 1e-9) and key in r:
+solver/matter/compare_published_matter.py:53:        v = ours(raw, r["ours_source"], r["ours_key"], float(r["D"]), float(r["kappa"]))
+solver/matter/complex_css.py:228:        D = float(pos[1])
+solver/matter/complex_css.py:340:        D = float(pos[1])
+solver/matter/complex_css.py:361:        D = float(pos[1])
+solver/matter/complex_css.py:401:        D = float(pos[1])
+solver/matter/complex_imag.py:97:        self.D = float(self.meta["D"])
+solver/matter/css_kappa_crit.py:182:        D = float(pos[1])
+solver/matter/css_kappa_crit.py:242:        D = float(pos[2])
+solver/matter/ell1_roots.py:82:                key = (machine_of(f, raw), r["state"], float(r["D"]), int(r["kc"]))
+solver/matter/ell1_roots.py:103:            k = (tag, round(float(r["D"]), 6))
+solver/matter/ell1_roots.py:112:    return [dict(D=float(r["D"]), kc=int(r["kc"]), value=float(r["value"]), build=r.get("build", ""),
+solver/matter/ell_collapse_dd.py:70:EXP_C3 = float(_C - Decimal(EXP_C1) - Decimal(EXP_C2))
+solver/matter/ell_collapse_dd.py:222:        Ld, dxd = Decimal(repr(Lg)), Decimal(repr(dx))
+solver/matter/ell_collapse_dd.py:238:    Ad, r0d, dd_ = Decimal(repr(float(A))), Decimal(repr(float(r0))), Decimal(repr(float(delta)))
+solver/matter/ell_collapse_dd.py:260:    cX, cPp, cPm = [Decimal(0)] * N, [Decimal(0)] * N, [Decimal(0)] * N
+solver/matter/ell_collapse_dd.py:584:    tests = (("add", out, 0, lambda i: (Decimal(a[i, 0]) + Decimal(a[i, 1])) + (Decimal(b[i, 0]) + Decimal(b[i, 1]))),
+solver/matter/ell_collapse_dd.py:585:             ("mul", out, 2, lambda i: (Decimal(a[i, 0]) + Decimal(a[i, 1])) * (Decimal(b[i, 0]) + Decimal(b[i, 1]))),
+solver/matter/ell_collapse_dd.py:586:             ("div", out, 4, lambda i: (Decimal(a[i, 0]) + Decimal(a[i, 1])) / (Decimal(b[i, 0]) + Decimal(b[i, 1]))),
+solver/matter/ell_collapse_dd.py:587:             ("rsqrt", o1, 0, lambda i: 1 / (Decimal(x[i, 0]) + Decimal(x[i, 1])).sqrt()),
+solver/matter/ell_collapse_dd.py:588:             ("exp", o1, 2, lambda i: (Decimal(e[i, 0]) + Decimal(e[i, 1])).exp()))
+solver/matter/ell_collapse_dd.py:593:            got = Decimal(arr_[i, k]) + Decimal(arr_[i, k + 1])
+solver/matter/ell_vac_dd.py:139:    Ld, dxd, Ne = Decimal(repr(Lg)), Decimal(repr(dx)), Decimal(repr(D)) - 2
+solver/matter/ell_vac_dd.py:166:    Ad, wd = Decimal(repr(A)), Decimal(repr(width))
+solver/matter/ell_vac_dd.py:171:    consts = np.array([*dd(k1), *dd(k2), *dd(w0), *dd(w1), *dd(w2), *dd(Decimal(dt) / 2), *dd(Decimal(dt) / 6)])
+solver/matter/ell_vac_dd.py:353:            x = Decimal(a[i, 0]) + Decimal(a[i, 1])
+solver/matter/ell_vac_dd.py:354:            y = Decimal(b[i, 0]) + Decimal(b[i, 1])
+solver/matter/ell_vac_dd.py:356:            got = Decimal(out[i, k]) + Decimal(out[i, k + 1])
+solver/matter/plot_sigma_delta.py:49:                pts.setdefault(r["kc"], {})[eta] = float(r["Delta"])
+solver/matter/sigdss_band.py:127:    D, eps, kc = float(opt["D"]), float(opt["eps"]), int(opt["kc"])
+solver/ne_dd_test.py:6:D = float(sys.argv[1]); xk = float(sys.argv[2]); files = sys.argv[3:]
+solver/ne_disc.py:17:D =float(sys.argv[1]); z = np.load(sys.argv[2]); variants = sys.argv[3].split(",")
+solver/ne_pin.py:9:D = float(sys.argv[1]); z = np.load(sys.argv[2]); disps = [float(x) for x in sys.argv[3].split(",")]
+solver/ne_prof.py:9:D = float(sys.argv[1]); z = np.load(sys.argv[2]); disps = [float(x) for x in sys.argv[3].split(",")]
+solver/ne_test.py:6:D = float(sys.argv[1]); z = np.load(sys.argv[2])
+solver/prof_match.py:10:D = float(sys.argv[1]); z = np.load(sys.argv[2]); xm = float(sys.argv[3]); w = float(sys.argv[4])
+solver/prof_test.py:8:D = float(sys.argv[1]); z = np.load(sys.argv[2]); x7 = sys.argv[3] == "0.7"; w = float(sys.argv[4])
+solver/proof/b8m_lc_liprep.py:36:          "MF.A_STAR_S = str(Decimal(MF.A_STAR_S) + Decimal(dA))\nsys.argv[0] = 'b8m_lc.py'\n"
+solver/proof/certify_M.py:487:        nudge = abs(d) * Decimal("1e-55") + Decimal("1e-300")
+solver/proof/entire_cert_omega.py:149:    q = Decimal(1).scaleb(Decimal(repr(abs(hi) if hi else 1.0)).adjusted() - n + 1)
+solver/proof/entire_cert_omega.py:150:    return (str(Decimal(repr(lo)).quantize(q, rounding=ROUND_FLOOR)),
+solver/proof/entire_cert_omega.py:151:            str(Decimal(repr(hi)).quantize(q, rounding=ROUND_CEILING)))
+solver/proof/entire_cert_omega_check.py:170:        da = Decimal(a.numerator) / Decimal(a.denominator)
+solver/proof/entire_cert_omega_check.py:171:        db = Decimal(b.numerator) / Decimal(b.denominator)
+solver/proof/lemma6_jump_M.py:88:    same = lambda a, b: len(a) == len(b) and all(Decimal(str(u)) == Decimal(str(v)) for u, v in zip(a, b))  # noqa: E731
+solver/proof/lemma6b1_cover_M.py:110:    if not Decimal(h) <= Decimal("1e-6"):
+solver/proof/review_189/orig_mut.py:129:        dl, dh = Decimal(sl), Decimal(sh)
+solver/proof/review_189/orig_mut.py:130:        ulp_l = Decimal(1).scaleb(dl.adjusted() - 69) if dl != 0 else Decimal("1e-400")
+solver/proof/review_189/orig_mut.py:131:        ulp_h = Decimal(1).scaleb(dh.adjusted() - 69) if dh != 0 else Decimal("1e-400")
+solver/proof/review_894/rv_floor.py:35:          "MF.A_STAR_S = str(Decimal(MF.A_STAR_S) + Decimal(dA))\nsrc = open('b8m_lc.py').read()\n"
+solver/proof/start_cover_M2.py:231:    return {"ray": ce["arg"] == run["arg"], "r0": Decimal(ce["r0"]) == Decimal(run["r0"]),
+solver/proof/start_cover_M2.py:233:            "Cauchy radius": Decimal(ce["c"]) == Decimal(run["c"])}
+solver/quadform/algfit.py:71:        D = float(r["D"])
+solver/rt/gg_to_rt.py:170:        self.D, self.Delta, self.M = float(d["D"]), float(d["Delta"]), int(d["M"])
+solver/rt/mu_check.py:31:    M, n = meta["M"], mp.mpf(meta["D"]) - 2
+solver/rt/rt_centre.py:314:    D, Nt, N = float(d["D"]), int(d["Nt"]), int(d["N"])
+solver/rt/rt_centre.py:443:    src = RT(float(d["D"]), int(d["Nt"]), int(d["N"]))
+solver/rt/rt_chords.py:254:    D, Nt, N = float(d0["D"]), int(d0["Nt"]), int(d0["N"])
+solver/rt/rt_cond.py:109:        rt = RT(float(d["D"]), int(d["Nt"]), int(d["N"]))
+solver/rt/rt_cond.py:112:            new = RT(float(d["D"]), *(int(v) for v in grid[0].split("x")))
+solver/rt/rt_cond.py:122:        rec = dict(state=f, D=float(d["D"]), grid=[rt.Nt, rt.N], L=rt.L, F=float(F), sigma_max=float(smax),
+solver/rt/rt_cond_mp.py:149:        D = float(d["D"])
+solver/rt/rt_cond_w1.py:725:    D = float(d["D"])
+solver/rt/rt_constraint.py:47:        D, Nt, N = float(d["D"]), int(d["Nt"]), int(d["N"])
+solver/rt/rt_horizon.py:160:    D = float(d["D"])
+solver/rt/rt_horizon.py:196:        D, Nt, N = float(d["D"]), int(d["Nt"]), int(d["N"])
+solver/rt/rt_horizon.py:294:    src = RT(float(d["D"]), int(d["Nt"]), int(d["N"]))
+solver/rt/rt_mp_cost.py:78:    src = RT(float(d["D"]), int(d["Nt"]), int(d["N"]))
+solver/rt/rt_mp_cost.py:80:    rt = RT(float(d["D"]), Nt, N)
+solver/rt/rt_pair_fine.py:71:    D, Nt, N = float(da["D"]), int(da["Nt"]), int(da["N"])
+solver/rt/rt_pair_fine.py:72:    assert (float(db["D"]), int(db["Nt"]), int(db["N"])) == (D, Nt, N), "the states differ in D or grid"
+solver/rt/rt_resample_res.py:37:    D, Nt, N = float(d["D"]), int(d["Nt"]), int(d["N"])
+solver/rt/rt_roots.py:40:    return mps.from_dd(d["zh"], d["zl"] if "zl" in d else np.zeros_like(d["zh"])), float(d["D"]), int(d["Nt"]), int(d["N"])
+solver/rt/rt_run.py:72:            if abs(float(r["D"]) - D) < 1e-9:
+solver/rt/rt_run.py:73:                return float(r["Delta_q0"]), float(r["Delta_q1"] or 0.0)
+solver/rt/rt_run.py:110:    return zh, zl, float(d["D"]), int(d["Nt"]), int(d["N"])
+solver/rt/rt_scan.py:51:    D = float(d["D"])
+solver/rt/rt_sigma.py:139:    D, Nt, N = float(d["D"]), int(d["Nt"]), int(d["N"])
+solver/rt/rt_trunc_fit.py:111:                    D.append(float(r["D"]))
+solver/rt/rt_trunc_fit.py:264:                rows.append((float(r["D"]), -float(r["diff"])))
+solver/rt/rt_trunc_fit.py:321:                ours[float(r["D"])] = float(r["ours_Delta"])
+solver/scratch/centre_sens.py:7:    f, D = spec.split(":"); D = float(D); z = np.load(f)
+solver/scratch/convert_xk.py:6:D = float(sys.argv[1]); f = sys.argv[2]; KS = int(sys.argv[3]); out = sys.argv[4]
+solver/scratch/convert_xk_cs.py:6:D = float(sys.argv[1]); f = sys.argv[2]; KS = int(sys.argv[3]); out = sys.argv[4]
+solver/scratch/cs_test.py:6:D = float(sys.argv[1]); z = np.load(sys.argv[2])
+solver/scratch/dd_check.py:7:D = float(sys.argv[1]); z = np.load(sys.argv[2]); x7 = len(sys.argv) > 3
+solver/scratch/dd_pin.py:9:D = float(sys.argv[1]); z = np.load(sys.argv[2]); x7 = sys.argv[3] == "0.7"; shifts = [float(s) for s in sys.argv[4].split(",")]
+solver/scratch/det_scan.py:5:D = float(sys.argv[1]); f = sys.argv[2]; xk = float(sys.argv[3]); KS = int(sys.argv[4])
+solver/scratch/floor_check.py:6:D = float(sys.argv[1]); z = np.load(sys.argv[2])
+solver/scratch/gamma_check5.py:6:D = float(sys.argv[1]); f = sys.argv[2]; xk = float(sys.argv[3]); KS = int(sys.argv[4]); pred = float(sys.argv[5])
+solver/scratch/gamma_cs.py:7:D = float(sys.argv[1]); f = sys.argv[2]; xk = float(sys.argv[3]); KS = int(sys.argv[4])
+solver/scratch/gamma_robust.py:8:D = float(sys.argv[1]); f = sys.argv[2]; xk = float(sys.argv[3]); KS = int(sys.argv[4])
+solver/scratch/guess_ms.py:8:    tau = g["tau"]; D = float(g["Delta"])
+solver/scratch/horizon_min.py:8:    D = float(re.findall(r"D_?([\d.]+?)_", f.replace("solD", "D").replace("diag_D", "D"))[0]) if "diag" not in f else 9.35
+solver/scratch/jac_acc.py:6:D = float(sys.argv[1]); z = np.load(sys.argv[2])
+solver/scratch/jac_acc2.py:6:D = float(sys.argv[1]); z = np.load(sys.argv[2])
+solver/scratch/junk_test.py:7:D = float(sys.argv[1]); z = np.load(sys.argv[2]); kcut = int(sys.argv[3])
+solver/scratch/kc_check_long.py:6:D = float(sys.argv[1]); f = sys.argv[2]; kcf = int(sys.argv[3]); kc = int(sys.argv[4])
+solver/scratch/kc_check_long2.py:6:D = float(sys.argv[1]); f = sys.argv[2]; kc = int(sys.argv[3])
+solver/scratch/ks_test.py:6:D = float(sys.argv[1]); z = np.load(sys.argv[2]); Ks_list = [int(k) for k in sys.argv[3].split(",")]
+solver/scratch/largeD_amp.py:37:    D = float(re.findall(r"D([0-9.]+)\.npy", f)[0])
+solver/scratch/lm_cs.py:6:D = float(sys.argv[1]); z = np.load(sys.argv[2]); mj = int(sys.argv[3]); mu = float(sys.argv[4])
+solver/scratch/lm_more.py:6:D = float(sys.argv[1]); z = np.load(sys.argv[2]); mj = int(sys.argv[3]); mu = float(sys.argv[4])
+solver/scratch/lm_svd2_run.py:5:D = float(sys.argv[1]); z = np.load(sys.argv[2]); xk = float(sys.argv[3]); Ks = int(sys.argv[4]); mj = int(sys.argv[5])
+solver/scratch/lm_svd_run.py:5:D = float(sys.argv[1]); z = np.load(sys.argv[2]); xk = float(sys.argv[3]); Ks = int(sys.argv[4]); mj = int(sys.argv[5])
+solver/scratch/mode_spectrum.py:10:    f, D = spec.split(":"); D = float(D); z = np.load(f)
+solver/scratch/mp_test.py:10:D = float(sys.argv[1]); f = sys.argv[2]; K = int(sys.argv[3]); dps = int(sys.argv[4]); kc = int(sys.argv[5]) if len(sys.argv) > 5 else 23
+solver/scratch/node_test.py:9:D = float(sys.argv[1]); f = sys.argv[2]; kc = 23; kcf = int(sys.argv[3]) if len(sys.argv) > 3 else 23
+solver/scratch/noise30.py:7:D = float(sys.argv[1]); z = np.load(sys.argv[2]); x7 = len(sys.argv) > 3
+solver/scratch/noise_test.py:7:D = float(sys.argv[1]); z = np.load(sys.argv[2])
+solver/scratch/nullmodes.py:7:D = float(sys.argv[1]); f = sys.argv[2]; kcf = int(sys.argv[3]); kc = 23
+solver/scratch/nullvec.py:6:D = float(sys.argv[1]); z = np.load(sys.argv[2])
+solver/scratch/point.py:6:D = float(sys.argv[1]); kc_from = int(sys.argv[2]); f_from = sys.argv[3]; kc = int(sys.argv[4])
+solver/scratch/point2.py:6:D = float(sys.argv[1]); f = sys.argv[2]; kc = int(sys.argv[3]); lam_guess = float(sys.argv[4]); out = sys.argv[5]
+solver/scratch/point3.py:7:D = float(sys.argv[1]); kc_from = int(sys.argv[2]); f = sys.argv[3]; kc = int(sys.argv[4]); lam_guess = float(sys.argv[5]); out = sys.argv[6]
+solver/scratch/res_test.py:10:D = float(sys.argv[1]); z = np.load(sys.argv[2]); which = sys.argv[3]
+solver/scratch/resid_anatomy.py:5:D = float(sys.argv[1]); f = sys.argv[2]
+solver/scratch/rn_test.py:8:D = float(sys.argv[1]); z = np.load(sys.argv[2]); x7 = sys.argv[3] == "0.7"
+solver/scratch/series_sing.py:6:D = float(sys.argv[1]); f = sys.argv[2]; KS = int(sys.argv[3]) if len(sys.argv) > 3 else 100
+solver/scratch/solve4d.py:20:    D = float(g["Delta"]); tau = g["tau"]
+solver/scratch/ssh_radius.py:7:D = float(sys.argv[1]); f = sys.argv[2]; kc = int(sys.argv[3])
+solver/scratch/svd_anatomy.py:7:D = float(sys.argv[1]); z = np.load(sys.argv[2])
+solver/scratch/tail_blocks.py:5:D = float(sys.argv[1]); z = np.load(sys.argv[2])
+solver/scratch/test_long.py:6:D = float(sys.argv[1]); f = sys.argv[2]; kcf = int(sys.argv[3]); kc = 23
+solver/scratch/test_long2.py:6:D = float(sys.argv[1]); f = sys.argv[2]; kc = 23
+solver/scratch/test_tik.py:5:D = float(sys.argv[1]); f = sys.argv[2]
+solver/scratch/xk04_dbg.py:10:D = float(sys.argv[1]); xk = float(sys.argv[2]); Ks = int(sys.argv[3]); f = sys.argv[4]; xs = float(sys.argv[5])
+solver/scratch/xk_test.py:10:D = float(sys.argv[1]); z6 = np.load(sys.argv[2]); Ks = int(sys.argv[3]) if len(sys.argv) > 3 else 60
+solver/sj_test.py:7:D = float(sys.argv[1])
+solver/spec.py:105:        parts = [p[0] for p in parts]; D = float(Dl[0])
+solver/spec_c.py:106:    parts, Dl = S.split(z[None, :]); parts = [p[0] for p in parts]; D = float(Dl[0])
+solver/spec_c.py:197:    parts, Dl = S.split(z[None, :]); parts = [p[0] for p in parts]; D = float(Dl[0])
+solver/supercrit/layer_tau.py:346:        d1, d2 = abs(r["Dy_kt"] - float(q["Dy_kt"])), abs(r["U6_kt"] - float(q["U6_kt"]))
+solver/weak_dirs.py:10:D = float(sys.argv[1]); z = np.load(sys.argv[2])
+solver/xk04_test.py:12:D = float(sys.argv[1]); xk = float(sys.argv[2]); Ks = int(sys.argv[3])
+video/harmonics_data.py:37:    full = [p for p in full_states(a.raw) if float(p["D"]) >= 38.0]
+video/harmonics_data.py:38:    picks = [full[0], min(full, key=lambda p: abs(float(p["D"]) - 60.96))]
+video/harmonics_data.py:41:        s = wf.state(float(p["D"]), "full", p["path"])
+video/harmonics_data.py:57:        D = float(q["D"])
+video/quest_large_d.py:39:        return sorted((float(r["D"]), float(r["Delta_q0"])) for r in csv.DictReader(f) if r["kind"] != "series")
+video/quest_large_d.py:45:        return [(float(r["day"]), float(r["D"])) for r in csv.DictReader(f)]
+video/quest_large_d.py:51:    D0 = min({float(r["D"]) for r in rows}, key=lambda d: abs(d - D_near))
+video/quest_large_d.py:54:        if float(r["D"]) == D0:
+video/quest_large_d.py:62:    D0 = min({float(r["D"]) for r in rows}, key=lambda d: abs(d - D_near))
+video/quest_large_d.py:63:    return D0, {int(r["k"]): (float(r["cos"]), float(r["sin"])) for r in rows if float(r["D"]) == D0}
+video/quest_large_d.py:80:        return [(float(r["D"]), float(r["h5"])) for r in csv.DictReader(f)]

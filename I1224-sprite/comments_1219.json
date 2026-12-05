@@ -1,0 +1,49 @@
+[
+  {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/comments/7442883644",
+    "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1219#issuecomment-7442883644",
+    "issue_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1219",
+    "id": 7442883644,
+    "node_id": "IC_kwDOVPE7OM8AAAABu6FkPA",
+    "user": {
+      "login": "nmoinvaz",
+      "id": 1364432,
+      "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/nmoinvaz",
+      "html_url": "https://github.com/nmoinvaz",
+      "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+      "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+      "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+      "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+      "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+      "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-05T18:09:49Z",
+    "updated_at": "2026-12-05T18:09:49Z",
+    "body": "The two rows are not evaluated at the wrong D: each ladder_fit Delta is the fit's value at the exact decimal of its D string (0 of 175 rows differ by more than 1e-30; at the double 158 differ, at ±1 ulp and at 2000√2 all fail), which is the point the direct solves are made at (12 check rows agree to 0.004 σ at the decimal and miss by up to 53 σ at the double), so the 1.3e-19 and 1.0e-19 come from a reader that parses D with `float()`, as #1206's `load_rows` does. Step 4 as worded (evaluate at the double) is not implemented, because it would move 145 of 175 rows by more than 1 E (up to 59 E at D 245.6–265.08) away from their direct solves; the branch adds the check at the decimal instead, which passes on the current rows and fails under `--mutate=ladder_D` and on a planted band. T2 fails as written only at D 400 (K40_drop650 1383 E, no shift there; on the two rows alone K40_drop650 is within 0.06 E, K32 and K48 within 6.9 E), and for t5 to decide: keep the decimal and have readers parse D exactly, or move the table to the double and re-solve the 8 non-integer direct rows.\n\nRaw `I1219-dh170` 49c08b4e2 (`result.md`, `criteria.md` with Amendments 1 and 2); code branch `wip/i1219` 04f27ffc on c7a55e5f, not merged.\n",
+    "author_association": "OWNER",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/comments/7442883644/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
+  }
+]

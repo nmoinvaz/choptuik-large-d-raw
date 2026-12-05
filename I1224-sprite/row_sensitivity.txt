@@ -1,0 +1,29 @@
+table                         rows  max|dDelta| rows z>1  z>.1  z>.01     max|z|  where max z
+delta_all.csv                 2541     1.66e-15      213   395    580   1.33e+06  D=2828.4271247461903 kind=ladder_fit
+delta_replaced.csv             205     4.25e-18        0     0      0   7.73e-08  D=243.6366177558899 kind=chain_fit
+ladder_fit_band.csv            211     4.25e-18      165   194    194   1.32e+06  D=2828.4271247461903 kind=
+delta_qd.csv                    53     1.23e-17       38    38     38   5.12e+05  D=71.462207 kind=
+delta_series.csv               169     4.25e-18        0     0      0   4.53e-08  D=259.7147685161124 kind=
+delta_dd.csv                  1263     1.66e-15        6   161    229   5.10e+03  D=8.059375 kind=
+delta_kf21.csv                  57     1.23e-17       41    41     41   4.23e+05  D=68.1 kind=
+delta_pinned_qd.csv             16     1.05e-17        0     0      0        nan  D=- kind=-
+delta_published_compare.csv    259     4.74e-16        0     0      0   4.74e-10  D=3.175 kind=
+
+By kind, delta_all.csv: rows, rows with D not an exact double, max|z|, rows z>1, max|dDelta|
+  chain_fit     153  Drange    74.000-    215.1  max|z|  7.57e-08  z>1    0  max|dDelta|  2.50e-18
+  dd           1263  Drange     3.043-     67.8  max|z|  5.10e+03  z>1    6  max|dDelta|  1.66e-15
+  direct         38  Drange   216.131-  50000.0  max|z|  1.08e+04  z>1   10  max|dDelta|  3.89e-18
+  ladder_fit    196  Drange   217.131-   5656.9  max|z|  1.33e+06  z>1  157  max|dDelta|  4.25e-18
+  pinned        835  Drange    67.768-     73.3  max|z|  1.44e-02  z>1    0  max|dDelta|  1.47e-17
+  qd             56  Drange    67.742-     73.0  max|z|  4.23e+05  z>1   40  max|dDelta|  1.23e-17
+
+C1 control: direct rows
+  D 253.06821491606533     z      +43.5  want |z|     45  rel diff 0.034
+  D 255.05502977642467     z      -55.7  want |z|     57  rel diff 0.023
+  D 256.5686101485725      z   +10801.8  want |z|  11047  rel diff 0.022
+  D 258.06797467813294     z      -23.4  want |z|     24  rel diff 0.024
+  D 259.89943950473935     z      +43.1  want |z|     44  rel diff 0.020
+  D 259.903                z     -477.9  want |z|    489  rel diff 0.023
+  D 265.08                 z     +250.6  want |z|    256  rel diff 0.021
+C1 PASS
+C2 signs (256.57 > 0, 259.903 < 0): PASS

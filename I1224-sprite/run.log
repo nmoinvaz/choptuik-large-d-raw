@@ -1,0 +1,36 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+`~/out1224/REPORT.md` is written, with verdicts first. The issue's premise is false for part of the tables, so parsing D exactly everywhere would be wrong. Nothing is committed, pushed or posted. The code changes are uncommitted in `~/w1224` (`~/out1224/patch.diff`).
+
+1. **The premise.** A Δ is the value at the D its solver ran at. That is the exact decimal of the D string only for the direct, ladder_fit and chain rows.
+   - The qd and kf21 rows were solved at the double. They lie on a smooth curve to 4e-24 and 1e-27 at `float(D)`, and scatter at 1e-17 at the decimal.
+   - The dd rows were solved at a float, by `scan_hp.py:313-314`. My statistical test of them failed its own control, so that rests on the code reading alone. The pinned and chain_fit rows can't be tested, because their err is above the shift.
+
+2. **Classification.** I classified every file that parses D with `float()` or a rounded key (90 files, from the 1487 tracked .py), in `CLASSIFICATION.md`. They split into 41 display, 34 key or match, 8 numeric (c) and 7 non-readers. The issue's "31 files" is a narrower count.
+
+3. **What actually moves quoted numbers.** It is `round(D, 6)` in `hp/track_c.py`, not `float(D)`. It shifts 12 chain_fit rows (D 239–245.64, from `delta_replaced.csv`) by up to 5e-7. With D read correctly:
+
+   | | old → new |
+   |---|---|
+   | Δ(250) | 1.684955205950 → 1.684955205947 |
+   | Δ(300) | 1.678171015415 → 1.678171015413 |
+   | Δ(400) | 1.669658064105 → 1.669658064102 |
+   | limit | 1.6438937453 → 1.6438937452 |
+   | E | up 2–18% |
+
+   - Every shift is within its E.
+   - The quoted copies are in README.md:574-576, notes/LARGE_D_WALL.md:625-628, `delta_series.csv` and `float64_audit.csv`.
+
+4. **A blanket exact parse is the wrong fix.** Read as exact, the double rows move the README's `dd_fits_mp` limits by up to 1.2e-8, and `formula_cut_fit` Δ(3) by 4.9e-6. Under the family-aware reading, the `qd_remainder`, `formula_cut_fit` and `dd_fits_mp` logs reproduce byte for byte.
+
+5. **`check_numbers.py`.** It compares Track C against the stored `delta_series.csv`; it never reruns `track_c.py`. Of 2583 items, 0 change under the family-aware loaders; `hopf_law` was unavailable here. Regenerating `delta_series.csv` fails 14 items (`proposed_readme` and `series_rows`).
+
+6. **The check.** `hp/d_readers.py check` passes on the fixed tree. It fails on four controls, including today's tree: eight (c) readers fail R3 and `track_c.py` also fails R4. It enforces review, not truth: a reader registered under the wrong class passes.
+
+I did not run `sing_core`, `chain_vs_series` or `err_scatter`, because their inputs need raw ladder and chain states. `algfit` and `formula_refit` were classified from their input sensitivity only. `export_delta_all.py` was read, not run. The report also has the proposed AGENTS.md wording, the discrepancies with the issue and notes, and the reproduce commands. I saved a memory file for the finding.
+
+Files are in `~/out1224`:
+- `REPORT.md`
+- `CLASSIFICATION.md`
+- `patch.diff`
+- `patch_new_files/`
+exit 0

@@ -1,0 +1,119 @@
+{
+  "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1206",
+  "repository_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d",
+  "labels_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1206/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1206/comments",
+  "events_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1206/events",
+  "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1206",
+  "id": 6814084638,
+  "node_id": "I_kwDOVPE7OM8AAAABliauHg",
+  "number": 1206,
+  "title": "Formula: one Δ(D) formula from D 3.03 to 5×10⁴, the cut form refitted",
+  "user": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 12997259213,
+      "node_id": "LA_kwDOVPE7OM8AAAADBrJvzQ",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/running",
+      "name": "running",
+      "color": "d93f0b",
+      "default": false,
+      "description": "A runner has started this task",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13024430923,
+      "node_id": "LA_kwDOVPE7OM8AAAADCFELSw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/area:%20digits%20and%20error%20bars",
+      "name": "area: digits and error bars",
+      "color": "ededed",
+      "default": false,
+      "description": "Area of the work",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13104815255,
+      "node_id": "LA_kwDOVPE7OM8AAAADDRuclw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/dh170",
+      "name": "dh170",
+      "color": "5319e7",
+      "default": false,
+      "description": "runs on dh170 (Fedora 45, i7-7700, 8 threads, 31 GB)",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 5,
+  "created_at": "2026-12-05T16:07:57Z",
+  "updated_at": "2026-12-05T18:14:25Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "OWNER",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "**What.** One formula for Δ(D) from D = 3.03 to 5×10⁴: the cut formula's form (a Chebyshev series in ζ, the plane cut along [D_s, 3] mapped onto the disc), refitted with the large-D full solves and the tilted-chart points below the sonic closing.\n\n**Why.** The stored cut formula (`hp/data/formula_cut.json`, fitted 2026-11-14 on D ≥ 3.043 only) predicts the tilted-chart points it never saw to their own precision, but is 10¹²–10¹⁴ coarser than the full solves at large D (t5's check, 2026-12-05):\n\n| D | cut formula − computed | the point's own error |\n|---|---|---|\n| 3.031 | −1.9×10⁻⁷ | ~3×10⁻⁷ (resolution) |\n| 3.033 | −9.2×10⁻⁸ | ~1×10⁻⁷ (resolution) |\n| 3.035 | −4.5×10⁻⁸ | |\n| 3.036 | −3.0×10⁻⁸ | |\n| 250 | +1.1×10⁻¹¹ | 2×10⁻²⁵ |\n| 8000 | +7.4×10⁻¹¹ | 7×10⁻²⁶ |\n| 50000 | +7.0×10⁻¹⁰ | ~10⁻²⁵ |\n\nIts Δ∞ (1.6438937452041) is 7.9×10⁻¹¹ from the ladder fit's.\n\n**Steps.**\n1. Reproduce the held-out table above with a script (it is t5's quick check; the tilted points' values and errors come from raw I1153-* records, not from messages).\n2. Data at a pinned commit: formula_cut_fit.py's points, plus the full solves (`delta_all.csv` kind direct) and the converged tilted-chart points (#1153), each with its error; σ floors stated.\n3. Planted truth first: a function with the cut, a square-root end at D = 3 and a large-D series like the ladder fit's, sampled on the same D and σ; the fit must recover it within the held-out bars below.\n4. Fits over K and n_s (n_s from the cut-end task when it reports; −9 until then), at 256 bits. Held-out sets fixed before fitting: the four lowest tilted points, and every third full solve. Pass: every held-out point within 3.5 σ of the fit (the stored formula's own maximum), Δ∞ within the ladder fit's E (7.8×10⁻²⁵).\n5. Write the coefficients to a new file in hp/data (the stored formula_cut.json stays as it is) with the producing command.\n\n**Acceptance (each can fail).** The plant passes and a mutated plant (one coefficient moved by 10σ of its fit error) fails; the real fit passes its held-out bars or the report says by how much it misses and at which D.\n\n**Where.** dh370, after the cut-end task.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1206/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1206/timeline",
+  "performed_via_github_app": null,
+  "state_reason": "reopened",
+  "pinned_comment": null
+}

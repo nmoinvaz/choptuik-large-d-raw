@@ -1,0 +1,283 @@
+diff --git a/hp/chain_vs_series.py b/hp/chain_vs_series.py
+index e6b9ba53..04e049da 100644
+--- a/hp/chain_vs_series.py
++++ b/hp/chain_vs_series.py
+@@ -17,6 +17,7 @@ import mpmath as mp
+ import numpy as np
+ import dd_fits_mp as F
+ import dd_parts
++from exact_d import key
+ mp.mp.dps = 60
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ args = [a for a in sys.argv[1:] if not a.startswith("--")]
+@@ -33,7 +34,7 @@ pts, _ = F.load_points()
+ Ds = F.clean(pts, sorted(d for d in pts if 10 <= d <= Dfit), verbose=False)
+ ref = {}
+ for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_qd.csv"))):
+-    ref[float(r["D"])] = dd_parts.total(r)      # the parts are repr() of f64: read the doubles
++    ref[key(r["D"], table="delta_qd.csv")] = dd_parts.total(r)      # the parts are repr() of f64: read the doubles
+ chain = {}
+ for fo in folders:
+     # the corrected states only (a run with --save_pred also stores its predictions, pred_pin3_D*.npz)
+@@ -54,7 +55,7 @@ print("| D | source | Delta | " + " | ".join(f"{m} {g}" for m, g in fits) + " |
+ print("|---|---|---|" + "---|" * (len(fits) + 2))
+ rows = [(D, ref[D], "delta_qd.csv") for D in sorted(ref)] + [(v[0], v[1], os.path.basename(v[2])) for _, v in sorted(chain.items())]
+ for D, val, src in rows:
+-    r = [val - ev(mp.mpf(D)) for ev in fits.values()]
++    r = [val - ev(D) for ev in fits.values()]
+     spread = max(r) - min(r)
+     mean = sum(r) / len(r)
+     print(f"| {mp.nstr(D, 10)} | {src} | {mp.nstr(val, 16)} | " + " | ".join(f"{float(x):+.2e}" for x in r)
+diff --git a/hp/dd_fits_mp.py b/hp/dd_fits_mp.py
+index 42783ae0..9224e8c5 100644
+--- a/hp/dd_fits_mp.py
++++ b/hp/dd_fits_mp.py
+@@ -21,22 +21,24 @@ import sys
+ 
+ import mpmath as mp
+ 
++from exact_d import exact, key
++
+ mp.mp.dps = 60
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ 
+ MODELS = {
+-    "1/D": lambda D: 1 / mp.mpf(D),
+-    "1/n": lambda D: 1 / (mp.mpf(D) - 2),
+-    "n^-1/2": lambda D: (mp.mpf(D) - 2) ** -0.5,
+-    "D^-1/2": lambda D: mp.mpf(D) ** -0.5,
++    "1/D": lambda D: 1 / exact(D),
++    "1/n": lambda D: 1 / (exact(D) - 2),
++    "n^-1/2": lambda D: (exact(D) - 2) ** -0.5,
++    "D^-1/2": lambda D: exact(D) ** -0.5,
+ }
+ 
+ EXTRA = {
+-    "D^-1/2": lambda D: mp.mpf(D) ** -0.5,
+-    "D^-3/2": lambda D: mp.mpf(D) ** -1.5,
+-    "ln D / D": lambda D: mp.log(D) / D,
+-    "ln D / D^2": lambda D: mp.log(D) / mp.mpf(D) ** 2,
+-    "e^-D/4": lambda D: mp.exp(-mp.mpf(D) / 4),
++    "D^-1/2": lambda D: exact(D) ** -0.5,
++    "D^-3/2": lambda D: exact(D) ** -1.5,
++    "ln D / D": lambda D: mp.log(exact(D)) / exact(D),
++    "ln D / D^2": lambda D: mp.log(exact(D)) / exact(D) ** 2,
++    "e^-D/4": lambda D: mp.exp(-exact(D) / 4),
+ }
+ 
+ 
+@@ -56,7 +58,7 @@ def load_points(scan=None):
+             c = line.strip().split(",")
+             if c[6].startswith("lowD"):     # the low-D runs' rows (D < 8.25, export_lowD.py) are not continuation points
+                 continue
+-            k = round(float(c[0]), 6)
++            k = key(c[0], table="delta_dd.csv")        # a double row: float(D) is the D the solver ran at (hp/exact_d.py, #1224)
+             # hi and lo are written as repr(float): parse each to the double it denotes, then add exactly (60 digits
+             # hold hi + lo). mp.mpf(c[1]) would read the decimal string itself, which differs from the double by up
+             # to half an ulp (2e-16); check_numbers.py (loader_exact) fails if that comes back.
+diff --git a/hp/err_scatter.py b/hp/err_scatter.py
+index db61588f..39d2c445 100644
+--- a/hp/err_scatter.py
++++ b/hp/err_scatter.py
+@@ -45,6 +45,7 @@ import numpy as np
+ from flint import arb, arb_mat, ctx
+ 
+ import err_rules
++from exact_d import key
+ 
+ ctx.prec = 256
+ HERE = os.path.dirname(os.path.abspath(__file__))
+@@ -118,7 +119,7 @@ def qd_rows():
+     out = []
+     for r in csv.DictReader(open(os.path.join(DATA, "delta_qd.csv"))):
+         y = sum((arb(float(r[f"Delta_q{i}"])) for i in range(4) if r[f"Delta_q{i}"] != ""), arb(0))
+-        out.append((r["D"], float(r["D"]), y, r))
++        out.append((r["D"], key(r["D"], table="delta_qd.csv"), y, r))
+     return out
+ 
+ 
+@@ -127,7 +128,7 @@ def dd_rows(run):
+     for r in csv.DictReader(open(os.path.join(DATA, "delta_dd.csv"))):
+         if r["run"] == run:
+             y = arb(float(r["Delta_hi"])) + arb(float(r["Delta_lo"]))
+-            out.append((r["D"], float(r["D"]), y, r))
++            out.append((r["D"], key(r["D"], table="delta_dd.csv"), y, r))
+     return out
+ 
+ 
+diff --git a/hp/formula_cut_fit.py b/hp/formula_cut_fit.py
+index 69e72c6e..1736cc10 100644
+--- a/hp/formula_cut_fit.py
++++ b/hp/formula_cut_fit.py
+@@ -24,6 +24,8 @@ import sys
+ import numpy as np
+ from flint import arb, arb_mat, ctx
+ 
++from exact_d import exact_arb, key
++
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ ctx.prec = 256
+ K = int(sys.argv[sys.argv.index("--K") + 1]) if "--K" in sys.argv else 28
+@@ -51,7 +53,7 @@ def points():
+     for r in csv.DictReader(open(os.path.join(DATA, "delta_dd.csv"))):
+         if "unresolved" in r["run"]:
+             continue
+-        D = round(float(r["D"]), 6)
++        D = key(r["D"], table="delta_dd.csv")
+         if r["run"].startswith("lowD"):
+             err = float(r["Delta_err"]) if r["Delta_err"] else (1.2e-9 if r["run"] == "lowD-M80" else 1e-12)
+         else:
+@@ -59,7 +61,7 @@ def points():
+         pts[D] = (float(r["Delta_hi"]), float(r["Delta_lo"]), max(err, 1e-15), r["run"])
+     for r in csv.DictReader(l for l in open(os.path.join(DATA, "delta_dd_lowD.csv")) if not l.startswith("#")):
+         if r["best"] == "1" and r["resolved"] == "1":
+-            D = round(float(r["D"]), 6)
++            D = key(r["D"], table="delta_dd.csv")
+             if D not in pts:
+                 c = r["change_from_lower_M"]
+                 pts[D] = (float(r["Delta_hi"]), float(r["Delta_lo"] or 0), max(abs(float(c)) if c else 1.2e-9, 1e-15), "lowD-M" + r["M"])
+@@ -76,7 +78,7 @@ def dropped():
+ 
+ 
+ def zeta(d):
+-    n = arb(float(d)) - 2
++    n = exact_arb(d) - 2
+     u = (2 * n - (1 + arb(NS))) / (1 - arb(NS))
+     return u - (u * u - 1).sqrt()
+ 
+diff --git a/hp/qd_remainder.py b/hp/qd_remainder.py
+index f1973b1a..3e8b276a 100644
+--- a/hp/qd_remainder.py
++++ b/hp/qd_remainder.py
+@@ -15,6 +15,7 @@ import mpmath as mp
+ 
+ import dd_fits_mp as F
+ import dd_parts
++from exact_d import key
+ 
+ mp.mp.dps = 60
+ HERE = os.path.dirname(os.path.abspath(__file__))
+@@ -26,13 +27,13 @@ Ds = sorted(d for d in pts if 10 <= d <= Dfit)
+ Ds = F.clean(pts, Ds, verbose=False)
+ qd = {}
+ for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_qd.csv"))):
+-    qd[float(r["D"])] = dd_parts.total(r)      # the parts are repr() of f64: read the doubles
++    qd[key(r["D"], table="delta_qd.csv")] = dd_parts.total(r)      # the parts are repr() of f64: read the doubles
+ print(f"fit on {len(Ds)} double-double points 10 <= D <= {Dfit}; quad-double points at D = {', '.join(f'{d:g}' for d in sorted(qd))}")
+ res = {}
+ for model in ("1/D", "1/n"):
+     for deg in degs:
+         ev, mres, _ = F.fit(pts, Ds, model, deg)
+-        row = {D: qd[D] - ev(mp.mpf(D)) for D in sorted(qd)}
++        row = {D: qd[D] - ev(D) for D in sorted(qd)}
+         res[(model, deg)] = row
+         print(f"{model:>4} deg {deg:2d}  fit residual {float(mres):.1e}  qd - fit: " + " ".join(f"{float(row[D]):+9.1e}" for D in sorted(qd)))
+ print(f"{'':16}{'':25}D:        " + " ".join(f"{D:9g}" for D in sorted(qd)))
+diff --git a/hp/sing_core.py b/hp/sing_core.py
+index 076ac615..905e9f82 100644
+--- a/hp/sing_core.py
++++ b/hp/sing_core.py
+@@ -15,6 +15,8 @@ import random
+ import mpmath as mp
+ from flint import arb, arb_mat, ctx
+ 
++from exact_d import exact, key
++
+ PREC = 384
+ ctx.prec = PREC
+ mp.mp.dps = 80
+@@ -90,7 +92,7 @@ def load(path, kinds=("ladder", "qd", "dd", "chain_fit"), Dmin=0.0, Dmax=1e9, th
+         pts = thin_kind(pts, k, n)
+     out = []
+     for p in pts:
+-        D = mp.mpf(p["D"])
++        D = exact(key(p["D"], p["kind"]))        # the D the row was solved at (hp/exact_d.py, #1224)
+         out.append(dict(D=D, e=1 / (D - 2), y=mp.mpf(p["Delta"]), sigma=p["sigma"], kind=p["kind"]))
+     out.sort(key=lambda p: p["e"])
+     return out
+diff --git a/hp/track_c.py b/hp/track_c.py
+index 9700a29e..85653c44 100644
+--- a/hp/track_c.py
++++ b/hp/track_c.py
+@@ -33,6 +33,7 @@ from flint import arb, arb_mat, ctx
+ 
+ import dd_fits_mp as F_
+ import dd_parts
++from exact_d import exact, key
+ 
+ ctx.prec = 256
+ mp.mp.dps = 60
+@@ -65,16 +66,16 @@ def load_real(rows=None):
+     out = {}
+     dd = {}
+     for r in (table_rows() if rows is None else rows):
+-        D = float(r["D"])
++        D = key(r["D"], r["kind"])         # the D the row was solved at: hp/exact_d.py (#1224)
+         if not dd_parts.in_series(r, DMAX + 1e-9):
+             continue
+         k = r["kind"]
+         v = dd_parts.total(r)      # each part is repr() of an f64: the double, not its decimal
+         s = max(float(r["err"]), 1e-16)
+         if k == "dd":
+-            dd[round(D, 6)] = (v, s)
++            dd[D] = (v, s)
+         else:
+-            out[round(D, 6)] = (v, s, k)
++            out[D] = (v, s, k)
+     keep = F_.clean({d: v for d, (v, _) in dd.items()}, sorted(dd), verbose=False)
+     for d in keep:
+         out[d] = (dd[d][0], dd[d][1], "dd")
+@@ -93,7 +94,7 @@ def fit(data, var, K, dmin):
+     """weighted least squares; returns dict with ev(D), s(D), chi2dof, n"""
+     Ds = sorted(d for d in data if d >= dmin)
+     f = VARS[var]
+-    ts = [arb(mp.nstr(f(mp.mpf(d)), 70)) for d in Ds]
++    ts = [arb(mp.nstr(f(exact(d)), 70)) for d in Ds]
+     a, b = min(ts, key=lambda x: float(x)), max(ts, key=lambda x: float(x))
+     rows = [cheb(t, a, b, K) for t in ts]
+     w = [arb(1) / arb(data[d][1]) for d in Ds]
+@@ -108,12 +109,12 @@ def fit(data, var, K, dmin):
+     cf = [c[j, 0] for j in range(K + 1)]
+ 
+     def ev(D):
+-        t = arb(mp.nstr(f(mp.mpf(D)), 70)) if D != "inf" else arb(0)
++        t = arb(mp.nstr(f(exact(D)), 70)) if D != "inf" else arb(0)
+         row = cheb(t, a, b, K)
+         return sum((row[j] * cf[j] for j in range(K + 1)), arb(0))
+ 
+     def sd(D):
+-        t = arb(mp.nstr(f(mp.mpf(D)), 70)) if D != "inf" else arb(0)
++        t = arb(mp.nstr(f(exact(D)), 70)) if D != "inf" else arb(0)
+         row = cheb(t, a, b, K)
+         v = arb(0)
+         for i in range(K + 1):
+@@ -298,7 +299,7 @@ def cmd_real():
+     absr = [abs(v) * real[d][1] for d, v in rr]
+     print("  central fit (%s K%d D%d) on D 150-245: %d points, |res|/sigma max %.2f, rms %.2f; |res| max %.2e" % (
+         cen["var"], cen["K"], cen["dmin"], len(rr), max(nr), math.sqrt(sum(v * v for v in nr) / len(nr)), max(absr)))
+-    out["resid_150_245"] = [(d, v) for d, v in rr]
++    out["resid_150_245"] = [(float(d), v) for d, v in rr]
+     # #313: the low-D series (dd points D 10-67.77) against the chain at 215
+     low = {d: v for d, v in real.items() if v[2] == "dd" and 10 <= d <= 67.77}
+     sers = [fit(low, var, K, 10) for var in ("1/D", "1/(D-2)") for K in (16, 18, 20)]
+diff --git a/hp/track_c_direct.py b/hp/track_c_direct.py
+index 9456589c..badbb4ef 100644
+--- a/hp/track_c_direct.py
++++ b/hp/track_c_direct.py
+@@ -45,6 +45,7 @@ import mpmath as mp
+ 
+ sys.argv = [sys.argv[0], "real"] + sys.argv[1:]           # track_c parses its own args from argv[2:]
+ import track_c as T  # noqa: E402
++import exact_d  # noqa: E402
+ 
+ _dps = mp.mp.dps
+ import export_delta_all as X  # noqa: E402  (the direct rows' err rule; its import sets mp.dps, restored below)
+@@ -72,7 +73,7 @@ def direct_points(folders):
+         if not e:
+             print(f"direct: {src} (D {r['D_str']}, {r['system']}) left out: {ek}")
+             continue
+-        D = round(float(r["D_str"]), 6)
++        D = exact_d.key(r["D_str"], "direct")        # solved at mp.mpf(D_str): the decimal is the abscissa (hp/exact_d.py, #1224)
+         full = r["system"] == "full"
+         s = max(float(e), 1e-13 if full else 1e-11)
+         tier = 0 if full else 2 if r["system"] == "held" else 1

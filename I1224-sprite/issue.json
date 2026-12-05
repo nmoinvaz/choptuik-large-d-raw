@@ -1,0 +1,108 @@
+{
+  "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1224",
+  "repository_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d",
+  "labels_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1224/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1224/comments",
+  "events_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1224/events",
+  "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1224",
+  "id": 6815685335,
+  "node_id": "I_kwDOVPE7OM8AAAABlj8a1w",
+  "number": 1224,
+  "title": "Data: readers that parse D with float() and the numbers they move",
+  "user": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 12997259213,
+      "node_id": "LA_kwDOVPE7OM8AAAADBrJvzQ",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/running",
+      "name": "running",
+      "color": "d93f0b",
+      "default": false,
+      "description": "A runner has started this task",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13024430923,
+      "node_id": "LA_kwDOVPE7OM8AAAADCFELSw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/area:%20digits%20and%20error%20bars",
+      "name": "area: digits and error bars",
+      "color": "ededed",
+      "default": false,
+      "description": "Area of the work",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-05T18:19:35Z",
+  "updated_at": "2026-12-05T18:19:35Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "OWNER",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "**What.** Audit every reader of the Δ tables that parses D with `float()`, and find each quoted number that moves when D is parsed exactly.\n\n**Why.** Each Δ in `hp/data/delta_all.csv` (and the tables beside it) is the value at the exact decimal of its D string. `float(D)` moves D by up to half an ulp, which at D ≈ 255 moves Δ by up to 4e-18, thousands of times the rows' errors. That reader caused #1218's misfit (7443004439) and #1219's 1e-19 gaps, and it may have caused #1206's negative verdict (rerun underway). dh370 counts 31 files under main that use `float(r[\"D\"])` or similar, among them `export_delta_all.py` and `check_numbers.py`. `lam_gauge_fit.py` already reads `D_str`.\n\n**Steps.** Write the classification rule into REPORT.md first.\n1. List every reader of `delta_all.csv`, `delta_qd.csv`, `delta_series.csv`, `delta_replaced.csv`, `ladder_fit_band.csv` and the other D-keyed tables in `hp/data/` (rg for the file names, `csv.DictReader`, `pandas.read_csv`, and D parsing). For each, say how it parses D.\n2. Classify each use: (a) plotting, display or labels: harmless; (b) a key or match by D: say whether a float key can collide or miss; (c) a fit, interpolation, extrapolation or difference of Δ at D ≥ 100 where 1e-18 matters: affected.\n3. For each (c): run the script both ways, with float(D) and with D parsed exactly through a patched copy in ~/w1224, and report every quoted number that changes, by how much, and against its quoted error. Which of them does `check_numbers.py` check?\n4. Propose a check in the style of `hp/dd_parts.py check` that fails on a new (c)-type reader. Its control: one of today's (c) readers must fail it.\n\n**Acceptance (can fail).** Every reader is classified. Every changed quoted number is listed with its old and new values. The proposed check fires on a known (c) reader.\n\n**Where.** A sprite (Sonnet, desk; t5 reviews and makes the fixes).\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1224/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1224/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

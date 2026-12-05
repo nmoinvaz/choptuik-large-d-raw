@@ -1,0 +1,846 @@
+### check_numbers.py  tabs=119 dparse=156
+  T38: """the chain's own rows: the chain_fit rows of hp/data/delta_all.csv and those a ladder row outranks at their D (hp/data/delta_replaced.csv)"""
+  T41: for f in ("delta_all.csv", "delta_replaced.csv"):
+  T61: """the freezing cut c(D) (hp/freezing_cut.py, #1176) that the err of a qd or pinned row of hp/data/delta_all.csv at
+  T69: """the err_kind of a row of hp/data/delta_all.csv without the freezing cut's suffix"""
+  D65: return freezing_cut.at(float(r["D"]))
+  D268: sl = lambda D: p305["Delta"] / (p305["D"] - 3) ** sc["alpha"] * (D - 3) ** sc["alpha"]  # noqa: E731
+  D368: gam.setdefault(float(r["D"]), {})[int(r["M"])] = float(r["gamma"])
+  D374: gam.setdefault(j["D"], j["gamma"])
+  D375: dl = {float(r["D"]): sum(float(r[f"Delta_q{i}"] or 0) for i in range(4))
+  D383: k = (r["published_ref"], float(r["D"]), r["quantity"])
+  D387: lab = f"{k[0]} {k[2]}({r['D']}) #{n + 1}"
+  D448: v = [float(j[s["ours_key"]]) for j in rec if abs(float(j["D"]) - float(r["D"])) < 1e-9
+### hp/bmode_check.py  tabs=2 dparse=5
+  T9: hp/data/delta_dd.csv                   accepted |F| along the continuation
+  T62: for row in csv.DictReader(open(f'{REPO}/hp/data/delta_dd.csv')):
+  D40: print(f"   D={r['D']:.2f} x_m={xm:.2f}  F={r['F_final']:.2e}  G={gain(n, xm, mutate):.2e}  F/(eps G)={q:6.2f}  {tag}")
+  D50: n = r['D'] - 2
+  D53: print(f"   D={r['D']:6.2f} G={G:.2e} sigma_max/G={s:7.2f}  (J64-Jdd)/max|J| / (eps64 G)={e:8.2f}")
+  D54: if r['D'] > 15:
+  D63: D, F = float(row['D']), float(row['F'])
+### hp/chain_fit_shift.py  tabs=2 dparse=1
+  T3: given D: each backbone, as export_delta_all.py traces it, is interpolated through the nine of its states nearest D
+  T14: import export_delta_all as E
+  D51: pts[kind] = [(mp.mpf(states[r][0]["D"]), E.total(states[r][1]) + (plant if kind == "chain_fit" else 0))
+### hp/chain_front.py  tabs=3 dparse=2
+  T2: """The chain's front for the figures of the large-D chain (#659): the chain_fit row of data/delta_all.csv they are drawn
+  T26: rows = [r for f in ("delta_all.csv", "delta_replaced.csv") for r in csv.DictReader(open(os.path.join(HERE, "data", f)))
+  T27: if r["kind"] == "chain_fit" and r["state"]]       # delta_replaced.csv: the chain rows a direct solve or the ladder fit outranks
+  D34: r = max(rows, key=lambda r: float(r["D"]))
+  D35: return float(r["D"]), r["state"]
+### hp/chain_monitor.py  tabs=5 dparse=8
+  T14: larger (error_bar), with complete 1 when both differences are there (0: one-sided), from data/delta_fits.csv (export_delta_all.py), then past its last
+  T165: """the error bar on Delta against D: |d8 - d6| and |d8 - d10| of data/delta_fits.csv (each at that D or
+  T166: interpolated, export_delta_all.py) and their larger, then the same at equal D from the chains' logs past its last
+  T169: with open(os.path.join(HERE, "data", "delta_fits.csv")) as f:
+  D118: att["D"], att["t_corr"] = m.group(2), float(m.group(4))
+  D153: rows.append(dict(chain=at["chain"], run=at["run"], D_from=b["D0"], D_to=at["D"], a=at["a"],
+  D171: if float(r["D"]) >= 100:
+  D173: out.append(dict(D=r["D"], d6=e["d6"], d6_how=r["how_d6"], d10=e["d10"], d10_how=r["how_d10"],
+  D176: last = max((float(x["D"]) for x in out), default=-math.inf)
+  D180: from decimal import Decimal
+  D181: d.setdefault(round(float(r["D_to"]), 6), {})[r["chain"]] = (r["D_to"], Decimal(r["Delta"])
+  D182: + Decimal(r["Delta_lo"] or "0"))
+### hp/chain_vs_series.py  tabs=3 dparse=3
+  T6: or a term the series lack. The rows of data/delta_qd.csv come first as the reference. --plant E adds E to every chain
+  T35: for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_qd.csv"))):
+  T55: rows = [(D, ref[D], "delta_qd.csv") for D in sorted(ref)] + [(v[0], v[1], os.path.basename(v[2])) for _, v in sorted(chain.items())]
+  D36: ref[float(r["D"])] = dd_parts.total(r)      # the parts are repr() of f64: read the doubles
+  D44: D = mp.mpf(m.get("D_str", repr(m["D"])))
+  D45: chain[float(D)] = (D, sum(mp.mpf(float(v[-1])) for v in parts) + plant, fo)
+### hp/compare_gamma_published.py  tabs=6 dparse=9
+  T29: Ours is the same quantity from our gamma and Delta: gamma from data/delta_dd_lowD.csv (D <= 8.25, the largest M with
+  T30: a gamma) or data/gamma_dd.jsonl and data/local/gamma_dd.jsonl (D >= 9, M 48), Delta from data/delta_all.csv. Our errors (below 1e-8, and unknown
+  T250: rows = [r for r in csv.DictReader(l for l in open(os.path.join(HERE, "data", "delta_dd_lowD.csv")) if not l.startswith("#"))]
+  T253: gam[float(r["D"])] = (float(r["gamma"]), f"data/delta_dd_lowD.csv M{r['M']}", int(r["M"]))
+  D252: if r["gamma"] and (float(r["D"]) not in gam or int(r["M"]) > gam[float(r["D"])][2]):
+  D253: gam[float(r["D"])] = (float(r["gamma"]), f"data/delta_dd_lowD.csv M{r['M']}", int(r["M"]))
+  D257: if "gamma" in r and r["D"] not in gam:
+  D258: gam[r["D"]] = (r["gamma"], f"data/{fn} M{r['M']}", r["M"])
+  D261: dl[float(r["D"])] = (sum(float(r[f"Delta_q{i}"]) for i in range(4) if r[f"Delta_q{i}"] != ""), "data/delta_all.csv")
+  D266: g, gs, _ = gam[float(D)]
+  D267: d, ds = dl[float(D)]
+  D290: out.append(dict(D=repr(float(D)), quantity=q, published_ref=ref, conditions=cond, published_lo=lo, published_hi=hi,
+### hp/compare_published.py  tabs=4 dparse=5
+  T3: holds, data/published_delta_enclosures.csv) against ours, in data/delta_published_compare.csv.
+  T7: At a published D that has a row of data/delta_all.csv, ours is that row (how "row", err the row's err). Elsewhere, ours
+  T53: rows = list(csv.DictReader(open(os.path.join(HERE, "data", "delta_all.csv"))))
+  T89: path = os.path.join(HERE, "data", "delta_published_compare.csv")
+  D34: from decimal import Decimal, getcontext
+  D37: return [(r["D"], str(Decimal(r["factor"]) * Decimal(r["value"])),
+  D54: by_d = {round(float(r["D"]), 6): r for r in rows}
+  D57: kinds[r["kind"]].append((mp.mpf(r["D"]), value(r)))
+  D73: near = min(rows, key=lambda r: abs(float(r["D"]) - d))
+### hp/data/loader_fix/attrib.py  tabs=1 dparse=0
+  T17: for line in list(open(os.path.join(WT, "hp", "data", "delta_dd.csv")))[1:]:
+### hp/data/loader_fix/cleaning_compare.py  tabs=1 dparse=0
+  T16: for line in list(open(os.path.join(WT, "hp", "data", "delta_dd.csv")))[1:]:
+### hp/data/loader_fix/oldrun.py  tabs=1 dparse=0
+  T18: for line in list(open(os.path.join(F.HERE, "data", "delta_dd.csv")))[1:]:
+### hp/dd_fits_mp.py  tabs=2 dparse=1
+  T11: The points come from hp/data/delta_dd.csv (export_dd.py), or with --scan=DIR from the runs' DIR/scan_up*.jsonl
+  T55: for line in list(open(os.path.join(HERE, "data", "delta_dd.csv")))[1:]:
+  D51: k = round(r["D"], 6)
+### hp/dd_fits.py  tabs=1 dparse=1
+  T7: session ended on 2026-10-26; the rows are what delta_dd.csv held, without the D where a Windows run superseded a
+  D25: pts[round(float(r["D"]), 6)] = float(r["Delta_hi"]) + float(r["Delta_lo"])
+### hp/dd_parts.py  tabs=10 dparse=11
+  T4: hp/data/delta_all.csv, delta_qd.csv and delta_series.csv store each part (Delta_q0..3, Delta_hi, Delta_lo) as repr() of
+  T201: """True for a row of data/delta_all.csv that track C is fitted on (#801, #1178 E1): the rows of kind dd (from D 8.25), qd and
+  T210: da, dq, ds = rows_of("hp/data/delta_all.csv"), rows_of("hp/data/delta_qd.csv"), rows_of("hp/data/delta_series.csv")
+  T220: csv_sites = [("track_c.py:70", "delta_all.csv", QD, 60), ("chain_vs_series.py:35", "delta_qd.csv", QD, 60),
+  D28: from fractions import Fraction
+  D108: return Fraction(int(man)) * Fraction(2) ** int(ex)
+  D112: """n rows of four parts with a known exact sum (Fractions of the doubles); the first row's first part is chosen so that
+  D119: gap = abs(Fraction(repr(q0)) - Fraction(q0))
+  D126: want = sum((Fraction(float(r[k])) for k in QD if r[k] != ""), Fraction(0))
+  D140: out.append(("P2 control: the text reading misses the first row by 1e-17 or more", miss[0] >= Fraction(1, 10 ** 17),
+  D141: f"first row misses by {float(miss[0]):.2e}, {sum(m >= Fraction(1, 10 ** 17) for m in miss)} of {len(rows)} rows by 1e-17 or more"))
+  D144: out.append(("P3 the first row's sum differs from the text reading by 1e-17 or more", change >= Fraction(1, 10 ** 17),
+### hp/delta_correction_check.py  tabs=2 dparse=12
+  T7: cd hp && python3 delta_correction_check.py [STATE.npz ...] [--run=T48-up70] [--csv=data/delta_dd.csv] [--every=1]
+  T164: path = opts.get("csv", os.path.join(HERE, "data", "delta_dd.csv"))
+  D11: against the exact -y.F (fractions.Fraction of the double-double inputs), L = 1409 (M 32, 10 nodes), |y_i| from 1e-2 to
+  D32: from fractions import Fraction
+  D64: """-y.F exactly, and sum |y_i F_i|, as Fractions"""
+  D65: tot, mag = Fraction(0), Fraction(0)
+  D67: p = (Fraction(a) + Fraction(b)) * (Fraction(c) + Fraction(d))
+  D75: err = abs(Fraction(c) - ex)
+  D76: return err <= Fraction(2 * U) * abs(ex) + Fraction(n / 8 + 13) * Fraction(2.0 ** -106) * mag, float(err)
+  D129: s = make_solver(meta["D"], meta["M"], nodes=meta["nodes"], kt=meta["kt"], kc=meta["kc"], ks=meta["ks"],
+### hp/err_classes.py  tabs=12 dparse=23
+  T2: """The class of every err_kind of data/delta_all.csv: a bound, an estimator or a cross-check (#1178), and the check that
+  T5: cd hp && python3 err_classes.py check [--table data/delta_all.csv] [--companion data/delta_err_terms.csv]
+  T50: C13 the companion table data/delta_err_terms.csv, which holds the six err_terms columns beside delta_all.csv's rows (GitHub
+  T51: does not render a CSV over 512 KB), has one row per row of delta_all.csv, in its order, each keyed by D, which is unique in
+  D70: from decimal import Decimal
+  D127: by = {r["D"]: r for r in comp}
+  D129: c = by.get(r["D"], {})
+  D252: bad.append(f"C1 D {r['D']}: err {r['err']} with no err_kind")
+  D256: bad.append(f"C1 D {r['D']}: err_kind {k!r} matches {len(hits)} registry lines")
+  D258: bad.append(f"C1 D {r['D']}: err_kind {k!r} has no err but its class is {hits[0]['class']!r}")
+  D260: bad.append(f"C1 D {r['D']}: err_kind {k!r} has an err but the registry says it records none")
+  D321: bad.append(f"C6 D {r['D']}: err_class {r['err_class']!r}, registry {hits[0]['class']!r} "
+### hp/err_rules.py  tabs=1 dparse=0
+  T1: """The err of the continuation double-double rows of hp/data/delta_all.csv (#1106's proposal, notes/ERR_SCATTER.md; #1178 M4),
+### hp/err_scatter.py  tabs=9 dparse=10
+  T117: """the 53 quad-double rows of data/delta_qd.csv: (D label, D as float, Delta as arb, the csv row)"""
+  T119: for r in csv.DictReader(open(os.path.join(DATA, "delta_qd.csv"))):
+  T127: for r in csv.DictReader(open(os.path.join(DATA, "delta_dd.csv"))):
+  T211: rows.append(("qd", len(qd), qd[0][1], qd[-1][1], p, s, sd, qd[0][3]["err"], "kernel gap, delta_qd.csv"))
+  D121: out.append((r["D"], float(r["D"]), y, r))
+  D130: out.append((r["D"], float(r["D"]), y, r))
+  D277: D = float(r["D"])
+  D280: changed.setdefault(r["run"], []).append(r["D"])
+  D282: err = float(r[3]["Delta_err"]) if MUT == "err" else float(err_rules.dd_err_max(float(r[0]), r[3]["dDelta_est"])[0])
+  D334: dm = {float(r["D"]): abs(float(r["dDelta"])) for r in rows}
+  D373: t = [r for r in t if r["ks"] == 130 and r["D"] >= 67.43]
+  D376: check("R5", th < 1e-20 and tc < 1e-20, f"{len(t)} records at ks 130 (D {min(r['D'] for r in t):.2f}-"
+### hp/exact_recip_check.py  tabs=2 dparse=12
+  T9: python3 exact_recip_check.py delta OFF.npz ON.npz [--csv data/delta_all.csv]
+  T451: rec, ok = cmd_delta(args[1], args[2], opt.get("csv", os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "delta_all.csv")))
+  D81: D = meta.get("D_str", meta["D"])
+  D196: rec = dict(cmd="miss", state=os.path.basename(path), D=tr.seg.D_str, ks=tr.seg.K, prec=prec, tol=tol, mutate=mutate,
+  D199: print(f"miss {os.path.basename(path)} D {tr.seg.D_str[:12]} ks {tr.seg.K} ({prec} bits{', --mutate=planted at k ' + str(k) if mutate else ''}): "
+  D221: print(f"plant {os.path.basename(path)} D {tr.seg.D_str[:12]} K {K}{' (transcription at ' + str(Kp) + ')' if mutate else ''}: "
+  D224: rec = dict(cmd="plant", state=os.path.basename(path), D=tr.seg.D_str, ks=tr.seg.K, prec=prec, tol=tol, mutate=mutate,
+  D237: return dl, str(meta.get("D_str", meta["D"])), meta
+  D252: rows.append(dict(D=r["D"], kind=r["kind"], err=r["err"], err_kind=r["err_kind"], state=r.get("state", "")))
+  D253: rows = sorted((r for r in rows if r["err"]), key=lambda r: abs(float(r["D"]) - float(mp.mpf(Da))))[:3]
+### hp/export_dd.py  tabs=4 dparse=11
+  T2: """Collect the double-double points from the continuation runs into hp/data/delta_dd.csv.
+  T10: |F|, largest |dDelta/dF| and dDelta_est that delta_dd.csv held for them, which reproduce those rows exactly. The
+  T80: # data/delta_dd_lowD.csv. The fits use D >= 10 and do not see these rows.
+  T128: out = os.path.join(here, "data", "delta_dd.csv")
+  D69: rows[round(float(r["D"]), 6)] = (dict(D=float(r["D"]), Delta=float(r["Delta_hi"]), Delta_lo=float(r["Delta_lo"]),
+  D77: rows[round(r["D"], 6)] = (r, run)
+  D87: if r["best"] and round(r["D"], 6) not in rows:
+  D88: rec = dict(D=r["D"], Delta=r["Delta_hi"], Delta_lo=r["Delta_lo"], F=r["F"], sens=[r["sens_max"] or float("nan")],
+  D89: dDelta_est=r["dDelta_est"], err=r["change_from_lower_M"], neighbours=NEIGHBOURS.get(r["D"]),
+  D91: rows[round(r["D"], 6)] = (rec, f"lowD-M{r['M']}" + ("" if r["resolved"] else "-unresolved"))
+  D109: if round(r["D"], 6) > LAST_SCAN + 1e-9:
+  D116: rows[round(r["D"], 6)] = (r, run)
+### hp/export_delta_all.py  tabs=81 dparse=190
+  T2: """Every computed value of Delta in one table, hp/data/delta_all.csv, one row per D from the low-D runs to the large-D
+  T5: cd hp && python3 export_delta_all.py RAWDIR [--verify] [--mutate=dd|qd|pinned|pinned_qd|gap|neighbours|cross
+  T10: cd hp && python3 export_delta_all.py RAWDIR --interp_check [--mutate=interp]
+  T11: cd hp && python3 export_delta_all.py RAWDIR --lam_screen [--mutate=lam|lam_pred]
+  D222: FITS_COLS = ["D"] + [f"{c}_{lab}" for lab in FITS.values() for c in ("diff", "how", "states")]
+  D284: pts = sorted((float(r["D"]), abs(float(r["shift"])), r["kind"]) for r in csv.DictReader(open(PROJ)))
+  D316: return dict([err_rules.check_term(float(r["D"])), ("unconverged", abs(float(r["dDelta_est"])))]), "sum", []
+  D318: return dict([err_rules.check_term(float(r["D"]))]), "max", [] if r["dDelta_est"] else ["unconverged"]
+  D325: DD_SECONDS[(round(float(r["D"]), 6), r["run"])] = r.get("seconds") or ""
+  D327: rows.append(dict(D=r["D"], Delta_q0=r["Delta_hi"], Delta_q1=r["Delta_lo"], Delta_q2="", Delta_q3="", kind="dd",
+  D348: D = float(D)
+  D367: terms["cut"] = freezing_cut.at(float(D))
+### hp/export_gamma.py  tabs=4 dparse=10
+  T3: at D below 62, in the record format of delta_all.csv (hp/err_classes.py).
+  T9: lowD   data/delta_dd_lowD.csv, the rows with a gamma: gamma at (D, M), M 48 to 128, D 3.5 to 8.2
+  T15: err_estimator, err_xcheck, err_rule, err_class and err_terms as in data/delta_err_terms.csv: err_terms is
+  T80: rows = [r for r in err_classes.read(os.path.join(HERE, "data", "delta_dd_lowD.csv")) if num(r["gamma"]) is not None]
+  D83: lower = [int(x["M"]) for x in rows if x["D"] == r["D"] and int(x["M"]) < int(r["M"])]
+  D86: g0 = num(next(x["gamma"] for x in rows if x["D"] == r["D"] and int(x["M"]) == max(lower)))
+  D88: out.append(make(r["D"], r["M"], r["gamma"], "lowD", r["source"], terms, missing))
+  D96: lower = [int(x["Mp"]) for x in rows if x["D"] == r["D"] and int(x["Mp"]) < int(r["Mp"])]
+  D99: g0 = num(next(x["gamma"] for x in rows if x["D"] == r["D"] and int(x["Mp"]) == max(lower)))
+  D103: sys.exit(f"gamma_tau_lowD.csv D {r['D']} M' {r['Mp']}: change {terms['gamma dM']:.6e}, the file's {stored}")
+  D104: out.append(make(r["D"], r["Mp"], r["gamma"], "tau", r["source"], terms, missing))
+  D114: by[round(r["D"], 6)] = (fn, r)
+### hp/export_lowD.py  tabs=6 dparse=16
+  T2: """Collect every double-double point below D = 8.25 (the low-D runs, cloud and local) into hp/data/delta_dd_lowD.csv, one
+  T3: row per (D, M). The best value at each D (the largest clean M) also goes into delta_dd.csv with the continuation runs'
+  T25: A best row with no lower M at its D has no change_from_lower_M. Its error estimate for delta_dd.csv (neighbour_err,
+  T175: """the rows of delta_dd_lowD.csv (dicts), sorted by D and M; tail_rule=False keeps a record whose series tail is above TAIL_MAX
+  D157: out.append(dict(D=m["D"], M=m["M"], Delta=[float(d["zh"][-1]), float(d["zl"][-1])], F=m["F"], converged=True,
+  D180: if r.get("converged") is False or r.get("Delta") is None or r.get("D", 99) >= 8.25:
+  D184: key = (round(r["D"], 6), int(r["M"]))
+  D201: gam = {(round(r["D"], 6), int(r["M"])): r["gamma"] for r in records("lowD_gamma*.jsonl") if r.get("gamma") is not None}
+  D220: rows.sort(key=lambda r: (r["D"], r["M"]))
+  D230: print(f"  D {r['D']}, M {r['M']}: tails {r['tail_c']:.1e}, {r['tail_h']:.1e} above {TAIL_MAX:g}, source {r['source']}")
+  D240: by[float(r["D"])][int(r["M"])] = (float(r["Delta_hi"]), float(r["Delta_lo"] or 0))
+  D329: if (s["D"], s["Mp"]) != (r["D"], r["M"]):
+### hp/export_lowD_tau_check.py  tabs=2 dparse=2
+  T16: table (uniform gamma at D 3.5 from data/delta_dd_lowD.csv and at D 3.15 from raw I1070-macm3) with either value at
+  T132: with open(os.path.join(HERE, "data", "delta_dd_lowD.csv")) as fh:
+  D133: g35 = next(float(r["gamma"]) for r in csv.DictReader(fh) if r["D"] == "3.5" and r["M"] == "128" and r["gamma"])
+  D134: D0 = r160["D"]
+### hp/export_pinned_qd.py  tabs=7 dparse=7
+  T2: """The quad-double Delta_full1 of the pinned solutions as exact sums, hp/data/delta_pinned_qd.csv, one row per record
+  T8: rebuilds every row from RAWDIR and data/delta_qd.csv and exits 1 on any difference from the written file. --mutate=repr
+  T13: f64 parts each. Delta_full1 is the exact sum of the eight parts (mpmath, 1200 bits, export_delta_all.full1_qd).
+  T19: quad-double Delta of data/delta_qd.csv at this D, the exact sum of its four parts (empty where none); minus_qd2, this
+  D59: qd = {round(float(r["D"]), 6): exact([float(r[f"Delta_q{i}"]) for i in range(4)])
+  D61: qd2 = {round(r["D"], 6): exact(r["Delta_q"]) for r in E.records(QD2) if r.get("conv")}
+  D62: dd = {pin: {round(r["D"], 6): exact([r["Delta_full1"], r["Delta_full1_lo"]])
+  D70: print(f"mutated: D {r['D']} pin {pin}, its parts summed as their shortest decimal forms")
+  D76: sys.exit(f"D {r['D']}: {len(sols[k])} records, expected two pins")
+  D77: rows.append(dict(D=E.fmt(r["D"]), pin=str(pin), F_full=E.fmt(r["F_full"]), dz=E.fmt(r["dz"]),
+  D98: print(f"DIFFERS: row {i + 1} (D {(h or w)['D']} pin {(h or w)['pin']}): {', '.join(cols)}")
+### hp/export_qd.py  tabs=2 dparse=5
+  T2: """The quad-double values of Delta at large D into hp/data/delta_qd.csv: the full system (kfreeze 13) converged in
+  T129: out = os.path.join(HERE, "data", "delta_qd.csv")
+  D59: k = key_of(r["D"])
+  D85: old.setdefault(key_of(r["D"]), []).append((r["Delta_q"], f"T84-mac/{os.path.basename(f)}:{r['state']}"))
+  D90: old.setdefault(key_of(r["D"]), []).append((r["Delta_q"], f"T81/{os.path.basename(f)}"))
+  D94: old.setdefault(key_of(r["D"]), []).append((r["Delta_q"], f"qd2start-mac/second.jsonl:{r['state']}"))
+  D136: print(f"  D {float(r['D']):8.4f} Delta {r['Delta_q0']} {float(r['Delta_q1']):+.6e} {float(r['Delta_q2']):+.3e}  solutions "
+### hp/find_lost_scans.py  tabs=4 dparse=0
+  T8: Probes: the 757 rows of hp/data/delta_dd.csv whose run is a cloud run; their Delta to 11 decimals.
+  T12: a file with at least 5 distinct probes is "likely". Copies of delta_dd.csv and files tracked in a repository found
+  T153: if b.endswith(TEXT) and not b.startswith("delta_dd"):
+  T242: P, n = probes(os.path.join(HERE, "data", "delta_dd.csv"))
+### hp/fold_cancel.py  tabs=1 dparse=1
+  T69: return LS.lam_series(Db, c, M), LS.delta_series(jp)
+  D124: if ok and all(abs(D0 + x[0] - float(DSTAR)) <= LS.TOL and 1.25 <= x[1] <= 1.75 for x in e):
+### hp/fold_est_903.py  tabs=1 dparse=13
+  T179: Db, c = fm.delta_series(f)
+  D180: if not dmin <= float(Db) <= dmax:
+  D185: e["D"], e["Dmp"], e["file"] = float(Db), Db, os.path.basename(f)
+  D189: float(Db), e["M1"]["n"], g(e["M1"]["med"]), g(e["M1"]["half"], "%.1e"), g(e["M1"]["mu"], "%.4f"),
+  D210: seed = 903 + int(round(float(Db) * 1000)) % 100000
+  D229: ctrl = [r for r in r603 if 258.9 <= r["D"] <= 259.84]
+  D245: near = min(r603, key=lambda q: abs(q["D"] - r["D"]))
+  D246: r["ref_D"], r["ref_Dstar"] = near["D"], near["Dstar"]
+  D251: r["D"], g(r["Dstar"], "%.8f"), g(r["err"], "%.1e"), g(worst, "%.1e"), "yes" if r["counted"] else "no",
+### hp/fold_mirror.py  tabs=2 dparse=10
+  T162: def delta_series(path):
+  T474: Db, c = delta_series(jp)
+  D166: return mp.mpf(m["D_str"]), [mp.fsum(mp.mpf(float(z[k][n][-1])) for k in ks) for n in range(z[ks[0]].shape[0])]
+  D174: D = mp.mpf(meta["D_str"])
+  D478: j = min((k for k in range(len(ser)) if k != i), key=lambda k: abs(float(ser[k][0]) - (float(Db) - PAIR)))
+  D521: if only is not None and round(float(Db), 4) not in only:
+  D526: b = float(Db)
+  D585: b = float(Db)
+  D623: table.append(dict(D=float(D), mirror=mp.nstr(mean, 17), err=float(err), mirror_M1=mp.nstr(v1, 17),
+  D680: ser = {"%.4f" % float(Db): (Db, c) for Db, c, _ in base_inputs(raw, None, 0)}
+### hp/fold_plan.py  tabs=1 dparse=0
+  T54: return FM.delta_series(os.path.join(raw, *sub, "jet_pin3_D%s.npz" % D))
+### hp/form_s.py  tabs=9 dparse=56
+  T21: in double-double on form S to --tol; prints Delta_S - Delta_A and Delta_S against hp/data/delta_all.csv at the
+  T414: def delta_csv(D, path=os.path.join(HERE, "data", "delta_all.csv")):
+  T415: """(Delta, err, kind) of delta_all.csv's row at D (within 1e-6), or None"""
+  T479: + (f", - delta_all ({row[2]}, err {row[1]:.1e}) {mp.nstr(dcsv, 3)}" if row else ""), flush=True)
+  D152: return int(np.ceil(1.5 * (float(D) - 2.0))) + 20
+  D184: n = float(D) - 2.0
+  D192: n = float(D) - 2.0
+  D203: n1 = float(D) - 3.0
+  D237: D = mp.mpf(meta["D_str"])
+  D304: rec = dict(D_str=meta["D_str"], form="S", system=system, M=int(meta["M"]), K=len(meta["nodes"]),
+  D342: D = mp.mpf(meta["D_str"])
+  D418: if abs(float(r["D"]) - D) < 1e-6:
+### hp/formula_cut_fit.py  tabs=8 dparse=2
+  T9: weighted design has condition 1e11-1e14, and float64 fits of it are wrong. The points: hp/data/delta_dd.csv (no
+  T10: unresolved runs) and the resolved best rows of hp/data/delta_dd_lowD.csv; sigma is Delta_err (low-D rows: the change
+  T37: """hp/data/delta_dd.csv and delta_dd_lowD.csv as at `commit`, in a temporary hp/data; returns that hp directory"""
+  T42: for f in ("delta_dd.csv", "delta_dd_lowD.csv"):
+  D54: D = round(float(r["D"]), 6)
+  D62: D = round(float(r["D"]), 6)
+### hp/formula_cut.py  tabs=1 dparse=2
+  T95: for r in csv.DictReader(l for l in open(os.path.join(HERE, "data", "delta_dd_lowD.csv")) if not l.startswith("#"))
+  D94: m48 = [(float(r["D"]), float(r["Delta_hi"]) + float(r["Delta_lo"] or 0))
+  D96: if r["M"] == "48" and r["resolved"] == "0" and 4.0 < float(r["D"]) < 8.25 and float(r["D"]) not in (5.0, 6.0, 8.0)]
+### hp/formula_refit.py  tabs=3 dparse=2
+  T6: Data: the rows of kind dd of data/delta_all.csv with 4 <= D <= 67.78 (Delta = the sum of the parts), weights 1/max(err, FLOOR).
+  T47: """[(D, Delta as mpf, err)] of the dd rows of delta_all.csv in D 4 to 67.78"""
+  T49: for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_all.csv"), encoding="utf-8")):
+  D50: if r["kind"] == "dd" and DLO <= float(r["D"]) <= DHI:
+  D52: out.append((float(r["D"]), d, float(r["err"])))
+### hp/fractional_powers.py  tabs=2 dparse=0
+  T74: """{D: Delta_err} of the continuation rows of delta_dd.csv, keyed as dd_fits_mp.load_points keys them."""
+  T76: for line in list(open(os.path.join(HERE, "data", "delta_dd.csv")))[1:]:
+### hp/freezing_cut_dd.py  tabs=3 dparse=11
+  T193: """the dd rows of data/delta_all.csv with a check err (the constant or its step envelope) and D in [lo, hi)"""
+  T194: with open(os.path.join(HERE, "data", "delta_all.csv"), newline="") as fh:
+  T196: if r["source"].startswith("data/delta_dd.csv") and r["err_kind"].startswith("check") and lo <= float(r["D"]) < hi)
+  D103: row = dict(D=repr(r13["D"]), Delta13=mp.nstr(total(r13["Delta_q"]), 30), Delta_none=mp.nstr(dn, 30),
+  D146: return interp([float(r["D"]) for r in rows], [float(r[col]) for r in rows], D)
+  D156: d0, c0 = float(rows[-1]["D"]), float(rows[-1]["c13"])
+  D196: if r["source"].startswith("data/delta_dd.csv") and r["err_kind"].startswith("check") and lo <= float(r["D"]) < hi)
+  D216: nodes.append((r13["D"], float(c13), float(sh), float(c13 - sh)))
+  D248: print(f"mutated: the c13 of D {have[0]['D']} read as {have[0]['c13']}")
+  D253: print(f"DIFFERS: D {w['D']}: {w} against {h}")
+  D275: c13s[n] = (stages[13]["D"], c)
+### hp/freezing_cut.py  tabs=1 dparse=9
+  T2: """The freezing cut's size by D, hp/data/freezing_cut.csv, and its interpolation for the rows of data/delta_all.csv (#1176).
+  D71: D = r13["D"]
+  D72: if rn["D"] != D:
+  D73: sys.exit(f"{d}: D {D} of {tag13} against {rn['D']} of {tagn}")
+  D122: return interp([float(r["D"]) for r in rows], [float(r[col]) for r in rows], D)
+  D127: r = min(_rows(rows), key=lambda r: abs(float(r["D"]) - D))
+  D128: return float(r[col]), float(r["D"])
+  D144: print(f"mutated: the c13 of D {have[0]['D']} read as {have[0]['c13']}")
+  D149: print(f"DIFFERS: D {w['D']}: {w} against {h}")
+### hp/frontier_audit.py  tabs=5 dparse=47
+  T25: the states from 253.64 to 259.74; exit 1 when one is not covered. held: data/delta_fits.csv's degree differences
+  T135: delta_all.csv); past 245.64 the same law continued"""
+  T493: # ---- the held fit's degree response (data/delta_fits.csv) against each chain_fit state's p_min ----
+  T498: fits = {round(float(r["D"]), 5): r for r in csv.DictReader(open(os.path.join(here, "data", "delta_fits.csv")))}
+  D58: out[m["D"]] = dict(Delta=mp.fsum(mp.mpf(float(x)) for x in parts), folder=d,
+  D106: step[round(a["D"], 6)] = dict(a=a["a"], refused=len(att) - 1, moved=a.get("moved"))
+  D163: r["D"], f(r["chain_minus_series"], "%+.3e"), r["err"], "%+.2e" % r["local_residual"],
+  D176: return {"1/p_min": 1 / r["min_pivot"], "|z_N|": r["zN"], "exp(D)": math.exp(r["D"] - 245), "od_F": r["od_F"],
+  D184: R = [r for r in rows if lo <= r["D"] <= hi and r.get(dep_key) is not None and r[dep_key] != 0]
+  D212: Ds = [r["D"] for r in rows]
+  D230: K = float(np.median([abs(r["dep_real"]) * r["min_pivot"] for r in rows if 245.6 <= r["D"] <= 253.75]))
+  D232: "S (smooth, envelope K/p_min, oscillating)": lambda r: K / r["min_pivot"] * math.cos(2.3 * (r["D"] - 246.9)),
+### hp/i1087/chain_vs_ladder.py  tabs=3 dparse=7
+  T3: CSV). Chain points come from delta_all.csv's chain_fit rows, from a chain's anm_run.jsonl records (each converged
+  T7: cd hp && python3 i1087/chain_vs_ladder.py PRED.csv (data/delta_all.csv | LEG/anm_run.jsonl | control_M.csv ...)
+  T10: Prints and writes D, Delta_chain, Delta_pred, E (the prediction's bar), chain - pred and, for delta_all rows, the row's
+  D4: step's accepted attempt: D_str, Delta), or from held_control.py's control_<arm>.csv (its converged rows). A point is
+  D28: pts.append((r["D"], r["Delta"], "", f"{os.path.basename(p)} arm {r['arm']}"))
+  D30: pts.append((r["D"], r["Delta"], r["err"], r["source"]))
+  D38: pts.append((a["D_str"], a["Delta"], "", os.path.relpath(p)))
+  D53: pred = [(float(r["D"]), mp.mpf(r["Delta_pred"]), r["E"]) for r in csv.DictReader(open(argv[0]))]
+  D61: rows.sort(key=lambda r: float(r["D"]))
+  D64: print(f"{float(r['D']):12.6f} {r['diff']:>13} {float(r['E']):8.1e} {r['err_row']:>8}")
+### hp/i1087/ladder_band.py  tabs=6 dparse=8
+  T2: """data/ladder_fit_band.csv: the ladder fit's Delta and E at the D of the band D 253-260's weak rows (#1177 step 3, option C).
+  T5: cd hp && python3 i1087/ladder_band.py PREFIX.csv [--out=data/ladder_fit_band.csv]
+  T8: its coverage check and its two controls) is run once for every D wanted. This script turns its csv into the file export_delta_all.py reads:
+  T12: takes the fit's value (the band's weak rows, the series rows of D 260 to 390, the held-bias rows of D 400, 2828.43 and 5656.85). "input" is the finger
+  D30: d = float(D)
+  D47: if r["D_str"] in seen:
+  D48: raise SystemExit(f"D {r['D_str']} twice")
+  D49: seen.add(r["D_str"])
+  D50: rows.sort(key=lambda r: float(r["D_str"]))
+  D55: w.writerow(dict(D=r["D_str"], Delta=r["Delta_pred"], E=r["E"], F=r["F"], h=r["h"], s=r["s"], central=r["central"],
+  D56: n_cands=r["n_cands"], n_records=r["n_records"], use=use_of(r["D_str"]), input=fp))
+  D57: n = {u: sum(1 for r in rows if use_of(r["D_str"]) == u) for u in ("row", "check", "open")}
+### hp/i1107/negn_poscheck.py  tabs=3 dparse=2
+  T5: table rows nearest in e, mpmath) from hp/data/delta_all.csv, and compared. The interpolation's own error is
+  T9: python3 negn_poscheck.py OUT [--tag pos|hp] [--bar 1e-9] [--csv ../data/delta_all.csv] [--write CMP.csv]
+  T53: ap.add_argument("--csv", default=os.path.join(HERE, "..", "data", "delta_all.csv"))
+  D27: D = mp.mpf(r["D"])
+  D29: rows[r["D"]] = (e, mp.mpf(r["Delta"]))
+### hp/import_precision.py  tabs=1 dparse=4
+  T32: "hp/anm_run.py", "hp/dd_fits_mp.py", "hp/dinf_budget.py", "hp/dz0_weak.py", "hp/export_delta_all.py",
+  D15: (C) Reseeder keeps D: at the default 15 digits, Reseeder(meta, D) with D_str as a string, and with D parsed at 60
+  D16: digits, stores D within 1e-45 of D_str.
+  D186: """(C): at 15 digits, Reseeder stores D_str's digits whether D comes as the string or as a 60-digit mpf"""
+  D210: return ok == "1", f"|D - D_str| {err} (bound 1e-45)"
+### hp/jump.py  tabs=11 dparse=24
+  T6: the fit is evaluated at the target D. Delta is Track C's series value at that D (hp/data/delta_all.csv, kind
+  T7: series, or hp/data/delta_replaced.csv where a ladder_fit row holds the D), or the fit's with --delta fit. The segments are planned at the guess at --p
+  T114: def series_delta(D, path=os.path.join(HERE, "data", "delta_all.csv"), replaced=os.path.join(HERE, "data", "delta_replaced.csv")):
+  T115: """Track C's series value at D from delta_all.csv (kind series) or, where a ladder_fit row holds the D, from delta_replaced.csv, the
+  D63: n = float(D) - 2.0
+  D93: n = float(D) - 2.0
+  D104: n = float(D) - 2.0
+  D122: if r["kind"] == "series" and abs(float(r["D"]) - float(D)) < 1e-9:
+  D133: ser = {r["D"]: r for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_series.csv"))) if r["use"] == "row"}
+  D136: held |= {float(r["D"]) for r in csv.DictReader(open(os.path.join(HERE, "data", f))) if r["kind"] == "series"}
+  D140: if float(D) in held:
+  D207: n = float(D) - 2.0
+### hp/kf21_rows.py  tabs=8 dparse=14
+  T3: hp/data/delta_kf21.csv (#1176).
+  T15: RAWDIR is a clone of the raw-data repository. Without an option the script writes data/delta_kf21.csv; --verify
+  T24: err = the kernel gap + |c21| + the route difference. The kernel gap is data/delta_qd.csv's (the largest measured
+  T63: CSV = os.path.join(HERE, "data", "delta_kf21.csv")
+  D136: return [f"{t}_k{k}" for k in ((17, 21) if float(D) in PROBE else (13, 17, 21))]
+  D143: if float(D) in ONESTEP_ROWS:
+  D144: s = json.loads(open(os.path.join(raw, ONESTEP_ROWS[float(D)][1])).readline())
+  D168: qd = {r["D"]: r for r in csv.DictReader(open(QD))}
+  D170: c21 = {float(r["D"]): mp.mpf(r["c21"]) for r in freezing_cut.load()}
+  D177: Df = float(D)
+  D183: if any(r["D"] != Df for r in recs):
+  D184: sys.exit(f"D {D}: the stage records' D differ: {[r['D'] for r in recs]}")
+### hp/ladder_fit.py  tabs=2 dparse=5
+  T57: residual), sigma = export_delta_all.direct_err's err (for a ladder record its err_sum; main's export_delta_all.py reads
+  T752: import export_delta_all as X
+  D167: _D = [float(v) for v in args["D"].split(",")]
+  D769: print("full record %s (D %s) left out: %s" % (src, r["D_str"], ek))
+  D771: D = round(float(r["D_str"]), 9)
+  D775: best[D] = (key, (v, float(e), src, ek, r["D_str"]))
+  D920: fh.write(json.dumps(dict(D_str=repr(float(d)), system="full", valid=True, Delta_parts=parts,
+### hp/ladder_record.py  tabs=1 dparse=2
+  T31: fields export_delta_all.py's direct rows read: system "full", Delta_parts, F_check and its precision,
+  D145: rec = dict(D_str=meta["D_str"], form="S", system="full", method="ladder", M=int(meta["M"]), kfreeze=meta.get("kfreeze"),
+  D206: keys = ("D_str", "Delta", "kstar", "err_resid", "err_tail") + tuple(f"err_xcheck_{n}" for n in XCHECKS) + ("err_sum",)
+### hp/ladder_seconds.py  tabs=1 dparse=4
+  T1: """The compute seconds of each #1098 ladder point, from the stage logs that built its record (#1098, delta_all.csv's
+  D78: rows = [r for r in rows if not (r["D"] == "8000" and r["stage"] == "tail")]
+  D83: print(f"MISSING: D {r['D']} {r['stage']} {r['log']}")
+  D89: print(f"NO STEPS: D {r['D']} {r['stage']} {r['log']}")
+  D91: pts.setdefault(r["D"], {k: 0.0 for k in STAGES})[r["stage"]] += s
+### hp/lam_frontier.py  tabs=6 dparse=33
+  T26: screen: export_delta_all.lam_screen's polynomial (degree SCREEN_DEG through SCREEN_N neighbours) on lam_g and on
+  T45: from export_delta_all import SCREEN_DEG, SCREEN_N
+  T76: """[(D, lam_g)] of chain_fit's backbone states (delta_all.csv's state column) from lo to the frontier"""
+  T78: for r in [*csv.DictReader(open(os.path.join(HERE, "data", "delta_all.csv"))), *csv.DictReader(open(os.path.join(HERE, "data", "delta_replaced.csv")))]
+  D61: D = mp.mpf(meta["D_str"]) if "D_str" in meta else mp.mpf(meta["D"])
+  D79: if r["kind"] == "chain_fit" and lo <= float(r["D"]) <= FRONT + 1e-9 and r["state"]:
+  D101: return mp.mpf(m["D_str"]), c, M
+  D140: rows.append(dict(D=float(D), d=float(d), T=float(T), ratio=float(abs(d) / (10 * T + mp.mpf("1e-30")))))
+  D158: tab = [dict(D=float(D), min_pivot=pm[round(float(D), 6)]) for D, _, _ in st
+  D159: if 245.6 <= D <= 255.8 and round(float(D), 6) in pm]
+  D166: sgn = {round(float(D), 6): rng.choice((-1, 1)) for D in grid}
+  D179: jet[0] += cN * raw_eps.get(round(float(Db), 6), 0)
+### hp/lam_gauge_fit.py  tabs=1 dparse=3
+  T100: """(D, lam_g - fit, state) of the table's superseded rows (delta_all.csv's I461 states past D 225.13), against the
+  D88: pts = sorted((mp.mpf(r["D_str"]) if r["D_str"] else mp.mpf(float(r["D"])), mp.mpf(r["lam_g"])) for r in rows)
+  D105: D = mp.mpf(r["D_str"]) if r["D_str"] else mp.mpf(float(r["D"]))
+  D170: + junk.get(round(float(D), 3), 0) + (step[1] if D < step[0] else 0)) for D in grid]
+### hp/lam_gauge.py  tabs=14 dparse=20
+  T19: python3 hp/lam_gauge.py errs [--csv=CSV]             Delta_err, Delta_err_kind from delta_all.csv (#765)
+  T340: ("csv", "hp/data/delta_all.csv", None),
+  T341: # the states delta_all.csv named at the table's first build (95b736d4) and names no longer: #461's chain states
+  T344: ("csv_at", "95b736d4:hp/data/delta_all.csv", None),
+  D8: n = D - 2 from meta D_str when the state has it (the chain's D in mpmath precision), else from the float D, which is
+  D97: D = mp.mpf(meta["D_str"]) if "D_str" in meta else mp.mpf(meta["D"])
+  D129: n = meta["D"] - 2
+  D135: return U * (8 * (meta["D"] - 3) + int(meta["M"]) * c1max + 4)
+  D157: print(f"{p}: D {m.get('D_str', m['D'])} M {r['M']} K {r['K']} parts {len(r['parts'])}")
+  D181: if r["meta"]["D"] != 4.0:
+  D182: sys.exit(f"rt: the state is at D {r['meta']['D']}, not 4")
+  D214: D, grid = float(d["D"]), [int(d["Nt"]), int(d["N"])]
+### hp/lam_singularity.py  tabs=3 dparse=6
+  T80: def delta_series(path):
+  T228: ed = est(delta_series(jp)[1:])
+  T269: dl = amplitude(delta_series(jp)[1:], D0)
+  D116: return all(x is not None and abs(D0 + x[0] - float(DSTAR)) <= TOL and 0.25 <= x[1] <= 0.75 for x in e)
+  D149: s1 = float(DSTAR) - D0 + shift
+  D154: A = amp * math.sqrt(float(DSTAR) - D0)
+  D175: nxt = [p for p in nxt if float(p.rsplit("_D", 1)[1][:-4]) > float(Db) + 1e-9]
+  D206: D0, float(DSTAR) - D0, row(D0, (res["S"]["ratio"], res["S"]["dlog"])), "meets" if res["S"]["meets"] else "misses",
+  D225: D0 = float(Db)
+### hp/largeD_continuation.py  tabs=1 dparse=14
+  T63: return list(csv.DictReader(open(os.path.join(HERE, "data", "delta_dd.csv"))))
+  D59: return sorted((load(p)[2]["D"], p) for p in glob.glob(os.path.join(STATES, "up*_D*.npz")))
+  D100: D0 = load(start)[2]["D"]
+  D101: nxt = sorted((float(r["D"]), float(r["Delta_hi"]), float(r["Delta_lo"])) for r in rows
+  D102: if r["run"] == "up13" and float(r["D"]) > D0 + 1e-9)[:2]
+  D108: pts = {round(load(p)[2]["D"], 6): p for p in glob.glob(os.path.join(base, "ladder", "x*", "dd_D*.npz"))}
+  D127: got = [p for p in glob.glob(os.path.join(d, "dd_D*.npz")) if abs(load(p)[2]["D"] - Dk) < 1e-9]
+  D162: ref = {round(r["D"], 6): r for r in recs.get("dd", [])}
+  D167: key = round(r["D"], 6)
+### hp/lowD_logslope.py  tabs=2 dparse=1
+  T2: """The local log-slope L(D) = (D - 3) Delta'/Delta of the low-D points (data/delta_dd_lowD.csv, the largest M at each
+  T24: rows = [r for r in csv.DictReader(l for l in open(os.path.join(HERE, "data", "delta_dd_lowD.csv")) if not l.startswith("#"))]
+  D27: D, M = float(r["D"]), int(r["M"])
+### hp/parts_diff.py  tabs=2 dparse=2
+  T9: that has a stored counterpart there (delta_series.csv, track_c_fold.json, chain_fit_vs_series.txt) is compared to it first,
+  T21: STORED = {"delta_series.csv": "delta_series.csv", "track_c_fold.json": "track_c_fold.json",
+  D18: from fractions import Fraction
+  D53: s = lambda r: Fraction(float(r["Delta_q0"])) + Fraction(float(r["Delta_q1"] or 0))      # noqa: E731
+### hp/parts_quoted.py  tabs=1 dparse=0
+  T82: return [h for h in idx.get(k, []) if h[0] != "hp/data/delta_series.csv"] if k else []
+### hp/plot_big_picture.py  tabs=6 dparse=17
+  T7: 1. every D has its own critical solution and echo period: Delta(D) from data/delta_all.csv;
+  T9: highest chain_fit D of data/delta_all.csv, or with --front fits the comparison frontier) and the size of each
+  T19: degree on the chain (delta_all.csv's err, err_kind check and fits).
+  T92: rows = list(csv.DictReader(open(os.path.join(HERE, "data", "delta_all.csv"))))
+  D93: rows += [r for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_replaced.csv"))) if float(r["D"]) <= D_top + 1e-9]   # the chain row a direc
+  D95: dfull = sorted((float(r["D"]), float(r["Delta_q0"])) for r in rows if r["kind"] in full_kinds)
+  D96: dchain = sorted((float(r["D"]), float(r["Delta_q0"])) for r in rows if r["kind"] == "chain_fit"
+  D97: and float(r["D"]) <= D_top + 1e-9)                      # the chain to the front the figure is drawn at
+  D99: err_full = sorted((float(r["D"]), float(r["err"])) for r in rows if r["kind"] == "dd" and r["err_kind"].startswith(("check", "unconverged")))
+  D100: err_chain = sorted((float(r["D"]), float(r["err"])) for r in rows if r["kind"] == "chain_fit" and r["err_kind"].startswith("fits")
+  D105: D_front = float(mf["D"])
+  D110: gD = sorted({float(r["D"]) for r in grip})
+### hp/plot_conditioning.py  tabs=3 dparse=5
+  T7: the error bar on Delta   the err column of data/delta_all.csv for the chain (kind chain_fit, err_kind fits, the
+  T90: rows = [*csv.DictReader(open(os.path.join(HERE, "data", "delta_all.csv"))), *(r for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_replace
+  T154: hgt = footnote(svg, ["error bar: hp/data/delta_all.csv (chain_fit, err_kind fits)",
+  D87: cond = [(float(r["D"]), float(r["pivot_max"]) / float(r["pivot_min"])) for r in piv]
+  D88: pmin = [(float(r["D"]), float(r["pivot_min"])) for r in piv]
+  D89: pmax = [(float(r["D"]), float(r["pivot_max"])) for r in piv]
+  D90: rows = [*csv.DictReader(open(os.path.join(HERE, "data", "delta_all.csv"))), *(r for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_replace
+  D91: fits = [(float(r["D"]), float(r["err"])) for r in rows if r["kind"] == "chain_fit" and r["err_kind"].startswith("fits")]
+### hp/plot_dropoffs.py  tabs=2 dparse=11
+  T4: Top: each large-D run's step in D (the records of plot_point_spacing.py: data/delta_dd.csv, the cloud pilot and T48),
+  T121: height = footnote(svg, ["steps: data/delta_dd.csv, data/large_d (plot_point_spacing.py)", "u·κ: hp/stall_margin.py runs in T76 " + (rev or "?")],
+  D55: pts[(r["pin"], round(r["D"], 4))] = dict(D=r["D"], pin=r["pin"], uk=r["dirs"][0]["u_kappa"])
+  D56: by = {p: sorted((v for v in pts.values() if v["pin"] == p), key=lambda v: v["D"]) for p, _ in PINS}
+  D57: fit = [v for v in by[None] if v["D"] <= 67.8]
+  D58: b, a = np.polyfit(np.log([v["D"] - 2 for v in fit]), np.log([v["uk"] for v in fit]), 1)
+  D64: pred[p] = dict(D_from=last["D"], uk=last["uk"], D_cross=2 + (last["D"] - 2) * (1 / last["uk"]) ** (1 / b))
+  D69: allh = [dict(D=r["D"], uk=r["dirs"][0]["u_kappa"], kappa=r["dirs"][0]["kappa"], F=r["F"]) for r in (jl(up6) if os.path.isfile(up6) else [])
+  D71: out = dict(slope=b, cross_dd=cross_dd, cross_qd=cross_qd, pinned=pred, u_kappa_67_74=[v["uk"] for v in by[None] if abs(v["D"] - 67.7422) < 1e-3][0],
+  D72: u_kappa_60_97=[v["uk"] for v in by[None] if abs(v["D"] - 60.9656) < 1e-3][0], all_harmonics=allh)
+### hp/plot_echo_harmonics.py  tabs=1 dparse=1
+  T9: through the period. STATE defaults to the chain's front (chain_front.py: the highest chain_fit D of data/delta_all.csv,
+  D55: M, D = int(meta["M"]), float(meta["D"])
+### hp/plot_error_methods.py  tabs=6 dparse=6
+  T12: data/delta_all.csv, data/delta_published_compare.csv, data/published_vs_series.txt, data/chain_fit_shift.txt and
+  T146: h = footnote(svg, ["notes/LIT_REVIEW.md", "notes/DINF_ANALYTIC.md", "README.md", "hp/data/delta_all.csv (raw 987f15c)"],
+  T175: rows = list(csv.DictReader(open(os.path.join(HERE, "data", "delta_all.csv"))))
+  T176: rows += [r for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_replaced.csv"))) if r["kind"] == "chain_fit" and float(r["D"]) <= xaxis[1]] 
+  D176: rows += [r for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_replaced.csv"))) if r["kind"] == "chain_fit" and float(r["D"]) <= xaxis[1]] 
+  D180: steps = sorted((float(r["D"]), abs(float(r["dDelta"])))
+  D188: if r["err"] and float(r["err"]) > 0 and float(r["D"]) <= xaxis[1] and r["kind"] in shape:
+  D189: b = (r["kind"], int(60 * math.log(float(r["D"]) / 3) / math.log(220 / 3)))
+  D192: ours = sorted((float(r["D"]), float(r["err"]), r["kind"], r["err_kind"]) for r in best.values())
+  D193: diffs = {ref: [(float(p["D"]), abs(float(p["diff"]))) for p in pub if p["published_ref"] == ref and p["diff"]]
+### hp/plot_errors.py  tabs=5 dparse=14
+  T7: Data: data/delta_dd.csv (export_dd.py: Delta_err of the dM rows, dDelta_est, run, F) and data/fit_residuals.csv
+  T45: return subprocess.check_output(["git", "log", "-1", "--format=%h", "--", "data/delta_dd.csv"], cwd=HERE,
+  T83: height = footnote(svg, [f"Δ: hp/data/delta_dd.csv (Delta_err of the dM rows) at choptuik-large-d {commit}"],
+  T156: height = footnote(svg, [f"Δ and Newton corrections: hp/data/delta_dd.csv at choptuik-large-d {commit}",
+  D52: low = [dict(D=float(r["D"]), run=r["run"], err=float(r["Delta_err"])) for r in rows
+  D65: pts = dodge_markers({0: {r["D"]: (xmap(r["D"]), ymap(math.log10(r["err"]))) for r in low}})[0]
+  D73: marker(svg, "triangle" if r["bad"] else "circle", *pts[r["D"]], SERIES[0],
+  D74: f"D = {r['D']:g}, M = {r['M']}: Δ changed by {sci(r['err'])}"
+  D76: print(f"{r['D']:8g} {r['M']:>5} {r['err']:9.1e}  {'not resolved, flagged' if r['bad'] else 'resolved'}")
+  D79: callout(svg, *pts[r["D"]], f"D = {r['D']:g}: not resolved at M = {r['M']}", dx=26, dy=-14)
+  D81: callout(svg, *pts[r["D"]], f"D = {r['D']:g}, M = {r['M']}: {sci(r['err'], 0)}", dx=-26, dy=-26)
+  D82: warnings = [f"D = {r['D']:g}: not resolved at M = {r['M']}, its row is flagged as not usable" for r in flagged]
+### hp/plot_fit_steps.py  tabs=1 dparse=7
+  T11: 4. the fit extended past the chain's front (chain_front.py: the highest chain_fit D of data/delta_all.csv, or with
+  D97: pts = [p for p in full_states(a.raw) if float(p["D"]) >= float(fitd["Dmin"]) - 1e-6]
+  D102: p = min(pts, key=lambda r: abs(float(r["D"]) - D0))
+  D104: ex.append((float(p["D"]), coeffs(np.asarray(z[:M], float), M, ks)))
+  D107: D_front = float(mf["D"])
+  D112: a5 = {deg: [f.values(float(D), [5])[0][0] for D in Dgrid] for deg, f in fits.items()}
+  D224: alldots = pa.capture(svg, lambda: [marker(svg, "circle", xR(float(r["D"])), yR(r["c"]["5a"]), SERIES[2],
+  D225: f"D {float(r['D']):.2f}: a5 {r['c']['5a']:.6e}") for r in pts])
+### hp/plot_lowD_limits.py  tabs=2 dparse=9
+  T7: and Bland's D = 3.02 point as they cite it. Our double-double points from hp/data/delta_dd_lowD.csv, and with RAWDIR
+  T127: srcs = ["hp/data/delta_dd_lowD.csv (hp/export_lowD.py)" + ("; T100-win2/down25e.jsonl" if t100 else ""),
+  D31: c_sc = p305["Delta"] / (p305["D"] - 3) ** sc["alpha"]
+  D35: "scaling": (f"their scaling exponent {sc['alpha']}, through D = {p305['D']}", lambda D: c_sc * (D - 3) ** sc["alpha"]),
+  D54: if best is None or (r["Mn"], -abs(r["D"] - 3.044375)) > (best["Mn"], -abs(best["D"] - 3.044375)):
+  D56: return (best["D"], best["Delta"] + best.get("Delta_lo", 0.0), best["Mn"]) if best else None
+  D90: sp = math.sqrt(p305["D"] - 3)
+  D92: marker(svg, "triangle", xm(sp), ym(p305["Delta"]), SERIES[2], f"Ecker et al., text: D = {p305['D']}, Δ ≈ {p305['Delta']}")
+  D93: sb = math.sqrt(bl["D"] - 3)
+  D96: marker(svg, "diamond", xm(sb), ym(bl["Delta"]), SERIES[4], f"Bland 2007, thesis Table 4.4: D = {bl['D']}, Δ = {bl['Delta']} ± {bl['err']}")
+### hp/plot_lowD_logslope.py  tabs=1 dparse=0
+  T48: srcs = ["points: hp/data/delta_dd_lowD.csv (largest M per D; hp/lowD_logslope.py)", "formula: hp/lowD_formula.py",
+### hp/plot_lowD_sqrt.py  tabs=3 dparse=1
+  T8: Data: data/delta_dd_lowD.csv (hp/export_lowD.py), the largest clean M at each D, filled where resolved (the two
+  T30: rows = [r for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_dd_lowD.csv"))) if r["status"] == "clean"]
+  T81: srcs = ["hp/data/delta_dd_lowD.csv (hp/export_lowD.py; T82-win and lowD_highM records)",
+  D33: by_d.setdefault(float(r["D"]), {})[int(r["M"])] = r
+### hp/plot_lowD_values.py  tabs=2 dparse=4
+  T6: Data: data/delta_dd_lowD.csv (hp/export_lowD.py: every converged double-double record below D = 8.25, one row per
+  T42: rows = [r for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_dd_lowD.csv")))
+  D43: if r["status"] == "clean" and float(r["D"]) <= 4.0]       # the file holds every record below 8.25; the figure ends at 4
+  D46: by_d.setdefault(float(r["D"]), {})[int(r["M"])] = (float(r["Delta_hi"]) + float(r["Delta_lo"]), r,
+  D50: if r["gamma"] and int(r["M"]) >= gam.get(float(r["D"]), (0, 0))[0]:
+  D51: gam[float(r["D"])] = (int(r["M"]), float(r["gamma"]))
+### hp/plot_newton_stall.py  tabs=1 dparse=1
+  T121: "bottom: hp/data/delta_dd.csv, large_d/up70.jsonl, pilot_cloud/pilotB.jsonl, "
+  D45: Ds = [json.loads(line)["D"] for line in open(os.path.join(raw, "t73", f"{run}.jsonl")) if line.strip()]
+### hp/plot_point_spacing.py  tabs=6 dparse=5
+  T3: data/delta_dd_lowD.csv to the next one below it, on the grid the runs chose. Large D: each continuation run's own
+  T5: data/delta_dd.csv (up to D = 61.03; its points grouped by run), the cloud pilot (data/large_d/pilot_cloud/pilotB.jsonl)
+  T25: # T48 points after a horizon-tail jump (left out when T48 goes into delta_dd.csv), and its ks 200 points from 67.767
+  T41: return sorted({round(float(r["D"]), 6) for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_dd.csv")))
+  D41: return sorted({round(float(r["D"]), 6) for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_dd.csv")))
+  D42: if float(r["D"]) <= 4.0001})
+  D50: if float(r["D"]) > 4.0001 and not r["run"].startswith("T48-"):   # T48's rows: read from its own files below
+  D51: groups[r["run"]].append(round(float(r["D"]), 6))
+  D62: D = round(r["D"], 6)
+### hp/plot_solver_limits.py  tabs=6 dparse=3
+  T3: hp/data/delta_all.csv on a D axis, and below it each row's err.
+  T40: rows = list(csv.DictReader(open(os.path.join(HERE, "data", "delta_all.csv"))))
+  T41: rows += [r for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_replaced.csv")))]     # the chain's rows a ladder row outranks
+  T112: "rows of hp/data/delta_all.csv by solver and precision; rings mark the measured limits")
+  D49: out[k].append(float(r["D"]))
+  D51: err[k].append((float(r["D"]), float(r["err"])))
+  D61: D = float(r["D"])
+### hp/plot_solve_times.py  tabs=1 dparse=8
+  T71: for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_dd_lowD.csv"))) if r["best"] == "1"}
+  D62: if "D" not in r or "seconds" not in r or r["D"] > 4.0001:
+  D65: key = (round(r["D"], 6), r.get("M"), round(r["seconds"], 1), d)
+  D69: per[round(r["D"], 6)].append((r.get("M"), r["seconds"], src, r.get("converged", True)))
+  D70: best = {float(r["D"]): (int(r["M"]), r["source"])
+  D96: rows.append(dict(kind="largeD_point", D=r["D"], seconds=r["seconds"], M=r.get("M", ""), solves="",
+  D110: low[float(r["D"])].update(total=float(r["seconds"]), n=int(r["solves"]))
+  D112: low[float(r["D"])].update(final=float(r["seconds"]), M=int(r["M"]))
+  D113: large = [(r["machine"], r["run"], float(r["D"]), float(r["seconds"]), r["its"]) for r in rows
+### hp/plot_wave_family.py  tabs=1 dparse=24
+  T8: highest chain_fit D of data/delta_all.csv, or with --front fits the comparison frontier) through the stored states
+  D90: out = [(float(p["D"]), "full", p["path"]) for p in full_states(raw) if float(p["D"]) >= 38.0]
+  D110: delta, D = float(z[0][-1]) + float(z[1][-1]), float(m["D"])
+  D112: return {"D": float(D), "delta": delta, "co": coeffs(f[:M]), "nodes": nodes, "kind": kind}
+  D136: Ds = np.array([s["D"] for s in allst])
+  D144: sc1_0 = math.sqrt(allst[0]["D"] - 2) * c1_0
+  D148: print(f"| {s['D']:.2f} | {s['delta']:.10f} | {math.sqrt(s['D'] - 2) * size(co, 1):.5f} | {size(co, 1) / size(co, 3):.2f} | "
+  D213: ysc = max(float(np.max(np.abs(math.sqrt(s["D"] - 2) * wave(s["co"], th)))) for s in allst) * 1.12
+  D231: return [(xS(t), yS(v)) for t, v in zip(th, math.sqrt(s["D"] - 2) * wave(s["co"], th))]
+### hp/published_vs_series.py  tabs=2 dparse=4
+  T5: data/delta_published_compare.csv: the chain interpolated, compare_published.py) and the series' spread over models and
+  T31: rows = [r for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_published_compare.csv")))
+  D32: if r["published_ref"] == "EEG2026" and float(r["D"]) >= Dmin and r["ours_Delta"]]
+  D37: D = mp.mpf(r["D"])
+  D38: if i % every and float(r["D"]) not in (80.0, 100.0, 150.0, 200.0):
+  D43: print(f"| {r['D']} | {float(pub - mean):+.2e} | {float(ours - mean):+.2e} | {float(max(s) - min(s)):.1e} | "
+### hp/qd_remainder.py  tabs=2 dparse=1
+  T2: """What the quad-double points at D = 68.5-73 (data/delta_qd.csv) say beyond the double-double data: the 1/D and
+  T28: for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_qd.csv"))):
+  D29: qd[float(r["D"])] = dd_parts.total(r)      # the parts are repr() of f64: read the doubles
+### hp/release_pairs.py  tabs=1 dparse=8
+  T24: import export_delta_all as E
+  D44: fit = {round(float(r["D"]), 6): r for r in csv.DictReader(open(os.path.join(HERE, "data", "release_steps.csv")))}
+  D62: f = fit.get(round(r["D"], 6))
+  D64: f = next((x for x in logs.values() if x["junk"] == r["junk"] and abs(x["D"] - r["D"]) < 1e-6
+  D67: print(f"  no chain_fit step at D {r['D']}: {rel}")
+  D74: rows.append(dict(D=r["D"], state=r["state"], junk=r["junk"] if r["junk"] is not None else 4, bias=b,
+  D81: print(f"mutated: the response at D {rows[0]['D']} ({rows[0]['log']}) scaled by 1.03")
+  D82: rows.sort(key=lambda x: (x["junk"], x["D"], x["state"]))
+  D88: print(f"{x['D']:7.2f} {x['junk']:4d} {x['state']:44s} {x['bias']:+11.4e} {x['response']:+11.4e} {x['ratio']:10.6f}"
+### hp/review/rv2_data.py  tabs=2 dparse=3
+  T2: """Review RV2: audit of hp/data/delta_dd.csv against the run files it is built from.
+  T58: csv = [c for c in (line.strip().split(",") for line in list(open(os.path.join(HP, "data", "delta_dd.csv")))[1:])
+  D53: k = round(r["D"], 6)
+  D76: if (float(c[0]), float(c[1]), float(c[2]), c[6]) != (r["D"], r["Delta"], r["Delta_lo"], name):
+  D107: rows.append((r["D"], name, r["F"], tb, est, max(s)))
+### hp/review/rv2_fits.py  tabs=1 dparse=0
+  T27: CSV = os.path.join(os.path.dirname(HERE), "data", "delta_dd.csv")
+### hp/review/rv2_restarts.py  tabs=1 dparse=1
+  T24: rows = {round(float(r[0]), 6): (float(r[1]), float(r[2]), r[6]) for r in list(csv.reader(open(os.path.join(HP, "data", "delta_dd.csv"))))[1:]}
+  D24: rows = {round(float(r[0]), 6): (float(r[1]), float(r[2]), r[6]) for r in list(csv.reader(open(os.path.join(HP, "data", "delta_dd.csv"))))[1:]}
+### hp/short_forms.py  tabs=1 dparse=0
+  T8: (hp/data/delta_dd.csv, 10 <= D <= 61.03 as the README's fits, cleaned as dd_fits_mp.clean) with D in the range, or, for a range above the last
+### hp/sing_core.py  tabs=2 dparse=5
+  T40: qd, delta_kf21.csv (err 2.8e-23, a solver tolerance): rms 4e-17 to 1.1e-16, so 1e-16 (max(err, 1e-16));
+  T41: qd, delta_qd.csv (err 9e-16 to 1e-15): their err, since they lie 6e-16 to 1e-15 above the fits through the kf21
+  D45: D, k = float(p["D"]), p["kind"]
+  D66: sel = sorted((p for p in pts if p["kind"] == kind), key=lambda p: 1 / (float(p["D"]) - 2))
+  D69: es = [1 / (float(p["D"]) - 2) for p in sel]
+  D82: pts = [p for p in json.load(open(path))["points"] if p["kind"] in kinds and Dmin <= float(p["D"]) <= Dmax and
+  D93: D = mp.mpf(p["D"])
+### hp/sing_data.py  tabs=6 dparse=3
+  T4: cd hp && python3 sing_data.py LADDER_FOLDER... --out=FILE [--csv=data/delta_all.csv]
+  T8: qd         delta_all.csv kind qd (D 67.7-73, quad-double full system; err the kernel gap with the cut or the c21 and route
+  T10: dd         delta_all.csv kind dd, err_kind check or check envelope (D 8.25-67.8; err the size of the resolution checks near D)
+  T11: chain_fit  delta_all.csv kind chain_fit, err_kind fits d10 / fits d6 and their interp rows (D 74-245.6)
+  D42: pts.append(dict(D=r["D"], kind=r["kind"], Delta=mp.nstr(v, 40), sigma=float(r["err"]), src=r["source"]))
+  D43: pts.sort(key=lambda p: float(p["D"]))
+  D47: print("%-9s %4d points, D %s to %s, sigma %.1e to %.1e" % (k, len(s), s[0]["D"], s[-1]["D"],
+### hp/sing_sigma_check.py  tabs=1 dparse=1
+  T18: the err alone (2.8e-23 on the delta_kf21 rows) and exits 0 here, not 1: the fits interpolate the five thinned kf21 rows
+  D53: assert [p["D"] for p in fit] == [p["D"] for p in tab]
+### hp/stall_summary.py  tabs=1 dparse=7
+  T33: for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_dd.csv"))) if r["max_dDelta_dF"]}
+  D32: sens = {round(float(r["D"]), 2): float(r["max_dDelta_dF"])
+  D36: recs = sorted({r["D"]: r for r in recs}.values(), key=lambda r: r["D"])
+  D44: near = min(sens, key=lambda d: abs(d - r["D"]))
+  D45: prod = w["sigma"] * sens[near] if abs(near - r["D"]) < 0.05 else float("nan")
+  D46: rows.append((r["D"] - 2, w["sigma"], w["sigma_max"], w["u_kappa"]))
+  D47: print(f"  {r['D']:8.4f}  {w['sigma']:9.2e}  {w['harm']:3d}  {prod:14.2e}  {w['sigma_max']:9.2e}  "
+  D59: print(f"  D {r['D']:.4f} {'pin ' + str(r['pin']) if r['pin'] is not None else 'full system':11s}: weakest "
+### hp/step_test.py  tabs=4 dparse=4
+  T46: the largest |Delta - reference|. The reference is hp/data/delta_dd.csv (the scans' points, D >= 40): a local
+  T242: """Delta(D) from delta_dd.csv: local degree-6 fits up to REF_LOCAL_MAX, a Chebyshev fit in 1/D above"""
+  T244: with open(os.path.join(HERE, "data", "delta_dd.csv")) as fh:
+  T313: f"Reference: delta_dd.csv to D = {dmax}; Chebyshev fit rms {far_rms:.1e} (used above D = {REF_LOCAL_MAX})."
+  D141: D, M, nodes0 = m["D"], m["M"], list(m["nodes"])
+  D246: if not r["run"].startswith("lowD") and float(r["D"]) >= 37:     # above the first kfreeze-13 points
+  D247: pts.append((float(r["D"]), float(r["Delta_hi"]) + float(r["Delta_lo"])))
+  D319: out.append(f"| {r['name']} | {r['D']:.4f} | {r['floor']:.1e} | {r['sens_max']:.1e} | "
+### hp/trackb2/gate1_eps.py  tabs=3 dparse=3
+  T4: python3 gate1_eps.py [--csv=hp/data/delta_all.csv] [--out=FILE.json]
+  T6: Inputs: the ladder records of delta_all.csv (kind direct, D >= 400, err <= 1e-24, M 32 and 48), the bars of
+  T203: pts = ladder(o.get("csv", os.path.join(root, "hp", "data", "delta_all.csv")))
+  D38: D, err = mp.mpf(r["D"]), mp.mpf(r["err"])
+  D205: if r["D"] == "1000" and r["test"] == "T2b probe xi 0.2" and r["basin_own_rel"]]
+  D207: if r["D"] == "1000" and r["xi1"] == "0.2" and not r["mutate"] and r["basin"]]
+### hp/track_c_direct.py  tabs=4 dparse=2
+  T6: export_delta_all.py's direct rows are: the full system, then a partial release, then the held system, each by the lowest
+  T9: - full system: max(err, 1e-13), err export_delta_all.direct_err's (its largest recorded term; 1e-13 keeps the dd
+  T12: at the same D or the nearest lower D (export_delta_all.direct_err). That estimate exceeded the measured held->full
+  T50: import export_delta_all as X  # noqa: E402  (the direct rows' err rule; its import sets mp.dps, restored below)
+  D73: print(f"direct: {src} (D {r['D_str']}, {r['system']}) left out: {ek}")
+  D75: D = round(float(r["D_str"]), 6)
+### hp/track_c_fold.py  tabs=2 dparse=1
+  T17: Checks: a = 0 reproduces the stored series rows (data/delta_series.csv) at D 300, 400 and the limit to their E;
+  T106: rows = {r["D"]: r for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_series.csv")))}
+  D106: rows = {r["D"]: r for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_series.csv")))}
+### hp/track_c.py  tabs=21 dparse=9
+  T4: Data: data/delta_all.csv rows of kind dd (from D 8.25, cleaned as dd_fits_mp.clean), qd and chain_fit (dd_parts.in_series),
+  T14: cd hp && python3 track_c.py csv [--out=data/delta_series.csv]    the series for hp/export_delta_all.py (#804)
+  T15: cd hp && python3 track_c.py chain_rows [--mutate=old]    the "chain" rows of data/delta_series.csv against the table's; exit 1 if they differ
+  T18: data/delta_all.csv and data/delta_replaced.csv (the chain rows a ladder_fit or direct row outranks, #1177) past D 245.64
+  D68: D = float(r["D"])
+  D267: if m["D"] <= DMAX + 1e-9:
+  D270: out[m["D"]] = mp.fsum(mp.mpf(float(x)) for x in parts)
+  D335: return [r["D"] for r in sorted(rows, key=lambda r: float(r["D"])) if r["kind"] == "chain_fit" and float(r["D"]) > DMAX + 1e-9]
+  D365: for r in out[:1] + [o for o in out if o["use"] == "row" and float(o["D"]) in (300.0, 400.0)]:
+  D366: print("  D %s: Delta %.12f, E %s (%s)" % (r["D"], float(dd_parts.total(r, dd_parts.DD)),
+  D387: stored = [r["D"] for r in csv.DictReader(open(os.path.join(HERE, "data", "delta_series.csv"))) if r["use"] == "chain"]
+  D388: got = ([r["D"] for r in table if r["kind"] == "chain_fit" and float(r["D"]) > DMAX + 1e-9] if args.get("mutate") == "old"
+### hp/update_delta.py  tabs=31 dparse=0
+  T8: 1. export_qd.py RAWDIR writes data/delta_qd.csv.
+  T9: 2. export_lowD.py --raw RAWDIR writes data/delta_dd_lowD.csv and data/gamma_tau_lowD.csv (gamma on the tau-mapped
+  T11: 3. export_dd.py --raw RAWDIR writes data/delta_dd.csv, which takes the low-D rows.
+  T13: records of I1176-dh170 (#1176), which export_delta_all.py adds to the err of the qd and pinned rows of D 67.7 to 73.3.
+### hp/wall_model.py  tabs=3 dparse=5
+  T11: T101's ladders, the plain double-double run in data/delta_dd.csv) and the Newton-basin records (T84-mac/basin.jsonl,
+  T78: with open(os.path.join(HERE, "data", "delta_dd.csv")) as fh:
+  T128: "walls: T84-mac/basin.jsonl, T85-mac/*_attempts.jsonl 3b6572f, T101-mac 7c06884, hp/data/delta_dd.csv"]
+  D62: Ds = [r["D"] for r in rad]
+  D79: walls["0.7 plain"] = max(float(r["D"]) for r in csv.DictReader(fh) if r["run"] == "T48-up70")
+  D80: walls["0.7 pinned"] = max(r["D"] for r in rows(os.path.join(raw, "T84-mac", "basin.jsonl")))
+  D90: basins[name] = [(r["D"], r["pivot_min"], r["c"], r["basin"]) for r in rows(p) if r["system"] == "full"]
+  D112: marker(svg, "circle", xm(r["D"]), ym(r["R"][k]), cols[k], f"D {r['D']:.2f}: R = {r['R'][k]:.3f} ({DEV[k]})")
+### make_all_values.py  tabs=6 dparse=12
+  T8: - hp/data/delta_all.csv: Delta of the l = 0 scalar field, one best row per D (value = the sum of its parts);
+  T9: - hp/data/delta_dd_lowD.csv: gamma at low D, per M (rows with a gamma);
+  T47: for r in rd("hp/data/delta_all.csv"):
+  T53: method=r.get("kind", ""), source=f"hp/data/delta_all.csv ({r.get('source', '')})")
+  D51: yield dict(quantity="Delta", model="l0 scalar field", D=r["D"], params="", value=mp.nstr(s, dig),
+  D58: return {(r["kind"], r["D"], r["M"], r["source"]): (r["err"], r["err_kind"]) for r in rd("hp/data/gamma_all.csv")}
+  D66: err, err_kind = errs[("lowD", r["D"], r["M"], r["source"])]
+  D67: yield dict(quantity="gamma", model="l0 scalar field", D=r["D"], params=f"M={r['M']}", value=r["gamma"], err=err, err_kind=err_kind,
+  D75: err, err_kind = errs[("tau", r["D"], r["Mp"], r["source"])]
+  D76: yield dict(quantity="gamma", model="l0 scalar field", D=r["D"],
+  D86: yield dict(quantity="gamma", model="l0 scalar field", D=r["D"], params=f"M={r['M']}", value=r["gamma"], err=r["err"],
+  D95: yield dict(quantity=r.get("quantity", "gamma"), model="l0 scalar field", D=r["D"],
+### reproduce.py  tabs=1 dparse=2
+  T59: section("1. The double-double data (hp/data/delta_dd.csv)")
+  D179: first = {int(r[0]): [float(v) for v in r[1:]] for r in rows[:5]}      # the first omega block
+  D204: Mh, D = meta["M"], meta["D"]
+### reproduce_readme.py  tabs=7 dparse=15
+  T279: row("export_delta_all", "cd hp && python3 export_delta_all.py ../../choptuik-large-d-raw",
+  T280: py("export_delta_all.py", "../../choptuik-large-d-raw"), cwd="hp", est=3, files=["hp/data/delta_all.csv"],
+  T281: regen=["hp/data/delta_all.csv"], alias=["hp/export_delta_all.py"])
+  T282: row("export_delta_all_verify", "--verify", py("export_delta_all.py", "../../choptuik-large-d-raw", "--verify"), cwd="hp", est=3,
+  D26: from decimal import Decimal, InvalidOperation
+  D37: """A quoted token as a Decimal: 4.1×10⁻¹⁵, 10⁻¹⁸⁰, 1e-9, −0.52, 0.7%."""
+  D43: return Decimal(mant) * Decimal(10) ** int(m.group(2).translate(SUP))
+  D44: return Decimal(s)
+  D63: ulp = Decimal(1).scaleb(q.as_tuple().exponent)
+  D65: if abs(d) <= ulp / 2 * Decimal("1.000000001"):
+  D67: return (d >= 0) == (q >= 0) and abs(d) < ulp * Decimal("1.000000001") and abs(v) >= abs(q)
+  D84: out.append(Decimal(s))
+### solver/basics/eeg_gap.py  tabs=1 dparse=4
+  T5: 10 <= D <= 61.1 of delta_all.csv (kind dd, every harmonic solved or pinned above 13 only), evaluates it at the D of
+  D48: pts = [(mp.mpf(r["D"]), mp.mpf(float(r["Delta_q0"])) + mp.mpf(float(r["Delta_q1"] or 0)) + shift)
+  D49: for r in rows if r["kind"] == "dd" and 10 <= float(r["D"]) <= 61.1]
+  D65: if r["published_ref"] != "EEG2026" or float(r["D"]) < 62:
+  D67: D = mp.mpf(r["D"])
+### solver/beyond_lc/sens_fit.py  tabs=2 dparse=1
+  T4: Reads hp/data/delta_dd.csv and fits ln s = a n + p ln n + c (and the one-parameter-family special cases) by least
+  T21: CSV = os.path.join(HERE, '..', '..', 'hp', 'data', 'delta_dd.csv')
+  D26: D = np.array([float(r['D']) for r in rows])
+### solver/factored_horizon_sympy.py  tabs=2 dparse=3
+  T427: with open(os.path.join(ROOT, "hp", "data", "delta_all.csv")) as fh:
+  T434: """linear interpolation; past either end, the end's value (delta_all.csv ends at D 245.64, where Delta changes by
+  D421: rows[float(r["D"])] = (float(r["Re_s"]), int(r["k_peak"]))
+  D429: out.append((float(r["D"]), float(r["Delta_q0"])))
+  D550: D = float(r["D"])
+### solver/harmony/dss_explosions/compare.py  tabs=2 dparse=6
+  T2: (hp/data/delta_all.csv). T_H = 2 pi / Im lambda and phase = omega / Im lambda define the cycle born at a Hopf point,
+  T7: rows = list(csv.DictReader(open('/Users/nathan/Source/choptuik-large-d/hp/data/delta_all.csv')))
+  D8: pts = sorted((float(r['D']), float(r['Delta_q0'])) for r in rows)
+  D17: if 'stop' in d or abs(d['D'] - round(d['D'])) > 1e-9:
+  D20: T = 2 * np.pi / li; h = chop(d['D']) / 2
+  D21: print("| %g | %.8f | %.8f | %.8f | %.6f | %.6f | %.5f | %.5f | %.0e |" % (d['D'], d['omega'], lr, li, T, h, T / h, d['omega'] / li, dl))
+  D30: h = chop(last['D']) / 2
+  D31: print("| %g | %.6f | %.7f | %.7f | %.6f | %.6f | %.5f | %.5f |" % (last['D'], last['kappa_c'], last['omega'], last['lam85'][1],
+### solver/inner_pert/first_order_fits.py  tabs=3 dparse=2
+  T7: Delta: the double-double points (hp/data/delta_dd.csv, cleaned as hp/dd_fits_mp.py --clean), least squares in
+  T45: def delta_fits():
+  T164: delta_fits()
+  D76: rows[round(r["D"], 6)] = r
+  D140: rows[round(r["D"], 6)] = r
+### solver/inner_pert/second_order_fits.py  tabs=1 dparse=1
+  T3: the cleaned double-double points (hp/data/delta_dd.csv, hp/dd_fits_mp.py --clean), polynomials of degree 12-18 in
+  D111: rows[round(r["D"], 6)] = r
+### solver/lit_gaps/eeg_gap_shape.py  tabs=1 dparse=1
+  T8: Usage: python3 eeg_gap_shape.py hp/data/delta_published_compare.csv [--mutate=step]
+  D24: x = float(row['D'])
+### solver/matter/ell_fit.py  tabs=1 dparse=3
+  T102: out["delta_fits"] = fits_delta
+  D26: rows[r["D"]] = r
+  D74: if r.get("lam") and r["D"] not in lam0:
+  D75: lam0[r["D"]] = r["lam"]
+### solver/plot_delta.py  tabs=4 dparse=3
+  T60: DD_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "hp", "data", "delta_dd.csv")
+  T71: """Double-double points above Dmin (and up to DD_MAX) from hp/data/delta_dd.csv, thinned to about one per
+  T139: double-double points (D 3.05 to 8.2): their change from the next lower M (hp/data/delta_dd.csv, the lowD rows,
+  T140: where they have one); the continuation: its nearby checks (delta_dd.csv); with --raw,
+  D105: if r["D"] > Dmin and "Delta_full1" in r:
+  D106: pts.append((r["D"], r["Delta_full1"] + r.get("Delta_full1_lo", 0.0), f"{folder} {pin}"))
+  D133: out[round(r["D"], 4)] = r["Delta_full1"] + r.get("Delta_full1_lo", 0.0)
+### solver/plot_extrapolation.py  tabs=1 dparse=0
+  T169: "above D = 40 (hp/data/delta_dd.csv). The curves are the fits to the f64 points.", size=10)
+### solver/proof/extrap_reach.py  tabs=5 dparse=0
+  T2: """Does a number of check_numbers.py read hp/export_delta_all.py's extrapolate_fits? The control of float64_audit_table.py's EXCLUDE for
+  T7: producer is export_delta_all.py. This script moves the fit and reads which items of check_numbers.py move.
+  T11: RAW       the pinned raw tree (bash hp/pinned_raw.sh <raw clone> <dest>), from which export_delta_all.py rebuilds the tables
+  T14: Variants, each: the tables rewritten by export_delta_all.py (no --verify) with the fit's (slope, intercept) changed, then every item of every
+### solver/proof/float64_audit_table.py  tabs=1 dparse=0
+  T87: "reads: a dd row replaces each in delta_all.csv, and no item of this check moves when the fit is scaled by "
+### solver/quadform/algfit.py  tabs=3 dparse=1
+  T66: """[(D, Delta arb, sigma, kind)] sorted by D: the rows of hp/data/delta_all.csv named in the note's section 2"""
+  T69: for r in [*csv.DictReader(open(os.path.join(ROOT, "hp", "data", "delta_all.csv"))),
+  T70: *csv.DictReader(open(os.path.join(ROOT, "hp", "data", "delta_replaced.csv")))]:       # the chain row a direct solve outranks (D 245.64)
+  D71: D = float(r["D"])
+### solver/rt/plot_rt_vs_hp.py  tabs=1 dparse=1
+  T102: "hp double-double rows of hp/data/delta_all.csv"], host_specs(), [], y + h + 44, REPO)
+  D52: g, D, d = tuple(r["grid"]), round(r["D"], 6), r["diff"]
+### solver/rt/rt_run.py  tabs=4 dparse=3
+  T3: compare Delta with hp/data/delta_all.csv.
+  T25: hp/data/delta_all.csv has that D). States are saved with their double-double parts (zh, zl; z = zh). Without --D_to only
+  T69: """(Delta_q0, Delta_q1) of the hp/data/delta_all.csv row at D, or None."""
+  T70: with open(os.path.join(REPO, "hp", "data", "delta_all.csv")) as f:
+  D72: if abs(float(r["D"]) - D) < 1e-9:
+  D110: return zh, zl, float(d["D"]), int(d["Nt"]), int(d["N"])
+  D265: say(f"  CHECK {where}: no hp row at D = {r['D']}; FAIL")
+### solver/rt/rt_solve_mapped.py  tabs=1 dparse=0
+  T8: Delta_RT - Delta_hp (hp/data/delta_all.csv at the state's D). Exits 1 if no grid converged.
+### solver/rt/rt_trunc_fit.py  tabs=3 dparse=4
+  T6: [--check_D 20.043653,40.020065,60.001952] [--compare hp/data/delta_published_compare.csv]
+  T318: with open(os.path.join(REPO, "hp", "data", "delta_published_compare.csv")) as fh:
+  T354: ap.add_argument("--compare", default=os.path.join(REPO, "hp", "data", "delta_published_compare.csv"))
+  D111: D.append(float(r["D"]))
+  D155: out[round(r["D"], 6)] = r
+  D264: rows.append((float(r["D"]), -float(r["diff"])))
+  D321: ours[float(r["D"])] = float(r["ours_Delta"])
+### video/quest_large_d.py  tabs=3 dparse=8
+  T8: hp/data/delta_all.csv (computed rows), the highest D against time from video/frontier.csv, and the equations' grip on
+  T31: DEL4 = 3.4454                                   # Delta at D = 4, to four decimals (hp/data/delta_all.csv)
+  T38: with open(ROOT / "hp/data/delta_all.csv") as f:
+  D39: return sorted((float(r["D"]), float(r["Delta_q0"])) for r in csv.DictReader(f) if r["kind"] != "series")
+  D45: return [(float(r["day"]), float(r["D"])) for r in csv.DictReader(f)]
+  D51: D0 = min({float(r["D"]) for r in rows}, key=lambda d: abs(d - D_near))
+  D54: if float(r["D"]) == D0:
+  D62: D0 = min({float(r["D"]) for r in rows}, key=lambda d: abs(d - D_near))
+  D63: return D0, {int(r["k"]): (float(r["cos"]), float(r["sin"])) for r in rows if float(r["D"]) == D0}
+  D80: return [(float(r["D"]), float(r["h5"])) for r in csv.DictReader(f)]
+  D1135: Dn = DecimalNumber(stops[-1][0], num_decimal_places=1, font_size=40, color=GOLD_)

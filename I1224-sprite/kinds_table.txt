@@ -1,0 +1,8 @@
+| kind (delta_all.csv) | rows | D range | D not an exact double | max abs(float(D) - D) | solved at |
+|---|---|---|---|---|---|
+| dd | 1263 | 3.04315-67.7671 | 1197 | 7.0e-15 | double (code: scan_hp.py; P2c void) |
+| qd | 56 | 67.7422-73 | 40 | 6.5e-15 | double (P1: 4e-24 against 8e-18) |
+| pinned | 835 | 67.7676-73.2657 | 829 | 7.1e-15 | double (same pipeline as qd; not testable: err 1e-15) |
+| chain_fit | 153 | 74-215.131 | 6 | 1.1e-14 | decimal by code (D_str); not testable: err 3e-11 |
+| direct | 38 | 216.131-50000 | 10 | 2.5e-14 | decimal (P4; #1218) |
+| ladder_fit | 196 | 217.131-5656.85 | 184 | 3.1e-13 | decimal (the fit evaluated at the string; #1219) |

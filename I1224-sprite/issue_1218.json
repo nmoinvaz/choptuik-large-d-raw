@@ -1,0 +1,128 @@
+{
+  "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1218",
+  "repository_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d",
+  "labels_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1218/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1218/comments",
+  "events_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1218/events",
+  "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1218",
+  "id": 6814808358,
+  "node_id": "I_kwDOVPE7OM8AAAABljG5Jg",
+  "number": 1218,
+  "title": "Large D: why do seven direct rows at D 250–259.9 misfit the 1/D series?",
+  "user": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 13024430923,
+      "node_id": "LA_kwDOVPE7OM8AAAADCFELSw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/area:%20digits%20and%20error%20bars",
+      "name": "area: digits and error bars",
+      "color": "ededed",
+      "default": false,
+      "description": "Area of the work",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13051278494,
+      "node_id": "LA_kwDOVPE7OM8AAAADCeq0ng",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/dh370",
+      "name": "dh370",
+      "color": "0e8a16",
+      "default": false,
+      "description": "Runs on the dh370 runner (Fedora Linux, i7-8700)",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "closed",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 3,
+  "created_at": "2026-12-05T17:12:23Z",
+  "updated_at": "2026-12-05T18:19:38Z",
+  "closed_at": "2026-12-05T18:19:38Z",
+  "assignee": null,
+  "author_association": "OWNER",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 5,
+    "name": "Done",
+    "category": "completed"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "**What.** Find why seven direct rows of `hp/data/delta_all.csv` misfit the large-D series by 10⁴σ or more: D 250, 253.07, 255.06, 256.57, 258.07, 259 and 259.899 (#1205, comment 7441882598). Is it the quoted errors, a systematic in the rows, or the series model?\n\n**Known.**\n- The table's Δ equals the run records' Δ-part sums to 1e-65 (t5 checked D 250, 253.07, 256.57 and 259).\n- Without the seven rows, χ²/dof is 0.2 to 0.5 at K 11 to 19. With them, at D_min 250, it is at least 2.7e4 at every K ≤ 28.\n- D 250's err is 2.1e-25 (I1098-mac-a), four orders below its neighbours' 1e-21 to 1e-20. The ladder fit (`hp/data/ladder_fit_real.json`) uses D 250 but none of the other six, and its leave-one-out check passes there.\n- D 259.903 (I1177-win2/rerun) and D 259.899 (pilot) have the same err, 6.3e-21, and only the pilot misfits.\n- Set B's failure at D_min ≤ 150 (dd and qd rows at D 30–75) is a separate question. Note it, but it is not this task.\n\n**Steps.** Write the pass rules first, in raw `I<this issue>-dh370/criteria.md`.\n1. Leave out one row at a time and fit the rest at D_min 250 (your #1205 code). Find which rows carry the χ², with each one's z against the fit that excludes it.\n2. For each flagged row, read its run record: k*, err_sum's parts, the kmax rule's last coefficients, F at the final step, and the build and commit. Compare with a row that fits (263, 265.08, 267, 259.903).\n3. Where two solves of nearly the same D exist (259.899 and 259.903), compare them through the fit's local slope.\n4. Verdict per row: error understated (by what factor), Δ shifted (by how much), or consistent.\n\n**Acceptance (each can fail).** A planted check comes first: shift one good row by 30σ and understate another's err by 100×, and the step-1 code must name both. Any row change goes to a CSV on a branch (`hp/update_delta.py`) for t5, not into main.\n\n**Where.** dh370 (it has #1205's code). At most 6 threads, runs under 20 min.\n",
+  "closed_by": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "reactions": {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1218/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1218/timeline",
+  "performed_via_github_app": null,
+  "state_reason": "completed",
+  "pinned_comment": null
+}

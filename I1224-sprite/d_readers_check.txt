@@ -1,0 +1,55 @@
+################ python3 hp/d_readers.py check 
+ok   P1 a planted fit with D = float(r['D']) is found and is not registered: lines [3]
+ok   P2 the same fit through exact_d.key is not found: lines []
+ok   P3 the planted reader without the import fails R3's test, with it passes: 
+ok   R1 every reader that parses D with float() is registered: 86 files
+ok   R2 each registered file has the registered number of float(D) lines: 90 files
+ok   R3 every class c reader imports exact_d: 8 files
+ok   R4 no class c reader keys a row by round(D, k): none
+ok   R5 every registered file exists: all
+d_readers check: PASS
+exit code 0
+################ python3 hp/d_readers.py check --mutate=registry
+ok   P1 a planted fit with D = float(r['D']) is found and is not registered: lines [3]
+ok   P2 the same fit through exact_d.key is not found: lines []
+ok   P3 the planted reader without the import fails R3's test, with it passes: 
+FAIL R1 every reader that parses D with float() is registered: 1 not registered: hp/plot_big_picture.py
+ok   R2 each registered file has the registered number of float(D) lines: 89 files
+ok   R3 every class c reader imports exact_d: 8 files
+ok   R4 no class c reader keys a row by round(D, k): none
+ok   R5 every registered file exists: all
+d_readers check: FAIL (mutation registry)
+exit code 1
+################ python3 hp/d_readers.py check --mutate=source
+ok   P1 a planted fit with D = float(r['D']) is found and is not registered: lines [3]
+ok   P2 the same fit through exact_d.key is not found: lines []
+ok   P3 the planted reader without the import fails R3's test, with it passes: 
+ok   R1 every reader that parses D with float() is registered: 86 files
+FAIL R2 each registered file has the registered number of float(D) lines: hp/track_c.py: 4 found, 3 registered
+ok   R3 every class c reader imports exact_d: 8 files
+ok   R4 no class c reader keys a row by round(D, k): none
+ok   R5 every registered file exists: all
+d_readers check: FAIL (mutation source)
+exit code 1
+################ python3 hp/d_readers.py check --mutate=import
+ok   P1 a planted fit with D = float(r['D']) is found and is not registered: lines [3]
+ok   P2 the same fit through exact_d.key is not found: lines []
+ok   P3 the planted reader without the import fails R3's test, with it passes: 
+ok   R1 every reader that parses D with float() is registered: 86 files
+ok   R2 each registered file has the registered number of float(D) lines: 90 files
+FAIL R3 every class c reader imports exact_d: hp/track_c.py
+ok   R4 no class c reader keys a row by round(D, k): none
+ok   R5 every registered file exists: all
+d_readers check: FAIL (mutation import)
+exit code 1
+################ python3 hp/d_readers.py check --root=/home/sprite/out1224/tree_base
+ok   P1 a planted fit with D = float(r['D']) is found and is not registered: lines [3]
+ok   P2 the same fit through exact_d.key is not found: lines []
+ok   P3 the planted reader without the import fails R3's test, with it passes: 
+ok   R1 every reader that parses D with float() is registered: 90 files
+FAIL R2 each registered file has the registered number of float(D) lines: hp/chain_vs_series.py: 1 found, 0 registered; hp/dd_fits_mp.py: 2 found, 1 registered; hp/err_scatter.py: 5 found, 3 registered; hp/formula_cut_fit.py: 2 found, 0 registered; hp/qd_remainder.py: 1 found, 0 registered; hp/track_c.py: 4 found, 3 registered
+FAIL R3 every class c reader imports exact_d: hp/chain_vs_series.py, hp/dd_fits_mp.py, hp/err_scatter.py, hp/formula_cut_fit.py, hp/qd_remainder.py, hp/sing_core.py, hp/track_c.py, hp/track_c_direct.py
+FAIL R4 no class c reader keys a row by round(D, k): hp/track_c.py
+ok   R5 every registered file exists: all
+d_readers check: FAIL (root /home/sprite/out1224/tree_base)
+exit code 1
