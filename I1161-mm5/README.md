@@ -85,6 +85,5 @@ mm5 ran it with `~/venv-314/bin/python` (3.14.10, numpy 2.5.4, mpmath 1.3.0), si
   (`hc machine ls` is empty). The pushed `rls.log` ends at "h17 outer 0 (qq Jacobian) starts 03:03:31 UTC, predicted end 18:20 UTC".
   mm5 did not guess an ssh target or add a machine. To score it: read the live log, then
   rerun the `score` command of `reproduce.sh` with `--rls=<that log>`; the script reads the `h17 outer 0:` decision line itself.
-- **Clock.** One early `date -u` on mm5 read 11:46 UTC 2026-12-04 and the next, about an hour of work later, read 02:47 UTC 2026-12-05;
-  the 15 h gap is unexplained. Every time in this folder is from a `date -u` after that.
+- **Time.** mm5's clock is right (`date -u` agrees with the machine's PST time and the commit times). The session itself stalled: its first records are at 11:47 UTC 2026-12-04 and the next at 02:46 UTC 2026-12-05, nothing between, cause unknown. So mm5 did not read h17's outer 0 at its predicted end (18:20 UTC 2026-12-04), as the order asked. No push of D 32000's tail has reached the raw repo after 2026-12-04 03:49 UTC.
 - The h19 fix job on mm5 (not mine) ended with rc 124 at 02:19:25 UTC 2026-12-05; its run.log ends with h23 "not released". Not touched.
