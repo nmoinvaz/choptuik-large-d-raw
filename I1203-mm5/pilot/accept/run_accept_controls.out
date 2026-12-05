@@ -1,0 +1,25 @@
+selftest  rc 0
+selftest --mutate=d1072 rc 1
+  fired (3 FAIL line(s))
+selftest --mutate=secondflip rc 1
+  fired (2 FAIL line(s))
+selftest --mutate=rootout rc 1
+  fired (2 FAIL line(s))
+selftest --mutate=gamma rc 1
+  fired (1 FAIL line(s))
+selftest --mutate=fout rc 1
+  fired (1 FAIL line(s))
+selftest --mutate=dout rc 1
+  fired (1 FAIL line(s))
+check win2 M' 96 rc 0
+check win2 M' 96 --mutate=d1072 rc 1
+  fired (3 FAIL line(s))
+check win2 M' 96 --mutate=secondflip rc 1
+  fired (2 FAIL line(s))
+check win2 M' 96 --mutate=rootout rc 1
+  fired (1 FAIL line(s))
+check win2 M' 96 --mutate=gamma rc 1
+  fired (1 FAIL line(s))
+check win2 M' 96 --mutate=fout rc 1
+  fired (1 FAIL line(s))
+controls: ALL AS STATED

@@ -139,7 +139,7 @@ def report(rows, mut=None, control=None):
         if info:
             fm = info["F_m"]
             print(f"  logged: lam {info['lam']!r}, gamma {info['gamma']!r}, {info['n_det']} D_m evaluations, F_m "
-                  f"{('%.2e (%.1f x 1e-27)' % (fm, fm / 1e-27)) if fm is not None else 'none'}")
+                  f"{('%.2e (%.3g x 1e-27)' % (fm, fm / 1e-27)) if fm is not None else 'none'}")
             infos.append(info)
     byD = {}
     for i in infos:
