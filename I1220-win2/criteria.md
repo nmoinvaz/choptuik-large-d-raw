@@ -165,3 +165,28 @@ Held jump Delta 1.745026484425920484315; the formula's 1.7450264844328232 is 6.9
 Final Delta 1.7450264844328232 +- 5e-17 (the formula; at D 150 the solve was 1.25e-18 from K 48, at D 179.5 it was 1.0e-20 from K 56).
 err_sum: the M 32 to 48 shift at h13 (err_xcheck_M, the whole of err_sum) was +6.44e-20, +5.31e-20, +4.66e-20, -1.20e-20 and -3.35e-20 at D 206, 196, 187.5, 179.5 and 150: it crosses zero near D 183 and grows in magnitude below. A linear extrapolation of the last three points gives about -4e-19 at D 100; I predict |shift| between 1e-19 and 5e-19, so **B3 (err_sum <= 1e-19) is more likely to fail than to pass**, and S2 and S3 to pass.
 Cost at 6 threads: gate + h5-h13 20 min (D 150's 22.4 min at 4 threads x 0.67 = 15, +30% for the larger mismatch), tail 35 min (D 150's 30.9), k* 1 to 6 min: 58 min (45 to 85), alone beside D 100000 (about 7 processors).
+
+# Sixth test (t5's order after the table branch merged at 36a689988): D 125.0 from the chain start to a full solve (written before the run)
+
+Question: does the chain-started pipeline give a graded full solve at D 125, the middle of the largest gap between full solves above D 100? One solve at a time beside D 100000; stop and tell t5 if free physical memory falls under 5 GB (read from the sampler's commit.log line each minute).
+
+## 19. The run
+
+Folder `X_D125.0`: the jump from T138-win2/chain/anm_pin3_D125.0000.npz (form_s.py jump `--states` as the first test; `chain_start_1220.sh X_D125.0 125.0 STATE 1 4`) and its ks gate: part of the run, 4 threads, about 30 s.
+Folder `D125.0_chain`: `jump/` copied from it, `guess/guess_D125.0000.npz` the chain state as placeholder (not read), then `start_1220_full.ps1 -Name D125.0_chain -Dval 125.0 -Threads 6` (KMAX 25: the c23 model 2.329e-26 (263/D)^4.584 gives 7.1e-25, over the cap 1e-25; TRIES 10).
+HP d40a9c62 + ks_gate 3b3bfc60; the record by make_records_win2.sh; graders grade_below216.py `--dir=D125.0_chain` (B2, B3) and grade_1220b.py `--d150 --slack=2 --full` against D150.0_chain_rls13 (S2, S3).
+
+## 20. Pass rule (as D 100's, each part can fail)
+
+* **R2** the jump converges in at most 3 iterations; **R3** its ks gate meets the bar 1e-64 (not "none"). (The first test's rules, with no degree-2 reference at this D: R1 is not read.)
+* **S2** outer steps per harmonic <= D 150's chain-started run's + 2: h5 5, h7 5, h9 4, h11 4, h13 6. **S3** both M 32 stages rc 0 and the run ends "end".
+* **B2a** final od max abs F <= 1e-48; **B2b** k* rc 0; **B2c** the gate's last change <= 1e-64; **B2d** err_xcheck_M / err_sum >= 0.5. **B3** err_sum <= 1e-19.
+B1 is not graded (grid146.csv starts at D 146 and the ladder fit is not a method at D 125). G is by construction. PASS when R2, R3, S2, S3, B2 and B3 hold. Controls: outer steps + 3 fails S2; F x 1e20 fails B2a; err_sum x 1e3 fails B3 and B2d; jump iterations + 3 fails R2. No threshold moves after the run.
+Reported: Delta to 40 digits and err_sum; direct minus t5's refitted formula at D 125.0 (posted on #1206 before the run ends) in err_sum units; the first outer step's first-order dDelta per stage; wall times against the prediction below; the h13 M shift (the whole of err_sum so far).
+
+## 21. Prediction (written before the run)
+
+Delta = the held jump's + the h5 to h13 stages' total shift: +4.7e-12 at D 150 and +6.9e-12 at D 100, so +5.8e-12 +- 1.5e-12 at D 125; then the tail's -1e-16 to -2e-16.
+err_sum: the M 32 to 48 shift at h13 has been +6.4e-20, +5.3e-20, +4.7e-20, -3.3e-20, -1.2e-20, -3.4e-20, +3.0e-23 at D 206, 196, 187.5, 180, 179.5, 150, 100: irregular in D; predicted |shift| between 1e-23 and 8e-20, so B3 passes (about 85%).
+Outer steps h5 3, h7 3, h9 2, h11 2, h13 4 (+- 1, D 150's and D 100's); jump 2 to 3 iterations; gate ks about 780 to 830.
+Cost at 6 threads: gate + h5-h13 about 14 min (D 100 13.7, D 150 22.4 x 0.67), tail 31 min, k* 1 to 6 min: 47 min (40 to 60), alone beside D 100000 (about 7 processors).
