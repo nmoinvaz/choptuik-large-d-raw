@@ -1,0 +1,33 @@
+final fit n_s -18.2 K 40 (1264 rows): Delta_inf - ladder = -0.229 E
+excluded direct rows and D 1414 as predictions: D, sigma, r/sigma, v, z
+    245.6366  2.60e-20       41.2  1.25e+03     1.17  (drop)
+    250.0000  2.10e-25   -4.7e+06  1.45e+13    -1.23  (drop)
+    253.0682  1.50e-21       -553  2.35e+05    -1.14  (drop)
+    255.0550  1.40e-20       -116  2.38e+03    -2.37  (drop)
+    256.5686  3.60e-22   8.57e+03  3.28e+06     4.73  (drop)
+    258.0680  8.70e-21       -111  5.12e+03    -1.56  (drop)
+    259.0000  2.90e-21       -256  4.35e+04    -1.23  (drop)
+    259.8994  6.30e-21      -71.4  8.72e+03    -0.76  (drop)
+    259.9030  6.30e-21       -593  8.72e+03    -6.35  (drop)
+    263.0000  1.20e-20      -54.6  1.99e+03    -1.22  (drop)
+    265.0800  9.20e-21        184  2.97e+03     3.37  (drop)
+    267.0000  2.40e-20      -24.1       389    -1.22  (drop)
+    300.0000  1.70e-25  -1.24e+06   1.1e+12    -1.19  (drop)
+    330.0000  1.90e-20      -4.63      16.3    -1.11  (drop)
+    360.0000  1.70e-25  -2.21e+05  4.02e+10    -1.10  (drop)
+    432.0000  1.30e-25  -4.11e+04  1.72e+09    -0.99  (drop)
+    519.0000  1.00e-25  -5.45e+03  4.03e+07    -0.86  (drop)
+    622.0000  1.60e-25       -203  8.01e+04    -0.72  (drop)
+   1414.0000  5.30e-10      0.566  2.07e-32     0.57  (fit)
+
+gap check, (formula - Delta) / err over the rows of each other table (the refit, then the stored n_s -9 formula):
+  qd           56 rows D   67.742-  73.000: refit max |r|  3.41e+07 at D 68.000, median 2.99e+03; stored max |r|  9.67e+07 at D 70.115
+  pinned      835 rows D   67.768-  73.266: refit max |r|      43.7 at D 73.121, median 0.114; stored max |r|      44.2 at D 73.121
+  chain_fit   189 rows D   74.000- 245.137: refit max |r|     0.293 at D 78.000, median 0.0788; stored max |r|      4.98 at D 74.000
+  ladder_fit  162 rows D  246.262-5656.854: refit max |r|  1.51e+06 at D 2828.427, median 11.8; stored max |r|  1.07e+15 at D 5656.854
+
+held-out fit: max|zHt| 0.6, max|zHd| 0.722, dDinf/E -0.53
+  c_1 + 10 sigma_j: fires ['a', 'b', 'c']; max|zHt| 2.58e+06 max|zHd| 6.55e+22 dDinf/E -1.02e+22
+  c_20 + 10 sigma_j: fires ['a', 'b', 'c']; max|zHt| 6.25e+04 max|zHd| 1.2e+21 dDinf/E 3.62e+20
+  c_40 + 10 sigma_j: fires ['b', 'c']; max|zHt| 0.6 max|zHd| 1.1e+13 dDinf/E 2.05e+12
+written /home/nathan/Source/choptuik-large-d-raw/I1206-dh170/scripts/../final/final_drop650_K40.json
