@@ -1,0 +1,95 @@
+== R1: the tilted reader reproduces every stored next node (bar 1e-8); control nowarp must exceed 1e-6 or be non-finite
+H D 3.04250 M 384: worst segment error 7.90e-11 (valley 7.47e-11, margin min 1.102e-03, 808 steps, nwarn 0); nowarp valley error inf (54.4s)
+ok   R1 H D 3.04250 worst segment error 7.90e-11 <= 1e-8
+ok   R1 H D 3.04250 min denominator 1.102e-03 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at H D 3.04250 (inf > 1e-6)
+H D 3.03800 M 384: worst segment error 3.07e-10 (valley 3.07e-10, margin min 7.279e-04, 1041 steps, nwarn 0); nowarp valley error inf (10.1s)
+ok   R1 H D 3.03800 worst segment error 3.07e-10 <= 1e-8
+ok   R1 H D 3.03800 min denominator 7.279e-04 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at H D 3.03800 (inf > 1e-6)
+H D 3.03600 M 384: worst segment error 2.20e-10 (valley 2.20e-10, margin min 5.489e-04, 1241 steps, nwarn 0); nowarp valley error inf (11.4s)
+ok   R1 H D 3.03600 worst segment error 2.20e-10 <= 1e-8
+ok   R1 H D 3.03600 min denominator 5.489e-04 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at H D 3.03600 (inf > 1e-6)
+H D 3.03300 M 384: worst segment error 2.00e-10 (valley 2.00e-10, margin min 2.663e-04, 1949 steps, nwarn 0); nowarp valley error inf (11.2s)
+ok   R1 H D 3.03300 worst segment error 2.00e-10 <= 1e-8
+ok   R1 H D 3.03300 min denominator 2.663e-04 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at H D 3.03300 (inf > 1e-6)
+L D 3.04250 M 320: worst segment error 1.05e-10 (valley 1.05e-10, margin min 1.065e-03, 674 steps, nwarn 0); nowarp valley error inf (9.4s)
+ok   R1 L D 3.04250 worst segment error 1.05e-10 <= 1e-8
+ok   R1 L D 3.04250 min denominator 1.065e-03 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at L D 3.04250 (inf > 1e-6)
+L D 3.04000 M 320: worst segment error 3.11e-10 (valley 3.11e-10, margin min 8.623e-04, 772 steps, nwarn 0); nowarp valley error inf (60.7s)
+ok   R1 L D 3.04000 worst segment error 3.11e-10 <= 1e-8
+ok   R1 L D 3.04000 min denominator 8.623e-04 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at L D 3.04000 (inf > 1e-6)
+L D 3.03875 M 320: worst segment error 1.85e-10 (valley 1.85e-10, margin min 7.568e-04, 838 steps, nwarn 0); nowarp valley error inf (8.8s)
+ok   R1 L D 3.03875 worst segment error 1.85e-10 <= 1e-8
+ok   R1 L D 3.03875 min denominator 7.568e-04 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at L D 3.03875 (inf > 1e-6)
+L D 3.03500 M 320: worst segment error 1.65e-10 (valley 1.65e-10, margin min 4.241e-04, 1183 steps, nwarn 0); nowarp valley error inf (39.9s)
+ok   R1 L D 3.03500 worst segment error 1.65e-10 <= 1e-8
+ok   R1 L D 3.03500 min denominator 4.241e-04 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at L D 3.03500 (inf > 1e-6)
+L D 3.03250 M 320: worst segment error 1.65e-10 (valley 7.14e-11, margin min 1.863e-04, 1956 steps, nwarn 0); nowarp valley error inf (9.6s)
+ok   R1 L D 3.03250 worst segment error 1.65e-10 <= 1e-8
+ok   R1 L D 3.03250 min denominator 1.863e-04 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at L D 3.03250 (inf > 1e-6)
+L D 3.03100 M 320: worst segment error 4.04e-10 (valley 1.04e-11, margin min 1.917e-04, 1933 steps, nwarn 0); nowarp valley error inf (10.3s)
+ok   R1 L D 3.03100 worst segment error 4.04e-10 <= 1e-8
+ok   R1 L D 3.03100 min denominator 1.917e-04 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at L D 3.03100 (inf > 1e-6)
+
+== R2: tilted reader against the straight reader on x-chart states, band x in (0.01, 0.02); bar 1e-7 relative; control noinvert must exceed 1e-5
+ok   R2 D 3.0475 p band difference 1.75e-09 <= 1e-7
+ok   R2 control noinvert fires at D 3.0475 p (4.32e-02 > 1e-5)
+ok   R2 D 3.0475 m band difference 4.77e-10 <= 1e-7
+ok   R2 control noinvert fires at D 3.0475 m (4.11e-02 > 1e-5)
+ok   R2 D 3.0475 a band difference 5.18e-12 <= 1e-7
+ok   R2 control noinvert fires at D 3.0475 a (3.09e-02 > 1e-5)
+ok   R2 D 3.0450 p band difference 1.84e-09 <= 1e-7
+ok   R2 control noinvert fires at D 3.0450 p (4.83e-02 > 1e-5)
+ok   R2 D 3.0450 m band difference 1.01e-09 <= 1e-7
+ok   R2 control noinvert fires at D 3.0450 m (4.13e-02 > 1e-5)
+ok   R2 D 3.0450 a band difference 6.32e-12 <= 1e-7
+ok   R2 control noinvert fires at D 3.0450 a (3.43e-02 > 1e-5)
+
+== R3: plan independence, sup R <= 1e-6 per field where valid; control: node 0.005 multiplied by 1 + 1e-2 cos 2 theta must exceed 1e-4
+R3 D 3.0425 M 384 absp  plan pair: sup R 0.00e+00; control: sup R 6.08e-03
+ok   R3 D 3.0425 M 384 absp sup R 0.00e+00 <= 1e-6
+ok   R3 control fires at D 3.0425 M 384 absp
+R3 D 3.0425 M 384 absm  plan pair: sup R 0.00e+00; control: sup R 1.22e-01
+ok   R3 D 3.0425 M 384 absm sup R 0.00e+00 <= 1e-6
+ok   R3 control fires at D 3.0425 M 384 absm
+R3 D 3.0425 M 384 am1   plan pair: sup R 0.00e+00; control: sup R 8.10e-03
+ok   R3 D 3.0425 M 384 am1 sup R 0.00e+00 <= 1e-6
+ok   R3 control fires at D 3.0425 M 384 am1
+R3 D 3.0425 M 384 e     plan pair: sup R 0.00e+00; control: sup R 0.00e+00
+ok   R3 D 3.0425 M 384 e sup R 0.00e+00 <= 1e-6
+FAIL R3 control fires at D 3.0425 M 384 e
+R3 D 3.0425 M 320 absp  plan pair: sup R 0.00e+00; control: sup R 6.08e-03
+ok   R3 D 3.0425 M 320 absp sup R 0.00e+00 <= 1e-6
+ok   R3 control fires at D 3.0425 M 320 absp
+R3 D 3.0425 M 320 absm  plan pair: sup R 0.00e+00; control: sup R 1.23e-01
+ok   R3 D 3.0425 M 320 absm sup R 0.00e+00 <= 1e-6
+ok   R3 control fires at D 3.0425 M 320 absm
+R3 D 3.0425 M 320 am1   plan pair: sup R 0.00e+00; control: sup R 8.10e-03
+ok   R3 D 3.0425 M 320 am1 sup R 0.00e+00 <= 1e-6
+ok   R3 control fires at D 3.0425 M 320 am1
+R3 D 3.0425 M 320 e     plan pair: sup R 0.00e+00; control: sup R 0.00e+00
+ok   R3 D 3.0425 M 320 e sup R 0.00e+00 <= 1e-6
+FAIL R3 control fires at D 3.0425 M 320 e
+R3 D 3.0400 M 320 absp  plan pair: sup R 0.00e+00; control: sup R 5.45e-03
+ok   R3 D 3.0400 M 320 absp sup R 0.00e+00 <= 1e-6
+ok   R3 control fires at D 3.0400 M 320 absp
+R3 D 3.0400 M 320 absm  plan pair: sup R 0.00e+00; control: sup R 2.12e-01
+ok   R3 D 3.0400 M 320 absm sup R 0.00e+00 <= 1e-6
+ok   R3 control fires at D 3.0400 M 320 absm
+R3 D 3.0400 M 320 am1   plan pair: sup R 0.00e+00; control: sup R 7.88e-03
+ok   R3 D 3.0400 M 320 am1 sup R 0.00e+00 <= 1e-6
+ok   R3 control fires at D 3.0400 M 320 am1
+R3 D 3.0400 M 320 e     plan pair: sup R 0.00e+00; control: sup R 0.00e+00
+ok   R3 D 3.0400 M 320 e sup R 0.00e+00 <= 1e-6
+FAIL R3 control fires at D 3.0400 M 320 e
+R1-R3: 3 failures
+exit 1

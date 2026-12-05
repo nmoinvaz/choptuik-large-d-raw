@@ -317,3 +317,66 @@ above x = 0.02. The Amendment 5d requirement that B fire for |m| at D 3.1 is rep
 layout and field. Requirement now: every field fires in at least one layout's control (it does: |p|, |m| in B', a - 1 and e in both), and a field
 that does not fire in a layout's control is reported as not covered by that layout. Bars, window rule and the max over the two layouts are unchanged.
 Disclosed: each control runs at one D (B' at 3.05, B at 3.1) and its coverage is taken to hold at the other D, which this amendment does not test.
+
+## Amendment 6 (16:00 UTC 05 Dec 2026, after the first Stage 3 runs of `scripts/r123.py` and `scripts/controls3.py` and before any pulse of a tilted state is measured for the verdict)
+
+Disclosure first. The first `r123.py` run marched all ten added tilted states (R1) and measured the pulses of three of them (D 3.0425 M 384, D 3.0425 M 320 and
+D 3.040 M 320) against each other and against corrupted copies (R3 as written). It printed sup R of those pairs and their validity (all four fields valid at
+each), and no height, width, peak position or r_k of a real tilted state. R1's per-state end-node errors, the reader's step counts and denominators were seen.
+
+What the runs found (`scripts/r123.out` first run, `controls3.out`; the files are kept as `r123_run1.out` and `controls3_run1.out`):
+- R1 passed at all ten states (worst end-node error 4.0e-10 against 1e-8; the `nowarp` control non-finite at every state). R2 passed (band difference
+  1.8e-9 for p, 1.0e-9 for m, 6e-12 for a at D 3.0475 and 3.045 against 1e-7; `noinvert` 3e-2 to 5e-2 against 1e-5).
+- R3 as written is empty. The plan variants (`replan_`, `p5sr_`) carry the same node arrays as their parents bit for bit (max |difference| 0.0 over all 21 nodes at
+  D 3.0425 M 384; sup R exactly 0.00e+00 in all twelve plan rows). They are the solver's check of |F| on a plan with more tilted steps (841 to 1002 at D 3.04), not a
+  second state, and my reader never uses the plan. The check could not fail on a reader fault. Its control (node 0.005, as in C7b run 2, Amendment 5d) fired for p, m and
+  a - 1 and read 0.0 for e: the segment [0.005, 0.01] holds no part of e's window.
+- C3's bar r <= 1e-3 (R4) missed on both chains: max r 1.92e-3 (H; |p|, |m|, a - 1) and 2.72e-3 (H; e), 6.48e-3 (L) and 9.16e-3 (L; e). Exponents (within 1e-4 of
+  planted), the class (COLLAPSE in all eight field-chains) and the H-versus-L rule held. C4, C5 (reported) and C6 passed.
+  Cause, checked on the L pairs: the measured widths equal the exact ones to 1e-5 (w_th / exact 1.00000 to 1.00001), and the planted peak found by Nelder-Mead sits off the
+  exact (x_c, pi/4) by up to 3.8e-5 in theta (4e-4 of w_th) at D 3.03875 and 3.031, and by 2e-5 or less at D 3.035 and 3.0325. The window centre moves by that, and
+  sup R of a pair is 3.5e-4 and 3.1e-4 where one member has the large offset, 9e-6 where neither has. A finer window (161 x 161) gives the same sup R. r = sup R / ln gap, and the added
+  pairs have gaps of 0.03 to 0.12 where the primary pairs had 0.105 to 0.41, so the same offset reads 3 to 14 times larger in r. The `measure` code stays as the primary run had it.
+
+Changes (the outcome rule, T = 0.01, the data and the real-data rules are unchanged):
+- R3 is replaced by R3': march-tolerance independence of the valley segment. The reader at (rtol 1e-9, atol 1e-11) against the default (1e-12, 1e-14), sup R <= 1e-6 per
+  field where valid, at D 3.0425 M 384, D 3.0425 M 320, D 3.040 M 320 and the last state of each chain (D 3.033 M 384, D 3.031 M 320). Control: (1e-4, 1e-6) must give sup R > 1e-6
+  for a field at a state for that field's check to count; a field that does not fire there is reported as not covered, and at least one field and state must fire.
+  This tests the dense output and the inversion at the interior points, which R1's end node does not. The plan variants are reported (max node difference), not tested.
+- C3's pass rule becomes: class COLLAPSE, exponents within 0.01, max r < T (not 1e-3), and the H-versus-L rule. The bar as first written is printed as met or MISSED.
+  This is set after seeing the numbers. The L chain's e reads a planted collapse at 9.2e-3, 0.92 T, in its last pair. So that chain's last pair cannot show a COLLAPSE class by itself
+  at gaps of 0.05; the real run prints each pair's planted r_k beside the real one, and a real r_k below 3 times the planted r_k of the same pair is reported as "at the planted noise".
+  The prediction written for the real data (every valid r_k >= 0.1) is 11 times the largest planted r_k.
+
+Amendment 6b (16:07 UTC 05 Dec 2026, after the second `r123.py` run (`scripts/r123_run2.out`: R1, R2 and the amended C3 pass, R3' fails at 4 of 20 rows) and before the next; still no pulse measured for the verdict):
+R3' as written compared the default reading with a run at (rtol 1e-9, atol 1e-11), so what it measured was the looser run's error. Four of twenty rows read above 1e-6
+(|p| 3.27e-6 at D 3.0425 M 384; e 1.66e-6, 4.53e-6, 1.09e-6 at D 3.0425 M 384, D 3.0425 M 320, D 3.040 M 320), at the same states where the control at (1e-4, 1e-6) reads 0.69 to 0.93.
+The march amplifies a local tolerance by about 10^3 to 10^4, so a bar of 1e-6 on the difference to a run at 1e-9 was set without knowing the amplification. The bar on the default reading
+is kept: its error must be at most 1e-6. The estimate of that error changes (`scripts/r3b.py`, which replaces the R3' rows of `r123.py`; the run-2 log stays):
+- Three comparison runs at (rtol, atol) = (1e-9, 1e-11), (1e-10, 1e-12), (1e-11, 1e-13) against the default (1e-12, 1e-14); d_9, d_10, d_11 their sup R per field (valid pairs only).
+- Pass for a field at a state: d_9 <= 1e-9 (the reading does not feel the tolerance), or both d_10 <= d_9 / 3 and d_11 <= d_10 / 3 (the difference falls with the tolerance) and
+  E = d_11 / 10 <= 1e-6, E the default's error extrapolated by the tolerance ratio. The 1/3 per decade is a requirement that the difference is not a floor; the expected fall is 1/10.
+- Controls: (a) the (1e-4, 1e-6) run against the default must give sup R > 1e-6 for the field to count as covered at that state (as in Amendment 6; not covered fields are reported);
+  (b) the same three comparison runs against a loose default (1e-6, 1e-8) give a plateau, and the rule must flag every covered (field, state) as not passing.
+- This detects errors that scale with the march tolerance (steps, dense output). It cannot see an error independent of the tolerance, such as the inversion: that is R2's `noinvert`
+  control, which fired at 3e-2 to 5e-2 against 1e-5, and R1's `nowarp`.
+
+Amendment 6c (16:12 UTC 05 Dec 2026, after `scripts/r3b_run1.out`: of 18 covered (field, state) rows, 4 pass and 14 fail the "falls with the tolerance" rule, and every extrapolated E = d_11 / 10 is at most 9.9e-8, below the 1e-6 bar; before the next run; still no pulse measured for the verdict):
+The d_k of `r3b.py` fall to 1e-8 to 5e-6 and then stall or rise (|p| at D 3.0425 M 320: 3.6e-7, 1.5e-7, 5.4e-7; e at D 3.033 M 384: 8.1e-8, 4.4e-7, 4.6e-7), so they are not a march error that scales with the tolerance. The largest d_9 is
+4.5e-6 (e at D 3.0425 M 320). Control (b) flags the loose default in all 18 rows, and control (a) does not fire for |m| at D 3.033 and D 3.031 (not covered there, as Amendment 6 allows).
+Hypothesis, to be tested and not assumed: the floor is the peak finder, not the march. `measure` runs Nelder-Mead to xatol 1e-9 and fatol 1e-14, and the planted runs found its peak off by up to 4e-4 of w_theta on a tilted ridge. Two readings
+that differ by 1e-9 land on slightly different peaks and heights, and `pair` then compares different windows.
+Change for the R3' rows only (`scripts/r3c.py`; the verdict pipeline is unchanged): d_k is the sup of |profile_k - profile_default| on the window of the default's own measurement (its x_pk, th_pk, h, w_x, w_th; variant R, FWHM kind,
+41 x 41, window as in `lib1204.window`), both profiles divided by the default's h. The passing rule, controls (a) and (b), and the numbers 1e-9, 1/3 and 1e-6 are those of Amendment 6b.
+The hypothesis fails if the fixed-window d_k also stall: the rule would then fail, and I report a floor in the march (dense output or step control) and stop. A pass here shows the march error is below 1e-6 of h. The free-window d_k of r3b stay in the folder
+as a measure of the pipeline's peak noise (up to about 5e-6 of h at the narrowest pulses). Order slip: `r3c.py` was started at 16:10 UTC before this text was written (a failed `cp` stopped the `&&` chain that held it), killed after about 10 s
+at 16:11, its output deleted unread, and started again after this text.
+
+Amendment 6d (16:15 UTC 05 Dec 2026, after `scripts/r3c_run1.out`; before the Stage 3 real run, whose pulses have still not been measured):
+R3' on the fixed window (Amendment 6c): 13 of 18 covered (field, state) rows pass; 5 fail the "falls by 3 per decade" clause: e at D 3.0425 M 320, D 3.040 M 320, D 3.033 M 384, D 3.031 M 320 and |p| at D 3.031 M 320.
+The hypothesis of 6c holds: the fixed-window d_k are far below the free-window ones (e at D 3.0425 M 384: 1.7e-6 free, 6.0e-8 fixed; |p| at D 3.0425 M 384: 3.3e-6, 5.3e-8), so most of r3b's floor was the peak finder.
+The five failing rows have d_10/d_9 between 0.10 and 0.27 and d_11/d_10 of 0.37, 0.53, 0.53, 0.87, 0.38: the fall slows near d_11 of 3e-9 to 8e-9. Controls: (b) fires in every row, (a) does not fire for |m| at D 3.033 and D 3.031 (not covered).
+Largest d_9 over all rows 7.9e-8; largest d_11 7.7e-9. I did not find the cause of the slow fall (dense output, the bisection or the march itself) and do not pursue it.
+R3' is therefore recorded as FAILED by its rule (rule and numbers unchanged, exit 1). Decision, mine and open to t5's veto: the Stage 3 run goes ahead with the default tolerance (1e-12, 1e-14), because the quantities the verdict uses
+(sup R of the order 1e-3 and above: the planted floor is 5e-4 to 9e-3 and T times the smallest ln gap is 1e-3) are at least 10^4 times larger than the largest tolerance spread. That spread is an estimator range over three tolerances
+(1e-9, 1e-10, 1e-11 against 1e-12), not an enclosure and not an error bound. If t5 vetoes, the rerun is at vtol (1e-13, 1e-15) with the same rule.

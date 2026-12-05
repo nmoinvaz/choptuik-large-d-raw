@@ -1,0 +1,104 @@
+== R1: the tilted reader reproduces every stored next node (bar 1e-8); control nowarp must exceed 1e-6 or be non-finite
+H D 3.04250 M 384: worst segment error 7.90e-11 (valley 7.47e-11, margin min 1.102e-03, 808 steps, nwarn 0); nowarp valley error inf (61.0s)
+ok   R1 H D 3.04250 worst segment error 7.90e-11 <= 1e-8
+ok   R1 H D 3.04250 min denominator 1.102e-03 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at H D 3.04250 (inf > 1e-6)
+H D 3.03800 M 384: worst segment error 3.07e-10 (valley 3.07e-10, margin min 7.279e-04, 1041 steps, nwarn 0); nowarp valley error inf (11.1s)
+ok   R1 H D 3.03800 worst segment error 3.07e-10 <= 1e-8
+ok   R1 H D 3.03800 min denominator 7.279e-04 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at H D 3.03800 (inf > 1e-6)
+H D 3.03600 M 384: worst segment error 2.20e-10 (valley 2.20e-10, margin min 5.489e-04, 1241 steps, nwarn 0); nowarp valley error inf (13.5s)
+ok   R1 H D 3.03600 worst segment error 2.20e-10 <= 1e-8
+ok   R1 H D 3.03600 min denominator 5.489e-04 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at H D 3.03600 (inf > 1e-6)
+H D 3.03300 M 384: worst segment error 2.00e-10 (valley 2.00e-10, margin min 2.663e-04, 1949 steps, nwarn 0); nowarp valley error inf (12.7s)
+ok   R1 H D 3.03300 worst segment error 2.00e-10 <= 1e-8
+ok   R1 H D 3.03300 min denominator 2.663e-04 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at H D 3.03300 (inf > 1e-6)
+L D 3.04250 M 320: worst segment error 1.05e-10 (valley 1.05e-10, margin min 1.065e-03, 674 steps, nwarn 0); nowarp valley error inf (9.9s)
+ok   R1 L D 3.04250 worst segment error 1.05e-10 <= 1e-8
+ok   R1 L D 3.04250 min denominator 1.065e-03 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at L D 3.04250 (inf > 1e-6)
+L D 3.04000 M 320: worst segment error 3.11e-10 (valley 3.11e-10, margin min 8.623e-04, 772 steps, nwarn 0); nowarp valley error inf (47.2s)
+ok   R1 L D 3.04000 worst segment error 3.11e-10 <= 1e-8
+ok   R1 L D 3.04000 min denominator 8.623e-04 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at L D 3.04000 (inf > 1e-6)
+L D 3.03875 M 320: worst segment error 1.85e-10 (valley 1.85e-10, margin min 7.568e-04, 838 steps, nwarn 0); nowarp valley error inf (7.7s)
+ok   R1 L D 3.03875 worst segment error 1.85e-10 <= 1e-8
+ok   R1 L D 3.03875 min denominator 7.568e-04 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at L D 3.03875 (inf > 1e-6)
+L D 3.03500 M 320: worst segment error 1.65e-10 (valley 1.65e-10, margin min 4.241e-04, 1183 steps, nwarn 0); nowarp valley error inf (37.3s)
+ok   R1 L D 3.03500 worst segment error 1.65e-10 <= 1e-8
+ok   R1 L D 3.03500 min denominator 4.241e-04 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at L D 3.03500 (inf > 1e-6)
+L D 3.03250 M 320: worst segment error 1.65e-10 (valley 7.14e-11, margin min 1.863e-04, 1956 steps, nwarn 0); nowarp valley error inf (9.2s)
+ok   R1 L D 3.03250 worst segment error 1.65e-10 <= 1e-8
+ok   R1 L D 3.03250 min denominator 1.863e-04 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at L D 3.03250 (inf > 1e-6)
+L D 3.03100 M 320: worst segment error 4.04e-10 (valley 1.04e-11, margin min 1.917e-04, 1933 steps, nwarn 0); nowarp valley error inf (9.5s)
+ok   R1 L D 3.03100 worst segment error 4.04e-10 <= 1e-8
+ok   R1 L D 3.03100 min denominator 1.917e-04 > 0 (the reader stays off x = c)
+ok   R1 control nowarp fires at L D 3.03100 (inf > 1e-6)
+
+== R2: tilted reader against the straight reader on x-chart states, band x in (0.01, 0.02); bar 1e-7 relative; control noinvert must exceed 1e-5
+ok   R2 D 3.0475 p band difference 1.75e-09 <= 1e-7
+ok   R2 control noinvert fires at D 3.0475 p (4.32e-02 > 1e-5)
+ok   R2 D 3.0475 m band difference 4.77e-10 <= 1e-7
+ok   R2 control noinvert fires at D 3.0475 m (4.11e-02 > 1e-5)
+ok   R2 D 3.0475 a band difference 5.18e-12 <= 1e-7
+ok   R2 control noinvert fires at D 3.0475 a (3.09e-02 > 1e-5)
+ok   R2 D 3.0450 p band difference 1.84e-09 <= 1e-7
+ok   R2 control noinvert fires at D 3.0450 p (4.83e-02 > 1e-5)
+ok   R2 D 3.0450 m band difference 1.01e-09 <= 1e-7
+ok   R2 control noinvert fires at D 3.0450 m (4.13e-02 > 1e-5)
+ok   R2 D 3.0450 a band difference 6.32e-12 <= 1e-7
+ok   R2 control noinvert fires at D 3.0450 a (3.43e-02 > 1e-5)
+
+== R3': valley march at (rtol 1e-9, atol 1e-11) against the default (1e-12, 1e-14): sup R <= 1e-6 per field where valid; control (1e-4, 1e-6) must exceed 1e-6
+   a field whose control does not fire at a state is reported as not covered there
+R3' D 3.04250 M 384 absp  tol 1e-9: sup R 3.27e-06; control 1e-4: sup R 9.35e-01
+FAIL R3' D 3.04250 M 384 absp sup R 3.27e-06 <= 1e-6 (control fires: 9.35e-01)
+R3' D 3.04250 M 384 absm  tol 1e-9: sup R 1.31e-12; control 1e-4: sup R 6.95e-04
+ok   R3' D 3.04250 M 384 absm sup R 1.31e-12 <= 1e-6 (control fires: 6.95e-04)
+R3' D 3.04250 M 384 am1   tol 1e-9: sup R 6.08e-08; control 1e-4: sup R 4.74e-05
+ok   R3' D 3.04250 M 384 am1 sup R 6.08e-08 <= 1e-6 (control fires: 4.74e-05)
+R3' D 3.04250 M 384 e     tol 1e-9: sup R 1.66e-06; control 1e-4: sup R 8.13e-01
+FAIL R3' D 3.04250 M 384 e sup R 1.66e-06 <= 1e-6 (control fires: 8.13e-01)
+R3' D 3.04250 M 320 absp  tol 1e-9: sup R 3.56e-07; control 1e-4: sup R 9.31e-01
+ok   R3' D 3.04250 M 320 absp sup R 3.56e-07 <= 1e-6 (control fires: 9.31e-01)
+R3' D 3.04250 M 320 absm  tol 1e-9: sup R 1.47e-12; control 1e-4: sup R 4.54e-05
+ok   R3' D 3.04250 M 320 absm sup R 1.47e-12 <= 1e-6 (control fires: 4.54e-05)
+R3' D 3.04250 M 320 am1   tol 1e-9: sup R 6.85e-08; control 1e-4: sup R 3.19e-05
+ok   R3' D 3.04250 M 320 am1 sup R 6.85e-08 <= 1e-6 (control fires: 3.19e-05)
+R3' D 3.04250 M 320 e     tol 1e-9: sup R 4.53e-06; control 1e-4: sup R 6.86e-01
+FAIL R3' D 3.04250 M 320 e sup R 4.53e-06 <= 1e-6 (control fires: 6.86e-01)
+R3' D 3.04000 M 320 absp  tol 1e-9: sup R 6.69e-07; control 1e-4: sup R 9.30e-01
+ok   R3' D 3.04000 M 320 absp sup R 6.69e-07 <= 1e-6 (control fires: 9.30e-01)
+R3' D 3.04000 M 320 absm  tol 1e-9: sup R 1.43e-12; control 1e-4: sup R 3.21e-05
+ok   R3' D 3.04000 M 320 absm sup R 1.43e-12 <= 1e-6 (control fires: 3.21e-05)
+R3' D 3.04000 M 320 am1   tol 1e-9: sup R 8.35e-08; control 1e-4: sup R 2.54e-04
+ok   R3' D 3.04000 M 320 am1 sup R 8.35e-08 <= 1e-6 (control fires: 2.54e-04)
+R3' D 3.04000 M 320 e     tol 1e-9: sup R 1.09e-06; control 1e-4: sup R 7.99e-01
+FAIL R3' D 3.04000 M 320 e sup R 1.09e-06 <= 1e-6 (control fires: 7.99e-01)
+R3' D 3.03300 M 384 absp  tol 1e-9: sup R 1.58e-07; control 1e-4: sup R 6.02e-02
+ok   R3' D 3.03300 M 384 absp sup R 1.58e-07 <= 1e-6 (control fires: 6.02e-02)
+R3' D 3.03300 M 384 absm  tol 1e-9: sup R 5.90e-13; control 1e-4: sup R 5.99e-08
+     not covered: the control does not fire for absm at D 3.03300 M 384
+R3' D 3.03300 M 384 am1   tol 1e-9: sup R 4.83e-08; control 1e-4: sup R 2.88e-04
+ok   R3' D 3.03300 M 384 am1 sup R 4.83e-08 <= 1e-6 (control fires: 2.88e-04)
+R3' D 3.03300 M 384 e     tol 1e-9: sup R 8.05e-08; control 1e-4: sup R 7.93e-02
+ok   R3' D 3.03300 M 384 e sup R 8.05e-08 <= 1e-6 (control fires: 7.93e-02)
+R3' D 3.03100 M 320 absp  tol 1e-9: sup R 3.12e-07; control 1e-4: sup R 4.43e-02
+ok   R3' D 3.03100 M 320 absp sup R 3.12e-07 <= 1e-6 (control fires: 4.43e-02)
+R3' D 3.03100 M 320 absm  tol 1e-9: sup R 7.44e-13; control 1e-4: sup R 5.61e-08
+     not covered: the control does not fire for absm at D 3.03100 M 320
+R3' D 3.03100 M 320 am1   tol 1e-9: sup R 2.37e-08; control 1e-4: sup R 6.50e-05
+ok   R3' D 3.03100 M 320 am1 sup R 2.37e-08 <= 1e-6 (control fires: 6.50e-05)
+R3' D 3.03100 M 320 e     tol 1e-9: sup R 6.37e-07; control 1e-4: sup R 1.34e-01
+ok   R3' D 3.03100 M 320 e sup R 6.37e-07 <= 1e-6 (control fires: 1.34e-01)
+ok   R3' the control fires for at least one field and state
+
+== plan variants (reported): max node difference of the stored p, m, a, c against the parent
+plan pair D 3.0425 pilot_D3.0425_M384.npz vs replan_D3.0425_M384.npz: 21 nodes, max difference 0.000e+00
+plan pair D 3.0425 pilot_D3.0425_M320.npz vs replan_D3.0425_M320.npz: 21 nodes, max difference 0.000e+00
+plan pair D 3.0400 p5s_D3.0400_M320.npz vs p5sr_D3.0400_M320.npz: 21 nodes, max difference 0.000e+00
