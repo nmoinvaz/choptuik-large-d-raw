@@ -1,0 +1,13 @@
+ladder: 22 records, D 250, 300, 360, 432, 519, 622, 747, 896, 1000, 1291, 1549, 2000, 2231, 2828, 3214, 4000, 4628, 5555, 6666, 8000, 10000, 20000
+rule on the real records: D0 250, central (at x = 0) ['1/D', 0, 12], 12 candidates
+  planted T1 done
+  planted T2 done
+  planted T3 done
+  planted T4 done
+  planted T5 done
+D 256.5686101: Delta_pred 1.683914577329118418177525857633199519693 +- 9.84e-20 (F_t 1.00 x max(h 9.84e-20, s 3.63e-22)); central 1/D/0/12; candidates' range -4.12e-20 .. +1.56e-19
+    candidates less the central: 1/(D-2)/1/12 -4.12e-20, 1/(D-1)/1/12 -3.57e-20, 1/D/1/12 -3.24e-20, 1/(D-2)/0/13 -1.21e-21, 1/(D-1)/0/13 -1.16e-21, 1/D/0/13 -1.11e-21, 1/D/0/12 +0.00e+00, 1/(D-1)/0/12 +6.75e-23, 1/(D-2)/0/12 +2.08e-22, 1/D/1/11 +3.65e-20, 1/(D-1)/1/11 +7.56e-20, 1/(D-2)/1/11 +1.56e-19
+    planted: T1 quoted 100% cover 100% (n 20) |err| max 1.9e-20; T2 quoted 98% cover 100% (n 19) |err| max 9.8e-19; T3 quoted 100% cover 100% (n 20) |err| max 1.0e-19; T4 quoted 100% cover 65% (n 20) |err| max 5.9e-17; T5 quoted 98% cover 100% (n 19) |err| max 9.0e-19
+    check (T1-T3 cover >= 90%): PASS; control tight (F_t/10: T1 65%, T2 100%, T3 100%): fired
+control shift (D 300 + 9.8e-19): fired (prediction moved 256.5686101: 3.23e-17 (E 9.84e-20))
+exit 0: checks PASS, controls tight fired, shift fired
