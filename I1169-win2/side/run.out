@@ -1,0 +1,12 @@
+2026-12-04 20:50:47 UTC START lu_pass: /c/Users/nathan/Source/venv-i1169/Scripts/python.exe highm_check.py lu --inputs=D:/choptuik-i1169-raw-ref/I1169-dh170/jets_md680/jets_md680.json --compare=D:/choptuik-i1169-raw-ref/I1169-dh170/lu/lu_md680.json
+2026-12-04 20:50:47 UTC chains A 58935 and B 58937 running
+2026-12-04 20:50:47 UTC START resample_check: /c/Users/nathan/Source/venv-i1169-res/Scripts/python.exe -I resample_check.py
+2026-12-04 20:51:02 UTC END   resample_check exit 0 after 15 s
+2026-12-04 20:51:02 UTC START ref_exact: /c/Users/nathan/Source/venv-i1169-res/Scripts/python.exe highm_check.py ref --Ms=8,16,32,48,64,80,96,128 --compare=D:/choptuik-i1169-raw-ref/I1169-dh170/resample/ref_resample_exact.json
+2026-12-04 21:01:07 UTC END   ref_exact exit 0 after 605 s
+2026-12-04 21:01:07 UTC START ref_numpy: /c/Users/nathan/Source/venv-i1169-res/Scripts/python.exe highm_check.py ref --Ms=8,16,32,48,64,80,96,128 --resample=numpy --compare=D:/choptuik-i1169-raw-ref/I1169-dh170/resample/ref_resample_exact.json
+2026-12-04 21:11:00 UTC END   ref_numpy exit 1 after 593 s
+2026-12-04 21:15:23 UTC END   lu_pass exit 0 after 1476 s
+2026-12-04 21:15:23 UTC START lu_mutate_norefine: /c/Users/nathan/Source/venv-i1169/Scripts/python.exe highm_check.py lu --inputs=D:/choptuik-i1169-raw-ref/I1169-dh170/jets_md680/jets_md680.json --compare=D:/choptuik-i1169-raw-ref/I1169-dh170/lu/lu_md680.json --mutate=norefine --Ms=32
+2026-12-04 21:37:39 UTC END   lu_mutate_norefine exit 1 after 1336 s
+2026-12-04 21:37:39 UTC side job ended

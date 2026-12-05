@@ -1,0 +1,18 @@
+2026-12-05 02:21:14 UTC hpkernel: hpkernel C:\Users\nathan\Source\venv-i1169b\Lib\site-packages\hpkernel\__init__.py avx2 | multidouble C:\Users\nathan\Source\venv-i1169b\Lib\site-packages\multidouble\__init__.py avx2
+2026-12-05 02:21:14 UTC start: hp 757ecf9790f77ccbaa557d636daaf3e1b9395673, raw reference worktree 1d5157b14, sha256 of the references: 
+2026-12-05 02:21:14 UTC START ref (expect exit 0): /c/Users/nathan/Source/venv-i1169b/Scripts/python.exe -X utf8 highm_check.py ref --compare=D:/choptuik-i1169-raw-ref/I1169-dh370/ref_md690/ref_md690.json --Ms=8,16,32,48,64,80,96,128
+2026-12-05 02:21:14 UTC START scaled (expect exit 0): /c/Users/nathan/Source/venv-i1169b/Scripts/python.exe -X utf8 highm_check.py scaled --compare=D:/choptuik-i1169-raw-ref/T81/scaled_main.json
+2026-12-05 02:21:14 UTC chains A 57949 B 57950 C 57952 D 57955 running
+2026-12-05 02:21:14 UTC START lu (expect exit 0): /c/Users/nathan/Source/venv-i1169b/Scripts/python.exe -X utf8 highm_check.py lu --inputs=D:/choptuik-i1169-raw-ref/I1169-dh170/jets_md680/jets_md680.json --compare=D:/choptuik-i1169-raw-ref/I1169-dh170/lu/lu_md680.json
+2026-12-05 02:21:15 UTC START lu_norefine (expect exit 1): /c/Users/nathan/Source/venv-i1169b/Scripts/python.exe -X utf8 highm_check.py lu --inputs=D:/choptuik-i1169-raw-ref/I1169-dh170/jets_md680/jets_md680.json --compare=D:/choptuik-i1169-raw-ref/I1169-dh170/lu/lu_md680.json --mutate=norefine --Ms=32
+2026-12-05 02:28:07 UTC END   scaled exit 0 expect 0 as-expected after 413 s
+2026-12-05 02:28:07 UTC START jets (expect exit 0): /c/Users/nathan/Source/venv-i1169b/Scripts/python.exe -X utf8 highm_check.py jets --compare=D:/choptuik-i1169-raw-ref/I1169-dh170/jets_md680/jets_md680.json
+2026-12-05 02:30:03 UTC END   jets exit 0 expect 0 as-expected after 116 s
+2026-12-05 02:30:03 UTC START jets_kappa (expect exit 1): /c/Users/nathan/Source/venv-i1169b/Scripts/python.exe -X utf8 highm_check.py jets --compare=D:/choptuik-i1169-raw-ref/I1169-dh170/jets_md680/jets_md680.json --mutate=kappa
+2026-12-05 02:30:40 UTC END   ref exit 0 expect 0 as-expected after 566 s
+2026-12-05 02:30:40 UTC START ref_control (expect exit 1): /c/Users/nathan/Source/venv-i1169b/Scripts/python.exe -X utf8 highm_check.py ref --compare=D:/choptuik-i1098-raw-live/I1169-win2/md690/checks/ref_md690_M48_tampered.json --Ms=48
+2026-12-05 02:30:46 UTC END   ref_control exit 1 expect 1 as-expected after 6 s
+2026-12-05 02:31:55 UTC END   jets_kappa exit 1 expect 1 as-expected after 112 s
+2026-12-05 02:42:31 UTC END   lu_norefine exit 1 expect 1 as-expected after 1277 s
+2026-12-05 02:45:35 UTC END   lu exit 0 expect 0 as-expected after 1461 s
+2026-12-05 02:45:35 UTC all chains ended; exit_codes.txt written

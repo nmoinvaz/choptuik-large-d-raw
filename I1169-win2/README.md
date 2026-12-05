@@ -58,3 +58,19 @@ All 15 steps (the `modecount_cx` build, exit 0 in 140 s, included) exited as exp
 **Setup.** Build as in the previous comment (fat LTO, 51 min). References from the raw repository at 060fb0acb (`checks/reference_sha256.txt`). One BLAS thread, hp's threads at the scripts' default (2), `python -X utf8` (`-I` for modecount_check), BelowNormal, four chains at once beside the D 100000 tail (which was not touched). The first line of `steps.log` has an empty sha256 field (`sha256sum` failed without a console); the hashes are in `reference_sha256.txt`. Raw: `I1169-win2/checks/` (driver, one log and exit file per step, `exit_codes.txt`, check 5's two `--out` files).
 
 **Slips.** I made the reference worktree with `git worktree add /d/...`; git.exe read it as `D:\d\...`, so the worktree was made at `D:\d\choptuik-i1169-raw-ref` (empty, nothing checked out; a safety check would not let me remove it, so it is still there: `git worktree remove D:/d/choptuik-i1169-raw-ref` and `rmdir D:\d` clear it), and the following `git sparse-checkout` commands ran in my own push worktree `D:\choptuik-i1157-raw-push` because the `cd` before them had failed. I restored its sparse rules from the list printed just before (HEAD df72499aa, clean; every file there is committed and pushed, nothing lost). A dry-run command also carried a stray `rm -f /dev/null`, a no-op on the device.
+
+## md690: hp on multidouble 6.9.0 (t5's order of 5 Dec 2026; dh370's branch `wip/i1169-md690`, `757ecf97`, post 7429242180)
+
+Folder `md690/`: `build/` (the build) and `checks/` (the five bit checks and their controls). Worktree `D:\choptuik-i1169b` (detached at `757ecf97`), venv `C:\Users\nathan\Source\venv-i1169b` (Python 3.14.10; requirements.txt only, so no multidouble package before `hp/build.sh`, which installs the one `hp/pyproject.toml` names, commit `6462310b`, the 6.8.0 package: dh370's note says 6.9.0's package is not needed). The scripts are the 6.8.0 job's with the paths, commit and crate pin changed.
+
+- **Build** (`build/build.times`, `build.log`, `commit.log`): `hp/build.sh`, fat LTO, `-C target-cpu=native`, 6 jobs, BelowNormal, 01:28:23 to 02:20:52 UTC 5 Dec, **exit 0 after 3148 s (52.5 min)**; the largest rustc working set at 30 s sampling 6.38 GB, peak commit 45.7 GB, commit headroom never below 62.2 GB (the D 100000 tail running beside it). `Cargo.lock`: multidouble 6.9.0, multishoot 5.3.2, multisolver 0.3.1. Installed multidouble package: commit 6462310b. `hpkernel.__file__` = `C:\Users\nathan\Source\venv-i1169b\Lib\site-packages\hpkernel\__init__.py`, isa avx2, multidouble avx2.
+- **Checks** (`checks/`, started 02:21:14 UTC, four chains at once, one BLAS thread each, BelowNormal; references from the raw repository at `1d5157b14` in `D:\choptuik-i1169-raw-ref`, sha256 prefixes in `reference_sha256.txt`):
+
+| check | reference | result | seconds | control | control result |
+|---|---|---|---|---|---|
+| `ref --Ms=8,16,32,48,64,80,96,128` | `I1169-dh370/ref_md690/ref_md690.json` | PASS, 192 of 192 bit-identical | 566 | (extra, not on the list) the same file with one M 48 hash changed, `--Ms=48` | fails, 1 of 24 differ (exit 1) |
+| `scaled` | `T81/scaled_main.json` | PASS, 22 of 22 | 413 | its own control, wrong scale at order 7, M 192 | fires |
+| `lu` | `I1169-dh170/lu/lu_md680.json`, inputs `jets_md680.json` | PASS, 31 of 31 | 1461 | `--mutate=norefine --Ms=32` | fails, 16 of 20 differ (exit 1) |
+| `jets` | `I1169-dh170/jets_md680/jets_md680.json` | PASS, 28 of 28 | 116 | `--mutate=kappa` | fails, 28 of 28 differ (exit 1) |
+
+Every exit code is as expected (`checks/exit_codes.txt`). The counts equal dh370's on Linux: ref 192 of 192 (its second run), scaled 22 of 22, lu 31 of 31 with 16 of 20 differing under the control, jets 28 of 28 with 28 of 28 differing under the control.
