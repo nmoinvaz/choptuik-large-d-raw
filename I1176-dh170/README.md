@@ -98,3 +98,4 @@ Third part (22:20 to 23:30 UTC 4 Dec: B8, B8b, B8c of BAR.md; the cut at D 73 an
     `series_decomp2.log`) feeds `track_c.load_real` the rows of main's `delta_all.csv` (`delta_all_head.csv`) and of the branch with the values or the
     err of the changed rows swapped. `track_c_real.log` and `track_c_real_old.log` are `track_c.py real` on the branch and on main.
   - `PROPOSED_README.md` and `proposed_quotes.patch`: the old and new lines of the series quotes (t5 edits the README).
+- Eighth part (05:58 UTC 5 Dec, t5's desk task after the merge, main e413fbed): `remaining/` holds main's `delta_all.csv` and `delta_err_terms.csv`, `census.py` and `census.txt` (the rows left, the pinned rows' gain per D bin), and `dd_floor.py` with `dd_floor.log` (track C with the dd rows' err at main, x10 and at the 1e-16 floor; run with the venv python, hp of branch wip/i1176-kf21b, 32 s per variant). Nothing was run on the solver.
