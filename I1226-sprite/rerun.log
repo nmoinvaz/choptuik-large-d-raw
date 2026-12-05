@@ -1,0 +1,46 @@
+== S0 sha256
+74a14e64fe47e2914a701255b5e8659244c311a465c2521ed4ef02784392ba83  predictions_1221.json
+74a14e64fe47e2914a701255b5e8659244c311a465c2521ed4ef02784392ba83  /home/sprite/raw1226/I1221-sprite/predictions_1221.json
+74a14e64fe47e2914a701255b5e8659244c311a465c2521ed4ef02784392ba83  predictions_1221.json
+== S1 training rows
+3 rows from 3 record.jsonl files
+D                  196.0  T -1.394174e-16  T_M +1.440e-25  T_h -1.394174e-16  err_sum 5.31e-20  chk(parts 4.0e-40, last 0.0e+00, T_h-ph 1.1e-32)  NATHAN-PC d40a9c62  I1177-win2/below216/D196.0
+D                  206.0  T -1.280586e-16  T_M +1.354e-25  T_h -1.280586e-16  err_sum 6.44e-20  chk(parts 1.9e-40, last 0.0e+00, T_h-ph 1.2e-32)  NATHAN-PC d40a9c62  I1177-win2/below216/D206.0
+D              216.13125  T -1.182009e-16  T_M +1.269e-25  T_h -1.182009e-16  err_sum 5.34e-20  chk(parts 9.9e-41, last 0.0e+00, T_h-ph 2.6e-33)  mac.lan d40a9c62  I1177-mm5/below250/D216.13125
+extract rc=0
+196.0 columns differing from I1221 tail_rows.csv (except folder): []
+206.0 columns differing from I1221 tail_rows.csv (except folder): []
+216.13125 columns differing from I1221 tail_rows.csv (except folder): []
+== S1 mutation control
+unmutated rc=0 (must be 0)
+mutated rc=1 (must be 1)
+     196.0  T -1.394174345553e-16  view_train/I1177-win2/below216/D196.0
+     206.0  T -1.280585876936e-16  view_train/I1177-win2/below216/D206.0
+ 216.13125  T -1.182008868520e-16  view_train/I1177-mm5/below250/D216.13125
+== S1 arrivals
+3 rows from 3 record.jsonl files
+D                  150.0  T -2.274092e-16  T_M +1.799e-25  T_h -2.274092e-16  err_sum 3.35e-20  chk(parts 3.7e-40, last 0.0e+00, T_h-ph 2.4e-32)  NATHAN-PC d40a9c62  I1177-I1220win2/D150.0_chain_rls13
+D                  179.5  T -1.627895e-16  T_M +1.351e-25  T_h -1.627895e-16  err_sum 1.20e-20  chk(parts 2.9e-40, last 0.0e+00, T_h-ph 4.5e-33)  NATHAN-PC d40a9c62  I1177-win2/below216/D179.5
+D                  187.5  T -1.506340e-16  T_M +1.517e-25  T_h -1.506340e-16  err_sum 4.66e-20  chk(parts 3.3e-40, last 0.0e+00, T_h-ph 9.3e-33)  NATHAN-PC d40a9c62  I1177-win2/below216/D187.5
+extract rc=0
+     179.5  T -1.627895332825e-16  view_arr/I1177-win2/below216/D179.5
+     187.5  T -1.506340373495e-16  view_arr/I1177-win2/below216/D187.5
+     150.0  T -2.274091824111e-16  view_arr/I1177-I1220win2/D150.0_chain_rls13
+== S2 selftest
+selftest rc=0
+selftest PASS
+== S2 D 179.5 score rc=0
+   x1.05 of T: rc=0 {"miss_over_0p1E":0.6834250184021843,"passes_0p1E":true}
+== S2 D 187.5 score rc=0
+   x1.05 of T: rc=1 {"miss_over_0p1E":1.346833995249905,"passes_0p1E":false}
+== S2 D 150 score rc=0
+   x1.05 of T: rc=0 {"miss_over_0p1E":0.04913153166719381,"passes_0p1E":true}
+== S4 D1
+         D err_xcheck_M   first pend  rel dev holds ctl TM ctl x1.001        T_M      move1    xM/T_M    xM/|T| xM/err_sum  xM/move1
+     196.0  5.31030e-20 +5.31032e-20  4.4e-06  True  False      False +1.440e-25 +7.223e-22  3.69e+05  0.000381     0.9995      73.5
+     206.0  6.43590e-20 +6.43589e-20  1.0e-06  True  False      False +1.354e-25 +7.221e-22  4.75e+05  0.000503     0.9987      89.1
+ 216.13125  5.33560e-20 +5.33555e-20  8.7e-06  True  False      False +1.269e-25 +4.553e-22   4.2e+05  0.000451     0.9983       117
+     179.5  1.19940e-20 -1.19935e-20  4.0e-05  True  False      False +1.351e-25 +9.650e-22  8.88e+04  7.37e-05     0.9968      12.4
+     187.5  4.65920e-20 +4.65915e-20  1.0e-05  True  False      False +1.517e-25 +9.819e-22  3.07e+05  0.000309     0.9994      47.5
+     150.0  3.35120e-20 -3.35117e-20  7.8e-06  True  False      False +1.799e-25 -2.162e-22  1.86e+05  0.000147     1.0000       155
+d1 rc=0

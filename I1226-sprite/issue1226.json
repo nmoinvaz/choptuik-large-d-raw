@@ -1,0 +1,97 @@
+{
+  "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1226",
+  "repository_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d",
+  "labels_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1226/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1226/comments",
+  "events_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1226/events",
+  "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1226",
+  "id": 6817300710,
+  "node_id": "I_kwDOVPE7OM8AAAABllfA5g",
+  "number": 1226,
+  "title": "Speed: score #1221's frozen tail predictions at D 187.5, 179.5 and 150",
+  "user": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 13024430923,
+      "node_id": "LA_kwDOVPE7OM8AAAADCFELSw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/area:%20digits%20and%20error%20bars",
+      "name": "area: digits and error bars",
+      "color": "ededed",
+      "default": false,
+      "description": "Area of the work",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-05T20:42:51Z",
+  "updated_at": "2026-12-05T20:42:51Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "OWNER",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "**Goal.** Score #1221's frozen tail predictions against the solves that have arrived since, by the rule #1221 registered. Desk task.\n\n#1221 (raw `I1221-sprite/REPORT.md`; read it first) froze predictions of the M 48 tail's shift T(D) = Δ_full − Δ_M32(h13) at 18:29:43 UTC on 5 Dec (`predictions_1221.json`, sha256 74a14e64…ba83): T_pred(187.5) = −1.50636e-16, T_pred(179.5) = −1.62798e-16, T_pred(150) = −2.27649e-16. A pass on arrival is |T − T_pred| < 0.1 E, scored with `compare_arrival.py`.\n\n**Inputs** (raw repository, read only): `I1177-win2/below216/D187.5/` (graded full solve), `I1220-win2/D150.0_chain_rls13/` (full solve from a chain-started h13 state), and `I1177-win2/below216/D179.5/` once its grade.txt is on origin (expected about 21:00 UTC 5 Dec; if it is not there when you finish, score the other two and say so). Use the files at their raw commits, and cite the commit for each.\n\n**Steps.**\n1. Extract T at each D from the stage logs the same way #1221 extracted it for its 16 training solves (its `extract_tail.py`), and show that the extraction reproduces one of #1221's training rows first.\n2. Score each arrival with `compare_arrival.py` against the frozen file, after checking the file's sha256. Run its selftest and its ×1.05 control.\n3. Note for D 150 that #1221's rule did not certify D 150 (control (a) has no power there); score it anyway, labeled as outside the certified range.\n4. #1221's discrepancy D1 (err_xcheck_M equals the first pending dDelta of the tail's h13 re-converge, not the shift it produced): check whether it also holds in these three records, and give the ratio.\n\n**Report** `REPORT.md`: a table D | T measured | T_pred | miss | miss/E | pass, with the raw commits. Light CPU only.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1226/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1226/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

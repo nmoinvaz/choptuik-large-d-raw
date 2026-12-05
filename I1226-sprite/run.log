@@ -1,0 +1,25 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+Status: the report is written and its quoted numbers match the score files. Two things remain from the harness, which I'll flag: the earlier refused `rm`, and the lack of an `I1226-sprite/` upload.
+
+All three of #1221's frozen predictions pass the registered rule, including D 179.5, which arrived on origin at 20:49:10 UTC (commit `8a55e9dc`).
+
+| D | T measured | T_pred | miss | miss/E | pass |
+|---|---|---|---|---|---|
+| 187.5 | −1.506340e-16 | −1.506362e-16 | +2.13e-21 | 3.8e-5 | PASS |
+| 179.5 | −1.627895e-16 | −1.627982e-16 | +8.68e-21 | 7.3e-5 | PASS |
+| 150 (outside the certified range) | −2.274092e-16 | −2.276492e-16 | +2.40e-19 | 1.1e-4 | PASS |
+
+- **Raw commits:** D 187.5 is `7b01b6e5`, D 179.5 is `8a55e9dc`, and D 150 is `1c298e85` (its M 32 files are `598ee733`).
+- **Frozen file:** the sha256 matches `74a14e64…ba83`, and the extraction code is #1221's own, unmodified.
+- **Margins:** both certified D miss by 0.0085 u and 0.016 u, so #1221's "miss above u" clause doesn't trigger.
+- **D 150:** the pass is weak evidence. Predicting T = T(D 196) with no extrapolation also passes there (0.039 E), and T = 0 fails by only 0.4%. At 187.5 and 179.5 both trivial predictors fail.
+- **Controls:** the ×1.05 control on T fires only at D 187.5, as I stated before the run. It has no power at 179.5 or 150. The sign-flip control fires at all three. The selftest passes.
+- **Extraction:** it reproduces #1221's training rows at D 196, 206 and 216.13 in all 29 columns, and its mutation control fires. A second implementation agrees on all six records.
+- **D1 holds:** `err_xcheck_M` equals the first pending dDelta of the tail's h13 re-converge in all three records (and in the three training rows I re-read). It is 9e4 to 3e5 times the realized shift, which is T_M. At D 150 the miss is 7.2× the record's `err_sum`, so `err_sum` is no error bar on T.
+- **Pre-registration:** I hashed the pass rules at 20:47:02 UTC, before computing T of any arrival.
+- **Cleanup:** the harness refused a cleanup `rm` I tried in `~/out1226`, so three stray files are still there. One of them, `run.log`, predates my session and wasn't mine to remove.
+- **Not uploaded:** I committed and pushed nothing, so there is no `I1226-sprite/` upload. `~/w1226` is unchanged.
+- **Not done:** I didn't refit T with the three new rows. `REPORT.md` also lists the other discrepancies and what couldn't be done.
+
+Everything is in `~/out1226`; start with `REPORT.md`. `bash scripts/run_all.sh ~/raw1226 ~/out1226/rerun` reruns every step.
+exit 0

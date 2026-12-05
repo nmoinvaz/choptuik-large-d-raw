@@ -1,0 +1,84 @@
+{
+ "issue": "nmoinvaz/choptuik-large-d#1221",
+ "frozen_utc": "2026-12-05 18:29:43 UTC",
+ "origin_raw_head": "59bcc6b7eacdca5799dbd681fde43b175c65c9bf (no full-solve record of D 187.5 or D 179.5 under I1177-*; only old chain states D*.5246 of T129/T130)",
+ "quantity": "T(D) = Delta_full(M48, h23) - Delta_M32(rls13, h13), absolute, from tail_rows.csv conventions (extract_tail.py)",
+ "fit_rows": "the 16 stored rows D 196 .. 330 (tail_rows.csv)",
+ "rule": "REPORT.md section 0 (rules of 18:25 UTC); candidates tailfit.CANDS; bar_u = F*max(h,s), F from planted_1221.json (sigma = err_sum)",
+ "compare_rule": "pass at D* if |T_arrived - T_pred| < 0.1 E(D*) (the issue); also reported: |miss|/bar_u (the planted-calibrated bar) and |miss|/err_sum of the new record",
+ "note_arrival": "win2 runs D 187.5 and 179.5 with KMAX 25 (predicted_times.md): its tail may include h25 (c25 ~ 1e-27 expected, 1e-8 of the bar); T is taken the same way",
+ "predictions": {
+  "187.5": {
+   "T_pred": -1.5063617095082329e-16,
+   "h": 1.4572311848853575e-20,
+   "s": 1.9534077107457373e-19,
+   "F": 1.2817240707504636,
+   "bar_u": 2.503729682852371e-19,
+   "E": 5.59056891402231e-17,
+   "E_src": "hp/i1087/predict.py (predict_E.csv)",
+   "bar_0p1E": 5.590568914022311e-18,
+   "spread_over_data_subsets": [
+    -1.5064501049207748e-16,
+    -1.5063404405435112e-16
+   ],
+   "candidate_range": [
+    -1.5064537703768832e-16,
+    -1.506162324139906e-16
+   ],
+   "central_candidate": [
+    "poly",
+    2,
+    4
+   ],
+   "n_fit_rows": 16
+  },
+  "179.5": {
+   "T_pred": -1.6279821632700316e-16,
+   "h": 2.974680675562692e-20,
+   "s": 5.349363986100001e-19,
+   "F": 1.0,
+   "bar_u": 5.349363986100001e-19,
+   "E": 1.1897126093807326e-16,
+   "E_src": "hp/i1087/predict.py (predict_E.csv)",
+   "bar_0p1E": 1.1897126093807328e-17,
+   "spread_over_data_subsets": [
+    -1.62816850832873e-16,
+    -1.6279821632700316e-16
+   ],
+   "candidate_range": [
+    -1.6282513403532346e-16,
+    -1.627656404218122e-16
+   ],
+   "central_candidate": [
+    "poly",
+    2,
+    4
+   ],
+   "n_fit_rows": 16
+  },
+  "150": {
+   "T_pred": -2.276492225441252e-16,
+   "h": 3.3785338192290077e-19,
+   "s": 7.312478340944804e-18,
+   "F": 1.0,
+   "bar_u": 7.312478340944804e-18,
+   "E": 2.265432932749273e-15,
+   "E_src": "hp/i1087/predict.py (predict_E.csv)",
+   "bar_0p1E": 2.2654329327492733e-16,
+   "spread_over_data_subsets": [
+    -2.278249432783893e-16,
+    -2.276492225441252e-16
+   ],
+   "candidate_range": [
+    -2.280269756675467e-16,
+    -2.273512689037009e-16
+   ],
+   "central_candidate": [
+    "poly",
+    2,
+    4
+   ],
+   "n_fit_rows": 16
+  }
+ }
+}
