@@ -32,3 +32,15 @@ against 65 s. The tail's prediction stands as written (90 min, read at 180 min) 
 | job end | | | about 08:35 | about 08:41 |
 
 `watch_stages.sh` reads at 140 min for the tail from here on.
+
+## Actuals and the sv.py prediction (written 08:28 UTC, before sv.py's LU is read)
+
+| step | predicted | actual |
+|---|---|---|
+| M 48 tail, h13 to h23 | 70 min (original 90) | D 259.903: 62.1 min (07:10:21 to 08:12:29); D 259.0: tail rc 0 at 08:21:10, 64.5 min |
+| k* stage | 14 min | D 259.903: 9.6 min (08:22:02, `job rc 0`); D 259.0: running |
+| whole job, D 259.903 | 128 min (06:52 to 09:00) | 90.1 min (06:51:59 to 08:22:02) |
+
+sv.py at kfreeze 3 (the pilot's blob c9cf9248, `--w 6 --iters 16`, 3 threads): the pilot's octo-double LU took 1676 s at D 259.8994 and the whole run about 45 min;
+at the 0.65 to 0.7 of the pilot's time that this machine has shown, the prediction is **40 min** (LU 20 to 25 min, 20 subspace iterations after), read at **80 min**.
+D 259.903 started 08:22:04, so its prediction ends 09:02; D 259.0 starts when its job ends (about 08:31) and ends about 09:11. Grading takes about 20 min after both.
