@@ -7,3 +7,28 @@
   newton 0: |F| 6.87e-02 |dz| 5.16e+00 lam 1 dDelta -2.50e-04 Delta 2.387813883586482 piv 4.8e-05..2.7e+01  t 2443.7s
 03:47:02 state 1: |F| 7.26e-04 Delta 2.3878138835864822 (+5.73e-17); 906 tilted steps, margin 7.294e-04, min(c-x) -2.963e-04, <c-x> 0.0266, end rel 7.18e-05 (19 s)
 03:47:02 Newton call 2 of at most 12
+  newton 0: |F| 7.26e-04 |dz| 5.82e+00 lam 1 dDelta +2.49e-04 Delta 2.388063284085050 piv 4.8e-05..5.0e+01  t 3039.3s
+04:38:02 state 2: |F| 2.52e-05 Delta 2.3880632840850495 (+1.75e-16); 906 tilted steps, margin 7.279e-04, min(c-x) -2.976e-04, <c-x> 0.0266, end rel 2.20e-06 (21 s)
+04:38:02 Newton call 3 of at most 12
+--- restart 2026-12-05 04:38:46 UTC: chain stopped 04:38:22 UTC after call 2 of D 3.038 ended 04:38:02, code 41b8a50e -> 8190f39e, --A_last 2.5e-3 added
+04:38:46 UTC D 3.038 from 3.0425;3.043;3.04315: P3 1.1588e-07, predicted start |F| 0.06837 (K3 5.9e+05)
+04:38:46 UTC $ /Users/nathan/Source/venv-macm3-i1153/bin/python3 /Users/nathan/Source/choptuik-i1153m3/hp/i1153/pilot.py /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-dh610/pilot/replan_D3.0425_M384.npz /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384 --D 3.038 --Delta0 2.388063461734 --prev /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-dh610/pilot/pilot_D3.0430_M384.npz --prev2 /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-dh610/pilot/pilot_D3.043150_M384.npz --it_max 12 --tag q384 --threads 8 --start_max 0.4 --min_cut 2 --gate_calls 3 --gate_F 1e-3 --tol 1e-12
+04:38:46 resuming from the checkpoint after 2 steps
+04:38:46 q384_D3.0380_M384: /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-dh610/pilot/replan_D3.0425_M384.npz, mutate none, threads 8, A 0.00145, hp rev 8190f39e
+04:38:46 quadratic start from D 3.0425 (replan_D3.0425_M384.npz), D 3.043 (pilot_D3.0430_M384.npz) and D 3.04315 (pilot_D3.043150_M384.npz): a 78.2307692308, b -230.769230769
+04:38:51 Newton call 3 of at most 12
+  newton 0: |F| 2.52e-05 |dz| 2.85e-02 lam 1 dDelta +1.75e-07 Delta 2.388063459563561 piv 4.8e-05..3.2e+01  t 2829.2s
+05:26:20 state 3: |F| 7.88e-10 Delta 2.3880634595635608 (+1.47e-17); 906 tilted steps, margin 7.279e-04, min(c-x) -2.976e-04, <c-x> 0.0266, end rel 7.79e-11 (20 s)
+05:26:20 Newton call 4 of at most 12
+  newton 0: |F| 7.88e-10 |dz| 3.62e-06 lam 1 dDelta +1.78e-10 Delta 2.388063459742012 piv 4.8e-05..2.2e+01  t 2813.8s
+06:13:35 state 4: |F| 3.22e-17 Delta 2.3880634597420123 (-2.06e-16); 906 tilted steps, margin 7.279e-04, min(c-x) -2.976e-04, <c-x> 0.0266, end rel 1.60e-18 (21 s)
+06:13:35 |F| 3.22e-17 < 1e-12: no Newton call
+06:13:49 the converged state's own plan: 1288 tilted steps, 906 used
+06:13:49 q384_D3.0380_M384: tol, converged True, Delta 2.3880634597420120788213098174490095620717092307166, |F| 3.22e-17, 4 steps, 5703 s
+06:13:49 UTC measured 0.06872, K3 5.93e+05 (predicted 0.06837, ratio 1.01)
+06:13:49 UTC D 3.036 from 3.038;3.0425;3.043: P3 9.1000e-08, predicted start |F| 0.05397 (K3 5.93e+05)
+06:13:49 UTC $ /Users/nathan/Source/venv-macm3-i1153/bin/python3 /Users/nathan/Source/choptuik-i1153m3/hp/i1153/pilot.py /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384_D3.0380_M384.npz /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384 --D 3.036 --Delta0 2.370249283932 --prev /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-dh610/pilot/replan_D3.0425_M384.npz --prev2 /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-dh610/pilot/pilot_D3.0430_M384.npz --it_max 12 --tag q384 --threads 8 --start_max 0.4 --min_cut 2 --gate_calls 3 --gate_F 1e-3 --tol 1e-12
+06:13:49 q384_D3.0360_M384: /Users/nathan/Source/choptuik-large-d-raw-i1153/I1153-macm3/m384/q384_D3.0380_M384.npz, mutate none, threads 8, A 0.00145, hp rev 8190f39e
+06:13:49 quadratic start from D 3.038 (q384_D3.0380_M384.npz), D 3.0425 (replan_D3.0425_M384.npz) and D 3.043 (pilot_D3.0430_M384.npz): a 1.02222222222, b -5.2
+06:14:14 state 0: |F| 6.26e-02 Delta 2.3702492839320000 (+3.82e-17); 906 tilted steps, margin 5.425e-04, min(c-x) -4.256e-04, <c-x> 0.0264, end rel 3.51e-03 (20 s)
+06:14:14 Newton call 1 of at most 12
