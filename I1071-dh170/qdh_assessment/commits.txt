@@ -1,0 +1,45 @@
+94ca59f5 10-25 hp: the residual's horizon block in quad-double (residual_qdh, QdhSolver, scan_h | driver.py qdh_check.py scan_hp.py src/lane.rs src/model.rs src/python.rs src/qd_residual.rs  | data:0
+13fb523a 10-25 hp: residual_qdh calls horizon_state directly (only the horizon series instantia | src/model.rs  | data:0
+6dccf3e4 10-25 hp: Solver.residual_qdh for M = 32, 48, 64 and 80 only (the release build's memo | src/python.rs  | data:0
+b57ac278 10-25 hp: Solver.residual_qdh for M = 32 and 48 only (the cloud build's memory) | src/python.rs  | data:0
+a68b7500 10-25 quad-double horizon on the Mac: T52 steps 1-3, qdh_check.py fails check C |  | data:8
+f50dd960 10-25 hp: qdh_diag.py, why Newton with the quad-double horizon stalls (qdh_check C) | qdh_diag.py  | data:0
+f1235f82 10-25 quad-double horizon on the Mac: T53, qdh_diag.py at up70_D67.7224 | qdh_diag.py  | data:2
+5272daef 10-25 hp: QdhSolver with gcr, the Newton step by GCR with quad-double horizon products | driver.py qdh_diag.py  | data:0
+5fd7e42d 10-25 hp: qdh_delta_check.py, the CSV's large-D Delta against the exact residual | qdh_delta_check.py  | data:0
+c7c0226e 10-25 quad-double horizon on the Mac: T56, the Delta check over T48's rows and the cur |  | data:4
+ba574660 10-25 hp: qdh_delta_diag.py, why qdh_delta_check's control fails | qdh_delta_diag.py  | data:0
+9a394bd9 10-25 quad-double horizon on the Mac: T57, qdh_delta_diag.py at D 61.66 and 67.72 | qdh_delta_diag.py  | data:1
+4a00651a 10-25 quad-double horizon on the Mac: T55, the multidouble switch (88b07d2) bit-identi |  | data:4
+e6391f7a 10-25 hp: qdh_corrector_test.py, geodesic acceleration and Newton-Anderson against the | qdh_corrector_test.py  | data:0
+78006cf5 10-25 hp: qdh_delta_check.py version 2 (valid controls, dd dot product); QdhSolver.jvp | driver.py qdh_delta_check.py  | data:0
+0c653aa6 10-25 quad-double horizon on the Mac: T59, geodesic acceleration and Newton-Anderson a | qdh_corrector_test.py  | data:2
+c2906d47 10-25 quad-double horizon on the Mac: T60, qdh_delta_check.py version 2 stops in contr | qdh_delta_check.py  | data:1
+e8e65cda 10-25 hp: qdh_delta_check.py version 3, control B dropped (the tangent at large D is n | qdh_delta_check.py  | data:0
+38503cc8 10-25 quad-double horizon on the Mac: T60b, the CSV's large-D Delta against the exact  | qdh_delta_check.py  | data:2
+b8a02996 10-25 quad-double horizon on the Mac: T62, multidouble 1.4.0 (9ddfb28): ref --compare  |  | data:3
+4c635c05 10-25 hp: scan_hp.py --qdh with --pin, and --accept_stall (deflated Newton's stall acc | driver.py scan_hp.py  | data:0
+b3ad5dc3 10-25 quad-double horizon on the Mac: T64, the pinned large-D pilot and its control fr | scan_hp.py  | data:6
+c364b79a 10-25 quad-double horizon on the Mac: T63 with multidouble 1.5.0 (d3be364), stopped fo |  | data:5
+cfe6d98c 10-25 hp: Levenberg-Marquardt with the pin and the quad-double horizon (Solver.lm_step | pinning.py driver.py scan_hp.py src/python.rs  | data:0
+9291d57b 10-25 quad-double horizon on the Mac: T65, multidouble 1.5.1 (446355c) bit-identical t |  | data:5
+ceb2acb0 10-25 quad-double horizon on the Mac: T67, LM with the pin and the quad-double horizon |  | data:4
+2c8450fb 10-25 hp: QdhSolver.lm_steps is the method, not the NotImplementedError stub | driver.py  | data:0
+9bbb38ee 10-25 quad-double horizon on the Mac: T67 rerun, LM with the pin and the quad-double h |  | data:13
+ab3a74c8 10-26 hp: predictor_diag.py, each predictor's seed residual at D1 + dD (T69) | predictor_diag.py  | data:10
+c1d7f6ce 10-26 hp: predictor_diag.py, tangents of the pinned systems and controls in the linear | predictor_diag.py  | data:14
+b05a09f5 10-26 hp: pinned_tangent and hermite_dd in pinning.py, Hermite seeds in predictor_diag | pinning.py predictor_diag.py  | data:4
+45897735 10-26 hp: corrector_diag.py, the residual floor and the corrector from T67's failed se | corrector_diag.py  | data:6
+90f71c3c 10-26 scan_hp: --pin_from seed, the pinned band held at the predictor seed's values | scan_hp.py  | data:4
+df69fadf 10-26 quad-double horizon on the Mac: T72, pinned pilots with the loose harmonics held |  | data:16
+de176c5e 10-26 quad-double horizon on the Mac: T72, pin7 stops at 67.80 on its pin cost |  | data:8
+f41d622d 10-26 scan_hp: --pin_hist full1, the full-system step's state in the predictor history | scan_hp.py  | data:11
+94ad8cde 10-26 T73 hourly: pin7 and pin5 runs to D 68.58 and 68.78 |  | data:168
+6e385f6d 10-26 T73 at two hours: pin7 to D 69.37, pin5 to D 69.59 |  | data:138
+670f671f 10-26 T73 at three hours: pin7 to D 70.03, pin5 to D 70.30 |  | data:120
+dd0186e7 10-26 scan_hp: refuse raw output outside a raw/<task> worktree | raw_out.py scan_hp.py  | data:0
+f75a6072 10-26 T73 final: pin7 to D 70.63, pin5 to D 70.98 at the 4 h limit |  | data:110
+be104341 10-26 residual_qd: the residual with every block in quad-double, and QdSolver | full_step_check.py driver.py src/model.rs src/python.rs src/qd_residual.rs  | data:0
+37468e64 10-26 full_step_check: --iterate, Newton on the full quad-double system | full_step_check.py  | data:0
+e657fb19 10-27 hp: the quad-double refinement, field loads and qd_add_dd from multidouble | Cargo.lock Cargo.toml driver.py qdh_check.py src/model.rs src/python.rs src/qd_residual.rs  | data:0
+0129a65a 11-02 scan_hp: a solve that raises on the predicted state is a failed step | scan_hp.py  | data:0

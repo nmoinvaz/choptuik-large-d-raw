@@ -31,3 +31,5 @@ and their spread 3.26e-8.
 | `ell_eigs.py planted_ill` | 0, 1 | crash: NaN, `DLASCL parameter number 4`; the same signature as the `ell_overlap` crash, whose cause (an exactly zero LU pivot) was found, but not separately traced here |
 | `ell_overlap.py planted` | 0, 1 | crash, as above (default kernels) |
 | `i1103_twovar.py --mutate=zeroB` | 1, 0 | the control reads from a printed line, not the exit code: main run `k_c-only geo biased ... True`, `zeroB` run `False` (`i1103_twovar_main.txt`, `i1103_twovar_zeroB.txt`, run apart because both wrote `OUT/twovar.json` in `run2`); the exit code (two-variable fit within 2 spreads) is 0 in both, so that pass criterion has no control that fails |
+
+The quad-double horizon assessment of #1071 (its last stack) is in `qdh_assessment/`; its own README lists the files.
