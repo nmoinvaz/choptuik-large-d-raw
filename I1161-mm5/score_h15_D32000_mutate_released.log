@@ -1,0 +1,30 @@
+== checks: D 32000 h15, state release_ls_h15_D32000.0000.npz, M 48, D_str 32000.0 ==
+  FAIL  released state equals the last accepted step's state: 1.0e-6 against 1.0e-25
+  pass  held (patch) value of the previous stage's state equals the cubic: 4.71e-29 against 1.0e-25
+  pass  the patch of extrap_predictions.csv equals the cubic: 8.46e-31 against 1.0e-25
+  pass  stored patch_vs_hat equals the recomputed patch-to-prediction distance: 1.12827e-7 against 1.12827e-7
+  pass  G_15 at D 20000 equals the stored outers_saved.log: 9.0603e-10 against 9.0603e-10
+  pass  G_15 at D 50000 equals the stored outers_saved.log: 8.7452e-10 against 8.7452e-10
+  pass  shift = taken + pending - carried in far_shifts: -5.463552e-25 against -5.463551e-25
+  1 check failure(s)
+
+== score: D 32000, k = 15 ==
+  released   a sqrt(n) -4.6853959167662e-9  b sqrt(n) 2.82236222116089e-9  |c| 5.469796e-09
+  prediction a sqrt(n) -4.68539122960848e-9  b sqrt(n) 2.82235940180466e-9  (d 3, m 4)
+  patch      a sqrt(n) -4.68539061497722e-9  b sqrt(n) 2.82235934623293e-9
+  stated eps (held-out error combined with a spread over fit choices, not an enclosure) 2.53038e-8
+  prediction error 9.99993e-7 = 39.52 eps  -> MISS
+  patch error      1.10262e-6 = 43.58 eps (the patch is 1.103x the prediction's error)
+  (the step-2 proxy for the patch error, patch vs prediction: 1.12827e-7)
+
+== G test: the stage's measured own shift against G_15 |c| e_patch (patch to released) ==
+  taken -5.378614e-25  pending -8.493757e-27  carried -1.005126e-38  own shift -5.463551e-25  (outer 0's full step -5.378576e-25)
+  G_15 (D 20000) 9.0603e-10: model 5.4643e-24, measured/model 0.1000, deviation 90.0%  -> WATCH   (used)
+  G_15 (D 50000) 8.7452e-10: model 5.2743e-24, measured/model 0.1036, deviation 89.6%  -> WATCH
+  break-even start error B / (G |c|) = 2.018e-08: the extrapolation's error is 49.56x it, the patch's 54.64x
+  model: a start from the prediction has own shift G |c| e_pred = 4.956e-24 = 49.557 B, so it is released at outer 0 with no step (no, carried in 1.01e-38); the patch start took a step (model 5.464e-24 = 54.64 B)
+
+== second check: h17 outer 0, own shift 3.770e-26 (step 3's s_patch), carrying h15's pending -8.494e-27 ==
+  h17 outer 0's decision line is not in this log. Last line: h17 outer 0 (qq Jacobian) starts 03:03:31 UTC, predicted end 18:20 UTC (55010 s, the last qq outer step)
+
+verdicts: score MISS, G test WATCH, h17 outer 0 NOT SCORED
