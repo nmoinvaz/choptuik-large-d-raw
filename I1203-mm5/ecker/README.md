@@ -1,6 +1,6 @@
 # I1203-mm5/ecker: my γ against Ecker et al.'s published γ at D 3.05 to 3.3, and the grid CSV's columns
 
-Machine: mm5. Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1203. Script `../followon/grid_csv.py` (writes `../grid_gamma.csv`), `../followon/ecker_noise.py`.
+Machine: mm5. Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1203. Script `../followon/grid_csv.py` (writes `../grid/grid_gamma.csv`), `../followon/ecker_noise.py`.
 Run 2026-12-05 22:45 UTC by the clock; the outputs are in this folder (`grid_csv.txt`, `ecker_noise.txt`).
 
 ## Source of their values
@@ -41,7 +41,7 @@ So where both are published, the difference grows toward D 3, with a jump betwee
 
 The as-run `../D3.1/accept/score.txt` (and D 3.2, D 3.3) prints the Ecker difference as "(information; …)". t5's later order made the comparison a CSV column and this table; this file supersedes that wording.
 
-## `../grid_gamma.csv`
+## `../grid/grid_gamma.csv`
 
 10 rows: D 3.05, 3.075, 3.1, 3.2, 3.3, each at M′ 96 and 128, D_m roots, read from the verdict rows of `<D folder>/step2/root_m96.jsonl` and `step3/root_m128.jsonl`.
 
