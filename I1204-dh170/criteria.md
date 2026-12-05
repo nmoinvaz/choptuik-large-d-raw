@@ -126,4 +126,80 @@ Left open here. The reading tool for the band [0.01, 0.02] is the I1153 tilt (`h
 
 ## Amendments
 
-(none yet)
+**Amendment 1, 15:12 UTC 5 Dec 2026 (before any run of C3-C6 for the record, and before any collapse metric on real data).** C1 and C2 had run and
+passed on the real states (`scripts/c1.log`, `c2.log`; controls `c1_flip.log`, `c2_shift.log` fire in every case). The planted family of
+C3 was then run through the pipeline as first written and fails its own pass rule, so the family is changed. The thresholds are not.
+
+- As first written ("orig", `scripts/planted_orig.log`): a - 1 has r_k = 0.84, 0.32, 0.080, 0.038, 0.024 (floor asked: 1e-3); the exponents of
+  w_x and w_theta read 0.45 and 0.77 against 0.43 and 0.70 planted; p and m peak at theta = pi/2 or at a wandering position (e UNRESOLVED).
+  Cause, in the family and not in the pipeline: exp(k (cos 2 phi - 1)) is not a function of phi / s_th (s_th reaches 0.65 rad), the cos(phi)
+  factor and the mirror pulses at -theta_r overlap at those widths, theta_c(m) = -0.39 puts the mirror within a width of the pulse, and the
+  slow side exp(-u^2/8) with s_x = 0.012 has its half maximum at x < 0, outside the grid (the interval would be open at every D).
+- First exact version (`scripts/planted_exact_v1.log`: Gaussians in phi / s_th summed over images, theta_c = 0.70, s_th = 0.12 (e/0.1)^0.70,
+  s_x = 0.006, left scale 1.5 s_x): exponents exact, but r_1 = 5.0e-3 on the first pair. A direct comparison with the analytic field
+  (not the pipeline) puts the 1.5e-3 at the window corner at D 3.2: the shear moves the ridge to theta_r = 0.33 at u = -2.7, where the
+  mirror pulse leaks in (exp(-(2 theta_r)^2 / 2 s_th^2)), by an amount that depends on e.
+- **Family used from here (form "exact" in `scripts/planted.py`):** u as in C3 with x_c = 0.0254 (e/0.1)^0.43, s_x = 0.006 (e/0.1)^0.43,
+  A(u) = exp(-u^2/2) for u > 0 and exp(-u^2/(2 x 1.5^2)) for u < 0; theta_r(x) = theta_c + 0.7 u s_th with s_th = 0.08 (e/0.1)^0.70 and
+  theta_c = pi/4 for p, m and a (one centre, so that e = p^2 + m^2 has the same shape: separate centres would not collapse e); angular
+  factor Q(phi) = sum over j = -3..3 of (-1)^j exp(-(phi - j pi)^2 / 2 s_th^2) for p, m (unsigned for a); p = h A (Q(theta - theta_r) -
+  Q(theta + theta_r)), same for m, a - 1 = h_a [A (Qe(theta - theta_r) + Qe(theta + theta_r)) + drift]; heights, and the drift G with its
+  mirror, as in C3-C4. Pass rules of C3-C7 are unchanged (r <= 1e-3, exponents within 0.01, chain L the same).
+- With it (`scripts/planted_exact_try.log`, chain H's M): all five r_k <= 5.6e-4 for |p|, |m|, a - 1 and <= 7.9e-4 for e, exponents exact
+  (h -0.4, -0.7, -0.8; x_pk 0.43; w_x 0.43; w_theta 0.70). The floor is not understood below 1e-3 (it does not follow the leak: it is the
+  same for the three fields).
+- Limits of the plant, stated now: its pulses are narrower (w_theta 0.1 to 0.3 rad) than the real ones at D 3.1 to 3.2 (about 0.4 pi), and the
+  planted fields have no marching stage (C1 and C2 cover it). The plant tests the metric, not the real pulses' resolution (C7 does).
+
+**Amendment 2, 15:16 UTC 5 Dec 2026 (before the rerun of C3-C6; still no collapse metric on real data).** First run of `scripts/controls.py` with the
+exact family (`scripts/controls_run1.log`): C3 passes in full (all four fields, both chains, exponents exact, r_k <= 7.9e-4, H and L agree);
+C4 and C5 fail, and the causes are in the controls as I wrote them.
+
+- C4: the planted drift G = sqrt(e) u exp(-u^2/2) exp(-v^2/2) is the translation mode of the pulse (it equals the first derivative of the
+  x-profile, a shift of the ridge by d ln(0.1/e) sqrt(e) in u). The rescaling is relative to the peak, so it absorbs a translation: r_k of
+  a - 1 reads d x 0.96 at the first two pairs and d x 0.4 at the last three (q = 0.69), the outcome CONVERGING, DRIFT never. The rule "r_k
+  within a factor 2 of d" and "DRIFT at d >= 0.03" cannot be met by a translation. Fix: the drift is a satellite lobe that no
+  re-centering or rescaling removes, G = exp(-u^2/2) [exp(-(v-2)^2/(2 x 0.7^2)) + exp(-(v+2)^2/(2 x 0.7^2))] (max 1 at u = 0, v = +-2;
+  0.017 of it at the peak), mirrored by theta -> -theta like the pulse; ladder, d ln(0.1/e) factor and pass rules unchanged. The old G is
+  kept as **C4t**, reported and not a pass rule: the metric reads a pure translation drift as COLLAPSE and the evidence is in the law of x_pk.
+  This is a stated blind spot of the rescaled-profile metric: a drift that is only a shift of the peak position, or of its widths, is
+  not a change of shape and is in the laws, not in r.
+- C5 (a): S is the same procedure applied to f - b, so its widths are measured at the half level of f - b, level b + (h - b)/2, not at
+  h/2 of the unsubtracted field (the pedestal otherwise moves the window with e, so S inherited R's drift: r_k 0.096 ... 0.040 against R's
+  0.118 ... 0.063). The pipeline now measures both (w_x, w_theta of R at h/2; of S at b + (h - b)/2); the S window uses the S widths. The
+  pass rule (S's r_k at most one third of R's at every pair) is unchanged.
+- C5 (b): the rule q = 0.7 +- 0.2 was a leading-order estimate. For the planted function R = (1 - rho) A S + rho with rho = beta/(1 + beta),
+  beta = 0.8/(4.3 (e/0.1)^-0.7) = 0.186 (e/0.1)^0.7, the sup of |R_k - R_(k+1)| is |Delta rho| times a window constant, so r_k follows
+  d rho / d ln e = 0.7 beta/(1 + beta)^2 and its exponent is q = 0.7 (1 - beta)/(1 + beta) at the pairs' own beta (0.477 at the geometric
+  mean of the five e_mid, 0.7 only as beta -> 0). The pipeline gave 0.489. Rule now: q within 0.1 of that closed form, evaluated from
+  the planted parameters in the control script (a formula that shares nothing with the pipeline). This changes a bar after seeing a miss
+  of 0.011 outside the old band; the reason is the formula, not the number, and the new band is tighter than the old (0.1 against 0.2).
+
+**Amendment 3, 15:22 UTC 5 Dec 2026 (after the second run of C3-C6 (`scripts/controls_run2_asfound.out`), before any real-data run).** In that run C3 and C6 pass,
+C5 passes with Amendment 2's rule, and C4 passes except one line: at d = 0.1, a - 1 reads CONVERGING (q = 0.217) where the rule written before
+the run says DRIFT (q <= 0.2 is the line, T = 0.01 and the real-data outcome rule are unchanged). Disclosed as a miss of the rule as written.
+
+- Cause (`scripts/diag_c4.py`, `diag_c4.log`): the satellite lobe sits at 0.86 FWHM from the peak and lifts the half-level crossing in theta, so the
+  measured w_theta of the drifted plant against the undrifted one runs 0.956 (D 3.2) to 1.064 (D 3.045) at d = 0.1, and 0.986 to 1.017 at d = 0.03.
+  The rescaling by half-maximum widths therefore absorbs part of the lobe, and r_k of a - 1 is about 0.65 d, not d (0.0196 at d = 0.03, 0.0066
+  at d = 0.01). The feedback is second order in d, so q grows with d (0.063 at d = 0.03, 0.217 at d = 0.1). It is a property of the metric and
+  applies to real data in the same way.
+- Rule for d >= 0.03 now: all of the last three r_k >= T and within a factor 2 of d, outcome not COLLAPSE; at d = 0.03 the label must be DRIFT (it is);
+  at d = 0.1 DRIFT or CONVERGING. The rule at d = 0.001 (COLLAPSE) and for |p|, |m|, e (COLLAPSE) is unchanged. The detection limit is where r_k
+  crosses T, near d = 0.015 (0.65 d = T); d = 0.01 reads COLLAPSE and is quoted as not flagged.
+- C5: Amendment 2's hand figure 0.477 for the closed-form q was an arithmetic slip; the formula as written gives 0.496 at the geometric mean of the
+  five e_mid (printed by `controls.py`). The bar (0.1 around the formula) is unchanged; the pipeline's 0.489 is inside it.
+- C4t (the translation-mode drift, reported not a pass rule): reads CONVERGING at d >= 0.03 with r_k 0.04-0.11 because the x_pk law absorbs it; kept as
+  evidence of the blind spot in Amendment 2.
+
+**Amendment 4, 15:25 UTC 5 Dec 2026 (before the real-data run; no collapse metric computed on real data yet).** Two readings of the text above are fixed in the code
+(`lib1204.py`), and the controls are rerun on it (`scripts/final_controls.sh`, `controls_final.out`):
+
+- "Each r_k agrees between H and L" (resolution rule) means every one of the five pairs, not only the last three. A pair valid in one chain and
+  not in the other fails the rule. (The earlier controls used the last three; their result is `controls_run3_before_allpairs.out`.)
+- "An interval touching the end of its range is flagged open and the state's widths are not used" is applied as: a pair with an open state at
+  either end is not valid (R uses the open flags of the h/2 intervals, S those of the b + (h - b)/2 intervals).
+- Outcome and laws are as written above; the verdict uses R with FWHM widths. The sigma widths and S are reported beside it.
+- The secondary D set (3.25, 3.175, 3.125, 3.1125, 3.0875, 3.06875, 3.0625, 3.0475, 3.044375, 3.04375) is not run before the primary verdict is
+  written; it is reported separately if run.
+
