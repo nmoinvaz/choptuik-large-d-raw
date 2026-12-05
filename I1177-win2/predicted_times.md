@@ -54,3 +54,16 @@ D 259.903 started 08:22:04, so its prediction ends 09:02; D 259.0 starts when it
 | sv.py at kfreeze 3 (LU, then the subspace iterations) | 40 min, read at 80 | 24.1 min (LU 1408 s) and 25.8 min (LU 1501 s) |
 
 No step reached twice its prediction; no log was read for that reason. Every step ran at 0.6 to 0.8 of the pilot's time on this machine, and the original predictions (the pilot's times) were 1.3 to 1.6 times too long.
+
+## The pilot at D 253.06821491606533 (step 3), 2026-12-05 09:21:47 to 11:00:49 UTC
+
+| step | predicted (read at twice) | actual |
+|---|---|---|
+| guess + jump | 15 s (1 min) | 14 s |
+| M 32 release h5 to h11 | 11 min (22) | 11.3 min |
+| h13 at M 32 | 13 min (26) | 9.5 min |
+| M 48 tail | 65 min (130) | 67.2 min |
+| k* stage | 10 min (20) | 10.5 min |
+| whole job | 100 min (200) | 99.0 min |
+
+No step reached twice its prediction. The predicted guess distance (+4.046e-11 in Delta, less C) was 4.0459e-11 as found.
