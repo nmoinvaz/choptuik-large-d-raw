@@ -1,0 +1,23 @@
+# the only change to the pinned tools: PYTHONPATH's separator (Windows), in ladder_point2.sh and kstar_stage.sh
+== ladder_point2.sh: blob e0cf58809f062a6791e7d982369be5eaa57d97ad -> e2d55e36ff389906b11b9d207233919f7655d0fa
+63c63
+<   PYTHONPATH=$SITE:$HP $PY $TOOLS/variant_state.py $HP $J $O/jump/jump_ks$KSG.npz ks=$KSG >> $O/run.log 2>&1 || exit 6
+---
+>   PYTHONPATH="$SITE;$HP" $PY $TOOLS/variant_state.py $HP $J $O/jump/jump_ks$KSG.npz ks=$KSG >> $O/run.log 2>&1 || exit 6
+83c83
+<   PYTHONPATH=$SITE:$HP $PY $TOOLS/resample_m.py $R $O/tail/h13_M$MT.npz $MT > $O/tail/resample.log 2>&1 || exit 5
+---
+>   PYTHONPATH="$SITE;$HP" $PY $TOOLS/resample_m.py $R $O/tail/h13_M$MT.npz $MT > $O/tail/resample.log 2>&1 || exit 5
+== kstar_stage.sh: blob c524e441c6ea8deeb0416e12bcdd737e62363a85 -> bec1e8f0d732b3699c82a0455dbefa45acec5892
+39c39
+<   PYTHONPATH=$SITE:$HP nice -n 10 $PY -u $TOOLS/kstar_gain.py $FIN --kfreeze $K --threads $T > $O/gain.log 2>&1 || exit 3
+---
+>   PYTHONPATH="$SITE;$HP" nice -n 10 $PY -u $TOOLS/kstar_gain.py $FIN --kfreeze $K --threads $T > $O/gain.log 2>&1 || exit 3
+45c45
+< PYTHONPATH=$SITE:$HP $PY $TOOLS/kstar_summary.py $TD/release_ls.jsonl $K $G $O/kstar.json >> $O/run.log 2>&1 || exit 4
+---
+> PYTHONPATH="$SITE;$HP" $PY $TOOLS/kstar_summary.py $TD/release_ls.jsonl $K $G $O/kstar.json >> $O/run.log 2>&1 || exit 4
+61c61
+<   PYTHONPATH=$SITE:$HP $PY $TOOLS/kstar_summary.py $TD/release_ls.jsonl $K $G $O/kstar.json $O/release_ls.jsonl $RK \
+---
+>   PYTHONPATH="$SITE;$HP" $PY $TOOLS/kstar_summary.py $TD/release_ls.jsonl $K $G $O/kstar.json $O/release_ls.jsonl $RK \
