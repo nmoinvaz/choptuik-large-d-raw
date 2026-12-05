@@ -400,3 +400,35 @@ B10 outcome at 2026-12-05 00:03 UTC (t5's go at 2026-12-04 23:2x UTC on the 22 r
    distance to the converged Delta, which the iteration did not reach. All three stay one-step values (no |F| after the step) in the table.
 3. onestep_survey.py (onestep_survey.txt): of the 57 qd-valued rows of delta_all.csv, 53 come from a converged record, 4 are one-step values:
    D 72.0, 72.4, 73.1 and D 73.265722 (pins qd + cut, F_full 3.5e-25, dz 7.9e-6), which was not measured here.
+
+Addendum B11 (written 2026-12-05 04:17 UTC, t5's approval of the plan I sent at 04:15 UTC, hc turn 3133 and after; before any run below)
+
+t5's terms: gate (2) of my message, with (a) the new err_kind registered in hp/data/err_kinds.csv as a cross-check (the agreement of the kf 21 polish with
+stored - c13; the two share the kernel and the stored state, and its row says so), err = max(3e-4 c13, the row's measured |D21 - (stored - c13)|);
+(b) a row takes it only if B0 holds on every stage and B1 is within the 3e-4 c13 prediction, a miss keeps stored + cut and is listed; (c) 72.0 and 73.1
+take it if the kf 17 -> 21 probe converges (B0 on both stages), and keep their value and err unchanged if it fails, with no stored - c13 subtraction;
+(d) B9's outcome as gate (1) would have given it is reported too: the rows past the plant's reach are named; (e) the c13(D) points go into the cut table
+only if they agree with the 3-point interpolation within its 1.3e-4 c13 spread, or the disagreement is explained. Branch wip/i1176-kf21b from main
+95673449.
+
+Runs (row_chain.sh, run_kf.sh and row_check.py as in B9 and B10; 2 threads and nice 10 per job, 4 jobs, 1 h cap per stage):
+ 1. Pilots, one per state family without one: D 71.5 (T84-mac pin7 _full), D 72.8 (T81 conv_pin7), D 73.0 (I940 pin5 _full, where the chain needs kf 17).
+    The 4th slot runs the probe of item 7 for D 72.0. Stop everything and report if a pilot fails B0 on any stage.
+ 2. The other 26 rows of rows_out.txt (without 72.4 and 73.1, which ran in B10), D ascending. A row failing B0 on a stage is listed and keeps its stored
+    value; two failures in a row stop the sweep.
+ 3. Bars per row: B0 on each stage (conv, |F| <= 1e-50); B1 |D21 - (stored - c13(D))| <= 2.4e-23 + 0.15 c13; B1c (the stored Delta shifted +0.2 c13 must
+    fail B1 on every row; row_check.py --mutate=shift exits 1, --selftest exits 0). Prediction, written now: |D21 - (stored - c13)| <= 2e-4 c13 (about
+    2e-19) at every row past D 70.1. In range the maximum was 9.3e-6 c13; the cut table's interpolation spread is at most 1.3e-4 c13 (B8c); D 72.4 gave
+    1.7e-4 c13. A row above 3e-4 c13 is a miss: it keeps stored + cut and is listed.
+ 4. c13(D) measured at each row: c13 = D13(polish) - D21 + c21, with c21 = +3.6e-24 (D 73) to +4.0e-24 (D 68). Compared with freezing_cut.csv's
+    interpolation at that D; (e) decides the table.
+ 5. Plant control on the kf 21 polish of the chained K21 state: 8.1e-24 at D 71.5 (after its chain) and at D 72.4 (K21 of B10's rwD72.4_k21), B8's bar (B0
+    and |polish - unplanted D21| <= 1e-24). Prediction, written now: not recovered at 72.4 (none at D 73, B8d); at 71.5 no prediction (recovered at D
+    70.1146 and not at 73). The result sets the span the plant reaches; it is reported as such (d) and does not gate the rows under (2).
+ 6. Route check 2 at D 71.5: route 1 is the row's chain (kf 13 -> 17 -> 21), route 2 is kf 13 -> 15 -> 17 -> 21 from the same kf 13 polish (rt15_D71.5,
+    rt17b_D71.5, rt21b_D71.5). RB0, RB1 (1e-24), RB2 (kf 17 against kf 21 must fire) and --mutate=route as in B9 item 1; prediction <= 1e-25.
+ 7. Probes for D 72.0 and D 73.1: kf 17 straight from the stored state (rows/T84-mac__pin7_D7x.0000_pinned7_dz.npz), then kf 21 from that polish; B0 on both
+    stages. Reason (written before the run): the kf 13 stage stalls with |F| halving per step, the signature that stalled kf 21 at D 73 and that the
+    chain cured, and kf 17 straight from P converged at D 70 and D 73 (B6b, B8b). One probe per row; a failure leaves the row at its stored value and err
+    (t5 (c)), no second variant. D 73.265722 does not run (its err is 5e-16 pins qd).
+Stop rules: a pilot failing B0 on any stage; two failures in a row in item 2. A control that fires on real data stops the work until the cause is known.
