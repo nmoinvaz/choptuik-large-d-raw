@@ -19,10 +19,12 @@ mut = next((a[9:] for a in sys.argv[1:] if a.startswith("--mutate=")), None)
 D, FOLDER = float(args[0]), args[1]
 S7 = 1e-6
 PRED = {                                    # D: (family lam, band, #1207 (gamma, spread) or None, published (gamma, text) or None)
-    3.3: (dict(quad=3.5091, cubic=3.5560, power=3.6577, offset=3.4918), (3.4509, 3.6643), (0.280712, 4.0e-5), None),
-    3.2: (dict(quad=3.9136, cubic=4.0061, power=4.1034, offset=3.8760), (3.8877, 4.1281), (0.248606, 2.0e-4), None),
+    3.3: (dict(quad=3.5091, cubic=3.5560, power=3.6577, offset=3.4918), (3.4509, 3.6643), (0.280712, 4.0e-5),
+          (0.2807136672413638, "Ecker et al. 512 modes")),
+    3.2: (dict(quad=3.9136, cubic=4.0061, power=4.1034, offset=3.8760), (3.8877, 4.1281), (0.248606, 2.0e-4),
+          (0.2486065502832686, "Ecker et al. 512 modes")),
     3.1: (dict(quad=4.8118, cubic=4.9608, power=4.9948, offset=4.7416), (4.8141, 5.1118), (0.200477, 8.2e-4),
-          (0.200572328, "Ecker et al. 512 modes")),
+          (0.2005723277066773, "Ecker et al. 512 modes")),
     3.075: (dict(quad=5.2819, cubic=5.4206, power=5.4194, offset=5.2118), (5.2604, 5.5857), None, None),
 }
 fam, BAND, P1207, PUB = PRED[D]
@@ -71,5 +73,5 @@ for M in (96, 128):
         else:
             print("  " + text)
     if PUB:
-        print(f"  against {PUB[1]} {PUB[0]}: {g - PUB[0]:+.3e} (information; the M' change beside it is {dg:+.3e})")
+        print(f"  against {PUB[1]} {PUB[0]}: {g - PUB[0]:+.3e} (a published value, not a check; its source and commit are in ecker/README.md and every D is in grid_gamma.csv; the M' change beside it is {dg:+.3e})")
 sys.exit(1 if bad else 0)
