@@ -25,6 +25,7 @@ Environment: `HP_DIR=<main>/hp D_READER=exact OPENBLAS_NUM_THREADS=1`, `~/venv-3
 | `a8/final_K48.out`, `a8/final_K56.out`, `a8/formula_cut_refit_ns-18.2_K{48,56}_a8.json` | the final fits on the tables at main 36a689988 (1292 rows: A7's 1285 and the full solves of D 100, 150, 179.5, 180, 187.5, 196 and 206), by `scripts/final_a7.py` unchanged |
 | `scripts/loo_a8.py`, `a8/loo_a8.out` | each of those seven left out in turn and predicted from the other 1291 rows, K 48 and K 56 |
 | `predict_a8.py`, `a8/predict_a8.out` | A8's K 48 and K 56 at D 125 and 80 (win2's next full solves) and at D 3.030, 3.026 and 3.024, beside A7's K 48, written before those solves end |
+| `a8/predict_a8_design.out` | the same at D 74, 78, 92 and 120 (#1228's recommended solves), `predict_a8.py <main> a8 74.0 78.0 92.0 120.0`, written before any of them is solved |
 
 Run: `cd scripts && HP_ROOT=<main> HP_DIR=<main>/hp python3 loo_a8.py --tilted ../step1/tilted_points_a7.csv --commit 36a689988`, and
 `python3 predict_a8.py <main> a8`.
