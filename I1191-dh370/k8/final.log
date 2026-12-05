@@ -1,0 +1,17 @@
+9e70dfe3
+pilot3 exit 0
+2489 of 2489 checks pass
+pilot3 equals pilot1
+rebuild reproduces both files byte for byte
+rebuild exit done
+SECOND REBUILD: both files byte for byte
+check_numbers exit 0
+2489 of 2489 checks pass
+selftest exit 0
+selftest: 2489 of 2489 checks reject a value shifted by one unit
+selftest: 15 of 15 input mutations rejected (table_errs_all: the qd and pinned rows' err and err_kind as before the freezing cut; pinned_frontier: the pinned rows' err and err_kind as before the freezing cut; kf21_rows: the err of every kfreeze 21 and one-step row moved by 1e-16; kf21_rows: the first three rows of delta_kf21.csv missing from delta_all.csv; kf21_rows: the stored Delta of the dev check moved by 1e-16; rt_delta_d4: Reiterer-Trubowitz's 2K + 1e-20; planted_grid: one extra row (D = 40.123456) in the table; m5_plan_schur: the log's old float64 S line (5.454, 0.248); m5_plan_schur: the old quote 5.45, 0.248 expected in proof/A_M.md; series_input_kinds: the qd rows removed from the table; series_input_kinds: the dd rows removed from the table; series_input_kinds: the chain_fit rows removed from the table; delta_table_size: delta_all.csv padded by 100000 bytes; planted_grid_w67: one extra row (D = 40.123456) in the table; formula_refit_dd: the constant a4 of the refit moved by one part in 10^6)
+table selftest exit 0
+selftest: PASS
+la_sites exit 0
+check_la_sites: 239 files (216 under solver/proof, 23 outside it), 1124 sites, 1124 exempt (132 in the 30 files of the claim of #1159, 992 outside it), 0 left, 0 stale exemptions
+FINAL DONE
