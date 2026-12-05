@@ -3,7 +3,7 @@
 kf 17 -> 21), the rows that take the kf 21 value, and the cut measured at each row's D (row_check_b9.py is the B9 version, in range only).
 
     python3 -I row_check.py HPDIR [DIR] [--csv OUT.csv] [--c13 OUT.csv] [--compare delta_kf21.csv]
-                                                          table and bars; exits 1 when a stage that ran fails B0, a row fails B1 or
+                                                          table and bars; exits 1 when a stage that ran fails B0 (a probe row's failure is listed, not an exit: t5 (c)), a row fails B1 or
                                                           B1c does not fire; --compare checks that hp/data/delta_kf21.csv holds exactly
                                                           the rows that take the value, with the same Delta (a second implementation)
     python3 -I row_check.py HPDIR [DIR] --mutate=shift    the stored Delta shifted by +0.2 c13(D): every row must fail B1 (exit 1)
@@ -91,10 +91,10 @@ def main(hp, d, mutate="", out=None, c13out=None, compare=None):
         ds = stored(r, mutate == "strparts")
         stages = "".join("1" if valid(x) else ("0" if x is not None else "-") for x in recs)
         fail = any(x is not None and not valid(x) for x in recs)
-        bad += fail
+        bad += fail and D not in PROBE   # a probe row failing B0 is the listed outcome: it keeps its value and err (t5 (c))
         if not valid(recs[-1]):
             d13 = mp.nstr(total(recs[0]["Delta_q"]) - ds, 3) if ks[0] == 13 and valid(recs[0]) else "-"
-            print(f"{r['D']:>10} {r['kind']:6} {stages:>6}   {'/'.join(str(x['seconds']) if x else '-' for x in recs):>16} {d13:>14} no kf 21 value" + ("  B0 FAIL" if fail else "  (running)"))
+            print(f"{r['D']:>10} {r['kind']:6} {stages:>6}   {'/'.join(str(x['seconds']) if x else '-' for x in recs):>16} {d13:>14} no kf 21 value" + (("  B0 FAIL, listed (probe row keeps its value)" if D in PROBE else "  B0 FAIL") if fail else "  (running)"))
             continue
         d21 = total(recs[-1]["Delta_q"])
         c = mp.mpf(fc.at(D, rows=cut))

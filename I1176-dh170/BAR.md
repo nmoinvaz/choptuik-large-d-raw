@@ -432,3 +432,17 @@ Runs (row_chain.sh, run_kf.sh and row_check.py as in B9 and B10; 2 threads and n
     chain cured, and kf 17 straight from P converged at D 70 and D 73 (B6b, B8b). One probe per row; a failure leaves the row at its stored value and err
     (t5 (c)), no second variant. D 73.265722 does not run (its err is 5e-16 pins qd).
 Stop rules: a pilot failing B0 on any stage; two failures in a row in item 2. A control that fires on real data stops the work until the cause is known.
+
+## B11 item (e), the fit of the chord profile (written 04:4x UTC, before the 26-row sweep finished; the points of D 71.5, 72.4, 72.8, 73.0 and the in-range rows were already in)
+Seen so far: past D 70.1146 the table's interpolation differs from the measured c13 by 2.3e-4 c13 at D 71.5, 1.7e-4 at 72.4, 6.8e-5 at 72.8
+(above the 1.3e-4 c13 spread at 71.5 and 72.4); in range the difference is 9.3e-6 c13 at most, S-shaped. t5: "fit the chord profile when all 29 are in".
+c13_fit.py fits the measured points c13_meas(D) (c13_points.csv, row_check.py --c13) with the three table nodes. Written now:
+ F1. A quadratic on each side of the node D 70.114552 (continuous at the node, slopes free) reproduces every measured point to 1e-5 c13 (the in-range
+     level); the profile is then the chord error of a convex c13(D), explained, and its curvature is quoted per segment.
+ F2. The fit's curvature on [70.114552, 73] explains the profile past 70.1146 as a quadratic bubble: the measured profile at every point past 70.1146 is
+     within 1e-5 c13 of the chord error of that quadratic. (F1 and F2 are one test, two readings; the first is the stricter.)
+ F3. Planted truth: points at the real D with a known piecewise quadratic, noise 1e-7 c13: the fit recovers the curvatures to 5%; adding 5e-5 c13 to one
+     point must make F1 fail (control).
+ Decision: the 29 points go into freezing_cut.csv only if the profile past 70.1146 is within the 1.3e-4 c13 spread (it is not, at 71.5 and 72.4) or F1 and
+ F3 hold AND the table can take them without dropping a column (the table's c15, c17, Delta_none are not measured at these D). Otherwise they stay in
+ data/delta_kf21.csv's c13_meas column and in c13_points.csv, and the table keeps its three nodes.
