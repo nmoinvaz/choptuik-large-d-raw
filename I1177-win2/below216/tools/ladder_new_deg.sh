@@ -46,7 +46,7 @@ fi
 grep -q "^  converged" $O/jump/jump.log && [ -s $J ] || exit 2
 [ "${STOP_AFTER:-}" = jump ] && exit 0      # the degree test (#1177 below D 216): the guess and the jump only
 export HP SITE PY COMMIT KSBAR=${KSBAR:-1e-64} INNER_CHORD=${INNER_CHORD:-0} EXTRA=${EXTRA:-}
-export KSGATE_EXTRA="--down 1 --step 100 --ks0 $KS0"
+export KSGATE_EXTRA="--down 1 --step 100 --ks0 $KS0 --tries ${TRIES:-6}"      # the gate steps up at most TRIES times (ks_gate.py's default 6 ends at ks0 + 600 + 100: D 196 needs more)
 bash $TOOLS/ladder_point2.sh $D $KC $T $O $GS $GS $MT $KMAX
 exit
 }

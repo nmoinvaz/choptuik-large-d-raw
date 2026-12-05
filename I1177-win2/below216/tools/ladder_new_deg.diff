@@ -4,3 +4,7 @@
 >   [ -s $GS ] || nice -n 10 $PY -u form_s_lastnode.py guess $O/guess --D $D --mob $A --ks $KS --kc $KC --deg ${DEG:-2} \
 46a47
 > [ "${STOP_AFTER:-}" = jump ] && exit 0      # the degree test (#1177 below D 216): the guess and the jump only
+48c49
+< export KSGATE_EXTRA="--down 1 --step 100 --ks0 $KS0"
+---
+> export KSGATE_EXTRA="--down 1 --step 100 --ks0 $KS0 --tries ${TRIES:-6}"      # the gate steps up at most TRIES times (ks_gate.py's default 6 ends at ks0 + 600 + 100: D 196 needs more)

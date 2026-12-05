@@ -29,3 +29,9 @@ Sources (M 32 h13): D 206.0 (blob 9c457c5b), P3 (3dd11cbb), P2 (c49818ae). Guess
 (the log-log slope of the share against 250 − D is 1.04, 1.13, 1.18 over the four solves; |direct − C| 2.5e-18 to 2.6e-18). c23 model 9.0e-26 (the model read 1.7% high at D 206; the cap 1e-25 is 12% above it): KMAX 23, h25 if the kmax rule says so after h23.
 Stage times: step 1's actuals grown by 1 + 0.0063 (206 − 196) = 1.063, as at 4 threads: guess + jump 15 s, ks gate + h5-h11 11 min, h13 7 min, tail 55 min, k* 8.5 min, total 82 min at 4 threads; at 6 threads the scaling is unmeasured
 (0.65 to 1.0 of that: 53 to 82 min). The sentinel's 2x limits are twice the 4-thread figures (22, 14, 110, 17 min; job 165 min), so a 6-thread run inside them is not late; the point of this step is the measured ratio to 82 min.
+
+## Step 2 stopped at its ks gate, 17:08:26 UTC (job rc 6), before any stage after the jump
+
+D 196.0, 6 threads: the guess (2.9294e-8 off, as modelled) and the jump (3 iterations) ran; the downward ks gate stepped up six times from KS0 = 230 (ks 230 to 830) and ended without a ks meeting the bar: 630 to 730 3.7e-56, 730 to 830 2.3e-64 against the bar 1e-64 ("gate none"). `ks_gate.py`'s default is 6 tries. The change falls by about 6e-9 per 100 of ks, so the next try (830 to 930) is of order 1e-72: the gate lands at ks 830.
+At D 206 the gate met the bar at its sixth try (ks 740, 3.45e-65); below it the sixth is not enough. The bar and the step are the recipe's; only the cap of the search changes: a third edit of the tools copy, `--tries ${TRIES:-6}` (tools_deg/ladder_new.sh blob 3367a6f7; it less its three edits is the pinned 3039e5b9, checked by run_point_deg.sh through revert_tools_copy.py), TRIES=10 for D 196.
+The converged jump is kept (ladder_new.sh reuses it); the first try's folder is in `D196.0_first_try`. The step is restarted at the gate; the predictions above stand (the stages after the gate have not run).
