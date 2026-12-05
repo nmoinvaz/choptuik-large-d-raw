@@ -119,10 +119,70 @@ Per field and per width definition: table of h, x_pk, theta_pk, w_x, w_theta (an
 the five pairs' Delta and r (R and S), the outcome per the rule above, and the sentence the issue asks for: "collapse to T at eps ..., with
 scalings ..." or "no collapse", with numbers. What is not a collapse claim is labeled as numerical evidence.
 
-## Stage 3 (tilted chart, D below D* = 3.04312): to be written before it runs
+## Stage 3 (tilted chart, D below D* = 3.04312)
 
-Left open here. The reading tool for the band [0.01, 0.02] is the I1153 tilt (`hp/i1153/pilot.py` `tilt_chart`, `Warp`/`Band` in
-`solver/lowd_sonic/band.py`); its criteria are added under this heading after the primary verdict, before that run.
+Written 15:49 UTC 5 Dec 2026 (clock reading in the same command), before any tilted-chart state was sampled, before any collapse metric on a state below D 3.045, and before the
+reader below was written.
+
+**Seen before this section.** The primary result (`scripts/real_primary.log`): no field COLLAPSE, e DRIFT with r_k 1.0 to 2.9, |m| CONVERGING (q 0.72),
+|p| and a - 1 mostly invalid in R. For the tilted states only the metadata of the stored files (D, M, Delta, A, kappa, iv, plan steps) and the solves'
+stop reasons and final |F| (`I1153-dh610/pilot/*.json`), never a field.
+
+**Prediction, written now.** Every field is "no collapse": no COLLAPSE class, and every valid r_k >= 0.1, in both chains, at the added pairs. A
+COLLAPSE class, or a valid r_k < 0.01, falsifies it and is reported as a surprise, not a pass.
+
+### Data
+
+The pulses at the added D are sampled with the I1153 tilt on the valley segment [0.01, 0.02]; the other segments are marched as in the primary run. Chains
+extend the primary chains downward (the primary six D and M are unchanged):
+
+| chain | added D (M, file) |
+|---|---|
+| HX (M 384) | 3.0425 (`I1153-dh610/pilot/pilot_D3.0425_M384.npz`), 3.038, 3.036, 3.033 (`I1153-macm3/m384/q384_D<D>_M384.npz`) |
+| LX (M 320) | 3.0425 (`I1153-dh610/pilot/pilot_D3.0425_M320.npz`), 3.040 (`p5s_D3.0400_M320`), 3.03875 (`p5x_D3.038750_M320`), 3.035, 3.0325, 3.031 (`p5x_D<D>_M320`) |
+
+Solved to |F| 1e-29 (3.0425, 3.040: the 1e-28 floor) and 1e-16 to 1e-19 (D < 3.04: the tolerance of those solves, not the floor); D 3.031 is
+the A 2.5e-3 state. The 3.0425 and 3.040 `replan_` / `p5sr_` / `q384p_` / `p5xr_` states are the same solutions on a different plan (same Delta): they are the
+plan-independence check R3, not chain members. No state below 3.031 converged (`probe`, `fail` files): not used. D 3.04315, 3.0430 (M 320, 384) are
+not chain members (their ln gap to 3.0425 is 0.002 to 0.01); they are reported as a secondary same-D H-against-L comparison.
+
+### Reader
+
+Segments other than [0.01, 0.02]: as in the primary run (`sample_state`). The valley segment is marched in xi from node 0.01 to node 0.02 on the stored
+chart, x = xi + h(theta) beta(xi), beta = 16 s^2 (1 - s)^2, s = (xi - 0.01)/0.01, h' = A (phi - <phi>), phi = exp(kappa (cos 2 (theta - theta_iv) - 1)), with A, kappa and
+iv from the state's metadata (`pilot.py` `tilt_chart`), by the equations of `solver/lowd_sonic/band.py` (the x-chart equations with p_x = p_xi / h_xi and p_theta|_x =
+p_theta|_xi - (h_theta / h_xi) p_xi): p_xi = -h_xi (R_p - omega x p_theta) / (x (c - x + omega x_theta)), m_xi = h_xi (R_m - omega x m_theta) / (x (c + x - omega x_theta)),
+a_xi and c_xi with the factor h_xi, x_theta = beta h'. DOP853, rtol 1e-12, atol 1e-14, dense output. The field at constant x in (0.01, 0.02) is read at each theta_j at xi_j with
+xi_j + beta(xi_j) h(theta_j) = x (bisection), by the dense output. The marching is chart independent in exact arithmetic; the chart only keeps the steps off the singular
+line x = c.
+
+### Checks that must be able to fail
+
+R1. **Reader reproduces the stored next node** at 0.02, every tilted state used, and every other segment (C1's bar 1e-8 relative). Control `--mutate=nowarp` (omega x_theta
+    dropped from the two denominators): must exceed 1e-6 or go non-finite at every state below D*; one state where it does not is reported as "R1 is blind to the tilt there".
+R2. **Tilted reader against the straight reader on x-chart states**, where both march: D 3.0475 and 3.045, M 384, with iv = argmin(c - x_a), A 1.45e-3, kappa 5.5. Largest
+    difference of p, m, a over x in [0.01, 0.02] and all theta, relative to the field's largest value in the band: <= 1e-7. Control `--mutate=noinvert` (xi_j := x): must exceed 1e-5.
+R3. **Plan independence** at D 3.0425, M 384 and M 320 (`pilot_` against `replan_`), D 3.040, M 320 (`p5s_` against `p5sr_`): sup R difference per field <= 1e-6 where valid. Control: the
+    state with node 0.005's p, m and a multiplied by 1 + 1e-2 cos 2 theta must differ by > 1e-4 (the check can see a shape change).
+R4. **Planted controls on the extended ladders** (`scripts/controls3.py`; the planted family and pass rules of C3, C4 (with Amendment 3's allowance at d 0.1), C6 as in the primary
+    run, on the HX and LX D and M lists; C5 is reported and does not set the exit status, since q over a 4% to 30% span of eps is not determined by the 0.8 pedestal law).
+    Pass: planted collapse COLLAPSE in every field in both chains, r_k <= 1e-3, exponents within 0.01; planted drift d >= 0.03 flagged DRIFT (0.1: DRIFT or CONVERGING) with the last three r_k
+    within a factor 2 of d; d 0.001 COLLAPSE; the two mutations not COLLAPSE.
+
+### Real-data rules
+
+The outcome rule of the primary section on the extended chains HX and LX (T = 0.01; last three valid pairs; q over all valid pairs of the chain, over eps 0.2 to 0.033). The
+resolution rule is the primary one except that the two chains do not share their added D: the outcome class is the same in HX and LX, every pair that both chains have
+(the six primary D and the pair 3.045 -> 3.0425) agrees within max(T/2, 30%) with the same validity, and the baseline pair (D 3.0425 against each chain's last D, 3.033 and 3.031) agrees
+within max(T/2, 30%) with the same validity. Anything else: UNRESOLVED, with the disagreement quoted. The overall sentence is as in the primary section.
+
+Reported, not rules: the H-against-L same-D sup R at 3.0425 (and at 3.04315, 3.0430); the laws (h, x_pk, theta_pk, w_x, w_theta, sigma) over eps 0.045 to 0.033 and over 0.2 to 0.033, with the
+primary section's error bars; the fraction of each profile's window that lies in the valley segment.
+
+### Secondary D set
+
+Optional and not verdict-setting: the stored D 3.25 to 3.0475 of the Data section's list, ordered with the chain H D, with the highest M at each (the csv's `best`), through the same
+pipeline; r_k against eps for the interleaved ladder. Run only after the above, and reported separately.
 
 ## Amendments
 
