@@ -1,0 +1,14 @@
+eeg_profile_sec7 7 of 7 pass
+2461 of 2461 checks pass
+check_numbers exit 0
+2461 of 2461 checks pass
+selftest: 2461 of 2461 checks reject a value shifted by one unit
+selftest: 11 of 11 input mutations rejected (table_errs_all: the qd and pinned rows' err and err_kind as before the freezing cut; pinned_frontier: the pinned rows' err and err_kind as before the freezing cut; kf21_rows: the err of every kfreeze 21 and one-step row moved by 1e-16; kf21_rows: the first three rows of delta_kf21.csv missing from delta_all.csv; rt_delta_d4: Reiterer-Trubowitz's 2K + 1e-20; planted_grid: one extra row (D = 40.123456) in the table; m5_plan_schur: the log's old float64 S line (5.454, 0.248); m5_plan_schur: the old quote 5.45, 0.248 expected in proof/A_M.md; series_input_kinds: the qd rows removed from the table; series_input_kinds: the dd rows removed from the table; series_input_kinds: the chain_fit rows removed from the table)
+selftest exit 0
+verify: 2539 rows, 22 err_kinds in the table, 47 registry lines, 0 problems
+verify: bound 0 err_kinds / 0 rows; estimator 16 err_kinds / 2290 rows; cross-check 5 err_kinds / 248 rows; none 1 err_kinds / 1 rows
+err_classes check exit 0
+verify: control constant      trips C5,C9             
+verify: control renamed_both  trips C5                
+err_classes controls exit 0
+check_la_sites: 225 files (215 under solver/proof, 10 outside it), 1135 sites, 1135 exempt (132 in the 30 files of the claim of #1159, 1003 outside it), 0 left, 0 stale exemptions

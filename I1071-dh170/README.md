@@ -20,3 +20,14 @@ The token not found by value, `matter/ELL_COLL.md` 2.2449473414, is the mean of 
 (`2.244947355895`, `2.244947329871`, `2.244947356268`, `2.244947323694`), each in `I1116-macm3/kc55d/kc55d.jsonl`
 (`lam_re` 2.2449473558951647, 2.244947329871444, 2.244947356267678, 2.244947323693693); their mean is 2.244947341432
 and their spread 3.26e-8.
+
+`run2_single_thread.txt` has 32 rows: 26 as wanted, 6 `BAD` (the runner's wanted exit code against the one seen):
+
+| row | wanted, got | reading |
+|---|---|---|
+| `ell_eig.py planted_ill --mutate=sizelift` | 1, 0 | the runner's expectation was wrong: `ell_eig.py` requires `sizelift` to miss P3b (`planted_hyb`), and `nolift` to fail `planted_ill` (it does) |
+| `ell_eig.py planted_hyb` | 0, 1 | P3a is a recorded failure (`ELL_EIG.md` section 3); P3b passes (1.3e-10 from T0's, the table says 2.7e-11, both within the 1e-8 bar) |
+| `ell_eig.py planted_hyb --mutate=nolift` | 1, 0 | not a control the note requires of `planted_hyb`; with no lift P3a is met, with the lambda-independent lift it is not |
+| `ell_eigs.py planted_ill` | 0, 1 | crash: NaN, `DLASCL parameter number 4`; the same signature as the `ell_overlap` crash, whose cause (an exactly zero LU pivot) was found, but not separately traced here |
+| `ell_overlap.py planted` | 0, 1 | crash, as above (default kernels) |
+| `i1103_twovar.py --mutate=zeroB` | 1, 0 | the control reads from a printed line, not the exit code: main run `k_c-only geo biased ... True`, `zeroB` run `False` (`i1103_twovar_main.txt`, `i1103_twovar_zeroB.txt`, run apart because both wrote `OUT/twovar.json` in `run2`); the exit code (two-variable fit within 2 spreads) is 0 in both, so that pass criterion has no control that fails |
