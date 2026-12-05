@@ -61,13 +61,13 @@ The solve's own error is larger than E here, which the verdict line cannot show:
 
 - The verdict line cannot fail below 87 E, and the solve's bound err_resid alone exceeds E, so this solve cannot certify E by its own bounds. The E-only line carries the test: the M 32 ladder fit and
   the M 48 solve agree to 0.085 E. That is an agreement of two computations, not a bound.
-- Delta_direct - C is 1.0e-3 of err_xcheck_M (ratio -1.0027e-3), so the M 32 and M 48 states at kfree 13 differ by 1.84e-20 and the finals agree to 1.8e-23. I have no mechanism for that and make no claim
-  from the ratio; err_xcheck_M measures the kfree 13 shift only.
+- The M 32 and M 48 states at kfree 13 differ by 1.84e-20 (err_xcheck_M), and the M 32 ladder fit and the M 48 final agree to 1.8e-23: Delta_direct - C is 1.0e-3 of err_xcheck_M (ratio -1.0027e-3).
+  I have no mechanism for that and make no claim from the ratio; err_xcheck_M measures the kfree 13 shift only.
 
 Misses of what `criteria.md` wrote before the run:
 - err_sum between 1e-22 and 1.5e-21 (so E + err_sum between 3.2e-22 and 1.7e-21): missed, 1.88e-20, from err_xcheck_M.
 - The ks gate was written as 990 or 1090: it chose 790 (check256: 810).
-- Times (below): every step was at or under the figure predicted, whole job 118.8 min against 137 (range 106 to 180 written; hc 3205 said 106 to 230, a typo of mine).
+- Times (below): guess + jump took 0.9 min against 0.5 predicted (inside the 1 min read point); every later step was under its figure, whole job 118.8 min against 137 (range 106 to 180 written; hc 3205 said 106 to 230, a typo of mine).
 
 | step | check256 (min) | predicted (min) | measured (min) |
 |---|---|---|---|
