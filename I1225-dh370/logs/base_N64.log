@@ -1,0 +1,51 @@
+N 64  unknowns 1281  seed |F|max = 9.454e-08  Delta np.float64(2.6350724646281107)
+  it  0  max|F| = 9.454e-08  Delta = np.float64(2.6350724646281107)
+  it  1  max|F| = 6.890e-12  Delta = np.float64(2.635072433068782)  (step 1)
+  it  2  max|F| = 4.230e-12  Delta = np.float64(2.6350724327420263)  (step 1)
+D = 8.710000  floor  max|F| = 4.230e-12  Delta = np.float64(2.6350724327420263)  (12 s)
+  it  0  max|F| = 3.693e-01  Delta = np.float64(2.6350724327420263)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:182: RuntimeWarning: overflow encountered in multiply
+  cx = c * (n - 1) * (a2 - 1) / x
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:183: RuntimeWarning: overflow encountered in multiply
+  ax = a * ((p * p + m * m) + (n - 1) * (1 - a2)) / (2 * x)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:185: RuntimeWarning: overflow encountered in multiply
+  px = (-self.D(p, omega) + cx * p - c * p / x + pc) / (x - c)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:186: RuntimeWarning: overflow encountered in multiply
+  mx = (-self.D(m, omega) - cx * m + c * m / x - pc) / (x + c)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:181: RuntimeWarning: overflow encountered in multiply
+  a2 = a * a
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:183: RuntimeWarning: invalid value encountered in add
+  ax = a * ((p * p + m * m) + (n - 1) * (1 - a2)) / (2 * x)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:183: RuntimeWarning: overflow encountered in divide
+  ax = a * ((p * p + m * m) + (n - 1) * (1 - a2)) / (2 * x)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:184: RuntimeWarning: invalid value encountered in add
+  pc = n * c * (p + m) / (2 * x)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:184: RuntimeWarning: overflow encountered in multiply
+  pc = n * c * (p + m) / (2 * x)
+/home/nathan/Source/venv-1169/lib/python3.14/site-packages/numpy/fft/_pocketfft.py:101: RuntimeWarning: invalid value encountered in rfft_n_even
+  return ufunc(a, fct, axes=[(axis,), (), (axis,)], out=out)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:182: RuntimeWarning: overflow encountered in divide
+  cx = c * (n - 1) * (a2 - 1) / x
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:185: RuntimeWarning: overflow encountered in divide
+  px = (-self.D(p, omega) + cx * p - c * p / x + pc) / (x - c)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:185: RuntimeWarning: invalid value encountered in subtract
+  px = (-self.D(p, omega) + cx * p - c * p / x + pc) / (x - c)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:186: RuntimeWarning: overflow encountered in divide
+  mx = (-self.D(m, omega) - cx * m + c * m / x - pc) / (x + c)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:186: RuntimeWarning: invalid value encountered in add
+  mx = (-self.D(m, omega) - cx * m + c * m / x - pc) / (x + c)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:46: RuntimeWarning: invalid value encountered in multiply
+  F = F * (1j * self.k)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:197: RuntimeWarning: overflow encountered in multiply
+  s = s + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:311: RuntimeWarning: invalid value encountered in multiply
+  k1 = f(y, s); k2 = f(y + h / 2, s + h / 2 * k1); k3 = f(y + h / 2, s + h / 2 * k2); k4 = f(y + h, s + h * k3)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:184: RuntimeWarning: overflow encountered in divide
+  pc = n * c * (p + m) / (2 * x)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:183: RuntimeWarning: overflow encountered in add
+  ax = a * ((p * p + m * m) + (n - 1) * (1 - a2)) / (2 * x)
+/home/nathan/Source/choptuik-1225/solver/complexd/../dss.py:186: RuntimeWarning: invalid value encountered in subtract
+  mx = (-self.D(m, omega) - cx * m + c * m / x - pc) / (x + c)
+D = 9.160000  nan  max|F| = 3.693e-01  Delta = np.float64(2.6350724327420263)  (23 s)
+no convergence
+exit 1

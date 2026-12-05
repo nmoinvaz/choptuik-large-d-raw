@@ -1,0 +1,13 @@
+(a) nseg dss.py [15, 25, 30, 35, 35, 51, 50, 50]  frozen [15, 25, 30, 35, 35, 51, 50, 50]  dss_c [15, 25, 30, 35, 35, 51, 50, 50]  max|F_dss - F_frozen| = 0.000e+00
+(b) |F|max = 3.800e-09  max|F_c - F_r| = 9.538e-14  max|Im F_c| = 4.326e-15
+(c) max|J_c - J_r| / max|J_r| = 2.380e-08  max|Im J_c| / max|J_r| = 8.957e-10
+(d) real:    floor iters 4 max|F| 4.061e-09  Delta = np.float64(2.5210790402222707)
+    complex: floor iters 4 max|F| 4.065e-09  Delta = np.complex128(2.5210790379876484+5.3305774382369044e-11j)
+    |Delta_c - Delta_r| = 2.235e-09  |Im Delta_c| = 5.331e-11   |Delta_r(start) - Delta_r| = 7.402e-08
+      it 0  |F| real 1.472e-03  complex 1.472e-03  Delta diff 0.000e+00
+      it 1  |F| real 6.709e-05  complex 6.723e-05  Delta diff 5.423e-08
+      it 2  |F| real 5.179e-05  complex 5.189e-05  Delta diff 6.213e-08
+      it 3  |F| real 1.840e-05  complex 1.842e-05  Delta diff 8.803e-08
+      it 4  |F| real 4.061e-09  complex 4.065e-09  Delta diff 2.235e-09
+(e) control n + 1e-6: max|F_c - F_r| = 4.066e-07  (must exceed 1e-13);  conj at real n: 9.538e-14
+FAIL

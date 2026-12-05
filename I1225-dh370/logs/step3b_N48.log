@@ -1,0 +1,18 @@
+state base_N48_D10.npz  N 48  D 10.0  Delta np.float64(2.5210791142378146)  floor 3.800e-09
+formula: Delta_f = (2.5210789195619448 + 0.0j)  dDelta_f/dD = (-0.077966422399878521 + 0.0j)   mutate = None
+plain: Newton on F (the floor rule ends it at the real state's floor); shifted: Newton on F - F(real state)
+real-axis shifted solves at D +- 1e-2: dDelta/dD = -7.796511431468200e-02  rel diff vs formula 1.678e-05  max|F| 9.6e-10 2.9e-10  floor floor   267 s
+real-axis shifted solves at D +- 1e-3: dDelta/dD = -7.796582720054346e-02  rel diff vs formula 7.634e-06  max|F| 1.5e-11 1.5e-11  floor floor   140 s
+     eps     mode         Im Delta / eps  rel vs formula  rel vs real-axis  rel vs Im Delta_f/eps  |Re Delta - Delta_f|  status  it    max|F|
+    1e-2    plain -7.796571381126531e-02       9.088e-06         1.454e-06              8.253e-06             2.548e-07   floor   6  3.54e-09   57 s
+    1e-2  shifted -7.796575729357144e-02       8.531e-06         8.966e-07              7.695e-06             2.506e-07   maxit  14  5.07e-10   156 s
+    1e-3    plain -7.796583507700056e-02       7.533e-06         1.010e-07              7.525e-06             1.990e-07   floor   4  3.81e-09   35 s
+    1e-3  shifted -7.796582564392940e-02       7.654e-06         1.997e-08              7.646e-06             1.947e-07   floor   7  1.47e-11   88 s
+    1e-4    plain -7.796582282004559e-02       7.690e-06         5.618e-08              7.690e-06             1.990e-07   floor   2  3.81e-09   23 s
+    1e-4  shifted -7.796584027819142e-02       7.466e-06         1.677e-07              7.466e-06             1.947e-07   floor   4  1.47e-12   41 s
+    1e-5    plain -7.803300659213068e-02       8.540e-04         8.617e-04              8.540e-04             2.052e-07   floor   2  3.81e-09   25 s
+    1e-5  shifted -7.796583101997910e-02       7.585e-06         4.899e-08              7.585e-06             1.947e-07   floor   3  1.47e-13   28 s
+    1e-6    plain -7.803918014744263e-02       9.332e-04         9.408e-04              9.332e-04             1.991e-07   floor   2  3.81e-09   23 s
+    1e-6  shifted -7.796582538490333e-02       7.657e-06         2.329e-08              7.657e-06             1.947e-07   floor   3  2.74e-14   33 s
+at eps = 1e-6 (shifted): relative difference vs the formula 7.657e-06, vs the real-axis derivative at this N 2.329e-08  (tol 1e-06)
+  formula: FAIL   real-axis: PASS

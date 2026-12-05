@@ -1,0 +1,10 @@
+state base_N32_D10.npz  N 32  D 10.0  Delta np.float64(2.5210792898062593)  floor 2.422e-09
+formula: Delta_f = (2.5210789195619448 + 0.0j)  dDelta_f/dD = (-0.077966422399878521 + 0.0j)   mutate = None
+plain: Newton on F (the floor rule ends it at the real state's floor); shifted: Newton on F - F(real state)
+real-axis shifted solves at D +- 1e-3: dDelta/dD = -7.796655797953633e-02  rel diff vs formula 1.739e-06  max|F| 1.0e-11 9.9e-12  floor floor   59 s
+     eps     mode         Im Delta / eps  rel vs formula  rel vs real-axis  rel vs Im Delta_f/eps  |Re Delta - Delta_f|  status  it    max|F|
+    1e-4    plain -7.796629639579694e-02       1.616e-06         3.355e-06              1.616e-06             3.694e-07   floor   2  2.42e-09   13 s
+    1e-4  shifted -7.796630571155323e-02       1.497e-06         3.236e-06              1.497e-06             3.702e-07   floor   4  8.33e-13   25 s
+at eps = 1e-4 (shifted): relative difference vs the formula 1.497e-06, vs the real-axis derivative at this N 3.236e-06  (tol 1e-06)
+  formula: FAIL   real-axis: FAIL
+exit 1

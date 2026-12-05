@@ -1,0 +1,17 @@
+(a) nseg dss.py [15, 25, 30, 35, 35, 51, 50, 50]  frozen [15, 25, 30, 35, 35, 51, 50, 50]  dss_c [15, 25, 30, 35, 35, 51, 50, 50]  max|F_dss - F_frozen| = 0.000e+00
+    pass
+(b) |F|max = 3.800e-09  max|F_c - F_r| = 9.538e-14 (tol 1e-13)  max|Im F_c| = 4.326e-15
+    pass
+(c) max|J_c - J_r| / max|J_r| = 2.380e-08  bound 3 dF / h / max|J| = 4.090e-08  max|Im J_c| / max|J_r| = 8.957e-10
+    pass
+(d) same start, same J, one step: max|F_c - F_r| at the start 1.038e-13  |step Delta_c - step Delta_r| = 1.282e-11  max|step_c - step_r| = 3.306e-08  (tol 1e-12)
+    FAIL
+(e) control n + 1e-6: max|F_c - F_r| = 4.066e-07 (must exceed 1e-13);  n + 1e-3: J difference 8.576e-04 (must exceed 4.09e-08);  conj at real n: 9.538e-14 (must be below 1e-13)
+    controls fire
+(f) real:    floor iters 4 max|F| 4.061e-09  Delta = np.float64(2.5210790402222707)
+    complex: floor iters 5 max|F| 4.045e-09  Delta = np.complex128(2.5210790369505363-8.051449138988706e-13j)
+    dss.py from seed 2: max|F| 3.855e-09  Delta = np.float64(2.5210791785216125)
+    dss.py from seed 3: max|F| 3.640e-09  Delta = np.float64(2.5210790792947555)
+    |Delta_c - Delta_r| = 3.272e-09  |Im Delta_c| = 8.051e-13   dss.py's own spread over starts 1.383e-07   |Delta_r(solve) - Delta(state)| = 7.402e-08
+    the issue's tolerances (|dDelta| < 1e-12, |Im Delta| < 1e-13): NOT MET
+FAIL
