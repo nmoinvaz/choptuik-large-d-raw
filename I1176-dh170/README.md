@@ -71,3 +71,12 @@ Third part (22:20 to 23:30 UTC 4 Dec: B8, B8b, B8c of BAR.md; the cut at D 73 an
 - `kf_table.py` reads the chained rows and the plants; its output is `kf_table.txt`. `err_vs_cut.py` is the 22:26 UTC report's script and is kept as it ran.
 - `sweep_kf21.py SWEEP_BASIN.TXT`, `sweep_kf21.txt`: the kf 21 polish's cost of the 754 pinned rows, from `sweep_basin.txt` and the measured staged cost (BAR.md B6; kf 17 stage at D 73); no new run.
 - Fourth part (23:00 UTC 4 Dec): BAR.md B8d, the plant ladders at D 68, 70.1146 and 73 (`rec_kf21q*`, `rec_kfnq*`, `b8_ladder4.txt`); `kf_table.txt` regenerated.
+- Fifth part (00:03 UTC 5 Dec), t5's go on the in-range rows: BAR.md B9 outcome and B10 outcome. `route_check.py` / `route_check.txt` (B9 item 1, the route
+  check at D 68, 70.1146 and 73). `rows_list.py` builds `rows_stored.csv` (the stored rows), `rows_in.txt` (22 rows of D 68.0 to 70.114552 that
+  were not pilots), `rows_out.txt`, `rows_pilot.txt`, `rows_sha256.txt`. `row_chain.sh D<D> FILE` runs the three stages of one row (kf 13 from the stored
+  state, kf 17 from that polish, kf 21 from that) and stops on a B0 failure; `sched_bg.sh LIST` runs a list; `run_rows_in.log`, `sched_stall.log` are the
+  logs. Records `rec_rwD<D>_k13|k17|k21.jsonl`, states `states_kf/rwD<D>_k<K>/`, inputs `inputs/rows/` (56 stored states). `rows_stall.txt` is the list of
+  the two one-step rows D 72.4 and D 73.1 (D 72.0 ran in the pilot list). `row_check.py HPDIR [DIR] [--csv OUT] [--mutate=shift|strparts]` applies B0, B1, B1c
+  (`--selftest` has its controls); `row_check_all.txt` / `row_check_all.csv` are its output on all 27 rows, `row_check_pilots.txt` the pilots'. `onestep_survey.py
+  DELTA_ALL.csv DELTA_QD.csv RAWTREE` lists the qd-valued rows whose stored Delta is a one-step value (`onestep_survey.txt`; `--selftest`). `hp/kf21_rows.py` of the
+  pull request reads the `rec_rw*`, `rec_kf21_D70`, `rec_rt21*` records and the states under `states_kf/`.

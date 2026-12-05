@@ -374,3 +374,29 @@ B9 outcome at 2026-12-04 23:18 UTC (the bars above are unchanged; nothing below 
 3. Not run: 53 of the 56 rows. The two pilots that passed are the two state families of the 24 rows in 68.0 to 70.114552 (all I940-dh610 _full).
    The families without a pilot: T84-mac pin7 _full (D 71.5), T81 conv_pin7 (D 72.8). The 3 T84-mac pinned7_dz rows (D 72.0, 72.4, 73.1) start
    from pinned-mode states that full-mode Newton does not accept (the earlier probe rec_P7, a T73 pin 7 state, stalled the same way).
+
+B10 outcome at 2026-12-05 00:03 UTC (t5's go at 2026-12-04 23:2x UTC on the 22 rows and on the one-step rows; the bars of B9 are unchanged, nothing was loosened)
+
+1. The 22 rows of rows_in.txt (run_rows_in.log, row_chain.sh: kf 13 from the stored state, kf 17 from that polish, kf 21 from that) and the pilots of
+   B9 item 2 (D 69.1, 70.1), 24 rows of D 68.0 to 70.1, all pass B0 on the three stages (conv, |F| <= 1e-50) and B1 (row_check_all.txt,
+   row_check_all.csv; 8659 job-s in all, per stage 43-79 s, 121-157 s, 114-181 s). The kf 13 re-polish of the stored state differs from the stored
+   Delta by 6.9e-28 at most (the stored states are converged solutions of the kf 13 system). |Delta21 - (Delta_stored - c13(D))| is 9.3e-6 c13 at most
+   (prediction <= 3e-4 c13, bar err_stored + 0.15 c13): ok and prediction met on all 24. B1c (the stored Delta shifted by +0.2 c13) fires on all of them
+   (25 of 25 counting D 72.4). row_check.py --mutate=shift exits 1 (B1 ok 0 of 25), --mutate=strparts exits 1, --selftest exits 0. The exit code of
+   the plain run is 1 because D 72.0 and D 73.1 fail B0 (item 2), as the run was planned.
+   With D 70.114552 (B9 item 1: kf21_D70 and rt21_D70, B0 and the route check pass; no B1 there: its stored dd Delta differs from the qd kf 13 value by
+   -6.353e-17, its own err, so B1 would test nothing) these are the 25 rows that take the kf 21 value.
+2. The three T84-mac pinned7_dz rows (rows_stall.txt, started 23:25 UTC; the kf 13 stage from the stored pinned-mode state in full mode). Delta(polish) -
+   Delta_stored is the "move" column of hp/data/delta_kf21.csv:
+
+   | D | dz at the stored step | kf 13 polish | \|F\| | steps | seconds | move |
+   |---|---|---|---|---|---|---|
+   | 72.0 | 4.065e-9 | not converged (stalls) | 2.7e-19 | 6 | 362 | 2.398e-23 |
+   | 72.4 | 1.574e-9 | converged | 1.9e-53 | 5 | 128 | 3.839e-24 |
+   | 73.1 | 5.971e-8 | not converged (lam 0.5 steps, then 0) | 7.4e-18 | 10 | 572 | 4.647e-20 |
+
+   So the rows are not alike: D 72.4 converges at kf 13, 21 and 17 (B0 ok on all three; kf 21 dev 1.7e-4 c13, inside the prediction 3e-4 c13) and moves 0.16 kernel gaps; D 72.0 stalls and moves 1.0 kernel gap; D 73.1 does not converge (|F| falls by
+   half per step, then the step is refused) and moves 4.6e-20 = 1.9e3 kernel gaps = 5e-5 c13. For D 72.0 and D 73.1 the move is a lower bound on the
+   distance to the converged Delta, which the iteration did not reach. All three stay one-step values (no |F| after the step) in the table.
+3. onestep_survey.py (onestep_survey.txt): of the 57 qd-valued rows of delta_all.csv, 53 come from a converged record, 4 are one-step values:
+   D 72.0, 72.4, 73.1 and D 73.265722 (pins qd + cut, F_full 3.5e-25, dz 7.9e-6), which was not measured here.
