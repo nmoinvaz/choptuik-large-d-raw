@@ -1,0 +1,26 @@
+--- control --P=2496
+FAIL P: predicted 2496, found 2112
+pivot_predict: FAIL
+rc 1
+--- control --pmin=own
+FAIL pmin: predicted own; D_out k 0, D_m k 0, P 2112
+pivot_predict: FAIL
+rc 1
+--- control --pmax_out=shared
+FAIL pmax_out: predicted shared; D_out largest at k 2112, P 2112
+pivot_predict: FAIL
+rc 1
+--- control --own_min_out=0.9:2
+FAIL own_min_out: predicted [0.9, 2.0], found 0.5398 (k 2263)
+pivot_predict: FAIL
+rc 1
+--- control --own_ratio_out=1e-9:1e-6
+FAIL own_ratio_out: predicted [1e-09, 1e-06], found 0.0003664
+pivot_predict: FAIL
+rc 1
+--- control: the D 3.2 predictions on the D 3.1 json
+FAIL P: predicted 2112, found 2496
+ok   pmin: predicted shared; D_out k 0, D_m k 0, P 2496
+FAIL pmax_out: predicted own; D_out largest at k 2112, P 2496
+pivot_predict: FAIL
+rc 1
