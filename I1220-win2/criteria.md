@@ -137,3 +137,31 @@ Reported, not in the rule: each Delta minus the #1206 formula where t5 has poste
 ## 15. Prediction (written before the runs)
 
 The h13 states agreed to 1.9e-32 at D 206 and the tail is the same system from there, so |Delta_chain - Delta_walk| is expected far below the bar (the bar is about 8e-20 to 1e-19): predicted under 1e-21. If it is not, the ranking of what differs is: the held values past h13 at the resample, the ks gate (same ks 810 to 830 expected), the discretization (plans differ: the chain start plans from its own state).
+
+# Fifth test (t5's order after the D 180 pair): D 100.0 from the chain start to a full solve (written before the run)
+
+Question: does the chain-started pipeline release h5 to h13 and finish a full solve at D 100, where the held mismatch is the largest? It runs after the D 180 pair is reported; if rule A of section 14 fails there, I stop and ask.
+
+## 16. The run
+
+Folder `D100.0_chain`: `jump/` is X_D100.0/jump of the first test (the jump from T138-win2/chain/anm_pin3_D100.0000.npz, 3 iterations, start max abs F 1.7e-14, start distance 6.7e-12, kept by ladder_new.sh), `guess/guess_D100.0000.npz` the chain state as placeholder (not read), then `start_1220_full.ps1 -Name D100.0_chain -Dval 100.0 -Threads 6` (KMAX 25, TRIES 10): the ks gate (KS0 120; X_D100.0 found 820), h5 to h11, h13, the M 48 tail and k*.
+KMAX 25: the c23 model gives 1.7e-24 at D 100, the h23 step is taken, and the kmax rule decides after h25; if it asks for h27 the run is extended and reported.
+The grader: grade_below216.py with `--dir=D100.0_chain` for B2 and B3; grade_1220b.py `--d150 --slack=2` for S2 and S3.
+
+## 17. Pass rule (each part can fail)
+
+* **S2** outer steps per harmonic <= D 150's chain-started run's + 2: h5 5, h7 5, h9 4, h11 4, h13 6 (D 150: 3, 3, 2, 2, 4).
+* **S3** both M 32 stages rc 0 and the run ends "end".
+* **B2a** final od max abs F <= 1e-48; **B2b** k* rc 0; **B2c** the gate's last change <= 1e-64; **B2d** err_xcheck_M / err_sum >= 0.5.
+* **B3** err_sum <= 1e-19.
+B1 is not in the rule: grid146.csv has no row at D 100 and the ladder fit extrapolated from D >= 250 to D 100 is not a method. G is by construction (the first test's start distance), not an independent check.
+PASS when S2, S3, B2 and B3 hold. Controls: outer steps + 3 fails S2; F x 1e20 fails B2a; err_sum x 1e3 fails B3 and B2d. No threshold moves after the run.
+Reported (t5 scores them against the #1206 formula's posted interval): direct - K 48 and direct - K 56 in err_sum units, with the formula values K 48 1.745026484432823203364144698 and K 56 1.745026484432823154431375981 (K 56 - K 48 = -4.9e-17);
+the first outer step's first-order dDelta per stage; the chain-started h13 state's Delta and the tail's shift; wall times against the prediction.
+
+## 18. Prediction (written before the run)
+
+Held jump Delta 1.745026484425920484315; the formula's 1.7450264844328232 is 6.9e-12 above it, and the h5 to h13 stages moved Delta by +4.7e-12 at D 150 and -2.1e-12 at D 206: a shift of the order +6.9e-12 is needed and expected.
+Final Delta 1.7450264844328232 +- 5e-17 (the formula; at D 150 the solve was 1.25e-18 from K 48, at D 179.5 it was 1.0e-20 from K 56).
+err_sum: the M 32 to 48 shift at h13 (err_xcheck_M, the whole of err_sum) was +6.44e-20, +5.31e-20, +4.66e-20, -1.20e-20 and -3.35e-20 at D 206, 196, 187.5, 179.5 and 150: it crosses zero near D 183 and grows in magnitude below. A linear extrapolation of the last three points gives about -4e-19 at D 100; I predict |shift| between 1e-19 and 5e-19, so **B3 (err_sum <= 1e-19) is more likely to fail than to pass**, and S2 and S3 to pass.
+Cost at 6 threads: gate + h5-h13 20 min (D 150's 22.4 min at 4 threads x 0.67 = 15, +30% for the larger mismatch), tail 35 min (D 150's 30.9), k* 1 to 6 min: 58 min (45 to 85), alone beside D 100000 (about 7 processors).
