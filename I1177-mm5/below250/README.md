@@ -1,4 +1,4 @@
-# I1177-mm5/below250: #1177 step 2, direct solves below D 250 (desk, pilots 1 and 2 at D 245.6366 and 228.13125, desk for pilot 3)
+# I1177-mm5/below250: #1177 step 2, direct solves below D 250 (desk, pilots 1, 2 and 3 at D 245.6366, 228.13125 and 216.13125)
 
 Machine: mm5 (Mac mini, M5 Pro, 18 cores, 48 GB). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1177
 
@@ -9,7 +9,7 @@ the first D only, a report before the next. The folder did not exist on origin w
 ## Files
 
 - `desk_below250.py`: the desk. `python3 -I desk_below250.py RAW delta_all_a6c12a59.csv desk_below250` from this folder
-  (RAW: a raw-data checkout holding the stored solves; needs mpmath). Writes `desk_below250.{txt,json}`, exits 1 if a
+  (RAW: a raw-data checkout holding the stored solves; needs mpmath, which mm5's system python3 lacks: use `~/venv-314/bin/python`). Writes `desk_below250.{txt,json}`, exits 1 if a
   check fails. Controls: `--mutate=var` (x = 1/D for 1/(D-2): check A fails, rc 1, `desk_below250_mutate_var.*`) and
   `--mutate=seed` (1e-12 added to the D 259.0 seed: B and C fail, rc 1, `desk_below250_mutate_seed.*`). B and C do not
   fail under `var`: at degree 4 to 5 the series does not depend on the variable, so they do not test it.
@@ -23,7 +23,10 @@ the first D only, a report before the next. The folder did not exist on origin w
 - `run_below250.sh D THREADS S1,S2,S3`: `tools/run_point.sh` with the sources given and the output in `D<D>/`; same blob checks.
 - `stage_watch.py`: sentinel beside the run (stage ends, each tail harmonic's state, 2x-predicted-time lateness, the guess-distance
   rule); `--selftest` (12 of 12), `--times JOBDIR` prints a finished job's events.
-- `timing_below250.py RAW timing_below250.txt`: stage times of the reference job and the finished pilots, and the power-law prediction.
+- `timing_below250.py RAW timing_below250.txt [--selftest]`: stage times of the reference job and the finished pilots, the power-law prediction,
+  and each tail harmonic's time with the share of it that another pilot's job was running.
+- `stopper_trend.py RAW [--selftest]`: r and c23 of the pilots from their `kmax_rule.txt`, c23's margin to its cap and the line to the cap (`stopper_trend.txt`).
+- `desk_below250_p3.{json,txt}` and its `_mutate_*` files: the desk for pilot 3 with P1 and P2 solved (last section).
 - `errsum_trend.py RAW`: err_sum from D 267 down, the stored M 48 solves (the Delta table's rows) and the pilots' records, as a table and as
   ratios to the largest above D 250 (`errsum_trend.txt`; `--mutate=drop267` leaves out D 267 and D 265.08 and changes the largest).
 - `rss_sample.sh OUT PID`: the process tree's resident memory and the machine's headroom every 30 s into `OUT/rss.log`.
@@ -75,26 +78,30 @@ share bar above. A share under 0.5 means another term of err_sum (err_tail, err_
 Predicted: the series is 2.36e-11 above the row, so B1 passes at 0.59 of its bar if the series is right, and the direct
 value sits near the top of the row's band. A B1 miss by more than that means the row, not the solve, is off.
 
-## Stoppers as D falls (measured at D 250 to 263 and in pilots 1 and 2; below D 228 is a straight-line reading)
+## Stoppers as D falls (measured at D 250 to 263 and in the three pilots; below D 216 is a straight-line reading)
 
-| item | D 263 | D 259.9 | D 255.055 | D 253.068 | D 245.64 (P1) | D 228.13 (P2) | reading below 250 |
-|---|---|---|---|---|---|---|---|
-| r = c21/c19 (`tools/kmax_rule.py`, bar 0.05) | 0.00883 | 0.00877 | 0.00868 | 0.00864 | 0.00848 | 0.00809 | falls, about 0.008 at D 216 (P2 on that line) |
-| pending at h23, c23 (cap 1e-25 triggers h25) | -2.32e-26 | -2.45e-26 | -2.68e-26 | -2.79e-26 | -3.20e-26 | -4.49e-26 | rises, about 5.4e-26 at D 216 (a line through P1 and P2: -5.36e-26) |
+| item | D 263 | D 259.9 | D 255.055 | D 253.068 | D 245.64 (P1) | D 228.13 (P2) | D 216.13 (P3) | reading below 216 |
+|---|---|---|---|---|---|---|---|---|
+| r = c21/c19 (`tools/kmax_rule.py`, bar 0.05) | 0.00883 | 0.00877 | 0.00868 | 0.00864 | 0.00848 | 0.00809 | 0.00779 | falls, 0.0078 at D 216 (the earlier reading was about 0.008) |
+| pending at h23, c23 (cap 1e-25 triggers h25) | -2.32e-26 | -2.45e-26 | -2.68e-26 | -2.79e-26 | -3.20e-26 | -4.49e-26 | -5.70e-26 | rises, and faster (see below) |
 
-c23 rises as D falls but stays under the 1e-25 cap on a straight line (1.9x margin at D 216). Other items, from the records and kstar.json files:
+c23 rises as D falls and is the stopper that approaches (`stopper_trend.txt`). The line through P1 and P2 read -5.36e-26 at D 216;
+P3 measured -5.70e-26, 1.06 x that. Its margin to the 1e-25 cap shrinks 3.12 x (P1), 2.23 x (P2), 1.75 x (P3). The slope of c23
+steepened 1.38 x between the last two steps (7.3e-28 and 1.01e-27 per unit D), and the line through P2 and P3 reaches the cap at about D 174 (a
+reading of two points, not a fit or a bound; sooner if the slope keeps steepening). Other items, from the records and kstar.json files:
 
-| item | D 263 | D 259.9 | D 258.07 | D 255.055 | D 253.068 | D 245.64 (P1) | D 228.13 (P2) |
-|---|---|---|---|---|---|---|---|
-| k* gain (qd) | 3.39e27 | 3.11e27 | 2.95e27 | 2.70e27 | 2.55e27 | 2.01e27 | 1.06e27 |
-| err_xcheck_M | 1.1e-20 | 6.0e-21 | 8.6e-21 | 1.3e-20 | 1.4e-21 | 2.5e-20 | 5.6e-20 |
+| item | D 263 | D 259.9 | D 258.07 | D 255.055 | D 253.068 | D 245.64 (P1) | D 228.13 (P2) | D 216.13 (P3) |
+|---|---|---|---|---|---|---|---|---|
+| k* gain (qd) | 3.39e27 | 3.11e27 | 2.95e27 | 2.70e27 | 2.55e27 | 2.01e27 | 1.06e27 | 6.4e26 |
+| err_xcheck_M | 1.1e-20 | 6.0e-21 | 8.6e-21 | 1.3e-20 | 1.4e-21 | 2.5e-20 | 5.6e-20 | 5.3e-20 |
 
 The gain falls with D, so the bound shrinks below 250 and the re-converge rule (gain x F > 1e-27, F about 1e-49) fires with
-4 or more orders to spare (gain x F: P1 3.0e-22, P2 1.8e-22). err_xcheck_M, which sets err_sum, is the item that moves. Over the
+4 or more orders to spare (gain x F: P1 3.0e-22, P2 1.8e-22, P3 9.2e-23). err_xcheck_M, which sets err_sum, is the item that moves. Over the
 stored solves from D 267 down to 253 it scatters 1.4e-21 to 2.4e-20 with no trend; P1 (2.5e-20) is at the top of that scatter,
-and P2 (5.6e-20) is 2.2 x P1 and 2.3 x the largest stored value, a rise at the low-D end (`errsum_trend.txt`, below). The ks gate
-lands at about 3.2 n (760 to 810), in steps of 100 from 1.2 n, and the horizon a = max(8, n/400) is 8 for every n below 3200.
-No item stops form S above D 216 on these readings; err_sum is the one to watch.
+P2 (5.6e-20) is 2.2 x P1 and 2.3 x the largest stored value, and P3 (5.3e-20) is 0.96 x P2: a step up between D 245.6 and 228.1
+that did not continue to D 216.1 (`errsum_trend.txt`, below; three pilots cannot say whether it is a plateau). The ks gate
+lands at about 3.2 n (760 to 810, 760 at P3), in steps of 100 from 1.2 n, and the horizon a = max(8, n/400) is 8 for every n below 3200.
+No item stopped form S down to D 216. The two to watch below it are c23 (margin 1.75 x and shrinking) and err_sum (above the stored scatter).
 
 err_sum from D 267 down (`errsum_trend.py`; the stored rows are the Delta table's, at the two digits stored there; the pilots'
 are from their records):
@@ -111,12 +118,13 @@ are from their records):
 | 253.068 | 1.5e-21 | table |
 | 245.64 (P1) | 2.56e-20 | record, 1.07 x the largest above D 250 |
 | 228.13 (P2) | 5.58e-20 | record, 2.32 x the largest above D 250, 2.18 x P1 |
+| 216.13 (P3) | 5.34e-20 | record, 2.23 x the largest above D 250, 0.96 x P2 |
 
-The rise is real: err_sum was at most 2.4e-20 at every solve above D 250 and went to 2.6e-20 and 5.6e-20 in the two pilots. The
+The rise is real: err_sum was at most 2.4e-20 at every solve above D 250 and went to 2.6e-20, 5.6e-20 and 5.3e-20 in the three pilots. The
 first desk and the P1 result quoted "the stored solves' largest is 1.4e-20". That used the six solves of `--stored`, and left out D 267
 (2.4e-20) and D 265.08 (9.2e-21), whose M 48 solves are in the Delta table and on raw main. The correct largest is 2.4e-20, so P1
 was 1.07 x it, not 1.8 x. The B3 bar of 3e-20, set from 1.4e-20, was then too close to the scatter; B3 at 1e-19 for pilots 2 and 3
-(t5 accepted it, set before their runs) is 1.8 x P2's err_sum. `errsum_trend.py --mutate=drop267` reproduces the 1.4e-20 reading
+(t5 accepted it, set before their runs) was 1.8 x P2's err_sum and is 1.9 x P3's. `errsum_trend.py --mutate=drop267` reproduces the 1.4e-20 reading
 and shows the maximum depends on those two rows.
 
 ## Time per point (mm5)
@@ -128,6 +136,7 @@ and shows the maximum depends on those two rows.
 | 3 | win2, D 253.068 | 99 min | 67 min | 10.5 min |
 | 4 | mm5, D 245.6366 (P1), alone on the machine | 72.3 min | 49.4 min | 7.7 min |
 | 4 | mm5, D 228.13125 (P2), tail and k* beside P3 | 86.8 min | 57.7 min | 10.5 min |
+| 4 | mm5, D 216.13125 (P3), tail h13 to h19 beside P2, h21, h23 and k* alone | 89.0 min | 59.9 min | 9.2 min |
 
 Pilot 1 runs at 4 threads, as D 259.8994 did, with the other cores idle (nothing else runs on mm5). Predicted stage times
 (from D 259.8994, except the jump: the 3-source runs' 14 to 21 s) and the 2x limits at which the sentinel wakes me:
@@ -146,24 +155,38 @@ two totals, which predicts 53 min at D 228.13 and 42 min at D 216.13, alone on t
 of two points, and the stage ratios spread 0.75 to 0.84). Thread scaling beyond 4 threads is unmeasured.
 
 Pilot 2 (D 228.13125, 13:37:37 to 15:04:22 UTC) took 5205 s (86.8 min), 1.20 x P1 and 1.64 x the 53 min the power law
-predicted. Cost per point does not fall monotonically with D:
+predicted. Pilot 3 (D 216.13125, 13:56:54 to 15:25:44 UTC) took 5343 s (89.0 min), 1.03 x P2, 1.23 x P1 and 2.11 x the 42 min
+predicted. Cost per point does not fall with D; it rises (`timing_below250.txt`, `timing_below250.py`):
 
-| stage | P1 (s) | P2 (s) | P2 / P1 |
+| stage | P1 (s) | P2 (s) | P3 (s) | P2 / P1 | P3 / P1 |
+|---|---|---|---|---|---|
+| guess + jump | 10 | 11 | 13 | 1.10 | 1.30 |
+| ks gate + h5-h11 | 515 | 713 | 759 | 1.38 | 1.47 |
+| h13 | 387 | 390 | 428 | 1.01 | 1.11 |
+| tail h13 to h23 at M 48 | 2962 | 3462 | 3594 | 1.17 | 1.21 |
+| k* | 464 | 629 | 549 | 1.36 | 1.18 |
+| total | 4338 | 5205 | 5343 | 1.20 | 1.23 |
+
+Per-harmonic time of the tail (s; in brackets the share of that interval in which another pilot's job was running):
+
+| harmonic | P1 (D 245.64) | P2 (D 228.13) | P3 (D 216.13) |
 |---|---|---|---|
-| guess + jump | 10 | 11 | 1.10 |
-| ks gate + h5-h11 | 515 | 713 | 1.38 |
-| h13 | 387 | 390 | 1.01 |
-| tail h13 to h23 at M 48 | 2962 | 3462 | 1.17 |
-| k* | 464 | 629 | 1.36 |
-| total | 4338 | 5205 | 1.20 |
+| h15 | 459 (0%) | 522 (100%) | 557 (100%) |
+| h17 | 458 (0%) | 522 (100%) | 593 (100%) |
+| h19 | 462 (0%) | 557 (100%) | 616 (89%) |
+| h21 | 462 (0%) | 594 (100%) | 552 (0%) |
 
-- The gate stage cost more because P2's guess is 40 x farther from its jump Delta (1.825e-8 against 4.5e-10): h11 needed one full
-  outer step and h5 a second qd trial. Each outer step took the same 116 to 118 s as in P1. P2 ran alone through the jump,
-  gate and h13 stages (until 13:56:11), so this is not contention.
-- The tail and the k* stage ran beside P3 (4 threads each, 8 of 18 cores, 1.2 GB), and are 1.17 x and 1.36 x P1's. P1's tail
-  harmonics took about 460 s each (h15 to h21); P2's took 522, 522, 557 and 594 s. Contention is confounded with the D
-  dependence here and one pair of runs cannot separate them. The per-point cost to quote is P1's alone-on-the-machine 72 min,
-  and P2's 87 min as the cost with a second job beside it.
+- The gate stage was longer where the guess was farther (4.5e-10 at P1, 1.8e-8 at P2, 3.0e-8 at P3). In P2's log the 40 x farther
+  guess needed one full outer step in h11 and a second qd trial in h5, 116 to 118 s each as in P1. P2's gate stage and h13 ran alone
+  (until 13:56:11); P3's ran beside P2's tail, so for P3 the guess distance and the second job are confounded.
+- Alone-versus-alone, as the D falls from 245.64 to 216.13, P3's h21 (552 s, no other job) is 1.19 x P1's (462 s) and P3's k* (549 s,
+  no other job) is 1.18 x P1's (464 s). So the clean cost per point rises about 18 to 19 % over that step, where the power law
+  (from the reference and P1) predicted a fall of 42 % (2527 s against 4338 s); the two-point extrapolation was wrong in sign.
+- A second 4-thread job beside it adds less than that: P3's h15 to h19 beside P2 took 557, 593 and 616 s against its own h21 alone
+  at 552 s, up to 12 % over it (one alone point, so an upper reading that is confounded with the harmonic).
+- The per-point cost to quote is therefore P1's 72 min alone at D 245.6, and about 1.2 x that, 86 min, alone at D 216 (an estimate
+  from two alone stages, not a measured alone run); P3's measured 89 min has 67 of its minutes beside P2. Thread scaling beyond 4
+  threads is unmeasured.
 
 ## Stop rules (step3_plan.md 4, as adapted)
 
@@ -264,6 +287,48 @@ The record's Delta is the k* stage's Delta (1.6888468398378737790955134400049176
 - Memory: peak 0.82 GB resident for the whole process tree (`rss.log`, 173 samples, sampled every 30 s) and 31.7 GB headroom at the
   least, with P3 running beside it.
 
+## Pilot 3 (D 216.13125), log
+
+- 13:56:54 UTC launch (`run_below250.sh`, 4 threads), from P2's h13 state (written 13:56:11), P1's h13 state and `inputs/D250_h31.npz`;
+  kernel d40a9c62. P2 was still running (its tail, then k*, until 15:04:22).
+- 13:57: guess and jump done in 13 s. The jump converged in 3 iterations from start |F| 2.470e-8 (to 1.1e-28). The recorded guess is
+  2.9768e-8 from the converged jump Delta, 1.00 x the predicted 2.976e-8 (2.977e-8 with P2 solved), under the 2.98e-7 limit. Rule G
+  holds. The jump needed no more than the 3 iterations of the earlier pilots, though its guess is the farthest the recipe has converged
+  from (0.99 of the 3.0e-8 at D 259.8994). ks gate landed at 760 (octo-double change 7.98e-67, bar 1e-64).
+- 14:09:33 ks gate + h5-h11 (759 s), 14:16:41 h13 at M 32 (428 s). Tail at M 48 from the resampled h13 state: h13 14:36:03, h15 14:45:20,
+  h17 14:55:13, h19 15:05:29, h21 15:14:41, h23 15:16:34 (0 steps taken), end of tail 15:16:35. k* stage 15:16:35 to 15:25:44 (549 s).
+- `stage_watch.py` raised LATE for the gate stage (640 s against 315 s predicted), h13 (423 s against 210 s) and the tail (3430 s against
+  1709 s). Its prediction is P1's scaled (`--scale=0.457`), and none of the flags is a stop rule. I read the logs at each: outer steps
+  each cutting |F| by far more than 10 x (the tail's h21 outer 0: 1.46e-56 to 7.79e-60, 440 s, then outer 1 released at dDelta -2.2e-36),
+  nothing stalled. No stop rule fired, and none was changed.
+
+## Pilot 3 result (graded by `grade_below250.py 3 D216.13125 D216.13125/record.jsonl --desk=desk_below250_p3.json`, `grade.txt`)
+
+Delta 1.691313033268326427860391403972281625552; err_sum 5.34e-20 = err_xcheck_M 5.34e-20 + err_resid 9.2e-23 + err_tail 2.7e-25.
+Kernel d40a9c62; the pinned-blob checks passed (`make_records.sh` blob 7362047d verified before the record was made).
+
+| bar | measured | verdict |
+|---|---|---|
+| B1 \|direct - row\| <= 3.4e-11 | 3.063e-12 (0.09 of err; the desk's series - row was -3.04e-12) | HIT |
+| B1s \|direct - series\| <= 5.29e-12 | 2.303e-14 | HIT |
+| B2a final od \|F\| <= 1e-48 | 7.793e-60 | HIT |
+| B2b k* rc 0 | rc 0 15:25:44 | HIT |
+| B2c gate's last change <= 1e-64 | 7.98e-67, gate ks 760 | HIT |
+| B2d err_xcheck_M / err_sum >= 0.5 | 0.998 | HIT |
+| B3 err_sum <= 1e-19 | 5.34e-20 (0.53 of the bar; 0.96 x P2, 2.2 x the largest above D 250) | HIT |
+| G guess distance <= 2.977e-7 | 2.9768e-8 = 1.00 x predicted 2.977e-8 | HIT |
+
+`--mutate=delta` fails B1 and B1s, `--mutate=F` fails B2a (rc 1). The desk's B1s bar was set at 15:11 UTC, before any P3 Delta was read.
+
+- `tools/kmax_rule.py` (`kmax_rule.txt`): c19 +3.449e-21, c21 +2.688e-23, c23 -5.699e-26, r = 0.00779 (bar 0.05), h23 took 0 steps with
+  pending -5.70e-26 (cap 1e-25): kmax 23 suffices, no h25. The margin to the cap is 1.75 x (see the stoppers section).
+- k* stage (`kstar/kstar.json`): k* 15, gain 6.369e26, F before 1.44e-49, bound before 9.17e-23; gain x F exceeds the 1e-27 rule by 5
+  orders, so it re-converged: F after 1.64e-75, Delta moved by 4.45e-32.
+- err_sum is 0.96 x P2's: the step from 2.6e-20 (P1) to 5.6e-20 (P2) did not repeat. It is again err_xcheck_M (5.34e-20), not the tail.
+- Memory: peak 0.81 GB resident for the whole process tree (`rss.log`, 178 samples, 30 s apart) and 31.6 GB headroom at the least, with P2
+  beside it until 15:04.
+- The direct solve sits 3.06e-12 below the table's chain_fit row and 2.3e-14 below the series, which does not enter the recipe. The series (degree 5 of the nearest six, from P2's and P1's solves and the stored ones) predicted P3 from a step of 12.0 below P2.
+
 ## Pilots 2 and 3 with pilot 1's real Delta (`desk_below250_p2.txt`; written before their runs)
 
 The first desk's rows for pilots 2 and 3 used the row's Delta for pilot 1. Redone with pilot 1's solve in the pool:
@@ -284,3 +349,23 @@ The first desk's rows for pilots 2 and 3 used the row's Delta for pilot 1. Redon
   after pilot 2's start (pilot 1's h13 state took 15.2 min). Pilot 2 needs only pilot 1's h13 state, which exists.
 - The two together use 8 of the 18 cores and about 1.2 GB. Their times are confounded by running together (shared memory
   bandwidth); the per-point cost to quote is pilot 1's, which ran alone.
+
+## Pilot 3 bars with both solves (`desk_below250_p3.txt`, run 15:11 UTC with P3 in its tail at h21 and P1 and P2 solved)
+
+`desk_below250.py RAW delta_all_a6c12a59.csv desk_below250_p3 --solved=245.6366177558899:... --solved=228.13125:...` (needs
+`~/venv-314/bin/python`, which has mpmath). Checks A, B, C and P (each solved pilot against the series from the stored solves) pass.
+P2's solve is 3.24e-14 from that series, inside its bar 2.74e-12.
+
+| item | before (P2 at its row's Delta) | now (P2 solved) |
+|---|---|---|
+| guess sources | P2 h13 state, P1 h13 state, D 250 h31 | the same |
+| guess - row | -2.976e-8 | -2.977e-8 |
+| G limit (10 x) | 2.976e-7 | 2.98e-7 |
+| B1 \|direct - row\| | 3.4e-11 | 3.4e-11 |
+| B1s \|direct - series\| (series - row -3.04e-12, 0.09 of err) | 1.61e-11 (provisional) | 5.29e-12 |
+| B3 err_sum | 1e-19 | 1e-19 |
+
+The new B1s bar is tighter and was set before P3's Delta exists (P3 had written its h19 state; I had not looked at any Delta from it).
+Mutations: `--mutate=solved` (1e-13 added to P1's Delta in the pool) fails P245.637; `--mutate=seed` fails B and C
+(`desk_below250_p3_mutate_*.txt`). P3's jump had already converged at 2.9768e-8, 1.0003 x the earlier prediction and 1.0000 x the new one.
+

@@ -51,5 +51,51 @@ for D, tag in done[2:]:
 for D, tag in [(d, t) for d, _, t in JOBS if d not in tot and d < D1]:
     t = tot[D1] * (D / D1) ** p
     lines.append(f"{tag} D {D}: predicted total {t:.0f} s = {t / 60:.0f} min (4 threads, alone); not finished")
+
+
+def secs(t):
+    h, m, x = (int(v) for v in t.split(":"))
+    return 3600 * h + 60 * m + x
+
+
+def overlap(a0, a1, b0, b1):
+    return max(0, min(a1, b1) - max(a0, b0))
+
+
+# per-harmonic time of the tail (h15 to h21: the difference of consecutive state-written times) and the share of it that another
+# pilot's job was running. The reference job's states were copied, so they carry no usable times.
+win, hs = {}, {}
+for D, j, tag in JOBS[1:]:
+    log = f"{RAW}/{j}/run.log"
+    if not os.path.exists(log):
+        continue
+    txt = open(log).read()
+    a, b = re.search(r"^start \S+ (\S+) UTC", txt, re.M), re.search(r"^end \S+ (\S+) UTC", txt, re.M)
+    if not (a and b):
+        continue
+    win[tag] = (secs(a.group(1)), secs(b.group(1)))
+    t = {}
+    for key, text, _ in sw.scan(f"{RAW}/{j}", dt.datetime.now(dt.timezone.utc), 1e9, False):
+        m = re.match(r"(h\d+) state written (\S+) UTC", text)
+        if key.startswith("TAIL ") and m:
+            t[m.group(1)] = secs(m.group(2))
+    hs[tag] = t
+if len(hs) >= 2:
+    lines.append("\nper-harmonic time of the tail at M 48 (s; in brackets the share of it that another pilot's job was running)")
+    lines.append("| harmonic | " + " | ".join(hs) + " |")
+    lines.append("|---|" + "---|" * len(hs))
+    for h0, h1 in (("h13", "h15"), ("h15", "h17"), ("h17", "h19"), ("h19", "h21")):
+        cells = []
+        for tag, t in hs.items():
+            if h0 in t and h1 in t:
+                busy = sum(overlap(t[h0], t[h1], *win[o]) for o in win if o != tag)
+                cells.append(f"{t[h1] - t[h0]} ({100 * busy / (t[h1] - t[h0]):.0f}%)")
+            else:
+                cells.append("")
+        lines.append(f"| {h1} | " + " | ".join(cells) + " |")
+    lines.append("(h15 is the time from h13's state to h15's, and so on; each state-written time is the file's, to the second.)")
+if "--selftest" in sys.argv:
+    assert overlap(0, 10, 5, 20) == 5 and overlap(0, 10, 10, 20) == 0 and overlap(5, 8, 0, 20) == 3 and secs("01:02:03") == 3723
+    print("selftest ok")
 open(OUT, "w").write("\n".join(lines) + "\n")
 print("\n".join(lines))

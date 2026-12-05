@@ -1,13 +1,22 @@
-| stage | ref D 259.8994 (s) | P1 D 245.6366 (s) | P2 D 228.1312 (s) |
-|---|---|---|---|
-| jump | 16 | 10 | 11 |
-| gate_rls | 687 | 515 | 713 |
-| rls13 | 459 | 387 | 390 |
-| tail | 3741 | 2962 | 3462 |
-| kstar | 603 | 464 | 629 |
-| total | 5506 (91.8 min) | 4338 (72.3 min) | 5205 (86.8 min) |
-| total / previous column | | 0.79 | 1.20 |
+| stage | ref D 259.8994 (s) | P1 D 245.6366 (s) | P2 D 228.1312 (s) | P3 D 216.1312 (s) |
+|---|---|---|---|---|
+| jump | 16 | 10 | 11 | 13 |
+| gate_rls | 687 | 515 | 713 | 759 |
+| rls13 | 459 | 387 | 390 | 428 |
+| tail | 3741 | 2962 | 3462 | 3594 |
+| kstar | 603 | 464 | 629 | 549 |
+| total | 5506 (91.8 min) | 4338 (72.3 min) | 5205 (86.8 min) | 5343 (89.0 min) |
+| total / previous column | | 0.79 | 1.20 | 1.03 |
 
 total ~ D^p, p = 4.22 from the reference and P1 totals
 P2 D 228.13125: predicted total 3174 s = 53 min (4 threads, alone); measured 5205 s = 87 min, 1.64 x the prediction
-P3 D 216.13125: predicted total 2527 s = 42 min (4 threads, alone); not finished
+P3 D 216.13125: predicted total 2527 s = 42 min (4 threads, alone); measured 5343 s = 89 min, 2.11 x the prediction
+
+per-harmonic time of the tail at M 48 (s; in brackets the share of it that another pilot's job was running)
+| harmonic | P1 | P2 | P3 |
+|---|---|---|---|
+| h15 | 459 (0%) | 522 (100%) | 557 (100%) |
+| h17 | 458 (0%) | 522 (100%) | 593 (100%) |
+| h19 | 462 (0%) | 557 (100%) | 616 (89%) |
+| h21 | 462 (0%) | 594 (100%) | 552 (0%) |
+(h15 is the time from h13's state to h15's, and so on; each state-written time is the file's, to the second.)
