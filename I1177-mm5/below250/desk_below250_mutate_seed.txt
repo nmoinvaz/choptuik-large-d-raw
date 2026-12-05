@@ -1,0 +1,61 @@
+# #1177 step 2 desk, below D 250 (desk_below250.py; mutate=seed)
+table delta_all_a6c12a59.csv: 2541 rows
+
+## A. the guess's distance, predicted from the sources' final Delta, against the one the jump.log recorded
+| D | sources | predicted guess - final | recorded start - final | ratio |
+|---|---|---|---|---|
+| 253.0682 | 250, 255.055, 258.068 | +4.0460e-11 | +4.0459e-11 | 1.00002 |
+| 255.0550 | 250, 300, 360 | +1.9114e-08 | +1.9114e-08 | 1.00000 |
+| 258.0680 | 250, 300, 360 | +2.6692e-08 | +2.6692e-08 | 1.00000 |
+| 259.8994 | 250, 300, 360 | +3.0116e-08 | +3.0116e-08 | 1.00000 |
+check A: ok (ratio within 1e-3 of 1 at all four stored pilots)
+
+## B. the series, planted: a stored solve predicted from the solves above it (nearest k points, degree k-1)
+| target D | pool above | step | degree 2 | degree 3 | degree 4 | degree 5 |
+|---|---|---|---|---|---|---|
+| 250.000 | 6 | 3.07 | -1.70e-10 | -6.14e-12 | -7.28e-11 | -2.45e-10 |
+| 250.000 | 5 | 5.06 | -4.76e-10 | +1.37e-10 | +4.58e-10 | - |
+| 250.000 | 4 | 8.07 | -1.04e-09 | -3.43e-10 | - | - |
+| 253.068 | 5 | 1.99 | -7.28e-11 | +2.21e-11 | +5.59e-11 | - |
+| 253.068 | 4 | 5.00 | -2.98e-10 | -1.08e-10 | - | - |
+check B: FAIL (D 250 degree 5: 2.5e-10, D 253.068 degree 4: 5.6e-11, bars 1e-15)
+
+## C. the series (degree 5, six nearest stored solves) against the table's fit-spread rows
+| D | row err | row kind | series - row | / err |
+|---|---|---|---|---|
+| 214.50000 | 3.3e-11 | fits d6 | +1.610e-06 | 48775.92 |
+| 215.13125 | 3.4e-11 | fits d6 | +1.466e-06 | 43112.98 |
+| 216.13125 | 3.4e-11 | fits d6 | +1.261e-06 | 37080.25 |
+| 220.13125 | 3.6e-11 | fits d6 | +6.665e-07 | 18514.74 |
+| 225.13125 | 3.8e-11 | fits d6 | +2.733e-07 | 7193.07 |
+| 228.13125 | 3.9e-11 | fits d6 | +1.500e-07 | 3845.17 |
+| 230.13125 | 3.9e-11 | fits d6 | +9.707e-08 | 2489.07 |
+| 236.13125 | 3.9e-11 | fits d6 | +2.092e-08 | 536.35 |
+| 240.50588 | 3.5e-11 | fits d10 interp | +4.864e-09 | 138.98 |
+| 243.63662 | 2.9e-11 | fits d10 interp | +1.238e-09 | 42.70 |
+| 244.63662 | 3.8e-11 | fits d10 interp | +7.249e-10 | 19.08 |
+| 245.13662 | 3.7e-11 | fits d10 interp | +5.478e-10 | 14.81 |
+| 245.63662 | 4.0e-11 | fits d10 interp | +4.242e-10 | 10.61 |
+check C: FAIL (worst |series - row| / err 48775.92 over the rows between D 214.5 and 245.64)
+
+## D. the pilots: seeds, the guess's predicted distance, the series, the bars
+
+pilot 1: D 245.6366177558899, row fits d10 interp, Delta 1.6856769201123420724756188033, err 4.0e-11
+  guess sources (M 32 states): 250, 253.068, 255.055
+  guess Delta 1.685676919684390770879951; predicted distance: guess - row -4.280e-10, guess - series -8.522e-10; stop if the recorded guess is off the jump's Delta by more than 4.28e-09 (10 x)
+  series (degree 5 of the nearest six): 1.685676920536562584255014; degree 5 - 4 +3.77e-10, degree 6 - 5 +1.43e-09; series - row +4.242e-10 = 10.61 of the row's err
+  bars: B1 |direct - row| <= 4.0e-11; B1s |direct - series| <= 3 |degree 5 - 4| + sum |w| err_seed = 1.13e-09 (seed error carried 7.4e-18)
+
+pilot 2: D 228.13125, row fits d6, Delta 1.6888468398419668163493930779, err 3.9e-11
+  guess sources (M 32 states): 245.637, 250, 253.068; earlier pilots enter at their row's Delta until solved
+  guess Delta 1.688846821127009962045753; predicted distance: guess - row -1.871e-08, guess - series -1.687e-07; stop if the recorded guess is off the jump's Delta by more than 1.87e-07 (10 x)
+  series (degree 5 of the nearest six): 1.688846989803528590395995; degree 5 - 4 +1.46e-07, degree 6 - 5 +1.34e-06; series - row +1.500e-07 = 3845.17 of the row's err
+  bars: B1 |direct - row| <= 3.9e-11; B1s |direct - series| <= 3 |degree 5 - 4| + sum |w| err_seed = 4.39e-07 (seed error carried 2.6e-15)
+
+pilot 3: D 216.13125, row fits d6, Delta 1.6913130332713897537864607710, err 3.4e-11
+  guess sources (M 32 states): 228.131, 245.637, 250; earlier pilots enter at their row's Delta until solved
+  guess Delta 1.691313003675585996339934; predicted distance: guess - row -2.960e-08, guess - series -1.290e-06; stop if the recorded guess is off the jump's Delta by more than 2.96e-07 (10 x)
+  series (degree 5 of the nearest six): 1.691314293999842472291054; degree 5 - 4 +1.24e-06, degree 6 - 5 +1.65e-05; series - row +1.261e-06 = 37080.25 of the row's err
+  bars: B1 |direct - row| <= 3.4e-11; B1s |direct - series| <= 3 |degree 5 - 4| + sum |w| err_seed = 3.72e-06 (seed error carried 2.1e-14)
+
+checks failed: B, C

@@ -10,3 +10,5 @@ Machine: mm5 (Mac mini, M5 Pro), run by t5. Issue: https://github.com/nmoinvaz/c
 
 - `D<D>/record.jsonl`: ladder_record.py records (make_records.sh, d40a9c62); `D<D>/sv/sv_kf3.{log,csv}`: sv.py c9cf9248 at kfreeze 3 (`tools/sv_all.sh`, `tools/run_sv1177.sh`), with `D250/` the ladder state D250_h31.
 - `b4/`: B4's fold fits (`b4_foldfit.py` on `rows.csv`, the five sv rows with D 263 from I1087-mm5) and the planted test at three smooth slopes (`b4_foldfit_sm.py`, logs `b4_sm*.log`; 0.05 is the posted one, the others are post hoc).
+
+- `below250/`: #1177 step 2, direct solves below D 250 (desk with its bars, then the pilots at D 245.6366, 228.13 and 216.13, one at a time). Its README has the design, the bars and the times.
