@@ -25,6 +25,10 @@ the same author, dates, message and changes, and the tree of the last commit did
 (`kind` merge or import-merge). Where a merge resolved a conflict (`INDEX.md`, four logs of T99-win2 and T100-win2),
 the resolution is part of the last commit the merge brought in.
 
+On 2026-12-05 the commits from dbd89e852 on (13 of them) were replayed without third-party papers that a
+literature task had saved in `I1215-sprite/src/`. Each commit kept its author, dates, message and its other changes,
+and the last commit's tree did not change. HASH_MAP.csv maps them too (`kind` purge).
+
 ## Adding output
 
 Clone this repository next to the code checkout, once:
