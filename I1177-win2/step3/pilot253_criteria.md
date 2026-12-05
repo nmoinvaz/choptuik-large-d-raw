@@ -25,7 +25,7 @@ Expected size from the seven checks (the direct solves at D 259.0, 259.903, 255.
 Seeds (the three nearest stored M 32 states): `D250_h31.npz` (blob 32b25094..., kfreeze 31), `release_ls_h13_D255.0550.npz` (6a144742...), `release_ls_h13_D258.0680.npz` (2dd8ec5d...), the pilot's (the guard of form_s_lastnode.py,
 main 8f52b7ec, refuses a state that is not M 32: all three are M 32). Output `I1177-win2/pilot253/D253.06821491606533`. Predicted guess distance in Delta (degree 2 in 1/n through those three, less C): **+4.046e-11**.
 
-Predicted times (win2's rerun actuals, 6.7 to 9.9 below the pilot's of mm5; read at twice): guess + jump 15 s (1 min); M 32 release h5 to h11 11 min (22); h13 at M 32 13 min (26); M 48 tail 65 min (130); k* stage 10 min (20); whole job 100 min (200).
+Predicted times (win2's rerun actuals, 0.65 to 0.75 of the pilot's on mm5; the log is read at twice the figure in brackets): guess + jump 15 s (1 min); M 32 release h5 to h11 11 min (22); h13 at M 32 13 min (26); M 48 tail 65 min (130); k* stage 10 min (20); whole job 100 min (200).
 
 ## Stop rules (step3_plan.md section 4), fixed before the run
 
