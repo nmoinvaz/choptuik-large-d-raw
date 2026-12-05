@@ -1,0 +1,219 @@
+diff --git a/solver/lowd_sonic/derive_characteristics.py b/solver/lowd_sonic/derive_characteristics.py
+new file mode 100644
+index 00000000..92dbf86f
+--- /dev/null
++++ b/solver/lowd_sonic/derive_characteristics.py
+@@ -0,0 +1,111 @@
++"""Characteristics of hp's DSS system and the slope that vanishes at x = c (#1202 step 1), checked with sympy.
++
++usage:  ~/venv/bin/python -I solver/lowd_sonic/derive_characteristics.py [--mutate=n|slope|null]    (exit 0: all checks pass; a mutation exits 1)
++
++(a) The first-order system of hp/src/model.rs (header), unknowns (p, m, a, c) of x and theta, d/dtau = omega d/dtheta:
++        x c_x = G,  2 x a_x = H,  x (x - c) p_x + omega x p_th = R_p,  x (x + c) m_x + omega x m_th = R_m.
++    Its principal symbol is diagonal. det S(k_x, k_th) = 0 gives the characteristic curves dx/dtheta = -k_th / k_x:
++        p: (x - c)/omega,   m: (x + c)/omega,   a and c: k_x = 0 (the lines theta = const; they carry no tau derivative).
++(b) The metric ds^2 = -alpha^2 dt^2 + a^2 dr^2 + r^2 dOmega_n^2 with t = -exp(-tau), r = x exp(-tau), c = alpha / a is
++    a^2 e^{-2 tau} [ -c^2 dtau^2 + (dx - x dtau)^2 ] + r^2 dOmega_n^2: its radial null directions are dx/dtau = x - c (ingoing,
++    dr/dt = -alpha/a) and x + c (outgoing). So the p family is the ingoing radial null rays, the m family the outgoing ones.
++(c) hp's p and m equations follow from the wave equation box phi = 0 in that metric (phi = F(tau, x), Phi = phi_r, Pi = (a/alpha) phi_t,
++    p = r (Phi + Pi), m = r (Phi - Pi)): with c_x kept as c_x (x c_x = G is the Einstein equation, not used), the transport equation
++        p_tau + (x - c) p_x = c_x p - c p / x + n c (p + m) / (2 x)
++    holds identically once the wave equation is imposed; likewise m. Its principal part has the null speed x - c.
++(d) In the warped chart x = xi + h(theta) beta(xi) of #1153 (x_xi = 1 + h beta', x_theta = h' beta) the same ray obeys
++        d xi / d theta = [ (x - c)/omega - x_theta ] / x_xi,
++    so xi = const is non-characteristic where c - x + omega x_theta > 0 (the tilt's margin).
++Controls: --mutate=n (n c -> (n - 1) c in the transport equation), --mutate=slope (the slope's sign flipped), --mutate=null (null
++direction x - c replaced by x + c) must each make a check fail (exit 1).
++"""
++import sys
++
++import sympy as sp
++
++mut = ""
++for a in sys.argv[1:]:
++    if a.startswith("--mutate="):
++        mut = a.split("=")[1]
++
++fails = []
++
++
++def check(name, ok):
++    print("%-72s %s" % (name, "ok" if ok else "FAIL"))
++    if not ok:
++        fails.append(name)
++
++
++x, om, n = sp.symbols("x omega n", positive=True)
++p, m, a, c = sp.symbols("p m a c")
++px, mx, ax, cx, pth, mth, ath, cth = sp.symbols("p_x m_x a_x c_x p_th m_th a_th c_th")
++G = (n - 1) * c * (a ** 2 - 1)
++H = a * (p ** 2 + m ** 2) + (n - 1) * (a - a ** 3)
++Rp = G * p - c * p + n / 2 * c * (p + m)
++Rm = -G * m + c * m - n / 2 * c * (p + m)
++# (a) principal symbol of E = (E_p, E_m, E_a, E_c) in the unknowns (p, m, a, c)
++E = [x * (x - c) * px + om * x * pth - Rp, x * (x + c) * mx + om * x * mth - Rm, 2 * x * ax - H, x * cx - G]
++ders_x = [px, mx, ax, cx]
++ders_th = [pth, mth, ath, cth]
++kx, kth = sp.symbols("k_x k_th")
++S = sp.Matrix(4, 4, lambda i, j: sp.diff(E[i], ders_x[j]) * kx + sp.diff(E[i], ders_th[j]) * kth)
++det = sp.factor(S.det())
++print("det S =", det)
++roots = sp.solve(sp.Eq(det, 0), kth)
++slopes = sorted([sp.simplify(-r / kx) for r in roots], key=str)  # dx/dtheta = -k_th/k_x
++want = [(x - c) / om, (x + c) / om]
++if mut == "slope":
++    want = [-(x - c) / om, (x + c) / om]
++check("(a) det S = 0 gives dx/dtheta = (x - c)/omega and (x + c)/omega", all(sp.simplify(w - s) == 0 for w, s in zip(sorted(want, key=str), slopes)) and len(slopes) == 2)
++check("(a) the c and a equations have no theta derivative (k_x = 0 roots: theta = const)", sp.simplify(det.subs(kx, 0)) == 0 and all(sp.diff(E[i], ders_th[j]) == 0 for i in (2, 3) for j in range(4)))
++
++# (b) null directions of the metric in (tau, x)
++alpha, aa, dtau, dx_ = sp.symbols("alpha a_m dtau dx")
++cc = sp.symbols("c_m", positive=True)
++ds2 = -(cc * aa) ** 2 * dtau ** 2 + aa ** 2 * (dx_ - x * dtau) ** 2  # times e^{-2 tau}; alpha = c a
++sol = sp.solve(sp.Eq(ds2, 0), dx_)
++nulls = sorted([sp.simplify(s / dtau) for s in sol], key=str)
++tgt = [x - cc, x + cc] if mut != "null" else [x + cc, x + cc]
++check("(b) radial null directions dx/dtau = x - c (ingoing), x + c (outgoing)", all(sp.simplify(u - v) == 0 for u, v in zip(nulls, sorted(tgt, key=str))))
++# and t, r from tau, x: dr/dt = -alpha/a for the first
++tt, rr = sp.symbols("t r")
++tau_f, x_f = -sp.log(-tt), rr / (-tt)
++dr_dt_ingoing = sp.simplify(sp.diff(rr, tt))  # placeholder 0: r is an independent coordinate here
++Xdot = sp.symbols("Xdot")  # dx/dtau along a ray; dr/dt = Xdot - x
++check("(b) dx/dtau = x + dr/dt (so dr/dt = -c is dx/dtau = x - c)", sp.simplify(sp.diff(x_f.subs(rr, sp.Function("R")(tt)), tt) * (-tt) - (sp.Function("R")(tt).diff(tt) + x_f.subs(rr, sp.Function("R")(tt)))) == 0)
++
++# (c) the transport equation from the wave equation
++tau = sp.symbols("tau")
++F = sp.Function("F")(tau, x)
++C = sp.Function("C")(tau, x)
++Ft, Fx = F.diff(tau), F.diff(x)
++Pit = (Ft + x * Fx) / C  # e^{-tau} Pi
++Phit = Fx  # e^{-tau} Phi
++P = x * (Phit + Pit)
++Mm = x * (Phit - Pit)
++nn = n if mut != "n" else n - 1
++lhs_p = P.diff(tau) + (x - C) * P.diff(x)
++rhs_p = C.diff(x) * P - C * P / x + nn * C * (P + Mm) / (2 * x)
++lhs_m = Mm.diff(tau) + (x + C) * Mm.diff(x)
++rhs_m = -C.diff(x) * Mm + C * Mm / x - nn * C * (P + Mm) / (2 * x)
++# wave equation: e^{-2tau} Pi_t = Pi~_tau + x Pi~_x + Pi~ ; = C F_xx + C_x F_x + n C F_x / x
++wave = sp.Eq(Pit.diff(tau) + x * Pit.diff(x) + Pit, C * F.diff(x, 2) + C.diff(x) * Fx + n * C * Fx / x)
++Ftt = sp.solve(wave, F.diff(tau, 2))[0]
++for nm, lhs, rhs in (("p", lhs_p, rhs_p), ("m", lhs_m, rhs_m)):
++    d = sp.simplify((lhs - rhs).subs(F.diff(tau, 2), Ftt))
++    check("(c) %s_tau + (x -+ c) %s_x - [hp's right side] = 0 modulo the wave equation" % (nm, nm), sp.simplify(d) == 0)
++
++# (d) the ray in the warped chart
++xi, h, hp_, be, dbe = sp.symbols("xi h hp beta dbeta")
++xx = xi + h * be
++x_xi = 1 + h * dbe
++x_th = hp_ * be
++dxi = sp.symbols("dxi_dth")
++eq = sp.Eq(x_xi * dxi + x_th, (xx - c) / om)  # chain rule on dx/dtheta = (x - c)/omega
++dxi_sol = sp.solve(eq, dxi)[0]
++check("(d) d xi / d theta = [(x - c)/omega - x_theta]/x_xi", sp.simplify(dxi_sol - ((xx - c) / om - x_th) / x_xi) == 0)
++check("(d) d xi / d theta = -(c - x + omega x_theta) / (omega x_xi)", sp.simplify(dxi_sol + (c - xx + om * x_th) / (om * x_xi)) == 0)
++
++print("RESULT", "all checks pass" if not fails else "FAILED: " + "; ".join(fails), "(mutate=%s)" % (mut or "none"))
++sys.exit(1 if fails else 0)
+diff --git a/notes/LOW_D_RETURN_MAP.md b/notes/LOW_D_RETURN_MAP.md
+new file mode 100644
+index 00000000..4bedd9d1
+--- /dev/null
++++ b/notes/LOW_D_RETURN_MAP.md
+@@ -0,0 +1,96 @@
++# LOW_D_RETURN_MAP: characteristics of hp's system and the return map of the ingoing null rays (#1202)
++
++Issue [#1202](https://github.com/nmoinvaz/choptuik-large-d/issues/1202). Step 1 of the issue (the derivation) is here; the
++numbers (steps 2 and 3) are in the report of the run and in raw `I1202-sprite/` once pushed. Status words as in AGENTS.md.
++
++## 1. Which rays, and the slope that vanishes at x = c
++
++Metric (`solver/dss.py`): ds² = −α² dt² + a² dr² + r² dΩₙ², n = D − 2, with τ = −ln(−t), x = r/(−t) and c = α/a. The
++critical solution has p, m odd and a, c even under τ → τ + Δ/2 (`solver/dss.py`, docstring), and hp's θ = ωτ with
++ω = 2π/Δ. So the metric's self-similarity is **θ → θ + π**; Δ is the period of the scalar field. A "period" below means π
++(the metric's), and the map over 2π is its square.
++
++**Radial null directions** (*checked symbolically*, `solver/lowd_sonic/derive_characteristics.py` (b)). With t = −e^{−τ},
++r = x e^{−τ}, the metric is a² e^{−2τ} [−c² dτ² + (dx − x dτ)²] + r² dΩₙ², so
++
++  dx/dτ = x − c  (ingoing rays, dr/dt = −α/a),   dx/dτ = x + c  (outgoing rays, dr/dt = +α/a).
++
++**Characteristics of hp's first-order system** (*checked symbolically*, (a)). The system of `hp/src/model.rs`
++
++  x c_x = G,  2x a_x = H,  x(x − c) p_x + ωx p_θ = R_p,  x(x + c) m_x + ωx m_θ = R_m
++
++has a diagonal principal symbol with det S = 2x⁴ k_x² (k_x(x − c) + ωk_θ)(k_x(x + c) + ωk_θ). The characteristic curves
++dx/dθ = −k_θ/k_x are
++
++  p:  dx/dθ = (x − c(x, θ))/ω   (the ingoing null rays),
++  m:  dx/dθ = (x + c(x, θ))/ω   (the outgoing null rays),
++  a, c:  k_x = 0, the lines θ = const (their equations have no τ derivative).
++
++So **the family whose slope vanishes at x = c is p's: the ingoing radial null rays**, and its slope in the (x, θ) plane
++is s(x, θ) = (x − c)/ω. This is also why the march in x fails at the closing: x = const is p-characteristic where c = x.
++
++**The transport equation is the wave equation** (*checked symbolically*, (c)). With φ = F(τ, x), Φ = φ_r, Π = (a/α)φ_t,
++p = r(Φ + Π), m = r(Φ − Π), the wave equation □φ = 0 gives, with c_x kept as c_x,
++p_τ + (x − c)p_x = c_x p − c p/x + n c (p + m)/(2x), and the same for m with x + c. Replacing x c_x by G gives hp's form.
++The control that drops one n (n c → (n − 1) c) fails, as do the controls that flip the slope's sign or put the null
++direction x + c in place of x − c (`--mutate=n|slope|null`, each exits 1).
++
++**In the warped chart** x = ξ + h(θ)β(ξ) of #1153 (x_ξ = 1 + hβ′, x_θ = h′β), the same ray obeys (*checked
++symbolically*, (d))
++
++  dξ/dθ = [(x − c)/ω − x_θ]/x_ξ = −(c − x + ω x_θ)/(ω x_ξ).
++
++So ξ = const is non-characteristic exactly where c − x + ω x_θ > 0: the tilt's margin of #1153 is the p characteristic's
++slowness in ξ.
++
++## 2. Closed rays, and what the equations alone say
++
++A ray closes over the metric's period when x*(θ + π) = x*(θ). Along any ray, exactly,
++
++  x(θ₀ + π) − x(θ₀) = −(1/ω) ∫ (c − x)(x(θ), θ) dθ  over [θ₀, θ₀ + π],
++
++with the integral along the ray (*proved*, from the slope above). Three consequences, all exact:
++
++1. **A closed ray satisfies ∮(c − x) dθ = 0 along itself.** So either it lies on the sonic curve c = x, or c − x takes both
++   signs on it: it must meet the set Σ = {(x, θ): c ≤ x}.
++2. **Above the sonic closing D* (3.0431) the only closed ray is x = 1**, where c = 1: on the stored states c − x is positive on
++   the whole marching grid x ≤ 0.975 (its minimum is the valley's gap, 3.8×10⁻⁴ at D 3.05, 1.06×10⁻⁴ at 3.045, 1.7×10⁻⁶
++   at 3.04315, and 1.7×10⁻² at x = 0.975), so Σ is empty there and item 1 leaves only the cone. *Numerical evidence*, from
++   the states (x between 0.975 and 1 is the horizon series, not examined); the cone itself is a closed ray by the gauge
++   c(τ, 1) = 1, and the real-data pipeline sees it (report, light-cone control).
++3. **Below D*, a closed ray with x* < 1 has to thread the oval c < x.** The oval is small (c − x ≥ −7×10⁻⁴ at D 3.031 on
++   the stored states). Elsewhere on the circle c − x is positive: at x = 0.014 it has median 0.021 and mean 0.027 over θ,
++   with c − x < 10⁻³ on 13% of the angles (D 3.0425, M 320). The ray's speed is |c − x|/ω, so a ray through the valley
++   leaves it within about one radian (the return map of the report: at least 0.145 in x per π). A closed ray would need
++   the average of c − x along itself to vanish, not just at one x.
++
++Item 3 is evidence from the states (*numerical evidence*), not a theorem; the return map of the report measures it
++directly. (a ≥ 1 holds on every stored node of the D 3.0425 state: min a 1.00009.)
++
++## 3. The causality argument (step 4): what holds, and what does not
++
++The issue's argument: a closed ray with 0 < x* < 1 would be a null curve invariant under the self-similarity and ending
++at the singular point P = (t, r) = (0, 0), "a second past light cone of P", which causality forbids.
++
++The argument as a proof needs these assumptions:
++
++| | assumption | status |
++|---|---|---|
++| A1 | the solution is regular for t < 0, with a regular centre r = 0 (a, c finite, a ≥ 1) | holds on the solved family |
++| A2 | P is the endpoint of the centre and of the cone x = 1, and x = 1 lies on the boundary of the causal past J⁻(P) | holds by the gauge c(τ, 1) = 1 |
++| A3 | every null ray that ends at P lies on ∂J⁻(P); equivalently, ∂J⁻(P) is one null cone | **not shown, and not a theorem at a singular point**: P is the singular point of the metric, so J⁻(P) and its boundary are not defined by the metric the way they are at a regular point |
++| A4 | a ray with x* < 1 would be a second generator-family, so ∂J⁻(P) would have two nested cones | follows from A3 only |
++
++Without A3 a closed ray is not a causal contradiction. A closed ray ℓ with x* < 1 divides the region x < 1: rays below it
++reach the centre before P, rays between it and the cone stay between the two. Raychaudhuri's equation along ℓ (NEC holds
++for the scalar field, R_kk = 2n (k·∂φ)² ≥ 0) makes r reach 0 at a finite affine parameter, which is consistent with ending
++at P (where r = 0 on the cone as well). So causality excludes a closed ray with x* > 1 only (no ray ends at P outside
++the cone), which is the statement that the cone is the outermost closed ray. For x* < 1 the exclusion rests on item 3 above and
++on the return map, not on causality. **Step 4 does not hold as a causality argument; it holds as stated only under A3.**
++
++## 4. The return map
++
++For a state, c(ξ, θ) on a grid from hp's equations marched from the stored nodes (the warped chart on [0.01, 0.02] when the
++state is tilted), the map x₀ ↦ x(θ₀ ± P) − x₀ along dξ/dθ above, for P = π and 2π, forward (θ increasing, the physical
++direction: rays fall to smaller x) and backward. The code, the planted closed rays and the results are in the run's report
++(`retmap.py`, `retmap_planted.py`, `retmap_plant_real.py`, `retmap_horizon.py`).

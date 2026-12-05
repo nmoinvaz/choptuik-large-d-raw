@@ -1,0 +1,50 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+Both issues are done as desk work; the report is `~/out1199/REPORT.md`. The first table in it has the verdicts, and every number has the file and command that produce it. I committed, pushed and posted nothing, and used 9 of 50 API calls.
+
+## #1199: the pair at x_a ± iR is the chart's
+The pair's distance follows the chart's slowness, not the solution. This rests on estimator radii R from Taylor-coefficient fits, not bounds.
+
+| test | result |
+|---|---|
+| Same point, two charts (D 3.045, M 384, valley) | x chart R = 4.6e-6, warped chart R = 4.7e-5 (×10). Double-double and 62-digit arithmetic give ×10.5 and ×10.3. |
+| Inside the oval (D 3.0425 and 3.04) | The x chart cannot march there. The warped chart gives R ≈ 4–5e-5. |
+| Same solution, tilt amplitude A varied | R follows the margin g_p over a factor 14; R·ω/g_p stays between 0.087 and 0.112. |
+| R·ω/g across all band points | Float64: 0.080 to 0.125 (warped), 0.093 to 0.149 (x chart). Double-double: 0.102 to 0.145 and 0.111 to 0.248. No fall toward the closing. |
+
+- **Controls:** the warped-chart Taylor steps reproduce the stored node 0.02 to 1.2e-13 in float64 and to 2.4e-30 in double-double. Five mutations fail by 4 to 9 orders over the bar, one of them with non-finite values.
+- **What it does not show:** at the same stored node, with the same data and g_p = g, the two charts' radii differ by up to 1.76×. So no radius here is a property of the solution, and none is M-converged.
+- **Hidden singularity:** a solution singularity closer than about 4e-5 to the valley would not be excluded.
+- **62-digit arithmetic:** it equals double-double to four digits at the same K. The data are double-double (residuals 1e-28), so this is not a 62-digit solution.
+
+## #1202: no periodic characteristic below D 3.0431
+This holds down to D 3.031, and the numbers are return maps of float64 integrations.
+
+- **Step 1:** the vanishing slope belongs to p, the ingoing radial null rays, dx/dθ = (x − c)/ω. The sympy checks pass and their three mutations fail.
+- **Period:** the metric's self-similarity is θ → θ+π, because p and m are odd and a and c even under τ → τ + Δ/2. I report the maps over π and over 2π.
+- **Forward map:** it is undefined for rays through the valley. They reach x = 0 after 0.45 to 2.42 rad (all 108 per state, all 15 states).
+- **Backward map:** it is one-signed. Over the valley window it is at least +0.145 over π (+0.162 at D 3.031). From the valley point it is +0.241 at D 3.05 and +0.233 at D 3.031.
+- **Controls:**
+  - A planted closed ray is found, and a ray moved off is missed.
+  - The planted ray is also found inside the real D 3.0425 field.
+  - The light cone x = 1 comes out as a closed ray.
+  - D 3.05 and 3.045 give the same maps as the states below the closing, to 1.5%.
+  - The mutations fail.
+- **Trend:** the drift falls only 3% from D 3.05 to 3.031. Linear fits put its zero at D 2.3 to 2.5, quadratic fits at 2.5 to 2.85. All of these lie below D = 3.
+- **Step 4:** the causality argument does not hold as stated. It needs the assumption that every null ray ending at the singular point lies on its past light cone, and that is not a theorem at a singular point. What holds exactly: a closed ray must meet the set c ≤ x, and above D* the only closed ray is x = 1.
+
+## Not done
+- Quad-double marching: it costs hours per march here, so interior points are double-double. 62-digit discs ran only at D 3.045: node 0.01 at M 320 and 384 in both charts, and the valley at M 384 in both charts.
+- No M-converged radius.
+- Nothing was pushed to the raw-data repository (no credentials).
+
+Section 3 of the report lists discrepancies with the notes and issues. The main ones:
+- The metric's period is π in θ, not 2π.
+- The forward x(2π) − x₀ the issue asks for does not exist for rays through the valley.
+- #1196's "50-digit radii 1.3 to 1.7× float64" holds in the x chart only at some nodes (7 of 20 node radii), not in the warped chart.
+- hp's tilt arrays h, h′ carry float64 rounding noise; it does not change any radius.
+- `fseries.dmat_odd`'s float64 matrix is off by 7.7e-12.
+
+A launch bug of mine started ten marches at once for about two minutes, over the four-process limit; I killed six and reran them through a queue. I also changed three control bars or designs before using them on results; section 5 lists them.
+
+Uncommitted in `~/w1199`: `solver/lowd_sonic/derive_characteristics.py` and `notes/LOW_D_RETURN_MAP.md`, with a patch in `~/out1199/i1199.patch`. The note's numbers still need raw-repository files before it is committed.
+exit 0

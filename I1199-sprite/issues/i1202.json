@@ -1,0 +1,108 @@
+{
+  "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1202",
+  "repository_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d",
+  "labels_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1202/labels{/name}",
+  "comments_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1202/comments",
+  "events_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1202/events",
+  "html_url": "https://github.com/nmoinvaz/choptuik-large-d/issues/1202",
+  "id": 6813076787,
+  "node_id": "I_kwDOVPE7OM8AAAABlhdNMw",
+  "number": 1202,
+  "title": "Low D: an inner horizon in the sonic band? The characteristic return map below D 3.0431",
+  "user": {
+    "login": "nmoinvaz",
+    "id": 1364432,
+    "node_id": "MDQ6VXNlcjEzNjQ0MzI=",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1364432?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/nmoinvaz",
+    "html_url": "https://github.com/nmoinvaz",
+    "followers_url": "https://api.github.com/users/nmoinvaz/followers",
+    "following_url": "https://api.github.com/users/nmoinvaz/following{/other_user}",
+    "gists_url": "https://api.github.com/users/nmoinvaz/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/nmoinvaz/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/nmoinvaz/subscriptions",
+    "organizations_url": "https://api.github.com/users/nmoinvaz/orgs",
+    "repos_url": "https://api.github.com/users/nmoinvaz/repos",
+    "events_url": "https://api.github.com/users/nmoinvaz/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/nmoinvaz/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 12997259213,
+      "node_id": "LA_kwDOVPE7OM8AAAADBrJvzQ",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/running",
+      "name": "running",
+      "color": "d93f0b",
+      "default": false,
+      "description": "A runner has started this task",
+      "archived_at": null,
+      "archived_by": null
+    },
+    {
+      "id": 13024431223,
+      "node_id": "LA_kwDOVPE7OM8AAAADCFEMdw",
+      "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/labels/area:%20low%20D",
+      "name": "area: low D",
+      "color": "ededed",
+      "default": false,
+      "description": "Area of the work",
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-12-05T14:46:39Z",
+  "updated_at": "2026-12-05T14:46:39Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "OWNER",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": {
+    "id": 2,
+    "name": "Backlog",
+    "category": "backlog"
+  },
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "**What.** Below D_c ≈ 3.0431 the x-chart's characteristic slope, which goes as x − c, changes sign inside a band of the (x, θ) plane. Find whether a characteristic can close on itself over one period, which would be a second self-similarity horizon inside the domain.\n\n**Why.** A periodic characteristic (a null curve invariant under the discrete self-similarity) would impose its own regularity condition: the family would end there or need an extra condition, and #1153's march would hit a real wall, not a chart's. If the net drift over a period stays one-signed, no such curve exists and the march has no such floor. It may also be ruled out by causality (it would be a second past light cone of the singular point): showing that is half of this task.\n\n**Steps.**\n1. Derivation, written in notes (checked symbolically with sympy against the field equations, as AGENTS.md asks): the characteristic directions in the (x, θ) variables hp uses, and the exact form of the slope that vanishes at x = c. State which family of null rays it is.\n2. On each converged tilted-chart state (raw I1153-dh610, I1153-macm3; D 3.0425 down to 3.031), integrate that characteristic through one period from starting points x₀ across the valley; report the return map x₀ ↦ x(2π) − x₀, its minimum over x₀, and where. Control: the same on a state above D_c (D 3.045, 3.05), where the band does not exist.\n3. Trend of the minimum drift with D; if it heads to zero, predict the D where it would (with the spread over fit choices).\n4. The causality argument, if it holds: write it as a short proof sketch with each assumption named.\n\n**Acceptance (each can fail).** The return map reproduces a planted closed orbit (a synthetic c(x, θ) with a known periodic characteristic) and misses one that is moved off; the real-data verdict: \"no periodic characteristic down to D …, drift ≥ …\", or \"the drift reaches zero near D …\".\n\n**Where.** Numbers: a sprite (light). Derivation: reviewed by t5.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1202/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/nmoinvaz/choptuik-large-d/issues/1202/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}
