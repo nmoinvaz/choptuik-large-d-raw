@@ -26,7 +26,7 @@ O=; D=100000; DF=100000.0000
 LV=${LV:-D:/choptuik-i1098-raw-live}; TC2=${HATS_TC2:-d0fa3fece}; COMMIT=${HATS_COMMIT:-16166226}
 TH=${THREADS:-5}; HK=${HATS_K:-15,17}; POLL=${POLL:-20}; RC_CAP=${RC_CAP:-216000}
 # raw blobs, I1161-mm5/hats at origin/main
-P_PATCH=070e54453b37bff9abbf0126caa57604f9ef6768; P_CHECK=405e522d7dcdc231c3291f89b199b2ffb2d96193; P_RESID=53ff1a158108969365946cd7f539a8be39e69f2d; P_RECONV=886c8f242af9763de7ed6e04f815ec0b6c18d10f; P_KILL=d2bde22ca01b0102ce493ffaba7775980741fa8f
+P_PATCH=070e54453b37bff9abbf0126caa57604f9ef6768; P_CHECK=405e522d7dcdc231c3291f89b199b2ffb2d96193; P_RESID=53ff1a158108969365946cd7f539a8be39e69f2d; P_RECONV=886c8f242af9763de7ed6e04f815ec0b6c18d10f; P_KILL=a328a611ef13ff37d9ee5d992bb0a824bd892557
 P_CSV=1795b1ddb904b25427d43d73264c41fd39005846
 
 log() { echo "$* $(date -u +%H:%M:%S)" >> $O/run.log; }
@@ -181,7 +181,7 @@ takeover() {
   hlog "ending the plain tail: its h15 outer 0 target solve is discarded"
   ps_kill >> $HT/kill.log 2>&1; local rk=$?
   hlog "kill_tail rc $rk"
-  if ps_walk > /dev/null 2>&1; then
+  if [ $rk = 4 ] || ps_walk > /dev/null 2>&1; then  # a survivor reported by the kill (rc 4) may be a child, which ps_walk cannot see
     mv $O/hats.took_over $O/hats.took_over.not_ended
     hlog "the tail still runs after the kill (rc $rk, kill.log): hats not applied, the plain tail goes on"
     exit 6

@@ -1,6 +1,6 @@
 # start_d100000_hats.ps1 [-DryRun] [-Restart]: arms the hats takeover of D 100000's running tail (#1161) at once, so that it goes
 # on with no session at the h13 boundary. Like start_d100000_tail.ps1 (Win32_Process.Create, outside any terminal), one .cmd:
-#   d100000_hats.cmd   bash d100000_hats_win2.sh (raw I1161-mm5/hats/win2, blob 8636da0a2adfecd452bfc869496bc1cc13c819c2) at NORMAL priority, THREADS=5,
+#   d100000_hats.cmd   bash d100000_hats_win2.sh (raw I1161-mm5/hats/win2, blob 794ace1b915974a24bf6450093121b41566b1159) at NORMAL priority, THREADS=5,
 #                      HATS_K=15,17, output to hats_driver.log; tail.done only when the script ended the tail (hats.took_over).
 # Before it launches anything the script runs d100000_hats_win2.sh with HATS_DRY=1: it fetches and blob-checks the tools, makes
 # the hats state from the tail's own start state with the real far rows and checks it independently, and walks the running tail's
@@ -16,7 +16,7 @@ if ((Test-Path "$d\hats_driver.log") -and -not $Restart) { 'refuse: hats_driver.
 if (Test-Path "$d\hats.took_over") { 'refuse: hats.took_over exists, the takeover has happened'; exit 3 }
 & $bash -c "git -C /d/choptuik-i1098-raw-live fetch -q origin && git -C /d/choptuik-i1098-raw-live show origin/main:I1161-mm5/hats/win2/d100000_hats_win2.sh > $bm/d100000_hats_win2.sh"
 $h = (& $bash -c "git -C /d/choptuik-i1098-raw-live hash-object --no-filters $bm/d100000_hats_win2.sh").Trim()
-if ($h -ne '8636da0a2adfecd452bfc869496bc1cc13c819c2') { "refuse: d100000_hats_win2.sh blob $h"; exit 4 }
+if ($h -ne '794ace1b915974a24bf6450093121b41566b1159') { "refuse: d100000_hats_win2.sh blob $h"; exit 4 }
 $vars = 'export PATH=/usr/bin:/bin:/mingw64/bin:$PATH HP=C:/Users/nathan/Source/choptuik-nk/hp SITE=C:/Users/nathan/Source/site_d100k PY=C:/Users/nathan/Source/venv-i1098/Scripts/python.exe THREADS=5 HATS_K=15,17'
 & $bash -c "$vars HATS_DRY=1; cd $bm && bash d100000_hats_win2.sh $dm"
 $rc = $LASTEXITCODE

@@ -68,7 +68,11 @@ kill: its python's pid, creation time and command line are read at the start and
 | M2 | absent | `watch_h13` still waiting after 30 s and the line after it never runs; chain intact, heartbeat grows, no `tail.done`, no `hats.took_over`; then the real `ps_kill` cleans it up (rc 0, nothing left) |
 | M3 (control) | n/a | only the python is killed: `tail.done` IS written, so the no-`tail.done` check can fail |
 
-M2's live count of the tree's processes is a positive control for M1's "none left" check. 30 `ok`/`control` lines, each equal to
+M2's live count of the tree's processes is a positive control for M1's "none left" check.
+The mock's python is started through `$PY`, the venv's `python.exe` launcher, so a mock tail has the real tail's pair of pythons
+(win2's tail: launcher 20076 under bash 24304, interpreter 29056 its child). M1 checks that the python has one python child, that
+`ps_walk` and `kill_tail.ps1` list it, and that it is gone by pid after the kill; M2 that it is the same process after the wait.
+36 `ok`/`control` lines, each equal to
 `test_kill_win2.expected`; `FAIL` lines and the exit code say the rest. The emulated run on a Mac takes 3 minutes; win2's PowerShell calls are slower, so allow 10. In Git Bash on win2:
 
 ```bash
@@ -76,33 +80,35 @@ S=/d/choptuik-i1161-killtest/src; mkdir -p $S; R=/d/choptuik-i1098-raw-live
 git -C $R fetch -q origin
 for f in test_kill_win2.sh test_kill_win2.expected d100000_hats_win2.sh kill_tail.ps1 start_d100000_hats.ps1; do
   git -C $R show origin/main:I1161-mm5/hats/win2/$f > $S/$f; done
-git -C $R hash-object --no-filters $S/*        # d100000_hats_win2.sh 8636da0a, kill_tail.ps1 d2bde22c, start_d100000_hats.ps1 8882ac6d,
-                                                 # test_kill_win2.expected 4efc068b, test_kill_win2.sh 81376356 (any other: stop)
+git -C $R hash-object --no-filters $S/*        # d100000_hats_win2.sh 794ace1b, kill_tail.ps1 a328a611, start_d100000_hats.ps1 6b57da47,
+                                                 # test_kill_win2.expected 7d382663, test_kill_win2.sh 6f9b5cce (any other: stop)
 cd $S && PY=C:/Users/nathan/Source/venv-i1098/Scripts/python.exe bash test_kill_win2.sh D:/choptuik-i1161-killtest; echo rc=$?
 ```
 
-Pass: the last line is `PASS: no FAIL, 30 ok/control lines equal to test_kill_win2.expected` and rc 0. The log is
+Pass: the last line is `PASS: no FAIL, 36 ok/control lines equal to test_kill_win2.expected` and rc 0. The log is
 `D:\choptuik-i1161-killtest\test_kill.out`; copy it to a raw folder `I1161-win2/killtest/` (README first line `# I1161-win2/killtest: ...`)
 and push it. On any `FAIL`, do not arm: the tail runs plain. `info` lines (pids, times) differ per run and are not compared.
 
 What it does not test: the real tail's own process (a 5-thread python with a large state; the mock is a small python started
-through the same `$PY`, so the venv launcher's process pair is the same), and the takeover's steps before and after the kill (the Mac
+through the same `$PY`, so the launcher-and-child pair has the same shape), and the takeover's steps before and after the kill (the Mac
 mock covers them). Its own checks were exercised on a Mac with a POSIX emulation of the Windows calls (`win2/test_kill_win2_emu.sh`;
 outputs in `win2/test_kill_win2_emu/`): the clean run passes, and each planted fault in the emulated kill fails it (`order`:
 cmd.exe ended after its tree, so `tail.done` appears; `wide`: the kill reaches the decoy; `noop`: a kill that ends nothing and says it
-did). That shows the script's checks can fail. It does not show that the PowerShell works: that is what win2's run is for.
+did; `child`: a kill that ends the python and leaves its child, and says all ended). That shows the script's checks can fail. It does not show that the PowerShell works: that is what win2's run is for.
 
 ## 3. Arm it (once, before 2026-12-06 22:09 UTC; the tail must be running)
 
-Only after section 2a has printed `PASS` on win2 and its `test_kill.out` is pushed (t5's gate 2).
+Only after section 2a has printed `PASS` on win2 and its `test_kill.out` is pushed (t5's gate 2). Section 2a itself is run only
+after t5 has passed the rehearsal (gate 1) and the expected-saving statement (gate 4); if either fails, it is not run and the tail
+stays plain.
 
 Pins, on raw origin/main (`I1161-mm5/hats`):
 
 | file | blob |
 |---|---|
-| `win2/start_d100000_hats.ps1` | 8882ac6da6cd6be6af9ee46c10401c8d12e68a2e |
-| `win2/d100000_hats_win2.sh` | 8636da0a2adfecd452bfc869496bc1cc13c819c2 |
-| `win2/kill_tail.ps1` | d2bde22ca01b0102ce493ffaba7775980741fa8f |
+| `win2/start_d100000_hats.ps1` | 6b57da47aaf9bbd53864b450ffb1d271d2ec6479 |
+| `win2/d100000_hats_win2.sh` | 794ace1b915974a24bf6450093121b41566b1159 |
+| `win2/kill_tail.ps1` | a328a611ef13ff37d9ee5d992bb0a824bd892557 |
 | `tools/patch_hats.py` | 070e54453b37bff9abbf0126caa57604f9ef6768 |
 | `tools/patch_hats_check.py` | 405e522d7dcdc231c3291f89b199b2ffb2d96193 |
 | `tools/hats_resid.py` | 53ff1a158108969365946cd7f539a8be39e69f2d |
@@ -118,7 +124,7 @@ $sh = 'C:\Program Files\Git\bin\bash.exe'
 & $sh -c "git -C /d/choptuik-i1098-raw-live hash-object --no-filters /d/choptuik-i1098-raw-live/I1098-win2/ladder/D100000/start_d100000_hats.ps1"
 ```
 
-The last line must print `8882ac6da6cd6be6af9ee46c10401c8d12e68a2e`. Then the dry run, which launches nothing:
+The last line must print `6b57da47aaf9bbd53864b450ffb1d271d2ec6479`. Then the dry run, which launches nothing:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File "$d\start_d100000_hats.ps1" -DryRun
@@ -228,10 +234,10 @@ its outer-0 pending minus the carried h15 pending, the bands posted before the r
 | piece | how | where |
 |---|---|---|
 | `patch_hats.py`, its independent check, `hats_resid.py` | `controls.sh`: 30 controls at D 50000, every output equal to the stored one; mutated hat, mutated old value, wrong D, moved h13, changed array each fail | `controls/` |
-| the script's logic (`takeover`, fallbacks, options, tail end) | `win2/test_hats_mock.sh` on a Mac with stubs for the Windows calls: 72 checks over 16 scenarios, each failure path forced once | run it with `bash test_hats_mock.sh` (header says how) |
+| the script's logic (`takeover`, fallbacks, options, tail end) | `win2/test_hats_mock.sh` on a Mac with stubs for the Windows calls: 78 checks over 18 scenarios, each failure path forced once (S9b: a survivor reported by the kill, rc 4, ends the takeover; S9c: its control) | run it with `bash test_hats_mock.sh` (header says how) |
 | the real pipeline on win2's real start state | on a Mac, with the stored `h13_M48_ph.npz` (blob 46a18250): the CSV's `patch_vs_hat` matches, so the launch checks will pass | `hats/` of this folder |
 | `hats_reconverge.py` end to end | rehearsal at D 50000 on mm5 (bars written 2026-12-05 07:37 UTC, before the run) | `rehearsal_D50000/` |
-| the kill and the wait on mock tails | `win2/test_kill_win2.sh` (section 2a): NOT yet run on win2. Its own checks: Mac emulation, clean pass and three planted faults each fail | `win2/test_kill_win2_emu/` |
+| the kill and the wait on mock tails | `win2/test_kill_win2.sh` (section 2a): NOT yet run on win2. Its own checks: Mac emulation, clean pass and four planted faults each fail | `win2/test_kill_win2_emu/` |
 | `start_d100000_hats.ps1`, `kill_tail.ps1`, `taskkill`, `conhost`, `headroom` | NOT verified on Mac. Verified only by `-DryRun` on win2, which runs the real chain walk and the real tools but ends nothing and does not exercise the kill, the headroom wait or the launch | section 3 |
 
 The kill itself is run for the first time at the boundary, unless section 2a has passed on win2 first (it must before arming). Its

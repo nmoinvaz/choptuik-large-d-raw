@@ -1,40 +1,47 @@
-info start 2026-12-05 09:10:02 UTC, host mac.lan, BASE /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/96af23f0-8bc6-4d46-89e9-788d95b17db4/scratchpad/kt_order, lib blob 8636da0a2adfecd452bfc869496bc1cc13c819c2, kill_tail.ps1 blob d2bde22ca01b0102ce493ffaba7775980741fa8f
+info start 2026-12-05 09:26:39 UTC, host mac.lan, BASE /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/96af23f0-8bc6-4d46-89e9-788d95b17db4/scratchpad/emu_final2/order, lib blob 794ace1b915974a24bf6450093121b41566b1159, kill_tail.ps1 blob a328a611ef13ff37d9ee5d992bb0a824bd892557
 ok setup: kill_tail.ps1 is the blob the hats script pins
 ok setup: the hats script is the blob start_d100000_hats.ps1 pins
-info MD cmd.exe pid 52077, python root pid 52097
+info MD cmd.exe pid 65828, python root pid 65858
 ok decoy: started by Win32_Process.Create as conhost > cmd.exe /c d100000_tail.cmd, heartbeat grows
-info M1 cmd.exe pid 52321, python root pid 52347
+info M1 cmd.exe pid 66139, python root pid 66166
 ok M1: started by Win32_Process.Create as conhost > cmd.exe /c d100000_tail.cmd, heartbeat grows
-info M1 walk: python 52347; script bash 52332; cmd.exe 52321|
+info M1 python 66166, its descendants: 66175 python|
+ok M1: the mock's python is a launcher with one python child, as the real tail's two pythons
+info M1 walk: python 66166; script bash 66152; cmd.exe 66139|children of the python: 66175 python|
 ok M1: ps_walk finds python, script bash and cmd.exe, ends nothing (rc 0)
+ok M1: ps_walk lists the python's child
 ok M1: watch_h13 returns on the boundary line
 ok M1: the heartbeat still grows before the kill
-info M1 kill.log: python 52347; script bash 52332; cmd.exe 52321|test_kill_win2.sh: line 93: kill: (52321) - No such process|all of the python, its bash chain and the cmd.exe ended|
+info M1 kill.log: python 66166; script bash 66152; cmd.exe 66139|children of the python: 66175 python|/Users/nathan/Source/choptuik-large-d-raw/I1161-mm5/hats/win2/test_kill_win2.sh: line 122: kill: (66139) - No such process|all of the python, its bash chain and the cmd.exe ended|
 ok M1: ps_kill rc 0
 FAIL M1: kill_tail ended cmd.exe first, not its tree
+ok M1: kill_tail names the child it had to end
 ok M1: kill_tail reports the python, its bash chain and the cmd.exe ended
+ok M1: the python's child is gone, by its pid
 ok M1: no process of the mock tree is left
 ok M1: the heartbeat stopped
 FAIL M1: no tail.done 20 s after the kill
 ok M1: ps_walk after the kill finds no tail (rc 2)
 ok M1: the decoy tail (a second mock, same names and tag) was not touched
-info M2 cmd.exe pid 53564, python root pid 53569
+info M2 cmd.exe pid 68091, python root pid 68097
 ok M2: started by Win32_Process.Create as conhost > cmd.exe /c d100000_tail.cmd, heartbeat grows
-info M2 processes of its tree:        4
+info M2 processes of its tree:        5
 ok control M2: the process detector sees the live mock's processes (so M1's 'none left' can fail)
 ok M2: watch_h13 waits 30 s on the absent boundary and does not return
 ok M2: nothing after watch_h13 ran (the takeover is not reached)
 ok M2: ps_walk finds the chain intact (rc 0)
 ok M2: the python is the same process (creation time and command line)
+ok M2: the python's child is the same process (pid, creation time, command line)
 ok M2: the heartbeat grows
 ok M2: no tail.done, no hats.took_over
 ok M2: the decoy tail (a second mock, same names and tag) was not touched
 ok M2: the cleanup ps_kill rc 0
 FAIL M2: no tail.done after the cleanup
+ok M2: the python's child is gone after the cleanup, by its pid
 ok M2: no process of the mock tree is left after the cleanup
-info M3 cmd.exe pid 55683, python root pid 55688
+info M3 cmd.exe pid 71013, python root pid 71021
 control M3: killing only the python lets d100000_tail.cmd write tail.done (so the 'no tail.done' check can fail)
 ok M3: the decoy tail (a second mock, same names and tag) was not touched
 ok decoy: ended at the end by ps_kill (rc 0)
-FAILED: 3 FAIL lines; diff against test_kill_win2.expected (/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/96af23f0-8bc6-4d46-89e9-788d95b17db4/scratchpad/kt_order/test_kill.out.diff):
-cat: /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/96af23f0-8bc6-4d46-89e9-788d95b17db4/scratchpad/kt_order/test_kill.out.diff: No such file or directory
+FAILED: 3 FAIL lines; diff against test_kill_win2.expected (/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/96af23f0-8bc6-4d46-89e9-788d95b17db4/scratchpad/emu_final2/order/test_kill.out.diff):
+cat: /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/96af23f0-8bc6-4d46-89e9-788d95b17db4/scratchpad/emu_final2/order/test_kill.out.diff: No such file or directory

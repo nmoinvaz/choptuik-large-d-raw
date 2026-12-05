@@ -98,7 +98,7 @@ run() {  # [main|take]: the script's functions with the stubs; its output to $O/
            PATH="$W/shim:$PATH"
     . "${SCRIPT_USED:-$SCRIPT}"; O=$MOCK_OUT
     ps_walk() { if alive; then echo "python $(cat $O/mock_tail.pid)"; return 0; fi; echo "NOT RUNNING"; return 2; }
-    ps_kill() { echo "mock kill"; [ -n "$MOCK_KILL_FAIL" ] && return 4; reap; sleep 0.3; [ -n "$MOCK_CMD_DONE" ] && : > $O/tail.done; return 0; }
+    ps_kill() { echo "mock kill"; [ -n "$MOCK_KILL_FAIL" ] && return 4; [ -n "$MOCK_KILL_ORPHAN" ] && { reap; return 4; }; reap; sleep 0.3; [ -n "$MOCK_CMD_DONE" ] && : > $O/tail.done; return 0; }
     headroom() { echo ${MOCK_HEAD:-200}; }
     tail_end() { log "mock tail_end"; fin 0; }
     if [ "${1:-main}" = main ]; then main $MOCK_OUT; else
@@ -217,6 +217,19 @@ ok "S9 exits 6 (rc $rc)" $([ $rc = 6 ]; echo $?)
 [ ! -e $O/hats.took_over ] && [ -e $O/hats.took_over.not_ended ]; ok "S9 the marker is moved to took_over.not_ended" $?
 alive; ok "S9 the tail still runs" $?
 [ -e $O/stub_args.txt ]; [ $? = 1 ]; ok "S9 no second release_ls was started" $?
+reap
+
+echo "== S9b the kill ends the python but reports rc 4 (its child, the interpreter, is left): the same, though ps_walk sees no tail"
+mk s9b; h13files; MOCK_KILL_ORPHAN=1 run take; rc=$?
+ok "S9b exits 6 (rc $rc)" $([ $rc = 6 ]; echo $?)
+[ ! -e $O/hats.took_over ] && [ -e $O/hats.took_over.not_ended ]; ok "S9b the marker is moved to took_over.not_ended" $?
+[ -e $O/stub_args.txt ]; [ $? = 1 ]; ok "S9b no second release_ls was started" $?
+has $O/hats/hats.log "the tail still runs after the kill (rc 4"; ok "S9b logged rc 4" $?
+reap
+echo "== S9c control: the script without the rc 4 test starts a second tail beside the orphan"
+mk s9c; h13files; sed 's/if \[ \$rk = 4 \] || ps_walk/if ps_walk/' "$SCRIPT" > $W/mut9.sh; cmp -s "$SCRIPT" $W/mut9.sh; [ $? = 1 ]; ok "S9c the mutation changed the script" $?
+MOCK_KILL_ORPHAN=1 SCRIPT_USED=$W/mut9.sh run take; rc=$?
+[ -e $O/stub_args.txt ]; ok "S9c control: without the test a second release_ls IS started (the fault the test catches)" $?
 reap
 
 echo "== S10 the kill's cmd.exe wrote tail.done: moved aside before the restart"

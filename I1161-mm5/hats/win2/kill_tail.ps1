@@ -11,7 +11,9 @@
 #   1. d100000_tail.cmd's cmd.exe by Stop-Process, WITHOUT its tree: it would otherwise reach  type nul > tail.done  when its bash
 #      ends, and that file stops the pusher;
 #   2. the topmost bash of d100000_tail_win2.sh and everything under it by taskkill /T /F.
-# Then it reads those pids again (the python up to the bash, and the cmd.exe): exit 0 when none is left, 4 when one is. Only these pids are touched; other jobs on the
+# Then it reads those pids again (the python, its descendants, the bash chain up to the top, and the cmd.exe): exit 0 when none is
+# left, 4 when one is. The venv's python.exe is a launcher and the interpreter is its child (win2: 20076 and 29056), and run.log names
+# the launcher, so the children are listed before the kill and checked after it. Only these pids are touched; other jobs on the
 # machine (other form_s.py, other bash) are not matched.
 param([Parameter(Mandatory = $true)][string]$RunLog, [string]$Tag = 'ladder/D100000/tail', [switch]$Kill)
 $ErrorActionPreference = 'Stop'
@@ -34,6 +36,20 @@ while ($q) {
     if ((-not $par) -or ($par.CreationDate -gt $q.CreationDate)) { break }
     $q = $par
 }
+$kids = New-Object System.Collections.ArrayList
+$seen = @{ $rootPid = 1 }
+$front = @($py)
+while ($front.Count -gt 0) {
+    $next = @()
+    foreach ($f in $front) {
+        foreach ($c in $all.Values) {
+            if (($c.ParentProcessId -eq $f.ProcessId) -and (-not $seen.ContainsKey([int]$c.ProcessId)) -and ($c.CreationDate -ge $f.CreationDate)) {
+                $seen[[int]$c.ProcessId] = 1; [void]$kids.Add($c); $next += $c
+            }
+        }
+    }
+    $front = $next
+}
 $cmd = $chain | Where-Object { ($_.Name -eq 'cmd.exe') -and ($_.CommandLine -match 'd100000_tail\.cmd') } | Select-Object -First 1
 $top = $chain | Where-Object { ($_.Name -eq 'bash.exe') -and ($_.CommandLine -match 'd100000_tail_win2\.sh') } | Select-Object -Last 1
 'chain, child first:'
@@ -43,6 +59,7 @@ foreach ($c in $chain) {
 }
 if (-not $top) { 'NO bash.exe of d100000_tail_win2.sh above the python'; exit 3 }
 "python $rootPid; script bash $($top.ProcessId); cmd.exe $(if ($cmd) { $cmd.ProcessId } else { 'not in the chain' })"
+"children of the python: $(if ($kids.Count) { ($kids | ForEach-Object { '{0} {1}' -f $_.ProcessId, $_.Name }) -join ', ' } else { 'none' })"
 if (-not $Kill) { 'dry run: nothing ended'; exit 0 }
 if ($cmd) { Stop-Process -Id $cmd.ProcessId -Force; "ended cmd.exe $($cmd.ProcessId), not its tree" }
 & taskkill /T /F /PID $top.ProcessId | Out-Host
@@ -50,6 +67,7 @@ Start-Sleep -Seconds 5
 $mine = @()
 foreach ($c in $chain) { $mine += $c; if ($c.ProcessId -eq $top.ProcessId) { break } }
 if ($cmd) { $mine += $cmd }
+foreach ($c in $kids) { $mine += $c }
 $left = @()
 foreach ($c in $mine) { if (Get-Process -Id $c.ProcessId -ErrorAction SilentlyContinue) { $left += $c.ProcessId } }
 if ($left.Count -gt 0) { "STILL RUNNING: pids $($left -join ', ')"; exit 4 }

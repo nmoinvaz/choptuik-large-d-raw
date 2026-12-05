@@ -4,6 +4,8 @@
 # d100000_tail_win2.sh > $PY -u form_s.py release_ls ... (a python that writes a heartbeat file each second), started by
 # Win32_Process.Create as start_d100000_tail.ps1 starts the tail. It runs the hats script's own watch_h13, ps_walk and ps_kill
 # (sourced with HATS_LIB=1) and kill_tail.ps1 (blob-checked) on those mocks only; the real tail is never an argument of any kill.
+# The mock's python is started through $PY, the tail's venv python.exe: a launcher whose child is the interpreter, as on win2
+# (the real tail: pid 20076 and its child 29056). M1 and M2 check that pair, that kill_tail lists the child and that it is gone by pid.
 #   MD  decoy tail, same names and tag, running throughout: it must not be touched.
 #   M1  the boundary line "h13 nk totals" present: watch_h13 returns, ps_kill ends the chain, leaves no process, writes no tail.done.
 #   M2  the boundary line absent: watch_h13 never returns; nothing is ended or written; then ps_kill cleans it up.
@@ -13,7 +15,7 @@
 #     PY=C:/Users/nathan/Source/venv-i1098/Scripts/python.exe bash test_kill_win2.sh [D:/choptuik-i1161-killtest]
 # Env: HATS_SH, KILL_PS1, START_PS1 (default: beside this file), REAL_RUNLOG (the real tail's run.log, guarded and never
 # killed; default the win2 one), EMU=1 (POSIX emulation of the Windows calls, the Mac self-test of this script's own checks;
-# EMU_MUTATE=order|wide|noop plants a fault in the emulated kill, each must make this script fail).
+# EMU_MUTATE=order|wide|noop|child plants a fault in the emulated kill, each must make this script fail).
 HERE=$(cd "$(dirname "$0")" && pwd)
 EMU=${EMU:-}
 BASE=${1:-D:/choptuik-i1161-killtest}
@@ -24,6 +26,10 @@ EXPECTED=${EXPECTED:-$HERE/test_kill_win2.expected}
 [ -n "$PY" ] || { echo "usage: PY=<the tail's python> bash test_kill_win2.sh [BASE]"; exit 1; }
 if [ -n "$EMU" ]; then REAL_RUNLOG=${REAL_RUNLOG:-}; else REAL_RUNLOG=${REAL_RUNLOG-D:/choptuik-i1098-raw-live/I1098-win2/ladder/D100000/run.log}; fi
 mkdir -p "$BASE/ps" || exit 1
+if [ -n "$EMU" ]; then  # the venv python.exe launcher: a process whose child is the interpreter
+  REALPY=$PY; PY=$BASE/pylauncher.sh
+  printf '%s\n' '#!/bin/bash' "\"$REALPY\" \"\$@\" &" 'c=$!' 'wait $c' > "$PY"; chmod +x "$PY"
+fi
 RES=$BASE/test_kill.out; : > "$RES"
 NF=0
 out() { echo "$*" | tee -a "$RES"; }
@@ -49,6 +55,21 @@ param([int]$Id)
 $p = Get-CimInstance Win32_Process -Filter "ProcessId=$Id"
 if ($p) { '{0} {1} {2}' -f $p.Name, $p.CreationDate.ToString('o'), ($p.CommandLine -replace '\s+', ' ') }
 EOF
+cat > "$BASE/ps/kids.ps1" <<'EOF'
+param([int]$Id)
+$all = Get-CimInstance Win32_Process
+$seen = @{ $Id = 1 }
+$front = @($Id)
+while ($front.Count -gt 0) {
+    $next = @()
+    foreach ($f in $front) {
+        foreach ($c in $all) {
+            if (($c.ParentProcessId -eq $f) -and (-not $seen.ContainsKey([int]$c.ProcessId))) { $seen[[int]$c.ProcessId] = 1; $next += [int]$c.ProcessId; '{0} {1}' -f $c.ProcessId, $c.Name }
+        }
+    }
+    $front = $next
+}
+EOF
 w_launch() {  # starts $OD's d100000_tail.cmd as the tail is started; echoes the cmd.exe pid, rc 0 when it started
   if [ -n "$EMU" ]; then
     (cd "$OD"; nohup bash "$OD/d100000_tail.cmd" > /dev/null 2>&1 < /dev/null &)
@@ -67,10 +88,15 @@ w_info() {  # PID: name, creation time and command line, empty when it is gone
   if [ -n "$EMU" ]; then ps -o lstart=,command= -p "$1" 2> /dev/null
   else $PSF "$(wpath $BASE/ps/pidinfo.ps1)" -Id "$1" | tr -d '\r'; fi
 }
-w_killtree() { if [ -n "$EMU" ]; then kill -9 "$1" 2> /dev/null; else MSYS2_ARG_CONV_EXCL='*' taskkill /T /F /PID "$1" > /dev/null 2>&1; fi; }
+w_kids() {  # PID: "pid name" of every descendant
+  if [ -n "$EMU" ]; then emu_desc "$1"; else $PSF "$(wpath $BASE/ps/kids.ps1)" -Id "$1" | tr -d '\r'; fi
+}
+w_killtree() { if [ -n "$EMU" ]; then emu_tree "$1"; else MSYS2_ARG_CONV_EXCL='*' taskkill /T /F /PID "$1" > /dev/null 2>&1; fi; }
 w_killpid() { if [ -n "$EMU" ]; then kill -9 "$1" 2> /dev/null; else MSYS2_ARG_CONV_EXCL='*' taskkill /F /PID "$1" > /dev/null 2>&1; fi; }
 emu_kids() { pgrep -P "$1" 2> /dev/null; }
 emu_tree() { local c; for c in $(emu_kids "$1"); do emu_tree "$c"; done; kill -9 "$1" 2> /dev/null; }
+emu_tree_nk() { local c; [ "$1" = "$EPY" ] || for c in $(emu_kids "$1"); do emu_tree_nk "$c"; done; kill -9 "$1" 2> /dev/null; }  # the old kill: the python's child is not reached
+emu_desc() { local c n; for c in $(emu_kids "$1"); do n=$(ps -o comm= -p "$c" 2> /dev/null); echo "$c ${n##*/}"; emu_desc "$c"; done; }
 emu_chain() {  # kill_tail.ps1's walk in POSIX: EPY, ETOP, ECMD from $O/run.log; rc 2 when no tail is running
   EPY=$(grep -a 'tail: root pid' "$O/run.log" 2> /dev/null | tail -1 | sed 's/.*root pid \([0-9]*\).*/\1/')
   [ -n "$EPY" ] || { echo 'NOT RUNNING: no "tail: root pid" line in run.log'; return 2; }
@@ -83,7 +109,10 @@ emu_chain() {  # kill_tail.ps1's walk in POSIX: EPY, ETOP, ECMD from $O/run.log;
     q=$(ps -o ppid= -p "$q" | tr -d ' ')
   done
   [ -n "$ETOP" ] || { echo 'NO bash.exe of d100000_tail_win2.sh above the python'; return 3; }
+  EKIDS=$(emu_desc "$EPY" | awk '{print $1}' | tr '\n' ' ')
   echo "python $EPY; script bash $ETOP; cmd.exe ${ECMD:-not in the chain}"
+  local kl; kl=$(emu_desc "$EPY" | awk '{printf "%s%s %s", (NR > 1 ? ", " : ""), $1, $2}')
+  echo "children of the python: ${kl:-none}"
 }
 emu_walk() { emu_chain; }
 emu_kill() {
@@ -92,11 +121,12 @@ emu_kill() {
     noop) echo "ended cmd.exe $ECMD, not its tree"; echo 'all of the python, its bash chain and the cmd.exe ended'; return 0;;
     order) emu_tree "$ETOP"; sleep 1; [ -n "$ECMD" ] && kill -9 "$ECMD";;
     wide) [ -n "$ECMD" ] && kill -9 "$ECMD"; emu_tree "$ETOP"; for p in $(w_procs MD); do kill -9 "$p" 2> /dev/null; done;;
+    child) [ -n "$ECMD" ] && { kill -9 "$ECMD"; echo "ended cmd.exe $ECMD, not its tree"; }; emu_tree_nk "$ETOP"; EKIDS=;;
     *) [ -n "$ECMD" ] && { kill -9 "$ECMD"; echo "ended cmd.exe $ECMD, not its tree"; }; emu_tree "$ETOP";;
   esac
   sleep 2
   local left= p
-  for p in $EPY $ETOP $ECMD; do ps -p "$p" > /dev/null 2>&1 && left="$left $p"; done
+  for p in $EPY $ETOP $ECMD $EKIDS; do ps -p "$p" > /dev/null 2>&1 && left="$left $p"; done
   [ -z "$left" ] || { echo "STILL RUNNING: pids$left"; return 4; }
   echo 'all of the python, its bash chain and the cmd.exe ended'
 }
@@ -216,9 +246,13 @@ ok "decoy: started by Win32_Process.Create as conhost > cmd.exe /c d100000_tail.
 start_tail M1 && {
   [ "$PYP" != "$REAL_PID" ] && [ "$PYP" != "$DECOY_PY" ] || { out "FAIL M1's pid is another tail's"; return 1; }
   ok "M1: started by Win32_Process.Create as conhost > cmd.exe /c d100000_tail.cmd, heartbeat grows"
+  KIDS=$(w_kids "$PYP"); CK=$(echo "$KIDS" | awk 'NF {print $1; exit}')
+  out "info M1 python $PYP, its descendants: $(echo "$KIDS" | tr '\n' '|')"
+  chk "M1: the mock's python is a launcher with one python child, as the real tail's two pythons" bash -c '[ "$(echo "$1" | grep -c .)" = 1 ] && echo "$1" | grep -qiE "^[0-9]+ python"' _ "$KIDS"
   w=$(ps_walk); rw=$?
   out "info M1 walk: $(echo "$w" | tr '\n' '|' | cut -c1-400)"
   chk "M1: ps_walk finds python, script bash and cmd.exe, ends nothing (rc 0)" bash -c '[ "$1" = 0 ] && echo "$2" | grep -qE "^python [0-9]+; script bash [0-9]+; cmd.exe [0-9]+$"' _ "$rw" "$w"
+  chk "M1: ps_walk lists the python's child" bash -c '[ -n "$3" ] && echo "$2" | grep -qE "^children of the python:( |.*, )$3 [Pp]ython"' _ "$rw" "$w" "$CK"
   echo "  h13 nk totals: mock, the boundary line" >> "$TL/rls.log"
   bounded 15 watch_h13; rwh=$?
   chk "M1: watch_h13 returns on the boundary line" [ $rwh = 0 ]
@@ -228,8 +262,10 @@ start_tail M1 && {
   out "info M1 kill.log: $(tr '\n' '|' < "$HT/kill.log" | cut -c1-500)"
   chk "M1: ps_kill rc 0" [ $rk = 0 ]
   chk "M1: kill_tail ended cmd.exe first, not its tree" grep -qE '^ended cmd.exe [0-9]+, not its tree' "$HT/kill.log"
+  chk "M1: kill_tail names the child it had to end" bash -c '[ -n "$2" ] && grep -qE "^children of the python:( |.*, )$2 [Pp]ython" "$1"' _ "$HT/kill.log" "$CK"
   chk "M1: kill_tail reports the python, its bash chain and the cmd.exe ended" grep -q '^all of the python, its bash chain and the cmd.exe ended' "$HT/kill.log"
   sleep 20
+  chk "M1: the python's child is gone, by its pid" bash -c '[ -n "$1" ] && [ -z "$2" ]' _ "$CK" "$(w_info "$CK")"
   chk "M1: no process of the mock tree is left" gone M1
   chk "M1: the heartbeat stopped" hb_stopped
   chk "M1: no tail.done 20 s after the kill" [ ! -e "$OD/tail.done" ]
@@ -241,7 +277,7 @@ start_tail M1 && {
 # ---- M2: boundary line absent
 start_tail M2 && {
   ok "M2: started by Win32_Process.Create as conhost > cmd.exe /c d100000_tail.cmd, heartbeat grows"
-  PINFO=$(w_info "$PYP")
+  PINFO=$(w_info "$PYP"); CK2=$(w_kids "$PYP" | awk 'NF {print $1; exit}'); CINFO=$(w_info "$CK2")
   n=$(w_procs M2 | wc -l)
   out "info M2 processes of its tree: $n"
   chk "control M2: the process detector sees the live mock's processes (so M1's 'none left' can fail)" [ "$n" -ge 3 ]
@@ -251,6 +287,7 @@ start_tail M2 && {
   ps_walk > /dev/null 2>&1; rw=$?
   chk "M2: ps_walk finds the chain intact (rc 0)" [ $rw = 0 ]
   chk "M2: the python is the same process (creation time and command line)" [ "$(w_info "$PYP")" = "$PINFO" ]
+  chk "M2: the python's child is the same process (pid, creation time, command line)" bash -c '[ -n "$1" ] && [ "$1" = "$2" ]' _ "$CINFO" "$(w_info "$CK2")"
   chk "M2: the heartbeat grows" hb_grows
   chk "M2: no tail.done, no hats.took_over" bash -c '[ ! -e "$1/tail.done" ] && [ ! -e "$1/hats.took_over" ]' _ "$OD"
   guards M2
@@ -258,6 +295,7 @@ start_tail M2 && {
   chk "M2: the cleanup ps_kill rc 0" [ $rk = 0 ]
   sleep 20
   chk "M2: no tail.done after the cleanup" bash -c '[ ! -e "$1/tail.done" ]' _ "$OD"
+  chk "M2: the python's child is gone after the cleanup, by its pid" bash -c '[ -n "$1" ] && [ -z "$2" ]' _ "$CK2" "$(w_info "$CK2")"
   chk "M2: no process of the mock tree is left after the cleanup" gone M2
 }
 

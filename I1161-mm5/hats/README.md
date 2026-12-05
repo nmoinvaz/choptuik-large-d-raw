@@ -15,9 +15,9 @@ Read `HATS_PROCEDURE.md` first: arming on win2, what the log shows, disarming, t
 | `win2/d100000_hats_win2.sh` | waits for the tail's h13 end, ends the tail, makes and re-converges the hats state, restarts the tail |
 | `win2/start_d100000_hats.ps1` | `[-DryRun] [-Restart]`: launch checks, then arms the script outside any terminal |
 | `win2/kill_tail.ps1` | the tail's process chain, and with `-Kill` its end without writing `tail.done` |
-| `win2/test_kill_win2.sh`, `test_kill_win2.expected` | runs on win2 before arming: `kill_tail.ps1` and the wait on mock tails started as the tail is (HATS_PROCEDURE.md 2a); 30 expected `ok`/`control` lines; NOT yet run on Windows |
-| `win2/test_kill_win2_emu.sh`, `win2/test_kill_win2_emu/` | Mac self-test of that script's own checks (POSIX emulation of the Windows calls): the clean run passes, each of three planted faults fails it; stored outputs |
-| `win2/test_hats_mock.sh` | Mac mock of the script, stubs for the Windows calls: 72 checks, 16 scenarios, each failure path forced |
+| `win2/test_kill_win2.sh`, `test_kill_win2.expected` | runs on win2 before arming: `kill_tail.ps1` and the wait on mock tails started as the tail is (HATS_PROCEDURE.md 2a); 36 expected `ok`/`control` lines (it also checks the launcher-and-child pair of pythons); NOT yet run on Windows; run only after t5's gates 1 and 4 pass |
+| `win2/test_kill_win2_emu.sh`, `win2/test_kill_win2_emu/` | Mac self-test of that script's own checks (POSIX emulation of the Windows calls): the clean run passes, each of four planted faults fails it; stored outputs |
+| `win2/test_hats_mock.sh` | Mac mock of the script, stubs for the Windows calls: 78 checks, 18 scenarios, each failure path forced |
 | `tools/` | copies of the four tools on the branch, as win2 fetches them |
 | `controls.sh`, `controls/` | the tools' controls at D 50000 and their stored outputs (30 controls, every output equal to the stored one) |
 | `make_pins.sh` | after any edit: re-writes the blob pins in the script and the ps1 |
