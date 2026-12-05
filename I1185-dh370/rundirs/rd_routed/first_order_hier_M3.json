@@ -1,0 +1,51 @@
+{
+ "bar": {
+  "ok": 10.0,
+  "watch": 1.0
+ },
+ "dps": 50,
+ "sites": [
+  {
+   "func": "np.linalg.norm",
+   "where": "first_order_hier.py:389",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 5.003120355062394e-17,
+   "max_err_result": 5.003120355062394e-17,
+   "max_cond": 1.0,
+   "shapes": [
+    [
+     2
+    ]
+   ],
+   "tol": null,
+   "err_last": 5.003120355062394e-17,
+   "cond_last": 1.0,
+   "by_via": {
+    "main": {
+     "audited": 1,
+     "max_err": 5.003120355062394e-17,
+     "max_err_result": 5.003120355062394e-17,
+     "max_cond": 1.0
+    }
+   },
+   "rows": [
+    {
+     "func": "np.linalg.norm",
+     "where": "first_order_hier.py:389",
+     "via": "main",
+     "shape": [
+      2
+     ],
+     "cond": 1.0,
+     "err": 5.003120355062394e-17,
+     "err_result": 5.003120355062394e-17,
+     "reference": "exact"
+    }
+   ],
+   "err_median": 5.003120355062394e-17,
+   "err_p90": 5.003120355062394e-17
+  }
+ ],
+ "skipped": []
+}

@@ -1,0 +1,163 @@
+# callers of the shared functions (git grep), main fc8af861 + the change
+## resummed(
+solver/inner_amp/planted_estimators.py:112:    the middle node is also offered under the key 1.0, which resummed() hard-codes for kbar."""
+solver/inner_amp/planted_estimators.py:122:            res = entire_cert.resummed(S, Kmax)
+solver/proof/entire_cert.py:237:    res = resummed(S, K)
+## crossings(
+solver/inner_amp/planted_estimators.py:64:    above, below = plot_selection.crossings(dirpath)
+solver/inner_amp/planted_estimators.py:142:            above, below = quad_crossings(d)
+solver/inner_amp/planted_estimators.py:146:            try:                                                # the arg part alone (crossings() computes 
+solver/inner_amp/planted_estimators.py:167:            lin = linear_crossings(d)
+solver/inner_amp/planted_estimators.py:171:            pc, n = pade_crossings(d)
+solver/matter/ell_guess.py:45:    Tk = crossings(T, chi0)
+solver/plot_selection.py:151:    above, below9 = crossings(SCAN, SCAN_FILES)
+solver/plot_selection_zoom.py:41:    above, below14 = crossings(SCAN, SCAN_FILES)
+solver/scratch/eeg_test.py:18:    cr = crossings(B, Dl)
+## ratio_law(
+solver/harmony/stokes/real_zeros.py:9:kap, beta, C = Z.ratio_law(sig, lo=12)
+solver/inner_amp/pade_farend.py:248:    return complex(pp.ratio_law([mp.mpc(z) for z in sig], 12, 21)[0])
+solver/inner_amp/pade_geometry.py:300:    kap, beta = pp.ratio_law([mp.mpc(z) for z in sig], lo, hi)
+solver/inner_amp/pade_second_set.py:381:        rec["ratio12_21"] = complex(pp.ratio_law([mp.mpc(z) for z in sig[:N23]], 12, 21)[0])
+solver/inner_amp/pade_twin_end.py:137:        kap, beta = pp.ratio_law(s, 12, 21)
+solver/inner_amp/planted_plants.py:242:            kap, beta = ratio_law(sig)
+solver/proof/entire_cert.py:235:    ratio_law(S)
+## truth_of(
+solver/inner_amp/planted_k14.py:584:            truth, xr = truth_of(funcs)
+solver/inner_amp/planted_k14.py:605:            truth, xr = truth_of(funcs)
+solver/inner_amp/planted_k14.py:795:        truth, _ = truth_of(funcs)
+solver/inner_amp/planted_k15.py:318:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k15.py:324:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k15.py:481:            truth, xr = K14.truth_of(funcs)
+solver/inner_amp/planted_k16.py:326:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k16.py:332:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k16.py:339:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k16.py:514:            truth, xr = K14.truth_of(funcs)
+solver/inner_amp/planted_k17.py:341:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k17.py:347:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k17.py:353:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k17.py:360:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k17.py:542:            truth, xr = K14.truth_of(funcs)
+solver/inner_amp/planted_k17_dry.py:35:    truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k18.py:344:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k18.py:350:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k18.py:356:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k18.py:362:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k18.py:369:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k18.py:551:            truth, xr = K14.truth_of(funcs)
+solver/inner_amp/planted_k18_dry.py:35:    truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k19.py:619:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k19.py:625:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k19.py:631:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k19.py:637:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k19.py:643:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k19.py:650:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k19.py:838:            truth, xr = K14.truth_of(funcs)
+solver/inner_amp/planted_k19_dry.py:35:    truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k20.py:425:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k20.py:431:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k20.py:437:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k20.py:443:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k20.py:449:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k20.py:455:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k20.py:462:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k20.py:645:            truth, xr = K14.truth_of(funcs)
+solver/inner_amp/planted_k20_dry.py:36:    truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k21.py:411:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k21.py:417:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k21.py:423:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k21.py:429:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k21.py:435:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k21.py:441:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k21.py:447:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k21.py:454:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k21.py:649:            truth, xr = K14.truth_of(funcs)
+solver/inner_amp/planted_k21_dry.py:36:    truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k22.py:413:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k22.py:419:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k22.py:425:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k22.py:431:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k22.py:437:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k22.py:443:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k22.py:449:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k22.py:455:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k22.py:462:        truth, _ = K14.truth_of(funcs)
+solver/inner_amp/planted_k22.py:644:            truth, xr = K14.truth_of(funcs)
+solver/inner_amp/planted_k22_dry.py:36:    truth, _ = K14.truth_of(funcs)
+## best_wt(
+solver/inner_amp/planted_k13.py:180:            bw = PO.best_wt(scan)
+solver/inner_amp/planted_k14.py:572:        bw = PO.best_wt(scan)
+solver/inner_amp/planted_k15.py:469:        bw = PO.best_wt(scan)
+solver/inner_amp/planted_k16.py:502:        bw = PO.best_wt(scan)
+solver/inner_amp/planted_k17.py:530:        bw = PO.best_wt(scan)
+solver/inner_amp/planted_k18.py:539:        bw = PO.best_wt(scan)
+solver/inner_amp/planted_k19.py:826:        bw = PO.best_wt(scan)
+solver/inner_amp/planted_k20.py:633:        bw = PO.best_wt(scan)
+solver/inner_amp/planted_k21.py:637:        bw = PO.best_wt(scan)
+solver/inner_amp/planted_k22.py:632:        bw = PO.best_wt(scan)
+solver/inner_amp/planted_post.py:106:            chk[key] = {"scan": scan, "best_wt": best_wt(scan)}
+## G_at(
+solver/inner_amp/planted_k14.py:779:            km[key] = [{"kbar": [m[0], m[1]], "obj": m[2], "G": G_at(nodes, mp.mpc(m[0], m[1]), K)} for m in mins[
+solver/inner_amp/planted_k15.py:590:        ms = [{"kbar": [m[0], m[1]], "obj": m[2], "G": K14.G_at(rn, mp.mpc(m[0], m[1]), K)} for m in mins[:6]]
+solver/inner_amp/planted_k16.py:622:        ms = [{"kbar": [m[0], m[1]], "obj": m[2], "G": K14.G_at(rn, mp.mpc(m[0], m[1]), K)} for m in mins[:6]]
+solver/inner_amp/planted_k17.py:650:        ms = [{"kbar": [m[0], m[1]], "obj": m[2], "G": K14.G_at(rn, mp.mpc(m[0], m[1]), K)} for m in mins[:6]]
+solver/inner_amp/planted_k18.py:659:        ms = [{"kbar": [m[0], m[1]], "obj": m[2], "G": K14.G_at(rn, mp.mpc(m[0], m[1]), K)} for m in mins[:6]]
+solver/inner_amp/planted_k19.py:946:        ms = [{"kbar": [m[0], m[1]], "obj": m[2], "G": K14.G_at(rn, mp.mpc(m[0], m[1]), K)} for m in mins[:6]]
+solver/inner_amp/planted_k20.py:752:        ms = [{"kbar": [m[0], m[1]], "obj": m[2], "G": K14.G_at(rn, mp.mpc(m[0], m[1]), K)} for m in mins[:6]]
+solver/inner_amp/planted_k21.py:756:        ms = [{"kbar": [m[0], m[1]], "obj": m[2], "G": K14.G_at(rn, mp.mpc(m[0], m[1]), K)} for m in mins[:6]]
+solver/inner_amp/planted_k22.py:751:        ms = [{"kbar": [m[0], m[1]], "obj": m[2], "G": K14.G_at(rn, mp.mpc(m[0], m[1]), K)} for m in mins[:6]]
+## arc_completion(
+solver/inner_amp/planted_k13.py:119:        preds[c_arc_name(kind, wt)] = PO.arc_completion(kind, wt)[0]
+solver/inner_amp/planted_k13.py:182:            nodes, info, truth = PO.arc_completion(kind, f"{bw:.5f}", kc=13, real=real, funcs=funcs)
+solver/inner_amp/planted_k14.py:360:        nodes, info, truth = PO.arc_completion(kind, f"{stored[name]['best_wt']:.5f}", kc=13, real=real13, funcs=f
+solver/inner_amp/planted_k14.py:574:        nodes, info, truth = PO.arc_completion(kind, f"{bw:.5f}", kc=14, real=real, funcs=funcs)
+solver/inner_amp/planted_k15.py:313:        nodes, info, truth = PO.arc_completion(kind, f"{stored[name]['best_wt']:.5f}", kc=14, real=real14, funcs=f
+solver/inner_amp/planted_k15.py:471:        nodes, info, truth = PO.arc_completion(kind, f"{bw:.5f}", kc=15, real=real, funcs=funcs)
+solver/inner_amp/planted_k16.py:321:        nodes, info, truth = PO.arc_completion(kind, f"{stored15[name]['best_wt']:.5f}", kc=15, real=real15, funcs
+solver/inner_amp/planted_k16.py:504:        nodes, info, truth = PO.arc_completion(kind, f"{bw:.5f}", kc=16, real=real, funcs=funcs)
+solver/inner_amp/planted_k17.py:336:        nodes, info, truth = PO.arc_completion(kind, f"{stored16[name]['best_wt']:.5f}", kc=16, real=real16, funcs
+solver/inner_amp/planted_k17.py:532:        nodes, info, truth = PO.arc_completion(kind, f"{bw:.5f}", kc=17, real=real, funcs=funcs)
+solver/inner_amp/planted_k18.py:339:        nodes, info, truth = PO.arc_completion(kind, f"{stored17[name]['best_wt']:.5f}", kc=17, real=real17, funcs
+solver/inner_amp/planted_k18.py:541:        nodes, info, truth = PO.arc_completion(kind, f"{bw:.5f}", kc=18, real=real, funcs=funcs)
+solver/inner_amp/planted_k19.py:614:        nodes, info, truth = PO.arc_completion(kind, f"{stored18[name]['best_wt']:.5f}", kc=18, real=real18, funcs
+solver/inner_amp/planted_k19.py:828:        nodes, info, truth = PO.arc_completion(kind, f"{bw:.5f}", kc=19, real=real, funcs=funcs)
+solver/inner_amp/planted_k20.py:420:        nodes, info, truth = PO.arc_completion(kind, f"{stored19[name]['best_wt']:.5f}", kc=19, real=real19, funcs
+solver/inner_amp/planted_k20.py:635:        nodes, info, truth = PO.arc_completion(kind, f"{bw:.5f}", kc=20, real=real, funcs=funcs)
+solver/inner_amp/planted_k21.py:406:        nodes, info, truth = PO.arc_completion(kind, f"{stored20[name]['best_wt']:.5f}", kc=20, real=real20, funcs
+solver/inner_amp/planted_k21.py:639:        nodes, info, truth = PO.arc_completion(kind, f"{bw:.5f}", kc=21, real=real, funcs=funcs)
+solver/inner_amp/planted_k22.py:408:        nodes, info, truth = PO.arc_completion(kind, f"{stored21[name]['best_wt']:.5f}", kc=21, real=real21, funcs
+solver/inner_amp/planted_k22.py:634:        nodes, info, truth = PO.arc_completion(kind, f"{bw:.5f}", kc=22, real=real, funcs=funcs)
+solver/inner_amp/planted_post.py:111:            nodes, info, truth = arc_completion(kind, bw)
+solver/inner_amp/planted_post.py:123:        nodes, info, truth = arc_completion(kind, wt)
+## \.completion(
+solver/inner_amp/planted_k13.py:117:        preds[kind] = PP.completion(kind)[0]
+solver/inner_amp/planted_k13.py:186:            nodes, funcs, info, truth = PP.completion(kind, real=real, kc=13)
+solver/inner_amp/planted_k14.py:260:        nodes, _, info, truth = PP.completion("C-EXP")
+solver/inner_amp/planted_k14.py:355:        nodes, funcs, info, truth = PP.completion(kind, real=real13, kc=13)
+solver/inner_amp/planted_k14.py:565:        nodes, funcs, info, truth = PP.completion(kind, real=real, kc=14)
+solver/inner_amp/planted_k14.py:773:                    nodes = PP.completion("C-EXP")[0]
+solver/inner_amp/planted_k15.py:205:        nodes, _, info, truth = PP.completion("C-EXP")
+solver/inner_amp/planted_k15.py:308:        nodes, funcs, info, truth = PP.completion(kind, real=real14, kc=14)
+solver/inner_amp/planted_k15.py:462:        nodes, funcs, info, truth = PP.completion(kind, real=real, kc=15)
+solver/inner_amp/planted_k16.py:211:        nodes, _, info, truth = PP.completion("C-EXP")
+solver/inner_amp/planted_k16.py:316:        nodes, funcs, info, truth = PP.completion(kind, real=real15, kc=15)
+solver/inner_amp/planted_k16.py:495:        nodes, funcs, info, truth = PP.completion(kind, real=real, kc=16)
+solver/inner_amp/planted_k17.py:225:        nodes, _, info, truth = PP.completion("C-EXP")
+solver/inner_amp/planted_k17.py:331:        nodes, funcs, info, truth = PP.completion(kind, real=real16, kc=16)
+solver/inner_amp/planted_k17.py:523:        nodes, funcs, info, truth = PP.completion(kind, real=real, kc=17)
+solver/inner_amp/planted_k18.py:227:        nodes, _, info, truth = PP.completion("C-EXP")
+solver/inner_amp/planted_k18.py:334:        nodes, funcs, info, truth = PP.completion(kind, real=real17, kc=17)
+solver/inner_amp/planted_k18.py:532:        nodes, funcs, info, truth = PP.completion(kind, real=real, kc=18)
+solver/inner_amp/planted_k19.py:434:        nodes, _, info, truth = PP.completion("C-EXP")
+solver/inner_amp/planted_k19.py:609:        nodes, funcs, info, truth = PP.completion(kind, real=real18, kc=18)
+solver/inner_amp/planted_k19.py:819:        nodes, funcs, info, truth = PP.completion(kind, real=real, kc=19)
+solver/inner_amp/planted_k20.py:307:        nodes, _, info, truth = PP.completion("C-EXP")
+solver/inner_amp/planted_k20.py:415:        nodes, funcs, info, truth = PP.completion(kind, real=real19, kc=19)
+solver/inner_amp/planted_k20.py:626:        nodes, funcs, info, truth = PP.completion(kind, real=real, kc=20)
+solver/inner_amp/planted_k21.py:291:        nodes, _, info, truth = PP.completion("C-EXP")
+solver/inner_amp/planted_k21.py:401:        nodes, funcs, info, truth = PP.completion(kind, real=real20, kc=20)
+solver/inner_amp/planted_k21.py:630:        nodes, funcs, info, truth = PP.completion(kind, real=real, kc=21)
+solver/inner_amp/planted_k22.py:292:        nodes, _, info, truth = PP.completion("C-EXP")
+solver/inner_amp/planted_k22.py:403:        nodes, funcs, info, truth = PP.completion(kind, real=real21, kc=21)
+solver/inner_amp/planted_k22.py:625:        nodes, funcs, info, truth = PP.completion(kind, real=real, kc=22)
+solver/inner_amp/planted_run.py:144:        nodes, _, info, truth = PP.completion(kind)
+solver/inner_amp/planted_run.py:208:    nodes, _, info, truth = PP.completion("C-W1")

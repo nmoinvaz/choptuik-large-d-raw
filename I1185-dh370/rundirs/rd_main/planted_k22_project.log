@@ -1,0 +1,18 @@
+float64_audit: np.log10    ()               cond  2.48e-01  err  5.92e-17  err_result  5.92e-17  at planted_k22.py:676 via main>stage_project
+float64_audit: np.log10    ()               cond  2.09e-01  err  3.04e-17  err_result  3.04e-17  at planted_k22.py:676 via main>stage_project
+float64_audit: np.log10    ()               cond  1.81e-01  err  4.47e-17  err_result  4.47e-17  at planted_k22.py:676 via main>stage_project
+float64_audit: np.log10    ()               cond  8.13e-02  err  7.39e-17  err_result  7.39e-17  at planted_k22.py:676 via main>stage_project
+float64_audit: np.polyfit  (18, 2)          cond  3.77e+01  err  2.08e-15  err_result  2.08e-15  at planted_k22.py:676 via main>stage_project
+float64_audit: np.polyfit  (19, 2)          cond  3.87e+01  err  1.39e-16  err_result  4.18e-16  at planted_k22.py:676 via main>stage_project
+float64_audit: np.sqrt     ()               cond  5.00e-01  err  6.84e-17  err_result  6.84e-17  at planted_k22.py:715 via main>stage_project
+float64_audit: np.sqrt     ()               cond  5.00e-01  err  6.84e-17  err_result  6.84e-17  at planted_k22.py:715 via main>stage_project
+float64_audit: np.sqrt     ()               cond  5.00e-01  err  6.84e-17  err_result  6.84e-17  at planted_k22.py:715 via main>stage_project
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  2.60e-12  err_result  1.54e-11  at planted_k22.py:719 via main>stage_project
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  2.60e-12  err_result  1.54e-11  at planted_k22.py:719 via main>stage_project
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  2.57e-12  err_result  1.53e-11  at planted_k22.py:719 via main>stage_project
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  2.60e-12  err_result  1.54e-11  at planted_k22.py:719 via main>stage_project
+float64_audit: 56 calls audited at 4 sites, 0 tolerance sites, 0 calls not audited
+float64_audit:   worst np.polyfit             err  2.60e-12 err_result  1.54e-11 cond  8.62e+04 (6 of 20 calls audited) at planted_k22.py:719
+float64_audit:   worst np.polyfit             err  2.08e-15 err_result  2.08e-15 cond  3.87e+01 (2 of 2 calls audited) at planted_k22.py:676
+float64_audit:   worst np.log10               err  7.39e-17 err_result  7.39e-17 cond  2.48e-01 (21 of 37 calls audited) at planted_k22.py:676
+float64_audit:   worst np.sqrt                err  6.84e-17 err_result  6.84e-17 cond  5.00e-01 (27 of 1320 calls audited) at planted_k22.py:715

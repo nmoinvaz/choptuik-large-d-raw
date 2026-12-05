@@ -1,0 +1,40 @@
+== committed
+  k20_stages       166 rows, coverage {'partial': 166}, stages_no_calls 'plants;real;recomplete'
+      err 3.52e-12 (np.polyfit at planted_plants.py:300); err_result 1.02e-10 (np.polyfit at planted_plants.py:300); min margin 284, min margin_result 9.82
+      verdict {'OK': 166}; verdict_result {'OK': 159, 'WATCH': 7}; tolerance verdict {}
+  k22_stages       188 rows, coverage {'partial': 188}, stages_no_calls 'plants;real;recomplete'
+      err 2.60e-12 (np.polyfit at planted_k22.py:719); err_result 1.54e-11 (np.polyfit at planted_k22.py:719); min margin 38.4, min margin_result 6.48
+      verdict {'OK': 188}; verdict_result {'OK': 180, 'WATCH': 8}; tolerance verdict {}
+  selection_range   32 rows, coverage {'partial': 32}, stages_no_calls 'planted_k22.py:plants;planted_k22.py:real;planted_k22.py:recomplete;planted_k21.py:plants;planted_k21.py:real;planted_k21.py:recomplete;planted_k20.py:plants;planted_k20.py:real;planted_k20.py:recomplete;planted_k19.py:plants;planted_k19.py:recomplete'
+      err 3.96e-12 (np.polyfit at planted_plants.py:300); err_result 2.60e-11 (np.polyfit at planted_plants.py:300); min margin 2.53e+04, min margin_result 982
+      verdict {'OK': 32}; verdict_result {'OK': 32}; tolerance verdict {}
+== before
+  k20_stages       166 rows, coverage {'complete': 166}, stages_no_calls ''
+      err 3.85e-08 (np.polyfit at planted_post.py:89); err_result 3.85e-08 (np.polyfit at planted_post.py:89); min margin 0.0259, min margin_result 0.0259
+      verdict {'OK': 141, 'WATCH': 16, 'BAD': 9}; verdict_result {'OK': 141, 'WATCH': 16, 'BAD': 9}; tolerance verdict {}
+  k22_stages       188 rows, coverage {'complete': 188}, stages_no_calls ''
+      err 4.09e-08 (np.polyfit at planted_post.py:89); err_result 4.09e-08 (np.polyfit at planted_post.py:89); min margin 0.00244, min margin_result 0.00244
+      verdict {'OK': 140, 'WATCH': 29, 'BAD': 19}; verdict_result {'OK': 140, 'WATCH': 29, 'BAD': 19}; tolerance verdict {}
+  selection_range   32 rows, coverage {'partial': 32}, stages_no_calls 'planted_k21.py:plants;planted_k21.py:real;planted_k21.py:recomplete;planted_k19.py:plants;planted_k19.py:recomplete'
+      err 4.09e-08 (np.polyfit at planted_post.py:89); err_result 4.09e-08 (np.polyfit at planted_post.py:89); min margin 2.44, min margin_result 2.44
+      verdict {'OK': 28, 'WATCH': 4}; verdict_result {'OK': 28, 'WATCH': 4}; tolerance verdict {}
+== after
+  k20_stages       166 rows, coverage {'complete': 166}, stages_no_calls ''
+      err 5.39e-12 (np.polyfit at entire_cert.py:190); err_result 8.79e-11 (np.polyfit at entire_cert.py:190); min margin 186, min margin_result 9.42
+      verdict {'OK': 166}; verdict_result {'OK': 159, 'WATCH': 7}; tolerance verdict {}
+  k22_stages       188 rows, coverage {'complete': 188}, stages_no_calls ''
+      err 5.39e-12 (np.polyfit at entire_cert.py:190); err_result 8.79e-11 (np.polyfit at entire_cert.py:190); min margin 18.6, min margin_result 0.942
+      verdict {'OK': 188}; verdict_result {'OK': 177, 'WATCH': 3, 'BAD': 8}; tolerance verdict {}
+  selection_range   32 rows, coverage {'complete': 32}, stages_no_calls ''
+      err 5.39e-12 (np.polyfit at entire_cert.py:190); err_result 8.79e-11 (np.polyfit at entire_cert.py:190); min margin 1.86e+04, min margin_result 942
+      verdict {'OK': 32}; verdict_result {'OK': 32}; tolerance verdict {}
+== ext3
+  k20_stages       166 rows, coverage {'complete': 166}, stages_no_calls ''
+      err 1.05e-16 (np.log10 at planted_k20.py:677); err_result 1.05e-16 (np.log10 at planted_k20.py:677); min margin 9.51e+06, min margin_result 9.51e+06
+      verdict {'OK': 166}; verdict_result {'OK': 166}; tolerance verdict {}
+  k22_stages       188 rows, coverage {'complete': 188}, stages_no_calls ''
+      err 1.05e-16 (np.log10 at planted_k22.py:676); err_result 1.05e-16 (np.log10 at planted_k22.py:676); min margin 9.51e+05, min margin_result 9.51e+05
+      verdict {'OK': 188}; verdict_result {'OK': 188}; tolerance verdict {}
+  selection_range   32 rows, coverage {'complete': 32}, stages_no_calls ''
+      err 2.64e-12 (np.polyfit at planted_k19.py:913); err_result 1.57e-11 (np.polyfit at planted_k19.py:913); min margin 3.79e+04, min margin_result 6.38e+03
+      verdict {'OK': 32}; verdict_result {'OK': 32}; tolerance verdict {}

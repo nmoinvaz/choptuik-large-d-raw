@@ -1,0 +1,9 @@
+runs2: the 117 runs of #1175 step 3 behind data/float64_audit.csv of branch wip/i1175-audit.
+- 63 runs as in runs/ (step 3, main 906de79c, audit code of that branch, which has not changed).
+- RERUN1_names.txt (54 runs): rerun on main 85eff963 in a fresh tree (the scripts whose import closure holds a file that main changed since 906de79c:
+  final_fit.py, singularity_type.py, planted_k19.py, ell_fit.py, sigdss_etac.py, dd_parts.py, lam_singularity.py). specs.txt has the arguments the files'
+  docstrings now give: planted_k19 stages `--nodes scan41J1250`, ell_fit `l1_kc23r 5,6 3`, sigdss_etac `0.195`.
+- RERUN2_names.txt (10 runs): rerun on main 5f6039a5 (lam_fold_fit.py of 870dd2e0, export_delta_all.py and freezing_cut.py of 47a14ae7).
+- pilot_check_numbers.json/.log: check_numbers.py (2434 items, 108 checks) under float64_audit.py on main 5f6039a5. items.json: its items.
+Rebuild: python3 solver/proof/float64_audit_table.py items.json data/float64_audit_inventory.json runs2 runs2/pilot_check_numbers.json data/float64_audit_not_run.json OUT.csv RUNS.csv
+reproduces data/float64_audit.csv and data/float64_audit_runs.csv byte for byte.

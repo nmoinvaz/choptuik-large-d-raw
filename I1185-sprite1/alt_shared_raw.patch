@@ -1,0 +1,64 @@
+diff --git a/solver/proof/entire_cert.py b/solver/proof/entire_cert.py
+index baee150..8d4cf11 100644
+--- a/solver/proof/entire_cert.py
++++ b/solver/proof/entire_cert.py
+@@ -31,8 +31,6 @@ import mpmath as mp
+ import numpy as np
+ from scipy.optimize import minimize
+ 
+-import la
+-
+ mp.mp.dps = 60
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ SCAN = os.path.join(HERE, "..", "inner_amp", "scan25phys")
+@@ -189,7 +187,7 @@ def resummed(S, Kmax):
+         zs = {wf: mp.findroot(poly(gcoef(S[wf], kb, K)), mp.mpc(X0, 0)) for wf in WFS}
+         im = [float(mp.im(mp.sqrt(zs[w]))) for w in WFS]
+         re = [float(mp.re(mp.sqrt(zs[w]))) for w in WFS]
+-        c = la.polyfit(WFS, im, 2)
++        c = np.polyfit(WFS, im, 2)
+         r = [x.real for x in np.roots(c) if abs(x.imag) < 1e-12 and 0.97 < x.real < 1.03]
+         out[K] = (kb, r)
+         print(f"   K {K}: kbar {mp.nstr(kb, 5)}, last terms {last:.1e}; A0(w_inf) = {re[1]:.6f}{im[1]:+.6f}i;"
+diff --git a/solver/plot_selection.py b/solver/plot_selection.py
+index dcff54c..7f57164 100644
+--- a/solver/plot_selection.py
++++ b/solver/plot_selection.py
+@@ -33,7 +33,6 @@ import mpmath as mp
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, HERE)
+ sys.path.insert(0, os.path.join(HERE, "inner_amp"))
+-sys.path.append(os.path.join(HERE, "proof"))
+ from plot_delta import BAND, GRID, INK, INK_SOFT, SERIES, SURFACE, Svg, esc, marker  # noqa: E402
+ from arg_crossing import taus  # noqa: E402
+ 
+@@ -82,8 +81,7 @@ def crossings(scandir, pattern="*.json"):
+ 
+     def root(vals):                     # quadratic through the three points
+         import numpy as np
+-        import la
+-        c = la.polyfit(ws, vals, 2)
++        c = np.polyfit(ws, vals, 2)
+         rts = [x.real for x in np.roots(c) if abs(x.imag) < 1e-12 and ws[0] - 0.03 < x.real < ws[-1] + 0.03]
+         return min(rts, key=lambda x: abs(x - 1)) if rts else None
+     above = {k: root([float(mp.arg(t[k]) / mp.pi) % 2 - 1 for _, t in rows]) for k in range(4, len(rows[0][1]))}
+diff --git a/solver/proof/check_la_sites.py b/solver/proof/check_la_sites.py
+index 60b8388..9b4b062 100644
+--- a/solver/proof/check_la_sites.py
++++ b/solver/proof/check_la_sites.py
+@@ -183,6 +183,15 @@ EXEMPT.update({
+     ("../inner_amp/planted_k14.py", "<module>", "from scipy.optimize import minimize"): "Nelder-Mead on the scalar objective of entire_cert's kbar (the "
+         "last two terms of G_K at X0, evaluated in mpmath at 60 digits and rounded once to float64): no linear algebra, and the minimum is set by the "
+         "tolerances given (xatol 1e-7, fatol 1e-15), which float64_audit.py records as a tolerance row, not by float64 conditioning (#1185)",
++    ("entire_cert.py", "resummed", "np.polyfit"): "the quadratic through Im sqrt of the zero of G_K at the three nodes: its real zero is printed to 5 digits "
++        "(the logs that p5_sigma20, 21 and 22 read) and is the estimator G that planted_estimators stores. cond 8.6e4, float64 vs double-double 5.4e-12 at most "
++        "(1.1e-10 against the result) over the plants, real and ring stages of K = 20 and 22 (float64_audit.py). A run with it through la.polyfit moves the rows of "
++        "k19_stages by at most 4.4e-8 of their last digit, k20_stages 2.2e-8, k21_stages 2.2e-6, k22_stages 1e-5 and selection_range 2.2e-9, and the three logs "
++        "are byte for byte the same (#1185). The audit's err_result for the checks that run it is WATCH or BAD on rows whose path does not touch it",
++    ("../plot_selection.py", "root", "np.polyfit"): "the quadratic through the three nodes' arg(tau_k)/pi, the crossings estimator of the plants and of the "
++        "README's selection.svg: cond 8.6e4, float64 vs double-double 4.2e-12 at most (3.0e-11 against the result) over 243 to 1395 calls per stage of K = 20 and 22 "
++        "(float64_audit.py). A run with it through la.polyfit moves the rows named for entire_cert.py by no more than those amounts, and selection.svg and "
++        "selection_zoom.svg are byte for byte the same (#1185)",
+     ("b3_gevrey_certificate.py", "main", "math.log"): "the line printed after the certified verdict: the interval where |2 Phi(x)| < "
+         "t1, scanned in float64 steps of 1e-5 and printed to 5 digits; the certificate (Phi(t1, V) <= V, balls) has no site",
+     ("b3_gevrey_certificate.py", "main", "importlib.util.module_from_spec"): "loads b3_outer_m1.py for the check against the "

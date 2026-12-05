@@ -1,0 +1,18 @@
+float64_audit: np.linalg.lstsq (26, 12)         cond  6.73e+04  err  1.81e-13  err_result  1.70e-12  at planted_plants.py:135 via main>stage_plants>__init__>fit
+float64_audit: np.linalg.lstsq (26, 12)         cond  6.96e+04  err  3.55e-13  err_result  1.97e-12  at planted_plants.py:135 via main>stage_plants>__init__>fit
+float64_audit: np.linalg.lstsq (26, 12)         cond  7.52e+04  err  6.20e-13  err_result  1.68e-12  at planted_plants.py:135 via main>stage_plants>__init__>fit
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  8.95e-13  err_result  1.90e-12  at plot_selection.py:84 via main>stage_plants>run_plant>run_all>quad_crossings>crossings>root
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  3.61e-12  err_result  4.77e-12  at plot_selection.py:84 via main>stage_plants>run_plant>run_all>quad_crossings>crossings>root
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  1.57e-12  err_result  4.99e-12  at plot_selection.py:84 via main>stage_plants>run_plant>run_all>quad_crossings>crossings>root
+float64_audit: scipy.optimize.minimize tolerance rel None abs None (given {'xatol': 1e-07, 'fatol': 1e-15}, defaults {}) at entire_cert.py:177
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  5.31e-12  err_result  1.76e-11  at entire_cert.py:190 via main>stage_plants>run_plant>run_all>factored>resummed
+float64_audit: scipy.optimize.minimize tolerance rel None abs None (given {'xatol': 1e-07, 'fatol': 1e-15}, defaults {}) at entire_cert.py:177
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  3.47e-12  err_result  5.02e-12  at entire_cert.py:190 via main>stage_plants>run_plant>run_all>factored>resummed
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  2.56e-12  err_result  1.85e-11  at entire_cert.py:190 via main>stage_plants>run_plant>run_all>factored>resummed
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  5.72e-12  err_result  1.78e-10  at planted_plants.py:300 via main>stage_plants>completion
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  4.80e-12  err_result  8.30e-12  at planted_plants.py:300 via main>stage_plants>completion
+float64_audit: 25 calls audited at 4 sites, 1 tolerance sites, 0 calls not audited
+float64_audit:   worst np.polyfit             err  5.72e-12 err_result  1.78e-10 cond  8.62e+04 (2 of 2 calls audited) at planted_plants.py:300
+float64_audit:   worst np.polyfit             err  5.31e-12 err_result  8.77e-11 cond  8.62e+04 (7 of 42 calls audited) at entire_cert.py:190
+float64_audit:   worst np.polyfit             err  3.61e-12 err_result  1.54e-11 cond  8.62e+04 (12 of 279 calls audited) at plot_selection.py:84
+float64_audit:   worst np.linalg.lstsq        err  6.20e-13 err_result  1.97e-12 cond  7.52e+04 (4 of 6 calls audited) at planted_plants.py:135

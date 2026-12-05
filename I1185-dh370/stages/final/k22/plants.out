@@ -1,0 +1,11 @@
+P-ARC wt=1.0000                          truth 1.0  arg12 1.000155 ratio12 0.998610 pade 1.000000 G12 1.000000  (61.6 s)
+C-EXP                                    truth 1.000161311066364  arg12 1.000109 ratio12 0.999152 pade 1.000163 G12 1.000163  (45.4 s)
+REFIT P-ARC wt=1.0000                    truth 1.0  arg12 1.000155 ratio12 0.998610 pade 1.000000 G12 1.000000  (32.4 s)
+
+51 plants with K = 22 records
+  PASS  regenerated plants reproduce the stored K = 20, 21 estimates: largest difference 1.4e-12 (REFIT P-ARC wt=0.9900 K20 ratio9)
+  PASS  N1 at K = 22: 7 lone zeros, worst error 3.5e-07 over arg, ratio, Pade, G (0 missing)
+  PASS  control: N1 graded against w_t + 0.002 fails (as it must)
+  PASS  N2 at K = 22: no estimator prints a number (none)
+  records per family: {'N1': 7, 'N2': 2, 'P-ARC': 7, 'P-ARC-B': 21, 'REFIT': 13, 'C': 1}
+exit 0 seconds 151

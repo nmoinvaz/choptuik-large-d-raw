@@ -1,0 +1,11 @@
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  2.06e-12  err_result  2.97e-11  at plot_selection.py:84 via main>stage_real>run_plant>run_all>quad_crossings>crossings>root
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  2.76e-12  err_result  1.14e-11  at plot_selection.py:84 via main>stage_real>run_plant>run_all>quad_crossings>crossings>root
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  2.57e-12  err_result  1.71e-11  at plot_selection.py:84 via main>stage_real>run_plant>run_all>quad_crossings>crossings>root
+float64_audit: scipy.optimize.minimize tolerance rel None abs None (given {'xatol': 1e-07, 'fatol': 1e-15}, defaults {}) at entire_cert.py:177
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  4.54e-12  err_result  1.02e-11  at entire_cert.py:190 via main>stage_real>run_plant>run_all>factored>resummed
+float64_audit: scipy.optimize.minimize tolerance rel None abs None (given {'xatol': 1e-07, 'fatol': 1e-15}, defaults {}) at entire_cert.py:177
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  2.95e-12  err_result  7.65e-12  at entire_cert.py:190 via main>stage_real>run_plant>run_all>factored>resummed
+float64_audit: np.polyfit  (3, 3)           cond  8.62e+04  err  2.36e-12  err_result  1.06e-10  at entire_cert.py:190 via main>stage_real>run_plant>run_all>factored>resummed
+float64_audit: 19 calls audited at 2 sites, 1 tolerance sites, 0 calls not audited
+float64_audit:   worst np.polyfit             err  4.54e-12 err_result  1.06e-10 cond  8.62e+04 (7 of 39 calls audited) at entire_cert.py:190
+float64_audit:   worst np.polyfit             err  2.76e-12 err_result  2.97e-11 cond  8.62e+04 (12 of 261 calls audited) at plot_selection.py:84

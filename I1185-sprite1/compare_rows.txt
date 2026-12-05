@@ -1,0 +1,38 @@
+== k20_stages: 166 rows; variants ['stored', 'before', 'after', 'ext3', 'tree']
+  stored  rows failing: 0 []
+  before  rows failing: 1 ["plants' minutes at K = 20"]
+  after   rows failing: 1 ["plants' minutes at K = 20"]
+  ext3    rows failing: 1 ["plants' minutes at K = 20"]
+  tree    rows failing: 0 []
+  d_after_before_u         rows that differ  19 of 165; largest 2.22e-05 units: noise shift of arg_20
+  d_after_stored_u         rows that differ  62 of 165; largest 4.44e-05 units: noise shift of arg_20
+  d_before_stored_u        rows that differ  61 of 165; largest 6.66e-05 units: noise shift of arg_20
+  d_ext3_after_u           rows that differ  24 of 165; largest 2.22e-08 units: last two differences of arg_k (12.4)
+  d_ext3_before_u          rows that differ  43 of 165; largest 2.22e-05 units: noise shift of arg_20
+  d_tree_after_u           rows that differ  44 of 165; largest 2.22e-05 units: noise shift of arg_20
+  d_tree_stored_u          rows that differ  21 of 165; largest 6.66e-05 units: noise shift of arg_20
+  nearest rounding edge in stored : 0.0015 unit: C19-BP [3/16] sigma_20 error, worst node
+  nearest rounding edge in before : 0.0015 unit: C19-BP [3/16] sigma_20 error, worst node
+  nearest rounding edge in after  : 0.0015 unit: C19-BP [3/16] sigma_20 error, worst node
+  nearest rounding edge in ext3   : 0.0015 unit: C19-BP [3/16] sigma_20 error, worst node
+  nearest rounding edge in tree   : 0.0015 unit: C19-BP [3/16] sigma_20 error, worst node
+  timing row: plants' minutes at K = 20 {'stored': 13.458333333333334, 'before': 14.03, 'after': 14.033333333333333, 'ext3': 14.053333333333335, 'tree': 13.458333333333334} quoted 13.5 unit 0.1
+== k22_stages: 188 rows; variants ['stored', 'before', 'after', 'ext3', 'tree']
+  stored  rows failing: 0 []
+  before  rows failing: 1 ["plants' minutes at K = 22"]
+  after   rows failing: 1 ["plants' minutes at K = 22"]
+  ext3    rows failing: 1 ["plants' minutes at K = 22"]
+  tree    rows failing: 0 []
+  d_after_before_u         rows that differ  17 of 187; largest 2.51e-06 units: C22-ARC best omega_t, low
+  d_after_stored_u         rows that differ  18 of 187; largest 2.51e-06 units: C22-ARC best omega_t, low
+  d_before_stored_u        rows that differ   2 of 187; largest 1.11e-10 units: C22-ARC zeros, low
+  d_ext3_after_u           rows that differ  39 of 187; largest 1e-05 units: ratio of the two misses
+  d_ext3_before_u          rows that differ  53 of 187; largest 1e-05 units: ratio of the two misses
+  d_tree_after_u           rows that differ   1 of 187; largest 8.67e-15 units: ratio-law second difference at k = 20, wf 1.0
+  d_tree_stored_u          rows that differ  17 of 187; largest 2.51e-06 units: C22-ARC best omega_t, low
+  nearest rounding edge in stored : 0.0099 unit: err22 over the wf change
+  nearest rounding edge in before : 0.0099 unit: err22 over the wf change
+  nearest rounding edge in after  : 0.0099 unit: err22 over the wf change
+  nearest rounding edge in ext3   : 0.0099 unit: err22 over the wf change
+  nearest rounding edge in tree   : 0.0099 unit: err22 over the wf change
+  timing row: plants' minutes at K = 22 {'stored': 10.166666666666666, 'before': 11.514999999999999, 'after': 11.526666666666667, 'ext3': 11.481666666666666, 'tree': 10.166666666666666} quoted 10.2 unit 0.1
