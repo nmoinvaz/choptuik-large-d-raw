@@ -670,3 +670,50 @@ recovered at C (0 of 4 under the `dz` rule; the Armijo preview recovers none of 
 planted control of their own. So these e values are polishes from the stored state at each node, with its own start-independence not shown below D 67.7 or at D 62 and 65.
 At A and B all eight stages converged quadratically in 4 to 6 steps and the unplanted shift13 is small (3.6e-19 and -1.3e-17);
 the one non-quadratic stall I saw in the unplanted polishes (D 67.7485) is a state that is not a row.
+
+## 13. P4, the headline (t5's word after the third order, hc to dh170: go with the measured nodes; written 10:38 UTC, before the run)
+
+Run: hp/review/rv2_planted.py at wip/i1198 f6233659 (clean checkout, no change since the controls), `--window=67.767091`, the six plants N1, N2, N3, N4,
+C1, N5 each by `--only=NAME --out=p4/real`, N5 with the printed spec of e_nodes.py (section 12f):
+`--plant_e=nodes:60.306291=1.187859e-15,62.009781=1.157161e-15,65.011736=1.113135e-15,67.74217=1.061878e-15`
+(piecewise linear in D, flat above C and, for 60.1 < D < 60.306291, at the first node's value). Then `--verdict=p4/real`. Cost: no solve, 6 single-process
+runs, expected minutes (the controls took about a minute each); well under the hour t5 set. Script p4_run.sh.
+Controls (run before the real e, section 10, same code): Z const:0 reproduces N1's centre (difference 0.0, bar 1e-12); K const:3e-15 reproduces N3's
+(difference 0.0); K with --mutate=e_sign misses N3 by 1.5e-9 (must exceed 1e-10), so the mutation fires. The verdict's own controls (C1 outside, S against
+B/10 fails, S against L + 2B fails) are read in the run; a control that does not fire voids the reading, no threshold changes.
+Pass rule, as in section 5 and 8: S holds iff |centre - o - L| <= B = 3.0e-9 for N1, N2, N3 and N5 (o = +2.405e-9); the old rules (N1-N3 inside the
+48-fit range, C1 outside) as before. Asked by t5: N5's centre offset from the planted limit L, and whether the corrected value stays within 3.0e-9 of it.
+Prediction (written now, from the stored N1 and N3 centres only, not from N5): the plant is N1 plus e(D) above 60.1 with e between 1.06e-15 and 1.19e-15,
+so by linear scaling of N3 - N1 = -3.361e-9 per 3e-15, N5's centre is about +2.1e-9 to +2.25e-9 above L, centre - o about -0.15e-9 to -0.32e-9. The 48-fit
+selection (two lowest degrees within 2.5x of each group's best residual) is not linear in the plant, so I allow +-0.5e-9: held iff N5's centre - o lies in
+[-0.8e-9, +0.2e-9]. The earlier sentence of section 5 ("moves the centre by about 0.9e-9") is a looser scaling of N3's -2.35e-9 and is superseded by this one.
+Kind of number: the centre of 48 fits' limits for a planted truth, a spread over fit choices of a synthetic data set whose truth is known. It is neither an
+enclosure nor a measurement of the real limit. The shift it gives is the effect of the measured e(D) on the headline centre, if e(D) between the nodes follows
+the line P3 tests and the rows below D 60.3 carry no coherent error (the earlier-D rows are N1's residual pattern as is).
+
+### 13a. P4 result (written 10:39 UTC; run 10:38 UTC, 6 single-process runs, 20 s; log p4/real/verdict.log, exit 0; p4_run.sh)
+
+| plant | 48 fits: range about L | centre - L | centre - o - L | inside |
+|---|---|---|---|---|
+| N1 real residual pattern | -4.32e-10 .. +7.26e-09 | +3.4155e-09 | +1.0105e-09 | yes |
+| N2 iid per-band noise | -1.21e-09 .. +8.95e-10 | -1.569e-10 | -2.5619e-09 | yes |
+| N3 N1 + 3e-15 above 60.1 | -6.98e-09 .. +7.09e-09 | +5.43e-11 | -2.3507e-09 | yes |
+| N5 N1 + e(D), measured nodes | -8.68e-10 .. +7.19e-09 | +3.1624e-09 | +7.574e-10 | yes |
+| N4 N1 + 3e-14 (informative) | -4.32e-08 .. +6.60e-09 | -1.8274e-08 | -2.0679e-08 | yes |
+| C1 control (non-analytic term) | +1.98e-09 .. +9.04e-09 | +5.5103e-09 | +3.1053e-09 | OUTSIDE (as it must) |
+
+VERDICT: SURVIVES. Old rules hold (N1-N3 inside, C1 outside); S holds, largest |centre - o - L| = 2.56e-09 over N1, N2, N3, N5, B = 3.0e-9; N5's is 7.6e-10,
+4.0 times inside B. The verdict's controls fire: C1 outside; S against B/10 fails; S against L + 2B fails. The e_sign mutation on the measured nodes
+(p4/real_mut) gives centre +2.4304e-09 against +3.1624e-09, a difference of 7.3e-10 (must exceed 1e-10): it fires.
+The measured e(D) moves N5's centre by -2.53e-10 from N1's (8% of B); the sign-flipped e by -9.9e-10 (a centre that is the midpoint of the extreme fits is not
+odd in e).
+
+The prediction of section 13 is MISSED: centre - o of N5 lies in [-0.8e-9, +0.2e-9] was the claim, +7.6e-10 is found, 5.6e-10 above the band edge. The earlier
+sentence of section 5 (a move of about 0.9e-9) is also missed (found -2.5e-10). Cause, from p4/real/*.json (a reading after the run): the mean per-fit shift
+does scale as predicted (N5 -3.19e-10, N3 -8.68e-10, ratio 0.368 against e/3e-15 = 0.367), but the centre is the midpoint of the extreme fits, and the
+fits at the extremes (15..65.0, 1/n, 18 is the lowest in N3 and N5) respond to the tilt of e (-1.7e-17 per D) and not only to its mean: the per-fit ratio
+(N5-N1)/(N3-N1) runs from -2.1 to +0.82 over the 30 fits. A per-fit linear scaling by 0.37 would have given a centre of +2.9e-9 (not a prediction, computed
+after the run); it is closer, but the written prediction was the centre-level scaling, and it failed.
+Kind of number: a spread over 48 fit choices of a planted data set with a known truth: an estimator range and its centre, not an enclosure and not a
+measurement of the real limit. The planted e follows the four measured nodes and the straight line between them (P3), flat above C; rows below D 60.1 carry
+no planted e (they keep N1's residual pattern). The shift is that of the synthetic truth P8/Q2, for the same fit selection as the headline's.
