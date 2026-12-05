@@ -1,0 +1,24 @@
+release_ls from release_ls_h23_D300.0000.npz: D 300, Delta 1.678171015400871524283476783790070385048, od residual
+    h25 outer 0 (qq Jacobian) starts 19:16:46 UTC
+    nk: preconditioner formed (first use; kfreeze 25, h25 outer 0 target): Jacobian 31.05 s, QDLu 0.24 s
+    nk h25 outer 0 target: 2 products, |r|/|b| 1.6e-32, 5.38 s
+    h25 outer 0: target |F| 3.35e-30, harmonic-25 step 7.27e-10 (39 s)
+    nk h25 outer 0 lam 1 inner it 0: |F| 7.33e-10 -> 2.17e-20, 4 products, |dz| 7.9e-10, lam 1, 13.5 s
+    nk: preconditioner formed (GCR at 25 products, |r|/|b| 6.2e-15; kfreeze 23, h25 outer 0 lam 1 inner it 1): Jacobian 31.87 s, QDLu 0.25 s
+    nk h25 outer 0 lam 1 inner it 1: |F| 2.17e-20 -> 4.13e-34, 2 products, |dz| 1.0e-16, lam 1, 104.2 s
+    nk: preconditioner formed (GCR at 25 products, |r|/|b| 7.4e-12; kfreeze 23, h25 outer 0 lam 1 inner it 2): Jacobian 30.94 s, QDLu 0.24 s
+    nk h25 outer 0 lam 1 inner it 2: step rejected; the central difference from here on
+    nk h25 outer 0 lam 1 inner it 2: |F| 4.13e-34 -> 4.13e-34, 3 products, |dz| 1.1e-08, lam 0, 154.5 s
+    h25 outer 0 trial lam 1: inner floor in 3 steps (|F| 4.13e-34), target |F| 4.13e-34 against 3.35e-30 (316 s)
+  h25 outer 0: target |F| 3.35e-30 -> 4.13e-34, harmonic-25 step 7.27e-10 (full step's dDelta -3.47e-20), lam 1, Delta 1.678171015400871524248578206385530910459 (316.3 s)
+  h25 nk totals: 5 solves, 64 products, 17 jvp residuals (45 s), preconditioner solves 0 s, 3 preconditioners formed (95 s)
+    h27 outer 0 (qq Jacobian) starts 19:22:03 UTC, predicted end 19:27 UTC (316 s, the last qq outer step)
+    nk h27 outer 0 target: 17 products, |r|/|b| 1.0e-31, 86.45 s
+    h27 outer 0: target |F| 4.13e-34, harmonic-27 step 1.54e-08 (89 s)
+    nk h27 outer 0 lam 1 inner it 0: |F| 1.74e-08 -> 2.25e-17, 2 products, |dz| 2.6e-08, lam 1, 12.6 s
+    nk: preconditioner formed (GCR at 25 products, |r|/|b| 2.4e-11; kfreeze 25, h27 outer 0 lam 1 inner it 1): Jacobian 31.17 s, QDLu 0.24 s
+    nk h27 outer 0 lam 1 inner it 1: |F| 2.25e-17 -> 1.66e-32, 2 products, |dz| 6.4e-16, lam 1, 172.8 s
+    nk: preconditioner formed (GCR at 25 products, |r|/|b| 2.9e-11; kfreeze 25, h27 outer 0 lam 1 inner it 2): Jacobian 30.76 s, QDLu 0.25 s
+    nk h27 outer 0 lam 1 inner it 2: |F| 1.66e-32 -> 1.66e-32, 3 products, |dz| 2.2e-07, lam 0, 190.3 s
+    h27 outer 0 trial lam 1: inner NOT converged in 3 steps (|F| 1.66e-32), target |F| 1.66e-32 against 4.13e-34 (470 s)
+rc 143
