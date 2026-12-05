@@ -1,0 +1,16 @@
+check vs dd_fits_mp.fit (1/D, degree 16, 10 <= D <= 45): limit differs by 1.9e-54, max residual 9.83e-8 vs 9.83e-8
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/bbf090d7-af56-436d-8e4b-04ac64149ad0/scratchpad/ctl/hp/dinf_budget.py", line 155, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/bbf090d7-af56-436d-8e4b-04ac64149ad0/scratchpad/ctl/hp/dinf_budget.py", line 83, in main
+    rows = grid(pts, allD, T0, dmaxes=(45,) + UPPERS[dsnap])
+  File "/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/bbf090d7-af56-436d-8e4b-04ac64149ad0/scratchpad/ctl/hp/dinf_budget.py", line 98, in grid
+    r = fits_all_degrees(pts, Ds, model)
+  File "/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/bbf090d7-af56-436d-8e4b-04ac64149ad0/scratchpad/ctl/hp/dinf_budget.py", line 55, in fits_all_degrees
+    X, a, b = design(Ds, model)
+              ~~~~~~^^^^^^^^^^^
+  File "/tmp/claude-1000/-home-nathan-Source-choptuik-large-d/bbf090d7-af56-436d-8e4b-04ac64149ad0/scratchpad/ctl/hp/dinf_budget.py", line 49, in design
+    a, b = min(t), max(t)
+           ~~~^^^
+ValueError: min() iterable argument is empty

@@ -1,0 +1,100 @@
+diff --git a/check_numbers.py b/check_numbers.py
+index ed63ed1a..9108a42a 100644
+--- a/check_numbers.py
++++ b/check_numbers.py
+@@ -821,7 +821,7 @@ def dd_unconverged():
+     """notes/ERR_SCATTER.md "The unconverged rule" (#1178 M4): the continuation rows of hp/data/delta_dd.csv whose own dDelta_est exceeded
+     the checks' size carry the size plus |dDelta_est| (err_kind "unconverged", hp/err_rules.py); after it no row's |dDelta_est| is above its err"""
+     import csv
+-    rows = [r for r in csv.DictReader(open(os.path.join(ROOT, "hp/data/delta_dd.csv"))) if r["err_kind"] in ("check", "unconverged")]
++    rows = [r for r in csv.DictReader(open(os.path.join(ROOT, "hp/data/delta_dd.csv"))) if r["err_kind"].startswith(("check", "unconverged"))]
+     est = lambda r: abs(float(r["dDelta_est"])) if r["dDelta_est"] else 0.0                   # noqa: E731
+     unc = [r for r in rows if r["err_kind"] == "unconverged"]
+     up6 = [float(r["D"]) for r in unc if r["run"] == "up6"]
+diff --git a/hp/data/err_kinds.csv b/hp/data/err_kinds.csv
+index c74e9bce..ca759919 100644
+--- a/hp/data/err_kinds.csv
++++ b/hp/data/err_kinds.csv
+@@ -1,6 +1,8 @@
+ err_kind,pattern,class,basis,scope,formed_at,anchor,formed_how,shares,can_miss,certificate
+-check,check,estimator,carried from other rows,all,hp/err_rules.py:33,"(format(c, "".0e""), ""check"")","constant by D: 1e-16 below D 35, 2e-15 from D 35 (err_rules.py CHECK_BELOW_35, CHECK_FROM_35), the size of the tau-resolution and freezing checks run at D 7-17, 40 and 40-60 (README Accuracy); not computed at this D. A row whose own dDelta_est is larger is ""unconverged""",,"the row's own unconverged error where dDelta_est is below the checks' size (above it the row is unconverged); no dDelta_est recorded for the 131 rows below D 26.83, whose own error is not assessed; per-D scatter of an order of magnitude (#759); any term the few checks did not vary",
+-unconverged,unconverged,estimator,first-order linearization,row,hp/err_rules.py:33,"(format(c + e, "".1e""), ""unconverged"")","the checks' size plus |dDelta_est|, the first-order Delta change of one more Newton step at the row's own state (-dDelta/dF . F), where |dDelta_est| exceeds the checks' size: 35 of 1199 rows, 34 in up6 (D 26.9-35.2, accepted at |dDelta_est| below 1e-14) and one in local-up17",,second order; dDelta_est's own noise (the corrected up6 rows scatter 5.7e-18 about a smooth curve); rows with no dDelta_est; the checks' size is constant by D,
++check,check,estimator,carried from other rows,all,hp/err_rules.py:50,"(format(c, "".0e""), kind)","constant by D: 1e-16 below D 35, 2e-15 from D 35 to D 35.353229 and from D 40.020065 (err_rules.py CHECK_BELOW_35, CHECK_FROM_35), the size of the tau-resolution and freezing checks run at D 7-17, 40 and 40-60 (README Accuracy); not computed at this D. Between D 35.353229 and 40.020065 the freezing cut exceeds it and the row carries ""check envelope"". A row whose own dDelta_est is larger is ""unconverged""",,"the row's own unconverged error where dDelta_est is below the checks' size (above it the row is unconverged); no dDelta_est recorded for the 131 rows below D 26.83, whose own error is not assessed; per-D scatter of an order of magnitude (#759); any term the few checks did not vary",
++check envelope,check envelope,estimator,calibrated envelope,neighbours,hp/err_rules.py:17,"(36.073229, 6e-15, ""check envelope"")","a step envelope of the freezing cut c13 = Delta(kfreeze 13) - Delta(no cut) over the node intervals of D 36.073229 to 40.020065 (err_rules.py CUT_STEPS): 6e-15, 4e-15 and 3e-15 from D 36.073229, 38.020417 and 39.001863, each the larger |c13| at its ends (5.31e-15, 3.09e-15, 2.26e-15 and 1.56e-15 at D 36.0732, 38.0204, 39.0019 and 40.0201, hp/data/freezing_cut_dd.csv) rounded up to one figure; 16, 13 and 13 rows. The envelope assumes the cut is monotone between nodes: nodes are the only places it is measured",,"c13 between nodes (the piecewise-linear c13 failed leave-one-out at D 40 and 47, hp/freezing_cut_dd.py --checks B5); each node is a difference of two converged polishes with the plant and route bounds of hp/freezing_cut_dd.py (B0, B3, B4); no dDelta_est below it is added",
++check envelope extrapolated,check envelope extrapolated,estimator,extrapolation,neighbours,hp/err_rules.py:16,"(35.353229, 7e-15, ""check envelope extrapolated"")","7e-15 for the 6 rows of D 35.353229 to 36.073229, below the lowest node: the larger of |c13| at D 36.0732 (5.31e-15) and its extrapolation to D 35.353 (6.5e-15 from the D 36.07 to 39.00 rate of 0.28 per D; 6.6e-15 from the rate of 0.31 per D through D 36.07 and 40.02), rounded up to one figure. No state exists at D 35.353, so the cut there is not measured. The envelope assumes the cut is monotone between nodes",,"the extrapolation itself (two rates from three and two nodes, no measurement below D 36.0732); monotone c13 between nodes; the 6 rows are the first of the freezing (up7, kfreeze 13 from D 35.353229)",
++unconverged,unconverged,estimator,first-order linearization,row,hp/err_rules.py:50,"(format(c + e, "".1e""), ""unconverged"")","the checks' size plus |dDelta_est|, the first-order Delta change of one more Newton step at the row's own state (-dDelta/dF . F), where |dDelta_est| exceeds the checks' size: 35 of 1199 rows, 34 in up6 (D 26.9-35.2, accepted at |dDelta_est| below 1e-14) and one in local-up17",,second order; dDelta_est's own noise (the corrected up6 rows scatter 5.7e-18 about a smooth curve); rows with no dDelta_est; the checks' size is constant by D,
+ dM,dM,cross-check,difference of two resolutions,row,hp/export_lowD.py:213,"(row[""Delta_hi""] - lower[""Delta_hi""]) + (row[""Delta_lo""] - lower[""Delta_lo""])","|Delta(M) - Delta(next lower M)| at this D, hi parts first (export_lowD.py build: change_from_lower_M)","same dd kernel, D, equations, node layout, freezing and Newton tolerance; only the tau collocation count M differs","the error left past M, which the change equals only if the M series converges geometrically fast (the earlier neighbour rule was short by 1.7-2.3x at D 8.06-8.2, #775); node-layout error",
+ dM neighbours,dM neighbours( one-sided)?,estimator,carried from other rows,neighbours,hp/export_lowD.py:253,"(max(terms), ""dM neighbours""",for a D solved at one M: that M's departure from the best value at the nearest D below and above where it and a larger M were both solved; the larger of the two (the one side's where only one exists),,"that the M error is smooth in D between the neighbours; the term falls with D, so the neighbour below sets it",
+ kernel,kernel,estimator,difference of two builds,all,hp/export_qd.py:121,"terms[""kernel""] = kgap","the largest measured |Delta(Nov 5 kernel) - Delta(today's kernel)| (I940-mac/kernel_gap.jsonl), one value, 2.4e-23, for all 56 rows (export_qd.py kernel_gap; pinned rows export_delta_all.py pinned_rows)","same discrete system (kfreeze 13, M, Taylor plan), same start states, same algorithm; only the arithmetic build differs","all that both builds share: the M and tau truncation, Taylor order, and the freezing cut (kfreeze 13: 1e-15 at D 68-73, which the rows' own err does not hold and the kernel + cut kind adds); the term alone falls 8 orders (2e-15 to 2.4e-23) from the last dd row (D 67.767) to the first qd row (67.742) for the same kfreeze-13 system, and the cut is why that fall is not an improvement of Delta",
+diff --git a/hp/err_rules.py b/hp/err_rules.py
+index ac737e0b..e893c241 100644
+--- a/hp/err_rules.py
++++ b/hp/err_rules.py
+@@ -1,7 +1,8 @@
+ """The err of the continuation double-double rows of hp/data/delta_all.csv (#1106's proposal, notes/ERR_SCATTER.md; #1178 M4),
+ read by export_dd.py and checked by hp/err_scatter.py.
+ 
+-A continuation row's err is the resolution and freezing checks' size (err_kind "check"). Where the row's own unconverged
++A continuation row's err is the resolution and freezing checks' size (err_kind "check"; between D 35.353 and 40.02, where the
++freezing cut exceeds the checks, the step envelope CUT_STEPS, err_kind "check envelope"). Where the row's own unconverged
+ error, the first-order Delta change of one more Newton step (dDelta_est), exceeds that, it is the checks' size plus
+ |dDelta_est| (err_kind "unconverged"): the rows solved before the freezing (up6, D 26.9-35.2) carry up to 9e-15 of it and
+ the checks' 1e-16 does not cover it.
+@@ -9,6 +10,22 @@ the checks' 1e-16 does not cover it.
+ 
+ # README "Accuracy": tau resolution (D = 7-17, 40) and freezing (40-60), not computed at each D
+ CHECK_BELOW_35, CHECK_FROM_35 = 1e-16, 2e-15
++# The freezing cut c13 = Delta(kfreeze 13) - Delta(no cut) measured at D 36.0732, 38.0204, 39.0019, 40.0201 (hp/freezing_cut_dd.py, #1192):
++# -5.31e-15, -3.09e-15, -2.26e-15, -1.56e-15. Each step covers the larger |c13| at its ends, rounded up to one figure; the first lies below
++# the lowest node and extrapolates (-6.5e-15 at D 35.353). The envelope assumes the cut is monotone between nodes.
++CUT_STEPS = ((35.353229, 7e-15, "check envelope extrapolated"),
++             (36.073229, 6e-15, "check envelope"),
++             (38.020417, 4e-15, "check envelope"),
++             (39.001863, 3e-15, "check envelope"),
++             (40.020065, CHECK_FROM_35, "check"))
++
++
++def check_term(D):
++    """(err_kind, size) of the checks at D"""
++    for lo, size, kind in reversed(CUT_STEPS):
++        if round(D, 6) >= lo:
++            return kind, size
++    return "check", check_size(D)
+ 
+ 
+ def check_size(D):
+@@ -21,13 +38,13 @@ def _est(est):
+ 
+ def dd_err_max(D, est):
+     """the rule of the amendment (U3): the larger of the checks' size and |est|, as (err string, err_kind)"""
+-    c, e = check_size(D), _est(est)
+-    return (format(e, ".1e"), "unconverged") if e > c else (format(c, ".0e"), "check")
++    (kind, c), e = check_term(D), _est(est)
++    return (format(e, ".1e"), "unconverged") if e > c else (format(c, ".0e"), kind)
+ 
+ 
+ def dd_err(D, est):
+     """the proposed rule, after P4: where |est| exceeds the checks' size the row is unconverged and its err is the checks'
+     size plus |est|, so that it also covers the noise of est itself; other rows keep the checks' size. est is read as
+     the CSV prints it (two digits, or "" where the run recorded none), so that a rebuild from the CSV agrees"""
+-    c, e = check_size(D), _est(est)
+-    return (format(c + e, ".1e"), "unconverged") if e > c else (format(c, ".0e"), "check")
++    (kind, c), e = check_term(D), _est(est)
++    return (format(c + e, ".1e"), "unconverged") if e > c else (format(c, ".0e"), kind)
+diff --git a/hp/export_delta_all.py b/hp/export_delta_all.py
+index 492c50b0..4ce2046b 100644
+--- a/hp/export_delta_all.py
++++ b/hp/export_delta_all.py
+@@ -313,9 +313,9 @@ def dd_terms(r):
+     if not r["Delta_err"]:
+         return None, "max", []
+     if ek == "unconverged":
+-        return {"check": err_rules.check_size(float(r["D"])), "unconverged": abs(float(r["dDelta_est"]))}, "sum", []
+-    if ek == "check":
+-        return {"check": err_rules.check_size(float(r["D"]))}, "max", [] if r["dDelta_est"] else ["unconverged"]
++        return dict([err_rules.check_term(float(r["D"])), ("unconverged", abs(float(r["dDelta_est"])))]), "sum", []
++    if ek.startswith("check"):
++        return dict([err_rules.check_term(float(r["D"]))]), "max", [] if r["dDelta_est"] else ["unconverged"]
+     return {ek.removesuffix(" one-sided"): float(r["Delta_err"])}, "max", []
+ 
+ 

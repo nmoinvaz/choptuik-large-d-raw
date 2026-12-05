@@ -1,0 +1,12 @@
+           D          c13      shift13       offset  covered by 2e-15
+     10.0000  -5.3056e-10  -5.3056e-10  -4.7594e-26  yes  (unfrozen row: offset 0 by construction)
+     25.0797  -4.3879e-14  -4.3879e-14   4.3782e-26  yes  (unfrozen row: offset 0 by construction)
+     36.0732  -5.3092e-15   1.7760e-23  -5.3092e-15  NO
+     38.0204  -3.0905e-15  -7.5041e-23  -3.0905e-15  NO
+     39.0019  -2.2607e-15  -3.3261e-23  -2.2607e-15  NO
+     40.0201  -1.5571e-15   7.0209e-22  -1.5571e-15  yes
+     47.0082   7.4061e-16   8.0307e-21   7.4060e-16  yes
+     55.0351   1.2100e-15   6.4400e-19   1.2094e-15  yes
+     60.3063   1.1845e-15  -3.3967e-18   1.1879e-15  yes
+verdict: not covered at D 36.0732, 38.0204, 39.0019; the offset leaves 2e-15 between D 39.0019 and 40.0201
+  rows with the constant err in [35.353229, 39.0019): 35 (at least), [35.353229, 40.0201): 48 (at most)
