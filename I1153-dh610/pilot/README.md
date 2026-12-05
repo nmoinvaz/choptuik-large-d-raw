@@ -202,6 +202,185 @@ start rule. The copy solve was not stopped: its call 3 was under t5's 1e-3 gate.
 (`systemctl --user stop`; the solve's own unit ran on), so that D 3.035 and 3.030 start from the predictor. `run_p5x.sh` runs the later steps (unit
 `i1153p5x-m320`).
 
+### Replan at D 3.040, and the steps below it (2026-12-05)
+
+The replan of the 3.040 state (`p5sr_D3.0400_M320`, 1 Newton call): own plan 1002 steps, closed, |F| 7.29e-30. Later states start on
+that plan and stay on it; the intermediate states are not replanned (an intermediate state converged on the shorter plan satisfies
+the longer plan's equations to about 1e-27). The last D of each M gets one replan.
+
+The secant start from 3.040 and 3.0425 (r = 2 for 3.035, 1 for 3.0375, 0.5 for 3.03875) has start |F| 0.376 at 3.035
+(`startonly_r2_*`, no Newton call, rc 1 by `--start_max 0.1`), 0.125 at 3.0375 (`startonly_r1_*`) and 4.63e-2 at 3.03875 (the solve
+`p5x_D3.038750_M320`). The start |F| follows K2 (D − D1)(D − D2), with K2 about 0.89e4 to 1.0e4, so the 0.1 limit allows steps of only
+about 0.0013 from the secant.
+
+The quadratic predictor (t5's instruction): z(D) = z1 + a (z1 − z2) + b (z2 − z3), the parabola through the last three states on the
+same grid, with a = (D − D1)/(D1 − D2) + P/(D1 − D2), b = −P/(D2 − D3) and P = (D − D1)(D − D2)/(D1 − D3), in double-double
+(`pilot.py --prev STATE2 --prev2 STATE3`, `extrapolate_quad`, 1d502610). The start |F| should follow K3 (D − D1)(D − D2)(D − D3).
+`quad_check.py` (1d502610; `quad_check.log` rc 0, `quad_check_Dswap` and `quad_check_zswap` rc 1, 7 FAIL lines each): planted cubic
+families in double-double give the parabola's own error e (D − D1)(D − D2)(D − D3) to 1e-31 at the four steps of the run; on the
+stored states the retrodiction of D 3.040 from 3.04315, 3.0430 and 3.0425 has a z error 0.161 against 2.36 for the secant and |F|
+1.35e-2 against 6.66e-2 (ratios 6.8e-2 and 0.20; bars 1/2). The stored 3.040 state's |F| on its plan is 7.3e-30.
+
+The start probes from 3.040, 3.0425 and 3.0430 (`probeq_*`, `--it_max 0`, no Newton call) measure the law:
+
+| D | P3 = (D − D1)(D − D2)(D − D3) | start \|F\| | K3 |
+|---|---|---|---|
+| 3.03875 | 1.992e-8 | 1.2945e-2 | 6.50e5 |
+| 3.0375 | 6.875e-8 | 4.4482e-2 | 6.47e5 |
+| 3.035 | 3.000e-7 | 0.18632 | 6.21e5 |
+| 3.040 (retrodiction) | 2.3625e-8 | 1.35e-2 | 5.7e5 |
+
+Each step's prediction is written to `p5q_predictions.csv` (D, nodes, K3, P3, predicted \|F\|) before its run, and the measured start
+|F| beside it afterwards. Feeder states (states that only feed the next predictor) stop at |F| < 1e-12 (`--tol 1e-12`, reason `tol`,
+no Newton call from a state already below it); the last D of each M converges to 1e-28 and is replanned once. `delta_csv.py`
+(b55411d9) labels a feeder row `feeder` and gives it its own `Delta_err` (the gain of its last call times its final |F|), never the
+converged rows' err. `feeder_trim_d303875.sh` cut the D 3.03875 solve (started with the default tol) at the first state below 1e-12.
+
+### D 3.03875, M 320 (2026-12-05 00:41 to 02:15 UTC)
+
+The solve was launched before the quadratic predictor and started from the secant through 3.040 and 3.0425, with |F| 4.63e-2 (the
+parabola's start from 3.040, 3.0425 and 3.0430 is 1.29e-2, `probeq_D3.038750_M320`). Four Newton calls cut |F| to
+5.60e-4, 6.33e-6, 7.96e-11 and 7.07e-19 (Delta 2.3946063639023039, 1002 tilted steps, margin 7.568e-4, min(c − x) −2.531e-4). The trim
+fired at 02:14:35, when the checkpoint of state 4 was on disk and the log's last line was `Newton call 5`: it stopped the unit and
+resumed it at once with `--tol 1e-12`, which ended on reason `tol` with no further call (`p5x_D3.038750_M320`, converged, own plan
+1115 steps against 1002 used, so the state is a feeder and is not replanned). Delta against the M 512 series 2.394606364571 differs
+by 6.7e-10 (tail estimate 9.3e-10, bar 3 x tail 2.8e-9). It saved the call 5 and any later call to 1e-28 (about 22 min each).
+
+### D 3.035, M 320 (2026-12-05 02:15 to 04:19 UTC)
+
+The parabola through 3.03875, 3.040 and 3.0425 started at |F| 0.106 (predicted 0.0886 from K3 6.3e5; K3 measured 7.54e5), on the 1002-step
+plan, which is in 0.1-0.4, so the step ran with `--start_max 0.4`. Five calls took |F| to 1.72e-3, 1.39e-4, 2.59e-8, 1.43e-12 and
+4.61e-21 (22-27 min each, 10 threads); state 4 stood just above the 1e-12 feeder bar, which cost the fifth call. Delta
+2.3611338403964957537643445290188757788081918768515 against the M 512 series 2.361133864600 differs by 2.4e-8 (tail estimate 2.47e-8,
+bar 3 x tail 7.4e-8). The state's own plan is 1723 steps against 1002 used (`own_plan_steps`), so it is a feeder whose plan is open.
+Margin on the 1002-step plan 4.241e-4, min(c − x) −4.79e-4.
+
+### The nonfinite start at D 3.0325 and the amended rule (2026-12-05 04:20 UTC)
+
+The parabola's start for D 3.0325 on the reused 1002-step plan has a residual that is not finite (`nonfinite_r1_*`: |F| inf, reason
+`nonfinite start`, no Newton step, rc 1). The plan of the 3.035 state does not cover that D, since its own plan is 1723 steps. t5 amended
+the rule (issuecomment-7431826655): when the start on the reused plan is not finite (or above `--start_max`) while the previous state's
+own plan gives a finite |F|, the previous state is replanned (`--replan --tol 1e-12`, no Newton call), the next start is probed
+(`--it_max 0`) on the new plan, and the chain goes on.
+
+| state | plan used | own plan | note |
+|---|---|---|---|
+| 3.0425 (M 320 replan) | 1002 | 1002 | closed |
+| 3.040 (`p5sr`) | 1002 | 1002 | closed |
+| 3.03875 (`p5x`) | 1002 | 1115 | only z carried to the new plan |
+| 3.035 (`p5xr`) | 1723 | 1723 | replanned 04:22, 14 s planning, |F| 1.50e-18, closed |
+
+The parabola's three states carry their z vectors only: `pilot.start_state` takes the plan and the valley angle from the first state,
+so the older two states (3.03875 on 1002, 3.040 on 1002) enter as vectors on the same grid, and the start is on the 3.035 state's
+1723 steps (`probeqR_D3.0325_M320`, `--it_max 0`): |F| 0.1123 (predicted 0.0884, K3 9.58e5), margin 1.765e-4, min(c − x) −6.47e-4.
+`run_replan035.sh` is the replan and the probe; `probeRp_D3.0350_M320` is an earlier replan probe of the same state (`--it_max 0`,
+|F| 1.50e-18).
+
+### A and the margin (2026-12-05 04:28 UTC, `--it_max 0` probes)
+
+The margin min(c − x + ω x_θ) falls by about 2.0-2.4e-4 per 0.0025 in D (4.24e-4 at 3.035, 1.76e-4 at the 3.0325 start), which reaches
+zero near D 3.030 at A 1.45e-3. A raises the margin and leaves min(c − x) as it was:
+
+| state | A 1.45e-3 | A 2.5e-3 | plan steps (1.45e-3 / 2.5e-3) |
+|---|---|---|---|
+| 3.035, converged (`probeA035`) | 4.241e-4 | 5.739e-4 | 1723 / 1379 |
+| 3.0325 start (`probeA0325`) | 1.765e-4 | 3.275e-4 | 1723 / 1379 |
+
+The 3.035 state, converged at A 1.45e-3, has |F| 4.20e-7 on the A 2.5e-3 chart, so a change of A needs a new solve, not a reuse. Delta
+does not depend on A. pilot.py takes A from its command line, not from the state, so a `--replan` without `--A` returns to 1.45e-3.
+Per t5 the last step (D 3.030) runs at A 2.5e-3 on both M (`chain_q.py --A_last`); the earlier states stay at 1.45e-3.
+
+### D 3.0325, M 320 (2026-12-05 04:25 to 08:41 UTC)
+
+On the 3.035 state's own 1723-step plan (the amended rule above). Start |F| 0.1123 (predicted 0.0884 from K3 7.54e5), in 0.1-0.4, so
+`--start_max 0.4` was used. Five calls (50-52 min each, 1723 steps, 10 threads) took |F| to 1.92e-3, 1.76e-4, 1.61e-7, 5.88e-11 and
+4.05e-18; |F| was below 1e-3 after call 2 and every call cut it by more than 2x, so the gate (3 calls) held, and the state of call 5
+ended on `tol` with no further call. Every first-call Newton step had lam 1. Delta 2.3376979781382319102984492716361925982183876340722 against the M 512 series
+2.337698111087 differs by 1.33e-7 (tail estimate 1.33e-7, bar 3 x tail 4.0e-7). Margin 1.863e-4, min(c − x) −6.348e-4. Its own plan is
+3081 steps against 1723 used: the plan grows 1.8x from D 3.035 to 3.0325. `p5xr_D3.0325_M320` is the replan at A 1.45e-3 (3081 steps,
+|F| 4.05e-18, no Newton call, 231 s); `p5xa_D3.0325_M320` is the replan onto A 2.5e-3 (2103 steps, margin 3.381e-4, |F| 7.48e-7 on that
+chart: the state is not a solution of the new chart).
+
+### D 3.030, M 320, first attempt at A 2.5e-3 (2026-12-05 08:50 to 09:50 UTC)
+
+Probes (`probe030a`, `probe030c`: A 1.45e-3; `probe030b`: A 2.5e-3; `run_probe030.sh`, `--it_max 0`): the start from 3.0325, 3.035 and
+3.03875 is not finite at A 1.45e-3, on the 1723-step plan and on the state's own 3081 steps, and at A 2.5e-3 it has |F| 0.133, margin
++8.03e-5, min(c − x) −8.10e-4 (2103 steps). The extrapolated margin is −0.5e-4 at A 1.45e-3 and +0.9e-4 at A 2.5e-3.
+
+The solve (`run_q030.sh`, `chain_q.py --A_last 2.5e-3`, 83dca4e7; files `cut1_*`) took call 1 in 59 min: |F| 0.133 -> 0.116, a cut of
+1.15x against the 2x bar, so it ended on reason `cut` (rc 1). The full Newton step had |dz| 27.2 and was backtracked to lam 0.125
+(dDelta −1.1e-4); the first calls at 3.03875, 3.035 and 3.0325 took lam 1 with |dz| 3.9, 14.7 and 17.2. The margin stayed +8.2e-5, so
+the margin rule did not fire. The smallest pivot of the first Jacobian is 4.5e-5 (4.3e-5 at 3.0325, 4.7e-5 at 3.035, 5.2e-5 at
+3.03875): no sign of a fold in it. The start's |F| 0.133 is K3 1.215e6 (K3: 6.5e5, 7.5e5, 9.6e5, 1.2e6 at the four steps), 1.27x the
+prediction from K3 9.58e5.
+
+The start probes of 3.031 and 3.0315 from the same three states (`probe031`, `probe0315`, `run_probe031.sh`, A 2.5e-3): |F| 5.68e-2
+(predicted 5.65e-2) and 3.14e-2, margin +1.866e-4 and +2.383e-4, min(c − x) −7.37e-4 and −7.02e-4. t5 chose 3.031 as a feeder at
+A 2.5e-3 with the cut rule kept (`run_q031.sh`).
+
+### D 3.031, M 320, feeder at A 2.5e-3 (2026-12-05 09:54 to 12:11 UTC)
+
+`run_q031.sh`, `chain_q.py --A_last 2.5e-3`, tol 1e-12, 83dca4e7; files `p5x_D3.0310_M320.*`, `p5xa_D3.0325_M320.*`. Start |F| 5.68e-2
+(predicted 5.65e-2, K3 1.22e6). Four calls, every one at lam 1, so the cut rule did not fire and A 2.5e-3 alone does not damp the
+first step: |F| 5.68e-2, 4.75e-4, 1.17e-5, 1.50e-10, 3.93e-16 (34, 33, 36, 34 min). Delta 2.3231651839797692, M 512 series
+2.323165507493 (tail est 3.23e-7): the difference is +3.2e-7, inside the 3 x tail bar. Margin +1.917e-4, min(c − x) −7.31e-4. The
+state's own plan has 3036 steps against the 2103 used, and its residual on the used plan is 3.9e-16.
+
+### D 3.030, M 320, second attempt from 3.031 (2026-12-05 12:12 UTC on)
+
+`run_q030b.sh` (`pilot.py` as the chain runs it, `--A 2.5e-3`, the three nodes 3.031 at A 2.5e-3, 3.0325 and 3.035 at A 1.45e-3).
+Predicted start 0.0152 (K3 1.215e6), measured 2.22e-2 (K3 1.78e6, ratio 1.46), margin +9.0e-5, min(c − x) −7.99e-4.
+
+### D 3.030, M 320, the plan is not the floor (2026-12-05 13:52 to 13:56 UTC)
+
+The stop was not a floor either: see the diagnostics below.
+
+The second attempt (`run_q030b.sh`, files `p5x_D3.0300_M320.*`, unit `i1153p5q-d3030b-m320`, A 2.5e-3, 2103 steps) ended on reason `cut`
+at call 3 (13:52:37):
+
+| call | start \|F\| | \|dz\| | lam | end \|F\| | Delta | margin |
+|---|---|---|---|---|---|---|
+| 1 | 2.22e-2 | 0.445 | 1 | 6.35e-5 | 2.3132477811 | +9.20e-5 |
+| 2 | 6.35e-5 | 0.373 | 1 | 2.11e-7 | 2.3132677462 | +9.185e-5 |
+| 3 | 2.11e-7 | 9.4e-4 | 1 | 1.49e-7 | 2.3132677467 | +9.185e-5 |
+
+Call 3 took a full step and cut |F| 1.4x against the 2x bar. The smallest first-Jacobian pivot is 4.5e-5 at all three calls. Delta is
+5.6e-7 under the M 512 series 2.313268307356 (tail est 5.59e-7, bar 3 x tail 1.68e-6).
+
+Test of the plan (`run_replan030b.sh`, `p5xp_D3.0300_M320.*`, `--replan --it_max 0`, no Newton call): the fail state on its own plan has
+4929 tilted steps (the 2103 used; the 3.031 state's own plan was 3036) and |F| 1.4946726179797493e-7, the same 17 digits as on the 2103
+steps, margin +9.185e-5. So the floor is not the plan: t5's bar (|F| at least 10x below 1.5e-7) is not met, and no further Newton call was run.
+
+### D 3.030, M 320, diagnostics at the fail state (2026-12-05 14:01 to 14:43 UTC)
+
+`hp/i1153/jac_diag.py` (hp rev 4692a7b8; `run_jac_diag.sh`, unit `i1153diag`, output in `diag/`) on `p5x_D3.0300_M320_fail.npz` at A 2.5e-3
+(2103 steps), no Newton call. The linear-model step is the f64 Newton step from the fail state: call 3's own start state was not saved.
+
+| lam | model \|F + lam J dz\| | actual \|F(z + lam dz)\| |
+|---|---|---|
+| 0.5 | 7.473e-8 | 7.473e-8 |
+| 1.0 | 2.6e-19 | 1.563e-13 |
+| 1.5 | 7.473e-8 | 7.473e-8 |
+
+- The f64 step has \|dz\| 6.68e-7 and the exact-Jacobian GMRES step differs from it by 1.4e-14, so the f64 LU is accurate here. F is smooth
+  and J consistent. The 1.6e-13 at lam 1 is the quadratic remainder, C = 1.56e-13 / (6.68e-7)^2 = 0.35. Call 3's step was 9.4e-4, so
+  C \|dz\|^2 = 3e-7 against the 1.49e-7 seen. A fourth call would have cut \|F\| by 1e6.
+- Smallest singular values of the first J (8 of them, \|F\| 1.49e-7 state): 1.39e-9, 1.40e-9, 6.06e-9, 6.09e-9, 1.35e-8, 1.35e-8, 2.73e-8,
+  2.74e-8. All the mass is in the centre unknowns (p1, c0), none on nodes 5 and 6 or on Delta (component below 2.6e-10).
+- Max \|F\| 1.495e-7 is in residual block 6 (segment xi 0.005 to 0.01, the mismatch at node 6), field a, theta index 12, harmonic 32 of 320.
+  The valley block 7 has 3.75e-8 (a, theta 44, harmonic 59); blocks 2 to 5 have 1.9e-13 or less. min(c - x) -7.963e-4 is at xi 0.012450
+  (theta 26), the margin minimum +9.185e-5 at xi 0.012971 (theta 46).
+- Reading: the cut rule stopped a solve whose third call paid the quadratic remainder of a large step along a near-null direction
+  (sigma_min 1.4e-9, centre unknowns p1 and c0), not a floor. A call from the fail state cuts \|F\| by 1e6.
+- Replanning all 20 segments (`blk030p_*`, `jac_diag.py --blocks_only --replan_all`): steps 2103 -> 4929 in the valley and 361 -> 711 in
+  segment 5; max \|F\| 1.4951e-7, with p in block 6 at 1.2e-8 (a unchanged at 1.50e-7).
+
+### D 3.030, M 320, third start from the fail state (2026-12-05 14:45 UTC on)
+
+t5 (hc, 14:44 UTC) approved a new solve from `p5x_D3.0300_M320_fail.npz`: `run_q030c.sh`, unit `i1153p5q-d3030c-m320`, tag `p5y`, A 2.5e-3,
+2103 steps, the same rules (2x cut per call, margin, no larger A, 1e-28), then one replan (tag `p5yr`) and `p5_check.py 3.03`. The gate
+count restarts at this state, so it is a new solve, not a waiver of the cut rule in the second attempt.
+
 ## Files
 
 - `pilot_D3.043150_M<M>.{json,jsonl,log}`: the result, one record per state (F, Delta, profile fields, step and timings), the log.
@@ -227,3 +406,23 @@ start rule. The copy solve was not stopped: its call 3 was under t5's 1e-3 gate.
 - `probeX_D3.0400_M320.*`, `probeSa_*`, `probeSb_*`, `i1153probe*.{out,rc}`: the secant start at D 3.040 (no Newton call) and the
   `--start_max` control. `secant_check*.{log,rc}`: the predictor's check and its two mutations.
 - `probe_D3.0300_M320.*`, `probeA_D3.0425_M320.*`: `--it_max 0` probes (no Newton call) of the D 3.03 start and of a replan with A = 2.5e-3.
+- `quad_check.py` output: `quad_check.{log,rc}`, `quad_check_Dswap.{log,rc}`, `quad_check_zswap.{log,rc}` (the parabola's check and its two
+  mutations), `run_quadmut.sh`.
+- `probeq_D<D>_M320.*`, `probeq_<D>.out`, `probeq_done.txt`, `run_quadprobe.sh`: the start probes of the quadratic predictor (`--it_max 0`).
+- `probeq384_D3.0380_M384.*`, `probeq384_D3.038.{out,rc}`: the same probe at M 384 (start |F| 0.0687, 906 steps).
+- `p5q_predictions.csv`: each step's predicted start |F| (K3 P3), written before its run, and the measured one beside it.
+- `run_p5q.sh`: a step of the quadratic-predictor chain (`bash run_p5q.sh M WAITRC D START_MAX TOL Z1 Z2 Z3`), units `i1153p5q-d<D>-m<M>`
+  and `i1153p5qc-d<D>-m<M>` (the chain waiting on the previous step's `.rc`).
+- `feeder_trim_d303875.sh`: the cut of the D 3.03875 solve at the first state below 1e-12.
+- `startonly_r<n>_*`: the secant starts at 3.0375 and 3.035 that ended on `--start_max 0.1` (no Newton call).
+- `p5x_D3.0350_M320.*`, `p5xr_D3.0350_M320.*`, `p5xr_D3.0350.{out,rc}`, `p5q_done_M320_D3.035.txt`, `run_replan035.sh`: the 3.035 feeder, its
+  1723-step replan, and the replan script.
+- `nonfinite_r1_*`: the stopped 3.0325 attempt on the reused 1002-step plan (|F| inf). `probeRp_*`, `probeqR_*`: the replan probe and
+  the 3.0325 start probe on the new plan.
+- `probeA035_*`, `probeA0325_*`, `run_probeA.sh`: the A 2.5e-3 probes. `run_probe030.sh`: the D 3.030 probes at both A.
+- `p5xr_D3.0325_M320.*`, `p5xa_D3.0325_M320*`, `p5xr_D3.0325.{out,rc}`, `p5xa_D3.0325.{out,rc}`: the 3.0325 replans at A 1.45e-3 and 2.5e-3.
+- `probe030{a,b,c}_*`, `probe031_*`, `probe0315_*`, `run_probe031.sh`: the 3.030, 3.031 and 3.0315 start probes.
+- `run_q030.sh`, `cut1_*`: the first 3.030 attempt and its files (checkpoint `cut1_p5x_D3.0300_M320_ckpt.npz`). `run_q031.sh`: the 3.031 feeder.
+- `run_q030b.sh`, `p5x_D3.0300_M320.*` (checkpoint and fail state of the second 3.030 attempt, cut at call 3), `run_replan030b.sh`, `p5xp_D3.0300_M320.*`: its replan onto 4929 steps with no Newton call (|F| unchanged).
+- `run_jac_diag.sh`, `i1153diag030.{out,rc}`, `i1153diag031c.{out,rc}`, `diag/`: the Jacobian diagnostics at the 3.030 fail state (`diag030_*`), the same on the 3.031 state with a 1e-7 perturbation as the control (`diag031c_*`), and the F-by-block runs (`blk030_*`, `blk030p_*`, the latter with every segment replanned).
+- `run_q030c.sh`, `p5y_D3.0300_M320.*`, `p5yr_D3.0300_M320.*`, `i1153p5q-d3030c-m320*.{out,rc}`: the third 3.030 solve (from the second attempt's fail state) and its replan.

@@ -1,0 +1,11 @@
+08:49:47 UTC D 3.030 from 3.0325;3.035;3.03875: P3 1.0938e-07, predicted start |F| 0.1048 (K3 9.58e+05)
+08:49:47 UTC $ /home/nathan/Source/venv-1153/bin/python3 /home/nathan/Source/choptuik-1153/hp/i1153/pilot.py /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/pilot/p5xa_D3.0325_M320_fail.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/pilot --D 3.030 --Delta0 2.313268307356 --prev /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/pilot/p5xr_D3.0350_M320.npz --prev2 /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/pilot/p5x_D3.038750_M320.npz --it_max 12 --tag p5x --threads 10 --start_max 0.4 --min_cut 2 --gate_calls 3 --gate_F 1e-3 --A 2.5e-3
+08:49:48 p5x_D3.0300_M320: /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/pilot/p5xa_D3.0325_M320_fail.npz, mutate none, threads 10, A 0.0025, hp rev 83dca4e7
+08:49:48 quadratic start from D 3.0325 (p5xa_D3.0325_M320_fail.npz), D 3.035 (p5xr_D3.0350_M320.npz) and D 3.03875 (p5x_D3.038750_M320.npz): a 1.8, b -0.533333333333
+08:50:28 state 0: |F| 1.33e-01 Delta 2.3132683073560001 (-8.64e-17); 2103 tilted steps, margin 8.034e-05, min(c-x) -8.103e-04, <c-x> 0.0260, end rel 5.79e-03 (34 s)
+08:50:28 Newton call 1 of at most 12
+  newton 0: |F| 1.33e-01 |dz| 2.72e+01 lam 0.125 dDelta -1.12e-04 Delta 2.313156703314432 piv 4.5e-05..4.0e+01  t 3519.5s
+09:49:55 state 1: |F| 1.16e-01 Delta 2.3131567033144318 (+1.28e-16); 2103 tilted steps, margin 8.242e-05, min(c-x) -8.080e-04, <c-x> 0.0260, end rel 5.07e-03 (48 s)
+09:49:55 |F| 1.3e-01 -> 1.2e-01 at call 1: the jump's stop rule (cut; min cut 2, |F| below 0.001 after 3 calls)
+09:49:55 p5x_D3.0300_M320: cut, converged False, Delta 2.3131567033144319228116145384926395323568382968858, |F| 1.16e-01, 1 steps, 3608 s
+09:49:55 UTC STOP: D 3.030: pilot.py rc 1, reason cut
