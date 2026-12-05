@@ -3,7 +3,7 @@
 Machine: mm5 (Mac mini M5 Pro, 18 cores, 48 GB). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1203
 Settings and predictions, written before the run: `../followon/criteria_followon.md`. Scripts: `../followon/` (`params_D3.2.sh`, `run_*.sh`, `score_D.py`).
 Code: origin/main 0ba3e99b, interpreter `~/venv-i1157`. Chain started 2026-12-05 18:52:40 UTC by the clock; the last record (the M′ 128 root) finished 20:07 UTC.
-Source `lowDhm_x0.000625-0.9_D3.2000_M192.npz`, L 0.7, s0 1.832595714594046, chain M′ 128 then 96 (call 2: |F| 3.19e-29 and call 1: 3.38e-29, both converged).
+Source `lowDhm_x0.000625-0.9_D3.2000_M192.npz`, L 0.7, s0 1.832595714594046, chain M′ 128 then 96 (the solves end at |F| 3.19e-29 at M′ 128 and 3.38e-29 at M′ 96 on their own plans, both converged; the F_out of the table is read on the root search's plan).
 
 ## Result
 

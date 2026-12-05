@@ -1,0 +1,7 @@
+# rerun 2026-12-05 21:31 UTC of followon/pivot_where.py (md5 7c81b008077bf164d2ca52c4f3bb07fa): exit code of each selftest, traceback lines, and its first FAIL line
+--selftest: rc 0, traceback lines 0, first FAIL: , last: pivot_where --selftest: PASS
+--selftest --mutate=plant: rc 1, traceback lines 0, first FAIL: FAIL selftest: A's extremes at the planted columns: found (10, 20), planted (11, 20), last: pivot_where --selftest --mutate=plant: FAIL
+--selftest --mutate=prefix: rc 1, traceback lines 0, first FAIL: FAIL selftest: prefix pivots bit-identical: pivots k < P of A and B, last: pivot_where --selftest --mutate=prefix: FAIL
+--selftest --mutate=lu: rc 1, traceback lines 0, first FAIL: FAIL selftest: float64 LU against the planted pmin, pmax, ln|det|: pmin 1.000000e-06 (planted 1e-6), pmax 1.00, last: pivot_where --selftest --mutate=lu: FAIL
+--selftest --mutate=stored: rc 1, traceback lines 0, first FAIL: FAIL selftest: a stored row reproduced bit for bit: ln -6.907755277982137 against -6.907755278982137, last: pivot_where --selftest --mutate=stored: FAIL
+--selftest --mutate=expect: rc 1, traceback lines 0, first FAIL: FAIL selftest: extremes of A and B, expect=own: A k (10, 20), B k (10, 20), P 40, last: pivot_where --selftest --mutate=expect: FAIL

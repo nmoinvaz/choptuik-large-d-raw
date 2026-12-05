@@ -27,9 +27,17 @@ Controls, each a FAIL line with rc 1: P 2496, pmin in own columns, pmax_out in s
 
 ## Reading
 
-- `pivot_where.py` exits 1 here: its `extremes` check asserts the D 3.1 outcome (same columns, inside the prefix), and at D 3.2 D_out's largest pivot is in an own column (k 2112 = P) and D_m's is at k 3167.
-  That FAIL is the contrast the run was for, not a defect of either matrix; the log says `pivot_where: FAIL`.
+- The first run (`pivot_where.json`, `pivot_where.log`, as-run script `pivot_where_as_run.py`) exits 1: its `extremes` check asserted the D 3.1 outcome (same columns, inside the prefix), and at D 3.2 D_out's largest pivot is in an own column (k 2112 = P) and D_m's is at k 3167.
+  That FAIL was the contrast the run was for, not a defect of either matrix, but an rc of 1 must mean a check failed. t5 asked for the expected outcome as an argument; see the next section.
 - D_out's largest pivot is at the same position (k 2112, row 2313) at D 3.1 and D 3.2, where it is 3073.55 in both matrices at D 3.1 (column 2112 is shared at match node 6) and 1473.1 in D_out only at D 3.2 (column 2112 is the first own column at node 5).
   D_m's column 2112 at D 3.2 has no such pivot. This is consistent with the layout P = (m + 0.5) · 4M; I have not derived it.
 - Gate figures: D_out's ratio 2.74e-07 is set by its own columns (own ratio 3.66e-04, the smallest pivot lies in the shared k 0 column). Own-column ratios from here: D 3.2 D_out 3.66e-04, D_m 2.10e-02.
 - One λ and one M′. The kernel returns no pivot positions; the positions are the float64 LU's.
+
+## Rerun with `--expect=own` (rc 0 when nothing failed)
+
+`pivot_where.py` now takes `--expect=shared|own` (required for a real run, stored in the JSON): `shared` asks for the same extreme columns in both matrices, inside the shared prefix (D 3.1); `own` asks for at least one extreme in an own column (D 3.2, from P = (m + 0.5) · 4M, as the D 3.2 predictions said).
+Rerun 21:12:16 to 21:24 UTC, same inputs as the 20:46 run, 3 threads: `pivot_where_rerun.log` ends `pivot_where: PASS`, rc 0 (`pivot_where_rerun_as_run.py`, md5 7c81b008077bf164d2ca52c4f3bb07fa, the followon script).
+`pivot_where_rerun.json` equals `pivot_where.json` in every field except the timings, `expect` (`own`) and `checks_failed` (empty; the first run's was the extremes check expecting `shared`): every pivot, extreme position, sum and kernel value is identical.
+Controls (`selftest_expect/`, each a FAIL line, rc 1 and no traceback where it should fail): `--recheck` of the stored JSONs gives D 3.1 `shared` PASS, D 3.1 `own` FAIL, D 3.2 `shared` FAIL, D 3.2 `own` PASS (`recheck.txt`); `--selftest` passes unmutated and its five mutations (`plant`, `prefix`, `lu`, `stored`, `expect`) each FAIL.
+The D 3.1 run's JSON is unchanged; its recheck under `--expect=shared` passes.

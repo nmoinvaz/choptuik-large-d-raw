@@ -1,0 +1,16 @@
+--- D3.1 shared
+ok   extremes (recheck of pivot_where.json), expect=shared: D_out k (0, 2112), D_m k (0, 2112), P 2496
+pivot_where --recheck: PASS
+rc 0
+--- D3.1 own
+FAIL extremes (recheck of pivot_where.json), expect=own: D_out k (0, 2112), D_m k (0, 2112), P 2496
+pivot_where --recheck: FAIL
+rc 1
+--- D3.2 shared
+FAIL extremes (recheck of pivot_where.json), expect=shared: D_out k (0, 2112), D_m k (0, 3167), P 2112
+pivot_where --recheck: FAIL
+rc 1
+--- D3.2 own
+ok   extremes (recheck of pivot_where.json), expect=own: D_out k (0, 2112), D_m k (0, 3167), P 2112
+pivot_where --recheck: PASS
+rc 0
