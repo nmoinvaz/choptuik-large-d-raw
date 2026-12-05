@@ -1,0 +1,17 @@
+start 2026-12-05 15:49:04 UTC
+rc 0 : tau_map_gain.py selftest : 1 s : selftest: PASS
+rc 1 : tau_map_gain.py selftest --mutate gp : 1 s : selftest --mutate gp: FAIL
+rc 1 : tau_map_gain.py selftest --mutate lo : 2 s : selftest --mutate lo: FAIL
+rc 1 : tau_map_gain.py selftest --mutate parity : 1 s : selftest --mutate parity: FAIL
+rc 1 : tau_map_gain.py selftest --mutate dps40 : 2 s : selftest --mutate dps40: FAIL
+rc 1 : tau_map_gain.py selftest --mutate inverse : 1 s : selftest --mutate inverse: FAIL
+rc 1 : tau_map_gain.py selftest --mutate phase_gp : 2 s : selftest --mutate phase_gp: FAIL
+rc 1 : tau_map_gain.py selftest --mutate lenient : 1 s : selftest --mutate lenient: FAIL
+rc 1 : tau_map_gain.py selftest --mutate unbound : 2 s : selftest --mutate unbound: FAIL
+rc 0 : mode_matched.py toy : 2 s : toy (gap 0.002, T 10.11): matched root 4.999999999999997 (|err| 2.6645352591003757e-15), outward root 5.004670279832453 (|err| 0.004670279832453161); identity at lam 1: signs -1 -1, ln|D_out| - ln|D_m| - sum ln det Phi_b
+rc 1 : mode_matched.py toy --mutate=shift : 3 s : toy (gap 0.002, T 10.11, mutate shift): matched root 4.9999989864252425 (|err| 1.0135747574580023e-06), outward root 5.002429272615564 (|err| 0.0024292726155641375); identity at lam 1: signs -1 -1, ln|D_out| - ln|D_m| - 
+rc 0 : mode_matched_bracket.py selftest : 0 s : selftest: planted root 6.412345678901234, found 6.412345678901234, |error| 0.0e+00 (<= 1e-11), 10 evaluations, 1 sign change(s): PASS
+rc 1 : mode_matched_bracket.py selftest --mutate=shift : 0 s : selftest (control shift): planted root 6.412345678901234 (planted at 6.412346678901234), found 6.412346678901234, |error| 1.0e-06 (<= 1e-11), 10 evaluations, 1 sign change(s): FAIL (must FAIL)
+rc 0 : raw_out.py --selftest : 1 s : selftest: PASS
+rc 1 : raw_out.py --selftest --mutate=accept_any : 0 s : selftest: FAIL
+end 2026-12-05 15:49:23 UTC
