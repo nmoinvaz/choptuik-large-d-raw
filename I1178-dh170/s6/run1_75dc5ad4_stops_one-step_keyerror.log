@@ -1,0 +1,55 @@
+exports:
+  ok   export_qd.py /home/nathan/Source/raw-pinned: exit 0;   D  73.0000 Delta 1.7812396819309262 +3.994048e-18 +4.553e-35  solutions 1 spread - plan - err 2.4e-23 (kerne
+  ok   export_lowD.py --raw /home/nathan/Source/raw-pinned: exit 0; wrote /home/nathan/Source/choptuik-1178s6/hp/data/gamma_tau_lowD.csv: 3 rows at D 3.044375, M' 96 to 160, 1 re
+  ok   export_dd.py --raw /home/nathan/Source/raw-pinned: exit 0; 1263 points, D = 3.0431 .. 67.7671 -> /home/nathan/Source/choptuik-1178s6/hp/data/delta_dd.csv; of them 342 fr
+  ok   freezing_cut.py /home/nathan/Source/raw-pinned: exit 0;   D  73.000000 c13 9.2996612e-16 c15 -2.5823061e-18 c17 -5.8860039e-20 c21 3.6039152e-24
+  ok   kf21_rows.py /home/nathan/Source/raw-pinned: exit 0;   left out: D 72.4: outside the rows that take kfreeze 21 (68.0 to 70.114552)
+  FAIL export_delta_all.py /home/nathan/Source/raw-pinned: exit 1; chain_fit D 259.89965274348674 (I603-win2/chain_nsr/anm_pin3_D259.8997.npz): no LU pivot stored yet, so the ro
+art3_d10/anm_pin3_D253.5480.npz .. I608-dh610/restart3_d10/anm_pin3_D253.8947.npz - I603-win2/chain/anm_pin3_D253.7139.npz = -1.5002e-08
+  check D 253.7313 (fits d6, interp): I608-dh610/restart2_d6/anm_pin3_D252.3272.npz .. I608-dh610/restart3_d6/anm_pin3_D253.7855.npz - I603-win2/chain/anm_pin3_D253.7313.npz = -1.6145e-07
+  check D 253.7313 (fits d10, interp): I608-dh610/restart3_d10/anm_pin3_D253.6700.npz .. I608-dh610/restart3_d10/anm_pin3_D253.8974.npz - I603-win2/chain/anm_pin3_D253.7313.npz = -1.7133e-08
+  check D 253.7591 (fits d6, interp): I608-dh610/restart2_d6/anm_pin3_D252.3272.npz .. I608-dh610/restart3_d6/anm_pin3_D253.7855.npz - I603-win2/chain_nat/anm_pin3_D253.7591.npz = -1.7042e-07
+  check D 253.7591 (fits d10, interp): I608-dh610/restart3_d10/anm_pin3_D253.6700.npz .. I608-dh610/restart3_d10/anm_pin3_D253.8974.npz - I603-win2/chain_nat/anm_pin3_D253.7591.npz = -2.0700e-08
+  check D 253.7869 (fits d10, interp): I608-dh610/restart3_d10/anm_pin3_D253.6700.npz .. I608-dh610/restart3_d10/anm_pin3_D253.8974.npz - I603-win2/chain_nat/anm_pin3_D253.7869.npz = -2.4464e-08
+  check D 253.8043 (fits d10, interp): I608-dh610/restart3_d10/anm_pin3_D253.6700.npz .. I608-dh610/restart3_d10/anm_pin3_D253.8974.npz - I603-win2/chain_nat/anm_pin3_D253.8043.npz = -2.6917e-08
+  check D 253.8390 (fits d10, interp): I608-dh610/restart3_d10/anm_pin3_D253.6700.npz .. I608-dh610/restart3_d10/anm_pin3_D253.8974.npz - I603-win2/chain_ns/anm_pin3_D253.8390.npz = -3.2064e-08
+  check D 253.8825 (fits d10, interp): I608-dh610/restart3_d10/anm_pin3_D253.6700.npz .. I608-dh610/restart3_d10/anm_pin3_D253.8974.npz - I603-win2/chain_ns/anm_pin3_D253.8825.npz = -3.8957e-08
+  check D 253.8960 (fits d10, interp): I608-dh610/restart3_d10/anm_pin3_D253.6700.npz .. I608-dh610/restart3_d10/anm_pin3_D253.8974.npz - I603-win2/chain_ns/anm_pin3_D253.8960.npz = -4.1218e-08
+chain_fit D 259.89965274348674 (I603-win2/chain_nsr/anm_pin3_D259.8997.npz): no LU pivot stored yet, so the row waits for it
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1178s6/hp/export_delta_all.py", line 1550, in <module>
+    rows, fits = build()
+                 ~~~~~^^
+  File "/home/nathan/Source/choptuik-1178s6/hp/export_delta_all.py", line 1137, in build
+    return [{**{c: v for c, v in rows[k].items() if not c.startswith("_")}, **err_columns(rows[k]), **published_cols(rows[k], pub),
+                                                                              ~~~~~~~~~~~^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1178s6/hp/export_delta_all.py", line 378, in err_columns
+    c = err_classes.columns(terms, rule, REGISTRY, missing=missing)
+  File "/home/nathan/Source/choptuik-1178s6/hp/err_classes.py", line 414, in columns
+    raise KeyError(f"{name!r} matches {len(hits)} registry lines")
+KeyError: "'one-step' matches 0 registry lines"
+  ok   track_c.py csv: exit 0;   D 400.0: Delta 1.669658064122, E 2.55e-10 (series fits)
+  FAIL export_delta_all.py /home/nathan/Source/raw-pinned: exit 1; chain_fit D 259.89965274348674 (I603-win2/chain_nsr/anm_pin3_D259.8997.npz): no LU pivot stored yet, so the ro
+art3_d10/anm_pin3_D253.5480.npz .. I608-dh610/restart3_d10/anm_pin3_D253.8947.npz - I603-win2/chain/anm_pin3_D253.7139.npz = -1.5002e-08
+  check D 253.7313 (fits d6, interp): I608-dh610/restart2_d6/anm_pin3_D252.3272.npz .. I608-dh610/restart3_d6/anm_pin3_D253.7855.npz - I603-win2/chain/anm_pin3_D253.7313.npz = -1.6145e-07
+  check D 253.7313 (fits d10, interp): I608-dh610/restart3_d10/anm_pin3_D253.6700.npz .. I608-dh610/restart3_d10/anm_pin3_D253.8974.npz - I603-win2/chain/anm_pin3_D253.7313.npz = -1.7133e-08
+  check D 253.7591 (fits d6, interp): I608-dh610/restart2_d6/anm_pin3_D252.3272.npz .. I608-dh610/restart3_d6/anm_pin3_D253.7855.npz - I603-win2/chain_nat/anm_pin3_D253.7591.npz = -1.7042e-07
+  check D 253.7591 (fits d10, interp): I608-dh610/restart3_d10/anm_pin3_D253.6700.npz .. I608-dh610/restart3_d10/anm_pin3_D253.8974.npz - I603-win2/chain_nat/anm_pin3_D253.7591.npz = -2.0700e-08
+  check D 253.7869 (fits d10, interp): I608-dh610/restart3_d10/anm_pin3_D253.6700.npz .. I608-dh610/restart3_d10/anm_pin3_D253.8974.npz - I603-win2/chain_nat/anm_pin3_D253.7869.npz = -2.4464e-08
+  check D 253.8043 (fits d10, interp): I608-dh610/restart3_d10/anm_pin3_D253.6700.npz .. I608-dh610/restart3_d10/anm_pin3_D253.8974.npz - I603-win2/chain_nat/anm_pin3_D253.8043.npz = -2.6917e-08
+  check D 253.8390 (fits d10, interp): I608-dh610/restart3_d10/anm_pin3_D253.6700.npz .. I608-dh610/restart3_d10/anm_pin3_D253.8974.npz - I603-win2/chain_ns/anm_pin3_D253.8390.npz = -3.2064e-08
+  check D 253.8825 (fits d10, interp): I608-dh610/restart3_d10/anm_pin3_D253.6700.npz .. I608-dh610/restart3_d10/anm_pin3_D253.8974.npz - I603-win2/chain_ns/anm_pin3_D253.8825.npz = -3.8957e-08
+  check D 253.8960 (fits d10, interp): I608-dh610/restart3_d10/anm_pin3_D253.6700.npz .. I608-dh610/restart3_d10/anm_pin3_D253.8974.npz - I603-win2/chain_ns/anm_pin3_D253.8960.npz = -4.1218e-08
+chain_fit D 259.89965274348674 (I603-win2/chain_nsr/anm_pin3_D259.8997.npz): no LU pivot stored yet, so the row waits for it
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1178s6/hp/export_delta_all.py", line 1550, in <module>
+    rows, fits = build()
+                 ~~~~~^^
+  File "/home/nathan/Source/choptuik-1178s6/hp/export_delta_all.py", line 1137, in build
+    return [{**{c: v for c, v in rows[k].items() if not c.startswith("_")}, **err_columns(rows[k]), **published_cols(rows[k], pub),
+                                                                              ~~~~~~~~~~~^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1178s6/hp/export_delta_all.py", line 378, in err_columns
+    c = err_classes.columns(terms, rule, REGISTRY, missing=missing)
+  File "/home/nathan/Source/choptuik-1178s6/hp/err_classes.py", line 414, in columns
+    raise KeyError(f"{name!r} matches {len(hits)} registry lines")
+KeyError: "'one-step' matches 0 registry lines"
