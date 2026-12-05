@@ -1,0 +1,8 @@
+# solver/lit_gaps/eeg_gap_shape.py <hp/data/delta_published_compare.csv> after 21d813c2 (kmax rename), exit codes
+script                                   args            exit  log
+8becc3a6 (before the rename)             (none)          0     eeg_gap_shape.log
+8becc3a6 (before the rename)             --mutate=step   1     eeg_gap_shape_step.log   (false failure: the planted step was found at 155)
+21d813c2                                 (none)          0     eeg_gap_kmax_plain.log   (output identical to before the rename)
+21d813c2                                 --mutate=step   0     eeg_gap_kmax_step.log    (step planted at D >= 157 of 1e-6, found: knot 155, step 1.011e-06)
+scripts/shape_knot120.py                 --mutate=step   1     eeg_gap_kmax_knot120.log (step planted at D >= 120: knot 120, control fires)
+scripts/shape_step1e8.py                 --mutate=step   1     eeg_gap_kmax_step1e8.log (step planted at 1e-8: control fires)
