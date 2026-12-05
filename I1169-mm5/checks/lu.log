@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-i1169arm/hp/highm_check.py", line 762, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/choptuik-i1169arm/hp/highm_check.py", line 757, in main
+    return {"ref": ref, "jets": jets, "lu": lu, "block": block, "controls": controls, "converge": converge, "lift": lift, "profile": profile,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            "scaled": scaled}[cmd](opts)
+            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/nathan/Source/choptuik-i1169arm/hp/highm_check.py", line 391, in lu
+    inputs = np.load(fin[:-5] + "_inputs.npz")
+  File "/Users/nathan/Source/i1169-arm/venv/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nathan/Source/i1169-arm/ref/I1169-dh170/jets_md680/jets_md680_inputs.npz'
