@@ -53,7 +53,8 @@ Controls, each of which can fail:
 
 `bash controls.sh <code at 10baf9e9> <raw checkout> <python 3.14 with mpmath, numpy> <site_A_d50k> <new dir>` exits 0 and
 reports every output "same" as the stored copy (run 2026-12-05 06:55 UTC; the run takes about 1 s). Python 3.14.10,
-mpmath 1.3.0, python-flint 0.9.0, the record's imports from `form_s.py` and `octo_corrector.py` only.
+mpmath 1.3.0, numpy 2.5.4, multidouble 5.1.0 (`~/venv-314`), and the far points' `hpkernel` (`~/Source/site_A_d50k`, hp 16166226),
+which `form_s.py` and `octo_corrector.py` import; the record reads the state's Delta only.
 
 The record (`direct_s.jsonl`) meets every bar. It equals the dry run in every key but `note`.
 
