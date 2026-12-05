@@ -8,7 +8,7 @@ Commits: `cbcd73e2` lin() scales its columns by powers of two, `170b9570` regene
 
 | folder | what |
 |---|---|
-| `runs/` | the final audit runs (specs.txt, NAME.{json,log,out,err,exit,time}): the 39 pre-routing stage runs and the two lam_fold runs rerun on the current code (rerun.txt), every other run unchanged from I1191-dh370/runs3 |
+| `runs/` | the final audit runs (specs.txt, NAME.{json,log,out,err,exit,time}): the 39 pre-routing stage runs and the two lam_fold runs rerun on the current code (rerun_log.txt), every other run unchanged from I1191-dh370/runs3 |
 | `control/` | `lam_fold_fit.py real --mutate=noscale` under the audit (columns left unscaled): err 1.05 at cond 3.6e28 |
 | `earlier/c3c90254/` | the real run and its control (`ctl/`) of the version that returned (y - A c) / sigma; its planted run was stopped after the unaudited run warned of an overflow in a wild beta's coefficient (the planted files there are v1's) |
 | `earlier/v1/` | the first version (columns scaled only when their exponent is at most 500): planted cond 5.5e153 |

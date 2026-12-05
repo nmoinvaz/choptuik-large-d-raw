@@ -13,5 +13,5 @@ for NAME in "$@"; do
   rc=$?
   echo $rc > $OUT/$NAME.exit
   echo "$(( $(date +%s) - t0 ))" > $OUT/$NAME.time
-  echo "$(date -u +%H:%M:%S) $NAME exit $rc after $(( $(date +%s) - t0 )) s" >> $OUT/rerun.txt
+  echo "$(date -u +%H:%M:%S) $NAME exit $rc after $(( $(date +%s) - t0 )) s" >> $OUT/rerun_log.txt
 done
