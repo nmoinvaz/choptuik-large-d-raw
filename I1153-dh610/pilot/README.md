@@ -472,3 +472,4 @@ Result as it stands, with no relabeling and no threshold changed:
 - `run_jac_diag.sh`, `i1153diag030.{out,rc}`, `i1153diag031c.{out,rc}`, `diag/`: the Jacobian diagnostics at the 3.030 fail state (`diag030_*`), the same on the 3.031 state with a 1e-7 perturbation as the control (`diag031c_*`), and the F-by-block runs (`blk030_*`, `blk030p_*`, the latter with every segment replanned).
 - `run_q030c.sh`, `p5y_D3.0300_M320.*`, `p5yr_D3.0300_M320.*`, `i1153p5q-d3030c-m320*.{out,rc}`: the third 3.030 solve (from the second attempt's fail state) and its replan.
 - `i1153p5q-d3030c-m320-replan-stopped.txt`: the stop note of the replan (t5's order, 19:41:58 UTC) with the max |F| and Delta it reached.
+- `floor_cut_check.out`: `hp/i1153/floor_cut_check.py` (pilot.py's `--floor_cut` rule, wip/i1153-renode eb7bbb73) on planted and recorded |F| histories, with its two failing mutations, and the rule's resume test on the stopped p5yr checkpoint (floor_cut at 1.33x, rc 1).

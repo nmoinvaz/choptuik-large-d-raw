@@ -1,0 +1,57 @@
+== python3 -I floor_cut_check.py 
+ok   a call that cuts by 100: False (expected False)
+ok   a call that cuts by 10.5: False (expected False)
+ok   a call that cuts by 9.5: True (expected True)
+ok   the replan's call 1 (1.21e-11 -> 9.10e-12, 1.33): True (expected True)
+ok   |F| grows: True (expected True)
+ok   a non-finite |F|: True (expected True)
+ok   below accept after a small cut is the converged floor, not this rule: False (expected False)
+ok   only the start: False (expected False)
+ok   recorded p5yr call 1 (1.21e-11 -> 9.1e-12, cut 1.33): True (expected True)
+ok   recorded p5y, calls to 1 (1.49e-07 -> 1.56e-13): False (expected False)
+ok   recorded p5y, calls to 2 (1.56e-13 -> 1.03e-19): False (expected False)
+ok   recorded p5y, calls to 3 (1.03e-19 -> 3.17e-28): False (expected False)
+ok   recorded p5y, calls to 4 (3.17e-28 -> 1.11e-28): False (expected False)
+ok   --floor_cut 0 on the recorded p5yr call 1: False (expected False)
+floor_cut_check passed (mutate none)
+rc=0
+== python3 -I floor_cut_check.py --mutate=off
+ok   a call that cuts by 100: False (expected False)
+ok   a call that cuts by 10.5: False (expected False)
+FAIL a call that cuts by 9.5: False (expected True)
+FAIL the replan's call 1 (1.21e-11 -> 9.10e-12, 1.33): False (expected True)
+FAIL |F| grows: False (expected True)
+FAIL a non-finite |F|: False (expected True)
+ok   below accept after a small cut is the converged floor, not this rule: False (expected False)
+ok   only the start: False (expected False)
+FAIL recorded p5yr call 1 (1.21e-11 -> 9.1e-12, cut 1.33): False (expected True)
+ok   recorded p5y, calls to 1 (1.49e-07 -> 1.56e-13): False (expected False)
+ok   recorded p5y, calls to 2 (1.56e-13 -> 1.03e-19): False (expected False)
+ok   recorded p5y, calls to 3 (1.03e-19 -> 3.17e-28): False (expected False)
+ok   recorded p5y, calls to 4 (3.17e-28 -> 1.11e-28): False (expected False)
+ok   --floor_cut 0 on the recorded p5yr call 1: False (expected False)
+floor_cut_check FAILED (mutate off)
+rc=1
+== python3 -I floor_cut_check.py --mutate=on
+FAIL a call that cuts by 100: True (expected False)
+FAIL a call that cuts by 10.5: True (expected False)
+ok   a call that cuts by 9.5: True (expected True)
+ok   the replan's call 1 (1.21e-11 -> 9.10e-12, 1.33): True (expected True)
+ok   |F| grows: True (expected True)
+ok   a non-finite |F|: True (expected True)
+FAIL below accept after a small cut is the converged floor, not this rule: True (expected False)
+ok   only the start: False (expected False)
+ok   recorded p5yr call 1 (1.21e-11 -> 9.1e-12, cut 1.33): True (expected True)
+FAIL recorded p5y, calls to 1 (1.49e-07 -> 1.56e-13): True (expected False)
+FAIL recorded p5y, calls to 2 (1.56e-13 -> 1.03e-19): True (expected False)
+FAIL recorded p5y, calls to 3 (1.03e-19 -> 3.17e-28): True (expected False)
+FAIL recorded p5y, calls to 4 (3.17e-28 -> 1.11e-28): True (expected False)
+FAIL --floor_cut 0 on the recorded p5yr call 1: True (expected False)
+floor_cut_check FAILED (mutate on)
+rc=1
+== resume of the stopped p5yr checkpoint (pilot.py eb7bbb73, scratch copy, --replan --threads 1 --A 2.5e-3)
+19:47:41 resuming from the checkpoint after 1 steps
+19:47:41 p5yr_D3.0300_M320: /tmp/claude-1000/-home-nathan-Source-choptuik-large-d/4948cbcd-317d-4fe4-8aef-06492a204257/scratchpad/fc_wire/p5y_D3.0300_M320.npz, mutate none, threads 1, A 0.0025, hp rev 0f7e48b3
+19:47:49 |F| 1.21e-11 -> 9.10e-12: the call cut max|F| by 1.33, less than 10: the floor, bound reached max|F| 9.10e-12, Delta 2.3132677466802879911967533839915182700774687599458, last step dDelta +3.98e-15
+19:47:49 p5yr_D3.0300_M320: floor_cut, converged False, Delta 2.3132677466802879911967533839915182700774687599458, |F| 9.10e-12, 1 steps, 8 s
+rc=1
