@@ -57,3 +57,36 @@ A control that does not fire is reported as such (the rule is then blind to that
 A PASS shows that the jump (and its gate) can start from the chain state at its own D. It does not show that the stages after the jump (h5-h11 release,
 h13, the M 48 tail, k*) converge from a jump that holds the chain's harmonics 5-13 (the fit's values) instead of the guess's; those stages are not run.
 Over-long runs stop: the whole test is capped at 30 min and does not touch D 187.5 or D 100000 (4 threads, BelowNormal).
+
+# Second test (t5's order, after the verdict of section 3): D 206.0 through h13 from the chain-started jump (written before the run)
+
+Question: do h5 to h13 release from the chain's held harmonics to the same M 32 h13 state and Delta as today's degree-2-started run? 4 threads, BelowNormal, beside D 187.5 and D 100000 (untouched).
+
+## 6. The run
+
+Folder `D206.0_chain_rls13`: `jump/` is the chain-started converged jump of the first test (D206.0/jump: jump.log, jump_s_D206.0000.npz, jump_s.jsonl), kept by ladder_new.sh as it keeps any converged jump;
+`guess/guess_D206.0000.npz` is a placeholder (a copy of the chain state) that only has to exist for ladder_point2.sh's argument check; the guess is not read. Then the pipeline as it ran today:
+`run_point_deg.sh 206.0 4 D206.0_chain_rls13` with `STOP_AFTER=rls13 KMAX=23 TRIES=10`, so the ks gate (the downward gate, same 740), the h5-h11 release (qd Jacobian, tol 1e-36) and the h13 release (tol 1e-48, ddelta 1e-25) run and the point stops.
+Reference: today's D206.0 (I1177-win2/below216/D206.0): `rls13/release_ls_h13_D206.0000.npz` (Delta read as the sum of the eight parts' last elements, each part's exact double: 1.693616144903736240894417649301578099343),
+the stage logs `rls/rls.log` and `rls13/rls.log`, and the record's err_sum 6.444039148548381e-20.
+Today's outer steps per harmonic (the largest K of "hH outer K: target" plus one): h5 3, h7 2, h9 2, h11 1, h13 3. Today's first outer step's first-order dDelta per stage: h5 -2.89e-13, h7 -1.49e-13, h9 -3.96e-15, h11 +1.11e-16, h13 +1.13e-16.
+
+## 7. Pass rule (each part can fail)
+
+* **S1** |Delta_h13(chain-started) - Delta_h13(today)| <= 6.444e-20, today's err_sum (the same exact-sum reading of both h13 states).
+* **S2** each harmonic 5, 7, 9, 11, 13 is released (the stage log has its "released" line) in at most today's outer steps + 1: h5 4, h7 3, h9 3, h11 2, h13 4.
+* **S3** both stages end with rc 0 (the run.log lines "rls h5-h11 rc 0" and "rls h13 rc 0") and the run stops at "stopped after rls13".
+
+PASS when S1, S2 and S3 hold; FAIL otherwise, whatever the size of the miss; no bar moves after the run. A FAIL of S1 alone means the h13 state differs from today's by more than the final answer's own error; whether the
+tail (h15 to h23 at M 48) removes that is a further test, not this one. Reported, not in the rule: the first outer step's first-order dDelta per stage and each stage's total dDelta, chain-started against today's; the scaled
+max-norm distance between the two h13 states (scale_s, Delta excluded); wall time per stage against today's (the ks gate and h5-h11 10.3 min, h13 6.7 min, at D 206 and 4 threads).
+
+## 8. Controls (each must fail the rule)
+
+* **K1** today's D 196.0 h13 state's Delta (I1177-win2/below216/D196.0/rls13, a different D) as the comparison value: S1 must fail.
+* **K2** the grader's mutations: the chain-started Delta raised by 2e-19 (3 err_sum) must fail S1; every outer count raised by 2 must fail S2.
+
+## 9. D 150.0 (only if the D 206 test PASSES), the same way
+
+The stored chain state T138-win2/chain/anm_pin3_D150.0000.npz, the chain-started jump of the first test (X_D150.0/jump), the same pipeline at 4 threads (KMAX 23, TRIES 10, STOP_AFTER=rls13).
+No full solve exists at D 150, so S1 cannot be read: the rule there is S3, and S2 against the D 206 chain-started run's own outer steps per harmonic + 1 (not today's). The first outer step's first-order dDelta per stage is reported.
