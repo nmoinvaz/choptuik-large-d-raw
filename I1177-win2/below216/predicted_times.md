@@ -74,3 +74,14 @@ B1 share |direct - C| / E: about 0.2 (the final minus C of 4e-16 to 1.7e-15 is 0
 
 Correction to the D 150 paragraph above (written before its run, 19:50 UTC): the predicted final Delta 1.7118670266139148 against C 1.7118670266139153458 is |direct - C| = 5.5e-16 +- 5e-17, 0.24 E (E 2.2654e-15); B1 passes by a wide margin if the prediction holds. The sentence "4e-16 to 1.7e-15 ... 0.2 to 0.8 of E" is replaced by this.
 D 179.5 started 19:45:36 UTC at 6 threads; its guess is -2.7297e-8 off (model -2.7297e-8). D 150's tail starts next, 6 threads, 19:5x UTC.
+
+## Step 4 actual (D 179.5, 6 threads, KMAX 25, TRIES 10): 19:45:36 to 20:47:40 UTC, 62.0 min (predicted 64)
+
+ks gate + h5-h11 9.1 min (7.7); M 32 h13 6.5 (4.8 to 11); tail 40.6 (41.7); k* 5.7 (6.0). D 150's chain-started run beside it at 6 threads and D 100000: no slowdown beyond the predicted 15%.
+
+## D 180.0 by two methods (I1220-win2 criteria sections 13 to 15, pushed 4182138d6), 6 threads each, started together at 20:5x UTC; written before the runs
+
+Both beside D 100000 (about 7 logical processors): 19 of 20 busy, as D 179.5 and D 150 were; commit headroom 30 GB.
+Walk (D180.0_walk): the pipeline as D 179.5, sources D 179.5, 187.5, 196 (h13 states), guess 5.3e-10 above C; stages 62 min x 1.1 (contention with the other run) = 68 min (60 to 78): gate + h5-h11 10 min, h13 7 min, tail 45 min, k* 6 min.
+Chain (D180.0_chain): the converged jump kept (X_D180.0, 2 iterations, start 1.2e-14); gate + h5-h13 at the second test's ratio to the walk (22.7/17.0 = 1.33): (9.1 + 6.5) x 1.33 x 1.1 = 23 min; tail 45 min; k* 6 min (D 150's took 0.9 min: a re-converge is needed only when gain x F > 1e-27): 74 min (65 to 85).
+Both end between 21:55 and 22:15 UTC. C 1.700696732542635977827572257878582444048, E 1.1344e-16; share of E 0.15 to 0.16 for each (the walk's 0.123 at D 187.5 and the slope 1.4); err_sum 3.5e-20 to 5.5e-20 each; bar of the rule about 7e-20 to 1.1e-19; the difference between the two predicted under 1e-21.
