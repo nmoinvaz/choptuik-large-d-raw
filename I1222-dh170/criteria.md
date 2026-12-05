@@ -91,3 +91,27 @@ discrepancy and C is run only if its cap fits. The whole is about 4.3 h at the p
 
 A is run with no preconditioner loaded, not the h13 state's: the h13 one failed at 25 products for h17 (kfreeze 17),
 and kfreeze 23 is further, so loading it would add about 9300 s of failed products before the same forming.
+
+## Amendment 1 (23:25 UTC 5 Dec, after A and C, before the repeat of C)
+
+C finished (3980 s, 20 products, `C_left15/`). C1 FAILS: the left-out dDelta is -2.131864e-26 against the recorded
+h15's -2.135348e-26 (diff +3.48e-29, tolerance 3e-31). The inputs are the same as the sequential h15's: F
+6.3195077899443995e-56 in every digit, the same preconditioner (state 2b593827eb41, kfreeze 13), the same 20 products,
+the same flags, threads and site. The step differs: dh 2.3152435e-19 against 2.3161557e-19. The C1 tolerance was
+taken from the spread of the sequential h17 to h23 values, so it did not allow for any run-to-run difference.
+It stays at 3e-31. The check script is unchanged.
+
+Open cause. H0: the solve is deterministic, and the difference to the record comes from how the sequential run reached
+the state (one process after h13's step, the state in memory, not read from its file) or from its code. H1: the solve is
+not reproducible from run to run (thread-order sums in the jvps).
+
+Experiment: C2, the same command as C (`run_1222.sh C2_left15 15 1 auto`, own folder, same start state and
+preconditioner, 8 threads), predicted 3980 s (C's wall), end about 00:35 UTC, inside the 6 h cap (02:00:52). It is
+outer step 3 of at most 3.
+
+Readings, fixed now:
+- C2 dh and dDelta_full both equal C's to the last digit: H0 (deterministic). The gap to the record is then about
+  history or code, and cannot be settled here.
+- C2 differs from C in dh or dDelta_full: H1. Then C1's 3.5e-29 is a lower bound on the run-to-run spread, and the
+  pending dDelta at this state is not fixed below that level by this solver.
+- No threshold is moved. C1, C2 and C3 stay failed whatever C2 shows.

@@ -1,0 +1,45 @@
+=== mutate none
+joint run: 1 outer step(s), stepped False; left-out run: 1 outer step(s)
+PASS  P1  |Delta_joint - Delta_seq| <= err_sum: 0.0000e+00 against err_sum 4.3692e-26
+PASS  P2  joint wall < sequential span: 8208 s against 39663 s
+FAIL  C1  left-out dDelta = recorded h15's: -2.131864e-26 against -2.135348e-26, diff +3.48e-29 (tol 3e-31)
+FAIL  C2  joint dDelta = recorded h23's: -4.958700e-27 against -2.235871e-26, diff +1.74e-26 (tol 3e-31)
+FAIL  C3  joint minus left-out = recorded shift: +1.635994e-26 against -1.005227e-27, diff +1.74e-26 (tol 6e-31)
+info  joint forming 6867 s against sequential 6324 s; joint products 5 against sequential 62 ({15: 20, 17: 3, 19: 8, 21: 13, 23: 18}); joint F 7.655712e-56 against 7.655712e-56
+exit 1
+=== mutate shift
+joint run: 1 outer step(s), stepped False; left-out run: 1 outer step(s)
+FAIL  P1  |Delta_joint - Delta_seq| <= err_sum: 5.0000e-26 against err_sum 4.3692e-26
+PASS  P2  joint wall < sequential span: 8208 s against 39663 s
+FAIL  C1  left-out dDelta = recorded h15's: -2.131864e-26 against -2.135348e-26, diff +3.48e-29 (tol 3e-31)
+FAIL  C2  joint dDelta = recorded h23's: -4.958700e-27 against -2.235871e-26, diff +1.74e-26 (tol 3e-31)
+FAIL  C3  joint minus left-out = recorded shift: +1.635994e-26 against -1.005227e-27, diff +1.74e-26 (tol 6e-31)
+info  joint forming 6867 s against sequential 6324 s; joint products 5 against sequential 62 ({15: 20, 17: 3, 19: 8, 21: 13, 23: 18}); joint F 7.655712e-56 against 7.655712e-56
+exit 1
+=== mutate slow
+joint run: 1 outer step(s), stepped False; left-out run: 1 outer step(s)
+PASS  P1  |Delta_joint - Delta_seq| <= err_sum: 0.0000e+00 against err_sum 4.3692e-26
+FAIL  P2  joint wall < sequential span: 79326 s against 39663 s
+FAIL  C1  left-out dDelta = recorded h15's: -2.131864e-26 against -2.135348e-26, diff +3.48e-29 (tol 3e-31)
+FAIL  C2  joint dDelta = recorded h23's: -4.958700e-27 against -2.235871e-26, diff +1.74e-26 (tol 3e-31)
+FAIL  C3  joint minus left-out = recorded shift: +1.635994e-26 against -1.005227e-27, diff +1.74e-26 (tol 6e-31)
+info  joint forming 6867 s against sequential 6324 s; joint products 5 against sequential 62 ({15: 20, 17: 3, 19: 8, 21: 13, 23: 18}); joint F 7.655712e-56 against 7.655712e-56
+exit 1
+=== mutate same
+joint run: 1 outer step(s), stepped False; left-out run: 1 outer step(s)
+PASS  P1  |Delta_joint - Delta_seq| <= err_sum: 0.0000e+00 against err_sum 4.3692e-26
+PASS  P2  joint wall < sequential span: 8208 s against 39663 s
+FAIL  C1  left-out dDelta = recorded h15's: -4.958700e-27 against -2.135348e-26, diff +1.64e-26 (tol 3e-31)
+FAIL  C2  joint dDelta = recorded h23's: -4.958700e-27 against -2.235871e-26, diff +1.74e-26 (tol 3e-31)
+FAIL  C3  joint minus left-out = recorded shift: +0.000000e+00 against -1.005227e-27, diff +1.01e-27 (tol 6e-31)
+info  joint forming 6867 s against sequential 6324 s; joint products 5 against sequential 62 ({15: 20, 17: 3, 19: 8, 21: 13, 23: 18}); joint F 7.655712e-56 against 7.655712e-56
+exit 1
+=== mutate dd
+joint run: 1 outer step(s), stepped False; left-out run: 1 outer step(s)
+PASS  P1  |Delta_joint - Delta_seq| <= err_sum: 0.0000e+00 against err_sum 4.3692e-26
+PASS  P2  joint wall < sequential span: 8208 s against 39663 s
+FAIL  C1  left-out dDelta = recorded h15's: -2.131864e-26 against -2.135348e-26, diff +3.48e-29 (tol 3e-31)
+FAIL  C2  joint dDelta = recorded h23's: -4.953700e-27 against -2.235871e-26, diff +1.74e-26 (tol 3e-31)
+FAIL  C3  joint minus left-out = recorded shift: +1.636494e-26 against -1.005227e-27, diff +1.74e-26 (tol 6e-31)
+info  joint forming 6867 s against sequential 6324 s; joint products 5 against sequential 62 ({15: 20, 17: 3, 19: 8, 21: 13, 23: 18}); joint F 7.655712e-56 against 7.655712e-56
+exit 1
