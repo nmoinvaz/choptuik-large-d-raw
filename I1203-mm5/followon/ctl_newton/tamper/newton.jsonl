@@ -1,0 +1,8 @@
+{"kind": "start", "state": "tmap_tmap_lowDhm_x0.000157-0.975_D3.0500_M384_L0.4_M160_s1.9635_L0.4_M128_s1.9635.npz", "D": 3.05, "M": 128, "F_m": 5.4874711243355366e-12, "F_out": 5.009266748153425e-29, "m": 6, "steps_m": 986, "mutate": "tamper"}
+{"kind": "check", "name": "A stored F_m reproduced", "ok": false, "text": "F_m 5.4874711243355366e-12 against stored 3.1368892117998206e-27"}
+{"kind": "call", "it": 0, "F_before": 5.4874711243355366e-12, "F_after": 3.286432546850796e-23, "dz": 1.0000889005834303e-12, "lam": 1.0, "converged": false, "failed": null, "t_step": 170.92, "wall": 188.4}
+{"kind": "call", "it": 1, "F_before": 3.286432546850796e-23, "F_after": 3.1041676620446815e-28, "dz": 2.4504119436679075e-20, "lam": 1.0, "converged": false, "failed": null, "t_step": 146.72, "wall": 337.7}
+{"kind": "call", "it": 2, "F_before": 3.1041676620446815e-28, "F_after": 1.463336979184977e-28, "dz": 1.1601487742574817e-25, "lam": 1.0, "converged": false, "failed": null, "t_step": 143.22, "wall": 483.5}
+{"kind": "check", "name": "B F_m of the new state on its own matched plan", "ok": true, "text": "F_m 1.463e-28 (bar 1e-27), was 5.487e-12, 3 call(s)"}
+{"kind": "check", "name": "C F_out of the new state on its own outward plan", "ok": true, "text": "F_out 1.463e-28 (bar 1e-27), was 5.009e-29"}
+{"kind": "verdict", "new_state": "ctl_newton/tamper/states/tmap_tmap_lowDhm_x0.000157-0.975_D3.0500_M384_L0.4_M160_s1.9635_L0.4_M128_s1.9635_matchednewton.npz", "F_m_before": 5.4874711243355366e-12, "F_m_after": 1.463336979184977e-28, "F_out_before": 5.009266748153425e-29, "F_out_after": 1.463336979184977e-28, "max_dz": 1.000088900582341e-12, "dDelta": -1.000088900582341e-12, "calls": 3, "mutate": "tamper", "ok": false, "seconds": 494.8}
