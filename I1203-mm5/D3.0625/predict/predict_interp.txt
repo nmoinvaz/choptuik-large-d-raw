@@ -1,0 +1,14 @@
+# command: /Users/nathan/venv-i1157/bin/python -I followon/predict_interp.py . --D=3.0625   (cwd I1203-mm5)
+roots at M' 96: D 3.05: gamma 0.1632607776, D 3.075: gamma 0.1836804194, D 3.1: gamma 0.2004654758, D 3.2: gamma 0.2486047186, D 3.3: gamma 0.2807121931
+
+prediction at D 3.0625 (eps 0.0625), interpolating the five roots:
+  A cubic ln-ln    gamma 0.17403409   lam 5.746001
+  B quad ln-ln     gamma 0.17406420   lam 5.745007
+  C cubic lin-lin  gamma 0.17397912   lam 5.747816
+  spread over the three interpolants: gamma 0.17397912 to 0.17406420 (width 8.51e-05); lam 5.74501 to 5.74782
+
+held-out misses (predicted - measured gamma at the interior roots, from the other four; a scale, not a bound):
+  D 3.075: measured 0.18368042  A -4.77e-05  B +1.90e-04  C -4.26e-04
+  D 3.1: measured 0.20046548  A +4.99e-05  B -2.50e-04  C +6.06e-04
+  D 3.2: measured 0.24860472  A -1.56e-04  B -8.20e-04  C -4.54e-03
+rc 0
