@@ -1,0 +1,15 @@
+  states: 0 form A, 1 form S (D 256.569)
+guess at D 256.5686101485725 from 1 states, D 256.5686 .. 256.5686, degree 0 in 1/n; degree -1 differs by 0.00e+00 (unknowns), 0.00e+00 (Delta)
+  62 Taylor steps; the guess's max |F| per block 5.7e-14 7.6e-14 1.3e-13 2.8e-13 6.2e-13 3.0e-12 4.5e-17
+  p1's harmonics 5-13 at the guess's values (kfreeze 3 with the held offset)
+  ladder stage 0: dd residual, at most 12 steps
+  start: max |F| 3.014e-12, Delta 1.683914577335912765576608762785326689482
+  it 0 starts 10:51:06 UTC
+  it 0: |F| 3.014e-12 -> 8.190e-22, |dz| 6.79e-12, dDelta -6.793e-12, lam 1, Delta's gain 1.21e+09, gain |F| 9.90e-13, 4.0 s (J and solves 4 s), Delta 1.683914577329120248219655704029457884471
+  it 1 starts 10:51:10 UTC, predicted end 10:51 UTC (4 s)
+  it 1: |F| 8.190e-22 -> 4.646e-29, |dz| 1.85e-15, dDelta -1.855e-15, lam 1, Delta's gain 1.21e+09, gain |F| 5.62e-20, 4.1 s (J and solves 4 s), Delta 1.683914577329118393265775406832415314709
+  end state: qd max |F| 2.796e-29; Delta's first-order bound gain |F| 3.38e-20 (gain 1.21e+09, the last step's Jacobian)
+  the full system (kfreeze 13) at the held solution: max |F| 1.104e-27, first-order dDelta +1.127e-16 (Delta's gain sum |dDelta/dF| 5.57e+23)
+  discretization (bars 1e-25): top harmonic 6.9e-17 relative (n2m); kc+20: |dF| 0.0e+00, gain |dF| 0.0e+00; ks+200: |dF| 2.3e-37, gain |dF| 2.8e-28; steps halved: |dF| 2.8e-62, gain |dF| 3.4e-53: over the 1e-25 bar: theta (M 32): top harmonic 6.9e-17
+  Hamiltonian code check (form A's residual in double-double, a slaved): segment blocks' max |F| 1: a 3.3e-22, p/m/c 3.1e-20; 2: a 5.6e-22, p/m/c 4.9e-20; 3: a 6.7e-22, p/m/c 5.7e-20; 4: a 6.0e-22, p/m/c 4.9e-20
+  converged; Delta 1.683914577329118393265775406832415314709; saved /home/nathan/Source/choptuik-large-d-raw/I1177-dh170/check256/D256.5686101485725/jump/jump_s_D256.5686.npz
