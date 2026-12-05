@@ -1,0 +1,7 @@
+ok   ell_coll           planted                                want exit 0 got 0   821.7 s  planted: PASS (max error 6.18e-12, extra 0, min regularity 4.3e-07)
+ok   ell_coll           planted --mutate=plain                 want exit 1 got 1   281.3 s    a=(dFa * c / x * p - 2 * L * c * a * q / x) * ip,
+ok   ell_coll           planted --mutate=noK                   want exit 1 got 1   799.6 s  planted: FAIL (max error 2.86e-12, extra 3, min regularity 7.7e-18)
+ok   ell_eig            planted                                want exit 0 got 0     2.1 s  planted (P1): circle |lam - 0.508139| = 0.373445 holds 6; A_0 rank 10; 6 found within 1e-10, 0 extra (OK)
+ok   ell_eig            planted --mutate=beyn                  want exit 1 got 1     3.0 s  planted (P1): circle |lam - 0.508139| = 0.373445 holds 6; A_0 rank 10; 0 found within 1e-10, 0 extra (BAD)  [M
+ok   ell_eig            planted --mutate=nopolish              want exit 1 got 1     2.1 s  planted (P1): circle |lam - 0.508139| = 0.373445 holds 6; A_0 rank 10; 0 found within 1e-10, 0 extra (BAD)  [M
+ok   ell_eig            planted_ill                            want exit 0 got 0   127.4 s  planted_ill: OK

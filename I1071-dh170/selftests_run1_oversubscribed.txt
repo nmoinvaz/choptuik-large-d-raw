@@ -1,0 +1,16 @@
+ok   d18_hybsign_prec   --selftest                             want exit 0 got 0     0.1 s  selftest: 5 of 5 planted records classified as written
+ok   d18_hybsign_prec   --selftest --mutate=class              want exit 1 got 1     0.2 s  selftest: 2 of 5 planted records classified as written
+BAD  ell_b12rs          selftest                               want exit 0 got 1     0.6 s  AttributeError: module 'ellrs' has no attribute 'Block12'
+ok   ell_b12rs          selftest --mutate=nolam                want exit 1 got 1     0.5 s  AttributeError: module 'ellrs' has no attribute 'Block12'
+ok   ell_b12rs          selftest --mutate=harm                 want exit 1 got 1     0.5 s  AttributeError: module 'ellrs' has no attribute 'Block12'
+ok   ell_ddm            selftest                               want exit 0 got 0     0.3 s  selftest: PASS
+ok   ell_ddm            selftest --mutate=slices               want exit 1 got 1     0.3 s  selftest: FAIL [mutate slices]
+ok   ell_ddm            selftest --mutate=ops                  want exit 1 got 1     0.3 s  selftest: FAIL [mutate ops]
+ok   ell_dd             selftest                               want exit 0 got 0     2.9 s  selftest: PASS
+ok   ell_dd             selftest --mutate=nopivot              want exit 1 got 1     2.8 s  selftest: FAIL
+ok   ell_fastdd         selftest                               want exit 0 got 0    20.1 s  selftest (mutate none): PASS
+ok   ell_fastdd         selftest --mutate=nolam                want exit 1 got 1    20.6 s  selftest (mutate nolam): FAIL
+ok   ell_fastdd         selftest --mutate=jround               want exit 1 got 1    20.4 s  selftest (mutate jround): FAIL
+BAD  ell_fastm          selftest                               want exit 0 got timeout  1200.1 s  over 1200 s
+BAD  ell_fastm          selftest --mutate=nolam                want exit 1 got timeout  1200.1 s  over 1200 s
+BAD  ell_fastm          selftest --mutate=coef                 want exit 1 got timeout  1200.1 s  over 1200 s
