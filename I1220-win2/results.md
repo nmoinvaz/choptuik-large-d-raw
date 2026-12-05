@@ -99,3 +99,22 @@ Rule A: |chain - walk| = 1.445e-37 against the bar 6.677e-20 (the two err_sums):
 Against the #1206 formula (D 180.0: K 48 1.700696732542635961638244637, K 56 1.700696732542635961556086692): direct - K 48 = -9.189e-20 = -2.753 err_sum; direct - K 56 = -9.735e-21 = -0.292 err_sum (both solves, to the last printed digits).
 The part of err_sum: err_xcheck_M, the signed M 32 to 48 shift of the h13 re-converge: -3.334e-20 at D 180.0 (err_resid 4.0e-23, err_tail 2.2e-27). The M shift by D: +6.44e-20 (206), +5.31e-20 (196), +4.66e-20 (187.5), -3.33e-20 (180.0), -1.20e-20 (179.5), -3.35e-20 (150): not a smooth trend (180.0 and 179.5 differ by 2.1e-20 in half a step),
 so the note that it "crosses zero near D 183 and grows below" in the D 100 prediction is not supported by the D 180.0 point; the D 179.5 value is the low one of the series, not a monotone drop.
+
+# Fifth test: D 100.0 from the chain start to a full solve (criteria.md sections 16 to 18; D100.0_chain, grade.txt and grade_s2s3.txt there)
+
+21:48:58 to 22:34:04 UTC 5 Dec, 6 threads, beside D 100000 (about 7 processors), 45.1 min (predicted 58, range 45 to 85): gate (820) + h5-h11 9.0 min, h13 4.7, tail 30.6, k* 0.9 (it needed no re-converge).
+The run's tool: start_1220_full.ps1; the background watcher shell was reaped by the Claude Code memory-pressure rule at about 22:00 (D 100000's process grew to 58 GB working set); the job itself, launched through WMI, was not affected and I read its end by polling.
+
+| rule | result |
+|---|---|
+| S2 outer steps <= D 150's + 2 (h5 5, h7 5, h9 4, h11 4, h13 6) | h5 3, h7 3, h9 2, h11 2, h13 4: pass (the same as D 150) |
+| S3 stages rc 0 and "end" | pass |
+| B2a final od F | 1.86e-51: pass |
+| B2b k* rc 0; B2c gate last change 1.1e-71; B2d err_xcheck_M / err_sum 0.999 | pass |
+| B3 err_sum <= 1e-19 | 2.975e-23: pass (predicted 1e-19 to 5e-19, which said "more likely to fail": wrong by four orders) |
+| controls | outer steps + 3 fails S2; F x 1e20 fails B2a; err_sum x 1e3 fails B3 and B2d; guess x 1e3 fails G |
+
+direct 1.745026484432823112542608408529489380141. The M 32 to 48 shift of the h13 re-converge, which is the whole of err_sum, is +2.972e-23 here (against 1e-20 to 7e-20 at the other D): the series of that shift is irregular in D, so my linear extrapolation to -4e-19 had no basis.
+Against the #1206 formula (D 100.0: K 48 1.745026484432823203364144698, K 56 1.745026484432823154431375981): direct - K 48 = -9.082e-17 = -3.05e6 err_sum; direct - K 56 = -4.189e-17 = -1.41e6 err_sum: the solve is 4.2e-17 below K 56, below the posted interval by 86% of its width (4.89e-17).
+Stage first-order dDelta (the first outer step): h5 +6.43e-12, h7 +1.22e-12, h9 -7.49e-13, h11 -1.39e-15, h13 +3.02e-15, total +6.9e-12 = the held-to-full dDelta the tail check prints (+6.903e-12), which the formula-based expectation (+6.9e-12 from the held jump to the formula) also gave.
+The h5 to h13 release from the largest held mismatch took as many outer steps as at D 150. c23 -1.325e-24 (model 1.96e-24), r 0.00234, h23 one step, h25 released. B1 is not graded (no grid row at D 100).

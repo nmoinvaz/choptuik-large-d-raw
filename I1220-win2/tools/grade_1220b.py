@@ -58,8 +58,9 @@ if "--d150" in sys.argv:
     add = 3 if mut == "steps" else 0
     ok("S2", all(sr.get(h, 99) + add <= s6[h] + slack for h in (5, 7, 9, 11, 13)), "outer steps " + ", ".join(f"h{h} {sr.get(h)}{'+' + str(add) if add else ''} (limit {s6[h] + slack})" for h in (5, 7, 9, 11, 13)))
     rl = open(f"{run}/run.log", encoding="utf-8").read()
-    s3 = bool(re.search(r"rls h5-h11 rc 0", rl)) and bool(re.search(r"rls h13 rc 0", rl)) and "stopped after rls13" in rl
-    ok("S3", s3, "rls h5-h11 rc 0, rls h13 rc 0, stopped after rls13" if s3 else "a stage did not end rc 0 or the run did not stop after rls13")
+    full = "--full" in sys.argv         # a whole run (D 100, criteria section 17): S3 asks for the "end" line instead of the stop after rls13
+    s3 = bool(re.search(r"rls h5-h11 rc 0", rl)) and bool(re.search(r"rls h13 rc 0", rl)) and (bool(re.search(r"^end ", rl, re.M)) if full else "stopped after rls13" in rl)
+    ok("S3", s3, "rls h5-h11 rc 0, rls h13 rc 0, " + ("end" if full else "stopped after rls13") if s3 else "a stage did not end rc 0 or the run did not " + ("end" if full else "stop after rls13"))
     print("info first outer step's first-order dDelta per stage (D 150 / D 206 chain-started): " + "; ".join(
         f"h{h} {pr.get(h, {}).get(0, float('nan')):+.3e} / {p6.get(h, {}).get(0, float('nan')):+.3e}" for h in (5, 7, 9, 11, 13)))
     print("info total dDelta per stage: " + "; ".join(f"h{h} {sum(pr.get(h, {}).values()):+.3e}" for h in (5, 7, 9, 11, 13)))

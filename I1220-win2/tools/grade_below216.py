@@ -16,15 +16,15 @@ raw, D, grid, pred = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
 mut = next((a.split("=")[1] for a in sys.argv[5:] if a.startswith("--mutate=")), "")
 dirname = next((a.split("=")[1] for a in sys.argv[5:] if a.startswith("--dir=")), f"D{D}")      # the run's folder under RAWFOLDER (default D<D>)
 P = f"{raw}/{dirname}"
-row = next(r for r in csv.DictReader(open(grid)) if r["D_str"] == D)
-C, E = mpf(row["Delta_pred"]), float(row["E"])
+row = next((r for r in csv.DictReader(open(grid)) if r["D_str"] == D), None)      # no row at D 100 (the fit is not a method there): B1 is then not graded
+C, E = (mpf(row["Delta_pred"]), float(row["E"])) if row else (None, None)
 rec = [json.loads(x) for x in open(f"{P}/record.jsonl") if x.strip()][-1]
 dmut = next((a.split("=")[1] for a in sys.argv[5:] if a.startswith("--dmut=")), "1e-16")      # the Delta control's size (1e-16 for the walk; 1e-14 where E is 2e-15, as at D 150)
 Dl = mpf(rec["Delta"]) + (mpf(dmut) if mut == "delta" else 0)
 F = float(rec.get("F_final") or rec.get("F_solve")) * (1e20 if mut == "F" else 1)
 es, xm = float(rec["err_sum"]), float(rec.get("err_xcheck_M") or 0)
 es = es * (1e3 if mut == "err" else 1)      # the control of B3: err_sum x 1e3 must fail it
-d = Dl - C
+d = Dl - C if C is not None else None
 bad = []
 
 
@@ -34,7 +34,10 @@ def ok(name, good, text):
         bad.append(name)
 
 
-ok("B1", abs(float(d)) <= E, f"|direct - C| {abs(float(d)):.3e} vs E {E:.4e} = {abs(float(d)) / E:.4f} E (against E + err_sum {abs(float(d)) / (E + es):.4f}); direct - C = {mp.nstr(d, 5)}")
+if d is None:
+    print("skip B1: no grid row at this D (not graded)")
+else:
+    ok("B1", abs(float(d)) <= E, f"|direct - C| {abs(float(d)):.3e} vs E {E:.4e} = {abs(float(d)) / E:.4f} E (against E + err_sum {abs(float(d)) / (E + es):.4f}); direct - C = {mp.nstr(d, 5)}")
 ok("B2a", F <= 1e-48, f"F_final {F:.3e} (od)")
 kj = open(f"{P}/run.log", encoding="utf-8").read()
 ok("B2b", bool(re.search(r"kstar rc 0", kj)), "kstar rc 0" if re.search(r"kstar rc 0", kj) else "kstar rc not 0")
