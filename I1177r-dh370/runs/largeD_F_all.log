@@ -1,0 +1,11 @@
+float64_audit: np.sqrt     ()               cond  5.00e-01  err  6.84e-17  err_result  6.84e-17  at largeD_F_all.py:36
+float64_audit: np.fft.rfft (96,)            cond  1.00e+00  err  3.61e-16  err_result  5.06e-07  at largeD_profiles.py:48 via harmonics
+float64_audit: np.sqrt     ()               cond  5.00e-01  err  6.84e-17  err_result  6.84e-17  at largeD_F_all.py:39
+float64_audit: np.mean     (48,)            cond  1.00e+00  err  7.52e-17  err_result  7.52e-17  at largeD_F_all.py:39
+float64_audit: np.mean     (48,)            cond  1.00e+00  err  1.95e-16  err_result  1.95e-16  at largeD_F_all.py:40
+float64_audit: 5 calls audited at 5 sites, 0 tolerance sites, 0 calls not audited
+float64_audit:   worst np.fft.rfft            err  3.61e-16 err_result  5.06e-07 cond  1.00e+00 (1 of 1 calls audited) at largeD_profiles.py:48
+float64_audit:   worst np.mean                err  1.95e-16 err_result  1.95e-16 cond  1.00e+00 (1 of 1 calls audited) at largeD_F_all.py:40
+float64_audit:   worst np.mean                err  7.52e-17 err_result  7.52e-17 cond  1.00e+00 (1 of 1 calls audited) at largeD_F_all.py:39
+float64_audit:   worst np.sqrt                err  6.84e-17 err_result  6.84e-17 cond  5.00e-01 (1 of 1 calls audited) at largeD_F_all.py:36
+float64_audit:   worst np.sqrt                err  6.84e-17 err_result  6.84e-17 cond  5.00e-01 (1 of 1 calls audited) at largeD_F_all.py:39

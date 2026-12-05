@@ -1,0 +1,22 @@
+float64_audit: np.log      ()               cond  1.64e-02  err  1.57e-17  err_result  1.57e-17  at export_delta_all.py:291 via verify>chain_rows>projector_err
+float64_audit: np.log      ()               cond  2.37e-02  err  4.04e-17  err_result  4.04e-17  at export_delta_all.py:291 via verify>chain_rows>projector_err
+float64_audit: np.exp      ()               cond  6.10e+01  err  7.39e-17  err_result  7.39e-17  at export_delta_all.py:291 via verify>chain_rows>projector_err
+float64_audit: np.log      ()               cond  1.64e-02  err  1.57e-17  err_result  1.57e-17  at export_delta_all.py:291 via verify>chain_rows>projector_err
+float64_audit: np.exp      ()               cond  6.09e+01  err  1.51e-17  err_result  1.51e-17  at export_delta_all.py:291 via verify>chain_rows>projector_err
+float64_audit: np.exp      ()               cond  6.07e+01  err  1.43e-17  err_result  1.43e-17  at export_delta_all.py:291 via verify>chain_rows>projector_err
+float64_audit: np.exp      ()               cond  5.67e+01  err  7.42e-17  err_result  7.42e-17  at export_delta_all.py:291 via verify>chain_rows>projector_err
+float64_audit: np.log      (6,)             cond  6.42e-02  err  4.41e-17  err_result  4.41e-17  at export_delta_all.py:769 via verify>chain_rows>extrapolate_fits
+float64_audit: np.polyfit  (6, 2)           cond  1.66e+06  err  4.19e-13  err_result  4.30e-13  at export_delta_all.py:770 via verify>chain_rows>extrapolate_fits
+float64_audit: np.exp      ()               cond  1.52e+01  err  2.47e-17  err_result  2.47e-17  at export_delta_all.py:775 via verify>chain_rows>extrapolate_fits
+float64_audit: np.exp      ()               cond  1.52e+01  err  3.71e-17  err_result  3.71e-17  at export_delta_all.py:775 via verify>chain_rows>extrapolate_fits
+float64_audit: np.exp      ()               cond  1.51e+01  err  1.17e-17  err_result  1.17e-17  at export_delta_all.py:775 via verify>chain_rows>extrapolate_fits
+float64_audit: np.exp      ()               cond  1.49e+01  err  6.09e-17  err_result  6.09e-17  at export_delta_all.py:775 via verify>chain_rows>extrapolate_fits
+float64_audit: np.exp      ()               cond  1.46e+01  err  8.14e-17  err_result  8.14e-17  at export_delta_all.py:775 via verify>chain_rows>extrapolate_fits
+float64_audit: np.log      (6,)             cond  6.42e-02  err  4.41e-17  err_result  4.41e-17  at export_delta_all.py:769 via verify>build>chain_rows>extrapolate_fits
+float64_audit: np.polyfit  (6, 2)           cond  1.66e+06  err  4.19e-13  err_result  4.30e-13  at export_delta_all.py:770 via verify>build>chain_rows>extrapolate_fits
+float64_audit: 76 calls audited at 5 sites, 0 tolerance sites, 0 calls not audited
+float64_audit:   worst np.polyfit             err  4.19e-13 err_result  4.30e-13 cond  1.66e+06 (2 of 2 calls audited) at export_delta_all.py:770
+float64_audit:   worst np.exp                 err  8.14e-17 err_result  8.14e-17 cond  1.52e+01 (23 of 248 calls audited) at export_delta_all.py:775
+float64_audit:   worst np.exp                 err  7.42e-17 err_result  7.42e-17 cond  6.10e+01 (24 of 314 calls audited) at export_delta_all.py:291
+float64_audit:   worst np.log                 err  4.41e-17 err_result  4.41e-17 cond  6.42e-02 (2 of 2 calls audited) at export_delta_all.py:769
+float64_audit:   worst np.log                 err  4.04e-17 err_result  4.04e-17 cond  2.37e-02 (25 of 628 calls audited) at export_delta_all.py:291

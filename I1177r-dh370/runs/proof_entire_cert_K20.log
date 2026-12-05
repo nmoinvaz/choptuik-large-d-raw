@@ -1,0 +1,13 @@
+float64_audit: np.linalg.lstsq (14, 2)          cond  4.59e+01  err  2.47e-15  err_result  2.47e-15  at entire_cert.py:69 via main>ratio_law
+float64_audit: np.linalg.lstsq (14, 2)          cond  4.59e+01  err  1.63e-15  err_result  1.63e-15  at entire_cert.py:69 via main>ratio_law
+float64_audit: np.linalg.lstsq (14, 2)          cond  4.59e+01  err  1.41e-15  err_result  1.41e-15  at entire_cert.py:69 via main>ratio_law
+float64_audit: scipy.optimize.minimize tolerance rel None abs None (given {'xatol': 1e-07, 'fatol': 1e-15}, defaults {}) at entire_cert.py:179
+float64_audit: scipy.optimize.minimize tolerance rel None abs None (given {'xatol': 1e-07, 'fatol': 1e-15}, defaults {}) at entire_cert.py:179
+float64_audit: np.linalg.svd (2, 2)           cond  2.02e+00  err  1.22e-16  err_result  1.56e-16  at entire_cert.py:221 via main>zeros_and_margins
+float64_audit: np.linalg.lstsq (14, 2)          cond  4.59e+01  err  1.63e-15  err_result  1.63e-15  at entire_cert.py:98 via main>type_bound>ratio_fit
+float64_audit: np.linalg.lstsq (6, 2)           cond  4.90e+01  err  1.18e-15  err_result  1.18e-15  at entire_cert.py:98 via main>type_bound>ratio_fit
+float64_audit: np.linalg.lstsq (8, 2)           cond  4.58e+01  err  1.63e-15  err_result  1.63e-15  at entire_cert.py:98 via main>type_bound>ratio_fit
+float64_audit: 9 calls audited at 3 sites, 1 tolerance sites, 0 calls not audited
+float64_audit:   worst np.linalg.lstsq        err  2.47e-15 err_result  2.47e-15 cond  4.59e+01 (3 of 3 calls audited) at entire_cert.py:69
+float64_audit:   worst np.linalg.lstsq        err  1.63e-15 err_result  1.63e-15 cond  4.90e+01 (5 of 9 calls audited) at entire_cert.py:98
+float64_audit:   worst np.linalg.svd          err  1.22e-16 err_result  1.56e-16 cond  2.02e+00 (1 of 1 calls audited) at entire_cert.py:221
