@@ -446,3 +446,49 @@ c13_fit.py fits the measured points c13_meas(D) (c13_points.csv, row_check.py --
  Decision: the 29 points go into freezing_cut.csv only if the profile past 70.1146 is within the 1.3e-4 c13 spread (it is not, at 71.5 and 72.4) or F1 and
  F3 hold AND the table can take them without dropping a column (the table's c15, c17, Delta_none are not measured at these D). Otherwise they stay in
  data/delta_kf21.csv's c13_meas column and in c13_points.csv, and the table keeps its three nodes.
+
+## B11 outcome (written 2026-12-05 05:19 UTC, after the sweep ended 05:11 UTC; the bars above were not changed)
+
+Runs: pilots 71.5, 72.8, 73.0 and the 72.0 probe (04:19 UTC), the 26 other rows D ascending on 4 jobs (sched_b11_sweep.log, 04:5x to 05:11), the plants at
+71.5 and 72.4, route check 2 at 71.5. row_check_all.txt / row_check_all.csv hold every row; c13_points.csv the measured c13; c13_fit.txt the fit.
+
+Item 1 and 2, B0 and B1 (row_check.py on I1176-dh170; 56 rows listed, 55 with a kf 21 value):
+ - B0 held on every stage of 55 rows (conv, |F| <= 1e-50). No pilot and no sweep row failed; the stop rule did not fire.
+ - B1 ok 55 of 55 (|D21 - (stored - c13)| <= 2.4e-23 + 0.15 c13). B1c (stored +0.2 c13) fires 55 of 55; row_check.py --mutate=shift exits 1 (B1 ok 0
+   of 55), --mutate=compare exits 1, --mutate=strparts exits 1, --selftest exits 0, --compare data/delta_kf21.csv agrees on 55 of 55.
+ - |dev|/c13 (dev = D21 - (stored - c13), c13 the table's): below D 68, 3 rows, at most 1.34e-5; D 68.0 to 70.114552, 24 rows, at most 9.31e-6 (the in-range
+   level of B8c); past D 70.114552, 28 rows, at most 2.32e-4 (D 71.65). Every row is inside the 3e-4 c13 gate (B2): the largest uses 77% of it.
+ - Prediction (<= 2e-4 c13 past D 70.1) missed at 9 rows, all inside the gate: D 71.4 2.23e-4, 71.462207 2.27e-4, 71.5 2.28e-4, 71.6 2.31e-4, 71.65 2.32e-4,
+   71.948161 2.24e-4, 72.0 2.20e-4, 72.061921 2.15e-4, 72.15 2.05e-4. The prediction was a guess from three points (71.5 not among them); the profile
+   peaks at 2.3e-4 c13 near D 71.6.
+ - Delta(kf 13 polish) - Delta_stored is at most 3.0e-23 over the 55 rows (the kernel gap, 2.4e-23, B8c): the stored value is the kf 13 polish of the same state,
+   so dev measures the cut table's interpolation error and nothing else. The agreement is not independent of the stored state and the kernel (the err_kinds
+   row says so).
+ - Stage cost, mean seconds per row (2 threads, nice 10): kf 13 74, kf 17 150, kf 21 136.
+Probes (item 7): D 72.0 kf 17 straight from the stored state converged (|F| 2.4e-53, 6 steps, 142 s), kf 21 converged (5 steps): it takes the value, dev
+ 2.09e-19 (2.2e-4 c13). D 73.1: kf 13 stalls (|F| 7.4e-18, 10 steps), kf 17 straight does not converge (|F| 1.4e-16 after 5 steps, 427 s) and kf 21 is not
+ run: the row stays one-step, value and err unchanged, no stored - c13 subtraction (t5 (c)). One probe, no second variant. D 73.265722 did not run.
+D 72.4 (B10's chain, converged at 13, 17, 21, dev 1.6e-19 = 1.7e-4 c13) takes the value under (b), as t5 confirmed.
+
+Item 5, plant control (8.1e-24 on the kf 21 polish; B8's bar: B0 and |polish - unplanted D21| <= 1e-24):
+ D 71.5 (after its chain): NOT converged, |F| 1.17e-17, 2 steps, 331 s. D 72.4: NOT converged, |F| 1.55e-17, 2 steps, 331 s. Both fail B0, as at D 73
+ (B8d, |F| 1.9e-17): the plant is recovered at D 68.0 and 70.114552 and at no D past it. Prediction (not recovered at 72.4; none for 71.5) held.
+(d) B9 as gate (1) would have given it: only D 68.0 to 70.114552 is covered by the plant and the route check together (25 rows, already at kf 21). The plant
+ reaches no row past D 70.114552 (28 rows: 70.15 to 73.0, among them 72.0, 72.4 and 73.0) and none of the 3 rows below D 68.0 (67.742203, 67.8, 67.9). Under gate (1) those 31 rows keep stored + cut with err 9.3e-16 to 1.0e-15. Under gate (2) they take the kf 21 value with err = max(3e-4 c13, |dev|)
+ = 2.8e-19 to 3.1e-19, kind "kf21 vs cut" (a cross-check, not a plant bound).
+
+Item 6, route check 2 at D 71.5 (kf 13 -> 17 -> 21 against kf 13 -> 15 -> 17 -> 21 from the same kf 13 polish): |difference| 1.06e-46 (RB1 bar 1e-24,
+ prediction <= 1e-25): ok. RB2 control (kf 17 against kf 21): 6.1e-20, fires. route_check.py --mutate=route exits 1 (2.0e-24), --selftest exits 0.
+ route_check_b11.txt covers D 68, 70, 71.5, 73.
+
+Item (e), c13_fit.py on 55 points (the 3 table nodes among them; c13_points.csv):
+ - The table's interpolation differs from the measured c13 by at most 1.3e-5 c13 below the node D 70.114552 (3 rows below D 68 and 24 in range) and by up to 2.32e-4
+   past it. 18 rows (D 70.85 to 72.55) exceed the interpolation's 1.3e-4 c13 spread of B8c.
+ - F1 FAILS: the two-sided quadratic through the node (slope and curvature below -2.157e-17 and 2.1e-23; above -2.157e-17 and 1.02e-19, absolute c13 per D and
+   D^2) leaves at most 1.53e-5 c13 (D 73.0), rms 6.6e-6; the bar was 1e-5. The residual is S-shaped (+1.0e-5 at D 70.6, -8e-6 at 72.15, +1.5e-5 at 73), a
+   cubic term. F2 fails with it (same residual). F3 holds: c13_fit.py --selftest exits 0 (planted curvatures recovered, +5e-5 c13 on one point fails F1).
+ - Post hoc, not a pass: one polynomial through all 55 points leaves 7.6e-6 c13 at degree 3 and 3.4e-7 at degree 4.
+ - The disagreement is explained as the chord error of a smooth c13(D) whose curvature rises past the node (a bubble of 2.3e-4 c13 peak), but F1 failed, so by
+   the decision rule above the points do not enter data/freezing_cut.csv: the table keeps its three nodes, and the measured values stay in data/delta_kf21.csv's
+   c13_meas column and in c13_points.csv. The rows' values are D21 and do not use the table; the table enters their err only through the 3e-4 c13 band, which
+   the largest measured interpolation error (2.32e-4 c13) respects.

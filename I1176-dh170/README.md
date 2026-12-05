@@ -80,3 +80,10 @@ Third part (22:20 to 23:30 UTC 4 Dec: B8, B8b, B8c of BAR.md; the cut at D 73 an
   (`--selftest` has its controls); `row_check_all.txt` / `row_check_all.csv` are its output on all 27 rows, `row_check_pilots.txt` the pilots'. `onestep_survey.py
   DELTA_ALL.csv DELTA_QD.csv RAWTREE` lists the qd-valued rows whose stored Delta is a one-step value (`onestep_survey.txt`; `--selftest`). `hp/kf21_rows.py` of the
   pull request reads the `rec_rw*`, `rec_kf21_D70`, `rec_rt21*` records and the states under `states_kf/`.
+- Sixth part (04:15 to 05:20 UTC 5 Dec), t5's gate (2), BAR.md B11 addendum and B11 outcome: the pilots (D 71.5, 72.8, 73.0), the 72.0 and 73.1 probes
+  (`row_probe.sh`, `rec_rwD72.0_k17|k21`, `rec_rwD73.1_k13|k17`; D 73.1 fails B0), the 26-row sweep (`rows_rest_b11.txt`, `sweep_b11.txt`, `sched_b11_sweep.log`,
+  `rec_rwD<D>_k13|k17|k21.jsonl`), the plants of 8.1e-24 at D 71.5 and 72.4 (`rec_kf21q24_D71.5`, `_D72.4`; neither converges), route check 2 at D 71.5
+  (`rec_rt15_D71.5`, `rec_rt17b_D71.5`, `rec_rt21b_D71.5`; `route_check.py --Ds 68,70,71.5,73` is `route_check_b11.txt`, its control `route_check_b11_mut.txt`).
+  `row_check_all.txt` / `row_check_all.csv` are `row_check.py` on all 56 rows (55 take the kf 21 value; `--c13 c13_points.csv` writes the measured c13).
+  `c13_fit.py c13_points.csv freezing_cut.csv` (`c13_fit.txt`; `--selftest`) is item (e): F1 fails at 1.53e-5 c13, so the cut table keeps its three nodes.
+  `hp/kf21_rows.py` of the pull request reads these records.
