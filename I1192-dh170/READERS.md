@@ -1,0 +1,23 @@
+# I1192: the readers of err, run on main 43e6751f and on wip/i1192 (written 2026-12-05 08:42 UTC)
+
+Method: each reader run on both trees against the pinned raw tree `~/Source/raw-pinned-1192`; outputs compared line by line. The logs are in
+`logs/readers/` (main = `*_main.log`, branch = `*_branch*.log`). "Moves" means a quoted or plotted output differs.
+
+| reader | run | what moves (old on main -> new on the branch) | what does not |
+|---|---|---|---|
+| table dd rows (`delta_dd.csv`, `delta_all.csv`, `delta_err_terms.csv`) | rebuilt by update_delta.py | 48 rows, D 35.353229 to 40.020065: err 2.0e-15 -> 7e-15 (6 rows, D below 36.073229, kind "check envelope extrapolated"), 6e-15 (16), 4e-15 (13), 3e-15 (13), kind "check" -> "check envelope"; the node D 40.020065 and above stay 2e-15 | Delta of every row, every other err |
+| `track_c.py real` (`delta_series.csv`) | rebuilt | all 170 rows of `delta_series.csv` (input hash 3b4e8955ff717319 -> 1dfd8f202ae8b466): Delta moves by at most 9.14e-13 (computed from the two files), E moves; the 12 quoted values are in README_PROPOSAL_trackC.md | |
+| `check_numbers.py` | main, branch, branch + proposal patch | branch alone 2491 of 2503 (12 track C quotes); with the patch 2503 of 2503 and `--selftest` 15 of 15 input mutations rejected; main 2503 of 2503 | |
+| `sing_data.py` | both | the sigma of 48 dd points (the table's err); the printed dd range "sigma 1.0e-16 to 2.0e-15" -> "to 7.0e-15". Its kind filter had dropped the 48 rows (1116 dd points) until reader commit 68213f4e; now 1164 dd points on both trees, 1432 in all | the 1432 points, their D and Delta |
+| `sing_noise.py` | both (sing_main.json, sing_branch_fixed.json) | three printed rows: D 35.353229, 35.473229, 35.713229 "err 2.0e-15" -> "err 7.0e-15"; band D 30-36 "table err 1.0e-16-2.0e-15" -> "1.0e-16-7.0e-15"; band D 36-50 "2.0e-15-2.0e-15" -> "2.0e-15-6.0e-15" | every deviation, median and rms |
+| `sing_core.sigma_eff` and so `sing_types`, `sing_sigma_check` | `sigma_eff` compared over all 1432 points, not the fits | none: of the 1432 points `sigma` differs in 48 and `sigma_eff` in 0 (compared with `sing_core.sigma_eff` on both json files; D, Delta, src and kind differ in 0). The 48 are run up7, which `sigma_eff` sets by its run name to 1e-16 (sing_core.py:50-59); it does not read the table err. The fits were not rerun | |
+| `formula_refit.py` | both | none (log identical apart from the time stamps) | |
+| `plot_error_methods.py` (table, `error_methods.svg`, `error_sizes.svg`) | both | two rows of its table: D 36.7782 "ours err (dd, check) 2.0e-15" -> "(dd, check envelope) 6.0e-15"; D 39.506 "2.0e-15" -> "(dd, check envelope) 3.0e-15"; the same two markers of `error_sizes.svg` (D 36.7782 cy 305.2 -> 297.2, D 39.506 cy 305.2 -> 302.2) | `error_methods.svg` (identical) |
+| `plot_errors.py` (largeD, lowD) | both | the footer's commit hash only (981ef563 -> 8457703d) | every mark |
+| `plot_big_picture.py` | both, after the reader commit | 48 of the 1614 circles of `big_picture.svg` move up (cy 622.3 -> 616.6 for 6, 617.3 for 16, 619.2 for 13, 620.5 for 13: the same 6/16/13/13 as the table); before the reader commit the branch drew 1566 circles, the 48 dropped | the other 1566 circles; the log lines (only the output path) |
+| `frontier_audit.py` | `held` (raw-pinned tree) | none: the rows it prints before it stops (D 150 to 253.759) are identical on both trees. It stops the same way on both, `TypeError: abs(None)` at line 516 on D 253.7869, whose `diff_d6` is empty in `delta_fits.csv`; I did not change it. It reads chain_fit rows from D 150, whose err does not move. `table`, `rule`, `envelope` and `planted` read `I801-mac/real.json` (a stored file) and #603's states, not the tables; not run | |
+| `jump.py`, `form_s.py` | not run | they read the series row of delta_all.csv at the target D (Delta and err: jump.py:119, form_s.py:419) as the start and as a comparison. Their stored outputs are octo-double solves of hours; the series rows of delta_all.csv (D 260 to 390) carry the new Delta (largest change 9.1e-13) and err | |
+| `dinf_budget.py` | both, on the earlier base 817c6fa4 (PROPOSAL.md, Downstream) | none: log identical to main's apart from seconds; it reads Delta_hi and Delta_lo only (control: one Delta_lo moved to 1e-9 moves its quoted line by 3.3e-6). Not rerun at 43e6751f, where no Delta of the dd table changed | |
+
+Not run, and why: the sing_* fits (the check above says they cannot move), `frontier_audit.py` table/rule/envelope/planted (inputs are stored files),
+`jump.py` and `form_s.py` (hours of octo-double solves; their only table input is the series row).

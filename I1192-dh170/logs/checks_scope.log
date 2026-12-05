@@ -1,0 +1,56 @@
+B0 every stage converged, |F| <= 1e-50; B1 shift of the stored row (kf 13 stage, ks = kf -1 from the stored state)
+  D10: B0 k13 ok k17 ok k21 ok kn ok; shift13 -5.306e-10; ks shift 2.797e-29 (ok)
+      B2 c13 -5.30555e-10 c17 -2.101e-12 c21 -5.323e-15: FAIL  (PLAN.md B2: "A node where c21 > 1e-22 stays in the table with the c21 as its error.")
+      prediction band -5.00e-16 to 5.00e-16: MISSED
+  D25: B0 k13 ok k17 ok k21 ok kn ok; shift13 -4.388e-14; ks shift -4.378e-26 (ok)
+      B2 c13 -4.38793e-14 c17 -3.298e-17 c21 1.248e-20: FAIL  (PLAN.md B2: "A node where c21 > 1e-22 stays in the table with the c21 as its error.")
+      prediction band 0.00e+00 to 2.00e-15: MISSED
+  D36: B0 k13 ok k17 ok k21 ok kn ok; shift13 1.776e-23
+      B2 c13 -5.30923e-15 c17 1.242e-18 c21 -1.578e-23: ok
+      prediction band -6.00e-15 to -2.30e-15: met
+  D38: B0 k13 ok k17 ok k21 ok kn ok; shift13 -7.504e-23
+      B2 c13 -3.09055e-15 c17 9.014e-19 c21 -7.008e-23: ok
+      prediction band -3.00e-15 to -2.00e-15: MISSED
+  D39: B0 k13 ok k17 ok k21 ok kn ok; shift13 -3.326e-23
+      B2 c13 -2.26071e-15 c17 7.514e-19 c21 -7.552e-23: ok
+      prediction band -2.40e-15 to -1.50e-15: met
+  D40: B0 k13 ok k17 ok k21 ok kn ok; shift13 7.021e-22
+      B2 c13 -1.55709e-15 c17 6.145e-19 c21 -7.374e-23: ok
+      prediction band 1.20e-15 to 2.00e-15: MISSED
+  D47: B0 k13 ok k17 ok k21 ok kn ok; shift13 8.031e-21
+      B2 c13 7.4061e-16 c17 9.637e-20 c21 -2.472e-23: ok
+      prediction band -1.00e-15 to 1.00e-15: met
+  D55: B0 k13 ok k17 ok k21 ok kn ok; shift13 6.44e-19
+      B2 c13 1.21005e-15 c17 -5.07e-20 c21 -6.562e-25: ok
+      prediction band 1.12e-15 to 1.51e-15: met
+  D60: B0 k13 ok k17 ok k21 ok kn ok; shift13 -3.397e-18
+      B2 c13 1.18446e-15 c17 -6.873e-20 c21 3.245e-24: ok
+      prediction band 1.08e-15 to 1.32e-15: met
+B3 plants at D 40 (the polished state + S, polished at the same kf): |polish - Delta(polished state)| <= 1e-24
+  kf 13 R3 (re-polish): 9.84e-28 ok
+  kf 13 plant 1e-15: recovered (diff 1.76e-27, |F| 2.7e-58, 5 steps)
+  kf 13 plant 1e-18: NOT recovered (diff 5.0e-19, |F| 9.4e-17, 2 steps)  [needed]
+  kf 13 plant 1e-21: recovered (diff 9.49e-28, |F| 2.8e-58, 4 steps)
+  kf 21 R3 (re-polish): 4.52e-27 ok
+  kf 21 plant 1e-15: recovered (diff 3.95e-27, |F| 6.6e-56, 5 steps)
+  kf 21 plant 1e-18: recovered (diff 4.51e-27, |F| 1.7e-58, 4 steps)  [needed]
+  kf 21 plant 1e-21: recovered (diff 4.52e-27, |F| 2.4e-58, 4 steps)
+B4 route at D 40: kf 21 from 13-15-17-21 against 13-17-21
+  |diff| 3.7e-27 ok
+  control: kf 17 against kf 21 of D 40 differ by 6.15e-19: fails the bar, as it must
+B5 leave one out, piecewise-linear c13 read at the left-out node; bar 0.2 c13
+  the five nodes of PLAN.md (counted)
+    D   25.0797: read -2.6405e-10 measured -4.3879e-14 deviation +6016.564 FAIL
+    D   40.0201: read -2.1391e-14 measured -1.5571e-15 deviation +12.738 FAIL
+    D   55.0351: read 4.7210e-16 measured 1.2100e-15 deviation -0.610 FAIL
+  all nodes (reported)
+    D   25.0797: read -2.2371e-10 measured -4.3879e-14 deviation +5097.212 FAIL  (not counted: the five-node reading is the bar)
+    D   36.0732: read -9.2280e-15 measured -5.3092e-15 deviation +0.738 FAIL  out of scope, PLAN.md B5 names D 25, D 40, D 55 only
+    D   38.0204: read -3.2823e-15 measured -3.0905e-15 deviation +0.062 ok  out of scope, PLAN.md B5 names D 25, D 40, D 55 only
+    D   39.0019: read -2.3379e-15 measured -2.2607e-15 deviation +0.034 ok  out of scope, PLAN.md B5 names D 25, D 40, D 55 only
+    D   40.0201: read -1.8790e-15 measured -1.5571e-15 deviation +0.207 FAIL  (not counted: the five-node reading is the bar)
+    D   47.0082: read -2.6924e-16 measured 7.4061e-16 deviation -1.364 FAIL  out of scope, PLAN.md B5 names D 25, D 40, D 55 only
+    D   55.0351: read 1.0085e-15 measured 1.2100e-15 deviation -0.167 ok  (not counted: the five-node reading is the bar)
+B6 the dd family's last node against the continuation of the pinned family's line (D 68 to 70.1146)
+  D 60.3063: measured 1.1845e-15 continuation 1.2029e-15 (-0.015) ok
+checks: 6 fail

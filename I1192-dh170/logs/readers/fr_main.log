@@ -1,0 +1,30 @@
+08:26:55 start formula_refit main
+1222 dd rows, D 4.0 .. 67.767091; 1008 above 30.2
+fit:
+    step 1: largest relative move 4.14e-01
+    step 2: largest relative move 1.36e-02
+    step 3: largest relative move 1.75e-04
+    step 4: largest relative move 1.81e-06
+    step 5: largest relative move 1.86e-08
+    step 6: largest relative move 1.69e-10
+    step 7: largest relative move 8.97e-12
+    step 8: largest relative move 1.40e-11
+    step 9: largest relative move 6.20e-12
+    step 10: largest relative move 4.45e-13
+stored constants: max error D 30.2-67.78 5.84e-08, D 4-30.2 8.06e-09
+refit (10 steps): max error D 30.2-67.78 1.47e-09, D 4-30.2 7.21e-06; rows of D <= 30.2 beyond max(err, 1e-11): 213 (worst 11224.57 x)
+A1 False; A2 False; B (14 printed digits: max error 1.47e-09) True
+C planted fit, seeds 1-3: max |refit - truth| 9.28e-15, 8.77e-15, 1.02e-14 -> True
+K2 (outside structure 1e-9): 9.29e-09, 9.29e-09, 9.29e-09; fails C: True
+  held out D 49.022384 (nearest 49.0): formula - computed +3.04e-10
+  held out D 34.993266 (nearest 35.0): formula - computed +8.12e-10
+  held out D 42.04394 (nearest 42.0): formula - computed +1.40e-09
+  held out D 56.01171 (nearest 56.0): formula - computed -6.70e-10
+  held out D 63.003281 (nearest 63.0): formula - computed -1.90e-10
+D held out D 49.022384: |3.04e-10| <= 3 x 1.47e-09: True; K3 (data + 1e-10) fails D: False
+E la.lstsq against 60-digit normal equations: steps differ by 8.05e-17 of the largest -> True; K4 (a4 moved 1e-6): 7.31e-04, fails E: True
+K1 without b2 (10 steps): max error D 30.2-67.78 6.48e-08; fails A1: True
+CRITERIA: A1 False, A2 False, B True, C True, D True, E True; CONTROLS: K1 True, K2 True, K3 False, K4 True
+VERDICT: VOID (a control did not fire)
+exit 1
+08:27:21 end
