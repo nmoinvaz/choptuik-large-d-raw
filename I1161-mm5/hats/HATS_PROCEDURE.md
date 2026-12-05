@@ -51,7 +51,50 @@ h19, h21 and h23 take the state's own values (decision 2: h19 plain). `HATS_K=15
 
 `--ddelta 1e-25` is the old tail's value, unchanged: it is read as the cap of decision 1.
 
+## 2a. Test the kill on mock tails first (t5's gate 2; no arming without a pass)
+
+The kill acts unattended on the live far point, and the first real run of `kill_tail.ps1 -Kill` would be at the boundary. So
+`win2/test_kill_win2.sh` runs it first on mock tails on win2 itself, before anything is armed. A mock tail has the real tail's
+names and shape: `conhost --headless > cmd.exe /c d100000_tail.cmd > bash -c > bash d100000_tail_win2.sh > $PY -u form_s.py release_ls
+... tail`, started by `Win32_Process.Create` as `start_d100000_tail.ps1` starts it. Its `form_s.py` is a python that writes a
+heartbeat file each second. The script runs the hats script's own `watch_h13`, `ps_walk` and `ps_kill` (sourced with `HATS_LIB=1`) and
+`kill_tail.ps1` on those mocks only, in `D:\choptuik-i1161-killtest` (outside the live clone). The real tail is never an argument of a
+kill: its python's pid, creation time and command line are read at the start and compared after each phase.
+
+| mock | boundary line "h13 nk totals" | must |
+|---|---|---|
+| MD (decoy) | n/a, runs throughout, same names and tag | not be touched by anything; ended by the real `ps_kill` at the end |
+| M1 | present | `watch_h13` returns; `ps_walk` finds python, script bash and cmd.exe; `ps_kill` rc 0, prints `ended cmd.exe N, not its tree` and `all of the python, its bash chain and the cmd.exe ended`; no process of the tree left; heartbeat stopped; no `tail.done` after 20 s; `ps_walk` then rc 2 |
+| M2 | absent | `watch_h13` still waiting after 30 s and the line after it never runs; chain intact, heartbeat grows, no `tail.done`, no `hats.took_over`; then the real `ps_kill` cleans it up (rc 0, nothing left) |
+| M3 (control) | n/a | only the python is killed: `tail.done` IS written, so the no-`tail.done` check can fail |
+
+M2's live count of the tree's processes is a positive control for M1's "none left" check. 30 `ok`/`control` lines, each equal to
+`test_kill_win2.expected`; `FAIL` lines and the exit code say the rest. The emulated run on a Mac takes 3 minutes; win2's PowerShell calls are slower, so allow 10. In Git Bash on win2:
+
+```bash
+S=/d/choptuik-i1161-killtest/src; mkdir -p $S; R=/d/choptuik-i1098-raw-live
+git -C $R fetch -q origin
+for f in test_kill_win2.sh test_kill_win2.expected d100000_hats_win2.sh kill_tail.ps1 start_d100000_hats.ps1; do
+  git -C $R show origin/main:I1161-mm5/hats/win2/$f > $S/$f; done
+git -C $R hash-object --no-filters $S/*        # d100000_hats_win2.sh 8636da0a, kill_tail.ps1 d2bde22c, start_d100000_hats.ps1 8882ac6d,
+                                                 # test_kill_win2.expected 4efc068b, test_kill_win2.sh 81376356 (any other: stop)
+cd $S && PY=C:/Users/nathan/Source/venv-i1098/Scripts/python.exe bash test_kill_win2.sh D:/choptuik-i1161-killtest; echo rc=$?
+```
+
+Pass: the last line is `PASS: no FAIL, 30 ok/control lines equal to test_kill_win2.expected` and rc 0. The log is
+`D:\choptuik-i1161-killtest\test_kill.out`; copy it to a raw folder `I1161-win2/killtest/` (README first line `# I1161-win2/killtest: ...`)
+and push it. On any `FAIL`, do not arm: the tail runs plain. `info` lines (pids, times) differ per run and are not compared.
+
+What it does not test: the real tail's own process (a 5-thread python with a large state; the mock is a small python started
+through the same `$PY`, so the venv launcher's process pair is the same), and the takeover's steps before and after the kill (the Mac
+mock covers them). Its own checks were exercised on a Mac with a POSIX emulation of the Windows calls (`win2/test_kill_win2_emu.sh`;
+outputs in `win2/test_kill_win2_emu/`): the clean run passes, and each planted fault in the emulated kill fails it (`order`:
+cmd.exe ended after its tree, so `tail.done` appears; `wide`: the kill reaches the decoy; `noop`: a kill that ends nothing and says it
+did). That shows the script's checks can fail. It does not show that the PowerShell works: that is what win2's run is for.
+
 ## 3. Arm it (once, before 2026-12-06 22:09 UTC; the tail must be running)
+
+Only after section 2a has printed `PASS` on win2 and its `test_kill.out` is pushed (t5's gate 2).
 
 Pins, on raw origin/main (`I1161-mm5/hats`):
 
@@ -188,7 +231,9 @@ its outer-0 pending minus the carried h15 pending, the bands posted before the r
 | the script's logic (`takeover`, fallbacks, options, tail end) | `win2/test_hats_mock.sh` on a Mac with stubs for the Windows calls: 72 checks over 16 scenarios, each failure path forced once | run it with `bash test_hats_mock.sh` (header says how) |
 | the real pipeline on win2's real start state | on a Mac, with the stored `h13_M48_ph.npz` (blob 46a18250): the CSV's `patch_vs_hat` matches, so the launch checks will pass | `hats/` of this folder |
 | `hats_reconverge.py` end to end | rehearsal at D 50000 on mm5 (bars written 2026-12-05 07:37 UTC, before the run) | `rehearsal_D50000/` |
+| the kill and the wait on mock tails | `win2/test_kill_win2.sh` (section 2a): NOT yet run on win2. Its own checks: Mac emulation, clean pass and three planted faults each fail | `win2/test_kill_win2_emu/` |
 | `start_d100000_hats.ps1`, `kill_tail.ps1`, `taskkill`, `conhost`, `headroom` | NOT verified on Mac. Verified only by `-DryRun` on win2, which runs the real chain walk and the real tools but ends nothing and does not exercise the kill, the headroom wait or the launch | section 3 |
 
-The kill itself is run for the first time at the boundary. That is the weak point. Its failure modes are covered by the script
-(exit 6, the marker put aside, a `tail.done` moved aside), by the mock with stubs, not on Windows.
+The kill itself is run for the first time at the boundary, unless section 2a has passed on win2 first (it must before arming). Its
+failure modes are covered by the script (exit 6, the marker put aside, a `tail.done` moved aside), by the mock with stubs, not on
+Windows, and its Windows behavior by section 2a's mock tails.

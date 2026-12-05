@@ -1,0 +1,44 @@
+info start 2026-12-05 09:10:02 UTC, host mac.lan, BASE /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/96af23f0-8bc6-4d46-89e9-788d95b17db4/scratchpad/kt_noop, lib blob 8636da0a2adfecd452bfc869496bc1cc13c819c2, kill_tail.ps1 blob d2bde22ca01b0102ce493ffaba7775980741fa8f
+ok setup: kill_tail.ps1 is the blob the hats script pins
+ok setup: the hats script is the blob start_d100000_hats.ps1 pins
+info MD cmd.exe pid 52079, python root pid 52098
+ok decoy: started by Win32_Process.Create as conhost > cmd.exe /c d100000_tail.cmd, heartbeat grows
+info M1 cmd.exe pid 52341, python root pid 52364
+ok M1: started by Win32_Process.Create as conhost > cmd.exe /c d100000_tail.cmd, heartbeat grows
+info M1 walk: python 52364; script bash 52349; cmd.exe 52341|
+ok M1: ps_walk finds python, script bash and cmd.exe, ends nothing (rc 0)
+ok M1: watch_h13 returns on the boundary line
+ok M1: the heartbeat still grows before the kill
+info M1 kill.log: python 52364; script bash 52349; cmd.exe 52341|ended cmd.exe 52341, not its tree|all of the python, its bash chain and the cmd.exe ended|
+ok M1: ps_kill rc 0
+ok M1: kill_tail ended cmd.exe first, not its tree
+ok M1: kill_tail reports the python, its bash chain and the cmd.exe ended
+info M1 left: 52341 52349 52357 52364 
+FAIL M1: no process of the mock tree is left
+FAIL M1: the heartbeat stopped
+ok M1: no tail.done 20 s after the kill
+FAIL M1: ps_walk after the kill finds no tail (rc 2)
+ok M1: the decoy tail (a second mock, same names and tag) was not touched
+info M2 cmd.exe pid 53455, python root pid 53467
+ok M2: started by Win32_Process.Create as conhost > cmd.exe /c d100000_tail.cmd, heartbeat grows
+info M2 processes of its tree:        4
+ok control M2: the process detector sees the live mock's processes (so M1's 'none left' can fail)
+ok M2: watch_h13 waits 30 s on the absent boundary and does not return
+ok M2: nothing after watch_h13 ran (the takeover is not reached)
+ok M2: ps_walk finds the chain intact (rc 0)
+ok M2: the python is the same process (creation time and command line)
+ok M2: the heartbeat grows
+ok M2: no tail.done, no hats.took_over
+ok M2: the decoy tail (a second mock, same names and tag) was not touched
+ok M2: the cleanup ps_kill rc 0
+ok M2: no tail.done after the cleanup
+info M2 left: 53455 53461 53462 53467 
+FAIL M2: no process of the mock tree is left after the cleanup
+info M3 cmd.exe pid 55490, python root pid 55495
+control M3: killing only the python lets d100000_tail.cmd write tail.done (so the 'no tail.done' check can fail)
+ok M3: the decoy tail (a second mock, same names and tag) was not touched
+ok decoy: ended at the end by ps_kill (rc 0)
+info MD left: 52079 52086 52089 52098 
+FAIL decoy: processes left
+FAILED: 5 FAIL lines; diff against test_kill_win2.expected (/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/96af23f0-8bc6-4d46-89e9-788d95b17db4/scratchpad/kt_noop/test_kill.out.diff):
+cat: /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/96af23f0-8bc6-4d46-89e9-788d95b17db4/scratchpad/kt_noop/test_kill.out.diff: No such file or directory
