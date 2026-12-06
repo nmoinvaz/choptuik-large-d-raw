@@ -216,8 +216,11 @@ def cell(args):
 
 # ---------------------------------------------------------------- table
 def read_table(p):
-    rows = list(csv.DictReader(open(p)))
-    return np.array([float(r["eps"]) for r in rows]), np.array([float(r["gamma"]) for r in rows]), rows
+    rows = [r for r in csv.DictReader(open(p)) if not r["eps"].startswith("#")]     # `table` appends '#sha256' rows
+    eps = np.array([float(r["eps"]) for r in rows])
+    if len(eps) != len(EXPECT_EPS) or np.max(abs(eps - np.array(EXPECT_EPS))) > 1e-12:
+        sys.exit(f"read_table {p}: eps {eps.tolist()} are not the nine of the criteria {list(EXPECT_EPS)}")
+    return eps, np.array([float(r["gamma"]) for r in rows]), rows
 
 
 def cmd_table():
