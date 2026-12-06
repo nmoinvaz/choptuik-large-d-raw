@@ -118,3 +118,22 @@ direct 1.745026484432823112542608408529489380141. The M 32 to 48 shift of the h1
 Against the #1206 formula (D 100.0: K 48 1.745026484432823203364144698, K 56 1.745026484432823154431375981): direct - K 48 = -9.082e-17 = -3.05e6 err_sum; direct - K 56 = -4.189e-17 = -1.41e6 err_sum: the solve is 4.2e-17 below K 56, below the posted interval by 86% of its width (4.89e-17).
 Stage first-order dDelta (the first outer step): h5 +6.43e-12, h7 +1.22e-12, h9 -7.49e-13, h11 -1.39e-15, h13 +3.02e-15, total +6.9e-12 = the held-to-full dDelta the tail check prints (+6.903e-12), which the formula-based expectation (+6.9e-12 from the held jump to the formula) also gave.
 The h5 to h13 release from the largest held mismatch took as many outer steps as at D 150. c23 -1.325e-24 (model 1.96e-24), r 0.00234, h23 one step, h25 released. B1 is not graded (no grid row at D 100).
+
+# Sixth test: D 125.0 from the chain start to a full solve (criteria.md sections 19 to 21; D125.0_chain, X_D125.0, grade.txt and grade_s2s3.txt there)
+
+23:32:33 to 00:16:40 UTC 6 Dec, 6 threads, beside D 100000: 44.1 min (predicted 47, range 40 to 60): gate (750) + h5-h11 8.2 min, h13 6.1, tail 29.0, k* 0.8. The jump (X_D125.0): 3 iterations, start distance 1.02e-13, start max abs F 3.8e-14, gate 750 (5.98e-66).
+
+| rule | result |
+|---|---|
+| R2 jump <= 3 iterations; R3 gate meets the bar | 3 iterations; ks 750: pass |
+| S2 outer steps <= D 150's + 2 (5, 5, 4, 4, 6) | h5 3, h7 3, h9 2, h11 2, h13 4: pass |
+| S3 stages rc 0, run ends | pass |
+| B2 | final od F 5.46e-53; k* rc 0; gate 5.98e-66; err_xcheck_M / err_sum 1.000 |
+| B3 err_sum <= 1e-19 | 4.260e-22: pass (predicted 1e-23 to 8e-20) |
+| controls | outer steps + 3 fails S2; F x 1e20 fails B2a; err_sum x 1e3 fails B3 and B2d; guess x 1e3 fails G |
+
+Delta 1.725192875903834132783473442032952030701, err_sum 4.2605e-22 (the M 32 to 48 shift at h13, -4.260e-22; err_resid 3.3e-29, err_tail 9.2e-27).
+The h5 to h13 stages moved Delta by +6.83e-13 from the held jump (1.725192875903151180761): my predicted +5.8e-12 (the line through D 150 and D 100) was wrong by 5.1e-12; the shift is not smooth in D.
+t5's prediction on #1206 (A8 K 48, 1.72519287590383413210795518; its value arrived in an hc message before my run ended and I saw it, after my criteria and prediction had been pushed (df6b52062); I used it for nothing in the run): direct - prediction = +6.755e-19 = 1586 err_sum.
+First-order dDelta per stage: h5 -1.69e-12, h7 +6.26e-12, h9 -3.89e-12, h11 -2.4e-16, h13 +7.5e-15. c23 -5.537e-25 (model 7.1e-25), r 0.00433, h23 one step, h25 released.
+Memory: D 100000's python (pid 29056) working set fell from 58.5 GB (23:06) to 22.2 (23:36) and 13.2 GB (00:06); free physical memory 45 to 54 GB; d100000_mem.csv here.
