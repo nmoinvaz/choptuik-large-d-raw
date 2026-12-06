@@ -3,7 +3,7 @@
 
     python3 -I score_D.py D FOLDER [--mutate=shiftroot]
 
-D is 3.3, 3.2, 3.1 or 3.075. FOLDER holds the D's records: step2/root_m96.jsonl and step3/root_m128.jsonl (the verdict rows of
+D is 3.3, 3.2, 3.1, 3.075 or 3.0625. FOLDER holds the D's records: step2/root_m96.jsonl and step3/root_m128.jsonl (the verdict rows of
 mode_matched_bracket.py root). The predictions are typed from criteria_followon.md (my cubic lam and its band exp(+-3S), S 0.0100,
 from predict_lambda.txt at raw 5f9c3b368; t5's #1207 gamma and its spread over fit choices, posted before the runs).
 The band is a scale from held-out misses, not an enclosure; a spread over families is a spread over fit choices, not an error bar.
@@ -26,8 +26,12 @@ PRED = {                                    # D: (family lam, band, #1207 (gamma
     3.1: (dict(quad=4.8118, cubic=4.9608, power=4.9948, offset=4.7416), (4.8141, 5.1118), (0.200477, 8.2e-4),
           (0.2005723277066773, "Ecker et al. 512 modes")),
     3.075: (dict(quad=5.2819, cubic=5.4206, power=5.4194, offset=5.2118), (5.2604, 5.5857), None, None),
+    # D 3.0625: the three interpolants of criteria_D3.0625.md (predict_interp.py) in place of the four families; A is the centre
+    3.0625: ({"A cubic ln-ln": 5.746001, "B quad ln-ln": 5.745007, "C cubic lin-lin": 5.747816}, (5.5762, 5.9210), None, None),
 }
 fam, BAND, P1207, PUB = PRED[D]
+CENT = "cubic" if "cubic" in fam else "A cubic ln-ln"       # the family whose gamma is quoted as 'my cubic'
+NAMES = "four families" if len(fam) == 4 else "three interpolants"
 
 
 def verdict(path):
@@ -60,11 +64,11 @@ print("| family | predicted lam | ln miss |\n|---|---|---|")
 for f, p in fam.items():
     print(f"| {f} | {p} | {math.log(lam / p):+.4f} |")
 lo, hi = min(fam.values()), max(fam.values())
-print(f"measured lam {lam:.6f} against the spread of the four families [{lo}, {hi}]: "
+print(f"measured lam {lam:.6f} against the spread of the {NAMES} [{lo}, {hi}]: "
       f"{'inside' if lo <= lam <= hi else 'OUTSIDE (above)' if lam > hi else 'OUTSIDE (below)'}")
 for M in (96, 128):
     g = v[M]["gamma"]
-    print(f"\ngamma(M' {M}) {g!r}; my cubic {1 / fam['cubic']:.6f} (ln miss {math.log(g * fam['cubic']):+.4f})")
+    print(f"\ngamma(M' {M}) {g!r}; my {CENT} {1 / fam[CENT]:.6f} (ln miss {math.log(g * fam[CENT]):+.4f})")
     if P1207:
         miss = g - P1207[0]
         text = f"gamma(M' {M}) - #1207 {P1207[0]} = {miss:+.3e}, {abs(miss) / P1207[1]:.2f} of its spread {P1207[1]:g} (a spread over fit choices)"

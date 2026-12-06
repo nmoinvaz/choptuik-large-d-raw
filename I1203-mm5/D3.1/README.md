@@ -38,5 +38,4 @@ The smallest ratios are the evaluations beside the root: the ratio falls as the 
 | quad, power, offset λ (a spread over fit choices) | 4.8118, 4.9948, 4.7416 | | ln miss +0.0360, −0.0013, +0.0507 |
 | #1207 γ ± its spread over fit choices | 0.200477 ± 8.2e-4 | 0.2004654767 | −1.152e-05, 0.01 of the spread (M′ 96: same to 1e-9) |
 
-Both checks of `score_D.py` (S5, S7) and the #1207 check pass. My cubic's γ is 0.201580 against 0.200465 (ln −0.0055). Against Ecker et al. (512 modes, 0.200572328): −1.069e-04, as information;
-the M′ change beside it is +8.779e-10.
+Both checks of `score_D.py` (S5, S7) and the #1207 check pass. My cubic's γ is 0.201580 against 0.200465 (ln −0.0055). Against Ecker et al. (512 modes, 0.2005723277066773): −1.069e-04 (5.3e-04 relative), 1e5 times the M′ change of +8.779e-10; it is a line of the record in `../ecker/README.md` and `../grid_gamma.csv`.
