@@ -211,3 +211,20 @@ The h5 to h13 shift has been +4.7e-12 (D 150) and +6.9e-12 (D 100) in my first r
 err_sum: the M shift at h13 is irregular (+6.4e-20 to +3.0e-23, both signs); predicted |shift| 1e-23 to 1e-19, so B3 passes (about 80%; the tail at lower D has not been tested below D 100).
 Outer steps h5 3, h7 3, h9 2, h11 2, h13 4 (+- 1); jump 2 to 3 iterations; gate ks about 700 to 820.
 Cost at 6 threads: the stages shrink with D (D 125: gate + h5-h11 8.2 min, h13 6.1, tail 29, k* 0.8; 44.1 min in all; D 100: 45.1): 40 min (30 to 55).
+
+# Eighth test (t5's order: D 78.0, 92.0 and 120.0 after D 74 and D 125): the same pipeline and rule, one solve at a time (written before the first of the three runs)
+
+## 25. The runs
+
+For each D in the order 78.0, 92.0, 120.0: `X_D<D>` the jump and gate from T138-win2/chain/anm_pin3_D<D>.0000.npz (`chain_start_1220.sh`, 4 threads), `D<D>_chain` with the jump copied and the placeholder guess, `start_1220_full.ps1 -Threads 6`, KMAX 25, TRIES 10, one at a time beside D 100000 (stop and tell t5 if free physical memory falls under 5 GB). The record, the grading and the push of each before the next starts is not required; its launch needs only this section.
+
+## 26. Pass rule (sections 20 and 23, each part can fail)
+
+R2 the jump converges in at most 3 iterations; R3 its gate meets the bar 1e-64; S2 outer steps per harmonic <= D 150's + 2 (h5 5, h7 5, h9 4, h11 4, h13 6); S3 both M 32 stages rc 0 and the run ends "end"; B2a to B2d; B3 err_sum <= 1e-19. B1 not graded, G by construction. Controls as before. Reported: Delta to 40 digits and err_sum, direct minus the chain row of the table in its err units, the per-stage first-order dDelta, the wall time.
+
+## 27. Predictions (written before the runs)
+
+direct - chain row of the table (Delta, err): D 78.0 1.77269482385142129, 2.0e-14; D 92.0 1.75359354071895173, 5.0e-13; D 120.0 1.72851124294987573, 4.2e-12. The ratio |direct - row| / err was 0.32 (D 74), 0.12 (D 125), 0.18 (D 100), 0.04 (D 150), 0.03 (D 180), 0.07 (D 206): I predict |direct - row| / err below 1 at each of the three D (about 85%).
+The held jump may start up to 2e-8 from the full system's Delta at D 78 (D 74: 1.95e-8, D 100 to 180: 1e-12 and less), the h5 release then undoing it; the jump's iterations 3 (D 74's 3, the limit of R2): the R2 failure risk is about 15% at D 78.
+err_sum: the M shift at h13 was between 3.5e-24 and 6.4e-20 in size at D 74 to 206; predicted 1e-24 to 1e-19, B3 passes (about 90%).
+Cost at 6 threads: 40 to 50 min each (D 74 45.3, D 100 45.1, D 125 44.1, D 150 about 55 by parts), so the three end about 135 min after the first starts.

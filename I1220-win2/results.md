@@ -137,3 +137,21 @@ The h5 to h13 stages moved Delta by +6.83e-13 from the held jump (1.725192875903
 t5's prediction on #1206 (A8 K 48, 1.72519287590383413210795518; its value arrived in an hc message before my run ended and I saw it, after my criteria and prediction had been pushed (df6b52062); I used it for nothing in the run): direct - prediction = +6.755e-19 = 1586 err_sum.
 First-order dDelta per stage: h5 -1.69e-12, h7 +6.26e-12, h9 -3.89e-12, h11 -2.4e-16, h13 +7.5e-15. c23 -5.537e-25 (model 7.1e-25), r 0.00433, h23 one step, h25 released.
 Memory: D 100000's python (pid 29056) working set fell from 58.5 GB (23:06) to 22.2 (23:36) and 13.2 GB (00:06); free physical memory 45 to 54 GB; d100000_mem.csv here.
+
+# Seventh test: D 74.0 from the chain start to a full solve (criteria.md sections 22 to 24; D74.0_chain, X_D74.0, grade.txt and grade_s2s3.txt there)
+
+00:17:38 to 01:02:52 UTC 6 Dec, 6 threads, beside D 100000: 45.3 min (predicted 40, range 30 to 55): gate (790) + h5-h11 8.9 min, h13 3.0, tail 32.6, k* 0.8. The jump (X_D74.0): 3 iterations, start distance 1.949e-8 (start max abs F 4.6e-13), gate 790 (3.03e-69).
+
+| rule | result |
+|---|---|
+| R2 jump <= 3 iterations; R3 gate meets the bar | 3 iterations; ks 790: pass |
+| S2 outer steps <= D 150's + 2 (5, 5, 4, 4, 6) | h5 4, h7 2, h9 2, h11 2, h13 3: pass |
+| S3 stages rc 0, run ends | pass |
+| B2 | final od F 9.3e-53; k* rc 0; gate 3.03e-69; err_xcheck_M / err_sum 1.000 |
+| B3 err_sum <= 1e-19 | 3.544e-24: pass |
+| controls | outer steps + 3 fails S2; F x 1e20 fails B2a; err_sum x 1e3 fails B3 and B2d; guess x 1e3 fails G |
+
+Delta 1.779440997502527240753154557891680717468, err_sum 3.5444e-24 (the M 32 to 48 shift at h13, -3.544e-24; err_resid 4.1e-55, err_tail 1.8e-29).
+The held jump moved Delta by -1.949e-8 from the chain state's and the h5 release moved it back by +1.949e-8: the full solve's Delta is within 4.5e-16 of the chain row's (1.77944099750252768769, err 1.4e-15: 0.32 of its err; D 125: +5.8e-13 of 4.9e-12, 0.12). So at D 74 the held-harmonic solve is 1.9e-8 off the full system and the chain's own Delta was right: the "start distance" of the first test is the held system's artifact there.
+First-order dDelta per stage: h5 +1.950e-8, h7 +1.3e-15, h9 -7.9e-16, h11 -3.8e-17, h13 +4.5e-17. c19 +5.75e-20, c21 -1.385e-22, c23 -3.56e-24 (model 7.8e-24), r 0.00241, h23 one step, h25 released.
+Against t5's prediction on #1206 (which I did not read): to be scored by t5.
