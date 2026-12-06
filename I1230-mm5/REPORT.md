@@ -1,7 +1,7 @@
 # I1230-mm5: report on #1230, fitting the 24 near-null coordinates across D
 
 Machine mm5 (Mac mini M5 Pro, 18 cores). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1230.
-Report written 2026-12-06 00:16 UTC (clock). Status words as in AGENTS.md. Every ± below is named by kind.
+Report written 2026-12-06 00:16 UTC (clock); section 7 added 00:29 UTC. Status words as in AGENTS.md. Every ± below is named by kind.
 
 ## Answer
 
@@ -144,12 +144,43 @@ to the 1e-26 level: see section 5.
 ## 6. Not done
 
 * R_B at D 250, 300 and 1291: no go from t5 (K is stored only at D 1000); revisit only if the fit had reached 1e-22. It did not.
-* The port kernel's K1 and bit-for-bit comparison (build c208f3824 of `wip/i1129-port`): the build was running when this was written.
-  Its result is added below and posted separately.
+* Nothing else from the orders on #1230. The port kernel's result is section 7.
+
+## 7. Port kernel: K1 and the comparison with the old kernel (2026-12-06, 00:23 to 00:29 UTC)
+
+Build of `wip/i1129-port` at c208f3824 (worktree `~/Source/choptuik-1129-port`; the branch has since moved to 94fa1bd7c, whose `hp/src`,
+`Cargo.toml` and `Cargo.lock` are identical to c208f3824's). Same recipe as the old kernel: native release (fat LTO, `-C target-cpu=native`),
+`CARGO_BUILD_JOBS=2`, memory watchdog; 32 min 27 s, `build_kernel_port.log`. Run with the same `rb_test.py` and arguments as the old kernel's
+run, on a fresh F-rows cache (`rb_F_port.json`, written 00:24:49 UTC), planted directory a copy with only `planted_s2.py` line 33 changed to
+the port worktree.
+
+| | old kernel | port kernel |
+|---|---|---|
+| hpkernel | `site_i1129_n1` (7ef20bd5) | `site_i1129_port` (c208f3824) |
+| isa | neon | neon |
+| crates | multidouble git 09f1118, multishoot 4.1.0 | multidouble 6.9.0, multishoot 5.3.2 |
+
+**K1 passes: max abs F_noB(z0) mine - #1129's stored FA0 = 3.670e-131 (bar 1e-100).** The old kernel gave 0.0. F_full (via K2: R_B = F_full - F_noB
+against #1129's RB1 + RB2) 4.803e-127 (bar 1e-70), the same as the old kernel's and #1129's own difference.
+
+**Not bit for bit.** The F rows differ: F_noB 157 of 289 entries, F_full 155 of 289, largest difference 3.67e-131 and 3.55e-131, against
+max abs F of 7.167e-37 (relative 5e-95). Everything `rb_test.py` prints is equal to the printed digits except K1 (0.0 against 3.670e-131):
+max abs R_B 2.9834e-44 (row 162), r_proj, ratio 1.0000, shift +1.5769e-33, idrel 5.63e-147, gain_P 2.334e20, sigma_24 5.223e-28,
+sigma_25 2.505e-23, abs(V^T e_Delta)^2 1.445e-9, the seven random-V shifts, and the verdict (no verdict: C1 does not fire, as with the old
+kernel). `rb_test_port.json` and `rb_test_old.json` are byte-identical (17 digits). The mutations fire the same checks as before
+(`run_rb_mutations_port.log`): kernel fails K1, rb fails K2, bar fails V1, wrongU fails I1, ctlV fails C1 only.
+
+The first run's log (the one that computed the F rows) was overwritten by the rerun from the cache that `run_rb_mutations.sh` makes as its
+first step; its content is in `rb_F_port.json` (rows and time) and the K1 line is the same in the rerun (`rb_port_main.log`).
+The two kernels differ in their arithmetic crates (multidouble, multishoot); that they differ at 1e-131 is what this comparison shows,
+and I did not look for the cause.
+
+`run_rb_mutations.sh` now takes `PL` and `CACHE` from the environment (defaults unchanged, the old kernel's), as the port run did:
+`PL=<patched planted dir> CACHE=rb_F_port.json bash run_rb_mutations.sh ~/Source/site_i1129_port port --wt=~/Source/choptuik-1129-port`.
 
 ## Files
 
 | path | what |
 |---|---|
-| `rb_test/` | criteria_rb.md, rb_test.py, run_rb_mutations.sh, the old-kernel logs (rb_old_*.log, rb_test_old.json, rb_F.json), build_kernel*.sh/.log |
+| `rb_test/` | criteria_rb.md, rb_test.py, run_rb_mutations.sh, the old-kernel logs (rb_old_*.log, rb_test_old.json, rb_F.json), the port-kernel logs (rb_port_*.log, rb_test_port.json, rb_F_port.json, run_rb_mutations_port.log), build_kernel*.sh/.log |
 | `step1/` | V_D1000.json, avail.py/json, coords.py, make_starts.sh, join_start_held.py, coords_all.json, fitlib.py, planted_fit.py, score_planted.py, criteria_step2.md and amendment, fit_real.py/json/log, crosscheck_fit.py and logs, control_d1000.py |

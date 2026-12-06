@@ -1,0 +1,19 @@
+rb_test start 2026-12-06 00:28:48 UTC; mutate '-'; kernel {'path': '/Users/nathan/Source/site_i1129_port/hpkernel/__init__.py', 'isa': 'neon', 'crates': ['multidouble-6.9.0', 'multishoot-5.3.2']}; python-flint 0.9.0; worktree /Users/nathan/Source/choptuik-1129-port at c208f382; args --planted=/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/96af23f0-8bc6-4d46-89e9-788d95b17db4/scratchpad/i1129raw/planted_port --nmax=24 --ritz_k=28 --cache=rb_F_port.json --reuse=1 --site=/Users/nathan/Source/site_i1129_port --ctl_seed=5 --wt=/Users/nathan/Source/choptuik-1129-port
+hpkernel.__file__ /Users/nathan/Source/site_i1129_port/hpkernel/__init__.py
+state /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/96af23f0-8bc6-4d46-89e9-788d95b17db4/scratchpad/i1129raw/planted_port/start/D1000_zJ0.5.npz: D 1000.0 N 499 M 48 L 289 kfreeze 31 kc 200; F_full ks 1517 a 8.0, F_noB ks 498 a 2.0
+F rows read from rb_F_port.json (written 2026-12-06 00:24:49 UTC by the same code; hpkernel /Users/nathan/Source/site_i1129_port/hpkernel/__init__.py)
+R_B(z0) = F_full - F_noB: max|R_B| 2.983399e-44; nonzero rows 144..287 (144 of 289)
+ok   K1 kernel reproduces #1129's F_noB(z0): max|F_noB mine - FA0 stored| 3.670e-131 (bar 1e-100)
+ok   K2 R_B(z0) equals #1129's RB1 + RB2: max|R_B mine - (RB1 + RB2)| 4.803e-127 (bar 1e-70; #1129's own hp difference: 4.803e-127)
+K: 289x289 at 640 bits (J 8 parts + B in 49 columns); max|K K^-1 - I| 1.35e-155; Delta gain 2.2732e+30; 1 s
+ritz: sigma 4.0438e-39, 5.4472e-39, 1.4611e-38, 1.6887e-38, 5.0133e-38, 5.1959e-38, 1.2183e-37, 1.2803e-37, 2.7425e-37, 2.7441e-37, 5.0873e-37, 5.6923e-37, 1.0469e-36, 1.0888e-36, 2.0069e-36, 2.1839e-36, 3.1917e-36, 4.4398e-36, 7.8469e-36, 8.7108e-36, 1.0042e-32, 1.0043e-32, 5.2229e-28, 5.2229e-28, 2.5053e-23, 2.5053e-23, 9.9222e-19, 9.9249e-19; 13 s
+ok   V1 V reproduces the n 24 chord run: n 24 (24), sigma_n 5.223e-28 (5.223e-28), sigma_n1 2.505e-23 (2.505e-23), vDelta2 1.445e-09 (1.445e-09), gainP 2.334e+20 (2.334e+20)
+V from K: n 24; max|R_B| 2.9834e-44 (row 162); r_proj = max|(I-UU^T)R_B| 2.9834e-44, ratio 1.0000e+00; shift e_D^T P K^-1 (I-UU^T) R_B +1.5769e-33; same from R_B +1.5769e-33 (relative difference 5.63e-147); gain_P 2.3340e+20, gain_P x r_proj 6.9632e-24, gain_P x max|R_B| 6.9632e-24
+ok   I1 shift from (I-UU^T)R_B equals shift from R_B: relative difference 5.63e-147 (bar 1e-30)
+ok   B1 freeze.py's bound |shift| <= gain_P r_proj: |shift| 1.5769e-33 <= 6.9632e-24
+control, V random (seed 5): n 24; max|R_B| 2.9834e-44 (row 162); r_proj = max|(I-UU^T)R_B| 3.0728e-44, ratio 1.0300e+00; shift e_D^T P K^-1 (I-UU^T) R_B -4.9928e-33; same from R_B -4.9928e-33 (relative difference 1.38e-115); gain_P 1.4599e+37, gain_P x r_proj 4.4861e-07, gain_P x max|R_B| 4.3555e-07
+FAIL C1 control: random V gives |shift| > 1e-20: |shift| 4.9928e-33 (must exceed 1e-20)
+pass rule (t5): |shift| 1.5769e-33 <= 1e-26: True; r_proj/max|R_B| 1.0000e+00 <= 1e-27: False
+  other reading: absolute r_proj 2.9834e-44 <= 1e-27: True; freeze.py's criterion ii, gain_P x r_proj 6.9632e-24 <= 1e-27: False
+verdict of the pass rule: FAIL (band 1 cannot be dropped with the 24 coordinates frozen at true values)
+rb_test: FAIL C1 control: random V gives |shift| > 1e-20; 15 s; rc 1; 2026-12-06 00:29:03 UTC

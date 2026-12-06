@@ -3,12 +3,12 @@
 Machine: mm5 (Mac mini M5 Pro, 18 cores, 48 GB). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1230
 
 Result: the fit across D does not reach the 1e-26 level; v22 and v23 are predicted at D 1000 to 1.1e-7 and 8.5e-8 against 1.4e-21 and
-2.7e-22 needed. The R_B test has no verdict. Read [REPORT.md](REPORT.md) first.
+2.7e-22 needed. The R_B test has no verdict. The port kernel (c208f3824) passes K1 at 3.67e-131 (bar 1e-100) but is not bit for bit the old kernel's (REPORT.md section 7). Read [REPORT.md](REPORT.md) first.
 
 | path | what it holds |
 |---|---|
 | `REPORT.md` | the report: premise, R_B test, availability, planted test (registered FAIL on rule 3) and its amendment, the real fit, discrepancies |
-| `rb_test/` | t5's test of whether R_B can be dropped with the 24 coordinates frozen at their true values (planted D 1000 state z0). `criteria_rb.md` (written before the script), `rb_test.py`, `run_rb_mutations.sh`, kernel builds (`build_kernel*.sh/.log`), the old-kernel logs `rb_old_*.log`, `rb_test_old.json`, `rb_F.json` (F rows cache) |
+| `rb_test/` | t5's test of whether R_B can be dropped with the 24 coordinates frozen at their true values (planted D 1000 state z0). `criteria_rb.md` (written before the script), `rb_test.py`, `run_rb_mutations.sh`, kernel builds (`build_kernel*.sh/.log`), the old-kernel logs `rb_old_*.log`, `rb_test_old.json`, `rb_F.json` (F rows cache), the port kernel's (c208f3824) `rb_port_*.log`, `rb_test_port.json`, `rb_F_port.json`, `run_rb_mutations_port.log` |
 | `step1/` | steps 1 to 3 (below) |
 
 `step1/`:
