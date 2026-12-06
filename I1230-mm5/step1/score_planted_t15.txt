@@ -1,0 +1,21 @@
+cell                 NL(clean) p90/eps  | cover loo nbr spr (clean, mut) | NL(mut) interior flag(clean)
+poly6    1e-24  True      0.819 | 1.000 1.000 1.000, 1.000 1.000 0.967 | True  0.96 0.10
+poly6    1e-20  True       1.11 | 1.000 1.000 1.000, 1.000 1.000 1.000 | True  0.88 0.07 INTERIOR-FAIL
+poly6    1e-16  True      0.879 | 1.000 1.000 1.000, 1.000 1.000 1.000 | True  0.81 0.10 INTERIOR-FAIL
+pole_far 1e-24  False  1.65e+03 | 1.000 1.000 1.000, 1.000 1.000 1.000 | False 0.00 0.00
+pole_far 1e-20  False      5.98 | 1.000 0.933 1.000, 1.000 0.967 1.000 | False 0.04 0.17
+pole_far 1e-16  True       2.19 | 1.000 1.000 1.000, 1.000 1.000 1.000 | True  0.23 0.03 INTERIOR-FAIL
+asym     1e-24  False      50.2 | 1.000 1.000 1.000, 1.000 1.000 1.000 | False 0.04 0.13
+asym     1e-20  True       6.68 | 1.000 0.900 1.000, 1.000 0.967 1.000 | True  0.15 0.23 INTERIOR-FAIL FLAG-FAIL
+asym     1e-16  True       2.69 | 1.000 0.900 1.000, 1.000 1.000 1.000 | True  0.58 0.10 INTERIOR-FAIL
+
+rule 1 (accuracy in noise-limited cells, p90 <= 10 eps): PASS
+rule 2 (an error bar covers in >= 90% of trials in every full cell, clean and mutated): PASS for ['loo_rms', 'loo_nbr', 'spread']
+rule 3 (noise-limited cells: interior shift caught >= 90%, unmutated flag <= 10%): FAIL in 6 checks
+    poly6 1e-20 interior caught 0.88 < 0.90
+    poly6 1e-16 interior caught 0.81 < 0.90
+    pole_far 1e-16 interior caught 0.23 < 0.90
+    asym 1e-20 interior caught 0.15 < 0.90
+    asym 1e-20 unmutated flag rate 0.23 > 0.10
+    asym 1e-16 interior caught 0.58 < 0.90
+TEST: FAIL
