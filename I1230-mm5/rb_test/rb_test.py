@@ -3,7 +3,7 @@
 Criteria, written before this script: criteria_rb.md (same folder).
 
   ~/venv-i1157/bin/python -I rb_test.py --planted=DIR --nmax=24 --ritz_k=28 [--cache=rb_F.json --reuse=1] [--out=rb_test.json] --site=~/Source/site_i1129_n1
-      [--mutate=kernel|rb|bar|wrongU|ctlV] [--bar=1.144e-25]
+      [--mutate=kernel|rb|bar|wrongU|ctlV] [--bar=1.144e-25] [--ctl_seed=7] [--wt=DIR]
 
 DIR is a checkout of the raw repository's I1129-mac/planted (the scripts planted_s2.py, freeze.py, basin.py, held.py, ... and start/D1000_zJ0.5.npz,
 s2/K_D1000.npz, s2/z0_hpeq_D1000.json). planted_s2.py puts /Users/nathan/Source/choptuik-1129/hp (a worktree of wip/i1129-factored) on sys.path.
@@ -23,6 +23,10 @@ def arg(name, dflt):
     return next((x.split("=", 1)[1] for x in sys.argv if x.startswith(f"--{name}=")), dflt)
 
 
+# #1129's a1_step.py reads --mutate= at import and accepts only its own values, so this script takes its mutation first
+# and removes the flag from argv before those modules load
+MUT = arg("mutate", "")
+sys.argv = [a for a in sys.argv if not a.startswith("--mutate=")]
 PLANTED = arg("planted", None)
 if PLANTED is None:
     raise SystemExit("--planted=DIR is required")
@@ -38,7 +42,6 @@ import planted_s2 as q  # noqa: E402
 import basin as b  # noqa: E402
 import freeze as fz  # noqa: E402
 
-MUT = arg("mutate", "")
 SHIFT_BAR, RATIO_BAR, CTL_BAR = 1e-26, 1e-27, 1e-20
 K1_BAR, K2_BAR, I1_BAR, B1_TOL = 1e-100, 1e-70, 1e-30, 1e-12
 FAILS = []
@@ -88,7 +91,7 @@ def main():
     start = os.path.join(PLANTED, "start", "D1000_zJ0.5.npz")
     kpath = os.path.join(PLANTED, "s2", "K_D1000.npz")
     refp = os.path.join(PLANTED, "s2", "z0_hpeq_D1000.json")
-    wt = os.path.expanduser("~/Source/choptuik-1129")
+    wt = os.path.expanduser(arg("wt", "~/Source/choptuik-1129"))  # the worktree planted_s2.py puts on sys.path
     try:
         commit = subprocess.run(["git", "-C", wt, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     except OSError:
@@ -166,10 +169,17 @@ def main():
     check("B1 freeze.py's bound |shift| <= gain_P r_proj", abs(m["shift"]) <= m["bound"] * (1 + B1_TOL), f"|shift| {abs(m['shift']):.4e} <= {m['bound']:.4e}")
 
     # control: V random orthonormal, same n (freeze.py's --vctl=random, seed 7)
-    Vc, Uc, _, infoc = fz.frozen(K, Ki, L, sv, bar, vctl="random")
+    # freeze.frozen fixes the seed at 7; --ctl_seed=N swaps it for the duration of this call only
+    cseed = int(arg("ctl_seed", "7"))
+    rng0 = fz.np.random.default_rng
+    fz.np.random.default_rng = lambda _s: rng0(cseed)
+    try:
+        Vc, Uc, _, infoc = fz.frozen(K, Ki, L, sv, bar, vctl="random")
+    finally:
+        fz.np.random.default_rng = rng0
     if MUT == "ctlV":
         Vc, Uc = Va, Ua
-    res["control"] = quantities("control, V random (seed 7)", Ki, Vc, Uc, infoc, RB, L)
+    res["control"] = quantities(f"control, V random (seed {cseed})", Ki, Vc, Uc, infoc, RB, L)
     c = res["control"]
     check("C1 control: random V gives |shift| > 1e-20", abs(c["shift"]) > CTL_BAR, f"|shift| {abs(c['shift']):.4e} (must exceed {CTL_BAR:g})")
 
@@ -185,7 +195,7 @@ def main():
 
 
 def finish(t0, res):
-    if res is not None and arg("out", None) and not FAILS:
+    if res is not None and arg("out", None):  # written with its failed checks listed (checks_failed), a failed control is a result
         json.dump(res, open(arg("out", None), "w"), indent=1)
     if res is not None:
         print(f"verdict of the pass rule: {res['rule']['verdict']} (band 1 {'can' if res['rule']['verdict'] == 'PASS' else 'cannot'} be dropped with the 24 coordinates frozen at true values)", flush=True)

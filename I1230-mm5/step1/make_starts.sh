@@ -13,13 +13,16 @@ mkdir -p "$OUT"
 for D in "$@"; do
   echo "== D $D $(date -u '+%H:%M:%S') UTC"
   JS="$W/join_start.py"
-  if python3 - "$SRC/D$D.npz" <<'PY'
+  "$HOME/venv-i1157/bin/python" -I - "$SRC/D$D.npz" <<'PY'
 import json, sys
 import numpy as np
 m = json.loads(str(np.load(sys.argv[1])["meta"]))
 sys.exit(0 if m.get("held") else 1)
 PY
-  then JS="$HERE/join_start_held.py"; fi
+  held=$?
+  # 0 held, 1 not held, anything else: the check itself failed, so stop (a failed check must not read as "not held")
+  [ $held -le 1 ] || { echo "held check failed (rc $held) for D $D"; exit 3; }
+  [ $held -eq 0 ] && JS="$HERE/join_start_held.py"
   PYTHONPATH="$SITE:$W" nice -n 10 "$HOME/venv-i1157/bin/python" -u "$JS" "$SRC/D$D.npz" --xJ=0.7071067811865476 \
     --kc=40 --ks=40 --threads=2 --out="$OUT/D${D}_zJ.npz" > "$OUT/D${D}_join.log" 2>&1
   echo "   rc $? ($(basename "$JS")) $(grep -h 'step doubling' "$OUT/D${D}_join.log" | cut -c1-160)"

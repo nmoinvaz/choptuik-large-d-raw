@@ -8,9 +8,10 @@ Per (family, eps) cell it reports: the 50/90/100th percentile of |pred - truth| 
 available D (not 1000) is shifted by 10 eps; "caught" = that D has the largest |LOO| and it exceeds 5x the median of the
 others'. The unmutated fits give the false-flag rate of the same rule.
 The pass rule is in criteria_step2.md, written before this ran.
-  planted_fit.py --coords=coords_all.json --out=planted_fit.json [--trials=R] [--eps=1e-24,1e-20,1e-16] [--procs=2]
+  planted_fit.py --coords=coords_all.json --out=planted_fit.json [--trials=R] [--eps=1e-24,1e-20,1e-16] [--procs=2] [--ks=22,23]
 """
-import json, sys, time, random
+import json, os, sys, time, random
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I drops the script's directory
 import mpmath as mp
 import fitlib as fl
 from multiprocessing import Pool
@@ -91,11 +92,12 @@ def main():
     trials = int(arg("trials", "3"))
     epsl = arg("eps", "1e-24,1e-20,1e-16").split(",")
     procs = int(arg("procs", "2"))
+    ksel = [int(x) for x in arg("ks", "").split(",") if x] or list(range(len(sizes)))  # --ks=22,23: those coordinates only
     jobs = []
     for mutate in (False, True):
         for fam in FAMILIES:
             for eps in epsl:
-                for k in range(len(sizes)):
+                for k in ksel:
                     Dk = [D for D in Ds if avail[k][str(D)] or D == TARGET]
                     for seed in range(trials):
                         jobs.append((fam, eps, k, seed, Dk, sizes[k], mutate))
