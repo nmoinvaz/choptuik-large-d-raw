@@ -131,9 +131,9 @@ to the 1e-26 level: see section 5.
 
 ## 5. Discrepancies and corrections
 
-* w is not zero on the other 22 coordinates. From `V_D1000.json`: v21 -2.94e-6, v20 7.3e-7, v19 to v11 between 2.9e-8 and 1.4e-7, all
+* w is not zero on the other 22 coordinates. From `V_D1000.json`: v21 -2.94e-6, v20 7.3e-7, v19 to v11 between 1.4e-8 and 1.4e-7, all
   of them smaller than v22's 7.0e-6 and v23's 3.7e-5. For 1e-26 in Delta each alone would need: v21 3.4e-21, v20 1.4e-20, v17 and v18 7e-20
-  to 8e-20, v11 to v16 1.3e-19 to 7.6e-19. Their stored values (4 D each) were not fitted and were not tested against these. The answer
+  to 8e-20 (v19 1.8e-19), v11 to v16 1.3e-19 to 7.4e-19. Their stored values (4 D each) were not fitted and were not tested against these. The answer
   to #1230 does not change: v22 and v23 already miss by 14 orders and the others would only add to the error.
 * t5 read the R_B result as NO VERDICT; my first post called it FAIL. Corrected on #1230.
 * My planted-test message said the D 3.0625 M' 96 root lies in (5.7458, 5.7459); it lies in (5.7457, 5.7458). Corrected in the real-fit message.
