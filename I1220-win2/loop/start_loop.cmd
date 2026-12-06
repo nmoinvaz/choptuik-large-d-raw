@@ -1,0 +1,2 @@
+@echo off
+start "" /wait /belownormal /b "C:\Program Files\Git\bin\bash.exe" -c "bash /c/Users/nathan/Source/raw-i1177-win2/I1220-win2/loop/loop_1220.sh" 1>> C:\Users\nathan\Source\raw-i1177-win2\I1220-win2\loop\loop.out 2>&1
