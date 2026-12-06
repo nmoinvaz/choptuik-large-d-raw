@@ -1,0 +1,47 @@
+21:00:08 UTC D 3.028 from 3.031;3.03;3.0325: P3 2.7000e-08, predicted start |F| 0.0324 (K3 1.2e+06)
+21:00:08 UTC $ /home/nathan/Source/venv-1153/bin/python3 /home/nathan/Source/choptuik-1153-renode/hp/i1153/pilot.py /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/march/mqs_D3.0280_M320.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/march --it_max 12 --tag mq --threads 10 --start_max 0.4 --min_cut 2 --gate_calls 3 --gate_F 1e-3 --tol 1e-12
+21:00:08 mq_D3.0280_M320: /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/march/mqs_D3.0280_M320.npz, mutate none, threads 10, A 0.00145, hp rev 27a20667
+21:00:39 state 0: |F| 1.00e-02 Delta 2.2929427116799999 (+1.44e-16); 2142 tilted steps, margin 5.472e-04, min(c-x) -9.311e-04, <c-x> 0.0234, end rel 7.12e-04 (26 s)
+21:00:39 Newton call 1 of at most 12
+  newton 0: |F| 1.00e-02 |dz| 5.89e-01 lam 1 dDelta -8.00e-06 Delta 2.292934714009510 piv 3.5e-05..2.0e+01  t 1931.9s
+21:33:11 state 1: |F| 1.64e-05 Delta 2.2929347140095095 (-2.46e-17); 2142 tilted steps, margin 5.484e-04, min(c-x) -9.298e-04, <c-x> 0.0234, end rel 1.52e-06 (20 s)
+21:33:11 Newton call 2 of at most 12
+  newton 0: |F| 1.64e-05 |dz| 2.03e-01 lam 1 dDelta +6.45e-06 Delta 2.292941165559716 piv 3.5e-05..1.0e+01  t 1641.8s
+22:00:53 state 2: |F| 2.06e-08 Delta 2.2929411655597165 (+1.57e-16); 2142 tilted steps, margin 5.483e-04, min(c-x) -9.299e-04, <c-x> 0.0234, end rel 8.60e-10 (20 s)
+22:00:53 Newton call 3 of at most 12
+  newton 0: |F| 2.06e-08 |dz| 1.33e-04 lam 1 dDelta +8.09e-11 Delta 2.292941165640628 piv 3.5e-05..1.9e+01  t 1671.7s
+22:29:07 state 3: |F| 1.42e-15 Delta 2.2929411656406282 (-5.17e-17); 2142 tilted steps, margin 5.483e-04, min(c-x) -9.299e-04, <c-x> 0.0234, end rel 1.32e-16 (22 s)
+22:29:07 |F| 1.42e-15 < 1e-12: no Newton call
+22:29:15 the converged state's own plan: 1855 tilted steps, 2142 used
+22:29:15 mq_D3.0280_M320: tol, converged True, Delta 2.2929411656406281688460111141285826348546830529869, |F| 1.42e-15, 3 steps, 5348 s
+22:29:15 UTC measured 0.01002, K3 3.71e+05 (predicted 0.0324, ratio 0.31); 2142 steps used, own plan 1855, margin 5.4833e-04, 3 calls
+22:29:15 UTC D 3.026 from 3.028;3.031;3.03: P3 4.0000e-08, predicted start |F| 0.01485 (K3 3.71e+05)
+22:29:15 UTC $ /home/nathan/Source/venv-1153/bin/python3 /home/nathan/Source/choptuik-1153-renode/hp/i1153/march_rn.py --build /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/march /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/march/mq_D3.0280_M320.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/renode/rnpr_D3.0310_M320.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/pilot/p5y_D3.0300_M320.npz 3.026 --tag mq --threads 10 --eps0 0.0005 --kmax 80 --refs /home/nathan/Source/choptuik-large-d-raw-push
+22:29:16 mqs_D3.0260_M320: D 3.026, Delta0 2.271859341791, from ['mq_D3.0280_M320.npz', 'rnpr_D3.0310_M320.npz', 'p5y_D3.0300_M320.npz'], eps0 0.0005, kmax 80, mutate none, rev 27a20667
+22:29:36 the predicted state marched in Z1's chart over [0.005, 0.02]: 2143 plan points (16 s)
+22:29:36 Z1's chart on the predicted state: model margin 3.3867e-04, min(c - x) -1.0695e-03, min x_xi 0.967
+22:29:36 design eps0 0.0005: raise f 0.000e+00, model margin 5.3637e-04 (1.07 eps0) at xi 0.01281 theta index 54, min(c - x) -1.0695e-03, min x_xi 0.958, max|h| 2.065e-04, omega max|h'| 2.831e-03
+22:29:36 B1: pass: model margin 5.3637e-04 (bar 4.0000e-04), min x_xi 0.958 (bar 0.2)
+22:29:51 plan on the true chart: 2142 steps in x -> 2084 in xi (10 s)
+22:30:20 kernel on the new chart: 2084 tilted steps (plan predicted state), |F| 2.105e-02, margin 5.3637e-04, min(c - x) -1.0695e-03, <c-x> 0.0230, end rel 1.09e-03 (44 s)
+22:30:20 B2: pass: kernel margin 5.3637e-04 (bar 3.5000e-04), model 5.3637e-04, difference 1.06e-11 (bar 5.0e-05)
+22:30:20 mqs_D3.0260_M320: written, checks passed, 64 s
+22:30:20 UTC $ /home/nathan/Source/venv-1153/bin/python3 /home/nathan/Source/choptuik-1153-renode/hp/i1153/pilot.py /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/march/mqs_D3.0260_M320.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/march --it_max 12 --tag mq --threads 10 --start_max 0.4 --min_cut 2 --gate_calls 3 --gate_F 1e-3 --tol 1e-12
+22:30:20 mq_D3.0260_M320: /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/march/mqs_D3.0260_M320.npz, mutate none, threads 10, A 0.00145, hp rev 27a20667
+22:30:47 state 0: |F| 2.11e-02 Delta 2.2718593417910000 (-1.98e-17); 2084 tilted steps, margin 5.364e-04, min(c-x) -1.070e-03, <c-x> 0.0230, end rel 1.09e-03 (21 s)
+22:30:47 Newton call 1 of at most 12
+  newton 0: |F| 2.11e-02 |dz| 9.93e-01 lam 1 dDelta -2.51e-05 Delta 2.271834219558211 piv 4.6e-05..7.4e+01  t 1780.7s
+23:01:06 state 1: |F| 5.39e-05 Delta 2.2718342195582113 (+2.12e-16); 2084 tilted steps, margin 5.382e-04, min(c-x) -1.067e-03, <c-x> 0.0230, end rel 4.93e-06 (38 s)
+23:01:06 Newton call 2 of at most 12
+  newton 0: |F| 5.39e-05 |dz| 7.12e-01 lam 1 dDelta +2.12e-05 Delta 2.271855463505224 piv 4.6e-05..1.2e+01  t 2198.1s
+23:38:08 state 2: |F| 3.03e-07 Delta 2.2718554635052244 (-8.01e-17); 2084 tilted steps, margin 5.381e-04, min(c-x) -1.068e-03, <c-x> 0.0230, end rel 1.02e-08 (25 s)
+23:38:08 Newton call 3 of at most 12
+  newton 0: |F| 3.03e-07 |dz| 6.61e-04 lam 1 dDelta +6.48e-10 Delta 2.271855464153019 piv 4.6e-05..2.1e+01  t 2077.9s
+00:13:06 state 3: |F| 4.89e-14 Delta 2.2718554641530191 (-1.64e-16); 2084 tilted steps, margin 5.381e-04, min(c-x) -1.068e-03, <c-x> 0.0230, end rel 4.41e-15 (20 s)
+00:13:06 |F| 4.89e-14 < 1e-12: no Newton call
+00:13:15 the converged state's own plan: 1874 tilted steps, 2084 used
+00:13:15 mq_D3.0260_M320: tol, converged True, Delta 2.2718554641530189243506213171582748181044482198336, |F| 4.89e-14, 3 steps, 6175 s
+00:13:15 UTC measured 0.02105, K3 5.26e+05 (predicted 0.01485, ratio 1.42); 2084 steps used, own plan 1874, margin 5.3808e-04, 3 calls
+00:13:15 UTC D 3.024 from 3.026;3.028;3.031: P3 5.6000e-08, predicted start |F| 0.02947 (K3 5.26e+05)
+00:13:15 UTC $ /home/nathan/Source/venv-1153/bin/python3 /home/nathan/Source/choptuik-1153-renode/hp/i1153/march_rn.py --build /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/march /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/march/mq_D3.0260_M320.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/march/mq_D3.0280_M320.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/renode/rnpr_D3.0310_M320.npz 3.024 --tag mq --threads 10 --eps0 0.0005 --kmax 80 --refs /home/nathan/Source/choptuik-large-d-raw-push
+00:13:16 mqs_D3.0240_M320: D 3.024, Delta0 2.249951442035, from ['mq_D3.0260_M320.npz', 'mq_D3.0280_M320.npz', 'rnpr_D3.0310_M320.npz'], eps0 0.0005, kmax 80, mutate none, rev 27a20667

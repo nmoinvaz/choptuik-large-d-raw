@@ -45,7 +45,7 @@ Design scan on the stored state: eps0 3e-4 gives margin 3.19e-04 (min x_xi 0.983
 ## Newton on the converted state (`pilot.py` at eb7bbb73: the floor_cut rule on, `--min_cut 2 --gate_calls 3 --gate_F 1e-3`)
 
 Bars: sprite's L1 (raw `I1216-sprite`, 0c9ad305f), written before the run. The M 320 value of the stored point is Delta 2.3231651839797692
-(`../pilot/p5x_D3.0310_M320.json`); the M 512 series (k <= 8) gives 2.323165507493 (tail 3.23e-7), so the M 320 error is 3.24e-7.
+(`../pilot/p5x_D3.0310_M320.json`); the M 512 series (k <= 8) gives 2.323165507493 (tail 3.23e-7), so M 320 minus series is -3.24e-7 (not shown to be M 320's discretization error, which macm3's M 384 solve at D 3.030 is to measure).
 
 | call | threads | call time | lam | max abs F after | Delta after | dDelta |
 |---|---|---|---|---|---|---|
@@ -60,7 +60,7 @@ with every call at lam 1, and the floor_cut rule (a call that cuts |F| by less t
 | bar | result | |
 |---|---|---|
 | converged in at most 6 calls | 3 calls | pass |
-| abs(Delta - 2.3231651839797692) <= 1e-9 | 3.18e-12 (Delta 2.3231651839829482318); against the M 512 series -3.24e-7, the stored point's M 320 error | pass |
+| abs(Delta - 2.3231651839797692) <= 1e-9 | 3.18e-12 (Delta 2.3231651839829482318); M 320 minus series -3.24e-7 at the stored point, which the solve leaves as it was | pass |
 | margin >= 3e-4 | 5.428e-4 (kernel, 1931 steps), unchanged by the solve | pass |
 | N <= 2500 tilted steps | 1931 used, the converged state's own plan 1827 | pass |
 | control h = 0 fails | model margin -7.3124e-4 (rc 1), above | |
