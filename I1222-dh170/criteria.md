@@ -115,3 +115,75 @@ Readings, fixed now:
 - C2 differs from C in dh or dDelta_full: H1. Then C1's 3.5e-29 is a lower bound on the run-to-run spread, and the
   pending dDelta at this state is not fixed below that level by this solver.
 - No threshold is moved. C1, C2 and C3 stay failed whatever C2 shows.
+
+## Amendment 2 (00:42 UTC 6 Dec, t5's order after the close; before any run of it)
+
+Question: is the pending dDelta of the joint release (-4.958700e-27 at 5 products, A) a truncation of the GCR solve,
+or does the solve settle elsewhere (the sequential record's -2.235871e-26 or a third value)? The solve at h13's state
+has near-null directions, and A stopped at 5 products with an update of 7.4e-15 (relative), where the sequential h23
+stopped at 18 with 3.0e-32.
+
+### Runs
+
+Both: same start state (h13, blob d129c179af06), same flags as A (`--harm 15,17,19,21,23 --joint 1 --kmax 23 --jac qd
+--jac_by 15:qq,...,23:qq --res od --inner nk --target nk --tol 1e-48 --tol_h 1e-44 --ddelta 1e-25 --outer 1`), 8
+threads, `nice -n 10`, one after the other (at most 8 threads in all). New flags (code on `wip/i1222`, unmerged):
+`--nk_long 1` (the target step's GCR is not refreshed at its product limit, and logs one `product` record per product to
+nk.jsonl), `--nk_step_tol -1` (the update test never holds, so GCR runs past its usual stop), `--nk_max` (products),
+`--nk_cap_s` (seconds), `--nk_stall`. Every other path is unchanged, checked bit for bit at D 300.
+
+| run | preconditioner | products | wall cap | role |
+|---|---|---|---|---|
+| S (settled) | A's, from `A_joint/*_pc.npz` (sha256 d5b4b553...), kfreeze 23 | at most 60 | 5400 s of GCR, checked after each product | t5's items 1 to 3 |
+| K (control) | the h13 state's (as run C), sha256 35ca1dc3... | 5 | none | t5's item 4 |
+
+A's preconditioner is loaded, not formed again (6867 s). S's first 5 products are then A's solve with the stop rule
+removed.
+
+### Fixed now
+
+1. Logged after every product: j, the pending dDelta (the Delta entry of the scaled iterate, as `dDelta_full` is
+   taken from the step), the relative residual |r|/|b|, the relative update, and seconds since the first product.
+   The last product's dDelta must equal the record's `dDelta_full` bit for bit (R0).
+2. Cap: S stops at 60 products, or after the first product that ends at or after 5400 s since the first product
+   began (so up to one product, about 190 s, over), whichever is first. It also stops at the floor (below).
+3. Floor rule. The existing code has several; t5's order does not say which. I read it as the GCR stall test of
+   `gcr_q`: stop when |r|/|b| after product j is above half its value after product j-15 (checked from j = 16). The
+   planted GMRES plateaus in form_s_nk_test.py last 11 to 13 products, so 15 passes a plateau. The stop is logged as
+   `stalled`. If t5 meant another rule, S's log still holds every product, and the read-out below applies to them.
+4. Settled: five consecutive products j..j+4 such that the pending dDelta before product j (0 for j = 1) and after
+   each of the five lie in a range under 1e-29 (max minus min, strict). This is the stricter reading of "changes by
+   less than 1e-29 over 5 consecutive products": it also bounds each of the five updates. The first such window
+   gives the settled value, the dDelta after its last product. The run does not stop there; it goes on to its stop,
+   and the report gives the settled value, the final value, and whether the final value left the window's range by
+   1e-29 or more ("settled, then moved"). If no window exists: never settled, with the last 5 values and the trend.
+5. Report: the settled value against A's -4.958699869359814e-27 and the sequential h23's -2.2358705327455252e-26
+   (the record's, "-2.235871e-26"), as differences. Class by the difference at 1e-28 (170 times below the 1.74e-26
+   gap): within 1e-28 of A's is "the 5-product class"; within 1e-28 of the sequential's is "the sequential class";
+   otherwise "neither". 1e-28 is above the 3.5e-29 history gap seen at C1.
+6. Control K must fire: K's dDelta after product 5 has the sign of A's and lies within a factor 3 of it (between
+   -1.49e-26 and -1.65e-27), and differs from S's settled value by more than 1e-28. This is a prediction with a weak
+   basis (a different preconditioner changes the iterates); if K does not fire it is reported as a failed control and
+   S still stands (S's own checks are R0 and R1). If S's settled value is within 1e-28 of A's, or of K's product 5, I
+   say so: then the 1.7e-26 is not GCR truncation.
+7. R1, S against A: S's product 5 equals A's solve in dDelta (-4.958699869359814e-27), |r|/|b| (2.8713633582754983e-32)
+   and relative update (7.419686202181725e-15), bit for bit (same preconditioner file, state, system, and C and its
+   repeat were bit-identical). A difference is reported with its size; it is not tolerated silently.
+8. No claim beyond what S shows about which value is right. The ladder record is not touched. `wip/i1222` stays
+   unmerged.
+
+### Checks
+
+- `check_1222b.py --selftest` runs the rules on planted dDelta sequences and must exit 0, and each mutation must
+  exit 1 (`--mutate=jitter` +-3e-29 alternation must not settle; `drift` 4e-30 per product, every update under 1e-29
+  but the window range 2e-29, must not settle; `plateau` must settle at the planted window; `last`, a changed last
+  dDelta, fails R0; `a5`, one ulp off at product 5, fails R1; `ctlsame` and `ctlsign` fail the control).
+- D 300 smoke before D 10000: `--nk_long 1` from the h23 state with `--harm 25,27 --joint 1` (as the stored nk2_new
+  run): the product 2 dDelta equals 1.0420840462305335e-19 bit for bit, the last product's equals `dDelta_full`, and
+  without the new flags the output equals nk2_new's. Control: the same with `--nk_step_tol 1e-12` must stop at 2
+  products (no product past the usual stop).
+
+### Predictions (written before the run)
+
+K: about 1350 s (about 390 s of loading and the residual, 5 products at about 190 s). S: about 5900 s to the cap, less
+if it stalls. I have no prediction for S's value.
