@@ -1,8 +1,22 @@
-# I1203-mm5: γ at low D (3.05 to 3.3) on the τ-mapped grid: step 1, which γ(3.044375) is right
+# I1203-mm5: γ at low D (3.05 to 3.3) on the τ-mapped grid: roots, grid CSV, and fits (step 4 stopped at P1)
 
 Machine: mm5 (Mac mini M5 Pro, 18 cores, 48 GB). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1203
 Step 1 written 2026-12-05 15:35 UTC by the clock. Step 2 (criteria.md) follows it. No run has started. Code read: origin/main 0ba3e99b (worktree `choptuik-i1203`).
 Raw records read at choptuik-large-d-raw c0dcbf6b2.
+
+## Folder map (2026-12-06 00:50 UTC by the clock)
+
+The sections below are step 1's (which γ at D 3.044375 is right); they were written first and not changed. Later work is in the folders:
+
+| folder | what |
+|---|---|
+| `pilot/` | D 3.05: mapped states, matched and outward determinants, roots, checks |
+| `followon/` | scripts and criteria of the follow-on; the grid CSV script `grid_csv.py` |
+| `D3.3/`, `D3.2/`, `D3.1/`, `D3.075/`, `D3.0625/` | γ on M′ 96 and 128, D_m roots, accepted |
+| `grid/` | `grid_gamma.csv`, 12 rows (D 3.05 to 3.3, one per D and M′) |
+| `ecker/` | my γ against Ecker et al.'s published γ where one exists (none at D 3.075 and 3.0625); the grid CSV's columns |
+| `desk_tilt/` | desk check of `mode_det` on the tilted re-noded states (D 3.030 to 3.033) |
+| `fits/` | step 4, fits of γ(ε), ε = D − 3: stopped at P1 (planted truths failed), no fit of the real γ; rules in `criteria_fits.md` and `criteria_fits_amendment1.md` |
 
 ## Step 1 verdict
 
