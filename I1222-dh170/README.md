@@ -11,6 +11,5 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1222
   with its products at C's rate.
 - `A_joint/` (joint h15-h23), `C_left15/` (h15 alone), `C2_left15/` (a repeat of `C_left15`, bit-identical), each with
   `release_ls.jsonl`, `nk.jsonl`, `rls.log`, `wall.txt` and the saved state. The `*_pc.npz` preconditioners are not pushed.
-- `A_result.md`: the readout of A at 22:20 UTC, before C (superseded by `result.md` where they differ: its per-product
-  figure for the sequential h23 used the step time, 385 s, not the jvp time, 374 s).
+- `A_result.md`: the readout of A at 22:20 UTC, before C ran. `result.md` supersedes it.
 - `smoke_d300/`: the D 300 checks of the new code path.
