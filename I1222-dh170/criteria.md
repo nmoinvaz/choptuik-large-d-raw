@@ -187,3 +187,23 @@ removed.
 
 K: about 1350 s (about 390 s of loading and the residual, 5 products at about 190 s). S: about 5900 s to the cap, less
 if it stalls. I have no prediction for S's value.
+
+### Amendment 2a (00:52 UTC 6 Dec, before S and K; no criterion above changes)
+
+Code: `wip/i1222` a0a2bfeb, pushed. D 300 check, `smoke_d300_long/` (13 PASS): the default path is bit-identical to
+before; the long path logs each product, keeps an unconverged solve, and ends the release after the step, which is
+logged (`long`, `step_taken` false) and not taken; its control stops at 2 products. Selftest of `check_1222b.py`
+passes, and each failing mutation exits 1 (a NaN window does not settle).
+
+What D 300 shows, which bears on S: with the update test off, GCR sat at the residual floor (|r|/|b| 8.8e-33 from
+product 2) with the pending dDelta unchanged to the last digit for 5 more products, then the iterate blew up (products
+8 to 12: 2e-10, -2e11, -3e30, 5e52, -2e70). The settle rule of item 4 fires on that run at product 6 on the right value,
+and the report then says "settled, then moved". Every sequential D 10000 solve ended at |r|/|b| of 1e-33 to 1e-32, so
+S probably reaches the floor within a few products and may blow up past it; the floor stall of item 3 (15 products
+without halving) fires only well after the floor, so S's tail may be noise. Item 4 reads the first window, so a blow-up
+after it does not change the settled value, and a blow-up before any window is reported as never settled. The
+readings are fixed as written above; no threshold or rule moves.
+
+Launch: `chain_1222b.sh` (S, then K when S ends) as unit i1222s, `run_1222b.sh` with `S_settled` (A's preconditioner,
+sha256 d5b4b553, 60 products, cap 5400 s, stall 15, predicted 5900 s) and `K_h13pc` (the h13 preconditioner, 5 products,
+predicted 1350 s). The process timeouts are 9000 s and 3000 s.
