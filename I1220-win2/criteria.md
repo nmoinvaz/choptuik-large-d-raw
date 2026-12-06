@@ -190,3 +190,24 @@ Delta = the held jump's + the h5 to h13 stages' total shift: +4.7e-12 at D 150 a
 err_sum: the M 32 to 48 shift at h13 has been +6.4e-20, +5.3e-20, +4.7e-20, -3.3e-20, -1.2e-20, -3.4e-20, +3.0e-23 at D 206, 196, 187.5, 180, 179.5, 150, 100: irregular in D; predicted |shift| between 1e-23 and 8e-20, so B3 passes (about 85%).
 Outer steps h5 3, h7 3, h9 2, h11 2, h13 4 (+- 1, D 150's and D 100's); jump 2 to 3 iterations; gate ks about 780 to 830.
 Cost at 6 threads: gate + h5-h13 about 14 min (D 100 13.7, D 150 22.4 x 0.67), tail 31 min, k* 1 to 6 min: 47 min (40 to 60), alone beside D 100000 (about 7 processors).
+
+# Seventh test (t5's changed order, from the design study of #1228): D 74.0 from the chain start to a full solve (written before the run)
+
+Order now: D 74.0 first, then D 125.0 (done, section 19 to 21), then D 78.0, 92.0 and 120.0; D 80 is dropped. One solve at a time beside D 100000; stop and tell t5 if free physical memory falls under 5 GB (wait_run.sh reads the sampler each 10 s).
+
+## 22. The run
+
+As section 19, at D 74.0: `X_D74.0` = the jump and the ks gate from T138-win2/chain/anm_pin3_D74.0000.npz (4 threads, about 30 s: ks 128 for the jump, KS0 90 for the gate), then `D74.0_chain` with `jump/` copied and the placeholder guess, `start_1220_full.ps1 -Name D74.0_chain -Dval 74.0 -Threads 6`, KMAX 25, TRIES 10 (KMAX: the c23 model 2.329e-26 (263/D)^4.584 gives 7.8e-24 at D 74; the pending of h25 after h23's step was 1e-44 at D 100, so h25 is expected to be enough).
+D 74.0 is near the start of the chain (it started from D 73 by a pinned solve) and the table already holds a chain_fit row there (T138-win2/chain/anm_pin3_D74.0000.npz; its err about 1.4e-15 by the held-release spread); the full solve becomes its replacement if it is graded.
+
+## 23. Pass rule (as section 20, each part can fail)
+
+R2 the jump converges in at most 3 iterations; R3 its gate meets the bar 1e-64; S2 outer steps per harmonic <= D 150's + 2 (h5 5, h7 5, h9 4, h11 4, h13 6); S3 both M 32 stages rc 0 and the run ends "end"; B2a to B2d and B3 err_sum <= 1e-19. B1 is not graded, G is by construction.
+PASS when all hold. Controls as section 20. Reported: Delta to 40 digits and err_sum; direct minus t5's prediction on #1206 in err_sum units (which I do not read before the run ends); first-order dDelta per stage; wall times.
+
+## 24. Prediction (written before the run)
+
+The h5 to h13 shift has been +4.7e-12 (D 150) and +6.9e-12 (D 100) in my first reading; D 125's held-to-full dDelta printed by its tail check was +6.83e-13, which is not on that line (the shift is not smooth in D, or the held jump's own Delta moves with it). I make no point prediction of Delta at D 74 beyond the held jump's Delta + a shift of magnitude 1e-13 to 1e-11.
+err_sum: the M shift at h13 is irregular (+6.4e-20 to +3.0e-23, both signs); predicted |shift| 1e-23 to 1e-19, so B3 passes (about 80%; the tail at lower D has not been tested below D 100).
+Outer steps h5 3, h7 3, h9 2, h11 2, h13 4 (+- 1); jump 2 to 3 iterations; gate ks about 700 to 820.
+Cost at 6 threads: the stages shrink with D (D 125: gate + h5-h11 8.2 min, h13 6.1, tail 29, k* 0.8; 44.1 min in all; D 100: 45.1): 40 min (30 to 55).
