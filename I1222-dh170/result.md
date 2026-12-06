@@ -1,4 +1,4 @@
-# I1222-dh170 result: joint release of D 10000's h15-h23 (read 00:40 UTC 6 Dec)
+# I1222-dh170 result: joint release of D 10000's h15-h23 (written 00:35 UTC 6 Dec)
 
 Machine dh170, 8 threads, code `wip/i1222` 7524ce1c (on 16166226), start state `tail_a/release_ls_h13_D10000.0000.npz`
 of the sequential record (blob d129c179af06). Criteria `criteria.md` (written before any run) and its Amendment 1.
