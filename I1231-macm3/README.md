@@ -1,4 +1,4 @@
-# I1231-macm3: low-D states lifted to higher M (highm_check.py lift), 16 points
+# I1231-macm3: low-D states lifted to higher M (highm_check.py lift), 19 points
 
 Machine: macm3 (MacBook Air M3, 8 cores, 24 GB). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1231
 

@@ -1,4 +1,4 @@
-# I1231-dh370: low-D states lifted to higher M (highm_check.py lift), 7 points
+# I1231-dh370: low-D states lifted to higher M (highm_check.py lift), 5 points
 
 Machine: dh370 (Fedora, i7-8700, 12 threads, 31 GB). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1231
 
