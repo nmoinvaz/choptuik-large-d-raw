@@ -12,11 +12,11 @@ lam_change and gamma_change are the M' 128 row's value minus the M' 96 row's at 
 the next by one method, a resolution change and not a bound. Each is recomputed from the cells as written, and the file must agree.
 pivot_ratio is the smallest D_m pivot ratio (smallest LU pivot over the largest) over the evaluations of that root's bracket search (the verdict
 row's min_pivot_ratio); source is the verdict row's file, relative to the raw repository's root. ecker_diff = gamma - ecker_gamma, blank where
-Ecker et al. publish none. Rows: D 3.05 (pilot, M' 96 and 128), then 3.075, 3.1, 3.2, 3.3 (M' 96 and 128 each), where their records exist.
+Ecker et al. publish none. Rows: D 3.05 (pilot, M' 96 and 128), then 3.0625, 3.075, 3.1, 3.2, 3.3 (M' 96 and 128 each), where their records exist.
 Checks (each can fail; exit 1 and no CSV when one does; a missing file fails unless --partial): the verdict is a bracket_root with one sign change,
 gamma = 1/lam to 1e-15, the pivot ratio is above 1e-20, the D in the row is the folder's D and its M' is the file's M'; Ecker's clone is at the
 named commit; at D 3.1, 3.2 and 3.3 GammaList.dat and FortranData/dim<D>/512/gam.out give the same gamma, and gam.out's parameter file says 1024
-doubled modes (512 modes); the clone holds no gamma below D 3.1 (no GammaList row, no gam.out), so D 3.075 has none and D 3.05 only the text's.
+doubled modes (512 modes); the clone holds no gamma below D 3.1 (no GammaList row, no gam.out), so D 3.0625 and 3.075 have none and D 3.05 only the text's.
 --mutate=gamma adds 1e-9 to the first gamma read, --mutate=signchanges sets D 3.05's M' 128 count to 2, --mutate=ecker adds 1e-9 to the gam.out
 value at D 3.1, --mutate=ecker_commit expects another commit, --mutate=change adds 1e-9 to one written lam_change: each must fail."""
 import csv
@@ -32,7 +32,7 @@ opt = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "
 mut = opt.get("mutate")
 ROOT, OUT = args[0], args[1]
 ECC, LOWD = opt["ecker"], opt["lowd"]
-FOLDERS = [(3.05, "pilot"), (3.075, "D3.075"), (3.1, "D3.1"), (3.2, "D3.2"), (3.3, "D3.3")]
+FOLDERS = [(3.05, "pilot"), (3.0625, "D3.0625"), (3.075, "D3.075"), (3.1, "D3.1"), (3.2, "D3.2"), (3.3, "D3.3")]
 FILES = [(96, "step2/root_m96.jsonl"), (128, "step3/root_m128.jsonl")]
 rows, bad = [], []
 
@@ -80,7 +80,8 @@ def ecker_published():
     below = [D for D in gl if D < 3.1 - 1e-9] + glob.glob(os.path.join(ECC, "complete_data", "FortranData", "dim3.0*", "*", "gam.out"))
     if below:
         bad.append(f"ecker repository holds gamma below D 3.1: {below[:3]}")
-    out[3.075] = (None, "none published: no gamma below D 3.1 in the repository (Delta only)",
+    for D in (3.0625, 3.075):
+        out[D] = (None, "none published: no gamma below D 3.1 in the repository (Delta only)",
                   f"{REPO} @ {COMMIT[:7]}: complete_data/GammaList.dat starts at D 3.1; no FortranData/dim3.0*/*/gam.out")
     lo = json.load(open(LOWD))["EEGJ2026_D3.05"]
     if lo["D"] != 3.05 or lo["gamma"] != 0.16:
@@ -156,7 +157,7 @@ for r in rows:
     print("  " + ", ".join(str(x) for x in r[:10]))
 print("mine - Ecker at M' 128 (512-mode gamma where published):")
 prev = None
-for D in (3.3, 3.2, 3.1, 3.075, 3.05):
+for D in sorted((d for d, _ in FOLDERS), reverse=True):
     r = next((r for r in rows if r[0] == D and r[1] == 128), None)
     if r is None or r[9] == "":
         print(f"  D {D}: none published" if r is not None else f"  D {D}: no M' 128 row")
@@ -166,7 +167,7 @@ for D in (3.3, 3.2, 3.1, 3.075, 3.05):
     note = "" if D != 3.05 else "  (the text's two digits: rounding +-0.005)"
     print(f"  D {D}: {d:+.4e}  relative {rel:+.2e}{note}")
 print("M' 128 minus M' 96 (a resolution change by one method, not a bound):")
-for D in (3.3, 3.2, 3.1, 3.075, 3.05):
+for D in sorted((d for d, _ in FOLDERS), reverse=True):
     r = next((r for r in rows if r[0] == D and r[1] == 128), None)
     if r is not None and r[LCH] != "":
         print(f"  D {D}: lam {float(r[LCH]):+.3e}  gamma {float(r[GCH]):+.3e}")

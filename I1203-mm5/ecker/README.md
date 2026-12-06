@@ -1,7 +1,7 @@
 # I1203-mm5/ecker: my γ against Ecker et al.'s published γ at D 3.05 to 3.3, and the grid CSV's columns
 
 Machine: mm5. Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1203. Script `../followon/grid_csv.py` (writes `../grid/grid_gamma.csv`), `../followon/ecker_noise.py`.
-Run 2026-12-05 22:45 UTC by the clock; the outputs are in this folder (`grid_csv.txt`, `ecker_noise.txt`).
+Run 2026-12-05 22:45 UTC by the clock; the outputs are in this folder (`grid_csv.txt`, `ecker_noise.txt`). `grid_csv.txt` and `grid_csv_mutate_*.txt` were rerun 2026-12-06 00:37 UTC with D 3.0625 added (the other ten rows are identical to the 22:45 file's); the ecker_noise files are from 22:45.
 
 ## Source of their values
 
@@ -20,6 +20,7 @@ Ecker et al., arXiv:2602.10185. Repository github.com/EckerChristian/CriticalSpa
 | 3.2 | 0.24860471346339033 | 0.2486065502832686 | −1.8368e-06 | −7.39e-06 | −5.116e-09 |
 | 3.1 | 0.20046547669361078 | 0.2005723277066773 | −1.0685e-04 | −5.33e-04 | +8.779e-10 |
 | 3.075 | 0.1836804058342136 | none published | | | −1.353e-08 |
+| 3.0625 | 0.1740413052080815 | none published | | | +3.962e-09 |
 | 3.05 | 0.16326077108107578 | 0.16 (text, two digits) | +3.26e-03 | +2.04e-02 | −6.568e-09 |
 
 The M′ change is a resolution change by one method, not a bound. It is 8.6e3 (D 3.3), 3.6e2 (3.2) and 1.2e5 (3.1) times smaller than the difference, so the difference is not my M′ change.
@@ -43,7 +44,7 @@ The as-run `../D3.1/accept/score.txt` (and D 3.2, D 3.3) prints the Ecker differ
 
 ## `../grid/grid_gamma.csv`
 
-10 rows: D 3.05, 3.075, 3.1, 3.2, 3.3, each at M′ 96 and 128, D_m roots, read from the verdict rows of `<D folder>/step2/root_m96.jsonl` and `step3/root_m128.jsonl`.
+12 rows: D 3.05, 3.0625, 3.075, 3.1, 3.2, 3.3, each at M′ 96 and 128, D_m roots, read from the verdict rows of `<D folder>/step2/root_m96.jsonl` and `step3/root_m128.jsonl`.
 
 | column | meaning |
 |---|---|

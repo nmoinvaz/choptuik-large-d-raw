@@ -1,0 +1,19 @@
+D 3.0625
+| M' | lam | gamma | n sign changes | smallest pivot ratio |
+|---|---|---|---|---|
+| 96 | 5.745762602551328 | 0.1740413012462373 | 1 | 2.73e-14 |
+| 128 | 5.745762471755846 | 0.1740413052080815 | 1 | 2.87e-14 |
+ok   S7: M' change of gamma: gamma(128) - gamma(96) = +3.962e-09, lam change -1.308e-07 (a resolution change from one method, not a bound; bar 1e-06)
+ok   S5: M' 96 root in the band: lam 5.745762602551328, band (5.5762, 5.921)
+
+ln(measured lam / predicted lam), M' 96 root; the spread over families is a spread over fit choices, not an error bar
+| family | predicted lam | ln miss |
+|---|---|---|
+| A cubic ln-ln | 5.746001 | -0.0000 |
+| B quad ln-ln | 5.745007 | +0.0001 |
+| C cubic lin-lin | 5.747816 | -0.0004 |
+measured lam 5.745763 against the spread of the three interpolants [5.745007, 5.747816]: inside
+
+gamma(M' 96) 0.1740413012462373; my A cubic ln-ln 0.174034 (ln miss +0.0000)
+
+gamma(M' 128) 0.1740413052080815; my A cubic ln-ln 0.174034 (ln miss +0.0000)
