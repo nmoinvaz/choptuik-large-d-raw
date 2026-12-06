@@ -90,6 +90,10 @@ def judge(S, K, A, seq, mutate="none"):
         for x in S["products"][11:]:
             x["dDelta"] = float("nan")
         S["rec"]["dDelta_full"] = S["solve"]["dDelta"] = float("nan")
+    if mutate == "blow":  # the plateau of the plain run, then a blow-up from product 21: the window closed first
+        for x in S["products"][20:]:
+            x["dDelta"] = seq["dDelta"][23] * 10.0 ** (x["j"] - 20)
+        S["rec"]["dDelta_full"] = S["solve"]["dDelta"] = S["products"][-1]["dDelta"]
     if mutate == "jitter":
         for x in S["products"][11:]:
             x["dDelta"] = seq["dDelta"][23] + (3e-29 if x["j"] % 2 else -3e-29)
@@ -126,8 +130,9 @@ def judge(S, K, A, seq, mutate="none"):
     if st:
         j, v = st
         moved = max(abs(x - v) for x in vals[j:]) if j < len(vals) else 0.0
+        turn = next((i + 1 for i, x in enumerate(vals) if i >= j and not abs(x - v) < RANGE), None)  # NaN counts as out
         print(f"info  S SETTLED at product {j}: dDelta {v:.16e}; final (product {len(vals)}) {vals[-1]:.16e}; the final "
-              f"value is {'out of the window by %.2e (settled, then moved)' % moved if moved >= RANGE else 'in the window'}")
+              f"value is {'out of the window by %.2e (settled, then moved; first out at product %d, the window closed at %d)' % (moved, turn, j) if turn else 'in the window'}")
     else:
         print(f"info  S NEVER SETTLED in {len(vals)} products; last five {[f'{x:.6e}' for x in vals[-5:]]}")
     print(f"info  S stop: {'stalled' if S['solve'].get('stalled') else 'capped' if S['solve'].get('capped') else 'product limit' if len(vals) >= 60 else 'converged' if S['solve'].get('converged') else 'other'}; "
@@ -159,7 +164,7 @@ def main():
     seq = seq_record(os.path.expanduser(opt["raw"]))
     if "selftest" in opt:
         S, K, A = planted(seq)
-        want = {"none": (True, 17), "jitter": (True, None), "nan": (True, None), "drift": (True, None), "last": (False, 17), "a5": (False, 17),
+        want = {"none": (True, 17), "jitter": (True, None), "nan": (True, None), "blow": (True, 17), "drift": (True, None), "last": (False, 17), "a5": (False, 17),
                 "ctlsame": (False, 10), "ctlsign": (False, 17)}
         bad = 0
         for m, (ok_w, j_w) in want.items():

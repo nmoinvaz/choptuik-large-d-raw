@@ -207,3 +207,10 @@ readings are fixed as written above; no threshold or rule moves.
 Launch: `chain_1222b.sh` (S, then K when S ends) as unit i1222s, `run_1222b.sh` with `S_settled` (A's preconditioner,
 sha256 d5b4b553, 60 products, cap 5400 s, stall 15, predicted 5900 s) and `K_h13pc` (the h13 preconditioner, 5 products,
 predicted 1350 s). The process timeouts are 9000 s and 3000 s.
+
+### Note 2b (00:52 UTC 6 Dec, S running since 00:51 UTC; no rule changes)
+
+t5 confirmed the stall-15 reading of the floor rule (the GCR form of AGENTS.md's "a step that cuts max|F| by less than 10x
+ends the run"), and ordered that a blow-up after the settle window is reported as "settled, then moved" with the product
+where it turned; the settled value counts only if the window closed before the turn. `check_1222b.py` now prints the first
+product out of the window (selftest case `blow`, windows closing at 17, turn at 21). Nothing in items 1 to 8 changes.
