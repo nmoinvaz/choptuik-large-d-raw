@@ -1,0 +1,53 @@
+1292 rows; bases to K 72 at 256 and 1024 bits in 0.0 s
+B 91 rows (H_t [3.031, 3.032, 3.0325, 3.033]), T 1232 rows (H_d [263.0, 300.0, 432.0, 747.0, 1291.0, 2231.0, 4000.0, 6666.0, 20000.0]), overlap 31
+  B K 8: systems in 0.0 s
+  B K 12: systems in 0.0 s
+  B K 16: systems in 0.0 s
+  B K 20: systems in 0.0 s
+  B K 24: systems in 0.0 s
+  B K 28: systems in 0.0 s
+  B K 32: systems in 0.0 s
+  T K 32: systems in 0.2 s
+  T K 40: systems in 0.2 s
+  T K 48: systems in 0.2 s
+  T K 56: systems in 0.3 s
+  T K 64: systems in 0.3 s
+/private/tmp/claude-501/s/304358282356/raw_1206mac/I1206-mac/a9/../scripts/split_a9.py:88: RuntimeWarning: invalid value encountered in sqrt
+  z = self.ho[K].resid(ch, self.held, y) / np.sqrt(1 + self.v[K])
+
+real B: K, held-out max |z|, final max |r|/sigma, Delta_inf - ref (held-out, final)
+  K   8   8.14e+06   5.76e+08    1.576e-02    1.576e-02
+  K  12   2.62e+05   8.84e+06    1.371e-01    1.372e-01
+  K  16   1.46e+04   7.95e+04    2.501e-01    2.525e-01
+  K  20   1.24e+03   3.32e+03    2.612e+00    2.696e+00
+  K  24        176        149    1.537e+01    2.125e+01
+  K  28       7.34       6.29    1.203e+02    1.414e+02
+  K  32      0.493      0.534    1.062e+03    1.502e+03
+
+real T: K, held-out max |z|, final max |r|/sigma, Delta_inf - ref (held-out, final)
+  K  32  guard: the ball solve at 256 bits has radius 4.79e-15 > 1e-30; its midpoint is no fit
+  K  40       1.81       2.91   -5.082e-25   -1.018e-24
+  K  48      0.477      0.831   -1.790e-25   -1.282e-25
+  K  56        nan       14.2   -2.118e-25    3.164e-24
+  K  64        nan      0.809   -5.974e-25   -3.163e-25
+
+selected K_b 32, K_t 40
+
+S1 (the bottom; joined formula - solve, sigma model3x)
+  D 3.028:  -1.004e-08  =  -1.054 sigma (sigma 9.524e-09)
+  D 3.026:  -2.822e-08  =  -1.879 sigma (sigma 1.501e-08)
+
+S2 (the gap; T at K_t)
+  D 100 left out: miss   3.474e-17  bar 3.681e-17  PASS  (sigma 3.00e-23)
+  D 150 left out: miss  -2.619e-19  bar 3.029e-19  PASS  (sigma 3.40e-20)
+  D 125 (in no fit): miss  -8.713e-19  bar 6.755e-19  FAIL
+
+S3 seam: max |B - T| on [6, 12] 3.766e-10, bar 9.000e-14  FAIL
+S5: Delta_inf(T) - ladder -1.018e-24, E 7.817e-25  FAIL
+
+spreads over fit choices (not bounds): piece at K + 8 minus K
+  B K 40 - K 32: D 3.028 9.33e-09, D 3.026 2.86e-08
+  T K 48 - K 40: D 100 -1.27e-27, D 125 1.69e-19, D 150 6.70e-20, D 1000 -6.05e-26, D 10000 -1.23e-25
+
+verdict {'S1': np.False_, 'S2': False, 'S3': False, 'S5': False}: A9 FAILS (mutation None)
+rc 1

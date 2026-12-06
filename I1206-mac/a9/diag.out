@@ -1,0 +1,54 @@
+1292 rows; bases to K 72 at 256 and 1024 bits in 0.0 s
+B 91 rows (H_t [3.031, 3.032, 3.0325, 3.033]), T 1232 rows (H_d [263.0, 300.0, 432.0, 747.0, 1291.0, 2231.0, 4000.0, 6666.0, 20000.0]), overlap 31
+  B K 8: systems in 0.0 s
+  B K 12: systems in 0.0 s
+  B K 16: systems in 0.0 s
+  B K 20: systems in 0.0 s
+  B K 24: systems in 0.0 s
+  B K 28: systems in 0.0 s
+  B K 32: systems in 0.0 s
+  T K 32: systems in 0.2 s
+  T K 40: systems in 0.2 s
+  T K 48: systems in 0.2 s
+  T K 56: systems in 0.3 s
+  T K 64: systems in 0.3 s
+
+(1) single series on every row (A7's path), plant error against the truth
+  seed 1 K 48: D 3.031 -5.32e-09, D 3.028 -2.18e-08, D 3.026 -6.43e-08, D 100 1.66e-23, D 125 3.89e-19, D 150 6.55e-21
+  seed 1 K 56: D 3.031 -4.73e-09, D 3.028 -3.70e-09, D 3.026 1.40e-08, D 100 1.66e-23, D 125 9.22e-20, D 150 -1.47e-20
+  seed 2 K 48: D 3.031 -8.12e-09, D 3.028 -9.14e-08, D 3.026 -3.12e-07, D 100 -5.59e-23, D 125 3.44e-19, D 150 2.74e-21
+  seed 2 K 56: D 3.031 -9.08e-09, D 3.028 -1.09e-07, D 3.026 -3.70e-07, D 100 -5.59e-23, D 125 -3.21e-19, D 150 -2.81e-20
+  seed 3 K 48: D 3.031 7.40e-09, D 3.028 4.16e-08, D 3.026 1.05e-07, D 100 -3.11e-23, D 125 2.41e-19, D 150 -2.25e-20
+  seed 3 K 56: D 3.031 4.95e-09, D 3.028 -7.72e-08, D 3.026 -4.85e-07, D 100 -3.11e-23, D 125 8.59e-20, D 150 -3.05e-20
+
+(2) the fit's own sd sqrt(t^T N^-1 t) (no noise model beyond the rows' sigma)
+  single K 48: D 3.028 3.03e-08, D 3.026 9.80e-08
+  single K 56: D 3.028 8.00e-08, D 3.026 3.62e-07
+  B K 28: D 3.028 5.89e-09, D 3.026 1.10e-08
+  B K 32: D 3.028 1.16e-08, D 3.026 2.79e-08
+  sigma model3x: D 3.028 9.52e-09, D 3.026 1.50e-08
+
+(3) seam, plant seed 2 at K_b 32, K_t 40: B - truth, T - truth
+  D 6.0  : B   2.73e-14  T   3.39e-14
+  D 6.5  : B  -1.34e-15  T  -1.42e-15
+  D 7.0  : B   6.87e-16  T   4.52e-17
+  D 7.5  : B   1.02e-15  T   1.64e-15
+  D 8.0  : B  -8.20e-17  T  -1.44e-16
+  D 8.5  : B  -7.50e-16  T  -1.02e-15
+  D 9.0  : B  -1.63e-15  T  -1.41e-15
+  D 9.5  : B   1.20e-15  T   9.22e-16
+  D 10.0 : B  -5.39e-17  T   3.92e-16
+  D 10.5 : B   1.41e-16  T  -5.64e-16
+  D 11.0 : B  -1.18e-15  T  -2.20e-16
+  D 11.5 : B   1.83e-15  T   3.10e-16
+  D 12.0 : B   4.18e-16  T   2.81e-16
+
+(4) v at H_d for T K 56: 256 against 1024 bits
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/304358282356/raw_1206mac/I1206-mac/a9/../scripts/diag_a9.py", line 52, in <module>
+    print(f"  {bits}: " + " ".join(f"{v:.3g}" for v in A.S.pred_var(sy, T.held)))
+                                                       ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/304358282356/raw_1206mac/I1206-mac/scripts/scan_lib.py", line 56, in pred_var
+    Ni = sy.N.inv()
+  File "flint/types/arb_mat.pyx", line 379, in flint.types.arb_mat.arb_mat.inv
+ZeroDivisionError: matrix is singular
