@@ -124,7 +124,8 @@ def cell(args):
     name, ti, li, g1, g2, draws = args
     eps_all = np.array(sorted(NINE + SETS[name]))
     T = fg.truths(g1, g2)[ti]
-    rng = np.random.default_rng(np.random.SeedSequence([20261206, ti, min(li, 2)]))
+    rng = np.random.default_rng(np.random.SeedSequence([20261206, ti, min(li, 2)]))     # the nine: 9 normals a draw, as in step 4
+    rng_c = np.random.default_rng(np.random.SeedSequence([20261206, ti, min(li, 2), 1]))  # the candidates: their own stream
     base = np.array([T["f"](e) for e in eps_all])
     sd = sd_vec(eps_all, li)
     slot = np.array([NINE.index(min(NINE, key=lambda n: abs(n - e))) if any(abs(e - n) < 1e-12 for n in NINE)
@@ -135,7 +136,7 @@ def cell(args):
     cov_p = cov_q = n_cov = 0
     g0s, g0v = [], []
     for _ in range(draws):
-        z = rng.standard_normal(9 + len(CAND))             # common random numbers: the nine's draws are the same in every set
+        z = np.concatenate([rng.standard_normal(9), rng_c.standard_normal(len(CAND))])  # common to every set; N9 repeats step 4's stream
         y = base + sd * z[slot]
         if mut == "ignorenew":
             keep = ~new
