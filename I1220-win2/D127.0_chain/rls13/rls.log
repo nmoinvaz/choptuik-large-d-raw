@@ -1,0 +1,18 @@
+release_ls from release_ls_h11_D127.0000.npz: D 127, Delta 1.723937338602913204843758611277620860119, od residual
+    h13 outer 0 (qd Jacobian) starts 11:07:35 UTC
+    h13 outer 0: target |F| 8.16e-36, harmonic-13 step 1.97e-08 (18 s)
+    h13 outer 0 trial lam 1: inner NOT converged in 6 steps (|F| 4.51e-35), target |F| 4.51e-35 against 8.16e-36 (180 s)
+  h13 outer 0: target |F| 8.16e-36 -> 8.16e-36, harmonic-13 step 1.97e-08 (full step's dDelta +7.87e-15), lam 0, Delta 1.723937338602913204843758611277620860119 (180.0 s)
+  h13: the qd inner solve floored above the target residual 8.16e-36; harmonic 13 continues with Jacobian mode qq
+    h13 outer 1 (qq Jacobian) starts 11:10:35 UTC
+    h13 outer 1: target |F| 8.16e-36, harmonic-13 step 1.97e-08 (21 s)
+    h13 outer 1 trial lam 1: inner converged in 4 steps (|F| 3.44e-67), target |F| 3.73e-48 against 8.16e-36 (105 s)
+  h13 outer 1: target |F| 8.16e-36 -> 3.73e-48, harmonic-13 step 1.97e-08 (full step's dDelta +7.87e-15), lam 1, Delta 1.723937338602921078378228314824726023703 (105.2 s)
+    h13 outer 2 (qq Jacobian) starts 11:12:20 UTC, predicted end 11:14 UTC (105 s, the last qq outer step)
+    h13 outer 2: target |F| 3.73e-48, harmonic-13 step 6.67e-21 (21 s)
+    h13 outer 2 trial lam 1: inner converged in 2 steps (|F| 2.75e-84), target |F| 2.40e-73 against 3.73e-48 (64 s)
+  h13 outer 2: target |F| 3.73e-48 -> 2.40e-73, harmonic-13 step 6.67e-21 (full step's dDelta -1.22e-27), lam 1, Delta 1.723937338602921078378228313609578720668 (63.9 s)
+    h13 outer 3 (qq Jacobian) starts 11:13:24 UTC, predicted end 11:14 UTC (64 s, the last qq outer step)
+    h13 outer 3: target |F| 2.40e-73, harmonic-13 step 5.42e-46 (20 s)
+  h13 outer 3: target |F| 2.40e-73, harmonic-13 step 5.42e-46, the step's dDelta +1.79e-52: released
+  the full system: qd check max |F| 2.29e-62; held -> full dDelta +6.605e-13; h13's change +7.874e-15
