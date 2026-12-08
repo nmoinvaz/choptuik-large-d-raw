@@ -1,0 +1,15 @@
+  states: 1 form A, 0 form S (D )
+guess at D 76.0 from 1 states, D 76.0000 .. 76.0000, degree 0 in 1/n; degree -1 differs by 0.00e+00 (unknowns), 0.00e+00 (Delta)
+  31 Taylor steps; the guess's max |F| per block 1.3e-16 1.6e-16 1.6e-16 1.4e-16 7.9e-17 3.9e-14 2.8e-17
+  p1's harmonics 5-13 at the guess's values (kfreeze 3 with the held offset)
+  ladder stage 0: dd residual, at most 12 steps
+  start: max |F| 3.875e-14, Delta 1.775981646448848261243824708799365907907
+  it 0 starts 23:46:39 UTC
+  it 0: |F| 3.875e-14 -> 2.749e-14, |dz| 4.64e-07, dDelta +1.062e-08, lam 1, Delta's gain 2.41e+08, gain |F| 6.63e-06, 0.6 s (J and solves 1 s), Delta 1.775981657063970871301797469445741280396
+  it 1 starts 23:46:40 UTC, predicted end 23:46 UTC (1 s)
+  it 1: |F| 2.749e-14 -> 2.022e-24, |dz| 3.55e-12, dDelta +6.136e-13, lam 1, Delta's gain 2.41e+08, gain |F| 4.88e-16, 0.5 s (J and solves 1 s), Delta 1.775981657064584462338812382177915360432
+  end state: qd max |F| 2.022e-24; Delta's first-order bound gain |F| 4.88e-16 (gain 2.41e+08, the last step's Jacobian)
+  the full system (kfreeze 13) at the held solution: max |F| 4.208e-16, first-order dDelta +7.793e-07 (Delta's gain sum |dDelta/dF| 2.02e+11)
+  discretization (bars 1e-25): top harmonic 1.1e-14 relative (n0p); kc+20: |dF| 5.0e-60, gain |dF| 1.2e-51; ks+200: |dF| 8.2e-15, gain |dF| 2.0e-06; steps halved: |dF| 9.9e-52, gain |dF| 2.4e-43: over the 1e-25 bar: theta (M 32): top harmonic 1.1e-14, ks+200: 8.2e-15
+  Hamiltonian code check (form A's residual in double-double, a slaved): segment blocks' max |F| 1: a 2.2e-18, p/m/c 6.7e-17; 2: a 2.0e-18, p/m/c 6.4e-17; 3: a 1.2e-18, p/m/c 3.9e-17; 4: a 5.3e-19, p/m/c 1.7e-17
+  converged; Delta 1.775981657064584462338812382177915360432; saved C:/Users/nathan/Source/raw-i1177-win2/I1220-win2/X_D76.0/jump\jump_s_D76.0000.npz
