@@ -143,3 +143,14 @@ each change below has its cause stated.
 - A4 (S1d, sqrt law): the rows at delta = 1e-6 and 1e-8 must agree with C = -4 sum c_k k^2 / sqrt(3 - D_s) to 1e-2 and 1e-3, and the
   row at 1e-4 is reported only. The deviation scales as delta (the next term of the expansion in sqrt(3 - x), of relative size about
   delta k^2 / (3 - D_s)), so 1% at delta = 1e-4 was too tight for a K 48 polynomial.
+- A5 (E1, written 2026-12-08 23:10 UTC, before `rho_extrap.py` was run on any file and with no solve in it): step 1's table
+  shows 3 × |ρ_K56 − ρ_K48| = 5e3 at x = 2.9 and more at every other x (|ρ_f| = 2.2 at 2.9), so E1 as written passes at every x and
+  its control (the result moving by more than e_x + band) cannot fire. E1 stays as written and is reported. Added: E1′, passed at x
+  when e_x ≤ 1e-2 |ρ_f(x)|, the scheme resolving the formula's own jump to 1%. Its control, the formula evaluated at x − iε in place of
+  x + iε (`--mutate=eps`), moves the result by 2|ρ_f| and must fail E1′. E1′ is run at all eight x of step 1, so that the
+  control fires where e_x is small. If E1′ fails at 2.9 or 2.5, the same-scheme comparison of the stated section is the reading of
+  the solves there.
+- N 48 at 5+1i (route item 2 of step 2, not an amendment): the re-solve of A2 ended at `maxit` (12) with max|F| 0.78 and Δ still moving
+  (change +0.138 − 0.068i against the N 32 value), so it did not reach the floor. The fallback of the route applies: N 48 is
+  marched from the stored 10+1i N 48 state (`scripts/chain_N48_from10.sh`, launched 2026-12-08 23:07 UTC, code `logs/code_commit_N48c.txt`).
+  The non-converged state is kept as `march/refine_c_N48_D5_+1_maxit_not_converged.npz`.
