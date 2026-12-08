@@ -122,3 +122,24 @@ every 3 h.
 A report: the accuracy ρ must have on [D_s, 3] so that Δ is good to 1e-12 at D = 10 and 1e-20 at D = 100,
 propagated through the integral with step 2's shape of ρ (the formula's shape where step 2 did not reach); the three
 solvers' expected accuracy, cost per point and build work. Nothing is built.
+
+## Amendments (each dated; what is amended is stated, and nothing is amended after a step-2 number exists)
+
+A1, A3, A4 follow a dry run of `cut_jump.py` into scratch (2026-12-08 23:03 UTC), which was read before these were written. The dry run
+showed: S1a failed on an absolute 1e-20 (worst 3e-2 at x = -15, K 56, where |Delta_f| is 2e27); S1d's ratio rows agree with the
+sqrt law to 5.4e-2, 5.4e-4, 5.4e-6 (K 48) and 9.9e-2, 1.0e-3, 1.0e-5 (K 56) at delta = 1e-4, 1e-6, 1e-8; the stored `Delta_3`
+is a 15-digit string, so 1e-30 cannot hold against it. S1b, S1c, S1e passed. No check was loosened to hide a failure:
+each change below has its cause stated.
+
+- A1 (S1d, Delta_3): Re closed(3) is compared with the file's `Delta_3` (a 15-digit decimal string) to 1e-13 relative, not 1e-30.
+  The 1e-30 level is held by the comparison with python-flint's real formula at D = 3.
+- A2 (route, N 48 at 5+1i): a state saved after a tracked Re leg stores the leg's frozen `Delta_ref` (2.521), not the one its
+  last solve used (3.2, in the march record). The N 48 re-solve takes `--dref 3.2`, the value of the N 32 solve it refines.
+  The first attempt, with 2.521, started at max|F| 4.15 and was stopped by hand after 6 iterations (max|F| 1.6, log kept as
+  `logs/refine_N48_5p1_dref2.521_stopped.log`). Re-solving at 3.2 does not change the start, max|F| 4.15, so the cause of the
+  start is the N 32 to N 48 resample at 5+1i and not the counts; the amendment keeps the re-solve at the counts of the solve it refines.
+- A3 (S1a): the tolerance is relative, |closed - evaluator(x + 1e-30 i)| / |closed| < 1e-20. The difference is eps |Delta_f'|
+  and |Delta_f| runs to 1e27 on the cut, so an absolute bound does not measure the closed form. The control (`--mutate=conj`) must still fire.
+- A4 (S1d, sqrt law): the rows at delta = 1e-6 and 1e-8 must agree with C = -4 sum c_k k^2 / sqrt(3 - D_s) to 1e-2 and 1e-3, and the
+  row at 1e-4 is reported only. The deviation scales as delta (the next term of the expansion in sqrt(3 - x), of relative size about
+  delta k^2 / (3 - D_s)), so 1% at delta = 1e-4 was too tight for a K 48 polynomial.

@@ -1,0 +1,6 @@
+unmutated: {'S1a': True, 'S1b': True, 'S1c': True, 'S1d': True, 'S1e': True}
+--mutate=conj: {'S1a': False, 'S1b': True, 'S1c': True, 'S1d': True, 'S1e': True}  fires S1a
+--mutate=halfplane: {'S1a': True, 'S1b': False, 'S1c': True, 'S1d': True, 'S1e': True}  fires S1b
+--mutate=other: {'S1a': True, 'S1b': True, 'S1c': False, 'S1d': True, 'S1e': True}  fires S1c
+--mutate=off: {'S1a': True, 'S1b': True, 'S1c': True, 'S1d': False, 'S1e': True}  fires S1d
+SELFTEST PASS
