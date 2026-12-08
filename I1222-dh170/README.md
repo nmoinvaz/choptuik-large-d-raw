@@ -13,3 +13,7 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1222
   `release_ls.jsonl`, `nk.jsonl`, `rls.log`, `wall.txt` and the saved state. The `*_pc.npz` preconditioners are not pushed.
 - `A_result.md`: the readout of A at 22:20 UTC, before C ran. `result.md` supersedes it.
 - `smoke_d300/`: the D 300 checks of the new code path.
+- `S_settled/` (the longer joint solve from A's preconditioner, 20 products) and `K_h13pc/` (the 5-product control with the h13
+  preconditioner), run 6 Dec 00:51 to 02:16 UTC with code a0a2bfeb (`run_1222b.sh`, `chain_1222b.sh`). `S_K_result.md` is their
+  grade against Amendment 2: S settled on A's value, K failed its control. `check_1222b.py`, `check_1222b.out`,
+  `check_1222b_mutations.out`; `smoke_d300_long/` is the D 300 check of the flags.
