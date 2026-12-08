@@ -155,3 +155,31 @@ Delta 1.779440997502527240753154557891680717468, err_sum 3.5444e-24 (the M 32 to
 The held jump moved Delta by -1.949e-8 from the chain state's and the h5 release moved it back by +1.949e-8: the full solve's Delta is within 4.5e-16 of the chain row's (1.77944099750252768769, err 1.4e-15: 0.32 of its err; D 125: +5.8e-13 of 4.9e-12, 0.12). So at D 74 the held-harmonic solve is 1.9e-8 off the full system and the chain's own Delta was right: the "start distance" of the first test is the held system's artifact there.
 First-order dDelta per stage: h5 +1.950e-8, h7 +1.3e-15, h9 -7.9e-16, h11 -3.8e-17, h13 +4.5e-17. c19 +5.75e-20, c21 -1.385e-22, c23 -3.56e-24 (model 7.8e-24), r 0.00241, h23 one step, h25 released.
 Against t5's prediction on #1206 (which I did not read): to be scored by t5.
+
+# Eighth to tenth tests: D 78.0, 92.0 and 120.0 from the chain start to a full solve (criteria.md sections 25 to 27; D78.0_chain, D92.0_chain, D120.0_chain and their X_D folders)
+
+D 78.0 is the run of 6 Dec 01:04:25 to 01:48:45 UTC (44.3 min, predicted 40 to 50) that ended after the usage cut; D 92.0 (19:18:03 to 19:57:43 UTC, 39.7 min) and D 120.0 (19:19:28 to 20:02:13, 42.8 min) are the #1220 loop's. All three are graded by grade_t3b/ (my grader, written again from the criteria text; it reads the stored files and none of the loop's grader code; grade_t3b/README.md says what the two share).
+
+| rule | D 78.0 | D 92.0 | D 120.0 |
+|---|---|---|---|
+| R2 jump <= 3 iterations | 3, start distance -1.860e-8 (start max abs F 8.8e-14) | 2, -8.519e-10 (1.6e-14) | 3, +5.191e-13 (3.3e-14) |
+| R3 gate bar 1e-64 | ks 790, 3.06e-69 | ks 810, 7.22e-71 | ks 740, 3.96e-65 |
+| G start distance <= 10 x its four nearest D's median | pass (limit 2.2e-7) | pass (6.5e-9) | pass (2.6e-12) |
+| S2 outer steps h5 h7 h9 h11 h13 (limits 5, 5, 4, 4, 6) | 4 2 2 2 3 | 3 2 2 2 3 | 3 3 2 2 4 |
+| S3 stages rc 0, run ends | pass | pass | pass |
+| B1 | not graded (no grid row below D 146) | same | same |
+| B2 final od F; k* rc 0; err_xcheck_M / err_sum | 3.1e-53; 0; 1.000 | 1.7e-50; 0; 0.997 | 1.0e-52; 0; 1.000 |
+| B3 err_sum <= 1e-19 | 1.4423e-23: pass | 2.4136e-23: pass | 1.7022e-22: pass |
+| controls (grade_t3b/controls.txt) | steps + 3 fails S2; F x 1e20 fails B2a; err_sum x 1e3 fails B2d; start distance x 1e3 fails G; jump iterations + 3 fails R2 | same | same, and err_sum x 1e3 fails B3 too (1.7e-19) |
+
+Wall (min): gate + h5-h11 8.1, h13 2.9, tail 32.6, k* 0.7 at D 78; 7.3, 3.2, 28.4, 0.8 at D 92; 7.6, 6.0, 28.3, 0.8 at D 120.
+
+Delta, from the record of each run:
+
+| D | Delta | direct minus the chain row (hp/data/delta_all.csv) | row err | ratio |
+|---|---|---|---|---|
+| 78.0 | 1.772694823851426658561794696877508248449 | +5.369e-15 | 2.0e-14 | 0.268 |
+| 92.0 | 1.753593540719058296655080240177235323765 | +1.066e-13 | 5.0e-13 | 0.213 |
+| 120.0 | 1.728511242950407631175371861492219445802 | +5.319e-13 | 4.2e-12 | 0.127 |
+
+The prediction of sections 25 to 27 (|direct - chain row| / err below 1, B3 passes, D 78 wall 40 to 50 min) holds at all three. D 78 has D 74's held-system offset (-1.86e-8, which the h5 release undoes); D 92 and D 120 start 8.5e-10 and 5.2e-13 away. The correction in this grader's controls: err_sum x 1e3 reaches B3 only where err_sum exceeds 1e-22, so "fails B3 and B2d" stated for D 74 above holds for B2d alone there (grade_t3b/README.md).

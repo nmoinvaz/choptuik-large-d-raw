@@ -1,0 +1,41 @@
+=== no mutation
+D 78.0: PASS; fails none; target - ok
+D 92.0: PASS; fails none; target - ok
+D 120.0: PASS; fails none; target - ok
+=== outer steps + 3
+D 78.0: FAIL; fails S2; target S2 FIRED
+    S2 steps h5 7 h7 5 h9 5 h11 5 h13 6 (limits 5 5 4 4 6) over: h5,h9,h11
+D 92.0: FAIL; fails S2; target S2 FIRED
+    S2 steps h5 6 h7 5 h9 5 h11 5 h13 6 (limits 5 5 4 4 6) over: h5,h9,h11
+D 120.0: FAIL; fails S2; target S2 FIRED
+    S2 steps h5 6 h7 6 h9 5 h11 5 h13 7 (limits 5 5 4 4 6) over: h5,h7,h9,h11,h13
+=== final F x 1e20
+D 78.0: FAIL; fails B2a; target B2a FIRED
+    B2a final od max|F| 3.094e-33 (bar 1e-48); jsonl last F 3.094e-53
+D 92.0: FAIL; fails B2a; target B2a FIRED
+    B2a final od max|F| 1.726e-30 (bar 1e-48); jsonl last F 1.726e-50
+D 120.0: FAIL; fails B2a; target B2a FIRED
+    B2a final od max|F| 1.013e-32 (bar 1e-48); jsonl last F 1.013e-52
+=== err_sum x 1e3
+D 78.0: FAIL; fails B2d; target B2d FIRED
+    B2d err_xcheck_M 1.4423e-23 / err_sum 1.4423e-20 = 0.001 (bar 0.5)
+D 92.0: FAIL; fails B2d; target B2d FIRED
+    B2d err_xcheck_M 2.4058e-23 / err_sum 2.4136e-20 = 0.001 (bar 0.5)
+D 120.0: FAIL; fails B2d B3; target B2d FIRED
+    B2d err_xcheck_M 1.7021e-22 / err_sum 1.7022e-19 = 0.001 (bar 0.5)
+    B3 err_sum 1.7022e-19 (bar 1e-19)
+=== start distance x 1e3
+D 78.0: FAIL; fails G; target G FIRED
+    G start distance -1.860e-05 vs limit 2.169e-07 (10x the median of its nearest 4 D)
+D 92.0: FAIL; fails G; target G FIRED
+    G start distance -8.519e-07 vs limit 6.471e-09 (10x the median of its nearest 4 D)
+D 120.0: FAIL; fails G; target G FIRED
+    G start distance 5.191e-10 vs limit 2.579e-12 (10x the median of its nearest 4 D)
+=== jump iterations + 3
+D 78.0: FAIL; fails R2; target R2 FIRED
+    R2 6 jump iterations (limit 3)
+D 92.0: FAIL; fails R2; target R2 FIRED
+    R2 5 jump iterations (limit 3)
+D 120.0: FAIL; fails R2; target R2 FIRED
+    R2 6 jump iterations (limit 3)
+ALL CONTROLS FIRE
