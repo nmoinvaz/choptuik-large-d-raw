@@ -1,0 +1,32 @@
+D 3.06875 M 384: L 32257, steps 2404, start |F| 7.4e-07
+D 3.06875 M 384: Newton call 1 of at most 14
+  newton 0: |F| 7.41e-07 |dz| 2.95e-03 lam 1 dDelta -1.58e-13 Delta 2.610334178842248 piv 7.0e-05..1.2e+02  t 7018.5s
+D 3.06875 M 384: Newton call 2 of at most 14
+  newton 0: |F| 6.25e-13 |dz| 2.70e-10 lam 1 dDelta -1.12e-13 Delta 2.610334178842136 piv 7.0e-05..1.2e+02  t 7032.9s
+D 3.06875 M 384: Newton call 3 of at most 14
+  newton 0: |F| 8.09e-24 converged (last |dz| 1.1e-19) Delta 2.610334178842136; last step taken, |F| 1.69e-28
+D 3.06875 M 384: Delta 2.6103341788421357 (+1.30e-18) |F| 1.7e-28 its 3 21783s dDelta/dF max 5.9e-01 tails 1e-58 2e-97 dDelta_est -3.3e-31
+D 3.06875 M 384: L 32257, steps 896, start |F| 1.7e-28
+D 3.06875 M 384: Newton call 1 of at most 14
+  newton 0: |F| 1.69e-28 |dz| 1.04e-14 lam 0.00195 dDelta +4.21e-32 Delta 2.610334178842136 piv 8.0e-11..5.7e+01  t 3107.9s
+D 3.06875 M 384: Newton call 2 of at most 14
+  newton 0: |F| 1.91e-29 converged (last |dz| 3.7e-15) Delta 2.610334178842136
+D 3.06875 M 384: Delta 2.6103341788421357 (+1.30e-18) |F| 1.9e-29 its 2 6083s dDelta/dF max 3.0e+02 tails 6e-44 2e-97 dDelta_est +8.6e-30
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1169md/hp/highm_check.py", line 762, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/nathan/Source/choptuik-1169md/hp/highm_check.py", line 757, in main
+    return {"ref": ref, "jets": jets, "lu": lu, "block": block, "controls": controls, "converge": converge, "lift": lift, "profile": profile,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            "scaled": scaled}[cmd](opts)
+            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/nathan/Source/choptuik-1169md/hp/highm_check.py", line 635, in lift
+    zh, zl, mm = load(os.path.join(STATES, f"{tag}_D{D:.4f}_M{M}.npz"))
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/venv-1169/lib/python3.14/site-packages/hpkernel/driver.py", line 481, in load
+    d = np.load(path)
+  File "/home/nathan/Source/venv-1169/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/nathan/Source/choptuik-1169md/hp/data/lowD_states/lift1231_D3.0688_M384.npz'
