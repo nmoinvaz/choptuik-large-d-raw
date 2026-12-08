@@ -35,3 +35,18 @@ measured quantity is |dDelta| of the converged M 384 state (Delta of the last st
   D 3.031 unchecked, at D 3.024 and 3.022 (the model's sigma there is larger still, 2.37e-8 at 3.024).
 After call 2 the stated error of dDelta is the call-to-call change of Delta: |Delta(state 2) - Delta(state 1)|, an upper bound on what the next quadratic step moves it
 (dh610's M 320 solve: the Delta steps were 8.0e-6, 6.5e-9, 8.1e-11, the last of 5e-17).
+
+## Result (written 2026-12-08 22:04 UTC, numbers from rn/rn384_D3.0280_M384.jsonl and .json)
+
+Re-noded M 384 at D 3.028 converged in 2 Newton calls (reason tol, |F| 1.084e-15, 2142 tilted steps, margin 5.4814e-4, end rel 1.0e-16),
+Delta(M 384) = 2.2929411616664630018837 against dh610's Delta(M 320) = 2.2929411656406281688.
+- dDelta = Delta(M 384) - Delta(M 320) = -3.97416517e-9. Call 1 moved Delta by -8.197e-10 (|F| 1.25e-4 to 2.12e-8), call 2 by -3.154e-9 (to 1.08e-15).
+- Error of this dDelta from the Newton convergence, an extrapolation and not an enclosure: call 2 moved Delta by 0.149 per unit of its input |F|, so the
+  step from the final |F| 1.08e-15 is about 1.6e-16; with the largest Delta/|F| sensitivity seen in this family (36, the M 320 lift of #1231) it is at most 4e-14.
+  The call-to-call change (3.15e-9) is the step from an unconverged state and does not apply to the final one.
+- The measured quantity is the resolution change M 320 to M 384, not an error bar on Delta(M 384); the truncation error of the M 384 value needs a third resolution.
+- Bin (t5's list): 3.17e-9 < |dDelta| <= 9.52e-9. Inside the 3 sigma bar (|dDelta| / 9.52e-9 = 0.417; sigma overstates by 2.40), the model's 1 sigma 3.17e-9 is low by 1.254.
+- Predictions scored: start |F| 1.25e-4 against central 1.5e-3 (range 1e-4 to 3e-2, inside, at its low edge); dDelta -3.97e-9 against -(4 to 7)e-10: wrong, 7.2 times the
+  central value. The first step (-8.2e-10) matched only because state 1 was unconverged: the second step, with dz 2.8e-5, moved Delta by -3.15e-9 along the direction of
+  the smallest pivot (4.18e-5, unchanged in both calls). Time per call 3899 s and 4147 s wall (expected 86 to 99 min).
+- run_rn384.sh stopped after its call 3 by its own line-count check (a state that meets tol writes no jsonl line): rn384.exit says stop, the solve had converged.
