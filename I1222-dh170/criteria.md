@@ -589,3 +589,77 @@ their `trueres.jsonl`; each failing mutation (a changed rr, a flipped control, a
 by 5e-28 or 5e-27, a step at another state) must exit 1. It is committed before the first D 10000 product.
 
 Reports to t5: at the planted test, at each real run, and at the end.
+
+### Amendment 4a (22:36 UTC 8 Dec; before the planted test runs): a second planted part through `nk_solve`
+
+The planted test of Amendment 4 puts the product error in by hand (g(u)). A second part runs the checks through
+`nk_solve` and the real difference `Jvp` on the stub system of Amendment 3 (n 16, three weak values 1e-40 up, F(z0 + d) =
+F0 + J d + q d^2 + t d^3, F0 = -J s*, s* 5e-16, noise 2^-424 per entry, 160 digits), where the product error is the real
+one: the forward difference's truncation (h/2) q u'^2 and rounding 2^-424 a / h. The noise is a function of the argument
+(a hash of its parts), so two runs of one system are bit-comparable. The preconditioner is the QDLu of J + E, E as in the
+first part (rank-2 rows, drift 1e-8). Exact residual: |F0 + J d| / |F0| with the exact J. Target 1e-30, step tol 1e-12,
+max 25. Both parts run in one script (`form_s_nk_true_test.py`), and a mutation applies to both.
+
+| check | passes when |
+|---|---|
+| T6a premise: old stop, forward 2^-210 | converged, exact rho >= 1e-28 and >= 1e3 x its rr |
+| T6b new stop, the same | converged, exact rho <= 1e-30, judges >= 2, <= 25 products, first judged rho within 10% of T6a's exact rho |
+| T7 the solve's own operator central 2^-140 | the new stop returns the old stop's d bit for bit, the same products, 1 judge, exact rho <= 1e-30 |
+
+`skip`, `noproj` and `judgeG` must each exit 1 on the whole script (T2 and T6b fail). The premise rule of Amendment 4
+holds for T6a too: a failing premise stops the work and is reported before any real run.
+
+### Amendment 4b (22:43 UTC 8 Dec; before the planted test's second run): the planted system, after its first run
+
+The first run (planted_a4/first_run_none.log, code of 22:36 UTC) did not test the stop. The criteria T1-T7 are the
+registered ones and are unchanged; the systems that carry them changed, for these reasons found by tracing the runs.
+
+| first run | cause |
+|---|---|
+| part 1: T1 PASS (exact rho 1.2, rr 1.7e-32), T2 FAIL (rho 1.2 at every judge, 25 products) | the invented product error of Amendment 4, eps \|A u\| g(u), is relative to the product before orthogonalization. The recurrence divides it by the orthogonalized norm of the new product, so at the product that captures the weakest mode the error is 1e25 times eps: 1e-22 destroyed x (rho 1.2), 1e-30 left rho 2.7e-5. A finite difference's error is not of that form |
+| part 2: T6a FAIL (25 products, no stop, x to 1e255) | the stub's weakest values (1e-40) need the quad-double products to resolve 1e-60 of their norm: with the accurate central 2^-140 operator the recurred rr 1.7e-32 still sat above a true rho of 3.7e-6 (traced: the product error is 1e-72, the quad-double rounding of w is the cause), and the update test never held, so the old stop never stopped |
+
+Changes (the instruments only):
+1. The product error of part 1 is the forward difference's own truncation, a eps sigma_min q o u'^2 with u' = u/a, a a power of
+   two (the Jvp's scaling), eps relative to the weakest direction's product. Traced on the part 1 system at eps from 1e-34 to
+   1e-22, the true rho is 880 x eps and the recurred rr is 1e-32 at every eps, so the drift is the real kind, and eps
+   1e-24 gives rho 9e-22 (the D 10000 solve: 1.75e-22). Defaults: --eps_g 1e-24, --eps_j 1e-40.
+2. Part 2 uses the part 1 system family (n 40, cond 1e30, 4 weak values, seed 1222) with F0 = -J s*, the solve's forward
+   difference at 2^-180 (h / sigma_min = 6.5e-25) and the judge's central difference at 2^-110 (its truncation
+   (h^2/6) t / sigma_min = 1e-37, its noise 2^-424 / h relative to the weakest product 1e-65). The stub's weakest values
+   (1e-40) with 2^-210 and 2^-140 stay what Amendment 3's test measured; this one tests the stop on a system whose old
+   stop can stop. The real runs keep 2^-210 and 2^-140.
+
+Checks, thresholds and mutations are as registered (Amendments 4 and 4a). The premise rule holds as before: if T1 or T6a
+fails its premise now, the work stops and is reported. Everything that was run before this note is in the folder.
+
+### Amendment 4c (22:55 UTC 8 Dec; the planted test's final design, run 4)
+
+Amendment 4b's second run (planted_a4/run2_none_params180_110.log) had T4 FAIL and T6a, T6b FAIL, so the instruments
+changed again. The criteria and their thresholds are the registered ones; none is loosened.
+
+| run | result | cause | change |
+|---|---|---|---|
+| 2 (stub forward 2^-180, judge central 2^-110) | T6a FAIL: rr 8.2e-33, exact rho 8.2e-33 | the stub's truncation at 2^-180 is below its quad-double rounding: the recurrence does not drift, so the premise of the stop test is absent | scanned the forward step (planted_a4/scan_stub_hexp_*.log, planted_a4/scan_stub_hexp.py). Old stop's exact rho at forward 2^-90, -100, -110, -115, -120, -125: 5.1e-17, 6.5e-19, 2.5e-21, 9.2e-22, 2.0e-23, 6.3e-25. With judge 2^-70 or 2^-60 the new stop does not converge (the judge's own truncation, 2e-21 and up, is above the bar); with judge 2^-80 it reaches the 25-product cap at forward 2^-115 (exact 2.4e-23), converges at the cap's edge (25) at 2^-120 and in 23 at 2^-125. Chosen: solve 2^-125, judge 2^-80 |
+| 2 | T4 FAIL (2 judges, converged) | a coarse judge is still a consistent operator, so the GCR converges to the solution of the operator it is judged by: it does not stall | T4's judge has a floor: noise of norm 1e-26 \|b\|, a function of its argument |
+| 3 (the floor's noise hashed on float(x)) | T4 FAIL: the noise did not change with x | the correction changes x below double resolution, so the hash saw the same argument and the judge was an affine, solvable operator | hash on the argument to 60 digits |
+
+Amendment 4b's numbers for the stub (h / sigma_min = 6.5e-25 at 2^-180, judge truncation 1e-37) were computed by hand
+before any run and are wrong for the system as built: the scan above is the measurement that replaces them.
+
+Final run 4 (planted_a4/run4_none.log, exit 0): T1 PASS (17 products, rr 7.1e-33, exact rho 8.8e-22), T2 PASS (19
+products, judged 8.8e-22 then 5.5e-36, exact 5.5e-36), T3 PASS (bit for bit), T4 PASS (5 judges, true_stalled, judged rho
+1.4e-26 ... 9.4e-27), T5 PASS, T6a PASS (18 products, rr 4.4e-33, exact rho 6.3e-25), T6b PASS (23 products, judged 6.3e-25,
+1.7e-28, 4.5e-32, exact 4.5e-32), T7 PASS.
+
+Mutations, whole script (planted_a4/run4_mut_*.log), each exits 1:
+
+| --mutate | exit | checks that fire |
+|---|---|---|
+| skip (no judge; the old stop) | 1 | T2, T3, T4, T6b, T7 |
+| noproj (replace r, skip the projection on W) | 1 | T2 (25 products, exact rho 7.2e-22), T4, T6b (exact rho 1.7e-17) |
+| judgeG (judge by the solve's own operator) | 1 | T2 only (exact rho 9.6e-26 against judged 5.5e-36); T6b passes (exact 3.2e-31, 3x under the bar) because the stub's solve operator at 2^-125 is nearly as accurate as the judge: on the stub the mutation is weak, and part 1 carries it |
+
+The stub's weak values here are 1e-30 and up (the part 1 family), not the 1e-40 of Amendment 3's trueres test; the real
+runs' operator accuracy (2^-210, judge 2^-140) is not tested by this script, only by the D 300 smoke and the real
+product. This test shows the stop logic and its wiring, not the D 10000 operator.
