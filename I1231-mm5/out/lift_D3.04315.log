@@ -2,3 +2,6 @@ D 3.04315 M 512: L 45057, steps 18369, start |F| 1.8e-06
 D 3.04315 M 512: Newton call 1 of at most 14
   newton 0: |F| 1.78e-06 |dz| 6.01e-02 lam 0.0625 dDelta -1.14e-14 Delta 2.431590741783981 piv 1.0e-09..2.7e+01  t 49064.9s
 D 3.04315 M 512: Newton call 2 of at most 14
+  newton 0: |F| 1.67e-06 |dz| 1.18e+00 lam 0.00195 dDelta +9.41e-11 Delta 2.431590741878116 piv 1.1e-13..1.6e+02  t 50750.2s
+D 3.04315 M 512: Newton call 3 of at most 14
+/Users/nathan/Source/choptuik-large-d-raw/I1231-mm5/tools/lowd_lift.sh: line 40: 78674 Alarm clock: 14         perl -e 'alarm shift @ARGV; exec @ARGV' "$(cap "$M")" nice -n 10 "$PY" -u highm_check.py lift --M="$M" --start="$prev" --threads="$THREADS" --tag="$TAG" --out="$O/out/lift_D$D.jsonl" --no_dtau_timing
