@@ -1,0 +1,11 @@
+state march_N32_real_to5_D5_+0.npz: N 32  D 5.0  Delta np.float64(3.2217974990126788)  Delta_ref 3.2  max|Im z| 1.068e-11
+(a) nseg dss.py [15, 25, 30, 35, 35, 51, 50, 50]  frozen [15, 25, 30, 35, 35, 51, 50, 50]  dss_c [15, 25, 30, 35, 35, 51, 50, 50]  max|F_dss - F_frozen| = 0.000e+00
+    pass
+(b) |F|max = 9.992e-16  max|F_c - F_r| = 6.839e-16 (tol 1e-13)  max|Im F_c| = 2.523e-16
+    pass
+(c) max|J_c - J_r| / max|J_r| = 1.212e-08  bound 3 dF / h / max|J| = 5.142e-09  max|Im J_c| / max|J_r| = 3.165e-10
+    FAIL
+(d) same start, same J, one step: max|F_c - F_r| at the start 1.998e-15  |step Delta_c - step Delta_r| = 2.060e-14  max|step_c - step_r| = 7.765e-10  (tol 1e-12)
+    pass
+(e) control n + 1e-6: max|F_c - F_r| = 6.043e-07 (must exceed 1e-13);  n + 1e-3: J difference 9.188e-04 (must exceed 5.14e-09);  conj at real n: 6.839e-16 (must be below 1e-13)
+    controls fire
