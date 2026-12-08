@@ -17,6 +17,7 @@ The sections below are step 1's (which γ at D 3.044375 is right); they were wri
 | `ecker/` | my γ against Ecker et al.'s published γ where one exists (none at D 3.075 and 3.0625); the grid CSV's columns |
 | `desk_tilt/` | desk check of `mode_det` on the tilted re-noded states (D 3.030 to 3.033) |
 | `fits/` | step 4, fits of γ(ε), ε = D − 3: stopped at P1 (planted truths failed), no fit of the real γ; rules in `criteria_fits.md` and `criteria_fits_amendment1.md` |
+| `design/` | design study on planted data only (no solve, no fit of the real γ): which added γ points, D 3.04 to 3.02, make step 4's planted test pass. None does; rules in `design/criteria.md` and `design/criteria_amendment1.md` |
 
 ## Step 1 verdict
 
