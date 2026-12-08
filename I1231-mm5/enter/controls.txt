@@ -1,0 +1,34 @@
+# wip/i1231-lift-rows 53d2414b on origin/main b160eb04; raw inputs: raw 50b871ae2 (git archive of the folders RAW_TASKS, RAW_FILES, RELAYOUT_TASKS, RAW_TAU, RAW_TAU_DELTA, LIFT_TASKS)
+# 2026-12-08 20:47 UTC, from hp/
+$ python3 export_lowD.py --raw RAW 
+wrote hp/data/delta_dd_lowD.csv: 232 rows, 64 values of D from 3.04315 to 8.2, 64 resolved
+wrote hp/data/gamma_tau_lowD.csv: 3 rows at D 3.044375, M' 96 to 160, 1 resolved
+rc 0
+$ python3 export_lowD.py --raw RAW --verify_lifts
+verify: 54 of 54 clean lift rows are a converged pass 2 record
+rc 0
+$ python3 export_lowD.py --raw RAW --mutate=lift
+  D 3.08125, M 384: no converged pass 2 record of I1231-dh370/out/lift_D3.08125_points.jsonl has its Delta and |F|
+  D 3.0875, M 384: no converged pass 2 record of I1231-dh370/out/lift_D3.0875_points.jsonl has its Delta and |F|
+  D 3.1, M 512: no converged pass 2 record of I1231-dh370/out/lift_D3.1_points.jsonl has its Delta and |F|
+  D 3.125, M 384: no converged pass 2 record of I1231-dh170/out/lift_D3.125_points.jsonl has its Delta and |F|
+  D 3.35, M 192: no converged pass 2 record of I1231-dh170/out/lift_D3.35_points.jsonl has its Delta and |F|
+verify: 53 of 58 clean lift rows are a converged pass 2 record
+rc 1
+$ python3 export_lowD.py --raw RAW --verify_picks
+verify: 224 of 224 clean rows have both series tails at most 1e-12
+rc 0
+$ python3 export_lowD.py --raw RAW --mutate=pick
+  D 3.7, M 64: tails 5.0e-07, 3.9e-06 above 1e-12, source data/lowD_dd.jsonl
+verify: 223 of 224 clean rows have both series tails at most 1e-12
+rc 1
+$ python3 export_lowD.py --raw RAW --verify
+  tau-mapped gamma: 3 rows of gamma_tau_lowD.csv, 0 of 45 cells differ from their sources
+verify: 45 of 45 cells of gamma_tau_lowD.csv equal their sources
+rc 0
+$ python3 export_lowD.py --raw RAW --mutate=tau_gamma
+mutated: the gamma of the M' 160 row of gamma_tau_lowD.csv shifted by 1e-9
+DIFFERS: tau-mapped gamma at M' 160: gamma '0.1579347411232502' against its source's '0.1579347401232502'
+  tau-mapped gamma: 3 rows of gamma_tau_lowD.csv, 1 of 45 cells differ from their sources
+verify: 44 of 45 cells of gamma_tau_lowD.csv equal their sources
+rc 1
