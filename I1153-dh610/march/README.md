@@ -69,6 +69,61 @@ All three calls took lam 1. |F| fell 5.88e-2, 3.99e-4 (cut 147), 1.71e-5 (cut 23
 calls. The chart was not the stop: the margin stayed positive (5.61e-4 at the fail state). 3.022 and 3.024 cut by 1e4 or more at their
 third call. The state is `mq_D3.0200_M320_fail.npz`.
 
+## D 3.020: diagnosis at the fail state (no Newton call, no restart)
+
+`hp/i1153/jac_diag.py` (rev 370236d4; `jac_components.py --selftest` and its mutations `field`, `harmonic`, `parity` fire) on
+`mq_D3.0200_M320_fail.npz`, run by `run_jac_diag3020.sh fail` (units `i1153diag3020`, from 19:39 UTC 8 Dec, 10 threads, `--gmres 12`).
+Control: `run_jac_diag3020.sh control`, the converged 3.022 state `mq_D3.0220_M320.npz` with a planted perturbation of 1e-7 (unit
+`i1153diag3022c`, from 19:43; its sigma are those of the perturbed state and were not compared with the unperturbed one). The f64 step
+took 4092 s and 4110 s while the two ran together. Outputs in `diag/` (`.log`, `.json`, `_F.npz` the residual, `_V.npz` the eight
+weakest right singular vectors).
+
+Smallest singular values of the Jacobian (sigma; the weight of a unit vector is the square root of its share of the norm; k is the
+grid harmonic, the largest odd one being 319). Every vector has centre mass 1.0, Delta component below 1.1e-7 (3.020) and 1e-9 (control).
+
+| # | 3.020 fail: sigma | largest (block, k) | 3.022 control: sigma | largest (block, k) |
+|---|---|---|---|---|
+| 0 | 2.106e-07 | p1 309, 307, 311 (w 0.38) | 1.516e-07 | p1 313, 311, 315 (w 0.44) |
+| 1 | 2.131e-07 | p1 309, 307, 305 | 1.528e-07 | p1 313, 311, 315 |
+| 2 | 2.819e-07 | p1 315, 317, 313 | 2.121e-07 | p1 293, 295, 291 |
+| 3 | 2.862e-07 | p1 315, 317, 313 | 2.128e-07 | p1 293, 295, 291 |
+| 4 | 3.657e-07 | p1 293, 295, 291 | 2.898e-07 | p1 303, 305, 301 |
+| 5 | 3.673e-07 | p1 293, 295, 291 | 2.914e-07 | p1 303, 305, 301 |
+| 6 | 4.881e-07 | p1 287, 289, 285 | 3.180e-07 | p1 285, 297, 287 |
+| 7 | 4.887e-07 | p1 289, 287, 273 | 3.190e-07 | p1 285, 297, 283 |
+
+Both states have the same family: pairs of the centre unknown p1 at harmonics 285 to 317, next to the grid's top. The control's
+smallest sigma is the smaller. The 3.030 old-chart state had 1.4e-9 in the centre unknowns p1 and c0; nothing like that is here.
+
+Residual at the fail state (|F| 1.136e-5): block 0 (the centre) 1.136e-5, in field a at k 8 (the log's share at k <= 8 is 0.49; p and
+m 1.5e-7 at k 155 to 160; c 1.5e-10); every node block at or below 8.5e-9 (node 4 -> 5: p, k 160). The residual is one smooth
+low-harmonic field of the centre block.
+
+The f64 step dz of the first Jacobian (|dz| 4.509e-3, pivots 4.08e-05 to 3.77e+01) and its linear model, |F| 1.136e-5:
+
+| lam | \|F + lam J dz\| / \|F\| | \|F(z + lam dz)\| / \|F\| | control (|F| 6.58e-6, |dz| 3.15e-5): model, actual |
+|---|---|---|---|
+| 0.5 | 0.5000 | 0.5026 | 0.5000, 0.5000 |
+| 1.0 | 1.4e-11 | 0.0106 (1.203e-7) | 1.7e-12, 4.3e-5 (2.80e-10) |
+| 1.5 | 0.5000 | 0.4897 | 0.5000, 0.5000 |
+
+The control passes its bar (lam 1 below 1e-2) and the 1.5 step fails it, as it must. The GMRES exact step (3 products, converged)
+differs from the f64 step by 3.0e-12, its |F + J x| is 6.9e-21 and its |F(z + x)| is 1.203e-7, the f64 step's value.
+
+What this shows:
+
+- The f64 solve is exact (the model holds to 1.4e-11; GMRES agrees to 3e-12), so a lost digit in the solve is not the cause.
+- The weakest directions are the control's family at the same size, so a near-null direction is not the cause.
+- The fail state is not a floor. The step the next call would take cuts |F| by 94 (to 1.203e-7), which passes the 10 bar. The
+  remainder at lam 1, 1.2e-7, is the second-order term: the deviation from the linear model is 3.0e-8 at lam 0.5 and 1.2e-7 at lam 1.5,
+  both within lam^2 times 1.2e-7.
+- Call 3 stepped |dz| 0.0294, 6.5 times the step now. Scaling the remainder with |dz|^2 gives 5e-6 for it, against the 1.14e-5 it left.
+  Read: call 3 left the range where the linear model holds, and the cut rule fired on that call, not on a floor.
+
+What it does not show: the state before call 3 was not stored, so the step is not replayed, and the scaling uses one direction (the
+control's planted direction has a remainder per |dz|^2 that is 50 times larger, so the constant is not one number). No Newton call ran. A
+restart from `mq_D3.0200_M320_fail.npz` is t5's decision.
+
 ## Files
 
 - `mq_D<D>_M320.{log,jsonl,json,npz,_ckpt.npz}`: the solve of each D (tag `mq`; the 3.020 solve has no `.npz`); `mq_done_D<D>.txt`: its end record; `mqs_D<D>_M320.{log,json,npz}`: its build (start state).
@@ -77,6 +132,8 @@ third call. The state is `mq_D3.0200_M320_fail.npz`.
   `swap_mq.{sh,log}`, `march_stopped.txt`, `mq_predictions.csv`.
 - `mqr_D3.0240_M320.*`: the replan of the converged 3.024 state (kind `replan` in the CSV).
 - `mq_D3.0200_M320_fail.npz`: the 3.020 state at the floor_cut stop (the run's last state; not a result).
+- `run_jac_diag3020.sh`, `diag/`: the 3.020 diagnosis above (`diag3020_*` the fail state, `diag3022c_*` the control, `i1153diag*.{out,rc}`,
+  `start_fail.txt`, `start_control.txt`).
 - `delta_tilted.csv`: one row per solve, from `python3 i1153/delta_csv.py <this folder> series_march.csv delta_tilted.csv` (`hp/i1153`,
   rev aa8773b8; `--selftest` and its four mutations `probe`, `role`, `build`, `sigma` fire). Six rows: 3.028 and 3.026 (feeders, to
   1e-12), 3.024 (the solve and its replan, converged to the floor), 3.022 (feeder to 1e-12: `role` follows `--tol`, and its |F| is
