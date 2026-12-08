@@ -82,3 +82,16 @@ converge keep the lower lift as their top.
 - A control that fails stops everything and is reported.
 - Nothing here changes the table, the code repository, or another machine's folder. Output goes to
   `I1231-mm5/compare/` of the raw repository, committed from `~/Source/raw-i1177-pub`, never from the live clone.
+
+## Amendment 1 (before the grader was first run; nothing differenced yet)
+
+C3 as written (err x 100 changes the counts) cannot fire if every row is already OK. It is replaced by two controls
+that fire whatever the real counts are:
+
+| control | what it does | passes when |
+|---|---|---|
+| C3a err small | err_table x 1e-9 | every graded row is BAD |
+| C3b err large | err_table x 1e9 | every graded row is OK |
+
+C1, C2 and C4 stand. The runnable mutation for C3 is `--mutate=err1e9` (it grades with err x 1e9 and must therefore
+fail C3a). Rows whose lifted and table Delta are equal to 60 digits are named; they would be OK under C3a.
