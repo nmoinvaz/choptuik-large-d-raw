@@ -382,3 +382,46 @@ run whose predicted end is past 5 h (exit 6). Estimated total on the longest pat
 are, in order: `Acctl`, `AcSeq`. A run that would end past the cap is not started; the report says which.
 
 Reports to t5: at the gate (after step 3, with the verdict and the numbers) and at the end.
+
+### Amendment 3b (21:10 UTC 8 Dec, t5's go after the gate; before R-Ac)
+
+The first real gate (21:06:29 UTC) exited 11: C1 failed, C0, C2 and C3 passed. Raw `gate_1222c.md`, `gate.out`.
+
+- C1 as written in Amendment 3 centred the control on the decimal 1e-3 with a tolerance of 1.001 rho_A = 1.754e-22. The
+  control s_A x 1.001 read 0.0009999999999998899, 1.1015e-16 below 1e-3.
+- Cause: the factor 1.001 is the double 1.0009999999999998898658760, so F + f J s_A = (f - 1) F + f e has the reading
+  float(f) - 1 = 9.99999999999889866e-4 to f rho_A. The reading equals float(1.001) - 1 in the last bit (exact rational
+  difference 0.0; one ulp at 1e-3 is 2.17e-19). The check was wrong, not the data. The smoke control, the planted P3 and
+  the first selftest used tolerances of 1e-6 or more, or a planted reading of 1e-3, and could not see 1.1e-16.
+- Rule from here (3b): the control's centre is float(f) - 1 computed in exact rational arithmetic, the tolerance is
+  f rho + 1 ulp of the centre, and "at least 100 rho when rho <= 1e-5" stays. This applies to C1 and C7. Thresholds on
+  rho, the classes and the identities are unchanged. It is a correction of the expected value, not a loosened rule.
+- New mutations in `check_1222c.py --selftest` (each must exit 1): the control reading the decimal 1e-3 (`ctl1e3`), 3
+  ulps off the centre (`ctl3ulp`), the R-Ac control reading 1e-3 (`ctlAc1e3`); and a replay of the recorded gate numbers,
+  which must pass with 0.0009999999999998899 and fail with 1e-3. Selftest PASS, and on the real `R_A/` and `trueres.jsonl`
+  the checker now reads C0 to C3 PASS, verdict cause 1, `GATE 10`. The pre-3b checker is kept as the first gate's record
+  (its output is `gate.out`).
+
+The gate's reading stands as measured (cause 1 by the rule of Amendment 3): rr_A 2.8713633582754983e-32, rho_c140 1.752e-22,
+rho_f210 2.879e-22, rho_c130 1.7521033734470497e-22. The drift (rho_f210 / rr_A) is 1.0e10 and the operator factor
+(rho_c140 / rho_f210) 0.609. The lean written in Amendment 3 (operator error, rho_f210 within 10x of rr_A) was wrong.
+
+Order now (t5): R-Ac and its `trueres`, then stop. R-seq is not run. Segment 2: `seg2_1222c.sh` (R_Ac with A's pc d5b4b553,
+`--nk_central 1 --nk_step_tol -1 --nk_max 5 --nk_stall 15`, then `trueres` items `Ac` (`--also c210`) and `AAc` (A ~ Ac), then
+`Acctl`). Cap as in 3a (ends 01:18:21 UTC 9 Dec). `AcSeq` is dropped (no R_seq).
+
+Report on R-Ac (t5's request; the numbers come out of `check_1222c.py --raw` with `R_Ac/`):
+
+- rho_c140 of s_Ac next to its reported rr_Ac, and its rho_c210 (the solve's own operator, central 2^-210).
+- Drift of the solve = rho_c210(s_Ac) / rr_Ac, to be put beside A's 1.0e10 (rho_f210 / rr_A). Classes, fixed now: "as much
+  as A's" is at least A's / 100 (1e8); "far less" is at most A's / 1e4 (1e6); in between is reported as it is. As much: the
+  central jvp does not remove the drift, so the fix for a joint release is a true-residual recompute in the GCR. Far
+  less: the central jvp is the fix. In between: neither.
+- dDelta of R-Ac against A's -4.958699869359814e-27 and the sequential's -2.2358705327455252e-26, by the table of 3a. All
+  three steps are unconverged in the true residual unless rho says otherwise (A is at 1.75e-22), so a match of two
+  dDelta values says the two solves follow the same path, not that either is the converged value.
+
+Prediction (before R-Ac's data): as much drift 55%, far less 30%, in between 15%. Basis: the rounding of the product,
+2^-424 a / h of about 1e-25 |F|, is the same for the forward and the central difference at 2^-210, and the recurred residual
+cannot see it; the central difference removes only the forward truncation (h/2) a F''. The 3a prediction for the dDelta
+stands (near the sequential 35%, near A's 25%, a third value 40%).
