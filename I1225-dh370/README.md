@@ -2,9 +2,27 @@
 
 Machine: dh370 (Linux, float64 numpy, 2 threads, nice 10).
 Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1225
-Code: branch wip/i1225-complexd of nmoinvaz/choptuik-large-d, `solver/complexd/` (commit at the last post of the issue).
+Code: branch wip/i1225-complexd of nmoinvaz/choptuik-large-d, `solver/complexd/`; the files below were made by the
+commits up to 1eebc35f9. Outputs added later (the real-axis solves at Re D 5, the final table) are named in the issue's
+last post.
 
-- `states/`  converged real-axis states at D = 10 (`base_N<N>_D10.npz`: z, D, N, Delta) and the marched complex states
-  (`march_*_D<re>_<im>.npz`)
-- `logs/`    stdout of every run (step 2 `step2*`, step 3 `step3*`, baseline continuation, diagnostics `diag*`)
-- `march/`   the march's per-point records (`march_*.jsonl`) and logs
+- `states/`  converged real-axis states at D = 10 (`base_N<N>_D10.npz`: z, D, N, Delta; N = 24, 32, 48, and N 64, which
+  is the N 48 state re-solved at N 64, floor 2.2e-8) and `last_N48.npz`
+- `march/`   the march's per-point records and states
+  - `march_N48_plain.jsonl`, `march_N48_shifted.jsonl`: the issue's step rule (Newton from the last solution, halved
+    once): both fail at Im D 0.25 and 0.125
+  - `march_N<N>_plain_adaptive*.jsonl`: the sub-step march (tangent seed). `_adaptive.jsonl` is the Im march at Re D 10
+    (N 32 and N 48 reach 10+2i; N 64 fails at each of its five sub-steps, down to Im D 0.0078125), `_re20.jsonl` and
+    `_re5.jsonl` the Re legs at Im D 1. One line per solve: D, Delta, the formula's Delta_f (25 digits), the difference,
+    the Newton history, the status
+  - `march_N48_real_to13.53125.jsonl` and `march_N48_real_to13.53125_D13.5312_+0.npz`: the real-axis march to
+    Re D 13.53125 and the real-axis solve there (the offset of the N 48 complex point)
+  - `march_*_D<re>_<im>.npz`: the marched complex states (z, D_re, D_im, N, Delta_ref)
+  - `refine_c.jsonl`, `refine_c_N72_*.npz`: the N 48 to N 72 re-solves, none of which converged to the floor level of N 48:
+    10+1i ends at max|F| 6.1e-5; the real 10+0i ends at 2.9e-5 (cut 1e-9) and 9.5e-6 (cut 8e-13, the state saved).
+    The run at 10+2i was stopped after four iterations (log only, no record, no state)
+  - `march_N72_plain_adaptive.jsonl` is empty: that run was stopped before its first record
+- `logs/`    stdout of every run, including the failed ones (`*_failed.log`), the diagnostics (`diag*`) and the start and
+  end times of the queued chains (`chain*_start.txt`, `chain9_end.txt`)
+- `scripts/` the queue scripts (`chain*.sh`) that ran the jobs one at a time; all but `chain9.sh` were stopped and
+  replaced while running, as the logs show
