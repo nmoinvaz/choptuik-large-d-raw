@@ -1,0 +1,5 @@
+# I1177-win2/below216_records/D77.0/record: the ladder record of the full solve at D 77.0 below D 216, for the Delta tables
+
+`direct_s.jsonl` is `record.jsonl` of `I1220-win2/D77.0_chain` (git blob `2bc18121663175f7249a20f51d3aa23bbb2a9f48`), made by hp/ladder_record.py of d40a9c62 through make_records_win2.sh; `release_ls_h25_D77.0000.npz` is its `tail/` state (git blob `23fbd3e0e8aac2f519e17b3e3fb2b935587af3e3`, the record's `state_blob`).
+Method: the jump started from the stored chain state at this D (T138-win2/chain), the h5 to h13 release and the tail from it (#1220). Delta 1.774317487531793319576997527883146441770, err_sum 1.0367004237430467e-23.
+Graded as the walk grades its points (B1 to B3, G; grade.txt in the run folder, criteria in I1177-win2/step3/plan_below216.md and I1220-win2/criteria.md sections 25 and 26, grades in I1220-win2/loop/grade). They are copied here so that the loader (hp/export_delta_all.py, DIRECT_DIRS, pattern `I1177-*/*/D*/record`) reads them from this folder.
