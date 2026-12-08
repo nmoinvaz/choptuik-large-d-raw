@@ -124,6 +124,28 @@ What it does not show: the state before call 3 was not stored, so the step is no
 control's planted direction has a remainder per |dz|^2 that is 50 times larger, so the constant is not one number). No Newton call ran. A
 restart from `mq_D3.0200_M320_fail.npz` is t5's decision.
 
+## D 3.020: restart from the fail state (t5, 8 Dec 2026)
+
+t5 chose the restart (a): `run_mqf.sh`, unit `i1153mqf-m320`. pilot.py on `mq_D3.0200_M320_fail.npz` as a fresh solve (tag `mqf`; plan, chart and A
+1.45e-3 from the state, 10 threads), with the march's rules for a last D: `--tol` 1e-28, `--min_cut 2`, `--gate_calls 3`, `--gate_F 1e-3`,
+`--it_max 12`, and the floor_cut rule at its default 10 (not changed: a later call that cuts |F| by less than 10 stops the run, and that
+is a floor), then one replan (tag `mqfr`). The state each call starts from is kept as `mqf_D3.0200_M320_pre<k>.npz` (`pre1` is the
+fail state; `save_pre.py`, rev b9810d80, `--selftest` and its two mutations `off1`, `nocopy` fire; log `mqf_save_pre.log`).
+
+Prediction for call 1, written before the run, from the f64 step at the fail state (`diag/diag3020_D3.0200_M320.json`):
+
+| quantity | predicted | basis |
+|---|---|---|
+| max \|F\| after the call | 1.2e-7 (wrong if outside 0.96e-7 to 1.44e-7) | the f64 step and the GMRES exact step give 1.203e-7 at lam 1 |
+| cut, line search | 94, lam 1 | the linear model holds at lam 1 |
+| \|dz\| | 4.51e-3 | the same step |
+| Delta change | \|dDelta\| 3e-9 to 1.4e-7, about 3e-8; sign not predicted | dDelta / \|dz\| of earlier calls, 6e-7 (3.022 call 3) to 3e-5 (3.020 call 1); jac_diag did not save the step vector |
+| margin | 5.6095e-4 to 4 digits | 3.020's call 3 moved it by 3.5e-9 |
+| call time | 2700 to 3100 s | 3.020's three calls took 2714, 2716, 3039 s at 10 threads; the machine is idle |
+
+Later calls are not predicted. The run is not expected to finish by 00:00 UTC 9 Dec: three calls fit in the 3 h left, and 3.022 and 3.024 took 4 and
+6 calls to converge, then one replan call.
+
 ## Files
 
 - `mq_D<D>_M320.{log,jsonl,json,npz,_ckpt.npz}`: the solve of each D (tag `mq`; the 3.020 solve has no `.npz`); `mq_done_D<D>.txt`: its end record; `mqs_D<D>_M320.{log,json,npz}`: its build (start state).
