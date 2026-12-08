@@ -31,3 +31,4 @@ hpkernel.__file__ = ~/Source/venv-macm3-i1153/lib/python3.14/site-packages/hpker
 - 2026-12-08 20:54 UTC: re-noded M 384 solve at D 3.028 (tag rn384, run_rn384.sh): call 1 done, |F| 1.25e-4 to 2.12e-8, Delta - Delta(M 320) = -8.197e-10, 63 min. Call 2 running.
 - 2026-12-08 22:04 UTC: re-noded M 384 at D 3.028 converged (rn/rn384_D3.0280_M384.npz, tol, |F| 1.08e-15): Delta - Delta(M 320) = -3.97416517e-9, 2 calls (3899 s, 4147 s). rn384.exit says stop only because run_rn384.sh expected a jsonl line from the final no-Newton call; see desk/resample_rn3028.md.
 - 2026-12-08 22:09 UTC: re-noded M 384 at D 3.024 started (seed from dh610's mq_D3.0240_M320.npz, probe |F| 2.49e-4, tag rn384, run_rn384_3024.sh); premises and predictions in desk/resample_rn3024.md, written before the probe and call 1.
+- 2026-12-08 23:17 UTC: re-noded M 384 at D 3.024, call 1 done: |F| 2.49e-4 to 9.00e-8, Delta - Delta(M 320) = -1.4986e-9, 4038 s wall. Call 2 running.
