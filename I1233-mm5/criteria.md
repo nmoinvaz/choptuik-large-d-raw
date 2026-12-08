@@ -1,0 +1,161 @@
+# I1233-mm5 criteria
+
+Written 2026-12-08 23:49 UTC, before any fit. Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1233.
+Nothing here is a result. Status words are those of AGENTS.md. Code: `wip/i1233` of the main repository (`hp/taylor_discs.py`).
+
+## 0. Fixed settings
+
+- Machine mm5, one process at nice 19. Interpreter `~/venv-md680/bin/python -B -I` (multidouble 6.8.0, python-flint, numpy). The
+  multidouble Python package that `solver/proof/la.py` needs (`MD_VERSION` 6.7 or later) is the one in this venv.
+- Every least-squares fit goes through `la.lstsq` (double-double Householder QR, quad-double refinement, refuses
+  cond * 2^-106 > 1e-8). No `np.linalg.lstsq` or `np.polyfit` anywhere in the fit path.
+- Stored Delta parts are read with `hp/dd_parts.py` (`total(row)`), never by `mp.mpf` of the decimal. `python3 hp/dd_parts.py check`
+  is run first.
+- Seeds 11, 12, 13. A plant's noise stream is `numpy.random.default_rng([seed, plant_id, center_index])`.
+- Cap 8 h from 23:34 UTC 2026-12-08.
+
+## 1. Data
+
+Real rows, from `hp/data/delta_all.csv` at main ba27c49e:
+
+- kind `dd`, err_kind in {`check`, `dM`, `check envelope`}, 3.04315 <= D <= 67.767. Excluded: `unconverged`, `check envelope extrapolated`,
+  everything past D = 67.767 (pinned, qd, direct, fits).
+- sigma_i = max(err_i, floor). The err column is the row's sigma (the order). Where it is a difference between two M (`dM`)
+  it is an estimator, not a Gaussian sigma, and the weights treat it as one.
+- Floor: 1e-16 (default) or 1e-15 (variant). Reason: `la.lstsq` takes float64 matrices and returns float64 solutions, so no fit
+  through it can resolve a row below about 1e-16 of a coefficient; a smaller sigma would only weight the rounding of the design.
+
+Rows below D 3.031 (dip only, section 8), from the raw repository:
+
+- D 3.020, 3.022, 3.024, 3.026: `I1153-dh610/march/delta_tilted.csv`, M 320, the converged `solve`/`replan` row (the `mqf`
+  row at 3.020), Delta from the string column. D 3.028: `I1153-macm3/rn/rn384_D3.0280_M384.json` (M 384, `Delta_str`).
+- Deviation from the order, reported: the err of these files is the Newton error (1e-28 to 1e-16), not the M truncation, which is
+  about 1e-9 to 6e-8. So sigma is the file's `sigma` column (`model3x`, a model, not a measurement) for the M 320 rows. For D 3.028 at
+  M 384 it is |Delta(M 384) - Delta(M 320)| = 3.974e-9, the change on going to the higher M, an upper estimate.
+
+Abscissa: a `dd` row's D is the double of the 6-decimal value, taken as exact. D_i - D_j and sqrt(D_i - 3) are formed in mp
+and rounded once to float64.
+
+Float64 limit of `la.lstsq`: its b is float64, and half an ulp of Delta (1.1e-16 to 2.2e-16 near 2) is the size of sigma. By
+linearity each fit is two calls with the same matrix: b_hi = float(y - ref) and b_lo = float((y - ref) - b_hi), with ref a float
+near the window's median. The coefficients are added in mp (c_0 gets ref back), the residuals add. Without it the plants
+would carry a quantization noise of about 1.3e-16 that the real rows do not have.
+
+## 2. The local polynomial
+
+- Window: rows with |D_i - D_j| <= h, symmetric, all rows of kind above. u = (D - D_j)/h in [-1, 1] (method A); u = (s - s_j)/h,
+  s = sqrt(D - 3) (method B). Design by `np.vander` (products), columns weighted by 1/sigma_i. Taylor coefficients in u:
+  c_k, k = 0..n; the Taylor coefficient in D is c_k/h^k.
+- Order n: n from 3 to n_max = min(N - 4, 26) (stop where `la` refuses). LOO_rms(n) = rms over i of
+  e_i / (sigma_i (1 - H_ii)), H_ii = a_i^T cov a_i from the weighted fit (e from the hi/lo residual sum). Chosen n = the smallest n
+  with LOO_rms(n+1) > 0.8 LOO_rms(n) (leave-one-out stops falling), or n_max. A choice with n < 8 is dropped.
+- Spread over fit choices (a spread, not an error bar). Method A: window half-width h = f (D_j - 3), f in {0.30, 0.45, 0.60};
+  floor in {1e-16, 1e-15}; ratio range (k0, K) in {4, 6} x {n-1, n-3}. 24 choices. Method B: h = f s_j, f in {0.10, 0.20, 0.30}; floor
+  as A; Prony range as A. 24 choices. A center is undetermined if fewer than 12 choices survive (window with too few rows,
+  n < 8, `la` refusal, a non-positive a_0).
+- Centers: 4, 6, 8, 10, 14, 20, 28, 40. The order requires 4, 6, 10, 20, 40; 8, 14 and 28 are added ("more if the plants
+  allow") and kept only where P1 passes. A window must lie inside D <= 67.767 (D_j = 40: f 0.60 reaches 62).
+
+## 3. Method A, radius and exponent in D (the order's method)
+
+For f ~ (1 - z/R)^alpha the ratio r_k = c_k/c_{k-1} = (1/rho)(1 - (1 + alpha)/k + O(k^-2)), rho = R/h (Domb and Sykes). Fit
+r_k = a_0 + a_1/k + a_2/k^2 over k0..K by `la.lstsq`, weights 1/sigma(r_k) with sigma(r_k) from the diagonal of the coefficient
+covariance (correlations between coefficients ignored). R = h/a_0, alpha = -a_1/a_0 - 1.
+
+- Verdict at one center: *consistent with D_j - 3* if the median R/(D_j - 3) over surviving choices is within 5% of 1, every
+  choice is within 10%, and the median alpha is within 0.15 of 1/2. *Smaller circle* if the median R/(D_j - 3) < 0.95 and at
+  least 2/3 of the choices are below 0.95. Otherwise *undetermined*.
+- Circles: for centers with a smaller circle (at least 3), R_j^2 - D_j^2 = -2 x0 D_j + (x0^2 + y0^2), solved by `la.lstsq`;
+  the pair is x0 +- i y0 (y0^2 > 0 required). A circle is not an intersection claim until section 6's rule is met.
+
+Prediction written before any plant, to be tested by it: A cannot see a pair of scale 1e-10 behind a sqrt at D = 3. At D_j = 6 and 40
+that branch is 3 and 37 away, and the pair outweighs it in c_k only for k of about 78, past the noise (sigma 1e-16 limits k to about
+20). So A will report D_j - 3 at every center of P2.
+
+## 4. Method B, singularities in s = sqrt(D - 3) (added)
+
+The substitution removes the D = 3 branch: Delta is analytic in s at 0, the branch at D = -16 becomes the pair s = +-i sqrt(19), a pair
+at D_0 becomes s_0 = sqrt(D_0 - 3) and its conjugate. At center s_j the nearest singularity is then not the one at 3.
+
+- Taylor coefficients c_k in u as in section 2. e_k = k^g c_k, g in {0, 0.5, 1, 1.5, 2, 2.5} (g = 1 + alpha). The recurrence
+  e_{k+1} = p e_k - q e_{k-1} (exact for c_k ~ k^-g Re(C lambda^k)) is fitted over k0..K by `la.lstsq`: unweighted first pass, then
+  weights 1/sigma from the propagated coefficient variances with that p, q (one pass). g is the one with the smallest weighted
+  residual rms. The roots of x^2 - p x + q are lambda; the dominant root (largest modulus) gives u_0 = 1/lambda,
+  s_0 = s_j + h u_0, and the located singularity D_0 = 3 + s_0^2 (real if lambda is real or s_0 is imaginary). alpha = g - 1.
+- The method is the recurrence least squares written out here (Prony's idea applied to c_k). Hunter and Baker, and Mercer and
+  Roberts, give ratio methods for complex singularities; their forms were not read (section 9), so this is not claimed to be theirs.
+- B claims a singularity at D_0 only if: at least 3 centers' D_0 (median over choices) agree within 10% of their median, the
+  median is farther than 3.8 (20% of 19) from -16, and the same rule on the scale-0 control (section 5) claims nothing at that
+  place for all three seeds.
+
+## 5. Plants, run first, through the same code (A and B), at the real rows' D and sigma (floored), noise N(0, sigma_i)
+
+x = D - 3 and s = sqrt(x).
+
+- P1(D) = 1.6 + 0.12 s + 0.12 (sqrt(D + 16) - sqrt(19)). Branch points (sqrt) at D = 3 and D = -16 only.
+- g(D) = e (sqrt(D - D_0) + sqrt(D - conj(D_0))), principal root (a cut that stays off the real axis), with e set so that |g(10)| = 1e-10.
+  P2a: D_0 = 5 + 2i. P2b: D_0 = 20 + 8i. P2 = P1 + g. Control P2-0: the same with e = 0. Sensitivity scan: |g(10)| in {1e-4, 1e-6, 1e-8, 1e-12}
+  for both D_0, seed 11 only, to give the smallest scale located. This scan is a measurement, not a pass.
+- Truth values are held in mp (50 digits) and rounded to hi + lo. The plant is evaluated at the double D_i.
+
+Pass rules (each must be seen able to fail, section 7):
+
+1. P1, A: at every kept center and every seed the verdict is *consistent with D_j - 3*, median alpha within 0.15 of 1/2. A center
+   that fails on any seed is reported as undetermined and dropped from the real fit, a required center too. Fewer than 5 centers left: stop and report; no real fit.
+2. P1, B: the medians over the centers, per seed, locate D_0 within 10% of -16 (|D_0 + 16| <= 1.6), alpha within 0.2 of 1/2, and B claims
+   nothing.
+3. P2a and P2b at 1e-10, 3 seeds: the pair located within 10% of |D_0| from the intersection (A) or from the centers' D_0 (B). The 
+   plants are scored per method; the order's rule is on A. Predicted: A fails (section 3), B is open.
+4. P2-0: neither A nor B finds a pair, on all seeds.
+
+What the real fit may do:
+
+- It starts only if rule 1 holds (P1 under A at 5 or more centers) and rule 4 holds.
+- If rule 3 fails for a method at 1e-10, that method's real result is stated with the smallest scale the scan located, and
+  no pair is excluded below it. This is the order's pass rule applied: no singularity is claimed unless its circles (or points) meet
+  within the accuracy the plants showed, and absence is claimed only down to the scale the plants resolved.
+- Any amendment to this file is a new commit whose message says why, made before the first real fit. After the first real fit, none.
+
+## 6. Real data: what is reported
+
+For each center, A: median R, the min and max over the fit choices (a spread), median alpha, n, the verdict; B: D_0, alpha, g.
+Where circles are smaller: the intersection by section 3, accepted as a claim only if its location error on the plant P2a or P2b at
+the same centers and the same scale was within 10% (section 5, rule 3) and the scale-0 control does not produce it.
+
+## 7. Controls that must fail (kept runnable: `--mutate=...`, `taylor_discs.py --selftest`)
+
+- `noweights`: sigma_i = 1 in every fit. Must break P1 under A at one or more centers.
+- `scramble`: the coefficients c_k permuted (fixed permutation) before the ratio or recurrence fit. Must break P1 at every center.
+- `noloo`: the order fixed at n_max. Reported (it shows what the order rule buys), not a pass condition.
+- `nohilo`: b rounded to float64. Reported, same.
+- Control planted for the circle solver: radii from a known pair, solved, must return it; with one radius moved by 20% it must not.
+- Control for the LOO rule: on a plant with the exact degree 9 polynomial (noise sigma) it must choose n within 1 of 9.
+
+## 8. The dip: Delta as a series in s
+
+- Rows: D in [3.020, 4.5]: the five rows of section 1 (below 3.031) and the `dd` rows of the CSV from 3.04315 to 4.5.
+  Delta = sum_{m=0}^{n} c_m s^m, s = sqrt(D - 3), weights 1/sigma, floor 1e-16, hi/lo, order by the rule of section 2 (n_max 20).
+- Spread over choices: n-1, n, n+1; floor 1e-16 or 1e-15; D 3.028 at M 320 or M 384; with and without the six M 384 rows of D 3.04315 to 3.045
+  (sigma 1e-10; three of them, 3.04355, 3.04375 and 3.044375, are being lifted to M 512, #1231).
+- Plant (P1-type): F(D) = P1(D) + 0.673 x exp(-x/0.3), analytic in s, at the real rows' D and sigma, 3 seeds. Its truth: F(3) = 1.6, and the peak
+  (x = D - 3) from F'(x) = 0 in mp. Pass: for each seed, the truth for the value at D = 3, the peak D and the peak value lies inside the
+  spread of the choices, and the LOO rms is at most 2 in sigma units. Controls: `noweights` and `scramble` must fail the same rule.
+- Reported on the real rows: LOO accuracy (rms and max of the LOO residuals, absolute and in sigma units), the value at D = 3 (c_0), the
+  peak D and value, each with its spread over the choices, and the same quantities from `hp/lowD_formula.py`'s degree-8 polynomial in
+  sqrt(D - 3) (Ecker's table to D = 4, `git clone --depth 1 https://github.com/EckerChristian/CriticalSpacetimeCrystal ecc`, read as data).
+
+## 9. References (checked 2026-12-08 by search; none read in full)
+
+- C. Domb and M. F. Sykes, Proc. R. Soc. Lond. A 240, 214-228 (1957), doi:10.1098/rspa.1957.0078: the record is verified (Scilit); the
+  ratio method for the radius and exponent.
+- D. L. Hunter and G. A. Baker Jr, Phys. Rev. B 19, 3808 (1979), doi:10.1103/PhysRevB.19.3808, "Methods of series analysis. III.
+  Integral approximant methods": the record is verified; it is about integral approximants. Parts I (Hunter and Baker, PRB 7, 3346, 1973)
+  and II (Baker and Hunter, PRB 7, 3377, 1973): Part II verified by a listing, Part I *(unverified)*. Whether any of them gives a ratio method
+  for complex singularities: *(unverified)*.
+- G. N. Mercer and A. J. Roberts, SIAM J. Appl. Math. 50, 1547-1565 (1990), doi:10.1137/0150091, "A centre manifold description of
+  contaminant dispersion in channels with varying flow properties": the record is verified. Whether it holds a ratio method for complex
+  singularities: *(unverified)*.
+- D. M. Allen, Technometrics 16, 125-127 (1974): the record is verified; that it defines the leave-one-out residual e_i/(1 - H_ii) (PRESS): *(unverified)*.
+- G. A. Baker Jr and P. Graves-Morris, Pade Approximants, 2nd ed., CUP (1996): cited in the repository, not used here.
+- R. de Prony (1795), the recurrence for sums of exponentials: *(unverified)*.
+- Bibliographic notes go to `notes/LIT_REVIEW.md` and `notes/REF_CHECK.md` with the results, not before.
