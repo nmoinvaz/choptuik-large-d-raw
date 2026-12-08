@@ -663,3 +663,57 @@ Mutations, whole script (planted_a4/run4_mut_*.log), each exits 1:
 The stub's weak values here are 1e-30 and up (the part 1 family), not the 1e-40 of Amendment 3's trueres test; the real
 runs' operator accuracy (2^-210, judge 2^-140) is not tested by this script, only by the D 300 smoke and the real
 product. This test shows the stop logic and its wiring, not the D 10000 operator.
+
+### Amendment 4d (22:57 UTC 8 Dec, t5's go after the planted test; before the D 300 smoke): S6, the replaced path on the real system
+
+At D 300 the old stop's true residual is 2.0e-33 (Amendment 3's smoke, rr 8.8e-33), far under S2's tol 1e-26, so S2 can
+only take its first branch (the first judge passes). S6 adds the second: the same release with `--nk_true_tol 1e-34`,
+below the old stop's rr, so the recurrence runs on, the judge may fail, and the replaced path and the stall rule run through
+the real operator and the real `Jvp`. Nothing in S0 to S4 changes. Criteria, written now:
+
+| check | passes when |
+|---|---|
+| S6a | the solve ends converged (last judged rho <= 1e-34) or `true_stalled`, with no exception, <= 25 products |
+| S6b | for every judge record k, `trueres` on `step_j<k>.npz` gives rho_c140 equal to the record's rho to 1e-6 relative (the judged iterate, same operator: a mismatch is a wiring fault); the control s x 1.001 reads 1e-3 within 1.01 rho + 1e-9 |
+| S6c | when a judge failed and the solve went on, the next record's rr_after is the projected residual: reported with the numbers (rho before, rr_after, the next judged rho), not judged |
+
+The judge's step files are numbered from 0 (`step_j0.npz`). Both branches are reported with the numbers. A failing S6a or S6b
+stops the work before D 10000. Mutations of the check, each must exit 1: `smoke_1222d_check.py --mutate rho` (every judged rho read from the
+records times 1.001) and `--mutate step` (S0's step changed by one ulp in one part). Scripts: `smoke_1222d.sh`,
+`smoke_1222d_check.py`; the runs go to `smoke_d300_a4/`.
+Prediction (written before the run): S6 converges at the first or second judge 55%, `true_stalled` 30%, other 15%.
+
+### Amendment 4e (23:10 UTC 8 Dec, after the D 300 smoke's first run; before its S7)
+
+The first run (`smoke_d300_a4/check_run1.out`, code 63076f18) passed S1 (the step equals Amendment 3's, 2 products), S0
+(2 products, rr 8.764e-33), S2 (the first judge passes, rho 2.004e-33, the step equals S0's, 1 judge), S3 (trueres rho
+2.004113e-33 equals the judged one, control 1.000e-3) and S4 (skip: the step equals S0's, 0 judges). It failed S6a and S6b.
+S6's target 1e-34 is below the recurrence's floor, rr 8.764e-33 from product 2 on, so the stop test never passed and no
+judge ran: 25 products, 0 judges, the Krylov space exhausted and the update 1e308 then NaN from product 12 (the old stop
+does the same at an unreachable tol). That is the instrument's fault, not the judge's: S6 as designed could not reach
+the replaced path. The recurrence's floor is about 1e-32 (a double-double sum), so the target 1e-30 of the D 10000 runs is
+two orders above it.
+
+S7 replaces S6, the thresholds unchanged. It sets `--nk_true_tol 1e-32`, above the floor, so the stop test passes at product
+2, and `--nk_judge_hexp 70`, so that the judge's central 2^-70 truncation (about h^2, rho 3.835e-25 on S0's step;
+2^-60 gives 4.0e-19, 2^-80 3.7e-31, 2^-100 2.0e-33 at the same step, `smoke_d300_a4/s7scan/`) fails the first judge and
+the replacement and the re-projection run through the real operator, the real `Jvp` and the real wiring. Checks as
+S6a to S6c with tol 1e-32 for 1e-34 and `S7` for `S6`, plus S7d: at least one judge record has a replacement
+(`rr_after`), so that the test cannot pass without the replaced path. S6's failure stands in the record. S7's judge is a
+different operator from the solve's (2^-70 against forward 2^-210): the contraction of the defect correction, not the judged
+rho, is what S7c shows. Prediction (before the run): converged at the second judge 60%, at the third 20%, `true_stalled`
+10%, other 10%. Scripts: `smoke_1222d_s7.sh` (`--mutate rho|step`, each must exit 1), `smoke_1222d_check.py` (run 1's
+copy is `smoke_1222d_check_run1.py`).
+
+### Amendment 4f (23:12 UTC 8 Dec, after S7's first check; before its rerun)
+
+S7's solve passed S7a (2 judges, 3 products, converged; judged rho 3.835e-25 then 5.589e-38) and S7d (judge 0 replaced the
+residual; rr_after 3.835e-25, update 1.264e-32), and S1 to S4 passed again. S7b failed: `trueres` read the judged steps at
+2^-140 (2.004e-33 and 3.835e-25) and the records hold the judge's 2^-70 readings (3.835e-25 and 5.589e-38). The fault is
+the check's: S7b is the wiring test "the judged iterate, the same operator" (4d), and S7's judge is not the 2^-140 operator
+that `trueres` was set to. The rerun reads the S7 steps at the judge's h (`--hexp 70`), S2's and S3's at 2^-140 as before,
+the 1e-6 threshold unchanged. No solve is rerun; the first checks' records are `check_s7.out` and
+`trueres_s7_first.jsonl`. What the first reading shows, reported not judged: the second judged iterate has rho 5.6e-38 at
+the judge's operator and 3.835e-25 at 2^-140, which equals the first iterate's reading at 2^-70: the replacement solved the
+judge's operator, so a judge coarser than the target is a different operator. It is not the D 10000 case (judge 2^-140,
+floor 1.5e-46 against the target 1e-30).
