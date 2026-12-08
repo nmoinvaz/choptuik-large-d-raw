@@ -1,0 +1,17 @@
+  states: 1 form A, 0 form S (D )
+guess at D 101.0 from 1 states, D 101.0000 .. 101.0000, degree 0 in 1/n; degree -1 differs by 0.00e+00 (unknowns), 0.00e+00 (Delta)
+  34 Taylor steps; the guess's max |F| per block 9.7e-17 9.5e-17 9.6e-17 1.1e-16 1.0e-16 2.1e-14 5.5e-17
+  p1's harmonics 5-13 at the guess's values (kfreeze 3 with the held offset)
+  ladder stage 0: dd residual, at most 12 steps
+  start: max |F| 2.065e-14, Delta 1.744048896477394361426149771432392299175
+  it 0 starts 03:18:19 UTC
+  it 0: |F| 2.065e-14 -> 4.110e-17, |dz| 4.68e-10, dDelta +1.395e-10, lam 1, Delta's gain 5.29e+08, gain |F| 2.18e-08, 0.6 s (J and solves 1 s), Delta 1.744048896616938258367784980185146584797
+  it 1 starts 03:18:19 UTC, predicted end 03:18 UTC (1 s)
+  it 1: |F| 4.110e-17 -> 3.075e-23, |dz| 4.90e-11, dDelta -4.902e-11, lam 1, Delta's gain 5.29e+08, gain |F| 1.63e-14, 0.6 s (J and solves 1 s), Delta 1.744048896567915192020469732150166191528
+  it 2 starts 03:18:20 UTC, predicted end 03:18 UTC (1 s)
+  it 2: |F| 3.075e-23 -> 9.934e-30, |dz| 4.46e-20, dDelta -8.173e-21, lam 1, Delta's gain 5.29e+08, gain |F| 5.26e-21, 0.6 s (J and solves 1 s), Delta 1.744048896567915192012296856873181771801
+  end state: qd max |F| 7.219e-30; Delta's first-order bound gain |F| 3.82e-21 (gain 5.29e+08, the last step's Jacobian)
+  the full system (kfreeze 13) at the held solution: max |F| 2.163e-19, first-order dDelta +8.174e-07 (Delta's gain sum |dDelta/dF| 9.44e+13)
+  discretization (bars 1e-25): top harmonic 2.7e-15 relative (n1p); kc+20: |dF| 7.4e-68, gain |dF| 3.9e-59; ks+200: |dF| 5.1e-18, gain |dF| 2.7e-09; steps halved: |dF| 4.4e-59, gain |dF| 2.3e-50: over the 1e-25 bar: theta (M 32): top harmonic 2.7e-15, ks+200: 5.1e-18
+  Hamiltonian code check (form A's residual in double-double, a slaved): segment blocks' max |F| 1: a 2.3e-19, p/m/c 9.1e-18; 2: a 2.5e-19, p/m/c 1.0e-17; 3: a 1.8e-19, p/m/c 7.3e-18; 4: a 9.5e-20, p/m/c 3.8e-18
+  converged; Delta 1.744048896567915192012296856873181771801; saved C:/Users/nathan/Source/raw-i1177-win2/I1220-win2/X_D101.0/jump\jump_s_D101.0000.npz
