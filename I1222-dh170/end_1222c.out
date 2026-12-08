@@ -1,0 +1,11 @@
+  C0 PASS: R_A equals A bit for bit: dDelta -4.958699869359814e-27, res 2.8713633582754983e-32, change 7.419686202181725e-15
+  C1 PASS: control s_A x 1.001: rho 0.0009999999999998899 against float(1.001) - 1 = 0.0009999999999998899 +- 2.17e-19 (1 ulp 2.17e-19), and 5.71e+18 x rho
+  C2 PASS: rho at 2^-130 1.7521033734470497e-22 against 2^-140 1.752e-22
+  C3 PASS: 5 records, 1 state(s), 1 max|F|
+  A: rho 1.752e-22, rr 2.871e-32, far above; rho_f210 2.879e-22 (drift x1e+10 of rr; operator x0.609 of rho_f210)
+  Ac: rho 6.907e-23, rr 1.553e-32, far above; rho_c210 4.612e-23 (drift x2.97e+09 of rr; operator x1.5 of rho_c210)
+  C5 PASS: |J (s_A - s_Ac)|/|F| 2.0490e-22 within [1.0614e-22, 2.4428e-22]
+  C7 PASS: control s_Ac x 1.001: rho 0.0009999999999998899 against float(1.001) - 1 = 0.0009999999999998899 +- 2.17e-19 (1 ulp 2.17e-19), and 1.45e+19 x rho
+  R_Ac dDelta -4.958699869360063e-27: the pc did (to the reference +1.740e-26, to A's -2.490e-40)
+verdict: cause 1 (a step far above its reported residual): report and stop, (b) not needed
+check PASS
