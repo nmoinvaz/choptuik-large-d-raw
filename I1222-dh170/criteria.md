@@ -425,3 +425,167 @@ Prediction (before R-Ac's data): as much drift 55%, far less 30%, in between 15%
 2^-424 a / h of about 1e-25 |F|, is the same for the forward and the central difference at 2^-210, and the recurred residual
 cannot see it; the central difference removes only the forward truncation (h/2) a F''. The 3a prediction for the dDelta
 stands (near the sequential 35%, near A's 25%, a third value 40%).
+
+## Amendment 4 (22:32 UTC 8 Dec, t5's order after the Amendment 3 result; before any code runs on real data)
+
+Question: with the GCR's stop on the true residual, do the two preconditioners (A's, and the stored 17) reach a true
+residual of 1e-30 at D 10000 (the kfreeze-23 target at the h13 state), and do they then agree on the pending dDelta?
+#1222 stays open and `wip/i1222` unmerged. Nothing in Amendments 1 to 3b changes.
+
+### Recorded before any run (not predictions)
+
+Amendment 3's result: cause 1, the recurred |r|/|b| of `gcr_q` is not the true residual. Same F for all (max |F|
+7.655712024843051e-56, state blob8 00374a43).
+
+| step | pc | operator | products | rr (recurred) | rho_c140 (true) | pending dDelta |
+|---|---|---|---|---|---|---|
+| A | 23, d5b4b553 | forward 2^-210 | 5 | 2.8713633582754983e-32 | 1.75210337344705e-22 | -4.958699869359814e-27 |
+| R-Ac | 23, d5b4b553 | central 2^-210 | 5 | 1.5527233001364493e-32 | 6.906742223160747e-23 | -4.958699869360063e-27 |
+| sequential h23 | 17, 893da076 | central 2^-210 | 18 | 1.1332235167181973e-32 | not measured | -2.2358705327455252e-26 |
+
+|J (s_A - s_Ac)| / |F| = 2.0489972601991761e-22. The sequential's step was not saved, so its rho is not known.
+
+### Design (fixed now; code on `wip/i1222`: `gcr_q`, `nk_solve`, `NK.solve` in `hp/form_s_nk.py`, flags in `hp/form_s.py`)
+
+Every path without the new flags stays bit-identical (checked at D 300, S1).
+
+1. **Judge.** The true residual of the iterate x is b - A_J x with A_J the central difference at h = 2^-140 (`Jvp`,
+   `central=True`; two residual evaluations, about 380 s at D 10000), b the octo-double -F / a, x the octo-double
+   iterate, the product in the units of b. It is the operator of `trueres` (Amendment 3), whose planted floor is 1.5e-46 of |F| (P1):
+   truncation O(h^2), rounding 2^-424 a / h. It shares `Jvp` with `trueres`, so R3 below checks wiring, not the
+   operator; the operator's truth is the planted P1 to P4 of Amendment 3 and the new planted test.
+2. **Trigger and pass.** The stop test is the existing one with res_tol = the target: rr <= 1e-30 and the update
+   |c u| / |x| <= 1e-12 (`--nk_step_tol 1e-12`; A passes the update test, 7.4e-15). When it holds, one judge product. The
+   solve stops only if the judged rho <= 1e-30, in the same 2-norm of the first two parts as rr and `rel_resid`.
+   Otherwise the recurred r is replaced and the GCR goes on.
+3. **Replacement with re-projection.** r := the judged b - A_J x, then, for each stored pair (u_j, w_j) in order,
+   c = w_j . r / w_j . w_j, x += c u_j, r -= c w_j, so that r is orthogonal to the stored w's again and the recurrence
+   restarts from the true residual. Without the projection the part of r in the span of the w's stays, and the recurred
+   rr cannot fall below it (mutation `noproj`). The corrections that follow are of the size of the true residual, so
+   the operator error in each product (relative eps_G) enters at eps_G x rho: one replacement should cut rho by about
+   eps_G, not by the recurrence's factor. This is the residual replacement of the Krylov-method literature (the plain
+   form: replace at the stop; the schedule driven by error bounds is not used), refs below.
+4. **Target and floor.** Target 1e-30 relative (t5: about what dDelta needs). Floors: the judge's, 1.5e-46 (planted; at the real system the check is rho_c130 within 2x of rho_c140, C2 of
+   Amendment 3, run on the final step); the GCR's operator, which cuts rho by its relative error eps_G per replacement
+   (A's observed rho/rr: first cycle 1.75e-22, so eps_G is at most about 1e-22 along the near-null directions; one cycle
+   from there lands near 1e-44, below the target). The target is above both floors, expected, not measured. If the
+   stall rule fires, the floor is the last judged rho.
+5. **Stall and cap.** Stall: after the k-th judge (k >= 3, counting from 0) the judged rho_k > rho_(k-3) / 10, that
+   is, the true residual cut by less than 10x over the last 3 recomputes; the solve stops, not converged,
+   `true_stalled`. Cap: `--nk_max 25` counts GCR products, as before; the judge products are counted apart and reported
+   (at most one per trigger). t5's "25 products per solve" read as the GCR products; the other reading (judges count)
+   would cap R-seqt's second cycle at about 6 products. Both readings flagged to t5 in the report.
+6. **Logged.** One `judge` record per judge in nk.jsonl: j (GCR products so far), rr (recurred), rho (judged), |r| after
+   the projection (as rr), |Delta x| / |x| of the projection, dDelta before and after, seconds. `solve` gets `judges`,
+   `true_stalled`, `true_converged`.
+7. **Flags** (with `--nk_long 1`, the target step only): `--nk_true_tol 1e-30` (0: off, the default), `--nk_judge_hexp
+   140`, `--nk_true_stall 3`, `--nk_true_mutate none|skip|noproj|judgeG` (skip: the judge is not run and the recurred r
+   stands, the old stop; noproj: no re-projection; judgeG: the judge uses the solve's own operator).
+
+References for the docstring (checked against the publisher's page on 8 Dec; the SIAM pages gave no abstract):
+Van der Vorst and Ye, SIAM J. Sci. Comput. 22(3), 835-852, doi 10.1137/S1064827599353865 (2000; one index lists 2001);
+Greenbaum, SIAM J. Matrix Anal. Appl. 18(3), 535-551, doi 10.1137/S0895479895284944 (1997). Their results are cited as
+the source of the method and the attainable-accuracy analysis, not as a claim about this system.
+
+### Planted truth (`hp/form_s_nk_true_test.py`, before any real data; criteria fixed now)
+
+System of `form_s_nk_test.py` (n 40, cond 1e30, 4 weak values, rank-2 change and drift 1e-8 in the preconditioner, 120
+digits, seed 1117), with a product that is not linear, as the real finite difference is (its truncation is quadratic in
+u): A_G(u) = A u + eps_G |A u| g(u), g(u) = (R u) o u / |(R u) o u| for a fixed random R, o elementwise: a relative error
+eps_G in every product, in a direction that depends on u, so the recurrence's r - c w treats an inexact w as exact.
+eps_G = 1e-22 (A's size). The judge is A_J = the same form with eps_J = 1e-46. The exact residual is |b - A x| / |b| with
+the linear A at 120 digits. Target 1e-30, step tol 1e-12, max 25.
+
+| check | passes when |
+|---|---|
+| T1 premise: the old stop (judge off, res_tol 1e-30) | converged, exact rho >= 1e-26 and >= 1e6 x its own rr: it stops early |
+| T2 the new stop | converged, exact rho <= 1e-30, judges >= 2, <= 25 products, first judged rho within 10% of T1's exact rho (same x), last judged rho within 2x of the exact one when that is >= 1e-44 |
+| T3 no error (eps_G = 0) | the new stop returns the old stop's x bit for bit (all 8 parts), the same products, 1 judge |
+| T4 coarse judge (eps_J = 1e-26, above the target) | not converged, `true_stalled`, 4 to 8 judges, at most 25 products |
+| T5 cap (`--max 8`) | not converged, 8 products, no error |
+
+Mutations, each run as a whole test with the pass criteria above; each must exit 1: `skip` (T2 fails: rho stays 1e-22),
+`noproj` (T2 fails: the part of r in the span stays), `judgeG` (T2 fails: the judge sees A_G's residual, not the exact
+one). A mutation that exits 0 stops the work. If T1's premise fails (no drift in the planted system) the test stops and
+I report it before the real runs: a test whose old stop is already right cannot tell the new stop from it.
+
+### D 300 smoke (after the planted test passes; `--harm 25,27 --joint 1 --kmax 31` from the h23 state, `smoke_1222d.sh`)
+
+All with `--nk_long 1 --nk_step_tol 1e-12`; where the judge is on, `--nk_true_tol` is the old stop's res_tol (1e-26,
+ETA_MIN), so that a passing judge leaves the old result unchanged.
+
+| check | passes when |
+|---|---|
+| S1 the judge off, `--nk_max 2 --nk_save_at 2` | the target step equals the stored Amendment 3 smoke's (`smoke_d300_trueres/save`, same flags): bit for bit |
+| S0 the judge off, `--nk_max 25` | runs to its own stop (rr <= 1e-26 and update <= 1e-12); its step, products and rr are the reference for S2 and S4 |
+| S2 the judge on, tol 1e-26 | if the first judge passes: the step equals S0's bit for bit (same products, 1 judge); if it fails: the replaced path ran, it ends converged or stalled, and the final judged rho is at most 1e-26 or reported |
+| S3 `trueres` on S2's step | rho_c140 equals the last judged rho within 1e-6 relative (same operator and arithmetic, so a mismatch is a wiring fault) |
+| S4 `--nk_true_mutate skip` | equals S0's step bit for bit, 0 judges |
+
+Both branches of S2 are reported with the numbers. Nothing at D 10000 starts after a failure.
+
+### Runs at D 10000 (after S1 to S4 and the planted test pass; each starts only when `systemctl --user is-active i1231-lift` prints `inactive`; one at a time, 8 threads, `nice -n 10`)
+
+Start state `release_ls_h13_D10000.0000.npz` (blob d129c179af06) and the flags of A (Amendment 3), plus `--nk_long 1
+--nk_step_tol 1e-12 --nk_max 25 --nk_cap_s 0 --nk_stall 0 --nk_true_tol 1e-30 --nk_judge_hexp 140 --nk_true_stall 3`.
+Wrapper `run_1222d.sh` (the guards of `run_1222c.sh`; the cap file `cap_start_a4.txt` set at the first start, 6 h = 21600 s,
+exit 6 when the predicted end passes it).
+
+| run | pc | operator | est. | role |
+|---|---|---|---|---|
+| R-At | A's, d5b4b553 (kfreeze 23) | forward 2^-210 (A's) | about 1 h | the true-residual stop on A's solve |
+| R-seqt | 17-pc, 893da076 (`tail_a/release_ls_h17_D10000.0000_pc.npz`) | central 2^-210 | about 3 h | the true-residual stop on the sequential's solve |
+
+R-At first. Each saves `step_final.npz`, then `trueres` on it (central 2^-140, `--also` its own operator, the
+control s x 1.001 by the 3b rule, the identity |rho_At - rho_seqt| <= |J (s_At - s_seqt)|/|F| <= rho_At + rho_seqt, and
+the product itself |J (s_At - s_A)|/|F| against the stored s_A).
+
+Cross-checks that must hold (a failure stops and is reported):
+
+- R1: R-At's products 1 to 5 equal A's: rr_5 2.8713633582754983e-32, dDelta -4.958699869359814e-27, update
+  7.419686202181725e-15, bit for bit; its first judge reads rho 1.75210337344705e-22 to 1e-9 relative (the stored
+  `trueres` value of s_A). This checks the judge against the stored readout on the same x.
+- R2: R-seqt's products up to its first judge equal the sequential h23 record where the stop is the same: rr
+  1.1332235167181973e-32 and dDelta -2.2358705327455252e-26 at product 18 (the first judge at product 18, or earlier
+  only if rr <= 1e-30 and the update test hold earlier). Not guaranteed (the record was made in a longer run);
+  a difference is reported with its size.
+- R3: the last judged rho equals `trueres`' rho_c140 of the saved step to 1e-6 relative, and rho_c130 is within 2x of
+  rho_c140 when rho <= 1e-40 (the judge's operator converged).
+
+### Outcome rules (fixed now)
+
+"Reaches" = the saved step's `trueres` rho_c140 <= 1e-30 and R3 holds. dDelta is the pending dDelta of the saved step.
+
+| result | reading | next |
+|---|---|---|
+| both reach, |dDelta_At - dDelta_seqt| <= 1e-28 | the converged pending dDelta; compare it with A's -4.958699869359814e-27 and the sequential's -2.2358705327455252e-26 (the D 10000 record's err_tail 2.24e-26) | report |
+| both reach, |difference| >= 1e-27 | the released block is near-singular (cause 2); err_tail is not defined at that level | report |
+| both reach, difference in (1e-28, 1e-27) | not decided; the numbers | report, stop for t5 |
+| neither reaches | the floor (the last judged rho of each, `true_stalled` or cap, the ratio of successive judged rho) and why | report |
+| one reaches | the numbers for each; no agreement claim | report, stop for t5 |
+
+1e-28 and 1e-27 are one and ten parts in a hundred of t5's "well under 1e-27", below the 1.74e-26 gap by 170x and 17x.
+No claim about which dDelta is right beyond what the data show. The ladder record is not touched. `wip/i1222` stays
+unmerged; #1222 is not closed.
+
+### Predictions (written before any run, planted or real)
+
+- Planted: T1 premise holds (rho_exact about 1e-22, 1e10 above rr) 85%; T2 passes 80% (the second cycle's ratio about
+  eps_G, 1 to 3 judges); all three mutations exit 1, 90%.
+- R-At: R1 holds 95%. The first judge fails (rho 1.75e-22), the second passes, 55%; passes at the third or later 20%;
+  stalls 20%. The pending dDelta moves from A's by more than 1e-28, 75%.
+- R-seqt: the first judge reads rho above 1e-24, 80%. Reaches within 25 products, 50%. The first 18 products equal the
+  record's, 60%.
+- Both reach and agree within 1e-28: 40%; both reach and differ by 1e-27 or more: 20%; the rest (between, one reaches,
+  neither): 40%. Basis: A and R-Ac agree in dDelta to 2.5e-40 at residuals 1.75e-22 and 6.9e-23, so the true residual
+  alone does not move dDelta much along the directions that differ between those two, while the preconditioner's
+  1.74e-26 gap shows a direction that does; after replacement the two solves have the same A_J residual at 1e-30, and
+  their remaining dDelta spread is the J^-1 amplification of a 1e-30 |F| residual, which I cannot bound from these data.
+
+### Checks
+
+`check_1222d.py --selftest` and with the run directories applies R1 to R3 and the outcome rules to `R_At/`, `R_seqt/` and
+their `trueres.jsonl`; each failing mutation (a changed rr, a flipped control, a judge rho off by 1e-3, a dDelta shifted
+by 5e-28 or 5e-27, a step at another state) must exit 1. It is committed before the first D 10000 product.
+
+Reports to t5: at the planted test, at each real run, and at the end.
