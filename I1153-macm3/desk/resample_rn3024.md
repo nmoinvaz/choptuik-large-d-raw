@@ -45,3 +45,14 @@ If the budget ends before convergence: stop and report the last state, no extens
 
 ## Probe (written 2026-12-08 22:09 UTC, rn/rn384p_D3.0240_M384.*, one residual, 44 s)
 Start |F| 2.49e-4 against the central 4e-4 (range 1.5e-4 to 1.5e-3): inside, ratio 0.62. Margin 5.449e-4 (dh610's M 320: 5.4388e-4), 2051 tilted steps, end rel 9.41e-6.
+
+## Call 1 result and a correction, written 2026-12-08 23:18 UTC before call 2 ends (rn/rn384_D3.0240_M384.jsonl)
+Call 1: lam 1.0, |F| 2.486e-04 -> 9.000e-08, dz 1.102, margin 5.4488e-04, 2051 steps, 4038 s wall (3938 s in the call), pivots 3.81e-05 and 12.0. Delta - Delta(M 320) = -1.4986e-09.
+Start |F| (probe 2.486e-04): inside the predicted 1.5e-4 to 1.5e-3. Time: 4038 s wall, 1.5% over the predicted 3730 to 3980 s upper edge (3938 s in the call, inside).
+Move of Delta per unit |F| of the previous state, by step: this task step 1 -6.03e-06; 3.028 step 1 -6.57e-06, step 2 -1.489e-01.
+At 3.028 step 2 carried 79% of the final dDelta (-3.154e-09 of -3.974e-09). So the step-1 ratio is no guide to the step-2 ratio, and the "Newton tail about 5e-13" in my first report of call 1 (the step-1 ratio times |F| 9.0e-08) is withdrawn.
+Estimate 1 (step-1 ratio, as at 3.028's convergence-error line): final dDelta = -1.4986e-09 + 5e-13.
+Estimate 2 (step-2 ratio of 3.028, 0.149 per unit |F|, a single point): call 2 moves Delta by -1.340e-08, final dDelta = -1.490e-08. This is the prediction for call 2, set before it ends.
+The old chart (m384/q384_*) alternates: step 2 ratio +0.32 to +0.34 and cancels most of step 1, step 4 +0.23 to +0.27; so the sign of the call-2 move is not fixed by 3.028 alone.
+Bins (all open until call 2): estimate 1 gives bin 1 (|dDelta| at or below 7.889e-9, sigma overstates 15.8x); estimate 2 gives bin 2 (1-sigma low by 1.89x). The original prediction -1.1e-8 is not yet scored.
+
