@@ -15,3 +15,5 @@ Started unattended on 2026-12-06 with one command:
 - `run.log`: the script's log; `push.log`: the pushes.
 
 Stop rules and the meaning of the error bar are in the issue.
+
+- 2026-12-08 21:32 UTC: `states/lift1231_D3.118750_M320.npz` and `lift1231_p1_D3.118750_M320.npz` (D 3.11875, M 320, converged, |F| 2.5e-29, Delta 2.8521465028722472) were missing: the lift died at its reload (FileNotFoundError for `D3.1187` against the stored `D3.118750`; fixed in main 191bf1139) after the states were written. Copied unchanged from `hp/data/lowD_states` of the checkout the lifts used (sha256 a36b2689, f3af1ac8) at t5's request.
