@@ -214,3 +214,128 @@ t5 confirmed the stall-15 reading of the floor rule (the GCR form of AGENTS.md's
 ends the run"), and ordered that a blow-up after the settle window is reported as "settled, then moved" with the product
 where it turned; the settled value counts only if the window closed before the turn. `check_1222b.py` now prints the first
 product out of the window (selftest case `blow`, windows closing at 17, turn at 21). Nothing in items 1 to 8 changes.
+
+## Amendment 3 (20:03 UTC 8 Dec, t5's order "neither (a) nor (b) yet"; before any run of it)
+
+Question: is the reported |r|/|b| of the joint solves the true residual of the system, so that A and the sequential
+h23 are both converged and differ because the block is near-singular, or not? #1222 stays open and `wip/i1222`
+unmerged. Nothing in Amendments 1 to 2b changes.
+
+- Cause 1: the reported |r|/|b| is not the true residual (an operator error, or a drifting recurrence). Not all solves
+  are converged.
+- Cause 2: all are truly converged and the block is near-singular, so the pending dDelta depends on the preconditioner.
+
+### Step 0: which residual the GCR stop uses (`gcr_q`, `hp/form_s_nk.py`)
+
+- Right-preconditioned GCR. The reported rr = |r[0] + r[1]|_2 / |b|_2 (865 entries) is the residual of A x = b in the
+  operator A = the finite-difference jvp (not the exact J), unpreconditioned, in one norm.
+- It is recurred (`r -= c w`), never recomputed from b - A x. Stop: rr <= 1e-26 and the update <= 1e-12 (the update
+  test is off under `--nk_long 1`). Stall: |r| above half its value `stall` products earlier.
+- So rr can differ from the true residual |F + J s|/|F| in two ways: recurrence drift (r against b - A x), and
+  operator error (A against J). Both are measured below.
+
+### Recorded before any run (not predictions)
+
+Same system for all four: A, S and the sequential h23 share F (max |F| 7.655712024843051e-56) and J at the state z0
+(blob 00374a43...).
+
+| solve | pc (kfreeze, sha256) | jvp | products | reported rr | pending dDelta |
+|---|---|---|---|---|---|
+| A (and S, products 5-20) | 23, d5b4b553 | forward 2^-210 | 5 | 2.8713633582754983e-32 | -4.958699869359814e-27 |
+| sequential h23 | 17, 893da076 | central 2^-210 | 18 | 1.1332235167181973e-32 | -2.2358705327455252e-26 |
+| sequential h15 | 13, 35ca1dc3 | central 2^-210 | 20 | 1.2118483552076763e-32 | -2.135347836365269e-26 |
+| C (kfreeze-15 target) | 13, 35ca1dc3 | forward 2^-210 | 20 | 7.633366373692515e-33 | -2.1318637598302188e-26 |
+
+K (h13 pc, kfreeze-23 target) stalled at rr 0.99999986. Confound: the pc and the jvp type differ together between
+A and the sequential. The runs below do not separate them; an optional run with A's pc and the central jvp would.
+
+### The operator for the true residual
+
+Central difference at h = 2^-140, J s = (F(z + h u') - F(z - h u')) a / 2h with u = a u', max |u'| in [1/2, 1). Its
+truncation is O(h^2) and its rounding 2^-424 a / h; both are about 1e-46 of |F| for a = 5e-16 (planted P1). The
+solves' h = 2^-210 gives, for the same a, a forward truncation (h/2) a F'' and a rounding 2^-424 a / h of about
+1e-25 of |F|, an order above their stop (1e-26) and six above the reported 3e-32 (planted P4). No installed
+hpkernel build has `jvp_s` (the exact J s), and a build needs about 15 min and 8 GB, so it is not used. Per step, with
+`--also`: rho_f210 (or c210) against the solve's own rr is the recurrence drift (same operator); rho_c140 against
+rho_f210 is the operator error; rho_c140 is the true residual. Operator convergence is checked on s_A: rho_c130 within
+a factor 2 of rho_c140, otherwise the readout stops (the central operator is not converged at 2^-140).
+
+### Planted truth (run before the real data; `hp/form_s_trueres_test.py`, `wip/i1222` e7ad686d)
+
+Stub system with a known J (n 16, three weak directions 1e-40 up), F0 = -J s* (5e-55), rounding noise 2^-424 per entry,
+exact step s* in the weak subspace (entries 5e-16). Rule: each line prints, any FAIL exits 1.
+
+| check | result |
+|---|---|
+| P1 s*: central 2^-140 rho at most 1e-30 | 1.5e-46 PASS |
+| P2 s* + a weak-direction error of exact rho 1e-28: measured within 10% | 1.000e-28 PASS |
+| P3 control: s* x 1.001 gives 1e-3 (within 1e-6), s* x -1 gives 2 (within 1e-3) | 1.000000e-3, 2.000000 PASS |
+| P4 forward 2^-210 on s*: rho at least 1e-28 (the operator's error is seen) | 2.6e-25 PASS |
+| P5 `trueres` end to end on step files: P1-P4 reproduced, A~B product 1.000e-28 (exact), `--also f210` 2.35e-25 | PASS |
+| P6 a step made at another state is refused | PASS |
+| control `--mutate fwd` (forward 2^-210 as the operator): P1, P2, P5 fail | exit 1 |
+
+### Runs (each starts only when `systemctl --user is-active i1231-lift` prints `inactive`; one at a time, 8 threads, `nice -n 10`)
+
+Start state: `release_ls_h13_D10000.0000.npz` (blob d129c179af06), flags of A (`--harm 15,17,19,21,23 --joint 1 --kmax 23
+--jac qd --jac_by 15:qq,...,23:qq --res od --inner nk --target nk --tol 1e-48 --tol_h 1e-44 --ddelta 1e-25 --outer 1
+--nk_long 1`). The step is logged and not taken; `step_final.npz` holds the target step.
+
+1. D 300 smoke of `--nk_save_at` and `trueres` (about 5 min): `--harm 25,27 --joint 1 --kmax 31` from the h23 state, 2
+   products, the step saved by `--nk_save_at 2` and at the solve's end. Passes when: the two saved steps are equal, the
+   saved dDelta equals the record's `dDelta_full` bit for bit, `trueres` does not refuse the step, the control s x 1.001
+   reads within 1.01 rho + 1e-9 of 1e-3, and a step saved with another state blob is refused. The smoke's rho against
+   its rr is printed, not judged (D 300's operator error is not D 10000's). Nothing at D 10000 starts after a failure.
+2. R-A (A again, saving its step): A's pc, forward 2^-210, `--nk_max 5`, step tol -1. About 1350 s. Must reproduce A bit
+   for bit: dDelta -4.958699869359814e-27, rr 2.8713633582754983e-32, update 7.419686202181725e-15. If not, stop and
+   report.
+3. `trueres` on s_A at D 10000: items A, A x 1.001 (control), `--also f210,c130` (central 2^-140 is the main). About 8
+   residual evaluations, about 30 min.
+4. Gate: if rho(s_A) is far above rr_A (rule below), cause 1 holds: report and stop. R-seq and (b) are not run.
+5. R-seq (the order's (b), with the stored kfreeze-17 pc, loaded not formed): pc 893da076, central 2^-210
+   (`--nk_central 1`), `--nk_step_tol 1e-12` (the usual stop), `--nk_max 40`, no stall, no second cap (process timeout
+   9000 s). About 6700 s (two residuals per product). Expected to stop at about 18 products with the sequential's
+   dDelta; its own values are used whatever they are.
+6. `trueres` on s_seq (main central 2^-140, `--also c210`) and the difference s_A ~ s_seq (the product |J (s_A - s_seq)|/|F|).
+
+If any run's process ends other than by its own stop (rc not 0, timeout), the run is reported as it ended and the
+readout uses only completed steps. Stop rule overall: no run starts after the first control that fails to fire.
+
+### Outcome rules (fixed now)
+
+rho is the central 2^-140 |F + J s|/|F| of a step; rr is the solve's reported |r|/|b| (A: 2.8713633582754983e-32; R-seq: its
+last product's). Per step: "at the reported level" is rho <= 100 rr; "far above" is rho >= 1e4 rr; between is neither.
+
+| result | reading | next |
+|---|---|---|
+| any step far above | cause 1 | report and stop; (b) not needed |
+| all steps at the reported level | cause 2 | report the identity below; the sequential comparison is (b), already run in step 5 |
+| otherwise | neither | report the numbers and stop for t5 |
+
+Identity on the two steps (a check of the operator, which can fail): |rho_A - rho_seq| <= |J (s_A - s_seq)|/|F| <= rho_A +
+rho_seq, each side to a relative 1e-6, because J(s_A - s_seq) = (F + J s_A) - (F + J s_seq). A violation means the central
+product is not linear at this size and the readout stops.
+
+Control that must fire: rho(s_A x 1.001) within [1e-3 - 1.001 rho_A, 1e-3 + 1.001 rho_A] (its exact value, since J s_A =
+-F + e gives F + 1.001 J s_A = -0.001 F + 1.001 e), and at least 100 rho_A when rho_A <= 1e-5. If it does not fire the
+readout does not stand. A rho of s_A under 1e-30 and a control that reads 1e-3 shows the product sees a residual of
+1e-3 and a converged one apart.
+
+No claim about which dDelta is right beyond what the readout shows. The ladder record is not touched. Cause 1 would put
+the likely next step (a solve with the central 2^-140 operator, about 380 s per product) in t5's hands, not run here.
+
+### Predictions (written before the real data)
+
+- R-A is bit-identical to A (same code, pc file, state and operator; A and S were bit-identical to product 5).
+- Lean: cause 1 through the operator. rho_c140(s_A) in 1e-27 to 1e-24 (far above rr_A, about 60%), and the same for
+  s_seq (its central 2^-210 operator carries the same 2^-424 a / h rounding as the forward one). At the reported level:
+  about 25%. Between: about 15%. Basis: the planted operator error (P4) and the D 10000 sizes (|F| 7.7e-56, step 5e-16,
+  residual rounding 2^-424); no real-system value of F'' enters the estimate.
+- rho_f210(s_A) within a factor 10 of rr_A (no recurrence drift), about 60%.
+- The control s_A x 1.001 reads 1.000e-3 to 1e-6 if rho_A <= 1e-6.
+
+### Checks
+
+`check_1222c.py --raw=RAW --selftest`, and with the run directories, applies the rules above to `R_A/`, `R_seq/` and
+the `trueres.jsonl` files; each failing mutation (a changed reported rr, a flipped control, a violated identity, a step
+at another state) must exit 1. It is committed before the first D 10000 product.
