@@ -1,0 +1,47 @@
+2,3c2,7
+< # #1220 on win2: full solves from the stored chain state at each D of D_LIST (loop/d_list.txt), in LANES lanes.
+< # Per D the steps of criteria.md section 25: X_D<D> = the jump and ks gate from T138-win2's chain state
+---
+> # #1220 follow-up on win2 (t3b): loop_1220.sh with three changes. (1) The D list and each D's chain state come from loop2/d_list.txt
+> # and loop2/states.tsv (D, folder of the pinned raw tree, git blob of the state), so the seven D whose states are in I19-win2/crawl and
+> # I461-win2/crawlB2 run too; the state's blob is checked against the list. (2) Its own folder loop2/ (claims, log, pushes); DLIST
+> # overrides the list (the pilot runs one D alone). (3) HOURS 16. Everything else, the jump, the gate, run_point_deg.sh settings, the
+> # memory rule and the push, is loop_1220.sh's. Registered in criteria.md sections 28 to 30.
+> # Per D the steps of criteria.md section 25: X_D<D> = the jump and ks gate from the stored chain state
+15,17c19,22
+< CHW=C:/Users/nathan/Source/raw-pinned-i1177/T138-win2
+< CHB=/c/Users/nathan/Source/raw-pinned-i1177/T138-win2
+< W=$RAWB/loop
+---
+> PINW=C:/Users/nathan/Source/raw-pinned-i1177
+> PINB=/c/Users/nathan/Source/raw-pinned-i1177
+> W=$RAWB/loop2
+> DLIST=${DLIST:-$W/d_list.txt}
+19c24
+< LANES=${LANES:-2}; THREADS=${THREADS:-6}; HOURS=${HOURS:-46}
+---
+> LANES=${LANES:-2}; THREADS=${THREADS:-6}; HOURS=${HOURS:-16}
+36c41
+<   local L=$1 D=$2 D4 st X N t rc waited=0
+---
+>   local L=$1 D=$2 D4 st X N t rc waited=0 sub blob
+39,40c44,45
+<   if [ -f "$CHB/chain/anm_pin3_D$D4.npz" ]; then st=$CHW/chain/anm_pin3_D$D4.npz
+<   elif [ -f "$CHB/chain_o/anm_pin3_D$D4.npz" ]; then st=$CHW/chain_o/anm_pin3_D$D4.npz
+---
+>   sub=$(awk -F'\t' -v d="$D" '$1==d{print $2}' "$W/states.tsv" | tr -d '\r'); blob=$(awk -F'\t' -v d="$D" '$1==d{print $3}' "$W/states.tsv" | tr -d '\r')
+>   if [ -n "$sub" ] && [ -f "$PINB/$sub/anm_pin3_D$D4.npz" ]; then st=$PINW/$sub/anm_pin3_D$D4.npz
+41a47
+>   [ "$(git hash-object "$PINB/$sub/anm_pin3_D$D4.npz")" = "$blob" ] || { log "lane $L: D $D: the state is not the registered blob $blob, skipped"; return; }
+55c61
+<   cp -p "$CHB/$(basename "$(dirname "$st")")/anm_pin3_D$D4.npz" "$RAWB/$N/guess/guess_D$D4.npz"
+---
+>   cp -p "$PINB/$sub/anm_pin3_D$D4.npz" "$RAWB/$N/guess/guess_D$D4.npz"
+67c73
+<     for d in $(cat "$W/d_list.txt"); do
+---
+>     for d in $(cat "$DLIST"); do
+74c80
+< log "start: lanes $LANES, threads $THREADS, hours $HOURS, $(wc -w < "$W/d_list.txt") D in the list"
+---
+> log "start: lanes $LANES, threads $THREADS, hours $HOURS, $(wc -w < "$DLIST") D in the list ($DLIST)"

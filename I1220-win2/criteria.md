@@ -230,3 +230,41 @@ direct - chain row of the table (Delta, err): D 78.0 1.77269482385142129, 2.0e-1
 The held jump may start up to 2e-8 from the full system's Delta at D 78 (D 74: 1.95e-8, D 100 to 180: 1e-12 and less), the h5 release then undoing it; the jump's iterations 3 (D 74's 3, the limit of R2): the R2 failure risk is about 15% at D 78.
 err_sum: the M shift at h13 was between 3.5e-24 and 6.4e-20 in size at D 74 to 206; predicted 1e-24 to 1e-19, B3 passes (about 90%).
 Cost at 6 threads: 40 to 50 min each (D 74 45.3, D 100 45.1, D 125 44.1, D 150 about 55 by parts), so the three end about 135 min after the first starts.
+
+# Ninth test (t5's order of 8 Dec: full solves at the 25 chain_fit D below 216 that remain after the loop, B3 failures left out) (written before the runs)
+
+## 28. The runs
+
+The 25 D, in the order they run: 215.13125, 215.03125, 215.025, 214.9, 214.8, 214.7, 214.6, 214.5, 213.5, 212.5, 211.5, 210.5, 209.5, 209.0, 204.0, 201.0, 197.5 down to 190.5 (8), 173.5 (`loop2/d_list.txt`).
+The six B3 failures of the loop (D 166, 167, 170, 171, 172, 176) are left as ordered.
+
+Premise, checked: every one of the 25 has a stored chain state `anm_pin3_D<D4>.npz` in the pinned raw tree, and its table row's `state` column names it.
+- 18 are in T138-win2: `chain/` (173.5) and `chain_o/` (190.5 to 197.5, 201, 204, 209, 209.5 to 214.5), quad-double files (4 parts, 26.7 kB).
+- 7 are not in T138-win2: I19-win2/crawl (214.6, 214.7, 214.8, 214.9, 215.025, 215.03125) and I461-win2/crawlB2 (215.13125). These are octo-double files (8 parts, "parts": 8, 52.5 kB) whose meta D is the octo-double value (214.6 + 5.6e-18 at D 214.6, 215.13125 + 3.5e-20 at 215.13125).
+  The loop's `point()` looks only in T138-win2, so it would have skipped these seven; `loop2/states.tsv` gives each D its folder and the state's git blob (checked before each start).
+- `form_s.py jump --states` reads a state through `load_o` (a 4-part file is padded with zero parts, an 8-part file is read whole) and takes only its first two parts for the guess (`as_s`), so the seven enter the same code path as the 18.
+The loop's list missed 201, 204 and 209 only through its 46 h start deadline, not for a missing state (they have T138 states).
+
+Per D, as the loop (section 25, `loop2/loop2_1220.sh` is `loop/loop_1220.sh` with the D list and state folder from `loop2/d_list.txt` and `states.tsv`, its own folder `loop2/`, HOURS 16; `diff` in the folder's README): `X_D<D>` the jump and ks gate from the stored state (`chain_start_1220.sh`, 4 threads), `D<D>_chain` with the jump copied and the state as the placeholder guess, `run_point_deg.sh` at 6 threads, DEG 2, KMAX 25, TRIES 10, BelowNormal.
+Start rule of the loop: 16 GB free physical and 20 GB commit headroom. I stop and tell t5 if free physical memory falls under 5 GB. D 100000 (python pid 29056) and its sampler are left alone.
+
+Pilot first: D 215.13125 alone (one lane, 6 threads). It is the largest D (longest wall, largest err_sum) and the one whose state comes from the other crawl (I461), so it tests the octo-double seed and the top of the range together. I check it against sections 29 and 30 and report to t5 before the other 24 start. A control that fires on it stops the work until the cause is known.
+Then the other 24 at 2 lanes x 6 threads. Each D is pushed when it ends (`push_far.sh`, as the loop).
+
+Tools (blobs): `loop2_1220.sh` cef5374d, `grade_below216.py` 5306e9ba, `grade_1220b.py` bd1672f2, `make_records_win2.sh` 8932d78e, `run_point_deg.sh` 486d355d, `chain_start_1220.sh` aad5f170, `tools_deg/ladder_new.sh` 3367a6f7 (the pinned one), `grade_loop2_1220.sh` ba39d203, `push_loop2_1220.sh` c34aa6f0, `mkrec_loop2_1220.py` 9dd734ff (copies in `loop2/` and `loop2/tools/`).
+
+## 29. Pass rule (sections 23 and 26 unchanged, each part can fail)
+
+R2 the jump converges in at most 3 iterations; R3 its gate meets the bar 1e-64; S2 outer steps per harmonic <= D 150's + 2 (h5 5, h7 5, h9 4, h11 4, h13 6); S3 both M 32 stages rc 0 and the run ends "end"; B2a to B2d; B3 err_sum <= 1e-19. G is not graded.
+B1 is graded as the loop's grader does where `grid146.csv` has the D (the 18 at 173.5, 190.5 to 197.5, 201, 204, 209, 209.5 to 214.5) and counts in the pass; the seven others have no grid row (not graded).
+Graders: `grade_below216.py RAW D GRID 1 --dir=D<D>_chain` and `grade_1220b.py RUN D150.0_chain_rls13 --d150 --slack=2 --full`; grades in `loop2/grade/`. Records go to `I1177-win2/below216_records/D<D>/record` for the passes only ("FAIL none").
+Reported: Delta to 40 digits and err_sum, direct minus the chain row in its err units, the first-order dDelta per stage, the wall time; the pilot after it ends, all at the end.
+
+## 30. Predictions (written before the runs)
+
+Wall per D: 47 to 54 min. The loop's 20 solves at D 181 to 215 took 47 to 54 min (median 50, two lanes beside D 100000, the jump and gate included); all 122 took 38 to 54 (median 44). t5's 40 to 45 is under the loop's own minimum at these D. The pilot, alone in its lane: 44 to 52 min. The 24 others at two lanes: 12 rounds, about 10 h, so 11 h in all.
+Jump: 2 iterations at every D (all loop solves at D >= 180 took 2). Gate: bar 1e-64 met. S2: h5 3, h7 3, h9 2, h11 2, h13 4 (+- 1), as D 215.0.
+err_sum: 1e-20 to 8e-20, rising with D (loop: 1.2e-20 at D 190, 3e-20 to 6e-20 at D 197 to 208, 6.6e-20 at D 215.0); B3 passes at all 25 (about 90%; the D above 214 are predicted at 6e-20 to 8e-20 against the bar 1e-19, the loop's D 215.0 at 66% of it).
+direct - chain row (loop2/prediction.csv, `predict_loop2.py`): the loop's solves minus the old chain rows at the 49 integer D from 151 to 215 are smooth in D (+4.4e-13 at D 151, zero near D 166, -1.09e-12 at D 190, -2.93e-12 at D 215); a quintic over them (max residual 5.3e-15) gives -3.03e-13 at D 173.5, -1.11e-12 at 190.5, -1.71e-12 at 201, -2.31e-12 at 209, -2.88e-12 at 214.5 and -2.95e-12 at 215.13125, which are -0.016 to -0.088 of the rows' err (1.9e-11 to 3.4e-11). I predict |direct - row| / err below 1 at all 25 (about 95%), the sign negative at all 25, and the value within 2e-14 of the curve at the 18 T138 D (about 65%) and within 1e-13 at the 7 crawl D, whose rows come from another crawl (about 50%).
+Pilot D 215.13125: direct - row -2.95e-12 (-0.087 err), err_sum 6e-20 to 8e-20, 44 to 52 min.
+Failure risks: B3 at the top D (10%); R2 or S2 at the crawl D from the octo-double seed (5%); a D whose jump does not converge or whose gate misses the bar gets no full run (loop rule), about 3%.
