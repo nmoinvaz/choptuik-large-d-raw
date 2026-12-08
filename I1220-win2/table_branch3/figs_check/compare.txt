@@ -1,0 +1,19 @@
+Figures that read the Delta tables, commit 2 (c6b821ad) against commit 3 (1ab4bd77), same script (C:/Users/nathan/Source/i1177-run/figs_below216.sh), same pinned raw tree.
+No figure file is changed on the branch: the committed hp/*.svg are left to the README's owner.
+
+Eight figures of figs_below216.sh (figs_c3.log has the return codes, all 0):
+  same   big_picture, conditioning_vs_error, echo_harmonics, error_methods, fit_steps, wave_family
+  DIFF   error_sizes.svg   30 lines: the labelled marker moves from "D 3.3: err 1.9e-10 (dd, dM)" to "D 3.35: err 7.9e-16 (dd, dM)"
+  DIFF   solver_limits.svg 62 lines: 60 circle positions of the low-D points, plus the footer hash (delta_all.csv at 263bab84 -> 1ab4bd77)
+
+The four low-D figures that accept -o (hp/plot_lowD_values.py, plot_lowD_limits.py with the pinned raw tree, plot_lowD_logslope.py,
+plot_lowD_sqrt.py), written to the scratchpad, not to hp/. Lines of difference by `diff <(tr '>' '\n' < a) <(tr '>' '\n' < b)`:
+
+  figure           committed hp/*.svg vs regenerated at c6b821ad   regenerated at c6b821ad vs at 1ab4bd77
+  lowD_values      476                                            544
+  lowD_limits      300                                             64
+  lowD_logslope    168                                              0 (identical)
+  lowD_sqrt        206                                             60
+
+So the four committed low-D figures were not a regeneration of commit 2's tables even before the lifts (control: the first column), and the lifts
+move three of the four (lowD_logslope does not). plot_point_spacing.py and plot_solve_times.py write into hp/ and were not run.
