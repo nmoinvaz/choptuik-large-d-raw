@@ -339,3 +339,46 @@ the likely next step (a solve with the central 2^-140 operator, about 380 s per 
 `check_1222c.py --raw=RAW --selftest`, and with the run directories, applies the rules above to `R_A/`, `R_seq/` and
 the `trueres.jsonl` files; each failing mutation (a changed reported rr, a flipped control, a violated identity, a step
 at another state) must exit 1. It is committed before the first D 10000 product.
+
+### Amendment 3a (20:05 UTC 8 Dec, t5's approval of Amendment 3 with R-Ac and a cap; before any run)
+
+t5 approved steps 1 to 5 as written and added R-Ac. No rule above changes.
+
+R-Ac: A's pc (kfreeze 23, d5b4b553) with the central 2^-210 jvp (`--nk_central 1`), `--nk_max 5 --nk_stall 15`, step tol -1,
+the step saved at product 5. Nothing else differs from R-A, so pc and jvp type are separated by A against R-Ac (same pc,
+other jvp) and R-Ac against R-seq (same jvp, other pc, kfreeze 23 against 17). About 2300 s (5 central products at about
+380 s, 390 s to load). If its rr at product 5 is above 1e-26 the step is saved as it is and the report says so; no more
+products are run without t5's word.
+
+Order (t5):
+- gate says cause 1 (a step far above its rr): after step 3 run R-Ac and `trueres` on it, then stop.
+- gate says cause 2: R-seq and its `trueres` (steps 5 and 6), then R-Ac and its `trueres`.
+- gate says neither, or a control fails: stop and report; R-Ac waits for t5.
+- if R-seq finds cause 1 after A was at its level: R-Ac still runs (the budget below holds), then stop.
+
+`trueres` on s_Ac: invocation 1, items `Ac` (main central 2^-140, `--also c210`), `AAc` (A ~ Ac) and, when R_seq exists,
+`AcSeq` (Ac ~ Seq), in this order; invocation 2, item `Acctl` (s_Ac x 1.001). Items are written as they finish.
+
+Reading R-Ac (dDelta after product 5), the reference being R-seq's own dDelta when R-seq ran, else the sequential record's
+-2.2358705327455252e-26; "near" is within 1e-28, Amendment 2's class width:
+
+| dDelta of R-Ac | reading |
+|---|---|
+| near the sequential reference | the jvp type set the gap, not the pc |
+| near A's -4.958699869359814e-27 | the pc did |
+| anything else | reported as it is, with its differences to both |
+
+Prediction (written before the run): near the sequential reference 35%, near A's 25%, a third value 40%. Basis: if the
+operators carry rounding error of about 1e-25 |F| that depends on the iterate (cause 1), each (pc, jvp) pair solves a
+slightly different system, and K showed that the pc alone changes the iterates. If cause 2 holds with a near-singular
+block, the converged step moves with whichever of pc or jvp type moves the effective weak-direction cut, and I have no
+prediction which. rho_c140(s_Ac) and its class are read by the rules of Amendment 3; the control and the c210 side check
+as above.
+
+Cap: 5 h of runs counted from the first moment `i1231-lift` prints `inactive` (wall time, the D 300 smoke and every
+`trueres` included, my gaps at the gate included). `run_1222c.sh` reads that start from `cap_start.txt` and refuses a
+run whose predicted end is past 5 h (exit 6). Estimated total on the longest path: smoke 5 min, R-A 23, `trueres` A
+32, R-seq 112, `trueres` Seq 30, R-Ac 38, `trueres` Ac 42, about 4 h 42 min. If the cap would bind, the dropped items
+are, in order: `Acctl`, `AcSeq`. A run that would end past the cap is not started; the report says which.
+
+Reports to t5: at the gate (after step 3, with the verdict and the numbers) and at the end.
