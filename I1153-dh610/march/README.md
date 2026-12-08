@@ -149,11 +149,20 @@ predicted time; the cause of the speed is not known (the earlier calls may have 
 
 Call 2 (21:41 UTC, not predicted): |F| 1.20e-7 -> 2.18e-14 (cut 5.5e6), lam 1, |dz| 8.03e-5, dDelta -1.115e-9, 1233 s, margin 5.60947e-4.
 
-Later calls are not predicted. The run is not expected to finish by 00:00 UTC 9 Dec: three calls fit in the 3 h left, and 3.022 and 3.024 took 4 and
-6 calls to converge, then one replan call.
+Calls 3 to 5 (not predicted): |F| 2.18e-14 -> 6.96e-24 (call 3, |dz| 2.36e-10, dDelta -1.8e-16), -> 1.05e-27 (call 4, 1.2e-19, +2.7e-26), -> 9.27e-28 (call 5,
+2.0e-25, -8.4e-31); 1248, 1242 and 1243 s. Call 5 cut by 1.14, below the 10, with |F| below the accept level 1e-20: the rule's residual floor, which ends the
+run as `floor`, converged True, as for 3.024 (4.8e-28 -> 2.4e-28). It is not the floor_cut stop (not converged, |F| above 1e-20) of the first attempt.
+
+3.020 converged at M 320 on the re-noded tilted chart, A 1.45e-3 unchanged, 5 calls in 6395 s: Delta 2.2033045297805868301101566011983051689466395504310,
+|F| 9.27e-28, margin 5.60947e-4, 1889 tilted steps against the converged state's own plan of 1778. The state each of the 5 calls began from, `pre1` to `pre5`, is kept (`pre6` is the state after call 5).
+
+The replan (`mqfr`, 1778 steps, one call, 1184 s): |F| 9.27e-28 -> 6.09e-28 (cut 1.5, the same residual floor, `floor`, converged True), |dz| 1.8e-25,
+Delta 2.2033045297805868301101566011986256436893855864769, margin 5.60947e-4. `delta_tilted.csv` has the three 3.020 rows (`mq`, unconverged;
+`mqf`; `mqfr`); M 320 minus series -4.0329e-5 (series Delta 2.203344858646; sigma 5.881883e-08 is the model3x value, not a measurement).
 
 ## Files
 
+- `run_mqf.sh`, `i1153mqf.{out,rc}`, `i1153mqf-replan.{out,rc}`: the 3.020 restart (unit `i1153mqf-m320`); `mqf_D3.0200_M320.{log,jsonl,json,npz}`: its solve; `mqfr_D3.0200_M320.{log,jsonl,json,npz}`: its replan; `mqf_D3.0200_M320_pre<k>.npz`: the state call k began from (pre6: after call 5); `mqf_save_pre.log`.
 - `mq_D<D>_M320.{log,jsonl,json,npz,_ckpt.npz}`: the solve of each D (tag `mq`; the 3.020 solve has no `.npz`); `mq_done_D<D>.txt`: its end record; `mqs_D<D>_M320.{log,json,npz}`: its build (start state).
 - `control_zero.out`, `control_sign.out`, `mqs_zero_*`, `mqs_sign_*`: the B1 controls (build only).
 - `i1153mq.out` (first unit, to the swap), `i1153mq2.out` (second unit), `i1153mq3.{out,rc}` and `march3.sh` (the third unit, from 3.022),
