@@ -143,6 +143,12 @@ Prediction for call 1, written before the run, from the f64 step at the fail sta
 | margin | 5.6095e-4 to 4 digits | 3.020's call 3 moved it by 3.5e-9 |
 | call time | 2700 to 3100 s | 3.020's three calls took 2714, 2716, 3039 s at 10 threads; the machine is idle |
 
+Call 1 measured (21:20 UTC, `mqf_D3.0200_M320.jsonl`): |F| 1.2026e-7 (inside the range), cut 94.5, lam 1, |dz| 4.509e-3, margin 5.60947e-4, all as predicted.
+Two misses: dDelta -2.062e-7, 1.5 times above the top of its range (dDelta / |dz| 4.6e-5), and the call took 1305 s (t_jac 1297 s), under half of the
+predicted time; the cause of the speed is not known (the earlier calls may have shared the machine).
+
+Call 2 (21:41 UTC, not predicted): |F| 1.20e-7 -> 2.18e-14 (cut 5.5e6), lam 1, |dz| 8.03e-5, dDelta -1.115e-9, 1233 s, margin 5.60947e-4.
+
 Later calls are not predicted. The run is not expected to finish by 00:00 UTC 9 Dec: three calls fit in the 3 h left, and 3.022 and 3.024 took 4 and
 6 calls to converge, then one replan call.
 
