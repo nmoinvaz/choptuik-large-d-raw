@@ -23,3 +23,15 @@ Predictions, written before any solver run:
 
 Result of the probe (2026-12-08 19:47 UTC, rn/rn384p_D3.0280_M384.*): |F| 1.25e-04 against the central 1.5e-3 (range 1e-4 to 3e-2): at the low edge, 12 x
 the 1e-5 bar. Margin 5.481e-04, 2142 tilted steps, end rel 5.60e-06. The seed's h and hp are dh610's, resampled by zero-padded FFT.
+
+## What each outcome of dDelta = Delta(M 384) - Delta(M 320) means for model3x (added 2026-12-08 19:48 UTC, t5's request, before call 1)
+
+The registered sigma at D 3.028 is 9.52e-9 = 3 x 3.17e-9 (I1206-mac/scripts/split_a9.py sigma_low: 3 exp(a + b D) through its values at D 3.031 and 3.0325). The
+measured quantity is |dDelta| of the converged M 384 state (Delta of the last state, minus 2.2929411656406281688 at M 320).
+- |dDelta| <= 3.17e-9: sigma holds at D 3.028; it overstates the change by the factor 9.52e-9 / |dDelta| (and the model's 1-sigma value 3.17e-9 by 3.17e-9 / |dDelta|).
+  My prediction (4 to 7)e-10 falls here, which would mean an overstatement of 14 to 24 times.
+- 3.17e-9 < |dDelta| <= 9.52e-9: inside the 3x bar, but the model's 1-sigma value is low by the factor |dDelta| / 3.17e-9 (1 to 3).
+- |dDelta| > 9.52e-9: sigma is understated by the factor |dDelta| / 9.52e-9. That matters at once: march/delta_tilted.csv (dh610) uses model3x sigma below
+  D 3.031 unchecked, at D 3.024 and 3.022 (the model's sigma there is larger still, 2.37e-8 at 3.024).
+After call 2 the stated error of dDelta is the call-to-call change of Delta: |Delta(state 2) - Delta(state 1)|, an upper bound on what the next quadratic step moves it
+(dh610's M 320 solve: the Delta steps were 8.0e-6, 6.5e-9, 8.1e-11, the last of 5e-17).
