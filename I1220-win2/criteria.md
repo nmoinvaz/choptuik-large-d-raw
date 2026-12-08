@@ -156,6 +156,8 @@ The grader: grade_below216.py with `--dir=D100.0_chain` for B2 and B3; grade_122
 * **B3** err_sum <= 1e-19.
 B1 is not in the rule: grid146.csv has no row at D 100 and the ladder fit extrapolated from D >= 250 to D 100 is not a method. G is by construction (the first test's start distance), not an independent check.
 PASS when S2, S3, B2 and B3 hold. Controls: outer steps + 3 fails S2; F x 1e20 fails B2a; err_sum x 1e3 fails B3 and B2d. No threshold moves after the run.
+
+> Erratum, 8 Dec 2026 (t2b; the registered text stands). The control "err_sum x 1e3 fails B3 and B2d" (the line above, the control line of the D 125 section, and the same words in results.md for D 100, 125 and 74) fires B3 only where err_sum x 1e3 exceeds the bar of 1e-19, that is where err_sum > 1e-22; it fires B2d at every D. Both fire at D 120 (err_sum 1.7e-22) and D 125 (4.3e-22). At D 74 (3.5e-24), D 78, D 92 and D 100 (3.0e-23) only B2d fires (D 78, 92, 120: grade_t3b/controls.txt; D 74, 100, 125: from the records' err_sum, the only input the mutation changes).
 Reported (t5 scores them against the #1206 formula's posted interval): direct - K 48 and direct - K 56 in err_sum units, with the formula values K 48 1.745026484432823203364144698 and K 56 1.745026484432823154431375981 (K 56 - K 48 = -4.9e-17);
 the first outer step's first-order dDelta per stage; the chain-started h13 state's Delta and the tail's shift; wall times against the prediction.
 

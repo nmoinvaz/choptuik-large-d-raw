@@ -183,3 +183,16 @@ Delta, from the record of each run:
 | 120.0 | 1.728511242950407631175371861492219445802 | +5.319e-13 | 4.2e-12 | 0.127 |
 
 The prediction of sections 25 to 27 (|direct - chain row| / err below 1, B3 passes, D 78 wall 40 to 50 min) holds at all three. D 78 has D 74's held-system offset (-1.86e-8, which the h5 release undoes); D 92 and D 120 start 8.5e-10 and 5.2e-13 away. The correction in this grader's controls: err_sum x 1e3 reaches B3 only where err_sum exceeds 1e-22, so "fails B3 and B2d" stated for D 74 above holds for B2d alone there (grade_t3b/README.md).
+
+# Erratum, 8 Dec 2026 (t2b): the err_sum x 1e3 control
+
+The sections of D 100, D 125 and D 74 (and the criteria sections 16 to 24) say "err_sum x 1e3 fails B3 and B2d". The mutation fires B3 only where err_sum x 1e3 exceeds 1e-19, that is where err_sum > 1e-22. It fires B2d at every D. The registered text above stands; this is the correction (criteria.md carries the same note after its line 158).
+
+| D | err_sum | err_sum x 1e3 | fires | source |
+|---|---|---|---|---|
+| 74.0 | 3.5e-24 | 3.5e-21 | B2d | arithmetic on the record |
+| 78.0 | 1.4e-23 | 1.4e-20 | B2d | grade_t3b/controls.txt |
+| 92.0 | 2.4e-23 | 2.4e-20 | B2d | grade_t3b/controls.txt |
+| 100.0 | 3.0e-23 | 3.0e-20 | B2d | arithmetic on the record |
+| 120.0 | 1.7e-22 | 1.7e-19 | B3 and B2d | grade_t3b/controls.txt |
+| 125.0 | 4.3e-22 | 4.3e-19 | B3 and B2d | arithmetic on the record |

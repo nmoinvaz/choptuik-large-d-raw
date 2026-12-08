@@ -26,7 +26,7 @@ Result: 127 graded, 121 pass every rule, 6 fail B3 alone (D 166, 167, 170, 171, 
 G is the one rule that needs a definition. The chain state is the guess, so by construction its distance cannot be bounded in
 advance (D 74 and D 78 start 1.9e-8 away, D 125 1e-13, D 120 5e-13). My rule: |start distance| <= 10 x the median |start distance| of
 the four nearest other D of the loop. It reads the loop's own neighbors, so a shift common to all D would not fire it. I chose it after
-seeing the distances (2.3e-16 to 8.9e-8), because no fixed bound lets D 78 pass and the x1e3 control at D 120 fire. Say so when quoting it.
+seeing the distances (2.3e-16 to 8.9e-8), because no fixed bound lets D 78 pass and the x1e3 control at D 120 fire. Say so when quoting it. G is not registered: the rule was chosen after seeing the distances, so a G pass is not a pre-registered result.
 
 Controls (controls.txt, rc 0 only if all fire; each mutates one input in memory and must fail its rule at D 78, 92 and 120):
 
@@ -61,11 +61,15 @@ B2d" (criteria.md line 158 for D 100, results.md and the post for D 74) holds fo
    Delta by this". The saved states moved Delta by less: the h13 states of rls13 (M 32) and tail (M 48) differ by 1.1e-7 to 0.08 of err_xcheck_M
    (measures.tsv, column h13_realized_shift; D 92: +4.24e-26 against 2.41e-23, which is also the record's per_harmonic h13 change). So err_sum is
    conservative on this term, and the sentence is not what the files show.
+   Per D: xcheck_M.csv (first step, term, err_sum, saved-state shift, ratio; xcheck_t3b.py). The term over err_sum is 0.862 (D 85) to 1.000 and 0.997 or
+   more at 111 of 127 D. Dated notes: I1220-win2/README.md and I1177-win2/below216_records/README.md (8 Dec 2026); make_records_win2.sh states the basis
+   correctly for records made from now on; the pushed records and the tables keep their values.
 
 ## Files
 
 * grade_t3b.py: the rules; `python grade_t3b.py RAW GRID [--d=...] [--mutate=steps|F|err|guess|iters]` prints one report.
 * run_t3b.py: `python run_t3b.py RAW GRID OUT [delta_all.csv]` grades every D of RAW/loop/grade/summary.tsv, diffs against it, writes OUT.
+* xcheck_t3b.py: `python xcheck_t3b.py RAW GRID xcheck_M.csv` (same readers as grade_t3b.py); xcheck_M.csv: the output for the 127 D.
 * controls_t3b.py: `python controls_t3b.py RAW GRID controls.txt`.
 * summary_t3b.tsv (same columns as summary.tsv), grades.txt (every rule of every D), diff_vs_summary.txt, measures.tsv (start distance, steps,
   err_sum, F, realized h13 shift), chain_row_compare.txt (direct minus the chain_fit row of hp/data/delta_all.csv at D 74 to 215, with its err:

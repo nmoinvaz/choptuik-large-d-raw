@@ -31,7 +31,7 @@ EOF
   [ -e "$P/record.jsonl.new" ] && mv "$P/record.jsonl.new" "$P/record.jsonl.new.$(date +%s)"
   $PY $HP/ladder_record.py $FINAL $P/record.jsonl.new $P/tail/release_ls.jsonl --start $P/tail/h13_M48.npz \
     --kstar 15 --gain $GAIN --kstar_json $P/kstar/kstar.json \
-    --xcheck "M|$MSHIFT|the h13 re-converge at M 48 from the M 32 h13 state resampled (Delta kept) moved Delta by this, the M 32 to 48 shift at kfree 13 as measured, its own pending at release $MPEND (I1177-win2/rerun/D$d/tail)" \
+    --xcheck "M|$MSHIFT|the first full Newton step's dDelta_full of the h13 re-converge at M 48 from the M 32 h13 state resampled (Delta kept): an upper estimate of the M 32 to 48 shift at kfree 13, the saved h13 states differ by less (I1220-win2/grade_t3b/xcheck_M.csv), its own pending at release $MPEND (I1177-win2/rerun/D$d/tail)" \
     --note "D $d held-out full solve of #1177 on win2: ladder_new.sh, the jump, h5-h11 and h13 at M 32, h13 resampled to M 48 and re-converged, then the tail through h$KMAX, and the k* stage (D$d/kstar); seeds: the pilot's M 32 states (rls13) of D 255.055, 258.068, 259.8994" || exit 1
   mv -f "$P/record.jsonl.new" "$P/record.jsonl"
   $PY -c "
