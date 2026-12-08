@@ -25,7 +25,8 @@ commits up to b6d20b1a.
     The run at 10+2i was stopped after four iterations (log only, no record, no state)
   - `march_N72_plain_adaptive.jsonl` is empty: that run was stopped before its first record
 - `tables/`  the post's tables, made by `march_table.py` (`table_N48.md`, `table_N32.md`) and `leg_compare.py`
-  (`leg_re20_N48_vs_N32.md`, `leg_re5_N48_vs_N32.md`) from the files in `march/` and `states/`
+  (`leg_re20_N48_vs_N32.md` with `--tol_interp 1e-5`, `leg_re5_N48_vs_N32.md` with `--tol_interp 3e-3`: the N 32 leg
+  is coarse, its cubic's error is in the last column) from the files in `march/` and `states/`
 - `logs/`    stdout of every run, including the failed ones (`*_failed.log`), the diagnostics (`diag*`) and the start and
   end times of the queued chains (`chain*_start.txt`, `chain*_end.txt`); `real_N32_5.log`, `real_N48_5.09375.log`,
   `real_N48_5.log` are the real-axis marches, `check_real_*.log` the first run of `check_real_axis.py` at the three
