@@ -269,3 +269,22 @@ The branch points of P3 are square roots, like the other terms of P1; each of th
 Reported, for each plant and for P1 and the real data beside it: A's R/(D_j - 3) at D_j = 20, 28, 40 (median over A's 24 choices, with its min and max),
 and B's D_0 at D_j = 10, 14, 20, 28, 40 (median over its valid choices, the count). Reading, not a rule: a plant reproduces the real A pattern if its
 three ratios lie inside the real choice ranges above; B is compared with 2.0 + 0.15i by eye. If none does, the report says so.
+
+## 14. Diagnostic plants P0 and P5 (2026-12-09 00:22 UTC, t5's order; post hoc, made after seeing the real output; no pass rule, no verdict)
+
+Same status as section 13: made after the real A and B fits were read, and after report 3. Registered here, before they run.
+
+**P0**: the formula of #1206 amendment 7, "A8's K 56": `hp/data/formula_cut_refit_ns-18.2_K56_allrows.json` (main, commit c095fa9f; K 56, n_s = -18.2 as the file's
+exact decimal `n_s_exact`, 57 Chebyshev coefficients), evaluated in mp at 50 digits at the real rows' D: Delta = sum_k c_k T_k(2 zeta - 1), zeta = u - sqrt(u^2 - 1),
+u = (2 (D - 2) - (1 + n_s)) / (1 - n_s). Its singularities lie on [-16.2, 3] by construction. The rows take N(0, sigma) noise, sigma the floored sigma of the other plants (1e-16),
+seeds 11-13, stream `default_rng([seed, 14, center_index])`. The same A (24 choices) and B (36 choices) at D_j = 10, 14, 20, 28, 40. No new fit setting.
+
+Check of the evaluator before the run (`hp/taylor_discs.py p0check`, `diag/p0_check.json`): the formula against the real rows, D 8 to 20: max |r| / sigma(floored) 0.46; D 20 to 40: 3.4
+(sigma up to 6e-15 there); D 40 to 68: 0.67. Below D 8 it disagrees with the stored rows by more than their floored sigma: max |r| 1.9e-12 at D 3.3 (z 1.9e4); D 3 to 6 is outside every window of
+A and B except the edge of D_j = 10 (f = 0.60, from D 5.8). The control n_s = -17 (the same code) gives max |r| 0.038: it fires.
+
+Reading, t5's, written before the run: if A on P0 gives about 1.26, 1.13, 1.08 at D_j = 20, 28, 40, the pattern is A's finite-order reading of Delta's known shape, not an extra singularity. If it gives P1's
+0.99, 0.96, 0.95, the data and the formula disagree in a way the circles can see, which is a finding that gets its own registered follow-up. Anything between is reported as between.
+
+**P5**: P1 + a/D, a = 3.17 and 31.7 (plants `P5_1x`, `P5_10x`, stream ids 15, 16). The 1x amplitude makes a/10 equal 0.12 sqrt(7), the D = 3 term's value at D = 10 (the reference point of the pair scales); 10x is ten times that.
+A pole at D = 0. The same reading table as section 13. It runs after P0 is reported.
