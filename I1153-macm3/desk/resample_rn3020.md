@@ -74,3 +74,11 @@ Prediction for the one Newton call (--replan, --it_max 1, the cut rule 2 kept, n
 - under (a), a fold: about 1.7e-8 again, Delta +1.2e-8, cut near 1.2.
 My own weights: 50 percent (b), 45 percent (a), 5 percent something else (a pivot between 1e-7 and 1e-5 would be neither). A result near 1.7e-8 with 2566 steps also says the plan is not the cause.
 Time: 2566 steps x 1.97 to 2.05 s = 5050 to 5260 s, central 87 min. A start near 01:43 UTC ends near 03:10, inside 03:45; a second call does not fit.
+
+## Result of the replanned call (written 2026-12-09 03:01 UTC; run 01:39:34 to 03:00:56 UTC, 4911 s, 2566 steps)
+Smallest pivot of the first Jacobian: **1.71549e-8** (rn/rn384r_D3.0200_M384.jsonl, field piv; 1.7154870e-8 against 1.7154860e-8 on the 1889-step plan, the same to 6 digits; pivot ratio 20.949402045609226 in both).
+Prediction (b), about 4e-5: **failed**. Prediction (a), about 1e-8: held (the number is the same one, not just near it).
+Other values: |F| 5.4077e-4 -> 4.4126e-4 (cut 1.23; the 1889 plan: 4.4119e-4), last step dDelta +1.23e-8 (Delta - M 320's: +1.227e-8, as before), lam 1.0, end rel 8.47e-9 in both. Rule: floor_cut (cut 1.23 < 2), not converged.
+Delta of state 1: 2.20330454204759087 (replan) against 2.20330454204767348 (1889 plan): they differ by 8.3e-14, so the plan changes the Newton step by that much and no more.
+What this shows: the plan length is not the cause of the near-null mode. The M 384 Jacobian at the M 320 solution's resample has a pivot of 1.7e-8 on both plans, against 4e-5 at M 320 and at every other M 384 start. It does not say what the mode is: a fold of the M 384 family, a branch point, a defect of the resample at this D (the resample of mqf only, state 1 not being a seed here), or the mode of the 4e-5 pivot sitting differently at this M. It is a measurement of one Jacobian, not of the family.
+No second call: it would end after 03:45 (4911 s from 03:02 is 04:24).
