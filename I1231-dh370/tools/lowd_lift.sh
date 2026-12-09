@@ -35,9 +35,7 @@ lane() {
     [ -n "$item" ] || { log "lane $L: queue empty, ends"; return; }
     read -r D f Ms <<< "$item"
     prev=$O/inputs/$f; last=""
-    # lowD_dd names a state by dname(D): four decimals, six when D has more than four
-    Df=$(cd "$HP" && "$PY" -c "import lowD_dd; print(lowD_dd.dname(float('$D')))")
-    [ -n "$Df" ] || { log "lane $L: D $D: no state name from lowD_dd.dname, skipped"; continue; }
+    Df=$("$PY" -c "print(f'{float(\"$D\"):.4f}')")
     log "lane $L: D $D from $f, M $Ms"
     for M in ${Ms//,/ }; do
       [ "$(date +%s)" -lt "$END" ] || { log "lane $L: D $D M $M not started, past the deadline"; break; }
