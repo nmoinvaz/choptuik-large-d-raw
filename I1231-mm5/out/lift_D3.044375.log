@@ -12,3 +12,6 @@ D 3.044375 M 512: Newton call 1 of at most 14
 D 3.044375 M 512: Newton call 2 of at most 14
   newton 0: |F| 1.01e-27 |dz| 2.40e-15 lam 1 dDelta -4.55e-31 Delta 2.441488095993582 piv 5.3e-11..3.5e+01  t 7298.4s
 D 3.044375 M 512: Newton call 3 of at most 14
+  newton 0: |F| 3.01e-28 |dz| 5.20e-14 lam 0.00781 dDelta -1.04e-31 Delta 2.441488095993582 piv 5.3e-11..3.5e+01  t 7410.9s
+D 3.044375 M 512: Newton call 4 of at most 14
+/Users/nathan/Source/choptuik-large-d-raw/I1231-mm5/tools/lowd_lift.sh: line 40: 85902 Terminated: 15          perl -e 'alarm shift @ARGV; exec @ARGV' "$(cap "$M")" nice -n 10 "$PY" -u highm_check.py lift --M="$M" --start="$prev" --threads="$THREADS" --tag="$TAG" --out="$O/out/lift_D$D.jsonl" --no_dtau_timing
