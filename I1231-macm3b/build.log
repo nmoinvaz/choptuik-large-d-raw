@@ -1,0 +1,94 @@
+2026-12-09 19:49:07 UTC build start, b99932915
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded multisolver v0.3.3
+  Downloaded multidouble v6.10.0
+🍹 Building a mixed python/rust project
+🐍 Found CPython 3.14 at /Users/nathan/Source/venv-macm3-i1231b/bin/python
+🔗 Found pyo3 bindings
+📡 Using build options features from pyproject.toml
+💻 Using `MACOSX_DEPLOYMENT_TARGET=11.0` for aarch64-apple-darwin by default
+   Compiling target-lexicon v0.13.5
+   Compiling autocfg v1.5.1
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling proc-macro2 v1.0.107
+   Compiling crossbeam-deque v0.8.8
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling rayon-core v1.13.0
+   Compiling num-traits v0.2.19
+   Compiling libc v0.2.191
+   Compiling pyo3-macros-backend v0.30.1
+   Compiling pyo3-build-config v0.30.1
+   Compiling pyo3-ffi v0.30.1
+   Compiling pyo3 v0.30.1
+   Compiling matrixmultiply v0.3.11
+   Compiling either v1.19.0
+   Compiling heck v0.5.0
+   Compiling rawpointer v0.2.1
+   Compiling numpy v0.30.0
+   Compiling once_cell v1.21.4
+   Compiling rustc-hash v2.1.3
+   Compiling syn v3.0.9
+   Compiling rayon v1.12.0
+   Compiling num-integer v0.1.47
+   Compiling num-complex v0.4.6
+   Compiling ndarray v0.17.2
+   Compiling multidouble v6.10.0
+   Compiling pyo3-macros v0.30.1
+   Compiling multisolver v0.3.3
+   Compiling multishoot v5.3.2
+   Compiling hpkernel v0.1.0 (/Users/nathan/Source/choptuik-i1231m3b/hp)
+    Finished `release` profile [optimized] target(s) in 7m 46s
+📦 Built wheel for CPython 3.14 to /Users/nathan/Source/choptuik-i1231m3b/hp/dist/hpkernel-0.1.0-cp314-cp314-macosx_11_0_arm64.whl
+Processing ./dist/hpkernel-0.1.0-cp314-cp314-macosx_11_0_arm64.whl
+Installing collected packages: hpkernel
+Successfully installed hpkernel-0.1.0
+
+[notice] A new release of pip is available: 26.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Collecting multidouble @ git+https://github.com/nmoinvaz/multidouble@83b743f0d454e5247fc60cae84afa8216aaf1911#subdirectory=python
+  Cloning https://github.com/nmoinvaz/multidouble (to revision 83b743f0d454e5247fc60cae84afa8216aaf1911) to /private/var/folders/m_/65l7643s45q98wwx2yrwhhjm0000gn/T/pip-install-xh9m1wrx/multidouble_6c7b2b2be90c462299bcd19ed7c038c9
+  Running command git clone --filter=blob:none --quiet https://github.com/nmoinvaz/multidouble /private/var/folders/m_/65l7643s45q98wwx2yrwhhjm0000gn/T/pip-install-xh9m1wrx/multidouble_6c7b2b2be90c462299bcd19ed7c038c9
+  Running command git rev-parse -q --verify 'sha^83b743f0d454e5247fc60cae84afa8216aaf1911'
+  Running command git fetch -q https://github.com/nmoinvaz/multidouble 83b743f0d454e5247fc60cae84afa8216aaf1911
+  Running command git checkout -q 83b743f0d454e5247fc60cae84afa8216aaf1911
+  Resolved https://github.com/nmoinvaz/multidouble to commit 83b743f0d454e5247fc60cae84afa8216aaf1911
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: multidouble
+  Building wheel for multidouble (pyproject.toml): started
+  Building wheel for multidouble (pyproject.toml): finished with status 'done'
+  Created wheel for multidouble: filename=multidouble-6.10.0-cp314-cp314-macosx_11_0_arm64.whl size=1411669 sha256=26e2517aa2d5ff802e663484b46b93738d5d7e5263e6e9cac3d10d3b1449c17c
+  Stored in directory: /Users/nathan/Library/Caches/pip/wheels/70/72/6d/bfae6b3bab234e78375cab38a98e4b9bae01a0214e8e9b3c80
+Successfully built multidouble
+Installing collected packages: multidouble
+Successfully installed multidouble-6.10.0
+
+[notice] A new release of pip is available: 26.0 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+hpkernel neon multidouble neon
+      500.85 real      1357.83 user        15.50 sys
+          8347090944  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             4377623  page reclaims
+               17547  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                 149  messages sent
+                1931  messages received
+                 150  signals received
+                5928  voluntary context switches
+              350432  involuntary context switches
+           108819177  instructions retired
+            53378439  cycles elapsed
+             2408808  peak memory footprint
+2026-12-09 19:57:28 UTC build end, rc 0
