@@ -1,0 +1,14 @@
+M 320 D 3.022 copy   from ('3.024', '3.026', '3.028'): |dz| 2.2125e+02 (without Delta 2.2125e+02), max-abs 8.2515e+01 at p1 harmonic 1, dDelta -2.282e-02
+M 320 D 3.022 secant from ('3.024', '3.026', '3.028'): |dz| 2.2842e+01 (without Delta 2.2842e+01), max-abs 1.1327e+01 at p1 harmonic 1, dDelta -9.064e-04
+M 320 D 3.022 quad   from ('3.024', '3.026', '3.028'): |dz| 6.0992e+01 (without Delta 6.0992e+01), max-abs 2.9684e+01 at p1 harmonic 1, dDelta -2.561e-03
+M 320 D 3.020 copy   from ('3.022', '3.024', '3.026'): |dz| 2.4748e+02 (without Delta 2.4748e+02), max-abs 9.6704e+01 at p1 harmonic 1, dDelta -2.382e-02
+M 320 D 3.020 secant from ('3.022', '3.024', '3.026'): |dz| 2.7804e+01 (without Delta 2.7804e+01), max-abs 1.4189e+01 at p1 harmonic 1, dDelta -9.990e-04
+M 320 D 3.020 quad   from ('3.022', '3.024', '3.026'): |dz| 7.3428e+01 (without Delta 7.3428e+01), max-abs 3.6843e+01 at p1 harmonic 1, dDelta -2.812e-03
+check 1, D 3.022 copy: 2.2125e+02 against dh610's 2.2125e+02, rel 0.0e+00: pass
+check 1, D 3.022 secant: 2.2842e+01 against dh610's 2.2842e+01, rel 0.0e+00: pass
+check 1, D 3.022 quad: 6.0992e+01 against dh610's 3.9476e+00, rel 1.4e+01: MISS
+check 1, D 3.020 copy: 2.4748e+02 against dh610's 2.4748e+02, rel 0.0e+00: pass
+check 1, D 3.020 secant: 2.7804e+01 against dh610's 2.7804e+01, rel 0.0e+00: pass
+check 1, D 3.020 quad: 7.3428e+01 against dh610's 5.3905e+00, rel 1.3e+01: MISS
+check 2, planted quadratic in D: parabola misses by 9.748e-05: MISS
+mutation (a,b swapped): checks FIRED 3
