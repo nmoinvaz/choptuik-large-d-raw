@@ -1,0 +1,19 @@
+  R1 PASS: products 1-5 rr [0.00015193463358669716, 1.5056485765498118e-07, 2.7430495499512492e-18, 4.37615157638365e-26, 2.8713633582754983e-32], dDelta -4.958699869359814e-27, first judge at product 5 reads 1.75210337344705e-22 (A: 1.75210337344705e-22)
+  C3 PASS: 11 records, 1 state(s), 1 max|F|
+  R3 R_At PASS: last judged rho 2.046258e-35, trueres rho_c140 2.046258e-35 of the saved step, rho_c130 2.0462571173109355e-35, dDelta solve -4.9586998693597804e-27 step -4.9586998693597804e-27
+  R_At: 6 products, 2 judges, true_converged True, true_stalled False, capped False; rr 1.3929496438469773e-35, dDelta -4.9586998693597804e-27
+      judge 0: product 5, rr 2.871e-32, rho 1.752e-22, dDelta -4.958699869359814e-27; after the replacement rr 1.256e-24, update 2.358e-15, dDelta -4.958699869359818e-27, 377.1 s
+      judge 1: product 6, rr 1.393e-35, rho 2.046e-35, dDelta -4.9586998693597804e-27; no replacement, 374.51 s
+  C1 PASS: control s_At x 1.001: rho 0.0009999999999998899 against float(1.001) - 1 = 0.0009999999999998899 +- 2.17e-19, and 4.89e+31 x rho
+  R3 R_seqt PASS: last judged rho 6.693987e-03, trueres rho_c140 6.693987e-03 of the saved step, rho_c130 0.0066939867100689375, dDelta solve -2.2358705327456273e-26 step -2.2358705327456273e-26
+  R_seqt: 22 products, 4 judges, true_converged False, true_stalled True, capped False; rr 9.334746337905704e-35, dDelta -2.2358705327456273e-26
+      judge 0: product 18, rr 1.133e-32, rho 6.694e-03, dDelta -2.2358705327455252e-26; after the replacement rr 1.257e-05, update 5.756e-03, dDelta -2.2385062268436098e-26, 385.64 s
+      judge 1: product 20, rr 5.946e-35, rho 6.694e-03, dDelta -2.235870532745559e-26; after the replacement rr 4.513e-18, update 3.767e-12, dDelta -2.235870532745589e-26, 383.64 s
+      judge 2: product 21, rr 4.945e-35, rho 6.694e-03, dDelta -2.2358705327455932e-26; after the replacement rr 6.690e-28, update 3.767e-12, dDelta -2.2358705327456273e-26, 374.12 s
+      judge 3: product 22, rr 9.335e-35, rho 6.694e-03, dDelta -2.2358705327456273e-26; no replacement, 378.54 s
+  C2 PASS: control s_seqt x 1.001: rho 0.0067753497630833655 against float(1.001) - 1 = 0.0009999999999998899 +- 6.70e-03, and 1.01 x rho
+  I1 PASS: |J (s_At - s_seqt)|/|F| 6.6940e-03 within [6.6940e-03, 6.6940e-03]
+  I2 PASS: |J (s_At - s_A)|/|F| 1.7521e-22 within [1.7521e-22, 1.7521e-22]
+  R2 (not a check): R_seqt product 18 rr 1.1332235167181973e-32 (record 1.1332235167181973e-32), dDelta -2.2358705327455252e-26 (record -2.2358705327455252e-26), difference +0.000e+00
+outcome: one reaches (At): the numbers for each, no agreement claim; next: report, stop for t5; dDelta At -4.9586998693597804e-27, seqt -2.2358705327456273e-26
+check PASS
