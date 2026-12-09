@@ -8,3 +8,5 @@ to |F| < 1e-20, 10 threads, nice 10, cap 14 h from the first call of 3.017 (`cap
 - `run_m317.sh D "Z1 Z2 Z3" K3`: waits for 6 GB of MemAvailable before the start (a gate, nothing is stopped mid-run), runs the sign and zero build
   controls (each must exit 1), then `drive_m317.py`.
 - `drive_m317.py`: `march_rn.py` with `--tol 1e-20` appended to its pilot.py calls (solve and replan). Nothing else changes.
+- D 3.017's `run.out` logs "control ... rc 0" for both controls: that script version read `$?` after `$(date)`. Both builds ended `B1: FAIL`
+  (`m317_sign_build.out`, `m317_zero_build.out`), which is the exit 1. The script reads the exit code first from D 3.016 on.

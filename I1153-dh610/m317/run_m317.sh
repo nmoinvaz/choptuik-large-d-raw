@@ -20,7 +20,8 @@ cd $HOME/Source/choptuik-1153-renode/hp || exit 1
 echo "$(date -u '+%Y-%m-%d %H:%M:%S') UTC D $D start, rev $(git rev-parse --short=8 HEAD), cap left $left s" >> $O/run.out
 for mu in sign zero; do
   nice -n 10 $PY -u i1153/march_rn.py --build $O $Z $D --tag m317_$mu --threads 10 --mutate $mu --refs $LIVE-push > $O/m317_${mu}_build.out 2>&1
-  echo "$(date -u '+%Y-%m-%d %H:%M:%S') UTC control $mu rc $? (must be 1)" >> $O/run.out
+  crc=$?
+  echo "$(date -u '+%Y-%m-%d %H:%M:%S') UTC control $mu rc $crc (must be 1)" >> $O/run.out
 done
 timeout $left nice -n 10 $PY -u $R/drive_m317.py $O $Z $D --tag m317 --threads 10 --k3 $K3 --margin_min 2.8e-4 --refs $LIVE-push >> $O/run.out 2>&1
 rc=$?

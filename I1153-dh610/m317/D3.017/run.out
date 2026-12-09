@@ -1,0 +1,45 @@
+2026-12-09 19:50:20 UTC D 3.017 start, rev a449041d, cap left 50400 s
+2026-12-09 19:51:10 UTC control sign rc 0 (must be 1)
+2026-12-09 19:51:44 UTC control zero rc 0 (must be 1)
+19:51:45 UTC D 3.017 from 3.018;3.019;3.02: P3 6.0000e-09, predicted start |F| 0.0168 (K3 2.8e+06)
+19:51:45 UTC $ /home/nathan/Source/venv-1153/bin/python3 /home/nathan/Source/choptuik-1153-renode/hp/i1153/march_rn.py --build /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m317/D3.017 /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m318b/m318br_D3.0180_M320.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m319/m319r_D3.0190_M320.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/march/mqfr_D3.0200_M320.npz 3.017 --tag m317 --threads 10 --eps0 0.0005 --kmax 80 --refs /home/nathan/Source/choptuik-large-d-raw-push
+19:51:45 m317s_D3.0170_M320: D 3.017, Delta0 2.165568819308, from ['m318br_D3.0180_M320.npz', 'm319r_D3.0190_M320.npz', 'mqfr_D3.0200_M320.npz'], eps0 0.0005, kmax 80, mutate none, rev a449041d
+19:52:16 the predicted state marched in Z1's chart over [0.005, 0.02]: 1719 plan points (18 s)
+19:52:17 Z1's chart on the predicted state: model margin 4.1652e-04, min(c - x) -1.7707e-03, min x_xi 0.861
+19:52:17 design eps0 0.0005: raise f 0.000e+00, model margin 5.7361e-04 (1.15 eps0) at xi 0.01095 theta index 65, min(c - x) -1.7707e-03, min x_xi 0.831, max|h| 8.230e-04, omega max|h'| 1.115e-02
+19:52:17 B1: pass: model margin 5.7361e-04 (bar 4.0000e-04), min x_xi 0.831 (bar 0.2)
+19:52:43 plan on the true chart: 1718 steps in x -> 1720 in xi (20 s)
+19:53:31 kernel on the new chart: 1720 tilted steps (plan predicted state), |F| 1.410e-02, margin 5.7361e-04, min(c - x) -1.7707e-03, <c-x> 0.0210, end rel 5.50e-04 (75 s)
+19:53:31 B2: pass: kernel margin 5.7361e-04 (bar 3.5000e-04), model 5.7361e-04, difference 8.63e-10 (bar 5.0e-05)
+19:53:31 m317s_D3.0170_M320: written, checks passed, 106 s
+19:53:32 UTC $ /home/nathan/Source/venv-1153/bin/python3 /home/nathan/Source/choptuik-1153-renode/hp/i1153/pilot.py /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m317/D3.017/m317s_D3.0170_M320.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m317/D3.017 --it_max 12 --tag m317 --threads 10 --start_max 0.4 --min_cut 2 --gate_calls 3 --gate_F 1e-3 --tol 1e-20
+19:53:32 m317_D3.0170_M320: /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m317/D3.017/m317s_D3.0170_M320.npz, mutate none, threads 10, A 0.00145, hp rev a449041d
+19:54:14 state 0: |F| 1.41e-02 Delta 2.1655688193080000 (-4.81e-17); 1720 tilted steps, margin 5.736e-04, min(c-x) -1.771e-03, <c-x> 0.0210, end rel 5.50e-04 (36 s)
+19:54:14 Newton call 1 of at most 12
+  newton 0: |F| 1.41e-02 |dz| 8.83e-01 lam 1 dDelta -1.20e-04 Delta 2.165448695769538 piv 3.8e-05..1.3e+01  t 2952.3s
+20:44:22 state 1: |F| 8.18e-05 Delta 2.1654486957695380 (-1.86e-16); 1720 tilted steps, margin 5.743e-04, min(c-x) -1.770e-03, <c-x> 0.0210, end rel 6.85e-06 (56 s)
+20:44:22 Newton call 2 of at most 12
+  newton 0: |F| 8.18e-05 |dz| 4.53e-01 lam 1 dDelta +1.09e-05 Delta 2.165459640562780 piv 3.9e-05..1.3e+01  t 3110.6s
+21:36:43 state 2: |F| 1.09e-07 Delta 2.1654596405627804 (+1.20e-16); 1720 tilted steps, margin 5.742e-04, min(c-x) -1.770e-03, <c-x> 0.0210, end rel 4.35e-09 (31 s)
+21:36:43 Newton call 3 of at most 12
+  newton 0: |F| 1.09e-07 |dz| 1.62e-04 lam 1 dDelta +2.98e-10 Delta 2.165459640860691 piv 3.8e-05..1.8e+01  t 3013.7s
+22:27:24 state 3: |F| 6.45e-13 Delta 2.1654596408606905 (-1.61e-16); 1720 tilted steps, margin 5.742e-04, min(c-x) -1.770e-03, <c-x> 0.0210, end rel 3.27e-15 (26 s)
+22:27:24 Newton call 4 of at most 12
+  newton 0: |F| 6.45e-13 |dz| 4.48e-09 lam 1 dDelta +2.07e-14 Delta 2.165459640860711 piv 3.8e-05..1.8e+01  t 2955.7s
+23:17:10 state 4: |F| 3.68e-20 Delta 2.1654596408607110 (+9.78e-17); 1720 tilted steps, margin 5.742e-04, min(c-x) -1.770e-03, <c-x> 0.0210, end rel 1.66e-24 (31 s)
+23:17:10 Newton call 5 of at most 12
+  newton 0: |F| 3.68e-20 |dz| 2.11e-17 lam 1 dDelta +7.28e-22 Delta 2.165459640860711 piv 3.8e-05..1.8e+01  t 2315.1s
+23:56:02 state 5: |F| 5.38e-28 Delta 2.1654596408607110 (+9.78e-17); 1720 tilted steps, margin 5.742e-04, min(c-x) -1.770e-03, <c-x> 0.0210, end rel 1.78e-31 (16 s)
+23:56:02 |F| 5.38e-28 < 1e-20: no Newton call
+23:56:11 the converged state's own plan: 1652 tilted steps, 1720 used
+23:56:11 m317_D3.0170_M320: tol, converged True, Delta 2.1654596408607110636430328469196807003997125294000, |F| 5.38e-28, 5 steps, 14559 s
+23:56:11 UTC measured 0.0141, K3 2.35e+06 (predicted 0.0168, ratio 0.84); 1720 steps used, own plan 1652, margin 5.7422e-04, 5 calls
+23:56:11 UTC $ /home/nathan/Source/venv-1153/bin/python3 /home/nathan/Source/choptuik-1153-renode/hp/i1153/pilot.py /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m317/D3.017/m317_D3.0170_M320.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m317/D3.017 --replan --tag m317r --threads 10 --tol 1e-20
+23:56:11 m317r_D3.0170_M320: /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m317/D3.017/m317_D3.0170_M320.npz, mutate none, threads 10, A 0.00145, hp rev a449041d
+23:56:28 replan at the state: 1720 tilted steps -> 1652 (11 s), A 0.00145
+23:56:50 state 0: |F| 5.38e-28 Delta 2.1654596408607110 (+9.78e-17); 1652 tilted steps, margin 5.742e-04, min(c-x) -1.770e-03, <c-x> 0.0210, end rel 2.10e-31 (22 s)
+23:56:50 |F| 5.38e-28 < 1e-20: no Newton call
+23:57:03 the converged state's own plan: 1652 tilted steps, 1652 used
+23:57:03 m317r_D3.0170_M320: tol, converged True, Delta 2.1654596408607110636430328469196807003997125294000, |F| 5.38e-28, 0 steps, 51 s
+23:57:03 UTC ladder 3.017 converged
+2026-12-09 23:57:03 UTC D 3.017 rc 0

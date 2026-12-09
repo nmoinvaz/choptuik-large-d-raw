@@ -6,7 +6,7 @@ Method of the predictions: P3 = (D-D1)(D-D2)(D-D3), K3 = start |F| / P3 (measure
 
 ## D 3.017 from the parabola through 3.018 (`m318b/m318br_D3.0180_M320.npz`), 3.019 (`m319/m319r_D3.0190_M320.npz`), 3.020 (`march/mqfr_D3.0200_M320.npz`)
 
-Written 2026-12-09 about 20:00 UTC before the run. P3 = (-1e-3)(-2e-3)(-3e-3) = -6.0e-9. Tag m317, folder `D3.017/`, K3 2.8e6, tolerance 1e-20.
+Written 2026-12-09 19:50 UTC, pushed at 705b91e75 before the run. P3 = (-1e-3)(-2e-3)(-3e-3) = -6.0e-9. Tag m317, folder `D3.017/`, K3 2.8e6, tolerance 1e-20.
 
 | quantity | prediction | wrong if |
 |---|---|---|
@@ -20,3 +20,42 @@ Written 2026-12-09 about 20:00 UTC before the run. P3 = (-1e-3)(-2e-3)(-3e-3) = 
 | converged margin_min | 5.75e-4 (5.6 to 5.9e-4); stop below 2.8e-4 | |
 | replan at the own plan | 0 calls, p 0.8 | |
 | wall per call | 1000 s (700 to 1500) at 10 threads beside D 32000's 8 | |
+
+## D 3.017: scored (2026-12-09 23:57 UTC; unit `i1153m317_3017`, 10 threads, hp rev a449041d)
+
+Converged, Delta 2.16545964086071106364, |F| 5.38e-28 in 5 calls (reason tol). The replan at the own plan (1652 steps) did 0 calls. Both build controls fired (B1: FAIL).
+
+| quantity | predicted | measured |
+|---|---|---|
+| start \|F\| | 0.0168 (0.011 to 0.027) | 0.01410 (inside; K3 2.35e6 against 2.8e6) |
+| first \|dz\| | 0.85 (0.4 to 2) | 0.883 (inside) |
+| \|F\| after call 1 | 6e-5 (2e-5 to 3e-4) | 8.18e-5 (inside) |
+| outcome | converges, p 0.8 | converged |
+| calls | 4 with p 0.55, 5 with 0.3 | 5: \|F\| 8.18e-5, 1.09e-7, 6.45e-13, 3.68e-20 (above 1e-20), 5.38e-28; dz 0.883, 0.453, 1.62e-4, 4.48e-9, 2.11e-17 |
+| converged Delta | 2.16555 (2.16545 to 2.16562) | 2.1654596409 (inside, 9.0e-5 below the centre: the increment per 0.001 rose to 0.012918 from 0.012609, not fell as the trend had it) |
+| pivot | 4.0e-5 (3.0 to 5.0e-5) | 3.8e-5 (inside) |
+| margin | 5.75e-4 (5.6 to 5.9e-4) | 5.742e-4 (inside) |
+| replan | 0 calls, p 0.8 | 0 calls |
+| wall per call | 1000 s (700 to 1500) | 2952, 3111, 3014, 2956, 2315 s (outside, 2 to 3 times over: D 32000's 8 threads run beside, load 10 to 16 on 20 threads) |
+
+First |dz| per 1e-8 of P3: 0.79 (3.019), 1.11 (3.018), 1.47 (this, P3 6.0e-9). K3: 1.59e6, 2.34e6, 2.35e6.
+Delta increments per 0.001, centred at 3.0195, 3.0185, 3.0175: 0.012317, 0.012609, 0.012918 (second differences 2.92e-4, 3.09e-4).
+
+## D 3.016 from the parabola through 3.017 (`D3.017/m317r_D3.0170_M320.npz`), 3.018 (`m318b/m318br_D3.0180_M320.npz`), 3.019 (`m319/m319r_D3.0190_M320.npz`)
+
+Written 2026-12-09 23:58 UTC before the run. P3 = (-1e-3)(-2e-3)(-3e-3) = -6.0e-9 again. Tag m317, folder `D3.016/`, K3 2.4e6, tolerance 1e-20.
+
+| quantity | prediction | wrong if |
+|---|---|---|
+| start \|F\| | 0.0144 (0.011 to 0.019) | outside |
+| first Newton \|dz\| | 1.0 (0.5 to 2) | above 2.5 |
+| \|F\| after call 1 | 8e-5 (2e-5 to 3e-4) | above 1e-3 stops (gate) |
+| outcome | converges to 1e-20 with probability 0.85; floor_cut stop 0.07; margin or other 0.08 | |
+| calls | 4 with probability 0.4 (call 4 ended at 3.7e-20 at 3.017 and 8.6e-23 at 3.018), 5 with 0.45, other 0.15 | |
+| converged Delta | 2.15222 (2.15214 to 2.15230) | outside: a second difference of 3.2e-4 per step fails |
+| first-Jacobian pivot | 3.8e-5 (3.0 to 4.8e-5) | below 1e-6 stops |
+| converged margin_min | 5.75e-4 (5.65 to 5.85e-4); stop below 2.8e-4 | |
+| replan at the own plan | 0 calls, p 0.85 | |
+| wall per call | 2800 s (2200 to 3200) while D 32000 runs | |
+
+The cap (14 h from 19:50 UTC, ends 09:50 UTC 10 Dec) then ends the march during 3.015 or 3.014: at about 4 h per D, 3.016 ends about 04:00, 3.015 about 08:00, 3.014 about 12:00.
