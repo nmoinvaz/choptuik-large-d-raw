@@ -159,3 +159,39 @@ the same centers and the same scale was within 10% (section 5, rule 3) and the s
 - G. A. Baker Jr and P. Graves-Morris, Pade Approximants, 2nd ed., CUP (1996): cited in the repository, not used here.
 - R. de Prony (1795), the recurrence for sums of exponentials: *(unverified)*.
 - Bibliographic notes go to `notes/LIT_REVIEW.md` and `notes/REF_CHECK.md` with the results, not before.
+
+## 10. Amendment 1 (2026-12-09 00:03 UTC, before any real fit)
+
+The plants of sections 5 and 7 were first run on development seeds 1, 2 and 3 (`dev/`, the first version of the output in
+`dev/old/`), outside the official seeds 11, 12, 13. They showed what follows. Each item names the statement above that it replaces.
+The official plants are run after this commit, on seeds 11, 12, 13, with the settings below.
+
+1. **A's tolerance (replaces the 5%, 10% and the alpha test of section 3 and pass rule 1).** On P1 the median R/(D_j - 3) is
+   1.026, 1.012, 0.989, 0.959, 0.949 at D_j = 10, 14, 20, 28, 40, the same on all three seeds to three digits: the noise (sigma 1e-16 to
+   2e-15) does not move A, the bias is deterministic. The plant with the branch at 3 only (1.6 + 0.12 sqrt(D - 3)) gives 1.000 at the same
+   centers, spread at most 2.6%, so the cause is the branch at D = -16 (26 and 56 away from D_j = 10 and 40, against 7 and 37 for the branch
+   at 3). The largest bias is 0.051. Rule: TAU = 0.08. *Consistent*: median R/(D_j - 3) within TAU of 1 and every choice within 2 TAU. *Smaller*:
+   median below 1 - TAU and at least 2/3 of the choices below 1 - TAU. Alpha is reported with its spread and is not in the verdict: on P1 it runs
+   from 0.1 to 1.2 over the centers and k0. The real Delta has the branch at -16 too (#1205), so each real ratio is reported next to P1's
+   at the same center.
+2. **Fit choices.** A: k0 in {4, 6}, as before; K = n - 1 and n - 3 give the same R to three digits (the weights put the fit at k of about 10
+   or less), kept. A model-error floor in the ratio's weights (1/k^3) was tried and dropped: the spread over choices grew to a factor 76.
+   B: k0 in {4, 6, 8}, with a model-error floor in the recurrence's weights, sigma_k^2 + (|e_{k+1}|/k^2)^2 (without it the coefficients of
+   low k, known to 1e-17, outweigh the 1/k^2 error of the asymptotic form and the weighted residual is 50 sigma). B's center is
+   reported where at least 6 of its 36 choices survive (not 12: most choices lack k at the small windows).
+3. **Pass rule 2 (B on P1)** becomes: B claims nothing, and its D_0 at D_j = 10, 14, 20 lies within 3.8 of -16 (dev: -14.0 + 1.0i, -13.9 + 1.2i,
+   -14.0 + 1.5i; at 28 and 40 it drifts to -13 + 1.8i and -11 + 3.2i, reported).
+4. **`noweights` (section 7).** At D >= 8 every row's sigma is the floor 1e-16 (D 40 and up: the file's 2e-15), so the weights are uniform and
+   `noweights` leaves P1 unchanged there. It is reported on P1, not required. The control moves to a window of mixed sigma (alternating
+   rows of 1e-16 and noise of 1e-9: weighted fit error 1.5e-16, unweighted 2.8e-10) in `--selftest`, which the weights must pass.
+   `scramble` stays required on P1. `nofloor` (B without its floor) is reported.
+5. **`nohilo`.** The split cuts the misfit of an exact cubic from 11.6 to 4.1 sigma at sigma 1e-18 (about a factor 3), not to zero:
+   la.lstsq returns float64 coefficients, whose spacing for a coefficient of 0.2 is 3e-17. That grid, not the right-hand side, is the
+   limit that makes 1e-16 the floor of sigma. The control is in `--selftest`.
+6. **Centers.** P1 is undetermined at D_j = 4 (windows of fewer than 12 rows, or n < 8: the rows are 0.25 apart from D 4 to 5 and
+   sigma is 1e-9 there), at 6 and at 8 (ratio range 0.93 to 1.48). They are run on the real data and reported as undetermined with these
+   counts; the real fit's centers are 10, 14, 20, 28 and 40, which are the five that rule 1 needs.
+7. **Rule 3 (the pair).** The dev scan (seed 1) says A and B both fail it at 1e-10, as predicted in section 3, and also at 1e-2 (a pair
+   of 8% of the base signal at D 10): A's R at D_j = 10 is +42% off, in the wrong direction, and no circle of P2a is smaller; B places P2a
+   at 5.5 + 2.0i from D_j = 10, and at 5.0 + 0.0i from 14, with nothing at the other centers, so no 3 centers agree. The official scan adds
+   the scales 1e-2 and 1e-3 to section 5's list. The dev-seed results guide nothing in the real fits beyond the settings above.
