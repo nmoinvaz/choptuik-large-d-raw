@@ -13,9 +13,4 @@ Layout:
 - `a10/plants/` step 2: one JSON per (plant, seed, form); `a10/plants_*.csv` the tables.
 - `a10/real/`  step 3.
 - `readings.md` the readings fixed before the plants were run.
-
-## Result (2026-12-09)
-
-Plants: `a10/plants_table.out` (pooled reading; the controls did not fire, see readings.md). Real data: `a10/real/report.md`.
-P, Pinf, R2 only. Chosen by the registered rule: P (RMS r 2.06, |r| <= 3 at 89.0% of the 118, below 95%): main stays on A7.
-Scripts: `scripts/`; python-flint 0.9.0, FLINT 3.6.0.
+- `a10p/` the final fits of form P at K 48 and K 56 (`refit_K*.json`, `.log`), the check of main's evaluator (`p0check/`), written by `scripts/a10p_finalize.py` into the code repo's `hp/data` (branch `wip/i1206-a10p`, head 89393050).
