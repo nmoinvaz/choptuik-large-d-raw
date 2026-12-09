@@ -335,3 +335,16 @@ Post hoc, no verdict (made after seeing the plant output; `dip2/dip2_summary.md`
 exact mp QR, has a LOO rms of 1.55e5 sigma at n = 8 (absolute 1.07e-8, set by the six rows of sigma near 1e-8). The five rows with sigma at most 1.4e-15 (D 3.1, 3.1125, 3.15, 3.25, 3.3) carry the LOO at the rule's n (3.1e9 to 4.0e11 sigma). Reading, not separately tested: most of their neighbours are far less precise, so leaving one out is predicted from rows with much larger sigma. The first dip's LOO item (section 8) fails for the same reason, whatever its model error; its c0 truth outside the spread
 (1.4501 to 1.5260 against 1.6) is a separate failure and stays. The leverage cap (H < 1 - 1e-9) fires in exact arithmetic too (the exact H of the base choice is 0.999999999 or more from n = 5), so the rule's stop at n = 4 is not only `la`'s covariance.
 A further redesign would need a statistic that can pass on an exact model: it is t5's decision and is not run here.
+
+## 17. Post hoc: the first dip's peak truth was the plant's local minimum (2026-12-09 00:40 UTC; found while writing the final report; no criterion changes)
+
+I checked the first design's plant truth (section 8) against F' directly. `dip_truth()` of the first design (commit c8eedd48) took
+`mp.findroot(F'(s), 0.9)`, and the root it returned, D 3.75178 (value 1.755579, `dip/dip.json`, `plant_truth`), is the local **minimum** of F
+(F' goes from - to + there). The maximum is at D 3.59896, value 1.755795 (`dip_truth` since the redesign, which scans for it; F' evaluated
+at 3.5, 3.59896, 3.7, 3.75178, 3.8, 4.0 in mp: 0.0137, -2.3e-7, -0.00178, -2.4e-8, 0.00263, 0.0174).
+
+Effect on the first dip's registered items: the peak-D spread 3.58826 to 3.63833 contains the maximum (it excluded the minimum); the peak-value spread
+1.75589 to 1.75605 excludes the maximum (1.755795) as it excluded the minimum (1.755579). The first dip stays **FAILED as registered**: its c0 truth
+(1.6 against 1.45011 to 1.52598) and its LOO item (2.95e12 sigma) fail on their own, and its peak value is excluded under either truth. The
+section 8 text and `dip/` are left as made. The redesign's truths (section 15: c0, c1; the peak reported as an extrapolation) are not affected.
+Reported to t5 with the final report.
