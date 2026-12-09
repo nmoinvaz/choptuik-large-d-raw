@@ -1,0 +1,22 @@
+cost per solve (march rows; the refine seconds are in the logs)
+  N48: 7 ok, 1 failed; ok seconds min/median/max 144/191/268; s per iteration (ok) 24.1; failed seconds [277]
+  N64: 6 ok, 5 failed; ok seconds min/median/max 186/322/479; s per iteration (ok) 42.9; failed seconds [832, 272, 349, 1054, 603]
+N 64 against N 48 at the N 64 march points: N 48 = cubic through its four nearest converged points
+  control (N 64 cubic from four neighbours vs the solve at 3.684082): 2.23e-05  (must be well below the N 64 - N 48 change)
+  D 3.664307  N64 3.462646716419  N48 interp 3.464262735891  N64-N48 -1.616e-03
+  D 3.684082  N64 3.464250124421  N48 interp 3.465747059513  N64-N48 -1.497e-03
+  D 3.697266  N64 3.465176147965  N48 interp 3.466497035668  N64-N48 -1.321e-03
+A22 rate criterion r = |D48 - D64| / |D32 - D48|; controls
+  D 5: e32 9.56e-05 e48 2.89e-06 e64 1.32e-07  r 2.981e-02
+  D 4: e32 8.45e-03 e48 2.02e-04 e64 3.81e-05  r 1.985e-02
+  D 3.75: e32 1.53e-02 e48 9.71e-04 e64 1.24e-04  r 5.915e-02
+  (a) r(4.0) within a factor 3 of r(3.75) [r(3.5) needs N 64 at 3.5, not reached]: ratio 2.98 -> PASS
+  (a') r(5) within a factor 3 of r(4.0): ratio 0.67 -> PASS
+N for e = 1e-4 from the (48, 64) pair: e = A exp(-b N)
+  D 4: b 0.104  N(1e-4) 54.7
+  D 3.75: b 0.128  N(1e-4) 65.7
+  D 3.5 from the (32, 48) pair only: b 0.121  N(1e-4) 85.5 (the same pair gives 4: 51.0, 3.75: 61.2 where the (48, 64) pair gives 54.7, 65.7)
+  extrapolated to Re D 3.5: linear 77, log-linear 79
+  extrapolated to Re D 3: linear 99, log-linear 114
+  extrapolated to Re D 2.5: linear 121, log-linear 164
+  (two points: the spread of the two forms is the only error estimate; it is not an enclosure)

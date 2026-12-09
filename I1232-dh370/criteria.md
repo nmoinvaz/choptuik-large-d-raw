@@ -330,3 +330,81 @@ Predictions (before any run; one thread, nice 10, load 15):
   at y 1/32 to 1, 3-4 iterations a solve to y 0.5), and the on-cut solves have no real solution to start from. Open for t5: whether the up march can be
   continued from Re D > 3 into Re D < 3 at small y (the cut side) and how a state there is told from a valley point (the N change: the valley points move
   by 1e-2 between N 32 and 48, the real branch by 1e-4).
+- A19 (2026-12-09 03:33 UTC, t5's two approved proposals; criteria and predictions before any run; code: classify.py, --halve_its of march_path.py, wip/i1232):
+  C1 is recorded as FAILED, cause: every descent from 5+1i lands on a root whose Delta moves by 1e-2 and more from N 32 to N 48 (2.5e-2 at the first
+  landing, which has a complex Delta 3.2116-0.0187i at real D 5; the real root moves 9.3e-5), A15 (a)-(c) and A18.
+  Classifier (classify.py, --selftest with the mutation 'invert' that must fail a control): the refinement N 32 -> N 48 (refine_c.py, cut 1e-9, --maxit 40, floor rule
+  max|F| < 1e-6) is converged or it is UNCONVERGED (not classified, and a stop). Converged: |Delta_48 - Delta_32| <= 1e-3 BRANCH, >= 1e-2 SPURIOUS, between UNDECIDED.
+  Controls: real D 5 root (9.27e-5) BRANCH, landing root of A18 (2.52e-2) SPURIOUS, C1b landing (D 5, 3.1563-0.0415i at N 32) SPURIOUS (run first, N 48, one thread).
+  Up march (chain_A_branch.sh), N 32, march_path.py with --halve_its 8 (a converged solve of more than 8 iterations halves the NEXT sub-step; the point is kept;
+  my reading of "halves the step"), floor rule as before, --maxit 24, h_re 0.25, h_im 0.1, h0 0.1, grow_its 8:
+  real D 5 (state inputs/march_N32_real_to5_D5_+0.npz) along the real axis to D 3.5; check at 3.5: |Im Delta| < 1e-13 and Delta - formula (K 56 Taylor, refine_c's Delta_f)
+  compared with the N 48 value; N 48 refinement and classification at (3.5, 0) as a control (must be BRANCH); then 3.5 -> 3.5+0.3i, then at y 0.3 to Re D 3.0, 2.75, 2.5.
+  At each of (3.5,0.3), (3.0,0.3), (2.75,0.3), (2.5,0.3): N 48 refinement from the N 32 state, classify, record Delta_32, Delta_48, the formula value and both
+  differences (not quoted as a result). The leftward march stops at the first checkpoint that is not BRANCH (spurious, undecided, unconverged) and reports where.
+  y 0.15 only if y 0.3 reaches 2.5+0.3i with four BRANCH checkpoints. Cap 3 h (until 06:35), nice 10, one thread beside the N 48 Im 2 run.
+  Predictions: C1b landing at N 48 converged and SPURIOUS 65%, unconverged 30%, other 5%. Real D 3.5 solve reached at N 32 with every sub-step <= 8 iterations 55%,
+  reached with some halvings 35%, stops 10%; |Im Delta| < 1e-13 at 3.5 85%; Delta_N48 - formula at (3.5,0) below 1e-5 80%. (3.5,0) BRANCH 90%.
+  (3.5,0.3) reached 85%, BRANCH 70%, UNDECIDED 15%, SPURIOUS 10%, unconverged 5%. (3.0,0.3) reached given (3.5,0.3) 75%, BRANCH given reached 55%.
+  (2.75,0.3) BRANCH given reached 45%. (2.5,0.3) reached with every checkpoint BRANCH 20%; the first non-BRANCH checkpoint is most likely UNDECIDED (the branch's own N change
+  grows toward the branch point at 3, 1e-3 is small): undecided 40%, spurious 30%, unconverged 30% (given a stop at a checkpoint).
+- A20 (2026-12-09 03:48 UTC, results of A19's first steps; the chain stopped at its own rule): 
+  C1b landing at N 48 (D 5, N 32 3.1563-0.0415i): UNCONVERGED, the floor rule stopped it at it 4 with max|F| 0.20 (resample 0.33), Delta_N2 3.18474-0.03358i, |change| 2.96e-2: not
+  classified, so the third control of A19 (must be SPURIOUS) cannot be met by this refinement; prediction unconverged 30% (the minority outcome).
+  Real march at N 32 from D 5: sub-steps 5-7 iterations to 3.75; the step to 3.5 failed (stalled floor, max|F| 0.71), halved to 3.625, then 3.5 reached (10 its, Delta_ref 3.46,
+  Delta 3.4868363450 with |Im Delta| 5.6e-14, below 1e-13: hit 85%); no sub-step above 8 iterations except the last.
+  The N 48 refinement at (3.5, 0) is UNCONVERGED: the resample starts at max|F| 0.84 (at D 5: 5.7e-3), the first Newton step gives 4.5 with damping 0.004 and the floor rule stops
+  at it 0 with |change| 0. The N 32 Delta at 3.5 is +6.40e-2 above the formula's (Delta_f of refine_c); at D 5 it is +9.5e-5. Predicted: (3.5,0) BRANCH 90%, formula difference
+  below 1e-5 (80%) at N 48: both MISSED (no N 48 value). The chain stopped at its rule (the real start is not BRANCH); no checkpoint at y 0.3 has been run.
+  Reading: N 32 does not resolve the real solution at D 3.5 (error 6e-2 against the formula, if the formula is right there), so a N 32 -> 48 change cannot be 1e-3 there
+  and the resample is not a start Newton can use. Diagnostic before asking t5 (one thread, N 32 states already stored at 4.5, 4.0, 3.75, 3.625 on the real march): refine each at N 48
+  (maxit 40) and classify, to find where the branch stops being BRANCH. Predictions: BRANCH at 4.5 85%, at 4.0 70%, at 3.75 45%, at 3.625 30%; first non-BRANCH at 3.75 or above 65%.
+- A21 (2026-12-09 03:58 UTC, A20 diagnostic result, logs/A_branch_diag.log, and a calibration run started within the thread budget; t5 not yet asked):
+  N 32 -> 48 on the REAL axis, stored N 32 states of the march 5 -> 3.5: D 4.5 BRANCH (|change| 5.7e-4), D 4.0 UNDECIDED (8.3e-3), D 3.75 SPURIOUS (1.45e-2), D 3.625 SPURIOUS (1.43e-2).
+  N 48 against the formula: +6.5e-5, +2.0e-4, +8.2e-4, +2.7e-3 (so N 48 also moves with D, in the same direction). The first control of A19 (the real branch must be BRANCH) holds at D 5
+  and 4.5 and FAILS below 4: the 1e-3 / 1e-2 thresholds cannot classify any state at Re D <= 4 with N 32 as the base, so the checkpoints at 3.5 .. 2.5 cannot be classified by it.
+  Predictions of A20 against it: 4.5 BRANCH hit; 4.0 BRANCH (70%) missed; 3.75 BRANCH (45%) missed; 3.625 BRANCH (30%) missed; first non-BRANCH at 3.75 or above (65%) hit.
+  Calibration (not the A19 march): the N 48 real solution along the real axis from the N 48 root at D 5 (march/roots_real, Delta_ref 3.2) to D 3.5 (march_path.py, --halve_its 8), then N 48 -> 64
+  refinements at D 4.0 and 3.5 with the same classifier: does the real branch pass it at N 48 -> 64? Cost per N 64 solve measured on the way. Predictions: the N 48 march reaches 3.5 70%; N 48 within 1e-2 of the formula
+  (3.42281) at 3.5 60%; N 48 -> 64 change at 4.0 below 1e-3 (BRANCH) 75%; at 3.5 BRANCH 35%, UNDECIDED 40%, SPURIOUS/unconverged 25%.
+- A22 (2026-12-09 04:00 UTC, t5's changes to A19-A21; criteria, controls and predictions before the N 64 data exist):
+  (1) Real axis: no classifier. e_N(D) = |Delta_N - Delta_dd| against the stored dd value of hp/data/delta_all.csv (4.5 3.3411373844586, 4.0 3.4454524022278, 3.75 3.4667561198814, 3.5 3.4227909330885)
+  for N 32, 48, 64 (branch_err.py, one table; the dd error bars 4.7e-9 .. 6.4e-13 are the floor of e_N).
+  (2) Error against N: at each D with three N the spectral fit e_N = A exp(-b N) (two parameters, three points: its residual is the spread over fit choices of the pair (32,48) against (48,64));
+  the N for e = 1e-4 at 3.5, and extrapolated to Re D 3.0 and 2.5 by the trend of log e_N and of b with Re D over the real-axis points (an extrapolation spread over fits, not an enclosure),
+  with the cost per solve at N 32, 48 and 64 from the jsonl and refine_c seconds. STOP RULE (t5): if 1e-4 at Re D 3 needs N > 128 or more than about 1 h per solve, stop and report: then the march below 3 needs another representation.
+  (3) Off the axis, classification by convergence rate. r(state) = |Delta_48 - Delta_64| / |Delta_32 - Delta_48| from refinements N 32 -> 48 -> 64 of the same state (each converged: floor, max|F| < 1e-6, else UNCONVERGED).
+  PASS (branch) if r(state) is within a factor 3 of r_real at the same Re D (r_real from the real-axis states: 4.0 and 3.5 now; for Re D below the lowest real point the nearest measured r_real is used, which is a weaker test
+  and is said so); FAIL (false root) otherwise. Controls, run before any checkpoint: the real-axis states at D 5 (N 64 refinement of roots_real, whose N 32 and 48 values exist) and D 4.0, 3.5 pass against their own
+  r_real by construction (not a test), so the non-trivial controls are: (a) r_real(4.0) within a factor 3 of r_real(3.5) (is r smooth enough to carry a reference to lower Re D: if not, the factor 3 is not usable);
+  (b) the D 5 landing root of A18 (N 32 3.2116-0.0187i, N 48 3.1867-0.0153i, refined to N 64) FAILS against r_real(5); (c) the mutation 'invert' (the test on r_real/r) fails (a)/(b).
+  Start of the up march: 4.5 (N 32 still passes the fixed thresholds there).
+  Predictions: r_real(5) 1e-2 or below (spectral convergence) 70%; (a) holds (4.0 vs 3.5 within 3) 55%; (b) the landing root at N 64 converged 75%, and FAILS (r above 3 r_real(5)) given converged 85%.
+  N for 1e-4 at 3.5: 56 to 72, 60%; N for 1e-4 at Re D 3.0 above 128 20%, at 2.5 above 128 45%. N 64 solve at the real axis 3.5 takes under 20 min (refine N 48 -> 64 total) 65%.
+- A23 (2026-12-09 04:32 UTC, a finding of the N 48 real march of A21, and its repair; the prediction and the plan are written before the rerun):
+  The N 48 march along the real axis with complex unknowns (march_A_B_real_N48.jsonl, moved to march/aborted_N48real_complex/) stepped 4.75, 4.5, 4.25, 4.0 (5-6 its, Im Delta 1e-14), 3.75 (12 its, 284 s) and
+  3.625 (17 its, 424 s): the iterates wandered off the axis (Im Delta 5e-3 at it 10) and the solve ended at a ROOT WITH Im Delta = -1.09e-3, max|F| 5.1e-15, Delta 3.459887,
+  while the N 32 -> 48 refinement of A20 found a real root at 3.625 (Delta 3.459951, max|F| 1.8e-15). Two roots of the complexified system within 1e-3, one real: the weak directions of J (kept sigma_min / sigma_max
+  4.7e-7 at 3.625) carry the Newton noise off the axis, as at D 5 (A14). The prediction of A21 that the N 48 march reaches 3.5 (70%) is not met; the march was stopped at 3.625 by me (04:31),
+  its state at 3.625 is complex and not used. The D 5 N 64 control chain (unit i1232-ctl64, waiting on that march) was stopped with it and is relaunched below.
+  Repair for the calibration only: every Newton iterate is projected onto the real states (--real 1 in march_path.py and refine_c.py, newton_floor(project=...)); at real D the true solution is real, so this removes
+  the valley's imaginary directions and nothing else. Not used off the axis. Rerun from the N 48 state at 3.75 (real, Im 1e-15), steps h0 0.0625 and h_re 0.125 (the step 0.125 to 3.625 was too long), --halve_its 8,
+  then N 48 -> 64 (--real 1) at 4.0 and at 3.5; then the D 5 controls (the real root with --real 1, the landing root without). Predictions: the projected march reaches 3.5 80%, all real (|Im Delta| < 1e-13);
+  e48(3.5) between 3e-3 and 3e-2 70%; e64(3.5) < 3e-3 65%; N for 1e-4 at 3.5 between 60 and 80 60%. N 64 refine at 3.5 under 20 min 65% (A22).
+- A24 (2026-12-09 04:45 UTC, the N 48 run at Im D 2, unit i1232-a-n48, stopped by the solver, not by the watcher's rule): the march from 10+2i reached Re D 5.84375 and stopped on the leg to 5+2i: six sub-steps from 5.71875
+  down to 5.83984 ended at the floor rule above 1e-6 (max|F| 6.3e-6, 2.8e-6, 1.8e-6, 1.35e-6, 1.16e-6, 1.05e-6; step below 1/32 of the first). The floor of the converged points rose with falling Re D:
+  6.47 1.9e-8, 6.34 2.1e-8, 6.22 2.9e-8, 6.09 1.1e-7, 5.97 2.9e-7, 5.84 8.3e-7 (the watcher's refits: 7.72 no crossing, 7.22 no, 6.72 no, 6.22 crossing 1e-6 at 2.5-4.7 'True'; one True, the rule needs two in a row, the
+  refit at 5.72 never happened). Reading: N 48 at Im D 2 reaches 5.84 where N 32 reached about 5.2 (A13), i.e. 0.6 further, not the 2.5 the cut needs; this is the floor of the double-precision residual of the
+  state's resolution, the same one that makes the N 32 and 48 real branch drift in A20-A23. The cost of an N 64 solve is being measured on the real axis (A23's chain). No on-cut state was reached; nothing is quoted.
+- A25 (2026-12-09 05:11 UTC, the N 64 calibration at 3.5; written before the rerun): the projected N 48 march reached 3.5 (Delta 3.432073701677, real, 10 its, 249 s; A23's 80% hit, e48(3.5) = 9.3e-3 inside the 3e-3..3e-2 band).
+  The N 48 -> 64 refine at 3.5 died at iteration 0: the resampled state's residual is non-finite in 128 entries (one block, indices 256-383), at every Delta_ref tried (3.43, 3.44, 3.45) and at N 56 (112 entries).
+  Residual of the resampled state is finite at 3.75 (max|F| 1.26e-2) and 3.71875 (1.48e-2), non-finite at 3.6016 and 3.5488 (the same block): the 48 -> 64 resample of the states below about 3.65 sends the shooting
+  integration through a singularity. (The D 5 and 4.0 refines, 4 its and 184 s at 4.0, are not affected.) Plan, replacing A22's refine at 3.5: refine N 64 at 3.75 (--real 1), then march N 64 along the real axis
+  3.75 -> 3.5 (march_path --real 1, h0 0.0625, h_re 0.0625, --halve_its 8), the N 64 state at 3.5 being the point of comparison. Predictions: the N 64 refine at 3.75 converges (85%); the N 64 march reaches 3.5 (65%);
+  e64(3.5) < 3e-3 (60%); cost per N 64 solve 150-350 s (70%). The duplicate D 5 controls in chain_A_branch_N48realP.sh were stopped with it (unit i1232-ctl64b runs them).
+- A26 (2026-12-09 07:00 UTC, the calibration's result; the N 64 march stopped by t5's order at 3.664, after its solve at 3.659 ended): numbers in logs/A_calib_summary.log (solver/complexd/calib_summary.py on wip/i1232; mutation `--mutate invert` flips (a) and (a') to FAIL).
+  N 64 real march from 3.75: 6 converged (3.734, 3.727, 3.715, 3.697, 3.684, 3.664) and 5 failed (3.6875 floor 2.7e-5 832 s, 3.719 floor 6.1e-4 272 s, 3.671 floor 1.6e-6 349 s, 3.654 maxit 2.3e-3 1054 s, 3.659 floor 1.25e-6 603 s). Converged max|F| rose 2.5e-15 (3.734), 8.4e-14 (3.697), 9.6e-13 (3.684), 4.4e-7 (3.664). N 48 failed once in 8 (3.6875), converged to 1e-14 down to 3.5.
+  Cost: N 48 ok solves 144-268 s (24 s per iteration), N 64 ok solves 186-479 s (43 s per iteration, 1.8x); the N 64 refine at 3.75 took 722 s (16 its), at 4.0 184 s, the D 5 control 141 s.
+  N 64 - N 48 (N 48 cubic through its four nearest points, control 2.2e-5): -8.5e-4 at 3.75 (same D), -1.3e-3 at 3.697, -1.5e-3 at 3.684, -1.6e-3 at 3.664: the change grows as D falls.
+  r: 5 3.0e-2, 4.0 2.0e-2, 3.75 5.9e-2. Predictions graded: r(5) at or below 1e-2 (70%) missed; (a) within 3 (55%) hit at 3.75 instead of 3.5 (ratio 2.98, borderline; r(3.5) not measured); (b) landing root at N 64 converged (75%) missed (40 its, change +9.4e-2+6.3e-2i, 1929 s); N 64 march reaches 3.5 missed; cost per N 64 solve 150-350 s (70%) hit for converged median 322 s, not for the five fails; N for 1e-4 at 3.0 above 128 (20%) not above (99-114); at 2.5 (45%) undecided (121-164).
+  Stop rule (t5): at Re D 3.0 N for 1e-4 is 99-114 by two extrapolations from two points (not an enclosure), under 128; at 2.5 it is 121-164, straddling 128. Time per solve at N 100-114 from the 43 s per iteration at N 64 and the 1.8x per 1.33x of N: about 100 s per iteration, 15-40 min per converged solve, but the N 64 march already fails 5 of 11 solves below 3.75 and does not converge below 3.66 in double precision, whatever N. Cause not tested. The criterion's N estimate does not cover that.

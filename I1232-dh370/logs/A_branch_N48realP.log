@@ -1,0 +1,42 @@
+march N48 real projected 3.75 -> 3.5 04:32:02
+    re D = 3.6875+0i  FAIL  floor it 10 max|F| 1.78e-03  Delta = 3.459100057990+0.000000000000i  277 s
+    re D = 3.71875+0i  ok    floor it  7 max|F| 2.78e-15  Delta = 3.467328502047+0.000000000000i  164 s  kept 1.0e-07 below 0
+    re D = 3.67188+0i  ok    floor it  8 max|F| 2.89e-15  Delta = 3.464882901967+0.000000000000i  171 s  kept 1.4e-07 below 0
+    re D = 3.60156+0i  ok    floor it 11 max|F| 1.79e-15  Delta = 3.456454834440+0.000000000000i  268 s  kept 3.8e-08 below 0
+    re D = 3.56641+0i  ok    floor it  9 max|F| 2.28e-15  Delta = 3.448802095195+0.000000000000i  218 s  kept 1.6e-08 below 0
+    re D = 3.54883+0i  ok    floor it  6 max|F| 4.91e-15  Delta = 3.444365582373+0.000000000000i  144 s  kept 1.5e-08 below 0
+    re D = 3.52246+0i  ok    floor it  8 max|F| 2.34e-15  Delta = 3.436364172865+0.000000000000i  191 s  kept 6.2e-09 below 0
+    re D = 3.5+0i  ok    floor it 10 max|F| 1.77e-14  Delta = 3.432073701677+0.000000000000i  249 s  kept 9.1e-09 below 0
+REACHED 3.5+0i  Delta = (3.432073701676974+0j)
+DONE
+march exit 0 05:06:09
+refine N64 4.000000 05:06:09
+  it  0  max|F| = 5.179e-03  Delta = np.complex128(3.4456542914282826+0j)
+  it  1  max|F| = 5.764e-05  Delta = np.complex128(3.4454476524500146+0j)  (step 1)
+  it  2  max|F| = 5.015e-09  Delta = np.complex128(3.4454905321302896+0j)  (step 1)
+  it  3  max|F| = 7.288e-13  Delta = np.complex128(3.445490535312287+0j)  (step 1)
+  it  4  max|F| = 7.288e-13  Delta = np.complex128(3.445490535312285+0j)  (step 0.0625)
+D = 4+0i  N 48 -> 64  floor  it 4  max|F| 7.288e-13  Delta_N = 3.445654291428-0.000000000000i  Delta_N2 = 3.445490535312+0.000000000000i  change -1.638e-04+6.378e-15i  184 s
+refine N64 3.500000 05:09:14
+  it  0  max|F| = nan  Delta = np.complex128(3.432073701676974+0j)
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1232/solver/complexd/refine_c.py", line 71, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/choptuik-1232/solver/complexd/refine_c.py", line 51, in main
+    z2, h, st = newton_floor(S, z2, maxit=a.maxit, verbose=True, floor_from=1e-8, cut=a.cut,
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              project=(lambda x: x.real.astype(complex)) if a.real else None)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1232/solver/complexd/dss_c.py", line 376, in newton_floor
+    dz = np.linalg.lstsq(J, -F, rcond=cut)[0]
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/venv-1169/lib/python3.14/site-packages/numpy/linalg/_linalg.py", line 2556, in lstsq
+    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+                                             signature=signature)
+                                             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/venv-1169/lib/python3.14/site-packages/numpy/linalg/_linalg.py", line 156, in _raise_linalgerror_lstsq
+    raise LinAlgError("SVD did not converge in Linear Least Squares")
+numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares
+refine N64 D5 real real=1 05:09:53
