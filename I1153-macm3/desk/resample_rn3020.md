@@ -62,3 +62,15 @@ Move of Delta per unit |F|: +2.27e-5 (3.028: -6.57e-6; 3.024: -6.03e-6). F1 / F0
 Against the predictions: start |F| 5.41e-4 held (central 5.2e-4); time 3847 s wall held (3440 to 3870 s); the cut did not: I expected F1 = 3.9e-7. No dDelta can be quoted: the state is not converged,
 and the first-step Delta move has the opposite sign to the predictions. Raw state of the stop: rn/rn384_D3.0200_M384_ckpt.npz (state 1).
 Precedent at M 320: dh610's mq_D3.0200_M320 stopped the same way (floor_cut at |F| 1.14e-5, cut 1.51 at its 3rd step), and mqf, restarted from its _fail state, converged in 5 steps. That Jacobian's smallest pivot stayed at 4.1e-5.
+
+## Replan of the seed to M 384's own plan, and a prediction for the call (written 2026-12-09 01:39 UTC, before the call; t5's order 01:36 UTC)
+Check of the option (no code change): `pilot.py --replan` (cb6c9ab9, `Chart.replan`, line 291) replans the valley segment at the start state with `ch.s.plan(zh, zl, --tol_step, --hmax)`.
+That is the same call the pilot makes for "the converged state's own plan" at M 384 (3.024: 2102 steps), so M 384 is accepted. Defaults tol_step 1e-30 and hmax 0.05 are dh610's mqfr values (json). Fresh runs only; tag rn384r (new files).
+Replan probe (rn/rn384rp_D3.0200_M384.*, seed rn/seed384_from320_D3.0200.npz, the exact resample of mqf, 75 s): 1889 -> **2566** tilted steps (my estimate 2090; the 3.024 seed's build-script plan was 2813 against 2102 for its converged state, so
+a seed's plan is not the converged state's). The probe's max |F| 5.4077e-4 and end rel 2.0928e-5 are bit-identical to the 1889-step probe (margin differs in the 9th digit): the max |F| is not set by the valley segment,
+so the residual probe cannot tell the plans apart; the Jacobian can.
+Prediction for the one Newton call (--replan, --it_max 1, the cut rule 2 kept, no other change), by the smallest pivot of its first Jacobian (reported in the jsonl row after the call; the pilot prints nothing before):
+- under (b), a short plan: about 4e-5 (3.8e-5 to 4.2e-5, as everywhere else), the first Delta move about -3e-9 (-6e-6 per unit |F|), |F| cut by 100 or more;
+- under (a), a fold: about 1.7e-8 again, Delta +1.2e-8, cut near 1.2.
+My own weights: 50 percent (b), 45 percent (a), 5 percent something else (a pivot between 1e-7 and 1e-5 would be neither). A result near 1.7e-8 with 2566 steps also says the plan is not the cause.
+Time: 2566 steps x 1.97 to 2.05 s = 5050 to 5260 s, central 87 min. A start near 01:43 UTC ends near 03:10, inside 03:45; a second call does not fit.
