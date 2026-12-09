@@ -41,7 +41,7 @@ lane() {
       [ "$(date +%s)" -lt "$END" ] || { log "lane $L: D $D M $M not started, past the deadline"; break; }
       t=$(date +%s)
       (cd "$HP" && perl -e 'alarm shift @ARGV; exec @ARGV' "$(cap "$M")" nice -n 10 "$PY" -u highm_check.py lift --M="$M" \
-        --start="$prev" --threads="$THREADS" --tag="$TAG" --out="$O/out/lift_D$D.jsonl" --no_dtau_timing) >> "$O/out/lift_D$D.log" 2>&1
+        --start="$prev" --threads="$THREADS" --tag="$TAG" --out="$O/out/lift_D$D.jsonl" --no_dtau_timing $LIFT_ARGS) >> "$O/out/lift_D$D.log" 2>&1
       rc=$?
       st=$HP/data/lowD_states/${TAG}_D${Df}_M${M}.npz
       if [ "$rc" != 0 ] || [ ! -s "$st" ]; then
