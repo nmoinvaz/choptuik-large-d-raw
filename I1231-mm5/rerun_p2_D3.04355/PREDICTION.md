@@ -13,3 +13,16 @@ total ~10.5-11 h (cut run: 10.5 h for the same two calls), ending ~19:00 UTC 202
 |F| ~1.6e-27. It will then die with FileNotFoundError at the timing step (the loaded highm_check.py reloads the state under four decimals): the pass-2 record in
 lift_D3.04355_points.jsonl and the state lift1231_D3.043550_M512.npz are written before it. If call 1 ends above 3e-27, one more call (+5 h).
 Cap 24 h (perl alarm 86400, rc 142). nice 10, threads 5, as the cut run.
+
+# Amendment 2026-12-09 07:46 UTC (t5's order to resume from the call-3 checkpoint)
+
+Tried: pid 28301 (from p1, 07:29, no checkpoint written) was stopped at 07:38 and the driver restarted (pid 28623, 07:42) with the cut run's checkpoint after call 3 in place.
+Result: the driver did not take it. Its start fingerprint f250c9b7e117a41a is that of the p1 state with the cut run's pass-2 plan (checked: fp(p1 z, ckpt segs) = f250c9b7e117a41a);
+this process's re-plan (s.plan on the p1 state) gives other segments (fingerprint 2d72b1f55b25c88c), so the checkpoint was set aside as lift1231_D3.043550_M512_ckpt_stale.npz.
+Handing the driver the checkpoint's plan needs new code, so per the order the run continues from p1. Pid 28623 is the run: two Newton calls of 5-5.5 h as predicted above,
+ending ~18:20-18:50 UTC 2026-12-09 (13 min later than pid 28301 would have). The cut run's checkpoint copy is cutrun_ckpt_after_call3.npz in this folder. The two runs' plans differ,
+so their Delta agree to the floor level (~1e-27 in F), not bit for bit.
+
+Plan test (plan_test/, 2026-12-09 07:51 UTC): in a fresh process s.plan on the p1 state is deterministic (two calls give one plan) but is not the plan in the checkpoint
+of lift D 3.044375 or of D 3.04375 (fingerprints 9b9cf940ce2c9e6e vs dd63de2cdd94f3e4, e67986f3ac592dfb vs dfe69975dedf4332). Cause of the original runs' other plan: not found.
+So no pass-2 checkpoint of these lifts can be resumed by a new process with the driver as it is.
