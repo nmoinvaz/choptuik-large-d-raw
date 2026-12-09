@@ -111,3 +111,14 @@ D 3.030 is not re-solved. Its M 320 row is on the old layout, so a dDelta agains
 - Smallest pivot of the first Jacobian 4.1e-5. The last step moved Delta by 0.144 per unit input |F|, so the remaining |F| 4.73e-15 implies about 7e-16 (an estimate, not a bound).
 - |F| 4.73e-15 is below tol 1e-12. The state is saved as `rn384_D3.0260_M384_fail.npz` because `--it_max 2` ended the loop before the tol test (sha256 13cd6dc75cdcc814cf43e5d7f98bd0b048264d6d3219b723ed4a1948354c900f). t5 accepted the same for 3.022: converged as stored.
 - Kernel as for 3.022.
+
+## No-Newton call (2026-12-09 04:18 UTC, t5's order)
+
+`run_rn384_tol.sh` resumed each solve from its checkpoint with `--it_max 3`: the loop's |F| < tol (1e-12) test ended it before any Newton step (18 s each, residual and plan only). The records now read reason `tol`, converged true, Delta and |F| unchanged. The `.npz` is byte-equal to the `_fail.npz`. The earlier records are kept as `rn384_D<D>_M384_it_max.json(l)`.
+
+| D | |F| | own plan steps | steps used |
+|---|---|---|---|
+| 3.022 | 1.78e-13 | 2093 | 1991 |
+| 3.026 | 4.73e-15 | 2109 | 2084 |
+
+The own plan is longer than the steps used at both D (the M 320 track's bar 5 would not pass); the march's rule applies that check to its last D only.
