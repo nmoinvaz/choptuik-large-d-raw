@@ -54,3 +54,11 @@ and no call starts if its predicted end (start + 4100 s) is after 03:45 UTC 9 De
 ## Probe (written 2026-12-09 00:30 UTC, rn/rn384p_D3.0200_M384.*, one residual, 39 s)
 Start |F| 5.41e-4 against the central 5.2e-4 (range 3e-4 to 1.5e-3): inside, 1.04x the central value. Margin 5.623e-4 (dh610's M 320: 5.609e-4), 1889 tilted steps, end rel 2.09e-5.
 End rel is 2.2x the 3.024 probe's (9.41e-6), as is |F| (5.41e-4 against 2.49e-4: 2.2x), so end rel / |F| is 0.039 in both (3.024: 0.038): the 1889 steps are no worse resolved than 2051 were. The run goes ahead.
+
+## Call 1 (written 2026-12-09 01:36 UTC, rn/rn384_D3.0200_M384.{jsonl,json,log,_ckpt,_fail}): STOPPED by the floor/cut rule
+Newton call 1 (lam 1.0, 3847 s wall, 3752 s in the call, 1889 steps): |F| 5.408e-4 -> 4.412e-4, a cut of 1.23 (the rule needs 2). dz 2.443. Delta - Delta(M 320) = +1.2267e-8.
+Pivots of the linear solve: 1.715e-8 and 20.9. At 3.028 and 3.024 the smallest was 4.18e-5 and 3.81e-5 at M 384, and 4.08e-5 at dh610's M 320 at 3.020 (every step of mqf). It is 2200x smaller here.
+Move of Delta per unit |F|: +2.27e-5 (3.028: -6.57e-6; 3.024: -6.03e-6). F1 / F0^2 = 1509 (3.028: 1.36; 3.024: 1.46): the step is not in the quadratic regime.
+Against the predictions: start |F| 5.41e-4 held (central 5.2e-4); time 3847 s wall held (3440 to 3870 s); the cut did not: I expected F1 = 3.9e-7. No dDelta can be quoted: the state is not converged,
+and the first-step Delta move has the opposite sign to the predictions. Raw state of the stop: rn/rn384_D3.0200_M384_ckpt.npz (state 1).
+Precedent at M 320: dh610's mq_D3.0200_M320 stopped the same way (floor_cut at |F| 1.14e-5, cut 1.51 at its 3rd step), and mqf, restarted from its _fail state, converged in 5 steps. That Jacobian's smallest pivot stayed at 4.1e-5.
