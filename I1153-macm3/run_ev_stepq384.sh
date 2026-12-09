@@ -20,11 +20,7 @@ ev() { # tag, extra args
 ev evA
 ev evB --prev $Z2
 ev evC --prev $Z2 --prev2 $Z3
-Z4=$R/I1153-dh610/rn384/rn384_D3.0260_M384.npz
-[ -f $Z4 ] || Z4=$R/I1153-dh610/rn384/rn384_D3.0260_M384_fail.npz
-if [ "$(jq -r .converged $R/I1153-dh610/rn384/rn384_D3.0260_M384.json 2>/dev/null)" = "true" ]; then
-  ev evD --prev $Z2 --prev2 $Z4
-else
-  echo "$(date -u '+%H:%M:%S UTC') evD skipped: dh610's 3.026 M 384 not converged in the checkout" >> $F/stepq384_ev.log
-fi
+Z4=$R/I1153-dh610/rn384/rn384_D3.0260_M384_fail.npz
+# dh610's json says converged false (it_max) for a state at |F| 4.7e-15 < tol 1e-12; t5 confirmed it converged (raw 129cc25ea)
+ev evD --prev $Z2 --prev2 $Z4
 echo done > $F/stepq384_ev.exit
