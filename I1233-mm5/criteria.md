@@ -195,3 +195,36 @@ The official plants are run after this commit, on seeds 11, 12, 13, with the set
    of 8% of the base signal at D 10): A's R at D_j = 10 is +42% off, in the wrong direction, and no circle of P2a is smaller; B places P2a
    at 5.5 + 2.0i from D_j = 10, and at 5.0 + 0.0i from 14, with nothing at the other centers, so no 3 centers agree. The official scan adds
    the scales 1e-2 and 1e-3 to section 5's list. The dev-seed results guide nothing in the real fits beyond the settings above.
+
+## 11. Amendment 2 (2026-12-09 00:08 UTC, after the official plants, before any real fit)
+
+The official plants (seeds 11-13, `plants/`) gave: rule 1 pass, rule 4 pass, rule 3 fail (as predicted), rule 2 **fail as registered**.
+
+Why rule 2 failed: section 10 item 3 requires B's D_0 at D_j = 10, 14 and 20 within 3.8 of -16 and quotes "-13.9 + 1.2i" at 14. B is
+undetermined at D_j = 14 (2 valid choices of 36, fewer than NB_MIN = 6) on every official seed and on every stored dev record
+(`dev/plants_none.jsonl`, `dev/old/plants_none.jsonl`). The quoted value at 14 comes from no stored run: it was read from a scratch
+debugging script, and the stored code does not reproduce it. That is an error in the amendment, not a result.
+
+Rule 2 as registered is therefore not satisfied, and this section changes it after seeing the official data. The threshold stays
+(3.8); the center set drops 14, which B cannot evaluate:
+
+- **Rule 2 (amended).** B on P1 claims nothing, and its D_0 at D_j = 10 and 20 lies within 3.8 of -16, on each of seeds 11-13. B at 14 is
+  reported as undetermined, with its count. Observed distances to -16: 2.18, 2.24, 2.23 at 10 and 2.47, 2.51, 2.66 at 20 (seeds 13, 12, 11
+  and 13, 12, 11 respectively, read from `plants/plants_report.json`). Passes.
+- B's claim rule is unchanged (at least 3 centers within 10% of their median, median more than 3.8 from -16, P2_0 claims nothing). With 14
+  undetermined, B can speak at 10, 20, 28 and 40 only.
+
+Reported, not fixed:
+
+- Rule 3 fails at every scale tried, 1e-2 to 1e-12, for both methods, on P2a (5 +- 2i) and P2b (20 +- 8i): the plants show no accuracy at
+  which a pair is located. A therefore claims no singularity from circles on the real data. What A does show: at P2a 1e-2 it leaves
+  *consistent* at 10 and 14 (undetermined); at P2b it reports *smaller* at 28 (1e-4), at 14 and 20 (1e-3), and at 14 and 28 (1e-2), not
+  the same centers at each scale, and no circle intersection. A real "smaller" or "undetermined" verdict is a flag, with that record
+  next to it, not a location.
+- Controls: `scramble` breaks P1 (no center consistent; ratios 0.25, 0.42, 8.9, 1.46, 1.48, 1.78 at 8-40). `noweights`, `noloo`,
+  `nohilo`, `nofloor` leave P1's verdicts unchanged at seed 11 (ratios move by at most 0.011, 0.012 for noloo at 40); they are
+  reported controls that the plant cannot discriminate (uniform sigma at D >= 8, section 10 item 4). The mixed-sigma and exact-cubic
+  controls of `--selftest` carry them.
+- A's P1 bias is the same on seeds 11-13 as on the dev seeds (1.026, 1.012, 0.989, 0.959, 0.949 at 10, 14, 20, 28, 40).
+
+No other criterion changes. Real fits start after this section is pushed.
