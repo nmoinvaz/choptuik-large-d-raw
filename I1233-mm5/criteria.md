@@ -244,3 +244,28 @@ is **not in force**.
 
 The real fits (A and B at D_j = 4 ... 40, `real/real_none.jsonl`) ran at 00:08, after section 11 was pushed and before t5's order arrived. I read B's
 output (D_0 near 2.0 at D_j = 10 to 20) before section 12 existed. Nothing in section 12 was set from it.
+
+## 13. Diagnostic plants P3 and P4 (2026-12-09 00:14 UTC, t5's order; made after seeing the real output; no pass rule, no verdict)
+
+These plants were made **after** the real A and B fits had been read (real_none.jsonl, 00:08). They carry no pass rule and give no verdict.
+Their one job is to say which model can produce what the real data show: A's R/(D_j - 3) = 1.257, 1.129, 1.082 at D_j = 20, 28, 40 (choice
+ranges 1.211-1.369, 1.121-1.142, 1.079-1.087), above anything P1 or P2 gave, and B's D_0 near 2.0 + 0.15i at D_j = 10 to 20. The grid is fixed here,
+before it runs, and is not tuned to the real numbers. Every post that quotes it says it was made after seeing the real output.
+
+P1(D) = 1.6 + 0.12 sqrt(D - 3) + 0.12 (sqrt(D + 16) - sqrt(19)). Same rows (D and floored sigma of the real file), N(0, sigma) noise, seeds 11-13,
+same fits and fit choices as the plants of sections 5 and 7. Six plants:
+
+| plant | truth |
+|---|---|
+| P3_2_1x | P1 + 0.12 sqrt(D - 2) |
+| P3_2_10x | P1 + 1.2 sqrt(D - 2) |
+| P3_0_1x | P1 + 0.12 sqrt(D) |
+| P3_0_10x | P1 + 1.2 sqrt(D) |
+| P4_32 | P1 with its D = 3 term replaced by (0.12 / 7) (D - 3)^(3/2); the coefficient makes it equal to 0.12 sqrt(D - 3) at D = 10, the reference point of the pair scales |
+| P4_w | P1 with its D = 3 term at 1e-3 of its amplitude, 1.2e-4 sqrt(D - 3) |
+
+The branch points of P3 are square roots, like the other terms of P1; each of the four is its own plant (not added together).
+
+Reported, for each plant and for P1 and the real data beside it: A's R/(D_j - 3) at D_j = 20, 28, 40 (median over A's 24 choices, with its min and max),
+and B's D_0 at D_j = 10, 14, 20, 28, 40 (median over its valid choices, the count). Reading, not a rule: a plant reproduces the real A pattern if its
+three ratios lie inside the real choice ranges above; B is compared with 2.0 + 0.15i by eye. If none does, the report says so.
