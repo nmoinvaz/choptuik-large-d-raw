@@ -21,3 +21,6 @@ primary one, the report's rows plus the new rows; `delta_table_current.csv` is t
 `summary.md`), `results/blind_check.{txt,json}`, `audit/` (fit_audit logs and the f64 against dd comparison), `logs/`.
 Two inputs came from this repository's main by `git cat-file`: `I1067-dh610/series_D3.0475_M512_N12.npz` and
 `I1153-mac/p3/pilot_predictions.csv` (the series' controls); the report's results from `I1200-sprite/` at 37f3fb7e0.
+
+Follow-up (t5's order of 2026-12-09, `controls2/`): `CRITERIA.md` (registered at b96bf562f before any run), `RESULTS2.md`, `report.md`, `A/` (weighting scan),
+`B_<truth>_s<seed>/` (the verdict-flip controls). Code `wip/i1201-controls`.
