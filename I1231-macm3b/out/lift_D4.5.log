@@ -54,3 +54,15 @@ D 4.5 M 128: Newton call 13 of at most 14
   newton 0: |F| 7.45e-21 |dz| 7.71e-15 lam 0.125 dDelta +2.67e-21 Delta 3.341137384453517 piv 1.1e-03..5.3e+00  t 44.6s
 D 4.5 M 128: Newton call 14 of at most 14
   newton 0: |F| 4.52e-21: no decrease along the f64-Jacobian step; retrying with the exact Jacobian
+  newton 0: |F| 4.52e-21 |dz| 3.88e-16 lam 1 dDelta +6.80e-21 Delta 3.341137384453517 piv 1.1e-03..1.4e+01  t 408.7s
+D 4.5 M 128: Delta 3.3411373844535173 (-1.38e-17) |F| 7.2e-31 its 14 1342s dDelta/dF max 1.1e+02 tails 2e-53 1e-29 dDelta_est +6.5e-29
+D 4.5 M 128: Delta 3.3411373844535173 (-1.38e-17) |F| 7.2e-31; steps 274 -> 244; tails 2e-53 1e-29; Newton step 42.21 s (residual 0.41 s, Jacobian None s, factor None s, Jacobian without d/dtau None s); LU 576.8 MB; peak RSS 1402.3 MB; load 7.89
+hpkernel /Users/nathan/Source/venv-macm3-i1231b/lib/python3.14/site-packages/hpkernel/_hpkernel.cpython-314-darwin.so, built 2026-12-09 19:56 UTC
+D 4.5 M 160: L 7681, steps 335, start |F| 3.9e+00
+D 4.5 M 160: Newton call 1 of at most 14
+/Users/nathan/Source/venv-macm3-i1231b/lib/python3.14/site-packages/hpkernel/driver.py:161: RuntimeWarning: overflow encountered in square
+  return float(np.sqrt(np.sum((Fh + Fl) ** 2)))
+  newton 0: |F| 3.88e+00: no decrease along the f64-Jacobian step; retrying with the dd4 Jacobian (M > 128: no exact dense Jacobian)
+  newton 0: |F| 3.88e+00: no decrease along the Newton step, giving up
+D 4.5 M 160: NOT converged, |F| 3.9e+00 after 1 iterations (276s); stopping
+D 4.5 M 160: NOT converged
