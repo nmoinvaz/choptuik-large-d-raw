@@ -25,3 +25,17 @@ Change in Delta from the lower M, scaling D 4.0's changes (M 96 to 128: 9e-14, 1
 | 5.75 | -5e-15 | -2e-19 | -1e-23 |
 These are one-D extrapolations, good to a factor of 10 at best (the rate of the M convergence may change with D); the last three D may end at M 128 or 160 by the 1e-25 rule. Not error bars.
 D 4.25's M 96 is already in out/lift_D4.25.jsonl: the lift should log "already in" (after re-noding the M 64 start once) and the script go on to M 128 from the M 96 state.
+
+## Result of the six-D run (written 2026-12-09 22:07 UTC; run 20:12:31 to 22:06:16 UTC, run.log, main.exit rc 0, LANES 2 THREADS 3)
+Converged to |F| below 1e-25: M 96 for all six D, M 128 for D 4.5 only. Every M 128 solve of the other five ended at its 14-iteration limit (not "no decrease"): D 4.25 at 6.7e-21 (pass 2; start 2.5e-18), D 4.75 1.1e-10, D 5.25 1.3e-13, D 5.5 7.4e-13, D 5.75 1.5e-16 (pass 2 after pass 1 reached 9.0e-15). D 4.5 M 160 ended at "no decrease along the Newton step", start |F| 3.9 after the M 128 to 160 resample (7681 unknowns, 335 steps, 276 s; D 4.0's resample gave a start that converged): by t5's rule that ends D 4.5's ladder, no retry. No ladder reached M 160 otherwise.
+
+| D | M 96 |F| | M 96 wall s (threads) | change M 64 to 96 | predicted | change M 96 to 128 | predicted | M 128 |F| / its / wall s |
+| 4.25 | 4.1e-30 | 44.7 (6) | -8.2151e-11 | -8.2e-11 (after t5's control) | -2.6e-15 (not converged, Newton error about 1e-18, an extrapolation) | -4e-15 | 6.7e-21 / 14 / 574 (pass 2) |
+| 4.5 | 4.1e-30 | 86.7 (3) | -5.1083e-12 | -7e-11 | -3.4742e-17 | -4e-15 | 7.2e-31 / 14 / 1797 |
+| 4.75 | 1.8e-30 | 107.3 (3) | -4.8401e-14 | -5e-12 | none | -2e-16 | 1.1e-10 / 14 / 659 |
+| 5.25 | 2.0e-30 | 130.4 (3) | -1.4397e-15 | -6e-14 | none | -3e-18 | 1.3e-13 / 14 / 2466 |
+| 5.5 | 2.6e-30 | 122.7 (3) | +1.0004e-16 | -3e-14 | none | -1e-18 | 7.4e-13 / 14 / 2377 |
+| 5.75 | 3.3e-30 | 137.3 (3) | -7.2235e-18 | -5e-15 | none | -2e-19 | 1.5e-16 / 14 / 1241 (pass 2) |
+Changes are Delta hi+lo differences from the stored M 64 value (delta_dd_lowD.csv) and the M 96 solve; each M 96 is a Newton fixed point at |F| 1e-30, so the change is the difference of two converged solutions of different M (an M-truncation change, not a Newton error).
+- Predictions that failed: every M 64 to 96 change other than D 4.25's (it had been calibrated by t5's control) was too large, by 14x (4.5), 100x (4.75), 40x (5.25), and D 5.5 has the opposite sign; my scaling of D 4.0's changes by the M 48 to 64 step ratios overstates the speed-up of the M convergence with D by one to two orders... in the wrong direction, i.e. the M 64 starts at D 4.75 and above are already converged to 1e-14 or better at M 96. M 128 time (predicted 140 s at THREADS 3) was wrong by 4 to 40x: D 4.5 took 14 Newton calls (D 4.0: 2) at about 130 s each. M 96 times (predicted ~65 s, range 0.6-2x = 39-130 s): D 4.5 87 s, D 4.75 107 s, D 5.25 130 s, D 5.5 123 s inside; D 5.75 137 s just above. M 96 peak RSS 790-850 MB; M 128 1.4 GB.
+- The 14-iteration stops are slow convergence, not a floor: at D 4.75-5.5 pass 1 at M 128 had |F| 2.8e-10, 7.8e-12, 1.6e-12 at the start and 1.1e-10, 1.3e-13, 7.4e-13 after 14 calls (a fixed 14, the lift's default --it_max). D 4.5 and D 5.75 pass 2 show the same slow cut (D 4.5 converged in the 14th call). The lift takes --it_max (highm_check.py: opts.get("it_max", 14)); a rerun resumes from the _ckpt.npz states in states/. Not run: t5's rule covers only "no decrease".
