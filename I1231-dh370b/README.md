@@ -64,3 +64,12 @@ here is 7.1e-16 to 2.5e-15.
 - `run.log`: the script's log (lines `lift2:` are the wrapper's); `push.log`: the pushes, one after each point.
 
 Stop rules and the meaning of the error bar are in the issue.
+
+## Measured
+
+| Point | Prediction | Measured |
+|---|---|---|
+| D 3.06875 M 384 resume | about 2700 s (plan plus one Newton step, from the D 3.075 and D 3.1 records at load 10.8) | 4308 s, 2026-12-08 21:37 to 22:49 UTC; Newton step 4124 s (Jacobian 4086 s) at load 14.2 beside the other 5-thread lift. Record: Delta 2.6103341788421357, Delta_lo +1.2997158362655454e-18, \|F\| 1.9e-29, the stored pass 2's values. M 512 started 22:49 UTC. |
+
+The Jacobian step scales with load: 2665 s at load 10.8 (D 3.1, one lift beside the scans), 4086 s at load 14.2 (two
+5-thread lifts; the load average also counts the other jobs on the machine). The M 512 times in the table above were taken at the lighter load.
