@@ -289,7 +289,7 @@ Reading, t5's, written before the run: if A on P0 gives about 1.26, 1.13, 1.08 a
 **P5**: P1 + a/D, a = 3.17 and 31.7 (plants `P5_1x`, `P5_10x`, stream ids 15, 16). The 1x amplitude makes a/10 equal 0.12 sqrt(7), the D = 3 term's value at D = 10 (the reference point of the pair scales); 10x is ten times that.
 A pole at D = 0. The same reading table as section 13. It runs after P0 is reported.
 
-## 15. Dip redesign (2026-12-09 00:29 UTC, t5's order; a redesign made after the first dip failed; registered before it runs)
+## 15. Dip redesign (2026-12-09 00:27 UTC, t5's order; a redesign made after the first dip failed; registered before it runs)
 
 The first dip (section 8) stays **FAILED as registered**: on its plant the LOO rms was 2.95e12 sigma and the truths for c0, peak D and peak value
 were not all inside the spread (`dip/dip_summary.md`). Its rule, its numbers and its failure stay in every post. This section is a separate
@@ -325,7 +325,7 @@ What each range is: the min-max over 24 choices of the same data, a spread over 
 
 **Run:** `taylor_discs.py dip2 --out <dir> --mutates none noweights scramble --real --ecc <ecc>`, then `dip2report`; output `dip2/` in this folder.
 
-## 16. Dip redesign: outcome (2026-12-09 00:35 UTC; section 15 was pushed at 00:29, before the run, with one typo corrected, see its text)
+## 16. Dip redesign: outcome (2026-12-09 00:31 UTC; section 15 was pushed at 00:27 and its stream-id typo corrected at 00:28, both before the run)
 
 **FAILED as registered**, on its own plant: for each of seeds 11, 12, 13 the LOO rms (sigma units, median over the 24 choices) is 7.4e4 or more, not at most 2. The truths c0 = 1.6 and c1 = 0.12 lie inside the spreads of
 the choices on all three seeds (c0 1.55904 to 1.61514; c1 -0.0906 to 0.4391), which are wide: 3.5% of c0 and 440% of c1. Controls: `scramble` fails (LOO) on all three seeds; `noweights` fails on seeds 11 (c0 and c1 outside)
