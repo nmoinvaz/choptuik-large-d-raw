@@ -154,3 +154,179 @@ each change below has its cause stated.
   (change +0.138 − 0.068i against the N 32 value), so it did not reach the floor. The fallback of the route applies: N 48 is
   marched from the stored 10+1i N 48 state (`scripts/chain_N48_from10.sh`, launched 2026-12-08 23:07 UTC, code `logs/code_commit_N48c.txt`).
   The non-converged state is kept as `march/refine_c_N48_D5_+1_maxit_not_converged.npz`.
+- A6 (scope, written 2026-12-08 23:21 UTC on t5's hc after the pilot report; no step-2 number exists): the formula's jump gives no
+  target (step 1), so step 2's comparison and its Im D descent are dropped. The N 48 march (started 2026-12-08 23:07:33 UTC) is a
+  solver-reach test only: can N 48 cross Re D = 3 at Im D = 1. It is stopped when it reaches 2.9+1i (no Im D leg follows) or at the 2 h
+  cap, 2026-12-09 01:07:33 UTC, whatever the state (`scripts/watch_N48_cap.sh`, `logs/n48_stop.txt`). The N 32 stop at 4.71875+1i
+  stands as its reach. `rho_extrap.py` stays as written and is not run on solves. Step 3 is widened as t5 asked: what the pilot showed;
+  how far each N marches; the solve on the cut directly, at real D < 3, for the conjugate pair Delta(D +- i0) by a path around D = 3,
+  whether `dss_c.py` can be posed that way, its cost, and the accuracy of rho the Cauchy integral needs; and a plain yes or no on a
+  fit-free formula.
+
+## Stage A: the on-cut solver (A7, written 2026-12-08 23:26 UTC, before any Stage A run)
+
+Order of Nathan through t5 (hc and issue comment 7534490363, 2026-12-08): build the solver that works on the cut. Step 2's comparison
+with the formula and step 3's scope are replaced by this; the accuracy part of step 3 moves to Stage B. Stage A is `dss_c.py` in
+float64, complex unknowns at real D = x_t < 3, reached from the real solution at D 10 by a path in the upper half plane that crosses
+Re D = 3 at Im D = 2 (then 4 if 2 stalls) and descends at Re D = x_t to the real axis. Targets x_t = 2.5, then 2, 1, 0 as reach allows.
+Budget 8 h of runs from 23:26 UTC, at most 2 threads (nice 10, one thread each) beside the lifts, code on `wip/i1232`
+(`solver/complexd/march_path.py`, `stageA_report.py`). Posts at the first on-cut solve and at the end of Stage A; reports every 3 h.
+
+Paths (P2; P4 is P2 with Im D = 4 and the first leg 10+2i -> 10+4i):
+- reach: from the stored #1225 state at 10+2i (N 32 and N 48, raw I1225-dh370 march/) along Im D = 2 to Re D = 5, 3.5, 3, 2.5
+  (RK counts follow Re Delta, rounded to 0.01, as in the pilot), sub-steps at most 0.5, halved on failure, stop below 1/64 of 0.5.
+- descent at x_t: Im D = 1, 0.5, 0.25, 0.125, 0.0625, 0.03125, 0 (the RK counts held at the x_t + 2i value), sub-steps at most
+  0.25. The last solve is at real D = x_t, seeded from x_t + 0.03125i by the tangent predictor.
+- Every converged point is saved with the Delta_ref its solve used (the pilot's Marcher.save stored the frozen one).
+
+Solve rule (changed from the pilot, stated before any run): Newton to the floor rule, `--cut` 1e-9, `--maxit` 12, success when max|F|
+ends below **1e-6** (pilot: 1e-7). Reason: the pilot's N 32 march stopped at 4.71875+1i with floors 1.05e-7 to 1.29e-7, which is
+the floor rising with decreasing Re D, not a Newton that fails; the pilot measured nothing that makes 1e-7 the right bar. The error of an on-cut value
+is not the floor but its N change (C3) and the Cauchy-Riemann check (C4). Rows with floor 1e-7 or above are flagged F in the report.
+
+Checks (each is run once with its control, which must fail; a control that does not fire stops the work):
+- C1 real axis, D > 3. From the N 32 state at 5+1i (Delta_ref 3.2, its true value), descend at Re D = 5 to real D by the same
+  Im D legs, solve at real D with complex unknowns. Pass: |Im Delta| <= 1e-13 (the issue's bound; reported met or not met, not
+  loosened, as check_real_axis.py does), and |Delta_c - Delta_r| of check_real_axis.py (f) at the final state within the spread of dss.py's
+  own solve from other starts at the same N. Control: check_real_axis.py `--control` (n + 1e-3 must fail).
+- C2 conjugate. At x_t = 2.5, N 32: seed conj(z) of the x_t + 1i state at x_t - 1i, descend by the mirror legs to real D.
+  Pass: |Delta_lower - conj(Delta_upper)| <= 3 max(floor_upper, floor_lower), i.e. <= 3e-6 at floors
+  below 1e-6, reported with the floors. Control: the lower descent with `--mutate conj` must fail it.
+- C3 N change. N 32, 48 and 64 at each on-cut point, by the same path at N 48 and N 64 where the resampled solve at the point does not
+  converge. The change is the estimator: an on-cut value is *resolved to |Delta_64 - Delta_48|* when that is below |Delta_48 - Delta_32|,
+  else *N-limited* and not quoted. Control: planted change (N 32 value plus 1e-3) must be classed N-limited.
+- C4 Cauchy-Riemann at x_t + 0i: central differences of Delta along the real and imaginary directions at h = 2e-2 and 1e-2, each
+  Richardson-extrapolated; pass when they agree within 1e-4 |Delta'| (floors 1e-8 give about 1e-6 of noise at these h). Control:
+  `--mutate conj` (#1225) must fail it at the same points.
+- C5 formula where it holds, a planted-truth check at transit points: at Im D = 2 and Re D >= 4 (|zeta| < 1, K 48 and K 56 agree
+  there) |Delta - Delta_K48| <= 3 |Delta_K56 - Delta_K48| + 1e-5 (the pilot's solve minus formula at Im D = 1 is 1e-6 to 2e-6).
+  A failure stops the work until explained. Control: Delta_K48 at conj(D) must fail it.
+
+Measured, without a pass rule: rho(x_t) = Im Delta(x_t + i0) with its N change; for each stop, the Re D, Im D, N and status, and the
+floor and the kept singular values of J (smallest kept / largest, count below the cut) at the last converged points, which show whether
+the solutions stop existing (a fold or branch point of Delta on the cut) or only the discretization gives out.
+
+Predictions (before any run; one thread, nice 10, load 15):
+- seconds per N 32 solve 100 to 180, N 48 200 to 250 (the pilot's);
+- N 32 reaches Re D = 2.5 at Im D = 2 with floors below 1e-6: 40%. If it stalls, the stall is above Re D = 3: 70%;
+- N 32 solves at real D = 2.5: 30%; N 48 at 2.5: 25% (it needs more than the N 32 pilot at Im D = 1 gave);
+- C2 passes where C1 does: 90%; C4 passes: 80%; C1's 1e-13 bound is met at N 32: 20% (the floor is 1e-8 to 1e-7);
+- the first on-cut solve, if there is one, lands within 2 h of the launch at N 32.
+- A8 (2026-12-08 23:34 UTC, six minutes into the first launch, which is kept in `march/aborted_first_launch/`): the first sub-step of 0.5
+  from 10+2i and the next of 0.25 both ended at `maxit` 12 (1.4e-3, then 1.8e-7 from 7.2e-6 two iterations before): Newton was converging
+  and was cut off, so `--maxit` is 24. The sub-step grows after a solve of 8 iterations or fewer (pilot solves take 6 to 8; the pilot's 5
+  never fired) and the first sub-step is 0.25 (`--h0`). The solved points do not depend on these; the success rule (floor, below 1e-6) is A7's.
+- A9 (2026-12-08 23:53 UTC, 19 minutes into the A8 launch): at Im D = 2 a sub-step of 0.25 starts Newton at max|F| 4e-3 and needs 13 to 15
+  iterations (214 to 245 s, once 24 iterations and no convergence, 455 s); a sub-step of 0.125 starts at 1e-3 and needs 6 (115 s). The
+  per-unit cost is the same and the failures are not, so the Re leg is resumed from the 9.375+2i point with sub-steps of at most 0.125
+  (`--h_re 0.125`, scripts/chain_A_N32_resume.sh). The records of the A8 launch stay in march_A_N32_P2.jsonl (same tag).
+- A10 (2026-12-09 01:09 UTC, after t5's request, before the data below 5.34+2i): the N 32 floor at Im D 2 (max|F| at the floor rule) is 1.0e-8 at 5.97, 1.4e-8 at
+  5.84, 2.6e-8 at 5.72, 3.9e-8 at 5.59, 7.3e-8 at 5.47, 1.17e-7 at 5.34: x11.7 in 0.63 units, 1.7 decades per unit. Exponential fits on the
+  last 0.6, 1.5 and 2.5 units (1.74, 1.02 and 0.76 decades per unit) cross the solve rule 1e-6 at Re D 4.8, 4.4 and 4.1, and reach 1.4e-3,
+  1.4e-5 and 2.2e-6 at Re D 3. All three cross before 3. Prediction: the N 32 march at Im 2 stalls (floor above 1e-6 or maxit) between Re D 4.8 and 4.1,
+  70%. The N 32 floor at Im 1 (pilot) was 8e-8 at 4.88 and 1e-7 at 4.72, 0.6 units lower in Re than the Im 2 floor at the same height; N 48 at Im 1
+  is 7e-9 at 5.56 and has not risen yet.
+- A11 (2026-12-09 01:09 UTC, t5's order): at 01:45 UTC, or when the N 32 march at Im 2 stops (floor above the solve rule, or sub-step below hmin), whichever is
+  first, the N 32 unit i1232-a-n32c is stopped, its data kept (march_A_N32_P2.jsonl, pts_A_N32_P2/), and N 48 starts at Im 2 from
+  inputs/march_N48_plain_adaptive_D10_+2.npz (D 10+2i, Delta_ref 2.521), tag A_N48_P2, same path, --h_re 0.125 --h0 0.125, one thread
+  (scripts/chain_A_N48.sh). Stop rule: the floor watcher (scripts/floor_watch.py) refits log10(max|F|) against Re D by least squares on the
+  converged records at Im D 2 within the last 0.6, 1.5 and 2.5 units of Re D, every 0.5 units of Re D once 2.5 units are done (Re D <= 7.5),
+  and takes the Re D at which each line crosses 1e-6 (none when its slope is not negative). A refit predicts a crossing before 3.0 when the
+  median of the three crossings is above 3.0. Two refits in a row that predict it stop the unit (reported to t5, data kept). The cap stays
+  07:26 UTC. The N 64 cost per solve is stated in that report: from N 32 98 s (Re D < 6.5, Im 2, 0.125 steps) and N 48 206 s (Im 1) the
+  cost goes as N^1.85, so N 64 is predicted at about 380 s per solve (measure it by one refine_c resample when a thread is free).
+  Note on the reading: the float64 floor rises with decreasing Re D and with Im D and is lower at N 48 than at N 32 at Im 1; that it is N
+  truncation is not shown (it is the residual floor of the float64 solve, and may be roundoff growth). The N 48 run is what tests it.
+- A12 (2026-12-09 01:42 UTC): C1 as written (the descent from 5+1i returns the real solution, |Im Delta| < 1e-13, Delta equal to dss.py's) FAILS. The descent
+  lands at real D 5 on Delta 3.21164 - 0.01869i, max|Im z| 21.3, floors 1e-15; the real solution is 3.22180 (check_real_axis (f)
+  passes from np.real(z), which tests the code, not the landing). Im Delta along the descent: 0.5 -0.1184, 0.25 -0.0595, 0.125 -0.0314,
+  0.0625 -0.0200, 0.03125 -0.0211, 0 -0.0187; the slope at 0.5 and 0.25 is 0.24, and the line does not reach 0. J has kept singular values
+  5e-8 (Im D 0.25) to 1.2e-6 (0.03125) against a largest 8.5. Diagnosis, written before it runs: the reverse march from the real solution
+  at D 5 up to 5+1i (scripts/chain_A_C1up.sh) is analytic continuation. If it ends at the 5+1i state (Delta 3.1976-0.2408i) the descent jumped
+  branch below Im D 0.25; if it ends elsewhere the 5+1i state (and the march that made it) is not the continuation of the real solution.
+  Prediction: it ends elsewhere (the descent's Im Delta slope of 0.24 at Im D 0.5 to 0.25 is smooth), 55%.
+- A13 (2026-12-09 01:47 UTC, t5's checks of A12; desk part first, `cr_desk.py`, log logs/A_C1_cr_desk.log): the formulas' Delta(5) = 3.2217019446, Delta'(5) = -0.2343925, Delta''(5) =
+  0.0342582 (K 48 and K 56 agree to 1e-9; central differences with h 0.1 and 0.05, Richardson). The formula's Delta(5 + iy) equals its Taylor
+  Delta(5) + iy Delta' - y^2 Delta''/2 to 3.2e-7 at y 1/32 and 2.6e-6 at 1/16 (the cubic term), as it must. N 32's real solve is 9.55e-5 above the
+  formula at D 5 (the N error of Re Delta). Against the formula (solve minus formula, Re, Im):
+  descent 5+1i -> 5: y 0.75 +6.9e-5, +3.4e-4; y 0.5 +7.5e-5, -4.9e-5; y 0.25 +5.3e-4, -7.6e-4; y 0.125 +8.0e-4, -2.1e-3; y 0.0625 -5.6e-4, -5.3e-3.
+  Reverse march from the real solution: y 0.0625 +9.4e-5, -7.0e-6; y 0.03125 +9.5e-5, -3.6e-6 (the real solve's own N offset in Re, Im on the formula).
+  Reading: the reverse march is the continuation (formula to the N 32 offset); the descent from 5+1i is on it to y 0.5 and off it at 0.25 and
+  below, so t5's desk reading (on the continuation to 0.125) is corrected: the departure is between 0.5 and 0.25, with the table's Delta'(5) of
+  -0.225 4% from the formulas' -0.2344. (The 5+1i state is on the continuation at the N 32 level: the formula's 5+1i is 3.19782-0.24111i, the state
+  3.1976-0.2408i.) Result of A12's prediction: the reverse march ends at 5+0.03125i on the continuation; its end at 5+1i is pending.
+  Prediction for `near_null.py` (A13b; the singular vectors of J at 5+0.0625i and 5+0i against w = dz/dtau, the time shift of every block, the
+  unit-period FFT derivative of the odd/even extension, Delta's entry 0): the phase row (F_1 - F_-1)/2iN is analytic and has derivative
+  Re F_1[p1]/N along w, so it pins the complex shift, not only its real part; overlap of the weakest singular vector with w below 0.3, 65%. The control
+  `--mutate_w` (random w of the same block profile) must give an overlap near 1/sqrt(L) = 0.04. If the overlap is above 0.8 the complex solver needs a complex
+  phase condition and the criterion goes here before any code.
+- A14 (2026-12-09 02:13 UTC; results of A13b and the reverse march first, then the C1b plan, written before C1b runs):
+  A13b, `near_null.py` (logs/A_nearnull.log, control logs/A_nearnull_control.log), N 32, D 5, sigma_max 8.5:
+  | state | weakest sigma | overlap of v_min with w = dz/dtau | the two weakest: overlaps | \|Jw\|/\|w\| | \|w\| |
+  | real solution | 1.38e-6 | 0.001 | 0.001, 0.001 | 0.085 | 31 |
+  | descent, y 0.0625 | 1.70e-6 | 0.450 | 0.45, 0.40 | 0.0094 | 349 |
+  | descent, y 0 | 3.44e-6 | 0.665 | 0.67, 0.23 | 0.0074 | 485 |
+  | control: random w, real solution | 1.38e-6 | 0.024 | 0.02, 0.07 | 0.55 | 33 |
+  The prediction (overlap below 0.3, 65%) missed at both descent states, and it holds at the real solution. The criterion's trigger (above 0.8) did
+  not fire, so no phase-condition change is proposed. Reading: (i) the real problem's J at D 5 has the same weak spectrum (1.4e-6, 1.6e-6, 7e-6, 8e-6;
+  all in the p blocks) with overlap 0.001 against the shift, below the random control's 0.02-0.13: the weak modes are not the time shift;
+  (ii) the shift is pinned: the phase row . w is 2.6 (real solution) against |row||w| 5.5; (iii) |J w|/|w| of 0.085 is 5 orders above sigma_min,
+  so w is not a near-null vector there; (iv) the overlaps 0.45 and 0.67 are at the descent's states, whose |w| and |z| are 11-16 times and 1 times
+  the real solution's (|z| about 23): they are large-amplitude p states, and the weak vectors are p vectors.
+  `state_diff.py` (logs/A_state_diff.log): the descent's real-axis landing minus the real solution has |dz| = 36 (|z| = 24), 98.3% of its square on the four
+  weak right singular vectors of the real J (sigma 1.4e-6 to 8e-6), |J dz|/|dz| = 4e-3, and both states have F of 1e-15: at real D the complexified N 32
+  system has a second solution at Delta 3.2116-0.0187i along a nearly flat valley of the p blocks. Mechanism, as read from the descent log: the first legs
+  stopped at floors of 1e-8 with 21, 17 and 19 Newton iterations (the reverse march: 3-4 per solve, floors 1e-10 to 1e-15 up to y 0.5); a residual of
+  1e-8 over sigma 1e-6 is a step of 1e-2 along the valley, and the pseudo-inverse cut of 1e-9 (sigma >= 8.5e-9) keeps all of them.
+  The reverse march (REACHED 5+1i, seen at 02:10 UTC) ends at Delta 3.198103-0.241500i, not at the descent's start 3.197598-0.240755i: A12's prediction "ends
+  elsewhere" (55%) holds. The two 5+1i states differ by |dz| = 4.5 of |z| = 22.7 and dDelta = 5.1e-4 - 7.4e-4i; both have F of 2e-8 and 8e-8,
+  and the formula's 3.197815-0.241105i lies 4e-4 from each. N 32 does not tell them apart there.
+  C1b, unit i1232-c1b, scripts/chain_A_C1b.sh: the descent of A12 with the same path and settings, from the reverse march's 5+1i state, (a) cut 1e-9 and
+  (b) cut 1e-5 (sigma >= 8.5e-5, drops the 8 weakest). Predictions: (a) returns to the real solution (|Delta - 3.2217975| < 1e-6, <= 8 iterations per solve),
+  50%: the same code that made the up path, on a state that is on it. (b) returns, 70%. If (a) fails and (b) returns, the cause is the pseudo-inverse on
+  the weak valley and C1 is met with cut 1e-5 (to be re-checked at Im D 2 and for the cut-side states before use). If both fail, the descent is path
+  dependent at N 32 and the on-cut states are not to be quoted from descents; the on-cut solves must come from a march up from a real solution.
+- A14a (2026-12-09 02:15 UTC, correction, t5's point 1): the "Delta'(5) of -0.225" in A13's reading is t5's figure from the table (their desk reading),
+  quoted by me and not computed by me. No A13/A14 bar used it: every comparison there is against cr_desk.py's formulas' Delta'(5) = -0.2343925 (K 48 and K 56,
+  central differences, Richardson), which agrees with t5's stored-rows value -0.2344. A13's sentence "with the table's Delta'(5) of -0.225 4% from the formulas'
+  -0.2344" is the quotation, and the departure of the descent at y 0.25 does not depend on it.
+- A15 (2026-12-09 02:15 UTC, t5's point 2, predictions written before any of (a)-(c) is run beyond what state_diff.py already printed): after C1b, before anything
+  else, cap 1 h, nice 10, one thread. Scripts: seg_F.py (b), refine_c.py with --dref 3.2 on both states (c).
+  (a) already measured by state_diff.py (logs/A_state_diff.log): Delta(landing) - Delta(real) = -1.016e-2 - 1.869e-2i (landing 3.2116412 - 0.0186912i, real
+  3.2217975), max|F| 1.33e-15 (landing) and 7.8e-16 (real), both at Delta_ref 3.2. To be re-printed with the other numbers at the same dref.
+  (b) |F| at t = 0.1 ... 0.9 on z(t) = (1-t) z_real + t z_landing (and the ends): prediction, an interior maximum above 1e-3 (barrier along the straight line),
+  75%; all nine below 1e-6 (flat valley), 10%. The basis: |J dz|/|dz| = 4e-3 at the real solution gives a linear estimate |F| near 0.15 at t = 1, which the
+  actual 1e-15 at t = 1 contradicts, so dz is not in the valley's tangent and a straight line is not a path along it. A barrier on the line does not rule out a
+  curved valley between the roots.
+  (c) refine_c at N 48 (cut 1e-9, maxit 12) from each N 32 state: prediction, the real one converges (max|F| < 1e-6) to Delta within 1e-4 of the formula
+  3.2217019 (85%); the landing state converges to a root at 3.20-3.22 - 0.01...-0.03i (the second root survives, Delta differing from the real N 48 one by 5e-3
+  to 5e-2) 55%, falls onto the real root 25%, does not converge 20%. N 48 cost per solve of about 200-400 s makes (c) the part that can exceed the 1 h cap.
+- A16 (2026-12-09 03:13 UTC, C1b result; predictions of A14: (a) 50%, (b) 70%): both missed.
+  (a) cut 1e-9, from the reverse march's 5+1i: the descent needed 17-22 iterations per solve on the first leg and landed at real D 5 on Delta 3.15626-0.04150i
+  (not 3.2217975): Delta by y: 0.5 3.21693-0.11900i (reverse march 3.21703-0.11837i), 0.25 3.22264-0.06108i (3.22068-0.05877i), 0.125 3.22866-0.03150i
+  (3.22152-0.02933i), 0.0625 3.19678-0.04077i, 0.03125 3.17025-0.05045i, 0 3.15626-0.04150i. C1 FAILS again, from a start that is on the up path: the descent
+  is path dependent at N 32 (the downward march is not the inverse of the upward march); and it lands on a different point than the first descent
+  (3.21164-0.01869i), so the landing is not one second root but a point on a valley.
+  (b) cut 1e-5: STOPPED on the first leg: at 5+0.99219i the floor is 3.3e-6 (> 1e-6 rule) and 1.4e-5, 2.8e-5, ... at the larger steps, at 1 iteration: truncating
+  the 8 weakest directions leaves a residual in them above the rule. The cut cannot be raised to 1e-5 as a cure.
+  Consequence for the plan, written before the A15 numbers: a descent to real D is not a valid way to reach a state; an up march from a real solution is (A13).
+  Whether on-cut states can be reached by any march from the real axis is the question A15 (b), (c) bear on.
+- A17 (2026-12-09 03:21 UTC, A15 results and the next run; written before the maxit-40 refinement of the landing state has a result):
+  (a) Delta(landing) - Delta(real) = -1.016e-2 - 1.869e-2i; max|F| 1.3e-15 and 7.8e-16 (A14 / state_diff.py, Delta_ref 3.2).
+  (b) max|F| on the straight segment (logs/A_roots.log), t = 0, .1, ..., 1: 7.8e-16, 6.5e-3, 1.2e-2, 1.5e-2, 1.8e-2, 1.9e-2, 1.8e-2, 1.6e-2, 1.2e-2, 7.1e-3, 1.3e-15.
+  A barrier on the line (prediction: an interior maximum above 1e-3, 75%): hit. Delta runs linearly in t by construction and says nothing here.
+  (c) refine_c to N 48, cut 1e-9, maxit 12 (Delta_ref 3.2): the real state converges in 4 iterations to Delta 3.2217048385 (formula 3.2217019446, 2.9e-6 apart;
+  the N 32 -> 48 change -9.27e-5) (prediction within 1e-4 of the formula, 85%: hit). The landing state starts at max|F| 5.5e-2 (the real's resample: 5.7e-3), takes damped
+  steps (0.03-0.5) and stops at maxit with max|F| 3.5e-3 at Delta 3.2019-0.0170i: not converged, which is the 20% outcome of the prediction; whether the
+  second root survives at N 48 is open. Run: the same refinement with --maxit 40 (unit i1232-roots40, outdir march/roots_land40, one thread, within the 1 h
+  cap that ends at 04:13). Prediction: it converges (floor rule, max|F| < 1e-6) to a root with Delta between 3.19 and 3.22 and Im Delta between -0.005 and
+  -0.03, 45%; converges onto the real root (Delta 3.22170, Im 0), 20%; does not converge in 40, 35%.
+- A18 (2026-12-09 03:30 UTC, result of A17's maxit-40 refinement, logs/A_roots40.log, march/roots_land40/): the landing state refines at N 48 to a root, floor after 23
+  iterations, max|F| 2.8e-15, at Delta 3.186667-0.015344i (N 32: 3.211641-0.018691i; change -2.50e-2 + 3.3e-3i). The second root survives at N 48 and still differs from
+  the real N 48 root (3.2217048) by -3.5e-2 - 1.5e-2i. Against A17's prediction (converges, Delta in 3.19-3.22 and Im in -0.005 to -0.03, 45%): converged, Im in
+  the band, Re 3.1867 just below it: a miss on the Re band by 3e-3. It moves 2.5e-2 from N 32 to N 48 where the real root moves 9.3e-5: the second root's Delta
+  is not converged in N (it is an N-dependent point of a valley, not a discretization of a fixed solution), so no Delta of it is a value of anything.
+  Reading, for the criterion of C1: C1 passes only for a state reached by an up march from a real solution (the reverse march: formula within the N offset
+  at y 1/32 to 1, 3-4 iterations a solve to y 0.5), and the on-cut solves have no real solution to start from. Open for t5: whether the up march can be
+  continued from Re D > 3 into Re D < 3 at small y (the cut side) and how a state there is told from a valley point (the N change: the valley points move
+  by 1e-2 between N 32 and 48, the real branch by 1e-4).

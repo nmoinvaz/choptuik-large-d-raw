@@ -23,3 +23,14 @@ extrapolation, pass rule, E1), `cut_scope.py` (step 3's propagation).
   1/32 of the first. No N 32 state is saved at 4.71875 (the stop message said so by mistake; fixed in 7b19546b2).
 - N 48 at 5+1i by re-solve: ended at maxit with max|F| 0.78 (`logs/refine_N48_5p1.log`). The fallback march from the stored
   10+1i state is running (`logs/march_N48_cut.log`, not pushed until it ends).
+
+## Stage A (on-cut solver), state at 2026-12-09 03:31 UTC
+
+Records: criteria.md A6-A18 (predictions written before each run; misses recorded). No on-cut result is quoted.
+- N 32 at Im D 2 from 9.75 down to 5.22 (`march/march_A_N32_P2.jsonl`, `march/pts_A_N32_P2/`): stalls at about 5.16 (floor 4.5e-7 at 5.22).
+- N 48 at Im D 2 from 10 (`march/march_A_N48_P2.jsonl`, floor watcher `scripts/floor_watch.py`): running.
+- C1 (return to the real solution at D 5) fails for every descent from 5+1i (`march/pts_A_C1_N32`, `pts_A_C1bb_N32`, `logs/A_C1*`).
+  The reverse march from the real solution up to 5+1i (`march/pts_A_C1up_N32`) follows the formula (`logs/A_C1_cr_desk.log`).
+  `logs/A_nearnull.log` (singular vectors against the time shift, control `A_nearnull_control.log`), `logs/A_state_diff.log`,
+  `logs/A_roots.log` (|F| on the segment between the two roots at D 5; N 48 refinements, `march/roots_real`, `roots_land40`).
+- Scripts in `scripts/`; code `cr_desk.py`, `near_null.py`, `state_diff.py`, `seg_F.py` in `solver/complexd/` of wip/i1232.

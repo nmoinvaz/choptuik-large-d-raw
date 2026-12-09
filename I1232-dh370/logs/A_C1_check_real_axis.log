@@ -1,0 +1,20 @@
+state D5.000000_+0.000000.npz: N 32  D 5.0  Delta np.float64(3.2116411795880047)  Delta_ref 3.2  max|Im z| 2.126e+01
+(a) nseg dss.py [15, 25, 30, 35, 35, 51, 50, 50]  frozen [15, 25, 30, 35, 35, 51, 50, 50]  dss_c [15, 25, 30, 35, 35, 51, 50, 50]  max|F_dss - F_frozen(Delta state)| = 0.000e+00  max|F_dss - F_frozen(Delta_ref)| = 0.000e+00
+    pass
+(b) |F|max = 6.213e-02  max|F_c - F_r| = 3.947e-15 (tol 1e-13)  max|Im F_c| = 2.580e-16
+    pass
+(c) max|J_c - J_r| / max|J_r| = 1.174e-08  bound 3 dF / h / max|J| = 2.967e-08  max|Im J_c| / max|J_r| = 8.379e-10
+    pass
+    measured: max|F_c - F_r| over the Jacobian's perturbed points = 5.166e-15  (dF_j + dF) / h / max|J| = 2.284e-08  the J difference 1.174e-08 is within it
+(d) same start, same J, one step: max|F_c - F_r| at the start 2.581e-15  |step Delta_c - step Delta_r| = 5.438e-13  max|step_c - step_r| = 1.263e-09  (tol 1e-12)
+    pass
+(e) control n + 1e-6: max|F_c - F_r| = 6.007e-07 (must exceed 1e-13);  n + 1e-3: J difference 9.174e-04 (must exceed 2.97e-08);  conj at real n: 3.947e-15 (must be below 1e-13)
+    controls fire
+(f) real:    floor iters 6 max|F| 1.443e-15  Delta = np.float64(3.2217974990127094)
+    complex: floor iters 6 max|F| 1.333e-15  Delta = np.complex128(3.221797499012652+7.00375305505408e-15j)
+    dss.py from seed 2: max|F| 1.665e-15  Delta = np.float64(3.2217974990126934)
+    dss.py from seed 3: max|F| 1.443e-15  Delta = np.float64(3.221797499012703)
+    |Delta_c - Delta_r| = 5.771e-14  |Im Delta_c| = 7.004e-15   dss.py's own spread over starts 1.599e-14   |Delta_r(solve) - Delta(state)| = 1.016e-02
+    the issue's tolerances (|dDelta| < 1e-12, |Im Delta| < 1e-13): met
+PASS
+check_real_axis exit 0
