@@ -56,3 +56,40 @@ Estimate 2 (step-2 ratio of 3.028, 0.149 per unit |F|, a single point): call 2 m
 The old chart (m384/q384_*) alternates: step 2 ratio +0.32 to +0.34 and cancels most of step 1, step 4 +0.23 to +0.27; so the sign of the call-2 move is not fixed by 3.028 alone.
 Bins (all open until call 2): estimate 1 gives bin 1 (|dDelta| at or below 7.889e-9, sigma overstates 15.8x); estimate 2 gives bin 2 (1-sigma low by 1.89x). The original prediction -1.1e-8 is not yet scored.
 
+
+## Result (written 2026-12-09 00:26 UTC; rn/rn384_D3.0240_M384.{json,jsonl,log,npz}, converged, reason tol)
+Two Newton calls (lam 1.0 both, no cut, no floor), then the finalizer (26 s, no Newton call): |F| 2.486e-04 -> 9.000e-08 -> 2.241e-14. Delta(M 384) = 2.2499424277730086485513165228924531737278741074190.
+dDelta(M 384 - M 320) at D 3.024 = **-1.379538e-08** (Delta(M 384) - 2.2499424415683923887393203113220139601051751874297). Branch guard 1e-6: Delta moved 1.4e-08, far inside.
+The Newton convergence error of this number is about |step-2 ratio| x |F| = 0.14 x 2.24e-14 = 3.1e-15 (an extrapolation from the last step, not an enclosure; with the largest ratio seen in any M 384 run, 0.344,
+7.7e-15); it is 2e-07 of dDelta. dDelta is the change of the resolution M 320 to M 384, not an error bar on Delta(M 384).
+
+### Against the 3.024 row (kind model3x, sigma 2.366844e-08 = 3 x 7.8895e-09)
+|dDelta| = 1.3795e-08: bin 2, inside the 3x bar (0.583 of it), above the model's 1-sigma, which is low by 1.749x. The csv sigma overstates the change by 1.716x.
+At 3.028: 0.417 of the bar, 1-sigma low by 1.254x. So the model's 1-sigma is further off at 3.024 than at 3.028.
+The change grew by 3.471x from 3.028 to 3.024 (|dDelta| 3.9742e-09 to 1.3795e-08); the model3x sigma grows by 2.485x over the same step. The csv's 3.022 sigma (3.73e-8) is therefore not checked by this:
+if the measured growth per 0.002 in D (1.863x) continues, |dDelta| at 3.022 is about 2.57e-08, 0.69 of that sigma; the fraction of the bar rises by 1.182x per 0.002
+(two points of one chart, an extrapolation). At that rate the fraction is 0.96 at D 3.018 and 1.14 at 3.016.
+
+### Move of Delta per unit |F| of the previous state
+| step | 3.024 | 3.028 |
+|---|---|---|
+| 1 | -6.028e-06 | -6.573e-06 |
+| 2 | -0.1366 | -0.1489 |
+Step 2 carried 89.1% of the final dDelta here (3.028: 79%). F1 = c1 F0^2 with c1 = 1.46 (3.028: 1.36); F2 = c2 F1^2 with c2 = 2.77 (3.028: 2.41).
+
+### Scoring of the predictions (written before the probe, except where marked)
+| quantity | predicted | measured | verdict |
+|---|---|---|---|
+| dDelta, central | -1.1e-8, range -(0.8 to 2.5)e-8 | -1.3795e-08 | inside the range; the measurement is 1.25x the central value |
+| scaling (a), model3x exponent, x2.485 | -9.9e-9 | | 28% low; the measured growth is 3.471x |
+| scaling (b), tail growth 1.72 with p 2.15 from the cross-chart pair | -1.28e-8 | | 7% low; p 2 gives -1.18e-8, p 3 -2.0e-8; the measured growth gives p = 2.29 |
+| scaling (c), old-chart rates | -(4.7 to 13)e-8 | | not used; 3.4x to 9.4x too high |
+| tail estimate 1 (step-1 ratio, final = -1.499e-09) | | | failed, 9.2x too small; step 1 is no guide to step 2 |
+| tail estimate 2 (3.028's step-2 ratio, set at 23:18 UTC before call 2 ended) | -1.490e-08 | | held, 8% above the measurement |
+| start |F| | central 4e-4, range 1.5e-4 to 1.5e-3 | 2.486e-04 | inside |
+| time per call, 2051 steps x 1.82 to 1.94 s | 3730 to 3980 s | 4038 s and 4127 s wall (1.97 and 2.01 s per step) | above the edge by 1.4% and 3.7%; this machine was slower per step than at 3.028 (1.82 and 1.94) |
+| calls | 2 or 3, F2 7e-14 to 1.6e-12 | 2 Newton calls, F2 2.24e-14 | F2 in the note was 3x to 70x too high; the later c1-based value (1.2e-14) held within 1.9x |
+| bin | bin 2 (75 percent) | bin 2 | |
+The 3.028 miss (7x too low) was a tail-scaling prediction; here the same-chart tail scaling with p from the cross-chart pair came within 7%, and the model3x exponent within 28%.
+Both rest on two points of one chart for G, so the agreement of (b) is not yet a test of p.
+
