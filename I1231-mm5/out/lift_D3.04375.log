@@ -10,3 +10,9 @@ D 3.04375 M 512: L 45057, steps 5169, start |F| 1.1e-26
 D 3.04375 M 512: Newton call 1 of at most 14
   newton 0: |F| 1.13e-26 |dz| 2.28e-14 lam 1 dDelta -1.56e-30 Delta 2.436459113271913 piv 1.2e-10..5.5e+01  t 10877.5s
 D 3.04375 M 512: Newton call 2 of at most 14
+  newton 0: |F| 1.25e-27 |dz| 7.57e-14 lam 0.25 dDelta +1.82e-30 Delta 2.436459113271913 piv 3.6e-11..5.5e+01  t 10385.3s
+D 3.04375 M 512: Newton call 3 of at most 14
+  newton 0: |F| 7.75e-28 |dz| 6.86e-13 lam 0.00195 dDelta +1.98e-31 Delta 2.436459113271913 piv 2.5e-11..5.5e+01  t 8752.3s
+D 3.04375 M 512: Newton call 4 of at most 14
+  newton 0: |F| 8.01e-28: no decrease along the f64-Jacobian step; retrying with the dd4 Jacobian (M > 128: no exact dense Jacobian)
+/Users/nathan/Source/choptuik-large-d-raw/I1231-mm5/tools/lowd_lift.sh: line 40: 85781 Terminated: 15          perl -e 'alarm shift @ARGV; exec @ARGV' "$(cap "$M")" nice -n 10 "$PY" -u highm_check.py lift --M="$M" --start="$prev" --threads="$THREADS" --tag="$TAG" --out="$O/out/lift_D$D.jsonl" --no_dtau_timing

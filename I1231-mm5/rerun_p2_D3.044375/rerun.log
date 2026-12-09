@@ -1,0 +1,24 @@
+D 3.044375 M 512: already converged (/Users/nathan/Source/choptuik-1129-port/hp/data/lowD_states/lift1231_p1_D3.044375_M512.npz); skipped
+resuming from checkpoint /Users/nathan/Source/choptuik-1129-port/hp/data/lowD_states/lift1231_D3.044375_M512_ckpt.npz (iteration 3)
+D 3.044375 M 512: L 45057, steps 3492, start |F| 7.2e-29
+D 3.044375 M 512: Newton call 1 of at most 14
+  newton 0: |F| 7.21e-29 converged (last |dz| 7.8e-14) Delta 2.441488095993582
+D 3.044375 M 512: Delta 2.4414880959935816 (+2.11e-16) |F| 7.2e-29 its 1 7426s dDelta/dF max 1.4e+02 tails 8e-47 7e-60 dDelta_est -2.0e-29
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1129-port/hp/highm_check.py", line 762, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/choptuik-1129-port/hp/highm_check.py", line 757, in main
+    return {"ref": ref, "jets": jets, "lu": lu, "block": block, "controls": controls, "converge": converge, "lift": lift, "profile": profile,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            "scaled": scaled}[cmd](opts)
+            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/nathan/Source/choptuik-1129-port/hp/highm_check.py", line 635, in lift
+    zh, zl, mm = load(os.path.join(STATES, f"{tag}_D{D:.4f}_M{M}.npz"))
+                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/site_i1129_port/hpkernel/driver.py", line 481, in load
+    d = np.load(path)
+  File "/Users/nathan/venv-i1157/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/nathan/Source/choptuik-1129-port/hp/data/lowD_states/lift1231_D3.0444_M512.npz'
