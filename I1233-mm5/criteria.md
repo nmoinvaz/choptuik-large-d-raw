@@ -288,3 +288,39 @@ Reading, t5's, written before the run: if A on P0 gives about 1.26, 1.13, 1.08 a
 
 **P5**: P1 + a/D, a = 3.17 and 31.7 (plants `P5_1x`, `P5_10x`, stream ids 15, 16). The 1x amplitude makes a/10 equal 0.12 sqrt(7), the D = 3 term's value at D = 10 (the reference point of the pair scales); 10x is ten times that.
 A pole at D = 0. The same reading table as section 13. It runs after P0 is reported.
+
+## 15. Dip redesign (2026-12-09 00:3x UTC, t5's order; a redesign made after the first dip failed; registered before it runs)
+
+The first dip (section 8) stays **FAILED as registered**: on its plant the LOO rms was 2.95e12 sigma and the truths for c0, peak D and peak value
+were not all inside the spread (`dip/dip_summary.md`). Its rule, its numbers and its failure stay in every post. This section is a separate
+step, a redesign, and carries its own verdict on its own plant. It does not rescue the first.
+
+Why the first failed (measured, post hoc, `dip/`): the window reached s = 1.22 (D 4.5), the model error there (about 4e-4 at n = 3) is what the fit was limited by, and the order
+rule stopped at n = 3 because LOO(4) > 0.8 LOO(3). t5's order: shrink the window to well inside |s| of about 1.
+
+**Window.** D 3.020 to 3.3 (s up to 0.548): 28 distinct rows (29 with both D 3.028 rows): the five rows of section 1 and the `dd` rows of the CSV from 3.04315 to 3.3. The
+rows from 3.3125 to 4.5 (21) are held out of every fit and reported as extrapolation residuals only.
+
+**Unchanged from section 8:** the series sum_{m=0}^{n} c_m s^m, s = sqrt(D - 3); weights 1/sigma, floor 1e-16; hi/lo; order = the smallest n with LOO(n+1) > 0.8 LOO(n) (n_max 20);
+the leverage cap (H_ii < 1 - 1e-9 for every row, else the LOO rms is inf and the order search stops there); the 24 choices (n-1, n, n+1; floor 1e-16 or 1e-15; D 3.028 at M 320 or M 384;
+with and without the six M 384 rows of D 3.04315 to 3.045).
+
+**Plant.** F(D) = P1(D) + 0.673 x exp(-x/0.3), as in section 8, at the window's rows and sigma, noise N(0, sigma_i), seeds 11, 12, 13, stream `default_rng([seed, 11, 0])` (the first plant's stream).
+F is analytic in s (the nearest singularity of the P1 part is sqrt(D + 16) at |s| = 4.36). Its odd powers of s are 0.12 s only, because the dip term and sqrt(D + 16) are even in s.
+
+**Truths** (mp, 50 digits): c0 = F(3) = 1.6; c1 = 0.12. The plant's peak lies outside the window (D about 3.6, s about 0.78), so the peak D and value are **not** pass items here. They are
+reported with their truth as an extrapolation, with the held-out residuals. (Design choice, flagged to t5: the first design's peak truths cannot be a pass item in a window that ends before the peak.)
+The peak of a fit is its local maximum of smallest s in (0.3, 1.3), by the roots of the derivative polynomial.
+
+**Pass rule.** For each of seeds 11, 12, 13: the truths c0 and c1 each lie inside the min-max over the 24 choices, and the LOO rms (median over the choices) is at most 2 in sigma units. All three seeds.
+The width of each spread relative to its truth is reported, with no limit (a wide spread passes trivially: it is reported so that it is read).
+
+**Controls**, same rule, run first with the plant: `noweights` (sigma_i = 1) and `scramble` (the coefficients permuted) must each fail it. A control that does not fail
+is reported as a check that cannot tell the difference, and the plant's pass is then read as not shown.
+
+**Real rows.** Reported, no verdict: the LOO accuracy (rms and max, absolute and in sigma units), c0, c1, and the peak D and value (extrapolated, with spread over the choices), the held-out residuals
+at the 21 rows beyond 3.3, and the same quantities from `hp/lowD_formula.py`'s degree-8 polynomial in sqrt(D - 3) fitted to Ecker's table to D = 4 (a polynomial fit to a different
+dataset, its spread not an error bar: it is a reference, not the truth).
+What each range is: the min-max over 24 choices of the same data, a spread over fit choices, not a rigorous enclosure and not a standard error.
+
+**Run:** `taylor_discs.py dip2 --out <dir> --mutates none noweights scramble --real --ecc <ecc>`, then `dip2report`; output `dip2/` in this folder.
