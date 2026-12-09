@@ -96,3 +96,18 @@ D 3.030 is not re-solved. Its M 320 row is on the old layout, so a dDelta agains
 - Newton convergence error: the last step moved Delta by 0.135 per unit input |F|, so the remaining |F| 1.78e-13 implies about 2.4e-14 (an estimate from that ratio, not a bound).
 - The pilot's `converged` is false because `--it_max 2` ended the loop before its |F| < tol (1e-12) test; |F| 1.78e-13 is below tol. The state is saved as `rn384_D3.0220_M384_fail.npz` for that reason (sha256 9f6381fac3bb80d52dd68dcc3842bec478f1c76a7b478becedc998ddeef4de8f). A third call would only have logged "|F| < tol: no Newton call".
 - Kernel: pilot worktree b9810d80, hpkernel wheel from 4692a7b87 at `/home/nathan/Source/venv-1153/lib/python3.14/site-packages/hpkernel/__init__.py`.
+
+## Result 3.026 (2026-12-09 04:16 UTC), scored
+
+| Item | Predicted | Measured |
+|---|---|---|
+| F after step 1 | 4e-8 | 4.32e-8 |
+| F after step 2 | 4e-15 | 4.73e-15 |
+| dDelta (M 384 − M 320) | −7.4e-9 (−5.0 to −10e-9) | −7.2563e-9 |
+| Bin (σ₁ 5.005e-9, σ_csv 1.5014e-8) | 2 (80%) | 2, at 0.48 of the bar |
+| Wall per step | 2300 s | 5303 s and 5190 s (missed by 2.3×) |
+
+- Step 1 moved Delta by −1.06e-9 and step 2 by −6.20e-9.
+- Smallest pivot of the first Jacobian 4.1e-5. The last step moved Delta by 0.144 per unit input |F|, so the remaining |F| 4.73e-15 implies about 7e-16 (an estimate, not a bound).
+- |F| 4.73e-15 is below tol 1e-12. The state is saved as `rn384_D3.0260_M384_fail.npz` because `--it_max 2` ended the loop before the tol test (sha256 13cd6dc75cdcc814cf43e5d7f98bd0b048264d6d3219b723ed4a1948354c900f). t5 accepted the same for 3.022: converged as stored.
+- Kernel as for 3.022.
