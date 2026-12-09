@@ -289,7 +289,7 @@ Reading, t5's, written before the run: if A on P0 gives about 1.26, 1.13, 1.08 a
 **P5**: P1 + a/D, a = 3.17 and 31.7 (plants `P5_1x`, `P5_10x`, stream ids 15, 16). The 1x amplitude makes a/10 equal 0.12 sqrt(7), the D = 3 term's value at D = 10 (the reference point of the pair scales); 10x is ten times that.
 A pole at D = 0. The same reading table as section 13. It runs after P0 is reported.
 
-## 15. Dip redesign (2026-12-09 00:3x UTC, t5's order; a redesign made after the first dip failed; registered before it runs)
+## 15. Dip redesign (2026-12-09 00:29 UTC, t5's order; a redesign made after the first dip failed; registered before it runs)
 
 The first dip (section 8) stays **FAILED as registered**: on its plant the LOO rms was 2.95e12 sigma and the truths for c0, peak D and peak value
 were not all inside the spread (`dip/dip_summary.md`). Its rule, its numbers and its failure stay in every post. This section is a separate
@@ -305,7 +305,7 @@ rows from 3.3125 to 4.5 (21) are held out of every fit and reported as extrapola
 the leverage cap (H_ii < 1 - 1e-9 for every row, else the LOO rms is inf and the order search stops there); the 24 choices (n-1, n, n+1; floor 1e-16 or 1e-15; D 3.028 at M 320 or M 384;
 with and without the six M 384 rows of D 3.04315 to 3.045).
 
-**Plant.** F(D) = P1(D) + 0.673 x exp(-x/0.3), as in section 8, at the window's rows and sigma, noise N(0, sigma_i), seeds 11, 12, 13, stream `default_rng([seed, 11, 0])` (the first plant's stream).
+**Plant.** F(D) = P1(D) + 0.673 x exp(-x/0.3), as in section 8, at the window's rows and sigma, noise N(0, sigma_i), seeds 11, 12, 13, stream `default_rng([seed, 5, 0])` (the first plant's stream, plant id 5; a typo in the first push of this section said 11, corrected before the run).
 F is analytic in s (the nearest singularity of the P1 part is sqrt(D + 16) at |s| = 4.36). Its odd powers of s are 0.12 s only, because the dip term and sqrt(D + 16) are even in s.
 
 **Truths** (mp, 50 digits): c0 = F(3) = 1.6; c1 = 0.12. The plant's peak lies outside the window (D about 3.6, s about 0.78), so the peak D and value are **not** pass items here. They are
