@@ -2,7 +2,7 @@
 
 Run: hp 63076f18, joint release h15-h23 at kfreeze 23 from `release_ls_h15_D20000.0000_step.npz` (blob 0936f744), new pc 23, GCR stopped on
 the true residual (central 2^-140 judge). Started 04:23:34 UTC, solve ended 10:35:32 UTC, `trueres` ended 11:48:49 UTC. Wall 22318 s
-(6.2 h of the 8 h cap), peak memory 20.87 GB (cgroup = RSS). The step is logged, not taken. The i1235a unit ended while the
+(6.2 h of the 8 h cap), peak memory 19.9 GiB (cgroup = RSS). The step is logged, not taken. The i1235a unit ended while the
 network was down (08:10-16:38 UTC); nothing failed for lack of it.
 
 | quantity | value |
