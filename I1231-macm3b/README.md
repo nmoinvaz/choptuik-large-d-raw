@@ -8,3 +8,6 @@ Machine: macm3 (MacBook Air M3, 8 cores, 24 GB). Issue: https://github.com/nmoin
 - `out/`, `states/`, `run.log`, `push.log`: as in `I1231-dh370/`.
 
 - 2026-12-09: `tools/lowd_lift.sh` edited at t5's order, "--no_dtau_timing)" to "--no_dtau_timing $LIFT_ARGS)" (the unedited copy is `tools/lowd_lift.sh.orig`); `LIFT_ARGS` carries lift's own options (`--kc`, `--ks`, `--nodes`). The tools copy from `I1231-dh370/` is the four-decimal-name version, which is exact for every D here.
+
+## Run 2 (2026-12-09 22:10 UTC)
+inputs/list2.txt: D 4.25, 4.75, 5.25, 5.5, 5.75, each from its converged M 96 state, M 128 only (copied to inputs/list.txt, which the wrapper reads; run 1's list is list_full.txt). run_main2.sh: LIFT_ARGS of run 1 plus --it_max=40, LANES 2, THREADS 3, HOURS 5. The solves resume from the checkpoints of run 1 (desk/pilot2_D4.25.md).
