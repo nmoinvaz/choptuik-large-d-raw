@@ -4,3 +4,14 @@ D 3.04355 M 512: Newton call 1 of at most 14
 D 3.04355 M 512: Newton call 2 of at most 14
   newton 0: |F| 3.08e-12 |dz| 2.78e-06 lam 1 dDelta -6.42e-13 Delta 2.434840770947758 piv 4.3e-05..4.6e+01  t 24449.2s
 D 3.04355 M 512: Newton call 3 of at most 14
+  newton 0: |F| 6.32e-19 converged (last |dz| 1.4e-10) Delta 2.434840770947758; last step taken, |F| 8.24e-24
+D 3.04355 M 512: Delta 2.4348407709477584 (+1.78e-16) |F| 8.2e-24 its 3 73639s dDelta/dF max 7.2e-01 tails 9e-43 2e-58 dDelta_est -1.3e-26
+D 3.04355 M 512: L 45057, steps 7562, start |F| 8.2e-24
+D 3.04355 M 512: Newton call 1 of at most 14
+  newton 0: |F| 8.24e-24 |dz| 8.16e-15 lam 1 dDelta -1.27e-26 Delta 2.434840770947758 piv 4.3e-05..4.6e+01  t 19690.6s
+D 3.04355 M 512: Newton call 2 of at most 14
+  newton 0: |F| 1.64e-27 |dz| 4.77e-18 lam 1 dDelta +1.09e-31 Delta 2.434840770947758 piv 4.3e-05..4.6e+01  t 18100.8s
+D 3.04355 M 512: Newton call 3 of at most 14
+  newton 0: |F| 1.55e-27 |dz| 7.22e-18 lam 1 dDelta +3.33e-32 Delta 2.434840770947758 piv 4.3e-05..4.6e+01  t 17765.4s
+D 3.04355 M 512: Newton call 4 of at most 14
+/Users/nathan/Source/choptuik-large-d-raw/I1231-mm5/tools/lowd_lift.sh: line 40: 81549 Alarm clock: 14         perl -e 'alarm shift @ARGV; exec @ARGV' "$(cap "$M")" nice -n 10 "$PY" -u highm_check.py lift --M="$M" --start="$prev" --threads="$THREADS" --tag="$TAG" --out="$O/out/lift_D$D.jsonl" --no_dtau_timing
