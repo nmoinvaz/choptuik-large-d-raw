@@ -14,3 +14,6 @@ Code: `hp/taylor_discs.py` on origin/wip/i1233. Interpreter `~/venv-md680/bin/py
 - `diag/`: diagnostic plants P3 and P4 (criteria section 13; made after seeing the real output; no pass rule),
   `diag_summary.md` (`hp/taylor_discs.py diagreport --out diag`), run as `plants --plants P3_2_1x P3_2_10x P3_0_1x P3_0_10x P4_32 P4_w
   --centers 10 14 20 28 40`.
+
+- `dip2/`: the dip redesign of criteria section 15 (window D 3.02 to 3.3). `dip2.json` (all records), `dip2_summary.md` (the report), `dip2.log`, `dip2_report.log`. Outcome in section 16.
+- `diag/p0_below8.md`, `diag/p0_check.json`: P0's formula against the stored rows below D 8, the gap as a ratio to each row's own `err`. `diag/` also holds the P5 runs (made before t5's order to skip P5 arrived).
