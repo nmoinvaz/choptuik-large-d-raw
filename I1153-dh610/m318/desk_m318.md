@@ -39,4 +39,57 @@ Call 1: lam 1, |dz| 13.8, dDelta -3.89e-4 (Delta 2.178068, 3.1e-4 above the pred
 ## Call 2 and the stop (05:07 UTC)
 
 Call 2 (1322 s, not predicted): |F| 2.48e-3 -> 2.08e-3 (cut 1.19), line search lam 0.25 (calls of the earlier D all took lam 1), |dz| 12.3, dDelta +7.80e-5, Delta 2.178146, margin 5.706e-4, gap_min -1.682e-3, pivot 3.9e-5. The floor_cut rule (cut < 10 while |F| is not below accept) stopped the run: reason floor_cut, converged False, `m318_D3.0180_M320_fail.npz`. Pivot and margin stop lines not reached.
-Predictions missed: the call-2 and call-3 |F| (1e-5, 1e-9), and the wall (2680 s for two calls against 5000 s). The state is 2.3e-4 in Delta below the predicted solve 2.178377 and 1.2e-4 off the quadratic-free series start; not close to the floor of 3.020 (1.14e-5).
+Predictions missed: the call-2 and call-3 |F| (1e-5, 1e-9), and the wall (2680 s for two calls against 5000 s). The state is 2.3e-4 in Delta below the predicted solve 2.178377. The |F| of 2.1e-3 is 180 times 3.020's floor (1.14e-5): this is not that stall.
+
+## Diagnostic at the fail state: predictions (written 05:18 UTC; the run started 05:08 UTC and its log held only the state line, no result, when these were written)
+
+`jac_diag.py` at `m318_D3.0180_M320_fail.npz` (A 1.45e-3, 6 threads, gmres 12), t5's question: do the f64 step and the GMRES-refined step differ by more than 10%.
+
+| quantity | prediction | wrong if | basis |
+|---|---|---|---|
+| weakest singular values of J (centre series) | 1e-7 to 5e-7, smallest about 2e-7 | smallest outside 5e-8 to 1e-6 | 3.020: 2.1e-7 to 4.9e-7 (macm3, my jac_diag at 3.020 about 2.1e-7) |
+| \|dz\| of the f64 step | 12 (10 to 14) | outside | call 1 and 2: 13.8, 12.3 |
+| \|F + J dz\| / \|F\|, f64 step, lam 1 | above 1e-2 (the linear model fails) with probability 0.6 | at most 1e-2 | call 2 needed lam 0.25, so \|F(z + dz)\| exceeded \|F\| |
+| GMRES step vs f64 step, \|difference\| / \|dz\| | 0.3 (0.01 to 1) | | at 3.020 both steps gave the same 1.203e-7 at lam 1 (no large difference); here lam 0.25 suggests the weak directions matter. P(more than 10%) = 0.6 |
+| share of the difference along the weak directions | at least 0.8 | below 0.5 | the weak right singular vectors carry the step's uncertainty |
+| \|F(z + x)\| for the GMRES step, lam 1 | below \|F\| = 2.08e-3 with probability 0.6 | at or above \|F\| | |
+
+## Diagnostic scored (05:33 UTC, 1494 s, `diag/diag3018_D3.0180_M320.json`, rc see `diag/i1153diag3018.rc`)
+
+| quantity | predicted | measured | verdict |
+|---|---|---|---|
+| smallest singular values of J | 2e-7 smallest (5e-8 to 1e-6) | 1.19e-8, 5.84e-8, 2.31e-7, 3.66e-7, 3.98e-7, 6.00e-7, 6.74e-7, 9.48e-7 | miss: the two weakest are below the range, 18x and 4x under 3.020's smallest (2.1e-7) |
+| \|dz\| of the f64 step | 12 (10 to 14) | 9.13 | miss (the 2nd call's was 12.3 with lam 0.25) |
+| \|F + J dz\|/\|F\| at lam 1 | above 1e-2, p 0.6 | 2.4e-11 | miss: the linear model of the step is exact |
+| \|F(z + dz)\|, lam 0.5, 1, 1.5 | below \|F\| at lam 1, p 0.6 | 0.72, 2.39, 8.37 times \|F\| | miss: the step overshoots in the nonlinearity, as call 2's line search found |
+| \|GMRES step - f64 step\| / \|dz\| | 0.3 (0.01 to 1), p(>10%) 0.6 | 1.085e-8 / 9.13 = 1.2e-9 | miss: the two steps are the same |
+| share of the difference along the weak directions | at least 0.8 | not applicable (difference 1e-9 of the step) | |
+
+The weak directions are 99.95% centre-series modes with harmonic 180 to 320 (p1 block), the weakest with a Delta component -2.1e-5. F at the state is 2.08e-3 in the centre block's a field at k = 12 (share k <= 8 0.14), so the residual is not in the weak modes; the step's size 9.1 comes from the weak ones. The f64 LU pivots (4.5e-5 to 3.9e1) hide the singular values, as at 3.020.
+Verdict by t5's rule (difference below 10%): run (a) as at 3.020, floor_cut off, at most 2 calls.
+
+## Restart (a): predictions (written 05:33 UTC before the run)
+
+`run_m318f.sh`: `pilot.py` from the fail state, tag m318f, `--it_max 2 --floor_cut 0`, 6 threads, nice 10, no min_cut or gate rule. The f64 step is exact (diagnostic), so the cure is not in the linear algebra; the step overshoots (|F(z + dz)| 2.39 |F| at lam 1).
+
+| quantity | prediction | wrong if | basis |
+|---|---|---|---|
+| call 3 line search | lam 0.25 or 0.5 | lam 1 | the linear model fails at lam 1 (2.39 |F|) and gives 0.72 |F| at lam 0.5 |
+| |F| after call 3 | 1.5e-3 (1.0e-3 to 2.0e-3) | outside | measured 0.72 |F| at lam 0.5, 2.08e-3 x 0.72 = 1.5e-3, less at lam 0.25 |
+| |F| after call 4 | 1.0e-3 (0.3e-3 to 1.5e-3) | below 1e-4 | two calls at lam 0.25 to 0.5 cut by 1.2 to 1.5 each |
+| converges to < 1e-12 in 2 calls | probability 0.03 | | |
+| wall per call | 1320 s (1250 to 1400) | outside | calls 1 and 2: 1316, 1322 s |
+| pivot, margin | 3.9e-5, 5.70e-4 to 5.72e-4 | pivot below 1e-6 or margin below 2.80e-4 | calls 1 and 2 |
+
+## Restart (a) scored (06:18 UTC; calls 3 and 4, 2656 s)
+
+| quantity | predicted | measured | verdict |
+|---|---|---|---|
+| call 3 lam | 0.25 or 0.5 | 0.5 | in |
+| \|F\| after call 3 | 1.5e-3 (1.0 to 2.0e-3) | 1.50e-3 | in |
+| \|F\| after call 4 | 1.0e-3 (0.3 to 1.5e-3) | 1.72e-3 (call 4 lam 0.5, \|dz\| 4.99, F rose from 1.50e-3) | miss, above the range |
+| converged in 2 calls | p 0.03 | no | |
+| wall per call | 1320 s (1250 to 1400) | 1302, 1312 s | in |
+| pivot, margin | 3.9e-5, 5.70 to 5.72e-4 | 4.5e-5, 3.7e-5; 5.700e-4, 5.699e-4 | in |
+
+Delta moved 2.178146 -> 2.178261 -> 2.178331 (dDelta +1.15e-4, +7.0e-5) toward the predicted solve 2.178377 (4.6e-5 away); |F| did not fall. Reason it_max, converged False, `m318f_D3.0180_M320_fail.npz`.
