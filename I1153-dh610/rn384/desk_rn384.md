@@ -76,3 +76,23 @@ The Newton convergence error of dDelta is stated as at 3.028 (the last step's dD
 | 3.022 | 3.58e-4 | 3.6e-4 (2.5e-4 to 6e-4) | 5.544e-4 | 1991 | 24 s |
 Both inside. Time per Newton step, scaled from macm3 (44 s residual, 1.9 s per step at 2051 steps: ratio 90): about 1.1 s per step, 2300 s (3.026) and 2200 s (3.022) per call,
 with the two runs sharing the machine (+20% allowed). The runs start at about 01:25 UTC; two calls end about 02:45, a third by 03:30. The cap end 05:15 UTC leaves room.
+
+## 3.030 skipped (t5, 2026-12-09)
+
+D 3.030 is not re-solved. Its M 320 row is on the old layout, so a dDelta against an M 384 solve would mix the chart change with the resolution change and measure neither. The row keeps its M 320 value (2.3132677466802840158901721211689694477871114269052) and its σ_csv 6.0416e-9. The prediction above (about -4e-7, bin 3 at 90%) is withdrawn and not scored.
+
+## Result 3.022 (2026-12-09 04:06 UTC), scored
+
+| Item | Predicted | Measured |
+|---|---|---|
+| F after step 1 | 1.9e-7 | 1.93e-7 |
+| F after step 2 | 1e-13 | 1.78e-13 |
+| dDelta (M 384 − M 320) | −2.6e-8 (−2.0 to −3.8e-8) | −2.7349e-8 |
+| Bin (σ₁ 1.2437e-8, σ_csv 3.7312e-8) | 2 (70%) | 2, at 0.73 of the bar |
+| Wall per step | 2200 s | 5225 s and 4653 s (missed by 2.1–2.4×) |
+
+- Step 1 moved Delta by −1.32e-9 and step 2 by −2.60e-8. A first-step reading alone gave 1/20 of the final dDelta.
+- Smallest pivots of the Jacobians: 3.9e-5 (step 1 and step 2).
+- Newton convergence error: the last step moved Delta by 0.135 per unit input |F|, so the remaining |F| 1.78e-13 implies about 2.4e-14 (an estimate from that ratio, not a bound).
+- The pilot's `converged` is false because `--it_max 2` ended the loop before its |F| < tol (1e-12) test; |F| 1.78e-13 is below tol. The state is saved as `rn384_D3.0220_M384_fail.npz` for that reason (sha256 9f6381fac3bb80d52dd68dcc3842bec478f1c76a7b478becedc998ddeef4de8f). A third call would only have logged "|F| < tol: no Newton call".
+- Kernel: pilot worktree b9810d80, hpkernel wheel from 4692a7b87 at `/home/nathan/Source/venv-1153/lib/python3.14/site-packages/hpkernel/__init__.py`.
