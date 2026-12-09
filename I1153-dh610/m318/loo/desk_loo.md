@@ -122,3 +122,38 @@ P3 = (3.018 - 3.019)(3.018 - 3.020)(3.018 - 3.022) = -8.0e-9, 0.17 of the former
 | first-Jacobian pivot | 3.5e-5 (2.8 to 5e-5) | below 1e-6 stops |
 | converged margin_min | 5.66e-4 (5.55 to 5.75e-4); stop below 2.8e-4 | |
 | wall per call | 1310 s | |
+
+## jac_diag at the converged 3.019 state: scored (17:02 UTC, 9 Dec 2026)
+
+State `m319/m319r_D3.0190_M320.npz` (the replanned converged 3.019), unit `i1153diag319`, 6 threads, hp rev a449041d, outputs `m319/diag/diag319_*`.
+
+| quantity | predicted | measured |
+|---|---|---|
+| sigma_min | 2.6e-7 (2.3 to 3.3e-7) | 2.4594e-7 (inside) |
+| pairing | pairs | pairs: (2.4594, 2.4685), (3.650, 3.672), (4.185, 4.201), (5.408, 5.429) e-7 |
+| section | centre 1.000 | centre 1.0 for all eight, nodes 0.0 |
+| harmonics of the weakest | 280 to 315 | p1 311/313 (weakest), 283/285, 295/297, 293-297 (inside) |
+| unpaired mode below 1.5e-7 | p 0.15 | none: the eight weakest are four pairs, all above 2.4e-7 |
+
+Trend of sigma_min at 3.026, 3.024, 3.022, 3.020, 3.019: 8.2e-8, 1.13e-7, 1.52e-7, 2.13e-7, 2.46e-7. The ratio per 0.002 is 1.38, 1.35, 1.40, and 1.155 per 0.001 (1.33 per 0.002).
+The unpaired modes of the 3.018 fail state (1.2e-8 at harmonic 203, 5.8e-8 at 219) are not at 3.019. This is the f64 spectrum of a converged state (error bar: none, a single eigen/singular-value computation with the iteration count in the log; the "8 iterations" columns agree to 4 digits or better except sigma 6, 0.1%).
+
+## 3.018 from 3.019/3.020/3.022: scored (19:03 UTC, 9 Dec 2026; tag m318b, folder `m318b/`, unit `i1153m318b`)
+
+Start: Z1 `m319/m319r_D3.0190_M320.npz`, Z2 `march/mqfr_D3.0200_M320.npz`, Z3 `march/mq_D3.0220_M320.npz`, Delta0 from the M 512 series. Controls: the sign and zero builds fail B1 (m318bs_sign_build.out, m318bs_zero_build.out), the real build passed B1 and B2. 6 threads, hp rev a449041d.
+Converged in 5 Newton calls, reason tol (|F| 8.62e-30 below 1e-28), Delta 2.17837800601469063150247345900. The replan at the state's own plan (1718 steps) kept the same |F| in 0 calls (`m318br_*`).
+
+| quantity | predicted | measured |
+|---|---|---|
+| start \|F\| | 0.0136 (0.008 to 0.025) | 0.01871 (inside; K3 2.34e6 against 1.7e6) |
+| first \|dz\| | 1.3 (0.5 to 4) | 0.891 (inside) |
+| \|F\| after call 1 | about 1e-4 | 6.58e-5 |
+| converges within 6 calls | p 0.5 | yes, 5 calls: \|F\| 6.58e-5, 1.32e-7, 8.39e-14, 8.62e-23, 8.62e-30; dz 0.891, 0.519, 1.4e-4, 1.5e-9, 1.6e-18 |
+| floor_cut stop | p 0.3 | did not fire |
+| converged Delta | 2.178377 (2.178375 to 2.178380) | 2.178378006 (inside) |
+| pivot | 3.5e-5 | 4.01e-5 (4.0147e-5 at calls 2 to 5) |
+| margin | 5.66e-4 | 5.723e-4 |
+| wall per call | 1310 s | 1564, 1461, 1329, 1329, 1324 s (call 1 and 2 beside the hp build) |
+
+First |dz| per 1e-8 of P3 = (D-D1)(D-D2)(D-D3): 3.019 (P3 1.5e-8) 0.79; this 3.018 (P3 8e-9) 1.11; the old 3.018 (P3 4.8e-8) 2.9. The new start sits within 1.4x of 3.019, the old one was 3.7x out of line.
+Reading: 3.018 is solvable at M 320 from the nearer nodes. The old attempt started from a parabola through 3.020/3.022/3.024, 0.002 to 0.006 from 3.018, and its first Newton step overshot; this one starts from nodes 0.001 to 0.004 away and converges. Not a fold at M 320 down to 3.018.
