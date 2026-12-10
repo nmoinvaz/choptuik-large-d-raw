@@ -21,3 +21,4 @@ Order: t5, 2026-12-10 11:35 UTC (resume with ks from the fail_tails rule, M 128 
   has none (FileNotFoundError, first try, rc 1, 1 s). `out/lift_D4.25_points.jsonl` is seeded with the one pass-1 record (line 3) of
   I1231-macm3b/out/lift_D4.25_points.jsonl (M 128, F 2.5e-18, ks 200, 3 threads). The pass 1 -> pass 2 difference quoted for D 4.25
   is therefore ks 200 against ks 300, not a same-ks difference.
+- D 3.75 M 192 was paused (SIGSTOP) at 12:04 UTC while D 5.5 M 128 ran its pass 2, so that the exact calls (347 s each beside the M 192 lane, against 200 s predicted) do not hit D 5.5's stop limit of 1600 s; resumed afterwards. D 3.75's wall counter in run_point.py runs through the pause.
