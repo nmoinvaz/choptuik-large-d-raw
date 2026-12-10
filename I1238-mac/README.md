@@ -13,5 +13,5 @@ Both builds are native release builds of hp on this Mac (`hp/build.sh`): branch 
   `lu_size.py` sizes each output's difference. Every quad-double and double-double output is bit-identical. The 5
   octo-double outputs at M 32 that differ from the stored lu reference (dh170's #1238 part 2 and this Mac alike) differ
   by at most 6.7e-128 of the output's largest part (normwise, olu_delta) and 3.2e-124 elementwise (newton_o_dz): normwise
-  3.4e-129 to 6.7e-128, about one unit of the octo-double's 424-bit significand (2^-424 is 2.4e-128): the octo-double
+  3.4e-129 to 6.7e-128, about one unit of the octo-double's 424-bit significand (2^-424 is 2.3e-128): the octo-double
   LU's rounding. The pivots (newton_o_piv) are bit-identical.
