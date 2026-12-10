@@ -10,3 +10,11 @@ peak memory in desk/).
 - `tools/`: the seed builder
 - `desk/`: predictions, checks
 - `states/`, `out/`: the seed and the solve's output
+
+## Result (2026-12-10 21:11 UTC)
+
+D 3.04315 M 512 converged on the tilted chart: Delta 2.43159074178308658124, |F| 2.2e-28, change from dh610's M 384
+-9.044e-13, 4 calls, 8915 s, peak 6.5 GB. Predictions against results: `desk/result_D3.04315_M512.md`.
+D 3.04335 is not run here (t5, 2026-12-10 19:32 UTC: dh170 takes it, folder I1231-dh170d).
+- `out/`: the pilot's log, json, jsonl, checkpoint, converged state `pilot_D3.043150_M512.npz`, `mem.log` (30 s samples)
+- `desk/floor_cut_check.txt`, `desk/seed_selftest.txt`: the checks and their controls
