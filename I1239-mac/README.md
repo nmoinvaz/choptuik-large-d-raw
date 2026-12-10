@@ -129,6 +129,11 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1239
   records for part 2. `deflated_check.py --threads=4` (`deflated.log`, exit 0): the 3 cases converge on both engines,
   each line the same as `rerun/pr5/`'s apart from the timings; its control `--cases=junk --mutate=delta`
   (`mutate_delta.log`, exit 1).
+  `part2/`: a release build of 4c9b283c4 (main before 3537f5b4e; its newton_loop takes no basis; `build.log`), then
+  from the fix's hp/ with 4c9b283c4's driver.py: `deflated_basis_check.py --compare=part1/empty_new.json`
+  (`empty_cmp.log`, exit 0): the loop without a basis on that kernel has the same record, word for word, as the loop
+  with the (L, 0) basis on part 1's kernel (4 steps, max |F| 4.3e-30); its control `--compare=part1/mut_new.json`
+  (`mut_cmp.log`, exit 1: 4 steps against the control's 0).
 - `pr6fix/`: #1255's review fixes (`wip/i1239-subspace` 96c8c5e0f: seeds the binding cannot take go to the Python
   iteration, nonpositive singular values refused, the seed tests and the controls sign and seed), on the installed
   release build of b82486b8b, with that branch's driver.py. `predictions.md` was written before the runs.
