@@ -33,4 +33,4 @@ Controls: sign rc 1 (B1 -1.41e-02), zero rc 1 (B1 -2.10e-03), plain parabola rc 
 2.1175327180447083243593284481080760735976978772213 bit for bit the plain parabola's (2.1175327180447083 predicted: hit; 640 unknowns changed, all in m_h and a_h, max change 5.285e-03:
 prediction 2, 3e-3 to 6e-3: hit); B1 pass, model margin 5.8773e-04 (prediction 3: 5.79e-4, range 5.74e-4 to 5.84e-4: missed, it rose 4.5e-6 where I extended the fall of 4.3e-6);
 B2 pass, kernel margin 5.8773e-04, difference 7.7e-10; 1721 tilted steps (prediction 4: 1730, 1690 to 1790: hit); start |F| 6.273e-03 (prediction 5: 5.9e-3, range 5.1e-3 to 7.1e-3: hit;
-K3 8.36e6, in 6.8e6 to 9.5e6). Gate 1.5e-2: pass. Pilot started 17:59 UTC (unit i1153nh7p).
+K3 8.36e6, in 6.8e6 to 9.5e6). Gate 1.5e-2: pass. Pilot started 18:00:07 UTC (unit i1153nh7p; hard stop 00:00 UTC).
