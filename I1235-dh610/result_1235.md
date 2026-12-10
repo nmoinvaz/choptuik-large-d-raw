@@ -1,6 +1,6 @@
 # I1235 on dh610: D 32000 on the true residual (hp 63076f18)
 
-Clock: 2026-12-10 08:25 UTC. Machine dh610 (i7-12700, 62 GB), 8 threads beside #1153's jobs. Solve unit `i1235d32` 2026-12-09 19:10 to 2026-12-10 05:02 UTC (35540 s, rc 0); `trueres` unit `i1235tr` 05:02:22 to 08:21:48 UTC (rc 0). No row of delta_all.csv changed.
+Clock: 2026-12-10 08:23 UTC (corrected from 08:25, a guess). Machine dh610 (i7-12700, 62 GB), 8 threads beside #1153's jobs. Solve unit `i1235d32` 2026-12-09 19:10 to 2026-12-10 05:02 UTC (35540 s, rc 0); `trueres` unit `i1235tr` 05:02:22 to 08:21:48 UTC (rc 0). No row of delta_all.csv changed.
 
 The solve reaches. Its joint pending dDelta is **+2.3133e-25**, against the record's h17-run term **−3.6768e-26** (ratio −6.29, the sign flips, as at D 20000). `check_1235.py run D32000` passes P (`D32000/check.txt`). With the judged rho set to 1e-10 in a copy of nk.jsonl it fails and exits 1 (the mutation control).
 
