@@ -22,3 +22,5 @@ Order: t5, 2026-12-10 11:35 UTC (resume with ks from the fail_tails rule, M 128 
   I1231-macm3b/out/lift_D4.25_points.jsonl (M 128, F 2.5e-18, ks 200, 3 threads). The pass 1 -> pass 2 difference quoted for D 4.25
   is therefore ks 200 against ks 300, not a same-ks difference.
 - D 3.75 M 192 was paused (SIGSTOP) at 12:04 UTC while D 5.5 M 128 ran its pass 2, so that the exact calls (347 s each beside the M 192 lane, against 200 s predicted) do not hit D 5.5's stop limit of 1600 s; resumed afterwards. D 3.75's wall counter in run_point.py runs through the pause.
+- D 5.75: the same missing pass-1 record as D 4.25 (rc 1 in 1 s, log `logs/D5.75_try1_nopoints.log`); `out/lift_D5.75_points.jsonl` is seeded with the
+  converged M 128 pass-1 record (F <= 1e-14, ks 200) of I1231-macm3b/out/lift_D5.75_points.jsonl, and the point is run after D 4.25.

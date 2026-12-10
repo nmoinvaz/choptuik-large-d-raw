@@ -1,21 +1,7 @@
-# 2026-12-10 12:08:23 UTC start, pred 600 s, limit 1200 s
+# 2026-12-10 12:21:30 UTC start, pred 600 s, limit 1200 s
 # caffeinate -is nice -n 10 /Users/nathan/Source/venv-macm3-i1231b/bin/python -u highm_check.py lift --M=128 --start=/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3d/inputs/lift1231_D5.7500_M96.npz --threads=4 --tag=lift1231 --out=/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3d/out/lift_D5.75.jsonl --no_dtau_timing --kc=80 --ks=400 --nodes=0.01,0.02,0.05,0.1,0.16,0.23,0.3,0.4,0.5,0.6,0.7 --it_max=25 --jac=dd
 hpkernel /Users/nathan/Source/venv-macm3-i1231b/lib/python3.14/site-packages/hpkernel/_hpkernel.cpython-314-darwin.so, built 2026-12-09 19:56 UTC
 D 5.75 M 128: already converged (/Users/nathan/Source/choptuik-i1231m3b/hp/data/lowD_states/lift1231_p1_D5.7500_M128.npz); skipped
-Traceback (most recent call last):
-  File "/Users/nathan/Source/choptuik-i1231m3b/hp/highm_check.py", line 781, in <module>
-    sys.exit(main())
-             ~~~~^^
-  File "/Users/nathan/Source/choptuik-i1231m3b/hp/highm_check.py", line 776, in main
-    return {"ref": ref, "jets": jets, "lu": lu, "block": block, "controls": controls, "converge": converge, "lift": lift, "profile": profile,
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-            "scaled": scaled}[cmd](opts)
-            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
-  File "/Users/nathan/Source/choptuik-i1231m3b/hp/highm_check.py", line 637, in lift
-    passes = [last_rec(tol1)] if ok else []
-              ~~~~~~~~^^^^^^
-  File "/Users/nathan/Source/choptuik-i1231m3b/hp/highm_check.py", line 619, in last_rec
-    for ln in open(points):
-              ~~~~^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3d/out/lift_D5.75_points.jsonl'
-# end rc 1, wall 1 s, peak RSS 0.00 GB
+resuming from checkpoint /Users/nathan/Source/choptuik-i1231m3b/hp/data/lowD_states/lift1231_D5.7500_M128_ckpt.npz (iteration 14)
+D 5.75 M 128: L 6145, steps 199, start |F| 1.3e-16
+D 5.75 M 128: Newton call 1 of at most 25
