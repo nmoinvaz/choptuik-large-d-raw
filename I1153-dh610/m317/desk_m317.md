@@ -218,7 +218,7 @@ Folder `D3.015q/` (the failed series-start run is in `D3.015/`), tag `m3150q`, s
 **K3 x P3 check (written pass rule: predicted start |F| = K3 x P3 <= 1.5e-2, else stop and report before any solve).**
 P3 = |(3.015-3.0155)(3.015-3.016)(3.015-3.017)| = 1.000e-9. K3 from the last measured (3.0155: 8.773e-3 / 1.875e-9) = 4.68e6; the three measured K3 so far are 2.35e6, 3.53e6, 4.68e6, and the failed 3.015 start gave 4.55e6. Predicted start |F| = 4.7e-3 (range 3.5e-3 to 7e-3, K3 3.5e6 to 7e6). The rule's bound is 1.5e-2, K3 1.5e7, 3.2 times the last. **Pass.**
 
-Predictions (written 06:5x UTC before the build):
+Predictions (written 06:35 UTC before the build):
 
 | quantity | prediction | wrong if |
 |---|---|---|
