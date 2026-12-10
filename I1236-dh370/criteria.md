@@ -728,3 +728,16 @@ is wrong: Dtn<4> is 24x below Fu on all columns (1.2e-14 against 2.96e-13) and 8
 under F64_MUT_COUPLING is 6.3e-2, two orders above the horizon columns' 9.4e-4, so the broken tangent solve reaches other columns (not explained here; a likely route is that the horizon solve's output
 feeds every residual block, which I did not check). The Fu all-column worst is in non-horizon columns (2.96e-13 against 2.28e-13 on the horizon). The two lanes' controls are identical to every printed digit.
 K1: not in this binary. `k1_synth` was added to `model_c.rs` (aa8f4e77) after this build had started (a second build is needed, about 22 min); not run.
+
+## K1 result (2026-12-10 15:15 UTC): `model_c::tests::k1_synth`, wip/i1236 aa8f4e77, build 20.6 min, run 393 s, log `s8/k1_run1.log`
+
+| case | h = 2^-27 | h = 2^-28 | ratio |
+|---|---|---|---|
+| clean | 2.458e-16 | 6.145e-17 | 4.000 |
+| control `CX_MUT_FACTOR_KAPPA` (ComplexKappaImag) | 8.610e-4 | 8.610e-4 | 1.000 |
+Clean passes (< 1e-12, ratio 4.0) and the control fires (> 1e-12, flat in h at 8.6e-4, inside my 1e-6 to 1e-2). K1 is not blind in the a_h direction, so K2 is not required.
+Wrong prediction: the clean size 2.5e-16 is below my 1e-15 to 1e-13 range (the rule is unaffected).
+Answer to t5's question on the 6e-2 of the S8 control on non-horizon columns: expected from the code, my "unchanged" prediction was wrong. `horizon_series_c` forms kappa from the series' own
+`c1 = cc[1]/sigma` (model_c.rs:709-710) and calls `csolve` at every order (line 714); under `F64_MUT_COUPLING` the f64 tangent lanes drop `omega_d D f + kappa_d f` there. `cc[1]` depends on every state unknown that
+reaches the horizon fields, so every column that moves `cc[1]` has `kappa_d != 0` and loses that term, not only a_h and Delta. Why the other columns' defect is 70x larger than the horizon's is not explained
+(no run made; the columns of the worst defect were not printed).
