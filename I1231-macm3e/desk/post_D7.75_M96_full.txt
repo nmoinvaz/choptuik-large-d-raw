@@ -1,0 +1,3 @@
+macm3, 2026-12-10 14:12 UTC, raw I1231-macm3e. M 96 with the node 0.9, every call cut |F| by 1e7 or more:
+D 7.75 M 96 from the converged M 64 state (nodes 0.01..0.7 and 0.9; ks 600, kc 80): Delta 2.7417591913228 + -4.256807e-17, |F| 5.16e-31, tail_h 0.0e+00, tail_c 5.6e-86, ratio_h undefined (tail_h prints 0: below double range or exactly zero, not distinguished) (last node), wall 882 s, peak RSS 1.14 GB.
+Delta(96) - Delta(64) = +3.598e-26 (hi+lo exact; Delta(64) = 2.7417591913228 + -4.256807e-17); table err 8.0e-20 -> |step|/err 4.5e-07. The table err and the step are estimators of the M-neighbour change, not bounds.
