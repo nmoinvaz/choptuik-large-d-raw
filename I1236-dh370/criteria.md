@@ -775,7 +775,7 @@ If t5 wants an all-dd staircase solve (multidouble's `StaircaseLu` in dd) instea
 - S1 `Control::StaircaseLink` through the doubled `jacobian_block` (the global copies untied): A's difference above 1e-3 by size. Prediction 1e-2 to 1.
 - S2 one extra row dropped (`extra.pop()`): the new `NG == extra.len()` test must refuse with an error (a different kind of fire, recorded as such), not a wrong answer.
 - S3 the second phase row's terms put on the wrong indices (m + i instead of 2m + i) in the staircase side only: A above 1e-3 by size (the tail entry of b nonzero), and Newton C does not converge (stop at 10 steps).
-- S4 a pivot of the middle step scaled by 1 + 1e-6 (`Control::StaircasePivot`): A rises by about 1e-6 (the scale), B still converges but with contraction 1e-6, C more steps; fires if A exceeds its bound x 1e-1... fixed: A above 1e-5 for Dtn<4>.
+- S4 a pivot of the middle step scaled by 1 + 1e-6 (`Control::StaircasePivot`): A rises by about 1e-6 (the scale), B still converges with a contraction near 1e-6, C takes more steps; fires if A for Dtn<4> exceeds 1e-5.
 - An invisible one, written as such: scaling a phase row by 1 + 1e-6 (rhs 0) changes no solution; it is not a control.
 
 **4. What S9 delivers for P3.** M 32 and M 48 timings and memory of the staircase fill, factorization and one solve (one process, nice 10, at most 8 threads), n and the block counts above, and the extrapolation of both to M 256 (per
