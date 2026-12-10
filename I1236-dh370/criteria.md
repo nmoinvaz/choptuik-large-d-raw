@@ -570,3 +570,73 @@ The basin of the real state at D = 4 is smaller than 0.0625 in Im D at M 32. Thi
 (J1-J3, N1) passed on the same Jacobian. It decides how P3 is run: continuation in eta (0.01 -> 0.03 -> 0.0625, which the P3 plan
 has anyway) with the Taylor predictor along D + i h as the start of each Newton.
 Not done: `cr`, `pred`, `newton` at any eta. Proposal to t5 in the hc of the same time.
+
+## S7 run 3 at Im D 0.01, and step 2 (continuation), 2026-12-10 12:20 UTC, written before either runs (t5's go of 12:11)
+
+Order (t5): 1. `cr`, `pred`, `newton` and their controls at Im D = 0.01 (about 50 min); 2. continuation 0.01 -> 0.03 -> 0.0625 with the
+D-series predictor; 3. S8's build only after step 2 ends (peak 16.5 GB; not beside the tests). One process, `nice -n 10`.
+
+Why the 0.0625 prediction was wrong (run 2): I predicted "3 to 5 steps" for Newton from the lifted real state to D = 4 + 0.0625 i. The
+first step has |F| 3.5e-2 and |dz|/|z| 0.11, the second 2.8, the third a NaN pivot. The distance 0.0625 in Im D is outside the basin of
+the real state at M 32. I had checked only that the Jacobian is right (J1-J3, N1), and a right Jacobian does not give a basin. At
+0.01 the same run converges in 4 steps to 1e-12 (|dz|/|z| 1.6e-2, 1.2e-3, 5.0e-6, 8.3e-11, quadratic by 4.9, 3.6, 3.3).
+
+Step 1 changes (code: `--eta=0.01`, default 0.01; the state is cached on disk, `complexd_cstate_eta<eta>.npz`):
+- `cr`, `pred`, `newton` run at eta 0.01. `newton`'s plain solve at 0.0625 is not run (the continuation replaces it); its controls run at 0.01.
+
+| check | pass rule (unchanged) | prediction at 0.01 |
+|---|---|---|
+| cr | worst < 1e-25; unrotated control > 1e-3; CONJ_N control > 1e-6 | worst 1e-29 to 1e-27; unrotated about 1; CONJ_N control 1e-4 to 1e-2 (the mutated term is proportional to n_im, so smaller than at 0.0625) |
+| pred | log2 ratio within 0.5 of 6 (order 5 at a = 2^-6, 2^-7) and of 5 (order 4) | 6.0 and 5.0 within 0.1 (the radius of convergence in D along Im is at least 0.05, assumed, not measured here) |
+| newton (true) | last \|dz\|/\|z\| < 1e-28 in at most 10 steps; smallest successive ratio < 1e-3 | 6 steps (1.6e-2, 1.2e-3, 5.0e-6, 8.3e-11, about 2e-20, about 1e-39); smallest ratio about 1.7e-5 |
+| newton control PeriodicCoupling (gate) | all three successive ratios > 1e-3 | linear contraction, ratios 0.01 to 0.5; the Jacobian error is in the horizon columns, whose share of dz is small at 0.01, so this is the least sure prediction. If it does not fire at 0.01 (a ratio below 1e-3) the gate is rerun at 0.0625 from the continuation's state, which exists by then. |
+| newton control DROP_IM | reported; the ratio rule is predicted not to fire (consistent, quadratic to another root) | ratios below 1e-3 somewhere; \|F\| of the unmutated system at its end above 1e-20, probably 1e-3 to 1e-2 |
+| time | each test under 40 min | `cr` about 15 min, `pred` 5, `newton` about 25 (the true state is cached, 8 control steps 16 min) |
+
+Step 2, `cont` (`--tests=cont`, from the cached 0.01 state): for each of 0.01 -> 0.03 (a = 0.02) and 0.03 -> 0.0625 (a = 0.0325): factor at the
+base, series along D + i h to order N = 6 (norms n_k = |z_k|), predicted state z_0 + sum z_k a^k, then Newton at the target (tol 1e-28).
+Prediction made before each step, from the base's own norms (printed before the Newton starts): truncation after order 6 is about
+z_7 a^7, z_7 estimated as n_6 (n_6 / n_5) from the ratio of the last two norms, so the first |dz|/|z| is predicted as
+(n_6 / n_5) n_6 a^7 / (n_0 (1 - a n_6 / n_5)); the criterion is only that the observed first |dz|/|z| is within a factor 100 of it (the Newton
+step also removes the part of the error the next orders carry, and the estimate assumes geometric growth of the norms). Convergence rule
+(t5): Newton from the predicted state must reach |dz|/|z| < 1e-28 in 6 steps; if not, the step is halved once (the base state is kept,
+the target becomes the midpoint, then the series at the midpoint's solution goes on to the original target); a second failure stops the
+run and is reported. Time: factor 2 min + series about 2 min + Newton 3 to 6 steps at 2 min per step, about 12 min per leg, 30 min in all.
+Predicted steps per leg: 3 to 4 (first |dz|/|z| about 1e-9 to 1e-6 if the radius is 0.1 or more, 1e-4 if it is near 0.05).
+
+## S7 run 3 results at Im D 0.01 (2026-12-10 12:12-13:02 UTC): cr FAILS its bound; newton fails its rule at a floor; cont not run
+
+Logs `s7/run3a.log`, `s7/run3b.log` (cont gated on `cr` and `pred` passing: "not run"), diagnostics `s7/cr_diag.py`, `cr_diag.log`, `cr_diag2.py`. Code `wip/i1236` 9f86a372.
+
+| check | rule | prediction | observed |
+|---|---|---|---|
+| cr, worst over k = 1..5 | < 1e-25 | 1e-29..1e-27 | **1.158e-20 (k = 5): FAIL** |
+| cr, unrotated control | > 1e-3 | about 1 | 1.027 (fires) |
+| cr, CONJ_N control | > 1e-6 | 1e-4..1e-2 | 1.4e4 (fires; prediction wrong by six orders) |
+| pred, log2 ratios | within 0.5 of 6 and 5 | 6.0 and 5.0 within 0.1 | 6.01 and 5.00 (ratios 64.23, 32.06): PASS |
+| newton, true, last \|dz\|/\|z\| | < 1e-28 within 10 steps | 6 steps | **FAIL: 10 steps, last 3.05e-28** |
+| newton, PeriodicCoupling gate | all ratios > 1e-3 | 0.01..0.5 (least sure) | 0.98, 0.17, 0.79: fires; \|F\| of the true system at its end 1.05e-3 |
+| newton, DROP_IM | ratio rule not to fire; \|F\| above 1e-20 | not fire; 1e-3..1e-2 | ratios 0.28, 3.0e-3, 1.9e-5, not fired; \|F\| 3.01e-3 |
+
+Newton history at 0.01 (|dz|/|z|): 1.55e-2, 1.18e-3, 5.02e-6, 8.31e-11, 3.59e-21, 6.29e-28, 3.48e-28, 3.09e-28, 2.09e-28, 3.05e-28.
+|F| 5.5e-3, 1.1e-4, 5.9e-7, 1.3e-12, 3.3e-23, 2.4e-30, 1.1e-30, 1.8e-30, 1.5e-30, 1.3e-30. So it is quadratic to step 5 (the predicted 2e-20 at
+the fifth step came out 3.6e-21) and then sits at a floor, |dz|/|z| about 3e-28 and |F| about 1.5e-30. My rule "< 1e-28" was below the floor of the
+dense double-double solve (the floor is the f64 hi-part rounding of the doubled Jacobian's conditioning, as in N1, which used the backward error for the
+same reason). The prediction "ratio smallest 1.7e-5 and 6 steps" is wrong at the end: the later ratios are 1 (stagnation).
+
+Misses of mine, all recorded: the floor of Newton (above); CONJ_N's size; `cr` itself (below).
+
+cr at 1.2e-20: the defect is not a property of eta. At the real state (eta 0, `cr_diag2.py`) the same comparison (series along D + i h against
+i^k times the series along D + h, both from the doubled system) gives k = 1..5: 4.3e-26, 1.3e-24, 1.0e-23, 1.2e-22, 2.9e-21. At 0.01
+(`cr_diag.py`): 1.4e-25, 3.9e-24, 5.1e-23, 9.0e-22, 1.2e-20, a growth of 13 to 27 per order while |z_k| grows by 1.1 to 1.4. The largest entry is in
+block 0 (the centre) at every k. The control separation is 20 orders (1.4e4 against 1.2e-20), so the check can fail and discriminates; the
+bound 1e-25 was set from `real`'s 5e-33, which compares two real-direction computations. What this does NOT show: whether it is rounding of the imaginary
+tangent through the horizon solves (a tangent costs one refinement more; `COMPLEX_D_TANGENTS.md` sec 4) or a small inconsistency of the
+imaginary-direction jets. Two diagnostics I wrote were unsound and are not evidence: the F_1 comparison used the state's block layout for residual rows
+(1.4 is the layout, not a difference), and the LU perturbation of 1e-32 relative on a hi part is below f64 resolution (0.0 change).
+What `pred` says meanwhile: the D-series is correct as a predictor at its own order (error ratio 64.23 against 64): a defect of 1e-20 in the coefficients
+changes nothing at a = 2^-6 against defects of 2e-10.
+Stop rule applied (cr above 1e-25): `cont` was not run. Not tried, needs a decision of t5: (1) the refinement-count experiment on the imaginary tangent
+(needs a change in hp's `series_lus_c` caller, or multishoot's `Refine`); (2) a planted-noise run (perturb the base state by 1e-30 and see whether the
+defect scales); (3) proceed with `cont` anyway, with the floor-aware rule below, since the predictor's accuracy at 1e-20 is not what `cont` tests.
+Proposed rule for `cont` convergence: |dz|/|z| < 1e-26 (about 100 times the floor measured above) in 6 steps; a halving as t5 said.
