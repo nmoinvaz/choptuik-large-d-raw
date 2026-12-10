@@ -1,0 +1,13 @@
+ladder: 23 records, D 250, 300, 360, 432, 519, 622, 747, 896, 1000, 1291, 1549, 2000, 2231, 2828, 3214, 4000, 4628, 5555, 6666, 8000, 10000, 20000, 32000
+rule on the real records: D0 250, central (at x = 0) ['1/D', 0, 12], 12 candidates
+  planted T1 done
+  planted T2 done
+  planted T3 done
+  planted T4 done
+  planted T5 done
+D 1414.0: Delta_pred 1.651217160321594668570970634580018140645 +- 8.20e-26 (F_t 1.56 x max(h 1.60e-27, s 5.26e-26)); central 1/(D-2)/0/13; candidates' range -1.14e-27 .. +2.05e-27
+    candidates less the central: 1/(D-2)/0/12 -1.14e-27, 1/(D-1)/0/12 -1.05e-27, 1/D/0/12 -1.01e-27, 1/(D-2)/1/12 -8.94e-28, 1/(D-1)/1/12 -7.67e-28, 1/D/1/12 -6.91e-28, 1/(D-2)/0/13 +0.00e+00, 1/(D-1)/0/13 +3.80e-29, 1/D/0/13 +7.31e-29, 1/D/1/11 +1.49e-28, 1/(D-1)/1/11 +7.52e-28, 1/(D-2)/1/11 +2.05e-27
+    planted: T1 quoted 100% cover 80% (n 20) |err| max 1.2e-25; T2 quoted 98% cover 79% (n 19) |err| max 4.4e-25; T3 quoted 100% cover 75% (n 20) |err| max 1.4e-25; T4 quoted 100% cover 75% (n 20) |err| max 1.5e-25; T5 quoted 100% cover 75% (n 20) |err| max 1.5e-25
+    check (T1-T3 cover >= 90%): FAIL; control tight (F_t/10: T1 5%, T2 11%, T3 10%): fired
+control shift (D 1291 + 8.2e-25): fired (D0 250 -> 300)
+exit 1: checks FAIL, controls tight fired, shift fired
