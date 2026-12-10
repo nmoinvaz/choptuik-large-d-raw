@@ -42,3 +42,9 @@ Machine: the Mac (macOS, M-series laptop, 2 threads at nice 10). Issue: https://
   there is none, its last Delta-floor record, and `kstar.json` says which (`F_before_record`); v1 accepted only
   `done: true`. Checks: `tools/kstar_summary_test.py` and its log (D 50000's floor record against the log's number, six
   stored points bit for bit). Both from `I1098-mm5/ladder/D50000/kstar_r` (run there, rc 0, #1098).
+- `ladder_records/` D 20000 and D 32000 (2026-12-10, #1235): each record written again from its `make_records.sh` command, which
+  now passes `--pending` (main's `hp/ladder_record.py`, 097941677). The h17-h23 run's pending term is replaced by the joint
+  pending dDelta that #1235 recomputed with the GCR stopped on the true residual: +1.40e-25 at D 20000 (recorded −1.86e-26) and
+  +2.31e-25 at D 32000 (recorded −3.68e-26). err_sum: D 20000 5.52e-26 to 1.77e-25, D 32000 1.81e-25 to 2.50e-25. The D 32000
+  record stored before did not match its own command: it lacked the k* stage of `kstar.json` (err_resid 1.36e-25 instead of
+  9.96e-27). `hp/ladder_records_check.py` passes 23 of 23 records; its `--mutate=pending` control fails both.
