@@ -47,6 +47,6 @@ M 192, f64 Jacobian, ks 400: all six points were stopped by run_point.py's cut r
 | 3.8 | 8.0e-12 | 8.00e-12 (0.25) | 5.99e-12 (0.125) | 418 s |
 
 Reading of t5's rule: the monitor stops on any accepted call above 1e-25 that cuts |F| by less than 10x, not only on lam 1 steps (the reading used in
-I1231-macm3b, issue comment of 10:47 UTC). The M 192 stops are all on damped steps, so under a lam 1-only reading they would have run on.
+dh170c's D 5.0 round, #1231 comment of 10:48 UTC, which stopped on damped calls the same way). The M 192 stops are all on damped steps, so under a lam 1-only reading they would have run on.
 The M 128 points never met the rule. States: `states/` (the converged M 128 states and the leftover checkpoints); the M 192 checkpoints stay in
 `~/Source/choptuik-i1153m3/hp/data/lowD_states` (they were advanced by the accepted steps before each stop).
