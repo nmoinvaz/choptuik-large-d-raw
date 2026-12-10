@@ -23,3 +23,17 @@
 | the stop rule fires (call 1 or 2 cuts less than 10x) | no | 55% |
 | total wall if it converges (3-5 calls) | | 12-20 min including the setup (about 30 s) |
 Delta if it converges: 3.2217019446 within about 1e-11 of the stalled values (3.22170194462 to 3.22170194463), i.e. it moves by less than 1e-10 from the pilot's last (3.221701944630962); the digits after that are the lift's result.
+
+## Result (10:41:51 to 10:47:29 UTC, stopped by me on the stop rule; jac_dd/run.log, jac_dd/out/lift_D5.0.log)
+Resumed from the call-13 checkpoint (log: "resuming ... (iteration 13)", L 6145, steps 252, start |F| 1.1e-11), `--jac=dd`.
+
+| call | \|F\| before | \|dz\| | lam | dDelta | Delta | wall |
+|---|---|---|---|---|---|---|
+| 1 | 1.13e-11 | 1.26e-07 | 0.125 | +1.56e-13 | 3.221701944631118 | 158.2 s |
+| 2 | 9.92e-12 | 6.73e-07 | 0.0156 | -2.26e-13 | 3.221701944630892 | 170.5 s |
+- Call 1 cut \|F\| 1.13e-11 -> 9.92e-12 (1.14x), and call 2's step (lam 1/64) was cut back further; call 3 had begun (10:47:25) when I stopped the unit at 10:47:29. The \|F\| after call 2 is not measured (the log prints a call's \|F\| at the start of the next call). Stop rule: two accepted calls cut \|F\| by less than 10x with \|F\| far above 1e-25 (read as I wrote above, any accepted call).
+- Call 1 is the old run's call-14 exact-Jacobian retry bit for bit in every printed field (|dz| 1.26e-07, lam 0.125, dDelta +1.56e-13, Delta 3.221701944631118, piv 1.0e-03..1.9e+04): the exact step from the call-13 point is the same step through `s.newton` (old retry) and through the loop path (`--jac=dd`, driver.py:290 sends jac dd to `_newton_loop`; read from the code, the log does not say which path ran).
+- Unit peak memory 1.2 GB (systemd, whole unit with 6 threads). Wall per exact call 158-171 s (the old run's retry took 189 s alone with the line search at 6 threads under load).
+- Predictions: call 1 cut by 10x or more (mine 45%, t5's about 100%): NO. Converges in 3-5 calls (mine 40%, t5's 2-3 calls): NO (stopped after 2). Peak memory 1.0 GB, range 0.8-3: 1.2 GB, in range. Call 1 wall 190-230 s: 158 s, below the range. The stop rule fires (mine 55%): yes. Delta within 1e-10 of the pilot's last: yes (3.221701944630892 against 3.221701944630962).
+- Reading: the exact Jacobian does not remove the stall. Its Newton step at 1e-11 has to be cut to 1/8 and then to 1/64 by the line search, and cuts \|F\| by 1.14x. So the stall is not the f64 Jacobian's linear convergence. The 13 f64 calls and the exact steps stop at the same level, 1e-11, with Delta moving by about 1e-13 per call.
+  (Open: whether the lift's M 128 point is outside the quadratic basin of the start the M 96 state gives, or the equations at M 128 have a floor near 1e-11 in this plan. Not tested here; D 4.75 and D 3.6 not started, per t5's rule that they follow a converged D 5.0.)

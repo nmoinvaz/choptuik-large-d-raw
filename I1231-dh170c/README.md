@@ -20,3 +20,6 @@ Start states (inputs/, copied unchanged, SHA256SUMS; the git blob of each equals
 The rows are lowD-M96 (D 5.0 and 4.75) and lowD-M160 (D 3.6) of hp/data/delta_dd.csv.
 
 Layout: inputs/ (list.txt is the queue of the running step), desk/ (predictions before each start, results after), out/ (lift jsonl and logs), states/, run.log, push.log.
+
+## jac_dd/: D 5.0 M 128 resumed with the exact Jacobian (10:41-10:47 UTC 10 Dec)
+`jac_dd/` holds the lift of the pilot's command with `--jac=dd` added (hp/highm_check.py from main df2c8e65d on top of ecad16f9a), resumed from the call-13 checkpoint. Two exact calls cut |F| by 1.14x and less; stopped by the stop rule. See desk/jac_dd_D5.0.md. `snap/` has the checkpoint at the start of the resume and after each of the two calls.
