@@ -12,7 +12,7 @@ Stop rules: build over 45 min or 16 GB; a case over 20 min.
 Built and run: a8f02ad66a735b597adfa6c992914c3b63ec32de (wip/i1239-newton-loop-f64).
 PR 2 is now #1242, squashed and rebased onto main as 6d3147eb5 (t5, 09:27 UTC). t5 states its hp/src, Cargo files and loop_check.py are byte for byte
 those of a8f02ad66, so these results stand for it. Checked here with `git diff a8f02ad66 6d3147eb5`: hp/src, hp/Cargo.toml, both Cargo.lock files,
-hp/loop_check.py and hp/pyproject.toml are identical; hp/python/hpkernel/driver.py differs by 7 lines (c2939d98f, `renode` sums the centre series in its
-scaled variable, c2939d98f, from main). `loop_check.py` does not call `renode` (it imports `hpkernel.driver` only for the loop), so the 12 cases are unaffected by it,
+hp/loop_check.py and hp/pyproject.toml are identical; hp/python/hpkernel/driver.py differs by 7 lines (`renode` sums the centre series in its
+scaled variable; c2939d98f, from main). `loop_check.py` does not call `renode` (it imports `hpkernel.driver` only for the loop), so the 12 cases are unaffected by it,
 but the installed driver of this build is not 6d3147eb5's.
 t5 (09:28 UTC): the 7 lines are renode's centre series, which came from main (c2939d98f, not #1240) in the rebase. No loop_check case calls renode.
