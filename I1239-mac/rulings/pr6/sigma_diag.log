@@ -1,0 +1,13 @@
+run_with_driver: hpkernel.driver from /Users/nathan/Source/choptuik-wt-1239s-dev/hp/python/hpkernel/driver.py, kernel /Users/nathan/Source/venv-1239s/lib/python3.14/site-packages/hpkernel/__init__.py
+ref (rust, w 12, 24 iters): sigma_1 1.797468e-24, sigma_7 1.942732768506e-16, sigma_8 1.942742542358e-16
+rust Solver.weak_subspace          sigma_7 1.942732768506e-16 sigma_8 1.942742542358e-16  rel to ref: 7 1.52e-15 8 1.27e-16, max over 1..6 2.04e-15
+py basis: f64 eigh of Gram         sigma_7 1.942735885974e-16 sigma_8 1.942760809403e-16  rel to ref: 7 1.60e-06 8 9.40e-06, max over 1..6 3.00e-12
+py basis: mp eigh of the f64 Gram  sigma_7 1.942732768506e-16 sigma_8 1.942742542358e-16  rel to ref: 7 7.61e-16 8 1.27e-15, max over 1..6 1.78e-15
+py basis: f64 SVD of J^-T Q (no Gram) sigma_7 1.942732768505e-16 sigma_8 1.942742542358e-16  rel to ref: 7 2.30e-13 8 2.58e-13, max over 1..6 4.04e-15
+py basis: mp SVD of J^-T Q (no Gram) sigma_7 1.942732768506e-16 sigma_8 1.942742542358e-16  rel to ref: 7 1.14e-15 8 1.14e-15, max over 1..6 1.28e-15
+py basis: Gram's diagonal 1/sqrt [1.79746823e-24 1.94273456e-16 1.94274075e-16], scaled Gram's condition 1.000e+00
+rust basis: f64 eigh of Gram       sigma_7 1.942843380354e-16 sigma_8 1.983870598314e-16  rel to ref: 7 5.69e-05 8 2.12e-02, max over 1..6 2.73e-08
+rust basis: mp eigh of the f64 Gram sigma_7 1.942732768506e-16 sigma_8 1.942742542358e-16  rel to ref: 7 1.02e-15 8 6.34e-16, max over 1..6 1.31e-15
+rust basis: f64 SVD of J^-T Q (no Gram) sigma_7 1.942732768506e-16 sigma_8 1.942742542358e-16  rel to ref: 7 9.14e-15 8 7.11e-15, max over 1..6 7.36e-15
+rust basis: mp SVD of J^-T Q (no Gram) sigma_7 1.942732768506e-16 sigma_8 1.942742542358e-16  rel to ref: 7 1.27e-15 8 1.02e-15, max over 1..6 1.07e-15
+rust basis: Gram's diagonal 1/sqrt [1.79746823e-24 1.94273277e-16 1.94274254e-16], scaled Gram's condition 1.000e+00

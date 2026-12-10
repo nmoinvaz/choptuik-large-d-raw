@@ -1,0 +1,26 @@
+run_with_driver: hpkernel.driver from /Users/nathan/Source/choptuik-wt-1239s-dev/hp/python/hpkernel/driver.py, kernel /Users/nathan/Source/venv-1239s/lib/python3.14/site-packages/hpkernel/__init__.py
+dd M 48 D 4.0: w 8 iters 8, sigma 5.37e-07..9.94e-06 (sigma_(w+1) 1.40e-05), k checked [1, 2, 3, 4], worst k 2: sine 2.9e-02 rel 2.7e-02 bound 1.0e-10 (130 s); clusters 1 2 3 4 5 6 7 8: DIFFERS
+    k 1: sine 2.47e-02, sigma rel 2.12e-02, bound 1.00e-10
+    k 2: sine 2.90e-02, sigma rel 2.70e-02, bound 1.00e-10
+    k 3: sine 1.50e-01, sigma rel 2.70e-02, bound 9.97e-08
+    k 4: sine 6.34e-02, sigma rel 2.70e-02, bound 1.54e-08
+    not judged: numpy's f64 eigh of the Python Gram matrix (junk_subspace's Rayleigh-Ritz) against rust, sigma rel 2.1e-02 2.7e-02 1.2e-02 3.3e-05 1.6e-02 7.6e-03 9.6e-04 4.4e-03
+    k 1: sine 2.5e-02, sigma rel 2.1e-02, above the bound 1.0e-10
+    k 2: sine 2.9e-02, sigma rel 2.7e-02, above the bound 1.0e-10
+    k 3: sine 1.5e-01, sigma rel 2.7e-02, above the bound 1.0e-07
+    k 4: sine 6.3e-02, sigma rel 2.7e-02, above the bound 1.5e-08
+qd M 32 D 72.8: w 8 iters 8, sigma 4.35e-07..4.26e-03 (sigma_(w+1) 5.36e-03), k checked [1, 2, 3, 4, 5, 6], worst k 5: sine 9.6e-01 rel 1.0e+00 bound 1.2e-10 (91 s); clusters 1 2 3 4 5 6 7 8: DIFFERS
+    k 1: sine 7.14e-01, sigma rel 1.00e+00, bound 1.00e-10
+    k 2: sine 3.18e-01, sigma rel 1.00e+00, bound 1.00e-10
+    k 3: sine 8.23e-01, sigma rel 1.00e+00, bound 1.00e-10
+    k 4: sine 7.31e-01, sigma rel 1.00e+00, bound 1.00e-10
+    k 5: sine 9.60e-01, sigma rel 1.00e+00, bound 1.15e-10
+    k 6: sine 5.33e-01, sigma rel 1.00e+00, bound 2.49e-09
+    not judged: numpy's f64 eigh of the Python Gram matrix (junk_subspace's Rayleigh-Ritz) against rust, sigma rel 1.0e+00 1.0e+00 1.0e+00 1.0e+00 1.0e+00 1.0e+00 1.0e+00 1.0e+00
+    k 1: sine 7.1e-01, sigma rel 1.0e+00, above the bound 1.0e-10
+    k 2: sine 3.2e-01, sigma rel 1.0e+00, above the bound 1.0e-10
+    k 3: sine 8.2e-01, sigma rel 1.0e+00, above the bound 1.0e-10
+    k 4: sine 7.3e-01, sigma rel 1.0e+00, above the bound 1.0e-10
+    k 5: sine 9.6e-01, sigma rel 1.0e+00, above the bound 1.2e-10
+    k 6: sine 5.3e-01, sigma rel 1.0e+00, above the bound 2.5e-09
+FAIL: 2 case(s) differ (control lu: fires)

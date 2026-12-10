@@ -84,3 +84,18 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1239
   exit 1) with delta within the bound and far failing on the Python side as in the first run, the same numbers;
   `--mutate=jac` and `--mutate=state` exit 1 and `pinned_route.py` as before, each log the same as the first run's
   apart from the timings.
+- `rulings/`: PRs 4-10 again after the coordinator's rulings, on one release build of b82486b8b (a local integration
+  commit: main bb53ec69d with the six branches; `build.log`, `run.out`). `predictions.md` was written before the runs.
+  Each check runs from its own branch's worktree with that branch's driver.py.
+  - `pr6/` (`wip/i1239-subspace`, 9f6bfccb0; the check now compares cluster spans by the projection sine,
+    ||(I - Qa Qa^T) Qb||_2, and singular values): `subspace_check.py --threads=4` (`subspace.log`, exit 0): dd sines
+    6.7e-16 to 1.1e-10 at k 1-4, qd (T81 conv_pin7, D 72.8, the near-degenerate pairs as clusters 1-2, 3-4, 5-6, 7-8)
+    sines 3.0e-15 at k 2, 4, 6, 8, every one within its bound. Control `--mutate=lu` (`mutate_lu.log`, exit 1).
+    `sigma_diag.py` (`sigma_diag.log`): the Python path's sigma_7 and sigma_8 differ from a 40-digit reference by
+    5.7e-5 and 2.1e-2 relative because numpy's f64 eigh of the Gram matrix squares its condition; a 40-digit eigh of
+    the same Gram matrix and an SVD of J^-T Q without the Gram matrix both meet the reference to 1e-15, as rust does.
+  - `pr7/` (`wip/i1239-predict`, dabc36299; tangent_q now judged by its dF/dD at h 1e-11 and 5e-12):
+    `predict_check.py --threads=4` (`predict.log`, exit 0): lagrange, hermite and lagrange_q within their bounds
+    (worst rust error over bound 0.97, 0.98, 0.0025), tangent ratio 4.0002, tangent_q's dF/dD ratio 4.0000 with
+    e(1e-11) 8.9e-9 and tangent_q equal to -qlu_solve(g_jet). Controls, each exit 1: `--mutate=kappa`
+    (`mutate_kappa.log`, ratio 1.0000) and `--mutate=ulp` (`mutate_ulp.log`).
