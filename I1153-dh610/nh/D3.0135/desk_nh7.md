@@ -47,3 +47,8 @@ time 1160 s, 1130 to 1180: hit). Delta after call 1 is already 4.4e-7 below pred
 **Correction:** the call 1 note above (K 4620, prediction 6 missed, "later calls move Delta by about 1e-8") was wrong. Call 2 moves Delta by +4.0e-7, 
 about 1/9 of call 1's step, not 1/369. With Delta 2.11752965513, K = (Delta0 - Delta)/P3 = 4084, inside prediction 6's 3980 to 4200 (4060), and Delta is inside 2.1175296 to
 2.1175298 (2.11752967): **hit**. L at 3.01375 from this Delta (not yet converged) and D 3.0140's replanned Delta: 0.092409 (prediction 9: 0.09241, 0.09239 to 0.09243).
+
+## Call 3 (18:59:05 UTC; 1163 s)
+
+|F| 5.80e-10 -> 4.33e-17, cut 1.34e7, dDelta -1.28e-11, |dz| 3.32e-06, Delta 2.1175296551217175 (prediction 7: 3e-17, range 1e-20 to 1e-15: hit). Floor rule not fired (cut far above 10).
+Call 4 due about 19:19 UTC: converged if |F| < 1e-20 (p 0.65 as predicted).
