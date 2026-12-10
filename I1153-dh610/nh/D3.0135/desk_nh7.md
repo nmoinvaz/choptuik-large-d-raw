@@ -34,3 +34,9 @@ Controls: sign rc 1 (B1 -1.41e-02), zero rc 1 (B1 -2.10e-03), plain parabola rc 
 prediction 2, 3e-3 to 6e-3: hit); B1 pass, model margin 5.8773e-04 (prediction 3: 5.79e-4, range 5.74e-4 to 5.84e-4: missed, it rose 4.5e-6 where I extended the fall of 4.3e-6);
 B2 pass, kernel margin 5.8773e-04, difference 7.7e-10; 1721 tilted steps (prediction 4: 1730, 1690 to 1790: hit); start |F| 6.273e-03 (prediction 5: 5.9e-3, range 5.1e-3 to 7.1e-3: hit;
 K3 8.36e6, in 6.8e6 to 9.5e6). Gate 1.5e-2: pass. Pilot started 18:00:07 UTC (unit i1153nh7p; hard stop 00:00 UTC).
+
+## Call 1 (18:19:54 UTC; 1157 s)
+
+|F| 6.27e-03 -> 1.70e-05, cut 369, dDelta -3.46e-06, Delta 2.1175292536490637, |dz| 9.98e-01 (prediction 7: |F| 1.5e-5, range 4e-6 to 1e-4: hit; cut 400, range 60 to 1500: hit;
+time 1160 s, 1130 to 1180: hit). Delta after call 1 is already 4.4e-7 below prediction 6's low end (2.1175296): K = (Delta0 - Delta)/P3 = 4620 against the predicted 4060 (3980 to 4200):
+**missed**; the later calls move Delta by about 1e-8 (call 1's dDelta / cut), so the converged K stays near 4.6e3. The K series 3550, 3750, 3916 rose by 200 and 166 per step: 4620 is 700 above the last.
