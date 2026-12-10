@@ -1,5 +1,5 @@
 #!/bin/bash
-# m128_point.sh D KS PRED_LIMIT_S THREADS (the third argument is the stop limit) : one M 128 resume, exact Jacobian
+# m128_point.sh D KS PRED_WALL_S THREADS (the stop limit is twice the prediction) : one M 128 resume, exact Jacobian
 D=$1; KS=$2; PRED=$3; TH=$4
 L=$HOME/Source/choptuik-large-d-raw-i1153; O=$L/I1231-macm3d
 PY=$HOME/Source/venv-macm3-i1231b/bin/python; HP=$HOME/Source/choptuik-i1231m3b/hp

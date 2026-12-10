@@ -10,3 +10,14 @@ Order: t5, 2026-12-10 11:35 UTC (resume with ks from the fail_tails rule, M 128 
 - `tools/run_point.py`: runs one lift under the stop rules (wall over 2x the prediction, RSS over 12 GB, a call above 1e-25 that cuts
   |F| by less than 10x); its self-test with a fake lift (`logs/selftest/`) fires each rule. `inputs/`: the starts, unchanged
   (M 96 from I1231-macm3b/inputs, M 160 from I1231-macm3/states, sha256 checked). `logs/`, `out/`, `states/`: as in I1231-macm3b.
+
+## Run notes
+- D 5.25 M 128 (pilot) ran at 8 threads. The M 128 chain (D 4.25, 5.5, 5.75) and the M 192 chain run side by side at 4 threads each.
+- The first start of D 4.25 passed run_point.py a stop limit of 1000 s where it expects the prediction (limit 2x): a doubled limit. It was
+  killed about two minutes in, before its first call ended; its log is not kept. The checkpoint is untouched (it is written only after an accepted step).
+- D 4.25 M 128: the converged state of I1231-macm3b (|F| 8.1e-26, the floor at ks 200) was moved to the Trash and its checkpoint
+  (I1231-macm3b/states/lift1231_D4.2500_M128_ckpt.npz, it 25) copied back, so that pass 2 resumes. Pass 1 stays skipped (its state exists).
+- D 4.25: pass 1 is skipped (its p1 state exists), and then the lift reads its pass-1 record from the `--out` points file. A fresh `--out`
+  has none (FileNotFoundError, first try, rc 1, 1 s). `out/lift_D4.25_points.jsonl` is seeded with the one pass-1 record (line 3) of
+  I1231-macm3b/out/lift_D4.25_points.jsonl (M 128, F 2.5e-18, ks 200, 3 threads). The pass 1 -> pass 2 difference quoted for D 4.25
+  is therefore ks 200 against ks 300, not a same-ks difference.
