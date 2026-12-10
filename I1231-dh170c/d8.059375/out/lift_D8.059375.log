@@ -1,0 +1,18 @@
+hpkernel /home/nathan/Source/choptuik-main-0773/.venv/lib/python3.14/site-packages/hpkernel/_hpkernel.cpython-314-x86_64-linux-gnu.so, built 2026-12-09 17:02 UTC
+D 8.059375 M 96: already converged (/home/nathan/Source/choptuik-main-0773/hp/data/lowD_states/lift1231_p1_D8.059375_M96.npz); skipped
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-main-0773/hp/highm_check.py", line 781, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/nathan/Source/choptuik-main-0773/hp/highm_check.py", line 776, in main
+    return {"ref": ref, "jets": jets, "lu": lu, "block": block, "controls": controls, "converge": converge, "lift": lift, "profile": profile,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            "scaled": scaled}[cmd](opts)
+            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/nathan/Source/choptuik-main-0773/hp/highm_check.py", line 637, in lift
+    passes = [last_rec(tol1)] if ok else []
+              ~~~~~~~~^^^^^^
+  File "/home/nathan/Source/choptuik-main-0773/hp/highm_check.py", line 619, in last_rec
+    for ln in open(points):
+              ~~~~^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/nathan/Source/choptuik-large-d-raw/I1231-dh170c/d8.059375/out/lift_D8.059375_points.jsonl'
