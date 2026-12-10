@@ -500,3 +500,73 @@ Plan for the rest, to run only after t5's word (each exceeds 10 minutes): `real`
 a control that does not fire; Newton above 10 steps or a first |dz|/|z| above 1e-3 at eta 0.01.
 Not covered by this layer: M 256 needs a block (staircase) LU of the doubled Jacobian (dense doubled length 8M(K+1) is 20000+);
 the dense `factor_c` is for M up to about 64 here. Raised to t5 in the pre-run message.
+
+## S7 newton control, 2026-12-10 11:41 UTC, written before the run (t5's addition of 11:40 UTC)
+
+t5's rule: Newton at eta 0.0625 with `DROP_IM`, capped at 4 steps; pass if the mutated contraction is not quadratic (ratio of
+successive |dz|/|z| above 1e-3 at every step) where the true Jacobian's is (smallest ratio below 1e-3).
+
+Prediction, contrary to the rule's premise: `DROP_IM` does NOT fire under it. It changes the p equation inside the series
+(model_c.rs, `d.mutate == CX_MUT_DROP_IM`), which the residual and the exact Jacobian share, so the mutated system is
+differentiated exactly and its Newton is quadratic to a different root. It was caught in J2 and P1 because those compare against the
+unmutated system or against Cauchy-Riemann, not against its own residual. A mutation that changes the Jacobian only is
+`PeriodicCoupling` (`CX_MUT_SOLVE_COUPLING`, 9; caught by J1's finite differences). Prediction for it: linear contraction, every ratio above 1e-3.
+
+Both are run (4 steps each, about 8 min each; the state at eta 0.0625 is the cached one of `cr`):
+- gate (the control that must fire): `PeriodicCoupling`, all three ratios above 1e-3, and the true run's smallest ratio below 1e-3;
+- `DROP_IM`, t5's choice, reported by its own rule; predicted not to fire by the ratio. Its own discriminating reading, predicted
+  to hold: the mutated run's final state has |F| of the unmutated system above 1e-20 (the true solve ends at 1e-28).
+If `DROP_IM` fires by the ratio, the prediction is wrong and is recorded as one more of mine. Per-test wall cap 25 min (SIGALRM, FAIL).
+Amendment 11:41 UTC, before the run: the per-test cap is 40 min (2400 s), not 25: `newton` itself is about 26 min (eta 0.01 solve
+about 10 min, 8 control steps about 16 min). The cap acts when a Rust call returns (SIGALRM is a Python signal).
+
+## S8 (2026-12-10 11:50 UTC, written before any code ran): the f64 tangent lanes of DssC against the double-double Jacobian
+
+t5's order of 11:43: after the S7 run, same rules (predictions first, a control, word from t5 before anything over 10 minutes).
+Test `model_c::tests::s8_synth` (code written 11:50, not built: the S7 run is on the machine and a build would take its memory).
+
+What it does: on `synth_b::<12>` lifted to a complex state (`complex_state`, as J1), form `jacobian_c` (double-double, exact) and
+`Shooting::jacobian_f64::<Fu>` and `::<Dtn<4>>` (f64 tangents; the horizon block's `csolve` takes its `TAN_F64` branch), at
+n_im 0.25 and 0. Per column the worst 8M-block relative defect (as J1's `cblock_rel`, the f64 column against the dd column's
+hi + lo); reported over all columns and over the four horizon columns (Re/Im a_h, Re/Im Delta).
+
+| quantity | pass rule (fixed now) | prediction |
+|---|---|---|
+| Fu, all columns, n_im 0.25 and 0 | < 1e-12 | 1e-15 to 1e-13 (f64 tangents over series of length ks; the real mixed_check has the same chain) |
+| Dtn<4>, all columns, same | < 1e-12 | the same, to within a factor 3 |
+| control: `ctx.mutate = F64_MUT_COUPLING` (the horizon solve's f64 tangents without the derivative of their system), n_im 0.25 | horizon columns > 1e-9 on both lanes | a_h and Delta columns wrong at order 1e-3 to 1; centre and node columns unchanged |
+
+The control reads `ctx.mutate`, not the `mutate` argument of `jacobian_c`, since `csolve` reads it on `TAN_F64` lanes only. If the
+control does not fire the check proves nothing and the work stops. If the clean defect is above 1e-12, that is a discrepancy to
+report, not a threshold to loosen. K1 (J1's a_h columns under `CX_MUT_FACTOR_KAPPA`) goes in the same build; it is predicted to fire.
+Cost: one incremental test build (10 to 35 min, 16 GB peak at hp's test profile, to be confirmed), the test itself under 5 min.
+Not started: waiting for S7's end and t5's word for a build over 10 minutes.
+
+## S7 result of run 2 and the Newton failure at eta 0.0625 (2026-12-10 12:10 UTC)
+
+Run 2 (`--tests=rot,real,cr,pred,newton`, 11:41 UTC): `rot` PASS; `real` PASS (worst 5.236e-33 at order 2, bound 1e-25, control 1.0, 221 s);
+`cr` stopped in its set-up: the Newton from the lifted real state to D = 4 + 0.0625 i raised "singular or non-finite pivot at column 768 (NaN)"
+(`s7/run2.log`). The stop rule (Newton fails) was applied: nothing else was run. `pred` and `newton` did not start.
+
+Stepwise probe (`s7/nan_probe3.py`, one process, 115 s per step, unmutated, no damping), logs `s7/nan3_*.log`:
+
+| eta | step | \|F\| before | \|dz\|/\|z\| |
+|---|---|---|---|
+| 0.0625 | 0 | 3.462e-02 | 1.104e-01 |
+| 0.0625 | 1 | 6.214e-03 | 2.787 |
+| 0.0625 | 2 | NaN pivot | |
+| 0.01 | 0 | 5.522e-03 | 1.552e-02 |
+| 0.01 | 1 | 1.064e-04 | 1.183e-03 |
+| 0.01 | 2 | 5.894e-07 | 5.025e-06 |
+| 0.01 | 3 | 1.287e-12 | 8.309e-11 |
+
+The residual and the Jacobian at the lifted state are finite at both eta (`s7/nan_probe.py`, `nan_probe2.py`), so the NaN is the third step
+of a diverging Newton, not a defect of the residual at the lifted state. At eta 0.01 Newton converges quadratically (ratios
+|dz_{k+1}| / |dz_k|^2 = 4.9, 3.6, 3.3).
+
+Misprediction (mine, written 10:25): "`newton` 3 to 5 steps" at eta 0.0625 from the lifted real state. Observed: plain Newton from the
+lift does not converge at 0.0625 (it does at 0.01, in 5 steps counting the last |dz| below 1e-10 and one more to 1e-28, expected).
+The basin of the real state at D = 4 is smaller than 0.0625 in Im D at M 32. This is not a bug found: the control experiments
+(J1-J3, N1) passed on the same Jacobian. It decides how P3 is run: continuation in eta (0.01 -> 0.03 -> 0.0625, which the P3 plan
+has anyway) with the Taylor predictor along D + i h as the start of each Newton.
+Not done: `cr`, `pred`, `newton` at any eta. Proposal to t5 in the hc of the same time.
