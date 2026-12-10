@@ -1,0 +1,4 @@
+# Prediction: D 3.1 M 512 pass 2 row by the default two-pass path (written 2026-12-10 21:51 UTC, before the run)
+Start: inputs/lift1231m_D3.1000_M512.npz (my start-plan row's state, |F| 1.77e-28, 19 nodes to 0.95, ks 250, 900 steps). highm_check.py lift, default two-pass, --it_max=3, tag lift1231q. Pass 1: one evaluation (about 2400 s); pass 2 re-planned (about 900 steps): call 1 about 2400 s, call 2 about 2400 s (floor_stop fires after it), then the LU refresh about 2400 s. I stop once the pass 2 row is in the points file.
+- Pass 2 row at about 9600 s (7500-13000) after the start; limit 2x = 19200 s. Peak RSS 5.7 GB (5-7).
+- Row |F| 1.8e-28 (1.0e-28 to 2.2e-28, 80%); converged true (98%). Delta 2.7733107040822076 + -1.173049e-16 (to 1e-22); Delta(512) - Delta(384) = -3.78e-18. Steps 900 (880-930).
