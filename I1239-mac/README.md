@@ -33,3 +33,22 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1239
   longer its state's). `pinned_route.py` (`pinned_route.log`): newton_solve on a PinnedSolver (offset 1e-12), engine
   py solves F = c (pinned residual 2.5e-31), engine auto runs the bare Solver.newton_loop and solves F = 0 (pinned
   residual 1.0e-12).
+
+- `stack/`: the release build of 9034e2ecc (`wip/i1239-circle`, the top of the stack 5 > 6 > 7 > 9 > 10, each on
+  277a6f4c5), `build.log` and `run.out`. The checks of PRs 5-10 below ran on this build, each from hp/ of its own
+  branch's worktree with that branch's driver.py (`../run_with_driver.py`). The later PRs only add Rust code, apart
+  from their import lines and PR 9's `held` field in the jet problem of PR 7 (None for `tangent`), so each PR's
+  bindings run unchanged.
+- `pr10/`: PR 10 (`modecount_circle.circle` on multisolver's `circle::circle`, `wip/i1239-circle`, 9034e2ecc).
+  `predictions.md` was written before the run. `circle_check.py` (`circle.log`, exit 0): the 10 planted cases and 6
+  alias cases with the same windings, resolved flags and point counts, and zeros apart by at most 4.7e-13 against
+  estimates of 2.1e-7 to 2.7e-2. 1054 of multisolver's 1079 evaluations are at the same points as the Python scan's
+  (the prediction said all). Control `--mutate=arg` (`mutate_arg.log`, exit 1): all 16 cases differ.
+- `pr9/`: PR 9 (`anm_run.coefficients` on multisolver's `anm::series_with`, `wip/i1239-anm`, e49765486).
+  `series_check.py --threads=4` (`series.log`, exit 0): z_1..z_8 bit for bit in the cases plain, norefine and held.
+  Control `--mutate=kappa` (`mutate_kappa.log`, exit 1): every word of z_1..z_8 differs in all 3 cases.
+- `pr5/`: PR 5 (`deflated_newton`'s phases on `Solver.newton_loop` with a basis, multisolver's `subspace::Deflated`,
+  `wip/i1239-deflated`, 17277f61f). `predictions.md` was written before the run. `deflated_check.py --threads=4`
+  (`deflated.log`, exit 0): cases all (phases all > full, 5 steps each), junk (all > sel, 5 steps each) and far (all >
+  full, 6 steps each), each converged on both engines with dDelta 0. Control `--cases=junk --mutate=delta`
+  (`mutate_delta.log`, exit 1): the rust run's sel phase is not accepted, Delta left 1e-6 off.
