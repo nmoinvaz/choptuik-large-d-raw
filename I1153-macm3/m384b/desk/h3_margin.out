@@ -1,0 +1,31 @@
+planted control: peak at idx 37 found, and 12 is not reported
+control 1 (peak recomputed from F.npz equals the JSON's): holds at all nine D
+
+D | min(c-x) | idx | margin(chart) | idx | seed centre residual | field @ idx (p m a c idx) | pivot | a tail | res/tail | dist(peak, c-x idx) | dist(peak, margin idx)
+3.028 | -9.298e-04 | 32 | 5.481e-04 | 63 | 1.217e-05 | a @ 231 (239 236 231 236) | nan | 1.780e-06 | 6.836e+00 | 199 | 168
+3.024 | -1.211e-03 | 34 | 5.449e-04 | 68 | 2.879e-05 | a @ 236 (239 236 236 236) | nan | 3.097e-06 | 9.295e+00 | 202 | 168
+3.022 | -1.361e-03 | 35 | 5.544e-04 | 71 | 4.489e-05 | a @ 237 (239 236 237 237) | nan | 4.144e-06 | 1.083e+01 | 202 | 166
+3.02 | -1.517e-03 | 36 | 5.623e-04 | 73 | 7.092e-05 | a @ 237 (245 241 237 237) | 1.72e-08 | 5.625e-06 | 1.261e+01 | 201 | 164
+3.019 | -1.599e-03 | 36 | 5.651e-04 | 75 | 8.903e-05 | a @ 237 (245 241 237 237) | nan | 6.596e-06 | 1.350e+01 | 201 | 162
+3.018 | -1.683e-03 | 37 | 5.679e-04 | 76 | 1.101e-03 | a @ 18 (18 17 18 237) | 3.06e-11 | 7.772e-06 | 1.416e+02 | 19 | 58
+3.017 | -1.770e-03 | 37 | 5.742e-04 | 78 | 2.553e-02 | a @ 18 (18 21 18 18) | nan | 9.210e-06 | 2.772e+03 | 19 | 60
+3.016 | -1.860e-03 | 38 | 5.758e-04 | 79 | 2.582e+00 | a @ 18 (18 18 18 18) | 4.19e-13 | 1.098e-05 | 2.351e+05 | 20 | 61
+3.0155 | -1.906e-03 | 38 | 5.818e-04 | 80 | 2.068e+02 | a @ 18 (18 21 18 18) | nan | 1.202e-05 | 1.721e+07 | 20 | 62
+
+[min(c-x)] rule 1: peak more than 3 indices away at 4 of 4 D (3.018..3.0155; reject if >= 2): REJECT
+[min(c-x)] rule 2: |margin| 3.028 / 3.0155 = 0.488 (reject if < 10): REJECT
+[min(c-x)] fit on D <= 3.020 (6 points): log(res/tail) = p log(1/|margin|) + c: p = -60.9 +- 10.7 (least-squares standard error), leave-one-out range -76.9..-49.0; 1/|margin| spans a factor 1.26, res/tail a factor 1.36e+06
+
+[margin] rule 1: peak more than 3 indices away at 4 of 4 D (3.018..3.0155; reject if >= 2): REJECT
+[margin] rule 2: |margin| 3.028 / 3.0155 = 0.942 (reject if < 10): REJECT
+[margin] fit on D <= 3.020 (6 points): log(res/tail) = p log(1/|margin|) + c: p = -430.3 +- 53.2 (least-squares standard error), leave-one-out range -480.3..-383.0; 1/|margin| spans a factor 1.03, res/tail a factor 1.36e+06
+
+weak directions (centre data p1 = x[0:M], c0 = x[M:2M]): theta index of the largest |value| and the next two
+3.018 dir 0 sigma 3.96e-18: p1 idx 26,43,24 (0.39 of centre norm); c0 idx 15,21,9 (0.00 of centre norm)
+3.018 dir 1 sigma 6.35e-18: p1 idx 41,37,46 (0.47 of centre norm); c0 idx 36,30,39 (0.00 of centre norm)
+3.018 dir 2 sigma 1.01e-15: p1 idx 43,40,32 (0.35 of centre norm); c0 idx 30,33,24 (0.00 of centre norm)
+3.018 dir 3 sigma 1.25e-15: p1 idx 15,14,43 (0.36 of centre norm); c0 idx 5,21,17 (0.00 of centre norm)
+3.016 dir 0 sigma 4.85e-19: p1 idx 237,46,43 (0.43 of centre norm); c0 idx 39,40,37 (0.00 of centre norm)
+3.016 dir 1 sigma 4.05e-18: p1 idx 46,49,237 (0.49 of centre norm); c0 idx 40,42,39 (0.00 of centre norm)
+3.016 dir 2 sigma 7.91e-18: p1 idx 36,39,35 (0.39 of centre norm); c0 idx 36,42,40 (0.00 of centre norm)
+3.016 dir 3 sigma 2.40e-17: p1 idx 19,20,21 (0.37 of centre norm); c0 idx 10,9,13 (0.00 of centre norm)
