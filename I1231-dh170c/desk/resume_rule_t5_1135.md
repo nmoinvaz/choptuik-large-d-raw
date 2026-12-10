@@ -13,3 +13,9 @@ Rule (t5's, 10:51): r < 0.9: ks = ks0 + ceil(ln(1e-32/tail_h)/ln r), rounded up 
 - A checkpoint the driver sets aside as stale: restart from the start state (the M 64 state, inputs/m64_D*.npz of I1231-dh170b; D 3.2: lift1231_D3.2000_M256.npz), noted in the post.
 ## Open point for t5
 - D 3.2 has r 0.9282 >= 0.9. By the rule it stops and reports. Its tail at the cap is 2.7e-13 at constant r (the D 5.0 constant-r estimate was 7e-23 and D 5.0 converged at 4e-80, so constant r is pessimistic, but a 3e-13 start tail is far from the 1e-32 target). t5 said resume it the same way with the cap; I run it last at ks 400 as a pilot with the stop rules and report that r was above 0.9, unless t5 says to hold it.
+
+## t5's amendment (11:37 UTC 10 Dec), for D 3.2 only, written before any D 3.2 run
+- At D 5.0 the ratio measured at the stalled state overstated what ks 400 left: it predicted a tail of 7e-23 and the run reached 2.2e-80. So a stalled state's ratio is not a divergence test, and r 0.9282 >= 0.9 does not stop D 3.2.
+- D 3.2 M 320 runs last, as a pilot: ks 400, default f64, under a tight rule: if call 1 does not cut |F| by at least 10x, stop at once and report (no dd4 retry). If call 1 cuts it, go on under the usual rules.
+- D 3.6 (11:37 UTC, t5): accepted as not the horizon series; no dd4 retry; goes with the six other readings for a separate diagnosis.
+- D 8.x table accepted (go ahead).
