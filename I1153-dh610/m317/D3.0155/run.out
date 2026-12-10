@@ -1,0 +1,31 @@
+2026-12-10 03:03:17 UTC D 3.0155 start, rev 3a49079c, threads 10, cap left 43003 s
+2026-12-10 03:03:28 UTC control sign rc 1 (must be 1)
+2026-12-10 03:03:48 UTC control zero rc 1 (must be 1)
+03:03:48 UTC D 3.0155 from 3.016;3.017;3.018: P3 1.8750e-09, predicted start |F| 0.008813 (K3 4.7e+06)
+03:03:48 UTC $ /home/nathan/Source/venv-1153/bin/python3 /home/nathan/Source/choptuik-1153-renode/hp/i1153/march_rn.py --build /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m317/D3.0155 /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m317/D3.016/m317r_D3.0160_M320.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m317/D3.017/m317r_D3.0170_M320.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m318b/m318br_D3.0180_M320.npz 3.0155 --tag m317 --threads 10 --eps0 0.0005 --kmax 80 --refs /home/nathan/Source/choptuik-large-d-raw-push --delta0 quad
+03:03:48 m317s_D3.0155_M320: the parabola's Delta0 np.float64(2.1454680988904027), the series' 2.145635331709
+03:03:48 m317s_D3.0155_M320: D 3.0155, Delta0 2.1454680988904027706951438143103966057548771738134 (quad), from ['m317r_D3.0160_M320.npz', 'm317r_D3.0170_M320.npz', 'm318br_D3.0180_M320.npz'], eps0 0.0005, kmax 80, mutate none, rev 3a49079c
+03:03:59 the predicted state marched in Z1's chart over [0.005, 0.02]: 1655 plan points (7 s)
+03:03:59 Z1's chart on the predicted state: model margin 4.9113e-04, min(c - x) -1.9060e-03, min x_xi 0.807
+03:03:59 design eps0 0.0005: raise f 0.000e+00, model margin 5.8369e-04 (1.17 eps0) at xi 0.01057 theta index 66, min(c - x) -1.9060e-03, min x_xi 0.796, max|h| 9.932e-04, omega max|h'| 1.203e-02
+03:03:59 B1: pass: model margin 5.8369e-04 (bar 4.0000e-04), min x_xi 0.796 (bar 0.2)
+03:04:10 plan on the true chart: 1654 steps in x -> 1694 in xi (8 s)
+03:04:31 kernel on the new chart: 1694 tilted steps (plan predicted state), |F| 8.773e-03, margin 5.8369e-04, min(c - x) -1.9060e-03, <c-x> 0.0206, end rel 2.37e-04 (32 s)
+03:04:31 B2: pass: kernel margin 5.8369e-04 (bar 3.5000e-04), model 5.8369e-04, difference 8.19e-10 (bar 5.0e-05)
+03:04:31 m317s_D3.0155_M320: written, checks passed, 43 s
+03:04:31 UTC $ /home/nathan/Source/venv-1153/bin/python3 /home/nathan/Source/choptuik-1153-renode/hp/i1153/pilot.py /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m317/D3.0155/m317s_D3.0155_M320.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m317/D3.0155 --it_max 12 --tag m317 --threads 10 --start_max 0.4 --min_cut 2 --gate_calls 3 --gate_F 1e-3 --tol 1e-20
+03:04:31 m317_D3.0155_M320: /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m317/D3.0155/m317s_D3.0155_M320.npz, mutate none, threads 10, A 0.00145, hp rev 3a49079c
+03:04:52 state 0: |F| 8.77e-03 Delta 2.1454680988904027 (+8.45e-17); 1694 tilted steps, margin 5.837e-04, min(c-x) -1.906e-03, <c-x> 0.0206, end rel 2.37e-04 (16 s)
+03:04:52 Newton call 1 of at most 12
+  newton 0: |F| 8.77e-03 |dz| 4.53e-01 lam 1 dDelta -8.50e-06 Delta 2.145459598454299 piv 3.5e-05..4.1e+01  t 1363.7s
+03:27:57 state 1: |F| 2.18e-05 Delta 2.1454595984542988 (+2.81e-17); 1694 tilted steps, margin 5.839e-04, min(c-x) -1.906e-03, <c-x> 0.0206, end rel 1.78e-06 (21 s)
+03:27:57 Newton call 2 of at most 12
+  newton 0: |F| 2.18e-05 |dz| 9.26e-02 lam 1 dDelta +2.27e-06 Delta 2.145461868548789 piv 3.6e-05..1.4e+01  t 1367.8s
+03:51:08 state 2: |F| 4.57e-07 Delta 2.1454618685487890 (+6.79e-17); 1694 tilted steps, margin 5.839e-04, min(c-x) -1.906e-03, <c-x> 0.0206, end rel 1.76e-10 (23 s)
+03:51:08 Newton call 3 of at most 12
+  newton 0: |F| 4.57e-07 |dz| 1.18e-03 lam 1 dDelta +1.93e-09 Delta 2.145461870477252 piv 3.5e-05..5.6e+01  t 1234.8s
+04:12:03 state 3: |F| 2.23e-07 Delta 2.1454618704772517 (+1.01e-17); 1694 tilted steps, margin 5.839e-04, min(c-x) -1.906e-03, <c-x> 0.0206, end rel 1.45e-14 (21 s)
+04:12:03 |F| 4.57e-07 -> 2.23e-07: the call cut max|F| by 2.05, less than 10: the floor, bound reached max|F| 2.23e-07, Delta 2.1454618704772516858131235194919047565022038691231, last step dDelta +1.93e-09
+04:12:03 m317_D3.0155_M320: floor_cut, converged False, Delta 2.1454618704772516858131235194919047565022038691231, |F| 2.23e-07, 3 steps, 4052 s
+04:12:03 UTC STOP: D 3.0155: pilot.py rc 1, reason floor_cut
+2026-12-10 04:12:03 UTC D 3.0155 rc 1

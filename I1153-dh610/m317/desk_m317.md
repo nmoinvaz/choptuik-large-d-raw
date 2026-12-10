@@ -136,3 +136,25 @@ Written 2026-12-10 03:05 UTC, before the run. Tag m317, folder `D3.0155/`, 10 th
 | replan at the own plan | 0 calls, p 0.85 | |
 | wall per call | 1250 s (900 to 1500) | |
 Next D after it: 3.015 from 3.0155, 3.016, 3.017 (P3 = -1.0e-9), then 3.0145 from 3.015, 3.0155, 3.016 (P3 = -7.5e-10), and so on in steps of 0.0005, nodes the last three converged states.
+
+### D 3.0155: stalled at call 3 (2026-12-10 04:12 UTC; unit `i1153m317_30155`, 10 threads, `--delta0 quad`)
+
+Scored against the predictions above (start |F| 8.77e-3 and margin 5.8369e-4 were known):
+
+| quantity | predicted | measured |
+|---|---|---|
+| first \|dz\| | 0.45 (0.2 to 0.9) | 0.453 (inside) |
+| \|F\| after call 1 | 3e-5 (5e-6 to 2e-4) | 2.18e-5 (inside, cut 402x) |
+| outcome | converges to 1e-20, p 0.85 | **stopped by the pilot's floor rule after call 3** (other, p 0.05 to 0.1) |
+| calls | 4 to 6 | 3, then stop |
+| \|F\| by call | | 8.77e-3, 2.18e-5, 4.57e-7, 2.23e-7 (cuts 402, 48, 2.05); \|dz\| 0.453, 0.0926, 1.18e-3 |
+| Delta | 2.145468 (2.14545 to 2.14549) | 2.1454618704772517 after call 3, moving by 1.9e-9 in the last call (inside) |
+| first-Jacobian pivot | 3.7e-5 (3.0 to 4.5e-5) | 3.5e-5 (inside); 3.6e-5, 3.5e-5 in calls 2, 3 |
+| margin_min | 5.80e-4 | 5.839e-4 (inside) |
+| wall per call | 1250 s (900 to 1500) | 1364, 1368, 1235 s (inside) |
+
+Call 3 cut |F| by 2.05, under 10: the pilot's `floor_cut` (reason in run.out; the stop rules of t5's order, "the pilot's own rules"). Failed-D procedure: jac_diag at the 3.0155 start (`m317s_D3.0155_M320.npz`) and at the last converged state (3.016: `D3.015/diag/diag316c`, done at 02:57, state unchanged, reused). As an extra, read-only: jac_diag at the stalled state (`m317_D3.0155_M320_fail.npz`).
+
+Predictions, written 04:13 UTC before the runs:
+- start: sigma_min 5e-8 (5e-9 to 3e-7; the 3.015 start had 5.5e-9 at 3.3 times the |F|), at least one unpaired mode below 1e-6 at p 0.6; the linear model of the f64 step holds at lam 1 (|F(z + dz)| under 10 |F|) at p 0.8, since dz is 0.45 and call 1 cut 402x.
+- stalled state: |F| 2.2e-7 (to 10%); sigma_min 4e-7 (1e-7 to 6e-7, as the converged 3.016's 4.3e-7); the largest F block is block 0 (the centre) at p 0.5, high harmonics (k above M/4) dominating; the linear model holds to 10% at lam 1 at p 0.4 (a step of 1.2e-3 cutting only 2x means the f64 step's accuracy, not nonlinearity).
