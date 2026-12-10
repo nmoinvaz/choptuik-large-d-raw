@@ -100,6 +100,12 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1239
     differing in all 3 cases.
   - `pr10/` (`wip/i1239-circle`, 7ed244709): `circle_check.py` (`circle.log`, exit 0) and its control `--mutate=arg`
     (`mutate_arg.log`, exit 1, all 16 cases differ), each line the same as `rerun/pr10/`'s apart from the timings.
+  - `pr5/` (`wip/i1239-deflated`, 5b4237c54): `deflated_check.py --threads=4` (`deflated.log`, exit 1): all 3 cases
+    end on the rust engine with "ValueError: not enough values to unpack (expected 5, got 4)". 5b4237c54 made
+    newton_loop pass its observer the merit only with a basis, and deflated_newton's phase 'full' passed none; the
+    defect went into main as 3537f5b4e and is fixed in `dfix/`. Control `--cases=junk --mutate=delta`
+    (`mutate_delta.log`, exit 1): both its phases have a basis, so it ran and fired for its own reason (the rust sel
+    phase not accepted, Delta 1e-6 off).
   - `pr6/` (`wip/i1239-subspace`, 9f6bfccb0; the check now compares cluster spans by the projection sine,
     ||(I - Qa Qa^T) Qb||_2, and singular values): `subspace_check.py --threads=4` (`subspace.log`, exit 0): dd sines
     6.7e-16 to 1.1e-10 at k 1-4, qd (T81 conv_pin7, D 72.8, the near-degenerate pairs as clusters 1-2, 3-4, 5-6, 7-8)
@@ -113,3 +119,13 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1239
     (worst rust error over bound 0.97, 0.98, 0.0025), tangent ratio 4.0002, tangent_q's dF/dD ratio 4.0000 with
     e(1e-11) 8.9e-9 and tangent_q equal to -qlu_solve(g_jet). Controls, each exit 1: `--mutate=kappa`
     (`mutate_kappa.log`, ratio 1.0000) and `--mutate=ulp` (`mutate_ulp.log`).
+- `dfix/`: the fix of deflated_newton's phases without a basis (branch `wip/i1239-deflated-fix`, eaf5345ea on main
+  1c83d81e6: every phase gets a basis, an (L, 0) array in 'full'; `_loop_g` checks the observer's tuple length).
+  `predictions.md` was written before the runs. `part1/`, on the installed release build of b82486b8b (its
+  newton_loop, DeflSrc, rnorm_dd and every file of hp/src but python.rs are main's, byte for byte), with the fix's
+  driver.py: `deflated_basis_check.py --plain --out` (`plain_out.log`, 4 steps to max |F| 4.3e-30, no basis) and
+  `--compare` of an (L, 0) basis against it (`empty_cmp.log`, exit 0, the same record word for word); its control
+  `--mutate=basis` (`mutate_basis_cmp.log`, exit 1, 0 steps, no_decrease); `empty_new.json` and `mut_new.json`, the
+  records for part 2. `deflated_check.py --threads=4` (`deflated.log`, exit 0): the 3 cases converge on both engines,
+  each line the same as `rerun/pr5/`'s apart from the timings; its control `--cases=junk --mutate=delta`
+  (`mutate_delta.log`, exit 1).
