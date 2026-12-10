@@ -1,0 +1,37 @@
+== floor_cut_check.py 
+floor_cut_check passed (mutate none)
+exit 0
+== floor_cut_check.py --mutate=off
+FAIL a call that cuts by 9.5 with max|dz| 1e-14: False (expected True)
+FAIL a cut of 1.33 with max|dz| at floor_dz: False (expected True)
+FAIL |F| grows with max|dz| 1e-14: False (expected True)
+FAIL a non-finite |F|, whatever the step: False (expected True)
+FAIL a cut of 2 without a recorded dz (no guard): False (expected True)
+floor_cut_check FAILED (mutate off)
+exit 1
+== floor_cut_check.py --mutate=on
+FAIL a call that cuts by 100: True (expected False)
+FAIL a call that cuts by 10.5: True (expected False)
+FAIL a call that cuts by 9.5 with max|dz| 1e-3: the quadratic regime: True (expected False)
+FAIL below accept after a small cut is the converged floor, not this rule: True (expected False)
+FAIL recorded p5yr call 1 (1.21e-11 -> 9.1e-12, cut 1.33, max|dz| 1.8e-05): True (expected False)
+FAIL recorded p5y_D3.0300_M320.jsonl, calls to 1 (1.49e-07 -> 1.56e-13, max|dz| 6.7e-07): True (expected False)
+FAIL recorded p5y_D3.0300_M320.jsonl, calls to 2 (1.56e-13 -> 1.03e-19, max|dz| 7.8e-10): True (expected False)
+FAIL recorded p5y_D3.0300_M320.jsonl, calls to 3 (1.03e-19 -> 3.17e-28, max|dz| 1.8e-19): True (expected False)
+FAIL recorded p5y_D3.0300_M320.jsonl, calls to 4 (3.17e-28 -> 1.11e-28, max|dz| 1.1e-23): True (expected False)
+FAIL recorded m317_D3.0155_M320.jsonl, calls to 1 (0.00877 -> 2.18e-05, max|dz| 0.45): True (expected False)
+FAIL recorded m317_D3.0155_M320.jsonl, calls to 2 (2.18e-05 -> 4.57e-07, max|dz| 0.093): True (expected False)
+FAIL recorded m317_D3.0155_M320.jsonl, calls to 3 (4.57e-07 -> 2.23e-07, max|dz| 0.0012): True (expected False)
+FAIL recorded m317_D3.0155_M320.jsonl, calls to 4 (2.23e-07 -> 2.16e-08, max|dz| 0.00045): True (expected False)
+FAIL recorded m317_D3.0155_M320.jsonl, calls to 5 (2.16e-08 -> 1.45e-10, max|dz| 3.7e-05): True (expected False)
+FAIL recorded m317_D3.0155_M320.jsonl, calls to 6 (1.45e-10 -> 9.98e-16, max|dz| 1.7e-07): True (expected False)
+FAIL recorded m317_D3.0155_M320.jsonl, calls to 7 (9.98e-16 -> 2.68e-25, max|dz| 1.4e-12): True (expected False)
+FAIL --floor_cut 0 on the recorded p5yr call 1: True (expected False)
+floor_cut_check FAILED (mutate on)
+exit 1
+== floor_cut_check.py --mutate=nodz
+FAIL a call that cuts by 9.5 with max|dz| 1e-3: the quadratic regime: True (expected False)
+FAIL recorded p5yr call 1 (1.21e-11 -> 9.1e-12, cut 1.33, max|dz| 1.8e-05): True (expected False)
+FAIL recorded m317_D3.0155_M320.jsonl, calls to 3 (4.57e-07 -> 2.23e-07, max|dz| 0.0012): True (expected False)
+floor_cut_check FAILED (mutate nodz)
+exit 1
