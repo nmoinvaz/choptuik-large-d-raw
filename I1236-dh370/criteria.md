@@ -879,3 +879,94 @@ Stop rule: 900 s total, or any control not behaving as above (stop, report).
 
 ### S9 at M 48: result (2026-12-10 19:09 UTC) — blocked before A, B, C
 The M 48 predictions above stand unmeasured. The real D 4 state at M 48 does not exist: the dense double-double Newton of the fixture stalls (|F| 1.4e-5 after 14 steps, 4.8e-6 after 50; from the M 32 state resampled, 1.5e-4 after 14), with damping 1/64 to 1. The staircase checks need a state at each M, so none ran. Pilot cost: 2:00 wall at 8 cores for the first attempt, 240 MB. Not a staircase failure; the cause of the M 48 stall is not established (candidates: the plan or nodes NL at M 48, the f64 seed's resolution, a stall region of the real system at D 4 that M 32 does not show). Details in `s9/m48_fixture_failure.txt`.
+
+### M 48 stall: open (t5's ruling 2026-12-10 19:09 UTC)
+The stall is in the fixture's own state preparation (the M 32 plan and nodes reused at M 48), not in the production solver or the staircase; production states at M 96 and up converge routinely. Not debugged now; noted as open.
+
+## S9 at M 96, predictions (2026-12-10 19:12 UTC, written before the run; t5's order of 19:09 UTC: option (a), 8 threads by taskset, nice 10, cap 30 min)
+State: `data/lowD_states/lowDhm_D3.5000_M96.npz` (real D 3.5, M 96, 15 nodes so K + 1 = 16 blocks, kt 36, kc 100, ks 250, its stored plan). The doubled system has n = 8 M (K + 1) + 2 = 12290 unknowns (real state 6145). Its solution at real D is the real state lifted (imaginary parts 0); R checks that first. The state at Im D = 0.01 (the M 32 eta) comes from the staircase Newton from the lifted state, saved by C. There is no dense Newton at M 96 (a dense step costs the figures below), so C has no dense sequence to compare with, and A, B, D use C's state: the staircase's own end state is checked as a solution by D, a dense step.
+Runs (each one process, `taskset -c 0-7`, `nice -n 10`, `timeout 1800`, `make_solver(threads=8)`), in this order: (1) `--tests=R,C`; (2) `--tests=D` (the dense LU, cached); (3) `--tests=A`; (4) `--tests=B`. The split is only for the cap: runs 3 and 4 read the dense solves cached by run 2.
+New checks beyond M 32 (written now, with their controls):
+- R: the doubled residual of the lifted real state at Im D = 0: |F_c - lift(F_real)| <= 1e-3 |F_real|; norms agree. Control: the same at Im D = 0.01 must differ by more than 1e-6. Prediction: bit-identical (difference exactly 0), since the real functions keep their bits.
+- D: the dense dd Newton step at C's state, |dz|/|z| <= 1e-25 (prediction 1e-28 to 1e-26); the same LU applied at the state offset by e, |e| = 1e-10 |z|/sqrt(n) from a seeded random vector, must return -e: |dz|/|e| within 1% of 1 (prediction 1 +/- 1e-6). The control is the offset: a dz that did not see e would be 0 or far from 1.
+| quantity | M 32 measured | M 96 prediction |
+|---|---|---|
+| n | 2562 | 12290 |
+| columns, Dtn<4> / Fu | 2.19 / 1.59 s | 30 to 120 s / 20 to 90 s (blocks x (8M)^2 = x14, with kc 100, ks 250 against 60, 100 at M 32) |
+| staircase fill | 7 ms | 50 to 200 ms |
+| staircase factor | 25 / 32 ms | 0.5 to 2 s (blocks x (8M)^3) |
+| one staircase solve | 2.8 ms | 30 to 100 ms |
+| staircase memory (bytes of the factor) | 12.0 MiB | 150 to 220 MiB |
+| dense Jacobian (run 4) | 8.2 s | 190 to 450 s (n^2 x23, orders x1 to 2) |
+| dense LU (in `factor_c`) | 4.95 s | 300 to 800 s (n^3 x110, partly threaded) |
+| dense `factor_c` (run 2) | 8.2 s | 500 to 1250 s |
+| one dense solve | 10 ms | 0.2 to 0.6 s |
+| dense run's peak RSS | n/a | 6 to 12 GiB (Jacobian hi and lo 2.4 GB, LU 2.4 GB, temporaries) |
+| cr of the dense LU | 1.44e-25 | 1e-25 to 1e-22 (cond J grows with n) |
+| A Dtn<4> / Fu | 4.6e-10 / 6.5e-10 | 1e-9 to 1e-6 / 2e-9 to 1e-5 (bounds 1e-5, 3e-4) |
+| B refinements | 2 | 2 to 3 (rule: <= 5) |
+| C steps, final \|F\| | 7, 2.2e-30 | 6 to 9, 3e-30 to 3e-29 |
+The C rule (final \|F\| <= 1e-29) was written for M 32. At M 96 the floor of \|F\| may sit above it because the residual has 4.8 times more entries and larger operators; I predict a 40% chance that it fails by size alone. If it does, I report it as a failure of the written rule with the floor's value, change no threshold, and leave the ruling to t5.
+Controls as at M 32: S1 and S3 fire in A (> 1e-3); S2 refused with the 2 globals and 1 rows message; S4 in A below 1e-5 (blind by design: 1e-8 to 1e-6); S4 in B one or more refinements over clean; in C, S4 takes strictly more steps and S3 does not converge (refused or NaN).
+Stop rule: any run stops at its 1800 s cap, or when a control does not behave as above (stop, report). If run 2 (dense) is over 1800 s, I stop there and report the measured time, and the dense cross-checks (A, B, D) are then not done at M 96.
+
+### S9 at M 96, run 1 result: R passes, C fails at step 3 (2026-12-10 19:24 UTC), cause found, rule added before the rerun
+R: PASS. |F_real| of the stored state 8.474e-31; the doubled residual of the lifted state at Im D = 0 equals the real one exactly (difference 0); the control at Im D = 0.01 differs by 1.6e-2. Prediction (bit-identical) held.
+C (plain staircase Newton from the lift at Im D 0.01, full steps): steps 1 and 2 pass (|F| 1.6e-2, 1.1e-3; |dz|/|z| 3.2e-2, 3.5e-3; columns 123 s per step with 8 threads, 11 min for 2 steps and the failed third), then the third factorization is refused: "singular or non-finite pivot at column 388 (NaN)". Wrong predictions: columns 123 s (predicted 30 to 120 s, at the top); C did not converge.
+Cause (diag_m96.py, diag2-4 in the work dir): the state after step 2 (the full Newton step) makes the doubled residual non-finite in rows 3072 to 3839 (the residual block 4, one segment's integration); the same at Im D 0, so not the imaginary part of D. Along the line from the lifted state to that state the residual is 1.9e-3 at t = 0.75 and 1.7e203 at t = 0.80936083 (overflow, then NaN beyond): the segment's integration of an off-solution state blows up. The factorization's NaN is this state's, not the staircase's: the dense residual is NaN there too.
+New rule for C (written before the rerun): each Newton step is halved (down to 1/32) until the residual at the trial state is finite and smaller than at the current one; at |F| <= 1e-25 the step is taken whole if finite (the floor's residual only fluctuates). A rejected step is printed. The count of steps includes them. The M 32 history must be unchanged by the rule (regression: same 7 steps, every step whole). C's other rules are as written (<= 10 steps, final |F| <= 1e-29, S3 does not converge, S4 strictly more steps). A step count above 10 with damping fails the written rule; I report it then and do not move the bound.
+Predictions for the rerun: step 2 (or 3) is rejected at least once; 8 to 11 steps; final |F| 1e-30 to 3e-30 (the stored real state's own |F| is 8.5e-31).
+
+### S9 at M 96, run 2 result: C main passes with one halved step (2026-12-10 19:56 UTC)
+`--tests=R,C --cpart=main`: 10 steps, final |F| 1.27e-30, 1238 s, 8 threads (CPU 786%), peak RSS 0.79 GB. Step 2 was halved (the full step is the NaN state above); the other nine were whole. |F| 1.6e-2, 1.1e-3, 5.6e-4, 3.7e-5, 1.1e-5, 9.6e-8, 1.8e-13, 2.2e-22, 3.5e-29, 1.2e-29; |dz|/|z| 3.2e-2, 3.5e-3, 1.8e-3, 8.3e-4, 1.0e-4, 1.6e-7, 8.2e-13, 4.9e-18, 2.0e-23, 3.0e-24. Predictions: step rejected at least once held; 8 to 11 steps held (10, at the written bound of 10); final |F| 1e-30 to 3e-30 held. Columns 124 s per step (predicted 30 to 120 s: wrong at the top).
+The |dz|/|z| floor is 3e-24 (3e-28 at M 32) at |F| 1e-29 to 1e-30, so the Jacobian's inverse is about 1e6 larger than at M 32. Written now, before D runs: D's bound |dz|/|z| <= 1e-25 (prediction 1e-28 to 1e-26, written with the M 32 floor in mind) will probably fail by size at 3e-24; I will report that as a failure of the bound and change nothing.
+Rest of the plan, one chained script, runs in order each under `timeout 1800`: D (dense LU, cached), A, B, C's S3 control, C's S4 control (`--cpart=S3`, `S4`: the step counts compare with this run's 10).
+
+### S9 at M 96: dense path guard (2026-12-10 19:57 UTC)
+The first chain's D, A and B runs stopped at once: `factor_c` refuses the doubled dense path above M = 64 ("HP_DENSE_M_MAX / 2"; default 128, a memory guard, documented as raisable). The logs are in `s9/m96/failed_guard/`. The runs now set `HP_DENSE_M_MAX=192` (M 96 doubled is 192). The dense matrix is 12290 x 12290 double-double (hi and lo 1.2 GB each), so the dense run's peak RSS is measured; prediction as above (6 to 12 GiB). The S3 control ran meanwhile (it needs no dense path); the S4 control follows the dense runs.
+
+### S9 at M 96: D2, a linear-range offset check (2026-12-10 20:52 UTC, written before the run)
+D's offset control (|e| = 1e-10 |z|/sqrt(n)) gave |dz|/|e| 0.766, so the offset is outside the linear range at M 96 (the quadratic term of F times a J inverse about 3e6 larger than at M 32). That is a flaw of D's fixture, not of the LU. D2 repeats the offset at r = 1e-10, 1e-12, 1e-13, 1e-14, same direction, and applies the dense LU of the state to F(z + e). Rule: |dz + e|/|e| falls with r at each step and is below 1e-2 at r = 1e-14. Control: the r = 1e-10 row must fail the 1e-2 line (it did in D: 0.78). Prediction: the error scales with r, 0.78 at 1e-10, 8e-3 at 1e-12, 8e-4 at 1e-13, 8e-5 at 1e-14, until the dd noise (cr 4.6e-19 x cond) takes over. D's own bound stands as written and its failure stands as reported.
+
+### S9 at M 96: results of A, B, C controls, D, D2 (2026-12-10 20:59 UTC; M 96, n = 12290, 8 threads by taskset, nice 10, each run under timeout 1800)
+Logs, time files and json in `s9/m96/`. Code wip/i1236 (s9_check.py, D2 added after run 7).
+
+| run | what | wall | CPU | peak RSS | result |
+|---|---|---|---|---|---|
+| 2 | C main (staircase Newton, 10 steps) | 1238 s | 786% | 0.79 GB | PASS, final \|F\| 1.27e-30 |
+| 6 | C control S3 | 377 s | - | - | PASS: step 3 refused (NaN pivot), not converged |
+| 7 | C control S4 | 1238 s | 786% | 0.76 GB | FAIL: 10 steps = clean 10 (rule: strictly more), final \|F\| 1.86e-30 |
+| 3 | D dense dd step | 384 s | 778% | 2.74 GB | FAIL by size: \|dz\|/\|z\| 4.5e-24 vs bound 1e-25; offset control 0.766 vs 1 +- 1% |
+| 4 | A | 569 s | - | 0.76 GB | FAIL by size: Dtn4 6.3e-4 (bound 1e-5), Fu 1.6e-3 (bound 3e-4) |
+| 5 | B | 728 s | 744% | 5.14 GB | PASS: 3, 3 refinements (rule <= 5) |
+| 8 | D2 (offset in the linear range) | 369 s | 778% | 2.59 GB | PASS: 7.8e-1, 7.8e-3, 7.8e-4, 7.8e-5 at r 1e-10..1e-14 |
+
+Facts. R (run 1) passes: the doubled residual of the lift at Im D 0 equals the real one exactly.
+- Dense (dd): `jacobian_c` 362 s, `factor_c` (Jacobian + LU) 370 s, so the LU is about 8 s; one solve 0.21 s; forward error cr 4.6e-19.
+- Staircase Dtn4: fill 0.049 s, factor 0.43 s, columns 124 s, solve 0.034 s, 0.170 GiB; Fu columns 73 s, same size. Pivots 6.8e-4 to 12.6.
+- A controls: S1 3.0 and S3 3.6e3 fire (> 1e-3); S2 refused with the 2 globals and 1 rows message. S4 gives 6.298e-4, the same as the clean value to four digits: the control does not change A's number at all at M 96 (the script prints "fires: True" because 6.3e-4 > 1e-5; that print is wrong for a control equal to the clean value).
+- B: Dtn4 differences 6.30e-4, 3.48e-9, 1.96e-14, 1.14e-19 against the bound 3 cr = 1.38e-18; Fu 1.63e-3, 6.90e-9, 3.07e-14, 1.37e-19. B's S4 control: 3.46e-9, 1.95e-14, 1.13e-19, also 3 refinements.
+- D2: |dz + e|/|e| is 0.781 at r = 1e-10 and falls linearly with r (7.8e-3, 7.8e-4, 7.8e-5): D's offset control failed because r = 1e-10 is outside the linear range at M 96 (quadratic term), not because the LU is wrong.
+
+Predicted against measured (rows where I was wrong are marked):
+| quantity | predicted | measured |
+|---|---|---|
+| staircase factor | 0.5-2 s | 0.43 s (WRONG, low) |
+| solve | 30-100 ms | 34 ms |
+| staircase memory | 150-220 MiB | 170 MiB |
+| columns | 30-120 s | 124 s (WRONG, at the top) |
+| dense Jacobian | 190-450 s | 362 s |
+| dense LU | 300-800 s | about 8 s (WRONG, far low) |
+| factor_c total | 500-1250 s | 370 s (WRONG, low) |
+| dense solve | 0.2-0.6 s | 0.21 s |
+| dense RSS | 6-12 GiB | 2.74 GB (WRONG; one n x n dd matrix is 2.25 GiB) |
+| cr | 1e-25 to 1e-22 | 4.6e-19 (WRONG by 3 orders) |
+| A Dtn4 / Fu | 1e-9..1e-6 / 2e-9..1e-5 | 6.3e-4 / 1.6e-3 (WRONG by 3 orders; bounds fail) |
+| B refinements | 2-3 | 3, 3 |
+| C steps, final \|F\| | 8-11, 1e-30..3e-30 | 10, 1.27e-30 |
+| D | 1e-28 to 1e-26 | 4.5e-24 (WRONG; I had flagged the bound as likely to fail) |
+| S4 in C | strictly more steps | 10 = 10 (WRONG) |
+
+M 32 against M 96 (cond growth): cr 1.44e-25 to 4.6e-19 (x 3.2e6); A Dtn4 4.1e-10 to 6.3e-4 (x 1.5e6); D's \|dz\|/\|z\| 2.6e-28 to 4.5e-24 (x 1.7e4). A and cr rise together, so A's size looks like the growth of the Jacobian's conditioning, not a staircase fault; I have not shown that by a separate computation. B's bound is relative to cr and passes at both sizes.
+S4 (one pivot x 1 + 1e-6) is below the clean factorization's own error at M 96 (6.3e-4), so A, B and C cannot see it. Bounds and the S4 scale are unchanged; both are t5's to rule on. Candidates for t5: A's bound as a multiple of the measured cr, S4 scaled to 1 + 1e-2 at this size.
+M 48 stays open (fixture's state preparation, not the solver, t5's ruling of 19:09 UTC).

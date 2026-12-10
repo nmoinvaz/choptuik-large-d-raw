@@ -1,0 +1,5 @@
+complex_len 12290, M 96, eta 0.01, tests ['D']
+  dense: factor_c (jacobian + LU) 370.4 s (returned (0.0006823293269265307, 12.644729134717807)), one solve 0.2114 s; forward error cr 4.616e-19
+  D: dense step at the state |dz|/|z| 4.468e-24 (bound 1e-25); at the offset state |dz|/|e| 0.766345, |dz + e|/|e| 7.81e-01
+FAIL D: |dz|/|z| 4.468e-24 <= 1e-25; control |dz|/|e| 0.7663 within 1% of 1
+  (D: 384 s)

@@ -1,0 +1,10 @@
+complex_len 12290, M 96, eta 0.01, tests ['A']
+  dense solves from /home/nathan/Source/i1236-dh370-work/s9m96/s9_dense_M96_eta0.01.npz: cr 4.616e-19
+  A Dtn4: whole 6.298e-04, i b 4.193e-04, worst block 6.298e-04 (bound 1e-05); fill 0.0488 s, factor 0.4339 s, columns 124.01 s, solve 0.0338 s, 0.1700 GiB, pivots 6.82e-04..1.26e+01
+  A Fu: whole 1.627e-03, i b 1.049e-03, worst block 1.627e-03 (bound 3e-04); fill 0.0535 s, factor 0.4391 s, columns 72.82 s, solve 0.0408 s, 0.1700 GiB, pivots 6.82e-04..1.26e+01
+  A control S1 (block_mutate 2): 3.001e+00 (fires above 1e-3: True)
+  A control S3 (block_mutate 4): 3.572e+03 (fires above 1e-3: True)
+  A control S4 (block_mutate 1): 6.298e-04 (fires above 1e-5: True)
+  A control S2: refused: jacobian_staircase: a square system with as many extra rows as globals, not 2 globals and 1 rows (names 2 globals and 1 rows: True)
+FAIL A: clean Dtn4 6.298e-04, bounds {'Dtn4': 1e-05, 'Fu': 0.0003}, controls S1-S4 fire
+  (A: 569 s)

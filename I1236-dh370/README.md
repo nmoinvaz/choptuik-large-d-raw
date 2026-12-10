@@ -37,3 +37,5 @@ K1 predictions (written 2026-12-10 14:55 UTC, before the build; test `model_c::t
 - Clean: both below 1e-12, ratio 4.0 (3.5 to 4.5 is the rule; J1's clean ratio on the same state was 4.000), size 1e-15 to 1e-13.
 - Control `CX_MUT_FACTOR_KAPPA` (ComplexKappaImag: kappa's imaginary part dropped from the factors): both above 1e-12 (the rule), size 1e-6 to 1e-2 (P2b' gave 2.5e-4 along n), flat in h (ratio 0.5 to 2), since the error is in the
   system, not the difference. If it does not fire, K1 is blind in the a_h direction and K2 (mpmath, 60 digits) is required before any result depends on a complex kappa.
+
+S9 at M 96 (2026-12-10): `s9/m96/` holds the logs, time files and json of runs 1-8 (stored state data/lowD_states/lowDhm_D3.5000_M96.npz, 8 threads, nice 10). Results table in criteria.md ("S9 at M 96: results"). `s9/m96/failed_guard/` holds the runs stopped by the dense-path size guard.
