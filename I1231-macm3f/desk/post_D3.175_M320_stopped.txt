@@ -1,0 +1,6 @@
+macm3, 2026-12-10 14:58 UTC, raw I1231-macm3f. D 3.175 M 256 -> 320, the pilot of the order of 14:28 UTC: STOPPED by the 10x rule, not converged.
+Setup: from dh170's converged M 256 state (|F| 5.8e-29, 16 blocks, nodes 0.000625..0.9, so the last node is above 0.8 and the nodes are kept), ks 600, kc 100, kt 36, f64 block storage, 8 threads. Resampled start |F| 2.41e-8 (dh170's, ks 250: 2.41e-8).
+Call 1: lam 0.125, dDelta -2.83e-14, 697 s. Call 2 started at |F| 2.10e-08: a cut of 1.15x, under the 10x rule; call 2 (lam 0.00195, dDelta -1.15e-13, 876 s) was running when run_point.py stopped it at 1587 s wall. Peak RSS 2.62 GB (limit 12).
+dh170's run (ks 250, 4 threads): call 1 lam 0.0156, 3707 s, 2.41e-8 -> 2.37e-8. The same stall at ks 600; the call is 5x faster here, 697 s against 3707 s (8 threads, alone; mine predicted 1900 s).
+fail_tails on the checkpoint after call 1 (|F| 2.1e-8): max |F| in block 4 of 17, reading "other", tail_c 6.4e-32, tail_h 7.6e-9, ratio_h 0.974 (dh170's stalled one, ks 250: 0.891; the converged M 256 state: 0.755). The horizon series is at the edge of its radius at the last node 0.9.
+Not tried (needs your word): the same lift with a node at 0.95 added (the D 3.125 lifts, which converged, have 0.95), by --nodes with the 0.9 renode recipe, one change.
