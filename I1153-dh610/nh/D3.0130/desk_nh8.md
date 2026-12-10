@@ -42,3 +42,7 @@ Delta is not scored here: at 3.0135 call 2 moved it by +4.0e-7 (0.116 of call 1'
 
 |F| 2.02e-05 -> 1.41e-09, cut 1.4e4, dDelta +4.03e-07, |dz| 3.48e-02, Delta 2.1103004879764704 (prediction 7: 1.1e-9, range 3e-10 to 5e-9: hit; prediction 6: Delta 2.11030049, 2.11030042 to 2.11030054: hit).
 K = (Delta0 - Delta)/P3 = 4253 (predicted 4255, 4180 to 4350: hit). L at 3.01325 from this Delta (not yet converged) and D 3.0135's replanned Delta: 0.090625 (prediction 9: 0.09062, 0.09060 to 0.09064: hit).
+
+## Call 3 (20:39:11 UTC; 1171 s)
+
+|F| 1.41e-09 -> 1.37e-16, cut 1.03e7, dDelta -2.35e-11, |dz| 3.56e-06, Delta 2.1103004879529559 (prediction 7: 1e-16, range 2e-17 to 5e-16: hit). Floor rule not fired. Call 4 due about 20:58 UTC.
