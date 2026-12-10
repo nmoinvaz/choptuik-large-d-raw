@@ -23,3 +23,14 @@ Stop rules (t5): a call over 30 min, unit memory over 24 GB, an accepted call ab
 - Call wall: 200-500 s (ks doubles the series jets under the exact Jacobian: 158-171 s at ks 200); peak memory 1.2-3 GB.
 - The stop rule fires at about 1e-22 (a floor from a tail of 7e-23): 25%.
 - If the lift converges, Delta stays within 1e-10 of 3.2217019446309 and moves from the M 96 value 3.221701944626664 by 4e-12.
+
+## Result (10:52:25 to 11:10:20 UTC; ks400/run.log, ks400/out/lift_D5.0.log, ks400/out/lift_D5.0.jsonl; ecad16f9a, venv-1231c, jac dd, ks 400, kc 80)
+Resumed from the call-13 checkpoint ("resuming ... (iteration 13)"; the fingerprint does not contain ks), L 6145, steps 252, **start |F| 2.5e-11** (ks 200: 1.1e-11).
+| pass | call | \|F\| before | \|dz\| | lam | wall | after |
+|---|---|---|---|---|---|---|
+| 1 | 1 | 2.53e-11 | 8.03e-08 | 1 | 259.1 s | 4.14e-20 ("converged", last \|dz\| 1.0e-14 at the second call, 275.7 s) |
+| 2 (re-planned, 204 steps) | 1 | 4.14e-20 | 9.98e-15 | 1 | 247.6 s | 2.24e-30 ("converged", last \|dz\| 5.1e-24, 239.9 s) |
+- CONVERGED in 1065 s, 4 exact calls: Delta 3.221701944626664, Delta_lo -5.6683056402328554e-18, |F| 2.24e-30; tail_c 5.6e-61, tail_h 2.2e-80; sens_max 3.77 (M 96: 5.02); LU 577 MB, peak RSS 1333 MB; unit peak 1.2 GB.
+- Delta(M 128) - Delta(M 96): -2.18e-20 (M 96: 3.221701944626664 - 5.646490187428543e-18). The pilot's stalled values were 3.2217019446309 to 3.2217019446311.
+- The full step (lam 1) from |F| 2.5e-11 took it to 4.1e-20: ks 200 was the floor, and at ks 400 the exact Newton is quadratic.
+- Predictions: start |F| 1e-20 (70% below 1e-18): NO, 2.5e-11 (more orders did not lower the starting residual; the block-11 residual with ks 400 is as large as with 200, and a Newton step still removes it). Converges 60%: yes. Reaches 1e-28 floor 40%: yes (2.2e-30). tail_h below 1e-30 15%: yes (2e-80). sens_max below 20 60%: yes. Call wall 200-500 s: yes (240-276 s). Memory 1.2-3 GB: 1.2 GB (edge of the range). Stop rule fires 25%: no. Delta within 1e-10 of 3.2217019446309, moving 4e-12 from M 96: NO, it is the M 96 value to 2e-20. t5's: 2-3 exact calls (4 over two passes; 1 to the first pass's 4e-20), tail_h below 1e-30 yes, sens near 5 yes (3.77).
