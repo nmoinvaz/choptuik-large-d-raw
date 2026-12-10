@@ -16,3 +16,22 @@ Control: the D 4.25 reproduction of the pilot stands for the same build and scri
 - 04:16: D 7.5 M 96 NOT converged: pass 1 reached 6.5e-20 in 2 calls (start 5.1e-12), pass 2 ended at the 14-call limit at |F| 8.9e-25 (last call 1.76e-24), cut about 2.1 per call (lam 1, 13 s per call), no floor: the same slow linear
   cut as macm3's M 128 solves. Delta (hi) 2.773476159484641 moves by under 2e-22 over the last calls. Prediction "no lift fails at the 14-call limit" (98%) is wrong. Rule: this is not 'no decrease', so, as with t5's order for D 4.25 in macm3b, resume
   from the checkpoint (states/lift1231_D7.5000_M96_ckpt.npz) with --it_max=40 once the queue has ended; about 4 calls needed to 1e-25 at this cut.
+
+## Run 1 end (2026-12-10 04:31:44 UTC; 04:05:24 to 04:31:44, LANES 2 THREADS 3)
+Converged to |F| below 1e-25 at M 96: D 5.0 (pilot), 6.0, 6.25, 6.5, 6.75, 7.0, 7.25 (7 of 15). Ended at the 14-call limit (not 'no decrease'): D 7.5, 7.559265, 7.75, 7.87793, 8.0, 8.059375, 8.1375, 8.2 (8 of 15).
+The call cut slows with D (geometric mean over the last 6 calls of the last pass; lam in the line search shrinks below 0.1 from D 7.88):
+| D | |F| at the stop | cut per call (last 6) | calls to 1e-25 at that cut | s per call |
+| 7.5 | 1.8e-24 | 2.06 | 4 | 13 |
+| 7.559265 | 1.1e-24 | 2.04 | 3 | 12 |
+| 7.75 | 9.7e-22 | 1.41 | 27 | 14 |
+| 7.87793 | 1.5e-19 | 1.11 | 137 | 14 |
+| 8.0 | 4.7e-14 (pass 1 never finished: start 1.1e-12) | 1.03 | 813 | 16 |
+| 8.059375 | 6.3e-19 | 1.13 | 124 | 16 |
+| 8.1375 | 8.0e-19 | 1.03 | 615 | 16 |
+| 8.2 | 8.9e-17 | 1.04 | 590 | 28 |
+Wrong in my predictions: all 14 converge (7 of 14 did); wall 60-130 s (7 of 14 inside; D 7.0 154 s and D 7.25 182 s over, the failed ones 180-370 s over the 14 calls); |F| 1e-30 to 1e-29 (D 7.0, 7.25 ended at 5e-27, the stop of the floor rule).
+
+## Run 2: resume the eight from their checkpoints with --it_max=40 (predictions written 2026-12-10 04:32 UTC, before the run), as t5 ordered for D 4.25 in macm3b
+Setup: inputs/list.txt = the eight (start m64 files), claims of the eight cleared, LANES 2, THREADS 3, HOURS 4 (no lift starts later), LIFT_ARGS as run 1 plus --it_max=40. Each lift must log "resuming from checkpoint"; if it logs 'stale' it restarted from the resample.
+Predictions (the cut measured above, kept for 40 more calls): D 7.5 and 7.559265 converge in 3-6 calls (probability 85%); D 7.75 converges in about 27 calls (60% within 40; the cut is noisy); D 7.87793 ends near 1.5e-19 / 1.11^40 = 2e-21 (not converged, 90%), D 8.059375 near 6e-19 / 1.13^40 = 4e-21 (not converged, 90%); D 8.0, 8.1375, 8.2 barely move (cut 1.03-1.04: 30% in |F|), not converged (97%). Wall: 40 calls at 13-28 s = 9-19 min each, total about 1.2 h over two lanes.
+For a D that ends above 1e-25: Delta hi moves by 1e-20 or less over the last calls (D 7.5: 2e-22 per call), so a change M 96 - M 64 below that is known to that Newton error only, an extrapolation, not a converged value; I will quote it with |F|.
