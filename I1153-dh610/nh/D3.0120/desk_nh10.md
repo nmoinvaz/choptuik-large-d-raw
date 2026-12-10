@@ -1,4 +1,4 @@
-# desk: D 3.0120 at M 320 on the half-node chart, H0 predictor (t5's standing order 2026-12-10 19:19, 19:38 and 21:20 UTC; predictions written 22:41 UTC, before the build and before any call)
+# desk: D 3.0120 at M 320 on the half-node chart, H0 predictor (t5's standing order 2026-12-10 19:19, 19:38 and 21:20 UTC; predictions written 22:40 UTC, before the build and before any call)
 
 Inputs: Z1 `../D3.0125/nh3125r_D3.0125_M320.npz` (Delta 2.1029664357727374573072108925630968095554543630206, own plan 1590 steps; the replan ends about 22:58 UTC and the build waits for it),
 Z2 `../D3.0130/nh3130r_D3.0130_M320.npz` (2.1103004879529559464051412322951013054853867930231), Z3 `../D3.0135/nh3135r_D3.0135_M320.npz` (2.1175296551217175751945947650788151863759436278890).
