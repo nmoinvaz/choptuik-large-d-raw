@@ -1,0 +1,8 @@
+run_with_driver: hpkernel.driver from /Users/nathan/Source/choptuik-wt-1239s-d7/hp/python/hpkernel/driver.py, kernel /Users/nathan/Source/venv-1239s/lib/python3.14/site-packages/hpkernel/__init__.py
+lagrange  : worst error over bound: rust 0.97, py 0.048: within the bounds (0 s)
+hermite   : worst error over bound: rust 0.98, py 0.028: within the bounds (0 s)
+lagrange_q: worst error over bound: rust 0.0025, py 1.5e-14: within the bounds (0 s)
+tangent   : e(1e-4) 1.859e-07, e(5e-5) 4.648e-08, ratio 4.0002; refine 1 moves it by 0.0e+00: within the bounds (27 s)
+tangent_q : e(1e-4) 2.752e+41, e(5e-5) 4.177e+39, ratio 65.8884: DIFFERS (41 s)
+    e(1e-4) 2.752e+41, e(5e-5) 4.177e+39: ratio 65.8884, not 4 within 2.5% with e(1e-4) <= 1e-6
+FAIL: 1 case(s) differ

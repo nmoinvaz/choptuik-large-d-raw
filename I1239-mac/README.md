@@ -52,3 +52,24 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1239
   (`deflated.log`, exit 0): cases all (phases all > full, 5 steps each), junk (all > sel, 5 steps each) and far (all >
   full, 6 steps each), each converged on both engines with dDelta 0. Control `--cases=junk --mutate=delta`
   (`mutate_delta.log`, exit 1): the rust run's sel phase is not accepted, Delta left 1e-6 off.
+- `pr6/`: PR 6 (`weak_subspace` and kin on multisolver's `subspace::weak_subspace`, `wip/i1239-subspace`, 4b0a872c5),
+  held. `predictions.md` was written before the run and before the diagnostic. `subspace_check.py --threads=4`
+  (`subspace.log`, exit 1) and its control `--mutate=lu` (`mutate_lu.log`, exit 1). `subspace_diag.py`
+  (`subspace_diag.log`) takes the check apart. dd: measured as ||(I - Qa Qa^T) Qb||_2 the sines are 5e-16 to 1.1e-10
+  for k 1-4, within their bounds; the check's 3.9e-8 and 5.8e-8 are the f64 floor of its sqrt(1 - c_min^2). qd (T81
+  conv_pin7, D 72.8, M 32): the singular values come in near-degenerate pairs (relative gaps 1.4e-12, 2.6e-10, 3.8e-8
+  and 5.0e-6 inside the pairs 1-2, 3-4, 5-6, 7-8; sigma_1 1.8e-24, sigma_8 1.9e-16). The spans of whole pairs agree
+  (sines 1.4e-15, 1.5e-15, 4.9e-12, 2.1e-15 at k 2, 4, 6, 8), the split inside a pair does not (sines 2.5e-4, 1.1e-7,
+  2.0e-4, 0.30 at k 1, 3, 5, 7), and sigma_7-8 differ by 1.6e-6 and 9.4e-6 relative, where (sigma_8 / sigma_1)^2 =
+  1.2e16 reaches 1/u. The check's bound has no rounding term, so it asks for the split inside a pair to 1e-10.
+- `pr7/`: PR 7 (the predictors on multisolver's `predict`, `wip/i1239-predict`, ace58a5eb), held.
+  `predictions.md` was written before the run and before the diagnostic. `predict_check.py --threads=4`
+  (`predict.log`, exit 1): lagrange, hermite and lagrange_q within their bounds (worst rust error over bound 0.97,
+  0.98, 0.0025), tangent (D 4, M 48) ratio 4.0002 with e(1e-4) 1.9e-7, refine 1 moving it by 0; tangent_q (T81
+  conv_pin7, D 72.8) e(1e-4) 2.8e41, ratio 65.9. Controls, each exit 1: `--mutate=ulp` (`mutate_ulp.log`) and
+  `--mutate=kappa` (`mutate_kappa.log`). `tangent_q_diag.py` (`tangent_q_diag.log`): the differenced dF/dD meets the
+  jet's as h^2 (relative 8.9e-3, 8.9e-5, 8.9e-7, 8.9e-9, 8.8e-11 at h 1e-8 to 1e-12; not converged at 1e-7 and above),
+  so the jet's dF/dD is right. The tangent from the difference stays far off at every h: max |t| 1.1e19 at the
+  driver's h 1e-10 against rust's 2.5e-3, its error falling as h^2 from 4.5e21 times max |t_rust| there. J's
+  singular values down to 1.8e-24 (pr6) amplify the difference's h^2 error, so on this state a central difference
+  cannot be the tangent's reference.

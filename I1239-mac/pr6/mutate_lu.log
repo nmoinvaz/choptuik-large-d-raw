@@ -1,0 +1,14 @@
+run_with_driver: hpkernel.driver from /Users/nathan/Source/choptuik-wt-1239s-dev/hp/python/hpkernel/driver.py, kernel /Users/nathan/Source/venv-1239s/lib/python3.14/site-packages/hpkernel/__init__.py
+dd M 48 D 4.0: w 8 iters 8, sigma 5.37e-07..9.94e-06 (sigma_(w+1) 1.40e-05), k checked [1, 2, 3, 4], worst k 2: sine 2.9e-02 rel 2.7e-02 bound 1.0e-10 (58 s): DIFFERS
+    k 1: sine 2.5e-02, sigma rel 2.1e-02, above the bound 1.0e-10
+    k 2: sine 2.9e-02, sigma rel 2.7e-02, above the bound 1.0e-10
+    k 3: sine 1.5e-01, sigma rel 2.7e-02, above the bound 1.0e-07
+    k 4: sine 6.3e-02, sigma rel 2.7e-02, above the bound 1.5e-08
+qd M 32 D 72.8: w 8 iters 8, sigma 4.35e-07..4.26e-03 (sigma_(w+1) 5.36e-03), k checked [1, 2, 3, 4, 5, 6], worst k 5: sine 9.6e-01 rel 1.0e+00 bound 1.2e-10 (33 s): DIFFERS
+    k 1: sine 7.1e-01, sigma rel 1.0e+00, above the bound 1.0e-10
+    k 2: sine 3.2e-01, sigma rel 1.0e+00, above the bound 1.0e-10
+    k 3: sine 8.2e-01, sigma rel 1.0e+00, above the bound 1.0e-10
+    k 4: sine 7.3e-01, sigma rel 1.0e+00, above the bound 1.0e-10
+    k 5: sine 9.6e-01, sigma rel 1.0e+00, above the bound 1.2e-10
+    k 6: sine 5.3e-01, sigma rel 1.0e+00, above the bound 2.5e-09
+FAIL: 2 case(s) differ (control lu: fires)
