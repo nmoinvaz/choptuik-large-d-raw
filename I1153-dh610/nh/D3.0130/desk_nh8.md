@@ -61,3 +61,8 @@ Scores of the predictions:
 - 8 call times 1159, 1169, 1171, 1171 s (1163; 1135 to 1190): hit. The replan is scored below.
 - 9 L at 3.01325 from the converged Delta and D 3.0135's replanned Delta: 0.0906247 (0.09062; 0.09060 to 0.09064): hit; formula_L 0.094441, gap -0.0038164 (predicted -0.003817).
 Every prediction of D 3.0130 hit; no misses to carry.
+
+## Replan, measured (21:18:07 UTC)
+
+`nh3130r` (`--replan`, 1580 tilted steps = the own plan; 1724 before): 1 call, |F| 9.30e-28 -> 1.82e-27 (floor, converged True), Delta 2.1103004879529559464051412322940412736439960584096
+(dDelta -1.06e-30), rc 0, 1140 s. Prediction 8: |F| 5e-28 (1e-28 to 2e-27): hit; Delta moved by under 1e-29: hit. Final state of D 3.0130: `nh3130r_D3.0130_M320.npz`.
