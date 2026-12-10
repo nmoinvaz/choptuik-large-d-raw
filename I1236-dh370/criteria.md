@@ -741,3 +741,43 @@ Answer to t5's question on the 6e-2 of the S8 control on non-horizon columns: ex
 `c1 = cc[1]/sigma` (model_c.rs:709-710) and calls `csolve` at every order (line 714); under `F64_MUT_COUPLING` the f64 tangent lanes drop `omega_d D f + kappa_d f` there. `cc[1]` depends on every state unknown that
 reaches the horizon fields, so every column that moves `cc[1]` has `kappa_d != 0` and loses that term, not only a_h and Delta. Why the other columns' defect is 70x larger than the horizon's is not explained
 (no run made; the columns of the worst defect were not printed).
+
+## S9 (2026-12-10 15:30 UTC, desk, written before any code): the doubled system on the staircase storage
+
+Waits for t5's hash (hp bumped to multidouble 7.3.0 and multishoot 7.1.0), then a rebase of wip/i1236. No build before it.
+
+**1. ng and the extra rows of the doubled system (from `model_c.rs`).**
+- `DssC`: NF 8, NL 4, NR 4, **NG 2**. The globals are (Re Delta, Im Delta), the last two entries of the state (`l - 2`, `l - 1`). Delta enters every residual block through omega
+  (`taylor_coeffs_c`, `left_state`, `right_state`: `self.omega(g)`), so the staircase carries one copy of each global per residual block and two link rows per step (p_{s-1} - p_s for Re and for Im).
+  The real system has one of each (`Dss::NG = 1`).
+- a_h is not a global: (m_h, a_h) re and im are the right block's four fields (NR 4), in the last step only.
+- **Extra rows: 2** (`shooting_cd`): row 0 = sum_i phase_i x unknown i (indices 0..M of the centre block, its re part), row 1 = the same phase vector on indices 2M..3M (its im part), both rhs 0.
+  Both act on step 0's unknowns only, as the real system's one. So `NG == extra.len()` holds (2 == 2) and the extra rows' terms lie in the first block (the shape multishoot's new test
+  and `StaircaseLu::factor_params` with P = 2 take: P parameters, P rows at step 0).
+- Counts: unknowns and residual rows 8M(K+1) + 2: centre 4M, K node blocks of 8M, right 4M, then 2 globals; residual rows are K+1 blocks of 8M, then the two phase rows. K + 1 = 10 on the M 32 fixture (2562);
+  M 48 follows from its dump (3842 if K is the same); M 256 with K + 1 = 10 is 20482 (a dense dd matrix of 6.7 GB; its dd LU at the n^3 scaling of the 115 s per step at M 32 is about 16 h:
+  the reason for P3 on the staircase).
+
+**2. A premise to settle with t5 before the bounds: the staircase LU is f64.** `newton_mixed` (block storage, default above M 128) factors an f64 Jacobian (`Fu`, `Fun<4>`, `Dtn<4>` tangent lanes) and iterates with the dd residual;
+it converges "linearly, with a contraction factor of about the f64 Jacobian's relative error times the condition number" (python.rs, notes/MIXED_PRECISION.md). A single staircase solve then agrees with the dense dd solve only to
+about cond x (the lane's Jacobian defect), not to the 1.4e-25 forward error of two dd solves. S8 measured those defects (Fu 3.0e-13, Dtn<4> 1.2e-14 worst block). With cond J about 1e8 (inferred, not measured: forward 1.4e-25
+over backward 1e-33), I set the checks on three objects, each with its own bound:
+
+| check | what is compared | bound (fixed now) | prediction |
+|---|---|---|---|
+| A. one solve | f64 staircase solve of b against the dense dd solve, b = -dF/dD of the 0.01 state (and the same b rotated by i), M 32 and M 48, lanes Dtn<4> and Fu | Dtn<4> 1e-5, Fu 3e-4 (10x S8's defect x cond 1e8), per whole-vector relative norm and per 8M block | Dtn<4> 1e-8 to 1e-6, Fu 1e-7 to 1e-5; M 48 within 10x of M 32 |
+| B. refined | x_k = x_{k-1} + staircase_solve(b - J_dd x_{k-1}) with J_dd x formed in dd from the dense matrix (M 32, 48 only), against the dense dd solve | after k <= 5 refinements the difference is below 3 x the dense solve's own cr-style forward error, measured in the same run at that M (solve(i b) against i solve(b), same LU: 1.44e-25 at M 32 and Im D 0.01), i.e. 4.3e-25 at M 32; the rule at M 48 is 3 x its own measure | the difference falls by 1e-8 to 1e-5 per refinement (A's size), reaching the bound at k = 3 to 5 |
+| C. Newton | the mixed Newton on the staircase (f64 J rebuilt each step, dd residual) from the lifted real state to Im D 0.01 at M 32, against the dense dd Newton's recorded sequence (1.55e-2, 1.18e-3, 5.02e-6, 8.31e-11, 3.59e-21, floor 3e-28, \|F\| 1.5e-30) | final state relative difference <= 1e-26, floor reached with \|F\| <= 1e-29 within 10 steps; each early step's \|dz\| agrees with the dense one to 1e-4 relative while \|dz\|/\|z\| > 1e-18 | 6 to 8 steps; final state difference 3e-28 to 1e-27 (the dense floor's size, since both zero the same F to 1e-30); early \|dz\| agree to 1e-8 to 1e-6 |
+The "same \|dz\| sequence to 1.4e-25" is not asked of C: a mixed step's \|dz\| carries the f64 J's relative error (1e-14 x cond), so only the converged state is compared at the dd level (B and C's end).
+If t5 wants an all-dd staircase solve (multidouble's `StaircaseLu` in dd) instead, the check is the one t5 wrote (bound 4.3e-25 on a single solve) and needs code that does not exist in hp; say so and I redo this section.
+
+**3. Controls (each must fire; written now).**
+- S1 `Control::StaircaseLink` through the doubled `jacobian_block` (the global copies untied): A's difference above 1e-3 by size. Prediction 1e-2 to 1.
+- S2 one extra row dropped (`extra.pop()`): the new `NG == extra.len()` test must refuse with an error (a different kind of fire, recorded as such), not a wrong answer.
+- S3 the second phase row's terms put on the wrong indices (m + i instead of 2m + i) in the staircase side only: A above 1e-3 by size (the tail entry of b nonzero), and Newton C does not converge (stop at 10 steps).
+- S4 a pivot of the middle step scaled by 1 + 1e-6 (`Control::StaircasePivot`): A rises by about 1e-6 (the scale), B still converges but with contraction 1e-6, C more steps; fires if A exceeds its bound x 1e-1... fixed: A above 1e-5 for Dtn<4>.
+- An invisible one, written as such: scaling a phase row by 1 + 1e-6 (rhs 0) changes no solution; it is not a control.
+
+**4. What S9 delivers for P3.** M 32 and M 48 timings and memory of the staircase fill, factorization and one solve (one process, nice 10, at most 8 threads), n and the block counts above, and the extrapolation of both to M 256 (per
+step: factor time ~ blocks x (8M)^3, memory ~ blocks x (8M)^2 x 8 B x the augmentation of 2 copies); the numbers come from the runs, none guessed now.
+No code before the hash: `jacobian_block_c` (model_c.rs), its binding, and the harness are written after the rebase. Raw folder `I1236-dh370/`.
