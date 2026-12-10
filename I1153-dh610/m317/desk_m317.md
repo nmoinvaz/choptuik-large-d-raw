@@ -210,3 +210,25 @@ Converged by `--tol 1e-20` after call 7 (four calls on top of the stalled three)
 
 Scored against the 05:09 predictions: |F| after calls 4, 5 and 6 all inside their ranges (t5's range for call 5, 2e-10 to 5e-10, was missed on the low side: 1.45e-10). c at every call 3.1e4 to 4.3e5, below 1.1e6. Outcome: converged at call 7 (p 0.6). Wall per call 1305 s (range 1000 to 1500). Margin 5.8387e-4 (range 5.8e-4 to 5.9e-4). **Delta missed:** 2.14546186978 is below the range 2.1454618700 to 2.1454618730 by 2.2e-10; the call 4 step moved Delta by -1.11e-9 and I had centred the range on the stalled state. c is not monotone (call 7: 2.7e5 against call 6's 4.7e4): at |F| 1e-15 the residual is at the double-double floor of the call's arithmetic, so call 7's c is not a quadratic-regime value.
 The floor_cut rule at 10 stopped the earlier run at call 3 with the cut 2.05, and the next cut was 10.3: a run still in its quadratic regime, as the jac_diag reading said (c 4e5 to 1e6 there against 2.7e4 for 3.016).
+
+## D 3.0150 from the quad predictor over 3.0155, 3.016, 3.017 (t5's order, 2026-12-10 06:33 UTC; nodes confirmed by t5)
+
+Folder `D3.015q/` (the failed series-start run is in `D3.015/`), tag `m3150q`, script `run_m3150.sh` (unit `i1153m3150`): replan of the 3.0155 state (tag `m317r`, in `D3.0155/`), sign and zero control builds (must exit 1), the build with `--delta0 quad`, then `pilot.py --it_max 8 --tol 1e-20` with its own floor rule (`floor_cut` 10: a call cutting |F| by less than 10 while |F| >= 1e-20 stops the run, which is the order's guard; fresh run, so no `floor_cut 2`). Stop 12:30 UTC. 10 threads while `i1235tr` runs.
+
+**K3 x P3 check (written pass rule: predicted start |F| = K3 x P3 <= 1.5e-2, else stop and report before any solve).**
+P3 = |(3.015-3.0155)(3.015-3.016)(3.015-3.017)| = 1.000e-9. K3 from the last measured (3.0155: 8.773e-3 / 1.875e-9) = 4.68e6; the three measured K3 so far are 2.35e6, 3.53e6, 4.68e6, and the failed 3.015 start gave 4.55e6. Predicted start |F| = 4.7e-3 (range 3.5e-3 to 7e-3, K3 3.5e6 to 7e6). The rule's bound is 1.5e-2, K3 1.5e7, 3.2 times the last. **Pass.**
+
+Predictions (written 06:5x UTC before the build):
+
+| quantity | prediction | wrong if |
+|---|---|---|
+| start \|F\| | 4.7e-3 (3.5e-3 to 7e-3) | outside |
+| Delta0 (quad predictor) | 2.1386239088047 | differs from the build's line in the 13th digit |
+| converged Delta, centred on the predictor | 2.138624 +- 1.0e-5 (2.138614 to 2.138634); expected 2.1386206 (cubic term -3.3e-6 from f[3.0155..3.018] = 3322, perhaps up to -6.6e-6 as Delta''' grows) | outside the range |
+| \|F\| after call 1 | 6.6e-6 (3e-6 to 1.5e-5; F1/F0^2 was 0.28 at 3.0155, 0.32 at 3.016) | outside |
+| \|F\| after call 2 | 5e-8 (5e-10 to 1e-7; F2/F1^2 was 960 at 3.0155, 13 at 3.016) | outside |
+| \|F\| after call 3 | 2e-8 to 1e-12 | a cut under 10 at call 3 stops the run: p 0.4 (the 3.0155 pattern) |
+| outcome | converged at call 6 to 8, p 0.4; stopped by the cut rule, p 0.4; 8 calls without tol, p 0.1; build or control failure, p 0.1 | |
+| margin_min | 5.85e-4 (5.8e-4 to 5.95e-4) | outside |
+| wall per call | 1300 s at 10 threads (1000 to 1500) | |
+| B1, B2, controls | both checks pass, both controls exit 1 | |
