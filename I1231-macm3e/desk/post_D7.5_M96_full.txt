@@ -1,0 +1,3 @@
+macm3, 2026-12-10 13:48 UTC, raw I1231-macm3e. Group 1 pilot, converged: pass 1 one call (5.1e-12 -> 5.7e-24), pass 2 two calls (-> 3.8e-31), every call cut by 1e7 or more. dh170b's run without the node 0.9 stalled at 8.9e-25 cutting 2x per call.
+D 7.5 M 96 from the converged M 64 state (nodes 0.01..0.7 and 0.9; ks 600, kc 80): Delta 2.7734761594846407 + -2.205752e-16, |F| 3.77e-31, tail_h 0.0e+00, tail_c 1.6e-84, ratio_h undefined (tail_h underflows to 0) (last node), wall 353 s, peak RSS 1.03 GB.
+Delta(96) - Delta(64) = +3.293e-24 (hi+lo exact; Delta(64) = 2.7734761594846407 + -2.205752e-16); table err 2.3e-19 -> |step|/err 1.4e-05. The table err and the step are estimators of the M-neighbour change, not bounds.
