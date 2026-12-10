@@ -68,3 +68,10 @@ fail_tails on the ckpt first: |F| 1.74e-13 in block 13 (first block 6e-20, the o
 desk/pred_D3.72_ks1200_f64hg.md). The run ended at once (rc 1, 8 s, log `logs/D3.72_ks1200_f64hg.log`): `ValueError: block storage: horizon_dd is not supported (the large-D runs
 use kfreeze, which block storage refuses)`, hp/src/python.rs:368. M 192 is above the dense limit (HP_DENSE_M_MAX, default 128; c016b932, in both builds), so it uses block storage.
 No Newton call ran and the checkpoint is unchanged.
+
+## D 3.72 M 160 -> 192 with a node at 0.9, ks 600, f64 (t5's order of 12:58 UTC): converged
+Desk: fail_tails on the converged M 160 start has ratio_h 0.71 (ks 250) and 0.68 (ks 600), so the ratio 0.98 belongs to the unconverged M 192 state (`desk/pred_D3.72_node09.md`).
+Lift from `inputs/lift1231_D3.7200_M160.npz` with the 13 nodes plus 0.9 (`tools/m192_node.sh`, `--renode_h=0.001`): re-node start |F| 3.9e-10, pass 1 converged in 2 calls, pass 2 floor 1.5e-28.
+Delta 3.4661423092873025 + 7.325e-18, wall 363 s at 8 threads (predicted 2200 s), peak RSS 1.05 GB, ratio_h at 0.9 0.362 (`fail_tails_n9_M192.jsonl`), tail_h 4e-263.
+Delta(192) - Delta(160) = +2.95e-19 (predicted 1e-16, range 1e-17..1e-15: missed, below range), table err 1.3e-9. Posted on #1231 (`tools/post_node9.py`, `desk/post_D3.72_n9.txt`).
+The other five (`desk/pred_M192_node09_five.md`) run in two lanes (`tools/chain_node9.sh`).
