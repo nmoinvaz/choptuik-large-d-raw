@@ -35,3 +35,32 @@ Wrong in my predictions: all 14 converge (7 of 14 did); wall 60-130 s (7 of 14 i
 Setup: inputs/list.txt = the eight (start m64 files), claims of the eight cleared, LANES 2, THREADS 3, HOURS 4 (no lift starts later), LIFT_ARGS as run 1 plus --it_max=40. Each lift must log "resuming from checkpoint"; if it logs 'stale' it restarted from the resample.
 Predictions (the cut measured above, kept for 40 more calls): D 7.5 and 7.559265 converge in 3-6 calls (probability 85%); D 7.75 converges in about 27 calls (60% within 40; the cut is noisy); D 7.87793 ends near 1.5e-19 / 1.11^40 = 2e-21 (not converged, 90%), D 8.059375 near 6e-19 / 1.13^40 = 4e-21 (not converged, 90%); D 8.0, 8.1375, 8.2 barely move (cut 1.03-1.04: 30% in |F|), not converged (97%). Wall: 40 calls at 13-28 s = 9-19 min each, total about 1.2 h over two lanes.
 For a D that ends above 1e-25: Delta hi moves by 1e-20 or less over the last calls (D 7.5: 2e-22 per call), so a change M 96 - M 64 below that is known to that Newton error only, an extrapolation, not a converged value; I will quote it with |F|.
+
+## Run 2 result (2026-12-10 04:32:09 to 04:33:40 UTC) and the stop
+t5's order at 04:33 UTC: stop the resumes of D 7.75, 7.87793, 8.0, 8.059375, 8.1375 and 8.2 (the floor rule: a call that cuts |F| by under 10x ends the run; 40 calls at 1.03-1.13 gain at most about 1e2, 1e-25 needs 1e6 to 1e11). I pre-made their claim dirs before any lane reached them (04:33:10), so none of the six started; checkpoints (`states/*_ckpt.npz`, `_fail.npz`) and run 1 logs are kept. D 7.5 and 7.559265 had started at 04:32:09 and ran to the end (their cut was 2 per call, above t5's 1.5 stop; it never fell below).
+Both resumes logged "resuming from checkpoint ... (iteration 14)", none logged "stale".
+D 7.5 and D 7.559265 converged in 77 s and 78 s (3 more calls each).
+
+Final table (M 96 start from M 64; |F| below 1e-25 is converged; the run 1 stop rows are from the 14th call, the \|F\| column is the last one printed in the lift log):
+| D | converged | last \|F\| | M96 - M64 |
+|---|---|---|---|
+| 5.0 | yes | 1.09e-30 | -5.1942e-14 |
+| 6.0 | yes | 4.65e-31 | -2.9956e-18 |
+| 6.25 | yes | 1.94e-30 | -3.4956e-19 |
+| 6.5 | yes | 2.80e-30 | -2.1549e-20 |
+| 6.75 | yes | 7.77e-31 | +1.3946e-22 |
+| 7.0 | yes (floor 5e-27, the hybrid tail) | 5.89e-27 | +2.3897e-22 |
+| 7.25 | yes (floor 5e-27) | 5.50e-27 | +3.7218e-23 |
+| 7.5 | yes (resume, 17 calls) | 4.85e-26 | +6.7839e-24 |
+| 7.559265 | yes (resume, 17 calls) | 5.51e-26 | -5.0679e-26 |
+| 7.75 | no, 14-call limit, resume stopped | 1.1e-21 | not quoted |
+| 7.87793 | no | 1.0e-19 | not quoted |
+| 8.0 | no (pass 1 unfinished) | 4.5e-14 | not quoted |
+| 8.059375 | no | 5.7e-19 | not quoted |
+| 8.1375 | no | 7.3e-19 | not quoted |
+| 8.2 | no | 8.1e-17 | not quoted |
+D 7.559265's change is -5.07e-26, at its own |F| (5.5e-26): it is zero to this solver, not a measured change. The change at D 7.0 and above is under 3e-22.
+
+Scoring of the run 2 predictions: D 7.5 and 7.559265 converge in 3-6 calls: right (3 calls). D 7.75 within 40 calls: not tested. D 7.87793 to 8.2 not converged after 40: not tested. Wall 40 calls at 13-28 s: not tested (stopped by t5).
+t5's reading (hypothesis, untested here): the slow linear cut that grows with D is the #1153 M 384 finding, top harmonics whose couplings fall to round-off, so the f64 Newton stalls. The rows from D 7.75 up stay at M 64.
+Why D 5.0 was not in macm3's six: not shown by the run (D 5.0 ran at once in 66 s and converged with the same flags).
