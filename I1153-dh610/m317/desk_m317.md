@@ -178,3 +178,20 @@ Reading, from these numbers (no new solve):
 - No mode is near round-off: sigma_min 4.5e-7 at the stalled state, four clean pairs, the same as the converged 3.016 (4.3e-7). The f64 LU solves its own system to 3e-10 |F|.
 - The stall is the pilot's rule meeting a quadratic regime. |F| after the step is c |F|^2 with c = 1.07e6 (call 3: 4.57e-7 to 2.23e-7) and 4.3e5 (the diag's step: 2.23e-7 to 2.16e-8 by the linear model's own evaluation, a real F). The cut is 1 / (c |F|): 2.05 at 4.57e-7, 10.3 at 2.23e-7. 3.016's calls had c = 2.7e4 (2.74e-7 to 2.0e-9). So the constant is 15 to 40 times larger at 3.0155, and the F is a field at k 25 of the centre block.
 - The floor_cut rule (min cut 10) ended a Newton run whose next step by this diag cuts 10.3x. No retry was made.
+
+## D 3.0155 resumed from the call-3 checkpoint (t5's order, 2026-12-10 05:00 UTC)
+
+Run: `resume3155.sh` (unit `i1153m3155r`), `pilot.py` on `m317s_D3.0155_M320.npz`, the march's flags (`--min_cut 2 --gate_calls 3 --gate_F 1e-3 --tol 1e-20`) with `--it_max 8` (five more calls) and `--floor_cut 2`. Why not `--floor_cut 10` unchanged: a resumed pilot applies the floor rule to the last recorded call (pilot.py `floor_stop` after the resume, line 405), and call 3's cut is 2.05, so the unchanged command stops with no call. With 2, the recorded call passes (4.57e-7 against 2 x 2.23e-7 = 4.46e-7, by 2.5%). The 10x rule for each new call is applied by the script's guard: a call k >= 4 with |F| >= 1e-20 and a cut under 10 stops the pilot, and the state after call k is in the checkpoint. 10 threads (the trueres of #1235 runs, 8), hard stop 14:30 UTC.
+
+Predictions, written 05:09 UTC before the run (t5's: call 4 about 2.2e-8, call 5 2e-10 to 5e-10, call 6 below 3e-13):
+
+| quantity | prediction | wrong if |
+|---|---|---|
+| \|F\| after call 4 | 2.16e-8 (1.9 to 2.4e-8: the diag's own evaluation of this step) | outside |
+| \|F\| after call 5 | 1e-10 (1e-11 to 5e-10) | above 5e-10 |
+| \|F\| after call 6 | 4e-15 (1e-17 to 3e-13) | above 3e-13 |
+| c = F_next / F^2 per call | 4.3e5 (call 4), then falling; 3.016's calls: 2.7e4, 1.1e5 | c above 1.1e6 at any call |
+| outcome | converged at call 7, p 0.6; at call 8, p 0.2; guard or floor stop, p 0.15; it_max, p 0.05 | |
+| converged Delta | 2.14546187 (2.1454618700 to 2.1454618730) | outside |
+| converged margin_min | 5.839e-4 (5.8e-4 to 5.9e-4) | |
+| wall per call | 1250 s (1000 to 1500) | |
