@@ -58,3 +58,9 @@ hit, call 3 2.23e-17 (1e-17) hit, converged at call 4 (p 0.55) hit; the cuts gre
 1153, 1158, 1176 s (1150 predicted) hit. 4: own plan 1596 (1580 to 1600) hit.
 9: L at 3.01425 = (D - 3)(Delta(3.0145) - Delta(3.0140)) / 0.0005 / mean Delta = 0.094134 (predicted 0.09414, range 0.09410 to 0.09417: hit); the
 formula's `formula_L(3.01425)` 0.097506; the gap -0.003372 (predicted -0.00337). The widening per step is 0.000200 (0.000199 predicted by the 0.00018, 0.00019 trend).
+
+## Replan, measured (17:58 UTC)
+
+`nh3140r` (`--replan`, 1596 tilted steps = the own plan): 1 call, |F| 3.48e-28 -> 4.10e-28 (a cut under 10x at |F| below 1e-20: the floor, converged True), dz 4.35e-25,
+Delta 2.1246572503242712250650592021314401771016290019307 (dDelta -4.05e-31 from the 1708-step state), margin 5.833e-4, rc 0, 1135 s.
+Prediction 8: the replan ends at |F| 3e-29 (1e-30 to 1e-28): 4.1e-28 missed (above); Delta moved by under 1e-29: hit (4e-31). Final state of D 3.0140: `nh3140r_D3.0140_M320.npz`.
