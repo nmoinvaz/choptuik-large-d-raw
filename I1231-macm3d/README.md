@@ -24,3 +24,29 @@ Order: t5, 2026-12-10 11:35 UTC (resume with ks from the fail_tails rule, M 128 
 - D 3.75 M 192 was paused (SIGSTOP) at 12:04 UTC while D 5.5 M 128 ran its pass 2, so that the exact calls (347 s each beside the M 192 lane, against 200 s predicted) do not hit D 5.5's stop limit of 1600 s; resumed afterwards. D 3.75's wall counter in run_point.py runs through the pause.
 - D 5.75: the same missing pass-1 record as D 4.25 (rc 1 in 1 s, log `logs/D5.75_try1_nopoints.log`); `out/lift_D5.75_points.jsonl` is seeded with the
   converged M 128 pass-1 record (F <= 1e-14, ks 200) of I1231-macm3b/out/lift_D5.75_points.jsonl, and the point is run after D 4.25.
+
+## Results (t5's order of 2026-12-10 11:35 UTC)
+M 128, `--jac=dd` (Delta(128) - Delta(96) from hi+lo, the estimator of the M-neighbour change; table err = kind dM of hp/data/delta_all.csv):
+
+| D | ks | \|F\| | Delta(128) - Delta(96) | table err | tail_h | wall (pred) |
+|---|---|---|---|---|---|---|
+| 5.25 | 400 | 7.0e-31 | +4.45e-23 | 4.0e-12 | 1.7e-89 | 561 s at 8 threads (1100 s) |
+| 4.25 | 300 | 2.2e-30 | -2.63e-15 | 5.2e-9 | 5.8e-35 | 781 s (500 s) |
+| 5.5 | 400 | 2.9e-30 | -2.59e-24 | 1.7e-12 | 2.7e-97 | 1105 s (800 s) |
+| 5.75 | 400 | 8.2e-30 | -5.48e-25 | 3.0e-13 | 9.3e-101 | 972 s (600 s) |
+
+M 192, f64 Jacobian, ks 400: all six points were stopped by run_point.py's cut rule after two accepted calls, with damped steps (lam 0.016 to 0.5):
+
+| D | \|F\| start | call 1 (lam) | call 2 (lam) | wall |
+|---|---|---|---|---|
+| 3.72 | 3.0e-11 | 2.97e-11 (0.25) | 2.38e-11 (0.016) | 407 s |
+| 3.74 | 1.0e-11 | 1.05e-11 (0.5) | 5.25e-12 (0.031) | 418 s |
+| 3.75 | 2.7e-11 | 2.70e-11 (0.25) | 2.02e-11 (0.031) | 685 s |
+| 3.76 | 3.6e-11 | 3.59e-11 (0.25) | 2.69e-11 (0.016) | 427 s |
+| 3.78 | 3.2e-11 | 3.23e-11 (0.125) | 2.83e-11 (0.125) | 423 s |
+| 3.8 | 8.0e-12 | 8.00e-12 (0.25) | 5.99e-12 (0.125) | 418 s |
+
+Reading of t5's rule: the monitor stops on any accepted call above 1e-25 that cuts |F| by less than 10x, not only on lam 1 steps (the reading used in
+I1231-macm3b, issue comment of 10:47 UTC). The M 192 stops are all on damped steps, so under a lam 1-only reading they would have run on.
+The M 128 points never met the rule. States: `states/` (the converged M 128 states and the leftover checkpoints); the M 192 checkpoints stay in
+`~/Source/choptuik-i1153m3/hp/data/lowD_states` (they were advanced by the accepted steps before each stop).
