@@ -24,3 +24,11 @@ margin, own plan (the 3.0135 replan's |F| is scored at its end).
    3e-29), Delta moving by under 1e-29.
 9. Local exponent L at the midpoint 3.01325 (neighbouring points 3.0135 and 3.0130): formula_L(3.01325) = 0.094441 (computed); measured gaps (L minus formula) at 3.01475, 3.01425, 3.01375:
    -0.003172, -0.003372, -0.003587 (widening 200, 215 per step), so -0.003817 (-0.00380 to -0.00384) at 3.01325: **L 0.09062 (0.09060 to 0.09064)**. From prediction 6's Delta: 0.090625.
+
+## Build, measured (19:39 UTC; `run.out`, `nh3130_build.out`, `nh3130p_build.out`; hp rev b0688f8c)
+
+t5's 19:38 ruling: the replan floor counts as a miss only outside 1e-28 to 2e-27; two misses of one quantity whose cause is corrected in the next desk file do not stop the march; any other second miss does.
+Controls: sign rc 1 (B1 -1.43e-02), zero rc 1 (B1 -2.15e-03), plain parabola rc 0 with |F| 1.211e+05 (prediction 1: 2e5, range 3e4 to 3e6: hit). Build: HOLD pass, Delta0
+2.1103036779115028673510017998279252098336033558676 bit for bit the plain parabola's (prediction 2: 2.11030367791150287: hit; 640 unknowns changed, all in m_h and a_h, max change 5.542e-03 in 5.2e-3 to 6.8e-3: hit);
+B1 pass, model margin 5.9006e-04 (prediction 3: 5.88e-4, 5.84e-4 to 5.93e-4: hit); B2 pass, difference 4.8e-10; 1724 tilted steps (prediction 4: 1735, 1710 to 1770: hit); start |F| 7.187e-03 (prediction 5: 7.9e-3,
+7.0e-3 to 9.4e-3: hit, near the low end; K3 9.58e6 in 9.3e6 to 1.25e7). Gate 1.5e-2: pass. Pilot started 19:39:58 UTC (unit i1153nh8p, hard stop 01:39 UTC).
