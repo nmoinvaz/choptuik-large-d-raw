@@ -687,3 +687,27 @@ rises with Im D, 3e-28 (0.01), 1.2e-27 (0.03), 2e-27 to 5e-27 (0.04625), 1.4e-26
 which is a stop rule I wrote in the code and did not size for a halved leg (cap, not a physics failure). The state at 0.04625 is saved in `complexd_cstate_M32_eta0.04625.npz`.
 The floor trend is the same mechanism as cr: forward error of the dense dd solve grows with cond J.
 Open: a rerun of the last leg (0.04625 -> 0.0625) from the saved state, about 8 to 11 min; it needs t5's word, and t5 decides whether 1e-26 applies at 0.0625 given the trend.
+
+## S7 cont last leg, written before the run (2026-12-10 14:05 UTC), t5's 13:59 ruling
+
+1e-26 was a target below dd's floor at 0.0625 (my reading of t5's note: t5's number). Acceptance of every leg: Newton reaches its floor (a step that cuts |dz| by less than 10x)
+within 6 steps with |F| at most 1e-29. The 0.03 -> 0.0625 leg already made (floor at step 4, |dz| 2.06e-26 then 3.08e-26; |F| 3.5e-31) is accepted under this rule without a rerun.
+Code `t_cont` changed to this rule and `--legs=e0:e1` added; run `--tests=cont --legs=0.04625:0.0625` from the saved 0.04625 state.
+Predictions for 0.04625 -> 0.0625 (a = 0.01625): first |dz|/|z| 1.04e-12 (printed by the code from the 0.04625 norms, the observed ratios of earlier legs 0.98 to 1.01);
+second about 1e-21 (square plus the series error, as 4.79e-21 and 1.35e-21); floor at step 4 or 5 at 1e-26 to 3e-26 (the 0.0625 floor of the halved leg), |F| at 1e-30 (under the 1e-29 bound).
+Time: factor 2 min, series 3 min, 4 to 5 steps of 2 min = 13 to 15 min (above t5's "about 10"; one process, nice 10). Fails if no floor within 6 steps or |F| above 1e-29 at it.
+Table to fill (floor |dz|/|z| against Im D, from run3c and this run): 0.01 3e-28, 0.03 1.2e-27, 0.04625 1.9e-27..5.0e-27, 0.0625 1.4e-26..3.1e-26.
+
+## S7 cont last leg result (14:09 UTC, 614 s, code 0dc7cd63): PASS
+
+0.04625 -> 0.0625: 4 steps, |dz|/|z| 1.03e-12, 2.07e-20, 3.88e-26, 2.24e-26; |F| 8.8e-12, 3.2e-23, 3.0e-31, 1.2e-30. First/predicted 0.99. Floor at step 4 (3.9e-26 -> 2.2e-26,
+cut less than 10x), |F| 1.2e-30 <= 1e-29: accepted. Wrong prediction: second step 2.07e-20 against my written about 1e-21 (20x; the earlier legs gave 4.8e-21 and 1.4e-21 at smaller a;
+the second step scales as the first squared times the Jacobian's variation, about 20 here).
+Floor table for P3 (|dz|/|z| at the floor, |F| at the floor), M 32, dd:
+| Im D | floor |dz|/|z| | \|F\| |
+| 0.01 | 3e-28 | 1.5e-30 |
+| 0.03 | 1.1e-27 | 1.5e-30 |
+| 0.04625 | 1.9e-27 to 5.0e-27 | 5e-31 |
+| 0.0625 | 2.2e-26 to 3.9e-26 (halved route: 1.4e-26 to 3.1e-26) | 1e-30 |
+Rise: x100 from 0.01 to 0.0625, about as eta^2.4; |F| flat. P3 (D = 3.1 + i eta, eta up to 0.0625, M 256) will see |dz| floors above 1e-25 if cond keeps rising: quad-double would be needed for
+a 1e-28 target there. cont closes: every leg accepted under the 13:59 rule.
