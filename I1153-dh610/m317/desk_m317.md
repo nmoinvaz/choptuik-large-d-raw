@@ -158,3 +158,23 @@ Call 3 cut |F| by 2.05, under 10: the pilot's `floor_cut` (reason in run.out; th
 Predictions, written 04:13 UTC before the runs:
 - start: sigma_min 5e-8 (5e-9 to 3e-7; the 3.015 start had 5.5e-9 at 3.3 times the |F|), at least one unpaired mode below 1e-6 at p 0.6; the linear model of the f64 step holds at lam 1 (|F(z + dz)| under 10 |F|) at p 0.8, since dz is 0.45 and call 1 cut 402x.
 - stalled state: |F| 2.2e-7 (to 10%); sigma_min 4e-7 (1e-7 to 6e-7, as the converged 3.016's 4.3e-7); the largest F block is block 0 (the centre) at p 0.5, high harmonics (k above M/4) dominating; the linear model holds to 10% at lam 1 at p 0.4 (a step of 1.2e-3 cutting only 2x means the f64 step's accuracy, not nonlinearity).
+
+### jac_diag at the 3.0155 start and at the stalled state: scored (2026-12-10 04:59 UTC; 5 threads each, 2813 s and 2637 s, exit 0 both)
+
+| quantity | predicted | 3.0155 start | stalled state (after call 3) |
+|---|---|---|---|
+| \|F\| | 2.2e-7 (stalled) | 8.773e-3 | 2.2295e-7 |
+| sigma_min | 5e-8 (5e-9 to 3e-7); 4e-7 (1e-7 to 6e-7) | 2.50e-7 (inside) | 4.49e-7 (inside) |
+| sigma 0 to 7 | | 2.50, 4.17, 5.25, 6.40, 7.99, 8.28, 9.48, 10.16 (e-7) | 4.49, 5.02, 6.31, 7.19, 8.31, 8.42, 8.84, 9.11 (e-7) |
+| pairing | unpaired mode below 1e-6, p 0.6 | sigma 0 and 1 unpaired (2.5e-7, 4.2e-7); pairs (4,5), (6,7) | pairs (0,1), (2,3), (4,5), (6,7): four clean pairs |
+| harmonics | | all eight centre p1, harmonics 273 to 317 | all eight centre p1, harmonics 279 to 317 |
+| pivots | | 3.48e-5 to 4.13e1 | 3.96e-5 to 4.39e1 |
+| linear model at lam 1, \|F + J dz\| | | 3.5e-14 (4e-12 \|F\|) | 6.2e-17 (2.8e-10 \|F\|) |
+| linear model at lam 1, \|F(z + dz)\| | holds: under 10 \|F\| (p 0.8); under 0.1 \|F\| (p 0.4) | 2.18e-5 (2.5e-3 \|F\|), the call 1 result of the solve | 2.16e-8 (0.0968 \|F\|): a cut of 10.3x |
+| largest F block | block 0, high harmonics, p 0.5 | block 5 (node 4 to 5): p 8.8e-3 at k 57, a 5.3e-3 at k 0 | block 0 (centre): **a 2.23e-7 at k 25** (share k over M/4 0.12); p, m 1.6e-8 at k about 150 (share 0.99); every other block under 5e-13 |
+
+Reading, from these numbers (no new solve):
+- The weak directions do not carry the stalled residual. F = -J dz, so the part of F along a weak left direction is at most sigma_i |dz|: for the eight, at most 9.1e-7 x 4.53e-4 each (about 4e-10, under 0.2% of 2.2e-7 for any one; sqrt(sum sigma_i^2) x |dz| = 3.2e-9 for all eight, 1.5%). The step has |dz| / |F| = 2.0e3, against 1/sigma_min = 2.2e6.
+- No mode is near round-off: sigma_min 4.5e-7 at the stalled state, four clean pairs, the same as the converged 3.016 (4.3e-7). The f64 LU solves its own system to 3e-10 |F|.
+- The stall is the pilot's rule meeting a quadratic regime. |F| after the step is c |F|^2 with c = 1.07e6 (call 3: 4.57e-7 to 2.23e-7) and 4.3e5 (the diag's step: 2.23e-7 to 2.16e-8 by the linear model's own evaluation, a real F). The cut is 1 / (c |F|): 2.05 at 4.57e-7, 10.3 at 2.23e-7. 3.016's calls had c = 2.7e4 (2.74e-7 to 2.0e-9). So the constant is 15 to 40 times larger at 3.0155, and the F is a field at k 25 of the centre block.
+- The floor_cut rule (min cut 10) ended a Newton run whose next step by this diag cuts 10.3x. No retry was made.
