@@ -18,3 +18,18 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1239
   `--cases=dd4retry --mutate=ulp` (`ulp.log`) and `--cases=stall --mutate=armijo` (`armijo.log`). `run1/` is the first
   run at 1c02ef874, whose control `--mutate=gcr_tol` did not fire (the plain f64 step already converges in 3 steps on
   this state) and was replaced by `jvp`.
+
+- `pr4/`: PR 4 of the plan (`lm_solve`'s Levenberg-Marquardt steps on multisolver 0.5.1's `lm`, branch
+  `wip/i1239-lm`), checked at 277a6f4c5 (stacked on 33e880646, #1242). `predictions.md` was written before the runs and
+  records the change after the first pilot. Build of 4465c852a (`build.log`; the same hp/src and Cargo files as
+  277a6f4c5), then each step run with 277a6f4c5's driver.py through `../run_with_driver.py`; `run.out` holds each
+  step's rc. From hp/: `lm_check.py --threads=4 --cases=delta` first at multisolver's own tau 1e-3
+  (`pilot_delta_tau1e-3.log`, exit 1: 20 LM steps left max |F| at 1.3e-17, no handover), then at LM_TAU 1e-16, the
+  Python loop's smallest damping (`pilot_delta.log`, exit 0: 2 LM steps, the same end, dDelta 0). `--cases=far`
+  (`far.log`, exit 1): rust 5 LM steps and Newton to Delta 3.445452796165311, the stored root's, but the Python loop
+  made 20 LM steps without a handover; `lm_far_diag.py 40` (`far_diag.log`) runs that loop alone for 40 steps: from
+  step 4 it takes mu 1e-2 each step, and |F|_2 falls from 4.9e-8 to 3.3e-8 by step 40, with no handover. Controls, each exit 1: `--mutate=jac`
+  (`mutate_jac.log`, no handover, Delta 1e-6 off) and `--mutate=state` (`mutate_state.log`, lm_loop's max |F| no
+  longer its state's). `pinned_route.py` (`pinned_route.log`): newton_solve on a PinnedSolver (offset 1e-12), engine
+  py solves F = c (pinned residual 2.5e-31), engine auto runs the bare Solver.newton_loop and solves F = 0 (pinned
+  residual 1.0e-12).
