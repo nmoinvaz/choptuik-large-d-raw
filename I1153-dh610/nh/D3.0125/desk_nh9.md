@@ -31,6 +31,6 @@ Controls: sign rc 1 (B1 -1.45e-02), zero rc 1 (B1 -2.20e-03), plain parabola rc 
 3.0130 hit). Build: HOLD pass, Delta0 2.1029697488179863386966986037771184389057862934924 bit for bit the plain parabola's (prediction 2: 2.10296974881798634: hit; 640 unknowns changed, all in m_h and
 a_h, max change 6.616e-03 in 5.3e-3 to 6.2e-3: **missed**, above); B1 pass, model margin 5.8546e-04 (prediction 3: 5.92e-4, 5.88e-4 to 5.97e-4: **missed**, below; 5.9006e-4 at 3.0130); B2 pass, difference
 3.8e-10; 1676 tilted steps (prediction 4: 1730, 1710 to 1760: **missed**, 48 below 3.0130's 1724, where the steps had risen at each of the last four points); start |F| 7.389e-03 (prediction 5: 8.3e-3, 7.4e-3 to
-9.8e-3: **missed** by 1e-5 below the range's low end; K3 9.85e6 in 9.8e6 to 1.30e7: hit). Gate 1.5e-2: pass. Pilot started at the time in `pilot.out` (unit i1153nh9p, hard stop 6 h later).
+9.8e-3: **missed** by 1e-5 below the range's low end; K3 9.85e6 in 9.8e6 to 1.30e7: hit). Gate 1.5e-2: pass. Pilot started 21:20:16 UTC (unit i1153nh9p, hard stop 03:20 UTC).
 Two-in-a-row check, by quantity: plain control (3.0130 hit, now missed), HOLD max change (hit, now missed), margin (hit at 3.0130; missed 3.0135, now), plan on the predicted state (hit, now missed), start |F| (hit, now
 missed): no quantity misses at two consecutive points, so the march goes on. The step count, the margin and the plain control all moved together here: a change in the tilted structure between 3.0130 and 3.0125, not a trend.
