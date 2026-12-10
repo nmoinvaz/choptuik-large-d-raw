@@ -95,6 +95,11 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1239
     (`mutate_state.log`, lm_loop reports max |F| 1.5e-24 where its state has 1.1e-16). `pinned_route.py`
     (`pinned_route.log`, exit 0): py and auto both solve F = c on a PinnedSolver (2.5e-31), the same z, and engine
     rust on the wrapper is refused.
+  - `pr9/` (`wip/i1239-anm`, a19b9a1e6): `series_check.py --threads=4` (`series.log`, exit 0): z_1..z_8 bit for bit in
+    the cases plain, norefine and held; control `--mutate=kappa` (`mutate_kappa.log`, exit 1), every word of z_8
+    differing in all 3 cases.
+  - `pr10/` (`wip/i1239-circle`, 7ed244709): `circle_check.py` (`circle.log`, exit 0) and its control `--mutate=arg`
+    (`mutate_arg.log`, exit 1, all 16 cases differ), each line the same as `rerun/pr10/`'s apart from the timings.
   - `pr6/` (`wip/i1239-subspace`, 9f6bfccb0; the check now compares cluster spans by the projection sine,
     ||(I - Qa Qa^T) Qb||_2, and singular values): `subspace_check.py --threads=4` (`subspace.log`, exit 0): dd sines
     6.7e-16 to 1.1e-10 at k 1-4, qd (T81 conv_pin7, D 72.8, the near-degenerate pairs as clusters 1-2, 3-4, 5-6, 7-8)
