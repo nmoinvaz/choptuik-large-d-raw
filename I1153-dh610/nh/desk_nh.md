@@ -21,3 +21,16 @@ Delta0 (quad) = 2.1386239083547875 (the old chart's start: 2.13862390880475; the
 5. margin_min within 1e-5 of the start's 5.7995e-04.
 6. Time: 1150 s per call plus 13 s per state at 10 threads, so 4 to 5 calls end 1.3 to 1.6 h after the start.
 7. Delta error from the centre series (t5, F509): at 3.0155, 3.016 and 3.017 the shift of Delta was 0.017 to 0.029 of the block ending at x0 the old chart left (3.71e-10 of 2.13e-8, 2.70e-10 of 1.29e-8, 1.57e-13 of 5.37e-12). The block ending at x0 of the old-chart solve grew by 1.65 and 2400 per step in D, so at 3.0150 it would be about 4e-8 to 1e-6 and the old chart's Delta would carry 1e-9 to 3e-8 of that error. The nh solve leaves no block at x0 (it is solved to below 1e-20), so I expect no error of this kind in its Delta. I cannot test that by a comparison here, because no old-chart 3.0150 solve converged.
+
+## Call 1 and the resume (t5's order, 2026-12-10 11:42 UTC; written 2026-12-10 11:42 UTC, before the resume)
+
+Call 1 (11:23:20 to 11:41:33 UTC, 1081 s): |F| 5.01e-03 -> 2.94e-03 (cut 1.7), lam 1, |dz| 0.443, dDelta -4.17e-06, Delta 2.1386197412874842588512699092347719395576779345177, margin 5.801e-04. The pilot's floor_cut 10 rule stopped it. Scored: call-1 cut of 10 or more missed; |F| after call 1 2.94e-03 inside my range (2e-5 to 1e-2), 30x above my 1e-4 centre; lam 1, |dz|, Delta, margin and s/call hit. The old chart's start (|F| 5.006e-3, |dz| 0.443) needed lam 0.125 and its full step gave |F| 296; the nh start's full step gives 0.59 x |F|. c = F1 / F0^2 = 117.
+
+Resume (`run_nh4_resume.sh`, unit `i1153nh4r`, 10 threads, nice 10; the two jac_diag units `i1153nhd1`, `i1153nhd2` run beside it on 10 threads): `pilot.py` as before with `--floor_cut 1.5` (the resume applies the rule to the recorded call 1, cut 1.7) and `--it_max 8` (seven more calls). The stop rules replace floor_cut 10 until |F| < 1e-20:
+1. A call k >= 2 that cuts |F| by less than 2 while |F| >= 1e-20 stops it (guard in the script; the checkpoint holds the state after that call).
+2. c_k = F_k / F_(k-1)^2 above 1170 (10 x 117) while |F| >= 1e-20 stops it: the model is failing.
+3. Below 1e-20 the pilot's floor rule applies (a cut under 10 is the floor, accepted).
+4. Hard stop 14:30 UTC.
+The guard reads |F| to three digits from the log, so a c is good to about 1%.
+
+Predictions (if c holds at 117): |F| after calls 2 to 7 of 1.0e-3, 1.2e-4, 1.7e-6, 3e-10, 1e-17, 1e-32; Delta within 2.138617 to 2.138621; margin_min within 1e-5 of 5.80e-4. I report after the call that first goes below 1e-6 and at the end.
