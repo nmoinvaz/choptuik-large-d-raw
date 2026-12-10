@@ -1,0 +1,47 @@
+fixture D 4.0 M 48: 12 Newton steps, |F| 1.67e-05
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1236/hp/s9_check.py", line 257, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/choptuik-1236/hp/s9_check.py", line 234, in main
+    s, zh, zl = cc.fixture(M, OUT)
+                ~~~~~~~~~~^^^^^^^^
+  File "/home/nathan/Source/choptuik-1236/hp/complexd_check.py", line 58, in fixture
+    np.savez(path, zh=zh, zl=zl)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/venv-s9/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 673, in savez
+    _savez(file, args, kwds, False, allow_pickle=allow_pickle)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/venv-s9/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
+    zipf = zipfile_factory(file, mode="w", compression=compression)
+  File "/home/nathan/Source/venv-s9/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
+    return zipfile.ZipFile(file, *args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/.local/share/uv/python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/zipfile/__init__.py", line 1487, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/nathan/Source/i1236-dh370-work/s9m48/complexd_state_D4_M48.npz'
+Command exited with non-zero status 1
+	Command being timed: "timeout 900 nice -n 10 /home/nathan/Source/venv-s9/bin/python -I /home/nathan/Source/choptuik-1236/hp/s9_check.py --M=48 --tests=A,B,C --out=/home/nathan/Source/i1236-dh370-work/s9m48 --res=/home/nathan/Source/i1236-raw-stage/I1236-dh370/s9"
+	User time (seconds): 902.98
+	System time (seconds): 0.88
+	Percent of CPU this job got: 783%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:55.37
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 239712
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 50
+	Minor (reclaiming a frame) page faults: 293135
+	Voluntary context switches: 8187
+	Involuntary context switches: 2534
+	Swaps: 0
+	File system inputs: 66552
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

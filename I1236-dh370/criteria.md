@@ -855,3 +855,27 @@ Timings and memory at M 32 (n = 2562, K + 1 = 10 blocks of 8M = 256, f64 stairca
 | staircase factorization | 25 ms | 32 ms |
 | one solve | 2.8 ms | 3.0 ms |
 Dense dd at the same state: Jacobian 8.2 s, `factor_c` 8.2 s (its LU 4.95 s), one solve 10 ms. My earlier figure of 115 s per dense step is not reproduced here (no other job was running now; the earlier runs shared the machine with builds): the premise that M 48 dense costs about 75 min is withdrawn until measured. Not run: M 48 (the real D 4 fixture is built first, then dense A and B at n = 3842), no M 256 extrapolation from a second size yet.
+
+### S9 rulings and corrections (2026-12-10 18:50 UTC, t5's order of 18:50 UTC)
+- S4: A's threshold (1e-5) stands, not tightened after seeing the clean value. A is a usability bar for the f64 staircase factor as a preconditioner, not a precision bar, and a pivot scaled by 1e-6 leaves the factor usable. **A is blind to S4 by design; S4's detection rests on C** (registered rule, more steps: 8 against 7, fired) **and on B** (3 refinements against 2). S1 and S3 show A itself can fail. The "A fails" line above is therefore the S4 rule's reading of a control A cannot see, not a defect of the staircase.
+- The 115 s per dense step at M 32 is not reproduced: now Jacobian 8.2 s plus LU 4.95 s (8.2 s for `factor_c`). The machine load at the time of the 115 s was not recorded; the S7/S8 runs shared the machine with the release and test builds, and I did not log the load, so the cause (contention, a different build, 1 thread) is not established.
+
+## S9 at M 48, predictions (2026-12-10 18:50 UTC, written before the run; t5's word of 18:50 UTC, cap 900 s, one process, nice 10)
+`s9_check.py --M=48 --tests=A,B,C` from the venv-s9 build, the real D 4 fixture at M 48 built first (dense dd real Newton), then the M 48 state at Im D 0.01 by the staircase Newton from the lifted state (no dense cstate at M 48, so C has no dense sequence to compare: its rule is <= 10 steps and \|F\| <= 1e-29), then dense A and B at that state. n = 8 x 48 x 10 + 2 = 3842 if K + 1 = 10 (to be confirmed from `complex_len`).
+| quantity | M 32 measured | M 48 prediction |
+|---|---|---|
+| columns, Dtn<4> / Fu | 2.19 / 1.59 s | 4 to 9 s / 3 to 7 s (about x2.8) |
+| staircase fill | 7 ms | 10 to 25 ms |
+| staircase factor | 25 / 32 ms | 60 to 150 ms (x3.4, blocks x (8M)^3) |
+| one staircase solve | 2.8 ms | 5 to 10 ms |
+| staircase memory | 12.0 MiB | 25 to 30 MiB (x2.25) |
+| dense Jacobian / LU / solve | 8.2 s / 4.95 s / 10 ms | 25 to 45 s / 15 to 20 s / 25 ms |
+| cr of the dense LU | 1.44e-25 | 1e-25 to 1e-24 |
+| A Dtn<4> / Fu | 4.6e-10 / 6.5e-10 | 1e-10 to 1e-8 / 2e-10 to 3e-8 (bounds 1e-5, 3e-4) |
+| B refinements | 2 | 1 to 3 (within 1 of M 32) |
+| C steps, final \|F\| | 7, 2.2e-30 | 6 to 8, <= 1e-29 |
+Controls: S1 and S3 fire in A (> 1e-3); S2 refused with the 2 globals and 1 rows message; S4 in A below 1e-5 (blind by design, 3e-8 to 3e-7), S4 in B one or more refinements over clean, S4 and S3 in C as at M 32 (S4 more steps, S3 refused or not converged).
+Stop rule: 900 s total, or any control not behaving as above (stop, report).
+
+### S9 at M 48: result (2026-12-10 19:09 UTC) — blocked before A, B, C
+The M 48 predictions above stand unmeasured. The real D 4 state at M 48 does not exist: the dense double-double Newton of the fixture stalls (|F| 1.4e-5 after 14 steps, 4.8e-6 after 50; from the M 32 state resampled, 1.5e-4 after 14), with damping 1/64 to 1. The staircase checks need a state at each M, so none ran. Pilot cost: 2:00 wall at 8 cores for the first attempt, 240 MB. Not a staircase failure; the cause of the M 48 stall is not established (candidates: the plan or nodes NL at M 48, the f64 seed's resolution, a stall region of the real system at D 4 that M 32 does not show). Details in `s9/m48_fixture_failure.txt`.
