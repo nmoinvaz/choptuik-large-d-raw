@@ -34,3 +34,26 @@ Resume (`run_nh4_resume.sh`, unit `i1153nh4r`, 10 threads, nice 10; the two jac_
 The guard reads |F| to three digits from the log, so a c is good to about 1%.
 
 Predictions (if c holds at 117): |F| after calls 2 to 7 of 1.0e-3, 1.2e-4, 1.7e-6, 3e-10, 1e-17, 1e-32; Delta within 2.138617 to 2.138621; margin_min within 1e-5 of 5.80e-4. I report after the call that first goes below 1e-6 and at the end.
+
+## Result (written 2026-12-10 14:17 UTC; the jac_diag of the start, unit `i1153nhd1`, is still running and is read below when it ends)
+
+D 3.0150 at M 320 on the nh states converged. Calls (pilot, 10 threads): |F| 5.006e-03 -> 2.94e-03 -> 2.03e-08 -> 4.58e-16 -> 3.85e-26 (stop by tol 1e-20 at call 4, 6507 s of pilot time; per call 1081, 3455, 1711, 1262 s, the diag units ran beside calls 2 and 3 and part of 4). Every step lam 1; |dz| 0.443, 6.84e-2, 5.00e-5, 9.52e-11; dDelta -4.17e-06, +6.16e-07, +2.09e-11, +2.64e-17. c_k = F_k / F_(k-1)^2: 117, 2.35, 1.11 (call 4 ends on the residual floor of the chain, so its ratio is not a model reading). The guard passed every call.
+Delta = 2.1386203576293861000513361743284145139337257934202 (call 4's own plan: 1601 tilted steps, 1589 used).
+Last-D replan (`run_nh4_replan.sh`, the march's own step, `pilot.py --replan --tag nh3150r`, default tol 1e-28): plan 1589 -> 1601 steps, |F| 3.85e-26 -> 1.75e-28 -> 1.57e-28 (the second call's cut is under 10 below 1e-20: the floor, accepted), 2684 s. Delta = 2.1386203576293861000513361746711930661797215403357, margin_min 5.8005e-04, plan 1601 used of 1601. This is the state to quote (`nh3150r_D3.0150_M320.npz`).
+
+### Scores
+| Prediction | Result | Score |
+|---|---|---|
+| 1. call 1 cuts |F| by 10 or more (p 0.75) | cut 1.7 | miss |
+| 2. |F| after call 1 in 2e-5 to 1e-2, centre 1e-4 | 2.94e-3 | inside range, 30x above centre |
+| 2. after call 2: 1e-7 (1e-8 to 1e-5) | 2.03e-8 | inside range |
+| 2. after call 3: 1e-13 (1e-16 to 1e-9) | 4.58e-16 | inside range |
+| 2. below 1e-20 within 5 calls (p 0.60) | at call 4 | hit |
+| the resume's c = 117 set: 1.0e-3, 1.2e-4, 1.7e-6, 3e-10, 1e-17, 1e-32 after calls 2 to 7 | 2.03e-8, 4.58e-16, 3.85e-26 | miss, c fell from 117 to 2.35 and 1.11 and the series ended at call 4 |
+| 3. first step lam 1 (p 0.65), |dz| 0.4 to 0.5 | lam 1, 0.443 | hit |
+| 4. Delta 2.138619 (2.138617 to 2.138621); Delta - Delta0 -3.3e-6 to -6.6e-6 | 2.1386204; -3.55e-6 | hit |
+| 5. margin_min within 1e-5 of 5.7995e-04 | 5.8005e-04 | hit |
+| 6. 4 to 5 calls end 1.3 to 1.6 h after the start; 1150 s per call | 4 calls, 2.2 h wall (6507 s of pilot time), 1081 to 3455 s per call | calls hit; time miss (the diag units, and the pause between the first call and the resume) |
+| 7. the old chart's Delta error | no old-chart solve at 3.0150 exists to compare | not scored |
+
+Reading: t5's test is answered the other way round from the prediction: call 1 cut |F| by only 1.7, yet the full step was a contraction and the quadratic regime then set in at once (c 117 at call 1, 2.35 at call 2). The old chart's start needed lam 0.125 and its full step gave |F| 296. The nh start at the same |F| lets the full Newton step through.
