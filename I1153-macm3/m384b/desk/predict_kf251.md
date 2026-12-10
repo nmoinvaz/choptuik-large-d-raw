@@ -12,3 +12,10 @@ Predictions
 3. Call cut: |F| max after the call below 0.376 (cut 10 or more): 40 percent. The pinned rows are linear, so a full step zeroes them, but the step moves p1 by up to 0.35 and the other blocks respond nonlinearly; a line search with lam < 1 leaves (1 - lam) x 3.76 in the pinned rows. Central: |F| 5e-2 after the call (range 1e-4 to 3.76).
 4. Delta after the call against the M 320 parabola (dh610 quad through the M 320 3.022, 3.024, 3.026 states) and M 320's 3.020 value 2.2033045297805868: |dDelta| below 1e-6: 40 percent; Delta not trustworthy after one step (not converged): the number is reported with that label.
 5. Wall about 3900 s (1889 steps, 8 threads; the 3.020 call took 3847 s).
+
+## Stopped (2026-12-10 05:12 UTC, t5's order)
+The call was stopped 2 min after it started (05:09:56 to 05:11:50 UTC); no step, no pivot, no Delta. See D3.020kf251/pilot_stopped.txt. Predictions 2 to 5 are unscored.
+
+## Share of the weak directions' p1 weight above K = 329 (t5's rule: run kfreeze 329 only if each of the six with sigma < 1e-10 has 0.4 or more)
+j (sigma): j0 (1.55e-15) 0.169, j1 (3.00e-15) 0.670, j2 (7.16e-13) 0.103, j3 (1.14e-12) 0.553, j4 (2.63e-11) 0.288, j5 (3.06e-11) 0.644; j6 (5.32e-10) 0.567, j7 (5.57e-10) 0.672; j8-11 (2.8e-9 to 2.7e-8) 0.242 0.231 0.284 0.201; j12-15 (8.7e-8 to 2.2e-7) 0.467 0.540 0.589 0.488. K = 329 pins k 331..383, 27 harmonics.
+Three of the six (j0, j2, j4) are below 0.4: the rule says do not run it. Not run.
