@@ -37,7 +37,7 @@ Weak directions: partial miss, see below.
 
 What the table does show (not asked, from desk/h3_idx18.out; I record it because it separates the two regimes):
 - Above 3.019 the centre block's largest residual sits at idx 231-237 (theta about 0.6 pi), grows smoothly from 1.0e-5 (3.028) to
-  2.0e-4 (3.0155), x19 in all, and is the residual that tracks the a-tail (residual/tail 7 to 14, then 1.4e1 only at 3.019).
+  2.0e-4 (3.0155), x19 in all, and is the residual that tracks the a-tail (residual/tail 6.8 at 3.028 to 13.5 at 3.019).
 - The idx 18 residual is a separate feature: 1.1e-9 (3.028), 2.6e-9 (3.024), 1.9e-9 (3.022), then 1.8e-6 at 3.020 (x935 in 0.002), 4.5e-5
   (3.019), 1.1e-3, 2.6e-2, 2.6, 2.1e2: x25, x24, x23 per 0.001 from 3.020 to 3.017, then x101 per 0.001 and x80 per 0.0005 (about x6000 per 0.001).
   It overtakes the idx 237 residual between 3.019 and 3.018. This is the "blow-up". Its onset between 3.022 and 3.020 is the same range in
@@ -45,8 +45,8 @@ What the table does show (not asked, from desk/h3_idx18.out; I record it because
 - So the blow-up is a localized feature at theta about 0.047 pi that turns on near D 3.021 and then grows faster than any power of the chart's
   margin, which does not change by even a factor of 2. Neither H (tails of M 320 grow by 3 to 10) nor H3 (margin) accounts for it. H2 is untested.
 
-Weak directions (the saved _weak.npz; centre data p1 = x[0:384], c0 = x[384:768]; largest |value|, then next two; p1 holds 0.35 to 0.49 of
-the direction's centre-block norm per the table, c0 under 0.005 so its indices carry no weight):
+Weak directions (the saved _weak.npz; centre data p1 = x[0:384], c0 = x[384:768]; largest |value|, then next two; p1 holds
+the direction's centre data (p1^2 plus c0^2, from desk/weak_shares_*.out: 0.9999 in p1), so c0 indices carry no weight):
 | D | dir | sigma | p1 peak idx (next two) | c0 peak idx |
 |---|---|---|---|---|
 | 3.018 | 0 | 3.96e-18 | 26 (43, 24) | 15 |
