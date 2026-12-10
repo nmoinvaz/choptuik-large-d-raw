@@ -742,7 +742,7 @@ Answer to t5's question on the 6e-2 of the S8 control on non-horizon columns: ex
 reaches the horizon fields, so every column that moves `cc[1]` has `kappa_d != 0` and loses that term, not only a_h and Delta. Why the other columns' defect is 70x larger than the horizon's is not explained
 (no run made; the columns of the worst defect were not printed).
 
-## S9 (2026-12-10 15:30 UTC, desk, written before any code): the doubled system on the staircase storage
+## S9 (2026-12-10 15:18 UTC, desk, written before any code): the doubled system on the staircase storage
 
 Waits for t5's hash (hp bumped to multidouble 7.3.0 and multishoot 7.1.0), then a rebase of wip/i1236. No build before it.
 
@@ -782,5 +782,5 @@ If t5 wants an all-dd staircase solve (multidouble's `StaircaseLu` in dd) instea
 step: factor time ~ blocks x (8M)^3, memory ~ blocks x (8M)^2 x 8 B x the augmentation of 2 copies); the numbers come from the runs, none guessed now.
 No code before the hash: `jacobian_block_c` (model_c.rs), its binding, and the harness are written after the rebase. Raw folder `I1236-dh370/`.
 
-S9 addendum (2026-12-10 15:45 UTC, t5's 15:19 ruling): A, B, C and S1-S4 stand as written; the staircase solve is f64 refined by dd residuals, not a dd staircase solve. B reports one more number:
+S9 addendum (2026-12-10 15:20 UTC, t5's 15:19 ruling): A, B, C and S1-S4 stand as written; the staircase solve is f64 refined by dd residuals, not a dd staircase solve. B reports one more number:
 the count of refinement steps to its bound at M 32 and at M 48 (predicted 3 to 5 at M 32, M 48 within 1 step of it; written before any run). B and C carry the claim: the refined staircase reaches the dense dd answer; the f64 factor sets only the step count.
