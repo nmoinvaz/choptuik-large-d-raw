@@ -20,7 +20,7 @@ log() { echo "$(date -u '+%Y-%m-%d %H:%M:%S') UTC $*" >> $O/run.out; }
 log "D 3.015 start, rev $(git rev-parse --short=8 HEAD), threads $T, cap left $left s"
 Z1=$Z1D/m317r_D3.0155_M320.npz
 if [ ! -e $Z1 ]; then
-  nice -n 10 $PY -u i1153/pilot.py $Z1D/m317_D3.0155_M320.npz $Z1D --replan --tag m317r --threads $T >> $O/replan.out 2>&1
+  nice -n 10 $PY -u i1153/pilot.py $Z1D/m317_D3.0155_M320.npz $Z1D --replan --tag m317r --threads $T --tol 1e-20 >> $O/replan.out 2>&1
   log "replan of 3.0155 rc $?"
 fi
 [ -e $Z1 ] || { log "no replanned 3.0155 state"; exit 4; }

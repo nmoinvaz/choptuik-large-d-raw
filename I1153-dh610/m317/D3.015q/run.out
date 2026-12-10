@@ -1,0 +1,15 @@
+2026-12-10 06:35:20 UTC D 3.015 start, rev 3a49079c, threads 10, cap left 21280 s
+2026-12-10 07:03:14 UTC stopped the first start: its replan ran at the pilot's default tol 1e-28 (two Newton calls); the march's replans use 1e-20. Restarting with --tol 1e-20.
+2026-12-10 07:03:14 UTC D 3.015 start, rev 3a49079c, threads 10, cap left 19606 s
+2026-12-10 07:03:50 UTC replan of 3.0155 rc 0
+2026-12-10 07:04:07 UTC control sign rc 1 (must be 1)
+2026-12-10 07:04:24 UTC control zero rc 1 (must be 1)
+2026-12-10 07:05:23 UTC build rc 0
+07:05:23 m3150q_D3.0150_M320: /home/nathan/Source/choptuik-large-d-raw/I1153-dh610/m317/D3.015q/m3150qs_D3.0150_M320.npz, mutate none, threads 10, A 0.00145, hp rev 3a49079c
+07:05:54 state 0: |F| 5.01e-03 Delta 2.1386239088047478 (-1.08e-16); 1589 tilted steps, margin 5.799e-04, min(c-x) -1.953e-03, <c-x> 0.0205, end rel 1.50e-04 (27 s)
+07:05:54 Newton call 1 of at most 8
+  newton 0: |F| 5.01e-03 |dz| 4.43e-01 lam 0.125 dDelta -5.16e-07 Delta 2.138623392768693 piv 3.9e-05..2.3e+02  t 1232.9s
+07:26:49 state 1: |F| 4.38e-03 Delta 2.1386233927686931 (-1.07e-16); 1589 tilted steps, margin 5.800e-04, min(c-x) -1.953e-03, <c-x> 0.0205, end rel 1.31e-04 (22 s)
+07:26:49 |F| 5.01e-03 -> 4.38e-03: the call cut max|F| by 1.14, less than 10: the floor, bound reached max|F| 4.38e-03, Delta 2.1386233927686929584539694404640155037393944049706, last step dDelta -5.16e-07
+07:26:49 m3150q_D3.0150_M320: floor_cut, converged False, Delta 2.1386233927686929584539694404640155037393944049706, |F| 4.38e-03, 1 steps, 1286 s
+2026-12-10 07:26:49 UTC pilot rc 1

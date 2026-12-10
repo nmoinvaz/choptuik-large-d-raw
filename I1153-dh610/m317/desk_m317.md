@@ -232,3 +232,32 @@ Predictions (written 06:35 UTC before the build):
 | margin_min | 5.85e-4 (5.8e-4 to 5.95e-4) | outside |
 | wall per call | 1300 s at 10 threads (1000 to 1500) | |
 | B1, B2, controls | both checks pass, both controls exit 1 | |
+
+### D 3.0150 result (2026-12-10 07:27 UTC, scored 08:15 UTC): call 1 cut |F| by 1.14; the pilot's cut rule stopped it
+
+Run `D3.015q/` (tag `m3150q`, first start stopped 07:03 and restarted: its replan of the 3.0155 state had run at the pilot's default tol 1e-28, two Newton calls, where the march's replans use 1e-20 and take none; the discarded replan files are in `D3.0155/replan_tol1e-28_discarded/`). Sign and zero controls exit 1, B1 and B2 pass (B2 difference 5.93e-10).
+
+| quantity | predicted | measured |
+|---|---|---|
+| start \|F\| | 4.7e-3 (3.5e-3 to 7e-3) | 5.006e-3, K3 5.01e6 (hit) |
+| Delta0 (quad) | 2.1386239088047 | 2.13862390880475 (hit) |
+| \|F\| after call 1 | 6.6e-6 (3e-6 to 1.5e-5) | **4.38e-3, cut 1.14 (miss)**; the step had lam 0.125, \|dz\| 0.443, dDelta taken -5.16e-7 |
+| outcome | stop by the cut rule p 0.4, at call 3 | stopped at call 1 (the rule, not the 3.0155 pattern) |
+| wall per call | 1300 s | 1286 s (hit) |
+| converged Delta, margin | | not reached; start margin 5.7995e-4 |
+
+The full step's Delta component is -5.16e-7 / 0.125 = -4.1e-6, so the step would put Delta at 2.13861978: inside the predicted range and next to the cubic estimate (-3.3e-6 to -6.6e-6). The Delta direction is right; the rest of the step is not usable.
+
+jac_diag (`D3.015q/diag/`, 5 threads each, 2540 s and 2430 s), against the 3.0155 start and the converged 3.0155 state:
+
+| state | \|F\| | \|dz\| | sigma 0..3 | real \|F(z+dz)\| (lam 1) | linear model (lam 1) |
+|---|---|---|---|---|---|
+| 3.0155 start | 8.77e-3 | 0.453 | 2.50, 4.17, 5.25, 6.40 (e-7) | 2.18e-5 (2.5e-3 \|F\|) | 3.5e-14 |
+| 3.0150 start | 5.01e-3 | 0.443 | 1.59, 3.97, 6.10, 6.41 (e-7) | 296 (5.9e4 \|F\|) | 3.8e-14 |
+| 3.0155 converged | 2.68e-25 | 4.1e-21 | 4.55, 4.93, 6.27, 6.66 (e-7) | 3.9e-28 (1.4e-3 \|F\|) | 5.9e-34 |
+| 3.015 old start (series Delta0) | 2.73e-2 | 1.39 | 5.5e-9, 1.28e-7, 3.3e-7, 4.7e-7 | 1.4e4 | 2.8e-13 |
+
+- The f64 step solves the linear model to 4e-14 at every state, so the linear algebra is sound. The step has the same size at the two 3.0155 and 3.0150 starts, 0.44 to 0.45. At 3.0155 the full step cuts |F| 400 times; at 3.0150 it multiplies |F| by 5.9e4.
+- sigma 0 at the start: 1.59e-7, with no unpaired mode (the old 3.015 start had 5.5e-9). All eight weakest modes are centre p1 harmonics 247 to 317; the weakest pair's harmonic centre fell from 283 (3.0155 start) to 257 (3.0150 start). Each weak mode's Delta component is 1e-6 to 3e-6.
+- The residual has the same layout at all three starts (node 4 to 5 block, p at k 47 to 57; valley block a at k 0; blocks 10 to 14 m at k 150 to 160), scaled by K3 x P3, so the failure is not a new residual structure. The weak directions carry at most sigma x |dz| = 7e-8 of |F| (1e-5 of it).
+- Reading: the step's size and direction are as at 3.0155, the sigma are as at 3.0155 within 1.6, and the quadratic neighbourhood has still shrunk: the same |dz| is inside it at 3.0155 and 5.9e4 times outside it at 3.0150. This fits macm3's centre-series finding (the first node's series stops converging below about D 3.018); it does not test it.
