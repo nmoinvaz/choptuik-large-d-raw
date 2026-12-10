@@ -1,0 +1,11 @@
+# 2026-12-10 23:17:54 UTC start, pred 3500 s, limit 7000 s
+# caffeinate -is nice -n 10 /Users/nathan/Source/venv-macm3-i1236/bin/python -u highm_check.py lift --M=320 --start=/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3h/inputs/lift1231_D3.3500_M256.npz --threads=8 --tag=lift1231o --out=/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3h/out/lift_D3.35_M320.jsonl --no_dtau_timing --accept=1e-25 --floor_ratio=0.1 --jac=f64
+hpkernel /Users/nathan/Source/venv-macm3-i1236/lib/python3.14/site-packages/hpkernel/_hpkernel.cpython-314-darwin.so, built 2026-12-10 16:11 UTC
+D 3.35 M 320: L 20481, steps 929, start |F| 3.0e-08
+D 3.35 M 320: Newton call 1 of at most 14
+  newton 0: |F| 3.00e-08 |dz| 7.29e-07 lam 0.125 dDelta -4.81e-12 Delta 3.323462070725895 piv 3.1e-04..1.7e+03  t 683.0s
+D 3.35 M 320: Newton call 2 of at most 14
+  newton 0: |F| 2.64e-08 |dz| 1.69e-06 lam 0.5 dDelta -1.45e-11 Delta 3.323462070711419 piv 9.3e-05..1.5e+03  t 705.2s
+# STOP |F| 3.00e-08 -> 2.64e-08 at the next call: cut under 10x above 1e-25
+D 3.35 M 320: Newton call 3 of at most 14
+# end rc -9, wall 1399 s, peak RSS 1.91 GB
