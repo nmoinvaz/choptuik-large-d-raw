@@ -18,3 +18,6 @@ Predictions: desk/predict_node_half_M512.md; result: desk/result_node_half_M512.
 
 ## Pass 2 from the new-node state (2026-12-10 17:29-18:20 UTC, order of 17:28 UTC)
 Predictions desk/predict_pass2_nodehalf_M512.md, result desk/result_pass2_nodehalf_M512.md. Call 1: |F| 2.10e-26 -> 2.10e-26 (lam 0.00195, max|dz| 7.6e-14), 3006.5 s, 1133 steps; stopped by the floor rule, no points row written. Delta(512) - Delta(384) = -1.70e-15. Status: the lift is not accepted as converged below 2.1e-26 (the floor); the row stays provisional.
+
+## Call 2 from the checkpoint (2026-12-10 18:21-20:03 UTC, order of 18:21 UTC)
+Predictions desk/predict_pass2_call2_M512.md, result desk/result_pass2_call2_M512.md. The points row is in out/lift_D3.06875_points.jsonl: |F| 2.089e-26, Delta 2.610334178842134 + 7.9107e-17, 1133 steps, 6076 s, peak RSS 6.07 GB (row) / 5.80 GB (watcher). Status: the M 512 row is converged at the 2.1e-26 floor, below the acceptance 1e-25 (floor of this state: the node at x0/2 does not lower it).

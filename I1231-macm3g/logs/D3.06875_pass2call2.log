@@ -1,0 +1,9 @@
+# 2026-12-10 18:21:45 UTC start, pred 6000 s, limit 12000 s
+# caffeinate -is nice -n 10 /Users/nathan/Source/venv-macm3-i1236/bin/python -u highm_check.py lift --M=512 --start=/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3g/inputs/lift1231_nodehalf_D3.068750_M512_start.npz --threads=8 --tag=lift1231h --out=/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3g/out/lift_D3.06875.jsonl --no_dtau_timing --no_replan=1 --it_max=1 --accept=1e-25 --floor_ratio=0.1 --jac=f64
+hpkernel /Users/nathan/Source/venv-macm3-i1236/lib/python3.14/site-packages/hpkernel/_hpkernel.cpython-314-darwin.so, built 2026-12-10 16:11 UTC
+resuming from checkpoint /Users/nathan/Source/choptuik-i1236m3/hp/data/lowD_states/lift1231h_D3.068750_M512_ckpt.npz (iteration 1)
+D 3.06875 M 512: L 45057, steps 1133, start |F| 2.1e-26
+D 3.06875 M 512: Newton call 1 of at most 1
+  newton 0: |F| 2.09e-26 |dz| 3.19e-13 lam 0.000977 dDelta -2.69e-32 Delta 2.610334178842134 piv 4.7e-11..1.7e+02  t 3075.6s
+D 3.06875 M 512: Delta 2.6103341788421339 (+7.91e-17) |F| 2.1e-26 its 1 6076s dDelta/dF max 7.9e+02 tails 1e-59 7e-92 dDelta_est -1.5e-28
+# end rc -15, wall 6106 s, peak RSS 5.80 GB
