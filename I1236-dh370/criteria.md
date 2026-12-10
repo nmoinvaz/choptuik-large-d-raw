@@ -970,3 +970,76 @@ Predicted against measured (rows where I was wrong are marked):
 M 32 against M 96 (cond growth): cr 1.44e-25 to 4.6e-19 (x 3.2e6); A Dtn4 4.1e-10 to 6.3e-4 (x 1.5e6); D's \|dz\|/\|z\| 2.6e-28 to 4.5e-24 (x 1.7e4). A and cr rise together, so A's size looks like the growth of the Jacobian's conditioning, not a staircase fault; I have not shown that by a separate computation. B's bound is relative to cr and passes at both sizes.
 S4 (one pivot x 1 + 1e-6) is below the clean factorization's own error at M 96 (6.3e-4), so A, B and C cannot see it. Bounds and the S4 scale are unchanged; both are t5's to rule on. Candidates for t5: A's bound as a multiple of the measured cr, S4 scaled to 1 + 1e-2 at this size.
 M 48 stays open (fixture's state preparation, not the solver, t5's ruling of 19:09 UTC).
+
+## S10 (t5's rulings of 2026-12-10 21:00 and 21:02 UTC; written 2026-12-10 21:05 UTC, before any run of the items below)
+
+### 1. A and D at M 96 stand as FAIL
+A (Dtn4 6.3e-4 against 1e-5, Fu 1.6e-3 against 3e-4) and D (|dz|/|z| 4.5e-24 against 1e-25) are recorded FAIL under their written bounds. Cause: conditioning. The dense solve's forward error cr (1.44e-25 to 4.6e-19), A (4.1e-10 to 6.3e-4) and D's |dz|/|z| (2.6e-28 to 4.5e-24) grow together from M 32 to M 96. No new bound is set for M 96 after seeing them. A's absolute 1e-5 is retired for larger sizes. What decides whether the staircase works is that C converges (1.27e-30 in 10 steps) and B contracts (3 refinements): both pass.
+
+### 2. S4 moves from multidouble's StaircaseControl::Pivot to an input fault in hp
+Why: at M 96 the pivot control (multidouble 7.3.0 linalg.rs:2063, `w[k*ld+k] *= 1.0 + 1e-6`, a constant in the crate) left A at 6.298e-4 (the clean value to four digits), B at 3 refinements (clean 3) and C at 10 steps (clean 10), because the clean factor's own error (A 6.3e-4, a contraction of 5.5e-6 per refinement) hides a 1e-6 change of one pivot. A control that the clean error hides is not a control.
+New control: `BMUT_ROW_SCALE` (5) in `model_c::jacobian_block_c`, option `fault` = s of `Solver.factor_block_c`: row `NF*M/2` of the middle block (`k/2`), every entry of the row including its diagonal, is multiplied by 1 + s in the filled matrix before it is factored, through multishoot's `row_scale` set on the `Shooting` that only the factorization uses. The residual, the right-hand sides and the solves stay unscaled, so the factored matrix is wrong by s in one row. s = 1e-2 (t5's value). Why a row and not one diagonal entry: hp cannot reach the filled block between the fill and the factorization (the fill closure is inside multishoot's `jacobian_staircase`); a row of the block is the nearest input hp reaches without a change to multishoot or multidouble, so (a) is not needed. It stays reproducible from released crates (multishoot 7.1.0, multidouble 7.3.0).
+Prediction at M 96: A's S4 value 6e-4 to 1e-1 (above 10 x clean = 6.3e-3 more likely than not); the contraction per refinement is of the order of s times the row's sensitivity, 1e-3 to 1e-2, so at least 100 x the clean 5.5e-6; the pass rule of K below is violated (7 or more refinements to the floor); C in 11 steps does not reach |F| <= 1e-29 (final |F| 1e-17 to 1e-12).
+The "fires" print of A's S4 compared 6.3e-4 with 1e-5, a line the clean value already passes; it now compares with 10 x the clean value and prints that line.
+
+### 3. K: contraction of the f64 staircase factor refined against the double-double residual, no dense matrix
+At the lift of a converged real state to Im D = 0.01. One factorization (`Dtn4` lanes). b = -dF/dD. x0 = solve(b); then x += solve(b - J x), with J x from the order-1 jet along z + t x (the order-1 coefficient of F is J x + dF/dD, so b - J x is minus it). r_k = b - J x_k after k refinements, reported as |r_k|/|b|.
+- Floor: |r|/|b| <= 1e-24 (the jets' double-double rounding, 1e-32, times a cancellation margin of 1e8).
+- Pass: every refinement cuts |r|/|b| by at least 10x until the floor is reached, and the floor is reached within 5 refinements.
+- Planted check of the jet residual (M 32 only, `--kdense=1`): |r_jet - r_dense|/|b| <= 1e-26, and a control (one entry of x times 1 + 1e-9) must move r by more than 1e-14. Prediction 1e-31 to 1e-28 and about 1e-9.
+- Controls: S3 (phase row on wrong indices) and S4 (row scale 1e-2). A control fires when the pass rule is violated or its geometric-mean contraction is at least 10 x the clean run's.
+- C1 (same factor): dz = solve(-F) at the lift, halved down to 1/32 until |F| is finite and smaller; pass: |F1| <= |F0|/2 at a step scale of at least 1/4. Control S3: |F1| >= |F0|/2 or a refused factorization.
+Predictions at M 96 (lift, Dtn4): |r0|/|b| 1e-12 to 1e-5; contraction 2e-6 to 2e-5 (B measured 5.5e-6 on the converged state); floor in 3 refinements (2 to 4); pass. C1: |F| 1.6e-2 to 1.1e-3 (run 2's first step), pass. S3 fires. S4 (s = 1e-2) fires by the contraction (1e-3 to 1e-2) and by the 5-refinement limit.
+
+### 4. M 256 (t5's order 21:02 UTC; the stored real state `lowDhm_x0.000157-0.975_D3.0500_M256.npz`, D 3.05, 21 nodes, n = 32770)
+Runs, each with 8 threads (taskset 0-7), nice 10, cap 45 min, under 24 GB, one at a time: (1) R and K clean with C1; (2) K with S3 (control, also C1); (3) K with S4 (s = 1e-2) against the clean json. No dense checks, no Newton loop. A fourth run of C's S4 control at M 96 (11 steps, 8 threads, under 30 min) comes with the rebuilt module before M 256.
+Predictions at M 256, from the M 32 and M 96 numbers (power laws in n, range at exponent +-0.4):
+| quantity | prediction |
+|---|---|
+| columns (one factorization) | 1550 s (1050 to 2300) |
+| staircase factor | 2.6 s (1.8 to 3.9) |
+| solve | 0.2 s (0.1 to 0.2) |
+| staircase memory | 0.9 GiB (0.6 to 1.3) |
+| run wall time | 1100 to 2500 s (10% chance of passing the 2700 s cap) |
+| peak RSS | 2 to 4 GB |
+| R | the doubled residual of the lift equals the real one exactly |
+| C1 | |F| 1e-2 -> 1e-3 to 3e-3, step scale 1, pass (80%) |
+| K |r0|/|b| | 1e-10 to 1e-3 |
+| K contraction per refinement | 1e-4 to 1, central 1e-2 (the two points give 9e-12 at M 32 and 5.5e-6 at M 96, steeper than any power of n; production runs converge at M 256, which bounds it below 1) |
+| K pass | each cut at least 10x: 75%; floor within 5 refinements: 25% (it needs a contraction near 1e-4 or better) |
+| S3 | fires (the step is refused or |F| rises) |
+| S4 (s = 1e-2) | fires: contraction at least 10 x clean |
+If K fails the 5-refinement limit at M 256, that is the result: the f64 factor is then too weak for the dd refinement at the written rate, and I report it without moving the limit.
+
+### S10 results at M 32 and M 96 (K), 2026-12-10 21:28 UTC
+| item | prediction | measured |
+|---|---|---|
+| M 32 planted: jet vs dense |r| | <= 1e-26 (1e-31 to 1e-28) | 2.2e-28 PASS |
+| M 32 planted control (x entry x (1 + 1e-9)) | about 1e-9 | 7.9e-12 (above the 1e-14 rule; my estimate was wrong, one entry of 12290 moves r less than I thought) |
+| M 32 K clean | - | 2 refinements, contraction 7.7e-10, C1 5.5e-3 -> 1.1e-4, PASS |
+| M 96 K clean, |r0|/|b| | 1e-12 to 1e-5 | 1.0e-10 |
+| M 96 K clean contraction | 2e-6 to 2e-5 | 4.3e-7 (cuts 1.2e-5, 6.4e-8, 9.8e-8; better than predicted) |
+| M 96 K clean refinements to floor | 3 (2 to 4) | 3, PASS |
+| M 96 C1 | |F| 1.6e-2 -> 1.1e-3 to 1.6e-2 | 1.64e-2 -> 1.12e-3 at scale 1, PASS |
+| M 96 K S3 | fires | |r| grows 6.7e3x per refinement, C1 |F| rises to 1.1; fires |
+| M 96 K S4 (s = 1e-2) | contraction 1e-3 to 1e-2, 7 or more refinements | 9.90e-3 every refinement (= s), floor not reached in 7, 23273x the clean contraction; C1 step becomes NaN at scale 1/32; fires |
+Timings M 96 (8 threads): columns 118 s, staircase factor 0.43 s, 0.170 GiB, K total 149 s.
+The S4 contraction equals s to three digits: the row scale is a clean planted error of known size, visible against the clean contraction of 4e-7 by four orders.
+
+### S10 M 256: Im D 0.01 does not exist on the stored state (found 2026-12-10 21:48 UTC; before any K result at M 256)
+Run 1 (R,K clean, eta 0.01) stopped by me at 657 s (my pid, K's factorization still running) because R's control returned NaN: the doubled residual of the lifted M 256 state at Im D = 0.01 overflows in segments of the 22. Probe (`s9/m256/probe_nan256.py`, residual only, 8 threads):
+| Im D | non-finite segments | non-finite entries | max finite |F| |
+|---|---|---|---|
+| 0.01 | 7, 8, 17, 18, 19, 20 | 12288 | 3.5e-1 |
+| 0.003 | 7, 18 | 4096 | 1.1e3 |
+| 0.001 | 7 | 2048 | 5.0e-2 |
+| 1e-4 | none | 0 | 1.1e-2 |
+So K (and C1) at Im D = 0.01 is undefined at M 256: the residual, hence b, the jet residual and F0, is NaN there. This is a prediction miss of mine (the M 96 lift at D 3.5 is finite at 0.01; M 256 at D 3.05 is not).
+Decision, with the reason (the residual must be finite for the checks to say anything): the M 256 runs use eta = 1e-4, the largest probed value with a finite residual. Nothing else changes: pass rules, floor, S3, S4 scale and the predictions of section 4 stand (the contraction depends on the Jacobian at the lift, which differs from the real one by O(eta)). New prediction for the M 256 K contraction at eta 1e-4: unchanged range 1e-4 to 1, central 1e-2; C1 |F0| about 1e-2 and a step ratio at most 0.5 (the lift at 1e-4 is 100x nearer the real solution than at 1e-2, so the Newton step is as at M 96 or better).
+R's control (Im D = eta moves the residual by more than 1e-6) is unchanged; at eta 1e-4 it moves it by about 1e-2 (the max finite |F| above).
+
+### Note on the M 256 eta (t5's acceptance of 21:50 UTC, recorded 2026-12-10 21:59 UTC)
+eta 1e-4 is accepted for S9: S9 tests the linear algebra, and a lift whose integration overflows cannot test it. The lifted real state is not a complex solution, so its residual grows with eta. At M 256 (D 3.05, 22 segments) the integration stops being finite between Im D 1e-4 and 1e-3 (1 bad segment at 1e-3, 2 at 3e-3, 6 of 22 at 1e-2). This bounds the step in Im D the complex sweep can take from a real start at this M. It is a finding for P3 and goes in the S9 post.
+
+### S10 M 256 run 1 (R, K clean, eta 1e-4): R PASS, K hit the 45 min cap (2026-12-10 22:34 UTC)
+R PASS (|F_c - lift(F)| 0, control 1.1e-2). K clean was killed by its timeout (exit 124) at 2700 s wall with no K output: peak RSS 1.6 GB, CPU 786%. My prediction was 1100 to 2500 s with a 10% chance of passing the cap; it is missed. The log has no per-phase print, so which phase ate the time is not measured; the Jacobian columns were 99% of the M 96 time (118 of 149 s). Scaling the M 96 columns time by n^3 (3.67^3 = 49) gives about 5800 s, so the columns phase of one factorization at M 256 is about 1.5 to 1.7 h on 8 threads. The three planned M 256 runs (K clean, S3, S4) each factor once, so about 5 h in all, or one run with three factorizations of the same state sharing nothing. No result for K at M 256 exists. I stop for t5's word on the cap (nothing over the stated cap runs without it).
