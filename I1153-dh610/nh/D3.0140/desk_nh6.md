@@ -38,3 +38,23 @@ unknowns changed, all in m_h and a_h, max change 4.612e-03: prediction 2 hit; my
 Lagrange used float D, not the exact decimals); B1 pass, model margin 5.8323e-04 (prediction 3: 5.78e-4 to 5.98e-4, hit); B2 pass, kernel
 margin 5.8323e-04, difference 6.7e-10; 1708 tilted steps (prediction 4: 1730, 1660 to 1800, hit); start |F| 5.059e-03 (prediction 5: 4.6e-3, 4.3e-3
 to 5.3e-3, hit; K3 6.75e6, in 5.8e6 to 7.0e6). Gate 1.5e-2: pass. Pilot started 16:20 UTC (unit i1153nh6p, hard stop 22:20 UTC).
+
+## Solve, measured (17:39 UTC)
+
+| call | \|F\| | cut | c = F_k / F_(k-1)^2 | Delta | \|dz\| | s |
+|---|---|---|---|---|---|---|
+| 0 | 5.06e-03 | | | 2.1246601870768784 | | |
+| 1 | 1.27e-05 | 398 | 0.496 | 2.1246568865939528 | 7.33e-01 | 1153 |
+| 2 | 3.16e-10 | 4.0e4 | 1.96 | 2.1246572503312287 | 2.13e-02 | 1158 |
+| 3 | 2.23e-17 | 1.4e7 | 223 | 2.1246572503242711 | 2.86e-06 | 1176 |
+| 4 | 3.48e-28 | 6.4e10 | 7.0e5 | 2.1246572503242711 | | 4716 total |
+
+Converged at call 4 (17:38:48, rc 0, no stop rule fired): Delta 2.1246572503242712250650592021318346075542395078334 (17 digits 2.1246572503242712),
+|F| 3.48e-28, margin 5.833e-4, 1708 steps; the converged state's own plan 1596 steps, so the replan runs (17:38:53).
+
+Scores. Prediction 5 start |F| hit (4.6e-3 predicted, 5.06e-3). 6: Delta 2.1246572 (range 2.1246570 to 2.1246574) hit; Delta0 - Delta = 2.937e-6,
+K = 3916 (3970; 3900 to 4200), the correction -2.94e-6 inside -2.9e-6 to -3.15e-6: hit. 7: |F| after call 1 1.27e-5 (1.1e-5) hit, call 2 3.16e-10 (2e-10)
+hit, call 3 2.23e-17 (1e-17) hit, converged at call 4 (p 0.55) hit; the cuts grew call to call (398, 4.0e4, 1.4e7, 6.4e10) as at 3.0145. 8: call times
+1153, 1158, 1176 s (1150 predicted) hit. 4: own plan 1596 (1580 to 1600) hit.
+9: L at 3.01425 = (D - 3)(Delta(3.0145) - Delta(3.0140)) / 0.0005 / mean Delta = 0.094134 (predicted 0.09414, range 0.09410 to 0.09417: hit); the
+formula's `formula_L(3.01425)` 0.097506; the gap -0.003372 (predicted -0.00337). The widening per step is 0.000200 (0.000199 predicted by the 0.00018, 0.00019 trend).
