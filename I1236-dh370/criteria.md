@@ -312,3 +312,131 @@ each with a ratio below 2. Caveat on how: BlockSign and Conjugate fail by the ra
 clean run at these h; the h^2 falloff does. Coupling fails by both (1.5e-4, flat). A smaller h would separate them by size
 as well, at a cost in the truncation floor of the value route (not run). KappaImag's identity with the clean run to four
 digits is the prediction (kappa does not depend on Delta).
+
+## S5 revision 1, P2e at small h (t5's order 2026-12-10 07:42 UTC, written before the run)
+
+Reason: at h = 1e-3 the value route's own truncation error (1.276e-5) is larger than the BlockSign and Conjugate defects
+(about 5.7e-6, flat in h), so only the ratio separated them. In double-double the step can be much smaller.
+
+Change: h = 2^-27 = 7.45e-9 and 2^-28 = 3.73e-9, not 1e-8 and 5e-9. A power of two makes the division by 2h exact in the
+value route (1e-8 would put an f64 rounding of 1e-16 into it, on a quantity predicted at 7e-16). Nothing else changes.
+
+Prediction. Truncation C h^2 with C = 1.276e-5 / (1e-3)^2 = 12.8 from the first run: 7.1e-16 at 2^-27 and 1.8e-16 at 2^-28,
+ratio 4.00. Rounding of the dd difference over 2h: about 1e-32 / h relative, 1.3e-24 at 2^-27 and 2.7e-24 at 2^-28, so
+three orders below the truncation and not visible in the ratio.
+
+Pass rule, clean: defect at both h below the size bound 1e-12, and the ratio of the two in [3.5, 4.5]. The bound is t5's.
+
+Controls: PeriodicCoupling (about 1.5e-4), ComplexBlockSign and ComplexConjugate (about 5.7e-6, flat in h) must fail by
+size: defect above 1e-12 at both h, with a ratio below 2. KappaImag stays the stated blind spot: its result is recorded and
+expected equal to the clean one.
+
+If the clean ratio is not 4 at these h (rounding dominates), it is reported and h is not moved further.
+
+## S6 criteria, the doubled Jacobian and Newton step (stage 3, entry points), written before the code runs
+
+Entry points `jacobian_c` and `newton_c` in `model_c.rs`: multishoot's generic `Shooting::jacobian::<Double>` and
+`newton_step::<Double>` on `ctx.shooting_c(n_im, mutate)`, exactly as `model::jacobian_in` and `newton_in` on `ctx.shooting()`.
+No new numerics: what they must show is that the series' tangent lanes and the horizon factors give a Jacobian of the
+doubled residual that is the derivative of it, and holomorphic in D.
+
+Fixture: `synth_b::<12>`, `complex_state`, n_im 0.25 (P2's).
+
+| id | check | pass rule | control (must fail) |
+|----|-------|-----------|---------------------|
+| J1 | every column of the Jacobian against the central difference of `residual_c` in that unknown (a dd two-sum step of 2^-27 and 2^-28; a sample: columns of the centre, the first, middle and last node, the right block, a_h re and im, Delta re and im) | worst column's relative defect below 1e-12 at both h and the ratio in [3.5, 4.5] | `CX_MUT_SOLVE_COUPLING`: the Delta columns (P2e saw 1.5e-4) and the a_h columns fail by size |
+| J2 | Cauchy-Riemann of the whole Jacobian: column (im part of unknown u) = i x column (re part of u), in every row but the two phase rows, for every complex unknown including Delta | `cblock_rel` below 1e-25 for every column pair (the P2b bound) | `CX_MUT_SOLVE_CONJ` and `CX_MUT_CONJ_N` fail it |
+| J3 | the real limit: at the lifted real state with n_im 0 the doubled Jacobian's real-real block equals the real `jacobian`'s, entry for entry in the columns and rows the two share (the real layout inside the doubled one), and its imaginary-real block is 0 | worst |difference| / the column's max below 1e-25, imaginary block exactly 0 | `CX_MUT_DROP_IM`: breaks the 0 imaginary block or the real-real equality |
+| N1 | `newton_c` at the complex state: F + J dz has relative size below 1e-25 of |F| (the step solves its system, in the doubled LU), and a second step from z + dz has a residual smaller than the first by a factor below 1e-3 on this fixture (the fixture is a state near the solution of nothing, so the factor is measured, not predicted, and it is a record, not a pass rule) | the first part passes | a Jacobian with a dropped column (`CX_MUT_SOLVE_COUPLING` here) does not solve its own system after the step is formed from the mutated residual; its F + J dz is still small, so this control is not expected to fire on the first part. Recorded as a blind spot. |
+
+Predictions: J1 at 2^-27 and 2^-28 about 7e-16 and 1.8e-16 (as P2e); J2 about 1e-31; J3 about 1e-31 (the real code's bits
+differ from the doubled LU's pivoting); N1's first part about 1e-30.
+If J3's real-real block differs from the real Jacobian's by more than 1e-25, I report it and stop (a case where the doubled
+system at real D is not the real system to the precision P1 gave).
+
+## S5 revision 1 result, 2026-12-10 07:50 UTC (`s5_p2e_run2.log`)
+
+| run              | defect at 2^-27 | defect at 2^-28 | ratio | pass rule (size < 1e-12, ratio 4 +- 0.5) |
+|------------------|-----------------|-----------------|-------|------------------------------------------|
+| clean            | 7.082e-16       | 1.770e-16       | 4.000 | passes (predicted 7.1e-16, 1.8e-16)      |
+| PeriodicCoupling | 1.526e-4        | 1.526e-4        | 1.000 | fails by size, flat                      |
+| ComplexBlockSign | 8.743e-6        | 8.743e-6        | 1.000 | fails by size, flat                      |
+| ComplexConjugate | 8.882e-6        | 8.882e-6        | 1.000 | fails by size, flat                      |
+| ComplexKappaImag | 7.082e-16       | 1.770e-16       | 4.000 | passes: the stated blind spot            |
+
+The prediction held to the digits quoted. The BlockSign and Conjugate defects are 8.7e-6 and 8.9e-6, not the 5.7e-6 of the
+ratio-only reading at h = 1e-3 (which mixed in the truncation error); they are flat in h to four digits.
+
+## S6 interim, 2026-12-10 08:30 UTC (`s6_jac.log`, first run): one prediction wrong, written down before any change
+
+J1 passes: worst column defect 7.082e-16 at 2^-27 and 1.770e-16 at 2^-28, ratio 4.000 (the Delta Re column dominates the
+sample, as in P2e); control PeriodicCoupling 9.411e-4 flat in h, fails by size. J2 passes clean (1.527e-30, bound 1e-25),
+the control ComplexConjugate fires (3.101e-4), and the control `CX_MUT_CONJ_N` (C2) does NOT: 1.469e-30.
+
+My table listed C2 as a J2 control. That was wrong, and the reason is general: C2 conjugates n, a constant of the
+equations, not an unknown of the state. F(z; conj n) is as holomorphic in z as F(z; n), so the columns along the state's
+unknowns satisfy Cauchy-Riemann with it too. C2 is seen by checks along D (P2b, jets in n), as P1/P2 already record.
+J2 does not see it by construction, not by luck. Revision before the rerun: J2's second control is `CX_MUT_DROP_IM`, which
+removes the imaginary parts from the equations (P2b sees it). If DROP_IM also fails to fire J2, I report that and stop.
+
+## S6 result of the first run and revision 1 (written before the rerun)
+
+First run (`s6_jac_run1.log`, 36 min, 3 of 4 tests failed on my predictions and rules, not on the code's values):
+
+| id | clean result | control result | verdict |
+|----|--------------|----------------|---------|
+| J1 | 7.082e-16, 1.770e-16, ratio 4.000 | Coupling 9.411e-4 flat | passes |
+| J2 | 1.527e-30 | SOLVE_CONJ 3.101e-4 fires; CONJ_N 1.469e-30 does not (see the interim above) | passes; control revised |
+| J3 | real-real defect 0 (bit for bit), imaginary-real block exactly 0 | DROP_IM: also 0 and 0, does not fire | clean passes; control wrong |
+| N1 | \|F + J dz\| / \|F\| = 1.231e-25 at \|F\| = 2.06e17 | not run | fails its rule (1e-25), prediction 1e-30 was wrong |
+
+J3's control: DROP_IM replaces one imaginary-part cross term by a smaller one, which is 0 at a real state with n_im 0 (P1
+recorded that this control is invisible at real D; I did not carry it over). The control that moves a real quantity is
+`CX_MUT_ULP` (C3, one product moved by an ulp: P1a's control). Revision: J3's control is ULP, expected defect > 1e-25.
+
+N1: the rule was relative to \|F\| = 2e17, the state being far from a solution, so what it measures is the dd solve's
+backward error times \|J\|\|dz\| / \|F\|, which can be far above 1e-30 with no fault of the LU. My prediction ignored the
+conditioning. Revision, pre-registered, with the original rule kept as a recorded failure and not loosened:
+ * backward error be = max\|F + J dz\| / (max\|F\| + max_i sum_j \|J_ij\| \|dz_j\|), formed in double-double;
+ * N1a: be at the complex state below 1e-27 (predicted about 1e-31);
+ * N1b: at the lifted real state with n_im 0, be of the doubled step at most 10 times the real system's be from
+   `model::newton_in::<Double>` and `model::jacobian` (the same metric, the real code as the calibration);
+ * control: dz scaled by 1 + 1e-20 in one entry must make be exceed the N1a bound by size (1e-20 x |J||dz| entry vs the
+   bound), shown by the same function.
+Speed: J1 forms the Jacobian once per mutation and reuses it for both h.
+
+## S6 run 2 (09:39 UTC), written before run 3
+
+Run 2 (`s6_jac_run2.log`, 1786 s): J1 clean 7.082e-16 / 1.770e-16 ratio 4.000, Coupling control 9.411e-4 flat; J2 clean 1.527e-30,
+ComplexConjugate 3.101e-4, DROP_IM 7.755e-3 (both fire); J3 clean 0 and 0, ULP control 2.962e-20 (fires); N1a 3.690e-32 (< 1e-27, pass).
+The N1 dz-scaling control did not fire: `dz[j] *= 1 + 1e-20` rounds to the same f64, so the control moved nothing. A fault of mine in
+the control, not of the check. Revision 2: the move goes into the low part, `lo += hi * 1e-20`. Prediction: backward error about
+1e-20 / (number of terms in the row sum) >= 1e-24, above the 1e-27 bound. N1b then runs for the first time.
+
+## S6 run 3 result and revision 3 (09:54 UTC), written before run 4
+
+Run 3 (`s6_n1_run3.log`, 384 s): the control with the move 1e-20 (in the low part) gave backward error 1.275e-28, 3500 times the clean
+3.69e-32 and still below the 1e-27 bound. The assert stopped the test before N1b ran. My prediction of 1e-24 or more ignored the
+denominator (max|F| 2e17 and the row sums). The failure of that rule stays recorded. Backward error is linear in the move, so
+revision 3 moves the entry by 1e-14 (relative, low part), predicting 1.3e-22, above the unchanged 1e-27 bound. The control's
+assert goes after N1b so that N1b is measured in either case.
+
+## S6 result (10:12 UTC)
+
+| check | result | rule | verdict |
+|---|---|---|---|
+| J1 columns vs dd central difference, h 2^-27, 2^-28 | 7.082e-16, 1.770e-16, ratio 4.000 | < 1e-12, ratio 4 +- 0.5 | pass |
+| J1 control PeriodicCoupling | 9.411e-4 at both h | fails by size | fires |
+| J2 Cauchy-Riemann of the Jacobian | 1.527e-30 | < 1e-25 | pass |
+| J2 controls ComplexConjugate, DROP_IM | 3.101e-4, 7.755e-3 | fail by size | both fire |
+| J3 doubled real-real block vs real Jacobian | 0 (bit for bit); imaginary-real block 0 | exact | pass |
+| J3 control ULP | 2.962e-20 | > 1e-25 | fires |
+| N1a backward error, complex state | 3.690e-32 (|F| 2.062e17) | < 1e-27 | pass |
+| N1 control, dz entry moved 1e-14 | 1.275e-22 (predicted 1.3e-22) | > 1e-27 | fires |
+| N1b lifted real state, doubled / real | 1.852e-32 / 2.025e-32, ratio 0.914 | <= 10 | pass |
+
+Rules that failed on the way and stay recorded: N1's first rule (residual / |F| < 1e-25: 1.231e-25), J2's CONJ_N control, J3's DROP_IM
+control, N1's 1e-20 control (1.275e-28, below the 1e-27 bound). The two first control failures are predictions of mine that were
+wrong (n is a constant of the equations, so F stays holomorphic in the unknowns; DROP_IM's cross term is 0 at n_im 0).
+Recorded only: one full Newton step from this synthetic state raises |F| from 2.062e17 to 3.586e22 (factor 1.7e5). The state is not
+near a solution; the check is the step's backward error, not its progress. The real system at the lifted state was not stepped.

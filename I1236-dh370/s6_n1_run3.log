@@ -1,0 +1,21 @@
+   Compiling hpkernel v0.1.0 (/home/nathan/Source/choptuik-1236/hp)
+    Finished `dev-o1` profile [optimized] target(s) in 8m 40s
+     Running unittests src/lib.rs (target-o1/dev-o1/deps/_hpkernel-d2b3d2553c137db7)
+
+running 1 test
+test model_c::tests::n1_synth ... F1 N1a complex state: backward error 3.690e-32 (|F| 2.062e17)
+F1 N1 control (dz[209] x (1 + 1e-20)): backward error 1.275e-28
+
+thread 'model_c::tests::n1_synth' (2584926) panicked at src/model_c.rs:1508:9:
+the control must exceed the N1a bound
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    model_c::tests::n1_synth
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 92 filtered out; finished in 384.44s
+
+error: test failed, to rerun pass `--lib`

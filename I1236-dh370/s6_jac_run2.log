@@ -1,0 +1,31 @@
+   Compiling hpkernel v0.1.0 (/home/nathan/Source/choptuik-1236/hp)
+    Finished `dev-o1` profile [optimized] target(s) in 20m 11s
+     Running unittests src/lib.rs (target-o1/dev-o1/deps/_hpkernel-d2b3d2553c137db7)
+
+running 4 tests
+test model_c::tests::j1_synth ... F1 J1 columns vs central difference: h=7.450580596923828e-9 7.082e-16, h=3.725290298461914e-9 1.770e-16, ratio 4.000
+F1 J1 control PeriodicCoupling: 9.411e-4, 9.411e-4
+ok
+test model_c::tests::j2_synth ... F1 J2 Cauchy-Riemann of the Jacobian: worst block rel 1.527e-30
+F1 J2 ComplexConjugate: worst block rel 3.101e-4
+F1 J2 C1: worst block rel 7.755e-3
+ok
+test model_c::tests::j3_synth ... F1 J3 mutate 0: worst real-real defect 0.000e0, imaginary-real block max 0.000e0
+F1 J3 mutate 3: worst real-real defect 2.962e-20, imaginary-real block max 0.000e0
+ok
+test model_c::tests::n1_synth ... F1 N1a complex state: backward error 3.690e-32 (|F| 2.062e17)
+F1 N1 control (dz[209] x (1 + 1e-20)): backward error 3.690e-32
+
+thread 'model_c::tests::n1_synth' (2583456) panicked at src/model_c.rs:1507:9:
+the control must exceed the N1a bound
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    model_c::tests::n1_synth
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 89 filtered out; finished in 1786.12s
+
+error: test failed, to rerun pass `--lib`
