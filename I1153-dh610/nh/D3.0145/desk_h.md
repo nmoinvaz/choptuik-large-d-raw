@@ -28,7 +28,7 @@ the k >= 200 floor of a_h is 1.9e-7 to 3.0e-7 (a flat floor, not a decaying tail
    is the horizon block.
 7. No variant passes the bar (the start stays above 1.5e-2): confidence 65%.
 
-## Result (14:35 UTC; `desk_h.py make`, `run_desk_h.sh`, `desk_h.py table`; control `selftest --mutate low` exits 1)
+## Result (14:33 UTC; `desk_h.py make`, `run_desk_h.sh`, `desk_h.py table`; control `selftest --mutate low` exits 1)
 
 Same plan (1684 steps) in every row. Unchanged elsewhere: the largest block outside the horizon is block 6, 3.838e-3.
 
@@ -62,5 +62,4 @@ uncorrelated amplitude by sqrt(19) = 4.4.
 | 5 | H3 horizon 0.05 to 2 | miss: 2.4e-5 (the residual moves to block 20, 4.1e-3) |
 | 6 | largest other block is block 6 to 5%, overall max is horizon | hit for H0, H1 (overall max is block 6), H2; H3 differs |
 | 7 | no variant passes | miss: all four pass |
-I underrated how much the amplitude of the high harmonics alone set the residual: its size was set by the 4-6x growth of the
-noise-like floor under the parabola, and the signed values' rotation did not matter beyond it.
+The residual's size followed the amplitude of the high harmonics: the 4-6x growth of the noise-like floor under the parabola. Which of a_h and m_h carries it is not separated (no variant changes one alone).
