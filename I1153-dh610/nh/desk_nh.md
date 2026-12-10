@@ -57,3 +57,10 @@ Last-D replan (`run_nh4_replan.sh`, the march's own step, `pilot.py --replan --t
 | 7. the old chart's Delta error | no old-chart solve at 3.0150 exists to compare | not scored |
 
 Reading: t5's test is answered the other way round from the prediction: call 1 cut |F| by only 1.7, yet the full step was a contraction and the quadratic regime then set in at once (c 117 at call 1, 2.35e-3 at call 2). The old chart's start needed lam 0.125 and its full step gave |F| 296. The nh start at the same |F| lets the full Newton step through.
+
+## Rule for the next D (t5, 2026-12-10 14:33 UTC)
+
+The predictor holds the horizon data's harmonics k >= 60 (a_h and m_h) at the last converged state: the parabola for everything else
+(`march_rn.py --build ... --hold_k 60`). Reason: these harmonics are noise-like in D, and the parabola's weights at the next D
+(3, -3, 1) multiply their amplitude by sqrt(19) = 4.4; with them plain, the start of D 3.0145 had |F| 15.5 (horizon block 15.5) instead
+of the 4.1e-3 that K3 x P3 predicted. Desk check: `D3.0145/desk_h.md`.
