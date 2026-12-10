@@ -50,3 +50,15 @@ Reading of t5's rule: the monitor stops on any accepted call above 1e-25 that cu
 dh170c's D 5.0 round, #1231 comment of 10:48 UTC, which stopped on damped calls the same way). The M 192 stops are all on damped steps, so under a lam 1-only reading they would have run on.
 The M 128 points never met the rule. States: `states/` (the converged M 128 states and the leftover checkpoints); the M 192 checkpoints stay in
 `~/Source/choptuik-i1153m3/hp/data/lowD_states` (they were advanced by the accepted steps before each stop).
+
+## D 3.72 M 192 at ks 1200, f64 Jacobian (t5's order of 12:41 UTC)
+Start |F| 2.2e-11 (block 13). Calls (8 threads, alone, wall 716 s of the 4000 s limit, peak RSS 1.95 GB):
+
+| call | \|F\| before | lam | \|dz\| | Delta | time |
+|---|---|---|---|---|---|
+| 1 | 2.20e-11 | 1 | 1.13e-8 | 3.466142309287590 | 129 s |
+| 2 | 1.87e-13 | 0.0625 | 1.29e-8 | 3.466142309287568 | 279 s |
+| 3 | 1.75e-13 | 0.0039 | 9.1e-8 | 3.466142309287565 | 303 s |
+
+Call 1 cut |F| 118x. Call 2's step was cut to 1/16 and cut |F| 1.07x, so the stop rule fired at call 3's start (|F| above 1e-25, cut under 10x).
+Pass 1 (to 1e-14) was not reached. Desk prediction (call 1 cuts 1e3 or more: missed, 118x; call time 350 s: call 1 was 129 s, calls 2-3 279-303 s).
