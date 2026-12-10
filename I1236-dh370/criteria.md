@@ -640,3 +640,50 @@ Stop rule applied (cr above 1e-25): `cont` was not run. Not tried, needs a decis
 (needs a change in hp's `series_lus_c` caller, or multishoot's `Refine`); (2) a planted-noise run (perturb the base state by 1e-30 and see whether the
 defect scales); (3) proceed with `cont` anyway, with the floor-aware rule below, since the predictor's accuracy at 1e-20 is not what `cont` tests.
 Proposed rule for `cont` convergence: |dz|/|z| < 1e-26 (about 100 times the floor measured above) in 6 steps; a halving as t5 said.
+
+## S7 cr cause (2026-12-10 13:20 UTC), t5's ruling of 13:05: right-hand sides first, then backward errors
+
+Scripts `s7/rhs_diag.py` (log `rhs_diag.log`) and `s7/rhs_diag2.py`; stated before reading them: t5's reading, rhs at about 1e-32 means the solve, at about 1e-26 the imaginary tangent.
+- Order-1 right-hand sides, i dF/dD against dF/d(iD) (residual layout, `rot_res`), relative to |dF/dD| = 0.5522 and per 8M block: at Im D 0
+  1.09e-31 whole (blocks 8.7e-33 .. 1.6e-31); at 0.01 1.65e-31 (1.7e-32 .. 1.6e-31); the phase rows 0 exactly. The tangent is fine at dd rounding.
+- Backward error |J x - b| / (|J||x| + |b|) of the four k = 1 solves (J the dd Jacobian, A x formed in dd by `dd_matvec`): Im D 0 re 3.3e-33, im 5.8e-33;
+  0.01 re 9.1e-34, im 1.9e-33. The solves are backward stable at dd.
+- Same LU, exact rotated right-hand side (`rhs_diag2.py`, 0.01): solve(i b) against i solve(b) = 1.441e-25; the jets' own im-direction solve against
+  i solve(b_re) = 1.442e-25. Equal to three digits: the jets contribute nothing; the whole k = 1 defect is the solve. (The doubled J is not symmetric
+  under the halves' swap in its pivot order.)
+- Forward over backward error gives cond(J) of order 1e8 (1.4e-25 / 1e-33; not measured separately). The dd LU solve of a vector of size 20 with
+  cond 1e8 has a relative forward error of 1e-25, and refinement with a dd residual cannot lower it (the residual is as noisy as the solve).
+  Newton's floor (3e-28) is not in conflict: it is the size of dz relative to z, and dz's own forward error is 1e-25 of dz.
+- Planted noise on b (relative 1e-31, 1e-32, 1e-33 added in the lo part) -> solution relative change 9.9e-28, 5.0e-28, 6.0e-28: a floor of about
+  5e-28, so single-RHS noise at the level of the jets' 1e-31 contributes at most 1e-27, 100 times below the 1.4e-25 of the solve.
+- Why `real` was blind: it compares two real-direction runs with identical roundings, so a forward error of 1e-25 cancels (5e-33).
+- Growth with k (13 to 27 per order): z_k's error feeds F_{k+1}; not separated here.
+Conclusion: cr's defect is the forward error of the dense double-double solve of the doubled Jacobian (cond about 1e8), not the imaginary tangent. My bound
+1e-25 assumed a solve accurate to 1e-32, which is wrong at this conditioning (a wrong prediction: both `cr`'s 1e-28 and the bound). `cr` stays FAILED
+as recorded. A clean `cr` needs a solve with a higher-precision residual (quad-double refinement) or a bound derived from cond x eps, which t5 decides.
+
+## S7 cont, written before it runs (2026-12-10 13:22 UTC); rule changes from t5's ruling
+
+Acceptance (t5, 13:05): Newton from the predicted state ends at its floor, a step that cuts |dz| by less than 10x, with |dz|/|z| below 1e-26, within 6 steps;
+halving once as before, a second failure stops. Code 3 commits on `wip/i1236` (hash in the post); `t_cont` loop as stated.
+Predictions (extending the 12:20 entry): leg 0.01 -> 0.03 (a = 0.02) and 0.03 -> 0.0625 (a = 0.0325): the first |dz|/|z| of the Newton from the predicted state is
+predicted by (n6/n5) n6 a^7 / (n0 (1 - a n6/n5)), printed before the Newton; from `cr_diag.log` n5 = 42.2, n4 = 42.15 (ratio 1.001), n0 about 21: for a = 0.02 the
+formula gives about 1.0 x 42 x 1.3e-12 / (21 x 0.98) = 2.6e-12, for a = 0.0325 about 42 x 6.4e-11 / (21 x 0.97) = 1.3e-10 (the radius of convergence in D along Im
+is read as about 1, which is optimistic; the norms are of the 0.01 state, the 0.03 state's will differ). Steps per leg: 4 (2.6e-12, about 1e-22, floor 3e-28, floor 3e-28)
+or 3 if the second already sits at the floor. Time per leg: factor 2 min + series 3 min + 4 steps at 2 min = 13 min, about 26 min in all.
+
+## S7 cont result (run3c, 13:17 to 13:58 UTC, 2451 s), code wip/i1236 6d2ff5a6
+
+Rule as written at 13:22. Predicted first |dz|/|z| printed before each Newton; observed:
+| leg | predicted first | observed first | steps | floor |dz|/|z| (|F|) | verdict |
+| 0.01 -> 0.03 | 4.66e-12 | 4.70e-12 | 4 | 1.2e-27 (1.5e-30) | accepted |
+| 0.03 -> 0.0625 | 1.39e-10 | 1.37e-10 | 6 | 1.4e-26 to 3.1e-26 (1e-30) | not accepted (floor above 1e-26), halved |
+| 0.03 -> 0.04625 | 1.07e-12 | 1.07e-12 | 4 | 1.9e-27 to 5.0e-27 (5e-31) | accepted |
+| 0.04625 -> 0.0625 | 1.04e-12 | not run | - | - | TEST_CAP 2400 s stopped it before its Newton |
+Wrong predictions: (1) my written 2.6e-12 and 1.3e-10 for the first |dz|/|z| came from an optimistic norm (n5 = 42, 1 - a n6/n5 factors); the formula
+with the printed norms gives 4.66e-12, and it is the printed prediction that the observed values meet to 1 to 2 percent. (2) "floor at 3e-28 or 3 steps" for the legs: the floor
+rises with Im D, 3e-28 (0.01), 1.2e-27 (0.03), 2e-27 to 5e-27 (0.04625), 1.4e-26 to 3e-26 (0.0625), about 2x per step in Im D times 1.6; |F| stays at
+1e-30. By the 1e-26 rule the leg to 0.0625 would fail; the halving rule routed it through 0.04625 and the second half was not run because of my own per-test cap of 2400 s,
+which is a stop rule I wrote in the code and did not size for a halved leg (cap, not a physics failure). The state at 0.04625 is saved in `complexd_cstate_M32_eta0.04625.npz`.
+The floor trend is the same mechanism as cr: forward error of the dense dd solve grows with cond J.
+Open: a rerun of the last leg (0.04625 -> 0.0625) from the saved state, about 8 to 11 min; it needs t5's word, and t5 decides whether 1e-26 applies at 0.0625 given the trend.

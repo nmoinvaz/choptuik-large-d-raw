@@ -1,0 +1,22 @@
+import os, sys, time
+sys.path.insert(0, os.path.expanduser("~/Source/choptuik-1236/hp"))
+exec(open("rhs_diag.py").read().split("rhs = {}")[0])
+eta = 0.01
+ch, cl = np.asarray(d["zh"]), np.asarray(d["zl"])
+Hr, Lr = s.residual_jet_c([ch], [cl], 2, eta, 0.0, 0, 0)
+Hi, Li = s.residual_jet_c([ch], [cl], 2, eta, 0.0, 1, 0)
+s.factor_c(ch, cl, eta, 0.0)
+bh, bl = -np.asarray(Hr[1]), -np.asarray(Lr[1])
+xh, xl = map(np.asarray, s.lu_solve(bh, bl))
+rbh, rbl = rot_res(bh, bl)
+xrh, xrl = map(np.asarray, s.lu_solve(rbh, rbl))
+ih, il = map(np.asarray, s.lu_solve(-np.asarray(Hi[1]), -np.asarray(Li[1])))
+exh, exl = cd.rotate(xh, xl, s, M, 1)
+rel = lambda ah, al, bh_, bl_: cc.rel(ah, al, bh_, bl_)
+print(f"eta {eta}: solve(i b) against i solve(b) (same LU, exact rotated rhs): {rel(xrh, xrl, exh, exl):.3e}", flush=True)
+print(f"eta {eta}: im-direction jets' solve against i solve(b_re): {rel(ih, il, exh, exl):.3e}", flush=True)
+rng = np.random.default_rng(7)
+for lev in (1e-31, 1e-32, 1e-33):
+    nh, nl = dd_add(bh, bl, bh * lev * rng.standard_normal(bh.shape), np.zeros_like(bh))
+    yh, yl = map(np.asarray, s.lu_solve(nh, nl))
+    print(f"eta {eta}: planted relative noise {lev:.0e} on b -> solution relative change {rel(yh, yl, xh, xl):.3e}", flush=True)
