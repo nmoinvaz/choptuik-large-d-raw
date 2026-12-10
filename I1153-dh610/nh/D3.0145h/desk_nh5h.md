@@ -20,3 +20,16 @@ Predictions 2-8 of `../D3.0145/desk_nh5.md` stand for the solve (same recipe, ru
 ## Build, measured (14:37 UTC; `run.out`, `nh3145h_build.out`, `nh3145p_build.out`)
 
 Controls: sign rc 1 (B1 -1.37e-02), zero rc 1 (B1 -2.00e-03), plain parabola rc 0 with |F| 1.550e+01 (as the 3.0145 build, Delta0 the same digits). Build: HOLD pass (Delta0 2.1316892765082813598676521305669391167480997639201, bit for bit the plain parabola's; 640 unknowns changed, all in m_h and a_h; max change 3.810e-03); B1 pass, model margin 5.8752e-04; B2 pass, kernel margin 5.8752e-04 (difference 2.1e-11); 1684 steps; start |F| 4.125e-03 (bar 1.5e-2: pass). Predictions 1-4 hit (margin inside the range, start |F| 4.125e-3 in 4.0e-3 to 4.3e-3).
+
+## Solve, measured (15:36 UTC)
+
+| call | \|F\| | cut | c_k = F_k / F_(k-1)^2 | Delta | \|dz\| |
+|---|---|---|---|---|---|
+| 0 | 4.12e-03 | | | 2.1316892765082813 | |
+| 1 | 9.25e-06 | 445 | 0.545 | 2.1316861306531636 | 5.09e-01 |
+| 2 | 1.54e-10 | 6.0e4 | 1.80 | 2.1316864635232080 | 1.74e-02 |
+| 3 | 1.07e-17 | 1.4e7 | 451 | 2.1316864635191637 | 1.91e-06 |
+
+The guard stopped the pilot at 15:35:33 (call 3: c = 451 above 10 c_1 = 5.45, |F| 1.07e-17 above 1e-20), killing call 4 at its start (checkpoint
+`nh3145h_D3.0145_M320_ckpt.npz`, state 3). Not resumed: the order's rule says stop. Scores: call 1 cut (1.7 predicted, 445 measured) missed;
+|F| after call 2 (1.4e-8, range 1e-9 to 6e-7; measured 1.5e-10) missed, better; Delta after call 1 in range (2.131684 to 2.131689).
