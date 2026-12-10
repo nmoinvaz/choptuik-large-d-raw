@@ -25,3 +25,12 @@ Scripts `run_nh7_build.sh`, `run_nh7_pilot.sh` (floor rule `--floor_cut 10` with
 9. Local exponent L at the midpoint 3.01375 (neighbouring points 3.0140 and 3.0135): the formula `formula_L(3.01375)` = 0.095996 (computed); measured gaps (L minus
    formula) at 3.01475 and 3.01425: -0.003172, -0.003372; the widening per step 0.000200, so -0.00358 (-0.00356 to -0.00360) at 3.01375: **L 0.09241 (0.09239 to 0.09243)**.
    It follows from prediction 6's Delta (L from Delta 2.11752967: 0.092409; the gap trend gives 0.092421).
+
+## Build, measured (17:59 UTC; `run.out`, `nh3135_build.out`, `nh3135p_build.out`; hp rev b0688f8c)
+
+`floor_cut_check.py` (main b81c5abaa's pilot.py and check, kernel kept): rc 0, and `--mutate=off`, `on`, `nodz` each rc 1, before the pilot (prediction 1, the check part: hit).
+Controls: sign rc 1 (B1 -1.41e-02), zero rc 1 (B1 -2.10e-03), plain parabola rc 0 with |F| 1.414e+04 (prediction 1: 3e4, range 3e3 to 1e6: hit). Build: HOLD pass, Delta0
+2.1175327180447083243593284481080760735976978772213 bit for bit the plain parabola's (2.1175327180447083 predicted: hit; 640 unknowns changed, all in m_h and a_h, max change 5.285e-03:
+prediction 2, 3e-3 to 6e-3: hit); B1 pass, model margin 5.8773e-04 (prediction 3: 5.79e-4, range 5.74e-4 to 5.84e-4: missed, it rose 4.5e-6 where I extended the fall of 4.3e-6);
+B2 pass, kernel margin 5.8773e-04, difference 7.7e-10; 1721 tilted steps (prediction 4: 1730, 1690 to 1790: hit); start |F| 6.273e-03 (prediction 5: 5.9e-3, range 5.1e-3 to 7.1e-3: hit;
+K3 8.36e6, in 6.8e6 to 9.5e6). Gate 1.5e-2: pass. Pilot started 17:59 UTC (unit i1153nh7p).
