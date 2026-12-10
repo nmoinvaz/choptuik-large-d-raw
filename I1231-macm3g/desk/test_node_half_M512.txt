@@ -1,0 +1,64 @@
+== inputs/lift1231_p1_D3.068750_M512
+D 3.06875 M 512 ks 250 |F| 2.10e-26 largest block 0 of 0..20; tail_c 7.8e-43 tail_h 6.7e-92
+  per block max |F|: 2.1e-26 8.7e-32 2.7e-31 8.1e-31 1.6e-30 5.1e-30 1.2e-29 2.9e-30 1.9e-30 1.5e-30 1.1e-30 9.5e-31 1.3e-30 1.4e-30 1.1e-30 1.1e-30 8.9e-31 8.5e-31 9.3e-31 1.3e-30 1.4e-30
+  block 0: centre series -> node 0 (x 0 .. 0.000313)
+    p: max 1.87e-26  peak harmonic 145  share of squared amplitudes above k = M/4 0.758
+    m: max 2.10e-26  peak harmonic 31  share of squared amplitudes above k = M/4 0.616
+    a: max 3.66e-29  peak harmonic 146  share of squared amplitudes above k = M/4 0.810
+    c: max 3.08e-33  peak harmonic 398  share of squared amplitudes above k = M/4 0.791
+  block 20: node 19 (x 0.975) -> horizon series (x 0.975 .. 1)
+    p: max 2.28e-31  peak harmonic 1  share of squared amplitudes above k = M/4 0.010
+    m: max 1.37e-30  peak harmonic 11  share of squared amplitudes above k = M/4 0.373
+    a: max 6.16e-32  peak harmonic 0  share of squared amplitudes above k = M/4 0.785
+    c: max 6.16e-33  peak harmonic 324  share of squared amplitudes above k = M/4 0.797
+== test/nh_s5
+D 3.06875 M 512 ks 250 |F| 2.10e-26 largest block 1 of 0..21; tail_c 2.5e-72 tail_h 6.7e-92
+  per block max |F|: 1.3e-33 2.1e-26 8.7e-32 2.7e-31 8.1e-31 1.6e-30 5.1e-30 1.2e-29 2.9e-30 1.9e-30 1.5e-30 1.1e-30 9.5e-31 1.3e-30 1.4e-30 1.1e-30 1.1e-30 8.9e-31 8.5e-31 9.3e-31 1.3e-30 1.4e-30
+  block 0: centre series -> node 0 (x 0 .. 0.0001565)
+    p: max 1.25e-33  peak harmonic 89  share of squared amplitudes above k = M/4 0.748
+    m: max 7.70e-34  peak harmonic 443  share of squared amplitudes above k = M/4 0.767
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3g/tools/block_content.py", line 110, in <module>
+    print(f"    {f}: max {v['max']:.2e}  peak harmonic {v['k_peak']}  share of squared amplitudes above k = M/4 {sh:.3f}")
+                                                                                                                ^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__
+== test/nh_s10
+D 3.06875 M 512 ks 250 |F| 2.10e-26 largest block 1 of 0..21; tail_c 2.5e-72 tail_h 6.7e-92
+  per block max |F|: 1.3e-33 2.1e-26 8.7e-32 2.7e-31 8.1e-31 1.6e-30 5.1e-30 1.2e-29 2.9e-30 1.9e-30 1.5e-30 1.1e-30 9.5e-31 1.3e-30 1.4e-30 1.1e-30 1.1e-30 8.9e-31 8.5e-31 9.3e-31 1.3e-30 1.4e-30
+  block 0: centre series -> node 0 (x 0 .. 0.0001565)
+    p: max 1.25e-33  peak harmonic 89  share of squared amplitudes above k = M/4 0.748
+    m: max 7.70e-34  peak harmonic 443  share of squared amplitudes above k = M/4 0.767
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3g/tools/block_content.py", line 110, in <module>
+    print(f"    {f}: max {v['max']:.2e}  peak harmonic {v['k_peak']}  share of squared amplitudes above k = M/4 {sh:.3f}")
+                                                                                                                ^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__
+== test/nh_s20
+D 3.06875 M 512 ks 250 |F| 2.10e-26 largest block 1 of 0..21; tail_c 2.5e-72 tail_h 6.7e-92
+  per block max |F|: 1.3e-33 2.1e-26 8.7e-32 2.7e-31 8.1e-31 1.6e-30 5.1e-30 1.2e-29 2.9e-30 1.9e-30 1.5e-30 1.1e-30 9.5e-31 1.3e-30 1.4e-30 1.1e-30 1.1e-30 8.9e-31 8.5e-31 9.3e-31 1.3e-30 1.4e-30
+  block 0: centre series -> node 0 (x 0 .. 0.0001565)
+    p: max 1.25e-33  peak harmonic 89  share of squared amplitudes above k = M/4 0.748
+    m: max 7.70e-34  peak harmonic 443  share of squared amplitudes above k = M/4 0.767
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3g/tools/block_content.py", line 110, in <module>
+    print(f"    {f}: max {v['max']:.2e}  peak harmonic {v['k_peak']}  share of squared amplitudes above k = M/4 {sh:.3f}")
+                                                                                                                ^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__
+== test/nh_ctl
+D 3.06875 M 512 ks 250 |F| 1.39e-05 largest block 1 of 0..21; tail_c 2.5e-72 tail_h 6.7e-92
+  per block max |F|: 7.0e-06 1.4e-05 8.7e-32 2.7e-31 8.1e-31 1.6e-30 5.1e-30 1.2e-29 2.9e-30 1.9e-30 1.5e-30 1.1e-30 9.5e-31 1.3e-30 1.4e-30 1.1e-30 1.1e-30 8.9e-31 8.5e-31 9.3e-31 1.3e-30 1.4e-30
+  block 0: centre series -> node 0 (x 0 .. 0.0001565)
+    p: max 7.04e-06  peak harmonic 1  share of squared amplitudes above k = M/4 0.000
+    m: max 7.02e-06  peak harmonic 1  share of squared amplitudes above k = M/4 0.000
+    a: max 4.79e-07  peak harmonic 0  share of squared amplitudes above k = M/4 0.000
+    c: max 2.23e-09  peak harmonic 0  share of squared amplitudes above k = M/4 0.001
+  block 1: node 0 -> node 1 (x 0.0001565 .. 0.000313)
+    p: max 1.39e-05  peak harmonic 1  share of squared amplitudes above k = M/4 0.000
+    m: max 1.39e-05  peak harmonic 1  share of squared amplitudes above k = M/4 0.000
+    a: max 1.90e-06  peak harmonic 0  share of squared amplitudes above k = M/4 0.000
+    c: max 8.91e-09  peak harmonic 0  share of squared amplitudes above k = M/4 0.001
+  block 21: node 20 (x 0.975) -> horizon series (x 0.975 .. 1)
+    p: max 2.28e-31  peak harmonic 1  share of squared amplitudes above k = M/4 0.010
+    m: max 1.37e-30  peak harmonic 11  share of squared amplitudes above k = M/4 0.373
+    a: max 6.16e-32  peak harmonic 0  share of squared amplitudes above k = M/4 0.785
+    c: max 6.16e-33  peak harmonic 324  share of squared amplitudes above k = M/4 0.797

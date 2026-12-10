@@ -12,3 +12,6 @@ Where the 2.1e-26 sits (tools/block_content.py on the pass-1 state, desk/block_c
 - tail_c 7.8e-43, tail_h 6.7e-92, ratio_c 0.330, ratio_h 0.420; fail_tails reading "none".
 - the M 384 state for comparison: |F| 1.9e-29, block 0 7.0e-30, ratio_c 0.365, ratio_h 0.404.
 So the residual that blocks pass 2 is in the centre block, 3000x larger than M 384's, with the horizon end well inside its radius (ratio_h 0.42). A node at 0.95 does not change it.
+
+## Node x0/2 test (2026-12-10 17:5x UTC, order of 17:23 UTC)
+Predictions: desk/predict_node_half_M512.md; result: desk/result_node_half_M512.md. The new block 0 falls to 1.3e-33, but the 2.1e-26 moves intact into the integration block next to it (same p and m values to six digits, same harmonics, independent of 5, 10 or 20 steps); the max |F| stays 2.0955e-26. Control (1.0001 x the position) 1.4e-5. The lift was not run.
