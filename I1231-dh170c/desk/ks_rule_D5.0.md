@@ -5,7 +5,7 @@
 |---|---|---|---|---|---|---|
 | M 128 call-13 checkpoint | 1.38e-06 | 1.66e-08 | 6.90e-11 | 1.95e-11 | 3.23e-11, 3.71e-11, 1.95e-11 (3.71e-11) | **0.8738** |
 | M 96 start state of the lift (converged, dh170b) | 3.18e-24 | 5.78e-36 | 1.35e-44 | 4.10e-47 | 1.47e-46, 8.28e-47, 4.10e-47 (1.47e-46) | 0.5984 |
-(M 128 is not monotone: the last three orders are 3.2, 3.7, 1.95e-11. The 0.1 to 0.2 spread of the ratio between neighbouring windows is: orders 100-150 0.914, 150-200 0.874.)
+(M 128 is not monotone: the last three orders are 3.2, 3.7, 1.95e-11. The ratio over orders 100 to 150 is 0.914 and over 150 to 200 0.874, so it falls with the order.)
 
 ## The rule applied
 - r = 0.8738 is below 0.9: the branch "converging, too slowly for ks 200".
