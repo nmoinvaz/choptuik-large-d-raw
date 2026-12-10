@@ -1,0 +1,8 @@
+# 2026-12-10 17:29:48 UTC start, pred 4000 s, limit 8000 s
+# caffeinate -is nice -n 10 /Users/nathan/Source/venv-macm3-i1236/bin/python -u highm_check.py lift --M=512 --start=/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3g/inputs/lift1231_nodehalf_D3.068750_M512_start.npz --threads=8 --tag=lift1231h --out=/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3g/out/lift_D3.06875.jsonl --no_dtau_timing --no_replan=1 --it_max=3 --accept=1e-25 --floor_ratio=0.1 --jac=f64
+hpkernel /Users/nathan/Source/venv-macm3-i1236/lib/python3.14/site-packages/hpkernel/_hpkernel.cpython-314-darwin.so, built 2026-12-10 16:11 UTC
+D 3.06875 M 512: L 45057, steps 1133, start |F| 2.1e-26
+D 3.06875 M 512: Newton call 1 of at most 3
+  newton 0: |F| 2.10e-26 |dz| 7.60e-14 lam 0.00195 dDelta -1.20e-31 Delta 2.610334178842134 piv 3.7e-11..1.7e+02  t 3006.5s
+D 3.06875 M 512: Newton call 2 of at most 3
+# STOP by macm3 2026-12-10 18:20:40 UTC: call 1 |F| 2.10e-26 -> 2.10e-26 (lam 0.00195, max|dz| 7.6e-14): cut under 10x, max|dz| <= 1e-12, below 1e-25 (t5's floor rule); call 2 not run

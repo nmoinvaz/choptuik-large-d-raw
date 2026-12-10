@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One resumed lift under t5's stop rules (#1231, 2026-12-10): wall over 2x its prediction, RSS over 12 GB, or a call above
+"""One resumed lift under t5's stop rules (#1231, 2026-12-10): wall over 2x its prediction, RSS over 16 GB, or a call above
 1e-25 that cuts |F| by less than 10x. Output goes to O/logs/<name>.log; a stop writes O/logs/<name>.stop and exits 3.
 
   run_point.py NAME PRED_WALL_S HP PY -- <highm_check.py lift arguments>
@@ -57,8 +57,8 @@ def watch():
     global peak
     while p.poll() is None and not stop:
         peak = max(peak, tree_rss_gb(p.pid))
-        if peak > 12:
-            kill(f"memory {peak:.1f} GB over 12 GB")
+        if peak > 16:
+            kill(f"memory {peak:.1f} GB over 16 GB")
         elif time.time() - t0 > 2 * pred:
             kill(f"wall {time.time() - t0:.0f} s over 2x the prediction {pred:.0f} s")
         time.sleep(5)

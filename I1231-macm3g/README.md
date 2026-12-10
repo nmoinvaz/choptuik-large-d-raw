@@ -15,3 +15,6 @@ So the residual that blocks pass 2 is in the centre block, 3000x larger than M 3
 
 ## Node x0/2 test (2026-12-10 17:5x UTC, order of 17:23 UTC)
 Predictions: desk/predict_node_half_M512.md; result: desk/result_node_half_M512.md. The new block 0 falls to 1.3e-33, but the 2.1e-26 moves intact into the integration block next to it (same p and m values to six digits, same harmonics, independent of 5, 10 or 20 steps); the max |F| stays 2.0955e-26. Control (1.0001 x the position) 1.4e-5. The lift was not run.
+
+## Pass 2 from the new-node state (2026-12-10 17:29-18:20 UTC, order of 17:28 UTC)
+Predictions desk/predict_pass2_nodehalf_M512.md, result desk/result_pass2_nodehalf_M512.md. Call 1: |F| 2.10e-26 -> 2.10e-26 (lam 0.00195, max|dz| 7.6e-14), 3006.5 s, 1133 steps; stopped by the floor rule, no points row written. Delta(512) - Delta(384) = -1.70e-15. Status: the lift is not accepted as converged below 2.1e-26 (the floor); the row stays provisional.
