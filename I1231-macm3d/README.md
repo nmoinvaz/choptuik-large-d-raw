@@ -75,3 +75,14 @@ Lift from `inputs/lift1231_D3.7200_M160.npz` with the 13 nodes plus 0.9 (`tools/
 Delta 3.4661423092873025 + 7.325e-18, wall 363 s at 8 threads (predicted 2200 s), peak RSS 1.05 GB, ratio_h at 0.9 0.362 (`fail_tails_n9_M192.jsonl`), tail_h 4e-263.
 Delta(192) - Delta(160) = +2.95e-19 (predicted 1e-16, range 1e-17..1e-15: missed, below range), table err 1.3e-9. Posted on #1231 (`tools/post_node9.py`, `desk/post_D3.72_n9.txt`).
 The other five (`desk/pred_M192_node09_five.md`) run in two lanes (`tools/chain_node9.sh`).
+
+## The other five with the node at 0.9 (two lanes of 4 threads, `desk/pred_M192_node09_five.md`): all converged
+| D | \|F\| | wall (pred 700 s) | peak RSS | ratio_h at 0.9 | tail_h | Delta(192) - Delta(160) |
+|---|---|---|---|---|---|---|
+| 3.74 | 2.4e-28 | 782 s | 1.11 GB | 0.358 | 3.3e-266 | -1.30e-19 |
+| 3.75 | 8.0e-29 | 589 s | 0.98 GB | 0.355 | 9.7e-268 | -4.38e-19 |
+| 3.76 | 5.1e-29 | 547 s | 0.93 GB | 0.355 | 2.9e-269 | -6.30e-19 |
+| 3.78 | 4.0e-29 | 641 s | 0.92 GB | 0.351 | 2.8e-272 | -6.29e-19 |
+| 3.8 | 2.6e-29 | 333 s | 0.89 GB | 0.348 | 6.0e-275 | -3.66e-19 |
+Predictions: all five converged (75% each), step 1e-19..1e-17 (all in range), ratio_h 0.3-0.5 (in range), RSS in range; wall 333 s at D 3.8 was below the range 400-1400. Table err 1.3e-9 (dM neighbours) at every D.
+Posted on #1231 (`tools/post_node9.py`, `desk/post_D*_n9.txt`).

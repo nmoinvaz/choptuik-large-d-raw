@@ -1,0 +1,18 @@
+# 2026-12-10 13:06:36 UTC start, pred 700 s, limit 1400 s
+# caffeinate -is nice -n 10 /Users/nathan/Source/venv-macm3-i1153/bin/python -u highm_check.py lift --M=192 --start=/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3d/inputs/lift1231_D3.7400_M160.npz --threads=4 --tag=lift1231n9 --out=/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3d/out/lift_D3.74_n9_ks600.jsonl --no_dtau_timing --ks=600 --jac=f64 --renode_h=0.001 --nodes=0.005,0.01,0.02,0.05,0.1,0.16,0.23,0.3,0.4,0.5,0.6,0.7,0.8,0.9
+hpkernel /Users/nathan/Source/venv-macm3-i1153/lib/python3.14/site-packages/hpkernel/_hpkernel.cpython-314-darwin.so, built 2026-12-05 03:04 UTC
+D 3.74 M 192: L 11521, steps 567, start |F| 2.9e-10
+D 3.74 M 192: Newton call 1 of at most 14
+  newton 0: |F| 2.93e-10 |dz| 8.04e-08 lam 1 dDelta -1.34e-16 Delta 3.466652787041915 piv 5.6e-04..1.2e+01  t 173.6s
+D 3.74 M 192: Newton call 2 of at most 14
+  newton 0: |F| 5.15e-20 converged (last |dz| 5.8e-17) Delta 3.466652787041915; last step taken, |F| 2.83e-28
+D 3.74 M 192: Delta 3.4666527870419146 (-1.34e-16) |F| 2.8e-28 its 2 369s dDelta/dF max 1.1e+00 tails 1e-53 3e-266 dDelta_est +2.4e-29
+D 3.74 M 192: L 11521, steps 244, start |F| 2.8e-28
+D 3.74 M 192: Newton call 1 of at most 14
+  newton 0: |F| 2.83e-28 |dz| 2.81e-16 lam 0.0312 dDelta +1.91e-31 Delta 3.466652787041915 piv 1.4e-08..8.0e+00  t 107.3s
+D 3.74 M 192: Newton call 2 of at most 14
+  newton 0: |F| 2.91e-28 |dz| 2.72e-16 lam 0.0625 dDelta +2.07e-30 Delta 3.466652787041915 piv 1.4e-08..8.0e+00  t 102.5s
+D 3.74 M 192: |F| 2.8e-28 -> 2.9e-28: below 1e-25 and no longer falling (the residual floor); stopping
+D 3.74 M 192: Delta 3.4666527870419146 (-1.34e-16) |F| 2.4e-28 its 2 308s dDelta/dF max 1.0e+02 tails 2e-42 3e-266 dDelta_est +3.7e-29
+D 3.74 M 192: Delta 3.4666527870419146 (-1.34e-16) |F| 2.4e-28; steps 567 -> 244; tails 2e-42 3e-266; Newton step 92.9 s (residual 2.11 s, Jacobian 90.16 s, factor 0.49 s, Jacobian without d/dtau None s); LU 162.5 MB; peak RSS 1185.6 MB; load 11.0
+# end rc 0, wall 782 s, peak RSS 1.11 GB

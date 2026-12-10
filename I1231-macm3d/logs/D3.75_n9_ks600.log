@@ -1,0 +1,15 @@
+# 2026-12-10 13:06:36 UTC start, pred 700 s, limit 1400 s
+# caffeinate -is nice -n 10 /Users/nathan/Source/venv-macm3-i1153/bin/python -u highm_check.py lift --M=192 --start=/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3d/inputs/lift1231_D3.7500_M160.npz --threads=4 --tag=lift1231n9 --out=/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3d/out/lift_D3.75_n9_ks600.jsonl --no_dtau_timing --ks=600 --jac=f64 --renode_h=0.001 --nodes=0.005,0.01,0.02,0.05,0.1,0.16,0.23,0.3,0.4,0.5,0.6,0.7,0.8,0.9
+hpkernel /Users/nathan/Source/venv-macm3-i1153/lib/python3.14/site-packages/hpkernel/_hpkernel.cpython-314-darwin.so, built 2026-12-05 03:04 UTC
+D 3.75 M 192: L 11521, steps 576, start |F| 2.6e-10
+D 3.75 M 192: Newton call 1 of at most 14
+  newton 0: |F| 2.60e-10 |dz| 6.78e-08 lam 1 dDelta -1.64e-19 Delta 3.466756119676351 piv 5.7e-04..1.1e+01  t 175.4s
+D 3.75 M 192: Newton call 2 of at most 14
+  newton 0: |F| 3.03e-20 converged (last |dz| 4.2e-17) Delta 3.466756119676351; last step taken, |F| 8.03e-29
+D 3.75 M 192: Delta 3.4667561196763508 (-1.55e-19) |F| 8.0e-29 its 2 380s dDelta/dF max 1.1e+00 tails 1e-54 1e-267 dDelta_est +2.6e-30
+D 3.75 M 192: L 11521, steps 243, start |F| 8.0e-29
+D 3.75 M 192: Newton call 1 of at most 14
+  newton 0: |F| 8.03e-29 converged (last |dz| 4.2e-17) Delta 3.466756119676351
+D 3.75 M 192: Delta 3.4667561196763508 (-1.55e-19) |F| 8.0e-29 its 1 105s dDelta/dF max 3.4e+02 tails 1e-54 1e-267 dDelta_est -3.2e-30
+D 3.75 M 192: Delta 3.4667561196763508 (-1.55e-19) |F| 8.0e-29; steps 576 -> 243; tails 1e-54 1e-267; Newton step 91.03 s (residual 2.15 s, Jacobian 88.57 s, factor 0.34 s, Jacobian without d/dtau None s); LU 162.5 MB; peak RSS 1000.4 MB; load 14.5
+# end rc 0, wall 589 s, peak RSS 0.98 GB
