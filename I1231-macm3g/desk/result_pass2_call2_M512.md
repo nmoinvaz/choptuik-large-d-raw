@@ -1,5 +1,5 @@
 # Result: call 2 from the checkpoint, D 3.06875 M 512 (2026-12-10 20:03 UTC)
-Run 18:21-20:03 UTC, tools/h_pass2.sh (--it_max=1), log logs/D3.06875_pass2call2.log; the points row (written by solve_point, out/lift_D3.06875_points.jsonl, tag lift1231h, M 512) appeared at 20:03 and I stopped the run (SIGTERM, rc -15) before the lift's own timing step.
+The converged state is states/lift1231h_D3.068750_M512.npz (the ckpt was consumed). Run 18:21-20:03 UTC, tools/h_pass2.sh (--it_max=1), log logs/D3.06875_pass2call2.log; the points row (written by solve_point, out/lift_D3.06875_points.jsonl, tag lift1231h, M 512) appeared at 20:03 and I stopped the run (SIGTERM, rc -15) before the lift's own timing step.
 
 | Quantity | Predicted | Row / log |
 |---|---|---|
