@@ -1,0 +1,6 @@
+run_with_driver: hpkernel.driver from /Users/nathan/Source/choptuik-wt-1239s/hp/python/hpkernel/driver.py, kernel /Users/nathan/Source/venv-1239s/lib/python3.14/site-packages/hpkernel/__init__.py
+engine py: 4 records, pinned max|F - c| 2.53e-31, bare max|F| 1.00e-12: ok (pinned <= 1e-26)
+engine auto: 4 records, pinned max|F - c| 2.53e-31, bare max|F| 1.00e-12: ok (pinned <= 1e-26)
+max |z_py - z_auto| 0.00e+00: ok (<= 1e-20)
+engine rust on the wrapper: refused (engine 'rust' runs on a bare Solver only, not a PinnedSolver): ok
+pinned route: PASS

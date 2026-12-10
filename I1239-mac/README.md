@@ -87,6 +87,14 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1239
 - `rulings/`: PRs 4-10 again after the coordinator's rulings, on one release build of b82486b8b (a local integration
   commit: main bb53ec69d with the six branches; `build.log`, `run.out`). `predictions.md` was written before the runs.
   Each check runs from its own branch's worktree with that branch's driver.py.
+  - `pr4/` (`wip/i1239-lm`, 4538650be; both engines judged against the root, newton_solve's Python loop from
+    `lowD_D4.0000_M48` to tol 1e-27, Delta 3.445452796165311): `lm_check.py --threads=4` (`lm.log`, exit 0): delta,
+    rust LM 2 + Newton 2 and py LM 3 + Newton 1, each converged at the root (Delta - root 0, bound 8.0e-25); far, rust
+    LM 5 + Newton 2 at the root, py 20 LM steps without a handover, 3.4e-8 off (the known defect, printed, not judged).
+    Controls, each exit 1: `--mutate=jac` (`mutate_jac.log`, no handover, Delta 1.0e-6 off) and `--mutate=state`
+    (`mutate_state.log`, lm_loop reports max |F| 1.5e-24 where its state has 1.1e-16). `pinned_route.py`
+    (`pinned_route.log`, exit 0): py and auto both solve F = c on a PinnedSolver (2.5e-31), the same z, and engine
+    rust on the wrapper is refused.
   - `pr6/` (`wip/i1239-subspace`, 9f6bfccb0; the check now compares cluster spans by the projection sine,
     ||(I - Qa Qa^T) Qb||_2, and singular values): `subspace_check.py --threads=4` (`subspace.log`, exit 0): dd sines
     6.7e-16 to 1.1e-10 at k 1-4, qd (T81 conv_pin7, D 72.8, the near-degenerate pairs as clusters 1-2, 3-4, 5-6, 7-8)
