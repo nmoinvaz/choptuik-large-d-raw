@@ -1043,3 +1043,31 @@ eta 1e-4 is accepted for S9: S9 tests the linear algebra, and a lift whose integ
 
 ### S10 M 256 run 1 (R, K clean, eta 1e-4): R PASS, K hit the 45 min cap (2026-12-10 22:34 UTC)
 R PASS (|F_c - lift(F)| 0, control 1.1e-2). K clean was killed by its timeout (exit 124) at 2700 s wall with no K output: peak RSS 1.6 GB, CPU 786%. My prediction was 1100 to 2500 s with a 10% chance of passing the cap; it is missed. The log has no per-phase print, so which phase ate the time is not measured; the Jacobian columns were 99% of the M 96 time (118 of 149 s). Scaling the M 96 columns time by n^3 (3.67^3 = 49) gives about 5800 s, so the columns phase of one factorization at M 256 is about 1.5 to 1.7 h on 8 threads. The three planned M 256 runs (K clean, S3, S4) each factor once, so about 5 h in all, or one run with three factorizations of the same state sharing nothing. No result for K at M 256 exists. I stop for t5's word on the cap (nothing over the stated cap runs without it).
+
+### S10 M 256 run 2: one factor, K clean with post-factor controls (t5's order 22:34 UTC; written 2026-12-10 22:36 UTC, before the run)
+One run (`--tests=K --eta=1e-4 --kpost=0.01`, 8 threads, nice 10, cap 10800 s = 3 h; exit 124 means no result). It factors once and runs K clean, the C1 step and the controls below on that factor. R is not repeated (run 1 passed it at 1e-4).
+
+Which controls act on the factor and which after it:
+| control | what it changes | acts | shares the factor |
+|---|---|---|---|
+| S1 (links untied) | the filled matrix | before the factorization | no |
+| S2 (phase row dropped) | the structure of the filled matrix | before | no |
+| S3 (phase row on wrong indices) | the filled matrix | before | no |
+| S4 (one row times 1 + 1e-2) | the filled matrix | before | no |
+| P1 (new): each refinement's correction times 1 - 1e-2 | the solve's output, not the factor | after | yes |
+| P2 (new): the C1 Newton step times -1 | the step, not the factor | after | yes |
+The matrix-changing controls (S1-S4) cannot share a factor of the clean matrix. Their M 96 results stand as the record (S3 and S4 fire K and C1 at M 96; S4 also fires C; S1, S2 fire A, B, C there), and no M 256 run is spent on them. P1 and P2 test whether K's and C1's rules can fail at M 256; they say nothing about the factor, which is only tested by the clean pass. P1 fires if its contraction is at least 10 x the clean one or it violates the pass rule (predicted contraction 1e-2, 7 or 8 refinements, rule violated); P2 fires if the C1 pass fails (predicted: |F| rises, step scale 1/32). At M 32 both fire (contraction 1.0e-2 against 7.7e-10; |F| 5.5e-3 -> 5.7e-3), with the clean numbers unchanged by the refactoring of the script.
+
+Predictions (these replace section 4's for the run):
+| quantity | prediction |
+|---|---|
+| factor wall (columns) | 5800 s from n^3 scaling of the M 96 118 s (3.67^3 = 49); the two-point exponent 2.5 (M 32 2.2 s -> M 96 118 s) gives 3050 s; run 1 had not finished at 2650 s. Range 3000 to 6500 s, central 5800 |
+| fill + staircase factor + solve | 3 s + 3 s + 0.2 s |
+| K after the factor (clean, C1, P1, P2) | under 15 min (each jet residual about 10 to 60 s) |
+| total wall | 6500 s (3500 to 7500); under the 10800 s cap 90% |
+| peak RSS | 1.6 GB (run 1) |
+| K clean |r0|/|b| | 1e-10 to 1e-7 |
+| K clean contraction | 1e-4 (3e-5 to 1e-2). Basis: M 32 -> M 96 gave 7.7e-10 -> 4.3e-7, a power of n of about 4, so M 256 is about 180 x larger: 8e-5 |
+| refinements to the floor | 4 (3 to 5, the rule limit); pass probability 60% |
+| C1 | |F| about 1e-2 -> 3e-4 to 1e-3, scale 1, pass 80% |
+I check the factor time against the log's "K factor" line when the factor ends and post then. A K failure (more than 5 refinements, or a cut under 10x) is the result and is reported without moving the rule.
