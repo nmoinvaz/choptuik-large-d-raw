@@ -1,0 +1,24 @@
+diff --git a/hp/src/model.rs b/hp/src/model.rs
+index 402c249d..1183d6a0 100644
+--- a/hp/src/model.rs
++++ b/hp/src/model.rs
+@@ -2393,3 +2393,19 @@ mod bench {
+         }
+     }
+ }
++
++#[cfg(test)]
++mod p1_ref_cmp {
++    use super::*;
++    use crate::qd_residual::synth_b;
++
++    /// the real residual's bytes of the fixtures, for the comparison with the branch's (P1_REF_OUT: output path)
++    #[test]
++    #[ignore]
++    fn p1_ref() {
++        let (ctx, zh, zl) = synth_b::<12>();
++        let (a, b) = residual(&ctx, &zh, &zl, true).unwrap();
++        let bytes: Vec<u8> = a.iter().chain(&b).flat_map(|x| x.to_le_bytes()).collect();
++        std::fs::write(std::env::var("P1_REF_OUT").expect("P1_REF_OUT"), bytes).unwrap();
++    }
++}

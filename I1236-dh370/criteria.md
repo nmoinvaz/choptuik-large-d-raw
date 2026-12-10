@@ -160,3 +160,71 @@ Every control fires on at least one check. ComplexBlockSign, ComplexKappaImag an
 (4.5e-31 equals the clean value); why is not established. P2b' and the hash carry them, and P2d is claimed for
 ComplexConjugate and C5 only.
 Step 4 (5.3.2 -> 5.4.0 bit identity): `br_lu` 31 outputs identical, `br_lu_control` 16 of 20 differ (fires).
+
+## D1 desk work, 2026-12-10 07:00 UTC: why P2d does not see three of the four multishoot controls (t5's order, 07:05 message)
+
+Written before any measurement.
+
+What P2d computes. R = order 1 of the doubled residual along z_1 = e_(Delta re) minus the zero-seed order 1, I = the same
+along e_(Delta im), X = i R per 8M block. P2d is the worst per-block max|I - X| / max|X|. It tests that the Delta response
+is complex-linear: the doubled map J is the matrix of multiplication by i, and the check is I = J R.
+
+What each mutation changes (multishoot `series_c.rs`).
+
+| control          | acts in            | what it makes of A = [[P, -Q], [Q, P]] or of the tangent right-hand side                  |
+|------------------|--------------------|---------------------------------------------------------------------------------------------|
+| ComplexBlockSign | factors            | [[P, Q], [-Q, P]] = P I - Q J, again of the form a I + b J: the factors of conj(omega D + kappa) |
+| ComplexKappaImag | factors            | kappa_i dropped from the off-diagonal blocks: [[P, -omega_i D], [omega_i D, P]], again a I + b J |
+| PeriodicCoupling | tangent solves     | the term -(omega_d D f_v + kappa_d f_v) of the right-hand side is dropped; what is left is r_d |
+| ComplexConjugate | tangent solves     | omega_d (and omega) read with the imaginary part negated: antilinear in the seed             |
+
+Prediction. A matrix a I + b J commutes with J, so A^-1 (J x) = J A^-1 x for any x: ComplexBlockSign and ComplexKappaImag
+replace the complex-linear map by another complex-linear map, and P2d cannot see them. Under PeriodicCoupling the horizon
+Delta response (it enters only through omega_d) is dropped from both directions alike: 0 = i 0 and the rest of the
+system's explicit Delta dependence is holomorphic, so P2d cannot see it either. ComplexConjugate makes the Im seed's
+omega_d conj(i w') = -i conj(w') instead of i w': antilinear, so P2d sees it (measured 3.1e-4).
+
+Predicted measurements (norms of the pieces, mutated against clean, each per 8M block):
+ 1. R and I change by O(1) relative under ComplexBlockSign, ComplexKappaImag and PeriodicCoupling in the blocks fed by the
+    horizon (the factors or the dropped term are in them), and the zero-seed D term P0 changes under all three (kappa_d
+    of n goes through the same factors or the same dropped term). Under ComplexConjugate R and I change in the horizon
+    blocks only, and P0 does not (omega_d = 0 along D).
+ 2. The defect E = I - J R stays at its clean value (4.5e-31 relative) under the three, and is O(1e-4) under ComplexConjugate.
+ 3. Verdict (a) for ComplexBlockSign, ComplexKappaImag and PeriodicCoupling: blind by construction, the hash (the first
+    two) and P2b' (all three) are the detectors. A consequence to test: no check of P2 compares the Delta jet (omega_d's
+    coupling) with an independent route. P2b' differentiates in Im D, which goes through kappa_d, not omega_d. So the Delta
+    half of PeriodicCoupling is seen by no P2 check. Prediction: the Delta jet R against the central difference of
+    `residual_c` in Re Delta has an O(1) error in the horizon blocks under PeriodicCoupling and ~1e-8 (h = 1e-5, second
+    order) clean. If so the fix is a new check (P2e), proposed, not written until t5 answers.
+
+## D1 result, 2026-12-10 07:12 UTC, code wip/i1236 (`d1_pieces.log`, test `p2d_pieces`, a diagnostic and not a check)
+
+Per 8M block (0-4 are the node blocks, 5 the right block that the horizon feeds). Every mutation leaves blocks 0-4 of
+P0, R and I bit-identical to the clean run (change 0.0); the changes are in block 5. "Change" is max|mutated - clean| over
+the block's max|clean|, and block 5's max (1.7e18 in R, 2.2e16 in P0) sits in rows other than the horizon's, so the
+changes are small against it and are not a per-row measure.
+
+| control          | P0 change | R change | I change | defect I - iR | R vs central difference in Re Delta, h 1e-4 / 5e-5 | verdict |
+|------------------|-----------|----------|----------|---------------|------------------------------------------------------|---------|
+| clean            | -         | -        | -        | 3.9e-31       | 1.3e-7 / 3.2e-8 (ratio 4.0)                          | -       |
+| ComplexConjugate | 0         | 8.9e-6   | 3.1e-4   | 3.1e-4        | 8.9e-6 / 8.9e-6                                      | P2d sees it: antilinear |
+| ComplexBlockSign | 6.0e-4    | 1.3e-4   | 1.3e-4   | 3.3e-31       | 8.7e-6 / 8.7e-6                                      | (a) |
+| ComplexKappaImag | 7.5e-5    | 6.3e-6   | 6.3e-6   | 4.1e-31       | 1.3e-7 / 3.2e-8                                      | (a) |
+| PeriodicCoupling | 2.5e-4    | 1.5e-4   | 1.5e-4   | 3.2e-31       | 1.5e-4 / 1.5e-4                                      | (a) |
+
+Verdict, (a) for the three: P2d is blind by construction. Each of them changes the Delta response (R and I move) into
+another complex-linear map, and the defect stays at the clean 4e-31. None is (b): no fault in P2d or in a mutation.
+
+Scorecard of the predictions above: the place (block 5 only), P0 changing under the three and not under ComplexConjugate,
+the defect at the clean level under the three and 3.1e-4 under ComplexConjugate, and the verdicts are as predicted. The
+size is not: R and I change by 6e-6 to 6e-4 of the block's max, not O(1), and PeriodicCoupling's error against the central
+difference is 1.5e-4, not O(1), and the clean error is 1.3e-7 at h 1e-4, not the 1e-8 I wrote (it is second order, ratio
+4.0). Unpredicted: the Delta jet against the central difference does not see ComplexKappaImag (kappa does not depend on
+Delta, so the mutated value route and the mutated jet agree in this direction), and it does see ComplexBlockSign.
+
+The gap: P2's only Delta-direction check (P2d) is blind to the Delta half of PeriodicCoupling, and P2b' sees that control
+through kappa_d (n). Proposed P2e, not yet coded: the Delta jet R (and I) against the central difference of `residual_c`
+in Re and Im Delta, h 1e-4 and 5e-5. Pass: error ratio 4 +- 0.5 in every block, and block 5 below 1e-6 at h 5e-5
+(clean 3.2e-8). Controls ComplexConjugate, ComplexBlockSign, PeriodicCoupling must fail it (their errors do not fall with
+h, 8.7e-6 to 1.5e-4). Seen then by: ComplexConjugate P2d and P2e; ComplexBlockSign hash, P2b' and P2e; ComplexKappaImag
+hash and P2b'; PeriodicCoupling P2b' and P2e.
