@@ -31,3 +31,9 @@ Floor of Newton's step against Im D (M 32, dd, Newton from the lifted real state
 | 0.03 | 1.1e-27 | 1.5e-30 |
 | 0.04625 | 1.9e-27 to 5.0e-27 | 5e-31 |
 | 0.0625 | 2.2e-26 to 3.9e-26 | 1e-30 |
+
+K1 predictions (written 2026-12-10 14:55 UTC, before the build; test `model_c::tests::k1_synth`, wip/i1236 aa8f4e77): the Re a_h and Im a_h columns of `jacobian_c` against the central difference of
+`residual_c`, `synth_b::<12>` lifted, n_im 0.25, h = 2^-27 and 2^-28, worst block defect.
+- Clean: both below 1e-12, ratio 4.0 (3.5 to 4.5 is the rule; J1's clean ratio on the same state was 4.000), size 1e-15 to 1e-13.
+- Control `CX_MUT_FACTOR_KAPPA` (ComplexKappaImag: kappa's imaginary part dropped from the factors): both above 1e-12 (the rule), size 1e-6 to 1e-2 (P2b' gave 2.5e-4 along n), flat in h (ratio 0.5 to 2), since the error is in the
+  system, not the difference. If it does not fire, K1 is blind in the a_h direction and K2 (mpmath, 60 digits) is required before any result depends on a complex kappa.
