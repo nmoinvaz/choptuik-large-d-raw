@@ -711,3 +711,20 @@ Floor table for P3 (|dz|/|z| at the floor, |F| at the floor), M 32, dd:
 | 0.0625 | 2.2e-26 to 3.9e-26 (halved route: 1.4e-26 to 3.1e-26) | 1e-30 |
 Rise: x100 from 0.01 to 0.0625, about as eta^2.4; |F| flat. P3 (D = 3.1 + i eta, eta up to 0.0625, M 256) will see |dz| floors above 1e-25 if cond keeps rising: quad-double would be needed for
 a 1e-28 target there. cont closes: every leg accepted under the 13:59 rule.
+
+## S8 result (2026-12-10 14:47 UTC): `model_c::tests::s8_synth`, binary from wip/i1236 6d2ff5a6-era source (test build 21.5 min, dev-o1 lowmem, `build_s8.log`), run 889 s, log `s8/s8_run1.log`
+
+| n_im | lane | worst defect, all columns | worst defect, the four horizon columns |
+|---|---|---|---|
+| 0.25 | Fu | 2.960e-13 | 2.277e-13 |
+| 0.25 | Dtn<4> | 1.220e-14 | 2.759e-15 |
+| 0 | Fu | 2.986e-13 | 2.291e-13 |
+| 0 | Dtn<4> | 1.300e-14 | 2.373e-15 |
+| control `F64_MUT_COUPLING`, 0.25 | Fu | 6.271e-2 | 9.411e-4 |
+| control `F64_MUT_COUPLING`, 0.25 | Dtn<4> | 6.271e-2 | 9.411e-4 |
+Pass rule fixed at 11:50: clean < 1e-12 on both lanes, both n_im: PASS. Control: horizon columns above 1e-9 on both lanes: FIRES (9.4e-4). Test result: ok.
+Wrong predictions, recorded: (1) Fu all-columns 2.96e-13 is above my range 1e-15 to 1e-13 (3x above its top; the pass rule 1e-12 holds, nothing changed); (2) "Dtn<4> the same as Fu to within a factor 3"
+is wrong: Dtn<4> is 24x below Fu on all columns (1.2e-14 against 2.96e-13) and 80x below on the horizon columns; (3) "centre and node columns unchanged under the control" is wrong: the all-column defect
+under F64_MUT_COUPLING is 6.3e-2, two orders above the horizon columns' 9.4e-4, so the broken tangent solve reaches other columns (not explained here; a likely route is that the horizon solve's output
+feeds every residual block, which I did not check). The Fu all-column worst is in non-horizon columns (2.96e-13 against 2.28e-13 on the horizon). The two lanes' controls are identical to every printed digit.
+K1: not in this binary. `k1_synth` was added to `model_c.rs` (aa8f4e77) after this build had started (a second build is needed, about 22 min); not run.

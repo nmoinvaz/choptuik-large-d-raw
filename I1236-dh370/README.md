@@ -19,3 +19,15 @@ Files in `p1/`
 - `*.bin`: the three `ctx` dumps made by `hp/dump_ctx.py` (venv-1169).
 
 Stage 3 (2026-12-10): P2a-P2d on wip/i1236 16616a20, logs `p2_all_run1..4.log`, results and controls at the end of `criteria.md`; step 4 bit checks in `bitchecks_540/`.
+
+S7 (2026-12-10): complex-D Newton and continuation at M 32 (double-double), logs in `s7/`. `cr` fails at its 1e-25 bound (1.4e-25): the cause is the dense dd solve's forward error, not
+the tangent (`s7/rhs_diag.log`). `cont` passes (`s7/run3c.log`, `s7/run3d.log`).
+
+Floor of Newton's step against Im D (M 32, dd, Newton from the lifted real state or the series' prediction; `|F|` at the floor):
+
+| Im D | floor \|dz\|/\|z\| | \|F\| |
+|---|---|---|
+| 0.01 | 3e-28 | 1.5e-30 |
+| 0.03 | 1.1e-27 | 1.5e-30 |
+| 0.04625 | 1.9e-27 to 5.0e-27 | 5e-31 |
+| 0.0625 | 2.2e-26 to 3.9e-26 | 1e-30 |
