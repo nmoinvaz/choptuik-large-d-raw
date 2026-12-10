@@ -784,3 +784,36 @@ No code before the hash: `jacobian_block_c` (model_c.rs), its binding, and the h
 
 S9 addendum (2026-12-10 15:20 UTC, t5's 15:19 ruling): A, B, C and S1-S4 stand as written; the staircase solve is f64 refined by dd residuals, not a dd staircase solve. B reports one more number:
 the count of refinement steps to its bound at M 32 and at M 48 (predicted 3 to 5 at M 32, M 48 within 1 step of it; written before any run). B and C carry the claim: the refined staircase reaches the dense dd answer; the f64 factor sets only the step count.
+
+## bump213: the x86 Linux bit checks of 213ce8e13 (hp on multidouble 7.3.0, multishoot 7.1.0), written 2026-12-10 15:21 before the build ends
+
+t5's order of 15:20 UTC. Worktree `~/Source/choptuik-bump213` (detached at 213ce8e13), venv `venv-bump213`, low-memory recipe (same bits as fat LTO, AGENTS.md #600, #604), `hp/build.sh` under `nice -n 10` and `/usr/bin/time -v`.
+Stored references, from raw main d439e4905 (`git archive`, since the raw clone `choptuik-large-d-raw` is 5646 commits behind and has no I1238-mac): I1169-dh370/ref_md690, T81/scaled_main, I1169-dh170/jets_md680, I1238-mac/lu/lu_md720.
+Runs (one process, nice 10, `run_bump213.sh`), exit codes in `bump213/exit_codes.txt`, logs beside them:
+| name | command | expected |
+|---|---|---|
+| ref | `highm_check.py ref --compare=ref_md690.json --Ms=8,16,32,48,64,80,96,128` | exit 0, every hash identical |
+| scaled | `scaled --compare=scaled_main.json` | exit 0, identical |
+| lu | `lu --inputs=jets_md680.json --compare=lu_md720.json` | exit 0, identical |
+| lu control | same with `--mutate=norefine --Ms=32` | exit 1 (fires) |
+| jets | `jets --compare=jets_md680.json` | exit 0, identical |
+| jets control | with `--mutate=kappa` | exit 1 (fires) |
+| block | `block` | exit 0 |
+| block pivot | `block --mutate=pivot --expect_fail` | exit 0 (the check failed as it must) |
+| block link | `block --mutate=link --expect_fail` | exit 0 |
+Predictions (t5's): every compare bit for bit (P = 1 and ng = 1 take the old path), every control fires. Mine in addition: times about those of the 5.4.0 bump (ref 1170 s, scaled 730 s, lu 2300 s, lu control 2100 s, jets 170 s, jets control 165 s;
+block, pivot, link not timed before: 10 to 30 min each, to be recorded); build 33 min and peak RSS about 24 GB (the recipe's number in #935, #961). A differing hash stops everything: report, do not rebase.
+Risk I name now: the references come from a main of md 6.9.0/6.10.0 and the bump is md 7.3.0; ref_md690 was already crossed to 6.10.0 bit for bit (#1236 04:40), so 7.x is the first change of the arithmetic's major version.
+
+### bump213 result (2026-12-10 17:20 UTC; stopped on t5's order of 17:19 UTC, see bump213/README.md)
+| check | exit | time | result | predicted |
+|---|---|---|---|---|
+| ref (192 outputs) | 0 | 860 s | 192 bit-identical | exit 0, identical; time 1170 s (faster) |
+| scaled | 0 | 596 s | PASS, its control fires | identical; 730 s |
+| jets | 0 | 140 s | 28 bit-identical | identical; 170 s |
+| jets control (kappa) | 1 | 140 s | 28 of 28 differ (fires) | fires; 165 s |
+| lu | 0 | 2118 s | 31 bit-identical | identical; 2300 s |
+| lu control (norefine, M 32) | 1 | 1901 s | 16 of 20 differ (fires) | fires; 2100 s |
+| block | 0 | 317 s | PASS (M 128 f64x4 dz 6.5e-13, limit 3e-11) | exit 0; 10 to 30 min (wrong: 5 min) |
+| block pivot, block link | | | not run (stopped) | |
+Build 14.5 min, peak 4.9 GB: the predicted 33 min and 24 GB were wrong (both are lower). No hash differed.
