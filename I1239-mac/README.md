@@ -91,9 +91,10 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1239
     ||(I - Qa Qa^T) Qb||_2, and singular values): `subspace_check.py --threads=4` (`subspace.log`, exit 0): dd sines
     6.7e-16 to 1.1e-10 at k 1-4, qd (T81 conv_pin7, D 72.8, the near-degenerate pairs as clusters 1-2, 3-4, 5-6, 7-8)
     sines 3.0e-15 at k 2, 4, 6, 8, every one within its bound. Control `--mutate=lu` (`mutate_lu.log`, exit 1).
-    `sigma_diag.py` (`sigma_diag.log`): the Python path's sigma_7 and sigma_8 differ from a 40-digit reference by
-    5.7e-5 and 2.1e-2 relative because numpy's f64 eigh of the Gram matrix squares its condition; a 40-digit eigh of
-    the same Gram matrix and an SVD of J^-T Q without the Gram matrix both meet the reference to 1e-15, as rust does.
+    `sigma_diag.py` (`sigma_diag.log`): numpy's f64 eigh of the Gram matrix squares its condition, so on the Python
+    path's basis sigma_7 and sigma_8 are 1.6e-6 and 9.4e-6 off the reference (rust, w 12, 24 iterations), and on
+    rust's basis 5.7e-5 and 2.1e-2; a 40-digit eigh of the same Gram matrix and an SVD of J^-T Q without the Gram
+    matrix both meet the reference to about 1e-15 (2.6e-13 for the Python basis' f64 SVD), as rust does.
   - `pr7/` (`wip/i1239-predict`, dabc36299; tangent_q now judged by its dF/dD at h 1e-11 and 5e-12):
     `predict_check.py --threads=4` (`predict.log`, exit 0): lagrange, hermite and lagrange_q within their bounds
     (worst rust error over bound 0.97, 0.98, 0.0025), tangent ratio 4.0002, tangent_q's dF/dD ratio 4.0000 with
