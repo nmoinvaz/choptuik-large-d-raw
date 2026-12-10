@@ -21,3 +21,6 @@ Predictions desk/predict_pass2_nodehalf_M512.md, result desk/result_pass2_nodeha
 
 ## Call 2 from the checkpoint (2026-12-10 18:21-20:03 UTC, order of 18:21 UTC)
 Predictions desk/predict_pass2_call2_M512.md, result desk/result_pass2_call2_M512.md. The points row is in out/lift_D3.06875_points.jsonl: |F| 2.089e-26, Delta 2.610334178842134 + 7.9107e-17, 1133 steps, 6076 s, peak RSS 6.07 GB (row) / 5.80 GB (watcher). Status: the M 512 row is converged at the 2.1e-26 floor, below the acceptance 1e-25 (floor of this state: the node at x0/2 does not lower it).
+
+## Correction (2026-12-10, t5's note of 21:46 UTC)
+The points row of out/lift_D3.06875_points.jsonl is not a pass 2 row. Its source is "lift from lift1231_nodehalf_D3.068750_M512_start.npz, start plan": `highm_check.py lift --no_replan=1` labels its one pass so, and it is a pass-1-type record, solved on the plan made from the start state, not a pass on the state's own re-planned plan. Every "pass 2" above (the 17:29 run, the 18:21 call) means that run, and the M 512 row stays provisional ("pass 1 only") until a pass 2 row exists (queued in I1231-macm3h).
