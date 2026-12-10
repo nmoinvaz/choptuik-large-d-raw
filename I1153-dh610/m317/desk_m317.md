@@ -81,7 +81,7 @@ First |dz| per 1e-8 of P3: 0.79, 1.11, 1.47, 1.87 (3.019 to 3.016). K3: 1.59e6, 
 
 ## D 3.015 from the parabola through 3.016 (`D3.016/m317r_D3.0160_M320.npz`), 3.017 (`D3.017/m317r_D3.0170_M320.npz`), 3.018 (`m318b/m318br_D3.0180_M320.npz`)
 
-Written 2026-12-10 01:50 UTC before the run. P3 = (-1e-3)(-2e-3)(-3e-3) = -6.0e-9 again. Tag m317, folder `D3.015/`, K3 4.5e6, tolerance 1e-20, `run_m317b.sh` (cap 15:00 UTC, threads 10 while D 32000's units run).
+Written 2026-12-10 01:46 UTC, pushed at c8b5fece2 before the run. P3 = (-1e-3)(-2e-3)(-3e-3) = -6.0e-9 again. Tag m317, folder `D3.015/`, K3 4.5e6, tolerance 1e-20, `run_m317b.sh` (cap 15:00 UTC, threads 10 while D 32000's units run).
 
 | quantity | prediction | wrong if |
 |---|---|---|
@@ -95,3 +95,16 @@ Written 2026-12-10 01:50 UTC before the run. P3 = (-1e-3)(-2e-3)(-3e-3) = -6.0e-
 | converged margin_min | 5.79e-4 (5.7 to 5.9e-4); stop below 2.8e-4 | |
 | replan at the own plan | 0 calls, p 0.85 | |
 | wall per call | 1250 s (900 to 1500) at 10 threads; 900 s (600 to 1300) if restarted at 18 | |
+
+## D 3.015: failed at call 1 (2026-12-10 02:11 UTC; unit `i1153m317_3015`, 10 threads)
+
+Start |F| 2.73e-2 (predicted 0.027, 0.019 to 0.039: inside), first |dz| 1.39 (predicted 1.4, inside), margin 5.776e-4. The call's lam went to 0.125 (the stop_lam bound) and |F| rose to 3.09e-2 (cut 0.884, below 10): `floor_cut`, stop rule 4 of t5's order. The call took 1358 s. Delta after the call 2.13879356 (start 2.13882178, dDelta -2.82e-5). Not retried.
+Per the order: jac_diag at the failed start (`m317s_D3.0150_M320.npz`) and at the last converged state (`D3.016/m317r_D3.0160_M320.npz`), then stop and report.
+
+### Predictions, jac_diag at both (written 2026-12-10 02:12 UTC, before the runs)
+
+| quantity | converged 3.016 state | failed 3.015 start |
+|---|---|---|
+| sigma_min | 1.6e-7 (1.2 to 2.0e-7; the 3.019 value 2.46e-7 and 1.155 per 0.001) | 1.0e-7 (3e-9 to 1.6e-7) |
+| pairing | four pairs, centre, harmonics 280 to 315 | an unpaired mode below 1e-7 at p 0.4 (the old 3.018 start had 1.2e-8 at harmonic 203 and 5.8e-8 at 219) |
+| linear model of the f64 step (\|F + lam J dz\| against \|F(z + lam dz)\| at lam 1) | not applicable (\|F\| 1e-21) | holds to 10% at lam 1 with p 0.5: the failed step is then nonlinearity, not the f64 LU |
