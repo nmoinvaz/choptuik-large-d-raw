@@ -781,3 +781,6 @@ If t5 wants an all-dd staircase solve (multidouble's `StaircaseLu` in dd) instea
 **4. What S9 delivers for P3.** M 32 and M 48 timings and memory of the staircase fill, factorization and one solve (one process, nice 10, at most 8 threads), n and the block counts above, and the extrapolation of both to M 256 (per
 step: factor time ~ blocks x (8M)^3, memory ~ blocks x (8M)^2 x 8 B x the augmentation of 2 copies); the numbers come from the runs, none guessed now.
 No code before the hash: `jacobian_block_c` (model_c.rs), its binding, and the harness are written after the rebase. Raw folder `I1236-dh370/`.
+
+S9 addendum (2026-12-10 15:45 UTC, t5's 15:19 ruling): A, B, C and S1-S4 stand as written; the staircase solve is f64 refined by dd residuals, not a dd staircase solve. B reports one more number:
+the count of refinement steps to its bound at M 32 and at M 48 (predicted 3 to 5 at M 32, M 48 within 1 step of it; written before any run). B and C carry the claim: the refined staircase reaches the dense dd answer; the f64 factor sets only the step count.
