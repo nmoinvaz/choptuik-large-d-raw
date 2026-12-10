@@ -1,4 +1,4 @@
-# desk: D 3.0140 at M 320 on the half-node chart, H0 predictor (t5's order 2026-12-10 16:16 UTC; predictions written 16:19 UTC, before the build and before any call)
+# desk: D 3.0140 at M 320 on the half-node chart, H0 predictor (t5's order 2026-12-10 16:16 UTC; predictions written 16:18 UTC, before the build and before any call)
 
 Inputs: Z1 `../D3.0145h/nh3145hr_D3.0145_M320.npz` (Delta 2.1316864635191638169623951109858125079623035563022, own plan 1595 steps), Z2
 `../D3.015/nh3150r_D3.0150_M320.npz` (2.1386203576293861000513361746711930661797215403357), Z3 `../nhr_D3.0155_M320.npz`
@@ -29,3 +29,12 @@ Gate: start |F| above 1.5e-2 stops the run before any call (per-block reading as
    the gap widens by 0.00018 then 0.00019 per step, so -0.00337 (-0.00334 to -0.00341) at 3.01425: **L 0.09414 (0.09410 to 0.09417)**, 0.00337 below
    the formula. It follows from prediction 6's Delta (L from Delta 2.124657210: 0.094134; sensitivity 13 per unit of Delta, so 1e-7 of Delta
    moves L by 1.3e-6). A straight line through the three measured L values would give 0.0941 as well (slope -0.00161 per step: 0.09419).
+
+## Build, measured (16:20 UTC; `run.out`, `nh3140_build.out`, `nh3140p_build.out`)
+
+Controls: sign rc 1 (B1 -1.39e-02), zero rc 1 (B1 -2.05e-03), plain parabola rc 0 with |F| 9.486e+02 (prediction 1: 15, range 0.5 to 50: missed, 60x
+higher; the same Delta0). Build: HOLD pass, Delta0 2.1246601870768784442190171996503113371580514173339 bit for bit the plain parabola's (640
+unknowns changed, all in m_h and a_h, max change 4.612e-03: prediction 2 hit; my 2.124660187076884 differs from it at 6e-15 because my
+Lagrange used float D, not the exact decimals); B1 pass, model margin 5.8323e-04 (prediction 3: 5.78e-4 to 5.98e-4, hit); B2 pass, kernel
+margin 5.8323e-04, difference 6.7e-10; 1708 tilted steps (prediction 4: 1730, 1660 to 1800, hit); start |F| 5.059e-03 (prediction 5: 4.6e-3, 4.3e-3
+to 5.3e-3, hit; K3 6.75e6, in 5.8e6 to 7.0e6). Gate 1.5e-2: pass. Pilot started 16:20 UTC (unit i1153nh6p, hard stop 22:20 UTC).
