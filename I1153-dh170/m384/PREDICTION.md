@@ -84,3 +84,30 @@ replaces the 9500 s figure after the first call.
 3. The two build controls (--mutate sign, --mutate zero) must each exit 1 before the real build.
 4. The cap: 10 h from the first solver call for steps 2 and 3 together.
 5. i1231-lift must be inactive when a run starts. 8 threads, nice 10.
+
+## Scored against the run (2026-12-10 03:57 UTC)
+
+D 3.021 at M 384, call 1 of at most 12, started 17:21:41 UTC 9 Dec, ended 03:57:09 UTC 10 Dec: no step. The f64-Jacobian Newton step gave no decrease of
+\|F\|; the retry with the dd4 Jacobian (M > 128: no exact dense Jacobian) gave none either; pilot reason `line search`, 0 steps, rc 1
+(`m384_D3.0210_M384.log`, `run.out`). `m384_D3.0210_M384_fail.npz` has zh and zl bit-identical to the start state `m384s_D3.0210_M384.npz`
+(checked with numpy), so there is no call-1 state. The 10x watcher (stop rule 1) did not run: it needs the second jsonl row.
+
+| quantity | prediction | measured | scored |
+|---|---|---|---|
+| start \|F\| | 0.019 (0.011 to 0.035) | 1.6533e-2 | hit (K3 = 1.102e6 against the 1.25e6 used) |
+| start steps (tilted) | 2000 (1950 to 2080) | 2260 (1991 in x on the true chart) | miss |
+| first \|dz\| | 1.0 (0.5 to 2.5) | none: no step | not scored (no step) |
+| \|F\| after call 1, cut | 1.0e-4 (3e-5 to 1e-3), cut 190 | \|F\| unchanged, cut 1 | miss: the cut is below 10 |
+| call 1 cuts \|F\| by 10x or more (probability 0.8) | yes | no | miss |
+| calls to \|F\| < 1e-12 | 3 (3 to 4) | not reached | miss |
+| converged (reason tol), probability 0.6 | yes | no | miss |
+| converged Delta | 2.215345 | none; the start's Delta is 2.215373295258 | not scored |
+| converged margin_min | 5.5e-4 | start 5.562e-4 (no step taken) | not scored |
+| wall per call, 8 threads | 9500 s (7000 to 13000) | 38184 s | miss: 4.0x the guess; dh610's call on 6 of 20 threads at M 384 took 5225 s |
+| peak memory | 2.5 GiB (1.8 to 4) | 2970 MB as logged (peak_rss_mb) | hit |
+
+Notes.
+- The probability I gave for a 10x cut (0.8) was too high: macm3's 3.020 start (\|F\| 0.056) and this start (\|F\| 0.0165) both give no descent, so the start \|F\|
+  is not what decides it. At M 320 the same recipe's calls cut 32x to 296x from \|F\| 0.024 to 0.080.
+- The wall of one call is 10.6 h here, 7.3x dh610's 5225 s (its 6 threads of an i7-12700 against 8 threads of an i7-7700), and the call ended without a step.
+- Not tested here: why the step does not decrease \|F\| (the dd4 retry gives the same, so the f64 Jacobian is not the cause alone).

@@ -1,0 +1,20 @@
+17:18:34 UTC D 3.021 from 3.022;3.024;3.026: P3 1.5000e-08, predicted start |F| 0.01875 (K3 1.25e+06)
+17:18:34 UTC $ /home/nathan/Source/choptuik-1153-m384/.venv/bin/python3 /home/nathan/Source/choptuik-1153-m384/hp/i1153/march_rn.py --build /home/nathan/Source/choptuik-large-d-raw/I1153-dh170/m384 /home/nathan/Source/choptuik-large-d-raw/I1153-dh170/m384/inputs/z1_D3.0220.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh170/m384/inputs/z2_D3.0240.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh170/m384/inputs/z3_D3.0260.npz 3.021 --tag m384 --threads 8 --eps0 0.0005 --kmax 80 --refs /home/nathan/Source/choptuik-large-d-raw-push
+17:18:34 m384s_D3.0210_M384: D 3.021, Delta0 2.215373295258, from ['z1_D3.0220.npz', 'z2_D3.0240.npz', 'z3_D3.0260.npz'], eps0 0.0005, kmax 80, mutate none, rev a449041d
+17:19:03 the predicted state marched in Z1's chart over [0.005, 0.02]: 1992 plan points (19 s)
+17:19:03 Z1's chart on the predicted state: model margin 4.2294e-04, min(c - x) -1.4391e-03, min x_xi 0.928
+17:19:03 design eps0 0.0005: raise f 0.000e+00, model margin 5.5622e-04 (1.11 eps0) at xi 0.01191 theta index 72, min(c - x) -1.4391e-03, min x_xi 0.916, max|h| 4.068e-04, omega max|h'| 5.411e-03
+17:19:03 B1: pass: model margin 5.5622e-04 (bar 4.0000e-04), min x_xi 0.916 (bar 0.2)
+17:19:37 plan on the true chart: 1991 steps in x -> 2260 in xi (25 s)
+17:20:44 kernel on the new chart: 2260 tilted steps (plan predicted state), |F| 1.653e-02, margin 5.5622e-04, min(c - x) -1.4391e-03, <c-x> 0.0219, end rel 6.50e-04 (102 s)
+17:20:44 B2: pass: kernel margin 5.5622e-04 (bar 3.5000e-04), model 5.5622e-04, difference 5.76e-11 (bar 5.0e-05)
+17:20:44 m384s_D3.0210_M384: written, checks passed, 130 s
+17:20:45 UTC $ /home/nathan/Source/choptuik-1153-m384/.venv/bin/python3 /home/nathan/Source/choptuik-1153-m384/hp/i1153/pilot.py /home/nathan/Source/choptuik-large-d-raw/I1153-dh170/m384/m384s_D3.0210_M384.npz /home/nathan/Source/choptuik-large-d-raw/I1153-dh170/m384 --it_max 12 --tag m384 --threads 8 --start_max 0.4 --min_cut 2 --gate_calls 3 --gate_F 1e-3 --tol 1e-12
+17:20:45 m384_D3.0210_M384: /home/nathan/Source/choptuik-large-d-raw/I1153-dh170/m384/m384s_D3.0210_M384.npz, mutate none, threads 8, A 0.00145, hp rev a449041d
+17:21:41 state 0: |F| 1.65e-02 Delta 2.2153732952579999 (+1.36e-16); 2260 tilted steps, margin 5.562e-04, min(c-x) -1.439e-03, <c-x> 0.0219, end rel 6.50e-04 (47 s)
+17:21:41 Newton call 1 of at most 12
+  newton 0: |F| 1.65e-02: no decrease along the f64-Jacobian step; retrying with the dd4 Jacobian (M > 128: no exact dense Jacobian)
+  newton 0: |F| 1.65e-02: no decrease along the Newton step, giving up
+03:57:09 no step: line search
+03:57:09 m384_D3.0210_M384: line search, converged False, Delta 2.2153732952579999999999999999999928916477408067609, |F| 1.65e-02, 0 steps, 38184 s
+03:57:09 UTC STOP: D 3.021: pilot.py rc 1, reason line search
