@@ -440,3 +440,63 @@ control, N1's 1e-20 control (1.275e-28, below the 1e-27 bound). The two first co
 wrong (n is a constant of the equations, so F stays holomorphic in the unknowns; DROP_IM's cross term is 0 at n_im 0).
 Recorded only: one full Newton step from this synthetic state raises |F| from 2.062e17 to 3.586e22 (factor 1.7e5). The state is not
 near a solution; the check is the step's backward error, not its progress. The real system at the lifted state was not stepped.
+
+## t5's points of 10:18 UTC (answered 10:19 UTC, before the code)
+
+1. **Rules chosen after seeing the data.** N1a/N1b's backward-error rule (be = max|F + J dz| / (max|F| + max_i sum_j |J_ij||dz_j|),
+   N1a < 1e-27, N1b <= 10 x the real system's) was chosen AFTER the first N1 rule (residual/|F| < 1e-25) failed at 1.231e-25. What
+   makes it a fair rule is its calibration: the real system's own backward error at the lifted state, 2.025e-32, against the doubled
+   system's 1.852e-32 (ratio 0.914), with the 1e-14 control at 1.275e-22. The same holds for the control moves of J2 (DROP_IM for
+   CONJ_N), J3 (ULP for DROP_IM) and N1 (1e-14 for 1e-20): all chosen after a run. Any later rule that changes after a run is marked
+   here the same way, with the run that changed it.
+
+2. **KappaImag's coverage.** What exists: ComplexKappaImag fires in the hash and in P2b' (central difference in n, at n_im 0.25:
+   2.531e-4 against 4.5e-31 clean), both seen in the S2 table. It is blind in the Delta direction (P2d, P2e) only, because kappa does
+   not depend on Delta. What is missing: a check in the a_h direction, where kappa_d = -2 a_h (n - 1)(kk + 1) a_h,d has an imaginary
+   part when a_h is complex. Named checks, in this order:
+   * K1: J1 (Jacobian columns of Re a_h and Im a_h against the dd central difference) with `CX_MUT_FACTOR_KAPPA`. Prediction: fires,
+     defect above 1e-12 at both h, flat in h (kappa_i dropped from the factors changes the value route at shifted a_h but not the
+     tangent lane's kappa_d). Written before the run; if it does not fire, K1 is recorded as blind and K2 is required.
+   * K2 (second implementation, only if K1 does not fire, or before any result that depends on a complex kappa in a run where
+     K1 has not fired): the 2M x 2M doubled matrix A_kk of one order built in mpmath at 60 digits from c1 = (n - 1)(1 - a_h^2) with
+     complex n, a_h, Delta, against the entries `horizon_lus_c` solves with, by the residual of a solve at 1e-28.
+   No P3 or P5 result depends on a complex kappa before K1 (or K2) has run.
+
+## S7 criteria, 2026-12-10 10:25 UTC, written before the run: the driver's complex layer (`hp/complexd.py`, `hp/complexd_check.py`)
+
+Fixture: D = 4, M = 32, nodes 0.02 ... 0.6, seeded from `solver/data/neB_kc39_D4.0000.npy`, real Newton to 1e-29 (`modecount_lowD.py`'s
+recipe). Build: `maturin build --profile dev-o1` (opt level 1, portable ISA, not the release module), venv `venv-1236c`.
+Dense double-double LU of the doubled system; the size at M = 32 is `complex_len()`, logged. No run is longer than 10 minutes; if one
+would be, it is stopped and sent to t5 first.
+
+| check | what | pass rule | control (must fire) |
+|---|---|---|---|
+| rot | i z by `rotate` against numpy complex product; i^4 = 1 and i^2 = -1 bitwise | all exact | a rotation that returns its argument |
+| real | n_im = 0 at the lifted state: doubled series coefficients z_1..z_6 along D against the real driver's, lifted | relative difference < 1e-25 (predicted about 1e-29: J3 gave a bit-identical real block) | the imaginary-direction series against the lift of z_1: > 1e-3 |
+| cr | at the complex state D = 4 + 0.0625 i: z_k along D + i h equals i^k z_k along D + h, k = 1..5 | worst relative difference < 1e-25 (predicted 1e-28) | unrotated comparison > 1e-3; CX_MUT_CONJ_N > 1e-6 |
+| pred | F(z_pred(a), n_im + a) - F(z_0) at a = 2^-6 and 2^-7, orders N = 5 | log2 of the ratio within 0.5 of N + 1 = 6 | the series cut at order 4: log2 ratio within 0.5 of 5 |
+| newton | Newton at n_im = 0.01 and 0.0625 from the lifted real state | last step |dz|/|z| < 1e-28 within 10 steps | the doubled Newton's J3-checked Jacobian is the control; no separate one (stated) |
+
+Predictions: `real` 1e-29 to 1e-26 (dense double-double LU of two different matrices with the same entries: the pivot order may
+differ); the CONJ_N control fires along D only (J2's finding: it is invisible along the unknowns), so I expect `cr` to see it; `pred`
+ratios 64 and 32; `newton` 3 to 5 steps. Stated blind spots: `pred` does not test the series at a non-converged base (F_0 is
+about 1e-29 here); `rot` and `cr` share `complexd.blocks` for the layout, and `rot`'s complex-product reading is a second reading of it.
+
+## S7 first run, 2026-12-10 11:40 UTC: build, timings, and the plan for the long tests (written before them)
+
+Build of the module with the bindings (`maturin build --profile dev-o1`): four attempts died by SIGKILL at about 22 GB of rustc memory
+(23 GB free; swap full from other sessions): default, jobs 2 + 16 codegen units, and opt-level 0 for hpkernel. Cause: the `Api`
+impl of the Solver is instantiated for 15 sizes, the jets at three orders each. A feature `lowmem` builds four sizes (M 16, 32, 48,
+96): peak 16.5 GB, 22 min (commit 94222608). Logs in `s7/` (`maturin_c*.log`, `mem_c*.log`). The full module (15 sizes) is not built here.
+
+First run (`complexd_check.py --M=32 --tests=rot,real`, capped at 600 s): `rot` PASS (i^4 = 1 bitwise, i^2 = -1, i z = complex
+product exactly, control fires). `real` did not finish in 600 s (exit 124): cause is cost, not a failure (`s7/run1.log`).
+Timings at M 32 (doubled length 2562), 8 threads, opt level 1 (`s7/probe.log`): `factor_c` 114 s (dense double-double LU), jet of 2
+orders 6.4 s, real Newton 16 s, `lu_solve` < 0.1 s. So every doubled Newton step costs about 2 min, the jets grow with order.
+
+Plan for the rest, to run only after t5's word (each exceeds 10 minutes): `real` N = 6 about 10-15 min; `cr` (Newton at eta 0.0625,
+4-5 steps = 8-10 min, two series of N = 5) about 25 min; `pred` reuses the `cr` state, about 10 min; `newton` at eta 0.01 about
+10 min (0.0625 is cached). Total about 1 h 10 min, one process, `nice -n 10`. Stop rules: any test over 25 min; `real` or `cr` above 1e-25;
+a control that does not fire; Newton above 10 steps or a first |dz|/|z| above 1e-3 at eta 0.01.
+Not covered by this layer: M 256 needs a block (staircase) LU of the doubled Jacobian (dense doubled length 8M(K+1) is 20000+);
+the dense `factor_c` is for M up to about 64 here. Raised to t5 in the pre-run message.

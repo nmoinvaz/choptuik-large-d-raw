@@ -1,0 +1,15 @@
+🍹 Building a mixed python/rust project
+🐍 Found CPython 3.14 at /home/nathan/Source/venv-1236c/bin/python3
+🔗 Found pyo3 bindings
+📡 Using build options features from pyproject.toml
+   Compiling pyo3-ffi v0.30.1
+   Compiling pyo3 v0.30.1
+   Compiling numpy v0.30.0
+   Compiling hpkernel v0.1.0 (/home/nathan/Source/choptuik-1236/hp)
+error: could not compile `hpkernel` (lib)
+
+Caused by:
+  process didn't exit successfully: `/home/nathan/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --crate-name _hpkernel --edition=2021 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type cdylib --emit=dep-info,link -C opt-level=1 -C embed-bitcode=no -C debug-assertions=on --cfg 'feature="python"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("memprof", "python"))' -C metadata=033a78adb3ea401c --out-dir /home/nathan/Source/choptuik-1236/hp/target-o1py/dev-o1/deps -C linker=clang -C incremental=/home/nathan/Source/choptuik-1236/hp/target-o1py/dev-o1/incremental -L dependency=/home/nathan/Source/choptuik-1236/hp/target-o1py/dev-o1/deps --extern multidouble=/home/nathan/Source/choptuik-1236/hp/target-o1py/dev-o1/deps/libmultidouble-0495543d572d6f45.rlib --extern multishoot=/home/nathan/Source/choptuik-1236/hp/target-o1py/dev-o1/deps/libmultishoot-c79950e3fc7677a3.rlib --extern multisolver=/home/nathan/Source/choptuik-1236/hp/target-o1py/dev-o1/deps/libmultisolver-0406dd1ffdf1a336.rlib --extern numpy=/home/nathan/Source/choptuik-1236/hp/target-o1py/dev-o1/deps/libnumpy-4ae89dc0500a11a2.rlib --extern pyo3=/home/nathan/Source/choptuik-1236/hp/target-o1py/dev-o1/deps/libpyo3-373130fc1c50589f.rlib --extern rayon=/home/nathan/Source/choptuik-1236/hp/target-o1py/dev-o1/deps/librayon-ee94cd1f6cbdd679.rlib` (signal: 9, SIGKILL: kill)
+💥 maturin failed
+  Caused by: Failed to build a native library through cargo
+  Caused by: Cargo build finished with "exit status: 101": `env -u CARGO PYO3_BUILD_EXTENSION_MODULE="1" PYO3_ENVIRONMENT_SIGNATURE="cpython-3.14-64bit" PYO3_PYTHON="/home/nathan/Source/venv-1236c/bin/python3" PYTHON_SYS_EXECUTABLE="/home/nathan/Source/venv-1236c/bin/python3" "cargo" "rustc" "--profile" "dev-o1" "--features" "python" "--message-format" "json-render-diagnostics" "--manifest-path" "/home/nathan/Source/choptuik-1236/hp/Cargo.toml" "--lib" "--crate-type" "cdylib"`
