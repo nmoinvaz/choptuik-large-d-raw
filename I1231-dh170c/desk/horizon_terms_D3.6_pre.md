@@ -1,0 +1,6 @@
+# D 3.6 horizon ratio at the M 160 start (written before running hp-side desk/horizon_terms.py on inputs/lift1231_D3.6000_M160.npz)
+Prediction: a converged state with the default ks (200 at kc 80, as the D 5.0 and 4.75 M 96 states) has r about 0.6 and tail_h below 1e-30 (D 5.0 M 96: 0.5984, 1.5e-46); r below 0.9 at 85%. The rule's ks = 200 + ceil(ln(1e-32/tail_h)/ln r); if tail_h is already below 1e-32 the ceil term is negative and the rule gives ks at most 200, so the lift keeps ks 200 (the rule only raises ks).
+
+## Reading (desk/horizon_terms_D3.6_M160.txt; the M 160 state has kc 100, ks 250, x = 1 - 0.8 = 0.2, sigma 0.25, 251 orders)
+- tail_h 2.9e-34 (last 3 orders, max), r 0.7352 over the last 50 orders. Branch r < 0.9 (prediction r 0.6 missed: 0.74; tail below 1e-30 hit).
+- The rule's ks = 200 + ceil(ln(1e-32/tail_h)/ln r) assumes the tail was measured at ks 200. Here it was measured at ks 250: ks = 250 + ceil(ln(1e-32/2.9e-34)/ln 0.7352) = 250 - 12 = 238, rounded up to a multiple of 20: 240. Taken with base 200 it gives 188 -> 200. Both are below the state's ks 250, and the rule only raises ks, so ks stays at the state's 250 (no --ks), kc 100 as the state's. Ambiguity (base 200 vs 250) reported to t5; both readings give no raise.
