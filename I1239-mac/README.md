@@ -73,3 +73,14 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1239
   driver's h 1e-10 against rust's 2.5e-3, its error falling as h^2 from 4.5e21 times max |t_rust| there. J's
   singular values down to 1.8e-24 (pr6) amplify the difference's h^2 error, so on this state a central difference
   cannot be the tangent's reference.
+- `rerun/`: every check again after the stack was rebased onto main 0c3698db6 (#1247 merged, with multidouble 7.3.0
+  and multishoot 7.1.0; multisolver stays 0.5.1; the stack's hp/src/python.rs, hp/python and scripts byte-identical).
+  `predictions.md` was written before the build. Release build of 61a9e9dc2 (`build.log`, `run.out`), then from
+  each branch's worktree with its own driver.py: `pr10/`, `pr9/`, `pr6/`, `pr7/` and `pr5/` hold the same results
+  as the first run, line for line apart from the timings (the same exits, controls firing). `pr4/` on that build
+  is void: PR 4's driver.py unpacks `newton_loop`'s observer tuple as 4 values and PR 5's kernel gives 5
+  (`pr4/tuple_probe.log`, ValueError), so every handover to Newton failed (`pr4/lm.log`); the run was stopped.
+  `pr4own/`: PR 4 on a build of ce73e5ba8 itself (`build.log`, `run.out`): `lm_check.py --threads=4` (`lm.log`,
+  exit 1) with delta within the bound and far failing on the Python side as in the first run, the same numbers;
+  `--mutate=jac` and `--mutate=state` exit 1 and `pinned_route.py` as before, each log the same as the first run's
+  apart from the timings.
