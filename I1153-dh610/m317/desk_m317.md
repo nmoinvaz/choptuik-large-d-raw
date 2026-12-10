@@ -108,3 +108,31 @@ Per the order: jac_diag at the failed start (`m317s_D3.0150_M320.npz`) and at th
 | sigma_min | 1.6e-7 (1.2 to 2.0e-7; the 3.019 value 2.46e-7 and 1.155 per 0.001) | 1.0e-7 (3e-9 to 1.6e-7) |
 | pairing | four pairs, centre, harmonics 280 to 315 | an unpaired mode below 1e-7 at p 0.4 (the old 3.018 start had 1.2e-8 at harmonic 203 and 5.8e-8 at 219) |
 | linear model of the f64 step (\|F + lam J dz\| against \|F(z + lam dz)\| at lam 1) | not applicable (\|F\| 1e-21) | holds to 10% at lam 1 with p 0.5: the failed step is then nonlinearity, not the f64 LU |
+
+### jac_diag at the failed 3.015 start and the converged 3.016 state: scored (2026-12-10 02:57 UTC; 5 threads each, 2758 s and 2718 s, exit 0 both)
+
+| quantity | predicted | failed 3.015 start | converged 3.016 |
+|---|---|---|---|
+| sigma_min | 1.0e-7 (3e-9 to 1.6e-7) for the start; 1.6e-7 (1.2 to 2.0e-7) for 3.016 | **5.53e-9** (inside), then 1.28e-7, 3.31e-7, 4.66e-7, 7.19e-7, 8.27e-7, 1.18e-6, 1.26e-6 | **4.34e-7** (outside: 3.019's was 2.46e-7, so no 1.155 per 0.001 trend), then 4.61e-7, 5.61e-7, 5.76e-7, 7.53e-7, 7.55e-7, 8.76e-7, 8.85e-7 |
+| pairing | unpaired mode below 1e-7 at p 0.4 | yes: sigma 0 and sigma 1 (5.5e-9, 1.3e-7) have no partner; all eight are centre p1 harmonics (243, 229, 305, 237, 293, 307, 299, 283) | four pairs, centre p1 harmonics 295 to 313, 277 to 281, 303 to 307 (inside 280 to 315 but for 277) |
+| first-Jacobian pivots | 3.6e-5 | 4.03e-5 to 1.40e1 | 3.64e-5 to 3.40e1 |
+| linear model of the f64 step at lam 1 | holds to 10% | the linear model holds (\|F + J dz\| 2.8e-13, 1e-11 \|F\|) but the real \|F(z + dz)\| is 1.39e4, 5.1e5 \|F\| (prediction false) | converged: 7.7e-21 to 7.2e-28 |
+
+Reading: the f64 LU solves the linear system to 1e-11, so the failed step is the nonlinearity: dz 1.39 along a start whose weakest centre direction has sigma 5.5e-9 (80 times below 3.016's 4.3e-7), with Delta component -9.4e-7. The start's F is in block 5 (node 4 to 5): p 2.73e-2 at harmonic 57, m 1.13e-2 at 29, a 1.69e-2 at k 0 (75% of it at k up to 8); then the valley segment, a 9.6e-3 at k 0. Files: `D3.015/diag/`.
+
+## D 3.0155 (half step, `--delta0 quad`) from 3.016 (`D3.016/m317r_D3.0160_M320.npz`), 3.017 (`D3.017/m317r_D3.0170_M320.npz`), 3.018 (`m318b/m318br_D3.0180_M320.npz`)
+
+Written 2026-12-10 03:05 UTC, before the run. Tag m317, folder `D3.0155/`, 10 threads (D 32000 still runs), tolerance 1e-20, cap 15:00 UTC. P3 = 1.875e-9. The start state is the m315t build `q155` (deterministic: |F| 8.773e-3 and margin 5.8369e-4 are known, not predicted).
+
+| quantity | prediction | wrong if |
+|---|---|---|
+| first Newton \|dz\| | 0.45 (0.2 to 0.9; the per-P3 values 0.79 to 2.3 per 1e-8 give 0.15 to 0.45, doubled for the weak mode) | above 1.2 |
+| \|F\| after call 1 | 3e-5 (5e-6 to 2e-4) | cut under 10x stops the march |
+| outcome | converges to 1e-20, p 0.85 | |
+| calls | 4 with p 0.3, 5 with 0.45, 6 with 0.15, other 0.1 | |
+| converged Delta | 2.145468 (2.14545 to 2.14549; the parabola's error is about 6e-6 here) | outside |
+| first-Jacobian pivot | 3.7e-5 (3.0 to 4.5e-5) | below 1e-6 stops |
+| converged margin_min | 5.80e-4 (5.7 to 5.9e-4) | below 2.8e-4 stops |
+| replan at the own plan | 0 calls, p 0.85 | |
+| wall per call | 1250 s (900 to 1500) | |
+Next D after it: 3.015 from 3.0155, 3.016, 3.017 (P3 = -1.0e-9), then 3.0145 from 3.015, 3.0155, 3.016 (P3 = -7.5e-10), and so on in steps of 0.0005, nodes the last three converged states.

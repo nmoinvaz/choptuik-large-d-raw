@@ -11,6 +11,7 @@ R=$LIVE/I1153-dh610/m317
 O=$R/D$D
 PY=$HOME/Source/venv-1153/bin/python3
 mkdir -p $O
+DL=$(cat $R/delta0.txt 2>/dev/null || echo series)   # start Delta: series or quad (t5, 10 Dec)
 left=$(( $(date -u -d '2026-12-10 15:00' +%s) - $(date -u +%s) ))
 if [ $left -le 0 ]; then echo "cap reached" >> $O/run.out; echo 3 > $O/run.rc; exit 3; fi
 rm -f $O/run.rc
@@ -24,11 +25,11 @@ cd $HOME/Source/choptuik-1153-renode/hp || exit 1
 echo "$(date -u '+%Y-%m-%d %H:%M:%S') UTC D $D start, rev $(git rev-parse --short=8 HEAD), threads $T, cap left $left s" >> $O/run.out
 for mu in sign zero; do
   [ -e $O/m317_${mu}_build.out ] && continue
-  nice -n 10 $PY -u i1153/march_rn.py --build $O $Z $D --tag m317_$mu --threads $T --mutate $mu --refs $LIVE-push > $O/m317_${mu}_build.out 2>&1
+  nice -n 10 $PY -u i1153/march_rn.py --build $O $Z $D --tag m317_$mu --threads $T --mutate $mu --delta0 $DL --refs $LIVE-push > $O/m317_${mu}_build.out 2>&1
   crc=$?
   echo "$(date -u '+%Y-%m-%d %H:%M:%S') UTC control $mu rc $crc (must be 1)" >> $O/run.out
 done
-timeout $left nice -n 10 $PY -u $R/drive_m317.py $O $Z $D --tag m317 --threads $T --k3 $K3 --margin_min 2.8e-4 --refs $LIVE-push >> $O/run.out 2>&1
+timeout $left nice -n 10 $PY -u $R/drive_m317.py $O $Z $D --tag m317 --threads $T --k3 $K3 --margin_min 2.8e-4 --delta0 $DL --refs $LIVE-push >> $O/run.out 2>&1
 rc=$?
 echo "$(date -u '+%Y-%m-%d %H:%M:%S') UTC D $D rc $rc" >> $O/run.out
 echo $rc > $O/run.rc
