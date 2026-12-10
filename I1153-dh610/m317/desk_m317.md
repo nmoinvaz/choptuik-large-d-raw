@@ -195,3 +195,18 @@ Predictions, written 05:09 UTC before the run (t5's: call 4 about 2.2e-8, call 5
 | converged Delta | 2.14546187 (2.1454618700 to 2.1454618730) | outside |
 | converged margin_min | 5.839e-4 (5.8e-4 to 5.9e-4) | |
 | wall per call | 1250 s (1000 to 1500) | |
+
+### D 3.0155 resume: result (2026-12-10 06:31 UTC)
+
+Converged by `--tol 1e-20` after call 7 (four calls on top of the stalled three): `m317_D3.0155_M320.npz`, Delta 2.1454618697785045626474699203088129698448157329451, |F| 2.68e-25, margin_min 5.8387e-4, own plan 1629 of 1694 steps used, resumed session 5248 s. The stalled state's Delta (2.14546187048) was 7.0e-10 above it.
+
+| call | \|F\| after | cut | c = F_next/F^2 | dDelta |
+|---|---|---|---|---|
+| 3 (before) | 2.23e-7 | 2.05 | | |
+| 4 | 2.16e-8 | 10.3 | 4.3e5 | -1.11e-9 |
+| 5 | 1.45e-10 | 149 | 3.1e5 | +4.11e-10 |
+| 6 | 9.98e-16 | 1.45e5 | 4.7e4 | +1.79e-12 |
+| 7 | 2.68e-25 | 3.7e9 | 2.7e5 | +1.45e-17 |
+
+Scored against the 05:09 predictions: |F| after calls 4, 5 and 6 all inside their ranges (t5's range for call 5, 2e-10 to 5e-10, was missed on the low side: 1.45e-10). c at every call 3.1e4 to 4.3e5, below 1.1e6. Outcome: converged at call 7 (p 0.6). Wall per call 1305 s (range 1000 to 1500). Margin 5.8387e-4 (range 5.8e-4 to 5.9e-4). **Delta missed:** 2.14546186978 is below the range 2.1454618700 to 2.1454618730 by 2.2e-10; the call 4 step moved Delta by -1.11e-9 and I had centred the range on the stalled state. c is not monotone (call 7: 2.7e5 against call 6's 4.7e4): at |F| 1e-15 the residual is at the double-double floor of the call's arithmetic, so call 7's c is not a quadratic-regime value.
+The floor_cut rule at 10 stopped the earlier run at call 3 with the cut 2.05, and the next cut was 10.3: a run still in its quadratic regime, as the jac_diag reading said (c 4e5 to 1e6 there against 2.7e4 for 3.016).
