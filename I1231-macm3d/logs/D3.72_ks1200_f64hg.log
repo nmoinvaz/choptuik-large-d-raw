@@ -1,0 +1,31 @@
+# 2026-12-10 12:55:41 UTC start, pred 1500 s, limit 3000 s
+# caffeinate -is nice -n 10 /Users/nathan/Source/venv-macm3-i1153/bin/python -u highm_check.py lift --M=192 --start=/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3d/inputs/lift1231_D3.7200_M160.npz --threads=8 --tag=lift1231 --out=/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3d/out/lift_D3.72_ks1200_f64hg.jsonl --no_dtau_timing --ks=1200 --jac=f64hg
+hpkernel /Users/nathan/Source/venv-macm3-i1153/lib/python3.14/site-packages/hpkernel/_hpkernel.cpython-314-darwin.so, built 2026-12-05 03:04 UTC
+resuming from checkpoint /Users/nathan/Source/choptuik-i1153m3/hp/data/lowD_states/lift1231_p1_D3.7200_M192_ckpt.npz (iteration 3)
+D 3.72 M 192: L 10753, steps 502, start |F| 1.7e-13
+D 3.72 M 192: Newton call 1 of at most 14
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-i1153m3/hp/highm_check.py", line 781, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/choptuik-i1153m3/hp/highm_check.py", line 776, in main
+    return {"ref": ref, "jets": jets, "lu": lu, "block": block, "controls": controls, "converge": converge, "lift": lift, "profile": profile,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            "scaled": scaled}[cmd](opts)
+            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/nathan/Source/choptuik-i1153m3/hp/highm_check.py", line 635, in lift
+    ok, zh, zl = lowD_dd.solve_point(D, M, zh, zl, f"lift from {os.path.basename(start)}, pass 1", ns(tag + "_p1", tol1),
+                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                     nodes, STATES, log, segs=s.plan(zh, zl, 1e-30, 0.05))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-i1153m3/hp/lowD_dd.py", line 329, in solve_point
+    zh, zl, h1 = newton_solve(s, zh, zl, tol=a.tol, it_max=1, verbose=True, jac=a.jac, **kw)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/venv-macm3-i1153/lib/python3.14/site-packages/hpkernel/driver.py", line 306, in newton_solve
+    dh, dl, Fh, Fl, pmin, pmax, info = newton_step(s, zh, zl, cur, mixed, gmres)
+                                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/venv-macm3-i1153/lib/python3.14/site-packages/hpkernel/driver.py", line 219, in newton_step
+    dh, dl, Fh, Fl, pmin, pmax = s.newton_mixed(zh, zl, **kw)
+                                 ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+ValueError: block storage: horizon_dd is not supported (the large-D runs use kfreeze, which block storage refuses)
+# end rc 1, wall 8 s, peak RSS 0.78 GB

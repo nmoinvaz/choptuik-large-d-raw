@@ -62,3 +62,9 @@ Start |F| 2.2e-11 (block 13). Calls (8 threads, alone, wall 716 s of the 4000 s 
 
 Call 1 cut |F| 118x. Call 2's step was cut to 1/16 and cut |F| 1.07x, so the stop rule fired at call 3's start (|F| above 1e-25, cut under 10x).
 Pass 1 (to 1e-14) was not reached. Desk prediction (call 1 cuts 1e3 or more: missed, 118x; call time 350 s: call 1 was 129 s, calls 2-3 279-303 s).
+
+## D 3.72 M 192, ks 1200, --jac=f64hg (t5's go of 12:54 UTC): refused by the kernel
+fail_tails on the ckpt first: |F| 1.74e-13 in block 13 (first block 6e-20, the others 6e-22), tail_h 4.8e-14, tail_c 1.6e-21, ratio_h 0.980, reading horizon (fail_tails_ks1200.jsonl,
+desk/pred_D3.72_ks1200_f64hg.md). The run ended at once (rc 1, 8 s, log `logs/D3.72_ks1200_f64hg.log`): `ValueError: block storage: horizon_dd is not supported (the large-D runs
+use kfreeze, which block storage refuses)`, hp/src/python.rs:368. M 192 is above the dense limit (HP_DENSE_M_MAX, default 128; c016b932, in both builds), so it uses block storage.
+No Newton call ran and the checkpoint is unchanged.
