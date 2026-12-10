@@ -45,11 +45,11 @@ alpha = e-folds per harmonic over [M/2, 300] of the 8-harmonic running maximum.
 
 Findings:
 - Predictions missed: R at nh 3.0140 is 6.5e-6 (predicted 1e-3, range 1e-5 to 3e-2), alpha 0.0036 (predicted 0.023). The tail does grow toward
-  3.0125, by 1.4x in T and 1.35x in R from 3.0150, not the 5x predicted.
+  3.0125, by 1.75x in T and 1.63x in R from 3.0150 (predicted 5x, range 2 to 30).
 - dDelta = -c T^2 with c = 121.6, spread 3.3% over the four rn pairs, leave-one-out error of the predicted dDelta at most 6%; free
   exponent against T 2.07. The controls: the permuted-D control gives c spread 131%.
-- The M 384 states' own content in [300, 320] is 1/5 of the M 320's (node 6, components 1 and 2) or the same (node 5), so the 384 state
-  has not just more harmonics: it has lower amplitude below k = 320.
+- The M 384 states' own content in [300, 320] is 1/5 and 1/3 of the M 320's (node 6, components 1 and 2) and about the same at node 5, and
+  its amplitude is also lower below k = 300 at node 6: M 384 is not M 320 plus harmonics above 320.
 - Projection to the nh march is an ESTIMATE, not a bound: it assumes the rn law holds on the half-node chart and extends T by a factor 4 to 6
   past the calibrated range (5.8e-6 to 1.5e-5 against 5.3e-5 to 9.3e-5). `desk/exponent_scan.txt`: g = 1.5 to 2.5 changes dDelta(3.0140) by
   2e-7 to 1.4e-6 and the largest dL by 7e-7 to 1.1e-5. The projected dL (c = 121.6) is +1.2e-6 to +2.8e-6 at the five midpoints, 1.3e-5 to
@@ -60,4 +60,4 @@ Findings:
   tell why the nh step has no descent direction. Not resolved here.
 - Stated err of the march rows: the json files carry F (final |F|: 2.4e-29 at 3.0145 to 1.8e-27 at 3.0130), the csv spread (an estimator range
   between runs of one point) is 8.6e-31 at 3.0145 and 3.4e-28 at 3.0150 and is not in the local data for the others. Both are smaller than
-  the projected truncation, which is 1e-7 to 1e-6, by 21 to 24 orders: they bound nothing about M.
+  the projected truncation, which is 1e-7 to 1e-6, by 20 to 24 orders: they bound nothing about M.
