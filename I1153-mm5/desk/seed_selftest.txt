@@ -1,0 +1,18 @@
+== build_seed_nh.py --selftest inputs/nh3140r_D3.0140_M320.npz 384 
+z round trip 320 -> 384 -> 320: max |diff| 2.274e-13 (bound 1e-12), Delta kept True
+h round trip: max relative diff 6.655e-16 (bound 1e-12), length 384
+hp round trip: max relative diff 5.028e-16 (bound 1e-12), length 384 
+ok
+exit 0
+== build_seed_nh.py --selftest inputs/nh3140r_D3.0140_M320.npz 384 --mutate=1
+z round trip 320 -> 384 -> 320: max |diff| 5.305e-10 (bound 1e-12), Delta kept True
+h round trip: max relative diff 6.655e-16 (bound 1e-12), length 384
+hp round trip: max relative diff 5.028e-16 (bound 1e-12), length 384 
+FAIL
+exit 1
+== build_seed_nh.py --selftest inputs/nh3140r_D3.0140_M320.npz 384 --mutate=2
+z round trip 320 -> 384 -> 320: max |diff| 2.274e-13 (bound 1e-12), Delta kept True
+h round trip: max relative diff 7.916e-10 (bound 1e-12), length 384
+hp round trip: max relative diff 5.028e-16 (bound 1e-12), length 384 
+FAIL
+exit 1
