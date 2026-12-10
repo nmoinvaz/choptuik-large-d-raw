@@ -52,3 +52,19 @@ about 1/9 of call 1's step, not 1/369. With Delta 2.11752965513, K = (Delta0 - D
 
 |F| 5.80e-10 -> 4.33e-17, cut 1.34e7, dDelta -1.28e-11, |dz| 3.32e-06, Delta 2.1175296551217175 (prediction 7: 3e-17, range 1e-20 to 1e-15: hit). Floor rule not fired (cut far above 10).
 Call 4 due about 19:19 UTC: converged if |F| < 1e-20 (p 0.65 as predicted).
+
+## Call 4 and the converged state (19:18:41 UTC; 4720 s in all)
+
+|F| 4.33e-17 -> 8.60e-28 (cut 5.0e10; the call's |dz| 4.20e-13, dDelta +5.45e-21), converged True at |F| < 1e-20, Delta
+2.1175296551217175751945947650777120137037986191924, margin 5.878e-4. Floor rule did not fire; no floor_dz line. `nh3135_D3.0135_M320.npz` (plan 1721 steps; own plan 1584).
+
+Scores of the predictions:
+- 1 controls and floor_cut_check: hit (plain 1.414e+4 in 3e3 to 1e6).
+- 2 HOLD: Delta0 and changed unknowns hit; max change 5.285e-3 in 3e-3 to 6e-3: hit.
+- 3 model margin 5.8773e-4 (predicted 5.79e-4, 5.74e-4 to 5.84e-4): missed, +4.5e-6 per step where I extended -4.3e-6.
+- 4 plan on the predicted state 1721 (1690 to 1790): hit. Own plan 1584 (predicted 1597, 1590 to 1605): **missed**, 6 below the range.
+- 5 start |F| 6.273e-3 (5.9e-3, 5.1e-3 to 7.1e-3): hit; K3 8.36e6 (7.8e6, 6.8e6 to 9.5e6): hit.
+- 6 Delta 2.11752966 (2.11752957 to 2.11752980): hit (2.117529655); K 4083.9 (4060, 3980 to 4200): hit.
+- 7 |F| after calls 1, 2, 3: 1.70e-5, 5.80e-10, 4.33e-17 (predicted 1.5e-5, 4e-10, 3e-17): all hit; converged at call 4 (p 0.65): hit; no floor_dz line: hit.
+- 8 time 1157, 1165, 1163, 1163 s (1160, 1130 to 1180): hit. The replan prediction (1 call, |F| 3e-29) is scored below.
+- 9 L at 3.01375 from the converged Delta and D 3.0140's replanned Delta: 0.0924094 (predicted 0.09241, 0.09239 to 0.09243): hit; formula_L 0.095996 beside it, gap -0.003587 (predicted -0.00358).
