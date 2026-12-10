@@ -46,3 +46,18 @@ K = (Delta0 - Delta)/P3 = 4253 (predicted 4255, 4180 to 4350: hit). L at 3.01325
 ## Call 3 (20:39:11 UTC; 1171 s)
 
 |F| 1.41e-09 -> 1.37e-16, cut 1.03e7, dDelta -2.35e-11, |dz| 3.56e-06, Delta 2.1103004879529559 (prediction 7: 1e-16, range 2e-17 to 5e-16: hit). Floor rule not fired. Call 4 due about 20:58 UTC.
+
+## Call 4 and the converged state (20:59:01 UTC; 4749 s in all)
+
+|F| 1.37e-16 -> 9.30e-28 (cut 1.5e11), converged True at |F| < 1e-20, Delta 2.1103004879529559464051412322951013054853867930231, margin 5.901e-4. Floor rule did not fire; no floor_dz line.
+`nh3130_D3.0130_M320.npz` (plan 1724 steps; own plan 1580).
+
+Scores of the predictions:
+- 1 plain control 1.211e+5 (2e5; 3e4 to 3e6): hit. 2 HOLD: Delta0 and max change 5.542e-3 (5.2e-3 to 6.8e-3): hit. 3 margin 5.9006e-4 (5.88e-4; 5.84e-4 to 5.93e-4): hit.
+- 4 plan on the predicted state 1724 (1735; 1710 to 1770): hit; own plan 1580 (1585; 1570 to 1600): hit.
+- 5 start |F| 7.187e-3 (7.9e-3; 7.0e-3 to 9.4e-3): hit; K3 9.58e6 (1.05e7; 9.3e6 to 1.25e7): hit.
+- 6 Delta 2.1103004880 (2.11030049; 2.11030042 to 2.11030054): hit; K 4253.3 (4255; 4180 to 4350): hit.
+- 7 |F| after calls 1, 2, 3: 2.02e-5, 1.41e-9, 1.37e-16 (2.3e-5, 1.1e-9, 1e-16): all hit; converged at call 4 (p 0.70): hit; no floor_dz line: hit.
+- 8 call times 1159, 1169, 1171, 1171 s (1163; 1135 to 1190): hit. The replan is scored below.
+- 9 L at 3.01325 from the converged Delta and D 3.0135's replanned Delta: 0.0906247 (0.09062; 0.09060 to 0.09064): hit; formula_L 0.094441, gap -0.0038164 (predicted -0.003817).
+Every prediction of D 3.0130 hit; no misses to carry.
