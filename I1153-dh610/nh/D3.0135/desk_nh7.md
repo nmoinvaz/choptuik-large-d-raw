@@ -68,3 +68,9 @@ Scores of the predictions:
 - 7 |F| after calls 1, 2, 3: 1.70e-5, 5.80e-10, 4.33e-17 (predicted 1.5e-5, 4e-10, 3e-17): all hit; converged at call 4 (p 0.65): hit; no floor_dz line: hit.
 - 8 time 1157, 1165, 1163, 1163 s (1160, 1130 to 1180): hit. The replan prediction (1 call, |F| 3e-29) is scored below.
 - 9 L at 3.01375 from the converged Delta and D 3.0140's replanned Delta: 0.0924094 (predicted 0.09241, 0.09239 to 0.09243): hit; formula_L 0.095996 beside it, gap -0.003587 (predicted -0.00358).
+
+## Replan, measured (19:37:40 UTC)
+
+`nh3135r` (`--replan`, 1584 tilted steps = the own plan; 1721 before): 1 call, |F| 8.60e-28 -> 5.44e-28 (a cut under 10x below 1e-20: the floor, converged True), |dz| 1.50e-24, dDelta +1.10e-30,
+Delta 2.1175296551217175751945947650788151863759436278890, rc 0, 1133 s. Prediction 8: the replan ends at |F| 3e-29 (1e-30 to 1e-28): 5.44e-28 **missed** (above), the same miss as at 3.0140
+(4.1e-28): two in a row for this prediction; Delta moved by under 1e-29: hit. Final state of D 3.0135: `nh3135r_D3.0135_M320.npz`. The 3.0130 desk file already predicts the floor at 5e-28.
