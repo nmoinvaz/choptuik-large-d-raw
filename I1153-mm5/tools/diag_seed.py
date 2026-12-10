@@ -17,6 +17,11 @@ M = int(meta["M"])
 ch = pilot.Chart(zh, zl, meta, th, 0.00145, 5.5, 0, 1e-30, 0.05, segs_t, iv, print)
 if "--replan" in a:
     ch.replan(zh, zl, 1e-30, 0.05)
+if "--replan_all" in a:   # every segment replanned at the state, not only the valley's (pilot --replan does the valley only)
+    ch.set(0)
+    ch.segs = [list(g) for g in ch.s.plan(zh, zl, 1e-30, 0.05)]
+    ch.s.set_segs(ch.segs)
+    print("steps per segment, stored plan -> replanned:", [(len(x) - 1, len(y) - 1) for x, y in zip(segs_t, ch.segs)])
 fh, fl = ch.s.residual(zh, zl)
 F = np.abs(np.asarray(fh) + np.asarray(fl))
 nb = (len(F) - 1) // (4 * M)
