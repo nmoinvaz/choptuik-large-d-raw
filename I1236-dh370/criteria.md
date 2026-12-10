@@ -228,3 +228,87 @@ in Re and Im Delta, h 1e-4 and 5e-5. Pass: error ratio 4 +- 0.5 in every block, 
 (clean 3.2e-8). Controls ComplexConjugate, ComplexBlockSign, PeriodicCoupling must fail it (their errors do not fall with
 h, 8.7e-6 to 1.5e-4). Seen then by: ComplexConjugate P2d and P2e; ComplexBlockSign hash, P2b' and P2e; ComplexKappaImag
 hash and P2b'; PeriodicCoupling P2b' and P2e.
+
+## S4 criteria, 2026-12-10 07:20 UTC, written before the code: rho log, gate and the Div lane test (t5's review items 2-4)
+
+rho = max |im| / |re| per slot (slot 0 w at the first node, 1 v there, 2 z_c in the horizon series), over the points of an
+evaluation, from the hi parts; NaN once an operand is 0/0 (sticky, as `MinRe`), infinity at re = 0 with im != 0.
+
+Gate `rho_gate(rho, order, tol)`: bound = (max over slots of rho)^order * 1e-32, passes when bound < tol, fails on NaN.
+Order 0 is a value, 1 a Jacobian, N a jet of order N.
+
+| check                      | pass rule                                                                                     | control (must fail)                                        |
+|----------------------------|-----------------------------------------------------------------------------------------------|------------------------------------------------------------|
+| rho at the lifted real state | rho = 0 in all three slots, for par and serial                                              | `CX_MUT_LOG_IM` reads im as re: rho is inf, not 0           |
+| rho grows with Im D        | rho(n_im 0.125) < rho(0.25) < rho(0.5), all finite and > 0 at the complex state                | `CX_MUT_LOG_IM` swaps the operand: the order breaks or inf  |
+| `Rho` keeps max and NaN    | planted slots, as the `MinRe` test                                                            | a slot fed a smaller value after a larger one must not drop |
+| gate                       | passes (rho 1e4, order 3, tol 1e-12); fails (same, tol 1e-22); fails on NaN                    | the three cases are each other's controls                   |
+| Div lane test              | Smith on `Series<4>` (double-double) at rho 1, 1e2, 1e4: the error of coefficient k against the conj form x conj(y)/\|y\|^2 on `OSeries<4>` (octo-double, an error of 1e-110 at rho^3 1e12), relative to the largest \|coefficient k\|, is at most 1e3 * rho^k * 1e-32, k = 0..3 | a planted relative operand error of 1e-24 in y re c0 (double-double side only) must exceed the bound at rho 1, k 0 |
+
+The operands: coefficients of x uniform in (-1, 1), of y likewise, but y re c0 = u / rho and y im c0 in (0.5, 2), u in
+(0.5, 2); a fixed xorshift seed; 40 draws per rho, all full double-double (hi and lo). The bound's constant 1e3 is set from
+t5's f64 table (worst 870 ulps per rho^k, at |re/im| = 1e-2, k = 2) and is not tuned afterwards.
+
+## S5 criteria, P2e (t5's order 2026-12-10, written before the code and the data)
+
+P2e: the Delta jet against a central difference in Re Delta. At the complex state of the P2 fixtures (`synth_b::<12>`,
+n_im 0.25, `complex_state`), the Re-Delta column from the jets is order 1 of the jet with z_1 = e_Delta_re minus order 1 of
+the zero-seed jet (the D term; `pair_minus`, as P2d). The value route is (F(Delta_re + h) - F(Delta_re - h)) / (2h) of
+`residual_c`, the state's Delta_re moved in double-double by a two-sum so that the step is h to 1e-32, all else fixed. The
+two routes share only the equations, not the series code (the jet's route) or the factors' refresh (the value route
+re-forms the horizon factors at Delta +- h; the jet holds them at Delta and differentiates through omega's tangent).
+
+Metric: `cblock_rel`, the worst of the 8M-row blocks of max|jet - fd| / max|fd| (the two phase rows left out), with h
+from `hpair()` (1e-3, 5e-4; `P1_H` overrides, as P2b').
+
+Pass rule, clean: ratio of the defect at h to the one at h/2 in [3.5, 4.5], and the defect at h/2 below 1e-5. The bound is
+that of P2b' and is written before the run; the truncation error is C h^2 with C the third derivative's relative size, which
+is not known, so a clean run that fails it is reported with its ratio and not loosened.
+
+Controls (each runnable: `p2e_synth` loops over them), through the P2c mutation codes:
+
+| control            | code                  | expected                                                                          |
+|--------------------|-----------------------|-----------------------------------------------------------------------------------|
+| PeriodicCoupling   | CX_MUT_SOLVE_COUPLING | fails: the tangent of omega is dropped from the solve, jet and fd differ by O(1) |
+| ComplexBlockSign   | CX_MUT_FACTOR_SIGN    | fails: the factors' off-diagonal signs are wrong, the jet differentiates the right system, the fd the wrong one |
+| ComplexConjugate   | CX_MUT_SOLVE_CONJ     | fails: the solve is antilinear, no complex tangent equals its fd                  |
+| ComplexKappaImag   | CX_MUT_FACTOR_KAPPA   | not expected to fire: kappa does not depend on Delta, so the jet's tangent and the re-formed factors' derivative are both omega_d D f (P2e's stated blind spot; kept with the hash and P2b') |
+
+A control "fails" when the clean pass rule is violated; the three that are expected to fail are further required to have a
+ratio below 2 (a defect flat in h, a defect from the model and not the step). Each result is recorded whichever way it
+goes. If KappaImag fires, the blind spot sentence is wrong and I report that; if one of the three does not, I stop and
+report (it is a case (b) for that control).
+
+## S4 and S5 results, 2026-12-10 07:40 UTC (`s4_rho_run1.log`, `s5_p2e_run1.log`, code `wip/i1236`, tests as written above)
+
+S4 (rho log, gate, `Div` lane): 4 of 4 pass.
+
+| check                         | result                                                                                                  |
+|-------------------------------|---------------------------------------------------------------------------------------------------------|
+| rho at the lifted real state  | [0, 0, 0] with par on and off; control `CX_MUT_LOG_IM` gives all slots > 0                               |
+| rho against Im D (n_im)       | 0.125: [2.10e-5, 1.53e-5, 0]; 0.25: [4.20e-5, 3.05e-5, 0]; 0.5: [8.34e-5, 6.05e-5, 0]; linear in Im D |
+| `Rho` keeps max and NaN       | passes                                                                                                  |
+| gate                          | passes at (1e4, 3, 1e-12), fails at 1e-22 and on NaN and inf                                            |
+| `Div` lane error, k = 0..3    | rho 1: 1.2e-32 .. 6.5e-32; rho 1e2: 2.4e-32, 2.8e-30, 2.9e-28, 1.7e-26; rho 1e4: 2.6e-32, 5.9e-28, 1.9e-24, 5.1e-20 |
+| the bound 1e3 rho^k 1e-32     | held in all 12 cells (largest ratio to the bound: 5.1e-3, rho 1e4, k 3)                                   |
+| control (1e-24 operand error) | 1.1e-24 .. 3.1e-24 at rho 1, k = 0..3, above the bound 1e-29 at k = 0: fires                             |
+
+Slot 2 (the horizon series' z_c operand) has rho exactly 0 at complex n_im: its operand is real there. Slots 0 and 1 are
+about 4e-5 * Im D / 0.25 = 1.7e-4 Im D, so the gate at order 3 is (1.7e-4 Im D)^3 * 1e-32, far below any tolerance here.
+
+S5 (P2e), h = 1e-3 and 5e-4:
+
+| run                | defect at h | defect at h/2 | ratio | pass rule |
+|--------------------|-------------|---------------|-------|-----------|
+| clean              | 1.276e-5    | 3.189e-6      | 4.000 | pass      |
+| PeriodicCoupling   | 1.525e-4    | 1.526e-4      | 1.000 | fails     |
+| ComplexBlockSign   | 1.305e-5    | 8.748e-6      | 1.492 | fails     |
+| ComplexConjugate   | 1.256e-5    | 8.877e-6      | 1.415 | fails     |
+| ComplexKappaImag   | 1.276e-5    | 3.189e-6      | 4.000 | passes (the stated blind spot, as predicted) |
+
+The clean run met its rule (ratio in [3.5, 4.5], defect at h/2 below 1e-5, with 3.2e-6 as margin 3). The three controls fail,
+each with a ratio below 2. Caveat on how: BlockSign and Conjugate fail by the ratio only. Their defects at h/2 (8.7e-6,
+8.9e-6) are below the 1e-5 bound and of the clean defect's size at h, so the defect's size does not separate them from a
+clean run at these h; the h^2 falloff does. Coupling fails by both (1.5e-4, flat). A smaller h would separate them by size
+as well, at a cost in the truncation floor of the value route (not run). KappaImag's identity with the clean run to four
+digits is the prediction (kappa does not depend on Delta).

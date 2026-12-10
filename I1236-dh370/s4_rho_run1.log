@@ -1,0 +1,19 @@
+   Compiling hpkernel v0.1.0 (/home/nathan/Source/choptuik-1236/hp)
+    Finished `dev-o1` profile [optimized] target(s) in 19m 29s
+     Running unittests src/lib.rs (target-o1/dev-o1/deps/_hpkernel-d2b3d2553c137db7)
+
+running 4 tests
+test model_c::tests::div_lane_error_follows_the_gate ... Div lane rho 1e0: worst relative error k=0..3 ["1.19e-32", "3.79e-32", "6.52e-32", "5.39e-32"]
+Div lane rho 1e2: worst relative error k=0..3 ["2.38e-32", "2.84e-30", "2.93e-28", "1.68e-26"]
+Div lane rho 1e4: worst relative error k=0..3 ["2.57e-32", "5.91e-28", "1.94e-24", "5.07e-20"]
+Div lane control (1e-24 operand error): ["1.05e-24", "1.88e-24", "3.14e-24", "2.99e-24"]
+ok
+test model_c::tests::rho_gate_passes_fails_and_rejects_nan ... ok
+test model_c::tests::rho_keeps_the_largest_and_nan ... ok
+test model_c::tests::rho_log_at_real_and_complex_d ... rho at n_im 0.125: [2.10319630590403e-5, 1.5259349382150965e-5, 0.0]
+rho at n_im 0.25: [4.1995961725765784e-5, 3.046940247817516e-5, 0.0]
+rho at n_im 0.5: [8.34499544877803e-5, 6.0545700123319844e-5, 0.0]
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 84 filtered out; finished in 1.53s
+
