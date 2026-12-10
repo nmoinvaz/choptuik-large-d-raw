@@ -1,0 +1,17 @@
+layout: node-4 field p +1e-6 at point 3 -> block 4 field p point 3 change 1.00e-06: ok
+layout: node-4 field m +1e-6 at point 3 -> block 4 field m point 3 change 1.00e-06: ok
+layout: node-4 field a +1e-6 at point 3 -> block 4 field a point 3 change 1.00e-06: ok
+layout: node-4 field c +1e-6 at point 3 -> block 4 field c point 3 change 1.00e-06: ok
+harmonic: odd k 3: peak 3, share above M/4 0.000 (want 0): ok
+harmonic: odd k 101: peak 101, share above M/4 1.000 (want 1): ok
+harmonic: even k 4: peak 4, share above M/4 0.000 (want 0): ok
+harmonic: even k 102: peak 102, share above M/4 1.000 (want 1): ok
+rc 
+== mutate=1
+layout: node-4 field a +1e-6 at point 3 -> block 4 field a point 3 change 1.00e-06: FAIL
+layout: node-4 field c +1e-6 at point 3 -> block 4 field c point 3 change 1.00e-06: FAIL
+harmonic: odd k 3: peak 3, share above M/4 0.000 (want 0): ok
+harmonic: odd k 101: peak 101, share above M/4 1.000 (want 1): ok
+harmonic: even k 4: peak 4, share above M/4 0.000 (want 0): ok
+harmonic: even k 102: peak 102, share above M/4 1.000 (want 1): ok
+rc 
