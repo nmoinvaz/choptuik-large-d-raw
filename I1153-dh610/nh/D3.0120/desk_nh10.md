@@ -24,3 +24,13 @@ Because those five were all above or below their ranges together, every range be
 8. Time: 1162 s per call (1140 to 1195), so 4 calls end 78 min after the start. The replan: 1 call ending at the floor, |F| 5e-28 (1e-28 to 2e-27), Delta moving by under 1e-29.
 9. Local exponent L at the midpoint 3.01225 (neighbouring points 3.0125 and 3.0120): formula_L(3.01225) = 0.091188 (computed); measured gaps (L minus formula) at 3.01375, 3.01325, 3.01275:
    -0.003587, -0.003816, -0.004063 (widening 229, 247), so -0.004327 (-0.00430 to -0.00435; widening 264) at 3.01225: **L 0.08686 (0.08684 to 0.08689)**.
+
+## Build, measured (23:00 UTC; `run.out`, `nh3120_build.out`, `nh3120p_build.out`; hp rev b0688f8c)
+
+Controls: sign rc 1, zero rc 1 (1: hit); plain parabola rc 0 with |F| 3.639e+08 (3e8, 2e7 to 1e10: hit). HOLD pass, Delta0 2.0955274985810621079008037458709687850078311608003 bit for bit the plain parabola's
+(2.09552749858106211: hit); 640 unknowns changed, all in m_h and a_h, max change 7.627e-03 (7.4e-3, 6.6e-3 to 8.4e-3: hit). B1 and B2 pass, model margin 5.9177e-04 (5.88e-4, 5.80e-4 to 5.95e-4: hit)
+at xi 0.00983 (0.00982, 0.00975 to 0.00990: hit), theta index 71 (70 or 71: hit), min(c-x) -2.2575e-03 (-2.255e-3, -2.24e-3 to -2.28e-3: hit); B2 difference 3.7e-11.
+Plan on the predicted state 1751 steps (1670, 1620 to 1730: **missed**, 21 above the top; 3.0125 missed it too, at 1676 below 1710): the series 1708, 1721, 1724, 1676, 1751 is not monotone, and the 3.0125 range
+(1710 to 1760) and the 3.0120 range were both centred on a trend the points do not follow. Start |F| 7.631e-03 (7.6e-3, 6.8e-3 to 8.8e-3: hit); K3 = 1.0175e7 (1.01e7, 9.1e6 to 1.17e7: hit). Gate 1.5e-2: pass.
+The plain-parabola control's 3.639e8 at 3.0120 against 1.647e7 at 3.0125 (22x) is the growth of the k >= 60 content the hold removes.
+Two-in-a-row check, by quantity: the plan on the predicted state missed at 3.0125 and at 3.0120 (the other four missed at 3.0125 hit now). The order's rule stops the march here; the pilot is **not started**, awaiting t5.
