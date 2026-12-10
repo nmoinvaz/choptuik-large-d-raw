@@ -1,0 +1,33 @@
+complex_len 2562, M 32, eta 0.01
+  dense: jacobian 8 s, factor_c (jacobian again + LU) 8 s, one solve 0.0 s; forward error cr 8.385e+00
+  A Dtn4: whole 4.076e-10, i b 1.570e-10, worst block 4.076e-10 (bound 1e-05); fill 0.0 s, factor 0.0 s, columns 2.1 s, 0.01 GiB, pivots 3.58e-03..8.71e+00
+  A Fu: whole 6.493e-10, i b 1.436e-10, worst block 6.493e-10 (bound 3e-04); fill 0.0 s, factor 0.0 s, columns 1.6 s, 0.01 GiB, pivots 3.58e-03..8.71e+00
+  A control S1 (block_mutate 2): 1.502e+00 (fires above 1e-3: True)
+  A control S3 (block_mutate 4): 2.919e+03 (fires above 1e-3: True)
+  A control S4 (block_mutate 1): 6.610e-08 (fires above 1e-5: False)
+  A control S2: refused: jacobian_staircase: a square system with as many extra rows as globals, not 2 globals and 1 rows (names 2 globals and 1 rows: True)
+FAIL A: clean Dtn4 4.076e-10, bounds {'Dtn4': 1e-05, 'Fu': 0.0003}, controls S1-S4 fire
+  (A: 27 s)
+  B Dtn4: differences after 0..1 refinements ['4.08e-10', '3.68e-21']; bound 2.52e+01 (3 x cr 8.38e+00); refinements to the bound: 0
+  B Fu: differences after 0..1 refinements ['6.49e-10', '5.27e-21']; bound 2.52e+01 (3 x cr 8.38e+00); refinements to the bound: 0
+PASS B: refinements to the bound [0, 0] (<= 5)
+  (B: 4 s)
+  C Dtn4: 7 steps, 15 s; |F| ['5.5e-03', '1.1e-04', '5.9e-07', '1.3e-12', '3.3e-23', '2.0e-30', '1.4e-30']; |dz|/|z| ['1.55e-02', '1.18e-03', '5.02e-06', '8.31e-11', '3.45e-21', '3.97e-28', '3.30e-28']; final |F| 2.22e-30
+  C dense sequence |dz|/|z| ['1.55e-02', '1.18e-03', '5.02e-06', '8.31e-11', '3.59e-21', '6.29e-28', '3.48e-28', '3.09e-28', '2.09e-28', '3.05e-28']; final state against the dense one 2.587e-28 (bound 1e-26)
+  C early |dz| agreement with the dense one: ['4.0e-11', '9.1e-10', '4.0e-08', '6.1e-06'] (bound 1e-4)
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1236/hp/s9_check.py", line 236, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/choptuik-1236/hp/s9_check.py", line 228, in main
+    res[t] = {"A": t_A, "B": t_B}[t](s, M, ch, cl) if t in "AB" else t_C(s, M, zh, zl)
+                                                                     ~~~^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1236/hp/s9_check.py", line 196, in t_C
+    _, _, mh, mf, _ = newton_blk(s, ch, cl, ETA, "Dtn4", MUT[name])
+                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1236/hp/s9_check.py", line 73, in newton_blk
+    t = blk(s, zh, zl, eta, lane, mut)
+  File "/home/nathan/Source/choptuik-1236/hp/s9_check.py", line 47, in blk
+    fill, fact, nbytes, pmin, pmax = s.factor_block_c(ch, cl, eta, 0.0, block_mutate=mut, **LANES[lane])
+                                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: singular or non-finite pivot at column 132 (NaN)

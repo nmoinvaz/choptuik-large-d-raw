@@ -817,3 +817,41 @@ Risk I name now: the references come from a main of md 6.9.0/6.10.0 and the bump
 | block | 0 | 317 s | PASS (M 128 f64x4 dz 6.5e-13, limit 3e-11) | exit 0; 10 to 30 min (wrong: 5 min) |
 | block pivot, block link | | | not run (stopped) | |
 Build 14.5 min, peak 4.9 GB: the predicted 33 min and 24 GB were wrong (both are lower). No hash differed.
+
+## S9 code (written 2026-12-10 17:21 UTC, after the rebase of wip/i1236 on main daa89a61, before the build)
+
+`wip/i1236` rebased on origin/main daa89a61 (my multishoot 5.4.0 bump commit skipped: main's bump supersedes it; hp/src and Cargo files of main equal 213ce8e13's, so the bump213 build is main's kernel). cargo check passes on multidouble 7.3.0 / multishoot 7.1.0.
+Code to write: `model_c::jacobian_block_c<T>` (the doubled system's staircase: `shooting_c` then multishoot's `jacobian_staircase`, NG 2 = 2 extra rows), with the block controls MUT_PIVOT (S4), MUT_LINK (S1) and two of mine, `BMUT_DROP_ROW` (S2, `extra.pop()`) and `BMUT_PHASE_INDEX` (S3, the second phase row's terms on indices M + i); the binding `Solver.factor_block_c` (stores the staircase as the LU `lu_solve` uses, so A and B's solves are the existing `lu_solve`); `hp/s9_check.py` for A, B, C at M 32 and 48.
+Rust test `model_c::tests::s9_synth` at the synthetic M 12 state (mechanics only; the claims are A, B, C on the real states): the f64 staircase solve (lane Dtn<4>) of b = -F against the dense double-double solve; the clean difference below 1e-3 (prediction 1e-10 to 1e-6, cond unknown at this state), S1 and S3 above 1e-3 and 100 times the clean one, S2 refused with the `jacobian_staircase` message naming 2 globals and 1 row.
+Pivot control (S4) is not asserted in the Rust test (1e-6 scale on a clean difference of unknown size); it is S4 in the Python run at the real states.
+
+## S9 results at M 32 (2026-12-10 18:49 UTC; `s9/s9_M32_run3.log`, code wip/i1236 d8962a4b4)
+
+Builds: release (venv-s9, low-memory recipe) 17.0 min, peak 6.0 GB (largest process); test build (dev-o1 lowmem) 25.6 min. `s9_synth` passed in 2542 s (a 600 s cap killed the first try): clean 1.574e-6 (< 1e-3 as predicted, 1e-10 to 1e-6 predicted: just above), S1 3.1e5, S3 5.7 (both above 1e-3 and 100x clean), S2 refused with the message naming 2 globals and 1 rows, S4 1.574e-6 = clean (blind there, as written).
+
+| check | result | rule as written | predicted |
+|---|---|---|---|
+| cr of the dense dd LU (fixed: i b is the n_dir 1 jet, not a rotation of b) | 1.442e-25 | measure | 1.44e-25 |
+| A Dtn<4> whole / i b / worst block | 4.08e-10 / 4.58e-10 / 4.58e-10 | < 1e-5 | 1e-8 to 1e-6 (wrong: better) |
+| A Fu | 6.49e-10 / 6.04e-10 / 6.49e-10 | < 3e-4 | 1e-7 to 1e-5 (wrong: better) |
+| A S1 link | 1.50 | > 1e-3 fires | 1e-2 to 1 (above) |
+| A S3 phase row | 2.92e3 | > 1e-3 fires | fires |
+| A S2 dropped row | refused, message names 2 globals and 1 rows | refusal | refusal |
+| **A S4 pivot x (1 + 1e-6)** | **6.61e-8** | **> 1e-5 fires: DOES NOT FIRE** | about 1e-6 (wrong) |
+| B refinements to 3 x cr = 4.33e-25 | Dtn<4> 2, Fu 2 (diffs 4.1e-10, 3.7e-21, 8.2e-28) | <= 5 | 3 to 5 (wrong: fewer) |
+| B S4 (extra, not a written rule) | 3 (6.6e-8, 6.6e-14, 6.6e-20, 6.6e-26) | none | contraction near 1e-6 (wrong: 1e-6 per step of the error) |
+| C Dtn<4> Newton | 7 steps, final |F| 2.2e-30, state vs dense 2.59e-28 | <= 1e-26, <= 10 steps, |F| <= 1e-29 | 6 to 8 steps, 3e-28 to 1e-27 |
+| C early |dz| vs dense (4 steps with |dz|/|z| > 1e-18) | 4e-11, 9e-10, 4e-8, 6e-6 | <= 1e-4 | 1e-8 to 1e-6 (last above) |
+| C S3 | factorization refused at step 3 (NaN pivot, column 132) | does not converge | fires |
+| C S4 | 8 steps vs 7 | more steps | fires |
+
+A FAILS on the written S4 rule alone (everything else in A passes). I did not change the threshold. S4's effect is visible at 160x the clean error and in B (3 refinements against 2), but the scale 1e-6 acts on one pivot and moves the solution by 6.6e-8, not 1e-6. A revised rule (A_S4 > 100 x A_clean, or B's count rising) is t5's to set.
+
+Timings and memory at M 32 (n = 2562, K + 1 = 10 blocks of 8M = 256, f64 staircase, 12 612 128 bytes = 12.0 MiB, pivots 3.6e-3 to 8.7):
+| step | Dtn<4> | Fu |
+|---|---|---|
+| columns (the Jacobian's f64 evaluation) | 2.19 s | 1.59 s |
+| staircase fill | 7 ms | 7 ms |
+| staircase factorization | 25 ms | 32 ms |
+| one solve | 2.8 ms | 3.0 ms |
+Dense dd at the same state: Jacobian 8.2 s, `factor_c` 8.2 s (its LU 4.95 s), one solve 10 ms. My earlier figure of 115 s per dense step is not reproduced here (no other job was running now; the earlier runs shared the machine with builds): the premise that M 48 dense costs about 75 min is withdrawn until measured. Not run: M 48 (the real D 4 fixture is built first, then dense A and B at n = 3842), no M 256 extrapolation from a second size yet.
