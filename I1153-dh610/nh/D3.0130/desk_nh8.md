@@ -37,3 +37,8 @@ B1 pass, model margin 5.9006e-04 (prediction 3: 5.88e-4, 5.84e-4 to 5.93e-4: hit
 
 |F| 7.19e-03 -> 2.02e-05, cut 356, dDelta -3.59e-06, |dz| 1.41, Delta 2.1103000850558065 (prediction 7: |F| 2.3e-5, range 1e-5 to 6e-5: hit; cut 345 expected; time 1163 s, 1135 to 1190: hit).
 Delta is not scored here: at 3.0135 call 2 moved it by +4.0e-7 (0.116 of call 1's step), so the converged Delta is read after call 2 (prediction 6: 2.11030049, 2.11030042 to 2.11030054).
+
+## Call 2 (20:19:28 UTC; 1169 s)
+
+|F| 2.02e-05 -> 1.41e-09, cut 1.4e4, dDelta +4.03e-07, |dz| 3.48e-02, Delta 2.1103004879764704 (prediction 7: 1.1e-9, range 3e-10 to 5e-9: hit; prediction 6: Delta 2.11030049, 2.11030042 to 2.11030054: hit).
+K = (Delta0 - Delta)/P3 = 4253 (predicted 4255, 4180 to 4350: hit). L at 3.01325 from this Delta (not yet converged) and D 3.0135's replanned Delta: 0.090625 (prediction 9: 0.09062, 0.09060 to 0.09064: hit).
