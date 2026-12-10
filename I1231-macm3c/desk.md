@@ -9,3 +9,5 @@ D 4.75 stalls were horizon tails at ks 200; "many earlier lifts failed the same 
 - other: 7 (stalls where the floor is not a series tail: Newton's own limit or a block in the middle).
 Rule: if fewer than 12 of the 29 read horizon, the claim "many earlier lifts failed on the horizon tail" is not supported by these states.
 Stop rule: a state over 15 min is skipped and reported.
+
+Added before the checkpoint runs (t5, 11:31 UTC): the readings are of the checkpoints (<name>_ckpt.npz, the last accepted step, saved with its plan), not of the fail states, whose meta holds no plan. 26 of the 29 have a checkpoint (ckpt_list.txt); 3 have none and are not read (no_ckpt.txt). The expectation above stands, over the 26. A checkpoint can read none when the lift failed after its last accepted step; those are marked in the table.

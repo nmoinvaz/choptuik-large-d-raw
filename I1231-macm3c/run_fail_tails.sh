@@ -1,5 +1,5 @@
 #!/bin/bash
-# the control (must pass), then the 29 states, one process each under a 900 s limit (the order's stop rule), appending to one jsonl
+# the control (must pass), then the 26 checkpoints, one process each under a 900 s limit (the order's stop rule), appending to one jsonl
 R=~/Source/choptuik-large-d-raw-i1153/I1231-macm3c
 source ~/Source/venv-macm3-i1153b/bin/activate
 FT=~/Source/choptuik-i1231m3c/hp/i1231/fail_tails.py
@@ -13,7 +13,7 @@ if ! grep -q '"reading": "none"' $R/control.jsonl || ! grep -q '"reading": "hori
   echo "CONTROL FAILED: stop"; echo stopped > $R/run.state; exit 2
 fi
 echo "== states"
-tail -n +2 $R/states_list.txt | while read p; do
+cat $R/ckpt_list.txt | while read p; do
   s=$(date +%s)
   perl -e "alarm 900; exec @ARGV" nice -n 10 caffeinate -is python -I $FT $p --threads=6 --out=$R/fail_tails.jsonl
   rc=$?
