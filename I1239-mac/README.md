@@ -129,3 +129,11 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1239
   records for part 2. `deflated_check.py --threads=4` (`deflated.log`, exit 0): the 3 cases converge on both engines,
   each line the same as `rerun/pr5/`'s apart from the timings; its control `--cases=junk --mutate=delta`
   (`mutate_delta.log`, exit 1).
+- `pr6fix/`: #1255's review fixes (`wip/i1239-subspace` 96c8c5e0f: seeds the binding cannot take go to the Python
+  iteration, nonpositive singular values refused, the seed tests and the controls sign and seed), on the installed
+  release build of b82486b8b, with that branch's driver.py. `predictions.md` was written before the runs.
+  `subspace_check.py --threads=4` (`subspace.log`, exit 0): the numbers of `rulings/pr6/`, and seed None and a
+  Generator run in the auto engine and are refused by the rust engine in both cases. Controls, each exit 1:
+  `--mutate=sign` (`mutate_sign.log`, singular values not positive, rel 2.0 at every checked k), `--mutate=seed`
+  (`mutate_seed.log`, TypeError for seed None and a Generator in both cases) and `--mutate=lu` (`mutate_lu.log`,
+  sines 2.5e-2 to 9.6e-1).
