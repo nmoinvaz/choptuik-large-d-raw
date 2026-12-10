@@ -7,5 +7,6 @@ Task (t5, 10 Dec 2026): build the commit of branch wip/multi-crates-md7 that t5 
 (`run_ref_scaled.sh`, `run_jets_lu.sh`: the baseline's scripts with the venv and worktree paths changed) against the same stored references,
 and compare each with the baseline in `..` (I1238-dh170, main 435c8639). Part 1 (scripts, no build) is done; part 2 waits for the commit.
 
-The lu check hashes the octo-double step's pivot range (`newton_o_piv`, M 32) beside the solution parts. The stored reference has the 7.1
-branch's NaN there, so a DIFFERS on `newton_o_piv` alone is the pivot range the new kernel reports, and is listed apart from the solution bits.
+The lu check hashes the octo-double step's pivot range (`newton_o_piv`, M 32) beside the solution parts. t5 expects the new kernel to
+report a pivot range where the 7.1 branch gave NaN; the stored reference holds only hashes, so a DIFFERS on `newton_o_piv` alone is listed
+apart from the solution bits, and the new range is printed from the build.
