@@ -14,3 +14,11 @@ Outcomes and meaning.
 - S1 to S3 at 3.028: S3 centre about 4e-5 (known), S2 clean, S1 clean.
 Total |F| and worst block index are tabulated per step; S2 worst block at the round-off level.
 Cap: stop at 45 minutes (from 2026-12-10 06:18 UTC): by 07:05 UTC, whatever is done.
+
+## Addendum written 06:35 UTC, after S1 to S4 (3.016, 3.028) and before the M 352 run
+Result of the first chain: S2 clean to f64 storage (centre 1.1e-16, not 1e-20: the exact resample drops the dd lo words), S4 identical to S3 (centre 2.582 on both plans). So neither the resample call nor the plan makes the jump; it appears when M goes 320 -> 384. Per t5's follow-on ("if none is the cause, run step 3 with the source's plan at M 352"): build_seed_rn.py source -> 352 at 3.016, jac_diag --blocks_only, 2 threads.
+Prediction for the centre block at M 352 (3.016; M 384 is 2.58, M 320 is 7.7e-21): within a factor 3 of 2.58 (0.86 to 7.7): 55 percent (an alias error of the M 320 solution that M 320 does not see, present once M_new is above 320 and saturating); below 0.86: 30 percent (it grows with M); above 7.7: 15 percent. Worst block index is 0.
+
+## Second addendum 06:36 UTC, before the M 512 run
+M 352 is not a kernel size (make_solver: M must be one of 8, 16, 32, 40, 48, 64, 80, 96, 128, 160, 192, 256, 320, 384, 512; seed352_D3.0160.npz was built, jac_diag stopped in make_solver). Substitution, residual only, no solve: M 512 at 3.016 (build_seed_rn.py source -> 512, jac_diag --blocks_only, 2 threads). Reading: the alias story says the centre residual stays near the M 384 value (saturates, within a factor 3 of 2.58 : 60 percent) or falls (25 percent); growth with M (above 7.7): 15 percent. Worst block 0.
+Note 06:36 UTC: build_seed_rn.py's round-trip helper trig() overwrites harmonics when downsampling from m > mn + 2*80 (512 -> 320: error 1.2e-8 in the check only; the upsampled h, hp and z are not touched). desk/build_seed_rn_minrange.py limits the loop to min(m, mn); identical output for upsampling (checked by comparing the 384 seed at 3.016 bit for bit).
