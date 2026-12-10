@@ -1,0 +1,23 @@
+# desk: D 3.0150 at M 320 from the nh states (t5's order, 2026-12-10 08:23 UTC; predictions written 2026-12-10 11:22 UTC, before the first call)
+
+Inputs: `nhr_D3.0155_M320.npz`, `nhr_D3.0160_M320.npz`, `nhr_D3.0170_M320.npz` (the converged nh states, replanned at tol 1e-20, zero Newton calls). 21 nodes, the first at 7.85e-05.
+Build: `D3.015/run_nh4_build.sh`, `--delta0 quad`; sign and zero controls exit 1; B1 pass (model margin 5.7995e-04), B2 pass (kernel 5.7995e-04, difference 5.93e-10).
+
+## Gate (measured, not predicted)
+
+K3 x P3 check: P3 = |(3.0150-3.0155)(3.0150-3.0160)(3.0150-3.0170)| = 1.0e-9. Start |F| 5.006e-03 (the same to four digits as the old chart's start), K3 = 5.006e6; the rule's bar is 1.5e-2, so it passes and the call goes on.
+Delta0 (quad) = 2.1386239083547875 (the old chart's start: 2.13862390880475; the shift is 4.5e-10, the size of the nh shifts at 3.0155 and 3.016).
+
+## Command and stop rules
+
+`pilot.py nh3150s_D3.0150_M320.npz D3.015 --tag nh3150 --threads 10 --it_max 8 --tol 1e-20 --start_max 0.4 --min_cut 2 --gate_calls 3 --gate_F 1e-3`, nice 10, hard stop 14:30 UTC (cap 15:00). Its own floor rule: a call that cuts |F| by less than 10x while |F| >= 1e-20 stops it.
+
+## Predictions (guesses from the three nh solves; their c = F_next / F^2 was 2.6 at 3.0155, 4.6 at 3.016, 0.79 at 3.017, against 3e5 to 4e5 on the old chart at 3.0155)
+
+1. Call 1 cuts |F| by at least 10 (t5's test; below 10 refutes the centre series as the cause): p 0.75.
+2. |F| after call 1: 1e-4 (2e-5 to 1e-2), from c 3 to 30 at F 5.0e-3, full step. Call 2: 1e-7 (1e-8 to 1e-5). Call 3: 1e-13 (1e-16 to 1e-9). Call 4 or 5 below 1e-20: p 0.60 within 5 calls, p 0.80 within 8.
+3. The first call's step: lam 1 (full) p 0.65; |dz| 0.4 to 0.5 (the same size as at the old 3.0155 and 3.0150 starts).
+4. Converged Delta (if it converges) 2.138619 (2.138617 to 2.138621): Delta0 plus the cubic correction from f[3.0155, 3.016, 3.017, 3.018] = 3322, -3.3e-6 to -6.6e-6.
+5. margin_min within 1e-5 of the start's 5.7995e-04.
+6. Time: 1150 s per call plus 13 s per state at 10 threads, so 4 to 5 calls end 1.3 to 1.6 h after the start.
+7. Delta error from the centre series (t5, F509): at 3.0155, 3.016 and 3.017 the shift of Delta was 0.017 to 0.029 of the block ending at x0 the old chart left (3.71e-10 of 2.13e-8, 2.70e-10 of 1.29e-8, 1.57e-13 of 5.37e-12). The block ending at x0 of the old-chart solve grew by 1.65 and 2400 per step in D, so at 3.0150 it would be about 4e-8 to 1e-6 and the old chart's Delta would carry 1e-9 to 3e-8 of that error. The nh solve leaves no block at x0 (it is solved to below 1e-20), so I expect no error of this kind in its Delta. I cannot test that by a comparison here, because no old-chart 3.0150 solve converged.
