@@ -67,3 +67,10 @@ measurement, 7.96e-28, is 880x below the first and 1.5e4 above the second. Predi
 (ends by the floor at call 5 or 6) and 5 (call 4 ends near 15:58) are scored as: the run ended at call 4 by |F| < 1e-20 with no floor call needed
 (3 missed), call 4 ended 15:56:38 (5 hit). The ratio r falls with |F| as about |F|^0.4 to 0.5 over calls 2 to 4: between linear and quadratic, so the
 steps are quadratic with a growing error constant (c rises 0.545, 1.8, 451, 6.95e6), not a fixed linear step. The fit "a + b|F|" had no basis.
+
+## Replan, measured (16:16 UTC)
+
+`nh3145hr` (`--replan`, 1595 tilted steps, the converged state's own plan): 1 call, |F| 7.96e-28 -> 2.36e-29 (cut 34), dz 3.43e-25, Delta
+2.1316864635191638169623951109858125079623035563022 (dDelta -8.63e-31 from the state on 1684 steps), margin 5.876e-4, plan 1595 used = 1595 own,
+rc 0 at 16:15:52, 1147 s. The solve's Delta on its own plan differs from the 1684-step one at the 31st digit; the 17 quoted digits are the same.
+Final state of D 3.0145: `nh3145hr_D3.0145_M320.npz`.
