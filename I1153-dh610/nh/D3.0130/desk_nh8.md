@@ -32,3 +32,8 @@ Controls: sign rc 1 (B1 -1.43e-02), zero rc 1 (B1 -2.15e-03), plain parabola rc 
 2.1103036779115028673510017998279252098336033558676 bit for bit the plain parabola's (prediction 2: 2.11030367791150287: hit; 640 unknowns changed, all in m_h and a_h, max change 5.542e-03 in 5.2e-3 to 6.8e-3: hit);
 B1 pass, model margin 5.9006e-04 (prediction 3: 5.88e-4, 5.84e-4 to 5.93e-4: hit); B2 pass, difference 4.8e-10; 1724 tilted steps (prediction 4: 1735, 1710 to 1770: hit); start |F| 7.187e-03 (prediction 5: 7.9e-3,
 7.0e-3 to 9.4e-3: hit, near the low end; K3 9.58e6 in 9.3e6 to 1.25e7). Gate 1.5e-2: pass. Pilot started 19:39:58 UTC (unit i1153nh8p, hard stop 01:39 UTC).
+
+## Call 1 (19:59:47 UTC; 1159 s)
+
+|F| 7.19e-03 -> 2.02e-05, cut 356, dDelta -3.59e-06, |dz| 1.41, Delta 2.1103000850558065 (prediction 7: |F| 2.3e-5, range 1e-5 to 6e-5: hit; cut 345 expected; time 1163 s, 1135 to 1190: hit).
+Delta is not scored here: at 3.0135 call 2 moved it by +4.0e-7 (0.116 of call 1's step), so the converged Delta is read after call 2 (prediction 6: 2.11030049, 2.11030042 to 2.11030054).
