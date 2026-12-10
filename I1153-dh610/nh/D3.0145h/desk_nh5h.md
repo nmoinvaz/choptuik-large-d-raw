@@ -33,3 +33,18 @@ Controls: sign rc 1 (B1 -1.37e-02), zero rc 1 (B1 -2.00e-03), plain parabola rc 
 The guard stopped the pilot at 15:35:33 (call 3: c = 451 above 10 c_1 = 5.45, |F| 1.07e-17 above 1e-20), killing call 4 at its start (checkpoint
 `nh3145h_D3.0145_M320_ckpt.npz`, state 3). Not resumed: the order's rule says stop. Scores: call 1 cut (1.7 predicted, 445 measured) missed;
 |F| after call 2 (1.4e-8, range 1e-9 to 6e-7; measured 1.5e-10) missed, better; Delta after call 1 in range (2.131684 to 2.131689).
+
+## Resume predictions (written 15:38 UTC, before call 4 starts)
+
+t5's order (15:36): resume from the checkpoint under the floor rule (cut < 10x ends the run), no c rule, hard stop 20:37 UTC, then the replan.
+`run_nh5h_resume.sh`. I withdraw my "one call" estimate and the 5e-32 quadratic one as my number: the three cuts fit a linear floor better.
+
+Fit: the ratio r_k = |F_k| / |F_(k-1)| as a + b |F_(k-1)|. Calls 2 and 3 (r 1.7e-5 at |F| 9.25e-6, r 7.0e-8 at 1.54e-10) give b = 1.8 (the quadratic
+constant c) and a = 6.9e-8, a linear part of 1.4e7 per call. Two points, two parameters: the fit is exact and untested. It does say c_3 = 451
+is a (7e-8)/(1.5e-10) artifact and not a quadratic constant.
+
+1. Call 4: |F| 7e-25 (range 1e-25 to 1e-23), cut 1.4e7. A value near 5e-32 would mean the steps are quadratic and the linear part is not there.
+2. Call 5: |F| 5e-32 (range 1e-33 to 1e-30), cut about 1.4e7, unless it is at the arithmetic's floor.
+3. The run ends by the floor rule at call 5 or 6 (a cut under 10x), not at call 4. Total calls 5 or 6, probably 6.
+4. Delta after call 4 changes by about 3e-19 (the call-3 step 4.0e-12 scaled by 7e-8): Delta 2.131686463519164 to 15 digits.
+5. Call times 19.3 to 19.6 min (calls 1-3: 18.8, 19.6, 19.3). Call 4 ends near 15:58 UTC, call 5 near 16:17, call 6 near 16:37, then the replan.

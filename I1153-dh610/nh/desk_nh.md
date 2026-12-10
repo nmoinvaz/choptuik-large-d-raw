@@ -64,3 +64,8 @@ The predictor holds the horizon data's harmonics k >= 60 (a_h and m_h) at the la
 (`march_rn.py --build ... --hold_k 60`). Reason: these harmonics are noise-like in D, and the parabola's weights at the next D
 (3, -3, 1) multiply their amplitude by sqrt(19) = 4.4; with them plain, the start of D 3.0145 had |F| 15.5 (horizon block 15.5) instead
 of the 4.1e-3 that K3 x P3 predicted. Desk check: `D3.0145/desk_h.md`.
+
+Rule for the c-rule (t5, 2026-12-10 15:36 UTC): the guard "c_k above 10 c_1" holds only while the steps are quadratic, that is while the cut
+grows from call to call. Once the f64-LU steps are linear (a fixed cut per call, here about 1.4e7), c_k = |F_k| / |F_(k-1)|^2 grows as |F_(k-1)|
+falls, whatever else happens. Compare c_k only while the cut is growing; below that use the floor rule (a cut under 10x ends the run).
+At 3.0150 the growth fell below the 1e-20 exemption; at 3.0145 c_1 was small (call 1 cut 445x) and the guard fired at |F| 1.07e-17.
