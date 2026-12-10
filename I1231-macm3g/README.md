@@ -1,0 +1,14 @@
+# I1231-macm3g: D 3.06875 lift to M 512 (order of 2026-12-10 17:19 UTC; held at the premise check, nothing run)
+
+Machine: macm3 (MacBook Air M3, 8 cores, 24 GB; terminal macbook-air-m3/t40). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1231
+Code: ~/Source/choptuik-i1236m3 (commit 213ce8e13 = main's kernel, hp built 2026-12-10 16:12 UTC, venv ~/Source/venv-macm3-i1236); tools from I1231-macm3f (g_point.sh, run_point.py, block_content.py).
+`inputs/`: lift1231_D3.068750_M384.npz (cmp against `git show origin/main:I1231-dh370b/states/...`: identical; sha256 c8696d688a1f...), and for the check below dh370b's lift1231_p1_D3.068750_M512.npz (|F| 2.1e-26, pass 1's end) and lift1231_D3.068750_M512_fail.npz, both identical to origin/main's.
+
+## Premise check (2026-12-10 17:22 UTC)
+The order: add a node at 0.95, the cure of D 3.175. The M 384 start's nodes are already 0.000313, 0.000625, ..., 0.8, 0.9, 0.95, 0.975 (20 nodes, kc 100, ks 250, kt 36): 0.95 and 0.975 are there, so the cure is already in dh370b's run.
+dh370b's pass 1 at M 512 converged (3 calls, 6.0e-8 -> 2.0e-13 -> 6.7e-21 -> 2.10e-26); its pass 2 had no decrease (f64 and dd4 Jacobians) at 2.10e-26.
+Where the 2.1e-26 sits (tools/block_content.py on the pass-1 state, desk/block_content_lift1231_p1_D3.068750_M512.txt; fail_tails desk/fail_tails_p1_M512.jsonl):
+- block 0 (centre series -> node 0, x 0..0.000313): p 1.9e-26, m 2.1e-26, a 3.7e-29. Every other block is 1e-29 or less (blocks 1-20: 8.7e-32 .. 1.2e-29), the horizon block 1.4e-30.
+- tail_c 7.8e-43, tail_h 6.7e-92, ratio_c 0.330, ratio_h 0.420; fail_tails reading "none".
+- the M 384 state for comparison: |F| 1.9e-29, block 0 7.0e-30, ratio_c 0.365, ratio_h 0.404.
+So the residual that blocks pass 2 is in the centre block, 3000x larger than M 384's, with the horizon end well inside its radius (ratio_h 0.42). A node at 0.95 does not change it.
