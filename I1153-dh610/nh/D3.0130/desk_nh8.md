@@ -1,0 +1,26 @@
+# desk: D 3.0130 at M 320 on the half-node chart, H0 predictor (t5's order 2026-12-10 19:19 UTC; predictions written 19:21 UTC, before the build and before any call)
+
+Inputs: Z1 `../D3.0135/nh3135r_D3.0135_M320.npz` (Delta 2.1175296551217175751945947650777120137037986191924, own plan 1584 steps; the replan of D 3.0135 ends about 19:38 UTC and this
+build waits for it), Z2 `../D3.0140/nh3140r_D3.0140_M320.npz` (2.1246572503242712250650592021314401771016290019307), Z3 `../D3.0145h/nh3145hr_D3.0145_M320.npz`
+(2.1316864635191638169623951109858125079623035563022). `--delta0 quad --hold_k 60` (the harmonics k >= 60 of a_h and m_h held at Z1). Scripts `run_nh8_build.sh`, `run_nh8_pilot.sh`
+(floor rule `--floor_cut 10` with `--floor_dz 1e-12`, no c rule, hard stop 6 h after the pilot's start, then the replan). Gate: start |F| above 1.5e-2 stops the run before any call.
+Standing order (t5, 19:19 UTC): continue down by 0.0005 per point while each point converges, its start passes the gate and the controls fire; stop and report if a start fails its gate,
+a run ends on a stop rule, or a prediction misses by more than its stated range twice in a row. Misses so far, by prediction: 3.0140: plain control start, replan |F|; 3.0135: model
+margin, own plan (the 3.0135 replan's |F| is scored at its end).
+
+## Predictions
+
+1. Controls: sign and zero exit 1; the plain parabola (`--hold_k 0`) starts far above the held build: |F| 2e5 (3e4 to 3e6; 15.5, 949, 1.414e4 at 3.0145, 3.0140, 3.0135, ratio about 15).
+2. HOLD passes: Delta0 2.1103036779115028673510017998246280177 (the plain parabola's, 3 d(3.0135) - 3 d(3.0140) + d(3.0145)); changed unknowns only in m_h and a_h; max change 5.9e-3
+   (5.2e-3 to 6.8e-3; 3.81e-3, 4.61e-3, 5.285e-3 at the last three).
+3. B1 and B2 pass; model margin 5.88e-04 (5.84e-04 to 5.93e-04; 5.8752e-4, 5.8323e-4, 5.8773e-4 at the last three, not monotone).
+4. Plan on the predicted state 1735 steps (1710 to 1770; 1684, 1708, 1721); the converged state's own plan 1585 (1570 to 1600; 1595, 1596, 1584).
+5. Start |F| 7.9e-3 (7.0e-3 to 9.4e-3). P3 = 7.5e-10; K3 5.50e6, 6.75e6, 8.36e6 at the last three (ratios 1.23, 1.24); predicted K3 1.05e7 (9.3e6 to 1.25e7). The gate (1.5e-2, K3 2.0e7) passes.
+6. Converged Delta 2.1103005 (2.1103004 to 2.1103006): Delta0 minus K P3, K = 3750, 3916, 4084 at the last three (steps 166, 168), predicted 4255 (4180 to 4350), correction -3.19e-6: Delta
+   2.11030049 (2.11030042 to 2.11030054).
+7. Solve: no c rule; the floor rule is on and does not fire; no floor_dz log line. |F| after call 1 2.3e-5 (1.0e-5 to 6e-5; cuts 445, 398, 369, 345 expected), after call 2 1.1e-9 (3e-10 to 5e-9),
+   after call 3 1e-16 (2e-17 to 5e-16); converged (|F| < 1e-20) at call 4 p 0.70, call 5 p 0.15, call 3 p 0.05, a stop p 0.10.
+8. Time: 1163 s per call (1135 to 1190), so 4 calls end 78 min after the start. The replan: 1 call ending at the floor, |F| 5e-28 (1e-28 to 2e-27; 4.1e-28 at 3.0140, which I mispredicted as
+   3e-29), Delta moving by under 1e-29.
+9. Local exponent L at the midpoint 3.01325 (neighbouring points 3.0135 and 3.0130): formula_L(3.01325) = 0.094441 (computed); measured gaps (L minus formula) at 3.01475, 3.01425, 3.01375:
+   -0.003172, -0.003372, -0.003587 (widening 200, 215 per step), so -0.003817 (-0.00380 to -0.00384) at 3.01325: **L 0.09062 (0.09060 to 0.09064)**. From prediction 6's Delta: 0.090625.
