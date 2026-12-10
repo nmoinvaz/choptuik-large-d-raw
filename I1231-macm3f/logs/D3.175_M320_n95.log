@@ -1,0 +1,20 @@
+# 2026-12-10 15:01:09 UTC start, pred 4500 s, limit 9000 s
+# caffeinate -is nice -n 10 /Users/nathan/Source/venv-macm3-i1153/bin/python -u highm_check.py lift --M=320 --start=/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3f/inputs/lift1231_D3.1750_M256.npz --threads=8 --tag=lift1231g --out=/Users/nathan/Source/choptuik-large-d-raw-i1153/I1231-macm3f/out/lift_D3.175_M320_n95.jsonl --no_dtau_timing --kc=100 --ks=600 --nodes=0.000625,0.00125,0.0025,0.005,0.01,0.02,0.05,0.1,0.16,0.23,0.3,0.4,0.5,0.6,0.7,0.8,0.9,0.95 --renode_h=0.001 --jac=f64
+hpkernel /Users/nathan/Source/venv-macm3-i1153/lib/python3.14/site-packages/hpkernel/_hpkernel.cpython-314-darwin.so, built 2026-12-05 03:04 UTC
+D 3.175 M 320: L 24321, steps 1189, start |F| 2.4e-08
+D 3.175 M 320: Newton call 1 of at most 14
+  newton 0: |F| 2.41e-08 |dz| 4.70e-05 lam 1 dDelta -1.99e-15 Delta 3.033322949626968 piv 1.6e-04..6.9e+00  t 774.2s
+D 3.175 M 320: Newton call 2 of at most 14
+  newton 0: |F| 1.59e-16 converged (last |dz| 1.7e-13) Delta 3.033322949626968; last step taken, |F| 6.45e-26
+D 3.175 M 320: Delta 3.0333229496269682 (-1.53e-16) |F| 6.4e-26 its 2 1598s dDelta/dF max 3.1e-01 tails 7e-65 8e-234 dDelta_est -2.9e-27
+D 3.175 M 320: L 24321, steps 541, start |F| 6.4e-26
+D 3.175 M 320: Newton call 1 of at most 14
+  newton 0: |F| 6.45e-26 |dz| 8.07e-24 lam 1 dDelta -2.85e-27 Delta 3.033322949626968 piv 1.6e-04..1.3e+01  t 372.9s
+D 3.175 M 320: Newton call 2 of at most 14
+  newton 0: |F| 1.52e-28 |dz| 3.70e-26 lam 0.5 dDelta +5.24e-31 Delta 3.033322949626968 piv 1.6e-04..1.3e+01  t 383.7s
+D 3.175 M 320: Newton call 3 of at most 14
+  newton 0: |F| 1.51e-28 |dz| 4.28e-26 lam 1 dDelta -1.53e-30 Delta 3.033322949626968 piv 1.6e-04..1.3e+01  t 380.2s
+D 3.175 M 320: |F| 1.5e-28 -> 1.5e-28: below 1e-25 and no longer falling (the residual floor); stopping
+D 3.175 M 320: Delta 3.0333229496269682 (-1.53e-16) |F| 9.0e-29 its 3 1523s dDelta/dF max 3.1e-01 tails 3e-66 8e-234 dDelta_est +1.6e-31
+D 3.175 M 320: Delta 3.0333229496269682 (-1.53e-16) |F| 9.0e-29; steps 1189 -> 541; tails 3e-66 8e-234; Newton step 378.7 s (residual 3.24 s, Jacobian 373.87 s, factor 1.28 s, Jacobian without d/dtau None s); LU 575.4 MB; peak RSS 3148.2 MB; load 12.12
+# end rc 0, wall 3524 s, peak RSS 2.90 GB
