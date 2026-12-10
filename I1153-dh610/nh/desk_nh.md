@@ -69,3 +69,7 @@ Rule for the c-rule (t5, 2026-12-10 15:36 UTC): the guard "c_k above 10 c_1" hol
 grows from call to call. Once the f64-LU steps are linear (a fixed cut per call, here about 1.4e7), c_k = |F_k| / |F_(k-1)|^2 grows as |F_(k-1)|
 falls, whatever else happens. Compare c_k only while the cut is growing; below that use the floor rule (a cut under 10x ends the run).
 At 3.0150 the growth fell below the 1e-20 exemption; at 3.0145 c_1 was small (call 1 cut 445x) and the guard fired at |F| 1.07e-17.
+
+Correction (16:17 UTC, after call 4 of 3.0145): the steps were not a fixed linear 1.4e7 per call: the cuts were 445, 6.0e4, 1.4e7, 1.34e10 and c rose
+0.55, 1.8, 451, 6.95e6. The c rule fails because c_k itself grows once the f64 solve error limits the step, not because the cut is fixed. The
+floor rule (a call that cuts |F| by under 10x ends the run) stands in its place.

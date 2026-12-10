@@ -1,0 +1,31 @@
+# desk: D 3.0140 at M 320 on the half-node chart, H0 predictor (t5's order 2026-12-10 16:16 UTC; predictions written 16:19 UTC, before the build and before any call)
+
+Inputs: Z1 `../D3.0145h/nh3145hr_D3.0145_M320.npz` (Delta 2.1316864635191638169623951109858125079623035563022, own plan 1595 steps), Z2
+`../D3.015/nh3150r_D3.0150_M320.npz` (2.1386203576293861000513361746711930661797215403357), Z3 `../nhr_D3.0155_M320.npz`
+(2.1454618694075452934858403907064776637135935260534). `--delta0 quad --hold_k 60`: the harmonics k >= 60 of a_h and m_h held at Z1 (3.0145).
+Scripts `run_nh6_build.sh`, `run_nh6_pilot.sh` (floor rule `--floor_cut 10`, no c rule, hard stop 6 h after the pilot's start, then the replan).
+Gate: start |F| above 1.5e-2 stops the run before any call (per-block reading as for 3.0145).
+
+## Predictions
+
+1. Controls: sign and zero exit 1; the plain parabola (`--hold_k 0`) starts far above the held build: |F| 15 (0.5 to 50), same Delta0 digits.
+2. HOLD passes: Delta0 2.124660187076884479676139840934635536732 (the plain parabola's, computed from the three Deltas above, not from the
+   build); changed unknowns only in m_h and a_h; max change 4e-3 (2e-3 to 6e-3).
+3. B1 and B2 pass; model margin 5.88e-04 (5.78e-04 to 5.98e-04; 5.7995e-4 at 3.0150, 5.8752e-4 at 3.0145: the trend is not steady, so wide).
+4. Plan on the predicted state 1730 steps (1660 to 1800; 1684 at 3.0145, 1589 at 3.0150); the converged state's own plan 1590 (1580 to 1600;
+   1601 at 3.0150, 1595 at 3.0145).
+5. Start |F| 4.6e-3 (4.3e-3 to 5.3e-3). P3 = 7.5e-10 again (spacing 0.0005); K3 = start |F| / P3 was 4.68e6 (3.0155), 5.01e6 (3.0150), 5.50e6
+   (3.0145); predicted K3 6.1e6 (5.8e6 to 7.0e6). The gate (1.5e-2, K3 above 2.0e7) passes.
+6. Converged Delta 2.1246572 (2.1246570 to 2.1246574): Delta0 plus the cubic correction -K P3 with K = 3550 (3.0150), 3750 (3.0145), predicted
+   3970 (3900 to 4200), correction -2.98e-6 (-2.9e-6 to -3.15e-6): Delta 2.124657210 (2.124657037 to 2.124657375).
+7. Solve: no guard but the floor rule. |F| after call 1 1.1e-5 (3e-6 to 1e-4; cut 420, 50 to 1500); after call 2 2e-10 (1e-12 to 1e-8); after call 3
+   1e-17 (1e-20 to 1e-15); converged (|F| < 1e-20) at call 4 p 0.55, call 5 p 0.30, call 3 p 0.05, a floor or gate stop p 0.10. The cuts grow
+   from call to call as at 3.0145 (445, 6.0e4, 1.4e7, 1.34e10).
+8. Time: 1150 s per call (3.0145: 1130, 1167, 1154, 1160), so 4 calls end 78 min after the start; replan 1 call ending at the floor |F| 3e-29 (1e-30 to
+   1e-28), moving Delta by under 1e-29.
+9. Local exponent L = (D - 3) Delta' / Delta at the midpoint 3.01425 (lowD_logslope.table's definition, neighbouring points 3.0140 and 3.0145,
+   Delta_hi + Delta_lo): the sqrt(D - 3) formula `formula_L(3.01425)` = 0.097506 (computed); measured gaps (L measured minus formula) at the three
+   midpoints 3.01575, 3.01525, 3.01475: -0.002811, -0.002986, -0.003172 (and L 0.09898, 0.09741, 0.09580; the last was predicted 0.0958, hit);
+   the gap widens by 0.00018 then 0.00019 per step, so -0.00337 (-0.00334 to -0.00341) at 3.01425: **L 0.09414 (0.09410 to 0.09417)**, 0.00337 below
+   the formula. It follows from prediction 6's Delta (L from Delta 2.124657210: 0.094134; sensitivity 13 per unit of Delta, so 1e-7 of Delta
+   moves L by 1.3e-6). A straight line through the three measured L values would give 0.0941 as well (slope -0.00161 per step: 0.09419).
