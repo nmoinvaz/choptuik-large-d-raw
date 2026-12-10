@@ -1,0 +1,89 @@
+venv start 2026-12-10 08:03:24 UTC
+Using CPython 3.14.10
+Creating virtual environment at: /home/nathan/Source/venv-1239
+Activate with: source /home/nathan/Source/venv-1239/bin/activate
+Using Python 3.14.10 environment at: /home/nathan/Source/venv-1239
+Resolved 6 packages in 121ms
+Installed 6 packages in 106ms
+ + maturin==1.16.0
+ + mpmath==1.3.0
+ + numpy==2.5.4
+ + python-flint==0.9.0
+ + scipy==1.18.1
+ + sympy==1.14.0
+build start 2026-12-10 08:03:24 UTC
+🍹 Building a mixed python/rust project
+🐍 Found CPython 3.14 at /home/nathan/Source/venv-1239/bin/python
+🔗 Found pyo3 bindings
+📡 Using build options features from pyproject.toml
+   Compiling target-lexicon v0.13.5
+   Compiling autocfg v1.5.1
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling crossbeam-deque v0.8.8
+   Compiling num-traits v0.2.19
+   Compiling rayon-core v1.13.0
+   Compiling pyo3-macros-backend v0.30.1
+   Compiling libc v0.2.191
+   Compiling pyo3-build-config v0.30.1
+   Compiling matrixmultiply v0.3.11
+   Compiling syn v3.0.9
+   Compiling heck v0.5.0
+   Compiling either v1.19.0
+   Compiling rawpointer v0.2.1
+   Compiling num-complex v0.4.6
+   Compiling pyo3-ffi v0.30.1
+   Compiling pyo3 v0.30.1
+   Compiling rayon v1.12.0
+   Compiling numpy v0.30.0
+   Compiling num-integer v0.1.47
+   Compiling once_cell v1.21.4
+   Compiling ndarray v0.17.2
+   Compiling rustc-hash v2.1.3
+   Compiling multidouble v7.2.0
+   Compiling pyo3-macros v0.30.1
+   Compiling multisolver v0.5.0
+   Compiling multishoot v7.0.0
+   Compiling hpkernel v0.1.0 (/home/nathan/Source/choptuik-1239/hp)
+    Finished `release` profile [optimized] target(s) in 15m 30s
+📦 Built wheel for CPython 3.14 to /home/nathan/Source/choptuik-1239/hp/dist/hpkernel-0.1.0-cp314-cp314-manylinux_2_34_x86_64.whl
+Using Python 3.14.10 environment at: /home/nathan/Source/venv-1239
+Resolved 1 package in 1ms
+Prepared 1 package in 223ms
+Installed 1 package in 118ms
+ + hpkernel==0.1.0 (from file:///home/nathan/Source/choptuik-1239/hp/dist/hpkernel-0.1.0-cp314-cp314-manylinux_2_34_x86_64.whl)
+Using Python 3.14.10 environment at: /home/nathan/Source/venv-1239
+Resolved 1 package in 7ms
+Prepared 1 package in 6ms
+Installed 1 package in 1ms
+ + multidouble==7.2.0 (from git+https://github.com/nmoinvaz/multidouble@40c4a553280afedf3249f054368c90ba1490926a#subdirectory=python)
+hpkernel avx2 multidouble avx2
+	Command being timed: "bash hp/build.sh"
+	User time (seconds): 2635.24
+	System time (seconds): 30.56
+	Percent of CPU this job got: 285%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:34.56
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8332924
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 41
+	Minor (reclaiming a frame) page faults: 5891764
+	Voluntary context switches: 1754599
+	Involuntary context switches: 24549
+	Swaps: 0
+	File system inputs: 96936
+	File system outputs: 1909096
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+hpkernel /home/nathan/Source/venv-1239/lib/python3.14/site-packages/hpkernel/__init__.py
+multidouble pkg /home/nathan/Source/venv-1239/bin/python: No module named pip ; {"url":"https://github.com/nmoinvaz/multidouble","vcs_info":{"vcs":"git","commit_id":"40c4a553280afedf3249f054368c90ba1490926a","requested_revision":"40c4a553280afedf3249f054368c90ba1490926a"},"subdirectory":"python"}
+build end 2026-12-10 08:18:59 UTC rc 0
