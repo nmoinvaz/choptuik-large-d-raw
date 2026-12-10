@@ -1,0 +1,28 @@
+   Compiling hpkernel v0.1.0 (/home/nathan/Source/choptuik-1236/hp)
+    Finished `dev-o1` profile [optimized] target(s) in 19m 10s
+     Running unittests src/lib.rs (target-o1/dev-o1/deps/_hpkernel-d2b3d2553c137db7)
+
+running 4 tests
+test model_c::tests::p2a_hash ... p2a hash 6018afc4328ea36e
+ok
+test model_c::tests::p2b_fd_synth ... F1 P2b' jet vs central difference in n_im: h=1e-3 1.255e-7, h=5e-4 3.138e-8, ratio 4.000
+ok
+test model_c::tests::p2b_synth ... F1 P2b CR in D (exact jets): worst block rel 1.154e-29
+F1 P2b C2: worst block rel 2.721e0
+F1 P2b C1: worst block rel 4.465e-3
+ok
+test model_c::tests::p2c_synth ... F1 P2c ComplexConjugate: hash changed false, P2b 1.154e-29 (pass < 1e-25), P2b' 1.255e-7 / 3.138e-8 (pass window true)
+
+thread 'model_c::tests::p2c_synth' (2559219) panicked at src/model_c.rs:1093:13:
+ComplexConjugate must fail P2a, P2b or P2b'
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    model_c::tests::p2c_synth
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 77 filtered out; finished in 8.65s
+
+error: test failed, to rerun pass `--lib`

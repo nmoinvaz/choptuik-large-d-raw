@@ -78,3 +78,85 @@ truncation (the third derivative of F in D is larger near the cut), not a wrong 
 Change: the h pair is an input (`P1_H`, h and h/2). M 160 at D 3.1 is rerun at h = 2e-4 and 1e-4, where a pure h^2 error
 gives 2.7e-5 / 25 = 1.1e-6 at 1e-4. The bound 1e-5 and the ratio window are unchanged. If the rerun misses the bound or
 the window, P1d fails on that state and the work stops there.
+
+## S3, 2026-12-10 04:38 UTC, stage 3 (complex series on `PeriodicLuC`), written before any stage 3 data
+
+Scope: `horizon_lus_c` / `solve2` (hp-built 2M x 2M `DDLu`, value lanes only) are replaced by multishoot 5.4.0's
+`series_lus_c` / `PeriodicLuC::solve`, with omega and kappa passed as lane pairs, so the jets and the Jacobian of the
+doubled system come from the engine. The stage stops at P2's result for the coordinator's review.
+
+Reference before the rewrite (taken first, on the previous implementation): the FNV-1a hash of `residual_c` at the complex
+state of `synth_b::<12>` (`p2a_hash`, n_im = 1/4, every imaginary entry moved, Delta_im = 1/20), the real `p1_ref` bytes
+(sha256 prefix 3f984b67366ea8a4), and P1 / P1d / P1e on F1.
+
+- P2a, same bits: after the rewrite `p2a_hash` equals the stored hash, `p1_ref` bytes equal, P1 / P1d / P1e unchanged.
+  Control: one ulp of Delta_im changes the hash (in the test). A different hash stops the work and is reported with the
+  max relative difference; no tolerance is substituted for the equality.
+- P2b, Cauchy-Riemann in D with jets: the Im-direction response (n tangent seeded i) equals i times the Re-direction
+  response, per block of 4M real rows, relative to the block's max, bound 1e-5 at h and h/2 with ratio 4 +- 0.5 for the
+  finite-difference comparison, and bit-level equality of the tangent pair (Re, Im) lanes for the exact seeds
+  (bound 1e-25 relative, double-double). Same for Delta and a_h seeds.
+- P2c, controls, each must violate its own pass condition: n conjugated in one coupling term (`CX_MUT_CONJ_N`),
+  multishoot `ComplexConjugate`, `ComplexBlockSign`, `ComplexKappaImag`, `PeriodicCoupling`. A control that does not
+  fire stops the work.
+- No cut value, and no step count, is quoted from stage 3.
+
+Reference taken 2026-12-10 04:44 UTC on the previous implementation (hp-built `DDLu`), `p2a_hash` at commit-to-be of the
+test: `6018afc4328ea36e` (log `p2a_hash_before.log`). P2a passes when the rewrite gives `P2A_EXPECT=6018afc4328ea36e`.
+
+## S3 Revision 1, 2026-12-10 06:01 UTC, after the first P2 data and before the P2d data
+
+Data (run 1, `p2_all_run1.log`): P2a hash equals the stored one; P2b (exact Cauchy-Riemann in D, order-1 jets) 1.154e-29;
+C2 (n conjugated) 2.7 and C1 4.5e-3 both fire; P2b' (jet against the central difference of `residual_c` in n_im) 1.255e-7
+at h = 1e-3 and 3.138e-8 at 5e-4, ratio 4.000. The control `ComplexConjugate` (omega's imaginary part read with its sign
+flipped in the solves) changes none of the hash, P2b and P2b'.
+
+Cause (before any change of the check): the control acts where omega carries a tangent or a jet coefficient, or in the
+refinement residual of the quad- and octo-double lanes. P2a reads value lanes in double-double, where the solve is the
+factors alone, and P2b's jets have a constant Delta, so omega's imaginary part is never read there.
+
+Change: P2d is added to P2, Cauchy-Riemann in Delta by exact jets (z_1 = unit vector of Delta_im against that of
+Delta_re; the Delta_im response must be i times the Delta_re one, same bound 1e-25), with the control C5 (omega's
+imaginary sign, `CX_MUT_OMEGA_IM`) which must fire, and P2c's pass condition becomes "seen by P2a, P2b, P2b' or P2d".
+The bound is unchanged. If `ComplexConjugate` or any other control is still seen by none, the work stops there.
+
+## S3 Revision 2, 2026-12-10 06:35 UTC, a fault in P2d's own definition, before its corrected data
+
+Run 2 (`p2_all_run2.log`): P2d as defined in Revision 1 fails with 1.178 on the clean path and for all four controls
+alike (`p2d_diag.log`, `p2d_grid.log`: jet against the central difference in Delta is 1.2-2.7 for every combination of
+imaginary state parts, Delta_im and n_im, including the all-real state; `p2d_real.log`: the complex jet along Delta_re at
+the lifted real state equals the real code's jet exactly, real rows 0 difference, imaginary rows 0).
+
+Cause: the jets run in D, so order 1 with z_1 = e_Delta is J e_Delta + dF/dD, and the dF/dD term is the same in both
+directions, so it does not satisfy i times. A fault of the check, not of the code (the real-limit run is exact).
+
+Change: P2d subtracts the order-1 coefficient of the jet with z_1 = 0 from both before comparing (J e_Delta alone).
+The bound 1e-25, the controls and the P2c pass condition are unchanged. The earlier Revision 1 data stay in the folder.
+
+## S3 result, 2026-12-10 06:55 UTC, code wip/i1236 16616a20 (`p2_all_run4.log`)
+
+Run 3 (`p2_all_run3.log`): P2d clean 1.319e-16, the f64 floor of a hi/lo difference taken part by part. The check's own
+arithmetic, fixed to an error-free double-double difference in run 4; bound unchanged.
+
+| check                                       | result                      | pass bound / window        |
+|---------------------------------------------|-----------------------------|----------------------------|
+| P2a hash of `residual_c` after the rewrite  | 6018afc4328ea36e            | equals the old path's      |
+| P2b CR in D, exact jets                     | 1.154e-29                   | < 1e-25                    |
+| P2b' jet vs central difference in Im D      | 1.255e-7 / 3.138e-8, ratio 4.000 | ratio 4 +- 0.5        |
+| P2d CR in Delta, exact jets                 | 4.502e-31                   | < 1e-25                    |
+
+Controls (each must fail a check):
+
+| control                    | hash changed | P2b       | P2b'                 | P2d       | seen by       |
+|----------------------------|--------------|-----------|----------------------|-----------|---------------|
+| P2b C1, C2 (hp mutations)  | -            | 4.5e-3, 2.7 | -                  | -         | P2b           |
+| P2d C5 (omega's Im sign)   | -            | -         | -                    | 2.0       | P2d           |
+| ComplexConjugate           | no           | 1.2e-29   | window passes        | 3.101e-4  | P2d           |
+| ComplexBlockSign           | yes          | 5.0e-30   | 5.038e-4, fails      | 4.5e-31   | hash, P2b'    |
+| ComplexKappaImag           | yes          | 4.0e-30   | 2.531e-4, fails      | 4.5e-31   | hash, P2b'    |
+| PeriodicCoupling           | no           | 4.0e-30   | 2.535e-4, fails      | 4.5e-31   | P2b'          |
+
+Every control fires on at least one check. ComplexBlockSign, ComplexKappaImag and PeriodicCoupling do not fire in P2d
+(4.5e-31 equals the clean value); why is not established. P2b' and the hash carry them, and P2d is claimed for
+ComplexConjugate and C5 only.
+Step 4 (5.3.2 -> 5.4.0 bit identity): `br_lu` 31 outputs identical, `br_lu_control` 16 of 20 differ (fires).

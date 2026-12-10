@@ -1,0 +1,30 @@
+    Finished `dev-o1` profile [optimized] target(s) in 0.03s
+     Running unittests src/lib.rs (target-o1/dev-o1/deps/_hpkernel-d2b3d2553c137db7)
+
+running 5 tests
+test model_c::tests::p1_dumps ... ignored
+test model_c::tests::p1_ref ... ignored
+test model_c::tests::p1_synth ... F1 P1a bad real rows 0, P1b nonzero imaginary rows 0, unmapped rows 0
+F1 C3 (one product moved by an ulp) bad real rows 1480
+F1 C4 (an imaginary entry 1e-300) nonzero imaginary rows 385
+ok
+test model_c::tests::p1d_synth ...     P1d h=1e-3 per-block relative error 0:1.3e-7 1:4.8e-8 2:4.7e-8 3:6.8e-8 4:4.8e-8 5:1.9e-9 6:0.0e0
+    P1d h=5e-4 per-block relative error 0:3.3e-8 1:1.2e-8 2:1.2e-8 3:1.7e-8 4:1.2e-8 5:4.6e-10 6:0.0e0
+F1 P1d D: max|dF/dD| 2.365e16, worst block rel h=1e-3 1.337e-7, h=5e-4 3.343e-8, ratio 4.000
+    C1 per-block relative error 0:1.3e-7 1:2.2e-4 2:5.1e-4 3:1.2e-3 4:2.4e-3 5:1.9e-9 6:0.0e0
+    C1 per-block relative error 0:3.3e-8 1:2.2e-4 2:5.1e-4 3:1.2e-3 4:2.4e-3 5:4.6e-10 6:0.0e0
+F1 C1: worst block rel h=1e-3 2.429e-3, h=5e-4 2.429e-3, ratio 1.000
+    C2 per-block relative error 0:1.3e-7 1:2.6e0 2:2.6e0 3:2.7e0 4:2.5e0 5:1.9e-9 6:0.0e0
+    C2 per-block relative error 0:3.3e-8 1:2.6e0 2:2.6e0 3:2.7e0 4:2.5e0 5:4.6e-10 6:0.0e0
+F1 C2: worst block rel h=1e-3 2.721e0, h=5e-4 2.721e0, ratio 1.000
+ok
+test model_c::tests::p1e_synth ...     P1e h=1e-3 per-block relative error 0:1.2e-7 1:1.1e-7 2:1.1e-7 3:1.7e-7 4:1.8e-7 5:1.3e-5 6:0.0e0
+    P1e h=5e-4 per-block relative error 0:2.9e-8 1:2.9e-8 2:2.9e-8 3:4.3e-8 4:4.6e-8 5:3.2e-6 6:0.0e0
+F1 P1e Delta: max|dF/dDelta| 1.902e18, worst block rel h=1e-3 1.290e-5, h=5e-4 3.225e-6, ratio 3.999
+    C5 per-block relative error 0:2.0e0 1:2.0e0 2:2.0e0 3:2.0e0 4:2.0e0 5:2.0e0 6:0.0e0
+    C5 per-block relative error 0:2.0e0 1:2.0e0 2:2.0e0 3:2.0e0 4:2.0e0 5:2.0e0 6:0.0e0
+F1 C5 (omega's imaginary sign): worst block rel h=1e-3 2.000e0, h=5e-4 2.000e0, ratio 1.000
+ok
+
+test result: ok. 3 passed; 0 failed; 2 ignored; 0 measured; 73 filtered out; finished in 5.45s
+

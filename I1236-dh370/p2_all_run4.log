@@ -1,0 +1,25 @@
+   Compiling hpkernel v0.1.0 (/home/nathan/Source/choptuik-1236/hp)
+    Finished `dev-o1` profile [optimized] target(s) in 8m 15s
+     Running unittests src/lib.rs (target-o1/dev-o1/deps/_hpkernel-d2b3d2553c137db7)
+
+running 6 tests
+test model_c::tests::p2a_hash ... p2a hash 6018afc4328ea36e
+ok
+test model_c::tests::p2b_fd_synth ... F1 P2b' jet vs central difference in n_im: h=1e-3 1.255e-7, h=5e-4 3.138e-8, ratio 4.000
+ok
+test model_c::tests::p2b_synth ... F1 P2b CR in D (exact jets): worst block rel 1.154e-29
+F1 P2b C2: worst block rel 2.721e0
+F1 P2b C1: worst block rel 4.465e-3
+ok
+test model_c::tests::p2c_synth ... F1 P2c ComplexConjugate: hash changed false, P2b 1.154e-29, P2b' 1.255e-7 / 3.138e-8 (pass window true), P2d 3.101e-4 (pass < 1e-25)
+F1 P2c ComplexBlockSign: hash changed true, P2b 4.975e-30, P2b' 5.038e-4 / 5.038e-4 (pass window false), P2d 4.502e-31 (pass < 1e-25)
+F1 P2c ComplexKappaImag: hash changed true, P2b 3.982e-30, P2b' 2.531e-4 / 2.531e-4 (pass window false), P2d 4.502e-31 (pass < 1e-25)
+F1 P2c PeriodicCoupling: hash changed false, P2b 4.022e-30, P2b' 2.535e-4 / 2.535e-4 (pass window false), P2d 4.502e-31 (pass < 1e-25)
+ok
+test model_c::tests::p2d_real_limit ... ignored
+test model_c::tests::p2d_synth ... F1 P2d CR in Delta (exact jets): worst block rel 4.502e-31
+F1 P2d C5 (omega's imaginary sign): worst block rel 2.000e0
+ok
+
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 77 filtered out; finished in 28.06s
+

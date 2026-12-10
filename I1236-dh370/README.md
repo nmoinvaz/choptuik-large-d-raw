@@ -17,3 +17,5 @@ Files in `p1/`
 - `p1_dumps_o1.log`: F2 at h = 1e-3, 5e-4; panics at P1d on M 160 (the 1e-5 bound, 2.7e-5), the reason for Revision 3.
 - `p1_dumps_c_o1.log`: M 160 at D 3.1 with `P1_H=2e-4`. Its labels read h=1e-3, 5e-4 (hard-coded text, fixed in ff867d933); the h used is 2e-4, 1e-4.
 - `*.bin`: the three `ctx` dumps made by `hp/dump_ctx.py` (venv-1169).
+
+Stage 3 (2026-12-10): P2a-P2d on wip/i1236 16616a20, logs `p2_all_run1..4.log`, results and controls at the end of `criteria.md`; step 4 bit checks in `bitchecks_540/`.
