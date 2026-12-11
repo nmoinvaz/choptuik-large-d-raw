@@ -34,3 +34,6 @@ Where dz lives: centre data 1.55e-06 (p field: harmonics 40-159 at 1e-7; m field
 1. B 85%: hit. Exponent p in 4..8: missed (about 11 between t = 1/32 and 1/8, tail_c's). Block 0 above 7.3e-10 at 1/16: hit. Above 1e-6 at t = 1: hit (3.3e5). Total = block 0 at every t: hit. Other blocks 3.3e-18 or less: hit. tail_c(1/16) in 1e-9..1e-7: hit (3.8e-9).
 2. jvp vs -F0 in block 0 below 1e-3 (80%): missed, 5.0e-3. fd vs jvp below 1e-3 in block 0: hit; better at 1e-4: hit; not limited by dd rounding down to 1e-5. Control block 8 below 1e-2: hit (jvp vs -F0 7.4e-5; fd 1e-3 2.3e-3). Block 0 difference above 0.05 (A, 15%): did not occur.
 3. Item 0: both block 0 at or below 1e-25, kc 100, node 0 x 0.0025 and 0.000313, tail_c below 1e-26: hit (I had read the metas before the node-0 values).
+
+## Note recorded at t5's request (18:1x UTC)
+J_f64 dz does not reproduce -F0 in horizon block 16: relative difference 1.085 (|F| there 4e-20). Not traced; it does not matter at this level (the block is 1e-10 of block 0). The J_f64 dz here is -F0 by construction of the step (the solve in double-double with the f64 LU), compared with the exact Solver.jvp.
