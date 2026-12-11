@@ -1,0 +1,80 @@
+grid rows 42 u from 9.564 to 31.694, D from 9.773654025 to 9.993000000, 10 - D from 2.263e-01 to 7.000e-03
+
+(1) 10 - D = C/(u - u0)^2 + e: fit on u >= umin; 1/sqrt(10 - D) is linear in u if Dinf = 10
+  u >=   9.5 (42 rows): best Dinf = 10.00020, C = 5.1677, u0 = 4.855, rms residual of 1/sqrt = 1.03e-02
+  u >=  12.0 (32 rows): best Dinf = 10.00009, C = 5.0560, u0 = 4.974, rms residual of 1/sqrt = 3.33e-03
+  u >=  15.0 (26 rows): best Dinf = 10.00004, C = 5.0006, u0 = 5.039, rms residual of 1/sqrt = 1.05e-03
+  u >=  20.0 (16 rows): best Dinf = 10.00002, C = 4.9734, u0 = 5.076, rms residual of 1/sqrt = 1.74e-04
+  u >=  24.0 ( 8 rows): best Dinf = 10.00001, C = 4.9587, u0 = 5.097, rms residual of 1/sqrt = 2.36e-05
+  line with Dinf = 10 fixed:
+  u >=   9.5 (42 rows): 1/sqrt(10 - D) = 0.44592 u + -2.21069, C = 5.0291, u0 = 4.958, max resid 4.77e-02
+  u >=  15.0 (26 rows): 1/sqrt(10 - D) = 0.44895 u + -2.28143, C = 4.9613, u0 = 5.082, max resid 6.38e-03
+  u >=  20.0 (16 rows): 1/sqrt(10 - D) = 0.44955 u + -2.29671, C = 4.9482, u0 = 5.109, max resid 1.15e-03
+  u >=  24.0 ( 8 rows): 1/sqrt(10 - D) = 0.44979 u + -2.30363, C = 4.9428, u0 = 5.122, max resid 2.59e-04
+
+(2) Theta = omega_x u / 2 against omega_x (pi/2 = 1.570796)
+  u >= 12.0 deg 1: intercept Theta(omega -> 0) = 1.58465, coefficients 2.4802 1.5846
+  u >= 12.0 deg 2: intercept Theta(omega -> 0) = 1.56531, coefficients -0.3059 2.6443 1.5653
+  u >= 15.0 deg 1: intercept Theta(omega -> 0) = 1.57819, coefficients 2.5142 1.5782
+  u >= 15.0 deg 2: intercept Theta(omega -> 0) = 1.56764, coefficients -0.2507 2.6207 1.5676
+  u >= 20.0 deg 1: intercept Theta(omega -> 0) = 1.57441, coefficients 2.5371 1.5744
+  u >= 20.0 deg 2: intercept Theta(omega -> 0) = 1.56917, coefficients -0.1978 2.6024 1.5692
+  u >= 24.0 deg 1: intercept Theta(omega -> 0) = 1.57309, coefficients 2.5465 1.5731
+  u >= 24.0 deg 2: intercept Theta(omega -> 0) = 1.56972, coefficients -0.1715 2.5948 1.5697
+
+(3) dD/du along the grid: u, dD/du, dD/du * (u - 5)^3:
+  u   9.564  D 9.77365403  dD/du 9.46161e-02  *(u-5)^3 = 8.9967
+  u  10.314  D 9.82834516  dD/du 6.37502e-02  *(u-5)^3 = 9.5679
+  u  11.064  D 9.86605370  dD/du 4.45060e-02  *(u-5)^3 = 9.9256
+  u  11.814  D 9.89292235  dD/du 3.20603e-02  *(u-5)^3 = 10.1444
+  u  13.064  D 9.92295269  dD/du 2.06467e-02  *(u-5)^3 = 10.8280
+  u  14.564  D 9.94504863  dD/du 1.23808e-02  *(u-5)^3 = 10.8319
+  u  16.064  D 9.95891636  dD/du 7.96090e-03  *(u-5)^3 = 10.7828
+  u  17.564  D 9.96815661  dD/du 5.40449e-03  *(u-5)^3 = 10.7193
+  u  19.064  D 9.97460956  dD/du 3.83022e-03  *(u-5)^3 = 10.6556
+  u  21.439  D 9.98144569  dD/du 2.29594e-03  *(u-5)^3 = 10.2002
+  u  23.439  D 9.98527134  dD/du 1.74794e-03  *(u-5)^3 = 10.9587
+  u  26.439  D 9.98912335  dD/du 1.09668e-03  *(u-5)^3 = 10.8072
+  u  28.439  D 9.99090909  dD/du 8.32966e-04  *(u-5)^3 = 10.7266
+  all grid dD/du > 0: True  min = 7.324e-04  D increasing with u over all 42 rows (grid and fixed-D): True
+
+lambda_3(D):
+  D 9.7500  lambda_3 -0.047097611195  lambda_3/(10-D) -0.188390
+  D 9.7750  lambda_3 -0.043363601112  lambda_3/(10-D) -0.192727
+  D 9.8000  lambda_3 -0.039472914618  lambda_3/(10-D) -0.197365
+  D 9.8250  lambda_3 -0.035408444457  lambda_3/(10-D) -0.202334
+  D 9.8500  lambda_3 -0.031150452440  lambda_3/(10-D) -0.207670
+  D 9.8750  lambda_3 -0.026676177861  lambda_3/(10-D) -0.213409
+  D 9.9000  lambda_3 -0.021959467090  lambda_3/(10-D) -0.219595
+  D 9.9250  lambda_3 -0.016970455546  lambda_3/(10-D) -0.226273
+  D 9.9500  lambda_3 -0.011675173898  lambda_3/(10-D) -0.233503
+  D 9.9700  lambda_3 -0.007192285376  lambda_3/(10-D) -0.239743
+  D 9.9800  lambda_3 -0.004860681741  lambda_3/(10-D) -0.243034
+  D 9.9850  lambda_3 -0.003670892329  lambda_3/(10-D) -0.244726
+  D 9.9900  lambda_3 -0.002464505124  lambda_3/(10-D) -0.246451
+  D 9.9930  lambda_3 -0.001732507205  lambda_3/(10-D) -0.247501
+
+(4) lambda_3 = c0 + c1 d + c2 d^2 + ... , d = 10 - D, polynomial fits on all D >= Dmin (la.polyfit); root of the polynomial nearest D = 10
+  D >= 9.75 (14 pts) deg 2: lambda_3(10) = -1.973e-04, slope at 10: 0.23679, real roots d in |d|<0.3: ['-0.0008'] -> D = ['10.00083']
+  D >= 9.75 (14 pts) deg 3: lambda_3(10) = -2.439e-05, slope at 10: 0.24769, real roots d in |d|<0.3: ['-0.0001'] -> D = ['10.00010']
+  D >= 9.75 (14 pts) deg 4: lambda_3(10) = -3.420e-06, slope at 10: 0.24956, real roots d in |d|<0.3: ['-0.0000'] -> D = ['10.00001']
+  D >= 9.85 (10 pts) deg 2: lambda_3(10) = -6.919e-05, slope at 10: 0.24371, real roots d in |d|<0.3: ['-0.0003'] -> D = ['10.00028']
+  D >= 9.85 (10 pts) deg 3: lambda_3(10) = -6.217e-06, slope at 10: 0.24920, real roots d in |d|<0.3: ['-0.0000'] -> D = ['10.00002']
+  D >= 9.85 (10 pts) deg 4: lambda_3(10) = -9.928e-07, slope at 10: 0.24984, real roots d in |d|<0.3: ['-0.0000'] -> D = ['10.00000']
+  D >= 9.90 (8 pts) deg 2: lambda_3(10) = -2.957e-05, slope at 10: 0.24663, real roots d in |d|<0.3: ['-0.0001'] -> D = ['10.00012']
+  D >= 9.90 (8 pts) deg 3: lambda_3(10) = -2.133e-06, slope at 10: 0.24966, real roots d in |d|<0.3: ['-0.0000'] -> D = ['10.00001']
+  D >= 9.90 (8 pts) deg 4: lambda_3(10) = -2.168e-07, slope at 10: 0.24996, real roots d in |d|<0.3: ['-0.0000'] -> D = ['10.00000']
+
+(5) lambda_3 * (u - 5)^2 along the rows where both exist:
+  D 9.7750  nearest grid u 9.564  lambda_3 (u-5)^2 = -0.9034
+  D 9.8250  nearest grid u 10.314  lambda_3 (u-5)^2 = -1.0000
+  D 9.8500  nearest grid u 10.814  lambda_3 (u-5)^2 = -1.0531
+  D 9.8750  nearest grid u 11.314  lambda_3 (u-5)^2 = -1.0636
+  D 9.9000  nearest grid u 12.064  lambda_3 (u-5)^2 = -1.0959
+  D 9.9250  nearest grid u 13.064  lambda_3 (u-5)^2 = -1.1036
+  D 9.9500  nearest grid u 15.064  lambda_3 (u-5)^2 = -1.1826
+  D 9.9700  nearest grid u 18.064  lambda_3 (u-5)^2 = -1.2275
+  D 9.9800  nearest grid u 20.837  lambda_3 (u-5)^2 = -1.2191
+  D 9.9850  nearest grid u 23.273  lambda_3 (u-5)^2 = -1.2257
+  D 9.9900  nearest grid u 27.354  lambda_3 (u-5)^2 = -1.2315
+  D 9.9930  nearest grid u 31.694  lambda_3 (u-5)^2 = -1.2345

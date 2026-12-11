@@ -1,0 +1,18 @@
+# cmd: python3 ks_det.py build p2_D9.95_xm1 9.95 2 --prec=150 --X=14 --xm=1 --zA=3363171.036274908338064744,1.99999999995164582902291931224 --out=/home/sprite/outac23c/tables_d
+built p2_D9.95_xm1: D 9.95 profile 2 z 3363171.0362749083380647439610421096 A 1.9999999999516458290229193122366945, 48 outward + 22 inward segments, 4.1 s
+# cmd: python3 ks_det.py build p2_D9.95_xm3 9.95 2 --prec=150 --X=14 --xm=3 --zA=3363171.036274908338064744,1.99999999995164582902291931224 --out=/home/sprite/outac23c/tables_d
+built p2_D9.95_xm3: D 9.95 profile 2 z 3363171.0362749083380647439610421096 A 1.9999999999516458290229193122366945, 55 outward + 14 inward segments, 3.9 s
+# cmd: python3 ks_det.py check p2_D9.95_xm2.json p2_D9.95_xm1.json p2_D9.95_xm3.json --acb=128 --range=-0.5,3
+p2_D9.95_xm2.json D 9.95 xm 2 X 14: (a) |Delta(1)|/max_circle|Delta| = 5.943e-14  (|M(1)| 7.194e-14, max |M| circle 1.813e+00)  ok
+p2_D9.95_xm1.json D 9.95 xm 1 X 14: (a) |Delta(1)|/max_circle|Delta| = 4.510e-14  (|M(1)| 9.415e-14, max |M| circle 1.910e+00)  ok
+p2_D9.95_xm3.json D 9.95 xm 3 X 14: (a) |Delta(1)|/max_circle|Delta| = 3.302e-14  (|M(1)| 2.043e-14, max |M| circle 6.129e-01)  ok
+(d) Delta at 5 lam, p2_D9.95_xm1.json vs p2_D9.95_xm2.json: max relative difference 3.01e-08  FAIL
+(d) real zeros in (-0.5, 3): ['-0.0116751739', '1.0000000000', '2.0246293962'] ; max difference 0.00e+00  ok
+(d) Delta at 5 lam, p2_D9.95_xm3.json vs p2_D9.95_xm2.json: max relative difference 3.01e-08  FAIL
+(d) real zeros in (-0.5, 3): ['-0.0116751739', '1.0000000000', '2.0246293962'] ; max difference 0.00e+00  ok
+(d) acb 128 bits vs double at lam = (0.3+0.2j): relative difference 2.10e-13  ok
+(d) acb 128 bits vs double at lam = (-0.2+0.5j): relative difference 4.04e-13  ok
+(d) acb 128 bits vs double at lam = (1.7-0.8j): relative difference 3.93e-14  ok
+(d) acb 128 bits vs double at lam = (2.5+1.5j): relative difference 5.60e-14  ok
+(d) acb 128 bits vs double at lam = (-0.4+0j): relative difference 5.12e-13  ok
+exit code 1

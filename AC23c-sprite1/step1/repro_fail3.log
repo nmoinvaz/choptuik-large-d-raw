@@ -1,0 +1,58 @@
+# cmd: python3 repro_fail3.py 10   (solve2 as in ks_continue.py at D = 10, 110 bits, X 13, with det J printed)
+predicted z 50283.82973 A 2.00004240468493
+it 0 z 50283.830 A 2.000042405 det J = -1.3259e-13
+it 1 z 75314.608 A 1.999999984 det J = -3.9526e-14
+it 2 z 112997.86 A 1.999999994 det J = -1.1734e-14
+it 3 z 169426.66 A 1.999999997 det J = -3.4788e-15
+it 4 z 254124.08 A 1.999999999 det J = -1.0093e-15
+it 5 z 383925.37 A 2.000000000 det J = -3.2603e-16
+it 6 z 560013.51 A 2.000000000 det J = -1.1793e-16
+it 7 z 788852.56 A 2.000000000 det J = -5.8963e-17
+it 8 z 1019527.3 A 2.000000000 det J = -1.3874e-17
+it 9 z 1606478.7 A 2.000000000 det J = -6.9368e-18
+it 10 z 2079307.6 A 2.000000000 det J = -6.9368e-18
+it 11 z 2361552.5 A 2.000000000 det J = -4.1621e-17
+it 12 z 2398021.2 A 2.000000000 det J = 2.0810e-17
+it 13 z 2327285.2 A 2.000000000 det J = -1.3874e-17
+it 14 z 2439936.9 A 2.000000000 det J = 4.1621e-17
+it 15 z 2405773.6 A 2.000000000 det J = -2.7747e-17
+it 16 z 2458484.2 A 2.000000000 det J = -2.4279e-17
+it 17 z 2516169.6 A 2.000000000 det J = -3.1216e-17
+it 18 z 2559002.4 A 2.000000000 det J = -3.4684e-18
+it 19 z 2931701.4 A 2.000000000 det J = -1.3874e-17
+it 20 z 3002692.4 A 2.000000000 det J = -1.0405e-17
+it 21 z 3092924.4 A 2.000000000 det J = 2.4279e-17
+it 22 z 3056476.9 A 2.000000000 det J = 1.3874e-17
+it 23 z 2991163.6 A 2.000000000 det J = 2.7747e-17
+it 24 z 2957065.3 A 2.000000000 det J = -1.0405e-17
+it 25 z 3050103.2 A 2.000000000 det J = 2.4279e-17
+it 26 z 3012625.2 A 2.000000000 det J = -6.9368e-18
+it 27 z 3147082.2 A 2.000000000 det J = -3.4684e-18
+it 28 z 3393509.2 A 2.000000000 det J = 0
+Traceback (most recent call last):
+  File "/home/sprite/outac23c/repro_fail3.py", line 50, in <module>
+    z, A = B.z_of_alpha(P, arb(2), arb(str(Ag.mid().str(30, radius=False))), arb(str(zg.mid().str(30, radius=False))), tol)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac23c/solver/harmony/brownian/sp_bvp2.py", line 153, in z_of_alpha
+    A, z, it = solve2(lambda A, z: P.F(z, A, alpha), A0, z0, h, tol=tol)
+               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/outac23c/repro_fail3.py", line 11, in solve2_dbg
+    f1, f2 = f(u, v)
+             ~^^^^^^
+  File "/home/sprite/wac23c/solver/harmony/brownian/sp_bvp2.py", line 153, in <lambda>
+    A, z, it = solve2(lambda A, z: P.F(z, A, alpha), A0, z0, h, tol=tol)
+                                   ~~~^^^^^^^^^^^^^
+  File "/home/sprite/outac23c/repro_fail3.py", line 46, in F
+    return _F(z, A, alpha)
+  File "/home/sprite/wac23c/solver/harmony/brownian/sp_bvp2.py", line 120, in F
+    So, dSo = self.out(z, alpha)
+              ~~~~~~~~^^^^^^^^^^
+  File "/home/sprite/wac23c/solver/harmony/brownian/sp_bvp2.py", line 94, in out
+    S, dS, n = integrate(x1, mid(S), mid(dS), self.xm, alpha, self.D, self.N, self.tol)
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac23c/solver/harmony/brownian/sp_bvp2.py", line 65, in integrate
+    r = min(abs(a[k]).mid()**(arb(-1)/k) for k in range(N - 4, N + 1) if a[k] != 0)
+ValueError: min() iterable argument is empty
+last F call: z = nan, A = nan (call 88)
+previous calls (z, A): [('3393509.19076', '1.99999999975'), ('3393509.19076', '1.99999999975'), ('3393509.19076', '1.99999999975')]
+exit code 0

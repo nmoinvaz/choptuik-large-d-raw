@@ -1,0 +1,28 @@
+# cmd: python3 repro_fail2.py 10   (ks_continue.py's call at D = 10 from its predictor, 110 bits, X 13; last F call before the exception)
+predicted z 50283.82973 A 2.00004240468493
+Traceback (most recent call last):
+  File "/home/sprite/outac23c/repro_fail2.py", line 28, in <module>
+    z, A = B.z_of_alpha(P, arb(2), arb(str(Ag.mid().str(30, radius=False))), arb(str(zg.mid().str(30, radius=False))), tol)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac23c/solver/harmony/brownian/sp_bvp2.py", line 153, in z_of_alpha
+    A, z, it = solve2(lambda A, z: P.F(z, A, alpha), A0, z0, h, tol=tol)
+               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac23c/solver/harmony/brownian/sp_bvp2.py", line 128, in solve2
+    f1, f2 = f(u, v)
+             ~^^^^^^
+  File "/home/sprite/wac23c/solver/harmony/brownian/sp_bvp2.py", line 153, in <lambda>
+    A, z, it = solve2(lambda A, z: P.F(z, A, alpha), A0, z0, h, tol=tol)
+                                   ~~~^^^^^^^^^^^^^
+  File "/home/sprite/outac23c/repro_fail2.py", line 24, in F
+    return _F(z, A, alpha)
+  File "/home/sprite/wac23c/solver/harmony/brownian/sp_bvp2.py", line 120, in F
+    So, dSo = self.out(z, alpha)
+              ~~~~~~~~^^^^^^^^^^
+  File "/home/sprite/wac23c/solver/harmony/brownian/sp_bvp2.py", line 94, in out
+    S, dS, n = integrate(x1, mid(S), mid(dS), self.xm, alpha, self.D, self.N, self.tol)
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac23c/solver/harmony/brownian/sp_bvp2.py", line 65, in integrate
+    r = min(abs(a[k]).mid()**(arb(-1)/k) for k in range(N - 4, N + 1) if a[k] != 0)
+ValueError: min() iterable argument is empty
+last F call: z = nan, A = nan (call 88)
+previous calls (z, A): [('3393509.19076', '1.99999999975'), ('3393509.19076', '1.99999999975'), ('3393509.19076', '1.99999999975')]

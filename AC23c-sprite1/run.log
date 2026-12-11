@@ -1,0 +1,53 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+Profile 2's third eigenvalue does not cross 0 at any D I reached (D ≤ 9.993). It stays negative and tends to 0 as D → 10, where the profile branch ends with z → ∞.
+
+- **Why 9.75 → 10 failed.**
+  - There is no profile at D = 10: z → ∞ and A → 2, the singular solution S = 2/x², which solves the α = 2 equation at every D.
+  - The fixed-D Newton in `ks_continue.py` runs z upward until its Jacobian determinant is exactly 0 at 110 bits.
+  - That divides to NaN, and `min()` over an empty list in `sp_bvp2.integrate` raises the error. So the integrator's radius estimate is only where the NaN shows up.
+  - The trace is in `step1/repro_fail3.log`.
+
+- **Continuation.**
+  - I continued in u = ln z with (A, D) as unknowns (`solver/harmony/brownian/ks_arc.py`, new).
+  - It reaches D = 9.993 (z = 5.8×10¹³), where 220 and 300 bits agree to 7×10⁻³⁶. D = 11 is unreachable, because this branch ends at D = 10.
+  - D = 9.995 and 9.998 ran past 20 min without finishing a row and were killed.
+  - At D = 10, 10.5 and 11, α(z) − 2 has no sign change in the ranges scanned (ln z ≤ 38 at D = 10, ≤ 22 at 10.5 and 11), so no other profile appears there.
+  - For D ≥ 9.98 the rows use a higher precision pair than 110/150. The pair of each row is in `ks_continuation_ext_pairs.csv`.
+
+- **Eigenvalue and counts.**
+
+  | D | λ₃ |
+  |---|---|
+  | 9.75 | −0.04710 |
+  | 9.95 | −0.011675 |
+  | 9.99 | −0.0024645 |
+  | 9.993 | −0.0017325 |
+
+  - Fits in 10 − D give dλ₃/dD at D = 10 of about 0.25, and λ₃(10) between −2×10⁻⁴ and −2×10⁻⁷ over fit degree and window.
+  - The mode count never changes at the 14 D I checked. The winding gives 2 for Re λ > 0 (gauge mode plus one), 3 in (−0.2, Λ), and 1 in the strip (−0.2, 0).
+
+- **Fold or branch point: neither.**
+  - D(ln z) increases at all 42 rows (grid plus fixed-D). dD/d ln z falls from 0.095 to 7×10⁻⁴ and stays positive.
+  - The (A, ln z) minor of the matching Jacobian is nonsingular and det M never changes sign (five points, D 9.8 to 9.99). The Jacobian has rank 2 throughout.
+  - dz/dD grows without bound, but as an asymptote at D = 10, not a turning point.
+  - Zero eigenvalue and fold are the same condition. A planted fold at D = 3 fires the indicator.
+  - The bisection to 1e-6 in D was not done: the sign never changes and the profile does not exist at D ≥ 10.
+
+- **Disagreement with the task's premise.** Step 2's extrapolation (crossing at D ≈ 10.2–10.3) is wrong. The slope of λ₃ keeps rising (0.057, 0.082, then 0.17, 0.21, 0.22, tending to 0.25). It reaches 0 at D = 10, where the branch ends.
+
+- **Controls.**
+  - λ₃'s sign change is confirmed at D = 9.95, 9.99 and 9.993 by Sturm node counts, and at 9.95 and 9.99 by the independent complex-ball Δ.
+  - λ = 1 holds at every new D (r ≤ 9×10⁻¹⁴); `--mutate=dim` fires at D = 9.95 and 9.99.
+  - The planted D-solve passes, and its `--mutate=geom` mutation fails as it should.
+  - The planted winding zeros are counted correctly.
+  - The match-point (d) check failed once, 3×10⁻⁸ at D = 9.95. My script had built two tables with a different step tolerance. It passes at 7×10⁻¹⁵ with equal tolerances. The failing log is kept.
+
+- **Evidence level and run limits.**
+  - Everything is numerical evidence. The "branch ends at D = 10" claim rests on fits to ln z ≤ 31.7 and the exponent argument at 2/x², not on a proof.
+  - The D = 9.993 table build ran 27 min, over the 20-min guideline.
+  - A fifth process overlapped briefly once or twice. The report lists these and what each ± is.
+
+Files are in `~/outac23c/`. Open `REPORT.md` first; the deliverables are `ks_continuation_ext.csv`, `ks_eig_D.csv`, `ks_continuation_ext_pairs.csv` and `ks_continuation_ext_grid.csv`.
+
+In `~/wac23c` (uncommitted), `ks_arc.py` and `ks_eig_scan.py` are new. `ks_det.py` and `ks_winding.py` are byte-for-byte copies from `~/wac23b`. The README, papers and `notes/HARMONY.md` are untouched; proposed text for the notes is in §10 of the report.
+exit 0

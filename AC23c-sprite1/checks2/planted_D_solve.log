@@ -1,0 +1,12 @@
+# cmd: python3 planted_D_solve.py 
+D_stored 6.0 z 173.81544901 : D solved 6.000000000000000000000  newton ok True  |D - D_stored|/D = 7.26e-24  ok
+D_stored 9.0 z 738.79658719 : D solved 9.000000000000000000000  newton ok True  |D - D_stored|/D = 5.51e-27  ok
+D_stored 9.75 z 11095.333349 : D solved 9.750000000000000000000  newton ok True  |D - D_stored|/D = 1.94e-25  ok
+plain failures 0
+exit code 0
+# cmd: python3 planted_D_solve.py --mutate=geom
+D_stored 6.0 z 173.81544901 : D solved 9.073097111268133164938  newton ok True  |D - D_stored|/D = 0.512  FAIL
+D_stored 9.0 z 738.79658719 : D solved 10.64499405340318116810  newton ok True  |D - D_stored|/D = 0.183  FAIL
+D_stored 9.75 z 11095.333349 : D solved 9.799109366854667708397  newton ok True  |D - D_stored|/D = 0.00504  FAIL
+mutated failures 3
+exit code 1
