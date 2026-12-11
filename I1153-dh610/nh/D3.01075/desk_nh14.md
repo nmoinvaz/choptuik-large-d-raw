@@ -36,3 +36,8 @@ Controls: sign rc 1, zero rc 1 (pass); plain parabola (`--hold_k 0`) start |F| 1
 Start |F| **9.805e-3**, 1965 tilted steps (plan on the predicted state), margin 5.9788e-4, min(c-x) -2.3988e-3, <c-x> 0.0193. Gate 1.5e-2: passes. The horizon block 21 holds it (m, k 160: 9.81e-3), next the node 5->6 block 1.87e-3 (p, k 64) and the valley 1.55e-3.
 Scores: 4 start |F| 9.805e-3 vs 8e-3 (4e-3 to 1.6e-2): **hit** (K3 = 9.805e-3 / 9.375e-11 = 1.05e8; forecast 8.5e7). 5 plain control 1.36e14 vs 1e11 to 1e12: **missed above**; HOLD change 9.886e-3 vs 7e-3 (5e-3 to 1.1e-2): hit; margin 5.979e-4 vs 5.87e-4 (5.84e-4 to 5.91e-4): **missed above**; min(c-x) -2.3988e-3 vs -2.37e-3 (-2.35e-3 to -2.39e-3): **missed below by 1e-5**; plan 1965 vs 1900 (1750 to 2100): hit. 6 horizon block holds the maximum: hit.
 Pilot unit i1153nh14p started 09:05 UTC (`run_nh14_pilot.sh`, same flags as 3.0110).
+
+## Scores, pilot
+
+Call 1 (09:05:51 to 09:28:11 UTC, 1340 s; forecast 1290 s (1210 to 1380): hit): |F| 9.81e-3 -> **1.83e-2** (forecast 6e-2, range 1.5e-2 to 3e-1: **hit at the bottom**; a rise of 1.87x against 3.06x at 3.0110 and the forecast's 7x). max|dz| 2.17, dDelta -4.07e-6 (Delta 2.0764185531). c1 = 1.83e-2 / (9.81e-3)^2 = 190 (3.0110: 453). Not a floor. The stop rule needs calls 1 and 2 both above range: call 1 is inside.
+Call 2 forecast refined at 09:30 UTC from c2 (3.0110: 4.9; 3.01125: 22): c 5 to 22 gives 1.7e-3 to 7.4e-3: **3e-3 (8e-4 to 2e-2)**, inside the first range 1.5e-3 to 1e-1 except its lower end; the stop rule's range stays the first one. Call 2 ends ~09:50.
