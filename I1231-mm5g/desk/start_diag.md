@@ -36,7 +36,7 @@ centre. D 3.25's start is flat across blocks 0-3 like the controls, and 100x sma
 | D 3.1125 M 384 -> 512 -> 384 | 2.84e-14 | p1 | 270 |
 
 Every other block is at 1e-16 or below (a, c, m, p of the nodes: 1.4e-17 .. 2.2e-16); Delta is exact. Relative to the block's size
-the error is 1.2e-16 .. 1.0e-16: rounding of the f64 values. A resample error of 1e-7 in one block is excluded.
+the error is 1.0e-16 .. 1.4e-16: rounding of the f64 values. A resample error of 1e-7 in one block is excluded.
 
 ## 3. Plans
 
@@ -59,7 +59,7 @@ The stopped D 3.6 start differs from the control that worked (160 -> 192) in two
    stopped D 3.6 start 2.3e-9 in block 0. A Newton step from 2e-9 with |dz| 3e-7 and lam 0.5 says the f64 Jacobian's step is poor in
    a few directions, not that the start is outside a basin of size 1e-7 in |F|.
 3. Open, and not answerable without a Newton or Jacobian run: the f64 step against the exact jvp (J dz + F, as the k11 check) at
-   the M 256 start, and sigma_1 of the f64 Jacobian at M 192 against 256 (k12 found sigma_1 falls smoothly by 2.9 from M 384 to 512
-   at D 3.04315; the same at M 192 -> 256 would be a factor 1.3 by that law, nowhere near a failure).
+   the M 256 start, and sigma_1 of the f64 Jacobian at M 192 against 256 (k12 found sigma_1 falls smoothly, by 2.9, from M 384 to 512
+   at D 3.04315; no value is forecast here for D 3.6).
    Common to both stops: D 3.6 M 256 and D 3.25 M 384 stop at the f64 Jacobian step on starts from plans with node 0.9, K >= 14;
    the lifts that worked at larger M (D 3.1125 M 512) have K 19 with nodes to 0.95 and ks 250. Not shown to be the cause.
