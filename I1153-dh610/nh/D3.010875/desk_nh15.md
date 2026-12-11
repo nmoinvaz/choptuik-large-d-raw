@@ -334,7 +334,7 @@ The edge mode of the step comes from the rest of F (blocks 0-20; block 6 holds 0
 Scoring of the forecasts of 14:28: sum check < 1e-9 (P 0.95): hit (3.6e-15). |dz_call - dz|/|dz| < 1e-6 (P 0.6): hit (0). E(dz_h)/E(dz) 0.2-0.8: **miss** (4e-4). P(HORIZON-DRIVEN) 0.4: the verdict is the other one.
 |dz_h|_2/|dz|_2 0.2-0.8: **miss** (0.020). f64 step 6500 s (4500-9000): in range, near the top (8834 s); solves < 300 s: hit (1 s); total under the 3 h cap (P 0.9): hit (2 h 27 min).
 
-## block_multi: blocks 6, 7, 21 and the rest at M 384 (t5's 17:25 UTC order; written 17:35 UTC, before the run)
+## block_multi: blocks 6, 7, 21 and the rest at M 384 (t5's order of about 17:30 UTC; written 17:23 UTC by the clock, before the run)
 
 Tool `block_multi.py` (selftest passes; `--mutate=mask|edge|norm|sum|band` each exit 1; the report path replayed on block_split's stored parts: sum, bit-for-bit match to the earlier dz and
 dz_h, shares 0.0005 / 0.9658 as before). One f64 factorization on the it2 M 384 state, solves with -F_b for b in 6, 7, 21 and the remainder (all other blocks and the phase row), 8 threads,
@@ -368,3 +368,12 @@ block 5 should read 115. The ranges are in the state's coordinate x; node spacin
 | solves | 5 s in all (1 s each in the last run) |
 | check bars | sum 1e-14 max\|dz\|; call step and max\|dz\| 33.85150867 reproduced; the 21 part against the earlier dz_h to 1e-6 |
 | memory peak | 2.1 GB |
+
+## M 320 kf 288 reference: ended at the start gate (17:23:30 UTC, rc 1)
+
+`kf288m320/pilot.out`: start |F| 3.05 (1858 tilted steps, 235 s), above the pilot's `--start_max 0.4`, so no Newton call. `set_kf.py` leaves the arrays; the solve pins p1 harmonics k > 288 to 0, and the M 320
+state holds p1 harmonics there (k 289: 0.41, 297: 0.29, 305: 0.24, 313: 0.097). The frozen formulation at this state is another point from the unfrozen one (|F| 4.14e-3). At M 384 kf 346 the
+start |F| was 4.83e-3 because the resampled state has nothing above k 320. Forecast scored: start |F| 4.14e-3 was wrong for the frozen formulation (P(converge) 0.4 stands unscored). Awaiting t5: rerun
+with `--start_max 10` (recommended), or drop the reference.
+
+Early block_multi start: the waiter started it at 17:23:39 (one pilot job left) against t5's order; stopped 17:23:53, log kept in scratch only, waiter now waits for kf 346 to end; timer `i1153kf346cap` stops kf 346 at 19:30 UTC.
