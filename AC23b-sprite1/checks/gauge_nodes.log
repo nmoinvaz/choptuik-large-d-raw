@@ -1,0 +1,22 @@
+$ python ks_gauge_nodes.py 3 1
+D 3 profile 1 grid points 240 sign changes of psi_g: 0 at x in []
+exit code 0
+$ python ks_gauge_nodes.py 3 2
+profile 2 D 3 z = 1814.3578858712101263 A = 1.653868378
+D 3 profile 2 grid points 388 sign changes of psi_g: 1 at x in [('0.1485', '0.1530')]
+exit code 0
+$ python ks_gauge_nodes.py 3 3
+profile 3 D 3 z = 167280.67515338058062 A = 2.120319233
+D 3 profile 3 grid points 465 sign changes of psi_g: 2 at x in [('0.01547', '0.01593'), ('0.1695', '0.1746')]
+exit code 0
+$ python ks_gauge_nodes.py 4.0 2 110 0.05 --z=333.1136748369118652320792
+profile 2 D 4.0 z = 333.11367483691186523 A = 1.836317073
+D 4.0 profile 2 grid points 355 sign changes of psi_g: 1 at x in [('0.3773', '0.3886')]
+exit code 0
+$ python ks_gauge_nodes.py 6.0 2 110 0.05 --z=173.8154490126258153669644
+profile 2 D 6.0 z = 173.81544901262581537 A = 1.962567360
+D 6.0 profile 2 grid points 337 sign changes of psi_g: 1 at x in [('0.7638', '0.7867')]
+exit code 0
+$ python ks_gauge_nodes.py 8.0 2 110 0.05 --z=288.9268108553639908933191
+exit code 143
+(killed at the 20 min limit, no output: ks_gauge_nodes.py 8.0 2 110 0.05 --z=288.9268108553639908933191 did not return)

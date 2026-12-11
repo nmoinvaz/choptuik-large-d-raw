@@ -1,0 +1,20 @@
+$ python ks_det.py check /home/sprite/outac23b/tables/p2_D3_xm2.json /home/sprite/outac23b/tables/p2_D3_xm1.json /home/sprite/outac23b/tables/p2_D3_xm3.json /home/sprite/outac23b/tables/p2_D3_fine.json /home/sprite/outac23b/tables/p2_D3_X16.json --acb=128 --range=-0.5,100 --big=77.06+3j:12
+p2_D3_xm2.json D 3 xm 2 X 13: (a) |Delta(1)|/max_circle|Delta| = 1.074e-14  (|M(1)| 2.132e-14, max |M| circle 2.885e+00)  ok
+p2_D3_xm1.json D 3 xm 1 X 13: (a) |Delta(1)|/max_circle|Delta| = 1.418e-14  (|M(1)| 5.329e-15, max |M| circle 6.651e-01)  ok
+p2_D3_xm3.json D 3 xm 3 X 13: (a) |Delta(1)|/max_circle|Delta| = 1.137e-14  (|M(1)| 8.731e-13, max |M| circle 6.707e+00)  ok
+p2_D3_fine.json D 3 xm 2 X 13: (a) |Delta(1)|/max_circle|Delta| = 6.604e-15  (|M(1)| 2.620e-14, max |M| circle 4.913e+00)  ok
+p2_D3_X16.json D 3 xm 2 X 16: (a) |Delta(1)|/max_circle|Delta| = 3.524e-14  (|M(1)| 1.599e-13, max |M| circle 5.516e+00)  ok
+(d) Delta at 5 lam, p2_D3_xm1.json vs p2_D3_xm2.json: max relative difference 3.14e-15  ok
+(d) real zeros in (-0.5, 100): ['1.0000000000', '77.0637708840'] ; max difference 0.00e+00  ok
+(d) Delta at 5 lam, p2_D3_xm3.json vs p2_D3_xm2.json: max relative difference 9.19e-16  ok
+(d) real zeros in (-0.5, 100): ['1.0000000000', '77.0637708840'] ; max difference 0.00e+00  ok
+(d) Delta at 5 lam, p2_D3_fine.json vs p2_D3_xm2.json: max relative difference 5.92e-15  ok
+(d) real zeros in (-0.5, 100): ['1.0000000000', '77.0637708840'] ; max difference 3.41e-13  ok
+(d) real zeros in (-0.5, 100): ['1.0000000000', '77.0637708840'] ; max difference 8.53e-14  ok
+(d) acb 128 bits vs double at lam = (0.3+0.2j): relative difference 3.27e-15  ok
+(d) acb 128 bits vs double at lam = (-0.2+0.5j): relative difference 1.19e-15  ok
+(d) acb 128 bits vs double at lam = (1.7-0.8j): relative difference 2.03e-15  ok
+(d) acb 128 bits vs double at lam = (2.5+1.5j): relative difference 1.58e-15  ok
+(d) acb 128 bits vs double at lam = (-0.4+0j): relative difference 1.46e-16  ok
+(d) acb vs double at lam = (77.06+3j) with 12 pieces per segment: relative difference 5.00e-14  ok
+exit code 0

@@ -1,0 +1,25 @@
+{"table": "e3_xm2.json", "D": "3", "rect": [-0.2, 12.0, -10.0, 10.0], "h0": 0.4, "deg": 6, "winding": 0.9999999999999989, "count": 1, "evaluations": 428, "finest_step": 0.049193548387096726, "real_zeros": [-0.2724835541241185, 1.0000000000000084], "trend_fit_resid": 0.009643599958381932, "secs": 2.5, "tag": "main"}
+{"table": "e4_xm2.json", "D": "4", "rect": [-0.2, 8.0, -10.0, 10.0], "h0": 0.4, "deg": 6, "winding": 1.0, "count": 1, "evaluations": 1012, "finest_step": 0.012499999999999734, "real_zeros": [-0.21656901188111755, 1.0000000000000027], "trend_fit_resid": 0.00370447333822016, "secs": 2.7, "tag": "main"}
+{"table": "e6_xm2.json", "D": "6", "rect": [-0.2, 6.0, -10.0, 10.0], "h0": 0.4, "deg": 6, "winding": 1.9999999999999931, "count": 2, "evaluations": 2622, "finest_step": 0.0060546875, "real_zeros": [-0.15180217812413882, 0.9999999999999732], "trend_fit_resid": 0.0020302389950817012, "secs": 2.9, "tag": "main"}
+{"table": "e8_xm2.json", "D": "8", "rect": [-0.2, 5.0, -10.0, 10.0], "h0": 0.4, "deg": 6, "winding": 2.000000000000011, "count": 2, "evaluations": 4724, "finest_step": 0.0031249999999993783, "real_zeros": [-0.11663833323320819, 1.0000000000000073], "trend_fit_resid": 0.0012789630825200682, "secs": 3.1, "tag": "main"}
+{"table": "p2_D3_xm2.json", "D": "3", "rect": [-0.2, 80.0, -25.0, 25.0], "h0": 0.4, "deg": 6, "winding": 2.0000000000000013, "count": 2, "evaluations": 724, "finest_step": 0.09999999999999992, "real_zeros": [0.9999999999999707, 77.06377088396953], "trend_fit_resid": 0.8938273572776314, "secs": 10.4, "tag": "main"}
+{"table": "p2_D4_xm2.json", "D": "4.0", "rect": [-0.2, 18.0, -12.0, 12.0], "h0": 0.4, "deg": 6, "winding": 2.0000000000000004, "count": 2, "evaluations": 334, "finest_step": 0.09891304347825929, "real_zeros": [-0.43856641084364717, 1.0000000000000377, 15.424286437232201], "trend_fit_resid": 0.018229944897446337, "secs": 6.3, "tag": "main"}
+{"table": "p2_D6_xm2.json", "D": "6.0", "rect": [-0.2, 7.0, -12.0, 12.0], "h0": 0.4, "deg": 6, "winding": 2.000000000000002, "count": 2, "evaluations": 3050, "finest_step": 0.0062499999999993784, "real_zeros": [-0.3046215098641418, 0.999999999999978, 5.081519796333395], "trend_fit_resid": 0.0018657408982587498, "secs": 5.8, "tag": "main"}
+Traceback (most recent call last):
+  File "/home/sprite/wac23b/solver/harmony/brownian/ks_det.py", line 588, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/wac23b/solver/harmony/brownian/ks_det.py", line 501, in main
+    wind(args[1], float(args[2]), float(args[3]), float(args[4]), h0=float(opts.get('h0', 0.4)), deg=int(opts.get('deg', 6)),
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         tag=opts.get('tag', ''), jsonl=opts.get('jsonl'))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac23b/solver/harmony/brownian/ks_det.py", line 562, in wind
+    w, nev = W.winding(f, re0, re1, -Y, Y, h0=h0)
+             ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac23b/solver/harmony/brownian/ks_winding.py", line 77, in winding
+    ph, ne = edge_phase(f, p, q, **kw)
+             ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/sprite/wac23b/solver/harmony/brownian/ks_winding.py", line 68, in edge_phase
+    raise RuntimeError('edge not resolved')
+RuntimeError: edge not resolved

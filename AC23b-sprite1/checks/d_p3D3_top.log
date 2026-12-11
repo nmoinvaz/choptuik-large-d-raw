@@ -1,0 +1,18 @@
+$ python ks_det.py check p3_D3 xm2 xm1 xm3 fine --range=7000,7040 --n=400 --big=7018.58+3j:128
+p3_D3_xm2.json D 3 xm 2 X 13: (a) |Delta(1)|/max_circle|Delta| = 6.038e-14  (|M(1)| 9.504e-14, max |M| circle 2.032e+00)  ok
+p3_D3_xm1.json D 3 xm 1 X 13: (a) |Delta(1)|/max_circle|Delta| = 4.570e-14  (|M(1)| 1.688e-14, max |M| circle 3.874e-01)  ok
+p3_D3_xm3.json D 3 xm 3 X 13: (a) |Delta(1)|/max_circle|Delta| = 5.931e-14  (|M(1)| 3.066e-12, max |M| circle 5.289e+00)  ok
+p3_D3_fine.json D 3 xm 2 X 13: (a) |Delta(1)|/max_circle|Delta| = 5.064e-14  (|M(1)| 1.594e-13, max |M| circle 3.843e+00)  ok
+(d) Delta at 5 lam, p3_D3_xm1.json vs p3_D3_xm2.json: max relative difference 3.22e-15  ok
+(d) real zeros in (7000, 7040): ['7018.5812620653'] ; max difference 0.00e+00  ok
+(d) Delta at 5 lam, p3_D3_xm3.json vs p3_D3_xm2.json: max relative difference 5.06e-15  ok
+(d) real zeros in (7000, 7040): ['7018.5812620653'] ; max difference 0.00e+00  ok
+(d) Delta at 5 lam, p3_D3_fine.json vs p3_D3_xm2.json: max relative difference 2.29e-14  ok
+(d) real zeros in (7000, 7040): ['7018.5812620653'] ; max difference 1.04e-10  ok
+(d) acb 128 bits vs double at lam = (0.3+0.2j): relative difference 2.26e-15  ok
+(d) acb 128 bits vs double at lam = (-0.2+0.5j): relative difference 3.03e-15  ok
+(d) acb 128 bits vs double at lam = (1.7-0.8j): relative difference 2.19e-15  ok
+(d) acb 128 bits vs double at lam = (2.5+1.5j): relative difference 9.21e-16  ok
+(d) acb 128 bits vs double at lam = (-0.4+0j): relative difference 2.56e-15  ok
+(d) acb vs double at lam = (7018.58+3j) with 128 pieces per segment: relative difference 1.20e-10  ok
+exit code 0

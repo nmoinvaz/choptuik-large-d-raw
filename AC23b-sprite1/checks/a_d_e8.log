@@ -1,0 +1,14 @@
+$ python ks_det.py check /home/sprite/outac23b/tables/e8_xm2.json /home/sprite/outac23b/tables/e8_xm1.json /home/sprite/outac23b/tables/e8_xm3.json --acb=128 --range=-0.5,12
+e8_xm2.json D 8 xm 2 X 13: (a) |Delta(1)|/max_circle|Delta| = 4.612e-16  (|M(1)| 4.441e-16, max |M| circle 1.380e+00)  ok
+e8_xm1.json D 8 xm 1 X 13: (a) |Delta(1)|/max_circle|Delta| = 3.343e-15  (|M(1)| 1.876e-13, max |M| circle 1.088e+01)  ok
+e8_xm3.json D 8 xm 3 X 13: (a) |Delta(1)|/max_circle|Delta| = 0.000e+00  (|M(1)| 0.000e+00, max |M| circle 7.501e-01)  ok
+(d) Delta at 5 lam, e8_xm1.json vs e8_xm2.json: max relative difference 1.57e-15  ok
+(d) real zeros in (-0.5, 12): ['-0.1166383332', '1.0000000000'] ; max difference 0.00e+00  ok
+(d) Delta at 5 lam, e8_xm3.json vs e8_xm2.json: max relative difference 2.09e-15  ok
+(d) real zeros in (-0.5, 12): ['-0.1166383332', '1.0000000000'] ; max difference 0.00e+00  ok
+(d) acb 128 bits vs double at lam = (0.3+0.2j): relative difference 1.01e-15  ok
+(d) acb 128 bits vs double at lam = (-0.2+0.5j): relative difference 1.07e-15  ok
+(d) acb 128 bits vs double at lam = (1.7-0.8j): relative difference 3.94e-15  ok
+(d) acb 128 bits vs double at lam = (2.5+1.5j): relative difference 1.91e-15  ok
+(d) acb 128 bits vs double at lam = (-0.4+0j): relative difference 1.67e-15  ok
+exit code 0

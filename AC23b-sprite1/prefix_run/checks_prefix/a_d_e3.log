@@ -1,0 +1,17 @@
+$ python ks_det.py check /home/sprite/outac23b/tables/e3_xm2.json /home/sprite/outac23b/tables/e3_xm1.json /home/sprite/outac23b/tables/e3_xm3.json /home/sprite/outac23b/tables/e3_fine.json --acb=128 --range=-0.5,3
+e3_xm2.json D 3 xm 2 X 13: (a) |Delta(1)|/max_circle|Delta| = 5.861e-15  (|M(1)| 2.442e-15, max |M| circle 7.589e-01)  ok
+e3_xm1.json D 3 xm 1 X 13: (a) |Delta(1)|/max_circle|Delta| = 0.000e+00  (|M(1)| 0.000e+00, max |M| circle 4.847e-01)  ok
+e3_xm3.json D 3 xm 3 X 13: (a) |Delta(1)|/max_circle|Delta| = 1.799e-15  (|M(1)| 1.443e-14, max |M| circle 4.903e+00)  ok
+e3_fine.json D 3 xm 2 X 13: (a) |Delta(1)|/max_circle|Delta| = 5.328e-16  (|M(1)| 4.441e-16, max |M| circle 1.234e+00)  ok
+(d) Delta at 5 lam, e3_xm1.json vs e3_xm2.json: max relative difference 2.19e-14  ok
+(d) real zeros in (-0.5, 3): ['-0.2724835541', '1.0000000000'] ; max difference 0.00e+00  ok
+(d) Delta at 5 lam, e3_xm3.json vs e3_xm2.json: max relative difference 3.35e-15  ok
+(d) real zeros in (-0.5, 3): ['-0.2724835541', '1.0000000000'] ; max difference 0.00e+00  ok
+(d) Delta at 5 lam, e3_fine.json vs e3_xm2.json: max relative difference 3.66e-15  ok
+(d) real zeros in (-0.5, 3): ['-0.2724835541', '1.0000000000'] ; max difference 0.00e+00  ok
+(d) acb 128 bits vs double at lam = (0.3+0.2j): relative difference 1.86e-15  ok
+(d) acb 128 bits vs double at lam = (-0.2+0.5j): relative difference 1.16e-15  ok
+(d) acb 128 bits vs double at lam = (1.7-0.8j): relative difference 2.33e-15  ok
+(d) acb 128 bits vs double at lam = (2.5+1.5j): relative difference 1.88e-15  ok
+(d) acb 128 bits vs double at lam = (-0.4+0j): relative difference 1.84e-15  ok
+exit code 0
