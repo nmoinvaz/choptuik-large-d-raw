@@ -333,3 +333,38 @@ The edge mode of the step comes from the rest of F (blocks 0-20; block 6 holds 0
 
 Scoring of the forecasts of 14:28: sum check < 1e-9 (P 0.95): hit (3.6e-15). |dz_call - dz|/|dz| < 1e-6 (P 0.6): hit (0). E(dz_h)/E(dz) 0.2-0.8: **miss** (4e-4). P(HORIZON-DRIVEN) 0.4: the verdict is the other one.
 |dz_h|_2/|dz|_2 0.2-0.8: **miss** (0.020). f64 step 6500 s (4500-9000): in range, near the top (8834 s); solves < 300 s: hit (1 s); total under the 3 h cap (P 0.9): hit (2 h 27 min).
+
+## block_multi: blocks 6, 7, 21 and the rest at M 384 (t5's 17:25 UTC order; written 17:35 UTC, before the run)
+
+Tool `block_multi.py` (selftest passes; `--mutate=mask|edge|norm|sum|band` each exit 1; the report path replayed on block_split's stored parts: sum, bit-for-bit match to the earlier dz and
+dz_h, shares 0.0005 / 0.9658 as before). One f64 factorization on the it2 M 384 state, solves with -F_b for b in 6, 7, 21 and the remainder (all other blocks and the phase row), 8 threads,
+cap 3 h, `run_bmulti.sh` (unit i1153bmu): starts only when fewer than two pilot jobs run, i.e. after kf 346 ends or is stopped at t5's 19:30 UTC cap, never as a third job beside kf 288 and kf 346.
+Shares are of the p1 energy at k >= 0.9 M (sum of squared harmonic amplitudes); the 0.8-0.9 M band is posted beside it (the edge mode is flat from 0.8 M: bins 307-344 and 345-383 hold
+22.7 and 25.0 of dz's 107).
+
+Geometry (meta nodes, plan; block b of 0 < b < 21 is the segment from node b-1 to node b, since match_node defaults to K-1 and every segment runs outward):
+
+| block | from node to node | x range | ln x span | ratio | plan steps | max abs F (it2 state) | share of \|F\|^2 |
+|---|---|---|---|---|---|---|---|
+| 5 | 4 -> 5 | 0.00125 -> 0.0025 | 0.693 | 2 | 115 | 1.8e-3 | 0.039 |
+| 6 | 5 -> 6 | 0.0025 -> 0.005 | 0.693 | 2 | 418 (kf 346 plan) | 4.79e-3 | 0.418 |
+| 7 | 6 -> 7 | 0.005 -> 0.02 | 1.386 | 4 | 2538 (the valley segment) | 1.61e-3 | 0.071 |
+| 8 | 7 -> 8 | 0.02 -> 0.05 | 0.916 | 2.5 | 82 | 6.9e-4 | 0.013 |
+| 21 | node 20 (0.975) -> horizon | | | | | 1.16e-2 | 0.439 |
+
+(Plan steps from `kf/kfp_M384_kf346.npz`'s kernel plan: [6, 11, 21, 48, 115, 418, 2538, 82, ...] for segments 0-7, i.e. blocks 1-8; so block 6 has 418 and block 7 has 2538 steps; the row for
+block 5 should read 115. The ranges are in the state's coordinate x; node spacing in x is the table's ratio.)
+
+| quantity | forecast |
+|---|---|
+| share at k >= 0.9 M, block 21 | 0.0005 (reproduces the earlier dz_h to 1e-6) |
+| share, block 6 | 0.45 (0.10 to 0.80) |
+| share, block 7 | 0.15 (0.02 to 0.40) |
+| share, rest (blocks 0-5, 8-20, phase row) | 0.35 (0.10 to 0.70) |
+| P(block 6 alone > 0.5) | 0.40 |
+| P(some single part > 0.5) | 0.60 |
+| cross term sum_(i != j) <dz_i, dz_j> / \|dz\|^2 | 0.03 (-0.2 to 0.3); it was 0.014 for the 21 / rest split |
+| f64 step | 6000 s (4000 to 9500): 8 threads, beside kf 288 (12 threads) only; the block_split step took 8834 s at 10 threads beside kf 346 |
+| solves | 5 s in all (1 s each in the last run) |
+| check bars | sum 1e-14 max\|dz\|; call step and max\|dz\| 33.85150867 reproduced; the 21 part against the earlier dz_h to 1e-6 |
+| memory peak | 2.1 GB |
