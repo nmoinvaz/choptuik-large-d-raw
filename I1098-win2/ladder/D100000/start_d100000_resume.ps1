@@ -12,7 +12,7 @@ $bash = 'C:\Program Files\Git\bin\bash.exe'
 if (Test-Path "$d\resume_driver.log") { "refuse: resume_driver.log exists"; exit 3 }
 if (Test-Path "$d\tail_r") { "refuse: tail_r exists"; exit 3 }
 $h = (& $bash -c "git -C /d/choptuik-i1098-raw-live hash-object --no-filters $bm/d100000_resume_win2.sh").Trim()
-if ($h -ne '3797b9e92711a4af65698470827a6aa87e669117') { "refuse: d100000_resume_win2.sh blob $h"; exit 4 }
+if ($h -ne 'cb6d5d7876d04e3248e4185baeb49476f11a06ab') { "refuse: d100000_resume_win2.sh blob $h"; exit 4 }
 $run = '@echo off' + "`r`n" + 'start "" /wait /b "C:\Program Files\Git\bin\bash.exe" -c "export PATH=/usr/bin:/bin:/mingw64/bin:$PATH HP=C:/Users/nathan/Source/choptuik-nk/hp SITE=C:/Users/nathan/Source/site_d100k PY=C:/Users/nathan/Source/venv-i1098/Scripts/python.exe THREADS=5; cd @BM@ && bash d100000_resume_win2.sh @DM@" 1>> @D@\resume_driver.log 2>&1' + "`r`n" + 'type nul > @D@\resume.done' + "`r`n"
 $push = '@echo off' + "`r`n" + 'start "" /wait /belownormal /b "C:\Program Files\Git\bin\bash.exe" -c "export PATH=/usr/bin:/bin:/mingw64/bin:$PATH PY=/c/Users/nathan/Source/venv-i1098/Scripts/python.exe; sleep 120; bash /d/choptuik-i1098-raw-live/I1098-mac-a/tools/win2/push_ladder_win.sh 800 @DM@/resume.done @BM@:I1098-win2/ladder/D100000" 1>> @D@\resume_pusher.log 2>&1' + "`r`n"
 foreach ($x in @(@('d100000_resume', $run), @('d100000_resumepush', $push))) {

@@ -51,8 +51,8 @@ done
 [ -e $TR ] && { echo "$TR exists: a second restart needs its own plan"; exit 14; }
 # the start: h13 after outer 1 and its preconditioner, copied so the resumed run's own step saves cannot touch them
 S0=$O/tail/release_ls_h13_D${DF}_step.npz
-for f in $S0:988e01f600125bdc02f7d8e37d8ab90671400626 ${S0%.npz}_pc.npz:f2ff9cb7a22fccad7bf77119438e2e863f69428b; do
-  [ "$(git -C $LV hash-object --no-filters ${f%%:*})" = "${f#*:}" ] || { echo "${f%%:*}: blob differs"; exit 4; }
+for f in "$S0|988e01f600125bdc02f7d8e37d8ab90671400626" "${S0%.npz}_pc.npz|f2ff9cb7a22fccad7bf77119438e2e863f69428b"; do
+  [ "$(git -C $LV hash-object --no-filters ${f%|*})" = "${f##*|}" ] || { echo "${f%|*}: blob differs"; exit 4; }
 done
 mkdir -p $TR/start $O/kstar
 ST=$TR/start/h13_outer1.npz
