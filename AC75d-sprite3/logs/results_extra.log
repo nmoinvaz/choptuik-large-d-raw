@@ -1,0 +1,43 @@
+(a) raw eigenvalues (all 8 float runs, D1 D2 and D0) with Re > 0 and 1 < |Im| < 50, and the largest Re among raw eigenvalues with |Im| > 1
+  n 3: count 0; largest Re of raw eigenvalues with 1<|Im|<50: -0.4166
+  n 5: count 30; largest Re of raw eigenvalues with 1<|Im|<50: 0.1032
+(b) axial equation: m Phi' = (2q-1-lam) Phi, Phi = xi A; regular iff lam = 2q-1-(q+v0)(l+1+2j); v0 = (q-1)/(3 alpha), alpha = 1/5
+  n 3: q = 0.926436844424, v0 = -0.122605259293, q+v0 = 0.80383159; largest axial lam (l=1,j=0) = -0.7547894814; (l=10) -7.9892737
+      polar vortical branch k_v = -(lam-q+1+v0)/(q+v0) equals the regular exponent l-1 at lam = q-1-v0-(q+v0)(l-1): l=1: 0.049042104, l=2: -0.75478948
+  n 5: q = 0.89525701608, v0 = -0.174571639866, q+v0 = 0.72068538; largest axial lam (l=1,j=0) = -0.6508567203; (l=10) -7.1370251
+      polar vortical branch k_v = -(lam-q+1+v0)/(q+v0) equals the regular exponent l-1 at lam = q-1-v0-(q+v0)(l-1): l=1: 0.069828656, l=2: -0.65085672
+(c) D1-only spread (polished N'=151 vs 201, xmax ~ 1.13) of the Re>0 eigenvalues
+  n 3 l 1 +0.926436844+0.000000000j  |151-201| = 1.7e-15  (all-run spread 1.1e-10)
+  n 3 l 1 +0.718823098+0.000000000j  |151-201| = 3.3e-14  (all-run spread 1.9e-09)
+  n 3 l 2 +0.680798861-0.119192415j  |151-201| = 2.5e-14  (all-run spread 1.4e-09)
+  n 3 l 2 +0.680798861+0.119192415j  |151-201| = 2.5e-14  (all-run spread 1.4e-09)
+  n 3 l 3 +0.523856633+0.226937433j  |151-201| = 6.3e-14  (all-run spread 3.0e-09)
+  n 3 l 3 +0.523856633-0.226937433j  |151-201| = 6.3e-14  (all-run spread 3.0e-09)
+  n 3 l 4 +0.358856767-0.317672428j  |151-201| = 2.4e-13  (all-run spread 9.7e-09)
+  n 3 l 4 +0.358856767+0.317672428j  |151-201| = 2.4e-13  (all-run spread 9.7e-09)
+  n 3 l 5 +0.189263758-0.404053227j  |151-201| = 8.6e-13  (all-run spread 2.9e-08)
+  n 3 l 5 +0.189263758+0.404053227j  |151-201| = 8.6e-13  (all-run spread 2.9e-08)
+  n 3 l 6 +0.017087770-0.489084273j  |151-201| = 2.7e-12  (all-run spread 7.8e-08)
+  n 3 l 6 +0.017087770+0.489084273j  |151-201| = 2.7e-12  (all-run spread 7.8e-08)
+  n 5 l 1 +0.895257016+0.000000000j  |151-201| = 9.0e-18  (all-run spread 1.3e-10)
+  n 5 l 1 +0.848246692+0.000000000j  |151-201| = 1.9e-17  (all-run spread 2.4e-10)
+  n 5 l 1 +0.664029991+0.000000000j  |151-201| = 5.1e-16  (all-run spread 6.0e-10)
+  n 5 l 1 +0.453431492+0.000000000j  |151-201| = 3.0e-14  (all-run spread 3.9e-09)
+  n 5 l 2 +0.713894512+0.000000000j  |151-201| = 4.1e-17  (all-run spread 2.3e-10)
+  n 5 l 2 +0.616650881-0.147438280j  |151-201| = 4.7e-16  (all-run spread 4.0e-09)
+  n 5 l 2 +0.616650881+0.147438280j  |151-201| = 4.7e-16  (all-run spread 4.0e-09)
+  n 5 l 2 +0.466529917+0.000000000j  |151-201| = 4.9e-15  (all-run spread 4.3e-08)
+  n 5 l 3 +0.545948969+0.000000000j  |151-201| = 4.3e-16  (all-run spread 5.4e-09)
+  n 5 l 3 +0.451385267-0.329346515j  |151-201| = 9.0e-16  (all-run spread 9.2e-09)
+  n 5 l 3 +0.451385267+0.329346515j  |151-201| = 9.0e-16  (all-run spread 9.2e-09)
+  n 5 l 3 +0.447873198+0.000000000j  |151-201| = 1.9e-15  (all-run spread 4.1e-08)
+  n 5 l 4 +0.370824868-0.082936591j  |151-201| = 6.3e-16  (all-run spread 2.2e-08)
+  n 5 l 4 +0.370824868+0.082936591j  |151-201| = 6.3e-16  (all-run spread 2.2e-08)
+  n 5 l 4 +0.296713464-0.481295403j  |151-201| = 2.2e-15  (all-run spread 2.4e-08)
+  n 5 l 4 +0.296713464+0.481295403j  |151-201| = 2.2e-15  (all-run spread 2.4e-08)
+  n 5 l 5 +0.233823948-0.131869157j  |151-201| = 1.2e-15  (all-run spread 5.6e-08)
+  n 5 l 5 +0.233823948+0.131869157j  |151-201| = 1.2e-15  (all-run spread 5.6e-08)
+  n 5 l 5 +0.138398129+0.622519278j  |151-201| = 5.6e-15  (all-run spread 6.7e-08)
+  n 5 l 5 +0.138398129-0.622519278j  |151-201| = 5.6e-15  (all-run spread 6.7e-08)
+  n 5 l 6 +0.090456151-0.172234581j  |151-201| = 3.2e-15  (all-run spread 2.1e-07)
+  n 5 l 6 +0.090456151+0.172234581j  |151-201| = 3.2e-15  (all-run spread 2.1e-07)
