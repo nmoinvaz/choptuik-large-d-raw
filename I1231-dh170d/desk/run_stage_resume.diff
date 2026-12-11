@@ -1,0 +1,18 @@
+3c3
+< # usage: run_stage.sh STATE OUTDIR TAG [extra pilot.py flags]; cap $CAP s (default 10 h); RSS sampled every 30 s, killed at 16 GB
+---
+> # resume of a stopped run_stage.sh run from OUT/*_ckpt.npz: same state, same flags; its own log run_resume.log (run.log is not touched); appends (>>) to stdout.log and mem.log; cap $CAP s
+7d6
+< [ -e $OUT/run.log ] && { echo "$OUT/run.log exists, not starting"; exit 3; }
+10c9
+< echo "$(date -u '+%F %T') UTC start, main $(git -C $W rev-parse --short=9 HEAD), host $(hostname), flags: $*" >> $OUT/run.log
+---
+> echo "$(date -u '+%F %T') UTC RESUME start, main $(git -C $W rev-parse --short=9 HEAD), host $(hostname), flags: $*" >> $OUT/run_resume.log
+14c13
+<     if [ "$(echo "${r:-0} > 16" | bc)" = 1 ]; then pkill -f "pilot.py $STATE"; echo "$(date -u +%T) killed at 16 GB" >> $OUT/run.log; fi
+---
+>     if [ "$(echo "${r:-0} > 16" | bc)" = 1 ]; then pkill -f "pilot.py $STATE"; echo "$(date -u +%T) killed at 16 GB" >> $OUT/run_resume.log; fi
+19c18
+< echo "$(date -u '+%F %T') UTC end, rc $RC" >> $OUT/run.log
+---
+> echo "$(date -u '+%F %T') UTC end, rc $RC" >> $OUT/run_resume.log
