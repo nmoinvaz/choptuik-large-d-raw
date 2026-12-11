@@ -1,0 +1,7 @@
+run_with_driver: hpkernel.driver from /Users/nathan/Source/choptuik-wt-1239s-d3/hp/python/hpkernel/driver.py, kernel /Users/nathan/Source/venv-1239s/lib/python3.14/site-packages/hpkernel/__init__.py
+all : py 1 steps, conv False, Delta 1.96427268725854809, last dz 3.0e-01 (480.0 s); rust 1 steps, conv False, last dz 2.0e-03 (458.6 s); Delta_rust - Delta_py -7.7e-22 (bound 3.0e+00): DIFFERS
+    py lam [0.5, 0.0]
+    rust lam [0.5, 0.0]
+    py modes ['all', 'full'], rust modes ['all', 'full']
+    converged: py False, rust False
+2026-12-11 01:49:22 pilot stopped during sel: all did not converge at D 30 in either engine, so D 30 cannot serve

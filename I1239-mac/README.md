@@ -156,3 +156,7 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1239
   run also stops without converging, so the control does not fire there). `pr3/diag/`: the cases all and sel again with the
   Python iteration's directions in both engines (`pybasis.py`, `pybasis_all_sel.log`, exit 0): neither converges there
   either, so multisolver's basis is not why they stop.
+  `pr3b/`: the check with F, all and sel moved to a second stored state (`wip/i1239-newton-qd` 1d54d2778;
+  `predictions.md` before each run). With deflated_check's D 4 state (L 1921) far matched again but F had no line
+  after 21 min, stopped (`newton_qd.log`); a pilot at D 30 (`pilot/`) did not converge in all. `run2/`: the D 4
+  run again, detached, then its control.
