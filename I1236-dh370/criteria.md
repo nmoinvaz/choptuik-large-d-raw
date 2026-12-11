@@ -1074,3 +1074,17 @@ I check the factor time against the log's "K factor" line when the factor ends a
 
 ### S10 M 256 run 2: no result, the factor did not end in 3 h (2026-12-11 01:36 UTC)
 Exit 124 at 10800 s (3:00:00 wall, 793% CPU, 85605 s user, peak RSS 2.0 GB). The log has no "K factor" line, so the factorization (the columns) had not ended. Prediction missed: 5800 s (range 3000 to 6500) from n^3. The M 96 columns time of 118 s and a factor above 10800 s give a scaling exponent above 3.5 in n (3.67 x in n). If the exponent is 4, as the contraction's growth suggested, the factorization needs about 21000 s (5.9 h) on 8 threads; at 3.5, about 11000 s. Nothing measured says which, because the columns phase prints nothing until it ends. No K result at M 256 exists, and the clean K, C1, P1 and P2 at M 256 are untested. Nothing runs without t5's word.
+
+### S10 M 160: the same plan as M 256 (t5's order 2026-12-11 01:37 UTC; written 2026-12-11 01:37 UTC, before any M 160 run)
+State `lowDhm_x0.000313-0.95_D3.1000_M160.npz` (D 3.1, 19 nodes, 20 blocks, n = 8*160*20+2 = 25602, kt 36, kc 100, ks 250), code `wip/i1236` fa1e901f unchanged since the M 256 run. Plan, rules, floors, controls (S1-S4 keep their M 96 results; P1 corrections x 0.99, P2 step x -1 share the factor) are those of the M 256 run 2 section. Order: R at eta 1e-4 first (residual only, 1 min) to see that the lift's residual is finite; then one run `--tests=K --eta=1e-4 --kpost=0.01`, 8 threads, nice 10, cap 10800 s.
+Cap: t5 wrote "3 h, twice the upper prediction". Those two differ: twice my upper prediction below is 4400 s (74 min). I use the explicit 3 h (10800 s) and say so; exit 124 means no result.
+Factor time (the columns) from M 96 (n = 12290, 118 s; 3 blocks of data: n ratio 25602/12290 = 2.083):
+| exponent in n | columns time |
+|---|---|
+| 3.5 | 1550 s (26 min) |
+| 4 | 2220 s (37 min) |
+| 2.5 (the M 32 -> M 96 exponent) | 520 s |
+The M 256 run (n = 45058, more than 10800 s, so an exponent above 3.5 from M 96) makes 2.5 unlikely. Prediction: 1550 to 2220 s, central 1900 s. Total wall: factor + 100 s (load, fill, factor, jets, solves) + K phases about 5 to 10 min: 2500 to 3100 s. Peak RSS 1 GB (0.17 GiB staircase at M 96, 0.5 at M 160).
+Other predictions at M 160 (the powers of M 32 -> M 96 at exponent 4 for the contraction): K clean |r0|/|b| 1e-10 to 1e-8, contraction 3e-6 (4e-7 at M 96 times 2.08^4 = 19, so 8e-6; range 1e-6 to 1e-4), 3 to 4 refinements, rule pass 85%; C1 |F| 1e-2 -> 1e-3 to 3e-3 scale 1 pass 80%; P1 contraction 1e-2, rule violated; P2 |F| rises, step scale 1/32; the lift residual is finite at 1e-4 (90%) and not at 1e-2 (not tested).
+Measured exponent: log(columns M 160 / 118 s)/log(2.083), and the predicted M 256 time from it: 118 s x 3.667^e (e = 3.5: 11600 s; 4: 21000 s).
+Progress lines: not added. The columns are formed inside multishoot's `jacobian_staircase` (the fill closure and the column loop are in that crate), which hp calls once, and hp's code has no hook between the columns. A per-block print needs a change in multishoot (a callback or a log line), so it is t5's call; none was made, and nothing in the code changed since the M 256 run.
