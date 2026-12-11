@@ -53,3 +53,21 @@ K 4711.7 after call 2, inside the predicted 4650 to 4760 and Delta inside 2.0879
 Prediction 7b (after call 2): |F| after call 3: c3 |F2|^2 = 7.6e-11 c3; c3 was 56 and 0.91 at the last two points and the |F2|/|F1|^2 here is 1.8e3, so c3 spans 1 to 2e3: 3e-9 (1e-10 to 2e-7).
 |F| after call 4: 1e-13 (1e-19 to 1e-9); 5 calls needed with p 0.60, 4 calls p 0.15, 6 or more p 0.25. Call 3 time 1200 s (1160 to 1235).
 Two-in-a-row: |F| after call 1 and after call 2 both above their ranges, one cause (the quadratic constant of this start, whose |F| and K3 are also above the forecast).
+
+Call 3 (02:05:16): |F| 2.29e-10 (3e-9, 1e-10 to 2e-7: hit, near the bottom; cut 3.8e4), Delta 2.0879698649911558 (dDelta -8.19e-10), call time 1216 s (1200, 1160 to 1235: hit). c3 = |F3|/|F2|^2 = 3.0
+(c2 1790, so the constant fell by 600). K after call 3 4712.8 (predicted 4707, 4650 to 4760: hit). Prediction 7c (after call 3): |F| after call 4 c4 |F3|^2 = 5.2e-20 c4, c4 from 1 to 300 (c3 was 3.0, 0.91 and 56..223 before):
+**5e-19 (5e-20 to 2e-17)**; call 4 ends 02:25 UTC. Call 5 reaches the floor (about 1e-26 to 1e-28), converged at call 5 with p 0.85, 6 calls p 0.12, 4 calls (|F4| < 1e-20) p 0.03.
+
+Call 4 (02:25:37): |F| 3.07e-20 (5e-19, 5e-20 to 2e-17: **missed**, below the bottom by 1.6x, in our favour; cut 7.5e9), c4 = 0.585, Delta 2.0879698649911229 (dDelta -3.29e-14), call time ~1200 s.
+Still above 1e-20, so call 5 runs. Prediction 7d: |F| after call 5 at the residual floor, 2e-25 (3e-26 to 2e-24) (call 4 of the last points: 3.48e-28, 8.6e-28, 9.3e-28, 2.97e-27, 3.28e-26; rising as D falls);
+converged at call 5 p 0.90, a sixth call p 0.10. Call 5 ends 02:46 UTC.
+
+Call 5 (02:46:01): |F| 7.93e-28 (2e-25, 3e-26 to 2e-24: **missed**, below the bottom by 38x, in our favour; cut 3.9e7), 1210.9 s. Converged (tol, |F| < 1e-20) at call 5 (p 0.90: hit), 5 calls in 6124 s.
+Converged Delta 2.0879698649911227774777283732709437941096043528958 (2.08796987, 2.08796983 to 91: hit). K = (Delta0 - Delta) / P3 = 4712.83 (4707, 4650 to 4760: hit).
+Own plan of the converged state 1602 steps (1607, 1575 to 1650: hit). Margin 5.958e-4 (5.90e-4, 5.80e-4 to 5.98e-4: hit).
+L at the midpoint 3.01175 (between this Delta and the replanned 3.0120's 2.0955240729922207874689097376522706594420014477726): 0.084869 (0.08487, 0.08484 to 0.08489: hit); formula 0.089484; gap -0.004615
+(-0.004614: hit); gap widening 286 on 266.
+Summary of misses at 3.0115: start |F| (above), K3 (above), |F| after call 1 (above), after call 2 (above, 8.7x over the top), call 4 and call 5 (below, in our favour). Hits: HOLD, margin and its position,
+controls, plan on the predicted state, Delta, K, call 3, own plan, L, call count. The start |F| and K3 rose off their trend; c2 jumped to 1790, then c3 fell to 3.0 and c4 to 0.585.
+Prediction 8 (replan, redone): the replan on 1602 steps (163 fewer than used; 3.0120: 128) starts from |F| 7.9e-28, already below the floor of 3.0125's; 2 calls p 0.6, 1 call p 0.4; floor |F| 2e-28 (5e-29 to 2e-27);
+Delta moves by 3e-28 (1e-29 to 2e-27) (3.0120: -1.65e-28 from a call 4 of 3.3e-26; 3.0125: -5.0e-30). The replan ends 03:07 UTC (1 call) or 03:27 (2 calls).

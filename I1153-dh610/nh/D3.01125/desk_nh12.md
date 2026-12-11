@@ -29,3 +29,9 @@ c1 is flat at 0.74 over the last two points; c2 is not: log10 c2 = 0.29, 0.30, 0
 8. Plan on the predicted state (cost only): 1740 (1670 to 1800). Plain `--hold_k 0` control: 1e9 (1e8 to 3e10), far above the held start.
 9. Converged in 5 calls p 0.5, 4 calls p 0.2, 6 or more p 0.3. Call time 1195 s (1160 to 1240). Replan floor 5e-28 (1e-28 to 2e-27).
 10. L at the midpoint 3.011375 and the formula's gap: written after 3.0115 is scored (its converged Delta is needed first).
+
+## Item 10, written 02:47 UTC after 3.0115 converged
+
+L at the midpoint 3.011375 (between 3.01125 and 3.0115): formula_L(3.011375) = 0.088170 (computed). Gap (L minus formula) at the midpoints 3.01375 to 3.01175: -0.003587, -0.003816, -0.004063, -0.004329, -0.004615
+(widening 229, 247, 266, 286; ratio 1.075 per step). The next widening 307 per 0.0005; the midpoint is 0.000375 further on (0.75 of a step): gap -0.004615 - 0.75 * 0.000307 = -0.004845.
+**L 0.08333 (0.08327 to 0.08339); gap -0.00484 (-0.00490 to -0.00478).** The interval is 0.00025, half of the others, so the difference quotient's own error is a quarter of theirs: a possible extra offset, so the range is a little wide.
