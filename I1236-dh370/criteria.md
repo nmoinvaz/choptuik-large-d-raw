@@ -1179,3 +1179,26 @@ Predictions (mine, before the run; ranges are 90% intervals):
 Basis for the stage times: the M 160 D 3.1 run spent 360 s after its factor on 2 clean refinements, C1, 8 control refinements and the reversed C1 (about 19 jet residuals, about 19 s each); this input has 1.10x the unknowns, and a failing clean run takes 7 refinements and a C1 halved to 1/32 (about 14 residuals, 300 s), a passing one 2 refinements (about 5 residuals, 110 s).
 Pivot ratio probabilities, updated for mm5's finding on #1217 (at D 3.0220 the weakest singular value falls by 1.8e5 between M 320 and 384 at a fixed state, which makes an M effect plausible): P(<= 1e7) 30%, P(1e7 to 1e14) 35%, P(>= 1e14) 35% (before: 25/30/45). The 3.0x columns time of the capped run at this state against D 3.1 says the state or plan changes the cost; I cannot tell which way it moves the ratio.
 K clean: pass (every refinement cuts >= 10x, 1e-24 within 5) if the ratio is <= 1e7, P 30% overall; C1 passes with it.
+
+### S11 rerun result (2026-12-11 09:04 UTC; process 07:44:38 to 09:03:29 UTC by the clock, pid 2815458 gone; /usr/bin/time 1:18:49 wall)
+`s9/m160s/s9_M160s_k_d305b` (the json is `s9_M160_k_d305b.json`, named by M): exit 1 (the K rule fails), not the cap. 726% CPU, 33579 s user, peak RSS 1.60 GB. Stage stamps from `date -u` (`.stamps`): log line 1 07:44:46, K factor line 08:44:14, K none line 09:02:53, exit 09:03:29. The watcher did not stamp the C1 line (it was written between the K none line and the exit, within one stamp), so C1 and the end are one stage.
+**Pivot ratio pmax/pmin = 5.95e7** (pmin 7.16e-5, pmax 4263; log10 7.77). By the reading registered before the run (<= 1e7 M, >= 1e14 state, between: in between) the result is IN BETWEEN, at the low side.
+| item | prediction | measured |
+|---|---|---|
+| factor line (wall of the columns + factor) | 3600 s (3300 to 4000) | 3572.5 s (columns 3569.9, factor 2.42, fill 0.17), 0.655 GiB; line stamped 3568 s after line 1: in range |
+| refinements (factor line to K none line) | 200 s (60 to 400) | 1119 s: MISSED, 2.8x the upper bound |
+| C1 and end (K none line to exit) | 85 s (21 to 330, the two stages summed) | 36 s: in range |
+| total wall | 3900 s (3500 to 4500) | 4729 s (1:18:49): MISSED, above |
+| peak RSS | 1.5 GB (1.4 to 1.7) | 1.60 GB: in range |
+| pivot ratio | log10 about 10 (4 to 17) | log10 7.77: in range; P(<= 1e7) 30, P(between) 35, P(>= 1e14) 35: the between class |
+| K clean | pass 30% (ratio <= 1e7) | FAIL by the written rule: the floor 1e-24 is not reached in 7 |
+Pivots and the clean K at the three sizes of the f64 staircase factor:
+| run | D | blocks | M | n | pmin | pmax | ratio | |r0|/|b| | contraction | factor columns |
+|---|---|---|---|---|---|---|---|---|---|---|
+| M 96 | 3.5 | 16 | 96 | 12290 | 6.8e-4 | 5.2 | 7.7e3 | | | |
+| M 160 | 3.1 | 20 | 160 | 25602 | 1.3e-4 | 20 | 1.5e5 | 1.3e-11 | 3.7e-9 | 1183 s |
+| M 160 (resampled) | 3.05 | 22 | 160 | 28162 | 7.2e-5 | 4263 | 6.0e7 | 3.3e-8 | 6.1e-3 | 3570 s |
+| M 256 | 3.05 | 22 | 256 | 45058 | 1.6e-8 | 7.2e8 | 4.7e16 | 3.4e-2 | 1.12 | 12558 s |
+Clean K at the new run: |r|/|b| after 0..7 refinements 3.25e-8, 2.89e-11, 5.83e-14, 7.59e-17, 7.17e-20, 7.19e-23, 7.94e-24, 1.05e-23; five cuts of 1e-3 to 1e-3.5 (every one >= 10x), then 0.11 and 1.3 at the stall near 1e-23. The floor 1e-24 is not reached, so the rule fails. The stall at 1e-23 (the M 160 D 3.1 run reached 1.8e-28) is not explained; a rounding floor of the dd residual scaled by |J||x|/|b| is possible and not measured. C1: |F| 6.67e-2 -> 9.90e-2 at step scale 1/32, |dz|/|z| 34.4, FAIL (D 3.1: 2.15e-3 -> 1.05e-5, |dz|/|z| 1.2e-3; M 256: 1.1e-2 -> NaN, 9.0e-2).
+Reading. Between M 160 D 3.1 and M 160 D 3.05 the ratio grows 400x (log10 2.6); between M 160 and M 256 at D 3.05 it grows 8e8x (log10 8.9). So both M and the D 3.05 state raise it, M the larger lever. Caveats: the 400x step also changes the plan (19 nodes to 21, 20 blocks to 22, x0 3.13e-4 to 1.57e-4), and the M 160 D 3.05 state is the resample (|F| 1.6e-3, not a converged M 160 solution), so neither step is clean. This is not the 1e14 state reading, and not the <= 1e7 M reading.
+Time. The refinement stage (7 solves plus residuals) took 1119 s here; at M 160 D 3.1 the whole K stage after the factor, with 8 more control refinements and a reversed C1, took 360 s. My stage predictions took the per-refinement cost from that run; the solves at this state are about 7x as expensive per refinement or more. Columns and solves are both slower at D 3.05 than at D 3.1; one cause for both (the number of dd refinement iterations inside a solve or a column) is a guess, not measured.
