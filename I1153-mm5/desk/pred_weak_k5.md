@@ -8,7 +8,7 @@ Known before writing (stored, not predicted): sigma_1 at D 3.0220 from cuts of t
 5. |F|_2 of the resampled states: between 1e-4 and 1e-2 (the M 320 resample of M 384 seed gave 1.7e-3, the M 256 cut 6.8e-3). Controls (a), (b) of weak_dir pass.
 6. M 512: not predicted to fit. Wall at M 384 was 1337 s (22 min, quiet machine; up to 38 min loaded); n = 84 M + 1 = 43009 at M 512 against 32257, so the LU alone is about 2.37 x 22 = 52 min and the whole tool 55 .. 90 min, with a 14.8 GB matrix. The cap is 1 h and M 256 and 320 take about 22 min. I skip M 512 and say so. (If run, I expect sigma_1 at or below 8e-13, possibly at the f64 floor 3e-15; not measured.)
 
-## Scored 07:26 UTC (M 256 and 320 run 06:59..07:24, controls pass; M 512 not run)
+## Scored 07:24 UTC (M 256 and 320 run 06:59..07:24, controls pass; M 512 not run)
 1. sigma_1 from (a): M 320 1.517e-7 (pred 1.5e-7, range 1.2..2.0e-7): in range, and 0.07% from the converged M 320 state's 1.516e-7. M 256 1.751e-7 (pred 1.75e-7): in range, equal to the cut of the M 320 state to 4 digits. Right: sigma depends on M and chart, not on the state.
 2. Exponent M 256 -> 320: -0.64 (range -0.3 .. -1.3): right. Between 320 and 384 the same measure gives -66: threshold, right.
 3. Median k/M 0.949 and 0.972 (range 0.93 .. 0.98), centre block 0 odd, Delta amplitude 1.9e-9 and 6.9e-9 (below 1e-6): right.
