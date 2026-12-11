@@ -10,4 +10,4 @@ uncommitted worktree ~/wac25 at main 20152ec2 (`solver/harmony/magnetism/wavemap
 - `pilot/`     the hardest case (d = 6.984375) at 60/210 and 80/280, run before the sweeps
 - `run80/`, `run60/`   the sweeps: 80 digits N 280 and 60 digits N 210, four and two chunks of d
 - `controls/`  mutation controls, winding counts, the scipy shooting check; logs with exit codes
-- `CRITERIA.md`  the pass criteria; `make_tables.py` prints the lambda_1 table from a sweep; `REPORT.md` the report
+- `make_tables.py` prints the lambda_1 table from a sweep
