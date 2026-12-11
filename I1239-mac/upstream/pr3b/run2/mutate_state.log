@@ -1,0 +1,17 @@
+run_with_driver: hpkernel.driver from /Users/nathan/Source/choptuik-wt-1239s-d3/hp/python/hpkernel/driver.py, kernel /Users/nathan/Source/venv-1239s/lib/python3.14/site-packages/hpkernel/__init__.py
+far : py 6 steps, conv True, Delta 1.78123968193092619, last dz 1.5e-41 (62.0 s); rust 3 steps, conv False, last dz 9.8e-14 (136.2 s); Delta_rust - Delta_py -6.5e-16; bit for bit False: DIFFERS
+    py lam [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, None]
+    rust lam [1.0, 0.5, 0.5, 0.0]
+    py modes ['full', 'full', 'full', 'full', 'full', 'full', 'full'], rust modes ['full', 'full', 'full', 'full']
+    converged: py True, rust False
+    bits differ: 4 of 4 parts of the end state; lam py [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, None], rust [1.0, 0.5, 0.5, 0.0]
+F   : py 4 steps, conv True, Delta 3.44545279616531097, last dz 4.3e-60 (931.2 s); rust 5 steps, conv False, last dz 8.4e-32 (1048.8 s); Delta_rust - Delta_py +0.0e+00 (bound 8.4e-31): DIFFERS
+    py lam [1.0, 1.0, 1.0, 1.0, None]
+    rust lam [1.0, 1.0, 1.0, 1.0, 0.0625, 0.0]
+    py modes ['full', 'full', 'full', 'full', 'full'], rust modes ['full', 'full', 'full', 'full', 'full', 'full']
+    converged: py True, rust False
+all : py 6 steps, conv True, Delta 3.44545279616531097, last dz 2.5e-60 (1311.9 s); rust 6 steps, conv False, last dz 6.4e-32 (3366.1 s); Delta_rust - Delta_py +0.0e+00 (bound 6.4e-31): DIFFERS
+    py lam [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, None]
+    rust lam [1.0, 1.0, 1.0, 1.0, 1.0, 0.125, 0.0]
+    py modes ['all', 'all', 'all', 'full', 'full', 'full', 'full'], rust modes ['all', 'all', 'all', 'full', 'full', 'full', 'full']
+    converged: py True, rust False

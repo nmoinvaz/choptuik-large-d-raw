@@ -1,0 +1,21 @@
+run_with_driver: hpkernel.driver from /Users/nathan/Source/choptuik-wt-1239s-d3/hp/python/hpkernel/driver.py, kernel /Users/nathan/Source/venv-1239s/lib/python3.14/site-packages/hpkernel/__init__.py
+  py loop starts 14:15:13 UTC
+  qn: 4 junk directions frozen (sigma 5e-07..3e-06), 0 weak ones with Delta content solved (sigma 0e+00..0e+00)
+  qn 0 [sel]: |F| 2.46e-07 -> 9.70e-14, |dz| 1.0e-06 -> 7.9e-11, lam 1, dDelta -1.00e-06, piv 2.4e-03..4.0e+00, 102.65 s
+  qn 1 [sel]: |F| 9.70e-14 -> 6.56e-17, |dz| 1.3e-11 -> 7.5e-11, lam 1, dDelta +6.78e-13, piv 2.4e-03..4.0e+00, 104.72 s
+  qn 2 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.8e-20 -> 7.5e-11, lam 1, dDelta -9.31e-24, piv 2.4e-03..4.0e+00, 99.47 s
+  qn 3: projected correction 1.4e-25 below 1e-23 with the junk frozen: converged at |F| 6.56e-17, Delta 3.44545279616533495 -1.9758e-16
+  rust loop starts 14:22:02 UTC
+  qn: 4 junk directions frozen, 0 weak ones with Delta content solved
+  qn 0 [sel]: |F| 2.46e-07 -> 9.70e-14, |dz| 1.0e-06 -> 1.3e-11, lam 1, dDelta -1.00e-06 (multisolver)
+  qn 1 [sel]: |F| 9.70e-14 -> 6.56e-17, |dz| 1.3e-11 -> 1.8e-20, lam 1, dDelta +6.78e-13 (multisolver)
+  qn 2 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.8e-20 -> 1.3e-27, lam 1, dDelta -9.31e-24 (multisolver)
+  qn 3 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.3e-27 -> 4.6e-32, lam 1, dDelta +3.94e-31 (multisolver)
+  qn 4 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 4.6e-32 -> 4.6e-32, lam 0.0078125, dDelta +0.00e+00 (multisolver)
+  qn: |F| 6.56e-17: no trial step accepted in phase 'sel' (refused), stopping
+sel : py 3 steps, conv True, Delta 3.44545279616533495, last dz 1.4e-25 (409.1 s); rust 5 steps, conv False, last dz 4.6e-32 (2341.2 s); Delta_rust - Delta_py +5.6e-29 (bound 1.4e-24): DIFFERS
+    py lam [1.0, 1.0, 1.0, None]
+    rust lam [1.0, 1.0, 1.0, 1.0, 0.0078125, 0.0]
+    py modes ['sel', 'sel', 'sel', 'sel'], rust modes ['sel', 'sel', 'sel', 'sel', 'sel', 'sel']
+    converged: py True, rust False
+FAIL: 1 case(s) differ (control state: fires)

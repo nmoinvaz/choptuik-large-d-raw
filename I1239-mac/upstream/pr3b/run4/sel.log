@@ -1,0 +1,25 @@
+run_with_driver: hpkernel.driver from /Users/nathan/Source/choptuik-wt-1239s-d3/hp/python/hpkernel/driver.py, kernel /Users/nathan/Source/venv-1239s/lib/python3.14/site-packages/hpkernel/__init__.py
+  py loop starts 12:21:55 UTC
+  qn: 4 junk directions frozen (sigma 5e-07..3e-06), 0 weak ones with Delta content solved (sigma 0e+00..0e+00)
+  qn 0 [sel]: |F| 2.46e-07 -> 9.70e-14, |dz| 1.0e-06 -> 7.9e-11, lam 1, dDelta -1.00e-06, piv 2.4e-03..4.0e+00, 101.02 s
+  qn 1 [sel]: |F| 9.70e-14 -> 6.56e-17, |dz| 1.3e-11 -> 7.5e-11, lam 1, dDelta +6.78e-13, piv 2.4e-03..4.0e+00, 100.08 s
+  qn 2 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.8e-20 -> 7.5e-11, lam 1, dDelta -9.31e-24, piv 2.4e-03..4.0e+00, 100.88 s
+  qn 3 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.4e-25 -> 7.5e-11, lam 1, dDelta -3.12e-29, piv 2.4e-03..4.0e+00, 101.66 s
+  qn 4 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.4e-25 -> 7.5e-11, lam 0.015625, dDelta -3.47e-29, piv 2.4e-03..4.0e+00, 720.51 s
+  qn 5 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.4e-25 -> 7.5e-11, lam 0.00390625, dDelta -3.42e-29, piv 2.4e-03..4.0e+00, 921.68 s
+  qn 6: |F| 6.56e-17, |dz| 1.4e-25: no trial step accepted, stopping
+  rust loop starts 13:12:40 UTC
+  qn: 4 junk directions frozen, 0 weak ones with Delta content solved
+  qn 0 [sel]: |F| 2.46e-07 -> 9.70e-14, |dz| 1.0e-06 -> 1.3e-11, lam 1, dDelta -1.00e-06 (multisolver)
+  qn 1 [sel]: |F| 9.70e-14 -> 6.56e-17, |dz| 1.3e-11 -> 1.8e-20, lam 1, dDelta +6.78e-13 (multisolver)
+  qn 2 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.8e-20 -> 1.3e-27, lam 1, dDelta -9.31e-24 (multisolver)
+  qn 3 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.3e-27 -> 2.8e-35, lam 1, dDelta +3.94e-31 (multisolver)
+  qn 4 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 2.8e-35 -> 7.1e-43, lam 1, dDelta +0.00e+00 (multisolver)
+  qn 5 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 7.1e-43 -> 3.8e-50, lam 1, dDelta +0.00e+00 (multisolver)
+  qn 6: |F| 6.56e-17 converged (tol_dz), Delta 3.44545279616533495 -1.9758e-16, 717.4 s
+sel : py 6 steps, conv False, Delta 3.44545279616533495, last dz 1.4e-25 (3044.5 s); rust 6 steps, conv True, last dz 3.8e-50 (819.4 s); Delta_rust - Delta_py +8.8e-29 (bound 1.4e-24): DIFFERS
+    py lam [1.0, 1.0, 1.0, 1.0, 0.015625, 0.00390625, 0.0]
+    rust lam [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, None]
+    py modes ['sel', 'sel', 'sel', 'sel', 'sel', 'sel', 'sel'], rust modes ['sel', 'sel', 'sel', 'sel', 'sel', 'sel', 'sel']
+    converged: py False, rust True
+FAIL: 1 case(s) differ

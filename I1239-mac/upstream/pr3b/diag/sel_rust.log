@@ -1,0 +1,10 @@
+run_with_driver: hpkernel.driver from /Users/nathan/Source/choptuik-wt-1239s-d3/hp/python/hpkernel/driver.py, kernel /Users/nathan/Source/venv-1239s/lib/python3.14/site-packages/hpkernel/__init__.py
+== rust
+  qn: 4 junk directions frozen, 0 weak ones with Delta content solved
+  qn 0 [sel]: |F| 2.92e-30 -> 1.34e-31, |dz| 2.3e-26 -> 7.0e-48, lam 1, dDelta +1.19e-16 (multisolver)
+  qn 1: |F| 1.34e-31 converged (tol_dz), Delta 3.44545279616531097 +1.1895e-16, 491.3 s
+    {'it': 0, 'F': 2.9231440245386847e-30, 'dz': 2.3496151759703604e-26, 'lam': 1.0, 'F_new': 1.3404730796005518e-31, 'dz_new': 7.013641652356126e-48, 'mode': 'sel', 'junk_floor': None, 'engine': 'rust'}
+    {'it': 1, 'F': 1.3404730796005518e-31, 'dz': 7.013641652356126e-48, 'lam': None, 'F_new': None, 'dz_new': None, 'mode': 'sel', 'junk_floor': True, 'engine': 'rust'}
+rust: converged True, Delta np.float64(3.445452796165311) np.float64(1.1895049126702088e-16) np.float64(7.08359646956691e-33) [742 s]
+Delta_rust - Delta_stored -6.687211339490295e-32
+rc 0

@@ -1,0 +1,21 @@
+run_with_driver: hpkernel.driver from /Users/nathan/Source/choptuik-wt-1239s-d3/hp/python/hpkernel/driver.py, kernel /Users/nathan/Source/venv-1239s/lib/python3.14/site-packages/hpkernel/__init__.py
+  py loop starts 13:54:38 UTC
+  qn: 4 junk directions frozen (sigma 5e-07..3e-06), 0 weak ones with Delta content solved (sigma 0e+00..0e+00)
+  qn 0 [sel]: |F| 2.46e-07 -> 9.70e-14, |dz| 1.0e-06 -> 7.9e-11, lam 1, dDelta -1.00e-06, piv 2.4e-03..4.0e+00, 99.63 s
+  qn 1 [sel]: |F| 9.70e-14 -> 6.56e-17, |dz| 1.3e-11 -> 7.5e-11, lam 1, dDelta +6.78e-13, piv 2.4e-03..4.0e+00, 100.93 s
+  qn 2 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.8e-20 -> 7.5e-11, lam 1, dDelta -9.31e-24, piv 2.4e-03..4.0e+00, 102.57 s
+  qn 3: projected correction 1.4e-25 below 1e-23 with the junk frozen: converged at |F| 6.56e-17, Delta 3.44545279616533495 -1.9758e-16
+  rust loop starts 14:01:18 UTC
+  qn: 4 junk directions frozen, 0 weak ones with Delta content solved
+  qn 0 [sel]: |F| 2.46e-07 -> 9.70e-14, |dz| 1.0e-06 -> 1.3e-11, lam 1, dDelta -1.00e-06 (multisolver)
+  qn 1 [sel]: |F| 9.70e-14 -> 6.56e-17, |dz| 1.3e-11 -> 1.8e-20, lam 1, dDelta +6.78e-13 (multisolver)
+  qn 2 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.8e-20 -> 1.3e-27, lam 1, dDelta -9.31e-24 (multisolver)
+  qn 3 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.3e-27 -> 2.8e-35, lam 1, dDelta +3.94e-31 (multisolver)
+  qn 4 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 2.8e-35 -> 7.1e-43, lam 1, dDelta +0.00e+00 (multisolver)
+  qn 5 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 7.1e-43 -> 3.8e-50, lam 1, dDelta +0.00e+00 (multisolver)
+  qn 6: |F| 6.56e-17 converged (tol_dz), Delta 3.44545279616533495 -1.9758e-16, 726.9 s
+sel : py 3 steps, conv True, Delta 3.44545279616533495, last dz 1.4e-25 (399.8 s); rust 6 steps, conv True, last dz 3.8e-50 (834.7 s); Delta_rust - Delta_py +5.6e-29 (bound 1.4e-24): within the bounds
+    py lam [1.0, 1.0, 1.0, None]
+    rust lam [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, None]
+    py modes ['sel', 'sel', 'sel', 'sel'], rust modes ['sel', 'sel', 'sel', 'sel', 'sel', 'sel', 'sel']
+PASS: every case within its bounds
