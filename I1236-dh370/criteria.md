@@ -1378,3 +1378,41 @@ Stopped by the registered rule "two iterations in a row that cut |r| by less tha
 The jet residual of the K-path solution, 8.482e-4, is the same to 4 digits as the first jet refinement's in S13 (8.48e-4): K x_K = b to 1e-20, yet |b - J x_K|/|b| is 8.5e-4, so |(K - J) x_K| is that large. True jet residual of the final x 2.481e-4 = the estimate (agree). The Hessenberg's first columns are [0.904, 0.632] and [0.005, 0.897, 0.442]; its Ritz values are 0.955 and 0.846. J K^-1 has no direction near 0 (no low-rank defect seen): its Krylov steps cut by about 1.8x, which would take about 30 iterations to 1e-12 if the rate held (extrapolation, untested, rate could change). Bad directions (singular values under 0.5): 0; under 0.9: 1.
 Forecasts against results: |r0|/|b| 8.5e-4 (1e-3, hit). Iterations to 1e-12: stalled at 2 (forecast 6, range 3 to 10): MISSED. P(within 6) was 50%, P(within 10) 70%. Bad directions 0 (forecast 3, range 1 to 8): MISSED. Smallest singular value 0.73 (forecast 1e-2): MISSED. Cut after the bad directions are removed 1.8x (forecast 1e-4): MISSED. Estimate vs jet check: agree (hit). Jet 671, 702, 707 s (forecast 750, hit). lu_solve 0.4 s (forecast 3, range 1 to 15: missed low). Wall 3600 s (forecast 6800, range 4000 to 10000, ended early by the stop rule). RSS 4.71 GB (forecast 5.5, range 4.5 to 7, hit). M 32 controls: 1 and 3 as forecast (3 weak), 2 failed (rule wrong, see above): forecast "all three" missed.
 Decision (t5's): GMRES stalled, so dd columns and a dd factor are next, sized first. The run is resumable (`--gresume`, state in `s15/gm_state.npz`), 12 min per further matvec; not continued, over the stop rule.
+
+### S16 sizing: dd columns and dd factor at M 256, D 3.05 (desk work, 2026-12-11 23:10 UTC, t5's order after S15)
+No run. Nothing below is measured at M 256; each figure says what it is scaled from.
+
+Corrected dense-compare rule (registered 2026-12-11 23:10 UTC, before any S16 run; replaces the S15 1e-20 rule, which stopped at 1e-12 and was left failed as registered). For a staircase solve x_a and a dense solve x_d of the same b at M 32 (or M 48), with residuals r_a, r_d and kappa = |K|_1 |K^-1|_1 from the dense inverse:
+- PASS if |x_a - x_d|/|x| <= 10 x kappa x max(|r_a|, |r_d|)/|b|.
+- S15's numbers under it: 10 x 1.6e3 x 2.1e-17 = 3.4e-13; observed 1.5e-16: pass.
+- Control that must fail: `--gdefect=1` (a middle block's largest entry x2) must break it by more than 100x the bound.
+
+Can the dd columns come from the jet operator? No. A column of the jet operator is one jet (about 270 s at 8 threads, 700 s at 2); 45058 columns is 1.2e7 s. The dd columns come from the same exact-Jacobian code as the f64 ones, with dd lanes: `Shooting::jac_column::<Double>` (one dd tangent per column) or `jacobian_tangents::<Double, Dun<N>>` (N tangents per evaluation, as the octo-double columns use `Oun<2>`). Lifting the f64 K gives K_hi only, which is S13's matrix. So lifting is not an option and the cheaper route is the dd lanes.
+
+What does not exist (code, so t5's call):
+1. dd staircase blocks: `staircase_blocks_c` is f64-only (`T::TAN_F64`). The dd path `jacobian_c` is dense: 45058^2 x 16 B = 32.5 GB, over the 20 GB cap. The dd columns must be written straight into the staircase blocks.
+2. A dd staircase LU. `StaircaseLu` (multidouble 7.3.0) factors f64 steps only. The solve is already dd.
+
+| Item | Estimate | Scaled from |
+|---|---|---|
+| dd columns, 8 threads | 12 to 16 h (43500 to 55500 s), range 11 to 22 h | S13 f64 columns 15014.5 s x dd/f64 ratio 2.9 (M 96: dense dd Jacobian 362 s over staircase columns 124 s) to 3.7 (M 32: 8.2 s over 2.2 s). The f64 columns' exponent in n rose with M (2.5, 3.14, at least 3.9), so the ratio may not hold at M 256: that is the upper range. `Dun<N>` tangents may cut it by about 1/1.4 (the octo-double figure). |
+| dd factor | 5 to 30 min | f64 factor 10.4 s x 30 to 170 for dd flops (22 steps of ld ~4096, np ~2048, nrc ~2048: ~7.6e11 f64 flops). Unmeasured; no dd factor exists. |
+| one dd solve | 2 to 10 x the f64 factor's solve | M 32: f64 factor solve 3 ms against dd 10 ms. |
+| peak RSS | 8 to 12 GB | S13 peak 6.92 GB with 1.446 GB of f64 blocks; dd blocks 2.9 GB, the dd factor another 2.9 GB, the f64 K_hi not needed. |
+| disk, saved columns | 2.9 GB (K_hi + K_lo, local, outside the raw repo) | 2 x 1.446 GB |
+| total | 12.5 to 17 h at 8 threads, RSS under 20 GB | columns dominate |
+
+Verdict on the start rule (under 20 h and 20 GB): the memory is under 20 GB. The time central value (14 h) is under 20 h but its upper range (22 h) is not. The start rule also needs the two code items above, which are not written. I do not start; I wait for t5's word on the code and the time.
+
+Forecasts (the dd stage, jet residual |r|/|b| of x from the dd factor, `--tol` 1e-12 as S15's decision rule):
+- Why: S14 measured the f64 mismatch |K dx - J dx|/|J dx| = 1.003 at entry rounding 1.1e-16, so about 8.5e12 amplifies an entry error into the jet residual. Entry error of dd columns: 4.9e-32 rounding, up to 1e-28 after the Taylor steps.
+- After the dd factor's first solve: 1e-17 (range 1e-21 to 1e-13).
+- After 3 refinements: 1e-17 (range 1e-21 to 1e-13). It does not fall below the first solve's value by much: refinement removes the factor's error (f64 factor contraction 9e-5 per step in S14; dd factor about 4e-20), not the columns' error.
+- Chance the jet residual passes 1e-12 after the first solve: 85%.
+
+Stop rule. t5's rule is: stop if the first dd refinement does not cut |r|/|b| by 10x. The forecast above conflicts with it: if the first solve already reaches the columns' floor, the refinement cannot cut 10x and the rule fires although the stage worked. Registered form, which keeps t5's rule where it can mean something: (a) if |r|/|b| after the first solve is at or below 1e-12, the stage is met, and refinements are logged but not ruled on; (b) if it is above 1e-12 and the first refinement cuts it by less than 10x, stop.
+
+Control that must fail (t5's): the saved f64 factor in place of the dd one, against the dd operator. It must keep the plateau: |r|/|b| 8.5e-4 (range 3e-4 to 2e-3) after three refinements and a contraction above 0.9. If it falls below 1e-6, the dd factor is not the cause and the stage's reading is void.
+Second control: the dd factor with one column block's K_lo zeroed (so its f64 part only) must return to the plateau (above 1e-6).
+
+P3 at D 3.1 stays queued behind this stage, as ordered. Not started.
