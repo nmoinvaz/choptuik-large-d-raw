@@ -1464,3 +1464,6 @@ M 256 column run (starts on the M 32 pass, t5's word of 2026-12-11; cap 24 h):
 | control: lo of the middle block's largest entry x (1 + 1e-22) | difference > 2.36e-28 | about 1e-22 x entry | 1.34e-22: fires |
 | control: hi sign flipped | difference > 2.36e-28 | twice the entry | 2.68: fires |
 Block times at M 32: 1.3 to 6.3 s (predicted 8 to 20 s; faster, two threads). The M 256 forecasts above stand (they came from the f64 columns' time, not from this).
+
+### S16 step 2a: M 256 column run started (2026-12-11 23:57 UTC by `date -u`, hp wip/i1236 7c8c4e24)
+`~/Source/i1236-dh370-work/run_s16.sh dd1 86400`: one process, 8 threads on cores 0,3-9 (cores 1 and 2 hold the last two AC75d boxes), nice 10, cap 24 h (to 2026-12-12 23:57 UTC). Blocks go to `~/Source/i1236-dh370-work/s16dd256/dd_block_BB.npz` (local); log, time and stamps in `s16/m256/`. Stop rules as above (18 h with fewer than 15 blocks done; a block over 5000 s).
