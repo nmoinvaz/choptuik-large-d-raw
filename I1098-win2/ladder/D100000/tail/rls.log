@@ -1,2 +1,22 @@
 release_ls from h13_M48_ph.npz: D 100000, Delta 1.643997495140069428290425322529636584352, od residual
     h13 outer 0 (qq Jacobian) starts 08:31:10 UTC
+    nk: preconditioner formed (first use; kfreeze 13, h13 outer 0 target): Jacobian 45179.2 s, QDLu 0.49 s
+    nk h13 outer 0 target: 2 products, |r|/|b| 2.5e-33, 2901.81 s
+    h13 outer 0: target |F| 5.48e-12, harmonic-13 step 1.26e-09 (49585 s)
+    nk h13 outer 0 lam 1 inner it 0: |F| 1.60e-09 -> 1.26e-18, 4 products, |dz| 1.6e-09, lam 1, 7425.0 s
+    nk h13 outer 0 lam 1 inner it 1: |F| 1.26e-18 -> 8.05e-40, 18 products, |dz| 2.5e-18, lam 1, 27364.5 s
+    nk h13 outer 0 lam 1 inner it 2: step rejected; the central difference from here on
+    nk h13 outer 0 lam 1 inner it 2: |F| 8.05e-40 -> 8.05e-40, 21 products, |dz| 3.3e-13, lam 0, 110212.0 s
+    h13 outer 0 trial lam 1: inner floor in 3 steps (|F| 8.05e-40), target |F| 8.05e-40 against 5.48e-12 (197364 s)
+  h13 outer 0: target |F| 5.48e-12 -> 8.05e-40, harmonic-13 step 1.26e-09 (full step's dDelta -1.10e-14), lam 1, Delta 1.643997495140058423331563345753194864731 (197364.3 s)
+    h13 outer 1 (qq Jacobian) starts 15:20:34 UTC, predicted end 22:09 UTC (197364 s, the last qq outer step)
+    nk: preconditioner formed (GCR at 25 products, |r|/|b| 1.0e-04; kfreeze 13, h13 outer 1 target): Jacobian 47316.06 s, QDLu 0.48 s
+    nk h13 outer 1 target: 2 products, |r|/|b| 1.1e-32, 124116.95 s (refreshed)
+    h13 outer 1: target |F| 8.05e-40, harmonic-13 step 1.26e-09 (125490 s)
+    nk h13 outer 1 lam 1 inner it 0: |F| 1.60e-09 -> 1.29e-18, 4 products, |dz| 1.6e-09, lam 1, 13672.6 s
+    nk h13 outer 1 lam 1 inner it 1: |F| 1.29e-18 -> 1.02e-39, 18 products, |dz| 2.6e-18, lam 1, 55137.7 s
+    nk h13 outer 1 lam 1 inner it 2: |F| 1.02e-39 -> 5.27e-43, 23 products, |dz| 1.0e-21, lam 1, 68236.5 s
+    nk h13 outer 1 lam 1 inner it 3: |F| 5.27e-43 -> 4.61e-67, 24 products, |dz| 9.7e-34, lam 1, 71055.0 s
+    h13 outer 1 trial lam 1: inner converged in 4 steps (|F| 4.61e-67), target |F| 5.26e-51 against 8.05e-40 (336487 s)
+  h13 outer 1: target |F| 8.05e-40 -> 5.26e-51, harmonic-13 step 1.26e-09 (full step's dDelta +1.10e-14), lam 1, Delta 1.643997495140069416807638528642643722794 (336487.1 s)
+    h13 outer 2 (qq Jacobian) starts 12:48:41 UTC, predicted end 10:16 UTC (336487 s, the last qq outer step)

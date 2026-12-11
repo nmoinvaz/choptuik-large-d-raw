@@ -1,0 +1,2 @@
+@echo off
+start "" /wait /belownormal /b "C:\Program Files\Git\bin\bash.exe" -c "export PATH=/usr/bin:/bin:/mingw64/bin:$PATH PY=/c/Users/nathan/Source/venv-i1098/Scripts/python.exe; sleep 120; bash /d/choptuik-i1098-raw-live/I1098-mac-a/tools/win2/push_ladder_win.sh 800 D:/choptuik-i1098-raw-live/I1098-win2/ladder/D100000/resume2.done /d/choptuik-i1098-raw-live/I1098-win2/ladder/D100000:I1098-win2/ladder/D100000" 1>> D:\choptuik-i1098-raw-live\I1098-win2\ladder\D100000\resume2_pusher.log 2>&1
