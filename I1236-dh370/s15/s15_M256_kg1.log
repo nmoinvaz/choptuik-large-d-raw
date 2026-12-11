@@ -1,1 +1,9 @@
 complex_len 45058, M 256, eta 0.0001, tests ['KG']
+  KG: loaded 22 blocks, factor 51.3 s, pivots pmin 6.870e-05, pmax 7.232e+08, ratio 1.053e+13
+  KG K path against the factor (x0 = K^-1 b is the start in a control): |r|/|b| ['4.45e-08', '4.90e-12', '3.95e-16', '3.63e-20']
+  KG start: |r0|/|b| 8.482e-04 (max norm), 3.909e-04 (2-norm); b 1.798e+02
+  KG iteration 1: |r|/|b| 4.383e-04 (max), 2.239e-04 (2-norm); H singular values below 0.5: 0 (below 0.9: 0), smallest ['1.10e+00']; jet 671 s, solve 0.4 s, h 6.32e-01
+  KG iteration 2: |r|/|b| 2.481e-04 (max), 1.156e-04 (2-norm); H singular values below 0.5: 0 (below 0.9: 1), smallest ['7.26e-01', '1.30e+00']; jet 702 s, solve 0.4 s, h 4.42e-01
+  KG stop: two iterations cut |r| by less than 2x after 2 matvecs; estimate 2.481e-04, true jet residual of x 2.481e-04 (707 s): agree
+PASS KG: two iterations cut |r| by less than 2x, 2 matvecs, estimate 2.48e-04, true 2.48e-04
+  (KG: 3592 s)
