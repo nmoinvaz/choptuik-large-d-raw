@@ -203,8 +203,8 @@ sigma = exact |J x_j| (double-double jvp); the LU's agrees to 4 digits at every 
   The low-k family (median k 69 .. 79, 10% to 90% quantiles k 31 .. 157, Delta amplitude about 5e-6, even-type node 6 component) has sigma 9.98, 9.10, 8.66, 8.23, 7.70 (1e-7): it falls toward lower D, by 5 to 6% per 0.0005
   (a straight line through the five points reaches 0 at D about 3.003). The two cross between 3.0125 and 3.0120: from 3.0120 down, the weakest direction of J is the low-k one with a Delta part (rank 1 at 3.0120 and 3.0115,
   rank 3 at 3.0130 and 3.0125, rank 5 at 3.0140; the identity of the low-k vector between D is by its k profile and Delta amplitude, not by an overlap, which I did not compute).
-- No jump of sigma between 3.0125 and 3.0120 (sigma_1 ratio 1.07; low-k family ratio 0.95). dh610's second-call constant |F2|/|F1|^2 (3.46, 2.66, 98, 1790) changes by 40 to 18 times in the same interval: it is not sigma of J at the solution.
-- F.u/|F| is uninformative at the converged states (|F| 1e-28 .. 1e-27), 1e-6 at the 3.0115 predictor (|F| 6.8e-2: 100 to 1000 times below a random vector: F is nearly orthogonal to the weak left vectors there), and 0.004 at rn M 320 (F 9.4e-17: the state is not at the floor of order (g); at the random level).
+- No jump of sigma between 3.0125 and 3.0120 (sigma_1 ratio 1.07; low-k family ratio 0.95). dh610's second-call constant |F2|/|F1|^2 (3.46, 2.66, 98, 1790) changes by a factor of 37 in the same interval: it is not sigma of J at the solution.
+- F.u/|F| is uninformative at the converged states (|F| 1e-28 .. 1e-27), 5e-7 .. 6e-6 at the 3.0115 predictor (|F| 6.8e-2; a random vector gives 0.006, so F is nearly orthogonal to the weak left vectors there, 1000 times below random), and 0.004 at rn M 320 (|F| 9.4e-17; the random level).
 
 Predictions scored (`desk/pred_weak_h.md`):
 | # | prediction | result |
