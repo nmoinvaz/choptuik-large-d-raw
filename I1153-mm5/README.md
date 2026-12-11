@@ -584,3 +584,19 @@ Not established:
 - Which segment's steps make the difference.
 - Every other M 384 sigma of this series (k2: 3.0280 2.17e-9, 3.0140 2.78e-15; the D trend of opposite sign at M 384 and 320; q384 3.0320 1.33e-8) was on the stored plan and is not evidence about the operator until redone on the asked plan.
 - M 320 and M 512 on the asked plan: both killed by the cap (exit 124) in the f64 step, M 320 after 30 min on 7 threads while the other lane held 11, M 512 after 87 min on 11 threads. Peak RSS of all weak_dir processes together 4.63 GB (predicted 8 to 30 GB).
+
+## Order (k8): the asked plan is converged in the jvp (#1217; 10:18 to 10:48 UTC)
+
+Predictions pushed first (d3eabbe79, `desk/pred_k8.md`, scored at its end). `tools/k8_fine.py` (double-double `jvp`, no LU) at M 384, D 3.0220, state (a), on the asked run's weak vectors x_1..4 (k7). `tools/k8_plans.py` first counted the plans (`out/weak/k8_plans_M384.json`): stored 2855 steps, asked (tol 1e-30, hmax 0.05) 3587, the ordered "fine" (tol 1e-31, hmax 0.005) 3829. hmax does not bind (tol 1e-30 with hmax 0.005 is the asked plan step for step) and a 10x smaller tol adds 6.7% steps, so the ordered plan is nearly the asked one. Two stronger plans were added: tol 1e-40 (6915 steps) and the asked plan with every step split in two (7174 steps).
+
+| plan | steps | \|J x_1\| | \|J x_2\| | \|J x_3\| | \|J x_4\| |
+|---|---|---|---|---|---|
+| stored | 2855 | 1.505922e-7 | | | |
+| asked (tol 1e-30) | 3587 | 1.3765568e-7 | 1.3925318e-7 | 1.6971618e-7 | 1.7010674e-7 |
+| fine (tol 1e-31, hmax 0.005) | 3829 | 1.3765568e-7 | 1.3925318e-7 | 1.6971618e-7 | 1.7010674e-7 |
+| tol 1e-40 | 6915 | 1.3765568e-7 | 1.3925318e-7 | 1.6971618e-7 | 1.7010674e-7 |
+| bisected asked | 7174 | 1.3765568e-7 | 1.3925318e-7 | 1.6971618e-7 | 1.7010674e-7 |
+
+The three finer plans agree with the asked plan to 12 digits in every |J x_j|. The bar (a move below 10%) is met by 11 orders of magnitude, so the asked plan is converged for these vectors, and the stored plan's 1.5e-7 against them (and 4.8e-7 for the stored run's vector on the asked plan) is the stored plan being too coarse, not a slow dependence on the step. Controls: asked reproduces k7; the stored plan reproduces k7_cross's 1.505922034199713e-7 to every digit (the script first coded my transposed 4.8157e-7 and printed False; fixed to read the json); a random vector gives 2.10 on every plan; `--mutate` (random vectors in place of x_j) gives 2.54, fails the reproduction control and exits 1.
+
+What this does not show: |J x_1| is an upper bound on sigma_1 of that plan's Jacobian, and a weaker direction that is not in the span of the asked run's vectors would not appear. The jvp test cannot exclude it; a `weak_dir.py` run on the finer plan (about 1 h at M 384) would.
