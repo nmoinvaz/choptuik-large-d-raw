@@ -1226,3 +1226,6 @@ Predictions (mine, before the run; 90% ranges):
 | pivot ratio | log10 about 13 | log10 5 to 17 |
 Pivot ratio classes: P(<= 1e12) 45%, P(1e12 to 1e15) 25%, P(>= 1e15) 30%. Basis: pmax rose 4263 to 7.2e8 from M 160 to M 256 on the stored plan, which fits Taylor terms of the high harmonics growing at a step too large for them, and the kernel's plan shortens the steps by up to 2x; against that, a 20% finer plan overall may be too little. K clean passes if the ratio is <= 1e7 (P 20%).
 P(exit 124 before the K line) 10%; P(exit 124 after it, before the end) 25%. The first would make the run void.
+
+### S12 step 2: cap changed (2026-12-11 09:10 UTC; t5's order 09:10 UTC)
+The run started at 09:07:59 UTC with cap 18000 s was stopped at 09:10:39 UTC by `kill` of my own pid 2834993 (2:40 in, exit 143, before any output; its files are `s9_M256k_k_kplan_stopped.*`). t5 judged the 25% risk of a cap after the factor line, with no pivots, too high. Restarted unchanged (same state file, command and code, no driver, no code change) with tag `k_kplan7` and cap 25200 s (7 h). The predictions above stand. The cap changes only the exit-124 line: P(exit 124 before the K line) now 3% (factor line later than 25200 s), P(exit 124 after it) 5%. Report at the end, or at the factor line if it comes after 18000 s.
