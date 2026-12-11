@@ -409,3 +409,18 @@ of the start: block 6 4.825e-3 (largest), block 21 4.33e-3.
 took about 2.6 h (forecast 4000 s, range 3000-7000: missed by 2.4x, beside block_multi and two other jobs at times). The retry is `s.newton`, the dense double-double Jacobian and LU at n = 33793, expected not to end before the 19:30 cap.
 The pilot logs no max|dz| for a rejected step and saves nothing, so the bar (max|dz| > 1; shares) cannot be read from the run. `kf_step.py` (selftest passes; `--mutate=band|cut` fail) repeats the f64 step, saves dz first, reports max|dz| and the p1 shares
 (k >= 0.9 M, 0.8-0.9 M, within 10% of the cutoff, above it), and writes the residual along lam = 1 ... 2^-10, with no exact retry. Proposed to t5 at 18:51 UTC; not started.
+
+## kf 346 f64 step, exact directional derivative (t5's 18:51 order; forecasts written 2026-12-11 19:04 UTC, before the run)
+
+kf 346 stopped 18:57 UTC (unit and cap timer and the kf 320 waiter stopped; kf 320 held). `kf_step.py` extended: dz saved first (`kf346step/step_dz.npz`), shares by band and by field, exact J dz in dd (Solver.jvp, cut True and False) with per-block |F_b + (J dz)_b| / |F_b|, F.(J dz) / (-|F|^2), the same jvp with the freeze off (projector check), line residuals lam 1 ... 2^-10 per block, the unfrozen residual at the best lam. Selftest passes; `--mutate=band|cut|dir|blocks` each fail. Dry run at M 256 kf 230 with a planted dz (`--dz_from`) ran stages 2-5 to the end (332 s at 2 threads). Same state, same code as kf 346's call 1: the f64 step is deterministic up to thread order.
+
+Forecasts (median, range):
+- f64 step plus stages: 11000 s total (9500-13500), cap 12600 s; P(all stages finish inside the cap) 0.65. dz is on disk when the solve returns, so a cap hit after stage 1 loses only the jvp stages (rerun with `--dz_from`).
+- max|dz| 10 (0.5-100); |dz|_2 well above 1.
+- k >= 0.9 M share of dz's p1 energy 0.05 (0.001-0.5); 0.8-0.9 M 0.10; within 10% of kfreeze 0.20; above kfreeze 0 (pinned; the stage-4 check reads it).
+- |F + J_exact dz|_2 / |F|_2: 0.5 (0.01-5). P(< 0.1) 0.30 (the f64 direction is a good Newton direction and frozen F and J mismatch); P(> 1) 0.35 (J_f64 far from J_exact).
+- F.(J dz) / (-|F|^2): P(0.5-1.5) 0.45, P(< 0) 0.25 (not a descent direction even exactly).
+- jvp with the freeze on and off differ only in block 21's first M rows: P 0.85; the p1 content of dz above kfreeze is 0 to 1e-12: P 0.9.
+- Line: the no-decrease down to 2^-10 reproduces: P 0.9; the best |F|_2 is within 1% of the start: P 0.8.
+- Unfrozen max|F| at the best point is within 3x of the frozen max|F|: P 0.7 (it equals the start's 4.8e-3 at a point that did not move).
+- Block with the largest |F_b + (J dz)_b| / |F_b|: block 21 (horizon) P 0.35, 7 P 0.25, 6 P 0.15, other 0.25.
