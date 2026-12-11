@@ -1,0 +1,120 @@
+=== K1: python3 fluid_css_det_check.py k1
+    K1 R1 mutate=None real zeros in (0.02, 14): ['1.0000000000', '2.8105525488'] ; count in S = 2
+       gauge zero error 1.75e-12 ; EC zero error 2.71e-11 ; PASS
+    K1 R2 mutate=None real zeros in (0.02, 14): ['0.9999999999', '2.8105525490'] ; count in S = 2
+       gauge zero error 1.41e-10 ; EC zero error 1.72e-10 ; PASS
+    RESULT k1: PASS
+    exit 0 (expected 0) OK
+=== K5_Bf10: python3 fluid_css_det_check.py k1 --mutate=Bf10
+    K1 R1 mutate=Bf10 real zeros in (0.02, 14): [] ; count in S = 0
+       gauge zero error no zero near 1 ; EC zero error no zero near 2.81 ; FAIL
+    K1 R2 mutate=Bf10 real zeros in (0.02, 14): [] ; count in S = 0
+       gauge zero error no zero near 1 ; EC zero error no zero near 2.81 ; FAIL
+    RESULT k1: FAIL
+    exit 1 (expected 1) OK
+=== K5_Ga0: python3 fluid_css_det_check.py k1 --mutate=Ga0
+    K1 R1 mutate=Ga0 real zeros in (0.02, 14): [] ; count in S = 0
+       gauge zero error no zero near 1 ; EC zero error no zero near 2.81 ; FAIL
+    K1 R2 mutate=Ga0 real zeros in (0.02, 14): [] ; count in S = 0
+       gauge zero error no zero near 1 ; EC zero error no zero near 2.81 ; FAIL
+    RESULT k1: FAIL
+    exit 1 (expected 1) OK
+=== K5_GA0: python3 fluid_css_det_check.py k1 --mutate=GA0
+    K1 R1 mutate=GA0 real zeros in (0.02, 14): ['0.8891732064', '2.8928800119'] ; count in S = 2
+       gauge zero error 1.11e-01 ; EC zero error 8.23e-02 ; FAIL
+    K1 R2 mutate=GA0 real zeros in (0.02, 14): ['0.8891732062', '2.8928800120'] ; count in S = 2
+       gauge zero error 1.11e-01 ; EC zero error 8.23e-02 ; FAIL
+    RESULT k1: FAIL
+    exit 1 (expected 1) OK
+=== K5_Bf03: python3 fluid_css_det_check.py k1 --mutate=Bf03
+    K1 R1 mutate=Bf03 real zeros in (0.02, 14): ['0.2476889587', '3.0622140821'] ; count in S = 2
+       gauge zero error no zero near 1 ; EC zero error no zero near 2.81 ; FAIL
+    K1 R2 mutate=Bf03 real zeros in (0.02, 14): ['0.2476889587', '3.0622140821'] ; count in S = 2
+       gauge zero error no zero near 1 ; EC zero error no zero near 2.81 ; FAIL
+    RESULT k1: FAIL
+    exit 1 (expected 1) OK
+=== K2: python3 fluid_css_det_check.py k2
+    K2 box [0.5, 1.5] x [-3, 3]: count 1 (expected 1) ok
+    K2 box [2, 3.5] x [-3, 3]: count 1 (expected 1) ok
+    K2 box [1.5, 2] x [-3, 3]: count 0 (expected 0) ok
+    K2 box [3.5, 14] x [-7, 7]: count 0 (expected 0) ok
+    RESULT k2: PASS
+    exit 0 (expected 0) OK
+=== K3: python3 fluid_css_det_check.py k3
+    K3 base count in S: 2
+    K3 planted [(3.4+0j)]: count 3 (expected 3) ok
+    K3 planted [(6.5+1.5j), (6.5-1.5j)]: count 4 (expected 4) ok
+    K3 planted [(20+0j)]: count 2 (expected 2) ok
+    K3 planted [(3.4+0j), (8+0j), (6.5+1.5j), (6.5-1.5j)]: count 6 (expected 6) ok
+    K3 planted [(-0.1+0j)]: count 2 (expected 2) ok
+    K3 planted -0.1 in Z: count 1 (expected 1) ok
+    RESULT k3: PASS
+    exit 0 (expected 0) OK
+=== K4: python3 fluid_css_det_check.py k4
+    K4 planted pole [(6.5+1.5j)]: count 1 (expected 1) ok
+    K4 planted pole [(20+0j)]: count 2 (expected 2) ok
+    K4 planted pole [(6.5+1.5j), (6.5-1.5j)]: count 0 (expected 0) ok
+    RESULT k4: PASS
+    exit 0 (expected 0) OK
+=== K6: python3 fluid_css_det_check.py k6
+    K6 first candidate pole kappa_1 = -1.198058: wind(W alone) = -1, zeros of W~ = 0 (expected -1 and 0)
+    RESULT k6: PASS
+    exit 0 (expected 0) OK
+=== K7: python3 fluid_css_det_check.py k7 /home/sprite/outac78b/counts.csv
+    K7 largest |zero(R1) - zero(R2)| over all rows of /home/sprite/outac78b/counts.csv: 2.00e-10 (threshold 1e-8) ok
+    RESULT k7: PASS
+    exit 0 (expected 0) OK
+=== K8: python3 fluid_css_det_check.py k8 /home/sprite/outac78b/counts.csv /home/sprite/outac78/hA/kappa_A.json /home/sprite/outac78/hB/kappa_B.json
+    K8 A k=0.01: determinant 8.7486871516, collocation (N=160/200) 8.7486871496, relative difference 2.2e-10
+    K8 A k=0.05: determinant 6.7649100413, collocation (N=160/200) 6.7649100412, relative difference 1.1e-11
+    K8 A k=0.1: determinant 5.3343581538, collocation (N=160/200) 5.3343581538, relative difference 6.7e-12
+    K8 B k=0.01: determinant 5.0197405196, collocation (N=160/200) 5.0197408069, relative difference 5.7e-08
+    K8 B k=0.01: determinant 47.1368926394, collocation (N=160/200) 47.1368926887, relative difference 1.0e-09
+    K8 B k=0.05: determinant 3.6827159361, collocation (N=160/200) 3.6827159445, relative difference 2.3e-09
+    K8 B k=0.05: determinant 24.0872955008, collocation (N=160/200) 24.0872955018, relative difference 4.3e-11
+    K8 B k=0.1: determinant 2.5407317840, collocation (N=160/200) 2.5407317841, relative difference 4.5e-11
+    K8 B k=0.1: determinant 11.7121932022, collocation (N=160/200) 11.7121932021, relative difference 1.2e-11
+    K8 largest relative difference 5.72e-08 (threshold 1e-6) ok
+    RESULT k8: PASS
+    exit 0 (expected 0) OK
+=== K9: FLUID_CSS_DET_NT=6 fluid_css_counts_run.py EC (accuracy check must fire)
+    exit 0
+    K9 acc_vs_partner with nt = 6: 1.3e-04 (threshold 1e-6) -> FIRES (good)
+    exit 0 (expected 0)
+=== K10: python3 fluid_css_det_constraint_check.py /home/sprite/outac78/ec/ec_k13_za05_d20.json
+    largest relative constraint residual of y_c over 5 kappa and 3 x: 1.12e-16 (threshold 1e-8) -> PASS
+    exit 0 (expected 0) OK
+=== K10_GA0: python3 fluid_css_det_constraint_check.py /home/sprite/outac78/ec/ec_k13_za05_d20.json --mutate=GA0
+    largest relative constraint residual of y_c over 5 kappa and 3 x: 5.09e-06 (threshold 1e-8) -> FAIL
+    exit 1 (expected 1) OK
+=== K10_Bf10: python3 fluid_css_det_constraint_check.py /home/sprite/outac78/ec/ec_k13_za05_d20.json --mutate=Bf10
+    largest relative constraint residual of y_c over 5 kappa and 3 x: 2.82e-05 (threshold 1e-8) -> FAIL
+    exit 1 (expected 1) OK
+=== K6_B01: python3 fluid_css_det_check.py k6 /home/sprite/outac78/hB/B/k0.1.json
+    K6 first candidate pole kappa_1 = -0.203204: wind(W alone) = 0, zeros of W~ = 1 (expected -1 and 0)
+       residue W (kappa - kappa_1) at kappa_1 -+ 0.001: -1.288872e-06 and -1.263312e-06, relative difference 2.02e-02 FAIL
+       residue W (kappa - kappa_1) at kappa_1 -+ 0.0001: -1.277385e-06 and -1.274829e-06, relative difference 2.00e-03 ok
+    RESULT k6: FAIL
+    exit 1 (expected 0) MISMATCH
+--- (the K6 and K6_B01 lines above this mark were made by the first version of the check: box half-width 0.3 held the zero -0.1133 of B k=0.1 and the 1% threshold at eps = 1e-3 was too strict; revised below)
+=== K6 (revised check): python3 fluid_css_det_check.py k6
+    K6 first candidate pole kappa_1 = -1.198058: wind(W alone) = -1, zeros of W~ = 0 (expected -1 and 0)
+       residue W (kappa - kappa_1) at kappa_1 -+ 0.001: 2.123476e-02 and 2.134875e-02, relative difference 5.34e-03
+       residue W (kappa - kappa_1) at kappa_1 -+ 0.0001: 2.128606e-02 and 2.129746e-02, relative difference 5.35e-04
+       difference ratio for eps 1e-3 / 1e-4: 10.0 (a simple pole: about 10) ok
+    RESULT k6: PASS
+    exit 0 (expected 0) OK
+=== K6_B01 (revised check): python3 fluid_css_det_check.py k6 /home/sprite/outac78/hB/B/k0.1.json
+    K6 first candidate pole kappa_1 = -0.203204: wind(W alone) = -1, zeros of W~ = 0 (expected -1 and 0)
+       residue W (kappa - kappa_1) at kappa_1 -+ 0.001: -1.288872e-06 and -1.263312e-06, relative difference 2.02e-02
+       residue W (kappa - kappa_1) at kappa_1 -+ 0.0001: -1.277385e-06 and -1.274829e-06, relative difference 2.00e-03
+       difference ratio for eps 1e-3 / 1e-4: 10.1 (a simple pole: about 10) ok
+    RESULT k6: PASS
+    exit 0 (expected 0) OK
+=== K6_A001 (revised check): python3 fluid_css_det_check.py k6 /home/sprite/outac78/hA/A/k0.01.json
+    K6 first candidate pole kappa_1 = -1.703735: wind(W alone) = -1, zeros of W~ = 0 (expected -1 and 0)
+       residue W (kappa - kappa_1) at kappa_1 -+ 0.001: 1.442700e-05 and 1.440737e-05, relative difference 1.36e-03
+       residue W (kappa - kappa_1) at kappa_1 -+ 0.0001: 1.441818e-05 and 1.441622e-05, relative difference 1.36e-04
+       difference ratio for eps 1e-3 / 1e-4: 10.0 (a simple pole: about 10) ok
+    RESULT k6: PASS
+    exit 0 (expected 0) OK
