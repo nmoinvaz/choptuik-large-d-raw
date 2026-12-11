@@ -2,7 +2,7 @@
 
 Machine: macmini-m5-pro (Apple M5 Pro, 18 cores, 48 GB, arm64). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1231
 
-Order (k13): t5, 2026-12-11 17:5x UTC. Lift D 3.1125 and D 3.11875 from M 384 to M 512 with `highm_check.py lift` (two passes), the two weakest rows
+Order (k13): t5, 2026-12-11 (lane started 17:48:16 UTC). Lift D 3.1125 and D 3.11875 from M 384 to M 512 with `highm_check.py lift` (two passes), the two weakest rows
 between D 3.1 and 3.2 at M 384 (err 5.5e-16 and 3.6e-16). Build and driver as round 3 (`I1231-mm5c/`): main b9993291,
 `~/Source/choptuik-main-lift2` (its own hpkernel, no PYTHONPATH), `tools/lowd_lift.sh` from `I1231-mm5c/tools/` with one change:
 the M 512 cap is 36000 s per D (10 h, as ordered) instead of 144000 s. Final pass accepts 1e-25 and stops at its floor
