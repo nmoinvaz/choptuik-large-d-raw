@@ -377,3 +377,22 @@ start |F| was 4.83e-3 because the resampled state has nothing above k 320. Forec
 with `--start_max 10` (recommended), or drop the reference.
 
 Early block_multi start: the waiter started it at 17:23:39 (one pilot job left) against t5's order; stopped 17:23:53, log kept in scratch only, waiter now waits for kf 346 to end; timer `i1153kf346cap` stops kf 346 at 19:30 UTC.
+
+## t5's 17:30 UTC decision: drop the M 320 kf 288 reference (choice c); block_multi runs beside kf 346; kf 320 forecasts (written 17:27 UTC, before kf 320 starts)
+
+Recorded result: the M 320 kf 288 run ended rc 1 at 17:23:30 UTC with no call; start |F| 3.05 because the state holds p1 harmonics above k 288 (k 289: 0.41) which the freeze pins to 0. It is another problem, not a reference.
+block_multi started 17:25:03 UTC beside kf 346 (unit i1153bmu, 8 threads). kf 320 at M 384 (`run_kf.sh 320`, unit i1153kf320) starts when the kf 346 pilot has ended or been stopped at 19:30 UTC.
+
+What the freeze does to the bands: p1 harmonics above the cutoff are pinned to 0, so the step's p1 has no energy there. For kf 346 the bands k >= 0.9 M (347 and up) are empty by construction; the live band is 0.8-0.9 M (k 307-345), and the weak
+directions may sit just under the cutoff (mm5). For kf 320 the live band is k 288-319 (0.75-0.83 M) and 0.8-0.9 M holds only k 308-319. So the reportable shares are: share at 0.8-0.9 M, and share within 10% of the cutoff (0.9 kf to kf).
+The "largest |p1| above k 346 in the end state" is 0 by construction (pinned, and the start has nothing there). The measurable form: the frozen-out harmonics of the unfrozen F, i.e. at the converged kf state the residual rows the freeze drops
+(p rows above 346 at the horizon block) and the unfrozen |F| there; one residual evaluation, cheap, and I will give it with kf 346's result.
+
+| quantity | kf 320 forecast | kf 346 forecast (stands) |
+|---|---|---|
+| start \|F\| (kernel plan) | 4.83e-3 (4.8e-3 to 5.0e-3): same state, nothing above k 320 | 4.83e-3 (seen) |
+| call 1 max\|dz\| | 3 (0.2 to 40), P(> 1) 0.55 | 3 (0.2 to 40), P(> 1) 0.5 |
+| share of step energy in the live band | 0.5 (0.15 to 0.9) at k 288-319 | 0.4 (0.1 to 0.9) at 0.8-0.9 M |
+| P(converges within 8 calls) | 0.25 | 0.15 (stands) |
+| Delta(kf 320) - Delta(kf 346), both converged | 1e-7 (1e-9 to 1e-6), sign unknown | |
+| M 384 minus M 320 at D 3.010875 | -1.3e-6 (-5e-6 to -3e-7) (stands) | |

@@ -1,10 +1,10 @@
 #!/bin/bash
 # #1153 D 3.010875 (t5, 11 Dec 17:30 UTC): the M 384 step split over blocks 6, 7, 21 and the rest, one f64 factorization, 8 threads, cap 3 h.
-# Starts only when the kf 346 pilot has ended or been stopped at t5's 19:30 UTC cap (not beside kf 346). systemd-run --user --unit=i1153bmu bash $PWD/run_bmulti.sh
+# Runs beside the kf 346 pilot, 8 threads (t5, replaces the order to wait). systemd-run --user --unit=i1153bmu bash $PWD/run_bmulti.sh
 set -u
 O=$HOME/Source/choptuik-large-d-raw/I1153-dh610/nh/D3.010875
 PY=$HOME/Source/venv-1153/bin/python3
-while pgrep -f "i1153/pilot.py.*kfp_M384_kf346" > /dev/null; do sleep 20; done   # t5: only after kf 346 has ended or hit its 19:30 UTC cap
+# t5 11 Dec ~17:30 UTC: start now, beside kf 346 (two jobs), replacing the wait for kf 346
 cd $HOME/Source/choptuik-1153-nh/hp || exit 1
 echo "$(date -u '+%F %T') UTC block_multi start" > $O/block_multi_m384.start
 timeout 10800 nice -n 10 $PY -u $O/block_multi.py $O/nh310875_it2_D3.010875_M384.npz $O/block_multi_m384 --blocks 6,7,21 --threads 8 \
