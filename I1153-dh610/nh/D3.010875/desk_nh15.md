@@ -402,3 +402,10 @@ The "largest |p1| above k 346 in the end state" is 0 by construction (pinned, an
 Tool `unfrozen_resid.py` (selftest passes; `--mutate=rows` and `--mutate=kf` each exit 1). Pilot on the kf 346 start state (`unfrozen/start_kf346.{md,out,rc}`, 4 threads, rc 0, about 10 min): frozen and unfrozen |F| both 4.825244e-3; the
 residuals agree bit for bit outside the horizon block's p rows; the unfrozen p rows' harmonics above k 346 reach 2.4e-8 (at k 347), the frozen ones 2e-15. This is the baseline for kf 346's end state, if it converges. Per-block max|F|
 of the start: block 6 4.825e-3 (largest), block 21 4.33e-3.
+
+## kf 346 call 1: no decrease along the f64 step (log line 18:20:13 UTC); kf_step.py
+
+`kf346/pilot.out`: "newton 0: |F| 4.83e-03: no decrease along the f64-Jacobian step; retrying with the exact Jacobian". Call 1 began 15:16:51; the f64 step (dense Jacobian, LU, solve) plus 11 halvings of about 140 s each ended 18:20:13, so the step
+took about 2.6 h (forecast 4000 s, range 3000-7000: missed by 2.4x, beside block_multi and two other jobs at times). The retry is `s.newton`, the dense double-double Jacobian and LU at n = 33793, expected not to end before the 19:30 cap.
+The pilot logs no max|dz| for a rejected step and saves nothing, so the bar (max|dz| > 1; shares) cannot be read from the run. `kf_step.py` (selftest passes; `--mutate=band|cut` fail) repeats the f64 step, saves dz first, reports max|dz| and the p1 shares
+(k >= 0.9 M, 0.8-0.9 M, within 10% of the cutoff, above it), and writes the residual along lam = 1 ... 2^-10, with no exact retry. Proposed to t5 at 18:51 UTC; not started.
