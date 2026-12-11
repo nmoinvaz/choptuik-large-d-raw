@@ -35,4 +35,10 @@ K3 = start |F| / P3: 9.85e6, 1.0175e7, 1.294e7, 1.739e7, 5.41e7 (3.0110), 1.05e8
 | min(c-x) | -2.4e-3 (-2.3e-3 to -2.5e-3) | -2.3842e-3 | hit |
 | Plan | 1900 (1750 to 2000) | 1858 steps | hit |
 
-The plain control's start is 2.6e9 times the held one (3.01075: 1.4e16, 3.0110: 2.3e13): at half the step the plain parabola is far closer, so the 1e12 forecast assumed the wrong scaling (the 3.01075 value was over 880x the 3.0110 one; the step to 3.010875 fell by 1.2e7x in the other direction). The start passes the gate 1.5e-2 (4.141e-3); pilot unit i1153nh15p launched from nh310875s at 10:19 UTC.
+The plain control's start is 2.6e9 times the held one (3.01075: 1.4e16, 3.0110: 2.3e13): the plain control fell by 4 orders from 3.0110 to 3.010875 where I had assumed 2 (my forecast took the held start and the plain one to scale alike with the step). The start passes the gate 1.5e-2 (4.141e-3); pilot unit i1153nh15p launched from nh310875s at 10:17 UTC.
+
+## Call 1 (10:17:09 to 10:38:42 UTC, 1274 s; scored 10:39 UTC)
+
+|F| 4.141e-3 -> **3.74e-3**, a cut of 1.11 (forecast 1.5e-3, 3e-4 to 2e-2: inside the range, 2.5x above the central value). The step was damped: lam 0.125 with max|dz| 1.16, dDelta -1.13e-7, Delta 2.0783651082 (inside the Delta forecast range 2.0783643 to 2.0783653 and 6e-8 below the parabola's Delta0, 1.9e-7 below the exponent's). c1 = 3.74e-3 / (4.141e-3)^2 = 218 (3.01075: 190; 3.0110 and 3.01125 started at 4.9 and 22 after call 2).
+Stop rule (calls 1 and 2 both above range): call 1 is inside, so it does not trigger, whatever call 2 does is read alone.
+Call 2 forecast, written 10:40 UTC (ends ~10:59): the step stays damped (3.01075's call 2: cut 2.0, lam not recorded here); c 20 to 200 on 3.74e-3 gives 3e-4 to 3e-3, but a lam of 0.125 again caps the cut near 1.15: **1.8e-3 (2.5e-4 to 3.5e-3)**. Call 3: 8e-4 (3e-5 to 3.2e-3). The gate (|F| < 1e-3 after call 3) passes with p 0.35.
