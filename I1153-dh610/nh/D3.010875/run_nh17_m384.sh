@@ -8,4 +8,5 @@ cd $HOME/Source/choptuik-1153-nh/hp || exit 1
 echo "$(date -u '+%F %T') UTC M 384 call start, rev $(git rev-parse --short=8 HEAD), threads 10" >> $O/pilot_m384.out
 timeout 14400 nice -n 10 $PY -u i1153/pilot.py $O/nh310875_it2_D3.010875_M384.npz $O --it_max 1 --tag nh310875m384 --threads 10 \
   --min_cut 0 --tol 1e-20 --floor_cut 0 >> $O/pilot_m384.out 2>&1
-echo "$(date -u '+%F %T') UTC M 384 call end rc $?" >> $O/pilot_m384.out
+rc=$?
+echo "$(date -u '+%F %T') UTC M 384 call end rc $rc" >> $O/pilot_m384.out

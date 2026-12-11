@@ -98,9 +98,24 @@ Forecast: (1) the call runs with finite numbers at kc 164: p 0.75. (2) Start |F|
 
 The kc 164 run above is DROPPED (t5, about 11:10 UTC: kc counts powers of x and cannot move p1's top orders; `set_kc.py`, `nh310875_it2kc164_...npz` and `run_nh16_kc.sh` stay unrun).
 
-## M 384 call (t5's order, about 11:10 UTC): rule and forecast written 11:13 UTC, before the run
+## M 384 call (t5's order, about 11:10 UTC): rule and forecast written 11:10 UTC, before the run
 
 Order: if the Jacobian test is negative or inconclusive (ratio >= 10 but overlap < 0.9), resample `nh310875_it2_D3.010875_M320.npz` to M 384 on the kernel's own plan (F539: not a stored plan), then one call and report with the band table; if positive, report first and run nothing.
 Build: `build_seed_rn.py` + `rs_exact.py` (copied unchanged from `rn384/`: `resample_z` method exact, the chart's h and hp zero-padded; Delta unchanged; band-limit tails and round trips printed, h 1.2e-16 / 8.7e-19, hp 7.6e-17 / 3.0e-18) -> `nh310875_it2_D3.010875_M384stored.npz` (the M 320 plan, 2623 steps in all, unused); `plan_all.py` takes the solver's own `plan(zh, zl, 1e-30, 0.05)` at the M 384 state for every segment, the valley's on the true chart (tilt set, A 1.45e-3, kappa 5.5), and writes `nh310875_it2_D3.010875_M384.npz`. Its checks: the plan is a fixed point of the kernel's planning at the state; the arrays are the seed's bit for bit; |F| finite. Controls on the real input: `--mutate=stored` (keeps the stored plan) and `--mutate=valley` (valley planned on the untilted field) must exit 1. Run: `run_nh17_m384.sh`, tag nh310875m384, `--it_max 1`, no gate, 10 threads, nice 10, output `pilot_m384.out`.
 Rule (t5), made measurable with `alt_where.py` on the step dz = (state after the call - the seed), lam from the log: the alternating band is the band of k/M with lag-1 <= -0.9. **Edge mode of the tau discretization**: the 0.9-1 band of 384 (k >= 346) holds >= 0.10 of |dz(p1)|^2 with lag-1 <= -0.9, as 0.9-1 of 320 did (0.16, -0.99). **Fixed in k (not the edge)**: that band holds < 0.10 and the absolute bin k 288-319 still holds >= 0.10 (its lag-1 at M 384 is about -0.8, since a harmonic's lag-1 is cos(k pi / M)). Otherwise mixed, reported as it is. **Resolution problem**: the call's cut >= 3x. The two are separate readings; both can hold or neither.
 Forecast: valley plan 2200 steps (1900 to 2600); start |F| 6.5e-3 (5e-3 to 1.5e-2) (the M 320 value 6.08e-3 plus the tail the M 320 grid dropped; the 3.0220 seeds' probes were 3.6e-4 at tail^1.24 growth, about 2.5e-3 at this D); |F| after the call 5e-3 (5e-4 to 2e-2); cut >= 3x p 0.3; max|dz| 1.0 (0.4 to 2.5); call 2600 s (1800 to 4000). Edge mode p 0.55, fixed in k p 0.15, mixed p 0.30. p1 holds > 0.99 of |dz|^2 p 0.85.
+
+## Jacobian test scored (12:25 UTC; `jac_diag` 10 threads each, 4720 s, no `--replan_all`, i.e. the stored M 320 plans; `dz_overlap_jac.md`)
+
+| | 3.0110r | 3.010875 start | forecast |
+|---|---|---|---|
+| sigma 0, 1, 2 | 7.361e-7, 9.185e-7, 9.202e-7 | 7.249e-7, 8.199e-7, 8.258e-7 | 7e-7 and 6.5e-7 |
+| v_min | p1 k 63, p1 share 1.0000, Delta entry -5.2e-6 | p1 k 63, p1 share 1.0000, Delta entry +5.1e-6 | p1 share > 0.99 |
+| v_min lag-1 on p1 | +0.593 | +0.588 | -0.5 to +0.5 (missed) |
+| overlap of dz (call 1, lam 0.125) with v0, v1, v2 | 0.044, 0.007, 0.118 | 0.048, 0.214, 0.010 | < 0.3 |
+| span of 3 / of 8 weak vectors with dz | 0.126 / 0.238 | 0.219 / 0.320 | 0.3-0.8 for 8 (lower at 3.0110r, in range at the start) |
+
+(1) sigma_min ratio 7.361e-7 / 7.249e-7 = **1.015** (rule: >= 10; forecast about 1.1). (2) overlap of dz with v_min at the start **0.048** (rule: >= 0.9). Both fail: **negative, no fold and no spurious grid mode**. v_min at the start and at 3.0110r are the same vector (|<v0, v0'>| 0.9998; the start's v0 lies 0.9999 in the 3.0110r 8-vector span). The step is not in the weak space: its overlap with the 8 weakest vectors is 0.32. Check that the test saw the call's step: jac_diag's exact Newton step at the start has |x - dz| 1.5e-10 against call 1's dz (max|dz| 1.1631). The 3.0110r solution's own step is 4.97e-26 with |F(z+x)| 4.5e-28 (the converged state). Misses: v_min's lag-1 (+0.59, forecast within +-0.5). Hits: sigma_min ratio, overlap < 0.3, p1 share > 0.99.
+The smallest singular values rose slightly from the earlier D (7.55e-7 at 3.01125), so the Jacobian is as well conditioned as at 3.01125 and 3.0110r while a step of |F| 4e-3 gives max|dz| 1.16. The step is large because |F| is large against sigma ~1e-6 over many directions (|dz|_2 5.5 at lam 1), not because of one small singular value.
+
+The M 384 call (`run_nh17_m384.sh`, unit i1153nh17p, 10 threads) started 12:23 UTC. The `--mutate=valley` control of `plan_all.py` is still running at 1 core; the `--mutate=stored` control exited 1.
