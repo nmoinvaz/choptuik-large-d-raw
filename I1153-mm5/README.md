@@ -600,3 +600,25 @@ Predictions pushed first (d3eabbe79, `desk/pred_k8.md`, scored at its end). `too
 The three finer plans agree with the asked plan to 12 digits in every |J x_j|. The bar (a move below 10%) is met by 11 orders of magnitude, so the asked plan is converged for these vectors, and the stored plan's 1.5e-7 against them (and 4.8e-7 for the stored run's vector on the asked plan) is the stored plan being too coarse, not a slow dependence on the step. Controls: asked reproduces k7; the stored plan reproduces k7_cross's 1.505922034199713e-7 to every digit (the script first coded my transposed 4.8157e-7 and printed False; fixed to read the json); a random vector gives 2.10 on every plan; `--mutate` (random vectors in place of x_j) gives 2.54, fails the reproduction control and exits 1.
 
 What this does not show: |J x_1| is an upper bound on sigma_1 of that plan's Jacobian, and a weaker direction that is not in the span of the asked run's vectors would not appear. The jvp test cannot exclude it; a `weak_dir.py` run on the finer plan (about 1 h at M 384) would.
+
+## Order (k9): sigma_1(M) on asked plans, 192 to 512: smooth to M 384, then 48x lower at M 512 with the weak vectors in the middle of the spectrum (#1217; 10:48 to 13:22 UTC)
+
+Predictions pushed first (5d772a3fc, `desk/pred_k9.md`, scored at its end). `tools/run_weak_k9.sh`: `weak_dir.py --plan asked --w 8` then `tools/k9_cross.py` (asked and bisected plan, jvp only) on (a) resampled to M 256, 320 and 512, each alone at 14 threads. M 192 is the k7 pilot (`--w 4 --iters 8`), M 384 is k7. Same state (a) at D 3.0220 throughout; the states at 256, 320 and 512 are exact resamples with |F|_2 as below, M 384 is converged.
+
+| M | sigma_exact 1..4 (asked plan) | stored plan sigma_1 | weakest vector, median k / M | Delta amplitude | \|F\|_2 | wall |
+|---|---|---|---|---|---|---|
+| 192 | 2.241e-7, 2.267e-7, 3.508e-7, 3.546e-7 | 2.24e-7 | 185 / 192 = 0.96 | 7e-8 | 2.78e-2 | 239 s (4 vectors) |
+| 256 | 1.751e-7, 1.752e-7, 2.943e-7, 2.950e-7 | 1.751e-7 | 243 / 256 = 0.95 | 2e-9 | 6.74e-3 | 629 s |
+| 320 | 1.515e-7, 1.524e-7, 2.120e-7, 2.128e-7 | 1.517e-7 | 311 / 320 = 0.97 | 7e-9 | 1.63e-3 | 1194 s |
+| 384 | 1.377e-7, 1.393e-7, 1.697e-7, 1.701e-7 | 8.33e-13 | 377 / 384 = 0.98 | 4e-13 | 1.0e-12 | 3515 s (7 threads, with another run) |
+| 512 | 2.879e-9, 3.609e-9, 1.623e-8, 2.033e-8 | NaN residual | 293 / 512 = 0.57 (10 / 90%: 83, 341) | 8.0e-7 | 4.44e-4 | 4650 s (f64 step 3712 s) |
+
+- Down to M 384 sigma_1 falls smoothly (slopes -0.86, -0.64, -0.53 between the rows, from 256 on); the asked plan gives the stored plan's value at M 192, 256 and 320 (to 0.13%), and the cliff of k4/k5 was the M 384 stored plan only (k7).
+- At M 512 sigma_1 is 2.879e-9, 48 times below M 384's 1.377e-7: the series does not keep falling smoothly. The weakest 8 vectors are no longer at the band edge: all are in the centre block (odd, 99.8 to 99.998% of |x|^2), with the median k between 219 and 293 of 512 and an energy fraction at k >= 0.9375 M of 1e-5 to 0.03; the pair 1,2 has its top k at 197..201 and 313..319 (`out/weak/k9_k5_a_D3.0220_M512.json`). Their sigma_2 is 25% above sigma_1 (not a pair at 3%).
+- Plan: the bisected asked plan (10044 steps against 5022) gives |J x_1..4| equal to the asked plan's to 1e-14 relative at M 512 (equal to 0.0 at 256 and 320). So the 2.879e-9 is converged in the plan by the same test as k8, and it is not the plan artifact of k4 to k7. Controls: exact within 3x of the LU, random vector 3.5 against 100 sigma_1 (2.9e-7); `--mutate` of `k9_cross.py` (M 256, random vectors) fails the reproduction control and exits 1.
+
+Not established:
+- Whether the M 512 drop belongs to the operator or to the state. The M 512 state is a resample of (a) with |F|_2 4.4e-4 (as are M 256 and 320), and at M 384 the stored-plan sigma_1 did not depend on the state ((a) against (c), k4), but that was measured on the stored plan. A converged M 512 state is not available here (no Newton run in this order).
+- Where in x these vectors live; the harmonic spread (k 83 to 341) says nothing about position.
+- Whether a weaker band-edge direction exists at M 512 beyond the 8 vectors: its sigma would be 1e-7 or above by the series, and sigma_8 is 1.97e-7, so the 8 vectors do not include a band-edge one at all; the band-edge family at M 512 has not been seen.
+- The jvp test shows plan convergence only for the span of the asked run's x_1..4 (an upper bound, see k8).
