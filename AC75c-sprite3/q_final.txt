@@ -1,0 +1,10 @@
+F1_check_n3_default python3 -I solver/harmony/implosion/euler_nonradial_checks.py check
+F2_selftest python3 -I solver/harmony/implosion/euler_nonradial_checks.py selftest
+F3_check_n5_default_off0005 python3 -I solver/harmony/implosion/euler_nonradial_checks.py check --n 5 --root_offset 0.005
+RK1_vc_n5 python3 -I /home/sprite/outac75c/scripts/rk_vc_check_n5.py
+RK2_sonic_n5 python3 -I /home/sprite/outac75c/scripts/rk_sonic_check_n5.py
+S1_scan_n3_l7 python3 -I solver/harmony/implosion/euler_nonradial_checks.py scan --n 3 --ell 7 --lo -0.5 --hi 0.003 --step 0.05
+S2_scan_n3_l8 python3 -I solver/harmony/implosion/euler_nonradial_checks.py scan --n 3 --ell 8 --lo -0.5 --hi 0.003 --step 0.05
+S3_scan_n3_l10 python3 -I solver/harmony/implosion/euler_nonradial_checks.py scan --n 3 --ell 10 --lo -1.0 --hi 0.003 --step 0.05
+S4_scan_n3_l24 python3 -I solver/harmony/implosion/euler_nonradial_checks.py scan --n 3 --ell 24 --lo -4.5 --hi 0.003 --step 0.05
+S5_scan_n3_l40 python3 -I solver/harmony/implosion/euler_nonradial_checks.py scan --n 3 --ell 40 --lo -9.0 --hi 0.003 --step 0.05

@@ -1,0 +1,7 @@
+D1d_check_n5_off0005 python3 -I solver/harmony/implosion/euler_nonradial_checks.py check --n 5 --root_offset 0.005
+K1_check_n5_clean_l1 python3 -I solver/harmony/implosion/euler_nonradial_checks.py check --n 5 --ells 1 --root_offset 0.005
+K1_check_n5_mut_coupling_l1 python3 -I solver/harmony/implosion/euler_nonradial_checks.py check --n 5 --ells 1 --root_offset 0.005 --mutate=coupling
+K1_check_n3_clean_l1 python3 -I solver/harmony/implosion/euler_nonradial_checks.py check --n 3 --ells 1
+K1_check_n3_mut_coupling_l1 python3 -I solver/harmony/implosion/euler_nonradial_checks.py check --n 3 --ells 1 --mutate=coupling
+D2_vorticity_n5 python3 -I solver/harmony/implosion/euler_nonradial_checks.py vorticity --n 5
+D2_vorticity_n3 python3 -I solver/harmony/implosion/euler_nonradial_checks.py vorticity --n 3
