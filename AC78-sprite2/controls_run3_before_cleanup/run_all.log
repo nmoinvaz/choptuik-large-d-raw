@@ -1,0 +1,173 @@
+== C0_EC_solve_k1_3 :: nice -n 10 python3 fluid_css_solve.py 1/3 0 0.495 0.500 5e-2 20 /home/sprite/outac78/controls_final/ec_k13.json 18
+ "zs": "0.497186696111290686781551036041",
+ "R0": "8.90132327775564376212952823601",
+   EXIT 0 (expected 0) as-expected
+== C1_symbolic_check :: nice -n 10 python3 fluid_css.py check
+  [ok] G_tt vanishes on the constraint surface
+  [ok] G_tr vanishes on the constraint surface
+  [ok] G_rr vanishes on the constraint surface
+  [ok] G_thth vanishes on the constraint surface
+  [ok] div T (t) vanishes on the constraint surface
+  [ok] div T (r) vanishes on the constraint surface
+  [ok] constraint preserved: d A_c / dx = claimed dA / dx
+  [ok] G_tt holds identically (no constraint)
+   EXIT 0 (expected 0) as-expected
+== C2_mutate_Lz :: nice -n 10 python3 fluid_css.py check --mutate=Lz
+  [FAIL] G_rr vanishes on the constraint surface: residual -4*Aa**2*R*k/t**2
+  [FAIL] G_thth vanishes on the constraint surface: residual (32*Aa**8*R**5*Vv**6*k**5*x**10 + 16*Aa**8*R**5*Vv**6*k**4*x**10 + 32*Aa**8*R**5*Vv**4*k**5*x**10 + 32*Aa**8*R**5*Vv**4*
+  [FAIL] div T (t) vanishes on the constraint surface: residual (2*Aa**2*R**3*Vv**2*k**3*x**2 + 4*Aa**2*R**3*Vv**2*k**2*x**2 + 2*Aa**2*R**3*Vv**2*k*x**2)/(2*pi*Aa**2*R*Vv**4*k*t**3*x**
+  [FAIL] div T (r) vanishes on the constraint surface: residual (-R**2*Vv**2*k**2*x - R**2*Vv**2*k*x - R**2*k**2*x - R**2*k*x)/(2*pi*Vv**2*t**3 - 2*pi*t**3)
+   EXIT 1 (expected 1) as-expected
+== C2_mutate_Nw :: nice -n 10 python3 fluid_css.py check --mutate=Nw
+  [FAIL] G_thth vanishes on the constraint surface: residual (4*Aa**6*R**4*Vv**6*k**4*x**8 + 4*Aa**6*R**4*Vv**6*k**3*x**8 - 4*Aa**6*R**4*Vv**4*k**4*x**8 + 4*Aa**6*R**4*Vv**4*k**2*x*
+  [FAIL] div T (t) vanishes on the constraint surface: residual (Aa**4*R**3*Vv**4*k**4*x**2 + 3*Aa**4*R**3*Vv**4*k**3*x**2 + 3*Aa**4*R**3*Vv**4*k**2*x**2 + Aa**4*R**3*Vv**4*k*x**2 - Aa
+  [FAIL] div T (r) vanishes on the constraint surface: residual (-2*Aa**2*R**3*Vv**4*k**3*x**3 - 2*Aa**2*R**3*Vv**4*k**2*x**3 + 2*Aa**2*R**3*Vv**2*k**3*x**3 + 2*Aa**2*R**3*Vv**2*k**2*x
+  [FAIL] constraint preserved: d A_c / dx = claimed dA / dx: residual (-2*Aa**5*R*Vv**3*k**2*x**2 - 2*Aa**5*R*Vv*k*x**2 - Aa**5*Vv**3*k + Aa**5*Vv*k + 2*Aa**3*R*Vv**3*k**2*x**2 + 2*Aa**3*R*V
+   EXIT 1 (expected 1) as-expected
+== C2_mutate_NV :: nice -n 10 python3 fluid_css.py check --mutate=NV
+  [FAIL] G_thth vanishes on the constraint surface: residual (-32*Aa**8*R**5*Vv**4*k**5*x**10 + 32*Aa**8*R**5*Vv**4*k**3*x**10 + 32*Aa**8*R**5*Vv**2*k**3*x**10 - 32*Aa**8*R**5*Vv**2
+  [FAIL] div T (t) vanishes on the constraint surface: residual (-8*Aa**6*R**5*Vv**4*k**5*x**6 - 8*Aa**6*R**5*Vv**4*k**4*x**6 + 8*Aa**6*R**5*Vv**4*k**3*x**6 + 8*Aa**6*R**5*Vv**4*k**2*x
+  [FAIL] div T (r) vanishes on the constraint surface: residual (4*Aa**6*R**4*Vv**2*k**4*x**6 - 4*Aa**6*R**4*Vv**2*k**3*x**6 - 4*Aa**6*R**4*Vv**2*k**2*x**6 + 4*Aa**6*R**4*Vv**2*k*x**6 
+  [FAIL] constraint preserved: d A_c / dx = claimed dA / dx: residual (16*Aa**8*R**4*Vv**4*k**4*x**8 - 16*Aa**8*R**4*Vv**4*k**3*x**8 - 16*Aa**8*R**4*k**2*x**8 + 16*Aa**8*R**4*k*x**8 + 48*Aa*
+   EXIT 1 (expected 1) as-expected
+== C2_mutate_Dt :: nice -n 10 python3 fluid_css.py check --mutate=Dt
+  [FAIL] G_thth vanishes on the constraint surface: residual (16*Aa**8*R**5*Vv**6*k**5*x**10 + 16*Aa**8*R**5*Vv**6*k**4*x**10 - 32*Aa**8*R**5*Vv**4*k**6*x**10 - 32*Aa**8*R**5*Vv**4*
+  [FAIL] div T (t) vanishes on the constraint surface: residual (-4*Aa**6*R**5*Vv**4*k**6*x**6 - 4*Aa**6*R**5*Vv**4*k**5*x**6 + 4*Aa**6*R**5*Vv**4*k**4*x**6 + 4*Aa**6*R**5*Vv**4*k**3*x
+  [FAIL] div T (r) vanishes on the constraint surface: residual (-8*Aa**6*R**4*Vv**4*k**4*x**6 - 8*Aa**6*R**4*Vv**4*k**3*x**6 + 8*Aa**6*R**4*Vv**2*k**5*x**6 + 8*Aa**6*R**4*Vv**2*k**4*x
+  [FAIL] constraint preserved: d A_c / dx = claimed dA / dx: residual (8*Aa**8*R**4*Vv**3*k**5*x**8 - 8*Aa**8*R**4*Vv**3*k**4*x**8 + 8*Aa**8*R**4*Vv*k**4*x**8 - 8*Aa**8*R**4*Vv*k**3*x**8 + 2
+   EXIT 1 (expected 1) as-expected
+== C2_mutate_q :: nice -n 10 python3 fluid_css.py check --mutate=q
+  [FAIL] G_tr vanishes on the constraint surface: residual (2 - 2*Aa**2)/(t**2*x)
+  [FAIL] G_thth vanishes on the constraint surface: residual (-8*Aa**6*R**3*Vv**2*k**3*x**6 - 8*Aa**6*R**3*Vv**2*k**2*x**6 + 8*Aa**6*R**3*Vv**2*k*x**6 + 8*Aa**6*R**3*Vv**2*x**6 - 8*
+  [FAIL] constraint preserved: d A_c / dx = claimed dA / dx: residual (-Aa**3*Vv**2*k - Aa**3*Vv**2 - Aa**3*k - Aa**3 - Aa*Vv**2*k + Aa*Vv**2 + Aa*k - Aa)/(Vv*k + Vv)
+SOME CHECK FAILED
+   EXIT 1 (expected 1) as-expected
+== C3_planted_fit :: nice -n 10 python3 fluid_css_limit.py planted
+P1 polynomial data: y0 error 5.47e-20, c1 relative error 1.71e-15, spread 2.32e-19, 15 admissible choices -> ok
+P2 J = 1 inadmissible on all 11 choices: ok
+P3 planted k ln k: polynomial fit error n/a (must exceed 1e-12 or be inadmissible: ok); with the k ln k term y0 error 1.47e-19, d error ok True -> ok
+P4 mutation (data shifted by 1e4 x tolerance): fitted y0 is off the planted truth by 1.0e-11 ok (the check fires)
+PLANTED CONTROL PASSED
+   EXIT 0 (expected 0) as-expected
+== C3b_planted_fit_noise1e-19 :: nice -n 10 python3 fluid_css_limit.py planted --noise=1e-19
+P1 polynomial data: y0 error 6.22e-19, c1 relative error 1.59e-14, spread 2.95e-18, 17 admissible choices -> ok
+P2 J = 1 inadmissible on all 11 choices: ok
+P3 planted k ln k: polynomial fit error n/a (must exceed 1e-12 or be inadmissible: ok); with the k ln k term y0 error 1.54e-18, d error ok True -> ok
+P4 mutation (data shifted by 1e4 x tolerance): fitted y0 is off the planted truth by 1.0e-10 ok (the check fires)
+PLANTED CONTROL PASSED
+   EXIT 0 (expected 0) as-expected
+== C3c_planted_fit_R0_scale :: nice -n 10 python3 fluid_css_limit.py planted --noise=1e-15 --scale=2341
+P1 polynomial data: y0 error 1.88e-15, c1 relative error 1.74e-14, spread 7.25e-15, 18 admissible choices -> ok
+P2 J = 1 inadmissible on all 11 choices: ok
+P3 planted k ln k: polynomial fit error n/a (must exceed 1e-12 or be inadmissible: ok); with the k ln k term y0 error 1.51e-14, d error ok True -> ok
+P4 mutation (data shifted by 1e4 x tolerance): fitted y0 is off the planted truth by 1.0e-6 ok (the check fires)
+PLANTED CONTROL PASSED
+   EXIT 0 (expected 0) as-expected
+== C3d_planted_fit_kappa_scale :: nice -n 10 python3 fluid_css_limit.py planted --noise=3e-9 --scale=12.8
+P1 polynomial data: y0 error 2.96e-9, c1 relative error 1.87e-6, spread 1.38e-8, 52 admissible choices -> ok
+P2 J = 1 inadmissible on all 11 choices: ok
+P3 planted k ln k: polynomial fit error n/a (must exceed 1e-12 or be inadmissible: ok); with the k ln k term y0 error 4.07e-9, d error ok True -> ok
+P4 mutation (data shifted by 1e4 x tolerance): fitted y0 is off the planted truth by 3.0 ok (the check fires)
+PLANTED CONTROL PASSED
+   EXIT 0 (expected 0) as-expected
+== C4_float64_EC :: nice -n 10 python3 fluid_css_check_float.py /home/sprite/outac78/ec/ec_k13_za05_d20.json
+relative differences   : [4.76887100e-14 3.53439320e-14 1.62276428e-16 2.84899998e-15]
+PASS (max relative difference 4.77e-14, threshold 1e-7)
+   EXIT 0 (expected 0) as-expected
+== C4m_float64_EC_mutated :: nice -n 10 python3 fluid_css_check_float.py /home/sprite/outac78/ec/ec_k13_za05_d20.json --mutate
+relative differences   : [3.45447177e-05 1.69744720e-04 3.99762428e-07 2.90358105e-05]
+FAIL (max relative difference 1.70e-04, threshold 1e-7)
+   EXIT 1 (expected 1) as-expected
+== C5_float64_HunterA :: nice -n 10 python3 fluid_css_check_float.py /home/sprite/outac78/hA/A/k0.01.json
+relative differences   : [1.38999215e-13 4.78038601e-13 0.00000000e+00 8.36497561e-16]
+PASS (max relative difference 4.78e-13, threshold 1e-7)
+   EXIT 0 (expected 0) as-expected
+== C5m_float64_HunterA_mutated :: nice -n 10 python3 fluid_css_check_float.py /home/sprite/outac78/hA/A/k0.01.json --mutate
+relative differences   : [3.17480476e-05 1.51309326e-04 1.72207795e-07 1.05734984e-06]
+FAIL (max relative difference 1.51e-04, threshold 1e-7)
+   EXIT 1 (expected 1) as-expected
+== C6_modes_EC_N40 :: nice -n 10 python3 fluid_css_modes.py /home/sprite/outac78/ec/ec_k13_za05_d20.json 40
+kappa = 0.5967945443 +0i   constraint residual 1.43e+00
+kappa = 0.9999999994 +0i   constraint residual 3.31e-09
+kappa = 2.8105525488 +0i   constraint residual 2.97e-10
+   EXIT 0 (expected 0) as-expected
+== C6_modes_EC_N80 :: nice -n 10 python3 fluid_css_modes.py /home/sprite/outac78/ec/ec_k13_za05_d20.json 80
+kappa = 0.9999999998 +0i   constraint residual 2.00e-09
+kappa = 2.8105525488 +0i   constraint residual 1.37e-09
+   EXIT 0 (expected 0) as-expected
+== C7m_modes_EC_k_mutated_by_0.1pct :: nice -n 10 python3 fluid_css_modes.py /home/sprite/outac78/ec/ec_k13_za05_d20.json 60 --kfac=1.001
+kappa = 1.0021403908 +0i   constraint residual 2.40e-05
+kappa = 2.8107332337 +0i   constraint residual 4.04e-05
+   EXIT 0 (expected 0) as-expected
+== C8_modes_HunterA_N120 :: nice -n 10 python3 fluid_css_modes.py /home/sprite/outac78/hA/A/k0.01.json 120
+kappa = 0.9999999989 +0i   constraint residual 1.04e-09
+kappa = 3.9991631149 +0i   constraint residual 5.74e-02
+kappa = 8.7486871500 +0i   constraint residual 6.65e-10
+   EXIT 0 (expected 0) as-expected
+== C9_repeat_HunterA_k0.01_other_za :: nice -n 10 python3 fluid_css_solve.py 0.01 0 -0.730 -0.745 2e-3 20 /home/sprite/outac78/controls_final/repeat_k0.01_za2e-3.json 30
+   EXIT 0 (expected 0) as-expected
+   stored   z_s = 0.0735680492409053160980369324784
+   repeated z_s = 0.0735680492409053160982233596505
+== C10m_mutated_equation_k0.001 :: nice -n 10 python3 fluid_css_solve.py 0.001 0 -0.730 -0.745 2e-4 20 /home/sprite/outac78/controls_final/mut_Lz_k0.001.json 30
+   EXIT 0 (expected 0) as-expected
+   mutated  y_z = 0.738690611515977158315810173963
+   stored   y_z = 0.738689503483998645621328091035
+== C11_hunterA_solve :: nice -n 10 python3 fluid_css_hunter.py /home/sprite/outac78/controls_final/hunterA 0 0.735 0.03 0.005 0.1 0.05 0.01
+k=0.1  y_z = 0.73811141565876523563  R0 = 157.823577801686  x_s/sqrt(k) = 0.99076589799993  (47 s)
+k=0.05  y_z = 0.73051913870861267839  R0 = 439.187209866731  x_s/sqrt(k) = 0.87088193085119  (47 s)
+k=0.01  y_z = 0.73568049240905316098  R0 = 1265.14608385624  x_s/sqrt(k) = 0.76663259959047  (43 s)
+   EXIT 0 (expected 0) as-expected
+== C12_hunterB_solve_k0.01 :: nice -n 10 python3 fluid_css_hunter.py /home/sprite/outac78/controls_final/hunterB 0 1.1053 0.012 0.004 0.01
+k=0.01  y_z = 1.10532845447374136057  R0 = 44136.1512427820  x_s/sqrt(k) = 1.20197447481513  (41 s)
+   EXIT 0 (expected 0) as-expected
+== C13_fit_A_ys_z :: nice -n 10 python3 fluid_css_limit.py fit /home/sprite/outac78/hA/A ys_z --noise=1e-19
+key ys_z, 18 points, k from 0.0001 to 0.1; 109 choices, 24 admissible (rmax <= 3.0e-18)
+y0  = 0.7390727573488718288163 +- 2.2e-18 (spread over 15 choices with >= 70% of the points)
+c1  = -0.388307040766 +- 1.9e-14
+y0 - Newtonian = 7.52e-19
+  kmax 0.003    J  5 n  8  y0 - ref -1.98e-17    c1 -0.3883070408  rmax 2.9e-18
+  kmax 0.004    J  6 n  9  y0 - ref 3.7e-19      c1 -0.3883070408  rmax 4.7e-20
+  kmax 0.005    J  6 n 10  y0 - ref 4.45e-18     c1 -0.3883070408  rmax 9.6e-19
+  kmax 0.005    J  7 n 10  y0 - ref 2.18e-20     c1 -0.3883070408  rmax 2.5e-21
+   EXIT 0 (expected 0) as-expected
+== C13_fit_A_ys_x :: nice -n 10 python3 fluid_css_limit.py fit /home/sprite/outac78/hA/A ys_x --noise=1e-19
+key ys_x, 18 points, k from 0.0001 to 0.1; 109 choices, 20 admissible (rmax <= 3.0e-18)
+y0  = 0.7390727573488718283496 +- 1.2e-18 (spread over 14 choices with >= 70% of the points)
+c1  = 2.7919658359 +- 8.4e-15
+y0 - Newtonian = 2.86e-19
+  kmax 0.004    J  6 n  9  y0 - ref 3.1e-18      c1 2.791965836    rmax 4.0e-19
+  kmax 0.005    J  7 n 10  y0 - ref 5.8e-20      c1 2.791965836    rmax 6.7e-21
+  kmax 0.007    J  7 n 11  y0 - ref 9.92e-19     c1 2.791965836    rmax 2.0e-19
+  kmax 0.007    J  8 n 11  y0 - ref 1.44e-21     c1 2.791965836    rmax 1.6e-22
+   EXIT 0 (expected 0) as-expected
+== C13_fit_A_R0 :: nice -n 10 python3 fluid_css_limit.py fit /home/sprite/outac78/hA/A R0 --noise=1e-15
+key R0, 18 points, k from 0.0001 to 0.1; 109 choices, 4 admissible (rmax <= 3.0e-14)
+y0  = 1730.487820026455804795 +- 2.6e-14 (spread over 4 choices with >= 70% of the points)
+c1  = -56292.6781171 +- 4.0e-10
+y0 - Newtonian = 4.79e-15
+  kmax 0.01     J  9 n 12  y0 - ref -1.62e-14    c1 -56292.67812   rmax 5.2e-15
+  kmax 0.015    J 10 n 13  y0 - ref 2.6e-14      c1 -56292.67812   rmax 6.4e-16
+  kmax 0.02     J 11 n 14  y0 - ref 3.1e-14      c1 -56292.67812   rmax 9.9e-17
+  kmax 0.03     J 11 n 15  y0 - ref -2.16e-14    c1 -56292.67812   rmax 1.0e-14
+   EXIT 0 (expected 0) as-expected
+== C13_slopes_A :: nice -n 10 python3 fluid_css_limit.py slopes /home/sprite/outac78/hA/A ys_z
+k            y - y_N                  local slope d ln|y-y_N| / d ln k
+0.0001       -3.8780022995e-5         
+0.0002       -7.74587503472e-5        0.998115
+0.0003       -0.00011603628175        0.996775
+0.0005       -0.000192888154899       0.994875
+0.0007       -0.000269336437669       0.992209
+0.001        -0.000383253864873       0.988957
+0.002        -0.000756467377958       0.980978
+0.003        -0.0011197386796         0.967263
+0.004        -0.00147316477545        0.953545
+0.005        -0.0018168415507         0.939694
+0.007        -0.00247532516267        0.919161
+0.01         -0.00339226493982        0.88351
+0.015        -0.00473771822494        0.823888
+0.02         -0.00586400903967        0.741367
+0.03         -0.0074993723163         0.606676
+0.05         -0.00855361864026        0.257495
+0.07         -0.00706732053074        -0.567277
+0.1          -0.000961341690107       -5.59307
+   EXIT 0 (expected 0) as-expected

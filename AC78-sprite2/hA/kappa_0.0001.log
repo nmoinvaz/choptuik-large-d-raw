@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/sprite/wac78/solver/matter/fluid_css_modes.py", line 373, in <module>
+    table(sys.argv[5:], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4])
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac78/solver/matter/fluid_css_modes.py", line 357, in table
+    res = report(bg, N, 'lin', bg.k, kmax=60.0, nshow=1000)
+  File "/home/sprite/wac78/solver/matter/fluid_css_modes.py", line 313, in report
+    w, vr, xn, info = eigenvalues(bg, N, kk, mapping)
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac78/solver/matter/fluid_css_modes.py", line 268, in eigenvalues
+    w, vr = sl.eig(M0, M1)
+            ~~~~~~^^^^^^^^
+  File "/home/sprite/venv/lib/python3.14/site-packages/scipy/linalg/_decomp.py", line 213, in eig
+    a1 = _asarray_validated(a, check_finite=check_finite)
+  File "/home/sprite/venv/lib/python3.14/site-packages/scipy/_lib/_util.py", line 409, in _asarray_validated
+    a = toarray(a)
+  File "/home/sprite/venv/lib/python3.14/site-packages/numpy/lib/_function_base_impl.py", line 685, in asarray_chkfinite
+    raise ValueError(
+        "array must not contain infs or NaNs")
+ValueError: array must not contain infs or NaNs

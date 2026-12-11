@@ -1,0 +1,40 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+The relativistic Hunter A and B solutions exist at every k from 1e-4 to 0.1, and the Evans–Coleman check at k = 1/3 passed, so I went on. Everything is numerical evidence. Nothing was committed, pushed or posted.
+
+**Step 2: Evans–Coleman.** At k = 1/3 I find the critical solution (sonic z_s = 0.497186696111) and its one growing mode, κ = 2.8105525488 (N = 60 and 100 agree to 5e-14). That matches 2.81055255 to all nine digits, and 1/κ = 0.355801922 matches β = 0.35580192. The gauge mode κ = 1 comes out to within 1e-9 (N = 40 and 80).
+
+**Step 1: equations.** The equations are in `solver/matter/fluid_css.py` with a symbolic check against G = 8πT and ∇T = 0. All rows pass, and each of five mutations is caught (exit 1).
+
+**Step 3: Hunter A and B.** At k = 0.1, 0.05, 0.01 the solutions are:
+
+| | k | z_s/√k | r_s/(√k τ_c) | R0 = 4πρ_cτ_c² | κ (growing) |
+|---|---|---|---|---|---|
+| A | 0.1 | 0.738111 | 0.990766 | 157.82 | 5.334358 |
+| A | 0.05 | 0.730519 | 0.870882 | 439.19 | 6.764910 |
+| A | 0.01 | 0.735680 | 0.766633 | 1265.15 | 8.748687 |
+| B | 0.1 | 1.116201 | 2.015279 | 911.70 | 11.7122, 2.5407 |
+| B | 0.05 | 1.112823 | 1.598302 | 6822.85 | 24.0873, 3.6827 |
+| B | 0.01 | 1.105328 | 1.201974 | 44136.15 | 47.1369, 5.0197 |
+
+The report has 22-digit tables for all 18 values of k (A) and 14 (B), plus V_s, w_s and the compactness at the sonic point.
+
+**Step 4: k → 0.**
+- **Newtonian limit:** The fits, with a planted-truth control that recovers the planted values, give A's y_s = 0.73907275734887182812 ± 2e-19, against the Newtonian 0.739072757348871828064 (difference 5e-20).
+- **Other quantities:** The central density R0 tends to 2 × 865.2439100132279, and κ tends to 9.4636946195 ± 2e-8 (Newtonian σ = 9.4636946239). B's y_s tends to its Newtonian value to 6e-18.
+- **Rate:** The approach is linear in k, with slope −0.3883 for A's z_s/√k.
+- **Convergence in R0:** R0 converges slowly: at k = 0.01 it is 27% below Newtonian and at k = 0.1 it is 91% below.
+
+**Step 5: modes and Maison.**
+- **Maison:** Hunter A at k = 0.01 has κ = 8.74868715, so 1/κ = 0.114303, which agrees with Maison's 0.1143 to the four digits quoted.
+- **Is Hunter A the critical solution?** Continuing the Evans–Coleman solution from k = 1/3 down to k = 0.1 and 0.05 lands on the same solutions as the Hunter A found independently, equal to 30 digits. So Hunter A is the small-k critical solution in that sense.
+- **Counts:** A has 1 growing mode besides the gauge mode (κ = 1). B has 2, so the "codimension 1 and 2" belief holds in the spectra at two resolutions (a contour count was not done). The repo's own Newtonian code gives B's modes as 5.4879906 and 57.388727, matching my k → 0 limits to about 1e-5.
+- **Spurious eigenvalue:** Every spectrum also contains one spurious, constraint-violating eigenvalue with positive real part; counted without the constraint check, A would show two growing modes and B three.
+
+**Where it disagreed with the task or fell short:**
+- **Maison at k = 0.888:** Not reached. The Evans–Coleman branch was lost at k = 0.8, where my scans find no analytic series (complex slope roots) at the extrapolated sonic point. I have κ along the branch only up to k = 0.75 (1/κ = 0.683).
+- **Definition of y_s:** "Tends to y_s = 0.739" depends on how the relativistic y_s is defined. z_s/√k is within 0.1% of the Newtonian value at k = 0.1, but r_s/(√k τ_c) is 34% off and R0 is 91% off.
+- **Float64 collocation:** The κ values are float64 collocation eigenvalues; `la.py` has no generalized eigensolver for them (AGENTS.md routes quoted float64 fits and solves through `la.*`). They are checked by resolution, by the exact κ = 1 gauge mode and by the literature and Newtonian values instead.
+- **Process slips:** One `pkill` killed my own shell, and seven jobs ran for about a minute against the cap of four.
+
+The nine new files are in `~/wac78/solver/matter`; `git status` shows only these untracked files and no tracked file changed. The report with every command, exit code and deciding line is `~/outac78/REPORT.md`, with raw output beside it in `~/outac78`.
+exit 0
