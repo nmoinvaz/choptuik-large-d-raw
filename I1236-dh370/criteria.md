@@ -1118,3 +1118,18 @@ Run 2 (not done at 10800 s) excludes any exponent below 3.9. Central: 4.5, 15100
 Memory: peak RSS 2.5 to 3.5 GB (the capped run 2 reached 2.0 GB before its factor ended; the staircase grows from 0.593 GiB at M 160 by about n^1.7, to 1.5 GiB; M 160 peak was 1.50 GB). Far under the 24 GB cap.
 After the factor: K clean |r0|/|b| 1e-11 to 1e-8; contraction 1e-9 to 1e-5, no trend is claimed (the M 160 value was 3.7e-9, M 96 4.3e-7); refinements 2 to 4 (rule limit 5), pass 85%; C1 |F0| about 1e-2 (R's control at eta 1e-4 gave 1.1e-2), after the step 1e-4 to 1e-3, scale 1, pass 80%; P1 contraction 1.0e-2, rule violated, fires; P2 |F| rises at scale 1/32, fires.
 I report: the factor time against the "K factor" line, the three exponents, peak RSS and CPU from the time file, the K result.
+
+### S10 M 256 run 3 results (2026-12-11 06:39 UTC; started 2026-12-11 02:05 UTC, ended 06:39 UTC by the clock, 4:33:54 wall by /usr/bin/time; the process is gone)
+`s9/m256/s9_M256_k_three`: exit 1 (the K check fails), not the cap. 720% CPU, 116733 s user, peak RSS 3.64 GB.
+| item | prediction | measured |
+|---|---|---|
+| columns (the factor) | 11400 s (exp 4), 15100 s (4.5), 20000 s (5); central 15100 | 12558.4 s; exponent 4.18 from M 160, 3.59 from M 96 |
+| staircase factor, fill | 3 s, 3 s | 8.57 s, 0.41 s; 1.671 GiB (1.5) |
+| total wall | 12100 to 20700 s | 16430 s (K line), 4:33:54 wall |
+| peak RSS | 2.5 to 3.5 GB | 3.64 GB, 0.14 GB above the range |
+| K clean |r0|/|b| | 1e-11 to 1e-8 | 3.4e-2 |
+| K clean refinements | 2 to 4, pass 85% | none converges: |r|/|b| after 0..7 refinements 3.4e-2, 3.9e-2, 3.9e-2, 2.7e-2, 5.8e-2, 5.7e-2, 6.4e-2, 7.7e-2; contraction 1.12; FAIL |
+| C1 | |F| 1.1e-2 -> 1e-4 to 1e-3, pass 80% | 1.10e-2 -> NaN at scale 1/32; |dz|/|z| 9.0e-2; FAIL |
+| P1, P2 | fire | P1 contraction 1.12 (1.0x the clean one), C1 NaN for P2: the script prints "fire" because the pass rule fails, but the clean run already fails the rule, so P1 and P2 do not discriminate at M 256. They are not evidence |
+Pivots of the f64 staircase factor (min |pivot|, max |pivot|, ratio): M 96 6.8e-4, 5.2, 7.7e3; M 160 1.3e-4, 20, 1.5e5; M 256 1.6e-8, 7.2e8, 4.7e16. The M 256 ratio is above 1/eps of f64 (9e15): the f64 factor cannot resolve the pivot range. This is a symptom found in the log; it is not shown to be the cause. The M 256 state is at D 3.05 and M 160 at D 3.1.
+Result: the f64 staircase factor does not support the dd refinement at M 256 (rule fails, C1 step is NaN). The written pass rule is not moved. A refinement against the dd residual with this factor does not converge here, so a production M 256 solve cannot use this factor as built. What decides the cause (pivot range, the state, eta, the lane) is not measured.
