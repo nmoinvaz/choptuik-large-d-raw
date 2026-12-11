@@ -40,6 +40,6 @@ t5's (16:4x): quadratic c = 1.7e-21/(3.28e-12)^2 = 160 gives about 5e-40 (below 
 Mine, from the floors seen: mm5 D 3.04315 M 512 |F| after calls 3 and 4 1.09e-27 and 2.21e-28 (cut 5, floor rule at call 4); my M 384 1.72e-18 -> 2.43e-29 (cut 7e10, ended at call 3);
 so the dd evaluation floor is 1e-29 to 1e-27 and quadratic convergence stops there, not at 5e-40.
 1. |F| after call 3: 5e-28 (1e-29 to 1e-26), the floor, not 5e-40. The cut is above 10x (1.7e-21 to 5e-28), so the floor rule does NOT end the run at call 3 (75 percent); call 4 would be the floor check, ends about 07:30 UTC 12 Dec, inside the 08:36 cap by about 1 h (tight: 25.5 ks per call).
-2. max|dz| of call 3: 1e-19 (1e-21 to 1e-16), from c x |dz_2|^2 = 160 x (2.2e-9)^2 = 8e-16 for the step error and a floor-limited step below that. Hmm: 8e-16 is the quadratic bound, and |dz| is the step of call 3, so |dz| is about |error after call 2| = about 2e-9 x (what is left); use 1e-16 (1e-19 to 1e-14).
-3. |dDelta| of call 3: 1e-19 (1e-22 to 1e-17). Delta(512) - Delta(384) stays -8.578e-13 at 4 digits (5 digits -8.5776e-13).
+2. max|dz| of call 3: 1e-21 (1e-23 to 1e-17). Quadratic from the measured pair: dz_1 8.6e-3 -> dz_2 2.2e-9 is a constant 3e-5 (dz_2 = 3e-5 x dz_1^2), so dz_3 = 3e-5 x (2.2e-9)^2 = 1.5e-22; the floor, if reached, can make it larger (the step then is rounding noise), hence the upper range.
+3. |dDelta| of call 3: 1e-20 (1e-23 to 1e-17). Delta(512) - Delta(384) stays -8.578e-13 at 4 digits (5 digits -8.5776e-13).
 Where mine and t5's differ: the floor level (5e-28 against 5e-40) and so the call count (4 against 3). The measurement decides.
