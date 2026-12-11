@@ -15,11 +15,14 @@ state, out = A[1], A[2]
 arg = lambda k, d: type(d)(A[A.index(k) + 1]) if k in A else d
 thr, w, iters = arg("--threads", 14), arg("--w", 4), arg("--iters", 24)
 mutate = "--mutate" in A
+dense, kfz = "--dense" in A, arg("--kfreeze", 0)   # --dense: dense f64 Jacobian (needs HP_DENSE_M_MAX >= M; 14.8 GB at M 512); --kfreeze K: p1 harmonics above K pinned (block storage refuses it)
 t0 = time.time()
 def log(m): print(time.strftime("%H:%M:%S", time.gmtime()), m, flush=True)
 
 zh, zl, meta, segs_t, iv = pilot.start_state(*load(state))
 M, D, K = int(meta["M"]), float(meta["D"]), len(meta["nodes"])
+if kfz:
+    meta["kfreeze"] = kfz
 ch = pilot.Chart(zh, zl, meta, thr, 0.00145, 5.5, 0, 1e-30, 0.05, segs_t, iv, log)
 ch.replan(zh, zl, 1e-30, 0.05)
 s = ch.s
@@ -31,8 +34,8 @@ if arg("--plan", "stored") == "asked":   # every segment on the plan the kernel 
     r1 = s.residual(zh, zl); F1 = np.asarray(r1[0]) + np.asarray(r1[1])
     log(f"plan asked for every segment: {stored_steps} -> {sum(len(g) - 1 for g in plan)} steps; |F|_2 stored plan {np.linalg.norm(F0[np.isfinite(F0)]):.4e} (non-finite {int((~np.isfinite(F0)).sum())}), asked plan {np.linalg.norm(F1[np.isfinite(F1)]):.4e} (non-finite {int((~np.isfinite(F1)).sum())})")
 n = len(zh)
-log(f"{os.path.basename(state)} M {M} D {D} K {K} unknowns {n}")
-dh, dl, Fh, Fl, pmin, pmax, info = newton_step(s, zh, zl, "f64")
+log(f"{os.path.basename(state)} M {M} D {D} K {K} unknowns {n}; kfreeze {meta.get('kfreeze')}, dense {dense}")
+dh, dl, Fh, Fl, pmin, pmax, info = newton_step(s, zh, zl, "f64", mixed=dict(block=False) if dense else None)
 F, dz = np.asarray(Fh) + np.asarray(Fl), np.asarray(dh) + np.asarray(dl)
 nF = float(np.linalg.norm(F))
 log(f"step timing (s): " + " ".join(f"{k} {info[k]:.0f}" for k in ("t_call", "t_res", "t_jac", "t_fill", "t_lu", "t_solve")))
