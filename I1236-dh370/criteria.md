@@ -1088,3 +1088,20 @@ The M 256 run (n = 45058, more than 10800 s, so an exponent above 3.5 from M 96)
 Other predictions at M 160 (the powers of M 32 -> M 96 at exponent 4 for the contraction): K clean |r0|/|b| 1e-10 to 1e-8, contraction 3e-6 (4e-7 at M 96 times 2.08^4 = 19, so 8e-6; range 1e-6 to 1e-4), 3 to 4 refinements, rule pass 85%; C1 |F| 1e-2 -> 1e-3 to 3e-3 scale 1 pass 80%; P1 contraction 1e-2, rule violated; P2 |F| rises, step scale 1/32; the lift residual is finite at 1e-4 (90%) and not at 1e-2 (not tested).
 Measured exponent: log(columns M 160 / 118 s)/log(2.083), and the predicted M 256 time from it: 118 s x 3.667^e (e = 3.5: 11600 s; 4: 21000 s).
 Progress lines: not added. The columns are formed inside multishoot's `jacobian_staircase` (the fill closure and the column loop are in that crate), which hp calls once, and hp's code has no hook between the columns. A per-block print needs a change in multishoot (a callback or a log line), so it is t5's call; none was made, and nothing in the code changed since the M 256 run.
+
+### S10 M 160 results (2026-12-11 02:04 UTC; run 2026-12-11 01:37 to 02:03 UTC)
+Run `s9/m160/s9_M160_k_one` (K only, eta 1e-4, kpost 0.01, 8 threads, nice 10): exit 0, 25:47 wall, 768% CPU, 11738 s user, peak RSS 1.50 GB, staircase 0.593 GiB. R (separate run, 3 s) PASS, control 2.1e-3, lift finite at 1e-4.
+| item | prediction | measured |
+|---|---|---|
+| columns (the factor) | 1550 s (3.5) to 2220 s (4), central 1900 | 1182.8 s, below the range |
+| staircase factor, fill | 3 s, 3 s | 2.17 s (the log's wall of the K line gives the rest as the columns) |
+| total wall | 2500 to 3100 s | 1547 s |
+| K clean |r0|/|b| | 1e-10 to 1e-8 | 1.3e-11 |
+| K clean contraction | 8e-6 (1e-6 to 1e-4) | 3.67e-9 (cuts 8.6e-8, 1.6e-10), 3 orders below the range |
+| refinements to the floor | 3 to 4 | 2, PASS |
+| C1 | |F| 1e-2 -> 1e-3 to 3e-3, scale 1 | 2.15e-3 -> 1.05e-5 at scale 1, PASS (|F| started lower than predicted) |
+| P1 (corrections x 0.99) | contraction 1e-2, rule violated | 1.00e-2, 2.7e6 x clean, rule violated: fires |
+| P2 (C1 step x -1) | |F| rises, scale 1/32 | 2.15e-3 -> 2.22e-3 at 1/32: fires |
+Exponent of the columns time in n: M 32 -> M 96 (2.2 s -> 118 s, n x 4.80) 2.5; M 96 -> M 160 (118.3 -> 1182.8 s, n x 2.083) 3.14; M 160 -> M 256 at least 3.9 (> 10800 s, n x 1.760; the M 256 state has D 3.05 and 22 blocks, M 160 has D 3.1 and 20, so the states also differ).
+Predicted M 256 time from the M 96 -> M 160 exponent: 1183 s x 1.760^3.14 = 7000 s. This is contradicted by the M 256 run 2 (not done at 10800 s). So a single power law does not hold across the three sizes: the exponent rises with n (2.5, 3.14, at least 3.9), or the M 256 state costs more per column. The columns time of M 256 is therefore at least 10800 s; at the local exponent 4 from M 160 it is 11400 s (3.2 h), at 4.5 14700 s (4.1 h). I cannot bound it above from these data.
+The contraction does not follow the power of n that I fitted (M 32 7.7e-10 at eta 0.01, M 96 4.3e-7 at 0.01, M 160 3.7e-9 at 1e-4): it differs in eta and state, and was not predictive; I draw no trend from it. All K clean runs pass the rule (2, 3 and 2 refinements). The code printed no "K factor" line in the M 256 and M 160 runs: the edit that added it did not apply (a docstring in the replaced text differed), found when I read the M 160 log; fixed in 6477bdfe (it only adds the print).
