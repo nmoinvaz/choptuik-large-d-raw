@@ -1,0 +1,9 @@
+# Prediction: D 3.35 at M 320, resume from the n95 checkpoint with kc 400 (written 2026-12-11 17:54 UTC, before the run; order of t5 after 17:5x UTC)
+Measured first (probes of the stopped checkpoint at kc 100, 200, 300, 400, block_content on copies with that kc, old plan; desk/block_content_D3.35_M320_kc{200,300,400}_start.txt): tail_c 9.5e-9, 5.4e-15, 1.2e-22, 1.2e-29; block 0's max \|F\| 7.47e-10 at kc 200, 300 and 400 alike (kc 100: 4.2e-9 after its 2 calls). Decades per 100 terms: 6.3, 7.4, 7.0. The extrapolation of 6.3 per 100 gave 1.2e-27 at kc 400 (measured 1.2e-29: better than the extrapolation). tail_c(400) <= 1e-26: launch.
+Run: tag lift1231r3, --kc=400 --ks=600, the same 16 nodes, --jac=f64, 8 threads, full two-pass, accept 1e-25, floor 0.1, cap 6 h (PRED 10800 s, limit 21600 s), rules unchanged, run_point not swapped. Pilot = call 1: block 0's max \|F\| after call 1 below 1e-14, else stop and report tail_c and block 0 by harmonic.
+Forecasts:
+- Start \|F\| 7.5e-10 (measured; the lift prints it), L 21761, steps about 770 (the kc 200 plan; 700-900).
+- Call 1: lam 1 (85%); \|F\| after call 1 1e-15 (1e-18 to 1e-12); block 0 below 1e-14 after call 1: 70% (pilot fails 30%). Time 900 s (600-1800: the centre series order is 4x that of the kc 100 run, 569 s). Peak RSS 3.0 GB (2.6-4).
+- dd4 retry in a call (the f64 step finds no decrease): 20%, which makes that call about 3x longer.
+- Pass 1 to tol1 1e-14: one call and its check, about 1900 s (1300-3500). Pass 2 re-planned: about 3 calls of 700 s plus the final evaluation, the row at about 6000 s (3500-12000); row \|F\| 1e-28 (3e-29 to 3e-26), at most 1e-25 in 75% (the D 3.1 M 512 pass 2 stopped at a plan floor of 1.4e-26).
+- Delta(320) - Delta(256) about -2e-15 (-1e-14 to -1e-16), as D 3.175's -1.9e-15; pivots min above 1e-6 (80%).
