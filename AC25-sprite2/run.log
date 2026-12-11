@@ -1,0 +1,35 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+I computed λ₁(d) for the threshold wave map at 24 values of d from 3 to 6.9921875. Each value was computed at 60 and 80 digits, and the two precisions agree. The report is `~/outac25/REPORT.md`; nothing is committed or pushed.
+
+**Acceptance**
+- **d = 3 pilot:** `wavemap_ss.py 60 170` and `80 240` reproduce the pilot's 47 printed decimals of λ₁ and its f₁′(0). The unmodified script prints identical strings.
+- **Planted solution:** the explicit wave map f₀ is recovered at every d in both runs, including d = 5 with f(1) and g₂ as unknowns. The gauge mode λ = 1 is recovered at every d.
+- **Two precisions:** λ₁, f₁′(0), f₁′(1) and f₁(1) agree to the 55 printed digits of the 60-digit run. The largest difference is 4.7×10⁻⁵⁵ in λ₁. This is two precisions agreeing, not an enclosure.
+- **Published values:** the BCT00 and BBM17 rows at d = 3–6 agree to the quoted digits. So do the SIGMA.md flat-branch rows at d = 6.125–6.875, which come from an independent code. 32 of 35 comparison rows pass outright; the other three are known differences explained below.
+- **Subagent approval:** no subagent was used.
+
+**Findings**
+- **d = 5:** λ₁ = 3 to better than 10⁻⁷⁵, and f₁′(1) = 0.
+- **d → 7:** λ₁ falls from 6.3336 and meets the cone pole (d−3)/2 at d = 7, while f₁′(0) grows from 7.57 to 16.4. This is evidence up to d = 6.99 only. The solver does not go to d = 7.
+- **Mode count:** the winding count is 2 for f₁ at d = 3, 4, 4.5, 5, 6, 6.5, 6.875 and 6.9375. It is 1 for f₀ at d = 3, 4, 4.5, 5 and 6. This is a 30-digit numerical count, not a proof.
+
+**Controls**
+- The mutated profile fails the f₀ check at every d tried (3, 3.5, 4, 5, 6, 6.5).
+- With the same mutation λ₁(5) moves from 3 to 2.96.
+- The published-value check and the two-precision check each exit 1 on a deliberately wrong input.
+- An independent scipy shooting code agrees on λ₁ to 7×10⁻¹³–3×10⁻¹¹ at d = 3.25–4.5. It is only good to 10⁻⁷–10⁻⁶ at d = 5.5 and 6.
+- `check_numbers.py --selftest` exits 0.
+- Every run stayed under 20 minutes (longest chunk 8 m 25 s) and used at most 4 processes.
+
+**Where the task's premise did not hold**
+- **Extra unknown:** f(1) is not an extra unknown for d > 3. Because (d−3)f′(1) = (d−1) sin 2f(1)/2, one parameter b = f′(1) fixes f(1) at every d except d = 5. Only d = 5 needs f(1) and g₂ as unknowns, because the series at r = 1 is resonant there.
+- **Pilot agreement:** the pilot's "3e-51" for 60 against 80 digits does not reproduce. At the pilot's settings the gap is 1.9×10⁻⁵⁰ in λ₁. The unmodified script gives the same digits, so this is the script's own behavior and not caused by my edits.
+- **Pilot raw files:** the pilot's raw files are not in the local raw-data clone, so I compared against the 47-decimal string in `notes/HARMONY.md`.
+- **SIGMA.md d = 5 row:** its 7.821194 and 3.0000002 are the mean of D = 6 ± 10⁻³, off the resonance. Averaging this solver at d = 4.999 and 5.001 gives 7.8211936 and 3.00000019. The exact solve gives 7.8211927 and 3.
+- **BCT00:** its f₁′(0) = 21.757413 differs from ours (…414); `notes/HARMONY.md` already records this.
+
+**For t5**
+- Changed files in `~/wac25`, all uncommitted: `wavemap_ss.py` and `notes/HARMONY.md` (+57 lines) are modified. `wavemap_scan.py` and `wavemap_ode_check.py` are new.
+- The `harmony-sprite/magnetism/` folder name cited in the new `notes/HARMONY.md` block is my guess. Rename it in the text if you push the output elsewhere.
+- I removed one scratch file of my own, `scan30/seed30_a.jsonl`, with `rm -f` instead of moving it aside; the report says so.
+exit 0

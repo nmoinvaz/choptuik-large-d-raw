@@ -1,0 +1,112 @@
+
+$ python /home/sprite/outac25/acc/compare_pilot.py
+pilot decimals: 47
+|lam60 - pilot| = 4.38e-48  |lam80 - pilot| = 4.36e-48 (pilot truncated at 47 decimals: <= 1e-47 expected)
+|lam60 - lam80| = 1.91e-50  |a60 - a80| = 5.43e-50 (pilot reports 3e-51)
+|a80 - pilot f1'(0)| = 4.62e-48
+ACCEPTANCE d = 3: pass
+exit 0
+
+$ python /home/sprite/outac25/acc/compare_orig.py
+60/170 strings identical: True (lambda1 6.3336253256194558097512028036...)
+80/240 strings identical: True (lambda1 6.3336253256194558097512028036...)
+exit 0
+
+$ python solver/harmony/magnetism/wavemap_scan.py compare /home/sprite/outac25/run60/all60.jsonl /home/sprite/outac25/run80/all80.jsonl --thresh=1e-50
+d        lam_1      |dlam|      |da|        |db|        |dc|        controls
+3.0      6.3336253  4.65e-55    3.97e-54    1.6e-56     4.87e-55    [True, True, True, True] ok
+3.1      5.9645384  1.64e-55    2.83e-54    1.09e-56    3.74e-55    [True, True, True, True] ok
+3.25     5.493357   4.29e-55    3.33e-54    3.57e-56    9.34e-56    [True, True, True, True] ok
+3.5      4.8690898  2.28e-55    2.47e-54    4.16e-57    7.86e-56    [True, True, True, True] ok
+3.75     4.3853784  4.06e-55    3.28e-54    2.38e-56    3.58e-55    [True, True, True, True] ok
+4.0      3.9988317  4.51e-55    6.81e-55    2.78e-56    1.38e-55    [True, True, True, True] ok
+4.25     3.682356   2.31e-55    1.35e-55    4.18e-57    7.9e-56     [True, True, True, True] ok
+4.5      3.4180427  2.95e-56    7.58e-56    1.02e-57    2.04e-55    [True, True, True, True] ok
+4.75     3.1935341  3.31e-55    4.03e-55    2.24e-57    4.19e-55    [True, True, True, True] ok
+5.0      3.0        0.0         3.67e-55    1.14e-61    4.87e-55    [True, True, True, True] ok
+5.25     2.8309356  1.03e-55    3.48e-55    3.91e-57    5.75e-57    [True, True, True, True] ok
+5.5      2.6814084  3.43e-56    2.87e-55    1.23e-59    3.21e-55    [True, True, True, True] ok
+5.75     2.5475586  2.12e-55    3.74e-55    2.61e-57    1.74e-55    [True, True, True, True] ok
+6.0      2.4262393  2.16e-55    2.27e-56    4.16e-58    3.76e-55    [True, True, True, True] ok
+6.1      2.3806     2.45e-55    3.95e-55    4.6e-57     6.9e-56     [True, True, True, True] ok
+6.125    2.3694153  2.95e-55    4.26e-55    1.94e-57    3.43e-55    [True, True, True, True] ok
+6.25     2.3147101  3.94e-55    1.36e-55    1.9e-57     3.79e-55    [True, True, True, True] ok
+6.5      2.2102589  4.54e-55    2.1e-55     4.74e-57    4.42e-55    [True, True, True, True] ok
+6.75     2.1093193  1.14e-55    4.83e-55    4.26e-57    2.72e-55    [True, True, True, True] ok
+6.875    2.0579227  6.49e-56    2.03e-55    3.22e-57    2.12e-55    [True, True, True, True] ok
+6.9375   2.0308187  1.6e-55     3.79e-54    1.82e-57    4.0e-55     [True, True, True, True] ok
+6.96875  2.0163549  3.15e-55    3.18e-54    1.66e-57    8.75e-56    [True, True, True, True] ok
+6.984375 2.0086311  4.5e-55     1.66e-55    2.82e-57    4.06e-55    [True, True, True, True] ok
+6.9921875 2.0045252  2.81e-55    3.46e-54    1.6e-57     3.9e-55     [True, True, True, True] ok
+exit 0
+
+$ python /home/sprite/outac25/controls/summarize.py
+run60/all60.jsonl : 24 f0 records, control_f0 true in 24; 24 f1 records, control_gauge true in 24
+   planted f0: max |a-exact| 4.33e-55, max |b-exact| 4.9e-56 (d = 5 only: |c-exact| 3.42e-55, |g2-exact| 6.98e-57); pass level 1.0e-30
+   gauge lam = 1, left solution vs r f'/f'(0): max over f0 4.74e-61, over f1 3.83e-60; W(1) (d != 5): max f0 3.57e-56, f1 3.67e-59
+   profile mismatch at a second matching point (r = 0.6): max f1 3.51e-60; d = 5 solvability residual max 3.11e-61
+   Im lambda_1 max 0.0
+run80/all80.jsonl : 24 f0 records, control_f0 true in 24; 24 f1 records, control_gauge true in 24
+   planted f0: max |a-exact| 4.84e-75, max |b-exact| 4.94e-76 (d = 5 only: |c-exact| 2.07e-75, |g2-exact| 4.0e-76); pass level 1.0e-40
+   gauge lam = 1, left solution vs r f'/f'(0): max over f0 3.8e-81, over f1 3.75e-80; W(1) (d != 5): max f0 2.84e-76, f1 3.65e-79
+   profile mismatch at a second matching point (r = 0.6): max f1 2.81e-80; d = 5 solvability residual max 4.22e-81
+   Im lambda_1 max 0.0
+exit 0
+
+$ python solver/harmony/magnetism/wavemap_scan.py published /home/sprite/outac25/run80/all80.jsonl
+d       quantity quoted      source     |ours-quoted| within half a last digit
+3       a        21.757413   BCT00      1.18e-6     NO (known)
+3       b        -0.305664   BCT00      4.11e-7     yes
+3       lambda1  6.333625    BCT00      3.26e-7     yes
+3       a        21.757414   sigma_css  1.82e-7     yes
+3       lambda1  6.3336253   sigma_css  2.56e-8     yes
+4       a        10.9953     BBM17      8.49e-7     yes
+4       c        1.60634     BBM17      2.01e-6     yes
+4       b        -0.10654    BBM17      4.79e-6     yes
+4       lambda1  3.99883     BBM17      1.72e-6     yes
+4       a        10.995299   sigma_css  1.51e-7     yes
+4       c        1.606338    sigma_css  1.44e-8     yes
+4       b        -0.106535   sigma_css  2.06e-7     yes
+4       lambda1  3.9988317   sigma_css  1.73e-8     yes
+5       a        7.82119     BBM17      2.7e-6      yes
+5       lambda1  3           BBM17      0.0         yes
+5       a        7.821194    sigma_css  1.3e-6      NO (known)
+5       lambda1  3.0000002   sigma_css  2.0e-7      NO (known)
+6       a        6.71508     BBM17      4.67e-6     yes
+6       c        1.53534     BBM17      4.69e-6     yes
+6       b        0.059052    BBM17      1.63e-7     yes
+6       lambda1  2.42624     BBM17      7.05e-7     yes
+6       a        6.715075    sigma_css  3.34e-7     yes
+6       c        1.535335    sigma_css  3.09e-7     yes
+6       b        0.059052    sigma_css  1.63e-7     yes
+6       lambda1  2.4262393   sigma_css  4.8e-9      yes
+6.125   a        6.6900      sigma_css  2.51e-5     yes
+6.125   lambda1  2.36942     sigma_css  4.75e-6     yes
+6.25    a        6.7008      sigma_css  2.47e-5     yes
+6.25    lambda1  2.31471     sigma_css  9.13e-8     yes
+6.5     a        6.8846      sigma_css  2.64e-5     yes
+6.5     lambda1  2.21026     sigma_css  1.15e-6     yes
+6.75    a        7.5709      sigma_css  1.98e-5     yes
+6.75    lambda1  2.10932     sigma_css  7.43e-7     yes
+6.875   a        8.6192      sigma_css  2.37e-5     yes
+6.875   lambda1  2.05792     sigma_css  2.65e-6     yes
+exit 0
+
+# controls that must fail (exit 1 expected)
+
+$ python solver/harmony/magnetism/wavemap_scan.py published /home/sprite/outac25/scan30/mutated_d4.jsonl
+d       quantity quoted      source     |ours-quoted| within half a last digit
+4       a        10.9953     BBM17      0.284       NO
+4       c        1.60634     BBM17      0.000678    NO
+4       b        -0.10654    BBM17      0.00312     NO
+4       lambda1  3.99883     BBM17      0.0598      NO
+4       a        10.995299   sigma_css  0.284       NO
+4       c        1.606338    sigma_css  0.00068     NO
+4       b        -0.106535   sigma_css  0.00312     NO
+4       lambda1  3.9988317   sigma_css  0.0598      NO
+exit 1
+
+$ python solver/harmony/magnetism/wavemap_scan.py compare /home/sprite/outac25/controls/shortN_80_150_d4.5.jsonl /home/sprite/outac25/controls/ref80_d4.5.jsonl --thresh=1e-50
+d        lam_1      |dlam|      |da|        |db|        |dc|        controls
+4.5      3.4180427  2.08e-44    4.18e-47    2.91e-47    1.25e-47    [None, None, True, True] FAIL
+exit 1
