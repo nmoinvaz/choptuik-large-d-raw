@@ -440,3 +440,42 @@ Power: log10 sigma = a + p log10(D - 3). Exp: log10 sigma = a + b / (D - 3), sig
 So the normalization is the same here (unit 2-norm of the z vector), not different. This is not an independent check: both are the same weak-subspace code (`hpkernel.driver.weak_subspace`) on the same state and Jacobian, so it shows only that the state and the iteration reproduce, which they do to 1e-14.
 
 Predictions scored in `desk/pred_weak_k3.md`: all five right (the 0.02 allowance in 4 by 0.0001).
+
+## Order (k4): the factor 2e5 at D 3.0220 between M 320 and M 384 (#1217; 06:54 to 07:05 UTC, no run)
+
+Premise check first: all three states were already measured at D 3.0220 in orders (e) and (g) with the same tool, settings and controls (`weak_dir.py --w 8 --threads 14`), so k4 ran nothing new. Nothing was predicted: the numbers existed (a prediction made now would only restate them). The reading is t5's, written before: (a) vs (c) separates the chart, (b) vs (c) separates M. One correction to the order: (a) is not k2's state. k2's designed state is D 3.0280; the D 3.0220 M 384 designed state is dh610's `rn384_D3.0220_M384.npz` (order (g)'s B).
+
+| | state file | M | |F|_2 | sigma_1 | sigma_2 | sigma_3 | sigma_4 |
+|---|---|---|---|---|---|---|---|
+| (a) | `inputs/spectra/rn384_D3.0220_M384.npz` (converged) | 384 | 9.9e-13 | 8.330e-13 | 8.253e-13 | 5.105e-11 | 5.133e-11 |
+| (b) | `inputs/spectra/mq_D3.0220_M320.npz` (k3's) | 320 | 9.4e-17 | 1.516e-7 | 1.529e-7 | 2.121e-7 | 2.129e-7 |
+| (c) | `states/seed_rn_D3.0220_M384.npz` = (b) resampled, one residual, no Newton | 384 | 1.7e-3 | 8.324e-13 | 8.318e-13 | 5.138e-11 | 5.145e-11 |
+
+The tool factors an unconverged state (it computes the f64 LU of the Jacobian at the given z); (c) is such a state. Its resample is `tools/build_seed_nh.py`, exact (hpkernel `resample_z` method exact for z; h and hp by zero-padded FFT; Delta kept). Up-sampling was not touched by the later `trig` fix (README, section 3: z, h, hp bit for bit equal after the fix).
+
+Chart and plan (`tools/k4_cmp.py`, `out/k4_cmp.json`): all three are the same designed chart and plan. Plan = nodes (20), segs, valley [0.005, 0.02], design, kmax 80, match_node, kfreeze, A, kappa, kc, ks, kt: equal for A, B and C (the only plan fields that differ are M, z and Delta). h and hp: relative difference of the harmonics |q| <= 80 between any two of A, B, C is at most 3.3e-16. K 20 node blocks (n = 1 + M(4 + 4K) layout with the 2M centre, 4M node blocks, 2M horizon, Delta). The chart is not a variable among the three; only M (and, for (a) against (c), Newton convergence) differs.
+
+| state | weakest vector: block, field | top harmonics k (of M) | k quantiles 10/50/90 | Delta amplitude (sqrt of the squared fraction) |
+|---|---|---|---|---|
+| (a) | centre block 0 (odd) 1 - 1.3e-7 of the norm squared in the centre; nodes 1.3e-7, horizon 4.9e-10 | 363, 365, 379, 381 | 345 / 365 / 381 | 1.7e-13 |
+| (b) | centre block 0 (odd); nodes 1.5e-7, horizon 5.4e-10 | 313, 311, 315, 309 | 305 / 311 / 317 | 6.6e-13 |
+| (c) | centre block 0 (odd); nodes 1.3e-7, horizon 4.9e-10 | 363, 365, 379, 381 | 345 / 365 / 381 | 2.2e-9 |
+
+Readings (the two the order set):
+1. (a) vs (c), same M, same chart, converged against 1.7e-3 off: sigma_1 8.330e-13 against 8.324e-13, sigma_3,4 5.1e-11 for both, the same harmonics. The vectors overlap |cos| 0.945 (and 0.33 to the partner of the pair, so the pair rotates within itself; the rows 3 and 4 pair at 0.87 and 0.49 likewise). The chart is not the cause, and neither is convergence of the state: z differs by 1.2e-3 relative (max 1.6) between (a) and (c), yet sigma barely moves.
+2. (b) vs (c), same chart, M 320 against 384, the state the same function: sigma_1 1.516e-7 against 8.3e-13, a factor 1.8e5. M is the cause. The weakest harmonic moves with M: median k 311 of 320 against 365 of 384, both at 0.95 to 0.97 of M, the band edge. So the band-edge centre odd-field harmonics are the weakest at both M, and their sigma falls by 1.8e5 in going from 320 to 384 at one D, one chart and one function.
+
+Reconciling k2 and k3: there is no conflict between them, they are at different M. The D dependence of sigma_1 has opposite sign at the two M (all stored runs, same tool):
+
+| M | D | sigma_1 | state |
+|---|---|---|---|
+| 320 | 3.0220, 3.0200, 3.0150, 3.0140, 3.0130, 3.0120 | 1.52e-7, 2.13e-7, 5.10e-7, 6.00e-7, 7.09e-7, 8.23e-7 | converged; rises as D falls |
+| 384 | 3.0320 (fixed tilt, |F| 2.7e-7) | 1.33e-8 | not converged to 1e-14 |
+| 384 | 3.0280 (designed, k2) | 2.17e-9 | converged |
+| 384 | 3.0220 (designed, (a)) | 8.33e-13 | converged |
+| 384 | 3.0140 (designed seed, |F| 1e-2) | 2.78e-15 | seed, not converged |
+
+At M 384 sigma_1 falls as D falls (2.17e-9 at 3.0280 to 8.3e-13 at 3.0220, a factor 2600 in a D - 3 ratio 1.27), at M 320 it rises. So "the near-singular direction follows D, not the chart" is supported only within M 384 (k2: chart changes between 3.0320 and 3.0280 with sigma monotone in D). Across M the D law is not shared, and M alone moves sigma_1 by 1.8e5 at one D. The M 320 law of k3 is not an extrapolation of the M 384 one. The M 384 D law has 4 points (2 converged to 1e-14, 1 at |F| 2.7e-7, 1 seed): not fitted here, since its points are different states and charts.
+
+Caveats: (a) and (c) share the weak-subspace code and the Jacobian code with (b) (same tool: not independent of each other). The cosines between (a) and (c) are of two different states at the same M. There is no independent M 352 point or Newton-converged state between 320 and 384 in the repository, so how sigma_1 goes with M between them (a power of M, a threshold) is not measured.
+Mutation control: `k4_cmp.py --mutate` (1e-6 added to one entry of (a)'s h) raises the (a) vs (c) h difference from 3e-16 to 1.4e-5 and exits 1; without it the script exits 0.
