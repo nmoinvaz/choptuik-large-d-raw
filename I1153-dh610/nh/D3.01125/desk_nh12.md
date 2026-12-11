@@ -46,3 +46,17 @@ Plan on the predicted state 1583 steps (1740, 1670 to 1800: **missed**, below; c
 The plain control scales as the hold change to a high power (6.9e4 at change 4.2e-3, 4.95e9 at 8.25e-3, 3.6e8 at 7.6e-3 of 3.0120): my linear scaling was the cause. First miss of the plain control (3.0120, 3.0115 hit); not a stop.
 Pilot started 03:08 UTC (unit i1153nh12p, hard stop 09:08). Forecast for the next point from K3 1.294e7 (3.0115) and 1.739e7 (3.01125), +4.45e6 per 0.00025: half step 3.0110 (P3 1.25e-10) K3 2.18e7, start |F| 2.7e-3;
 full step 3.01075 from 3.01125 (P3 4.69e-10) K3 2.63e7, start |F| 1.2e-2 (below the 1.5e-2 gate by a thin margin).
+
+## Calls (measured as they land)
+
+Call 1 (03:26:53): |F| 4.08e-03 -> 1.07e-03 (1.0e-5, 5e-6 to 2.7e-5: **missed**, above by 40x the top; cut 3.8), c1 = |F1|/|F0|^2 = 64 (0.74 at the last two points; predicted 0.8), max|dz| 1.83, dDelta -6.54e-7,
+Delta 2.0841501654861649, call time 1095 s (1195, 1160 to 1240: **missed**, short; 1583 steps against 1765). A cut under 10 with max|dz| far above floor_dz 1e-12 is not a floor, the run goes on.
+Delta0 - Delta after call 1 = 6.535e-7, K 2788 (4780): call 1 has taken 58% of the predicted total 1.12e-6, so Newton is not yet in its quadratic regime at this start.
+Prediction 4b (after call 1): |F| after call 2 c2 |F1|^2 = 1.1e-6 c2, c2 not known (1.8e3 at 3.0115, and c1 was 64 here): **3e-4 (3e-5 to 1e-3)**, its original range 1e-7 to 5e-6 is out of reach unless c2 < 4.
+Call 2 time 1100 s (1050 to 1150). The stop rule (call 2 above 5e-6 as well) will fire if call 2 ends above 5e-6; I read that as the stop at 03:45 UTC.
+
+Call 2 (03:45:33): |F| 1.07e-03 -> 2.53e-05 (cut 42; max|dz| 6.16e-2), c2 = 22.1 (7e3, 1.5e3 to 3e4: **missed** below; 3.0115 had 1790). |F| after call 2 against the written prediction 7.6e-7 (1e-7 to 5e-6):
+**missed above** (5x the top); against the revised 3e-4 (3e-5 to 1e-3) it is just below the bottom, in our favour. Delta 2.0841496857496713 (dDelta -4.80e-7): Delta0 - Delta = 1.1333e-6, K 4835
+(1.12e-6, 1.106e-6 to 1.134e-6: hit, top of the range). Call time 1108 s (1100, 1050 to 1150: hit).
+Stop rule (t5, 01:46 UTC): the half step missed |F| above its written range after call 1 and after call 2. The march stops here: no 3.0110 build. D 3.01125 itself is converging (c2 22, cut 42, quadratic regime), so its pilot goes on.
+Prediction 4c (after call 2): |F| after call 3 c3 |F2|^2 = 6.4e-10 c3, c3 from 1 to 200: **5e-9 (6e-10 to 1e-7)**; call 3 ends 04:04 UTC. Converged at call 4 p 0.2 (|F4| < 1e-20 needs c4 < 1e-1 of..), call 5 p 0.65, 6 or more p 0.15.
