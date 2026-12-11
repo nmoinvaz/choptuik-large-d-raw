@@ -49,3 +49,38 @@ Delta0 from the M 512 series (march_rn --delta0 series); (C) cubic through 3.022
 | (D) against (C) | within 10%: P 0.7 |
 Rule: run the first D whose best start |F| is at or below 1e-2, largest step first, with the predictor that gave it. If the largest such step is
 3e-4 in D or less (about 37 steps to 3.0109), stop after the first converged step and report the step size and cost per step.
+
+## Predictor test, results and the next builds (22:04 UTC)
+Scores. Start |F| (max): 3.0195 parabola+hold, quad Delta0 8.634e-2; series 8.664e-2 (forecast within 10%: hit). 3.0207: 2.544e-2 quad, 2.546e-2 series (forecast 2.8e-2: hit).
+Cubic z4 (3.022/24/26/28), 3.0195: 6.709e-2 series, 6.696e-2 quad (forecast 3e-2, range 5e-3..2e-1: inside, off by 2x; P(<1e-2) 0.3: none). 3.0207: 1.728e-2 series, 1.715e-2 quad
+(forecast 8e-3, range 1.5e-3..6e-2: inside, 2x high; P(<1e-2) 0.55: no). (D) cubic quad against (C) series: within 1% (forecast 10%: hit).
+Block carrying the start (blockF.py, parabola, 3.0195): block 6 max 8.6e-2 (26% of |F|_2^2) and block 7 (63%); block 6 is the node segment x 0.0025..0.005, block 7 x 0.005..0.02.
+Forecast "block 0 or horizon block P 0.6": missed; "a valley node block (6 or 7) P 0.3": hit. The cubic leaves block 6 at 6.7e-2 (54%) and cuts block 7 from 3.9e-2 to 1.35e-2 (39%).
+Cubic against parabola: 3.0195 -22%, 3.0207 -32%. The phase row and the Delta0 choice are not among the four largest blocks.
+Fit of the cubic's start: |F| = c delta^p with delta = 3.022 - D gives p 1.9 (two points, 3.0195 and 3.0207), c 1.0e4. It reaches 1e-2 at delta 9.9e-4 (D 3.0210).
+Next builds, cubic with quad Delta0 and hold k 60, 4 threads each in parallel:
+| D | forecast start max|F| |
+|---|---|
+| 3.0211 | 8e-3 (5e-3 .. 1.5e-2); P(<=1e-2) 0.65 |
+| 3.0210 | 1.0e-2 (6e-3 .. 1.7e-2); P(<=1e-2) 0.5 |
+Rule: run the lowest D whose build is at or below 1e-2 (first 3.0210, else 3.0211), pilot.py from there, one converged step, then the cost report if the step is 1e-3 or less
+(about 11 steps to 3.0109 then, with equal-spaced anchors from the second step on, which should let the step grow).
+
+## Shift in ln x, stored states only (shift_diag.py, 3.022/3.024/3.026/3.028)
+Per node i (x_i), delta of z(D_b) - z(D_a) = delta dw/dln x over p/x, m/x, a, c on all theta points; w differentiated by the 3-point formula across the nodes.
+Result (shift_3.022-3.028.md): the share of the step explained is 0.03-0.07 at nodes 1-6 (x 1.6e-4..5e-3), 0.33-0.35 at node 7 (x 0.02), 0.45-0.52 at node 8 (x 0.05), below 0.1 beyond.
+Delta is regular at nodes 7-8 (-0.0161, -0.0168, -0.0177 and -0.0101, -0.0098, -0.0096 per 0.002 in D) but its sign changes with x (+ below x 6e-4, - from 2.5e-3 to 0.1, + above 0.3), so not one translation.
+The parabola's leave-one-out error at 3.022 is explained at most 0.10 (node 4), 0.012-0.014 at nodes 5-6. A shifting predictor would not cut block 6.
+Controls: selftest plants a known shift and recovers it to 1%; --mutate=lin (g from x, not ln x) fails with exit 1.
+
+## First step: D 3.0211 (cubic, quad Delta0, hold k 60), forecasts before the call
+Builds: 3.0210 start 1.071e-2 (forecast 1.0e-2; block 6 carries 0.58 of |F|_2^2, block 7 0.35), 3.0211 start 8.956e-3 (forecast 8e-3; inside range 5e-3..1.5e-2). 3.0211 is under the 1e-2 gate, step 9e-4 from 3.022.
+Forecasts, written before the first M 384 call (8 threads, nice 10):
+| quantity | forecast | range |
+|---|---|---|
+| calls to converge (|F| < 1e-12 or floor cut) | 3 | 2..4 |
+| |F| after call 1 | 2e-4 | 3e-5..2e-3 |
+| time per call | 75 min | 65..95 min |
+| total, converged step | 3.8 h | 2.2..5.5 h |
+| top band p1 .95-1 at 3.0211 | 0.0075*1.4^(0.0009/0.002)=8.7e-3 | 7.5e-3..1.1e-2 |
+Stop rules: |F| after call 1 above 5e-3, or a 4th call needed, or the top band above 0.05: stop and report. 8 h cap starts at the first call.
