@@ -1,0 +1,41 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+All four steps are done and `~/out1201b/REPORT.md` is written, at 08:16 UTC, about 1.5 h in. Nothing was committed, pushed or posted. The worktree has one new untracked file, `solver/lowd_law/summary_today.py`, and nothing tracked was edited. All checks exited as expected, apart from the two flagged below, which exited 1 and failed their bars.
+
+**Criteria and reproduction**
+- `CRITERIA.md` was written at 06:58:34 UTC, before any fit of today's table. mm5's models, windows, weightings and rule are unchanged.
+- The report's `real_C.json` and its planted rates (65/24/79 %) reproduce exactly on this sprite.
+
+**Planted truths**
+- Identification is 100 % for F, P and Q in all five windows on today's grid. Today's real-data runs on today's table (below) give 15 of 15 cells reading finite.
+
+**Blind check**
+- mm5's stored F (window 0.05, model C) misses the 14 new D (3.01125 to 3.019) by 5.1e-5 falling to 4.7e-7, always below the measurement.
+- That is 0.21 to 0.03 of the stored spread, 8.9 to 0.8 σ_C and 0.09 to 0.008 σ_S. The measurement lies above all stored fits at 13 of 14 D.
+- The report's older F fails the same bar at all 14.
+
+**Today's table**
+- The verdict word is "finite limit", 15 of 15 cells under every weighting.
+- It is not validated as a discriminating verdict. The power-law flip control fails again, with 0 of 3 seeds reading "power" (mm5 had 1 of 3). The cause is the same: P's planted identification at window 0.2 is 0.31.
+- The fits do separate the laws:
+  - P's best fit sits on its lower bound p = 0.02.
+  - Its χ² is 2.0e4 against 9.4 for F on 39 rows, model C.
+  - Ecker's ε^0.15 curve lies 0.106 below the measurement at D 3.01125.
+- Δ(3) is not measured. The finite families give 1.82 to 2.13 over fit choices, and each update has moved it up. The planted refits are biased low.
+- The decisive D:
+  - mm5's rule is saturated. Identification is already 100 % with no extra point, and the grid's first point passes.
+  - Cutting today's rows instead, identification first meets 90 % with rows to D 3.020 and is stable from D 3.014 down.
+
+**Disagreements with the premise (full list in the report)**
+- The tilted CSV has no err or err-kind column. I used mm5's R/C/S errors.
+- The independent mpmath recomputation failed its registered tolerance (LOO 1.7e-5 relative against 1e-6) at condition numbers of 1e10 to 1e11. A rounding-floor test added after the miss explains it; the report says so.
+
+I added two labelled addenda to `CRITERIA.md` (07:56 and 08:13 UTC) after reading the primary results: a truncation study, and a 300-draw robustness check of it. Their results are in the report, with the K-scan and extra-point supplements.
+
+The report also has the README text I propose. I did not edit `README.md`.
+
+Files are in `~/out1201b`:
+- REPORT.md
+- CRITERIA.md
+- CHECKS.txt
+- README.md
+exit 0

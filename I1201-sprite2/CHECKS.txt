@@ -1,0 +1,249 @@
+### R1 table: sprite mode byte-identical
+$ cmp /home/sprite/out1201b/tables/delta_table_sprite.csv /home/sprite/out1201b/inputs/I1200-sprite/results/delta_table.csv
+exit 0
+
+### R1 part2 real on the report's table vs the report's real_C.json (windows 0.05, 0.1)
+$ python /home/sprite/out1201b/scripts/compare_real.py /home/sprite/out1201b/R1/real_C_sprite.json /home/sprite/out1201b/inputs/I1200-sprite/results/p2/real_C.json
+exit 0
+window 0.05: verdict new finite old finite ok
+  F: K new 6 old 6 j None/None ok
+     LOO rel diff 0.00e+00 ok
+     pred 3.02: diff 0.00e+00 (tol 1e-09) ok
+     pred 3.01: diff 0.00e+00 (tol 1e-09) ok
+     pred 3.0: diff 0.00e+00 (tol 1e-09) ok
+  P: K new 6 old 6 j None/None ok
+     LOO rel diff 0.00e+00 ok
+     theta diff 0.00e+00 (tol 1e-07) ok
+     pred 3.02: diff 0.00e+00 (tol 1e-09) ok
+     pred 3.01: diff 0.00e+00 (tol 1e-09) ok
+     pred 3.0: diff 0.00e+00 (tol 1e-09) ok
+  Q: K new 4 old 4 j None/None ok
+     LOO rel diff 0.00e+00 ok
+     theta diff 0.00e+00 (tol 1e-07) ok
+     pred 3.02: diff 0.00e+00 (tol 1e-06) ok
+     pred 3.01: diff 0.00e+00 (tol 1e-06) ok
+     pred 3.0: diff 0.00e+00 (tol 1e-06) ok
+  L: K new 8 old 8 j 4/4 ok
+     LOO rel diff 0.00e+00 ok
+     pred 3.02: diff 0.00e+00 (tol 1e-09) ok
+     pred 3.01: diff 0.00e+00 (tol 1e-09) ok
+     pred 3.0: diff 0.00e+00 (tol 1e-09) ok
+window 0.1: verdict new finite old finite ok
+  F: K new 8 old 8 j None/None ok
+     LOO rel diff 0.00e+00 ok
+     pred 3.02: diff 0.00e+00 (tol 1e-09) ok
+     pred 3.01: diff 0.00e+00 (tol 1e-09) ok
+     pred 3.0: diff 0.00e+00 (tol 1e-09) ok
+  P: K new 6 old 6 j None/None ok
+     LOO rel diff 0.00e+00 ok
+     theta diff 0.00e+00 (tol 1e-07) ok
+     pred 3.02: diff 0.00e+00 (tol 1e-09) ok
+     pred 3.01: diff 0.00e+00 (tol 1e-09) ok
+     pred 3.0: diff 0.00e+00 (tol 1e-09) ok
+  Q: K new 5 old 5 j None/None ok
+     LOO rel diff 0.00e+00 ok
+     theta diff 0.00e+00 (tol 1e-07) ok
+     pred 3.02: diff 0.00e+00 (tol 1e-06) ok
+     pred 3.01: diff 0.00e+00 (tol 1e-06) ok
+     pred 3.0: diff 0.00e+00 (tol 1e-06) ok
+  L: K new 8 old 8 j 1/1 ok
+     LOO rel diff 0.00e+00 ok
+     pred 3.02: diff 0.00e+00 (tol 1e-09) ok
+     pred 3.01: diff 0.00e+00 (tol 1e-09) ok
+     pred 3.0: diff 0.00e+00 (tol 1e-09) ok
+TOTAL failures: 0
+
+### R1 control: same comparison against the report's swap mutant (must exit 1)
+$ python /home/sprite/out1201b/scripts/compare_real.py /home/sprite/out1201b/R1/real_C_sprite.json /home/sprite/out1201b/inputs/I1200-sprite/results/p2/real_C_mut_swap.json
+exit 1
+window 0.05: verdict new finite old undecided FAIL
+  F: K new 6 old 2 j None/None FAIL
+     LOO rel diff 1.00e+00 FAIL
+     pred 3.02: diff 8.76e-02 (tol 1e-09) FAIL
+     pred 3.01: diff 2.54e-01 (tol 1e-09) FAIL
+     pred 3.0: diff 1.11e+00 (tol 1e-09) FAIL
+  P: K new 6 old 0 j None/None FAIL
+     LOO rel diff 1.00e+00 FAIL
+     theta diff 1.17e-01 (tol 1e-07) FAIL
+     pred 3.02: diff 1.87e-02 (tol 1e-09) FAIL
+     pred 3.01: diff 8.03e-02 (tol 1e-09) FAIL
+     pred 3.0: diff 0.00e+00 (tol 1e-09) ok
+  Q: K new 4 old 0 j None/None FAIL
+     LOO rel diff 1.00e+00 FAIL
+     theta diff 6.92e-01 (tol 1e-07) FAIL
+     pred 3.02: diff 2.68e-02 (tol 1e-06) FAIL
+     pred 3.01: diff 1.09e-01 (tol 1e-06) FAIL
+     pred 3.0: diff 6.17e+00 (tol 1e-06) FAIL
+  L: K new 8 old 2 j 4/1 FAIL
+     LOO rel diff 1.00e+00 FAIL
+     pred 3.02: diff 8.46e-01 (tol 1e-09) FAIL
+     pred 3.01: diff 4.59e+00 (tol 1e-09) FAIL
+     pred 3.0: diff 3.47e+01 (tol 1e-09) FAIL
+window 0.1: verdict new finite old undecided FAIL
+  F: K new 8 old 2 j None/None FAIL
+     LOO rel diff 1.00e+00 FAIL
+     pred 3.02: diff 1.56e-02 (tol 1e-09) FAIL
+     pred 3.01: diff 5.11e-02 (tol 1e-09) FAIL
+     pred 3.0: diff 3.36e-01 (tol 1e-09) FAIL
+  P: K new 6 old 0 j None/None FAIL
+     LOO rel diff 1.00e+00 FAIL
+     theta diff 1.16e-01 (tol 1e-07) FAIL
+     pred 3.02: diff 3.26e-02 (tol 1e-09) FAIL
+     pred 3.01: diff 1.07e-01 (tol 1e-09) FAIL
+     pred 3.0: diff 0.00e+00 (tol 1e-09) ok
+  Q: K new 5 old 0 j None/None FAIL
+     LOO rel diff 1.00e+00 FAIL
+     theta diff 5.96e-01 (tol 1e-07) FAIL
+     pred 3.02: diff 3.90e-02 (tol 1e-06) FAIL
+     pred 3.01: diff 1.25e-01 (tol 1e-06) FAIL
+     pred 3.0: diff 2.55e+00 (tol 1e-06) FAIL
+  L: K new 8 old 2 j 1/1 FAIL
+     LOO rel diff 1.00e+00 FAIL
+     pred 3.02: diff 1.73e-01 (tol 1e-09) FAIL
+     pred 3.01: diff 5.84e-01 (tol 1e-09) FAIL
+     pred 3.0: diff 5.91e+00 (tol 1e-09) FAIL
+TOTAL failures: 44
+
+### R3 blind, mm5 rerun fits (primary)
+$ python /home/sprite/out1201b/scripts/blind_bars.py /home/sprite/out1201b/R3/blind_mm5.json /home/sprite/out1201b/R3/blind_mm5_shift.json
+exit 0
+D        meas        | F: diff       /spread  /sigR      /sigC   /sigS   inside | P diff/spread | Q diff/spread | L diff/spread
+3.01125  2.08414967 | -5.078e-05 -0.214 -5.08e+05 -8.88 -0.0888 False | -4.29e-04 -0.16 | -1.62e-04 -0.17 | -4.75e-05 -0.57
+3.0115   2.08796986 | -4.459e-05 -0.205 -4.46e+05 -8.32 -0.0832 False | -3.85e-04 -0.16 | -1.44e-04 -0.16 | -4.24e-05 -0.57
+3.012    2.09552407 | -3.430e-05 -0.187 -3.43e+05 -7.31 -0.0731 False | -3.11e-04 -0.14 | -1.14e-04 -0.15 | -3.37e-05 -0.55
+3.0125   2.10296644 | -2.632e-05 -0.170 -2.63e+05 -6.42 -0.0642 False | -2.51e-04 -0.13 | -8.97e-05 -0.13 | -2.68e-05 -0.53
+3.013    2.11030049 | -2.014e-05 -0.154 -2.01e+05 -5.63 -0.0563 False | -2.02e-04 -0.12 | -7.04e-05 -0.12 | -2.13e-05 -0.51
+3.0135   2.11752966 | -1.535e-05 -0.139 -1.54e+05 -4.94 -0.0494 False | -1.62e-04 -0.11 | -5.51e-05 -0.11 | -1.69e-05 -0.49
+3.014    2.12465725 | -1.166e-05 -0.125 -1.17e+05 -4.32 -0.0432 False | -1.29e-04 -0.10 | -4.29e-05 -0.09 | -1.33e-05 -0.47
+3.0145   2.13168646 | -8.805e-06 -0.112 -8.81e+04 -3.77 -0.0377 False | -1.03e-04 -0.09 | -3.33e-05 -0.08 | -1.05e-05 -0.45
+3.015    2.13862036 | -6.615e-06 -0.100 -6.62e+04 -3.28 -0.0328 False | -8.16e-05 -0.08 | -2.56e-05 -0.07 | -8.26e-06 -0.43
+3.0155   2.14546187 | -4.938e-06 -0.089 -4.94e+04 -2.85 -0.0285 False | -6.44e-05 -0.07 | -1.96e-05 -0.06 | -6.47e-06 -0.41
+3.016    2.15221381 | -3.659e-06 -0.078 -3.66e+04 -2.46 -0.0246 False | -5.06e-05 -0.06 | -1.49e-05 -0.06 | -5.04e-06 -0.38
+3.017    2.16545964 | -1.955e-06 -0.059 -1.96e+04 -1.79 -0.0179 False | -3.07e-05 -0.05 | -8.40e-06 -0.04 | -3.01e-06 -0.34
+3.018    2.17837801 | -9.966e-07 -0.042 -9.97e+03 -1.26 -0.0126 False | -1.81e-05 -0.04 | -4.52e-06 -0.03 | -1.75e-06 -0.29
+3.019    2.19098735 | -4.748e-07 -0.029 -4.75e+03 -0.84 -0.0084 True  | -1.03e-05 -0.03 | -2.27e-06 -0.02 | -9.84e-07 -0.24
+rows 14
+A1 (|F - meas| <= spread at all 14): rows over the spread = 0 -> PASS
+A2 (sign of F - meas negative at >= 12 of 14): negative at 14 -> PASS
+shift control: max |diff/sigma_C| 74.98 -> 194.1 -> PASS (raised)
+F diff (pred - meas) over fit choices, min..max, at each D:
+  3.01125  -2.482e-04 .. -1.137e-05
+  3.0115   -2.271e-04 .. -9.633e-06
+  3.012    -1.902e-04 .. -6.860e-06
+  3.0125   -1.595e-04 .. -4.852e-06
+  3.013    -1.339e-04 .. -3.405e-06
+  3.0135   -1.125e-04 .. -2.367e-06
+  3.014    -9.450e-05 .. -1.627e-06
+  3.0145   -7.944e-05 .. -1.105e-06
+  3.015    -6.679e-05 .. -7.390e-07
+  3.0155   -5.615e-05 .. -4.857e-07
+  3.016    -4.721e-05 .. -3.124e-07
+  3.017    -3.333e-05 .. -1.185e-07
+  3.018    -2.349e-05 .. -3.756e-08
+  3.019    -1.650e-05 .. +7.984e-10
+
+### R3 blind, the report's fits (12-05)
+$ python /home/sprite/out1201b/scripts/blind_bars.py /home/sprite/out1201b/R3/blind_report.json /home/sprite/out1201b/R3/blind_report_shift.json
+exit 1
+D        meas        | F: diff       /spread  /sigR      /sigC   /sigS   inside | P diff/spread | Q diff/spread | L diff/spread
+3.01125  2.08414967 | -2.504e-04 -2.176 -2.50e+06 -43.79 -0.4379 False | -6.01e-04 -0.24 | -4.42e-04 -0.56 | +2.64e-02 +1.00
+3.0115   2.08796986 | -2.273e-04 -2.159 -2.27e+06 -42.43 -0.4243 False | -5.45e-04 -0.24 | -4.03e-04 -0.55 | +2.34e-02 +1.00
+3.012    2.09552407 | -1.872e-04 -2.127 -1.87e+06 -39.89 -0.3989 False | -4.49e-04 -0.22 | -3.36e-04 -0.51 | +1.84e-02 +1.00
+3.0125   2.10296644 | -1.543e-04 -2.059 -1.54e+06 -37.60 -0.3760 False | -3.69e-04 -0.20 | -2.79e-04 -0.48 | +1.45e-02 +1.00
+3.013    2.11030049 | -1.270e-04 -1.959 -1.27e+06 -35.52 -0.3552 False | -3.03e-04 -0.19 | -2.32e-04 -0.46 | +1.14e-02 +1.00
+3.0135   2.11752966 | -1.045e-04 -1.863 -1.05e+06 -33.62 -0.3362 False | -2.49e-04 -0.18 | -1.93e-04 -0.43 | +8.93e-03 +1.00
+3.014    2.12465725 | -8.594e-05 -1.771 -8.59e+05 -31.87 -0.3187 False | -2.04e-04 -0.16 | -1.60e-04 -0.40 | +6.99e-03 +1.00
+3.0145   2.13168646 | -7.059e-05 -1.682 -7.06e+05 -30.25 -0.3025 False | -1.67e-04 -0.15 | -1.33e-04 -0.38 | +5.46e-03 +1.00
+3.015    2.13862036 | -5.790e-05 -1.595 -5.79e+05 -28.74 -0.2874 False | -1.36e-04 -0.14 | -1.10e-04 -0.36 | +4.25e-03 +1.00
+3.0155   2.14546187 | -4.742e-05 -1.512 -4.74e+05 -27.33 -0.2733 False | -1.11e-04 -0.13 | -9.10e-05 -0.34 | +3.30e-03 +1.00
+3.016    2.15221381 | -3.876e-05 -1.432 -3.88e+05 -26.01 -0.2601 False | -9.04e-05 -0.12 | -7.51e-05 -0.32 | +2.56e-03 +1.00
+3.017    2.16545964 | -2.575e-05 -1.279 -2.57e+05 -23.58 -0.2358 False | -5.93e-05 -0.10 | -5.07e-05 -0.28 | +1.52e-03 +0.99
+3.018    2.17837801 | -1.693e-05 -1.135 -1.69e+05 -21.38 -0.2138 False | -3.84e-05 -0.09 | -3.39e-05 -0.24 | +8.89e-04 +0.99
+3.019    2.19098735 | -1.100e-05 -1.000 -1.10e+05 -19.36 -0.1936 False | -2.45e-05 -0.07 | -2.24e-05 -0.21 | +5.10e-04 +0.99
+rows 14
+A1 (|F - meas| <= spread at all 14): rows over the spread = 14 -> FAIL
+A2 (sign of F - meas negative at >= 12 of 14): negative at 14 -> PASS
+shift control: max |diff/sigma_C| 4614 -> 4596 -> FAIL
+F diff (pred - meas) over fit choices, min..max, at each D:
+  3.01125  -2.575e-04 .. -1.424e-04
+  3.0115   -2.340e-04 .. -1.287e-04
+  3.012    -1.932e-04 .. -1.051e-04
+  3.0125   -1.608e-04 .. -8.590e-05
+  3.013    -1.350e-04 .. -7.019e-05
+  3.0135   -1.134e-04 .. -5.734e-05
+  3.014    -9.536e-05 .. -4.682e-05
+  3.0145   -8.019e-05 .. -3.821e-05
+  3.015    -6.744e-05 .. -3.115e-05
+  3.0155   -5.672e-05 .. -2.537e-05
+  3.016    -4.770e-05 .. -2.063e-05
+  3.017    -3.371e-05 .. -1.358e-05
+  3.018    -2.378e-05 .. -8.861e-06
+  3.019    -1.672e-05 .. -5.722e-06
+
+### R4 controls: swap and noerr
+$ python /home/sprite/out1201b/scripts/controls_check.py /home/sprite/out1201b/R4/added
+exit 0
+swap (rows 3.0475 and 3.062 swapped): LOO after / before
+  window 0.05: finite x2.64e+14, power x6.16e+10  bar >= 10 each: PASS
+  window 0.1: finite x1.8e+13, power x3.91e+07  bar >= 10 each: PASS
+noerr (sigma = 1e-6 on every row):
+  window 0.05: verdict finite (real finite); ratio(1e-6)/ratio(1e-3) - 1 = 3.99e-08  bars same word and < 1e-3: PASS
+  window 0.1: verdict finite (real finite); ratio(1e-6)/ratio(1e-3) - 1 = 5.04e-08  bars same word and < 1e-3: PASS
+failures: 0
+
+### R4 control of the check: swap file replaced by the unmutated real_C (must exit 1)
+$ python /home/sprite/out1201b/scripts/controls_check.py /home/sprite/out1201b/pilot/ctrlmut
+exit 1
+swap (rows 3.0475 and 3.062 swapped): LOO after / before
+  window 0.05: finite x1, power x1  bar >= 10 each: FAIL
+  window 0.1: finite x1, power x1  bar >= 10 each: FAIL
+noerr (sigma = 1e-6 on every row):
+  window 0.05: verdict finite (real finite); ratio(1e-6)/ratio(1e-3) - 1 = 3.99e-08  bars same word and < 1e-3: PASS
+  window 0.1: verdict finite (real finite); ratio(1e-6)/ratio(1e-3) - 1 = 5.04e-08  bars same word and < 1e-3: PASS
+failures: 2
+
+### R5 verdict-flip controls B1
+$ python /home/sprite/out1201b/scripts/flip_check.py /home/sprite/out1201b/R5 /home/sprite/out1201b/R4/added
+exit 1
+truth P seed 1: word undecided; cells finite/power/undecided 2/11/2; identification below 0.9 in the windows giving power: {'0.2': {'P': 0.31}}
+truth P seed 2: word undecided; cells finite/power/undecided 2/11/2; identification below 0.9 in the windows giving power: {'0.2': {'P': 0.31}}
+truth P seed 3: word undecided; cells finite/power/undecided 2/11/2; identification below 0.9 in the windows giving power: {'0.2': {'P': 0.31}}
+  truth P: 0 of 3 seeds read 'power'  bar 3 of 3: FAIL
+truth finite seed 1: word finite; cells finite/power/undecided 15/0/0; identification below 0.9 in the windows giving finite: none
+truth finite seed 2: word finite; cells finite/power/undecided 15/0/0; identification below 0.9 in the windows giving finite: none
+truth finite seed 3: word finite; cells finite/power/undecided 15/0/0; identification below 0.9 in the windows giving finite: none
+  truth finite: 3 of 3 seeds read 'finite'  bar 3 of 3: PASS
+failures: 1
+
+### Independent mpmath recomputation (registered tolerances, then the post hoc rounding floor)
+$ python /home/sprite/out1201b/scripts/indep_check.py /home/sprite/out1201b/tables/delta_table_added.csv /home/sprite/out1201b/R4/added/real_C.json 0.05
+exit 1
+F K 8 j None theta -: LOO mp 15.067917 pipeline hat-LOO 15.068177 rel 1.7e-05; pred 3.02 2.203304444 3.01 2.064592094 3 1.926963; max |diff pred| 9.3e-09  FAIL
+    design rounded by 2^-53 (3 seeds): LOO moves 2.4e-05, predictions at 3.02/3.01/3 move 2.3e-08; pipeline difference within 3x of that: PASS
+L K 6 j 1 theta -: LOO mp 12.69248 pipeline hat-LOO 12.692341 rel 1.1e-05; pred 3.02 2.203304514 3.01 2.064594589 3 2.069231; max |diff pred| 1.6e-08  FAIL
+    design rounded by 2^-53 (3 seeds): LOO moves 6.7e-06, predictions at 3.02/3.01/3 move 1.6e-08; pipeline difference within 3x of that: PASS
+P K 6 j None theta 0.02: LOO mp 51930.089 pipeline hat-LOO 51930.084 rel 9.5e-08; pred 3.02 2.203311291 3.01 2.064020818 3 0.000000; max |diff pred| 3.4e-13  PASS
+    design rounded by 2^-53 (3 seeds): LOO moves 6.0e-08, predictions at 3.02/3.01/3 move 1.8e-12; pipeline difference within 3x of that: PASS
+Q K 5 j None theta 0.837504: LOO mp 1621.5662 pipeline hat-LOO 1621.5655 rel 3.8e-07; pred 3.02 2.203306881 3.01 2.064476939 3 1.851357; max |diff pred| 1.2e-11  PASS
+    design rounded by 2^-53 (3 seeds): LOO moves 3.2e-07, predictions at 3.02/3.01/3 move 1.6e-11; pipeline difference within 3x of that: PASS
+failures against the registered tolerances: 2 ; failures against the rounding floor (post hoc): 0
+
+### Addendum T2 truncation table
+$ python /home/sprite/out1201b/scripts/trunc_table.py /home/sprite/out1201b/R7
+exit 0
+| D_cut | rows | n (0.05) | window 0.05 ident F/P/Q | window 0.1 ident F/P/Q | cell C 0.05 word (LOO fin / pow) | cell C 0.1 word | F Delta(3) / L Delta(3), C 0.05 | all >= 90 % at 0.05 |
+|---|---|---|---|---|---|---|---|---|
+| 3.032 | 45 | 18 | 0.62/0.06/0.72 | 1.00/1.00/1.00 | finite (3.21 / 25.8) | finite (361 / 8.65e+08) | 1.8058 / 1.7767 | no |
+| 3.030 | 47 | 20 | 0.65/0.37/0.67 | 1.00/1.00/1.00 | finite (1.28 / 560) | finite (34.6 / 9.09e+08) | 1.8488 / 1.8632 | no |
+| 3.028 | 48 | 21 | 0.79/0.49/0.61 | 1.00/1.00/1.00 | finite (1.62 / 224) | finite (20.2 / 9.23e+08) | 2.1935 / 1.9086 | no |
+| 3.026 | 49 | 22 | 0.77/0.35/0.70 | 1.00/1.00/1.00 | finite (1.83 / 22.9) | finite (7.57 / 9.31e+08) | 1.8519 / 1.9988 | no |
+| 3.024 | 50 | 23 | 0.76/0.57/0.99 | 1.00/1.00/1.00 | finite (5.52 / 63.7) | finite (4.22 / 9.34e+08) | 1.8534 / 2.0013 | no |
+| 3.022 | 51 | 24 | 1.00/0.81/1.00 | 1.00/1.00/1.00 | finite (7.28 / 490) | finite (14.6 / 9.31e+08) | 1.8852 / 0.4940 | no |
+| 3.020 | 52 | 25 | 1.00/0.93/1.00 | 1.00/1.00/1.00 | finite (19.8 / 1.54e+03) | finite (157 / 9.25e+08) | 1.8874 / 2.0055 | yes |
+| 3.018 | 54 | 27 | 1.00/0.92/1.00 | 1.00/1.00/1.00 | finite (33.4 / 4.76e+03) | finite (1.46 / 9.1e+08) | 1.8897 / 2.0644 | yes |
+| 3.016 | 56 | 29 | 1.00/0.35/1.00 | 1.00/1.00/1.00 | finite (22.9 / 9.78e+03) | finite (88.6 / 8.93e+08) | 1.8918 / 2.0650 | no |
+| 3.014 | 60 | 33 | 1.00/0.98/1.00 | 1.00/1.00/1.00 | finite (15.4 / 2.28e+04) | finite (544 / 8.62e+08) | 1.9230 / 2.0660 | yes |
+| 3.0125 | 63 | 36 | 1.00/1.00/1.00 | 1.00/1.00/1.00 | finite (13.2 / 3.55e+04) | finite (1.09e+03 / 8.41e+08) | 1.9245 / 2.0673 | yes |
+
+T2: largest D_cut such that every cut at or below it has identification >= 90 % for F, P and Q at window 0.05: 3.014
+
