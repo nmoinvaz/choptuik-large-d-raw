@@ -1453,3 +1453,14 @@ M 256 column run (starts on the M 32 pass, t5's word of 2026-12-11; cap 24 h):
 - Disk 2.95 GB in 22 files `dd_block_BB.npz` of about 134 MB (the hi and the lo plane, each 2050 rows by 4100 columns of doubles), local, outside the raw repo; the K file stays local.
 - Cap 24 h wall at 8 threads (`taskset -c 0-7` after the AC75d counts end, nice 10); the run resumes from the saved blocks after any kill. Stop and report at 18 h with fewer than 15 blocks done (the rate then misses the cap) or if the per-block time passes 2x the forecast (5000 s).
 - Check on the run's output (no dense matrix exists at M 256): each saved block's hi plane against the same block of the f64 K file (`K_M256_kplan.npz`), PASS if max |hi - K| <= 1e-9 max|K block| (the f64 tangents accumulate rounding; expected 1e-14 to 1e-12). Mutation that must fail: the K file's block with its largest entry x (1 + 1e-6) (a difference 1e-6 of that entry, above the bound when that entry is the block maximum).
+
+### S16 step 2a result: M 32 entry check (graded 2026-12-11 23:47 UTC by `date -u`; hp at wip/i1236 7c8c4e24)
+`s9_check.py --M=32 --tests=DB --kdense=1 --eta=1e-4`, 2 threads, 71 s wall, peak RSS 0.34 GB, log `s16/m32/s16_M32_DB.log`.
+| item | rule | prediction | result |
+|---|---|---|---|
+| max abs(block - dense) over 1251076 entries | <= 2.36e-30 (1e-30 max abs J) | 0 (90%) | 0 (bit-identical): PASS |
+| zero slots in the blocks | 0 | 0 | 0: PASS |
+| dense entries in no block | 0 | 0 | 0: PASS |
+| control: lo of the middle block's largest entry x (1 + 1e-22) | difference > 2.36e-28 | about 1e-22 x entry | 1.34e-22: fires |
+| control: hi sign flipped | difference > 2.36e-28 | twice the entry | 2.68: fires |
+Block times at M 32: 1.3 to 6.3 s (predicted 8 to 20 s; faster, two threads). The M 256 forecasts above stand (they came from the f64 columns' time, not from this).

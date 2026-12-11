@@ -1,0 +1,16 @@
+complex_len 2562, M 32, eta 0.0001, tests ['DB']
+  DB: block 0/9 1.3 s (elapsed 1 s), peak RSS 0.08 GB, 2 MB
+  DB: block 1/9 2.6 s (elapsed 4 s), peak RSS 0.08 GB, 2 MB
+  DB: block 2/9 4.6 s (elapsed 8 s), peak RSS 0.09 GB, 2 MB
+  DB: block 3/9 6.3 s (elapsed 15 s), peak RSS 0.09 GB, 2 MB
+  DB: block 4/9 5.2 s (elapsed 20 s), peak RSS 0.09 GB, 2 MB
+  DB: block 5/9 3.4 s (elapsed 23 s), peak RSS 0.09 GB, 2 MB
+  DB: block 6/9 3.5 s (elapsed 27 s), peak RSS 0.10 GB, 2 MB
+  DB: block 7/9 2.9 s (elapsed 30 s), peak RSS 0.10 GB, 2 MB
+  DB: block 8/9 3.0 s (elapsed 33 s), peak RSS 0.10 GB, 2 MB
+  DB: block 9/9 2.8 s (elapsed 36 s), peak RSS 0.10 GB, 2 MB
+  DB dense: 1251076 entries placed, max |block - dense| 0.00e+00 (bound 2.36e-30), zero slots 0.00e+00, dense entries in no block 0.00e+00
+  DB control (lo x (1 + 1e-22), middle block's largest entry): max difference 1.34e-22, must exceed 2.36e-28
+  DB control (hi sign flipped, middle block's largest entry): max difference 2.68e+00, must exceed 2.36e-28
+PASS DB: 1251076 entries, max difference 0.00e+00 (bound 2.36e-30), controls ['1.3e-22', '2.7e+00']
+  (DB: 71 s)
