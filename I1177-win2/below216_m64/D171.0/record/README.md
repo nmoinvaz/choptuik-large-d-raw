@@ -1,0 +1,6 @@
+# I1177-win2/below216_m64/D171.0/record: the ladder record of the M 64 full solve at D 171.0 below D 216, for the Delta tables
+
+`direct_s.jsonl` is `record.jsonl` of `I1220-win2/m64/D171.0` (git blob `07cdb9c2d2fa6a4ad0b1c1bcacfc5a8e96535443`), made by hp/ladder_record.py of d40a9c62 through `I1220-win2/m64/rec_m64.sh`; `release_ls_h25_D171.0000.npz` is its `tail/` state (git blob `590f891843ef5fae04dd6a248aad929108377b47`, the record's `state_blob`).
+Method: the M 32 h13 state of `I1220-win2/D171.0_chain` resampled to M 64, then the tail h13 to h25 at kfree 25 and the k* stage (#1220). The M 48 solve of this D failed B3 (its M 32 to 48 shift entered err_sum above 1e-19), so this D was rerun at M 64. Delta 1.703642147322088649173406871726442269698, err_sum 2.8971522086907715E-23; err_xcheck_M is |Delta(M 64) - Delta(M 48)|, an empirical disagreement of two full solves, not a bound.
+Every harmonic h13 to h25 was released; M 48 and M 64 agree to 1.9857E-30.
+Graded by `I1220-win2/m64_grade/grade_m64.py` against rules R1 to R5 posted on #1220 before the run (R3: the M 48 to 64 difference at most a tenth of the M 32 to 48 shift; R4: err_sum at most 1e-19); its two controls fail at every D. Copied here so that the loader (hp/export_delta_all.py, DIRECT_DIRS, pattern `I1177-*/*/D*/record`) reads them from this folder.
