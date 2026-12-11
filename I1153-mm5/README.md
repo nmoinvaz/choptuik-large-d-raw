@@ -178,3 +178,40 @@ Predictions scored (`desk/pred_weak_rn.md`):
 | 3 | LU = exact within 3x; F.u at or below the random level | right (LU 6% below exact); F.u/|F| 5.6e-5 and 1.6e-5 for the first two at A: 100 times below random |
 | 4 | controls | (a), (b) pass at A and B; the overlap control fails when it should |
 Outcome table: no row covered "both weak but not null and equal"; the nearest, "null / null, M 384 itself", is right in kind (state-independent, M-driven) and wrong in size (not at the floor).
+
+## Order (h): sigma of J at M 320 on rn and along the nh D ladder (2026-12-11 01:52 to 02:56 UTC; no Newton loop)
+
+Predictions `desk/pred_weak_h.md` (01:52, before any run). Runs `tools/run_weak_h.sh` (w 8, 24 iterations, 14 threads, sequential), results `out/weak/{rn_mq_D3.0220,nh3125r,nh3120r,nh3130r,nh3115s}_M320.{json,log}`;
+nh 3.0140 is order (f)'s `nh3140r_M320`. Inputs `inputs/nh/` (sha1 in `SHA1S.txt`; dh610's replanned `r` states, raw I1153-dh610/nh/D*), `inputs/spectra/mq_D3.0220_M320.npz`.
+D 3.0115 has not converged on dh610, so its row is dh610's predicted state `nh3115s` (|F|_2 6.8e-2): not a solution. Order (g) found sigma state-independent to 1%, so it probes J there.
+sigma = exact |J x_j| (double-double jvp); the LU's agrees to 4 digits at every state; controls (a), (b) pass at all six.
+
+| state | D | sigma_1 | sigma_1 .. sigma_8 (1e-7) | weakest low-k vector: rank, sigma (1e-7), median k | smallest band-edge sigma (1e-7) | |F|_2 |
+|---|---|---|---|---|---|---|
+| nh M 320 | 3.0140 | 6.00e-7 | 6.00 6.04 7.83 7.87 9.98 10.1 10.1 11.4 | 5th, 9.98, 69 | 6.00 | 4.1e-28 |
+| nh M 320 | 3.0130 | 7.09e-7 | 7.09 7.18 9.10 9.17 9.19 11.2 11.2 13.2 | 3rd, 9.10, 71 | 7.09 | 1.8e-27 |
+| nh M 320 | 3.0125 | 7.66e-7 | 7.66 7.73 8.66 9.71 9.79 12.1 12.2 13.9 | 3rd, 8.66, 73 | 7.66 | 3.3e-28 |
+| nh M 320 | 3.0120 | 8.23e-7 | 8.23 8.33 8.34 10.8 10.9 12.8 12.8 15.0 | 1st, 8.23, 75 | 8.33 | 1.1e-28 |
+| nh M 320 predictor | 3.0115 | 7.70e-7 | 7.70 9.35 9.45 11.4 11.4 14.0 14.0 16.2 | 1st, 7.70, 79 | 9.35 | 6.8e-2 |
+| rn M 320 | 3.0220 | 1.52e-7 | 1.52 1.53 2.12 2.13 2.90 2.91 3.18 3.19 | none in the 8 | 1.52 | 9.4e-17 |
+| (g) rn M 384, seed and converged | 3.0220 | 8.3e-13 | 8.3e-13 .. 4.8e-9 | none | 8.3e-13 | |
+| (f) nh M 384 seed | 3.0140 | at most 3e-15 | | | | |
+
+- rn: sigma_1 is 1.5e-7 at M 320 and 8.3e-13 at M 384, a factor 1.8e5. The drop falls between M 320 and M 384 on rn as on nh (nh: 6e-7 to at most 3e-15, at least 2e8). All of rn's weak vectors
+  at M 320 are the band-edge centre family (k 305 .. 317; energy above 0.9375 M 0.93). The nh-rn gap at M 384 is a factor of at least 270 in the sigma_1, with nh below the f64 floor; at M 320 rn is 4 to 5 times weaker than nh.
+- nh along D: two families, with their own trend. The band-edge centre family (k 285 .. 317, Delta part below 1e-8) has its smallest sigma at 6.0, 7.1, 7.7, 8.3, 9.4 (1e-7) at D 3.0140 .. 3.0115: it rises toward lower D, by 8 to 12% per 0.0005.
+  The low-k family (median k 69 .. 79, 10% to 90% quantiles k 31 .. 157, Delta amplitude about 5e-6, even-type node 6 component) has sigma 9.98, 9.10, 8.66, 8.23, 7.70 (1e-7): it falls toward lower D, by 5 to 6% per 0.0005
+  (a straight line through the five points reaches 0 at D about 3.003). The two cross between 3.0125 and 3.0120: from 3.0120 down, the weakest direction of J is the low-k one with a Delta part (rank 1 at 3.0120 and 3.0115,
+  rank 3 at 3.0130 and 3.0125, rank 5 at 3.0140; the identity of the low-k vector between D is by its k profile and Delta amplitude, not by an overlap, which I did not compute).
+- No jump of sigma between 3.0125 and 3.0120 (sigma_1 ratio 1.07; low-k family ratio 0.95). dh610's second-call constant |F2|/|F1|^2 (3.46, 2.66, 98, 1790) changes by 40 to 18 times in the same interval: it is not sigma of J at the solution.
+- F.u/|F| is uninformative at the converged states (|F| 1e-28 .. 1e-27), 1e-6 at the 3.0115 predictor (|F| 6.8e-2: 100 to 1000 times below a random vector: F is nearly orthogonal to the weak left vectors there), and 0.004 at rn M 320 (F 9.4e-17: the state is not at the floor of order (g); at the random level).
+
+Predictions scored (`desk/pred_weak_h.md`):
+| # | prediction | result |
+|---|---|---|
+| 1 | rn M 320 sigma_1 3e-7 .. 3e-6 (65%); 1e-9 .. 3e-7 (15%) | 1.5e-7: in the 15% band, 2 times below the 65% one |
+| 2 | nh 3.0130, 3.0125, 3.0120 within 2x of 6.0e-7, smooth, no jump; ratio 3.0120/3.0125 in 0.7 .. 1.4 (70%) | right: 7.1, 7.7, 8.2e-7; ratio 1.07 |
+| 3 | trend: falls 30%, flat 45%, rises 25% | rises (the weakest overall rises 37% from 3.0140 to 3.0120), but the low-k family falls 17%: the single number hides two families |
+| 4 | vectors band-edge centre at all D; the low-k type may appear (30%) | wrong in the second half: the low-k type is in the 8 at every D and is the weakest from 3.0120 |
+| 5 | 3.0115 within 2x of 3.0120's | right: 7.7 against 8.2e-7; controls pass at every state |
+| 6 | F.u uninformative at converged states | right |
