@@ -1,0 +1,16 @@
+Bleg2 k=0.1070 res R1 built in 16.1 s; kappa_m (first 4) [-0.0316 -0.5474 -1.0632 -1.5789]; steps 599
+{"solution": "Bleg2", "k": "0.1070", "contour": "Z", "box": "[-0.3,0.0486198]x[-7,7]", "res": "R1", "N": 24, "count": 1, "wind_W": 0, "poles_inside": 1, "npts": 385, "maxstep": 0.681, "halving_mismatch": 0, "acc_vs_partner": "3.6e-13", "n_real_zeros": 1, "n_complex": 0, "zeros": "0.0186197867", "lnW_max": -9.5, "mutate": "", "planted": "", "planted_poles": "", "seconds": 15.2}
+{"solution": "Bleg2", "k": "0.1070", "contour": "S", "box": "[0.02,14]x[-7,7]", "res": "R1", "N": 24, "count": 3, "wind_W": 3, "poles_inside": 0, "npts": 605, "maxstep": 0.693, "halving_mismatch": 0, "acc_vs_partner": "2.8e-13", "n_real_zeros": 3, "n_complex": 0, "zeros": "1.0000000000;2.2197373296;9.6627080874", "lnW_max": 113.7, "mutate": "", "planted": "", "planted_poles": "", "seconds": 21.3}
+/home/sprite/wac78c/solver/matter/fluid_css_det.py:346: RuntimeWarning: overflow encountered in add
+  acc += np.einsum('nab,nbc->nac', A[:, j], ys[m - j])
+/home/sprite/wac78c/solver/matter/fluid_css_det.py:347: RuntimeWarning: invalid value encountered in divide
+  ys.append(acc / (m + 1))
+/home/sprite/wac78c/solver/matter/fluid_css_det.py:350: RuntimeWarning: invalid value encountered in multiply
+  out = out * step + ys[m]
+/home/sprite/wac78c/solver/matter/fluid_css_det.py:375: RuntimeWarning: invalid value encountered in divide
+  sign, logabs = np.linalg.slogdet(M / cs_[:, None, :])
+/home/sprite/venv/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: invalid value encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+/home/sprite/wac78c/solver/matter/fluid_css_counts_run.py:93: RuntimeWarning: invalid value encountered in divide
+  acc = float(np.max(np.abs(s1 * np.exp(l1 - l2) / s2 - 1)))
+{"solution": "Bleg2", "k": "0.1070", "contour": "L", "box": "[0.02,64]x[-24,24]", "res": "R1", "N": 24, "count": 3, "wind_W": 3, "poles_inside": 0, "npts": 2177, "maxstep": 0.689, "halving_mismatch": 0, "acc_vs_partner": "nan", "n_real_zeros": 3, "n_complex": 0, "zeros": "1.0000000000;2.2197373296;9.6627080874", "lnW_max": 566.9, "mutate": "", "planted": "", "planted_poles": "", "seconds": 53.5}

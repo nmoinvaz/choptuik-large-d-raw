@@ -1,0 +1,12 @@
+/home/sprite/wac78c/solver/matter/fluid_css_comoving_check.py:220: ComplexWarning: Casting complex values to real discards the imaginary part
+  res[j] = terms.sum()
+K B k = 0.01: N = 120: 0.9999999220 5.0197405193 47.1368926380 187.4932522257
+K B k = 0.01: N = 200: 0.9999999997 5.0197405196 47.1368926396 189.3444835439
+K   expected 1.0000000000 : found 0.9999999997 (N = 200), 0.9999999220 (N = 120), relative error 3.47e-10 (tolerance 1e-06) -> ok
+K   expected 5.0197405196 : found 5.0197405196 (N = 200), 5.0197405193 (N = 120), relative error 7.28e-12 (tolerance 1e-05) -> ok
+K   expected 47.1368926394 : found 47.1368926396 (N = 200), 47.1368926380 (N = 120), relative error 4.97e-12 (tolerance 1e-05) -> ok
+K   converged eigenvalues with Re kappa > 0.3 (N = 200 against 120 within 1e-4): 1.00000000 5.01974052 47.13689264
+K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 47.13689264: 3.20e-08 relative to the terms (tolerance 1e-06) -> ok
+K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 5.01974052: 1.91e-08 relative to the terms (tolerance 1e-06) -> ok
+K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 1.00000000: 4.43e-08 relative to the terms (tolerance 1e-06) -> ok
+K RESULT: PASS

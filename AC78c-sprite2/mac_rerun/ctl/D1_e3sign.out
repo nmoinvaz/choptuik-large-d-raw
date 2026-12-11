@@ -1,0 +1,8 @@
+D1 e3 (G_tt, G_ty, G_yy)        no derivative-free combination exists
+D1 e6 (G_tt, G_ty, G_yy)        coefficients [0, R(t, y)**2*Derivative(R(t, y), y)/(2*L(t, y)**2), -R(t, y)**2*Derivative(R(t, y), t)/(2*L(t, y)**2)] ; remainder 0 ; free of second derivatives True -> ok
+D1 div T (y)         /  e4            ratio free of every derivative: True   ratio = (k + 1)*rho(t, y)/L(t, y)**2
+D1 G_yy - 8 pi T_yy  /  e5' (e5 with p_y from e4) ratio free of every derivative: True   ratio = -2*L(t, y)**2/(N(t, y)*R(t, y))
+D1 div T (t)         /  e7            ratio free of every derivative: True   ratio = N(t, y)**(-2)
+D1 Bianchi: div G (y) simplifies to 0 (expected 0)
+D1 coefficient of the theta-theta residual in div(E)^y: -2*R(t, y)*Derivative(R(t, y), y)/L(t, y)**2 (nonzero where R_y != 0 -> theta-theta is implied)
+D1 RESULT: FAIL

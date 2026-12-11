@@ -1,0 +1,10 @@
+CHECKOUT/solver/matter/fluid_css_comoving_check.py:220: ComplexWarning: Casting complex values to real discards the imaginary part
+  res[j] = terms.sum()
+K A k = 0.01: N = 80: 1.0000000000 8.7486871516 38.2003735229
+K A k = 0.01: N = 120: 1.0000000000 8.7486871516 46.3882990174
+K   expected 1.0000000000 : found 1.0000000000 (N = 120), 1.0000000000 (N = 80), relative error 8.16e-12 (tolerance 1e-06) -> ok
+K   expected 8.7486871516 : found 8.7486871516 (N = 120), 8.7486871516 (N = 80), relative error 3.29e-14 (tolerance 1e-06) -> ok
+K   converged eigenvalues with Re kappa > 0.3 (N = 120 against 80 within 1e-4): 1.00000000 8.74868715
+K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 8.74868715: 1.00e+00 relative to the terms (tolerance 1e-06) -> FAIL
+K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 1.00000000: 5.10e-01 relative to the terms (tolerance 1e-06) -> FAIL
+K RESULT: FAIL

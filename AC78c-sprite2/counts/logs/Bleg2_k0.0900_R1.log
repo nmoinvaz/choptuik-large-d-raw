@@ -1,0 +1,26 @@
+Bleg2 k=0.0900 res R1 built in 17.1 s; kappa_m (first 4) [ 0.1556 -0.2667 -0.6889 -1.1111]; steps 738
+{"solution": "Bleg2", "k": "0.0900", "contour": "Z", "box": "[-0.3,0.02]x[-7,7]", "res": "R1", "N": 24, "count": 0, "wind_W": -1, "poles_inside": 1, "npts": 607, "maxstep": 0.785, "halving_mismatch": 0, "acc_vs_partner": "2.7e-12", "n_real_zeros": 0, "n_complex": 0, "zeros": "", "lnW_max": -11.5, "mutate": "", "planted": "", "planted_poles": "", "seconds": 23.7}
+{"solution": "Bleg2", "k": "0.0900", "contour": "S", "box": "[0.02,14]x[-7,7]", "res": "R1", "N": 24, "count": 4, "wind_W": 3, "poles_inside": 1, "npts": 1037, "maxstep": 0.784, "halving_mismatch": 0, "acc_vs_partner": "8.3e-14", "n_real_zeros": 4, "n_complex": 0, "zeros": "0.1988193633;1.0000000000;2.0271886978;9.3593460485", "lnW_max": 143.2, "mutate": "", "planted": "", "planted_poles": "", "seconds": 30.9}
+/home/sprite/wac78c/solver/matter/fluid_css_det.py:346: RuntimeWarning: overflow encountered in add
+  acc += np.einsum('nab,nbc->nac', A[:, j], ys[m - j])
+/home/sprite/wac78c/solver/matter/fluid_css_det.py:347: RuntimeWarning: invalid value encountered in divide
+  ys.append(acc / (m + 1))
+/home/sprite/wac78c/solver/matter/fluid_css_det.py:375: RuntimeWarning: invalid value encountered in divide
+  sign, logabs = np.linalg.slogdet(M / cs_[:, None, :])
+/home/sprite/venv/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: invalid value encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+/home/sprite/wac78c/solver/matter/fluid_css_det.py:350: RuntimeWarning: invalid value encountered in multiply
+  out = out * step + ys[m]
+/home/sprite/wac78c/solver/matter/fluid_css_count.py:64: RuntimeWarning: invalid value encountered in divide
+  r = u[1:] / u[:-1]
+Traceback (most recent call last):
+  File "/home/sprite/wac78c/solver/matter/fluid_css_counts_run.py", line 116, in <module>
+    if __name__ == '__main__':
+        ^^^^^^
+  File "/home/sprite/wac78c/solver/matter/fluid_css_counts_run.py", line 88, in main
+    box = cnt.Box(m, a2, b2, y, poles, ez, ep)
+        ^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac78c/solver/matter/fluid_css_count.py", line 114, in count_box
+    return dict(count=int(round(wind)), wind=float(wind), wind_W=int(round(wind_w)), n_poles=len(box.poles_in),
+                          ~~~~~^^^^^^
+ValueError: cannot convert float NaN to integer

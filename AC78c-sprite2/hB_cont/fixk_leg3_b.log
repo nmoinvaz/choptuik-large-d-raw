@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/home/sprite/wac78c/solver/matter/fluid_css_ec_fixk.py", line 35, in <module>
+    un, f0, info, ok = ec.solve_newton(u, 0.5, ucon, log, tol=1e-18, maxit=30)
+                       ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac78c/solver/matter/fluid_css_ec_cont.py", line 110, in solve_newton
+    f0, info = Fvec(u, zmfrac)
+               ~~~~^^^^^^^^^^^
+  File "/home/sprite/wac78c/solver/matter/fluid_css_ec_cont.py", line 88, in Fvec
+    r, info = F(u[0], u[1], u[2], zmfrac)
+              ~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac78c/solver/matter/fluid_css_ec_cont.py", line 80, in F
+    us_, dl, lam, us = sonic_side(k, y, zmfrac, p)
+                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac78c/solver/matter/fluid_css_ec_cont.py", line 35, in sonic_side
+    u, dl, steps, status = fc.integrate_to_z(cs, us, zm, p, n=NSTEP)
+                           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac78c/solver/matter/fluid_css_core.py", line 351, in integrate_to_z
+    cs = step_series(u, n, p)
+  File "/home/sprite/wac78c/solver/matter/fluid_css_core.py", line 81, in step_series
+    f = rhs(U, p)
+  File "/home/sprite/wac78c/solver/matter/fluid_css_core.py", line 74, in rhs
+    return Nw / Dt, NVs / (2 * (1 + p.k) * Dt), Lz, Lq1 / (one - V * V)
+           ~~~^~~~
+  File "flint/types/arb_series.pyx", line 246, in flint.types.arb_series.arb_series.__truediv__
+ValueError: leading term in denominator is not nonzero

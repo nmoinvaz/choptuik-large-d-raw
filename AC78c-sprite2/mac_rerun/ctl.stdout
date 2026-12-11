@@ -1,0 +1,330 @@
+=== D1: python3 fluid_css_comoving_check.py d1
+    D1 e3 (G_tt, G_ty, G_yy)        coefficients [R(t, y)**2*Derivative(R(t, y), y)/(2*N(t, y)**2), -R(t, y)**2*Derivative(R(t, y), t)/(2*N(t, y)**2), 0] ; remainder 0 ; free of second derivatives True -> ok
+    D1 e6 (G_tt, G_ty, G_yy)        coefficients [0, R(t, y)**2*Derivative(R(t, y), y)/(2*L(t, y)**2), -R(t, y)**2*Derivative(R(t, y), t)/(2*L(t, y)**2)] ; remainder 0 ; free of second derivatives True -> ok
+    D1 div T (y)         /  e4            ratio free of every derivative: True   ratio = (k + 1)*rho(t, y)/L(t, y)**2
+    D1 G_yy - 8 pi T_yy  /  e5' (e5 with p_y from e4) ratio free of every derivative: True   ratio = -2*L(t, y)**2/(N(t, y)*R(t, y))
+    D1 div T (t)         /  e7            ratio free of every derivative: True   ratio = N(t, y)**(-2)
+    D1 Bianchi: div G (y) simplifies to 0 (expected 0)
+    D1 coefficient of the theta-theta residual in div(E)^y: -2*R(t, y)*Derivative(R(t, y), y)/L(t, y)**2 (nonzero where R_y != 0 -> theta-theta is implied)
+    D1 RESULT: PASS
+    exit 0 (expected 0) OK
+=== D1_e3sign: python3 fluid_css_comoving_check.py d1 --mutate=e3sign
+    D1 e3 (G_tt, G_ty, G_yy)        no derivative-free combination exists
+    D1 e6 (G_tt, G_ty, G_yy)        coefficients [0, R(t, y)**2*Derivative(R(t, y), y)/(2*L(t, y)**2), -R(t, y)**2*Derivative(R(t, y), t)/(2*L(t, y)**2)] ; remainder 0 ; free of second derivatives True -> ok
+    D1 div T (y)         /  e4            ratio free of every derivative: True   ratio = (k + 1)*rho(t, y)/L(t, y)**2
+    D1 G_yy - 8 pi T_yy  /  e5' (e5 with p_y from e4) ratio free of every derivative: True   ratio = -2*L(t, y)**2/(N(t, y)*R(t, y))
+    D1 div T (t)         /  e7            ratio free of every derivative: True   ratio = N(t, y)**(-2)
+    D1 Bianchi: div G (y) simplifies to 0 (expected 0)
+    D1 coefficient of the theta-theta residual in div(E)^y: -2*R(t, y)*Derivative(R(t, y), y)/L(t, y)**2 (nonzero where R_y != 0 -> theta-theta is implied)
+    D1 RESULT: FAIL
+    exit 1 (expected 1) OK
+=== D1_e4sign: python3 fluid_css_comoving_check.py d1 --mutate=e4sign
+    D1 e3 (G_tt, G_ty, G_yy)        coefficients [R(t, y)**2*Derivative(R(t, y), y)/(2*N(t, y)**2), -R(t, y)**2*Derivative(R(t, y), t)/(2*N(t, y)**2), 0] ; remainder 0 ; free of second derivatives True -> ok
+    D1 e6 (G_tt, G_ty, G_yy)        coefficients [0, R(t, y)**2*Derivative(R(t, y), y)/(2*L(t, y)**2), -R(t, y)**2*Derivative(R(t, y), t)/(2*L(t, y)**2)] ; remainder 0 ; free of second derivatives True -> ok
+    D1 div T (y)         /  e4            ratio free of every derivative: False   ratio = (contains derivatives)
+    D1 G_yy - 8 pi T_yy  /  e5' (e5 with p_y from e4) ratio free of every derivative: False   ratio = (contains derivatives)
+    D1 div T (t)         /  e7            ratio free of every derivative: True   ratio = N(t, y)**(-2)
+    D1 Bianchi: div G (y) simplifies to 0 (expected 0)
+    D1 coefficient of the theta-theta residual in div(E)^y: -2*R(t, y)*Derivative(R(t, y), y)/L(t, y)**2 (nonzero where R_y != 0 -> theta-theta is implied)
+    D1 RESULT: FAIL
+    exit 1 (expected 1) OK
+=== D1_e5sign: python3 fluid_css_comoving_check.py d1 --mutate=e5sign
+    D1 e3 (G_tt, G_ty, G_yy)        coefficients [R(t, y)**2*Derivative(R(t, y), y)/(2*N(t, y)**2), -R(t, y)**2*Derivative(R(t, y), t)/(2*N(t, y)**2), 0] ; remainder 0 ; free of second derivatives True -> ok
+    D1 e6 (G_tt, G_ty, G_yy)        coefficients [0, R(t, y)**2*Derivative(R(t, y), y)/(2*L(t, y)**2), -R(t, y)**2*Derivative(R(t, y), t)/(2*L(t, y)**2)] ; remainder 0 ; free of second derivatives True -> ok
+    D1 div T (y)         /  e4            ratio free of every derivative: True   ratio = (k + 1)*rho(t, y)/L(t, y)**2
+    D1 G_yy - 8 pi T_yy  /  e5' (e5 with p_y from e4) ratio free of every derivative: False   ratio = (contains derivatives)
+    D1 div T (t)         /  e7            ratio free of every derivative: True   ratio = N(t, y)**(-2)
+    D1 Bianchi: div G (y) simplifies to 0 (expected 0)
+    D1 coefficient of the theta-theta residual in div(E)^y: -2*R(t, y)*Derivative(R(t, y), y)/L(t, y)**2 (nonzero where R_y != 0 -> theta-theta is implied)
+    D1 RESULT: FAIL
+    exit 1 (expected 1) OK
+=== D1_e6sign: python3 fluid_css_comoving_check.py d1 --mutate=e6sign
+    D1 e3 (G_tt, G_ty, G_yy)        coefficients [R(t, y)**2*Derivative(R(t, y), y)/(2*N(t, y)**2), -R(t, y)**2*Derivative(R(t, y), t)/(2*N(t, y)**2), 0] ; remainder 0 ; free of second derivatives True -> ok
+    D1 e6 (G_tt, G_ty, G_yy)        no derivative-free combination exists
+    D1 div T (y)         /  e4            ratio free of every derivative: True   ratio = (k + 1)*rho(t, y)/L(t, y)**2
+    D1 G_yy - 8 pi T_yy  /  e5' (e5 with p_y from e4) ratio free of every derivative: True   ratio = -2*L(t, y)**2/(N(t, y)*R(t, y))
+    D1 div T (t)         /  e7            ratio free of every derivative: True   ratio = N(t, y)**(-2)
+    D1 Bianchi: div G (y) simplifies to 0 (expected 0)
+    D1 coefficient of the theta-theta residual in div(E)^y: -2*R(t, y)*Derivative(R(t, y), y)/L(t, y)**2 (nonzero where R_y != 0 -> theta-theta is implied)
+    D1 RESULT: FAIL
+    exit 1 (expected 1) OK
+=== D1_e5factor: python3 fluid_css_comoving_check.py d1 --mutate=e5factor
+    D1 e3 (G_tt, G_ty, G_yy)        coefficients [R(t, y)**2*Derivative(R(t, y), y)/(2*N(t, y)**2), -R(t, y)**2*Derivative(R(t, y), t)/(2*N(t, y)**2), 0] ; remainder 0 ; free of second derivatives True -> ok
+    D1 e6 (G_tt, G_ty, G_yy)        coefficients [0, R(t, y)**2*Derivative(R(t, y), y)/(2*L(t, y)**2), -R(t, y)**2*Derivative(R(t, y), t)/(2*L(t, y)**2)] ; remainder 0 ; free of second derivatives True -> ok
+    D1 div T (y)         /  e4            ratio free of every derivative: True   ratio = (k + 1)*rho(t, y)/L(t, y)**2
+    D1 G_yy - 8 pi T_yy  /  e5' (e5 with p_y from e4) ratio free of every derivative: False   ratio = (contains derivatives)
+    D1 div T (t)         /  e7            ratio free of every derivative: True   ratio = N(t, y)**(-2)
+    D1 Bianchi: div G (y) simplifies to 0 (expected 0)
+    D1 coefficient of the theta-theta residual in div(E)^y: -2*R(t, y)*Derivative(R(t, y), y)/L(t, y)**2 (nonzero where R_y != 0 -> theta-theta is implied)
+    D1 RESULT: FAIL
+    exit 1 (expected 1) OK
+=== B1_EC: python3 fluid_css_comoving_check.py b1 RAW/AC78-sprite2/ec/ec_k13_za05_d20.json
+    B1 k = 0.333333, 61 nodes, x_c(x_s) = 0.4715459206
+    B1 max relative residual of e1 e2 e3 e4 e5 | e6 : 4.95e-13 8.90e-13 5.95e-13 2.77e-11 4.24e-12 | 5.95e-13   (tolerance 1e-08)
+    B1 lapse: |N - (P_c/P)^(k/(1+k))| = 4.55e-12  (geometry against the Euler integral)
+    B1 label: |d ln x_c / d ln x, quadrature - worldline| = 2.11e-14
+    B1 momentum constraint 1 - 1/q direct vs constraint form (x > 0.03 x_s): 1.32e-14
+    B1 RESULT: PASS
+    exit 0 (expected 0) OK
+=== B1_A: python3 fluid_css_comoving_check.py b1 RAW/AC78-sprite2/hA/A/k0.01.json
+    B1 k = 0.01, 61 nodes, x_c(x_s) = 0.0705865391
+    B1 max relative residual of e1 e2 e3 e4 e5 | e6 : 8.59e-12 1.32e-11 1.03e-11 2.16e-11 2.31e-13 | 1.03e-11   (tolerance 1e-08)
+    B1 lapse: |N - (P_c/P)^(k/(1+k))| = 1.36e-12  (geometry against the Euler integral)
+    B1 label: |d ln x_c / d ln x, quadrature - worldline| = 1.58e-13
+    B1 momentum constraint 1 - 1/q direct vs constraint form (x > 0.03 x_s): 8.58e-15
+    B1 RESULT: PASS
+    exit 0 (expected 0) OK
+=== B1_B: python3 fluid_css_comoving_check.py b1 RAW/AC78-sprite2/hB/B/k0.01.json
+    B1 k = 0.01, 61 nodes, x_c(x_s) = 0.0820585667
+    B1 max relative residual of e1 e2 e3 e4 e5 | e6 : 7.37e-10 1.13e-09 8.84e-10 5.89e-14 5.05e-16 | 8.84e-10   (tolerance 1e-08)
+    B1 lapse: |N - (P_c/P)^(k/(1+k))| = 1.21e-10  (geometry against the Euler integral)
+    B1 label: |d ln x_c / d ln x, quadrature - worldline| = 3.90e-14
+    B1 momentum constraint 1 - 1/q direct vs constraint form (x > 0.03 x_s): 3.52e-15
+    B1 RESULT: PASS
+    exit 0 (expected 0) OK
+=== B1_EC_e3sign: python3 fluid_css_comoving_check.py b1 RAW/AC78-sprite2/ec/ec_k13_za05_d20.json --mutate=e3sign
+    B1 k = 0.333333, 61 nodes, x_c(x_s) = 0.4715459206
+    B1 max relative residual of e1 e2 e3 e4 e5 | e6 : 4.95e-13 8.90e-13 4.00e-01 2.77e-11 4.24e-12 | 5.95e-13   (tolerance 1e-08)
+    B1 lapse: |N - (P_c/P)^(k/(1+k))| = 4.55e-12  (geometry against the Euler integral)
+    B1 label: |d ln x_c / d ln x, quadrature - worldline| = 2.11e-14
+    B1 momentum constraint 1 - 1/q direct vs constraint form (x > 0.03 x_s): 1.32e-14
+    B1 RESULT: FAIL
+    exit 1 (expected 1) OK
+=== B1_EC_e4sign: python3 fluid_css_comoving_check.py b1 RAW/AC78-sprite2/ec/ec_k13_za05_d20.json --mutate=e4sign
+    B1 k = 0.333333, 61 nodes, x_c(x_s) = 0.4715459206
+    B1 max relative residual of e1 e2 e3 e4 e5 | e6 : 4.95e-13 8.90e-13 5.95e-13 5.00e-01 4.24e-12 | 5.95e-13   (tolerance 1e-08)
+    B1 lapse: |N - (P_c/P)^(k/(1+k))| = 4.55e-12  (geometry against the Euler integral)
+    B1 label: |d ln x_c / d ln x, quadrature - worldline| = 2.11e-14
+    B1 momentum constraint 1 - 1/q direct vs constraint form (x > 0.03 x_s): 1.32e-14
+    B1 RESULT: FAIL
+    exit 1 (expected 1) OK
+=== B1_EC_e5sign: python3 fluid_css_comoving_check.py b1 RAW/AC78-sprite2/ec/ec_k13_za05_d20.json --mutate=e5sign
+    B1 k = 0.333333, 61 nodes, x_c(x_s) = 0.4715459206
+    B1 max relative residual of e1 e2 e3 e4 e5 | e6 : 4.95e-13 8.90e-13 5.95e-13 2.77e-11 2.42e-01 | 5.95e-13   (tolerance 1e-08)
+    B1 lapse: |N - (P_c/P)^(k/(1+k))| = 4.55e-12  (geometry against the Euler integral)
+    B1 label: |d ln x_c / d ln x, quadrature - worldline| = 2.11e-14
+    B1 momentum constraint 1 - 1/q direct vs constraint form (x > 0.03 x_s): 1.32e-14
+    B1 RESULT: FAIL
+    exit 1 (expected 1) OK
+=== B1_EC_e6sign: python3 fluid_css_comoving_check.py b1 RAW/AC78-sprite2/ec/ec_k13_za05_d20.json --mutate=e6sign
+    B1 k = 0.333333, 61 nodes, x_c(x_s) = 0.4715459206
+    B1 max relative residual of e1 e2 e3 e4 e5 | e6 : 4.95e-13 8.90e-13 5.95e-13 2.77e-11 4.24e-12 | 4.00e-01   (tolerance 1e-08)
+    B1 lapse: |N - (P_c/P)^(k/(1+k))| = 4.55e-12  (geometry against the Euler integral)
+    B1 label: |d ln x_c / d ln x, quadrature - worldline| = 2.11e-14
+    B1 momentum constraint 1 - 1/q direct vs constraint form (x > 0.03 x_s): 1.32e-14
+    B1 RESULT: FAIL
+    exit 1 (expected 1) OK
+=== B1_EC_e5factor: python3 fluid_css_comoving_check.py b1 RAW/AC78-sprite2/ec/ec_k13_za05_d20.json --mutate=e5factor
+    B1 k = 0.333333, 61 nodes, x_c(x_s) = 0.4715459206
+    B1 max relative residual of e1 e2 e3 e4 e5 | e6 : 4.95e-13 8.90e-13 5.95e-13 2.77e-11 6.80e-02 | 5.95e-13   (tolerance 1e-08)
+    B1 lapse: |N - (P_c/P)^(k/(1+k))| = 4.55e-12  (geometry against the Euler integral)
+    B1 label: |d ln x_c / d ln x, quadrature - worldline| = 2.11e-14
+    B1 momentum constraint 1 - 1/q direct vs constraint form (x > 0.03 x_s): 1.32e-14
+    B1 RESULT: FAIL
+    exit 1 (expected 1) OK
+=== P1_EC: python3 fluid_css_comoving_check.py p1 RAW/AC78-sprite2/ec/ec_k13_za05_d20.json --N=80
+    P1 planted time translation (kappa = 1): max |M0 y - M1 y| / (row terms) = 2.54e-12 at row 325 (tolerance 1e-08), max |y| = 2.55
+    P1 RESULT: PASS
+    exit 0 (expected 0) OK
+=== P1_A: python3 fluid_css_comoving_check.py p1 RAW/AC78-sprite2/hA/A/k0.01.json --N=120
+    P1 planted time translation (kappa = 1): max |M0 y - M1 y| / (row terms) = 4.46e-11 at row 485 (tolerance 1e-08), max |y| = 201
+    P1 RESULT: PASS
+    exit 0 (expected 0) OK
+=== P1_B: python3 fluid_css_comoving_check.py p1 RAW/AC78-sprite2/hB/B/k0.01.json --N=200
+    P1 planted time translation (kappa = 1): max |M0 y - M1 y| / (row terms) = 3.96e-09 at row 805 (tolerance 1e-08), max |y| = 7.02e+03
+    P1 RESULT: PASS
+    exit 0 (expected 0) OK
+=== P1_EC_e3sign: python3 fluid_css_comoving_check.py p1 RAW/AC78-sprite2/ec/ec_k13_za05_d20.json --mutate=e3sign
+    P1 planted time translation (kappa = 1): max |M0 y - M1 y| / (row terms) = 2.50e-01 at row 162 (tolerance 1e-08), max |y| = 2.55
+    P1 RESULT: FAIL
+    exit 1 (expected 1) OK
+=== P1_EC_e4sign: python3 fluid_css_comoving_check.py p1 RAW/AC78-sprite2/ec/ec_k13_za05_d20.json --mutate=e4sign
+    P1 planted time translation (kappa = 1): max |M0 y - M1 y| / (row terms) = 6.55e-03 at row 279 (tolerance 1e-08), max |y| = 2.55
+    P1 RESULT: FAIL
+    exit 1 (expected 1) OK
+=== P1_EC_e5sign: python3 fluid_css_comoving_check.py p1 RAW/AC78-sprite2/ec/ec_k13_za05_d20.json --mutate=e5sign
+    P1 planted time translation (kappa = 1): max |M0 y - M1 y| / (row terms) = 1.01e-02 at row 357 (tolerance 1e-08), max |y| = 2.55
+    P1 RESULT: FAIL
+    exit 1 (expected 1) OK
+=== P1_EC_e5factor: python3 fluid_css_comoving_check.py p1 RAW/AC78-sprite2/ec/ec_k13_za05_d20.json --mutate=e5factor
+    P1 planted time translation (kappa = 1): max |M0 y - M1 y| / (row terms) = 1.94e-03 at row 351 (tolerance 1e-08), max |y| = 2.55
+    P1 RESULT: FAIL
+    exit 1 (expected 1) OK
+=== K_EC: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/ec/ec_k13_za05_d20.json EC 60 90
+    K EC k = 0.3333: N = 60: 1.0000000000 2.8105525488 4.0956400514
+    K EC k = 0.3333: N = 90: 1.0000000000 2.8105525488 5.7481149984
+    K   expected 1.0000000000 : found 1.0000000000 (N = 90), 1.0000000000 (N = 60), relative error 1.53e-11 (tolerance 1e-07) -> ok
+    K   expected 2.8105525488 : found 2.8105525488 (N = 90), 2.8105525488 (N = 60), relative error 9.67e-12 (tolerance 1e-07) -> ok
+    K   converged eigenvalues with Re kappa > 0.3 (N = 90 against 60 within 1e-4): 1.00000000 2.81055255
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 1.00000000: 6.88e-13 relative to the terms (tolerance 1e-06) -> ok
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 2.81055255: 6.54e-13 relative to the terms (tolerance 1e-06) -> ok
+    K RESULT: PASS
+    exit 0 (expected 0) OK
+=== K_A: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/hA/A/k0.01.json A 120 160
+    K A k = 0.01: N = 120: 1.0000000000 8.7486871516 46.3882990174
+    K A k = 0.01: N = 160: 0.9999999999 8.7486871516 55.9460547162
+    K   expected 1.0000000000 : found 0.9999999999 (N = 160), 1.0000000000 (N = 120), relative error 9.80e-11 (tolerance 1e-06) -> ok
+    K   expected 8.7486871516 : found 8.7486871516 (N = 160), 8.7486871516 (N = 120), relative error 3.72e-13 (tolerance 1e-06) -> ok
+    K   converged eigenvalues with Re kappa > 0.3 (N = 160 against 120 within 1e-4): 1.00000000 8.74868715
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 8.74868715: 6.68e-09 relative to the terms (tolerance 1e-06) -> ok
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 1.00000000: 3.63e-08 relative to the terms (tolerance 1e-06) -> ok
+    K RESULT: PASS
+    exit 0 (expected 0) OK
+=== K_B: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/hB/B/k0.01.json B 120 200
+    K B k = 0.01: N = 120: 0.9999999222 5.0197405193 47.1368926378 187.4932522257
+    K B k = 0.01: N = 200: 1.0000000001 5.0197405196 47.1368926393 189.3444835437
+    K   expected 1.0000000000 : found 1.0000000001 (N = 200), 0.9999999222 (N = 120), relative error 6.44e-11 (tolerance 1e-06) -> ok
+    K   expected 5.0197405196 : found 5.0197405196 (N = 200), 5.0197405193 (N = 120), relative error 2.63e-12 (tolerance 1e-05) -> ok
+    K   expected 47.1368926394 : found 47.1368926393 (N = 200), 47.1368926378 (N = 120), relative error 2.31e-12 (tolerance 1e-05) -> ok
+    K   converged eigenvalues with Re kappa > 0.3 (N = 200 against 120 within 1e-4): 1.00000000 5.01974052 47.13689264
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 47.13689264: 1.05e-08 relative to the terms (tolerance 1e-06) -> ok
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 5.01974052: 6.86e-09 relative to the terms (tolerance 1e-06) -> ok
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 1.00000000: 2.16e-08 relative to the terms (tolerance 1e-06) -> ok
+    K RESULT: PASS
+    exit 0 (expected 0) OK
+=== Km_EC_e3sign: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/ec/ec_k13_za05_d20.json EC 40 60 --mutate=e3sign
+    K EC k = 0.3333: N = 40: 1.08934381+1.07i 1.08934381-1.07i 3.0411553379
+    K EC k = 0.3333: N = 60: 1.08934381+1.07i 1.08934381-1.07i 4.0953424567
+    K   expected 1.0000000000 : found 1.0893438095 (N = 60), 1.0893438095 (N = 40), relative error 1.08e+00 (tolerance 1e-07) -> FAIL
+    K   expected 2.8105525488 : found 4.0953424567 (N = 60), 3.0411553379 (N = 40), relative error 4.57e-01 (tolerance 1e-07) -> FAIL
+    K   converged eigenvalues with Re kappa > 0.3 (N = 60 against 40 within 1e-4): 1.08934381+1.07i 1.08934381-1.07i
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 1.08934381: 7.57e-01 relative to the terms (tolerance 1e-06) -> FAIL
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 1.08934381: 7.57e-01 relative to the terms (tolerance 1e-06) -> FAIL
+    K RESULT: FAIL
+    exit 1 (expected 1) OK
+=== Km_A_e3sign: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/hA/A/k0.01.json A 80 120 --mutate=e3sign
+    K A k = 0.01: N = 80: 0.9408894324 8.4935680006 38.1966740583
+    K A k = 0.01: N = 120: 0.9408894325 8.4935680006 46.3846426059
+    K   expected 1.0000000000 : found 0.9408894325 (N = 120), 0.9408894324 (N = 80), relative error 5.91e-02 (tolerance 1e-06) -> FAIL
+    K   expected 8.7486871516 : found 8.4935680006 (N = 120), 8.4935680006 (N = 80), relative error 2.92e-02 (tolerance 1e-06) -> FAIL
+    K   converged eigenvalues with Re kappa > 0.3 (N = 120 against 80 within 1e-4): 0.94088943 8.49356800
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 8.49356800: 1.00e+00 relative to the terms (tolerance 1e-06) -> FAIL
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 0.94088943: 4.80e-01 relative to the terms (tolerance 1e-06) -> FAIL
+    K RESULT: FAIL
+    exit 1 (expected 1) OK
+=== Km_B_e3sign: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/hB/B/k0.01.json B 80 120 --mutate=e3sign
+    K B k = 0.01: N = 80: 0.9421673188 4.7526060095 45.6652016845 184.7599788533
+    K B k = 0.01: N = 120: 0.9421346807 4.7525937530 45.6651038839 187.5304833968
+    K   expected 1.0000000000 : found 0.9421346807 (N = 120), 0.9421673188 (N = 80), relative error 5.79e-02 (tolerance 1e-06) -> FAIL
+    K   expected 5.0197405196 : found 4.7525937530 (N = 120), 4.7526060095 (N = 80), relative error 5.32e-02 (tolerance 1e-05) -> FAIL
+    K   expected 47.1368926394 : found 45.6651038839 (N = 120), 45.6652016845 (N = 80), relative error 3.12e-02 (tolerance 1e-05) -> FAIL
+    K   converged eigenvalues with Re kappa > 0.3 (N = 120 against 80 within 1e-4): 0.94213468 4.75259375 45.66510388
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 45.66510388: 1.00e+00 relative to the terms (tolerance 1e-06) -> FAIL
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 4.75259375: 1.00e+00 relative to the terms (tolerance 1e-06) -> FAIL
+    exit 1 (expected 1) OK
+=== Km_EC_e4sign: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/ec/ec_k13_za05_d20.json EC 40 60 --mutate=e4sign
+    K EC k = 0.3333: N = 40: 0.52635247-150i 0.52635247+150i 2.8270553829 24.9350068060
+    K EC k = 0.3333: N = 60: 2.8270553829 35.7786436685
+    K   expected 1.0000000000 : found 2.8270553829 (N = 60), 2.8270553829 (N = 40), relative error 1.83e+00 (tolerance 1e-07) -> FAIL
+    K   expected 2.8105525488 : found 2.8270553829 (N = 60), 2.8270553829 (N = 40), relative error 5.87e-03 (tolerance 1e-07) -> FAIL
+    K   converged eigenvalues with Re kappa > 0.3 (N = 60 against 40 within 1e-4): 2.82705538
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 2.82705538: 6.62e-13 relative to the terms (tolerance 1e-06) -> ok
+    K RESULT: FAIL
+    exit 1 (expected 1) OK
+=== Km_A_e4sign: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/hA/A/k0.01.json A 80 120 --mutate=e4sign
+    K A k = 0.01: N = 80: 0.9382257930 8.7532407990 38.4140780397
+    K A k = 0.01: N = 120: 0.9382257930 8.7532407990 46.7137964479
+    K   expected 1.0000000000 : found 0.9382257930 (N = 120), 0.9382257930 (N = 80), relative error 6.18e-02 (tolerance 1e-06) -> FAIL
+    K   expected 8.7486871516 : found 8.7532407990 (N = 120), 8.7532407990 (N = 80), relative error 5.20e-04 (tolerance 1e-06) -> FAIL
+    K   converged eigenvalues with Re kappa > 0.3 (N = 120 against 80 within 1e-4): 0.93822579 8.75324080
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 8.75324080: 2.74e-10 relative to the terms (tolerance 1e-06) -> ok
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 0.93822579: 9.26e-10 relative to the terms (tolerance 1e-06) -> ok
+    K RESULT: FAIL
+    exit 1 (expected 1) OK
+=== Km_B_e4sign: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/hB/B/k0.01.json B 80 120 --mutate=e4sign
+    K B k = 0.01: N = 80: 0.30882937+2.82i 0.30882937-2.82i 0.44090199+2.01i 0.44090199-2.01i 0.59164725+1.23i 0.59164725-1.23i 0.76195967+0.493i 0.76195967-0.493i 1.0270842082 5.0177013658 47.1420076605 184.9595758434
+    K B k = 0.01: N = 120: 0.9670631366 5.0176881366 47.1419042041 187.7119088559
+    K   expected 1.0000000000 : found 0.9670631366 (N = 120), 1.0270842082 (N = 80), relative error 3.29e-02 (tolerance 1e-06) -> FAIL
+    K   expected 5.0197405196 : found 5.0176881366 (N = 120), 5.0177013658 (N = 80), relative error 4.09e-04 (tolerance 1e-05) -> FAIL
+    K   expected 47.1368926394 : found 47.1419042041 (N = 120), 47.1420076605 (N = 80), relative error 1.06e-04 (tolerance 1e-05) -> FAIL
+    K   converged eigenvalues with Re kappa > 0.3 (N = 120 against 80 within 1e-4): 5.01768814 47.14190420
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 47.14190420: 1.24e-06 relative to the terms (tolerance 1e-06) -> FAIL
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 5.01768814: 5.48e-07 relative to the terms (tolerance 1e-06) -> ok
+    exit 1 (expected 1) OK
+=== Km_EC_e5sign: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/ec/ec_k13_za05_d20.json EC 40 60 --mutate=e5sign
+    K EC k = 0.3333: N = 40: 0.32343534+3.23i 0.32343534-3.23i 3.6779751186 6.0509677856 8.4070494921 11.7933727376 15.6339129621 20.0014530918 24.9800016679 30.7189341578 37.3956560229 45.2143511248 54.5272739133 66.1348315473 81.847
+    K EC k = 0.3333: N = 60: 0.50551940+72.3i 0.50551940-72.3i 4.9209624905 5.27391926+61.3i 5.27391926-61.3i 5.66823766+5.27i 5.66823766-5.27i 8.06893045+50.4i 8.06893045-50.4i 9.72063123+40.5i 9.72063123-40.5i 10.86800489-31.9i 10.8
+    K   expected 1.0000000000 : found 4.9209624905 (N = 60), 3.6779751186 (N = 40), relative error 3.92e+00 (tolerance 1e-07) -> FAIL
+    K   expected 2.8105525488 : found 4.9209624905 (N = 60), 3.6779751186 (N = 40), relative error 7.51e-01 (tolerance 1e-07) -> FAIL
+    K   converged eigenvalues with Re kappa > 0.3 (N = 60 against 40 within 1e-4): 
+    K RESULT: FAIL
+    exit 1 (expected 1) OK
+=== Km_A_e5sign: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/hA/A/k0.01.json A 80 120 --mutate=e5sign
+    K A k = 0.01: N = 80: 1.37551252+1.94i 1.37551252-1.94i 7.5076987352 12.86589176+9.64i 12.86589176-9.64i 22.36955599+7.98i 22.36955599-7.98i 36.24603555+23i 36.24603555-23i 37.97049506+17.9i 37.97049506-17.9i 45.40179196-20.5i 45.
+    K A k = 0.01: N = 120: 8.3794878851 15.03512187+6.39i 15.03512187-6.39i 23.34215262+11.1i 23.34215262-11.1i 32.15704350-16.9i 32.15704350+16.9i 42.99193745-18.5i 42.99193745+18.5i 52.32110103-19.9i 52.32110103+19.9i 57.66104727-29
+    K   expected 1.0000000000 : found 8.3794878851 (N = 120), 1.3755125175 (N = 80), relative error 7.38e+00 (tolerance 1e-06) -> FAIL
+    K   expected 8.7486871516 : found 8.3794878851 (N = 120), 7.5076987352 (N = 80), relative error 4.22e-02 (tolerance 1e-06) -> FAIL
+    K   converged eigenvalues with Re kappa > 0.3 (N = 120 against 80 within 1e-4): 
+    K RESULT: FAIL
+    exit 1 (expected 1) OK
+=== Km_B_e5sign: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/hB/B/k0.01.json B 80 120 --mutate=e5sign
+    K B k = 0.01: N = 80: 5.19781513+23.5i 5.19781513-23.5i 7.61533219+175i 7.61533219-175i 11.18874784+27i 11.18874784-27i 17.10746880+30.2i 17.10746880-30.2i 23.16985352+33.2i 23.16985352-33.2i 23.68503104+153i 23.68503104-153i 29.5
+    K B k = 0.01: N = 120: 1.05640132+21.5i 1.05640132-21.5i 7.27704877+17.4i 7.27704877-17.4i 14.85198397+20.9i 14.85198397-20.9i 21.59907780+24i 21.59907780-24i 28.18306748-27i 28.18306748+27i 32.42436456+56.5i 32.42436456-56.5i 34.
+    K   expected 1.0000000000 : found 7.2770487721 (N = 120), 5.1978151266 (N = 80), relative error 1.85e+01 (tolerance 1e-06) -> FAIL
+    K   expected 5.0197405196 : found 7.2770487721 (N = 120), 5.1978151266 (N = 80), relative error 3.49e+00 (tolerance 1e-05) -> FAIL
+    K   expected 47.1368926394 : found 34.9393430077 (N = 120), 29.5286112993 (N = 80), relative error 6.83e-01 (tolerance 1e-05) -> FAIL
+    K   converged eigenvalues with Re kappa > 0.3 (N = 120 against 80 within 1e-4): 
+    K RESULT: FAIL
+    exit 1 (expected 1) OK
+=== Km_EC_e5factor: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/ec/ec_k13_za05_d20.json EC 40 60 --mutate=e5factor
+    K EC k = 0.3333: N = 40: 1.2471951606 1.4688714582 3.4409384328
+    K EC k = 0.3333: N = 60: 1.4688714582 2.3973416498 3.4409384328
+    K   expected 1.0000000000 : found 1.4688714582 (N = 60), 1.2471951606 (N = 40), relative error 4.69e-01 (tolerance 1e-07) -> FAIL
+    K   expected 2.8105525488 : found 2.3973416498 (N = 60), 3.4409384328 (N = 40), relative error 1.47e-01 (tolerance 1e-07) -> FAIL
+    K   converged eigenvalues with Re kappa > 0.3 (N = 60 against 40 within 1e-4): 1.46887146 3.44093843
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 3.44093843: 1.25e-02 relative to the terms (tolerance 1e-06) -> FAIL
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 1.46887146: 1.98e-02 relative to the terms (tolerance 1e-06) -> FAIL
+    K RESULT: FAIL
+    exit 1 (expected 1) OK
+=== Km_A_e5factor: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/hA/A/k0.01.json A 80 120 --mutate=e5factor
+    K A k = 0.01: N = 80: 1.0499973670 8.9099580569 38.1093627976
+    K A k = 0.01: N = 120: 1.0499973671 8.9099580569 46.3060084608
+    K   expected 1.0000000000 : found 1.0499973671 (N = 120), 1.0499973670 (N = 80), relative error 5.00e-02 (tolerance 1e-06) -> FAIL
+    K   expected 8.7486871516 : found 8.9099580569 (N = 120), 8.9099580569 (N = 80), relative error 1.84e-02 (tolerance 1e-06) -> FAIL
+    K   converged eigenvalues with Re kappa > 0.3 (N = 120 against 80 within 1e-4): 1.04999737 8.90995806
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 8.90995806: 3.41e-04 relative to the terms (tolerance 1e-06) -> FAIL
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 1.04999737: 1.41e-03 relative to the terms (tolerance 1e-06) -> FAIL
+    K RESULT: FAIL
+    exit 1 (expected 1) OK
+=== Km_B_e5factor: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/hB/B/k0.01.json B 80 120 --mutate=e5factor
+    K B k = 0.01: N = 80: 1.0489654112 5.1981870416 48.0315781598 183.8647662193
+    K B k = 0.01: N = 120: 1.0489828657 5.1981726068 48.0315348888 186.7130117279
+    K   expected 1.0000000000 : found 1.0489828657 (N = 120), 1.0489654112 (N = 80), relative error 4.90e-02 (tolerance 1e-06) -> FAIL
+    K   expected 5.0197405196 : found 5.1981726068 (N = 120), 5.1981870416 (N = 80), relative error 3.55e-02 (tolerance 1e-05) -> FAIL
+    K   expected 47.1368926394 : found 48.0315348888 (N = 120), 48.0315781598 (N = 80), relative error 1.90e-02 (tolerance 1e-05) -> FAIL
+    K   converged eigenvalues with Re kappa > 0.3 (N = 120 against 80 within 1e-4): 1.04898287 5.19817261 48.03153489
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 48.03153489: 6.35e-05 relative to the terms (tolerance 1e-06) -> FAIL
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 5.19817261: 5.43e-04 relative to the terms (tolerance 1e-06) -> FAIL
+    exit 1 (expected 1) OK
+=== Km_EC_e6sign: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/ec/ec_k13_za05_d20.json EC 40 60 --mutate=e6sign
+    K EC k = 0.3333: N = 40: 1.0000000000 2.8105525488 3.0442934087
+    K EC k = 0.3333: N = 60: 1.0000000000 2.8105525488 4.0956400514
+    K   expected 1.0000000000 : found 1.0000000000 (N = 60), 1.0000000000 (N = 40), relative error 2.45e-12 (tolerance 1e-07) -> ok
+    K   expected 2.8105525488 : found 2.8105525488 (N = 60), 2.8105525488 (N = 40), relative error 9.66e-12 (tolerance 1e-07) -> ok
+    K   converged eigenvalues with Re kappa > 0.3 (N = 60 against 40 within 1e-4): 1.00000000 2.81055255
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 1.00000000: 7.50e-01 relative to the terms (tolerance 1e-06) -> FAIL
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 2.81055255: 1.00e+00 relative to the terms (tolerance 1e-06) -> FAIL
+    K RESULT: FAIL
+    exit 1 (expected 1) OK
+=== Km_A_e6sign: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/hA/A/k0.01.json A 80 120 --mutate=e6sign
+    K A k = 0.01: N = 80: 1.0000000000 8.7486871516 38.2003735229
+    K A k = 0.01: N = 120: 1.0000000000 8.7486871516 46.3882990174
+    K   expected 1.0000000000 : found 1.0000000000 (N = 120), 1.0000000000 (N = 80), relative error 8.16e-12 (tolerance 1e-06) -> ok
+    K   expected 8.7486871516 : found 8.7486871516 (N = 120), 8.7486871516 (N = 80), relative error 3.29e-14 (tolerance 1e-06) -> ok
+    K   converged eigenvalues with Re kappa > 0.3 (N = 120 against 80 within 1e-4): 1.00000000 8.74868715
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 8.74868715: 1.00e+00 relative to the terms (tolerance 1e-06) -> FAIL
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 1.00000000: 5.10e-01 relative to the terms (tolerance 1e-06) -> FAIL
+    K RESULT: FAIL
+    exit 1 (expected 1) OK
+=== Km_B_e6sign: python3 fluid_css_comoving_check.py k RAW/AC78-sprite2/hB/B/k0.01.json B 80 120 --mutate=e6sign
+    K B k = 0.01: N = 80: 0.9999910351 5.0197538993 47.1369961868 184.6836202489
+    K B k = 0.01: N = 120: 0.9999999222 5.0197405193 47.1368926378 187.4932522257
+    K   expected 1.0000000000 : found 0.9999999222 (N = 120), 0.9999910351 (N = 80), relative error 7.78e-08 (tolerance 1e-06) -> ok
+    K   expected 5.0197405196 : found 5.0197405193 (N = 120), 5.0197538993 (N = 80), relative error 5.58e-11 (tolerance 1e-05) -> ok
+    K   expected 47.1368926394 : found 47.1368926378 (N = 120), 47.1369961868 (N = 80), relative error 3.41e-11 (tolerance 1e-05) -> ok
+    K   converged eigenvalues with Re kappa > 0.3 (N = 120 against 80 within 1e-4): 0.99999992 5.01974052 47.13689264
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 47.13689264: 1.00e+00 relative to the terms (tolerance 1e-06) -> FAIL
+    K   e6 (m_t + 4 pi R^2 p R_t) residual of kappa = 5.01974052: 1.00e+00 relative to the terms (tolerance 1e-06) -> FAIL
+    exit 1 (expected 1) OK
+mismatches: 0  of  39 runs
+rc 0 383 s 20:10
