@@ -60,3 +60,24 @@ Call 2 (03:45:33): |F| 1.07e-03 -> 2.53e-05 (cut 42; max|dz| 6.16e-2), c2 = 22.1
 (1.12e-6, 1.106e-6 to 1.134e-6: hit, top of the range). Call time 1108 s (1100, 1050 to 1150: hit).
 Stop rule (t5, 01:46 UTC): the half step missed |F| above its written range after call 1 and after call 2. The march stops here: no 3.0110 build. D 3.01125 itself is converging (c2 22, cut 42, quadratic regime), so its pilot goes on.
 Prediction 4c (after call 2): |F| after call 3 c3 |F2|^2 = 6.4e-10 c3, c3 from 1 to 200: **5e-9 (6e-10 to 1e-7)**; call 3 ends 04:04 UTC. Converged at call 4 p 0.2 (|F4| < 1e-20 needs c4 < 1e-1 of..), call 5 p 0.65, 6 or more p 0.15.
+
+Call 3 (04:04:29): |F| 2.53e-05 -> 1.42e-08 (cut 1.8e3), c3 = 22.2 (5e-9, 6e-10 to 1e-7: hit), Delta 2.0841496731763760 (dDelta -1.26e-8), call time ~1196 s (1200: hit). c1 64, c2 22.1, c3 22.2: the constant is steady at 22 from call 2.
+Delta0 - Delta = 1.1459e-6, K 4889 (1.12e-6, 1.106e-6 to 1.134e-6: **missed** above by 1.0%; call 4 moves Delta by about 1e-12 at most, so this is the converged value to 3 digits).
+Prediction 4d (after call 3): |F| after call 4 22 |F3|^2 = **4.4e-15 (1e-15 to 2e-14)**; call 5 |F| at the residual floor, **1e-27 (3e-28 to 3e-26)** (3.0115: 7.9e-28; 3.0120: 3.28e-26). Converged at call 5 p 0.9. Call 4 ends 04:24, call 5 04:44 UTC.
+
+Call 4 (04:23:43): |F| 1.42e-08 -> 4.70e-12 (cut 3.0e3), c4 = 2.3e4 (c1 64, c2 22.1, c3 22.2: the constant jumped 1000x), Delta 2.0841496731755478 (dDelta -8.3e-13). Prediction 4.4e-15 (1e-15 to 2e-14): **missed** above, 235x the top.
+Prediction 4e (after call 4): |F| after call 5 c5 |F4|^2 = 2.2e-23 c5, c5 unknown (22 to 2e4 in this point): **1e-21 (1e-23 to 1e-18)**; converged (|F| < 1e-20) at call 5 p 0.55, call 6 p 0.30, 7 or more p 0.15. Call 5 ends 04:44 UTC.
+
+Call 5 (04:42:19): |F| 4.70e-12 -> 1.83e-22 (cut 2.6e10), c5 = 8.3, Delta 2.0841496731755451 (1e-21, 1e-23 to 1e-18: hit). Converged (|F| < 1e-20) at call 5 (p 0.55: hit), 5 calls in 5656 s (the shorter plan: 1583 steps, ~1100 s a call).
+Converged Delta 2.0841496731755452006721039857445964834581319224148; Delta0 - Delta 1.1458e-6, K 4889 (see call 3).
+Own plan of the converged state **1804** steps against 1583 used (3.0115: 1602; the earlier own plans 1580 to 1623): +202 steps in a half step, not predicted (the plan on the predicted state was 1583).
+Prediction 8 (replan, written 04:43 before its state 0 was read): on 1804 steps, |F| of the state on its own plan at state 0 about the converged 1.8e-22 (3.0120: unchanged by the plan); 2 calls p 0.5, 3 or more p 0.3, 1 call p 0.2;
+floor |F| **3e-27 (2e-28 to 1e-25)**; Delta moves by **1e-24 (1e-26 to 1e-22)** (3.0120: 5e-3 of the converged |F|). Call time 1350 s (1250 to 1500) for the longer plan.
+
+Replan state 0 (04:42:52): |F| 1.83e-22 on the 1804-step plan, unchanged to 3 digits (predicted about 1.8e-22: hit). Call 1 started 04:42:52.
+
+Replan call 1 (05:03:20, 1215 s; pred 1350, 1250 to 1500: **missed** below): |F| 1.83e-22 -> 1.07e-28 (cut 1.7e6, not a floor stop, so call 2 runs, "2 calls" p 0.5), dDelta -1.74e-25 (pred 1e-24, 1e-26 to 1e-22: hit). |F| 1.07e-28 is below the written floor range 2e-28 to 1e-25; the floor stays open until call 2 (ends about 05:23 UTC).
+
+Replan call 2 (05:24:08, 1236 s): |F| 1.07e-28 -> 2.05e-29 (cut 5.2, lam 0.5), floor stop. Replanned Delta 2.0841496731755452006721038117838680025209974668596, |F| 2.05e-29, 2 calls, 2510 s; own plan 1804, used 1804.
+Total replan dDelta -1.7396e-25 (pred 1e-24, 1e-26 to 1e-22: hit). Floor **2.05e-29: missed** (written 3e-27, 2e-28 to 1e-25; below, and below t5's 1e-28 to 2e-27 rule: a miss). 2 calls: hit (p 0.5). Call time 1215, 1236 s (pred 1350): missed below.
+L at the midpoint 3.011375 (3.0115r and this replanned Delta): **0.083324** (pred 0.08333, 0.08327 to 0.08339: hit); formula 0.088170; gap -0.004846 (pred -0.00484, -0.00490 to -0.00478: hit).
