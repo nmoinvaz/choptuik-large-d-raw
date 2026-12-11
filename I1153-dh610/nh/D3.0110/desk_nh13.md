@@ -26,3 +26,31 @@ K3(3.0110) = 1.739e7 + 0.00025 * (1.78e10 + 3.4e10) / 2 = 2.4e7.
 12. Delta(3.0110) from the local exponent: L at the midpoint 3.011125 = formula_L 0.087276 + gap; the gaps -0.004615 (3.01175), -0.004846 (3.011375) widen by 231e-6 over 0.000375, i.e. 308 per 0.0005 (ratio 1.075 per 0.0005 before),
     so 165e-6 more over 0.00025: gap -0.005011 (-0.00506 to -0.00496); **L 0.08227 (0.08222 to 0.08232)**; **Delta(3.0110) = 2.08030036 (2.08029798 to 2.08030265)** (Delta(3.01125) - Delta = 3.849e-3).
     K = (Delta0 - Delta)/P3 = 5080 (4980 to 5200) (4417, 4567, 4713 at 3.0115, 4889 at 3.01125), so Delta0 - Delta = **6.35e-7 (6.2e-7 to 6.5e-7)**.
+
+## Build, measured (06:10 UTC; `run.out`, `nh3110*_build.out`, `diag/nhb_*.out`; hp rev 50a92af3 + the cubic option, committed)
+
+Controls on (a): sign rc 1, zero rc 1 (both must be 1: pass); plain parabola (`--hold_k 0`) start |F| 1.550e+11. Planted-cubic selftest `extrap_check.py` passes; `--mutate=weights` and `--mutate=order` exit 1.
+
+| | (a) parabola + hold | (b) cubic + hold |
+|---|---|---|
+| Delta0 | 2.0803007561499485759931233307651644936759313291984 | 2.0803001450260496057250146370351790343418232929677 |
+| start max \|F\|, own chart and plan | 6.759e-3 | 1.073e-2 |
+| \|F\| in the horizon block 21 (m, k 159/160) | 6.759e-3 | 1.073e-2 |
+| \|F\| of the next blocks | node 5->6 2.37e-3 (p, k 60); valley 1.48e-3 | valley 2.15e-3; node 16->17 2.06e-3 |
+| (b) on (a)'s chart and plan (1868 steps) | | 1.073e-2 (the same to 4 digits) |
+| tilted steps, own plan | 1868 | 1888 |
+| HOLD max change | 7.07e-3 | 1.108e-2 |
+| margin / min(c-x) | 5.8723e-4 / -2.3698e-3 | 5.8723e-4 / -2.3697e-3 |
+
+Control of the cross-evaluation: (a) written onto (a)'s chart reproduces 6.759e-3 and every block (`diag/nhb_aA`). The cubic is not better: **(a) has the smaller max|F|; launch from (a)**. Gate 1.5e-2: both pass.
+Implied K3 (a) = 6.759e-3 / 1.25e-10 = 5.41e7 (trend 1.04e7, 1.29e7, 1.74e7), (b) K4 = 1.073e-2 / 1.875e-13 = 5.7e10 (an order that did not improve the start: the start's error is not a smooth low-order function of D at this step).
+
+Scores: 1 (a) |F| 6.76e-3 vs 3.0e-3 (2.4e-3 to 4.0e-3): **missed above** (2.3x; K3 jumped to 5.4e7 from 1.74e7). 2 (b) 1.07e-2 vs 1.4e-3 (0.5e-3 to 4e-3): **missed above** (7.7x); (b) smaller than (a), p 0.7: **false**.
+3 plain control 1.55e11 vs 3e5 (1e4 to 3e6): **missed above** (5e5x). 4 HOLD change (a) 7.07e-3 vs 4.2e-3 (3.4e-3 to 5.0e-3): missed above; (b) 1.108e-2 vs 4e-3 (3e-3 to 7e-3): missed above.
+5 margin 5.872e-4 vs 5.94e-4 (5.9e-4 to 6.0e-4): missed below by 2.8e-6; min(c-x) -2.370e-3 (-2.32e-3 to -2.37e-3): at the edge, hit. 6 plan (a) 1868 (1550 to 1900): hit; (b) 1888 within 50: hit. 7 horizon block 21 holds (a)'s maximum: hit (p 0.7). 8 (b) on (a)'s chart within 1.5x of its own: hit (equal).
+
+## Pilot predictions from start (a), written 06:14 UTC before call 1 (start 6.759e-3; the earlier items 9 to 11 stand, rewritten for this start)
+
+c1 at 3.01125 was 64 (|F| 4.08e-3 -> 1.07e-3; call 1 is nonlinear, |dz| 1.8). 9a. |F| after call 1: **3e-3 (1e-3 to 5e-3)**; after call 2 (c2 22 to 1800): **1.5e-4 (1e-5 to 5e-3)**; after call 3 (c3 22): **5e-7 (1e-9 to 1e-3)**.
+9b. The gate (|F| < 1e-3 within 3 calls, each cutting 2x): passes p 0.75; fails p 0.25 (a stop, reported). 10a. Converged in 6 calls p 0.4, 5 calls p 0.25, 7 or more p 0.35. Call time 1220 s (1150 to 1290) on 1868 steps.
+12a. Delta(3.0110) as item 12: 2.08030036 (2.08029798 to 2.08030265); Delta0 - Delta then 4.0e-7 (2.0e-7 to 6.0e-7) from Delta0 2.08030076 (a).
