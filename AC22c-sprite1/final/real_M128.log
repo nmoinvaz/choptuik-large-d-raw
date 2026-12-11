@@ -1,0 +1,30 @@
+$ python series_reexpand.py 0.05 0.04 128 /home/sprite/outac22c/cc/c050_r040_M128_final.jsonl /home/sprite/outac22c/an/series_step4.csv --Kcap=125 --kmax=12 --subset_compare=/home/sprite/outac22b/an/three/b_0.05.csv --routeB=/home/sprite/outac22c/hier/hierB.csv --routeB_err=/home/sprite/outac22c/hier/hierC.csv
+circle c=0.05 r=0.04 M=128: 65 nodes, max planted_rel 2.97e-64 (criterion 1e-30: ok)
+N11  b_k (k <= 20) from the even-j nodes against b_0.05.csv: largest relative difference 2.24e-23 (bound 1e-8): ok
+aliasing ratio q = 1.09e-18; b_m usable (err <= 0.1 |b|) to m = 114
+ k a_k                                  e_k   K*     noise     alias     trunc | 2^(2k+3) a_k  off/err 2^(2k+3)e   chance verdict
+ 1 0.5                             6.52e-31  114   1.1e-31   7.5e-37   5.4e-31 |           16     1.00  2.09e-29  8.3e-29 support
+ 2 0.6875                          6.91e-28  114   1.2e-28   9.0e-37   5.7e-28 |           88     1.08  8.84e-26  3.5e-25 support
+ 3 -0.25                           4.83e-25  114   8.6e-26   1.7e-36   4.0e-25 |         -128     1.17  2.47e-22  9.9e-22 support
+ 4 -3.7978515625                    2.5e-22  114   4.6e-23   7.5e-36   2.0e-22 |        -7778     1.28  5.12e-19  2.0e-18 support
+ 5 4.534912109375000000142         1.02e-19  114   2.0e-20   5.3e-35   8.3e-20 |        37150     1.39  8.39e-16  3.4e-15 support
+ 6 80.53988647460937494756         3.45e-17  114   6.9e-18   4.2e-34   2.8e-17 |      2639131     1.52  1.13e-12  4.5e-12 support
+ 7 -199.3795890808105304684        9.86e-15  114   2.1e-15   4.1e-33   7.8e-15 |    -26133081 386805001.50   1.29e-9   5.2e-9 REFUTED
+ 8 -3500.991398859028496179        2.43e-12  114   5.4e-13   4.7e-32   1.9e-12 |  -1835527779 372639.61   1.27e-6   5.1e-6 REFUTED
+ 9 11909.27596830235795842         5.63e-10  114   1.2e-10   5.9e-31   4.4e-10 |  24975561915   404.52   0.00118   0.0047 REFUTED
+10 223197.6960892247498077          1.17e-7  114    2.5e-8   8.1e-30    9.2e-8 | 1872317978996     0.37     0.985      1.0 no test
+11 -1033951.414604422557162         2.21e-5  114    4.7e-6   1.2e-28    1.7e-5 | -34693652432648     0.00     741.0      1.0 no test
+12 -19247906.8991191737851          0.00377  114   0.00078   1.9e-27     0.003 | -2583410332755301     0.00   5.06e+5      1.0 no test
+N12  shooting a_k against the hierarchy (route B), k = 1..10:
+  k=1  shooting - hierarchy = 6.52e-31, in stated errors 1.0 ok
+  k=2  shooting - hierarchy = -7.48e-28, in stated errors 1.08 ok
+  k=3  shooting - hierarchy = 5.67e-25, in stated errors 1.17 ok
+  k=4  shooting - hierarchy = -3.19e-22, in stated errors 1.28 ok
+  k=5  shooting - hierarchy = 1.42e-19, in stated errors 1.39 ok
+  k=6  shooting - hierarchy = -5.24e-17, in stated errors 1.52 ok
+  k=7  shooting - hierarchy = 1.64e-14, in stated errors 1.66 ok
+  k=8  shooting - hierarchy = -4.45e-12, in stated errors 1.83 ok
+  k=9  shooting - hierarchy = 1.06e-9, in stated errors 1.89 ok
+  k=10 shooting - hierarchy = -2.26e-7, in stated errors 1.92 ok
+N12 (all within 3 stated errors): ok
+exit 0

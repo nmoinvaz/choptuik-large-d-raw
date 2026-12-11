@@ -1,0 +1,27 @@
+$ python series_reexpand.py 0.07 0.06 64 cc/c070_r060_M64_even256.jsonl an/series_c070_M64.csv --Kcap=63 --kmax=10 --routeB=hier/hierB2.csv --routeB_err=hier/hierC2.csv   (second centre, the 33 even-j nodes of the M = 128 circle at 256 bits; the odd nodes 57, 59, 61 did not finish)
+circle c=0.07 r=0.06 M=64: 33 nodes, max planted_rel 3.11e-64 (criterion 1e-30: ok)
+aliasing ratio q = 4.13e-10; b_m usable (err <= 0.1 |b|) to m = 63
+ k a_k                                  e_k   K*     noise     alias     trunc | 2^(2k+3) a_k  off/err 2^(2k+3)e   chance verdict
+ 1 0.5000000000000000041613         3.8e-17   63   1.2e-38   1.2e-19   3.8e-17 |           16     0.11  1.22e-15  4.9e-15 support
+ 2 0.6875000000000139851317        1.37e-14   58   1.8e-36   1.3e-19   1.4e-14 |           88     1.02  1.76e-12  7.0e-12 support
+ 3 -0.250000000003797541636        3.05e-12   58   4.5e-34   2.8e-19   3.0e-12 |         -128     1.25   1.56e-9   6.2e-9 support
+ 4 -3.797851561741197912535        5.14e-10   58   8.2e-32   1.3e-18   5.1e-10 |        -7778     1.48   1.05e-6   4.2e-6 support
+ 5 4.534911990437648977567          7.93e-8   58   1.2e-29   1.1e-17    7.9e-8 |        37150     1.50   0.00065   0.0026 support
+ 6 80.53990169822158820575           1.0e-5   58   1.4e-27   9.7e-17    1.0e-5 |      2639131     1.52     0.328      1.0 no test
+ 7 -199.3812245611572345111         0.00106   58   1.4e-25   1.1e-15    0.0011 |    -26133296     0.00     139.0      1.0 no test
+ 8 -3500.840980716177606262          0.0967   58   1.2e-23   1.3e-14     0.097 |  -1835448916     0.00   5.07e+4      1.0 no test
+ 9 11897.25559173004567513             7.68   58   8.9e-22   1.8e-13       7.7 |  24950353359     0.00   1.61e+7      1.0 no test
+10 224041.8694040252418729            537.0   58   5.9e-20   2.6e-12    5.4e+2 | 1879399418018     0.00   4.51e+9      1.0 no test
+N12  shooting a_k against the hierarchy (route B), k = 1..10:
+  k=1  shooting - hierarchy = 4.16e-18, in stated errors 0.11 ok
+  k=2  shooting - hierarchy = 1.4e-14, in stated errors 1.02 ok
+  k=3  shooting - hierarchy = -3.8e-12, in stated errors 1.25 ok
+  k=4  shooting - hierarchy = 7.59e-10, in stated errors 1.48 ok
+  k=5  shooting - hierarchy = -1.19e-7, in stated errors 1.5 ok
+  k=6  shooting - hierarchy = 1.52e-5, in stated errors 1.52 ok
+  k=7  shooting - hierarchy = -0.00164, in stated errors 1.54 ok
+  k=8  shooting - hierarchy = 0.15, in stated errors 1.56 ok
+  k=9  shooting - hierarchy = -12.0, in stated errors 1.57 ok
+  k=10 shooting - hierarchy = 844.0, in stated errors 1.57 ok
+N12 (all within 3 stated errors): ok
+exit 0

@@ -1,0 +1,11 @@
+$ python dyadic_check.py data/alpha_max_series.csv --kmax=6 --mutate=a4  (step 3's file)
+ k              exact  A off/err  B off/err    chance
+ 1                1/2     -1.162     +3.416   2.1e-19  ok
+ 2              11/16     +1.189     -3.648     5e-16  ok
+ 3               -1/4     -1.205     +3.907   7.9e-13  ok
+ 4         -3889/1024     +4.228     -4.174   3.2e-09  FAIL
+ 5         18575/4096     -1.247     +4.461   8.3e-07  ok
+ 6      2639131/32768     +1.264     -4.773   0.00062  ok
+product of the chances for k = 3..6: 1.3e-30
+dyadic check: FAIL (1 of 6 beyond 2.0 stated errors) [mutated: a4]
+exit 1

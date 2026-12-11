@@ -1,0 +1,27 @@
+$ python series_reexpand.py 0.05 0.04 128 /home/sprite/outac22c/cc/c050_r040_M128_final.jsonl /home/sprite/outac22c/an/planted_shift.csv --Kcap=125 --planted=sqrt --mutate=shift
+circle c=0.05 r=0.04 M=128: 65 nodes, max planted_rel 2.97e-64 (criterion 1e-30: ok)
+planted a_7 shifted by 5.0 stated errors (2.07e-15)
+aliasing ratio q = 1.18e-17; b_m usable (err <= 0.1 |b|) to m = 92
+ k a_k                                  e_k   K*     noise     alias     trunc | 2^(2k+3) a_k  off/err 2^(2k+3)e   chance verdict
+ 1 0.5                             8.49e-32   92   6.4e-34   9.0e-35   8.4e-32 |           16     0.03  2.72e-30  1.1e-29 support
+ 2 0.6875                          7.45e-29   92   5.6e-31   1.2e-34   7.4e-29 |           88     0.03  9.53e-27  3.8e-26 support
+ 3 -0.25                           4.31e-26   92   3.2e-28   1.9e-34   4.3e-26 |         -128     0.03  2.21e-23  8.8e-23 support
+ 4 5.0                             1.85e-23   92   1.4e-25   7.6e-34   1.8e-23 |        10240     0.03  3.78e-20  1.5e-19 support
+ 5 -24.56349206349206349206        6.27e-21   92   4.7e-23   3.7e-33   6.2e-21 |      -201224 2472264535795599.00  5.14e-17  2.1e-16 REFUTED
+ 6 361.2063807004283194759         1.75e-18   92   1.3e-20   5.0e-32   1.7e-18 |     11836011 5525243109053.84  5.74e-14  2.3e-13 REFUTED
+ 7 -5335.608375549316404161        4.15e-16   92   3.1e-18   7.4e-31   4.1e-16 |   -699348861     5.04  5.44e-11  2.2e-10 REFUTED
+ 8 83414.79610643962823549         8.49e-14   92   6.4e-16   1.2e-29   8.4e-14 |  43733376621 1191563.84   4.45e-8   1.8e-7 REFUTED
+ 9 -1340542.559617629379537        1.53e-11   92   1.2e-13   1.9e-28   1.5e-11 | -2811321509987  7211.79    3.2e-5  0.00013 REFUTED
+10 21943464.19934555711671          2.44e-9   92   1.9e-11   3.0e-27    2.4e-9 | 184075119330344    12.95    0.0204    0.082 REFUTED
+planted truth: |a_k(est) - a_k(true)| / e_k, k = 1..9
+  k=1  0.0262  (true 0.5)
+  k=2  0.0277  (true 0.6875)
+  k=3  0.0292  (true -0.25)
+  k=4  0.0309  (true 5.0)
+  k=5  0.0327  (true -24.5634920634921)
+  k=6  0.0346  (true 361.206380700428)
+  k=7  0.0366  (true -5335.60837554932)
+  k=8  0.0388  (true 83414.7961064396)
+  k=9  0.0412  (true -1340542.55961763)
+shifted planted a_7 (5.0 stated errors): verdict REFUTED (offset 5.04 stated errors): control fires
+exit 0

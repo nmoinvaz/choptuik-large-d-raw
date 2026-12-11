@@ -1,0 +1,19 @@
+symbolic rc 0 want 0 OK 3 s
+symbolic_mut_geom rc 0 want 0 OK 2 s
+symbolic_mut_alpha1 rc 0 want 0 OK 1 s
+hier_mac rc 0 want 0 OK 41 s
+hier_mut_geom rc 0 want 0 OK 2 s
+identify rc 0 want 0 OK (rerun with --kmax=14)
+identify_mac rc 1, not a defect: the Mac hierarchy equals the sprite's hierA2 bit for bit, and A2 and C2 share the contour (64 points, radius 0.5) and agree to 80 digits, so their difference is no error estimate and the 1e-40 tolerance is below the true error. The sprite's pair B2, C2 (two contours) gives the stored CSV byte for byte (identify).
+identify_mut rc 0 want 0 OK 1 s
+realD rc 0 want 0 OK 0 s
+realD_mut rc 0 want 0 OK 0 s
+pslq rc 0 want 0 OK 1 s
+pslq_mut rc 0 want 0 OK 1 s
+real_M128 rc 0 want 0 OK 0 s
+dyadic6 rc 0 want 0 OK 0 s
+dyadic6_mut rc 1 want 1 OK 0 s
+planted_sqrt rc 0 want 0 OK 1 s
+planted_shift5 rc 0 want 0 OK 1 s
+done 21:18
+indep_a7 rc 0 (review check: a_7 from the real-D values alone)

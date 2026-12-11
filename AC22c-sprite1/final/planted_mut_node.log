@@ -1,0 +1,27 @@
+$ python series_reexpand.py 0.05 0.04 128 /home/sprite/outac22c/cc/c050_r040_M128_final.jsonl /home/sprite/outac22c/an/planted_node.csv --Kcap=125 --planted=sqrt --mutate=node
+circle c=0.05 r=0.04 M=128: 65 nodes, max planted_rel 2.97e-64 (criterion 1e-30: ok)
+aliasing ratio q = 1.31; b_m usable (err <= 0.1 |b|) to m = 125
+ k a_k                                  e_k   K*     noise     alias     trunc | 2^(2k+3) a_k  off/err 2^(2k+3)e   chance verdict
+ 1 0.5000000000000026182088             1.1   40   2.4e-39       1.1   4.4e-15 |           16     0.00      35.3      1.0 no test
+ 2 0.6874999999989648495878            1.45   40   8.5e-37       1.4   1.7e-12 |           88     0.00     185.0      1.0 no test
+ 3 -0.2499999997942739421366           2.31   38   1.1e-34       2.3    1.6e-9 |         -128     0.00   1.18e+3      1.0 no test
+ 4 4.999999963101862407616             9.34   38   1.7e-32       9.3    2.5e-7 |        10240     0.00   1.91e+4      1.0 no test
+ 5 -24.56348691303530831461            45.1   38   2.2e-30      45.0    3.1e-5 |      -201224     0.00    3.7e+5      1.0 no test
+ 6 361.2057982546061320635            617.0   38   2.3e-28    6.2e+2     0.003 |     11835992     0.00   2.02e+7      1.0 no test
+ 7 -5335.55352546200309238          9.12e+3   38   1.9e-26    9.1e+3      0.25 |   -699341672     0.00   1.19e+9      1.0 no test
+ 8 83410.40803958849452939          1.43e+5   38   1.4e-24    1.4e+5      17.0 |  43731076010     0.00  7.47e+10      1.0 no test
+ 9 -1340239.803978347568944         2.29e+6   38   8.9e-23    2.3e+6    1.0e+3 | -2810686585393     0.00  4.81e+12      1.0 no test
+10 14617298.56420993620574          3.52e+7   20   2.4e-26    2.5e+7    1.0e+7 | 122618787674120     0.00  2.96e+14      1.0 no test
+planted truth: |a_k(est) - a_k(true)| / e_k, k = 1..9
+  k=1  2.37e-15  (true 0.5)
+  k=2  7.15e-13  (true 0.6875)
+  k=3  8.92e-11  (true -0.25)
+  k=4  3.95e-9  (true 5.0)
+  k=5  1.14e-7  (true -24.5634920634921)
+  k=6  9.44e-7  (true 361.206380700428)
+  k=7  6.02e-6  (true -5335.60837554932)
+  k=8  3.08e-5  (true 83414.7961064396)
+  k=9  0.000132  (true -1340542.55961763)
+planted check (all k <= 9 within 2 stated errors, a_7 classified no test): pass
+mutated (node): stated e_7 4.15e-16 -> 9.12e+3; control fires
+exit 0

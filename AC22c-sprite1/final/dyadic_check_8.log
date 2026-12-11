@@ -1,0 +1,13 @@
+$ python dyadic_check.py /home/sprite/outac22c/an/series_step4.csv --kmax=8
+ k              exact  A off/err  B off/err    chance
+ 1                1/2     +1.534     +0.000   6.4e-29  ok
+ 2              11/16     -1.082     +0.000   1.9e-25  ok
+ 3               -1/4     +1.173     +0.000   5.8e-22  ok
+ 4         -3889/1024     -1.276     +0.000   1.3e-18  ok
+ 5         18575/4096     +1.396     +0.000   2.3e-15  ok
+ 6      2639131/32768     -1.520     +0.000   3.4e-12  ok
+ 7   -26133081/131072 -386886130.752 -2007735402960526302016045491965487218688.000         1  FAIL
+ 8 -1835527779/524288 +372833.808 +10318799551092682319686765237883633664.000      0.95  FAIL
+product of the chances for k = 3..8: 5.8e-66
+dyadic check: FAIL (2 of 8 beyond 2.0 stated errors)
+exit 1
