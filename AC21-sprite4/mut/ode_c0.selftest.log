@@ -1,0 +1,18 @@
+selftest: model identities and cross-checks
+  S1a pushforward vs shoot_mp.F (both charts): FAIL - largest relative defect 0.0338 (40 random points, both charts) [0 s]
+  S1b P_s: F = 0, D_Z = 0, equals shoot_mp.P_s: FAIL - F(P_s) <= 0.0356, D_Z(P_s) <= 0, |P_s - shoot_mp.P_s| <= 6.53e-60 (8 values of r) [0 s]
+  S1c sympy: chart identities and P_s residuals: PASS - chart identities True, True; P_s residuals reduce to [0, 0, 0] [0 s]
+  S2a curves invariant under shoot_mp's original field: FAIL - sin(angle) between tangent and shoot_mp's field at 6 points: ['0.0064', '0.00073', '7.1e-7', '4.8e-8', '1.3e-6', '4.7e-6'] (NT-limited) [2 s]
+  S3 Jacobian (dual numbers) vs central differences: PASS - largest relative difference 1.88e-76 (step 1e-40, 768 bits; entries [-1.01181 +/- 3.30e-6], [0.357680 +/- 4.45e-7], [-17.9415 +/- 2.26e-5], [-0.282943 +/- 2.91e-7]) [5 s]
+  S4 planted manifold (exact slow manifold of a conjugated linear field): PASS - max |a_j - exact| = 1.11e-229, delta = 0, closes True [5 s]
+  S5 the contraction refuses at NT = 20: PASS - NT = 20 at R = [5.60 +/- 3e-7]: kappa = [0.599 +/- 2.19e-4] (closes: False; must be False) [5 s]
+  S7 measured tail below the certified delta: PASS - P_s: measured tail 4.66e-13 <= delta 9.17e-13 (ratio delta/measured 1.97); P_0: measured tail 3.14e-20 <= delta 6.25e-20 (ratio delta/measured 1.99) [7 s]
+selftest: controls (each mutation must make its check FAIL)
+  S6 mutation dual_r: PASS (a control: it must fail under the mutation) - largest relative difference 2.64 (step 1e-40, 768 bits; entries [-0.263340 +/- 4.18e-7], [0.357680 +/- 4.45e-7], [-4.20778 +/- 3.78e-6], [-0.282943 +/- 2.91e-7]) [12 s]
+  S6 mutation dual_div: PASS (a control: it must fail under the mutation) - largest relative difference 10.4 (step 1e-40, 768 bits; entries [0.493744 +/- 1.17e-7], [0.357680 +/- 4.45e-7], [0.810976 +/- 4.30e-7], [-0.282943 +/- 2.91e-7]) [15 s]
+  S6 mutation ode_c2: PASS (a control: it must fail under the mutation) - largest relative defect 0.0341 (40 random points, both charts) [15 s]
+  S6 mutation ode_FTa: PASS (a control: it must fail under the mutation) - largest relative defect 0.12 (40 random points, both charts) [15 s]
+  S6 mutation chart_dp: PASS (a control: it must fail under the mutation) - largest relative defect 0.0352 (40 random points, both charts) [15 s]
+  S6 mutation ode_c1: PASS (a control: it must fail under the mutation) - largest relative defect 1.03 (40 random points, both charts) [15 s]
+  S6 mutation planted_c2: PASS (a control: it must fail under the mutation) - max |a_j - exact| = 0.0178, delta = 0, closes True [15 s]
+selftest: FAIL (12/15 items)
