@@ -1,0 +1,12 @@
+# Order (k13) forecasts, written 2026-12-11 17:48 UTC before the start
+
+Basis: mm5c/mm5b M 512 lifts on this machine (5 threads, beside other jobs): D 3.0875 pass 1 13.7 ks, pass 2 12.2 ks; D 3.08125 27.9 ks total; D 3.0625 28.9 ks
+total; D 3.1 on macm3: pass 1 40.5 ks, pass 2 45.1 ks (slower machine). Here 8 threads a lane, two lanes, the machine otherwise idle.
+
+1. Wall time, D 3.1125 (8 threads): pass 1 11 ks (range 8-18 ks), pass 2 10 ks (range 7-16 ks), timing step 1 ks; total 22 ks (range 16-36 ks). Inside the 36 ks cap: 90%.
+   D 3.11875: same, 22 ks (range 16-36 ks), a little slower (both lanes at once): 24 ks.
+2. |F| at the end of pass 1: 1e-21 (range 1e-24 to 1e-19); at or below 1e-25: 5%. |F| at the end of pass 2: 4e-28 (range 6e-29 to 2e-27), at or below the 1e-25 bar: 90%, ends on the floor rule: 70%.
+3. Delta(512) - Delta(384), from the M 384 - M 320 change (D 3.1125 -5.50e-16, D 3.11875 -3.65e-16) times 1/300 (ratios of 1/80 to 1/450 at D 3.0625, 3.0875, 3.08125; 1/370 at D 3.1), a factor of 10 either way:
+   D 3.1125 -1.8e-18 (range -1.8e-17 to -1.8e-19), D 3.11875 -1.2e-18 (range -1.2e-17 to -1.2e-19). Sign negative: 75%. Size: the table's err of the 512 rows then is at the floor-rule scale (about 1e-16 of the hi+lo rounding): the pass-2 hi+lo difference may be below the |F| floor's reach; |dDelta| under 1e-16 in the record: 85%.
+4. Peak RSS of a lane: 8 GB (range 6-10 GB); both lanes together under 24 GB: 85%.
+5. Pilot passes (pass 1 ok, |F| in the 1e-24 to 1e-19 band): 90%.
