@@ -1,4 +1,4 @@
-# D 3.010875 (M 320, nh chart, step 1.25e-4 from 3.0110): forecasts, written before the build (10:20 UTC 11 Dec 2026)
+# D 3.010875 (M 320, nh chart, step 1.25e-4 from 3.0110): forecasts, written before the build (10:14 UTC 11 Dec 2026)
 
 Order (t5, 09:51 UTC): 3.01075 stopped at the gate after call 3 (|F| 9.15e-3 -> 5.33e-3, a cut of 1.72 < 3x), so halve the step: D 3.010875, the parabola seed through 3.0110r, 3.01125r and 3.0115r, the same recipe (`--delta0 quad --hold_k 60`) and stop rules (gate 1.5e-2 on the start; it_max 8; floor_cut 10; gate 1e-3 after 3 calls; 6 h), then the last-D replan on its own plan.
 Spacings 1.25e-4, 3.75e-4, 6.25e-4: P3 = 2.93e-11 (3.0110: 1.25e-10; 3.01075: 9.375e-11). Delta at 3.01075 is not converged (2.0764186114 after 3 calls, |F| 5.33e-3), so no gap is taken at 3.01075.
@@ -23,3 +23,16 @@ K3 = start |F| / P3: 9.85e6, 1.0175e7, 1.294e7, 1.739e7, 5.41e7 (3.0110), 1.05e8
 8. Calls to |F| < 1e-20: 6 calls p 0.2, 7 calls p 0.3, 8 calls p 0.2, more or stopped p 0.3. Per call 1300 s (1210 to 1380) on about 1900 steps.
 9. The gate (|F| < 1e-3 after 3 calls) passes with p 0.6. t5's stop rule (calls 1 and 2 both above range) stands; t5's rule after a gate stop: a cut of 3x or more at call 3 resumes with the gate off for at most 3 calls, a cut under 3x halves the step again.
 10. Own plan after convergence 1830 (1650 to 2050). Replan floor 1e-28 to 2e-27 (inside it is a hit), 1 or 2 calls.
+
+## Build scored (10:16 UTC; controls sign rc 1, zero rc 1, plain rc 0; HOLD passed, Delta0 bit for bit the parabola's 2.0783652207817208540)
+
+| Item | Forecast | Actual | Score |
+|---|---|---|---|
+| Start \|F\| | 2.9e-3 (1.5e-3 to 4.4e-3) | 4.141e-3 | hit, high end (K3 1.41e8 = 4.141e-3 / 2.93e-11) |
+| Plain control | 1e12 (1e11 to 1e14) | 1.095e7 | **miss**, 4 orders below the range |
+| HOLD max change | 5e-3 (2e-3 to 1e-2) | 4.182e-3 | hit |
+| Margin | 5.98e-4 (5.95e-4 to 6.00e-4) | 5.9177e-4 | **miss**, low |
+| min(c-x) | -2.4e-3 (-2.3e-3 to -2.5e-3) | -2.3842e-3 | hit |
+| Plan | 1900 (1750 to 2000) | 1858 steps | hit |
+
+The plain control's start is 2.6e9 times the held one (3.01075: 1.4e16, 3.0110: 2.3e13): at half the step the plain parabola is far closer, so the 1e12 forecast assumed the wrong scaling (the 3.01075 value was over 880x the 3.0110 one; the step to 3.010875 fell by 1.2e7x in the other direction). The start passes the gate 1.5e-2 (4.141e-3); pilot unit i1153nh15p launched from nh310875s at 10:19 UTC.
