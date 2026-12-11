@@ -378,7 +378,7 @@ with `--start_max 10` (recommended), or drop the reference.
 
 Early block_multi start: the waiter started it at 17:23:39 (one pilot job left) against t5's order; stopped 17:23:53, log kept in scratch only, waiter now waits for kf 346 to end; timer `i1153kf346cap` stops kf 346 at 19:30 UTC.
 
-## t5's 17:30 UTC decision: drop the M 320 kf 288 reference (choice c); block_multi runs beside kf 346; kf 320 forecasts (written 17:27 UTC, before kf 320 starts)
+## t5's 17:30 UTC decision: drop the M 320 kf 288 reference (choice c); block_multi runs beside kf 346; kf 320 forecasts (written 17:25 UTC by the clock, before kf 320 starts)
 
 Recorded result: the M 320 kf 288 run ended rc 1 at 17:23:30 UTC with no call; start |F| 3.05 because the state holds p1 harmonics above k 288 (k 289: 0.41) which the freeze pins to 0. It is another problem, not a reference.
 block_multi started 17:25:03 UTC beside kf 346 (unit i1153bmu, 8 threads). kf 320 at M 384 (`run_kf.sh 320`, unit i1153kf320) starts when the kf 346 pilot has ended or been stopped at 19:30 UTC.
@@ -396,3 +396,9 @@ The "largest |p1| above k 346 in the end state" is 0 by construction (pinned, an
 | P(converges within 8 calls) | 0.25 | 0.15 (stands) |
 | Delta(kf 320) - Delta(kf 346), both converged | 1e-7 (1e-9 to 1e-6), sign unknown | |
 | M 384 minus M 320 at D 3.010875 | -1.3e-6 (-5e-6 to -3e-7) (stands) | |
+
+## unfrozen_resid.py (t5's 17:30 UTC order): the frozen state's residual with and without the freeze
+
+Tool `unfrozen_resid.py` (selftest passes; `--mutate=rows` and `--mutate=kf` each exit 1). Pilot on the kf 346 start state (`unfrozen/start_kf346.{md,out,rc}`, 4 threads, rc 0, about 10 min): frozen and unfrozen |F| both 4.825244e-3; the
+residuals agree bit for bit outside the horizon block's p rows; the unfrozen p rows' harmonics above k 346 reach 2.4e-8 (at k 347), the frozen ones 2e-15. This is the baseline for kf 346's end state, if it converges. Per-block max|F|
+of the start: block 6 4.825e-3 (largest), block 21 4.33e-3.
