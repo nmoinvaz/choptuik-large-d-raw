@@ -51,3 +51,9 @@ dz = (state after call 1 - start) / lam, lam 0.125; its largest entry 1.163054 e
 - The largest harmonics are spread (k 239, 313, 307, 169, 311, 203, 171, 201, amplitudes 0.06 to 0.11): no single band-edge mode. dz(p1) alternates in sign grid point to grid point; its largest entry is at grid index 57.
 - Size: the step is 8.4e-4 of |p1| (p1 up to 2012), |dz| 2-norm 5.55, the Delta entry -9.0e-7. The nodes' fields move by 1e-5 to 1e-3 relative.
 Rule of t5 (more than half of |dz|^2 above 0.9 M in both calls): call 1 does not satisfy it (0.23). Call 2 decides.
+
+## p1 by order, call 1 (t5's amendment of 10:42 UTC; `p1_orders.py`, selftest passes, `--mutate=bins` and `--mutate=lam` exit 1; output `p1_orders_call1.md`)
+
+(a) The state's p1 harmonic amplitudes **fall with the order k**: largest 262 at k < 32, 67, 39, 22, 13, 8.1, 4.8, 3.0, 1.5, and 0.41 at k 288-319 (rms 0.26). They do not grow toward the last orders. The fall is slow: about e^(-k/45), three orders of magnitude over 320 harmonics, so the top orders are 1e-3 of the leading ones, not at roundoff.
+(b) The step's amplitudes are flat in k (largest per 32-order bin 0.03 to 0.11, rms 1e-3 at the lowest, 0.1 in the top bins), so the step over the state grows with k: 9e-6 at k < 32, 1.7e-3 at 96-127, 1.8e-2 at 224-255, 0.20 at 288-319. By share of the step's squared amplitudes: k < 160 0.23, 160-255 0.44, k >= 256 0.33 (k >= 288: 0.23). The point-to-point alternation (lag-1 autocorrelation -0.40 on the grid) comes from the upper orders: the part below 0.5 M alone has +0.44.
+Reading (mine, not tested): the step is a flat-spectrum correction whose top-order amplitude is 20% of the state's there, which is the size of the truncation of p1 at M 320.
