@@ -1,0 +1,9 @@
+07:33:50 k5_a_D3.0220_M512.npz M 512 D 3.022 K 20 unknowns 43009
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-large-d-raw/I1153-mm5/tools/weak_dir.py", line 28, in <module>
+    dh, dl, Fh, Fl, pmin, pmax, info = newton_step(s, zh, zl, "f64")
+                                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-i1231r5/.venv/lib/python3.14/site-packages/hpkernel/driver.py", line 219, in newton_step
+    dh, dl, Fh, Fl, pmin, pmax = s.newton_mixed(zh, zl, **kw)
+                                 ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+ValueError: singular or non-finite pivot at column 1026 (NaN)

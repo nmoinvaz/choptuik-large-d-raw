@@ -7,5 +7,5 @@ for n in nh3115r_D3.0115_M320 nh3150r_D3.0150_M320 mqfr_D3.0200_M320; do
   left=$(( DEADLINE - $(date +%s) ))
   [ $left -lt 600 ] && { echo "$(date -u +%T) $n skipped (cap)" >> $R/out/weak/run_k3.log; continue; }
   nice -n 5 timeout $left $HP_REPO/.venv/bin/python -u $R/tools/weak_dir.py $R/states/$n.npz $R/out/weak/k3_$n.json --w 8 --threads 14 > $R/out/weak/k3_$n.log 2>&1
-  echo "$(date -u +%T) $n exit $?" >> $R/out/weak/run_k3.log
+  st=$?; echo "$(date -u +%T) $n exit $st" >> $R/out/weak/run_k3.log
 done

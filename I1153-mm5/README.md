@@ -506,3 +506,38 @@ Answers:
 4. Delta: no direction of the 8 has a Delta amplitude above 1e-3, at any M. The largest is 3.8e-7 (M 192), 4.0e-8 (M 320 from (a)). `--w 8` does not reach a Delta-carrying direction at D 3.0220: all the weakest eight are band-edge centre modes with no Delta part. (At D 3.0120 and 3.0115 at M 320, k3, the low-k family has a Delta amplitude of 5e-6, still below 1e-3: no stored direction has reached 1e-3.)
 
 Caveats: the M 192 and 256 rows are cuts whose |F| is 7e-3 and 3e-2, not converged states; they agree between sources at M 256 to 4 digits, so sigma does not look sensitive to the state at this size. The exponents are between two points each and have no error bar. sigma_exact is |J x_j| in double-double of the unit f64 vector x_j, an upper bound on the true singular value by the min-max argument, within the factor 3 control of the LU's value (controls pass). At M 384 sigma_1 is 270 times the f64 floor 3e-15, so a further fall at M 512 would reach it.
+
+## Order (k6): M 512 at D 3.0220 did not run: the residual of the resampled state is non-finite on the stored plan (#1217; 07:33 to 08:34 UTC)
+
+Predictions pushed before the run: `desk/pred_weak_k6.md` (060fe8ac4), scored at its end. Run: `tools/run_weak_k6.sh` (deadline 09:03:02, RSS sampled every 30 s into `out/weak/k6_mem.log`), state `states/k5_a_D3.0220_M512.npz` ((a) resampled exactly to M 512, selftest 1.1e-13 with mutations firing, k5), same `weak_dir.py --w 8 --threads 14`.
+
+Result: no sigma. The f64 `newton_step` stopped after 47 min (07:33:50 to 08:21:15) with `ValueError: singular or non-finite pivot at column 1026 (NaN)` (`out/weak/k6_k5_a_D3.0220_M512.log`, no json written). The runner's "exit 0" in `run_k6.log` is wrong: the script echoed `$?` of its own `$(date)`; the log above is the truth. Fixed in `run_weak_k6.sh` (the same line is in `run_weak_k3.sh` and `run_weak_k5.sh`, now fixed too; the k3 and k5 runs wrote their json with passing controls, so their results stand and only the "exit 0" lines were not evidence).
+
+Cause, found before any retry (`tools/k6_resid.py`, `tools/k6_plan.py`, `tools/k6_replan_all.py`; residual only, no Jacobian, no LU; same chart set-up as weak_dir):
+
+| state | residual on the stored plan | residual with every segment on the plan the kernel asks for (`Solver.plan`, tol 1e-30, hmax 0.05) |
+|---|---|---|
+| M 320 (a) cut | |F|_2 1.629e-3, 0 non-finite | 1.629e-3, 0 non-finite |
+| M 384 (c) | 1.678e-3, 0 non-finite (the value weak_dir logged) | 1.678e-3, 0 non-finite |
+| M 512 (a) resampled | 4.444e-4 finite part, 14336 of 43009 non-finite | 4.444e-4, 0 non-finite |
+
+- At M 512 the non-finite entries are whole M-blocks of the node unknowns from node 12 (x = 0.4, comp 2) to node 19 (x = 0.975): 28 blocks of 512, all entries NaN; the centre (1024 entries), horizon (1024) and Delta are finite, and nodes 0 to 11 too. The unknowns are finite (z finite; (a) is finite and the resample has zeros above k = 384).
+- Putting every segment on the plan the kernel asks for at the state removes every NaN at M 512, and the finite part of the residual is unchanged (4.444e-4). So the failure is the stored plan, which `weak_dir.py` and `pilot.Chart.replan` leave as it is outside the valley segment (replan: "the other segments keep their plan"). The state's meta carries the plan of the M 320 era to every M by the resample.
+- Control: `k6_replan_all.py --mutate` (NaN put in one node unknown of the M 320 state) reports 1281 non-finite entries and exits 1; without it the script exits 0 at M 320 and 384.
+- The stored plan is the same at M 320, 384 and 512 (19 segments, 20 nodes, 2753 steps in all, per segment [4, 9, 17, 37, 91, 1991, 65, 40, 33, 30, 25, 30, 26, 29, 36, 49, 81, 80, 80]). The plan the kernel asks for:
+
+| M | state | steps asked, total | segments 12..18 (stored 26, 29, 36, 49, 81, 80, 80) |
+|---|---|---|---|
+| 320 | (a) cut | 3934 | 67, 79, 97, 130, 215, 207, 189 |
+| 384 | (a) | 3587 | 70, 81, 98, 129, 206, 181, 164 |
+| 384 | (c) seed | 4369 | not printed (total only) |
+| 512 | (a) resampled | 5022 | 83, 95, 117, 158, 256, 248, 241 |
+
+  At M 320 and 384 the stored plan is 2.6 to 2.7 times short in the outer segments by this measure and yet the residual is finite and identical to 4 digits to the asked plan's, so "asked" at tol 1e-30 is not a requirement for a finite residual. At M 512 it is 3.2 times short and the residual is NaN. What I did not establish: where between 384 and 512 the stored plan starts to give NaN (no M between is built), and whether the NaN is an overflow of a high harmonic over a long step (my guess, not tested).
+
+Answers to the order's reading:
+- sigma_1 at M 512 was not measured, so neither branch (stays near 8e-13 or back near 1e-7) is decided.
+- The plan quantities named in the order (segment count 19, node count 20, steps 2753) do not change from 320 to 384 or 512, so none of them is "what changes at 384". The asked step counts change smoothly with M and with the state (384: 3587 for (a), 4369 for (c)), with no jump at 384.
+- That the M 512 Jacobian can only be formed on a plan the kernel asks for, and that the stored plan was never tested at the M 384 sigma_1 cliff in this way, is new for the reading: the M 384 Jacobian (and the M 320 one) have been formed only on the stored plan. The residual is the same on the asked plan at both M, but the Jacobian and its sigma at the asked plan were not computed. Whether the cliff between 320 and 384 depends on the plan is open; testing it is one run of `weak_dir.py` at M 384 on the asked plan (22 to 27 min).
+
+Not run: a second M 512 attempt. The f64 step takes about 47 min before failing, so a second attempt (with the plan of every segment replanned in `weak_dir.py`, a one-line change) cannot finish before the cap at 09:03 (started 08:35 at the earliest, about 50 min plus the exact-sigma step). Peak RSS of the failed run: 2.14 GB (my prediction 15 .. 32 GB was wrong).
