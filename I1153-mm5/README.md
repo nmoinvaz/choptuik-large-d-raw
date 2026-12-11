@@ -95,3 +95,51 @@ at rn (3.8e3 times |F|). Its smallest pivot is 5.9e-11: J is nearly singular alo
 limits lam to far below the line search's floor: at lam 1/1024 the measured |F| is 75 times |F| (the model says 0.999 |F|). Predictions missed: slope (I said -0.01 to +0.5 at nh)
 and |F + J dz|/|F| (0.5 to 2); right: rn slope, no held unknowns, and the horizon rows' small F.
 Not a held row set, but a weakly determined centre direction: `hpkernel.driver.weak_subspace` and `jac_diag.py`'s weak directions are the tools to name it.
+
+## Order (f): the weak directions of J at the M 384 seed and at dh610's M 320 state, D 3.0140 (2026-12-11 00:00 to 00:58 UTC; no Newton loop)
+
+Predictions `desk/pred_weak.md` (00:01, before any computation). Tool `tools/weak_dir.py` (`hpkernel.driver.weak_subspace` with w 8, 24 iterations, on the f64 LU of one `newton_step`;
+Rayleigh-Ritz; this worktree's main 8e42ee38a, not the multisolver-hosted copy), `tools/weak_cross.py` (overlap after cutting M 384 vectors to M 320), launch `tools/run_weak.sh`.
+Results `out/weak/*.{json,log}`, vectors `*_X.npz`. Also in `out/descent/`: run 2 of order (e), `nh3140.{json,log}`, `nh3140_dz.npz` (the step, saved this time).
+
+Order (e) run 2 (same step, 1429 s, bit-for-bit the same |dz|, pivots): measured |F(z + lam dz)|_2 at lam 1/1024 0.757 (model 9.991e-3), at 2^-14 1.000025e-2 (model 1.000022e-2),
+at 2^-18 and below equal to the model. So the linear model holds from lam about 2^-14 (step length 3.8) down, not only below 1e-8 as my 23:58 estimate said: that estimate was wrong.
+An 11-halving line search would accept lam 2^-14, for a decrease of 6e-5 of |F|.
+
+| | M 192 (resampled M 320 state, scratch) | M 320 (dh610, converged) | M 384 (seed, nh 3.0140) |
+|---|---|---|---|
+| f64 pivots, smallest | 3.2e-5 | 2.6e-5 | 5.9e-11 |
+| sigma_j, LU inverse iteration, j = 1..4 | 8.2e-7, 9.0e-7, 1.0e-6, 1.4e-6 | 6.0e-7, 6.0e-7, 7.8e-7, 7.9e-7 | 6.9e-21, 2.0e-20, 4.1e-20, 6.0e-20 (j = 7, 8: 8.8e-18, 9.0e-18) |
+| sigma_j, exact \|J x_j\| (double-double jvp), j = 1..4 | same to 4 digits | same to 4 digits | 2.8e-15, 3.2e-15, 3.0e-15, 2.8e-15 (all 8 in 2.1e-15 .. 3.3e-15) |
+| where x_j lives | centre block, odd field, 100%; k = 175 .. 189 of M 192 | same; k = 295 .. 315 of M 320 (x_4: k 29 .. 139, Delta comp 6e-6) | same; k = 313 .. 381 of M 384; Delta comp below 7e-11 |
+| \|F\|_2, \|dz\|_2 | 7.5e-2, 2.5e2 | 4.1e-28, 3.2e-25 | 1.0e-2, 6.3e4 |
+| share of \|dz\|^2 in span of the 8 | 0.004 (4 vectors) | 0.29 | 1.000000 (first 4: 0.78) |
+| F.u_j / \|F\| (u_j = J x_j / \|J x_j\|), |j| 1..4 | 1e-4 .. 1.5e-4 | 5e-6 .. 2e-4 (F is 4e-28) | 0.002 .. 0.005 = 1/sqrt(n) of a random vector (0.0054): carries no information |
+| dz.x_j against -F.u_j / sigma_exact | agree to 1% | agree to 1% | 4.6e4 against 8e9: do not agree (below) |
+| controls | (a) ok, (b) ok, mutation (a, b) FAIL as it must | (a) ok, (b) ok | (b) ok, (a) FAIL |
+
+Reading:
+- The weak family is centre data (the two centre blocks, only the odd field; all 100%) at harmonics near the band edge, at all three M, with no Delta part. At M 192 and M 320 its sigma
+  is 6e-7 to 1.4e-6, the same at both. At M 384 eight directions of it have sigma at or below 3e-15, which is the f64 floor: x_j is stored to 1e-16, and 24 * 1e-16 = 2.4e-15 is
+  the error J x_j picks up from that alone. The measured 2.1e-15 .. 3.3e-15 is an upper bound on the exact sigma, and the LU's 7e-21 .. 9e-18 is below what f64 resolves (a number, not a measurement).
+  How many such directions there are I do not know: all 8 asked for are in it.
+- The f64 step lies entirely (1.000000) in those 8 directions, with components 4.6e4, -2.7e4, ..., so its size is set by rounding, not by F: the formula -F.u_j / sigma gives 1e10, not 4.6e4.
+  F.u_j is also at the random level (u_j is the image of a vector at the rounding floor, so it is set by rounding). The overlap of F with the weak directions is not measurable at M 384 with this tool.
+  At M 192 and M 320 it is: F.u / |F| 1e-4 (M 192), 5e-6 .. 2e-4 (M 320), against 0.0077 and 0.0060 for a random unit vector: F is nearly orthogonal to the weak left vectors there.
+- The same family at M 320 and M 384: the M 384 vectors cut to harmonics below 320 keep 23 to 50% of their norm, and 39 to 67% of the cut vector's squared norm lies in the M 320 span of 8
+  (a random 8-dimensional subspace of 28161: 3e-4). Overlaps with single M 320 vectors reach 0.53 (a cluster of sigma 6e-7 .. 1.1e-6, so single vectors mean little).
+  Control: embedding the M 320 vectors in M 384 and cutting back returns them to 1.6e-16; with one harmonic shifted it fails (1.8).
+- Discrepancy, not resolved: sigma at M 192 and M 320 is the same (about 1e-6), and at M 384 it is below 3e-15. The weak vectors at M 384 sit at k 313 .. 381, and the M 320 ones at 295 .. 315, so a
+  sharp drop of sigma with k alone is possible but I have not tested it; the other candidate is the seed (M 320 content only, nothing above k = 320, then resampled) rather than M. The rn pair's M 384
+  seed (pivot 3.9e-5) was not run through weak_dir.py; its smallest pivot is not a proxy for sigma (nh: pivot 5.9e-11, sigma at most 3e-15).
+
+Predictions scored (`desk/pred_weak.md`):
+
+| # | prediction | result |
+|---|---|---|
+| 1 | centre >= 99%, harmonics >= 0.9 M, no Delta | centre 100%, Delta below 7e-11 right; harmonics only partly: 10% / 50% / 90% quantiles at k 323 / 363 / 379 (0.84 .. 0.99 M), 20 .. 60% of the energy above 0.9375 M |
+| 2 | sigma_1(384) 1e-11 .. 3e-10 | wrong: 7e-21 (LU) and 2.8e-15 (exact, a bound), 4 to 10 orders lower |
+| 3 | step in the span of 4, x_1 alone >= 0.9 | wrong for 4 (0.78) and for x_1 alone (0.53); right for the 8 (1.000000) |
+| 4 | F overlap 3e-4 .. 3e-3 | at the random level 0.002 .. 0.005; uninformative |
+| 5 | M 320: same kind, sigma_1 larger by 50 (10 .. 1000), overlap below 0.3 | same kind: right; ratio at least 2e8: wrong; overlap with single vectors 0.05 .. 0.53, subspace share 0.39 .. 0.67: wrong |
+| 6 | controls | (a), (b) pass at M 192 and M 320, mutation fails; the dense-SVD control was dropped (the nh chart's h, hp fail set_tilt below M 192); (a) fails at M 384 for the reason above |

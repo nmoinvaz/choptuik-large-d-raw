@@ -1,0 +1,12 @@
+00:20:54 small_D3.0140_M192.npz M 192 D 3.014 K 21 unknowns 16897
+00:32:59 f64 step done: t_call 726 s, pivots 3.17e-05..1.61e+01, |F|_2 7.4967e-02, |dz| 2.5254e+02
+00:33:17 sigma after 8 iterations [8.153e-07 9.035e-07 1.000e-06 1.377e-06]; after 24: [8.153e-07 9.035e-07 1.000e-06 1.375e-06]
+00:34:17 sigma exact |J x_j|: [3.842e+00 9.035e-07 1.000e-06 1.375e-06]; F.u_j/|F|: [-8.902e-03 -1.314e-05  1.499e-04  5.998e-05]
+00:34:17 dz.x_j: [  0.24    1.09  -11.233  -3.236]; predicted -F.u_j/sigma_exact: [ 1.737e-04  1.090e+00 -1.123e+01 -3.270e+00]; span fraction of |dz|^2 0.002162
+00:34:17 x_0: sections {centre 0.0221, nodes 0.9524, horizon 0.0251, Delta 0.0004}; blocks [('node 3 comp 2 (even)', 0.015), ('horizon (even)', 0.013), ('node 6 comp 1 (odd)', 0.013), ('node 0 comp 0 (odd)', 0.013)]; centre k at 10/50/90% [16, 103, 175], top k [179, 14, 58, 6, 53, 139], energy at k >= 0.9375 M 0.053; Delta comp 1.89e-02
+00:34:17 x_1: sections {centre 1.0000, nodes 0.0000, horizon 0.0000, Delta 0.0000}; blocks [('centre (odd)', 1.0), ('node 6 comp 0 (odd)', 0.0), ('node 5 comp 0 (odd)', 0.0), ('node 6 comp 1 (odd)', 0.0)]; centre k at 10/50/90% [175, 183, 187], top k [183, 185, 181, 179, 187, 177], energy at k >= 0.9375 M 0.673; Delta comp 4.18e-07
+00:34:17 x_2: sections {centre 1.0000, nodes 0.0000, horizon 0.0000, Delta 0.0000}; blocks [('centre (odd)', 1.0), ('node 6 comp 0 (odd)', 0.0), ('node 5 comp 0 (odd)', 0.0), ('node 6 comp 2 (even)', 0.0)]; centre k at 10/50/90% [39, 137, 185], top k [183, 181, 185, 179, 187, 177], energy at k >= 0.9375 M 0.288; Delta comp -4.70e-06
+00:34:17 x_3: sections {centre 1.0000, nodes 0.0000, horizon 0.0000, Delta 0.0000}; blocks [('centre (odd)', 1.0), ('node 6 comp 0 (odd)', 0.0), ('node 5 comp 0 (odd)', 0.0), ('node 6 comp 2 (even)', 0.0)]; centre k at 10/50/90% [165, 175, 189], top k [175, 173, 187, 177, 171, 189], energy at k >= 0.9375 M 0.291; Delta comp -2.14e-06
+00:34:32 control (b) |J r| 3.668e+00 vs 100 sigma_1 3.842e+02: FAIL; control (a) exact |J x_j| within 3x of the LU's sigma_j: FAIL
+00:34:32 wall 823 s; FAIL
+exit 1

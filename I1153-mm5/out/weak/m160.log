@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-large-d-raw/I1153-mm5/tools/weak_dir.py", line 23, in <module>
+    ch = pilot.Chart(zh, zl, meta, thr, 0.00145, 5.5, 0, 1e-30, 0.05, segs_t, iv, log)
+  File "/Users/nathan/Source/choptuik-i1231r5/hp/i1153/pilot.py", line 281, in __init__
+    self.set(0)
+    ~~~~~~~~^^^
+  File "/Users/nathan/Source/choptuik-i1231r5/hp/i1153/pilot.py", line 308, in set
+    self.s.set_tilt(self.xa, self.xb, list(self.h), list(z0), list(self.hp), list(z0), mutate)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: set_tilt: hp is not dh/dtheta on the grid (max difference 9.607648200279928e-8, max|hp| 2.1560920391387323e-3)
+exit 1
