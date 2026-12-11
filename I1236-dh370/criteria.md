@@ -1071,3 +1071,6 @@ Predictions (these replace section 4's for the run):
 | refinements to the floor | 4 (3 to 5, the rule limit); pass probability 60% |
 | C1 | |F| about 1e-2 -> 3e-4 to 1e-3, scale 1, pass 80% |
 I check the factor time against the log's "K factor" line when the factor ends and post then. A K failure (more than 5 refinements, or a cut under 10x) is the result and is reported without moving the rule.
+
+### S10 M 256 run 2: no result, the factor did not end in 3 h (2026-12-11 01:36 UTC)
+Exit 124 at 10800 s (3:00:00 wall, 793% CPU, 85605 s user, peak RSS 2.0 GB). The log has no "K factor" line, so the factorization (the columns) had not ended. Prediction missed: 5800 s (range 3000 to 6500) from n^3. The M 96 columns time of 118 s and a factor above 10800 s give a scaling exponent above 3.5 in n (3.67 x in n). If the exponent is 4, as the contraction's growth suggested, the factorization needs about 21000 s (5.9 h) on 8 threads; at 3.5, about 11000 s. Nothing measured says which, because the columns phase prints nothing until it ends. No K result at M 256 exists, and the clean K, C1, P1 and P2 at M 256 are untested. Nothing runs without t5's word.
