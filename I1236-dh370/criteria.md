@@ -1202,3 +1202,27 @@ Pivots and the clean K at the three sizes of the f64 staircase factor:
 Clean K at the new run: |r|/|b| after 0..7 refinements 3.25e-8, 2.89e-11, 5.83e-14, 7.59e-17, 7.17e-20, 7.19e-23, 7.94e-24, 1.05e-23; five cuts of 1e-3 to 1e-3.5 (every one >= 10x), then 0.11 and 1.3 at the stall near 1e-23. The floor 1e-24 is not reached, so the rule fails. The stall at 1e-23 (the M 160 D 3.1 run reached 1.8e-28) is not explained; a rounding floor of the dd residual scaled by |J||x|/|b| is possible and not measured. C1: |F| 6.67e-2 -> 9.90e-2 at step scale 1/32, |dz|/|z| 34.4, FAIL (D 3.1: 2.15e-3 -> 1.05e-5, |dz|/|z| 1.2e-3; M 256: 1.1e-2 -> NaN, 9.0e-2).
 Reading. Between M 160 D 3.1 and M 160 D 3.05 the ratio grows 400x (log10 2.6); between M 160 and M 256 at D 3.05 it grows 8e8x (log10 8.9). So both M and the D 3.05 state raise it, M the larger lever. Caveats: the 400x step also changes the plan (19 nodes to 21, 20 blocks to 22, x0 3.13e-4 to 1.57e-4), and the M 160 D 3.05 state is the resample (|F| 1.6e-3, not a converged M 160 solution), so neither step is clean. This is not the 1e14 state reading, and not the <= 1e7 M reading.
 Time. The refinement stage (7 solves plus residuals) took 1119 s here; at M 160 D 3.1 the whole K stage after the factor, with 8 more control refinements and a reversed C1, took 360 s. My stage predictions took the per-refinement cost from that run; the solves at this state are about 7x as expensive per refinement or more. Columns and solves are both slower at D 3.05 than at D 3.1; one cause for both (the number of dd refinement iterations inside a solve or a column) is a guess, not measured.
+
+### S12 step 1 result and step 2 registration (2026-12-11 09:07 UTC, before the run; t5's order 09:05 UTC)
+Step 1 (`s9/m256k/plans_s12.log`, `plans.py`): the stored plan of the D 3.05 state against `Solver.plan(z, tol 1e-32, hmax 0.05)`, same nodes (21), kt 36, 20 segments, segment ends equal.
+| state | steps stored | steps kernel | segments with a different step count |
+|---|---|---|---|
+| D 3.05 M 256 | 1300 | 1557 (+20%) | 2 to 19 (segments 0 and 1 agree to 2e-5) |
+| D 3.05 M 160 (resampled) | 1300 (the M 256 plan) | 2406 | all 20 |
+| D 3.1 M 160 (the S10 run) | 395 | 442 (+12%) | 4 to 8, others within 1 to 4 steps |
+Steps per segment at M 256, stored: 2 3 5 10 24 85 752 56 35 29 26 21 26 22 20 20 28 46 45 45; kernel: 2 3 6 12 29 101 850 64 40 33 29 24 29 29 33 41 50 73 59 50. The kernel's plan is finer everywhere, up to 2.1x in segments 15 to 17. The stored plans differ by M in this repository (M 256 1300 steps, M 320 1332, M 384 1368), so they are not one M 320 plan. The kernel's plan at M 160 for the resampled state (2406 steps) is finer than at M 256 (1557): the plan depends on the state's node data and not only on M; not explained.
+The tool factors on a given plan without a code change: `stored()` reads `segs` from the state's meta, so a state file with the kernel's plan in its meta is the input (`s9/m256k/lowDhm_x0.000157-0.975_D3.0500_M256_kplan.npz`, `prep_kplan.py`). The state vector is unchanged. Real |F| of it: 9.8e-29 on the stored plan, 2.1e-22 on the kernel plan (finite): the state is a solution of the stored plan's discretization and differs from the kernel plan's at 2e-22.
+Stopping after the pivots: the tool does not allow it. The pivots are written with the json after the K phase (the K factor line does not print them), so the run is full (factor, refinements, C1).
+Step 2 run: `run_s10.sh 256k k_kplan K 18000 --eta=1e-4`, code 6477bdfe, one process, 8 threads, nice 10, cap 5 h (t5), no --kpost. Void if exit 124 (a cap after the factor line gives no pivots, as in S11) or NaN before the K line. Stage times from the `date -u` watcher; the C1 line is not stamped separately.
+Reading, as ordered: pmax/pmin <= 1e12 on the kernel plan: the plan caused the M 256 failure. Near 4.7e16 (>= 1e15): M did. 1e12 to 1e15: in between, said so.
+Predictions (mine, before the run; 90% ranges):
+| item | prediction | range |
+|---|---|---|
+| factor line, from process start | 15100 s | 12500 to 19000 s (the stored plan took 12558 s; 1557/1300 = 1.20x the steps) |
+| refinements, factor line to K none line | 1200 s | 300 to 3000 s |
+| C1 and end | 100 s | 20 to 600 s |
+| total wall | 16500 s | 13000 to 22500 s; cap 18000 s |
+| peak RSS | 3.9 GB | 3.5 to 4.5 GB (stored plan 3.64 GB) |
+| pivot ratio | log10 about 13 | log10 5 to 17 |
+Pivot ratio classes: P(<= 1e12) 45%, P(1e12 to 1e15) 25%, P(>= 1e15) 30%. Basis: pmax rose 4263 to 7.2e8 from M 160 to M 256 on the stored plan, which fits Taylor terms of the high harmonics growing at a step too large for them, and the kernel's plan shortens the steps by up to 2x; against that, a 20% finer plan overall may be too little. K clean passes if the ratio is <= 1e7 (P 20%).
+P(exit 124 before the K line) 10%; P(exit 124 after it, before the end) 25%. The first would make the run void.
