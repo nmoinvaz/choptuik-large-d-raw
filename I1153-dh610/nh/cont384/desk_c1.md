@@ -34,3 +34,18 @@ forecast of the top band (x1.4 per 0.002 in D).
 | top band .95-1 at 3.0195 / 3.0207 / 3.0214 / 3.0217 (x1.41 per 0.002 from 3.022's 7.43e-3) | 1.3e-2 / 9.5e-3 / 8.4e-3 / 7.9e-3 (each x/ 1.5) |
 | M 384 call wall time at 8 threads | 4200 s (3600 to 5400) |
 | a converged D within the 8 h cap | 3.0217 or lower: P 0.5; 3.0195: P 0.1 |
+
+## Predictor test (t5's order, 21:32 UTC, builds and one residual each, no Newton call; forecasts before the runs)
+Starts at 3.0195 and 3.0207: (A) parabola+hold k 60 with Delta0 of the parabola (built, 3.0195: 8.634e-2 = forecast 8e-2 hit); (B) the same state with
+Delta0 from the M 512 series (march_rn --delta0 series); (C) cubic through 3.022/3.024/3.026/3.028 (--z4, all four after node_half) with the series' Delta0;
+(D) the cubic with its own Delta0. Per start |F| by block: blockF.py (selftest passes; --mutate=blocks and phase fail), which also reports the phase row
+(the last row; Delta is a column, not a row, so "the Delta row" is read as this row).
+| quantity | forecast |
+|---|---|
+| (B) start |F| at 3.0195 against (A) 8.63e-2 | within 10% of (A): P 0.75 (Delta is a small part: |Delta0 error| 9.5e-5 against a start that moves F by ~1e-3 at most) |
+| which block carries (A) at 3.0195 | block 0 or the horizon block: P 0.6; a node block of the valley (6 or 7): P 0.3 |
+| (C) start |F| at 3.0195 (error ~ 4th difference, product 6.2e-10 against 7.3e-8) | 3e-2 (5e-3 to 2e-1); P(<1e-2) 0.3 |
+| (C) start |F| at 3.0207 | 8e-3 (1.5e-3 to 6e-2); P(<1e-2) 0.55 |
+| (D) against (C) | within 10%: P 0.7 |
+Rule: run the first D whose best start |F| is at or below 1e-2, largest step first, with the predictor that gave it. If the largest such step is
+3e-4 in D or less (about 37 steps to 3.0109), stop after the first converged step and report the step size and cost per step.
