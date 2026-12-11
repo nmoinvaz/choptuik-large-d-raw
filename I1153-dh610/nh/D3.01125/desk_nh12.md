@@ -35,3 +35,14 @@ c1 is flat at 0.74 over the last two points; c2 is not: log10 c2 = 0.29, 0.30, 0
 L at the midpoint 3.011375 (between 3.01125 and 3.0115): formula_L(3.011375) = 0.088170 (computed). Gap (L minus formula) at the midpoints 3.01375 to 3.01175: -0.003587, -0.003816, -0.004063, -0.004329, -0.004615
 (widening 229, 247, 266, 286; ratio 1.075 per step). The next widening 307 per 0.0005; the midpoint is 0.000375 further on (0.75 of a step): gap -0.004615 - 0.75 * 0.000307 = -0.004845.
 **L 0.08333 (0.08327 to 0.08339); gap -0.00484 (-0.00490 to -0.00478).** The interval is 0.00025, half of the others, so the difference quotient's own error is a quarter of theirs: a possible extra offset, so the range is a little wide.
+
+## Build, measured (03:07 UTC; `run.out`, `nh31125_build.out`, `nh31125p_build.out`; hp rev b0688f8c)
+
+Controls: sign rc 1, zero rc 1 (hit). Plain parabola rc 0 with |F| 6.926e+04 (1e9, 1e8 to 3e10: **missed**, 1400x below the bottom; still 1.7e7 times the held start). HOLD pass, Delta0
+2.0841508190328557699248076125276069165839828875733 bit for bit the plain parabola's; 640 unknowns changed, all in m_h and a_h, max change 4.169e-03 (3.9e-3, 3.2e-3 to 4.8e-3: hit).
+B1 and B2 pass, model margin 5.9479e-04 (5.96e-4, 5.85e-4 to 6.05e-4: hit) at xi 0.00967 (0.00964, 0.00958 to 0.00970: hit), theta index 72 (71 or 72: hit), min(c-x) -2.3411e-03 (-2.341e-3: hit); B2 difference 1.0e-9.
+Start |F| 4.076e-03 (3.6e-3, 2.9e-3 to 5.2e-3: hit); K3 = 1.739e7 (1.54e7, 1.25e7 to 2.2e7: hit). Gate 1.5e-2: pass, at 27% of it.
+Plan on the predicted state 1583 steps (1740, 1670 to 1800: **missed**, below; cost only; the own plan of 3.0115 is 1602, so the predicted state needs fewer steps than its parent).
+The plain control scales as the hold change to a high power (6.9e4 at change 4.2e-3, 4.95e9 at 8.25e-3, 3.6e8 at 7.6e-3 of 3.0120): my linear scaling was the cause. First miss of the plain control (3.0120, 3.0115 hit); not a stop.
+Pilot started 03:08 UTC (unit i1153nh12p, hard stop 09:08). Forecast for the next point from K3 1.294e7 (3.0115) and 1.739e7 (3.01125), +4.45e6 per 0.00025: half step 3.0110 (P3 1.25e-10) K3 2.18e7, start |F| 2.7e-3;
+full step 3.01075 from 3.01125 (P3 4.69e-10) K3 2.63e7, start |F| 1.2e-2 (below the 1.5e-2 gate by a thin margin).

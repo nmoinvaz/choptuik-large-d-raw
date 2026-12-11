@@ -71,3 +71,9 @@ Summary of misses at 3.0115: start |F| (above), K3 (above), |F| after call 1 (ab
 controls, plan on the predicted state, Delta, K, call 3, own plan, L, call count. The start |F| and K3 rose off their trend; c2 jumped to 1790, then c3 fell to 3.0 and c4 to 0.585.
 Prediction 8 (replan, redone): the replan on 1602 steps (163 fewer than used; 3.0120: 128) starts from |F| 7.9e-28, already below the floor of 3.0125's; 2 calls p 0.6, 1 call p 0.4; floor |F| 2e-28 (5e-29 to 2e-27);
 Delta moves by 3e-28 (1e-29 to 2e-27) (3.0120: -1.65e-28 from a call 4 of 3.3e-26; 3.0125: -5.0e-30). The replan ends 03:07 UTC (1 call) or 03:27 (2 calls).
+
+## Replan, measured (03:05 UTC; `replan.out`)
+
+Replan 02:46:07 to 03:05:47 UTC on the 1602-step own plan: 1 call, 1180 s (1 call p 0.4: hit); |F| 7.93e-28 -> 6.40e-28, cut 1.2, the residual floor. Floor 6.40e-28 (2e-28, 5e-29 to 2e-27: hit).
+Delta after the replan 2.0879698649911227774777283732712889207556385455607, moved by +3.4e-30 (3e-28, 1e-29 to 2e-27: **missed**, below the bottom; the standing expectation was under 1e-29, which it meets).
+3.0115 closed: converged state 5 calls, replanned on its own plan (1602 steps).
