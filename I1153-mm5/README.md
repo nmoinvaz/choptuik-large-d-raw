@@ -364,3 +364,27 @@ Asked for sigma_1..8 at M 384 on (a) the designed chart (meta `h`, `hp`, `design
 - (b) does not exist: no fixed-tilt M 384 state below D 3.0300 (the states at 3.021 .. 3.028 are all designed), and none converged below 3.0320.
 - The chart is a function of D in the repository: the two ranges do not overlap, so chart and D cannot be separated with a stored state. The pair closest in D is the designed 3.0280 and the fixed-tilt 3.0320 (0.004 apart); I have not run either (`weak_dir.py` on rn384_D3.0240/0260/0280 was not part of (h) or (g): only 3.0220 was).
 - Not built, as ordered. A state that would separate them is a solve at M 384 (a designed chart at 3.043, or a fixed-tilt chart at 3.022 from the M 320 rn state), which is Newton.
+
+## Order (k2): the closest pair, designed 3.0280 and fixed tilt 3.0320, M 384 (run, no solve)
+
+Prediction first: `desk/pred_weak_k2.md` (written 05:12, scored there). Tool and settings of (h)-(j): `weak_dir.py --w 8 --threads 14`, exact sigma = |J x_j| by double-double jvp. Script `tools/run_weak_k.sh`, outputs `out/weak/k_*.{json,log}`, `_X.npz`. States extracted unchanged from origin/main into `states/`.
+
+| state (file) | chart | D | sigma_1 | sigma_2 | sigma_3 | sigma_4 | sigma_8 | \|F\|_2 | wall |
+|---|---|---|---|---|---|---|---|---|---|
+| `I1153-macm3/rn/rn384_D3.0280_M384.npz` | designed | 3.0280 | 2.17e-9 | 2.18e-9 | 9.77e-9 | 9.79e-9 | 7.06e-8 | 1.1e-14 | 1315 s |
+| `I1153-macm3/m384/q384_D3.0320_M384.npz` | fixed tilt | 3.0320 | 1.33e-8 | 1.34e-8 | 2.05e-8 | 2.06e-8 | 4.24e-8 | 2.7e-7 | 2262 s |
+
+sigma_1 against D, all exact |J x_1| at M 384 (the first row from order (g)/(h), the last from (j)):
+
+| D | chart | sigma_1 |
+|---|---|---|
+| 3.0220 | designed | 8.3e-13 |
+| 3.0280 | designed | 2.17e-9 |
+| 3.0320 | fixed tilt | 1.33e-8 |
+| 3.04315 | fixed tilt | 5.1e-7 |
+
+- sigma_1 rises monotonically with D through the chart change; there is no jump between 3.0280 and 3.0320. The pair does not support "only the designed chart collapses": the designed state at 3.0280 is 3 orders above its 3.0220 value, and the fixed-tilt state at 3.0320 sits on the same trend. Four points, two charts: D is not separated from the chart by this, but a chart-only effect would show as a step at the change and there is none at the 0.8-decade level between 3.0280 and 3.0320.
+- Weak vectors are the same kind at both: centre odd-field band-edge harmonics (centre section 1.0000, Delta part under 4e-16 in the first 8 at 3.0280, 5e-17 at 3.0320). At 3.0320 the vectors sit nearer the band edge (energy at k >= 0.9375 M 0.987 against 0.685 for x_0 at 3.0280).
+- Discrepancy: q384_D3.0320_M384.npz is not converged to the floor. |F|_2 is 2.7e-7 and the f64 step is 1.2e-5 (the designed state has 1.1e-14 and 3e-9; the 3.04315 state 3e-16 and 3e-14). sigma is the Jacobian's at that state, so it is a valid reading at that point, but the state is a stored non-fail output that has not reached the floor. Which of the sigma_1 differences are from that residual is not tested. Controls (a) and (b) pass on both.
+- Not done: the stored designed states at 3.0240 and 3.0260 and the fixed-tilt 3.0330/3.0360/3.0380 (about 20-35 min each) would fill the curve; not asked.
+- Overran the 45-min cap: both runs started 05:11, the second ended 06:11 (its f64 step took 1702 s against 975 s for the first).
