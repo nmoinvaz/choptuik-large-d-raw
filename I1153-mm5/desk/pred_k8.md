@@ -1,7 +1,7 @@
 # Order (k8) predictions, written 10:20:36 UTC, before any jvp of k8
 Tool: `tools/k8_fine.py` (double-double `Solver.jvp` on the (a) state at M 384, D 3.0220, 14 threads; vectors x_1..4 of the asked-plan run, `out/weak/k7_rn384_D3.0220_M384_X.npz`). It gives |J_plan x_j|, an UPPER bound on sigma_j of that plan's Jacobian (sigma_j <= |J x_j| only for j = 1; for j > 1 it is a Rayleigh-type value of the span), not sigma itself: a weaker direction not in the asked run's span cannot show up. No LU, no weak_subspace.
 Plan step counts at M 384 (`out/weak/k8_plans_M384.json`, plan only, already seen): stored 2855, asked (tol 1e-30, hmax 0.05) 3587, "fine" as ordered (tol 1e-31, hmax 0.005) 3829. hmax does not bind: tol 1e-30 with hmax 0.005 is the asked plan, step for step. And tol 10x smaller adds 6.7% steps, so the ordered "fine" plan is nearly the asked one. Added to make the test sharper: "tol40" (tol 1e-40, hmax 0.05) and "bisect" (every step of the asked plan split in two, 2x the steps).
-Controls (must reproduce): asked plan |J x_1| = 1.3766e-7 (k7); stored plan |J x_1| = 4.816e-7 (k7_cross); random unit vector |J r| >= 100 |J x_1| on every plan; `--mutate` (random vectors for x_j) must fail the asked-reproduction control and exit 1.
+Controls (must reproduce): asked plan |J x_1| = 1.3766e-7 (k7); stored plan |J x_1| = 1.506e-7 (k7_cross json; the 4.816e-7 first written here was the k7 table's transposed cell, corrected 10:27 before any k8 result was used); random unit vector |J r| >= 100 |J x_1| on every plan; `--mutate` (random vectors for x_j) must fail the asked-reproduction control and exit 1.
 
 Predictions (|J x_1| against 1.3766e-7, the bar being 10%):
 1. "fine" (tol 1e-31, hmax 0.005): within 3%: 80%.
