@@ -1133,3 +1133,21 @@ I report: the factor time against the "K factor" line, the three exponents, peak
 | P1, P2 | fire | P1 contraction 1.12 (1.0x the clean one), C1 NaN for P2: the script prints "fire" because the pass rule fails, but the clean run already fails the rule, so P1 and P2 do not discriminate at M 256. They are not evidence |
 Pivots of the f64 staircase factor (min |pivot|, max |pivot|, ratio): M 96 6.8e-4, 5.2, 7.7e3; M 160 1.3e-4, 20, 1.5e5; M 256 1.6e-8, 7.2e8, 4.7e16. The M 256 ratio is above 1/eps of f64 (9e15): the f64 factor cannot resolve the pivot range. This is a symptom found in the log; it is not shown to be the cause. The M 256 state is at D 3.05 and M 160 at D 3.1.
 Result: the f64 staircase factor does not support the dd refinement at M 256 (rule fails, C1 step is NaN). The written pass rule is not moved. A refinement against the dd residual with this factor does not converge here, so a production M 256 solve cannot use this factor as built. What decides the cause (pivot range, the state, eta, the lane) is not measured.
+
+### S11 registration (2026-12-11 06:42 UTC, before the run): K clean at M 160 on the D 3.05 state (t5's order 06:40 UTC)
+Question: M or the D 3.05 state caused the f64 pivot ratio to go from 1.5e5 (M 160, D 3.1) to 4.7e16 (M 256, D 3.05).
+Input: the M 256 state `lowDhm_x0.000157-0.975_D3.0500_M256.npz` resampled to M 160 by `hpkernel.driver.resample_z` (method exact, lo parts dropped), same 21 nodes, 22 blocks, segs and plan (`s9/m160s/lowDhm_x0.000157-0.975_D3.0500_M256to160.npz`, made by `i1236-dh370-work/s11/prep.py`). No stored D 3.05 M 160 state exists. n = 28162 (the M 160 run at D 3.1 had 20 blocks, n = 25602), so the block count equals the M 256 run's: only M changes.
+Resample check: real |F| 9.8e-29 at M 256, 1.6e-3 at M 160 (the truncation of M 160; the state is not a converged M 160 solution; the M 160 D 3.1 run's C1 started at |F| 2.15e-3). Control (block 40 rolled by one entry before the resample): |F| 8.3e-3, 5.3x the clean one, so the check can fail.
+Command: `run_s10.sh 160s k_d305 K 3600 --eta=1e-4`, code 6477bdfe, one process, 8 threads, nice 10, cap 1 h. No --kpost: P1 and P2 are not in the order and the cap is tight (the M 256 run spent 3860 s after the factor). The K rule's controls fired at M 160 (D 3.1) with the same code; they are not re-run.
+Reading, fixed before the run, on the min/max ratio of the f64 pivots (json `K_none.time`: pmin, pmax):
+| ratio | reading |
+|---|---|
+| <= 1e7 | M causes the jump (1.5e5 at M 160, D 3.1; 7.7e3 at M 96) |
+| >= 1e14 | the D 3.05 state causes it (4.7e16 at M 256) |
+| 1e7 to 1e14 | in between: both contribute, or neither alone |
+Predictions (mine, before the run):
+- Ratio: P(<= 1e7) 25%, P(1e7 to 1e14) 30%, P(>= 1e14) 45%. Central log10 about 13.
+- K clean: pass if the ratio is <= 1e7 (P 30% overall); fail otherwise (contraction >= 1, no floor in 7 refinements, as at M 256). The pass rule is unchanged: every refinement cuts >= 10x and 1e-24 in 5. C1 pass (|F1| <= |F0|/2 at scale >= 1/4) follows K.
+- Factor time (columns + factor): 2000 s, range 1500 to 3000 s. Basis: n = 28162 against 25602 (M 160 run, 1183 s) and 45058 (M 256 run, 12558 s); exponents 3.14 to 4.18 give 1600 to 2900 s. (t5 gave about 1200 s from the M 160 run alone; it has 10% fewer unknowns than this one.)
+- Total wall: 2700 s (range 2100 to 3500 s); cap 3600 s. Peak RSS 2.0 GB (1.7 to 2.6).
+A control (cap exit 124, or a NaN before the K line) makes the run void for the question: it is then reported, not read.
