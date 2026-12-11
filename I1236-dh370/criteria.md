@@ -1251,3 +1251,31 @@ Pivots at M 256 on the two plans, and at M 160 (D 3.05 state, stored M 256 plan)
 The plan moves pmin: 1.55e-8 to 6.87e-5, 4400x, to the M 160 value (7.2e-5). The plan does not move pmax: 7.24e8 and 7.23e8. So pmax is set by M (4263 at M 160 to 7.2e8 at M 256) and pmin by the plan at M 256. At M 160 the stored plan (1300 steps) is coarser than the kernel's (2406) and its pmin is still 7.2e-5, so the stored plan is too coarse at M 256 and not at M 160; this fits mm5's lead, not more.
 K clean on the kernel plan: |r|/|b| after 0..7 refinements 8.48e-4, 5.63e-4, 2.47e-4, 3.36e-4, 4.64e-4, 5.72e-4, 6.85e-4, 8.10e-4: no convergence, contraction 0.993, the floor 1e-24 not reached. The start is 40x better than on the stored plan (3.4e-2) and the contraction is 1.12 -> 0.993; C1 still gives NaN at scale 1/32, |dz|/|z| 3.4e-2 (9.0e-2 before). The pass rule is not moved. A ratio of 1e13 leaves the f64 factor too inexact to refine at M 256; the M 160 ratios (1.5e5, 6e7) refine. The columns time is linear in the number of steps here: 14938.5/12558.4 = 1.19 for 1557/1300 = 1.20 steps.
 Open: the 1.1e-2 start of C1 is identical on both plans; why |F| at the lift does not depend on the plan is not looked into.
+
+### S13 registration (2026-12-11 14:50 UTC, before the run; t5's order 14:02 UTC)
+Code on `wip/i1236` ca73c6a5 (27d0788f Rust, ca73c6a5 `s9_check.py`), built in `venv-s13` (release, low-memory recipe, `build_s13.sh`, 14:23 to 14:37 UTC).
+(a) Save and load K: `Solver.columns_c` returns the staircase blocks (what `jacobian_block_c` hands the LU, built from multishoot's public `jac_columns_f64`, the same code as `jacobian_staircase` without `row_scale`; hp does not call the crate's private column routine). `t_KS` saves them uncompressed to `~/Source/i1236-dh370-work/s13/K_M256_kplan.npz` (outside the raw repository) keyed by sha256 of the plan's segments, sha256 of the doubled state, M, eta and lane. A file with another key is refused (SystemExit), and every run also asks the saved key against a wrong plan hash and a wrong state hash and stops if either is accepted.
+(b) Equilibration: `factor_cols_c(blocks, equil=N)`: N Ruiz passes (rows, then columns; each divides by the square root of the largest entry rounded to a power of 2) over the blocks, scales by system row and by unknown (the global's copies share one scale, so the link rows stay 1, -1), the LU of R J C, and `lu_solve` returns C (R J C)^-1 R b. The scaling is exact. The run uses N = 8 (variant `eq8`). pmin, pmax and the ratio printed are those of the scaled factor, with the exponents of the smallest and largest row and column scale.
+(c) dd factor: SKIPPED. `StaircaseLu` is multidouble's, its factor `lu_rect_f64` and its steps are private, and a double-double staircase factor needs a new type and release in that crate (well over 150 lines). Not made.
+Unit checks (M 32, `s13_unit.py`, `s9_check.py --tests=KS` twice): (1) `factor_cols_c(equil=0)` gives the pivots and the solve of `factor_block_c` bit for bit: PASS. (2) equil 8: pivots 4.27e-3 and 3.95 (ratio 926, plain 1578), solution differs from the plain one by 6.5e-12 relative: PASS at 1e-9. The 1e-9 threshold replaced a first guess of 1e-12 after the first run, because `lu_solve` is one f64-factor solve with accuracy about cond x 1e-16: I changed it after seeing 6.5e-12, for that reason. (3) Control: one entry of the largest magnitude of the middle block times (1 + 1e-6) moves the solution by 2.05e-6: fires. (A first control picked a zero entry and moved nothing: a test bug, fixed by taking the largest entry.) (4) KS twice at M 32: save then load, K and C1 pass for f64 and eq8, both refusal controls refuse. Contractions at M 32 differ by 10% between two runs (6.0e-10, 5.4e-10) because the last residuals sit at the 1e-30 dd floor, which varies from run to run; at M 256 the residuals are far above it.
+Run: `run_s13.sh k13 25200` (one process, 8 threads, nice 10, cap 7 h, HP_DENSE_M_MAX=192, eta 1e-4, D 3.05, M 256, the kernel's plan = state file `s9/m256k/..._kplan.npz`, columns once and saved). On the saved K in this order: `f64`, `eq8`. Per variant it prints pmin, pmax, ratio, |r|/|b| after 0..7 refinements, contraction and C1.
+Pass and reading rules (written before the run):
+1. Reload check: `f64` must reproduce the S12 run's pmin, pmax (6.87e-5, 7.23e8, ratio 1.05e13) and contraction 0.993 within 1% (compared with `s9/m256k/s9_M256_k_kplan7.json`); else KS stops with FAIL and the save or load is suspect.
+2. `eq8` brings the ratio to <= 1e11 and the contraction to <= 1e-2: f64 with equilibration is the recipe.
+3. Otherwise: the dd factor (c) was not made, so it is untested. Report: equilibration does not do it, dd untested. t5 decides between a dd staircase in multidouble, a lower M at D 3.05 and P3 at D 3.1.
+The K rule of t_K (floor 1e-24 within 5 refinements, every cut >= 10x) is reported as before but is not the S13 criterion.
+Predictions (mine, before the run; 90% ranges):
+| item | prediction | range |
+|---|---|---|
+| columns (formed in `columns_c`) | 14950 s | 13500 to 16500 (same code and plan as S12's 14938 s) |
+| K size, save, load | 1.6 GiB; 40 s; 20 s | 1.4 to 1.9 GiB; 5 to 150 s; 5 to 90 s |
+| f64 variant: pivots, contraction vs S12 | equal within 1e-9 (the factor is deterministic) | within 1%: P 92% |
+| f64 variant: factor call | 12 s | 5 to 60 s |
+| eq8: equilibration plus factor call | 40 s | 10 to 300 s |
+| eq8: ratio | 1e10 (log10) | 1e7 to 1e13 |
+| eq8: contraction | 0.05 | 1e-4 to 1.1 |
+| refinements stage per variant (0..7 residuals, 7 solves) | 2300 s | 1500 to 3500 (S12: 2266 s) |
+| total wall | 20000 s | 17500 to 24500 (cap 25200) |
+| peak RSS | 7 GB | 5 to 10 (K as numpy 1.6 GiB, a Rust copy in `factor_cols_c`, factors 1.7 GiB, plus the columns during forming) |
+Classes for eq8 (rule 2 met): P 35%. Basis: the pivot range 1e13 may be a scaling difference between harmonics, which powers of 2 remove, or an intrinsic loss of the problem, which they do not; the unit check at M 32 lowered the ratio only 1.7x (1578 to 926).
+Void if exit 124 before the `KS f64` line, or a NaN in the columns. Reports: at the end (or at the end of `f64` if it comes after 18000 s from the process start).
