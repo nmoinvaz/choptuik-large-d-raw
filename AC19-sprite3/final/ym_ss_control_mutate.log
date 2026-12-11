@@ -1,0 +1,9 @@
+ok   PDE (4) with phi = U(r/(T-t)) gives (T-t)^2 y^2 * PDE = -(ODE (9)) identically (sympy)
+ok   control: with (d-3) -> (d-4) in the ODE the same identity fails (sympy)
+FAIL u_+ solves (9) for every d (s-parametrization, symbolic residual (-36*s**7*y**6 - 54*s**6*y**6 - 72*s**6*y**4 + 6*s**5*y**6 - 132*s**5*y**4 - 32*s**5*y**2 + 36*s**4*y**6 - 48*s**4*y**4 - 64*s**4*y**2 + 8*s**3*y**6 + 32*s**3*y**4 - 40*s**3*y**2 - 6*s**2*y**6 + 24*s**2*y**4 - 8*s**2*y**2 - 2*s*y**6 + 4*s*y**4)/(675*s**6*y**6 - 2700*s**6*y**4 + 3600*s**6*y**2 - 1600*s**6 - 1350*s**5*y**4 + 3600*s**5*y**2 - 2400*s**5 - 675*s**4*y**6 + 1800*s**4*y**4 - 300*s**4*y**2 - 1200*s**4 + 900*s**3*y**4 - 1200*s**3*y**2 - 200*s**3 + 225*s**2*y**6 - 300*s**2*y**4 - 300*s**2*y**2 - 150*s*y**4 - 25*y**6))
+FAIL u_- solves (9) for every d (s-parametrization, symbolic residual (36*s**7*y**6 - 54*s**6*y**6 - 72*s**6*y**4 - 6*s**5*y**6 + 132*s**5*y**4 + 32*s**5*y**2 + 36*s**4*y**6 - 48*s**4*y**4 - 64*s**4*y**2 - 8*s**3*y**6 - 32*s**3*y**4 + 40*s**3*y**2 - 6*s**2*y**6 + 24*s**2*y**4 - 8*s**2*y**2 + 2*s*y**6 - 4*s*y**4)/(675*s**6*y**6 - 2700*s**6*y**4 + 3600*s**6*y**2 - 1600*s**6 + 1350*s**5*y**4 - 3600*s**5*y**2 + 2400*s**5 - 675*s**4*y**6 + 1800*s**4*y**4 - 300*s**4*y**2 - 1200*s**4 - 900*s**3*y**4 + 1200*s**3*y**2 + 200*s**3 + 225*s**2*y**6 - 300*s**2*y**4 - 300*s**2*y**2 + 150*s*y**4 - 25*y**6))
+FAIL d = 5: u = 5(1-y^2)/(5+3y^2) solves (9) (symbolic residual (12*y**6 - 72*y**4 + 60*y**2)/(135*y**6 + 675*y**4 + 1125*y**2 + 625))
+d = 5 shoot: a = 1.576074672722036132512974951995858901171  (exact 8/5)  |a - 8/5| = 0.0239  c = 3.1085e-212  residual 1.89e-48
+profile u(y) vs 5(1-y^2)/(5+3y^2) at y = 0.25, 0.5, 0.9: max error 0.00385
+FAIL d = 5: the solver recovers a = 8/5, c = 0 and the closed-form profile to 1e-30
+control: FAIL

@@ -1,0 +1,5 @@
+unmutated: exit 0, last line "AS EXPECTED"
+ok   mutated 'mp.mpf(2)/3*(d-4)' -> 'mp.mpf(2)/3*(d-4.001)': exit 1, last line "UNEXPECTED"
+ok   mutated '2 + sgn*2*' -> '2 + sgn*2.001*': exit 1, last line "UNEXPECTED"
+ok   mutated 'sgn*mp.sqrt(3*(d-2)*(d-4))/3' -> 'sgn*mp.sqrt(3*(d-2)*(d-4))/3.001': exit 1, last line "UNEXPECTED"
+roots-control: pass

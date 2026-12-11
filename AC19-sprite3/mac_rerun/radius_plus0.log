@@ -1,0 +1,10 @@
+relative disagreement of c_k between degrees 20 and 22: 0:3.0e-25, 1:7.8e-22, 2:4.6e-18, 3:9.3e-17, 4:8.1e-15, 5:6.0e-13, 6:3.4e-11, 7:1.4e-9, 8:4.6e-8, 9:1.1e-6, 10:2.1e-5, 11:0.0003, 12:0.0033, 13:0.028
+K_r = 8 (largest K with every order <= K within 1e-6)
+  exact coeffs, K=18              : s = 0.249974 (|Im| 0.0), |s - 1/4|/(1/4) = 0.000102; e = 0.51075; spread_s 0.0012, spread_e 0.23 (10-90 percentile range of the approximants, not an error bar), support 103/138  ok
+  exact coeffs, K_r=8             : s = 0.246497 (|Im| 0.0), |s - 1/4|/(1/4) = 0.014; e = 1.3043; spread_s 0.0054, spread_e 0.41 (10-90 percentile range of the approximants, not an error bar), support 6/15  FAIL
+  fit coeffs, K_r=8               : s = 0.246497 (|Im| 0.0), |s - 1/4|/(1/4) = 0.014; e = 1.3043; spread_s 0.0054, spread_e 0.41 (10-90 percentile range of the approximants, not an error bar), support 6/15  FAIL
+  fit coeffs, K=6 (sensitivity)   : no cluster (not graded)
+  fit coeffs, K=10 (sensitivity)  : s = 0.247542 (|Im| 0.0), |s - 1/4|/(1/4) = 0.00983; e = 0.86673; spread_s 0.0034, spread_e 0.33 (10-90 percentile range of the approximants, not an error bar), support 20/39  (not graded)
+  ratio a_k/a_(k-1), k = [6, 7, 8]: 3.3737, 3.2615, 3.2286; 3-point extrapolation 4.2269 -> radius 0.2366  (exact coefficients; exact 4 -> 0.25)
+  ratio a_k/a_(k-1), k = [6, 7, 8]: 3.3737, 3.2615, 3.2286; 3-point extrapolation 4.2269 -> radius 0.2366  (fit coefficients; exact 4 -> 0.25)
+radius sign +1 noise 0 mutate None: FAIL (8 s)

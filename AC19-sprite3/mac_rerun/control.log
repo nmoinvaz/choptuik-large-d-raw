@@ -1,0 +1,9 @@
+ok   PDE (4) with phi = U(r/(T-t)) gives (T-t)^2 y^2 * PDE = -(ODE (9)) identically (sympy)
+ok   control: with (d-3) -> (d-4) in the ODE the same identity fails (sympy)
+ok   u_+ solves (9) for every d (s-parametrization, symbolic residual 0)
+ok   u_- solves (9) for every d (s-parametrization, symbolic residual 0)
+ok   d = 5: u = 5(1-y^2)/(5+3y^2) solves (9) (symbolic residual 0)
+d = 5 shoot: a = 1.6  (exact 8/5)  |a - 8/5| = 1.81e-50  c = 4.3629e-212  residual 5.35e-51
+profile u(y) vs 5(1-y^2)/(5+3y^2) at y = 0.25, 0.5, 0.9: max error 3.01e-51
+ok   d = 5: the solver recovers a = 8/5, c = 0 and the closed-form profile to 1e-30
+control: pass

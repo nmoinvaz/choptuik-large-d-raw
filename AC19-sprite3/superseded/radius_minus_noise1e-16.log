@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/sprite/wac19/solver/harmony/magnetism/ym_largeD.py", line 506, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/sprite/wac19/solver/harmony/magnetism/ym_largeD.py", line 500, in main
+    return cmd_radius(sg, noise, mutate)
+  File "/home/sprite/wac19/solver/harmony/magnetism/ym_largeD.py", line 430, in cmd_radius
+    rel = [abs(hi[k] - lo[k])/abs(hi[k]) for k in range(len(hi))]
+                       ~~^^^
+IndexError: list index out of range
