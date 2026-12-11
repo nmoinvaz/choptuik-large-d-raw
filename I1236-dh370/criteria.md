@@ -1163,3 +1163,19 @@ A control (cap exit 124, or a NaN before the K line) makes the run void for the 
 | pivot ratio, K, C1 | registered | none |
 Columns time against the M 160 D 3.1 run (20 blocks, n 25602, 1182.8 s): 3.0x at 1.10x the unknowns. The M 160 to M 256 exponent in n was 4.18; between this state and the M 256 state at the same D and blocks it is 2.67 (3577.9 s at n 28162, 12558.4 s at n 45058). So most of the 4.18 is not M: the columns time depends on the state (D 3.05 and the plan against D 3.1), and this run does not say why. The same f64 columns phase that is 3x slower may be the same thing that gives the large pivot range; that is a guess, not measured.
 The pivots were in memory at the end of the factor but are written only with the json after the K phase. A rerun would need either a cap above 3580 s plus the K phase (M 256: 3860 s after the factor; this size, an estimate of 600 to 1500 s) or a print of pmin and pmax with the K factor line (a print-only code change, t5's call).
+
+### S11 rerun registration (2026-12-11 07:44 UTC, before the run; t5's order 07:44 UTC, option (a))
+Same input, command and code (6477bdfe) as the capped run, tag `k_d305b`, cap 10800 s (3 h): `run_s10.sh 160s k_d305b K 10800 --eta=1e-4`. No code change, no --kpost. Stage times are read from a watcher that stamps `date -u` as each log line appears (`s9_M160s_k_d305b.stamps`); the stages are not printed by the code. Reading unchanged: pivot ratio pmax/pmin <= 1e7: M caused the jump; >= 1e14: the state did; between: in between. Void if exit 124 or a NaN before the K line.
+Predictions (mine, before the run; ranges are 90% intervals):
+| item | prediction | range |
+|---|---|---|
+| factor line (columns + factor), from process start | 3600 s | 3300 to 4000 s (the capped run printed 3580.5 s; same input) |
+| refinements: factor line to the "K none" line | 200 s | 60 to 400 s |
+| C1: "K none" line to the "K C1" line | 80 s | 20 to 300 s |
+| end: "K C1" line to exit (json) | 5 s | 1 to 30 s |
+| total wall | 3900 s | 3500 to 4500 s |
+| peak RSS | 1.5 GB | 1.4 to 1.7 GB (capped run 1.47 GB) |
+| pivot ratio pmax/pmin | log10 about 10 | log10 4 to 17 |
+Basis for the stage times: the M 160 D 3.1 run spent 360 s after its factor on 2 clean refinements, C1, 8 control refinements and the reversed C1 (about 19 jet residuals, about 19 s each); this input has 1.10x the unknowns, and a failing clean run takes 7 refinements and a C1 halved to 1/32 (about 14 residuals, 300 s), a passing one 2 refinements (about 5 residuals, 110 s).
+Pivot ratio probabilities, updated for mm5's finding on #1217 (at D 3.0220 the weakest singular value falls by 1.8e5 between M 320 and 384 at a fixed state, which makes an M effect plausible): P(<= 1e7) 30%, P(1e7 to 1e14) 35%, P(>= 1e14) 35% (before: 25/30/45). The 3.0x columns time of the capped run at this state against D 3.1 says the state or plan changes the cost; I cannot tell which way it moves the ratio.
+K clean: pass (every refinement cuts >= 10x, 1e-24 within 5) if the ratio is <= 1e7, P 30% overall; C1 passes with it.
