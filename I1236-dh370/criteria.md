@@ -1437,3 +1437,19 @@ t5's order (S16 accepted; the rule, the two controls and the dense-compare rule 
 Not in the total: t5's review, merge and release of the multidouble PR, and the hp rebuild after the bump (the S14 build took 47 min with 2 jobs). Until the release, hp builds against a git dependency on the PR branch for the M 32 check only; the M 256 run uses the released version.
 
 Where the step 2 gate sits, and one change I ask t5 to approve: the M 256 columns do not need the dd LU, only the dd blocks. If the hp blocks pass their M 32 entry check (dd blocks against `jacobian_c`, entry by entry, with a mutation) before the multidouble release, I can start the 12-16 h column run then, and the dd factor is applied afterwards to the saved blocks (2.9 GB). That saves the review wait from the critical path. I start the columns only on t5's word, as ordered (after the dd LU passes at M 32).
+
+### S16 step 2a: the dd staircase blocks (registered 2026-12-11 23:11 UTC by `date -u`, before any run)
+Code (hp, wip/i1236): `model_c::staircase_block_dd` (block b of the matrix of `staircase_blocks_c` in double-double, one dd tangent per column by `Shooting::jac_column::<Double>`, the evaluation that the dense `jacobian_c` uses), `matvec_blocks_dd`, `stair_map_c` (where each block entry sits in the dense matrix), the Python `block_dd_c`, `matvec_dd_c`, `stair_map_c`, and the test `t_DB` of `s9_check.py` (`--tests=DB`). Projected rows are refused (none exist without kfreeze).
+
+M 32 entry check (`--tests=DB --kdense=1`), the gate for the M 256 column run (t5, 2026-12-11):
+- Every block entry against the dense dd Jacobian: PASS if max |block - dense| <= 1e-30 max|J|, every slot that must be zero (copies of the globals in a block's first group, row slots of b > 0 without a system row) is zero, and no dense entry lies outside the blocks.
+- Prediction: the same evaluation and the same additions, so the entries are bit-identical: max difference 0 (90%); if not 0, below 1e-31 max|J| (95%). Zero slots 0, dense entries in no block 0 (95%).
+- Controls that must fail, each on the middle block's largest entry: the lo part x (1 + 1e-22), and the hi part's sign flipped. Each must give a max difference above 100 x the bound (1e-28 max|J|). Prediction: about 1e-22 times the entry for the first, twice the entry for the second; both pass the control rule if that entry is above 1e-6 max|J| (95%).
+- Cost at M 32: blocks 8 to 20 s (the dense dd Jacobian took 8.2 s), the whole test under 3 min, peak RSS under 3 GB.
+
+M 256 column run (starts on the M 32 pass, t5's word of 2026-12-11; cap 24 h):
+- Forecasts, from S13's f64 columns (15014.5 s, 8 threads) times the dd/f64 ratio 2.9 (M 96) to 3.7 (M 32), and the column time's exponent rising with M: total 12 to 16 h (43500 to 55500 s), range 11 to 22 h; per block 2000 to 2500 s (22 blocks, the first and last blocks smaller).
+- Peak RSS 1 to 4 GB, central 2 GB (the blocks are saved as they end and not kept; one block is 2 x 67 MB of columns plus a 134 MB buffer, the solver and the state about 1 GB).
+- Disk 2.95 GB in 22 files `dd_block_BB.npz` of about 134 MB (the hi and the lo plane, each 2050 rows by 4100 columns of doubles), local, outside the raw repo; the K file stays local.
+- Cap 24 h wall at 8 threads (`taskset -c 0-7` after the AC75d counts end, nice 10); the run resumes from the saved blocks after any kill. Stop and report at 18 h with fewer than 15 blocks done (the rate then misses the cap) or if the per-block time passes 2x the forecast (5000 s).
+- Check on the run's output (no dense matrix exists at M 256): each saved block's hi plane against the same block of the f64 K file (`K_M256_kplan.npz`), PASS if max |hi - K| <= 1e-9 max|K block| (the f64 tangents accumulate rounding; expected 1e-14 to 1e-12). Mutation that must fail: the K file's block with its largest entry x (1 + 1e-6) (a difference 1e-6 of that entry, above the bound when that entry is the block maximum).
