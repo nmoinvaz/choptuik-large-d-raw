@@ -507,7 +507,7 @@ Answers:
 
 Caveats: the M 192 and 256 rows are cuts whose |F| is 7e-3 and 3e-2, not converged states; they agree between sources at M 256 to 4 digits, so sigma does not look sensitive to the state at this size. The exponents are between two points each and have no error bar. sigma_exact is |J x_j| in double-double of the unit f64 vector x_j, an upper bound on the true singular value by the min-max argument, within the factor 3 control of the LU's value (controls pass). At M 384 sigma_1 is 270 times the f64 floor 3e-15, so a further fall at M 512 would reach it.
 
-## Order (k6): M 512 at D 3.0220 did not run: the residual of the resampled state is non-finite on the stored plan (#1217; 07:33 to 08:34 UTC)
+## Order (k6): M 512 at D 3.0220 did not run: the residual of the resampled state is non-finite on the stored plan (#1217; 07:33 to 08:33 UTC)
 
 Predictions pushed before the run: `desk/pred_weak_k6.md` (060fe8ac4), scored at its end. Run: `tools/run_weak_k6.sh` (deadline 09:03:02, RSS sampled every 30 s into `out/weak/k6_mem.log`), state `states/k5_a_D3.0220_M512.npz` ((a) resampled exactly to M 512, selftest 1.1e-13 with mutations firing, k5), same `weak_dir.py --w 8 --threads 14`.
 
