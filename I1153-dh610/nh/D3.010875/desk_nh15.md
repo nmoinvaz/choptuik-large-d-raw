@@ -166,7 +166,7 @@ Forecast (M 320's numbers: step in the span of the 8 weakest 0.32 in norm, 0.10 
 
 `weak_rule.py` (written 13:47 UTC while the run is going, definitions as above; selftest passes, `--mutate=sq|edge|fp1` exit 1): the same rule on the M 320 start and call 1 gives span share 0.102 (norm 0.320), vectors' high-order share 0.559 (v0 0.000; v1, v2 0.959), F's p1 energy at k >= 0.9 M 0.042, and F's p1 rows hold 0.0000 of |F|^2 (block 21, the horizon, holds 0.88): **MIXED** at M 320 (`weak_rule_m320_start.md`). F's p1 rows therefore say little about where F is; the addendum line of the output reports all of F by rfft fifth.
 
-## ks probe: the horizon series' order at the M 384 start (t5's order 14:18 UTC; rule and forecasts written 14:22 UTC, before any run)
+## ks probe: the horizon series' order at the M 384 start (t5's order 14:18 UTC; rule and forecasts pushed 14:20 UTC, before any run)
 
 State `nh310875_it2_D3.010875_M384.npz` (kernel's own plan, 5222 steps; meta kt 36, kc 100, ks 250). Residual only, the same z, the same plan (`segs_t`
 of the state's meta, no replan), 4 threads at nice 10, beside the running jac_diag. `ks_probe.py` builds the tilted chart (`pilot.Chart`) with the
@@ -197,3 +197,39 @@ wired and no verdict is made. (4) `--selftest`: the verdict logic on planted blo
 | block 21 at ks 125 | changes by more than 10% (P 0.6); the series at 250 terms is already past its floor |
 | kc 150 | block 0 changes by less than 2x (P 0.8); other blocks bit-identical |
 | verdict | NO (P 0.75), HORIZON TRUNCATION (0.12), INTERMEDIATE (0.13) |
+
+### ks probe, result (run 14:21-14:27 UTC, unit i1153ksp, 4 threads at nice 10, CPU 726 s, memory peak 0.96 GB, `ks_probe_m384.md`, rc 0)
+
+| setting | max|F| | |F|_2 | horizon block max | horizon block |F|_2 | horizon share of |F|^2 | other blocks' change vs ks 250 |
+|---|---|---|---|---|---|---|
+| ks 250 (the state's) | 1.1595e-2 | 3.0893e-2 | 1.1595e-2 | 2.0477e-2 | 0.439 | 0 |
+| ks 375 (1.5x) | 1.1719e-2 | 2.9940e-2 | 1.1719e-2 | 1.9010e-2 | 0.403 | 0 (bit-identical) |
+| ks 125 (0.5x) | 3.4514e-1 | 4.3046e-1 | 3.4514e-1 | 4.2984e-1 | 0.997 | 0 |
+| ks 250 again | 1.1595e-2 | 3.0893e-2 | same | same | same | 0 |
+| kc 150 (1.5x), ks 250 | 1.1595e-2 | 3.0893e-2 | same | same | same | 0 (block 0 too) |
+
+**Verdict by the rule: NO.** r = 1.0107 at 1.5x ks (in |F|_2 0.928), so the horizon block changes by 1%, not 10x; the other blocks are bit-identical. The wiring check
+holds (ks 125 raises the horizon block 29.8x), ks 250 twice is bit-equal, and ks 250 gives the call's logged start |F| 1.16e-2 (1.1595e-2). The bit-for-bit comparison
+with jac_diag's `F.npz` waits for that run (`--ref`). The series is converged by ks 250: 125 -> 250 cuts the block 30x, 250 -> 375 moves it 1%.
+
+Score of the forecasts: start |F| ok; r in 0.9-1.1 ok (1.011); other blocks bit-identical ok; ks 125 changes the block by more than 10% ok (29.8x); block 21's share of |F|^2 **missed**:
+forecast >= 0.8, got 0.439 (0.88 at M 320: the share fell as the other blocks' F grew with M, the horizon block holds the max, not most of the norm). kc 150: forecast "block 0 changes
+by less than 2x" holds trivially, since block 0 and all others are bit-identical at kc 150. Its wiring was not a registered check: with no change at all the residual may simply not
+read kc here (or the centre series is converged to the last bit at 100 terms); a kc 50 run would tell, and I have not run it.
+
+## block_split: forecasts and plan (written 14:30 UTC, before the run)
+
+Order (t5, 14:18): ks probe reads NO, so block_split runs at the state's ks 250. State `nh310875_it2_D3.010875_M384.npz`, one f64 factorization, then three solves (-F, -F_h, -F_r), block 21 =
+the horizon block (rows 21*4M ... 22*4M of F; the phase row is in the rest). It starts when `diag/nhd17m384.rc` exists (waiter unit `i1153bsp`), 10 threads at nice 10, `timeout` 10800 s (cap 3 h).
+Rule (t5's): HORIZON-DRIVEN if E(dz_h) >= 0.5 E(dz), with E = the p1 energy (squared harmonic amplitudes of the first M entries of the vector) at k >= 0.9 M; otherwise both shares are posted,
+with the cross term. Checks that can fail (exit 1): |dz_h + dz_r - dz| <= 1e-6 max|dz|; max|dz| = 33.85150866914879 to 1e-6; |dz_call - dz|/|dz| <= 1e-6 with dz_call = (post - start)/0.0078125.
+`block_split.py --selftest` (planted operator, planted shares to 1e-9; `--mutate=mask|edge|norm|sum` each exit 1) and `--replay_test` (the report path on a made-up split of the call's own step: shares 0.0625
+and 0.5625 as planted, max|dz| matches the log) pass.
+
+| quantity | forecast |
+|---|---|
+| |dz_h + dz_r - dz| / max|dz| | < 1e-9 (P 0.95; the LU is linear, rounding only) |
+| |dz_call - dz| / |dz| | < 1e-6 (P 0.6; the pilot's step and this one use the same f64 route, a GMRES refinement was 1.5e-10 at M 320) |
+| E(dz_h) / E(dz) | 0.2 to 0.8, central 0.45 (the horizon block holds 0.44 of |F|^2 and the global max); P(HORIZON-DRIVEN, >= 0.5) 0.4 |
+| |dz_h|_2 / |dz|_2 | 0.2 to 0.8 (the cross term is not small) |
+| f64 step wall time at M 384, 10 threads alone | 6500 s (4500-9000); the solves add < 300 s; total under the 3 h cap, P 0.9 |
