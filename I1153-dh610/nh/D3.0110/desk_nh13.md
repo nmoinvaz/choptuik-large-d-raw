@@ -54,3 +54,9 @@ Scores: 1 (a) |F| 6.76e-3 vs 3.0e-3 (2.4e-3 to 4.0e-3): **missed above** (2.3x; 
 c1 at 3.01125 was 64 (|F| 4.08e-3 -> 1.07e-3; call 1 is nonlinear, |dz| 1.8). 9a. |F| after call 1: **3e-3 (1e-3 to 5e-3)**; after call 2 (c2 22 to 1800): **1.5e-4 (1e-5 to 5e-3)**; after call 3 (c3 22): **5e-7 (1e-9 to 1e-3)**.
 9b. The gate (|F| < 1e-3 within 3 calls, each cutting 2x): passes p 0.75; fails p 0.25 (a stop, reported). 10a. Converged in 6 calls p 0.4, 5 calls p 0.25, 7 or more p 0.35. Call time 1220 s (1150 to 1290) on 1868 steps.
 12a. Delta(3.0110) as item 12: 2.08030036 (2.08029798 to 2.08030265); Delta0 - Delta then 4.0e-7 (2.0e-7 to 6.0e-7) from Delta0 2.08030076 (a).
+
+## Scores, pilot from (a)
+
+Call 1 (06:12:57 to 06:33:52 UTC, 1240 s; predicted 1220 s (1150 to 1290): hit): |F| 6.759e-3 -> **2.07e-2** (predicted 3e-3, range 1e-3 to 5e-3: **missed above**, 4x past the top). Cut 0.327 (|F| rose 3.06x), max|dz| 1.32, dDelta +3.66e-6 (Delta 2.0803044198, 4.0e-6 above the exponent forecast 2.08030036; the call-1 Delta is not the converged one). Not a floor (|dz| > 1e-12); the run goes on to call 2.
+c1 = 2.07e-2 / (6.76e-3)^2 = 453 (3.01125: 64). The linear model's prediction of the cut is the 0.263 of 3.01125; here the start is further out, as K3 (5.4e7) said.
+Stop rule of t5 (01:46 UTC, 3.01125 half step): call 1 above range; call 2 decides.
