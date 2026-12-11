@@ -1,0 +1,6 @@
+== build_seed_tilt.py --selftest out/s384/pilot_D3.043350_M384.npz
+round trip 384 -> 512 -> 384: max |diff| 5.684e-14 (bound 1e-12), Delta kept True: ok
+exit 0
+== --selftest out/s384/pilot_D3.043350_M384.npz --mutate=1
+round trip 384 -> 512 -> 384: max |diff| 6.766e-10 (bound 1e-12), Delta kept True: FAIL
+exit 1
