@@ -1105,3 +1105,16 @@ Run `s9/m160/s9_M160_k_one` (K only, eta 1e-4, kpost 0.01, 8 threads, nice 10): 
 Exponent of the columns time in n: M 32 -> M 96 (2.2 s -> 118 s, n x 4.80) 2.5; M 96 -> M 160 (118.3 -> 1182.8 s, n x 2.083) 3.14; M 160 -> M 256 at least 3.9 (> 10800 s, n x 1.760; the M 256 state has D 3.05 and 22 blocks, M 160 has D 3.1 and 20, so the states also differ).
 Predicted M 256 time from the M 96 -> M 160 exponent: 1183 s x 1.760^3.14 = 7000 s. This is contradicted by the M 256 run 2 (not done at 10800 s). So a single power law does not hold across the three sizes: the exponent rises with n (2.5, 3.14, at least 3.9), or the M 256 state costs more per column. The columns time of M 256 is therefore at least 10800 s; at the local exponent 4 from M 160 it is 11400 s (3.2 h), at 4.5 14700 s (4.1 h). I cannot bound it above from these data.
 The contraction does not follow the power of n that I fitted (M 32 7.7e-10 at eta 0.01, M 96 4.3e-7 at 0.01, M 160 3.7e-9 at 1e-4): it differs in eta and state, and was not predictive; I draw no trend from it. All K clean runs pass the rule (2, 3 and 2 refinements). The code printed no "K factor" line in the M 256 and M 160 runs: the edit that added it did not apply (a docstring in the replaced text differed), found when I read the M 160 log; fixed in 6477bdfe (it only adds the print).
+
+### S10 M 256 run 3: one factor, 6 h cap (t5's order 2026-12-11 02:05 UTC; written 2026-12-11 02:05 UTC, before the run)
+State `lowDhm_x0.000157-0.975_D3.0500_M256.npz` (D 3.05, 21 nodes, 22 blocks, n = 45058), eta 1e-4, `--tests=K --kpost=0.01`, code `wip/i1236` 6477bdfe (prints the "K factor" line when the factor ends), 8 threads (taskset 0-7), nice 10, cap 21600 s (6 h), one process. Plan, rules, floors and controls as in the M 256 run 2 section (S1-S4 keep their M 96 results; P1 and P2 share the factor). If it hits the cap, I report it and stop; no longer run without t5's word.
+Columns time from M 160 (1183 s, n ratio 45058/25602 = 1.760):
+| exponent in n | columns | total wall (+ about 700 s for the load, jets, solves, P1, P2: M 160 had 360 s beyond the columns, scaled up) |
+|---|---|---|
+| 4 | 11400 s (3.2 h) | 12100 s |
+| 4.5 | 15100 s (4.2 h) | 15800 s |
+| 5 | 20000 s (5.6 h) | 20700 s (the cap is 21600 s) |
+Run 2 (not done at 10800 s) excludes any exponent below 3.9. Central: 4.5, 15100 s; probability that it ends under the cap 85% (it needs an exponent under about 5.1).
+Memory: peak RSS 2.5 to 3.5 GB (the capped run 2 reached 2.0 GB before its factor ended; the staircase grows from 0.593 GiB at M 160 by about n^1.7, to 1.5 GiB; M 160 peak was 1.50 GB). Far under the 24 GB cap.
+After the factor: K clean |r0|/|b| 1e-11 to 1e-8; contraction 1e-9 to 1e-5, no trend is claimed (the M 160 value was 3.7e-9, M 96 4.3e-7); refinements 2 to 4 (rule limit 5), pass 85%; C1 |F0| about 1e-2 (R's control at eta 1e-4 gave 1.1e-2), after the step 1e-4 to 1e-3, scale 1, pass 80%; P1 contraction 1.0e-2, rule violated, fires; P2 |F| rises at scale 1/32, fires.
+I report: the factor time against the "K factor" line, the three exponents, peak RSS and CPU from the time file, the K result.
