@@ -1,0 +1,9 @@
+m = 8192 (g = 1.0078125): unmutated |F| = 6.40e-67 (ok); |w(0) - (4/3 - g)| = 8.6e-78; |D_s| = 5.2e-77, |N_s| = 8.6e-78
+   control pressure coefficient 1+1e-6 (rescales y)         y_s moved 1.18e-06, |ratio - sqrt(pS)| = 3.5e-67  fires
+   control sonic slope d1 = 1e-8                            |F| = 1.31e-08  fires
+   control gravity coefficient 1+1e-9                       |F| = 4.81e-10  fires
+   control g + 2^-30                                        |F| = 3.40e-09  fires
+   control other slope root (L = -0.2734 instead of -0.4484) |F| = 1.00e+00  fires
+PASS
+nice -n 10 python yahil_controls.py ~/outac29/raw/A256_all.jsonl 256 64 55   210.11s user 0.02s system 99% cpu 3:30.79 total
+exit 0
