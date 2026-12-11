@@ -1,4 +1,4 @@
-# D 3.01075 (M 320, nh chart, half step 2.5e-4): forecasts, written before the build (08:50 UTC 11 Dec 2026)
+# D 3.01075 (M 320, nh chart, half step 2.5e-4): forecasts, written before the build (08:44 UTC 11 Dec 2026)
 
 Order (t5, 08:43 UTC): the same step and recipe (H0 predictor, `--delta0 quad --hold_k 60`) and stop rules (gate 1.5e-2; it_max 8; floor_cut 10; 6 h; halve the step if the start's forecast exceeds the gate; the 3.01125 rule of calls 1 and 2 both above range), seeded from the parabola through Z1 3.0110r, Z2 3.01125r, Z3 3.0115r;
 the exponent extrapolation's Delta beside the parabola's; the last-D replan on its own plan after convergence.
@@ -29,3 +29,10 @@ K3 = start |F| / own P3: 9.85e6, 1.0175e7, 1.294e7, 1.739e7, 5.41e7 (3.0125 to 3
 9. Stop rules as in 3.01125: if calls 1 and 2 both end above their ranges the run stops and t5 decides. The gate (|F| < 1e-3 within 3 calls) passes with p 0.45.
 10. Delta after call 1 (not the converged one) differs from Delta0 by about +4e-6 (3.0110: +3.66e-6): the unconverged call-1 Delta is not a forecast.
 11. Own plan of the converged state: **1850 (1650 to 2100)** (3.0110: 1766, 3.01125: 1804). The replan: 2 calls p 0.55, 1 call p 0.35; floor **5e-29 (1e-29 to 1e-27)** counts as a hit, otherwise a miss.
+
+## Build, measured (09:03 to 09:05 UTC; `run.out`, `nh31075*_build.out`, `diag/nhb_a.out`; hp rev 50a92af3)
+
+Controls: sign rc 1, zero rc 1 (pass); plain parabola (`--hold_k 0`) start |F| 1.361e+14. The held build: Delta0 2.0764226260716572767306430196674653243250448697856 (bit for bit the plain parabola's; 640 unknowns changed, all in m_h and a_h; max change 9.886e-3).
+Start |F| **9.805e-3**, 1965 tilted steps (plan on the predicted state), margin 5.9788e-4, min(c-x) -2.3988e-3, <c-x> 0.0193. Gate 1.5e-2: passes. The horizon block 21 holds it (m, k 160: 9.81e-3), next the node 5->6 block 1.87e-3 (p, k 64) and the valley 1.55e-3.
+Scores: 4 start |F| 9.805e-3 vs 8e-3 (4e-3 to 1.6e-2): **hit** (K3 = 9.805e-3 / 9.375e-11 = 1.05e8; forecast 8.5e7). 5 plain control 1.36e14 vs 1e11 to 1e12: **missed above**; HOLD change 9.886e-3 vs 7e-3 (5e-3 to 1.1e-2): hit; margin 5.979e-4 vs 5.87e-4 (5.84e-4 to 5.91e-4): **missed above**; min(c-x) -2.3988e-3 vs -2.37e-3 (-2.35e-3 to -2.39e-3): **missed below by 1e-5**; plan 1965 vs 1900 (1750 to 2100): hit. 6 horizon block holds the maximum: hit.
+Pilot unit i1153nh14p started 09:05 UTC (`run_nh14_pilot.sh`, same flags as 3.0110).
