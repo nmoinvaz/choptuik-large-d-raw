@@ -15,3 +15,5 @@ Plan: (1) floor_cut_check and its controls; (2) tilted M 384 from the plain stat
 (`--tol 1e-28 --accept 1e-20 --floor_ratio 0.1 --tol_step 1e-30 --hmax 0.05 --A 1.45e-3 --kappa 5.5 --floor_cut 10 --floor_dz 1e-12
 --it_max 8`), 8 threads; (3) exact resample to M 512 with `build_seed_tilt.py` (selftest and `--mutate=1` first), then
 `pilot.py --replan`, mm5's flags. Stop rules: the floor rule with the max|dz| guard, 10 h per stage, 16 GB.
+
+Status 02:06 UTC 11 Dec: stage 1 DONE (floor, |F| 2.43e-29, 3 calls, 6.27 h); stage 2 not run (t5, 22:01 UTC: mm5 takes M 512). State out/s384/pilot_D3.043350_M384.npz, tails out/s384/tails_D3.043350_M384.json, results in desk/pred_stage1_D3.04335_M384.md.
