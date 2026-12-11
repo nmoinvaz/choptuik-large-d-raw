@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/sprite/wac22/solver/harmony/brownian/sweep_circle.py", line 121, in <module>
+    So, _ = P.out(zc, acb(2))
+            ~~~~~^^^^^^^^^^^^
+  File "/home/sprite/wac22/solver/harmony/brownian/sweep_circle.py", line 34, in out
+    S, dS, n = B.integrate(x1, B.mid(S), B.mid(dS), self.xm, alpha, self.D, self.N, self.tol)
+               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac22/solver/harmony/brownian/sp_bvp2.py", line 65, in integrate
+    r = min(abs(a[k]).mid()**(arb(-1)/k) for k in range(N - 4, N + 1) if a[k] != 0)
+ValueError: min() iterable argument is empty

@@ -1,0 +1,217 @@
+$ nice -n 10 python3 -I check_alpha3.py /Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/acc1/sweep_D_130.jsonl /Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/acc1/sweep_D_210.jsonl
+130 bits: alpha_max(3) = 2.20973303559222629520713658704942083554830647  -> 30 digits 2.20973303559222629520713658705  pilot 2.20973303559222629520713658705  ok
+210 bits: alpha_max(3) = 2.20973303559222629520713658704942083865089385  -> 30 digits 2.20973303559222629520713658705  pilot 2.20973303559222629520713658705  ok
+|130-bit - 210-bit| = 3.1e-36 ok
+check passes
+exit 0
+
+$ nice -n 10 python3 -I check_alpha3.py /Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/acc1/sweep_D_130.jsonl /Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/acc1/sweep_D_210.jsonl --mutate=digit
+130 bits: alpha_max(3) = 2.20973303559222629520713658704942083554830647  -> 30 digits 2.20973303559222629520713658705  pilot 2.20973303559222629520713658706  FAIL
+210 bits: alpha_max(3) = 2.20973303559222629520713658704942083865089385  -> 30 digits 2.20973303559222629520713658705  pilot 2.20973303559222629520713658706  FAIL
+|130-bit - 210-bit| = 3.1e-36 ok
+check FAILS
+exit 1
+
+$ nice -n 10 python3 -I cmp_sweeps.py /Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/sweep130/sweep_D.jsonl /Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/sweep130c9/sweep_D.jsonl --tol=1e-34
+44 common D (4 to 500); max |difference| = 9.15e-36 at D = 28; tol 1.0e-34
+check passes
+exit 0
+
+$ nice -n 10 python3 -I cmp_sweeps.py /Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/sweep130/sweep_D.jsonl /Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/sweep130c9/sweep_D.jsonl --tol=1e-34 --mutate=shift
+44 common D (4 to 500); max |difference| = 1.0e-30 at D = 28; tol 1.0e-34
+  over tol: D = 4, 1.0e-30
+  over tol: D = 5, 1.0e-30
+  over tol: D = 6, 1.0e-30
+  over tol: D = 7, 1.0e-30
+  over tol: D = 8, 1.0e-30
+  over tol: D = 9, 1.0e-30
+  over tol: D = 10, 1.0e-30
+  over tol: D = 11, 1.0e-30
+  over tol: D = 12, 1.0e-30
+  over tol: D = 13, 1.0e-30
+  over tol: D = 14, 1.0e-30
+  over tol: D = 15, 1.0e-30
+  over tol: D = 16, 1.0e-30
+  over tol: D = 18, 1.0e-30
+  over tol: D = 20, 1.0e-30
+  over tol: D = 22, 1.0e-30
+  over tol: D = 24, 1.0e-30
+  over tol: D = 26, 1.0e-30
+  over tol: D = 28, 1.0e-30
+  over tol: D = 30, 1.0e-30
+  over tol: D = 32, 1.0e-30
+  over tol: D = 36, 1.0e-30
+  over tol: D = 40, 1.0e-30
+  over tol: D = 44, 1.0e-30
+  over tol: D = 48, 1.0e-30
+  over tol: D = 52, 1.0e-30
+  over tol: D = 56, 1.0e-30
+  over tol: D = 60, 1.0e-30
+  over tol: D = 64, 1.0e-30
+  over tol: D = 72, 1.0e-30
+  over tol: D = 80, 1.0e-30
+  over tol: D = 90, 1.0e-30
+  over tol: D = 100, 1.0e-30
+  over tol: D = 110, 1.0e-30
+  over tol: D = 125, 1.0e-30
+  over tol: D = 150, 1.0e-30
+  over tol: D = 175, 1.0e-30
+  over tol: D = 200, 1.0e-30
+  over tol: D = 250, 1.0e-30
+  over tol: D = 300, 1.0e-30
+  over tol: D = 350, 1.0e-30
+  over tol: D = 400, 1.0e-30
+  over tol: D = 450, 1.0e-30
+  over tol: D = 500, 1.0e-30
+check FAILS
+exit 1
+
+$ nice -n 10 python3 -I cmp_sweeps.py /Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/sweep130/sweep_D.jsonl /Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/sweep210/sweep_D.jsonl --tol=1e-34
+30 common D (5 to 300); max |difference| = 7.97e-36 at D = 15; tol 1.0e-34
+check passes
+exit 0
+
+$ nice -n 10 python3 -I cmp_sweeps.py /Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/sweep210/sweep_D.jsonl /Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/sweep300/sweep_D.jsonl --tol=1e-45
+16 common D (5 to 28); max |difference| = 4.77e-50 at D = 20; tol 1.0e-45
+check passes
+exit 0
+
+$ nice -n 10 python3 -I cmp_sweeps.py /Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/pilot_raw/sweep_D.jsonl /Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/sweep130/sweep_D.jsonl --tol=3e-35
+17 common D (4 to 80); max |difference| = 1.32e-35 at D = 40; tol 3.0e-35
+check passes
+exit 0
+
+$ nice -n 10 python3 -I fit_dinf.py --data=/Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/sweep130/sweep_D.jsonl --realistic
+planted (a1, a2, a3 = -0.25):
+  Dmin= 8 K= 9  |a1-1/2|=1.2e-11 |a2-11/16|=4.5e-9 |a3-a3p|=5.6e-7 
+  Dmin= 8 K=10  |a1-1/2|=5.1e-13 |a2-11/16|=2.3e-10 |a3-a3p|=3.5e-8 
+  Dmin= 8 K=11  |a1-1/2|=2.4e-14 |a2-11/16|=1.2e-11 |a3-a3p|=2.3e-9 
+  Dmin= 8 K=12  |a1-1/2|=7.0e-16 |a2-11/16|=4.2e-13 |a3-a3p|=9.2e-11 
+  Dmin=10 K= 9  |a1-1/2|=2.4e-12 |a2-11/16|=1.0e-9 |a3-a3p|=1.6e-7 
+  Dmin=10 K=10  |a1-1/2|=9.5e-14 |a2-11/16|=5.0e-11 |a3-a3p|=9.1e-9 
+  Dmin=10 K=11  |a1-1/2|=3.7e-15 |a2-11/16|=2.3e-12 |a3-a3p|=4.9e-10 
+  Dmin=10 K=12  |a1-1/2|=1.2e-16 |a2-11/16|=8.4e-14 |a3-a3p|=2.1e-11 
+  Dmin=12 K= 9  |a1-1/2|=6.3e-13 |a2-11/16|=3.2e-10 |a3-a3p|=5.6e-8 
+  Dmin=12 K=10  |a1-1/2|=2.3e-14 |a2-11/16|=1.3e-11 |a3-a3p|=2.8e-9 
+  Dmin=12 K=11  |a1-1/2|=7.7e-16 |a2-11/16|=5.3e-13 |a3-a3p|=1.3e-10 
+  Dmin=12 K=12  |a1-1/2|=2.4e-17 |a2-11/16|=1.9e-14 |a3-a3p|=5.3e-12 
+  Dmin=14 K= 9  |a1-1/2|=2.0e-13 |a2-11/16|=1.1e-10 |a3-a3p|=2.3e-8 
+  Dmin=14 K=10  |a1-1/2|=6.4e-15 |a2-11/16|=4.3e-12 |a3-a3p|=1.0e-9 
+  Dmin=14 K=11  |a1-1/2|=1.9e-16 |a2-11/16|=1.4e-13 |a3-a3p|=4.0e-11 
+  Dmin=14 K=12  |a1-1/2|=5.0e-18 |a2-11/16|=4.4e-15 |a3-a3p|=1.4e-12 
+planted test passes
+real data:
+  Dmin= 8 K= 9  a1-1/2=-1.2e-8 a2-11/16=4.8e-6 a3=-0.25068105440174 a4=-3.74952276 a5=2.5605035
+  Dmin= 8 K=10  a1-1/2=-6.2e-9 a2-11/16=2.8e-6 a3=-0.25043037600722 a4=-3.764632449 a5=3.072714
+  Dmin= 8 K=11  a1-1/2=-9.3e-10 a2-11/16=4.7e-7 a3=-0.25008226651752 a4=-3.790801585 a5=4.1989606
+  Dmin= 8 K=12  a1-1/2=7.1e-11 a2-11/16=-4.8e-8 a3=-0.24998795444016 a4=-3.799398958 a5=4.6535962
+  Dmin=10 K= 9  a1-1/2=-6.1e-9 a2-11/16=2.8e-6 a3=-0.2504391726591 a4=-3.763445156 a5=3.0002787
+  Dmin=10 K=10  a1-1/2=-1.5e-9 a2-11/16=7.8e-7 a3=-0.25014018686591 a4=-3.78536926 a5=3.9065532
+  Dmin=10 K=11  a1-1/2=-6.1e-11 a2-11/16=3.1e-8 a3=-0.25000519227523 a4=-3.797523566 a5=4.5346053
+  Dmin=10 K=12  a1-1/2=4.8e-11 a2-11/16=-3.4e-8 a3=-0.24999110984727 a4=-3.799048087 a5=4.63088
+  Dmin=12 K= 9  a1-1/2=-2.4e-9 a2-11/16=1.2e-6 a3=-0.2502232225177 a4=-3.778126134 a5=3.5486778
+  Dmin=12 K=10  a1-1/2=-3.4e-10 a2-11/16=2.0e-7 a3=-0.25004052617483 a4=-3.793800773 a5=4.3083251
+  Dmin=12 K=11  a1-1/2=2.3e-11 a2-11/16=-1.7e-8 a3=-0.24999523815253 a4=-3.798538736 a5=4.5941126
+  Dmin=12 K=12  a1-1/2=1.6e-11 a2-11/16=-1.2e-8 a3=-0.24999643504504 a4=-3.798388509 a5=4.5830574
+  Dmin=14 K= 9  a1-1/2=-9.4e-10 a2-11/16=5.3e-7 a3=-0.2501069728128 a4=-3.7872828 a5=3.945285
+  Dmin=14 K=10  a1-1/2=-7.2e-11 a2-11/16=4.5e-8 a3=-0.25001004977791 a4=-3.796770168 a5=4.4718563
+  Dmin=14 K=11  a1-1/2=1.6e-11 a2-11/16=-1.2e-8 a3=-0.24999636932788 a4=-3.798401189 a5=4.5844451
+  Dmin=14 K=12  a1-1/2=4.1e-12 a2-11/16=-3.6e-9 a3=-0.24999883844387 a4=-3.798048069 a5=4.554696
+a3: median -0.25001004977791, spread over fit choices 0.00069
+a4: median -3.7938007726548, spread over fit choices 0.05
+a5: median 4.4718562625629, spread over fit choices 2.1
+real data a1, a2 match SC02: False
+exit 1
+
+$ nice -n 10 python3 -I fit_dinf.py --data=/Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/sweep130/sweep_D.jsonl --realistic --mutate=a2
+planted (a1, a2, a3 = -0.25):
+  Dmin= 8 K= 9  |a1-1/2|=1.2e-11 |a2-11/16|=0.013 |a3-a3p|=5.6e-7 FAIL
+  Dmin= 8 K=10  |a1-1/2|=5.1e-13 |a2-11/16|=0.013 |a3-a3p|=3.5e-8 FAIL
+  Dmin= 8 K=11  |a1-1/2|=2.4e-14 |a2-11/16|=0.012 |a3-a3p|=2.3e-9 FAIL
+  Dmin= 8 K=12  |a1-1/2|=7.0e-16 |a2-11/16|=0.012 |a3-a3p|=9.2e-11 FAIL
+  Dmin=10 K= 9  |a1-1/2|=2.4e-12 |a2-11/16|=0.013 |a3-a3p|=1.6e-7 FAIL
+  Dmin=10 K=10  |a1-1/2|=9.5e-14 |a2-11/16|=0.012 |a3-a3p|=9.1e-9 FAIL
+  Dmin=10 K=11  |a1-1/2|=3.7e-15 |a2-11/16|=0.012 |a3-a3p|=4.9e-10 FAIL
+  Dmin=10 K=12  |a1-1/2|=1.2e-16 |a2-11/16|=0.012 |a3-a3p|=2.1e-11 FAIL
+  Dmin=12 K= 9  |a1-1/2|=6.3e-13 |a2-11/16|=0.013 |a3-a3p|=5.6e-8 FAIL
+  Dmin=12 K=10  |a1-1/2|=2.3e-14 |a2-11/16|=0.012 |a3-a3p|=2.8e-9 FAIL
+  Dmin=12 K=11  |a1-1/2|=7.7e-16 |a2-11/16|=0.012 |a3-a3p|=1.3e-10 FAIL
+  Dmin=12 K=12  |a1-1/2|=2.4e-17 |a2-11/16|=0.012 |a3-a3p|=5.3e-12 FAIL
+  Dmin=14 K= 9  |a1-1/2|=2.0e-13 |a2-11/16|=0.012 |a3-a3p|=2.3e-8 FAIL
+  Dmin=14 K=10  |a1-1/2|=6.4e-15 |a2-11/16|=0.012 |a3-a3p|=1.0e-9 FAIL
+  Dmin=14 K=11  |a1-1/2|=1.9e-16 |a2-11/16|=0.012 |a3-a3p|=4.0e-11 FAIL
+  Dmin=14 K=12  |a1-1/2|=5.0e-18 |a2-11/16|=0.012 |a3-a3p|=1.4e-12 FAIL
+planted test FAILS
+exit 1
+
+$ nice -n 10 python3 -I sp_bvp2.py 3 130 14.75 28 2 --planted-only
+D=3 prec=130 X=14.75 N=28 xm=2
+planted alpha=2: z = 6.00000000000000000000000000000 (exact 6.00000000000000000000000000000), rel err 1.84e-35, A = 4.0000869096913807803  [0.8s]
+planted check passes
+exit 0
+
+$ nice -n 10 python3 -I sp_bvp2.py 3 130 14.75 28 2 --planted-only --mutate=geom
+D=3 prec=130 X=14.75 N=28 xm=2
+planted alpha=2: z = 3.00000000000000000000000000000 (exact 6.00000000000000000000000000000), rel err 0.500, A = 3.9815271429636212801  [1.3s]
+planted check FAILS
+exit 1
+
+$ nice -n 10 python3 -I radius.py --real=/Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/sweep130/sweep_D.jsonl:1e-34 --Dmin=20 --rho=0.31 --tol=0.03 --Kplanted=24,30 --Kreal=24 --csigma=1e-34 /Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/circ05/circ_AB.jsonl
+43 points (31 real, 12 complex, conjugates not counted), 67 rows
+planted pair rho=0.31  43 points, K=24:  a1-1/2 1.1e-25 a2-11/16 -1.1e-22 rms weighted residual 5.1e+4
+            logd radius 0.31175 +- 0.0011  rel err 0.0056 ;  pade 0.3173  ds n/a  root 0.3762
+planted real rho=0.31  43 points, K=24:  a1-1/2 -1.3e-25 a2-11/16 1.3e-22 rms weighted residual 8.8e+4
+            logd radius 0.30769 +- 0.0049  rel err 0.0075 ;  pade 0.318  ds 0.1198  root 0.397
+planted pair rho=0.31  43 points, K=30:  a1-1/2 2.3e-31 a2-11/16 9.8e-29 rms weighted residual 0.41
+            logd radius 0.31162 +- 0.0018  rel err 0.0052 ;  pade 0.3151  ds n/a  root 0.3722
+planted real rho=0.31  43 points, K=30:  a1-1/2 2.6e-31 a2-11/16 4.6e-29 rms weighted residual 0.41
+            logd radius 0.3096 +- 0.00054  rel err 0.0013 ;  pade 0.3159  ds n/a  root 0.3786
+planted test passes
+real data:
+  K=24  logd radius 0.16196 +- 0.0039  pade 0.1695  ds 0.03668  root 0.1502   rms weighted res 9.4e+14  a1-1/2 -7.3e-16 a2-11/16 6.7e-13
+coefficients at K = 24:
+    a1  0.49999999999999926705
+    a2  0.68750000000066716225
+    a3  -0.2500000002351719533
+    a4  -3.7978515181767971107
+    a5  4.534907061396417079
+    a6  80.540236341694736357
+    a7  -199.39044119346301354
+    a8  -3501.5838909926050783
+    a9  12017.309478752321712
+    a10 214694.87266016478846
+    a11 -564935.03385546693275
+    a12 -39366071.677820870713
+    a13 817448163.14712830667
+    a14 -17919518081.406808753
+    a15 458847615413.82249273
+    a16 -9630659546765.4050051
+exit 0
+
+$ nice -n 10 python3 -I radius.py --real=/Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/sweep130/sweep_D.jsonl:1e-34 --Dmin=20 --rho=0.31 --tol=0.03 --Kplanted=24,30 --mutate=radius --csigma=1e-34 /Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/circ05/circ_AB.jsonl
+43 points (31 real, 12 complex, conjugates not counted), 67 rows
+planted pair rho=0.31  43 points, K=24:  a1-1/2 9.3e-29 a2-11/16 -9.2e-26 rms weighted residual 63.0
+            logd radius 0.46547 +- 0.00048  rel err 0.5 FAIL;  pade 0.4757  ds n/a  root 0.5697
+planted real rho=0.31  43 points, K=24:  a1-1/2 -3.7e-29 a2-11/16 3.7e-26 rms weighted residual 26.0
+            logd radius 0.46439 +- 0.012  rel err 0.5 FAIL;  pade 0.4742  ds 0.2147  root 0.556
+planted pair rho=0.31  43 points, K=30:  a1-1/2 2.9e-31 a2-11/16 7.8e-30 rms weighted residual 0.41
+            logd radius 0.46574 +- 0.00046  rel err 0.5 FAIL;  pade 0.4756  ds 0.03537  root 0.3731
+planted real rho=0.31  43 points, K=30:  a1-1/2 2.9e-31 a2-11/16 7.8e-30 rms weighted residual 0.41
+            logd radius 0.46444 +- 0.0012  rel err 0.5 FAIL;  pade 0.4745  ds 0.03532  root 0.3731
+planted test FAILS
+exit 0
+
+$ nice -n 10 python3 -I radius.py --real=/Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/sweep300/sweep_D.jsonl:1e-82,/Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/sweep210/sweep_D.jsonl:1e-49,/Users/nathan/Source/choptuik-sprite-out/choptuik-sprite1/iac22/outac22/sweep130/sweep_D.jsonl:1e-34 --Dmin=5 --rho=0.10 --tol=0.10 --Kplanted=26,28 --Kreal=26
+95 points (95 real, 0 complex, conjugates not counted), 95 rows
+planted pair rho=0.1  95 points, K=26:  a1-1/2 2.9e-15 a2-11/16 -3.0e-12 rms weighted residual 5.3e+28
+            logd radius 0.095702 +- 0.0088  rel err 0.043 ;  pade 0.09791  ds 0.08403  root 0.1945
+planted real rho=0.1  95 points, K=26:  a1-1/2 -4.4e-16 a2-11/16 4.5e-13 rms weighted residual 1.3e+28
+            logd radius 0.1118 +- 0.016  rel err 0.12 FAIL;  pade 0.1161  ds 0.08539  root 0.2189
+planted pair rho=0.1  95 points, K=28:  a1-1/2 2.1e-16 a2-11/16 -2.5e-13 rms weighted residual 1.4e+27
+            logd radius 0.10042 +- 0.0052  rel err 0.0042 ;  pade 0.107  ds 0.0682  root 0.1856
+planted real rho=0.1  95 points, K=28:  a1-1/2 -7.4e-18 a2-11/16 8.7e-15 rms weighted residual 4.3e+25
+            logd radius 0.11242 +- 0.51  rel err 0.12 FAIL;  pade 0.1134  ds 0.07963  root 0.2096
+planted test FAILS
+exit 1
+
+done 0

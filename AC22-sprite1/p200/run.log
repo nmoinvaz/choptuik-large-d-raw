@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/sprite/wac22/solver/harmony/brownian/sweep_D.py", line 30, in <module>
+    ap, Ap = B.alpha_of_z(P, zc, P.A_guess(zc, arb('2.001')), arb('2.001'), tol)
+             ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac22/solver/harmony/brownian/sp_bvp2.py", line 145, in alpha_of_z
+    A, al, it = solve2(lambda A, al: P.F(z, A, al), A0, al0, h, tol=tol)
+                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac22/solver/harmony/brownian/sp_bvp2.py", line 125, in solve2
+    f1, f2 = f(u, v)
+             ~^^^^^^
+  File "/home/sprite/wac22/solver/harmony/brownian/sp_bvp2.py", line 145, in <lambda>
+    A, al, it = solve2(lambda A, al: P.F(z, A, al), A0, al0, h, tol=tol)
+                                     ~~~^^^^^^^^^^
+  File "/home/sprite/wac22/solver/harmony/brownian/sp_bvp2.py", line 117, in F
+    So, dSo = self.out(z, alpha)
+              ~~~~~~~~^^^^^^^^^^
+  File "/home/sprite/wac22/solver/harmony/brownian/sp_bvp2.py", line 93, in out
+    S, dS, n = integrate(x1, mid(S), mid(dS), self.xm, alpha, self.D, self.N, self.tol)
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac22/solver/harmony/brownian/sp_bvp2.py", line 65, in integrate
+    r = min(abs(a[k]).mid()**(arb(-1)/k) for k in range(N - 4, N + 1) if a[k] != 0)
+ValueError: min() iterable argument is empty

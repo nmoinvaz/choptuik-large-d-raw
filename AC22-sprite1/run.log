@@ -1,0 +1,22 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+I've written `~/outac22/REPORT.md`. I computed α_max(D) to D = 500, but the radius of the 1/D series is only roughly known, about 0.09–0.10 in u = 1/D. Nothing is committed, pushed or posted, and `git status` shows only the eight files below. I used no subagents.
+
+**Results**
+- **α_max(D) to D = 500:** 44 values at 130 bits (D = 4–500), 32 at 210 bits (D = 5–300) and 20 at 300 bits (D = 5–28). α_max(500) = 2.00100274793938462032971708292. The differences between runs that change one setting (precision, matching point) are at most 9×10⁻³⁶ at 130 bits.
+- **α_max(3):** `check_alpha3.py` exits 0. Both 130 and 210 bits give the pilot's 30 digits, 2.20973303559222629520713658705, and the two runs differ by 3.1×10⁻³⁶. With the last pilot digit changed, the mutation exits 1.
+- **1/D coefficients 1/2 and 11/16:** recovered to 1.3×10⁻¹¹ and 7×10⁻⁹ in the final fits. However, `fit_dinf.py`'s own pilot criterion fails on the longer file at K ≤ 10 and exits 1. I did not loosen it.
+- **Radius:** the Padé poles at K = 26 agree across three fit designs, at u = −0.0998 to −0.1012 (real, negative). That gives a radius of 0.09–0.10, with the nearest singularity near D = −10. This is an estimator range, not an enclosure.
+- **Radius planted test:** it returns the planted radius to 0.2–4.3% at K = 22–28 for a conjugate pair of branch points, and 0.1–0.8% for the 130-bit-plus-arc design. For a single branch point it reads 12–14% high at K = 26–28 and fails my 10% criterion, so a true radius near 0.089 is not excluded. The `--mutate=radius` control fires.
+
+**Disagreed with the premise**
+- **First step fails as written:** `sweep_D.py 130 100,150,200,300,500` crashes at D = 200 and gives no result at D = 500. The pilot's inward start data fold in A once D ≳ 150. I added a `nl` switch (default now 0), after which D = 500 takes 17 s.
+- **No radius from real-D fits alone:** a fit on real D resolves only a₁–a₅ at any D range. The coefficients grow by 2–50× per order, not the ratios 3.5 and 1.5 the pilot's planted series assumed.
+- **Complex-D shooting:** I added `sweep_circle.py`, but it is unreliable beyond about 67° at r = 0.05. The r = 0.1 circle sits on the singularity, so I left it out of the final fits.
+- **My own slips:** I typed an `rm -f` with a glob, which was blocked (three error logs were moved aside instead). I also ran `git fetch` in `~/raw`, which moved `origin/main` there.
+- **Independence:** every number shares `sp_bvp2.py`'s shooting. The agreement across precisions and matching points is internal consistency only.
+
+**Files changed (uncommitted in `~/wac22`)**
+- Modified: `solver/harmony/brownian/sp_bvp2.py`, `sweep_D.py`, `fit_dinf.py`, and `notes/HARMONY.md` (new subsection, no issue text).
+- New: `solver/harmony/brownian/radius.py`, `sweep_circle.py`, `check_alpha3.py`, `cmp_sweeps.py`.
+- All commands and exit codes are in `~/outac22/final/controls_summary.log`, rerunnable with `final/run_controls.sh`. Raw output is in `~/outac22` for t5 to push.
+exit 0
