@@ -34,3 +34,22 @@ Plan on the predicted state 1751 steps (1670, 1620 to 1730: **missed**, 21 above
 (1710 to 1760) and the 3.0120 range were both centred on a trend the points do not follow. Start |F| 7.631e-03 (7.6e-3, 6.8e-3 to 8.8e-3: hit); K3 = 1.0175e7 (1.01e7, 9.1e6 to 1.17e7: hit). Gate 1.5e-2: pass.
 The plain-parabola control's 3.639e8 at 3.0120 against 1.647e7 at 3.0125 (22x) is the growth of the k >= 60 content the hold removes.
 Two-in-a-row check, by quantity: the plan on the predicted state missed at 3.0125 and at 3.0120 (the other four missed at 3.0125 hit now). The order's rule stops the march here; the pilot is **not started**, awaiting t5.
+
+t5's ruling, 23:01 UTC: go on with 3.0120; the step count sets only cost, so its range is widened to 1620 to 1780 and from now on centred on the last two values. The stop rule stays for the margin,
+the start |F|, the HOLD change, the plain control, the predicted Delta and L. Pilot started 23:01 UTC (unit i1153nh10p, hard stop 05:01 UTC).
+
+## Calls (measured as they land; predictions made after call 2, before call 3's result, written 23:43 UTC)
+
+Call 1 (23:21:52): |F| 4.31e-05 (3.5e-5, 2.2e-5 to 6e-5: hit; cut 177), Delta 2.0955236911 (dDelta -3.81e-6), 1184 s (1140 to 1195: hit).
+Call 2 (23:42:27): |F| 1.82e-07 (3.3e-9, 1e-9 to 1e-8: **missed**, 18x above the top; |F2|/|F1|^2 98 against 2.0, 1.96, 3.5, 2.66), Delta 2.0955240730 (dDelta +3.82e-7 = 0.100 of call 1's step; the Delta
+prediction 2.09552403 to 09 holds so far, K = 4567 in 4540 to 4620; my 23:22 message expecting +4.1e-7 to +4.4e-7 was wrong), call time 1222 s (1140 to 1195: **missed**, above; nothing else of ours ran; load 6.5 at 23:42).
+Call 2's cut, 237, is the smallest since 3.0145: the quadratic regime is further off than at the last points. Not a stop rule (floor_cut 10 needs a cut under 10 with max|dz| <= 1e-12; |dz| of call 2 is 6.1e-2).
+Predictions for call 3 and on: |F| after call 3 3e-12 (3e-13 to 3e-11; |F3|/|F2|^2 was 56 and 104 planned: here 90 gives 3e-12); converged (|F| < 1e-20) at call 4 p 0.45 (|F4| about 1e-21 to 1e-19
+from |F3|^2 times 100), call 5 p 0.45, a stop p 0.10; Delta after call 3 within 3e-9 of 2.0955240730, converged Delta 2.0955240730 (+-3e-9).
+Call 3 (00:02:41): |F| 3.02e-14 (3e-12, 3e-13 to 3e-11: **missed**, 10x below the bottom; |F3|/|F2|^2 0.91 against 56), Delta 2.0955240729922 (dDelta -3.54e-11; K 4567.1), call time 1202 s (1140 to 1195:
+**missed**, above, as at call 2). The |F| misses at calls 2 (above) and 3 (below) have one cause, now corrected: the quadratic constant of this D is far from the last point's (|F2|/|F1|^2 98 and |F3|/|F2|^2 0.91,
+against 2.7 and 56), so a ratio taken from either call predicts the other badly. Predictions for call 4 (written 00:03 UTC, before its result): |F| 3e-26 (1e-27 to 1e-24), converged at call 4 p 0.95; Delta unchanged to 1e-14;
+call time 1190 s (1160 to 1230; calls 1184, 1222, 1202); then the replan: 1 call, floor |F| 5e-28 (1e-28 to 2e-27), Delta moving under 1e-29, own plan 1590 (1575 to 1610).
+Call 4 (00:22:52): |F| 3.28e-26 (3e-26, 1e-27 to 1e-24: hit), converged at call 4 (p 0.95: hit), Delta unchanged (-8.9e-17 in the f64 part), call time 1199 s (1160 to 1230: hit). Pilot 23:01:38 to 00:22:59 UTC, 4 calls,
+4881 s, the floor rule did not fire. Delta 2.0955240729922207874689097378173398038594981680550. The converged state's own plan: 1623 steps (1590, 1575 to 1610: **missed** above, by 13; cost only per t5's 23:01 ruling;
+3.0125's own plan was 1590, 1580 and 1584 before): the replan runs on those 1623.
