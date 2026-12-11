@@ -1,0 +1,4 @@
+gauge (delta-form): max_k |lam_k| (k = 1..9) = 0.0, max |h_k - exact| over 30 coefficients = 0.0  PASS  (0.2 s)
+gauge (eps-form): max_k |lam_k| (k = 1..9) = 2.252e-158, max |h_k - exact| over 30 coefficients = 7.256e-119  PASS  (1.4 s)
+GAUGE TRUTH PASS
+nice -n 10 python3 -I wavemap_hierarchy.py gauge --K 9 --N 100 --dps 400  1.63s user 0.02s system 99% cpu 1.673 total

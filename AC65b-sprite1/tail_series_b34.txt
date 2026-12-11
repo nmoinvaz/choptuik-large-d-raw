@@ -1,0 +1,29 @@
+hier_B_b3_eps.json branch 3, eps-form, K = 40
+  signs k = 30..40: -+-+-+-+-+-
+  ratios c_(k+1)/c_k at k = 35,36,37,38,39: -5.288488 -5.291378 -5.294205 -5.296971 -5.299677
+  ratio estimator (K1 in {33,36,39}, P in {6,8,10}): 1/R in [-5.742357631, -2.933062499], exponent a in [-14.6284, 228.919]
+  Pade [16/16] nearest poles: -0.1845145  -0.1889747  -0.1957007
+  Pade [18/18] nearest poles: -0.1843225  -0.1882879  -0.1945571
+  Pade [20/20] nearest poles: -0.1840145  -0.1870634  -0.1919138
+hier_B_b3_delta.json branch 3, delta-form, K = 40
+  signs k = 30..40: -+-+-+-+-+-
+  ratios c_(k+1)/c_k at k = 35,36,37,38,39: -7.258085 -7.260626 -7.263132 -7.265605 -7.268043
+  ratio estimator (K1 in {33,36,39}, P in {6,8,10}): 1/R in [-7.525066066, -7.452860995], exponent a in [-2.03948, 0.2756]
+  Pade [16/16] nearest poles: -0.1347776  -0.137142  -0.1406501
+  Pade [18/18] nearest poles: -0.1346752  -0.1367799  -0.1400584
+  Pade [20/20] nearest poles: -0.1345107  -0.1361326  -0.1386833
+hier_B_b4_eps.json branch 4, eps-form, K = 40
+  signs k = 30..40: ++++++++---
+  ratios c_(k+1)/c_k at k = 35,36,37,38,39: 4.1813 0.5892762 -86.67127 15.59286 11.06133
+  ratio estimator (K1 in {33,36,39}, P in {6,8,10}): 1/R in [-1.45253942e+12, -23856.78362], exponent a in [-315.919, -156.772]
+  Pade [16/16] nearest poles: (0.1212138 + 0.03297721j)  (0.1212138 - 0.03297721j)  (0.127071 - 0.0286207j)
+  Pade [18/18] nearest poles: 0.1013104  (0.1211395 + 0.03314375j)  (0.1211395 - 0.03314375j)
+  Pade [20/20] nearest poles: -0.1223836  (0.1208002 + 0.03356339j)  (0.1208002 - 0.03356339j)
+hier_B_b4_delta.json branch 4, delta-form, K = 40
+  signs k = 30..40: +-+-+-+-+-+
+  ratios c_(k+1)/c_k at k = 35,36,37,38,39: -7.224233 -7.261733 -7.284043 -7.233152 -7.303759
+  ratio estimator (K1 in {33,36,39}, P in {6,8,10}): 1/R in [-9196342510.0, 5489730396.0], exponent a in [-319.809, -156.32]
+  Pade [16/16] nearest poles: -0.135293  -0.1389665  -0.1435386
+  Pade [18/18] nearest poles: 0.1270543  -0.1343051  -0.1363928
+  Pade [20/20] nearest poles: -0.09831846  -0.1348825  -0.1374773
+nice -n 10 python3 -I wavemap_tail.py series $O/hier_B_b3_eps.json     4.18s user 0.01s system 98% cpu 4.273 total

@@ -1,0 +1,72 @@
+[symbolic] exit 0 (expected 0) 2 s : wavemap_symbolic.py
+[symbolic_mutate_eqn] exit 1 (expected 1) 2 s : wavemap_symbolic.py --mutate=eqn
+[symbolic_mutate_lam] exit 1 (expected 1) 2 s : wavemap_symbolic.py --mutate=lam
+[symbolic_mutate_src] exit 1 (expected 1) 2 s : wavemap_symbolic.py --mutate=src
+[symbolic_mutate_lin] exit 1 (expected 1) 2 s : wavemap_symbolic.py --mutate=lin
+[spec_A] exit 0 (expected 0) 25 s : wavemap_spectrum.py run --ds 3,4,5,6,7,8,9,10,11,12,20,50,100 --dps 40 --N 150 --zm 0.5 --procs 4 --out SPRITE_OUT/final_spec_A.json
+[spec_B] exit 0 (expected 0) 46 s : wavemap_spectrum.py run --ds 3,4,5,6,7,8,9,10,11,12,20,50,100 --dps 80 --N 260 --zm 0.4 --procs 4 --out SPRITE_OUT/final_spec_B.json
+[spec_compare] exit 0 (expected 0) 0 s : wavemap_spectrum.py compare SPRITE_OUT/final_spec_A.json SPRITE_OUT/final_spec_B.json
+[spec_mutate_coef] exit 1 (expected 1) 7 s : wavemap_spectrum.py run --ds 3,6,20,100 --dps 40 --N 150 --zm 0.5 --procs 4 --mutate=coef
+[crosscheck] exit 0 (expected 0) 21 s : wavemap_spectrum.py crosscheck --ds 3,4,6 --dps 40 --n 140 --ref SPRITE_OUT/final_spec_A.json --nroots 2
+[crosscheck_mutate_coef] exit 1 (expected 1) 14 s : wavemap_spectrum.py crosscheck --ds 3 --dps 40 --n 140 --ref SPRITE_OUT/final_spec_A.json --nroots 2 --mutate=coef
+[winding] exit 0 (expected 0) 155 s : wavemap_spectrum.py winding --ds 3,6,12,100 --dps 30 --N 120 --zm 0.5 --m 120
+[winding_mutate_coef] exit 0 (expected 0) 39 s : wavemap_spectrum.py winding --ds 6 --dps 30 --N 120 --zm 0.5 --m 120 --mutate=coef
+[spec_csv] exit 0 (expected 0) 0 s : wavemap_spectrum.py csv SPRITE_OUT/final_spec_A.json SPRITE_OUT/final_spec_B.json --out SPRITE_OUT/final_wavemap_spectrum.csv
+[order0_N130] exit 0 (expected 0) 10 s : wavemap_hierarchy.py order0 --dps 450 --Nlam 130 --out SPRITE_OUT/final_zeros_N130.json
+[order0_mutate_coef] exit 1 (expected 1) 10 s : wavemap_hierarchy.py order0 --dps 450 --Nlam 130 --mutate=coef
+[order0_N400] exit 0 (expected 0) 48 s : wavemap_hierarchy.py order0 --dps 1200 --Nlam 400 --out SPRITE_OUT/final_zeros_N400.json
+[planted] exit 0 (expected 0) 4 s : wavemap_hierarchy.py planted --K 9 --N 100 --dps 400
+[planted_mutate_weight] exit 1 (expected 1) 4 s : wavemap_hierarchy.py planted --K 9 --N 100 --dps 400 --mutate=weight
+[planted_mutate_coef] exit 1 (expected 1) 5 s : wavemap_hierarchy.py planted --K 9 --N 100 --dps 400 --mutate=coef
+[planted_mutate_drop] exit 1 (expected 1) 3 s : wavemap_hierarchy.py planted --K 9 --N 100 --dps 400 --mutate=drop
+[planted_mutate_eps] exit 1 (expected 1) 4 s : wavemap_hierarchy.py planted --K 9 --N 100 --dps 400 --mutate=eps
+[planted_mutate_b1] exit 1 (expected 1) 3 s : wavemap_hierarchy.py planted --K 9 --N 100 --dps 400 --mutate=b1
+[gauge] exit 0 (expected 0) 2 s : wavemap_hierarchy.py gauge --K 9 --N 100 --dps 400
+[gauge_mutate_weight] exit 1 (expected 1) 2 s : wavemap_hierarchy.py gauge --K 9 --N 100 --dps 400 --mutate=weight
+[gauge_mutate_coef] exit 1 (expected 1) 3 s : wavemap_hierarchy.py gauge --K 9 --N 100 --dps 400 --mutate=coef
+[gauge_mutate_eps] exit 1 (expected 1) 2 s : wavemap_hierarchy.py gauge --K 9 --N 100 --dps 400 --mutate=eps
+[gauge_mutate_b1] exit 1 (expected 1) 2 s : wavemap_hierarchy.py gauge --K 9 --N 100 --dps 400 --mutate=b1
+[gauge_mutate_drop] exit 0 (expected 0) 2 s : wavemap_hierarchy.py gauge --K 9 --N 100 --dps 400 --mutate=drop
+[residual_delta] exit 0 (expected 0) 1 s : wavemap_hierarchy.py residual --form delta --zeros SPRITE_OUT/zeros_N400.json --branch 1 --K 9 --N 100 --dps 400
+[residual_delta_mutate_weight] exit 1 (expected 1) 2 s : wavemap_hierarchy.py residual --form delta --zeros SPRITE_OUT/zeros_N400.json --branch 1 --K 9 --N 100 --dps 400 --mutate=weight
+[residual_delta_mutate_coef] exit 1 (expected 1) 2 s : wavemap_hierarchy.py residual --form delta --zeros SPRITE_OUT/zeros_N400.json --branch 1 --K 9 --N 100 --dps 400 --mutate=coef
+[residual_delta_mutate_drop] exit 1 (expected 1) 2 s : wavemap_hierarchy.py residual --form delta --zeros SPRITE_OUT/zeros_N400.json --branch 1 --K 9 --N 100 --dps 400 --mutate=drop
+[residual_delta_mutate_eps] exit 1 (expected 1) 2 s : wavemap_hierarchy.py residual --form delta --zeros SPRITE_OUT/zeros_N400.json --branch 1 --K 9 --N 100 --dps 400 --mutate=eps
+[residual_delta_mutate_b1] exit 1 (expected 1) 1 s : wavemap_hierarchy.py residual --form delta --zeros SPRITE_OUT/zeros_N400.json --branch 1 --K 9 --N 100 --dps 400 --mutate=b1
+[residual_eps] exit 0 (expected 0) 3 s : wavemap_hierarchy.py residual --form eps --zeros SPRITE_OUT/zeros_N400.json --branch 1 --K 9 --N 100 --dps 400
+[residual_eps_mutate_weight] exit 1 (expected 1) 3 s : wavemap_hierarchy.py residual --form eps --zeros SPRITE_OUT/zeros_N400.json --branch 1 --K 9 --N 100 --dps 400 --mutate=weight
+[residual_eps_mutate_coef] exit 1 (expected 1) 3 s : wavemap_hierarchy.py residual --form eps --zeros SPRITE_OUT/zeros_N400.json --branch 1 --K 9 --N 100 --dps 400 --mutate=coef
+[residual_eps_mutate_drop] exit 1 (expected 1) 2 s : wavemap_hierarchy.py residual --form eps --zeros SPRITE_OUT/zeros_N400.json --branch 1 --K 9 --N 100 --dps 400 --mutate=drop
+[residual_eps_mutate_eps] exit 1 (expected 1) 3 s : wavemap_hierarchy.py residual --form eps --zeros SPRITE_OUT/zeros_N400.json --branch 1 --K 9 --N 100 --dps 400 --mutate=eps
+[residual_eps_mutate_b1] exit 1 (expected 1) 2 s : wavemap_hierarchy.py residual --form eps --zeros SPRITE_OUT/zeros_N400.json --branch 1 --K 9 --N 100 --dps 400 --mutate=b1
+[diverge] exit 0 (expected 0) 15 s : wavemap_hierarchy.py diverge --form eps --zeros SPRITE_OUT/zeros_N400.json --branch 1 --dps 1200
+[diverge_mutate_weight] exit 1 (expected 1) 15 s : wavemap_hierarchy.py diverge --form eps --zeros SPRITE_OUT/zeros_N400.json --branch 1 --dps 1200 --mutate=weight
+[convert_b1] exit 0 (expected 0) 0 s : wavemap_hierarchy.py convert --delta SPRITE_OUT/hier_B_b1_delta.json --eps SPRITE_OUT/hier_B_b1_eps.json
+[convert_b2] exit 0 (expected 0) 0 s : wavemap_hierarchy.py convert --delta SPRITE_OUT/hier_B_b2_delta.json --eps SPRITE_OUT/hier_B_b2_eps.json
+[convert_b3] exit 0 (expected 0) 0 s : wavemap_hierarchy.py convert --delta SPRITE_OUT/hier_B_b3_delta.json --eps SPRITE_OUT/hier_B_b3_eps.json
+[convert_b4] exit 0 (expected 0) 0 s : wavemap_hierarchy.py convert --delta SPRITE_OUT/hier_B_b4_delta.json --eps SPRITE_OUT/hier_B_b4_eps.json
+[closed] exit 0 (expected 0) 1 s : wavemap_closed.py --check=SPRITE_OUT/hier_B_b4_delta.json
+[closed_mutate_weight] exit 1 (expected 1) 1 s : wavemap_closed.py --mutate=weight
+[closed_mutate_coef] exit 1 (expected 1) 1 s : wavemap_closed.py --mutate=coef
+[compare] exit 0 (expected 0) 0 s : wavemap_compare.py --specA SPRITE_OUT/spec_A.json --specB SPRITE_OUT/spec_B.json --hierA SPRITE_OUT/hier_A_b{b}_{f}.json --hierB SPRITE_OUT/hier_B_b{b}_{f}.json
+[compare_mutate_lam1] exit 1 (expected 1) 0 s : wavemap_compare.py --specA SPRITE_OUT/spec_A.json --specB SPRITE_OUT/spec_B.json --hierA SPRITE_OUT/hier_A_b{b}_{f}.json --hierB SPRITE_OUT/hier_B_b{b}_{f}.json --mutate=lam1
+[compare_mutate_lam2] exit 1 (expected 1) 1 s : wavemap_compare.py --specA SPRITE_OUT/spec_A.json --specB SPRITE_OUT/spec_B.json --hierA SPRITE_OUT/hier_A_b{b}_{f}.json --hierB SPRITE_OUT/hier_B_b{b}_{f}.json --mutate=lam2
+[compare_mutate_coef] exit 1 (expected 1) 0 s : wavemap_compare.py --specA SPRITE_OUT/spec_A.json --specB SPRITE_OUT/spec_B.json --hierA SPRITE_OUT/hmut_A_b{b}_{f}.json --hierB SPRITE_OUT/hmut_B_b{b}_{f}.json --branches 1
+[compare_negd] exit 0 (expected 0) 0 s : wavemap_compare.py --specA SPRITE_OUT/specneg_A.json --specB SPRITE_OUT/specneg_B.json --hierA SPRITE_OUT/hier_A_b{b}_{f}.json --hierB SPRITE_OUT/hier_B_b{b}_{f}.json
+[compare_negd_mutate_lam1] exit 1 (expected 1) 1 s : wavemap_compare.py --specA SPRITE_OUT/specneg_A.json --specB SPRITE_OUT/specneg_B.json --hierA SPRITE_OUT/hier_A_b{b}_{f}.json --hierB SPRITE_OUT/hier_B_b{b}_{f}.json --mutate=lam1
+[tail_planted] exit 0 (expected 0) 2 s : wavemap_tail.py planted
+[tail_planted_mutate_noextrap] exit 1 (expected 1) 2 s : wavemap_tail.py planted --mutate=noextrap
+[tail_planted_mutate_alpha] exit 1 (expected 1) 2 s : wavemap_tail.py planted --mutate=alpha
+[tail_planted_mutate_shift] exit 0 (expected 0) 2 s : wavemap_tail.py planted --mutate=shift
+[tail_series] exit 0 (expected 0) 8 s : wavemap_tail.py series SPRITE_OUT/hier_B_b1_eps.json SPRITE_OUT/hier_B_b1_delta.json SPRITE_OUT/hier_B_b2_eps.json SPRITE_OUT/hier_B_b2_delta.json SPRITE_OUT/hier_B_b3_eps.json SPRITE_OUT/hier_B_b3_delta.json SPRITE_OUT/hier_B_b4_eps.json SPRITE_OUT/hier_B_b4_delta.json
+[tail_collision_delta] exit 0 (expected 0) 0 s : wavemap_tail.py collision SPRITE_OUT/hier_B_b3_delta.json SPRITE_OUT/hier_B_b4_delta.json
+[spec_neg_fine] exit 1 (expected 1) 19 s : wavemap_spectrum.py run --ds -5.5,-5.49,-5.48,-5.47,-5.46,-5.45,-5.44,-5.43 --dps 40 --N 150 --zm 0.5 --procs 4 --lo -4.62 --hi -4.38 --step 0.0004
+[hier_csv] exit 0 (expected 0) 0 s : wavemap_hierarchy.py csv --in SPRITE_OUT/hier_B_b1_eps.json --in SPRITE_OUT/hier_B_b1_delta.json --in SPRITE_OUT/hier_B_b2_eps.json --in SPRITE_OUT/hier_B_b2_delta.json --in SPRITE_OUT/hier_B_b3_eps.json --in SPRITE_OUT/hier_B_b3_delta.json --in SPRITE_OUT/hier_B_b4_eps.json --in SPRITE_OUT/hier_B_b4_delta.json --in SPRITE_OUT/hier_B_bgauge_eps.json --in SPRITE_OUT/hier_B_bgauge_delta.json --out SPRITE_OUT/final_wavemap_hierarchy_lambda_k.csv
+DONE
+--- reruns at the final code state (22:36)
+[symbolic] exit 0 (expected 0) 3 s : wavemap_symbolic.py
+[symbolic_mutate_eqn] exit 1 (expected 1) 2 s : wavemap_symbolic.py --mutate=eqn
+[symbolic_mutate_lam] exit 1 (expected 1) 2 s : wavemap_symbolic.py --mutate=lam
+[symbolic_mutate_src] exit 1 (expected 1) 2 s : wavemap_symbolic.py --mutate=src
+[symbolic_mutate_lin] exit 1 (expected 1) 2 s : wavemap_symbolic.py --mutate=lin
+[winding] exit 0 (expected 0) 38 s : wavemap_spectrum.py winding --ds 6 --dps 30 --N 120 --zm 0.5 --m 120

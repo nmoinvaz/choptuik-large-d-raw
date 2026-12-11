@@ -1,0 +1,28 @@
+[planted] exit 0 (expected 0) : wavemap_hierarchy.py planted --K 9 --N 100 --dps 400
+[planted_mutate_weight] exit 1 (expected 1) : wavemap_hierarchy.py planted --K 9 --N 100 --dps 400 --mutate=weight
+[planted_mutate_coef] exit 1 (expected 1) : wavemap_hierarchy.py planted --K 9 --N 100 --dps 400 --mutate=coef
+[planted_mutate_drop] exit 1 (expected 1) : wavemap_hierarchy.py planted --K 9 --N 100 --dps 400 --mutate=drop
+[planted_mutate_eps] exit 1 (expected 1) : wavemap_hierarchy.py planted --K 9 --N 100 --dps 400 --mutate=eps
+[planted_mutate_b1] exit 1 (expected 1) : wavemap_hierarchy.py planted --K 9 --N 100 --dps 400 --mutate=b1
+[gauge] exit 0 (expected 0) : wavemap_hierarchy.py gauge --K 9 --N 100 --dps 400
+[gauge_mutate_weight] exit 1 (expected 1) : wavemap_hierarchy.py gauge --K 9 --N 100 --dps 400 --mutate=weight
+[gauge_mutate_coef] exit 1 (expected 1) : wavemap_hierarchy.py gauge --K 9 --N 100 --dps 400 --mutate=coef
+[gauge_mutate_drop] exit 0 (expected 1) : wavemap_hierarchy.py gauge --K 9 --N 100 --dps 400 --mutate=drop
+[gauge_mutate_eps] exit 1 (expected 1) : wavemap_hierarchy.py gauge --K 9 --N 100 --dps 400 --mutate=eps
+[gauge_mutate_b1] exit 1 (expected 1) : wavemap_hierarchy.py gauge --K 9 --N 100 --dps 400 --mutate=b1
+[residual_delta] exit 0 (expected 0) : wavemap_hierarchy.py residual --form delta --zeros SPRITE_OUT/zeros_N130.json --branch 1 --K 9 --N 100 --dps 400
+[residual_delta_mutate_weight] exit 1 (expected 1) : wavemap_hierarchy.py residual --form delta --zeros SPRITE_OUT/zeros_N130.json --branch 1 --K 9 --N 100 --dps 400 --mutate=weight
+[residual_delta_mutate_coef] exit 1 (expected 1) : wavemap_hierarchy.py residual --form delta --zeros SPRITE_OUT/zeros_N130.json --branch 1 --K 9 --N 100 --dps 400 --mutate=coef
+[residual_delta_mutate_drop] exit 1 (expected 1) : wavemap_hierarchy.py residual --form delta --zeros SPRITE_OUT/zeros_N130.json --branch 1 --K 9 --N 100 --dps 400 --mutate=drop
+[residual_delta_mutate_eps] exit 1 (expected 1) : wavemap_hierarchy.py residual --form delta --zeros SPRITE_OUT/zeros_N130.json --branch 1 --K 9 --N 100 --dps 400 --mutate=eps
+[residual_delta_mutate_b1] exit 1 (expected 1) : wavemap_hierarchy.py residual --form delta --zeros SPRITE_OUT/zeros_N130.json --branch 1 --K 9 --N 100 --dps 400 --mutate=b1
+[residual_eps] exit 0 (expected 0) : wavemap_hierarchy.py residual --form eps --zeros SPRITE_OUT/zeros_N130.json --branch 1 --K 9 --N 100 --dps 400
+[residual_eps_mutate_weight] exit 1 (expected 1) : wavemap_hierarchy.py residual --form eps --zeros SPRITE_OUT/zeros_N130.json --branch 1 --K 9 --N 100 --dps 400 --mutate=weight
+[residual_eps_mutate_coef] exit 1 (expected 1) : wavemap_hierarchy.py residual --form eps --zeros SPRITE_OUT/zeros_N130.json --branch 1 --K 9 --N 100 --dps 400 --mutate=coef
+[residual_eps_mutate_drop] exit 1 (expected 1) : wavemap_hierarchy.py residual --form eps --zeros SPRITE_OUT/zeros_N130.json --branch 1 --K 9 --N 100 --dps 400 --mutate=drop
+[residual_eps_mutate_eps] exit 1 (expected 1) : wavemap_hierarchy.py residual --form eps --zeros SPRITE_OUT/zeros_N130.json --branch 1 --K 9 --N 100 --dps 400 --mutate=eps
+[residual_eps_mutate_b1] exit 1 (expected 1) : wavemap_hierarchy.py residual --form eps --zeros SPRITE_OUT/zeros_N130.json --branch 1 --K 9 --N 100 --dps 400 --mutate=b1
+[diverge] exit 1 (expected 0) : wavemap_hierarchy.py diverge --form eps --zeros SPRITE_OUT/zeros_N130.json --branch 1 --dps 1000
+[diverge_mutate_weight] exit 1 (expected 1) : wavemap_hierarchy.py diverge --form eps --zeros SPRITE_OUT/zeros_N130.json --branch 1 --dps 1000 --mutate=weight
+[order0_mutate_coef] exit 1 (expected 1) : wavemap_hierarchy.py order0 --dps 450 --Nlam 130 --mutate=coef
+$O/run_controls.sh  92.44s user 0.59s system 98% cpu 1:34.22 total
