@@ -1,0 +1,25 @@
+{"check": "A1_sigma_form_from_density_form", "pass": true, "note": "residuals 0, 0"}
+stationary: alpha*S(xi)*Derivative(S(xi), xi) + q*xi*Derivative(U(xi), xi) - q*U(xi) + U(xi)*Derivative(U(xi), xi) + U(xi) | alpha*S(xi)*Derivative(U(xi), xi) + 2*alpha*S(xi)*U(xi)/xi + q*xi*Derivative(S(xi), xi) - q*S(xi) + S(xi) + U(xi)*Derivative(S(xi), xi)
+linear   : alpha*S(xi)*Derivative(St(xi), xi) + alpha*St(xi)*Derivative(S(xi), xi) + lambda*Ut(xi) + q*xi*Derivative(Ut(xi), xi) - q*Ut(xi) + U(xi)*Derivative(Ut(xi), xi) + Ut(xi)*Derivative(U(xi), xi) + Ut(xi) | alpha*S(xi)*Derivative(Ut(xi), xi) + alpha*St(xi)*Derivative(U(xi), xi) + 2*alpha*S(xi)*Ut(xi)/xi + 2*alpha*St(xi)*U(xi)/xi + lambda*St(xi) + q*xi*Derivative(St(xi), xi) - q*St(xi) + St(xi) + U(xi)*Derivative(St(xi), xi) + Ut(xi)*Derivative(S(xi), xi)
+{"check": "A2_stationary_matches_hand", "pass": true, "note": ""}
+{"check": "A3_linear_matches_hand", "pass": true, "note": ""}
+U' = (2*Ss**2*Us*alpha**2 - Ss**2*alpha*q*xi + Ss**2*alpha*xi + Us**2*q*xi - Us**2*xi + Us*q**2*xi**2 - Us*q*xi**2)/(xi*(-Ss**2*alpha**2 + Us**2 + 2*Us*q*xi + q**2*xi**2))
+S' = Ss*(-2*Us**2*alpha - 3*Us*alpha*q*xi + Us*alpha*xi + Us*q*xi - Us*xi + q**2*xi**2 - q*xi**2)/(xi*(-Ss**2*alpha**2 + Us**2 + 2*Us*q*xi + q**2*xi**2))
+det = (-Ss*alpha + Us + q*xi)*(Ss*alpha + Us + q*xi)
+{"check": "B1_WZ_system_equals_shoot_mp", "pass": true, "note": "dW/dtau = 1 N_W/D_W, dZ/dtau = 1 N_Z/D_Z"}
+{"check": "B3_time_translation_solves_linear_system", "pass": true, "note": "residuals (0, 0)"}
+{"check": "B3_rescaling_mode_solves_linear_system", "pass": true, "note": "residuals (0, 0)"}
+{"check": "B3_control_non_mode_has_nonzero_residual", "pass": true, "note": ""}
+{"check": "A4_diagonal_linear_form", "pass": true, "note": "a Pt' = (q-1-lam) Pt - ((1+al)Pt+(1-al)Qt)/2 P' - al (P Pt - Q Qt)/xi ; b Qt' = (q-1-lam) Qt - ((1-al)Pt+(1+al)Qt)/2 Q' + al (P Pt - Q Qt)/xi"}
+{"check": "A4_diagonal_stationary_form", "pass": true, "note": "a P' = (q-1) P - al (P^2-Q^2)/(2 xi) ; b Q' = (q-1) Q + al (P^2-Q^2)/(2 xi)"}
+B4 singular points of the linear system (hand + sympy):
+  xi = 0: the terms 2 al S Ut / xi, 2 al S Ut ... have a 1/xi pole; regular solution Ut ~ xi, St ~ 1 (one-parameter), the other ~ xi^-2
+  sonic point: m - n = r xi + U - al S = 0 (D_Z = 0) or m + n = 0 (D_W = 0); a regular singular point of the system
+  xi = infinity: m ~ r xi dominates; both exponents -> (r-1-lam)/r (checked below)
+centre: U/xi -> v0 = [(q - 1)/(3*alpha)]
+{"check": "B4_centre_v0", "pass": true, "note": "[(q - 1)/(3*alpha)]"}
+{"check": "B4_infinity_exponent", "pass": true, "note": "leading: e*q + lambda - q + 1"}
+Q-equation: coefficient of Qt' = (-Pprof*alpha + Pprof + Qprof*alpha + Qprof + 2*q*xi)/2  coefficient of Pt' = 0
+Q-equation: coefficient of Qt = -(-Qprime*alpha*xi - Qprime*xi - 2*Qprof*alpha - 2*lambda*xi + 2*q*xi - 2*xi)/(2*xi)  of Pt = -(2*Pprof*alpha + Qprime*alpha*xi - Qprime*xi)/(2*xi)
+kappa(lam) = [-(coefficient of Qt)] / (m-n)_xi at the sonic point; numerator = (-Qprime*alpha*xi - Qprime*xi - 2*Qprof*alpha - 2*lambda*xi + 2*q*xi - 2*xi)/(2*xi)
+ALL DERIVATION CHECKS PASS

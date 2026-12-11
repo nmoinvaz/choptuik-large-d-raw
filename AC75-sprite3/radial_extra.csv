@@ -1,0 +1,28 @@
+quantity,value,note
+r_star_matching_A,1.07940439331455691979589243735099121055,"root of the profile mismatch in r; K=60, xi_m=0.5 (scripts/r_star_from_matching.py, extra_r_star_from_matching.log); agreement of two resolutions, not an enclosure"
+r_star_matching_B,1.07940439331455691979589243735099136881,"same, K=80, xi_m=0.6"
+r_star_minus_r_table,3.7351e-26,table r^(3)(7/5) = 1.0794043933145569197958924 (25 digits)
+dmismatch_P_dr,-26.8,P mismatch at xi_m per unit shift of r (from the +-1e-12 runs: -2.68e-11 / 1e-12)
+dlam_dr_nontrivial_root_n3,-5.8761246,"root near 0.727; r shifted by +-1e-12, 1e-10; the same value to 8 digits (extra_sensitivity_to_r.log)"
+dlam_dr_time_translation_n3,-3.8195845,root near 1
+dlam_dr_rescaling_n3,-3.4722836,root near 0
+far_field_slope_lam0.7271690_smooth,-0.86487,"predicted (q-1-lam)/q = -0.86431; xi in [~100,1000]"
+far_field_slope_lam0.7271690_generic1,-0.86467,second solution with generic data at xi = 1.04
+far_field_slope_lam0.7271690_generic2,-0.86459,third solution
+far_field_slope_lam1_smooth,-1.15841,predicted -1.15881
+far_field_slope_lam2.5_smooth,-2.77498,predicted -2.77792
+far_field_slope_lam0.3_smooth,-0.40385,predicted -0.40323
+centre_relation_Ut1_diff_max,1.13e-72,"Ut'(0) from the centre series minus -lam/(3 alpha S0), lam = 0.727, 1, 2.5, 0.3 (extra_centre_relation.log)"
+sign_scan_a_min,0.867 / 1.107 / 1.488,min of a = q xi + U + alpha S on centre side / sonic side / outer side to xi=1000
+sign_scan_b_range,"[-0.546,-0.313] / [-0.313,-0.016] / [0.0146, 925.9]","b = q xi + U - alpha S: negative for xi<1, positive for xi>1"
+colloc_n3_lam_nontrivial_N60,0.727169043465,"Chebyshev collocation, float64 (extra_colloc_n3.log)"
+colloc_n3_lam_nontrivial_N80,0.727169061804,
+colloc_n3_lam_nontrivial_N100,0.727169067246,
+colloc_n3_lam_nontrivial_N120,0.727168973968,scatter ~1e-7 against the E root 0.7271690447665715
+colloc_n3_lam_time_translation_N60..120,"1.000000000005, 0.999999999955, 0.999999999960, 1.000000000116",
+colloc_n5_N60,1.000000000053 0.869410133356 0.672024439945 0.456000337843,"E roots: 1, 0.8694101370, 0.6720240343, 0.4560279661"
+colloc_n5_N80,1.000000000619 0.869410064630 0.672039392876 0.453991844550,the 0.456 root moves by 1e-2 with N: not converged
+colloc_n5_N100,1.000000002292 0.869409841104 0.672108287059 0.423034007588 0.400656925339,
+colloc_n5_N120,0.999999997684 0.869410530755 0.671859510500 0.480861624631,
+count_summary_n3,2,"[0.02,6]x[-6,6], [0.1,10]x[-10,10] each at two resolutions; also [0.02,14]x[-14,14] (one resolution): 2; [-0.5,6]x[-6,6]: 4"
+count_summary_n5,4,"[0.02,6]x[-6,6], [0.1,10]x[-10,10] each at two resolutions"

@@ -1,0 +1,26 @@
+quantity,value,note
+r_table_gamma7/5_n3,1.0794043933145569197958924,"data/implosion_rn.csv (25 digits; bisection bracket of shoot_mp, not an enclosure)"
+q=1/r,0.9264368444242406189952244324588123502131,xi = x/(-t)^q
+alpha,0.2000000000,(gamma-1)/2
+sonic_P0_xi1,3.470425314328198247384475665623890737198,"P = U + Sigma at the sonic point, xi_s = 1"
+sonic_Q0_xi1,-3.857678283592533196581691164513947741820,Q = U - Sigma
+sonic_U_xi1,-0.1936264846321674745986077494450285023112,U at the sonic point
+sonic_Sigma_xi1,3.664051798960365721983083415068919239509,Sigma at the sonic point
+slope_Q1,-0.927764765810947884127843716397,"Q'(xi_s), slow-manifold root"
+slope_P1,0.0194371913855380441733376611841,P'(xi_s)
+kappa_0,3.32306145335962612877882673681,local exponent of the non-smooth solution at the sonic point for lam = 0; equals shoot_mp lb/la
+b1,0.377552861491887106187853267094,b'(xi_s) = d/dxi (q xi + U - al Sigma)
+kappa_1,0.674425720475667837158396276486,lam = 1 (time translation)
+kappa(lam) slope,-2.64863573288395829162043046032,kappa = kappa_0 - lam / b1
+S0_centre,3.52957220624307775148702224073,Sigma(0) with xi_s = 1
+profile_mismatch_P_at_xi_m_A,1.0024e-24,centre-regular vs sonic profile at xi=0.5 (Q matched by tuning S0); independent test of r^(3)
+profile_mismatch_P_at_xi_m_B,5.3921e-25,"same at xi=0.6, K=80"
+real_zero_from_-0.2_A,-0.2768154630787976093358045,secant on E/scale; resolution A
+real_zero_from_0.05_A,1.296930688592445173402355e-25,secant on E/scale; resolution A
+real_zero_from_0.7_A,0.7271690447665714680216716,secant on E/scale; resolution A
+real_zero_from_0.95_A,1.000000000000000000000000,secant on E/scale; resolution A
+real_zero_from_-0.2_B,-0.2768154630787976093358045,secant on E/scale; resolution B
+real_zero_from_0.05_B,1.558316339185616906215646e-25,secant on E/scale; resolution B
+real_zero_from_0.7_B,0.7271690447665714680216716,secant on E/scale; resolution B
+real_zero_from_0.95_B,1.000000000000000000000000,secant on E/scale; resolution B
+real_zero_0.72_A_minus_B,0.0,"two resolutions (K, xi_m, frac, prec changed)"

@@ -1,0 +1,16 @@
+{"check": "B2_sonic_point_equals_shoot_mp_Ps", "dW": "1.86e-45", "dZ": "1.24e-45", "pass": true}
+{"check": "kappa0_equals_saddle_ratio", "kappa0": "-0.763972365797830", "k_shoot": "3.32306145335963", "diff": "4.09", "pass": false}
+{"check": "slow_manifold_direction", "dQ_dP_mine": "-0.849007128799749627156720375203", "dZ_dW_shoot": "-0.849007128799749627156720375203", "pass": true}
+{"check": "C1_profile_match_at_xi_m", "S0": "3.52957220624307775148702224073", "mismatch_P": "1.00e-24", "mismatch_Q": "2.26e-72", "rel_P": "2.88e-25", "sonic_series_tail": "1.4e-35", "pass": true}
+{"check": "C2_zero_test", "lam": 1, "mode": "time translation", "E_zero_test": "0.947", "pass": false}
+{"check": "C2_zero_test", "lam": 0, "mode": "rescaling", "E_zero_test": "0.648", "pass": false}
+{"check": "C2_non_eigenvalue", "lam": 2.5, "E_zero_test": "0.958", "pass": true}
+{"check": "C3_modes_proportional_to_closed_form", "lam": 1, "centre_mismatch": "1.00", "sonic_mismatch": "0.560", "pass": false}
+{"check": "C3_modes_proportional_to_closed_form", "lam": 0, "centre_mismatch": "0.108", "sonic_mismatch": "0.0268", "pass": false}
+{"check": "C4_planted_winding_zeros_minus_pole", "w": "3.0", "w_dropped_zero": "2.0", "pass": true}
+{"check": "C4_planted_count_near_lam=1", "box": "[0.996,1.004]x[-0.004,0.004]", "count": 0, "expected": 1, "phase_ok": true, "pass": false}
+{"check": "C4_planted_count_near_lam=0", "box": "[-0.004,0.004]x[-0.004,0.004]", "count": 0, "expected": 1, "phase_ok": true, "pass": false}
+{"check": "C5_resolution_change_at_same_xi_m", "worst_relative_difference": "0.509", "pass": false}
+{"seconds": 15.0}
+CHECK FAILED
+exit 1
