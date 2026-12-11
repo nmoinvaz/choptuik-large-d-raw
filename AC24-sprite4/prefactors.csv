@@ -1,0 +1,10 @@
+row_type,system,parameter,n,eps_n,eps_n_other_run,digits_agree,bits_run_A,bits_run_B,note
+prefactor,bgp,gamma=-1/18,,0.2805499,,,,,"limit of n*eps_n by least squares, 0.2805499(2): +-2e-7 = spread of the n>=15 fits over correction families (the two even-power families agree to 4e-8), not a bound; exact alpha/pi follows"
+prefactor_exact,bgp,gamma=-1/18,,0.28054992616959006357,,,,,"alpha/pi, alpha = arccosh(1/sqrt(1+9 gamma)) (BGP Theorem 1.1)"
+prefactor,bgp,gamma=-1/12,,0.419201,,,,,"limit of n*eps_n, 24 roots, 0.419201(1): +-1e-6 = spread of the n>=15 fits over correction families"
+prefactor_exact,bgp,gamma=-1/12,,0.41920071827898273336,,,,,alpha/pi
+prefactor,normal_form,"v''=2v+2vw, w''=-eps w-v^2",,2.7424,,,,,"limit C of eps_n n^(6/5), k=2..145, best-residual family n^-0.8,1,1.2,1.4 (k>=60); +-0.003 = spread over 6 correction families, 3 windows, labels n=k and n=k-1 (2.739-2.7428), calibrated on a planted law; not a bound"
+prefactor_literature,normal_form,Malomed-Pearce-Champneys Eq.37,,3.27,,,,,Bohr-Sommerfeld prefactor as printed; recomputed from their Eqs. 28-37: 3.278 (3.274 with their rounded 0.373)
+prefactor_literature,normal_form,Malomed-Pearce-Champneys Eq.38,,2.8247,,,,,their regression eps=6e-5+2.8247 n^-1.2 on 50<=n<=140
+prefactor_regression,normal_form,"their regression form on our eps_k, n=k, 50<=n<=140",,2.7787,,,,,c0=-8.872e-05
+prefactor_regression,normal_form,"their regression form on our eps_k, n=k-1, 50<=n<=140",,2.7006,,,,,c0=+8.261e-05

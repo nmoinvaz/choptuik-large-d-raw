@@ -1,0 +1,43 @@
+scan: 20 sign changes in 7.6 s
+n=  1 eps=0.2169460231562617373996408586916296544165856221 digits agree 8.8 theta-n*pi=0.921047 (0.3s, 1.4s)
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/concurrent/futures/process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/usr/lib/python3.14/concurrent/futures/process.py", line 203, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "/home/sprite/wac24/solver/harmony/stokes/embedded_eps_n.py", line 560, in bgp_root
+    e, G = refine(model, 1, e_lo, e_hi, prec, r["sfrac"], r["hdiv"], tolbits=prec - 60, K=K, hcap=r["hcap"])
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac24/solver/harmony/stokes/embedded_eps_n.py", line 516, in refine
+    assert (fa > 0) != (fb > 0), "no sign change in the bracket"
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: no sign change in the bracket
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/sprite/wac24/solver/harmony/stokes/embedded_eps_n.py", line 733, in <module>
+    w = bgp_driver(a.gamma, a.nmax, a.procs, a.control, a.out, ns)
+  File "/home/sprite/wac24/solver/harmony/stokes/embedded_eps_n.py", line 583, in bgp_driver
+    for r in ex.map(bgp_root, todo):
+             ~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/process.py", line 617, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 639, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 311, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 443, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
+    raise self._exception
+AssertionError: no sign change in the bracket
+exit code 1

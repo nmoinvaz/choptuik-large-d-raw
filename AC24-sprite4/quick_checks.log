@@ -1,0 +1,80 @@
+2026-12-11 12:06 start
+### python3 -I check_inner.py
+    N=1000: [-19.9689473587609605182709752874618463425441887 +/- 3.04e-44]
+    difference [2.28e-79 +/- 3.11e-83]
+(C) N=500: [4.49852720719948453856992683974695779405111929 +/- 6.58e-47]
+    N=1000: [4.49852720719948453856992683974695779405111929 +/- 6.58e-47]
+    difference [9.76e-82 +/- 3.78e-85]
+(Q) control, c = 3.03: [-19.771235008674218335 +/- 7.83e-20]  (must leave |Lambda| in 19.96..19.98)
+PASS
+
+kdv5_inner.py exit code 0
+ok   Lambda N=500: printed -19.9689473587609605182709752874618463425441...  quoted -19.968947358760960518270975287461846342544 (41 digits)
+ok   Lambda N=1000: printed -19.9689473587609605182709752874618463425441...  quoted -19.968947358760960518270975287461846342544 (41 digits)
+ok   mu N=500: printed 4.498527207199484538569926839746957794051119...  quoted 4.4985272071994845385699268397469577940511 (41 digits)
+ok   mu N=1000: printed 4.498527207199484538569926839746957794051119...  quoted 4.4985272071994845385699268397469577940511 (41 digits)
+CHECK PASS
+exit code 0
+
+### python3 -I check_inner.py --mutate=c3
+kdv5_inner.py (mutated: c3) exit code 1
+FAIL Lambda N=500: printed -19.7712350086742183349217577103582637054892...  quoted -19.968947358760960518270975287461846342544 (41 digits)
+FAIL Lambda N=1000: printed -19.7712350086742183349217577103582637054892...  quoted -19.968947358760960518270975287461846342544 (41 digits)
+ok   mu N=500: printed 4.498527207199484538569926839746957794051119...  quoted 4.4985272071994845385699268397469577940511 (41 digits)
+ok   mu N=1000: printed 4.498527207199484538569926839746957794051119...  quoted 4.4985272071994845385699268397469577940511 (41 digits)
+CHECK FAIL
+exit code 1
+
+### python3 -I check_inner.py --mutate=cubic
+kdv5_inner.py (mutated: cubic) exit code 0
+ok   Lambda N=500: printed -19.9689473587609605182709752874618463425441...  quoted -19.968947358760960518270975287461846342544 (41 digits)
+ok   Lambda N=1000: printed -19.9689473587609605182709752874618463425441...  quoted -19.968947358760960518270975287461846342544 (41 digits)
+FAIL mu N=500: printed 4.503701822347999440102286904354959341272344...  quoted 4.4985272071994845385699268397469577940511 (41 digits)
+FAIL mu N=1000: printed 4.503701822347999440102286904354959341272344...  quoted 4.4985272071994845385699268397469577940511 (41 digits)
+CHECK FAIL
+exit code 1
+
+### python3 -I check_inner.py --selftest
+ok   planted equal strings pass
+ok   planted change in the last quoted digit fails
+exit code 0
+
+### python3 -I /home/sprite/wac24/solver/harmony/stokes/embedded_eps_n.py selftest
+ok   series_residual_bgp 
+ok   series_residual_normal 
+ok   forced_taylor_bgp 
+ok   forced_taylor_normal 
+ok   reduced_centre_position 
+ok   reduced_centre_height 
+ok   consistency_bgp 
+ok   consistency_normal 
+ok   control ser_den: at least one check fails (series_residual_bgp, reduced_centre_position, reduced_centre_height, consistency_bgp)
+ok   control tay_lin: at least one check fails (forced_taylor_bgp, reduced_centre_position, reduced_centre_height, consistency_bgp)
+ok   control nrm_ser: at least one check fails (series_residual_normal, consistency_normal)
+ok   control nrm_tay: at least one check fails (forced_taylor_normal, consistency_normal)
+exit code 0
+
+### python3 -I /home/sprite/wac24/solver/harmony/stokes/fit_eps_laws.py selftest
+ok   planted BGP law: prefactor recovered to 1e-12 (n eps_n -> alpha/pi, corrections n^-2 .. n^-10) planted 0.280549926169590 fit 0.280549926169582 resid 2.4e-14 cond 1.1e+04
+ok   planted normal-form law, right family: C recovered to 1e-10 fit 3.123400000000 resid 1.4e-16 cond 9.8e+01
+ok   control: the wrong correction family leaves a residual above 1e-7 (the fit does not pretend) resid 3.6e-03, C = 3.263637
+ok   control: planted exponent -1.1 under a -6/5 fit leaves a residual above 1e-5 resid 6.7e-03
+ok   planted truth C = 2.74 (corrections n^-0.8, n^-1, n^-2): its own family recovers it to 1e-9, every family within 5e-3 (n^-1,2,3: 2.737735, n^-1,2,3,4: 2.738182, n^-0.8,1,2: 2.740000, n^-1,1.5,2: 
+ok   planted free exponent recovered by the scan over p best p = 1.200
+exit code 0
+
+### python3 -I crosscheck_scipy.py bgp bgp/bgp_g-1_18_n1-39.json
+n=3 rel shift +1e-03: scipy G = -1.252150e-11, arb G = -1.252562e-11
+n=3 rel shift -1e-03: scipy G = +1.175530e-11, arb G = +1.179457e-11
+control (gamma*1.001 in the integrator): scipy +4.352298e-04 vs arb +8.650475e-08: relative difference 5.03e+03
+PASS
+exit code 0
+
+### python3 -I crosscheck_scipy.py normal normal/normal_k2-145_merged.json
+k=7 rel shift +1e-04: scipy G = +1.359590e-03, arb G = +1.359590e-03
+k=7 rel shift -1e-04: scipy G = -1.359656e-03, arb G = -1.359656e-03
+control (eps*1.001 in the integrator): scipy +1.297750e-02 vs arb +1.117344e-03
+PASS
+exit code 0
+
+2026-12-11 12:07 end
