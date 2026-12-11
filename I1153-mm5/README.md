@@ -294,3 +294,58 @@ A random unit vector has overlap 0.0024 with the 3.0120 vector. Steps in D of 0.
 | 3d | controls near 0 | right: 1e-5 and below |
 
 Wall: 03:00 to 04:18, one lane. Files: `tools/{perturb,lowk_overlap,run_weak_i}.sh|py`, `states/rnq_*`, `states/nh3120r_pert1e-{6,4,3}_M320.npz`, `out/weak/{rn_q_*,nh3120r_pert1e-6_*,same_pert1e-6.txt,lowk_overlap.json,run_i.log}`.
+
+## Order (j): Delta and the M 384 weak direction; the 3.04315 states at M 384 and M 512
+
+Same tool, settings and controls as (f)-(i); no Newton; predictions and their scoring `desk/pred_weak_j.md`. Runs 04:20 to 05:08 UTC, one lane. Analysis `tools/weak_delta.py` (reads the stored `*_X.npz`; `--mutate` swaps the vectors for random unit vectors).
+
+### 1. Where v_1..v_4 sit, and Delta
+
+Layout of z: [centre 2M][K node blocks of 4M][horizon 2M][Delta]; the centre is two blocks of M (odd field, even field). All k below are harmonics of the 2M-point extension; the band edge is k = M.
+
+| state | v | Delta comp | centre odd field | nodes | horizon | k/M share in 0.75-0.875 / 0.875-0.9375 / 0.9375-0.97 / 0.97-1 | top k |
+|---|---|---|---|---|---|---|---|
+| rn seed D 3.0220 M 384 (sigma 8.3e-13 ..) | 1 | 2.2e-9 | 0.9999999 | 1.3e-7 | 5e-10 | .08 .18 .42 .31 | 363 365 379 381 |
+| | 2 | 7.0e-10 | 0.9999999 | 1.3e-7 | 5e-10 | .08 .19 .43 .30 | 363 365 379 381 |
+| | 3 | 3.2e-9 | 0.9999999 | 1.3e-7 | 5e-10 | .25 .12 .20 .43 | 377 375 379 373 |
+| | 4 | -6.2e-10 | 0.9999999 | 1.3e-7 | 5e-10 | .25 .12 .20 .43 | 377 375 379 373 |
+| rn converged | 1..4 | -1.7e-13 2.1e-13 1.7e-13 7.6e-15 | 0.9999999 | 1.3e-7 | 5e-10 | as the seed | as the seed |
+| nh seed D 3.0140 M 384 (sigma at the floor) | 1 | -6.2e-11 | 0.9999999 | 1.3e-7 | 2e-10 | .26 .19 .24 .29 | 379 381 369 325 |
+| | 2 | -1.2e-11 | 0.9999999 | 1.2e-7 | 2e-10 | .16 .43 .17 .22 | 379 343 341 345 |
+| | 3 | -3.7e-12 | 0.9999999 | 1.3e-7 | 2e-10 | .33 .42 .18 .05 | 339 341 337 343 |
+| | 4 | 1.6e-11 | 0.9999999 | 1.3e-7 | 2e-10 | .50 .13 .15 .18 | 325 323 327 321 |
+
+- Field and node: the centre block's odd field carries 0.9999999 of every |v_j|^2 (even field 1e-13 or less). The nodes together carry 1.3e-7; of that node 5 comp 0 (odd) 5.5e-8 and node 4 comp 0 1.8e-8 at rn, node 6 comp 0 6.9e-8 and node 5 comp 0 1.7e-8 at nh. The horizon blocks 5e-10. The vectors are band-edge harmonics of the centre odd field, nothing else.
+- k profile: rn v_1, v_2 (a degenerate pair) 73% at k above 0.9375 M, top k 363 .. 381 of 384; v_3, v_4 (another pair) 63% above 0.9375 M. At the nh seed the vectors spread lower (v_2 .. v_4 at k/M 0.84 .. 0.9), but sigma there is at the f64 floor, so they are one subspace of the floor, not four measured directions.
+- Delta: the unit vectors have a Delta component of at most 3.2e-9 at the rn seed (4e-13 or less at the converged state, 6e-11 at the nh seed); Delta carries 1.6e-17 of the weight of the rn seed's span (angle 4e-9 rad). The Delta component of the same subspace is 1e-9 at the seed and 1e-13 at the converged state: it is set by the state, while sigma and the vector's k are not (order (g)).
+- Control: random unit vectors in place of v_j give a Delta component of 4e-4 .. 3e-3, 95% in the nodes and 1% in the centre (`out/weak/weak_delta_mutated.txt`).
+
+Delta change of the f64 step along span(v_1..v_4), sum_j (dz.x_j) x_j[Delta] against the step's own dz[Delta]:
+
+| state | dz[Delta] | span part | span / full | |dz| |
+|---|---|---|---|---|
+| rn seed M 384 (|F| 1.7e-3) | -1.324e-9 | +1.55e-11 | -1.2% | 6.3 |
+| rn converged (|F| 1e-12) | 4.0e-15 | 6.8e-20 | 1.7e-5 | 2.6e-7 |
+| nh seed M 384 (|F| 1e-2) | -2.67e-6 | -2.28e-6 | 85% | 6.3e4 |
+
+- At the rn seed the span contributes 1.2% of the step's Delta change (opposite sign), and 0.06% of the Delta shift to the converged state, -2.735e-8 (seed 2.2271229749, converged 2.2271229476). The weak directions do not feed Delta at this state, to the 1e-11 of Delta 2.2.
+- The f64 step's own dz[Delta], -1.3e-9, is 1/20 of the shift to the converged state: the step is one Newton call of several.
+- The nh seed's step is not a measurement: sigma at the floor makes dz.x_j = 4.6e4 .. 1e0, |dz| = 6.3e4, and the 85% is the weak span's roundoff amplified.
+
+### 2. 3.04315: the fixed-tilt chart at M 384 and M 512
+
+Files: M 384 `I1231-mm5e/inputs/pilot_D3.043150_M384.npz` (dh610's state, the seed of #1231 round 5); M 512 `I1231-mm5e/out/pilot_D3.043150_M512.npz` (converged, |F| 2.2e-28). Chart: fixed tilt A 0.00145, kappa 5.5 (the pilot's meta; no `h`, `hp`).
+
+| M | sigma_1 .. sigma_8 (1e-7) | |F|_2 | f64 step | wall | energy above 0.9375 M | Delta of v_1..v_4 | controls |
+|---|---|---|---|---|---|---|---|
+| 384 | 5.11 5.12 5.77 5.79 6.39 6.42 7.01 7.06 | 3.1e-16 | 687 s | 866 s | .99 .98 .66 .64 .35 .35 .31 .21 | -2e-14 -6e-15 2e-14 2e-14 | pass |
+| 512 | 1.75 1.76 2.58 2.59 3.42 3.43 4.09 4.10 | 2.3e-28 | 1620 s | 1966 s | 1.0 1.0 .89 .89 .49 .49 .39 .39 | -1e-16 2e-16 -1e-16 3e-17 | pass |
+
+- sigma_1 does not collapse at M 384 or M 512 here: 5.1e-7 and 1.75e-7, the same band-edge centre family (top k 375 / 503 at the edge, Delta part 1e-14 and 1e-16). It falls by 2.9 over 128 harmonics, like rn's 1.5 over 128 below M 320.
+- So the collapse is not a property of M 384: at D 3.04315 on the fixed-tilt chart the same family is at 1e-7 at M 384 and at M 512. The M 384 states that collapse (rn 3.0220, nh 3.0140) differ from these in two ways at once: the chart (designed, `h`, `hp`, `design` in the meta, against the fixed tilt) and D. This run does not separate the two. Separating needs one more state: the designed chart at 3.04315, or the fixed tilt at 3.0220 or 3.0140. I know of no converged state of either at M 384 in the raw repository.
+- Delta step: at 3.04315 the states are converged (dz 3e-14 and 9e-25), so the span part (1.7e-30, 5.8e-41) is zero for any purpose; the vectors' Delta component is 2e-14 and 2e-16, smaller than rn's.
+
+### 3. build_seed_nh.py
+
+It is in no main checkout: the code repository has no file of that name, and the raw repository has `I1153-mm5/tools/build_seed_nh.py` only (nothing for me to push to main, and no diff to send). Its `trig` loop `for k in range(-(m // 2) + 1, m // 2): h[k % mn] = g[k % m]` is the one in `I1153-macm3/desk/build_seed_rn.py` and `I1153-dh610/rn384/build_seed_rn.py`: it aliases for a cut to mn < m, and is exact for the up-sampling (320 to 384) those files do.
+Everything built with `build_seed_nh.py` before the fix: the M 384 seeds `states/seed_D3.0140_M384.npz`, `seed_D3.0135_M384.npz`, `seed_rn_D3.0220_M384.npz` (up-sampling: rebuilt with the fixed file from the same inputs, z, h and hp bit for bit equal, so unaffected); `states/small_D3.0140_M{32,64,64z,160,192}.npz` (cuts: M 32, 64, 160 fail `set_tilt` and gave no result, M 192 is order (f)'s smoke state, h and hp 2e-4 off); `states/rnq_*` were built after the fix. So the bug touched order (f)'s M 192 smoke check only; no M 384 run (d)-(i) used a cut state, and the M 192 rn row of (i) used the fixed file.
