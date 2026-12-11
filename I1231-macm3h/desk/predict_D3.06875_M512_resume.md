@@ -1,0 +1,5 @@
+# Prediction: D 3.06875 M 512 pass 2, resume from lift1231p_D3.068750_M512_ckpt.npz with --it_max=1 (written 2026-12-11 07:43 UTC, before the run)
+Why: the first run (tag lift1231p) ended its call 3 at |F| 4.9e-28 -> 6.3e-28 (t 7611.6 s), printed the floor message at about 07:24 UTC, and was killed by my deadline watcher at 07:41:04 UTC before it wrote the pass 2 row. Pass 2 calls: 7589 s (lam 1), 7250 s (lam 1), 7612 s (lam 1), steps 2348, peak 6.15 GB. Same command and tag (rerun resumes; pass 1 is skipped as its state exists), --it_max=1, so the tool writes the row itself.
+- Pass 2 is resumed at |F| about 6e-28 (5e-28 to 7e-28); one call of about 7600 s (6500-9000); the row is written after that call if |F| < 1e-25, with or without an LU refresh (an extra 7600 s with probability 40%: the 17 min between the floor message and the kill gave no row).
+- Row |F| 6e-28 (4e-28 to 1e-27); Delta 2.610334178842134 + 7.91e-17 (unchanged to 1e-18; change from pass 1's Delta below 1e-30); steps 2348; converged true (95%).
+- Wall to the row 8000 s (7000-16000); limit now 8 h = 28800 s (watcher run_point pred 14400). Peak RSS 6.2 GB (5.5-7); limit 12 GB.
