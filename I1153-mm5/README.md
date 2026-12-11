@@ -441,7 +441,7 @@ So the normalization is the same here (unit 2-norm of the z vector), not differe
 
 Predictions scored in `desk/pred_weak_k3.md`: all five right (the 0.02 allowance in 4 by 0.0001).
 
-## Order (k4): the factor 2e5 at D 3.0220 between M 320 and M 384 (#1217; 06:54 to 07:05 UTC, no run)
+## Order (k4): the factor 2e5 at D 3.0220 between M 320 and M 384 (#1217; 06:54 to 06:58 UTC, no run)
 
 Premise check first: all three states were already measured at D 3.0220 in orders (e) and (g) with the same tool, settings and controls (`weak_dir.py --w 8 --threads 14`), so k4 ran nothing new. Nothing was predicted: the numbers existed (a prediction made now would only restate them). The reading is t5's, written before: (a) vs (c) separates the chart, (b) vs (c) separates M. One correction to the order: (a) is not k2's state. k2's designed state is D 3.0280; the D 3.0220 M 384 designed state is dh610's `rn384_D3.0220_M384.npz` (order (g)'s B).
 
