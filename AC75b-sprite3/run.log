@@ -1,0 +1,56 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+`~/outac75b/REPORT.md` is written (finished 14:56 UTC, well inside the 3 hours). The non-radial sectors do change the count: ℓ=1 has a second unstable zero besides the translation mode, and each of ℓ=2 to 6 has an unstable complex pair. Nothing is committed or pushed, and `git status` shows only 8 untracked files: my 4 new files and step 1's 4, unchanged.
+
+The numbers below come from the code in the worktree and are numerical evidence, not a proof.
+
+- **Gate:** step 1's `euler_radial_derive.py` passes (`exit 0`), so I went on.
+- **Derivation:** `euler_nonradial_derive.py` passes (`exit 0`, 15 of 15). It matches the Cartesian vector Euler equations for ℓ=1..4 and reproduces step 1's radial system for ℓ=0. The three mutations each exit 1.
+- **Decoupling:** the axial (vorticity) part decouples exactly, as expected. Its solution is C = ξ⁻¹ exp((2q−1−λ)∫dξ/m).
+- **Polar system:** it is 3×3, not 2×2 as step 1's was, so E_ℓ is a 3×3 determinant with a third centre exponent (the vorticity family).
+- **Symmetry modes (ℓ=1):**
+
+  | mode | λ |
+  |---|---|
+  | spatial translation of the blowup point | q = 0.92644 |
+  | Galilean boost | q−1 = −0.07356 |
+
+  E_1 vanishes at both (zero test 4e-25 to 7e-25, which is the 25-digit floor of r). The boost has Re λ < 0, so it is not in a count of Re λ > 0. All three mutations lose both modes, and `selftest` exits 0.
+- **Counts of Re λ > 0:** every winding count had an exit code of 0, and I ran two contours and two resolutions for ℓ=1,2,3.
+
+  | ℓ | zeros of E_ℓ with Re λ > 0 | λ |
+  |---|---|---|
+  | 1 | 2 (1 without the translation mode) | 0.7188230980035892 and the translation 0.92644 |
+  | 2 | 2 | 0.6808 ± 0.1192i |
+  | 3 | 2 | 0.5239 ± 0.2269i |
+  | 4 | 2 | 0.3589 ± 0.3177i |
+  | 5 | 2 | 0.1893 ± 0.4041i |
+  | 6 | 2 | 0.0171 ± 0.4891i |
+  | 7, 8, 10, 12, 16 | 0 | none (the ℓ=7 and 8 pairs sit at Re λ = −0.157 and −0.331) |
+
+  The ± is the complex-conjugate partner, not an error bar. The ℓ=2,3 pairs have no real axis crossing, so the real-axis scan alone would have missed them; only the counts disagreeing with the scan exposed them.
+- **Vorticity:** no growing axial mode. m = qξ+U is positive on the whole profile, and every smooth axial eigenvalue is real and negative, the largest being −0.7548.
+- **Independent checks:** float64 integration of the original-variable system reproduces the centre solution (to 1.4e-14, or 2.3e-8 from a bare leading-term start) and the sonic-side solutions (2e-12) for ℓ=1,2,3. They share only the profile and the series start data.
+
+What the report says is not established:
+- ℓ ≥ 17.
+- |Im λ| beyond 14 (ℓ ≤ 3) or beyond 6 (ℓ ≥ 4).
+- The far-field condition.
+- Smoothness class: the strip 0 < Re λ < 0.049 holds Hölder (non-smooth) vorticity solutions that are not counted.
+
+Premise points:
+- The polar system is 3×3, not 2×2.
+- Following the ℓ=1 root in non-integer L to L→0 ends at 0.8528, not step 1's 0.7272, so I dropped the planned radial-limit check. The only ℓ=0 link is the symbolic check.
+
+The surprise is large, so I'd have another agent build a second implementation before relying on it.
+
+I started five processes for about a minute (limit 4) and stopped the first count queue with `kill` to reorder jobs; no result was affected. Both are in the report.
+
+Files are in `~/outac75b/`:
+- REPORT.md
+- CRITERIA.md
+- final_rerun.sh
+- counts/
+- scripts/
+- nonradial_counts.csv
+- nonradial_numbers.csv
+exit 0

@@ -1,0 +1,23 @@
+{"check": "D2_spherical_symbolic_l_equals_system", "pass": false, "note": "theta-free coefficients; residuals continuity L*alpha*B(xi)*S(xi)/(20*xi), radial 0, polar 0, axial 0"}
+  derived continuity   : (-L*alpha*B(xi)*S(xi) + 2*alpha*A(xi)*S(xi) + 2*alpha*St(xi)*U(xi) + xi*(alpha*S(xi)*Derivative(A(xi), xi) + alpha*St(xi)*Derivative(U(xi), xi) + lambda*St(xi) + q*xi*Derivative(St(xi), xi) - q*St(xi) + A(xi)*Derivative(S(xi), xi) + St(xi) + U(xi)*Derivative(St(xi), xi)))/xi
+  derived radial       : alpha*S(xi)*Derivative(St(xi), xi) + alpha*St(xi)*Derivative(S(xi), xi) + lambda*A(xi) + q*xi*Derivative(A(xi), xi) - q*A(xi) + A(xi)*Derivative(U(xi), xi) + A(xi) + U(xi)*Derivative(A(xi), xi)
+  derived polar        : (alpha*S(xi)*St(xi) + xi*(lambda*B(xi) + q*xi*Derivative(B(xi), xi) - q*B(xi) + B(xi) + U(xi)*Derivative(B(xi), xi)) + B(xi)*U(xi))/xi
+  derived axial        : lambda*C(xi) + q*xi*Derivative(C(xi), xi) - q*C(xi) + C(xi) + U(xi)*Derivative(C(xi), xi) + C(xi)*U(xi)/xi
+{"check": "D1_cartesian_vector_euler_equals_system_l1to4", "pass": false, "note": "l=1: scalar B0*S0*T**(-lambda + q - 2)*alpha*c/(10*xi0), vector [0, 0, 0]; l=2: scalar 3*B0*S0*T**(-lambda + q - 2)*alpha*(3*c**2 - 1)/(20*xi0), vector [0, 0, 0]; l=3: scalar 3*B0*S0*T**(-lambda + q - 2)*alpha*c*(5*c**2 - 3)/(10*xi0), vector [0, 0, 0]; l=4: scalar B0*S0*T**(-lambda + q - 2)*alpha*(35*c**4 - 30*c**2 + 3)/(8*xi0), vector [0, 0, 0]"}
+{"check": "D3_l0_equals_radial_system_of_step1", "pass": true, "note": "hand forms: 0, 0; from the l=0 PDE: 0, 0"}
+{"check": "D3_riemann_form_of_the_polar_system", "pass": true, "note": "a Pt' = (q-1-lam) Pt - ((1+al)Pt+(1-al)Qt)/2 P' - al (P Pt - Q Qt)/xi + L al S B/xi ; b Qt' = (q-1-lam) Qt - ((1-al)Pt+(1+al)Qt)/2 Q' + al (P Pt - Q Qt)/xi - L al S B/xi ; m B' = (q-1-lam) B - (U/xi) B - al S (Pt-Qt)/(2 xi); Pt = A+St, Qt = A-St, P = U+S, Q = U-S. residuals 0, 0, 0"}
+{"check": "D4_axial_decouples_from_polar", "pass": true, "note": "polar (A,B,St) has no C; axial C has no A, B, St: E_C = (lam+1-q) C + m C' + (U/xi) C"}
+{"check": "D4_axial_solution_xi^-1_exp((2q-1-lam) int dxi/m)", "pass": true, "note": "C = xi^-1 exp((2q-1-lam) tau(xi)), tau' = 1/m (the time a fluid element needs to reach xi); rC is constant along flow lines"}
+{"check": "D5_translation_l1_lam_q_solves_polar_system", "pass": false, "note": "(A,B,St) = -(U', U/xi, S'); residuals (0, Ss*Us*alpha/(10*xi**2), 0)"}
+{"check": "D5_boost_l1_lam_qminus1_solves_polar_system", "pass": false, "note": "(A,B,St) = (1+U', 1+U/xi, S'); residuals (0, Ss*alpha*(-Us - xi)/(10*xi**2), 0)"}
+{"check": "D5_control_translation_with_B_sign_flipped_is_not_a_mode", "pass": true, "note": ""}
+{"check": "D5_control_translation_at_the_boost_lam_is_not_a_mode", "pass": true, "note": ""}
+{"check": "D5_control_boost_at_wrong_lam_is_not_a_mode", "pass": true, "note": ""}
+{"check": "D5_control_translation_vector_is_not_an_l2_mode", "pass": true, "note": ""}
+{"check": "D5_l0_time_translation_and_rescaling", "pass": true, "note": "lam=1 (0, 0), lam=0 (0, 0)"}
+  translation-of-the-blowup-point mode: lam = q (T^(q-1-lam) = T^-1); boost: lam = q-1 (T^0); both l = 1.
+  centre: indicial determinant in (a, b, c): S0c**2*alpha**2*(-21*L + 20*s**2 + 20*s)*(lambda + q*s - 2*q + s*v0 + 1)/20
+{"check": "D6_centre_exponents", "pass": false, "note": "det = +-al^2 S0^2 kappa(s) (s(s+1) - L), kappa(s) = lam-q+1+v0+(q+v0)(s-1): St ~ xi^s with s = l (regular), -(l+1), and the vorticity family A,B ~ xi^e, e = s-1 = -(lam+1-q+v0)/(q+v0), v0 = U/xi at 0 = (q-1)/(3 al)"}
+{"check": "D6_v0_equals_(q-1)/(3 al)", "pass": true, "note": "[(q - 1)/(3*alpha)]"}
+NONRADIAL DERIVATION CHECK FAILED
+exit 1
