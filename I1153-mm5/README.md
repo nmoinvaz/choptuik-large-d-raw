@@ -104,7 +104,7 @@ Results `out/weak/*.{json,log}`, vectors `*_X.npz`. Also in `out/descent/`: run 
 
 Order (e) run 2 (same step, 1429 s, bit-for-bit the same |dz|, pivots): measured |F(z + lam dz)|_2 at lam 1/1024 0.757 (model 9.991e-3), at 2^-14 1.000025e-2 (model 1.000022e-2),
 at 2^-18 and below equal to the model. So the linear model holds from lam about 2^-14 (step length 3.8) down, not only below 1e-8 as my 23:58 estimate said: that estimate was wrong.
-An 11-halving line search would accept lam 2^-14, for a decrease of 6e-5 of |F|.
+A line search reaching 2^-14 (14 halvings; the points between 2^-10 and 2^-14 were not measured) would see the model hold, for a decrease of about 6e-5 of |F|.
 
 | | M 192 (resampled M 320 state, scratch) | M 320 (dh610, converged) | M 384 (seed, nh 3.0140) |
 |---|---|---|---|
