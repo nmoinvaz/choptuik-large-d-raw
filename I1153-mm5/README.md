@@ -541,3 +541,46 @@ Answers to the order's reading:
 - That the M 512 Jacobian can only be formed on a plan the kernel asks for, and that the stored plan was never tested at the M 384 sigma_1 cliff in this way, is new for the reading: the M 384 Jacobian (and the M 320 one) have been formed only on the stored plan. The residual is the same on the asked plan at both M, but the Jacobian and its sigma at the asked plan were not computed. Whether the cliff between 320 and 384 depends on the plan is open; testing it is one run of `weak_dir.py` at M 384 on the asked plan (22 to 27 min).
 
 Not run: a second M 512 attempt. The f64 step takes about 47 min before failing, so a second attempt (with the plan of every segment replanned in `weak_dir.py`, a one-line change) cannot finish before the cap at 09:03 (started 08:35 at the earliest, about 50 min plus the exact-sigma step). Peak RSS of the failed run: 2.14 GB (my prediction 15 .. 32 GB was wrong).
+
+## Order (k7): M 384 on the plan the kernel asks for: sigma_1 is 1.38e-7, not 8.3e-13 (#1217; 08:34 to 10:15 UTC)
+
+Predictions pushed first (b1c1a43ce, `desk/pred_weak_k7.md`, scored at its end). `weak_dir.py --plan asked` (new option; the default is the stored plan as before) puts every segment on `Solver.plan(tol 1e-30, hmax 0.05)` after the valley replan, logs the residual on both plans, and logs the step's timing. Pilot at M 192 (both residuals 2.7786e-2, controls ok). Runs: `tools/run_weak_k7.sh`, two lanes side by side (A: M 384 on 7 threads, then M 320; B: M 512 on 11 threads), cap 10:10:27. Memory watcher `tools/k7_rss.sh` (alert only; a first version that killed above 42 GB was stopped at 09:38 and replaced, it never fired).
+
+Correction to k6: the plan `weak_dir.py` runs on is the state's plan after `Chart.replan` of the valley segment, not the meta's 2753 steps: 3112 steps at M 320, 2855 at M 384, 3894 at M 512 (asked: 3934, 3587, 5022). The k6 conclusion stands (M 512: 14336 non-finite entries on that plan, 0 on the asked plan).
+
+| M 384, state (a), D 3.0220 | stored plan (k2/k5, 14 threads) | asked plan (k7, 7 threads) |
+|---|---|---|
+| steps | 2855 | 3587 |
+| \|F\|_2 | 9.894e-13 | 9.966e-13 |
+| f64 step | 999 s | 2826 s |
+| LU pivots min..max | 3.890115207245e-5 .. 27.86914711737 | 3.890115207245e-5 .. 27.86914711737 (equal to 13 digits) |
+| sigma_exact 1..4 | 8.33e-13, 8.25e-13, 5.11e-11, 5.13e-11 | 1.377e-7, 1.393e-7, 1.697e-7, 1.701e-7 |
+| sigma_exact 5..8 | 6.10e-10, 6.13e-10, 4.72e-9, 4.75e-9 | 2.154e-7, 2.160e-7, 2.835e-7, 2.841e-7 |
+| weakest vector | centre, odd, median k 365..381 (0.95) | centre, odd, 10/50/90% k 365, 377, 381 (median 0.98 M), Delta amplitude 3.7e-13 |
+| controls | pass | pass: exact within 3x of the LU's sigma, random vector 2.1 against 100 sigma_1 |
+
+Cross-check that shares no LU (`tools/k7_cross.py`, double-double `jvp` only; `out/weak/k7_cross_M384.json`): each run's weak vectors under both plans.
+
+| vectors of | \|J x\| 1..4 on the stored plan | on the asked plan |
+|---|---|---|
+| stored run | 8.330e-13, 8.253e-13, 5.105e-11, 5.133e-11 | 1.506e-7, 1.521e-7, 1.866e-7, 1.874e-7 |
+| asked run | 4.816e-7, 4.876e-7, 6.019e-7, 6.026e-7 | 1.377e-7, 1.393e-7, 1.697e-7, 1.701e-7 |
+
+Both runs' sigma are reproduced to 1e-3 and a random vector gives 2.1; with `--mutate` (random vectors in place of the stored run's) the first control fails and the script exits 1. The two Jacobians differ by about 1e-7 on the band-edge harmonics, and the stored plan's near-null direction (8e-13) is not null on the asked plan (1.5e-7).
+
+sigma_1(M) at D 3.0220, state (a) resampled:
+
+| M | sigma_1 | plan | local slope d ln sigma_1 / d ln M to the previous row |
+|---|---|---|---|
+| 192 | 2.24e-7 | stored | |
+| 256 | 1.751e-7 | stored | -0.86 |
+| 320 | 1.517e-7 | stored (asked plan not measured: killed at the cap) | -0.64 |
+| 384 | 1.377e-7 | asked | -0.53 |
+
+Reading, for the two branches t5 wrote: the "near 1e-7" branch. The 1.8e5 drop between M 320 and 384 (k4, k5) came from running the M 320-era plan at M 384, and F532 (M, not chart, causes it) and the cliff in F534 do not stand. sigma_1 falls smoothly with M, the slope flattening, and the weakest vector stays at the band edge. The M 320 value is on the stored plan; its residual agrees with the asked plan's to 5 digits (1.6289e-3, 3112 -> 3934 steps) but its sigma on the asked plan was not measured.
+
+Not established:
+- Whether 1.377e-7 is converged in the plan. The two plans move the weak vectors' |J x| by 1.5e-7 to 4.8e-7, as large as sigma_1 itself, so a finer plan could move it again. A `jvp`-only test of the asked-plan vectors on a finer plan (tol 1e-34 or hmax 0.025) costs minutes.
+- Which segment's steps make the difference.
+- Every other M 384 sigma of this series (k2: 3.0280 2.17e-9, 3.0140 2.78e-15; the D trend of opposite sign at M 384 and 320; q384 3.0320 1.33e-8) was on the stored plan and is not evidence about the operator until redone on the asked plan.
+- M 320 and M 512 on the asked plan: both killed by the cap (exit 124) in the f64 step, M 320 after 30 min on 7 threads while the other lane held 11, M 512 after 87 min on 11 threads. Peak RSS of all weak_dir processes together 4.63 GB (predicted 8 to 30 GB).
