@@ -23,3 +23,14 @@ Reading used: pass 1 converged (`ok`, |F| below tol1, in the band of earlier pas
 ## Files
 
 - `out/lift_D<D>.jsonl`, `_points.jsonl` (pass 2 row is what `export_lowD.py` reads), `.log`; `states/`: converged states; `run.log`, `push.log`; `desk/pred_k13.md`.
+
+## Results (2026-12-11, both D ended 22:07 and 22:55 UTC)
+
+| D | pass 1 | pass 2 | lift total | final \|F\| | Delta(512) hi + lo | Delta(512) - Delta(384) | err of the 512 row | M 384 row's err |
+|---|---|---|---|---|---|---|---|---|
+| 3.1125 | 3453 s, 2 steps, 4.1e-19 | 10006 s, 4 calls | 15538 s | 2.36e-28 | 2.8271466675333254 -8.060044041996301e-17 | -6.82e-19 | 6.8e-19 | 5.5e-16 |
+| 3.11875 | 5138 s, 2 steps, 1.15e-19 | 8549 s, 4 calls | 14965 s | 3.44e-28 | 2.852146502872247 +2.1619287120136916e-16 | -4.27e-19 | 4.3e-19 | 3.6e-16 |
+
+Pass 2 of both ended by the floor rule (`|F|` below 1e-25 and a step cut it by less than 10x). `out/lift_D<D>_points.jsonl` holds the pass 2 rows
+as export_lowD reads them; `states/lift1231_D<D>_M512.npz` is the pass 2 state, `lift1231_p1_...` the pass 1 state. Both lanes together peaked at 9.82 GB
+RSS and 1600% CPU (`out/mem.log`). Forecasts and their scores: `desk/pred_k13.md`.
