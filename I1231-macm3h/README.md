@@ -11,3 +11,10 @@ dh370's points: pass 1 M 512 |F| 4.1e-22 (2063 steps, 40548 s); pass 2 stopped b
 - So neither a horizon-series ks nor a node at x0/2 or 0.95 (already there: nodes 0.000313 .. 0.95, 19) applies; the series tails are far below. The "failure" is the acceptance rule. Smallest pivot at M 512 pass 1: 6.8e-5 (M 384: 8.5e-5), far from the 1e-9 of D 3.04315: no tilted chart.
 
 Result (2026-12-10 20:08-21:30 UTC): points row |F| 1.767e-28, Delta 2.7733107040822076 + -1.17304911e-16, Delta(512) - Delta(384) = -3.78e-18, 900 steps, 4911 s, peak RSS 5.67 GB (row) / 5.41 GB (watcher). desk/predict_D3.1_M512.md, desk/result_D3.1_M512.md.
+
+## 2. D 3.1 M 512 and D 3.175 M 384 (rows by the tool); D 3.35 M 320 stopped; D 3.06875 M 512 pass 2
+
+- D 3.175 M 384 (tag lift1231n): pass 1 and pass 2 (re-planned) rows in out/lift_D3.175_M384_points.jsonl, |F| 1.8e-27, Delta 3.0333229496269682 - 1.5347839385577e-16, change from M 320 -1.10e-19, desk/result_D3.175_M384.md.
+- D 3.35 M 320 from dh170's M 256 state: stopped by the 10x rule, |F| 3.0e-8 -> 2.64e-8 (call 1 lam 0.125), block 15 (last node 0.9 to the horizon series), desk/result_D3.35_M320.md. Rerun with node 0.95 (macm3f recipe) queued, desk/predict_D3.35_M320_node095.md.
+- D 3.06875 M 512 pass 2 (re-planned) row, tag lift1231p: |F| 1.352e-29, 2348 steps, Delta 2.610334178842134 + 7.910666087049957e-17, Delta(512) - Delta(384) = -1.6985e-15; first run no row (my watcher killed the lift 17 min into the final evaluation), the row came from a resume (--it_max=1) on 2026-12-11 07:43-09:52 UTC. desk/result_D3.06875_M512_pass2.md. Tools: tools/watch_pid.py (stand-in stop rules for a running lift), tools/r_point.sh, tools/chain*.sh.
+- The D 3.1 M 512 start-plan row's label caveat: the table treats it as pass 1 only; its default two-pass row is queued (desk/predict_D3.1_M512_pass2_v2.md).

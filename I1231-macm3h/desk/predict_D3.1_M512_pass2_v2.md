@@ -1,0 +1,4 @@
+# Prediction, revised for D 3.1 M 512 two-pass (written 2026-12-11 07:43 UTC, before its start; replaces predict_D3.1_M512_pass2.md)
+Lesson of D 3.06875 M 512: pass 2 re-planned to 2348 steps from 1672 in pass 1 and its calls ran 7250-7612 s, 1.9x the cost model (steps x M^2 x 6.6e-6 s). For this state (900 steps in the start-plan row) the re-plan may add steps (x1.4 as there: 1260).
+- Pass 1: one call + evaluation about 3000 s (2400-4500); pass 2 steps 1260 (900-1600), calls about 4000 s each (2500-5000); 3 calls (as D 3.06875: the floor rule fired at call 3); the row at about 15000 s (9000-22000); limit 8 h = 28800 s. Peak RSS 4.5 GB (4-6).
+- Row |F| 2e-28 (1e-28 to 1e-27); converged true (95%); Delta 2.7733107040822076 + -1.173049e-16 (change from the start-plan row below 1e-20). Stall above 1e-25: 5%.
