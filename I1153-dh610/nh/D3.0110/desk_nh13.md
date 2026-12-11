@@ -73,3 +73,6 @@ Forecast for call 5, written 07:39 UTC (call 5 ends ~07:58): c from 10 to 2e4 gi
 
 Call 5 (07:37:30 to 07:58:45 UTC, 1275 s): |F| 1.51e-6 -> **7.56e-10** (forecast 1e-9, range 2e-11 to 5e-8: **hit**; cut 2.0e3). c5 = 7.56e-10 / (1.51e-6)^2 = 332 (c: 453, 4.9, 10.7, 655, 332). Delta 2.0803005935 (dDelta -9.3e-10; forecast range of the converged value 2.08029798 to 2.08030265: inside, +2.4e-7 above central).
 Forecast for call 6, written 08:00 UTC (ends ~08:20): c 332 gives 1.9e-16; c 10 to 2e4 gives 6e-18 to 1e-14: **2e-16 (6e-18 to 1e-14)**, so 1e-20 is not met at call 6 (p 0.9); call 7 then ~1e-30 or the floor (the 3.01125 floor was 1.8e-22 at call 5). Converged at call 7 p 0.8, at call 6 p 0.1, later p 0.1.
+
+Call 6 (07:58:45 to 08:20:22 UTC, 1297 s): |F| 7.56e-10 -> **1.02e-15** (forecast 2e-16, range 6e-18 to 1e-14: **hit**; cut 7.4e5). c6 = 1.02e-15 / (7.56e-10)^2 = 1.8e3 (c: 453, 4.9, 10.7, 655, 332, 1.8e3). Delta 2.0803005935357 (dDelta +4.0e-13). Not below 1e-20: call 7 runs.
+Forecast for call 7, written 08:22 UTC (ends ~08:43): c 332 to 2e4 gives 3.5e-28 to 2e-26, the residual floor of the replans being 2e-29 to 6e-28: **2e-27 (1e-29 to 1e-25)**, converged (|F| < 1e-20) p 0.9. Then the replan on the converged state's own plan (2 calls p 0.6; floor 5e-29, 1e-29 to 1e-27 as item 11).
