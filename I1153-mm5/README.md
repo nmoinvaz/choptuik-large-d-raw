@@ -143,3 +143,38 @@ Predictions scored (`desk/pred_weak.md`):
 | 4 | F overlap 3e-4 .. 3e-3 | at the random level 0.002 .. 0.005; uninformative |
 | 5 | M 320: same kind, sigma_1 larger by 50 (10 .. 1000), overlap below 0.3 | same kind: right; ratio at least 2e8: wrong; overlap with single vectors 0.05 .. 0.53, subspace share 0.39 .. 0.67: wrong |
 | 6 | controls | (a), (b) pass at M 192 and M 320, mutation fails; the dense-SVD control was dropped (the nh chart's h, hp fail set_tilt below M 192); (a) fails at M 384 for the reason above |
+
+## Order (g): the weak directions of J at the rn M 384 seed and at dh610's converged rn M 384 state, D 3.022 (2026-12-11 01:00 to 01:50 UTC; no Newton loop)
+
+Predictions `desk/pred_weak_rn.md` (01:00, before any run). Runs: `tools/run_weak_rn.sh` (A then B, w 8, 24 iterations, 14 threads), results `out/weak/rn_{seed,conv}_D3.0220_M384.{json,log}`,
+vectors `*_X.npz`; `tools/weak_same.py` (shares of A's vectors in B's span; `out/weak/same_seed_conv.txt`, with its row-permutation control).
+A = `states/seed_rn_D3.0220_M384.npz` (M 320 state of D 3.022 resampled, empty above k = 320; |F|_2 1.68e-3). B = `inputs/spectra/rn384_D3.0220_M384.npz`
+(dh610's converged state, raw I1153-dh610/rn384, aff3e979; |F|_2 9.9e-13). Both K 20, same chart. No converged nh M 384 state exists.
+
+| | A: rn seed | B: rn converged | nh seed, D 3.0140 (order (f)) | nh M 320, D 3.0140 (order (f)) |
+|---|---|---|---|---|
+| smallest f64 pivot | 3.9e-5 | 3.9e-5 | 5.9e-11 | 2.6e-5 |
+| sigma_j exact \|J x_j\|, j = 1..8 | 8.32e-13, 8.32e-13, 5.14e-11, 5.15e-11, 6.14e-10, 6.15e-10, 4.75e-9, 4.78e-9 | 8.33e-13, 8.25e-13, 5.11e-11, 5.13e-11, 6.10e-10, 6.13e-10, 4.72e-9, 4.75e-9 | 2.1e-15 .. 3.3e-15 (the f64 floor) | 6.0e-7 .. 1.1e-6 |
+| sigma_j, LU, j = 1, 2 | 7.80e-13, 7.84e-13 | 7.71e-13, 7.78e-13 | 7e-21, 2e-20 | same as exact |
+| where | centre block, odd field, 100%; k 313 .. 381; Delta comp below 4e-9 | same | same | same, k 295 .. 315 |
+| control (a) LU against exact within 3x / (b) random \|J r\| = 2.1 against 100 sigma_1 = 8.3e-11 | ok / ok | ok / ok | FAIL / ok | ok / ok |
+| span of the 8 in \|dz\|^2 | 3e-6 | 0.98 | 1.000000 | 0.29 |
+| wall | 1611 s | 1337 s | 1488 s | 726 s |
+
+- A and B have the same weak subspace: the share of each A vector inside B's 8-dim span is 0.9988 .. 0.9998 (a random unit vector: 1.5e-4; B's rows permuted: 0.0000, as the control requires),
+  and the sigma agree to 1% (the pairs are degenerate, so single vectors mix: diagonal overlaps 0.49 .. 0.97). Seed construction (the empty band above k = 320, F of 1.7e-3 against 1e-12) changes
+  nothing at the 1% level. J at these directions is a property of the operator at M 384 on this chart, not of the state.
+- The sigma are not null: 8.3e-13 is 270 times the f64 floor of 3e-15 (control (a) passes). They are 6 orders below nh's M 192 and M 320 (6e-7 .. 1e-6; rn at M 320 or M 192 not measured: the smallest pivots 2.6e-5 and
+  3.9e-5 are no proxy, as 5.9e-11 was not at nh). The nh seed's eight directions are at least 270 times weaker still than rn's lowest (bound by the floor).
+- The identity dz.x_j = -F.u_j / sigma_j that held to 1% at M 192 and M 320 does not hold here: A: dz.x_1 = 0.002, prediction -1.1e5; B: -1.3e-7 against -4.8e-5. Unexplained. The f64 step
+  satisfies J dz = -F to 5e-5 of |F| (printed as 0.0000 in order (e)), so it is not exact in these directions. Not pursued.
+- A's f64 step has 3e-6 of its squared length in the 8 and its length is 6.3: for rn the weak directions are not what sets the step. For B the f64 step (2.6e-7) lies 98% in them, from F at its floor.
+
+Predictions scored (`desk/pred_weak_rn.md`):
+| # | prediction | result |
+|---|---|---|
+| 1 | A sigma_1 3e-7 .. 3e-6 (80%), null 10% | wrong: 8.3e-13, neither the range nor null |
+| 2 | B sigma_1 3e-7 .. 3e-6 (75%), B resembles A | wrong in size (8.3e-13); right that B = A (1%) |
+| 3 | LU = exact within 3x; F.u at or below the random level | right (LU 6% below exact); F.u/|F| 5.6e-5 and 1.6e-5 for the first two at A: 100 times below random |
+| 4 | controls | (a), (b) pass at A and B; the overlap control fails when it should |
+Outcome table: no row covered "both weak but not null and equal"; the nearest, "null / null, M 384 itself", is right in kind (state-independent, M-driven) and wrong in size (not at the floor).
