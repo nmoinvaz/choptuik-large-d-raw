@@ -153,4 +153,6 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1239
   control `--mutate=offset` (`mutate_offset.log`, exit 1). `pr3/`: `newton_qd_check.py` (`newton_qd.log`, exit 0: far
   bit for bit; F, all and sel within their bounds, but all and sel did not converge in either engine, against the
   prediction); control `--cases=far,sel --mutate=state` (`mutate_state.log`, exit 1 from far only: in sel the mutated
-  run also stops without converging, so the control does not fire there).
+  run also stops without converging, so the control does not fire there). `pr3/diag/`: the cases all and sel again with the
+  Python iteration's directions in both engines (`pybasis.py`, `pybasis_all_sel.log`, exit 0): neither converges there
+  either, so multisolver's basis is not why they stop.

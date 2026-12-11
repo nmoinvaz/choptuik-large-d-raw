@@ -1,0 +1,11 @@
+run_with_driver: hpkernel.driver from /Users/nathan/Source/choptuik-wt-1239s-d3/hp/python/hpkernel/driver.py, kernel /Users/nathan/Source/venv-1239s/lib/python3.14/site-packages/hpkernel/__init__.py
+pybasis: _weak_rust disabled, the directions come from the Python iteration in both engines
+all : py 3 steps, conv False, Delta 1.78123968193093307, last dz 1.8e-13 (129.9 s); rust 4 steps, conv False, last dz 4.5e-13 (178.4 s); Delta_rust - Delta_py -2.3e-14 (bound 4.5e-12): within the bounds
+    py lam [0.0625, 1.0, 0.25, 0.0]
+    rust lam [0.125, 1.0, 0.5, 0.0625, 0.0]
+    py modes ['all', 'full', 'full', 'full'], rust modes ['all', 'full', 'full', 'full', 'full']
+sel : py 0 steps, conv False, Delta 1.78123968193094129, last dz 7.0e-13 (87.0 s); rust 0 steps, conv False, last dz 0.0e+00 (101.0 s); Delta_rust - Delta_py +0.0e+00 (bound 7.0e-12): within the bounds
+    py lam [0.0]
+    rust lam [0.0]
+    py modes ['sel'], rust modes ['sel']
+PASS: every case within its bounds

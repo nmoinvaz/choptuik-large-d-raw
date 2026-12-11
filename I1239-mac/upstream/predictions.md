@@ -73,3 +73,8 @@ and sel, with the directions from the Python iteration in both engines (pr3/diag
 basis these cases had before #1255. If the multisolver basis is the cause, both cases converge in both engines here.
 Prediction: p 0.5 that both converge; otherwise both stop as in the run, and the cause is in the cases themselves (the
 removed directions or tol_dz), not in the basis.
+Result (2026-12-11 01:05 UTC, pr3/diag/pybasis_all_sel.log, exit 0): with the Python iteration's directions neither case converges
+either. all: py 3 steps (lam 0.0625, 1, 0.25, then refused), rust 4 (0.125, 1, 0.5, 0.0625, then refused), Delta
+within 2.3e-14; sel: both refuse the first step, as in the run. So multisolver's basis is not the cause: from this
+start the deflated phases do not converge in either engine with either basis, and the sel case cannot tell a broken
+run from a good one, since its reference stops at step 0.
