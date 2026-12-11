@@ -388,3 +388,55 @@ sigma_1 against D, all exact |J x_1| at M 384 (the first row from order (g)/(h),
 - Discrepancy: q384_D3.0320_M384.npz is not converged to the floor. |F|_2 is 2.7e-7 and the f64 step is 1.2e-5 (the designed state has 1.1e-14 and 3e-9; the 3.04315 state 3e-16 and 3e-14). sigma is the Jacobian's at that state, so it is a valid reading at that point, but the state is a stored non-fail output that has not reached the floor. Which of the sigma_1 differences are from that residual is not tested. Controls (a) and (b) pass on both.
 - Not done: the stored designed states at 3.0240 and 3.0260 and the fixed-tilt 3.0330/3.0360/3.0380 (about 20-35 min each) would fill the curve; not asked.
 - Overran the 45-min cap: both runs started 05:11, the second ended 06:11 (its f64 step took 1702 s against 975 s for the first).
+
+## Order (k3): sigma_1 below D 3.022 at M 320, its law, and the 3.0115r vector (#1217; 06:14 to 06:51 UTC, no Newton loop)
+
+Predictions pushed before the first run: `desk/pred_weak_k3.md` (b9a7ac640), scored at its end. Tool and settings of (h)-(k2): `weak_dir.py --w 8 --threads 14`, exact sigma = |J x_j| (double-double jvp); runs `tools/run_weak_k3.sh` (deadline 09:12:34, not reached), outputs `out/weak/k3_*.{json,log}`, `_X.npz`. Inputs are dh610's stored states (extracted from origin/main, sha1 in `inputs/k3/SHA1S.txt`):
+`I1153-dh610/march/mqfr_D3.0200_M320.npz`, `I1153-dh610/nh/D3.015/nh3150r_D3.0150_M320.npz`, `I1153-dh610/nh/D3.0115/nh3115r_D3.0115_M320.npz`. All three are converged (|F|_2 6e-28, 1.6e-28, 6.4e-28). Controls (a), (b) pass at all three.
+
+### sigma_1..4 and the weakest vector
+
+Centre = the two centre blocks; "block 0" is the odd centre field, which I take to be dh610's p1 (the two list the same top harmonics at 3.0115r). Delta is the unit vector's Delta amplitude.
+
+| D | state | sigma_1 | sigma_2 | sigma_3 | sigma_4 | weakest vector: block, top harmonics k | Delta amplitude |
+|---|---|---|---|---|---|---|---|
+| 3.0220 | mq (order (h)) | 1.516e-7 | 1.529e-7 | 2.121e-7 | 2.129e-7 | centre, block 0: 313, 311, 315 | 7e-13 |
+| 3.0200 | mqfr | 2.134e-7 | 2.136e-7 | 2.821e-7 | 2.863e-7 | centre, block 0: 309, 307, 305 | 5e-12 |
+| 3.0150 | nh3150r | 5.100e-7 | 5.127e-7 | 6.840e-7 | 6.886e-7 | centre, block 0: 311, 313, 309 | 1e-10 |
+| 3.0140 | nh3140r (h) | 5.998e-7 | 6.036e-7 | 7.827e-7 | 7.873e-7 | centre, block 0: 309, 311, 307 | 6e-10 |
+| 3.0130 | nh3130r (h) | 7.085e-7 | 7.179e-7 | 9.099e-7 | 9.174e-7 | centre, block 0: 313, 315, 311 | 7e-10 |
+| 3.0125 | nh3125r (h) | 7.657e-7 | 7.727e-7 | 8.662e-7 | 9.713e-7 | centre, block 0: 315, 313, 311 | 2e-9 |
+| 3.0120 | nh3120r (h) | 8.227e-7 | 8.331e-7 | 8.343e-7 | 1.078e-6 | centre, block 0: 57, 55, 63 (low k) | 5.3e-6 |
+| 3.0115 | nh3115r | 7.793e-7 | 9.355e-7 | 9.464e-7 | 1.141e-6 | centre, block 0: 63, 57, 55 (low k) | 5.24e-6 |
+
+Every vector is 1.000000 centre (nodes 1.4e-7 .. 1.5e-7 of the squared norm, horizon 1e-10 .. 5e-10) except the two low-k ones (nodes 5e-6, horizon 3e-9). In the first six rows sigma_1 is the band-edge family (k 285 .. 317 of M 320). Its sigma_2 is its partner at the same k (the pairs are within 1%). At 3.0120 and 3.0115 the weakest is the low-k vector. (The Delta amplitudes of 3.0140 .. 3.0125 are from the sqrt of the stored section energy of order (h)'s vector 0; those of 3.0220 .. 3.0150 are the same.)
+
+### Does sigma_1 keep falling below 3.022? No
+
+sigma_1 rises 5.4 times from 3.0220 to 3.0120 (1.52e-7 to 8.23e-7), and at 3.0115 it is 7.79e-7, below 3.0120's: the weakest direction changes from the band-edge family (rising toward D = 3) to the low-k family with a Delta part (falling toward D = 3), and the crossing is between 3.0125 and 3.0120.
+
+### Laws (`tools/k3_fit.py`, through `solver/proof/la.py` lstsq, equal weights in log10 sigma; the rms is the scatter of the points about the fit, not an uncertainty)
+
+Power: log10 sigma = a + p log10(D - 3). Exp: log10 sigma = a + b / (D - 3), sigma = exp(-c/(D - 3)) with c = -b ln 10.
+
+| set | points | power: p, rms | exp: c, rms | rms ratio exp/power |
+|---|---|---|---|---|
+| sigma_1, all | 8 (3.0220 .. 3.0115) | -2.67, 0.038 dex | -0.041, 0.058 dex | 1.5 |
+| sigma_1, without 3.0125 | 7 | -2.66, 0.040 dex | -0.041, 0.062 dex | 1.5 |
+| band-edge family, smallest sigma | 8 | -2.78, 0.021 dex | -0.043, 0.043 dex | 2.0 |
+| low-k family, smallest sigma | 5 (3.0140 .. 3.0115) | +1.25, 0.0002 dex | +0.016, 0.0010 dex | 5 |
+
+(The order asked for 7 points; the list in the order gives 7 only without 3.0125, so I fit both.)
+
+- sigma_1 as one function: the power law is the better of the two, by a factor 1.5 in rms, and neither is adequate: the residuals of the power fit are -0.037, 0.001, 0.046, 0.037, 0.023, 0.011, -0.005, -0.078 dex (D from 3.0220 down), a hump, up to 0.078 dex (19%). The cause is the crossing of two families, so sigma_1 is not one law.
+- The band-edge family rises toward D = 3, as (D - 3)^-2.8 (power) or with c = -0.043 (exp, so not a vanishing exp(-c/(D - 3)): c is negative). Neither is a law that goes to zero: this family is not the near-singularity.
+- The low-k family (Delta part about 5e-6) is the one that falls: power (D - 3)^1.25 fits 5 points to 0.0002 dex (0.05%), exp(-c/(D - 3)) with c = 0.016 to 0.0010 dex. Both are below 0.3%, and the points span only a factor 1.22 in D - 3 (0.0140 .. 0.0115), so the data prefer the power law by a factor 5 in rms but do not decide it. The linear-in-D line of order (h) (zero near 3.003) is a third fit I did not run through la. Post hoc: not predicted. Its extrapolation (not measured): sigma_low = 1.09e-6 at 3.0150 (it should then be rank 9 and so not in the 8, as observed: no 3.0150 vector has median k below 150), 6.5e-7 at 3.0100, 2.7e-7 at 3.0050.
+- All at M 320. At M 384 sigma_1 of the same band-edge family is far lower (orders (g), (j), (k2)): these are the M 320 laws.
+- Controls: planted noiseless power and exp data on the same D are fitted by their own model to 3e-16 dex and by the other to 0.02 and 0.05 dex; `--mutate` (sigma permuted over D) raises the power rms from 0.038 to 0.238 dex and the script exits 0.
+
+### Is the 3.0115r weakest vector dh610's p1 k 63? Yes, to rounding
+
+`tools/k3_vec.py`: my X (28161 x 8) against dh610's stored `_weak.npz` of `nhd3115r` (raw I1153-dh610/nh/D3.01125/diag/), both unit columns of the same layout. |cos| of vector 0 with vector 0: 1 - 7e-15, the same for the next five (1 - 3e-14, 4e-14, 1e-10, 2e-12, 2e-6), the off-diagonal cosines are at most 8e-4 (vectors 5 and 6, a degenerate pair), vector 7 is 1 - 1e-4. The Delta amplitude is 5.237060e-6 in both (dh610's log: 5.24e-6) and sigma_1 7.793351e-7 against 7.793351e-7. The largest unknowns are the same: block-0 unknowns 197 and 198 (0.677 and 0.674 of the unit vector), then 201, 194, 202, 200. Mutation (my centre block reversed): the diagonal cosines fall to below 1e-3 and the script exits 0.
+So the normalization is the same here (unit 2-norm of the z vector), not different. This is not an independent check: both are the same weak-subspace code (`hpkernel.driver.weak_subspace`) on the same state and Jacobian, so it shows only that the state and the iteration reproduce, which they do to 1e-14.
+
+Predictions scored in `desk/pred_weak_k3.md`: all five right (the 0.02 allowance in 4 by 0.0001).
