@@ -23,11 +23,19 @@ M, D, K = int(meta["M"]), float(meta["D"]), len(meta["nodes"])
 ch = pilot.Chart(zh, zl, meta, thr, 0.00145, 5.5, 0, 1e-30, 0.05, segs_t, iv, log)
 ch.replan(zh, zl, 1e-30, 0.05)
 s = ch.s
+if arg("--plan", "stored") == "asked":   # every segment on the plan the kernel asks for (order k7); the default keeps the state's stored plan outside the valley
+    stored_steps = sum(len(g) - 1 for g in ch.segs)
+    r0 = s.residual(zh, zl); F0 = np.asarray(r0[0]) + np.asarray(r0[1])
+    plan = [list(g) for g in s.plan(zh, zl, 1e-30, 0.05)]
+    s.set_segs(plan); ch.segs = plan
+    r1 = s.residual(zh, zl); F1 = np.asarray(r1[0]) + np.asarray(r1[1])
+    log(f"plan asked for every segment: {stored_steps} -> {sum(len(g) - 1 for g in plan)} steps; |F|_2 stored plan {np.linalg.norm(F0[np.isfinite(F0)]):.4e} (non-finite {int((~np.isfinite(F0)).sum())}), asked plan {np.linalg.norm(F1[np.isfinite(F1)]):.4e} (non-finite {int((~np.isfinite(F1)).sum())})")
 n = len(zh)
 log(f"{os.path.basename(state)} M {M} D {D} K {K} unknowns {n}")
 dh, dl, Fh, Fl, pmin, pmax, info = newton_step(s, zh, zl, "f64")
 F, dz = np.asarray(Fh) + np.asarray(Fl), np.asarray(dh) + np.asarray(dl)
 nF = float(np.linalg.norm(F))
+log(f"step timing (s): " + " ".join(f"{k} {info[k]:.0f}" for k in ("t_call", "t_res", "t_jac", "t_fill", "t_lu", "t_solve")))
 log(f"f64 step done: t_call {info['t_call']:.0f} s, pivots {pmin:.2e}..{pmax:.2e}, |F|_2 {nF:.4e}, |dz| {np.linalg.norm(dz):.4e}")
 jv = lambda v: np.asarray((lambda r: np.asarray(r[0]) + np.asarray(r[1]))(s.jvp(zh, zl, np.ascontiguousarray(v), np.zeros(n))[:2]))
 
