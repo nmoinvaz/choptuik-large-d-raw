@@ -424,3 +424,7 @@ Forecasts (median, range):
 - Line: the no-decrease down to 2^-10 reproduces: P 0.9; the best |F|_2 is within 1% of the start: P 0.8.
 - Unfrozen max|F| at the best point is within 3x of the frozen max|F|: P 0.7 (it equals the start's 4.8e-3 at a point that did not move).
 - Block with the largest |F_b + (J dz)_b| / |F_b|: block 21 (horizon) P 0.35, 7 P 0.25, 6 P 0.15, other 0.25.
+
+## block_multi M 384 result (19:33 UTC, unit i1153bmu, rc 0)
+
+Step 7426 s (forecast 6000, range 4000-9500: in range). |F| 1.1595e-2, |dz|_2 143.45, max|dz| 33.8515 (matches the logged value; dz equals block_split's to 0.0; block 21's part equals its dz_h to 0.0). **Edge mode driven by block 7.** Shares of the k >= 0.9 M energy (23.92): block 6 0.2351, block 7 1.8766, block 21 0.0005, rest 0.0115; of the 0.8-0.9 M energy (23.03): 0.3221, 1.6415, 0.0005, 0.0202. Cross terms sum_(i!=j) <dz_i, dz_j> / |dz|^2 = -0.5593 (blocks 6 and 7 partly cancel). Top two order bins (k 307-383): block 7 holds 36.6 and 46.9 of the dz totals 22.7 and 25.0. Forecast P(block 6 alone > 0.5) 0.40: no. t5's 19:30 report was sent twice; the first send timed out at 95 s and the second too, so receipt is unconfirmed (hc read also unavailable).
