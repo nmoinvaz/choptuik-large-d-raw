@@ -1307,3 +1307,36 @@ Predictions against results:
 | total wall | 20000 s (17500 to 24500) | 20007 s in the process, 5:33:31 |
 | peak RSS | 7 GB (5 to 10) | 6.92 GB |
 P(rule 2 met) 35%: not met. The ratio part was met, the contraction part was not.
+
+### S14 registration (2026-12-11 20:33 UTC, before the run; t5's order after S13)
+Question: is the S13 plateau (|r|/|b| 8.5e-4 flat, contraction 0.9934, the same for the f64 and the equilibrated factor) the f64 columns against the dd jet, or the factor path? Test `t_KD` in `s9_check.py` (new, with `Solver.matvec_cols_c`, `model_c::matvec_blocks_c`: K z in double-double from the saved blocks, summed in the order of the layout, one thread; a test-only function, no multidouble change). The saved K of S13 (`K_M256_kplan.npz`, hash-checked against the state and plan), f64 factor (equil 0), x0 = solve(b), then x += solve(b - K x) with K x in dd, up to 8 residuals (refinements 0..7, stop at |r|/|b| <= 1e-24). The jet path's numbers are S13's `K_f64` (`--kref`). Then |K dx - J_jet dx| / |J_jet dx| for dx the first correction of the K path (J dx = b minus the jet's residual along dx), and for x0 as well when under 1500 s have elapsed. Cap 1 h, 2 threads (cores 10, 11, nice 10), `--threads=2`; the AC75d counts run on cores 0 to 9.
+Unit checks at M 32 (`--kdense=1`, K_M32.npz): the dd matvec against the dense dd Jacobian times x0 within 1e-11 relative (f64 entries; the entry rounding sets it); control: the largest entry of a block times (1 + 1e-6) moves K x by more than 1e-12. The K path at M 32 must reach the floor in few steps.
+Reading (t5's):
+1. K path reaches |r|/|b| < 1e-12 while the jet path stalls at 8e-4: the f64 columns are the cause.
+2. Both stall at the same level: the cause is in the factor path.
+3. Anything in between: report and wait.
+Predictions (mine; 90% ranges):
+| item | prediction | range |
+|---|---|---|
+| K path reaches 1e-12 | P 70% (reading 1) | |
+| \|r0\|/\|b\| of the K path | 1e-8 | 1e-12 to 1e-3 |
+| K path contraction | 1e-3 | 1e-6 to 0.5 |
+| \|K dx - J dx\| / \|J dx\| (first correction) | 1e-4 | 1e-8 to 1e-1 |
+| load of K | 60 s | 10 to 200 |
+| one dd matvec | 8 s | 2 to 40 |
+| one solve | 15 s | 5 to 60 |
+| one jet residual at 2 threads | 1100 s | 600 to 1800 |
+| total wall with one jet vector | 1500 s | 1000 to 2600 (cap 3600) |
+| peak RSS | 6 GB | 4 to 8 |
+Basis: the jet path's two factors (pivot ratios 1.05e13 and 8.2e6) gave the same residuals to 4 digits, so the factor's own error is not what the jet refinement sees: it sees the difference between K and the jet's J, which a factor of K cannot remove. If K's f64 entries carry that difference, the K path, whose operator is K itself, contracts at the factor's own backward error. P(reading 1) 70%; the 30% is a bug in the columns (an entry that differs by more than rounding) or a factor error as large as K's own rounding, which would stall both.
+
+### S14 result (run 2026-12-11 21:20:04 to 21:47:00 UTC, exit 0 in 26:55, peak RSS 4.68 GB, 2 threads on cores 10, 11; raw `s14/`)
+Code `wip/i1236` ba389ebe (7c1f0280 Rust, ba389ebe `s9_check.py`), build in `venv-s13` (47 min on 2 threads). Same K, factor and state as S13's f64 variant (pivots pmin 6.870e-5, pmax 7.232e8, ratio 1.053e13, as before). Unit checks at M 32 (`--kdense=1`): dd matvec against the dense dd Jacobian 2.5e-12 relative (f64 entry rounding times the cancellation of |J||x| against |Jx|, about 2e4 there; limit 1e-11), control (a block entry x (1 + 1e-6)) moves K x by 1.9e-7, K path reaches 2e-28 in 1 refinement: PASS.
+| path | \|r\|/\|b\| after refinements 0 to 7 | contraction |
+|---|---|---|
+| K path (b - K x, K's f64 entries, dd sums) | 4.45e-8, 4.90e-12, 3.95e-16, 3.63e-20, 1.74e-22, 1.46e-22, 1.46e-22, 1.85e-22 | 8.8e-3 geometric mean over all 7 steps; 1.1e-4, 8.1e-5, 9.2e-5 over the first three (cuts 9.1e3, 1.2e4, 1.1e4), then flat at 1.5e-22 |
+| jet path (S13 f64) | 8.48e-4, 5.63e-4, 2.47e-4, 3.36e-4, 4.64e-4, 5.72e-4, 6.85e-4, 8.10e-4 | 0.9934 |
+|K dx - J_jet dx| / |J_jet dx| for dx the first correction of the K path: 1.003 (|dx| 30.4, |J dx| 2.58e-5; one jet, 747 s). The second vector (x0) was not run: 1617 s had elapsed when it would start, over the 1500 s budget set before the run.
+Reading 1 is met: the K path is under 1e-12 after 2 refinements (4.9e-12 after 1) while the jet path sits at 8e-4. The f64 columns are the cause; the factor path is not. The K path's floor, 1.5e-22 (not the 1e-24 of t_K), is the dd rounding of the sums |K||x|.
+What the 1.003 says: K dx and J_jet dx differ by as much as J dx itself. The bound eps |K||dx| with |K| at least pmax = 7.2e8 gives 2.4e-6 against the observed 2.6e-5, same order within a factor 10 (|K| is larger than pmax). So the difference is of the size of f64 rounding of K's entries. A solve with K therefore differs from a solve with J by O(1) in this direction: K is numerically singular at f64 entries at this M and plan. This is my reading of the numbers, not a separate test.
+Predictions against results: K path reaches 1e-12: yes (P 70%). |r0|/|b| 4.4e-8 (pred 1e-8, in range). Contraction 8.8e-3 (pred 1e-3, in range; 1e-4 per step before the floor). |K dx - J dx|/|J dx| 1.003 (pred 1e-4, range 1e-8 to 1e-1): MISSED, far above. Load plus factor 53.7 s (pred 60 for load; the factor alone was not timed apart; range 10 to 200 ok). One dd matvec 3 s (pred 8, in range). One solve: under 3 s (pred 15, range 5 to 60): missed low. One jet residual 747 s (pred 1100, in range). Total 1615 s (pred 1500, in range). Peak RSS 4.68 GB (pred 6, in range). The first residual line came 13 min after the load: the rhs (a jet) and x0 took 770 s, which I had counted inside the "jet" row only once.
