@@ -45,3 +45,19 @@ so the dd evaluation floor is 1e-29 to 1e-27 and quadratic convergence stops the
 Where mine and t5's differ: the floor level (5e-28 against 5e-40) and so the call count (4 against 3). The measurement decides.
 
 t5 agrees (hc after 16:4x): the floor is my 5e-28 (1e-29 to 1e-26), and call 4 as the floor check ends about 07:30 UTC 12 Dec.
+
+## RESULT of call 3 (state 3 at 23:42:50 UTC 11 Dec)
+| item | t5 | mine | measured |
+|---|---|---|---|
+| \|F\| after call 3 | at the floor | 5e-28 (1e-29 to 1e-26) | 4.2015e-28: both hit; cut 4.1e6 from 1.7067e-21 |
+| max\|dz\| | 1e-20 or less | 1e-21 (1e-23 to 1e-17) | 2.637e-19: t5 missed (26x over), mine inside the range, 260x over the central; lam 1, min pivot 4.27e-5 |
+| \|dDelta\| | under 1e-20 | 1e-20 (1e-23 to 1e-17) | -3.4355e-23: both hit |
+| wall of call 3 | | 25.5 ks (about 00:00 UTC) | 25473.1 s call, ended 23:42:50: hit (a call from the resume: 16:36:57 + 25.5 ks) |
+Delta after call 3 = 2.4332179889879445332614682581099220504280844950169; Delta(call 3) - Delta(call 2) = -3.4355e-23;
+Delta(512) - Delta(384) = -8.57763396823555011916577e-13 (call 2: -8.577633967891997e-13). This is a change between resolution levels, not an error bar.
+The floor rule does not end the run: the cut is 4e6 (above 10x). Call 4 is the floor check. Checkpoint 1000098 bytes, 23:42:50 UTC, sha256 73ca91abc9791910...; RSS 3.5 GB (row), sampler 3.14 GB.
+
+Forecast for call 4 (written 23:4x UTC, call 4 ends about 06:48 UTC 12 Dec, cap 08:36:57):
+1. |F| after call 4: 2e-28 (1e-28 to 1e-27), cut under 10x (85 percent): the floor rule ends the run at call 4. mm5's M 512 at D 3.04315 went 1.09e-27 -> 2.21e-28 (cut 5) on the same rule.
+2. max|dz| of call 4: 3e-20 (1e-22 to 1e-18) (the call 3 value 2.6e-19 shrinks by the rounding-noise floor), under the 1e-12 guard.
+3. |dDelta| of call 4: 1e-24 (1e-27 to 1e-22). Delta(512) - Delta(384) stays -8.5776339682e-13 to 10 digits.
