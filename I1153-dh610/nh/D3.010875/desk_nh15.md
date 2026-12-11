@@ -1,0 +1,25 @@
+# D 3.010875 (M 320, nh chart, step 1.25e-4 from 3.0110): forecasts, written before the build (10:20 UTC 11 Dec 2026)
+
+Order (t5, 09:51 UTC): 3.01075 stopped at the gate after call 3 (|F| 9.15e-3 -> 5.33e-3, a cut of 1.72 < 3x), so halve the step: D 3.010875, the parabola seed through 3.0110r, 3.01125r and 3.0115r, the same recipe (`--delta0 quad --hold_k 60`) and stop rules (gate 1.5e-2 on the start; it_max 8; floor_cut 10; gate 1e-3 after 3 calls; 6 h), then the last-D replan on its own plan.
+Spacings 1.25e-4, 3.75e-4, 6.25e-4: P3 = 2.93e-11 (3.0110: 1.25e-10; 3.01075: 9.375e-11). Delta at 3.01075 is not converged (2.0764186114 after 3 calls, |F| 5.33e-3), so no gap is taken at 3.01075.
+
+## The two Delta extrapolations (from the converged 3.0115r, 3.01125, 3.0110)
+
+1. The parabola: Delta0 = **2.0783652208** (2.078365220781720854).
+2. The exponent extrapolation: the gap L - formula_L by midpoint, -0.004846 (3.011375), -0.005016 (3.011125), widening about 0.75 per unit D, so at the midpoint 3.0109375 **-0.005157 (-0.005140 to -0.005175)**; solving for Delta(3.010875) given Delta(3.0110): **2.0783653** (gap -0.00513: 2.0783646578; -0.00517: 2.0783656079). It lies +8e-8 above the parabola's.
+3. Converged Delta forecast: **2.0783651 (2.0783643 to 2.0783653)**. Delta0 - Delta forecast 1e-7 (-1e-7 to 1e-6): 3.0110 gave +1.6e-7 (K 1301 per P3), 3.01075 is at +4e-6 after three calls but not converged.
+
+## Build and start
+
+K3 = start |F| / P3: 9.85e6, 1.0175e7, 1.294e7, 1.739e7, 5.41e7 (3.0110), 1.05e8 (3.01075). Only one spacing halves, so the P3 scaling holds; K3 itself keeps rising (x1.9 last step): 1e8 (5e7 to 1.5e8).
+4. Start |F| = **2.9e-3 (1.5e-3 to 4.4e-3)**; the gate 1.5e-2 passes with p 0.97.
+5. Plain parabola control (`--hold_k 0`): 1e12 (1e11 to 1e14) (3.0110: 1.55e11; 3.01075: 1.36e14). HOLD max change 5e-3 (2e-3 to 1e-2) (3.01075: 9.9e-3). Margin 5.98e-4 (5.95e-4 to 6.00e-4). min(c-x) -2.4e-3 (-2.3e-3 to -2.5e-3). Plan on the predicted state 1900 (1750 to 2000) (3.01075: 1965).
+6. The horizon block (m, k about 160) holds the maximum, p 0.7.
+
+## Solve (calls: |F| after each, with range)
+
+3.01075 went 9.8e-3 -> 1.83e-2, 9.15e-3, 5.33e-3 (c 190, 27, 64); 3.0110 went 6.76e-3 -> 2.07e-2, 2.12e-3, 4.80e-5, 1.51e-6; 3.01125 went 4.08e-3 -> 1.07e-3, 2.53e-5, 1.42e-8.
+7. Call 1: **1.5e-3 (3e-4 to 2e-2)**. Call 2: **5e-4 (3e-5 to 1e-2)**. Call 3: **5e-5 (1e-7 to 5e-3)**. Call 4: **1e-7 (1e-12 to 1e-4)**. Call 5: **1e-12 (1e-20 to 1e-8)**.
+8. Calls to |F| < 1e-20: 6 calls p 0.2, 7 calls p 0.3, 8 calls p 0.2, more or stopped p 0.3. Per call 1300 s (1210 to 1380) on about 1900 steps.
+9. The gate (|F| < 1e-3 after 3 calls) passes with p 0.6. t5's stop rule (calls 1 and 2 both above range) stands; t5's rule after a gate stop: a cut of 3x or more at call 3 resumes with the gate off for at most 3 calls, a cut under 3x halves the step again.
+10. Own plan after convergence 1830 (1650 to 2050). Replan floor 1e-28 to 2e-27 (inside it is a hit), 1 or 2 calls.
