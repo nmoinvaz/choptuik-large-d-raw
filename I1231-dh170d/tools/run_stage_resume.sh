@@ -10,7 +10,7 @@ echo "$(date -u '+%F %T') UTC RESUME start, main $(git -C $W rev-parse --short=9
 ( while pgrep -f "pilot.py $STATE" >/dev/null; do
     r=$(ps -eo rss,args | grep "pilot.py $STATE" | grep -v grep | grep -v timeout | awk '{s+=$1} END{printf "%.2f", s/1048576}')
     echo "$(date -u +%T) rss_gb $r" >> $OUT/mem.log
-    if [ "$(echo "${r:-0} > 16" | bc)" = 1 ]; then pkill -f "pilot.py $STATE"; echo "$(date -u +%T) killed at 16 GB" >> $OUT/run_resume.log; fi
+    if [ "$(echo "${r:-0} > 16" | bc)" = 1 ]; then echo "mem above 16 GB at $(date -u +%T), rss_gb $r" >> $OUT/run_resume.log; fi
     sleep 30; done ) &
 timeout ${CAP:-36000} nice -n 10 $PY -u pilot.py $STATE $OUT --threads 8 --tol 1e-28 --accept 1e-20 --floor_ratio 0.1 --tol_step 1e-30 \
   --hmax 0.05 --A 1.45e-3 --kappa 5.5 --floor_cut 10 --floor_dz 1e-12 --it_max 8 --tag $TAG "$@" >> $OUT/stdout.log 2>&1

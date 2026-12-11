@@ -11,7 +11,7 @@
 14c13
 <     if [ "$(echo "${r:-0} > 16" | bc)" = 1 ]; then pkill -f "pilot.py $STATE"; echo "$(date -u +%T) killed at 16 GB" >> $OUT/run.log; fi
 ---
->     if [ "$(echo "${r:-0} > 16" | bc)" = 1 ]; then pkill -f "pilot.py $STATE"; echo "$(date -u +%T) killed at 16 GB" >> $OUT/run_resume.log; fi
+>     if [ "$(echo "${r:-0} > 16" | bc)" = 1 ]; then echo "mem above 16 GB at $(date -u +%T), rss_gb $r" >> $OUT/run_resume.log; fi
 19c18
 < echo "$(date -u '+%F %T') UTC end, rc $RC" >> $OUT/run.log
 ---
