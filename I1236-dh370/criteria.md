@@ -1151,3 +1151,15 @@ Predictions (mine, before the run):
 - Factor time (columns + factor): 2000 s, range 1500 to 3000 s. Basis: n = 28162 against 25602 (M 160 run, 1183 s) and 45058 (M 256 run, 12558 s); exponents 3.14 to 4.18 give 1600 to 2900 s. (t5 gave about 1200 s from the M 160 run alone; it has 10% fewer unknowns than this one.)
 - Total wall: 2700 s (range 2100 to 3500 s); cap 3600 s. Peak RSS 2.0 GB (1.7 to 2.6).
 A control (cap exit 124, or a NaN before the K line) makes the run void for the question: it is then reported, not read.
+
+### S11 result (2026-12-11 07:43 UTC; started 2026-12-11 06:43:06 UTC, ended 07:43:08 UTC by the clock; pid 2805497 gone): CAP, void for the question
+`s9/m160s/s9_M160s_k_d305`: exit 124 at 3600 s (/usr/bin/time: 1:00:00 wall, 792% CPU, 28528 s user, peak RSS 1.47 GB). The log has one line: `K factor: wall 3580.5 s (fill 0.18, columns 3577.9, factor 2.44), 0.655 GiB`. The factor ended 19.5 s before the cap, so no K refinement, no C1, no json and no pivots exist. By the rule written before the run the result is not read: the pivot ratio, K clean and C1 are NOT measured. The question (M or state) is open.
+| item | prediction | measured |
+|---|---|---|
+| columns + factor | 2000 s (1500 to 3000) | 3580.5 s (columns 3577.9): MISSED, 19% above the upper bound |
+| total wall | 2700 s (2100 to 3500) | capped at 3600 s: MISSED |
+| peak RSS | 2.0 GB (1.7 to 2.6) | 1.47 GB (below the range) |
+| factor memory | not registered | 0.655 GiB (M 160 D 3.1: 0.593 GiB) |
+| pivot ratio, K, C1 | registered | none |
+Columns time against the M 160 D 3.1 run (20 blocks, n 25602, 1182.8 s): 3.0x at 1.10x the unknowns. The M 160 to M 256 exponent in n was 4.18; between this state and the M 256 state at the same D and blocks it is 2.67 (3577.9 s at n 28162, 12558.4 s at n 45058). So most of the 4.18 is not M: the columns time depends on the state (D 3.05 and the plan against D 3.1), and this run does not say why. The same f64 columns phase that is 3x slower may be the same thing that gives the large pivot range; that is a guess, not measured.
+The pivots were in memory at the end of the factor but are written only with the json after the K phase. A rerun would need either a cap above 3580 s plus the K phase (M 256: 3860 s after the factor; this size, an estimate of 600 to 1500 s) or a print of pmin and pmax with the K factor line (a print-only code change, t5's call).
