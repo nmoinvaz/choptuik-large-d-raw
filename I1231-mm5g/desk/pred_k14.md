@@ -37,3 +37,16 @@ so a reduction of 1e4 needs F0 below 1/(1e4 c), i.e. 0.6e-9 to 5e-9 for c = 2e5 
 (1e3 .. 3e4), P(>= 1e4) 30%; D 3.25 call 1 reduction 1e4 (2e3 .. 1e5), P(>= 1e4) 50%. If a pilot call falls short, I stop that
 point and report, as asked; the rule then fires on a quadratic Newton step that is working, not on a floor.
 Cap 8 h each (`lowd_lift.sh` per-M alarm 28800 s). AGENTS.md floor rule applies to every Newton call.
+
+## D 3.6 M 192 -> 256: stopped by pilot clause 1, 2026-12-11 23:02 UTC (319 s)
+Rule in force (t5, 22:58 UTC): stop if call 1 cuts |F| by less than 1e3, or call 2 cuts by less than call 1 while it ends above 1e-17.
+L 15361 (60 M + 1; my table had 17409 from D 3.25 M 256), steps 740 (forecast 840), start |F| 2.3e-9 (forecast 1e-8, inside the range).
+
+| call | \|F\| at its start | lam | \|dz\| | time |
+|---|---|---|---|---|
+| 1 | 2.31e-09 | 0.5 | 2.95e-07 | 124.6 s |
+| 2 | 1.33e-09 | 0.5 | 7.52e-07 | 158.7 s |
+| 3 | started, killed (SIGTERM, pid 60775) | | | |
+
+Call 1 cut |F| by 1.7 (forecast 3e3), against 7.6e3 at M 192 from M 160 with lam 1. The step was damped in both calls and call 2's |dz| is
+2.5x call 1's, so Newton is not in its quadratic phase. The lane's own log ends "failed, rc 143". `states/` holds nothing for it.
