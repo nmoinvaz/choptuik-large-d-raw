@@ -119,3 +119,24 @@ Forecast: valley plan 2200 steps (1900 to 2600); start |F| 6.5e-3 (5e-3 to 1.5e-
 The smallest singular values rose slightly from the earlier D (7.55e-7 at 3.01125), so the Jacobian is as well conditioned as at 3.01125 and 3.0110r while a step of |F| 4e-3 gives max|dz| 1.16. The step is large because |F| is large against sigma ~1e-6 over many directions (|dz|_2 5.5 at lam 1), not because of one small singular value.
 
 The M 384 call (`run_nh17_m384.sh`, unit i1153nh17p, 10 threads) started 12:23 UTC. The `--mutate=valley` control of `plan_all.py` is still running at 1 core; the `--mutate=stored` control exited 1.
+
+## M 384 call scored (13:50 UTC; raw tables `dz_bands_m384.md`, `p1_orders_m384.md`, `alt_where_m384.md`; state `nh310875m384_D3.010875_M384_ckpt.npz`)
+
+Call: start |F| 1.160e-2 (2541 valley steps; 5222 steps in all; kernel plan, a fixed point), full step max|dz| 33.85 (lam 1/128, line search), |F| after 9.82e-3: **cut 1.18**, dDelta +9.89e-7 at lam 1/128 (state's Delta 2.0783627105142460), 4721.6 s for the step and 4794 s in all, 0.904 s per planned step (M 320: 0.49 s; scaled by (384/320)^3: 0.85). The call hit `--it_max 1`, converged False, rc 1 (the pilot's rc, taken from the line after the run). The log has no per-step lines.
+
+| quantity | forecast | result |
+|---|---|---|
+| valley steps | 2200 (1900-2600) | 2541 (in range) |
+| start \|F\| | 6.5e-3 (5e-3 to 1.5e-2) | 1.160e-2 (in range) |
+| \|F\| after | 5e-3 (5e-4 to 2e-2) | 9.82e-3 (in range) |
+| cut >= 3x | p 0.3 | no (1.18) |
+| max\|dz\| | 1.0 (0.4 to 2.5) | **33.85 (missed, 13x above)** |
+| call time | 2600 s (1800 to 4000) | **4794 s (missed)** |
+| p1 holds > 0.99 of the step | p 0.85 | yes, 0.9999 |
+| edge mode p 0.55 | | see below |
+
+Band table of the step (share of dz(p1)^2 and lag-1 by k/M): 0-0.25 0.167 (+0.87); 0.25-0.5 0.160 (+0.42); 0.5-0.75 0.157 (-0.36); 0.75-0.9 0.293 (-0.84); **0.9-1 0.223 (-0.988)**. By absolute k: 288-319 holds 0.191 with lag-1 -0.80 (-0.986 at M 320); 352-383 holds 0.217 with -0.989. Field split: p1 0.9999, 0.3268 | 0.4499 | 0.0413 | 0.1819 in the bands 0-0.5, 0.5-0.9, 0.9-0.95, 0.95-1 (M 320 call 2: p1 0.9999, above 0.9 M 0.21 at lag-1 -0.98).
+
+**Rule: edge mode of the tau discretization.** The 0.9-1 band of 384 holds 0.223 (>= 0.10) with lag-1 -0.988 (<= -0.9), and the fixed-k bin 288-319 has moved to lag-1 -0.80, as cos(k pi / M) says it should for a mode locked to k/M. **Resolution problem: no** (cut 1.18 < 3). The alternation follows the top of the grid; it is not tied to a fixed k.
+The step's top-order amplitude is 2.4 against a state amplitude of 0.019 (step/state 128 in orders 345-383; 12.8 in 307-344; 1.3 in 268-306). The step is flat at amplitude 1-2.4 in k from order 38 and grew 29x in max|dz| (1.16 at M 320, 33.85 at M 384) while |F| grew 2.8x (4.14e-3 to 1.16e-2). A growth of the step faster than |F| is what a singular value shrinking with M at the top orders gives; nothing here measures that. jac_diag at M 384 would (the plan is now the kernel's own). Stated as a reading, not a result.
+The `plan_all.py` control `--mutate=valley` was stopped by hand after 155 min (the valley planned on the untilted field did not finish) and has no exit code; `--mutate=stored` exits 1.
