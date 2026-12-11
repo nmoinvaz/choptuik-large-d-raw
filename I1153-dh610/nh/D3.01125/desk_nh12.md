@@ -1,0 +1,31 @@
+# D 3.01125 (M 320, nh chart, H0 predictor): predictions, written before the build (01:48 UTC 11 Dec 2026; hp rev b0688f8c)
+
+Order (t5, 01:46 UTC): after 3.0115 converges and replans, take a half step, D 3.01125, whatever the gate forecast says; write down the half step's start |F| and |F2|/|F1|^2 first; stop and report
+if the half step also misses |F| after calls 1 and 2 above its range. Scores are appended below as they land. The gate stays 1.5e-2 on the start.
+States: Z1 3.0115r, Z2 3.0120r, Z3 3.0125r (not yet made: 3.0115 is in call 3 of its pilot). P3 = |(D-D1)(D-D2)(D-D3)| = 0.00025 * 0.00075 * 0.00125 = 2.34375e-10 (3.0115: 7.5e-10).
+
+## What the last six points give (|F| per call from `pilot.out`; c_n = |F_n| / |F_(n-1)|^2)
+
+| D | start | c1 | c2 | c3 |
+|---|---|---|---|---|
+| 3.0140 | 5.06e-3 | 0.496 | 1.96 | 223 |
+| 3.0135 | 6.27e-3 | 0.432 | 2.01 | 129 |
+| 3.0130 | 7.19e-3 | 0.391 | 3.46 | 68.9 |
+| 3.0125 | 7.39e-3 | 0.555 | 2.66 | 56.1 |
+| 3.0120 | 7.63e-3 | 0.740 | 98 | 0.912 |
+| 3.0115 | 9.71e-3 | 0.740 | 1790 | (call 3 running) |
+
+c1 is flat at 0.74 over the last two points; c2 is not: log10 c2 = 0.29, 0.30, 0.54, 0.42, 1.99, 3.25, with the last two steps +1.57, +1.26 (declining increments).
+
+## Predictions (value, range)
+
+1. Start |F|: K3 interpolated halfway between the 3.0115 K3 (1.294e7) and the quadratic forecast at 3.0110 (1.8145e7): 1.54e7 (1.25e7 to 2.2e7); times P3: **3.6e-3 (2.9e-3 to 5.2e-3)**. Gate 1.5e-2 passes with p 0.97.
+2. |F| after call 1: c1 0.8 (0.6 to 1.0) times the start squared: **1.0e-5 (5e-6 to 2.7e-5)**.
+3. **|F2|/|F1|^2 (call 2): 7e3 (1.5e3 to 3e4).** Fit: log10 c2 continues its declining increments, +1.3 per full step at 3.0110, so +0.5 to +0.65 per half step from 3.25: 3.75 to 3.9; the range is +-0.7 in log10.
+4. |F| after call 2: c2 times |F1|^2: **7.6e-7 (1e-7 to 5e-6)**. The stop rule: |F| after call 1 and after call 2 both above their ranges stops the march.
+5. Delta0 - Delta (converged): K = 4780 (4720 to 4840) times P3: **1.12e-6 (1.106e-6 to 1.134e-6)** (K: 3916, 4084, 4253, 4417, 4567, 4712 at 3.0115; increments 168, 169, 164, 150, 145). Delta0 itself is the build's.
+6. HOLD max change: 3.9e-3 (3.2e-3 to 4.8e-3) (the held harmonics move by the distance from Z1: the linear term halves, the quadratic term is 0.375 of its full-step value; 3.0115: 8.25e-3).
+7. Margin 5.96e-4 (5.85e-4 to 6.05e-4) at xi 0.00964 (0.00958 to 0.00970), theta index 71 or 72; min(c-x) -2.341e-3 (-2.325e-3 to -2.36e-3).
+8. Plan on the predicted state (cost only): 1740 (1670 to 1800). Plain `--hold_k 0` control: 1e9 (1e8 to 3e10), far above the held start.
+9. Converged in 5 calls p 0.5, 4 calls p 0.2, 6 or more p 0.3. Call time 1195 s (1160 to 1240). Replan floor 5e-28 (1e-28 to 2e-27).
+10. L at the midpoint 3.011375 and the formula's gap: written after 3.0115 is scored (its converged Delta is needed first).

@@ -31,3 +31,25 @@ at xi 0.00970 (0.00973, 0.00965 to 0.00982: hit), theta index 71 (71 or 72: hit)
 Plan on the predicted state 1765 steps (1714, 1620 to 1780: hit, near the top; the own plan of the converged state follows the replan). Start |F| 9.708e-03 (7.9e-3, 7.3e-3 to 8.7e-3: **missed**, 1.0e-3 above the top;
 3.0125 missed it by 1e-5 below, 3.0120 hit); K3 = 1.294e7 (1.05e7, 9.7e6 to 1.15e7: **missed**, same quantity; 9.85e6, 1.0175e7 before, +27% now). Gate 1.5e-2: pass, at 65% of it.
 Two-in-a-row check: start |F| hit at 3.0120, so this is one miss; not a stop. Pilot started 01:04 UTC (unit i1153nh11p, hard stop 07:04 UTC).
+
+## Gate forecast for D 3.0110 (t5's 01:04 UTC rule: at each build, predict the next point's start |F| from the K3 trend of the last three points; a prediction above the 1.5e-2 gate halves the next step, and only a halved step still above the gate stops; written 01:05 UTC)
+
+K3 = start |F| / P3 at the last three builds, 3.0125, 3.0120, 3.0115: 9.85e6, 1.0175e7, 1.294e7 (first differences 3.25e5, 2.765e6; second difference 2.44e6).
+Fit: the quadratic through the three points, extrapolated one step (the rule's fit, exact through the three, no residual to report): K3(3.0110) = 1.8145e7, start |F| 1.36e-2, below the gate (1.5e-2, K3 2.0e7): **full step**.
+For reference, the last-two linear extrapolation gives 1.5705e7 (1.18e-2) and the three-point least-squares line 1.4485e7 (1.09e-2). The quadratic is the highest and is the one that rules.
+Prediction 10: start |F| at 3.0110 is 1.36e-2 (1.15e-2 to 1.75e-2); the range's top is above the gate, so the 3.0110 build's own start must be read against the gate before any call, as before.
+
+## Calls (measured as they land)
+
+Call 1 (01:24:28): |F| 6.98e-05 (3.7e-5, 2.4e-5 to 6e-5: **missed**, above; cut 139), Delta 2.0879696100 (dDelta -3.79e-6), call time 1196 s (1160 to 1235: hit). Call 2 has added 0.100 to 0.116 of call 1's step at the last
+four points (+3.8e-7 to +4.4e-7), so the converged Delta will read 2.08796999 to 2.08797005, K 4546 to 4466, above the predicted Delta range 2.08796983 to 91 (K 4650 to 4760): expected miss, to be scored after call 2.
+
+Correction (01:46 UTC): the call 1 note above (and my 01:24 post to t5) said call 2 would add +3.8e-7 to +4.4e-7 and put the converged Delta above its range. That was wrong. Call 2 added +2.56e-7,
+0.0675 of call 1's step (3.0120: 0.100), not 0.100 to 0.116.
+
+Call 2 (01:44:47): |F| 8.73e-06 (2e-8, 1e-9 to 1e-6: **missed**, above by 8.7x the top; cut 8 from 6.98e-5), Delta 2.0879698658100465 (dDelta +2.56e-7), call time 1206 s (hit). The cut of 8 is under 10, but
+max|dz| 8.08e-2 is far above floor_dz 1e-12, so it is Newton's quadratic regime, not the floor; the run goes on. |F2|/|F1|^2 = 1.79e3 (3.0125 2.7; 3.0120 98; no carry-over). Delta now sits 4711.7 P3 below Delta0:
+K 4711.7 after call 2, inside the predicted 4650 to 4760 and Delta inside 2.08796983 to 91, with call 3 still to move it (by well under call 2's 2.6e-7 if the series is converging).
+Prediction 7b (after call 2): |F| after call 3: c3 |F2|^2 = 7.6e-11 c3; c3 was 56 and 0.91 at the last two points and the |F2|/|F1|^2 here is 1.8e3, so c3 spans 1 to 2e3: 3e-9 (1e-10 to 2e-7).
+|F| after call 4: 1e-13 (1e-19 to 1e-9); 5 calls needed with p 0.60, 4 calls p 0.15, 6 or more p 0.25. Call 3 time 1200 s (1160 to 1235).
+Two-in-a-row: |F| after call 1 and after call 2 both above their ranges, one cause (the quadratic constant of this start, whose |F| and K3 are also above the forecast).
