@@ -120,7 +120,7 @@ The smallest singular values rose slightly from the earlier D (7.55e-7 at 3.0112
 
 The M 384 call (`run_nh17_m384.sh`, unit i1153nh17p, 10 threads) started 12:23 UTC. The `--mutate=valley` control of `plan_all.py` is still running at 1 core; the `--mutate=stored` control exited 1.
 
-## M 384 call scored (13:50 UTC; raw tables `dz_bands_m384.md`, `p1_orders_m384.md`, `alt_where_m384.md`; state `nh310875m384_D3.010875_M384_ckpt.npz`)
+## M 384 call scored (13:45 UTC; raw tables `dz_bands_m384.md`, `p1_orders_m384.md`, `alt_where_m384.md`; state `nh310875m384_D3.010875_M384_ckpt.npz`)
 
 Call: start |F| 1.160e-2 (2541 valley steps; 5222 steps in all; kernel plan, a fixed point), full step max|dz| 33.85 (lam 1/128, line search), |F| after 9.82e-3: **cut 1.18**, dDelta +9.89e-7 at lam 1/128 (state's Delta 2.0783627105142460), 4721.6 s for the step and 4794 s in all, 0.904 s per planned step (M 320: 0.49 s; scaled by (384/320)^3: 0.85). The call hit `--it_max 1`, converged False, rc 1 (the pilot's rc, taken from the line after the run). The log has no per-step lines.
 
@@ -140,3 +140,26 @@ Band table of the step (share of dz(p1)^2 and lag-1 by k/M): 0-0.25 0.167 (+0.87
 **Rule: edge mode of the tau discretization.** The 0.9-1 band of 384 holds 0.223 (>= 0.10) with lag-1 -0.988 (<= -0.9), and the fixed-k bin 288-319 has moved to lag-1 -0.80, as cos(k pi / M) says it should for a mode locked to k/M. **Resolution problem: no** (cut 1.18 < 3). The alternation follows the top of the grid; it is not tied to a fixed k.
 The step's top-order amplitude is 2.4 against a state amplitude of 0.019 (step/state 128 in orders 345-383; 12.8 in 307-344; 1.3 in 268-306). The step is flat at amplitude 1-2.4 in k from order 38 and grew 29x in max|dz| (1.16 at M 320, 33.85 at M 384) while |F| grew 2.8x (4.14e-3 to 1.16e-2). A growth of the step faster than |F| is what a singular value shrinking with M at the top orders gives; nothing here measures that. jac_diag at M 384 would (the plan is now the kernel's own). Stated as a reading, not a result.
 The `plan_all.py` control `--mutate=valley` was stopped by hand after 155 min (the valley planned on the untilted field did not finish) and has no exit code; `--mutate=stored` exits 1.
+
+## jac_diag at M 384, on the start of the M 384 call: rule and forecast written 13:5x UTC, before the run (t5's order after the call; the 13:46 pasted hc)
+
+Question: is the call's step (max|dz| 33.85, 29x the M 320 step while |F| grew 2.8x) an AMPLIFICATION by a weak band-edge direction, or does its SOURCE sit in F at the top orders? Context from t5: mm5's #1217 k9 data at D 3.0220 on the asked plan has sigma_1 1.515e-7 (M 320) -> 1.377e-7 (M 384), band-edge weak vectors, so a 10x shrink of sigma from 320 to 384 is not what mm5 saw there.
+Run: `jac_diag.py nh310875_it2_D3.010875_M384.npz diag --tag nhd17m384 --threads 8` from `~/Source/choptuik-1153-nh/hp` (the state's stored plan is the kernel's own, made by `plan_all.py`: its log must say 2541 tilted steps), nice 10, unit i1153nhd17 with `-p MemoryAccounting=yes -p CPUAccounting=yes -p RemainAfterExit=yes`, so that peak memory and CPU time are readable after the run. A single job: 8 threads, one per P-core (t5's pair rule was 5 per job). Cap 3 h (stop at 17:00 UTC if started by 13:55). No `--replan_all` (the plan is already the kernel's).
+Definitions (fixed here, before the data), computed by `weak_rule.py` from the start, the call's post state (`..._ckpt.npz`, lam 1/128), jac_diag's `_weak.npz` (8 right singular vectors) and `_F.npz`:
+- dz = (post - start) / lam over all unknowns, lo words included. Check: jac_diag's exact Newton step at the start equals dz to 1e-6 of max|dz| (at M 320 it did to 1.5e-10 of 1.16).
+- span share = |P_X dz|^2 / |dz|^2 for the 8 weakest right singular vectors X (unit columns; `dz_overlap.py` prints the norm, not its square: the share is its square).
+- vectors' high-order share = the sum over the 8 vectors of the p1 energy (harmonics of the vector's first M entries, near_null.harmonics, odd parity) at k >= 0.9 M, over the sum of their p1 energy; also per vector.
+- F's p1 energy: F's first M entries (the p rows of the centre block, the rows paired with the p1 unknowns) by harmonics, the share at k >= 0.9 M and by the 10 bins of the step table (`p1_orders.py`'s bins of M/10), plus the share of |F|^2 those rows hold of all of F, and which block holds F's max.
+- sigma_min at M 384, against 7.249e-7 (M 320, start).
+Rule (t5): **AMPLIFICATION** if span share >= 0.5 AND the vectors' high-order share >= 0.5. **SOURCE** if span share < 0.2 AND F's p1 energy share at k >= 0.9 M is >= 0.2. Anything else **MIXED**, numbers posted. (Both can fail: MIXED.)
+Forecast (M 320's numbers: step in the span of the 8 weakest 0.32 in norm, 0.10 squared; weak vectors v1-v4 at k 295-315, above 0.9 M = 288, v0 at k 63):
+| quantity | forecast |
+|---|---|
+| sigma_min | 6.5e-7 (4e-7 to 7.3e-7); p(below a third of 7.249e-7) 0.15 |
+| smallest vector | p1, k about 63-70, same family as at M 320, p 0.7 |
+| span share | 0.15 (0.03 to 0.7) |
+| vectors' high-order share | 0.65 (0.3 to 0.9) |
+| F's p1 energy at k >= 0.9 M | 0.10 (0.01 to 0.6); p(>= 0.2) 0.35 |
+| verdict | AMPLIFICATION 0.20, SOURCE 0.20, MIXED 0.60 |
+| step reproduced to 1e-6 | p 0.9 |
+| run time at 8 threads | 4200 s (2400 to 9000) |
