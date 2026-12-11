@@ -42,3 +42,12 @@ The plain control's start is 2.6e9 times the held one (3.01075: 1.4e16, 3.0110: 
 |F| 4.141e-3 -> **3.74e-3**, a cut of 1.11 (forecast 1.5e-3, 3e-4 to 2e-2: inside the range, 2.5x above the central value). The step was damped: lam 0.125 with max|dz| 1.16, dDelta -1.13e-7, Delta 2.0783651082 (inside the Delta forecast range 2.0783643 to 2.0783653 and 6e-8 below the parabola's Delta0, 1.9e-7 below the exponent's). c1 = 3.74e-3 / (4.141e-3)^2 = 218 (3.01075: 190; 3.0110 and 3.01125 started at 4.9 and 22 after call 2).
 Stop rule (calls 1 and 2 both above range): call 1 is inside, so it does not trigger, whatever call 2 does is read alone.
 Call 2 forecast, written 10:40 UTC (ends ~10:59): the step stays damped (3.01075's call 2: cut 2.0, lam not recorded here); c 20 to 200 on 3.74e-3 gives 3e-4 to 3e-3, but a lam of 0.125 again caps the cut near 1.15: **1.8e-3 (2.5e-4 to 3.5e-3)**. Call 3: 8e-4 (3e-5 to 3.2e-3). The gate (|F| < 1e-3 after call 3) passes with p 0.35.
+
+## Where call 1's step goes (t5's 10:40 UTC order; `dz_bands.py`, no solve; output `dz_bands_call1.md/.json`)
+
+dz = (state after call 1 - start) / lam, lam 0.125; its largest entry 1.163054 equals the pilot's logged max|dz| (check passes). Selftest passes; `--mutate=edges` and `--mutate=lam` exit 1. The state after call 1 is kept as `nh310875_it1_D3.010875_M320.npz` (the pilot's checkpoint is overwritten by call 2).
+- By field: **p1 holds 0.9999 of |dz|^2** (grid space 0.99987, harmonic amplitudes 0.9999); a_h 1e-4, m 3e-5, the rest below 3e-6. The centre block p1 is the first block of z (odd harmonics).
+- By band of k/M for all fields: 0-0.5: 0.232, 0.5-0.9: 0.536, 0.9-0.95: 0.070, 0.95-1: 0.162. **Above 0.9 M: 0.232**, below the half. For p1 alone the same.
+- The largest harmonics are spread (k 239, 313, 307, 169, 311, 203, 171, 201, amplitudes 0.06 to 0.11): no single band-edge mode. dz(p1) alternates in sign grid point to grid point; its largest entry is at grid index 57.
+- Size: the step is 8.4e-4 of |p1| (p1 up to 2012), |dz| 2-norm 5.55, the Delta entry -9.0e-7. The nodes' fields move by 1e-5 to 1e-3 relative.
+Rule of t5 (more than half of |dz|^2 above 0.9 M in both calls): call 1 does not satisfy it (0.23). Call 2 decides.
