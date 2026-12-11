@@ -479,3 +479,30 @@ At M 384 sigma_1 falls as D falls (2.17e-9 at 3.0280 to 8.3e-13 at 3.0220, a fac
 
 Caveats: (a) and (c) share the weak-subspace code and the Jacobian code with (b) (same tool: not independent of each other). The cosines between (a) and (c) are of two different states at the same M. There is no independent M 352 point or Newton-converged state between 320 and 384 in the repository, so how sigma_1 goes with M between them (a power of M, a threshold) is not measured.
 Mutation control: `k4_cmp.py --mutate` (1e-6 added to one entry of (a)'s h) raises the (a) vs (c) h difference from 3e-16 to 1.4e-5 and exits 1; without it the script exits 0.
+
+## Order (k5): sigma_1(M) at D 3.0220 (#1217; 06:59 to 07:24 UTC, no Newton loop; M 512 skipped)
+
+Predictions pushed before the first run: `desk/pred_weak_k5.md` (594264cf9), scored at its end (all six right). States: `inputs/spectra/rn384_D3.0220_M384.npz` ((a), converged, |F| 9.9e-13) resampled exactly with `tools/build_seed_nh.py` to M 256, 320 and 512 (`states/k5_a_D3.0220_M{256,320,512}.npz`: z exact, h and hp by FFT, Delta kept; same designed chart and plan). One residual each, no Newton. Tool and settings as before (`weak_dir.py --w 8 --threads 14`, runs `tools/run_weak_k5.sh`, cap 07:58:39); report `tools/k5_report.py`. Controls (a), (b) of weak_dir pass at both. M 512 was built (selftest 384 -> 512 -> 384: 1.1e-13, mutations 1 and 2 exit 1) and not run: the M 384 run took 1337 s (22 min) at best and 1611 s here; n = 84 M + 1 is 43009 against 32257, so the LU alone is about 2.4 times longer, 55 min or more, against 34 min left at 07:24 after M 256 and 320. Skipped per the order.
+
+Selftest on the cuts: `build_seed_nh.py --selftest` fails for 384 -> 256 -> 384 (max |z diff| 3.9) and 384 -> 320 -> 384 (0.5), as it must: the cut drops harmonics above M/2 of the new size and (a) holds z content there. It is a measure of that content, not an error of the cut. The mutation controls were run on the 512 up-sampling, where the baseline passes.
+
+| M | state | |F|_2 | sigma_1 | sigma_2 | sigma_3 | sigma_4 | weakest vector: median k/M | Delta amp, weakest | max Delta amp over the 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| 192 | cut of M 320 state (b), order (i) | 2.8e-2 | 2.241e-7 | 2.267e-7 | 3.508e-7 | 3.546e-7 | 0.964 | 7e-8 | 3.8e-7 |
+| 256 | cut of (a), k5 | 6.7e-3 | 1.751e-7 | 1.752e-7 | 2.943e-7 | 2.950e-7 | 0.949 | 1.9e-9 | 1.9e-8 |
+| 256 | cut of (b), order (i) | 6.8e-3 | 1.751e-7 | 1.752e-7 | 2.943e-7 | 2.950e-7 | 0.949 | 1.7e-9 | 1.6e-8 |
+| 320 | cut of (a), k5 | 1.6e-3 | 1.517e-7 | 1.526e-7 | 2.122e-7 | 2.130e-7 | 0.972 | 6.9e-9 | 4.0e-8 |
+| 320 | (b), converged, k3 | 9.3e-17 | 1.516e-7 | 1.529e-7 | 2.121e-7 | 2.129e-7 | 0.972 | 6.6e-13 | 1.7e-12 |
+| 384 | (a), converged | 9.9e-13 | 8.330e-13 | 8.253e-13 | 5.105e-11 | 5.133e-11 | 0.951 | 1.7e-13 | 2.1e-13 |
+| 384 | (c), (b) resampled | 1.7e-3 | 8.324e-13 | 8.318e-13 | 5.138e-11 | 5.145e-11 | 0.951 | 2.2e-9 | 3.5e-9 |
+| 512 | (a) resampled | not run | | | | | | | |
+
+In every row the weakest vector is centre block 0 (odd field), more than 99.9999% in the centre, at harmonics near the band edge (median k/M 0.95 to 0.97; top k at M 256: 243, 245, 241, 247; at M 320: 313, 311, 315, 309).
+
+Answers:
+1. sigma_1 from (a) cut to M 256 and 320 equals sigma_1 of the cut or converged M 320 state at the same M (1.751e-7 against 1.751e-7; 1.517e-7 against 1.516e-7): it depends on M and chart, not on the state, even though (a) differs from (b) by O(1) in z above the cut and the cuts are 1.6e-3 .. 6.7e-3 off in |F|.
+2. sigma_1 against M, effective exponent d ln sigma_1 / d ln M: 192 to 256 -0.86, 256 to 320 -0.64, 320 to 384 -66. So from 192 to 320 it is a slow power M^-0.6 .. -0.9, and between 320 and 384 it drops by 1.8e5: a threshold, not one power of M. The whole low end of the spectrum drops, not only the pair: sigma_3,4 fall 4.2e3 times (2.12e-7 to 5.1e-11) and sigma_5 about 480 times (2.9e-7 to 6.1e-10) from 320 to 384.
+3. Reading set before the run: a power of M would say discretization mode, and a jump a threshold. The data give a jump, between 320 and 384, whose position is known only to that interval (no M between: hp has none). Not tested: whether the drop continues at M 512 (no run), or what in M 384's plan, chart or K differs: the chart, plan and K are equal (k4), so what changes with M is the number of centre harmonics against a fixed plan.
+4. Delta: no direction of the 8 has a Delta amplitude above 1e-3, at any M. The largest is 3.8e-7 (M 192), 4.0e-8 (M 320 from (a)). `--w 8` does not reach a Delta-carrying direction at D 3.0220: all the weakest eight are band-edge centre modes with no Delta part. (At D 3.0120 and 3.0115 at M 320, k3, the low-k family has a Delta amplitude of 5e-6, still below 1e-3: no stored direction has reached 1e-3.)
+
+Caveats: the M 192 and 256 rows are cuts whose |F| is 7e-3 and 3e-2, not converged states; they agree between sources at M 256 to 4 digits, so sigma does not look sensitive to the state at this size. The exponents are between two points each and have no error bar. sigma_exact is |J x_j| in double-double of the unit f64 vector x_j, an upper bound on the true singular value by the min-max argument, within the factor 3 control of the LU's value (controls pass). At M 384 sigma_1 is 270 times the f64 floor 3e-15, so a further fall at M 512 would reach it.
