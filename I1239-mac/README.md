@@ -142,3 +142,15 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1239
   `--mutate=sign` (`mutate_sign.log`, singular values not positive, rel 2.0 at every checked k), `--mutate=seed`
   (`mutate_seed.log`, TypeError for seed None and a Generator in both cases) and `--mutate=lu` (`mutate_lu.log`,
   sines 2.5e-2 to 9.6e-1).
+- `upstream/`: PRs 3 (`newton_qd` on multisolver's ladder), 8 (`newton_od`'s plain path), 9's given z_1 and 11
+  (multishoot's team), rebased onto main 908030e76 (multisolver 0.6.0, multishoot 7.2.0): one release build of the
+  integration commit 4cc67bbb5 (`build.log`; a first build of 3b99f12a4 on an older main was stopped before any check,
+  `build_3b99f12a4_stopped.log`), each check from its branch's worktree with that branch's driver.py.
+  `predictions.md` was written before the runs and revised four times before any check. `pr11/`: `team_check.py`
+  (`team.log`, exit 0, bit for bit); control `--mutate=ulp` (`mutate_ulp.log`, exit 1). `pr9g/`: `series_check.py`
+  (`series.log`, exit 0, all four cases bit for bit); control `--mutate=kappa` (`mutate_kappa.log`, exit 1, all four
+  cases). `pr8/`: `newton_od_check.py` (`newton_od.log`, exit 0: both engines 3 steps to 9.8e-60 of the planted root);
+  control `--mutate=offset` (`mutate_offset.log`, exit 1). `pr3/`: `newton_qd_check.py` (`newton_qd.log`, exit 0: far
+  bit for bit; F, all and sel within their bounds, but all and sel did not converge in either engine, against the
+  prediction); control `--cases=far,sel --mutate=state` (`mutate_state.log`, exit 1 from far only: in sel the mutated
+  run also stops without converging, so the control does not fire there).

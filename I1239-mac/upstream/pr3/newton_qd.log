@@ -1,0 +1,18 @@
+run_with_driver: hpkernel.driver from /Users/nathan/Source/choptuik-wt-1239s-d3/hp/python/hpkernel/driver.py, kernel /Users/nathan/Source/venv-1239s/lib/python3.14/site-packages/hpkernel/__init__.py
+far : py 6 steps, conv True, Delta 1.78123968193092619, last dz 1.5e-41 (69.5 s); rust 6 steps, conv True, last dz 1.5e-41 (72.9 s); Delta_rust - Delta_py +0.0e+00; bit for bit True: within the bounds
+    py lam [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, None]
+    rust lam [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, None]
+    py modes ['full', 'full', 'full', 'full', 'full', 'full', 'full'], rust modes ['full', 'full', 'full', 'full', 'full', 'full', 'full']
+F   : py 0 steps, conv False, Delta 1.78123968193094129, last dz 1.1e-07 (14.4 s); rust 0 steps, conv False, last dz 0.0e+00 (11.2 s); Delta_rust - Delta_py +0.0e+00 (bound 1.1e-06): within the bounds
+    py lam [0.0]
+    rust lam [0.0]
+    py modes ['full'], rust modes ['full']
+all : py 2 steps, conv False, Delta 1.78123968193094107, last dz 1.6e-11 (110.0 s); rust 2 steps, conv False, last dz 1.2e-11 (129.0 s); Delta_rust - Delta_py +5.7e-16 (bound 1.6e-10): within the bounds
+    py lam [1.0, 1.0, 0.0]
+    rust lam [1.0, 1.0, 0.0]
+    py modes ['all', 'full', 'full'], rust modes ['all', 'full', 'full']
+sel : py 0 steps, conv False, Delta 1.78123968193094129, last dz 7.0e-13 (97.3 s); rust 0 steps, conv False, last dz 0.0e+00 (111.7 s); Delta_rust - Delta_py +0.0e+00 (bound 7.0e-12): within the bounds
+    py lam [0.0]
+    rust lam [0.0]
+    py modes ['sel'], rust modes ['sel']
+PASS: every case within its bounds

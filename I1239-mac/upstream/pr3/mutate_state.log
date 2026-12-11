@@ -1,0 +1,12 @@
+run_with_driver: hpkernel.driver from /Users/nathan/Source/choptuik-wt-1239s-d3/hp/python/hpkernel/driver.py, kernel /Users/nathan/Source/venv-1239s/lib/python3.14/site-packages/hpkernel/__init__.py
+far : py 6 steps, conv True, Delta 1.78123968193092619, last dz 1.5e-41 (76.1 s); rust 3 steps, conv False, last dz 9.8e-14 (155.2 s); Delta_rust - Delta_py -6.5e-16; bit for bit False: DIFFERS
+    py lam [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, None]
+    rust lam [1.0, 0.5, 0.5, 0.0]
+    py modes ['full', 'full', 'full', 'full', 'full', 'full', 'full'], rust modes ['full', 'full', 'full', 'full']
+    converged: py True, rust False
+    bits differ: 4 of 4 parts of the end state; lam py [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, None], rust [1.0, 0.5, 0.5, 0.0]
+sel : py 0 steps, conv False, Delta 1.78123968193094129, last dz 7.0e-13 (100.1 s); rust 2 steps, conv False, last dz 2.4e-13 (209.1 s); Delta_rust - Delta_py -1.8e-17 (bound 7.0e-12): within the bounds
+    py lam [0.0]
+    rust lam [1.0, 0.0625, 0.0]
+    py modes ['sel'], rust modes ['sel', 'sel', 'sel']
+FAIL: 1 case(s) differ (control state: fires)
