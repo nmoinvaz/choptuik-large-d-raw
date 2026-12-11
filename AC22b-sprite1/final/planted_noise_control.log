@@ -1,0 +1,21 @@
+  pole -rho                  ok    ds/|s| 1.47e-5  e -1.0 (want -1) +- 4.7  support 221/269
+  pole +rho                  ok    ds/|s| 4.08e-5  e -1.0 (want -1) +- 3.8  support 186/272
+  pole pair2.1               ok    ds/|s| 8.81e-5  e -0.9996 (want -1) +- 8.3  support 145/270
+  pole pair2.9               ok    ds/|s| 0.000245  e -0.9973 (want -1) +- 29.0  support 100/264
+  sqrt -rho                  FAIL  ds/|s| 0.00885  e -0.9343 (want -0.5) +- 0.66  support 95/268
+  sqrt +rho                  FAIL  ds/|s| 0.00444  e -0.773 (want -0.5) +- 0.88  support 95/268
+  sqrt pair2.1               FAIL  no cluster
+  sqrt pair2.9               FAIL  no cluster
+  p32 -rho                   FAIL  no cluster
+  p32 +rho                   FAIL  no cluster
+  p32 pair2.1                FAIL  no cluster
+  p32 pair2.9                FAIL  no cluster
+  log -rho                   FAIL  no cluster
+  log +rho                   FAIL  no cluster
+  log pair2.1                FAIL  no cluster
+  log pair2.9                FAIL  no cluster
+  sqrt -0.13                 FAIL  no cluster
+  log -0.13                  FAIL  no cluster
+  sqrt -0.10 + pole +0.13    FAIL  ds/|s| 0.0184  e -0.9414 (want -0.5) +- 0.15  support 95/264
+planted test: 4 of 19 cases pass FAILS
+exit 1

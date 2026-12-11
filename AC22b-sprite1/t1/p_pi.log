@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/sprite/wac22b/solver/harmony/brownian/sweep_path.py", line 141, in <module>
+    A0 = planted_A(P, D, zc, prec)
+  File "/home/sprite/wac22b/solver/harmony/brownian/sweep_path.py", line 104, in planted_A
+    So, _ = P.out(zc, acb(2))
+            ~~~~~^^^^^^^^^^^^
+  File "/home/sprite/wac22b/solver/harmony/brownian/sweep_path.py", line 81, in out
+    S, dS = integrate_path(self.waypoints(x1), B.mid(S), B.mid(dS), alpha, self.D, self.N, self.tol)
+            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac22b/solver/harmony/brownian/sweep_path.py", line 33, in integrate_path
+    r = min(abs(a[k]).mid()**(arb(-1)/k) for k in range(N - 4, N + 1) if a[k] != 0)
+ValueError: min() iterable argument is empty

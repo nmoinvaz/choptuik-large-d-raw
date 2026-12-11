@@ -1,0 +1,15 @@
+$ series_center.py ... --mutate=sample
+circle c=0.05 r=0.04 M=64: 33 nodes, max planted_rel 1.34e-35 ok, 0 repeats (max difference 0)
+  C-b every second node, k <= 30: (b2_k - b_k) against the first alias term b_{k+M/2} r^{M/2}: largest difference / (5 stated) = 1.2e-74 at k = 29  ok
+  stated relative error of b_k reaches 1e-6 at k = 0 (noise r^-k sqrt(sum sigma_j^2)/M with sigma_j = 5 planted_rel_j, plus the aliasing estimate)
+circle c=0.1 r=0.08 M=64: 33 nodes, max planted_rel 5.75e-40 ok, 0 repeats (max difference 0)
+  C-b every second node, k <= 30: (b2_k - b_k) against the first alias term b_{k+M/2} r^{M/2}: largest difference / (5 stated) = 1.35e-74 at k = 29  ok
+  stated relative error of b_k reaches 1e-6 at k = 0 (noise r^-k sqrt(sum sigma_j^2)/M with sigma_j = 5 planted_rel_j, plus the aliasing estimate)
+  C-c f(c=0.1) = b_0 of that circle against the series about c=0.05 summed there: difference 2.07e-9 (bound 1.0e-20) FAIL
+  C-c coefficients about c=0.1: from the series about c=0.05 against its own, k <= 5: largest relative difference 4.47e+4 at k = 5 (bound 1.0e-8) FAIL
+  C-c f(c=0.05) = b_0 of that circle against the series about c=0.1 summed there: difference 4.11e-16 (bound 1.0e-20) FAIL
+  C-c coefficients about c=0.05: from the series about c=0.1 against its own, k <= 5: largest relative difference 9.51e-10 at k = 5 (bound 1.0e-8) ok
+  C-d nodes of circle c=0.05 predicted by the series about c=0.1 (18 nodes with q <= 0.8): largest difference / bound = 1.91e-9 at j = 5  ok
+  C-d nodes of circle c=0.1 predicted by the series about c=0.05 (3 nodes with q <= 0.8): largest difference / bound = 7.61e-16 at j = 32  ok
+mutated node: checks FAIL (control fires)
+exit 0

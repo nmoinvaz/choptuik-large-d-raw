@@ -1,0 +1,26 @@
+151 points: 99 real, 52 complex (conjugates implied); sigma from 1.0e-70 to 9.9e-32
+  pole -rho                  FAIL  no cluster  (a1-1/2 = 2.6e-13, rms 3.2e+31)
+Traceback (most recent call last):
+  File "/home/sprite/wac22b/solver/harmony/brownian/fitseries.py", line 139, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/wac22b/solver/harmony/brownian/fitseries.py", line 115, in main
+    pp = planted_points(pts, case, mut)
+  File "/home/sprite/wac22b/solver/harmony/brownian/fitseries.py", line 91, in planted_points
+    v = sing.planted_value(u, c)
+  File "/home/sprite/wac22b/solver/harmony/brownian/sing.py", line 188, in planted_value
+    h = 3*core_value(case['kind'], u, case['s'], case['pair']) + 2/(1 - u/mp.mpf('0.9'))
+          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac22b/solver/harmony/brownian/sing.py", line 184, in core_value
+    return one(s)
+  File "/home/sprite/wac22b/solver/harmony/brownian/sing.py", line 178, in one
+    if kind == 'pole': return 1/z
+                              ~^~
+  File "/home/sprite/venv/lib/python3.14/site-packages/mpmath/ctx_mp_python.py", line 205, in __rdiv__
+    v._mpf_ = mpf_rdiv_int(t, s._mpf_, prec, rounding)
+              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/venv/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 991, in mpf_rdiv_int
+    return mpf_div(from_int(n), t, prec, rnd)
+  File "/home/sprite/venv/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 960, in mpf_div
+    raise ZeroDivisionError
+ZeroDivisionError
