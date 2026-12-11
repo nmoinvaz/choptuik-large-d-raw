@@ -1,0 +1,70 @@
+== mutate=
+planted: lam_0 = 3/2, exact lam_k = (-1)^(k+1) (k+2)/(k^2+3); dps=400 N=100 K=9
+k=0  lam_k = 1.5  agree digits +inf  max|g_k - exact| (20 coeffs) = 0.0
+k=1  lam_k = 0.75  agree digits 152.527  max|g_k - exact| (20 coeffs) = 7.7e-131
+k=2  lam_k = -0.5714285714285714285714286  agree digits 148.414  max|g_k - exact| (20 coeffs) = 7.36e-127
+k=3  lam_k = 0.4166666666666666666666667  agree digits 144.588  max|g_k - exact| (20 coeffs) = 3.47e-123
+k=4  lam_k = -0.3157894736842105263157895  agree digits 140.962  max|g_k - exact| (20 coeffs) = 1.07e-119
+k=5  lam_k = 0.25  agree digits 137.485  max|g_k - exact| (20 coeffs) = 2.46e-116
+k=6  lam_k = -0.2051282051282051282051282  agree digits 134.127  max|g_k - exact| (20 coeffs) = 4.43e-113
+k=7  lam_k = 0.1730769230769230769230769  agree digits 130.866  max|g_k - exact| (20 coeffs) = 6.56e-110
+k=8  lam_k = -0.1492537313432835820895522  agree digits 127.688  max|g_k - exact| (20 coeffs) = 8.2e-107
+k=9  lam_k = 0.1309523809523809523809524  agree digits 124.582  max|g_k - exact| (20 coeffs) = 8.83e-104
+planted truth PASS (pass: >= 60 digits at every k) 1.6 s
+exit 
+== mutate=weight
+planted: lam_0 = 3/2, exact lam_k = (-1)^(k+1) (k+2)/(k^2+3); dps=400 N=100 K=9
+k=0  lam_k = 1.5  agree digits +inf  max|g_k - exact| (20 coeffs) = 0.0
+k=1  lam_k = 0.6071428571428571428571429  agree digits 0.720159  max|g_k - exact| (20 coeffs) = 4.93e+21
+k=2  lam_k = -49.27878241841788540947755  agree digits -1.93063  max|g_k - exact| (20 coeffs) = 6.86e+22
+k=3  lam_k = 162574.3858699599282809209  agree digits -5.59126  max|g_k - exact| (20 coeffs) = 5.88e+27
+k=4  lam_k = -434498143.3335865508675747  agree digits -9.13859  max|g_k - exact| (20 coeffs) = 1.69e+31
+k=5  lam_k = 814228472012.7539690163357  agree digits -12.5128  max|g_k - exact| (20 coeffs) = 3.34e+34
+k=6  lam_k = -837301625160096.160918503  agree digits -15.6109  max|g_k - exact| (20 coeffs) = 3.9e+37
+k=7  lam_k = -708399122990339375.3450945  agree digits -18.612  max|g_k - exact| (20 coeffs) = 1.33e+40
+k=8  lam_k = 5647129433429350587081.921  agree digits -22.5779  max|g_k - exact| (20 coeffs) = 2.01e+44
+k=9  lam_k = -1.473490254793428382639977e+25  agree digits -26.0512  max|g_k - exact| (20 coeffs) = 5.74e+47
+planted truth FAIL (pass: >= 60 digits at every k) 1.6 s
+exit 
+== mutate=coef
+planted: lam_0 = 3/2, exact lam_k = (-1)^(k+1) (k+2)/(k^2+3); dps=400 N=100 K=9
+k=0  lam_k = 1.5  agree digits +inf  max|g_k - exact| (20 coeffs) = 8.43e+20
+k=1  lam_k = -297.0036691257934754341922  agree digits -2.5988  max|g_k - exact| (20 coeffs) = 8.46e+24
+k=2  lam_k = -2059403.653766594428006903  agree digits -6.55678  max|g_k - exact| (20 coeffs) = 4.47e+28
+k=3  lam_k = -12545596405.8085214188583  agree digits -10.4787  max|g_k - exact| (20 coeffs) = 1.82e+32
+k=4  lam_k = -80905619042751.41397573795  agree digits -14.4086  max|g_k - exact| (20 coeffs) = 7.54e+35
+k=5  lam_k = -573528072558469141.021073  agree digits -18.3606  max|g_k - exact| (20 coeffs) = 3.91e+39
+k=6  lam_k = -4365446359931991519927.311  agree digits -22.328  max|g_k - exact| (20 coeffs) = 2.54e+43
+k=7  lam_k = -3.485881168389565761241903e+25  agree digits -26.3041  max|g_k - exact| (20 coeffs) = 1.87e+47
+k=8  lam_k = -2.880202526232771531925547e+29  agree digits -30.2855  max|g_k - exact| (20 coeffs) = 1.48e+51
+k=9  lam_k = -2.441753639887535060562261e+33  agree digits -34.2706  max|g_k - exact| (20 coeffs) = 1.22e+55
+planted truth FAIL (pass: >= 60 digits at every k) 2.1 s
+exit 
+== mutate=drop
+planted: lam_0 = 3/2, exact lam_k = (-1)^(k+1) (k+2)/(k^2+3); dps=400 N=100 K=9
+k=0  lam_k = 1.5  agree digits +inf  max|g_k - exact| (20 coeffs) = 0.0
+k=1  lam_k = 0.75  agree digits 152.527  max|g_k - exact| (20 coeffs) = 7.7e-131
+k=2  lam_k = -0.3504464285714285714285714  agree digits 0.412605  max|g_k - exact| (20 coeffs) = 1.5e+7
+k=3  lam_k = -1.165303448464655603946163  agree digits -0.57941  max|g_k - exact| (20 coeffs) = 1.63e+8
+k=4  lam_k = 14.28457101824387158551808  agree digits -1.66497  max|g_k - exact| (20 coeffs) = 1.59e+9
+k=5  lam_k = -143.1814004264834198745695  agree digits -2.7587  max|g_k - exact| (20 coeffs) = 1.56e+10
+k=6  lam_k = 1417.413889457068060125184  agree digits -3.83953  max|g_k - exact| (20 coeffs) = 1.54e+11
+k=7  lam_k = -13988.05544154522643310149  agree digits -4.90752  max|g_k - exact| (20 coeffs) = 1.52e+12
+k=8  lam_k = 137665.8615506882373169624  agree digits -5.9649  max|g_k - exact| (20 coeffs) = 1.5e+13
+k=9  lam_k = -1351056.27072308380015144  agree digits -7.01356  max|g_k - exact| (20 coeffs) = 1.47e+14
+planted truth FAIL (pass: >= 60 digits at every k) 1.5 s
+exit 
+== mutate=eps
+planted: lam_0 = 3/2, exact lam_k = (-1)^(k+1) (k+2)/(k^2+3); dps=400 N=100 K=9
+k=0  lam_k = 1.5  agree digits +inf  max|g_k - exact| (20 coeffs) = 0.0
+k=1  lam_k = -7.73979591836734693877551  agree digits -1.05384  max|g_k - exact| (20 coeffs) = 1.54e+9
+k=2  lam_k = -100.3259448655471597258779  agree digits -2.24197  max|g_k - exact| (20 coeffs) = 1.81e+10
+k=3  lam_k = -2727.791959982261053788626  agree digits -3.81609  max|g_k - exact| (20 coeffs) = 3.9e+11
+k=4  lam_k = -93277.09147751404243950558  agree digits -5.47038  max|g_k - exact| (20 coeffs) = 1.24e+13
+k=5  lam_k = -3578419.230642343290777541  agree digits -7.15575  max|g_k - exact| (20 coeffs) = 4.63e+14
+k=6  lam_k = -147184588.5981757919568139  agree digits -8.85584  max|g_k - exact| (20 coeffs) = 1.88e+16
+k=7  lam_k = -6344194782.646147359299457  agree digits -10.5641  max|g_k - exact| (20 coeffs) = 8.03e+17
+k=8  lam_k = -282830582683.8077322795585  agree digits -12.2776  max|g_k - exact| (20 coeffs) = 3.56e+19
+k=9  lam_k = -12933568943017.65390555603  agree digits -13.9946  max|g_k - exact| (20 coeffs) = 1.62e+21
+planted truth FAIL (pass: >= 60 digits at every k) 1.6 s
+exit 

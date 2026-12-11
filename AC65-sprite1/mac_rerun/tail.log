@@ -1,0 +1,16 @@
+ratio fit (J = 8, k = 32..39): lam_{k+1}/lam_k/4 -> 0.999999999997, alpha = 0.4999999993
+planted lam_k = binomial(2k, k): sum_k lam_k d^-k = (1 - 4/d)^(-1/2); K = 40 partial sum, extrapolated, exact
+  d= 5  partial 2.23602324020605  extrapolated 2.2360679774997897117  spread 1.14e-16  exact 2.2360679774997896964  |m-exact| 1.53e-17  PASS
+  d= 7  partial 1.52752523163004  extrapolated 1.5275252316519466689  spread 2.61e-23  exact 1.5275252316519466689  |m-exact| 2.72e-24  PASS
+  d=12  partial 1.22474487139159  extrapolated 1.2247448713915890491  spread 9.25e-33  exact 1.2247448713915890491  |m-exact| 8.29e-34  PASS
+  d=50  partial 1.04257207028537  extrapolated 1.0425720702853738134  spread 2.69e-56  exact 1.0425720702853738134  |m-exact| 2.25e-57  PASS
+real series: extrapolated sum (spread over fit choices) vs d = 7 exact 3 and stored (ours) d = 5..12
+  d= 5  extrapolated 4.37213496863968028  spread 1.78e-13  reference 4.37213496863965634 (ours)  |diff| 2.39e-14  PASS
+  d= 6  extrapolated 3.39524234579733833  spread 3.23e-17  reference 3.39524234579733832 (ours)  |diff| 3.71e-18  PASS
+  d= 7  extrapolated 3.0  spread 4.03e-20  reference 3.0 (exact, proved)  |diff| 4.23e-21  PASS
+  d= 8  extrapolated 2.78199740653293513  spread 1.55e-22  reference 2.78199740653293513 (ours)  |diff| 1.53e-23  PASS
+  d= 9  extrapolated 2.64295611274638845  spread 1.28e-24  reference 2.64295611274638845 (ours)  |diff| 1.22e-25  PASS
+  d=10  extrapolated 2.54627742025012063  spread 1.89e-26  reference 2.54627742025012063 (ours)  |diff| 1.75e-27  PASS
+  d=11  extrapolated 2.47505499504738026  spread 4.34e-28  reference 2.47505499504738026 (ours)  |diff| 3.95e-29  PASS
+  d=12  extrapolated 2.42035798060349736  spread 1.43e-29  reference 2.42035798060349736 (ours)  |diff| 1.28e-30  PASS
+TAIL CHECK PASS (planted and d = 7)

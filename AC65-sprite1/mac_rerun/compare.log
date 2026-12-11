@@ -1,0 +1,83 @@
+hierarchy file SPRITE_OUT/hier_K40_N260_dps900.json: dps 900 N 260 K 40 mutate ''
+  lam_0 = 2.0
+  lam_1 = 3.67711530758879362158381631445
+  lam_2 = 11.7413159456387706642083334929
+  lam_3 = 39.5240917010986163659666464206
+  lam_4 = 138.051660333857352281312529636
+  lam_5 = 494.774961141376896935927723109
+  lam_6 = 1806.06586195656369960309141441
+  lam_7 = 6681.76072975314977581110577753
+  lam_8 = 24972.0302265295341134986349911
+  lam_9 = 94067.8753308067684629125128374
+fits used (dmin, K, c1, c2, L-2):
+   20 10  3.67711530757528  11.7413159525  1.08e-14
+   20 11  3.6771153075892  11.7413159454  -2.84e-16
+   20 12  3.67711530758878  11.7413159456  6.11e-18
+   25 10  3.67711530758709  11.7413159466  1.22e-15
+   25 11  3.67711530758883  11.7413159456  -2.59e-17
+   30 10  3.67711530758857  11.7413159458  1.45e-16
+R1 c1 spread [3.67711530757528, 3.6771153075892] width 1.39e-11; lam_1 = 3.67711530758879 inside: True
+R1 c2 spread [11.7413159454, 11.7413159525] width 7.13e-9; lam_2 = 11.7413159456 inside: True
+R2 hier_K40_N260_dps900.json vs hier_K40_N300_dps1000_mac.json: min agreeing digits over k = 0..8: 438.664
+R2 (not graded) agreeing digits at k = 0..40: +inf 452.8 438.7 425.6 413.3 401.4 390.0 378.9 368.1 357.5 347.2
+C1 original (K = 8): |diff| < first omitted |lam_9| d^-9 ?   C1' (amended): |diff| < first omitted / (1 - 4/d) ?
+   d, stored lam*, sum_{k<=K}, |diff|, first omitted, ratio diff/omitted, C1 original, C1'
+  d= 20  2.219201648886731693312249  2.219201422133211138283503  2.268e-7  1.837e-7  1.2342  False  True
+  d= 50  2.078578821641437560554987  2.078578821589322112313987  5.212e-11  4.816e-11  1.0821  False  True
+  d=100  2.037986240631730811837167  2.037986240631633036886586  9.777e-14  9.407e-14  1.0394  False  True
+  d=400  2.009266794498970955864756  2.009266794498970955502482  3.623e-19  3.588e-19  1.0096  False  True
+   all lam_0..lam_9 positive: True (then the tail exceeds its first term, so the original C1 cannot hold)
+C1'' (K = 39): |diff| / (lam_40 d^-40) against 1/(1 - r/d), r = lam_40/lam_39 = 3.94919; graded for d >= 50
+  d=  5  ratio 4.78166  predicted 4.75825  relative gap 0.00492 
+  d=  6  ratio 2.93051  predicted 2.92568  relative gap 0.00165 
+  d=  7  ratio 2.29652  predicted 2.29448  relative gap 0.000893 
+  d=  8  ratio 1.97607  predicted 1.97492  relative gap 0.000586 
+  d=  9  ratio 1.78266  predicted 1.78189  relative gap 0.000428 
+  d= 10  ratio 1.65322  predicted 1.65267  relative gap 0.000333 
+  d= 11  ratio 1.56053  predicted 1.56011  relative gap 0.000271 
+  d= 12  ratio 1.49087  predicted 1.49053  relative gap 0.000227 
+  d= 20  ratio 1.24616  predicted 1.24604  relative gap 9.64e-5 
+  d= 25  ratio 1.18769  predicted 1.1876  relative gap 7.03e-5 
+  d= 30  ratio 1.15166  predicted 1.1516  relative gap 5.52e-5 
+  d= 40  ratio 1.10959  predicted 1.10955  relative gap 3.85e-5 
+  d= 50  ratio 1.08579  predicted 1.08576  relative gap 2.95e-5 (graded)
+  d= 60  ratio 1.07048  predicted 1.07046  relative gap 2.39e-5 (graded)
+  d= 80  ratio 1.05195  predicted 1.05193  relative gap 1.73e-5 (graded)
+  d=100  ratio 1.04113  predicted 1.04112  relative gap 1.36e-5 (graded)
+  d=130  ratio 1.03134  predicted 1.03133  relative gap 1.03e-5 (graded)
+  d=160  ratio 1.02532  predicted 1.02531  relative gap 8.25e-6 (graded)
+  d=200  ratio 1.02015  predicted 1.02014  relative gap 6.53e-6 (graded)
+  d=250  ratio 1.01606  predicted 1.01605  relative gap 5.19e-6 (graded)
+  d=300  ratio 1.01334  predicted 1.01334  relative gap 4.3e-6 (graded)
+  d=400  ratio 1.00997  predicted 1.00997  relative gap 3.2e-6 (graded)
+C3 published (GMS 2020 Table 1) vs S_39(d) (graded d = 6..9, |diff| <= 5e-6; d = 5 reported only); stored (ours) also shown
+  d=5  published 4.37213  S_39 4.3720280836  |diff| 0.000102  ours (stored) 4.37213496864 (reported only)
+  d=6  published 3.39524  S_39 3.39524230123  |diff| 2.3e-6  ours (stored) 3.3952423458 (graded: True)
+  d=7  published 3.00000  S_39 2.99999999993  |diff| 7.33e-11  ours (stored) 3.0 (graded: True)
+  d=8  published 2.78200  S_39 2.78199740653  |diff| 2.59e-6  ours (stored) 2.78199740653 (graded: True)
+  d=9  published 2.64296  S_39 2.64295611275  |diff| 3.89e-6  ours (stored) 2.64295611275 (graded: True)
+best truncation over K <= 39 and ratios, all stored d (graded: none):
+  d=  5  best K = 39  |diff| = 0.0001069  (last omitted term estimate |lam_40| d^-40 = 2.24e-5)
+  d=  6  best K = 39  |diff| = 4.457e-8  (last omitted term estimate |lam_40| d^-40 = 1.52e-8)
+  d=  7  best K = 39  |diff| = 7.333e-11  (last omitted term estimate |lam_40| d^-40 = 3.19e-11)
+  d=  8  best K = 39  |diff| = 3.022e-13  (last omitted term estimate |lam_40| d^-40 = 1.53e-13)
+  d=  9  best K = 39  |diff| = 2.452e-15  (last omitted term estimate |lam_40| d^-40 = 1.38e-15)
+  d= 10  best K = 39  |diff| = 3.361e-17  (last omitted term estimate |lam_40| d^-40 = 2.03e-17)
+  d= 11  best K = 39  |diff| = 7.01e-19  (last omitted term estimate |lam_40| d^-40 = 4.49e-19)
+  d= 12  best K = 39  |diff| = 2.062e-20  (last omitted term estimate |lam_40| d^-40 = 1.38e-20)
+  d= 20  best K = 39  |diff| = 2.304e-29  (last omitted term estimate |lam_40| d^-40 = 1.85e-29)
+  d= 25  best K = 39  |diff| = 2.919e-33  (last omitted term estimate |lam_40| d^-40 = 2.46e-33)
+  d= 30  best K = 39  |diff| = 1.926e-36  (last omitted term estimate |lam_40| d^-40 = 1.67e-36)
+  d= 40  best K = 39  |diff| = 1.866e-41  (last omitted term estimate |lam_40| d^-40 = 1.68e-41)
+  d= 50  best K = 39  |diff| = 2.427e-45  (last omitted term estimate |lam_40| d^-40 = 2.24e-45)
+  d= 60  best K = 39  |diff| = 1.628e-48  (last omitted term estimate |lam_40| d^-40 = 1.52e-48)
+  d= 80  best K = 39  |diff| = 1.609e-53  (last omitted term estimate |lam_40| d^-40 = 1.53e-53)
+  d=100  best K = 39  |diff| = 2.117e-57  (last omitted term estimate |lam_40| d^-40 = 2.03e-57)
+  d=130  best K = 39  |diff| = 5.805e-62  (last omitted term estimate |lam_40| d^-40 = 5.63e-62)
+  d=160  best K = 39  |diff| = 1.426e-65  (last omitted term estimate |lam_40| d^-40 = 1.39e-65)
+  d=200  best K = 39  |diff| = 1.886e-69  (last omitted term estimate |lam_40| d^-40 = 1.85e-69)
+  d=250  best K = 39  |diff| = 2.497e-73  (last omitted term estimate |lam_40| d^-40 = 2.46e-73)
+  d=300  best K = 39  |diff| = 1.695e-76  (last omitted term estimate |lam_40| d^-40 = 1.67e-76)
+  d=400  best K = 39  |diff| = 1.698e-81  (last omitted term estimate |lam_40| d^-40 = 1.68e-81)
+ratios lam_{k+1}/lam_k, k = 36..39: ['3.9450108', '3.9464794', '3.9478718', '3.9491937']
+ALL COMPARISONS PASS

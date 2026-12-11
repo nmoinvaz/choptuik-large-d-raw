@@ -1,0 +1,14 @@
+lam1 = 11 - kappa, |diff| = 0.0
+lam2 (1,k) = poly deg 3 in kappa -> None
+lam2 (1,k,k^2) = poly deg 4 -> None
+lam1 rational? [lam1,1] -> None
+lam1 vs [1,kappa] (control: must find 11,-1) -> [1, -11, 1]
+lam2 vs [1,kappa,kappa^2,pi,pi*kappa] -> None
+lam2 vs [1,kappa,kappa^2,E,E*kappa] -> None
+lam2 vs [1,kappa,kappa^2,1/E,1/E*kappa] -> None
+lam2 vs [1,kappa,kappa^2,sqrt6,sqrt6*kappa] -> None
+lam2 vs [1,kappa,kappa^2,Ei(3/2),Ei(3/2)*kappa] -> None
+lam2 vs [1,kappa,kappa^2,Ei(-3/2),Ei(-3/2)*kappa] -> None
+lam2 vs [1,kappa,kappa^2,ln2,ln2*kappa] -> None
+lam2 vs [1,kappa,kappa^2,ln3,ln3*kappa] -> None
+lam2 vs [1,kappa,kappa^2,erfi2,erfi2*kappa] -> None

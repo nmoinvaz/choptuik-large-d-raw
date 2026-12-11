@@ -1,0 +1,75 @@
+hierarchy file /home/sprite/outac65/hier_mut_eps.json: dps 400 N 100 K 9 mutate ''
+  lam_0 = 2.0
+  lam_1 = -0.154230615177587243167632628902
+  lam_2 = -18.4942635831908266029143176505
+  lam_3 = -200.945733193590938499902974461
+  lam_4 = -2032.86332924538593534303193869
+  lam_5 = -21972.1286454158676471630243238
+  lam_6 = -256557.761761471810431261193038
+  lam_7 = -3183701.15905042235229077123669
+  lam_8 = -41272815.0872592072683393314544
+  lam_9 = -552137658.396732368344420040235
+fits used (dmin, K, c1, c2, L-2):
+   20 10  3.67711530757528  11.7413159525  1.08e-14
+   20 11  3.6771153075892  11.7413159454  -2.84e-16
+   20 12  3.67711530758878  11.7413159456  6.11e-18
+   25 10  3.67711530758709  11.7413159466  1.22e-15
+   25 11  3.67711530758883  11.7413159456  -2.59e-17
+   30 10  3.67711530758857  11.7413159458  1.45e-16
+R1 c1 spread [3.67711530757528, 3.6771153075892] width 1.39e-11; lam_1 = -0.154230615177587 inside: False
+R1 c2 spread [11.7413159454, 11.7413159525] width 7.13e-9; lam_2 = -18.4942635832 inside: False
+C1 original (K = 8): |diff| < first omitted |lam_9| d^-9 ?   C1' (amended): |diff| < first omitted / (1 - 4/d) ?
+   d, stored lam*, sum_{k<=K}, |diff|, first omitted, ratio diff/omitted, C1 original, C1'
+  d= 20  2.219201648886731693312249  1.893254706727091381001577  0.3259  0.001078  302.25  False  False
+  d= 50  2.078578821641437560554987  1.987492996034976051889172  0.09109  2.827e-7  3.2221e+5  False  False
+  d=100  2.037986240631730811837167  1.99638450338849959782146  0.0416  5.521e-10  7.5347e+7  False  False
+  d=400  2.009266794498970955864756  1.999495612918498126090668  0.009771  2.106e-15  4.6392e+12  False  False
+   all lam_0..lam_9 positive: False (then the tail exceeds its first term, so the original C1 cannot hold)
+C1'' (K = 8): |diff| / (lam_9 d^-9) against 1/(1 - r/d), r = lam_9/lam_8 = 13.3778; graded for d >= 50
+  d=  5  ratio 0.629172  predicted -0.596819  relative gap 2.05 
+  d=  6  ratio 0.888949  predicted -0.813255  relative gap 2.09 
+  d=  7  ratio 1.2677  predicted -1.09756  relative gap 2.16 
+  d=  8  ratio 1.84902  predicted -1.48761  relative gap 2.24 
+  d=  9  ratio 2.77385  predicted -2.05585  relative gap 2.35 
+  d= 10  ratio 4.27113  predicted -2.96055  relative gap 2.44 
+  d= 11  ratio 6.70014  predicted -4.62621  relative gap 2.45 
+  d= 12  ratio 10.6069  predicted -8.70981  relative gap 2.22 
+  d= 20  ratio 302.252  predicted 3.02012  relative gap 99.1 
+  d= 25  ratio 1566.47  predicted 2.15105  relative gap 727.0 
+  d= 30  ratio 6216.45  predicted 1.80481  relative gap 3.44e+3 
+  d= 40  ratio 56781.1  predicted 1.5025  relative gap 3.78e+4 
+  d= 50  ratio 322206.0  predicted 1.36529  relative gap 2.36e+5 (graded)
+  d= 60  ratio 1.34283e+6  predicted 1.28694  relative gap 1.04e+6 (graded)
+  d= 80  ratio 1.29193e+7  predicted 1.2008  relative gap 1.08e+7 (graded)
+  d=100  ratio 7.53467e+7  predicted 1.15444  relative gap 6.53e+7 (graded)
+  d=130  ratio 6.02667e+8  predicted 1.11471  relative gap 5.41e+8 (graded)
+  d=160  ratio 3.13507e+9  predicted 1.09124  relative gap 2.87e+9 (graded)
+  d=200  ratio 1.84943e+10  predicted 1.07168  relative gap 1.73e+10 (graded)
+  d=250  ratio 1.09335e+11  predicted 1.05654  relative gap 1.03e+11 (graded)
+  d=300  ratio 4.67579e+11  predicted 1.04667  relative gap 4.47e+11 (graded)
+  d=400  ratio 4.63916e+12  predicted 1.0346  relative gap 4.48e+12 (graded)
+best truncation over K <= 8 and ratios, all stored d (graded: none):
+  d=  5  best K =  0  |diff| = 2.372  (last omitted term estimate |lam_9| d^-9 = 283.0)
+  d=  6  best K =  0  |diff| = 1.395  (last omitted term estimate |lam_9| d^-9 = 54.8)
+  d=  7  best K =  0  |diff| = 1.0  (last omitted term estimate |lam_9| d^-9 = 13.7)
+  d=  8  best K =  0  |diff| = 0.782  (last omitted term estimate |lam_9| d^-9 = 4.11)
+  d=  9  best K =  0  |diff| = 0.643  (last omitted term estimate |lam_9| d^-9 = 1.43)
+  d= 10  best K =  0  |diff| = 0.5463  (last omitted term estimate |lam_9| d^-9 = 0.552)
+  d= 11  best K =  0  |diff| = 0.4751  (last omitted term estimate |lam_9| d^-9 = 0.234)
+  d= 12  best K =  0  |diff| = 0.4204  (last omitted term estimate |lam_9| d^-9 = 0.107)
+  d= 20  best K =  0  |diff| = 0.2192  (last omitted term estimate |lam_9| d^-9 = 0.00108)
+  d= 25  best K =  0  |diff| = 0.1688  (last omitted term estimate |lam_9| d^-9 = 0.000145)
+  d= 30  best K =  0  |diff| = 0.1373  (last omitted term estimate |lam_9| d^-9 = 2.81e-5)
+  d= 40  best K =  0  |diff| = 0.09994  (last omitted term estimate |lam_9| d^-9 = 2.11e-6)
+  d= 50  best K =  0  |diff| = 0.07858  (last omitted term estimate |lam_9| d^-9 = 2.83e-7)
+  d= 60  best K =  0  |diff| = 0.06474  (last omitted term estimate |lam_9| d^-9 = 5.48e-8)
+  d= 80  best K =  0  |diff| = 0.04788  (last omitted term estimate |lam_9| d^-9 = 4.11e-9)
+  d=100  best K =  0  |diff| = 0.03799  (last omitted term estimate |lam_9| d^-9 = 5.52e-10)
+  d=130  best K =  0  |diff| = 0.029  (last omitted term estimate |lam_9| d^-9 = 5.21e-11)
+  d=160  best K =  0  |diff| = 0.02345  (last omitted term estimate |lam_9| d^-9 = 8.03e-12)
+  d=200  best K =  0  |diff| = 0.01868  (last omitted term estimate |lam_9| d^-9 = 1.08e-12)
+  d=250  best K =  0  |diff| = 0.0149  (last omitted term estimate |lam_9| d^-9 = 1.45e-13)
+  d=300  best K =  0  |diff| = 0.01239  (last omitted term estimate |lam_9| d^-9 = 2.81e-14)
+  d=400  best K =  0  |diff| = 0.009267  (last omitted term estimate |lam_9| d^-9 = 2.11e-15)
+ratios lam_{k+1}/lam_k, k = 5..8: ['11.676509', '12.409296', '12.963784', '13.377756']
+COMPARISON FAILED
