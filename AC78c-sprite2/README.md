@@ -1,7 +1,7 @@
 # AC78c-sprite2: relativistic Hunter A and B (p = kρ): a second derivation of the mode equations, Hunter B's branch past k = 0.1, the k → 0 limits of the modes
 
 Machine: a Fly sprite (sprite 2, Linux x86-64), 2026-12-11 17:58–19:53 UTC; reviewed and partly rerun on an M5 MacBook Air (arm64 macOS) the same day.
-Code: choptuik-large-d `solver/matter/fluid_css_comoving*.py`, `fluid_css_b_*.py`, `fluid_css_limit_det.py`, `fluid_css_ec_cont.py` (env ECZA, ECSWITCHY, ECDIR, ECPREC), `fluid_css_counts_run.py --only=Y`. The step-1 and step-2 solutions are in `AC78-sprite2/` and `AC78b-sprite2/` (FCS_RAW).
+Code: choptuik-large-d `solver/matter/fluid_css_comoving*.py`, `fluid_css_b_*.py`, `fluid_css_limit_det.py`, `fluid_css_ec_cont.py` (env ECZA, ECSWITCHY, ECDIR, ECPREC), `fluid_css_counts_run.py --only=Y`. The earlier solutions are in `AC78-sprite2/` and `AC78b-sprite2/` (FCS_RAW).
 Numerical evidence; nothing here is certified.
 
 - `ctl_comoving_final/`: the 39 controls of the comoving-gauge derivation (`fluid_css_comoving_controls.sh`), each with its expected exit.
