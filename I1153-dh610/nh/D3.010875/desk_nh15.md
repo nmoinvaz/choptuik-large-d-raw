@@ -217,7 +217,7 @@ forecast >= 0.8, got 0.439 (0.88 at M 320: the share fell as the other blocks' F
 by less than 2x" holds trivially, since block 0 and all others are bit-identical at kc 150. Its wiring was not a registered check: with no change at all the residual may simply not
 read kc here (or the centre series is converged to the last bit at 100 terms); a kc 50 run would tell, and I have not run it.
 
-## block_split: forecasts and plan (written 14:30 UTC, before the run)
+## block_split: forecasts and plan (written 14:28 UTC, before the run)
 
 Order (t5, 14:18): ks probe reads NO, so block_split runs at the state's ks 250. State `nh310875_it2_D3.010875_M384.npz`, one f64 factorization, then three solves (-F, -F_h, -F_r), block 21 =
 the horizon block (rows 21*4M ... 22*4M of F; the phase row is in the rest). It starts when `diag/nhd17m384.rc` exists (waiter unit `i1153bsp`), 10 threads at nice 10, `timeout` 10800 s (cap 3 h).
@@ -233,3 +233,26 @@ and 0.5625 as planted, max|dz| matches the log) pass.
 | E(dz_h) / E(dz) | 0.2 to 0.8, central 0.45 (the horizon block holds 0.44 of |F|^2 and the global max); P(HORIZON-DRIVEN, >= 0.5) 0.4 |
 | |dz_h|_2 / |dz|_2 | 0.2 to 0.8 (the cross term is not small) |
 | f64 step wall time at M 384, 10 threads alone | 6500 s (4500-9000); the solves add < 300 s; total under the 3 h cap, P 0.9 |
+
+### jac_diag at M 384, result (unit i1153nhd17, 13:45:53-14:52 UTC, 8 threads, nice 10; `diag/nhd17m384*`, `weak_rule_m384.md`)
+
+State: 2541 tilted steps (the kernel's plan). f64 step 3731 s, done 3960 s. CPU 29960 s, memory peak 2.03 GB. The exact GMRES step equals the f64 step to 1.2e-8 (|x| 33.852); max|dz| of the call (post - start)/lam is 33.85150867, the log's value (the check in `weak_rule.py` passes).
+
+**Verdict by t5's rule: AMPLIFICATION** (span share 0.6024 >= 0.5 and the vectors' high-order share 0.6076 >= 0.5; the SOURCE test also fails: F's p1 energy at k >= 0.9 M is 0.0150, not >= 0.2).
+
+| quantity | M 320 (start) | M 384 (start) | forecast | score |
+|---|---|---|---|---|
+| sigma_0..3 | 7.249e-7, 8.199e-7, 8.258e-7, 1.290e-6 | 5.2075e-7, 7.1790e-7, 8.9267e-7, 9.2381e-7 | sigma_min 6.5e-7 (4e-7 to 7.3e-7) | hit |
+| smallest vector | p1 k 63 | p1 k 373 (centre; top harmonics 373, 371, 375); sigma_1 is p1 k 51 (the k 63 family) | p1 k 63-70, p 0.7 | **miss** |
+| span share (squared) | 0.102 | 0.6024 (norm 0.776) | 0.15 (0.03 to 0.7) | in range, far from the central value |
+| vectors' high-order share (pooled) | 0.559 | 0.6076 (each 0.470, 0.025, 0.893, 0.670, 0.707, 0.820, 0.612, 0.663) | 0.65 (0.3 to 0.9) | hit |
+| F's p1 energy at k >= 0.9 M | 0.042 | 0.0150 | 0.10 (0.01 to 0.6) | in range |
+| verdict | MIXED | AMPLIFICATION | AMPLIFICATION 0.20, SOURCE 0.20, MIXED 0.60 | the 0.20 outcome |
+| step reproduced to 1e-6 | | max|dz| ok; the rule's check passes | p 0.9 | hit |
+| run time, 8 threads | 4917 s (10, in a pair) | 3960 s | 4200 (2400 to 9000) | hit |
+
+F's p1 energy by bin (bins of M/10): 0.0000, 0.0000, 0.0000, 0.0000, 0.0001, 0.0003, 0.0018, 0.0136, **0.9673** (k 307-344), 0.0168 (k 345-383). So F's p1 energy sits just below 0.9 M (k 307-344), not above it; the edge test with 0.9 M = 345.6 reads that bin as low order. This is a property of the rule's edge, not a reading of the data: at 0.8 M the share would be 0.98. The rule was registered at 0.9 and stays.
+F's p1 rows hold 0.0000 of |F|^2 (the horizon block 21 holds 0.439, block 6 holds 0.418, block 7 0.071). The whole-F rfft energy by fifth (addendum): 0.037, 0.146, 0.196, 0.223, 0.398.
+
+Reading (not part of the rule): the weak directions moved with M. At M 320 the smallest vector was the k 63 vector, which shared the step's span 0.10. At M 384 the smallest is a top-order (k 373 > 0.9 M) vector, 0.72x the M 320 sigma_min, and the 8 weakest span 0.60 of the step's squared norm. That is a singular value at the band edge that shrank with M, which is what the 29x growth of max|dz| against 2.8x of |F| needed. The F that drives it sits mostly in blocks 21 and 6 (0.86 of |F|^2); block_split asks which block's share of dz lands at the top orders.
+`--mutate=valley` of `plan_all.py` stays unfinished (no exit code); `--mutate=stored` exits 1.
