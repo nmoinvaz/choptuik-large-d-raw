@@ -1229,3 +1229,25 @@ P(exit 124 before the K line) 10%; P(exit 124 after it, before the end) 25%. The
 
 ### S12 step 2: cap changed (2026-12-11 09:10 UTC; t5's order 09:10 UTC)
 The run started at 09:07:59 UTC with cap 18000 s was stopped at 09:10:39 UTC by `kill` of my own pid 2834993 (2:40 in, exit 143, before any output; its files are `s9_M256k_k_kplan_stopped.*`). t5 judged the 25% risk of a cap after the factor line, with no pivots, too high. Restarted unchanged (same state file, command and code, no driver, no code change) with tag `k_kplan7` and cap 25200 s (7 h). The predictions above stand. The cap changes only the exit-124 line: P(exit 124 before the K line) now 3% (factor line later than 25200 s), P(exit 124 after it) 5%. Report at the end, or at the factor line if it comes after 18000 s.
+
+### S12 step 2 result (2026-12-11 14:00 UTC; process 09:11:10 to 13:59:32 UTC by the clock, pid 2836067 gone; /usr/bin/time 4:48:32 wall)
+`s9/m256k/s9_M256_k_kplan7` (json named by M): exit 1 (the K rule fails), not the cap. 752% CPU, 129234 s user, peak RSS 3.57 GB. Stamps (`.stamps`): line 1 09:11:07, K factor line 13:20:13, K none line 13:57:59, exit 13:59:32; the C1 line is not stamped separately.
+**Pivot ratio on the kernel's plan at M 256 = 1.05e13** (pmin 6.87e-5, pmax 7.23e8; log10 13.02). By the reading registered before the run (<= 1e12 the plan caused the failure, near 4.7e16 M did, 1e12 to 1e15 in between) the result is IN BETWEEN, just above 1e12.
+| item | prediction | measured |
+|---|---|---|
+| factor line (wall) | 15100 s (12500 to 19000) | 14947.5 s (columns 14938.5, factor 8.61, fill 0.42), 1.671 GiB: in range |
+| refinements, factor line (13:20:13) to K none line (13:57:59) | 1200 s (300 to 3000) | 2266 s: in range |
+| C1 and end, to exit (13:59:32) | 100 s (20 to 600) | 93 s: in range |
+| total wall | 16500 s (13000 to 22500) | 17312 s (4:48:32): in range |
+| peak RSS | 3.9 GB (3.5 to 4.5) | 3.57 GB: in range |
+| pivot ratio | log10 about 13 (5 to 17) | log10 13.02: in range; class between (P 25%) |
+| K clean | pass 20% | FAIL |
+Pivots at M 256 on the two plans, and at M 160 (D 3.05 state, stored M 256 plan):
+| run | plan steps | pmin | pmax | ratio | \|r0\|/\|b\| | contraction | C1 | columns |
+|---|---|---|---|---|---|---|---|---|
+| M 160 | 1300 (kernel: 2406) | 7.2e-5 | 4263 | 6.0e7 | 3.3e-8 | 6.1e-3 | 6.7e-2 -> 9.9e-2, FAIL | 3570 s |
+| M 256 stored plan | 1300 | 1.55e-8 | 7.24e8 | 4.7e16 | 3.4e-2 | 1.12 | 1.1e-2 -> NaN, FAIL | 12558 s |
+| M 256 kernel plan | 1557 | 6.87e-5 | 7.23e8 | 1.05e13 | 8.5e-4 | 0.993 | 1.1e-2 -> NaN, FAIL | 14938 s |
+The plan moves pmin: 1.55e-8 to 6.87e-5, 4400x, to the M 160 value (7.2e-5). The plan does not move pmax: 7.24e8 and 7.23e8. So pmax is set by M (4263 at M 160 to 7.2e8 at M 256) and pmin by the plan at M 256. At M 160 the stored plan (1300 steps) is coarser than the kernel's (2406) and its pmin is still 7.2e-5, so the stored plan is too coarse at M 256 and not at M 160; this fits mm5's lead, not more.
+K clean on the kernel plan: |r|/|b| after 0..7 refinements 8.48e-4, 5.63e-4, 2.47e-4, 3.36e-4, 4.64e-4, 5.72e-4, 6.85e-4, 8.10e-4: no convergence, contraction 0.993, the floor 1e-24 not reached. The start is 40x better than on the stored plan (3.4e-2) and the contraction is 1.12 -> 0.993; C1 still gives NaN at scale 1/32, |dz|/|z| 3.4e-2 (9.0e-2 before). The pass rule is not moved. A ratio of 1e13 leaves the f64 factor too inexact to refine at M 256; the M 160 ratios (1.5e5, 6e7) refine. The columns time is linear in the number of steps here: 14938.5/12558.4 = 1.19 for 1557/1300 = 1.20 steps.
+Open: the 1.1e-2 start of C1 is identical on both plans; why |F| at the lift does not depend on the plan is not looked into.
