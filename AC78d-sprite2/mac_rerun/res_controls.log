@@ -1,0 +1,114 @@
+=== R1: python3 fluid_css_b_resonance.py planted
+    N = -0.04775000161819548287246169, b = N / lam = 0.1591666720606516095748723
+    max error 2.4762e-41 (relative to the largest known component, or absolute when the known vector is 0): tolerance 1e-20
+    generic model: lam = -0.3, partner = -0.6, N = -0.0730285242011, g . v_0 = -0.6
+      generic local exponents log10(R(d) / R(d/10)): ['2.839', '2.865', '2.883']
+    generic model: mean exponent 2.862 (pass 2.7 to 3.2: residual ~ d^3 ln^2 d)
+      generic b+1% local exponents log10(R(d) / R(d/10)): ['2.007', '2.001', '2.000']
+    generic model with b changed by 1%: mean exponent 2.003 (must be below 2.3: the substitution can fail)
+    RESULT planted: PASS
+    exit 0 (expected 0) OK
+=== R1m_noHalf: python3 fluid_css_b_resonance.py planted --mutate=noHalf
+    N = -0.09550000323639096574492338, b = N / lam = 0.3183333441213032191497446
+    max error 1.0 (relative to the largest known component, or absolute when the known vector is 0): tolerance 1e-20
+    generic model: lam = -0.3, partner = -0.6, N = -0.146057048402, g . v_0 = -0.6
+      generic local exponents log10(R(d) / R(d/10)): ['2.000', '2.000', '2.000']
+    generic model: mean exponent 2.000 (pass 2.7 to 3.2: residual ~ d^3 ln^2 d)
+      generic b+1% local exponents log10(R(d) / R(d/10)): ['2.000', '2.000', '2.000']
+    generic model with b changed by 1%: mean exponent 2.000 (must be below 2.3: the substitution can fail)
+    RESULT planted mutate=noHalf: FAIL
+    exit 1 (expected 1) OK
+=== R1m_wrongsign: python3 fluid_css_b_resonance.py planted --mutate=wrongsign
+    N = -0.04775000161819548287246169, b = N / lam = -0.1591666720606516095748723
+    max error 2.0 (relative to the largest known component, or absolute when the known vector is 0): tolerance 1e-20
+    generic model: lam = -0.3, partner = -0.6, N = -0.0730285242011, g . v_0 = -0.6
+      generic local exponents log10(R(d) / R(d/10)): ['2.000', '2.000', '2.000']
+    generic model: mean exponent 2.000 (pass 2.7 to 3.2: residual ~ d^3 ln^2 d)
+      generic b+1% local exponents log10(R(d) / R(d/10)): ['2.000', '2.000', '2.000']
+    generic model with b changed by 1%: mean exponent 2.000 (must be below 2.3: the substitution can fail)
+    RESULT planted mutate=wrongsign: FAIL
+    exit 1 (expected 1) OK
+=== R1m_rightev: python3 fluid_css_b_resonance.py planted --mutate=rightev
+    N = -0.04775000161819548287246169, b = N / lam = 0.1591666720606516095748723
+    max error 1.8901e-41 (relative to the largest known component, or absolute when the known vector is 0): tolerance 1e-20
+    generic model: lam = -0.3, partner = -0.6, N = 0.0147936170213, g . v_0 = -0.6
+      generic local exponents log10(R(d) / R(d/10)): ['2.000', '2.000', '2.000']
+    generic model: mean exponent 2.000 (pass 2.7 to 3.2: residual ~ d^3 ln^2 d)
+      generic b+1% local exponents log10(R(d) / R(d/10)): ['2.000', '2.000', '2.000']
+    generic model with b changed by 1%: mean exponent 2.000 (must be below 2.3: the substitution can fail)
+    RESULT planted mutate=rightev: FAIL
+    exit 1 (expected 1) OK
+=== R1m_noalpha: python3 fluid_css_b_resonance.py planted --mutate=noalpha
+    N = -0.04775000161819548287246169, b = N / lam = 0.1591666720606516095748723
+    max error 3.0859e-41 (relative to the largest known component, or absolute when the known vector is 0): tolerance 1e-20
+    generic model: lam = -0.3, partner = -0.6, N = -0.0730285242011, g . v_0 = -0.6
+      generic local exponents log10(R(d) / R(d/10)): ['1.933', '1.942', '1.949']
+    generic model: mean exponent 1.941 (pass 2.7 to 3.2: residual ~ d^3 ln^2 d)
+      generic b+1% local exponents log10(R(d) / R(d/10)): ['1.933', '1.942', '1.949']
+    generic model with b changed by 1%: mean exponent 1.941 (must be below 2.3: the substitution can fail)
+    RESULT planted mutate=noalpha: FAIL
+    exit 1 (expected 1) OK
+=== R2: python3 fluid_css_b_resonance.py planted --nolog
+    N = -3.923461337123657461641084e-44, b = N / lam = 1.307820445707885820547028e-43
+    max error 1.4698e-43 (relative to the largest known component, or absolute when the known vector is 0): tolerance 1e-20
+    RESULT planted nolog: PASS
+    exit 0 (expected 0) OK
+=== R3: python3 fluid_css_b_resonance.py subst 0.0848 0.30 0.34
+    N = 0.0280491359379, b = -0.445503777516, b w = ['0.025202231', '-0.053838776', '6.7507549e-57', '1.2296942e-57'], |M2 w| = 1.908e-57
+      real local exponents log10(R(d) / R(d/10)): ['2.884', '2.898', '2.909']
+    RESULT subst: mean exponent 2.897 (pass 2.7 to 3.2: residual ~ d^3 ln^2 d) PASS
+    exit 0 (expected 0) OK
+=== R3m_b1pct: python3 fluid_css_b_resonance.py subst 0.0848 0.30 0.34 --mutate=b1pct
+    N = 0.0280491359379, b = -0.445503777516, b w = ['0.025202231', '-0.053838776', '6.7507549e-57', '1.2296942e-57'], |M2 w| = 1.908e-57
+      real local exponents log10(R(d) / R(d/10)): ['2.002', '2.000', '2.000']
+    RESULT subst mutate=b1pct: mean exponent 2.001 (a wrong log coefficient leaves d^2: exponent below 2.3 expected) PASS
+    exit 1 (expected 1) OK
+=== R3m_bneg: python3 fluid_css_b_resonance.py subst 0.0848 0.30 0.34 --mutate=bneg
+    N = 0.0280491359379, b = -0.445503777516, b w = ['0.025202231', '-0.053838776', '6.7507549e-57', '1.2296942e-57'], |M2 w| = 1.908e-57
+      real local exponents log10(R(d) / R(d/10)): ['2.000', '2.000', '2.000']
+    RESULT subst mutate=bneg: mean exponent 2.000 (a wrong log coefficient leaves d^2: exponent below 2.3 expected) PASS
+    exit 1 (expected 1) OK
+=== R3m_b0: python3 fluid_css_b_resonance.py subst 0.0848 0.30 0.34 --mutate=b0
+    N = 0.0280491359379, b = -0.445503777516, b w = ['0.025202231', '-0.053838776', '6.7507549e-57', '1.2296942e-57'], |M2 w| = 1.908e-57
+      real local exponents log10(R(d) / R(d/10)): ['2.000', '2.000', '2.000']
+    RESULT subst mutate=b0: mean exponent 2.000 (a wrong log coefficient leaves d^2: exponent below 2.3 expected) PASS
+    exit 1 (expected 1) OK
+=== K0: python3 fluid_css_b_k0fit.py planted
+      planted window  4 degree 1: k0 = 0.084798767   exponent p = 2.000   misfit 1.5e-07
+      planted window  4 degree 2: k0 = 0.084799999   exponent p = 2.002   misfit 1.8e-11
+      planted window  6 degree 1: k0 = 0.084798060   exponent p = 1.999   misfit 3.6e-07
+      planted window  6 degree 2: k0 = 0.084799999   exponent p = 2.003   misfit 9.0e-11
+      planted window  8 degree 1: k0 = 0.084797205   exponent p = 1.999   misfit 6.7e-07
+      planted window  8 degree 2: k0 = 0.084799998   exponent p = 2.003   misfit 2.4e-10
+      planted window 12 degree 1: k0 = 0.084795056   exponent p = 1.997   misfit 1.5e-06
+      planted window 12 degree 2: k0 = 0.084799995   exponent p = 2.004   misfit 8.4e-10
+    exit 0 (expected 0) OK
+=== K0m_linear: python3 fluid_css_b_k0fit.py planted --mutate=linear
+      planted window  4 degree 1: k0 = 0.085770590   exponent p = 2.028   misfit 1.5e-05
+      planted window  4 degree 2: k0 = 0.085245263   exponent p = 1.479   misfit 1.4e-06
+      planted window  6 degree 1: k0 = 0.085997404   exponent p = 2.071   misfit 2.6e-05
+      planted window  6 degree 2: k0 = 0.085338422   exponent p = 1.495   misfit 4.2e-06
+      planted window  8 degree 1: k0 = 0.086217257   exponent p = 2.116   misfit 3.8e-05
+      planted window  8 degree 2: k0 = 0.085427282   exponent p = 1.513   misfit 7.3e-06
+      planted window 12 degree 1: k0 = 0.086644022   exponent p = 2.200   misfit 5.8e-05
+      planted window 12 degree 2: k0 = 0.085597036   exponent p = 1.550   misfit 1.4e-05
+    exit 1 (expected 1) OK
+=== K0m_shift: python3 fluid_css_b_k0fit.py planted --mutate=shift
+      planted window  4 degree 1: k0 = 0.084988448   exponent p = 1.985   misfit 8.6e-06
+      planted window  4 degree 2: k0 = 0.085128736   exponent p = 2.231   misfit 1.4e-06
+      planted window  6 degree 1: k0 = 0.084958091   exponent p = 1.970   misfit 1.3e-05
+      planted window  6 degree 2: k0 = 0.085065719   exponent p = 2.139   misfit 3.5e-06
+      planted window  8 degree 1: k0 = 0.084937515   exponent p = 1.958   misfit 1.6e-05
+      planted window  8 degree 2: k0 = 0.085028755   exponent p = 2.090   misfit 5.3e-06
+      planted window 12 degree 1: k0 = 0.084909963   exponent p = 1.943   misfit 2.0e-05
+      planted window 12 degree 2: k0 = 0.084985152   exponent p = 2.040   misfit 8.2e-06
+    exit 1 (expected 1) OK
+=== J0: python3 fluid_css_b_join.py --planted
+    truth k0 = 0.08477: PASS
+    RESULT planted join: PASS
+    exit 0 (expected 0) OK
+=== J0m_shift: python3 fluid_css_b_join.py --planted --mutate=shift
+    truth k0 = 0.08477: FAIL
+    RESULT planted join mutate=shift: FAIL (good: the control fires)
+    exit 1 (expected 1) OK
+mismatches: 0  of  15 runs

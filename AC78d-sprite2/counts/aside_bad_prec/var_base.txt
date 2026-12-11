@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "SPRITE_OUT/counts/res_variants.py", line 23, in <module>
+    m, _ = fd.build_model(sol, 'V', None, kmax)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "CHECKOUT/solver/matter/fluid_css_det.py", line 385, in build_model
+    bg, sol, rr = fm.build(solfile, tol=26.0, nsonic=r['nsonic_bg'], nstep=r['nstep_bg'], ncentre=r['ncentre_bg'])
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "CHECKOUT/solver/matter/fluid_css_modes.py", line 280, in build
+    r = fc.trajectory_defect(zs, sol['which'], sol['za'], p, nsonic=nsonic, nstep=nstep)
+  File "CHECKOUT/solver/matter/fluid_css_core.py", line 417, in trajectory_defect
+    u, dl, steps, status = integrate_to_z(cs, us, za, p, n=nstep)
+                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "CHECKOUT/solver/matter/fluid_css_core.py", line 351, in integrate_to_z
+    cs = step_series(u, n, p)
+  File "CHECKOUT/solver/matter/fluid_css_core.py", line 81, in step_series
+    f = rhs(U, p)
+  File "CHECKOUT/solver/matter/fluid_css_core.py", line 74, in rhs
+    return Nw / Dt, NVs / (2 * (1 + p.k) * Dt), Lz, Lq1 / (one - V * V)
+           ~~~^~~~
+  File "flint/types/arb_series.pyx", line 246, in flint.types.arb_series.arb_series.__truediv__
+ValueError: leading term in denominator is not nonzero

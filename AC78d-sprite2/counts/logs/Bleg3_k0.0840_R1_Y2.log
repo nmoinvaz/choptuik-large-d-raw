@@ -1,0 +1,14 @@
+Bleg3 k=0.0840 res R1 built in 90.6 s; kappa_m (first 4) [ 0.3333 -0.     -0.3333 -0.6667]; steps 1412
+CHECKOUT/solver/matter/fluid_css_det.py:346: RuntimeWarning: overflow encountered in add
+  acc += np.einsum('nab,nbc->nac', A[:, j], ys[m - j])
+CHECKOUT/solver/matter/fluid_css_det.py:347: RuntimeWarning: invalid value encountered in divide
+  ys.append(acc / (m + 1))
+CHECKOUT/solver/matter/fluid_css_det.py:350: RuntimeWarning: invalid value encountered in multiply
+  out = out * step + ys[m]
+CHECKOUT/solver/matter/fluid_css_det.py:375: RuntimeWarning: invalid value encountered in divide
+  sign, logabs = np.linalg.slogdet(M / cs_[:, None, :])
+VENV/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: invalid value encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+CHECKOUT/solver/matter/fluid_css_counts_run.py:99: RuntimeWarning: invalid value encountered in divide
+  acc = float(np.max(np.abs(s1 * np.exp(l1 - l2) / s2 - 1)))
+{"solution": "Bleg3", "k": "0.0840", "contour": "Y2", "box": "[-0.3,20]x[-7,7]", "res": "R1", "N": 24, "count": -13, "wind_W": -15, "poles_inside": 2, "npts": 1526, "maxstep": 0.758, "halving_mismatch": 0, "acc_vs_partner": "nan", "n_real_zeros": 6, "n_complex": -19, "zeros": "-0.1988207971;0.0039568531;0.6617561642;1.0000000000;2.8721891642;14.6693322651", "lnW_max": 417.6, "mutate": "", "planted": "", "planted_poles": "", "seconds": 80.2}

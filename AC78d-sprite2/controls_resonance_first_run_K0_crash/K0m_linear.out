@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "CHECKOUT/solver/matter/fluid_css_b_k0fit.py", line 124, in <module>
+    sys.exit(cmd_planted(sys.argv[2:]))
+             ~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "CHECKOUT/solver/matter/fluid_css_b_k0fit.py", line 103, in cmd_planted
+    out = fit_k0(ks, eps)
+  File "CHECKOUT/solver/matter/fluid_css_b_k0fit.py", line 42, in fit_k0
+    c, x0, res = polyfit(x, y, d)
+                 ~~~~~~~^^^^^^^^^
+  File "CHECKOUT/solver/matter/fluid_css_b_k0fit.py", line 23, in polyfit
+    c, res = mp.qr_solve(A, mp.matrix([mp.mpf(t) for t in y]))
+             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "VENV/lib/python3.14/site-packages/mpmath/matrices/linalg.py", line 407, in qr_solve
+    H, p, x, r = ctx.householder(ctx.extend(A, b))
+                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "VENV/lib/python3.14/site-packages/mpmath/matrices/linalg.py", line 353, in householder
+    x[i] /= p[i]
+  File "<string>", line 7, in __div__
+  File "VENV/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 960, in mpf_div
+    raise ZeroDivisionError
+ZeroDivisionError

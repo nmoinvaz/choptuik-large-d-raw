@@ -1,0 +1,21 @@
+   newton it 0 |F| = 7.130e-05  k=0.0849000000000 y=1.115017958630 R0=1692.61951025
+Traceback (most recent call last):
+  File "CHECKOUT/solver/matter/fluid_css_ec_fixk.py", line 35, in <module>
+    un, f0, info, ok = ec.solve_newton(u, 0.5, ucon, log, tol=1e-18, maxit=30)
+                       ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "CHECKOUT/solver/matter/fluid_css_ec_cont.py", line 162, in solve_newton
+    f0, info, J = fvec_jac(u, zmfrac)
+                  ~~~~~~~~^^^^^^^^^^^
+  File "CHECKOUT/solver/matter/fluid_css_ec_cont.py", line 135, in fvec_jac
+    f0, info = Fvec(u, zmfrac)
+               ~~~~^^^^^^^^^^^
+  File "CHECKOUT/solver/matter/fluid_css_ec_cont.py", line 91, in Fvec
+    r, info = F(u[0], u[1], u[2], zmfrac)
+              ~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "CHECKOUT/solver/matter/fluid_css_ec_cont.py", line 83, in F
+    us_, dl, lam, us = sonic_side(k, y, zmfrac, p)
+                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "CHECKOUT/solver/matter/fluid_css_ec_cont.py", line 40, in sonic_side
+    raise ValueError('sonic side: ' + status)
+ValueError: sonic side: fold
+exit 1

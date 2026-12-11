@@ -1,0 +1,17 @@
+(a) k0 from sqrt(-eps), last 8: 0.084768275; exponent of -eps in (k0 - k), last 12: 2.0004
+(b) zero of eps on C0: 0.084768295
+(c) zero of dy: 0.084768243 (slope 2.060 per unit k0 - k); zero of d lnR0: 0.084768279 (slope -29.51)
+    spread of the four estimates: 5.23e-08
+(d) eps_C0 / sqrt(-eps_leg3) over 20 records: 1.46971 .. 1.49827 (relative spread 1.92e-02)
+RESULT PASS
+exit 0
+(a) k0 from sqrt(-eps), last 8: 0.084846639; exponent of -eps in (k0 - k), last 12: 1.7084
+    exponent not 2: FAIL
+(b) zero of eps on C0: 0.084768295
+(c) zero of dy: 0.084768243 (slope 2.060 per unit k0 - k); zero of d lnR0: 0.084768279 (slope -29.51)
+    spread of the four estimates: 7.84e-05
+    estimates disagree: FAIL
+(d) eps_C0 / sqrt(-eps_leg3) over 20 records: 0.22913 .. 1.08314 (relative spread 1.40e+00)
+    not constant: FAIL
+RESULT FAIL
+exit 1

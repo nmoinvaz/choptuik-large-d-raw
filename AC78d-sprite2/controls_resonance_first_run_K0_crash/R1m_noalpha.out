@@ -1,0 +1,22 @@
+slope lam = -0.3 (planted -0.3000000000000000000000000)
+partner mu = -0.6, 2 lam - mu = 1.0013e-41 (0 up to rounding: the model is built at the resonance)
+null vector residual |M2 w| = 1.5021e-41 (must be 0)
+N = -0.04775000161819548287246169, b = N / lam = 0.1591666720606516095748723
+  log vector component 0: code 0.059625   known 0.059625
+  log vector component 1: code 0.178875   known 0.178875
+  log vector component 2: code 0.03975   known 0.03975
+max error 3.0859e-41 (relative to the largest known component, or absolute when the known vector is 0): tolerance 1e-20
+generic model: lam = -0.3, partner = -0.6, N = -0.0730285242011, g . v_0 = -0.6
+  generic d = 1.0e-6: max |residual| = 2.0178e-12 (least-squares misfit of the order-2 system 1.08e-60)
+  generic d = 1.0e-7: max |residual| = 2.3542e-14 (least-squares misfit of the order-2 system 1.08e-60)
+  generic d = 1.0e-8: max |residual| = 2.6905e-16 (least-squares misfit of the order-2 system 1.08e-60)
+  generic d = 1.0e-9: max |residual| = 3.0268e-18 (least-squares misfit of the order-2 system 1.08e-60)
+  generic local exponents log10(R(d) / R(d/10)): ['1.933', '1.942', '1.949']
+generic model: mean exponent 1.941 (pass 2.7 to 3.2: residual ~ d^3 ln^2 d)
+  generic b+1% d = 1.0e-6: max |residual| = 2.0387e-12 (least-squares misfit of the order-2 system 1.82e-03)
+  generic b+1% d = 1.0e-7: max |residual| = 2.3784e-14 (least-squares misfit of the order-2 system 1.82e-03)
+  generic b+1% d = 1.0e-8: max |residual| = 2.7181e-16 (least-squares misfit of the order-2 system 1.82e-03)
+  generic b+1% d = 1.0e-9: max |residual| = 3.0578e-18 (least-squares misfit of the order-2 system 1.82e-03)
+  generic b+1% local exponents log10(R(d) / R(d/10)): ['1.933', '1.942', '1.949']
+generic model with b changed by 1%: mean exponent 1.941 (must be below 2.3: the substitution can fail)
+RESULT planted mutate=noalpha: FAIL

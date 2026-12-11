@@ -1,0 +1,31 @@
+Bleg3 k=0.0840 res R2 built in 85.6 s; kappa_m (first 4) [ 0.3333 -0.     -0.3333 -0.6667]; steps 697
+CHECKOUT/solver/matter/fluid_css_det.py:346: RuntimeWarning: overflow encountered in add
+  acc += np.einsum('nab,nbc->nac', A[:, j], ys[m - j])
+CHECKOUT/solver/matter/fluid_css_det.py:347: RuntimeWarning: invalid value encountered in divide
+  ys.append(acc / (m + 1))
+CHECKOUT/solver/matter/fluid_css_det.py:375: RuntimeWarning: invalid value encountered in divide
+  sign, logabs = np.linalg.slogdet(M / cs_[:, None, :])
+VENV/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: invalid value encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+CHECKOUT/solver/matter/fluid_css_det.py:346: RuntimeWarning: overflow encountered in add
+  acc += np.einsum('nab,nbc->nac', A[:, j], ys[m - j])
+CHECKOUT/solver/matter/fluid_css_det.py:347: RuntimeWarning: invalid value encountered in divide
+  ys.append(acc / (m + 1))
+CHECKOUT/solver/matter/fluid_css_det.py:350: RuntimeWarning: invalid value encountered in multiply
+  out = out * step + ys[m]
+CHECKOUT/solver/matter/fluid_css_det.py:375: RuntimeWarning: invalid value encountered in divide
+  sign, logabs = np.linalg.slogdet(M / cs_[:, None, :])
+VENV/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2366: RuntimeWarning: invalid value encountered in slogdet
+  sign, logdet = _umath_linalg.slogdet(a, signature=signature)
+CHECKOUT/solver/matter/fluid_css_count.py:64: RuntimeWarning: invalid value encountered in divide
+  r = u[1:] / u[:-1]
+Traceback (most recent call last):
+  File "CHECKOUT/solver/matter/fluid_css_counts_run.py", line 122, in <module>
+    main()
+    ~~~~^^
+  File "CHECKOUT/solver/matter/fluid_css_counts_run.py", line 94, in main
+    r = cnt.count_box(box)
+  File "CHECKOUT/solver/matter/fluid_css_count.py", line 114, in count_box
+    return dict(count=int(round(wind)), wind=float(wind), wind_W=int(round(wind_w)), n_poles=len(box.poles_in),
+                          ~~~~~^^^^^^
+ValueError: cannot convert float NaN to integer
