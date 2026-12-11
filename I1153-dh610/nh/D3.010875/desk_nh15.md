@@ -165,3 +165,35 @@ Forecast (M 320's numbers: step in the span of the 8 weakest 0.32 in norm, 0.10 
 | run time at 8 threads | 4200 s (2400 to 9000) |
 
 `weak_rule.py` (written 13:47 UTC while the run is going, definitions as above; selftest passes, `--mutate=sq|edge|fp1` exit 1): the same rule on the M 320 start and call 1 gives span share 0.102 (norm 0.320), vectors' high-order share 0.559 (v0 0.000; v1, v2 0.959), F's p1 energy at k >= 0.9 M 0.042, and F's p1 rows hold 0.0000 of |F|^2 (block 21, the horizon, holds 0.88): **MIXED** at M 320 (`weak_rule_m320_start.md`). F's p1 rows therefore say little about where F is; the addendum line of the output reports all of F by rfft fifth.
+
+## ks probe: the horizon series' order at the M 384 start (t5's order 14:18 UTC; rule and forecasts written 14:22 UTC, before any run)
+
+State `nh310875_it2_D3.010875_M384.npz` (kernel's own plan, 5222 steps; meta kt 36, kc 100, ks 250). Residual only, the same z, the same plan (`segs_t`
+of the state's meta, no replan), 4 threads at nice 10, beside the running jac_diag. `ks_probe.py` builds the tilted chart (`pilot.Chart`) with the
+meta's ks replaced and evaluates `F` (hi + lo). Settings: ks 250 (the state's), **375 (1.5x)**, 125 (0.5x, wiring check) and 250 again (determinism check);
+kc 150 (1.5x) at ks 250. kc is the centre series' order (it enters block 0), not the horizon's; kt (36) is the Taylor order of the steps. The horizon
+series' only order is ks, so ks is the probe and kc 150 is posted beside it for block 0.
+
+Per setting: max|F| and |F|_2 of each of the 22 blocks and the phase row, the total |F|, block 21's share of |F|^2.
+
+**Rule (t5's, registered here before the run).** r = max|F| of block 21 at ks 375 over that at ks 250.
+- HORIZON TRUNCATION if r <= 0.1 AND every other block's max|F| and |F|_2 change by less than 1% (relative to the block's value at ks 250).
+- NO if 0.5 < r < 2 (block 21 changes by less than 2x).
+- Otherwise post the numbers (INTERMEDIATE).
+Reported beside r: the same ratio in |F|_2, and at 125 and kc 150. If the rule reads HORIZON TRUNCATION, `block_split.py` runs at ks 375.
+
+**Checks that can fail.** (1) ks 250 reproduces the pilot's logged start |F| 1.16e-2 of the call (to 3 digits) and, when jac_diag's `nhd17m384_..._F.npz`
+exists, its F bit for bit. (2) ks 250 twice gives bit-equal F. (3) ks 125 must change block 21 (the setting reaches the kernel); if not, the probe is not
+wired and no verdict is made. (4) `--selftest`: the verdict logic on planted block norms, and `--mutate=ratio` (inverts r) and `--mutate=edge` (moves the
+0.1 edge to 0.3) exit 1.
+
+**Forecasts (before the run).**
+
+| quantity | forecast |
+|---|---|
+| start |F| total at ks 250 | 1.16e-2 (the call's log), block 21 holds >= 0.8 of |F|^2 (0.88 at M 320) |
+| r at ks 375 | 0.9 to 1.1; P(r <= 0.1) 0.12, P(0.5 < r < 2) 0.75 |
+| other blocks at ks 375 | bit-identical (P 0.9): ks only enters the horizon block |
+| block 21 at ks 125 | changes by more than 10% (P 0.6); the series at 250 terms is already past its floor |
+| kc 150 | block 0 changes by less than 2x (P 0.8); other blocks bit-identical |
+| verdict | NO (P 0.75), HORIZON TRUNCATION (0.12), INTERMEDIATE (0.13) |
