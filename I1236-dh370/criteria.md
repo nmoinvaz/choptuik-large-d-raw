@@ -1340,3 +1340,30 @@ Code `wip/i1236` ba389ebe (7c1f0280 Rust, ba389ebe `s9_check.py`), build in `ven
 Reading 1 is met: the K path is under 1e-12 after 2 refinements (4.9e-12 after 1) while the jet path sits at 8e-4. The f64 columns are the cause; the factor path is not. The K path's floor, 1.5e-22 (not the 1e-24 of t_K), is the dd rounding of the sums |K||x|.
 What the 1.003 says: K dx and J_jet dx differ by as much as J dx itself. The bound eps |K||dx| with |K| at least pmax = 7.2e8 gives 2.4e-6 against the observed 2.6e-5, same order within a factor 10 (|K| is larger than pmax). So the difference is of the size of f64 rounding of K's entries. A solve with K therefore differs from a solve with J by O(1) in this direction: K is numerically singular at f64 entries at this M and plan. This is my reading of the numbers, not a separate test.
 Predictions against results: K path reaches 1e-12: yes (P 70%). |r0|/|b| 4.4e-8 (pred 1e-8, in range). Contraction 8.8e-3 (pred 1e-3, in range; 1e-4 per step before the floor). |K dx - J dx|/|J dx| 1.003 (pred 1e-4, range 1e-8 to 1e-1): MISSED, far above. Load plus factor 53.7 s (pred 60 for load; the factor alone was not timed apart; range 10 to 200 ok). One dd matvec 3 s (pred 8, in range). One solve: under 3 s (pred 15, range 5 to 60): missed low. One jet residual 747 s (pred 1100, in range). Total 1615 s (pred 1500, in range). Peak RSS 4.68 GB (pred 6, in range). The first residual line came 13 min after the load: the rhs (a jet) and x0 took 770 s, which I had counted inside the "jet" row only once.
+
+### S15 registration (2026-12-11 21:50 UTC, before any S15 code ran): GMRES on the jet operator, right-preconditioned by the saved f64 factor
+t5's order 2026-12-11 (after S14): solve J dx = b at M 256 (kernel plan, D 3.05, lift eta 1e-4, saved K of S13, f64 factor, pivot ratio 1.05e13) by GMRES in double-double on A = J K^-1: J z is the order-1 jet (`b - jx_residual`), K^-1 is `lu_solve` (the f64 factor, solves in dd). Start x_K = the K path of S14 (b - K x refinements until |r|/|b| of K is under 1e-19). Run `s9_check.py --tests=KG`, 2 threads, nice 10, beside the counts.
+Arnoldi: vectors held in dd, scaled to 2-norm |r0|, modified Gram-Schmidt twice, h in f64 from dd_dot. LS in f64 on the (k+1) x k Hessenberg. After each iteration the residual r_k = V (e1 - H y) is formed in dd (no jet) and its max norm over |b| is logged with the 2-norm ratio, with the singular values of H.
+Stop rule (t5's): |r|/|b| (max norm) under 1e-12, or 10 matvecs of J z (the b jet, the r0 jet and the final check jet are not counted), or two iterations in a row that cut |r| by less than 2x. One extra jet at the end checks the true residual of the final x against the Arnoldi estimate (rule: agree to 10% of the estimate, or 1e-15 absolute in |r|/|b|); it is a check, not a matvec. Jets at 2 threads: b, r0, up to 10 matvecs, check = 13 jets, 13 x 750 s = 2.7 h at the cap (t5's "2 h" is the 10 matvecs alone). Checkpoint after each iteration in raw `s15/gm_state.npz` (vectors, H), resume with --gresume.
+Bad directions: the number of singular values of the final H below 0.5 (K^-1 J has eigenvalues near 0 there).
+Decision (t5's): under 1e-12 in at most 6 iterations means the M 256 solve needs no dd columns and K plus GMRES is the plan. Stalls: dd columns and dd factor, sized first. In between (7 to 10 iterations, or a stop by the 2x rule above 1e-12): report and wait.
+Controls (M 32, written now): (1) planted defect: factor a K whose block entries are changed by a rank-one defect (the largest entry of a middle block times 2), so that the jet refinement against this factor does NOT go to 1e-12 within 6 refinements (stalls or diverges: this is the case GMRES is for), and GMRES reaches 1e-12 within 6 iterations; (2) the GMRES solution agrees with the dense dd solve of the dense dd Jacobian to 1e-20 relative (max norm); (3) `--gmut=1` flips the sign of one block's component in the matvec used by Arnoldi: the final jet check must then disagree with the estimate (the control fires: the verification rule fails).
+Forecasts:
+| item | forecast | range |
+|---|---|---|
+| \|r0\|/\|b\| (jet residual of x_K) | 1e-3 | 1e-5 to 1e-1 |
+| iterations to 1e-12 | 6 | 3 to 10 |
+| P(1e-12 within 10 matvecs) | 70% | |
+| P(within 6, the decision rule's yes) | 50% | |
+| bad directions (singular values of H under 0.5) | 3 | 1 to 8 |
+| smallest singular value of H at the end | 1e-2 | 1e-6 to 0.3 |
+| cut per iteration after the bad directions are removed | 1e-4 (the K path's rate) | 1e-2 to 1e-8 |
+| Arnoldi estimate vs final jet check | agree within 10% | P 85% |
+| one jet at 2 threads | 750 s | 600 to 1100 |
+| one lu_solve | 3 s | 1 to 15 |
+| total wall to the stop (6 iterations) | 6800 s | 4000 to 10000 |
+| peak RSS | 5.5 GB | 4.5 to 7 |
+| M 32 controls: 1 fires (refinement fails to reach 1e-12), 2 holds, 3 fires | all three | P 80% |
+
+### S15 M 32 controls (21:55 to 21:59 UTC, code `wip/i1236` 366f4974, raw `s15/m32/`)
+Run before the M 256 start (21:59:54 UTC). (1) Defect (largest entry of a middle block x 2): the refinement against the defective factor reaches only 1.4e-3 after 6 steps (halves per step), GMRES reaches 2.1e-17 in 2 matvecs, true jet residual 1.4e-17: PASSES as registered. The Hessenberg's smallest singular value is 0.507 (the defect's eigenvalue 1/2), so the registered count "below 0.5" misses it; the log now also gives the count below 0.9 (1 here). (2) dense check: |x_GMRES - x_dense|/|x| = 1.5e-16 against the registered 1e-20: FAILS as registered. The rule was wrong: the run stops at 1e-12 (it went on to 2e-17), so x can match the dense solve only to the residual times the conditioning (pivot ratio 1.6e3 here: 2.1e-17 x 1.6e3 = 3.4e-14, observed 1.5e-16 inside it). Rule left as registered and failed; no replacement rule is applied to it. (3) gmut (first eighth of the matvec sign-flipped): the jet check disagrees with the estimate (1.26e-13 against 9.70e-14, 30%), so the control fires but weakly, because the mutation touches a part of the problem that barely couples. (2) was not rerun.
