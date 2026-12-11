@@ -1,0 +1,43 @@
+gamma 11/10 n  3  r = 1.024996844324112  at r - delta D_W, at r + delta D_Z  ok
+gamma 11/10 n  5  r = 1.038187999652304  at r - delta D_W, at r + delta D_Z  ok
+gamma 11/10 n  7  r = 1.045332392292009  at r - delta D_Z, at r + delta D_Z  FAIL
+gamma 11/10 n  9  r = 1.049774575807684  at r - delta D_Z, at r + delta D_Z  FAIL
+gamma   6/5 n  3  r = 1.045910653491008  at r - delta D_W, at r + delta D_Z  ok
+gamma   6/5 n  5  r = 1.068957154350038  at r - delta D_W, at r + delta D_Z  ok
+gamma   6/5 n  7  r = 1.081062273231560  at r - delta D_W, at r + delta D_Z  ok
+gamma   6/5 n  9  r = 1.088438805675285  at r - delta D_Z, at r + delta D_Z  FAIL
+gamma   6/5 n 11  r = 1.093378657923073  at r - delta D_W, at r + delta D_W  FAIL
+gamma   4/3 n  3  r = 1.069244212085779  at r - delta D_W, at r + delta D_Z  ok
+gamma   4/3 n  5  r = 1.102540189958005  at r - delta D_W, at r + delta D_Z  ok
+gamma   4/3 n  7  r = 1.119689152384751  at r - delta D_W, at r + delta D_Z  ok
+gamma   4/3 n  9  r = 1.130034602353810  at r - delta D_Z, at r + delta D_Z  FAIL
+gamma   7/5 n  3  r = 1.079404393314557  at r - delta D_W, at r + delta D_Z  ok
+gamma   7/5 n  5  r = 1.116997668868591  at r - delta D_W, at r + delta D_Z  ok
+gamma   7/5 n  7  r = 1.136253183510924  at r - delta D_W, at r + delta D_Z  ok
+gamma   7/5 n  9  r = 1.147844771019172  at r - delta D_Z, at r + delta D_W  FAIL
+gamma   7/5 n 11  r = 1.155558092986299  at r - delta D_Z, at r + delta D_W  FAIL
+gamma   3/2 n  3  r = 1.093142762221340  at r - delta D_W, at r + delta D_Z  ok
+gamma   3/2 n  5  r = 1.136432430879331  at r - delta D_W, at r + delta D_Z  ok
+gamma   3/2 n  7  r = 1.158484976917199  at r - delta D_W, at r + delta D_Z  ok
+gamma   3/2 n  9  r = 1.171740499193565  at r - delta D_W, at r + delta D_Z  ok
+gamma   5/3 n  3  r = 1.112816148628012  at r - delta D_W, at r + delta D_Z  ok
+gamma   5/3 n  5  r = 1.164093329041568  at r - delta D_W, at r + delta D_Z  ok
+gamma   5/3 n  7  r = 1.190088387930320  at r - delta D_W, at r + delta D_Z  ok
+gamma   5/3 n  9  r = 1.205709359489272  at r - delta D_W, at r + delta D_W  FAIL
+gamma   5/3 n 11  r = 1.216119227292392  at r - delta D_Z, at r + delta D_W  FAIL
+gamma     2 n  3  r = 1.143517346180584  at r - delta D_W, at r + delta D_Z  ok
+gamma     2 n  5  r = 1.207001072918712  at r - delta D_W, at r + delta D_Z  ok
+gamma     2 n  7  r = 1.239081942790321  at r - delta D_W, at r + delta D_Z  ok
+gamma     2 n  9  r = 1.258396046589704  at r - delta D_W, at r + delta D_Z  ok
+gamma     2 n 11  r = 1.271311705543813  at r - delta D_Z, at r + delta D_Z  FAIL
+gamma     3 n  3  r = 1.198876786266878  at r - delta D_W, at r + delta D_Z  ok
+gamma     3 n  5  r = 1.283946180468226  at r - delta D_W, at r + delta D_Z  ok
+gamma     3 n  7  r = 1.326913216160420  at r - delta D_W, at r + delta D_Z  ok
+gamma     3 n  9  r = 1.352882694001116  at r - delta D_W, at r + delta D_Z  ok
+gamma     5 n  3  r = 1.248158582627431  at r - delta D_W, at r + delta D_Z  ok
+gamma     5 n  5  r = 1.352088086046571  at r - delta D_W, at r + delta D_Z  ok
+gamma     5 n  7  r = 1.404486843017764  at r - delta D_W, at r + delta D_Z  ok
+gamma     5 n  9  r = 1.436126579054232  at r - delta D_W, at r + delta D_Z  ok
+delta 1e-06: 40 entries, 10 failures
+nice -n 10 python3 -I float64_check.py $fa  4.86s user 0.12s system 120% cpu 4.144 total
+exit 1
