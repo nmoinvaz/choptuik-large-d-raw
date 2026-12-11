@@ -1,0 +1,8 @@
+rule 1, path A: 125 points, L from 2.0 to 0.01; max |E root - nr2| = 1.00e-06 at L = 0.31 -> FAIL
+rule 1, path B: 125 points, L from 0.01 to 2.0; max |E root - nr2| = 1.00e-06 at L = 1.66 -> FAIL
+rule 2: 10 values of L; max |E zero - nearest nr2 eigenvalue| = 2.2e-07; nr2 eigenvalues without an E zero: 0.9446 (L 0.01, moves 3e-04), 0.9180 (L 0.05, moves 3e-04), 0.8871 (L 0.1, moves 3e-04), 0.8314 (L 0.2, moves 4e-04), 0.7816 (L 0.3, moves 5e-04), 0.7362 (L 0.4, moves 5e-04), 0.6548 (L 0.6, moves 6e-04), 0.5171 (L 1.0, moves 9e-04), 0.3732 (L 1.5, moves 1e-03), 0.2490 (L 2.0, moves 1e-03) -> PASS
+rule 3: L = 0.001: E root 0.8518931634, 2q - 1 + s L = 0.8518835558, difference +9.61e-06 (second order: / L^2 = +9.61)
+rule 3: L = 0.0001: E root 0.8527747725, 2q - 1 + s L = 0.8527746755, difference +9.70e-08 (second order: / L^2 = +9.70)
+rule 3: L = 1e-05: E root 0.8528637885, 2q - 1 + s L = 0.8528637875, difference +9.74e-10 (second order: / L^2 = +9.74)
+rule 3 -> PASS
+P9 FAIL

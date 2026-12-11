@@ -1,0 +1,41 @@
+path A: the l = 1 zero of r(3), L = 2 down to 0: 126 points at N' = 151, 126 at N' = 201, 126 common
+  P1: max |lam(N'=151) - lam(N'=201)| = 8.87e-13 at L = 0.31; max last Newton step 0.0e+00; max residual 8.8e-17; min overlap 0.99990; min gap to another converged eigenvalue 0.124 at L = 0.01; max conv. distance 1.7e-08  -> PASS
+  start L = 2.0: 0.71882309800358916564;  end L = 0.0: 0.8528736888484812379904489 (N' = 201), 0.8528736888484812379904489 (N' = 151)
+  sign changes of k_v - k_s: [(0.03, 0.02)]
+  sign changes of lam - lam_threshold(L): [(0.03, 0.02)]
+  crossings of lam = q - 1 - v0 = 0.04904210 (k_v = 0): []
+  min over the path of |k_v - k_s - 2| = 1.9987
+  min over the path of |k_v - k_s - 4| = 3.9987
+  range of k_v - k_s: -0.83324 .. 0.001315; range of lam: 0.7188231 .. 0.85287369
+path B: the radial 0.72717, L = 0 up to 2: 126 points at N' = 151, 126 at N' = 201, 126 common
+  P2: max |lam(N'=151) - lam(N'=201)| = 1.18e-11 at L = 2.0; max last Newton step 0.0e+00; max residual 2.5e-16; min overlap 0.99995; min gap to another converged eigenvalue 0.070 at L = 1.54; max conv. distance 5.3e-07  -> PASS
+  start L = 0.0: 0.72716904476657146768;  end L = 2.0: -0.07356315557497495920239816 (N' = 201), -0.07356315556319810931437813 (N' = 151)
+  sign changes of k_v - k_s: []
+  sign changes of lam - lam_threshold(L): []
+  crossings of lam = q - 1 - v0 = 0.04904210 (k_v = 0): [(1.24, 1.26)]
+  min over the path of |k_v - k_s - 2| = 1.7248
+  min over the path of |k_v - k_s - 4| = 3.7248
+  range of k_v - k_s: 0.15253 .. 0.27516; range of lam: -0.073563156 .. 0.72716904
+
+P3 end values (N' = 201, 25 digits): path A at L = 0: 0.8528736888484812379904489   2q - 1 = 0.8528736888484812379904489   difference 4.26e-37
+   path A at L = 2: 0.7188230980035891656407446  (the l = 1 zero 0.7188230980035892)
+   path B at L = 0: 0.7271690447665714676770143  (radial 0.7271690447665715)
+   path B at L = 2: -0.07356315557497495920239816   q - 1 = -0.07356315557575938100477557   difference 7.84e-13
+
+P7 extrapolation of path A to l = 0 from 12 points with L in (0, 0.12], polynomial in l (la.polyfit, float64):
+   degree 3: lam(l = 0) = 0.852377704252, slope dlam/dl = -0.924321
+   degree 4: lam(l = 0) = 0.852773533880, slope dlam/dl = -0.972305
+   degree 5: lam(l = 0) = 0.852841167748, slope dlam/dl = -0.982949
+   degree 6: lam(l = 0) = 0.852855281528, slope dlam/dl = -0.985628
+   degree 7: lam(l = 0) = 0.852862925170, slope dlam/dl = -0.987298
+   2q - 1 = 0.852873688848; spread over degrees 3..7 (a spread over fit choices, not an enclosure) = 4.9e-04; |degree-7 value - (2q - 1)| = 1.1e-05;  slope of the threshold curve d lam_th/dl = -(q+v0) = -0.803832
+   P7 rule as written (< 1e-9) on the main grid: FAIL (a polynomial in l over l up to 0.11 is limited by the radius of the series; the nearest candidate for that limit is the crossing with a spurious eigenvalue at L = 0.3125, l = 0.25: not tested)
+   refined grid: 11 points with L from 0.0001 to 0.01 (N' = 201):
+   degree 2: lam(l = 0) = 0.85287198027894, slope -0.98690168
+   degree 3: lam(l = 0) = 0.85287364116113, slope -0.98998061
+   degree 4: lam(l = 0) = 0.85287368694180, slope -0.99012364
+   degree 5: lam(l = 0) = 0.85287368876891, slope -0.99013212
+   spread over degrees 2..5 (a spread over fit choices) = 1.7e-06; |degree-5 value - (2q - 1)| = 8.0e-11
+
+TABLES PASS
+exit=0

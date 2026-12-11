@@ -1,0 +1,187 @@
+q = 0.926436844424241  v0 = -0.122605259292932  2q-1 = 0.852873688848481  q+v0 = 0.803831585131308  q-1-v0 = 0.049042103717173
+closed form lam_j = q - 1 - v0 - (q + v0)(2j - 1): 0.852873688848 -0.754789481414 -2.362452651677 -3.970115821939
+(the matrix uses the centre scalings l = 1.0: its tangential eigenvalues should be q - 1 - v0 - (q + v0)(l - 1 + 2j) = 0.049042103717 -1.558621066545 -3.166284236808)
+
+N' 151 js 23: 37 eigenvalues with Re > -1.1; coupling blocks |A[(F,H), G]| = 0.00e+00, |A[G, (F,H)]| = 7.44e-01; distance to the union of the blocks' spectra: Re > 0.5: 6.31e-13, all: 6.86e-09
+             lam   |FH|/|G|  block        d_tang  d_rad
+    2.6359097425  +1.9e+01   2.74e+01  radial-block 1.9e+01 1.9e-13
+    2.6359097425  -1.9e+01   2.74e+01  radial-block 1.9e+01 1.9e-13
+    2.5468056214  +1.7e+01   2.43e+01  radial-block 1.7e+01 1.4e-13
+    2.5468056214  -1.7e+01   2.43e+01  radial-block 1.7e+01 1.4e-13
+    2.4674603707  +1.5e+01   2.14e+01  radial-block 1.5e+01 9.1e-14
+    2.4674603707  -1.5e+01   2.14e+01  radial-block 1.5e+01 9.3e-14
+    2.3963350168  +1.3e+01   1.87e+01  radial-block 1.3e+01 7.5e-14
+    2.3963350168  -1.3e+01   1.87e+01  radial-block 1.3e+01 7.5e-14
+    2.3322533306  +1.1e+01   1.63e+01  radial-block 1.2e+01 1.3e-13
+    2.3322533306  -1.1e+01   1.63e+01  radial-block 1.2e+01 1.3e-13
+    2.2743047664  +9.7e+00   1.41e+01  radial-block 1.0e+01 1.4e-13
+    2.2743047664  -9.7e+00   1.41e+01  radial-block 1.0e+01 1.4e-13
+    2.2217754309  +8.3e+00   1.21e+01  radial-block 8.6e+00 9.8e-14
+    2.2217754309  -8.3e+00   1.21e+01  radial-block 8.6e+00 9.9e-14
+    2.1740953192  +7.0e+00   1.03e+01  radial-block 7.3e+00 1.3e-13
+    2.1740953192  -7.0e+00   1.03e+01  radial-block 7.3e+00 1.3e-13
+    2.1307940885  +5.8e+00   8.62e+00  radial-block 6.1e+00 1.9e-13
+    2.1307940885  -5.8e+00   8.62e+00  radial-block 6.1e+00 1.9e-13
+    2.0914599039  -4.7e+00   7.14e+00  radial-block 5.1e+00 1.8e-13
+    2.0914599039  +4.7e+00   7.14e+00  radial-block 5.1e+00 1.8e-13
+    2.0556963982  -3.7e+00   5.83e+00  radial-block 4.2e+00 1.2e-13
+    2.0556963982  +3.7e+00   5.83e+00  radial-block 4.2e+00 1.2e-13
+    2.0230691398  +2.8e+00   4.72e+00  radial-block 3.4e+00 4.1e-14
+    2.0230691398  -2.8e+00   4.72e+00  radial-block 3.4e+00 4.1e-14
+    1.9930115782  +1.9e+00   3.82e+00  radial-block 2.8e+00 4.9e-14
+    1.9930115782  -1.9e+00   3.82e+00  radial-block 2.8e+00 4.8e-14
+    1.9644501389  +1.2e+00   3.16e+00  radial-block 2.3e+00 9.7e-14
+    1.9644501389  -1.2e+00   3.16e+00  radial-block 2.3e+00 9.8e-14
+    1.9317549363  +6.4e-01   2.77e+00  radial-block 2.0e+00 1.7e-13
+    1.9317549363  -6.4e-01   2.77e+00  radial-block 2.0e+00 1.7e-13
+    1.8637766418  +1.7e-01   2.57e+00  radial-block 1.8e+00 2.2e-13
+    1.8637766418  -1.7e-01   2.57e+00  radial-block 1.8e+00 2.2e-13
+    1.2545298130             9.27e+00  radial-block 1.2e+00 2.2e-14
+    0.5113080543             3.47e+01  radial-block 4.6e-01 6.3e-13
+    0.0490421037             4.47e-11  tangential   1.7e-14 2.8e-01
+   -0.2346493699             5.57e+01  radial-block 2.8e-01 1.0e-10
+   -0.9830948437             7.72e+01  radial-block 1.0e+00 6.9e-09
+  radial_check (f = xi F, regular by construction): 1.0000000000 0.7271690448 0.0000000001 -0.2768154765 -0.5447963610
+  radial block of the L = 0 pencil               : 2.6359097425 2.6359097425 2.5468056214 2.5468056214 2.4674603707  (the 0.95 one is not in radial_check)
+  tangential block j = 0: distance to the closed form 0.852873688848: 8.04e-01;  j = 1 (-0.754789481414): 8.04e-01
+
+N' 201 js 31: 40 eigenvalues with Re > -1.1; coupling blocks |A[(F,H), G]| = 0.00e+00, |A[G, (F,H)]| = 7.44e-01; distance to the union of the blocks' spectra: Re > 0.5: 6.17e-13, all: 2.46e-08
+             lam   |FH|/|G|  block        d_tang  d_rad
+    2.4693723936  +1.8e+01   2.60e+01  radial-block 1.8e+01 2.7e-13
+    2.4693723936  -1.8e+01   2.60e+01  radial-block 1.8e+01 2.7e-13
+    2.4157145282  +1.6e+01   2.35e+01  radial-block 1.7e+01 1.1e-13
+    2.4157145282  -1.6e+01   2.35e+01  radial-block 1.7e+01 1.1e-13
+    2.3660215500  +1.5e+01   2.11e+01  radial-block 1.5e+01 1.8e-13
+    2.3660215500  -1.5e+01   2.11e+01  radial-block 1.5e+01 1.8e-13
+    2.3199036511  +1.3e+01   1.89e+01  radial-block 1.3e+01 1.7e-13
+    2.3199036511  -1.3e+01   1.89e+01  radial-block 1.3e+01 1.7e-13
+    2.2770358448  -1.2e+01   1.68e+01  radial-block 1.2e+01 1.3e-13
+    2.2770358448  +1.2e+01   1.68e+01  radial-block 1.2e+01 1.3e-13
+    2.2371443434  +1.0e+01   1.49e+01  radial-block 1.1e+01 1.3e-13
+    2.2371443434  -1.0e+01   1.49e+01  radial-block 1.1e+01 1.3e-13
+    2.1999947128  +9.0e+00   1.31e+01  radial-block 9.3e+00 2.2e-13
+    2.1999947128  -9.0e+00   1.31e+01  radial-block 9.3e+00 2.2e-13
+    2.1653809445  +7.8e+00   1.14e+01  radial-block 8.1e+00 2.3e-13
+    2.1653809445  -7.8e+00   1.14e+01  radial-block 8.1e+00 2.3e-13
+    2.1331147436  +6.7e+00   9.82e+00  radial-block 7.0e+00 2.0e-13
+    2.1331147436  -6.7e+00   9.82e+00  radial-block 7.0e+00 1.9e-13
+    2.1030143130  +5.6e+00   8.39e+00  radial-block 6.0e+00 1.7e-13
+    2.1030143130  -5.6e+00   8.39e+00  radial-block 6.0e+00 1.7e-13
+    2.0748915427  +4.6e+00   7.09e+00  radial-block 5.1e+00 1.7e-13
+    2.0748915427  -4.6e+00   7.09e+00  radial-block 5.1e+00 1.7e-13
+    2.0485352948  -3.7e+00   5.91e+00  radial-block 4.2e+00 1.2e-13
+    2.0485352948  +3.7e+00   5.91e+00  radial-block 4.2e+00 1.2e-13
+    2.0236849961  +2.9e+00   4.89e+00  radial-block 3.5e+00 3.2e-14
+    2.0236849961  -2.9e+00   4.89e+00  radial-block 3.5e+00 3.2e-14
+    1.9999765824  -2.1e+00   4.02e+00  radial-block 2.9e+00 1.4e-13
+    1.9999765824  +2.1e+00   4.02e+00  radial-block 2.9e+00 1.4e-13
+    1.9767642519  +1.5e+00   3.35e+00  radial-block 2.4e+00 2.4e-13
+    1.9767642519  -1.5e+00   3.35e+00  radial-block 2.4e+00 2.4e-13
+    1.9517715031  +8.6e-01   2.90e+00  radial-block 2.1e+00 3.3e-13
+    1.9517715031  -8.6e-01   2.90e+00  radial-block 2.1e+00 3.3e-13
+    1.9091518539  -3.6e-01   2.65e+00  radial-block 1.9e+00 4.6e-13
+    1.9091518539  +3.6e-01   2.65e+00  radial-block 1.9e+00 4.6e-13
+    1.8482886184             2.55e+00  radial-block 1.8e+00 6.2e-13
+    1.2546126355             9.99e+00  radial-block 1.2e+00 4.0e-15
+    0.5084200202             3.38e+01  radial-block 4.6e-01 3.9e-13
+    0.0490421037             1.14e-10  tangential   2.8e-13 2.9e-01
+   -0.2396413908             5.41e+01  radial-block 2.9e-01 2.1e-10
+   -0.9895172344             7.46e+01  radial-block 1.0e+00 2.5e-08
+  radial_check (f = xi F, regular by construction): 1.0000000000 0.7271690448 -0.0000000309 -0.2768155853 -0.5447855415
+  radial block of the L = 0 pencil               : 2.4693723936 2.4693723936 2.4157145282 2.4157145282 2.3660215500  (the 0.95 one is not in radial_check)
+  tangential block j = 0: distance to the closed form 0.852873688848: 8.04e-01;  j = 1 (-0.754789481414): 8.04e-01
+
+N' 251 js 38: 44 eigenvalues with Re > -1.1; coupling blocks |A[(F,H), G]| = 0.00e+00, |A[G, (F,H)]| = 7.44e-01; distance to the union of the blocks' spectra: Re > 0.5: 9.36e-13, all: 4.50e-08
+             lam   |FH|/|G|  block        d_tang  d_rad
+    2.3930837254  +1.9e+01   2.67e+01  radial-block 1.9e+01 5.9e-13
+    2.3930837254  -1.9e+01   2.67e+01  radial-block 1.9e+01 5.9e-13
+    2.3544719892  +1.7e+01   2.44e+01  radial-block 1.7e+01 4.0e-13
+    2.3544719892  -1.7e+01   2.44e+01  radial-block 1.7e+01 4.0e-13
+    2.3180537081  +1.6e+01   2.23e+01  radial-block 1.6e+01 4.8e-13
+    2.3180537081  -1.6e+01   2.23e+01  radial-block 1.6e+01 4.8e-13
+    2.2836760847  +1.4e+01   2.03e+01  radial-block 1.4e+01 2.8e-13
+    2.2836760847  -1.4e+01   2.03e+01  radial-block 1.4e+01 2.8e-13
+    2.2512051577  +1.3e+01   1.84e+01  radial-block 1.3e+01 3.4e-13
+    2.2512051577  -1.3e+01   1.84e+01  radial-block 1.3e+01 3.4e-13
+    2.2205220184  -1.2e+01   1.65e+01  radial-block 1.2e+01 3.5e-13
+    2.2205220184  +1.2e+01   1.65e+01  radial-block 1.2e+01 3.5e-13
+    2.1915192183  +1.0e+01   1.48e+01  radial-block 1.0e+01 2.9e-13
+    2.1915192183  -1.0e+01   1.48e+01  radial-block 1.0e+01 2.9e-13
+    2.1640972319  +9.1e+00   1.32e+01  radial-block 9.4e+00 1.1e-13
+    2.1640972319  -9.1e+00   1.32e+01  radial-block 9.4e+00 1.1e-13
+    2.1381608376  +8.0e+00   1.17e+01  radial-block 8.3e+00 5.3e-14
+    2.1381608376  -8.0e+00   1.17e+01  radial-block 8.3e+00 5.2e-14
+    2.1136152453  +7.0e+00   1.03e+01  radial-block 7.3e+00 1.6e-13
+    2.1136152453  -7.0e+00   1.03e+01  radial-block 7.3e+00 1.7e-13
+    2.0903616839  +6.0e+00   8.92e+00  radial-block 6.3e+00 2.9e-13
+    2.0903616839  -6.0e+00   8.92e+00  radial-block 6.3e+00 2.9e-13
+    2.0682919069  +5.1e+00   7.69e+00  radial-block 5.5e+00 3.5e-13
+    2.0682919069  -5.1e+00   7.69e+00  radial-block 5.5e+00 3.5e-13
+    2.0472805080  +4.2e+00   6.55e+00  radial-block 4.7e+00 2.2e-13
+    2.0472805080  -4.2e+00   6.55e+00  radial-block 4.7e+00 2.2e-13
+    2.0271726021  +3.4e+00   5.53e+00  radial-block 4.0e+00 1.2e-13
+    2.0271726021  -3.4e+00   5.53e+00  radial-block 4.0e+00 1.1e-13
+    2.0077608447  +2.7e+00   4.62e+00  radial-block 3.3e+00 2.2e-13
+    2.0077608447  -2.7e+00   4.62e+00  radial-block 3.3e+00 2.2e-13
+    1.9887325696  +2.0e+00   3.86e+00  radial-block 2.8e+00 1.6e-13
+    1.9887325696  -2.0e+00   3.86e+00  radial-block 2.8e+00 1.6e-13
+    1.9694757399  +1.4e+00   3.27e+00  radial-block 2.4e+00 2.2e-13
+    1.9694757399  -1.4e+00   3.27e+00  radial-block 2.4e+00 2.2e-13
+    1.9476041647  +8.2e-01   2.87e+00  radial-block 2.1e+00 2.5e-13
+    1.9476041647  -8.2e-01   2.87e+00  radial-block 2.1e+00 2.5e-13
+    1.9075899708  +3.5e-01   2.64e+00  radial-block 1.9e+00 3.0e-13
+    1.9075899708  -3.5e-01   2.64e+00  radial-block 1.9e+00 3.0e-13
+    1.8512381979             2.55e+00  radial-block 1.8e+00 1.4e-13
+    1.2546111340             1.08e+01  radial-block 1.2e+00 8.7e-15
+    0.5065614379             3.56e+01  radial-block 4.6e-01 9.4e-13
+    0.0490421037             7.62e-11  tangential   9.9e-14 2.9e-01
+   -0.2433183423             5.71e+01  radial-block 2.9e-01 2.5e-10
+   -0.9950178969             7.88e+01  radial-block 1.0e+00 4.5e-08
+  radial_check (f = xi F, regular by construction): 1.0000000000 0.7271690448 0.0000000602 -0.2768152112 -0.5448327106
+  radial block of the L = 0 pencil               : 2.3930837254 2.3930837254 2.3544719892 2.3544719892 2.3180537081  (the 0.95 one is not in radial_check)
+  tangential block j = 0: distance to the closed form 0.852873688848: 8.04e-01;  j = 1 (-0.754789481414): 8.04e-01
+
+N' 101 js 15: 32 eigenvalues with Re > -1.1; coupling blocks |A[(F,H), G]| = 0.00e+00, |A[G, (F,H)]| = 7.44e-01; distance to the union of the blocks' spectra: Re > 0.5: 1.05e-13, all: 1.47e-10
+             lam   |FH|/|G|  block        d_tang  d_rad
+    2.9694297516  +2.0e+01   2.83e+01  radial-block 2.0e+01 1.0e-13
+    2.9694297516  -2.0e+01   2.83e+01  radial-block 2.0e+01 9.9e-14
+    2.7729791728  -1.7e+01   2.39e+01  radial-block 1.7e+01 8.6e-14
+    2.7729791728  +1.7e+01   2.39e+01  radial-block 1.7e+01 8.6e-14
+    2.6157182103  +1.4e+01   2.02e+01  radial-block 1.4e+01 6.8e-14
+    2.6157182103  -1.4e+01   2.02e+01  radial-block 1.4e+01 6.8e-14
+    2.4862814086  -1.2e+01   1.69e+01  radial-block 1.2e+01 1.0e-13
+    2.4862814086  +1.2e+01   1.69e+01  radial-block 1.2e+01 1.0e-13
+    2.3776418228  +9.7e+00   1.41e+01  radial-block 1.0e+01 6.6e-14
+    2.3776418228  -9.7e+00   1.41e+01  radial-block 1.0e+01 6.7e-14
+    2.2852245134  +7.9e+00   1.16e+01  radial-block 8.2e+00 5.8e-14
+    2.2852245134  -7.9e+00   1.16e+01  radial-block 8.2e+00 5.8e-14
+    2.2059457521  +6.3e+00   9.43e+00  radial-block 6.7e+00 8.9e-14
+    2.2059457521  -6.3e+00   9.43e+00  radial-block 6.7e+00 8.8e-14
+    2.1376695228  -5.0e+00   7.55e+00  radial-block 5.4e+00 8.4e-14
+    2.1376695228  +5.0e+00   7.55e+00  radial-block 5.4e+00 8.4e-14
+    2.0788550669  -3.7e+00   5.96e+00  radial-block 4.3e+00 2.0e-14
+    2.0788550669  +3.7e+00   5.96e+00  radial-block 4.3e+00 2.0e-14
+    2.0282787093  +2.7e+00   4.65e+00  radial-block 3.3e+00 2.2e-14
+    2.0282787093  -2.7e+00   4.65e+00  radial-block 3.3e+00 2.2e-14
+    1.9847367678  -1.8e+00   3.65e+00  radial-block 2.6e+00 1.9e-14
+    1.9847367678  +1.8e+00   3.65e+00  radial-block 2.6e+00 1.9e-14
+    1.9460629565  +1.0e+00   2.99e+00  radial-block 2.2e+00 4.6e-14
+    1.9460629565  -1.0e+00   2.99e+00  radial-block 2.2e+00 4.5e-14
+    1.8963912256  -4.1e-01   2.65e+00  radial-block 1.9e+00 7.5e-14
+    1.8963912256  +4.1e-01   2.65e+00  radial-block 1.9e+00 7.5e-14
+    1.8251080825             2.52e+00  radial-block 1.8e+00 6.6e-14
+    1.2546724767             8.12e+00  radial-block 1.2e+00 4.4e-16
+    0.5169832493             3.70e+01  radial-block 4.7e-01 9.2e-14
+    0.0490421037             1.77e-12  tangential   1.9e-13 2.7e-01
+   -0.2250348777             6.01e+01  radial-block 2.7e-01 5.0e-12
+   -0.9707022626             8.06e+01  radial-block 1.0e+00 1.5e-10
+  radial_check (f = xi F, regular by construction): 1.0000000000 0.7271690431 0.0000000040 -0.2768151921 -0.5447996640
+  radial block of the L = 0 pencil               : 2.9694297516 2.9694297516 2.7729791728 2.7729791728 2.6157182103  (the 0.95 one is not in radial_check)
+  tangential block j = 0: distance to the closed form 0.852873688848: 8.04e-01;  j = 1 (-0.754789481414): 8.04e-01
+
+--- arb (128 bits)
+N' 101: det(A - lam B) = (+-) det(radial block) det(tangential block) at lam = 0.3, -0.4, 1.7, 2.9, -1.3 (640 bits): worst relative difference 0.00e+00
+N' 151: det(A - lam B) = (+-) det(radial block) det(tangential block) at lam = 0.3, -0.4, 1.7, 2.9, -1.3 (640 bits): worst relative difference 2.99e-186
+N' 201: det(A - lam B) = (+-) det(radial block) det(tangential block) at lam = 0.3, -0.4, 1.7, 2.9, -1.3 (640 bits): worst relative difference 2.23e-184
+L = 0 CHECK FAILED (control fired)
+exit=1
