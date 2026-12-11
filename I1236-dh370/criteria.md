@@ -1279,3 +1279,31 @@ Predictions (mine, before the run; 90% ranges):
 | peak RSS | 7 GB | 5 to 10 (K as numpy 1.6 GiB, a Rust copy in `factor_cols_c`, factors 1.7 GiB, plus the columns during forming) |
 Classes for eq8 (rule 2 met): P 35%. Basis: the pivot range 1e13 may be a scaling difference between harmonics, which powers of 2 remove, or an intrinsic loss of the problem, which they do not; the unit check at M 32 lowered the ratio only 1.7x (1578 to 926).
 Void if exit 124 before the `KS f64` line, or a NaN in the columns. Reports: at the end (or at the end of `f64` if it comes after 18000 s from the process start).
+
+S13 wording (t5 review 2026-12-11 14:42 UTC): on this run the columns are formed in memory and factored from there. Rule 1 therefore compares `factor_cols_c` on fresh columns with S12's `factor_block_c`: it tests the new factor path, not the load. The load is tested by the M 32 round trip and by any rerun that reads the file. The report calls it that.
+
+### S13 result (run 2026-12-11 14:40:42 to 20:14:14 UTC, exit 1 after 5:33:31, peak RSS 6.92 GB; raw `s13/m256k/`)
+Columns 15014.5 s (K file 1.346 GiB, saved in 1 s to `K_M256_kplan.npz`, local; the load was not run at M 256). Both refusal controls refused.
+| variant | pmin | pmax | ratio | \|r\|/\|b\| after 0..7 refinements | contraction | C1 | factor call |
+|---|---|---|---|---|---|---|---|
+| f64 | 6.870e-5 | 7.232e8 | 1.053e13 | 8.48e-4 5.63e-4 2.47e-4 3.36e-4 4.64e-4 5.72e-4 6.85e-4 8.10e-4 | 0.9934 | 1.10e-2 to NaN at 1/32 | 10.4 s (fill 0.89, factor 8.09) |
+| eq8 | 3.501e-6 | 28.82 | 8.231e6 | 8.48e-4 5.63e-4 2.47e-4 3.36e-4 4.64e-4 5.72e-4 6.85e-4 8.10e-4 | 0.9934 | 1.10e-2 to NaN at 1/32 | 17.3 s (fill 0.94, factor 8.30) |
+Scale exponents of eq8: rows -20..2, columns -9..13. The refinement stage took 2257 s (f64) and 2486 s (eq8).
+Rule 1 (reload): MET, but see t5's wording: fresh columns through `factor_cols_c` against S12's `factor_block_c`: pmin, pmax, contraction differ by 0.0e+00 (bit for bit). It does not test the load.
+Rule 2: NOT MET. The ratio fell to 8.2e6 (below 1e11) but the contraction stays 0.9934 (needs 1e-2 or less).
+Rule 3: equilibration does not do it; the dd factor was not tested (needs a new dd `StaircaseLu` in multidouble, est. 400 to 800 lines, a release and a bump).
+Observation that bears on the dd factor: the two residual sequences agree to 4 digits (8.4821e-4 and 8.4817e-4, ..., 8.1001e-4 and 8.0996e-4) although the ratio of pivots dropped by 1.3e6. The sequence does not depend on the f64 factor's pivot range. That is what an error in the operator pair (the columns' J against the jet's J x) would do, not a factor too inaccurate to refine. A hypothesis, not tested: the columns are f64 entries, and a refinement with entrywise-rounded J contracts by about eps times the Skeel condition number of J, which row and column scaling do not change and a dd factor of the same f64 columns would not change either. That would need dd columns. A test that can fail, not run: factor the saved K, then refine with J x taken from the saved K in dd (no jet): if the plateau and contraction 0.993 repeat, the cause is in the factor path; if it goes to the floor, the cause is the f64 columns against the jet's dd operator.
+Predictions against results:
+| item | predicted (range) | result |
+|---|---|---|
+| columns | 14950 s (13500 to 16500) | 15014.5 s, in range |
+| K size, save, load | 1.6 GiB; 40 s; 20 s | 1.346 GiB (below 1.4 to 1.9); save 1 s (below 5 to 150, page cache); load not run |
+| f64 vs S12 | within 1% (P 92%) | bit for bit, met |
+| f64 factor call | 12 s (5 to 60) | 10.4 s |
+| eq8 call | 40 s (10 to 300) | 17.3 s |
+| eq8 ratio | 1e10 (1e7 to 1e13) | 8.2e6, just below range: better than predicted |
+| eq8 contraction | 0.05 (1e-4 to 1.1) | 0.9934, in range, far above the point value |
+| refinement stage | 2300 s (1500 to 3500) | 2257 s and 2486 s |
+| total wall | 20000 s (17500 to 24500) | 20007 s in the process, 5:33:31 |
+| peak RSS | 7 GB (5 to 10) | 6.92 GB |
+P(rule 2 met) 35%: not met. The ratio part was met, the contraction part was not.

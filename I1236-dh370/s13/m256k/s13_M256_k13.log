@@ -1,0 +1,16 @@
+complex_len 45058, M 256, eta 0.0001, tests ['KS']
+  KS: columns 15014.5 s, 22 blocks, 1.346 GiB
+  KS: saved to /home/nathan/Source/i1236-dh370-work/s13/K_M256_kplan.npz in 1 s
+  KS control: a plan that differs is refused: plan: saved ebea39ae4be7364e1e6b21eff6ba31a2463270ad73497af147bacd4fd2741361, wanted 0000000000000000000000000000000000000000000000000000000000000000
+  KS control: a state that differs is refused: state: saved 28b7b2b1bb29868e494e1f06e6ec9db6367a29bfd5a3b9623c4d62ea82f6ba37, wanted 0000000000000000000000000000000000000000000000000000000000000000
+  KS f64: factor wall 10.4 s (fill 0.89, factor 8.09); pivots pmin 6.870e-05, pmax 7.232e+08, ratio 1.053e+13; scale exponents rows 0..0, columns 0..0
+  K none: |r|/|b| after 0..7 refinements ['8.48e-04', '5.63e-04', '2.47e-04', '3.36e-04', '4.64e-04', '5.72e-04', '6.85e-04', '8.10e-04']; cut per refinement ['6.6e-01', '4.4e-01', '1.4e+00', '1.4e+00', '1.2e+00', '1.2e+00', '1.2e+00']x; contraction (geometric mean) 9.93e-01; floor 1e-24 reached: False in 7; factor 8.09 s, columns 15014.5 s, 1.671 GiB
+  K C1: |F| 1.10e-02 -> nan at step scale 0.03125 (ratio nan); |dz|/|z| 3.36e-02; pass False
+FAIL Kf64: 7 refinements, contraction 9.93e-01; C1 1.10e-02 -> nan
+  KS reload check: pivots differ by 0.0e+00, 0.0e+00, contraction by 0.0e+00 from /home/nathan/Source/i1236-raw-stage/I1236-dh370/s9/m256k/s9_M256_k_kplan7.json: within 1%
+  KS eq8: factor wall 17.3 s (fill 0.94, factor 8.30); pivots pmin 3.501e-06, pmax 2.882e+01, ratio 8.231e+06; scale exponents rows -20..2, columns -9..13
+  K none: |r|/|b| after 0..7 refinements ['8.48e-04', '5.63e-04', '2.47e-04', '3.36e-04', '4.64e-04', '5.72e-04', '6.85e-04', '8.10e-04']; cut per refinement ['6.6e-01', '4.4e-01', '1.4e+00', '1.4e+00', '1.2e+00', '1.2e+00', '1.2e+00']x; contraction (geometric mean) 9.93e-01; floor 1e-24 reached: False in 7; factor 8.30 s, columns 15014.5 s, 1.671 GiB
+  K C1: |F| 1.10e-02 -> nan at step scale 0.03125 (ratio nan); |dz|/|z| 3.36e-02; pass False
+FAIL Keq8: 7 refinements, contraction 9.93e-01; C1 1.10e-02 -> nan
+FAIL KS: variants ['f64', 'eq8']
+  (KS: 20007 s)
