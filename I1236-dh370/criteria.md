@@ -1416,3 +1416,24 @@ Control that must fail (t5's): the saved f64 factor in place of the dd one, agai
 Second control: the dd factor with one column block's K_lo zeroed (so its f64 part only) must return to the plateau (above 1e-6).
 
 P3 at D 3.1 stays queued behind this stage, as ordered. Not started.
+
+### S16 correction and step 1 estimates (2026-12-11 23:08 UTC by `date -u`)
+Correction: the S16 sizing entry above is headed 23:10 UTC and its post says 23:12 UTC. Both times were written before reading the clock. `date -u` read 23:04:23 at the start of the sizing and 23:06:45 after the code reading, so the entry was written at about 23:05 and the post made at about 23:06 UTC. This entry's own time is from `date -u` (23:07:26 when the text was composed).
+
+t5's order (S16 accepted; the rule, the two controls and the dense-compare rule stand; code approved). Step 1, the estimates, in hours of my work, each stopped and reported if passed by 2x:
+
+| Piece | Where | Lines | Hours (range) |
+|---|---|---|---|
+| `lu_rect_dd`: the rectangular partial-pivoting LU of a dd matrix in hi/lo planes, from `DDLu::factor_blocked_on` the way `lu_rect_f64` came from `factor_f64` | multidouble | 150-250 | 3 (2-5) |
+| `StaircaseLuDd`: factor over dd steps (fill writes both planes), dd `solve`, `bytes`, `pivot_range`, the `Pivot` and `Link` controls and a new `Lo` control (drops the lo plane) | multidouble | 250-350 | 2.5 (2-4) |
+| unit test against a dense dd solve (`DDLu`) on a staircase fixture, the mutations, doc | multidouble | 150 | 1.5 (1-2.5) |
+| PR and CI | multidouble | | 0.5 |
+| multidouble subtotal | | | 7.5 (5.5-12) |
+| `staircase_blocks_dd` (dd columns by `Shooting::jac_column::<Double>`, one dd tangent per column, written into the blocks of `StairLayout`), dd `matvec_blocks`, `equilibrate`, `factor_blocks_dd`, the Python bindings | hp, wip/i1236 | 300 | 3 (2-5) |
+| s9_check test `KD2` (M 32: dd blocks against the dense dd Jacobian entry by entry, dd staircase solve against the dense dd solve under the dense-compare rule, mutations `--gdefect=1` and the `Lo` control) | hp | 150 | 1.5 (1-2.5) |
+| hp subtotal | | | 4.5 (3-7.5) |
+| total, my hours | | | 12 (8.5-19.5) |
+
+Not in the total: t5's review, merge and release of the multidouble PR, and the hp rebuild after the bump (the S14 build took 47 min with 2 jobs). Until the release, hp builds against a git dependency on the PR branch for the M 32 check only; the M 256 run uses the released version.
+
+Where the step 2 gate sits, and one change I ask t5 to approve: the M 256 columns do not need the dd LU, only the dd blocks. If the hp blocks pass their M 32 entry check (dd blocks against `jacobian_c`, entry by entry, with a mutation) before the multidouble release, I can start the 12-16 h column run then, and the dd factor is applied afterwards to the saved blocks (2.9 GB). That saves the review wait from the critical path. I start the columns only on t5's word, as ordered (after the dd LU passes at M 32).
