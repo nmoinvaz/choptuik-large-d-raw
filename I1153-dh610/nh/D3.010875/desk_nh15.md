@@ -57,3 +57,20 @@ Rule of t5 (more than half of |dz|^2 above 0.9 M in both calls): call 1 does not
 (a) The state's p1 harmonic amplitudes **fall with the order k**: largest 262 at k < 32, 67, 39, 22, 13, 8.1, 4.8, 3.0, 1.5, and 0.41 at k 288-319 (rms 0.26). They do not grow toward the last orders. The fall is slow: about e^(-k/45), three orders of magnitude over 320 harmonics, so the top orders are 1e-3 of the leading ones, not at roundoff.
 (b) The step's amplitudes are flat in k (largest per 32-order bin 0.03 to 0.11, rms 1e-3 at the lowest, 0.1 in the top bins), so the step over the state grows with k: 9e-6 at k < 32, 1.7e-3 at 96-127, 1.8e-2 at 224-255, 0.20 at 288-319. By share of the step's squared amplitudes: k < 160 0.23, 160-255 0.44, k >= 256 0.33 (k >= 288: 0.23). The point-to-point alternation (lag-1 autocorrelation -0.40 on the grid) comes from the upper orders: the part below 0.5 M alone has +0.44.
 Reading (mine, not tested): the step is a flat-spectrum correction whose top-order amplitude is 20% of the state's there, which is the size of the truncation of p1 at M 320.
+
+## p1's decay across the converged points (t5's 10:44 UTC comparison; `p1_decay.py`, selftest passes, `--mutate=length` and `--mutate=bins` exit 1; output `p1_decay.md`)
+
+Top bin (k 288-319), largest amplitude / decay length L (slope of ln amplitude against k over 0.25-0.95 M; my "45" in the call-1 reading was an eyeball of the bin ratios, the fit gives 52):
+
+| state | top bin max | top bin rms | L | max p1 |
+|---|---|---|---|---|
+| 3.0140r | 0.243 | 0.138 | 47.4 | 1653 |
+| 3.0125r | 0.301 | 0.181 | 49.4 | 1808 |
+| 3.0120r | 0.357 | 0.205 | 50.5 | 1866 |
+| 3.0115r | 0.439 | 0.239 | 51.5 | 1928 |
+| 3.01125r | 0.449 | 0.250 | 51.8 | 1961 |
+| 3.0110r | 0.431 | 0.255 | 52.0 | 1995 |
+| 3.010875 start | 0.412 | 0.259 | 52.1 | 2012 |
+| 3.010875 after call 1 | 0.410 | 0.258 | 52.1 | 2012 |
+
+3.0110r's top bin (0.431) is within 5% of the start's (0.412), and L moves by 0.1 between them (52.01 to 52.10), on a trend that has been smooth since 3.0140 (47.4 to 52.0, +0.3 per 0.00025). By t5's test the top bin is near 0.41 at 3.0110, so the truncation of p1 did not change between 3.0110 and 3.010875: the step's top-order size (0.1 rms per harmonic, 20% of the state's) is not a new resolution loss. Every bin of the state at 3.010875 is within 7% of 3.0110's.
