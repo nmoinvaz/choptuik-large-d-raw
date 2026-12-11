@@ -215,3 +215,82 @@ Predictions scored (`desk/pred_weak_h.md`):
 | 4 | vectors band-edge centre at all D; the low-k type may appear (30%) | wrong in the second half: the low-k type is in the 8 at every D and is the weakest from 3.0120 |
 | 5 | 3.0115 within 2x of 3.0120's | right: 7.7 against 8.2e-7; controls pass at every state |
 | 6 | F.u uninformative at converged states | right |
+
+## Order (i): sigma along M on rn, state-independence at nh M 320, the low-k vector across D
+
+Same tool, settings and controls as (f)-(h) (`tools/weak_dir.py --w 8 --threads 14`); no Newton; predictions `desk/pred_weak_i.md`. Outputs `out/weak/`, run log `run_i.log`.
+
+### 1. rn D 3.0220 along M
+
+The stored rn chain has only M 320 and M 384 at this D. M 256 and M 192 are `inputs/spectra/mq_D3.0220_M320.npz` (raw I1153-dh610/march/mq_D3.0220_M320.npz) cut by `tools/build_seed_nh.py`
+(`states/rnq_D3.0220_M256.npz`, `..._M192.npz`). They are cut-down M 320 states, not solutions (|F|_2 6.8e-3 and 2.8e-2); order (g) found sigma the same for a seed and a converged state at M 384 (1%).
+Bug found and fixed: `trig` in `build_seed_nh.py` aliased harmonics when cutting to M below 2 x 96 (q = -95 .. -33 were overwritten by later positive k), so h and hp of any state cut to M 192 by the
+earlier version are off by 2e-4 relative. The nh M 192 smoke state of order (f) (sigma 8.2e-7 .. 1.4e-6) was one of them; I have not rerun it. The round trip is now 5e-16, and the selftest `--mutate=1` still fails as it must.
+
+| M | sigma_1 .. sigma_8 (1e-7) | sigma_1 | median k / M of the 8 | energy above 0.9375 M of the 8 | t_call |
+|---|---|---|---|---|---|
+| 192 | 2.24 2.27 3.51 3.55 5.54 5.59 6.57 6.58 | 2.24e-7 | 0.96 0.96 0.92 0.92 0.88 0.88 0.86 0.85 | 0.78 0.76 0.35 0.34 0.30 0.29 0.05 0.05 | 162 s |
+| 256 | 1.75 1.75 2.94 2.95 3.30 3.35 4.79 4.83 | 1.75e-7 | 0.95 0.95 0.90 0.90 0.95 0.95 0.91 0.91 | 0.64 0.64 0.30 0.29 0.59 0.57 0.31 0.33 | 351 s |
+| 320 (h) | 1.52 1.53 2.12 2.13 2.90 2.91 3.18 3.19 | 1.52e-7 | 0.97 0.97 0.92 0.92 0.94 0.94 0.91 0.90 | 0.93 0.93 0.23 0.22 0.53 0.52 0.23 0.22 | |
+| 384 (g) | 8.3e-6 8.3e-6 5.1e-4 5.1e-4 6.1e-3 6.1e-3 4.7e-2 4.8e-2 | 8.3e-13 | 0.95 0.95 0.95 0.95 0.92 0.92 0.90 0.90 | 0.74 0.73 0.63 0.63 0.40 0.40 0.36 0.35 | |
+
+(Controls (a) and (b) pass at M 192 and M 256. The rn 8 values are exact |J x_j| by double-double `jvp`; sigma_LU agrees within 3x.)
+
+- sigma_1 falls by 1.5 from M 192 to M 320 (2.24, 1.75, 1.52e-7: ratios 0.78, 0.87) and then by 1.8e5 from M 320 to M 384. It is a threshold between 320 and 384, not a smooth fall: it is not a constant factor per 64 harmonics.
+  (The M 192 and M 256 values and the M 320 one are slightly different states, cut from one M 320 state; the ratios 0.78 and 0.87 may include the cut.)
+- The weak vectors are band-edge centre vectors (median k 0.85 .. 0.97 of M) at every M; the pairs (sigma_1, sigma_2) are degenerate at each M. No new type of vector appears at 384; the same family loses its sigma.
+- sigma_1 at M 320 is not 1.5e-7 by roundoff: the f64 floor is 3e-15, 7 orders lower. At M 384 sigma_1 is 8.3e-13, 270 times the floor, so it is a measurement there.
+
+### 2. nh D 3.0120 M 320, perturbed state
+
+`tools/perturb.py` adds eps |z|_2 g/|g|_2 to the unknowns (all but Delta, seed 20261211) of `inputs/nh/nh3120r_D3.0120_M320.npz`.
+
+| eps | outcome |
+|---|---|
+| 1e-6 | ran: |F|_2 3.5e-2 (prediction 1e-6 .. 1e-4: wrong), sigma_1..8 (1e-7) 8.04 8.41 8.62 10.65 10.82 12.90 12.99 15.04 against 8.23 8.33 8.34 10.78 10.91 12.78 12.79 15.02: ratios 0.978 1.010 1.034 0.988 0.992 1.009 1.016 1.002 |
+| 1e-4 | no result: `ch.replan` (the tool's first step) did not finish in 25 min and no log line was written |
+| 1e-3 | no result: the same, killed after 28 min (eps 1e-6 passes replan in 25 s) |
+
+Shares of the unperturbed 8 vectors in the perturbed 8-span (`weak_same.py`, `out/weak/same_pert1e-6.txt`): 0.996 0.937 0.927 0.700 0.734 0.659 0.529 0.248; a random unit vector has 7e-5; the row-permuted control gives near 0 (exit 0).
+
+- At 1e-6, sigma_1..8 move by at most 3.4%: sigma is state-independent to a few percent for this size of change. Prediction 2a (1%, shares at least 0.99) is wrong: sigma moves up to 3.4% and only one of the eight vectors has a share above 0.99 in the perturbed span.
+- The unperturbed low-k vector (rank 1 at 3.0120) lies in the perturbed 8-span (share 0.996); the perturbed vector 1 itself is a mix (median k 131, energy above 0.9375 M 0.33). The lower shares are the near-degenerate band-edge pairs and clusters (sigma 10.8/10.9, 12.8/12.8, and the 15.0 one): 24 iterations resolve a cluster as a subspace, not as vectors, so a single-vector share underestimates the unchanged span.
+- The test at 1e-3, the size of order (g)'s seed against converged state (rn M 384, 1.2e-3), did not run. Only eps 1e-6 supports state-independence at nh M 320, a 1000 times smaller change than (g). For eps at or above 1e-4 `ch.replan(zh, zl, 1e-30, 0.05)` does not return in 25 min.
+  I did not find why (not investigated; the cap left no time). A route is to skip replan and use the stored plan for a perturbed state.
+
+### 3. The low-k vector across D
+
+Vectors: the low-k vector of each D (energy above 0.9375 M below 0.05 in the json), from `out/weak/nh*_M320_X.npz` (`tools/lowk_overlap.py`, output `out/weak/lowk_overlap.json`).
+The 21 nodes are the same at every D and z is node data, so the unknowns have one layout at all five D: the overlap is of coordinate vectors, with no mapping or common grid needed (the plans differ, but a plan is not an unknown). h and hp differ with D, and are not part of z.
+
+| pair of D | rank in the 8 (a, b) | sigma (1e-7) a, b | overlap | share of v_a in the 8-span of b | largest overlap with b's band-edge vectors | permuted-rows control |
+|---|---|---|---|---|---|---|
+| 3.0140 - 3.0130 | 5th, 3rd | 9.98, 9.10 | 0.99928 | 0.9986 | 0.0056 | 8e-6 |
+| 3.0130 - 3.0125 | 3rd, 3rd | 9.10, 8.66 | 0.99976 | 0.9995 | 0.0031 | 4e-6 |
+| 3.0125 - 3.0120 | 3rd, 1st | 8.66, 8.23 | 0.99970 | 0.9995 | 0.0086 | 1e-5 |
+| 3.0120 - 3.0115 (predictor) | 1st, 1st | 8.23, 7.70 | 0.99832 | 0.9967 | 0.0053 | 6e-6 |
+| 3.0140 - 3.0120 | 5th, 1st | 9.98, 8.23 | 0.99718 | 0.9945 | | |
+
+A random unit vector has overlap 0.0024 with the 3.0120 vector. Steps in D of 0.0005 to 0.001 turn the vector by 0.02 to 0.04 rad; the whole 0.002 interval 3.0140 to 3.0120 by 0.075 rad.
+
+- It is the same direction at every D, to better than 0.3% in overlap: the identity by k profile used in (h) is confirmed by overlap, so the single family falls through D 3.0140 .. 3.0115 (sigma 9.98 .. 7.70e-7) and the rank changes (5th to 1st) come from the band-edge family rising past it.
+- The 3.0120 - 3.0115 pair is the lowest overlap of the three neighbouring ones (0.9983), at the interval with the 3.0115 state a predictor with |F| 6.8e-2. The overlap does not jump at 3.0125 - 3.0120 (0.9997) where dh610's second-call constant rises 37 times: no change of the weak direction there.
+
+### Predictions scored (`desk/pred_weak_i.md`)
+
+| # | prediction | result |
+|---|---|---|
+| 1a | rn sigma_1(256) 1e-7 .. 3e-7 (60%), sigma_1(192) 1e-7 .. 4e-7 (55%) | right: 1.75e-7, 2.24e-7 |
+| 1b | threshold: sigma_1(256)/sigma_1(320) < 10 (75%) | right: 1.15 |
+| 1c | weak vectors at k/M 0.9 .. 0.99 at 192 and 256 | right, with 0.85 .. 0.96 at 192 |
+| 1d | controls pass, M 192 starts (65%) | right (with the fixed h) |
+| 2a | eps 1e-6: sigma within 1%, shares at least 0.99 (80%) | wrong: up to 3.4%, one share of eight above 0.99 |
+| 2b | eps 1e-3: sigma within 3% (60%) | no result: replan did not return |
+| 2c | |F| 1e-6 .. 1e-4 at eps 1e-6 | wrong: 3.5e-2 |
+| 2 (added) | eps 1e-4 replan finishes (55%) | wrong |
+| 3a | overlap between neighbouring D at least 0.9 (65%) | right: 0.998 .. 0.9998 |
+| 3b | share in the 8-span at least 0.99 (75%) | right: 0.9945 .. 0.9995 |
+| 3c | overlap with band-edge vectors below 0.05 (90%) | right: below 0.009 |
+| 3d | controls near 0 | right: 1e-5 and below |
+
+Wall: 03:00 to 04:18, one lane. Files: `tools/{perturb,lowk_overlap,run_weak_i}.sh|py`, `states/rnq_*`, `states/nh3120r_pert1e-{6,4,3}_M320.npz`, `out/weak/{rn_q_*,nh3120r_pert1e-6_*,same_pert1e-6.txt,lowk_overlap.json,run_i.log}`.

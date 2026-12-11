@@ -26,7 +26,8 @@ def trig(f, mn, kmax=80):
     q = np.fft.fftfreq(m, d=1.0 / m)
     tail = np.abs(g[np.abs(q) > kmax]).max() / np.abs(g).max()
     h = np.zeros(mn, complex)
-    for k in range(-(m // 2) + 1, m // 2):
+    lim = min(m, mn) // 2   # down-sampling: harmonics |k| >= mn/2 would overwrite the kept negative ones
+    for k in range(-lim + 1, lim):
         h[k % mn] = g[k % m]
     return np.real(np.fft.ifft(h)) * (mn / m), tail
 
