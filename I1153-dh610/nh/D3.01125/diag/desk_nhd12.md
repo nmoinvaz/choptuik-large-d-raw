@@ -18,3 +18,17 @@ The 3.0150 start's f64 step: linear model exact (|F + J dz| 4e-12 |F|), but |F(z
 4. Linear model at the 3.01125 start, lam 1: |F + J dz| below 1e-10 |F|, and |F(z + dz)| 0.26 |F| (0.2 to 0.3), the measured call 1 of the pilot (1.07e-3 / 4.08e-3). F by block: the start's maximum in a node block of the valley segment, as at 3.0150.
 5. What it settles, as predicted: the weak direction is the same at the start and at the solution, with the same sigma, so the growth of c1 and c2 comes from the start's distance from the solution (the nonlinear remainder of the step, |dz| 1.8 at call 1),
    not from a direction J has at the start and not at the solution. If the start's smallest sigma is under 4e-7 (half of the solution's) or the cosine of its two lowest directions with the solution's is under 0.9, this prediction fails.
+
+## Results (06:03 UTC 11 Dec 2026; both jobs 2322 s, f64 step 2261 and 2264 s, 5 threads each, run alone side by side; raw files nhd31125s_*, nhd3115r_*)
+
+Weakest sigmas (start | 3.0115r): 7.552e-7 | 7.793e-7; 9.599e-7 | 9.355e-7; 9.640e-7 | 9.464e-7; 1.184e-6 | 1.141e-6; 1.185e-6 | 1.142e-6; 1.432e-6 | 1.395e-6; 1.441e-6 | 1.397e-6; 1.654e-6 | 1.614e-6.
+Sigma 0 at both: centre section 100%, p1 harmonics 63, 43, 57 (start) and 63, 57, 55 (solution), **Delta component 5.2e-6 | 5.2e-6** (all others 1e-9 to 8e-9). Sigmas 1-2 (a pair): p1 k 311/309/313 (start), 313/315/311 (solution). Pairs 3-4 at k 309 / 299, 5-6 at k 315, 263 / 287, 7 at k 315 / 279.
+Weak spans (`weak_overlap.py`, start against 3.0115r): principal cosines 0.9997, 0.9971, 0.9934, 0.9846, 0.9023, 0.8160, 0.3283, 0.0372. Per column of the start: 0.9997, 0.966, 0.966, 0.846, 0.880, 0.640, 0.414, 0.777.
+Linear model at the start, lam 1: |F + J dz| 3.57e-14 (8.8e-12 |F|); |F(z + dz)| 1.073e-3 (0.263 |F|; the pilot's call 1 gave 1.07e-3). lam 1.5: 5.0e-1 |F| linear, 1.9e4 |F| actual. |dz| 1.832, pivots 2.69e-5 to 37.8. F at the start by block: horizon block 21 4.08e-3 (m, k 160), node 6 3.85e-3 (p, k 52), valley segment 2.2e-3.
+At 3.0115r the f64 step is at the floor (|F| 6.4e-28, |dz| 4.9e-26); the linear model holds to 7.8e-13 |F|; lam 1 |F(z + dz)| 0.527 |F|.
+
+Scores: 1 smallest sigma at 3.0115r 7.79e-7 (8e-7, 5e-7 to 1.2e-6): **hit on size; missed on the vector**: the weak vector is not the k ~ 305 one but p1 k 63 with a Delta component 5e-6 (written: top harmonic odd, in 295 to 317). The k 311 pair has sigma 9.4e-7 here (5.1e-7 at 3.0150).
+2 start's smallest sigma 7.55e-7, 3.1% below the solution's (within 25%): hit; no new weak direction: hit (same k 63 vector).
+3 four lowest cosines 0.9997, 0.9971, 0.9934, 0.9846 (>= 0.95): hit; smallest of the eight 0.037 (0.46, 0.3 to 0.7): **missed below**. The 7th and 8th directions belong to near-degenerate groups cut at 8, so the span's smallest cosine is not a measure of a changed direction.
+4 linear model 8.8e-12 |F| (< 1e-10): hit; |F(z + dz)| 0.263 |F| (0.26, 0.2 to 0.3): hit; F's maximum at the start in the horizon block 21, not a node block of the valley segment: **missed** (written: valley segment node block).
+5 the weak direction (sigma 0) is the same at the start and at the solution, sigma within 3%, cosine 0.9997: holds. The refuting conditions (start's sigma under 4e-7, lowest cosines under 0.9) did not occur.
