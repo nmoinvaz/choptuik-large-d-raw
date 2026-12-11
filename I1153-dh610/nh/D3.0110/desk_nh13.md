@@ -67,3 +67,6 @@ Forecast for call 3, written 06:57 UTC before it ends (~07:16): c 4.9 to 22 give
 
 Call 3 (06:55:05 to 07:16:17 UTC, 1272 s): |F| 2.12e-3 -> **4.80e-5** (forecast 4e-5, range 5e-6 to 2e-4: **hit**; cut 44). c3 = 4.80e-5 / (2.12e-3)^2 = 10.7 (c: 453, 4.9, 10.7). Delta 2.0803005836 (forecast 2.08030036, range 2.08029798 to 2.08030265: **hit**, +2.2e-7 above the central value; dDelta -7.2e-7 from call 2). Gate (|F| < 1e-3 within 3 calls): passed.
 Forecast for call 4, written 07:18 UTC: c 5 to 22 gives 1.1e-8 to 5e-8; 3.01125's call 4 had c 2.3e4 (4.7e-12 from 1.42e-8), so the upper range is wide: **3e-8 (1e-9 to 1e-5)**; call 5 about 1e-15 (1e-18 to 1e-9); converged in 5 calls p 0.3, 6 calls p 0.4, 7 or more p 0.3. Call 4 ends ~07:37.
+
+Call 4 (07:16:17 to 07:37:30 UTC, 1260 s): |F| 4.80e-5 -> **1.51e-6** (forecast 3e-8, range 1e-9 to 1e-5: **hit inside the range, 50x above the central value**). Cut 32, max|dz| 7.8e-3, dDelta +1.09e-8 (Delta 2.0803005945). c4 = 1.51e-6 / (4.80e-5)^2 = 655 (c: 453, 4.9, 10.7, 655). Not a floor; the run goes on.
+Forecast for call 5, written 07:39 UTC (call 5 ends ~07:58): c from 10 to 2e4 gives 2e-11 to 5e-8, c 655 gives 1.5e-9: **1e-9 (2e-11 to 5e-8)**; call 6 then 1e-15 (1e-19 to 1e-9). Converged in 6 calls p 0.35, 7 p 0.35, 8 (the limit) or not p 0.3.
