@@ -1,0 +1,241 @@
+diff --git a/solver/harmony/brownian/ks_gauge_nodes.py b/solver/harmony/brownian/ks_gauge_nodes.py
+new file mode 100644
+index 00000000..af6d8f48
+--- /dev/null
++++ b/solver/harmony/brownian/ks_gauge_nodes.py
+@@ -0,0 +1,89 @@
++"""Sign changes of the gauge mode psi_g = 2 S0 + x S0' = (x^2 S0)'/x of a Keller-Segel profile (alpha = 2 of SC02 (97)).
++
++psi_g solves the linearized equation at lam = 1 (time shift T -> T + delta; checked symbolically for the explicit profile,
++see the notes of the run). If the linearized operator is self-adjoint in L^2(w), w = x^(D+1) exp(-int (1 - S0) x dx), the
++eigenfunction of the n-th largest eigenvalue has n sign changes, so the number of eigenvalues above 1 is the number of
++sign changes of psi_g on (0, inf). This is a Sturm cross-check of the winding count, not the count itself.
++
++    python3 ks_gauge_nodes.py D PROFILE(1|2|3) [prec] [dx]
++Profile 1 is the explicit S0 = 4/(D - 2 + x^2) (no sign change: psi_g = 8 (D-2)/(D-2+x^2)^2 > 0). Profiles 2, 3 are the
++alpha = 2 crossings of sp_bvp2.z_of_alpha started from the D = 3 values continued by ks_profile2.py's start points
++(the start z for D != 3 is taken from the file argument --z=).  Midpoint arb arithmetic; the S0, S0' samples come from
++sp_bvp2's Taylor integrator outward from the centre series (x <= xm) and inward from X (x >= xm).
++"""
++import sys
++import flint
++from flint import arb
++import sp_bvp2 as B
++
++args = [a for a in sys.argv[1:] if not a.startswith('--')]
++Dstr, prof = args[0], args[1]
++prec = int(args[2]) if len(args) > 2 else 110
++dx = arb(args[3]) if len(args) > 3 else arb('0.05')
++zarg = [a.split('=')[1] for a in sys.argv[1:] if a.startswith('--z=')]
++flint.ctx.prec = prec
++D = arb(Dstr)
++X = '13' if prec <= 110 else '14'
++xm = arb('2')
++N = 26
++tol = arb(2)**(-prec + 20)
++sg = lambda v: 1 if v > 0 else -1
++
++
++def nodes_of(xs, g):
++    ch = [(xs[i], xs[i + 1]) for i in range(len(g) - 1) if sg(g[i]) != sg(g[i + 1])]
++    return ch
++
++
++if prof == '1':
++    xs = [dx*(i + 1) for i in range(int(12/float(args[3] if len(args) > 3 else '0.05')))]
++    g = [8*(D - 2)/(D - 2 + x*x)**2 for x in xs]
++else:
++    z0, A0 = {'2': ('2300', '1.6'), '3': ('150000', '1.3')}[prof]
++    P3 = B.Prob(Dstr, X, '2', N)
++    if zarg:
++        z, A = B.z_of_alpha(P3, arb(2), arb('1.7'), arb(zarg[0]), tol)
++    else:
++        z, A = B.z_of_alpha(P3, arb(2), arb(A0), arb(z0), tol)
++    print('profile', prof, 'D', Dstr, 'z =', z.str(20, radius=False), 'A =', A.str(10, radius=False), flush=True)
++    P = B.Prob(Dstr, X, '2', N)
++    S0 = 2*z/D
++    c = B.centre(S0, arb(2), D, 4*N)
++    x1 = B.mid(P.x1/S0.sqrt()) if S0 > 1 else P.x1
++    S = sum((c[j]*x1**(2*j) for j in range(len(c))), arb(0))
++    dS = sum((2*j*c[j]*x1**(2*j - 1) for j in range(1, len(c))), arb(0))
++    S, dS = B.mid(S), B.mid(dS)
++    x = x1
++    xs, g = [x], [2*S + x*dS]
++    k = 1
++    while x < xm - arb('1e-9'):
++        xn = B.mid(x*arb('1.03'))      # geometric: the core of a high-z profile is narrow (~ 1/sqrt(S0))
++        if xn > xm:
++            xn = xm
++        S, dS, n = B.integrate(x, S, dS, xn, arb(2), D, N, P.tol)
++        x = xn
++        xs.append(x); g.append(2*S + x*dS)
++    # inward from X
++    Xv = arb(X)
++    al = arb(2)
++    c1 = al*(D - al)/2
++    d1 = A*(al - D)/al
++    xa = Xv**(-al)
++    Si = A*xa*(1 + c1/Xv**2 + d1*xa)
++    dSi = A*xa*(-al/Xv + c1*(-al - 2)/Xv**3 + d1*(-2*al)*xa/Xv)
++    Si, dSi = B.mid(Si), B.mid(dSi)
++    xi = Xv
++    xin, gin = [xi], [2*Si + xi*dSi]
++    k = 1
++    while xi - dx > xm + arb('1e-9'):
++        xn = B.mid(Xv - dx*k)
++        Si, dSi, n = B.integrate(xi, Si, dSi, xn, al, D, N, P.tol)
++        xi = xn
++        k += 1
++        xin.append(xi); gin.append(2*Si + xi*dSi)
++    xs = xs + list(reversed(xin))
++    g = g + list(reversed(gin))
++    # the matching point: both sides agree there to the solve's tolerance
++ch = nodes_of(xs, g)
++print('D', Dstr, 'profile', prof, 'grid points', len(xs), 'sign changes of psi_g:', len(ch),
++      'at x in', [(a.str(4, radius=False), b.str(4, radius=False)) for a, b in ch])
+diff --git a/solver/harmony/brownian/ks_winding.py b/solver/harmony/brownian/ks_winding.py
+new file mode 100644
+index 00000000..83d505d6
+--- /dev/null
++++ b/solver/harmony/brownian/ks_winding.py
+@@ -0,0 +1,140 @@
++"""Argument-principle count of the zeros of an analytic function f(lam) in a rectangle, and its planted-zero test.
++
++The method of notes/MODE_COUNT.md section 2, for one function: the phase of f is followed around the boundary; every
++edge starts on a grid of spacing h0 and an interval is bisected until its wrapped phase step is at most `tol`
++(pi/4) and its length times the local scale |d ln f| / h (on the interval and 3 intervals each side) is at most
++`alias` (pi/2), so that whole turns cannot hide between samples (the alias rule, #242). A wrapped step is always
++below pi, so a winding that comes out an integer proves nothing by itself; the resolution rule does.
++
++    python3 ks_winding.py            planted-zero test (seconds); exit 1 if any case miscounts
++    python3 ks_winding.py --controls the test and two mutations: exit 0 only if the test passes and each mutation fails
++        --mutate=flat  drops the alias rule (the old rule) and must miscount at least one case
++        --mutate=drop  evaluates f without one planted zero and must miscount at least one case
++
++Planted function: f(lam) = prod (lam - z_k) exp(a lam + b lam^2) with known zeros z_k, a growth like the real
++determinants', and cases that put zeros close to an edge, in close pairs and in rows along an edge. Pass criterion,
++fixed before running: the winding equals the number of planted zeros inside the rectangle, in every case.
++"""
++import cmath
++import math
++import random
++import sys
++
++TOL = math.pi/4
++ALIAS = math.pi/2
++
++
++def wrap(a):
++    return (a + math.pi) % (2*math.pi) - math.pi
++
++
++def edge_phase(f, p0, p1, h0=0.4, tol=TOL, alias=ALIAS, use_alias=True, maxit=60):
++    """Unwrapped phase change of f along the segment p0 -> p1 and the number of evaluations."""
++    L = abs(p1 - p0)
++    n = max(2, math.ceil(L/h0))
++    ts = [i/n for i in range(n + 1)]
++    cache = {}
++
++    def val(t):
++        if t not in cache:
++            cache[t] = f(p0 + (p1 - p0)*t)
++        return cache[t]
++
++    for _ in range(maxit):
++        v = [val(t) for t in ts]
++        lg = [cmath.log(x) if x != 0 else complex(-745, 0) for x in v]
++        m = len(ts) - 1
++        steps = [wrap(cmath.phase(v[i + 1]) - cmath.phase(v[i])) for i in range(m)]
++        dlnf = [abs(complex(lg[i + 1].real - lg[i].real, steps[i])) for i in range(m)]
++        hs = [(ts[i + 1] - ts[i])*L for i in range(m)]
++        bad = []
++        for i in range(m):
++            if abs(steps[i]) > tol:
++                bad.append(i)
++            elif use_alias:
++                lo, hi = max(0, i - 3), min(m, i + 4)
++                scale = max(dlnf[j]/hs[j] for j in range(lo, hi))
++                if hs[i]*scale > alias:
++                    bad.append(i)
++        if not bad:
++            return sum(steps), len(cache)
++        new = sorted(set(ts + [(ts[i] + ts[i + 1])/2 for i in bad]))
++        ts = new
++    raise RuntimeError('edge not resolved')
++
++
++def winding(f, a, b, c, d, **kw):
++    """Winding number of f around the rectangle Re in [a, b], Im in [c, d] (counterclockwise)."""
++    pts = [complex(a, c), complex(b, c), complex(b, d), complex(a, d), complex(a, c)]
++    tot, nev = 0.0, 0
++    for p, q in zip(pts[:-1], pts[1:]):
++        ph, ne = edge_phase(f, p, q, **kw)
++        tot += ph
++        nev += ne
++    return tot/(2*math.pi), nev
++
++
++def planted(zeros, a=2.0, b=-0.05, drop=None):
++    zs = [z for i, z in enumerate(zeros) if i != drop]
++
++    def f(lam):
++        v = cmath.exp(a*lam + b*lam*lam)
++        for z in zs:
++            v *= (lam - z)
++        return v
++    return f
++
++
++def cases():
++    rng = random.Random(23)
++    box = (0.3, 6.2, -2.4, 2.4)
++    c = {}
++    c['none'] = []
++    c['one real'] = [2.0]
++    c['conjugate pair'] = [4.0 + 0.4j, 4.0 - 0.4j]
++    c['two outside, one inside'] = [2.1, -1.0, 7.5 + 1j]
++    c['pair 0.008 apart, 0.01 inside the right edge'] = [6.19 + 1.1j, 6.19 + 1.108j]
++    c['pair 0.008 apart, 0.01 inside the top edge'] = [3.0 + 2.39j, 3.008 + 2.39j]
++    c['row of 9 along the top edge, 0.02 inside'] = [0.5 + 0.6*k + 2.38j for k in range(9)]
++    c['row of 9 along the top edge, 0.02 outside'] = [0.5 + 0.6*k + 2.42j for k in range(9)]
++    for k in range(4):
++        c['random %d' % k] = [complex(rng.uniform(-1, 7.5), rng.uniform(-3, 3)) for _ in range(rng.randint(1, 9))]
++    return box, c
++
++
++def count_inside(zeros, box):
++    a, b, lo, hi = box
++    return sum(1 for z in zeros if a < z.real < b and lo < z.imag < hi)
++
++
++def run(use_alias=True, drop=False, h0=0.6, verbose=True):
++    box, cs = cases()
++    nbad = 0
++    for name, zeros in cs.items():
++        zs = [complex(z) for z in zeros]
++        f = planted(zs, drop=(0 if (drop and zs) else None))
++        w, nev = winding(f, *box, h0=h0, use_alias=use_alias)
++        want = count_inside(zs, box)
++        ok = abs(w - want) < 1e-6
++        nbad += not ok
++        if verbose:
++            print('%-48s planted inside %d  winding %+.6f  %s  (%d evaluations)' % (name, want, w, 'ok' if ok else 'MISCOUNT', nev))
++    return nbad
++
++
++if __name__ == '__main__':
++    mut_flat = '--mutate=flat' in sys.argv
++    mut_drop = '--mutate=drop' in sys.argv
++    if '--controls' in sys.argv:
++        print('== test')
++        t = run()
++        print('== --mutate=flat (must miscount at least one)')
++        fl = run(use_alias=False)
++        print('== --mutate=drop (must miscount at least one)')
++        dr = run(drop=True)
++        ok = (t == 0 and fl > 0 and dr > 0)
++        print('test miscounts %d, flat miscounts %d, drop miscounts %d: %s' % (t, fl, dr, 'CONTROLS BEHAVE' if ok else 'CONTROLS FAIL'))
++        sys.exit(0 if ok else 1)
++    nb = run(use_alias=not mut_flat, drop=mut_drop)
++    print('miscounts: %d' % nb)
++    sys.exit(1 if nb else 0)
