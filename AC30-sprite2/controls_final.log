@@ -1,0 +1,113 @@
+== C6 series (scan's LP series against lp_core)
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv series
+C6 series: worst relative coefficient difference to order 20 yahil_core (g=1, LP root) vs lp_core: 2.974e-44 -> ok
+exit 0
+
+== C1 homogeneous solution, gamma = 1 (resonant H root, found by the res stage at t = 0)
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv check C1_homogeneous_g1_ys3 /home/sprite/outac30/raw/r1d/res_a.jsonl --target 3 --tol 1e-20 --root H --tmax 1e-20
+C1_homogeneous_g1_ys3        target 3 found 3.00000000000000000000000000000000 |diff| 0.0 tol 1e-20 -> claim holds
+exit 0
+
+== C2 stored Larson-Penston, gamma = 1
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv check C2_LP_g1 /home/sprite/outac30/raw/s1g/roots_0.jsonl /home/sprite/outac30/raw/s1g/roots_1.jsonl /home/sprite/outac30/raw/s1g/roots_2.jsonl /home/sprite/outac30/raw/s1g/roots_3.jsonl --target 2.341117280580046198337387733076470394181338481704335123 --tol 1e-20 --root O
+C2_LP_g1                     target 2.3411172805800461983373877330 found 2.34111728058004619833738773378949 |diff| 7.13e-28 tol 1e-20 -> claim holds
+exit 0
+
+== C3 stored Hunter A, gamma = 1
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv check C3_HunterA_g1 /home/sprite/outac30/raw/s1e/roots_0.jsonl --target 0.73907275734887182806408141883656333460782795 --tol 1e-18 --root H
+C3_HunterA_g1                target 0.7390727573488718280640814188 found 0.73907275734887182806408141878314 |diff| 5.342e-29 tol 1e-18 -> claim holds
+exit 0
+
+== C4 planted: pressure coefficient pS (the equation changes, the homogeneous solution moves to 3 sqrt(pS))
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv check C4a_plant_pS0.5625_ys2.25 /home/sprite/outac30/raw/rp1/res.jsonl --target 2.25 --tol 1e-20 --root H --tmax 1e-20
+C4a_plant_pS0.5625_ys2.25    target 2.25 found 2.25000000000000000000000000000000 |diff| 0.0 tol 1e-20 -> claim holds
+exit 0
+
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv check C4c_plant_pS1.96_ys4.2 /home/sprite/outac30/raw/rp2/res.jsonl --target 4.2 --tol 1e-20 --root H --tmax 1e-20
+C4c_plant_pS1.96_ys4.2       target 4.2 found 4.20000000000000000000000000000000 |diff| 0.0 tol 1e-20 -> claim holds
+exit 0
+
+== C4 moved Larson-Penston (scaled by sqrt(pS): read off the data first, then checked against two-sided shooting)
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv check C4b_movedLP_pS0.5625_scaled /home/sprite/outac30/raw/p1/roots_0.jsonl /home/sprite/outac30/raw/p1/roots_1.jsonl --target 1.75583796043503464875304079980735279563600386127825134225 --tol 1e-18 --root O
+C4b_movedLP_pS0.5625_scaled  target 1.7558379604350346487530407998 found 1.75583796043503464875304079982680 |diff| 1.946e-29 tol 1e-18 -> claim holds
+exit 0
+
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv check C4d_movedLP_pS1.96_scaled /home/sprite/outac30/raw/p2/roots_0.jsonl /home/sprite/outac30/raw/p2/roots_1.jsonl --target 3.2775641928120646776723428263070585518538738743860691722 --tol 1e-18 --root O
+C4d_movedLP_pS1.96_scaled    target 3.2775641928120646776723428263 found 3.27756419281206467767234282574350 |diff| 5.636e-28 tol 1e-18 -> claim holds
+exit 0
+
+== C5 gamma = 1.25: Larson-Penston (stored 25 digits) and the homogeneous solution (a tangent zero)
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv check C5a_LP_g1.25 /home/sprite/outac30/raw/g125/deepB_0.jsonl /home/sprite/outac30/raw/g125/deepB_1.jsonl /home/sprite/outac30/raw/g125/deepB_2.jsonl --target 2.951973706507359257203353 --tol 1e-15 --root O
+C5a_LP_g1.25                 target 2.951973706507359257203353 found 2.95197370650735925718103784307 |diff| 2.232e-20 tol 1e-15 -> claim holds
+exit 0
+
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv check C5c_homogeneous_g1.25_at1e-20 /home/sprite/outac30/raw/g125/deepHP.jsonl --target fried:1.25:1 --tol 1e-20 --root H --classes TANGENT,ZERO
+C5c_homogeneous_g1.25_at1e-20 target 11.694888773190049391527362940 found 11.6948887731900493915228882701 |diff| 4.475e-21 tol 1e-20 -> claim holds
+exit 0
+
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv check C5c_homogeneous_g1.25_at1e-17 /home/sprite/outac30/raw/g125/deepHP.jsonl --target fried:1.25:1 --tol 1e-17 --root H --classes TANGENT,ZERO
+C5c_homogeneous_g1.25_at1e-17 target 11.694888773190049391527362940 found 11.6948887731900493915228882701 |diff| 4.475e-21 tol 1e-17 -> claim holds
+exit 0
+
+== mutation controls: each claim must FAIL on the mutated run
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv check M1_slope_d1=1e-3_homog_g1 /home/sprite/outac30/raw/m1/res.jsonl --target 3 --tol 1e-20 --root H --tmax 1e-20 --expect fail
+M1_slope_d1=1e-3_homog_g1    target 3 found none |diff| inf tol 1e-20 -> claim FAILS  (expected to fail: ok)
+exit 0
+
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv check M2_pS=1+1e-6_homog_g1 /home/sprite/outac30/raw/m2/res.jsonl --target 3 --tol 1e-20 --root H --tmax 1e-20 --expect fail
+M2_pS=1+1e-6_homog_g1        target 3 found 3.00000149999962500018749988281258 |diff| 1.5e-6 tol 1e-20 -> claim FAILS  (expected to fail: ok)
+exit 0
+
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv check M3_O_root_only_homog_g1 /home/sprite/outac30/raw/m3/res.jsonl --target 3 --tol 1e-20 --root any --tmax 1e-20 --expect fail
+M3_O_root_only_homog_g1      target 3 found none |diff| inf tol 1e-20 -> claim FAILS  (expected to fail: ok)
+exit 0
+
+== M4 grid spacing and M5 breakdown sign (offline, from the gamma = 1 scan)
+$ python3 sonic_scan_offline.py /home/sprite/outac30/raw/s1d/points_all.jsonl --targets H:0.739072757348871828,O:2.3411172805800462,H:1.10244220100349,H:0.971333952344967,H:1.00896690563465 --csv /home/sprite/outac30/sonic_scan_offline.csv
+spacing 0.0050:  21 candidates; targets bracketed {'H0.7391': True, 'O2.3411': True, 'H1.1024': True, 'H0.9713': True, 'H1.0090': True}
+spacing 0.0100:  17 candidates; targets bracketed {'H0.7391': True, 'O2.3411': True, 'H1.1024': True, 'H0.9713': True, 'H1.0090': False}
+spacing 0.0200:  11 candidates; targets bracketed {'H0.7391': True, 'O2.3411': True, 'H1.1024': False, 'H0.9713': False, 'H1.0090': False}
+spacing 0.0500:   9 candidates; targets bracketed {'H0.7391': True, 'O2.3411': True, 'H1.1024': False, 'H0.9713': False, 'H1.0090': False}
+spacing 0.1000:   7 candidates; targets bracketed {'H0.7391': False, 'O2.3411': True, 'H1.1024': False, 'H0.9713': False, 'H1.0090': False}
+spacing 0.2000:   5 candidates; targets bracketed {'H0.7391': False, 'O2.3411': True, 'H1.1024': False, 'H0.9713': False, 'H1.0090': False}
+spacing 0.5000:   5 candidates; targets bracketed {'H0.7391': False, 'O2.3411': True, 'H1.1024': False, 'H0.9713': False, 'H1.0090': False}
+spacing 1.0000:   3 candidates; targets bracketed {'H0.7391': False, 'O2.3411': False, 'H1.1024': False, 'H0.9713': False, 'H1.0090': False}
+bksign mutation (breakdown sign := +1): 24 candidates (was 21); lost brackets: [('H', 0.7587, 0.7637), ('H', 0.9937, 1.0087), ('H', 1.0087, 1.0137), ('H', 1.0887, 1.0937), ('H', 1.6487, 1.6537), ('H', 3.4887, 3.4937), ('O', 1.1387, 1.1437), ('O', 1.1637, 1.1687), ('O', 1.1987, 1.2037), ('O', 1.2487, 1.2537), ('O', 1.3287, 1.3337), ('O', 1.4937, 1.5037), ('O', 2.3387, 2.3437)]
+targets lost by the mutation (the control fires when this lists a known solution): [('O', 2.341117280580046), ('H', 1.00896690563465)]
+exit 0
+
+== independent float64 check of the regular solutions (gamma = 1)
+$ python3 sonic_scan_xcheck.py /home/sprite/outac30/raw/s1e/roots_0.jsonl /home/sprite/outac30/raw/s1e/roots_2.jsonl /home/sprite/outac30/raw/s1g/roots_0.jsonl /home/sprite/outac30/raw/s1g/roots_1.jsonl /home/sprite/outac30/raw/s1g/roots_2.jsonl /home/sprite/outac30/raw/s1g/roots_3.jsonl /home/sprite/outac30/raw/c1/roots_0.jsonl /home/sprite/outac30/raw/c1/roots_1.jsonl
+/home/sprite/wac30/solver/harmony/larson_penston/sonic_scan_xcheck.py:19: RuntimeWarning: overflow encountered in scalar multiply
+  return [-2 * y * w * R * (R - w) / B, (1 - 3 * w) / y + 2 * y * w * w * (R - w) / B]
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in dot
+  err5 = np.dot(K.T, self.E5) / scale
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in dot
+  err3 = np.dot(K.T, self.E3) / scale
+root H y_s 0.739072757349 R0 865.24391: outward vs sonic series at y_m = 0.716901: rel diff 1.90e-13 (R0 +1e-4: 3.59e-05) ok
+root H y_s 0.971333952345 R0 6132710: outward vs sonic series at y_m = 0.942194: rel diff 1.63e-13 (R0 +1e-4: 2.35e-06) ok
+root H y_s 1.008966905635 R0 6.4286108e+08: outward vs sonic series at y_m = 0.978698: rel diff 1.79e-13 (R0 +1e-4: 6.75e-07) ok
+root O y_s 2.341117280580 R0 0.83290805: outward vs sonic series at y_m = 2.270884: rel diff 6.70e-15 (R0 +1e-4: 3.59e-05) ok
+root H y_s 1.102442201003 R0 37908.948: outward vs sonic series at y_m = 1.069369: rel diff 1.74e-13 (R0 +1e-4: 6.27e-06) ok
+root H y_s 0.997286221800 R0 7.6549878e+10: outward vs sonic series at y_m = 0.967368: rel diff 1.57e-13 (R0 +1e-4: 2.10e-07) ok
+root H y_s 1.008966905635 R0 6.4286108e+08: outward vs sonic series at y_m = 0.978698: rel diff 1.79e-13 (R0 +1e-4: 6.75e-07) ok
+PASS
+exit 0
+
+== independent two-sided shooting (yahil_shoot.py Newton, 256 bits, order 48) at the scan's solutions
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv shoot --name C4b_shoot_pS0.5625 --pS 0.5625 --ws 0.42714647757938692825626847165933681824 --R0 0.8329080524692469480782274972 --ys 1.75583796043503464875304079982680794034 --root O --Lref -0.5698 --tol 1e-18
+shoot pS=0.5625: shooting y_s 1.75583796043503464875304079981, scan y_s 1.7558379604350346487530407998, |diff| 1.946e-29, |F| 5.18e-77 -> ok
+exit 0
+
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv shoot --name C4d_shoot_pS1.96 --pS 1.96 --ws 0.42714647757938692825626847173751477453 --R0 0.8329080524692469480782276545 --ys 3.27756419281206467767234282574350268522 --tol 1e-18
+shoot pS=1.96: shooting y_s 3.27756419281206467767234282631, scan y_s 3.2775641928120646776723428257, |diff| 5.636e-28, |F| 8.64e-77 -> ok
+exit 0
+
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv shoot --name C5b_shoot_g1.25_O_ys8.836_tol1e-18 --gamma 1.25 --pS 1 --ws 0.1077097647804287789945655 --R0 0.00918854098552777043353 --ys 8.836280761708891975551055 --ym 4.0 --ya 1.5 --ds 0.5 --root O --Lref -0.41694 --tol 1e-18
+shoot pS=1: shooting y_s 8.83628076170888971928090614013, scan y_s 8.836280761708891975551055, |diff| 2.256e-15, |F| 7.56e-77 -> FAIL
+exit 1
+
+$ python3 sonic_scan_controls.py --csv /home/sprite/outac30/sonic_scan_controls.csv shoot --name C5b_shoot_g1.25_O_ys8.836_tol1e-12 --gamma 1.25 --pS 1 --ws 0.1077097647804287789945655 --R0 0.00918854098552777043353 --ys 8.836280761708891975551055 --ym 4.0 --ya 1.5 --ds 0.5 --root O --Lref -0.41694 --tol 1e-12
+shoot pS=1: shooting y_s 8.83628076170888971928090614013, scan y_s 8.836280761708891975551055, |diff| 2.256e-15, |F| 7.56e-77 -> ok
+exit 0
+

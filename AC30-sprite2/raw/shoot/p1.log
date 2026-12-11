@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/sprite/wac30/solver/harmony/larson_penston/sonic_scan_controls.py", line 113, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/wac30/solver/harmony/larson_penston/sonic_scan_controls.py", line 109, in main
+    sys.exit(a.f(a))
+             ~~~^^^
+  File "/home/sprite/wac30/solver/harmony/larson_penston/sonic_scan_controls.py", line 86, in cmd_shoot
+    x, info = newton(x, p, cfg, Lref, verbose=False)
+              ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac30/solver/harmony/larson_penston/yahil_shoot.py", line 40, in newton
+    f, ys, Lv = residual(x, p, cfg, Lref)
+                ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac30/solver/harmony/larson_penston/yahil_shoot.py", line 24, in residual
+    rl, sl, wl, _ = integrate(cfg.ya, mid(r), mid(s), mid(w), cfg.ym, p, n=n)
+                    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/wac30/solver/harmony/larson_penston/yahil_core.py", line 88, in integrate
+    raise ValueError('integrate: more than %d Taylor steps (singular trajectory?)' % maxsteps)
+ValueError: integrate: more than 3000 Taylor steps (singular trajectory?)
