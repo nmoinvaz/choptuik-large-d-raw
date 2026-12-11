@@ -34,7 +34,7 @@ tools/run_stage_resume.sh, same seed2 file, same flags, --replan, CAP 57600 s (e
 The first run's run.log is untouched; the resume writes run_resume.log.
 
 ## Forecast for call 3 (written 2026-12-11 16:38 UTC, before it ends; call 3 started 16:36:57, ends about 00:00 UTC 12 Dec)
-t5's (16:4x): quadratic c = 1.7e-21/(3.28e-12)^2 = 160 gives about 5e-40 (below the double-double floor); expect |F| at the floor, max|dz| about 1e-20 or less,
+t5's (16:4x, restated by t5): |F| at the floor. (The quadratic rate c = 1.7e-21/(3.28e-12)^2 = 160 would reach about 5e-40 without a floor; that is not t5's forecast.) Expect max|dz| about 1e-20 or less,
 |dDelta| < 1e-20, Delta(512) - Delta(384) stays -8.578e-13 to the digits shown. Floor rule ends the run if the cut is under 10x with max|dz| <= 1e-12; else call 4 is the floor check.
 
 Mine, from the floors seen: mm5 D 3.04315 M 512 |F| after calls 3 and 4 1.09e-27 and 2.21e-28 (cut 5, floor rule at call 4); my M 384 1.72e-18 -> 2.43e-29 (cut 7e10, ended at call 3);
@@ -43,3 +43,5 @@ so the dd evaluation floor is 1e-29 to 1e-27 and quadratic convergence stops the
 2. max|dz| of call 3: 1e-21 (1e-23 to 1e-17). Quadratic from the measured pair: dz_1 8.6e-3 -> dz_2 2.2e-9 is a constant 3e-5 (dz_2 = 3e-5 x dz_1^2), so dz_3 = 3e-5 x (2.2e-9)^2 = 1.5e-22; the floor, if reached, can make it larger (the step then is rounding noise), hence the upper range.
 3. |dDelta| of call 3: 1e-20 (1e-23 to 1e-17). Delta(512) - Delta(384) stays -8.578e-13 at 4 digits (5 digits -8.5776e-13).
 Where mine and t5's differ: the floor level (5e-28 against 5e-40) and so the call count (4 against 3). The measurement decides.
+
+t5 agrees (hc after 16:4x): the floor is my 5e-28 (1e-29 to 1e-26), and call 4 as the floor check ends about 07:30 UTC 12 Dec.
