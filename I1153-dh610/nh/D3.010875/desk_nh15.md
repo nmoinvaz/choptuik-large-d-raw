@@ -289,3 +289,26 @@ the comparison needs a converged M 320 reference (the three M 320 states at hand
 | memory peak of the process | 18 GB (9 to 28): 9.14 GB matrix, in place or with a zero lo copy (lu_info counts 16 bytes per entry) |
 | Delta after call 1 | 2.07836 (2.07830 to 2.07840), Delta0 2.0783652208 |
 | Delta converged, kf 346 | 2.078365 +- 1e-5; not forecast to the digits |
+
+## Order D amended (t5 hc 15:00 UTC; written 15:02 UTC, before any result)
+
+Reference at the same freeze: **M 320, kfreeze 288 (0.9 M), D 3.010875**, from the same predicted start (`nh310875s_D3.010875_M320.npz`, its stored M 320 plan, kfreeze 288 in the meta by `set_kf.py`:
+`kf/kfs_M320_kf288.npz`), dense f64 with `HP_DENSE_M_MAX=320` (6.4 GB matrix), the same stop rules as the M 384 solves, cap 5 h, 12 threads, started when block_split ends
+(`run_kf320m.sh`); with M 384 kf 346 (8 threads) that is 20 threads. Then M 384 kf 320 as planned (new 5 h cap).
+
+Reading (t5's):
+- FREEZE WORKS if M 384 kf 346 and M 320 kf 288 both converge and |Delta(384, kf 346) - Delta(384, kf 320)| <= 0.1 |Delta(384, kf 346) - Delta(320, kf 288)|.
+- FREEZE MASKS if all three converge and the first difference is above 0.1 of the second.
+- NO if M 384 kf 346 does not converge: its calls and the max|dz| bar (a call with max|dz| > 1 is the edge mode, with the share of the step at k >= 0.9 M) are posted.
+
+| quantity | forecast |
+|---|---|
+| Delta(384, kf 346) - Delta(320, kf 288) | -1.3e-6 (-5e-6 to -3e-7): -2.7e-8 at D 3.022 (delta_tilted_lowD.csv), doubling every 0.002, 5.6 doublings to 3.010875; the freeze's own shift is not in this scale |
+| Delta(384, kf 346) - Delta(384, kf 320) | 1e-7 in size (1e-9 to 1e-6): the pinned modes lie in k 321-346, F carries 0.015 of its p1 energy above 0.9 M |
+| P(FREEZE WORKS \| all three converge) | 0.35 |
+| M 320 kf 288: start \|F\| | 4.14e-3 (the stored state's, 3e-3 to 8e-3; freezing drops rows and pins modes, F changes only through them) |
+| M 320 kf 288: max\|dz\| of call 1 / \|F\| after | 0.3 (0.05 to 3) / 2e-3 (3e-4 to 6e-3) |
+| M 320 kf 288: P(converges to 1e-20 in 5 h) | 0.4 (the unfrozen M 320 calls here did not converge in 2 calls, the weak vectors were not the cause there as far as known) |
+| M 320 dense Jacobian / LU | 2300 s (1700-4000) / 230 s (60-1100), the M 384 forecast scaled by (320/384)^3 |
+| M 320 memory peak | 12 GB (6.5-19) |
+| P(M 384 kf 346 converges) | 0.15 as forecast above |
