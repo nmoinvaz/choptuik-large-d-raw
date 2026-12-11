@@ -312,3 +312,24 @@ Reading (t5's):
 | M 320 dense Jacobian / LU | 2300 s (1700-4000) / 230 s (60-1100), the M 384 forecast scaled by (320/384)^3 |
 | M 320 memory peak | 12 GB (6.5-19) |
 | P(M 384 kf 346 converges) | 0.15 as forecast above |
+
+## ks probe --ref check (finished 15:02 UTC)
+
+ks 250's F is bit-equal to jac_diag's `nhd17m384_D3.010875_M384_F.npz` (checks: ks twice bit-equal True; ks 0.5x changes the horizon block True; bit-equal to jac_diag's F True; verdict NO stands).
+
+## block_split at M 384 (finished 17:19:27 UTC): NOT HORIZON-DRIVEN
+
+Run 14:52:12-17:19:27 (f64 step 8834 s at 10 threads beside kf 346 and, until 15:02, the ks --ref check; block-storage staircase LU, memory peak 2.09 GB, CPU 8.70e4 s). Files `block_split_m384.{md,out,rc}`, `block_split_m384_dz.npz`.
+Checks: max|dz_h + dz_r - dz| 3.6e-15 (bar 1e-6 max|dz|); (post - start)/lam equals dz bit for bit (|dz_call - dz|/|dz| 0); max|dz| 33.85150867 = the logged one.
+
+| | dz_h (block 21 only) | dz_r (the rest) | dz |
+|---|---|---|---|
+| \|.\|_2 | 2.80 | 142.4 | 143.45 |
+| max \| . \| | 0.742 | 33.1 | 33.85 |
+| p1 energy at k >= 0.9 M | 1.25e-2 (share 0.0005) | 23.1 (share 0.9658) | 23.9 |
+
+Cross term 2<dz_h,dz_r>/|dz|^2 = 0.0142. By bin of M/10, dz_h carries 4e-4 of dz's p1 energy overall (0.041 of 107) and 5e-4 in the top two bins; dz_r carries the rest in every bin.
+The edge mode of the step comes from the rest of F (blocks 0-20; block 6 holds 0.418 and block 7 0.071 of |F|^2), not from the horizon block, although block 21 holds 0.439 of |F|^2.
+
+Scoring of the forecasts of 14:28: sum check < 1e-9 (P 0.95): hit (3.6e-15). |dz_call - dz|/|dz| < 1e-6 (P 0.6): hit (0). E(dz_h)/E(dz) 0.2-0.8: **miss** (4e-4). P(HORIZON-DRIVEN) 0.4: the verdict is the other one.
+|dz_h|_2/|dz|_2 0.2-0.8: **miss** (0.020). f64 step 6500 s (4500-9000): in range, near the top (8834 s); solves < 300 s: hit (1 s); total under the 3 h cap (P 0.9): hit (2 h 27 min).
