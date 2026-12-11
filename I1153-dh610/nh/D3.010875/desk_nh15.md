@@ -256,3 +256,36 @@ F's p1 rows hold 0.0000 of |F|^2 (the horizon block 21 holds 0.439, block 6 hold
 
 Reading (not part of the rule): the weak directions moved with M. At M 320 the smallest vector was the k 63 vector, which shared the step's span 0.10. At M 384 the smallest is a top-order (k 373 > 0.9 M) vector, 0.72x the M 320 sigma_min, and the 8 weakest span 0.60 of the step's squared norm. That is a singular value at the band edge that shrank with M, which is what the 29x growth of max|dz| against 2.8x of |F| needed. The F that drives it sits mostly in blocks 21 and 6 (0.86 of |F|^2); block_split asks which block's share of dz lands at the top orders.
 `--mutate=valley` of `plan_all.py` stays unfinished (no exit code); `--mutate=stored` exits 1.
+
+## kfreeze at M 384, dense f64 Jacobian (t5's orders 14:55 UTC; written 15:00 UTC, before any run)
+
+**Item 1 (option for the dense Jacobian): no code change.** `HP_DENSE_M_MAX=384` in the environment is read by both `hpkernel.driver` (`DENSE_M_MAX`) and `python.rs dense_m_max()`;
+`newton_mixed(block=None)` then takes `block = M > dense_m_max()` = False, i.e. the dense f64 Jacobian (`jacobian_f64`, which freeze_tests.rs covers, with `DDLu::factor_f64`), and the
+pilot's `newton_solve(jac="f64")` passes no block flag. Block storage is not used and refuses kfreeze (model.rs:2163). No diff to push.
+
+**Start state.** t5 named `nh310875s_D3.010875_M320.npz`. It is the march's predicted start of D 3.010875 (its log: "plan predicted state", |F| 4.141e-3, Delta0 2.0783652207817208540 from the
+parabola), **not a converged state**: no M 320 solve at 3.010875 converged (call 1 4.14e-3 -> 3.74e-3, call 2 -> 6.08e-3, stopped). I use the file as named (nothing above k 319 by the exact
+resample). `build_seed_rn.py` (exact resample, 4 s) -> `kf/kfs_M384.npz`; `set_kf.py` (copy with meta kfreeze 346 / 320, arrays bit for bit, selftest `--mutate=arrays|meta` exit 1) ->
+`kf/kfs_M384_kf346.npz`, `_kf320.npz`; `plan_all.py` (the kernel's own plan at M 384, as for the M 384 call) -> `kf/kfp_M384_kf346.npz`.
+
+**Run.** `pilot.py` on `kf/kfp_M384_kf346.npz`, tag nhkf346, folder `kf346/`, `HP_DENSE_M_MAX=384`, 8 threads at nice 10, beside block_split (10 threads), cap 5 h (`timeout 18000`),
+the march's stop rules: `--it_max 8 --min_cut 0 --gate_calls 3 --gate_F 1e-3 --tol 1e-20 --floor_cut 10`. kfreeze 320 afterwards the same way, a new 5 h cap, only if 346 converges.
+Costs seen in the code: `plow_odd(M, kf)` is formed in mpmath once per solver (M 64, kf 57: 2.7 s; M 384, kf 346: about 25.5e6 cosines, 9 min single-threaded by that rate).
+
+**Reading (t5's, with the added bar).** FREEZE WORKS if kfreeze 346 converges under the stop rules and |Delta(kf 346) - Delta(kf 320)| <= 0.1 |Delta(M 384, kf 346) - Delta(M 320)|.
+FREEZE MASKS if both converge but the first difference is above 0.1 of the second. NO if kfreeze 346 does not converge (its calls posted). Added: a call whose max|dz| is above 1 is reported
+as the edge mode again, with the share of the step at k >= 0.9 M (`dz_bands.py`, call state `_ckpt.npz`). Delta(M 320) is the converged M 320 value at this D, which does not exist yet:
+the comparison needs a converged M 320 reference (the three M 320 states at hand are not converged; open question for t5).
+
+| quantity | forecast |
+|---|---|
+| start \|F\| (max, kernel plan, kfreeze 346) | 8e-3 (4e-3 to 2e-2): M 320's start 4.14e-3 times the M 384 factor 1.9-2.8 seen on it2 (6.08e-3 -> 1.16e-2) |
+| max\|dz\| of call 1 | 1 (0.05 to 40); P(above 1) 0.5; the weak vectors sigma_0, 2, 3 (k 373-379) are pinned, sigma_1 (k 51) and the lower ones stay |
+| \|F\| after call 1 | 5e-3 (1e-3 to 2e-2); P(cut >= 3x) 0.4 |
+| calls completed in the 5 h cap | 3 (2 to 4) at about 90 min each |
+| P(converges to 1e-20 in the cap) | 0.15 (3 calls are the cap's worth; the M 320 calls at this D took 3-7) |
+| time of one dense Jacobian | 4000 s (3000 to 7000): the block run's f64 step was 3731 s at 8 threads alone, here 8 threads beside a 10-thread job |
+| time of its dense f64 LU (n = 33793, 2.6e13 flop, blocked SIMD, threaded) | 400 s (100 to 2000) |
+| memory peak of the process | 18 GB (9 to 28): 9.14 GB matrix, in place or with a zero lo copy (lu_info counts 16 bytes per entry) |
+| Delta after call 1 | 2.07836 (2.07830 to 2.07840), Delta0 2.0783652208 |
+| Delta converged, kf 346 | 2.078365 +- 1e-5; not forecast to the digits |
