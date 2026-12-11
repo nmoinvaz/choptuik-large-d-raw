@@ -14,3 +14,8 @@ D 3.1 M 512: L 40961, steps 1223, start |F| 4.8e-26
 D 3.1 M 512: Newton call 1 of at most 3
   newton 0: |F| 4.80e-26 |dz| 5.72e-18 lam 1 dDelta +3.21e-28 Delta 2.773310704082208 piv 4.7e-05..1.3e+01  t 3923.7s
 D 3.1 M 512: Newton call 2 of at most 3
+  newton 0: |F| 2.43e-26: no decrease along the f64-Jacobian step; retrying with the dd4 Jacobian (M > 128: no exact dense Jacobian)
+  newton 0: |F| 2.43e-26 |dz| 4.39e-18 lam 1 dDelta +2.94e-28 Delta 2.773310704082208 piv 6.8e-05..1.3e+01  t 12916.6s
+D 3.1 M 512: |F| 4.8e-26 -> 2.4e-26: below 1e-25 and no longer falling (the residual floor); stopping
+D 3.1 M 512: Delta 2.7733107040822076 (-1.17e-16) |F| 1.4e-26 its 2 20803s dDelta/dF max 2.1e+02 tails 7e-44 9e-47 dDelta_est +9.4e-28
+# end rc -15, wall 27277 s, peak RSS 6.18 GB
