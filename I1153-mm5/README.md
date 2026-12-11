@@ -349,3 +349,18 @@ Files: M 384 `I1231-mm5e/inputs/pilot_D3.043150_M384.npz` (dh610's state, the se
 
 It is in no main checkout: the code repository has no file of that name, and the raw repository has `I1153-mm5/tools/build_seed_nh.py` only (nothing for me to push to main, and no diff to send). Its `trig` loop `for k in range(-(m // 2) + 1, m // 2): h[k % mn] = g[k % m]` is the one in `I1153-macm3/desk/build_seed_rn.py` and `I1153-dh610/rn384/build_seed_rn.py`: it aliases for a cut to mn < m, and is exact for the up-sampling (320 to 384) those files do.
 Everything built with `build_seed_nh.py` before the fix: the M 384 seeds `states/seed_D3.0140_M384.npz`, `seed_D3.0135_M384.npz`, `seed_rn_D3.0220_M384.npz` (up-sampling: rebuilt with the fixed file from the same inputs, z, h and hp bit for bit equal, so unaffected); `states/small_D3.0140_M{32,64,64z,160,192}.npz` (cuts: M 32, 64, 160 fail `set_tilt` and gave no result, M 192 is order (f)'s smoke state, h and hp 2e-4 off); `states/rnq_*` were built after the fix. So the bug touched order (f)'s M 192 smoke check only; no M 384 run (d)-(i) used a cut state, and the M 192 rn row of (i) used the fixed file.
+
+## Order (k): is there an M 384 state that separates the designed chart from D? No; stopped, nothing run
+
+Asked for sigma_1..8 at M 384 on (a) the designed chart (meta `h`, `hp`, `design`) at D near 3.043, else (b) the fixed-tilt chart (A 0.00145, kappa 5.5, no `h`) at D near 3.022; if neither exists, say so and stop.
+`tools/chart_scan.py` lists every M 384 npz of the raw repository (origin/main as of 05:20 UTC) with the chart its meta says: `out/chart_scan_M384.txt`, 127 states.
+
+| chart | files | D range | nearest the asked D |
+|---|---|---|---|
+| designed (`h`, `design`) | 34 | 3.0135 .. 3.0280 | 3.0280: `I1153-macm3/rn/rn384_D3.0280_M384.npz`, `I1153-mm5/inputs/spectra/rn384_D3.0280_M384.npz` |
+| fixed tilt (no `h`) | 93 | 3.0300 .. 3.1750 | 3.0300 only as `_fail` files; the first not marked fail: `I1153-macm3/m384/q384_D3.0320_M384.npz` (3.0320), `q384_D3.0330_M384.npz` |
+
+- (a) does not exist: no designed-chart M 384 state above D 3.0280, none near 3.043 (the 3.043 states are `I1153-dh610/pilot/pilot_D3.0430_M384.npz`, `pilot_D3.043150_M384.npz`, fixed tilt).
+- (b) does not exist: no fixed-tilt M 384 state below D 3.0300 (the states at 3.021 .. 3.028 are all designed), and none converged below 3.0320.
+- The chart is a function of D in the repository: the two ranges do not overlap, so chart and D cannot be separated with a stored state. The pair closest in D is the designed 3.0280 and the fixed-tilt 3.0320 (0.004 apart); I have not run either (`weak_dir.py` on rn384_D3.0240/0260/0280 was not part of (h) or (g): only 3.0220 was).
+- Not built, as ordered. A state that would separate them is a solve at M 384 (a designed chart at 3.043, or a fixed-tilt chart at 3.022 from the M 320 rn state), which is Newton.
