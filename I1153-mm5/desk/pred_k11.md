@@ -18,3 +18,11 @@ Predictions (made after the M 192 tests):
 5. |F|_2 on the asked plan at kfreeze 460: above (a)'s 4.4e-4 by a factor of 10 or more: 60% (at M 192 the factor was 1400 at kfreeze 172).
 6. Peak RSS of one dense run 16..22 GB (85%). f64 step 3300..4500 s (70%); each run's wall 4200..6000 s (70%); all three inside 4 h: 55%.
 7. Controls of weak_dir pass in all three: 90%.
+
+## Scored 2026-12-11 17:50 UTC
+1. NOT RESTORED (80%): right, on the exact bound sigma_min <= 1.27e-10 (LU sigma_1 4.8e-12). sigma_1 < 1e-8: yes; < 1e-9: yes.
+2. Weakest vectors centre, odd (90%): yes (99.995% centre, odd share 1.0). Median k/M 0.70-0.90: wrong, 0.32-0.61; but the LU vectors are unresolved.
+3., 4. Not tested: (a) kf384 and (c) kf460 were not run.
+5. |F|_2 at kfreeze 460 at least 10x (a)'s 4.4e-4 (60%): wrong, unchanged 4.4445e-4 (p1 harmonics above 384 are zero in (a)).
+6. RSS 16-22 GB: wrong, peak 28.75 GB. f64 step 3300-4500 s: right (3669 s). Wall 4200-6000 s: right (5176 s). All three inside 4 h: not reached, stopped after one.
+7. Controls pass (90%): wrong. Control (a), exact within 3x of LU, failed (37x); the f64 step's J dz + F was 2.7e-2 |F|.

@@ -657,3 +657,50 @@ What the data say, and what they do not:
 - Both M 512 states have sigma_1 below 1e-8, 14 to 48 times below the M 384 value (1.377e-7), and all eight weakest vectors of both are in the centre block, odd. So the drop is not specific to the (a) state; sigma_1 changes by 3.4 times between the two states and the whole low part of the spectrum (sigma_3: 1.6e-8 against 8.6e-8) moves with the state.
 - The vectors are not shared: x_1(a) has overlap 0.11 with x_1(c), and the 4-subspaces have a largest principal cosine of 0.46. Either the weak space at M 512 is larger than the 8 vectors (so each run's Rayleigh-Ritz picks another part of it), or the weak vectors depend on the state. Eight vectors do not decide that.
 - Not tested: a converged state at M 512 (no Newton run), and M between 384 and 512 (M 448). The (c) vectors' energy at k >= 0.9375 M is 3% to 43%, against 4e-6 to 3% for (a)'s, so (c)'s weakest vectors reach the zero-padded harmonics more (those above 320); I do not know whether that is the cause of the difference in sigma_1.
+
+## Order (k11): the linear twin of dh610's kfreeze test at D 3.0220, M 512: NOT RESTORED, on an upper bound (#1217; 14:57 to 17:30 UTC)
+
+Forecasts first (3110eefe1, `desk/pred_k11.md`, scored at its end). Tool change (4 lines in `tools/weak_dir.py`): `--dense` takes the dense f64 Jacobian
+(`newton_mixed(block=False)`, needs `HP_DENSE_M_MAX` of at least M; the block storage refuses kfreeze) and `--kfreeze K` freezes the p harmonics above K. Dense J at M 512: 14.8 GB, peak RSS 28.75 GB.
+
+At M 192 (`out/weak/k11_test_T{1,2,3}.*`, dense, all controls pass, exact sigma equals the LU's):
+
+| | sigma_1..4 |
+|---|---|
+| no kfreeze (equals the block value of k9) | 2.241e-7, 2.267e-7, 3.508e-7, 3.546e-7 |
+| kfreeze 172 (0.9 M) | 7.004e-11, 1.088e-10, 3.429e-9, 4.202e-9 |
+| kfreeze 40 | 5.122e-12, 9.122e-11, 1.870e-10, 2.568e-9 |
+
+State (a) at M 512, kfreeze 460, asked plan (5022 steps), |F|_2 4.4445e-4 (as without kfreeze: (a)'s p1 harmonics above 384 are zero). f64 step 3669 s, wall 5176 s.
+The f64 LU's sigma_1..8 are 4.8e-12 to 1.3e-10; the exact |J x_j| are 1.77e-10, 1.27e-10, 1.40e-10, 1.33e-10, 1.42e-10, 1.86e-10, 1.71e-10, 2.02e-10.
+The control "exact within 3x of LU" fails (37x). The cause check is the exact residual of the LU's own step, J dz + F (`tools/k11_lu_check.py`, double-double jvp):
+
+| step | dz_2 | \|J dz + F\| / \|F\| |
+|---|---|---|
+| (a) M 512 no kfreeze, block LU (k9) | 1.69 | 1.07e-7 |
+| same with dz x 1.01 (control, must fire) | 1.69 | 1.00e-2 |
+| (a) M 512 kfreeze 460, dense LU | 6.85e4 | 2.7e-2 |
+
+The dense f64 step at kfreeze 460 does not solve the system, so its 8 vectors (centre block, odd, median k/M 0.32 to 0.61) are unresolved. A noise-floor explanation is not shown:
+the kernel has no transpose product, the best lower bound is ||J||_2 >= 38.6 (power iteration, not converged), so eps ||J|| >= 8.5e-15, 560x below the LU sigma_1.
+Dense size and kfreeze are not separated at M 512 (a dense no-kfreeze run was not made). Scaling: sigma is |J x| for unit x in the solver's z, in the references and in the bound alike.
+
+Reading (written before by t5): NOT RESTORED, because sigma_min <= min |J x_j| = 1.27e-10 < 1e-8. This is an upper bound from a failed LU's vectors: it shows sigma_min is at most that small. (c) at kfreeze 460 and (a) at kfreeze 384 were not run: with this LU they could only give upper bounds.
+At M 192, where the dense LU is exact, kfreeze lowers sigma_1 (2.2e-7 to 7e-11): freezing does not restore sigma, it lowers it.
+
+## Order (k12): the converged D 3.04315 states at M 384 and M 512 (tilted chart): sigma_1 5.1e-7 to 1.75e-7, a smooth trend (#1217; 17:40 to 17:50 UTC)
+
+Premise: both converged states are stored (`I1231-mm5e/inputs/pilot_D3.043150_M384.npz`, `I1231-mm5e/out/pilot_D3.043150_M512.npz`) and `weak_dir.py` runs on the tilted chart. Order (j) already ran it on both (stored plan, w 8,
+exact |J x_j|, controls pass: `out/weak/t343_D3.04315_M{384,512}.json`), so the sigma forecasts could not be made honestly; `desk/pred_k12.md` says so and forecasts the one new quantity, J dz + F.
+
+| | M 384 | M 512 |
+|---|---|---|
+| \|F\|_2 | 3.0675e-16 | 2.3306e-28 |
+| sigma_exact 1..4 | 5.108e-7, 5.119e-7, 5.769e-7, 5.792e-7 | 1.751e-7, 1.757e-7, 2.580e-7, 2.590e-7 |
+| sigma_exact 5..8 | 6.395e-7, 6.418e-7, 7.010e-7, 7.056e-7 | 3.417e-7, 3.429e-7, 4.092e-7, 4.103e-7 |
+| controls (exact within 3x of LU, random \|J r\| >= 100 sigma_1) | pass | pass |
+| \|J dz + F\| / \|F\| (`tools/k11_lu_check.py`, stored plan) | 2.18e-12 | 2.04e-10 |
+| same with dz x 1.01 (control) | 1.000e-2 | not run |
+
+sigma_1(384) / sigma_1(512) = 2.9, under the written 3x. By t5's grading a smooth trend (under 3x from 384 to 512) says the state's: the M 512 drop of order (k9) at D 3.0220 is not seen on converged states at D 3.04315.
+Caveat: the tilted chart and D differ from (k9), so this does not say what the operator does at D 3.0220 on a converged M 512 state, which is not available.
