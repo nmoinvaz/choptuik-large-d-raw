@@ -635,7 +635,7 @@ Predictions pushed first (f36b425e2, `desk/pred_k10.md`, scored at its end). Sta
 | sigma_exact 1..4 | 2.879e-9, 3.609e-9, 1.623e-8, 2.033e-8 | 9.717e-9, 1.549e-8, 8.583e-8, 1.546e-7 |
 | sigma_5..8 | 8.65e-8, 1.46e-7, 1.91e-7, 1.97e-7 | 1.675e-7, 2.007e-7, 2.086e-7, 2.284e-7 |
 | x_1 centre, odd; median k / M | yes; 293 / 512 = 0.57 | yes; 423 / 512 = 0.83 |
-| x_2, x_3, x_4 median k / M | 0.58, 0.48, 0.49 | 0.85, 0.31, 0.87 |
+| x_2, x_3, x_4 median k / M | 0.57, 0.48, 0.49 | 0.85, 0.31, 0.87 |
 | bisect / asked - 1 (sigma_1..4) | 1e-14 | 3e-14 |
 | f64 step, weak_dir wall | 3712 s, 4650 s | 3310 s, 4114 s |
 | peak RSS (total, sampled) | 2.2 GB | 4.1 GB |
@@ -656,4 +656,4 @@ Rule (t5's, written before): OPERATOR needs sigma_1 <= 1e-8, centre odd, median 
 What the data say, and what they do not:
 - Both M 512 states have sigma_1 below 1e-8, 14 to 48 times below the M 384 value (1.377e-7), and all eight weakest vectors of both are in the centre block, odd. So the drop is not specific to the (a) state; sigma_1 changes by 3.4 times between the two states and the whole low part of the spectrum (sigma_3: 1.6e-8 against 8.6e-8) moves with the state.
 - The vectors are not shared: x_1(a) has overlap 0.11 with x_1(c), and the 4-subspaces have a largest principal cosine of 0.46. Either the weak space at M 512 is larger than the 8 vectors (so each run's Rayleigh-Ritz picks another part of it), or the weak vectors depend on the state. Eight vectors do not decide that.
-- Not tested: a converged state at M 512 (no Newton run), and M between 384 and 512 (M 448). The (c) vectors' energy at k >= 0.9375 M is 3% to 43%, against 1e-5 to 3% for (a)'s, so (c)'s weakest vectors reach the zero-padded harmonics more (those above 320); I do not know whether that is the cause of the difference in sigma_1.
+- Not tested: a converged state at M 512 (no Newton run), and M between 384 and 512 (M 448). The (c) vectors' energy at k >= 0.9375 M is 3% to 43%, against 4e-6 to 3% for (a)'s, so (c)'s weakest vectors reach the zero-padded harmonics more (those above 320); I do not know whether that is the cause of the difference in sigma_1.

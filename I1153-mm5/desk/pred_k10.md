@@ -17,7 +17,7 @@ Predictions:
 ## Scored 14:56:08 UTC
 Data: `out/weak/k10_*`, README "Order (k10)". Verdict by the rule: AMBIGUOUS.
 1. sigma_1(c) <= 1e-8: right (9.717e-9, 3% under the line). Within a factor 3 of (a)'s 2.879e-9: wrong (3.4 times above). Not >= 1e-7.
-2. Weakest vectors centre block odd: right (all 8, odd share 0.999999996 or more). Median k/M of x_1 in 0.3..0.7: wrong (0.826; x_2 0.850, x_4 0.865, x_3 0.311, x_5..x_8 0.54..0.58).
+2. Weakest vectors centre block odd: right (all 8, odd share 0.999999996 or more). Median k/M of x_1 in 0.3..0.7: wrong (0.826; x_2 0.85, x_4 0.87, x_3 0.31, x_5..x_8 0.54..0.58).
 3. |<x_1(c), x_1(a)>| >= 0.9: wrong (0.108). Principal cosines of the 2-subspace 0.304 and 0.069 (wrong), of the 4-subspace 0.46 at most.
 4. Verdict AMBIGUOUS 53%: right (OPERATOR 35% and STATE 12% did not happen).
 5. |F|_2 on the asked plan finite, in 3e-4..1e-2: right (1.9396e-3, 0 non-finite; stored plan 14336 non-finite).
