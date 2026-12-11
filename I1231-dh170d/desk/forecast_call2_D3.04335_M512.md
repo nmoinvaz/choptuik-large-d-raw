@@ -17,3 +17,18 @@ Forecast for the row printed at the end of call 2 (state 2):
 Resume plan (t5, 09:29 UTC): when call 2's state row is out and its checkpoint is on disk, stop the unit, resume the same command (tools/run_stage_resume.sh,
 the same seed, the same flags, --replan, tag pilot) under CAP 57600 s (2 calls of 25.7 ks plus 2 h, rounded). Check the checkpoint's time and size first
 (it is 999910 bytes, 01:29 local = 09:29 UTC after call 1), and that the resume prints "resuming from the checkpoint after N steps" and a state row with |F| equal to the checkpoint's.
+
+## RESULT of call 2 (state 2 at 16:36:07 UTC)
+| item | forecast | measured |
+|---|---|---|
+| \|F\| after call 2 | 2.5e-21 (1e-23 to 1e-19) | 1.7067e-21: hit, cut 1.9e9 from 3.28e-12 |
+| Delta(call 2) - Delta(384) | -8.65e-13 (-7.5e-13 to -1.0e-12) | -8.5776e-13: hit (Delta 2.4332179889879445332615026133984265556230225719693); mm5's converged -9.044e-13 at D 3.04315 |
+| max\|dz\| | 1e-9 (1e-10 to 1e-8) | 2.23e-9: hit; lam 1, min pivot 4.27e-5 (no collapse) |
+| wall of call 2 | 25.7 ks (22 to 29), end 16:37 (15:30 to 17:30) | 25555.6 s (t of the call), end 16:36:07: hit |
+| peak RSS | (call 1 figure 3.5 GB) | pilot 5254 MB in its row (rss_mb), sampler 3.56 GB |
+The change Delta(call 2) - Delta(384) is a change between resolution levels, not an error bar; the run has not converged (call 3 is the one that decides).
+
+Resume (t5's order): checkpoint pilot_D3.043350_M512_ckpt.npz 1000006 bytes, mtime 16:36:07 UTC (= the state 2 row), sha256 9200a534d10e29a2049fddc3f5b5bcb5d283cc78ed103a12d570a5ad17f2e18e,
+copy kept in the scratchpad. Unit i1231d-s512b stopped 16:36:52 (36 s into call 3, which was lost); no processes left. Resumed 16:36:57 UTC as unit i1231d-s512r:
+tools/run_stage_resume.sh, same seed2 file, same flags, --replan, CAP 57600 s (ends 08:36:57 UTC 12 Dec). stdout.log: "resuming from the checkpoint after 2 steps".
+The first run's run.log is untouched; the resume writes run_resume.log.
