@@ -1,0 +1,6 @@
+selftest: model identities and cross-checks
+  S1a pushforward vs shoot_mp.F (both charts): PASS - largest relative defect 2.46e-59 (40 random points, both charts) [0 s]
+  S1b P_s: F = 0, D_Z = 0, equals shoot_mp.P_s: PASS - F(P_s) <= 0, D_Z(P_s) <= 0, |P_s - shoot_mp.P_s| <= 6.53e-60 (8 values of r) [0 s]
+  S1c sympy: chart identities and P_s residuals: PASS - chart identities True, True; P_s residuals reduce to [0, 0, 0] [0 s]
+FAIL: P_s: eigenvalues (mu, nu) = ([2.1424 +/- 2.74e-5], [0.64471 +/- 4.93e-6]) are not in the required order (0 < mu < nu); the curve is not the slow / stable one
+exit 1

@@ -1,0 +1,11 @@
+# AC21f-sprite4: the independent review's fixes to the r⁽³⁾ enclosure (`solver/proof/implosion_r_enclose.py`), and their mutation matrix
+
+Machine: a Fly sprite (sprite 4, Linux x86-64, Python 3.14.4, python-flint 0.9.0, FLINT 3.6.0), 2026-12-11 21:55–22:59 UTC; checks rerun on an M5 MacBook Air (arm64 macOS, python-flint 0.9.0, FLINT 3.6.0) the same day.
+Code: choptuik-large-d `solver/proof/implosion_r_enclose.py`. The merged file differs from `implosion_r_enclose.py.final` here only in two docstring lines (its status line and the time of `enclose`). notes/HARMONY.md, "A certified connection at r ≈ 1.0794, conditional", states the result. The review itself is in `AC21r-sprite4/`.
+
+- `runs/`: the final runs. `final_center.log`, `final_enclose.log` and `.json` (the interval, unchanged bit for bit from the unfixed file's `orig_enclose.json`), `final_selftest_*.log` (24 and 23 items), `final_plant.log` (planted target), `final_displace.log`, `final_expectfail_slowfast.log`, `check_la_sites.log`, `jz_vs_corner.py`/`.log` and `skip_ztail_size.py`/`.log` (why m19, k_pointJ and skip_ztail leave a valid interval). `superseded/` holds two runs before the M_tail check was reworked.
+- `mut/`: the mutation matrix. `make_mut_final.py` makes `enclose_mut_final.py`, a copy of the fixed file with the review's 20 hooks (env MYMUT); `jobs.txt` (94 jobs) and `job.sh` run it; `logs/` holds every run; `matrix_fixed.md` is the table. `jobs_author.txt`, `logs_author/` and `matrix_author.md` are the file's own 27 mutations. `logs_stale_run1/` is a first launch stopped when a check false-alarmed.
+- `orig/`: the file before the fixes and its sha256.
+- `mac_rerun/`: the Mac's rerun (`summary.txt`): check_la_sites, `enclose` (`mac_enclose.json`, identical to the sprite's `final_enclose.json`), the selftest, the planted target, the eigenvalue-order control, the review's mutations m01, m09, m17, m21, a fresh mutation E_norm × 0.9 (caught by the tail check), and the unmutated hooked copy. Paths are shortened to CHECKOUT, SPRITE_OUT, SPRITE_OUT_STEP1 (raw `AC21-sprite4/`), REVIEW_OUT, REVIEW_CHECKOUT and VENV.
+
+The printed interval is a rigorous enclosure (Krawczyk, ball arithmetic) given the assumptions the file names; the checks added by the fixes are necessary tests at one point, not part of the proof.

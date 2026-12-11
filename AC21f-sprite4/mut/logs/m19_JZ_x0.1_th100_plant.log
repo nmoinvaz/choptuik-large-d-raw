@@ -1,0 +1,30 @@
+[    0 s] python-flint 0.9.0, FLINT 30600, Python 3.14.4
+[    0 s] centre r = 1.07940439331455691979589243735, s = 0.035733574154106188281; box half width 1e-10; NT 600/500; prec 1024; mutations []
+[   31 s] planted z_0 = (r 1.0790000000000000000, s 0.034611275755305308509), target G0(z_0) = ([+/- 1.02e-303], [0.00750 +/- 3.22e-6]); centre moved to r 1.0790000000300000000
+[   38 s] equilibrium residuals at the centre: P_s [2.83e-304 +/- 4.84e-307], P_0 [1.37e-309 +/- 6.34e-313]; |G0(z_c) - tau| = [3.01e-11 +/- 4.21e-14], [5.56e-10 +/- 5.68e-15]; det DG0 = [7.0819 +/- 1.41e-5]
+[   53 s] DG0(z_c) against central differences at the production size: largest relative difference 1.98e-76 (step 1e-40, 1024 bits; entries [-1.04139 +/- 1.79e-6], [0.366580 +/- 2.14e-7], [-18.5049 +/- 3.23e-5], [-0.286543 +/- 3.91e-8])
+[   59 s] P_s: eigenvalues mu = [0.64839 +/- 5.47e-6], nu = [2.14467 +/- 3.13e-6] over the box; equilibrium residual over the box ([+/- 2.34e-6], [+/- 6.64e-8]), d/dr ([+/- 3.47e-5], [+/- 8.33e-7]) contains 0: True
+[   59 s] P_0: eigenvalues mu = [-0.080000000 +/- 3e-13], nu = [0.12000000 +/- 3e-13] over the box; equilibrium residual over the box (0, [+/- 4.01e-11]), d/dr (0, [+/- 1.29e-308]) contains 0: True
+[   59 s] P_s: n = ([32.3 +/- 0.0122], [0.0975 +/- 2.82e-5]), E_norm [2.86e-51 +/- 4.06e-54], M_tail [0.00258 +/- 5.43e-7], Lipschitz [6.73 +/- 2.94e-3], kappa [0.0174 +/- 2.54e-5] closes True, delta [1.47e-53 +/- 3.98e-56]
+[   59 s] P_0: n = ([0.133 +/- 2.56e-4], [0.0378 +/- 4.32e-5]), E_norm [5.20e-62 +/- 4.33e-66], M_tail [0.0251 +/- 3.22e-5], Lipschitz [0.481 +/- 3.05e-4], kappa [0.0121 +/- 3.48e-5] closes True, delta [2.61e-63 +/- 3.16e-66]
+[   59 s] P_s: M_tail 0.00258054 >= |(j0 mu - J)^-1|_theta at the centre, j0 = NT + 1: 0.00258054: True
+[   59 s] P_0: M_tail 0.0250679 >= |(j0 mu - J)^-1|_theta at the centre, j0 = NT + 1: 0.0250674: True
+[   59 s] remainder bounds B = ([6.41e-57 +/- 6.10e-61], [1.47e-55 +/- 3.98e-58])
+[   59 s] Krawczyk step on a planted G with a zero displaced by 0.99 |A| B: zero at 0.990 of |A| B in component 0: in K True; zero at 0.990 of |A| B in component 1: in K True
+[   84 s] honesty P_s: measured tail 4.33e-54 <= eps0/(1 - kappa) 7.50e-54 (<= delta 1.47e-53): True
+[   84 s] honesty P_0: measured tail 1.30e-63 <= eps0/(1 - kappa) 1.32e-63 (<= delta 2.61e-63): True
+[   84 s] honesty G: |G_2NT - G_NT|(z_c) = ([1.43e-57 +/- 9.92e-61], [1.04e-56 +/- 4.43e-60]) <= B: [True, True]
+[   84 s] planted point: measured eps(z_0) = G_2NT - G_NT = ([1.43e-57 +/- 9.91e-61], [1.04e-56 +/- 4.42e-60]); B >= |eps|: [True, True]; ratios B/|eps| = (4.49, 14.2)
+[   84 s] K(Z): r in 1.0790000000000  radius [6.51e-14 +/- 2.66e-17]; s radius [3.48e-13 +/- 3.65e-16]; closes: True
+[   96 s] round 2: centre moved to the middle of K, box half width [5.21e-13 +/- 4.54e-16]; K(Z): r radius [1.77e-18 +/- 4.86e-21], closes True
+[  109 s] round 3: centre moved to the middle of K, box half width [1.41e-17 +/- 2.96e-20]; K(Z): r radius [1.30e-27 +/- 4.02e-30], closes True
+[  121 s] round 4: centre moved to the middle of K, box half width [1.04e-26 +/- 2.72e-29]; K(Z): r radius [6.98e-46 +/- 4.61e-49], closes True
+[  134 s] round 5: centre moved to the middle of K, box half width [5.59e-45 +/- 3.97e-49]; K(Z): r radius [7.89e-57 +/- 9.46e-61], closes True
+[  146 s] round 6: centre moved to the middle of K, box half width [5.76e-56 +/- 3.36e-59]; K(Z): r radius [7.89e-57 +/- 9.46e-61], closes True
+[  146 s] RESULT: r in [1.078999999999999999999999999999999999999999999999999999991515, 1.079000000000000000000000000000000000000000000000000000007294]  width 1.58e-56
+[  146 s]         s in [0.0346112757553053085093791602441205734095, 0.0346112757553053085093791602441205734096]
+[  146 s] table value 1.0794043933145569197958924 inside the enclosure: False; enclosure rounds to the table's 25 digits: False; enclosure centre - table = -0.000404
+[  146 s] planted z_0 in the enclosure: True
+[  146 s] truncation limit: |A| B = ([7.89e-57 +/- 9.46e-61]) in r; delta_P_s [1.47e-53 +/- 3.98e-56], delta_P_0 [2.61e-63 +/- 3.16e-66]
+RESULT: PASS
+exit 0

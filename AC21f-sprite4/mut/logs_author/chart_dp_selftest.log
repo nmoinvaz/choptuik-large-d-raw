@@ -1,0 +1,27 @@
+selftest: model identities and cross-checks
+  S1a pushforward vs shoot_mp.F (both charts): FAIL - largest relative defect 0.00264 (40 random points, both charts) [0 s]
+  S1b P_s: F = 0, D_Z = 0, equals shoot_mp.P_s: PASS - F(P_s) <= 0, D_Z(P_s) <= 0, |P_s - shoot_mp.P_s| <= 6.53e-60 (8 values of r) [0 s]
+  S1c sympy: chart identities and P_s residuals: PASS - chart identities True, True; P_s residuals reduce to [0, 0, 0] [0 s]
+  S2a curves invariant under shoot_mp's original field: FAIL - exception TypeError: no ordering relation is defined for complex numbers [2 s]
+  S2c matching function vanishes at the table's r (shoot_mp bisection): FAIL - at r = 1.0794043933145569197958924: s = 0.0347140866571697, |g1| = 1.21e+75, |g2| = 6.99e+71 (must be < 1e-23) [9 s]
+  S3 Jacobian (dual numbers) vs central differences: PASS - largest relative difference 3.25e-73 (step 1e-40, 1024 bits; entries [3.04529e+84 +/- 8.12e+77], [-3.30759e+85 +/- 6.35e+78], [-1.74116e+81 +/- 2.76e+75], [1.91145e+82 +/- 4.16e+75]) [24 s]
+  S4 planted manifold (exact slow manifold of a conjugated linear field): PASS - max |a_j - exact| = 1.00e-306, delta = 0, closes True [24 s]
+  S5 the contraction refuses at NT = 20: PASS - NT = 20 at R = [5.60 +/- 3e-7]: kappa = [0.590 +/- 3.45e-4] (closes: False; must be False) [24 s]
+  S7 measured tail below the certified delta: FAIL - P_s: measured tail 1.70e-13 <= delta 3.36e-13 (ratio delta/measured 1.98); P_0: measured tail 5.37e+49 <= delta 1.17e+92 (ratio delta/measured 2.17e+42) [26 s]
+  S8 Krawczyk step contains a planted zero displaced by 0.99 |A| B: PASS - zero at 0.990 of |A| B in component 0: in K True; zero at 0.990 of |A| B in component 1: in K True [26 s]
+  S9 eigenvalue order: P_s 0 < mu < nu, P_0 mu < 0 < nu: PASS - P_s mu = [0.64471493 +/- 3.94e-9], nu = [2.1424273 +/- 1.96e-8]; P_0 mu = [-0.040000000 +/- 3e-14], nu = [0.12000000 +/- 3e-13] [26 s]
+  S10 evaluation outside |u| <= R is refused: PASS - |u| = R accepted; 1.001 R refused (P_s: evaluation point [5.6056000 +/- 3e-12] is outside the disc of the norm, R = [5.6000000 +/- 3e-12]) [26 s]
+selftest: controls (each mutation must make its check FAIL)
+  S6 mutation dual_r: PASS (a control: it must fail under the mutation) - largest relative difference 2.57e+23 (step 1e-40, 1024 bits; entries [1.18451e+61 +/- 2.20e+55], [-3.30759e+85 +/- 6.35e+78], [-9.39392e+57 +/- 2.52e+51], [1.91145e+82 +/- 4.16e+75]) [47 s]
+  S6 mutation dual_div: FAIL (a control: it must fail under the mutation) - largest relative difference 3.25e-73 (step 1e-40, 1024 bits; entries [3.04529e+84 +/- 8.12e+77], [-3.30759e+85 +/- 6.35e+78], [-1.74116e+81 +/- 2.76e+75], [1.91145e+82 +/- 4.16e+75]) [62 s]
+  S6 mutation ode_c2: PASS (a control: it must fail under the mutation) - largest relative defect 0.00462 (40 random points, both charts) [62 s]
+  S6 mutation ode_FTa: PASS (a control: it must fail under the mutation) - largest relative defect 0.103 (40 random points, both charts) [62 s]
+  S6 mutation chart_dp: PASS (a control: it must fail under the mutation) - largest relative defect 0.00264 (40 random points, both charts) [62 s]
+  S6 mutation ode_c1: PASS (a control: it must fail under the mutation) - largest relative defect 1.01 (40 random points, both charts) [62 s]
+  S6 mutation planted_c2: PASS (a control: it must fail under the mutation) - max |a_j - exact| = 0.0178, delta = 0, closes True [62 s]
+  S6 mutation k_noB: PASS (a control: it must fail under the mutation) - zero at 0.990 of |A| B in component 0: in K False; zero at 0.990 of |A| B in component 1: in K False [62 s]
+  S6 mutation k_sign: PASS (a control: it must fail under the mutation) - zero at 0.990 of |A| B in component 0: in K False; zero at 0.990 of |A| B in component 1: in K False [62 s]
+  S6 mutation slowfast: PASS (a control: it must fail under the mutation) - exception CertError: P_s: eigenvalues (mu, nu) = ([2.1424 +/- 2.74e-5], [0.64471 +/- 4.93e-6]) are not in the required order (0 < mu < nu); the curve is not the slow / stable one [62 s]
+  S6 mutation match_p: PASS (a control: it must fail under the mutation) - at r = 1.0794043933145569197958924: s = 0.0347140866571697, |g1| = 1.21e+75, |g2| = 6.99e+71 (must be < 1e-23) [68 s]
+selftest: FAIL (18/23 items)
+exit 1

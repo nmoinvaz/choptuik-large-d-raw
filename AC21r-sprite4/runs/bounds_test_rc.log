@@ -1,0 +1,34 @@
+  const term of dN11 9.2502e-80 (must be ~0)
+  const term of dN12 -8.2484e-79 (must be ~0)
+  const term of dN21 -3.0e-82 (must be ~0)
+  const term of dN22 3.2865e-80 (must be ~0)
+=== slow side P_s: NT 600, R 5.6, theta 100, r = 1.079404393314556919795892437350991368813
+quantity                                         mine (true)     code bound  bound/true
+n1                                                 31.390125    31.39012483         1.0
+n2                                               0.093885687   0.0938856868         1.0
+||J||_theta                                        2.1712854    2.171285428         1.0
+M (true max_j>NT of ||(j mu-J)^-1||)            0.0025953634   0.0025953641         1.0
+M (formula 1/((NT+1)|mu|-||J||))                0.0025953642   0.0025953641         1.0
+E_norm                                         9.0343311e-54   9.034331056e         1.0
+Lipschitz (derivative norm at h=0)                 5.9022374    6.526423591     1.10575
+delta (true tail ||h||_R)                      2.3507765e-56   4.689475800e     1.99486
+recursion residual max_j<=NT |F(x_eq+P)_j - mu j a_j| = 6.9264e-80 ; tail of true series beyond 2NT: 1.6814e-113
+kappa_true = M_true*L0 = 0.015318  code kappa 0.016938  2*M*E = 4.6895e-56 (delta_true must be <= code delta)
+  const term of d12 0.0
+  const term of d21 0.0
+=== P_0 side: NT 500, R 0.036, theta 1
+quantity                                         mine (true)     code bound  bound/true
+n1                                                0.13232083   0.1323208328         1.0
+n2                                               0.037954118   0.0379541175         1.0
+||J||_theta                                       0.18874812   0.1887481151         1.0
+M (true max_j>NT of ||(j mu-J)^-1||)             0.025067629   0.0250681528     1.00002
+M (formula)                                      0.025068153   0.0250681528         1.0
+E_norm                                         3.2113445e-62   3.211344529e         1.0
+Lipschitz (derivative norm at h=0)                 0.4793924   0.4793924040         1.0
+delta (true tail ||h||_R)                      8.0578467e-64   1.610049511e     1.99811
+recursion residual (relative) 2.3431e-79 ; tail beyond 2NT 5.7128e-126
+=== epsilon = G_true - G0 at (r_c, s_c), from my series (slow 1500, P0 1250 terms) vs B (printed, rounded up)
+eps1 = 1.0627e-59  B1 = 2.12e-59  margin B1/|eps1| = 1.9949
+eps2 = -5.9817e-70  B2 = 4.69e-58  margin B2/|eps2| = 7.8405e+11
+q_1(u_m) = 47.0320992775  p_0(s_c) = 0.021262074527  T_1 = -0.146237520026
+components: P_s tail in T at u_m: 4.9855e-95  P_s tail in q: 2.3508e-56  P0 tail p: 2.7795e-66  P0 tail T: -5.9817e-70

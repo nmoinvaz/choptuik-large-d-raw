@@ -1,0 +1,18 @@
+[    0 s] python-flint 0.9.0, FLINT 30600, Python 3.14.4
+[    0 s] centre r = 1.07940439331455691979589243735, s = 0.035733574154106188281; box half width 1e-14; NT 600/500; prec 1024; mutations ['ode_c0']
+[    6 s] equilibrium residuals at the centre: P_s [8.59e-299 +/- 2.98e-302], P_0 [1.64e-307 +/- 3.18e-310]; |G0(z_c) - tau| = [0.000248 +/- 2.43e-7], [0.00596 +/- 4.33e-6]; det DG0 = [6.7036 +/- 1.64e-5]
+[   21 s] DG0(z_c) against central differences at the production size: largest relative difference 1.88e-76 (step 1e-40, 1024 bits; entries [-1.01181 +/- 3.30e-6], [0.357680 +/- 4.45e-7], [-17.9415 +/- 2.26e-5], [-0.282943 +/- 2.91e-7])
+[   27 s] P_s: eigenvalues mu = [0.6481 +/- 5.41e-5], nu = [2.1459 +/- 6.12e-5] over the box; equilibrium residual over the box ([+/- 5.44e-5], [+/- 1.01e-6]), d/dr ([+/- 0.0113], [+/- 2.10e-4]) contains 0: True
+[   27 s] P_0: eigenvalues mu = [-0.080000000 +/- 3e-13], nu = [0.12000000 +/- 3e-13] over the box; equilibrium residual over the box (0, [+/- 5.13e-13]), d/dr (0, [+/- 1.37e-306]) contains 0: True
+[   27 s] P_s: n = ([32.6 +/- 4.61e-4], [0.103 +/- 1.14e-4]), E_norm [3.43e-48 +/- 4.22e-51], M_tail [0.00258 +/- 1.71e-6], Lipschitz [6.87 +/- 3.16e-3], kappa [0.0177 +/- 2.82e-5] closes True, delta [1.77e-50 +/- 1.13e-53]
+[   27 s] P_0: n = ([0.133 +/- 1.93e-4], [0.0380 +/- 2.03e-5]), E_norm [5.97e-62 +/- 3.26e-65], M_tail [0.0251 +/- 3.19e-5], Lipschitz [0.482 +/- 2.36e-4], kappa [0.0121 +/- 2.31e-5] closes True, delta [2.99e-63 +/- 4.77e-66]
+[   27 s] P_s: M_tail 0.00258170 >= |(j0 mu - J)^-1|_theta at the centre, j0 = NT + 1: 0.00258161: True
+[   27 s] P_0: M_tail 0.0250682 >= |(j0 mu - J)^-1|_theta at the centre, j0 = NT + 1: 0.0250676: True
+[   27 s] remainder bounds B = ([8.02e-54 +/- 4.76e-57], [1.77e-52 +/- 1.13e-55])
+[   27 s] Krawczyk step on a planted G with a zero displaced by 0.99 |A| B: zero at 0.990 of |A| B in component 0: in K True; zero at 0.990 of |A| B in component 1: in K True
+[   52 s] honesty P_s: measured tail 9.06e-55 <= eps0/(1 - kappa) 9.00e-51 (<= delta 1.77e-50): True
+[   52 s] honesty P_0: measured tail 1.50e-63 <= eps0/(1 - kappa) 1.52e-63 (<= delta 2.99e-63): True
+[   52 s] honesty G: |G_2NT - G_NT|(z_c) = ([3.19e-58 +/- 2.56e-61], [1.84e-57 +/- 2.93e-60]) <= B: [True, True]
+[   52 s] K(Z): r in 1.07973308601997  radius [2.74e-15 +/- 3.29e-18]; s radius [1.45e-14 +/- 5.39e-18]; closes: False
+RESULT: FAIL
+exit 1

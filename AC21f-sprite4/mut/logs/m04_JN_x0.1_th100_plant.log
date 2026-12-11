@@ -1,0 +1,13 @@
+[    0 s] python-flint 0.9.0, FLINT 30600, Python 3.14.4
+[    0 s] centre r = 1.07940439331455691979589243735, s = 0.035733574154106188281; box half width 1e-10; NT 600/500; prec 1024; mutations []
+[   32 s] planted z_0 = (r 1.0790000000000000000, s 0.034611275755305308509), target G0(z_0) = ([+/- 1.02e-303], [0.00750 +/- 3.22e-6]); centre moved to r 1.0790000000300000000
+[   38 s] equilibrium residuals at the centre: P_s [2.83e-304 +/- 4.84e-307], P_0 [1.37e-309 +/- 6.34e-313]; |G0(z_c) - tau| = [3.01e-11 +/- 4.21e-14], [5.56e-10 +/- 5.68e-15]; det DG0 = [7.0819 +/- 1.41e-5]
+[   53 s] DG0(z_c) against central differences at the production size: largest relative difference 1.98e-76 (step 1e-40, 1024 bits; entries [-1.04139 +/- 1.79e-6], [0.366580 +/- 2.14e-7], [-18.5049 +/- 3.23e-5], [-0.286543 +/- 3.91e-8])
+[   60 s] P_s: eigenvalues mu = [0.64839 +/- 5.47e-6], nu = [2.14467 +/- 3.13e-6] over the box; equilibrium residual over the box ([+/- 2.34e-6], [+/- 6.64e-8]), d/dr ([+/- 3.47e-5], [+/- 8.33e-7]) contains 0: True
+[   60 s] P_0: eigenvalues mu = [-0.080000000 +/- 3e-13], nu = [0.12000000 +/- 3e-13] over the box; equilibrium residual over the box (0, [+/- 4.01e-11]), d/dr (0, [+/- 1.29e-308]) contains 0: True
+[   60 s] P_s: n = ([32.3 +/- 0.0122], [0.0975 +/- 2.82e-5]), E_norm [2.86e-51 +/- 4.06e-54], M_tail [0.00257 +/- 2.40e-6], Lipschitz [6.73 +/- 2.94e-3], kappa [0.0173 +/- 1.25e-5] closes True, delta [1.47e-53 +/- 3.42e-56]
+[   60 s] P_0: n = ([0.133 +/- 2.56e-4], [0.0378 +/- 4.32e-5]), E_norm [5.20e-62 +/- 4.33e-66], M_tail [0.0250 +/- 3.82e-5], Lipschitz [0.481 +/- 3.05e-4], kappa [0.0120 +/- 1.43e-5] closes True, delta [2.60e-63 +/- 4.19e-66]
+[   60 s] P_s: M_tail 0.00256761 >= |(j0 mu - J)^-1|_theta at the centre, j0 = NT + 1: 0.00258054: False
+[   60 s] FAIL: M_tail is below the norm of the tail operator at j0 = NT + 1
+RESULT: FAIL
+exit 1

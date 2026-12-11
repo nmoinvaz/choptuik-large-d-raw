@@ -1,0 +1,23 @@
+[    0 s] python-flint 0.9.0, FLINT 30600, Python 3.14.4
+[    0 s] centre r = 1.07940439331455691979589243735, s = 0.035733574154106188281; box half width 1e-14; NT 600/500; prec 1024; mutations ['planted_c2']
+[    6 s] equilibrium residuals at the centre: P_s [3.71e-304 +/- 4.79e-307], P_0 [1.55e-309 +/- 2.05e-312]; |G0(z_c) - tau| = [3.83e-150 +/- 8.91e-154], [6.72e-149 +/- 3.83e-152]; det DG0 = [6.3908 +/- 1.62e-5]
+[   21 s] DG0(z_c) against central differences at the production size: largest relative difference 1.66e-76 (step 1e-40, 1024 bits; entries [-0.971734 +/- 6.77e-8], [0.358095 +/- 3.70e-7], [-17.0782 +/- 3.08e-5], [-0.283198 +/- 2.57e-7])
+[   27 s] P_s: eigenvalues mu = [0.64471493 +/- 3.94e-9], nu = [2.1424273 +/- 1.96e-8] over the box; equilibrium residual over the box ([+/- 2.34e-10], [+/- 6.64e-12]), d/dr ([+/- 3.48e-9], [+/- 8.35e-11]) contains 0: True
+[   27 s] P_0: eigenvalues mu = [-0.080000000 +/- 3e-13], nu = [0.12000000 +/- 3e-13] over the box; equilibrium residual over the box (0, [+/- 4.01e-15]), d/dr (0, [+/- 1.29e-308]) contains 0: True
+[   27 s] P_s: n = ([31.4 +/- 9.88e-3], [0.0939 +/- 1.44e-5]), E_norm [9.03e-54 +/- 4.68e-57], M_tail [0.00260 +/- 4.64e-6], Lipschitz [6.53 +/- 3.58e-3], kappa [0.0169 +/- 3.85e-5] closes True, delta [4.69e-56 +/- 3.45e-60]
+[   27 s] P_0: n = ([0.132 +/- 3.21e-4], [0.0380 +/- 4.59e-5]), E_norm [3.21e-62 +/- 1.35e-65], M_tail [0.0251 +/- 3.19e-5], Lipschitz [0.479 +/- 3.93e-4], kappa [0.0120 +/- 1.75e-5] closes True, delta [1.61e-63 +/- 4.97e-68]
+[   27 s] P_s: M_tail 0.00259536 >= |(j0 mu - J)^-1|_theta at the centre, j0 = NT + 1: 0.00259536: True
+[   27 s] P_0: M_tail 0.0250682 >= |(j0 mu - J)^-1|_theta at the centre, j0 = NT + 1: 0.0250676: True
+[   27 s] remainder bounds B = ([2.12e-59 +/- 2.42e-63], [4.69e-58 +/- 3.29e-62])
+[   27 s] Krawczyk step on a planted G with a zero displaced by 0.99 |A| B: zero at 0.990 of |A| B in component 0: in K True; zero at 0.990 of |A| B in component 1: in K True
+[   52 s] honesty P_s: measured tail 2.35e-56 <= eps0/(1 - kappa) 2.39e-56 (<= delta 4.69e-56): True
+[   52 s] honesty P_0: measured tail 8.06e-64 <= eps0/(1 - kappa) 8.15e-64 (<= delta 1.61e-63): True
+[   52 s] honesty G: |G_2NT - G_NT|(z_c) = ([1.06e-59 +/- 2.73e-62], [5.98e-70 +/- 1.75e-73]) <= B: [True, True]
+[   52 s] K(Z): r in 1.0794043933145569198  radius [6.79e-21 +/- 1.22e-24]; s radius [3.47e-20 +/- 4.74e-23]; closes: True
+[   64 s] round 2: centre moved to the middle of K, box half width [5.21e-20 +/- 2.11e-23]; K(Z): r radius [1.84e-31 +/- 4.91e-34], closes True
+[   64 s] RESULT: r in [1.079404393314556919795892437350806878505078855891231889705743, 1.079404393314556919795892437351175859120387001359723036828834]  width 3.69e-31
+[   64 s]         s in [0.0357335741541061882806988615748299638668, 0.0357335741541061882806988615767178596571]
+[   64 s] table value 1.0794043933145569197958924 inside the enclosure: False; enclosure rounds to the table's 25 digits: True; enclosure centre - table = 3.74e-26
+[   64 s] truncation limit: |A| B = ([2.72e-59 +/- 1.71e-62]) in r; delta_P_s [4.69e-56 +/- 3.45e-60], delta_P_0 [1.61e-63 +/- 4.97e-68]
+RESULT: PASS
+exit 0

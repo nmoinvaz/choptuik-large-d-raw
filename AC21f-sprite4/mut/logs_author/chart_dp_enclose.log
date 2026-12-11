@@ -1,0 +1,12 @@
+[    0 s] python-flint 0.9.0, FLINT 30600, Python 3.14.4
+[    0 s] centre r = 1.07940439331455691979589243735, s = 0.035733574154106188281; box half width 1e-14; NT 600/500; prec 1024; mutations ['chart_dp']
+[    6 s] equilibrium residuals at the centre: P_s [3.71e-304 +/- 4.79e-307], P_0 [1.55e-309 +/- 2.05e-312]; |G0(z_c) - tau| = [2.36e+81 +/- 1.93e+78], [1.36e+78 +/- 4.96e+75]; det DG0 = [6.1866e+164 +/- 2.37e+159]
+[   21 s] DG0(z_c) against central differences at the production size: largest relative difference 3.25e-73 (step 1e-40, 1024 bits; entries [3.04529e+84 +/- 8.12e+77], [-3.30759e+85 +/- 6.35e+78], [-1.74116e+81 +/- 2.76e+75], [1.91145e+82 +/- 4.16e+75])
+[   27 s] P_s: eigenvalues mu = [0.64471493 +/- 3.94e-9], nu = [2.1424273 +/- 1.96e-8] over the box; equilibrium residual over the box ([+/- 2.34e-10], [+/- 6.64e-12]), d/dr ([+/- 3.48e-9], [+/- 8.35e-11]) contains 0: True
+[   27 s] P_0: eigenvalues mu = [-0.040000000 +/- 3e-14], nu = [0.12000000 +/- 3e-13] over the box; equilibrium residual over the box (0, [+/- 4.01e-15]), d/dr (0, [+/- 1.29e-308]) contains 0: True
+[   27 s] P_s: n = ([31.4 +/- 9.88e-3], [0.0939 +/- 1.44e-5]), E_norm [9.03e-54 +/- 4.68e-57], M_tail [0.00260 +/- 4.64e-6], Lipschitz [6.53 +/- 3.58e-3], kappa [0.0169 +/- 3.85e-5] closes True, delta [4.69e-56 +/- 3.45e-60]
+[   27 s] P_0: n = ([5.03e+83 +/- 2.54e+80], [2.93e+80 +/- 5.30e+75]), E_norm [6.09e+328 +/- 6.31e+324], M_tail [0.0503 +/- 2.67e-5], Lipschitz [1.97e+984 +/- 3.88e+981], kappa [9.92e+982 +/- 3.33e+979] closes False, delta [6.12e+327 +/- 2.67e+324]
+[   27 s]   closes needs: kappa <= 1/2 and eps0 + kappa delta <= delta (False)
+[   27 s] FAIL: a contraction does not close
+RESULT: FAIL
+exit 1
