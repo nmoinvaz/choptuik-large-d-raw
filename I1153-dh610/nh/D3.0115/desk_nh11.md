@@ -22,3 +22,12 @@ call time (calls 2, 3), own plan; its build quantities all hit.
 8. Time: 1195 s per call (1160 to 1235; 1184, 1222, 1202, 1199 at 3.0120), so 4 calls end 80 min after the start. The replan: 1 call ending at the floor, |F| 5e-28 (1e-28 to 2e-27), Delta moving by under 1e-29.
 9. Local exponent L at the midpoint 3.01175 (neighbouring points 3.0120 and 3.0115): formula_L(3.01175) = 0.089484 (computed); measured gaps (L minus formula) at 3.01275, 3.01225: -0.004063, -0.004329
    (widening 247, 266; 3.0120's L at 3.01225 0.086859, predicted 0.08686: hit), so -0.004614 (-0.00459 to -0.00464; widening 285) at 3.01175: **L 0.08487 (0.08484 to 0.08489)**.
+
+## Build, measured (01:03 UTC; `run.out`, `nh3115_build.out`, `nh3115p_build.out`; hp rev b0688f8c)
+
+Controls: sign rc 1, zero rc 1 (1: hit); plain parabola rc 0 with |F| 4.954e+09 (3e9, 2e8 to 1e11: hit). HOLD pass, Delta0 2.0879733996114059368902377675765758324061246935873 bit for bit the plain parabola's
+(2.08797339961140594: hit); 640 unknowns changed, all in m_h and a_h, max change 8.253e-03 (8.6e-3, 7.6e-3 to 9.6e-3: hit). B1 and B2 pass, model margin 5.9574e-04 (5.90e-4, 5.80e-4 to 5.98e-4: hit)
+at xi 0.00970 (0.00973, 0.00965 to 0.00982: hit), theta index 71 (71 or 72: hit), min(c-x) -2.3130e-03 (-2.311e-3, -2.29e-3 to -2.33e-3: hit); B2 difference 7.5e-10.
+Plan on the predicted state 1765 steps (1714, 1620 to 1780: hit, near the top; the own plan of the converged state follows the replan). Start |F| 9.708e-03 (7.9e-3, 7.3e-3 to 8.7e-3: **missed**, 1.0e-3 above the top;
+3.0125 missed it by 1e-5 below, 3.0120 hit); K3 = 1.294e7 (1.05e7, 9.7e6 to 1.15e7: **missed**, same quantity; 9.85e6, 1.0175e7 before, +27% now). Gate 1.5e-2: pass, at 65% of it.
+Two-in-a-row check: start |F| hit at 3.0120, so this is one miss; not a stop. Pilot started 01:04 UTC (unit i1153nh11p, hard stop 07:04 UTC).

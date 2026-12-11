@@ -53,3 +53,10 @@ call time 1190 s (1160 to 1230; calls 1184, 1222, 1202); then the replan: 1 call
 Call 4 (00:22:52): |F| 3.28e-26 (3e-26, 1e-27 to 1e-24: hit), converged at call 4 (p 0.95: hit), Delta unchanged (-8.9e-17 in the f64 part), call time 1199 s (1160 to 1230: hit). Pilot 23:01:38 to 00:22:59 UTC, 4 calls,
 4881 s, the floor rule did not fire. Delta 2.0955240729922207874689097378173398038594981680550. The converged state's own plan: 1623 steps (1590, 1575 to 1610: **missed** above, by 13; cost only per t5's 23:01 ruling;
 3.0125's own plan was 1590, 1580 and 1584 before): the replan runs on those 1623.
+
+## Replan, measured (01:01 UTC; `replan.out`)
+
+Replan 00:22:59 to 01:01:41 UTC on the 1623-step own plan: 2 calls, 2321 s. |F| 3.28e-26 -> 2.12e-28 (cut 155, so no floor stop) -> 9.39e-29 (cut 2.3: the residual floor). Prediction 8: 1 call ending at the floor
+|F| 5e-28 (1e-28 to 2e-27): the floor 9.39e-29 is **below the range's bottom** (by 6%), and it took 2 calls, not 1; Delta moved by -1.65e-28 (under 1e-29: **missed**; 3.0125 moved -5.0e-30). Delta after the replan
+2.0955240729922207874689097376522706594420014477726. The cause is that call 4's |F| 3.28e-26 was 11x 3.0125's 2.97e-27, so the replan on a plan 128 steps different from the pilot's had more to remove. First miss of each of
+these three quantities (3.0125 and 3.0130 hit); not a stop. Own plan 1623 (above).
