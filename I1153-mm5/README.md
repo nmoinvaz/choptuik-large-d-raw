@@ -622,3 +622,38 @@ Not established:
 - Where in x these vectors live; the harmonic spread (k 83 to 341) says nothing about position.
 - Whether a weaker band-edge direction exists at M 512 beyond the 8 vectors: its sigma would be 1e-7 or above by the series, and sigma_8 is 1.97e-7, so the 8 vectors do not include a band-edge one at all; the band-edge family at M 512 has not been seen.
 - The jvp test shows plan convergence only for the span of the asked run's x_1..4 (an upper bound, see k8).
+
+## Order (k10): a second state at M 512 gives sigma_1 9.7e-9 with other vectors: AMBIGUOUS by the rule (#1217; 13:28 to 14:56 UTC)
+
+Predictions pushed first (f36b425e2, `desk/pred_k10.md`, scored at its end). State: k4's (c) (`states/seed_rn_D3.0220_M384.npz`, D 3.0220) resampled exactly to M 512 (`states/k10_c_D3.0220_M512.npz`, `tools/build_seed_nh.py`; selftest 5.2e-16, mutations 1 and 2 exit 1). Correction to the order's premise: (c) is not converged at M 384. It is the converged M 320 state (b) resampled, |F|_2 1.7e-3 at M 384, so its harmonics above 320 are zero; (a)'s M 512 resample has zero harmonics above 384. Same D, chart and plan class as (a), so the vectors are comparable. |F|_2 at M 512 on the asked plan 1.9396e-3 (0 non-finite; the stored plan has 14336 non-finite, as for (a)). Run: `tools/run_weak_k10.sh` (`weak_dir.py --plan asked --w 8 --threads 14`, then `tools/k9_cross.py`), alone, 14 threads. Overlap: `tools/k10_overlap.py`.
+
+| | (a) resampled from M 384 (k9) | (c) resampled from M 320 (k10) |
+|---|---|---|
+| zero harmonics | 385..511 | 321..511 |
+| \|F\|_2 asked plan | 4.444e-4 | 1.9396e-3 |
+| asked plan steps (bisected) | 5022 (10044) | 4472 (8944) |
+| sigma_exact 1..4 | 2.879e-9, 3.609e-9, 1.623e-8, 2.033e-8 | 9.717e-9, 1.549e-8, 8.583e-8, 1.546e-7 |
+| sigma_5..8 | 8.65e-8, 1.46e-7, 1.91e-7, 1.97e-7 | 1.675e-7, 2.007e-7, 2.086e-7, 2.284e-7 |
+| x_1 centre, odd; median k / M | yes; 293 / 512 = 0.57 | yes; 423 / 512 = 0.83 |
+| x_2, x_3, x_4 median k / M | 0.58, 0.48, 0.49 | 0.85, 0.31, 0.87 |
+| bisect / asked - 1 (sigma_1..4) | 1e-14 | 3e-14 |
+| f64 step, weak_dir wall | 3712 s, 4650 s | 3310 s, 4114 s |
+| peak RSS (total, sampled) | 2.2 GB | 4.1 GB |
+
+Overlap of the weakest vectors (columns normalized, rows (a), columns (c); `out/weak/k10_overlap_a_c_M512.json`):
+
+| | x_1(c) | x_2(c) | x_3(c) | x_4(c) |
+|---|---|---|---|---|
+| x_1(a) | 0.108 | 0.212 | 0.006 | 0.062 |
+| x_2(a) | 0.160 | 0.121 | 0.149 | 0.010 |
+| x_3(a) | 0.060 | 0.106 | 0.327 | 0.268 |
+| x_4(a) | 0.073 | 0.008 | 0.199 | 0.208 |
+
+Principal cosines of the 2-vector subspaces 0.304, 0.069; of the 4-vector subspaces 0.461, 0.329, 0.286, 0.040 (the two-vector figure is outside t5's rule; I added it because sigma_1 and sigma_2 of (a) are 25% apart). Controls: weak_dir (a), (b) pass; k9_cross reproduces the run and the random vector is large; overlap: A with A is 1 to 7e-14, a random vector against x_1 is 6e-4, `--mutate` exits 1.
+
+Rule (t5's, written before): OPERATOR needs sigma_1 <= 1e-8, centre odd, median k/M of 0.3 to 0.7 and overlap >= 0.9; STATE needs sigma_1 >= 1e-7 with median k/M >= 0.9. Result: sigma_1 9.717e-9 and centre odd pass, median k/M of x_1 0.83 and the overlap 0.108 fail, and sigma_1 is far from 1e-7. Verdict AMBIGUOUS, as ordered stopped there: the M 448 run (OPERATOR branch) and the Newton on (a) at M 512 (STATE branch) were not started.
+
+What the data say, and what they do not:
+- Both M 512 states have sigma_1 below 1e-8, 14 to 48 times below the M 384 value (1.377e-7), and all eight weakest vectors of both are in the centre block, odd. So the drop is not specific to the (a) state; sigma_1 changes by 3.4 times between the two states and the whole low part of the spectrum (sigma_3: 1.6e-8 against 8.6e-8) moves with the state.
+- The vectors are not shared: x_1(a) has overlap 0.11 with x_1(c), and the 4-subspaces have a largest principal cosine of 0.46. Either the weak space at M 512 is larger than the 8 vectors (so each run's Rayleigh-Ritz picks another part of it), or the weak vectors depend on the state. Eight vectors do not decide that.
+- Not tested: a converged state at M 512 (no Newton run), and M between 384 and 512 (M 448). The (c) vectors' energy at k >= 0.9375 M is 3% to 43%, against 1e-5 to 3% for (a)'s, so (c)'s weakest vectors reach the zero-padded harmonics more (those above 320); I do not know whether that is the cause of the difference in sigma_1.
