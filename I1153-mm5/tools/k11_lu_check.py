@@ -1,6 +1,6 @@
 """Accuracy of a weak_dir run's f64 LU step by the exact jvp: r = J dz + F (dz and F from the run's _X.npz), relative to |F|.
     python k11_lu_check.py STATE X.npz OUT.json [--kfreeze K] [--threads N] [--mutate]
-The state's asked plan (as weak_dir.py --plan asked). A solve that is accurate gives |r| / |F| near 1e-8 or below; one at its noise floor
+The state's stored plan unless --plan asked (as weak_dir.py). A solve that is accurate gives |r| / |F| near 1e-8 or below; one at its noise floor
 gives order 1. Controls: J is linear (|J 0.01 dz| = 0.01 |J dz|); --mutate checks 1.01 dz instead, which on an accurate solve raises |r| / |F| from ~0 to ~0.01."""
 import json
 import os
@@ -24,8 +24,11 @@ M, K = int(meta["M"]), len(meta["nodes"])
 ch = pilot.Chart(zh, zl, meta, thr, 0.00145, 5.5, 0, 1e-30, 0.05, segs_t, iv, log)
 ch.replan(zh, zl, 1e-30, 0.05)
 s = ch.s
-plan = [list(g) for g in s.plan(zh, zl, 1e-30, 0.05)]
-s.set_segs(plan)
+if "--plan" in A and A[A.index("--plan") + 1] == "asked":   # default: the state's stored plan, as weak_dir.py
+    plan = [list(g) for g in s.plan(zh, zl, 1e-30, 0.05)]
+    s.set_segs(plan)
+else:
+    plan = ch.segs
 n = len(zh)
 d = np.load(xnpz)
 dz, F = d["dz"], d["F"]
