@@ -556,7 +556,7 @@ Correction to k6: the plan `weak_dir.py` runs on is the state's plan after `Char
 | LU pivots min..max | 3.890115207245e-5 .. 27.86914711737 | 3.890115207245e-5 .. 27.86914711737 (equal to 13 digits) |
 | sigma_exact 1..4 | 8.33e-13, 8.25e-13, 5.11e-11, 5.13e-11 | 1.377e-7, 1.393e-7, 1.697e-7, 1.701e-7 |
 | sigma_exact 5..8 | 6.10e-10, 6.13e-10, 4.72e-9, 4.75e-9 | 2.154e-7, 2.160e-7, 2.835e-7, 2.841e-7 |
-| weakest vector | centre, odd, median k 365..381 (0.95) | centre, odd, 10/50/90% k 365, 377, 381 (median 0.98 M), Delta amplitude 3.7e-13 |
+| weakest vector | centre, odd, median k 365 of 384 (0.95, k4) | centre, odd, 10/50/90% k 365, 377, 381 (median 0.98 M), Delta amplitude 3.7e-13 |
 | controls | pass | pass: exact within 3x of the LU's sigma, random vector 2.1 against 100 sigma_1 |
 
 Cross-check that shares no LU (`tools/k7_cross.py`, double-double `jvp` only; `out/weak/k7_cross_M384.json`): each run's weak vectors under both plans.
