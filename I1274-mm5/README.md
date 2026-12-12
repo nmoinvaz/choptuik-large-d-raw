@@ -63,7 +63,9 @@ Lane A (10 threads) and lane B (8 threads, from 11:03 UTC) by the coordinator's 
 | D 3.043 M 320 | 1.167e-16 | 8.177e-10 | main run done (lane B, 8 threads): lam 6.38654076341244226, 4 steps |
 | D 3.043 M 384 | 9.104e-17 | 4.764e-11 | main run done (lane B, 8 threads): lam 6.38654075970758625, 3 steps, factor 10298 s; gamma(384) - gamma(320) = +9.08e-11 |
 | D 3.0425 M 384 | 9.475e-17 | 5.169e-11 | main run done (lane A, 10 threads): lam 6.40693939700212376, 3 steps, factor 7753 s; gamma(384) - gamma(320) = +1.087e-10 |
-| D 3.0425 M 320 | 1.202e-16 | 9.858e-10 | main run done (lane A, 10 threads, idle for want of a runnable designed-chart state): lam 6.40693940146556180, 3 steps |
+| D 3.0425 M 320 | 1.202e-16 | 9.858e-10 | main run done (lane A, 10 threads): lam 6.40693940146556180, 3 steps, factor 4806 s |
 | D 3.026 M 384, D 3.026 M 320, D 3.02, D 3.015, D 3.011 | none | none | `rii.py` (65bdff00) stops with `StopIteration` at line 191, before any \|F\|: these states are designed charts (`meta['valley']` = [0.005, 0.02], `meta['h']`), and `rii.py` looks for the valley [0.01, 0.02] only |
 
 `check.log` of those five holds the traceback (job rc 1).
+
+D 3.04 against dh170's dense run of the same state (`I1274-dh170`, #1274 comment 7653239305): dense lam 6.5129236738517283914, block 6.512923673851728379051, difference 1.2e-17 (relative 1.9e-18).
