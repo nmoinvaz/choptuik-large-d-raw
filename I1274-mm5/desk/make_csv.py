@@ -20,7 +20,12 @@ def rows(path):
 
 
 out = []
-for f in ["pilot/rii_m128_block"] + sorted(glob.glob("D*/rii_block"), key=lambda p: -float(p.split("/")[0][1:])):
+def order(p):
+    d = p.split("/")[0][1:].split("_M")
+    return (-float(d[0]), int(d[1]) if len(d) > 1 else 0)
+
+
+for f in ["pilot/rii_m128_block"] + sorted(glob.glob("D*/rii_block"), key=order):
     p = os.path.join(HERE, f)
     if not os.path.exists(p):
         continue
@@ -32,7 +37,9 @@ for f in ["pilot/rii_m128_block"] + sorted(glob.glob("D*/rii_block"), key=lambda
         print(f"{f}: no result row (run did not finish)")
         continue
     lam = Decimal(res["lam"])
-    key = "pilot" if f.startswith("pilot") else f"{res['D']:g}"
+    key = "pilot" if f.startswith("pilot") else f"{res['D']:g}_{res['M']}"
+    if key not in SRC:
+        key = f"{res['D']:g}"
     dl = abs(Decimal(repr(steps[-1]["dlam"]))) / lam
     ok = dl <= Decimal("1e-13") and res["residual"] <= 1e-15
     out.append(dict(D=repr(res["D"]), M=res["M"], sigma=res["sigma"], lam=res["lam"], gamma=res["gamma"],

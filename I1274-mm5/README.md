@@ -29,9 +29,41 @@ Code: `feat/tilt-inward` 65bdff00 (`hp/i1274/rii.py --storage block`), worktree 
 | 3.015 | 320 | `I1153-dh610/nh/D3.015/nh3150r_D3.0150_M320.npz` | `ad35af2c33369b18acab2d6664a7ec1855351d23512bfd930b621f1b31535ba8` |
 | 3.011 | 320 | `I1153-dh610/nh/D3.0110/nh3110_D3.0110_M320.npz` | `d77def91611ec20f87d83d56b4106261c142cfcbfe6fcf0baafa2e6ac85c2151` |
 
+Added by the coordinator's orders of 10:00 UTC and 10:50 UTC (the 3.0430 M 320 row first; run after the six above, in this order; folders `D<D>_M<M>/`):
+
+| D | M | raw path | sha256 |
+|---|---|---|---|
+| 3.0430 | 320 | `I1153-dh610/pilot/pilot_D3.0430_M320.npz` | `4ef5c2f20acf792d07ede4f2e215db84535d2cb83c7adbdee30075435a72b01c` |
+| 3.0430 | 384 | `I1153-dh610/pilot/pilot_D3.0430_M384.npz` | `81a5e8f1c76cf5d057ecedad7279fbc2b5d2196c7072c4693018e32169c74d33` |
+| 3.0425 | 384 | `I1153-dh610/pilot/pilot_D3.0425_M384.npz` | `18c5e449f8e1491643dd8cd044bc7df1142bb886313c93b429ffca4be92176ca` |
+| 3.0425 | 320 | `I1153-dh610/pilot/pilot_D3.0425_M320.npz` | `d8b5ca51a3759735fdf5201b1b61fdffc425eb088b13387315164eec0b2bafb5` |
+| 3.0260 | 320 | `I1153-dh610/march/mq_D3.0260_M320.npz` | `d03f87c283b2b2f27ff390e1cb6a9f030bbf0fdf619d8fe6a494182a793f8b42` |
+
+Those five run with `timeout 48h`. SIGMA is the lam of the same D at the other M when it is posted on #1274, else ln lam linear in
+ln(D - 3) through the two nearest readings; the guard is 0.5 (the order says "the 0.5 guard stands"; the first task text says 1.0 for the six
+above, which keep 1.0). Reported: gamma(384) - gamma(320) where both exist.
+
 ## Folders
 
 - `pilot/`: the M' 128 control run.
-- `D<D>/`: the main run of each state (`rii_block.jsonl`, `.log`, `check.log`, `control.log`).
+- `D<D>/`, `D<D>_M<M>/`: the main run of each state (`rii_block` is the jsonl of its rows, `rii_block.log` its log with
+  `time -l`'s peak memory, `check.log`, `control.log`).
 - `desk/`: forecasts, `next_sigma.py`.
 - `gamma_block.csv`: all D.
+
+## Status (2026-12-12 11:20 UTC)
+
+Lane A (10 threads) and lane B (8 threads, from 11:03 UTC) by the coordinator's order of 11:05 UTC.
+
+| state | chart check \|F\| (bar 1e-14) | control \|F\| (bar > 1e-12) | outcome |
+|---|---|---|---|
+| pilot M' 128 | | | pass, lam 6.3317291479938918259 |
+| D 3.04 M 320 | 1.384e-16 | 1.779e-09 | main run done: lam 6.512923673851728379, 8 steps |
+| D 3.03 M 320 | 1.320e-08 | 5.012e-08 | check FAILS; by the coordinator's order (11:15) the state is skipped: p5y was solved on a 2103-step plan, its own plan needs 4922 |
+| D 3.043 M 320 | 1.167e-16 | 8.177e-10 | main run on lane B, started 11:03 UTC |
+| D 3.043 M 384 | 9.104e-17 | 4.764e-11 | check passes, queued on lane B |
+| D 3.0425 M 384 | 9.475e-17 | 5.169e-11 | check passes, queued on lane B |
+| D 3.0425 M 320 | 1.202e-16 | 9.858e-10 | check passes, queued on lane B |
+| D 3.026 M 384, D 3.026 M 320, D 3.02, D 3.015, D 3.011 | none | none | `rii.py` (65bdff00) stops with `StopIteration` at line 191, before any \|F\|: these states are designed charts (`meta['valley']` = [0.005, 0.02], `meta['h']`), and `rii.py` looks for the valley [0.01, 0.02] only |
+
+`check.log` of those five holds the traceback (job rc 1).
