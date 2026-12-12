@@ -34,3 +34,11 @@ Desk checks, no Newton (tools in `tools/`):
 - `desk/fail_tails.md`, `tails.jsonl`, `desk/block_table.txt`: kc 100..300 at both starts: not the centre series.
 - `desk/noise_randomv_*`: random unit v is already nonlinear at h 1e-12 on the M 384 state; the converged M 320 control is linear at 1e-12 only. Uninformative.
 - `desk/plan_check_D3.6_M256.*`, `desk/plan_check_D3.25_M384.*`: F under two plans differs by 3e-29 and 2e-28; merits fixed and re-planned agree. D 3.6: all of F is in block 0 and the Newton step is long (|dz| 2.6e-6). D 3.25: the f64 step's horizon block is wrong (|J dz + F|/|F| = 13.8).
+
+## D 3.6 M 256 at kc 200 (2026-12-11)
+
+Converged: |F| 4.7e-29, Delta 3.4527209746078436 (lo -1.1657e-16), tail_c 1.1e-65 (kc 200), tail_h 2.2e-220 (ks 600).
+`out/lift_D3.6_kc200.{log,jsonl}` (the row's json; holds kc, ks, tail_c, tail_h), `states/lift1231kc200_D3.6000_M256.npz`
+(final), `states/lift1231kc200_p1_D3.6000_M256.npz` (pass 1), start `inputs/start_D3.6000_M256_kc200.npz` (`tools/make_start_kc.py`
+from the kc-150 end state `states/lift1231kc150_p1_D3.6000_M256_ckpt_call6.npz`). Earlier kc 100 and kc 150 runs:
+`out/lift_D3.6.log`, `out/lift_D3.6_kc150.{log,jsonl}`; their tails are not small (kc 100 1.3e-10, kc 150 2.5e-12).
