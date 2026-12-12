@@ -1467,3 +1467,15 @@ Block times at M 32: 1.3 to 6.3 s (predicted 8 to 20 s; faster, two threads). Th
 
 ### S16 step 2a: M 256 column run started (2026-12-11 23:57 UTC by `date -u`, hp wip/i1236 7c8c4e24)
 `~/Source/i1236-dh370-work/run_s16.sh dd1 86400`: one process, 8 threads on cores 0,3-9 (cores 1 and 2 hold the last two AC75d boxes), nice 10, cap 24 h (to 2026-12-12 23:57 UTC). Blocks go to `~/Source/i1236-dh370-work/s16dd256/dd_block_BB.npz` (local); log, time and stamps in `s16/m256/`. Stop rules as above (18 h with fewer than 15 blocks done; a block over 5000 s).
+
+### S16 step 2a: M 256 column run stopped on the 5000 s block rule (2026-12-12 07:20 UTC by `date -u`)
+Blocks 0-9 are saved; I killed the process (pid 3042496) at 07:19:59 by number. The run had passed the rule long before: block 7 took 20145 s (ended 06:38:03).
+My waiter watched for block 9 only, so I did not see block 6-7 slow down; the stop came about 5 h after block 7 passed 5000 s. This is my miss, not a decision.
+| block | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| seconds | 120 | 57 | 84 | 174 | 325 | 742 | 2395 | 20145 | 1508 | 949 |
+| max abs entry | 1.0 | 1.4 | 1.4 | 4.2 | 5.9 | 7.9 | 9.1 | 8.8e8 | 7.5 | 1.8 |
+Forecast was 2000-2500 s per block (range 11-22 h in all), so the forecast did not hold: the per-block time is far from uniform. Elapsed 26499 s (7.4 h) for 10 of 22 blocks, 0 to 20145 s per block.
+Cause not known. Facts: the 8 worker threads ran at 99% CPU the whole time (not contention, not a spin wait); three gdb samples of one worker show `taylor_coeffs_c` / `dmat_apply` / `ccs` in the Avx2 backend under `taylor_path` (real work); no subnormal entry in any saved block (smallest hi 3e-19..., lo 1e-36...), so not denormal assists; block 7 holds the only huge entries (8.8e8), so the adaptive Taylor step count probably depends on the state. Not tested.
+Not run yet: the hi-plane check against `s13/K_M256_kplan.npz` (script `~/Source/i1236-dh370-work/s16_check_k.py`, mutation largest K entry x (1 + 1e-6)).
+The earlier hc line "about 20x faster than forecast" was wrong (it came from blocks 0-3).
