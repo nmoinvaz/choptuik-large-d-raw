@@ -31,7 +31,7 @@ The block factor time equals the dense one, so the cost sits in forming the colu
 | total wall time | 2.0 h | 1.6 to 2.8 h | factor, then about 2 to 3 min per step (the pilot's steps took 15 to 22 s at n 11264) |
 | max abs M(lam) x / max abs x | below 1e-15 | 1e-20 to 1e-16 | the pilot's was 1.7e-20 |
 
-# Scoring of the D 3.035 block run (scored 2026-12-12 15:50 UTC, from `main/rii_m320_block` and its `.log`)
+# Scoring of the D 3.035 block run (scored 2026-12-12 15:47 UTC, from `main/rii_m320_block` and its `.log`)
 
 | quantity | forecast (range) | measured | verdict |
 |---|---|---|---|
