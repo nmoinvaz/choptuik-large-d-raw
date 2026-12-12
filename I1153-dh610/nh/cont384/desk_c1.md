@@ -84,3 +84,30 @@ Forecasts, written before the first M 384 call (8 threads, nice 10):
 | total, converged step | 3.8 h | 2.2..5.5 h |
 | top band p1 .95-1 at 3.0211 | 0.0075*1.4^(0.0009/0.002)=8.7e-3 | 7.5e-3..1.1e-2 |
 Stop rules: |F| after call 1 above 5e-3, or a 4th call needed, or the top band above 0.05: stop and report. 8 h cap starts at the first call.
+
+## Timing note (00:22 UTC)
+3.0211 call 1 runs far beyond the 65-95 min forecast (128 min at 00:20 UTC, Jacobian still forming) with the 10-thread D 3.15 M 512 lift beside it (load 18 on 20 threads). t5 (00:2x UTC): no change; next forecasts from tonight's call times with both jobs running.
+
+## 3.0211 call 1 (00:24 UTC), scored; forecasts for calls 2 and 3 made before they end
+Call 1: |F| 8.956e-3 -> 6.99e-6 (cut 1281x), time 7842 s (131 min, lam 1, |dz| 0.492, dDelta -5.72e-6), Delta 2.2165316519233396. Forecast |F| 2e-4 (3e-5..2e-3): better than the range. Forecast time 75 min (65..95): miss, 131 min with the 10-thread lift beside it.
+Quadratic constant c = |F_1| / |F_0|^2 = 87.
+| quantity | forecast | range |
+|---|---|---|
+| |F| after call 2 | 4e-9 (c 87 held) | 1e-9..2e-8 |
+| |F| after call 3 | 1e-16 | 1e-18..1e-13 |
+| converged (|F| < 1e-12 or floor cut) | after call 3 | call 3 or 4 |
+| call 2 and 3 time each | 130 min | 100..140 |
+| end of call 3 | 04:45 UTC | 04:15..05:00 |
+A fourth call would end near 06:55 UTC, past the 8 h cap at 06:10 (22:10:31 + 8 h): the cap is not enough for four calls at 131 min.
+
+## 3.0211 call 2 (02:27 UTC), scored; forecasts for call 3 and 4 made before they end
+Call 2: |F| 6.99e-6 -> 1.81e-7 (cut 38.6x), time 7291 s (122 min), lam 1, |dz| 0.494 (call 1: 0.492), dDelta +2.71e-6, Delta 2.2165343600930192. Forecast 4e-9 (1e-9..2e-8): miss, 45x high.
+c = |F_2| / |F_1|^2 = 3.7e3 (call 1: 87): the quadratic constant grows with the call as in the M 320 march (2.7, 98, 1790).
+| quantity | forecast | range |
+|---|---|---|
+| |F| after call 3 | 5e-9 (c 1e5) | 1e-9..1e-7 |
+| |F| after call 4 | 3e-11 (c 1e6) | 1e-13..1e-8 |
+| converged (< 1e-12) by call 4 (it_max 4) | P 0.2 | |
+| calls to converge | 5 | 4..6 |
+| call time | 125 min | 110..135 |
+If it_max stops the run after call 4 (about 06:40 UTC), resume with --it_max raised (the checkpoint holds the last accepted step); call 5 would end past the 08:10 cap.
