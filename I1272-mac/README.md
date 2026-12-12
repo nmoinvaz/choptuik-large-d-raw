@@ -41,3 +41,6 @@ Code: choptuik-large-d 6811948e6, `solver/inner_stokes/hier.py`, venv-md720. See
       At the 15 points the two grids share, r1 differs by 1e3-2e4 (up to 30% of |r1| next to the zero).
     - gz2f20 (0.2) and gz2f13 (0.13): the first solve fails (r3 230 and 14), so no grid.
   - fx/: every fixed-(A, w) solve's log, named by run and evaluation.
+- m7/m7_test.log: `hier_nb.py 7 3.661721 1.102855 --fixA` from the M = 5 zero's harmonics, `--pretune --schur --floor`,
+  radius 0.15. Floors |r7| 9.3e3, |r5| 9.2e8, |r3| 6.3e13 (r1 7e17): the double-precision floor, so M = 7 is not
+  reached. Its harmonics (unsolved) give |F5/F3| 0.081, |F7/F5| 0.081.

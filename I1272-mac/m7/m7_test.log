@@ -1,0 +1,26 @@
+pretune level 7 (approach, xi 0.0985): start |r_7| 2.034e+09  [0 s]
+   it 0: |r_7| 2.412e+05  lam 1.0  B,C_7 1.805594642871e-03 3.253817289850e-04  [0 s]
+   it 1: |r_7| 5.859e+01  lam 1.0  B,C_7 1.805588165544e-03 3.253792455307e-04  [1 s]
+   it 2: |r_7| 4.292e+01  lam 1.0  B,C_7 1.805588163986e-03 3.253792448895e-04  [1 s]
+   it 3: |r_7| 1.759e+01  lam 1.0  B,C_7 1.805588165216e-03 3.253792447872e-04  [1 s]
+   it 4: |r_7| 6.497e-01  lam 0.25  B,C_7 1.805588165266e-03 3.253792446707e-04  [1 s]
+   it 5: no decrease; stop at |r_7| 6.497e-01
+pretune level 7 (polish, xi 0.1500): start |r_7| 1.071e+04  [0 s]
+   it 0: no decrease; stop at |r_7| 1.071e+04
+pretuned x [3.661721, 1.102855, 0.280449787, 0.019463919, 0.022415682, 0.002798224, 0.0018055881652657773, 0.0003253792446707438]
+M 7, xi1 0.15, fixed (A, w), procs 2; start x [3.661721, 1.102855, 0.280449787, 0.019463919, 0.022415682, 0.002798224, 0.001805588, 0.000325379]
+level radii (approach -> polish): r_1 0.1500 -> 0.1500, r_3 0.1500 -> 0.1500, r_5 0.1140 -> 0.1500, r_7 0.0985 -> 0.1500
+start residuals: |r_1| 0.00e+00  |r_3| 0.00e+00  |r_5| 0.00e+00  |r_7| 6.50e-01
+   level 5 solved: |r_5| 2.31e+09  (271 residuals, 28 s)  [31 s total]
+   Jacobian K computed (6 residuals) [32 s]
+   floor of level 7: |r_7| ~ 9.33e+03 (stop at 3x from now on)
+   floor of level 5: |r_5| ~ 9.15e+08 (stop at 3x from now on)
+   level 5 solved: |r_5| 9.15e+08  (53 residuals, 7 s)  [38 s total]
+   level 5 solved: |r_5| 9.28e+08  (42 residuals, 4 s)  [55 s total]
+   level 3 solved: |r_3| 6.34e+13  (569 residuals, 53 s)  [55 s total]
+FIXED-A M 7: A 3.661721000  w/w_inf 1.102855000  (w 4.21526, Delta 1.49058)  <F^2> 6.7439  r_1 +7.1156e+17+7.4266e+17i  [55 s, 570 residuals]
+      F_3/F_1 = +0.076647+0.005312i   |.| 0.076830  arg +0.0692   r_3 6.3e+13
+      F_5/F_1 = +0.006140+0.000765i   |.| 0.006187  arg +0.1239   r_5 9.3e+08
+      F_7/F_1 = +0.000495+0.000089i   |.| 0.000503  arg +0.1780   r_7 7.9e+03
+      (uncorrected r_1 +3.3357e+18-2.0991e+18i)
+timeout 1800 nice -n 10 ~/venv-i1021nb/bin/python -u hier_nb.py 7 3.661721     73.75s user 0.38s system 132% cpu 55.798 total
