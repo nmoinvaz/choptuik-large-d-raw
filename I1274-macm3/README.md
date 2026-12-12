@@ -3,7 +3,8 @@
 Machine: macm3 (Apple M3, 4 performance + 4 efficiency cores, 24 GB), session `choptuik-macm3-i1274-me`.
 Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1274
 
-Code: branch `feat/tilt-inward` at 0aa61ad7 (worktree `~/Source/choptuik-1274`, read-only), `hp/i1274/rii.py`.
+Code: branch `feat/tilt-inward`, `hp/i1274/rii.py`, worktree `~/Source/choptuik-1274` (read-only): 0aa61ad7 for the dense pilot
+and the chart check, 65bdff00 (block storage, multishoot facbf80) for the block pilot and the main run.
 Build: venv `~/Source/venv-1274` (Python 3.14.3; uv is not installed here, so `python3.14 -m venv` and
 `pip install -r requirements.txt`), hp release build with the low-memory recipe (LTO off, 16 codegen units, native CPU).
 
@@ -18,5 +19,7 @@ Build: venv `~/Source/venv-1274` (Python 3.14.3; uv is not installed here, so `p
 ## Layout
 
 - `desk/forecast.md`: forecasts written before the main run, scored after it
-- `pilot/`: step 1, the control through the same path (untilted, tau-mapped, M' 128)
-- `main/`: steps 2 and 3, chart check, its mutation control, and the D 3.035 run
+- `pilot/`: step 1, the control through the same path (untilted, tau-mapped, M' 128): `rii_m128` (dense, 0aa61ad7) and
+  `rii_m128_block` (`--storage block`, 65bdff00), each with its `.log`
+- `main/`: `check.log` (chart check and its `--mutate=chart` control, D 3.035, M 320), `rii_m320.log` (the dense run, which
+  stopped at the M 128 dense guard before its factor), and `rii_m320_block` with its `.log` (the D 3.035 run)

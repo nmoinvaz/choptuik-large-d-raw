@@ -14,3 +14,19 @@ n 11264) and the chart check (|F| 3.832e-16; control `--mutate=chart` 6.815e-09)
 
 The run uses `--max_it 16` in place of the default 8: the factors are not stored, so a run that stops at 8 steps unconverged
 would cost another LU. The stopping rule is unchanged, so a run that converges within 8 steps stops at the same step.
+
+# Revised forecast for the block-storage run (written 2026-12-12 09:12 UTC, in the command that starts the run)
+
+The dense forecast above is void: `mode_lu` refuses the dense path at M 320 (HP_DENSE_M_MAX 128), and the coordinator moved the
+run to `--storage block` (commit 65bdff00). The block pilot (M' 128, `pilot/rii_m128_block`) gave lam 6.3317291479938918259,
+the dense pilot's digits, in the same 3 steps; factor 825.2 s against the dense 830.8 s; peak RSS 0.485 GB against 2.43 GB.
+The block factor time equals the dense one, so the cost sits in forming the columns, not in the LU.
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| factor seconds (`factor` row `sec`) | 6,200 s (1.7 h) | 5,000 to 9,000 s | 825 s x 7.5 (n columns grow 2.5x, each column's cost 1.2 x (320/128) times the plan steps, the coordinator's count) |
+| peak memory (`/usr/bin/time -l`) | 2.0 GB | 1.2 to 3.0 GB | the pilot's 0.485 GB is about 0.2 GB of interpreter plus 0.3 GB of blocks; blocks grow as M^2 (6.25x) |
+| steps | 5 | 4 to 8 | unchanged from above |
+| lam | 6.88 | 6.75 to 7.05 | unchanged from above |
+| total wall time | 2.0 h | 1.6 to 2.8 h | factor, then about 2 to 3 min per step (the pilot's steps took 15 to 22 s at n 11264) |
+| max abs M(lam) x / max abs x | below 1e-15 | 1e-20 to 1e-16 | the pilot's was 1.7e-20 |
