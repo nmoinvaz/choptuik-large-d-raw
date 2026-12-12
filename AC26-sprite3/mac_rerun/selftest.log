@@ -1,0 +1,12 @@
+[    0 s] ok   S1 equation = wavemap_ss at d = 3: symbolic difference is 0
+[    0 s] ok   S2 cone form of the equation: symbolic difference is 0
+[    0 s] ok   S3 cone recursion solves the second-order ODE (exact rationals, own power-series code): ODE residual of the cone series (p = 0.3) through x^14: 3.8e-152
+[    0 s] ok   S4 centre recursion solves the second-order ODE (exact rationals): ODE residual of the centre series (a = 2.5) through r^15: 4.0e-150
+[    0 s] ok   S5 planted f_0: both recursions reproduce 2 arctan r: centre series vs 2 arctan r: 3.5e-154; cone series vs d/dx[2 arctan(1-x)] = -2/(2-2x+x^2): 2.2e-154
+[    0 s] ok   S6 recursions agree with wavemap_ss.py (an independent implementation) at the f_1 data: max relative differences, 89 coefficients at the stored f_1 data: centre 2.8e-60, cone 2.9e-57 (wavemap_ss's second-order recursions, mpmath, 60 digits)
+[    0 s] ok   S7 residual thresholds: E_i coefficients below the thresholds contain 0 (cone, centre)
+[    0 s] ok   S8 dual numbers = finite differences: relative difference of d G0/d(a, b) from a one-sided difference quotient (h = 1e-30): 7.1e-31
+[    0 s] ok   S9 Krawczyk finds a planted zero of a toy map: K contains the planted zero (centre displaced by 3e-9): radii [1.0e-14 +/- 2.07e-16], [1.0e-14 +/- 2e-20]
+[    0 s] ok   S10 control: Krawczyk with the wrong sign loses the planted zero: the sign-flipped Krawczyk step must NOT contain the zero (control)
+[    0 s] ok   S11 stored f_1'(0), f_1'(1) agree with data/wavemap_lambda1.csv and notes/HARMONY.md: |csv - STORED_A| = 5.9e-30, |csv - STORED_B| = 3.9e-31; STORED_A is quoted in notes/HARMONY.md: True
+selftest: 11/11 items as required

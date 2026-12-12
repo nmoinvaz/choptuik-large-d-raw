@@ -1,0 +1,49 @@
+P0_selftest | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py selftest
+P1_enclose_f1 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --out <out>/controls/enclose_f1.json
+P2_enclose_f0 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --profile f0 --out <out>/controls/enclose_f0.json
+P3_f1_displace_3e-34 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --displace 3e-34
+P3b_f1_displace_1e-12_box_1e-10 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --displace 1e-12 --box 1e-10
+P3c_f1_displace_1e-18_box_1e-16 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --displace 1e-18 --box 1e-16
+P4_f0_displace_1e-12_box_1e-10 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --profile f0 --displace 1e-12 --box 1e-10
+P5_f1_rm0.05 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --rm 0.05 --rl 0.051 --rr 0.9515 --ntl 300 --ntr 1800
+P6_f1_rm0.06 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --rm 0.06 --rl 0.0615 --rr 0.9415 --ntl 450 --ntr 1400
+P7_center_f0 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py center --profile f0 --out <out>/controls/centre_f0.json
+M_f1_coef_kap | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate coef_kap --expect-fail
+M_f1_coef_kap_cone | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate coef_kap_cone --expect-fail
+M_f1_coef_w | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate coef_w --expect-fail
+M_f1_coef_ds | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate coef_ds --expect-fail
+M_f1_coef_centre | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate coef_centre --expect-fail
+M_f1_sign_b | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate sign_b --expect-fail
+M_f1_pi_over_3 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate pi_over_3 --expect-fail
+M_f1_tmap_x | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate tmap_x --expect-fail
+M_f1_gain_x01 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate gain_x01 --expect-fail
+M_f1_enorm_x01 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate enorm_x01 --expect-fail
+M_f1_lip_x01 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate lip_x01 --expect-fail
+M_f1_delta_x01 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate delta_x01 --expect-fail
+M_f1_wnorm_x01 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate wnorm_x01 --expect-fail
+M_f1_vnorm_x01 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate vnorm_x01 --expect-fail
+M_f1_b_x01 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate b_x01 --expect-fail
+M_f1_skip_thr | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate skip_thr --expect-fail
+M_f1_eval_outside | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate eval_outside --expect-fail
+M_f1_k_noB | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate k_noB --expect-fail
+M_f1_k_pointJ | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate k_pointJ --expect-fail
+M_f1_k_sign | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate k_sign --expect-fail
+M_f1_dual_mul | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --mutate dual_mul --expect-fail
+M_f1disp_k_pointJ | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --displace 1e-12 --box 1e-10 --mutate k_pointJ --expect-fail
+M_f1disp_k_sign | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --displace 1e-12 --box 1e-10 --mutate k_sign --expect-fail
+M_f1disp_dual_mul | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --center <out>/centre_f1.json --displace 1e-12 --box 1e-10 --mutate dual_mul --expect-fail
+M_f0_coef_kap | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --profile f0 --mutate coef_kap --expect-fail
+M_f0_coef_kap_cone | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --profile f0 --mutate coef_kap_cone --expect-fail
+M_f0_coef_w | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --profile f0 --mutate coef_w --expect-fail
+M_f0_coef_ds | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --profile f0 --mutate coef_ds --expect-fail
+M_f0_coef_centre | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --profile f0 --mutate coef_centre --expect-fail
+M_f0_sign_b | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --profile f0 --mutate sign_b --expect-fail
+M_f0_pi_over_3 | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --profile f0 --mutate pi_over_3 --expect-fail
+M_f0_k_noB | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --profile f0 --mutate k_noB --expect-fail
+M_f0_k_pointJ | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --profile f0 --mutate k_pointJ --expect-fail
+M_f0_k_sign | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --profile f0 --mutate k_sign --expect-fail
+M_f0_dual_mul | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --profile f0 --mutate dual_mul --expect-fail
+M_f0disp_k_pointJ | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --profile f0 --displace 1e-12 --box 1e-10 --mutate k_pointJ --expect-fail
+M_f0disp_k_sign | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --profile f0 --displace 1e-12 --box 1e-10 --mutate k_sign --expect-fail
+M_f0disp_dual_mul | want exit 0 | got exit 0 | OK | python3 solver/proof/wavemap_f1_enclose.py enclose --profile f0 --displace 1e-12 --box 1e-10 --mutate dual_mul --expect-fail
+DONE

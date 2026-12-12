@@ -1,0 +1,26 @@
+[    0 s] python-flint 0.9.0; profile f1; NT 300/1800; prec 512; mutations []
+[    0 s] ok   evaluation points inside the norm radii: r_m 0.050000 < R_L 0.051000, x_m 0.95000 < R_R 0.95150 < 1
+[    7 s] G0(z_c) = ([-2.50e-45 +/- 4.25e-48], [4.72e-42 +/- 2.15e-45]); det DG0 = [2.3738 +/- 2.72e-5]
+[   14 s] ok   recursion residuals vanish below the thresholds (centre, cone)
+[   14 s] centre: theta 0.000488 E_norms ['0', '[2.5e-55 +/- 4.75e-57]', '[4.4e-49 +/- 2.09e-51]', '[2.9e-49 +/- 1.66e-51]'] eps0 [6.05e-56 +/- 2.64e-59] delta [1.21e-55 +/- 5.27e-59] kappa [0.361 +/- 4.57e-4] (k_psi [0.00097 +/- 1.46e-6], k_s [0.36 +/- 5.44e-4], k_c [0.014 +/- 2.14e-4])
+[   14 s] cone: theta 0.00195 E_norms ['[2.3e-41 +/- 3.71e-43]', '[1.2e-40 +/- 4.15e-42]', '[3.0e-36 +/- 1.86e-38]', '[2.9e-36 +/- 2.15e-38]'] eps0 [1.16e-41 +/- 1.25e-44] delta [2.32e-41 +/- 2.49e-44] kappa [0.294 +/- 4.26e-4] (k_psi [0.23 +/- 2.64e-3], k_s [0.29 +/- 3.58e-3], k_c [0.022 +/- 4.39e-4])
+[   14 s] ok   contraction closes at both ends (kappa <= 1/2)
+[   14 s] tail at the matching point: left (f [2.16e-60 +/- 2.63e-63], f' [1.30e-56 +/- 1.27e-59]), right (phi [3.19e-43 +/- 2.37e-46], phi' [6.04e-40 +/- 3.09e-43]); B = ([3.19e-43 +/- 2.37e-46], [6.04e-40 +/- 3.09e-43])
+[   21 s] ok   measured tail (degrees NT+1..2NT) <= delta (centre): [7.35e-56 +/- 4.31e-59] <= [1.21e-55 +/- 5.27e-59]; ratio 0.607
+[   21 s] ok   measured tail (degrees NT+1..2NT) <= delta (cone): [7.12e-42 +/- 4.21e-45] <= [2.32e-41 +/- 2.49e-44]; ratio 0.307
+[   21 s] ok   measured component tails <= refined component bounds (centre: psi, s, c; cone: phi, psi, s, c): ratios 0.98, 0.99, 0.99, 0.015, 0.95, 0.96, 0.95
+[   21 s] ok   |G_2NT - G_NT| <= B at the centre: ([2.50e-45 +/- 4.26e-48], [4.72e-42 +/- 2.15e-45]) <= ([3.19e-43 +/- 2.37e-46], [6.04e-40 +/- 3.09e-43]); ratios 0.00783, 0.00781
+[   21 s] ok   measured absolute tails at the evaluation points <= their bounds (f_L, f_L', phi_R, phi_R'): ratios 0.946, 0.950, 0.0151, 0.0152
+[   22 s] ok   residuals below the thresholds vanish at the centre point (weighted norm of the lower part <= 1e-100): [6.55e-149 +/- 1.42e-152]
+[   23 s] ok   fixed-point identity T(h) = h for the measured tail, every component of both ends (relative defect <= 1e-60): largest relative defect [9.20e-99 +/- 1.03e-102]
+[   23 s] ok   measured gains of the linearised T <= claimed kappa entries (centre): ratios 0.987, 1.00, 0.991
+[   23 s] ok   measured gains of the linearised T <= claimed kappa entries (cone): ratios 0.954, 0.999, 0.987
+[   23 s] ok   planted Krawczyk, toy map: the zero displaced by ~|A| B from the centre is enclosed; a centre displaced by 1e-5 too: (closes, contains) = (True, True), (True, True)
+[   24 s] ok   dual-number columns of DG0 = difference quotients of G0 (centre point, NT 120/300): largest relative difference [7.65e-41 +/- 1.77e-44]
+[   24 s] ok   Krawczyk: K(Z) in the interior of Z: K_a radius [5.03e-40 +/- 2.95e-43] (box [1.00e-33 +/- 3e-40]), K_b radius [8.53e-42 +/- 2.39e-45]; |A| = [25.0 +/- 3.71e-3]
+[   24 s] RESULT f'(0) in [21.7574141818783788336972776548941469847182, 21.7574141818783788336972776548941469847193]  width 1.10e-39
+[   24 s]        f'(1) in [-0.3056644114068017044322596126043921229566, -0.3056644114068017044322596126043921229565]
+[   24 s] ok   known/stored f'(0) inside the enclosure: 21.7574141818783788336972776549
+[   24 s] ok   known/stored f'(1) inside the enclosure: -0.305664411406801704432259612604
+[   24 s] ok   width <= 1e-20
+RESULT: PASS

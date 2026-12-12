@@ -1,0 +1,70 @@
+{
+ "profile": "f1",
+ "a_lo": "21.7574141818783788336972776548941469786138",
+ "a_hi": "21.7574141818783788336972776548941469903648",
+ "b_lo": "-0.3056644114068017044322596126043921231118",
+ "b_hi": "-0.3056644114068017044322596126043921228135",
+ "width": "1.18e-35",
+ "NTL": 400,
+ "NTR": 1300,
+ "prec": 512,
+ "mutate": [],
+ "checks": [
+  [
+   "evaluation points inside the norm radii",
+   true
+  ],
+  [
+   "recursion residuals vanish below the thresholds (centre, cone)",
+   true
+  ],
+  [
+   "contraction closes at both ends (kappa <= 1/2)",
+   true
+  ],
+  [
+   "measured tail (degrees NT+1..2NT) <= delta (centre)",
+   true
+  ],
+  [
+   "measured tail (degrees NT+1..2NT) <= delta (cone)",
+   true
+  ],
+  [
+   "measured component tails <= refined component bounds (centre: psi, s, c; cone: phi, psi, s, c)",
+   true
+  ],
+  [
+   "|G_2NT - G_NT| <= B at the centre",
+   true
+  ],
+  [
+   "measured absolute tails at the evaluation points <= their bounds (f_L, f_L', phi_R, phi_R')",
+   true
+  ],
+  [
+   "measured gains of the linearised T <= claimed kappa entries (centre)",
+   true
+  ],
+  [
+   "measured gains of the linearised T <= claimed kappa entries (cone)",
+   true
+  ],
+  [
+   "Krawczyk: K(Z) in the interior of Z",
+   true
+  ],
+  [
+   "known/stored f'(0) inside the enclosure",
+   true
+  ],
+  [
+   "known/stored f'(1) inside the enclosure",
+   true
+  ],
+  [
+   "width <= 1e-20",
+   true
+  ]
+ ]
+}
