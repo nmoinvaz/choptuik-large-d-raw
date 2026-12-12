@@ -1479,3 +1479,48 @@ Forecast was 2000-2500 s per block (range 11-22 h in all), so the forecast did n
 Cause not known. Facts: the 8 worker threads ran at 99% CPU the whole time (not contention, not a spin wait); three gdb samples of one worker show `taylor_coeffs_c` / `dmat_apply` / `ccs` in the Avx2 backend under `taylor_path` (real work); no subnormal entry in any saved block (smallest hi 3e-19..., lo 1e-36...), so not denormal assists; block 7 holds the only huge entries (8.8e8), so the adaptive Taylor step count probably depends on the state. Not tested.
 Not run yet: the hi-plane check against `s13/K_M256_kplan.npz` (script `~/Source/i1236-dh370-work/s16_check_k.py`, mutation largest K entry x (1 + 1e-6)).
 The earlier hc line "about 20x faster than forecast" was wrong (it came from blocks 0-3).
+
+### S16 step 2a: why block 7 took 20145 s (2026-12-12, from the plan and the logged times; post 7647357782)
+Block b walks plan segment b-1 at the fixed order kt = 36. dd columns cost 23.8 s per Taylor step (8 threads), flat from 2 to 850 steps (blocks 1-9: 1107 steps, 26379 s). Block 7 = segment [0.01, 0.02] with 850 of the 1557 plan steps (h to 4.7e-6 at x 0.0149); step rule is absolute in the coefficients (e_36 1e132 to 1e160), so a near-singular point there is inferred, not measured.
+Prediction for the restart: blocks 10-20 have 450 steps, 450 x 23.9 s = 10755 s (3.0 h), plus block 21 (series). Not measured: one column in block 6 and 7, W and V along block 7 (no entry point in hp).
+
+### S16 step 2a: restart from the saved blocks 0-9 (2026-12-12 07:35:01 UTC by `date -u`; t5's order: stop a block past 1.5 x its plan steps x 24 s, the run at 14 h)
+Written before the restart. Block b walks plan segment b-1 (plan steps below); forecast = steps x 23.9 s (blocks 1-9 measured 23.8 s per step on 8 threads, boxes off). Pass rule per block: time within 0.9-1.1 x forecast. Total blocks 10-20 forecast 10755 s (2.99 h) with block 21 (series) 120-600 s; the AC75d low-ell boxes run on cpus 1,2,10,11 beside it (SMT siblings of the run's 7,8,4,5), so s per step may rise: I stop the boxes if a block's s per step exceeds 26.1 (10% over 23.7), t5's 10% rule.
+| block | plan steps | forecast s (x 23.9) | stop at s (x 1.5) |
+|---|---|---|---|
+| 10 | 33 | 789 | 1188 |
+| 11 | 29 | 693 | 1044 |
+| 12 | 24 | 574 | 864 |
+| 13 | 29 | 693 | 1044 |
+| 14 | 29 | 693 | 1044 |
+| 15 | 33 | 789 | 1188 |
+| 16 | 41 | 980 | 1476 |
+| 17 | 50 | 1195 | 1800 |
+| 18 | 73 | 1745 | 2628 |
+| 19 | 59 | 1410 | 2124 |
+| 20 | 50 | 1195 | 1800 |
+| 21 (series, right end) | 0 | 120-600 (block 0's series took 120 s) | 1500 |
+| 10-20 sum | 450 | 10755 (2.99 h) | |
+Run cap: 14 h counted as compute time of the whole run: 26499 s done, so the restart's timeout is 23900 s (6.6 h). The stop rule is watched by `s16_watch.py` (logs and writes ALERT; I stop the run by pid). Block 10's limit adds 120 s for the start-up.
+
+Block 10 (restart dd2): 925.5 s for 33 steps = 28.0 s per step against the forecast 23.9 (+17%; pass rule 0.9-1.1: FAIL). The AC75d low-ell boxes ran on 4 SMT siblings beside it. t5's 10% rule: I stopped the boxes at 07:51 UTC by pid (4 in flight killed, no .exit; the other 165 of 204 boxes done). Blocks 1-5 of the first run (28.5, 28.0, 29.0, 27.1, 25.6 s per step) had also run beside boxes and the multidouble build; blocks 6-9 ran alone at 23.6-23.7. Prediction for block 11 on: 23.7 s per step (alone).
+
+### S16 step 2a: result of the restart (finished 2026-12-12 10:51:17 UTC by `date -u`)
+All 22 dd blocks saved (`s16dd256`, 2.7 GB, local only). Restart ran 11769 s (blocks 10-21); with the first run's 26499 s the whole run took 38268 s = 10.6 h, under the 14 h cap. No block passed its 1.5 x stop limit; no ALERT. `s16_check_k.py` on all 22 blocks: PASS (hi plane vs the f64 K file, rule 1e-9 of max|K|; worst 7.8e-11 at block 20, block 7 6.9e-12; the mutation of K's largest entry by 1e-6 fires on every block); `check_k_blocks0-21.json`. The lo plane is at the 1e-16 level of max|K| in every block, as a dd block should be.
+Forecasts scored (pass = 0.9-1.1 x forecast):
+| block | plan steps | forecast s | actual s | ratio | s per step | rule |
+|---|---|---|---|---|---|---|
+| 10 | 33 | 789 | 926 | 1.17 | 28.0 | FAIL (boxes beside it) |
+| 11 | 29 | 693 | 691 | 1.00 | 23.8 | pass |
+| 12 | 24 | 574 | 559 | 0.97 | 23.3 | pass |
+| 13 | 29 | 693 | 674 | 0.97 | 23.2 | pass |
+| 14 | 29 | 693 | 673 | 0.97 | 23.2 | pass |
+| 15 | 33 | 789 | 768 | 0.97 | 23.3 | pass |
+| 16 | 41 | 980 | 956 | 0.98 | 23.3 | pass |
+| 17 | 50 | 1195 | 1164 | 0.97 | 23.3 | pass |
+| 18 | 73 | 1745 | 1698 | 0.97 | 23.3 | pass |
+| 19 | 59 | 1410 | 1371 | 0.97 | 23.2 | pass |
+| 20 | 50 | 1195 | 1156 | 0.97 | 23.1 | pass |
+| 21 (series) | 0 | 120-600 | 1134 | 1.9 x the top | | FAIL |
+| 10-20 | 450 | 10755 | 10635 | 0.99 | 23.6 | pass |
+Block 10 is the only one that ran beside the AC75d boxes. Blocks 11-20 ran alone at 23.1-23.8 s per step, 3% under the 23.9 forecast. Block 21's forecast came from block 0's series (120 s) and was wrong by 1.9 x the top of its range; the cause is not measured (the right-end series is not a plan segment, so the per-step rule does not cover it).
