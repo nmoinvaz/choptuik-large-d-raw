@@ -67,9 +67,10 @@ Lane A (10 threads) and lane B (8 threads, from 11:03 UTC) by the coordinator's 
 | D 3.026 M 384 (rn384) | 3.698e-13 (bar 1e-13: fails) | 5.174e-08 | main run on lane A (rii.py 8259d1c4, `--newton 1 --compare --save D3.026_M384/rn384_D3.0260_M384_newton.npz`, sigma 7.3182), restarted 17:31 UTC by t5's order (first start 17:26 on ed15ac91 without `--save`, stopped at 17:31, log `D3.026_M384/rii_block_stopped_1731.log`) |
 | D 3.03 M 320 (p5y) | 1.320e-08 (waived) | 5.012e-08 | queued on lane B (`--newton 2 --compare --save`) |
 | D 3.02 M 320 (nh) | 3.555e-22 | 3.309e-06 | queued on lane A (`--newton 0`) |
-| D 3.015 M 320 (nh3150r) | 2.067e-16 | 4.258e-05 | queued on lane A (`--newton 1 --compare --save`) |
+| D 3.015 M 320 (nh3150r) | 2.067e-16 | 4.258e-05 | queued on lane A, changed by t5's order of 18:3x UTC to `--match out --plan stored`, no `--newton`, no `--compare` (check on that layout 1.568e-28 in `D3.015_M320_out/`, control 1.982e-05) |
 | D 3.011 M 320 (nh3110) | 6.399e-07 | 2.058e-04 | replaced by nh3110r by the order of 17:23 |
 | D 3.011 M 320 (nh3110r) | 6.399e-07 | 2.058e-04 | main run on lane B (rii.py 8259d1c4, `--newton 3 --compare --save D3.011_M320/nh3110r_D3.0110_M320_newton.npz`, sigma 9.2365; its log is in `D3.011_M320r/`, its saved state in `D3.011_M320/` as t5 named it), restarted 17:31 UTC by t5's order (first start 17:26 on ed15ac91 without `--save`, log `D3.011_M320r/rii_block_stopped_1731.log`) |
+| D 3.011 M 320 (nh3110r) job 6 | 8.760e-28 (`--match out --plan stored`, `D3.011_M320r_out/`) | 8.884e-05 | queued on lane B after job 2, no `--newton`, sigma = job 5's lam; its lam minus job 5's is asked |
 
 The crash logs of the earlier `rii.py` 65bdff00 (`StopIteration` at line 191, job rc 1) are `D3.026/`, `D3.026_M320/`, `D3.02/`, `D3.015/` and `D3.011/`; the new runs are in `D3.026_M384/`, `D3.03_M320/`, `D3.02_M320/`, `D3.015_M320/`, `D3.011_M320/` (nh3110, check only) and `D3.011_M320r/` (nh3110r). The nh3110r state is `I1153-dh610/nh/D3.0110/nh3110r_D3.0110_M320.npz`, sha256 `49e2ffde86ee818242b3380869e073c965938d1e01d3c4e06c0313adeca7f7de`.
 
