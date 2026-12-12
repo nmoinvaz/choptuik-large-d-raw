@@ -21,3 +21,13 @@ threads. Lane A runs D 3.026 M 384 (Newton, 10 threads) beside it. Newton steps 
 | lam(after) - lam(before) | 1e-8 | 1e-12 to 1e-4 (either sign) |
 
 Restarted 17:31 UTC on rii.py 8259d1c4 with `--save` by the coordinator's order; this forecast, sigma and bars are unchanged. The first start (17:26, ed15ac91) was stopped after 5 min in the first Newton step.
+
+## Revised 2026-12-12 21:52 UTC after t5's step-count note (the table above stays as the first forecast, to be scored too)
+
+Plan steps (sum of segment steps, from the state's meta segs): stored 2531, fresh 4583 (t5 counts 4584), ratio 1.811. t5's revised factor forecast: 6091 s x 1.81 = 11000 s (8000 to 14000).
+
+| quantity | revised forecast | range |
+|---|---|---|
+| factor seconds | 11000 s | 8000 to 14000 (t5) |
+| seconds per step | 100 s | 72 to 200 (the first forecast x 1.81) |
+| cap: report before killing | 28000 s of factorization with no new log line | twice the revised upper end |
