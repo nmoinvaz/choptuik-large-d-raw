@@ -42,3 +42,8 @@ Contents:
   `I1274-mm5/D3.011_M320r/nh3110r_D3.0110_M320_newton.npz` (raw f3c89c828, sha256 in the record; three Newton steps on
   mm5, |F| 6.4e-7 -> 1.1e-27, Delta +1.227e-10). Reloaded here on its saved plan: |F| 1.125e-27, the chart control
   2.058e-4 (`check_D3.0110.log`).
+- `main_checks/`: rii.py's checks on the build of main eca4d8dce (feat/tilt-inward's commits rebased on main, multishoot
+  8.1.0, multidouble 8.0.0), Mac, 2026-12-12 20:09-20:20 UTC, by `checks.sh`: planted 6.37e-16 (pass) and its
+  `--mutate=shift` 7.43e-10 (FAIL as required); the D 3.011 re-solved state on its plan 1.125e-27, chart control
+  2.058e-4; the M' 128 state outward, stored plan, block storage: lam 6.3317291586568322495, the same 20 digits as
+  `matchout/` on feat/tilt-inward 8259d1c46.
