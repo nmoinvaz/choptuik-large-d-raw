@@ -1,0 +1,18 @@
+start 2026-12-12 07:31:50 UTC
+[     2 s] tmap_D3.044375_M128.npz: D 3.044375 M 128 map [1.9634954084936205, 0.4] tilt True mutate 0 jac dd; 991 steps; |F| 7.166e-05; Delta 2.441488098294781323153822745264757180365
+[  1005 s] step 1: |F| 1.291e-07 (cut 555), max|dz| 5.18e-01; Delta 2.441488091103225146529375474711449446819; move -7.192e-09
+[  2147 s] step 2: |F| 4.325e-13 (cut 2.99e+05), max|dz| 3.55e-05; Delta 2.441488096502413329516016524048490896088; move -1.792e-09
+[  3817 s] step 3: |F| 8.359e-18 (cut 5.17e+04), max|dz| 2.00e-08; Delta 2.441488096502413373826934405199425828170; move -1.792e-09
+[  5437 s] step 4: |F| 2.319e-28 (cut 3.6e+10), max|dz| 4.83e-16; Delta 2.441488096502413373827021500709045748079; move -1.792e-09
+[  5437 s] end (tol): |F| 2.319e-28, Delta 2.441488096502413373827021500709045748079; saved /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/rawwt/I1274-mac/tilt/tn_m128.npz
+tilt_newton rc 0 2026-12-12 09:02:28 UTC
+[     3 s] tn_m128.npz: D 3.044375 M 128 map [1.9634954084936205, 0.4] match 6 tilt True chart stored; |F| 4.125e-20
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-tilt-inward/hp/i1274/rii.py", line 261, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/choptuik-tilt-inward/hp/i1274/rii.py", line 234, in main
+    sg, la, pmin, pmax = s.mode_lu(zh, zl, *split1(sigma), storage=a.storage)
+                         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Solver.mode_lu() got an unexpected keyword argument 'storage'
+rii rc 1 2026-12-12 09:02:31 UTC
