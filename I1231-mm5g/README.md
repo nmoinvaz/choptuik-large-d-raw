@@ -17,3 +17,20 @@ origin/main and compared (`git show origin/main:<path> | cmp`, identical; blob h
 | 3.25 | 320 | `inputs/lift1231_D3.2500_M320.npz` | I1231-dh170 `states/lift1231_D3.2500_M320.npz` (blob b0588163f) | 3.1931538137721875 +1.389025460e-16, \|F\| 9.5e-29 |
 
 Forecasts: `desk/pred_k14.md` (written before any start).
+
+## Results (2026-12-11, mm5)
+
+Both rows are stopped; neither lifted.
+
+| row | outcome | files |
+|---|---|---|
+| D 3.6, M 192 -> 256 | run 1 stopped by the pilot after call 1 (23:02 UTC, `desk/stopped1_D3.6/`); run 2 under the AGENTS rule, 8 calls, not converged, 2-norm \|F\| 1.35e-10 (the log's 4.9e-11) | `out/lift_D3.6.log`, `states/lift1231_p1_D3.6000_M256_ckpt.npz` (it 8) |
+| D 3.25, M 320 -> 384 | start \|F\| 9.8e-12 (max entry); call 1 (f64) lam 0.0039, call 2 (dd4 retry) lam 0.00098; stopped by TERM at 23:31:45 UTC | `out/lift_D3.25.log`, `desk/D3.25_stop_tail.txt`, `states/lift1231_p1_D3.2500_M384_ckpt.npz` |
+
+Desk checks, no Newton (tools in `tools/`):
+
+- `desk/start_diag.md`: residual per block, resample round trip, plans (not the cause).
+- `desk/jac_check_D3.6_M256.log`: exact-jvp check of the f64 and dd4 steps at the D 3.6 start: 2.0e-4 and 9.3e-5.
+- `desk/fail_tails.md`, `tails.jsonl`, `desk/block_table.txt`: kc 100..300 at both starts: not the centre series.
+- `desk/noise_randomv_*`: random unit v is already nonlinear at h 1e-12 on the M 384 state; the converged M 320 control is linear at 1e-12 only. Uninformative.
+- `desk/plan_check_D3.6_M256.*`, `desk/plan_check_D3.25_M384.*`: F under two plans differs by 3e-29 and 2e-28; merits fixed and re-planned agree. D 3.6: all of F is in block 0 and the Newton step is long (|dz| 2.6e-6). D 3.25: the f64 step's horizon block is wrong (|J dz + F|/|F| = 13.8).
