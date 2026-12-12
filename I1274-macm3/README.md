@@ -1,0 +1,22 @@
+# I1274-macm3: gamma by residual inverse iteration on the tilted state at D 3.035 (M 320)
+
+Machine: macm3 (Apple M3, 4 performance + 4 efficiency cores, 24 GB), session `choptuik-macm3-i1274-me`.
+Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1274
+
+Code: branch `feat/tilt-inward` at 0aa61ad7 (worktree `~/Source/choptuik-1274`, read-only), `hp/i1274/rii.py`.
+Build: venv `~/Source/venv-1274` (Python 3.14.3; uv is not installed here, so `python3.14 -m venv` and
+`pip install -r requirements.txt`), hp release build with the low-memory recipe (LTO off, 16 codegen units, native CPU).
+
+## Input states (read from `origin/main` of this repository, not copied into this folder)
+
+| role | raw path | sha256 |
+|---|---|---|
+| pilot, D 3.044375, tau-mapped M' 128, untilted | `I1072-dh370/states3/tmap_tmap_lowDhm_x0.000157-0.975_D3.0444_M384_L0.4_M160_s1.9635_L0.4_M128_s1.9635.npz` | `a69e5705f4d6c51af092c43d5ec97c397dc7746c8ad78f566b3c867d17213e8e` |
+| main, D 3.035, M 320, tilted chart of i1153/pilot.py | `I1153-dh610/pilot/p5x_D3.0350_M320.npz` | `643f4562b545e1e74343c3f8515709f8c29f4c7141d51f6e1c12777ce8ae8f51` |
+| control root | `I1078-win2/root_m128.jsonl` (lam 6.331729147993894) | `6b85a60ddd1df17f59e64006879682bffb8533faabf578886a2cd1910bcf80c1` |
+
+## Layout
+
+- `desk/forecast.md`: forecasts written before the main run, scored after it
+- `pilot/`: step 1, the control through the same path (untilted, tau-mapped, M' 128)
+- `main/`: steps 2 and 3, chart check, its mutation control, and the D 3.035 run

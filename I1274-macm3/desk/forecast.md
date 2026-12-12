@@ -1,0 +1,16 @@
+# Forecasts for the D 3.035 run (M 320), written before it started
+
+Written 2026-12-12 07:59 UTC, after the pilot (lam 6.3317291479938918259, LU t128 = 830.8 s on 8 threads, peak RSS 2.43 GB,
+n 11264) and the chart check (|F| 3.832e-16; control `--mutate=chart` 6.815e-09). The main state has n = 28160 (M 320, K 21).
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| LU seconds (`factor` row `sec`) | 13,000 s (3.6 h) | 11,000 to 18,000 s | t128 x (28160 / 11264)^3 = 15.6 x 830.8 s; the task's 15.3 x t128 gives 12,700 s. A dense LU of a 12.7 GB matrix is more bandwidth-bound than the 2 GB one, so the upper end is wider. |
+| peak memory (`/usr/bin/time -l` maximum resident set size) | 14.5 GB | 13.2 to 15.5 GB | dense dd matrix 28160^2 x 16 B = 12.69 GB; the pilot's peak was 1.20 x its matrix (2.43 / 2.03 GB), which would give 15.2 GB if it all scales |
+| steps to |dlam| <= 1e-13 |lam| and correction <= 1e-13 | 5 | 4 to 8 (default max_it 8) | the pilot took 3 with |sigma - lam| 7e-5 and a per-step factor near 1e-6, so about |sigma - lam| / 70; here |sigma - lam| is about 0.2, a factor near 3e-3 per step |
+| lam at D 3.035 | 6.88 | 6.75 to 7.05 | stored gamma: 0.15793474 at D 3.044375, 0.32239 at 3.5, 0.33684 at 3.6 (hp/data/gamma_all.csv); the local exponent d ln gamma / d ln(D - 3) is 0.241 at D 3.55, 0.295 at D 3.27 and rises toward D 3, about 0.35 at D 3.04, so gamma = 0.1454 and lam = 6.88; exponents 0.30 and 0.40 give 6.80 and 6.96 |
+| total wall time | 3.9 h | 3.4 to 5.2 h | load and plan about 1 min, LU, then about 2 min per step (the pilot's steps took 15 to 23 s at n 11264, 6x more at n 28160) |
+| result's max abs M(lam) x / max abs x | below 1e-15 | 1e-20 to 1e-16 | the pilot's was 1.7e-20 |
+
+The run uses `--max_it 16` in place of the default 8: the factors are not stored, so a run that stops at 8 steps unconverged
+would cost another LU. The stopping rule is unchanged, so a run that converges within 8 steps stops at the same step.

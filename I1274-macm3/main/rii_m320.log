@@ -1,0 +1,29 @@
+start 2026-12-12 07:58
+[    29 s] main_m320.npz: D 3.035 M 320 map None match 6 tilt True chart pilot rebuilt; |F| 3.832e-16
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1274/hp/i1274/rii.py", line 258, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/choptuik-1274/hp/i1274/rii.py", line 232, in main
+    sg, la, pmin, pmax = s.mode_lu(zh, zl, *split1(sigma))
+                         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: mode_lu: the dense n x n path is limited to M <= 128 (memory; HP_DENSE_M_MAX raises it); at M = 320 use newton_mixed (block storage)
+       29.52 real        51.78 user         0.17 sys
+           554270720  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               45958  page reclaims
+                  59  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+                8217  involuntary context switches
+        768745510346  instructions retired
+        180804131270  cycles elapsed
+           528991408  peak memory footprint
+exit 1 at 2026-12-12 07:58
