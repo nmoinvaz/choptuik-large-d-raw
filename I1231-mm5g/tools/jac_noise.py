@@ -15,6 +15,7 @@ from hpkernel.driver import load, make_solver, dd_add
 A = sys.argv
 state, out = A[1], A[2]
 opt = lambda k, d: type(d)(next((a.split("=", 1)[1] for a in A if a.startswith(k + "=")), d))
+dd4 = int(next((a.split("=",1)[1] for a in __import__("sys").argv if a.startswith("--dd4=")), 0))
 thr, skip, skipn = opt("--threads", 2), opt("--skip_step", 0), opt("--skip_noise", 0)
 
 
@@ -50,7 +51,7 @@ for k in range(0 if skipn else 3):
     json.dump(res, open(out, "w"), indent=1)
 if not skip:
     t = time.time()
-    dh, dl, Fh, Fl, p0, p1 = s.newton_mixed(zh, zl)
+    dh, dl, Fh, Fl, p0, p1 = s.newton_mixed(zh, zl, **(dict(tangents=4, dd_base=True) if dd4 else {}))
     dz = np.asarray(dh) + np.asarray(dl)
     F = np.asarray(Fh) + np.asarray(Fl)
     Jdz = jv(dz)
