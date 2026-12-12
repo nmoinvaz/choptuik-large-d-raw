@@ -17,3 +17,21 @@ low-memory recipe (LTO off, 16 codegen units, target-cpu native, 6 jobs), venv `
 - `pilot/`: control through the same path (sigma 6.3318).
 - `main/`: chart check, its control, and the M 320 run.
 - `desk/forecast.md`: forecasts written before the main run, scored after.
+
+## Results
+
+| run | lam | gamma = 1/lam | steps | factor s | peak RSS |
+|---|---|---|---|---|---|
+| pilot, D 3.044375, M' 128 (sigma 6.3318) | 6.3317291479938918259 | 0.15793474051505095949 | 3 | 952 | not measured |
+| main, D 3.04, M 320 tilted (sigma 6.45) | 6.5129236738517283914 | 0.15354087504738133256 | 8 | 21676 (whole run 22699 s) | 13.49 GB |
+
+Main row: last |dlam| 1.695e-13 (bar 1e-13 |lam| = 6.5e-13: pass); max|M(lam) x|/max|x| 1.93e-16 (bar 1e-15: pass);
+lam - sigma = 0.063 (guard 0.5: pass). Chart check |F| 2.0e-25 (`chart pilot rebuilt`), control |F| 1.8e-9.
+
+Files: `pilot/rii_m128` (rows), `main/rii_m320` (rows), `main/run.log`, `main/time.log` (`/usr/bin/time -v`),
+`main/check*.log`, `desk/forecast.md` (forecasts and their scores), `desk/phase.log` (time RSS passed 10 GB).
+Run: `HP_DENSE_M_MAX=320 timeout 48h nice -n 10 python i1274/rii.py ... --sigma 6.45 --tilt --threads 8 --max_it 16`.
+
+Cross-check with mm5's block-storage run of the same state (`--storage block`, code 65bdff00, issue comment 7648915859
+and 7650535573): lam 6.512923673851728379051 against 6.5129236738517283914 here, a difference of 1.2e-17 (relative
+1.9e-18). The two differ in storage and machine.
