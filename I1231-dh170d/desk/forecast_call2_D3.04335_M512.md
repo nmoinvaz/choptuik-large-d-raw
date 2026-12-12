@@ -55,7 +55,7 @@ t5 agrees (hc after 16:4x): the floor is my 5e-28 (1e-29 to 1e-26), and call 4 a
 | wall of call 3 | | 25.5 ks (about 00:00 UTC) | 25473.1 s call, ended 23:42:50: hit (a call from the resume: 16:36:57 + 25.5 ks) |
 Delta after call 3 = 2.4332179889879445332614682581099220504280844950169; Delta(call 3) - Delta(call 2) = -3.4355e-23;
 Delta(512) - Delta(384) = -8.57763396823555011916577e-13 (call 2: -8.577633967891997e-13). This is a change between resolution levels, not an error bar.
-The floor rule does not end the run: the cut is 4e6 (above 10x). Call 4 is the floor check. Checkpoint 1000098 bytes, 23:42:50 UTC, sha256 73ca91abc9791910...; RSS 3.5 GB (row), sampler 3.14 GB.
+The floor rule does not end the run: the cut is 4e6 (above 10x). Call 4 is the floor check. Checkpoint 1000098 bytes, 23:42:50 UTC, sha256 73ca91abc9791910...; RSS 3.5 GB (row).
 
 Forecast for call 4 (written 23:4x UTC, call 4 ends about 06:48 UTC 12 Dec, cap 08:36:57):
 1. |F| after call 4: 2e-28 (1e-28 to 1e-27), cut under 10x (85 percent): the floor rule ends the run at call 4. mm5's M 512 at D 3.04315 went 1.09e-27 -> 2.21e-28 (cut 5) on the same rule.
@@ -73,5 +73,5 @@ Forecast for call 4 (written 23:4x UTC, call 4 ends about 06:48 UTC 12 Dec, cap 
 | wall of call 4 | 25.5 ks (ends about 06:48) | 25446.4 s call; ended 06:48:01: hit |
 Final state: Delta 2.4332179889879445332614682581104150884938476273952, |F| 8.90e-29; Delta(512) - Delta(384) = -8.57763396823555011423538874509894e-13
 (call 2 -8.577633967891997e-13, call 3 -8.577633968235550119e-13: the change after call 2 is 3.4e-23, so the digits shown by call 2 hold to 10 digits).
-This is a change between resolution levels, not an error bar. Whole run: 4 calls, 102598 s of wall from the first start (02:18:29 UTC 11 Dec) to the end (06:48:27 UTC 12 Dec), 28.5 h, including 36 s of call 3 lost at the stop and 30 s between the stop and the resume; the pilot's own clock restarted at the resume (wall_s 51457.8 s at state 2 in the first process, 51063.4 s at state 4 in the second; their sum 102521 s). t5's cap was 112000 s (twice the central 56000 s); 102.6 ks is 1.83x my central and 92 percent of the cap. Plain M 384 took 22586 s, so M 512 cost 4.5x. Peak RSS 5329 MB in the pilot's rows (call 4), sampler 3.6 GB.
+This is a change between resolution levels, not an error bar. Whole run: 4 calls, 102598 s of wall from the first start (02:18:29 UTC 11 Dec) to the end (06:48:27 UTC 12 Dec), 28.5 h, including 36 s of call 3 lost at the stop and 30 s between the stop and the resume; the pilot's own clock restarted at the resume (wall_s 51457.8 s at state 2 in the first process, 51063.4 s at state 4 in the second; their sum 102521 s). t5's cap was 112000 s (twice the central 56000 s); 102.6 ks is 1.83x my central and 92 percent of the cap. Plain M 384 took 22586 s, so M 512 cost 4.5x. Peak RSS 5329 MB in the pilot's rows (call 4), 4.85 GB in the 30 s sampler (the 3.6 GB quoted earlier was a latest reading, not the peak).
 State: out/s512/pilot_D3.043350_M512.npz (999774 bytes, sha256 692c6c28c0171f5243da9f4c96a8e4ca6b028678bb0313e5da9702482fe33acc).
