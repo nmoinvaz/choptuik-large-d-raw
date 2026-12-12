@@ -16,7 +16,7 @@ mkdir -p "$O/out" "$O/states" "$O/claim" "$HP/data/lowD_states"
 export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 log() { echo "$(date -u '+%Y-%m-%d %H:%M:%S') UTC $*" >> "$O/run.log"; }
 # perl's alarm survives exec, so the lift dies by SIGALRM at its cap (rc 142); macOS has no timeout(1) everywhere
-cap() { case $1 in 96|128|160|192) echo 21600;; 256) echo 28800;; 320) echo 28800;; 384) echo 28800;; *) echo 28800;; esac; }
+cap() { [ -n "${CAP:-}" ] && { echo "$CAP"; return; }; case $1 in 96|128|160|192) echo 21600;; 256) echo 28800;; 320) echo 28800;; 384) echo 28800;; *) echo 28800;; esac; }
 push() {
   until mkdir "$O/.pushlock" 2>/dev/null; do sleep 15; done
   perl -e 'alarm shift @ARGV; exec @ARGV' 900 bash "$O/tools/push_far.sh" "$LIVE" "$REL" "$REL: $1" >> "$O/push.log" 2>&1
@@ -43,7 +43,7 @@ lane() {
       [ "$(date +%s)" -lt "$END" ] || { log "lane $L: D $D M $M not started, past the deadline"; break; }
       t=$(date +%s)
       (cd "$HP" && perl -e 'alarm shift @ARGV; exec @ARGV' "$(cap "$M")" nice -n 10 "$PY" -u highm_check.py lift --M="$M" \
-        --start="$prev" --threads="$THREADS" --tag="$TAG" --out="$O/out/lift_D$D.jsonl" --no_dtau_timing) >> "$O/out/lift_D$D.log" 2>&1
+        --start="$prev" --threads="$THREADS" --tag="$TAG" --out="$O/out/lift_D$D.jsonl" --no_dtau_timing ${LIFT_OPTS:-}) >> "$O/out/lift_D$D.log" 2>&1
       rc=$?
       st=$HP/data/lowD_states/${TAG}_D${Df}_M${M}.npz
       if [ "$rc" != 0 ] || [ ! -s "$st" ]; then
