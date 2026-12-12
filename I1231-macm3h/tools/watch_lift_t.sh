@@ -1,7 +1,7 @@
 #!/bin/bash
 # watch_lift_t.sh: run_point (pid file) is SIGSTOPped by t5's order B (2026-12-11), so its wall cap does not fire.
 # Every 30 min append the lift's RSS, cpu and checkpoint age to logs/D3.125_M512_t.watch.log; SIGCONT run_point when
-# the lift has exited; stand-in stop rules: RSS over 12 GB, or 07:46 UTC (12 h from launch), kill the lift tree.
+# the lift has exited; RSS over 12 GB only logs an ALERT (t5, 03:00 UTC: memory watchers never kill); 07:46 UTC (12 h from launch) kills the lift tree.
 O=$HOME/Source/choptuik-large-d-raw-i1153/I1231-macm3h
 RP=$(cat $O/logs/D3.125_M512_t.rp.pid); LP=$(cat $O/logs/D3.125_M512_t.lift.pid)
 W=$O/logs/D3.125_M512_t.watch.log
@@ -16,10 +16,7 @@ while true; do
   fi
   gb=$(echo "scale=2; ${rss:-0}/1048576" | bc)
   echo "$(date -u '+%F %H:%M:%S UTC') lift $LP state $st cpu $(ps -o pcpu= -p $LP | tr -d ' ') RSS ${gb} GB ckpt mtime $(stat -f '%Sm' -t '%F %T local' $CK)" >> $W
-  if [ "${rss:-0}" -gt 12582912 ]; then
-    echo "$(date -u '+%F %H:%M:%S UTC') STOP memory ${gb} GB over 12 GB: killing the lift" >> $W
-    for q in $(pgrep -P $LP); do kill -9 $q; done; kill -9 $LP; kill -CONT $RP; exit 3
-  fi
+  [ "${rss:-0}" -gt 12582912 ] && echo "$(date -u '+%F %H:%M:%S UTC') ALERT RSS ${gb} GB over 12 GB (alert only, no kill)" >> $W
   if [ "$(date -u +%Y%m%d%H%M)" -ge 202612120746 ]; then
     echo "$(date -u '+%F %H:%M:%S UTC') STOP 12 h cap from launch (07:46 UTC): killing the lift" >> $W
     for q in $(pgrep -P $LP); do kill -9 $q; done; kill -9 $LP; kill -CONT $RP; exit 4
