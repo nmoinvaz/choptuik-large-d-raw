@@ -111,3 +111,27 @@ c = |F_2| / |F_1|^2 = 3.7e3 (call 1: 87): the quadratic constant grows with the 
 | calls to converge | 5 | 4..6 |
 | call time | 125 min | 110..135 |
 If it_max stops the run after call 4 (about 06:40 UTC), resume with --it_max raised (the checkpoint holds the last accepted step); call 5 would end past the 08:10 cap.
+
+## t5 orders (02:30 UTC): cap 11:10:31 UTC (unit i1153c1cap2 replaced i1153c1cap), keep the step
+Stop rules, fixed before call 3 ends: after call 3, stop and post the per-call table if the cut is below 10x (|F3| > 1.81e-8) or c = |F3|/|F2|^2 exceeds 1e5 (|F3| > 3.3e-9); then a smaller step from the last converged state. Otherwise run call 4, then resume past it_max 4 from the checkpoint to convergence or the cap.
+Note: my call-3 median forecast 5e-9 (c 1e5) is above the 3.3e-9 line, so P(stop) is about 0.5 on the forecast.
+
+## t5 amendment (02:35 UTC): the c rule is dropped
+The only stop after call 3 is a cut under 10x (|F3| > 1.81e-8). The c > 1e5 line (|F3| > 3.3e-9) no longer stops the run: growth in c alone does not end the quadratic regime while c|F| stays below 0.1, and a cut under about 3x, which leaves it, is caught by the 10x rule. At the median forecast c|F3| = 1.5e5 x 5e-9 = 7.5e-4. P(stop) on my forecast is now below 0.1 (a cut under 10x needs |F3| above 1.81e-8, the forecast range tops at 1e-7).
+
+## 3.0211 call 3 (04:32 UTC), scored; call 4 forecast written before it ends
+Call 3: |F| 1.81e-7 -> 4.49e-11 (cut 4030x), time 7457 s (124 min), lam 1, |dz| 0.034, dDelta +1.23e-9, Delta 2.2165343613270938 (+3.08e-17). Forecast 5e-9 (1e-9..1e-7): MISS, 110x low (below the range). c = |F3|/|F2|^2 = 1.37e3 (call 2: 3.7e3, call 1: 87). The 10x stop rule did not fire; call 4 runs.
+| quantity | forecast | range |
+|---|---|---|
+| |F| after call 4 | 3e-18 (c 1.4e3) | 1e-21..1e-14 |
+| |F| after call 4 below 1e-12 (step converged) | P 0.93 | |
+| call 4 time | 125 min (end ~06:37 UTC) | 110..135 |
+| Delta change in call 4 | +1e-16 (|dz| ~ 1e-6) | 1e-18..1e-14 |
+Call 4 is the last of it_max 4. If |F4| is below 1e-12 the step is converged and no resume is needed; else resume past it_max 4 from the checkpoint.
+
+## 3.0211 call 4 and the step (06:29 UTC), scored
+Call 4: |F| 4.49e-11 -> 1.27e-16 (cut 3.5e5x), 6954 s, lam 1, |dz| 2.33e-5, dDelta +4.21e-12, Delta 2.2165343613312998 (-2.07e-16). Forecast |F| 3e-18 (1e-21..1e-14): inside range, 40x high. Time 125 min (110..135): hit (116 min). dDelta forecast +1e-16: miss (+4.2e-12; |dz| 2.3e-5, not 1e-6). c4 = 6.3e4 (c1..c4: 87, 3.7e3, 1.4e3, 6.3e4).
+The pilot ended at it_max 4 with |F| below tol 1e-12: reason it_max, converged False. A resume at --it_max 5 (run_c1_resume5.sh, 102 s) logged "|F| 1.27e-16 < 1e-12: no Newton call" and wrote nh_D3.0211_M384.npz, converged True (tol). The step's run.out line "end rc 124" is the 8 h timeout released late (the pilot had ended; 29911 s > 28800 s).
+Step: D 3.0211, 4 calls, 29911 s (8.31 h), all beside a 10-thread lift. Start |F| 8.96e-3 (forecast cubic 8.956e-3).
+p1 bands (p1_bands.py, selftest passes, --mutate=band fails): top band .95-1 8.76e-3 at 3.0211 against 7.43e-3 at 3.022 (x1.18 per 0.0009 in D); forecast 8.7e-3 (7.5e-3..1.1e-2): hit. Band .9-.95 1.91e-2 (1.61e-2 at 3.022).
+Projection of the top band to 3.010875 at x1.18 per 0.0009: 0.057; at the x1.4 per 0.002 forecast rate: 0.049. Both sit at the 0.05 stop line.

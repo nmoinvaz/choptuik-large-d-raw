@@ -9,3 +9,4 @@ Layout: inputs/ states, out/ jsonl rows and run logs, logs/ unit logs, desk/ for
 D 3.15 M 384 -> 512 (lift1231v, order t5 2026-12-11 ~21:55 UTC): input lift1231_D3.1500_M384.npz (I1231-dh170, cmp equal). Solve 21:55 to 04:25 UTC, unit stopped at 04:52 UTC
 in the timed step after it (t5's order), so no rc file. Result: desk/result_D3.15_M512.md.
 D 3.5 and D 3.475 (M 256 -> 320, tags lift1231w and lift1231x): unit i1231q, started 04:52 UTC after i1231v was stopped; inputs lift1231_D3.5000_M256.npz and lift1231_D3.4750_M256.npz.
+D 3.5 and D 3.475 (M 256 -> 320, tags lift1231w and lift1231x): both rc 0; results desk/result_D3.5_M320.md and desk/result_D3.475_M320.md; states in states/.
