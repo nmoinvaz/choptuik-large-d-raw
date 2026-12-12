@@ -54,3 +54,11 @@ The states' nodes hold 0.005, 0.02 where rii.py looks for the valley (0.01, 0.02
 | D 3.028 M 320 | I1153-dh610/march/mq_D3.0280_M320.npz | 82f45d4457001f03179cb2283d014f6702edb8fe4f06bc934f4e7f0d8710c90b |
 | D 3.024 M 384 | I1153-macm3/rn/rn384_D3.0240_M384.npz | a309965a4e200c896de9091a1aefc38c43d5c1db1c72a792e85e28d80bd84dcb |
 | D 3.024 M 320 | I1153-dh610/march/mqr_D3.0240_M320.npz | 9596fc7019254b0375ab57db6431e6263a0f5d4d5ef32a47b4ec2894163e555a |
+
+## Designed-chart jobs 1-4 (v2/), code 8259d1c46
+
+`v2/<job>/`: `control.log` (`--mutate=chart`, check only), `rii` (rows), `run.log`, `time.log`, `<job>_newton.npz`
+(`--save`). Driver: one job at a time, `--tilt --storage block --max_it 16 --newton 1 --compare --save --threads 8`
+under `timeout 48h`; sigma from ln lam linear in ln(D - 3) through the two nearest posted lams (job 2 and job 4 use
+the M 384 lam of the same D). Forecasts: `desk/forecast_designed.md`. Job 1's first check on 65bdff00+f73f0013 read
+|F| 2.076e-13 before the Newton step (bar 1e-13); that run was stopped to add `--save`.
