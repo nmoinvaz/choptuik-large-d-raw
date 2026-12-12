@@ -47,3 +47,9 @@ p x 0.0315 in ln between D 3.044375 and 3.043, with p from 0.25 to 0.6.
 | gamma = 1/lam | 0.1565 | 0.1548 to 0.1572 |
 | last step's \|dlam\| / lam | below 1e-13 (pass) | |
 | max\|M(lam) x\| / max\|x\| | 1e-19 | below 1e-15 (pass); the pilot read 1.7e-20 |
+
+### Block 2 scored (2026-12-12 10:46 UTC)
+
+The main run was stopped by the coordinator after 1 h 59 min, in the column phase (RSS 1.43 GB, no jump to the matrix). The LU
+seconds, peak memory, steps and lam of block 2 were not measured and are not scored. Only this was read: the column phase at
+M 320 took more than 1 h 59 min, which block 2 did not separate from the LU.

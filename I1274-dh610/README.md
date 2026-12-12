@@ -30,4 +30,4 @@ n (unknowns of the mode matrix): 11264 at M' 128, 28160 at M 320.
 | planted | `rii.py planted` and `--mutate=shift` | `planted.log` | 6.4e-16 (pass); the shift control fails at 7.4e-10 |
 | 1 pilot | D 3.044375, M' 128, sigma 6.3318, 8 threads | `pilot/rii_m128.{jsonl,log,time,rc}`, `pilot/run_pilot.sh` | lam 6.3317291479938918259, 2.2e-15 from the root; LU 999 s; 3 steps; 2.16 GiB |
 | 2 check | D 3.043 M 320, `--tilt --check_only`, and `--mutate=chart` | `main/check*.log`, `main/run_check.sh` | `chart pilot rebuilt`, \|F\| 1.08e-27; control 8.2e-10 |
-| 3 main | D 3.043 M 320, sigma 6.38, `--tilt`, `--max_it 16`, `HP_DENSE_M_MAX=320` | `main/rii_m320.*`, `main/run_main.sh` | running from 08:47 UTC (unit i1274-main) |
+| 3 main | D 3.043 M 320, sigma 6.38, `--tilt`, `--max_it 16`, `HP_DENSE_M_MAX=320` | `main/rii_m320.log`, `main/rss.log`, `main/STOPPED.md`, `main/run_main.sh` | stopped 10:46 UTC by the coordinator, still in the column phase after 1 h 59 min (RSS 1.43 GB); no lam. `main/STOPPED.md` |
