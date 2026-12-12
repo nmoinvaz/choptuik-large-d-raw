@@ -1,0 +1,18 @@
+=== default: nice -n 10 cargo test --release
+2026-12-12 17:09:54
+default exit 0
+2026-12-12 17:18:05
+=== avx2: nice -n 10 env RUSTFLAGS=-C target-feature=+avx2,+fma cargo test --release --target-dir target-avx2
+2026-12-12 17:18:05
+avx2 exit 0
+2026-12-12 17:23:11
+=== native: nice -n 10 env RUSTFLAGS=-C target-cpu=native cargo test --release --target-dir target-native
+2026-12-12 17:23:11
+native exit 0
+2026-12-12 17:28:20
+=== portable: nice -n 10 cargo test --release --features portable --target-dir target-portable
+2026-12-12 17:28:20
+portable exit 0
+2026-12-12 17:33:16
+=== done rc=0
+2026-12-12 17:33:16

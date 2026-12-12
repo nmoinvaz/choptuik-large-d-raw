@@ -1,0 +1,4 @@
+2026-12-12 17:09 UTC forecast: md_full2.sh, 4 backends unfiltered on 12 cpus at nice 10, wall time 50 min (range 30-90); 
+(before: 92 min on 2 cores, but with the output cut at 12 lines, so the remaining 22 test binaries were of unknown cost)
+Score: ran 17:09:54 to 17:33:16 UTC = 23 min 22 s (default 8:11, avx2 5:06, native 5:09, portable 4:56). Forecast 50 min (30-90) MISSED by 2x: the earlier 2-core times were dominated by one-core-bound lib tests plus the second-long ones; with 12 cpus and warm target dirs the suite is 2x faster than the 30 min first backend alone.
+Pass rule (per backend: "test result:" lines = "Running " lines + doctest runs, all 0 failed, exit 0): default/avx2/native/portable each 35 = 34 + 1, 0 nonzero-failed, exit 0. Branch dd-staircase-lu f8288b4.
