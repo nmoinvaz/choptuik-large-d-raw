@@ -17,3 +17,15 @@ its recorded 1.8225398619967e-27 bit for bit on these kernels; moving its h and 
 2.6e-30 to 2.6e-16 (`tools/h_perturb.py`). The x-chart pilot states rebuild h and h' with numpy's exp, cos and FFT at
 read time (`pilot.tilt_chart`), and numpy, scipy and an exact 50-digit h give 9.05e-17, 9.24e-17 and 1.24e-16 on the 3.04315
 state (`tools/h_variants.py`). `tools/where_F.py` lists the blocks.
+
+## Newton from the stored states on this machine's h (t5's order, 2026-12-12)
+`tools/run_newton.sh STATE OUTDIR`: pilot.py of main 8e42ee38 (kernel 8e42ee38), 2 threads each, jac f64, `--it_max 2`, the two runs in
+parallel; `newton/M320/`, `newton/M384/` hold the pilot's log, jsonl and checkpoint. Step 1 and 2 (|F|, max|dz|, Delta change from the stored):
+| state | step | \|F\| | max\|dz\| | change from stored Delta |
+|---|---|---|---|---|
+| D 3.043 M 320 | 0 | 5.01e-17 | | |
+| | 1 | 1.42e-27 | 8.9e-15 | -5.378833951593677e-19 |
+| | 2 | 2.95e-29 | 4.3e-25 | -5.378833951593677e-19 - 3.6e-31 |
+| D 3.04315 M 384 | 0 | 9.05e-17 | | |
+| | 1 | 5.40e-28 | 1.67e-14 | -4.861192884619909e-18 |
+| | 2 | 5.15e-29 | 4.5e-24 | -4.861192884619909e-18 + 2.6e-31 |
