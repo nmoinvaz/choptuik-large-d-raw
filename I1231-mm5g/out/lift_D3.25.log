@@ -7,3 +7,11 @@ D 3.25 M 384: Newton call 2 of at most 14
   newton 0: |F| 9.75e-12 |dz| 1.28e-08 lam 0.000977 dDelta +1.35e-16 Delta 3.193153813772188 piv 1.8e-04..2.2e+02  t 1430.2s
 D 3.25 M 384: Newton call 3 of at most 14
 tools/lowd_lift.sh: line 42: 60807 Terminated: 15          perl -e 'alarm shift @ARGV; exec @ARGV' "$(cap "$M")" nice -n 10 "$PY" -u highm_check.py lift --M="$M" --start="$prev" --threads="$THREADS" --tag="$TAG" --out="$O/out/lift_D$D.jsonl" --no_dtau_timing
+hpkernel /Users/nathan/Source/choptuik-main-lift2/.venv/lib/python3.14/site-packages/hpkernel/_hpkernel.cpython-314-darwin.so, built 2026-12-09 20:06 UTC
+D 3.25 M 384: L 26113, steps 1172, start |F| 9.7e-12
+D 3.25 M 384: Newton call 1 of at most 10
+  newton 0: |F| 9.74e-12 |dz| 1.28e-08 lam 0.0156 dDelta +1.18e-15 Delta 3.193153813772189 piv 1.8e-04..1.3e+01  t 1696.2s
+D 3.25 M 384: Newton call 2 of at most 10
+  newton 0: |F| 9.59e-12 |dz| 1.34e-08 lam 0.00195 dDelta -5.41e-16 Delta 3.193153813772188 piv 1.8e-04..8.2e+01  t 2275.4s
+D 3.25 M 384: Newton call 3 of at most 10
+  newton 0: |F| 9.57e-12: no decrease along the f64-Jacobian step; retrying with the dd4 Jacobian (M > 128: no exact dense Jacobian)
