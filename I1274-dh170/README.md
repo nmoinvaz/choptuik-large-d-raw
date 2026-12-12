@@ -35,3 +35,22 @@ Run: `HP_DENSE_M_MAX=320 timeout 48h nice -n 10 python i1274/rii.py ... --sigma 
 Cross-check with mm5's block-storage run of the same state (`--storage block`, code 65bdff00, issue comment 7648915859
 and 7650535573): lam 6.512923673851728379051 against 6.5129236738517283914 here, a difference of 1.2e-17 (relative
 1.9e-18). The two differ in storage and machine.
+
+## Jobs 1-4 (D 3.028 and D 3.024, M 384 and M 320): stopped at the chart check
+
+Code: worktree at 65bdff00 (hp rebuilt, venv-1274, 14:25-14:40 UTC 12 Dec). Every state's check and its `--mutate=chart`
+control stop before any |F| with the same message (`d3028_m384/`, `d3028_m320/`, `d3024_m384/`, `d3024_m320/`, files
+`check.log`, `check_mut.log`):
+
+    File "hp/i1274/rii.py", line 191, in main
+      b = next(i for i in range(len(nodes) - 1) if (nodes[i], nodes[i + 1]) == TD.VALLEY)
+    StopIteration
+
+The states' nodes hold 0.005, 0.02 where rii.py looks for the valley (0.01, 0.02). Chart not changed.
+
+| state | raw path | sha256 |
+|---|---|---|
+| D 3.028 M 384 | I1153-macm3/rn/rn384_D3.0280_M384.npz | 81e2ec30aa24a1fd24b693b2f4e635df7c23ca9271f63a39972619c0da831953 |
+| D 3.028 M 320 | I1153-dh610/march/mq_D3.0280_M320.npz | 82f45d4457001f03179cb2283d014f6702edb8fe4f06bc934f4e7f0d8710c90b |
+| D 3.024 M 384 | I1153-macm3/rn/rn384_D3.0240_M384.npz | a309965a4e200c896de9091a1aefc38c43d5c1db1c72a792e85e28d80bd84dcb |
+| D 3.024 M 320 | I1153-dh610/march/mqr_D3.0240_M320.npz | 9596fc7019254b0375ab57db6431e6263a0f5d4d5ef32a47b4ec2894163e555a |
