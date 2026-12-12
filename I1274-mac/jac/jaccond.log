@@ -1,0 +1,11 @@
+tn_m128.npz tilt True |F| 4.391721274032467e-20
+  cond_1(J) ~ 1.71e+08; max|J64 - J| / max|J| 3.38e-13
+  |x - x_true|/|x_true| 2.09e-09 (J's own f64 solve)
+  |x64 - x|/|x| 1.31e-07 (the step error of the f64 Jacobian: Newton's contraction)
+  |J64^-1 E x| / |x| 1.32e-07
+tmap_D3.044375_M128.npz tilt False |F| 3.470987982972452e-29
+  cond_1(J) ~ 7.73e+22; max|J64 - J| / max|J| 2.12e-12
+  |x - x_true|/|x_true| 2.25e+04 (J's own f64 solve)
+  |x64 - x|/|x| 3.29e+04 (the step error of the f64 Jacobian: Newton's contraction)
+  |J64^-1 E x| / |x| 7.40e+08
+rc 0 2026-12-12 10:55:29 UTC

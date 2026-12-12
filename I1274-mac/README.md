@@ -21,3 +21,8 @@ Contents:
 - `tilt/`: `hp/i1274/tilt_newton.py --jac dd` to the end (`tn_m128.npz`, |F| 2.3e-28, Delta 2.441488096502413373827,
   5.09e-10 above the M 512 row 2.44148809599358, the untilted state 2.30e-9) and `rii.py --tilt --storage block` on it:
   lam 6.3317291586568322495, gamma 0.15793474024908116 (the untilted 0.15793474051505096; bar 1e-7).
+- `jac/`: why the f64 Newton stalls on the tilted tau-mapped grid. `jaccmp.py`: the dense f64 Jacobian against the
+  exact one at the tilted solution, column and row bins (max relative difference 6e-12; no missing term).
+  `jaccond.py`: cond_1 and the step error of the f64 Jacobian, at the tilted solution (cond 1.7e8, step error 1.3e-7),
+  the untilted solution (7.7e22) and the tilted solve's start, the untilted state with the tilt on (1.9e19): the
+  start is nearly singular, so f64 steps fail there and double-double steps converge linearly until it is not.
