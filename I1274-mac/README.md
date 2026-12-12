@@ -38,7 +38,7 @@ Contents:
   -> 3.0e-29, `tn_m128_out.npz`), then `--plan stored`, dense and block: lam 6.3317291586568322495 in 4 steps,
   residual 1.1e-18, the valley-matched lam to every digit.
 - `resolved/`: result records (`hp/tilted_record.py`) of tilted states re-solved on a fresh plan by `rii.py --newton K
-  --save`, each naming the solve it replaces in `hp/data/delta_tilted_lowD.csv`. `nh3110f_D3.0110_M320.json`: the state
+  --save`, each naming the solves on the old plan that it replaces in `hp/data/delta_tilted_lowD.csv`. `nh3110f_D3.0110_M320.json`: the state
   `I1274-mm5/D3.011_M320r/nh3110r_D3.0110_M320_newton.npz` (raw f3c89c828, sha256 in the record; three Newton steps on
   mm5, |F| 6.4e-7 -> 1.1e-27, Delta +1.227e-10). Reloaded here on its saved plan: |F| 1.125e-27, the chart control
   2.058e-4 (`check_D3.0110.log`).
