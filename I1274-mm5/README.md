@@ -51,7 +51,7 @@ above, which keep 1.0). Reported: gamma(384) - gamma(320) where both exist.
 - `desk/`: forecasts, `next_sigma.py`.
 - `gamma_block.csv`: all D.
 
-## Status (2026-12-12 13:45 UTC)
+## Status (2026-12-12 15:15 UTC)
 
 Lane A (10 threads) and lane B (8 threads, from 11:03 UTC) by the coordinator's order of 11:05 UTC.
 
@@ -61,7 +61,7 @@ Lane A (10 threads) and lane B (8 threads, from 11:03 UTC) by the coordinator's 
 | D 3.04 M 320 | 1.384e-16 | 1.779e-09 | main run done: lam 6.512923673851728379, 8 steps |
 | D 3.03 M 320 | 1.320e-08 | 5.012e-08 | check FAILS; by the coordinator's order (11:15) the state is skipped: p5y was solved on a 2103-step plan, its own plan needs 4922 |
 | D 3.043 M 320 | 1.167e-16 | 8.177e-10 | main run done (lane B, 8 threads): lam 6.38654076341244226, 4 steps |
-| D 3.043 M 384 | 9.104e-17 | 4.764e-11 | main run on lane B, started 12:16 UTC, sigma 6.3865 |
+| D 3.043 M 384 | 9.104e-17 | 4.764e-11 | main run done (lane B, 8 threads): lam 6.38654075970758625, 3 steps, factor 10298 s; gamma(384) - gamma(320) = +9.08e-11 |
 | D 3.0425 M 384 | 9.475e-17 | 5.169e-11 | main run on lane A, started 13:41 UTC, sigma 6.4069 |
 | D 3.0425 M 320 | 1.202e-16 | 9.858e-10 | main run done (lane A, 10 threads, idle for want of a runnable designed-chart state): lam 6.40693940146556180, 3 steps |
 | D 3.026 M 384, D 3.026 M 320, D 3.02, D 3.015, D 3.011 | none | none | `rii.py` (65bdff00) stops with `StopIteration` at line 191, before any \|F\|: these states are designed charts (`meta['valley']` = [0.005, 0.02], `meta['h']`), and `rii.py` looks for the valley [0.01, 0.02] only |
