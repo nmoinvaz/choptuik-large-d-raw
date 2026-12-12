@@ -17,3 +17,5 @@ Lane B runs D 3.011 M 320 (Newton, 8 threads) beside it. Guard 0.5.
 | whole run | 16500 s | 12500 to 26000 |
 | lam | 7.32 | 7.0 to 7.7 |
 | lam(after) - lam(before) | 1e-11 | 1e-15 to 1e-7 (either sign) |
+
+Restarted 17:31 UTC on rii.py 8259d1c4 with `--save` by the coordinator's order; this forecast, sigma and bars are unchanged. The first start (17:26, ed15ac91) was stopped after 5 min in the first Newton step.

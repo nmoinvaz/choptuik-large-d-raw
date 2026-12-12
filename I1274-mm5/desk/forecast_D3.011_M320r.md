@@ -19,3 +19,5 @@ threads. Lane A runs D 3.026 M 384 (Newton, 10 threads) beside it. Newton steps 
 | whole run | 22500 s | 15000 to 36000 |
 | lam | 9.24 | 8.5 to 10.2 (guard 0.5 around 9.2365: odds of landing outside about 1 in 3) |
 | lam(after) - lam(before) | 1e-8 | 1e-12 to 1e-4 (either sign) |
+
+Restarted 17:31 UTC on rii.py 8259d1c4 with `--save` by the coordinator's order; this forecast, sigma and bars are unchanged. The first start (17:26, ed15ac91) was stopped after 5 min in the first Newton step.
