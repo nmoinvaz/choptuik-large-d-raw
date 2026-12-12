@@ -29,7 +29,7 @@ t5's forecasts are adopted where marked (t5); mine have my own basis.
 - after each call the iterate's bands (`p1_bands.py` on `ln384_D<D>_M384_ckpt.npz`): stop if .9-.95 or .95-1 is 1e-1 or more, or .8-.9 is 5e-1 or more. The converged
   states carry about 1.3e-1 in .8-.9 by themselves, so 1e-1 there would stop a correct run; the failed 3.0184 iterate read 1.0, 1.5 and 1.6. The check is first run on that iterate (must stop) and on the seed (must not).
 
-## D 3.018, scored (21:33 UTC; unit i1153lift18, 20:55:57 to 21:31:03 UTC, one call, stopped by lift_stops.sh on the bands rule; Newton call 1 of the lift read at 21:31 UTC)
+## D 3.018, scored (21:32 UTC; unit i1153lift18, 20:55:57 to 21:31:03 UTC, one call, stopped by lift_stops.sh on the bands rule; Newton call 1 of the lift read at 21:31 UTC)
 - Start |F| 8.602e-4: t5 1.4e-3 (5e-4..4e-3) hit, inside the range, 0.61 of the centre; mine 1.5e-3 (3e-4..1e-2) hit. The start has 1772 tilted steps (mine: as the M 320 plan).
 - |F| after call 1 1.979e-5 (cut 43.5): mine 3e-6 (3e-7..3e-5) inside, on the high side. |F1| / |F0|^2 = 26.8, against 1.5 at the 3.022 lift.
 - lam 1: hit. Call time 2106 s = 35.1 min: mine 36 (30..42) hit; t5 40: 12% under.
