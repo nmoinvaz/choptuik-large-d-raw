@@ -26,3 +26,14 @@ Contents:
   `jaccond.py`: cond_1 and the step error of the f64 Jacobian, at the tilted solution (cond 1.7e8, step error 1.3e-7),
   the untilted solution (7.7e22) and the tilted solve's start, the untilted state with the tilt on (1.9e19): the
   start is nearly singular, so f64 steps fail there and double-double steps converge linearly until it is not.
+- `planscan/`: max|F| of every state of the tilted table (hp/data/delta_tilted_lowD.csv) on its stored plan and on
+  a fresh plan (tol 1e-32, hmax 0.05), outward layout, by `rii.py --check_only --match out --plan stored|own`
+  (8259d1c46): `run.sh` -> `scan.csv` (the three M 384 walk rows, whose states sit in `cont384/states/`, run by hand
+  with the same command). The half-node rows grow from 6e-20 at D 3.018 to 6.4e-7 at D 3.011. `segswap.py` (D 3.011):
+  the fresh plan's steps in one segment at a time; segment [0.0025, 0.005] (91 stored steps, 364 fresh) alone gives
+  6.40e-7, the outer segments 12-19 up to 5.8e-10. `tol_d3011.py`: fresh plans of tol 1e-20 to 1e-32 all give 6.40e-7.
+- `p5y/`: one mixed Newton step on p5y (D 3.03, M 320) on its fresh plan (|F| 1.124e-8): dDelta 2.643935e-15,
+  max|dz| 8.6e-7, |F| after 3.4e-14 (5517 s).
+- `matchout/`: `rii.py` on the outward layout (`--match out`): two Newton steps on the M' 128 tilted state (|F| 4.4e-20
+  -> 3.0e-29, `tn_m128_out.npz`), then `--plan stored`, dense and block: lam 6.3317291586568322495 in 4 steps,
+  residual 1.1e-18, the valley-matched lam to every digit.
