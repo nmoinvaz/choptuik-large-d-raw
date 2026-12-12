@@ -1,0 +1,81 @@
+  py loop starts 21:19:50 UTC
+  qn 0 [full]: |F| 2.93e-28 -> 3.53e-15, |dz| 1.1e-07 -> 1.9e-13, lam 1, dDelta -1.52e-14, piv 5.5e-12..1.1e+09, 2.08 s
+  qn 1 [full]: |F| 3.53e-15 -> 1.29e-25, |dz| 1.9e-13 -> 1.9e-13, lam 1, dDelta -7.87e-20, piv 2.9e-16..1.1e+09, 2.08 s
+  qn 2 [full]: |F| 1.29e-25 -> 6.73e-26, |dz| 1.9e-13 -> 1.6e-18, lam 1, dDelta +7.88e-20, piv 2.9e-16..1.1e+09, 2.06 s
+  qn 3 [full]: |F| 6.73e-26 -> 6.46e-37, |dz| 1.6e-18 -> 9.9e-24, lam 1, dDelta -7.89e-26, piv 2.9e-16..1.1e+09, 2.1 s
+  qn 4 [full]: |F| 6.46e-37 -> 2.76e-47, |dz| 9.9e-24 -> 1.4e-39, lam 1, dDelta +1.91e-30, piv 2.9e-16..1.1e+09, 2.09 s
+  qn 5 [full]: |F| 2.76e-47 -> 5.01e-53, |dz| 1.4e-39 -> 1.5e-41, lam 1, dDelta -2.97e-46, piv 2.9e-16..1.1e+09, 2.08 s
+  qn 6: |F| 5.01e-53 converged, Delta 1.78123968193092619 +3.9940e-18
+  rust loop starts 21:20:04 UTC
+  qn 0 [full]: |F| 8.31e-22 -> 3.71e-15, |dz| 1.1e-07 -> 2.0e-13, lam 1, dDelta -1.59e-14 (multisolver)
+  qn 1 [full]: |F| 3.71e-15 -> 1.85e-15, |dz| 2.0e-13 -> 1.2e-13, lam 0.5, dDelta -7.37e-20 (multisolver)
+  qn 2 [full]: |F| 1.85e-15 -> 9.26e-16, |dz| 1.2e-13 -> 9.8e-14, lam 0.5, dDelta +4.55e-20 (multisolver)
+  qn: |F| 9.26e-16: no trial step accepted in phase 'full' (refused), stopping
+far : py 6 steps, conv True, Delta 1.78123968193092619, last dz 1.5e-41 (14.6 s); rust 3 steps, conv False, last dz 9.8e-14 (31.1 s); Delta_rust - Delta_py -6.5e-16; bit for bit False: DIFFERS
+    py lam [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, None]
+    rust lam [1.0, 0.5, 0.5, 0.0]
+    py modes ['full', 'full', 'full', 'full', 'full', 'full', 'full'], rust modes ['full', 'full', 'full', 'full']
+    converged: py True, rust False
+    bits differ: 4 of 4 parts of the end state; lam py [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, None], rust [1.0, 0.5, 0.5, 0.0]
+  py loop starts 21:20:36 UTC
+  qn 0 [full]: |F| 2.46e-07 -> 9.70e-14, |dz| 1.0e-06 -> 1.3e-11, lam 1, dDelta -1.00e-06, piv 2.4e-03..4.0e+00, 35.4 s
+  qn 1 [full]: |F| 9.70e-14 -> 2.75e-25, |dz| 1.3e-11 -> 2.7e-22, lam 1, dDelta +6.78e-13, piv 2.4e-03..4.0e+00, 35.1 s
+  qn 2 [full]: |F| 2.75e-25 -> 3.77e-43, |dz| 2.7e-22 -> 2.0e-40, lam 1, dDelta -3.23e-25, piv 2.4e-03..4.0e+00, 35.28 s
+  qn 3 [full]: |F| 3.77e-43 -> 2.27e-62, |dz| 2.0e-40 -> 4.3e-60, lam 1, dDelta -4.03e-45, piv 2.4e-03..4.0e+00, 35.41 s
+  qn 4: |F| 2.27e-62 converged, Delta 3.44545279616531097 +1.1895e-16
+  rust loop starts 21:23:32 UTC
+  qn 0 [full]: |F| 2.46e-07 -> 9.70e-14, |dz| 1.0e-06 -> nan, lam 1, dDelta -1.00e-06 (multisolver)
+  qn 1 [full]: |F| 9.70e-14 -> 2.75e-25, |dz| 1.3e-11 -> nan, lam 1, dDelta +6.78e-13 (multisolver)
+  qn 2 [full]: |F| 2.75e-25 -> 1.13e-31, |dz| 2.7e-22 -> nan, lam 1, dDelta -3.23e-25 (multisolver)
+  qn 3 [full]: |F| 1.13e-31 -> 5.50e-32, |dz| 6.4e-32 -> nan, lam 1, dDelta +0.00e+00 (multisolver)
+  qn 4 [full]: |F| 5.50e-32 -> 1.98e-32, |dz| 8.4e-32 -> nan, lam 0.0625, dDelta +0.00e+00 (multisolver)
+  qn: |F| 1.98e-32: no trial step accepted in phase 'full' (no_decrease), stopping
+F   : py 4 steps, conv True, Delta 3.44545279616531097, last dz 4.3e-60 (176.7 s); rust 5 steps, conv False, last dz 8.4e-32 (211.4 s); Delta_rust - Delta_py +0.0e+00 (bound 8.4e-31): DIFFERS
+    py lam [1.0, 1.0, 1.0, 1.0, None]
+    rust lam [1.0, 1.0, 1.0, 1.0, 0.0625, 0.0]
+    py modes ['full', 'full', 'full', 'full', 'full'], rust modes ['full', 'full', 'full', 'full', 'full', 'full']
+    converged: py True, rust False
+  py loop starts 21:27:04 UTC
+  qn 0 [all]: |F| 2.46e-07 -> 9.70e-14, |dz| 1.0e-06 -> 7.9e-11, lam 1, dDelta -1.00e-06, piv 2.4e-03..4.0e+00, 35.33 s
+  qn 1 [all]: |F| 9.70e-14 -> 6.56e-17, |dz| 1.3e-11 -> 7.5e-11, lam 1, dDelta +6.78e-13, piv 2.4e-03..4.0e+00, 34.74 s
+  qn 2 [all]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.8e-20 -> 7.5e-11, lam 1, dDelta -9.31e-24, piv 2.4e-03..4.0e+00, 34.68 s
+  qn: phase 'all' stalled at |F| 6.6e-17; phase 'full'
+  qn 3 [full]: |F| 6.56e-17 -> 2.68e-20, |dz| 7.5e-11 -> 5.4e-18, lam 1, dDelta -2.37e-14, piv 2.4e-03..4.0e+00, 35.08 s
+  qn 4 [full]: |F| 2.68e-20 -> 4.11e-35, |dz| 5.4e-18 -> 4.9e-33, lam 1, dDelta +7.07e-22, piv 2.4e-03..4.0e+00, 34.74 s
+  qn 5 [full]: |F| 4.11e-35 -> 4.47e-62, |dz| 4.9e-33 -> 4.5e-60, lam 1, dDelta +1.25e-36, piv 2.4e-03..4.0e+00, 34.87 s
+  qn 6: |F| 4.47e-62 converged, Delta 3.44545279616531097 +1.1895e-16
+  rust loop starts 21:31:09 UTC
+  qn 0 [all]: |F| 2.46e-07 -> 9.70e-14, |dz| 1.0e-06 -> 1.3e-11, lam 1, dDelta -1.00e-06 (multisolver)
+  qn 1 [all]: |F| 9.70e-14 -> 6.56e-17, |dz| 1.3e-11 -> 1.8e-20, lam 1, dDelta +6.78e-13 (multisolver)
+  qn 2 [all]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.8e-20 -> 1.3e-27, lam 1, dDelta -9.31e-24 (multisolver)
+  qn: phase 'all' stalled at |F| 6.6e-17; phase 'full'
+  qn 3 [full]: |F| 6.56e-17 -> 2.68e-20, |dz| 7.5e-11 -> 5.4e-18, lam 1, dDelta -2.37e-14 (multisolver)
+  qn 4 [full]: |F| 2.68e-20 -> 1.98e-31, |dz| 5.4e-18 -> 7.2e-32, lam 1, dDelta +7.07e-22 (multisolver)
+  qn 5 [full]: |F| 1.98e-31 -> 2.94e-32, |dz| 7.2e-32 -> 6.4e-32, lam 0.125, dDelta +0.00e+00 (multisolver)
+  qn: |F| 2.94e-32: no trial step accepted in phase 'full' (refused), stopping
+all : py 6 steps, conv True, Delta 3.44545279616531097, last dz 4.5e-60 (245.5 s); rust 6 steps, conv False, last dz 6.4e-32 (737.0 s); Delta_rust - Delta_py +0.0e+00 (bound 6.4e-31): DIFFERS
+    py lam [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, None]
+    rust lam [1.0, 1.0, 1.0, 1.0, 1.0, 0.125, 0.0]
+    py modes ['all', 'all', 'all', 'full', 'full', 'full', 'full'], rust modes ['all', 'all', 'all', 'full', 'full', 'full', 'full']
+    converged: py True, rust False
+  py loop starts 21:43:26 UTC
+  qn: 4 junk directions frozen (sigma 5e-07..3e-06), 0 weak ones with Delta content solved (sigma 0e+00..0e+00)
+  qn 0 [sel]: |F| 2.46e-07 -> 9.70e-14, |dz| 1.0e-06 -> 7.9e-11, lam 1, dDelta -1.00e-06, piv 2.4e-03..4.0e+00, 34.81 s
+  qn 1 [sel]: |F| 9.70e-14 -> 6.56e-17, |dz| 1.3e-11 -> 7.5e-11, lam 1, dDelta +6.78e-13, piv 2.4e-03..4.0e+00, 35.15 s
+  qn 2 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.8e-20 -> 7.5e-11, lam 1, dDelta -9.31e-24, piv 2.4e-03..4.0e+00, 35.26 s
+  qn 3: projected correction 5.2e-26 below 1e-23 with the junk frozen: converged at |F| 6.56e-17, Delta 3.44545279616533495 -1.9758e-16
+  rust loop starts 21:45:48 UTC
+  qn: 4 junk directions frozen, 0 weak ones with Delta content solved
+  qn 0 [sel]: |F| 2.46e-07 -> 9.70e-14, |dz| 1.0e-06 -> 1.3e-11, lam 1, dDelta -1.00e-06 (multisolver)
+  qn 1 [sel]: |F| 9.70e-14 -> 6.56e-17, |dz| 1.3e-11 -> 1.8e-20, lam 1, dDelta +6.78e-13 (multisolver)
+  qn 2 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.8e-20 -> 1.3e-27, lam 1, dDelta -9.31e-24 (multisolver)
+  qn 3 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 1.3e-27 -> 5.7e-32, lam 1, dDelta +3.45e-31 (multisolver)
+  qn 4 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 5.7e-32 -> 5.7e-32, lam 0.0078125, dDelta +0.00e+00 (multisolver)
+  qn 5 [sel]: |F| 6.56e-17 -> 6.56e-17, |dz| 5.7e-32 -> 5.7e-32, lam 0.00390625, dDelta +0.00e+00 (multisolver)
+  qn: |F| 6.56e-17: no trial step accepted in phase 'sel' (refused), stopping
+sel : py 3 steps, conv True, Delta 3.44545279616533495, last dz 5.2e-26 (141.2 s); rust 6 steps, conv False, last dz 5.7e-32 (1127.6 s); Delta_rust - Delta_py -1.8e-29 (bound 5.2e-25): DIFFERS
+    py lam [1.0, 1.0, 1.0, None]
+    rust lam [1.0, 1.0, 1.0, 1.0, 0.0078125, 0.00390625, 0.0]
+    py modes ['sel', 'sel', 'sel', 'sel'], rust modes ['sel', 'sel', 'sel', 'sel', 'sel', 'sel', 'sel']
+    converged: py True, rust False
+FAIL: 4 case(s) differ (control state: fires)
