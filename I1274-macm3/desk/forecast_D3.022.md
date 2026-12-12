@@ -1,0 +1,39 @@
+# Forecasts for the D 3.022 jobs (written 2026-12-12 17:04 UTC, before any result of this commit f73f0013)
+
+Both jobs: `--tilt --storage block --max_it 16 --newton 1 --compare`, sigma for job 1 by the order's rule (ln lam linear in
+ln(D - 3) through the D 3.035 lam 6.7475864333724909 and 6.33172916370150 at D 3.044375) = 7.6418; job 2 takes job 1's lam.
+Basis: the D 3.035 block run (`main/rii_m320_block`: factor 21,620 s, 9 steps, 2.59 GB max resident set) and the three
+gamma values in post 7654797085; the 3.5e-14 inward |F| is the order's number for D 3.0202, M 384.
+
+## Chart checks (before the main runs)
+
+| quantity | job 1 (M 384) forecast | job 2 (M 320) forecast |
+|---|---|---|
+| `|F|` on the chart before the Newton step | 3e-14 (1e-14 to 1e-13) | 3e-14 (1e-14 to 1e-13) |
+| `|F|` after one Newton step | 1e-22 (1e-26 to 1e-20) | 1e-22 (1e-26 to 1e-20) |
+| `--mutate=chart` control (h, h' x 1.01), no Newton | 1e-8 (1e-9 to 1e-6), above 1e-10 | same |
+
+## Main runs
+
+| quantity | job 1 (M 384) | job 2 (M 320) |
+|---|---|---|
+| factor seconds | 41,500 (30,000 to 65,000): 21,620 s x (384/320)^3.57, the exponent from 825 s at M' 128 to 21,620 s at M 320 | 22,000 (15,000 to 35,000), the plan is another |
+| peak memory (max resident set) | 3.7 GB (3.0 to 5.0): 2.59 GB x (384/320)^2 | 2.6 GB (2.2 to 3.5) |
+| lam | 7.57 (7.45 to 7.70): the exponent 0.272, 0.265 on the last two intervals falls by 0.0067 per 0.118 in ln(D - 3) | within 1e-5 of job 1 (1e-9 to 1e-3) |
+| \|lam - sigma\| | 0.07 (0.0 to 0.2) | |
+| steps (tol 1e-13) | 11 (9 to 16): the asymptotic shrink per step grows with the distance, 0.03 at 0.048 | 11 (9 to 16) |
+| max abs M(lam)x / max abs x | 5e-15 (1e-15 to 3e-14): fails the bar 1e-15 at tol 1e-13 as at D 3.035 | same |
+| lam(after) - lam(before Newton), the compare row | 1e-11 (1e-14 to 1e-9) | 1e-11 (1e-14 to 1e-9) |
+| total wall | 12.8 h (9.5 to 19) | 6.7 h (4.5 to 10) |
+
+## Amendments, 2026-12-12 17:33 UTC, before any Newton result or main-run row of this commit (8259d1c4)
+
+- Chart check, job 1, scored on the first read: `|F|` 4.111e-12 against the forecast 3e-14 (1e-14 to 1e-13), missed high by 140 x;
+  the stored plan gives the same 4.111e-12. The coordinator's table row for the state records 1.8e-13 on its own outward layout,
+  so the bars for this state are: the control fires (above 1e-10) and the Newton step ends below 1e-20.
+- Main flags now add `--tol 1e-15` (the coordinator's order). With it the last step's change must be at most 7.6e-15 and the
+  correction at most 1e-15, so the steps become 13 (10 to 16) and the residual 3e-16 (5e-17 to 2e-15); the forecast
+  residual 5e-15 above was for tol 1e-13 and is void. Factor, memory and lam forecasts stand.
+- The main run starts with the Newton step (the check's own computation), so the check is not run separately: its numbers are the
+  main run's first rows, and the run is killed if the step does not end below 1e-20 or cuts the |F| by less than 10 x.
+- Newton step seconds, not forecast before: 30 min at M 384 had not finished, so 45 min (30 to 90) for job 1.

@@ -25,5 +25,10 @@ Build: venv `~/Source/venv-1274` (Python 3.14.3; uv is not installed here, so `p
   `rii_m128_block` (`--storage block`, 65bdff00), each with its `.log`
 - `main/`: `check.log` (chart check and its `--mutate=chart` control, D 3.035, M 320), `rii_m320.log` (the dense run, which
   stopped at the M 128 dense guard before its factor), and `rii_m320_block` with its `.log` (the D 3.035 run)
-- `d3022_checks.log`: the D 3.022 chart checks, which `rii.py` 65bdff00 refuses (`StopIteration` at line 191: the states'
+- `d3022_checks_65bdff00.log`: the D 3.022 chart checks, which `rii.py` 65bdff00 refused (`StopIteration` at line 191: the states'
   valley is [0.005, 0.02]); no |F|, no run
+- `d3022_checks_f73f0013_stopped.log`, `d3022_checks_8259d1c4_stopped.log`: checks at f73f0013 (|F| 4.111e-12 read, its Newton step stopped
+  at 28 min by the order to use `--save`) and at 8259d1c4 (stopped after 2 min: the main run's first phase is the same Newton step)
+- `d3022_m384/`: D 3.022 M 384 (`I1153-dh610/rn384/rn384_D3.0220_M384.npz`): `check_mutchart` (control), `rii_m384_block` and `.log` (main
+  run, `--newton 1 --compare --save --tol 1e-15`), `rn384_D3.0220_M384_newton.npz` (state after the Newton step)
+- `desk/forecast_D3.022.md`: forecasts for both D 3.022 jobs, with the amendments written before the main run
