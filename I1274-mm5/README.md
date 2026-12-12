@@ -51,7 +51,7 @@ above, which keep 1.0). Reported: gamma(384) - gamma(320) where both exist.
 - `desk/`: forecasts, `next_sigma.py`.
 - `gamma_block.csv`: all D.
 
-## Status (2026-12-12 15:56 UTC)
+## Status (2026-12-12 17:28 UTC)
 
 Lane A (10 threads) and lane B (8 threads, from 11:03 UTC) by the coordinator's order of 11:05 UTC.
 
@@ -64,8 +64,13 @@ Lane A (10 threads) and lane B (8 threads, from 11:03 UTC) by the coordinator's 
 | D 3.043 M 384 | 9.104e-17 | 4.764e-11 | main run done (lane B, 8 threads): lam 6.38654075970758625, 3 steps, factor 10298 s; gamma(384) - gamma(320) = +9.08e-11 |
 | D 3.0425 M 384 | 9.475e-17 | 5.169e-11 | main run done (lane A, 10 threads): lam 6.40693939700212376, 3 steps, factor 7753 s; gamma(384) - gamma(320) = +1.087e-10 |
 | D 3.0425 M 320 | 1.202e-16 | 9.858e-10 | main run done (lane A, 10 threads): lam 6.40693940146556180, 3 steps, factor 4806 s |
-| D 3.026 M 384, D 3.026 M 320, D 3.02, D 3.015, D 3.011 | none | none | `rii.py` (65bdff00) stops with `StopIteration` at line 191, before any \|F\|: these states are designed charts (`meta['valley']` = [0.005, 0.02], `meta['h']`), and `rii.py` looks for the valley [0.01, 0.02] only |
+| D 3.026 M 384 (rn384) | 3.698e-13 (bar 1e-13: fails) | 5.174e-08 | main run on lane A (rii.py ed15ac91, `--newton 1 --compare`, sigma 7.3182), started 17:26 UTC by the order of 17:23 |
+| D 3.03 M 320 (p5y) | 1.320e-08 (waived) | 5.012e-08 | queued on lane B (`--newton 2 --compare`) |
+| D 3.02 M 320 (nh) | 3.555e-22 | 3.309e-06 | queued on lane A (`--newton 0`) |
+| D 3.015 M 320 (nh3150r) | 2.067e-16 | 4.258e-05 | queued on lane A (`--newton 1 --compare`) |
+| D 3.011 M 320 (nh3110) | 6.399e-07 | 2.058e-04 | replaced by nh3110r by the order of 17:23 |
+| D 3.011 M 320 (nh3110r) | 6.399e-07 | 2.058e-04 | main run on lane B (`--newton 3 --compare`, sigma 9.2365), started 17:26 UTC |
 
-`check.log` of those five holds the traceback (job rc 1).
+The crash logs of the earlier `rii.py` 65bdff00 (`StopIteration` at line 191, job rc 1) are `D3.026/`, `D3.026_M320/`, `D3.02/`, `D3.015/` and `D3.011/`; the new runs are in `D3.026_M384/`, `D3.03_M320/`, `D3.02_M320/`, `D3.015_M320/`, `D3.011_M320/` (nh3110, check only) and `D3.011_M320r/` (nh3110r). The nh3110r state is `I1153-dh610/nh/D3.0110/nh3110r_D3.0110_M320.npz`, sha256 `49e2ffde86ee818242b3380869e073c965938d1e01d3c4e06c0313adeca7f7de`.
 
 D 3.04 against dh170's dense run of the same state (`I1274-dh170`, #1274 comment 7653239305): dense lam 6.5129236738517283914, block 6.512923673851728379051, difference 1.2e-17 (relative 1.9e-18).
