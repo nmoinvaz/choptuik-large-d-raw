@@ -16,3 +16,7 @@ Newton step (job-wise): |F| after at most 1e-20 (bar); the first step takes more
 had run 29 min without finishing it before it was stopped for --save).
 Bars: chart check |F| at most 1e-13 before the step (job 1 read 2.08e-13), control above 1e-10, residual at most 1e-15,
 last |dlam| at most 1e-13 |lam|, guard 0.5.
+
+Update 17:37 UTC: t5 added `--tol 1e-15` to the main runs and changed the bars (control above 1e-10; Newton step ends
+below 1e-20, else a second step, and a step cutting less than 10x stops the job; residual at most 1e-15). Job 1 was
+restarted at 17:37 with it, 2 min into its first run.
