@@ -30,3 +30,23 @@ The block factor time equals the dense one, so the cost sits in forming the colu
 | lam | 6.88 | 6.75 to 7.05 | unchanged from above |
 | total wall time | 2.0 h | 1.6 to 2.8 h | factor, then about 2 to 3 min per step (the pilot's steps took 15 to 22 s at n 11264) |
 | max abs M(lam) x / max abs x | below 1e-15 | 1e-20 to 1e-16 | the pilot's was 1.7e-20 |
+
+# Scoring of the D 3.035 block run (scored 2026-12-12 15:50 UTC, from `main/rii_m320_block` and its `.log`)
+
+| quantity | forecast (range) | measured | verdict |
+|---|---|---|---|
+| factor seconds | 6,200 s (5,000 to 9,000) | 21,620 s | missed high, 3.5x over the central value |
+| peak memory | 2.0 GB (1.2 to 3.0) | 2.59 GB max resident set, 2.54 GB peak footprint | in range |
+| steps | 5 (4 to 8) | 9 | missed high (default max_it 8 would have stopped at step 8, dlam -1.2e-12 above the bar 6.7e-13) |
+| lam | 6.88 (6.75 to 7.05) | 6.7475864333724909 | missed low by 0.0024 |
+| total wall | 2.0 h (1.6 to 2.8) | 23,422 s = 6.51 h | missed high |
+| max abs M(lam) x / max abs x | below 1e-15 (1e-20 to 1e-16) | 4.435e-15 | missed high, and above the run's bar 1e-15 |
+
+What the misses were:
+- The factor took 26.2 x the M' 128 block pilot's 825 s (user CPU 26.3 x, 7.2 cores busy in both), not 7.5 x. Counting n
+  columns (2.5 x) times a per-column cost that grows as M^2 (6.25 x) gives 15.6 x, and the rest would be the plan's step count
+  (a ratio of 1.7); the plan's step counts were not read.
+- The steps: |sigma - lam| was 0.048, and the late steps shrink the correction only 34 x each (dlam ratios -0.029 to -0.030),
+  where the pilot's shrank 1e6 x. The "about |sigma - lam| / 70" per-step factor in the forecast was fitted to the pilot's
+  7e-5 and does not hold at 0.048.
+- lam: the local exponent d ln gamma / d ln(D - 3) between D 3.044375 and 3.035 is 0.268, not the 0.35 assumed.

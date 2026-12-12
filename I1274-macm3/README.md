@@ -14,6 +14,8 @@ Build: venv `~/Source/venv-1274` (Python 3.14.3; uv is not installed here, so `p
 |---|---|---|
 | pilot, D 3.044375, tau-mapped M' 128, untilted | `I1072-dh370/states3/tmap_tmap_lowDhm_x0.000157-0.975_D3.0444_M384_L0.4_M160_s1.9635_L0.4_M128_s1.9635.npz` | `a69e5705f4d6c51af092c43d5ec97c397dc7746c8ad78f566b3c867d17213e8e` |
 | main, D 3.035, M 320, tilted chart of i1153/pilot.py | `I1153-dh610/pilot/p5x_D3.0350_M320.npz` | `643f4562b545e1e74343c3f8515709f8c29f4c7141d51f6e1c12777ce8ae8f51` |
+| D 3.022, M 384 (refused by rii.py) | `I1153-dh610/rn384/rn384_D3.0220_M384.npz` | `9f6381fac3bb80d52dd68dcc3842bec478f1c76a7b478becedc998ddeef4de8f` |
+| D 3.022, M 320 (refused by rii.py) | `I1153-dh610/march/mq_D3.0220_M320.npz` | `a3921ca94b490540fad38749e2da78ddd2506f6acb6253ede56447622c4cd2cf` |
 | control root | `I1078-win2/root_m128.jsonl` (lam 6.331729147993894) | `6b85a60ddd1df17f59e64006879682bffb8533faabf578886a2cd1910bcf80c1` |
 
 ## Layout
@@ -23,3 +25,5 @@ Build: venv `~/Source/venv-1274` (Python 3.14.3; uv is not installed here, so `p
   `rii_m128_block` (`--storage block`, 65bdff00), each with its `.log`
 - `main/`: `check.log` (chart check and its `--mutate=chart` control, D 3.035, M 320), `rii_m320.log` (the dense run, which
   stopped at the M 128 dense guard before its factor), and `rii_m320_block` with its `.log` (the D 3.035 run)
+- `d3022_checks.log`: the D 3.022 chart checks, which `rii.py` 65bdff00 refuses (`StopIteration` at line 191: the states'
+  valley is [0.005, 0.02]); no |F|, no run
