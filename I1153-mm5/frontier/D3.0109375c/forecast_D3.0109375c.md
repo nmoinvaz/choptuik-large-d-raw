@@ -236,3 +236,24 @@ chainA_rp2.sh, which also accepts reason it_max with |F| < 1e-26; its check (chk
 | call time | 1615 s, end 17:08:55 | 1500 to 1750 (17:07 to 17:11) |
 | reason | floor 90% (converged True) | it_max with \|F\| under 1e-26 8%, other 2% |
 | the replan starts after the run | 98% | |
+
+## Score of call 8 and the end of nh3109375c (read 17:10 UTC; call 8 ended 17:09:28, read 17:10:20 after the waiter and the task notice at 17:09)
+
+The run ended at call 8 by the floor rule: reason floor, converged True (not it_max, not tol), Delta 2.0793340200047192570406071399217768982717058229291, |F| 1.27e-28, 8 steps, 12389 s.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| \|F\| after call 8 | 5e-28 (2e-28 to 7e-28) | 1.272e-28 (cut 4.84) | below range |
+| cut of call 8 | 1.2 (0.9 to 4; 10 or more: 8%) | 4.84 | above range, under 10 |
+| max\|dz\| applied | 5e-24 (1e-24 to 3e-23) | 6.83e-26 at lam 0.125 (full step 5.5e-25) | below range |
+| line-search factor | not forecast | 0.125 | |
+| \|dDelta\| applied | 1e-30 (1e-32 to 1e-29) | 3.52e-32 | in range |
+| Delta - Delta0 | +2.101325e-07 | +2.101324667e-07 (final) | hit |
+| call time | 1615 s, end 17:08:55 (17:07 to 17:11) | 1650 s, end 17:09:28 | hit |
+| reason | floor 90% | floor | hit |
+| the replan starts after the run | 98% | started 17:09:42 (chainA_rp2.sh check: yes True floor F 1.27e-28 d 2.1013e-07) | hit |
+
+Which way call 8 ended: floor, converged True. The chain's it_max rule was not needed.
+|F| by call: 3.886e-2, 1.755e-2, 2.592e-3, 1.2315e-4, 7.156e-8, 2.434e-14, 1.034e-26, 6.163e-28, 1.272e-28. c = |F_new| / |F_old|^2: 11.62, 8.42, 18.33, 4.72, 4.75, 17.45, then past the quadratic regime.
+
+The replan nh3109375cf started 17:09:42 (10 threads): the state's own plan of 2013 tilted steps became 2366 in the replan of the segment holding the valley, and the whole plan 4584 -> 5219 steps over 20 segments.
