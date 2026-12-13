@@ -1,0 +1,19 @@
+fs_kc.py on D300_full_base.npz, HP_EXACT_RECIP=1, OPENBLAS_NUM_THREADS=1
+== main (36d53150e)
+kc 0: 577 rows
+kc 1: 577 rows
+kc 2: 577 rows
+== unfixed branch (0f7b60b40), the control
+kc 0: panicked: PanicException: index out of bounds: the len is 2 but the index is 2
+kc 1: 577 rows
+kc 2: 577 rows
+== fixed branch (99185a588)
+kc 0: 577 rows
+kc 1: 577 rows
+kc 2: 577 rows
+== diff main fixed
+kc0: 577 of 577 rows bit-identical; differing rows none
+kc1: 577 of 577 rows bit-identical; differing rows none
+kc2: 577 of 577 rows bit-identical; differing rows none
+== fs_compare.py diff fs_br2_D300 fs_br3_D300 (before and after the guard, the state's kc)
+mob0, mob1, u: 577 of 577 rows bit-identical
