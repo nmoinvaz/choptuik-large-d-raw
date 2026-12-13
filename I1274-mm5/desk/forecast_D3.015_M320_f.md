@@ -1,0 +1,44 @@
+# Forecast, D 3.015 M 320 on a fresh plan (nh3150r -> nh3150f, then rii.py), lane B (written 2026-12-13 11:04 UTC, before the run (pilot start 11:04:30); order of t5, 11:01 UTC)
+
+Why: job 6 against job 5b showed a reading on an inherited-plan state off by 2.4e-7 relative in lam (2.8e-8 in gamma). F585 (D 3.015, `D3.015_M320_vs/`, state `nh3150r_D3.0150_M320.npz`, plan stored = inherited plan of 2366 steps, |F| 1.38e-22 on it) is the same kind of reading. Here the state is first re-solved on a fresh plan exactly as nh3115f (`pilot.py --replan --replan_all --tol_step 1e-32 --hmax 0.05 --it_max 8 --tol 1e-26 --floor_cut 10`, tag nh3150f, 8 threads, hp rev 59e8fc15), then `rii.py` runs on that state as job 5b (valley layout, `--plan stored` now the fresh plan, sigma 8.2355, no Newton, tol 1e-15, 8 threads).
+
+Plan-only run (`D3.015_M320_f/chk/chk.log`, 2 threads, 54 s): steps per segment [3, 4, 9, 17, 37, 91, 1601, 65, ...] -> [4, 7, 14, 31, 72, 225, 1827, 78, 70, 58, 53, 45, 54, 47, 50, 63, 87, 145, 144, 144] (2366 -> 3218); tilted segment 1601 -> 1827; state 0 |F| 2.07e-16 (nh3115r was 2.24e-09 on its fresh plan), Delta 2.1386203576293861.
+
+By the rule of nh3115f (call 1: |F| -> c |F|^2 with c = 174): 174 x (2.07e-16)^2 = 7.5e-30, below the 1e-27 floor, so one call should end at the floor and the solve stop by tol. The step the call takes scales with |F|: nh3115f's |dz| 7.8e-06 at |F| 2.24e-09 gives max|dz| about 7e-13 here, and dDelta about 4e-4 |F|0 = 8e-20.
+
+## Pilot (pilot.py), nh3150f
+
+| quantity | forecast | range |
+|---|---|---|
+| calls | 1, then reason tol | 1 to 2 (2 if call 1 ends above 1e-26, 15%) |
+| \|F\| after call 1 | 1e-27 | 5e-28 to 1e-26 |
+| max\|dz\| of call 1 | 7e-13 | 1e-13 to 1e-11 |
+| dDelta of call 1 | 8e-20 in size, sign not forecast | 1e-21 to 1e-17 |
+| final Delta | 2.1386203576293861 | 2.138620357629386 to 2.138620357629387 |
+| seconds per call | 1500 s | 1100 to 2200 (3218 steps against nh3115f's 4158, 8 threads, nullvec.py's 10 threads beside) |
+| whole run | 1700 s (start 11:04, end about 11:33) | 1300 to 2600 |
+| peak memory (max RSS) | 2.3 GB | 1.7 to 3.0 |
+| converged (reason tol) | yes | |
+
+## rii.py on nh3150f (valley, stored plan = the fresh plan, sigma 8.2355, no Newton)
+
+Per-step cost of the earlier block runs: job 4 rerun 2.63 s per plan step (6217 s, 2366 steps), job 5b 3.04 (13937 s, 4583), job 6 3.48 (8809 s, 2531; machine shared with the weak runs). Taken 3.0 s x 3218.
+
+| quantity | forecast | range |
+|---|---|---|
+| layout steps | 3218 | 3218 to 3300 |
+| chart check \|F\| on the layout | 1e-26 | 1e-27 to 1e-24 |
+| pivots | 2.9e-05 .. 1e3 | min 1e-5 to 1e-4, max 1e3 to 1e4 |
+| factor seconds | 9600 s | 7500 to 13000 |
+| peak memory | 2.8 GB | 2.3 to 3.6 |
+| steps | 3 | 3 to 4 |
+| step 1 change in lam | -4.4e-05 or +4.4e-05 (sigma 8.2355 is 4.4e-05 above F585's lam) | 1e-5 to 1e-4 |
+| seconds per step | 170 s | 110 to 260 |
+| whole run | 10300 s (about 11:33 to 14:25) | 8000 to 14000 |
+| lam | 8.2354556114722 | 8.23545 to 8.23546 |
+| lam minus F585's lam (8.235455611472207770) | 1e-12 in size | 1e-14 to 1e-9 (80%); above 1e-8 (the size of job 6's gap) 3% |
+| gamma = 1/lam minus F585's gamma (0.121426190265293096) | 1e-13 in size, same relative as lam | |
+| last \|dlam\| / lam | 1e-17 | 1e-21 to 1e-15 |
+| residual max\|M(lam)x\|/max\|x\| | 1e-23 | 1e-26 to 1e-19 |
+
+Why the gap is small: F585's state solves its own plan to 1.4e-22, and the fresh plan sees it at 2.1e-16, so the state offset is about 7e-13 against job 6's 5e-06 (|F| 1.4e-9), and job 6's lam gap per unit of max|dz| (2.1e-06 over about 5e-06) was about 0.4. This holds only if the gap in job 6 is the state offset, which this run tests; a plan effect that is not the state offset would show as a gap above 1e-9.
