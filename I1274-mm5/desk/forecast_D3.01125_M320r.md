@@ -1,3 +1,4 @@
+> SUPERSEDED 2026-12-13 03:16 UTC: t5's order of 03:10 UTC replaced this job (rii.py `--check_only --newton 3`) by pilot.py `--replan --replan_all` runs, forecast in I1153-mm5/seeds/. Kept as written; not run, so not scored.
 # Forecast, D 3.01125, M 320 (nh31125r), job 7, `--check_only --newton 3 --save` (written 2026-12-13 01:57 UTC, before the main run; lane A, 10 threads)
 
 Order: t5 (hc 18:3x): Newton only, default plan own, match valley, sigma unused (`--check_only` returns before the factorization; sigma passed for the record from the interpolation between D 3.011 and D 3.015), bars: the last step ends below 1e-25, a step cutting |F| by less than 10x stops it (then report). Check |F| 8.432e-07 on the own plan (D3.01125_M320r/check.log), control 1.873e-04.

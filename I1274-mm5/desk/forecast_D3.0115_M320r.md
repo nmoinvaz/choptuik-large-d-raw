@@ -1,3 +1,4 @@
+> SUPERSEDED 2026-12-13 03:16 UTC: t5's order of 03:10 UTC replaced this job (rii.py `--check_only --newton 3`) by pilot.py `--replan --replan_all` runs, forecast in I1153-mm5/seeds/. Kept as written; not run, so not scored.
 # Forecast, D 3.0115, M 320 (nh3115r), job 8, `--check_only --newton 3 --save` (written 2026-12-13 01:57 UTC, before the main run; lane A, 10 threads)
 
 Order and bars as job 7 (D 3.01125). Check |F| 2.237e-09 on the own plan (D3.0115_M320r/check.log), control 1.696e-04.
