@@ -29,3 +29,23 @@ Every right vector sits wholly in the centre f0 block (share 1.000), at k/M abov
 (0.47-0.50 each), 0.97-1.00 of it at k/M above 0.95. The M 320 left vectors sit on the f2 equations of nodes 8-11 (0.11-0.13 each), 0.82-0.92 above 0.95.
 Scoring of the forecasts: `desk_nullvec.md`. Step 5 (the lift's call-1 iterate) was not run: its |F| 1.98e-5 is above the script's 1e-6 guard, and step 3 showed the pair.
 The smallest LU pivot is not a measure of sigma: 2.4e-5 at D 3.0202 beside sigma_1 5.4e-15.
+
+## Step 9 (t5 hc 23:52 UTC): mm5's state not buildable; option B ran instead (see below)
+State: I1274-mm5 at 8ea66c8d8, `D3.026_M384/rn384_D3.0260_M384_newton.npz` (sha256 0c03cf5e...). `fcheck.py` (a copy of nullvec's load, `start_state` and `Chart` calls, no Jacobian) fails before any |F|:
+- venv-1153 (the walk's hpkernel): `ValueError: set_tilt: segment 6 runs inward; the tilt is outward only`.
+- venv-1274 (the tilt-inward build): `ValueError: segment 6 must run from node 0.02 to node 0.005` in `Chart.__init__`'s `set_segs`.
+The state's chart is `match 5` (segments from node 5 run inward, stored steps reversed) with a designed h, h' (rii.py lines 200-262); `pilot.Chart` has neither. Reported to t5 at 23:53 UTC (the hc text says 23:55; the clock read 23:53:36); waiting for the answer.
+
+## Results of steps 6-8 (the step split, main 5053faa48; 01:33 UTC)
+`nullvec.py` prints the Newton step dz = -J^-1 F by the same LU, its max, its norm, the share of |dz|^2 in the span of the 4 right vectors, and x_i . dz.
+
+| step | state | M | \|F\| | max\|dz\| here | max\|dz\| logged | share | max\|rest\| | x_1 . dz | x_2 . dz | x_3 . dz | x_4 . dz | sigma_1..4 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 6 | macm3 D 3.018 plant | 320 | 1.0e-28 | 0 | | 1.000000 | 0 | | | | | 7.2e-16, 3.0e-7, 3.2e-7, 4.7e-7 |
+| 7 | lift seed D 3.018 | 384 | 8.60e-4 | 14.93 | 14.84 (call 1, lam 1) | 0.9038 | 3.70 | +22.45 | -39.18 | +3.2e-4 | -0.0557 | 1.6e-18, 7.1e-17, 2.59e-15, 2.60e-15 |
+| 8 | walk start D 3.0184 | 384 | 4.68e-3 | 829.89 | 829.92 (call 1, undamped; applied at lam 1/64) | 1.000000 | 0.088 | +991.5 | +3396.4 | +1.91 | -1.09 | 7.7e-18, 9.5e-17, 1.145e-14, 1.151e-14 |
+
+The walk's first step at D 3.0184 and the lift's first step at D 3.018 are the LU's step along the pair, to 0.6% and 0.003% in max|dz|. The part outside the 4 vectors is a smooth centre f0 correction (step 7: 0.88 under k/M 0.8).
+Scored forecasts: `desk_nullvec.md`.
+
+Step 9, option B (t5's hc of 23:53 UTC): `I1153-dh610/rn384/rn384_D3.0260_M384.npz` (the walk's re-noded D 3.026 M 384 state, K 20, n 32257, sha256 13cd6dc7...), |F| 4.729e-15 on nullvec's chart by `fcheck.py`. `run_nullvec3.sh` waits for unit `i1153nv2`, then runs `nv_D3.0260_M384`; started 01:33:26 UTC; log `run3.out`.

@@ -55,3 +55,28 @@ Mine:
 - sigma_1 at the step-7 seed: between 1e-12 and 1e-8 (P 0.6); at the step-8 start: under 1e-12 (P 0.5).
 - Time: step 6 22 min (20..30); steps 7 and 8 44 min each (40..55) with J 2400 s; set 1.8 h (1.6..2.2); P(within 2.5 h) 0.9.
 Inputs: step 7 lift384/seed384_from320_D3.0180.npz (sha256 3d65733d069caff0..., |F| 8.602e-4 at its call 1); step 8 cont384/D3.0184/c30184qs_D3.0184_M384.npz (sha256 b8a8915d9c97ab68..., |F| 4.68e-3).
+
+## Step 9 (t5's hc of 23:53 UTC, option B), forecast written 23:55:02 UTC before the run
+State: I1153-dh610/rn384/rn384_D3.0260_M384.npz (sha256 13cd6dc7...), the walk's re-noded D 3.026 M 384 state, K 20 nodes, n 32257 (J 8.3 GB). `fcheck.py` (nullvec's chart build, no Jacobian) reads |F| 4.729e-15 (t5: 4.7e-15) at 23:54 UTC.
+(mm5's D3.026_M384 Newton state is on the match-5 inward chart, which nullvec cannot build; see README.)
+t5's: structural if sigma_1 at most 1e-12 with the same centre f0 / last-node f2 vectors; D-driven if 1e-8 or more.
+Mine: sigma_1 median 1e-11 (1e-15..1e-5): structural (at most 1e-12) P 0.4, in between P 0.25, D-driven (1e-8 or more) P 0.35.
+Reasoning: the pair fell 25x or more from D 3.0202 to 3.0193 (5.4e-15 to 2e-16), which on a pure exponential in D gives 1e-6 at D 3.026; but the rn384 Newton solves at D 3.022 and 3.026 converged with ordinary
+steps and a 3.9e-5 smallest pivot at D 3.022, which favours a floor. sigma_2 within 10% of sigma_1 (the pair): P 0.8. Right vector in the centre f0 block at k/M above 0.8 if sigma_1 is under 1e-8: P 0.85; left vector on the last two nodes' f2 (19, 18 here, K 20): P 0.6.
+Time 39 min (35..48): J 2150 s (n^2.5 against 2430 s at n 33793), LU 140 s.
+
+## Scored: steps 6-8 (read at 00:51 and 01:33 UTC)
+| forecast | result | verdict |
+|---|---|---|
+| step 6 control: found, step share above 0.999, rc 0 (mine P 0.9) | found, |cos| 1.000000000000, step share 1.000000, rc 0 (the step is at the rounding level, max|dz| 0) | hit |
+| step 7 max|dz| within 10% of 14.84 (t5; mine P 0.55) | 14.927 (+0.6%) | hit |
+| step 7 share above 0.99 (t5; mine P 0.5); under 0.5 refutes (mine P 0.2) | 0.9038; the rest (|dz| 47.5, max|rest| 3.70) is 0.999999 centre f0, 0.88 of it at k/M under 0.8 | miss for 0.99, far from 0.5 |
+| step 7 sigma_1 between 1e-12 and 1e-8 (mine P 0.6) | 1.638e-18 (sigma_2 7.1e-17: both under the control floor 7.2e-16); sigma_3, sigma_4 2.59e-15, 2.60e-15 | miss by 6 decades |
+| step 8 max|dz| within 10% of 829.9 (t5; mine P 0.5) | 829.89 (the walk logged 829.916; -0.003%) | hit |
+| step 8 share above 0.99 (t5; mine P 0.5) | 1.000000 (max|rest| 0.088) | hit |
+| step 8 sigma_1 under 1e-12 (mine P 0.5) | 7.703e-18; sigma_2 9.5e-17; sigma_3, sigma_4 1.145e-14, 1.151e-14 | hit |
+| time, steps 7, 8: 44 min (40..55) each | 37.6 min (J 2066 s, LU 163 s) and 42.1 min (J 2338 s, LU 158 s) | step 7 under range, step 8 in range |
+Step 6 took 21.9 min (22, 20..30).
+
+The step's own coefficients x_i . dz are the LU's, not -(u_i . F) / sigma_i: the sigma_1 and sigma_2 here are below the floor of J x in f64 (the control's 7.2e-16), so their quotients (1e9..1e13) are not steps.
+x_1, x_2 . dz: step 7 +22.4, -39.2; step 8 +991.5, +3396.4. The pair's right vectors have the same bands in both (centre f0, k/M .8-1); left vector u_2 is the Delta equation (share 0.996 and 0.995), u_1 the f2 equations of the last two nodes (step 8) or node 5's f2 (step 7).
