@@ -12,3 +12,12 @@ Reading: venv-main's Jacobian is 11 to 13% slower than venv-1153's at M 80, the 
 ## M 320 call from the call-2 state, forecast before the run (11:07 UTC)
 One Newton call (`--it_max 1 --no_resume --threads 10`, alone) on venv-1153 first, then venv-1274 if t5 asks. venv-main's reference is call 3 from this state: t 2950.1 s, |F| 2.02e-03, factor 0.25, max|dz| 0.362, dDelta -7.22e-07, Delta 2.079332737252206.
 Forecast venv-1153: t 2000 s (1700 to 2700); under 2200 s P 0.6, above 2400 s P 0.3 (that is the M 80 ratio of 1.13 applied to 2950, which would also mean the 1969 s baseline was not representative). Factor 0.25, P 0.8. max|dz| and dDelta agree with venv-main's to 4 digits, P 0.7; to 8 digits P 0.2 (the pivots reach 2e-5).
+
+## M 320 call on venv-1153 scored (11:06:25 to 11:36:29 UTC 13 Dec, 10 threads, alone, from the call-2 state)
+Row: t **1771.1 s** (t_jac 1739.6, t_res 7.9, t_lu 1.25, t_solve 0.059, wall 1803 s), factor 0.25, |F| 1.68e-03 -> 2.02e-03. Against venv-main's call 3 from the same state (t 2950.1 s): **1.666x slower on venv-main**; its Jacobian (t less residual, LU, solve: 2920.5 s) is 1.679x venv-1153's 1739.6 s, while the LU (1.25 s on both) and the solve (0.059 s on both) are equal. At M 80 the same Jacobian ratio was 1.126, so the loss grows with M.
+The two kernels agree on the call: max|dz| 0.3623730862642877 (main) against 0.3623730862633467 (venv-1153), relative 2.6e-12; |F| after 0.002020959246691031 against 0.0020209592466853186, relative 2.8e-12; dDelta -7.216806484402945e-07 against -7.216806484478958e-07, relative 1.05e-11; Delta the same double, 2.0793327372522064, the long strings differ by 7.6e-18. Pivots 2.0e-05 to 2.8e+01 on both.
+Forecast scoring: t 2000 s (1700 to 2700) hit (1771); under 2200 s P 0.6 hit; above 2400 s P 0.3 missed; factor 0.25 P 0.8 hit; max|dz| and dDelta agree to 4 digits P 0.7 hit, to 8 digits P 0.2 missed (they agree to 11).
+The residual inside the Newton row, t_res, is 28.3 s on venv-main (35.5 s in call 2) against 7.9 s on venv-1153, 3.6x; the residual-only A/B above ran the pilot's own F and read 15 s on every kernel, so t_res is a different path (the step's residual, with the line search's trial residuals). Not examined further.
+
+## M 320 call on venv-1274, forecast before the run (written 11:37 UTC)
+Same call (`run_320_ab.sh v1274`). M 80 had venv-1274 equal to venv-1153 within 1%. Forecast t 1800 s (1650 to 2100), P(under 2100 s) 0.6, P(above 2700 s, main's class) 0.2, between 0.2. Factor 0.25 and max|dz| 0.36237308626 to 8 digits, P 0.7.
