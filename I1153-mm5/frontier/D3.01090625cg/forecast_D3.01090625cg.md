@@ -59,3 +59,42 @@ so I take max|dz| about 1.91 x 2.88e-3 / 3.50e-2 x 2 = 0.3. That is outside the 
 | P(gate passes: max\|F\| below 1e-3 after 3 calls), was 0.30 | 0.50 | t5's 0.3 |
 | P(converges to 1e-26 within 8 calls), was 0.08 | 0.12 | |
 | gate time (call 3 ends) | about 22:02 | 21:58 to 22:10 |
+
+## Call 2 scored (ended 21:30:21 UTC, 1757 s; read by me at 21:30 from `run.log`)
+
+`newton 0: |F| 2.88e-03 |dz| 1.67e-01 lam 1 dDelta -1.03e-06 Delta 2.078850269076758 piv 2.0e-05..1.8e+01 t 1756.8s`, then state 2: max |F| 2.53e-04, Delta 2.0788502690767583, end rel 1.04e-09, 24 s.
+Cut 11.4, c = |F1| / |F0|^2 = 30.5 (call 1: 2.35). Delta minus Delta0 = +1.815e-07, inside the bar of 1e-6. max|dz| / |F0| is 58 (call 1: 55).
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max\|dz\| | 0.3 (0.1 to 1.0) | 0.167 | hit, low end |
+| lam | 1, P 0.55 | 1 | hit |
+| max\|F\| after call 2 | 8e-4 (1.2e-4 to 2.5e-3) | 2.53e-4 | hit, low end |
+| cut | 3.6 (1.15 to 24) | 11.4 | hit |
+| c | 12 (1.5 to 150) | 30.5 | hit |
+| dDelta | 0 (-3e-6 to +3e-6) | -1.03e-06 | hit |
+| Delta - Delta0 within 1e-6 (P 0.5) | | +1.8e-07, yes | hit |
+| max\|F\| after call 2 below 1e-3 (P 0.55) | | yes | hit |
+| time | 30.5 min (28 to 34), ends about 21:31 | 29.3 min, ends 21:30:21 | hit |
+
+My basis for max|dz| (1.91 x |F| ratio x 2) was 1.8x too high: max|dz| / |F0| is 55 and 58 at the two calls, so max|dz| goes with |F0| and not faster.
+
+## Forecast for call 3 (written 21:31 UTC, call 3 started 21:30:21, before it ends)
+
+Basis: max|dz| / |F0| held at 55 and 58, so max|dz| = 57 x 2.53e-4 = 1.4e-2. c went 2.35, 30.5; in Newton's regime c settles, here it may keep rising as the weak direction enters, so I take 30 (5 to 150):
+|F| after = c x (2.53e-4)^2 = 1.9e-6 (3e-7 to 1e-5). The gate (3 calls, max|F| 1e-3) is passed at call 3 unless |F| rises 4x; the run then goes on to call 4 and beyond (it_max 8) to 1e-26.
+
+| quantity | forecast | range |
+|---|---|---|
+| max\|dz\| | 1.4e-2 | 7e-3 to 4e-2 |
+| lam | 1, P 0.9 | |
+| max\|F\| after call 3 | 1.9e-6 | 3e-7 to 1e-5 |
+| cut | 130 | 25 to 800 |
+| c of call 3 | 30 | 5 to 150 |
+| dDelta | 0 | within 1e-6, P 0.9 |
+| Delta - Delta0 after call 3 within 1e-6 | 0.85 | |
+| time | 29.5 min (27 to 34), ends about 22:00 | 21:57 to 22:05 |
+| P(gate passes: max\|F\| below 1e-3 and Delta within 1e-6 after call 3), was 0.50 | 0.93 | t5's 0.3 |
+| calls in all to reach \|F\| below 1e-26 | 6 (5 to 8) | P(within it_max 8) 0.85 |
+| end of the run, if so | about 23:30 (23:00 to 00:30) | |
+| the replan nh31090625cgr starts after | P 0.8 | |
