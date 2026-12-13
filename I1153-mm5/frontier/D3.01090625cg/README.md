@@ -8,3 +8,4 @@ Question: is the basin wide enough at half the distance from the converged 3.010
 Started 20:29 UTC. Forecast: `forecast_D3.01090625cg.md` (written before the run). Log: `run.log`.
 
 Result (23:03 UTC): converged in 6 calls, 9258 s, reason tol, max |F| 6.27e-29, Delta 2.0788502472576936552546305980671239880175464839407, Delta - Delta0 +1.596e-7 (bar 1e-6). The chain check passed and the replan `nh31090625cgr` started 23:03:26. Score of every call in `forecast_D3.01090625cg.md`.
+Replan `nh31090625cgr` (23:03:26 to 23:04:21): converged with no Newton call, |F| 6.27e-29 on the new plan (2431 tilted steps), Delta unchanged to every digit; its state is `nh31090625cgr_D3.010906_M320.npz`.

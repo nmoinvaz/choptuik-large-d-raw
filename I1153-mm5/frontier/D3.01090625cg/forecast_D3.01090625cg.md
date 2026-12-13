@@ -218,3 +218,8 @@ Run: `nh31090625cg_D3.010906_M320: tol, converged True, Delta 2.0788502472576936
 Run-level (forecast written 21:31, at call 3): about 6 calls in all (6, hit), end about 23:30 (23:03, 27 min early: calls 3 to 6 took 1370, 1378, 1363, 1362 s, my 29.5 min was the contested time of calls 1 and 2), the replan starts P 0.8 (hit), Delta within 1e-6 (hit, +1.6e-7).
 Walk: 3.50e-2 (the c run's _fail state), 2.88e-3, 2.53e-4, 9.81e-8, 5.79e-14, 1.32e-26, 6.27e-29: calls 1 to 5 followed c |F|^2 with c 2.35, 30.5, 1.5, 6.0, 3.9; the last call is at the floor of the residual (about 6e-29).
 Answer to the README's question: at the half step (h 3.125e-5 from cf, 6.25e-5 from 3.011) the basin is wide enough: the walk converges from the c start's max|F| 3.5e-2 in 6 calls and 2.6 h at 8 threads.
+
+## Replan nh31090625cgr scored (23:03:26 to 23:04:21 UTC, 55 s; read by me at 23:04 from `run_rp.out`): converged, no Newton call
+
+Disclosure: I forecast only that the replan starts (P 0.95); I wrote no forecast of its result, so this is a record, not a score.
+At the state: 2366 tilted steps to 2431 (13 s); every segment replanned, steps per segment 5219 to 5367. State 0 on the new plan: max |F| 6.27e-29 (the same as cg's end), Delta 2.0788502472576935 (+1.38e-16), 2431 tilted steps, margin 5.657e-4, end rel 2.12e-31, 27 s. `|F| 6.27e-29 < 1e-26: no Newton call`. Run: `nh31090625cgr_D3.010906_M320: tol, converged True, Delta 2.0788502472576936552546305980671239880175464839407, |F| 6.27e-29, 0 steps, 55 s`, rc 0. The replan changes the plan, not the point: Delta is cg's to every digit.
