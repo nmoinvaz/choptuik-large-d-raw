@@ -93,6 +93,6 @@ means the loss is in the commit's regrouped sums, not in cs_sq. S/Y is 1.19 and 
 second branch of the rule is met. The cs_sq to cs_w swap does not change the time, so the loss is not cs_sq's path.
 
 Caveat: W/Y here is 1.19 (block) and 1.24 (Jacobian), against 1.43 and 1.60 in the first loaded set (runs 11-16) and
-Z/Y 1.15 and 1.18 unloaded. Job 2 was in a different phase (the first set ran in its Newton step's start; this one in a
-later part of the same step or the factor's columns), so the load on the 4 cores differs, and the size of the loss
-depends on it. The ratios within one set are comparable; across sets they are not.
+Z/Y 1.15 and 1.18 unloaded. Job 2 was in a different phase: its Newton step ran until about 20:48 UTC (10259 s after its 17:57 start), so the first
+loaded set (19:20-19:31) ran inside the step and this one (20:52-21:00) in the first minutes of the factor's column
+phase. The load on the 4 cores differs, and the size of the loss depends on it (not separated). The ratios within one set are comparable; across sets they are not.
