@@ -47,3 +47,19 @@ Z1 = dh610's `nh3110f_D3.0110_M320.npz` (raw e5c1472b2, sha256 6c7731479b60b8197
 blob fetched here), Delta 2.0803005936583870839 (nh3110r's was 1.2e-10 lower). Z2, Z3 as in the post of #1153 (afff82a26, 4ba79293d). The three
 states have the same layout (28161 unknowns, 21 nodes). With them the parabola's Delta0 is **2.076422625354312392** (item 2 above had 2.0764226250: the
 change is +3.6e-10, three times Z1's change, not "about 1e-10"). The build's Delta0 must equal this bit for bit (the HOLD line).
+
+## Build scored (2026-12-13 08:01 UTC; builds 07:57 to 08:00, b9064340b, 10 threads)
+
+| item | forecast (range) | measured | |
+|---|---|---|---|
+| 1 start \|F\|, held build | 1.9e-2 (9e-3 to 4.7e-2) | 9.805e-3 | hit, at the bottom; the gate 1.5e-2 passes |
+| K3 = start \|F\| / P3 | 2e8 (1e8 to 5e8) | 1.046e8 | hit, at the bottom (3.010875 was 1.41e8, so K3 fell for the first time) |
+| 2 Delta0 | 2.076422625354312392 (HOLD line, bit for bit) | 2.0764226253543123922378524373723977101916945956779 | hit, HOLD pass |
+| 4 plain control start \|F\| (`--hold_k 0`) | 1e9 (1e6 to 1e15) | 1.361e14, rc 0 | hit |
+| 5 HOLD max change | 8e-3 (4e-3 to 2e-2) | 9.886e-3 (640 unknowns, all in m_h, a_h) | hit |
+| 6 margin on the new chart | 5.88e-4 (5.80e-4 to 5.95e-4) | 5.9829e-04 (model 5.9830e-04; B1 and B2 pass, difference 4.71e-10) | MISS, above by 3e-6 |
+| 7 min(c - x) | -2.40e-3 (-2.36e-3 to -2.46e-3) | -2.3988e-03 | hit |
+| 8 plan, tilted steps | 1880 (1810 to 1960) | 1966 (2013 steps in x -> 1966 in xi) | MISS, above by 6 |
+| 9 controls | rc 1 each, before any kernel call | sign rc 1 (B1 FAIL, model margin -1.516e-02), zero rc 1 (B1 FAIL, -2.399e-03) | hit |
+
+Plain build kernel line: 1966 steps, \|F\| 1.361e+14, 58 s; held: 1966 steps, \|F\| 9.805e-03, 60 s. Peak memory of the builds 0.18 GB (controls), 0.65 GB (plain, held). The pilot's first call started 08:00:38 with the start gate passed.
