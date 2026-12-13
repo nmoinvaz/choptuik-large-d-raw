@@ -43,7 +43,7 @@ The log line: `junk-frozen step: 8 directions removed (sigma 2.6e-11, 2.6e-11, 8
 - Passes: **hit** (P 0.88).
 - Max|dz| equal to the walk's to 1e-9 relative (same bits): **hit**, rel 0.0 (P 0.7).
 - The removed basis includes the pair, sigma below 1e-15: **hit**, 7.7e-18 and 6.4e-18; the nullvec step 4 value at 3.0184 is 7.7e-18 (P 0.85).
-- The weak ones with Delta content: none (`weak_kept_sigma` empty, the pair's right.delta is under `--junk_delta_max`).
-- Time 41 min (38..46) alone: **miss**, 7644 s = 127 min. The Jacobian took 7036 s (LU 4 s, residual 38 s). Seed 1 (10 threads) ran beside it throughout, and the first 1 h 57 min of the other jobs' overlap came with nullvec step 10 until 04:41:39. The 58 min alone-equivalent of the hold forecast times the 2.0x two-job slowdown is 116 min: the run lands at 1.1x of that.
+- The weak ones with Delta content: none (`weak_kept_sigma` empty).
+- Time 41 min (38..46) alone: **miss**, 7644 s = 127 min. The Jacobian took 7036 s (LU 4 s, residual 38 s). Seed 1 (10 threads) ran beside it throughout (nullvec step 10 had ended at 04:41:39). The hold forecast's 58 min alone-equivalent times the 2.0x two-job slowdown is 116 min: the run took 1.1x of that.
 - RSS 2.06 GB (the Jacobian is not held by the python process; the Rust side holds it), load 11.4.
 A and B stay unstarted on dh610 (t5 moves them). The chain's unit shows `failed` because the hold unit killed its bash with SIGKILL, as planned.
