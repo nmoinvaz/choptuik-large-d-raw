@@ -51,3 +51,27 @@ Newton 2: |F| 2.084e-12 -> **6.422e-21**, dDelta -3.387e-16 (1411 s). The gate (
 | seconds per Newton step | 1450 s | 1300 to 1700 | 1411 s | hit |
 
 Reading: the contraction of step 1 (1.4e3) was not a rate. Step 1 is 246 |F|0^2 -> |F|1 (c = |F|1/|F|0^2 = 246 against job 5's 9.6), step 2 is c = 1.5, so the f64 Jacobian is quadratic here from |F| about 1e-12 and was pre-asymptotic at 3e-9. My linear-rate reading from one step was wrong; t5's order to continue to steps 3 and 4 is moot, and the whole job ends about 50 min earlier than forecast.
+
+## Main run scored (2026-12-13 08:39 UTC; `rii_block`, `rii_block.log`)
+
+Result: lam 7.0198260312473628176, gamma 0.14245367271905292294, 4 steps (changes -1.739e-04, -1.008e-07, -1.044e-12, -4.104e-17; ratios 1.7e3, 9.7e4, 2.5e4), residual 5.528e-19, last |dlam|/lam 5.85e-18. Both bars (1e-15) pass. Factor 10517 s at 8 threads (ended 08:21:47, before job 6 started); the four steps ran beside job 6 (from 08:23:12) and nh3120f.
+
+| quantity | forecast | range | actual | score |
+|---|---|---|---|---|
+| Newton 1: \|F\| after | 8e-17 | 1e-17 to 1e-15 | 2.084e-12 | **miss**, 2e3 above the top |
+| Newton 1: dDelta | +5.5e-13 | 1e-13 to 3e-12 | -1.397e-14 | **miss**, other sign, 7x below the bottom |
+| Newton 2: \|F\| after | 1e-27 | 1e-29 to 1e-22 | 6.422e-21 | **miss**, 6e4 above the top (scored at 05:26 too) |
+| Newton 2: dDelta | 7e-20 | 1e-21 to 1e-17 | -3.387e-16 | **miss**, 34x above the top |
+| seconds per Newton step | 1300 | 1000 to 1900 | 1441, 1411 | hit |
+| pivots | 2.8e-05 .. 1e3 | max below 1e6 | 4.88e-05 .. 1.37e+08 | **miss**, the max is 1.4e5 above the point and 137x above the stop line |
+| factor seconds | 10100 | 8000 to 13500 | 10517 | hit |
+| peak memory (max RSS) | 3.2 GB | 2.5 to 4.3 | not recorded | not scored (the `time -l` wrapper left at the stop and measured itself) |
+| steps | 5 | 4 to 6 | 4 | hit |
+| seconds per step | 133 | 100 to 190 | 278, 259, 216, 221 | **miss**, 1.2 to 2x above; job 6 (8 threads) and nh3120f (10 threads) shared the 18 cores from 08:23:12, 26 threads in all |
+| whole job (04:37:44 to 08:39:18) | 13400 | 10800 to 18500 | 14494 | hit |
+| lam | 7.0200 | 7.015 to 7.025 | 7.0198260 | hit (sigma 1.74e-04 above lam, forecast 1e-3) |
+| last \|dlam\|/lam | 1e-17 | 1e-21 to 1e-15 | 5.85e-18 | hit |
+| residual | 1e-19 | 1e-22 to 1e-15 | 5.528e-19 | hit |
+| steps' 10x rule (t5, 08:23) | contraction from step 2 | at least 10x per step | 1.7e3, 9.7e4, 2.5e4 | pass |
+
+Pivot max by run and what each state carries: see the #1274 post of 2026-12-13 (`I1274-mm5/README.md` row of D 3.03).
