@@ -69,3 +69,22 @@ The call-1 step against D on this walk (full step, factor 1 unless stated; from 
 | 3.01075 | 9.8e-03 | 0.25 | 1.8e-02 | 0.54 |
 
 The cut of the full step falls from 139 at 3.0115 to 3.8 at 3.01125 and to a rise at 3.0110, while the smallest pivot sits at 2.0e-05 to 2.9e-05 at every point, so the Newton step's linear model fails faster in D than the start |F| falls with h (halving h from 1.25e-4 gave a start 0.45 of the last, the cubic 0.375). At 3.0110 call 1 took a full step that raised |F| to 2.1e-02 and the walk still converged (|F| 6.8e-03, 2.1e-02, 2.1e-03, 4.8e-05, ...); why that record shows factor 1 with a rise is not examined here. The factor 0.125 here moved |F| by 0.875 to four digits (1.6454e-03 against 0.875 x 1.8804e-03 = 1.6453e-03), so the nonlinearity sits in the full step and the two halvings after it, not in the step at 1/8.
+
+## Call 2 scored, call 3 forecast (read from the log at 10:09 UTC 13 Dec)
+Handover: unit i1153nh16 stopped at 09:19:22 (call 1 ended 09:19:17, its ckpt saved before the call 2 line), `pilot_point_main.sh ... 10` started 09:19:25 as unit i1153nh16t10, "resuming from the checkpoint after 1 steps", call 2 from 09:19:28.
+Call 2 (10 threads, venv-main, alone, 09:19:28 to 10:08:57): max|F| 1.65e-03 -> **1.68e-03** (cut 0.98), factor 0.125, max|dz| **0.227** (call 1 0.615), dDelta -4.81e-07, Delta 2.0793334589328549. Step time `t` **2955.9 s** (wall 2972 s). The line search takes the 2-norm, so max|F| can rise at an accepted factor.
+
+Kernel against threads, seconds per plan step (call 2 here is the first row with 10 threads on venv-main):
+
+| run | threads | kernel | t (s) | plan steps | s/step |
+|---|---|---|---|---|---|
+| nh3110f call 3 | 10 | venv-1153, nice-10 build beside | 1969 | 4584 | 0.43 |
+| D3.010875 (11 Dec) call 1 | 10 | venv-1153 | 1246 | 2623 | 0.48 |
+| D3.010875f call 1 | 16 | venv-1153, main build beside | 2602 | 4432 | 0.59 |
+| D3.0109375f call 1 | 16 | venv-main, alone | 3451 | 4382 | 0.79 |
+| D3.0109375f call 2 | 10 | venv-main, alone | 2956 | 4382 | 0.67 |
+
+Against the rule (J + LU not below 1969 s at 10 threads means the kernel goes back to venv-1153): 2956 s against 1969 x 4382/4584 = 1882 s, 1.57x slower. The thread count alone costs 1.17x (0.79 against 0.67 on venv-main), and the kernel 1.35x to 1.55x (venv-main against venv-1153 at 16 and at 10 threads). Not measured: which part of the call is slower on venv-main, since its record's t_jac does not cover the Jacobian (t_call 36.9 s of t 2956 s).
+
+Forecasts. Call 3 (running on venv-main at 10 threads from 10:08:57): `t` 2950 s (2800 to 3100), ends 10:58 (10:55 to 11:02); max|F| after 1.7e-03 (1.0e-03 to 2.5e-03); factor 0.125 or lower P 0.7; max|dz| 0.1 (0.03 to 0.25); the gate stops the run (|F| above 1e-03 after 3 calls) P 0.9.
+Next start if the gate stops it: h = 3.125e-5 (D 3.01096875), cubic ratio 0.425 of this start, so |F| 8.0e-04, times the 1.21 by which this build ran above the cubic: about 1.0e-03 (5e-04 to 1.6e-03).
