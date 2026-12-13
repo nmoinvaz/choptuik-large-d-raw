@@ -30,3 +30,6 @@ Replan (t5 15:28 and 15:49 UTC): when `nh3109375c` ends, `chainA_rp.sh` (copied 
 (the flags of nh3150f and nh3115f; `--tol 1e-26` per t5's 15:49 order, since pilot.py's default is 1e-28). Its log is `run_rp.out`, its
 outputs are `nh3109375cf_*`. The check's verdict, or the reason it did not start, is in `probe_stop.txt`.
 The check was tested on nh3150f's json: it says yes on the true Delta, and no on a Delta0 1e-3 off and on a missing npz.
+
+Chain change (16:42 UTC): call 7 cut |F| by 16.8, so the floor rule could not fire before the 8-call cap. `chainA_rp.sh` was replaced by
+`chainA_rp2.sh` (+ `chk_rp.py`, both copied here), which also accepts reason it_max with |F| below 1e-26. Both scripts are in this folder; the first never ran past its wait.

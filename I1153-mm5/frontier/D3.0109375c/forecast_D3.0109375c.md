@@ -201,3 +201,38 @@ Call 6's step (max|dz| 7.9e-13) is in the noise of the f64 residual, so call 7 s
 | call time | 1620 s, end 16:42:05 | 1500 to 1800 (16:40 to 16:45) |
 | reason | floor 85% | tol 2%, it_max 0%, other (stall, stop) 13% |
 | converged True | 88% | the chain then starts the replan nh3109375cf |
+
+## Score of call 7 (read 16:42 UTC; call 7 ended 16:41:58, read 16:42:03 through watch9.sh)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| \|F\| after call 7 | 1e-26 (3e-27 to 5e-26) | 6.1627e-28 | below range |
+| cut of call 7 | 1 (0.2 to 8; 10 or more: 12%) | 16.77 | the 12% case: no floor stop |
+| max\|dz\| | 5e-13 (1e-13 to 2e-12) | 5.339e-24 | wrong by 11 orders |
+| \|dDelta\| | 3e-18 (1e-19 to 3e-17) | 1.003e-30 | wrong by 12 orders |
+| Delta - Delta0 | +2.1013e-07 | +2.101325e-07 | hit |
+| call time | 1620 s, end 16:42:05 (16:40 to 16:45) | 1614 s, end 16:41:58 | hit |
+| reason | floor 85% | none: call 8 runs | miss |
+
+The step forecast was an error of mine: I carried call 6's max|dz| of 7.9e-13 over to call 7, but the step goes with the residual it starts from
+(call 6 started from |F| 2.43e-14, call 7 from 1.03e-26). max|dz| / |F of the call's start| is 32.3 at call 6 and 516 at call 7, so at 1e-26 the
+step is 5.3e-24 and |F| is still falling: 1.03e-26 -> 6.16e-28. The state's floor is not 1e-26 but below 6e-28 (nh3150f: 5.1e-28). My line "the state's floor is about 1e-26"
+in the call 6 score is wrong and is replaced by this.
+
+Consequence for the chain: call 8 is the last (--it_max 8). If it cuts by 10 or more, the loop ends with reason it_max and converged False although
+|F| is under the seeds' tol of 1e-26. chainA_rp.sh (checks converged True) was killed at 16:42:40 (its bash parent only) and replaced by
+chainA_rp2.sh, which also accepts reason it_max with |F| < 1e-26; its check (chk_rp.py) was tested on nh3150f's json with controls
+(it_max at F 5e-29: yes; it_max at 5e-24: no; stall: no; Delta 1e-3 off: no; missing npz: no).
+
+## Forecast for call 8 (written 16:42 UTC, call 8 started 16:41:58, before it ends)
+
+| quantity | forecast | range |
+|---|---|---|
+| \|F\| after call 8 | 5e-28 | 2e-28 to 7e-28 |
+| cut of call 8 | 1.2 | 0.9 to 4 (10 or more: 8%) |
+| max\|dz\| | 5e-24 | 1e-24 to 3e-23 |
+| \|dDelta\| | 1e-30 | 1e-32 to 1e-29 |
+| Delta - Delta0 | +2.101325e-07 | unchanged to 1e-12 |
+| call time | 1615 s, end 17:08:55 | 1500 to 1750 (17:07 to 17:11) |
+| reason | floor 90% (converged True) | it_max with \|F\| under 1e-26 8%, other 2% |
+| the replan starts after the run | 98% | |
