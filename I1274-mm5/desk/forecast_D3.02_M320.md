@@ -10,3 +10,16 @@ Basis: sigma by the task's rule from D 3.04 (6.5129) and D 3.026 (7.27297, job 1
 | seconds per step | 130 s | 80 to 220 |
 | whole run | 11000 s | 7500 to 17000 |
 | lam | 7.72 | 7.4 to 8.1 (interpolating D 3.011 and 3.026 gives about 7.7) |
+
+## Scored (run ended 2026-12-13 01:49:41 UTC, rc 0, started 2026-12-12 23:26:13)
+
+| quantity | forecast (range) | actual | |
+|---|---|---|---|
+| factor seconds | 9500 (6500 to 13500) | 7095 | in range, 25% below the point |
+| peak memory (max RSS) | 3.2 GB (2.5 to 4.5) | 2.61 GB | in range, near the low end |
+| steps | 11 (8 to 15) | 9 | in range |
+| seconds per step | 130 (80 to 220) | 228, 226, 161, 161, 160, 130, 129, 129, 130 (mean 161) | steps 1 and 2 above 220 by 3%; the rest in range |
+| whole run | 11000 (7500 to 17000) | 8608 | in range |
+| lam | 7.72 (7.4 to 8.1) | 7.73543 | in range |
+
+The step-count law (desk/steps_law.py, written 23:32 before the iterations): d = 0.049 gave 9 steps; the run had d = 0.0433 and took 9. The observed last ratio 0.026 is 0.60 d (0.55 d in the law; jobs 1, 3, 5 give 0.585, 0.60, 0.534). The interpolation I had expected at 23:32 (7.70 to 7.73 from a chord through D 3.026 and the Aitken D 3.011) was 0.005 to 0.035 from lam, against 0.043 for the extrapolated sigma.
