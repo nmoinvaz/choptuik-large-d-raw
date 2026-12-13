@@ -23,3 +23,5 @@ lie within 1e-6 of Delta0, else report and stop. If it does, run `--replan --rep
 into this folder. Each call is reported with c = |F_new| / |F_old|^2 and pushed to raw.
 
 Files: `forecast_D3.010875c.md` (written before the run), the pilot's logs and states, `chk/` (the start check).
+
+Result: the run ended at call 4 (17:08:54 UTC), reason cut (`--min_cut 2`), converged False, |F| 1.559e-4, Delta - Delta0 = -3.489e-07; see the end of `forecast_D3.010875c.md`.

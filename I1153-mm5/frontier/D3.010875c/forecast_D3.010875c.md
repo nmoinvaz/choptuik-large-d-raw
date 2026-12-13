@@ -133,3 +133,26 @@ Rule used: max|dz| of call 4 = 60 x |F3| (between nh3109375c's 32 to 47 at the s
 | run end | call 7 by the floor rule at 18:47 (call 5 17:41, call 6 18:14), |F| near 1e-26 at call 6 | call 8 at 19:20: 17% |
 | P(reason floor by call 8) | 88% | tol 2%, it_max 10% |
 | P(final \|Delta - Delta0\| below 1e-6) | 92% | |
+
+## Score of call 4 and the end of the run (read 17:10 UTC; call 4 ended 17:08:54, the log was first read 17:08:58 through the task notice, not the waiter: I read it before running mark.sh)
+
+The run ended at call 4: reason cut (pilot.py's `--min_cut 2`: a call that cuts |F| by less than 2 ends it), converged False.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| \|F\| after call 4 | 1.5e-7 (5e-8 to 5e-7) | 1.5590e-04 (cut 1.0587, c 5722) | miss by 1000x |
+| line-search factor | 1.0 (below 1: 4%) | 0.0625 (1/16) | the 4% case |
+| max\|dz\| applied | 1.0e-2 (6e-3 to 2.5e-2) | 0.1907, so the full step is 0.1907 / 0.0625 = 3.05 | miss |
+| \|dDelta\| applied | 1e-9 (1e-10 to 1e-7) | 1.113e-07 | in range at the top |
+| Delta - Delta0 | -4.6e-07 (-4.8e-07 to -4.4e-07) | -3.489e-07 | outside range |
+| call time | 2000 s, end 17:07:45 (17:06 to 17:10) | 2071 s, end 17:08:54 | hit |
+| run end | call 7 by the floor rule, 88% | call 4, reason cut | miss (the stop by --min_cut was in my 4% line-search case only) |
+| sampled rss | | 2.65 GB | |
+
+The full Newton step at |F| 1.65e-04 is 3.05, a gain max|dz| / |F| of 1.85e4. In the previous calls the gain was 239, 272, 147 (calls 1 to 3), and in nh3109375c at the same
+stage (|F| 1.2e-4 to 7e-8) 36.7 and 46.5. That is 125x the gain of call 3. The smallest pivot of the LU is the same in every call (2.0e-05), so the
+residual that is left at call 4 lies mostly along the weakest direction (1.65e-4 / 2e-5 = 8, against the step of 3.05). The linear model holds at lam 1/16: it predicts
+a cut by (1 - 1/16) = 0.9375, i.e. |F| 1.547e-4, against 1.559e-4 found (0.8% off). Lam 1/8 and above did not lower |F|. So the linear range along this step is between a step
+of 0.19 and 0.38, and the full step 3.05 is far outside it.
+
+Raw state at the end: `nh310875c_D3.010875_M320_ckpt.npz` (|F| 1.56e-4 at the accepted lam 1/16) and `_fail.npz` (what the pilot saved at the failed call; not read). Not a converged state, not a replan start.
