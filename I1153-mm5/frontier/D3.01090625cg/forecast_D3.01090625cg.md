@@ -168,3 +168,34 @@ The tol is 1e-26, so call 5 ends at c x 3.35e-27: below tol only for c below 3.
 | time | 23 min (21 to 26), ends about 22:40 | 22:38 to 22:43 |
 | max\|F\| after call 6 below 1e-26 (reason tol, converged True) | 0.9 | floor 0.07, other 0.03 |
 | end of the run (call 6) | about 23:03 | 23:00 to 23:07 |
+
+## Call 5 scored (ended 22:40:09 UTC, 1363 s; read by me at 22:40 from `run.log`)
+
+`newton 0: |F| 5.79e-14 |dz| 2.60e-12 lam 1 dDelta -7.78e-18 Delta 2.078850247257694 piv 2.0e-05..1.8e+01 t 1363.3s`, then state 5: max |F| 1.32e-26, Delta 2.0788502472576935 (+1.38e-16), end rel 6.01e-30, 25 s.
+Cut 4.39e12, c = 3.94. Max |F| 1.32e-26 is above the tol 1e-26: the run goes on to call 6.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max\|dz\| | 2.5e-12 (1.5e-12 to 5e-12) | 2.60e-12 | hit |
+| lam | 1, P 0.97 | 1 | hit |
+| max\|F\| after call 5 | 3e-26 (6e-27 to 1.5e-25) | 1.32e-26 | hit |
+| P(below 1e-26, the run ends by tol) | 0.2 | no (1.32e-26) | hit (the 0.8 side) |
+| c | 9 (2 to 45) | 3.94 | hit |
+| dDelta | -9e-18 (-2e-17 to -3e-18) | -7.78e-18 | hit |
+| Delta - Delta0 | +1.596e-07 (unchanged to 1e-16) | unchanged | hit |
+| time | 23 min (21 to 26), ends about 22:40 | 22.7 min, ends 22:40:09 | hit |
+
+## Forecast for call 6 (written 22:40 UTC, call 6 started 22:40:09, before it ends)
+
+Basis: max|dz| / |F0| was 43.5, 43.5, 44.9 at calls 3, 4, 5. The residual's evaluation floor sits near 1e-28 to 1e-30 (cf's replanned state: 1.27e-28 at its own D; this call 5's end rel 6.01e-30), so call 6 reaches the floor, not c |F|^2.
+
+| quantity | forecast | range |
+|---|---|---|
+| max\|dz\| | 6e-25 | 3e-25 to 1.5e-24 |
+| lam | 1, P 0.95 | |
+| max\|F\| after call 6 | 3e-28 | 1e-30 to 1e-26 |
+| P(max\|F\| below 1e-26, reason tol, converged True) | 0.88 | floor rule 0.08, other 0.04 |
+| dDelta | -2e-30 | -1e-29 to -1e-31 |
+| time | 23 min (21 to 26), ends about 23:03 | 23:01 to 23:07 |
+| the chain check says yes, nh31090625cgr starts | 0.95 (Delta - Delta0 +1.6e-7, bar 1e-6) | |
+| then I launch D3.010875h (10 threads) | about 23:05 | |
