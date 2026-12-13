@@ -70,3 +70,29 @@ Caveat: the loaded ratio W/Y (1.43) is larger than the unloaded Z/Y of the earli
 code's loss grows under a busy machine. The load is job 2's threads on the same 4 cores, the same for every build.
 t5's forecast was W/Y 1.15 (1.05-1.25); the unloaded W/Y was not measured. Job 2 ran slower during the build and the
 timing; its factor seconds are not an uncontended figure.
+
+## S = 670adf0cf (t5's 19:34 UTC order): Y S W Y S W beside job 2
+
+S: branch wip/x86-cs-sq-swap, parent 37da22587 (W) plus one change: every cs_sq becomes cs_w with weight 2 on the pairs
+and 1 on the middle term (hp/src/field.rs, hp/src/model.rs, 13 insertions and 8 deletions). Crates as Y and W. Worktree
+choptuik-kab-s, venv venv-kab-s. Built beside job 2 with 4 cargo jobs at nice 10: 1:17:40, peak RSS 7.06 GB
+(`build_s.log`, `build_s.err`). Timing as before, runs 17-22 (`time_<n>_<B>.log`, `time_driver4.log` has the load
+averages), job 2 running beside every build. `summary_YSW_load.txt`.
+
+| quantity | Y | S | W | S/Y | S/W | W/Y |
+|---|---|---|---|---|---|---|
+| block call wall | 5.696 (4.988-6.139) | 6.754 (6.127-7.163) | 6.791 (6.267-7.188) | 1.186 | 0.995 | 1.192 |
+| dense call, Jacobian entry | 5.031 (4.268-5.338) | 6.292 (5.898-6.607) | 6.260 (5.824-6.773) | 1.251 | 1.005 | 1.244 |
+| dense call, LU entry | 0.881 (0.828-0.922) | 0.872 (0.785-0.932) | 0.871 (0.800-0.943) | 0.990 | 1.001 | 0.989 |
+
+Per interleaved pair (block wall / dense Jacobian): S/Y 1.204 / 1.249 and 1.186 / 1.279; S/W 1.009 / 1.026 and 0.993 /
+0.987; W/Y 1.193 / 1.218 and 1.195 / 1.295.
+
+Rule written by t5 before the runs: S/Y at most 1.05 means the sq_il_into/sq_half path is the x86 loss; S within 3% of W
+means the loss is in the commit's regrouped sums, not in cs_sq. S/Y is 1.19 and 1.25, and S/W is 0.995 and 1.005: the
+second branch of the rule is met. The cs_sq to cs_w swap does not change the time, so the loss is not cs_sq's path.
+
+Caveat: W/Y here is 1.19 (block) and 1.24 (Jacobian), against 1.43 and 1.60 in the first loaded set (runs 11-16) and
+Z/Y 1.15 and 1.18 unloaded. Job 2 was in a different phase (the first set ran in its Newton step's start; this one in a
+later part of the same step or the factor's columns), so the load on the 4 cores differs, and the size of the loss
+depends on it. The ratios within one set are comparable; across sets they are not.
