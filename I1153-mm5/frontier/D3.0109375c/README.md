@@ -33,3 +33,9 @@ The check was tested on nh3150f's json: it says yes on the true Delta, and no on
 
 Chain change (16:42 UTC): call 7 cut |F| by 16.8, so the floor rule could not fire before the 8-call cap. `chainA_rp.sh` was replaced by
 `chainA_rp2.sh` (+ `chk_rp.py`, both copied here), which also accepts reason it_max with |F| below 1e-26. Both scripts are in this folder; the first never ran past its wait.
+
+Result (17:09:28 UTC): nh3109375c ended at call 8 by the floor rule, converged True, |F| 1.272e-28, Delta - Delta0 = +2.101325e-07.
+The replan nh3109375cf (`run_rp.out`, started 17:09:42 by chainA_rp2.sh) read |F| 1.272284728701763e-28 on the fresh plan (2366 steps in the valley segment, 5219 in all against 4584),
+bit for bit the |F| of the inherited plan, so reason tol at state 0 with no Newton call (55 s). Its npz has the same zh and zl as nh3109375c's (bit-equal); only the plan in meta differs.
+Control `ctl_plan/`: a coarse plan (tol_step 1e-12, 636 steps) gives |F| 8.0e-12.
+Files: nh3109375cf_*.{json,jsonl,log,npz} (the re-converged state with the fresh plan: sha256 74e087caf9fb951b8c66b87b4820a80e8bfe8efb0767d5006b4d53a5a37c5f13), `probe_stop.txt` (the chain's check).
