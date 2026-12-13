@@ -8,3 +8,7 @@ Measures the path's scale length r: if the tangent |F| falls as h^2 at the small
 Table to report: h, tangent |F|, copy |F|, their ratio, control |F|, tangent |F| / h^2, and the even and odd parts of the tangent |F| at each |h| (max norms, so indicative).
 Note: D 3.01090625 (h = -3.125e-5) is the D of `../D3.01090625cg/`; its start here is a separate file in this folder (tanh_D3.010906_M320.npz).
 Started UTC clock in `launch.txt`. Forecast: `forecast_tangent_h.md` (written before the run). Log: `run.log`.
+
+Result (21:25:41 UTC): exit 1 (expected), 2594 s. The tangent |F| is a clean h^2 law, 1.1e8 h^2, for |h| <= 1.56e-5 (both signs within 10%, odd part 4% of even), and saturates at 2e-2 to 3.4e-2 above 2e-5.
+Tangent |F| at |h| 7.8125e-6: 6.4e-3 (+) and 7.0e-3 (-), 1.3 and 1.4 times the copy's (4.97e-3); 1e-3 needs |h| 3.0e-6 and the tangent beats the copy by 10x only below 5.8e-7. At -3.125e-5 (D 3.01090625): 1.52e-2.
+Scores in `forecast_tangent_h.md`.

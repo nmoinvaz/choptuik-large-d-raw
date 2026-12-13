@@ -1,3 +1,38 @@
 start 2026-12-13 20:42:27
 20:42:27 tanh: /Users/nathan/Source/raw-1274/I1153-mm5/frontier/D3.0109375c/nh3109375cf_D3.010937_M320.npz (D 3.0109375, M 320) -> D 3.0109453125, 3.0109296875, 3.010953125, 3.010921875, 3.01096875, 3.01090625, refine 2, threads 10, hp rev 449a5924
 20:42:49 state at D 3.0109375: |F| 1.272e-28, 2366 tilted steps (21 s)
+21:12:42 Newton step at the state: max|dz| 1.432e-25, pivots 1.982e-05 to 2.771e+01 (1793 s); the LU is kept for the tangent
+21:20:05 tangent: max|dz/dD| 1.377e+05, dDelta/dD 15.2633164427 (443 s)
+21:21:00 D 3.0109453125 (h +7.8125e-06), tangent: start |F| 6.433e-03, copy |F| 4.966e-03 (ratio 1.295e+00, bar 0.1), control z - h t |F| 9.934e-03 (ratio 2.000e+00); Delta 2.0794532646644317
+21:21:00 D 3.0109453125: FAIL, control fires; start tanh_D3.010945_M320.npz
+21:21:56 D 3.0109296875 (h -7.8125e-06), tangent: start |F| 7.013e-03, copy |F| 4.971e-03 (ratio 1.411e+00, bar 0.1), control z - h t |F| 9.940e-03 (ratio 2.000e+00); Delta 2.0792147753450134
+21:21:56 D 3.0109296875: FAIL, control fires; start tanh_D3.010930_M320.npz
+21:22:51 D 3.010953125 (h +1.5625e-05), tangent: start |F| 2.354e-02, copy |F| 9.926e-03 (ratio 2.371e+00, bar 0.1), control z - h t |F| 2.531e-02 (ratio 2.550e+00); Delta 2.0795725093241373
+21:22:51 D 3.010953125: FAIL, control fires; start tanh_D3.010953_M320.npz
+21:23:48 D 3.010921875 (h -1.5625e-05), tangent: start |F| 2.532e-02, copy |F| 9.948e-03 (ratio 2.546e+00, bar 0.1), control z - h t |F| 2.349e-02 (ratio 2.361e+00); Delta 2.0790955306853078
+21:23:48 D 3.010921875: FAIL, control fires; start tanh_D3.010922_M320.npz
+21:24:44 D 3.01096875 (h +3.125e-05), tangent: start |F| 3.441e-02, copy |F| 1.983e-02 (ratio 1.735e+00, bar 0.1), control z - h t |F| 3.970e-02 (ratio 2.002e+00); Delta 2.0798109986435556
+21:24:44 D 3.01096875: FAIL, control fires; start tanh_D3.010969_M320.npz
+21:25:41 D 3.01090625 (h -3.125e-05), tangent: start |F| 1.520e-02, copy |F| 1.992e-02 (ratio 7.631e-01, bar 0.1), control z - h t |F| 3.980e-02 (ratio 1.998e+00); Delta 2.0788570413658896
+21:25:41 D 3.01090625: FAIL, control fires; start tanh_D3.010906_M320.npz
+21:25:41 FAIL (2594 s)
+     2593.71 real     19536.92 user       264.46 sys
+          2127921152  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              321351  page reclaims
+                  64  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   9  voluntary context switches
+            24469711  involuntary context switches
+     167324766808192  instructions retired
+      68165098055150  cycles elapsed
+          1605880232  peak memory footprint
+end 2026-12-13 21:25:41
+job rc 1
