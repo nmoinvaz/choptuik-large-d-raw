@@ -1,34 +1,19 @@
-# Forecast, D 3.03, M 320 (p5y), sigma 7.0111, --newton 2 --compare --save (written 2026-12-12 23:32 UTC, before the main run; lane B, 8 threads, after job 5b)
+# Forecast, D 3.03, M 320 (p5y), job 2, `--match out --plan stored`, `--newton 0`, sigma 7.0200, `--tol 1e-15 --max_it 16`, block, 8 threads (written 2026-12-13 02:09 UTC, before the main run; lane B after job 5b)
 
-Order: t5 (hc 17:23 and 23:40): p5y as planned, `--newton 2`; chart-check bar waived (1.320e-08 on its own plan, p5y was solved on a 2103-step plan and its own plan needs 4922), the Newton bar stands (last step below 1e-20, a step cutting |F| by less than 10x above the floor stops it).
-Sigma by interpolation (t5's rule of 23:40): ln lam linear in ln(D-3) through D 3.04 (6.51292) and D 3.026 (7.27297, job 1), both measured; D 3.03 lies between them, so sigma 7.0111 (slope -0.2562). The local slope changes by about 0.04 over that interval, so the interpolation error is at most about 0.007 in lam.
+Order: t5 (hc 01:58 UTC): job 2 cut to the stored plan as job 4, no Newton, no compare; his reason: the fresh-plan |F| 6.4e-7 moved lam by about 2.8e-11 relative at D 3.011, so at D 3.03 (1.1e-8 fresh |F|) it would move it by about 5e-13, far below the M 320 to 384 change, and the table's D 3.03 row stays the stored-plan state. This replaces the first version of this file (own plan, `--newton 2 --compare --save`, whole run about 9 h by the probe's 7217 own-plan steps; it is in the raw repository's history at commit 59a329ff9).
+Check on the stored plan (`D3.03_M320_out/check.log`): |F| 1.255e-16 (chart pilot rebuilt, plan stored, match out); control (`--mutate=chart`) 3.584e-08 fires (2.9e8 times). The earlier own-plan check was 1.320e-08 (waived). The check row is the state's own floor, which for this pilot chart is 1e-16, not the 1e-28 of the designed charts. No Newton step: the residual's effect on lam is about 1.9e-4 per unit |F|, so 2e-20.
+Sigma by interpolation (t5's rule): quadratic (desk/next_sigma.py) through D 3.04 (6.512924), 3.026 (7.272968) and 3.02 (7.735430): lam(D 3.03) 7.019987, SIGMA 7.0200; through the four measured points (adding D 3.011) 7.0199; linear through D 3.04 and 3.026: 7.0111. D 3.03 is inside the measured range. Mixed M (the D 3.026 point is M 384, the others M 320) shifts the reading by the M 320 to 384 change, about 1e-7 or less here, small beside the interpolation's 3e-4. Expected |lam - sigma| about 1e-3, ratio 0.55 d about 5e-4.
 
-Basis: factor of job 5 (4583 steps, M 320) 14397 s, 3.14 s per step; plan steps stored 2103, own 4922 (ratio 2.34). Newton steps of job 5: 2032, 1750, 1808 s on 4583 steps, so 4922 steps: about 2200 s each. Newton step 1: job 5's |F| fell 6.399e-07 -> 3.955e-12 (about 9.7 |F|^2), so 1.32e-8 -> about 2e-15 (quadratic), and step 2 then reaches the floor (job 5 step 2 reached 3.5e-22 from 4e-12, step 3 1.1e-27). dDelta of step 1: job 5 had 1.23e-10 for 6.4e-07, job 1 1.0e-16 for 3.7e-13 (ratio 2e-4 to 3e-4 per unit |F|), so about 3e-12 here. Compare row: job 1's Newton step moved lam by about -4.7e-15 for dDelta 1.0e-16 (an estimate from its tail), so about -46 dDelta, giving -1e-10 here (job 5's compare row, once read, replaces this ratio). Rate law (desk/steps_law.py): ratio 0.55 |lam - sigma|, d about 0.007 gives 6 steps at tol 1e-15, in a factor-3 range 6 to 6, plus the transient.
+Basis: stored plan 3226 steps (meta segs; my count equals t5's stored count here). Calibration at 8 threads M 320: job 5 factored 4583 steps in 14397 s (3.14 s per step) and iterated at 189 s per step (0.041 s per plan step); job 3 at 10 threads: 2.79 s per step, 1.03 MB of max RSS per plan step (2.61 GB at 2543). Step law (desk/steps_law.py): d about 1e-3: changes 3e-4, 2e-7, 1e-10, 6e-14, 3e-17, so the bar (|dlam| at most 7e-15 and correction at most 1e-15) is met at step 5.
 
 | quantity | forecast | range |
 |---|---|---|
-| Newton step seconds (each) | 2200 s | 1700 to 3200 |
-| \|F\| after Newton step 1 | 2e-15 | 1e-17 to 1e-12 |
-| \|F\| after Newton step 2 | 1e-22 | 1e-28 to 1e-20 (the bar) |
-| dDelta of Newton step 1 | +3e-12 | 3e-13 to 3e-11 |
-| factor seconds | 15500 s | 12500 to 19500 |
-| peak memory (max RSS) | 4.9 GB | 4.0 to 6.5 |
-| steps | 7 | 6 to 9 |
-| seconds per step | 205 s | 160 to 280 |
-| compare steps | 4 | 3 to 6 |
-| whole run | 23500 s | 18500 to 31000 |
-| lam | 7.01 | 6.99 to 7.03 |
-| lam(after) - lam(before) | -1e-10 | magnitude 1e-12 to 1e-8, sign uncertain |
-
-## Revised 2026-12-13 01:57 UTC, before the run (the table above stays as the first forecast, to be scored too)
-
-Plan count: a probe of rii.py's own plan on the states (`plan_count.py`: it runs the chart check and prints the sum of segment steps) gives 7217 steps for p5y, against 4583 for nh3110r (which reproduces job 5's 4583). t5's 4922 for p5y is a different count (his stored 3226 here against his 2103). Per step costs of job 5 (3.14 s of factor, 0.40 s of Newton, 189 s per iteration at 4583 steps) scale to 7217: factor 22700 s, Newton step 2900 s, iteration 300 s, 6.4 to 7.4 GB (job 3: 1.03 MB per plan step at M 320; job 5: 0.89).
-
-| quantity | revised forecast | range |
-|---|---|---|
-| Newton step seconds (each) | 2900 s | 2300 to 4200 |
-| factor seconds | 22700 s | 18000 to 29000 |
-| peak memory (max RSS) | 6.8 GB | 5.5 to 8.5 |
-| seconds per step | 300 s | 230 to 420 |
-| compare steps | 4 | 3 to 6 |
-| whole run | 32000 s | 26000 to 42000 |
+| factor seconds | 10100 s | 8000 to 13500 |
+| peak memory (max RSS) | 3.2 GB | 2.5 to 4.3 |
+| steps | 5 | 4 to 6 |
+| seconds per step | 133 s | 100 to 190 |
+| whole run | 10900 s | 8800 to 15000 |
+| lam | 7.0200 | 7.015 to 7.025 |
+| lam - sigma | 0 | -3e-3 to +3e-3 |
+| last \|dlam\| / lam | 1e-17 | 1e-21 to 1e-15 (the bar) |
+| residual max\|M(lam)x\|/max\|x\| | 1e-19 | 1e-22 to 1e-15 (the bar) |
