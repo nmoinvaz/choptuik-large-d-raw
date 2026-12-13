@@ -39,3 +39,33 @@ The thread timing: call 1 alone is the first clean 16-thread number on this mach
 
 ## Build scored (08:21 UTC)
 Build 08:19:14 to 08:21:02 (108 s, forecast 2 min): sign and zero controls exit 1, plain parabola start |F| 2.855e+02 against 1.880e-03 held, HOLD, B1 (margin 5.8962e-04) and B2 (difference 3.43e-10) pass, rev b9064340 (main kernel). Start |F| **1.880e-03** (1811 tilted steps), forecast 1.4e-03 (0.8e-03 to 2.5e-03): inside, 1.34x high; the cubic scaling of 4.14e-03 gave 1.55e-03, so it is 1.21x above that. Pilot unit i1153nh16 from 08:21:14, 16 threads, alone (venv-main).
+
+## Call 1 scored (08:21:33 to 09:19:17 UTC, 16 threads, venv-main b9064340, alone; read from the log at 09:20)
+Call 1: |F| 1.88e-03 -> **1.65e-03** (cut 1.14), line-search factor **0.125**, max|dz| 0.615, dDelta +1.31e-07, Delta 2.0793339403767806. Step time `t` **3451.4 s** (wall 3482 s with the state forms). Plan: 4382 steps.
+The record's split reads t_call 37.7 s = t_res 36.4 + t_lu 1.17 + t_solve 0.06 + t_jac 0.097 (t_jac is t_call less the other three), so on this kernel the call's timer does not cover the Jacobian: the Jacobian time is not in the row. J + LU is taken as `t` less the residual evaluations, 3451 - 36 = about 3415 s, an inference from the sum, not a reading. On venv-1153 the same fields summed to the step (D3.010875f call 1: t 2601.8 s, t_call 2571.7, t_jac 2562.5).
+
+| quantity | forecast | read | verdict |
+|---|---|---|---|
+| start \|F\| | 1.4e-03 (0.8e-03 to 2.5e-03) | 1.88e-03 | inside |
+| max\|dz\| | 0.45 (0.3 to 0.8) | 0.615 | inside |
+| call 1 factor 1 | P 0.6 | 0.125 | miss |
+| \|F\| after call 1 | 2e-04 (3e-05 to 1.5e-03) | 1.65e-03 | miss, just above the range |
+| J + LU, 16 threads, alone | 1500 s (1000 to 2100), P(below 1969) 0.8 | about 3415 s | miss, 2.3x the forecast |
+
+Per plan step (seconds): seed 1 call 3, 10 threads, venv-1153, nice-10 build beside it: 1969 / 4584 = 0.43. 11 Dec D3.010875, 10 threads, venv-1153: 1246 / 2623 = 0.48. D3.010875f call 1, 16 threads, venv-1153, main build beside it: 2602 / 4432 = 0.59. This call, 16 threads, venv-main, alone: 3451 / 4382 = 0.79. Two things changed between the last two rows (kernel and the load beside it), so the thread count and the kernel are not separated by call 1: call 2 (10 threads, venv-main, unit i1153nh16t10 from 09:19:25) separates them.
+
+The call-1 step against D on this walk (full step, factor 1 unless stated; from the `*_M320.jsonl` rows):
+
+| D | start \|F\| | call 1 factor | \|F\| after call 1 | cut |
+|---|---|---|---|---|
+| 3.0145 | 4.1e-03 | 1 | 9.3e-06 | 446 |
+| 3.0135 | 6.3e-03 | 1 | 1.7e-05 | 369 |
+| 3.0125 | 7.4e-03 | 1 | 3.0e-05 | 244 |
+| 3.0115 | 9.7e-03 | 1 | 7.0e-05 | 139 |
+| 3.01125 | 4.1e-03 | 1 | 1.1e-03 | 3.8 |
+| 3.0110 | 6.8e-03 | 1 | 2.1e-02 | 0.33 |
+| 3.0109375 | 1.9e-03 | 0.125 | 1.65e-03 | 1.14 |
+| 3.010875 | 4.1e-03 | 0.125 | 3.7e-03 | 1.11 |
+| 3.01075 | 9.8e-03 | 0.25 | 1.8e-02 | 0.54 |
+
+The cut of the full step falls from 139 at 3.0115 to 3.8 at 3.01125 and to a rise at 3.0110, while the smallest pivot sits at 2.0e-05 to 2.9e-05 at every point, so the Newton step's linear model fails faster in D than the start |F| falls with h (halving h from 1.25e-4 gave a start 0.45 of the last, the cubic 0.375). At 3.0110 call 1 took a full step that raised |F| to 2.1e-02 and the walk still converged (|F| 6.8e-03, 2.1e-02, 2.1e-03, 4.8e-05, ...); why that record shows factor 1 with a rise is not examined here. The factor 0.125 here moved |F| by 0.875 to four digits (1.6454e-03 against 0.875 x 1.8804e-03 = 1.6453e-03), so the nonlinearity sits in the full step and the two halvings after it, not in the step at 1/8.
