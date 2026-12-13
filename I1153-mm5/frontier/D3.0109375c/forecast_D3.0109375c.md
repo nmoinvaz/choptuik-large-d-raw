@@ -119,3 +119,33 @@ c over calls 1 to 4: 11.62, 8.42, 18.33, 4.72.
 | Delta - Delta0 after call 5 | +2.1e-7 | 1.9e-7 to 2.4e-7 |
 | call time | 1600 s (ends about 15:48) | 1300 to 1900 (15:43 to 15:53) |
 | converged after call 6 (reason tol) | 85% | by call 7: 95% |
+
+## Score of call 5 (read 15:48 UTC; call 5 ended 15:48:03, read 15:48:18 through watch9.sh)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| \|F\| after call 5 | 2.4e-14 (1e-15 to 1e-12) | 2.4336e-14 (cut 2.94e6) | hit |
+| c = \|F5\| / \|F4\|^2 | 4.7 | 4.752 | hit |
+| line-search factor | 1.0 | 1.0 | hit |
+| max\|dz\| | 1e-6 (1e-7 to 1e-5) | 2.629e-06 | in range |
+| dDelta | 1e-9 in size (1e-11 to 1e-8) | -1.540e-11 | at the low edge |
+| Delta - Delta0 | +2.1e-7 (1.9e-7 to 2.4e-7) | +2.1013e-07 | hit |
+| call time | 1600 s (1300 to 1900), end about 15:48 | 1615 s, end 15:48:03 | hit |
+
+The forecast's "converged after call 6 (reason tol) 85%" was wrong in a way I could have seen: the run has the default `--tol 1e-28` (pilot.py line 717), and
+call 6 lands near the arithmetic floor (nh3150f ended at 5.1e-28), so its \|F\| will not be below 1e-28. Call 6 is then followed by a call 7
+that hits the floor rule (a cut under 10 at max\|dz\| under 1e-12, reason floor).
+|dz| over |F| of the previous call: 117, 36.7, 46.5, 36.7 for calls 2 to 5.
+
+## Forecast for call 6 and call 7 (written 15:48 UTC, call 6 started 15:48:03, before it ends)
+
+| quantity | forecast | range |
+|---|---|---|
+| call 6 \|F\| after | 1.5e-27 (c = 4.75 gives 2.8e-27, the floor is near 5e-28) | 5e-28 to 4e-27 |
+| call 6 max\|dz\| | 1e-12 (40 x \|F\| of call 5) | 4e-13 to 3e-12 |
+| call 6 dDelta | 6e-18 in size (5.9e-6 x max\|dz\|) | 1e-19 to 1e-16 |
+| Delta - Delta0 after call 6 | +2.101e-07 | 2.09e-07 to 2.11e-07 |
+| call 6 time | 1600 s, end 16:14:40 | 1300 to 1900 (16:10 to 16:20) |
+| call 7 | starts at 16:14:40, ends the run by the floor rule (reason floor, a cut under 10 at max\|dz\| under 1e-12) | P(reason floor) 85%, P(reason tol) 10% |
+| call 7 time | 1600 s, end about 16:41 | 1300 to 1900 |
+| final Delta - Delta0 | +2.101e-07, inside 1e-6 | yes: 97% |
