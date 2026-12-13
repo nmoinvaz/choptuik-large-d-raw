@@ -1,3 +1,5 @@
+# SUPERSEDED by forecast_D3.03_M320_vsn.md (t5's order of 04:04 UTC: valley layout with two Newton steps)
+
 # Forecast, D 3.03, M 320 (p5y), job 2, `--match out --plan stored`, `--newton 0`, sigma 7.0200, `--tol 1e-15 --max_it 16`, block, 8 threads (written 2026-12-13 02:09 UTC, before the main run; lane B after job 5b)
 
 Order: t5 (hc 01:58 UTC): job 2 cut to the stored plan as job 4, no Newton, no compare; his reason: the fresh-plan |F| 6.4e-7 moved lam by about 2.8e-11 relative at D 3.011, so at D 3.03 (1.1e-8 fresh |F|) it would move it by about 5e-13, far below the M 320 to 384 change, and the table's D 3.03 row stays the stored-plan state. This replaces the first version of this file (own plan, `--newton 2 --compare --save`, whole run about 9 h by the probe's 7217 own-plan steps; it is in the raw repository's history at commit 59a329ff9).

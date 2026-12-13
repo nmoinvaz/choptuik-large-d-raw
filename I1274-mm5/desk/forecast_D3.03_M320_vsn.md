@@ -1,0 +1,24 @@
+# Forecast, D 3.03, M 320 (p5y), job 2, `--match valley --plan stored`, `--newton 2 --save`, then sigma 7.0200, `--tol 1e-15 --max_it 16`, block, 8 threads (written 2026-12-13 04:05 UTC, before the run; lane B after job 5b)
+
+Order: t5 (hc 04:04 UTC), after the check on the valley layout failed to reach the state's floor: p5y's |F| there is 2.911e-09 (`D3.03_M320_vs/check.log`; chart pilot rebuilt, plan stored, match 6), control (`--mutate=chart`) 5.012e-08, only 17x above. rii.py's own path for a state solved outward: two mixed Newton steps on that layout and plan make it a solution of the discretization the mode matrix linearizes (as job 5 did at D 3.011). Bar: |F| at most 1e-20 after the steps (or the floor rule); a pivot range above 1e6 at the factor stops the job. Replaces the out-layout version (`forecast_D3.03_M320.md`; its check 1.255e-16 and control 3.584e-08 stand in `D3.03_M320_out/`).
+How it runs (so that the gate is automatic): stage 1 is rii.py `--newton 2 --save D3.03_M320_vsn/p5y_valley_newton.npz --check_only` (log `rii_newton.log`); if the last Newton |F| is above 1e-20, the job stops there with a line "Newton gate" in that log and nothing is factored; else stage 2 runs the chart check and control on the saved state (the pair that now reads against a floor) and then the main run on the saved state, `--newton 0 --match valley --plan stored`, sigma 7.0200 (`rii_block.log`). Stage 2's first |F| line is the state's reading on its own layout.
+Sigma 7.0200 is the interpolation of 02:09 UTC (desk/next_sigma.py through D 3.04, 3.026, 3.02; 7.0199 with D 3.011 added); unchanged. Expected |lam - sigma| about 1e-3.
+
+Basis: stored plan 3226 steps. Job 5's Newton steps at 8 threads on 4583 steps took 2032, 1750 and 1808 s (0.40 s per plan step), and the p5y probe of 7217 own-plan steps 2900 s (0.40): 1300 s per step here. Job 5's law (nh3110r, designed chart): |F|1 = 9.6|F|0², |F|2 = 22.5|F|1² down to the 1e-27 floor, dDelta1 = 1.9e-4|F|0, dDelta2/|F|1 = 8.6e-4; p5y is another state and chart, so the ranges are wide. The factor and the steps are the previous forecast's (3.14 s per step at 8 threads, 133 s per step, 5 steps at d about 1e-3).
+
+| quantity | forecast | range |
+|---|---|---|
+| Newton 1: |F| after | 8e-17 | 1e-17 to 1e-15 |
+| Newton 1: dDelta | +5.5e-13 | 1e-13 to 3e-12 |
+| Newton 2: |F| after | 1e-27 | 1e-29 to 1e-22 (bar 1e-20) |
+| Newton 2: dDelta | 7e-20 (either sign) | 1e-21 to 1e-17 |
+| seconds per Newton step | 1300 s | 1000 to 1900 |
+| pivots | 2.8e-05 .. 1e3 | max below 1e6 (the stop rule) |
+| factor seconds | 10100 s | 8000 to 13500 |
+| peak memory (max RSS) | 3.2 GB | 2.5 to 4.3 |
+| steps | 5 | 4 to 6 |
+| seconds per step | 133 s | 100 to 190 |
+| whole job (stage 1 + checks + stage 2) | 13400 s | 10800 to 18500 |
+| lam | 7.0200 | 7.015 to 7.025 |
+| last \|dlam\| / lam | 1e-17 | 1e-21 to 1e-15 (the bar) |
+| residual max\|M(lam)x\|/max\|x\| | 1e-19 | 1e-22 to 1e-15 (the bar) |
