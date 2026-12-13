@@ -20,8 +20,10 @@ My first two checks ran at the pilot's default A 1.45e-3 and never finished the 
 | pilot: Delta move from p5y's | 4e-15 | 1e-15 - 2e-14 |
 
 Why. dh610's replan found the 2103-step solution off by 1.2e-11 on the fine plan, and a Newton step there left it at 9e-12:
-the step lies in the near-singular directions of J, where the weak scan finds sigma_1 near 1e-6 (D 3.011) and t5 gives about
-5e-9 at D 3.03 (t5). I expect the same stall. A cut under 10x with |dz| above 1e-12 is not a floor by the rule in AGENTS.md, so
+the step lies in the near-singular directions of J, where the weak scan finds sigma_1 of 1e-6 at D 3.011 and 2.1e-7 at D 3.020
+(the high-k doublet, falling with D; a log fit puts it near 4e-8 at D 3.03, an extrapolation, not a measurement). I expect the
+same stall. [Correction of 11:52 UTC: this passage first quoted 5e-9 at D 3.03 as a singular value of J; that number is dh610's
+sigma on Delta (the point's error estimate), a different quantity.] A cut under 10x with |dz| above 1e-12 is not a floor by the rule in AGENTS.md, so
 the run goes on to its cap; I cap it at 4 calls (it_max 4), which is 5 - 10 h, and stop earlier if two calls in a row cut
 by less than 2x.
 
@@ -54,4 +56,4 @@ Start |F| is 1.12e-8, not 1.2e-11. p5y's own first call went 1.49e-7 -> 1.56e-13
 | Delta move from p5y's | 1e-14 | 1e-15 - 1e-13 |
 
 The 35% is for dh610's p5yr, which stalled (1.33x cut, lam 0.25) at 1.2e-11: a step of |dz| 1.8e-5 left the linear range of J,
-where sigma_1 is near 1e-9 (t5). A start 1000 times higher gives no reason for a better step. The decision for t5 stands.
+where the doublet's sigma is of order 1e-8 by extrapolation (not measured at D 3.03; first written as 1e-9 from t5's sigma on Delta, corrected 11:52 UTC). A start 1000 times higher gives no reason for a better step. The decision for t5 stands.

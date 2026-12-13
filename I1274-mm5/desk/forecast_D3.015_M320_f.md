@@ -42,3 +42,19 @@ Per-step cost of the earlier block runs: job 4 rerun 2.63 s per plan step (6217 
 | residual max\|M(lam)x\|/max\|x\| | 1e-23 | 1e-26 to 1e-19 |
 
 Why the gap is small: F585's state solves its own plan to 1.4e-22, and the fresh plan sees it at 2.1e-16, so the state offset is about 7e-13 against job 6's 5e-06 (|F| 1.4e-9), and job 6's lam gap per unit of max|dz| (2.1e-06 over about 5e-06) was about 0.4. This holds only if the gap in job 6 is the state offset, which this run tests; a plan effect that is not the state offset would show as a gap above 1e-9.
+
+## Score of the pilot (read 11:30 UTC; `D3.015_M320_f/nh3150f_D3.0150_M320.{log,jsonl}`, run.log)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| calls | 1, then reason tol | 1, then tol | hit |
+| \|F\| after call 1 | 1e-27 (5e-28 - 1e-26) | 5.13e-28 | in range, at the low edge |
+| max\|dz\| of call 1 | 7e-13 (1e-13 - 1e-11) | 6.57e-13 | hit |
+| dDelta of call 1 | 8e-20 in size (1e-21 - 1e-17) | +8.56e-21 | in range, 10x below the point |
+| final Delta | 2.1386203576293861 | 2.1386203576293861 | hit |
+| seconds per call | 1500 (1100 - 2200) | 1525 | hit |
+| whole run | 1700 s (1300 - 2600) | 1539 s (11:04:30 - 11:30:10) | in range |
+| peak memory | 2.3 GB (1.7 - 3.0) | 1.82 GB (1824849920 B) | in range, below the point |
+| converged by tol | yes | yes, own plan 1827 = 1827 used | hit |
+
+nh3150f state: `nh3150f_D3.0150_M320.npz`, the plan 1827 tilted steps (3218 in all). The rii half of this file is scored when that run ends.

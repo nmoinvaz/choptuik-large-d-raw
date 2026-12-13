@@ -1,4 +1,4 @@
-# I1153-mm5/weak: weak directions of the tilted solve's f64 Jacobian at M 320 (`i1153/nullvec.py`), D 3.0120 to 3.0200
+# I1153-mm5/weak: weak directions of the tilted solve's f64 Jacobian at M 320 (`i1153/nullvec.py`), D 3.0110 to 3.0200 (and two start states)
 
 Machine mm5 (Mac mini M5 Pro, 18 cores, 48 GB). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1153
 
@@ -17,7 +17,9 @@ Inputs (all M 320, K 21, n 28161, solved and tilted; sha256 of the file):
 | nh3110f | 3.0110 | I1153-dh610/nh/D3.0110f/nh3110f_D3.0110_M320.npz | 6c7731479b60b819716af7a7073652b7ef147391baa9f2d2d03694554d315e45 |
 | nh3145hr | 3.0145 | I1153-dh610/nh/D3.0145h/nh3145hr_D3.0145_M320.npz (converged on its own plan, \|F\| 2.36e-29) | 77fbe47fdb10120dbb6a3ac30aa28ad1a47c1080989a8b46c394eda034ec07f1 |
 | nh3145s (refused) | 3.0145 | I1153-dh610/nh/D3.0145/nh3145s_D3.0145_M320.npz, the plain-parabola start of D 3.0145, not a solution (\|F\| 15.5 on its chart): `nullvec.py` exits at once, `nh3145s.log` | e7cdb61cabe4bb28186d3351266438f0333902f7e9d7e1fa80c63d71dfaf8ea6 |
-| nh_D3.0200 | 3.0200 | the walk's stored D 3.0200 state, nh_D3.0200_M320.npz (mm5 copy) | 7d60f4b3e9e404511eafc0650380fecc22e477d02f3d304fe5b9b8ca6bf0a93d |
+| nh_D3.0200 | 3.0200 | I1153-macm3/nh/nh_D3.0200_M320.npz (the walk's stored D 3.0200 state) | 7d60f4b3e9e404511eafc0650380fecc22e477d02f3d304fe5b9b8ca6bf0a93d |
+| nh3109375fs (start, --allow_far) | 3.0109375 | I1153-dh610/nh/D3.0109375f/nh3109375fs_D3.010937_M320.npz (dh610's start state of the D 3.0109375 solve, \|F\| above 1e-6) | 117d929685531b543fc26324942c738811b5a86c51974a6584b65cf9ad596806 |
+| nh31075fs (start, --allow_far) | 3.01075 | I1153-mm5/frontier/D3.01075f/nh31075fs_D3.010750_M320.npz (the start state of the D 3.01075 solve, \|F\| above 1e-6) | 6dc8684de2168874ea12e5f2fcc1bf94fe806734873082ef4d6519265014499e |
 
 Files: `forecast_weak.md` (written before the first run), `plant.{json,log}` (the control), `<name>.{json,log}` per state,
 `report.md`. Compared with dh610's `I1153-dh610/nh/D3.010875/diag/nhd*_weak.npz` and logs of 11 Dec.
