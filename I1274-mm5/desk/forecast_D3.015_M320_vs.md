@@ -16,3 +16,22 @@ Basis: stored plan 2366 steps; job 4's factor took 6327 s at 10 threads (2.67 s 
 | lam | 8.23479 | 8.2345 to 8.2350 |
 | last \|dlam\| / lam | 1e-18 | 1e-21 to 1e-15 (the bar) |
 | residual max\|M(lam)x\|/max\|x\| | 1e-19 | 1e-22 to 1e-15 (the bar) |
+
+## Scored (2026-12-13 07:57 UTC, job rc 0)
+
+| quantity | forecast (range) | measured | |
+|---|---|---|---|
+| pivots | 2.8e-05 .. 1e3 | 2.83e-05 .. 9.50e+02 | hit |
+| factor seconds | 6400 (5300 to 8500) | 6217 (2.63 s per plan step) | hit |
+| peak memory | 2.5 GB (2.0 to 3.4) | 2.61 GB | hit |
+| steps | 4 (3 to 5) | 5 | hit, at the top: step 4's change 2.2e-14 is 2.7e-15 of lam, above the 1e-15 bar |
+| seconds per step | 150 (100 to 230) | 156, 129, 103, 103, 103 | hit |
+| whole run | 7100 (5800 to 9500) | 6852 | hit |
+| lam | 8.23479 (8.2345 to 8.2350) | 8.2354556114722077698 | MISS by 6.7e-4 (above the range) |
+| last \|dlam\| / lam | 1e-18 (1e-21 to 1e-15) | 1.09e-18 | hit |
+| residual | 1e-19 (1e-22 to 1e-15) | 1.467e-24 | MISS below the range (smaller) |
+| \|lam - sigma\| | 1e-5 (1e-6 to 1e-3) | 6.56e-4 | hit, near the top |
+
+The lam miss: the forecast took the out run's iterates 8.234787 and 8.234790 as a reading. They were not one, since the out run's factor is not an inverse at that layout (pivots 1e17). The stored lam is 8.23545561147, so 3.015's gamma is 0.121426190265293.
+
+Corrections: 6.568e-04 change at step 1 (correction 4.3e-4), then 1.2e-6, 7.0e-11, 2.2e-14, 9.0e-18; each change is smaller than the last by 570, 1.7e4, 3.1e3 and 2.5e3. Not the 3e-6, 2e-11, 1e-16 of the forecast: sigma was 6.6e-4 away, not 1e-5.

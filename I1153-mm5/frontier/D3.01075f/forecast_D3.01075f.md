@@ -40,3 +40,10 @@ Past runs: 3.01075 stale 9.8e-3 -> 1.83e-2, 9.15e-3, 5.33e-3; 3.010875 4.141e-3 
 
 Lane A: nh3115f ends about 06:10, D 3.015 valley rerun about 06:10 to 08:10, the probe's build about 08:10 (needs Z1 in raw,
 about 07:25), calls to about 11:30 at worst, job 6 after the probe (or on lane B when job 2 ends, about 09:17, if t5 agrees).
+
+## Seeds in hand (2026-12-13 07:35 UTC, before the build)
+
+Z1 = dh610's `nh3110f_D3.0110_M320.npz` (raw e5c1472b2, sha256 6c7731479b60b819716af7a7073652b7ef147391baa9f2d2d03694554d315e45, matches the
+blob fetched here), Delta 2.0803005936583870839 (nh3110r's was 1.2e-10 lower). Z2, Z3 as in the post of #1153 (afff82a26, 4ba79293d). The three
+states have the same layout (28161 unknowns, 21 nodes). With them the parabola's Delta0 is **2.076422625354312392** (item 2 above had 2.0764226250: the
+change is +3.6e-10, three times Z1's change, not "about 1e-10"). The build's Delta0 must equal this bit for bit (the HOLD line).
