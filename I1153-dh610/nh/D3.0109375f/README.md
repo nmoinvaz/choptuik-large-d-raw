@@ -11,3 +11,6 @@ The D argument is the decimal string `3.0109375`. The driver stores `float(D)`, 
 | Z1 | 3.0110 | `../D3.0110f/nh3110f_D3.0110_M320.npz` |
 | Z2 | 3.01125 | `~/Source/scratch1153/seeds/nh31125f/nh31125f_D3.011250_M320.npz` (sha256 9bc2cb0d..., mm5 raw afff82a26) |
 | Z3 | 3.0115 | `~/Source/scratch1153/seeds/nh3115f/nh3115f_D3.0115_M320.npz` (sha256 fac27e73..., mm5 raw 4ba79293d) |
+
+## Result (13 Dec 2026, stopped by the gate at call 3)
+Three Newton calls on venv-main (call 1 at 16 threads, calls 2 and 3 at 10 threads, alone): max|F| 1.880e-03 (start), 1.645e-03, 1.678e-03, 2.021e-03; line-search factors 0.125, 0.125, 0.25; max|dz| 0.615, 0.227, 0.362. The gate (|F| above 1e-3 after 3 calls, no cut of 3x) ended the run at 10:58:20 UTC, converged False, Delta 2.0793327372522064 at the last state. Step times t: 3451 s (16 threads), 2956 s and 2950 s (10 threads), against about 1880 s expected on venv-1153 at 10 threads. The residual-only A/B in `ab/` finds no kernel difference in the residual (`ab/README.md`). t5 holds the next point until mm5's weak-direction scan reports.

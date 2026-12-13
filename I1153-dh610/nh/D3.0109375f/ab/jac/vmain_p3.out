@@ -1,0 +1,15 @@
+hpkernel /home/nathan/Source/venv-main/lib/python3.14/site-packages/hpkernel (multidouble-8.0.0, multishoot-8.1.0, multisolver-0.7.0); driver /home/nathan/Source/venv-main/lib/python3.14/site-packages/hpkernel/driver.py
+highm15_D3.7000_M80.npz: D 3.7 M 80 N 5121, 97 plan steps, 10 threads, 3 reps
+  rep 0 block: wall    0.976 s, cpu     9.20 s; entries (residual, Jacobian, factorization, solve) 0.0266 0.0076 0.0295 0.0035; wall - entries 0.9090 s
+  rep 0 dense: wall    1.120 s, cpu     9.26 s; entries (residual, Jacobian, factorization, solve) 0.0261 0.8739 0.1860 0.0329; wall - entries 0.0013 s
+  rep 1 dense: wall    1.073 s, cpu     8.76 s; entries (residual, Jacobian, factorization, solve) 0.0254 0.8231 0.1819 0.0332; wall - entries 0.0095 s
+  rep 1 block: wall    0.909 s, cpu     8.45 s; entries (residual, Jacobian, factorization, solve) 0.0257 0.0080 0.0276 0.0030; wall - entries 0.8447 s
+  rep 2 block: wall    0.905 s, cpu     8.49 s; entries (residual, Jacobian, factorization, solve) 0.0259 0.0077 0.0274 0.0032; wall - entries 0.8405 s
+  rep 2 dense: wall    1.075 s, cpu     8.82 s; entries (residual, Jacobian, factorization, solve) 0.0270 0.8322 0.1819 0.0325; wall - entries 0.0019 s
+1. FAIL: dense closure: the four entries miss at most 0.88% of a dense call (bar 0.5%)
+2. FAIL: block closure: (entries + C_b - wall) / wall is -12.54%, the median over the block calls (-19.0%, -12.2%, -12.5%; bar 5%); C is 6.83 CPU s
+3. PASS: the old reading falls short: the block call's second entry is at most 1.08e-02 of C_b (bar 0.1); it misses 98.92% of the Jacobian
+4. FAIL: the fixed reading: (newton_step's t_jac - C_b) / wall is +13.38%, the median over the block calls (bar 5%); t_fill is step_timing's second entry in every call: True
+5. PASS: the control can fire: the dense factorization is at least 16.61% of the call (over twice 0.5%)
+information: median process CPU seconds, block 8.49, dense 8.82 (-3.7%); the fastest block call's wall less its entries 0.841 s, the smallest dense second entry 0.823 s
+step_timing_check: FAIL (checks 1, 2, 4)

@@ -1,0 +1,15 @@
+hpkernel /home/nathan/Source/venv-1274/lib/python3.14/site-packages/hpkernel (multidouble-7.3.0, multisolver-0.6.0); driver /home/nathan/Source/venv-1274/lib/python3.14/site-packages/hpkernel/driver.py
+highm15_D3.7000_M80.npz: D 3.7 M 80 N 5121, 97 plan steps, 10 threads, 3 reps
+  rep 0 block: wall    0.886 s, cpu     8.28 s; entries (residual, Jacobian, factorization, solve) 0.0325 0.0079 0.0269 0.0033; wall - entries 0.8152 s
+  rep 0 dense: wall    0.983 s, cpu     7.93 s; entries (residual, Jacobian, factorization, solve) 0.0308 0.7371 0.1807 0.0327; wall - entries 0.0017 s
+  rep 1 dense: wall    0.989 s, cpu     7.91 s; entries (residual, Jacobian, factorization, solve) 0.0316 0.7332 0.1804 0.0334; wall - entries 0.0107 s
+  rep 1 block: wall    0.815 s, cpu     7.50 s; entries (residual, Jacobian, factorization, solve) 0.0296 0.0079 0.0275 0.0033; wall - entries 0.7470 s
+  rep 2 block: wall    0.810 s, cpu     7.55 s; entries (residual, Jacobian, factorization, solve) 0.0288 0.0080 0.0273 0.0033; wall - entries 0.7422 s
+  rep 2 dense: wall    0.984 s, cpu     7.94 s; entries (residual, Jacobian, factorization, solve) 0.0307 0.7388 0.1787 0.0330; wall - entries 0.0024 s
+1. FAIL: dense closure: the four entries miss at most 1.08% of a dense call (bar 0.5%)
+2. FAIL: block closure: (entries + C_b - wall) / wall is -12.93%, the median over the block calls (-20.2%, -12.4%, -12.9%; bar 5%); C is 5.95 CPU s
+3. PASS: the old reading falls short: the block call's second entry is at most 1.26e-02 of C_b (bar 0.1); it misses 98.74% of the Jacobian
+4. FAIL: the fixed reading: (newton_step's t_jac - C_b) / wall is +13.92%, the median over the block calls (bar 5%); t_fill is step_timing's second entry in every call: True
+5. PASS: the control can fire: the dense factorization is at least 18.16% of the call (over twice 0.5%)
+information: median process CPU seconds, block 7.55, dense 7.93 (-4.8%); the fastest block call's wall less its entries 0.742 s, the smallest dense second entry 0.733 s
+step_timing_check: FAIL (checks 1, 2, 4)

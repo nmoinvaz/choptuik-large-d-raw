@@ -1,0 +1,14 @@
+# Jacobian A/B at M 80 (t5's hc 11:04 UTC 13 Dec), forecast written before the run
+
+Test: `step_timing_check.py --driver=installed --threads 10 --reps 3` in each kernel's worktree (v1153: choptuik-1153-nhf, vmain: choptuik-main, v1274: choptuik-1274), state `highm15_D3.7000_M80.npz`, alone, nice 10. Read per kernel: the block calls' wall and the dense calls' second entry (the Jacobian). The script's checks 2 to 4 assume the #1040 driver, so on venv-1153 (3 Dec driver) they may FAIL; the printed seconds are what counts.
+
+Forecast. The M 320 Newton call is 1.57x slower on venv-main than on venv-1153 (0.67 against 0.43 s/step). If the loss is in the Jacobian columns or the LU at any size, the M 80 dense second entry shows vmain/v1153 of 1.3 to 1.8 (P 0.45). If it sits in what only M 320 uses (the block storage's tiling or the team's phases at 10 threads on 4382 steps), the ratio is 0.8 to 1.2 (P 0.45). Venv-main faster than venv-1153 by 1.2x or more at M 80, as on the Mac: P 0.10. Per-call wall at M 80, 10 threads: 5 to 60 s (P 0.8); the whole script per kernel under 10 min (P 0.8).
+
+## Scored (read 11:06 UTC 13 Dec; three passes ABC, 9 block and 9 dense calls per kernel, `jac_table.md`)
+Medians at M 80, 10 threads: block wall v1153 0.821 s, vmain 0.909 s (ratio 1.107), v1274 0.815 s (0.993); dense Jacobian entry v1153 0.739 s, vmain 0.832 s (1.126), v1274 0.739 s (0.999); dense factorization entry 0.181, 0.182, 0.179 s; block CPU 7.58, 8.47, 7.55 s. Checks 1, 2, 4 of the script FAIL on all three (the 3 Dec driver and the closure bars; nothing kernel-specific), checks 3 and 5 pass.
+Forecast: the 1.3 to 1.8 ratio, P 0.45, missed; the 0.8 to 1.2 ratio, P 0.45, hit (1.11 to 1.13); per-call wall 5 to 60 s missed (0.8 to 1.1 s); script under 10 min per kernel hit (6 s).
+Reading: venv-main's Jacobian is 11 to 13% slower than venv-1153's at M 80, the factorization is not slower, and venv-1274 equals venv-1153 within 1%. venv-1274 and venv-main are both rustc 1.100.1, so at M 80 the rustc is not the cause; the 11 to 13% lies between multidouble 7.3.0 / multishoot 7.2.0+jvp / multisolver 0.6.0 and 8.0.0 / 8.1.0 / 0.7.0. The M 320 loss (1.57x) is larger than this.
+
+## M 320 call from the call-2 state, forecast before the run (11:07 UTC)
+One Newton call (`--it_max 1 --no_resume --threads 10`, alone) on venv-1153 first, then venv-1274 if t5 asks. venv-main's reference is call 3 from this state: t 2950.1 s, |F| 2.02e-03, factor 0.25, max|dz| 0.362, dDelta -7.22e-07, Delta 2.079332737252206.
+Forecast venv-1153: t 2000 s (1700 to 2700); under 2200 s P 0.6, above 2400 s P 0.3 (that is the M 80 ratio of 1.13 applied to 2950, which would also mean the 1969 s baseline was not representative). Factor 0.25, P 0.8. max|dz| and dDelta agree with venv-main's to 4 digits, P 0.7; to 8 digits P 0.2 (the pivots reach 2e-5).
