@@ -2,3 +2,28 @@ start 2026-12-13 17:25:12
 17:25:12 nh310875p_D3.010875_M320: /Users/nathan/Source/raw-1274/I1153-mm5/frontier/D3.010875p/nh310875ps_D3.010875_M320.npz, mutate none, threads 10, A 0.00145, hp rev b9389911
 17:25:47 state 0: |F| 1.34e-03 Delta 2.0783657248774485 (+1.46e-16); 2172 tilted steps, margin 5.915e-04, min(c-x) -2.384e-03, <c-x> 0.0194, end rel 6.78e-06 (33 s)
 17:25:47 Newton call 1 of at most 8
+  newton 0: |F| 1.34e-03 |dz| 2.49e+00 lam 0.0625 dDelta +6.73e-07 Delta 2.078366398051947 piv 2.0e-05..1.8e+01  t 1824.3s
+17:56:34 state 1: |F| 1.26e-03 Delta 2.0783663980519469 (-1.32e-16); 2172 tilted steps, margin 5.915e-04, min(c-x) -2.384e-03, <c-x> 0.0194, end rel 6.35e-06 (23 s)
+17:56:34 |F| 1.34e-03 -> 1.26e-03: a cut of 1.07 with max|dz| 2.49e+00 above 1e-12 is not a floor (Newton's quadratic regime); the run goes on
+17:56:34 |F| 1.3e-03 -> 1.3e-03 at call 1: the jump's stop rule (cut; min cut 2, |F| below 0.001 after 3 calls)
+17:56:34 nh310875p_D3.010875_M320: cut, converged False, Delta 2.0783663980519467628016853788194544971312078605085, |F| 1.26e-03, 1 steps, 1882 s
+     1882.45 real     17417.15 user        26.13 sys
+          1888043008  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              136537  page reclaims
+                  24  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   5  voluntary context switches
+             4009356  involuntary context switches
+     137683479493852  instructions retired
+      59514939490544  cycles elapsed
+          1608780176  peak memory footprint
+end 2026-12-13 17:56:34
+job rc 1

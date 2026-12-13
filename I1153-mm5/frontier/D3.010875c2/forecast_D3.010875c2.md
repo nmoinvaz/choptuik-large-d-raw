@@ -31,3 +31,23 @@ Delta within 1e-6 of Delta0. A call 1 cut under 2 stops it by `--min_cut 2` at c
 Start check (`chk/chk.log`, `--it_max 0`, 2 threads, hp b9389911, 17:19:47 to 17:20:17, 30 s, 505 MB; rc 1 is the it_max exit): state 0 |F| 3.92e-02,
 Delta 2.0783657248774485 (+1.46e-16 from Delta0), 2366 tilted steps, margin 5.697e-04. t5's numbers (3.92e-02, 2366, 5.697e-04): hit on all three.
 `chain.sh` launched the pilot at 17:20:17 (8 threads, `run.log`). Call 1 ends about 18:01 (17:20:50 plus 40 min; range 17:55 to 18:15).
+
+## Score after call 1 (read 17:56 UTC; call 1 ended 17:56:11, `run.log`, `nh310875c2_D3.010875_M320.{log,jsonl,json}`)
+
+The run ended at call 1 by `--min_cut 2` (reason cut, converged False, rc 1): |F| 3.92e-02 -> 7.25e-02 at lam 1, a cut of 0.54 (the step made |F| larger). 2154 s wall.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| call 1: line-search factor | 1.0 (85%) | 1.0 (the Armijo test passes on the solver's own merit, not on the full \|F\|) | hit |
+| call 1: cut in \|F\| | 2.15 (1.8 to 2.6; P(cut >= 2) 70%) | 0.54 | miss (the 30% case, and below the range) |
+| call 1: full max\|dz\| | 9 (6 to 14) | 9.10 | hit |
+| call 1: c = \|F1\|/\|F0\|^2 | 11.5 (8 to 15) | 47.2 | miss (4x the nh3110f run's 11.6 at the same step) |
+| call 1: dDelta | -3e-5 (-6e-5 to -1e-5) | -2.38e-5 | hit |
+| P(run goes on past call 1) | 70% | stopped | miss (the 30% case) |
+| call time at 8 threads | 40 min (33 to 55) | 35.0 min (call 2098 s, run 2154 s) | hit |
+| peak memory | 3 GB (2 to 6) | 2.0 GB max RSS (pilot 1914 MB) | hit, at the bottom of the range |
+| if converged: Delta - Delta0 | n/a | n/a | not reached |
+
+Result: the copy start from nh3109375cf at h 6.25e-5 does not converge at D 3.010875: its first full Newton step (max|dz| 9.10, smallest pivot 1.99e-05)
+raises |F| by 1.85. Delta moved -2.38e-5 to 2.0783418950673731 (-2.38e-5 from Delta0). The state is kept (`nh310875c2_D3.010875_M320_fail.npz`, `_ckpt.npz`;
+no converged state, no replan). The `_fail.npz` is not read.

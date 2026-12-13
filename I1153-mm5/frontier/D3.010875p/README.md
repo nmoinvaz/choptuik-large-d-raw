@@ -19,3 +19,6 @@ Race: lane B runs the copy start from nh3109375cf at the same D (`../D3.010875c2
 converges; a held-parabola cut under 2 at call 1 means the close seeds do not rescue it, and the walk goes on by copy starts.
 
 Files: `forecast_D3.010875p.md` (written before the build), `build.sh`, `chainA.sh` (the pilot chain), `run.out` (build log), `*_build.out`.
+
+Result (17:56 UTC): ended at call 1 by `--min_cut 2`: |F| 1.344e-03 -> 1.260e-03 at lam 1/16 (cut 1.07), full max|dz| 2.49, smallest pivot 2.02e-05. Not converged; branch check
+not applicable (d 6.7e-7 at the unconverged state); no replan.

@@ -15,3 +15,5 @@ If it converges and passes: `--replan --replan_all` re-converge, as for nh310937
 
 Files: `forecast_D3.010875c2.md` (written before the start check), `chk/` (start check, `--it_max 0`), `run.log` and
 `nh310875c2_*` (the run), `chain.sh` (the launcher), `probe_stop.txt`.
+
+Result (17:56 UTC): ended at call 1 by `--min_cut 2`: |F| 3.92e-02 -> 7.25e-02 at lam 1 (cut 0.54), max|dz| 9.10, smallest pivot 1.99e-05. Not converged; no replan.

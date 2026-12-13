@@ -40,3 +40,23 @@ Build 17:21:08 to 17:24:51 (3 min 43 s; 10 threads beside lane B's 8): controls 
 Branch note: the build's Delta0 is 2.07836572487744867452007361261255..., t5's 2.07836572487744867452007361261257... (they agree to 2e-32, as t5 said); the branch check uses t5's.
 Pilot chain `chainA.sh` (10 threads, `--tol 1e-26 --min_cut 2 --it_max 8 --start_max 0.4 --gate_calls 3 --gate_F 1e-3 --floor_cut 10`, then the branch
 check and, if it passes, the `--replan --replan_all` re-converge) launched at the time `run.log` states.
+
+## Score after call 1 (read 17:57 UTC; call 1 ended 17:56:34, `run.log`, `nh310875p_D3.010875_M320.{log,jsonl,json}`, `probe_stop.txt`)
+
+The run ended at call 1 by `--min_cut 2` (reason cut, converged False, rc 1): |F| 1.344e-03 -> 1.260e-03 at lam 1/16, a cut of 1.07. The gate rule (3 calls) did not matter. 1882 s wall.
+The chain's branch check read `no False cut F 1.26e-03 d 6.73e-07` and the replan did not start (nothing converged).
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| call 1: line-search factor | 1.0 (80%) | 0.0625 (1/16) | miss (the 20% case, a stronger cut than any run so far except lane B's h 1.25e-4 call 4) |
+| call 1: \|F\| after, cut | 2e-5, cut 65 (4e-6 to 8e-5; 17 to 330) | 1.260e-03, cut 1.07 | miss |
+| call 1: max\|dz\| (full step) | 0.5 (0.2 to 2) | 2.49 | miss (just above the range) |
+| P(cut >= 2 at call 1) | 90% | no | miss (the 10% case) |
+| P(the run converges at all) | 60% | stopped at call 1 | miss |
+| call time at 10 threads | 35 min (28 to 50) | 30.4 min (call 1824 s, run 1882 s) | hit |
+| peak memory | 3 GB (2 to 6) | 1.8 GB (pilot rss 1800 MB) | miss, 0.2 GB below the range |
+| calls 2 to 4, Delta - Delta0 | n/a | not reached; the applied step's dDelta +6.7e-7, Delta 2.0783663980519468 | |
+
+Result: the held parabola from the close seeds does not converge at D 3.010875: the full step is max|dz| 2.49 (smallest pivot 2.02e-05), the line search shortens it
+to 1/16, and |F| falls 7% (1.344e-3 to 1.260e-3), the same signature as lane B's h 1.25e-4 call 4 (full step 3.05, lam 1/16, cut 1.06). By t5's
+verdict rule (hc 17:17) the close seeds do not rescue the start; the copy start of lane B (`../D3.010875c2/`) did not converge either (|F| rose 1.85x at lam 1).
