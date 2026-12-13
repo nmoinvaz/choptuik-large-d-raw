@@ -28,3 +28,31 @@ Verdict (t5): if the gate passes and the run converges, the copy start's stop at
 state 0: |F| 7.25e-02 (hit), 2366 tilted steps (hit), margin 5.587e-04 (the forecast row said 5.657e-4, which is state 1 of `../D3.01090625c/`, not of `../D3.010875c2/`: my slip, a miss on that figure),
 Delta 2.0783418950673731 (-2.38e-5 from Delta0, the call-1 move of `../D3.010875c2/`), end rel 1.30e-05. Start state: `../D3.010875c2/nh310875c2_D3.010875_M320_fail.npz`
 (sha256 f94f0b97af0a597d...). Newton call 1 started 18:44:37, 8 threads, hp rev 2a6d787f (this run's code is 2a6d787f's).
+
+## Call 1 scored (ended 19:16:18 UTC, `run.log` and the jsonl, read by me at 19:17), and the call 2 forecast written 19:18 UTC before call 2 ends
+
+Call 1: max |F| 7.25e-02 to 1.05e-02 (cut 6.92), lam 1, max|dz| 3.58, dDelta +2.36e-05, Delta 2.0783654953041335 (-2.30e-07 from Delta0), 1944 s (state build 24 s), RSS 1.86 GB.
+Newton's constant c = |F1|/|F0|^2 = 1.99 (the earlier runs of this walk read 47 and 91.6 at their call 1), so c|F1| = 0.021: the quadratic regime.
+The line search accepted lam 1 on the 2-norm and the max norm fell too.
+
+| quantity | forecast | actual | score |
+|---|---|---|---|
+| call 1 max\|dz\| | 5 (1.5 to 12) | 3.58 | hit |
+| call 1 lam | 1 (55%) | 1 | hit |
+| call 1 cut | 2.5 (0.8 to 8); P(>= 2) 55% | 6.92 | in range, point off by 2.8; the P(>= 2) call hit |
+| call 1 dDelta | -3e-05 (-2e-4 to +1e-5) | +2.36e-05 | miss (sign; the range ends at +1e-5) |
+| time of call 1 | 37 min (30 to 45) | 32.4 min | hit |
+| peak memory | 2 GB | 1.86 GB RSS | hit |
+
+Call 2 (started 19:16:18, 8 threads beside the 10-thread f64g run; the time per call as call 1, 32 min, about 19:50), from the quadratic regime:
+
+| quantity | forecast | range |
+|---|---|---|
+| call 2 max \|F\| after | 2.2e-04 (c|F|^2 with c 2) | 4e-5 to 2e-3 |
+| cut | 48 | 5 to 260 |
+| lam | 1 | 1: 70% |
+| max\|dz\| | 0.5 | 0.05 to 3 |
+| dDelta | +2e-07 | -1e-6 to +1e-6; Delta - Delta0 stays within 1e-6: 75% |
+| P(gate passes: max\|F\| < 1e-3 after call 3) | 0.9 | |
+| P(converges within 8 calls) | 0.55 | the weak direction at 2e-5 held the h 1.25e-4 run at 1.6e-4 |
+| time of call 2 | 32 min | 28 to 40 |
