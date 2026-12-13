@@ -14,3 +14,5 @@ Stop rule: the gate (max |F| not below 1e-3 after 3 calls) or a line-search fail
 Report per call: max |F|, lam, max|dz|, dDelta. Tool: `hp/i1153/pilot.py` at worktree choptuik-1153m 2a6d787fc, venv-1274.
 
 Files: `forecast_D3.010875c2g.md` (written before the run), `chain.sh`, `run.log`, `nh310875c2g_*`, `probe_stop.txt`.
+
+Result (20:27:22 UTC): the gate. Max |F| 7.25e-2, 1.05e-2, 4.84e-3, 4.14e-3 after the start and each of 3 calls; not converged; Delta = Delta0 + 2.6e-7 (unconverged). No replan. Forecast scored in `forecast_D3.010875c2g.md`.

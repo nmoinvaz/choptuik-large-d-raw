@@ -84,3 +84,25 @@ Call 3 (started 19:52:10, 8 threads alone on the machine now; 36 min, due about 
 | P(gate passes: max\|F\| < 1e-3 after call 3) | 0.35 | |
 | P(converges to 1e-26 within 8 calls) | 0.08 | |
 | time of call 3 | 34 min | 28 to 40 |
+
+## Call 3 and the run scored (ended 20:27:22 UTC, `run.log`, the json and the jsonl, read by me at 20:27; scored 20:27 UTC)
+
+Call 3: max |F| 4.84e-03 to 4.14e-03 (cut 1.17), lam 1, max|dz| 0.528, dDelta -2.00e-06, Delta 2.0783659852904546 (Delta0 + 2.60e-07), 2078 s (35 min; state build 33 s), RSS 2.74 GB.
+Stop: the gate (max |F| 4.14e-3 is not below 1e-3 after 3 calls), `converged False`, 3 steps, 6208 s, exit rc 1. The chain check printed "no False gate F 4.14e-3 d 2.60e-07": no replan started (as ordered).
+Newton's constant |F3|/|F2|^2 = 177 (call 2: 44; call 1: 2.0). The full step of 0.53 left 86% of the max |F|: the remainder of the step is as large as the residual it removes.
+The state after call 3 is `nh310875c2g_D3.010875_M320_fail.npz` (max |F| 4.14e-3, Delta Delta0 + 2.6e-7, margin 5.585e-4, end rel 4.5e-9). Call history (max |F|): 7.25e-2, 1.05e-2, 4.84e-3, 4.14e-3; lam 1, 1/2, 1; max|dz| 3.58, 1.02, 0.53; Delta - Delta0: -2.30e-7, +2.26e-6, +2.60e-7 at the ends of the calls.
+
+| quantity | forecast | actual | score |
+|---|---|---|---|
+| call 3 max\|F\| after | 1.5e-03 (2e-4 to 4.5e-3) | 4.14e-03 | in range, at the high end; point off by 2.8 |
+| cut | 3.2 (1.1 to 24) | 1.17 | in range, at the low end |
+| lam | 0.5 (1: 25%) | 1 | miss on the point |
+| max\|dz\| | 1.0 (0.2 to 4) | 0.53 | hit |
+| dDelta | +1e-06 (-2e-6 to +4e-6) | -2.00e-06 | at the edge, wrong sign |
+| P(gate passes) | 0.35 (first forecast 0.45) | no | miss |
+| P(converges) | 0.08 (first forecast 0.15) | no | |
+| time of call 3 | 34 min (28 to 40) | 35 min | hit |
+| run, 3 calls | 112 min (90 to 140) | 103 min | hit |
+
+Reading: the copy start's call 1 at lam 1 (a step of 9.1) raised max |F| to 7.25e-2; the three calls here took it to 4.1e-3, with cuts 6.9, 2.2, 1.2. The earlier run from nh3110f to 3.010875 (`../D3.010875c/`, h 1.25e-4) read 1.65e-4 after its 3 calls, so this route is worse than that one
+at the gate, though both meet the same wall (a full step of 0.5 to 3 with a cut near 1) in the end.
