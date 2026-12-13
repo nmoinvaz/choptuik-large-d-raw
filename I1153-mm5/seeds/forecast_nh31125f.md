@@ -13,3 +13,20 @@ Newton path by the D 3.011 run of rii job 5 (same state kind, newton_mixed, 8 th
 | whole run | 5050 s (start 03:52, end about 05:16) | 3900 to 7500 |
 | peak memory (max RSS) | 4.2 GB | 3.2 to 6.0 |
 | converged (|F| below 1e-26, reason tol) | yes | a floor above 1e-26 would stop it with reason floor_cut after call 3 |
+
+## Scored (2026-12-13 05:17 UTC)
+
+Run: start 03:59:36, end 05:16:39, rc 0, reason tol (|F| 5.63e-28 < 1e-26 before call 4), converged True, final Delta 2.0841496735370308354085064585523653373246587786804.
+
+| quantity | forecast [range] | measured | |
+|---|---|---|---|
+| calls | 3 [3, 4] | 3 | in |
+| \|F\| after calls 1, 2, 3 | 6.8e-12 [1e-13, 1e-10], 1.0e-21 [1e-24, 1e-19], 1e-27 [5e-28, 1e-26] | 6.86e-12, 3.19e-21, 5.63e-28 | in, in, in (call 3 at the low end) |
+| dDelta of calls 1, 2, 3 | +1.6e-10 [2e-11, 1e-9], -6e-15, +5e-25 | +3.61e-10, -8.63e-15, +2.97e-24 | in; call 1 is 2.3x the forecast, call 3 6x |
+| final Delta | 2.08414967334 [2.0841496732, 2.0841496735] | 2.08414967353703 | 4e-11 above the range's end (call 1's dDelta, in its own range, was 2.3x forecast) |
+| seconds per call | 1650 [1300, 2400] | 1488, 1359, 1623 | in |
+| whole run | 5050 [3900, 7500] | 4623 | in |
+| peak memory (max RSS) | 4.2 GB [3.2, 6.0] | 2.75 GB (peak footprint 1.78 GB) | below the range |
+| converged (reason tol) | yes | yes | in |
+
+The memory forecast took job 5's 4.08 GB of the rii Newton on 4583 steps; this run's Newton on 4619 steps peaks at 2.75 GB, so the pilot's f64-Jacobian call is lighter than rii.py's.

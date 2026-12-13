@@ -7,5 +7,5 @@ Code: `hp/i1153/pilot.py` at 59e8fc156 (worktree `choptuik-1153w`, Python only),
 | folder | what | status |
 |---|---|---|
 | `chk_nh3110r/`, `chk_nh31125r/`, `chk_nh3115r/` | plan only (`--it_max 0`, 2 threads, nice 15): every segment replanned, state 0's |F| | done 2026-12-13 03:11 to 03:16 UTC |
-| `nh31125f/` | D 3.01125 M 320, `--replan --replan_all --tol_step 1e-32 --hmax 0.05 --it_max 8 --tol 1e-26 --floor_cut 10 --threads 10` | queued behind rii job 4 |
-| `nh3115f/` | D 3.0115 M 320, the same flags | queued behind `nh31125f/` |
+| `nh31125f/` | D 3.01125 M 320, `--replan --replan_all --tol_step 1e-32 --hmax 0.05 --it_max 8 --tol 1e-26 --floor_cut 10 --threads 10` | done 2026-12-13 03:59:36 to 05:16:39 UTC, rc 0, converged: 3 calls, |F| 8.43e-07 -> 6.86e-12 -> 3.19e-21 -> 5.63e-28, final Delta 2.0841496735370308354, state `nh31125f/nh31125f_D3.011250_M320.npz` (sha256 $SHA) |
+| `nh3115f/` | D 3.0115 M 320, the same flags | running since 2026-12-13 05:16:39 UTC |

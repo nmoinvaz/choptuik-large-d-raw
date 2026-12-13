@@ -22,3 +22,20 @@ Basis: stored plan 3226 steps. Job 5's Newton steps at 8 threads on 4583 steps t
 | lam | 7.0200 | 7.015 to 7.025 |
 | last \|dlam\| / lam | 1e-17 | 1e-21 to 1e-15 (the bar) |
 | residual max\|M(lam)x\|/max\|x\| | 1e-19 | 1e-22 to 1e-15 (the bar) |
+
+## Revision after Newton 1 (2026-12-13 05:03 UTC, before steps 2 to 5; t5's order of 05:03 UTC)
+
+Newton 1 measured |F| 2.911e-09 -> 2.084e-12 (1441 s, dDelta -1.397e-14): the cut is 1.4e3, not the quadratic law's 3.6e7. The f64 Jacobian contracts linearly here (7.2e-4 per step), so the nh job's law (9.6|F|0^2) does not apply; forecast by the rate 7.2e-4 [3e-4, 3e-3]. If step 2 ends above 1e-20 (it will), the run continues from the saved state with single Newton steps (steps 3, 4, and 5 only if step 4 cut 10x or more and ended above 1e-20), each saved, each a rii.py run `--newton 1 --save` on the previous step's file (the first |F| of each run must equal the previous run's last: a check of the save and load). Then the chart check and control on the final state, then the factor at sigma 7.0200 (script job2b.sh).
+
+| quantity | forecast | range |
+|---|---|---|
+| Newton 2: |F| after | 1.5e-15 | 6e-16 to 6e-15 |
+| Newton 2: dDelta | -1e-17 | 3e-18 to 3e-17 |
+| Newton 3: |F| after | 1.1e-18 | 2e-19 to 2e-17 |
+| Newton 3: dDelta | -7e-21 | 1e-21 to 1e-19 |
+| Newton 4: |F| after | 8e-22 | 6e-23 to 6e-20 (bar 1e-20) |
+| Newton 4: dDelta | -5e-24 | 3e-25 to 3e-22 |
+| steps needed | 4 | 4 to 5 |
+| seconds per Newton step | 1450 s | 1300 to 1700 |
+| Newton ends (UTC) | 06:16 | 06:00 to 06:40 |
+| whole job (04:38 start) | 05:00 Newton 2 ends; factor ends about 09:05; job ends about 09:17 | factor start 06:00 to 06:45 |
