@@ -89,3 +89,33 @@ c = \|F2\| / \|F1\|^2 = 8.42 (call 1: 11.62). Delta - Delta0 = -4.1e-07 after ca
 | Delta - Delta0 after call 3 | within 3e-7 | 1e-6 (80%) |
 | call time | 1490 s | 1300 to 1900 (ends 14:58, range 14:55 to 15:06) |
 | calls to converge from here | 3 more (call 6) | 2 to 4 more |
+
+## Score of call 3 and what happened to call 4 (read 15:22 UTC; call 3 ended 14:54:03, call 4 ended 15:21:08)
+
+Call 3 was read 27 minutes after it ended. I wrote no forecast for call 4 before it ended: the call 3 line was not read until 15:21, and the read-first rule failed (waiter baseline taken after the event; `watch9.sh` takes it from a marker written when I read).
+
+| quantity | forecast (call 3) | actual call 3 | verdict |
+|---|---|---|---|
+| \|F\| after call 3 | 5.7e-5 (2e-5 to 2e-4) | 1.2315e-04 (cut 21.0) | in range, 2x the point |
+| c = \|F3\| / \|F2\|^2 | 8.4 (4 to 30) | 18.33 | in range |
+| line-search factor | 1.0 | 1.0 | hit |
+| max\|dz\| | 0.06 (0.02 to 0.2) | 0.0952 | in range |
+| dDelta | +4e-7 (-5e-7 to +1.5e-6) | +6.44e-07 | in range |
+| Delta - Delta0 | within 3e-7 (1e-6 at 80%) | +2.35e-07 | hit |
+| call time | 1490 s (1300 to 1900), end 14:58 | 1229 s, end 14:54:03 | below range (lane B's rii ended 14:50:00, mid call) |
+
+Call 4 (no forecast): |F| 1.2315e-04 -> 7.156e-08 (cut 1721), c = 4.72, max|dz| 5.73e-03, lam 1.0, dDelta -2.446e-08, 1625 s
+(lane B's D3.010875c pilot started at 14:53:41, 18 threads on 18 cores), rss 2.66 GB, Delta - Delta0 = +2.10e-07.
+c over calls 1 to 4: 11.62, 8.42, 18.33, 4.72.
+
+## Forecast for call 5 (written 15:22 UTC, call 5 started 15:21:08, before it ends)
+
+| quantity | forecast | range |
+|---|---|---|
+| \|F\| after call 5 | 2.4e-14 (c = 4.7) | 1e-15 to 1e-12 (c 0.2 to 20) |
+| line-search factor | 1.0 | 1.0 |
+| max\|dz\| | 1e-6 (from \|dz\| 5.7e-3 at \|F\| 7e-8 and the exponent of the last two calls, about 1) | 1e-7 to 1e-5 |
+| dDelta | 1e-9 in size | 1e-11 to 1e-8 |
+| Delta - Delta0 after call 5 | +2.1e-7 | 1.9e-7 to 2.4e-7 |
+| call time | 1600 s (ends about 15:48) | 1300 to 1900 (15:43 to 15:53) |
+| converged after call 6 (reason tol) | 85% | by call 7: 95% |
