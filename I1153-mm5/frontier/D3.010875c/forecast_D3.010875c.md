@@ -66,3 +66,36 @@ By the sibling's calls 1 to 2 (\|dz2\| / \|dz1\| 0.23 at c \|F1\| 0.20; dDelta2 
 | Delta - Delta0 after call 2 | within 1e-5 | 1e-6 to 3e-5 |
 | call time | 1950 s (ends about 16:00) | 1600 to 2300 (15:54 to 16:06) |
 | converged by call 8 | 75% (c = 5 held: call 6 at the floor) | |
+
+## Score of call 2 (read 16:01 UTC; call 2 ended 16:01:04, read 16:01:14 through watch9.sh)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| \|F\| after call 2 | 4.7e-3 (2.4e-3 to 1.1e-2) | 8.909e-03 (cut 3.445) | in range, 1.9x the point |
+| c = \|F2\| / \|F1\|^2 | 5.0 (2.5 to 12) | 9.460 | in range |
+| line-search factor | 1.0 | 1.0 | hit |
+| max\|dz\| | 2.9 (1.5 to 6) | 8.364 (0.448 of call 1's 18.68) | above range |
+| dDelta | +1.4e-4 (+0.8e-4 to +1.6e-4) | +1.4283e-04 (reverts call 1's -1.4346e-04 to 0.4%) | hit |
+| Delta - Delta0 after call 2 | within 1e-5 | -6.29e-07 | hit (inside 1e-6 already) |
+| call time | 1950 s, end about 16:00 (15:54 to 16:06) | 2009 s, end 16:01:04 | hit |
+| sampled rss after call 2 | | 2.60 GB (1.81 GB after call 1) | |
+
+c over calls 1, 2: 5.03, 9.46 (the sibling nh3109375c: 11.62, 8.42, 18.33, 4.72, 4.75). c is not constant and not a function of |F|.
+The dz ratio of call 2 to call 1 is 0.448 against 0.23 in the sibling, with c |F1| at 0.29 (c of call 2) against 0.20: dz2 / dz1 = 1.5 c2 |F1|.
+Delta went out by -1.4346e-04 and back by +1.4283e-04: the call 1 move in Delta was not a move toward the converged Delta.
+
+## Forecast for call 3 (written 16:01 UTC, call 3 started 16:01:04, before it ends)
+
+Rule used: dz3 = 1.5 c3 |F2| dz2 with c3 between 5 and 18 (the range of c so far in both runs), point c3 = 9.
+
+| quantity | forecast | range |
+|---|---|---|
+| \|F\| after call 3 | 7e-4 (c = 9) | 3.5e-4 to 1.4e-3 (c 4.5 to 18) |
+| line-search factor | 1.0 | 1.0 (a factor under 1: 7%) |
+| max\|dz\| | 1.1 | 0.4 to 2.5 |
+| \|dDelta\| | 1e-5 (ratio dDelta / dz about 1e-5, 7.7e-6 and 1.7e-5 so far) | 1e-6 to 4e-5; the sign is a coin toss |
+| \|Delta - Delta0\| after call 3 | below 3e-5 | P(below 1e-6) 15% |
+| call time | 2010 s, end 16:34:35 | 1800 to 2300 (16:31 to 16:39) |
+| run end | 8 calls, call 8 ends about 19:22 (6 calls at 2010 s) | 18:40 to 20:00 |
+| P(reason floor, or tol, by call 8) | 65% (c of 5 to 12: call 7 at the floor 1e-27 and call 8 the floor rule; c above 15 average leaves it_max) | |
+| P(final \|Delta - Delta0\| below 1e-6) | 50% | |
