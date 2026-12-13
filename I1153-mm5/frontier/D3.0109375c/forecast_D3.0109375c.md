@@ -169,3 +169,35 @@ its inherited plan at D 3.0109375, close to 3.011. The replan builds a new plan 
 The size of the Delta change is the number to watch: the inherited plan's Delta and the fresh plan's Delta differ by the plan's truncation at this D,
 and a change near 1e-7 would say that the second order start (parabola through 3.0109375, 3.011 and 3.01125) is limited by this plan error and
 not by the predictor.
+
+## Score of call 6 (read 16:15 UTC; call 6 ended 16:15:04, read 16:15:10 through watch9.sh)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| \|F\| after call 6 | 1.5e-27 (5e-28 to 4e-27) | 1.0337e-26 (cut 2.35e12) | above range, 6.9x the point |
+| max\|dz\| | 1e-12 (4e-13 to 3e-12) | 7.857e-13 | hit |
+| \|dDelta\| | 6e-18 (1e-19 to 1e-16) | 5.215e-18 | hit |
+| Delta - Delta0 | +2.101e-07 (2.09e-07 to 2.11e-07) | +2.101325e-07 | hit |
+| line-search factor | 1.0 | 1.0 | hit |
+| call time | 1600 s, end 16:14:40 (16:10 to 16:20) | 1621 s, end 16:15:04 | hit |
+| rss | | 2.70 GB | |
+
+c = |F6| / |F5|^2 = 17.45, from the quadratic law's own value of 4.75: call 6 is not in the quadratic regime any more. |F| 1.03e-26 sits above the
+5.1e-28 of nh3150f and above the 1e-26 tol that t5 gave the seeds, so the floor of this state is about 1e-26, not 1e-27. The default tol
+1e-28 has nothing to do with it: no run at 1e-26 or 1e-28 stops by tol on this state's floor. The replan's `--tol 1e-26` is at this floor too; the replan stops by floor,
+not by tol, unless the new plan's floor is lower.
+
+## Forecast for call 7 (written 16:15 UTC, call 7 started 16:15:04, before it ends)
+
+Call 6's step (max|dz| 7.9e-13) is in the noise of the f64 residual, so call 7 should cut |F| by less than 10, which ends the run by the floor rule.
+
+| quantity | forecast | range |
+|---|---|---|
+| \|F\| after call 7 | 1e-26 | 3e-27 to 5e-26 |
+| cut of call 7 (\|F6\| / \|F7\|) | 1 | 0.2 to 8 (a cut of 10 or more: 12%, and call 8 runs) |
+| max\|dz\| | 5e-13 | 1e-13 to 2e-12 |
+| \|dDelta\| | 3e-18 | 1e-19 to 3e-17 |
+| Delta - Delta0 | +2.1013e-07 | 2.1010e-07 to 2.1016e-07 |
+| call time | 1620 s, end 16:42:05 | 1500 to 1800 (16:40 to 16:45) |
+| reason | floor 85% | tol 2%, it_max 0%, other (stall, stop) 13% |
+| converged True | 88% | the chain then starts the replan nh3109375cf |
