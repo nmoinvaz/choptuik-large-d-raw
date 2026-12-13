@@ -16,3 +16,21 @@ Basis: job 5's factor of this plan took 14397 s (8 threads beside the 10-thread 
 | lam - sigma | +3e-5 | -1e-4 to +1e-4 |
 | last \|dlam\| / lam | 1e-17 | 1e-20 to 1e-15 (the bar) |
 | residual max\|M(lam)x\|/max\|x\| | 1e-18 | 1e-22 to 1e-15 (the bar) |
+
+## Scored (2026-12-13 04:38 UTC)
+
+Run: start 00:34:09, end 04:37:41, rc 0, pivots 2.90e-05 .. 1.67e+03 (below the 1e6 stop rule).
+
+| quantity | forecast [range] | measured | |
+|---|---|---|---|
+| factor seconds | 14400 [11500, 18000] | 13937 | in |
+| peak memory (max RSS) | 4.6 GB [4.0, 6.0] | 2.57 GB | below the range |
+| steps | 5 [4, 6] | 3 | below the range |
+| seconds per step | 190 [150, 260] | 244.5, 207.4, 163.1 | in |
+| whole run | 15500 [12600, 19500] | 14612 | in |
+| lam | 8.76033 [8.76031, 8.76035] | 8.7603265255570814 | in |
+| lam - sigma | +3e-5 [-1e-4, +1e-4] | +2.653e-05 | in |
+| last \|dlam\| / lam | 1e-17 [1e-20, 1e-15] | 6.48e-16 (5.677e-15) | in |
+| residual max\|M(lam)x\|/max\|x\| | 1e-18 [1e-22, 1e-15] | 2.468e-23 | below the range (better) |
+
+Misses. Memory: I took job 5's 4.08 GB, which job 5 reached in its Newton steps; the factor and the iteration of the same 4583-step plan peak at 2.57 GB, as job 3's 2543 steps did (2.61 GB), so the factor's peak does not grow with the plan's steps and the 1.03 MB per plan step I used is wrong for it. Steps: the law (change_k = 0.35 d r^(k-1), r = 0.55 d) gives changes 2.65e-5, 1.4e-10, 2e-15 for d = 2.65e-5; measured 2.653e-05, 1.298e-09, 5.677e-15, so the law underestimates the second and third change by 9x and 3x at this d, the bar was met one step earlier than the law's 5 (it counted the 1e-15 relative bar against a correction, not the change). Residual: the iteration's floor here is 4 orders better than I allowed.
