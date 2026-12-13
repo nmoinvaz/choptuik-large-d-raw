@@ -32,3 +32,37 @@ Start check (`chk/chk.log`, `--it_max 0`, 2 threads, hp 59e8fc15, ran 14:52:40 t
 This matches t5's numbers (7.81e-02, 2013, 5.808e-04): hit. The first launch at 14:53:30 ended at once (rc 1) on a relative state path (`states/...`, which `pj.sh` resolves from the
 worktree), before any state was read; the run began at 14:53:41 with the absolute path and `run.log` holds that run only. Call 1 ends about
 15:20 (14:53:41 plus 34 s of start and 1500 to 1900 s; range 15:18 to 15:32). Lane A's 10-thread pilot runs beside it (18 threads in all on 18 cores).
+
+## Score after call 1 (read 15:28 UTC; call 1 ended 15:27:35, `run.log`, `nh310875c_D3.010875_M320.{log,jsonl}`)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| call 1: full max\|dz\| | 18 (10 to 35) | 18.68 | hit |
+| call 1: line-search factor | 0.4 (0.1 to 1.0; factor 1: 25%) | 1.0, the full step | the 25% case |
+| call 1: cut in \|F\| | 1.25 (1.0 to 3) | 2.545 (7.809e-02 to 3.069e-02) | in range, above the point |
+| P(cut >= 2), the run goes on | 25% | yes (2.54) | the 25% case |
+| P(run stops by --min_cut after call 1) | 70% | no | miss |
+| call 1: c = \|F1\| / \|F0\|^2 | 14 (8 to 25) | 5.03 | below range |
+| call 1: dDelta | -6e-5 (-2e-4 to -1e-5) | -1.435e-04 | in range, 2.4x the point |
+| call 1 time at 8 threads | 1900 s (1500 to 2600) | 2007 s (start 14:54:08, end 15:27:35) | hit |
+| peak memory | 3 GB (2 to 6) | sampled rss 1.81 GB after call 1; `time -l` at the end | pending |
+
+The answer to t5's question so far: a full step holds at twice the step (lam 1.0, a cut of 2.54, not a collapse). The cut is larger than at
+h 6.25e-5 (2.21, start \|F\| 3.89e-02), and c = 5.03 is lower than that run's 11.62: c is not rising with the start's \|F\| the way my
+forecast's c |F|^0.40 law had it (that law came from two calls of one run, and calls 3 and 4 of the sibling gave c 18.3 and 4.7, so c
+is not a smooth function of \|F\|). Delta - Delta0 = -1.435e-04 after call 1, to be brought inside 1e-6 by the next calls
+(the sibling went -3.0e-05 to -4.1e-07 in call 2).
+
+## Forecast for call 2 (written 15:28 UTC, call 2 started 15:27:35, before it ends)
+
+By the sibling's calls 1 to 2 (\|dz2\| / \|dz1\| 0.23 at c \|F1\| 0.20; dDelta2 = -0.99 dDelta1): here c \|F1\| = 5.03 x 3.07e-2 = 0.154.
+
+| quantity | forecast | range |
+|---|---|---|
+| \|F\| after call 2 | 4.7e-3 (c = 5.0) | 2.4e-3 to 1.1e-2 (c 2.5 to 12) |
+| line-search factor | 1.0 | 1.0 (a factor under 1: 10%) |
+| max\|dz\| | 2.9 (0.154 x 18.68) | 1.5 to 6 |
+| dDelta | +1.4e-4 (reverts call 1's) | +0.8e-4 to +1.6e-4 |
+| Delta - Delta0 after call 2 | within 1e-5 | 1e-6 to 3e-5 |
+| call time | 1950 s (ends about 16:00) | 1600 to 2300 (15:54 to 16:06) |
+| converged by call 8 | 75% (c = 5 held: call 6 at the floor) | |
