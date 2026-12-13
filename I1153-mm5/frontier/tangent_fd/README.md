@@ -6,3 +6,6 @@ It repeats `../tangent/` (step 1, tag tan3109375, the jet's dF/dD) and forms the
 then measures both starts at both D, each with its copy and control. Exit 1 is expected (the check stays on the jet's tangent).
 Reading (t5): an fd start at 3.011 within a tenth of the copy's centre-f0 error (0.86): the jet's dF/dD is wrong on the tilted chart. fd and jet agreeing to 1e-6 relative: dF/dD is right and the path's curvature is the cause.
 Started 19:56 UTC. Forecast: `forecast_tangent_fd.md` (written before the run). Log: `run.log`.
+
+Result (20:37:49 UTC): exit 1 (expected). The jet's and the fd tangent agree to 3.35e-6 of max|dz/dD| (1.377e5); the fd start equals the jet's start in max |F| (4.439e-2 at 3.011, 0.942 at 3.010875)
+and in every error against the truth at 3.011 (centre f0 4.53, k/M <= 0.8 0.212, k/M > 0.8 0.303, Delta -1.26e-5). dF/dD is right; the first-order start fails by the path's curvature. Scores in `forecast_tangent_fd.md`.

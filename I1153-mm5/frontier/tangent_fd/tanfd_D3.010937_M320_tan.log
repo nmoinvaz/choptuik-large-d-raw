@@ -1,3 +1,22 @@
 19:56:06 tanfd: /Users/nathan/Source/raw-1274/I1153-mm5/frontier/tangent_fd/../D3.0109375c/nh3109375cf_D3.010937_M320.npz (D 3.0109375, M 320) -> D 3.011, 3.010875, refine 2, threads 10, hp rev 449a5924
 19:56:27 state at D 3.0109375: |F| 1.272e-28, 2366 tilted steps (21 s)
 20:27:00 Newton step at the state: max|dz| 1.432e-25, pivots 1.982e-05 to 2.771e+01 (1833 s); the LU is kept for the tangent
+20:33:27 tangent: max|dz/dD| 1.377e+05, dDelta/dD 15.2633164427 (387 s)
+20:34:06 finite-difference tangent (h 1e-07): max|dz/dD| 1.377e+05, dDelta/dD 15.2633164249; max|jet - fd| centre_f0 4.613e-01, centre_f1 6.799e-10, nodes 1.230e-04, end 5.410e-06, Delta 1.779e-08 (3.35e-06 of max|dz/dD|; 39 s)
+20:35:02 D 3.011 (h +6.25e-05), tangent: start |F| 4.439e-02, copy |F| 3.957e-02 (ratio 1.122e+00, bar 0.1), control z - h t |F| 9.483e-01 (ratio 2.396e+01); Delta 2.0802879772823921
+20:35:02 D 3.011: tangent against the truth: centre f0 4.53e+00, k/M <= 0.8 2.12e-01, k/M > 0.8 3.03e-01, Delta -1.26e-05
+20:35:02 D 3.011: copy against the truth: centre f0 8.60e+00, k/M <= 0.8 3.56e-01, k/M > 0.8 3.15e-02, Delta -9.67e-04
+20:35:02 D 3.011: control against the truth: centre f0 1.72e+01, k/M <= 0.8 7.10e-01, k/M > 0.8 3.35e-01, Delta -1.92e-03
+20:35:02 D 3.011: FAIL, control fires; start tanfd_D3.0110_M320.npz
+20:35:58 D 3.010875 (h -6.25e-05), tangent: start |F| 9.421e-01, copy |F| 3.919e-02 (ratio 2.404e+01, bar 0.1), control z - h t |F| 7.970e-02 (ratio 2.034e+00); Delta 2.0783800627270534
+20:35:58 D 3.010875: tangent's Delta minus --Delta0 +1.434e-05
+20:35:58 D 3.010875: FAIL, control fires; start tanfd_D3.010875_M320.npz
+20:36:53 D 3.011 (h +6.25e-05), fd tangent: start |F| 4.439e-02, copy |F| 3.957e-02 (ratio 1.122e+00, bar 0.1), control z - h t |F| 9.483e-01 (ratio 2.396e+01); Delta 2.0802879772812806
+20:36:53 D 3.011: fd tangent against the truth: centre f0 4.53e+00, k/M <= 0.8 2.12e-01, k/M > 0.8 3.03e-01, Delta -1.26e-05
+20:36:53 D 3.011: copy against the truth: centre f0 8.60e+00, k/M <= 0.8 3.56e-01, k/M > 0.8 3.15e-02, Delta -9.67e-04
+20:36:53 D 3.011: control against the truth: centre f0 1.72e+01, k/M <= 0.8 7.10e-01, k/M > 0.8 3.35e-01, Delta -1.92e-03
+20:36:53 D 3.011: FAIL, control fires; start tanfdfd_D3.0110_M320.npz
+20:37:49 D 3.010875 (h -6.25e-05), fd tangent: start |F| 9.421e-01, copy |F| 3.919e-02 (ratio 2.404e+01, bar 0.1), control z - h t |F| 7.970e-02 (ratio 2.034e+00); Delta 2.078380062728165
+20:37:49 D 3.010875: fd tangent's Delta minus --Delta0 +1.434e-05
+20:37:49 D 3.010875: FAIL, control fires; start tanfdfd_D3.010875_M320.npz
+20:37:49 FAIL (2503 s)
