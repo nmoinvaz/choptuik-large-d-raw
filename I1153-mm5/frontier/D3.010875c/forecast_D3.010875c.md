@@ -25,3 +25,10 @@ Newton's c |F_old| < 1 is the condition for a full step to cut at all.
 What the two outcomes mean: a call 1 cut under 2 at lam 1 or a shortened step says a full step holds only below
 about |F_old| 0.05 at this start, and the walk's step is limited near h 6e-5. A cut of 2 or more at lam 1 says it holds at twice the
 step, as t5 asked. What would change my mind about the c law: a call 1 cut above 2.
+
+## Start check and launch (read 14:53 UTC)
+
+Start check (`chk/chk.log`, `--it_max 0`, 2 threads, hp 59e8fc15, ran 14:52:40 to 14:53:22, 42 s, 508 MB): state 0 |F| 7.81e-02 Delta 2.0783652205595287 (-5.32e-17); 2013 tilted steps, margin 5.808e-04.
+This matches t5's numbers (7.81e-02, 2013, 5.808e-04): hit. The first launch at 14:53:30 ended at once (rc 1) on a relative state path (`states/...`, which `pj.sh` resolves from the
+worktree), before any state was read; the run began at 14:53:41 with the absolute path and `run.log` holds that run only. Call 1 ends about
+15:20 (14:53:41 plus 34 s of start and 1500 to 1900 s; range 15:18 to 15:32). Lane A's 10-thread pilot runs beside it (18 threads in all on 18 cores).
