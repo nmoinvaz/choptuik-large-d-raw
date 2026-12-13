@@ -6,3 +6,5 @@ Same way as `../D3.010875c2g/` continued c2: no --D, no --Delta0, `--tag nh31090
 Delta bar 1e-6 against Delta0 2.0788500876252843102322968155831369690311748051067; at a pass, the replan (--replan --replan_all) re-converges.
 Question: is the basin wide enough at half the distance from the converged 3.0109375 (c2g stalled at 4e-3 at the full 6.25e-5)?
 Started 20:29 UTC. Forecast: `forecast_D3.01090625cg.md` (written before the run). Log: `run.log`.
+
+Result (23:03 UTC): converged in 6 calls, 9258 s, reason tol, max |F| 6.27e-29, Delta 2.0788502472576936552546305980671239880175464839407, Delta - Delta0 +1.596e-7 (bar 1e-6). The chain check passed and the replan `nh31090625cgr` started 23:03:26. Score of every call in `forecast_D3.01090625cg.md`.

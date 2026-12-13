@@ -199,3 +199,22 @@ Basis: max|dz| / |F0| was 43.5, 43.5, 44.9 at calls 3, 4, 5. The residual's eval
 | time | 23 min (21 to 26), ends about 23:03 | 23:01 to 23:07 |
 | the chain check says yes, nh31090625cgr starts | 0.95 (Delta - Delta0 +1.6e-7, bar 1e-6) | |
 | then I launch D3.010875h (10 threads) | about 23:05 | |
+
+## Call 6 scored, and the run (ended 23:03:26 UTC; read by me at 23:03 from `run.log`, the json and `probe_stop.txt`): CONVERGED
+
+`newton 0: |F| 1.32e-26 |dz| 1.09e-23 lam 1 dDelta +6.79e-30 Delta 2.078850247257694 piv 2.0e-05..1.8e+01 t 1362.4s`, then state 6 (23:03:15): max |F| 6.27e-29, Delta 2.0788502472576935 (+1.38e-16), end rel 2.62e-31, 24 s.
+Run: `nh31090625cg_D3.010906_M320: tol, converged True, Delta 2.0788502472576936552546305980671239880175464839407, |F| 6.27e-29, 6 steps, 9258 s`. Cut 211, c = 3.6e+23 (at the floor, not a quadratic step). Delta - Delta0 = +1.596324093450223337824839870e-7 (bar 1e-6). Chain check (`chk_rp.py`): yes True tol, the replan `nh31090625cgr` started 23:03:26 on 8 threads (at the state 2366 tilted steps to 2431 in 13 s, every segment replanned).
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max\|dz\| | 6e-25 (3e-25 to 1.5e-24) | 1.09e-23 | miss, 7x above the range: max\|dz\| / \|F0\| is 826, not 45; the step is at the evaluation floor, not the Newton step of a state 1.3e-26 from the root |
+| lam | 1, P 0.95 | 1 | hit |
+| max\|F\| after call 6 | 3e-28 (1e-30 to 1e-26) | 6.27e-29 | hit |
+| converged, reason tol | 0.88 | tol, True | hit |
+| dDelta | -2e-30 (-1e-29 to -1e-31) | +6.79e-30 | miss (sign; the size is inside the range) |
+| time | 23 min (21 to 26), ends about 23:03 | 22.7 min, ends 23:03:15 (run end 23:03:26) | hit |
+| chain check yes, replan starts | 0.95 | yes, started 23:03:26 | hit |
+
+Run-level (forecast written 21:31, at call 3): about 6 calls in all (6, hit), end about 23:30 (23:03, 27 min early: calls 3 to 6 took 1370, 1378, 1363, 1362 s, my 29.5 min was the contested time of calls 1 and 2), the replan starts P 0.8 (hit), Delta within 1e-6 (hit, +1.6e-7).
+Walk: 3.50e-2 (the c run's _fail state), 2.88e-3, 2.53e-4, 9.81e-8, 5.79e-14, 1.32e-26, 6.27e-29: calls 1 to 5 followed c |F|^2 with c 2.35, 30.5, 1.5, 6.0, 3.9; the last call is at the floor of the residual (about 6e-29).
+Answer to the README's question: at the half step (h 3.125e-5 from cf, 6.25e-5 from 3.011) the basin is wide enough: the walk converges from the c start's max|F| 3.5e-2 in 6 calls and 2.6 h at 8 threads.
