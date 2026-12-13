@@ -72,3 +72,32 @@ Basis: cg's call 1 from 3.50e-2 (lam 1, max|dz| 1.91, to 2.88e-3, c 2.35) and c2
 | P(max\|F\| <= 1e-3 after call 3, the gate passes), revised from 0.55 | 0.15 | |
 | P(converges by call 8) | 0.15 | |
 | if the gate fails: the run stops after call 3, about 00:30 UTC | P 0.85 | |
+
+## Call 2 scored (ended 23:55:19 UTC, 1745 s; read by me at 23:55 from `run.log`)
+
+`newton 0: |F| 8.04e-02 |dz| 1.28e+01 lam 1 dDelta +1.93e-05 Delta 2.078391205794405 piv 2.0e-05..1.8e+01 t 1745.0s`, then state 2: max |F| 8.77e-02, Delta 2.0783912057944045 (+3.24e-17), 2366 tilted steps, margin 5.584e-04, end rel 8.83e-06, 36 s.
+`|F| 8.04e-02 -> 8.77e-02: a cut of 0.916 with max|dz| 1.28e+01 above 1e-12 is not a floor`; the run goes on (min_cut 0). Delta minus Delta0 = +2.5e-05 (call 1: +5.74e-06): moving away from Delta0. c = |F1| / |F0|^2 = 13.6; max|dz| / |F0| = 159.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max\|dz\| | 3.5 (2.2 to 6) | 12.8 | miss, 2x above the range: the step grew from 5.41 |
+| lam | 1, P 0.5 | 1 | hit |
+| max\|F\| after | 3e-2 (5e-3 to 1.2e-1) | 8.77e-2 | in range, at the upper end |
+| P(max\|F\| after below the state's 8.04e-2) | 0.8 | rose to 8.77e-2 | miss |
+| dDelta | -4e-6 (-1.5e-5 to +2e-6) | +1.93e-5 | miss, wrong sign and above |
+| Delta - Delta0 after | +1.5e-6 (-1e-5 to +6e-6) | +2.5e-5 | miss |
+| time | 21 min (19 to 25), ends about 23:47 | 29.1 min, ends 23:55:19 | miss: q (8 threads) started 23:27:38 and shared the cores (18 threads on 18); call 1 alone took 21.1 min |
+
+Reading. Two calls in, max|F| went 1.96e-2, 8.04e-2, 8.77e-2 and the step 5.41, 12.8. This is c2g's picture (3 calls, stalled at 4e-3 at h 6.25e-5) with a smaller start, so a walk at h 3.125e-5 from cg is not in the basin of the plain Newton step. Newton's step is no longer shrinking: the walk is not converging.
+
+## Forecast for call 3 (written 23:55 UTC, call 3 started 23:55:19, before it ends)
+
+| quantity | forecast | range |
+|---|---|---|
+| max\|dz\| | 10 | 3 to 30 |
+| lam | 0.5 P 0.35; 1 P 0.35; below 0.5 P 0.3 | |
+| max\|F\| after | 6e-2 | 5e-3 to 3e-1 |
+| P(max\|F\| <= 1e-3 after call 3: the gate passes) | 0.02 | |
+| dDelta | +1e-5 | -3e-5 to +5e-5 |
+| time | 29 min (24 to 33; q beside it), ends about 00:24 | 00:19 to 00:29 |
+| the run stops at the gate (reason gate) | P 0.97 | |
