@@ -62,3 +62,28 @@ The states' nodes hold 0.005, 0.02 where rii.py looks for the valley (0.01, 0.02
 under `timeout 48h`; sigma from ln lam linear in ln(D - 3) through the two nearest posted lams (job 2 and job 4 use
 the M 384 lam of the same D). Forecasts: `desk/forecast_designed.md`. Job 1's first check on 65bdff00+f73f0013 read
 |F| 2.076e-13 before the Newton step (bar 1e-13); that run was stopped to add `--save`.
+
+### Job 1 result (D 3.028 M 384, v2/d3028_m384/), DONE 17:17 UTC 13 Dec
+
+| item | value |
+|---|---|
+| chart check | designed chart, \|F\| 2.076e-13 (inward layout) |
+| Newton step 1 | \|F\| 2.076e-13 -> 3.138e-23, dDelta +2.542e-17, 16418 s |
+| factor of M(sigma 7.158752), block | 65735 s (18.3 h), sign +0, pivots 4.07e-05..2.53e+02 |
+| iteration | 7 steps (439, 374, 311, 310, 248, 247, 250 s), last change -3.067e-15, correction 8.9e-18 |
+| lam | 7.1418756500624971889 |
+| gamma = 1/lam | 0.14001923990251065084 |
+| max\|M(lam) x\|/max\|x\| | 3.147e-20 |
+| guard \|lam - sigma\| | 0.0169 (bar 0.5) |
+| compare (iteration at the pre-Newton state, same factors) | lam 7.1418756500624983567 in 3 steps; lam(after) - lam(before) -1.168e-15 (gamma +2.289e-17) |
+| whole run | 85201 s in the log; wall 23:40:01; peak RSS 3.97 GB; 765% cpu; exit 0 |
+
+Bars: control `--mutate=chart` fired, \|F\| 2.639e-08 against the 1e-10 bar (`v2/d3028_m384/control.log`); Newton step below 1e-20; residual below 1e-15;
+last \|dlam\| 3.1e-15 against 1e-13 \|lam\| = 7.1e-13; guard passed. Saved state `d3028_m384_newton.npz`.
+Chain stopped by `i1274stopper1` at 17:17:28 after "job1 lam"; job 2's control had started 2 s earlier and was killed
+(its partial control.log was moved aside, not kept).
+
+Forecast scored: factor 65735 s against 36000 (25000-60000): MISSED, 1.8x the forecast and 1.1x the top of the
+range. Peak RSS 3.97 GB against 4.5 (3-7): in range. Steps 7 against 6 (4-10): in range. lam 7.1419 against
+7.17 (7.05-7.35): in range, 0.4% low. The cause of the miss is not measured: the forecast scaled the dense D 3.04 run (21676 s, M 320) and mm5's block
+M 384 to M 320 ratio, and neither was run on this plan at M 384.
