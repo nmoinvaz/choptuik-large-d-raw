@@ -135,3 +135,36 @@ Basis: nh3109375c's calls from |F| 1.2e-4: 7.156e-8 (c 4.7), 2.434e-14 (c 4.75),
 | max\|F\| below 1e-26 after call 5 (reason tol or floor) | P 0.5 | |
 | converged by call 6 | P 0.9 | by it_max 8: 0.97 |
 | end of the run | about 23:03 (22:40 to 23:30), then the chain check and the replan nh31090625cgr | |
+
+## Call 4 scored (ended 22:17:01 UTC, 1378 s; read by me at 22:17 from `run.log`)
+
+`newton 0: |F| 9.81e-08 |dz| 4.27e-06 lam 1 dDelta -1.47e-11 Delta 2.078850247257694 piv 2.0e-05..1.8e+01 t 1377.7s`, then state 4: max |F| 5.79e-14, Delta 2.0788502472576935, end rel 1.39e-19, 26 s.
+Cut 1.69e6, c = 6.02. Delta minus Delta0 = +1.596e-07 (unchanged to 1e-10).
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max\|dz\| | 3.4e-6 (2e-6 to 6e-6) | 4.27e-6 | hit |
+| lam | 1, P 0.97 | 1 | hit |
+| max\|F\| after call 4 | 5e-14 (8e-15 to 5e-13) | 5.79e-14 | hit |
+| c | 5 (0.8 to 50) | 6.02 | hit |
+| dDelta | -1e-11 (within 1e-9) | -1.47e-11 | hit |
+| Delta - Delta0 | +1.597e-07 (unchanged to 1e-9) | +1.596e-07 | hit |
+| time | 23 min (21 to 26), ends about 22:16:30 | 23.0 min, ends 22:17:01 | hit |
+
+## Forecast for call 5 (written 22:17 UTC, call 5 started 22:17:01, before it ends)
+
+Basis: max|dz| / |F0| 43.5 at call 3 and 43.5 at call 4 (4.27e-6 / 9.81e-8); dDelta / |F0| -8.6e-5 and -1.5e-4. c of nh3109375c at the same step: 17.5 (|F| 2.4e-14 -> 1.03e-26); here c 1.5, 6.0.
+The tol is 1e-26, so call 5 ends at c x 3.35e-27: below tol only for c below 3.
+
+| quantity | forecast | range |
+|---|---|---|
+| max\|dz\| | 2.5e-12 | 1.5e-12 to 5e-12 |
+| lam | 1, P 0.97 | |
+| max\|F\| after call 5 | 3e-26 | 6e-27 to 1.5e-25 |
+| P(max\|F\| after call 5 below 1e-26, the run ends by tol) | 0.2 | |
+| c of call 5 | 9 | 2 to 45 |
+| dDelta | -9e-18 | -2e-17 to -3e-18 |
+| Delta - Delta0 | +1.596e-07 | unchanged to 1e-16 |
+| time | 23 min (21 to 26), ends about 22:40 | 22:38 to 22:43 |
+| max\|F\| after call 6 below 1e-26 (reason tol, converged True) | 0.9 | floor 0.07, other 0.03 |
+| end of the run (call 6) | about 23:03 | 23:00 to 23:07 |
