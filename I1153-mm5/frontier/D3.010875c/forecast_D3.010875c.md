@@ -99,3 +99,37 @@ Rule used: dz3 = 1.5 c3 |F2| dz2 with c3 between 5 and 18 (the range of c so far
 | run end | 8 calls, call 8 ends about 19:22 (6 calls at 2010 s) | 18:40 to 20:00 |
 | P(reason floor, or tol, by call 8) | 65% (c of 5 to 12: call 7 at the floor 1e-27 and call 8 the floor rule; c above 15 average leaves it_max) | |
 | P(final \|Delta - Delta0\| below 1e-6) | 50% | |
+
+## Score of call 3 (read 16:35 UTC; call 3 ended 16:34:23, read 16:34:34 through watch9.sh)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| \|F\| after call 3 | 7e-4 (3.5e-4 to 1.4e-3) | 1.6506e-04 (cut 54.0) | below range, 0.24x the point |
+| c = \|F3\| / \|F2\|^2 | 9 (4.5 to 18) | 2.080 | below range |
+| line-search factor | 1.0 | 1.0 | hit |
+| max\|dz\| | 1.1 (0.4 to 2.5) | 1.313 | hit |
+| \|dDelta\| | 1e-5 (1e-6 to 4e-5) | +1.689e-07 | below range |
+| \|Delta - Delta0\| after call 3 | below 3e-5, P(below 1e-6) 15% | 4.60e-07 | hit, inside 1e-6 |
+| call time | 2010 s, end 16:34:35 (16:31 to 16:39) | 1999 s, end 16:34:23 | hit |
+| rss | | 2.62 GB | |
+
+c over calls 1 to 3: 5.03, 9.46, 2.08. The rule dz3 = 1.5 c3 |F2| dz2 gave 0.23 against 1.313: the rule was wrong (it came from one pair of calls).
+The step per unit residual, max|dz| / |F| of the call's start, is 239, 272, 147 here; 117, 36.7, 46.5, 36.7, 32 in nh3109375c (calls 2 to 6).
+dDelta over max|dz| fell from 1.7e-5 to 1.3e-7: the Delta part of the step is close to nothing as |F| falls.
+Delta - Delta0 is -4.60e-07 here (call 3) and +2.101e-07 in nh3109375c, at 2h and h.
+
+## Forecast for call 4 (written 16:35 UTC, call 4 started 16:34:23, before it ends)
+
+Rule used: max|dz| of call 4 = 60 x |F3| (between nh3109375c's 32 to 47 at the same stage and this run's 147 at the last call). |F4| = c |F3|^2 with c 4.7 (nh3109375c's value at |F| 1.2e-4).
+
+| quantity | forecast | range |
+|---|---|---|
+| \|F\| after call 4 | 1.5e-7 | 5e-8 to 5e-7 (c 1.8 to 18) |
+| line-search factor | 1.0 | 1.0 (below 1: 4%) |
+| max\|dz\| | 1.0e-2 | 6e-3 to 2.5e-2 |
+| \|dDelta\| | 1e-9 | 1e-10 to 1e-7 |
+| Delta - Delta0 after call 4 | -4.6e-07 | -4.8e-07 to -4.4e-07 |
+| call time | 2000 s, end 17:07:45 | 1900 to 2100 (17:06 to 17:10) |
+| run end | call 7 by the floor rule at 18:47 (call 5 17:41, call 6 18:14), |F| near 1e-26 at call 6 | call 8 at 19:20: 17% |
+| P(reason floor by call 8) | 88% | tol 2%, it_max 10% |
+| P(final \|Delta - Delta0\| below 1e-6) | 92% | |
