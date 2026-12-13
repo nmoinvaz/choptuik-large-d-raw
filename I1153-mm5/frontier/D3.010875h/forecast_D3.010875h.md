@@ -39,3 +39,36 @@ State 0: max |F| 1.96e-02, Delta 2.0783661505638693 (-1.27e-16 low part), 2366 t
 | tilted steps | 2366 (P 0.9) | 2366 | hit |
 | margin | 5.7e-4 | 5.641e-4 | hit |
 | state 0 time | 45 s (35 to 70) | 25 s | miss, below (the replan's first 13 s plan step is not on the same cores yet) |
+
+## Call 1 scored (ended 23:25:38 UTC, 1264 s; read by me at 23:25 from `run.log`)
+
+`newton 0: |F| 1.96e-02 |dz| 5.41e+00 lam 0.5 dDelta +5.74e-06 Delta 2.078371893895871 piv 2.0e-05..1.8e+01 t 1263.8s`, then state 1: max |F| 8.04e-02, Delta 2.0783718938958708 (-1.43e-16), 2366 tilted steps, margin 5.613e-04, end rel 7.25e-04, 25 s.
+`|F| 1.96e-02 -> 8.04e-02: a cut of 0.244 with max|dz| 5.41e+00 above 1e-12 is not a floor`; the run goes on (min_cut 0). Delta minus Delta0 = +5.74e-06 (the end bar of 1e-6 is for convergence, not for this call).
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max\|dz\| | 4.8 (3 to 9) | 5.41 | hit |
+| lam | 1, P 0.7 | 0.5 | miss (the line search halves the step; c's call 1 took lam 1) |
+| max\|F\| after | 4e-2 (2.5e-2 to 8e-2) | 8.04e-2 | miss, at the top edge (8.04e-2 against 8e-2) |
+| cut | 0.5 (0.25 to 0.8) | 0.244 | miss, just below |
+| dDelta | -2e-6 (-5e-7 to -8e-6) | +5.74e-6 | miss, wrong sign |
+| time | 29 min (24 to 36) | 21.1 min | miss, below: the replan finished at 23:04:21 and the machine had 8 idle threads; calls 3 to 6 of cg (alone) took 22.8 min at 8 threads |
+
+Reading. The step is larger than at c (max|dz| 5.41 against 4.43, at |F0| 1.96e-2 and 1.95e-2) and the residual at lam 0.5 is higher than c's at lam 1 (8.04e-2 against 3.50e-2): the nonlinearity along the step is stronger at D 3.010875 than at 3.01090625, as at c2 (h 6.25e-5: lam 1, max|dz| 9.10, 3.92e-2 to 7.25e-2). So the copy's walk is in the c2 regime (c2g stalled at 4e-3 after 3 calls).
+
+## Forecast for call 2 (written 23:26 UTC, call 2 started 23:25:38, before it ends)
+
+Basis: cg's call 1 from 3.50e-2 (lam 1, max|dz| 1.91, to 2.88e-3, c 2.35) and c2g's calls (3.92e-2 to 7.25e-2, 1.05e-2 at lam 1; stalled at 4e-3). max|dz| / |F0| was 276 here at call 1 against 55 at cg's call 1.
+
+| quantity | forecast | range |
+|---|---|---|
+| max\|dz\| | 3.5 | 2.2 to 6 |
+| lam | 1, P 0.5 (0.5: P 0.3; below: P 0.2) | |
+| max\|F\| after | 3e-2 | 5e-3 to 1.2e-1 |
+| P(max\|F\| after call 2 below the state's 8.04e-2) | 0.8 | |
+| dDelta | -4e-6 | -1.5e-5 to +2e-6 |
+| Delta - Delta0 after | +1.5e-6 | -1e-5 to +6e-6; within 1e-6 P 0.25 |
+| time | 21 min (19 to 25), ends about 23:47 | 23:44 to 23:51 |
+| P(max\|F\| <= 1e-3 after call 3, the gate passes), revised from 0.55 | 0.15 | |
+| P(converges by call 8) | 0.15 | |
+| if the gate fails: the run stops after call 3, about 00:30 UTC | P 0.85 | |
