@@ -39,3 +39,15 @@ Newton 1 measured |F| 2.911e-09 -> 2.084e-12 (1441 s, dDelta -1.397e-14): the cu
 | seconds per Newton step | 1450 s | 1300 to 1700 |
 | Newton ends (UTC) | 06:16 | 06:00 to 06:40 |
 | whole job (04:38 start) | 05:00 Newton 2 ends; factor ends about 09:05; job ends about 09:17 | factor start 06:00 to 06:45 |
+
+## Newton 2 scored (2026-12-13 05:26 UTC)
+
+Newton 2: |F| 2.084e-12 -> **6.422e-21**, dDelta -3.387e-16 (1411 s). The gate (1e-20) passes, so job2.sh goes on to the check, the control and the factor at once; job2b.sh's steps 3 to 5 are not used (it exits when job2.sh ends).
+
+| quantity | revised forecast (05:03) | range | actual | score |
+|---|---|---|---|---|
+| Newton 2: \|F\| after | 1.5e-15 | 6e-16 to 6e-15 | 6.422e-21 | **miss**, 2.3e5 below the range (the first forecast's 1e-27, range 1e-29 to 1e-22, was also missed, 6e4 above its top) |
+| Newton 2: dDelta | -1e-17 | 3e-18 to 3e-17 | -3.387e-16 | **miss**, 11x above the range |
+| seconds per Newton step | 1450 s | 1300 to 1700 | 1411 s | hit |
+
+Reading: the contraction of step 1 (1.4e3) was not a rate. Step 1 is 246 |F|0^2 -> |F|1 (c = |F|1/|F|0^2 = 246 against job 5's 9.6), step 2 is c = 1.5, so the f64 Jacobian is quadratic here from |F| about 1e-12 and was pre-asymptotic at 3e-9. My linear-rate reading from one step was wrong; t5's order to continue to steps 3 and 4 is moot, and the whole job ends about 50 min earlier than forecast.

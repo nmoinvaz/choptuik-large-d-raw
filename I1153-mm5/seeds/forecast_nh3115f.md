@@ -13,3 +13,20 @@ Newton path by the rule of nh31125f's file: |F| 2.237e-09 -> 4.8e-17 -> floor (t
 | whole run | 3100 s (start about 05:16, end about 06:08) | 2400 to 4700 |
 | peak memory (max RSS) | 3.8 GB | 2.9 to 5.5 |
 | converged (|F| below 1e-26, reason tol) | yes | if call 2 ends above 1e-26 a third call runs, or reason floor_cut |
+
+## Scored (2026-12-13 06:04 UTC; rc 0, reason `tol`, converged; run 05:16:39 to 06:03:02)
+
+| quantity | forecast | actual | score |
+|---|---|---|---|
+| calls | 2, then reason tol | 2, reason tol | hit |
+| \|F\| after call 1 | 4.8e-17 (1e-18 to 1e-15) | 8.75e-16 | hit, high end (c = \|F\|1/\|F\|0^2 = 174, not the rule's 9.6) |
+| \|F\| after call 2 | 1e-27 (5e-28 to 1e-26) | 1.54e-27 | hit |
+| dDelta call 1 | +4.3e-13 (4e-14 to 4e-12) | -8.79e-13 | **miss**, wrong sign (size 2x the forecast) |
+| dDelta call 2 | -1e-26 | +6.13e-19 | **miss**, 13 orders above (the forecast took it to the floor; \|dz\| was 6.3e-12) |
+| final Delta | 2.08796986499155 (2.0879698649907 to 2.0879698649920) | 2.0879698649902436466 | **miss**, 4.6e-13 below the range (call 1's sign) |
+| seconds per call | 1500 s (1200 to 2200) | 1361, 1312 | hit |
+| whole run | 3100 s (2400 to 4700) | 2782 s | hit |
+| peak memory (max RSS) | 3.8 GB (2.9 to 5.5) | 2.71 GB | **miss**, below (third run in a row: the pilot's peak is about 2.7 GB at 4158 to 4619 steps) |
+| converged | yes | yes | hit |
+
+The state's Delta moved by -8.79e-13 from dh610's nh3115r (2.0879698649911229 -> 2.0879698649902436): that state was a solution of its old plan, not of the fresh one.

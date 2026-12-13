@@ -1,0 +1,42 @@
+# D 3.01075 (M 320, nh chart): frontier probe from three fresh seeds, forecasts written 2026-12-13 05:30 UTC, before the build
+
+Order: t5 hc 05:21 UTC (Nathan: "keep going lower"). Build from b9064340b (`march_rn.py --build ... --delta0 quad --hold_k 60`),
+then pilot.py with the M 320 track's stop rules. A gate stop is reported, not halved (dh610 carries the smaller steps).
+
+Seeds (D, Delta): Z1 = dh610's nh3110f (D 3.0110, Delta 2.0803005935 from nh3110r; the polish changes it by about 1e-10),
+Z2 = nh31125f (3.01125, 2.0841496735370308), Z3 = nh3115f (3.0115, 2.0879698650 at the start, converged value reported
+with its run). Spacings 2.5e-4, 5e-4, 7.5e-4, so P3 = 9.375e-11 (dh610's 3.01075 stale-seed probe had the same three D).
+
+## Build
+
+K3 = start |F| / P3 for the held start: 3.0110 5.41e7, 3.01075 (stale seeds) 1.05e8, 3.010875 (fresh) 1.41e8. K3 has risen at
+every step down. K3 here: 2e8 (1e8 to 5e8).
+
+1. Start |F| (held build, kernel line "|F|"): **1.9e-2 (9e-3 to 4.7e-2)**. The gate 1.5e-2 passes with p 0.4.
+2. Delta0 (the parabola's own, `--delta0 quad`): **2.0764226250** (computed from nh3110r, Z2, Z3 by Lagrange at 3.01075,
+   2.076422624987200372521435077; with Z1 = nh3110f it moves by about 1e-10). The stale probe's Delta after 3 calls was
+   2.0764186 (not converged).
+3. Converged Delta, parabola minus Delta: +2.5e-7 (1e-7 to 1e-6) (3.0110: +1.6e-7 at P3 1.25e-10), so Delta 2.0764224 (2.0764216 to 2.0764226).
+4. Plain control (`--hold_k 0`) start |F|: 1e9 (1e6 to 1e15) (3.0110 2.3e13, 3.010875 1.1e7, 3.01075 stale 1.4e16: no
+   trend to follow). It must exit 0.
+5. HOLD max change: 8e-3 (4e-3 to 2e-2) (3.010875 4.18e-3, 3.01075 stale 9.9e-3).
+6. Margin on the new chart: 5.88e-4 (5.80e-4 to 5.95e-4) (3.0115 5.958e-4, 3.01125 5.948e-4, 3.010875 5.918e-4).
+7. min(c - x): -2.40e-3 (-2.36e-3 to -2.46e-3) (3.0115 -2.313e-3, 3.01125 -2.341e-3, 3.010875 -2.384e-3).
+8. Plan on the predicted state: 1880 tilted steps (1810 to 1960) (3.0115 1827, 3.01125 2058 total tilted after replan_all
+   on the old chart, 3.010875 1858). p 0.1 that it is replaced by Z1's plan (logged).
+9. Controls: `--mutate sign` rc 1, `--mutate zero` rc 1 (each before any kernel call on the new chart).
+
+## Solve (|F| after each call, with range; the gate is |F| < 1e-3 after call 3)
+
+Past runs: 3.01075 stale 9.8e-3 -> 1.83e-2, 9.15e-3, 5.33e-3; 3.010875 4.141e-3 -> 3.74e-3, 6.08e-3 (stopped by t5's rule).
+
+10. Call 1: **1.2e-2 (3e-3 to 5e-2)**. Call 2: **1e-2 (1e-3 to 5e-2)**. Call 3: **6e-3 (3e-4 to 5e-2)**.
+11. The gate passes (|F| < 1e-3 after call 3): p 0.1. Convergence to 1e-20 within 8 calls: p 0.05. Outcome: a gate stop
+    (or the start gate) p 0.9.
+12. Per call 1400 s (1250 to 1700) on about 4300 plan steps at 10 threads beside lane B (nh31125f's 4619-step calls took 1500 s).
+13. Peak memory: 2.8 GB (2.4 to 3.5), from nh31125f's 2.75 GB at 4619 steps.
+
+## Schedule
+
+Lane A: nh3115f ends about 06:10, D 3.015 valley rerun about 06:10 to 08:10, the probe's build about 08:10 (needs Z1 in raw,
+about 07:25), calls to about 11:30 at worst, job 6 after the probe (or on lane B when job 2 ends, about 09:17, if t5 agrees).

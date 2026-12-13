@@ -18,3 +18,8 @@ lam(6) - lam(5b): two different discretizations of D 3.011's solution, the 2531-
 | \|lam(6) - lam(5b)\| | 2.5e-10 | 5e-11 to 1e-9 |
 | last \|dlam\| / lam | 1e-18 | 1e-21 to 1e-15 (the bar) |
 | residual max\|M(lam)x\|/max\|x\| | 1e-19 | 1e-22 to 1e-15 (the bar) |
+
+## Revision, 2026-12-13 05:35 UTC (t5 05:25 UTC order, before the run)
+
+Job 6 runs on lane B after job 2's factor (about 09:17), at 8 threads, not on lane A at 10. Per step 3.04 s at 8 threads (job 3 and 5b's lane B rate)
+instead of 2.79: the factor 7700 s (7400 to 8100) and the whole run **8800 s (7000 to 11500)**. Everything else in this forecast stands.
