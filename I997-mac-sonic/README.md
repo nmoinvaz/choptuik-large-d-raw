@@ -4,7 +4,7 @@ Machine: mac (Nathan's Mac, shared). Issue: https://github.com/nmoinvaz/choptuik
 
 Code: `solver/lowd_sonic/` of branch `wip/lowd-sonic` of the code repository (band.py: the warped equations and the
 integrator; hybrid.py: hp's multiple shooting with the band segment replaced; segment.py: one segment against hp's next
-node; ecker_gap.py: the Vienna group's data). Note: notes/LOW_D_SONIC.md on that branch. Kernel: hpkernel built for
+node; ecker_gap.py: reads the fields of the public repository below). Note: notes/LOW_D_SONIC.md on that branch. Kernel: hpkernel built for
 #1043 (multidouble 4.9.1, multishoot 3.3.0), from the session scratchpad `i1043/site`.
 
 - `ecker_gap.log`: `python3 -I ecker_gap.py <clone>` on github.com/EckerChristian/CriticalSpacetimeCrystal at
