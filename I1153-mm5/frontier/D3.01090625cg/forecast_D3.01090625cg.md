@@ -98,3 +98,40 @@ Basis: max|dz| / |F0| held at 55 and 58, so max|dz| = 57 x 2.53e-4 = 1.4e-2. c w
 | calls in all to reach \|F\| below 1e-26 | 6 (5 to 8) | P(within it_max 8) 0.85 |
 | end of the run, if so | about 23:30 (23:00 to 00:30) | |
 | the replan nh31090625cgr starts after | P 0.8 | |
+
+## Call 3 scored (ended 21:53:37 UTC, 1370 s; read by me at 21:53 from `run.log`): THE GATE PASSED
+
+`newton 0: |F| 2.53e-04 |dz| 1.10e-02 lam 1 dDelta -2.18e-08 Delta 2.078850247272392 piv 2.0e-05..1.8e+01 t 1370.4s`, then state 3: max |F| 9.81e-08, Delta 2.0788502472723920, end rel 9.49e-13, 26 s.
+Cut 2579, c = |F1| / |F0|^2 = 1.53. Delta minus Delta0 = +1.597e-07. Max |F| below 1e-3 and Delta within 1e-6 after 3 calls: the run goes on (call 4 of at most 8 started 21:53:37).
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max\|dz\| | 1.4e-2 (7e-3 to 4e-2) | 1.10e-2 | hit |
+| lam | 1, P 0.9 | 1 | hit |
+| max\|F\| after call 3 | 1.9e-6 (3e-7 to 1e-5) | 9.81e-8 | miss, 3x below the range |
+| cut | 130 (25 to 800) | 2579 | miss, above |
+| c | 30 (5 to 150) | 1.53 | miss, below |
+| dDelta | within 1e-6, P 0.9 | -2.18e-08 | hit |
+| Delta - Delta0 within 1e-6 (P 0.85) | | +1.6e-07, yes | hit |
+| P(gate passes) 0.93 | | passed | hit |
+| time | 29.5 min (27 to 34), ends about 22:00 | 22.8 min, ends 21:53:37 | miss, 4 min under: calls 1 and 2 shared the cores with tangent_fd and tangent_h (10 threads); call 3 had the machine to itself |
+
+c is 1.5 here against 30 at call 2: |F| fell 2579x on a step of max|dz| 1.1e-2 (max|dz| / |F0| 43.5, against 55 and 58): the step is in Newton's quadratic regime. c of the nh3109375c run at the same |F| (1.2e-4 to 7.2e-8): 4.7.
+Gate result for t5: max |F| 9.81e-8 after 3 calls, Delta - Delta0 +1.6e-7.
+
+## Forecast for call 4 (written 21:54 UTC, call 4 started 21:53:37, before it ends)
+
+Basis: nh3109375c's calls from |F| 1.2e-4: 7.156e-8 (c 4.7), 2.434e-14 (c 4.75), 1.034e-26 (c 17.5); here call 3 left 9.81e-8 at c 1.5. max|dz| / |F0| fell 58 to 43.5, so I take 35.
+
+| quantity | forecast | range |
+|---|---|---|
+| max\|dz\| | 3.4e-6 | 2e-6 to 6e-6 |
+| lam | 1, P 0.97 | |
+| max\|F\| after call 4 | 5e-14 | 8e-15 to 5e-13 |
+| c of call 4 | 5 | 0.8 to 50 |
+| dDelta | -1e-11 | within 1e-9, P 0.85 |
+| Delta - Delta0 after call 4 | +1.597e-07 | unchanged to 1e-9, P 0.9 |
+| time | 23 min (21 to 26), ends about 22:16:30 | 22:14 to 22:20 |
+| max\|F\| below 1e-26 after call 5 (reason tol or floor) | P 0.5 | |
+| converged by call 6 | P 0.9 | by it_max 8: 0.97 |
+| end of the run | about 23:03 (22:40 to 23:30), then the chain check and the replan nh31090625cgr | |
