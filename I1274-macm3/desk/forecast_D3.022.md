@@ -37,3 +37,43 @@ gamma values in post 7654797085; the 3.5e-14 inward |F| is the order's number fo
 - The main run starts with the Newton step (the check's own computation), so the check is not run separately: its numbers are the
   main run's first rows, and the run is killed if the step does not end below 1e-20 or cuts the |F| by less than 10 x.
 - Newton step seconds, not forecast before: 30 min at M 384 had not finished, so 45 min (30 to 90) for job 1.
+
+## Amendments for job 2 (M 320), 2026-12-13 09:43 UTC, written after job 1's result and before any row of job 2
+
+Job 1 finished (lam 7.5678930290548723581, factor 48,453 s, 11 steps; scored in its post). Job 2 runs with sigma = that lam,
+`--newton 2 --compare --save --tol 1e-15 --max_it 16`, commit 8259d1c4.
+
+| quantity | job 2 forecast |
+|---|---|
+| `|F|` on the chart, before the Newton steps | 3e-12 (1e-13 to 1e-11): job 1's 4.1e-12 at M 384 |
+| Newton seconds per step | 2,700 (1,800 to 4,500): 5,231 s x (320/384)^3.57 |
+| `|F|` after step 1, after step 2 | 1e-19 (1e-21 to 1e-17), below 1e-24 |
+| factor seconds | 25,000 (18,000 to 40,000): 48,453 s x (320/384)^3.57 is 25,300 s |
+| max resident set | 2.9 GB (2.3 to 3.6) |
+| lam | 7.567893 within 1e-5 of job 1 (1e-9 to 1e-3) |
+| steps (tol 1e-15) | 8 (6 to 12): sigma lies near lam, job 1 took 11 from 0.064 away |
+| max abs M(lam)x / max abs x | 1e-20 (1e-22 to 1e-17), below the bar 1e-15 |
+| lam(after) - lam(before Newton), compare row | 1e-13 (1e-15 to 1e-11): job 1's was 1.04e-13 |
+| total wall | 9.0 h (6.5 to 13) |
+
+
+## Scoring of job 1 (D 3.022 M 384, scored 2026-12-13 09:43 UTC, from `d3022_m384/rii_m384_block` and its `.log`)
+
+| quantity | forecast (range) | measured | verdict |
+|---|---|---|---|
+| chart `|F|` before the Newton step | 3e-14 (1e-14 to 1e-13) | 4.111e-12 | missed high |
+| `|F|` after the Newton step | 1e-22 (1e-26 to 1e-20) | 1.730e-19 | missed high |
+| control `|F|` | 1e-8 (1e-9 to 1e-6) | 2.169e-07 | in range |
+| Newton seconds | 2,700 (1,800 to 5,400; the amendment) | 5,231 | in range at its top, 1.9 x the central value |
+| factor seconds | 41,500 (30,000 to 65,000) | 48453 | in range, 17% over |
+| max resident set | 3.7 GB (3.0 to 5.0) | 5.25 GB; peak footprint 3.81 GB | max RSS missed high by 0.25 GB, footprint in range |
+| lam | 7.57 (7.45 to 7.70) | 7.567893029054872 | in range |
+| abs(lam - sigma) | 0.07 (0.0 to 0.2) | 0.0739 | in range |
+| steps (tol 1e-15) | 13 (10 to 16) | 11 | in range, low |
+| max abs M(lam)x / max abs x | 3e-16 (5e-17 to 2e-15) | 1.268e-20 | missed low (better), passes the bar 1e-15 |
+| lam(after) - lam(before Newton) | 1e-11 (1e-14 to 1e-9) | -1.039e-13 | in range |
+| total wall | 12.8 h (9.5 to 19) | 58126 s = 16.1 h | in range, high side |
+
+The late steps shrink the change by about 0.043 each (ratios 0.0436, 0.0435, 0.0434), so the correction passed 1e-15
+at step 9 and the change (at most 7.6e-15) only at step 11, and the residual ended at 1.3e-20. The exponent d ln gamma / d ln(D - 3) from D 3.035 to D 3.022 is 0.2471
+against the 0.248 used in the lam forecast.
