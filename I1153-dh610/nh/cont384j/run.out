@@ -1,0 +1,28 @@
+D 3.018: converged True (reason tol, 3 steps, |F| 1.00e-16), Delta 2.1783780090146863, M 320 row 2.1783780060146865, M 384 - M 320 3.000e-09 (bar 1e-6) -> pass
+selftest pass: ok
+D 3.018: converged False (reason tol, 3 steps, |F| 1.00e-16), Delta 2.1783780090146863, M 320 row 2.1783780060146865, M 384 - M 320 3.000e-09 (bar 1e-6) -> MISS
+selftest not converged: ok
+D 3.018: converged True (reason line search, 3 steps, |F| 1.00e-16), Delta 2.1783780090146863, M 320 row 2.1783780060146865, M 384 - M 320 3.000e-09 (bar 1e-6) -> MISS
+selftest reason line search: ok
+D 3.018: converged True (reason tol, 7 steps, |F| 1.00e-16), Delta 2.1783780090146863, M 320 row 2.1783780060146865, M 384 - M 320 3.000e-09 (bar 1e-6) -> MISS
+selftest 7 calls: ok
+D 3.018: converged True (reason tol, 3 steps, |F| 1.00e-11), Delta 2.1783780090146863, M 320 row 2.1783780060146865, M 384 - M 320 3.000e-09 (bar 1e-6) -> MISS
+selftest F 1e-11: ok
+D 3.018: converged True (reason tol, 3 steps, |F| 1.00e-16), Delta 2.1783800060146863, M 320 row 2.1783780060146865, M 384 - M 320 2.000e-06 (bar 1e-6) -> MISS
+selftest Delta 2e-6 above: ok
+D 3.018: converged True (reason tol, 3 steps, |F| 1.00e-16), Delta 2.1783760060146866, M 320 row 2.1783780060146865, M 384 - M 320 -2.000e-06 (bar 1e-6) -> MISS
+selftest Delta 2e-6 below: ok
+D 3.017: 2 best M 320 rows in /tmp/tmp7bbxb25m/t.csv (need one)
+selftest D 3.017 without a unique row: ok
+D 3.016: 0 best M 320 rows in /tmp/tmp7bbxb25m/t.csv (need one)
+selftest D 3.016 without a unique row: ok
+selftest: ok
+2026-12-13 16:15:54 UTC walk start, rev fcf6368e, venv-1153 with the overlay for the pilots
+2026-12-13 16:16:09 UTC D 3.0180 control sign rc 1 (must be 1)
+2026-12-13 16:16:24 UTC D 3.0180 control zero rc 1 (must be 1)
+2026-12-13 16:17:24 UTC D 3.0180 build rc 0
+2026-12-13 16:17:39 UTC D 3.0180 blockF rc 0
+2026-12-13 16:17:39 UTC D 3.0180 pilot start, timeout 36000 s
+2026-12-13 17:37:15 UTC D 3.0180 pilot end rc 0
+D 3.0180: converged True (reason tol, 2 steps, |F| 8.53e-13), Delta 2.178377883600123, M 320 row 2.1783780060146865, M 384 - M 320 -1.224e-07 (bar 1e-6) -> pass
+2026-12-13 17:37:15 UTC point 3.0180 PASS, state cj30180_D3.0180_M384.npz

@@ -1,4 +1,4 @@
-# cont384j forecasts and scoring (written 2026-12-13 16:30 UTC, before the walk starts)
+# cont384j forecasts and scoring (written 2026-12-13 16:15 UTC, before the walk starts)
 
 Setup: chain `run_walk384j.sh`, five points 3.0180, 3.0170, 3.0160, 3.0155, 3.0150, each started from the cubic through the four nearest converged M 384 states above it. Nothing else runs on dh610. Per call 2350 to 2420 s in junk A and B (alone, M 384, 10 threads).
 
