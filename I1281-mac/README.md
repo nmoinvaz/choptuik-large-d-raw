@@ -20,10 +20,10 @@ The commands, run from `hp/` with `--save` into this folder (times on this Mac a
 
 Against `I1276-mac` (multidouble 8.0.0), every difference comes from 9.0.0's divide:
 
-| check | hashes that differ | unchanged |
+| check | hashes that differ | unchanged, among others |
 |---|---|---|
 | ref | 122 of 192 | the plan, the pivots and the f64 Jacobian at M 8, 16, 32, 96 and 128 |
-| scaled | 12 of 18 | the pivots and two of the high parts; the four finite flags agree |
+| scaled | 12 of 18 | the pivots, the horizon's high parts and the residual's low parts; the four finite flags agree |
 | jets | 18 of 28 | the three inputs and plans |
 | lu | 24 of 31 | the inputs, plans and pivots |
 
