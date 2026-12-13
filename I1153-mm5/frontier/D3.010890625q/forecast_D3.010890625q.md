@@ -22,3 +22,14 @@ Both runs together: 18 threads on 18 cores; cg's calls 1 and 2 (8 threads, 10 bu
 | Delta - Delta0 at the end (if it converges) | +1e-8 | within 1e-7 P 0.7; within 1e-6 P 0.95 |
 | gate stop after call 3 (if it fails) | about 01:10 UTC | 00:55 to 01:25 |
 | the run ends (if it converges at call 6 or 7) | about 02:45 UTC | 02:10 to 03:30 |
+
+## Launch and start scored (launched 23:27:38 UTC; state 0 at 23:28:20, read by me at 23:28 from `run.log`)
+
+Start file `../D3.01090625cg/nh31090625cgr_D3.010906_M320.npz`, 8 threads, hp rev 449a5924, A 0.00145, jac f64.
+State 0: max |F| 9.80e-03, Delta 2.0786082394041330 (-4.12e-17 low part), 2431 tilted steps, margin 5.649e-04, min(c-x) -2.381e-03, end rel 7.24e-04, 39 s. Call 1 of at most 8 started 23:28:20.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| state 0 max\|F\| | 9.9e-3 (8e-3 to 1.3e-2) | 9.80e-3 | hit |
+| tilted steps | 2431 (P 0.9) | 2431 | hit |
+| state 0 time | 35 s (25 to 60) | 39 s | hit |
