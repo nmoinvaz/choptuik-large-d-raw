@@ -257,3 +257,22 @@ Which way call 8 ended: floor, converged True. The chain's it_max rule was not n
 |F| by call: 3.886e-2, 1.755e-2, 2.592e-3, 1.2315e-4, 7.156e-8, 2.434e-14, 1.034e-26, 6.163e-28, 1.272e-28. c = |F_new| / |F_old|^2: 11.62, 8.42, 18.33, 4.72, 4.75, 17.45, then past the quadratic regime.
 
 The replan nh3109375cf started 17:09:42 (10 threads): the state's own plan of 2013 tilted steps became 2366 in the replan of the segment holding the valley, and the whole plan 4584 -> 5219 steps over 20 segments.
+
+## Score of the replan nh3109375cf (scored 20:43 UTC 2026-12-13, late: the replan ended 17:10:37 and the forecast above was written 15:50; read from `nh3109375cf_D3.010937_M320.log` and `.json`)
+
+The replan ended by reason tol at state 0 with no Newton call: |F| 1.272e-28, 2366 tilted steps in the valley segment (5219 in all against 4584), 55 s.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| state 0 after the replan, \|F\| | 3e-7 (1e-9 to 1e-5) | 1.272e-28 | miss, 21 orders below the range |
+| calls to reach \|F\| < 1e-26 | 3 (2 to 5) | 0 | miss |
+| line-search factor and c of call 1 | 1.0 and 5 | no call | not scored |
+| tilted steps of the new plan | about 2400 (2013 to 3500) | 2366 | hit |
+| Delta change over the replan | 3e-7 (1e-9 to 1e-5) | 0 (the npz's zh and zl are bit-equal to nh3109375c's) | miss |
+| Delta_f - Delta0 | within 1e-6, P 70% | +2.101325e-07 | hit |
+| time to the end | 5200 s (3500 to 9000) | 55 s | miss |
+
+Reading: my basis was wrong. The 2.1e-16 (D 3.015) and 6.4e-7 (D 3.011, job 6) were what a plan change did to states converged on a COARSE inherited plan; this state was converged
+on the plan of 2013 steps that already resolves the valley, and the fresh plan leaves max |F| bit for bit at 1.272284728701763e-28. A bit-equal max |F| with 19 of 20 segments changed (counted from the log line) means the maximum sits in
+the unchanged segment (segment 9 keeps 79 steps) and every changed segment is below it; the per-segment |F| are not printed, so I did not check that.
+The inherited plan at D 3.0109375 is converged to the floor, which is what the tangent_h runs start from.
