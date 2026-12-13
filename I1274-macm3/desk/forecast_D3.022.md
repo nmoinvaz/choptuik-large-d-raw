@@ -77,3 +77,20 @@ Job 1 finished (lam 7.5678930290548723581, factor 48,453 s, 11 steps; scored in 
 The late steps shrink the change by about 0.043 each (ratios 0.0436, 0.0435, 0.0434), so the correction passed 1e-15
 at step 9 and the change (at most 7.6e-15) only at step 11, and the residual ended at 1.3e-20. The exponent d ln gamma / d ln(D - 3) from D 3.035 to D 3.022 is 0.2471
 against the 0.248 used in the lam forecast.
+
+
+## Scoring of job 2 (D 3.022 M 320 `mq_D3.0220_M320`, scored 2026-12-13 18:16 UTC, from `d3022_m320/rii_m320_block` and its `.log`)
+
+| quantity | forecast (range) | measured | verdict |
+|---|---|---|---|
+| chart `|F|` before the Newton steps | 3e-12 (1e-13 to 1e-11) | 1.758e-16 | missed low (better): this state is solved to the chart |
+| control `|F|` | as job 1 (1e-9 to 1e-6) | 1.283e-06 | just above the range's top, fires |
+| `|F|` after step 1, after step 2 | 1e-19 (1e-21 to 1e-17), below 1e-24 | 2.110e-26, 8.955e-28 | step 1 missed low (better), step 2 in the bound |
+| Newton seconds per step | 2,700 (1,800 to 4,500) | 3323, 3312 | in range |
+| factor seconds | 25,000 (18,000 to 40,000) | 23268 | in range |
+| max resident set | 2.9 GB (2.3 to 3.6) | 3.55 GB; peak footprint 2.63 GB | in range, at the top |
+| lam | 7.567893, within 1e-5 of job 1 (1e-9 to 1e-3) | 7.5678925146707816, -5.144e-07 from job 1 | in range |
+| steps (tol 1e-15) | 8 (6 to 12) | 3 | missed low: sigma was 5.1e-07 from lam, and the change fell 1.0e+06 x, then 2.3e+07 x |
+| max abs M(lam)x / max abs x | 1e-20 (1e-22 to 1e-17) | 2.685e-30 | missed low (better) |
+| lam(after) - lam(before Newton) | 1e-13 (1e-15 to 1e-11) | -2.652e-20 | missed low: the first step moved Delta by 2.5e-21 |
+| total wall | 9.0 h (6.5 to 13) | 30720 s = 8.5 h | in range |

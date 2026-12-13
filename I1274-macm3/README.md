@@ -31,4 +31,6 @@ Build: venv `~/Source/venv-1274` (Python 3.14.3; uv is not installed here, so `p
   at 28 min by the order to use `--save`) and at 8259d1c4 (stopped after 2 min: the main run's first phase is the same Newton step)
 - `d3022_m384/`: D 3.022 M 384 (`I1153-dh610/rn384/rn384_D3.0220_M384.npz`): `check_mutchart` (control), `rii_m384_block` and `.log` (main
   run, `--newton 1 --compare --save --tol 1e-15`), `rn384_D3.0220_M384_newton.npz` (state after the Newton step)
+- `d3022_m320/`: D 3.022 M 320 (`I1153-dh610/march/mq_D3.0220_M320.npz`): `check_mutchart`, `rii_m320_block` and `.log` (main run,
+  `--newton 2 --compare --save --tol 1e-15`), `mq_D3.0220_M320_newton.npz` (the state after the second Newton step)
 - `desk/forecast_D3.022.md`: forecasts for both D 3.022 jobs, with the amendments written before the main run
