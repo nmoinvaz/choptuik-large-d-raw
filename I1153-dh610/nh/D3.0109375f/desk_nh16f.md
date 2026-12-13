@@ -88,3 +88,17 @@ Against the rule (J + LU not below 1969 s at 10 threads means the kernel goes ba
 
 Forecasts. Call 3 (running on venv-main at 10 threads from 10:08:57): `t` 2950 s (2800 to 3100), ends 10:58 (10:55 to 11:02); max|F| after 1.7e-03 (1.0e-03 to 2.5e-03); factor 0.125 or lower P 0.7; max|dz| 0.1 (0.03 to 0.25); the gate stops the run (|F| above 1e-03 after 3 calls) P 0.9.
 Next start if the gate stops it: h = 3.125e-5 (D 3.01096875), cubic ratio 0.425 of this start, so |F| 8.0e-04, times the 1.21 by which this build ran above the cubic: about 1.0e-03 (5e-04 to 1.6e-03).
+
+## Call 3 scored: the gate stops the run (read from the log at 10:58 UTC 13 Dec)
+Call 3 (10 threads, venv-main, alone, 10:08:57 to 10:58:20): max|F| 1.68e-03 -> **2.02e-03** (cut 0.83), factor **0.25**, max|dz| **0.362**, dDelta -7.22e-07, Delta 2.0793327372522064. Step time `t` **2950.1 s**, wall 5935 s for the three calls. The gate stopped the run: "|F| 1.7e-03 -> 2.0e-03 at call 3: the jump's stop rule (gate; min cut 0, |F| below 0.001 after 3 calls)", converged False.
+
+| quantity | forecast | read |
+|---|---|---|
+| step time t | 2950 s (2800 to 3100) | 2950.1 s, inside |
+| ends | 10:58 (10:55 to 11:02) | 10:58:20, inside |
+| max\|F\| after | 1.7e-03 (1.0e-03 to 2.5e-03) | 2.02e-03, inside |
+| factor 0.125 or lower, P 0.7 | | 0.25, missed |
+| max\|dz\| | 0.1 (0.03 to 0.25) | 0.362, missed |
+| the gate stops the run, P 0.9 | | stopped, hit |
+
+Three calls: max|F| 1.88e-03, 1.65e-03, 1.68e-03, 2.02e-03 (states 0 to 3), factors 0.125, 0.125, 0.25, max|dz| 0.615, 0.227, 0.362. No call cut max|F| by 3x, so the halving rule applies, but t5's hc of 10:10 holds the next point until mm5's weak-direction scan reports.
