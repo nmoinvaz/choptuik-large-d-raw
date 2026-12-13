@@ -38,7 +38,7 @@ The run ended at call 1 by `--min_cut 2` (reason cut, converged False, rc 1): |F
 
 | quantity | forecast | actual | verdict |
 |---|---|---|---|
-| call 1: line-search factor | 1.0 (85%) | 1.0 (the Armijo test passes on the solver's own merit, not on the full \|F\|) | hit |
+| call 1: line-search factor | 1.0 (85%) | 1.0 (Armijo accepts on the 2-norm `rnorm`, which fell by the code; the reported \|F\| is the max norm `dd_norm`, which rose) | hit |
 | call 1: cut in \|F\| | 2.15 (1.8 to 2.6; P(cut >= 2) 70%) | 0.54 | miss (the 30% case, and below the range) |
 | call 1: full max\|dz\| | 9 (6 to 14) | 9.10 | hit |
 | call 1: c = \|F1\|/\|F0\|^2 | 11.5 (8 to 15) | 47.2 | miss (4x the nh3110f run's 11.6 at the same step) |
