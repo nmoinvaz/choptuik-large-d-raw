@@ -27,3 +27,15 @@ The cg replan (8 threads) runs beside this job (10 threads), so the calls take c
 | P(the chain check says yes and the replan starts) | 0.45 | |
 
 Reading rule for the score: the replan starts only after convergence and a Delta within 1e-6 of Delta0; a gate stop or a Delta miss ends the chain with no replan (probe_stop.txt).
+
+## Launch and start scored (launched 23:03:41 UTC after cg converged 23:03:26 and its replan started; state 0 at 23:04:09, read by me at 23:04 from `run.log`)
+
+Start file `../D3.01090625cg/nh31090625cg_D3.010906_M320.npz`, 10 threads, hp rev 449a5924 (main 449a59248), A 0.00145, jac f64. Launched 23:03:41, 2 minutes before my 23:05 plan, the replan being up 15 s after cg's end.
+State 0: max |F| 1.96e-02, Delta 2.0783661505638693 (-1.27e-16 low part), 2366 tilted steps, margin 5.641e-04, min(c-x) -2.382e-03, end rel 1.45e-03, 25 s. Call 1 of at most 8 started 23:04:09.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| state 0 max\|F\| | 2.0e-2 (1.7e-2 to 2.6e-2) | 1.96e-2 | hit |
+| tilted steps | 2366 (P 0.9) | 2366 | hit |
+| margin | 5.7e-4 | 5.641e-4 | hit |
+| state 0 time | 45 s (35 to 70) | 25 s | miss, below (the replan's first 13 s plan step is not on the same cores yet) |
