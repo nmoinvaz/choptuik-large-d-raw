@@ -47,3 +47,7 @@ The log line: `junk-frozen step: 8 directions removed (sigma 2.6e-11, 2.6e-11, 8
 - Time 41 min (38..46) alone: **miss**, 7644 s = 127 min. The Jacobian took 7036 s (LU 4 s, residual 38 s). Seed 1 (10 threads) ran beside it throughout (nullvec step 10 had ended at 04:41:39). The hold forecast's 58 min alone-equivalent times the 2.0x two-job slowdown is 116 min: the run took 1.1x of that.
 - RSS 2.06 GB (the Jacobian is not held by the python process; the Rust side holds it), load 11.4.
 A and B stay unstarted on dh610 (t5 moves them). The chain's unit shows `failed` because the hold unit killed its bash with SIGKILL, as planned.
+
+## Third start, A then B alone on venv-1153 (written 12:09 UTC 13 Dec, before it; `run_junk3.sh`, unit i1153junk3, t5's hc 11:04)
+Caps 10 h each (A, B), 10 threads, nothing else on the slot; the chain waits for the A/B units. C's Jacobian at M 384 took 7036 s beside a 10-thread job; at M 320 a two-job overlap slowed each 1.4x to 3x, so the call alone is 3500 s (2800 to 5000) and one more Newton call per step costs the same.
+Forecasts: A call 1 t 3600 s (2800 to 5000). A converges within 6 calls P 0.6, within 5 P 0.45; its converged Delta equals 2.1947123741127874216 to 1e-12 given convergence P 0.9, so the check passes P 0.55. A ends after 5.0 h (3.0 to 8.0). B (the case the walk failed): converges within 6 calls P 0.4 (the removal leaves max|dz| 15 or below, P 0.9, at the first call), ends after A by 5.5 h (3.5 to 9). A call ending "line search" above tol P 0.2. A kill by the cap (10 h) P 0.1 for each.

@@ -27,3 +27,14 @@ selftest: ok
 C: lam 0.015625 (walk 0.015625), max|dz| 829.9163913 (walk 829.9163913, rel 0.0e+00), |F| after 0.004602609799 (walk 0.004602609799, rel 0.0e+00), dz_full 829.9163913235471 -> pass
 2026-12-13 06:49:16 UTC C check rc 0
 2026-12-13 06:49:16 UTC chain held before A: unit i1153junk2 stopped; A and B wait for another machine (t5)
+2026-12-13 12:08:20 UTC chain 3 start (A then B, alone)
+C: lam 0.015625 (walk 0.015625), max|dz| 829.9163913 (walk 829.9163913, rel 0.0e+00), |F| after 0.004602609799 (walk 0.004602609799, rel 0.0e+00), dz_full 829.9163913235471 -> pass
+C: lam 0.015625 (walk 0.015625), max|dz| 838.2155552 (walk 829.9163913, rel 1.0e-02), |F| after 0.004602609799 (walk 0.004602609799, rel 0.0e+00), dz_full 829.9163913235471 -> MISS
+C: lam 0.015625 (walk 0.015625), max|dz| 829.9163913 (walk 829.9163913, rel 0.0e+00), |F| after 0.004648635897 (walk 0.004602609799, rel 1.0e-02), dz_full 829.9163913235471 -> MISS
+C: lam 0.03125 (walk 0.015625), max|dz| 829.9163913 (walk 829.9163913, rel 0.0e+00), |F| after 0.004602609799 (walk 0.004602609799, rel 0.0e+00), dz_full 829.9163913235471 -> MISS
+C: lam 0.015625 (walk 0.015625), max|dz| 829.9163913 (walk 829.9163913, rel 0.0e+00), |F| after 0.004602609799 (walk 0.004602609799, rel 0.0e+00), dz_full 1659.8327826470943 -> MISS
+A: converged True (reason tol, 5 steps, |F| 1.00e-14), |Delta - stored| 0.00e+00 -> pass
+A: converged True (reason tol, 5 steps, |F| 1.00e-14), |Delta - stored| 1.00e-11 -> MISS
+A: converged False (reason tol, 5 steps, |F| 1.00e-14), |Delta - stored| 0.00e+00 -> MISS
+selftest: ok
+2026-12-13 12:08:20 UTC A start, rev fcf6368e, threads 10, timeout 36000 s
