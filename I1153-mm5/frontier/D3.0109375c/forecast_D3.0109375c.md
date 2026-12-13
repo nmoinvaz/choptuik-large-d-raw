@@ -63,3 +63,29 @@ From c = 11.6 (Newton's quadratic regime: \|F1\| = c \|F0\|^2), the next \|F\| i
 | cut under 2 (the run stops by --min_cut) | 12% | |
 | call time | 1530 s | 1300 to 1900 (ends 14:34, range 14:30 to 14:41) |
 | converged by call 8 | 70% | |
+
+## Score of the call 2 forecast (read 14:34 UTC; call 2 ended 14:33:34)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| \|F\| after call 2 | 3.6e-3 (1e-3 to 1.2e-2) | 2.592e-03 (cut 6.77) | in range |
+| line-search factor | 1.0 (0.5 to 1.0) | 1.0 | hit |
+| max\|dz\| | 4.4 (2 to 8) | 2.054 | at the low edge |
+| dDelta | -1.5e-5 (-3e-5 to +3e-6) | +2.964e-05 | wrong sign, outside range |
+| cut under 2 (stop by --min_cut) | 12% | no (6.77) | hit |
+| call time | 1530 s (1300 to 1900) | 1492 s wall, solve 1462 s, rss 2.56 GB | hit |
+
+c = \|F2\| / \|F1\|^2 = 8.42 (call 1: 11.62). Delta - Delta0 = -4.1e-07 after call 2.
+
+## Forecast for call 3 (written 14:34 UTC, call 3 started 14:33:34, before it ends)
+
+| quantity | forecast | range |
+|---|---|---|
+| \|F\| after call 3 | 5.7e-5 (c = 8.4 held) | 2e-5 to 2e-4 (c 5 to 50) |
+| c = \|F3\| / \|F2\|^2 | 8.4 | 4 to 30 |
+| line-search factor | 1.0 | 0.5 to 1.0 (a factor under 0.5: 8%) |
+| max\|dz\| | 0.06 (from the last two calls' \|dz\| against \|F\|, exponent 1.85) | 0.02 to 0.2 |
+| dDelta | +4e-7 (Delta back to Delta0) | -5e-7 to +1.5e-6 |
+| Delta - Delta0 after call 3 | within 3e-7 | 1e-6 (80%) |
+| call time | 1490 s | 1300 to 1900 (ends 14:58, range 14:55 to 15:06) |
+| calls to converge from here | 3 more (call 6) | 2 to 4 more |

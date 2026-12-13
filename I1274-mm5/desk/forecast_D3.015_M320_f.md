@@ -58,3 +58,29 @@ Why the gap is small: F585's state solves its own plan to 1.4e-22, and the fresh
 | converged by tol | yes | yes, own plan 1827 = 1827 used | hit |
 
 nh3150f state: `nh3150f_D3.0150_M320.npz`, the plan 1827 tilted steps (3218 in all). The rii half of this file is scored when that run ends.
+
+## Score of the rii (read 14:52 UTC; `D3.015_M320_f/rii_block{,.log}`, rc 0, 11:30:10 to 14:50:00)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| layout steps | 3218 | 3218 | hit |
+| chart check \|F\| on the layout | 1e-26 (1e-27 to 1e-24) | 5.135e-28 (control 4.258e-05, check and control rerun at 14:51: same values) | below the range, 2x under the low edge |
+| pivots | 2.9e-05 .. 1e3 | 2.83e-05 .. 9.50e+02 (job 4 rerun: the same) | hit |
+| factor seconds | 9600 s (7500 to 13000) | 11252 s | in range, 17% over the point |
+| peak memory | 2.8 GB (2.3 to 3.6) | 2.59 GB (max resident set size 2594013184 B) | in range |
+| steps | 3 (3 to 4) | 4 | in range, at the top |
+| step 1 change in lam | -4.4e-05 or +4.4e-05 (1e-5 to 1e-4) | -4.438e-05 | hit, sign and size (sigma 8.2355 is 4.4389e-05 above lam) |
+| seconds per step | 170 s (110 to 260) | 216, 180, 143, 144 s (mean 171) | hit |
+| whole run | 10300 s (8000 to 14000), about 11:33 to 14:25 | 11990 s, ended 14:50:00 | in range, 16% over |
+| lam | 8.2354556114722 | 8.2354556114722078074 | hit |
+| lam minus F585's lam (8.235455611472207770; job 4 rerun 8.2354556114722077698) | 1e-12 in size (1e-14 to 1e-9, 80%) | +3.756e-17 (relative 4.6e-18) | miss, below the range by 400x |
+| gamma minus F585's gamma (0.121426190265293096) | 1e-13 in size, same relative as lam | -5.5e-19 (relative 4.6e-18, the same relative as lam) | below the point, relative equality holds |
+| last \|dlam\| / lam | 1e-17 (1e-21 to 1e-15) | 5.7e-20 | in range |
+| residual max\|M(lam)x\|/max\|x\| | 1e-23 (1e-26 to 1e-19) | 5.05e-27 | below the range, 2x |
+
+What the miss says: the forecast took lam to carry the fresh plan's offset of F585's state (7e-13 in max|dz|) times a gain of 0.4
+(job 6's). The reading moved by 3.8e-17 instead, a gain of about 5e-5: at a state converged on its own plan, lam does not see the
+plan to 17 digits. Job 6's 2.4e-7 relative gap (D 3.011) is then consistent with its state's |F| of 1.4e-9 on its layout, not
+with the plan; that is one point, not a test of D 3.011's own plan. The two readings at D 3.015 (inherited 2366-step plan, fresh
+3218-step plan, each converged on its own) agree to 4.6e-18 relative. Factor and whole run ran 17 and 16% over the point: 3.50 s per plan
+step here against 2.63 s for the job 4 rerun (6217 s over 2366 steps), with lane A's 10-thread pilot and nullvec runs beside it.
