@@ -7,3 +7,5 @@ Start: `../D3.0109375c/nh3109375cf_D3.010937_M320.npz` (replanned, |F| 1.27e-28 
 Question: is the f64 LU's step wrong (first change of the GMRES large, call 1 different from c2's), or is the nonlinearity the cause (call 1 the same as c2's: max|F| 7.25e-2, max|dz| 9.10)?
 Stop rule: the gate (max|F| not below 1e-3 after 3 calls), or a call whose GMRES does not converge; then report. Delta bar 1e-6 at convergence, then the replan with --jac f64g.
 Started 19:17 UTC. Forecast: `forecast_D3.010875g.md` (written before the run).
+
+Order of t5, 19:18 UTC: let it finish call 1 only (its products, gmres_converged and changes answer whether the f64 step is off), then stop it and report. c2g covers 3.010875.

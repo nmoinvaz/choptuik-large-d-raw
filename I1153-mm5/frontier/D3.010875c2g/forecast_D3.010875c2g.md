@@ -56,3 +56,31 @@ Call 2 (started 19:16:18, 8 threads beside the 10-thread f64g run; the time per 
 | P(gate passes: max\|F\| < 1e-3 after call 3) | 0.9 | |
 | P(converges within 8 calls) | 0.55 | the weak direction at 2e-5 held the h 1.25e-4 run at 1.6e-4 |
 | time of call 2 | 32 min | 28 to 40 |
+
+## Call 2 scored (ended 19:52:10 UTC, `run.log`, read by me at 19:52), and the call 3 forecast written 19:52 UTC before call 3 ends
+
+Call 2: max |F| 1.05e-02 to 4.84e-03 (cut 2.17), lam 0.5 (the full step max|dz| 1.02 failed Armijo on the 2-norm once), dDelta +2.49e-06, Delta 2.0783679831763524 (+2.26e-06 from Delta0), 2152 s (36 min, state build 25 s).
+Linear prediction (1 - lam) F0 = 5.24e-3; actual 4.84e-3 (0.92 of it). Newton's constant at lam 0.5: |F2|/|F1|^2 = 44 (call 1: 2.0): the quadratic regime of call 1 did not carry on.
+
+| quantity | forecast | actual | score |
+|---|---|---|---|
+| call 2 max\|F\| after | 2.2e-04 (4e-5 to 2e-3) | 4.84e-03 | miss |
+| cut | 48 (5 to 260) | 2.17 | miss |
+| lam | 1 (70%) | 0.5 | miss |
+| max\|dz\| | 0.5 (0.05 to 3) | 1.02 | hit |
+| dDelta | +2e-07 (-1e-6 to +1e-6) | +2.49e-06 | miss |
+| Delta - Delta0 within 1e-6 (75%) | | +2.26e-06 | miss (not converged; the bar is at the end) |
+| time of call 2 | 32 min (28 to 40) | 36 min | hit |
+
+Call 3 (started 19:52:10, 8 threads alone on the machine now; 36 min, due about 20:28; the gate falls there):
+
+| quantity | forecast | range |
+|---|---|---|
+| call 3 max \|F\| after | 1.5e-03 | 2e-4 to 4.5e-3 |
+| cut | 3.2 | 1.1 to 24 |
+| lam | 0.5 | 1: 25%; 1/2: 30%; 1/4 or less: 45% |
+| max\|dz\| (full) | 1.0 | 0.2 to 4 |
+| dDelta | +1e-06 | -2e-6 to +4e-6 |
+| P(gate passes: max\|F\| < 1e-3 after call 3) | 0.35 | |
+| P(converges to 1e-26 within 8 calls) | 0.08 | |
+| time of call 3 | 34 min | 28 to 40 |
