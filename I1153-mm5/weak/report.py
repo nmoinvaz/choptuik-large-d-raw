@@ -51,6 +51,18 @@ def main():
         sig = " ".join(f"{v['sigma']:.3e}" for v in r["vectors"])
         w(f"| {s} | {r['D']} | {r['F']:.1e} | {r['piv_max']:.1f} | {r['t_jac']:.0f} | {r['t_lu']:.0f} | {sig} | "
           f"{max(v['resid'] for v in r['vectors']):.1e} |")
+    w("\n## Convergence of the subspace iteration: relative change of each sigma over the last iteration (its 5 to 6)\n")
+    w("A Ritz value only falls as the iteration goes on, so a sigma that still changes by more than 1% is an upper bound.\n")
+    w("| state | sigma_1 | sigma_2 | sigma_3 | sigma_4 | sigma_5 | sigma_6 | not converged (> 1%) |")
+    w("|---|---|---|---|---|---|---|---|")
+    for s in ORDER:
+        r = recs[s]
+        if r is None or len(r["sigma_history"]) < 2:
+            continue
+        h0, h1 = r["sigma_history"][-2], r["sigma_history"][-1]
+        ch = [abs(a_ - b_) / b_ for a_, b_ in zip(h0, h1)]
+        bad = ", ".join(f"sigma_{i + 1}" for i, c in enumerate(ch) if c > 0.01) or "none"
+        w(f"| {s} | " + " | ".join(f"{c:.1e}" for c in ch) + f" | {bad} |")
     w("\n## Vectors: top right block, its band fractions (k/M bands " + "; ".join(next(r for r in recs.values() if r)["bands"]) +
       "), the vector's Delta share, and its share of the step's norm squared\n")
     for s in ORDER:

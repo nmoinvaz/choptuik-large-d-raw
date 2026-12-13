@@ -9,7 +9,22 @@
 | nh31125f | 3.01125 | 5.6e-28 | 17.3 | 1420 | 47 | 7.578e-07 9.687e-07 9.728e-07 1.189e-06 1.190e-06 1.484e-06 | 2.3e-16 |
 | nh3110f | 3.011 | 4.5e-28 | 27.8 | 1297 | 66 | 7.361e-07 9.829e-07 9.847e-07 1.233e-06 1.274e-06 1.562e-06 | 7.2e-17 |
 | nh3109375fs | 3.0109375 | 1.9e-03 | 27.7 | 1364 | 60 | 7.306e-07 9.965e-07 9.983e-07 1.315e-06 1.324e-06 1.519e-06 | 2.3e-16 |
-| nh31075fs | not run | | | | | | |
+| nh31075fs | 3.01075 | 9.8e-03 | 19.9 | 1433 | 60 | 7.128e-07 1.062e-06 1.074e-06 1.302e-06 1.320e-06 1.514e-06 | 8.8e-17 |
+
+## Convergence of the subspace iteration: relative change of each sigma over the last iteration (its 5 to 6)
+
+A Ritz value only falls as the iteration goes on, so a sigma that still changes by more than 1% is an upper bound.
+
+| state | sigma_1 | sigma_2 | sigma_3 | sigma_4 | sigma_5 | sigma_6 | not converged (> 1%) |
+|---|---|---|---|---|---|---|---|
+| nh_D3.0200 | 2.0e-06 | 5.0e-07 | 5.9e-06 | 9.7e-04 | 3.4e-04 | 8.2e-02 | sigma_6 |
+| nh3145hr | 2.1e-05 | 2.7e-06 | 7.8e-04 | 4.9e-04 | 2.6e-03 | 1.3e-02 | sigma_6 |
+| nh3120f | 9.2e-05 | 3.1e-04 | 6.7e-05 | 1.2e-03 | 1.5e-02 | 9.4e-04 | sigma_5 |
+| nh3115f | 1.1e-05 | 1.3e-04 | 1.5e-05 | 3.0e-04 | 2.9e-03 | 7.7e-04 | none |
+| nh31125f | 7.6e-07 | 1.7e-06 | 2.6e-04 | 3.8e-04 | 2.6e-03 | 1.8e-02 | sigma_6 |
+| nh3110f | 3.7e-06 | 5.5e-04 | 1.0e-05 | 1.8e-04 | 4.2e-02 | 1.2e-03 | sigma_5 |
+| nh3109375fs | 3.7e-07 | 7.8e-05 | 2.0e-05 | 4.1e-03 | 7.2e-03 | 7.0e-03 | none |
+| nh31075fs | 6.4e-08 | 1.7e-05 | 4.9e-04 | 3.8e-04 | 5.0e-03 | 5.3e-04 | none |
 
 ## Vectors: top right block, its band fractions (k/M bands 0-0.5; 0.5-0.8; 0.8-0.9; 0.9-0.95; 0.95-1), the vector's Delta share, and its share of the step's norm squared
 
@@ -90,6 +105,17 @@
 | 5 | 1.324e-06 | centre f0 (1.00) | 0.00 0.04 0.34 0.20 0.42 | 0.00 0.06 0.12 0.18 0.63 | 7.7e-17 | 8.8e-09 | 0.000 |
 | 6 | 1.519e-06 | centre f0 (1.00) | 0.00 0.09 0.33 0.24 0.34 | 0.00 0.07 0.15 0.29 0.48 | 7.7e-14 | 2.8e-07 | 0.045 |
 
+### nh31075fs (D 3.01075), step |dz| 1.05e+01, 0.0503 of it along the six
+
+| i | sigma | top block (share) | band totals right | band totals left | Delta share right | \|Delta component\| | step share |
+|---|---|---|---|---|---|---|---|
+| 1 | 7.128e-07 | centre f0 (1.00) | 0.90 0.09 0.00 0.00 0.00 | 1.00 0.00 0.00 0.00 0.00 | 2.7e-11 | 5.1e-06 | 0.004 |
+| 2 | 1.062e-06 | centre f0 (1.00) | 0.00 0.03 0.06 0.20 0.70 | 0.00 0.03 0.07 0.10 0.79 | 2.1e-15 | 4.6e-08 | 0.002 |
+| 3 | 1.074e-06 | centre f0 (1.00) | 0.00 0.03 0.06 0.22 0.69 | 0.00 0.04 0.08 0.11 0.77 | 1.6e-15 | 4.0e-08 | 0.000 |
+| 4 | 1.302e-06 | centre f0 (1.00) | 0.00 0.10 0.16 0.39 0.35 | 0.00 0.05 0.11 0.40 0.43 | 1.9e-14 | 1.4e-07 | 0.003 |
+| 5 | 1.320e-06 | centre f0 (1.00) | 0.00 0.07 0.14 0.44 0.35 | 0.00 0.06 0.11 0.41 0.42 | 7.8e-14 | 2.8e-07 | 0.036 |
+| 6 | 1.514e-06 | centre f0 (1.00) | 0.00 0.14 0.33 0.36 0.17 | 0.00 0.02 0.12 0.25 0.60 | 7.3e-15 | 8.6e-08 | 0.005 |
+
 ## The step dz = -J^-1 F split along the six right vectors (the six's share is of |dz|^2)
 
 | state | D | \|F\| | max\|dz\| | \|dz\| | share along the six | max\|part along the six\| | max\|rest\| | dz Delta | part Delta | rest Delta (dz - part) | part / dz in Delta |
@@ -101,6 +127,7 @@
 | nh31125f | 3.01125 | 5.6e-28 | 8.27e-26 | 3.38e-25 | 0.4461 | n/a | 5.94e-26 | n/a | n/a | n/a | n/a |
 | nh3110f | 3.011 | 4.5e-28 | 7.39e-26 | 2.90e-25 | 0.0460 | n/a | 7.39e-26 | n/a | n/a | n/a | n/a |
 | nh3109375fs | 3.0109375 | 1.9e-03 | 6.15e-01 | 2.68e+00 | 0.0910 | 2.76e-01 | 5.73e-01 | 1.04e-06 | -8.82e-07 | 1.93e-06 | -0.85 |
+| nh31075fs | 3.01075 | 9.8e-03 | 2.12e+00 | 1.05e+01 | 0.0503 | 8.27e-01 | 1.84e+00 | -1.56e-05 | -4.11e-06 | -1.15e-05 | 0.26 |
 
 ## The two families against D (converged states; low-k: bands 0-0.8 hold >= 0.9 of the right vector; high-k: the rest)
 
