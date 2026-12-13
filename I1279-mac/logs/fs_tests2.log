@@ -1,0 +1,88 @@
+   Compiling hpkernel v0.1.0 (<scratch>/hp-wsum/hp)
+    Finished `release-dev` profile [optimized] target(s) in 2m 36s
+     Running unittests src/lib.rs (target/release-dev/build/hpkernel/7be9702e3c9c4e7a/out/_hpkernel-7be9702e3c9c4e7a)
+
+running 73 tests
+test fill_bench::bench_fill ... ignored
+test freeze_tests::freeze_projector_is_recognized ... ok
+test freeze_tests::freeze_jvp_matches_dd_jacobian ... ok
+test jvp_tests::jvp_matches_dd_jacobian ... ok
+test cols_tests::cols_coeffs_bitwise ... ok
+test freeze_tests::freeze_hdd_block_rows_are_dd ... ok
+test jvp_tests::halpha_control_bitwise_on_rounding_only ... ok
+test jvp_tests::hdd_block_rows_are_dd ... ok
+test mode_tests::mode_matrix_at_rate_zero_is_the_jacobian_block ... ok
+test mode_tests::mode_jvp_is_the_matrix_times_v ... ok
+test jac_sub::tests::residual_sub_bitwise ... ok
+test mode_tests::mode_c_at_a_complex_rate_agrees_across_precisions ... ok
+test mode_tests::mode_c_conjugate_rate_is_the_conjugate_matrix ... ok
+test model::bench::bench_jac ... ignored
+test plan_auto::tests::bench_step_cost ... ignored
+test plan_auto::tests::jac_o_plans ... ignored
+test plan_auto::tests::plan_orders ... ignored
+test mode_tests::mode_matrix_complex_rate_is_analytic ... ok
+test mode_tests::mode_c_octo_is_analytic ... ok
+test plan_auto::tests::planted_choice_is_least_cost ... ok
+test mode_tests::mode_matrix_real_dd_is_the_real_part ... ok
+test mode_tests::mode_staircase_solves_like_dense ... ok
+test prec_tests::od::bench_oseries_by_order ... ignored
+test plan_auto::tests::planted_paths_meet_exact_states ... ok
+test jac_sub::tests::jacobian_sub_bitwise ... ok
+test plan_auto::tests::planted_steps_equal_truth ... ok
+test mode_tests::mode_matrix_real_rate_agrees_across_precisions ... ok
+test plan_auto::tests::planted_choice_control_invert ... ok
+test mode_tests::mode_c_at_a_real_rate_is_the_real_matrix ... ok
+test prec_tests::od::ojacobian_tangents_bitwise ... ok
+test mode_tests::mode_c_octo_lu_solves ... ok
+test plan_auto::tests::planted_steps_control_n ... ok
+test cols_tests::cols_jacobian_bitwise ... ok
+test prec_tests::od::osolve_refinement_converged ... ok
+test prec_tests::od::osolve_agrees_with_quad_double ... ok
+test prec_tests::qd::qsolve_agrees_with_double_double ... ok
+test prec_tests::od::osolve_jacobian_matches_differences ... ok
+test prec_tests::qd::qsolve_jet_agrees_with_double_double_jet ... ok
+test prec_tests::qd::qsolve_jacobian_matches_differences ... ok
+test prec_tests::qd::qsolve_jet_sums_to_the_residual ... ok
+test prec_tests::qd::qsolve_jet_resolves_sub_double_double_changes ... ok
+test prec_tests::od::osolve_jet_resolves_sub_quad_double_changes ... ok
+test prec_tests::qd::qsolve_refinement_converged ... ok
+test qd_residual::bench_qd_residual ... ignored
+test prec_tests::od::osolve_jet_sums_to_the_residual ... ok
+test qd_residual::qv_lane_blocks_agree ... ok
+test recip_tests::recip_planted_value ... ok
+test recip_tests::recip_residual_lanes ... ok
+test recip_tests::recip_lanes_exact ... ok
+test recip_tests::recip_two_pi_parts ... ok
+test split_tests::bench_split ... ignored
+test prec_tests::qd::qsolve_resolves_sub_double_double_changes ... ok
+test split_tests::split_file ... ignored
+test prec_tests::qd::qsolve_newton_converges ... ok
+test split_tests::split_rel_non_finite ... ok
+test split_tests::split_inputs_hash ... ok
+test prec_tests::od::osolve_newton_converges ... ok
+test tilt_tests::tilt_chart ... ok
+test tilt_tests::tilt_h0 ... ok
+test tilt_tests::tilt_hp_check ... ok
+test tilt_tests::tilt_hp_mapped ... ok
+test tilt_tests::tilt_inward ... ok
+test tilt_tests::tilt_scan ... ignored
+test tilt_tests::tilt_untouched ... ok
+test prec_tests::od::osolve_resolves_sub_quad_double_changes ... ok
+test split_tests::split_xplat ... ok
+test prec_tests::od::ojet_lanes_bitwise has been running for over 60 seconds
+test prec_tests::od::oseries_by_order_bitwise has been running for over 60 seconds
+test prec_tests::od::oseries_by_order_threads_bitwise has been running for over 60 seconds
+test prec_tests::od::oseries_tangent_accuracy has been running for over 60 seconds
+test recip_tests::recip_series_forms has been running for over 60 seconds
+test split_tests::split_fast_accuracy has been running for over 60 seconds
+test split_tests::split_series_accuracy has been running for over 60 seconds
+test recip_tests::recip_series_forms ... ok
+test prec_tests::od::oseries_by_order_bitwise ... ok
+test split_tests::split_series_accuracy ... ok
+test prec_tests::od::oseries_tangent_accuracy ... ok
+test split_tests::split_fast_accuracy ... ok
+test prec_tests::od::oseries_by_order_threads_bitwise ... ok
+test prec_tests::od::ojet_lanes_bitwise ... ok
+
+test result: ok. 63 passed; 0 failed; 10 ignored; 0 measured; 0 filtered out; finished in 300.73s
+

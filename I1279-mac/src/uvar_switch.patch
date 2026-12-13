@@ -1,0 +1,88 @@
+diff --git a/hp/src/form_s.rs b/hp/src/form_s.rs
+index 2ba1acf92..78af96096 100644
+--- a/hp/src/form_s.rs
++++ b/hp/src/form_s.rs
+@@ -515,6 +515,10 @@ pub fn horizon_series_s<T: Lane, const B: usize>(ctx: &Ctx<B>, de: &DMat<B>, pre
+         }
+     };
+     // ww and zc are the scaled coefficients of x (x - c) and x (x + c) (model::horizon_series's)
++    let uvar: u32 = std::env::var("HP_FS_UVAR").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
++    let mut wr = vec![z; len];
++    let mut zr = vec![z; len];
++    let mut cpm_k = z;
+     ww[0] = wfun(&cc, 0);
+     zc[0] = zfun(&cc, 0);
+     let izc0 = one / zc[0];
+@@ -525,10 +529,17 @@ pub fn horizon_series_s<T: Lane, const B: usize>(ctx: &Ctx<B>, de: &DMat<B>, pre
+         // x q = (x - c) p^2 + (x + c) m^2 = x (p^2 + m^2) + c (m^2 - p^2), x = 1 - u: q_kk = s_kk + sigma q_(kk-1)
+         // in the scaled variable; p^2 is zero at order kk, which (x - c)_0 = 0 leaves out
+         dq[kk] = m2[kk] - p2[kk];
+-        let mut s = (p2[kk] + m2[kk]) + cs(&cc, &dq, kk);
+-        if kk > 0 {
+-            s = s - (p2[kk - 1] + m2[kk - 1]).mul_pwr2(sig);
+-        }
++        let s = if uvar & 1 != 0 {
++            wr[kk] = wfun(&cc, kk);
++            zr[kk] = zfun(&cc, kk);
++            cs(&wr, &p2, kk) + cs(&zr, &m2, kk)
++        } else {
++            let mut s = (p2[kk] + m2[kk]) + cs(&cc, &dq, kk);
++            if kk > 0 {
++                s = s - (p2[kk - 1] + m2[kk - 1]).mul_pwr2(sig);
++            }
++            s
++        };
+         qs[kk] = if kk > 0 { s + qs[kk - 1].mul_pwr2(sig) } else { s };
+         if kk == 0 {
+             kap = (-qs[0]).addp(-n1);
+@@ -547,16 +558,27 @@ pub fn horizon_series_s<T: Lane, const B: usize>(ctx: &Ctx<B>, de: &DMat<B>, pre
+         pd[kk] = pp[kk] - mm[kk];
+         vs[kk] = vv[kk] + cc[kk];
+         vd[kk] = vv[kk] - cc[kk].mulp(n1);
+-        let (s, d) = (cs(&vs, &pd, kk), cs(&vd, &pm, kk));
+-        let (rs, ms) = ((s + d).mul_pwr2(0.5), (s - d).mul_pwr2(0.5));
++        let (rs, ms) = if uvar & 12 != 0 {
++            (z, z)
++        } else {
++            let (s, d) = (cs(&vs, &pd, kk), cs(&vd, &pm, kk));
++            ((s + d).mul_pwr2(0.5), (s - d).mul_pwr2(0.5))
++        };
+         let wpu = cs_w(&pp, &ww, kk + 1, 0, kk, |i| i as f64).mul_pwr2(isig);
+         let tau = if kk >= 1 { -dp[kk - 1].mul_pwr2(sig) } else { z };
+-        let r = (tau - wpu) + rs;
++        let r = if uvar & 4 != 0 {
++            (((tau - wpu) + cs(&vv, &pp, kk)) + cs(&cc, &pp, kk)) - cs(&cc, &pm, kk).mulp(nh)
++        } else if uvar & 8 != 0 {
++            cpm_k = cs(&cc, &pm, kk);
++            ((tau - wpu) + cs(&vs, &pp, kk)) - cpm_k.mulp(nh)
++        } else {
++            (tau - wpu) + rs
++        };
+         let c1 = cc[1].mul_pwr2(isig);
+         let kappa = ((c1 + one).mulf(kf) + c1 + one).addp(-nh);
+         pp[kk] = psolve(ctx, &prep.h, kk, &kappa, &(-r), omega);
+         dp[kk] = crate::model::dtau(ctx, &pp[kk], omega, &rate);
+-        p2[kk] = cs_sq(&pp, kk);
++        p2[kk] = if uvar & 2 != 0 { cs(&pp, &pp, kk) } else { cs_sq(&pp, kk) };
+         pm[kk] = pp[kk] + mm[kk];
+         pd[kk] = pp[kk] - mm[kk];
+         dq[kk] = m2[kk] - p2[kk];
+@@ -567,10 +589,16 @@ pub fn horizon_series_s<T: Lane, const B: usize>(ctx: &Ctx<B>, de: &DMat<B>, pre
+         let tau = if kk >= 1 { dm[kk] - dm[kk - 1].mul_pwr2(sig) } else { dm[kk] };
+         let zmu = cs_w(&mm, &zc, kk + 1, 0, kk, |i| i as f64).mul_pwr2(isig);
+         // c (p + m) gains c_0 p_kk, with c_0 = 1, now that p_kk is solved
+-        let rest = ((tau - zmu) + ms) + pp[kk].mulp(nh);
++        let rest = if uvar & 4 != 0 {
++            (((tau - zmu) - cs(&vv, &mm, kk)) - cs(&cc, &mm, kk)) + cs(&cc, &pm, kk).mulp(nh)
++        } else if uvar & 8 != 0 {
++            ((tau - zmu) - cs(&vs, &mm, kk)) + (cpm_k + pp[kk]).mulp(nh)
++        } else {
++            ((tau - zmu) + ms) + pp[kk].mulp(nh)
++        };
+         mm[kk + 1] = mul_recip(ctx, rest * izc0, kk + 1).mul_pwr2(sig);
+         dm[kk + 1] = crate::model::dtau(ctx, &mm[kk + 1], omega, &rate);
+-        m2[kk + 1] = cs_sq(&mm, kk + 1);
++        m2[kk + 1] = if uvar & 2 != 0 { cs(&mm, &mm, kk + 1) } else { cs_sq(&mm, kk + 1) };
+     }
+     pp.truncate(last + 1);
+     mm.truncate(last + 1);
