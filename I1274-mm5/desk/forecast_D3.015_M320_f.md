@@ -80,7 +80,8 @@ nh3150f state: `nh3150f_D3.0150_M320.npz`, the plan 1827 tilted steps (3218 in a
 
 What the miss says: the forecast took lam to carry the fresh plan's offset of F585's state (7e-13 in max|dz|) times a gain of 0.4
 (job 6's). The reading moved by 3.8e-17 instead, a gain of about 5e-5: at a state converged on its own plan, lam does not see the
-plan to 17 digits. Job 6's 2.4e-7 relative gap (D 3.011) is then consistent with its state's |F| of 1.4e-9 on its layout, not
-with the plan; that is one point, not a test of D 3.011's own plan. The two readings at D 3.015 (inherited 2366-step plan, fresh
-3218-step plan, each converged on its own) agree to 4.6e-18 relative. Factor and whole run ran 17 and 16% over the point: 3.50 s per plan
-step here against 2.63 s for the job 4 rerun (6217 s over 2366 steps), with lane A's 10-thread pilot and nullvec runs beside it.
+plan to 17 digits, at this D. The two readings at D 3.015 (inherited 2366-step plan, fresh 3218-step plan, each converged on its own)
+agree to 4.6e-18 relative. This does not separate the two causes of job 6's 2.4e-7 relative gap at D 3.011 (state |F| of 1.4e-9 on
+its inherited layout, or the plan): there the plan change alone left |F| at 6.4e-7, against 2.1e-16 here, 3e9 times more (t5, 14:54
+UTC). Factor and whole run ran 17 and 16% over the point: 3.50 s per plan step here against 2.63 s for the job 4 rerun (6217 s over 2366
+steps), with lane A's 10-thread pilot and nullvec runs beside it.
