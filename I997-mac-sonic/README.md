@@ -28,3 +28,11 @@ node; ecker_gap.py: the Vienna group's data). Note: notes/LOW_D_SONIC.md on that
   3.04375; 4: replanned, diverged; 5: plan split after the Jacobian, diverged; 6: plan split before the Jacobian, D 3.045
   passed, chord stalled at 3.04375 near |F| 1e-8). `states/`: the D 3.045 solution (attempt 3), the warp phi and the
   band Jacobian at 3.045. `plancheck.py/.log`: hp's residual blocks at that solution on the stored and split plans.
+- `real/real.{jsonl,log}`: the M 320 run of 2026-11-21 23:32-00:48 UTC on 15 nodes (plan split twice, 3768 steps):
+  D 3.045 started from hp's |F| 1.8e-22, and D 3.04375 did not converge in 60 iterations (exit 1).
+- `real128/`: the march at M 128 (the D 3.045 state resampled, 6 nodes dropped) at D 3.045, 3.044, 3.0435, ..., 3.040
+  with the designed warp (`run128.sh`, `run128_cont.sh`; `m128_design*.{jsonl,log}`), its states and warp in
+  `states_design/`, and the control on hp's own curves (`run128_control.sh`, `--warp none`, `m128_none.*`) from the
+  warped D 3.0435 solution, which did not converge at 3.0435 in 16 iterations. `m128_summary.txt`: Delta and min(c - x)
+  per D; min(c - x) changes sign between D 3.043 and 3.0435. These files were copied from the run's worktree on
+  2026-12-13, where they had stayed unpushed.

@@ -1,0 +1,151 @@
+start 2026-11-22 00:55:54 UTC
+[     0.0s] hpkernel /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/afb99455-a815-419f-becf-38b07aee7d3a/scratchpad/i1043/site/hpkernel/__init__.py
+[    52.5s] renoded to 15 nodes [0.000157, 0.000625, 0.00125, 0.0025, 0.005, 0.01, 0.02, 0.05, 0.1, 0.23, 0.4, 0.6, 0.8, 0.95, 0.975]; plan steps 2609
+[    53.3s] resampled the start and history states to M 128 (trigonometric interpolation, hpkernel.driver.resample_z)
+[    59.0s] start D 3.045 M 128 K 15 L 8193: hp |F| 7.451e-03, Delta 2.4464747275328005
+[    64.9s] warp designed at D 3.045: unwarped band 6653 steps, g* min 1.0599e-04, max|phi| 1.581e-04
+[    64.9s] Jacobian at D 3.045: hp's f64 Jacobian, its band rows replaced by the warped band's (forward differences)
+[   161.1s]   hp Jacobian (short band plan): 95s, 0.54 GB
+[   292.7s]   band Jacobian: 131s ({'band_steps': 1446, 'min_gp': 0.0014775625969001348, 'min_gm': 0.02235648794712311, 'min_c_minus_x': 0.00010598954917123357})
+[   298.8s]   LU: 6s, |u_kk| 2.293e-03..1.659e+01
+[   298.8s]   Jacobian and LU: 234s
+[   301.4s]   D 3.045 it 0: |F| 7.451e-03 (band rows 8.749e-04), dDelta +4.619e-05, band {'band_steps': 1446, 'min_gp': 0.0014775625969001348, 'min_gm': 0.02235648794712311, 'min_c_minus_x': 0.00010598954917123357}
+[   303.1s]   D 3.045 it 1: |F| 7.393e-05 (band rows 3.321e-05), dDelta -1.148e-05, band {'band_steps': 1446, 'min_gp': 0.0014772424957351738, 'min_gm': 0.022356159936636345, 'min_c_minus_x': 0.00010578201291913149}
+[   303.1s]   D 3.045: Jacobian again at iteration 2
+[   390.7s]   hp Jacobian (short band plan): 88s, 0.54 GB
+[   506.5s]   band Jacobian: 115s ({'band_steps': 1446, 'min_gp': 0.0014774169305456703, 'min_gm': 0.022356248872244217, 'min_c_minus_x': 0.00010597821818920071})
+[   509.1s]   LU: 3s, |u_kk| 2.408e-03..1.702e+01
+[   511.5s]   D 3.045 it 2: |F| 7.751e-06 (band rows 2.638e-06), dDelta -9.910e-09, band {'band_steps': 1446, 'min_gp': 0.0014774169305456703, 'min_gm': 0.022356248872244217, 'min_c_minus_x': 0.00010597821818920071}
+[   513.7s]   D 3.045 it 3: |F| 3.384e-11 (band rows 3.384e-11), dDelta +6.542e-12, band {'band_steps': 1446, 'min_gp': 0.0014774170094397727, 'min_gm': 0.02235624899362807, 'min_c_minus_x': 0.0001059782238021674}
+[   513.7s]   D 3.045: Jacobian again at iteration 4
+[   594.6s]   hp Jacobian (short band plan): 81s, 0.54 GB
+[   705.7s]   band Jacobian: 110s ({'band_steps': 1446, 'min_gp': 0.001477417008952227, 'min_gm': 0.02235624899312134, 'min_c_minus_x': 0.00010597822348284297})
+[   710.6s]   LU: 5s, |u_kk| 2.403e-03..1.702e+01
+[   712.4s]   D 3.045 it 4: |F| 2.898e-13 (band rows 1.663e-13), dDelta +9.392e-15, band {'band_steps': 1446, 'min_gp': 0.001477417008952227, 'min_gm': 0.02235624899312134, 'min_c_minus_x': 0.00010597822348284297}
+[   712.4s] D 3.045: converged True its 5 Delta 2.4465094332380315 band {'band_steps': 1446, 'min_gp': 0.001477417008952227, 'min_gm': 0.02235624899312134, 'min_c_minus_x': 0.00010597822348284297}
+[   713.0s]   D 3.044: Jacobian at the start of this D
+[   795.9s]   hp Jacobian (short band plan): 83s, 0.54 GB
+[   910.0s]   band Jacobian: 113s ({'band_steps': 1494, 'min_gp': 0.0013847564201129015, 'min_gm': 0.02223241097657925, 'min_c_minus_x': 4.969376573773186e-05})
+[   912.4s]   LU: 2s, |u_kk| 2.372e-03..1.514e+01
+[   914.1s]   D 3.044 it 0: |F| 6.983e-03 (band rows 7.951e-04), dDelta +5.128e-05, band {'band_steps': 1494, 'min_gp': 0.0013847564201129136, 'min_gm': 0.02223241097657925, 'min_c_minus_x': 4.969376573780125e-05}
+[   915.7s]   D 3.044 it 1: |F| 8.179e-05 (band rows 3.759e-05), dDelta -1.295e-05, band {'band_steps': 1494, 'min_gp': 0.001384381376506295, 'min_gm': 0.022232051014287293, 'min_c_minus_x': 4.936736095544243e-05}
+[   915.7s]   D 3.044: Jacobian again at iteration 2
+[   996.3s]   hp Jacobian (short band plan): 81s, 0.54 GB
+[  1121.0s]   band Jacobian: 124s ({'band_steps': 1494, 'min_gp': 0.0013845772071369319, 'min_gm': 0.022232152858508845, 'min_c_minus_x': 4.958644253743108e-05})
+[  1123.2s]   LU: 2s, |u_kk| 2.458e-03..1.105e+01
+[  1125.4s]   D 3.044 it 2: |F| 8.695e-06 (band rows 3.109e-06), dDelta -1.197e-08, band {'band_steps': 1494, 'min_gp': 0.0013845772071369319, 'min_gm': 0.022232152858508845, 'min_c_minus_x': 4.958644253743108e-05}
+[  1127.3s]   D 3.044 it 3: |F| 5.266e-11 (band rows 3.009e-11), dDelta +1.947e-12, band {'band_steps': 1494, 'min_gp': 0.0013845771958049238, 'min_gm': 0.02223215290162772, 'min_c_minus_x': 4.958646331763676e-05}
+[  1127.3s]   D 3.044: Jacobian again at iteration 4
+[  1210.4s]   hp Jacobian (short band plan): 83s, 0.54 GB
+[  1325.5s]   band Jacobian: 114s ({'band_steps': 1494, 'min_gp': 0.0013845771953105717, 'min_gm': 0.022232152901262264, 'min_c_minus_x': 4.958646311218999e-05})
+[  1327.6s]   LU: 2s, |u_kk| 2.271e-03..1.105e+01
+[  1329.4s]   D 3.044 it 4: |F| 2.350e-13 (band rows 1.190e-13), dDelta +1.170e-14, band {'band_steps': 1494, 'min_gp': 0.0013845771953105717, 'min_gm': 0.022232152901262264, 'min_c_minus_x': 4.958646311218999e-05}
+[  1329.4s] D 3.044: converged True its 5 Delta 2.4385141556245529 band {'band_steps': 1494, 'min_gp': 0.0013845771953105717, 'min_gm': 0.022232152901262264, 'min_c_minus_x': 4.958646311218999e-05}
+[  1329.8s]   D 3.0435: Jacobian at the start of this D
+[  1411.1s]   hp Jacobian (short band plan): 81s, 0.54 GB
+[  1547.8s]   band Jacobian: 136s ({'band_steps': 1520, 'min_gp': 0.001338211942619144, 'min_gm': 0.022170194788548876, 'min_c_minus_x': 2.144681730593956e-05})
+[  1550.3s]   LU: 2s, |u_kk| 2.521e-03..1.334e+01
+[  1552.6s]   D 3.0435 it 0: |F| 7.114e-03 (band rows 8.163e-04), dDelta +5.408e-05, band {'band_steps': 1520, 'min_gp': 0.0013382119426191075, 'min_gm': 0.022170194788548876, 'min_c_minus_x': 2.1446817305920476e-05}
+[  1554.4s]   D 3.0435 it 1: |F| 8.774e-05 (band rows 3.918e-05), dDelta -1.380e-05, band {'band_steps': 1520, 'min_gp': 0.0013378304041074996, 'min_gm': 0.022169813514044366, 'min_c_minus_x': 2.106190521633175e-05}
+[  1554.4s]   D 3.0435: Jacobian again at iteration 2
+[  1630.9s]   hp Jacobian (short band plan): 76s, 0.54 GB
+[  1744.3s]   band Jacobian: 113s ({'band_steps': 1520, 'min_gp': 0.0013380328475411836, 'min_gm': 0.022169922691408748, 'min_c_minus_x': 2.1294885171278116e-05})
+[  1746.4s]   LU: 2s, |u_kk| 2.238e-03..1.397e+01
+[  1748.0s]   D 3.0435 it 2: |F| 9.508e-06 (band rows 3.317e-06), dDelta -1.294e-08, band {'band_steps': 1520, 'min_gp': 0.0013380328475411836, 'min_gm': 0.022169922691408748, 'min_c_minus_x': 2.1294885171278116e-05}
+[  1749.9s]   D 3.0435 it 3: |F| 6.358e-11 (band rows 5.158e-11), dDelta +2.635e-12, band {'band_steps': 1520, 'min_gp': 0.0013380329543521063, 'min_gm': 0.02216992270792993, 'min_c_minus_x': 2.129493136347055e-05}
+[  1749.9s]   D 3.0435: Jacobian again at iteration 4
+[  1837.0s]   hp Jacobian (short band plan): 87s, 0.54 GB
+[  1963.7s]   band Jacobian: 126s ({'band_steps': 1520, 'min_gp': 0.0013380329540025168, 'min_gm': 0.022169922707566174, 'min_c_minus_x': 2.1294931209735884e-05})
+[  1965.9s]   LU: 2s, |u_kk| 2.241e-03..1.397e+01
+[  1967.5s]   D 3.0435 it 4: |F| 1.606e-13 (band rows 8.527e-14), dDelta +1.015e-14, band {'band_steps': 1520, 'min_gp': 0.0013380329540025168, 'min_gm': 0.022169922707566174, 'min_c_minus_x': 2.1294931209735884e-05}
+[  1967.5s] D 3.0435: converged True its 5 Delta 2.4344757651442626 band {'band_steps': 1520, 'min_gp': 0.0013380329540025168, 'min_gm': 0.022169922707566174, 'min_c_minus_x': 2.1294931209735884e-05}
+[  1968.0s]   D 3.043: Jacobian at the start of this D
+[  2049.7s]   hp Jacobian (short band plan): 82s, 0.54 GB
+[  2163.9s]   band Jacobian: 113s ({'band_steps': 1551, 'min_gp': 0.0012875765376904808, 'min_gm': 0.022104865428586355, 'min_c_minus_x': -5.227385413131974e-06})
+[  2167.3s]   LU: 3s, |u_kk| 1.497e-03..1.553e+01
+[  2169.8s]   D 3.043 it 0: |F| 7.334e-02 (band rows 8.981e-03), dDelta +9.858e-04, band {'band_steps': 1551, 'min_gp': 0.0012875765376905034, 'min_gm': 0.022104865428586355, 'min_c_minus_x': -5.227385413190955e-06}
+[  2172.3s]   D 3.043 it 1: |F| 1.094e-02 (band rows 4.423e-03), dDelta -1.323e-03, band {'band_steps': 1551, 'min_gp': 0.001269122660133864, 'min_gm': 0.022096641646233116, 'min_c_minus_x': -3.026691381729195e-05}
+[  2172.3s]   D 3.043: Jacobian again at iteration 2
+[  2252.7s]   hp Jacobian (short band plan): 80s, 0.54 GB
+[  2379.5s]   band Jacobian: 126s ({'band_steps': 1551, 'min_gp': 0.0012884831826334804, 'min_gm': 0.022107617877086948, 'min_c_minus_x': -8.13108366188621e-06})
+[  2384.1s]   LU: 5s, |u_kk| 3.709e-04..1.457e+01
+[  2386.0s]   D 3.043 it 2: |F| 9.446e-03 (band rows 3.391e-03), dDelta -6.691e-05, band {'band_steps': 1551, 'min_gp': 0.0012884831826334804, 'min_gm': 0.022107617877086948, 'min_c_minus_x': -8.13108366188621e-06}
+[  2387.6s]   D 3.043 it 3: |F| 3.175e-04 (band rows 3.175e-04), dDelta +3.151e-06, band {'band_steps': 1551, 'min_gp': 0.0012890163487533448, 'min_gm': 0.022107822904450167, 'min_c_minus_x': -6.870737428705739e-06}
+[  2387.6s]   D 3.043: Jacobian again at iteration 4
+[  2465.4s]   hp Jacobian (short band plan): 78s, 0.54 GB
+[  2584.3s]   band Jacobian: 118s ({'band_steps': 1551, 'min_gp': 0.0012888198697013817, 'min_gm': 0.02210760967104782, 'min_c_minus_x': -7.057228035662819e-06})
+[  2586.3s]   LU: 2s, |u_kk| 1.471e-03..1.277e+01
+[  2588.0s]   D 3.043 it 4: |F| 1.824e-04 (band rows 1.125e-04), dDelta +1.065e-07, band {'band_steps': 1551, 'min_gp': 0.0012888198697013817, 'min_gm': 0.02210760967104782, 'min_c_minus_x': -7.057228035662819e-06}
+[  2589.8s]   D 3.043 it 5: |F| 1.935e-06 (band rows 1.018e-06), dDelta +1.121e-07, band {'band_steps': 1551, 'min_gp': 0.0012887866723138358, 'min_gm': 0.022107579425511243, 'min_c_minus_x': -7.0574575883157464e-06}
+[  2589.8s]   D 3.043: Jacobian again at iteration 6
+[  2664.7s]   hp Jacobian (short band plan): 75s, 0.54 GB
+[  2776.7s]   band Jacobian: 111s ({'band_steps': 1551, 'min_gp': 0.00128877556250304, 'min_gm': 0.02210756886542453, 'min_c_minus_x': -7.065204806323486e-06})
+[  2778.8s]   LU: 2s, |u_kk| 2.265e-03..1.348e+01
+[  2780.5s]   D 3.043 it 6: |F| 1.138e-06 (band rows 5.150e-07), dDelta -2.091e-11, band {'band_steps': 1551, 'min_gp': 0.00128877556250304, 'min_gm': 0.02210756886542453, 'min_c_minus_x': -7.065204806323486e-06}
+[  2782.1s]   D 3.043 it 7: |F| 1.679e-11 (band rows 1.679e-11), dDelta +1.888e-12, band {'band_steps': 1551, 'min_gp': 0.001288775566584481, 'min_gm': 0.022107568868523227, 'min_c_minus_x': -7.065197142852933e-06}
+[  2782.1s]   D 3.043: Jacobian again at iteration 8
+[  2855.1s]   hp Jacobian (short band plan): 73s, 0.54 GB
+[  2970.7s]   band Jacobian: 115s ({'band_steps': 1551, 'min_gp': 0.0012887755662913504, 'min_gm': 0.02210756886824155, 'min_c_minus_x': -7.065197269390602e-06})
+[  2972.7s]   LU: 2s, |u_kk| 2.265e-03..1.348e+01
+[  2974.3s]   D 3.043 it 8: |F| 1.724e-13 (band rows 1.137e-13), dDelta -1.308e-14, band {'band_steps': 1551, 'min_gp': 0.0012887755662913504, 'min_gm': 0.02210756886824155, 'min_c_minus_x': -7.065197269390602e-06}
+[  2974.3s] D 3.043: converged True its 9 Delta 2.4304096915090661 band {'band_steps': 1551, 'min_gp': 0.0012887755662913504, 'min_gm': 0.02210756886824155, 'min_c_minus_x': -7.065197269390602e-06}
+[  2974.7s]   D 3.0425: Jacobian at the start of this D
+[  3047.0s]   hp Jacobian (short band plan): 72s, 0.54 GB
+[  3161.2s]   band Jacobian: 113s ({'band_steps': 1582, 'min_gp': 0.0012380828078673903, 'min_gm': 0.022042171305471196, 'min_c_minus_x': -3.525528546501934e-05})
+[  3163.2s]   LU: 2s, |u_kk| 1.675e-03..9.463e+00
+[  3165.0s]   D 3.0425 it 0: |F| 8.001e-02 (band rows 9.867e-03), dDelta +9.611e-04, band {'band_steps': 1582, 'min_gp': 0.0012380828078674164, 'min_gm': 0.022042171305471196, 'min_c_minus_x': -3.525528546498985e-05}
+[  3166.7s]   D 3.0425 it 1: |F| 1.102e-02 (band rows 4.722e-03), dDelta -1.307e-03, band {'band_steps': 1582, 'min_gp': 0.0012195527560753265, 'min_gm': 0.02203407971287713, 'min_c_minus_x': -5.94622668625977e-05}
+[  3166.7s]   D 3.0425: Jacobian again at iteration 2
+[  3241.9s]   hp Jacobian (short band plan): 75s, 0.54 GB
+[  3353.9s]   band Jacobian: 111s ({'band_steps': 1582, 'min_gp': 0.0012392593110907351, 'min_gm': 0.022045234722991955, 'min_c_minus_x': -3.609294885390489e-05})
+[  3355.8s]   LU: 2s, |u_kk| 2.494e-03..1.316e+01
+[  3357.1s]   D 3.0425 it 2: |F| 9.129e-03 (band rows 3.683e-03), dDelta -7.389e-05, band {'band_steps': 1582, 'min_gp': 0.0012392593110907351, 'min_gm': 0.022045234722991955, 'min_c_minus_x': -3.609294885390489e-05}
+[  3358.3s]   D 3.0425 it 3: |F| 1.322e-04 (band rows 3.330e-05), dDelta -2.868e-06, band {'band_steps': 1582, 'min_gp': 0.0012394787891361267, 'min_gm': 0.022045151560672077, 'min_c_minus_x': -3.5582782822521364e-05}
+[  3358.3s]   D 3.0425: Jacobian again at iteration 4
+[  3419.1s]   hp Jacobian (short band plan): 61s, 0.54 GB
+[  3503.0s]   band Jacobian: 83s ({'band_steps': 1582, 'min_gp': 0.0012394622579253109, 'min_gm': 0.02204508978326445, 'min_c_minus_x': -3.549249047627226e-05})
+[  3504.6s]   LU: 2s, |u_kk| 2.123e-03..1.300e+01
+[  3505.9s]   D 3.0425 it 4: |F| 2.950e-05 (band rows 3.648e-06), dDelta +4.503e-09, band {'band_steps': 1582, 'min_gp': 0.0012394622579253109, 'min_gm': 0.02204508978326445, 'min_c_minus_x': -3.549249047627226e-05}
+[  3507.2s]   D 3.0425 it 5: |F| 1.180e-09 (band rows 5.502e-10), dDelta +2.217e-10, band {'band_steps': 1582, 'min_gp': 0.0012394623694210454, 'min_gm': 0.022045089836711777, 'min_c_minus_x': -3.549279797666546e-05}
+[  3507.2s]   D 3.0425: Jacobian again at iteration 6
+[  3568.3s]   hp Jacobian (short band plan): 61s, 0.54 GB
+[  3651.5s]   band Jacobian: 82s ({'band_steps': 1582, 'min_gp': 0.0012394623512982453, 'min_gm': 0.022045089819354047, 'min_c_minus_x': -3.549281053507637e-05})
+[  3653.9s]   LU: 2s, |u_kk| 2.147e-03..1.300e+01
+[  3655.9s]   D 3.0425 it 6: |F| 9.103e-11 (band rows 2.036e-11), dDelta +9.835e-16, band {'band_steps': 1582, 'min_gp': 0.0012394623512982453, 'min_gm': 0.022045089819354047, 'min_c_minus_x': -3.549281053507637e-05}
+[  3657.7s]   D 3.0425 it 7: |F| 8.527e-14 (band rows 8.527e-14), dDelta -6.489e-16, band {'band_steps': 1582, 'min_gp': 0.001239462351298023, 'min_gm': 0.022045089819353922, 'min_c_minus_x': -3.549281053566271e-05}
+[  3657.7s] D 3.0425: converged True its 8 Delta 2.4263155363021420 band {'band_steps': 1582, 'min_gp': 0.001239462351298023, 'min_gm': 0.022045089819353922, 'min_c_minus_x': -3.549281053566271e-05}
+[  3658.2s]   D 3.042: Jacobian at the start of this D
+[  3736.2s]   hp Jacobian (short band plan): 78s, 0.54 GB
+[  3819.5s]   band Jacobian: 83s ({'band_steps': 1595, 'min_gp': 0.0011976562089291566, 'min_gm': 0.021989634178106322, 'min_c_minus_x': -5.387184282954101e-05})
+[  3821.0s]   LU: 1s, |u_kk| 3.601e-04..1.299e+01
+[  3822.2s]   D 3.042 it 0: |F| 1.992e-01 (band rows 3.792e-02), dDelta +9.372e-03, band {'band_steps': 1595, 'min_gp': 0.0011976562089291809, 'min_gm': 0.021989634178106322, 'min_c_minus_x': -5.3871842829502845e-05}
+[  3823.5s]   D 3.042 it 1: |F| 3.425e-01 (band rows 6.875e-02), dDelta -5.723e-03, band {'band_steps': 1595, 'min_gp': 0.0010672843563305908, 'min_gm': 0.021909947506285686, 'min_c_minus_x': -0.00020365448759334347}
+[  3823.5s]   D 3.042: Jacobian again at iteration 2
+[  3885.7s]   hp Jacobian (short band plan): 62s, 0.54 GB
+[  3966.8s]   band Jacobian: 80s ({'band_steps': 1595, 'min_gp': 0.0011204549950748408, 'min_gm': 0.021925392193862782, 'min_c_minus_x': -0.00013235406710524963})
+[  3968.4s]   LU: 2s, |u_kk| 9.456e-05..1.988e+01
+[  3969.6s]   D 3.042 it 2: |F| 4.773e-01 (band rows 6.255e-02), dDelta -2.119e-03, band {'band_steps': 1595, 'min_gp': 0.0011204549950748408, 'min_gm': 0.021925392193862782, 'min_c_minus_x': -0.00013235406710524963}
+[  3970.8s]   D 3.042 it 3: |F| 3.901e+00 (band rows 8.403e-01), dDelta -1.192e-02, band {'band_steps': 1595, 'min_gp': 0.0011389860667515269, 'min_gm': 0.0217125480940141, 'min_c_minus_x': 0.0006580890056131772}
+[  3970.8s]   D 3.042: Jacobian again at iteration 4
+[  4034.5s]   hp Jacobian (short band plan): 64s, 0.54 GB
+/Users/nathan/Source/choptuik-lowd-sonic/solver/lowd_sonic/band.py:123: RuntimeWarning: overflow encountered in multiply
+  Rp = G * p - c * p + pm
+/Users/nathan/Source/choptuik-lowd-sonic/solver/lowd_sonic/band.py:124: RuntimeWarning: overflow encountered in multiply
+  Rm = -G * m + c * m - pm
+/Users/nathan/Source/choptuik-lowd-sonic/solver/lowd_sonic/band.py:120: RuntimeWarning: overflow encountered in multiply
+  a2 = a * a
+/Users/nathan/Source/choptuik-lowd-sonic/solver/lowd_sonic/band.py:123: RuntimeWarning: invalid value encountered in subtract
+  Rp = G * p - c * p + pm
+/Users/nathan/Source/choptuik-lowd-sonic/solver/lowd_sonic/band.py:124: RuntimeWarning: invalid value encountered in add
+  Rm = -G * m + c * m - pm
+/Users/nathan/venv-314/lib/python3.14/site-packages/numpy/fft/_pocketfft.py:101: RuntimeWarning: invalid value encountered in rfft_n_even
+  return ufunc(a, fct, axes=[(axis,), (), (axis,)], out=out)
+/Users/nathan/Source/choptuik-lowd-sonic/solver/lowd_sonic/band.py:46: RuntimeWarning: invalid value encountered in multiply
+  F = F * (1j * k)
+/Users/nathan/Source/choptuik-lowd-sonic/solver/lowd_sonic/band.py:129: RuntimeWarning: invalid value encountered in add
+  out[..., 2, :] = hz * (a * (p * p + m * m) + (n - 1) * (a - a * a2)) / (2 * x)
+[  4113.9s]   band Jacobian: 79s ({'band_steps': 1595, 'min_gp': -0.008665149205091448, 'min_gm': 0.011345977965698107, 'min_c_minus_x': -0.008665173829492997})
+[  4114.0s]   D 3.042: Jacobian not finite outside the band rows
+[  4114.0s] D 3.042: converged False its 5 Delta 2.4107584744399375 band {'band_steps': 1595, 'min_gp': -0.008665149205091448, 'min_gm': 0.011345977965698107, 'min_c_minus_x': -0.008665173829492997}
+exit 1
+end 2026-11-22 02:04:29 UTC
