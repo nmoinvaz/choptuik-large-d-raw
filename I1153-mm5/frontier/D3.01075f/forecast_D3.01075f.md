@@ -63,3 +63,17 @@ change is +3.6e-10, three times Z1's change, not "about 1e-10"). The build's Del
 | 9 controls | rc 1 each, before any kernel call | sign rc 1 (B1 FAIL, model margin -1.516e-02), zero rc 1 (B1 FAIL, -2.399e-03) | hit |
 
 Plain build kernel line: 1966 steps, \|F\| 1.361e+14, 58 s; held: 1966 steps, \|F\| 9.805e-03, 60 s. Peak memory of the builds 0.18 GB (controls), 0.65 GB (plain, held). The pilot's first call started 08:00:38 with the start gate passed.
+
+## Solve: stopped after call 1 (2026-12-13 08:26 UTC, t5's order of 08:16: stop if call 1's cut is below 2)
+
+Call 1 (08:01:09 to 08:25:43, 1474 s; `newton 0` 1445.2 s, 1966 tilted steps): \|F\| 9.81e-03 -> 1.83e-02, a cut of 0.536, lam 0.25 (the damped step; max\|dz\| 2.12), dDelta -3.90e-06, Delta 2.0764187205134301, pivots 2.1e-05 .. 2.0e+01. pilot.py said "the run goes on" (a rise is not a floor). I killed it (SIGTERM, rc 143) at 08:26:00 by the order, before call 2's Newton step ended; nothing else was run. The chain `chainA_seed.sh` then started nh3120f on lane A.
+
+| item | forecast (range) | measured | |
+|---|---|---|---|
+| 10 call 1 \|F\| | 1.2e-2 (3e-3 to 5e-2) | 1.83e-02 | hit |
+| 12 seconds per call | 1400 (1250 to 1700) | 1445 (call 1474) | hit |
+| 11 outcome | a gate stop or the start gate, p 0.9 | stopped by t5's rule at call 1 (cut 0.536) | consistent |
+| 3 converged Delta | 2.0764224 | not reached; Delta after call 1 2.0764187 (dDelta -3.90e-6) | not scored |
+| 13 peak memory | 2.8 GB (2.4 to 3.5) | not recorded (killed) | not scored |
+
+The stale-seed probe of dh610 (D 3.01075 from the old seeds) had start \|F\| 9.8e-3 and call 1 -> 1.83e-2. The fresh seeds (Z1 = nh3110f, Z2 = nh31125f, Z3 = nh3115f; held start 9.805e-3) give 1.83e-2 again to three digits, and dDelta -3.90e-6 against the stale probe's Delta 2.0764186 after 3 calls. So the stall at D 3.01075 does not come from the seeds' plans or their polish.
