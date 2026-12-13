@@ -80,3 +80,28 @@ Step 6 took 21.9 min (22, 20..30).
 
 The step's own coefficients x_i . dz are the LU's, not -(u_i . F) / sigma_i: the sigma_1 and sigma_2 here are below the floor of J x in f64 (the control's 7.2e-16), so their quotients (1e9..1e13) are not steps.
 x_1, x_2 . dz: step 7 +22.4, -39.2; step 8 +991.5, +3396.4. The pair's right vectors have the same bands in both (centre f0, k/M .8-1); left vector u_2 is the Delta equation (share 0.996 and 0.995), u_1 the f2 equations of the last two nodes (step 8) or node 5's f2 (step 7).
+
+## Scored: step 9 (nv_D3.0260_M384, 01:33:26 to 02:15:39 UTC, read at 02:16)
+State `I1153-dh610/rn384/rn384_D3.0260_M384.npz` (t5's option B: the walk's re-noded state, K 20, n 32257; the walk's states are K 21, n 33793).
+|F| 4.729e-15; sigma 4.093e-10, 4.104e-10, 3.617e-9, 3.652e-9 (converged by iteration 4; residuals 6e-17..5e-16).
+| forecast | result | verdict |
+|---|---|---|
+| sigma_1 median 1e-11 (1e-15..1e-5) | 4.09e-10 | inside the range, 1.6 decades above the median |
+| structural, sigma_1 <= 1e-12 (P 0.4) | no | miss |
+| in between (P 0.25) | yes | hit |
+| D-driven, sigma_1 >= 1e-8 (P 0.35) | no | miss |
+| sigma_2 within 10% of sigma_1 (P 0.8) | 4.104e-10, +0.3% | hit |
+| right vector in centre f0 above k/M 0.8 (P 0.85) | share 1.000, bands .8-.9 0.11, .9-.95 0.23, .95-1 0.66 | hit |
+| left vector on the last two nodes' f2 (P 0.6) | nodes 18 and 19 of K 20, 0.464 each (node 17 0.07), 0.98 at k/M above 0.95; Delta 6.5e-16 | hit |
+| time 39 min (35..48) | 42.2 min (J 2373 s, LU 134 s) | hit |
+The step split at this state: max|dz| 1.53e-9, share 0.803 along the 4 vectors, x_i . dz equals -(u_i . F)/sigma_i to 5 digits (-2.842e-10, +4.367e-9, -2.536e-9, +2.859e-9): the sigmas are resolved here, so the nominal coefficient is the step.
+
+Pair against D (M 384, f64 J; the first two rows' sigmas are at or below the control's floor 7e-16, the K differs in the last row):
+| D | K | sigma_1, sigma_2 | sigma_3, sigma_4 |
+|---|---|---|---|
+| 3.0184 (start, \|F\| 4.7e-3) | 21 | 7.7e-18, 9.5e-17 | 1.145e-14, 1.151e-14 |
+| 3.0193 | 21 | 2.11e-16, 2.19e-16 | 1.596e-13, 1.597e-13 |
+| 3.0202 | 21 | 5.43e-15, 5.46e-15 | 1.634e-12, 1.639e-12 |
+| 3.026 | 20 | 4.093e-10, 4.104e-10 | 3.617e-9, 3.652e-9 |
+Between the resolved points D 3.0202 and 3.026, sigma_1 falls 4.9 decades in 0.0058 of D (1 decade per 0.0012); the pair has the same vectors throughout (centre f0 above k/M 0.8; left on the last two nodes' f2). The pair at M 320 D 3.018 is at 3e-7 (K 21).
+Not separated by this run: D and K (3.026 is a K 20 chart; the K 21 states at D 3.0220 and 3.0260 are in cont384/states: nh_D3.0220_M384.npz converged, nhs_D3.0260_M384.npz).

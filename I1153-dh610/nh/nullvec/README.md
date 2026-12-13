@@ -48,4 +48,14 @@ The state's chart is `match 5` (segments from node 5 run inward, stored steps re
 The walk's first step at D 3.0184 and the lift's first step at D 3.018 are the LU's step along the pair, to 0.6% and 0.003% in max|dz|. The part outside the 4 vectors is a smooth centre f0 correction (step 7: 0.88 under k/M 0.8).
 Scored forecasts: `desk_nullvec.md`.
 
-Step 9, option B (t5's hc of 23:53 UTC): `I1153-dh610/rn384/rn384_D3.0260_M384.npz` (the walk's re-noded D 3.026 M 384 state, K 20, n 32257, sha256 13cd6dc7...), |F| 4.729e-15 on nullvec's chart by `fcheck.py`. `run_nullvec3.sh` waits for unit `i1153nv2`, then runs `nv_D3.0260_M384`; started 01:33:26 UTC; log `run3.out`.
+Step 9, option B (t5's hc of 23:53 UTC): `I1153-dh610/rn384/rn384_D3.0260_M384.npz` (the walk's re-noded D 3.026 M 384 state, K 20, n 32257, sha256 13cd6dc7...), |F| 4.729e-15 on nullvec's chart by `fcheck.py`. `run_nullvec3.sh` waited for unit `i1153nv2`, then ran `nv_D3.0260_M384` (01:33:26 to 02:15:39 UTC, 42.2 min; log `run3.out`).
+
+| state | D | K | sigma_1 | sigma_2 | sigma_3 | sigma_4 |
+|---|---|---|---|---|---|---|
+| walk start | 3.0184 | 21 | 7.7e-18 | 9.5e-17 | 1.145e-14 | 1.151e-14 |
+| walk | 3.0193 | 21 | 2.11e-16 | 2.19e-16 | 1.596e-13 | 1.597e-13 |
+| walk | 3.0202 | 21 | 5.43e-15 | 5.46e-15 | 1.634e-12 | 1.639e-12 |
+| rn384 | 3.026 | 20 | 4.093e-10 | 4.104e-10 | 3.617e-9 | 3.652e-9 |
+
+The pair is the same at D 3.026: right vectors in centre f0 above k/M 0.8 (share 1.000), left vectors on the f2 equations of the last two nodes (18 and 19, 0.464 each). sigma_1 is neither at the floor (1e-12 or below) nor at 1e-8 or above: it falls 4.9 decades from D 3.026 to 3.0202. The two sigmas of a pair agree to 0.3% here. D and K are not separated (3.026 is a K 20 chart).
+Step split there: max|dz| 1.53e-9, share 0.803, x_i . dz = -(u_i . F)/sigma_i to 5 digits. Scored forecasts: `desk_nullvec.md`.
