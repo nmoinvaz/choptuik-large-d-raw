@@ -44,3 +44,29 @@ Verdict by the rule written before the runs: Y is within 3% of X on all three qu
 cuts, 37da22587 ... 94a9303f0, and multishoot 8.0.0 -> 8.1.0, which Z pins and Y does not), not in the crate bump
 (multidouble 8.0.0, multisolver 0.7.0, multishoot 8.0.0). It shows on this CPU, which has no efficiency cores. Not
 separated: the multishoot 8.1.0 change from the hp commits (Z changes both). The dense LU entry does not move.
+
+## W = 37da22587 (t5's 17:58 UTC order): Y W Z Y W Z beside job 2
+
+W: worktree choptuik-kab-w, venv venv-kab-w, crates as Y (multidouble 8.0.0, multisolver 0.7.0, multishoot 8.0.0), so
+W against Y differs only in hp's own code. Built beside #1274's job 2 (8 threads running) with 4 cargo jobs at nice 10:
+1:21:53, peak RSS 8.63 GB (`build_w.log`, `build_w.err`). Timing as before (`--threads 4 --reps 6`, default state),
+runs 11-16 (`time_<n>_<B>.log`, `time_driver3.log` has the load averages), with job 2 (`rii.py`, 8 threads, about
+600-780% cpu) running beside every build. The load inflates every wall time about 3x against the alone runs above.
+
+| quantity | Y | W | Z | W/Y | Z/W | Z/Y |
+|---|---|---|---|---|---|---|
+| block call wall | 6.875 (6.221-7.503) | 9.842 (9.327-10.237) | 9.714 (9.028-10.522) | 1.432 | 0.987 | 1.413 |
+| dense call, Jacobian entry | 5.697 (5.209-6.543) | 9.121 (8.072-9.630) | 9.029 (8.309-9.428) | 1.601 | 0.990 | 1.585 |
+| dense call, LU entry | 1.263 (1.133-1.310) | 1.236 (1.173-1.300) | 1.252 (1.119-1.310) | 0.979 | 1.013 | 0.991 |
+
+Per interleaved pair (block wall / dense Jacobian): W/Y 1.450 / 1.581 and 1.413 / 1.613; Z/W 0.987 / 1.016 and 0.978 /
+0.967. `summary_YWZ_load.txt`.
+
+Rule written by t5 before the runs: W/Y above 1.10 and W within 3% of Z means the first cut carries the loss. W/Y is 1.43
+(block) and 1.60 (Jacobian), and Z/W is 0.987 and 0.990: the rule is met, 37da22587 carries the loss on this CPU. The
+dense LU entry does not move between the three builds.
+
+Caveat: the loaded ratio W/Y (1.43) is larger than the unloaded Z/Y of the earlier set (1.15; Z equals W here), so the
+code's loss grows under a busy machine. The load is job 2's threads on the same 4 cores, the same for every build.
+t5's forecast was W/Y 1.15 (1.05-1.25); the unloaded W/Y was not measured. Job 2 ran slower during the build and the
+timing; its factor seconds are not an uncontended figure.
