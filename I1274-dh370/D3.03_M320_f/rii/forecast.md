@@ -24,3 +24,24 @@ each RII step about 135 s (2553 steps, 4 evaluations); the pilot's calls here 1.
 |---|---|---|---|
 | chart check, valley layout | 8e-13 (3e-13 to 1e-10) | 8.566e-10 | MISS, high (the layout differs from the pilot's; I forecast as if it were the same) |
 | control | 5e-8 (1e-9 to 1e-6) | 2.369e-06 | MISS, 2x above the range; fires |
+
+## Main run, one Newton step (order of t5 19:30 UTC; written 2026-12-13 19:3x UTC, before the run)
+
+rii.py on the call-2 state, valley layout, --tilt --storage block --plan stored --sigma 7.01982603124736 --tol 1e-15 --max_it 16 --newton 1 --compare --save, 6 threads, nice 10, timeout 48h.
+Gate (gate.sh, a second unit): after the Newton line, valley |F| above 1e-11 stops the run (the unit is stopped, before the factor ends).
+Rates: Newton contracts 7.2e-4 per step at D 3.03 (mm5), so 8.566e-10 -> 6e-13. mm5's step at 2.9e-9 gave dDelta -1.4e-14; the pilot's call 1 at 1.1e-8 gave +2.5e-15.
+F589's scaling (gamma shift 2.8e-8 at |F| 6.4e-7, linear in |F|): 8.566e-10 -> 4e-11 relative; the stored row's state read 1.1e-8 on the fresh plan -> 5e-10, but job 6 at D 3.011 showed 2.4e-7 in lam for a 1.4e-9 offset, so the range is wide.
+
+| quantity | forecast | range |
+|---|---|---|
+| Newton step: valley max abs F after | 6e-13 | 2e-13 to 5e-12 (gate 1e-11 passes, 90%) |
+| Newton step: dDelta | -4e-15 | 1e-16 to 1e-13 in size |
+| Newton step time | 8600 s | 6000 to 14000 s |
+| factor time | 44000 s | 30000 to 70000 s |
+| RII steps | 4 | 3 to 6 |
+| lam within 0.5 of 7.01982603124736 | yes | |
+| --compare change of lam, relative (before vs after the Newton step, same factors) | 1e-10 | 1e-12 to 1e-8 |
+| gamma minus the stored 3.03 row's gamma, relative | 1e-8 | 1e-10 to 1e-6 |
+| last abs dlam / lam at most 1e-15, residual at most 1e-15 | yes | |
+| whole run | 15 h (end about 11:00 UTC 2026-12-14) | 10 to 24 h |
+| peak memory | 3 GB | 2 to 5 GB |
