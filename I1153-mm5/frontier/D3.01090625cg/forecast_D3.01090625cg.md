@@ -25,3 +25,37 @@ If everything scaled with h, this run runs at half of c2g's max|dz| and max|F| u
 ## Start scored (20:29:37 UTC, `run.log`, read by me)
 
 State 0: max |F| 3.50e-02 (hit), 2366 tilted steps (hit), margin 5.657e-04 (hit), Delta 2.0788484958523337 (Delta0 - 1.59e-06, the call-1 move of `../D3.01090625c/`), end rel 6.51e-06, 27 s. Code rev in the log: 449a5924, jac f64. Call 1 started 20:29:37.
+
+## Call 1 scored (ended 21:00:40 UTC, 1821 s; read by me at 21:01 from `run.log`)
+
+`newton 0: |F| 3.50e-02 |dz| 1.91e+00 lam 1 dDelta +2.80e-06 Delta 2.078851299862462 piv 2.0e-05..1.8e+01 t 1821.4s`, then state 1: max |F| 2.88e-03, Delta 2.0788512998624618, end rel 2.37e-08, 41 s.
+Cut 12.2, c = |F1| / |F0|^2 = 2.35 (c2g's call 1: 2.0). Delta minus Delta0 = +1.212e-06 (start: -1.592e-06): over the bar of 1e-6 after call 1, which is not the gate.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max\|dz\| | 1.8 (0.7 to 5) | 1.91 | hit |
+| lam | 1, P 0.6 | 1 | hit |
+| max\|F\| after | 5e-3 (1e-3 to 2e-2) | 2.88e-3 | hit |
+| cut | 7 (1.7 to 35) | 12.2 | hit |
+| dDelta | +1e-6 (-3e-6 to +3e-6) | +2.80e-6 | hit, at the top of the range |
+| time | 36 min (30 to 42) | 30.4 min | hit, at the bottom of the range |
+
+## Forecast for call 2 (written 21:01 UTC, call 2 started 21:00:40, before it ends)
+
+Basis: c2g's call 2 took lam 0.5, max|dz| 1.02, c 44 at |F0| 1.05e-2; here |F0| is 2.88e-3 and call 1 had the smaller c. The step goes with the residual it starts from: c2g's max|dz| fell 3.6x for a 6.9x cut,
+so I take max|dz| about 1.91 x 2.88e-3 / 3.50e-2 x 2 = 0.3. That is outside the linear range (max|dz| 0.06 to 0.16 needs max|F| of about 2e-6).
+
+| quantity | forecast | range |
+|---|---|---|
+| max\|dz\| | 0.3 | 0.1 to 1.0 |
+| lam | 1, P 0.55 | 0.5 P 0.35, other 0.10 |
+| max\|F\| after call 2 | 8e-4 | 1.2e-4 to 2.5e-3 |
+| cut of call 2 | 3.6 | 1.15 to 24 |
+| c of call 2 | 12 | 1.5 to 150 |
+| dDelta | 0 | -3e-6 to +3e-6 |
+| Delta - Delta0 after call 2 within 1e-6 | 0.5 | |
+| time | 30.5 min (28 to 34), ends about 21:31 | |
+| max\|F\| after call 2 below 1e-3 | 0.55 | |
+| P(gate passes: max\|F\| below 1e-3 after 3 calls), was 0.30 | 0.50 | t5's 0.3 |
+| P(converges to 1e-26 within 8 calls), was 0.08 | 0.12 | |
+| gate time (call 3 ends) | about 22:02 | 21:58 to 22:10 |
