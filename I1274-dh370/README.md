@@ -9,4 +9,8 @@ Inputs (sha256):
 
 Folders: `D3.024_M384/`, `D3.024_M320/` (check and control logs, run jsonl and log, `*_newton.npz`), `desk/` (forecasts, scripts, build log).
 
-Status at the first push (2026-12-13 08:2x UTC): job 1 (D 3.024 M 384) finished, `D3.024_M384/run.jsonl` and `run.log` hold its result (lam 7.4144273502370846268, gamma 0.13487218267342303636, rows: factor, steps, Newton step), `rn384_newton.npz` is the saved Newton state. Job 2 (D 3.024 M 320) runs in the live folder and is pushed at its end.
+Results (2026-12-13): both jobs finished, exit 0, every bar passes.
+- `D3.024_M384/`: lam 7.4144273502370846268, gamma 0.13487218267342303636 (`run.jsonl`, `run.log`, `rn384_newton.npz`).
+- `D3.024_M320/`: lam 7.4144272235098604499, gamma 0.13487218497865536431 (`run.jsonl`, `run.log`, `mqr_newton.npz`); sigma was the M 384 lam.
+- gamma(384) - gamma(320) = -2.305e-9 (relative 1.71e-8).
+- `desk/forecast.md` (before job 1), `desk/forecast_M320_update.md` (before job 2), `desk/*.sh` (the scripts run), `build.log`. `stamps*.log` carry `date -u` stamps per log line.
