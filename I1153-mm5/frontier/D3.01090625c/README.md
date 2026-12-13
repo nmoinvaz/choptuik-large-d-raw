@@ -10,3 +10,6 @@ Tool: `hp/i1153/pilot.py` at worktree choptuik-1153m b9389911, venv-1274, 8 thre
 Delta0, a miss stops and keeps the state; after a pass `--replan --replan_all` (tag nh31090625cf).
 
 Files: `forecast_D3.01090625c.md` (written before the start check), `chk/` (start check, `--it_max 0`), `chain.sh`, `run.log`, `nh31090625c_*`, `probe_stop.txt`.
+
+Result (18:40:57 UTC): ended at call 1 by `--min_cut 2`: |F| 1.955e-02 -> 3.502e-02 at lam 1 (cut 0.558), full max|dz| 4.43, c 91.6, dDelta -1.59e-06, smallest pivot 1.99e-05.
+Not converged. Json `rev` reads 2a6d787f, the code is b9389911's.
