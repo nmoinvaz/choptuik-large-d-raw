@@ -19,3 +19,16 @@ Basis: factor of job 5 (4583 steps, M 320) 14397 s, 3.14 s per step; plan steps 
 | whole run | 23500 s | 18500 to 31000 |
 | lam | 7.01 | 6.99 to 7.03 |
 | lam(after) - lam(before) | -1e-10 | magnitude 1e-12 to 1e-8, sign uncertain |
+
+## Revised 2026-12-13 01:57 UTC, before the run (the table above stays as the first forecast, to be scored too)
+
+Plan count: a probe of rii.py's own plan on the states (`plan_count.py`: it runs the chart check and prints the sum of segment steps) gives 7217 steps for p5y, against 4583 for nh3110r (which reproduces job 5's 4583). t5's 4922 for p5y is a different count (his stored 3226 here against his 2103). Per step costs of job 5 (3.14 s of factor, 0.40 s of Newton, 189 s per iteration at 4583 steps) scale to 7217: factor 22700 s, Newton step 2900 s, iteration 300 s, 6.4 to 7.4 GB (job 3: 1.03 MB per plan step at M 320; job 5: 0.89).
+
+| quantity | revised forecast | range |
+|---|---|---|
+| Newton step seconds (each) | 2900 s | 2300 to 4200 |
+| factor seconds | 22700 s | 18000 to 29000 |
+| peak memory (max RSS) | 6.8 GB | 5.5 to 8.5 |
+| seconds per step | 300 s | 230 to 420 |
+| compare steps | 4 | 3 to 6 |
+| whole run | 32000 s | 26000 to 42000 |
