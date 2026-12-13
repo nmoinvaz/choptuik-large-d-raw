@@ -1,0 +1,30 @@
+# Forecast, `../D3.010875c2/`'s state continued without the max-norm cut (written 2026-12-13 18:44 UTC, before the run; `step 1` of the tangent order runs beside it)
+
+Basis. The state is the one after the copy start's call 1 (max |F| 7.25e-02, max|dz| of that call 9.10, smallest pivot 1.99e-05). Two earlier runs of this walk went on past call 1:
+`../D3.0109375c/` (nh3110f to 3.0109375, h 6.25e-5) cut 2.2 at call 1 and converged at call 8; `../D3.010875c/` (nh3110f copy to 3.010875 at h 1.25e-4) cut 2.5, 3.4, 54 over calls 1 to 3 (max |F|
+7.81e-2 -> 3.07e-2 -> 8.91e-3 -> 1.65e-4, read from its `run.log`) and its call 4 took a full step 3.05 with lam 1/16 and cut 1.06 (|F| 1.56e-4, Delta 8.5e-7 from Delta0). A step of about 3 at
+|F| 1.6e-4 is the pivot 2e-5 at work: the weak direction carries |F|/pivot, and the linear range of the weak direction (0.06 to 0.16) is reached only below max |F| of about 2e-6. If the max norm misleads, this run's 2-norm falls and |F| follows within a call or two.
+
+| quantity | forecast | range |
+|---|---|---|
+| state 0: max \|F\| | 7.25e-02 | 7.2e-2 to 7.3e-2 (95%); the steps 2366, margin 5.657e-4 (state 1 of `../D3.010875c2/`) |
+| call 1 here: full max\|dz\| | 5 | 1.5 to 12 |
+| call 1 here: lam | 1 | 1: 55%; 1/2 to 1/4: 25%; 1/8 or less or a line-search failure: 20% |
+| call 1 here: cut in max \|F\| | 2.5 | 0.8 to 8; P(cut >= 2) 55% |
+| call 1 here: dDelta | -3e-5 | -2e-4 to +1e-5 |
+| call 2 and call 3 here: cuts | 3.5 and 20 | max \|F\| after 3 calls 5e-4 (range 2e-5 to 2e-2); the h 1.25e-4 run read 1.65e-4 after its 3 calls from 7.8e-2 |
+| P(max \|F\| below 1e-3 after 3 calls: the gate passes) | 0.45 | t5: 0.35 |
+| P(a line-search failure or lam <= 1/16 at some call) | 0.4 | |
+| P(converges to tol 1e-26 within 8 calls) | 0.15 | t5: 0.3; the earlier h 1.25e-4 run met its wall at 1.6e-4 |
+| if it converges: Delta - Delta0 | +1e-6 | within 1e-6: 45% |
+| time per call at 8 threads beside the 10-thread job | 37 min | 30 to 45 (lane B's call 2278 s at 8 threads) |
+| time to the gate (3 calls) | 112 min | 90 to 140 |
+| peak memory | 2 GB | 1.5 to 4 |
+
+Verdict (t5): if the gate passes and the run converges, the copy start's stop at call 1 was the max-norm cut, and the walk goes on with `--min_cut 0`. If it fails the gate, the Jacobian-mismatch cause stays.
+
+## Start scored (18:44:37 UTC, `run.log`, read by me)
+
+state 0: |F| 7.25e-02 (hit), 2366 tilted steps (hit), margin 5.587e-04 (the forecast row said 5.657e-4, which is state 1 of `../D3.01090625c/`, not of `../D3.010875c2/`: my slip, a miss on that figure),
+Delta 2.0783418950673731 (-2.38e-5 from Delta0, the call-1 move of `../D3.010875c2/`), end rel 1.30e-05. Start state: `../D3.010875c2/nh310875c2_D3.010875_M320_fail.npz`
+(sha256 f94f0b97af0a597d...). Newton call 1 started 18:44:37, 8 threads, hp rev 2a6d787f (this run's code is 2a6d787f's).

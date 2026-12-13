@@ -17,3 +17,6 @@ Files: `forecast_tangent.md` (written before step 1), `chain1.sh`, `tan3109375_*
 
 Truth state at D 3.011: dh610's `I1153-dh610/nh/D3.0110f/nh3110f_D3.0110_M320.npz` (903450 bytes, sha256 6c773147...315e45), read here from the copy `i1274-scratch/states/Z1_nh3110f.npz`,
 which has the same sha256 as the object in origin/main of the raw-data repository (checked 18:30 UTC); the live raw clone has no I1153-dh610 folder.
+
+Result (19:11:45 UTC): step 1 exit 1: FAIL at both D, controls fire. Tangent max |F| 4.44e-02 at 3.011 (copy 3.96e-02, ratio 1.12) and 0.942 at 3.010875 (copy 3.92e-02, ratio 24). At 3.011 against the truth,
+the tangent's centre f0 error is 4.53 (copy 8.60). Step 2 not run. Tables and readings in `forecast_tangent.md`.
