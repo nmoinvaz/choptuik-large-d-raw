@@ -23,3 +23,10 @@ At convergence Delta must lie within 1e-6 of Delta0, else report and stop (anoth
 `--replan --replan_all` on the converged state and re-converge into this folder.
 
 Files: `forecast_D3.0109375c.md` (written before the run), the pilot's logs and states, `chk/` (the start check).
+
+Replan (t5 15:28 and 15:49 UTC): when `nh3109375c` ends, `chainA_rp.sh` (copied here) checks that
+`nh3109375c_D3.010937_M320.json` has converged True and |Delta - Delta0| <= 1e-6, then runs
+`python i1153/pilot.py nh3109375c_D3.010937_M320.npz . --replan --replan_all --tol_step 1e-32 --hmax 0.05 --it_max 8 --tag nh3109375cf --tol 1e-26 --floor_cut 10 --threads 10`
+(the flags of nh3150f and nh3115f; `--tol 1e-26` per t5's 15:49 order, since pilot.py's default is 1e-28). Its log is `run_rp.out`, its
+outputs are `nh3109375cf_*`. The check's verdict, or the reason it did not start, is in `probe_stop.txt`.
+The check was tested on nh3150f's json: it says yes on the true Delta, and no on a Delta0 1e-3 off and on a missing npz.

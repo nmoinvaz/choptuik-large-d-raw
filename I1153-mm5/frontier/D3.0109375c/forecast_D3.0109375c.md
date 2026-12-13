@@ -149,3 +149,23 @@ that hits the floor rule (a cut under 10 at max\|dz\| under 1e-12, reason floor)
 | call 7 | starts at 16:14:40, ends the run by the floor rule (reason floor, a cut under 10 at max\|dz\| under 1e-12) | P(reason floor) 85%, P(reason tol) 10% |
 | call 7 time | 1600 s, end about 16:41 | 1300 to 1900 |
 | final Delta - Delta0 | +2.101e-07, inside 1e-6 | yes: 97% |
+
+## Forecast for the replan nh3109375cf (written 15:50 UTC, before it starts; it starts when nh3109375c ends, about 16:41)
+
+Basis: D 3.015 (nh3150f): the plan change left |F| at 2.1e-16 there and 6.4e-7 at D 3.011 (job 6); this state is converged near 1e-28 on
+its inherited plan at D 3.0109375, close to 3.011. The replan builds a new plan for every segment (3218 steps at D 3.015).
+
+| quantity | forecast | range |
+|---|---|---|
+| state 0 after the replan, \|F\| | 3e-7 | 1e-9 to 1e-5 |
+| calls to reach \|F\| < 1e-26 (reason tol) | 3 | 2 to 5 |
+| line-search factor of call 1 | 1.0 | 0.5 to 1.0 |
+| c of call 1, \|F1\| / \|F0\|^2 | 5 | 2 to 20 |
+| tilted steps of the new plan | about 2400 | 2013 to 3500 |
+| Delta change over the replan, \|Delta_f - Delta_c\| | 3e-7 | 1e-9 to 1e-5 |
+| Delta_f - Delta0 | +2.1e-7 plus that change: within 1e-6 | P(within 1e-6) 70% |
+| time to the end | 5200 s (about 17:30 to 18:15) | 3500 to 9000 s |
+
+The size of the Delta change is the number to watch: the inherited plan's Delta and the fresh plan's Delta differ by the plan's truncation at this D,
+and a change near 1e-7 would say that the second order start (parabola through 3.0109375, 3.011 and 3.01125) is limited by this plan error and
+not by the predictor.
