@@ -28,3 +28,38 @@ step, which the line search does not take.
 
 Verdict I expect: the copy start does not move the frontier. Call 1 cuts |F| by 1.0x at a factor under 0.125, as dh610's
 parabola start did, and the run stops by --min_cut. What would change my mind: a call-1 factor of 0.5 or more.
+
+## Score after call 1 (read 14:21 UTC, call 1 ended 14:08:42; `nh3109375c_D3.010937_M320.{log,jsonl}`, `run.log`)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| start check: state 0 \|F\|, tilted steps, margin | 3.89e-02, 2013, 5.840e-04 | 3.89e-02, 2013, 5.840e-04 (13:17:43, 2 threads, 55 s, 511 MB) | hit |
+| call 1: full max\|dz\| | 8 (3 to 20) | 8.915 | hit |
+| call 1: line-search factor | 0.0156 (0.002 to 0.125; factor 1: 5%) | 1.0, the full step accepted | miss, the 5% case |
+| call 1: cut in \|F\| | 1.03 (1.0 to 1.5) | 2.215 (3.886e-02 to 1.755e-02) | above range |
+| P(cut >= 10 at factor 1): predictor order limits the frontier | 5% | no: 2.2 | |
+| P(cut < 2), run stops by --min_cut after call 1 | 88% | no: 2.21 above 2, the run goes on | miss |
+| call 1: dDelta | +/-3e-6 (1e-7 to 3e-5) | -3.005e-05 | at the edge of the range, 10x the point |
+| call 1 time | 1500 s (1100 to 2400) | 1531 s wall (solve 1468 s) | hit |
+| peak memory | 3 GB (2 to 6) | pending (the run's `/usr/bin/time` at its end); sampled rss 1.77 GB after call 1 | |
+| calls to converge | 3 (2 to 5) | pending; Newton's c = \|F1\| / \|F0\|^2 = 11.6 gives 3.6e-3, 1.5e-4, 2.6e-7, 8e-13: convergence at call 6 or 7 | |
+| Delta at convergence within 1e-6 of Delta0 | 90% | pending; call 1 moved Delta by -3.0e-5 | |
+
+Call 1 is between t5's two thresholds (a cut of 2.2 at factor 1): not "predictor order limits" (needs 10 or more), not refuted
+(needs under 2). What the forecast got wrong: it took the 0.08 linear range in max\|dz\| from dh610's parabola start and applied
+it to every direction. The copy start's error is probably mostly a displacement along the branch (t5's reading, not tested here), and the
+linearization holds over a full step of 8.9 in max\|dz\| there. dh610's parabola start took 0.125 of a 0.615 step.
+
+## Forecast for call 2 (written 14:21 UTC, call 2 started 14:08:42, before it ends)
+
+From c = 11.6 (Newton's quadratic regime: \|F1\| = c \|F0\|^2), the next \|F\| is 3.6e-3.
+
+| quantity | forecast | range |
+|---|---|---|
+| \|F\| after call 2 | 3.6e-3 | 1e-3 to 1.2e-2 (cut 1.5 to 17) |
+| line-search factor | 1.0 | 0.5 to 1.0 (a factor under 0.5: 15%) |
+| max\|dz\| | 4.4 | 2 to 8 |
+| dDelta | -1.5e-5 | -3e-5 to +3e-6 |
+| cut under 2 (the run stops by --min_cut) | 12% | |
+| call time | 1530 s | 1300 to 1900 (ends 14:34, range 14:30 to 14:41) |
+| converged by call 8 | 70% | |
