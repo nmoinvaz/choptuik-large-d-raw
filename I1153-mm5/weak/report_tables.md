@@ -169,3 +169,41 @@ Floors: planted sigma_1 (control) 1.62e-15, eps max pivot 1.68e-14, 1e3 eps max 
 | high-k, D >= 3.012 (3) | high a | log | -1.704e+02 | 1.008e-06 | 3.1297 | 3.0755 |
 | high-k, D <= 3.012 (4) | high a | straight | -1.566e-04 | 1.013e-06 | 3.0174 | 3.0174 |
 | high-k, D <= 3.012 (4) | high a | log | -1.731e+02 | 1.018e-06 | 3.1279 | 3.0745 |
+
+## The high-k fits against each state they were fitted to (fit / measured of sigma a, the six converged states)
+
+| D | measured high a | straight fit / measured | log fit / measured |
+|---|---|---|---|
+| 3.02000 | 2.134e-07 | 0.813 | 1.001 |
+| 3.01450 | 5.507e-07 | 1.179 | 0.996 |
+| 3.01200 | 8.313e-07 | 1.042 | 1.013 |
+| 3.01150 | 9.341e-07 | 0.973 | 0.983 |
+| 3.01125 | 9.687e-07 | 0.961 | 0.989 |
+| 3.01100 | 9.829e-07 | 0.969 | 1.018 |
+
+## Plan dependence at D 3.0110 (sigma in 1e-7; the two plans solve the same equations at the same D)
+
+nh3110f is the fresh-plan state (replan_all, 2013 tilted steps at the D 3.0109375 start), nh3110r is dh610's stored-plan converged state replanned at the state (1766 tilted steps, \|F\| 8.76e-28 as in their scan). Columns 6 and 7 are the ratios of mine on nh3110r to dh610's on nh3110r, and of mine on nh3110f to nh3110r. sigma_5 and sigma_6 are my 6-iteration upper bounds.
+
+| i | mine, nh3110f | mine, nh3110r | dh610's, nhd3110r | top right block, nh3110r | mine nh3110r / dh610 | mine nh3110f / nh3110r |
+|---|---|---|---|---|---|---|
+| 1 | 7.3614 | 7.3613 | 7.3613 | centre f0 | 1.0000 | 1.0000 |
+| 2 | 9.8289 | 9.1847 | 9.1846 | centre f0 | 1.0000 | 1.0701 |
+| 3 | 9.8471 | 9.2017 | 9.2017 | centre f0 | 1.0000 | 1.0701 |
+| 4 | 12.3252 | 12.0700 | 12.0648 | centre f0 | 1.0004 | 1.0211 |
+| 5 | 12.7426 | 12.4109 | 12.1860 | centre f0 | 1.0185 | 1.0267 |
+| 6 | 15.6225 | 15.4657 | 15.3714 | centre f0 | 1.0061 | 1.0101 |
+
+sigma_1 to sigma_4 of the two scans agree to 4 digits on the same state, so the code and the hp revision (mine b9064340b plus the step-field patch, theirs 50a92af3) are not the cause of the doublet's difference; the plan is.
+
+## D 3.010875: dh610's scan of the walk's start state (\|F\| 4.1e-3, 1858 tilted steps) and mine interpolated between nh31075fs (D 3.010750) and nh3109375fs (D 3.0109375), both start states on their own plans (sigma in 1e-7)
+
+| i | mine, interpolated | dh610's nhd310875s | mine / dh610 |
+|---|---|---|---|
+| 1 | 7.2465 | 7.2488 | 0.9997 |
+| 2 | 10.1825 | 8.1988 | 1.2419 |
+| 3 | 10.2366 | 8.2584 | 1.2395 |
+| 4 | 13.1108 | 12.9023 | 1.0162 |
+| 5 | 13.2281 | 12.9429 | 1.0220 |
+| 6 | 15.1702 | 14.8319 | 1.0228 |
+

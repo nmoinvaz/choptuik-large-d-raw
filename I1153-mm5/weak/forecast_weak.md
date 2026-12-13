@@ -62,3 +62,5 @@ What the forecast missed: it had one family of weak vectors and a sigma_1 that i
 doublet, whose sigma falls with D, takes sigma_1 from D 3.0145 up and reaches the floor by straight fit at D 3.022.
 Another miss: sigma_5 and sigma_6 are not converged after six iterations at 5 of 8 states (change over the last iteration up to
 8%), so they are upper bounds; sigma_1 to sigma_4 changed by less than 0.5% at every state.
+
+Update 13:45 UTC (2026-12-13, clock-checked): the sigma_2 row's cause is the plan. My scan of dh610's own state nh3110r (their plan, 1766 tilted steps) gives sigma_2 9.1847e-7 against their 9.1846e-7, and sigma_1 to sigma_4 agree to 4 digits; on the fresh-plan nh3110f (2013 steps) sigma_2 is 9.8289e-7, 7.0% higher. sigma_1 (low-k) does not move with the plan. Also: nh3120f_p, the same state rerun with the patched script, reproduces every sigma and step number of nh3120f (only the timings differ).

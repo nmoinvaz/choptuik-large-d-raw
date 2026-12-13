@@ -4,7 +4,8 @@
 Per state: the six sigma, each vector's top block and bands (right vector) and its share of the Newton step's norm squared;
 the step's split, the two families against D, then sigma_1 and sigma_2 by rank against D, the ratio per 2.5e-4 of D between neighbours, and the straight and log fits (la.polyfit)
 with the D at which each reaches the rounding floor. Fits use la.py of the repository (solver/proof), found through
-$LA_DIR or ../../../choptuik-b906/solver/proof.
+$LA_DIR or ../../../choptuik-b906/solver/proof. $DH610_DIR, when set, is the folder I1153-dh610/nh/D3.010875/diag of the raw-data
+repository (dh610's own scans nhd3110r_D3.0110_M320.json and nhd310875s_D3.010875_M320.json): the plan table compares with them.
 """
 import json
 import os
@@ -33,6 +34,44 @@ EPS = np.finfo(float).eps
 def load(stem):
     p = os.path.join(D0, stem + ".json")
     return json.load(open(p)) if os.path.exists(p) else None
+
+
+def plan_section(w, recs):
+    """The same D on two plans, and my scans against dh610's. A plan changes the high-k doublet, not the low-k sigma_1."""
+    ddir = os.environ.get("DH610_DIR")
+    rr = load("nh3110r")
+    if rr is None or recs.get("nh3110f") is None:
+        return
+    w("\n## Plan dependence at D 3.0110 (sigma in 1e-7; the two plans solve the same equations at the same D)\n")
+    w("nh3110f is the fresh-plan state (replan_all, 2013 tilted steps at the D 3.0109375 start), nh3110r is dh610's stored-plan "
+      "converged state replanned at the state (1766 tilted steps, \\|F\\| 8.76e-28 as in their scan). Columns 6 and 7 are the ratios "
+      "of mine on nh3110r to dh610's on nh3110r, and of mine on nh3110f to nh3110r. sigma_5 and sigma_6 are my 6-iteration upper bounds.\n")
+    dj = None
+    if ddir and os.path.exists(os.path.join(ddir, "nhd3110r_D3.0110_M320.json")):
+        dj = json.load(open(os.path.join(ddir, "nhd3110r_D3.0110_M320.json")))
+    w("| i | mine, nh3110f | mine, nh3110r | dh610's, nhd3110r | top right block, nh3110r | mine nh3110r / dh610 | mine nh3110f / nh3110r |")
+    w("|---|---|---|---|---|---|---|")
+    for i in range(6):
+        a = recs["nh3110f"]["vectors"][i]["sigma"]
+        b = rr["vectors"][i]["sigma"]
+        c = dj["singular"][i]["sigma"] if dj else float("nan")
+        blk = rr["vectors"][i]["right"]["blocks"][0]["block"]
+        w(f"| {i + 1} | {a * 1e7:.4f} | {b * 1e7:.4f} | {c * 1e7:.4f} | {blk} | {b / c:.4f} | {a / b:.4f} |")
+    w("\nsigma_1 to sigma_4 of the two scans agree to 4 digits on the same state, so the code and the hp revision "
+      "(mine b9064340b plus the step-field patch, theirs 50a92af3) are not the cause of the doublet's difference; the plan is.\n")
+    a, b = recs.get("nh3109375fs"), recs.get("nh31075fs")
+    if ddir and a and b and os.path.exists(os.path.join(ddir, "nhd310875s_D3.010875_M320.json")):
+        dj2 = json.load(open(os.path.join(ddir, "nhd310875s_D3.010875_M320.json")))
+        t = (3.010875 - b["D"]) / (a["D"] - b["D"])
+        w("## D 3.010875: dh610's scan of the walk's start state (\\|F\\| 4.1e-3, 1858 tilted steps) and mine interpolated between "
+          f"nh31075fs (D {b['D']:.6f}) and nh3109375fs (D {a['D']:.7f}), both start states on their own plans (sigma in 1e-7)\n")
+        w("| i | mine, interpolated | dh610's nhd310875s | mine / dh610 |")
+        w("|---|---|---|---|")
+        for i in range(6):
+            m = (1 - t) * b["vectors"][i]["sigma"] + t * a["vectors"][i]["sigma"]
+            c = dj2["singular"][i]["sigma"]
+            w(f"| {i + 1} | {m * 1e7:.4f} | {c * 1e7:.4f} | {m / c:.4f} |")
+        w("")
 
 
 def main():
@@ -171,6 +210,15 @@ def main():
                 f.append((t - a) / b if b != 0 else float("nan"))
             v = at if model == "straight" else np.exp(at)
             w(f"| {sname} ({len(Q)}) | {qn} | {model} | {b:.3e} | {v:.3e} | {f[0]:.4f} | {f[1]:.4f} |")
+    w("\n## The high-k fits against each state they were fitted to (fit / measured of sigma a, the six converged states)\n")
+    w("| D | measured high a | straight fit / measured | log fit / measured |")
+    w("|---|---|---|---|")
+    Ha = np.array([high[s_][0] for _, s_ in have])
+    bs, as_ = la.polyfit(D, Ha, 1)
+    bl, al = la.polyfit(D, np.log(Ha), 1)
+    for i in range(len(have) - 1, -1, -1):
+        w(f"| {D[i]:.5f} | {Ha[i]:.3e} | {(as_ + bs * D[i]) / Ha[i]:.3f} | {np.exp(al + bl * D[i]) / Ha[i]:.3f} |")
+    plan_section(w, recs)
     txt = "\n".join(out)
     open(os.path.join(D0, "report_tables.md"), "w").write(txt + "\n")
     print(txt)
