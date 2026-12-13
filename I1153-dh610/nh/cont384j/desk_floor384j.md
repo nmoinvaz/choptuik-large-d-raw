@@ -1,4 +1,4 @@
-# floor calls of the cont384j walk: forecasts (written 2026-12-13 19:45 UTC, before any floor call)
+# floor calls of the cont384j walk: forecasts (written 2026-12-13 19:43 UTC, before any floor call)
 
 Order (t5, hc 19:41 UTC 13 Dec): after the walk ends, one more junk call to its floor for each point (3.018, 3.017, 3.016, 3.0155, 3.015), one point at a time, 10 threads:
 `pilot.py <converged cj npz> <its folder> --tag <tag>f --threads 10 --junk 8 --tol 1e-15 --it_max 2` (no --D, no --Delta0). Report per point |F|, lam, max|dz|, dDelta and Delta minus the walk's Delta. A dDelta above 1e-13: report and stop.
