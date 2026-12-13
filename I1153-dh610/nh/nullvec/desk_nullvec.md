@@ -105,3 +105,47 @@ Pair against D (M 384, f64 J; the first two rows' sigmas are at or below the con
 | 3.026 | 20 | 4.093e-10, 4.104e-10 | 3.617e-9, 3.652e-9 |
 Between the resolved points D 3.0202 and 3.026, sigma_1 falls 4.9 decades in 0.0058 of D (1 decade per 0.0012); the pair has the same vectors throughout (centre f0 above k/M 0.8; left on the last two nodes' f2). The pair at M 320 D 3.018 is at 3e-7 (K 21).
 Not separated by this run: D and K (3.026 is a K 20 chart; the K 21 states at D 3.0220 and 3.0260 are in cont384/states: nh_D3.0220_M384.npz converged, nhs_D3.0260_M384.npz).
+
+## Step 10 forecasts (t5's hc 02:17 UTC; written 2026-12-13 02:19:00 UTC, before the run)
+State `I1153-dh610/nh/cont384/states/nh_D3.0220_M384.npz` (K 21, D 3.022, converged, |F| 1.78e-13), same command as step 9 (`--its 6 --threads 10`, nice 10), beside the junk chain.
+Verdict rule (t5): along-pair max|dz| below 1e-6 OK for the gamma reading, above 1e-3 BAD, between WATCH.
+- sigma_1: t5's log-linear interpolation 2e-13 (the chord from 3.0202 and 3.026); a quadratic through 3.0193, 3.0202, 3.026 gives 1e-12. Median 6e-13 (1e-13..3e-12) P 0.6 inside; K 21 and K 20 on the same curve (within 0.5 decade of the interpolation) P 0.5.
+- sigma_2 within 10% of sigma_1 P 0.8. sigma_3, sigma_4 about 2 decades above sigma_1 (ratio 757, 300, 8.8 at D 3.0193, 3.0202, 3.026): 6e-11 (1e-11..3e-10) P 0.6.
+- Right.delta of the pair: sqrt below 1e-9 P 0.9. Right vectors in centre f0 above k/M 0.8 P 0.9, left vectors on the f2 of the last two nodes (19, 20) P 0.8.
+- Step split. Calibrated on step 9: max|dz| 1.5e-9 against (|F|/sigma_1) 1.1e-5, ratio 1.3e-4. At 3.022 |F|/sigma_1 is about 0.3, so max|dz| along the pair about 4e-5. Median 5e-5 (1e-6..1e-2); OK P 0.1, WATCH P 0.55, BAD P 0.35. Share of |dz|^2 in the 4 vectors above 0.5 P 0.6. x_i . dz equals -(u_i . F)/sigma_i to 1% P 0.7.
+- Time beside the chain: J 3400 s, LU 210 s, total 63 min (50..85); alone it would be 44. Ends about 03:25 (03:10..03:45).
+- Peak RSS 20 GB (J and LU each 9.1 GB; 17..28 GB P 0.8); the chain's RSS 3.5 GB (3..5); sum below 50 GB P 0.95.
+- Slowdown of the chain's C call 1 (41 min alone): ends at 03:15 (03:00..03:25) P 0.6.
+
+## Step 10 scored (ended 2026-12-13 04:41:39 UTC, rc 0; read from `nv_D3.0220_M384.json` and `.out`)
+State `nh_D3.0220_M384.npz` (K 21, D 3.022, n 33793, |F| 1.776e-13). J 8095 s, LU 264 s, 6 iterations, sigma settled at iteration 2.
+
+| sigma | value | residual |
+|---|---|---|
+| 1 | 7.711e-13 | 8.3e-17 |
+| 2 | 7.780e-13 | 3.4e-17 |
+| 3 | 5.105e-11 | 9.2e-17 |
+| 4 | 5.133e-11 | 5.8e-17 |
+
+Step: max|dz| 5.396e-08, |dz| 2.561e-07, share of |dz|^2 in the 4 vectors 0.9644, max|rest| 1.006e-08. Along the 4 vectors x_i . dz = -1.340e-07, +2.128e-07, +1.896e-09, -1.612e-09; -(u_i . F)/sigma_i = -8.276e-08, +1.598e-07, +1.878e-09, -1.602e-09. The part of dz along the 4 vectors has norm sqrt(0.9644) x 2.561e-07 = 2.51e-07, so its largest entry is at most 2.5e-7. **Verdict OK** (below 1e-6), by that bound alone.
+
+| forecast | actual | score |
+|---|---|---|
+| sigma_1 median 6e-13 (1e-13..3e-12) | 7.711e-13 | hit |
+| K 21 and K 20 on one curve, within 0.5 decade of the interpolation | 0.64 decade above t5's chord (1.77e-13), 0.14 decade under the quadratic (1.07e-12) | miss against the chord, hit against the quadratic |
+| sigma_2 within 10% of sigma_1 | 0.9% | hit |
+| sigma_3, sigma_4 6e-11 (1e-11..3e-10) | 5.105e-11, 5.133e-11 | hit |
+| right Delta sqrt below 1e-9 | 7.3e-31 and 1.0e-30 (all four below 1.1e-30) | hit |
+| right vectors in centre f0 above k/M 0.8 | 0.99 and 0.99 (sigma_1, sigma_2); 0.99 (sigma_3, sigma_4) | hit |
+| left vectors on the f2 of nodes 19 and 20 | 0.488 each (sigma_3), the same for the pair | hit |
+| max|dz| along the pair, median 5e-5 (1e-6..1e-2); OK P 0.1 | below 2.5e-7 (total max|dz| 5.4e-8) | median missed by 3 decades, the OK branch (P 0.1) came true |
+| share of |dz|^2 in the 4 vectors above 0.5 | 0.9644 | hit |
+| x_i . dz equals -(u_i . F)/sigma_i to 1% | sigma_3 1.0%, sigma_4 0.6%; sigma_1 62% off, sigma_2 33% off; the pair's sum 7.87e-8 against 7.70e-8, 2% off | miss for the pair, hit for 3 and 4 |
+| time 63 min (50..85), end 03:25 | 142 min, end 04:41 | missed |
+| peak RSS 20 GB (17..28) | 17.94 GB; pilot 1.11 GB; min available 36 GB | hit |
+
+Why the step-split median missed: it was calibrated on step 9, where F lay along the pair's left vector (|u_1 . F| / |F| about 1). Here |u_1 . F| is 6.4e-20 against |F| 1.78e-13, a ratio of 3.6e-7, so the pair's coefficient -(u_1 . F)/sigma_1 = 8.3e-8 is 3.6e-7 of |F|/sigma_1 = 0.23. The alignment at step 9 does not carry to other states.
+
+The time missed because the three 10-thread jobs (this, junk C until its kill at 03:45, seed 1 from 03:33) slowed J 2.4x (8095 s against 3400 s forecast). The pair's sum agrees with the forecast form to 2% while its two members differ by 5e-8 each, equal and opposite. That fits a rotation inside the near-degenerate pair (sigmas 0.9% apart); I have not tested it.
+
+D and K: sigma_1 falls 1598, 1567, 1196 and 681 decades per unit D between the successive points (K 21 up to 3.022, then the K 20 point at 3.026). A quadratic through the four K 21 points gives 2.9e-10 at 3.026 against the K 20 measurement 4.09e-10 (0.15 decade); a cubic through the same points gives 1.8e-16, so the extrapolation does not constrain it. A quadratic through 3.0193, 3.0202 and 3.026 gives 1.07e-12 at 3.022 against the measured 7.7e-13 (0.14 decade). No K effect shows at that resolution, and none is excluded: the K 20 and K 21 charts are not compared at one D.

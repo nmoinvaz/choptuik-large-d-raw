@@ -55,7 +55,10 @@ Step 9, option B (t5's hc of 23:53 UTC): `I1153-dh610/rn384/rn384_D3.0260_M384.n
 | walk start | 3.0184 | 21 | 7.7e-18 | 9.5e-17 | 1.145e-14 | 1.151e-14 |
 | walk | 3.0193 | 21 | 2.11e-16 | 2.19e-16 | 1.596e-13 | 1.597e-13 |
 | walk | 3.0202 | 21 | 5.43e-15 | 5.46e-15 | 1.634e-12 | 1.639e-12 |
+| cont384 | 3.022 | 21 | 7.711e-13 | 7.780e-13 | 5.105e-11 | 5.133e-11 |
 | rn384 | 3.026 | 20 | 4.093e-10 | 4.104e-10 | 3.617e-9 | 3.652e-9 |
 
 The pair is the same at D 3.026: right vectors in centre f0 above k/M 0.8 (share 1.000), left vectors on the f2 equations of the last two nodes (18 and 19, 0.464 each). sigma_1 is neither at the floor (1e-12 or below) nor at 1e-8 or above: it falls 4.9 decades from D 3.026 to 3.0202. The two sigmas of a pair agree to 0.3% here. D and K are not separated (3.026 is a K 20 chart).
 Step split there: max|dz| 1.53e-9, share 0.803, x_i . dz = -(u_i . F)/sigma_i to 5 digits. Scored forecasts: `desk_nullvec.md`.
+
+Step 10 (t5's hc of 02:17 UTC 13 Dec): `cont384/states/nh_D3.0220_M384.npz` (K 21, |F| 1.776e-13), `nv_D3.0220_M384.json`, started 02:19:14, ended 04:41:39 UTC, peak RSS 17.94 GB. The pair is the same (right vectors in centre f0, left vectors on the f2 of nodes 19 and 20); sigma_1 7.711e-13, sigma_2 7.780e-13, sigma_3 5.105e-11, sigma_4 5.133e-11. The step: max|dz| 5.396e-8, 0.964 of |dz|^2 along the 4 vectors, so the part along the pair is at most 2.5e-7: verdict OK (rule: below 1e-6). F is nearly orthogonal to the left vector (|u_1 . F| 6.4e-20 of |F| 1.78e-13), which is why the step is small; at step 9 it was aligned. x_i . dz equals -(u_i . F)/sigma_i for sigma_3 and sigma_4 to 1%, but not for the pair (62% and 33% off, the sum 2% off). Scored forecasts: `desk_nullvec.md`.
