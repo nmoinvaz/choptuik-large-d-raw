@@ -18,3 +18,22 @@ Basis: nh3115f (|F|0 2.24e-9: 8.75e-16 after call 1, 1.54e-27 after call 2, call
 | whole run | 2750 s | 2300 to 3800 |
 | peak memory (max RSS) | 2.7 GB | 2.4 to 3.2 |
 | converged (\|F\| below 1e-26, reason tol) | yes | p 0.9 |
+
+## Scored (2026-12-13 09:11:31 UTC; `nh3120f/run.log`, `nh3120f_D3.0120_M320.json`)
+
+Converged: reason tol, 2 Newton calls, |F| 2.73e-10 -> 1.81e-17 -> 1.05e-27, Delta 2.0955240729922208 -> 2.0955240729923270, 1851 tilted steps, margin 5.919e-04, min(c-x) -2.257e-03, end rel 2.55e-31. State sha256 96e7f7d3ab19025287cbb14b1bc7b198b371beec4b102e696ddb90c553c88fde.
+
+| quantity | forecast | range | actual | score |
+|---|---|---|---|---|
+| calls | 2, then reason tol | 2 to 3 | 2, tol | hit |
+| \|F\| after call 1 | 7.5e-18 | 7e-19 to 2e-17 | 1.81e-17 | hit, near the top (c = 243, the range's c was 10 to 250) |
+| \|F\| after call 2 | 1e-27 | 1e-28 to 3e-27 | 1.05e-27 | hit |
+| \|dDelta\| of call 1 | 1.1e-13 | 1e-14 to 3e-13 | +1.06e-13 | hit (sign positive; not forecast) |
+| dDelta of call 2 | 1e-27 in size | below 1e-20 | +3.60e-21 | hit on the range; 3.6e6 above the point (the point assumed the floor; the step's |dz| was 8.97e-14) |
+| final Delta | within 3e-13 of 2.0955240729922209 | | +1.06e-13 | hit |
+| seconds per call | 1300 | 1100 to 1700 | 1343, 1268 | hit |
+| whole run | 2750 | 2300 to 3800 | 2724 | hit |
+| peak memory (max RSS) | 2.7 GB | 2.4 to 3.2 | 2.71 GB (`time -l`; 2580 MB in the json) | hit |
+| converged | yes | p 0.9 | yes | hit |
+
+No miss. Ran beside job 6 (8 threads) and, for 16 min, job 2's `rii.py`; the call times were within the forecast.
