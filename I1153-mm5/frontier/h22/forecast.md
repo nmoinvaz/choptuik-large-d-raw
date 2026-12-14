@@ -1059,7 +1059,7 @@ Order: (a), leave the settings as they are. t5's reading: the chord contracts by
 
 No flag or code change on my side. Lane B2 goes on with `--chord_from 1e-5 --chord_max 30` through W11.
 
-## W8 call 4 (read 2026-12-14 23:01 UTC; call 4 22:18:56 to 23:00:01)
+## W8 call 4 (read 2026-12-14 23:00 UTC; call 4 22:18:56 to 23:00:01)
 
 | row | forecast (22:19) | actual | verdict |
 |---|---|---|---|
@@ -1072,6 +1072,54 @@ No flag or code change on my side. Lane B2 goes on with `--chord_from 1e-5 --cho
 
 log F4 / log F3 = 1.667 (W7 gave 1.673); dDelta / F3 = 0.0340 (range 0.0346 to 0.0532 before: just below it); |dz| / F3 = 2.4e4 (forecast 6.9e4 from W7: low by 2.9). Call 5 started 23:00:01 (the last Newton call of the old pilot on W8).
 
-Forecast for W8 call 5 (written 2026-12-14 23:01 UTC, before it ends):
+Forecast for W8 call 5 (written 2026-12-14 23:00 UTC, before it ends):
 - |F| at the floor 5e-28 (2e-29 to 3e-27), 1 to 3 e-28 most likely (W7: 1.10e-28); dDelta +1.6e-18 (0.034 times F4; +5e-19 to +4e-18), |dz| 1e-12 (2e-13 to 5e-12; 2.4e4 times F4, 1e-12), time 2420 s (1900 to 2900), ends about 23:41 (23:30 to 00:10).
 - Reason tol (F < 1e-26), 5 calls total (0.92), final Delta - Delta0 -3.527637e-9 (within 5e-15), walk check yes (diff to W6 -3.535193e-9: +7.56e-12 against the bar 5e-11) 0.93.
+
+## W9 Newton call 3 (log "call 4"; read 2026-12-14 23:10 UTC; 22:36:33 to 23:10:05) and the chord forecast (composed 23:10 from my 23:10:32 read, which had the state 4 line and no chord line; saved to this file at 23:11:00, after chord 0 had printed at 23:10:41, so the first-step row below is disclosed, not a clean forecast: chord 0 was 5.39e-11 -> 6.10e-14, ratio 1.13e-3, inside the range I wrote, and I did not read it before writing)
+
+| row | forecast (22:38) | actual | verdict |
+|---|---|---|---|
+| \|F\| | 6e-13 (5e-14 to 3e-12) | 5.39e-11 | MISS by 1.7 orders above the range |
+| \|dz\| | 3e-3 (5e-4 to 1e-2) | 9.19e-3 | hit, at the top (3x the point) |
+| dDelta | -2.7e-12 (-1e-11 to +3e-12) | -5.42e-12 | hit |
+| time | 2000 s (1850 to 2300) | 1974.7 s | hit |
+| end | about 23:10 (23:05 to 23:20) | 23:10:05 | hit |
+| Delta - Delta0 now | final -3.5240e-9 (-3.5225e-9 to -3.5255e-9) | -3.526826e-9 | outside the range by 1.3e-12 (but the final is still to move by the chord phase, probably 1e-12 to 5e-12) |
+
+The |F| miss: I used F1 = F0^1.66 (the exponent from W3 to W8's calls 3 to 5, where the step is small). With the start at 1.15e-7 the log ratio is 1.479. The better model is F1 = k |dz|^2, k = 2.9e-7 (W8 call 3: 1.40e-10 at |dz| 2.20e-2) and 6.4e-7 (this call: 5.39e-11 at 9.19e-3), the two within a factor 2.2. With the |dz| of 3e-3 I forecast, that model gives 3e-12 to 6e-12, so the range was wrong too. The wrong part was |dz|: 9.2e-3 is 8e4 times F0, against 2.3e4 to 7e4 in the other calls (the chord step of the first phase moved z along the weak directions, which Newton then has to correct by a larger step).
+
+Chord phase after this call (the pilot starts it at F < 1e-5 with lam 1):
+- contraction per step c |z_LU - z*| with c = 0.055 from the first phase (0.12 at |dz| 2.2) and |dz| 9.19e-3: 5e-4 per step (1e-4 to 1e-2, with the 0.58 of the second step in the first phase as the bad case).
+- first chord step: |F| 2.7e-14 (5e-15 to 5e-13); chord steps taken 5 (3 to 10); rejected 0 (0 to 1); chord_converged yes (0.70; F below 1e-26 needs 5 steps at 5e-4, 7 at 1e-2 is also ok, 10 at the bad case 0.5 is not).
+- timing: step 0 38 s after state 4 (the first chord line at about 23:10:43), then 19 s a step: the phase ends about 23:12:25 (23:11:30 to 23:14:30); the state after it 37 s later, W9 ends about 23:13 (23:12 to 23:16) if the chord converges; if not, a Newton call (+2000 s, ends about 23:48).
+- final Delta - Delta0 -3.5268e-9 (-3.5258e-9 to -3.5278e-9; the chord dDelta is about 0.035 F = 2e-12 in either sign), walk check yes (diff to W7 +4.1e-12 against the bar 5e-11) 0.9.
+- W9 wall 6,300 s (5,900 to 7,500), 2 Newton calls plus the first phase's 1 chord step plus this phase's chord steps at the same LU: "3 Newton calls" in t5's count, one of them replaced by the chords if this phase converges.
+
+## W9 final (read 2026-12-14 23:13 UTC; started 21:26:28, ended 23:12:46)
+
+Result: converged, reason tol, |F| 5.71278584567875e-28, Delta 2.0744699834355470530576459755308447332259623840833, Delta - Delta0 -3.525021e-9, walk check yes (diff to W7 +5.867e-12 against the bar 5e-11; rev 6e2e7554 with `--chord_from 1e-5 --chord_max 30`), 3 Newton calls, chord steps 6 taken and 1 rejected (phase after call 2: 1 and 1; phase after the third call: 5 and 0, with |F| 5.39e-11 -> 6.10e-14 -> 8.14e-19 -> 2.46e-21 -> 8.13e-25 -> 5.71e-28), wall 6,378.6 s (W7 10,125 s: 3,746 s less, 37%), peak RSS 2,662 MB.
+
+| row | forecast | actual | verdict |
+|---|---|---|---|
+| chord steps of the 2nd phase | 5 (3 to 10) (23:11) | 5 | hit |
+| chord rejected of the 2nd phase | 0 (0 to 1) | 0 | hit |
+| chord_F of its first step | 2.7e-14 (5e-15 to 5e-13) | 6.10e-14 | hit, but disclosed (the line was printed before the file was saved) |
+| chord_converged | yes (0.70) | yes | hit |
+| W9 end | about 23:13 (23:12 to 23:16) | 23:12:46 | hit |
+| wall | 6,300 s (5,900 to 7,500) | 6,378.6 s | hit |
+| final Delta - Delta0 (23:11) | -3.5268e-9 (-3.5258e-9 to -3.5278e-9) | -3.525021e-9 | MISS by 8e-13 outside the range: the chord phase moved Delta by +1.8e-12 from -3.526826e-9 (I wrote 2e-12 in either sign and centered it on the wrong side) |
+| final Delta - Delta0 (21:05) | -3.525e-9 (-3.522e-9 to -3.528e-9) | -3.525021e-9 | hit (2e-14 off) |
+| walk check (bar) | yes (0.8 / 0.9) | yes, diff +5.87e-12 | hit |
+| the 21:05 wall forecast | 4,600 s (4,000 to 5,300) | 6,378.6 s | MISS (void after the first phase; the two chord phases and 3 Newton calls cost 2 x 1,980 s + 1,975 s + 2 min of chords + 6 state evaluations of 37 s) |
+| the 21:05 chord forecast, steps and rate | 6 taken, 1.6e-4 per step | 1 + 5 taken, rate 0.12 after the 2.2 step, then 1.1e-3, 1.3e-5, 3.0e-3, 3.3e-4, 7.0e-4 after the 9.2e-3 step | MISS in the first phase; the second phase has a scatter of the per-step rate between 1.3e-5 and 3.0e-3 |
+
+Delta - Delta0 along the walk (1e-9): W3 -3.55097, W4 -3.54514, W5 -3.53944, W6 -3.535193, W7 -3.530888, W8 -3.527637, W9 -3.525021. The steps between points: +5.83, +5.70, +4.25, +4.31, +3.25, +2.62 (1e-12). W8 (old pilot, Newton to the floor) and W9 (chord pilot) both lie on it, so the chord path gives the same point as the Newton path inside the trend's scatter; the chord pilot has no run on the same D with the old one, so no bit comparison exists.
+
+Where the time went: Newton call 1 2,018 s, call 2 1,979 s, the third call 1,975 s: 5,972 s of 6,379 s. The chord phases (57 s and 112 s) cost 169 s, the six state evaluations 222 s. The 3 calls that remain have the large steps (|dz| 9.4, 2.2, 9.2e-3); the second phase's 5 chord steps (19 s each) replaced the fourth and fifth Newton calls of the earlier walks (about 4,900 s).
+
+Forecast for W11 (written 2026-12-14 23:14 UTC, before it starts): lane B2 waits for W8's walk check (W8 ends about 23:41), then starts W11 (n = 12, D 3.0109375 - 12 x 3.125e-5 = 3.010562500) from W9 with Delta0 = 6 W9 - 8 W8 + 3 W7. The old lane A starts W10 (n = 11) at the same time, from W8.
+- 3 Newton calls (0.75; 4 if the chord phase after call 2 gives nothing and the third call leaves the chord above 1e-26), chord steps in total 5 to 7 taken, 0 to 1 rejected.
+- wall 6,400 s (5,900 to 8,000) on 10 threads beside lane A (W9's was 1,975 s a call beside W8 on 8 threads).
+- final Delta - Delta0 -3.5209e-9 (-3.5195e-9 to -3.5225e-9): the steps between points fall by about 0.85 each (+5.83 to +2.62 in five steps), so W10 is about +2.2e-12 and W11 about +1.9e-12 beyond the point before. W11 - W9 = +4.1e-12 (+3e-12 to +6e-12) against the bar 5e-11; walk check yes 0.9.
+- W10 (lane A, n = 11): Delta - Delta0 -3.5228e-9 (-3.5214e-9 to -3.5242e-9), on the old pilot at 8 threads (5 calls, about 12,400 s like W8's, ends about 03:05 on 12-15 if it starts 23:41).
