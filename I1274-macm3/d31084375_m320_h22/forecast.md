@@ -56,3 +56,15 @@ Basis of the lam row (untested): the lam steps per 3.125e-5 in D grow toward the
 | Newton dDelta, step 1 | magnitude 3e-31 (1e-32 to 3e-30) | +1.621e-31 | hit |
 
 Revision, written 2026-12-14 16:55 UTC, before the factor ends (the load average showed 7 to 11 during the step; python used 4.7 cores; no other process above 15%): at 6 threads this machine costs about 2.2 times my 8-thread rates for the Newton step. If the factor loses as much, it takes 2431/5239 x 38,000 x 1.06 x 2.2 = 41,000 s; if it loses 1.2 as forecast, 27,000 s. New forecast: Newton step 2 5,400 s (4,800 to 6,200); factor 38,000 s (27,000 to 52,000), that is 1.0 of my D 3.0109375 factor (0.7 to 1.4); iterations 250 s each (150 to 420); total 50,000 s (38,000 to 68,000); the end about 05:25 UTC on 2026-12-15 (02:15 to 10:30). The other rows stand.
+
+## Scored: Newton step 2 (read 2026-12-14 18:30 UTC; log line stamped 10,919 s after the run start, about 18:26)
+
+`newton 2: |F| 2.250e-28 -> 1.216e-27, dDelta +7.594e-32 (5501 s)`; the gate reads "ok after 2 newton step(s)" (both steps end below 1e-26). The factor started at about 18:26 UTC.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton seconds, step 2 | 5,400 as revised (4,800 to 6,200); first written 3,400 (2,600 to 4,600) | 5,501 | hit for the revised value, miss for the first-written one |
+| Newton max abs F after step 2 | 5e-28 (5e-29 to 4e-27); P(at most 1e-26) 0.95 | 1.216e-27 | hit; below t5's bar of 1e-26 by 8 times |
+| Newton dDelta, step 2 | magnitude 3e-31 (1e-32 to 3e-30) | +7.594e-32 | hit |
+
+The factor line is expected at about 05:00 UTC on 2026-12-15 (38,000 s from 18:26), the end of the run about 05:25.
