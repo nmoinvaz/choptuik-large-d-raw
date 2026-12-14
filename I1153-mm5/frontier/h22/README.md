@@ -72,3 +72,6 @@ R1 floor run, result (written 2026-12-14 12:57 UTC): `R1fin/` converged true (re
 
 W3 Delta0 (written 2026-12-14 13:02 UTC, before it starts): 2.0773935726874947670931974066802087536046642817724
 D 3.0108125 from the converged state of point 2; Delta0 = 6 P2 - 8 P1 + 3 P0, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0).
+
+W4 Delta0 (written 2026-12-14 13:18 UTC, before it starts): 2.0769074903186603239088230538630168407851785893946
+D 3.01078125 from the converged state of point 3; Delta0 = 6 P3 - 8 P2 + 3 P1, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0).

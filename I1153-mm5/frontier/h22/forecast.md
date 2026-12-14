@@ -539,3 +539,22 @@ W3 forecast (rows scored when it ends):
 Standing forecast for W4, W5 and each later point (same rows, scored per point): state 0 |F| 4e-2 (3e-2 to 8e-2); call 1 |F| 1.5e-4 (6e-5 to 1e-3); 5 calls to tol (P 0.85); final |F| 1e-28 (2e-29 to 3e-27); Delta - Delta0 equals 4 times the previous point's one-step miss, scored by the previous point's miss (W2's is -8.88e-10, so W4: -3.5e-9, range -1.5e-9 to -8e-9); call time 1900 s (1500 to 2600); gate and walk check pass 0.93 each, falling 0.02 per point below D 3.0108.
 
 W3 started 2026-12-14 13:03:55 UTC (lane B, pid 74436; the pilot's own start line reads 13:02:59). State 0 |F| 3.95e-2 against the forecast 4.0e-2 (3e-2 to 8e-2): hit. Delta0 digits sent to t5 at 13:04. The lane scripts (lane.sh, lane_tools.py) were written at 13:02, before the start; dry-tested: point K's walk check read as pending, yes or no from a mutated probe file (no gives rc 2), tags and D strings of W3 to W5, and the Delta0 of W3 equal to t5's digits.
+
+## W2 call 5 and final (read 2026-12-14 13:18 UTC; W2 ended 13:17:43), scored against the 12:44 forecast
+
+W2: converged true, reason tol, 5 calls, |F| 7.291e-28, Delta 2.0778791807918627200906899693415019601250349757362, Delta - Delta0 -8.881e-10, wall 10,912 s, peak RSS 2.81 GB. chain3's walk check: yes.
+
+| row | forecast | actual | verdict |
+|---|---|---|---|
+| call 5 time | 1900 s (1700 to 2500) | 2034.9 s | hit |
+| \|F\| after call 5 | 7e-29 (1e-29 to 1e-27) | 7.291e-28 | in range, 10 times above the point: the floor of W2 is above W1's 7e-29, like F's and R1fin's |
+| below tol 1e-26 | 0.97 | yes | hit |
+| Delta - Delta0 | -8.881e-10 | -8.881e-10 (-8.88097e-10) | hit |
+| ends | about 13:15 (13:05 to 13:35) | 13:17:43 | hit |
+| within the bar, walk check yes | 0.99, 0.97 | yes, yes | hit |
+
+The floor of the five 22-node solves: W1 7.0e-29, W2 7.3e-28, F 1.2e-27, R1fin 2.5e-27 (R1 and R2 unused). W3's call-5 row (1e-28, range 2e-29 to 3e-27) holds, with the point likely high.
+
+## W4 start (lane A, 2026-12-14 13:18 UTC)
+
+Started 13:18:01 from W2's converged npz, 8 threads, Delta0 2.0769074903186603239088230538630168407851785893946 (6 W2 - 8 W1 + 3 F; Lagrange equal to 1e-50), the standing forecast above. State 0 |F| 3.97e-2 against 4e-2 (3e-2 to 8e-2): hit. Delta0 sent to t5 at 13:18.
