@@ -13,3 +13,7 @@ Rule (t5, 01:27 UTC), the Delta bar |Delta - Delta0| <= 1e-6 with Delta0 = 2.078
 
 Queue: starts when the fblocks chain ends (about 01:56). The nleq control and planted truth start after this chain (and its replan) ends; nleq run 3 stays held.
 Files: `forecast_D3.010890625qg.md` (written before the run), `chain.sh`, `chain.out`, `run.log`, `probe_stop.txt`, `nh310890625qg_*`.
+
+## Not run (t5, hc 05:58 UTC on 2026-12-14; written 06:02 UTC)
+
+t5 dropped this run: "qg: no longer wanted. The 22-node walk replaces it." Nothing here was started; `chain.out` and `probe_stop.txt` hold only the stop at 02:06.

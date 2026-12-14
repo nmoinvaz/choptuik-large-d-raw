@@ -135,3 +135,5 @@ Corrections to my own notes above, written 05:57 UTC:
 | miss | largest pivot (23% below the range), Newton dDelta step 2 (1.5 times below the range), lam(after) - lam(before Newton) (3.7 times below the range) |
 
 Results: lam 8.7745424595647638298 and gamma 0.11396605630529960988 at D 3.01090625, M 320, on the 21-node solution (the 22-node Delta of h22 is 1.2517360776e-6 below its Delta).
+
+Correction (06:04 UTC): the tally heading above says 17 rows; its three lines list 13 rows and the stop-rule call as hits, 3 in range and 3 misses, 19 rows in all. The heading was a counting slip; the lines are right.
