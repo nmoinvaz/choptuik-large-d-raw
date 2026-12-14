@@ -43,3 +43,19 @@ D 3.0145: converged False (reason stop_lam, 2 steps, |F| 2.05e-03), Delta 2.1316
 2026-12-14 17:12:36 UTC chain 6 ends: no 3.01475 json/jsonl: stop and report
 2026-12-14 17:12:48 UTC floor A/B: checkpoint check rc 0
 2026-12-14 17:12:48 UTC D 3.01475 floor A/B pilot start from cj301475h22_D3.014750_M384_ckpt.npz, junk 24, junk_edge 8, junk_sigma_floor 1e-12, timeout 36000 s
+2026-12-14 22:39:35 UTC D 3.01475 floor A/B pilot end rc 1
+D 3.01475 floor A/B: converged False (reason it_max, 6 steps, |F| 2.678e-11), Delta 2.1351646792908236802114773282579583108960152195969, |F| per state ['1.68e-06', '3.04e-07', '2.24e-08', '1.92e-09', '2.91e-11', '2.76e-11', '2.68e-11'], lam per call [1.0, 1.0, 1.0, 1.0, 0.03125, 1.0], dz_full per call [1.187, 1.579, 0.652, 0.836, 9.392, 9.213], junk per call [15, 14, 14, 14, 12, 13]
+D,tag,call,w,removed,delta_content,lost_kept,full,sig_removed_max,sig_removed_min,sig_delta_min,sig_delta_max,sig_next,ratio_next,gap,agree_rel,agree_n,lam,dz_full,F_after,unres_n,res_bound
+3.014750,cj301475fh22,1,24,15,9,0,0,1.065e-09,2.173e-16,1.050e-10,1.227e-06,6.105e-07,1.04,0,2.42e-03,16,1,1.187e+00,3.044e-07,0,1.456e-08
+3.014750,cj301475fh22,2,24,14,10,2,0,1.061e-09,6.873e-18,1.050e-10,1.000e+150,1.387e-07,2.07,0,9.46e-10,12,1,1.579e+00,2.243e-08,2,4.605e-10
+3.014750,cj301475fh22,3,24,14,10,3,0,1.065e-09,2.234e-18,1.049e-10,1.000e+150,1.005e-07,1.42,0,5.30e-07,12,1,6.524e-01,1.922e-09,2,1.497e-10
+3.014750,cj301475fh22,4,24,14,10,3,0,1.096e-09,8.998e-19,1.050e-10,1.000e+150,1.000e+150,6.82e+157,1,1.04e-06,12,1,8.360e-01,2.906e-11,2,6.029e-11
+3.014750,cj301475fh22,5,24,12,12,5,0,3.386e-12,3.922e-19,1.058e-10,1.000e+150,1.000e+150,1.47e+158,1,1.45e-09,10,0.03125,9.392e+00,2.760e-11,2,2.628e-11
+3.014750,cj301475fh22,6,24,13,11,4,0,1.064e-10,3.830e-19,1.050e-10,1.000e+150,1.000e+150,1.49e+157,1,2.44e-10,10,1,9.213e+00,2.678e-11,5,2.566e-11
+2026-12-14 22:39:35 UTC D 3.01475 floor A/B end
+G1 floor: reason 'it_max' (floor_cut or line search; it_max, stop_lam or stall when the last cut 1.03 is below 10): ok
+G2 |F| 2.678e-11 below 1e-09: ok
+G3 last |F| 2.678e-11 within 1.1 x the run's lowest 2.678e-11 (1.0000x), the call before 2.760e-11: ok
+G4 Delta moved 7.312e-12 between the last two states, bar 1e-10: ok
+floor gate: PASS
+2026-12-14 22:39:35 UTC chain 7: the floor gate passed for D 3.01475f
