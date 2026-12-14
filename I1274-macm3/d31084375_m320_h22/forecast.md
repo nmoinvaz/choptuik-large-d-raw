@@ -44,3 +44,15 @@ Basis of the lam row (untested): the lam steps per 3.125e-5 in D grow toward the
 | `control` (`--mutate=chart --plan stored`), max abs F | 2.3e-4 (1e-6 to 1e-3) | 2.325e-04 | hit (2.289e-04 at D 3.01090625) |
 | check seconds (plain, stored, control) | 40, 25, 40 (20 to 120) | 35, 25, 25 | hit |
 | stop rule | go, P 0.95 | go (stored 7.291e-28, control 2.325e-04) | hit |
+
+## Scored: Newton step 1 (read 2026-12-14 16:55 UTC; log line stamped 5418 s after the run start, about 16:54)
+
+`newton 1: |F| 7.291e-28 -> 2.250e-28, dDelta +1.621e-31 (5392 s)`; the gate reads "ok after 1 newton step(s)".
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton seconds, step 1 | 3,400 (2,600 to 4,600) | 5,392 | miss, 17% above the top: 2.22 s per tilted step at 6 threads. I scaled my 8-thread rate of about 1.1 s per step by 1.2 for 6 threads; the h22re pilot had just shown 2.1 s per step at 6 threads on this machine and I did not carry it over |
+| Newton max abs F after step 1 | 4e-28 (5e-29 to 3e-27) | 2.250e-28 | hit |
+| Newton dDelta, step 1 | magnitude 3e-31 (1e-32 to 3e-30) | +1.621e-31 | hit |
+
+Revision, written 2026-12-14 16:55 UTC, before the factor ends (the load average showed 7 to 11 during the step; python used 4.7 cores; no other process above 15%): at 6 threads this machine costs about 2.2 times my 8-thread rates for the Newton step. If the factor loses as much, it takes 2431/5239 x 38,000 x 1.06 x 2.2 = 41,000 s; if it loses 1.2 as forecast, 27,000 s. New forecast: Newton step 2 5,400 s (4,800 to 6,200); factor 38,000 s (27,000 to 52,000), that is 1.0 of my D 3.0109375 factor (0.7 to 1.4); iterations 250 s each (150 to 420); total 50,000 s (38,000 to 68,000); the end about 05:25 UTC on 2026-12-15 (02:15 to 10:30). The other rows stand.
