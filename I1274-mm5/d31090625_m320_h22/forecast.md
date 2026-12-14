@@ -74,6 +74,6 @@ The two Newton steps are done at 07:07; the factor step follows (forecast 15,500
 | factor seconds | 15,500 (13,500 to 20,000) | 15,685 | hit, 1.2% above the point (14,767 s at 21 nodes, so 22 nodes cost 6.2% more) |
 | smallest pivot | 2.9e-5 (1e-5 to 5e-5) | 2.89e-5 | hit (2.89e-5 at 21 nodes) |
 | largest pivot | 1.2e3 (7e2 to 2.5e3) | 1.19e3 | hit (1.16e3 at 21 nodes) |
-| factor line time | about 11:20 | about 11:29:08 | 9 min late: I added 3961 s of Newton to 15,500 s from the start at 06:01:42 and read 06:01:42 + 19,461 s as 11:26; the Newton steps ran 3961 s from the line's start, so the factor began at 3961 s and the sum was 19,646 s |
+| factor line time | about 11:20 | about 11:29:08 | 9 min late: 06:01:42 + 3961 s of Newton + the 15,500 s forecast is 11:26, so my 11:20 was a rounding 6 min early; the factor itself ran 185 s over the point |
 
 Rest of the run, from the factor line (iterations start at 11:29:08): 5 iterations at 205 s (150 to 290) end about 11:46; residual check 45 s; compare step 175 s; the run ends 11:51 (11:46 to 12:10). The other rows of the table above stand.

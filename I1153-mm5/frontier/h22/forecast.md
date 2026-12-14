@@ -428,3 +428,14 @@ Forecast for the rest of W2 (written 10:17 UTC, from W1's readings; the first dr
 | Delta(call 1) - Delta0 | not forecast (W1's call 1 read -7.358e-6 and call 2 undid it) | -7.427e-6 | the same shift as W1's, 1.0094 times it; not evidence about Delta(D) until |F| has fallen |
 
 Call 2 (ends about 11:30): |F| 4.6e-8 (1e-8 to 3e-7); Delta - Delta0 -4e-10 (-1e-9 to 0; W1's call 2 read -4.1e-10) with dDelta +7.4e-6.
+
+## W2 call 2 (read 2026-12-14 11:31 UTC; call 2 ran 10:53:53 to 11:30:33, Newton step 2172.5 s, |dz| 0.4929)
+
+| quantity | forecast (10:54) | actual | verdict |
+|---|---|---|---|
+| max abs F after call 2 | 4.6e-8 (1e-8 to 3e-7) | 4.757e-8 (contraction 8.4e-4; W1's 8.3e-4) | hit |
+| dDelta of call 2 | +7.4e-6 | +7.4268e-6 | hit; it undoes call 1's shift (-7.4269e-6) to 1.0e-10 |
+| Delta(call 2) - Delta0 | -4e-10 (-1e-9 to 0) | -9.589e-11 | inside the range, 4 times below the point |
+| call time | 36 min | 36.2 min (2172.5 s + 28 s state) | hit |
+
+Rest of W2, using W1's ratios (dDelta of call 3 over |F| before it: W1 -1.675e-2): |F| after call 3 1.6e-12 (3e-13 to 1e-11; W1's call 3 cut 3.4e-5 from 4.6e-8); after call 4 1e-21 (1e-22 to 1e-19); after call 5 7e-29 (1e-29 to 1e-27); dDelta of call 3 -8.0e-10 (-5e-10 to -1.3e-9), so Delta - Delta0 at convergence -9e-10 (-6e-10 to -1.3e-9); 5 calls 0.8, 6 calls 0.15. Call 3 ends about 12:07, call 4 about 12:43, call 5 about 13:20 (13:15 to 13:35); W2 passes the bar 0.99; chain3's "W2 walk check:" yes 0.95.
