@@ -331,3 +331,31 @@ Old against new --next on the stored points (each file alone): see below.
     D3.0145/cj30145h22_D3.0145_M384.jsonl: old 24 rc 0  | new 24 rc 0 
     D3.01475/cj301475h22_D3.014750_M384.jsonl: old 24 rc 0  | new 24 rc 0 
     D3.01475f/cj301475fh22_D3.014750_M384.jsonl: old EDGE_MISMATCH rc 2  | new 24 rc 0 
+
+## Floor A/B, call 4 of D3.01475f scored (read 20:49:33 from the log, jsonl, window_log and delta_watch by me; written 20:50 UTC)
+Read: lam 1, |F| 1.922e-9 -> 2.906e-11 (cut 66.1), Delta 2.1351646792828375 (dDelta +9.40e-12), t_call 3187 s, wall 13004 s, RSS 3459 MB. Window 24: 14 removed (1.1e-9 down to 9.0e-19), 10 kept with Delta content, 3 of them sentinels; max|dz| 0.836 full -> 0.00202 after removal. Delta watch: +1.672e-8, within the bar. window_log (scoped): lost_kept 3, full 0, e[w] lost so gap 1, agree 1.04e-6 over 12 with 2 unresolved (1.0495e-10, 1.0628e-10; bound 6.0e-11), --next 24 rc 0. The run goes on (cut 66 is not a floor).
+| Quantity | Forecast | Read | Score |
+|---|---|---|---|
+| lam | 1 at P 0.65 | 1 | hit |
+| \|F\| after | 2e-10 (3e-11 to 1e-9) | 2.906e-11 | MISS (below the range) |
+| cut under 10 (floor_cut ends the run) | P 0.50 | 66.1 | MISS |
+| removed / kept | 14 (10-20) / 10 (6-14) | 14 / 10 | hit |
+| lost_kept | 3-5 | 3 | hit |
+| max\|dz\| full -> after | 0.3 (0.05-1) -> 0.01 (0.003-0.05) | 0.836 -> 0.00202 | full: hit; after removal: MISS (below range) |
+| Delta change | 1e-11 (1e-12 to 1e-10) | +9.40e-12 | hit |
+| call end | 20:48 | state 4 at 20:49:33 | hit |
+Pattern: the three |F| forecasts of this run (calls 2, 3, 4) were too high by 3.6, 1.0 and 6.9, and the post-removal max|dz| too high in calls 3 and 4. The cut grew from 11.7 to 66 in call 4, as a Newton step does once the junk no longer limits it.
+
+## Forecast: floor A/B call 5 of D3.01475f, written 20:50 UTC 14 Dec, after the call started at 20:49:33 and before any line of it
+Disclosure: calls 1-4 (cuts 5.5, 13.6, 11.7, 66, all lam 1) were read first. Guesses.
+| Quantity | Guess (range) |
+|---|---|
+| lam | 1 at P 0.85 |
+| \|F\| after (2.91e-11 before) | 4e-13 (5e-14 to 5e-12); below tol 1e-12 (converged) at P 0.60 |
+| removed / kept | 14 (10-20) / 10 (6-14); lost_kept 3-5 |
+| max\|dz\| full -> after removal | 0.1 (0.01-0.8) -> 3e-4 (3e-5 to 5e-3) |
+| Delta change | 2e-12 (1e-13 to 2e-11) |
+| call end | 21:43 (3150-3300 s after 20:49:33) |
+| the run | converged at call 5 P 0.60; floor_cut or stall at call 5 P 0.30; call 6 needed P 0.10 |
+| Delta watch at the end | within 5e-8 of the prediction P 0.95 (call 4: +1.672e-8) |
+Chain 7 starts 3.0145f by itself at a converged or gate-pass end; the 3.0145 M 320 row is read by hand (nh/D3.0145h/nh3145hr_D3.0145_M320.json), not by the pilot.
