@@ -80,3 +80,58 @@ The `sign +0 ln|det| nan` form is the block-storage output of every earlier job'
 | factor line time | about 05:57 (05:07 to 06:57) | 05:36:47 | hit |
 
 Next: the iteration lines, forecast about 210 s each (150 to 280), 5 iterations (4 to 8): the iterations end about 05:54 (05:50 to 06:05). The two passes after them (about 2,500 s) end the run about 06:35 (06:20 to 07:00); the total-wall row, less the 1,233 s the factor saved, gives 06:31. (Corrected at 05:38 UTC from a looser first sentence, before any iteration line was read.)
+
+Iteration lines (05:53 UTC; the five steps at 18751, 18965, 19135, 19306 and 19475 s after the start, so 05:41:04 to 05:53:08):
+
+| step | lam | change | correction | evaluations | seconds |
+|---|---|---|---|---|---|
+| 1 | 8.7745430819999143232 | +5.839e-04 | 2.194e-04 | 6 | 256.2 |
+| 2 | 8.7745424595040374475 | -6.225e-07 | 9.414e-10 | 5 | 214.9 |
+| 3 | 8.7745424595647828671 | +6.075e-11 | 1.300e-13 | 4 | 169.5 |
+| 4 | 8.7745424595647638227 | -1.904e-14 | 4.814e-17 | 4 | 170.7 |
+| 5 | 8.7745424595647638298 | +7.075e-18 | 1.848e-20 | 4 | 169.7 |
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| lam | 8.7740 (8.770 to 8.778) | 8.7745424595647638298 | in range, point off by 5.42e-4 (6e-5 of lam); the parabola through the table's lambda sat that far from the 21-node row's own |
+| iterations to tol 1e-15 | 5 (4 to 8) | 5 (the change of step 5, 7.1e-18, is the first below 1e-15) | hit |
+| seconds per iteration | 210 (150 to 280) | 256, 215, 170, 171, 170; mean 196 | hit |
+
+Still to score when the run ends: gamma = 1/lam, max abs M(lam)x / max abs x, lam(after) - lam(before Newton), the two passes, the total wall, the exit code, the max resident set.
+
+Final line (05:54 UTC; stamped 19517 s, so 05:53:50): `lam 8.7745424595647638298, gamma 0.11396605630529960988; max|M(lam) x| / max|x| 1.160e-23`
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| gamma = 1/lam | 0.11397 (0.11390 to 0.11403) | 0.11396605630529960988 | hit, 4e-6 from the point |
+| max abs M(lam)x / max abs x | 1e-20 (1e-27 to 1e-15) | 1.160e-23 | in range, 3.1 orders below the point |
+
+The passes (`--compare`) are still running at 05:54. Still to score: lam(after) - lam(before Newton), the passes, the total wall, the exit code, the max resident set.
+
+## Run ended (05:57 UTC; read by me from `rii_m320_block.log` and `chain.out`)
+
+Compare step: `[ 19687 s] step 1: lam 8.7745424595647638298 (change -2.707e-21), correction 7.098e-24, 4 evaluations (170.8 s)`, then `before the Newton steps: lam 8.7745424595647638298; lam(after) - lam(before) +2.707e-21 (gamma -3.516e-23)`. Wall `19687.67 s`, maximum resident set size 3,735,994,368 B, `job rc 0`, `chain gamma rc 0`, end 05:56:41.
+The `peak memory footprint 1294576` and `instructions retired` 1.08e7 lines are the same constants in every job's log through jobm3.sh (the three chart checks and D 3.011, 3.015 jobs show 1,294,576 too), so they belong to the wrapper, not the job; the job's peak is the maximum resident set size.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| lam(after) - lam(before Newton) | magnitude 1e-17 (1e-20 to 1e-14), sign open | +2.707e-21 (gamma -3.516e-23) | miss, 3.7 times below the range; the two Newton steps moved Delta by -4.31e-31, as the row said, but lam moved 4 orders less than 1e-17 |
+| max resident set | 4.1 GB (2.6 to 5.5) | 3.736 GB | hit |
+| total wall, chart checks to end | 23,000 s (19,000 to 32,000) | 19,687 s (the run alone, from 00:28:33) | in range, at its lower edge; the row's make-up was wrong, see below |
+| exit code of the main run | 0 | 0 | hit |
+
+The "two passes about 2,500 s" in the total-wall row did not exist: after the iterations the run had one 42 s residual check (19475 to 19517 s) and the `--compare` step of 171 s, 213 s in all. The factor ran 1,233 s under its point and the passes about 2,290 s under theirs, so the total landed in the range by a cancelling pair of errors, not by a good forecast. The `--compare` row of the table and the two-pass time are my misreading of what `--compare` does.
+
+Corrections to my own notes above, written 05:57 UTC:
+- The largest-pivot row's note said the earlier jobs' largest pivots "were not monotone in D". They were monotone (4.3e2, 9.5e2, 1.65e3 at D 3.02, 3.015, 3.011, rising as D falls) and this row's 1.16e3 breaks that trend; the cause was not examined.
+- The lam row's note says the parabola through the table's lambda "sat that far from the 21-node row's own". That is a guess; I did not test it.
+
+### Whole-forecast tally (17 rows of the table, and the stop-rule call)
+
+| result | rows |
+|---|---|
+| hit | chart plain, chart control, chart stored plan, stop-rule call (P 0.97), gamma, smallest pivot, Newton seconds, Newton |F| after 2 steps (at the low edge), factor seconds, factor time, max resident set, iterations, seconds per iteration, exit code |
+| in range, off the point | lam (5.4e-4 off), max abs M(lam)x / max abs x (3.1 orders below), total wall (a cancelling pair of errors) |
+| miss | largest pivot (23% below the range), Newton dDelta step 2 (1.5 times below the range), lam(after) - lam(before Newton) (3.7 times below the range) |
+
+Results: lam 8.7745424595647638298 and gamma 0.11396605630529960988 at D 3.01090625, M 320, on the 21-node solution (the 22-node Delta of h22 is 1.2517360776e-6 below its Delta).

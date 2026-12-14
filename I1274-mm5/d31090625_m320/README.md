@@ -47,3 +47,7 @@ It is imported by nothing the run uses (`rii.py`, `tilt_det.py`, `tilt_newton.py
 ## Note on the input (2026-12-14 04:54 UTC)
 
 This job's input is the 21-node solution at D 3.01090625. The 22-node solution of h22 (`I1153-mm5/frontier/h22/F/`) has Delta 2.0788489955216160626105839746405675896868180412162, which is -1.2517360776e-6 from the 21-node Delta. The lam found here belongs to the 21-node row.
+
+## Result (2026-12-14 05:57 UTC)
+
+`lam 8.7745424595647638298`, `gamma 0.11396605630529960988`, max|M(lam)x|/max|x| 1.160e-23, 5 iterations to tol 1e-15, `--compare` shift in lam +2.707e-21 (gamma -3.516e-23). Exit code 0, wall 19,687 s (factor 14,767 s), maximum resident set 3.736 GB, 10 threads, 21 nodes. Scored in `forecast.md`. Log `rii_m320_block.log`, records `rii_m320_block`, saved state `nh31090625cgr_D3.010906_M320_newton.npz`.
