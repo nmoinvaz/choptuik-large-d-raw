@@ -15,3 +15,16 @@ release_ls from h13_outer1.npz: D 100000, Delta 1.643997495140069416807638528642
   h13 outer 1: target |F| 1.20e-57, harmonic-13 step 9.20e-35, the step's dDelta -1.80e-36: released
   h13 nk totals: 4 solves, 52 products, 27 jvp residuals (36915 s), preconditioner solves 0 s, 1 preconditioners formed (44876 s)
     h15 outer 0 (qq Jacobian) starts 19:03:09 UTC, predicted end 01:42 UTC (110379 s, the last qq outer step)
+    nk h15 outer 0 target: 22 products, |r|/|b| 7.2e-32, 30599.58 s
+    h15 outer 0: target |F| 1.64e-57, harmonic-15 step 2.31e-18 (31903 s)
+    h15 outer 0: target |F| 1.64e-57 is below --tol, but the step's dDelta -2.19e-24 is above --ddelta 1e-25: the step is taken
+    nk h15 outer 0 lam 1 inner it 0: |F| 2.36e-18 -> 2.80e-36, 13 products, |dz| 2.4e-18, lam 1, 19413.6 s
+    nk h15 outer 0 lam 1 inner it 1: |F| 2.80e-36 -> 2.01e-68, 14 products, |dz| 5.6e-36, lam 1, 21069.9 s
+    h15 outer 0 trial lam 1: inner converged in 2 steps (|F| 2.01e-68), target |F| 6.02e-58 against 1.64e-57 (75203 s)
+  h15 outer 0: target |F| 1.64e-57 -> 6.02e-58, harmonic-15 step 2.31e-18 (full step's dDelta -2.19e-24), lam 1, Delta 1.643997495140069416806708531782112558212 (75203.0 s)
+    h15 outer 1 (qq Jacobian) starts 15:56:32 UTC, predicted end 12:49 UTC (75203 s, the last qq outer step)
+    nk h15 outer 1 target: 21 products, |r|/|b| 8.3e-32, 29092.18 s
+    h15 outer 1: target |F| 6.02e-58, harmonic-15 step 2.07e-17 (30477 s)
+  h15: Delta floor, the pending step's dDelta -2.21e-23 fell by less than 10x (from 2.19e-24) at target |F| 6.02e-58: harmonic 15 not released
+  h15 nk totals: 8 solves, 122 products, 97 jvp residuals (134279 s), preconditioner solves 1 s, 1 preconditioners formed (44876 s)
+    h17 outer 0 (qq Jacobian) starts 00:24:30 UTC, predicted end 21:17 UTC (75203 s, the last qq outer step)
