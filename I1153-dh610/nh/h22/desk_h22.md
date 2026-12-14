@@ -389,3 +389,35 @@ Disclosure: calls 1-5 were read first. Guesses.
 | end reason | it_max (call 6) or stop_lam (two consecutive lam <= 1/8): either is a floor reason at a last cut below 10 |
 | floor gate v4 | passes at P 0.75 (G1 and G2 and G4 sure; G3 fails if |F| rises more than 10% over the lowest); the run does not reach tol 1e-12 (P 0.97) |
 | Delta watch at the end | within 5e-8 at P 0.97 (flat +1.672e-8 over states 2-5) |
+
+## Floor A/B, call 6 of D3.01475f scored, and the A/B closed (read 22:39:35 from the log, jsonl, window_log, delta_watch and the gate by me; written 22:40 UTC)
+Read: lam 1, |F| 2.760e-11 -> 2.678e-11 (cut 1.03), Delta 2.1351646792908237 (dDelta +7.31e-12), t_call 3202 s, wall 19606 s, RSS 3519 MB, end reason it_max, converged False. Window 24: 13 removed (1.1e-10 down to 3.8e-19), 11 kept with Delta content, 4 of them sentinels; max|dz| 9.213 full -> 0.00227 after removal. window_log (scoped): lost_kept 4, full 0, agree 2.44e-10 over 10, 5 unresolved (3.3e-12, 3.4e-12, 1.05e-10, 1.06e-10, 6.3e-10; bound 2.57e-11), --next 24 rc 0. Floor gate v4: G1 ok (it_max, last cut 1.03), G2 ok (2.678e-11), G3 ok (1.0000 x the lowest), G4 ok (7.3e-12): PASS. Delta watch at the end: +1.673e-8 against 2.1351646625658, bar 5e-8: within.
+| Quantity | Forecast | Read | Score |
+|---|---|---|---|
+| lam | 1/32 or lower 0.40; 1/8-1/4 0.25; 1/2 or 1 0.35 | 1 | hit (the 0.35 bucket) |
+| \|F\| after | 2.7e-11 (2.2e-11 to 3.3e-11) | 2.678e-11 | hit |
+| removed / kept | 12 (10-16) / 12 (8-14) | 13 / 11 | hit |
+| lost_kept | 3-6 | 4 | hit |
+| max\|dz\| full -> after | 3 (0.05-15) -> 0.01 (1e-3 to 0.05) | 9.213 -> 0.00227 | hit |
+| Delta change | 1e-12 (1e-13 to 2e-11) | +7.31e-12 | hit |
+| call end | 22:40 (3250-3400 s) | 22:39:35 (3266 s) | hit |
+| end reason | it_max or stop_lam | it_max | hit |
+| floor gate v4 | PASS at P 0.75 | PASS | hit |
+| Delta watch within the bar | P 0.97 | +1.673e-8 | hit |
+The A/B as a whole (6 calls, 19606 s = 5 h 27 min). |F| 1.679e-6, 3.044e-7, 2.243e-8, 1.922e-9, 2.906e-11, 2.760e-11, 2.678e-11; lam 1, 1, 1, 1, 1, 1/32, 1. Without the floor the unfloored D 3.01475 run stopped at call 3 (its |F| 1.679e-6). The floor option removed 12-18 directions a call and took lam 1 at calls 1-4 with cuts 5.5, 13.6, 11.7, 66; the end sits at the floor of 22-node M 384 stage 2 (2.67e-11 to 2.73e-11, D 3.0150). Delta over states 1-6: +1.673, +1.672, +1.671, +1.672, +1.672, +1.673e-8 above t5's prediction: flat to 2e-11, which says the freezing did not move Delta; it does not say whether the +1.67e-8 is the prediction's error or a bias common to all the states (state 0, from before the floor, already stood at +1.276e-8). It is 33% of the 5e-8 bar. Not tested here: Delta from a run with fewer frozen directions.
+Forecast scoring over the six calls: the |F| forecasts missed at calls 1-5 in 6 of 9 tries, and hit at call 6 where I had the plateau in sight; the pattern is that I forecast the path before the floor (calls 2-5) with a Newton rate. The "wrong in kind" forecast was call 5, a floor at 2.8e-11.
+
+## Forecast: D 3.0145f, the first call from the A/B state (stage 3 of chain 7), written 22:40 UTC 14 Dec, after the floor gate passed and the sign control started (22:39:40), before any line of the build or the pilot
+Disclosure: guesses; the bases are the half step D 3.01475 (state 0 |F| 6.38e-4, call 1 lam 1, |F| 2.31e-6, 3200-3300 s of the junk solve plus a 53 min call) and the old D 3.0145 from 3.0150 (state 0 |F| 2.12e-3, call 1 lam 1/512, dz_full 2184). Differences: the step is 0.00025 as the half step's, the three nodes are the A/B state, 3.0150 and 3.0155, and the floor is in.
+| Quantity | Guess (range) |
+|---|---|
+| build controls sign and zero | each exit 1 (as at 3.01475) at P 0.97; the HOLD line passes at P 0.95 |
+| state 0 \|F\| | 7e-4 (2e-4 to 3e-3); at most 1e-2 (start_max) P 0.97 |
+| call 1 lam | 1 at P 0.65; 1/2 to 1/8 at 0.2; below 1/8 at 0.15 |
+| call 1 \|F\| after | 3e-6 (3e-7 to 3e-4) |
+| call 1 removed (floor 1e-12 on top of the Delta-content rule) | 17 (12-24) |
+| call 1 max\|dz\| full | 0.3 (0.05-20); the old D 3.0145 call 1's 2184 not repeated P 0.9 |
+| call 1 Delta change | 1e-7 (1e-9 to 1e-6) |
+| call 1 ends at (after the build and blockF, about 30-40 min) | the pilot starts about 23:15-23:25 (the half step's build took 14:28 - 13:?? not read; a guess) and the call ends 55-65 min later |
+| the run | converges or gate passes within 6 calls P 0.55; the walk's M 384 - M 320 bar of 5e-6 is read by hand from nh/D3.0145h/nh3145hr_D3.0145_M320.json |
+Read by hand at each state of the new point; the 21-node M 320 row is Delta 2.1316864635191638 (converged True), and this is a 22-node M 384 point against it, with the old miss -3.102e-07 (M 384 - M 320, 21-node) as the base.
