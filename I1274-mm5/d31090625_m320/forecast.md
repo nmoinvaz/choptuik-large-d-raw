@@ -42,3 +42,15 @@ The chain started the checks at 00:26:51, when D3.010875h's pilot stopped at its
 | stop rule (plain at most 1e-14, control above 1e-10) | go, P 0.97 | go | hit |
 
 Next scoring: the first Newton step, forecast 1800 s (1500 to 2600), so the line `newton 1:` at about 00:59 (00:54 to 01:12).
+
+## Newton step 1 scored (read by me at 01:00 UTC, from `rii_m320_block.log`)
+
+`[ 1901 s] newton 1: |F| 6.269e-29 -> 1.016e-27, dDelta -3.661e-31 (1861 s)`. Started 00:28:33, so the line came at 01:00:14.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton seconds per step | 1800 (1500 to 2600) | 1861 | hit |
+| Newton \|F\| after step 1 | (the row is for 2 steps: 1e-28, 3e-29 to 1e-27) | 1.016e-27 | at the top edge of the range for 2 steps; the step at the floor raises \|F\| 16 times |
+| Newton dDelta, step 1 | magnitude 1e-28 (1e-31 to 1e-26) | -3.661e-31 | inside the range, at its lower edge |
+
+The 2-step row is scored after step 2 (line `newton 2:`, forecast about 01:31).
