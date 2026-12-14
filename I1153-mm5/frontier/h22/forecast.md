@@ -593,3 +593,16 @@ W4 call 2: |F| 7.6e-7 (2e-7 to 2.5e-6; 14.7 F1^2 = 7.6e-7), dDelta +3.2e-5 (+2.8
 Delta - Delta0 after call 2: +1.0675e-8 (after call 1: -3.1867e-5). Not evidence about Delta(D) yet.
 
 Call 3 (W3): dDelta/|F before| was 1.675e-2 (W1) and 1.665e-2 (W2); here 1.67e-2 times 8.261e-7 gives dDelta -1.38e-8 (-1.2e-8 to -1.6e-8), so Delta - Delta0 after call 3 is -3.1e-9 (-2.4e-9 to -4.2e-9; the 13:02 forecast was -3.5e-9). |F| after call 3: 745 times (8.261e-7)^2 = 5.1e-10 (2e-10 to 1.5e-9). |dz| about 0.010 (0.005 to 0.02; 4.5e-3 and 5.5e-3 of call 2's |dz| in W1 and W2, times 2.03). Gate (|F| below 1e-3 after call 3) passes 0.99. Call time 1950 s (1550 to 2600); ends about 14:42 (14:35 to 14:55). W3's call 4 then 0.4 F3^2 = 1e-19 (2e-21 to 1e-18).
+
+## W4 call 2 (read 2026-12-14 14:41 UTC; call 2 14:00:07 to 14:41:33) and forecast for W4 call 3 (written 2026-12-14 14:41 UTC, before call 3 ends; started 14:41:33)
+
+| row | forecast (14:00) | actual | verdict |
+|---|---|---|---|
+| call 2 \|F\| | 7.6e-7 (2e-7 to 2.5e-6) | 8.471e-7 | hit |
+| call 2 dDelta | +3.2e-5 (+2.8e-5 to +3.6e-5) | +3.219e-5 | hit |
+| call 2 \|dz\| | about 1.0 (0.5 to 2) | 2.056 | just above the range again, as in W3 (2.03); the 13:36 note of the dz2/dz1 ratio (0.22, not 0.11) was available and I did not apply it |
+| call 2 time | 2400 s (1900 to 2900) | 2448.6 s | hit |
+
+Delta - Delta0 after call 2: +1.0962e-8 (W3: +1.0675e-8). Not evidence about Delta(D) yet.
+
+Call 3 (W4): dDelta -1.67e-2 times 8.471e-7 = -1.415e-8 (-1.2e-8 to -1.6e-8), so Delta - Delta0 after call 3 is -3.18e-9 (-2.4e-9 to -4.2e-9). |F| 745 times (8.471e-7)^2 = 5.3e-10 (2e-10 to 1.5e-9). |dz| 0.010 (0.005 to 0.02). Call time 2450 s (1900 to 2900); ends about 15:22 (15:10 to 15:40). Gate passes 0.99. W3's call 3 (14:09:12): not ended at 14:41:42 against 14:42 (14:35 to 14:55).
