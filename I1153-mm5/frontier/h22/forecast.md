@@ -905,3 +905,15 @@ W8 forecast: call 1 |F| 2.3e-4 (1e-4 to 6e-4), |dz| 9.3 (7 to 12), dDelta -3.3e-
 Delta - Delta0 after call 3:  (W5 -3.54193e-9, W6 -3.53814e-9 after call 3).
 
 Call 4 (W7): |F| 1.3e-18 (2e-19 to 1e-17; log ratio 1.66), dDelta +6.3e-13 (+5e-13 to +9.5e-13; 0.037 times F3, range 0.03 to 0.055), |dz| 8e-7 (3e-7 to 3e-6), call time 1970 s (1550 to 2600), ends about 20:51 (20:42 to 21:15), Delta - Delta0 after call 4  (within 3e-13 of it). Call 5 at the floor (5e-28; 2e-29 to 3e-27), W7 ends about 21:25 (21:15 to 21:55), final Delta - Delta0  (within 1e-12; the step forecast of -3.5312e-9, -3.5297e-9 to -3.5327e-9, is the 19:12 statement), 5 calls (0.90), walk check yes 0.93.
+
+## W7 call 4 (read 2026-12-14 20:54 UTC; call 4 20:18:36 to 20:52:48) and forecast for W7 call 5 (written 2026-12-14 20:54 UTC, before call 5 ends; started 20:52:48)
+
+| row | forecast (20:19) | actual | verdict |
+|---|---|---|---|
+| call 4 \|F\| | 1.3e-18 (2e-19 to 1e-17) | 9.30e-19 | hit |
+| call 4 dDelta | +6.3e-13 (+5e-13 to +9.5e-13) | +6.23e-13 | hit |
+| call 4 \|dz\| | 8e-7 (3e-7 to 3e-6) | 1.18e-6 | hit |
+| call 4 time | 1970 s (1550 to 2600) | 2014.6 s | hit |
+| Delta - Delta0 after call 4 | -3.53088e-9 (within 3e-13) | -3.53089e-09 | hit |
+
+Call 5 (W7): |F| at the floor 4e-28 (2e-29 to 3e-27), dDelta below 1e-17 (1e-24 to 1e-18), call time 2000 s (1600 to 2600), 5 calls (0.92), final Delta - Delta0 -3.53089e-09 (within 1e-12), ends about 21:26 (21:16 to 21:50), walk check yes 0.93. The next lane-B start (W9) is the chord start ordered by t5 at 20:5x; its forecast is written before it starts.
