@@ -212,3 +212,20 @@ R1 call 1 (05:33 UTC; call 1 ran 04:55:42 to 05:32:40, Newton step 2180.3 s):
 | max abs F falls | P 0.9 | yes (4.33e-3 -> 4.62e-8) | hit |
 
 Written 05:33 UTC, before call 2 ends (about 06:09): max abs F after call 2 about 5e-13 (the contraction of F's call 2 was 1.09e-5 of the F before it, which gives 5e-13; the range 3e-14 to 3e-12 stands); last call's dDelta about 3e-10 (F's was 6.4e-10 after |F| 9.0e-8, scaled to 4.6e-8 that gives 3.3e-10; range 5e-11 to 6e-10 stands). Delta22 - Delta21 after call 2: -8.2e-7 plus 3.3e-10, so -8.197e-7 (Delta21 2.0793340200047192570406071399217768982717058229291).
+
+R1 end (06:01 UTC; call 2 ran 05:32:40 to 06:00:13, Newton step 1629.1 s; run ended 06:00:13, 3912 s in all; the pilot's rc 1 is the it_max stop, not a failure; json: converged False, reason it_max, 2 calls):
+
+| quantity | forecast (written 03:41, call 2 row revised 05:33) | actual | verdict |
+|---|---|---|---|
+| max abs F after call 2 | 5e-13 (3e-14 to 3e-12) | 8.70e-14 | hit, 5.7 times below the point; the contraction of call 2 was 1.88e-6, not F's 1.09e-5 |
+| last call's dDelta (the Delta's uncertainty) | 3.3e-10 (5e-11 to 6e-10) | +1.866e-10 | hit |
+| Delta22 - Delta21 after call 2 | -8.197e-7 (-3e-7 to -1.5e-6); t5's -6e-7 (-2e-7 to -1.5e-6) | -8.19634e-7 | hit, both ranges |
+| block between | 4e-3 (2e-3 to 6e-3) | 4.325e-3 | hit (scored at node_half) |
+| max abs F falls at each call | P 0.9 | yes (4.33e-3, 4.62e-8, 8.70e-14) | hit |
+| call 2 time | 38 min | 27.2 min | miss, 28% under; call 1 took 36.3 min beside the gamma factor (10 threads), call 2 beside its lighter iteration steps; this reading of the cause is not tested |
+| run time (2 calls) | 76 min (65 to 95) | 65.2 min | in range, at the lower edge |
+
+Delta22 of R1 after call 2: 2.0793332003707966089465462605249919485190086415076. Its uncertainty: the last call's dDelta, 1.87e-10 (a third call would change it by about that times the contraction 1.9e-6, 4e-16).
+
+R2 node_half (06:01 UTC; 06:00:14 to 06:00:49, 35 s): N1, N2 (8.014e-16 against 1e-12 x 5.241), N3 pass; block between the new node and x0 1.106e-03 (forecast 1.2e-3, 5e-4 to 2e-3: hit). R2's pilot started 06:00:49.
+Revised clock from the R1 times (call 2 at 27 min, call 1 at 36): R2 ends about 07:05 (07:00 to 07:20), the walk starts about 07:07 (07:02 to 07:25).
