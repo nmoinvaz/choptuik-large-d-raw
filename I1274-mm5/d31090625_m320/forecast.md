@@ -29,3 +29,16 @@ Calls on the stop rule: P(plain chart at most 1e-14) 0.99, P(control above 1e-10
 Confound to read the times against: the pilot of q (8 threads, D3.010890625q) runs until its gate at about 01:10 UTC.
 The chain starts when h's pilot stops, about 00:24, so the first 45 minutes share the 18 cores with q.
 Lambda at D 3.0109375 is not yet known (macm3's job is running), so the lam row cannot be scored against it.
+
+## Chart checks scored (read by me at 00:28 UTC, from `checks.log`)
+
+The chain started the checks at 00:26:51, when D3.010875h's pilot stopped at its gate. Main run started 00:28:33.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| chart max abs F, plain | 6.3e-29 (3e-29 to 3e-28) | 6.269e-29 (40 s) | hit |
+| chart max abs F, `--mutate=chart` | 2e-4 (1e-6 to 1e-3) | 2.290e-04 (40 s) | hit; the control fires |
+| chart max abs F, `--plan stored` | 6.3e-29 (3e-29 to 3e-28) | 6.269e-29 (22 s) | hit, equal to plain |
+| stop rule (plain at most 1e-14, control above 1e-10) | go, P 0.97 | go | hit |
+
+Next scoring: the first Newton step, forecast 1800 s (1500 to 2600), so the line `newton 1:` at about 00:59 (00:54 to 01:12).
