@@ -720,4 +720,6 @@ Floors by walk so far: W1 7.0e-29, W2 7.3e-28, W3 5.5e-28, W4 2.5e-28 (with F 1.
 
 ## W6 start (lane A, 2026-12-14 16:46 UTC)
 
-Started 16:45:14 from W4's converged npz, 8 threads, D 3.01071875, Delta0 2.0759339099245628622424806293322463399472608113832 (6 W4 - 8 W3 + 3 W2; Lagrange equal to 1e-50). Standing forecast rows apply (state 0 |F| 4e-2; call 1 |F| 2.3e-4, |dz| 9.2, dDelta -3.2e-5, 2400 s at 8 threads; call 2 |F| 8.5e-7, |dz| 2.05, dDelta +3.2e-5; call 3 |F| 2e-11 (6e-12 to 6e-11); call 4 |F| 6e-19 (5e-20 to 1e-17); call 5 at the floor (5e-28; 2e-29 to 3e-27); 5 calls (0.90); Delta - Delta0 -3.55e-9 (-3.0e-9 to -4.2e-9); ends about 06:30 + ... i.e. 5 calls of 2420 s plus 80 s: about 19:10 (18:50 to 19:50)). Sent to t5 at 16:46.
+Started 16:45:14 from W4's converged npz, 8 threads, D 3.01071875, Delta0 2.0759339099245628622424806293322463399472608113832 (6 W4 - 8 W3 + 3 W2; Lagrange equal to 1e-50). Standing forecast rows apply (state 0 |F| 4e-2; call 1 |F| 2.3e-4, |dz| 9.2, dDelta -3.2e-5, 2400 s at 8 threads; call 2 |F| 8.5e-7, |dz| 2.05, dDelta +3.2e-5; call 3 |F| 2e-11 (6e-12 to 6e-11); call 4 |F| 6e-19 (5e-20 to 1e-17); call 5 at the floor (5e-28; 2e-29 to 3e-27); 5 calls (0.90); Delta - Delta0 -3.55e-9 (-3.0e-9 to -4.2e-9); ends about 19:10 (5 calls of 2420 s plus 80 s; 18:50 to 19:50)). Sent to t5 at 16:46.
+
+W6 state 0 |F| 4.00e-2 against 4e-2 (3e-2 to 8e-2): hit. (Correction at 16:47 UTC: the W6 end-time clause above first carried a stray draft fragment; it now reads 19:10.)
