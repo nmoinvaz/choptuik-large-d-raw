@@ -1,0 +1,10 @@
+1. keep against newton_solve: state identical, lam 0.125 and 0.125
+2. plain first step: max|dz| 2.891e+03 (bar: above 1e3)
+   call 1: removed 2 (sigma 2.6e-16, 1.3e-16), Delta-carrying kept (1.0e+150, 1.0e+150, 4.7e-01, 1.0e-06), max|dz| 2.89e+03 -> 2.89e+03, lam 0.125, |F| 4.90e-03
+3a. pair removed, the 1e-6 direction kept: yes; 3b. step along the pair 2.3e-01 of the full step (bar 1e-14): FAIL
+   call 2: removed 2 (sigma 2.6e-16, 1.3e-16), Delta-carrying kept (1.0e+150, 1.0e+150, 4.7e-01, 1.0e-06), max|dz| 3.09e+12 -> nan, lam None, |F| 4.90e-03
+   call 3: removed 2 (sigma 2.6e-16, 1.3e-16), Delta-carrying kept (1.0e+150, 1.0e+150, 4.7e-01, 1.0e-06), max|dz| 3.09e+12 -> nan, lam None, |F| 4.90e-03
+3c. after 3 calls |F| 4.90e-03 (bar 1e-11), |Delta - Delta*| 9.8e-05 (bar 1e-12): FAIL
+4. edge window: 10 values (want 10); the 3 of the step's window below 1e-2 of the wider window's 6th (8.60e-01) against it: agree to 1e-2
+5. junk_call's fields in the pilot's step keys: all
+junk_call_check: FAIL (mutate=keep)
