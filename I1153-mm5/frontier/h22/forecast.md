@@ -339,4 +339,28 @@ Basis: R1's own calls (|F| 4.3e-3, 4.6e-8, 8.7e-14 after call 2; Delta22 2.07933
 | ends | about 13:05 | 12:15 to 14:00 |
 | pass: converged true, state 0 \|F\| 8.7e-14, Delta within 1e-10 | 0.90 | |
 
-Chain: `chain5.sh` waits for the `job rc` line of gamma22's log (or its pid 40059 gone without one, which starts nothing), then runs the command above and logs `R1fin check:` from `r1fin_tools.py check` (state 0 |F|, Delta against 2.0793332003707966 and against R1's stored string in Decimal, converged, reason, final |F|, calls, wall). Dry run with a fake pilot in fresh mktemp directories (no rm, t5's house rule): pass; state 0 |F| 8.8e-14, Delta 1e-10 off (the boundary, not below) and converged false each print FAIL; a gamma job that ends without a job rc starts nothing. If state 0's |F| is not 8.7e-14 I report to t5 at once and let the run go unless |F| is not finite. Files: `chain5.sh`, `r1fin_tools.py` in this folder.
+Chain: `chain5.sh` (pid 52500, started 08:16 UTC) waits for the `job rc` line of gamma22's log (or its pid 40059 gone without one, which starts nothing), then runs the command above and logs `R1fin check:` from `r1fin_tools.py check` (state 0 |F|, Delta against 2.0793332003707966 and against R1's stored string in Decimal, converged, reason, final |F|, calls, wall). Dry run with a fake pilot in fresh mktemp directories (no rm, t5's house rule): pass; state 0 |F| 8.8e-14, Delta 1e-10 off (the boundary, not below) and converged false each print FAIL; a gamma job that ends without a job rc starts nothing. If state 0's |F| is not 8.7e-14 I report to t5 at once and let the run go unless |F| is not finite. Files: `chain5.sh`, `r1fin_tools.py` in this folder.
+
+## W1 (D 3.010875), call 2 (read 2026-12-14 08:27 UTC; call 2 ran 07:49:18 to 08:26:10, Newton step 2175.2 s, |dz| 0.486; state 2 read at 08:26:10)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max abs F after call 2 | not forecast | 4.641e-08 (from 5.621e-05, contraction 8.3e-4) | R1 and R2 contracted 1.9e-6 and 1.0e-4 at their call 2 from higher starts; this call is slower, as the walk's call 1 was |
+| Delta(call 2) - Delta0 | 3e-7 (5e-8 to 3e-6) at convergence | -4.0959e-10 (Decimal, 60 digits) | interim, 700 times below the forecast; the miss of the call-1 reading, below |
+| dDelta of call 2 | about 3e-7 (|F| 5.6e-5 times 5e-3) | +7.3576e-6 | 25 times the forecast; it undoes call 1's -7.3581e-6 to 6 digits (sum -4.1e-10) |
+| call time | 37 min | 36.9 min (2175.2 s + 37 s state) | hit |
+
+Reading: call 1's Delta shift of -7.358e-6 was a step of a state 4.4 away from its solution (|dz| 4.43, |F| 2e-2), not a move of Delta(D). The call-2 step returned it, so Delta0, the parabola through R2, R1 and F, is within 4.1e-10 of the walk's Delta at |F| 4.6e-8 (the shift will move with the remaining calls by about |F| times 4e-3 to 7e-3, 2e-10 to 3e-10, as R1's and F's call 2 did). My call-1 reading (bar missed, P 0.97; the 17 times larger curvature of the slope table above) is wrong: the table's last row used the state after call 1, which was not near its solution. The W1b row "W1 ends in a miss, 0.9" is wrong with it: W1 meets the bar (P 0.99), chain3 runs W2 as written, chain4 starts nothing. chain4 stays armed (it logs "W1b not started" with the class).
+
+Forecast for the rest of W1 (written 2026-12-14 08:27 UTC, before call 3 ends at about 09:03):
+
+| row | forecast | range |
+|---|---|---|
+| max abs F after call 3 | 3e-13 | 5e-14 to 2e-12 (F, R1 contracted 1.1e-5 and 1.9e-6 from 9e-8 and 5e-8) |
+| max abs F after call 4 | 2e-20 | 2e-21 to 3e-19 |
+| calls to convergence (tol 1e-26) | 5 | 4: 0.15; 5: 0.60; 6: 0.20; more: 0.05 |
+| W1 ends | 10:17 | 09:40 to 11:00 |
+| Delta - Delta0 at convergence | -3e-10 | -8e-10 to -5e-11; within the bar 1e-6: 0.99 |
+| gate (|F| below 1e-3 after call 3) | pass | 0.99 |
+| chain2's walk check | yes | 0.97 (converged, bar met, state file present) |
+| W2 starts | within 2 min of W1's end | |
