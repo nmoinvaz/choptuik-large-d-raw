@@ -1130,7 +1130,7 @@ t5's order (23:15): lane A takes the chord pilot from W10 (main 6e2e7554, `--cho
 
 Both lanes then run 10 threads each: 20 threads on 18 cores (W9 ran 10 beside lane A's 8). Both start when W8's check is written (about 23:41).
 
-Correction (written 2026-12-14 23:34 UTC): the SIGSTOP design above is not what ran. SIGSTOP did not hold on the old lane (its zsh parent pid 74419 continued the stopped child; ps showed state S), so `handover_a.sh` kills the old lane at its start (23:23:40) and the W8 pilot runs on; the test in the scratchpad was changed to match (pass, Delta0 + 0.01 and wrong-pid cases, 23:23). W8 ended 23:29:34, not about 23:41 (see the W8 final entry), and both lanes started 23:29:41 and 23:29:48.
+Correction (written 2026-12-14 23:31 UTC; the first draft said 23:34, the clock said 23:31:18; my hc resend, sent 23:30:43, is stamped 23:33 in its text and the failed first send, 23:30:24, 23:31): the SIGSTOP design above is not what ran. SIGSTOP did not hold on the old lane (its zsh parent pid 74419 continued the stopped child; ps showed state S), so `handover_a.sh` kills the old lane at its start (23:23:40) and the W8 pilot runs on; the test in the scratchpad was changed to match (pass, Delta0 + 0.01 and wrong-pid cases, 23:23). W8 ended 23:29:34, not about 23:41 (see the W8 final entry), and both lanes started 23:29:41 and 23:29:48.
 
 | row | W10 (n = 11, D 3.01059375, from W8) | W11 (n = 12, D 3.0105625, from W9) |
 |---|---|---|
