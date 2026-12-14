@@ -65,4 +65,33 @@ C pilot (02:23 UTC, read from `run_C.out`, `C/nh3160h22_D3.0160_M320.json`, `.js
 | C ends | about 02:35 (02:20 to 03:05) | 02:23:27 | hit |
 
 Delta22 = 2.1522138118427589401712396995261506220218657180598; Delta21 = 2.1522138118427589401711647786727944500936712308618.
-The state 0 Delta of the 22-node state differs from Delta21 by the `Delta_lo` only through the shared parts; the row-level difference is the 7.5e-23 above.
+Per-call triple (call 1): max abs F 8.17e-16 to 5.56e-28, max abs dz 8.17e-16, lam 1, dDelta +7.49e-23; pivots 2.6e-5 to 2.5e+1; the Newton step took 1007.6 s.
+
+F node_half (02:24 UTC, read from `run_F_nh.out`; exit 0, 61.0 s, 544 MB peak, plan of the new segment 324 steps):
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| N1, N2, N3 pass, exit 0 | P 0.9 | all pass (N1 and N3 bit for bit; N2 8.310e-16 against 1e-12 x 5.262) | hit |
+| block between, to the printed digits | 7.369e-03 (P same digits 0.85) | 7.369e-03 (fields p m a c: 4.35e-05, 6.20e-04, 7.37e-03, 5.05e-06) | hit, same digits as t5's run |
+| max abs F of the new state | 7.4e-3 (7.3e-3 to 1e-2) | 7.369e-03 (6.269e-29 -> 7.369e-03) | hit |
+
+F pilot, call 1 (03:03 UTC, read from `run_F.out` and `F/nh31090625h22_D3.010906_M320.jsonl`; call 1 ran 02:25:09 to 03:02:13, Newton step 2184.7 s):
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max abs F after call 1 | mine 3e-4 (1e-6 to 1e-2); t5's 1e-5 (1e-7 to 1e-3) | 8.991e-08 (from 7.369e-03) | miss for both, below both ranges: the horizon node removed most of it in one full step |
+| call 1 at lam 1 | P 0.5 | lam 1, max abs dz 2.71e-01, dDelta -1.25e-06, pivots 2.0e-5 to 1.8e+1 | hit |
+| call time | 39 min (33 to 48) | 37.1 min (call), 2184.7 s (step) | hit |
+| Delta after call 1 minus Delta21 | mine 3e-4 (1e-6 to 1e-2); t5's 1e-4 (1e-6 to 3e-3) | -1.2524e-06 (Delta 2.0788489948840337524816553659308835905437563125305) | hit at the low edge of both |
+
+Interim, not the answer: the run has not converged. |F1|/|F0|^2 = 1.66e-3, so the step is deep in the quadratic regime (AGENTS.md: a cut of 8e4 is not a floor).
+
+Written at 03:03 UTC, before call 2 ends (about 03:40):
+
+| quantity | forecast | range |
+|---|---|---|
+| max abs F after call 2 | 1e-16 | 1e-19 to 1e-12 (quadratic: 1.7e-3 x F1^2 = 1.3e-17; the f64 Jacobian error, about 1e-10 of the step, sets the other end) |
+| calls to converge (|F| below 1e-26) | 3 | 3 to 4 (my 5, 4 to 7, was before call 1) |
+| change of Delta over calls 2 and later | below 1e-10 | 1e-16 to 1e-9 (call 1 moved it 1.25e-6 for a step of 0.27; call 2's step is 9e-8, so about 4e-13) |
+| Delta22 - Delta21 at the end | -1.2524e-06 | -1.2527e-6 to -1.2521e-6 |
+| F ends | about 04:15 | 04:10 to 04:55 |
