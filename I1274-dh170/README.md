@@ -87,3 +87,29 @@ Forecast scored: factor 65735 s against 36000 (25000-60000): MISSED, 1.8x the fo
 range. Peak RSS 3.97 GB against 4.5 (3-7): in range. Steps 7 against 6 (4-10): in range. lam 7.1419 against
 7.17 (7.05-7.35): in range, 0.4% low. The cause of the miss is not measured: the forecast scaled the dense D 3.04 run (21676 s, M 320) and mm5's block
 M 384 to M 320 ratio, and neither was run on this plan at M 384.
+
+### Job 2 result (D 3.028 M 320, v2/d3028_m320/), DONE 09:29 UTC 14 Dec
+
+| item | value |
+|---|---|
+| chart check | designed chart, \|F\| 3.198e-14 (bar 1e-13) |
+| Newton step 1 | \|F\| 3.198e-14 -> 1.836e-24, dDelta +1.885e-16, 10221 s |
+| factor of M(sigma 7.14187565006249718893313, job 1's lam), block | 40646 s (11.3 h), sign +0, pivots 4.58e-05..2.30e+02 |
+| iteration | 3 steps (1028.5, 1043.7, 838.4 s), last change +3.153e-23, correction 7.9e-24 |
+| lam | 7.1418757139560153933 |
+| gamma = 1/lam | 0.14001923864985347617 |
+| max\|M(lam) x\|/max\|x\| | 2.755e-33 |
+| guard \|lam - sigma\| | 6.39e-08 (bar 0.5) |
+| compare (iteration at the pre-Newton state, same factors) | lam 7.1418757139560144615 in 2 steps; lam(after) - lam(before) +9.318e-16 (gamma -1.827e-17) |
+| against job 1 (M 384) | lam +6.389e-08, gamma -1.253e-09 |
+| whole run | wall 15:32:30 (55950 s); peak RSS 2.83 GB; 6.0 cores busy on average (CPU 3 d 21 h 3 min); exit 0 |
+
+Bars: control `--mutate=chart` fired, \|F\| 1.818e-07 against the 1e-10 bar (`v2/d3028_m320/control.log`); chart check below 1e-13;
+Newton step below 1e-20; residual below 1e-15; last \|dlam\| 3.2e-23 against 1e-13 \|lam\|; guard passed. Saved state `d3028_m320_newton.npz`.
+The M 384 and M 320 values differ by 6.4e-08 in lam; no other M was run, so this difference is not split into discretization and
+iteration error. The 1e-7 bar of the forecast is met.
+
+Forecast scored: factor 40646 s against 22000 (15000-38000): MISSED, 1.85x the forecast and 1.07x the top of the range; the factor ran beside
+my timing, test and low-memory build runs of task #1153 (three builds of 71 min and two test compiles at nice 10, 4 jobs), whose cost is
+not measured. Peak RSS 2.83 GB against 2.8 (2-4): in range. Steps 3 against 4 (3-7): in range, at the bottom. lam within 1e-7 of job 1's:
+yes, 6.4e-08.
