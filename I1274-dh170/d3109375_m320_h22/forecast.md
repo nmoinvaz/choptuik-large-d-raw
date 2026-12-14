@@ -43,3 +43,15 @@ Pass (t5): the control fires (above 1e-10), the stored check is at most 1e-14, N
 | stop rule | go, P 0.93 | go (stored 2.504e-27, control 2.213e-04) | hit |
 
 The check seconds read 4 times my point, so my per-step and factor seconds are probably low too: the Newton 9,000 s and factor 60,000 s rows stay as written, to be scored against what happens.
+
+## Scored: Newton step 1 (23:02 UTC; log line stamped 28,533 s after the run start, 22:57)
+
+`newton 1: |F| 2.504e-27 -> 4.893e-28, dDelta +7.856e-32 (28366 s)`
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton seconds, step 1 | 9,000 (6,500 to 13,000) | 28,366 | miss, 3.1 times the point: the step ran beside c's 4 threads (8 busy threads on 4 cores) until 22:58, and I scaled from 8-thread machines; the check seconds (3.5 times the forecast) had already shown it |
+| Newton max abs F after step 1 | 1e-27 (2e-28 to 1e-26) | 4.893e-28 | hit, inside the range, below the stop bar 1e-26 by 20 times |
+| Newton dDelta, step 1 | magnitude 3e-30 (1e-31 to 1e-27) | +7.856e-32 | miss, below the range by 1.3 times (mm5's 22-node step: +1.759e-31) |
+
+Rows still to score: Newton step 2, factor, iterations, result. c has ended (22:58), so what follows runs with no other job of mine on the machine; step 2, the factor and the iterations should run faster than step 1, but I leave the written forecast rows as they are.
