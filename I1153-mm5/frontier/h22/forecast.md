@@ -385,3 +385,36 @@ Delta after call 4 will move by about 1.6e-12 times 1.7e-2 = 3e-14, so the conve
 | call time | 36.4 min | 36.4 min (2153.0 s + 36 s state) | hit |
 
 Call 5 (ends about 10:15:40): |F| 1e-27 (3e-28 to 1e-26); below tol 1e-26: 0.9; then W1 is converged on reason tol after 5 calls and chain3 starts W2 within 2 min.
+
+## W1 (D 3.010875), final (read 2026-12-14 10:16 UTC; ran 07:11:44 to 10:15:49)
+
+Result: converged true, reason tol, 5 calls, max abs F 6.98e-29, Delta 2.0783643226246705230583835857634622111281856735839, Delta - Delta0 -1.187076e-9 (840 times inside the 1e-6 bar), wall 11044 s, peak RSS 2689.8 MB. chain2's walk check: yes. chain4: converged-pass, W1b not started.
+
+| row | forecast | actual | verdict |
+|---|---|---|---|
+| state 0 \|F\| | 2e-2 (5e-3 to 1e-1) | 1.963e-2 | hit |
+| passes the gate | 0.65 | passed (\|F\| 1.6e-12 after call 3) | yes |
+| \|F\| after call 3 | 3e-13 (5e-14 to 2e-12) | 1.582e-12 | inside, 5 times above the point |
+| \|F\| after call 4 | 2e-20 (2e-21 to 3e-19) | 9.483e-22 | 2 times below the range |
+| \|F\| after call 5 | 1e-27 (3e-28 to 1e-26) | 6.981e-29 | 4 times below the range |
+| calls to converge | 5 (0.60) | 5 | hit |
+| call time | 37 min | 36.2 min (2175.8, 2175.2, 2149.0, 2153.0, 2152.9 s) | hit |
+| W1 ends | 10:17 (09:40 to 11:00) | 10:15:49 | hit |
+| Delta - Delta0 | -3e-10 (-8e-10 to -5e-11); first forecast 3e-7 (5e-8 to 3e-6) | -1.187e-9 | outside both ranges: 1.5 times past the second, 250 times below the first |
+| within the bar | 0.99 (first: 0.75) | yes | yes |
+| chain2's walk check | yes, 0.97 | yes | hit |
+| W2 starts within 2 min of W1's end | | 10:15:51, 2 s after chain2's line | hit |
+| W1b needed | 0.9 (my premise at 07:50) | not started, W1 passed | wrong |
+
+What the Delta rows show: Delta22(3.010875) - Delta22(F) = -4.846729e-4; the parabola's Delta0 sits 1.187e-9 above it, so the shift against the parabola is 2.4e-6 of the step. The three 22-node steps (call 3: -7.78e-10, call 4: +5.3e-14, call 5: +5.5e-25) shrink with |F| as call 3's did: 0.017 of the |F| before the call.
+
+## W2 (D 3.01084375), state 0 (read 2026-12-14 10:16 UTC; W2 started 10:15:51)
+
+| quantity | forecast | actual |
+|---|---|---|
+| P(W2 starts) | 0.65 | started (the bar held) |
+| \|F\| at the copy start | 2e-2 (7e-3 to 6e-2) | 1.97e-2 (hit) |
+| Delta0 | 2.07787918167995999028994509389367581284311153861070 | state 0 Delta 2.0778791816799598, +2.16e-16 |
+| first call ends | 10:53 | pending |
+
+Forecast for the rest of W2 (written 10:18, from W1's readings): |F| after call 1 5.6e-5 (1e-5 to 3e-4); after call 2 5e-8 (1e-8 to 3e-7); after call 3 1.5e-12 (3e-13 to 1e-11); calls 5 (0.7), 6 (0.2); Delta - Delta0 at convergence 1e-9 (1e-10 to 1e-8; W1's was 1.19e-9 and the parabola's third-difference term is 0.75 of W1's); W2 ends about 13:20 (13:00 to 14:00); within the bar 0.99.
