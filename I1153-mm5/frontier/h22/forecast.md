@@ -290,3 +290,26 @@ Slopes of the 22-node Delta against D, from the stored Delta strings (the W1 poi
 | 3.01090625 to 3.010875 (F to W1) | 15.74495 | -8013 |
 
 The curvature is 17 times larger in the last interval than in the one before, which the parabola through R2, R1 and F cannot follow. Whether this is the Delta(D) curve, or the W1 state after call 1 not yet near its solution, is not separated: call 2 will show.
+
+## W1b: the second start at D 3.010875 (written 2026-12-14 08:10 UTC, before W1 ends, so before W1b starts; t5, hc ~08:00 UTC)
+
+Order: if W1 converges with a miss (|Delta - Delta0| > 1e-6), start at once on W1's 8 threads (chain3 stays stopped), `pilot.py F.npz h22/W1b --tag nh3108750h22b --D 3.010875 --Delta0 <W1's, the same> --prev R1/..._fail.npz --prev2 R2/..._fail.npz`, every other option as W1's. The start is the parabola through F, R1 and R2 for the whole state (`extrapolate_quad`, a = 5/3, b = -1/3, in Decimal and double-double), not a copy of F. Pass (unique): |Delta(W1b) - Delta(W1)| < 1e-10, both converged. Above 1e-8: two solutions, stop and report. Between: report.
+
+Basis (read-only probe before the start, `fb/predprobe.py`, output `fb/predprobe.out`, run 2026-12-14 08:10 UTC): W1's state after call 1 (|F| 5.6e-5, 350 times below the copy start) as the stand-in for the solution. The predictor is 7.5% of the copy start's distance from it in 2-norm (0.67 against 8.9), 11% at the centre (max 0.49 against 4.43), 0.1% to 13% on the nodes and the horizon. If |F| goes with that distance, state 0 is 1.96e-2 x 0.075 = 1.5e-3. The stand-in is not the solution, and the Jacobian is ill-conditioned, so the range is a decade each way. The start's Delta is W1's Delta0 (the parabola of the three Delta values gives the same string as the predictor's last entry).
+
+| row | forecast | range or P |
+|---|---|---|
+| W1b starts (W1 converged with a miss) | 0.75 | W1 ends in a miss 0.9 x W1 converges 0.85 (it_max 8) |
+| |F| at state 0 | 1.5e-3 | 3e-4 to 1e-2; below the copy's 1.96e-2: 0.9; below the gate's 1e-3: 0.4 |
+| |F| after call 1 | 4e-6 | 2e-7 to 1e-4 (W1's call 1 cut 350 times) |
+| W1b converges within it_max 8, given started | 0.85 | gate (|F| below 1e-3 after call 3) 0.95 |
+| calls | 4 | 3 to 6 |
+| call time | 37 min | 8 threads, same chart; the walk's gamma22 neighbour ends about 11:55 |
+| W1b ends | about 2.5 h after W1 ends | W1 ends 09:30 to 10:20, so W1b 12:00 to 12:50 |
+| pass: both converged, |Delta(W1b) - Delta(W1)| < 1e-10 | 0.70 given both converged (0.45 given W1b starts) | the Delta uncertainty at the floor is below 1e-15; a difference above that is a second solution or the Delta not at its floor |
+| difference 1e-10 to 1e-8 (report) | 0.12 | |
+| difference above 1e-8 (two solutions) | 0.18 | the 17 times jump in Delta''(D) at W1 is the reason this is not lower |
+| W1b's Delta - Delta0 | like W1's, within 1e-10 | W1 call 1: -7.358e-6 |
+| W1 passes the bar instead (chain3 runs as written) | 0.1 | call 1's -7.4e-6 would have to come back to under 1e-6 |
+
+Chain: `chain4.sh` (pid 51098, started 08:10 UTC), waits for chain2's "queue 2 chain done", reads W1's json through `w1b_tools.py class` (converged, or it_max with |F| below 1e-26; bar 1e-6; Delta0 string checked to 1e-50 against the one written in the script), starts W1b only on "converged-miss", and ends with `W1b check:` from `w1b_tools.py cmp` (unique, report, two-solutions, not-converged). Dry run on a scratch layout with a fake pilot: miss starts it; a pass at 5e-7, the bar edge 1e-6, a gate failure and an it_max with |F| 1e-20 do not; an it_max with |F| 1e-27 counts as converged; a W1 json whose Delta0 differs by 1e-10 stops it; chain2 dead without its done line starts nothing; the cmp classes at 3e-12, 5e-9, 1e-10 (report, not unique), 5e-7 and a not-converged W1b. Mutations: the bar at 1e-5 starts nothing on the 7.4e-6 miss; the unique limit at 1e-6 turns the 5e-9 case into "unique". Both fired. Files: `chain4.sh` sha256 dc9e0129, `w1b_tools.py` sha256 0088a459.
