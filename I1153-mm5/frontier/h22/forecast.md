@@ -418,3 +418,13 @@ What the Delta rows show: Delta22(3.010875) - Delta22(F) = -4.846729e-4; the par
 | first call ends | 10:53 | pending |
 
 Forecast for the rest of W2 (written 10:17 UTC, from W1's readings; the first draft said 10:18): |F| after call 1 5.6e-5 (1e-5 to 3e-4); after call 2 5e-8 (1e-8 to 3e-7); after call 3 1.5e-12 (3e-13 to 1e-11); calls 5 (0.7), 6 (0.2); Delta - Delta0 at convergence 1e-9 (1e-10 to 1e-8; W1's was 1.19e-9 and the parabola's third-difference term is 0.75 of W1's); W2 ends about 13:20 (13:00 to 14:00); within the bar 0.99.
+
+## W2 call 1 (read 2026-12-14 10:54 UTC; call 1 ran 10:16:32 to 10:53:53, Newton step 2203.8 s, |dz| 4.448)
+
+| quantity | forecast (10:17) | actual | verdict |
+|---|---|---|---|
+| max abs F after call 1 | 5.6e-5 (1e-5 to 3e-4) | 5.666e-5 | hit |
+| call time | 36 min | 36.7 min (2203.8 s + 38 s state) | hit |
+| Delta(call 1) - Delta0 | not forecast (W1's call 1 read -7.358e-6 and call 2 undid it) | -7.427e-6 | the same shift as W1's, 1.0094 times it; not evidence about Delta(D) until |F| has fallen |
+
+Call 2 (ends about 11:30): |F| 4.6e-8 (1e-8 to 3e-7); Delta - Delta0 -4e-10 (-1e-9 to 0; W1's call 2 read -4.1e-10) with dDelta +7.4e-6.
