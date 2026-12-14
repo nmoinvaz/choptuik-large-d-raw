@@ -41,3 +41,15 @@ lambda: 8.77455 + 4.8e-3 = 8.77935 (t5's rate); sigma 8.7790 is 3.5e-4 below (mm
 | `control` | 2e-4 | 2.327e-04 | hit, fires |
 | check seconds | 30 each | 35, 27, 27 | in range |
 | stop rule | go | go (12:18:55) | hit; the main run started 12:18:55 |
+
+## Scored: the Newton steps (read 16:42 UTC; run.log, gate.out; both gates pass)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 1: max abs F after | 5e-28 (1e-28 to 5e-27) | 1.633e-27 (from 6.981e-29), dDelta -4.743e-32 | in range |
+| Newton step 2: max abs F after | 5e-28 (1e-28 to 5e-27) | 6.654e-29 (from 1.633e-27), dDelta +4.609e-31 | miss, 1.5x below the range (the step cut |F| 24x) |
+| dDelta per step | 1e-30 (1e-33 to 1e-28) | 4.7e-32, 4.6e-31 | in range |
+| Newton seconds per step | 7,000 (5,000 to 9,500) | 7869, 7863 (1.383 s per plan step) | in range, 12% above the point |
+
+Seconds per plan step: 1.383 here (937cee01c, 10 threads on 6 cores, 5691 steps) against 1.351 at D 3.03 (5936ee3b, 6 threads, 6344 steps) and 1.292 at D 3.024 (8259d1c4, 6 threads, 2553 steps): no 6% gain from the new build or the extra threads on this machine.
+Revised forecast of the factor: 6.16 x 1.02 x 5691 = 35,800 s (from 16:41:44, so it ends about 02:40 UTC 2026-12-15); the whole run about 04:10 UTC (the first forecast, 02:15, assumed the 6% gain).
