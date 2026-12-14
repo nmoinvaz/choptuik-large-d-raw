@@ -125,3 +125,28 @@ Walk to D 3.010875 (after R2, about 07:50; it writes its Delta0 into the README 
 | P(|Delta - Delta0| <= 1e-6 at convergence) | 0.75 | |
 | call time | 37 min (30 to 45) | |
 | ends | about 11:00 | 09:30 to 13:00 (3 to 8 calls) |
+
+F pilot, call 2 (03:39 UTC; call 2 ran 03:02:13 to 03:38:59, Newton step 2168.5 s):
+
+| quantity | forecast (written 03:03) | actual | verdict |
+|---|---|---|---|
+| max abs F after call 2 | 1e-16 (1e-19 to 1e-12) | 9.771e-13 | at the top edge of the range, 4 orders above the point |
+| call time | 37 min | 36.8 min | hit |
+| change of Delta in call 2 | below 1e-10 (1e-16 to 1e-9), point 4e-13 | +6.38e-10 (Delta22 - Delta21 now -1.251736e-6) | inside the range, 3 orders above the point |
+| Delta22 - Delta21 at the end | -1.2524e-6 (-1.2527e-6 to -1.2521e-6) | -1.251736e-6 so far | outside my range already (high by 6.4e-10) |
+
+Reading: the contraction per call is 1.22e-5 (call 1) and 1.09e-5 (call 2): linear, not quadratic. |F2|/|F1|^2 = 121 against |F1|/|F0|^2 = 1.7e-3. The f64 Jacobian leaves about 1e-5 of the weak-direction residual (pivots 2.0e-5 to 1.8e+1) in each call; I took call 1's ratio for a quadratic constant, and call 2 shows it was the linear rate.
+
+Revised at 03:39 UTC, before call 3 ends (about 04:16), at 1.1e-5 a call:
+
+| quantity | forecast | range |
+|---|---|---|
+| max abs F after call 3 | 1e-17 | 3e-18 to 1e-16 |
+| max abs F after call 4 | 1e-22 | 3e-23 to 1e-21 |
+| max abs F after call 5 | 1e-27 (below tol 1e-26: converged) | 3e-28 to 1e-26; P(converged at call 5) 0.65, call 6 0.3 |
+| change of Delta in call 3 | +7e-15 | 1e-15 to 1e-13 (call 2's dz 1.65e-3 gave 6.4e-10; call 3's dz is 1.1e-5 times it) |
+| Delta22 - Delta21 at the end | -1.251735e-6 | -1.251737e-6 to -1.251733e-6 |
+| F ends | about 05:30 | 05:15 to 06:10 |
+
+Queue 2 (R1, R2) under the same rate: R1 starts at the F |F| 4e-3, so call 1 about 3e-8, then 3e-13, 3e-18, 3e-23, 3e-28: 5 calls (P 0.6; 4 calls P 0.3), about 3 h, ends about 08:35. R2 (block between 1.2e-3): 2.4e-9, 2.6e-14, 3e-19, 3e-24, 3e-28: 4 to 5 calls (P(5) 0.55), about 2.4 h, ends about 11:00. The walk then ends about 14:30 (3 to 8 calls at 37 min).
+This supersedes the calls rows of the queue 2 table above (3 calls for each); the Delta22 - Delta21 rows stand, since the call-1 Delta shift is what carries the answer (F: call 1 -1.2524e-6, the later calls +6.4e-10 and less).
