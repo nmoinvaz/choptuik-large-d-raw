@@ -185,5 +185,5 @@ Written 04:16 UTC, before call 4 ends (about 04:53):
 |---|---|---|
 | max abs F after call 4 | 1e-27 | 6e-29 (the floor of the row's 21-node version) to 1e-23; P(below tol 1e-26, converged at call 4) 0.7 |
 | calls to converge | 4 (P 0.7), 5 (P 0.3) | |
-| Delta22 - Delta21 at the end | -1.251736078e-6 (the value after call 3; the first line I wrote here, -1.251698e-6, was a slip and is corrected at 04:18, before call 4 ended) | change in call 4 below 1e-17 |
+| Delta22 - Delta21 at the end | -1.251736078e-6 (the value after call 3; the first line I wrote here, -1.251698e-6, was a slip and is corrected at 04:17, before call 4 ended) | change in call 4 below 1e-17 |
 | F ends | about 04:53 | 04:50 to 05:30 |
