@@ -1012,3 +1012,17 @@ Call 3 (W8, old pilot, the control): |F| 4e-11 (5e-12 to 1.5e-10; the forecast o
 | call 1 end | about 22:01 (21:55 to 22:10) | 22:01:23 | hit |
 
 Call 2 (W9, Newton; no chord phase can start after call 1, since 2.37e-4 > 1e-5): the forecast of 21:05 stands: |F| 8.7e-7 (2e-7 to 2.5e-6), |dz| 2.1 (1.5 to 2.5), dDelta +3.3e-5, time 2000 s (1850 to 2300), ends about 22:35 (22:28 to 22:45). The next log line after "state 2" must be "chord steps after call 2: N taken, M rejected": N 6 (4 to 10), M 0 (0 to 2). Its |F| series first step 1e-10 (1e-12 to 1e-8).
+
+## W8 call 3 (read 2026-12-14 22:19 UTC; call 3 21:37:10 to 22:18:56) and forecast for W8 call 4 (written 22:20 UTC, before call 4 ends; started 22:18:56)
+
+| row | forecast (21:37) | actual | verdict |
+|---|---|---|---|
+| call 3 \|F\| | 4e-11 (5e-12 to 1.5e-10) | 1.40e-10 | hit, at the top of the range |
+| call 3 dDelta | -1.5e-8 (-1.2e-8 to -1.7e-8) | -1.568e-8 | hit |
+| call 3 \|dz\| | 1.0e-2 (5e-3 to 2e-2) | 2.20e-2 | miss: 10% above the range |
+| call 3 time | 2440 s (1900 to 2900) | 2461.5 s | hit |
+| call 3 end | about 22:18 (22:05 to 22:40) | 22:18:56 | hit |
+
+Delta - Delta0 after call 3: -3.532398e-9 (from the jsonl's Delta_str, Decimal at 60 digits; W7 after call 3 -3.53151e-9). W8's call-3 |F| is the highest of the five walks that have a call 3 (W3 to W7 gave 2.6e-11, 9.8e-12, 6.6e-11, 8.5e-11, 1.7e-11): it scatters over a decade, and the dz is 2.6 times W7's while F is 8 times. Calls 4 and 5 follow from it by the log-ratio rule.
+
+Call 4 (W8): |F| 4e-17 (1.5e-17 to 1.5e-16; F4 = F3 to the power 1.65 to 1.70 times the walks' prefactor, W7 gave 1.673), dDelta +5.2e-12 (0.037 times F3; +4.5e-12 to +7.5e-12), |dz| 9e-6 (3e-6 to 2.5e-5; 6.9e4 times F3 from W7), time 2450 s (1900 to 2900), ends about 22:59 (22:50 to 23:25), Delta - Delta0 after call 4 -3.52720e-9 (-3.5257e-9 to -3.5287e-9). Call 5 at the floor (5e-28; 2e-29 to 3e-27), 5 calls (0.90), final Delta - Delta0 -3.5272e-9 (within 1.5e-12; the 20:14 forecast was -3.5277e-9, -3.5252e-9 to -3.5302e-9, so this one sits in it), W8 ends about 23:41 (23:25 to 00:10).
