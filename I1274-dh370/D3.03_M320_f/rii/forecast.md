@@ -45,3 +45,19 @@ F589's scaling (gamma shift 2.8e-8 at |F| 6.4e-7, linear in |F|): 8.566e-10 -> 4
 | last abs dlam / lam at most 1e-15, residual at most 1e-15 | yes | |
 | whole run | 15 h (end about 11:00 UTC 2026-12-14) | 10 to 24 h |
 | peak memory | 3 GB | 2 to 5 GB |
+
+## Score of the main run (ended 2026-12-14 12:08 UTC; run.log, run.jsonl)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step: valley max abs F after | 6e-13 (2e-13 to 5e-12) | 4.313e-13 | in range |
+| Newton step: dDelta | -4e-15 (size 1e-16 to 1e-13) | -2.075e-14 | in range |
+| Newton step time | 8600 s | 8567 s | in range |
+| factor time | 44000 s (30000 to 70000) | 39065 s | in range |
+| RII steps | 4 (3 to 6) | 16 (max_it), not converged | MISS |
+| lam within 0.5 of sigma | yes | yes (2.9e-10 away) | yes |
+| --compare change of lam, relative | 1e-10 (1e-12 to 1e-8) | 4.225e-8 (abs -2.966e-7) | MISS, 4x above the range |
+| gamma minus the stored 3.03 row's, relative | 1e-8 (1e-10 to 1e-6) | -4.148e-11 | MISS, 2.4x below the range |
+| last abs dlam / lam at most 1e-15, residual at most 1e-15 | yes | NO: 1.7e-14 and 8.0e-15 | MISS |
+| whole run | 15 h (10 to 24) | 16.6 h (59826 s) | in range |
+| peak memory | 3 GB | 2.98 GB | in range |
