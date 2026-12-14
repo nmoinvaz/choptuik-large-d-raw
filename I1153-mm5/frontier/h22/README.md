@@ -1,0 +1,15 @@
+# h22: the 21-node horizon series at u0 = 0.025 is read at its radius below D 3.011; a 22nd node at x 0.9875 (u0/2), null test at D 3.016 and the frontier point D 3.01090625
+
+Machine mm5 (macmini-m5-pro, 8 threads; the gamma job `I1274-mm5/d31090625_m320/` runs on the other 10). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1153. Order: t5, hc 02:02 UTC on 2026-12-14. Written 2026-12-14 02:04 UTC, before any run.
+Code: main dd3c394be (`hp/i1153/node_half.py --side horizon`), worktree `choptuik-1153o` (detached at dd3c394be; `choptuik-1153m` stays at 449a5924 for the gamma job, `choptuik-1153n` at de219a7c4). The armijo path of pilot.py is unchanged since 449a5924 (diff read: only nleq additions). venv-1274 kernel. Launchers: `i1274-scratch/nho.sh` (node_half) and `pjo.sh` (pilot).
+Why (t5): the horizon series (ks 250, summed at u0 = 0.025) is read at about its radius of convergence below D 3.011 (root-test R 0.0302 at 3.016, 0.0272 at 3.013, 0.0260 at 3.0115, 0.0256 at 3.011 and 3.01090625), and its last term at u0 goes 2.5e-19, 5.8e-10, 4.9e-5, 2.1e-3, 1.3e-2. fblocks put q's failing residual in the horizon block (`../fblocks/qstop.out`).
+
+Runs, 8 threads, in this order (`chain.sh`):
+1. C, the null test at D 3.016. `node_half.py` on `raw I1153-dh610/nh/nh_D3.0160_M320.npz` (sha256 281ca6878857ca5d338b974398e5ef269e1b7cfc6e3b9355b32764b6fe3afa80) to `C/start_D3.016.npz`, `--side horizon --threads 8`; then `pilot.py C/start_D3.016.npz C/ --tag nh3160h22 --threads 8 --tol 1e-26 --min_cut 0 --gate_calls 3 --gate_F 1e-3 --it_max 6`, no --D, no --Delta0.
+   Pass: converged with |Delta22 - Delta21| <= 1e-14, Delta21 = the 21-node row's Delta_str 2.1522138118427589401711647786727944500936712308618. Otherwise stop and report.
+2. F, the frontier D 3.01090625. `node_half.py` on cgr's state `../D3.01090625cg/nh31090625cgr_D3.010906_M320.npz` (sha256 779f76758cf97ae9d53ead69a3c78280d1b4d24c88862fcea4e7b21a48e8c4a8) to `F/start_D3.01090625.npz` (expect N1 to N3 pass and the block between the new node and x0 at 7.369e-03 to the printed digits); then the same pilot options with `--tag nh31090625h22 --it_max 8`.
+   Converged: report Delta22 - Delta21 at once (Delta21 = 2.0788502472576936552546305980671239880175464839407) with the per-call triple. Not converged by the gate: the per-call triple. No replan unless t5 orders one.
+   t5's reading of the result: |dDelta| <= 1e-10, the frontier rows stand; larger, the 21-node rows from about 3.013 down carry the horizon-series error and get 22-node re-solves.
+
+Changes of the queue at 02:02: the qg continuation of q (`../D3.010890625qg/`) was not started: its chain was still waiting for the fblocks chain (run 3 ended 02:03:25, 36 min against 25 forecast), and no call was in progress. The nleq chain (`../nleq/`) is stopped; run it after this chain, run 3 still held.
+Files: `forecast.md` (written before the runs), `chain.sh`, `chain.out`, `probe_stop.txt`, `run_C_nh.out`, `run_C.out`, `run_F_nh.out`, `run_F.out`, `C/`, `F/`.
