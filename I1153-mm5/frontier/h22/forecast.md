@@ -678,3 +678,15 @@ Over the whole W3 run: calls 1 and 5 forecast within range, calls 2, 3 and 4's |
 Started 15:48:45 from W3's converged npz, 10 threads, D 3.01075, Delta0 2.0764209363582286544938075489387364483682082100471 (6 W3 - 8 W2 + 3 W1; Lagrange equal to 1e-50). State 0 |F| 3.98e-2 against 4e-2: hit. Sent to t5 at 15:49.
 
 W5 forecast (the order-1.7 model, written before call 1 ends): call 1 |F| 2.3e-4 (1e-4 to 6e-4), |dz| 9 (7 to 12), dDelta -3.2e-5 (-2.5e-5 to -4e-5), time 1950 s (1550 to 2600); call 2 |F| 8e-7 (2e-7 to 2.5e-6), |dz| 2.0 (1.5 to 2.5), dDelta +3.2e-5; call 3 |F| 2e-11 (6e-12 to 6e-11), dDelta -1.45e-8 (-1.2e-8 to -1.6e-8), |dz| 0.010; call 4 |F| 6e-19 (5e-20 to 1e-17), dDelta +1e-12 (3e-13 to 1.2e-12); call 5 at the floor (5e-28; 2e-29 to 3e-27); 5 calls to tol (0.90); Delta - Delta0 -3.55e-9 (-3.0e-9 to -4.2e-9; W3 -3.551e-9, W4 -3.545e-9 after call 3). Ends about 18:33 (18:10 to 19:15). Gate and walk check pass 0.93 each.
+
+## W4 call 4 (read 2026-12-14 16:04 UTC; call 4 15:23:04 to 16:03:48) and forecast for W4 call 5 (written 2026-12-14 16:04 UTC, before call 5 ends; started 16:03:48)
+
+| row | forecast (15:23) | actual | verdict |
+|---|---|---|---|
+| call 4 \|F\| | 1e-19 (1e-20 to 2e-18) | 5.29e-19 | hit (order 1.67) |
+| call 4 dDelta | +3.9e-13 (+3e-13 to +5e-13) | +5.22e-13 | just above the range (5.3e-2 times F3 against my 4e-2) |
+| Delta - Delta0 after call 4 | -3.5453e-9 (-3.5450e-9 to -3.5456e-9) | -3.54514e-09 | hit |
+| call 4 \|dz\| | 1e-7 (1e-8 to 1e-6) | 8.78e-7 | hit |
+| call 4 time | 2450 s (1900 to 2900) | 2403.8 s | hit |
+
+Call 5 (W4): |F| at the floor 5e-28 (2e-29 to 3e-27), dDelta below 1e-17 (1e-24 to 1e-18), 5 calls to tol (0.92), final Delta - Delta0 -3.54514e-09 (within 1e-12 of it), call time 2420 s (1900 to 2900), ends about 16:44 (16:35 to 17:00), walk check yes 0.94; lane A then starts W6 (D 3.01071875, from W4, 8 threads, Delta0 6 W4 - 8 W3 + 3 W2 under the standing forecast: state 0 |F| 4e-2, 5 calls, Delta - Delta0 -3.55e-9).
