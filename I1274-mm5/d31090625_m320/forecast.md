@@ -67,3 +67,16 @@ The 2-step row is scored after step 2 (line `newton 2:`, forecast about 01:31).
 | Delta after the two steps, minus the stored Delta | (the lam row, scored at the end) | -4.31e-31 | |
 
 Next scoring: the factor line, forecast 16,000 s (13,000 to 22,000) from the end of the Newton phase (01:30:40), so about 05:57 (05:07 to 06:57), then the iteration lines (about 210 s each).
+
+Factor line (05:37 UTC; the line is stamped 18494 s after the start at 00:28:33, so 05:36:47):
+`[ 18494 s] M(sigma) at 8.773959193417163 (block): sign +0 ln|det| nan pivots 2.89e-05..1.16e+03 (14767 s)`
+The `sign +0 ln|det| nan` form is the block-storage output of every earlier job's factor line (D 3.011, 3.015, 3.02 and the others), not a new result.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor seconds | 16,000 (13,000 to 22,000) | 14,767 | hit, 8% below the point |
+| smallest pivot of M(sigma) | 2.8e-5 (1e-5 to 5e-5) | 2.89e-5 | hit |
+| largest pivot of M(sigma) | 1.8e3 (1.5e3 to 2.5e3) | 1.16e3 | miss, 23% below the range; the earlier jobs' largest pivots (4.3e2 to 1.67e3) were not monotone in D |
+| factor line time | about 05:57 (05:07 to 06:57) | 05:36:47 | hit |
+
+Next: the iteration lines, forecast about 210 s each (150 to 280), 5 iterations (4 to 8): the iterations end about 05:54 (05:50 to 06:05). The two passes after them (about 2,500 s) end the run about 06:35 (06:20 to 07:00); the total-wall row, less the 1,233 s the factor saved, gives 06:31. (Corrected at 05:38 UTC from a looser first sentence, before any iteration line was read.)
