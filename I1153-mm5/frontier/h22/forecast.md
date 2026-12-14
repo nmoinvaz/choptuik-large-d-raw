@@ -313,3 +313,30 @@ Basis (read-only probe before the start, `fb/predprobe.py`, output `fb/predprobe
 | W1 passes the bar instead (chain3 runs as written) | 0.1 | call 1's -7.4e-6 would have to come back to under 1e-6 |
 
 Chain: `chain4.sh` (pid 51098, started 08:10 UTC), waits for chain2's "queue 2 chain done", reads W1's json through `w1b_tools.py class` (converged, or it_max with |F| below 1e-26; bar 1e-6; Delta0 string checked to 1e-50 against the one written in the script), starts W1b only on "converged-miss", and ends with `W1b check:` from `w1b_tools.py cmp` (unique, report, two-solutions, not-converged). Dry run on a scratch layout with a fake pilot: miss starts it; a pass at 5e-7, the bar edge 1e-6, a gate failure and an it_max with |F| 1e-20 do not; an it_max with |F| 1e-27 counts as converged; a W1 json whose Delta0 differs by 1e-10 stops it; chain2 dead without its done line starts nothing; the cmp classes at 3e-12, 5e-9, 1e-10 (report, not unique), 5e-7 and a not-converged W1b. Mutations: the bar at 1e-5 starts nothing on the 7.4e-6 miss; the unique limit at 1e-6 turns the 5e-9 case into "unique". Both fired. Files: `chain4.sh` sha256 dc9e0129, `w1b_tools.py` sha256 0088a459.
+
+## R1fin: the floor run of R1 (written 2026-12-14 08:15 UTC, before it starts; t5, hc ~08:11 UTC)
+
+Correction (08:16 UTC, before the run started): the first version of this section, written 08:14, read the order as having no `--tol` and forecast the default 1e-28; the order carries `--tol 1e-26`. chain5 had only been waiting (nothing started); it was stopped and restarted with the order's options, and this section was rewritten.
+
+Order: when gamma22 ends, its 10 cores take `pilot.py h22/R1/nh3109375h22_D3.010937_M320_fail.npz h22/R1fin --tag fin3109375h22 --threads 10 --jac f64 --tol 1e-26 --accept 1e-20 --floor_cut 10 --it_max 4`, pilot dd3c394b at nice 10, no --D, no --Delta0. Checks: state 0's |F| equals 8.7e-14 to 2 digits and Delta stays within 1e-10 of 2.0793332003707966. Pass: converged true. dh170 keeps R2.
+
+Basis: R1's own calls (|F| 4.3e-3, 4.6e-8, 8.7e-14 after call 2; Delta22 2.0793332003707966089465462605249919485190086415076), F's late calls (|F| 9.8e-13 to 2.9e-20 to 1.2e-27, contractions 3.0e-8 and 4.2e-8; the call from 9.8e-13 moved Delta by 3.8e-14, 0.039 of |F|; R1's call 2 moved it by 4.0e-3 of its |F|), and the stop rules read in pilot.py: `converged` is |F| below --tol, or the floor rule (|F| below --accept and the last call cut it by less than 10).
+
+| row | forecast | range or P |
+|---|---|---|
+| starts | when gamma22 ends, about 11:55 | 11:30 to 12:30 (factor line 11:20 forecast, then 5 iterations of about 3 min) |
+| state 0 \|F\| | 8.70e-14 | equals 8.7e-14 to 2 digits: 0.95 (threads 8 to 10 change only the f64 sums) |
+| state 0 Delta | R1's stored string | exact in the log's 17 digits |
+| \|F\| after call 1 | 3e-21 | 3e-22 to 3e-20 (below accept 1e-20: 0.8) |
+| \|F\| after call 2 | 1e-27 | 2e-28 to 4e-27; below tol 1e-26: 0.85 |
+| Delta after call 1 minus R1's stored Delta | 2e-15 | 3e-16 to 1e-14; within 1e-10 of 2.0793332003707966: 0.97 |
+| calls and reason | 2, tol | 2 calls, tol: 0.85; 3 calls: 0.12; other: 0.03 |
+| converged true | 0.97 | |
+| final \|F\| | 1e-27 | 2e-28 to 4e-27 |
+| call time | 2000 s | 1500 to 2500 (10 threads beside W1 or W1b on 8; R1's calls took 2258 and 1653 s, F's 2200 s at 8 threads) |
+| wall | 4100 s | 3000 to 5500 |
+| peak RSS | 2.9 GB | 2.0 to 3.5 (F: 2.66 GB at 8 threads) |
+| ends | about 13:05 | 12:15 to 14:00 |
+| pass: converged true, state 0 \|F\| 8.7e-14, Delta within 1e-10 | 0.90 | |
+
+Chain: `chain5.sh` waits for the `job rc` line of gamma22's log (or its pid 40059 gone without one, which starts nothing), then runs the command above and logs `R1fin check:` from `r1fin_tools.py check` (state 0 |F|, Delta against 2.0793332003707966 and against R1's stored string in Decimal, converged, reason, final |F|, calls, wall). Dry run with a fake pilot in fresh mktemp directories (no rm, t5's house rule): pass; state 0 |F| 8.8e-14, Delta 1e-10 off (the boundary, not below) and converged false each print FAIL; a gamma job that ends without a job rc starts nothing. If state 0's |F| is not 8.7e-14 I report to t5 at once and let the run go unless |F| is not finite. Files: `chain5.sh`, `r1fin_tools.py` in this folder.
