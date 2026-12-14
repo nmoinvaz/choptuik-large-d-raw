@@ -892,3 +892,16 @@ Delta - Delta0 of the two-step starts: W3 -3.55097e-9, W4 -3.54514e-9, W5 -3.539
 Started 20:13:47 from W6's converged npz, 8 threads, D 3.01065625, Delta0 2.0749584361065160934555381286241138731697536939153 (6 W6 - 8 W5 + 3 W4; Lagrange equal). State 0 |F| 4.04e-2 against 4e-2: hit. Sent to t5 at 20:14.
 
 W8 forecast: call 1 |F| 2.3e-4 (1e-4 to 6e-4), |dz| 9.3 (7 to 12), dDelta -3.3e-5 (-2.5e-5 to -4e-5), time 2480 s (1900 to 2900), ends about 20:56; call 2 |F| 8.8e-7 (2e-7 to 2.5e-6), |dz| 2.1 (1.5 to 2.5), dDelta +3.3e-5, time 2440 s; call 3 |F| 4e-11 (5e-12 to 1.5e-10), dDelta -1.5e-8 (-1.2e-8 to -1.7e-8); call 4 |F| from log ratio 1.66 (3e-18 to 1.5e-16), dDelta +0.037 times F3 (0.03 to 0.055); call 5 at the floor (5e-28; 2e-29 to 3e-27); 5 calls (0.90); Delta - Delta0: W7 -3.5312e-9 plus a step of +3.5e-12 (+1.5e-12 to +5.5e-12) gives -3.5277e-9 (-3.5252e-9 to -3.5302e-9). Ends about 23:39 (five calls of about 2,450 s plus 80 s is 12,330 s from 20:13:47; 23:20 to 00:10). Gate and walk check pass 0.93 each.
+
+## W7 call 3 (read 2026-12-14 20:18 UTC; call 3 19:45:09 to 20:18:36) and forecast for W7 call 4 (written 2026-12-14 20:18 UTC, before call 4 ends; started 20:18:36)
+
+| row | forecast (19:45) | actual | verdict |
+|---|---|---|---|
+| call 3 \|F\| | 4e-11 (5e-12 to 1.5e-10) | 1.70e-11 | hit |
+| call 3 dDelta | -1.5e-8 (-1.2e-8 to -1.7e-8) | -1.54e-8 | hit |
+| call 3 \|dz\| | 1.4e-2 (0.005 to 0.02) | 8.49e-3 | hit |
+| call 3 time | 1960 s (1550 to 2600) | 1971.2 s | hit |
+
+Delta - Delta0 after call 3:  (W5 -3.54193e-9, W6 -3.53814e-9 after call 3).
+
+Call 4 (W7): |F| 1.3e-18 (2e-19 to 1e-17; log ratio 1.66), dDelta +6.3e-13 (+5e-13 to +9.5e-13; 0.037 times F3, range 0.03 to 0.055), |dz| 8e-7 (3e-7 to 3e-6), call time 1970 s (1550 to 2600), ends about 20:51 (20:42 to 21:15), Delta - Delta0 after call 4  (within 3e-13 of it). Call 5 at the floor (5e-28; 2e-29 to 3e-27), W7 ends about 21:25 (21:15 to 21:55), final Delta - Delta0  (within 1e-12; the step forecast of -3.5312e-9, -3.5297e-9 to -3.5327e-9, is the 19:12 statement), 5 calls (0.90), walk check yes 0.93.
