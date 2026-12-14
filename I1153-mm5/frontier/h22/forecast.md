@@ -484,3 +484,24 @@ Call 2 (ends about 12:55; it runs because |F| 1.7e-22 is above tol 1e-26): |F| 8
 The four W2 call times (2203.8, 2172.5, 1833.5, 2429.3 s) against what ran beside: calls 1 and 2 gamma22's factor step (10 threads); call 3 gamma22's iterations for its first 1128 s, then R1fin; call 4 R1fin. If a call is one unit of work, 1128 s / T(gamma22 iterations) + 726 s / 2429 s = 1 gives T = 1609 s beside the iterations, so gamma22's factor step slowed the walk more than its iterations did, and R1fin slows it more than either (an inference from four call times, not tested).
 
 Call 5 (R1fin ends about 12:55, then the walk has the machine): call time 1900 s (1700 to 2500); |F| after call 5 7e-29 (1e-29 to 1e-27); below tol 1e-26: 0.97; Delta - Delta0 at convergence -8.881e-10 (the call moves Delta by about 4e-25); W2 ends about 13:15 (13:05 to 13:35); within the bar 0.99; chain3's "W2 walk check:" yes 0.97. The 13:07 of the call 3 section is replaced.
+
+## R1fin (floor run of R1), final (read 2026-12-14 12:57 UTC; ran 11:49:39 to 12:54:35)
+
+Result: converged true, reason tol, 2 calls, max abs F 2.504e-27, Delta 2.0793332003708000432091892297413254014433648566662, wall 3896 s, peak RSS 2.624 GB. chain5's check: pass (state 0 |F| 8.7015e-14; Delta within 1e-10 of 2.0793332003707966: yes; Delta - R1's stored Delta +3.4343e-15).
+
+| row | forecast (08:16; revised 12:23 where marked) | actual | verdict |
+|---|---|---|---|
+| starts | about 11:55 (11:30 to 12:30) | 11:49:39 | hit |
+| state 0 \|F\| | 8.70e-14, P 0.95 | 8.701e-14 | hit |
+| \|F\| after call 1 | 3e-21 (3e-22 to 3e-20) | 1.713e-22 | 1.75 times below the range |
+| \|F\| after call 2 | 1e-27 (2e-28 to 4e-27); below tol 0.85. Revised 12:23: 8e-29 (2e-29 to 1e-27), 0.99 | 2.504e-27 | the 08:16 forecast hit; my 12:23 revision missed, 2.5 times above its range: I carried W1's floor (7e-29) over to R1, whose floor is 2.5e-27 |
+| Delta(call 1) - R1's stored Delta | +2e-15 (3e-16 to 1e-14) | +3.434e-15 | hit |
+| calls and reason | 2, tol (0.85) | 2, tol | hit |
+| converged true | 0.97 | true | hit |
+| call time | 2000 s (1500 to 2500) | 1894.7 s and 1880.8 s | hit |
+| wall | 4100 s (3000 to 5500) | 3896 s | hit |
+| peak RSS | 2.9 GB (2.0 to 3.5) | 2.624 GB | hit |
+| ends | about 13:05 (12:15 to 14:00) | 12:54:35 | hit |
+| pass | 0.90 | pass | hit |
+
+The floor of the three 22-node solves differs by state: F 1.2e-27 (its last), R1fin 2.5e-27, W1 7.0e-29.
