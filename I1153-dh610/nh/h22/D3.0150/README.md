@@ -8,3 +8,10 @@ Steps: `node_half.py --side horizon` (main 9781a75f4: a node at u = u0/2, x 0.98
 Result (h22_check.py conv, exit 1):
     22 nodes at the walk's D: N1-N3 pass, converged False (stall, 4 calls, |F| 2.75e-11), Delta22 - Delta21 6.994e-12, block between the new node and x0 2.230e-08 (fields p m a c 9.78e-11, 3.08e-09, 2.23e-08, 2.21e-11)
     conv check: FAIL
+
+Floor gate (h22_floor_gate.py, exit 0):
+    G1 floor: reason 'stall' (floor_cut or line search; it_max, stop_lam or stall when the last cut 0.992 is below 10): ok
+    G2 |F| 2.753e-11 below 1e-09: ok
+    G3 last |F| 2.753e-11 within 1.1 x the run's lowest 2.673e-11 (1.0298x), the call before 2.730e-11: ok
+    G4 Delta moved -1.080e-12 between the last two states, bar 1e-10: ok
+    floor gate: PASS

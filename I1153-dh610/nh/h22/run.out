@@ -7,3 +7,15 @@
 22 nodes at the walk's D: N1-N3 pass, converged False (stall, 4 calls, |F| 2.75e-11), Delta22 - Delta21 6.994e-12, block between the new node and x0 2.230e-08 (fields p m a c 9.78e-11, 3.08e-09, 2.23e-08, 2.21e-11)
 conv check: FAIL
 2026-12-14 12:18:48 UTC stage 2 window 24, next window 24 (window_log.py --next rc 0)
+pushed 93f4d8032 Nathan Moinvaziri <nathan@nathanm.com> I1153-dh610: h22 D 3.0150 at M 384 with 22 nodes
+2026-12-14 12:18:54 UTC stage 2 FAIL
+2026-12-14 12:18:54 UTC chain 4 ends: run_h22_s2d.sh exit 7
+G1 floor: reason 'stall' (floor_cut or line search; it_max, stop_lam or stall when the last cut 0.992 is below 10): ok
+G2 |F| 2.753e-11 below 1e-09: ok
+G3 last |F| 2.753e-11 within 1.1 x the run's lowest 2.673e-11 (1.0298x), the call before 2.730e-11: ok
+G4 Delta moved -1.080e-12 between the last two states, bar 1e-10: ok
+floor gate: PASS
+2026-12-14 12:19:27 UTC chain 5: fblocks of cj30150h22_D3.0150_M384_fail.npz rc 0
+2026-12-14 12:19:27 UTC chain 5: next window 24 from stage 2
+2026-12-14 12:19:27 UTC chain 5: the floor gate passed: stage 3 from the 22-node _fail state of D 3.0150, window 24
+2026-12-14 12:20:27 UTC stage 3 node_half of D 3.0155 rc 0
