@@ -364,3 +364,13 @@ Forecast for the rest of W1 (written 2026-12-14 08:27 UTC, before call 3 ends at
 | gate (|F| below 1e-3 after call 3) | pass | 0.99 |
 | chain2's walk check | yes | 0.97 (converged, bar met, state file present) |
 | W2 starts | within 2 min of W1's end | |
+
+## W1 call 3 (read 2026-12-14 09:03 UTC; call 3 ran 08:26:10 to 09:02:37, Newton step 2149.0 s, |dz| 2.19e-3)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max abs F after call 3 | 3e-13 (5e-14 to 2e-12) | 1.582e-12 (contraction 3.4e-5) | inside the range, 5 times above the point |
+| Delta(call 3) - Delta0 | -3e-10 (-8e-10 to -5e-11) | -1.1871e-9 | 1.5 times past the range; call 3's dDelta -7.775e-10 is 1.7e-2 of the |F| before it (I used 4e-3 to 7e-3, from R1's and F's call 2, whose |F| was 2 to 3 orders higher in the contraction) |
+| call time | 37 min | 36.4 min (2149.0 s + 38 s state) | hit |
+
+Delta after call 4 will move by about 1.6e-12 times 1.7e-2 = 3e-14, so the converged Delta - Delta0 is -1.187e-9, 840 times inside the bar (1e-6). Rest of W1: |F| after call 4 5e-20 (1e-20 to 1e-18; F's call 3 to 4 cut 4.2e-8 from a state of 2.9e-20, its call 2 to 3 cut 3.0e-8 from 9.8e-13), after call 5 1e-27 (3e-28 to 1e-26); 5 calls 0.75, 6 calls 0.2; W1 ends 10:16 (10:14 to 10:55).
