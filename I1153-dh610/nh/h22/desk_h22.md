@@ -322,3 +322,12 @@ Disclosure: calls 1-3 (cuts 5.5, 13.6, 11.7, all lam 1) were read first. Guesses
 | Delta change | 1e-11 (1e-12 to 1e-10) |
 | call end | 20:48 (3150-3300 s after 19:55:21) |
 | the run | ends at call 4 by floor_cut P 0.50; reaches tol 1e-12 by call 6 P 0.15; passes gate v4 P 0.75 |
+
+## window_log.py: the resolution scope (t5's hc 14 Dec 2026, 19:59 UTC; installed in place, the old file kept as window_log_pre_scope.py)
+Rule: ev = 1/sigma^2 carries rounding of about eps/sigma_min^2, so a Ritz value is resolved only below sigma_min x 6.7e7. In --next the agreement set is cut to the values below a tenth of that bound (sigma_min x 6.7e6, sigma_min of that call's window), the 1e-2 bar stays for them, and the rest that the top rule would compare are listed as unresolved with the bound (stderr; the CSV has unres_n and res_bound at its end). The stdout of --next is still the width alone, which the chain scripts capture.
+Controls (rc): the real 19:55 call 3 (sigma_min 2.2e-18, bound 1.5e-10): "24", rc 0, stderr "call 3: 2 unresolved ... 1.0488e-10, 1.0631e-10; bound 1.497e-10"; the old script printed EDGE_MISMATCH rc 2 on it. The same pair moved to 1.0e-12 (both window values and their edge partners scaled by 1.0e-12/1.0631e-10, same drifts, window and edge re-sorted together; moved_pair): EDGE_MISMATCH, rc 2. Both also run as selftest cases on planted records and with --real on the call 3 record. Mutations: noscope (no scope) and scope10 (scope at the bound, not a tenth of it) each make the unresolved-pair cases fail, selftest rc 1; full_any, nogap_ignore, agree_skip, agree_all, top_own and lost_zero still exit 1.
+Old against new --next on the stored points (each file alone): see below.
+    D3.0150/cj30150h22_D3.0150_M384.jsonl: old 24 rc 0  | new 24 rc 0 
+    D3.0145/cj30145h22_D3.0145_M384.jsonl: old 24 rc 0  | new 24 rc 0 
+    D3.01475/cj301475h22_D3.014750_M384.jsonl: old 24 rc 0  | new 24 rc 0 
+    D3.01475f/cj301475fh22_D3.014750_M384.jsonl: old EDGE_MISMATCH rc 2  | new 24 rc 0 
