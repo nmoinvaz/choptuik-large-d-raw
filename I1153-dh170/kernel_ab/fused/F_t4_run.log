@@ -1,0 +1,16 @@
+hpkernel /home/nathan/Source/venv-kab-f/lib/python3.14/site-packages/hpkernel (multidouble-8.2.0, multishoot-8.1.0, multisolver-0.7.0); driver /home/nathan/Source/venv-kab-f/lib/python3.14/site-packages/hpkernel/driver.py
+highm15_D3.7000_M80.npz: D 3.7 M 80 N 5121, 97 plan steps, 4 threads, 3 reps
+  rep 0 block: wall    6.184 s, cpu    20.85 s; entries (residual, Jacobian, factorization, solve) 0.2922 0.0374 0.1828 0.0252; wall - entries 5.6460 s
+  rep 0 dense: wall    6.449 s, cpu    19.75 s; entries (residual, Jacobian, factorization, solve) 0.2442 5.0988 0.9413 0.1567; wall - entries 0.0084 s
+  rep 1 dense: wall    6.646 s, cpu    19.67 s; entries (residual, Jacobian, factorization, solve) 0.2335 5.3078 0.8993 0.1583; wall - entries 0.0474 s
+  rep 1 block: wall    5.969 s, cpu    18.88 s; entries (residual, Jacobian, factorization, solve) 0.2674 0.0284 0.1818 0.0274; wall - entries 5.4636 s
+  rep 2 block: wall    5.403 s, cpu    18.01 s; entries (residual, Jacobian, factorization, solve) 0.2330 0.0297 0.1605 0.0319; wall - entries 4.9479 s
+  rep 2 dense: wall    6.135 s, cpu    18.57 s; entries (residual, Jacobian, factorization, solve) 0.2615 4.8737 0.8393 0.1571; wall - entries 0.0039 s
+1. FAIL: dense closure: the four entries miss at most 0.71% of a dense call (bar 0.5%)
+2. FAIL: block closure: (entries + C_b - wall) / wall is -8.82%, the median over the block calls (-16.4%, -8.8%, -4.9%; bar 5%); C is 15.62 CPU s
+3. PASS: the old reading falls short: the block call's second entry is at most 8.07e-03 of C_b (bar 0.1); it misses 99.19% of the Jacobian
+4. FAIL: the fixed reading: (newton_step's t_jac - C_b) / wall is +9.30%, the median over the block calls (bar 5%); t_fill is step_timing's second entry in every call: True
+5. PASS: the control can fire: the dense factorization is at least 13.53% of the call (over twice 0.5%)
+6. FAIL: the loop's reading: (the loop record's t_jac - C) / t_call is +5.58% (bar 5%; t_jac 5.194 s, C 4.866 s, t_fill 0.0255 s, t_call 5.878 s of a 5.923 s call)
+information: median process CPU seconds, block 18.88, dense 19.67 (-4.0%); the fastest block call's wall less its entries 4.948 s, the smallest dense second entry 4.874 s
+step_timing_check: FAIL (checks 1, 2, 4, 6)
