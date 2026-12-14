@@ -837,3 +837,15 @@ W6 Delta - Delta0 after call 4 (added 2026-12-14 18:50 UTC, before call 4 ends):
 | call 1 time | 1980 s (1550 to 2600) | 1973.7 s | hit |
 
 Call 2 (W7): |F| 8.7e-7 (2e-7 to 2.5e-6), |dz| 2.1 (1.5 to 2.5), dDelta +3.31e-5 (+3.1e-5 to +3.5e-5), call time 1960 s (1550 to 2600), ends about 19:44 (19:35 to 20:05).
+
+## W6 call 4 (read 2026-12-14 19:31 UTC; call 4 18:50:20 to 19:31:37) and forecast for W6 call 5 (written 2026-12-14 19:31 UTC, before call 5 ends; started 19:31:37)
+
+| row | forecast (18:51) | actual | verdict |
+|---|---|---|---|
+| call 4 \|F\| | 1.9e-17 (3e-18 to 1.5e-16) | 1.83e-17 | hit |
+| call 4 dDelta | +3.4e-12 (+1.7e-12 to +5e-12) | +2.95e-12 | hit |
+| call 4 \|dz\| | 4e-6 (1.5e-6 to 1.5e-5) | 2.25e-6 | hit |
+| call 4 time | 2420 s (1900 to 2900) | 2434.9 s | hit |
+| Delta - Delta0 after call 4 | -3.5347e-9 (-3.5344e-9 to -3.5350e-9) | -3.53519e-09 | outside the range |
+
+Call 5 (W6): |F| at the floor 4e-28 (2e-29 to 3e-27), dDelta below 1e-17 (1e-24 to 1e-18), call time 2430 s (1900 to 2900), 5 calls (0.92), final Delta - Delta0 -3.53519e-09 (within 1e-12), ends about 20:12 (20:02 to 20:30), walk check yes 0.93; lane A then starts W8 (D 3.01065625, from W6, 8 threads, Delta0 6 W6 - 8 W5 + 3 W4).
