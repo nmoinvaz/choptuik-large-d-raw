@@ -255,3 +255,20 @@ Delta22 of R2 after call 2: 2.0803002094870903081684386516497209865793377161059;
 Lagrange Delta0 for the walk checked by hand (separate Decimal code, prec 60): equal to chain2's to the last digit.
 
 Walk, copy start (07:12 UTC; state 0 at 07:12:25, 41 s after the start): |F| 1.96e-02 (forecast 2e-2, 5e-3 to 1e-1): hit; Delta of state 0 is Delta0 (2.0783643238117464, Delta_lo -2.07e-17); 2431 tilted steps; the walk started 07:11:44, the first pass of the clock row (revised start 07:07, 07:02 to 07:25): hit. Call 1 expected to end about 07:50.
+
+## W2: the walk to D 3.01084375 (written 2026-12-14 07:16 UTC; before the first walk's call 1 ends, so before its Delta is known; the chain starts W2 at once when W1 passes)
+
+Basis: W1's copy start read 1.96e-2 (forecast 2e-2); the parabola error of Delta0 is f'''h^3 times (t(t-1)(t-2)/6 at the target t): W1 (target 3.010875 from 3.011, 3.0109375, 3.01090625) has 4.1e-14 times Delta''', W2 (uniform nodes, t = -1) has 3.1e-14 times Delta''', so about 0.75 of W1's |Delta - Delta0|; Delta''' changes by less than 1% between the two targets (untested).
+
+| quantity | forecast | range |
+|---|---|---|
+| P(W2 starts) = P(W1 passes its gate and bar) | 0.65 (my W1 forecast was 0.75 for the bar, 0.65 for the gate) | |
+| |F| at the copy start (state 0) | 2e-2 | 7e-3 to 6e-2 |
+| passes the gate (|F| below 1e-3 after call 3), given W1 passed | 0.85 | |
+| calls to converge | 5 | 3 to 8 |
+| |Delta - Delta0| at convergence | 0.75 of W1's, about 2e-7 | 3e-8 to 3e-6 |
+| P(|Delta - Delta0| at most 1e-6) | 0.8 | |
+| call time | 37 min (30 to 45) | 8 threads beside gamma22's 10; the gamma22 run ends about 11:55 and frees its threads |
+| W2 starts | within 2 min of W1's end | W1 ends about 10:20 (08:30 to 12:50) |
+| W2 ends | about 13:30 | 11:30 to 16:30 |
+| Delta0 string | written in the README before the start | by chain3 |
