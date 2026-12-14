@@ -163,3 +163,5 @@ p1 top band .95-1 (p1_bands.py; selftest passes, --mutate=band exits 1): 1.04e-2
 - Calls to tol 1e-12: 4 (P 0.7), 3 (0.1), 5 (0.2). Call 1 |F| after 1.5e-6 (1e-7..1e-4). Time per call, alone on the machine, 44 min (38..55); step 3.0 h (2.5..4).
 - p1 top band .95-1 at 3.0193: 1.24e-2 (range 1.1e-2..1.45e-2). Stop line 0.05: P(above) < 0.001.
 - Delta(3.0193) - Delta(3.0202): -1.101e-2 (range -1.06e-2..-1.14e-2; the last differences -1.0589e-2, -1.0800e-2).
+Scored (10:50 UTC): start |F| 4.183e-3 (forecast 4e-3, 1e-3..1.5e-2): hit; both controls exit 1; build 61 s (forecast 70, 50..120): hit; Delta0 2.1947133235832766 (quad); margin 5.6448e-4; blocks 6 and 7 hold 58% and 32% of |F|_2^2.
+Step 3 started 10:50 UTC as unit i1153c3s1 (run_c2_step.sh 3.0193; 10 threads alone on the machine; t5: #1274 stopped).
