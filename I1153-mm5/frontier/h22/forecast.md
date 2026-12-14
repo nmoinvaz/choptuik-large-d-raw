@@ -701,3 +701,23 @@ Call 5 (W4): |F| at the floor 5e-28 (2e-29 to 3e-27), dDelta below 1e-17 (1e-24 
 | call 1 time | 1950 s (1550 to 2600) | 1984.6 s | hit |
 
 Call 2 (W5): |F| 8.5e-7 (2e-7 to 2.5e-6; W3 8.26e-7, W4 8.47e-7), |dz| 2.05 (1.5 to 2.5), dDelta +3.25e-5 (+3.1e-5 to +3.4e-5), call time 1980 s (1550 to 2600), ends about 16:56 (16:45 to 17:15).
+
+## W4 call 5 and final (read 2026-12-14 16:46 UTC; W4 ended 16:45:14), scored against the 16:04 forecast
+
+W4: converged true, reason tol, 5 calls, |F| 2.460e-28, Delta 2.0769074867735221938937743527469268534806773129591, Delta - Delta0 -3.54514e-9, wall 12,433.1 s (13:18:01 to 16:45:14), peak RSS 2.788 GB, walk check yes.
+
+| row | forecast | actual | verdict |
+|---|---|---|---|
+| call 5 \|F\| | 5e-28 (2e-29 to 3e-27) | 2.460e-28 | hit |
+| call 5 dDelta | below 1e-17 (1e-24 to 1e-18) | +4.0e-21 | hit |
+| call 5 time | 2420 s (1900 to 2900) | 2428.1 s | hit |
+| Delta - Delta0 final | -3.54514e-9 (within 1e-12 of it) | -3.54514e-9 | hit |
+| ends | about 16:44 (16:35 to 17:00) | 16:45:14 | hit |
+| converged true, reason tol, 5 calls, walk check yes | 0.92, 0.94 | yes | hit |
+| standing wall | about 12,000 s | 12,433 s | hit |
+
+Floors by walk so far: W1 7.0e-29, W2 7.3e-28, W3 5.5e-28, W4 2.5e-28 (with F 1.2e-27 and R1fin 2.5e-27 earlier).
+
+## W6 start (lane A, 2026-12-14 16:46 UTC)
+
+Started 16:45:14 from W4's converged npz, 8 threads, D 3.01071875, Delta0 2.0759339099245628622424806293322463399472608113832 (6 W4 - 8 W3 + 3 W2; Lagrange equal to 1e-50). Standing forecast rows apply (state 0 |F| 4e-2; call 1 |F| 2.3e-4, |dz| 9.2, dDelta -3.2e-5, 2400 s at 8 threads; call 2 |F| 8.5e-7, |dz| 2.05, dDelta +3.2e-5; call 3 |F| 2e-11 (6e-12 to 6e-11); call 4 |F| 6e-19 (5e-20 to 1e-17); call 5 at the floor (5e-28; 2e-29 to 3e-27); 5 calls (0.90); Delta - Delta0 -3.55e-9 (-3.0e-9 to -4.2e-9); ends about 06:30 + ... i.e. 5 calls of 2420 s plus 80 s: about 19:10 (18:50 to 19:50)). Sent to t5 at 16:46.
