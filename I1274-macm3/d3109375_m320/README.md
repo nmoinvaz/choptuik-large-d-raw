@@ -19,3 +19,7 @@ Run plan: the chart checks (`checks.log`: plain, `--mutate=chart`, `--plan store
 `rii_m320_block` with `--tol 1e-15 --max_it 16 --newton 2 --compare --save nh3109375cf_D3.010937_M320_newton.npz`.
 
 Files: `forecast.md` (written before the run, scored after), `checks.log`, the `rii_*` rows and logs, the saved Newton state.
+
+Result (2026-12-14 08:10 UTC): lam 8.769792897014280587, gamma 0.11402777827746136984, residual 2.441e-21, 4 steps, factor 38,000 s,
+total 49,608 s; the forecast scoring is at the end of `forecast.md`. `nh3109375cf_D3.010937_M320_newton.npz` is the state after the
+second Newton step (sha256 f982b118486e6ecb69a0221d206562866e7d26bebb523376eb4eea39e26640aa).
