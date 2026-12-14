@@ -785,3 +785,29 @@ W5 Delta - Delta0 after call 4 scored: forecast -3.5389e-9 (-3.538e-9 to -3.540e
 Correction of my own arithmetic (written 2026-12-14 18:09 UTC): the W6 end time of "about 19:10" in the 16:46 entry is wrong. Five calls at about 2,420 s plus the 80 s start take 12,200 s, and W4's wall was 12,433 s. From 16:45:14 that is about 20:10, not 19:10. W6 ends about 20:10 (19:55 to 20:30).
 
 Call 3 (W6): |F| 2.5e-11 (5e-12 to 1.2e-10; wide, since call 3 gave 2.59e-11, 9.81e-12 and 6.64e-11 on the three walks and nothing I know predicts it), dDelta -1.48e-8 (-1.2e-8 to -1.7e-8), |dz| 0.012 (0.005 to 0.02), call time 2430 s (1900 to 2900), ends about 18:50 (18:40 to 19:15).
+
+## W5 call 5 and final (read 2026-12-14 18:38 UTC; W5 ended 18:37:41), scored against the 18:04 forecast
+
+W5: converged true, reason tol, 5 calls, |F| 9.969e-28, Delta 2.0764209328187837291032150787232991022696097912123, Delta - Delta0 -3.53944e-9, wall 10,135.5 s (15:48:45 to 18:37:41), peak RSS 2.722 GB, walk check yes.
+
+| row | forecast | actual | verdict |
+|---|---|---|---|
+| call 5 \|F\| | 4e-28 (2e-29 to 3e-27) | 9.97e-28 | hit |
+| call 5 dDelta | below 1e-17 (1e-24 to 1e-18) | +3.78e-20 | hit |
+| call 5 time | 2020 s (1600 to 2600) | 1969.4 s | hit |
+| 5 calls, converged true, reason tol | 0.92 | yes | hit |
+| final Delta - Delta0 | -3.53944e-9 (within 1e-12) | -3.53944e-9 | hit |
+| ends | about 18:38 (18:28 to 19:00) | 18:37:41 | hit |
+| walk check yes | 0.93 | yes | hit |
+| 15:49 wall | ends about 18:33 (18:10 to 19:15) | 18:37:41, 10,135.5 s | hit |
+| 15:49 Delta - Delta0 | -3.55e-9 (-3.0e-9 to -4.2e-9) | -3.539e-9 | hit |
+
+Floors by walk: W1 7.0e-29, W2 7.3e-28, W3 5.5e-28, W4 2.5e-28, W5 1.0e-27.
+
+Delta - Delta0 of the two-step starts: W3 -3.55097e-9, W4 -3.54514e-9, W5 -3.53944e-9. The step is +5.83e-12 and then +5.70e-12, so I forecast W6 -3.5338e-9 (-3.532e-9 to -3.536e-9) and W7 -3.5283e-9 (-3.526e-9 to -3.531e-9). This refines the earlier W6 range of -3.0e-9 to -4.2e-9 (written 2026-12-14 18:38 UTC, before W6's call 3 ends).
+
+## W7 start (lane B, 2026-12-14 18:38 UTC)
+
+Started 18:37:41 from W5's converged npz, 10 threads, D 3.0106875, Delta0 2.0754464101340842464911839235545625337642057411935 (6 W5 - 8 W4 + 3 W3; Lagrange equal). State 0 |F| 4.02e-2 against 4e-2: hit. Sent to t5 at 18:38.
+
+W7 forecast: call 1 |F| 2.3e-4 (1e-4 to 6e-4), |dz| 9.2 (7 to 12), dDelta -3.25e-5 (-2.5e-5 to -4e-5), time 1980 s (1550 to 2600), ends about 19:11; call 2 |F| 8.6e-7 (2e-7 to 2.5e-6), |dz| 2.08 (1.5 to 2.5), dDelta +3.25e-5; call 3 |F| 2.5e-11 (5e-12 to 1.2e-10), dDelta -1.48e-8 (-1.2e-8 to -1.7e-8); call 4 |F| about 10^(1.66 log10 F3) (1e-18 to 1e-16), dDelta +3e-12 (1e-12 to 5e-12); call 5 at the floor (5e-28; 2e-29 to 3e-27); 5 calls (0.90); Delta - Delta0 -3.5283e-9 (-3.526e-9 to -3.531e-9); ends about 21:25 (21:05 to 22:00; five calls of about 1,980 s plus 80 s is about 10,000 s). Gate and walk check pass 0.93 each.

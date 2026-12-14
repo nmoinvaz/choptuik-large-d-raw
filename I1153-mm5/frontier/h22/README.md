@@ -81,3 +81,6 @@ D 3.01075 from the converged state of point 4; Delta0 = 6 P4 - 8 P3 + 3 P2, Deci
 
 W6 Delta0 (written 2026-12-14 16:45 UTC, before it starts): 2.0759339099245628622424806293322463399472608113832
 D 3.01071875 from the converged state of point 5; Delta0 = 6 P5 - 8 P4 + 3 P3, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0).
+
+W7 Delta0 (written 2026-12-14 18:37 UTC, before it starts): 2.0754464101340842464911839235545625337642057411935
+D 3.0106875 from the converged state of point 6; Delta0 = 6 P6 - 8 P5 + 3 P4, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0).
