@@ -1,0 +1,24 @@
+F2_annotate.txt: 2845 instructions, listed sum 98.51%
+  fma                                  263 instr   44.06% of the function's samples
+  load/store/shuffle/logic            1354 instr   37.66% of the function's samples
+  add/sub                              430 instr    9.60% of the function's samples
+  mul                                  270 instr    4.74% of the function's samples
+  other (scalar, branch, address)      492 instr    2.41% of the function's samples
+  div/sqrt                              36 instr    0.04% of the function's samples
+hottest 10 instructions:
+   2.15%  31eec7d  vmovapd -0x20(%rdx,%rcx), %ymm0
+   1.73%  31ef9ec  vmovapd (%r11), %ymm10
+   1.68%  31ee637  vmovapd (%rcx), %ymm12
+   1.58%  31ef85c  vmovapd (%r11), %ymm0
+   1.48%  31ee28e  vmovapd (%rdx), %ymm1
+   1.46%  31eec5f  vmulpd -0x120(%r10,%rbx), %ymm8, %ymm0
+   1.39%  31eec8d  vaddpd -0x20(%r11,%rcx), %ymm0, %ymm0
+   1.29%  31ef866  vmovapd (%rdx), %ymm2
+   1.22%  31ef9f6  vmovapd (%rdx), %ymm12
+   1.15%  31ee297  vmovapd (%rcx), %ymm10
+hottest 5 windows of 64 instructions (first address, share):
+  31eeb90  12.83%
+  31ef741  11.45%
+  31ef8dc  11.45%
+  31eeed6   9.54%
+  31ee620   9.18%
