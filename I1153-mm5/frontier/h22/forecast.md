@@ -1130,6 +1130,8 @@ t5's order (23:15): lane A takes the chord pilot from W10 (main 6e2e7554, `--cho
 
 Both lanes then run 10 threads each: 20 threads on 18 cores (W9 ran 10 beside lane A's 8). Both start when W8's check is written (about 23:41).
 
+Correction (written 2026-12-14 23:34 UTC): the SIGSTOP design above is not what ran. SIGSTOP did not hold on the old lane (its zsh parent pid 74419 continued the stopped child; ps showed state S), so `handover_a.sh` kills the old lane at its start (23:23:40) and the W8 pilot runs on; the test in the scratchpad was changed to match (pass, Delta0 + 0.01 and wrong-pid cases, 23:23). W8 ended 23:29:34, not about 23:41 (see the W8 final entry), and both lanes started 23:29:41 and 23:29:48.
+
 | row | W10 (n = 11, D 3.01059375, from W8) | W11 (n = 12, D 3.0105625, from W9) |
 |---|---|---|
 | Delta0 | in the start report | in the start report |
@@ -1161,7 +1163,7 @@ Result: converged, reason tol, |F| 1.6422e-27, Delta 2.0749584325788788824966697
 | final Delta - Delta0 | -3.527637e-9 (within 5e-15) | -3.527637e-9 | hit |
 | walk check | yes (0.93), diff +7.56e-12 | yes, diff +7.556e-12 | hit |
 
-The call-time miss: call 5 ran with lane B2 idle from 23:12:46 on (it waited for this check), so lane A's 8 threads had the machine to themselves for the last 17 of its 29 minutes; calls 3 and 4 ran beside W9's 10 threads at 2,461 and 2,421 s. I did not forecast the end of W9 as a speed-up of this call. The dDelta (0.0022 times F4) and dz (3e5 times F4) of the call at the floor do not follow the 0.034 and 2.4e4 of the calls above it: at |F| 4.5e-17 the f64 Jacobian's error sets the step, not the quadratic model.
+The call-time miss: call 5 ran with lane B2 idle from 23:12:46 on (it waited for this check), so lane A's 8 threads had the machine to themselves for the last 17 of its 29 minutes; calls 3 and 4 ran beside W9's 10 threads at 2,461 and 2,421 s. I did not forecast the end of W9 as a speed-up of this call. Here F4 is the |F| entering call 5 (4.53e-17). The dDelta (0.0022 times it) and dz (3.0e5 times it) of call 5 do not follow the 0.034 and 2.4e4 (times call 4's entering |F| 1.40e-10) of call 4, which my forecast carried over. Hypothesis, not tested: at |F| 4.5e-17 the f64 Jacobian's error sets the step, not the quadratic model.
 
 ## Start of W10 and W11 (read 2026-12-14 23:30 UTC)
 
