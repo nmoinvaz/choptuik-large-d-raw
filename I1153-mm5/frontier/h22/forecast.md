@@ -229,3 +229,29 @@ Delta22 of R1 after call 2: 2.0793332003707966089465462605249919485190086415076.
 
 R2 node_half (06:01 UTC; 06:00:14 to 06:00:49, 35 s): N1, N2 (8.014e-16 against 1e-12 x 5.241), N3 pass; block between the new node and x0 1.106e-03 (forecast 1.2e-3, 5e-4 to 2e-3: hit). R2's pilot started 06:00:49.
 Revised clock from the R1 times (call 2 at 27 min, call 1 at 36): R2 ends about 07:05 (07:00 to 07:20), the walk starts about 07:07 (07:02 to 07:25).
+
+R2 call 1 (06:37 UTC; call 1 ran 06:01:13 to 06:36:41, Newton step 2094.6 s; Delta of state 0 = the 21-node Delta of D 3.011 as stored, 2.0803005936583870839454893927032852556608211009845; Delta after call 1 2.0803002094748819488966980620277925010640505499056):
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max abs F after call 1 | 2.4e-9 (2e-10 to 3e-8); first table 3e-9 (3e-10 to 5e-8) | 1.476e-9 | hit, 1.6 times below the point; the call cut |F| by 7.5e5 (1.33e-6 of the block between 1.106e-3) |
+| call 1 time | 31 min (26 to 40) | 34.9 min (2094.6 s Newton + 33 s state) | hit |
+| Delta22 - Delta21 after call 1 | -2.1e-7 (-8e-8 to -6e-7); t5's -2e-7 (-5e-8 to -8e-7) | -3.84184e-7 | in both ranges, 1.8 times past the point; call 2 will move it by about 1e-11 (|F| 1.5e-9 times the factor of F and R1) |
+
+The three 22-node shifts against D: F -1.2517e-6 (D 3.01090625), R1 -8.196e-7 (3.0109375), R2 about -3.84e-7 (3.011). They fall by a factor 3.3 over 9.4e-5 in D (my forecast had 6). Interim; the final R2 row is scored at its end.
+
+R2 end (07:12 UTC; call 2 ran 06:36:41 to 07:11:44, Newton step 2071.9 s; run 06:00:49 to 07:11:44, 4255 s, it_max stop, 2 calls):
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max abs F after call 2 | 3e-14 (3e-15 to 1e-12) | 1.134e-16 | miss, 26 times below the low edge: the contraction of call 2 was 7.7e-8, against 1.9e-6 at R1 and 1.1e-5 at F; the contraction per call is not constant (my rate row used 1.1e-5) |
+| last call's dDelta (the Delta's uncertainty) | 2e-11 (2e-12 to 2e-10) | +1.2208e-11 | hit |
+| Delta22 - Delta21 after call 2 | -2.1e-7 (-8e-8 to -6e-7); t5's -2e-7 (-5e-8 to -8e-7) | -3.841713e-7 | in both ranges, 1.8 times past the point |
+| block between | 1.2e-3 (5e-4 to 2e-3) | 1.106e-3 | hit (scored at node_half) |
+| run time (2 calls) | 64 min (55 to 80) | 70.9 min | hit |
+| ends | 07:05 (07:00 to 07:20), revised 06:01 | 07:11:44 | hit |
+
+Delta22 of R2 after call 2: 2.0803002094870903081684386516497209865793377161059; its uncertainty 1.22e-11. The three 22-node shifts against D: F -1.25174e-6 (3.01090625), R1 -8.19634e-7 (3.0109375), R2 -3.84171e-7 (3.011).
+Lagrange Delta0 for the walk checked by hand (separate Decimal code, prec 60): equal to chain2's to the last digit.
+
+Walk, copy start (07:12 UTC; state 0 at 07:12:25, 41 s after the start): |F| 1.96e-02 (forecast 2e-2, 5e-3 to 1e-1): hit; Delta of state 0 is Delta0 (2.0783643238117464, Delta_lo -2.07e-17); 2431 tilted steps; the walk started 07:11:44, the first pass of the clock row (revised start 07:07, 07:02 to 07:25): hit. Call 1 expected to end about 07:50.

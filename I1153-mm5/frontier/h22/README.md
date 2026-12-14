@@ -37,3 +37,8 @@ Revised clock: F ends about 05:30 (call 5, linear contraction 1.1e-5 a call), R1
 F converged at call 4 (reason tol, |F| 1.23e-27, 8957 s, rev dd3c394b). State `F/nh31090625h22_D3.010906_M320.npz` sha256 c5a5eb4f1c213f64121eb15732416022621a7be4d40cbd819a5439ebf5f63a81, 22 nodes, D 3.01090625.
 Delta22 = 2.0788489955216160626105839746405675896868180412162; Delta21 = 2.0788502472576936552546305980671239880175464839407; Delta22 - Delta21 = -1.2517360776e-6.
 The chain.sh "F check: FAIL" line is by design (C's rule); see forecast.md.
+
+Walk Delta0 (written 2026-12-14 07:11 UTC, before the walk starts): 2.07836432381174638512461096187477000431994339892996666666666
+From the 22-node Delta of R2 (3.011, after call 2) , R1 (3.0109375, after call 2) , F (3.01090625) 2.0788489955216160626105839746405675896868180412162; Lagrange parabola in Decimal at 60 digits, `h22_tools.py` (its selftest, an exact quadratic, passes; its mutation fires).
+
+Correction (written 07:12 UTC): the line above reads "From the 22-node Delta of R2 (3.011, after call 2) , R1 (3.0109375, after call 2) ,": two values are blank because `chain2.sh` printed them with a degenerate Lagrange call (the same x three times), which raised `decimal.InvalidOperation` (the two tracebacks at the top of `chain2.out`). The values are R2 2.0803002094870903081684386516497209865793377161059 and R1 2.0793332003707966089465462605249919485190086415076. The walk's Delta0 above is not affected: the traceback came from the README text only, and I recomputed Delta0 from the three Delta in separate code with the same result.

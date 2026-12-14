@@ -42,3 +42,25 @@ Pass (t5): the control fires, Newton |F| below 1e-26 after the steps, the iterat
 | stop rule | go, P 0.93 | go (stored 1.234e-27, control 2.289e-04) | hit |
 
 Consequence for the run: with the plain check equal to the stored one, `--plan stored` and the plan of the 21-node run (`--plan own`) give the same check. The main run keeps `--plan stored` (t5 accepted it, 06:00 UTC).
+
+## Scored: Newton step 1 (06:35 UTC; log line stamped 2019 s after the run start, 06:35:21)
+
+`newton 1: |F| 1.234e-27 -> 1.660e-28, dDelta +1.759e-31 (1998 s)`
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton seconds, step 1 | 1950 (1700 to 2500) | 1998 | hit |
+| Newton max abs F after step 1 | 1e-27 (3e-28 to 1e-26) | 1.660e-28 | miss, 1.8 times below the range: the step cut |F| 7.4 times, where I had it stay at the noise; at 21 nodes step 1 raised 6.3e-29 to 1.016e-27 |
+| Newton dDelta, step 1 | magnitude 1e-29 (1e-31 to 1e-27) | +1.759e-31 | in range, at the low edge, 57 times below the point |
+
+## Scored: Newton step 2 (07:08 UTC; log line stamped 3961 s after the run start, about 07:07:45)
+
+`newton 2: |F| 1.660e-28 -> 5.514e-28, dDelta +6.142e-32 (1942 s)`
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton seconds, step 2 | 1950 (1700 to 2500) | 1942 | hit |
+| Newton max abs F after 2 steps | 5e-28 (3e-29 to 1e-26); P(below 1e-26) 0.9 | 5.514e-28 | hit, 10% from the point; below t5's bar of 1e-26 by 18 times |
+| Newton dDelta, step 2 | magnitude 1e-29 (1e-31 to 1e-27) | +6.142e-32 | miss, 1.6 times below the range (both steps moved Delta by less than the 1e-29 I put on the point) |
+
+The two Newton steps are done at 07:07; the factor step follows (forecast 15,500 s, 13,500 to 20,000), so the factor line is expected about 11:20 and the end about 11:55.
