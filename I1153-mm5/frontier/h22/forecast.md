@@ -864,3 +864,31 @@ The step of Delta - Delta0 between neighbors is +5.83e-12 (W3 to W4), +5.70e-12 
 | call 2 time | 1960 s (1550 to 2600) | 1960.9 s | hit |
 
 Call 3 (W7): |F| 4e-11 (5e-12 to 1.5e-10; the four walks gave 2.59e-11, 9.81e-12, 6.64e-11 and 8.52e-11, geometric mean 3.7e-11), dDelta -1.5e-8 (-1.2e-8 to -1.7e-8), |dz| 1.4e-2 (0.005 to 0.02), call time 1960 s (1550 to 2600), ends about 20:18 (20:08 to 20:40).
+
+## W6 call 5 and final (read 2026-12-14 20:14 UTC; W6 ended 20:13:46), scored against the 19:32 forecast
+
+W6: converged true, reason tol, 5 calls, |F| 6.882e-28, Delta 2.0759339063893698907666559500282876884807666807894, Delta - Delta0 -3.535193e-9, wall 12,512.2 s (16:45:14 to 20:13:46), peak RSS 2.682 GB, walk check yes (20:13:47).
+
+| row | forecast | actual | verdict |
+|---|---|---|---|
+| call 5 \|F\| | 4e-28 (2e-29 to 3e-27) | 6.88e-28 | hit |
+| call 5 dDelta | below 1e-17 (1e-24 to 1e-18) | +5.19e-20 | hit |
+| call 5 time | 2430 s (1900 to 2900) | 2469.5 s | hit |
+| 5 calls, converged true, reason tol | 0.92 | yes | hit |
+| final Delta - Delta0 | -3.53519e-9 (within 1e-12) | -3.535193e-9 | hit |
+| ends | about 20:12 (20:02 to 20:30) | 20:13:46 | hit |
+| walk check yes | 0.93 | yes | hit |
+| 18:39 final Delta - Delta0 | -3.5338e-9 (-3.532e-9 to -3.536e-9) | -3.535193e-9 | hit (1.4e-12 from the point) |
+| 18:09 corrected end | about 20:10 (19:55 to 20:30) | 20:13:46 | hit |
+| 16:46 end (as first written) | about 19:10 | 20:13:46 | miss, my arithmetic slip, disclosed at 18:09 |
+| 16:46 wall | 12,200 s implied | 12,512 s | hit |
+
+Floors by walk: W1 7.0e-29, W2 7.3e-28, W3 5.5e-28, W4 2.5e-28, W5 1.0e-27, W6 6.9e-28.
+
+Delta - Delta0 of the two-step starts: W3 -3.55097e-9, W4 -3.54514e-9, W5 -3.53944e-9, W6 -3.53519e-9. Steps +5.83e-12, +5.70e-12, +4.25e-12.
+
+## W8 start (lane A, 2026-12-14 20:14 UTC)
+
+Started 20:13:47 from W6's converged npz, 8 threads, D 3.01065625, Delta0 2.0749584361065160934555381286241138731697536939153 (6 W6 - 8 W5 + 3 W4; Lagrange equal). State 0 |F| 4.04e-2 against 4e-2: hit. Sent to t5 at 20:14.
+
+W8 forecast: call 1 |F| 2.3e-4 (1e-4 to 6e-4), |dz| 9.3 (7 to 12), dDelta -3.3e-5 (-2.5e-5 to -4e-5), time 2480 s (1900 to 2900), ends about 20:56; call 2 |F| 8.8e-7 (2e-7 to 2.5e-6), |dz| 2.1 (1.5 to 2.5), dDelta +3.3e-5, time 2440 s; call 3 |F| 4e-11 (5e-12 to 1.5e-10), dDelta -1.5e-8 (-1.2e-8 to -1.7e-8); call 4 |F| from log ratio 1.66 (3e-18 to 1.5e-16), dDelta +0.037 times F3 (0.03 to 0.055); call 5 at the floor (5e-28; 2e-29 to 3e-27); 5 calls (0.90); Delta - Delta0: W7 -3.5312e-9 plus a step of +3.5e-12 (+1.5e-12 to +5.5e-12) gives -3.5277e-9 (-3.5252e-9 to -3.5302e-9). Ends about 23:39 (five calls of about 2,450 s plus 80 s is 12,330 s from 20:13:47; 23:20 to 00:10). Gate and walk check pass 0.93 each.
