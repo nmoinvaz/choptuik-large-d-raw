@@ -69,3 +69,6 @@ W2 Delta0 (written 2026-12-14 10:15 UTC, before W2 starts): 2.077879181679959990
 From D(3.010875) 2.0783643226246705230583835857634622111281856735839, D(F, 3.01090625) 2.0788489955216160626105839746405675896868180412162, D(R1, 3.0109375, after call 2) 2.0793332003707966089465462605249919485190086415076; Delta0 = 3 D(3.010875) - 3 D(F) + D(R1), in Decimal at 60 digits, checked by lagr_json.
 
 R1 floor run, result (written 2026-12-14 12:57 UTC): `R1fin/` converged true (reason tol, 2 calls), |F| 2.504e-27, Delta 2.0793332003708000432091892297413254014433648566662 (R1's stored Delta + 3.4343e-15), wall 3896 s, peak 2.624 GB; the order's checks held (state 0 |F| 8.7015e-14, Delta within 1e-10 of 2.0793332003707966). R1's `_fail` state is unchanged; R1fin has its own files.
+
+W3 Delta0 (written 2026-12-14 13:02 UTC, before it starts): 2.0773935726874947670931974066802087536046642817724
+D 3.0108125 from the converged state of point 2; Delta0 = 6 P2 - 8 P1 + 3 P0, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0).

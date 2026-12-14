@@ -505,3 +505,37 @@ Result: converged true, reason tol, 2 calls, max abs F 2.504e-27, Delta 2.079333
 | pass | 0.90 | pass | hit |
 
 The floor of the three 22-node solves differs by state: F 1.2e-27 (its last), R1fin 2.5e-27, W1 7.0e-29.
+
+## W3 and the two-lane walk (written 2026-12-14 13:02 UTC, before W3 starts; t5's order of 12:59)
+
+Order: W3 = D 3.0108125 (two steps below W1), copy start from W1's converged state, Delta0 = 6 W1 - 8 F + 3 R1fin, 10 threads, W2's command, flags, gates and checks. Then lanes: point n starts from point n-2 with Delta0 = 6 P(n-2) - 8 P(n-3) + 3 P(n-4); W4 (3.01078125, from W2, 8 threads, when W2 converges), W5 (3.01075, from W3, 10 threads, when W3 converges), and on. A two-step start that fails its gate stops the walk's new starts; report and wait.
+
+Delta0 of W3 (Decimal, 60 digits, lagr_json and the direct formula agree): 2.0773935726874947670931974066802087536046642817724. t5's digits 2.077393572687494767093197 agree (difference 4.07e-25, the digits t5 gave).
+
+Basis for the rows. W1 and W2 are one-step copy starts from converged neighbors: state 0 |F| 1.963e-2 and 1.971e-2; call 1 |F| 5.621e-5 and 5.666e-5, |dz| 4.428 and 4.448, dDelta -7.358e-6 and -7.427e-6 (dDelta/state-0 |F| 3.75e-4 and 3.77e-4); call 2 |F| 4.641e-8 and 4.757e-8 (= 14.7 F1^2 in both); call 3 |F| 1.582e-12 and 1.685e-12 (= 735 and 745 F2^2); call 4 |F| 9.48e-22 and 1.29e-21 (= 0.38 and 0.45 F3^2); the final |F| is a floor that differs by state (7e-29 W1, 1.2e-27 F, 2.5e-27 R1fin). The one-step parabola miss: W1 -1.187e-9, W2 -8.881e-10. The miss of an extrapolation s steps out is proportional to s(s+1)(s+2): 1 for one step, 4 for two.
+
+W3 forecast (rows scored when it ends):
+
+| row | forecast | range |
+|---|---|---|
+| state 0 \|F\| (two-step copy start) | 4.0e-2 (2 times W2's, linear in the D shift) | 3e-2 to 8e-2 |
+| call 1: \|F\| | 1.5e-4 | 6e-5 to 1e-3 |
+| call 1: \|dz\|, dDelta | 9, -1.5e-5 (both scale with state 0 \|F\| in W1, W2) | \|dz\| 5 to 18; dDelta -7e-6 to -4e-5 |
+| call 2: \|F\| | 3e-7 (14.7 F1^2) | 8e-8 to 8e-7 |
+| call 3: \|F\| | 6.6e-11 (740 F2^2) | 1e-11 to 4e-10 |
+| call 4: \|F\| | 2e-21 (0.4 F3^2) | 4e-23 to 1e-19 |
+| call 5: \|F\| | 1e-28 (the floor) | 2e-29 to 3e-27 |
+| calls to tol 1e-26 | 5 (P 0.88); 6 (0.08); 4 (0.01); 7 or more (0.03) | |
+| converged true, reason tol | 0.95 | |
+| gate (after call 3 \|F\| below 1e-3) | passes, P 0.97 | |
+| Delta - Delta0 of the converged state | -3.5e-9 (4 times W2's -8.9e-10, less if the third difference keeps shrinking toward low D) | -1.8e-9 to -8e-9; sign negative 0.92 |
+| within the bar 1e-6 | 0.99 | |
+| call time (10 threads beside W2 or W4 at 8) | 1900 s | 1500 to 2600 |
+| wall | 9,700 s | 8,000 to 13,500 |
+| ends | about 15:50 | 15:15 to 17:15 |
+| walk check yes | 0.95 | |
+| peak RSS | 2.7 GB | 2.4 to 3.2 |
+
+Standing forecast for W4, W5 and each later point (same rows, scored per point): state 0 |F| 4e-2 (3e-2 to 8e-2); call 1 |F| 1.5e-4 (6e-5 to 1e-3); 5 calls to tol (P 0.85); final |F| 1e-28 (2e-29 to 3e-27); Delta - Delta0 equals 4 times the previous point's one-step miss, scored by the previous point's miss (W2's is -8.88e-10, so W4: -3.5e-9, range -1.5e-9 to -8e-9); call time 1900 s (1500 to 2600); gate and walk check pass 0.93 each, falling 0.02 per point below D 3.0108.
+
+W3 started 2026-12-14 13:03:55 UTC (lane B, pid 74436; the pilot's own start line reads 13:02:59). State 0 |F| 3.95e-2 against the forecast 4.0e-2 (3e-2 to 8e-2): hit. Delta0 digits sent to t5 at 13:04. The lane scripts (lane.sh, lane_tools.py) were written at 13:02, before the start; dry-tested: point K's walk check read as pending, yes or no from a mutated probe file (no gives rc 2), tags and D strings of W3 to W5, and the Delta0 of W3 equal to t5's digits.
