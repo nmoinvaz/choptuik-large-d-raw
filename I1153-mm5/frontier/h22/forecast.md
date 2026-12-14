@@ -621,3 +621,19 @@ Call 3 (W4): dDelta -1.67e-2 times 8.471e-7 = -1.415e-8 (-1.2e-8 to -1.6e-8), so
 Cause of the |F| miss: W1 and W2 had F2 within 3% of each other (4.64e-8, 4.76e-8), so "F3 = 735 F2^2" and "F3 = 3.5e-5 F2" fit them equally. F3/F2 is 3.40e-5 (W1), 3.54e-5 (W2) and 3.13e-5 (W3, F2 17 times larger): call 3 contracts linearly, with a factor near 3.1e-5 to 3.5e-5, not quadratically. Call 2 does go as F1^2 (F2 of W3 is 17.4 times W2's for an F1 4.0 times larger). I fitted the quadratic form to two points that could not tell it from the linear one.
 
 Call 4 (W3): the two forms give F4 = 0.4 F3^2 = 2.7e-22 and, from W1's and W2's F4/F3 of 6.0e-10 and 7.6e-10, 1.8e-20. Forecast 3e-21 (5e-23 to 3e-20). dDelta 3.3e-2 times F3 (3.33e-2 W1, 3.25e-2 W2) = +8.5e-13 (+6e-13 to +1.1e-12), so Delta - Delta0 after call 4 is -3.5513e-9 (-3.5510e-9 to -3.5517e-9). Call time 1950 s (1550 to 2600); ends about 15:15 (15:05 to 15:30). Then call 5 at the floor (1e-28; 2e-29 to 3e-27; below tol 1e-26: 0.93), W3 ends about 15:50 (15:35 to 16:10) with 5 calls (0.90). Final Delta - Delta0 -3.5513e-9. W4's call-3 |F| forecast (5.3e-10) is withdrawn: the new one is 3.1e-5 times 8.471e-7 = 2.7e-11 (6e-12 to 1e-10); its dDelta and Delta - Delta0 rows stand.
+
+## W3 call 4 (read 2026-12-14 15:16 UTC; call 4 14:42:23 to 15:15:27) and forecast for call 5 (written 2026-12-14 15:16 UTC, before call 5 ends; started 15:15:27)
+
+| row | forecast (14:43) | actual | verdict |
+|---|---|---|---|
+| call 4 \|F\| | 3e-21 (5e-23 to 3e-20) | 2.849e-18 | MISS, 95 times above the range's top: neither of the two forms I wrote (0.4 F3^2 and 6e-10 F3) held |
+| call 4 dDelta | +8.5e-13 (+6e-13 to +1.1e-12) | +1.08e-12 | hit, at the top of the range |
+| Delta - Delta0 after call 4 | -3.5513e-9 (-3.5510e-9 to -3.5517e-9) | -3.55097e-9 | just outside the range (by 1e-13) |
+| call 4 time | 1950 s (1550 to 2600) | 1946.5 s | hit |
+| call 4 \|dz\| | not forecast | 1.19e-6 | |
+
+Better model, fitted to all four walks (F by call, W1, W2, W3 complete through call 4): log10 F(k+1) / log10 F(k) is 1.73, 1.61, 1.78 (W1), 1.72, 1.61, 1.77 (W2) and 1.67, 1.74, 1.66 (W3) for calls 2, 3, 4: order 1.70, spread 1.61 to 1.78. Call 1 is different (2.49 to 2.60). Newton with a float64 Jacobian converges superlinearly of order about 1.7, not quadratically and not linearly; both forms I fitted by hand matched W1 and W2 because their F were close to each other. The W3 call-4 value 2.85e-18 is order 1.66. The forecasts below use it.
+
+W3 call 5: the order-1.7 value of F5 is far below the floor (10^(-17.55 times 1.7) = 1.6e-30), so |F| at the floor: 5e-28 (2e-29 to 3e-27; floors so far 7e-29, 7e-28, 1.2e-27, 2.5e-27); below tol 1e-26: 0.94, so converged true, reason tol, 5 calls (0.92). dDelta of call 5 below 1e-17 (W1's 5.5e-25 for F4 9.5e-22; here F4 is 3000 times larger: 1e-24 to 1e-18). Delta - Delta0 final -3.55097e-9 (-3.5509e-9 to -3.5511e-9), inside the bar by 280 times; W2's miss was -8.88e-10, so the two-step miss is 4.0 times it (forecast 4). Call time 1950 s (1550 to 2600); ends about 15:48 (15:40 to 16:05). Walk check yes 0.94. Peak RSS 2.7 GB (2.4 to 3.2).
+
+W4 (standing rows, updated with the order-1.7 model): call 3 |F| 3.5e-11 (1.6e-11 to 1.7e-10); call 4 |F| 2e-18 (1e-19 to 2e-17); call 5 at the floor (5e-28; 2e-29 to 3e-27); calls to tol 5 (0.90); Delta - Delta0 -3.55e-9 times the third-difference ratio, forecast -3.5e-9 (-3.0e-9 to -4.3e-9; W3's is -3.551e-9 and D(W4) is a step below).
