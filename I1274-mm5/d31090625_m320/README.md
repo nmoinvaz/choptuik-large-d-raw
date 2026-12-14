@@ -43,3 +43,7 @@ Written 2026-12-14 00:15 UTC, before the run. `forecast.md` in this folder was w
 
 Note (2026-12-14 00:57 UTC): t5 had `hp/i1153/fblocks.py` (main 8b0eae05a) put into the worktree `choptuik-1153m`, staged as an added file.
 It is imported by nothing the run uses (`rii.py`, `tilt_det.py`, `tilt_newton.py` are unchanged); the worktree HEAD stays 449a5924.
+
+## Note on the input (2026-12-14 04:54 UTC)
+
+This job's input is the 21-node solution at D 3.01090625. The 22-node solution of h22 (`I1153-mm5/frontier/h22/F/`) has Delta 2.0788489955216160626105839746405675896868180412162, which is -1.2517360776e-6 from the 21-node Delta. The lam found here belongs to the 21-node row.

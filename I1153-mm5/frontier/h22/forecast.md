@@ -187,3 +187,15 @@ Written 04:16 UTC, before call 4 ends (about 04:53):
 | calls to converge | 4 (P 0.7), 5 (P 0.3) | |
 | Delta22 - Delta21 at the end | -1.251736078e-6 (the value after call 3; the first line I wrote here, -1.251698e-6, was a slip and is corrected at 04:17, before call 4 ended) | change in call 4 below 1e-17 |
 | F ends | about 04:53 | 04:50 to 05:30 |
+
+F pilot, call 4 and the end (04:54 UTC; call 4 ran 04:16:11 to 04:53:33, run ended 04:53:46):
+
+| quantity | forecast (written 04:16) | actual | verdict |
+|---|---|---|---|
+| max abs F after call 4 | 1e-27 (6e-29 to 1e-23) | 1.23e-27 | hit |
+| converged at call 4 | P 0.7 | yes, reason tol, F below 1e-26 | hit |
+| Delta22 - Delta21 | -1.251736078e-6 | -1.2517360776e-6 (call 4 changed Delta by 6.6e-22) | hit |
+| F ends | about 04:53 (04:50 to 05:30) | 04:53:46 | hit |
+
+Scores for the whole F run (calls 1 to 4): |F| out of call 1 missed below both ranges, call 2 was at the top of the range, call 3 missed below the range, call 4 hit. The call 1 to 3 misses share a cause: the contraction per call (1.2e-5, 1.1e-5, 3.0e-8) is not a fixed rate, and I extrapolated a fixed rate from two calls. Total 8957 s, 4 calls of 2169 to 2204 s each (forecast 37 min a call).
+The chain.sh F check line says FAIL because it applies the C rule (|dDelta| of the last call at most 1e-14); F's last call changed Delta by 6.6e-22 and its |F| is 1.23e-27, so F meets its convergence rule (|F| below 1e-26).

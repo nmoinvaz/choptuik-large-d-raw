@@ -31,3 +31,9 @@ The walk, after R1 and R2 have converged: a copy start from F's converged 22-nod
 R1 and R2 run with `--it_max 2` (t5's reason: the walk needs only their 22-node Delta for Delta0, known to about 1e-12 after call 2 against the 1e-6 bar, and the walk copies from F's converged state, not from R1 or R2). F runs to convergence as it is. Their states stay (`_fail.npz`) for a later floor run, and the CSV rows t5 adds from them carry their |F|.
 Each R report (`probe_stop.txt`, "R1 check:" and "R2 check:" lines; `h22_tools.py rep2`): max|F| after each call, Delta after call 2, the last call's dDelta (the Delta's uncertainty), Delta22 - Delta21, and the block between 0.975 and 0.9875. A run stops the chain when its node_half fails, or when it lacks three states or its max|F| does not fall at each call (`h22_tools.py ok2`). The Delta0 of the walk reads each R's Delta from the last row of its jsonl. `chain2.sh` was stopped while it waited, edited and started again at 2026-12-14 03:41.
 Revised clock: F ends about 05:30 (call 5, linear contraction 1.1e-5 a call), R1 about 06:45, R2 about 07:50, so the walk starts about 07:50 (07:25 to 08:30) and ends about 11:00 (09:45 to 12:50 for 3 to 8 calls).
+
+## F result (2026-12-14 04:54 UTC)
+
+F converged at call 4 (reason tol, |F| 1.23e-27, 8957 s, rev dd3c394b). State `F/nh31090625h22_D3.010906_M320.npz` sha256 c5a5eb4f1c213f64121eb15732416022621a7be4d40cbd819a5439ebf5f63a81, 22 nodes, D 3.01090625.
+Delta22 = 2.0788489955216160626105839746405675896868180412162; Delta21 = 2.0788502472576936552546305980671239880175464839407; Delta22 - Delta21 = -1.2517360776e-6.
+The chain.sh "F check: FAIL" line is by design (C's rule); see forecast.md.
