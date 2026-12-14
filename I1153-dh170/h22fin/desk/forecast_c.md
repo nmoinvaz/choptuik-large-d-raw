@@ -15,3 +15,14 @@ fail states (about 1.8e-4 x the last term). The last term at 3.012 by log interp
 | Delta22 - Delta21 | -1.5e-10 (-3e-9 to -3e-12); t5's -1e-12 (1e-14 to 1e-10) is lower than my basis gives |
 | Peak memory | 5 GB (3-8) |
 | Wall, node_half + pilot | 30000 s (20000-45000) |
+
+## Call 1 scored (2026-12-14 16:14 UTC)
+
+State 1 at 16:13:56: |F| 4.78e-16, Delta 2.0955240728818407 (state 0: 6.51e-07, 2.0955240729923270). Call 1 took 23,479 s (09:42:37 to 16:13:56 plus 212 s state check; beside R2, a build and the I1274 checks).
+
+| Quantity | Forecast | Result |
+|---|---|---|
+| State 0 \|F\| | 6e-7 (6e-8 to 6e-6) | 6.51e-07, hit |
+| \|F\| after call 1 | 1e-12 (1e-14 to 1e-10) | 4.78e-16, below the range |
+| Call 1 time | 10500 s (7000-16000) | 23,479 s, miss (2.2 times) |
+| Delta22 - Delta21 so far (Delta21 2.095524072992327) | -1.5e-10 (-3e-9 to -3e-12); t5 -1e-12 (1e-14 to 1e-10) | -1.105e-10, my point 1.4 times off; t5's range 1e-10 edge |
