@@ -1052,3 +1052,26 @@ Forecast for the rest of W9 (written 2026-12-14 22:38 UTC, before the Newton cal
 - The chord phase after it (F < 1e-5, lam 1): contraction c times that call's |dz|: 1.6e-4 (1e-5 to 1e-3), so 4 steps taken (3 to 7) from 6e-13 to under 1e-26, 0 rejected (0 to 1), chord_converged yes (0.75); the phase takes about 38 s + 3 x 19 s = 95 s, plus 37 s for the final state. If a step is rejected there, the next Newton call goes to the floor in one call (probable), which adds 2000 s.
 - W9 ends about 23:13 (23:08 to 23:25 if the chord phase converges; about 23:50 if it does not), wall about 6,400 s (5,900 to 7,500) against W7's 10,125 s: a saving of 3,700 s, not the 5,700 s forecast at 21:05.
 - Final Delta - Delta0 -3.5240e-9 (-3.5225e-9 to -3.5255e-9), walk check yes (bar: within 5e-11 of W7's -3.5309e-9, diff +6.9e-12) 0.8.
+
+## t5's reply on the chord phase (received 2026-12-14 22:39 UTC)
+
+Order: (a), leave the settings as they are. t5's reading: the chord contracts by about C |z - z_LU|; after call 2 that distance is the 2.2 step itself. The ratios grew (0.12, then 0.58), so a looser bar would buy slower steps that may turn, and the 0.5 test is shared with lowD_highM's chord. The phase still paid (8x for 57 s, and call 3 starts lower). "3 Newton calls instead of 5 is the expected pattern from here." Report W9's end with the call count, the chord steps and the wall time.
+
+No flag or code change on my side. Lane B2 goes on with `--chord_from 1e-5 --chord_max 30` through W11.
+
+## W8 call 4 (read 2026-12-14 23:01 UTC; call 4 22:18:56 to 23:00:01)
+
+| row | forecast (22:19) | actual | verdict |
+|---|---|---|---|
+| call 4 \|F\| | 4e-17 (1.5e-17 to 1.5e-16) | 4.53e-17 | hit |
+| call 4 dDelta | +5.2e-12 (+4.5e-12 to +7.5e-12) | +4.76e-12 | hit |
+| call 4 \|dz\| | 9e-6 (3e-6 to 2.5e-5) | 3.37e-6 | hit, at the low end |
+| call 4 time | 2450 s (1900 to 2900) | 2421.5 s | hit |
+| call 4 end | about 22:59 (22:50 to 23:25) | 23:00:01 | hit |
+| Delta - Delta0 after call 4 | -3.52720e-9 (-3.5257e-9 to -3.5287e-9) | -3.527637e-9 | hit (4.4e-13 off) |
+
+log F4 / log F3 = 1.667 (W7 gave 1.673); dDelta / F3 = 0.0340 (range 0.0346 to 0.0532 before: just below it); |dz| / F3 = 2.4e4 (forecast 6.9e4 from W7: low by 2.9). Call 5 started 23:00:01 (the last Newton call of the old pilot on W8).
+
+Forecast for W8 call 5 (written 2026-12-14 23:01 UTC, before it ends):
+- |F| at the floor 5e-28 (2e-29 to 3e-27), 1 to 3 e-28 most likely (W7: 1.10e-28); dDelta +1.6e-18 (0.034 times F4; +5e-19 to +4e-18), |dz| 1e-12 (2e-13 to 5e-12; 2.4e4 times F4, 1e-12), time 2420 s (1900 to 2900), ends about 23:41 (23:30 to 00:10).
+- Reason tol (F < 1e-26), 5 calls total (0.92), final Delta - Delta0 -3.527637e-9 (within 5e-15), walk check yes (diff to W6 -3.535193e-9: +7.56e-12 against the bar 5e-11) 0.93.
