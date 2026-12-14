@@ -19,3 +19,17 @@ Commands, from the worktree root, nice 10 (R2 first; R1 when task 1274 job 2 end
 No --D and no --Delta0: each continues at its own D from its stored state and plan.
 Checks per call: state 0's |F| equals the input's to 2 digits; Delta within 1e-10 of the input's Delta_str. Pass: converged true in the json.
 Files: `R1/`, `R2/` (json, jsonl, log, converged npz), `desk/forecast.md`, `run_R2.out`, `run_R1.out`.
+
+Change (t5, hc 08:11 UTC 14 Dec): R1 is not started here; mm5 runs it. R2 runs on as started, and after it converges
+I report and stop. `R1/` holds only the unchanged input.
+
+## c: the 22-node re-solve of the 21-node M 320 row at D 3.012 (t5, hc ~09:32 UTC 14 Dec; written 2026-12-14 09:32 UTC, before it starts)
+
+Input, by `git show origin/main:I1153-mm5/seeds/nh3120f/nh3120f_D3.0120_M320.npz` (raw-data repository), unchanged, as `c/in_nh3120f_D3.0120_M320.npz`
+(Delta21 2.095524072992327, sha256 96e7f7d3ab19025287cbb14b1bc7b198b371beec4b102e696ddb90c553c88fde). Code and kernel as R2 (worktree `choptuik-h22` at d96ad9d5, M9 venv), nice 10, 4 threads
+(R2 runs on its own 4; 8 busy threads on 4 cores / 8 hardware threads):
+
+    python3 hp/i1153/node_half.py c/in_nh3120f_D3.0120_M320.npz c/start.npz --side horizon --threads 4
+    python3 hp/i1153/pilot.py c/start.npz c --tag re3120h22 --threads 4 --tol 1e-26 --min_cut 0 --gate_calls 3 --gate_F 1e-3 --it_max 8
+
+node_half must pass N1-N3, else stop and report. Files: `c/`, `run_c_nh.out`, `run_c.out`, `desk/forecast_c.md`.
