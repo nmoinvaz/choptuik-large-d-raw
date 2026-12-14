@@ -853,3 +853,14 @@ Call 5 (W6): |F| at the floor 4e-28 (2e-29 to 3e-27), dDelta below 1e-17 (1e-24 
 Scoring note (written 2026-12-14 19:32 UTC): the row above is a miss, by 1.9e-13 outside the range. The cause is dDelta, +2.95e-12 against my +3.4e-12 (0.0346 times F3, against the 0.04 I used; W5 0.0375, W4 0.0532), so Delta after call 4 sits 4.9e-13 below the forecast.
 
 The step of Delta - Delta0 between neighbors is +5.83e-12 (W3 to W4), +5.70e-12 (W4 to W5) and, if call 5 changes Delta by under 1e-17 as forecast, +4.25e-12 (W5 to W6). I called it a constant step; the last one is 25% smaller. Revised forecast for W7, written before W7's call 2 ends: step +4.0e-12 (+2.5e-12 to +5.5e-12), so Delta - Delta0 -3.5312e-9 (-3.5297e-9 to -3.5327e-9), replacing the -3.5283e-9 (-3.526e-9 to -3.531e-9) of 18:39, which a step of +5.7e-12 gave.
+
+## W7 call 2 (read 2026-12-14 19:45 UTC; call 2 19:11:52 to 19:45:09) and forecast for W7 call 3 (written 2026-12-14 19:45 UTC, before call 3 ends; started 19:45:09)
+
+| row | forecast (19:12) | actual | verdict |
+|---|---|---|---|
+| call 2 \|F\| | 8.7e-7 (2e-7 to 2.5e-6) | 9.13e-7 | hit |
+| call 2 \|dz\| | 2.1 (1.5 to 2.5) | 2.14 | hit |
+| call 2 dDelta | +3.31e-5 (+3.1e-5 to +3.5e-5) | +3.31e-5 | hit |
+| call 2 time | 1960 s (1550 to 2600) | 1960.9 s | hit |
+
+Call 3 (W7): |F| 4e-11 (5e-12 to 1.5e-10; the four walks gave 2.59e-11, 9.81e-12, 6.64e-11 and 8.52e-11, geometric mean 3.7e-11), dDelta -1.5e-8 (-1.2e-8 to -1.7e-8), |dz| 1.4e-2 (0.005 to 0.02), call time 1960 s (1550 to 2600), ends about 20:18 (20:08 to 20:40).
