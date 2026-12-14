@@ -209,3 +209,21 @@ Call 3 read: lam 1/4, |F| 1.521e-6 -> 1.679e-6 (it ROSE, cut 0.906; max|dz| 3.27
 Scoring. Call 3 end 17:10 (guess): read 17:12:06, hit. Call 3 |F| below 1e-6 (60%): MISS, 1.68e-6. The stopper stopped i1153h22f at 17:12:09 (call 4 logged 17:12:06), chain 6 ended exit 7 at 17:12:36 as designed, chain 7 started D3.01475f at 17:12:48: checkpoint check ok (it 3, last |F| equal to the jsonl's).
 A/B start read (17:13:22): state 0 |F| 1.68e-06, Delta 2.1351646753241447, 2819 tilted steps: the same as the half step's state 3 to every digit printed. Call 1 of the A/B ends about 18:07 (guess, 3150-3250 s).
 Note after the start (written 17:15, the 17:12 forecast stands unchanged): the window's composition moves from call to call (removed/kept 18/6, 16/8, 8/16), so my forecast of 19 removed and 5 kept, built on call 2, is weak. Given call 3's 8 removed and 7 kept below 1e-12, the floor would have removed 15 and kept 9 there. For the A/B's call 1 the count is: removed 8 to 20, kept 4 to 16, kept below 1e-12: 0.
+
+## Forecast: the f64g call at D 3.01475, written 17:27 UTC 14 Dec before any line of it (t5's hc, on top of the floor A/B)
+Order. If the A/B's call 1 cuts under 2 (my stop), run ONE junk call (--it_max 1) on state 0 of D3.01475f with --jac f64g, no floor, the other flags as the A/B's, and log the GMRES correction against the f64 step. If the cut is 2 or more, chain 7 stays and t5 gets this estimate only. Script run_h22_s3j_f64g.sh (unit i1153h22j; refuses while any h22 unit is active; its end check exits 1 when products < 2, tested). Out dir D3.01475g, tag cj301475gh22.
+Disclosure: written after I read mm5's D3.010875g (M 320, I1153-mm5/frontier): products 2, gmres_converged True, changes [1.0, 2.54e-11], t_prod 80.4 s for two products (40.2 s each, 1.0 x its 39.6 s state build), the call 1990 s. No f64g product has been timed on dh610 at M 384: every number below for the product time is a guess from the state builds (dh610 M 384: 26-29 s at 10 threads).
+What the record gives (read from the code, not tested on this run): changes[0] = 1.0 is the f64 step itself, changes[1] = the first correction relative to the step, as mm5's 2.54e-11; products; gmres_converged (30 products, step_tol 1e-10, confirm 1); t_prod; dz_full is the refined step's norm, to compare with the A/B call 1's dz_full (the f64 step's, the same LU). The correction is for the whole step, not the part off the removed directions; a projected number needs a code change that I will not make unless ordered.
+Why more than 2 products may be needed here: the f64 LU's weak singular values reach 1e-16 (mm5's weakest at M 320 was 7e-7), and below about 2e-15 a vector of the f64 LU is rounding. In the old call 3, the removed directions carried sqrt(3.698^2 - 3.272^2) = 1.72 of the step's 3.70, so the f64 step's weak part is not small.
+| Quantity | Guess (range) |
+|---|---|
+| time per product at M 384, 10 threads | 30 s (25 to 60) |
+| products | 2 at P 0.35; 3 to 10 at 0.30; the cap of 30 reached at 0.35 |
+| extra time | 2 products 60 s; 6 products 180 s; 30 products 900 s (750 to 1800) |
+| the call | 3200 to 3250 s (the A/B-style call, t_jac 3200 s) plus the products: 55 to 70 min |
+| changes[1] at or above 0.1 | P 0.45 (then the f64 LU is the limit) |
+| changes[1] below 1e-6 | P 0.30 (then the stall is the nonlinearity) |
+| gmres_converged | P 0.40 |
+| dz_full within 5% of the A/B call 1's | P 0.5 |
+| the call's cut (|F| before / after) at or above 2 | P 0.10 |
+| RSS | below 4 GB (the vectors are small against 3.3 GB) |
