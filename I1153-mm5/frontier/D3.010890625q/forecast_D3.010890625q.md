@@ -66,3 +66,31 @@ h's call 3 (started 23:55:19) ends at its gate about 00:24; q has the machine fr
 | time | 30 min (25 to 36), ends about 00:38 | 00:33 to 00:45 |
 | P(max\|F\| <= 1e-3 after call 3: q's gate passes), revised from 0.6 | 0.04 | |
 | the gate stops q after call 3 | about 01:10 (01:00 to 01:25), P 0.96 | |
+
+## Call 2 scored (ended 00:45:37 UTC, 2254 s; read by me at 00:46 from `run.log`)
+
+`newton 0: |F| 9.56e-02 |dz| 1.02e+01 lam 0.25 dDelta +1.78e-05 Delta 2.078635047984016 piv 2.0e-05..2.1e+01 t 2254.0s`, then state 2: max |F| 6.49e-02, Delta 2.0786350479840161 (+9.69e-17), 2431 tilted steps, margin 5.620e-04, end rel 4.65e-06 (41 s).
+`|F| 9.56e-02 -> 6.49e-02: a cut of 1.47 with max|dz| 1.02e+01 above 1e-12 is not a floor`; the run goes on. Delta minus Delta0 is +1.78e-5 plus call 1's +9.0e-6, about +2.7e-5.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max\|dz\| | 9 (2.5 to 25) | 10.2 | hit |
+| lam | 1 P 0.45; 0.5 P 0.3; below P 0.25 | 0.25 | hit, in the branch of P 0.25 |
+| max\|F\| after | 8e-2 (1e-2 to 3e-1) | 6.49e-2 | hit |
+| max\|F\| below the state's 9.56e-2 | P 0.45 | yes | event happened |
+| dDelta | +1e-5 (-3e-5 to +5e-5) | +1.78e-5 | hit |
+| time | 30 min (25 to 36), ends about 00:38 (00:33 to 00:45) | 37.6 min, ended 00:45:37 | miss, 1 minute past the range: the forecast was written at 00:08, before t5's 00:12 order put the gamma job on the other 10 threads from 00:26:51; the 18 cores were full |
+
+## Forecast for call 3 (written 00:47 UTC, call 3 started 00:46:17, before it ends)
+
+Basis: call 2 from 6.49e-2 (lam 0.25, max|dz| 10.2). h's three calls rose, rose, fell from 1.96e-2 to 7.87e-2 at the same pattern. The gamma job shares the cores (10 + 8 threads).
+
+| quantity | forecast | range |
+|---|---|---|
+| max\|dz\| | 10 | 3 to 30 |
+| lam | 0.25 P 0.4; 0.5 P 0.25; 1 P 0.2; below 0.25 P 0.15 | |
+| max\|F\| after | 5e-2 | 5e-3 to 2e-1 |
+| P(max\|F\| <= 1e-3 after call 3: q's gate passes) | 0.03 | |
+| dDelta | +1e-5 | -3e-5 to +5e-5 |
+| time | 38 min (33 to 45), ends about 01:24 | 01:19 to 01:31 |
+| the gate stops q after call 3 | about 01:25 (01:20 to 01:32), P 0.97 | |
