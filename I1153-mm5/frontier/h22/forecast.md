@@ -168,3 +168,22 @@ Rate: 1.1e-5 of |F| per call after the first call (F: 1.22e-5, 1.09e-5); the fir
 
 Walk (unchanged rows above): starts about 07:50 (07:25 to 08:30), ends about 11:00 (09:45 to 12:50).
 Delta0's own uncertainty from the R rows: the last call's dDelta times the Lagrange weights (about 1e-10 at most), against the bar 1e-6.
+
+F pilot, call 3 (04:16 UTC; call 3 ran 03:38:59 to 04:16:11, Newton step 2195.0 s):
+
+| quantity | forecast (written 03:40) | actual | verdict |
+|---|---|---|---|
+| max abs F after call 3 | 1e-17 (3e-18 to 1e-16) | 2.94e-20 | miss, 2.5 orders below the point and below the range: the contraction was 3.0e-8, not the 1.1e-5 of calls 1 and 2 |
+| change of Delta in call 3 | +7e-15 (1e-15 to 1e-13) | +3.80e-14 | hit |
+| call time | 37 min | 37.2 min | hit |
+
+The contraction per call is 1.2e-5, 1.1e-5, 3.0e-8: not a fixed linear rate. The 1.1e-5 reading came from two calls; the third speeds up as |dz| falls (2.7e-1, 1.65e-3, 2.5e-7), as a Newton step with a Jacobian error that scales with the step.
+
+Written 04:16 UTC, before call 4 ends (about 04:53):
+
+| quantity | forecast | range |
+|---|---|---|
+| max abs F after call 4 | 1e-27 | 6e-29 (the floor of the row's 21-node version) to 1e-23; P(below tol 1e-26, converged at call 4) 0.7 |
+| calls to converge | 4 (P 0.7), 5 (P 0.3) | |
+| Delta22 - Delta21 at the end | -1.251736078e-6 (the value after call 3; the first line I wrote here, -1.251698e-6, was a slip and is corrected at 04:18, before call 4 ended) | change in call 4 below 1e-17 |
+| F ends | about 04:53 | 04:50 to 05:30 |
