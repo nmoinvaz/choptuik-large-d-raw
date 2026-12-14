@@ -36,3 +36,7 @@ selftest ok
 20:13:47 lane A: starting W8 D 3.01065625 from W6 (/Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W6/nh31071875h22w_D3.010719_M320.npz), Delta0 2.0749584361065160934555381286241138731697536939153 (6 P7 - 8 P6 + 3 P5; Lagrange equal), threads 8
 21:01:36 hold: lane_stop.txt placed by Claude (mm5) so old lane B does not start W9 on the old pilot; to be moved to the Trash by handover_b.sh after lane B logs 'STOP file present, W9 not started'. W7 ends about 21:26; lane A's boundary is about 23:30
 21:05:04 handover_b.sh 74411 started by Claude: waits for old lane B to exit at the hold, then lane_b2.sh B 10 10 (W9 chord)
+21:26:26 W7 walk check: yes True tol F 1.0994748866517852e-28 d 3.530888211656369955187748333E-9
+21:26:26 lane B: STOP file present, W9 not started
+21:26:27 handover: old lane B stopped at the hold, W7 check yes; hold moved to the Trash; starting lane_b2.sh B 10 10 (W9 from W7)
+21:26:28 lane B: starting W9 D 3.010625 from W7 (/Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W7/nh3106875h22w_D3.010687_M320.npz), Delta0 2.0744699869605682701852814461444810023049903764265 (6 P8 - 8 P7 + 3 P6; Lagrange equal), threads 10, pilot main 6e2e7554 with --chord_from 1e-5 --chord_max 30

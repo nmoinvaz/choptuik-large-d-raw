@@ -965,3 +965,26 @@ W9 = n 10, D 3.010625, from W7 (point 8) as a copy start, Delta0 = 6 W7 - 8 W6 +
 | walk check yes | 0.82 | the main risk is the chord phase not reaching 1e-26 |
 
 Chord rate: the contraction per chord step is (J''/J) times call 2's step, 1.6e-4 by my estimate from call 2's data, so 5 to 6 steps from 8.7e-7 to under 1e-26; a rate of 1e-2 would give 10. Each step is one residual (about 40 s on 10 threads beside lane A) and one solve with the held LU, so 6 steps cost about 5 min against the 33 min of each of Newton calls 3 to 5. The saving against five Newton calls is then about 3 x 2000 s - 300 s = 5700 s.
+
+## W7 call 5 and final (read 2026-12-14 21:26 UTC; call 5 20:52:48 to 21:26:12; walk check 21:26:26)
+
+| row | forecast (20:54) | actual | verdict |
+|---|---|---|---|
+| call 5 \|F\| | 4e-28 (2e-29 to 3e-27) | 1.10e-28 | hit |
+| call 5 dDelta | below 1e-17 (1e-24 to 1e-18) | +7.80e-21 | hit |
+| call 5 time | 2000 s (1600 to 2600) | 1963.8 s | hit |
+| call 5 end | about 21:26 (21:16 to 21:50) | 21:26:12 | hit |
+| calls | 5 (0.92) | 5, reason tol | hit |
+| Delta - Delta0 | -3.53089e-9 (within 1e-12) | -3.530888e-9 | hit |
+| walk check yes (0.93) | yes | yes | hit |
+| W7 forecast of 18:40 (final Delta - Delta0) | -3.5312e-9 (-3.5297e-9 to -3.5327e-9) | -3.530888e-9 | hit |
+
+W7: Delta 2.0754464066031960348348139683668142005570490748508, 5 calls, wall 10,125 s (18:37:41 to 21:26:26 including the walk check; my first draft read 9,448 s, wrong by arithmetic, corrected 21:27), |F| 1.0995e-28. The steps of Delta - Delta0 along the walk are +5.83e-12, +5.70e-12, +4.25e-12, +4.3e-12 (W6 to W7), so the forecast step to W9 of +6e-12 over two points holds (+3e-12 a point).
+
+## Handover and W9 start (2026-12-14 21:26 UTC)
+
+The handover ran as planned. 21:26:26 W7 walk check yes; 21:26:26 old lane B logged "STOP file present, W9 not started" and exited; 21:26:27 handover_b.sh moved the hold to the Trash and started lane_b2.sh; 21:26:28 W9 started (hp rev 6e2e7554, flags as forecast, Delta0 2.0744699869605682701852814461444810023049903764265, which I recomputed from the three jsons with Decimal: the same 50 digits). No lane_stop*.txt exists in the folder after it. W9 was never started on the old pilot. Sent to t5 at 21:27.
+
+## W9 state 0 (read 2026-12-14 21:27 UTC; state 0 at 21:27:08, 40 s after the start)
+
+State 0 |F| 4.05e-2 against 4.0e-2 (3.5e-2 to 4.6e-2): hit. Delta + 2.13e-16 from the stored Delta0 as for W7 and W8 (+2.46e-17 after call 3 for W7; the float rounding of the start). Call 1 of W9 started 21:27:08; the forecast above stands: |F| 2.3e-4 (1e-4 to 6e-4), |dz| 9.3 (7 to 12), dDelta -3.3e-5, time 2000 s (1850 to 2300 on 10 threads beside lane A), ends about 22:01 (21:55 to 22:10); call 2 ends about 22:35; the chord phase after it, about 5 min.
