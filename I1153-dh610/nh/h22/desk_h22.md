@@ -506,3 +506,26 @@ All three: HOLD passed (hold_k 60, only m_h and a_h changed; max change 1.78e-3,
 * A floor-state model: each floor state i contributes its frozen weak error times w_i times its distance d_i to the new D (the weak error is invisible at its own D and shows up through J(D) - J(D_i), which grows with d_i). Units w_i d_i in 1e-4: old -18.75, half -5.27, 3.0145f -8.0 (3.01475f) and +15.0 (3.0150). One constant k = 1.13e-4 from the old build gives half 5.96e-4 against 6.38e-4 observed (7%). For 3.0145f it gives 7.9e-4 (the two errors fully correlated) to 1.9e-3 (uncorrelated); observed 1.09e-3 needs a correlation of about 0.8. That is plausible, since the 3.01475f floor state was itself built from the 3.0150 floor state, so it inherited its weak error. But it is one constant fitted on one point, checked on another, with a bracket on the third. It does not prove the mechanism. It does not distinguish "some directions are no longer weak" from other readings of the excess.
 * A test the model can fail, no run done: build D 3.0145 from 3.01475f, 3.0155, 3.0160, 3.0170 (one floor state, weights 1.778, -1.667, 1.0, -0.111, w d = -4.44). The floor model says state 0 near 5.0e-4. Distance-product scaling says 1.1e-3 (product 0.937). The two differ by 2.2 times. The build and one residual evaluation take about 2 min of 10 threads.
 * The exact split (one junk solve at state 0) is the direct test of the guess. 55 min.
+
+## Why call 1 of 3.0145f cut 2.7x and the half step's cut 277x: the window (14 Dec 23:5x UTC, t5's question; desk only)
+
+Source: call 1's jsonl record and log line (`junk_sigma`, `weak_kept_sigma`, `junk_edge_sigma`), and `driver.junk_subspace` (overlay_floor): a direction of the 24-wide window is removed when |Delta component| < 1e-9 or sigma < 1e-12 (the floor); otherwise it is kept.
+
+| call | removed | largest removed sigma | kept weak | kept below 1e-10 | kept below 1e-9 | dz_full | dz after removal | |F| cut |
+|---|---|---|---|---|---|---|---|---|
+| half step, call 1 | 18 | 1.2e-8 | 6 (one lost) | 0 | 0 | 247 | 0.30 | 277x |
+| A/B call 1 | 15 | 1.1e-9 | 9 | 0 | 1 | 1.19 | 0.16 | 5.5x |
+| 3.0145f, call 1 | 10 | 9.8e-14 | 14 | 4 | 6 | 45.0 | 2.14 | 2.74x |
+
+Kept weak sigmas of 3.0145f call 1: 1.43e-12, 1.44e-12, 5.29e-11, 5.42e-11, 8.06e-10, 8.21e-10, 7.95e-9, 8.62e-9 (log: 8.0e-9), 4.4e-8, 4.2e-8, 1.8e-7, 1.8e-7, 3.8e-7, 4.0e-7 (the log line rounds these to two digits).
+
+* Kept below 1e-10: four, in two near-degenerate pairs (1.43e-12 and 1.44e-12; 5.29e-11 and 5.42e-11). Below 1e-9 six (add the pair at 8.1e-10 and 8.2e-10). Below 1e-7 twelve.
+* Their Delta components are not stored: `junk_subspace` returns only the sigmas. What the rule fixes: each of the four has |Delta component| of at least 1e-9 and sigma of at least 1e-12, or it would have been removed. The values need the window recomputed, which means the state's Jacobian again (call 1's t_jac was 3611 s of 3669 s), about an hour of 10 threads. Not run.
+* The kept pairs sit on the ladder of pairs the half step removed: half step removed pairs at 1.2e-8, 1.1e-9, 1.1e-10, 3.4e-12; 3.0145f's pairs at 7.9e-9 and 8.6e-9, 8.1e-10, 5.4e-11, 1.4e-12 are each 0.4 to 0.7 times those. A match by sigma, not by vector. If it holds, those pairs now have Delta content of 1e-9 or more and are no longer junk, and the 1e-12 floor lets the pair at 1.4e-12 through by a factor 1.4.
+* The step after removal is 2.14 against 0.30 in the half step: 7 times larger. The F component along a kept direction is at most sigma times the step's 2-norm (at most 188 times its max-norm, 400): at most 6e-10 for the 1.4e-12 pair and 2.2e-8 for the 5.4e-11 pair, against |F| 1.09e-3. So in the linear model these four carry nothing of F. They can carry the step: a step of size 2 along sigma 1.4e-12 is a component of F, or of the LU's rounding, of about 3e-12. The jsonl does not tell which of the 14 kept directions made the 2.14.
+* Candidate reading, not shown: the step in the kept space is large because it includes the pairs between 1e-12 and 1e-8, which the half step removed; the nonlinear remainder of a step of size 2 is the 3.99e-4 left after call 1. The f64g call (unrun) separates a rounding-made step (a refinement correction near the step's size) from a nonlinear one. The removal of the pairs below 1e-9 by sigma (floor 1e-9 instead of 1e-12) is the other test: one call at state 0, an hour.
+* Kept below 1e-9 in the A/B: one in calls 1-3, two in call 4, four in call 5 (lam 1/32, dz_full 9.39), three in call 6 (dz_full 9.21). Calls 5 and 6, the A/B's two calls with dz_full above 9, have the most. Their step after removal was small (0.023 and 0.0023), so they do not reproduce 3.0145f's 2.14. Six calls is a count, not a rule.
+
+## Test build D 3.0145 from 3.01475f, 3.0155, 3.0160, 3.0170 (unit i1153h22t, started 23:54:48 UTC, 1 thread, nice 19; t5's bars)
+
+Forecast written at 23:57, before the kernel's |F| line: floor model 5.0e-4, distance-product scaling 1.1e-3. Bars t5 set: below 7e-4 favours the floor model, above 9e-4 the scaling, between no verdict. My odds: below 7e-4 0.45, between 0.25, above 9e-4 0.30. The scaling already missed 3.0145f by 4.8x, but the floor model's constant comes from one build.
