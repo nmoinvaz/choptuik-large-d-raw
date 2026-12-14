@@ -199,3 +199,16 @@ F pilot, call 4 and the end (04:54 UTC; call 4 ran 04:16:11 to 04:53:33, run end
 
 Scores for the whole F run (calls 1 to 4): |F| out of call 1 missed below both ranges, call 2 was at the top of the range, call 3 missed below the range, call 4 hit. The call 1 to 3 misses share a cause: the contraction per call (1.2e-5, 1.1e-5, 3.0e-8) is not a fixed rate, and I extrapolated a fixed rate from two calls. Total 8957 s, 4 calls of 2169 to 2204 s each (forecast 37 min a call).
 The chain.sh F check line says FAIL because it applies the C rule (|dDelta| of the last call at most 1e-14); F's last call changed Delta by 6.6e-22 and its |F| is 1.23e-27, so F meets its convergence rule (|F| below 1e-26).
+
+R1 node_half (04:55 UTC; 04:54:01 to 04:55:02, 60.9 s): N1, N2 (8.436e-16 against 1e-12 x 5.255), N3 pass; block between the new node and x0 4.325e-03 (forecast 4e-3, 2e-3 to 6e-3: hit; t5's own forecast was not stated for the block). |F| 1.272e-28 -> 4.325e-03.
+
+R1 call 1 (05:33 UTC; call 1 ran 04:55:42 to 05:32:40, Newton step 2180.3 s):
+
+| quantity | forecast (written 03:41) | actual | verdict |
+|---|---|---|---|
+| max abs F after call 1 | 3e-8 (3e-9 to 3e-7) | 4.62e-8 | hit |
+| change of Delta in call 1 | -7e-7 (-3e-7 to -1.5e-6); t5 -6e-7 (-2e-7 to -1.5e-6) | -8.20e-7 | hit, both ranges |
+| call time | 38 min (76 min for 2 calls) | 36.3 min | hit |
+| max abs F falls | P 0.9 | yes (4.33e-3 -> 4.62e-8) | hit |
+
+Written 05:33 UTC, before call 2 ends (about 06:09): max abs F after call 2 about 5e-13 (the contraction of F's call 2 was 1.09e-5 of the F before it, which gives 5e-13; the range 3e-14 to 3e-12 stands); last call's dDelta about 3e-10 (F's was 6.4e-10 after |F| 9.0e-8, scaled to 4.6e-8 that gives 3.3e-10; range 5e-11 to 6e-10 stands). Delta22 - Delta21 after call 2: -8.2e-7 plus 3.3e-10, so -8.197e-7 (Delta21 2.0793340200047192570406071399217768982717058229291).
