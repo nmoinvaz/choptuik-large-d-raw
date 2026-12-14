@@ -260,3 +260,29 @@ Window rule as before: grow by 8 when full with no gap, at 40 full stop, EDGE_MI
 ## Delta WATCH on the floor A/B (t5's hc, 18:09 UTC 14 Dec; a watch, not a gate)
 Prediction for D 3.01475, M 384: 2.1351646625658 (M 320 rows at D 3.0135-3.016, degree-5 interpolation, leave-one-out <= 4.8e-10, giving 2.1351651389839, plus the M change -4.764e-7 extrapolated from 3.0155 and 3.015). Bar 5e-8 either side. delta_watch.py PILOT.jsonl prints every state's Delta minus the prediction and exits 1 above the bar; planted +5.74e-8 and -6.3e-8 exit 1, -2.6e-9 exits 0.
 State 0 (the end of old call 3, no floor): +1.276e-8. State 1 (A/B call 1, floor): +1.673e-8, within. I run it at every state as it lands. Chain 7 starts 3.0145f by itself when the gate passes, so a last state above the bar is read within minutes of the pilot's end, while 3.0145f is still building its state (its first call takes about 53 min); I would stop that unit and report.
+
+## Floor A/B, call 2 of D3.01475f scored (read 19:01:33 from the log, jsonl, window_log and delta_watch by me; written 19:02 UTC)
+Read: lam 1, |F| 3.044e-7 -> 2.243e-8 (cut 13.57), Delta 2.1351646792829256 (dDelta -1.387e-11), t_call 3182 s, wall 6525 s, RSS 3348 MB (call 1: 2095). Window 24: 14 removed (1.1e-9, 1.1e-10, 3.4e-12, 3.3e-12, 4.8e-14, 4.7e-14, 4.5e-16, 3.5e-16, 9.9e-17, 6.7e-17, 5.2e-17, 3.7e-17, 1.5e-17, 6.9e-18), 10 kept with Delta content (two carry the lost-Ritz sentinel 1e150, then 4.3e-8, 2.4e-8, 1.9e-8, 1.3e-8, 1.1e-8, 6.4e-9, 1.1e-9, 1.0e-10); max|dz| 1.579 full -> 0.0806 after removal. The edge window of 32 holds 7 sentinels (call 1: 1). window_log: lost_kept 2, full 0, no gap, agree 2.6e-4 over 14, --next 24. Delta watch: +1.672e-8 against 2.1351646625658, within the 5e-8 bar.
+| Quantity | Forecast | Read | Score |
+|---|---|---|---|
+| lam | 1 at P 0.55 | 1 | hit |
+| \|F\| after | 8e-8 (1e-8 to 2.5e-7) | 2.243e-8 | in range, low half |
+| cut of 2 or more | P 0.75 | 13.57 | hit |
+| removed / kept | 15 (12-20) / 9 (4-12) | 14 / 10 | hit |
+| none kept below 1e-12 | yes | 2 kept have a lost Ritz value (sentinel), so their sigma is unknown | NOT verifiable for 2 |
+| max\|dz\| full -> after | 1.0 (0.2-3) -> 0.15 (0.03-0.5) | 1.579 -> 0.0806 | hit |
+| Delta change | 1e-9 (1e-10 to 2e-8) | -1.387e-11 | MISS (far smaller) |
+| call end | 19:01 | state 2 at 19:01:33 | hit |
+Reading. The cut is 13.6 at lam 1, so the step is no longer spoiled. Delta moved 1.4e-11 while |F| fell 13x: Delta has settled at 2.13516467928, which is +1.67e-8 above t5's prediction. The two lost-Ritz directions are kept and solved along (the floor test sigma < 1e-12 does not see the sentinel 1e150); they are a non-positive sigma^2, that is below rounding, so the floor's own argument says they should go. It did no harm in this call (lam 1, cut 13.6). I note it and do not change the pilot.
+
+## Forecast: floor A/B call 3 of D3.01475f, written 19:02 UTC 14 Dec, after the call started at 19:01:33 and before any line of it
+Disclosure: calls 1 and 2 (cuts 5.5 and 13.6, both lam 1) were read first. Guesses.
+| Quantity | Guess (range) |
+|---|---|
+| lam | 1 at P 0.70 |
+| \|F\| after (2.24e-8 before) | 2e-9 (4e-10 to 8e-9); cut of 5 or more at P 0.75 |
+| removed / kept | 14 (10-20) / 10 (4-14); lost_kept 0-3 |
+| max\|dz\| full -> after removal | 1.5 (0.2-3) -> 0.1 (0.02-0.4) |
+| Delta change | 1e-11 (1e-12 to 1e-9) |
+| call end | 19:55 (3150-3300 s after 19:01:33) |
+| the run | tol 1e-12 reached by call 6 at P 0.25 (cut 13 a call gives 8e-13 after call 6); floor_cut ends it earlier at P 0.40; passes gate v4: P 0.70 |
