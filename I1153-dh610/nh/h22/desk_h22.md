@@ -13,6 +13,13 @@ My readings, to be corrected if wrong:
 - (iii) needs four states in one layout (`march_rn.py --build` takes Z1's nodes and refuses another layout). Z1 is the 22-node solved state of the point above; for 3.0145 the three others are the converged 21-node states of 3.0155, 3.0160, 3.0170 given the node by node_half.py and not solved again (their residual is node_half's N2/N3 block; the 22-node state of a converged 21-node state is a solution to the block between the new node and x0, 3e-9 forecast by t5). From 3.0125 on all four are solved 22-node states. The build and the bars are those of run_walk384j_ext.sh.
 - The 21-node walk's floor calls (cont384j) are not run by this chain.
 
+## Rulings of t5 (hc 02:52 UTC 14 Dec; recorded 02:53 UTC 14 Dec)
+- (a) right: the (ii) flags are --junk 8 --tol 1e-15 --floor_cut 10 --it_max 4 at M 384.
+- (b) right: one layout for the predictor; Z1 the solved 22-node state, Z2-Z4 the 21-node states given the node and not solved again (their new block is the horizon mismatch, about 1e-10 to 1e-9 at M 384, far below a copy step's error).
+- (c) the 21-node floor calls of 3.018 to 3.0150: never, unless a quoted number needs them (at |F| 1e-13 their Delta are good to about 1e-13, far below the 3e-7 they are compared at). `run_floor384j_all.sh` stays unstarted.
+- A trip of the 5e-6 bar in (iii): before ending the walk, check whether a 22-node M 320 row exists for that D (mm5 re-solves the 21-node rows from about 3.013 down if its 3.01090625 test moves Delta by more than 1e-10; t5 says by about 06:00). If one does, compare against it as well and report both differences; the walk ends only if the bar trips against the 22-node row, or no 22-node row exists.
+Done as: `walk_check3.py` (selftest 13 cases ok) replaces walk_check2.py in stage 3. It reads `m320_22node_rows.csv` (columns D,Delta,source; Delta a decimal string; I write a row there by hand when t5 gives one, the file is data and may change while stage 3 runs). Pass: converged in at most 6 calls with |F| below 1e-12 and (inside the bar of the 21-node row, or a 22-node row of D exists and the point is inside the bar of it). Both differences are printed. A trip with no 22-node row of D ends the walk (the pilot's result is kept, a rerun of stage 3 skips the finished work and checks again, so a row added later restarts it).
+
 ## Forecasts (mine unless marked t5)
 (i) null test, M 320, D 3.0160 (about 40 to 100 min):
 - node_half's call into venv-1153's kernel works (series with which = 1, plan, set_segs) P 0.85; if it does not, it fails at the first call with an AttributeError or a bad shape, and I stop and report.

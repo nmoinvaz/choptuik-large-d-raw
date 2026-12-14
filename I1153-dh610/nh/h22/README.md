@@ -11,6 +11,8 @@ h22/
   run_h22_s2_3150.sh         (ii)  the converged M 384 state of D 3.0150 given the node, solved at the same D (D3.0150/)
   run_h22_s3_walk.sh         (iii) the 22-node walk 3.0145 ... 3.0110 (D<d>/, conv/ holds the node_half'd 3.0155, 3.0160, 3.0170)
   h22_check.py               the checks of (i) and (ii), with --selftest (13 cases, the failing ones exit 1)
+  walk_check3.py             the check of each walk point of (iii): 21-node M 320 row, and a 22-node row when m320_22node_rows.csv has one (selftest 13 cases)
+  m320_22node_rows.csv       22-node M 320 rows (D,Delta,source), written by hand from t5's word
   desk_h22.md                forecasts written before each stage, and their scoring
   run.out                    the chain's log
 ```

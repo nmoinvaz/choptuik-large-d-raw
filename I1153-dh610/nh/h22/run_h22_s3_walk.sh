@@ -3,7 +3,8 @@
 # run_walk384j_ext.sh: 3.0145 3.0140 3.0135 3.0130 3.0125 3.0120 3.0115 3.01125 3.0110. The build wants four states in one node layout, so the
 # converged 21-node states of 3.0155, 3.0160 and 3.0170 are given the node at x 0.9875 by node_half.py (not solved again). Per point: the two build
 # controls (each exits 1), the build, blockF, the pilot (--junk 8 --it_max 6 --start_max 1e-2 --tol 1e-12 --floor_cut 10, 10 threads, alone,
-# 36000 s cap), walk_check2.py against the M 320 row of the 21-node table (bar 5e-6), a push. A miss ends the walk; a rerun skips finished work.
+# 36000 s cap), walk_check3.py against the M 320 row of the 21-node table (bar 5e-6), and where m320_22node_rows.csv has a row of D, against that 22-node row too (t5, hc 02:52
+# UTC 14 Dec: a trip of the 21-node row ends the walk only when the 22-node row trips as well or there is none), a push. A miss ends the walk; a rerun skips finished work.
 set -u
 LIVE=$HOME/Source/choptuik-large-d-raw
 S=$LIVE/I1153-dh610/nh
@@ -45,7 +46,7 @@ Machine: dh610. Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1153.
 The nodes are those of the 21-node walk and one at x 0.9875 (node_half.py --side horizon, main 9781a75f4). The M 320 row of the check is the 21-node row.
 Start built by march_rn.py --build (controls sign and zero first, each exits 1) from $(for z in "${ZS[@]:0:4}"; do basename $z; done | tr '\n' ' '),
 then pilot.py --junk 8 --it_max 6 --start_max 1e-2 --tol 1e-12 --floor_cut 10, 10 threads, alone, worktree choptuik-1153-nh.
-Script run_h22_s3_walk.sh, forecasts and scoring desk_h22.md, check walk_check2.py (delta_tilted_lowD_b4118a19.csv, bar $BAR).
+Script run_h22_s3_walk.sh, forecasts and scoring desk_h22.md, check walk_check3.py (delta_tilted_lowD_b4118a19.csv, bar $BAR, and m320_22node_rows.csv when it has a row of D).
 EOF
   RJ=($P/cj${D//./}h22_D*_M384.json)
   if [ ! -e "${RJ[0]}" ]; then
@@ -73,7 +74,7 @@ EOF
     RJ=($P/cj${D//./}h22_D*_M384.json)
   fi
   [ -e "${RJ[0]}" ] || { log "point $D MISS: no result json: the walk ends"; exit 7; }
-  $PY -I $O/walk_check2.py ${RJ[0]} $D $TABLE $BAR >> $H/run.out 2>&1 || { log "point $D MISS: the check failed: the walk ends"; exit 7; }
+  $PY -I $H/walk_check3.py ${RJ[0]} $D $TABLE $BAR $H/m320_22node_rows.csv >> $H/run.out 2>&1 || { log "point $D MISS: the check failed: the walk ends"; exit 7; }
   NPZ=($P/cj${D//./}h22_D*_M384.npz)
   [ -e "${NPZ[0]}" ] || { log "point $D MISS: no converged state: the walk ends"; exit 7; }
   log "point $D PASS, state ${NPZ[0]##*/}"
