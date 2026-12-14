@@ -19,3 +19,5 @@ Stop rule (mine): the walk's pcpu falling more than 10% below its 07:54 level (7
 Files: `forecast.md` (written before the launch), `w1.out`, `r1.out`.
 
 Result so far (07:56 UTC): the residual part of both cases printed (forecast.md), the Jacobian step did not run: both processes were stopped at 07:56:32 by my stop rule (the walk and the gamma job each lost 11% to 15% of their CPU to the two runs). `w1.out` and `r1.out` end with job rc 143.
+
+Second order (t5, hc after 08:00 UTC): main d96ad9d5 adds `--diff`; results in forecast.md (Forecast 2 and its scored sections), `diff_*.out`, `dircheck.py/out`, W1's call-1 checkpoint copied as `W1_after_call1_ckpt.npz`.
