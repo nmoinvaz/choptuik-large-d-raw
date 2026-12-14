@@ -745,3 +745,16 @@ Call 3 (W5): |F| 2.2e-11 (6e-12 to 6e-11; W3 2.59e-11, W4 9.81e-12), dDelta -1.4
 | call 1 time | 2400 s at 8 threads | 2490.8 s (3.8% over) | hit by W4's range (1900 to 2900) |
 
 Call 2 (W6): |F| 8.6e-7 (2e-7 to 2.5e-6; W3 8.26e-7, W4 8.47e-7, W5 8.69e-7), |dz| 2.07 (1.5 to 2.5), dDelta +3.28e-5 (+3.1e-5 to +3.45e-5), call time 2450 s (1900 to 2900), ends about 18:09 (17:58 to 18:30).
+
+## W5 call 3 (read 2026-12-14 17:30 UTC; call 3 16:56:24 to 17:29:45) and forecast for W5 call 4 (written 2026-12-14 17:30 UTC, before call 4 ends; started 17:29:45)
+
+| row | forecast (16:56) | actual | verdict |
+|---|---|---|---|
+| call 3 \|F\| | 2.2e-11 (6e-12 to 6e-11) | 6.64e-11 | just above the range (11%); W3 2.59e-11, W4 9.81e-12, W5 6.64e-11: the call-3 \|F\| scatters 7 times across the three walks |
+| call 3 dDelta | -1.45e-8 (-1.2e-8 to -1.7e-8) | -1.48e-8 | hit |
+| call 3 \|dz\| | 0.010 (0.005 to 0.02) | 1.43e-2 | hit |
+| call 3 time | 1960 s (1550 to 2600) | 1962.8 s | hit |
+
+Delta - Delta0 after call 3: -3.54193e-9 (W3 final -3.55097e-9, W4 final -3.54514e-9).
+
+Call 4 (W5): log10 F4 / log10 F3 was 1.657 (W3) and 1.660 (W4), so |F| 1.3e-17 (2e-18 to 1e-16); dDelta +3e-12 (+1.5e-12 to +4.5e-12; W4 5.3e-2 times F3, W3 4.2e-2); |dz| 6e-6 (2e-6 to 2e-5; W4 8.9e-5 times F3); call time 1960 s (1550 to 2600), ends about 18:02 (17:52 to 18:25). Delta - Delta0 after call 4 -3.5389e-9 (-3.538e-9 to -3.540e-9). Call 5 at the floor (5e-28; 2e-29 to 3e-27), 5 calls (0.90), ends about 18:35 (18:25 to 19:00), final Delta - Delta0 -3.5389e-9 (within 3e-12), walk check yes 0.93.
