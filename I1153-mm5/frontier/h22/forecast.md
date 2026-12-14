@@ -450,3 +450,14 @@ Rest of W2, using W1's ratios (dDelta of call 3 over |F| before it: W1 -1.675e-2
 | state 0 seconds | not forecast | 35 s | |
 
 The check order asked for state 0's \|F\| to equal 8.7e-14 to 2 digits and Delta within 1e-10 of 2.0793332003707966: both hold. Call 1 (10 threads, nice 10, beside W2's 8) started 11:50:17; its forecast ends about 12:24; R1fin ends about 12:55 (12:15 to 14:00 stands, call time 2000 s, 1500 to 2500).
+
+## W2 call 3 (read 2026-12-14 12:02 UTC; call 3 ran 11:30:33 to 12:01:45, Newton step 1833.5 s, |dz| 2.69e-3)
+
+| quantity | forecast (11:31) | actual | verdict |
+|---|---|---|---|
+| max abs F after call 3 | 1.6e-12 (3e-13 to 1e-11) | 1.685e-12 (contraction 3.5e-5; W1's 3.4e-5) | hit, 5% from the point |
+| dDelta of call 3 | -8.0e-10 (-5e-10 to -1.3e-9) | -7.9226e-10 (0.01667 of the |F| before it; W1's 0.01675) | hit |
+| Delta(call 3) - Delta0 | -9e-10 (-6e-10 to -1.3e-9) | -8.8815e-10 | hit |
+| call time | 36 min (2172 s) | 30.6 min (1833.5 s + 39 s state) | 16% faster: gamma22 ended 11:49:21 inside this call; R1fin's 10 threads at nice 10 take its cores, so the walk now has the machine to 8 of 18 threads, a 16% gain over the 36 min it had while gamma22 ran |
+
+Rest of W2: call 4 ends about 12:33 (call time 1850 s, 1700 to 2250); |F| after call 4 1e-21 (1e-22 to 1e-19; W1's was 9.5e-22 from 1.58e-12); after call 5 7e-29 (1e-29 to 1e-27); Delta - Delta0 at convergence -8.9e-10 (-8.8e-10 to -9.0e-10, since call 4 moves Delta by 3e-14); 5 calls 0.9; W2 ends about 13:07 (12:55 to 13:25; the earlier 13:20 used the 36 min call time); W2 passes the bar 0.99; chain3's "W2 walk check:" yes 0.97.
