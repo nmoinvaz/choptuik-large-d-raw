@@ -449,3 +449,60 @@ Disclosure: call 1 was read first. Guesses; the cut 2.74 at a step of 2.1 says t
 | Delta change | -3e-7 (|change| 1e-8 to 2e-6, sign unknown) |
 | call end | 00:45 (3500-3800 s after 23:44:25: 00:43-00:48) |
 | the run | converges or passes gate v4 within 6 calls P 0.40; the walk stops (stop_lam, line search) at P 0.30; ends at it_max with |F| above 1e-9 P 0.30 |
+
+## 3.0145f and the half step: what state 0 was built from (14 Dec 23:5x UTC, t5's desk questions; no new compute)
+
+Sources: the build logs, the pilots' jsonl, the inputs' logs, `pilot.extrapolate_poly` run on the nodes (the weights below are its own output, not my hand values).
+
+### Input states (all M 384, 22 nodes, same layout; |F| is the 22-node state's)
+
+| state | D | tilted steps | margin | |F| | made by |
+|---|---|---|---|---|---|
+| 3.01475f floor | 3.01475 | 2819 | 5.854e-4 | 2.68e-11 | A/B, state 6, ended at it_max |
+| 3.0150 floor | 3.0150 | 2692 | 5.839e-4 | 2.75e-11 | stage 2, state 4, stall |
+| 3.0155 | 3.0155 | 2379 | 5.821e-4 | 2.19e-9 (9.1e-14 at 21 nodes) | converged, node_half'd |
+| 3.0160 | 3.0160 | 2076 | 5.738e-4 | 3.93e-11 (5.5e-13 at 21 nodes) | converged, node_half'd |
+| 3.0170 | 3.0170 | 2049 | 5.741e-4 | 7.2e-14 (6.0e-14 at 21 nodes) | converged, node_half'd |
+
+The 22-node |F| of 3.0155 sits in the block between the new node and x0 (2.19e-9, field a), not in the 21-node part.
+
+### The three builds at D 3.0145 and 3.01475 (cubic through four states, nearest first; z1 = 1 - sum of the others)
+
+| build | D | nodes (nearest first) | weights | sum abs | floor states | B1 margin / min x_xi | B2 diff | tilted steps | state 0 |F| |
+|---|---|---|---|---|---|---|---|---|---|
+| old 3.0145 | 3.0145 | 3.0150f, 3.0155, 3.0160, 3.0170 | 3.75, -5, 2.5, -0.25 | 11.5 | 3.0150 (w 3.75) | 5.827e-4 / 0.776 | 3.05e-11 | 2949 | 2.12e-3 |
+| half step | 3.01475 | 3.0150f, 3.0155, 3.0160, 3.0170 | 2.109, -1.875, 0.844, -0.078 | 4.91 | 3.0150 (w 2.11) | 5.854e-4 / 0.781 | 1.81e-10 | 2819 | 6.38e-4 |
+| 3.0145f | 3.0145 | 3.01475f, 3.0150f, 3.0155, 3.0160 | 3.2, -3.0, 1.0, -0.2 | 7.4 | 3.01475 (w 3.2), 3.0150 (w -3.0) | 5.835e-4 / 0.776 | 1.92e-10 | 3295 | 1.09e-3 |
+
+All three: HOLD passed (hold_k 60, only m_h and a_h changed; max change 1.78e-3, 6.7e-4, 1.07e-3), B1 bar 4e-4 and 0.2, B2 bars 3.5e-4 and 5e-5, Delta0 the cubic's own.
+
+### Premise corrections
+
+* 1.68e-6 is not a build. It is state 3 of the half step's run (after three Newton calls). The half step's build, state 0, was 6.38e-4.
+* 3.01475's build was not from converged states only. Its z1 was the 3.0150 floor state, weight 2.11.
+* No build in the record starts near 1e-6. The converged-only builds of the 21-node era (parabolas through three converged states, nearest 0.0004-0.001 away) started at 1.08e-3 to 9.17e-3. A converged-only cubic at 3.01475 (3.0155, 3.0160, 3.0170, 3.0180) has distance product 6.86e-12 against 0.527e-12 for the half step, so it would start about 13 times higher, near 8e-3.
+
+### Calls so far (jsonl)
+
+| run | it | |F| after | lam | dz_full | dz after removal | removed | largest removed sigma | next kept sigma |
+|---|---|---|---|---|---|---|---|---|
+| half | 1 | 2.31e-6 | 1 | 246.7 | 0.30 | 18 | 1.2e-8 | 6.1e-8 (and a lost value) |
+| half | 2 | 1.52e-6 | 1/4 | 2.89 | 3.14 | 16 | 6.7e-8 | lost values |
+| half | 3 | 1.68e-6 | 1/4 | 3.70 | 3.27 | 8 | 1.1e-9 | 3.4e-6 |
+| old 3.0145 | 1 | 2.11e-3 | 1/512 | 2184 | 2182 | 14 | | |
+| 3.0145f | 1 | 3.99e-4 | 1 | 45.0 | 2.14 | 10 | 9.8e-14 | 1.4e-12 edge, 4.0e-7 first kept weak |
+
+### State 0's |F| split into strong and weak part: not available
+
+* `F` in the jsonl is a max-norm. It is not additive in a split, and the jsonl and window_log hold no left vectors and no projections of F onto them.
+* An exact split needs one junk solve at state 0 with the left vectors kept (about 55 min of heavy compute). Not run.
+* What the data bound (linear model, labeled as such): a lam 1 step through the kept directions removes the kept part of F and leaves the removed-direction part plus nonlinear terms. After call 1 the 3.0145f residual is 3.99e-4 of 1.09e-3, 37% in max-norm. The weak part is at most that, so at least about 86% of state 0's squared norm is in the kept directions (if max-norm ratios stand in for 2-norm ratios). For the half step it is 2.31e-6 of 6.38e-4, 0.4%.
+* The removed directions of 3.0145f are all below sigma 1e-13: a change of the state by 1e3 along them moves F by under 1e-10. So whatever F they hold cannot be cured by Newton there, and the 3.99e-4 that call 1 left is where the weak part, if any, sits.
+
+### Scoring t5's guess
+
+* The weights on the floor states are 3.2 and -3.0 (3.0145f), 3.75 (old), 2.11 (half). Not 4 to 10. The sum of abs weights is 7.4.
+* Distance-product scaling of the cubic interpolation error (product of the |D - node| in units of 1e-3): old 1.875, half 0.527, 3.0145f 0.1875. State 0 |F| divided by it: 1.13e-3, 1.21e-3, 5.81e-3. Old and half agree to 7%. 3.0145f is 4.8 times above that line: pure interpolation error does not account for it. This agrees with t5's direction: the extra comes from the floor states.
+* A floor-state model: each floor state i contributes its frozen weak error times w_i times its distance d_i to the new D (the weak error is invisible at its own D and shows up through J(D) - J(D_i), which grows with d_i). Units w_i d_i in 1e-4: old -18.75, half -5.27, 3.0145f -8.0 (3.01475f) and +15.0 (3.0150). One constant k = 1.13e-4 from the old build gives half 5.96e-4 against 6.38e-4 observed (7%). For 3.0145f it gives 7.9e-4 (the two errors fully correlated) to 1.9e-3 (uncorrelated); observed 1.09e-3 needs a correlation of about 0.8. That is plausible, since the 3.01475f floor state was itself built from the 3.0150 floor state, so it inherited its weak error. But it is one constant fitted on one point, checked on another, with a bracket on the third. It does not prove the mechanism. It does not distinguish "some directions are no longer weak" from other readings of the excess.
+* A test the model can fail, no run done: build D 3.0145 from 3.01475f, 3.0155, 3.0160, 3.0170 (one floor state, weights 1.778, -1.667, 1.0, -0.111, w d = -4.44). The floor model says state 0 near 5.0e-4. Distance-product scaling says 1.1e-3 (product 0.937). The two differ by 2.2 times. The build and one residual evaluation take about 2 min of 10 threads.
+* The exact split (one junk solve at state 0) is the direct test of the guess. 55 min.
