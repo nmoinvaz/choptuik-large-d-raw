@@ -417,4 +417,4 @@ What the Delta rows show: Delta22(3.010875) - Delta22(F) = -4.846729e-4; the par
 | Delta0 | 2.07787918167995999028994509389367581284311153861070 | state 0 Delta 2.0778791816799598, +2.16e-16 |
 | first call ends | 10:53 | pending |
 
-Forecast for the rest of W2 (written 10:18, from W1's readings): |F| after call 1 5.6e-5 (1e-5 to 3e-4); after call 2 5e-8 (1e-8 to 3e-7); after call 3 1.5e-12 (3e-13 to 1e-11); calls 5 (0.7), 6 (0.2); Delta - Delta0 at convergence 1e-9 (1e-10 to 1e-8; W1's was 1.19e-9 and the parabola's third-difference term is 0.75 of W1's); W2 ends about 13:20 (13:00 to 14:00); within the bar 0.99.
+Forecast for the rest of W2 (written 10:17 UTC, from W1's readings; the first draft said 10:18): |F| after call 1 5.6e-5 (1e-5 to 3e-4); after call 2 5e-8 (1e-8 to 3e-7); after call 3 1.5e-12 (3e-13 to 1e-11); calls 5 (0.7), 6 (0.2); Delta - Delta0 at convergence 1e-9 (1e-10 to 1e-8; W1's was 1.19e-9 and the parabola's third-difference term is 0.75 of W1's); W2 ends about 13:20 (13:00 to 14:00); within the bar 0.99.
