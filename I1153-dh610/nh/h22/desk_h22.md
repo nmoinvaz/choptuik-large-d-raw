@@ -269,11 +269,11 @@ Read: lam 1, |F| 3.044e-7 -> 2.243e-8 (cut 13.57), Delta 2.1351646792829256 (dDe
 | \|F\| after | 8e-8 (1e-8 to 2.5e-7) | 2.243e-8 | in range, low half |
 | cut of 2 or more | P 0.75 | 13.57 | hit |
 | removed / kept | 15 (12-20) / 9 (4-12) | 14 / 10 | hit |
-| none kept below 1e-12 | yes | 2 kept have a lost Ritz value (sentinel), so their sigma is unknown | NOT verifiable for 2 |
+| none kept below 1e-12 | yes | 2 kept carry the sentinel, which is the strong end (see the correction below) | hit |
 | max\|dz\| full -> after | 1.0 (0.2-3) -> 0.15 (0.03-0.5) | 1.579 -> 0.0806 | hit |
 | Delta change | 1e-9 (1e-10 to 2e-8) | -1.387e-11 | MISS (far smaller) |
 | call end | 19:01 | state 2 at 19:01:33 | hit |
-Reading. The cut is 13.6 at lam 1, so the step is no longer spoiled. Delta moved 1.4e-11 while |F| fell 13x: Delta has settled at 2.13516467928, which is +1.67e-8 above t5's prediction. The two lost-Ritz directions are kept and solved along (the floor test sigma < 1e-12 does not see the sentinel 1e150); they are a non-positive sigma^2, that is below rounding, so the floor's own argument says they should go. It did no harm in this call (lam 1, cut 13.6). I note it and do not change the pilot.
+Reading. The cut is 13.6 at lam 1, so the step is no longer spoiled. Delta moved 1.4e-11 while |F| fell 13x: Delta has settled at 2.13516467928, which is +1.67e-8 above t5's prediction. The two sentinel directions are kept and solved along; see the correction below for what the sentinel means. No harm in this call (lam 1, cut 13.6). The pilot is not changed.
 
 ## Forecast: floor A/B call 3 of D3.01475f, written 19:02 UTC 14 Dec, after the call started at 19:01:33 and before any line of it
 Disclosure: calls 1 and 2 (cuts 5.5 and 13.6, both lam 1) were read first. Guesses.
@@ -286,3 +286,12 @@ Disclosure: calls 1 and 2 (cuts 5.5 and 13.6, both lam 1) were read first. Guess
 | Delta change | 1e-11 (1e-12 to 1e-9) |
 | call end | 19:55 (3150-3300 s after 19:01:33) |
 | the run | tol 1e-12 reached by call 6 at P 0.25 (cut 13 a call gives 8e-13 after call 6); floor_cut ends it earlier at P 0.40; passes gate v4: P 0.70 |
+
+## Correction to call 2's reading of the sentinel (t5's hc, 14 Dec 2026, 19:0x UTC; checked against the log by me)
+My reading above (sentinel = sigma below rounding, so the floor should take it) was wrong. The Ritz values come from the eigenvalues ev of V^T (J^T J)^-1 V, sigma = 1/sqrt(ev).
+With sigma_min 6.9e-18 in the window, ev's scale is 1/sigma_min^2 ~ 2e34 and its rounding about 2e34 x 1e-16 ~ 1e18, so every direction with 1/sigma^2 below ~1e18, that is sigma above
+~1e-9, has an unresolved ev, and some come out <= 0: the 1e150 sentinel. The sentinels are the STRONG end of the window, which the f64 LU resolves. Removing them would freeze resolvable
+Delta-carrying directions and bias Delta. The pilot stays as it is. More sentinels as sigma_min falls (1 -> 2 kept, 7 of 32 at the edge) is the same effect, not a defect.
+Check against the record: in call 2's solved list the two 1e150 stand first, ahead of the descending 4.3e-8, 2.4e-8, ..., 1.0e-10, and in the ascending edge window all 7 stand last, after 1.39e-07,
+so they sit at the top of the sigma order. Consequence for the log: the logged kept sigmas above ~1e-9 are rounding (call 2: 4.3e-8, 2.4e-8, 1.9e-8, 1.3e-8, 1.1e-8, 6.4e-9, 1.1e-9; call 1's
+1.2e-6 to 1.1e-9 likewise), so read the kept sigmas as ordering, not as values, above 1e-9.
