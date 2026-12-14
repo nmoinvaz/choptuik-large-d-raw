@@ -811,3 +811,16 @@ Delta - Delta0 of the two-step starts: W3 -3.55097e-9, W4 -3.54514e-9, W5 -3.539
 Started 18:37:41 from W5's converged npz, 10 threads, D 3.0106875, Delta0 2.0754464101340842464911839235545625337642057411935 (6 W5 - 8 W4 + 3 W3; Lagrange equal). State 0 |F| 4.02e-2 against 4e-2: hit. Sent to t5 at 18:38.
 
 W7 forecast: call 1 |F| 2.3e-4 (1e-4 to 6e-4), |dz| 9.2 (7 to 12), dDelta -3.25e-5 (-2.5e-5 to -4e-5), time 1980 s (1550 to 2600), ends about 19:11; call 2 |F| 8.6e-7 (2e-7 to 2.5e-6), |dz| 2.08 (1.5 to 2.5), dDelta +3.25e-5; call 3 |F| 2.5e-11 (5e-12 to 1.2e-10), dDelta -1.48e-8 (-1.2e-8 to -1.7e-8); call 4 |F| about 10^(1.66 log10 F3) (1e-18 to 1e-16), dDelta +3e-12 (1e-12 to 5e-12); call 5 at the floor (5e-28; 2e-29 to 3e-27); 5 calls (0.90); Delta - Delta0 -3.5283e-9 (-3.526e-9 to -3.531e-9); ends about 21:25 (21:05 to 22:00; five calls of about 1,980 s plus 80 s is about 10,000 s). Gate and walk check pass 0.93 each.
+
+## W6 call 3 (read 2026-12-14 18:50 UTC; call 3 18:09:13 to 18:50:20) and forecast for W6 call 4 (written 2026-12-14 18:50 UTC, before call 4 ends; started 18:50:20)
+
+| row | forecast (18:09) | actual | verdict |
+|---|---|---|---|
+| call 3 \|F\| | 2.5e-11 (5e-12 to 1.2e-10) | 8.52e-11 | hit (the range was widened because of W3, W4 and W5's scatter; the point was 3.4 times low) |
+| call 3 dDelta | -1.48e-8 (-1.2e-8 to -1.7e-8) | -1.51e-8 | hit |
+| call 3 \|dz\| | 0.012 (0.005 to 0.02) | 1.54e-2 | hit |
+| call 3 time | 2430 s (1900 to 2900) | 2423.5 s | hit |
+
+Delta - Delta0 after call 3: -3.53814e-09 (forecast final -3.5338e-9, -3.532e-9 to -3.536e-9; W5 was -3.54193e-9 after call 3 and -3.53944e-9 final).
+
+Call 4 (W6): |F| 1.9e-17 (3e-18 to 1.5e-16; log ratio 1.66 as on W3, W4 and W5), dDelta +3.4e-12 (+1.7e-12 to +5e-12; 0.04 times F3), |dz| 4e-6 (1.5e-6 to 1.5e-5), call time 2420 s (1900 to 2900), ends about 19:31 (19:20 to 19:55). Call 5 at the floor (5e-28; 2e-29 to 3e-27), W6 ends about 20:11 (19:55 to 20:30), 5 calls (0.90).
