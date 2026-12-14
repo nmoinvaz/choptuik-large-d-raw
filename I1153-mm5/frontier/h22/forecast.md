@@ -374,3 +374,14 @@ Forecast for the rest of W1 (written 2026-12-14 08:27 UTC, before call 3 ends at
 | call time | 37 min | 36.4 min (2149.0 s + 38 s state) | hit |
 
 Delta after call 4 will move by about 1.6e-12 times 1.7e-2 = 3e-14, so the converged Delta - Delta0 is -1.187e-9, 840 times inside the bar (1e-6). Rest of W1: |F| after call 4 5e-20 (1e-20 to 1e-18; F's call 3 to 4 cut 4.2e-8 from a state of 2.9e-20, its call 2 to 3 cut 3.0e-8 from 9.8e-13), after call 5 1e-27 (3e-28 to 1e-26); 5 calls 0.75, 6 calls 0.2; W1 ends 10:16 (10:14 to 10:55).
+
+## W1 call 4 (read 2026-12-14 09:39 UTC; call 4 ran 09:02:37 to 09:39:06, Newton step 2153.0 s, |dz| 5.9e-9)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max abs F after call 4 | 5e-20 (1e-20 to 1e-18) | 9.483e-22 (contraction 6.0e-10) | 10 times below the range |
+| dDelta of call 4 | 3e-14 | +5.264e-14 | within 2 times |
+| Delta(call 4) - Delta0 | -1.187e-9 | -1.1871e-9 (the same to 5 digits) | hit |
+| call time | 36.4 min | 36.4 min (2153.0 s + 36 s state) | hit |
+
+Call 5 (ends about 10:15:40): |F| 1e-27 (3e-28 to 1e-26); below tol 1e-26: 0.9; then W1 is converged on reason tol after 5 calls and chain3 starts W2 within 2 min.
