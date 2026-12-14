@@ -256,3 +256,7 @@ Disclosure: call 1's result (lam 1, cut 5.52, 15 removed, 9 kept) was read first
 | call end | 19:01 (3150-3300 s after 18:07:27) |
 | the run | converges to tol 1e-12 within the 6 calls: P 0.10; ends at a floor that passes gate v4: P 0.45; fails the gate: P 0.45 |
 Window rule as before: grow by 8 when full with no gap, at 40 full stop, EDGE_MISMATCH drops --junk_edge.
+
+## Delta WATCH on the floor A/B (t5's hc, 18:09 UTC 14 Dec; a watch, not a gate)
+Prediction for D 3.01475, M 384: 2.1351646625658 (M 320 rows at D 3.0135-3.016, degree-5 interpolation, leave-one-out <= 4.8e-10, giving 2.1351651389839, plus the M change -4.764e-7 extrapolated from 3.0155 and 3.015). Bar 5e-8 either side. delta_watch.py PILOT.jsonl prints every state's Delta minus the prediction and exits 1 above the bar; planted +5.74e-8 and -6.3e-8 exit 1, -2.6e-9 exits 0.
+State 0 (the end of old call 3, no floor): +1.276e-8. State 1 (A/B call 1, floor): +1.673e-8, within. I run it at every state as it lands. Chain 7 starts 3.0145f by itself when the gate passes, so a last state above the bar is read within minutes of the pilot's end, while 3.0145f is still building its state (its first call takes about 53 min); I would stop that unit and report.
