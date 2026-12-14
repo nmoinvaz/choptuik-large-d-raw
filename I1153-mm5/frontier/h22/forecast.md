@@ -1013,7 +1013,7 @@ Call 3 (W8, old pilot, the control): |F| 4e-11 (5e-12 to 1.5e-10; the forecast o
 
 Call 2 (W9, Newton; no chord phase can start after call 1, since 2.37e-4 > 1e-5): the forecast of 21:05 stands: |F| 8.7e-7 (2e-7 to 2.5e-6), |dz| 2.1 (1.5 to 2.5), dDelta +3.3e-5, time 2000 s (1850 to 2300), ends about 22:35 (22:28 to 22:45). The next log line after "state 2" must be "chord steps after call 2: N taken, M rejected": N 6 (4 to 10), M 0 (0 to 2). Its |F| series first step 1e-10 (1e-12 to 1e-8).
 
-## W8 call 3 (read 2026-12-14 22:19 UTC; call 3 21:37:10 to 22:18:56) and forecast for W8 call 4 (written 22:20 UTC, before call 4 ends; started 22:18:56)
+## W8 call 3 (read 2026-12-14 22:19 UTC; call 3 21:37:10 to 22:18:56) and forecast for W8 call 4 (written 22:19 UTC, before call 4 ends; started 22:18:56)
 
 | row | forecast (21:37) | actual | verdict |
 |---|---|---|---|
@@ -1026,3 +1026,29 @@ Call 2 (W9, Newton; no chord phase can start after call 1, since 2.37e-4 > 1e-5)
 Delta - Delta0 after call 3: -3.532398e-9 (from the jsonl's Delta_str, Decimal at 60 digits; W7 after call 3 -3.53151e-9). W8's call-3 |F| is the highest of the five walks that have a call 3 (W3 to W7 gave 2.6e-11, 9.8e-12, 6.6e-11, 8.5e-11, 1.7e-11): it scatters over a decade, and the dz is 2.6 times W7's while F is 8 times. Calls 4 and 5 follow from it by the log-ratio rule.
 
 Call 4 (W8): |F| 4e-17 (1.5e-17 to 1.5e-16; F4 = F3 to the power 1.65 to 1.70 times the walks' prefactor, W7 gave 1.673), dDelta +5.2e-12 (0.037 times F3; +4.5e-12 to +7.5e-12), |dz| 9e-6 (3e-6 to 2.5e-5; 6.9e4 times F3 from W7), time 2450 s (1900 to 2900), ends about 22:59 (22:50 to 23:25), Delta - Delta0 after call 4 -3.52720e-9 (-3.5257e-9 to -3.5287e-9). Call 5 at the floor (5e-28; 2e-29 to 3e-27), 5 calls (0.90), final Delta - Delta0 -3.5272e-9 (within 1.5e-12; the 20:14 forecast was -3.5277e-9, -3.5252e-9 to -3.5302e-9, so this one sits in it), W8 ends about 23:41 (23:25 to 00:10).
+
+## W9 call 2 and the first chord phase (read 2026-12-14 22:37 UTC; call 2 22:01:23 to 22:34:59, chord phase 22:34:59 to 22:35:56)
+
+| row | forecast (21:05 / 22:01) | actual | verdict |
+|---|---|---|---|
+| call 2 \|F\| | 8.7e-7 (2e-7 to 2.5e-6) | 9.60e-7 | hit |
+| call 2 \|dz\| | 2.1 (1.5 to 2.5) | 2.20 | hit |
+| call 2 dDelta | +3.3e-5 | +3.38e-5 | hit |
+| call 2 time | 2000 s (1850 to 2300) | 1979.1 s | hit |
+| call 2 end | about 22:35 (22:28 to 22:45) | 22:34:59 | hit |
+| chord phase starts after call 2 | yes | yes | hit |
+| chord steps taken | 6 (4 to 10) | 1 | MISS |
+| chord steps rejected | 0 (0 to 2) | 1 | hit |
+| chord_F of the first step | 1e-10 (1e-12 to 1e-8) | 1.15e-7 | MISS by 3 orders |
+| chord_converged | yes (0.85) | no | MISS |
+| Newton calls | 2 | 3 or more (the chord phase left \|F\| at 1.15e-7) | MISS |
+
+What the chord phase did (log 22:35:37 and 22:35:56): step 0 took max|F| from 9.60e-7 to 1.15e-7 (ratio 0.12, taken); step 1 took it from 1.15e-7 to 6.71e-8 (ratio 0.58, above the halving bar of 0.5, rejected); the phase ended with 1 taken, 1 rejected, and the state of step 0. A chord step costs about 19 s here (a residual, one solve with the held LU); the phase took 57 s from state 2 (22:34:59) to its end (22:35:56), the first step 38 s with the phase's own set-up. The row holds chords 1, chord_rejected 1, chord_F [1.155e-7], chord_converged false, dz 2.38e-2, Delta - Delta0 -3.5214e-9 (after call 2 it was +1.2453e-8, so the chord step moved Delta by -1.597e-8, the size of a Newton call 3's dDelta in W7 and W8).
+
+Why the forecast was wrong: I took the chord contraction as (J''/J) times call 2's step with 1.6e-4 for it, but that number belongs to a call whose step is small (about 3e-3). The chord uses the LU of the state that call 2's step of |dz| 2.2 started from, so its contraction is c times 2.2 with c about 0.055 (from 0.12 = c times 2.2), and the step after that is worse (0.58). My range for the rate, 1e-4 to 1e-2, did not hold the data. The toy check's chord ratios (0.07 to 0.27) were in fact the same size and I did not use them. The chord phase after call 2 saves nothing: it replaces no Newton call. It was not harmful: it cut |F| by 8 for 37 s, which the next Newton call gets for free.
+
+Forecast for the rest of W9 (written 2026-12-14 22:38 UTC, before the Newton call that started 22:36:33 ends; the log numbers it "call 4", it is the third Newton call):
+- Newton call: |F| 6e-13 (5e-14 to 3e-12; F^1.6 to F^1.8 from 1.15e-7), |dz| 3e-3 (5e-4 to 1e-2), dDelta -2.7e-12 (-1e-11 to +3e-12; W9 is already at Delta - Delta0 -3.5214e-9, the final should be -3.5240e-9), time 2000 s (1850 to 2300), ends about 23:10 (23:05 to 23:20).
+- The chord phase after it (F < 1e-5, lam 1): contraction c times that call's |dz|: 1.6e-4 (1e-5 to 1e-3), so 4 steps taken (3 to 7) from 6e-13 to under 1e-26, 0 rejected (0 to 1), chord_converged yes (0.75); the phase takes about 38 s + 3 x 19 s = 95 s, plus 37 s for the final state. If a step is rejected there, the next Newton call goes to the floor in one call (probable), which adds 2000 s.
+- W9 ends about 23:13 (23:08 to 23:25 if the chord phase converges; about 23:50 if it does not), wall about 6,400 s (5,900 to 7,500) against W7's 10,125 s: a saving of 3,700 s, not the 5,700 s forecast at 21:05.
+- Final Delta - Delta0 -3.5240e-9 (-3.5225e-9 to -3.5255e-9), walk check yes (bar: within 5e-11 of W7's -3.5309e-9, diff +6.9e-12) 0.8.
