@@ -95,3 +95,33 @@ Written at 03:03 UTC, before call 2 ends (about 03:40):
 | change of Delta over calls 2 and later | below 1e-10 | 1e-16 to 1e-9 (call 1 moved it 1.25e-6 for a step of 0.27; call 2's step is 9e-8, so about 4e-13) |
 | Delta22 - Delta21 at the end | -1.2524e-06 | -1.2527e-6 to -1.2521e-6 |
 | F ends | about 04:15 | 04:10 to 04:55 |
+
+## Queue 2 forecasts (written 2026-12-14 03:05 UTC, before R1 starts; F is on call 2)
+
+Basis: F's call 1 (block between 7.369e-03 with the stored horizon tail at u0 1.3e-2: the ratio is 0.57; Delta22 - Delta21 -1.2524e-6, 1e-4 x the tail); t5's tails at u0: 2.1e-3 at D 3.011 and 1.3e-2 at 3.01090625, so about 7e-3 at 3.0109375 (geometric between them: 2.1e-3 x (1.3e-2/2.1e-3)^0.67).
+Steps: R1 2366, R2 2013, F 2431; a call took 37.1 min at 2431 steps, so about 36 min at R1 and 31 min at R2.
+
+| quantity | R1 (3.0109375) | R2 (3.011) |
+|---|---|---|
+| node_half exit 0, N1 to N3 pass | P 0.93 | P 0.93 |
+| block between x 0.975 and 0.9875 | 4e-3 (2e-3 to 6e-3) | 1.2e-3 (5e-4 to 2e-3) |
+| max abs F after call 1 | 2e-8 (2e-9 to 2e-7) (F: 9e-8 from 7.4e-3) | 3e-9 (3e-10 to 5e-8) |
+| calls to converge | 3 (P 0.7; 2 calls P 0.2; 4 or more P 0.1) | 3 (P 0.6; 2 calls P 0.35) |
+| Delta22 - Delta21 | -7e-7 (-3e-7 to -1.5e-6); t5's -6e-7 (-2e-7 to -1.5e-6) | -2.1e-7 (-8e-8 to -6e-7); t5's -2e-7 (-5e-8 to -8e-7) |
+| call time | 36 min (30 to 45) | 31 min (26 to 40) |
+| ends | about 06:10 (05:50 to 06:50) if F ends 04:15 | about 07:50 (07:15 to 08:50) |
+| peak memory | 1.7 GB | 1.5 GB |
+
+Both signs negative (as F). The three 22-node shifts against D: F -1.25e-6, R1 -7e-7, R2 -2e-7; they fall by a factor 6 over 9.4e-5 in D.
+
+Walk to D 3.010875 (after R2, about 07:50; it writes its Delta0 into the README first):
+
+| quantity | forecast | range |
+|---|---|---|
+| |F| at the copy start (state 0) | 2e-2 | 5e-3 to 1e-1 (c: 1.5e-2 to 2.5e-2 at h 3.125e-5 on 21 nodes) |
+| passes the gate (|F| below 1e-3 after call 3) | P 0.65 (t5: converges within the gate P 0.6) | q's 21-node path hit |F| 5.6e-3 at call 3 with the residual in the horizon block, which the 22nd node removes |
+| calls to converge | 5 | 3 to 8 |
+| |Delta - Delta0| | 3e-7 | 5e-8 to 3e-6 (cg: 1.6e-7 at the same h with a 21-node parabola) |
+| P(|Delta - Delta0| <= 1e-6 at convergence) | 0.75 | |
+| call time | 37 min (30 to 45) | |
+| ends | about 11:00 | 09:30 to 13:00 (3 to 8 calls) |

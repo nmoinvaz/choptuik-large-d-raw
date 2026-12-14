@@ -13,3 +13,15 @@ Runs, 8 threads, in this order (`chain.sh`):
 
 Changes of the queue at 02:02: the qg continuation of q (`../D3.010890625qg/`) was not started: its chain was still waiting for the fblocks chain (run 3 ended 02:03:25, 36 min against 25 forecast), and no call was in progress. The nleq chain (`../nleq/`) is stopped; run it after this chain, run 3 still held.
 Files: `forecast.md` (written before the runs), `chain.sh`, `chain.out`, `probe_stop.txt`, `run_C_nh.out`, `run_C.out`, `run_F_nh.out`, `run_F.out`, `C/`, `F/`.
+
+## Queue 2 (t5, hc 03:03 UTC; written 2026-12-14 03:05 UTC, before R1 starts)
+
+Condition: F's call 1 gave Delta22 - Delta21 = -1.2524e-6 (above 1e-10), so the 21-node rows near the wall carry the horizon-series error (t5: the shift is about 1e-4 x the stored horizon tail at u0). F's own check line in `probe_stop.txt` is the C rule (|dDelta| <= 1e-14) and reads FAIL by construction when F converges; F's rule is converged, and dDelta is reported.
+Recipe as C and F, `chain2.sh` (waits for `chain h22 rc` in `chain.out`, and for F converged): `node_half.py --side horizon --threads 8` on the 21-node row's state, then `pilot.py` with no --D and no --Delta0, `--tol 1e-26 --min_cut 0 --gate_calls 3 --gate_F 1e-3 --it_max 8`, 8 threads. Report each Delta22 - Delta21 at once, with its block between x 0.975 and 0.9875. A failed node_half or a pilot that does not converge stops the chain (no R2 or walk behind a failed R1).
+
+| run | D | start state | sha256 | Delta21 (the row's Delta_str) |
+|---|---|---|---|---|
+| R1 | 3.0109375 | `../D3.0109375c/nh3109375cf_D3.010937_M320.npz` (converged tol, F 1.27e-28, 2366 tilted steps, rev 59e8fc15) | 74e087caf9fb951b8c66b87b4820a80e8bfe8efb0767d5006b4d53a5a37c5f13 | 2.0793340200047192570406071399217768982717058229291 |
+| R2 | 3.011 | raw `I1153-dh610/nh/D3.0110f/nh3110f_D3.0110_M320.npz` at origin/main e5c1472b2b (converged tol, F 4.545e-28, 3 calls, 2013 tilted steps, rev 82a1c9cf); mm5's live clone lacks the folder, so it is read by `git show` from raw-1274-pub into the scratchpad `r2/` | 6c7731479b60b819716af7a7073652b7ef147391baa9f2d2d03694554d315e45 | 2.0803005936583870839454893927032852556608211009845 |
+
+The walk, after R1 and R2 have converged: a copy start from F's converged 22-node state `F/nh31090625h22_D3.010906_M320.npz` to D 3.010875 (h = -3.125e-5), `--D 3.010875 --Delta0 <string> --tag nh3108750h22w --threads 8 --tol 1e-26 --min_cut 0 --gate_calls 3 --gate_F 1e-3 --it_max 8`, the gate and the Delta bar of cg (1e-6, `chk_rp.py`), no replan. Delta0 is the Lagrange parabola through the three 22-node Delta at D 3.011, 3.0109375 and 3.01090625, in Decimal at 60 digits (D as the exact decimals); `chain2.sh` computes it and appends it to this README, stamped, before the pilot starts. Files: `run_R1_nh.out`, `run_R1.out`, `run_R2_nh.out`, `run_R2.out`, `run_W.out`, `R1/`, `R2/`, `W/`.
