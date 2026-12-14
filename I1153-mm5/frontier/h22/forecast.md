@@ -1145,3 +1145,27 @@ Both lanes then run 10 threads each: 20 threads on 18 cores (W9 ran 10 beside la
 | walk check | yes (0.9); diff to W8 +4.8e-12 (+3e-12 to +7e-12) | yes (0.9); diff to W9 +4.1e-12 (+3e-12 to +6e-12) |
 
 The call-time estimate is W9's 1,975 to 2,018 s times 20/18 (the machine has 18 cores). The Delta rows use the steps between points (+5.83, +5.70, +4.25, +4.31, +3.25, +2.62 e-12 for W3 to W9), which fall by about 0.85 each: W10 about +2.2e-12 on W9 and W11 about +1.9e-12 on W10.
+
+## W8 final (read 2026-12-14 23:30 UTC; call 5 23:00:01 to 23:29:34; run 20:14 to 23:29:34)
+
+Result: converged, reason tol, |F| 1.6422e-27, Delta 2.0749584325788788824966697055477832469888866445306, 5 Newton calls, 11,747 s on the old pilot (8 threads), walk check yes (chk_rp.py yes; chk_rp_b.py yes: Delta - Delta0 -3.527637e-9, diff to W6 +7.556e-12, bar 5e-11).
+
+| row | forecast (23:00) | actual | verdict |
+|---|---|---|---|
+| call 5 \|F\| | 5e-28 (2e-29 to 3e-27) | 1.64e-27 | hit |
+| call 5 dDelta | +1.6e-18 (+5e-19 to +4e-18) | +1.01e-19 | MISS, 5x below the range |
+| call 5 \|dz\| | 1e-12 (2e-13 to 5e-12) | 1.37e-11 | MISS, 3x above the range |
+| call 5 time | 2420 s (1900 to 2900) | 1738.0 s | MISS, 9% below the range |
+| call 5 end | about 23:41 (23:30 to 00:10) | 23:29:34 | miss by 26 s before the range |
+| reason, calls | tol, 5 (0.92) | tol, 5 | hit |
+| final Delta - Delta0 | -3.527637e-9 (within 5e-15) | -3.527637e-9 | hit |
+| walk check | yes (0.93), diff +7.56e-12 | yes, diff +7.556e-12 | hit |
+
+The call-time miss: call 5 ran with lane B2 idle from 23:12:46 on (it waited for this check), so lane A's 8 threads had the machine to themselves for the last 17 of its 29 minutes; calls 3 and 4 ran beside W9's 10 threads at 2,461 and 2,421 s. I did not forecast the end of W9 as a speed-up of this call. The dDelta (0.0022 times F4) and dz (3e5 times F4) of the call at the floor do not follow the 0.034 and 2.4e4 of the calls above it: at |F| 4.5e-17 the f64 Jacobian's error sets the step, not the quadratic model.
+
+## Start of W10 and W11 (read 2026-12-14 23:30 UTC)
+
+Handover (handover_a.sh, second start 23:23:39): old lane A killed 23:23:40; W8 check written 23:29:41; lane_a2.sh A 10 11 started W10 at 23:29:41; lane B2 started W11 at 23:29:48. No lane_stop*.txt. Both pilots log "hp rev 6e2e7554", threads 10, with `--chord_from 1e-5 --chord_max 30`.
+- W10: D 3.01059375, from W8, Delta0 2.0739810618158146886014743364370489429192273107454 (6 W8 - 8 W7 + 3 W6).
+- W11: D 3.0105625, from W9, Delta0 2.0734916597918393628769601139032450251158283728074 (6 W9 - 8 W8 + 3 W7).
+The forecasts of 23:21 stand. W8's call 5 shows what the machine does with one lane alone (1,738 s on 8 threads); both lanes together at 20 threads on 18 cores are not yet measured.
