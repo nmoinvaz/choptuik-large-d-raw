@@ -1,0 +1,30 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 137K of event 'cycles:u'
+# Event count (approx.): 480900186193
+#
+# Overhead  Command  Shared Object                              Symbol                                                                                                                            
+# ........  .......  .........................................  ..................................................................................................................................
+#
+     0.89%  python   _hpkernel.cpython-314-x86_64-linux-gnu.so  [.] <alloc::vec::Vec<multidouble::field::Fl<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>, 10>>>::extend_with
+            |
+            ---<alloc::vec::Vec<multidouble::field::Fl<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>, 10>>>::extend_with
+               |          
+                --0.89%--<multidouble::field::Fl<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>, 10> as alloc::vec::spec_from_elem::SpecFromElem>::from_elem::<alloc::alloc::Global>
+                          |          
+                           --0.74%--<alloc::vec::Vec<alloc::vec::Vec<multidouble::field::Fl<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>, 10>>> as alloc::vec::spec_from_iter::SpecFromIter<alloc::vec::Vec<multidouble::field::Fl<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>, 10>>, core::iter::adapters::map::Map<core::ops::range::Range<usize>, <multishoot::equations::Work<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>, 10>>::new::{closure#2}>>>::from_iter
+                                     |          
+                                      --0.74%--<multishoot::shooting::Shooting<_hpkernel::model::Dss<10>, 10>>::jac_columns_f64::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>
+                                                |          
+                                                 --0.73%--<rayon::iter::collect::consumer::CollectResult<alloc::vec::Vec<alloc::vec::Vec<f64>>> as rayon::iter::plumbing::Folder<alloc::vec::Vec<alloc::vec::Vec<f64>>>>::consume_iter::<core::iter::adapters::map::Map<core::slice::iter::Iter<alloc::vec::Vec<(usize, multishoot::jacobian::Seed)>>, &<multishoot::shooting::Shooting<_hpkernel::model::Dss<10>, 10>>::f64_columns<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>::{closure#0}>>
+                                                           rayon::iter::plumbing::bridge_producer_consumer::helper::<rayon::iter::len::MaxLenProducer<rayon::slice::IterProducer<alloc::vec::Vec<(usize, multishoot::jacobian::Seed)>>>, rayon::iter::map::MapConsumer<rayon::iter::collect::consumer::CollectConsumer<alloc::vec::Vec<alloc::vec::Vec<f64>>>, <multishoot::shooting::Shooting<_hpkernel::model::Dss<10>, 10>>::f64_columns<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>::{closure#0}>>
+
+     0.01%  python   _hpkernel.cpython-314-x86_64-linux-gnu.so  [.] <alloc::vec::Vec<multidouble::field::Fl<multidouble::dual::plain::Fu<multidouble::simd::backend::Avx2>, 10>>>::extend_with
+
+
+#
+# (Tip: To set sampling period of individual events use perf record -e cpu/cpu-cycles,period=100001/,cpu/branches,period=10001/ ...)
+#

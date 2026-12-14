@@ -1,0 +1,2874 @@
+ Percent |	Source code & Disassembly of _hpkernel.cpython-314-x86_64-linux-gnu.so for cycles:u (95953 samples, percent: local period)
+------------------------------------------------------------------------------------------------------------------------------------------
+         : 0       0x31f76a0 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>>:
+    0.00 :   31f76a0:        pushq   %rbp
+    0.00 :   31f76a1:        movq    %rsp, %rbp
+    0.00 :   31f76a4:        pushq   %r15
+    0.00 :   31f76a6:        pushq   %r14
+    0.00 :   31f76a8:        pushq   %r13
+    0.00 :   31f76aa:        pushq   %r12
+    0.00 :   31f76ac:        pushq   %rbx
+    0.00 :   31f76ad:        andq    $-0x20, %rsp
+    0.00 :   31f76b1:        subq    $0xfe0, %rsp
+    0.00 :   31f76b8:        movq    $0x0, (%rsp)
+    0.00 :   31f76c0:        subq    $0x1000, %rsp
+    0.00 :   31f76c7:        movq    $0x0, (%rsp)
+    0.00 :   31f76cf:        subq    $0x1000, %rsp
+    0.00 :   31f76d6:        movq    $0x0, (%rsp)
+    0.00 :   31f76de:        subq    $0x1000, %rsp
+    0.00 :   31f76e5:        movq    $0x0, (%rsp)
+    0.00 :   31f76ed:        subq    $0xfc0, %rsp
+    0.00 :   31f76f4:        testq   %rdx, %rdx
+    0.00 :   31f76f7:        je      0x31fbe12 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4772>
+    0.00 :   31f76fd:        vmovapd %xmm0, %xmm13
+    0.00 :   31f7701:        movq    (%rdi), %r8
+    0.01 :   31f7704:        vmovapd 0x100(%rsi), %ymm0
+    0.01 :   31f770c:        vmovapd 0x120(%rsi), %ymm1
+    0.00 :   31f7714:        vbroadcastsd    -0x31c9dad(%rip), %ymm2  # 0x2d970
+    0.00 :   31f771d:        vdivpd  %ymm0, %ymm2, %ymm5
+    0.00 :   31f7721:        vdivpd  %ymm1, %ymm2, %ymm6
+    0.00 :   31f7725:        vmulpd  (%rsi), %ymm5, %ymm2
+    0.00 :   31f7729:        vmulpd  0x20(%rsi), %ymm6, %ymm3
+    0.00 :   31f772e:        vxorpd  %xmm4, %xmm4, %xmm4
+    0.00 :   31f7732:        vsubpd  %ymm2, %ymm4, %ymm2
+    0.00 :   31f7736:        vsubpd  %ymm3, %ymm4, %ymm3
+    0.00 :   31f773a:        vdivpd  %ymm0, %ymm2, %ymm7
+    0.00 :   31f773e:        vdivpd  %ymm1, %ymm3, %ymm8
+    0.00 :   31f7742:        vmulpd  0x40(%rsi), %ymm5, %ymm2
+    0.00 :   31f7747:        vmulpd  0x60(%rsi), %ymm6, %ymm3
+    0.00 :   31f774c:        vsubpd  %ymm2, %ymm4, %ymm2
+    0.00 :   31f7750:        vsubpd  %ymm3, %ymm4, %ymm3
+    0.00 :   31f7754:        vdivpd  %ymm0, %ymm2, %ymm9
+    0.00 :   31f7758:        vdivpd  %ymm1, %ymm3, %ymm10
+    0.00 :   31f775c:        vmulpd  0x80(%rsi), %ymm5, %ymm2
+    0.00 :   31f7764:        vmulpd  0xa0(%rsi), %ymm6, %ymm3
+    0.00 :   31f776c:        vsubpd  %ymm2, %ymm4, %ymm2
+    0.00 :   31f7770:        vsubpd  %ymm3, %ymm4, %ymm3
+    0.00 :   31f7774:        vdivpd  %ymm0, %ymm2, %ymm11
+    0.00 :   31f7778:        vdivpd  %ymm1, %ymm3, %ymm12
+    0.00 :   31f777c:        vmulpd  0xc0(%rsi), %ymm5, %ymm2
+    0.00 :   31f7784:        vmulpd  0xe0(%rsi), %ymm6, %ymm3
+    0.00 :   31f778c:        vsubpd  %ymm2, %ymm4, %ymm2
+    0.00 :   31f7790:        vsubpd  %ymm3, %ymm4, %ymm3
+    0.00 :   31f7794:        vdivpd  %ymm0, %ymm2, %ymm2
+    0.00 :   31f7798:        vdivpd  %ymm1, %ymm3, %ymm1
+    0.00 :   31f779c:        cmpb    $0x2, 0x1428(%r8)
+    0.00 :   31f77a4:        jne     0x31f77d7 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x137>
+    0.00 :   31f77a6:        vbroadcastsd    -0x31c9d9f(%rip), %ymm0  # 0x2da10
+    0.00 :   31f77af:        vmulpd  %ymm0, %ymm5, %ymm5
+    0.00 :   31f77b3:        vmulpd  %ymm0, %ymm6, %ymm6
+    0.00 :   31f77b7:        vmulpd  %ymm0, %ymm7, %ymm7
+    0.00 :   31f77bb:        vmulpd  %ymm0, %ymm8, %ymm8
+    0.00 :   31f77bf:        vmulpd  %ymm0, %ymm9, %ymm9
+    0.00 :   31f77c3:        vmulpd  %ymm0, %ymm10, %ymm10
+    0.00 :   31f77c7:        vmulpd  %ymm0, %ymm11, %ymm11
+    0.00 :   31f77cb:        vmulpd  %ymm0, %ymm12, %ymm12
+    0.00 :   31f77cf:        vmulpd  %ymm0, %ymm2, %ymm2
+    0.00 :   31f77d3:        vmulpd  %ymm0, %ymm1, %ymm1
+    0.00 :   31f77d7:        vmovapd %ymm7, 0xe40(%rsp)
+    0.00 :   31f77e0:        vmovapd %ymm8, 0xe60(%rsp)
+    0.00 :   31f77e9:        vmovapd %ymm9, 0xe80(%rsp)
+    0.00 :   31f77f2:        vmovapd %ymm10, 0xea0(%rsp)
+    0.00 :   31f77fb:        vmovapd %ymm11, 0xec0(%rsp)
+    0.00 :   31f7804:        vmovapd %ymm12, 0xee0(%rsp)
+    0.00 :   31f780d:        vmovapd %ymm2, 0xf00(%rsp)
+    0.00 :   31f7816:        vmovapd %ymm1, 0xf20(%rsp)
+    0.00 :   31f781f:        vmovapd %ymm5, 0xf40(%rsp)
+    0.00 :   31f7828:        vmovapd %ymm6, 0xf60(%rsp)
+    0.00 :   31f7831:        movzbl  0xe91(%r8), %eax
+    0.01 :   31f7839:        cmpb    $0x2, %al
+    0.00 :   31f783b:        jne     0x31f7c7f <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x5df>
+    0.00 :   31f7841:        cmpq    $0x4, 0x10(%rcx)
+    0.00 :   31f7846:        jne     0x31fbb98 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x44f8>
+    0.00 :   31f784c:        movq    0x28(%rcx), %rdx
+    0.00 :   31f7850:        cmpq    $0xe, %rdx
+    0.00 :   31f7854:        jbe     0x31fbbb4 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4514>
+    0.00 :   31f785a:        vmovapd %ymm1, 0x9c0(%rsp)
+    0.00 :   31f7863:        vmovapd %ymm2, 0x9e0(%rsp)
+    0.00 :   31f786c:        vmovapd %ymm12, 0xa00(%rsp)
+    0.00 :   31f7875:        vmovapd %ymm11, 0xa20(%rsp)
+    0.00 :   31f787e:        vmovapd %ymm10, 0xa40(%rsp)
+    0.00 :   31f7887:        vmovapd %ymm9, 0xa60(%rsp)
+    0.00 :   31f7890:        vmovapd %ymm8, 0xa80(%rsp)
+    0.00 :   31f7899:        vmovapd %ymm7, 0xaa0(%rsp)
+    0.00 :   31f78a2:        vmovapd %ymm6, 0xac0(%rsp)
+    0.00 :   31f78ab:        vmovapd %ymm5, 0xae0(%rsp)
+    0.00 :   31f78b4:        movq    0x30(%rcx), %rbx
+    0.00 :   31f78b8:        vmovsd  0x38(%rcx), %xmm0
+    0.00 :   31f78bd:        vmovsd  %xmm0, 0x20(%rsp)
+    0.00 :   31f78c3:        vmovsd  0x48(%rcx), %xmm0
+    0.00 :   31f78c8:        vmovsd  %xmm0, 0xa0(%rsp)
+    0.00 :   31f78d1:        movq    0x8(%rcx), %r15
+    0.00 :   31f78d5:        vmovsd  0x13a0(%r8), %xmm0
+    0.00 :   31f78de:        vmovsd  %xmm0, 0x60(%rsp)
+    0.00 :   31f78e4:        vmovsd  0x13a8(%r8), %xmm0
+    0.00 :   31f78ed:        vmovsd  %xmm0, 0x80(%rsp)
+    0.00 :   31f78f6:        vmulsd  %xmm13, %xmm13, %xmm0
+    0.00 :   31f78fb:        vmovapd %xmm13, %xmm1
+    0.00 :   31f78ff:        vfmsub213sd     %xmm0, %xmm13, %xmm1
+    0.00 :   31f7904:        vxorpd  %xmm4, %xmm4, %xmm4
+    0.00 :   31f7908:        vfmadd231sd     %xmm4, %xmm13, %xmm1
+    0.00 :   31f790d:        vfmadd231sd     %xmm4, %xmm13, %xmm1
+    0.00 :   31f7912:        vaddsd  %xmm1, %xmm0, %xmm2
+    0.00 :   31f7916:        vsubsd  %xmm0, %xmm2, %xmm0
+    0.00 :   31f791a:        vsubsd  %xmm0, %xmm1, %xmm0
+    0.00 :   31f791e:        vaddsd  %xmm13, %xmm13, %xmm1
+    0.00 :   31f7923:        vmovsd  -0x31c9f83(%rip), %xmm3  # 0x2d9a8
+    0.00 :   31f792b:        vfmsub213sd     %xmm1, %xmm13, %xmm3
+    0.00 :   31f7930:        vaddsd  %xmm4, %xmm3, %xmm3
+    0.00 :   31f7934:        vaddsd  %xmm3, %xmm1, %xmm4
+    0.00 :   31f7938:        vsubsd  %xmm4, %xmm1, %xmm1
+    0.00 :   31f793c:        vaddsd  %xmm1, %xmm3, %xmm1
+    0.00 :   31f7940:        vbroadcastsd    %xmm2, %ymm2
+    0.00 :   31f7945:        vbroadcastsd    %xmm0, %ymm0
+    0.00 :   31f794a:        vbroadcastsd    %xmm4, %ymm3
+    0.00 :   31f794f:        vbroadcastsd    %xmm1, %ymm1
+    0.00 :   31f7954:        movabsq $0x3ff0000000000000, %rax
+    0.00 :   31f795e:        vmovq   %rax, %xmm4
+    0.00 :   31f7963:        vpbroadcastq    %xmm4, %ymm4
+    0.00 :   31f7968:        vmovapd %ymm2, 0xf80(%rsp)
+    0.00 :   31f7971:        vmovapd %ymm2, 0xfa0(%rsp)
+    0.00 :   31f797a:        vmovapd %ymm0, 0xfc0(%rsp)
+    0.00 :   31f7983:        vmovapd %ymm0, 0xfe0(%rsp)
+    0.00 :   31f798c:        vmovapd %ymm3, 0x1000(%rsp)
+    0.00 :   31f7995:        vmovapd %ymm3, 0x1020(%rsp)
+    0.00 :   31f799e:        vmovapd %ymm1, 0x1040(%rsp)
+    0.00 :   31f79a7:        vmovapd %ymm1, 0x1060(%rsp)
+    0.00 :   31f79b0:        vmovdqa %ymm4, 0x1080(%rsp)
+    0.00 :   31f79b9:        vmovdqa %ymm4, 0x10a0(%rsp)
+    0.00 :   31f79c2:        movq    0x20(%rcx), %r12
+    0.00 :   31f79c6:        vxorpd  %xmm0, %xmm0, %xmm0
+    0.00 :   31f79ca:        vmovapd %ymm0, 0x10c0(%rsp)
+    0.00 :   31f79d3:        vmovapd %ymm0, 0x10e0(%rsp)
+    0.00 :   31f79dc:        leaq    0x2a00(%rsp), %rdi
+    0.00 :   31f79e4:        movq    0x4aac265(%rip), %r14  # 0x7ca3c50 <_GLOBAL_OFFSET_TABLE_+0x5f8>
+    0.00 :   31f79eb:        movl    $0xc80, %edx
+    0.00 :   31f79f0:        xorl    %esi, %esi
+    0.00 :   31f79f2:        movq    %r8, 0xd0(%rsp)
+    0.00 :   31f79fa:        vmovapd %xmm13, 0x140(%rsp)
+    0.00 :   31f7a03:        vzeroupper
+    0.00 :   31f7a06:        callq   *%r14
+    0.00 :   31f7a09:        leaq    0x3680(%rsp), %rdi
+    0.00 :   31f7a11:        movl    $0xc80, %edx
+    0.00 :   31f7a16:        xorl    %esi, %esi
+    0.00 :   31f7a18:        callq   *%r14
+    0.00 :   31f7a1b:        movq    0xd0(%rsp), %r8
+    0.00 :   31f7a23:        movq    %rbx, 0x520(%rsp)
+    0.00 :   31f7a2b:        testq   %rbx, %rbx
+    0.00 :   31f7a2e:        je      0x31fbb12 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4472>
+    0.00 :   31f7a34:        vmovsd  -0x31ca0a4(%rip), %xmm6  # 0x2d998
+    0.00 :   31f7a3c:        vmovapd 0x140(%rsp), %xmm10
+    0.00 :   31f7a45:        vdivsd  %xmm10, %xmm6, %xmm0
+    0.00 :   31f7a4a:        vmulsd  %xmm0, %xmm10, %xmm1
+    0.00 :   31f7a4e:        vmovapd %xmm0, %xmm2
+    0.00 :   31f7a52:        vfmsub213sd     %xmm1, %xmm10, %xmm2
+    0.00 :   31f7a57:        vxorpd  %xmm9, %xmm9, %xmm9
+    0.00 :   31f7a5c:        vfmadd231sd     %xmm9, %xmm0, %xmm2
+    0.00 :   31f7a61:        vaddsd  %xmm2, %xmm1, %xmm3
+    0.00 :   31f7a65:        vsubsd  %xmm1, %xmm3, %xmm1
+    0.00 :   31f7a69:        vmovddup        -0x31ca0d1(%rip), %xmm7  # 0x2d9a0
+    0.00 :   31f7a71:        vxorpd  %xmm7, %xmm3, %xmm4
+    0.00 :   31f7a75:        vsubsd  %xmm2, %xmm1, %xmm1
+    0.00 :   31f7a79:        vaddsd  %xmm1, %xmm9, %xmm1
+    0.00 :   31f7a7d:        vsubsd  %xmm3, %xmm6, %xmm2
+    0.00 :   31f7a81:        vaddsd  -0x31ca0f9(%rip), %xmm2, %xmm3  # 0x2d990
+    0.00 :   31f7a89:        vsubsd  %xmm2, %xmm3, %xmm5
+    0.00 :   31f7a8d:        vaddsd  %xmm6, %xmm5, %xmm5
+    0.00 :   31f7a91:        vsubsd  %xmm3, %xmm4, %xmm3
+    0.00 :   31f7a95:        vaddsd  %xmm5, %xmm3, %xmm3
+    0.00 :   31f7a99:        vsubsd  %xmm1, %xmm1, %xmm4
+    0.00 :   31f7a9d:        vsubsd  %xmm4, %xmm9, %xmm5
+    0.00 :   31f7aa1:        vaddsd  %xmm5, %xmm4, %xmm4
+    0.00 :   31f7aa5:        vaddsd  %xmm3, %xmm1, %xmm1
+    0.00 :   31f7aa9:        vaddsd  %xmm1, %xmm2, %xmm3
+    0.00 :   31f7aad:        vsubsd  %xmm3, %xmm2, %xmm2
+    0.00 :   31f7ab1:        vaddsd  %xmm2, %xmm1, %xmm1
+    0.00 :   31f7ab5:        vaddsd  %xmm1, %xmm4, %xmm1
+    0.00 :   31f7ab9:        vaddsd  %xmm1, %xmm3, %xmm2
+    0.00 :   31f7abd:        vsubsd  %xmm2, %xmm3, %xmm3
+    0.00 :   31f7ac1:        vaddsd  %xmm3, %xmm1, %xmm1
+    0.00 :   31f7ac5:        vdivsd  %xmm10, %xmm2, %xmm3
+    0.00 :   31f7aca:        vmulsd  %xmm3, %xmm10, %xmm4
+    0.00 :   31f7ace:        vmovapd %xmm3, %xmm5
+    0.00 :   31f7ad2:        vfmsub213sd     %xmm4, %xmm10, %xmm5
+    0.00 :   31f7ad7:        vfmadd231sd     %xmm9, %xmm3, %xmm5
+    0.00 :   31f7adc:        vaddsd  %xmm5, %xmm4, %xmm6
+    0.00 :   31f7ae0:        vsubsd  %xmm4, %xmm6, %xmm4
+    0.00 :   31f7ae4:        vxorpd  %xmm7, %xmm6, %xmm7
+    0.00 :   31f7ae8:        vsubsd  %xmm5, %xmm4, %xmm4
+    0.00 :   31f7aec:        vaddsd  %xmm4, %xmm9, %xmm4
+    0.00 :   31f7af0:        vsubsd  %xmm6, %xmm2, %xmm5
+    0.00 :   31f7af4:        vsubsd  %xmm2, %xmm5, %xmm6
+    0.00 :   31f7af8:        vsubsd  %xmm5, %xmm6, %xmm8
+    0.00 :   31f7afc:        vaddsd  %xmm2, %xmm8, %xmm2
+    0.00 :   31f7b00:        vsubsd  %xmm6, %xmm7, %xmm6
+    0.00 :   31f7b04:        vaddsd  %xmm2, %xmm6, %xmm2
+    0.00 :   31f7b08:        vaddsd  %xmm4, %xmm1, %xmm6
+    0.00 :   31f7b0c:        vsubsd  %xmm1, %xmm6, %xmm7
+    0.00 :   31f7b10:        vsubsd  %xmm6, %xmm7, %xmm8
+    0.00 :   31f7b14:        vaddsd  %xmm1, %xmm8, %xmm1
+    0.00 :   31f7b18:        vsubsd  %xmm7, %xmm4, %xmm4
+    0.00 :   31f7b1c:        vaddsd  %xmm1, %xmm4, %xmm1
+    0.00 :   31f7b20:        vaddsd  %xmm2, %xmm6, %xmm2
+    0.00 :   31f7b24:        vaddsd  %xmm2, %xmm5, %xmm4
+    0.00 :   31f7b28:        vsubsd  %xmm4, %xmm5, %xmm5
+    0.00 :   31f7b2c:        vaddsd  %xmm5, %xmm2, %xmm2
+    0.00 :   31f7b30:        vaddsd  %xmm2, %xmm1, %xmm1
+    0.00 :   31f7b34:        vaddsd  %xmm1, %xmm4, %xmm1
+    0.00 :   31f7b38:        vdivsd  %xmm10, %xmm1, %xmm1
+    0.00 :   31f7b3d:        vaddsd  %xmm3, %xmm0, %xmm2
+    0.00 :   31f7b41:        vsubsd  %xmm0, %xmm2, %xmm0
+    0.00 :   31f7b45:        vsubsd  %xmm0, %xmm3, %xmm0
+    0.00 :   31f7b49:        vaddsd  %xmm1, %xmm2, %xmm3
+    0.00 :   31f7b4d:        vsubsd  %xmm2, %xmm3, %xmm4
+    0.00 :   31f7b51:        vsubsd  %xmm4, %xmm3, %xmm5
+    0.00 :   31f7b55:        vsubsd  %xmm5, %xmm2, %xmm2
+    0.00 :   31f7b59:        vsubsd  %xmm4, %xmm1, %xmm1
+    0.00 :   31f7b5d:        vaddsd  %xmm2, %xmm1, %xmm1
+    0.00 :   31f7b61:        vaddsd  %xmm0, %xmm9, %xmm2
+    0.00 :   31f7b65:        vsubsd  %xmm0, %xmm2, %xmm4
+    0.00 :   31f7b69:        vsubsd  %xmm4, %xmm2, %xmm5
+    0.00 :   31f7b6d:        vsubsd  %xmm5, %xmm0, %xmm0
+    0.00 :   31f7b71:        vsubsd  %xmm4, %xmm9, %xmm4
+    0.00 :   31f7b75:        vaddsd  %xmm0, %xmm4, %xmm0
+    0.00 :   31f7b79:        vaddsd  %xmm1, %xmm2, %xmm1
+    0.00 :   31f7b7d:        vaddsd  %xmm1, %xmm3, %xmm2
+    0.00 :   31f7b81:        vsubsd  %xmm2, %xmm3, %xmm3
+    0.00 :   31f7b85:        vaddsd  %xmm3, %xmm1, %xmm1
+    0.00 :   31f7b89:        vaddsd  %xmm1, %xmm0, %xmm0
+    0.00 :   31f7b8d:        vaddsd  %xmm0, %xmm2, %xmm1
+    0.00 :   31f7b91:        vmovsd  %xmm1, 0x518(%rsp)
+    0.00 :   31f7b9a:        vsubsd  %xmm1, %xmm2, %xmm1
+    0.00 :   31f7b9e:        vaddsd  %xmm1, %xmm0, %xmm0
+    0.00 :   31f7ba2:        vmovsd  %xmm0, 0x510(%rsp)
+    0.00 :   31f7bab:        vmovsd  -0x31ca223(%rip), %xmm4  # 0x2d990
+    0.00 :   31f7bb3:        vmovsd  0x60(%rsp), %xmm3
+    0.00 :   31f7bb9:        vaddsd  %xmm4, %xmm3, %xmm0
+    0.00 :   31f7bbd:        vsubsd  %xmm3, %xmm0, %xmm1
+    0.00 :   31f7bc1:        vsubsd  %xmm1, %xmm0, %xmm2
+    0.00 :   31f7bc5:        vsubsd  %xmm2, %xmm3, %xmm2
+    0.00 :   31f7bc9:        vmovsd  0x80(%rsp), %xmm5
+    0.00 :   31f7bd2:        vaddsd  %xmm5, %xmm9, %xmm3
+    0.00 :   31f7bd6:        vsubsd  %xmm1, %xmm4, %xmm1
+    0.00 :   31f7bda:        vaddsd  %xmm2, %xmm1, %xmm1
+    0.00 :   31f7bde:        vaddsd  %xmm1, %xmm3, %xmm1
+    0.00 :   31f7be2:        vsubsd  %xmm5, %xmm3, %xmm2
+    0.00 :   31f7be6:        vsubsd  %xmm2, %xmm3, %xmm3
+    0.00 :   31f7bea:        vsubsd  %xmm3, %xmm5, %xmm3
+    0.00 :   31f7bee:        vsubsd  %xmm2, %xmm9, %xmm2
+    0.00 :   31f7bf2:        vaddsd  %xmm3, %xmm2, %xmm2
+    0.00 :   31f7bf6:        vaddsd  %xmm1, %xmm0, %xmm3
+    0.00 :   31f7bfa:        vsubsd  %xmm3, %xmm0, %xmm0
+    0.00 :   31f7bfe:        vaddsd  %xmm0, %xmm1, %xmm0
+    0.00 :   31f7c02:        vbroadcastsd    %xmm10, %ymm1
+    0.00 :   31f7c07:        vmovapd %ymm1, 0xb20(%rsp)
+    0.00 :   31f7c10:        vaddsd  %xmm0, %xmm2, %xmm0
+    0.00 :   31f7c14:        vaddsd  %xmm0, %xmm3, %xmm0
+    0.00 :   31f7c18:        vbroadcastsd    %xmm0, %ymm2
+    0.00 :   31f7c1d:        vcmpeqsd        0xa0(%rsp), %xmm9, %xmm0
+    0.00 :   31f7c27:        vcmpeqsd        0x20(%rsp), %xmm9, %xmm1
+    0.00 :   31f7c2e:        vandpd  %xmm0, %xmm1, %xmm0
+    0.00 :   31f7c32:        vmovss  %xmm0, 0x5c(%rsp)
+    0.00 :   31f7c38:        movl    $0x1, %r13d
+    0.00 :   31f7c3e:        movl    $0x120, %eax
+    0.00 :   31f7c43:        movq    %rax, 0x1b0(%rsp)
+    0.00 :   31f7c4b:        movq    $0x0, 0x1a8(%rsp)
+    0.00 :   31f7c57:        leaq    0x1100(%rsp), %rax
+    0.00 :   31f7c5f:        xorl    %edi, %edi
+    0.00 :   31f7c61:        movq    %r15, 0x1c8(%rsp)
+    0.00 :   31f7c69:        movq    %r12, 0xe0(%rsp)
+    0.00 :   31f7c71:        vmovapd %ymm2, 0x340(%rsp)
+    0.00 :   31f7c7a:        jmp     0x31f7d11 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x671>
+    0.00 :   31f7c7f:        vmovsd  0xe80(%r8), %xmm0
+    0.00 :   31f7c88:        cmpb    $0x1, %al
+    0.00 :   31f7c8a:        jne     0x31fbad6 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4436>
+    0.00 :   31f7c90:        cmpb    $0x2, 0xe90(%r8)
+    0.00 :   31f7c98:        je      0x31fbad6 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4436>
+    0.00 :   31f7c9e:        vucomisd        %xmm0, %xmm13
+    0.00 :   31f7ca2:        jbe     0x31f7841 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x1a1>
+    0.00 :   31f7ca8:        vmovsd  0xe88(%r8), %xmm0
+    0.00 :   31f7cb1:        vucomisd        %xmm13, %xmm0
+    0.00 :   31f7cb6:        jb      0x31f7841 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x1a1>
+    0.00 :   31f7cbc:        jmp     0x31fbaf4 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4454>
+    0.00 :   31f7cc1:        movl    $0x1, %ecx
+    0.00 :   31f7cc6:        vmovq   %rcx, %xmm0
+    0.00 :   31f7ccb:        vblendpd        $0xe, 0xc80(%rax), %ymm0, %ymm0
+    0.00 :   31f7cd5:        vmovapd %ymm0, 0xc80(%rax)
+    0.00 :   31f7cdd:        nopl    (%rax)
+    0.01 :   31f7ce0:        incq    %r13
+    0.00 :   31f7ce3:        addq    $0xc80, 0x1b0(%rsp)
+    0.00 :   31f7cef:        addq    $0xc80, 0x1a8(%rsp)
+    0.00 :   31f7cfb:        cmpq    0x520(%rsp), %rdi
+    0.00 :   31f7d03:        leaq    0x1100(%rsp), %rax
+    0.00 :   31f7d0b:        je      0x31fbb12 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4472>
+    0.00 :   31f7d11:        movq    %rdi, %r14
+    0.00 :   31f7d14:        vmovq   %rdi, %xmm0
+    0.00 :   31f7d19:        vpunpckldq      -0x31c9521(%rip), %xmm0, %xmm0  # 0x2e800
+    0.06 :   31f7d21:        vsubpd  -0x31c9519(%rip), %xmm0, %xmm0  # 0x2e810
+    0.01 :   31f7d29:        movq    0x10(%r15), %rsi
+    0.00 :   31f7d2d:        cmpq    %rsi, %rdi
+    0.00 :   31f7d30:        jae     0x31fbda1 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4701>
+    0.00 :   31f7d36:        vmovapd %xmm0, 0x20(%rsp)
+    0.00 :   31f7d3c:        cmpb    $0x1, 0x1428(%r8)
+    0.02 :   31f7d44:        jne     0x31f7d60 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x6c0>
+    0.00 :   31f7d46:        movl    $0xc80, %edx
+    0.00 :   31f7d4b:        movq    %rax, %rdi
+    0.00 :   31f7d4e:        xorl    %esi, %esi
+    0.00 :   31f7d50:        vzeroupper
+    0.00 :   31f7d53:        callq   *0x4aabef7(%rip)  # 0x7ca3c50 <_GLOBAL_OFFSET_TABLE_+0x5f8>
+    0.00 :   31f7d59:        jmp     0x31f7f39 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x899>
+    0.00 :   31f7d5e:        nop
+    0.00 :   31f7d60:        imulq   $0xc80, %r14, %rdx
+    0.01 :   31f7d67:        addq    0x8(%r15), %rdx
+    0.00 :   31f7d6b:        leaq    0x1d80(%rsp), %rdi
+    0.00 :   31f7d73:        movq    %r8, %rsi
+    0.00 :   31f7d76:        movq    %rax, %rbx
+    0.00 :   31f7d79:        vzeroupper
+    0.00 :   31f7d7c:        callq   0x3273ed0 <<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4> as multidouble::field::MatLane>::dmat_apply::<10>>
+    0.00 :   31f7d81:        movl    $0xc80, %edx
+    0.00 :   31f7d86:        movq    %rbx, %rdi
+    0.00 :   31f7d89:        leaq    0x1d80(%rsp), %rsi
+    0.00 :   31f7d91:        callq   *0x4aaba49(%rip)  # 0x7ca37e0 <_GLOBAL_OFFSET_TABLE_+0x188>
+    0.00 :   31f7d97:        movl    $0x120, %eax
+    0.00 :   31f7d9c:        vmovapd 0xae0(%rsp), %ymm3
+    0.03 :   31f7da5:        vmovapd 0xac0(%rsp), %ymm4
+    0.01 :   31f7dae:        vmovapd 0xaa0(%rsp), %ymm5
+    0.00 :   31f7db7:        vmovapd 0xa80(%rsp), %ymm6
+    0.00 :   31f7dc0:        vmovapd 0xa60(%rsp), %ymm7
+    0.00 :   31f7dc9:        vmovapd 0xa40(%rsp), %ymm8
+    0.00 :   31f7dd2:        vmovapd 0xa20(%rsp), %ymm9
+    0.00 :   31f7ddb:        vmovapd 0xa00(%rsp), %ymm10
+    0.00 :   31f7de4:        vmovapd 0x9e0(%rsp), %ymm11
+    0.00 :   31f7ded:        vmovapd 0x9c0(%rsp), %ymm12
+    0.00 :   31f7df6:        nopw    %cs:(%rax,%rax)
+    0.00 :   31f7e00:        vmulpd  0x1c60(%rsp,%rax), %ymm3, %ymm1
+    0.01 :   31f7e09:        vmovapd 0x1d60(%rsp,%rax), %ymm0
+    0.00 :   31f7e12:        vmulpd  0x1c80(%rsp,%rax), %ymm4, %ymm2
+    0.00 :   31f7e1b:        vfmadd231pd     %ymm5, %ymm0, %ymm1
+    0.02 :   31f7e20:        vmovapd %ymm1, 0xfe0(%rsp,%rax)
+    0.00 :   31f7e29:        vmovapd 0x1d80(%rsp,%rax), %ymm1
+    0.00 :   31f7e32:        vfmadd231pd     %ymm6, %ymm1, %ymm2
+    0.00 :   31f7e37:        vmovapd %ymm2, 0x1000(%rsp,%rax)
+    0.01 :   31f7e40:        vmulpd  0x1ca0(%rsp,%rax), %ymm3, %ymm2
+    0.01 :   31f7e49:        vfmadd231pd     %ymm7, %ymm0, %ymm2
+    0.01 :   31f7e4e:        vmovapd %ymm2, 0x1020(%rsp,%rax)
+    0.01 :   31f7e57:        vmulpd  0x1cc0(%rsp,%rax), %ymm4, %ymm2
+    0.00 :   31f7e60:        vfmadd231pd     %ymm8, %ymm1, %ymm2
+    0.00 :   31f7e65:        vmovapd %ymm2, 0x1040(%rsp,%rax)
+    0.01 :   31f7e6e:        vmulpd  0x1ce0(%rsp,%rax), %ymm3, %ymm2
+    0.00 :   31f7e77:        vfmadd231pd     %ymm9, %ymm0, %ymm2
+    0.01 :   31f7e7c:        vmovapd %ymm2, 0x1060(%rsp,%rax)
+    0.00 :   31f7e85:        vmulpd  0x1d00(%rsp,%rax), %ymm4, %ymm2
+    0.00 :   31f7e8e:        vfmadd231pd     %ymm10, %ymm1, %ymm2
+    0.01 :   31f7e93:        vmovapd %ymm2, 0x1080(%rsp,%rax)
+    0.01 :   31f7e9c:        vmulpd  0x1d20(%rsp,%rax), %ymm3, %ymm2
+    0.00 :   31f7ea5:        vfmadd231pd     %ymm11, %ymm0, %ymm2
+    0.01 :   31f7eaa:        vmovapd %ymm2, 0x10a0(%rsp,%rax)
+    0.01 :   31f7eb3:        vmulpd  0x1d40(%rsp,%rax), %ymm4, %ymm2
+    0.00 :   31f7ebc:        vfmadd231pd     %ymm12, %ymm1, %ymm2
+    0.01 :   31f7ec1:        vmovapd %ymm2, 0x10c0(%rsp,%rax)
+    0.01 :   31f7eca:        vmulpd  %ymm0, %ymm3, %ymm0
+    0.01 :   31f7ece:        vmovapd %ymm0, 0x10e0(%rsp,%rax)
+    0.00 :   31f7ed7:        vmulpd  %ymm1, %ymm4, %ymm0
+    0.00 :   31f7edb:        vmovapd %ymm0, 0x1100(%rsp,%rax)
+    0.01 :   31f7ee4:        addq    $0x140, %rax
+    0.00 :   31f7eea:        cmpq    $0xda0, %rax
+    0.00 :   31f7ef0:        jne     0x31f7e00 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x760>
+    0.00 :   31f7ef6:        movl    $0xc80, %edx
+    0.00 :   31f7efb:        leaq    0x4300(%rsp), %rdi
+    0.00 :   31f7f03:        leaq    0x1100(%rsp), %rsi
+    0.00 :   31f7f0b:        movq    0x4aab8ce(%rip), %rbx  # 0x7ca37e0 <_GLOBAL_OFFSET_TABLE_+0x188>
+    0.00 :   31f7f12:        vzeroupper
+    0.00 :   31f7f15:        callq   *%rbx
+    0.00 :   31f7f17:        testb   $0x1, 0x5c(%rsp)
+    0.01 :   31f7f1c:        je      0x31fbdd4 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4734>
+    0.00 :   31f7f22:        movl    $0xc80, %edx
+    0.00 :   31f7f27:        leaq    0x1100(%rsp), %rdi
+    0.00 :   31f7f2f:        leaq    0x4300(%rsp), %rsi
+    0.00 :   31f7f37:        callq   *%rbx
+    0.00 :   31f7f39:        movq    0x70(%r12), %rsi
+    0.03 :   31f7f3e:        cmpq    %rsi, %r14
+    0.00 :   31f7f41:        jae     0x31fbdb4 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4714>
+    0.00 :   31f7f47:        imulq   $0xc80, %r14, %rbx
+    0.00 :   31f7f4e:        movq    0x68(%r12), %rdi
+    0.00 :   31f7f53:        addq    %rbx, %rdi
+    0.00 :   31f7f56:        movl    $0xc80, %edx
+    0.00 :   31f7f5b:        leaq    0x1100(%rsp), %rsi
+    0.00 :   31f7f63:        callq   *0x4aab877(%rip)  # 0x7ca37e0 <_GLOBAL_OFFSET_TABLE_+0x188>
+    0.00 :   31f7f69:        movq    0x28(%r15), %rsi
+    0.07 :   31f7f6d:        cmpq    %rsi, %r14
+    0.00 :   31f7f70:        jae     0x31fbdc4 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4724>
+    0.00 :   31f7f76:        movq    0xd0(%rsp), %rsi
+    0.02 :   31f7f7e:        cmpb    $0x1, 0x1428(%rsi)
+    0.07 :   31f7f85:        movq    %rbx, 0xd8(%rsp)
+    0.00 :   31f7f8d:        jne     0x31f7fb0 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x910>
+    0.00 :   31f7f8f:        movl    $0xc80, %edx
+    0.00 :   31f7f94:        leaq    0x1100(%rsp), %rdi
+    0.00 :   31f7f9c:        xorl    %esi, %esi
+    0.00 :   31f7f9e:        callq   *0x4aabcac(%rip)  # 0x7ca3c50 <_GLOBAL_OFFSET_TABLE_+0x5f8>
+    0.00 :   31f7fa4:        jmp     0x31f8181 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0xae1>
+    0.00 :   31f7fa9:        nopl    (%rax)
+    0.00 :   31f7fb0:        movq    0x20(%r15), %rdx
+    0.00 :   31f7fb4:        addq    %rbx, %rdx
+    0.00 :   31f7fb7:        leaq    0x1d80(%rsp), %rbx
+    0.00 :   31f7fbf:        movq    %rbx, %rdi
+    0.00 :   31f7fc2:        callq   0x3273ed0 <<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4> as multidouble::field::MatLane>::dmat_apply::<10>>
+    0.00 :   31f7fc7:        movl    $0xc80, %edx
+    0.00 :   31f7fcc:        leaq    0x1100(%rsp), %rdi
+    0.00 :   31f7fd4:        movq    %rbx, %rsi
+    0.00 :   31f7fd7:        callq   *0x4aab803(%rip)  # 0x7ca37e0 <_GLOBAL_OFFSET_TABLE_+0x188>
+    0.00 :   31f7fdd:        movl    $0x120, %eax
+    0.00 :   31f7fe2:        vmovapd 0xae0(%rsp), %ymm3
+    0.01 :   31f7feb:        vmovapd 0xac0(%rsp), %ymm4
+    0.00 :   31f7ff4:        vmovapd 0xaa0(%rsp), %ymm5
+    0.01 :   31f7ffd:        vmovapd 0xa80(%rsp), %ymm6
+    0.00 :   31f8006:        vmovapd 0xa60(%rsp), %ymm7
+    0.00 :   31f800f:        vmovapd 0xa40(%rsp), %ymm8
+    0.00 :   31f8018:        vmovapd 0xa20(%rsp), %ymm9
+    0.00 :   31f8021:        vmovapd 0xa00(%rsp), %ymm10
+    0.00 :   31f802a:        vmovapd 0x9e0(%rsp), %ymm11
+    0.00 :   31f8033:        vmovapd 0x9c0(%rsp), %ymm12
+    0.00 :   31f803c:        nopl    (%rax)
+    0.00 :   31f8040:        vmulpd  0x1c60(%rsp,%rax), %ymm3, %ymm1
+    0.01 :   31f8049:        vmovapd 0x1d60(%rsp,%rax), %ymm0
+    0.01 :   31f8052:        vmulpd  0x1c80(%rsp,%rax), %ymm4, %ymm2
+    0.01 :   31f805b:        vfmadd231pd     %ymm5, %ymm0, %ymm1
+    0.01 :   31f8060:        vmovapd %ymm1, 0xfe0(%rsp,%rax)
+    0.00 :   31f8069:        vmovapd 0x1d80(%rsp,%rax), %ymm1
+    0.00 :   31f8072:        vfmadd231pd     %ymm6, %ymm1, %ymm2
+    0.00 :   31f8077:        vmovapd %ymm2, 0x1000(%rsp,%rax)
+    0.01 :   31f8080:        vmulpd  0x1ca0(%rsp,%rax), %ymm3, %ymm2
+    0.00 :   31f8089:        vfmadd231pd     %ymm7, %ymm0, %ymm2
+    0.01 :   31f808e:        vmovapd %ymm2, 0x1020(%rsp,%rax)
+    0.01 :   31f8097:        vmulpd  0x1cc0(%rsp,%rax), %ymm4, %ymm2
+    0.00 :   31f80a0:        vfmadd231pd     %ymm8, %ymm1, %ymm2
+    0.01 :   31f80a5:        vmovapd %ymm2, 0x1040(%rsp,%rax)
+    0.01 :   31f80ae:        vmulpd  0x1ce0(%rsp,%rax), %ymm3, %ymm2
+    0.00 :   31f80b7:        vfmadd231pd     %ymm9, %ymm0, %ymm2
+    0.01 :   31f80bc:        vmovapd %ymm2, 0x1060(%rsp,%rax)
+    0.01 :   31f80c5:        vmulpd  0x1d00(%rsp,%rax), %ymm4, %ymm2
+    0.00 :   31f80ce:        vfmadd231pd     %ymm10, %ymm1, %ymm2
+    0.01 :   31f80d3:        vmovapd %ymm2, 0x1080(%rsp,%rax)
+    0.00 :   31f80dc:        vmulpd  0x1d20(%rsp,%rax), %ymm3, %ymm2
+    0.00 :   31f80e5:        vfmadd231pd     %ymm11, %ymm0, %ymm2
+    0.01 :   31f80ea:        vmovapd %ymm2, 0x10a0(%rsp,%rax)
+    0.01 :   31f80f3:        vmulpd  0x1d40(%rsp,%rax), %ymm4, %ymm2
+    0.00 :   31f80fc:        vfmadd231pd     %ymm12, %ymm1, %ymm2
+    0.01 :   31f8101:        vmovapd %ymm2, 0x10c0(%rsp,%rax)
+    0.01 :   31f810a:        vmulpd  %ymm0, %ymm3, %ymm0
+    0.00 :   31f810e:        vmovapd %ymm0, 0x10e0(%rsp,%rax)
+    0.00 :   31f8117:        vmulpd  %ymm1, %ymm4, %ymm0
+    0.00 :   31f811b:        vmovapd %ymm0, 0x1100(%rsp,%rax)
+    0.01 :   31f8124:        addq    $0x140, %rax
+    0.00 :   31f812a:        cmpq    $0xda0, %rax
+    0.00 :   31f8130:        jne     0x31f8040 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x9a0>
+    0.00 :   31f8136:        movl    $0xc80, %edx
+    0.00 :   31f813b:        leaq    0x4300(%rsp), %rdi
+    0.00 :   31f8143:        leaq    0x1100(%rsp), %rsi
+    0.00 :   31f814b:        movq    0x4aab68e(%rip), %rbx  # 0x7ca37e0 <_GLOBAL_OFFSET_TABLE_+0x188>
+    0.00 :   31f8152:        vzeroupper
+    0.00 :   31f8155:        callq   *%rbx
+    0.00 :   31f8157:        testb   $0x1, 0x5c(%rsp)
+    0.00 :   31f815c:        je      0x31fbdd4 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4734>
+    0.00 :   31f8162:        movl    $0xc80, %edx
+    0.00 :   31f8167:        leaq    0x1100(%rsp), %rdi
+    0.00 :   31f816f:        leaq    0x4300(%rsp), %rsi
+    0.00 :   31f8177:        callq   *%rbx
+    0.00 :   31f8179:        movq    0xd8(%rsp), %rbx
+    0.00 :   31f8181:        movq    0x88(%r12), %rsi
+    0.02 :   31f8189:        cmpq    %rsi, %r14
+    0.00 :   31f818c:        vmovapd 0x20(%rsp), %xmm1
+    0.00 :   31f8192:        jae     0x31fbded <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x474d>
+    0.00 :   31f8198:        movq    %r14, %rcx
+    0.00 :   31f819b:        shrq    %rcx
+    0.00 :   31f819e:        movq    %rcx, 0x1c0(%rsp)
+    0.00 :   31f81a6:        movl    %r14d, %eax
+    0.00 :   31f81a9:        andl    $0x1, %eax
+    0.00 :   31f81ac:        addq    %rcx, %rax
+    0.00 :   31f81af:        negq    %rax
+    0.00 :   31f81b2:        movq    %rax, 0x1b8(%rsp)
+    0.00 :   31f81ba:        vshufpd $0x1, %xmm1, %xmm1, %xmm0
+    0.00 :   31f81bf:        vaddsd  %xmm1, %xmm0, %xmm0
+    0.00 :   31f81c3:        vmovapd %xmm0, 0x20(%rsp)
+    0.00 :   31f81c9:        movq    0x80(%r12), %rdi
+    0.00 :   31f81d1:        addq    %rbx, %rdi
+    0.00 :   31f81d4:        movl    $0xc80, %edx
+    0.00 :   31f81d9:        leaq    0x1100(%rsp), %rsi
+    0.00 :   31f81e1:        callq   *0x4aab5f9(%rip)  # 0x7ca37e0 <_GLOBAL_OFFSET_TABLE_+0x188>
+    0.00 :   31f81e7:        movq    0x1c0(%rsp), %r10
+    0.00 :   31f81ef:        leaq    0x1(%r14), %rax
+    0.00 :   31f81f3:        vmovq   %rax, %xmm0
+    0.00 :   31f81f8:        vpunpckldq      -0x31c9a00(%rip), %xmm0, %xmm0  # 0x2e800
+    0.09 :   31f8200:        vsubpd  -0x31c99f8(%rip), %xmm0, %xmm0  # 0x2e810
+    0.00 :   31f8208:        vshufpd $0x1, %xmm0, %xmm0, %xmm1
+    0.00 :   31f820d:        vaddsd  %xmm0, %xmm1, %xmm1
+    0.00 :   31f8211:        vmovsd  -0x31ca881(%rip), %xmm7  # 0x2d998
+    0.04 :   31f8219:        vdivsd  %xmm1, %xmm7, %xmm0
+    0.01 :   31f821d:        vmulsd  %xmm1, %xmm0, %xmm2
+    0.01 :   31f8221:        vmovapd %xmm0, %xmm3
+    0.00 :   31f8225:        vfmsub213sd     %xmm2, %xmm1, %xmm3
+    0.00 :   31f822a:        vxorpd  %xmm10, %xmm10, %xmm10
+    0.00 :   31f822f:        vfmadd231sd     %xmm10, %xmm0, %xmm3
+    0.00 :   31f8234:        vaddsd  %xmm3, %xmm2, %xmm4
+    0.00 :   31f8238:        vsubsd  %xmm2, %xmm4, %xmm2
+    0.01 :   31f823c:        vmovddup        -0x31ca8a4(%rip), %xmm8  # 0x2d9a0
+    0.00 :   31f8244:        vxorpd  %xmm4, %xmm8, %xmm5
+    0.00 :   31f8248:        vsubsd  %xmm3, %xmm2, %xmm2
+    0.00 :   31f824c:        vsubsd  %xmm4, %xmm7, %xmm3
+    0.00 :   31f8250:        vaddsd  -0x31ca8c8(%rip), %xmm3, %xmm4  # 0x2d990
+    0.00 :   31f8258:        vsubsd  %xmm3, %xmm4, %xmm6
+    0.00 :   31f825c:        vaddsd  %xmm7, %xmm6, %xmm6
+    0.00 :   31f8260:        vsubsd  %xmm4, %xmm5, %xmm4
+    0.00 :   31f8264:        vaddsd  %xmm6, %xmm4, %xmm4
+    0.00 :   31f8268:        vsubsd  %xmm2, %xmm2, %xmm5
+    0.00 :   31f826c:        vsubsd  %xmm5, %xmm10, %xmm6
+    0.00 :   31f8270:        vaddsd  %xmm6, %xmm5, %xmm5
+    0.00 :   31f8274:        vaddsd  %xmm4, %xmm2, %xmm2
+    0.00 :   31f8278:        vaddsd  %xmm2, %xmm3, %xmm4
+    0.00 :   31f827c:        vsubsd  %xmm4, %xmm3, %xmm3
+    0.00 :   31f8280:        vaddsd  %xmm3, %xmm2, %xmm2
+    0.00 :   31f8284:        vaddsd  %xmm2, %xmm5, %xmm2
+    0.01 :   31f8288:        vaddsd  %xmm2, %xmm4, %xmm3
+    0.00 :   31f828c:        vsubsd  %xmm3, %xmm4, %xmm4
+    0.00 :   31f8290:        vaddsd  %xmm4, %xmm2, %xmm2
+    0.00 :   31f8294:        vdivsd  %xmm1, %xmm3, %xmm4
+    0.00 :   31f8298:        vmulsd  %xmm1, %xmm4, %xmm5
+    0.00 :   31f829c:        vmovapd %xmm4, %xmm6
+    0.00 :   31f82a0:        vfmsub213sd     %xmm5, %xmm1, %xmm6
+    0.00 :   31f82a5:        vfmadd231sd     %xmm10, %xmm4, %xmm6
+    0.00 :   31f82aa:        vaddsd  %xmm6, %xmm5, %xmm7
+    0.01 :   31f82ae:        vsubsd  %xmm5, %xmm7, %xmm5
+    0.00 :   31f82b2:        vxorpd  %xmm7, %xmm8, %xmm8
+    0.00 :   31f82b6:        vsubsd  %xmm6, %xmm5, %xmm5
+    0.00 :   31f82ba:        vaddsd  %xmm5, %xmm10, %xmm5
+    0.00 :   31f82be:        vsubsd  %xmm7, %xmm3, %xmm6
+    0.00 :   31f82c2:        vsubsd  %xmm3, %xmm6, %xmm7
+    0.00 :   31f82c6:        vsubsd  %xmm6, %xmm7, %xmm9
+    0.00 :   31f82ca:        vaddsd  %xmm3, %xmm9, %xmm3
+    0.00 :   31f82ce:        vsubsd  %xmm7, %xmm8, %xmm7
+    0.00 :   31f82d2:        vaddsd  %xmm3, %xmm7, %xmm3
+    0.01 :   31f82d6:        vaddsd  %xmm5, %xmm2, %xmm7
+    0.00 :   31f82da:        vsubsd  %xmm2, %xmm7, %xmm8
+    0.00 :   31f82de:        vsubsd  %xmm7, %xmm8, %xmm9
+    0.00 :   31f82e2:        vaddsd  %xmm2, %xmm9, %xmm2
+    0.00 :   31f82e6:        vsubsd  %xmm8, %xmm5, %xmm5
+    0.00 :   31f82eb:        vaddsd  %xmm2, %xmm5, %xmm2
+    0.00 :   31f82ef:        vaddsd  %xmm3, %xmm7, %xmm3
+    0.00 :   31f82f3:        vaddsd  %xmm3, %xmm6, %xmm5
+    0.00 :   31f82f7:        vsubsd  %xmm5, %xmm6, %xmm6
+    0.00 :   31f82fb:        vaddsd  %xmm6, %xmm3, %xmm3
+    0.00 :   31f82ff:        vaddsd  %xmm3, %xmm2, %xmm2
+    0.00 :   31f8303:        vaddsd  %xmm2, %xmm5, %xmm2
+    0.01 :   31f8307:        vdivsd  %xmm1, %xmm2, %xmm1
+    0.01 :   31f830b:        vaddsd  %xmm4, %xmm0, %xmm2
+    0.00 :   31f830f:        vsubsd  %xmm0, %xmm2, %xmm0
+    0.00 :   31f8313:        vsubsd  %xmm0, %xmm4, %xmm0
+    0.00 :   31f8317:        vaddsd  %xmm1, %xmm2, %xmm3
+    0.00 :   31f831b:        vsubsd  %xmm2, %xmm3, %xmm4
+    0.00 :   31f831f:        vsubsd  %xmm3, %xmm4, %xmm5
+    0.00 :   31f8323:        vaddsd  %xmm5, %xmm2, %xmm2
+    0.00 :   31f8327:        vsubsd  %xmm4, %xmm1, %xmm1
+    0.00 :   31f832b:        vaddsd  %xmm2, %xmm1, %xmm1
+    0.00 :   31f832f:        vaddsd  %xmm0, %xmm10, %xmm2
+    0.00 :   31f8333:        vsubsd  %xmm0, %xmm2, %xmm4
+    0.00 :   31f8337:        vsubsd  %xmm4, %xmm2, %xmm5
+    0.00 :   31f833b:        vsubsd  %xmm5, %xmm0, %xmm0
+    0.00 :   31f833f:        vsubsd  %xmm4, %xmm10, %xmm4
+    0.00 :   31f8343:        vaddsd  %xmm0, %xmm4, %xmm0
+    0.00 :   31f8347:        vaddsd  %xmm1, %xmm2, %xmm1
+    0.00 :   31f834b:        vaddsd  %xmm1, %xmm3, %xmm2
+    0.01 :   31f834f:        vsubsd  %xmm2, %xmm3, %xmm3
+    0.00 :   31f8353:        vaddsd  %xmm3, %xmm1, %xmm1
+    0.00 :   31f8357:        vaddsd  %xmm1, %xmm0, %xmm0
+    0.00 :   31f835b:        vaddsd  %xmm0, %xmm2, %xmm1
+    0.00 :   31f835f:        vsubsd  %xmm1, %xmm2, %xmm2
+    0.01 :   31f8363:        vaddsd  %xmm2, %xmm0, %xmm0
+    0.00 :   31f8367:        vmovsd  0x518(%rsp), %xmm4
+    0.04 :   31f8370:        vmulsd  %xmm1, %xmm4, %xmm2
+    0.00 :   31f8374:        vmovapd %xmm1, %xmm3
+    0.00 :   31f8378:        vfmsub213sd     %xmm2, %xmm4, %xmm3
+    0.00 :   31f837d:        vfmadd231sd     %xmm0, %xmm4, %xmm3
+    0.00 :   31f8382:        vfmadd231sd     0x510(%rsp), %xmm1, %xmm3
+    0.01 :   31f838c:        vaddsd  %xmm3, %xmm2, %xmm0
+    0.00 :   31f8390:        vbroadcastsd    %xmm0, %ymm0
+    0.00 :   31f8395:        vmovapd %ymm0, 0xb60(%rsp)
+    0.00 :   31f839e:        vbroadcastsd    %xmm1, %ymm0
+    0.00 :   31f83a3:        vmovapd %ymm0, 0xb80(%rsp)
+    0.00 :   31f83ac:        movl    %r14d, %eax
+    0.00 :   31f83af:        andl    $0x1, %eax
+    0.00 :   31f83b2:        movq    %rax, 0xf0(%rsp)
+    0.00 :   31f83ba:        addq    %r10, %rax
+    0.00 :   31f83bd:        movq    %rax, 0xf8(%rsp)
+    0.00 :   31f83c5:        vbroadcastsd    0x20(%rsp), %ymm0
+    0.00 :   31f83cc:        vmovapd %ymm0, 0xb40(%rsp)
+    0.00 :   31f83d5:        movq    %r14, %rax
+    0.00 :   31f83d8:        shlq    $0x7, %rax
+    0.00 :   31f83dc:        addq    %rsp, %rax
+    0.00 :   31f83df:        addq    $0xf80, %rax
+    0.00 :   31f83e5:        movq    %rax, 0x528(%rsp)
+    0.00 :   31f83ed:        movl    $0x120, %eax
+    0.00 :   31f83f2:        movq    %rax, 0x18(%rsp)
+    0.00 :   31f83f7:        movl    $0xda0, %eax
+    0.00 :   31f83fc:        movq    %rax, 0xe8(%rsp)
+    0.00 :   31f8404:        movq    0x1a8(%rsp), %rax
+    0.00 :   31f840c:        movq    %rax, 0x1d8(%rsp)
+    0.00 :   31f8414:        movq    $0x0, 0x1d0(%rsp)
+    0.00 :   31f8420:        movq    0x1b0(%rsp), %rax
+    0.00 :   31f8428:        movq    %rax, 0x10(%rsp)
+    0.00 :   31f842d:        movq    $0x0, 0x300(%rsp)
+    0.00 :   31f8439:        nopl    (%rax)
+    0.01 :   31f8440:        movq    0x38(%r15), %rax
+    0.04 :   31f8444:        movq    0x40(%r15), %rsi
+    0.04 :   31f8448:        cmpq    $0x0, 0xf8(%rsp)
+    0.01 :   31f8451:        je      0x31f8580 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0xee0>
+    0.00 :   31f8457:        movq    0x10(%rsp), %rcx
+    0.00 :   31f845c:        addq    %rax, %rcx
+    0.00 :   31f845f:        movq    0x18(%rsp), %rdx
+    0.00 :   31f8464:        addq    %rax, %rdx
+    0.00 :   31f8467:        vxorpd  %xmm2, %xmm2, %xmm2
+    0.00 :   31f846b:        xorl    %r8d, %r8d
+    0.00 :   31f846e:        vxorpd  %xmm0, %xmm0, %xmm0
+    0.01 :   31f8472:        vxorpd  %xmm9, %xmm9, %xmm9
+    0.00 :   31f8477:        vxorpd  %xmm5, %xmm5, %xmm5
+    0.00 :   31f847b:        vxorpd  %xmm8, %xmm8, %xmm8
+    0.00 :   31f8480:        vxorpd  %xmm4, %xmm4, %xmm4
+    0.00 :   31f8484:        vxorpd  %xmm7, %xmm7, %xmm7
+    0.00 :   31f8488:        vxorpd  %xmm3, %xmm3, %xmm3
+    0.00 :   31f848c:        vxorpd  %xmm6, %xmm6, %xmm6
+    0.00 :   31f8490:        vxorpd  %xmm1, %xmm1, %xmm1
+    0.00 :   31f8494:        movq    0x1b8(%rsp), %r11
+    0.01 :   31f849c:        nopl    (%rax)
+    0.00 :   31f84a0:        movq    %rsi, %rdi
+    0.02 :   31f84a3:        addq    %r8, %rdi
+    0.00 :   31f84a6:        je      0x31fbb24 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4484>
+    0.04 :   31f84ac:        leaq    (%r14,%r8), %rdi
+    0.00 :   31f84b0:        cmpq    %rsi, %rdi
+    0.00 :   31f84b3:        jae     0x31fbb37 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4497>
+    0.00 :   31f84b9:        vmovapd -0x20(%rdx), %ymm11
+    1.00 :   31f84be:        vmovapd (%rdx), %ymm10
+    0.45 :   31f84c2:        vmovapd -0x20(%rcx), %ymm13
+    0.61 :   31f84c7:        vmovapd (%rcx), %ymm12
+    0.30 :   31f84cb:        vfmadd231pd     -0x120(%rdx), %ymm13, %ymm9
+    0.49 :   31f84d4:        vfmadd231pd     -0x100(%rdx), %ymm12, %ymm5
+    0.28 :   31f84dd:        vfmadd231pd     -0x120(%rcx), %ymm11, %ymm9
+    0.38 :   31f84e6:        vfmadd231pd     -0x100(%rcx), %ymm10, %ymm5
+    0.30 :   31f84ef:        vfmadd231pd     -0xe0(%rdx), %ymm13, %ymm8
+    0.20 :   31f84f8:        vfmadd231pd     -0xc0(%rdx), %ymm12, %ymm4
+    0.18 :   31f8501:        vfmadd231pd     -0xe0(%rcx), %ymm11, %ymm8
+    0.25 :   31f850a:        vfmadd231pd     -0xc0(%rcx), %ymm10, %ymm4
+    0.24 :   31f8513:        vfmadd231pd     -0xa0(%rdx), %ymm13, %ymm7
+    0.20 :   31f851c:        vfmadd231pd     -0x80(%rdx), %ymm12, %ymm3
+    0.21 :   31f8522:        vfmadd231pd     -0xa0(%rcx), %ymm11, %ymm7
+    0.26 :   31f852b:        vfmadd231pd     -0x80(%rcx), %ymm10, %ymm3
+    0.26 :   31f8531:        vfmadd231pd     -0x60(%rdx), %ymm13, %ymm6
+    0.20 :   31f8537:        vfmadd231pd     -0x40(%rdx), %ymm12, %ymm1
+    0.04 :   31f853d:        vfmadd231pd     -0x60(%rcx), %ymm11, %ymm6
+    0.27 :   31f8543:        vfmadd231pd     -0x40(%rcx), %ymm10, %ymm1
+    0.07 :   31f8549:        vfmadd231pd     %ymm13, %ymm11, %ymm2
+    0.00 :   31f854e:        vfmadd231pd     %ymm12, %ymm10, %ymm0
+    0.00 :   31f8553:        decq    %r8
+    0.03 :   31f8556:        addq    $-0xc80, %rcx
+    0.02 :   31f855d:        addq    $0xc80, %rdx
+    0.00 :   31f8564:        cmpq    %r8, %r11
+    0.00 :   31f8567:        jne     0x31f84a0 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0xe00>
+    0.00 :   31f856d:        cmpq    $0x0, 0xf0(%rsp)
+    0.00 :   31f8576:        je      0x31f85c1 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0xf21>
+    0.00 :   31f8578:        jmp     0x31f86e4 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x1044>
+    0.00 :   31f857d:        nopl    (%rax)
+    0.01 :   31f8580:        vxorpd  %xmm1, %xmm1, %xmm1
+    0.00 :   31f8584:        vxorpd  %xmm6, %xmm6, %xmm6
+    0.00 :   31f8588:        vxorpd  %xmm3, %xmm3, %xmm3
+    0.00 :   31f858c:        vxorpd  %xmm7, %xmm7, %xmm7
+    0.00 :   31f8590:        vxorpd  %xmm4, %xmm4, %xmm4
+    0.00 :   31f8594:        vxorpd  %xmm8, %xmm8, %xmm8
+    0.00 :   31f8599:        vxorpd  %xmm5, %xmm5, %xmm5
+    0.00 :   31f859d:        vxorpd  %xmm9, %xmm9, %xmm9
+    0.00 :   31f85a2:        vxorpd  %xmm0, %xmm0, %xmm0
+    0.00 :   31f85a6:        vxorpd  %xmm2, %xmm2, %xmm2
+    0.00 :   31f85aa:        movq    0x1b8(%rsp), %r11
+    0.00 :   31f85b2:        cmpq    $0x0, 0xf0(%rsp)
+    0.00 :   31f85bb:        jne     0x31f86e4 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x1044>
+    0.00 :   31f85c1:        cmpq    %rsi, %r10
+    0.00 :   31f85c4:        jae     0x31fbb85 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x44e5>
+    0.00 :   31f85ca:        imulq   $0xc80, %r10, %rcx
+    0.00 :   31f85d1:        addq    %rcx, %rax
+    0.00 :   31f85d4:        movq    0x300(%rsp), %rcx
+    0.00 :   31f85dc:        leaq    (%rcx,%rcx,4), %rcx
+    0.00 :   31f85e0:        shlq    $0x6, %rcx
+    0.00 :   31f85e4:        vmovapd 0x100(%rcx,%rax), %ymm11
+    0.04 :   31f85ed:        vbroadcastsd    -0x31cacb6(%rip), %ymm15  # 0x2d940
+    0.00 :   31f85f6:        vmulpd  %ymm15, %ymm11, %ymm12
+    0.01 :   31f85fb:        vmovapd (%rcx,%rax), %ymm13
+    0.01 :   31f8600:        vmulpd  %ymm15, %ymm13, %ymm10
+    0.01 :   31f8605:        vfmadd213pd     %ymm9, %ymm11, %ymm10
+    0.01 :   31f860a:        vmovapd 0x40(%rcx,%rax), %ymm14
+    0.00 :   31f8610:        vfmadd231pd     %ymm13, %ymm12, %ymm10
+    0.01 :   31f8615:        vmulpd  %ymm15, %ymm14, %ymm9
+    0.00 :   31f861a:        vfmadd213pd     %ymm8, %ymm11, %ymm9
+    0.01 :   31f861f:        vmovapd 0x80(%rcx,%rax), %ymm13
+    0.01 :   31f8628:        vfmadd231pd     %ymm14, %ymm12, %ymm9
+    0.00 :   31f862d:        vmulpd  %ymm15, %ymm13, %ymm8
+    0.01 :   31f8632:        vfmadd213pd     %ymm7, %ymm11, %ymm8
+    0.00 :   31f8637:        vmovapd 0xc0(%rcx,%rax), %ymm14
+    0.01 :   31f8640:        vfmadd231pd     %ymm13, %ymm12, %ymm8
+    0.01 :   31f8645:        vmulpd  %ymm15, %ymm14, %ymm7
+    0.00 :   31f864a:        vfmadd213pd     %ymm6, %ymm11, %ymm7
+    0.00 :   31f864f:        vmovapd 0x120(%rcx,%rax), %ymm6
+    0.00 :   31f8658:        vfmadd231pd     %ymm14, %ymm12, %ymm7
+    0.01 :   31f865d:        vmulpd  %ymm6, %ymm15, %ymm13
+    0.00 :   31f8661:        vfmadd231pd     %ymm11, %ymm12, %ymm2
+    0.00 :   31f8666:        vmovapd 0x20(%rcx,%rax), %ymm11
+    0.00 :   31f866c:        vmulpd  %ymm15, %ymm11, %ymm12
+    0.00 :   31f8671:        vfmadd213pd     %ymm5, %ymm6, %ymm12
+    0.00 :   31f8676:        vmovapd 0x60(%rcx,%rax), %ymm5
+    0.00 :   31f867c:        vfmadd231pd     %ymm11, %ymm13, %ymm12
+    0.00 :   31f8681:        vmulpd  %ymm5, %ymm15, %ymm11
+    0.00 :   31f8685:        vfmadd213pd     %ymm4, %ymm6, %ymm11
+    0.00 :   31f868a:        vmovapd 0xa0(%rcx,%rax), %ymm4
+    0.00 :   31f8693:        vfmadd231pd     %ymm5, %ymm13, %ymm11
+    0.00 :   31f8698:        vmulpd  %ymm4, %ymm15, %ymm5
+    0.00 :   31f869c:        vfmadd213pd     %ymm3, %ymm6, %ymm5
+    0.00 :   31f86a1:        vmovapd 0xe0(%rcx,%rax), %ymm3
+    0.00 :   31f86aa:        vfmadd231pd     %ymm4, %ymm13, %ymm5
+    0.00 :   31f86af:        vmulpd  %ymm3, %ymm15, %ymm4
+    0.00 :   31f86b3:        vfmadd213pd     %ymm1, %ymm6, %ymm4
+    0.00 :   31f86b8:        vfmadd231pd     %ymm3, %ymm13, %ymm4
+    0.00 :   31f86bd:        vfmadd231pd     %ymm6, %ymm13, %ymm0
+    0.00 :   31f86c2:        vmovapd %ymm4, %ymm1
+    0.00 :   31f86c6:        vmovapd %ymm7, %ymm6
+    0.00 :   31f86ca:        vmovapd %ymm5, %ymm3
+    0.00 :   31f86ce:        vmovapd %ymm8, %ymm7
+    0.00 :   31f86d2:        vmovapd %ymm11, %ymm4
+    0.00 :   31f86d6:        vmovapd %ymm9, %ymm8
+    0.00 :   31f86db:        vmovapd %ymm12, %ymm5
+    0.00 :   31f86df:        vmovapd %ymm10, %ymm9
+    0.00 :   31f86e4:        movq    0x10(%r12), %rsi
+    0.01 :   31f86e9:        cmpq    %rsi, %r14
+    0.00 :   31f86ec:        jae     0x31fbbcb <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x452b>
+    0.01 :   31f86f2:        vaddpd  %ymm2, %ymm2, %ymm10
+    0.00 :   31f86f6:        vaddpd  %ymm9, %ymm9, %ymm9
+    0.00 :   31f86fb:        vaddpd  %ymm5, %ymm5, %ymm2
+    0.00 :   31f86ff:        vaddpd  %ymm8, %ymm8, %ymm5
+    0.00 :   31f8704:        vaddpd  %ymm4, %ymm4, %ymm15
+    0.00 :   31f8708:        vaddpd  %ymm7, %ymm7, %ymm4
+    0.00 :   31f870c:        vaddpd  %ymm3, %ymm3, %ymm12
+    0.00 :   31f8710:        vaddpd  %ymm6, %ymm6, %ymm3
+    0.01 :   31f8714:        vaddpd  %ymm1, %ymm1, %ymm1
+    0.00 :   31f8718:        movq    0x8(%r12), %rax
+    0.00 :   31f871d:        addq    %rbx, %rax
+    0.00 :   31f8720:        movq    0x300(%rsp), %rcx
+    0.00 :   31f8728:        leaq    (%rcx,%rcx,4), %r9
+    0.00 :   31f872c:        shlq    $0x6, %r9
+    0.00 :   31f8730:        vmovapd %ymm9, 0x440(%rsp)
+    0.00 :   31f8739:        vmovapd %ymm9, (%r9,%rax)
+    0.04 :   31f873f:        vmovapd %ymm2, 0x2e0(%rsp)
+    0.00 :   31f8748:        vmovapd %ymm2, 0x20(%r9,%rax)
+    0.01 :   31f874f:        vmovapd %ymm5, 0x420(%rsp)
+    0.00 :   31f8758:        vmovapd %ymm5, 0x40(%r9,%rax)
+    0.01 :   31f875f:        vmovapd %ymm15, 0x60(%r9,%rax)
+    0.01 :   31f8766:        vmovapd %ymm4, 0x3e0(%rsp)
+    0.00 :   31f876f:        vmovapd %ymm4, 0x80(%r9,%rax)
+    0.00 :   31f8779:        vmovapd %ymm12, 0xa0(%r9,%rax)
+    0.01 :   31f8783:        vmovapd %ymm3, 0x3c0(%rsp)
+    0.00 :   31f878c:        vmovapd %ymm3, 0xc0(%r9,%rax)
+    0.01 :   31f8796:        vmovapd %ymm1, 0x140(%rsp)
+    0.00 :   31f879f:        vmovapd %ymm1, 0xe0(%r9,%rax)
+    0.01 :   31f87a9:        vmovapd %ymm10, 0x400(%rsp)
+    0.00 :   31f87b2:        vmovapd %ymm10, 0x100(%r9,%rax)
+    0.00 :   31f87bc:        vaddpd  %ymm0, %ymm0, %ymm0
+    0.00 :   31f87c0:        vmovapd %ymm0, 0x2c0(%rsp)
+    0.00 :   31f87c9:        vmovapd %ymm0, 0x120(%r9,%rax)
+    0.00 :   31f87d3:        movq    0x8(%r15), %rax
+    0.02 :   31f87d7:        movq    0x10(%r15), %rsi
+    0.00 :   31f87db:        cmpq    $0x0, 0xf8(%rsp)
+    0.01 :   31f87e4:        je      0x31f8920 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x1280>
+    0.00 :   31f87ea:        movq    0x10(%rsp), %rcx
+    0.01 :   31f87ef:        addq    %rax, %rcx
+    0.00 :   31f87f2:        movq    0x18(%rsp), %rdx
+    0.00 :   31f87f7:        addq    %rax, %rdx
+    0.00 :   31f87fa:        vxorpd  %xmm11, %xmm11, %xmm11
+    0.00 :   31f87ff:        xorl    %r8d, %r8d
+    0.00 :   31f8802:        vxorpd  %xmm8, %xmm8, %xmm8
+    0.00 :   31f8807:        vxorpd  %xmm3, %xmm3, %xmm3
+    0.00 :   31f880b:        vxorpd  %xmm0, %xmm0, %xmm0
+    0.00 :   31f880f:        vxorpd  %xmm2, %xmm2, %xmm2
+    0.00 :   31f8813:        vxorpd  %xmm14, %xmm14, %xmm14
+    0.00 :   31f8818:        vxorpd  %xmm1, %xmm1, %xmm1
+    0.00 :   31f881c:        vxorpd  %xmm10, %xmm10, %xmm10
+    0.00 :   31f8821:        vxorpd  %xmm13, %xmm13, %xmm13
+    0.00 :   31f8826:        vxorpd  %xmm9, %xmm9, %xmm9
+    0.00 :   31f882b:        nopl    (%rax,%rax)
+    0.01 :   31f8830:        movq    %rsi, %rdi
+    0.03 :   31f8833:        addq    %r8, %rdi
+    0.00 :   31f8836:        je      0x31fbb24 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4484>
+    0.03 :   31f883c:        leaq    (%r14,%r8), %rdi
+    0.01 :   31f8840:        cmpq    %rsi, %rdi
+    0.00 :   31f8843:        jae     0x31fbb37 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4497>
+    0.00 :   31f8849:        vmovapd -0x20(%rdx), %ymm5
+    0.76 :   31f884e:        vmovapd (%rdx), %ymm4
+    0.35 :   31f8852:        vmovapd -0x20(%rcx), %ymm7
+    0.47 :   31f8857:        vmovapd (%rcx), %ymm6
+    0.31 :   31f885b:        vfmadd231pd     -0x120(%rdx), %ymm7, %ymm3
+    0.36 :   31f8864:        vfmadd231pd     -0x100(%rdx), %ymm6, %ymm0
+    0.29 :   31f886d:        vfmadd231pd     -0x120(%rcx), %ymm5, %ymm3
+    0.33 :   31f8876:        vfmadd231pd     -0x100(%rcx), %ymm4, %ymm0
+    0.25 :   31f887f:        vfmadd231pd     -0xe0(%rdx), %ymm7, %ymm2
+    0.15 :   31f8888:        vfmadd231pd     -0xc0(%rdx), %ymm6, %ymm14
+    0.16 :   31f8891:        vfmadd231pd     -0xe0(%rcx), %ymm5, %ymm2
+    0.23 :   31f889a:        vfmadd231pd     -0xc0(%rcx), %ymm4, %ymm14
+    0.23 :   31f88a3:        vfmadd231pd     -0xa0(%rdx), %ymm7, %ymm1
+    0.15 :   31f88ac:        vfmadd231pd     -0x80(%rdx), %ymm6, %ymm10
+    0.20 :   31f88b2:        vfmadd231pd     -0xa0(%rcx), %ymm5, %ymm1
+    0.26 :   31f88bb:        vfmadd231pd     -0x80(%rcx), %ymm4, %ymm10
+    0.25 :   31f88c1:        vfmadd231pd     -0x60(%rdx), %ymm7, %ymm13
+    0.16 :   31f88c7:        vfmadd231pd     -0x40(%rdx), %ymm6, %ymm9
+    0.04 :   31f88cd:        vfmadd231pd     -0x60(%rcx), %ymm5, %ymm13
+    0.23 :   31f88d3:        vfmadd231pd     -0x40(%rcx), %ymm4, %ymm9
+    0.07 :   31f88d9:        vfmadd231pd     %ymm7, %ymm5, %ymm11
+    0.00 :   31f88de:        vfmadd231pd     %ymm6, %ymm4, %ymm8
+    0.00 :   31f88e3:        decq    %r8
+    0.03 :   31f88e6:        addq    $-0xc80, %rcx
+    0.02 :   31f88ed:        addq    $0xc80, %rdx
+    0.00 :   31f88f4:        cmpq    %r8, %r11
+    0.00 :   31f88f7:        jne     0x31f8830 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x1190>
+    0.01 :   31f88fd:        cmpq    $0x0, 0xf0(%rsp)
+    0.00 :   31f8906:        vmovapd %ymm15, 0x3a0(%rsp)
+    0.00 :   31f890f:        je      0x31f8966 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x12c6>
+    0.00 :   31f8911:        jmp     0x31f8aa9 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x1409>
+    0.00 :   31f8916:        nopw    %cs:(%rax,%rax)
+    0.00 :   31f8920:        vxorpd  %xmm9, %xmm9, %xmm9
+    0.00 :   31f8925:        vxorpd  %xmm13, %xmm13, %xmm13
+    0.00 :   31f892a:        vxorpd  %xmm10, %xmm10, %xmm10
+    0.00 :   31f892f:        vxorpd  %xmm1, %xmm1, %xmm1
+    0.00 :   31f8933:        vxorpd  %xmm14, %xmm14, %xmm14
+    0.00 :   31f8938:        vxorpd  %xmm2, %xmm2, %xmm2
+    0.00 :   31f893c:        vxorpd  %xmm0, %xmm0, %xmm0
+    0.00 :   31f8940:        vxorpd  %xmm3, %xmm3, %xmm3
+    0.00 :   31f8944:        vxorpd  %xmm8, %xmm8, %xmm8
+    0.00 :   31f8949:        vxorpd  %xmm11, %xmm11, %xmm11
+    0.00 :   31f894e:        cmpq    $0x0, 0xf0(%rsp)
+    0.00 :   31f8957:        vmovapd %ymm15, 0x3a0(%rsp)
+    0.00 :   31f8960:        jne     0x31f8aa9 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x1409>
+    0.00 :   31f8966:        cmpq    %rsi, %r10
+    0.00 :   31f8969:        jae     0x31fbb85 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x44e5>
+    0.00 :   31f896f:        imulq   $0xc80, %r10, %rcx
+    0.00 :   31f8976:        addq    %rcx, %rax
+    0.00 :   31f8979:        vmovapd 0x100(%r9,%rax), %ymm5
+    0.04 :   31f8983:        vmovapd %ymm0, 0x60(%rsp)
+    0.00 :   31f8989:        vmovapd %ymm12, %ymm0
+    0.00 :   31f898d:        vmovapd %ymm13, %ymm12
+    0.00 :   31f8992:        vmovapd %ymm11, %ymm13
+    0.00 :   31f8997:        vbroadcastsd    -0x31cb060(%rip), %ymm11  # 0x2d940
+    0.00 :   31f89a0:        vmulpd  %ymm5, %ymm11, %ymm6
+    0.01 :   31f89a4:        vmovapd (%r9,%rax), %ymm7
+    0.01 :   31f89aa:        vmulpd  %ymm7, %ymm11, %ymm4
+    0.00 :   31f89ae:        vfmadd213pd     %ymm3, %ymm5, %ymm4
+    0.00 :   31f89b3:        vmovapd %ymm8, %ymm15
+    0.00 :   31f89b8:        vmovapd 0x40(%r9,%rax), %ymm8
+    0.01 :   31f89bf:        vfmadd231pd     %ymm7, %ymm6, %ymm4
+    0.01 :   31f89c4:        vmulpd  %ymm11, %ymm8, %ymm3
+    0.00 :   31f89c9:        vfmadd213pd     %ymm2, %ymm5, %ymm3
+    0.00 :   31f89ce:        vmovapd 0x80(%r9,%rax), %ymm7
+    0.01 :   31f89d8:        vfmadd231pd     %ymm8, %ymm6, %ymm3
+    0.00 :   31f89dd:        vmulpd  %ymm7, %ymm11, %ymm2
+    0.00 :   31f89e1:        vfmadd213pd     %ymm1, %ymm5, %ymm2
+    0.01 :   31f89e6:        vmovapd 0xc0(%r9,%rax), %ymm8
+    0.01 :   31f89f0:        vfmadd231pd     %ymm7, %ymm6, %ymm2
+    0.00 :   31f89f5:        vmulpd  %ymm11, %ymm8, %ymm1
+    0.00 :   31f89fa:        vfmadd213pd     %ymm12, %ymm5, %ymm1
+    0.00 :   31f89ff:        vmovapd %ymm0, %ymm12
+    0.00 :   31f8a03:        vmovapd 0x120(%r9,%rax), %ymm7
+    0.00 :   31f8a0d:        vfmadd231pd     %ymm8, %ymm6, %ymm1
+    0.00 :   31f8a12:        vmulpd  %ymm7, %ymm11, %ymm8
+    0.00 :   31f8a16:        vfmadd231pd     %ymm5, %ymm6, %ymm13
+    0.00 :   31f8a1b:        vmovapd 0x20(%r9,%rax), %ymm5
+    0.00 :   31f8a22:        vmulpd  %ymm5, %ymm11, %ymm6
+    0.00 :   31f8a26:        vfmadd213pd     0x60(%rsp), %ymm7, %ymm6
+    0.00 :   31f8a2d:        vmovapd 0x60(%r9,%rax), %ymm0
+    0.00 :   31f8a34:        vfmadd231pd     %ymm5, %ymm8, %ymm6
+    0.00 :   31f8a39:        vmulpd  %ymm0, %ymm11, %ymm5
+    0.00 :   31f8a3d:        vfmadd213pd     %ymm14, %ymm7, %ymm5
+    0.00 :   31f8a42:        vmovapd %ymm9, %ymm14
+    0.00 :   31f8a47:        vmovapd 0xa0(%r9,%rax), %ymm9
+    0.00 :   31f8a51:        vfmadd231pd     %ymm0, %ymm8, %ymm5
+    0.00 :   31f8a56:        vmulpd  %ymm11, %ymm9, %ymm0
+    0.00 :   31f8a5b:        vfmadd213pd     %ymm10, %ymm7, %ymm0
+    0.00 :   31f8a60:        vmovapd 0xe0(%r9,%rax), %ymm10
+    0.00 :   31f8a6a:        vfmadd231pd     %ymm9, %ymm8, %ymm0
+    0.00 :   31f8a6f:        vmulpd  %ymm11, %ymm10, %ymm9
+    0.00 :   31f8a74:        vmovapd %ymm13, %ymm11
+    0.00 :   31f8a79:        vfmadd213pd     %ymm14, %ymm7, %ymm9
+    0.00 :   31f8a7e:        vfmadd231pd     %ymm10, %ymm8, %ymm9
+    0.00 :   31f8a83:        vfmadd231pd     %ymm7, %ymm8, %ymm15
+    0.00 :   31f8a88:        vmovapd %ymm15, %ymm8
+    0.00 :   31f8a8d:        vmovapd %ymm1, %ymm13
+    0.00 :   31f8a91:        vmovapd %ymm0, %ymm10
+    0.00 :   31f8a95:        vmovapd %ymm2, %ymm1
+    0.00 :   31f8a99:        vmovapd %ymm5, %ymm14
+    0.00 :   31f8a9d:        vmovapd %ymm3, %ymm2
+    0.00 :   31f8aa1:        vmovapd %ymm6, %ymm0
+    0.00 :   31f8aa5:        vmovapd %ymm4, %ymm3
+    0.00 :   31f8aa9:        vmovapd %ymm0, 0x60(%rsp)
+    0.00 :   31f8aaf:        vmovapd %ymm14, 0x2a0(%rsp)
+    0.01 :   31f8ab8:        vmovapd %ymm10, 0x220(%rsp)
+    0.00 :   31f8ac1:        vmovapd %ymm9, 0x240(%rsp)
+    0.00 :   31f8aca:        vmovapd %ymm8, 0x260(%rsp)
+    0.00 :   31f8ad3:        vmovapd %ymm12, 0x4e0(%rsp)
+    0.00 :   31f8adc:        movq    0x20(%r15), %rax
+    0.00 :   31f8ae0:        movq    0x28(%r15), %rsi
+    0.00 :   31f8ae4:        cmpq    $0x0, 0xf8(%rsp)
+    0.00 :   31f8aed:        vmovapd %ymm11, 0x20(%rsp)
+    0.00 :   31f8af3:        vmovapd %ymm13, 0xa0(%rsp)
+    0.00 :   31f8afc:        vmovapd %ymm1, 0x80(%rsp)
+    0.00 :   31f8b05:        je      0x31f8c60 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x15c0>
+    0.00 :   31f8b0b:        movq    0x10(%rsp), %rcx
+    0.00 :   31f8b10:        addq    %rax, %rcx
+    0.00 :   31f8b13:        movq    0x18(%rsp), %rdx
+    0.00 :   31f8b18:        addq    %rax, %rdx
+    0.00 :   31f8b1b:        vxorpd  %xmm15, %xmm15, %xmm15
+    0.00 :   31f8b20:        xorl    %r8d, %r8d
+    0.00 :   31f8b23:        vxorpd  %xmm12, %xmm12, %xmm12
+    0.00 :   31f8b28:        vxorpd  %xmm7, %xmm7, %xmm7
+    0.00 :   31f8b2c:        vxorpd  %xmm10, %xmm10, %xmm10
+    0.00 :   31f8b31:        vxorpd  %xmm4, %xmm4, %xmm4
+    0.00 :   31f8b35:        vxorpd  %xmm8, %xmm8, %xmm8
+    0.00 :   31f8b3a:        vxorpd  %xmm14, %xmm14, %xmm14
+    0.00 :   31f8b3f:        vxorpd  %xmm6, %xmm6, %xmm6
+    0.00 :   31f8b43:        vxorpd  %xmm9, %xmm9, %xmm9
+    0.00 :   31f8b48:        vxorpd  %xmm5, %xmm5, %xmm5
+    0.00 :   31f8b4c:        nopl    (%rax)
+    0.02 :   31f8b50:        movq    %rsi, %rdi
+    0.03 :   31f8b53:        addq    %r8, %rdi
+    0.00 :   31f8b56:        je      0x31fbb24 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4484>
+    0.00 :   31f8b5c:        leaq    (%r14,%r8), %rdi
+    0.00 :   31f8b60:        cmpq    %rsi, %rdi
+    0.00 :   31f8b63:        jae     0x31fbb37 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4497>
+    0.04 :   31f8b69:        vmovapd %ymm12, %ymm0
+    0.02 :   31f8b6d:        vmovapd -0x20(%rdx), %ymm12
+    0.71 :   31f8b72:        vmovapd (%rdx), %ymm11
+    0.32 :   31f8b76:        vmovapd %ymm15, %ymm1
+    0.02 :   31f8b7a:        vmovapd -0x20(%rcx), %ymm15
+    0.53 :   31f8b7f:        vmovapd (%rcx), %ymm13
+    0.27 :   31f8b83:        vfmadd231pd     -0x120(%rdx), %ymm15, %ymm7
+    0.30 :   31f8b8c:        vfmadd231pd     -0x100(%rdx), %ymm13, %ymm10
+    0.24 :   31f8b95:        vfmadd231pd     -0x120(%rcx), %ymm12, %ymm7
+    0.33 :   31f8b9e:        vfmadd231pd     -0x100(%rcx), %ymm11, %ymm10
+    0.22 :   31f8ba7:        vfmadd231pd     -0xe0(%rdx), %ymm15, %ymm4
+    0.12 :   31f8bb0:        vfmadd231pd     -0xc0(%rdx), %ymm13, %ymm8
+    0.13 :   31f8bb9:        vfmadd231pd     -0xe0(%rcx), %ymm12, %ymm4
+    0.20 :   31f8bc2:        vfmadd231pd     -0xc0(%rcx), %ymm11, %ymm8
+    0.22 :   31f8bcb:        vfmadd231pd     -0xa0(%rdx), %ymm15, %ymm14
+    0.17 :   31f8bd4:        vfmadd231pd     -0x80(%rdx), %ymm13, %ymm6
+    0.17 :   31f8bda:        vfmadd231pd     -0xa0(%rcx), %ymm12, %ymm14
+    0.22 :   31f8be3:        vfmadd231pd     -0x80(%rcx), %ymm11, %ymm6
+    0.26 :   31f8be9:        vfmadd231pd     -0x60(%rdx), %ymm15, %ymm9
+    0.14 :   31f8bef:        vfmadd231pd     -0x40(%rdx), %ymm13, %ymm5
+    0.04 :   31f8bf5:        vfmadd231pd     -0x60(%rcx), %ymm12, %ymm9
+    0.23 :   31f8bfb:        vfmadd231pd     -0x40(%rcx), %ymm11, %ymm5
+    0.07 :   31f8c01:        vfmadd231pd     %ymm15, %ymm12, %ymm1
+    0.00 :   31f8c06:        vmovapd %ymm1, %ymm15
+    0.00 :   31f8c0a:        vmovapd 0x80(%rsp), %ymm1
+    0.03 :   31f8c13:        vmovapd %ymm0, %ymm12
+    0.01 :   31f8c17:        vfmadd231pd     %ymm13, %ymm11, %ymm12
+    0.00 :   31f8c1c:        vmovapd 0xa0(%rsp), %ymm13
+    0.00 :   31f8c25:        vmovapd 0x20(%rsp), %ymm11
+    0.03 :   31f8c2b:        decq    %r8
+    0.02 :   31f8c2e:        addq    $-0xc80, %rcx
+    0.00 :   31f8c35:        addq    $0xc80, %rdx
+    0.00 :   31f8c3c:        cmpq    %r8, %r11
+    0.01 :   31f8c3f:        jne     0x31f8b50 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x14b0>
+    0.00 :   31f8c45:        cmpq    $0x0, 0xf0(%rsp)
+    0.00 :   31f8c4e:        je      0x31f8c9d <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x15fd>
+    0.00 :   31f8c50:        jmp     0x31f8e37 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x1797>
+    0.00 :   31f8c55:        nopw    %cs:(%rax,%rax)
+    0.00 :   31f8c60:        vxorpd  %xmm5, %xmm5, %xmm5
+    0.00 :   31f8c64:        vxorpd  %xmm9, %xmm9, %xmm9
+    0.00 :   31f8c69:        vxorpd  %xmm6, %xmm6, %xmm6
+    0.00 :   31f8c6d:        vxorpd  %xmm14, %xmm14, %xmm14
+    0.00 :   31f8c72:        vxorpd  %xmm8, %xmm8, %xmm8
+    0.00 :   31f8c77:        vxorpd  %xmm4, %xmm4, %xmm4
+    0.00 :   31f8c7b:        vxorpd  %xmm10, %xmm10, %xmm10
+    0.00 :   31f8c80:        vxorpd  %xmm7, %xmm7, %xmm7
+    0.00 :   31f8c84:        vxorpd  %xmm12, %xmm12, %xmm12
+    0.00 :   31f8c89:        vxorpd  %xmm15, %xmm15, %xmm15
+    0.00 :   31f8c8e:        cmpq    $0x0, 0xf0(%rsp)
+    0.00 :   31f8c97:        jne     0x31f8e37 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x1797>
+    0.00 :   31f8c9d:        cmpq    %rsi, %r10
+    0.00 :   31f8ca0:        jae     0x31fbb85 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x44e5>
+    0.00 :   31f8ca6:        imulq   $0xc80, %r10, %rcx
+    0.00 :   31f8cad:        addq    %rcx, %rax
+    0.00 :   31f8cb0:        vmovapd 0x100(%r9,%rax), %ymm0
+    0.04 :   31f8cba:        vbroadcastsd    -0x31cb383(%rip), %ymm11  # 0x2d940
+    0.00 :   31f8cc3:        vmulpd  %ymm0, %ymm11, %ymm1
+    0.01 :   31f8cc7:        vmovapd %ymm1, 0x360(%rsp)
+    0.00 :   31f8cd0:        vmovapd %ymm0, %ymm1
+    0.00 :   31f8cd4:        vmovapd %ymm0, 0x1e0(%rsp)
+    0.00 :   31f8cdd:        vmovapd (%r9,%rax), %ymm13
+    0.01 :   31f8ce3:        vmulpd  %ymm11, %ymm13, %ymm0
+    0.00 :   31f8ce8:        vfmadd213pd     %ymm7, %ymm1, %ymm0
+    0.00 :   31f8ced:        vmovapd %ymm12, 0x200(%rsp)
+    0.00 :   31f8cf6:        vmovapd 0x40(%r9,%rax), %ymm12
+    0.01 :   31f8cfd:        vmovapd 0x360(%rsp), %ymm1
+    0.01 :   31f8d06:        vfmadd231pd     %ymm13, %ymm1, %ymm0
+    0.01 :   31f8d0b:        vmovapd %ymm0, 0x380(%rsp)
+    0.01 :   31f8d14:        vmulpd  %ymm11, %ymm12, %ymm7
+    0.00 :   31f8d19:        vmovapd 0x1e0(%rsp), %ymm0
+    0.00 :   31f8d22:        vfmadd213pd     %ymm4, %ymm0, %ymm7
+    0.00 :   31f8d27:        vmovapd 0x80(%r9,%rax), %ymm13
+    0.01 :   31f8d31:        vfmadd231pd     %ymm12, %ymm1, %ymm7
+    0.00 :   31f8d36:        vmulpd  %ymm11, %ymm13, %ymm4
+    0.01 :   31f8d3b:        vfmadd213pd     %ymm14, %ymm0, %ymm4
+    0.01 :   31f8d40:        vmovapd 0xc0(%r9,%rax), %ymm12
+    0.01 :   31f8d4a:        vfmadd231pd     %ymm13, %ymm1, %ymm4
+    0.00 :   31f8d4f:        vmulpd  %ymm11, %ymm12, %ymm14
+    0.00 :   31f8d54:        vfmadd213pd     %ymm9, %ymm0, %ymm14
+    0.00 :   31f8d59:        vmovapd 0x120(%r9,%rax), %ymm9
+    0.01 :   31f8d63:        vfmadd231pd     %ymm12, %ymm1, %ymm14
+    0.01 :   31f8d68:        vmulpd  %ymm11, %ymm9, %ymm12
+    0.00 :   31f8d6d:        vfmadd231pd     %ymm0, %ymm1, %ymm15
+    0.00 :   31f8d72:        vmovapd 0x20(%r9,%rax), %ymm13
+    0.00 :   31f8d79:        vmovapd %ymm15, %ymm1
+    0.00 :   31f8d7d:        vmulpd  %ymm11, %ymm13, %ymm15
+    0.00 :   31f8d82:        vfmadd213pd     %ymm10, %ymm9, %ymm15
+    0.00 :   31f8d87:        vmovapd 0x60(%r9,%rax), %ymm10
+    0.00 :   31f8d8e:        vfmadd231pd     %ymm13, %ymm12, %ymm15
+    0.01 :   31f8d93:        vmulpd  %ymm11, %ymm10, %ymm13
+    0.00 :   31f8d98:        vfmadd213pd     %ymm8, %ymm9, %ymm13
+    0.00 :   31f8d9d:        vmovapd 0xa0(%r9,%rax), %ymm8
+    0.00 :   31f8da7:        vfmadd231pd     %ymm10, %ymm12, %ymm13
+    0.00 :   31f8dac:        vmulpd  %ymm11, %ymm8, %ymm10
+    0.00 :   31f8db1:        vfmadd213pd     %ymm6, %ymm9, %ymm10
+    0.00 :   31f8db6:        vmovapd 0xe0(%r9,%rax), %ymm6
+    0.00 :   31f8dc0:        vfmadd231pd     %ymm8, %ymm12, %ymm10
+    0.00 :   31f8dc5:        vmulpd  %ymm6, %ymm11, %ymm8
+    0.00 :   31f8dc9:        vmovapd 0x20(%rsp), %ymm11
+    0.00 :   31f8dcf:        vfmadd213pd     %ymm5, %ymm9, %ymm8
+    0.00 :   31f8dd4:        vfmadd231pd     %ymm6, %ymm12, %ymm8
+    0.01 :   31f8dd9:        vmovapd 0x200(%rsp), %ymm0
+    0.00 :   31f8de2:        vfmadd231pd     %ymm9, %ymm12, %ymm0
+    0.00 :   31f8de7:        vmovapd %ymm0, 0x200(%rsp)
+    0.00 :   31f8df0:        vmovapd 0x200(%rsp), %ymm12
+    0.00 :   31f8df9:        vmovapd %ymm8, %ymm5
+    0.00 :   31f8dfd:        vmovapd %ymm14, %ymm9
+    0.00 :   31f8e02:        vmovapd %ymm10, %ymm6
+    0.00 :   31f8e06:        vmovapd %ymm4, %ymm14
+    0.00 :   31f8e0a:        vmovapd %ymm13, %ymm8
+    0.00 :   31f8e0f:        vmovapd 0xa0(%rsp), %ymm13
+    0.00 :   31f8e18:        vmovapd %ymm7, %ymm4
+    0.00 :   31f8e1c:        vmovapd %ymm15, %ymm10
+    0.00 :   31f8e21:        vmovapd %ymm1, %ymm15
+    0.00 :   31f8e25:        vmovapd 0x80(%rsp), %ymm1
+    0.00 :   31f8e2e:        vmovapd 0x380(%rsp), %ymm7
+    0.00 :   31f8e37:        movq    0x28(%r12), %rsi
+    0.00 :   31f8e3c:        cmpq    %rsi, %r14
+    0.00 :   31f8e3f:        jae     0x31fbbde <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x453e>
+    0.01 :   31f8e45:        vaddpd  %ymm11, %ymm11, %ymm11
+    0.00 :   31f8e4a:        vmovapd %ymm15, %ymm0
+    0.00 :   31f8e4e:        vmovapd %ymm12, %ymm15
+    0.00 :   31f8e53:        vaddpd  %ymm0, %ymm0, %ymm12
+    0.00 :   31f8e57:        vaddpd  %ymm12, %ymm11, %ymm12
+    0.00 :   31f8e5c:        vaddpd  %ymm3, %ymm3, %ymm3
+    0.00 :   31f8e60:        vaddpd  %ymm7, %ymm7, %ymm7
+    0.00 :   31f8e64:        vaddpd  %ymm7, %ymm3, %ymm11
+    0.00 :   31f8e68:        vmovapd 0x60(%rsp), %ymm0
+    0.00 :   31f8e6e:        vaddpd  %ymm0, %ymm0, %ymm0
+    0.00 :   31f8e72:        vaddpd  %ymm10, %ymm10, %ymm3
+    0.00 :   31f8e77:        vaddpd  %ymm3, %ymm0, %ymm3
+    0.00 :   31f8e7b:        vaddpd  %ymm2, %ymm2, %ymm0
+    0.00 :   31f8e7f:        vaddpd  %ymm4, %ymm4, %ymm2
+    0.00 :   31f8e83:        vaddpd  %ymm2, %ymm0, %ymm10
+    0.00 :   31f8e87:        vmovapd 0x2a0(%rsp), %ymm0
+    0.00 :   31f8e90:        vaddpd  %ymm0, %ymm0, %ymm0
+    0.00 :   31f8e94:        vaddpd  %ymm8, %ymm8, %ymm2
+    0.00 :   31f8e99:        vaddpd  %ymm2, %ymm0, %ymm2
+    0.00 :   31f8e9d:        vaddpd  %ymm1, %ymm1, %ymm0
+    0.00 :   31f8ea1:        vaddpd  %ymm14, %ymm14, %ymm1
+    0.00 :   31f8ea6:        vaddpd  %ymm1, %ymm0, %ymm7
+    0.00 :   31f8eaa:        vmovapd 0x220(%rsp), %ymm0
+    0.01 :   31f8eb3:        vaddpd  %ymm0, %ymm0, %ymm0
+    0.00 :   31f8eb7:        vaddpd  %ymm6, %ymm6, %ymm1
+    0.00 :   31f8ebb:        vaddpd  %ymm1, %ymm0, %ymm4
+    0.01 :   31f8ebf:        vaddpd  %ymm13, %ymm13, %ymm0
+    0.00 :   31f8ec4:        vaddpd  %ymm9, %ymm9, %ymm1
+    0.00 :   31f8ec9:        vaddpd  %ymm1, %ymm0, %ymm6
+    0.00 :   31f8ecd:        vmovapd 0x240(%rsp), %ymm0
+    0.00 :   31f8ed6:        vaddpd  %ymm0, %ymm0, %ymm0
+    0.00 :   31f8eda:        vaddpd  %ymm5, %ymm5, %ymm1
+    0.00 :   31f8ede:        vaddpd  %ymm1, %ymm0, %ymm5
+    0.00 :   31f8ee2:        vmovapd 0x260(%rsp), %ymm0
+    0.00 :   31f8eeb:        vaddpd  %ymm0, %ymm0, %ymm0
+    0.00 :   31f8eef:        vaddpd  %ymm15, %ymm15, %ymm1
+    0.00 :   31f8ef4:        movq    0x20(%r12), %rax
+    0.00 :   31f8ef9:        addq    %rbx, %rax
+    0.00 :   31f8efc:        vmovapd %ymm11, (%r9,%rax)
+    0.04 :   31f8f02:        vmovapd %ymm3, 0x20(%r9,%rax)
+    0.01 :   31f8f09:        vmovapd %ymm10, 0x40(%r9,%rax)
+    0.01 :   31f8f10:        vmovapd %ymm2, 0x60(%r9,%rax)
+    0.01 :   31f8f17:        vmovapd %ymm7, 0x80(%r9,%rax)
+    0.01 :   31f8f21:        vmovapd %ymm4, 0xa0(%r9,%rax)
+    0.01 :   31f8f2b:        vmovapd %ymm6, 0xc0(%r9,%rax)
+    0.00 :   31f8f35:        vmovapd %ymm5, 0xe0(%r9,%rax)
+    0.01 :   31f8f3f:        vmovapd %ymm12, 0x100(%r9,%rax)
+    0.01 :   31f8f49:        vaddpd  %ymm1, %ymm0, %ymm0
+    0.00 :   31f8f4d:        vmovapd %ymm0, 0x120(%r9,%rax)
+    0.02 :   31f8f57:        movq    0x58(%r15), %rdi
+    0.02 :   31f8f5b:        movq    0x10(%r12), %rsi
+    0.01 :   31f8f60:        cmpq    %rsi, %r14
+    0.00 :   31f8f63:        jae     0x31fbb6d <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x44cd>
+    0.00 :   31f8f69:        vmovapd %ymm0, 0x2a0(%rsp)
+    0.00 :   31f8f72:        vmovapd %ymm10, 0x220(%rsp)
+    0.01 :   31f8f7b:        vmovapd %ymm12, 0x240(%rsp)
+    0.01 :   31f8f84:        vmovapd %ymm5, 0x260(%rsp)
+    0.00 :   31f8f8d:        vmovapd %ymm4, 0x60(%rsp)
+    0.00 :   31f8f93:        vmovapd %ymm11, 0x80(%rsp)
+    0.00 :   31f8f9c:        vmovapd %ymm2, 0xa0(%rsp)
+    0.00 :   31f8fa5:        vmovapd %ymm3, 0x20(%rsp)
+    0.00 :   31f8fab:        movq    0x300(%rsp), %rax
+    0.01 :   31f8fb3:        leaq    0x1(%rax), %r8
+    0.00 :   31f8fb7:        movq    0x50(%r15), %rax
+    0.01 :   31f8fbb:        movq    0x8(%r12), %rcx
+    0.02 :   31f8fc0:        addq    0x10(%rsp), %rcx
+    0.00 :   31f8fc5:        movq    0x18(%rsp), %rdx
+    0.00 :   31f8fca:        addq    %rax, %rdx
+    0.00 :   31f8fcd:        vxorpd  %xmm8, %xmm8, %xmm8
+    0.00 :   31f8fd2:        vxorpd  %xmm9, %xmm9, %xmm9
+    0.00 :   31f8fd7:        vxorpd  %xmm11, %xmm11, %xmm11
+    0.00 :   31f8fdc:        vxorpd  %xmm12, %xmm12, %xmm12
+    0.00 :   31f8fe1:        vxorpd  %xmm13, %xmm13, %xmm13
+    0.00 :   31f8fe6:        vxorpd  %xmm14, %xmm14, %xmm14
+    0.00 :   31f8feb:        vxorpd  %xmm15, %xmm15, %xmm15
+    0.00 :   31f8ff0:        vxorpd  %xmm0, %xmm0, %xmm0
+    0.00 :   31f8ff4:        vxorpd  %xmm2, %xmm2, %xmm2
+    0.00 :   31f8ff8:        vxorpd  %xmm3, %xmm3, %xmm3
+    0.00 :   31f8ffc:        xorl    %esi, %esi
+    0.00 :   31f8ffe:        nop
+    0.01 :   31f9000:        cmpq    %rsi, %rdi
+    0.00 :   31f9003:        je      0x31fbb72 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x44d2>
+    0.07 :   31f9009:        vmovapd -0x20(%rdx), %ymm4
+    1.56 :   31f900e:        vmovapd (%rdx), %ymm1
+    0.68 :   31f9012:        vmovapd -0x20(%rcx), %ymm5
+    1.19 :   31f9017:        vmovapd (%rcx), %ymm10
+    0.61 :   31f901b:        vfmadd231pd     -0x120(%rdx), %ymm5, %ymm11
+    0.77 :   31f9024:        vfmadd231pd     -0x100(%rdx), %ymm10, %ymm12
+    0.50 :   31f902d:        vfmadd231pd     -0x120(%rcx), %ymm4, %ymm11
+    0.85 :   31f9036:        vfmadd231pd     -0x100(%rcx), %ymm1, %ymm12
+    0.52 :   31f903f:        vfmadd231pd     -0xe0(%rdx), %ymm5, %ymm13
+    0.33 :   31f9048:        vfmadd231pd     -0xc0(%rdx), %ymm10, %ymm14
+    0.34 :   31f9051:        vfmadd231pd     -0xe0(%rcx), %ymm4, %ymm13
+    0.48 :   31f905a:        vfmadd231pd     -0xc0(%rcx), %ymm1, %ymm14
+    0.51 :   31f9063:        vfmadd231pd     -0xa0(%rdx), %ymm5, %ymm15
+    0.34 :   31f906c:        vfmadd231pd     -0x80(%rdx), %ymm10, %ymm0
+    0.35 :   31f9072:        vfmadd231pd     -0xa0(%rcx), %ymm4, %ymm15
+    0.52 :   31f907b:        vfmadd231pd     -0x80(%rcx), %ymm1, %ymm0
+    0.52 :   31f9081:        vfmadd231pd     -0x60(%rdx), %ymm5, %ymm2
+    0.39 :   31f9087:        vfmadd231pd     -0x40(%rdx), %ymm10, %ymm3
+    0.08 :   31f908d:        vfmadd231pd     -0x60(%rcx), %ymm4, %ymm2
+    0.56 :   31f9093:        vfmadd231pd     -0x40(%rcx), %ymm1, %ymm3
+    0.15 :   31f9099:        incq    %rsi
+    0.01 :   31f909c:        vfmadd231pd     %ymm5, %ymm4, %ymm8
+    0.01 :   31f90a1:        vfmadd231pd     %ymm10, %ymm1, %ymm9
+    0.05 :   31f90a6:        addq    $-0xc80, %rcx
+    0.04 :   31f90ad:        addq    $0xc80, %rdx
+    0.01 :   31f90b4:        cmpq    %rsi, %r13
+    0.00 :   31f90b7:        jne     0x31f9000 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x1960>
+    0.00 :   31f90bd:        movq    0x40(%r12), %rsi
+    0.01 :   31f90c2:        cmpq    %rsi, %r14
+    0.00 :   31f90c5:        jae     0x31fbc17 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4577>
+    0.00 :   31f90cb:        addq    %rbx, %rax
+    0.00 :   31f90ce:        vsubpd  (%r9,%rax), %ymm11, %ymm1
+    0.00 :   31f90d4:        vsubpd  0x20(%r9,%rax), %ymm12, %ymm4
+    0.00 :   31f90db:        vsubpd  0x40(%r9,%rax), %ymm13, %ymm5
+    0.00 :   31f90e2:        vsubpd  0x60(%r9,%rax), %ymm14, %ymm10
+    0.00 :   31f90e9:        vsubpd  0x80(%r9,%rax), %ymm15, %ymm11
+    0.00 :   31f90f3:        vsubpd  0xa0(%r9,%rax), %ymm0, %ymm0
+    0.00 :   31f90fd:        vsubpd  0xc0(%r9,%rax), %ymm2, %ymm2
+    0.00 :   31f9107:        vsubpd  0xe0(%r9,%rax), %ymm3, %ymm3
+    0.01 :   31f9111:        vsubpd  0x100(%r9,%rax), %ymm8, %ymm8
+    0.00 :   31f911b:        vsubpd  0x120(%r9,%rax), %ymm9, %ymm9
+    0.00 :   31f9125:        vmovapd 0x340(%rsp), %ymm12
+    0.01 :   31f912e:        vmulpd  %ymm8, %ymm12, %ymm15
+    0.01 :   31f9133:        vmulpd  %ymm9, %ymm12, %ymm14
+    0.00 :   31f9138:        vmulpd  %ymm1, %ymm12, %ymm8
+    0.00 :   31f913c:        vmulpd  %ymm4, %ymm12, %ymm9
+    0.00 :   31f9140:        vmulpd  %ymm5, %ymm12, %ymm5
+    0.00 :   31f9144:        vmulpd  %ymm10, %ymm12, %ymm10
+    0.01 :   31f9149:        vmulpd  %ymm11, %ymm12, %ymm11
+    0.00 :   31f914e:        vmulpd  %ymm0, %ymm12, %ymm13
+    0.00 :   31f9152:        vmulpd  %ymm2, %ymm12, %ymm0
+    0.00 :   31f9156:        vmulpd  %ymm3, %ymm12, %ymm1
+    0.00 :   31f915a:        movq    0x38(%r12), %rax
+    0.00 :   31f915f:        addq    %rbx, %rax
+    0.00 :   31f9162:        vmovapd %ymm8, (%r9,%rax)
+    0.02 :   31f9168:        vmovapd %ymm9, 0x20(%r9,%rax)
+    0.01 :   31f916f:        vmovapd %ymm5, 0x40(%r9,%rax)
+    0.00 :   31f9176:        vmovapd %ymm10, 0x60(%r9,%rax)
+    0.01 :   31f917d:        vmovapd %ymm11, 0x80(%r9,%rax)
+    0.01 :   31f9187:        vmovapd %ymm13, 0xa0(%r9,%rax)
+    0.01 :   31f9191:        vmovapd %ymm0, 0xc0(%r9,%rax)
+    0.01 :   31f919b:        vmovapd %ymm1, 0xe0(%r9,%rax)
+    0.01 :   31f91a5:        vmovapd %ymm15, 0x100(%r9,%rax)
+    0.00 :   31f91af:        vmovapd %ymm14, 0x120(%r9,%rax)
+    0.00 :   31f91b9:        movq    0xd0(%r12), %rsi
+    0.03 :   31f91c1:        cmpq    %rsi, %r14
+    0.00 :   31f91c4:        jae     0x31fbc04 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4564>
+    0.00 :   31f91ca:        vmovapd %ymm1, 0x960(%rsp)
+    0.00 :   31f91d3:        vmovapd %ymm0, 0x980(%rsp)
+    0.00 :   31f91dc:        vmulpd  0x400(%rsp), %ymm12, %ymm0
+    0.01 :   31f91e5:        vmovapd 0x240(%rsp), %ymm1
+    0.00 :   31f91ee:        vsubpd  %ymm0, %ymm1, %ymm0
+    0.01 :   31f91f2:        vmulpd  0x3c0(%rsp), %ymm12, %ymm1
+    0.01 :   31f91fb:        vsubpd  %ymm1, %ymm6, %ymm1
+    0.01 :   31f91ff:        vmulpd  0x3e0(%rsp), %ymm12, %ymm2
+    0.00 :   31f9208:        vsubpd  %ymm2, %ymm7, %ymm2
+    0.00 :   31f920c:        vmovapd 0x420(%rsp), %ymm3
+    0.01 :   31f9215:        vmulpd  0x340(%rsp), %ymm3, %ymm3
+    0.00 :   31f921e:        vmovapd 0x220(%rsp), %ymm4
+    0.01 :   31f9227:        vsubpd  %ymm3, %ymm4, %ymm3
+    0.01 :   31f922b:        vmovapd 0x440(%rsp), %ymm4
+    0.01 :   31f9234:        vmulpd  0x340(%rsp), %ymm4, %ymm4
+    0.01 :   31f923d:        vmovapd 0x80(%rsp), %ymm6
+    0.01 :   31f9246:        vsubpd  %ymm4, %ymm6, %ymm4
+    0.01 :   31f924a:        movq    0xc8(%r12), %rax
+    0.00 :   31f9252:        addq    %rbx, %rax
+    0.00 :   31f9255:        vmovapd %ymm4, (%r9,%rax)
+    0.03 :   31f925b:        vmovapd 0x2e0(%rsp), %ymm4
+    0.01 :   31f9264:        vmulpd  0x340(%rsp), %ymm4, %ymm4
+    0.01 :   31f926d:        vmovapd 0x20(%rsp), %ymm6
+    0.01 :   31f9273:        vsubpd  %ymm4, %ymm6, %ymm4
+    0.01 :   31f9277:        vmovapd %ymm4, 0x20(%r9,%rax)
+    0.01 :   31f927e:        vmovapd %ymm3, 0x40(%r9,%rax)
+    0.01 :   31f9285:        vmovapd 0x3a0(%rsp), %ymm3
+    0.00 :   31f928e:        vmulpd  0x340(%rsp), %ymm3, %ymm3
+    0.01 :   31f9297:        vmovapd 0xa0(%rsp), %ymm4
+    0.01 :   31f92a0:        vsubpd  %ymm3, %ymm4, %ymm3
+    0.01 :   31f92a4:        vmovapd %ymm3, 0x60(%r9,%rax)
+    0.01 :   31f92ab:        vmovapd 0x340(%rsp), %ymm3
+    0.00 :   31f92b4:        vmovapd %ymm2, 0x80(%r9,%rax)
+    0.01 :   31f92be:        vmulpd  0x4e0(%rsp), %ymm3, %ymm2
+    0.02 :   31f92c7:        vmovapd 0x60(%rsp), %ymm4
+    0.01 :   31f92cd:        vsubpd  %ymm2, %ymm4, %ymm2
+    0.01 :   31f92d1:        vmovapd %ymm2, 0xa0(%r9,%rax)
+    0.01 :   31f92db:        vmovapd %ymm1, 0xc0(%r9,%rax)
+    0.01 :   31f92e5:        vmulpd  0x140(%rsp), %ymm3, %ymm1
+    0.03 :   31f92ee:        vmovapd 0x260(%rsp), %ymm2
+    0.01 :   31f92f7:        vsubpd  %ymm1, %ymm2, %ymm1
+    0.02 :   31f92fb:        vmovapd %ymm1, 0xe0(%r9,%rax)
+    0.01 :   31f9305:        vmovapd %ymm0, 0x100(%r9,%rax)
+    0.00 :   31f930f:        vmulpd  0x2c0(%rsp), %ymm3, %ymm0
+    0.01 :   31f9318:        vmovapd 0x2a0(%rsp), %ymm1
+    0.01 :   31f9321:        vsubpd  %ymm0, %ymm1, %ymm0
+    0.01 :   31f9325:        vmovapd %ymm0, 0x120(%r9,%rax)
+    0.00 :   31f932f:        movq    0x40(%r15), %rdi
+    0.02 :   31f9333:        movq    0xd0(%r12), %rsi
+    0.01 :   31f933b:        cmpq    %rsi, %r14
+    0.00 :   31f933e:        jae     0x31fbb6d <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x44cd>
+    0.00 :   31f9344:        vmovapd %ymm13, 0x8a0(%rsp)
+    0.00 :   31f934d:        vmovapd %ymm11, 0x8c0(%rsp)
+    0.00 :   31f9356:        vmovapd %ymm10, 0x8e0(%rsp)
+    0.00 :   31f935f:        vmovapd %ymm5, 0x900(%rsp)
+    0.00 :   31f9368:        vmovapd %ymm9, 0x920(%rsp)
+    0.00 :   31f9371:        vmovapd %ymm8, 0x940(%rsp)
+    0.00 :   31f937a:        movq    0x38(%r15), %rax
+    0.03 :   31f937e:        movq    0xc8(%r12), %rcx
+    0.01 :   31f9386:        addq    0x10(%rsp), %rcx
+    0.00 :   31f938b:        movq    0x18(%rsp), %rdx
+    0.00 :   31f9390:        addq    %rax, %rdx
+    0.00 :   31f9393:        vxorpd  %xmm0, %xmm0, %xmm0
+    0.00 :   31f9397:        vxorpd  %xmm1, %xmm1, %xmm1
+    0.00 :   31f939b:        vxorpd  %xmm9, %xmm9, %xmm9
+    0.00 :   31f93a0:        vxorpd  %xmm8, %xmm8, %xmm8
+    0.01 :   31f93a5:        vxorpd  %xmm7, %xmm7, %xmm7
+    0.00 :   31f93a9:        vxorpd  %xmm6, %xmm6, %xmm6
+    0.00 :   31f93ad:        vxorpd  %xmm5, %xmm5, %xmm5
+    0.00 :   31f93b1:        vxorpd  %xmm4, %xmm4, %xmm4
+    0.00 :   31f93b5:        vxorpd  %xmm3, %xmm3, %xmm3
+    0.00 :   31f93b9:        vxorpd  %xmm2, %xmm2, %xmm2
+    0.00 :   31f93bd:        xorl    %esi, %esi
+    0.00 :   31f93bf:        nop
+    0.00 :   31f93c0:        cmpq    %rsi, %rdi
+    0.00 :   31f93c3:        je      0x31fbb72 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x44d2>
+    0.06 :   31f93c9:        vmovapd -0x20(%rdx), %ymm11
+    0.47 :   31f93ce:        vmovapd (%rdx), %ymm10
+    0.27 :   31f93d2:        vmovapd -0x20(%rcx), %ymm13
+    1.71 :   31f93d7:        vmovapd (%rcx), %ymm12
+    0.66 :   31f93db:        vfmadd231pd     -0x120(%rdx), %ymm13, %ymm9
+    0.53 :   31f93e4:        vfmadd231pd     -0x100(%rdx), %ymm12, %ymm8
+    0.37 :   31f93ed:        vfmadd231pd     -0x120(%rcx), %ymm11, %ymm9
+    0.96 :   31f93f6:        vfmadd231pd     -0x100(%rcx), %ymm10, %ymm8
+    0.59 :   31f93ff:        vfmadd231pd     -0xe0(%rdx), %ymm13, %ymm7
+    0.11 :   31f9408:        vfmadd231pd     -0xc0(%rdx), %ymm12, %ymm6
+    0.09 :   31f9411:        vfmadd231pd     -0xe0(%rcx), %ymm11, %ymm7
+    0.55 :   31f941a:        vfmadd231pd     -0xc0(%rcx), %ymm10, %ymm6
+    0.49 :   31f9423:        vfmadd231pd     -0xa0(%rdx), %ymm13, %ymm5
+    0.10 :   31f942c:        vfmadd231pd     -0x80(%rdx), %ymm12, %ymm4
+    0.10 :   31f9432:        vfmadd231pd     -0xa0(%rcx), %ymm11, %ymm5
+    0.59 :   31f943b:        vfmadd231pd     -0x80(%rcx), %ymm10, %ymm4
+    0.49 :   31f9441:        vfmadd231pd     -0x60(%rdx), %ymm13, %ymm3
+    0.07 :   31f9447:        vfmadd231pd     -0x40(%rdx), %ymm12, %ymm2
+    0.04 :   31f944d:        vfmadd231pd     -0x60(%rcx), %ymm11, %ymm3
+    0.62 :   31f9453:        vfmadd231pd     -0x40(%rcx), %ymm10, %ymm2
+    0.16 :   31f9459:        incq    %rsi
+    0.01 :   31f945c:        vfmadd231pd     %ymm13, %ymm11, %ymm0
+    0.01 :   31f9461:        vfmadd231pd     %ymm12, %ymm10, %ymm1
+    0.06 :   31f9466:        addq    $-0xc80, %rcx
+    0.07 :   31f946d:        addq    $0xc80, %rdx
+    0.00 :   31f9474:        cmpq    %rsi, %r13
+    0.00 :   31f9477:        jne     0x31f93c0 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x1d20>
+    0.00 :   31f947d:        movq    0x58(%r12), %rsi
+    0.01 :   31f9482:        cmpq    %rsi, %r14
+    0.00 :   31f9485:        jae     0x31fbc98 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x45f8>
+    0.01 :   31f948b:        addq    %rbx, %rax
+    0.00 :   31f948e:        vmovapd 0x340(%rsp), %ymm11
+    0.00 :   31f9497:        vmulpd  (%r9,%rax), %ymm11, %ymm10
+    0.01 :   31f949d:        vaddpd  %ymm10, %ymm9, %ymm10
+    0.01 :   31f94a2:        vmulpd  0x20(%r9,%rax), %ymm11, %ymm9
+    0.00 :   31f94a9:        vaddpd  %ymm9, %ymm8, %ymm9
+    0.00 :   31f94ae:        vmulpd  0x40(%r9,%rax), %ymm11, %ymm8
+    0.00 :   31f94b5:        vaddpd  %ymm7, %ymm8, %ymm8
+    0.00 :   31f94b9:        vmulpd  0x60(%r9,%rax), %ymm11, %ymm7
+    0.01 :   31f94c0:        vaddpd  %ymm7, %ymm6, %ymm7
+    0.00 :   31f94c4:        vmulpd  0x80(%r9,%rax), %ymm11, %ymm6
+    0.01 :   31f94ce:        vaddpd  %ymm6, %ymm5, %ymm6
+    0.01 :   31f94d2:        vmulpd  0xa0(%r9,%rax), %ymm11, %ymm5
+    0.00 :   31f94dc:        vaddpd  %ymm5, %ymm4, %ymm5
+    0.01 :   31f94e0:        vmulpd  0xc0(%r9,%rax), %ymm11, %ymm4
+    0.00 :   31f94ea:        vaddpd  %ymm4, %ymm3, %ymm4
+    0.00 :   31f94ee:        vmulpd  0xe0(%r9,%rax), %ymm11, %ymm3
+    0.00 :   31f94f8:        vaddpd  %ymm3, %ymm2, %ymm3
+    0.01 :   31f94fc:        vmulpd  0x100(%r9,%rax), %ymm11, %ymm2
+    0.00 :   31f9506:        vaddpd  %ymm2, %ymm0, %ymm2
+    0.00 :   31f950a:        vmulpd  0x120(%r9,%rax), %ymm11, %ymm0
+    0.00 :   31f9514:        vaddpd  %ymm0, %ymm1, %ymm0
+    0.00 :   31f9518:        movq    0x50(%r12), %rax
+    0.00 :   31f951d:        addq    %rbx, %rax
+    0.00 :   31f9520:        vmovapd %ymm10, (%r9,%rax)
+    0.02 :   31f9526:        vmovapd %ymm9, 0x20(%r9,%rax)
+    0.00 :   31f952d:        vmovapd %ymm8, 0x40(%r9,%rax)
+    0.00 :   31f9534:        vmovapd %ymm7, 0x60(%r9,%rax)
+    0.01 :   31f953b:        vmovapd %ymm6, 0x80(%r9,%rax)
+    0.01 :   31f9545:        vmovapd %ymm5, 0xa0(%r9,%rax)
+    0.01 :   31f954f:        vmovapd %ymm4, 0xc0(%r9,%rax)
+    0.00 :   31f9559:        vmovapd %ymm3, 0xe0(%r9,%rax)
+    0.01 :   31f9563:        vmovapd %ymm2, 0x100(%r9,%rax)
+    0.01 :   31f956d:        vmovapd %ymm0, 0x120(%r9,%rax)
+    0.01 :   31f9577:        movq    0x70(%r12), %rsi
+    0.01 :   31f957c:        cmpq    %rsi, %r14
+    0.00 :   31f957f:        jae     0x31fbc4e <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x45ae>
+    0.00 :   31f9585:        movq    0x88(%r12), %rsi
+    0.02 :   31f958d:        cmpq    %rsi, %r14
+    0.00 :   31f9590:        jae     0x31fbc85 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x45e5>
+    0.01 :   31f9596:        vmovapd %ymm15, 0x880(%rsp)
+    0.00 :   31f959f:        vmovapd %ymm3, 0xce0(%rsp)
+    0.02 :   31f95a8:        vmovapd %ymm4, 0xd00(%rsp)
+    0.01 :   31f95b1:        vmovapd %ymm5, 0xd20(%rsp)
+    0.01 :   31f95ba:        vmovapd %ymm6, 0xd40(%rsp)
+    0.00 :   31f95c3:        vmovapd %ymm7, 0xd60(%rsp)
+    0.02 :   31f95cc:        vmovapd %ymm0, 0xd80(%rsp)
+    0.01 :   31f95d5:        vmovapd %ymm8, 0xda0(%rsp)
+    0.00 :   31f95de:        vmovapd %ymm2, 0xdc0(%rsp)
+    0.00 :   31f95e7:        vmovapd %ymm9, 0xde0(%rsp)
+    0.04 :   31f95f0:        vmovapd %ymm10, 0xe00(%rsp)
+    0.01 :   31f95f9:        vmovapd %ymm14, 0xe20(%rsp)
+    0.00 :   31f9602:        movq    0x68(%r12), %rax
+    0.02 :   31f9607:        leaq    (%rax,%rbx), %rcx
+    0.00 :   31f960b:        vmovapd 0xb20(%rsp), %ymm8
+    0.04 :   31f9614:        vmulpd  0x100(%r9,%rcx), %ymm8, %ymm1
+    0.34 :   31f961e:        vmulpd  0x120(%r9,%rcx), %ymm8, %ymm5
+    0.10 :   31f9628:        vmulpd  (%r9,%rcx), %ymm8, %ymm2
+    0.08 :   31f962e:        vmovapd %ymm2, 0x5e0(%rsp)
+    0.01 :   31f9637:        vmulpd  0x20(%r9,%rcx), %ymm8, %ymm6
+    0.05 :   31f963e:        vmulpd  0x40(%r9,%rcx), %ymm8, %ymm0
+    0.05 :   31f9645:        vmovapd %ymm0, 0x540(%rsp)
+    0.01 :   31f964e:        vmulpd  0x60(%r9,%rcx), %ymm8, %ymm11
+    0.04 :   31f9655:        vmulpd  0x80(%r9,%rcx), %ymm8, %ymm0
+    0.04 :   31f965f:        vmovapd %ymm0, 0x600(%rsp)
+    0.00 :   31f9668:        vmulpd  0xa0(%r9,%rcx), %ymm8, %ymm3
+    0.03 :   31f9672:        vmulpd  0xc0(%r9,%rcx), %ymm8, %ymm2
+    0.04 :   31f967c:        vmulpd  0xe0(%r9,%rcx), %ymm8, %ymm14
+    0.01 :   31f9686:        movq    0x80(%r12), %rcx
+    0.00 :   31f968e:        leaq    (%rcx,%rbx), %rdx
+    0.00 :   31f9692:        vmulpd  0x100(%r9,%rdx), %ymm8, %ymm15
+    0.12 :   31f969c:        vmulpd  0x120(%r9,%rdx), %ymm8, %ymm0
+    0.06 :   31f96a6:        vmovapd %ymm0, 0x9a0(%rsp)
+    0.01 :   31f96af:        vmulpd  (%r9,%rdx), %ymm8, %ymm4
+    0.06 :   31f96b5:        vmulpd  0x20(%r9,%rdx), %ymm8, %ymm9
+    0.03 :   31f96bc:        vmulpd  0x40(%r9,%rdx), %ymm8, %ymm12
+    0.03 :   31f96c3:        vmulpd  0x60(%r9,%rdx), %ymm8, %ymm0
+    0.03 :   31f96ca:        vmulpd  0x80(%r9,%rdx), %ymm8, %ymm10
+    0.04 :   31f96d4:        vmulpd  0xa0(%r9,%rdx), %ymm8, %ymm7
+    0.02 :   31f96de:        vmulpd  0xc0(%r9,%rdx), %ymm8, %ymm13
+    0.02 :   31f96e8:        vmulpd  0xe0(%r9,%rdx), %ymm8, %ymm8
+    0.01 :   31f96f2:        testq   %r14, %r14
+    0.00 :   31f96f5:        je      0x31f9840 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x21a0>
+    0.00 :   31f96fb:        leaq    -0x1(%r14), %rdx
+    0.00 :   31f96ff:        imulq   $0xc80, %rdx, %rdx
+    0.00 :   31f9706:        addq    %rdx, %rax
+    0.00 :   31f9709:        movq    0x300(%rsp), %rsi
+    0.01 :   31f9711:        shlq    $0x6, %rsi
+    0.00 :   31f9715:        leaq    (%rsi,%rsi,4), %rsi
+    0.00 :   31f9719:        vaddpd  0x120(%rax,%rsi), %ymm5, %ymm5
+    0.17 :   31f9722:        vmovapd %ymm5, 0x660(%rsp)
+    0.01 :   31f972b:        vaddpd  0x100(%rax,%rsi), %ymm1, %ymm1
+    0.05 :   31f9734:        vmovapd %ymm1, 0x480(%rsp)
+    0.01 :   31f973d:        vaddpd  0xe0(%rax,%rsi), %ymm14, %ymm14
+    0.05 :   31f9746:        vaddpd  0xc0(%rax,%rsi), %ymm2, %ymm2
+    0.04 :   31f974f:        vmovapd %ymm2, 0x460(%rsp)
+    0.00 :   31f9758:        vaddpd  0xa0(%rax,%rsi), %ymm3, %ymm3
+    0.05 :   31f9761:        vmovapd %ymm3, 0x620(%rsp)
+    0.00 :   31f976a:        vmovapd 0x600(%rsp), %ymm1
+    0.00 :   31f9773:        vaddpd  0x80(%rax,%rsi), %ymm1, %ymm1
+    0.04 :   31f977c:        vmovapd %ymm1, 0x600(%rsp)
+    0.00 :   31f9785:        vaddpd  0x60(%rax,%rsi), %ymm11, %ymm11
+    0.04 :   31f978b:        vmovapd 0x540(%rsp), %ymm5
+    0.00 :   31f9794:        vaddpd  0x40(%rax,%rsi), %ymm5, %ymm5
+    0.03 :   31f979a:        vaddpd  0x20(%rax,%rsi), %ymm6, %ymm6
+    0.03 :   31f97a0:        vmovapd 0x5e0(%rsp), %ymm1
+    0.00 :   31f97a9:        vaddpd  (%rax,%rsi), %ymm1, %ymm1
+    0.02 :   31f97ae:        vmovapd %ymm1, 0x5e0(%rsp)
+    0.00 :   31f97b7:        addq    %rdx, %rcx
+    0.01 :   31f97ba:        vaddpd  (%rcx,%rsi), %ymm4, %ymm4
+    0.06 :   31f97bf:        vmovapd %ymm4, 0xb00(%rsp)
+    0.00 :   31f97c8:        vaddpd  0x20(%rcx,%rsi), %ymm9, %ymm3
+    0.04 :   31f97ce:        vaddpd  0x40(%rcx,%rsi), %ymm12, %ymm2
+    0.03 :   31f97d4:        vaddpd  0x60(%rcx,%rsi), %ymm0, %ymm0
+    0.04 :   31f97da:        vaddpd  0x80(%rcx,%rsi), %ymm10, %ymm10
+    0.03 :   31f97e3:        vaddpd  0xa0(%rcx,%rsi), %ymm7, %ymm7
+    0.03 :   31f97ec:        vaddpd  0xc0(%rcx,%rsi), %ymm13, %ymm13
+    0.04 :   31f97f5:        vaddpd  0xe0(%rcx,%rsi), %ymm8, %ymm8
+    0.03 :   31f97fe:        vaddpd  0x100(%rcx,%rsi), %ymm15, %ymm15
+    0.03 :   31f9807:        vmovapd %ymm15, 0x320(%rsp)
+    0.01 :   31f9810:        vmovapd 0x9a0(%rsp), %ymm1
+    0.00 :   31f9819:        vaddpd  0x120(%rcx,%rsi), %ymm1, %ymm1
+    0.02 :   31f9822:        vmovapd %ymm1, 0x9a0(%rsp)
+    0.00 :   31f982b:        vmovapd %ymm0, %ymm1
+    0.00 :   31f982f:        jmp     0x31f988b <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x21eb>
+    0.00 :   31f9831:        nopw    %cs:(%rax,%rax)
+    0.00 :   31f9840:        vmovapd %ymm5, 0x660(%rsp)
+    0.00 :   31f9849:        vmovapd %ymm4, 0xb00(%rsp)
+    0.00 :   31f9852:        vmovapd %ymm15, 0x320(%rsp)
+    0.00 :   31f985b:        vmovapd %ymm3, 0x620(%rsp)
+    0.00 :   31f9864:        vmovapd %ymm2, 0x460(%rsp)
+    0.00 :   31f986d:        vmovapd %ymm1, 0x480(%rsp)
+    0.00 :   31f9876:        vmovapd %ymm0, %ymm1
+    0.00 :   31f987a:        vmovapd %ymm12, %ymm2
+    0.00 :   31f987e:        vmovapd %ymm9, %ymm3
+    0.00 :   31f9882:        vmovapd 0x540(%rsp), %ymm5
+    0.01 :   31f988b:        movq    0x40(%r12), %rdi
+    0.00 :   31f9890:        movq    0x58(%r15), %r12
+    0.01 :   31f9894:        movq    0x10(%r15), %rax
+    0.00 :   31f9898:        cmpq    %rax, %r14
+    0.00 :   31f989b:        movq    %rdi, 0x530(%rsp)
+    0.00 :   31f98a3:        jae     0x31fbc61 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x45c1>
+    0.00 :   31f98a9:        movq    0x28(%r15), %rax
+    0.00 :   31f98ad:        cmpq    %rax, %r14
+    0.00 :   31f98b0:        jae     0x31fbc2a <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x458a>
+    0.00 :   31f98b6:        vmovapd %ymm11, 0xca0(%rsp)
+    0.00 :   31f98bf:        movq    %r8, 0x538(%rsp)
+    0.00 :   31f98c7:        movq    0x50(%r15), %rax
+    0.00 :   31f98cb:        movq    0xe0(%rsp), %rcx
+    0.01 :   31f98d3:        movq    0x38(%rcx), %r8
+    0.02 :   31f98d7:        movq    0x1d0(%rsp), %rcx
+    0.01 :   31f98df:        addq    %rcx, %r8
+    0.00 :   31f98e2:        leaq    (%rax,%rcx), %r10
+    0.00 :   31f98e6:        movq    0x20(%r15), %r11
+    0.00 :   31f98ea:        movq    0x1d8(%rsp), %rcx
+    0.00 :   31f98f2:        addq    %rcx, %r11
+    0.00 :   31f98f5:        movq    0x8(%r15), %rdx
+    0.01 :   31f98f9:        addq    %rcx, %rdx
+    0.00 :   31f98fc:        negq    %rdi
+    0.07 :   31f98ff:        vxorpd  %xmm4, %xmm4, %xmm4
+    0.00 :   31f9903:        vmovapd %ymm4, 0xa0(%rsp)
+    0.00 :   31f990c:        movl    $0x120, %r15d
+    0.00 :   31f9912:        xorl    %ebx, %ebx
+    0.01 :   31f9914:        movl    $0x120, %ecx
+    0.00 :   31f9919:        vmovapd %ymm4, 0x80(%rsp)
+    0.00 :   31f9922:        vmovapd %ymm4, 0x60(%rsp)
+    0.00 :   31f9928:        vmovapd %ymm4, 0x140(%rsp)
+    0.02 :   31f9931:        vmovapd %ymm4, 0x440(%rsp)
+    0.01 :   31f993a:        vmovapd %ymm4, 0x420(%rsp)
+    0.00 :   31f9943:        vmovapd %ymm4, 0x400(%rsp)
+    0.00 :   31f994c:        vmovapd %ymm4, 0x3e0(%rsp)
+    0.01 :   31f9955:        vmovapd %ymm4, 0x2e0(%rsp)
+    0.00 :   31f995e:        vmovapd %ymm4, 0x2c0(%rsp)
+    0.00 :   31f9967:        vmovapd %ymm4, 0x3c0(%rsp)
+    0.00 :   31f9970:        vmovapd %ymm4, 0x260(%rsp)
+    0.03 :   31f9979:        vmovapd %ymm4, 0x240(%rsp)
+    0.01 :   31f9982:        vmovapd %ymm4, 0x220(%rsp)
+    0.00 :   31f998b:        vmovapd %ymm4, 0x3a0(%rsp)
+    0.00 :   31f9994:        vmovapd %ymm4, 0x200(%rsp)
+    0.04 :   31f999d:        vmovapd %ymm4, 0x380(%rsp)
+    0.01 :   31f99a6:        vmovapd %ymm4, 0x360(%rsp)
+    0.00 :   31f99af:        vmovapd %ymm4, 0x2a0(%rsp)
+    0.00 :   31f99b8:        vmovapd %ymm4, 0x4e0(%rsp)
+    0.04 :   31f99c1:        vmovapd %ymm14, 0xcc0(%rsp)
+    0.01 :   31f99ca:        vmovapd %ymm5, 0x540(%rsp)
+    0.01 :   31f99d3:        vmovapd %ymm6, 0xc80(%rsp)
+    0.01 :   31f99dc:        vmovapd %ymm8, 0xc60(%rsp)
+    0.08 :   31f99e5:        vmovapd %ymm13, 0xc40(%rsp)
+    0.01 :   31f99ee:        vmovapd %ymm7, 0xc20(%rsp)
+    0.00 :   31f99f7:        vmovapd %ymm10, 0xc00(%rsp)
+    0.01 :   31f9a00:        vmovapd %ymm1, 0xbe0(%rsp)
+    0.11 :   31f9a09:        vmovapd %ymm2, 0xbc0(%rsp)
+    0.02 :   31f9a12:        vmovapd %ymm3, 0xba0(%rsp)
+    0.00 :   31f9a1b:        nopl    (%rax,%rax)
+    0.06 :   31f9a20:        cmpq    %rbx, %rdi
+    0.00 :   31f9a23:        je      0x31fbc6a <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x45ca>
+    0.00 :   31f9a29:        movq    %r12, %rsi
+    0.00 :   31f9a2c:        addq    %rbx, %rsi
+    0.00 :   31f9a2f:        je      0x31fbd75 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x46d5>
+    0.05 :   31f9a35:        vmovapd -0x20(%r8,%rcx), %ymm8
+    4.93 :   31f9a3c:        vmovapd %ymm8, 0x180(%rsp)
+    0.51 :   31f9a45:        vmovaps -0xa0(%r8,%rcx), %ymm4
+    1.10 :   31f9a4f:        vmovaps %ymm4, 0x20(%rsp)
+    0.24 :   31f9a55:        vmovapd -0x120(%r8,%rcx), %ymm14
+    0.56 :   31f9a5f:        vmovapd %ymm14, 0x160(%rsp)
+    0.17 :   31f9a68:        vmovapd -0xe0(%r8,%rcx), %ymm10
+    0.59 :   31f9a72:        vmovapd %ymm10, 0x7a0(%rsp)
+    0.17 :   31f9a7b:        vmovapd -0x120(%r10,%rcx), %ymm5
+    0.18 :   31f9a85:        vmovapd %ymm5, 0x120(%rsp)
+    0.07 :   31f9a8e:        vmovapd -0xe0(%r10,%rcx), %ymm9
+    0.14 :   31f9a98:        vmovapd %ymm9, 0x7e0(%rsp)
+    0.11 :   31f9aa1:        vmovapd -0x20(%r10,%rcx), %ymm1
+    0.14 :   31f9aa8:        vmovapd %ymm1, 0x1e0(%rsp)
+    0.07 :   31f9ab1:        vmovapd -0x20(%rdx,%r15), %ymm13
+    0.25 :   31f9ab8:        vmovapd %ymm13, 0x4c0(%rsp)
+    0.10 :   31f9ac1:        vmovapd -0x120(%rdx,%r15), %ymm12
+    0.21 :   31f9acb:        vmovapd %ymm12, 0x280(%rsp)
+    0.11 :   31f9ad4:        vmovapd -0xe0(%rdx,%r15), %ymm15
+    0.18 :   31f9ade:        vmovapd %ymm15, 0x580(%rsp)
+    0.09 :   31f9ae7:        vmovapd -0x120(%r11,%r15), %ymm6
+    0.21 :   31f9af1:        vmovapd %ymm6, 0x4a0(%rsp)
+    0.11 :   31f9afa:        vmovapd -0xe0(%r11,%r15), %ymm7
+    0.17 :   31f9b04:        vmovapd %ymm7, 0x820(%rsp)
+    0.09 :   31f9b0d:        vmovapd -0x20(%r11,%r15), %ymm2
+    0.13 :   31f9b14:        vmovapd %ymm2, 0x100(%rsp)
+    0.10 :   31f9b1d:        vmovapd 0x340(%rsp), %ymm3
+    0.00 :   31f9b26:        vmulpd  %ymm1, %ymm3, %ymm0
+    0.07 :   31f9b2a:        vmulpd  %ymm5, %ymm3, %ymm1
+    0.01 :   31f9b2e:        vaddpd  %ymm1, %ymm14, %ymm5
+    0.06 :   31f9b32:        vaddpd  %ymm0, %ymm8, %ymm0
+    0.01 :   31f9b36:        vaddpd  %ymm2, %ymm13, %ymm1
+    0.09 :   31f9b3a:        vmovapd 0x360(%rsp), %ymm4
+    0.01 :   31f9b43:        vfmadd231pd     %ymm5, %ymm1, %ymm4
+    0.13 :   31f9b48:        vaddpd  %ymm6, %ymm12, %ymm2
+    0.01 :   31f9b4c:        vfmadd231pd     %ymm2, %ymm0, %ymm4
+    0.25 :   31f9b51:        vmovapd %ymm4, 0x360(%rsp)
+    0.06 :   31f9b5a:        vmulpd  %ymm3, %ymm9, %ymm2
+    0.01 :   31f9b5e:        vaddpd  %ymm2, %ymm10, %ymm2
+    0.01 :   31f9b62:        vmovapd 0x200(%rsp), %ymm4
+    0.05 :   31f9b6b:        vfmadd231pd     %ymm2, %ymm1, %ymm4
+    0.09 :   31f9b70:        vaddpd  %ymm7, %ymm15, %ymm2
+    0.01 :   31f9b74:        vfmadd231pd     %ymm2, %ymm0, %ymm4
+    0.12 :   31f9b79:        vmovapd %ymm4, 0x200(%rsp)
+    0.06 :   31f9b82:        vmovapd -0xa0(%r10,%rcx), %ymm14
+    0.14 :   31f9b8c:        vmulpd  %ymm3, %ymm14, %ymm2
+    0.07 :   31f9b90:        vaddpd  0x20(%rsp), %ymm2, %ymm2
+    0.07 :   31f9b96:        vmovapd 0x220(%rsp), %ymm4
+    0.05 :   31f9b9f:        vfmadd231pd     %ymm2, %ymm1, %ymm4
+    0.14 :   31f9ba4:        vmovapd -0xa0(%rdx,%r15), %ymm5
+    0.17 :   31f9bae:        vmovapd %ymm5, 0x740(%rsp)
+    0.04 :   31f9bb7:        vmovapd -0xa0(%r11,%r15), %ymm2
+    0.15 :   31f9bc1:        vmovapd %ymm2, 0x760(%rsp)
+    0.07 :   31f9bca:        vaddpd  %ymm2, %ymm5, %ymm2
+    0.08 :   31f9bce:        vfmadd231pd     %ymm2, %ymm0, %ymm4
+    0.17 :   31f9bd3:        vmovapd %ymm4, 0x220(%rsp)
+    0.08 :   31f9bdc:        vmovapd -0x60(%r8,%rcx), %ymm6
+    0.84 :   31f9be3:        vmovapd -0x60(%r10,%rcx), %ymm4
+    0.09 :   31f9bea:        vmulpd  %ymm4, %ymm3, %ymm2
+    0.06 :   31f9bee:        vaddpd  %ymm2, %ymm6, %ymm2
+    0.26 :   31f9bf2:        vmovapd 0x260(%rsp), %ymm11
+    0.03 :   31f9bfb:        vfmadd231pd     %ymm2, %ymm1, %ymm11
+    0.22 :   31f9c00:        vmovapd -0x60(%rdx,%r15), %ymm12
+    0.13 :   31f9c07:        vmovapd -0x60(%r11,%r15), %ymm9
+    0.16 :   31f9c0e:        vaddpd  %ymm9, %ymm12, %ymm2
+    0.12 :   31f9c13:        vfmadd231pd     %ymm2, %ymm0, %ymm11
+    0.26 :   31f9c18:        vmovapd %ymm11, 0x260(%rsp)
+    0.10 :   31f9c21:        vmovapd 0x4e0(%rsp), %ymm2
+    0.03 :   31f9c2a:        vfmadd231pd     %ymm1, %ymm0, %ymm2
+    0.02 :   31f9c2f:        vmovapd %ymm2, 0x4e0(%rsp)
+    0.01 :   31f9c38:        vmovapd -0x100(%r8,%rcx), %ymm1
+    0.07 :   31f9c42:        vmovapd %ymm1, 0x840(%rsp)
+    0.04 :   31f9c4b:        vmovapd -0x100(%r10,%rcx), %ymm0
+    0.01 :   31f9c55:        vmovapd %ymm0, 0x860(%rsp)
+    0.01 :   31f9c5e:        vmulpd  %ymm0, %ymm3, %ymm0
+    0.08 :   31f9c62:        vaddpd  %ymm0, %ymm1, %ymm0
+    0.03 :   31f9c66:        vmovapd (%rdx,%r15), %ymm1
+    0.10 :   31f9c6c:        vmovapd %ymm1, 0x5c0(%rsp)
+    0.03 :   31f9c75:        vmovapd (%r11,%r15), %ymm2
+    0.15 :   31f9c7b:        vmovapd %ymm2, 0x5a0(%rsp)
+    0.05 :   31f9c84:        vaddpd  %ymm2, %ymm1, %ymm1
+    0.06 :   31f9c88:        vmovapd 0x380(%rsp), %ymm11
+    0.01 :   31f9c91:        vfmadd231pd     %ymm0, %ymm1, %ymm11
+    0.14 :   31f9c96:        vmovapd (%r8,%rcx), %ymm2
+    0.38 :   31f9c9c:        vmovapd %ymm2, 0x800(%rsp)
+    0.08 :   31f9ca5:        vmovapd (%r10,%rcx), %ymm0
+    0.05 :   31f9cab:        vmovapd %ymm0, 0x560(%rsp)
+    0.08 :   31f9cb4:        vmulpd  %ymm0, %ymm3, %ymm0
+    0.03 :   31f9cb8:        vaddpd  %ymm0, %ymm2, %ymm0
+    0.10 :   31f9cbc:        vmovapd -0x100(%rdx,%r15), %ymm5
+    0.01 :   31f9cc6:        vmovapd %ymm5, 0x780(%rsp)
+    0.05 :   31f9ccf:        vmovapd -0x100(%r11,%r15), %ymm2
+    0.02 :   31f9cd9:        vmovapd %ymm2, 0x7c0(%rsp)
+    0.05 :   31f9ce2:        vaddpd  %ymm2, %ymm5, %ymm2
+    0.01 :   31f9ce6:        vfmadd231pd     %ymm2, %ymm0, %ymm11
+    0.19 :   31f9ceb:        vmovapd %ymm11, 0x380(%rsp)
+    0.09 :   31f9cf4:        vmovapd -0xc0(%r8,%rcx), %ymm5
+    0.03 :   31f9cfe:        vmovapd %ymm5, 0x6c0(%rsp)
+    0.03 :   31f9d07:        vmovapd -0xc0(%r10,%rcx), %ymm2
+    0.04 :   31f9d11:        vmovapd %ymm2, 0x6e0(%rsp)
+    0.08 :   31f9d1a:        vmulpd  %ymm2, %ymm3, %ymm2
+    0.05 :   31f9d1e:        vaddpd  %ymm2, %ymm5, %ymm2
+    0.09 :   31f9d22:        vmovapd 0x3a0(%rsp), %ymm11
+    0.03 :   31f9d2b:        vfmadd231pd     %ymm2, %ymm1, %ymm11
+    0.17 :   31f9d30:        vmovapd -0xc0(%rdx,%r15), %ymm5
+    0.02 :   31f9d3a:        vmovapd %ymm5, 0x700(%rsp)
+    0.02 :   31f9d43:        vmovapd -0xc0(%r11,%r15), %ymm2
+    0.04 :   31f9d4d:        vmovapd %ymm2, 0x720(%rsp)
+    0.09 :   31f9d56:        vaddpd  %ymm2, %ymm5, %ymm2
+    0.04 :   31f9d5a:        vfmadd231pd     %ymm2, %ymm0, %ymm11
+    0.17 :   31f9d5f:        vmovapd %ymm11, 0x3a0(%rsp)
+    0.08 :   31f9d68:        vmovapd -0x80(%r8,%rcx), %ymm5
+    0.05 :   31f9d6f:        vmovapd %ymm5, 0x640(%rsp)
+    0.03 :   31f9d78:        vmovapd -0x80(%r10,%rcx), %ymm2
+    0.02 :   31f9d7f:        vmovapd %ymm2, 0x680(%rsp)
+    0.07 :   31f9d88:        vmulpd  %ymm2, %ymm3, %ymm2
+    0.05 :   31f9d8c:        vaddpd  %ymm2, %ymm5, %ymm2
+    0.09 :   31f9d90:        vmovapd 0x240(%rsp), %ymm11
+    0.03 :   31f9d99:        vfmadd231pd     %ymm2, %ymm1, %ymm11
+    0.19 :   31f9d9e:        vmovapd -0x80(%rdx,%r15), %ymm2
+    0.04 :   31f9da5:        vmovapd %ymm2, 0x6a0(%rsp)
+    0.01 :   31f9dae:        vmovapd -0x80(%r11,%r15), %ymm13
+    0.01 :   31f9db5:        vaddpd  %ymm2, %ymm13, %ymm2
+    0.10 :   31f9db9:        vfmadd231pd     %ymm2, %ymm0, %ymm11
+    0.20 :   31f9dbe:        vmovapd %ymm11, 0x240(%rsp)
+    0.08 :   31f9dc7:        vmovapd -0x40(%r8,%rcx), %ymm8
+    0.01 :   31f9dce:        vmovapd -0x40(%r10,%rcx), %ymm5
+    0.03 :   31f9dd5:        vmulpd  %ymm5, %ymm3, %ymm3
+    0.04 :   31f9dd9:        vaddpd  %ymm3, %ymm8, %ymm3
+    0.12 :   31f9ddd:        vmovapd 0x3c0(%rsp), %ymm2
+    0.00 :   31f9de6:        vfmadd231pd     %ymm3, %ymm1, %ymm2
+    0.16 :   31f9deb:        vmovapd -0x40(%rdx,%r15), %ymm10
+    0.04 :   31f9df2:        vmovapd -0x40(%r11,%r15), %ymm7
+    0.04 :   31f9df9:        vaddpd  %ymm7, %ymm10, %ymm15
+    0.05 :   31f9dfd:        vfmadd231pd     %ymm15, %ymm0, %ymm2
+    0.27 :   31f9e02:        vmovapd %ymm2, 0x3c0(%rsp)
+    0.11 :   31f9e0b:        vmovapd 0x2a0(%rsp), %ymm2
+    0.02 :   31f9e14:        vfmadd231pd     %ymm1, %ymm0, %ymm2
+    0.01 :   31f9e19:        vmovapd %ymm2, 0x2a0(%rsp)
+    0.03 :   31f9e22:        vmovapd 0x160(%rsp), %ymm0
+    0.07 :   31f9e2b:        vsubpd  0x120(%rsp), %ymm0, %ymm15
+    0.04 :   31f9e34:        vmovapd 0x7a0(%rsp), %ymm0
+    0.02 :   31f9e3d:        vsubpd  0x7e0(%rsp), %ymm0, %ymm2
+    0.04 :   31f9e46:        vmovapd 0x20(%rsp), %ymm0
+    0.07 :   31f9e4c:        vsubpd  %ymm14, %ymm0, %ymm14
+    0.04 :   31f9e51:        vsubpd  %ymm4, %ymm6, %ymm11
+    0.00 :   31f9e55:        vmovapd 0x180(%rsp), %ymm0
+    0.02 :   31f9e5e:        vsubpd  0x1e0(%rsp), %ymm0, %ymm4
+    0.15 :   31f9e67:        vmovapd 0x280(%rsp), %ymm0
+    0.02 :   31f9e70:        vsubpd  0x4a0(%rsp), %ymm0, %ymm1
+    0.08 :   31f9e79:        vmovapd 0x580(%rsp), %ymm0
+    0.01 :   31f9e82:        vsubpd  0x820(%rsp), %ymm0, %ymm0
+    0.18 :   31f9e8b:        vmovapd 0x740(%rsp), %ymm3
+    0.02 :   31f9e94:        vsubpd  0x760(%rsp), %ymm3, %ymm3
+    0.09 :   31f9e9d:        vsubpd  %ymm9, %ymm12, %ymm9
+    0.01 :   31f9ea2:        vmovapd 0x4c0(%rsp), %ymm6
+    0.06 :   31f9eab:        vsubpd  0x100(%rsp), %ymm6, %ymm6
+    0.11 :   31f9eb4:        vmovapd 0x3e0(%rsp), %ymm12
+    0.03 :   31f9ebd:        vfmadd231pd     %ymm15, %ymm6, %ymm12
+    0.29 :   31f9ec2:        vfmadd231pd     %ymm1, %ymm4, %ymm12
+    0.42 :   31f9ec7:        vmovapd %ymm12, 0x3e0(%rsp)
+    0.13 :   31f9ed0:        vmovapd 0x420(%rsp), %ymm1
+    0.01 :   31f9ed9:        vfmadd231pd     %ymm2, %ymm6, %ymm1
+    0.01 :   31f9ede:        vfmadd231pd     %ymm0, %ymm4, %ymm1
+    0.06 :   31f9ee3:        vmovapd %ymm1, 0x420(%rsp)
+    0.13 :   31f9eec:        vmovapd 0x140(%rsp), %ymm0
+    0.01 :   31f9ef5:        vfmadd231pd     %ymm14, %ymm6, %ymm0
+    0.01 :   31f9efa:        vfmadd231pd     %ymm3, %ymm4, %ymm0
+    0.08 :   31f9eff:        vmovapd %ymm0, 0x140(%rsp)
+    0.10 :   31f9f08:        vmovapd 0x80(%rsp), %ymm0
+    0.01 :   31f9f11:        vfmadd231pd     %ymm11, %ymm6, %ymm0
+    0.02 :   31f9f16:        vfmadd231pd     %ymm9, %ymm4, %ymm0
+    0.09 :   31f9f1b:        vmovapd %ymm0, 0x80(%rsp)
+    0.11 :   31f9f24:        vmovapd 0x2c0(%rsp), %ymm0
+    0.01 :   31f9f2d:        vfmadd231pd     %ymm6, %ymm4, %ymm0
+    0.02 :   31f9f32:        vmovapd %ymm0, 0x2c0(%rsp)
+    0.05 :   31f9f3b:        vmovapd 0x840(%rsp), %ymm0
+    0.08 :   31f9f44:        vsubpd  0x860(%rsp), %ymm0, %ymm0
+    0.06 :   31f9f4d:        vmovapd 0x6c0(%rsp), %ymm1
+    0.01 :   31f9f56:        vsubpd  0x6e0(%rsp), %ymm1, %ymm1
+    0.11 :   31f9f5f:        vmovapd 0x640(%rsp), %ymm2
+    0.06 :   31f9f68:        vsubpd  0x680(%rsp), %ymm2, %ymm2
+    0.07 :   31f9f71:        vsubpd  %ymm5, %ymm8, %ymm3
+    0.01 :   31f9f75:        vmovapd 0x800(%rsp), %ymm4
+    0.04 :   31f9f7e:        vsubpd  0x560(%rsp), %ymm4, %ymm4
+    0.17 :   31f9f87:        vmovapd 0x780(%rsp), %ymm5
+    0.01 :   31f9f90:        vsubpd  0x7c0(%rsp), %ymm5, %ymm5
+    0.16 :   31f9f99:        vmovapd 0x700(%rsp), %ymm6
+    0.04 :   31f9fa2:        vsubpd  0x720(%rsp), %ymm6, %ymm6
+    0.14 :   31f9fab:        vmovapd 0x6a0(%rsp), %ymm8
+    0.01 :   31f9fb4:        vsubpd  %ymm13, %ymm8, %ymm8
+    0.09 :   31f9fb9:        vsubpd  %ymm7, %ymm10, %ymm7
+    0.03 :   31f9fbd:        vmovapd 0x5c0(%rsp), %ymm9
+    0.04 :   31f9fc6:        vsubpd  0x5a0(%rsp), %ymm9, %ymm9
+    0.13 :   31f9fcf:        vmovapd 0x400(%rsp), %ymm15
+    0.02 :   31f9fd8:        vfmadd231pd     %ymm0, %ymm9, %ymm15
+    0.40 :   31f9fdd:        vfmadd231pd     %ymm5, %ymm4, %ymm15
+    0.44 :   31f9fe2:        vmovapd %ymm15, 0x400(%rsp)
+    0.14 :   31f9feb:        vmovapd 0x440(%rsp), %ymm15
+    0.01 :   31f9ff4:        vfmadd231pd     %ymm1, %ymm9, %ymm15
+    0.01 :   31f9ff9:        vfmadd231pd     %ymm6, %ymm4, %ymm15
+    0.05 :   31f9ffe:        vmovapd %ymm15, 0x440(%rsp)
+    0.13 :   31fa007:        vmovapd 0x60(%rsp), %ymm15
+    0.01 :   31fa00d:        vfmadd231pd     %ymm2, %ymm9, %ymm15
+    0.01 :   31fa012:        vfmadd231pd     %ymm8, %ymm4, %ymm15
+    0.06 :   31fa017:        vmovapd %ymm15, 0x60(%rsp)
+    0.11 :   31fa01d:        vmovapd 0xa0(%rsp), %ymm15
+    0.01 :   31fa026:        vfmadd231pd     %ymm3, %ymm9, %ymm15
+    0.00 :   31fa02b:        vfmadd231pd     %ymm7, %ymm4, %ymm15
+    0.08 :   31fa030:        vmovapd %ymm15, 0xa0(%rsp)
+    0.11 :   31fa039:        vmovapd 0x2e0(%rsp), %ymm7
+    0.01 :   31fa042:        vfmadd231pd     %ymm9, %ymm4, %ymm7
+    0.01 :   31fa047:        vmovapd %ymm7, 0x2e0(%rsp)
+    0.05 :   31fa050:        addq    $0xc80, %rcx
+    0.07 :   31fa057:        addq    $-0xc80, %r15
+    0.00 :   31fa05e:        decq    %rbx
+    0.00 :   31fa061:        movq    %r13, %rsi
+    0.04 :   31fa064:        addq    %rbx, %rsi
+    0.00 :   31fa067:        jne     0x31f9a20 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x2380>
+    0.01 :   31fa06d:        cmpq    %r12, %r14
+    0.00 :   31fa070:        jae     0x31fbcf4 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4654>
+    0.01 :   31fa076:        leaq    0x1(%r14), %rdi
+    0.00 :   31fa07a:        cmpq    %r12, %rdi
+    0.00 :   31fa07d:        jae     0x31fbd0a <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x466a>
+    0.01 :   31fa083:        movq    0xd8(%rsp), %rbx
+    0.01 :   31fa08b:        leaq    (%rax,%rbx), %rcx
+    0.00 :   31fa08f:        movq    0x300(%rsp), %rdx
+    0.01 :   31fa097:        shlq    $0x6, %rdx
+    0.00 :   31fa09b:        leaq    (%rdx,%rdx,4), %r10
+    0.00 :   31fa09f:        vmovapd 0xb40(%rsp), %ymm9
+    0.04 :   31fa0a8:        vmulpd  0xe0(%rcx,%r10), %ymm9, %ymm0
+    0.05 :   31fa0b2:        vmovapd 0x960(%rsp), %ymm1
+    0.01 :   31fa0bb:        vsubpd  %ymm0, %ymm1, %ymm0
+    0.02 :   31fa0bf:        vmovapd 0xb60(%rsp), %ymm10
+    0.02 :   31fa0c8:        vmulpd  %ymm0, %ymm10, %ymm0
+    0.03 :   31fa0cc:        vmulpd  0xc0(%rcx,%r10), %ymm9, %ymm1
+    0.00 :   31fa0d6:        vmovapd 0x980(%rsp), %ymm2
+    0.00 :   31fa0df:        vsubpd  %ymm1, %ymm2, %ymm1
+    0.01 :   31fa0e3:        vmulpd  %ymm1, %ymm10, %ymm1
+    0.01 :   31fa0e7:        vmulpd  0xa0(%rcx,%r10), %ymm9, %ymm2
+    0.00 :   31fa0f1:        vmovapd 0x8a0(%rsp), %ymm3
+    0.01 :   31fa0fa:        vsubpd  %ymm2, %ymm3, %ymm2
+    0.01 :   31fa0fe:        vmulpd  %ymm2, %ymm10, %ymm2
+    0.01 :   31fa102:        vmulpd  0x80(%rcx,%r10), %ymm9, %ymm3
+    0.01 :   31fa10c:        vmovapd 0x8c0(%rsp), %ymm4
+    0.00 :   31fa115:        vsubpd  %ymm3, %ymm4, %ymm3
+    0.00 :   31fa119:        vmulpd  %ymm3, %ymm10, %ymm3
+    0.00 :   31fa11d:        vmulpd  0x60(%rcx,%r10), %ymm9, %ymm4
+    0.00 :   31fa124:        vmovapd 0x8e0(%rsp), %ymm5
+    0.00 :   31fa12d:        vsubpd  %ymm4, %ymm5, %ymm4
+    0.01 :   31fa131:        vmulpd  %ymm4, %ymm10, %ymm4
+    0.01 :   31fa135:        vmulpd  0x40(%rcx,%r10), %ymm9, %ymm5
+    0.00 :   31fa13c:        vmovapd 0x900(%rsp), %ymm6
+    0.00 :   31fa145:        vsubpd  %ymm5, %ymm6, %ymm5
+    0.00 :   31fa149:        vmulpd  %ymm5, %ymm10, %ymm5
+    0.01 :   31fa14d:        vmulpd  0x20(%rcx,%r10), %ymm9, %ymm6
+    0.00 :   31fa154:        vmovapd 0x920(%rsp), %ymm7
+    0.00 :   31fa15d:        vsubpd  %ymm6, %ymm7, %ymm6
+    0.00 :   31fa161:        vmulpd  %ymm6, %ymm10, %ymm6
+    0.01 :   31fa165:        vmulpd  (%rcx,%r10), %ymm9, %ymm7
+    0.00 :   31fa16b:        vmovapd 0x940(%rsp), %ymm8
+    0.00 :   31fa174:        vsubpd  %ymm7, %ymm8, %ymm7
+    0.00 :   31fa178:        vmulpd  %ymm7, %ymm10, %ymm7
+    0.01 :   31fa17c:        vmulpd  0x120(%rcx,%r10), %ymm9, %ymm8
+    0.00 :   31fa186:        vmovapd 0xe20(%rsp), %ymm11
+    0.01 :   31fa18f:        vsubpd  %ymm8, %ymm11, %ymm8
+    0.00 :   31fa194:        vmulpd  %ymm8, %ymm10, %ymm8
+    0.02 :   31fa199:        vmulpd  0x100(%rcx,%r10), %ymm9, %ymm9
+    0.00 :   31fa1a3:        vmovapd 0x880(%rsp), %ymm11
+    0.00 :   31fa1ac:        vsubpd  %ymm9, %ymm11, %ymm9
+    0.01 :   31fa1b1:        vmulpd  %ymm9, %ymm10, %ymm9
+    0.00 :   31fa1b6:        imulq   $0xc80, %rdi, %r8
+    0.00 :   31fa1bd:        addq    %r8, %rax
+    0.00 :   31fa1c0:        vmovapd %ymm7, (%rax,%r10)
+    0.02 :   31fa1c6:        vmovapd %ymm6, 0x20(%rax,%r10)
+    0.01 :   31fa1cd:        vmovapd %ymm5, 0x40(%rax,%r10)
+    0.00 :   31fa1d4:        vmovapd %ymm4, 0x60(%rax,%r10)
+    0.01 :   31fa1db:        vmovapd %ymm3, 0x80(%rax,%r10)
+    0.01 :   31fa1e5:        vmovapd %ymm2, 0xa0(%rax,%r10)
+    0.01 :   31fa1ef:        vmovapd %ymm1, 0xc0(%rax,%r10)
+    0.00 :   31fa1f9:        vmovapd %ymm0, 0xe0(%rax,%r10)
+    0.01 :   31fa203:        vmovapd %ymm9, 0x100(%rax,%r10)
+    0.01 :   31fa20d:        vmovapd %ymm8, 0x120(%rax,%r10)
+    0.01 :   31fa217:        movq    0x1c8(%rsp), %r15
+    0.01 :   31fa21f:        movq    0x40(%r15), %rsi
+    0.07 :   31fa223:        cmpq    %rsi, %r14
+    0.00 :   31fa226:        jae     0x31fbd1d <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x467d>
+    0.01 :   31fa22c:        cmpq    %rsi, %rdi
+    0.00 :   31fa22f:        jae     0x31fbce4 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4644>
+    0.01 :   31fa235:        vbroadcastsd    -0x31cc8fe(%rip), %ymm10  # 0x2d940
+    0.03 :   31fa23e:        vmulpd  0xce0(%rsp), %ymm10, %ymm0
+    0.03 :   31fa247:        movq    0x38(%r15), %rax
+    0.01 :   31fa24b:        leaq    (%rax,%rbx), %rcx
+    0.00 :   31fa24f:        vmovapd 0xb40(%rsp), %ymm12
+    0.00 :   31fa258:        vmulpd  0xe0(%rcx,%r10), %ymm12, %ymm1
+    0.14 :   31fa262:        vsubpd  %ymm1, %ymm0, %ymm0
+    0.02 :   31fa266:        vmovapd 0xb60(%rsp), %ymm11
+    0.00 :   31fa26f:        vmulpd  %ymm0, %ymm11, %ymm0
+    0.03 :   31fa273:        vmulpd  0xc0(%rcx,%r10), %ymm12, %ymm1
+    0.01 :   31fa27d:        vmulpd  0xd00(%rsp), %ymm10, %ymm2
+    0.00 :   31fa286:        vsubpd  %ymm1, %ymm2, %ymm1
+    0.00 :   31fa28a:        vmulpd  %ymm1, %ymm11, %ymm1
+    0.02 :   31fa28e:        vmulpd  0xd20(%rsp), %ymm10, %ymm2
+    0.00 :   31fa297:        vmulpd  0xa0(%rcx,%r10), %ymm12, %ymm3
+    0.02 :   31fa2a1:        vsubpd  %ymm3, %ymm2, %ymm2
+    0.00 :   31fa2a5:        vmulpd  %ymm2, %ymm11, %ymm2
+    0.01 :   31fa2a9:        vmulpd  0xd40(%rsp), %ymm10, %ymm3
+    0.00 :   31fa2b2:        vmulpd  0x80(%rcx,%r10), %ymm12, %ymm4
+    0.01 :   31fa2bc:        vsubpd  %ymm4, %ymm3, %ymm3
+    0.00 :   31fa2c0:        vmulpd  %ymm3, %ymm11, %ymm3
+    0.01 :   31fa2c4:        vmulpd  0xd60(%rsp), %ymm10, %ymm4
+    0.01 :   31fa2cd:        vmulpd  0x60(%rcx,%r10), %ymm12, %ymm5
+    0.01 :   31fa2d4:        vsubpd  %ymm5, %ymm4, %ymm4
+    0.01 :   31fa2d8:        vmulpd  %ymm4, %ymm11, %ymm4
+    0.01 :   31fa2dc:        vmulpd  0xda0(%rsp), %ymm10, %ymm5
+    0.01 :   31fa2e5:        vmulpd  0x40(%rcx,%r10), %ymm12, %ymm6
+    0.00 :   31fa2ec:        vsubpd  %ymm6, %ymm5, %ymm5
+    0.01 :   31fa2f0:        vmulpd  %ymm5, %ymm11, %ymm5
+    0.00 :   31fa2f4:        vmulpd  0xde0(%rsp), %ymm10, %ymm6
+    0.00 :   31fa2fd:        vmulpd  0x20(%rcx,%r10), %ymm12, %ymm7
+    0.01 :   31fa304:        vsubpd  %ymm7, %ymm6, %ymm6
+    0.01 :   31fa308:        vmulpd  %ymm6, %ymm11, %ymm6
+    0.01 :   31fa30c:        vmulpd  (%rcx,%r10), %ymm12, %ymm7
+    0.01 :   31fa312:        vmulpd  0xe00(%rsp), %ymm10, %ymm8
+    0.01 :   31fa31b:        vsubpd  %ymm7, %ymm8, %ymm7
+    0.00 :   31fa31f:        vmulpd  %ymm7, %ymm11, %ymm7
+    0.01 :   31fa323:        vmulpd  0xd80(%rsp), %ymm10, %ymm8
+    0.00 :   31fa32c:        vmulpd  0x120(%rcx,%r10), %ymm12, %ymm9
+    0.02 :   31fa336:        vsubpd  %ymm9, %ymm8, %ymm8
+    0.01 :   31fa33b:        vmulpd  %ymm8, %ymm11, %ymm8
+    0.01 :   31fa340:        vmulpd  0xdc0(%rsp), %ymm10, %ymm9
+    0.00 :   31fa349:        vmulpd  0x100(%rcx,%r10), %ymm12, %ymm10
+    0.00 :   31fa353:        vsubpd  %ymm10, %ymm9, %ymm9
+    0.01 :   31fa358:        vmulpd  %ymm9, %ymm11, %ymm9
+    0.00 :   31fa35d:        addq    %r8, %rax
+    0.00 :   31fa360:        vmovapd %ymm7, (%rax,%r10)
+    0.00 :   31fa366:        vmovapd %ymm6, 0x20(%rax,%r10)
+    0.01 :   31fa36d:        vmovapd %ymm5, 0x40(%rax,%r10)
+    0.00 :   31fa374:        vmovapd %ymm4, 0x60(%rax,%r10)
+    0.00 :   31fa37b:        vmovapd %ymm3, 0x80(%rax,%r10)
+    0.01 :   31fa385:        vmovapd %ymm2, 0xa0(%rax,%r10)
+    0.01 :   31fa38f:        vmovapd %ymm1, 0xc0(%rax,%r10)
+    0.00 :   31fa399:        vmovapd %ymm0, 0xe0(%rax,%r10)
+    0.01 :   31fa3a3:        vmovapd %ymm9, 0x100(%rax,%r10)
+    0.00 :   31fa3ad:        vmovapd %ymm8, 0x120(%rax,%r10)
+    0.01 :   31fa3b7:        movq    0x58(%r15), %rsi
+    0.01 :   31fa3bb:        cmpq    %rsi, %r14
+    0.00 :   31fa3be:        jae     0x31fbcd1 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4631>
+    0.00 :   31fa3c4:        movq    0x50(%r15), %rax
+    0.00 :   31fa3c8:        leaq    (%rax,%rbx), %rcx
+    0.00 :   31fa3cc:        vmovapd 0xb20(%rsp), %ymm1
+    0.01 :   31fa3d5:        vmulpd  0x100(%r9,%rcx), %ymm1, %ymm4
+    0.01 :   31fa3df:        vmulpd  0x120(%r9,%rcx), %ymm1, %ymm0
+    0.00 :   31fa3e9:        vmulpd  (%r9,%rcx), %ymm1, %ymm9
+    0.00 :   31fa3ef:        vmulpd  0x20(%r9,%rcx), %ymm1, %ymm2
+    0.01 :   31fa3f6:        vmulpd  0x40(%r9,%rcx), %ymm1, %ymm8
+    0.00 :   31fa3fd:        vmulpd  0x60(%r9,%rcx), %ymm1, %ymm3
+    0.00 :   31fa404:        vmulpd  0x80(%r9,%rcx), %ymm1, %ymm7
+    0.01 :   31fa40e:        vmulpd  0xa0(%r9,%rcx), %ymm1, %ymm5
+    0.01 :   31fa418:        vmulpd  0xc0(%r9,%rcx), %ymm1, %ymm6
+    0.00 :   31fa422:        vmulpd  0xe0(%r9,%rcx), %ymm1, %ymm1
+    0.00 :   31fa42c:        testq   %r14, %r14
+    0.00 :   31fa42f:        je      0x31fa500 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x2e60>
+    0.00 :   31fa435:        leaq    -0x1(%r14), %rcx
+    0.00 :   31fa439:        imulq   $0xc80, %rcx, %rcx
+    0.00 :   31fa440:        addq    %rcx, %rax
+    0.00 :   31fa443:        vaddpd  (%r9,%rax), %ymm9, %ymm9
+    0.01 :   31fa449:        vaddpd  0x20(%r9,%rax), %ymm2, %ymm2
+    0.00 :   31fa450:        vaddpd  0x40(%r9,%rax), %ymm8, %ymm8
+    0.01 :   31fa457:        vaddpd  0x60(%r9,%rax), %ymm3, %ymm3
+    0.00 :   31fa45e:        vaddpd  0x80(%r9,%rax), %ymm7, %ymm7
+    0.00 :   31fa468:        vaddpd  0xa0(%r9,%rax), %ymm5, %ymm5
+    0.01 :   31fa472:        vaddpd  0xc0(%r9,%rax), %ymm6, %ymm6
+    0.00 :   31fa47c:        vaddpd  0xe0(%r9,%rax), %ymm1, %ymm1
+    0.01 :   31fa486:        vaddpd  0x100(%r9,%rax), %ymm4, %ymm4
+    0.00 :   31fa490:        vaddpd  0x120(%r9,%rax), %ymm0, %ymm0
+    0.01 :   31fa49a:        cmpq    $0x3, %r14
+    0.00 :   31fa49e:        movq    0xe0(%rsp), %r12
+    0.00 :   31fa4a6:        jb      0x31fa508 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x2e68>
+    0.00 :   31fa4a8:        vbroadcastsd    -0x31ccb11(%rip), %ymm13  # 0x2d9a0
+    0.12 :   31fa4b1:        vxorpd  %ymm4, %ymm13, %ymm15
+    0.03 :   31fa4b5:        vxorpd  %ymm0, %ymm13, %ymm11
+    0.00 :   31fa4b9:        vxorpd  %ymm13, %ymm9, %ymm10
+    0.01 :   31fa4be:        vxorpd  %ymm2, %ymm13, %ymm12
+    0.01 :   31fa4c2:        vmovapd %ymm12, 0x160(%rsp)
+    0.00 :   31fa4cb:        vxorpd  %ymm13, %ymm8, %ymm12
+    0.00 :   31fa4d0:        vmovapd %ymm12, 0x120(%rsp)
+    0.00 :   31fa4d9:        vxorpd  %ymm3, %ymm13, %ymm12
+    0.01 :   31fa4dd:        vmovapd %ymm12, 0x20(%rsp)
+    0.00 :   31fa4e3:        vxorpd  %ymm7, %ymm13, %ymm12
+    0.00 :   31fa4e7:        vmovapd %ymm12, 0x100(%rsp)
+    0.01 :   31fa4f0:        vxorpd  %ymm5, %ymm13, %ymm12
+    0.00 :   31fa4f4:        vmovapd %ymm12, 0x180(%rsp)
+    0.01 :   31fa4fd:        jmp     0x31fa576 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x2ed6>
+    0.00 :   31fa4ff:        nop
+    0.01 :   31fa500:        movq    0xe0(%rsp), %r12
+    0.00 :   31fa508:        vbroadcastsd    -0x31ccb71(%rip), %ymm13  # 0x2d9a0
+    0.00 :   31fa511:        vxorpd  %ymm13, %ymm9, %ymm10
+    0.00 :   31fa516:        vxorpd  %ymm2, %ymm13, %ymm11
+    0.00 :   31fa51a:        vmovapd %ymm11, 0x160(%rsp)
+    0.00 :   31fa523:        vxorpd  %ymm13, %ymm8, %ymm11
+    0.00 :   31fa528:        vmovapd %ymm11, 0x120(%rsp)
+    0.00 :   31fa531:        vxorpd  %ymm3, %ymm13, %ymm11
+    0.00 :   31fa535:        vmovapd %ymm11, 0x20(%rsp)
+    0.00 :   31fa53b:        vxorpd  %ymm7, %ymm13, %ymm11
+    0.00 :   31fa53f:        vmovapd %ymm11, 0x100(%rsp)
+    0.00 :   31fa548:        vxorpd  %ymm5, %ymm13, %ymm11
+    0.00 :   31fa54c:        vmovapd %ymm11, 0x180(%rsp)
+    0.00 :   31fa555:        movq    0x528(%rsp), %rax
+    0.00 :   31fa55d:        vmovapd (%rax), %ymm11
+    0.01 :   31fa561:        vmovapd 0x20(%rax), %ymm12
+    0.00 :   31fa566:        vsubpd  %ymm4, %ymm11, %ymm15
+    0.00 :   31fa56a:        vaddpd  %ymm4, %ymm11, %ymm4
+    0.00 :   31fa56e:        vsubpd  %ymm0, %ymm12, %ymm11
+    0.00 :   31fa572:        vaddpd  %ymm0, %ymm12, %ymm0
+    0.00 :   31fa576:        vxorpd  %ymm6, %ymm13, %ymm12
+    0.00 :   31fa57a:        vxorpd  %ymm1, %ymm13, %ymm13
+    0.00 :   31fa57e:        movq    0xa0(%r12), %rsi
+    0.05 :   31fa586:        cmpq    %rsi, %r14
+    0.00 :   31fa589:        jae     0x31fbcab <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x460b>
+    0.01 :   31fa58f:        movq    0x98(%r12), %rax
+    0.01 :   31fa597:        addq    %rbx, %rax
+    0.01 :   31fa59a:        vmovapd %ymm10, %ymm14
+    0.00 :   31fa59f:        vmovapd %ymm10, (%r9,%rax)
+    0.08 :   31fa5a5:        vmovaps 0x160(%rsp), %ymm10
+    0.00 :   31fa5ae:        vmovaps %ymm10, 0x20(%r9,%rax)
+    0.01 :   31fa5b5:        vmovapd %ymm12, %ymm10
+    0.00 :   31fa5ba:        vmovaps 0x120(%rsp), %ymm12
+    0.00 :   31fa5c3:        vmovaps %ymm12, 0x40(%r9,%rax)
+    0.01 :   31fa5ca:        vmovaps 0x20(%rsp), %ymm12
+    0.00 :   31fa5d0:        vmovaps %ymm12, 0x60(%r9,%rax)
+    0.01 :   31fa5d7:        vmovaps 0x100(%rsp), %ymm12
+    0.00 :   31fa5e0:        vmovaps %ymm12, 0x80(%r9,%rax)
+    0.01 :   31fa5ea:        vmovapd 0x180(%rsp), %ymm12
+    0.00 :   31fa5f3:        vmovapd %ymm12, 0xa0(%r9,%rax)
+    0.01 :   31fa5fd:        vmovapd %ymm10, 0xc0(%r9,%rax)
+    0.00 :   31fa607:        vmovapd %ymm13, 0xe0(%r9,%rax)
+    0.00 :   31fa611:        vmovapd %ymm15, 0x100(%r9,%rax)
+    0.01 :   31fa61b:        vmovapd %ymm11, 0x120(%r9,%rax)
+    0.01 :   31fa625:        movq    0xb8(%r12), %rsi
+    0.01 :   31fa62d:        cmpq    %rsi, %r14
+    0.00 :   31fa630:        jae     0x31fbcbe <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x461e>
+    0.00 :   31fa636:        movq    0xb0(%r12), %rax
+    0.00 :   31fa63e:        addq    %rbx, %rax
+    0.00 :   31fa641:        vmovapd %ymm9, (%r9,%rax)
+    0.05 :   31fa647:        vmovapd %ymm2, 0x20(%r9,%rax)
+    0.03 :   31fa64e:        vmovapd %ymm8, 0x40(%r9,%rax)
+    0.01 :   31fa655:        vmovapd %ymm3, 0x60(%r9,%rax)
+    0.02 :   31fa65c:        vmovapd %ymm7, 0x80(%r9,%rax)
+    0.01 :   31fa666:        vmovapd %ymm5, 0xa0(%r9,%rax)
+    0.03 :   31fa670:        vmovapd %ymm6, 0xc0(%r9,%rax)
+    0.01 :   31fa67a:        vmovapd %ymm1, 0xe0(%r9,%rax)
+    0.01 :   31fa684:        vmovapd %ymm4, 0x100(%r9,%rax)
+    0.01 :   31fa68e:        vmovapd %ymm0, 0x120(%r9,%rax)
+    0.02 :   31fa698:        testq   %r14, %r14
+    0.00 :   31fa69b:        je      0x31fab70 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x34d0>
+    0.00 :   31fa6a1:        movq    0xa0(%r12), %rsi
+    0.03 :   31fa6a9:        movq    0x148(%r12), %rax
+    0.08 :   31fa6b1:        cmpq    $0x1, %rsi
+    0.01 :   31fa6b5:        movq    %rsi, %rdi
+    0.00 :   31fa6b8:        adcq    $0x0, %rdi
+    0.00 :   31fa6bc:        movq    0x140(%r12), %rdx
+    0.01 :   31fa6c4:        addq    0x10(%rsp), %rdx
+    0.07 :   31fa6c9:        movq    0x98(%r12), %r11
+    0.01 :   31fa6d1:        addq    0xe8(%rsp), %r11
+    0.02 :   31fa6d9:        movl    $0x1, %ebx
+    0.00 :   31fa6de:        subq    %rdi, %rbx
+    0.00 :   31fa6e1:        vxorpd  %xmm11, %xmm11, %xmm11
+    0.00 :   31fa6e6:        xorl    %r15d, %r15d
+    0.00 :   31fa6e9:        vxorpd  %xmm12, %xmm12, %xmm12
+    0.00 :   31fa6ee:        vxorpd  %xmm7, %xmm7, %xmm7
+    0.00 :   31fa6f2:        vxorpd  %xmm6, %xmm6, %xmm6
+    0.00 :   31fa6f6:        vxorpd  %xmm5, %xmm5, %xmm5
+    0.00 :   31fa6fa:        vxorpd  %xmm4, %xmm4, %xmm4
+    0.00 :   31fa6fe:        vxorpd  %xmm13, %xmm13, %xmm13
+    0.00 :   31fa703:        vxorpd  %xmm10, %xmm10, %xmm10
+    0.00 :   31fa708:        vxorpd  %xmm9, %xmm9, %xmm9
+    0.00 :   31fa70d:        vxorpd  %xmm8, %xmm8, %xmm8
+    0.00 :   31fa712:        nopw    %cs:(%rax,%rax)
+    0.07 :   31fa720:        cmpq    %r15, %rbx
+    0.00 :   31fa723:        je      0x31fbb5d <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x44bd>
+    0.04 :   31fa729:        leaq    (%r14,%r15), %rcx
+    0.00 :   31fa72d:        cmpq    %rax, %rcx
+    0.00 :   31fa730:        jae     0x31fbb47 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x44a7>
+    0.00 :   31fa736:        vmovapd -0x20(%r11), %ymm1
+    1.63 :   31fa73c:        vmovapd (%r11), %ymm0
+    0.72 :   31fa741:        vmovapd -0x20(%rdx), %ymm3
+    1.35 :   31fa746:        vmovapd (%rdx), %ymm2
+    0.61 :   31fa74a:        vfmadd231pd     -0x120(%r11), %ymm3, %ymm7
+    0.91 :   31fa753:        vfmadd231pd     -0x100(%r11), %ymm2, %ymm6
+    0.59 :   31fa75c:        vfmadd231pd     -0x120(%rdx), %ymm1, %ymm7
+    0.90 :   31fa765:        vfmadd231pd     -0x100(%rdx), %ymm0, %ymm6
+    0.51 :   31fa76e:        vfmadd231pd     -0xe0(%r11), %ymm3, %ymm5
+    0.36 :   31fa777:        vfmadd231pd     -0xc0(%r11), %ymm2, %ymm4
+    0.38 :   31fa780:        vfmadd231pd     -0xe0(%rdx), %ymm1, %ymm5
+    0.50 :   31fa789:        vfmadd231pd     -0xc0(%rdx), %ymm0, %ymm4
+    0.49 :   31fa792:        vfmadd231pd     -0xa0(%r11), %ymm3, %ymm13
+    0.38 :   31fa79b:        vfmadd231pd     -0x80(%r11), %ymm2, %ymm10
+    0.42 :   31fa7a1:        vfmadd231pd     -0xa0(%rdx), %ymm1, %ymm13
+    0.54 :   31fa7aa:        vfmadd231pd     -0x80(%rdx), %ymm0, %ymm10
+    0.47 :   31fa7b0:        vfmadd231pd     -0x60(%r11), %ymm3, %ymm9
+    0.37 :   31fa7b6:        vfmadd231pd     -0x40(%r11), %ymm2, %ymm8
+    0.09 :   31fa7bc:        vfmadd231pd     -0x60(%rdx), %ymm1, %ymm9
+    0.57 :   31fa7c2:        vfmadd231pd     -0x40(%rdx), %ymm0, %ymm8
+    0.15 :   31fa7c8:        vfmadd231pd     %ymm3, %ymm1, %ymm11
+    0.01 :   31fa7cd:        vfmadd231pd     %ymm2, %ymm0, %ymm12
+    0.01 :   31fa7d2:        decq    %r15
+    0.06 :   31fa7d5:        addq    $-0xc80, %rdx
+    0.06 :   31fa7dc:        addq    $0xc80, %r11
+    0.00 :   31fa7e3:        movq    %r14, %rcx
+    0.00 :   31fa7e6:        addq    %r15, %rcx
+    0.00 :   31fa7e9:        jne     0x31fa720 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x3080>
+    0.00 :   31fa7ef:        vmovapd %ymm4, 0x7e0(%rsp)
+    0.00 :   31fa7f8:        vmovapd %ymm13, 0x800(%rsp)
+    0.00 :   31fa801:        vmovapd %ymm12, 0x560(%rsp)
+    0.00 :   31fa80a:        vmovapd %ymm11, 0x580(%rsp)
+    0.01 :   31fa813:        vmovapd %ymm10, 0x820(%rsp)
+    0.00 :   31fa81c:        vmovapd %ymm9, 0x840(%rsp)
+    0.00 :   31fa825:        vmovapd %ymm8, 0x860(%rsp)
+    0.00 :   31fa82e:        vmovapd %ymm7, 0x5a0(%rsp)
+    0.00 :   31fa837:        movq    0xb8(%r12), %rsi
+    0.01 :   31fa83f:        movq    0x160(%r12), %rax
+    0.00 :   31fa847:        cmpq    $0x1, %rsi
+    0.00 :   31fa84b:        movq    %rsi, %rdi
+    0.00 :   31fa84e:        adcq    $0x0, %rdi
+    0.00 :   31fa852:        movq    0x158(%r12), %rdx
+    0.00 :   31fa85a:        addq    0x10(%rsp), %rdx
+    0.00 :   31fa85f:        movq    0xb0(%r12), %r11
+    0.00 :   31fa867:        addq    0xe8(%rsp), %r11
+    0.00 :   31fa86f:        movl    $0x1, %ebx
+    0.00 :   31fa874:        subq    %rdi, %rbx
+    0.00 :   31fa877:        vxorpd  %xmm0, %xmm0, %xmm0
+    0.01 :   31fa87b:        vmovapd %ymm0, 0x20(%rsp)
+    0.00 :   31fa881:        xorl    %r15d, %r15d
+    0.00 :   31fa884:        vxorpd  %xmm15, %xmm15, %xmm15
+    0.00 :   31fa889:        vxorpd  %xmm7, %xmm7, %xmm7
+    0.00 :   31fa88d:        vxorpd  %xmm8, %xmm8, %xmm8
+    0.00 :   31fa892:        vxorpd  %xmm9, %xmm9, %xmm9
+    0.00 :   31fa897:        vxorpd  %xmm2, %xmm2, %xmm2
+    0.00 :   31fa89b:        vxorpd  %xmm3, %xmm3, %xmm3
+    0.00 :   31fa89f:        vxorpd  %xmm1, %xmm1, %xmm1
+    0.00 :   31fa8a3:        vxorpd  %xmm14, %xmm14, %xmm14
+    0.00 :   31fa8a8:        nopl    (%rax,%rax)
+    0.06 :   31fa8b0:        cmpq    %r15, %rbx
+    0.00 :   31fa8b3:        je      0x31fbb5d <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x44bd>
+    0.04 :   31fa8b9:        leaq    (%r14,%r15), %rcx
+    0.01 :   31fa8bd:        cmpq    %rax, %rcx
+    0.00 :   31fa8c0:        jae     0x31fbb47 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x44a7>
+    0.07 :   31fa8c6:        vmovapd -0x20(%r11), %ymm11
+    1.71 :   31fa8cc:        vmovapd (%r11), %ymm10
+    0.70 :   31fa8d1:        vmovapd -0x20(%rdx), %ymm13
+    1.18 :   31fa8d6:        vmovapd (%rdx), %ymm12
+    0.59 :   31fa8da:        vfmadd231pd     -0x120(%r11), %ymm13, %ymm7
+    0.84 :   31fa8e3:        vfmadd231pd     -0x100(%r11), %ymm12, %ymm8
+    0.50 :   31fa8ec:        vfmadd231pd     -0x120(%rdx), %ymm11, %ymm7
+    0.74 :   31fa8f5:        vfmadd231pd     -0x100(%rdx), %ymm10, %ymm8
+    0.50 :   31fa8fe:        vfmadd231pd     -0xe0(%r11), %ymm13, %ymm9
+    0.29 :   31fa907:        vfmadd231pd     -0xc0(%r11), %ymm12, %ymm0
+    0.36 :   31fa910:        vfmadd231pd     -0xe0(%rdx), %ymm11, %ymm9
+    0.44 :   31fa919:        vfmadd231pd     -0xc0(%rdx), %ymm10, %ymm0
+    0.48 :   31fa922:        vfmadd231pd     -0xa0(%r11), %ymm13, %ymm2
+    0.36 :   31fa92b:        vfmadd231pd     -0x80(%r11), %ymm12, %ymm3
+    0.42 :   31fa931:        vfmadd231pd     -0xa0(%rdx), %ymm11, %ymm2
+    0.51 :   31fa93a:        vfmadd231pd     -0x80(%rdx), %ymm10, %ymm3
+    0.50 :   31fa940:        vfmadd231pd     -0x60(%r11), %ymm13, %ymm1
+    0.39 :   31fa946:        vfmadd231pd     -0x40(%r11), %ymm12, %ymm14
+    0.08 :   31fa94c:        vfmadd231pd     -0x60(%rdx), %ymm11, %ymm1
+    0.52 :   31fa952:        vfmadd231pd     -0x40(%rdx), %ymm10, %ymm14
+    0.16 :   31fa958:        vmovapd %ymm15, %ymm4
+    0.01 :   31fa95c:        vmovapd 0x20(%rsp), %ymm15
+    0.00 :   31fa962:        vfmadd231pd     %ymm13, %ymm11, %ymm15
+    0.05 :   31fa967:        vmovapd %ymm15, 0x20(%rsp)
+    0.05 :   31fa96d:        vmovapd %ymm4, %ymm15
+    0.00 :   31fa971:        vmovapd 0x320(%rsp), %ymm4
+    0.01 :   31fa97a:        vmovapd 0x480(%rsp), %ymm11
+    0.05 :   31fa983:        vfmadd231pd     %ymm12, %ymm10, %ymm15
+    0.05 :   31fa988:        vmovapd 0x620(%rsp), %ymm12
+    0.01 :   31fa991:        vmovapd 0x460(%rsp), %ymm10
+    0.00 :   31fa99a:        decq    %r15
+    0.05 :   31fa99d:        addq    $-0xc80, %rdx
+    0.06 :   31fa9a4:        addq    $0xc80, %r11
+    0.00 :   31fa9ab:        movq    %r14, %rcx
+    0.00 :   31fa9ae:        addq    %r15, %rcx
+    0.00 :   31fa9b1:        jne     0x31fa8b0 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x3210>
+    0.00 :   31fa9b7:        vmovapd %ymm4, 0x320(%rsp)
+    0.01 :   31fa9c0:        vmovaps 0x2a00(%rsp,%r10), %ymm13
+    0.07 :   31fa9ca:        vmovaps %ymm13, 0x1e0(%rsp)
+    0.01 :   31fa9d3:        vmovaps 0x2a20(%rsp,%r10), %ymm13
+    0.04 :   31fa9dd:        vmovaps %ymm13, 0x160(%rsp)
+    0.01 :   31fa9e6:        vmovaps 0x2a40(%rsp,%r10), %ymm13
+    0.03 :   31fa9f0:        vmovaps %ymm13, 0x120(%rsp)
+    0.01 :   31fa9f9:        vmovaps 0x2a60(%rsp,%r10), %ymm13
+    0.02 :   31faa03:        vmovaps %ymm13, 0x100(%rsp)
+    0.01 :   31faa0c:        vmovaps 0x2a80(%rsp,%r10), %ymm13
+    0.02 :   31faa16:        vmovaps %ymm13, 0x4c0(%rsp)
+    0.01 :   31faa1f:        vmovaps 0x2aa0(%rsp,%r10), %ymm13
+    0.02 :   31faa29:        vmovaps %ymm13, 0x180(%rsp)
+    0.01 :   31faa32:        vmovaps 0x2ac0(%rsp,%r10), %ymm13
+    0.02 :   31faa3c:        vmovaps %ymm13, 0x4a0(%rsp)
+    0.00 :   31faa45:        vmovaps 0x2ae0(%rsp,%r10), %ymm13
+    0.02 :   31faa4f:        vmovaps %ymm13, 0x280(%rsp)
+    0.01 :   31faa58:        vmovaps 0x2b00(%rsp,%r10), %ymm13
+    0.01 :   31faa62:        vmovaps %ymm13, 0x5c0(%rsp)
+    0.01 :   31faa6b:        vmovapd 0x2b20(%rsp,%r10), %ymm4
+    0.01 :   31faa75:        vmovapd %ymm4, 0x7c0(%rsp)
+    0.01 :   31faa7e:        vmovaps 0x3680(%rsp,%r10), %ymm13
+    0.04 :   31faa88:        vmovaps %ymm13, 0x7a0(%rsp)
+    0.01 :   31faa91:        vmovaps 0x36a0(%rsp,%r10), %ymm13
+    0.02 :   31faa9b:        vmovaps %ymm13, 0x740(%rsp)
+    0.01 :   31faaa4:        vmovaps 0x36c0(%rsp,%r10), %ymm13
+    0.02 :   31faaae:        vmovaps %ymm13, 0x780(%rsp)
+    0.01 :   31faab7:        vmovaps 0x36e0(%rsp,%r10), %ymm13
+    0.02 :   31faac1:        vmovaps %ymm13, 0x700(%rsp)
+    0.01 :   31faaca:        vmovaps 0x3700(%rsp,%r10), %ymm13
+    0.02 :   31faad4:        vmovaps %ymm13, 0x760(%rsp)
+    0.01 :   31faadd:        vmovaps 0x3720(%rsp,%r10), %ymm13
+    0.01 :   31faae7:        vmovaps %ymm13, 0x6e0(%rsp)
+    0.01 :   31faaf0:        vmovaps 0x3740(%rsp,%r10), %ymm13
+    0.02 :   31faafa:        vmovaps %ymm13, 0x720(%rsp)
+    0.01 :   31fab03:        vmovaps 0x3760(%rsp,%r10), %ymm13
+    0.02 :   31fab0d:        vmovaps %ymm13, 0x6c0(%rsp)
+    0.01 :   31fab16:        vmovaps 0x3780(%rsp,%r10), %ymm13
+    0.01 :   31fab20:        vmovaps %ymm13, 0x6a0(%rsp)
+    0.01 :   31fab29:        vmovapd 0x37a0(%rsp,%r10), %ymm13
+    0.01 :   31fab33:        vmovapd %ymm13, 0x680(%rsp)
+    0.00 :   31fab3c:        movq    0x1c8(%rsp), %r15
+    0.00 :   31fab44:        movq    0xd8(%rsp), %rbx
+    0.01 :   31fab4c:        leaq    0x1(%r14), %rdi
+    0.00 :   31fab50:        movq    0x148(%r12), %rsi
+    0.00 :   31fab58:        cmpq    %rsi, %rdi
+    0.00 :   31fab5b:        movq    0x1c0(%rsp), %r10
+    0.00 :   31fab63:        jb      0x31faf1f <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x387f>
+    0.00 :   31fab69:        jmp     0x31fbd60 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x46c0>
+    0.00 :   31fab6e:        nop
+    0.00 :   31fab70:        vmovapd %ymm10, %ymm12
+    0.00 :   31fab75:        vmovapd %ymm13, 0x280(%rsp)
+    0.00 :   31fab7e:        vbroadcastsd    -0x31cd1ef(%rip), %ymm13  # 0x2d998
+    0.00 :   31fab87:        vdivpd  %ymm15, %ymm13, %ymm13
+    0.00 :   31fab8c:        vmulpd  %ymm13, %ymm14, %ymm10
+    0.00 :   31fab91:        vxorpd  %xmm14, %xmm14, %xmm14
+    0.00 :   31fab96:        vsubpd  %ymm10, %ymm14, %ymm10
+    0.00 :   31fab9b:        vdivpd  %ymm15, %ymm10, %ymm10
+    0.00 :   31faba0:        vmovapd %ymm10, 0x1e0(%rsp)
+    0.00 :   31faba9:        vmulpd  0x120(%rsp), %ymm13, %ymm10
+    0.00 :   31fabb2:        vsubpd  %ymm10, %ymm14, %ymm10
+    0.00 :   31fabb7:        vdivpd  %ymm15, %ymm10, %ymm10
+    0.00 :   31fabbc:        vmovapd %ymm10, 0x120(%rsp)
+    0.00 :   31fabc5:        vmulpd  0x100(%rsp), %ymm13, %ymm10
+    0.00 :   31fabce:        vsubpd  %ymm10, %ymm14, %ymm10
+    0.00 :   31fabd3:        vdivpd  %ymm15, %ymm10, %ymm10
+    0.00 :   31fabd8:        vmovapd %ymm10, 0x4c0(%rsp)
+    0.00 :   31fabe1:        vmulpd  %ymm13, %ymm12, %ymm10
+    0.00 :   31fabe6:        vsubpd  %ymm10, %ymm14, %ymm10
+    0.00 :   31fabeb:        vdivpd  %ymm15, %ymm10, %ymm10
+    0.00 :   31fabf0:        vmovapd %ymm10, 0x4a0(%rsp)
+    0.00 :   31fabf9:        vbroadcastsd    -0x31cd26a(%rip), %ymm15  # 0x2d998
+    0.00 :   31fac02:        vdivpd  %ymm11, %ymm15, %ymm12
+    0.00 :   31fac07:        vmulpd  0x160(%rsp), %ymm12, %ymm10
+    0.00 :   31fac10:        vsubpd  %ymm10, %ymm14, %ymm10
+    0.00 :   31fac15:        vdivpd  %ymm11, %ymm10, %ymm10
+    0.00 :   31fac1a:        vmovapd %ymm10, 0x160(%rsp)
+    0.00 :   31fac23:        vmulpd  0x20(%rsp), %ymm12, %ymm10
+    0.00 :   31fac29:        vsubpd  %ymm10, %ymm14, %ymm10
+    0.00 :   31fac2e:        vdivpd  %ymm11, %ymm10, %ymm10
+    0.00 :   31fac33:        vmovapd %ymm10, 0x100(%rsp)
+    0.00 :   31fac3c:        vmulpd  0x180(%rsp), %ymm12, %ymm10
+    0.00 :   31fac45:        vsubpd  %ymm10, %ymm14, %ymm10
+    0.00 :   31fac4a:        vdivpd  %ymm11, %ymm10, %ymm10
+    0.00 :   31fac4f:        vmovapd %ymm10, 0x180(%rsp)
+    0.00 :   31fac58:        vmulpd  0x280(%rsp), %ymm12, %ymm10
+    0.00 :   31fac61:        vsubpd  %ymm10, %ymm14, %ymm10
+    0.00 :   31fac66:        vdivpd  %ymm11, %ymm10, %ymm10
+    0.00 :   31fac6b:        vmovapd %ymm10, 0x280(%rsp)
+    0.00 :   31fac74:        vdivpd  %ymm4, %ymm15, %ymm11
+    0.00 :   31fac78:        vmulpd  %ymm11, %ymm9, %ymm9
+    0.00 :   31fac7d:        vsubpd  %ymm9, %ymm14, %ymm9
+    0.00 :   31fac82:        vdivpd  %ymm4, %ymm9, %ymm15
+    0.00 :   31fac86:        vmulpd  %ymm11, %ymm8, %ymm8
+    0.00 :   31fac8b:        vsubpd  %ymm8, %ymm14, %ymm8
+    0.00 :   31fac90:        vdivpd  %ymm4, %ymm8, %ymm10
+    0.00 :   31fac94:        vmulpd  %ymm7, %ymm11, %ymm7
+    0.00 :   31fac98:        vsubpd  %ymm7, %ymm14, %ymm7
+    0.00 :   31fac9c:        vdivpd  %ymm4, %ymm7, %ymm9
+    0.00 :   31faca0:        vmulpd  %ymm6, %ymm11, %ymm6
+    0.00 :   31faca4:        vsubpd  %ymm6, %ymm14, %ymm6
+    0.00 :   31faca8:        vdivpd  %ymm4, %ymm6, %ymm8
+    0.00 :   31facac:        vmovapd %ymm1, %ymm7
+    0.00 :   31facb0:        vmovapd %ymm5, %ymm1
+    0.00 :   31facb4:        vbroadcastsd    -0x31cd325(%rip), %ymm4  # 0x2d998
+    0.00 :   31facbd:        vdivpd  %ymm0, %ymm4, %ymm5
+    0.00 :   31facc1:        vmulpd  %ymm5, %ymm2, %ymm4
+    0.00 :   31facc5:        vsubpd  %ymm4, %ymm14, %ymm4
+    0.00 :   31facc9:        vdivpd  %ymm0, %ymm4, %ymm6
+    0.00 :   31faccd:        vmulpd  %ymm5, %ymm3, %ymm3
+    0.00 :   31facd1:        vsubpd  %ymm3, %ymm14, %ymm3
+    0.00 :   31facd5:        vdivpd  %ymm0, %ymm3, %ymm4
+    0.00 :   31facd9:        vmulpd  %ymm5, %ymm1, %ymm2
+    0.00 :   31facdd:        vsubpd  %ymm2, %ymm14, %ymm2
+    0.00 :   31face1:        vdivpd  %ymm0, %ymm2, %ymm3
+    0.00 :   31face5:        vmulpd  %ymm5, %ymm7, %ymm1
+    0.00 :   31face9:        vxorpd  %xmm2, %xmm2, %xmm2
+    0.00 :   31faced:        vmovapd %ymm2, 0x5a0(%rsp)
+    0.00 :   31facf6:        vsubpd  %ymm1, %ymm14, %ymm1
+    0.00 :   31facfa:        vdivpd  %ymm0, %ymm1, %ymm1
+    0.00 :   31facfe:        vmovaps 0x1e0(%rsp), %ymm0
+    0.00 :   31fad07:        vmovaps %ymm0, 0x2a00(%rsp,%r10)
+    0.00 :   31fad11:        vmovaps 0x160(%rsp), %ymm0
+    0.00 :   31fad1a:        vmovaps %ymm0, 0x2a20(%rsp,%r10)
+    0.00 :   31fad24:        vmovaps 0x120(%rsp), %ymm0
+    0.00 :   31fad2d:        vmovaps %ymm0, 0x2a40(%rsp,%r10)
+    0.00 :   31fad37:        vmovaps 0x100(%rsp), %ymm0
+    0.00 :   31fad40:        vmovaps %ymm0, 0x2a60(%rsp,%r10)
+    0.00 :   31fad4a:        vmovaps 0x4c0(%rsp), %ymm0
+    0.00 :   31fad53:        vmovaps %ymm0, 0x2a80(%rsp,%r10)
+    0.00 :   31fad5d:        vmovaps 0x180(%rsp), %ymm0
+    0.00 :   31fad66:        vmovaps %ymm0, 0x2aa0(%rsp,%r10)
+    0.00 :   31fad70:        vmovaps 0x4a0(%rsp), %ymm0
+    0.00 :   31fad79:        vmovaps %ymm0, 0x2ac0(%rsp,%r10)
+    0.00 :   31fad83:        vmovapd 0x280(%rsp), %ymm0
+    0.00 :   31fad8c:        vmovapd %ymm0, 0x2ae0(%rsp,%r10)
+    0.00 :   31fad96:        vmovapd %ymm13, 0x5c0(%rsp)
+    0.00 :   31fad9f:        vmovapd %ymm13, 0x2b00(%rsp,%r10)
+    0.00 :   31fada9:        vmovapd %ymm12, 0x7c0(%rsp)
+    0.00 :   31fadb2:        vmovapd %ymm12, 0x2b20(%rsp,%r10)
+    0.00 :   31fadbc:        vmovapd %ymm15, 0x7a0(%rsp)
+    0.00 :   31fadc5:        vmovapd %ymm15, 0x3680(%rsp,%r10)
+    0.00 :   31fadcf:        vmovapd %ymm6, 0x740(%rsp)
+    0.00 :   31fadd8:        vmovapd %ymm6, 0x36a0(%rsp,%r10)
+    0.00 :   31fade2:        vmovapd %ymm10, 0x780(%rsp)
+    0.00 :   31fadeb:        vmovapd %ymm10, 0x36c0(%rsp,%r10)
+    0.00 :   31fadf5:        vmovapd %ymm4, 0x700(%rsp)
+    0.00 :   31fadfe:        vmovapd %ymm4, 0x36e0(%rsp,%r10)
+    0.00 :   31fae08:        vmovapd %ymm9, 0x760(%rsp)
+    0.00 :   31fae11:        vmovapd %ymm9, 0x3700(%rsp,%r10)
+    0.00 :   31fae1b:        vmovapd %ymm3, 0x6e0(%rsp)
+    0.00 :   31fae24:        vmovapd %ymm3, 0x3720(%rsp,%r10)
+    0.00 :   31fae2e:        vmovapd %ymm8, 0x720(%rsp)
+    0.00 :   31fae37:        vmovapd %ymm8, 0x3740(%rsp,%r10)
+    0.00 :   31fae41:        vmovapd %ymm1, 0x6c0(%rsp)
+    0.00 :   31fae4a:        vmovapd %ymm1, 0x3760(%rsp,%r10)
+    0.00 :   31fae54:        vmovapd %ymm11, 0x6a0(%rsp)
+    0.00 :   31fae5d:        vmovapd %ymm11, 0x3780(%rsp,%r10)
+    0.00 :   31fae67:        vmovapd %ymm5, 0x680(%rsp)
+    0.00 :   31fae70:        vmovapd %ymm5, 0x37a0(%rsp,%r10)
+    0.00 :   31fae7a:        vxorpd  %xmm6, %xmm6, %xmm6
+    0.00 :   31fae7e:        vxorpd  %xmm5, %xmm5, %xmm5
+    0.00 :   31fae82:        vxorpd  %xmm0, %xmm0, %xmm0
+    0.00 :   31fae86:        vmovapd %ymm0, 0x7e0(%rsp)
+    0.00 :   31fae8f:        vmovapd %ymm0, 0x800(%rsp)
+    0.00 :   31fae98:        vmovapd %ymm0, 0x820(%rsp)
+    0.00 :   31faea1:        vmovapd %ymm0, 0x840(%rsp)
+    0.00 :   31faeaa:        vmovapd %ymm0, 0x860(%rsp)
+    0.00 :   31faeb3:        vmovapd %ymm0, 0x580(%rsp)
+    0.00 :   31faebc:        vmovapd %ymm0, 0x560(%rsp)
+    0.00 :   31faec5:        vxorpd  %xmm7, %xmm7, %xmm7
+    0.00 :   31faec9:        vxorpd  %xmm8, %xmm8, %xmm8
+    0.00 :   31faece:        vxorpd  %xmm9, %xmm9, %xmm9
+    0.00 :   31faed3:        vxorpd  %xmm3, %xmm3, %xmm3
+    0.00 :   31faed7:        vxorpd  %xmm1, %xmm1, %xmm1
+    0.00 :   31faedb:        vxorpd  %xmm10, %xmm10, %xmm10
+    0.00 :   31faee0:        vmovapd %ymm10, 0x20(%rsp)
+    0.00 :   31faee6:        vxorpd  %xmm15, %xmm15, %xmm15
+    0.00 :   31faeeb:        vmovapd 0x480(%rsp), %ymm11
+    0.00 :   31faef4:        vmovapd 0x460(%rsp), %ymm10
+    0.00 :   31faefd:        vmovapd 0x620(%rsp), %ymm12
+    0.00 :   31faf06:        movq    0x148(%r12), %rsi
+    0.00 :   31faf0e:        cmpq    %rsi, %rdi
+    0.00 :   31faf11:        movq    0x1c0(%rsp), %r10
+    0.00 :   31faf19:        jae     0x31fbd60 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x46c0>
+    0.00 :   31faf1f:        vmovapd %ymm15, 0x880(%rsp)
+    0.00 :   31faf28:        vmovapd 0x5e0(%rsp), %ymm13
+    0.01 :   31faf31:        vmovapd 0xb00(%rsp), %ymm15
+    0.01 :   31faf3a:        vsubpd  %ymm15, %ymm13, %ymm4
+    0.01 :   31faf3f:        vmovapd %ymm4, 0x8c0(%rsp)
+    0.01 :   31faf48:        vaddpd  %ymm15, %ymm13, %ymm4
+    0.00 :   31faf4d:        vmovapd %ymm4, 0x8a0(%rsp)
+    0.00 :   31faf56:        vmovapd 0xc80(%rsp), %ymm4
+    0.01 :   31faf5f:        vmovapd 0xba0(%rsp), %ymm15
+    0.01 :   31faf68:        vsubpd  %ymm15, %ymm4, %ymm13
+    0.01 :   31faf6d:        vmovapd %ymm13, 0x5e0(%rsp)
+    0.00 :   31faf76:        vaddpd  %ymm4, %ymm15, %ymm13
+    0.00 :   31faf7a:        vmovapd %ymm13, 0x640(%rsp)
+    0.01 :   31faf83:        vmovapd 0x540(%rsp), %ymm4
+    0.00 :   31faf8c:        vmovapd 0xbc0(%rsp), %ymm15
+    0.00 :   31faf95:        vsubpd  %ymm15, %ymm4, %ymm13
+    0.01 :   31faf9a:        vmovapd %ymm13, 0x980(%rsp)
+    0.00 :   31fafa3:        vaddpd  %ymm4, %ymm15, %ymm13
+    0.00 :   31fafa7:        vmovapd %ymm13, 0x480(%rsp)
+    0.00 :   31fafb0:        vmovapd 0xca0(%rsp), %ymm4
+    0.00 :   31fafb9:        vmovapd 0xbe0(%rsp), %ymm15
+    0.01 :   31fafc2:        vsubpd  %ymm15, %ymm4, %ymm13
+    0.00 :   31fafc7:        vmovapd %ymm13, 0x960(%rsp)
+    0.01 :   31fafd0:        vaddpd  %ymm4, %ymm15, %ymm13
+    0.00 :   31fafd4:        vmovapd %ymm13, 0x460(%rsp)
+    0.00 :   31fafdd:        vmovapd 0x600(%rsp), %ymm4
+    0.00 :   31fafe6:        vmovapd 0xc00(%rsp), %ymm15
+    0.00 :   31fafef:        vsubpd  %ymm15, %ymm4, %ymm13
+    0.00 :   31faff4:        vmovapd %ymm13, 0x940(%rsp)
+    0.01 :   31faffd:        vaddpd  %ymm4, %ymm15, %ymm13
+    0.00 :   31fb001:        vmovapd %ymm13, 0x620(%rsp)
+    0.00 :   31fb00a:        vmovapd 0xc20(%rsp), %ymm4
+    0.01 :   31fb013:        vsubpd  %ymm4, %ymm12, %ymm13
+    0.01 :   31fb017:        vmovapd %ymm13, 0x920(%rsp)
+    0.00 :   31fb020:        vaddpd  %ymm4, %ymm12, %ymm12
+    0.00 :   31fb024:        vmovapd %ymm12, 0x300(%rsp)
+    0.01 :   31fb02d:        vmovapd 0xc40(%rsp), %ymm12
+    0.02 :   31fb036:        vsubpd  %ymm12, %ymm10, %ymm13
+    0.01 :   31fb03b:        vmovapd %ymm13, 0x900(%rsp)
+    0.01 :   31fb044:        vaddpd  %ymm12, %ymm10, %ymm10
+    0.00 :   31fb049:        vmovapd %ymm10, 0x540(%rsp)
+    0.01 :   31fb052:        vmovapd 0xcc0(%rsp), %ymm10
+    0.01 :   31fb05b:        vmovapd 0xc60(%rsp), %ymm12
+    0.00 :   31fb064:        vsubpd  %ymm12, %ymm10, %ymm13
+    0.02 :   31fb069:        vmovapd %ymm13, 0x8e0(%rsp)
+    0.02 :   31fb072:        vaddpd  %ymm12, %ymm10, %ymm10
+    0.00 :   31fb077:        vmovapd %ymm10, 0x600(%rsp)
+    0.01 :   31fb080:        vmovapd 0x320(%rsp), %ymm10
+    0.00 :   31fb089:        vsubpd  %ymm10, %ymm11, %ymm13
+    0.01 :   31fb08e:        vaddpd  %ymm10, %ymm11, %ymm10
+    0.00 :   31fb093:        vmovapd %ymm10, 0x320(%rsp)
+    0.01 :   31fb09c:        vmovapd 0x660(%rsp), %ymm11
+    0.03 :   31fb0a5:        vmovapd 0x9a0(%rsp), %ymm10
+    0.02 :   31fb0ae:        vsubpd  %ymm10, %ymm11, %ymm12
+    0.02 :   31fb0b3:        vaddpd  %ymm10, %ymm11, %ymm10
+    0.00 :   31fb0b8:        vmovapd %ymm10, 0x660(%rsp)
+    0.01 :   31fb0c1:        vmovapd 0x360(%rsp), %ymm10
+    0.02 :   31fb0ca:        vsubpd  0x8c0(%rsp), %ymm10, %ymm4
+    0.01 :   31fb0d3:        vmovapd %ymm4, 0x360(%rsp)
+    0.01 :   31fb0dc:        vmovapd 0x380(%rsp), %ymm10
+    0.03 :   31fb0e5:        vsubpd  0x5e0(%rsp), %ymm10, %ymm4
+    0.02 :   31fb0ee:        vmovapd %ymm4, 0x380(%rsp)
+    0.01 :   31fb0f7:        vmovapd 0x200(%rsp), %ymm10
+    0.01 :   31fb100:        vsubpd  0x980(%rsp), %ymm10, %ymm4
+    0.01 :   31fb109:        vmovapd %ymm4, 0x200(%rsp)
+    0.01 :   31fb112:        vmovapd 0x3a0(%rsp), %ymm10
+    0.02 :   31fb11b:        vsubpd  0x960(%rsp), %ymm10, %ymm4
+    0.02 :   31fb124:        vmovapd %ymm4, 0x3a0(%rsp)
+    0.01 :   31fb12d:        vmovapd 0x220(%rsp), %ymm10
+    0.01 :   31fb136:        vsubpd  0x940(%rsp), %ymm10, %ymm4
+    0.02 :   31fb13f:        vmovapd %ymm4, 0x220(%rsp)
+    0.01 :   31fb148:        vmovapd 0x240(%rsp), %ymm10
+    0.03 :   31fb151:        vsubpd  0x920(%rsp), %ymm10, %ymm4
+    0.03 :   31fb15a:        vmovapd %ymm4, 0x240(%rsp)
+    0.00 :   31fb163:        vmovapd 0x260(%rsp), %ymm10
+    0.00 :   31fb16c:        vsubpd  0x900(%rsp), %ymm10, %ymm4
+    0.01 :   31fb175:        vmovapd %ymm4, 0x260(%rsp)
+    0.00 :   31fb17e:        vmovapd 0x3c0(%rsp), %ymm10
+    0.01 :   31fb187:        vsubpd  0x8e0(%rsp), %ymm10, %ymm4
+    0.01 :   31fb190:        vmovapd %ymm4, 0x3c0(%rsp)
+    0.01 :   31fb199:        vmovapd 0x4e0(%rsp), %ymm10
+    0.01 :   31fb1a2:        vsubpd  %ymm13, %ymm10, %ymm11
+    0.01 :   31fb1a7:        vmovapd 0x2a0(%rsp), %ymm10
+    0.01 :   31fb1b0:        vsubpd  %ymm12, %ymm10, %ymm13
+    0.01 :   31fb1b5:        vmovapd 0x3e0(%rsp), %ymm10
+    0.01 :   31fb1be:        vsubpd  0x8a0(%rsp), %ymm10, %ymm15
+    0.01 :   31fb1c7:        vmovapd 0x400(%rsp), %ymm10
+    0.01 :   31fb1d0:        vsubpd  0x640(%rsp), %ymm10, %ymm4
+    0.02 :   31fb1d9:        vmovapd %ymm4, 0x400(%rsp)
+    0.00 :   31fb1e2:        vmovapd 0x420(%rsp), %ymm10
+    0.00 :   31fb1eb:        vsubpd  0x480(%rsp), %ymm10, %ymm4
+    0.01 :   31fb1f4:        vmovapd %ymm4, 0x420(%rsp)
+    0.01 :   31fb1fd:        vmovapd 0x440(%rsp), %ymm10
+    0.00 :   31fb206:        vsubpd  0x460(%rsp), %ymm10, %ymm4
+    0.01 :   31fb20f:        vmovapd %ymm4, 0x440(%rsp)
+    0.01 :   31fb218:        vmovapd 0x140(%rsp), %ymm10
+    0.00 :   31fb221:        vsubpd  0x620(%rsp), %ymm10, %ymm4
+    0.01 :   31fb22a:        vmovapd %ymm4, 0x140(%rsp)
+    0.01 :   31fb233:        vmovapd 0x60(%rsp), %ymm10
+    0.03 :   31fb239:        vsubpd  0x300(%rsp), %ymm10, %ymm4
+    0.02 :   31fb242:        vmovapd %ymm4, 0x60(%rsp)
+    0.01 :   31fb248:        vmovapd 0x80(%rsp), %ymm10
+    0.01 :   31fb251:        vsubpd  0x540(%rsp), %ymm10, %ymm4
+    0.01 :   31fb25a:        vmovapd %ymm4, 0x80(%rsp)
+    0.00 :   31fb263:        vmovapd 0xa0(%rsp), %ymm10
+    0.00 :   31fb26c:        vsubpd  0x600(%rsp), %ymm10, %ymm4
+    0.01 :   31fb275:        vmovapd %ymm4, 0x3e0(%rsp)
+    0.01 :   31fb27e:        vmovapd 0x2c0(%rsp), %ymm10
+    0.01 :   31fb287:        vsubpd  0x320(%rsp), %ymm10, %ymm4
+    0.01 :   31fb290:        vmovapd 0x2e0(%rsp), %ymm10
+    0.01 :   31fb299:        vsubpd  0x660(%rsp), %ymm10, %ymm12
+    0.01 :   31fb2a2:        vmovapd %ymm11, 0x640(%rsp)
+    0.00 :   31fb2ab:        vmovapd %ymm4, 0x480(%rsp)
+    0.00 :   31fb2b4:        vaddpd  %ymm4, %ymm11, %ymm10
+    0.01 :   31fb2b8:        vbroadcastsd    -0x31cd981(%rip), %ymm4  # 0x2d940
+    0.02 :   31fb2c1:        vmulpd  %ymm4, %ymm10, %ymm10
+    0.02 :   31fb2c5:        vsubpd  0x580(%rsp), %ymm10, %ymm10
+    0.03 :   31fb2ce:        vmovapd %ymm10, 0xa0(%rsp)
+    0.01 :   31fb2d7:        vmovapd %ymm13, 0x320(%rsp)
+    0.00 :   31fb2e0:        vmovapd %ymm12, 0x460(%rsp)
+    0.00 :   31fb2e9:        vaddpd  %ymm13, %ymm12, %ymm10
+    0.00 :   31fb2ee:        vmulpd  %ymm4, %ymm10, %ymm10
+    0.01 :   31fb2f2:        vsubpd  0x560(%rsp), %ymm10, %ymm10
+    0.01 :   31fb2fb:        vmovapd %ymm10, 0x2e0(%rsp)
+    0.00 :   31fb304:        vmovapd %ymm15, 0x560(%rsp)
+    0.00 :   31fb30d:        vaddpd  0x360(%rsp), %ymm15, %ymm10
+    0.00 :   31fb316:        vmulpd  %ymm4, %ymm10, %ymm10
+    0.00 :   31fb31a:        vsubpd  0x5a0(%rsp), %ymm10, %ymm10
+    0.01 :   31fb323:        vmovapd 0x400(%rsp), %ymm11
+    0.00 :   31fb32c:        vaddpd  0x380(%rsp), %ymm11, %ymm11
+    0.00 :   31fb335:        vmulpd  %ymm4, %ymm11, %ymm11
+    0.00 :   31fb339:        vsubpd  %ymm6, %ymm11, %ymm6
+    0.01 :   31fb33d:        vmovapd 0x420(%rsp), %ymm11
+    0.00 :   31fb346:        vaddpd  0x200(%rsp), %ymm11, %ymm11
+    0.00 :   31fb34f:        vmulpd  %ymm4, %ymm11, %ymm11
+    0.01 :   31fb353:        vsubpd  %ymm5, %ymm11, %ymm5
+    0.01 :   31fb357:        vmovapd 0x440(%rsp), %ymm11
+    0.00 :   31fb360:        vaddpd  0x3a0(%rsp), %ymm11, %ymm11
+    0.00 :   31fb369:        vmulpd  %ymm4, %ymm11, %ymm11
+    0.00 :   31fb36d:        vsubpd  0x7e0(%rsp), %ymm11, %ymm11
+    0.01 :   31fb376:        vmovapd %ymm11, 0x580(%rsp)
+    0.01 :   31fb37f:        vmovapd 0x140(%rsp), %ymm11
+    0.00 :   31fb388:        vaddpd  0x220(%rsp), %ymm11, %ymm11
+    0.00 :   31fb391:        vmulpd  %ymm4, %ymm11, %ymm11
+    0.01 :   31fb395:        vsubpd  0x800(%rsp), %ymm11, %ymm11
+    0.02 :   31fb39e:        vmovapd %ymm11, 0x2a0(%rsp)
+    0.01 :   31fb3a7:        vmovapd 0x60(%rsp), %ymm12
+    0.00 :   31fb3ad:        vaddpd  0x240(%rsp), %ymm12, %ymm12
+    0.00 :   31fb3b6:        vmulpd  %ymm4, %ymm12, %ymm12
+    0.00 :   31fb3ba:        vsubpd  0x820(%rsp), %ymm12, %ymm11
+    0.01 :   31fb3c3:        vmovapd %ymm11, 0x4e0(%rsp)
+    0.01 :   31fb3cc:        vmovapd 0x80(%rsp), %ymm12
+    0.00 :   31fb3d5:        vaddpd  0x260(%rsp), %ymm12, %ymm13
+    0.00 :   31fb3de:        vmulpd  %ymm4, %ymm13, %ymm13
+    0.00 :   31fb3e2:        vsubpd  0x840(%rsp), %ymm13, %ymm11
+    0.02 :   31fb3eb:        vmovapd %ymm11, 0x5a0(%rsp)
+    0.00 :   31fb3f4:        vmovapd 0x3e0(%rsp), %ymm12
+    0.00 :   31fb3fd:        vaddpd  0x3c0(%rsp), %ymm12, %ymm15
+    0.00 :   31fb406:        vmulpd  %ymm4, %ymm15, %ymm15
+    0.00 :   31fb40a:        vsubpd  0x860(%rsp), %ymm15, %ymm4
+    0.01 :   31fb413:        vmovapd %ymm4, 0x2c0(%rsp)
+    0.00 :   31fb41c:        vmovapd 0x5c0(%rsp), %ymm11
+    0.00 :   31fb425:        vmulpd  %ymm10, %ymm11, %ymm10
+    0.00 :   31fb42a:        vmovapd 0xa0(%rsp), %ymm13
+    0.00 :   31fb433:        vmovapd 0x1e0(%rsp), %ymm4
+    0.01 :   31fb43c:        vfmadd213pd     %ymm10, %ymm13, %ymm4
+    0.00 :   31fb441:        vmovapd %ymm4, 0x1e0(%rsp)
+    0.00 :   31fb44a:        vmovapd 0x7c0(%rsp), %ymm10
+    0.00 :   31fb453:        vmulpd  %ymm6, %ymm10, %ymm6
+    0.01 :   31fb457:        vmovapd 0x160(%rsp), %ymm15
+    0.00 :   31fb460:        vmovapd 0x2e0(%rsp), %ymm12
+    0.00 :   31fb469:        vfmadd213pd     %ymm6, %ymm12, %ymm15
+    0.01 :   31fb46e:        vmulpd  %ymm5, %ymm11, %ymm5
+    0.00 :   31fb472:        vmovapd 0x120(%rsp), %ymm4
+    0.00 :   31fb47b:        vfmadd213pd     %ymm5, %ymm13, %ymm4
+    0.00 :   31fb480:        vmovapd %ymm4, 0x120(%rsp)
+    0.01 :   31fb489:        vmulpd  0x580(%rsp), %ymm10, %ymm4
+    0.00 :   31fb492:        vmovapd 0x100(%rsp), %ymm5
+    0.00 :   31fb49b:        vfmadd213pd     %ymm4, %ymm12, %ymm5
+    0.01 :   31fb4a0:        vmovapd %ymm5, 0x100(%rsp)
+    0.00 :   31fb4a9:        vmovapd %ymm12, %ymm5
+    0.00 :   31fb4ad:        vmovapd %ymm11, 0x5c0(%rsp)
+    0.00 :   31fb4b6:        vmulpd  0x2a0(%rsp), %ymm11, %ymm4
+    0.00 :   31fb4bf:        vmovapd 0x4c0(%rsp), %ymm6
+    0.00 :   31fb4c8:        vfmadd213pd     %ymm4, %ymm13, %ymm6
+    0.01 :   31fb4cd:        vmulpd  0x4e0(%rsp), %ymm10, %ymm4
+    0.00 :   31fb4d6:        vmovapd 0x180(%rsp), %ymm12
+    0.00 :   31fb4df:        vfmadd213pd     %ymm4, %ymm5, %ymm12
+    0.01 :   31fb4e4:        vmulpd  0x5a0(%rsp), %ymm11, %ymm4
+    0.01 :   31fb4ed:        vmovapd 0x4a0(%rsp), %ymm11
+    0.00 :   31fb4f6:        vfmadd213pd     %ymm4, %ymm13, %ymm11
+    0.01 :   31fb4fb:        vmulpd  0x2c0(%rsp), %ymm10, %ymm4
+    0.00 :   31fb504:        vmovapd 0x280(%rsp), %ymm13
+    0.00 :   31fb50d:        vfmadd213pd     %ymm4, %ymm5, %ymm13
+    0.01 :   31fb512:        vmovapd %ymm5, %ymm4
+    0.00 :   31fb516:        vmovapd %ymm13, %ymm5
+    0.00 :   31fb51a:        vmovapd 0xa0(%rsp), %ymm13
+    0.00 :   31fb523:        vmulpd  0x5c0(%rsp), %ymm13, %ymm13
+    0.01 :   31fb52c:        vmulpd  %ymm4, %ymm10, %ymm10
+    0.00 :   31fb530:        movq    0x140(%r12), %rax
+    0.00 :   31fb538:        addq    %r8, %rax
+    0.00 :   31fb53b:        vmovaps 0x1e0(%rsp), %ymm4
+    0.01 :   31fb544:        vmovaps %ymm4, (%r9,%rax)
+    0.04 :   31fb54a:        vmovapd %ymm15, 0x20(%r9,%rax)
+    0.01 :   31fb551:        vmovaps 0x120(%rsp), %ymm4
+    0.00 :   31fb55a:        vmovaps %ymm4, 0x40(%r9,%rax)
+    0.01 :   31fb561:        vmovaps 0x100(%rsp), %ymm4
+    0.01 :   31fb56a:        vmovaps %ymm4, 0x60(%r9,%rax)
+    0.01 :   31fb571:        vmovapd %ymm6, 0x80(%r9,%rax)
+    0.00 :   31fb57b:        vmovapd %ymm12, 0x180(%rsp)
+    0.00 :   31fb584:        vmovapd %ymm12, 0xa0(%r9,%rax)
+    0.01 :   31fb58e:        vmovapd %ymm11, 0xc0(%r9,%rax)
+    0.01 :   31fb598:        vmovapd %ymm5, 0xe0(%r9,%rax)
+    0.01 :   31fb5a2:        vmovapd %ymm13, 0x100(%r9,%rax)
+    0.01 :   31fb5ac:        vmovapd %ymm10, 0x120(%r9,%rax)
+    0.00 :   31fb5b6:        movq    0x160(%r12), %rsi
+    0.01 :   31fb5be:        cmpq    %rsi, %rdi
+    0.00 :   31fb5c1:        jae     0x31fbd30 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4690>
+    0.00 :   31fb5c7:        vmovapd %ymm10, 0x2c0(%rsp)
+    0.00 :   31fb5d0:        vmovapd %ymm13, 0x2e0(%rsp)
+    0.01 :   31fb5d9:        vmovapd %ymm5, 0x280(%rsp)
+    0.01 :   31fb5e2:        vmovapd %ymm11, 0x4a0(%rsp)
+    0.00 :   31fb5eb:        vmovapd %ymm15, 0x160(%rsp)
+    0.00 :   31fb5f4:        vmovapd %ymm6, 0x4c0(%rsp)
+    0.01 :   31fb5fd:        vmovapd 0x560(%rsp), %ymm4
+    0.01 :   31fb606:        vsubpd  0x360(%rsp), %ymm4, %ymm11
+    0.01 :   31fb60f:        vmovapd 0x400(%rsp), %ymm4
+    0.01 :   31fb618:        vsubpd  0x380(%rsp), %ymm4, %ymm12
+    0.01 :   31fb621:        vmovapd 0x420(%rsp), %ymm4
+    0.00 :   31fb62a:        vsubpd  0x200(%rsp), %ymm4, %ymm13
+    0.01 :   31fb633:        vmovapd 0x440(%rsp), %ymm4
+    0.00 :   31fb63c:        vsubpd  0x3a0(%rsp), %ymm4, %ymm15
+    0.01 :   31fb645:        vmovapd 0x140(%rsp), %ymm4
+    0.00 :   31fb64e:        vsubpd  0x220(%rsp), %ymm4, %ymm4
+    0.01 :   31fb657:        vmovapd 0x60(%rsp), %ymm5
+    0.01 :   31fb65d:        vsubpd  0x240(%rsp), %ymm5, %ymm5
+    0.01 :   31fb666:        vmovapd %ymm5, 0x60(%rsp)
+    0.01 :   31fb66c:        vmovapd 0x80(%rsp), %ymm5
+    0.00 :   31fb675:        vsubpd  0x260(%rsp), %ymm5, %ymm5
+    0.00 :   31fb67e:        vmovapd %ymm5, 0x80(%rsp)
+    0.00 :   31fb687:        vmovapd 0x3e0(%rsp), %ymm5
+    0.00 :   31fb690:        vsubpd  0x3c0(%rsp), %ymm5, %ymm5
+    0.01 :   31fb699:        vmovapd %ymm5, 0xa0(%rsp)
+    0.00 :   31fb6a2:        vmovapd 0x480(%rsp), %ymm5
+    0.00 :   31fb6ab:        vsubpd  0x640(%rsp), %ymm5, %ymm6
+    0.01 :   31fb6b4:        vmovapd 0x460(%rsp), %ymm5
+    0.00 :   31fb6bd:        vsubpd  0x320(%rsp), %ymm5, %ymm10
+    0.00 :   31fb6c6:        vbroadcastsd    -0x31cdd8f(%rip), %ymm5  # 0x2d940
+    0.00 :   31fb6cf:        vmulpd  %ymm5, %ymm6, %ymm6
+    0.01 :   31fb6d3:        vsubpd  0x20(%rsp), %ymm6, %ymm6
+    0.02 :   31fb6d9:        vmulpd  %ymm5, %ymm10, %ymm10
+    0.00 :   31fb6dd:        vsubpd  0x880(%rsp), %ymm10, %ymm10
+    0.01 :   31fb6e6:        vmulpd  %ymm5, %ymm11, %ymm11
+    0.00 :   31fb6ea:        vsubpd  %ymm7, %ymm11, %ymm7
+    0.00 :   31fb6ee:        vmulpd  %ymm5, %ymm12, %ymm11
+    0.00 :   31fb6f2:        vsubpd  %ymm8, %ymm11, %ymm8
+    0.01 :   31fb6f7:        vmulpd  %ymm5, %ymm13, %ymm11
+    0.00 :   31fb6fb:        vsubpd  %ymm9, %ymm11, %ymm9
+    0.01 :   31fb700:        vmulpd  %ymm5, %ymm15, %ymm11
+    0.00 :   31fb704:        vsubpd  %ymm0, %ymm11, %ymm0
+    0.00 :   31fb708:        vmulpd  %ymm5, %ymm4, %ymm4
+    0.00 :   31fb70c:        vsubpd  %ymm2, %ymm4, %ymm2
+    0.01 :   31fb710:        vmulpd  0x60(%rsp), %ymm5, %ymm4
+    0.00 :   31fb716:        vsubpd  %ymm3, %ymm4, %ymm3
+    0.01 :   31fb71a:        vmulpd  0x80(%rsp), %ymm5, %ymm4
+    0.00 :   31fb723:        vsubpd  %ymm1, %ymm4, %ymm1
+    0.01 :   31fb727:        vmulpd  0xa0(%rsp), %ymm5, %ymm4
+    0.00 :   31fb730:        vsubpd  %ymm14, %ymm4, %ymm4
+    0.01 :   31fb735:        vmovapd 0x6a0(%rsp), %ymm11
+    0.00 :   31fb73e:        vmulpd  %ymm7, %ymm11, %ymm5
+    0.01 :   31fb742:        vmovapd 0x7a0(%rsp), %ymm13
+    0.00 :   31fb74b:        vfmadd213pd     %ymm5, %ymm6, %ymm13
+    0.00 :   31fb750:        vmovapd 0x680(%rsp), %ymm12
+    0.00 :   31fb759:        vmulpd  %ymm12, %ymm8, %ymm5
+    0.00 :   31fb75e:        vmovapd 0x740(%rsp), %ymm7
+    0.00 :   31fb767:        vfmadd213pd     %ymm5, %ymm10, %ymm7
+    0.01 :   31fb76c:        vmulpd  %ymm11, %ymm9, %ymm5
+    0.00 :   31fb771:        vmovapd 0x780(%rsp), %ymm14
+    0.00 :   31fb77a:        vfmadd213pd     %ymm5, %ymm6, %ymm14
+    0.00 :   31fb77f:        vmulpd  %ymm0, %ymm12, %ymm0
+    0.00 :   31fb783:        vmovapd 0x700(%rsp), %ymm5
+    0.00 :   31fb78c:        vfmadd213pd     %ymm0, %ymm10, %ymm5
+    0.00 :   31fb791:        vmulpd  %ymm2, %ymm11, %ymm0
+    0.00 :   31fb795:        vmovapd 0x760(%rsp), %ymm15
+    0.00 :   31fb79e:        vfmadd213pd     %ymm0, %ymm6, %ymm15
+    0.00 :   31fb7a3:        vmulpd  %ymm3, %ymm12, %ymm0
+    0.00 :   31fb7a7:        vmovapd 0x6e0(%rsp), %ymm2
+    0.00 :   31fb7b0:        vfmadd213pd     %ymm0, %ymm10, %ymm2
+    0.01 :   31fb7b5:        vmulpd  %ymm1, %ymm11, %ymm0
+    0.00 :   31fb7b9:        vmovapd 0x720(%rsp), %ymm3
+    0.00 :   31fb7c2:        vfmadd213pd     %ymm0, %ymm6, %ymm3
+    0.01 :   31fb7c7:        vmulpd  %ymm4, %ymm12, %ymm0
+    0.00 :   31fb7cb:        vmovapd 0x6c0(%rsp), %ymm4
+    0.00 :   31fb7d4:        vfmadd213pd     %ymm0, %ymm10, %ymm4
+    0.01 :   31fb7d9:        vmulpd  %ymm6, %ymm11, %ymm0
+    0.00 :   31fb7dd:        vmulpd  %ymm12, %ymm10, %ymm1
+    0.00 :   31fb7e2:        movq    0x158(%r12), %rax
+    0.00 :   31fb7ea:        addq    %r8, %rax
+    0.00 :   31fb7ed:        vmovapd %ymm13, (%r9,%rax)
+    0.04 :   31fb7f3:        vmovapd %ymm7, 0x20(%r9,%rax)
+    0.01 :   31fb7fa:        vmovapd %ymm14, 0x40(%r9,%rax)
+    0.01 :   31fb801:        vmovapd %ymm5, 0x60(%r9,%rax)
+    0.01 :   31fb808:        vmovapd %ymm15, 0x80(%r9,%rax)
+    0.01 :   31fb812:        vmovapd %ymm2, 0xa0(%r9,%rax)
+    0.01 :   31fb81c:        vmovapd %ymm3, 0xc0(%r9,%rax)
+    0.02 :   31fb826:        vmovapd %ymm4, 0xe0(%r9,%rax)
+    0.01 :   31fb830:        vmovapd %ymm0, 0x100(%r9,%rax)
+    0.01 :   31fb83a:        vmovapd %ymm1, 0x120(%r9,%rax)
+    0.01 :   31fb844:        movq    0x10(%r15), %rsi
+    0.09 :   31fb848:        cmpq    %rsi, %rdi
+    0.00 :   31fb84b:        jae     0x31fbd50 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x46b0>
+    0.02 :   31fb851:        vmovapd %ymm4, %ymm10
+    0.00 :   31fb855:        vmovapd %ymm2, %ymm4
+    0.00 :   31fb859:        vmovapd 0xb80(%rsp), %ymm12
+    0.01 :   31fb862:        vmulpd  0x280(%rsp), %ymm12, %ymm2
+    0.02 :   31fb86b:        vmovapd %ymm2, 0x20(%rsp)
+    0.00 :   31fb871:        vmulpd  0x4a0(%rsp), %ymm12, %ymm2
+    0.02 :   31fb87a:        vmovapd %ymm2, 0xa0(%rsp)
+    0.01 :   31fb883:        vmulpd  0x180(%rsp), %ymm12, %ymm2
+    0.03 :   31fb88c:        vmovapd %ymm2, 0x80(%rsp)
+    0.03 :   31fb895:        vmulpd  0x4c0(%rsp), %ymm12, %ymm2
+    0.03 :   31fb89e:        vmovapd %ymm2, 0x140(%rsp)
+    0.02 :   31fb8a7:        vmulpd  0x100(%rsp), %ymm12, %ymm6
+    0.01 :   31fb8b0:        vmulpd  0x120(%rsp), %ymm12, %ymm2
+    0.01 :   31fb8b9:        vmulpd  0x160(%rsp), %ymm12, %ymm8
+    0.01 :   31fb8c2:        vmulpd  0x1e0(%rsp), %ymm12, %ymm9
+    0.01 :   31fb8cb:        vmulpd  0x2c0(%rsp), %ymm12, %ymm11
+    0.01 :   31fb8d4:        vmovapd %ymm11, 0x60(%rsp)
+    0.00 :   31fb8da:        vmulpd  0x2e0(%rsp), %ymm12, %ymm11
+    0.01 :   31fb8e3:        movq    0x8(%r15), %rax
+    0.02 :   31fb8e7:        addq    %r8, %rax
+    0.00 :   31fb8ea:        vmovapd %ymm9, (%r9,%rax)
+    0.06 :   31fb8f0:        vmovapd %ymm8, 0x20(%r9,%rax)
+    0.02 :   31fb8f7:        vmovapd %ymm2, 0x40(%r9,%rax)
+    0.03 :   31fb8fe:        vmovapd %ymm6, 0x60(%r9,%rax)
+    0.03 :   31fb905:        vmovaps 0x140(%rsp), %ymm2
+    0.02 :   31fb90e:        vmovaps %ymm2, 0x80(%r9,%rax)
+    0.03 :   31fb918:        vmovaps 0x80(%rsp), %ymm2
+    0.00 :   31fb921:        vmovaps %ymm2, 0xa0(%r9,%rax)
+    0.01 :   31fb92b:        vmovaps 0xa0(%rsp), %ymm2
+    0.00 :   31fb934:        vmovaps %ymm2, 0xc0(%r9,%rax)
+    0.01 :   31fb93e:        vmovaps 0x20(%rsp), %ymm2
+    0.00 :   31fb944:        vmovaps %ymm2, 0xe0(%r9,%rax)
+    0.01 :   31fb94e:        vmovapd %ymm11, 0x100(%r9,%rax)
+    0.01 :   31fb958:        vmovaps 0x60(%rsp), %ymm2
+    0.01 :   31fb95e:        vmovaps %ymm2, 0x120(%r9,%rax)
+    0.01 :   31fb968:        movq    0x28(%r15), %rsi
+    0.02 :   31fb96c:        cmpq    %rsi, %rdi
+    0.00 :   31fb96f:        jae     0x31fbd40 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x46a0>
+    0.00 :   31fb975:        vmulpd  %ymm10, %ymm12, %ymm2
+    0.00 :   31fb97a:        vmulpd  %ymm3, %ymm12, %ymm3
+    0.00 :   31fb97e:        vmulpd  %ymm4, %ymm12, %ymm4
+    0.00 :   31fb982:        vmulpd  %ymm15, %ymm12, %ymm11
+    0.00 :   31fb987:        vmulpd  %ymm5, %ymm12, %ymm6
+    0.01 :   31fb98b:        vmulpd  %ymm14, %ymm12, %ymm10
+    0.00 :   31fb990:        vmulpd  %ymm7, %ymm12, %ymm8
+    0.00 :   31fb994:        vmulpd  %ymm13, %ymm12, %ymm9
+    0.00 :   31fb999:        vmulpd  %ymm1, %ymm12, %ymm1
+    0.00 :   31fb99d:        vmulpd  %ymm0, %ymm12, %ymm0
+    0.01 :   31fb9a1:        addq    0x20(%r15), %r8
+    0.00 :   31fb9a5:        vmovapd %ymm9, (%r9,%r8)
+    0.06 :   31fb9ab:        vmovapd %ymm8, 0x20(%r9,%r8)
+    0.02 :   31fb9b2:        vmovapd %ymm10, 0x40(%r9,%r8)
+    0.01 :   31fb9b9:        vmovapd %ymm6, 0x60(%r9,%r8)
+    0.01 :   31fb9c0:        vmovapd %ymm11, 0x80(%r9,%r8)
+    0.01 :   31fb9ca:        vmovapd %ymm4, 0xa0(%r9,%r8)
+    0.02 :   31fb9d4:        vmovapd %ymm3, 0xc0(%r9,%r8)
+    0.02 :   31fb9de:        vmovapd %ymm2, 0xe0(%r9,%r8)
+    0.02 :   31fb9e8:        vmovapd %ymm0, 0x100(%r9,%r8)
+    0.01 :   31fb9f2:        vmovapd %ymm1, 0x120(%r9,%r8)
+    0.01 :   31fb9fc:        addq    $0x140, 0x10(%rsp)
+    0.05 :   31fba05:        addq    $0x140, 0x18(%rsp)
+    0.03 :   31fba0e:        addq    $0x140, 0x1d0(%rsp)
+    0.15 :   31fba1a:        addq    $0x140, 0x1d8(%rsp)
+    0.13 :   31fba26:        addq    $0x140, 0xe8(%rsp)
+    0.02 :   31fba32:        movq    0x538(%rsp), %rax
+    0.14 :   31fba3a:        movq    %rax, 0x300(%rsp)
+    0.01 :   31fba42:        cmpq    $0xa, %rax
+    0.00 :   31fba46:        jne     0x31f8440 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0xda0>
+    0.01 :   31fba4c:        testq   %r14, %r14
+    0.01 :   31fba4f:        movq    0xd0(%rsp), %r8
+    0.00 :   31fba57:        jne     0x31f7ce0 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x640>
+    0.00 :   31fba5d:        cmpb    $0x28, 0x1428(%r8)
+    0.00 :   31fba65:        jne     0x31f7ce0 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x640>
+    0.00 :   31fba6b:        movq    0x10(%r15), %rsi
+    0.00 :   31fba6f:        cmpq    $0x2, %rsi
+    0.00 :   31fba73:        jb      0x31fbdfd <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x475d>
+    0.00 :   31fba79:        movq    0x8(%r15), %rax
+    0.00 :   31fba7d:        vmovq   0xc80(%rax), %xmm0
+    0.00 :   31fba85:        vmovq   %xmm0, %rcx
+    0.00 :   31fba8a:        vucomisd        %xmm0, %xmm0
+    0.00 :   31fba8e:        setp    %dl
+    0.00 :   31fba91:        movabsq $0x7ff0000000000000, %rsi
+    0.00 :   31fba9b:        cmpq    %rsi, %rcx
+    0.00 :   31fba9e:        sete    %sil
+    0.00 :   31fbaa2:        orb     %dl, %sil
+    0.00 :   31fbaa5:        jne     0x31f7ccb <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x62b>
+    0.00 :   31fbaab:        movq    %rcx, %rdx
+    0.00 :   31fbaae:        movabsq $0x7fffffffffffffff, %rsi
+    0.00 :   31fbab8:        andq    %rsi, %rdx
+    0.00 :   31fbabb:        je      0x31f7cc1 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x621>
+    0.00 :   31fbac1:        cmpq    %rdx, %rcx
+    0.00 :   31fbac4:        jne     0x31fbace <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x442e>
+    0.00 :   31fbac6:        incq    %rcx
+    0.00 :   31fbac9:        jmp     0x31f7cc6 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x626>
+    0.00 :   31fbace:        decq    %rcx
+    0.00 :   31fbad1:        jmp     0x31f7cc6 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x626>
+    0.00 :   31fbad6:        vucomisd        %xmm0, %xmm13
+    0.00 :   31fbada:        jb      0x31f7841 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x1a1>
+    0.00 :   31fbae0:        vmovsd  0xe88(%r8), %xmm0
+    0.00 :   31fbae9:        vucomisd        %xmm13, %xmm0
+    0.00 :   31fbaee:        jbe     0x31f7841 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x1a1>
+    0.00 :   31fbaf4:        leaq    0x480(%r8), %rsi
+    0.00 :   31fbafb:        leaq    0xe40(%rsp), %rdx
+    0.00 :   31fbb03:        movq    %r8, %rdi
+    0.00 :   31fbb06:        vmovapd %xmm13, %xmm0
+    0.00 :   31fbb0a:        vzeroupper
+    0.00 :   31fbb0d:        callq   0x2b6fe00 <_hpkernel::model::taylor_coeffs_tilted::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>, 10>>
+    0.00 :   31fbb12:        leaq    -0x28(%rbp), %rsp
+    0.00 :   31fbb16:        popq    %rbx
+    0.00 :   31fbb17:        popq    %r12
+    0.00 :   31fbb19:        popq    %r13
+    0.00 :   31fbb1b:        popq    %r14
+    0.00 :   31fbb1d:        popq    %r15
+    0.00 :   31fbb1f:        popq    %rbp
+    0.00 :   31fbb20:        vzeroupper
+    0.00 :   31fbb23:        retq
+    0.00 :   31fbb24:        leaq    0x4a87aad(%rip), %rdx  # 0x7c835d8 <__dso_handle+0x188>
+    0.00 :   31fbb2b:        movq    %rsi, %rdi
+    0.00 :   31fbb2e:        vzeroupper
+    0.00 :   31fbb31:        callq   *0x4aa9181(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbb37:        leaq    0x4a87ab2(%rip), %rdx  # 0x7c835f0 <__dso_handle+0x1a0>
+    0.00 :   31fbb3e:        vzeroupper
+    0.00 :   31fbb41:        callq   *0x4aa9171(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbb47:        leaq    0x4a879fa(%rip), %rdx  # 0x7c83548 <__dso_handle+0xf8>
+    0.00 :   31fbb4e:        movq    %rcx, %rdi
+    0.00 :   31fbb51:        movq    %rax, %rsi
+    0.00 :   31fbb54:        vzeroupper
+    0.00 :   31fbb57:        callq   *0x4aa915b(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbb5d:        leaq    0x4a879cc(%rip), %rdx  # 0x7c83530 <__dso_handle+0xe0>
+    0.00 :   31fbb64:        vzeroupper
+    0.00 :   31fbb67:        callq   *0x4aa914b(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbb6d:        testq   %rdi, %rdi
+    0.00 :   31fbb70:        jne     0x31fbbf1 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x4551>
+    0.00 :   31fbb72:        leaq    0x4a879b7(%rip), %rdx  # 0x7c83530 <__dso_handle+0xe0>
+    0.00 :   31fbb79:        movq    %rdi, %rsi
+    0.00 :   31fbb7c:        vzeroupper
+    0.00 :   31fbb7f:        callq   *0x4aa9133(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbb85:        leaq    0x4a87a34(%rip), %rdx  # 0x7c835c0 <__dso_handle+0x170>
+    0.00 :   31fbb8c:        movq    %r10, %rdi
+    0.00 :   31fbb8f:        vzeroupper
+    0.00 :   31fbb92:        callq   *0x4aa9120(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbb98:        leaq    -0x31b8ca7(%rip), %rdi  # 0x42ef8
+    0.00 :   31fbb9f:        leaq    0x4a8c472(%rip), %rdx  # 0x7c88018 <__dso_handle+0x4bc8>
+    0.00 :   31fbba6:        movl    $0x6b, %esi
+    0.00 :   31fbbab:        vzeroupper
+    0.00 :   31fbbae:        callq   *0x4aa7cac(%rip)  # 0x7ca3860 <_GLOBAL_OFFSET_TABLE_+0x208>
+    0.00 :   31fbbb4:        leaq    0x4a8c21d(%rip), %rcx  # 0x7c87dd8 <__dso_handle+0x4988>
+    0.00 :   31fbbbb:        movl    $0xf, %esi
+    0.00 :   31fbbc0:        xorl    %edi, %edi
+    0.00 :   31fbbc2:        vzeroupper
+    0.00 :   31fbbc5:        callq   *0x4aa8a7d(%rip)  # 0x7ca4648 <_GLOBAL_OFFSET_TABLE_+0xff0>
+    0.00 :   31fbbcb:        leaq    0x4a8c296(%rip), %rdx  # 0x7c87e68 <__dso_handle+0x4a18>
+    0.00 :   31fbbd2:        movq    %r14, %rdi
+    0.00 :   31fbbd5:        vzeroupper
+    0.00 :   31fbbd8:        callq   *0x4aa90da(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbbde:        leaq    0x4a8c29b(%rip), %rdx  # 0x7c87e80 <__dso_handle+0x4a30>
+    0.00 :   31fbbe5:        movq    %r14, %rdi
+    0.00 :   31fbbe8:        vzeroupper
+    0.00 :   31fbbeb:        callq   *0x4aa90c7(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbbf1:        leaq    0x4a87950(%rip), %rdx  # 0x7c83548 <__dso_handle+0xf8>
+    0.00 :   31fbbf8:        movq    %r14, %rdi
+    0.00 :   31fbbfb:        vzeroupper
+    0.00 :   31fbbfe:        callq   *0x4aa90b4(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbc04:        leaq    0x4a8c2a5(%rip), %rdx  # 0x7c87eb0 <__dso_handle+0x4a60>
+    0.00 :   31fbc0b:        movq    %r14, %rdi
+    0.00 :   31fbc0e:        vzeroupper
+    0.00 :   31fbc11:        callq   *0x4aa90a1(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbc17:        leaq    0x4a8c27a(%rip), %rdx  # 0x7c87e98 <__dso_handle+0x4a48>
+    0.00 :   31fbc1e:        movq    %r14, %rdi
+    0.00 :   31fbc21:        vzeroupper
+    0.00 :   31fbc24:        callq   *0x4aa908e(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbc2a:        testq   %rdi, %rdi
+    0.00 :   31fbc2d:        je      0x31fbc6a <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x45ca>
+    0.00 :   31fbc2f:        testq   %r12, %r12
+    0.00 :   31fbc32:        je      0x31fbd75 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x46d5>
+    0.00 :   31fbc38:        leaq    0x4a89f61(%rip), %rdx  # 0x7c85ba0 <__dso_handle+0x2750>
+    0.00 :   31fbc3f:        movq    %r14, %rdi
+    0.00 :   31fbc42:        movq    %rax, %rsi
+    0.00 :   31fbc45:        vzeroupper
+    0.00 :   31fbc48:        callq   *0x4aa906a(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbc4e:        leaq    0x4a8c28b(%rip), %rdx  # 0x7c87ee0 <__dso_handle+0x4a90>
+    0.00 :   31fbc55:        movq    %r14, %rdi
+    0.00 :   31fbc58:        vzeroupper
+    0.00 :   31fbc5b:        callq   *0x4aa9057(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbc61:        testq   %rdi, %rdi
+    0.00 :   31fbc64:        jne     0x31fbd70 <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x46d0>
+    0.00 :   31fbc6a:        leaq    0x4a89ee7(%rip), %rdx  # 0x7c85b58 <__dso_handle+0x2708>
+    0.00 :   31fbc71:        movq    0x530(%rsp), %rdi
+    0.00 :   31fbc79:        movq    %rdi, %rsi
+    0.00 :   31fbc7c:        vzeroupper
+    0.00 :   31fbc7f:        callq   *0x4aa9033(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbc85:        leaq    0x4a8c26c(%rip), %rdx  # 0x7c87ef8 <__dso_handle+0x4aa8>
+    0.00 :   31fbc8c:        movq    %r14, %rdi
+    0.00 :   31fbc8f:        vzeroupper
+    0.00 :   31fbc92:        callq   *0x4aa9020(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbc98:        leaq    0x4a8c229(%rip), %rdx  # 0x7c87ec8 <__dso_handle+0x4a78>
+    0.00 :   31fbc9f:        movq    %r14, %rdi
+    0.00 :   31fbca2:        vzeroupper
+    0.00 :   31fbca5:        callq   *0x4aa900d(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbcab:        leaq    0x4a8c2d6(%rip), %rdx  # 0x7c87f88 <__dso_handle+0x4b38>
+    0.00 :   31fbcb2:        movq    %r14, %rdi
+    0.00 :   31fbcb5:        vzeroupper
+    0.00 :   31fbcb8:        callq   *0x4aa8ffa(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbcbe:        leaq    0x4a8c2db(%rip), %rdx  # 0x7c87fa0 <__dso_handle+0x4b50>
+    0.00 :   31fbcc5:        movq    %r14, %rdi
+    0.00 :   31fbcc8:        vzeroupper
+    0.00 :   31fbccb:        callq   *0x4aa8fe7(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbcd1:        leaq    0x4a8c298(%rip), %rdx  # 0x7c87f70 <__dso_handle+0x4b20>
+    0.00 :   31fbcd8:        movq    %r14, %rdi
+    0.00 :   31fbcdb:        vzeroupper
+    0.00 :   31fbcde:        callq   *0x4aa8fd4(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbce4:        leaq    0x4a8c26d(%rip), %rdx  # 0x7c87f58 <__dso_handle+0x4b08>
+    0.00 :   31fbceb:        vzeroupper
+    0.00 :   31fbcee:        callq   *0x4aa8fc4(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbcf4:        leaq    0x4a8c215(%rip), %rdx  # 0x7c87f10 <__dso_handle+0x4ac0>
+    0.00 :   31fbcfb:        movq    %r14, %rdi
+    0.00 :   31fbcfe:        movq    %r12, %rsi
+    0.00 :   31fbd01:        vzeroupper
+    0.00 :   31fbd04:        callq   *0x4aa8fae(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbd0a:        leaq    0x4a8c217(%rip), %rdx  # 0x7c87f28 <__dso_handle+0x4ad8>
+    0.00 :   31fbd11:        movq    %r12, %rsi
+    0.00 :   31fbd14:        vzeroupper
+    0.00 :   31fbd17:        callq   *0x4aa8f9b(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbd1d:        leaq    0x4a8c21c(%rip), %rdx  # 0x7c87f40 <__dso_handle+0x4af0>
+    0.00 :   31fbd24:        movq    %r14, %rdi
+    0.00 :   31fbd27:        vzeroupper
+    0.00 :   31fbd2a:        callq   *0x4aa8f88(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbd30:        leaq    0x4a8c299(%rip), %rdx  # 0x7c87fd0 <__dso_handle+0x4b80>
+    0.00 :   31fbd37:        vzeroupper
+    0.00 :   31fbd3a:        callq   *0x4aa8f78(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbd40:        leaq    0x4a8c2b9(%rip), %rdx  # 0x7c88000 <__dso_handle+0x4bb0>
+    0.00 :   31fbd47:        vzeroupper
+    0.00 :   31fbd4a:        callq   *0x4aa8f68(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbd50:        leaq    0x4a8c291(%rip), %rdx  # 0x7c87fe8 <__dso_handle+0x4b98>
+    0.00 :   31fbd57:        vzeroupper
+    0.00 :   31fbd5a:        callq   *0x4aa8f58(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbd60:        leaq    0x4a8c251(%rip), %rdx  # 0x7c87fb8 <__dso_handle+0x4b68>
+    0.00 :   31fbd67:        vzeroupper
+    0.00 :   31fbd6a:        callq   *0x4aa8f48(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbd70:        testq   %r12, %r12
+    0.00 :   31fbd73:        jne     0x31fbd8b <<_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>+0x46eb>
+    0.00 :   31fbd75:        leaq    0x4a89df4(%rip), %rdx  # 0x7c85b70 <__dso_handle+0x2720>
+    0.00 :   31fbd7c:        movq    %r12, %rdi
+    0.00 :   31fbd7f:        movq    %r12, %rsi
+    0.00 :   31fbd82:        vzeroupper
+    0.00 :   31fbd85:        callq   *0x4aa8f2d(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbd8b:        leaq    0x4a89df6(%rip), %rdx  # 0x7c85b88 <__dso_handle+0x2738>
+    0.00 :   31fbd92:        movq    %r14, %rdi
+    0.00 :   31fbd95:        movq    %rax, %rsi
+    0.00 :   31fbd98:        vzeroupper
+    0.00 :   31fbd9b:        callq   *0x4aa8f17(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbda1:        leaq    0x4a8c048(%rip), %rdx  # 0x7c87df0 <__dso_handle+0x49a0>
+    0.00 :   31fbda8:        movq    %r14, %rdi
+    0.00 :   31fbdab:        vzeroupper
+    0.00 :   31fbdae:        callq   *0x4aa8f04(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbdb4:        leaq    0x4a8c04d(%rip), %rdx  # 0x7c87e08 <__dso_handle+0x49b8>
+    0.00 :   31fbdbb:        movq    %r14, %rdi
+    0.00 :   31fbdbe:        callq   *0x4aa8ef4(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbdc4:        leaq    0x4a8c055(%rip), %rdx  # 0x7c87e20 <__dso_handle+0x49d0>
+    0.00 :   31fbdcb:        movq    %r14, %rdi
+    0.00 :   31fbdce:        callq   *0x4aa8ee4(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbdd4:        leaq    -0x31b7e90(%rip), %rdi  # 0x43f4b <anon.13b87a025446ce43576a96573a536928.0.llvm.1990049422835398057>
+    0.00 :   31fbddb:        leaq    0x4a91ef6(%rip), %rdx  # 0x7c8dcd8 <anon.13b87a025446ce43576a96573a536928.2.llvm.1990049422835398057>
+    0.00 :   31fbde2:        movl    $0xe1, %esi
+    0.00 :   31fbde7:        callq   *0x4aa7a73(%rip)  # 0x7ca3860 <_GLOBAL_OFFSET_TABLE_+0x208>
+    0.00 :   31fbded:        leaq    0x4a8c044(%rip), %rdx  # 0x7c87e38 <__dso_handle+0x49e8>
+    0.00 :   31fbdf4:        movq    %r14, %rdi
+    0.00 :   31fbdf7:        callq   *0x4aa8ebb(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbdfd:        leaq    0x4a8c04c(%rip), %rdx  # 0x7c87e50 <__dso_handle+0x4a00>
+    0.00 :   31fbe04:        movl    $0x1, %edi
+    0.00 :   31fbe09:        vzeroupper
+    0.00 :   31fbe0c:        callq   *0x4aa8ea6(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>
+    0.00 :   31fbe12:        leaq    0x4a8ce5f(%rip), %rdx  # 0x7c88c78 <anon.a57f12960415f941ff7447a0c8040f8e.762.llvm.17530129544714797128>
+    0.00 :   31fbe19:        xorl    %edi, %edi
+    0.00 :   31fbe1b:        xorl    %esi, %esi
+    0.00 :   31fbe1d:        callq   *0x4aa8e95(%rip)  # 0x7ca4cb8 <_GLOBAL_OFFSET_TABLE_+0x1660>

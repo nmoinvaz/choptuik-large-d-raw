@@ -1,0 +1,24 @@
+W_annotate.txt: 2864 instructions, listed sum 99.04%
+  fma                                  263 instr   56.21% of the function's samples
+  load/store/shuffle/logic            1374 instr   36.69% of the function's samples
+  mul                                  270 instr    2.29% of the function's samples
+  other (scalar, branch, address)      491 instr    1.98% of the function's samples
+  add/sub                              430 instr    1.83% of the function's samples
+  div/sqrt                              36 instr    0.04% of the function's samples
+hottest 10 instructions:
+   1.98%  333abb7  vmovapd (%rdx), %ymm8
+   1.93%  333b61e  vmovapd (%rcx), %ymm1
+   1.76%  333a80e  vmovapd (%rsi), %ymm4
+   1.70%  333c04c  vmovapd (%r10), %ymm3
+   1.69%  333b86e  vmovapd %ymm0, 0x20(%rsp)
+   1.47%  333c057  vmovapd (%r11), %ymm4
+   1.43%  333c1dc  vmovapd (%r10), %ymm0
+   1.34%  333b627  vmovapd (%rax), %ymm8
+   1.33%  333a817  vmovapd (%rdx), %ymm0
+   1.31%  333c1eb  vmovapd (%r11), %ymm9
+hottest 5 windows of 64 instructions (first address, share):
+  333c030  12.22%
+  333b821  12.17%
+  333a727  12.09%
+  333c1b9  11.50%
+  333b4c1   8.59%
