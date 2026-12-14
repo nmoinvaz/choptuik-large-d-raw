@@ -8,6 +8,8 @@ DP=2.0788602472576936552546305980671239880175464839407   # plus 1e-5
 D0=2.0786082394041329322782584732424669790307063468962   # q's copy start
 log() { echo "$(date -u '+%H:%M:%S') $*" >> $F/probe_stop.txt; }
 until grep -q "chain fblocks rc" $R/fblocks/chain.out 2>/dev/null; do sleep 20; done
+# t5, 01:27: the qg continuation of q (D3.010890625qg, and its replan at a pass) runs first
+until grep -q "chain qg rc" $R/D3.010890625qg/chain.out 2>/dev/null; do sleep 20; done
 while pgrep -f "tag nh310890625q" > /dev/null; do sleep 20; done
 log "fblocks chain ended, no q pilot: starting the control"
 mkdir -p $F/ctl $F/p1 $F/real

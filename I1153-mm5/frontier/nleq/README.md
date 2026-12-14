@@ -31,3 +31,5 @@ Files: `forecast.md`, `chain.sh`, `probe_stop.txt`, `run_*.out`, `ctl/`, `p1/`, 
 
 Change at 01:20 UTC (t5): runs 1 and 2 as set; run 3 waits for t5's word, which comes after t5 reads the fblocks tables (about 02:00). The chain holds
 until the file `GO_real` exists in this folder (`touch GO_real` only on t5's word). t5 may replace run 3 by a step that removes the dominant part of the step, with nleq's damping on top.
+
+Change at 01:27 UTC (t5): the continuation of q from its gate-stopped state (`../D3.010890625qg/`) runs first, after the fblocks chain; runs 1 and 2 follow it (and its replan).
