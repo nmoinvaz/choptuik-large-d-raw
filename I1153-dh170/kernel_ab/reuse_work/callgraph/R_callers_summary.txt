@@ -1,0 +1,32 @@
+samples 171559
+== __memmove_avx_unaligned_erms: 7761 samples = 4.52% of all
+    1.80% (39.8% of the symbol)  <_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>
+    1.51% (33.4% of the symbol)  multishoot::taylor::taylor_path::<_hpkernel::model::Dss<10>, multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>, 10>
+    0.55% (12.2% of the symbol)  <alloc::vec::Vec<multidouble::field::Fl<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>, 10>>>::extend_with
+    0.20% ( 4.5% of the symbol)  <multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4> as multidouble::field::MatLane>::dmat_apply::<10>
+    0.20% ( 4.3% of the symbol)  _hpkernel::model::horizon_series::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>, 10>
+    0.06% ( 1.2% of the symbol)  _hpkernel::model::taylor_coeffs_fields::<multidouble::dv::DV<multidouble::simd::backend::Avx2>, 10>
+    0.04% ( 1.0% of the symbol)  <_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::left_state::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>
+    0.03% ( 0.7% of the symbol)  <_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::right_state::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>
+   listed 97% of the symbol
+== __memset_avx2_unaligned_erms: 849 samples = 0.49% of all
+    0.40% (80.9% of the symbol)  <multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4> as multidouble::field::MatLane>::dmat_apply::<10>
+    0.02% ( 3.7% of the symbol)  <multidouble::simd::backend::Avx2 as multidouble::simd::Simd>::vectorize::with::<core::result::Result<multidouble::linalg::ddlu::DDLu, alloc::string::String>, m
+    0.01% ( 2.4% of the symbol)  _hpkernel::model::horizon_series::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>, 10>
+    0.01% ( 1.9% of the symbol)  <_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::taylor_coeffs::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>
+    0.01% ( 1.5% of the symbol)  _hpkernel::model::taylor_coeffs_fields::<multidouble::dv::DV<multidouble::simd::backend::Avx2>, 10>
+    0.01% ( 1.5% of the symbol)  <multidouble::dv::DV<multidouble::simd::backend::Avx2> as multidouble::field::MatLane>::dmat_apply::<10>
+    0.01% ( 1.4% of the symbol)  multidouble::field::cs_range_into::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>, 10>
+    0.01% ( 1.4% of the symbol)  <multidouble::simd::backend::Avx2 as multidouble::simd::Simd>::vectorize::with::<(), <multidouble::linalg::ddlu::DDLu>::factor_f64_on<multidouble::simd::backend
+   listed 95% of the symbol
+== extend_with: 411 samples = 0.24% of all
+    0.23% (98.1% of the symbol)  <multidouble::field::Fl<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>, 10> as alloc::vec::spec_from_elem::SpecFromElem>::from_elem::<alloc:
+    0.00% ( 1.0% of the symbol)  (none)
+    0.00% ( 1.0% of the symbol)  <multidouble::field::Fl<multidouble::dv::DV<multidouble::simd::backend::Avx2>, 10> as alloc::vec::spec_from_elem::SpecFromElem>::from_elem::<alloc::alloc::Globa
+   listed 100% of the symbol
+samples 171559; with extend_with anywhere in the stack 0.95%; of those under jac_columns_f64 0.86% of all
+0.84% of all  _hpkernel::model::horizon_series::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>, 10>
+0.10% of all  <_hpkernel::model::Dss<10> as multishoot::equations::Equations<10>>::left_state::<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>>
+0.01% of all  _hpkernel::model::horizon_series::<multidouble::dv::DV<multidouble::simd::backend::Avx2>, 10>
+0.00% of all  <alloc::vec::Vec<alloc::vec::Vec<multidouble::field::Fl<multidouble::dual::plain::Fun<multidouble::simd::backend::Avx2, 4>, 10>>> as alloc::vec::spec_
+0.00% of all  _hpkernel::model::centre_series::<multidouble::dv::DV<multidouble::simd::backend::Avx2>, 10>
