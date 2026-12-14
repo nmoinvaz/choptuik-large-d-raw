@@ -57,3 +57,27 @@ The pilot ends with "the converged state's own plan: 1626 tilted steps, 2058 use
 ## Point b revision, written 2026-12-14 12:00 UTC, before b's pilot call 1 ends
 
 Point a ran at 2.1 s per tilted step on 6 threads, not 1.4. For b the call time becomes 1900 steps x 2.1 s = 67 min (60 to 76), and the pilot wall 3 x 67 min plus 1 min, about 3.4 h, the b end at about 15:30 UTC (15:00 to 16:10). The other b numbers stay as first written. The sign of Delta22 - Delta21 for b is now open: a's was positive while the three 22-node shifts nearer the wall were negative, so I give P 0.5 for a positive shift at b, magnitude between 1e-10 and 3e-8.
+
+## Scored: point b (D 3.0115), written 2026-12-14 15:22 UTC from b/*.jsonl, b/run_nh.out, b/*.log
+
+| quantity | forecast (range) | got | in range |
+|---|---|---|---|
+| node_half N1, N2, N3 pass, exit 0 | P 0.9 | pass, exit 0 | yes |
+| node_half time | 90 s (45 to 240) | 58.3 s | yes |
+| start max\|F\| (block between the new node and x0) | 2.7e-5 (3e-6 to 2e-4) | 1.989e-5 | yes |
+| tilted steps | 1900 (1600 to 2300) | 1827 | yes |
+| pilot call time | 67 min as revised (60 to 76); first written 45 min (32 to 68) | 65.2, 65.5, 65.9 min (3910, 3931, 3954 s) | yes for the revised value; the first-written range 32 to 68 min also holds, at the top |
+| max\|F\| after call 1 | 1e-12 (1e-14 to 1e-10) | 8.678e-13 | yes |
+| max\|F\| after call 2 | 6e-26 (1e-29 to 1e-20) | 7.871e-23 | no, 790 times above the point and 8 times above the top |
+| calls to converge | 3 (2 to 4); P(2 calls) 0.3 | 3 | yes |
+| final max\|F\| | 1e-27 (3e-28 to 3e-27) | 7.534e-28 | yes |
+| Delta22 - Delta21 | -9e-9 (-1e-9 to -4e-8) as first written; revised P(positive) 0.5, magnitude 1e-10 to 3e-8 | +5.8066e-9 | no for the first-written value (sign); the revised magnitude range holds |
+| t5's Delta22 - Delta21 | -6e-10 (1e-10 to 5e-9 in size) | +5.8066e-9 | no, the sign is wrong and the size is just above the top |
+| point wall (11:59 to 15:18 UTC, node_half included) | 2.4 h (1.7 to 3.7); revised about 3.4 h (3.0 to 3.8) | 3.32 h | yes |
+| end of b | revised about 15:30 UTC (15:00 to 16:10) | 15:18 | yes |
+| peak resident set | 2.7 GB (2.3 to 3.4) | 2.57 GB | yes |
+| gate (max\|F\| below 1e-3 after call 3) | P 0.98 | passes | yes |
+
+Delta22 = 2.0879698707968720550135848971468071895692154892086 (call 3, `converged True`, 3 steps, 11840 s). Delta22 - Delta21 is 5.80663e-9 against the order's Delta 2.0879698649902436, and 5.80663e-9 against the start state's own Delta (2.0879698649902436466...). Delta moved by 5.8066e-9 in call 1, 5.8e-15 in call 2 and 2.8e-24 in call 3. Per-call contraction: call 1 |F| = 2.2e-3 x start^2 (a: 1.2e-3; forecast 1.5e-3), call 2 = 104 x call 1^2 (a: 55; forecast 50).
+The pilot ends with "the converged state's own plan: 1591 tilted steps, 1827 used".
+Across the two points the shift is not proportional to the start |F|: a/b is 4.83 in Delta22 - Delta21 and 17.3 in the start |F| (exponent 0.55). The shifts of the order, at the three 22-node rows nearer the wall (-3.84e-7 at D 3.011, -8.20e-7, -1.25e-6), are negative, and a (D 3.01125) and b (D 3.0115) are positive.
