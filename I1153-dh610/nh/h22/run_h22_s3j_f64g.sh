@@ -1,16 +1,16 @@
 #!/bin/bash
 # #1153 h22, the f64g call (t5's hc 14 Dec 2026, after the floor A/B started): ONE junk call on state 0 of D3.01475f (the end of call 3 of D3.01475)
-# with --jac f64g, GMRES on exact products preconditioned by the f64 LU, and no floor; the other flags as the A/B's (main 3841a12a's pilot.py and
-# driver.py over venv-1153's kernel). Started only when the A/B has ended or been stopped (its cut under 2): one heavy job at a time. The record holds
+# with --jac f64g, GMRES on exact products preconditioned by the f64 LU, and no floor; the other flags as the A/B's (main 2c5abb04f's pilot.py, which also logs the
+# line search's trials, and main 3841a12a's driver.py, the same at 2c5abb04f, over venv-1153's kernel). Started only when the A/B has ended or been stopped (its cut under 2): one heavy job at a time. The record holds
 # products, gmres_converged and changes (the first entry is the f64 step, 1.0; the next, the first correction relative to the step), and dz_full is the
-# refined step's norm, to compare with the A/B call 1's (the f64 step's).
+# refined step's norm, to compare with the A/B call 1's (the f64 step's); trials holds each line-search trial's lam and |F|_2.
 # systemd-run --user --unit=i1153h22j bash run_h22_s3j_f64g.sh
 set -u
 LIVE=$HOME/Source/choptuik-large-d-raw
 S=$LIVE/I1153-dh610/nh
 H=${H7:-$S/h22}
 PY=$HOME/Source/venv-1153/bin/python3
-PILOT=i1153/pilot_3841a12a.py
+PILOT=i1153/pilot_2c5abb04f.py
 OV=$HOME/Source/scratch1153/overlay_floor
 D=${D:-3.01475}
 EDGE=${EDGE:-8}
@@ -37,7 +37,7 @@ Machine: dh610. Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1153.
 State 0 of D${D}f (the end of call 3 of D3.01475, |F| 1.679e-6), one call (--it_max 1) with --jac f64g: the f64 LU's step refined by GMRES on exact
 products J v (driver.GMRES: at most 30 products, step_tol 1e-10, confirm 1), then the junk removal, --junk $W --junk_edge $EDGE, no --junk_sigma_floor.
 The question: is the f64 LU the limit (a correction near the step's size) or the nonlinearity (a small one)? Reference: mm5's f64g call at M 320,
-D 3.010875 (I1153-mm5/frontier/D3.010875g): products 2, changes [1.0, 2.54e-11], 40 s a product. Pilot pilot_3841a12a.py, driver of main 3841a12a over
+D 3.010875 (I1153-mm5/frontier/D3.010875g): products 2, changes [1.0, 2.54e-11], 40 s a product. Pilot pilot_2c5abb04f.py (main 2c5abb04f, with the line search's trials), driver of main 3841a12a over
 venv-1153's kernel, --start_max 1e-2 --tol 1e-12 --floor_cut 10, 10 threads, alone. Script run_h22_s3j_f64g.sh. Forecast and scoring desk_h22.md.
 EOF2
 [ -e $START ] || cp $SRC $START
@@ -57,7 +57,7 @@ if not call:
 r = call[-1]
 ok = r.get("products", 0) >= 2 and r.get("t_prod", 0) > 0
 print(f"f64g call: |F| {st[0]['F']:.3e} -> {r['F']:.3e}, lam {r.get('lam')}, dz_full {r.get('dz_full')}, dz {r.get('dz')}, junk {r.get('junk')}, "
-      f"products {r.get('products')}, converged {r.get('gmres_converged')}, changes {r.get('changes')}, t_prod {r.get('t_prod')}, t_call {r.get('t_call')}, "
+      f"trials {[(t['lam'], round(t['F2'], 9), round(t['F2_0'], 9)) for t in r.get('trials', [])]}, products {r.get('products')}, converged {r.get('gmres_converged')}, changes {r.get('changes')}, t_prod {r.get('t_prod')}, t_call {r.get('t_call')}, "
       f"the GMRES ran: {'yes' if ok else 'NO (control: jac f64g was not applied)'}")
 sys.exit(0 if ok else 1)
 PYEOF
