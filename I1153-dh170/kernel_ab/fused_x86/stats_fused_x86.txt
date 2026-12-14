@@ -1,0 +1,21 @@
+build quantity median min max n
+M9 block wall 6.771 6.227 7.494 18
+M9 block cpu 22.385 21.030 24.080 18
+M9 dense Jacobian 6.422 6.068 6.738 18
+M9 dense wall 7.800 7.446 8.087 18
+M9 dense cpu 23.045 22.350 24.930 18
+G block wall 6.115 5.655 6.812 18
+G block cpu 19.520 18.640 20.790 18
+G dense Jacobian 5.500 4.889 6.501 18
+G dense wall 6.887 6.169 7.929 18
+G dense cpu 20.300 19.000 21.740 18
+G/M9 block wall 0.9031
+G/M9 block cpu 0.8720
+G/M9 dense Jacobian 0.8564
+per-run medians (run order M9 G M9 G G M9), block wall / dense jac:
+time_1_M9.log block wall med 6.631 (6.227-6.925)  dense jac med 6.284 (6.068-6.738)
+time_2_G.log block wall med 6.162 (5.984-6.541)  dense jac med 5.527 (4.990-6.358)
+time_3_M9.log block wall med 6.973 (6.524-7.254)  dense jac med 6.426 (6.305-6.652)
+time_4_G.log block wall med 6.115 (5.655-6.812)  dense jac med 5.807 (4.889-6.272)
+time_5_G.log block wall med 6.059 (5.669-6.613)  dense jac med 5.287 (5.013-6.501)
+time_6_M9.log block wall med 6.869 (6.631-7.494)  dense jac med 6.501 (6.388-6.596)

@@ -1,0 +1,22 @@
+hpkernel /home/nathan/Source/venv-kab-m9/lib/python3.14/site-packages/hpkernel (multidouble-9.0.0, multishoot-9.0.0, multisolver-0.8.0); driver /home/nathan/Source/venv-kab-m9/lib/python3.14/site-packages/hpkernel/driver.py
+highm15_D3.7000_M80.npz: D 3.7 M 80 N 5121, 97 plan steps, 4 threads, 6 reps
+  rep 0 block: wall    6.567 s, cpu    21.03 s; entries (residual, Jacobian, factorization, solve) 0.2536 0.0384 0.1627 0.0215; wall - entries 6.0904 s
+  rep 0 dense: wall    7.446 s, cpu    22.59 s; entries (residual, Jacobian, factorization, solve) 0.2714 6.0679 0.9425 0.1601; wall - entries 0.0039 s
+  rep 1 dense: wall    7.640 s, cpu    22.43 s; entries (residual, Jacobian, factorization, solve) 0.2348 6.3386 0.8597 0.1616; wall - entries 0.0455 s
+  rep 1 block: wall    6.925 s, cpu    22.49 s; entries (residual, Jacobian, factorization, solve) 0.2907 0.0276 0.1562 0.0231; wall - entries 6.4273 s
+  rep 2 block: wall    6.762 s, cpu    22.28 s; entries (residual, Jacobian, factorization, solve) 0.2860 0.0318 0.1563 0.0225; wall - entries 6.2658 s
+  rep 2 dense: wall    8.087 s, cpu    23.63 s; entries (residual, Jacobian, factorization, solve) 0.2578 6.7383 0.9198 0.1583; wall - entries 0.0133 s
+  rep 3 dense: wall    7.666 s, cpu    22.96 s; entries (residual, Jacobian, factorization, solve) 0.2981 6.2242 0.9319 0.1616; wall - entries 0.0504 s
+  rep 3 block: wall    6.696 s, cpu    22.18 s; entries (residual, Jacobian, factorization, solve) 0.2696 0.0317 0.1815 0.0240; wall - entries 6.1893 s
+  rep 4 block: wall    6.227 s, cpu    21.63 s; entries (residual, Jacobian, factorization, solve) 0.2505 0.0288 0.1664 0.0227; wall - entries 5.7590 s
+  rep 4 dense: wall    7.901 s, cpu    23.53 s; entries (residual, Jacobian, factorization, solve) 0.3368 6.4102 0.9798 0.1617; wall - entries 0.0126 s
+  rep 5 dense: wall    7.668 s, cpu    22.74 s; entries (residual, Jacobian, factorization, solve) 0.2779 6.2284 0.9521 0.1596; wall - entries 0.0497 s
+  rep 5 block: wall    6.402 s, cpu    21.49 s; entries (residual, Jacobian, factorization, solve) 0.2586 0.0287 0.1557 0.0232; wall - entries 5.9359 s
+1. FAIL: dense closure: the four entries miss at most 0.66% of a dense call (bar 0.5%)
+2. FAIL: block closure: (entries + C_b - wall) / wall is -7.40%, the median over the block calls (-4.2%, -10.0%, -9.1%, -8.5%, -6.3%, -6.0%; bar 5%); C is 18.63 CPU s
+3. PASS: the old reading falls short: the block call's second entry is at most 6.61e-03 of C_b (bar 0.1); it misses 99.34% of the Jacobian
+4. FAIL: the fixed reading: (newton_step's t_jac - C_b) / wall is +7.87%, the median over the block calls (bar 5%); t_fill is step_timing's second entry in every call: True
+5. PASS: the control can fire: the dense factorization is at least 11.25% of the call (over twice 0.5%)
+6. FAIL: the loop's reading: (the loop record's t_jac - C) / t_call is +8.58% (bar 5%; t_jac 6.714 s, C 6.071 s, t_fill 0.0289 s, t_call 7.501 s of a 7.504 s call)
+information: median process CPU seconds, block 21.90, dense 22.85 (-4.2%); the fastest block call's wall less its entries 5.759 s, the smallest dense second entry 6.068 s
+step_timing_check: FAIL (checks 1, 2, 4, 6)
