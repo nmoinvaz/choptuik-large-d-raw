@@ -849,3 +849,7 @@ Call 2 (W7): |F| 8.7e-7 (2e-7 to 2.5e-6), |dz| 2.1 (1.5 to 2.5), dDelta +3.31e-5
 | Delta - Delta0 after call 4 | -3.5347e-9 (-3.5344e-9 to -3.5350e-9) | -3.53519e-09 | outside the range |
 
 Call 5 (W6): |F| at the floor 4e-28 (2e-29 to 3e-27), dDelta below 1e-17 (1e-24 to 1e-18), call time 2430 s (1900 to 2900), 5 calls (0.92), final Delta - Delta0 -3.53519e-09 (within 1e-12), ends about 20:12 (20:02 to 20:30), walk check yes 0.93; lane A then starts W8 (D 3.01065625, from W6, 8 threads, Delta0 6 W6 - 8 W5 + 3 W4).
+
+Scoring note (written 2026-12-14 19:32 UTC): the row above is a miss, by 1.9e-13 outside the range. The cause is dDelta, +2.95e-12 against my +3.4e-12 (0.0346 times F3, against the 0.04 I used; W5 0.0375, W4 0.0532), so Delta after call 4 sits 4.9e-13 below the forecast.
+
+The step of Delta - Delta0 between neighbors is +5.83e-12 (W3 to W4), +5.70e-12 (W4 to W5) and, if call 5 changes Delta by under 1e-17 as forecast, +4.25e-12 (W5 to W6). I called it a constant step; the last one is 25% smaller. Revised forecast for W7, written before W7's call 2 ends: step +4.0e-12 (+2.5e-12 to +5.5e-12), so Delta - Delta0 -3.5312e-9 (-3.5297e-9 to -3.5327e-9), replacing the -3.5283e-9 (-3.526e-9 to -3.531e-9) of 18:39, which a step of +5.7e-12 gave.
