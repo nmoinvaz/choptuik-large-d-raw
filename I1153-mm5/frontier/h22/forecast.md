@@ -558,3 +558,14 @@ The floor of the five 22-node solves: W1 7.0e-29, W2 7.3e-28, F 1.2e-27, R1fin 2
 ## W4 start (lane A, 2026-12-14 13:18 UTC)
 
 Started 13:18:01 from W2's converged npz, 8 threads, Delta0 2.0769074903186603239088230538630168407851785893946 (6 W2 - 8 W1 + 3 F; Lagrange equal to 1e-50), the standing forecast above. State 0 |F| 3.97e-2 against 4e-2 (3e-2 to 8e-2): hit. Delta0 sent to t5 at 13:18.
+
+## W3 call 1 (read 2026-12-14 13:36 UTC; call 1 13:03:40 to 13:36:11) and forecast for call 2 (written 2026-12-14 13:36 UTC, before call 2 ends; call 2 started 13:36:11)
+
+| row | forecast | actual | verdict |
+|---|---|---|---|
+| call 1 \|F\| | 1.5e-4 (6e-5 to 1e-3) | 2.26e-4 | hit |
+| call 1 \|dz\| | 9 (5 to 18) | 9.11 | hit |
+| call 1 dDelta | -1.5e-5 (-7e-6 to -4e-5) | -3.19e-5 | in range, 2.1 times the point: dDelta/state-0 \|F\| is 8.1e-4 here against 3.75e-4 and 3.77e-4 in W1 and W2, so dDelta grows faster than the state 0 \|F\| (4.3 times W2's for twice the step); my linear scaling was wrong for dDelta |
+| call 1 time | 1900 s (1500 to 2600) | 1915.0 s | hit |
+
+Call 2 (W3), from the same ratios (F2 = 14.7 F1^2 in W1 and W2, which gives 7.5e-7 here): |F| 7e-7 (2e-7 to 2.5e-6); dDelta about +3.2e-5 (it undoes call 1: +7.358e-6 against -7.358e-6 in W1, +7.427e-6 against -7.427e-6 in W2), +2.8e-5 to +3.6e-5; |dz| about 1.0 (0.5 to 2; W1 0.4865, W2 0.4929 for |dz| 4.43 at call 1); call time 1900 s (1500 to 2600). Call 3 then 740 F2^2 = 4e-10 (1e-10 to 3e-9), call 4 7e-20 (1e-21 to 1e-18), call 5 at the floor. Calls to tol: 5 (0.85), 6 (0.12), 4 (0.01), 7 or more (0.02). End about 15:45 (15:15 to 16:45). The W4 standing forecast moves: call 1 |F| 2.3e-4 (1e-4 to 6e-4), |dz| 9, dDelta -3e-5 (-1.5e-5 to -6e-5).
