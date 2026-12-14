@@ -40,3 +40,6 @@ Written 2026-12-14 00:15 UTC, before the run. `forecast.md` in this folder was w
 - `forecast.md`: the forecast, before the run. `chain.sh`, `probe_stop.txt`: the chain and its notes.
 - `checks.log`, `chk_*.log`: the three chart checks. `rii_m320_block.log`: the main run.
 - `nh31090625cgr_D3.010906_M320_newton.npz`: the state after the 2 Newton steps (if the run reaches them).
+
+Note (2026-12-14 00:57 UTC): t5 had `hp/i1153/fblocks.py` (main 8b0eae05a) put into the worktree `choptuik-1153m`, staged as an added file.
+It is imported by nothing the run uses (`rii.py`, `tilt_det.py`, `tilt_newton.py` are unchanged); the worktree HEAD stays 449a5924.
