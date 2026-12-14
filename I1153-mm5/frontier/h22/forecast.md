@@ -988,3 +988,27 @@ The handover ran as planned. 21:26:26 W7 walk check yes; 21:26:26 old lane B log
 ## W9 state 0 (read 2026-12-14 21:27 UTC; state 0 at 21:27:08, 40 s after the start)
 
 State 0 |F| 4.05e-2 against 4.0e-2 (3.5e-2 to 4.6e-2): hit. Delta + 2.13e-16 from the stored Delta0 as for W7 and W8 (+2.46e-17 after call 3 for W7; the float rounding of the start). Call 1 of W9 started 21:27:08; the forecast above stands: |F| 2.3e-4 (1e-4 to 6e-4), |dz| 9.3 (7 to 12), dDelta -3.3e-5, time 2000 s (1850 to 2300 on 10 threads beside lane A), ends about 22:01 (21:55 to 22:10); call 2 ends about 22:35; the chord phase after it, about 5 min.
+
+## W8 call 2 (read 2026-12-14 21:37 UTC; call 2 20:55:27 to 21:37:10)
+
+| row | forecast (20:14) | actual | verdict |
+|---|---|---|---|
+| call 2 \|F\| | 8.8e-7 (2e-7 to 2.5e-6) | 9.37e-7 | hit |
+| call 2 \|dz\| | 2.1 (1.5 to 2.5) | 2.17 | hit |
+| call 2 dDelta | +3.3e-5 | +3.35e-5 | hit |
+| call 2 time | 2440 s (1900 to 2900) | 2461.0 s | hit |
+| call 2 end | about 21:36 (21:25 to 21:55) | 21:37:10 | hit |
+
+Call 3 (W8, old pilot, the control): |F| 4e-11 (5e-12 to 1.5e-10; the forecast of 20:14 stands, W3-W7 scatter 9.8e-12 to 8.5e-11), dDelta -1.5e-8 (-1.2e-8 to -1.7e-8), |dz| 1.0e-2 (5e-3 to 2e-2), time 2440 s (1900 to 2900), ends about 22:18 (22:05 to 22:40). The gap between W8 call 2's |F| (9.37e-7) and W9's (forecast 8.7e-7) is the lane's scatter; W9's chord phase starts from its own call 2.
+
+## W9 call 1 (read 2026-12-14 22:01 UTC; call 1 21:27:08 to 22:01:23)
+
+| row | forecast (21:05) | actual | verdict |
+|---|---|---|---|
+| call 1 \|F\| | 2.3e-4 (1e-4 to 6e-4) | 2.37e-4 | hit |
+| call 1 \|dz\| | 9.3 (7 to 12) | 9.37 | hit |
+| call 1 dDelta | -3.3e-5 (-2.5e-5 to -4e-5) | -3.38e-5 | hit |
+| call 1 time | 2000 s (1850 to 2300) | 2018.3 s | hit |
+| call 1 end | about 22:01 (21:55 to 22:10) | 22:01:23 | hit |
+
+Call 2 (W9, Newton; no chord phase can start after call 1, since 2.37e-4 > 1e-5): the forecast of 21:05 stands: |F| 8.7e-7 (2e-7 to 2.5e-6), |dz| 2.1 (1.5 to 2.5), dDelta +3.3e-5, time 2000 s (1850 to 2300), ends about 22:35 (22:28 to 22:45). The next log line after "state 2" must be "chord steps after call 2: N taken, M rejected": N 6 (4 to 10), M 0 (0 to 2). Its |F| series first step 1e-10 (1e-12 to 1e-8).
