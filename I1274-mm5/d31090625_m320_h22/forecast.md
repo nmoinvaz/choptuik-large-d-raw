@@ -64,3 +64,16 @@ Consequence for the run: with the plain check equal to the stored one, `--plan s
 | Newton dDelta, step 2 | magnitude 1e-29 (1e-31 to 1e-27) | +6.142e-32 | miss, 1.6 times below the range (both steps moved Delta by less than the 1e-29 I put on the point) |
 
 The two Newton steps are done at 07:07; the factor step follows (forecast 15,500 s, 13,500 to 20,000), so the factor line is expected about 11:20 and the end about 11:55.
+
+## Scored: the factor step (read 2026-12-14 11:29 UTC; log line stamped 19,646 s after the run start, about 11:29:08)
+
+`M(sigma) at 8.773959193417163 (block): sign +0 ln|det| nan pivots 2.89e-05..1.19e+03 (15685 s)`
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor seconds | 15,500 (13,500 to 20,000) | 15,685 | hit, 1.2% above the point (14,767 s at 21 nodes, so 22 nodes cost 6.2% more) |
+| smallest pivot | 2.9e-5 (1e-5 to 5e-5) | 2.89e-5 | hit (2.89e-5 at 21 nodes) |
+| largest pivot | 1.2e3 (7e2 to 2.5e3) | 1.19e3 | hit (1.16e3 at 21 nodes) |
+| factor line time | about 11:20 | about 11:29:08 | 9 min late: I added 3961 s of Newton to 15,500 s from the start at 06:01:42 and read 06:01:42 + 19,461 s as 11:26; the Newton steps ran 3961 s from the line's start, so the factor began at 3961 s and the sum was 19,646 s |
+
+Rest of the run, from the factor line (iterations start at 11:29:08): 5 iterations at 205 s (150 to 290) end about 11:46; residual check 45 s; compare step 175 s; the run ends 11:51 (11:46 to 12:10). The other rows of the table above stand.
