@@ -41,3 +41,8 @@ selftest ok
 21:26:27 handover: old lane B stopped at the hold, W7 check yes; hold moved to the Trash; starting lane_b2.sh B 10 10 (W9 from W7)
 21:26:28 lane B: starting W9 D 3.010625 from W7 (/Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W7/nh3106875h22w_D3.010687_M320.npz), Delta0 2.0744699869605682701852814461444810023049903764265 (6 P8 - 8 P7 + 3 P6; Lagrange equal), threads 10, pilot main 6e2e7554 with --chord_from 1e-5 --chord_max 30
 23:12:46 W9 walk check: yes True tol F 5.71278584567875e-28 d 3.5250212171276354706136362690790279923432E-9 Delta-Delta0 -3.525021e-9 prev -3.530888e-9 diff 5.867e-12 bar 5E-11
+23:22:03 handover_a.sh 74420 4441 started by Claude (t5 23:15 order): stops old lane A with SIGSTOP, waits for the W8 pilot, W8 check (chk_rp.py + chk_rp_b.py), kills old lane, then lane_a2.sh A 10 11 (W10 from W8, chord pilot)
+23:22:03 handover A: old lane A (pid 74420) stopped with SIGSTOP (state S); W8 pilot (pid 4441) runs on; waiting for its end, then the W8 check and lane_a2.sh A 10 11
+23:22:30 handover_a.sh pid 19328 killed by Claude: the SIGSTOP on the old lane (74420) did not hold (zsh parent 74419 continued it; ps showed state S); the script changes to kill the old lane at its start, the W8 pilot (4441) is untouched
+23:23:39 handover_a.sh 74420 4441 started by Claude (t5 23:15 order; second start, kill instead of SIGSTOP): kills old lane A at once, waits for the W8 pilot, W8 check (chk_rp.py + chk_rp_b.py), then lane_a2.sh A 10 11 (W10 from W8, chord pilot)
+23:23:40 handover A: old lane A (pid 74420) killed (now ''); W8 pilot (pid 4441, 'RN') runs on; waiting for its end, then the W8 check and lane_a2.sh A 10 11

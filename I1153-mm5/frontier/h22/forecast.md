@@ -1123,3 +1123,25 @@ Forecast for W11 (written 2026-12-14 23:14 UTC, before it starts): lane B2 waits
 - wall 6,400 s (5,900 to 8,000) on 10 threads beside lane A (W9's was 1,975 s a call beside W8 on 8 threads).
 - final Delta - Delta0 -3.5209e-9 (-3.5195e-9 to -3.5225e-9): the steps between points fall by about 0.85 each (+5.83 to +2.62 in five steps), so W10 is about +2.2e-12 and W11 about +1.9e-12 beyond the point before. W11 - W9 = +4.1e-12 (+3e-12 to +6e-12) against the bar 5e-11; walk check yes 0.9.
 - W10 (lane A, n = 11): Delta - Delta0 -3.5228e-9 (-3.5214e-9 to -3.5242e-9), on the old pilot at 8 threads (5 calls, about 12,400 s like W8's, ends about 03:05 on 12-15 if it starts 23:41).
+
+## Lane A to the chord pilot: W10 and W11 forecasts (written 2026-12-14 23:21 UTC, before either starts; supersedes the 23:14 W10 and W11 lines)
+
+t5's order (23:15): lane A takes the chord pilot from W10 (main 6e2e7554, `--chord_from 1e-5 --chord_max 30`, 10 threads) with a handover like lane B's; W8 ends on the old pilot; bars as for W9. The old lane A (`lane.sh A 8 5`) reads only the global `lane_stop.txt`, which lane B2 reads too, and it cannot be edited while it runs. So `handover_a.sh 74420 4441` stops the old lane with SIGSTOP now (its W8 pilot runs on), does after W8's end what lane.sh would (chk_rp.py, W8/check.txt, the log line) plus chk_rp_b.py (bar 5e-11; both must say yes), then kills the old lane and execs `lane_a2.sh A 10 11` (a copy of lane_b2.sh whose failure file is lane_stop_A.txt, so a failure of A does not stop B). Tests (scratchpad test_handover_a.sh, on W7 in a temp dir): pass path gives yes, the SIGSTOP/kill/exec sequence and `lane_a2.sh A 10 10` as the stub's arguments; a Delta0 off by 0.01 gives no, nothing starts and the old lane is killed; a pid that is not `bash lane.sh A 8 5` is refused with no signal.
+
+Both lanes then run 10 threads each: 20 threads on 18 cores (W9 ran 10 beside lane A's 8). Both start when W8's check is written (about 23:41).
+
+| row | W10 (n = 11, D 3.01059375, from W8) | W11 (n = 12, D 3.0105625, from W9) |
+|---|---|---|
+| Delta0 | in the start report | in the start report |
+| call 1 \|F\| | 2.4e-4 (1.5e-4 to 3.5e-4) | 2.4e-4 (1.5e-4 to 3.5e-4) |
+| call 1 time | 2,200 s (1,950 to 2,700) | 2,200 s (1,950 to 2,700) |
+| call 2 \|F\| | 9.5e-7 (3e-7 to 3e-6) | 9.5e-7 (3e-7 to 3e-6) |
+| first chord phase after call 2 | 1 taken, 1 rejected (0.55); 0 taken (0.15); 2 or more taken (0.30) | same |
+| Newton calls | 3 (0.75), 4 (0.20), 2 (0.05) | 3 (0.75), 4 (0.20), 2 (0.05) |
+| second chord phase | 5 steps (3 to 8) taken, 0 to 1 rejected, converged yes (0.75) | same |
+| wall | 7,000 s (6,200 to 9,500) | 7,000 s (6,200 to 9,500) |
+| ends | about 01:40 on 12-15 (01:25 to 02:25) | about 01:40 (01:25 to 02:25) |
+| Delta - Delta0 | -3.5228e-9 (-3.5214e-9 to -3.5242e-9) | -3.5209e-9 (-3.5195e-9 to -3.5225e-9) |
+| walk check | yes (0.9); diff to W8 +4.8e-12 (+3e-12 to +7e-12) | yes (0.9); diff to W9 +4.1e-12 (+3e-12 to +6e-12) |
+
+The call-time estimate is W9's 1,975 to 2,018 s times 20/18 (the machine has 18 cores). The Delta rows use the steps between points (+5.83, +5.70, +4.25, +4.31, +3.25, +2.62 e-12 for W3 to W9), which fall by about 0.85 each: W10 about +2.2e-12 on W9 and W11 about +1.9e-12 on W10.
