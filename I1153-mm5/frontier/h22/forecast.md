@@ -569,3 +569,14 @@ Started 13:18:01 from W2's converged npz, 8 threads, Delta0 2.076907490318660323
 | call 1 time | 1900 s (1500 to 2600) | 1915.0 s | hit |
 
 Call 2 (W3), from the same ratios (F2 = 14.7 F1^2 in W1 and W2, which gives 7.5e-7 here): |F| 7e-7 (2e-7 to 2.5e-6); dDelta about +3.2e-5 (it undoes call 1: +7.358e-6 against -7.358e-6 in W1, +7.427e-6 against -7.427e-6 in W2), +2.8e-5 to +3.6e-5; |dz| about 1.0 (0.5 to 2; W1 0.4865, W2 0.4929 for |dz| 4.43 at call 1); call time 1900 s (1500 to 2600). Call 3 then 740 F2^2 = 4e-10 (1e-10 to 3e-9), call 4 7e-20 (1e-21 to 1e-18), call 5 at the floor. Calls to tol: 5 (0.85), 6 (0.12), 4 (0.01), 7 or more (0.02). End about 15:45 (15:15 to 16:45). The W4 standing forecast moves: call 1 |F| 2.3e-4 (1e-4 to 6e-4), |dz| 9, dDelta -3e-5 (-1.5e-5 to -6e-5).
+
+## W4 call 1 (read 2026-12-14 14:00 UTC; call 1 13:18:45 to 14:00:07) and forecast for W4 call 2 (written 2026-12-14 14:00 UTC, before call 2 ends; started 14:00:07)
+
+| row | forecast (standing, revised 13:36) | actual | verdict |
+|---|---|---|---|
+| call 1 \|F\| | 2.3e-4 (1e-4 to 6e-4) | 2.28e-4 | hit |
+| call 1 \|dz\| | 9 (5 to 18) | 9.15 | hit |
+| call 1 dDelta | -3e-5 (-1.5e-5 to -6e-5) | -3.22e-5 | hit |
+| call 1 time (8 threads beside W3 at 10) | 1900 s (1500 to 2600) | 2440.6 s | in range, 28% above the point: 8 threads take 1.27 times W3's 10 threads (1915 s) |
+
+W4 call 2: |F| 7.6e-7 (2e-7 to 2.5e-6; 14.7 F1^2 = 7.6e-7), dDelta +3.2e-5 (+2.8e-5 to +3.6e-5), |dz| about 1.0 (0.5 to 2), call time 2400 s (1900 to 2900). W4 ends about 16:30 (16:00 to 17:30), calls to tol 5 (0.85). W3's call 2 (started 13:36:11) is forecast to end about 14:08.
