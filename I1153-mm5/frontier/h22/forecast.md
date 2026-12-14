@@ -917,3 +917,51 @@ Call 4 (W7): |F| 1.3e-18 (2e-19 to 1e-17; log ratio 1.66), dDelta +6.3e-13 (+5e-
 | Delta - Delta0 after call 4 | -3.53088e-9 (within 3e-13) | -3.53089e-09 | hit |
 
 Call 5 (W7): |F| at the floor 4e-28 (2e-29 to 3e-27), dDelta below 1e-17 (1e-24 to 1e-18), call time 2000 s (1600 to 2600), 5 calls (0.92), final Delta - Delta0 -3.53089e-09 (within 1e-12), ends about 21:26 (21:16 to 21:50), walk check yes 0.93. The next lane-B start (W9) is the chord start ordered by t5 at 20:5x; its forecast is written before it starts.
+
+## W8 call 1 (read 2026-12-14 20:59 UTC; call 1 20:14:32 to 20:55:27)
+
+| row | forecast (20:14) | actual | verdict |
+|---|---|---|---|
+| call 1 \|F\| | 2.3e-4 (1e-4 to 6e-4) | 2.34e-4 | hit |
+| call 1 \|dz\| | 9.3 (7 to 12) | 9.32 | hit |
+| call 1 dDelta | -3.3e-5 (-2.5e-5 to -4e-5) | -3.35e-5 | hit |
+| call 1 time | 2480 s (1900 to 2900) | 2411.5 s | hit |
+| call 1 end | about 20:56 | 20:55:27 | hit |
+
+Call 2 (W8, Newton as before; lane A is the control for the chord order): the forecast written at 20:14 stands: |F| 8.8e-7 (2e-7 to 2.5e-6), |dz| 2.1 (1.5 to 2.5), dDelta +3.3e-5, time 2440 s (1900 to 2900); it started 20:55:27 and ends about 21:36 (21:25 to 21:55).
+
+## Chord order (t5, about 20:50 UTC): checks and setup, written 2026-12-14 21:05 UTC, before W7 ends
+
+Checks, on the pilot of main 6e2e7554 in a new detached worktree `~/Source/choptuik-1153p` (the worktree `choptuik-1153o` at dd3c394b that W7 and W8 run in is untouched), with venv-1274's kernel and driver (the same files W3-W8 ran on):
+
+| check | result |
+|---|---|
+| `chord_after_check.py --threads 1` | PASS, exit 0, 57 s: M 48, 5 Newton calls without and 2 with chord steps, 20 chord steps from 1.71e-9, Delta equal to 0.0e+00, every step at most halved \|F\| |
+| `chord_after_check.py --threads 1 --mutate=guard` | exit 1, 176 s: checks 1, 2 and 3 FAIL (the uphill steps grow \|F\| from 1.0e-11 to 1e-6, Delta off by 6.3e-6) |
+
+Raw outputs: `chord_check_pass.txt`, `chord_check_guard.txt` (copied from the scratchpad). The hp changes between dd3c394b and 6e2e7554 that touch the path W9 runs: pilot.py (chord_after and its flags; the junk options W9 does not use) and driver.py's junk_subspace (not used). The Rust changes (model.rs, lib.rs, Cargo.toml) are not in the venv-1274 kernel that runs, which is unchanged: so W9's pilot logs hp rev 6e2e7554 but its kernel is the one of W3-W8. Every W9 output is stamped with the pilot rev and the flags in its README entry and in the start line of `probe_stop.txt`.
+
+Handover. Old lane B (`lane.sh B 10 4`, pid 74411) is not edited. A hold file `lane_stop.txt` was placed at 21:01:36 UTC, so that old lane B does the walk check of W7 and then logs "STOP file present, W9 not started". `handover_b.sh 74411` then waits for it to exit, checks that its last lane-B line is that one and that `W7/check.txt` says yes, moves the hold to the Trash, and execs `lane_b2.sh B 10 10` (the copy for lane B: pjo_c.sh with the new worktree, `--chord_from 1e-5 --chord_max 30` added to the flags, a stop for lane B only in `lane_stop_B.txt`). The walk check of lane B2 is `chk_rp_b.py`: converged, |F| < 1e-26, |Delta - Delta0| <= 1e-6, and (Delta - Delta0) within 5e-11 of the same quantity of point n-2 (W7 for W9), which is my reading of t5's "within 5e-11 of the trend" (W3-W6: -3.551, -3.545, -3.539, -3.535e-9; W7's is projected -3.5309e-9). Its controls, run on W6 (n = 7, previous W4): true Delta0 yes (diff +9.9e-12); Delta0 + 1e-10 no (diff -9.0e-11); bar 5e-12 no; missing npz no. Dry tests of lane_b2.sh and handover_b.sh in a fresh temp directory: DRY at n = 8 prints W7's own command with the chord flags and Delta0 equal to W7's; both stop files stop it; with W7 not finished it waits; the handover starts the stub only after the right last line, W7's check yes and the hold moved; a failure as last line and a "no" check each leave the hold and start nothing.
+
+## W9 forecast (written 2026-12-14 21:05 UTC, before W9 starts; W7 call 5 has not ended)
+
+W9 = n 10, D 3.010625, from W7 (point 8) as a copy start, Delta0 = 6 W7 - 8 W6 + 3 W5, 10 threads, pilot main 6e2e7554 with `--chord_from 1e-5 --chord_max 30`, otherwise W7's flags.
+
+| quantity | forecast | range |
+|---|---|---|
+| state 0 \|F\| | 4.0e-2 | 3.5e-2 to 4.6e-2 |
+| call 1 \|F\|, dz, dDelta | 2.3e-4, 9.3, -3.3e-5 | \|F\| 1e-4 to 6e-4 |
+| call 2 \|F\|, dz, dDelta | 8.7e-7, 2.1, +3.3e-5 | \|F\| 2e-7 to 2.5e-6 |
+| chord phase starts after | call 2 (\|F\| < 1e-5 there, lam 1) | not after call 1 (2.3e-4 > 1e-5) |
+| chord steps taken | 6 | 4 to 10 |
+| chord steps rejected | 0 | 0 to 2 |
+| chord_F first step | 1e-10 | 1e-12 to 1e-8 |
+| chord_converged (\|F\| < 1e-26) | yes, 0.85 | else it ends at the floor or chord_max |
+| Newton calls | 2 | 2 (3 if the chord phase fails) |
+| steps_taken in the json | 3 (calls 1 and 2, one chord row) | 3 to 4 |
+| point wall time | 4600 s | 4000 to 6000 |
+| Delta - Delta0 | -3.525e-9 | -3.522e-9 to -3.528e-9 |
+| W9 minus W7 in Delta - Delta0 | +6e-12 | within the 5e-11 bar, 0.95 |
+| walk check yes | 0.82 | the main risk is the chord phase not reaching 1e-26 |
+
+Chord rate: the contraction per chord step is (J''/J) times call 2's step, 1.6e-4 by my estimate from call 2's data, so 5 to 6 steps from 8.7e-7 to under 1e-26; a rate of 1e-2 would give 10. Each step is one residual (about 40 s on 10 threads beside lane A) and one solve with the held LU, so 6 steps cost about 5 min against the 33 min of each of Newton calls 3 to 5. The saving against five Newton calls is then about 3 x 2000 s - 300 s = 5700 s.

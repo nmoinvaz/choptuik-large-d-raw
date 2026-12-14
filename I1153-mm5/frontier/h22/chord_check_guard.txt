@@ -1,0 +1,10 @@
+1. reference converged True, chord run converged False; Delta 3.44545279616531097 and 3.44545906401513635, difference 6.3e-06 (bar 1e-26 relative): FAIL
+2. Newton calls 5 without and 9 with chord steps; 1 phases, 20 chord steps taken: FAIL
+   phase from |F| 1.03e-11: 2.07e-11, 4.17e-11, 8.38e-11, 1.69e-10, 3.40e-10, 6.84e-10, 1.38e-09, 2.78e-09, 5.65e-09, 1.17e-08, 2.48e-08, 5.42e-08, 1.24e-07, 3.33e-07, 8.02e-07, 1.53e-06, 2.47e-06, 4.20e-06, 7.29e-06, 5.92e-04 (0 rejected, converged False)
+3. every chord step at most halved |F|: NO; record fields CHORD_KEYS and dz: yes: FAIL
+4. sign-flipped chord after a call with lam 1.0: step none, state unchanged: pass
+5. after a damped call (lam 0.5): step none, 0 chord evaluations: pass
+chord_after_check: FAIL (mutate=guard)
+real 176.17
+user 163.83
+sys 0.35
