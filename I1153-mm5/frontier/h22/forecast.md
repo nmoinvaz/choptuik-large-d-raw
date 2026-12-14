@@ -606,3 +606,18 @@ Call 3 (W3): dDelta/|F before| was 1.675e-2 (W1) and 1.665e-2 (W2); here 1.67e-2
 Delta - Delta0 after call 2: +1.0962e-8 (W3: +1.0675e-8). Not evidence about Delta(D) yet.
 
 Call 3 (W4): dDelta -1.67e-2 times 8.471e-7 = -1.415e-8 (-1.2e-8 to -1.6e-8), so Delta - Delta0 after call 3 is -3.18e-9 (-2.4e-9 to -4.2e-9). |F| 745 times (8.471e-7)^2 = 5.3e-10 (2e-10 to 1.5e-9). |dz| 0.010 (0.005 to 0.02). Call time 2450 s (1900 to 2900); ends about 15:22 (15:10 to 15:40). Gate passes 0.99. W3's call 3 (14:09:12): not ended at 14:41:42 against 14:42 (14:35 to 14:55).
+
+## W3 call 3 (read 2026-12-14 14:42 UTC; call 3 14:09:12 to 14:42:23) and forecast for call 4 (written 2026-12-14 14:42 UTC, before call 4 ends; started 14:42:23)
+
+| row | forecast (14:10) | actual | verdict |
+|---|---|---|---|
+| call 3 \|F\| | 5.1e-10 (2e-10 to 1.5e-9) | 2.589e-11 | MISS, 7.7 times below the range's bottom, 20 times below the point |
+| call 3 dDelta | -1.38e-8 (-1.2e-8 to -1.6e-8) | -1.4227e-8 | hit |
+| Delta - Delta0 after call 3 | -3.1e-9 (-2.4e-9 to -4.2e-9) | -3.5521e-9 | hit (the 13:02 point, -3.5e-9, was closer) |
+| call 3 \|dz\| | 0.010 (0.005 to 0.02) | 0.01092 | hit |
+| call 3 time | 1950 s (1550 to 2600) | 1955.8 s | hit |
+| gate (\|F\| below 1e-3 after call 3) | passes 0.99 | passes | hit |
+
+Cause of the |F| miss: W1 and W2 had F2 within 3% of each other (4.64e-8, 4.76e-8), so "F3 = 735 F2^2" and "F3 = 3.5e-5 F2" fit them equally. F3/F2 is 3.40e-5 (W1), 3.54e-5 (W2) and 3.13e-5 (W3, F2 17 times larger): call 3 contracts linearly, with a factor near 3.1e-5 to 3.5e-5, not quadratically. Call 2 does go as F1^2 (F2 of W3 is 17.4 times W2's for an F1 4.0 times larger). I fitted the quadratic form to two points that could not tell it from the linear one.
+
+Call 4 (W3): the two forms give F4 = 0.4 F3^2 = 2.7e-22 and, from W1's and W2's F4/F3 of 6.0e-10 and 7.6e-10, 1.8e-20. Forecast 3e-21 (5e-23 to 3e-20). dDelta 3.3e-2 times F3 (3.33e-2 W1, 3.25e-2 W2) = +8.5e-13 (+6e-13 to +1.1e-12), so Delta - Delta0 after call 4 is -3.5513e-9 (-3.5510e-9 to -3.5517e-9). Call time 1950 s (1550 to 2600); ends about 15:15 (15:05 to 15:30). Then call 5 at the floor (1e-28; 2e-29 to 3e-27; below tol 1e-26: 0.93), W3 ends about 15:50 (15:35 to 16:10) with 5 calls (0.90). Final Delta - Delta0 -3.5513e-9. W4's call-3 |F| forecast (5.3e-10) is withdrawn: the new one is 3.1e-5 times 8.471e-7 = 2.7e-11 (6e-12 to 1e-10); its dDelta and Delta - Delta0 rows stand.
