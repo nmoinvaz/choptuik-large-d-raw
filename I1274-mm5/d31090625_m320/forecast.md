@@ -54,3 +54,16 @@ Next scoring: the first Newton step, forecast 1800 s (1500 to 2600), so the line
 | Newton dDelta, step 1 | magnitude 1e-28 (1e-31 to 1e-26) | -3.661e-31 | inside the range, at its lower edge |
 
 The 2-step row is scored after step 2 (line `newton 2:`, forecast about 01:31).
+
+## Newton step 2 scored (read by me at 01:31 UTC, from `rii_m320_block.log`)
+
+`[ 3727 s] newton 2: |F| 1.016e-27 -> 4.129e-29, dDelta -6.518e-32 (1826 s)`. Started 00:28:33, so the line came at 01:30:40. The Newton phase is done; the factor starts now.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton seconds per step (steps 1, 2) | 1800 (1500 to 2600) | 1861, 1826 | hit, both |
+| Newton \|F\| after 2 steps | 1e-28 (3e-29 to 1e-27) | 4.129e-29 | hit, at the low edge; step 1 raised it to 1.016e-27, step 2 cut it 25 times |
+| Newton dDelta per step | magnitude 1e-28 (1e-31 to 1e-26), sign open | -3.661e-31, -6.518e-32 | step 1 in range at its edge; step 2 below the range (1.5 times); both negative |
+| Delta after the two steps, minus the stored Delta | (the lam row, scored at the end) | -4.31e-31 | |
+
+Next scoring: the factor line, forecast 16,000 s (13,000 to 22,000) from the end of the Newton phase (01:30:40), so about 05:57 (05:07 to 06:57), then the iteration lines (about 210 s each).

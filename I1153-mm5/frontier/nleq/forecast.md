@@ -50,7 +50,7 @@ and max |F| can then rise at a call. This is why my P(converge) is below t5's 0.
 | call time | 28 min | 24 to 40 (Jacobian and LU, then about 40 s per trial; the gamma job shares the cores until about 06:00) |
 | the run ends | at the gate after call 5, about 06:30 (it starts about 04:05) | 10 calls would end about 08:50 |
 
-## Clock (revised 01:30, see the change at 01:27)
+## Clock (revised 01:28, see the change at 01:27)
 
 The fblocks chain ends about 01:56, then the qg continuation of q (D3.010890625qg, about 4 calls of 39 min, then its replan) ends about 04:35 (03:50 to 05:15).
 Run 1 then ends about 05:05, run 2 about 06:45. Run 3 waits for t5's word. These move with the chain's start; I score each run when its line arrives.
@@ -63,4 +63,4 @@ t5 on the physics (01:20): F(lam) about (1 - lam) F0 + 0.095 lam^2 puts the best
 
 ## Change at 01:27 (t5)
 
-The qg continuation of q (folder \`../D3.010890625qg/\`) runs after the fblocks chain and before the control. The chain waits for "chain qg rc" in that folder's chain.out.
+The qg continuation of q (folder `../D3.010890625qg/`) runs after the fblocks chain and before the control. The chain waits for "chain qg rc" in that folder's chain.out.
