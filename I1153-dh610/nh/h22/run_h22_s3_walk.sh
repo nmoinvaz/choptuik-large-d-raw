@@ -14,7 +14,7 @@ PY=$HOME/Source/venv-1153/bin/python3
 CAP=36000
 TABLE=$O/delta_tilted_lowD_b4118a19.csv
 BAR=5e-6
-DS=(3.0145 3.0140 3.0135 3.0130 3.0125 3.0120 3.0115 3.01125 3.0110)
+DS=(${PTS:-3.0145 3.0140 3.0135 3.0130 3.0125 3.0120 3.0115 3.01125 3.0110})  # PTS: a shorter list (the first point only, then stage 1)
 log() { echo "$(date -u '+%F %T') UTC $*" >> $H/run.out; }
 if [ -n "${DRY:-}" ]; then log() { echo "LOG $*"; }; fi
 cd $HOME/Source/choptuik-1153-nh/hp || exit 1
