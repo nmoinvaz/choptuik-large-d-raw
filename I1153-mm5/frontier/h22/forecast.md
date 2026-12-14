@@ -772,3 +772,16 @@ Call 4 (W5): log10 F4 / log10 F3 was 1.657 (W3) and 1.660 (W4), so |F| 1.3e-17 (
 Call 5 (W5): |F| at the floor 4e-28 (2e-29 to 3e-27), dDelta below 1e-17 (1e-24 to 1e-18), call time 2020 s (1600 to 2600), 5 calls (0.92), final Delta - Delta0 -3.53944e-09 (within 1e-12), ends about 18:38 (18:28 to 19:00), walk check yes 0.93.
 
 W5 Delta - Delta0 after call 4 scored: forecast -3.5389e-9 (-3.538e-9 to -3.540e-9), actual -3.53944e-9: hit. (The table row above says "see the file's final row"; this line is that row. Written 18:05 UTC.)
+
+## W6 call 2 (read 2026-12-14 18:09 UTC; call 2 17:28:13 to 18:09:13) and forecast for W6 call 3 (written 2026-12-14 18:09 UTC, before call 3 ends; started 18:09:13)
+
+| row | forecast (17:28) | actual | verdict |
+|---|---|---|---|
+| call 2 \|F\| | 8.6e-7 (2e-7 to 2.5e-6) | 8.91e-7 | hit |
+| call 2 \|dz\| | 2.07 (1.5 to 2.5) | 2.11 | hit |
+| call 2 dDelta | +3.28e-5 (+3.1e-5 to +3.45e-5) | +3.28e-5 | hit |
+| call 2 time | 2450 s (1900 to 2900) | 2417.9 s | hit |
+
+Correction of my own arithmetic (written 2026-12-14 18:09 UTC): the W6 end time of "about 19:10" in the 16:46 entry is wrong. Five calls at about 2,420 s plus the 80 s start take 12,200 s, and W4's wall was 12,433 s. From 16:45:14 that is about 20:10, not 19:10. W6 ends about 20:10 (19:55 to 20:30).
+
+Call 3 (W6): |F| 2.5e-11 (5e-12 to 1.2e-10; wide, since call 3 gave 2.59e-11, 9.81e-12 and 6.64e-11 on the three walks and nothing I know predicts it), dDelta -1.48e-8 (-1.2e-8 to -1.7e-8), |dz| 0.012 (0.005 to 0.02), call time 2430 s (1900 to 2900), ends about 18:50 (18:40 to 19:15).
