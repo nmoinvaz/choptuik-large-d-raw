@@ -11,3 +11,5 @@ Rule (t5, 23:26): if h (`../D3.010875h/`) passes its gate, q is the spare and ru
 Stored D: the files carry the 6-decimal name `D3.010891` (3.010890625 rounded), the solve is at the exact D.
 
 Files: `forecast_D3.010890625q.md` (written before the run), `chain.sh`, `chain.out`, `run.log`, `probe_stop.txt`, `nh310890625q_*`.
+
+Result (01:26 UTC, 2026-12-14): ended by the gate after call 3 (max |F| 9.80e-3 -> 9.56e-2 -> 6.49e-2 -> 5.60e-3; lam 1, 0.25, 1; Delta - Delta0 +1.975e-5, no replan). `_fail.npz` holds the 5.60e-3 state. Scored in the forecast file.

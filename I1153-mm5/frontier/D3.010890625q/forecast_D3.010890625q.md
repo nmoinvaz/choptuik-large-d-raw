@@ -94,3 +94,30 @@ Basis: call 2 from 6.49e-2 (lam 0.25, max|dz| 10.2). h's three calls rose, rose,
 | dDelta | +1e-5 | -3e-5 to +5e-5 |
 | time | 38 min (33 to 45), ends about 01:24 | 01:19 to 01:31 |
 | the gate stops q after call 3 | about 01:25 (01:20 to 01:32), P 0.97 | |
+
+## Call 3 scored, and the gate stop (ended 01:25:40 UTC, 2321 s; read by me at 01:25 from `run.log` and the json)
+
+`newton 0: |F| 6.49e-02 |dz| 2.66e+00 lam 1 dDelta -7.06e-06 Delta 2.078627992968763 piv 2.0e-05..1.8e+01  t 2321.2s`, then state 3: max |F| 5.60e-03, Delta 2.0786279929687628 (+5.82e-17), 2431 tilted steps, margin 5.620e-04, end rel 1.48e-07 (42 s).
+The run ended by its gate (reason `gate`, converged False, 3 calls, 7082 s, rc 1): `|F| 6.5e-02 -> 5.6e-03 at call 3: ... |F| below 0.001 after 3 calls`. Delta minus Delta0 is +1.975e-5, above the 1e-6 bar, so no replan (chain check: no).
+`_fail.npz` holds state 3 (max |F| 5.60e-3), not the state of call 2.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max\|dz\| | 10 (3 to 30) | 2.66 | miss, 0.34 below the range |
+| lam | 0.25 P 0.4; 0.5 P 0.25; 1 P 0.2; below 0.25 P 0.15 | 1 | hit, in the branch of P 0.2 |
+| max\|F\| after | 5e-2 (5e-3 to 2e-1) | 5.60e-3 | hit, at the low edge: 9 times below the point value |
+| P(max\|F\| <= 1e-3, the gate passes) | 0.03 | no (5.6e-3) | event of P 0.97 happened |
+| dDelta | +1e-5 (-3e-5 to +5e-5) | -7.06e-6 | in range, sign missed |
+| time | 38 min (33 to 45), ends about 01:24 (01:19 to 01:31) | 38.7 min, ended 01:25:40 | hit |
+| the gate stops q after call 3 | about 01:25 (01:20 to 01:32), P 0.97 | 01:25:40 | hit |
+
+What the three calls show (the Armijo path from 9.80e-3):
+
+| call | max\|F\| before -> after | lam | max\|dz\| | dDelta | after / before^2 |
+|---|---|---|---|---|---|
+| 1 | 9.80e-3 -> 9.56e-2 | 1 | 2.26 | +9.04e-6 | 1000 |
+| 2 | 9.56e-2 -> 6.49e-2 | 0.25 | 10.2 | +1.78e-5 | 7.1 |
+| 3 | 6.49e-2 -> 5.60e-3 | 1 | 2.66 | -7.06e-6 | 1.33 |
+
+Call 3 fell 11.6 times at lam 1 with a step of max |dz| 2.66, the smallest of the walk since call 1. Quadratic behavior would give about 4e-5 at call 4 if the ratio held at 1.3 (it fell from 1000 to 7 to 1.3, so it may not).
+The gate (kept as written by t5's 00:12 order) ended the run before call 4 could show it. The decision on a continuation from `_fail.npz` is t5's.

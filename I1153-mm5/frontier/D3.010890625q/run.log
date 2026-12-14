@@ -10,3 +10,27 @@ start 2026-12-13 23:27:38
 00:46:17 state 2: |F| 6.49e-02 Delta 2.0786350479840161 (+9.69e-17); 2431 tilted steps, margin 5.620e-04, min(c-x) -2.383e-03, <c-x> 0.0194, end rel 4.65e-06 (41 s)
 00:46:17 |F| 9.56e-02 -> 6.49e-02: a cut of 1.47 with max|dz| 1.02e+01 above 1e-12 is not a floor (Newton's quadratic regime); the run goes on
 00:46:17 Newton call 3 of at most 8
+  newton 0: |F| 6.49e-02 |dz| 2.66e+00 lam 1 dDelta -7.06e-06 Delta 2.078627992968763 piv 2.0e-05..1.8e+01  t 2321.2s
+01:25:40 state 3: |F| 5.60e-03 Delta 2.0786279929687628 (+5.82e-17); 2431 tilted steps, margin 5.620e-04, min(c-x) -2.382e-03, <c-x> 0.0194, end rel 1.48e-07 (42 s)
+01:25:40 |F| 6.5e-02 -> 5.6e-03 at call 3: the jump's stop rule (gate; min cut 0, |F| below 0.001 after 3 calls)
+01:25:40 nh310890625q_D3.010891_M320: gate, converged False, Delta 2.0786279929687628302582502149889853640226604753055, |F| 5.60e-03, 3 steps, 7082 s
+     7082.23 real     53482.92 user        78.27 sys
+          2775810048  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              242077  page reclaims
+                  24  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   3  voluntary context switches
+            11901621  involuntary context switches
+     433632489334559  instructions retired
+     182003787294886  cycles elapsed
+          1804143712  peak memory footprint
+end 2026-12-14 01:25:40
+job rc 1
