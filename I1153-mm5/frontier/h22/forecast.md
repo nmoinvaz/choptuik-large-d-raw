@@ -723,3 +723,14 @@ Floors by walk so far: W1 7.0e-29, W2 7.3e-28, W3 5.5e-28, W4 2.5e-28 (with F 1.
 Started 16:45:14 from W4's converged npz, 8 threads, D 3.01071875, Delta0 2.0759339099245628622424806293322463399472608113832 (6 W4 - 8 W3 + 3 W2; Lagrange equal to 1e-50). Standing forecast rows apply (state 0 |F| 4e-2; call 1 |F| 2.3e-4, |dz| 9.2, dDelta -3.2e-5, 2400 s at 8 threads; call 2 |F| 8.5e-7, |dz| 2.05, dDelta +3.2e-5; call 3 |F| 2e-11 (6e-12 to 6e-11); call 4 |F| 6e-19 (5e-20 to 1e-17); call 5 at the floor (5e-28; 2e-29 to 3e-27); 5 calls (0.90); Delta - Delta0 -3.55e-9 (-3.0e-9 to -4.2e-9); ends about 19:10 (5 calls of 2420 s plus 80 s; 18:50 to 19:50)). Sent to t5 at 16:46.
 
 W6 state 0 |F| 4.00e-2 against 4e-2 (3e-2 to 8e-2): hit. (Correction at 16:47 UTC: the W6 end-time clause above first carried a stray draft fragment; it now reads 19:10.)
+
+## W5 call 2 (read 2026-12-14 16:56 UTC; call 2 16:23:07 to 16:56:24) and forecast for W5 call 3 (written 2026-12-14 16:56 UTC, before call 3 ends; started 16:56:24)
+
+| row | forecast (16:23) | actual | verdict |
+|---|---|---|---|
+| call 2 \|F\| | 8.5e-7 (2e-7 to 2.5e-6) | 8.69e-7 | hit |
+| call 2 \|dz\| | 2.05 (1.5 to 2.5) | 2.08 | hit |
+| call 2 dDelta | +3.25e-5 (+3.1e-5 to +3.4e-5) | +3.25e-5 | hit |
+| call 2 time | 1980 s (1550 to 2600) | 1961.9 s | hit |
+
+Call 3 (W5): |F| 2.2e-11 (6e-12 to 6e-11; W3 2.59e-11, W4 9.81e-12), dDelta -1.45e-8 (-1.2e-8 to -1.7e-8), |dz| 0.010 (0.005 to 0.02), call time 1960 s (1550 to 2600), ends about 17:29 (17:20 to 17:50).
