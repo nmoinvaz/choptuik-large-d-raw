@@ -690,3 +690,14 @@ W5 forecast (the order-1.7 model, written before call 1 ends): call 1 |F| 2.3e-4
 | call 4 time | 2450 s (1900 to 2900) | 2403.8 s | hit |
 
 Call 5 (W4): |F| at the floor 5e-28 (2e-29 to 3e-27), dDelta below 1e-17 (1e-24 to 1e-18), 5 calls to tol (0.92), final Delta - Delta0 -3.54514e-09 (within 1e-12 of it), call time 2420 s (1900 to 2900), ends about 16:44 (16:35 to 17:00), walk check yes 0.94; lane A then starts W6 (D 3.01071875, from W4, 8 threads, Delta0 6 W4 - 8 W3 + 3 W2 under the standing forecast: state 0 |F| 4e-2, 5 calls, Delta - Delta0 -3.55e-9).
+
+## W5 call 1 (read 2026-12-14 16:23 UTC; call 1 15:49:24 to 16:23:07) and forecast for W5 call 2 (written 2026-12-14 16:23 UTC, before call 2 ends; started 16:23:07)
+
+| row | forecast (15:49) | actual | verdict |
+|---|---|---|---|
+| call 1 \|F\| | 2.3e-4 (1e-4 to 6e-4) | 2.30e-4 | hit |
+| call 1 \|dz\| | 9 (7 to 12) | 9.19 | hit |
+| call 1 dDelta | -3.2e-5 (-2.5e-5 to -4e-5) | -3.25e-5 | hit |
+| call 1 time | 1950 s (1550 to 2600) | 1984.6 s | hit |
+
+Call 2 (W5): |F| 8.5e-7 (2e-7 to 2.5e-6; W3 8.26e-7, W4 8.47e-7), |dz| 2.05 (1.5 to 2.5), dDelta +3.25e-5 (+3.1e-5 to +3.4e-5), call time 1980 s (1550 to 2600), ends about 16:56 (16:45 to 17:15).
