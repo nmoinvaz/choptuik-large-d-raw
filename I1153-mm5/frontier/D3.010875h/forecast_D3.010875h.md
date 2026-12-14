@@ -101,3 +101,20 @@ Reading. Two calls in, max|F| went 1.96e-2, 8.04e-2, 8.77e-2 and the step 5.41, 
 | dDelta | +1e-5 | -3e-5 to +5e-5 |
 | time | 29 min (24 to 33; q beside it), ends about 00:24 | 00:19 to 00:29 |
 | the run stops at the gate (reason gate) | P 0.97 | |
+
+## Call 3 scored and the stop (call ended 00:26:05, 1846 s; gate stop 00:26:42; read by me at 00:26 from `run.log`)
+
+`newton 0: |F| 8.77e-02 |dz| 1.09e+01 lam 0.25 dDelta -1.27e-05 Delta 2.078378532555814 piv 2.0e-05..3.2e+01 t 1846.4s`, then state 3: max |F| 7.87e-02, Delta 2.0783785325558140, 2366 tilted steps, margin 5.585e-04, end rel 6.72e-06 (36 s).
+`|F| 8.8e-02 -> 7.9e-02 at call 3: the jump's stop rule (gate; min cut 0, |F| below 0.001 after 3 calls)`. The run ended `gate, converged False`, 3 steps, 4981 s, max resident set 2.82 GB, `job rc 1`. `chk_rp.py` said no: the chain did not start the replan (`probe_stop.txt`). Delta minus Delta0 at the stop is +1.238e-5 (the fail file's Delta; not a converged value).
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max\|dz\| | 10 (3 to 30) | 10.9 | hit |
+| lam | 0.5 P 0.35; 1 P 0.35; below 0.5 P 0.3 | 0.25 | hit, in the branch of P 0.3 |
+| max\|F\| after | 6e-2 (5e-3 to 3e-1) | 7.87e-2 | hit |
+| the gate passes | P 0.02 | no | hit |
+| dDelta | +1e-5 (-3e-5 to +5e-5) | -1.27e-5 | miss on the sign, inside the range |
+| call time | 29 min (24 to 33), ends about 00:24 (00:19 to 00:29) | 30.8 min, ended 00:26:05 | hit on the range for the time, 2 minutes after the point |
+| the run stops at the gate | P 0.97 | stopped at 00:26:42 | hit |
+
+Reading of the three calls (all at h 3.125e-5 from cg, lam 0.5, 1, 0.25): max |F| 1.96e-2 -> 8.04e-2 -> 8.77e-2 -> 7.87e-2, max |dz| 5.4, 12.8, 10.9, Delta moves +5.7e-6, +1.9e-5, -1.3e-5. The walk does not converge from the copy start at h 3.125e-5. Per t5's rule of 23:26, q (h 1.5625e-5) now decides whether the walk can go on at that h.

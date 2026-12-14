@@ -11,3 +11,8 @@ Start rule (t5): launched after cg has converged and its chain has started the r
 Question: does the copy walk at the next half step (the step cg converged in 6 calls) converge to the Delta0 of the parabola?
 
 Files: `forecast_D3.010875h.md` (written before the run), `chain.sh`, `chain.out`, `run.log`, `probe_stop.txt`, `nh310875h_*`.
+
+## Result (2026-12-14 00:26 UTC)
+
+Stopped at the gate after 3 calls (reason `gate`, `job rc 1`, 4981 s): max |F| 1.96e-2 -> 8.04e-2 -> 8.77e-2 -> 7.87e-2, lam 0.5, 1, 0.25.
+No replan (`chk_rp.py` no). The fail file `nh310875h_D3.010875_M320_fail.npz` holds the last state. Scoring of the calls: `forecast_D3.010875h.md`.
