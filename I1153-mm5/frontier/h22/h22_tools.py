@@ -1,8 +1,10 @@
 # h22_tools.py: helpers of chain2.sh. All Delta arithmetic in Decimal at 60 digits from each row's Delta_str.
 #   conv JSON                      exit 0 when the pilot json says converged
 #   rep NAME JSON D21 NHJSON       one report line: converged, calls, reason, F, Delta22 - Delta21, block between
-#   lagr XS YS                     Lagrange parabola through three (D, Delta) at XS[3] (the target); prints the value
-#   lagr_json TARGET D1 J1 D2 J2 D3 J3    the same from three jsons' Delta_str
+#   ok2 JSONL                      exit 0 when an --it_max 2 run has its three states and max|F| fell at each call
+#   rep2 NAME JSONL D21 NHJSON     report line of an --it_max 2 run: Delta and max|F| after its last call, the last call's dDelta
+#                                  (the Delta's uncertainty), Delta22 - Delta21 and the block between; read from the run's jsonl
+#   lagr_json TARGET D1 J1 D2 J2 D3 J3    Lagrange parabola through three (D, Delta) at TARGET; J is a json (Delta_str) or a jsonl (its last row)
 #   selftest                       planted truth (an exact quadratic) and its mutation
 import json, sys
 from decimal import Decimal, getcontext
@@ -17,6 +19,26 @@ def lagrange(xs, ys, x):
                 t = t * (x - xs[j]) / (xs[i] - xs[j])
         s += t
     return s
+
+def delta_of(p):
+    if p.endswith(".jsonl"):
+        rows = [json.loads(l) for l in open(p) if l.strip()]
+        return Decimal(rows[-1]["Delta_str"])
+    return Decimal(json.load(open(p))["Delta_str"])
+
+def rep2(name, pl, d21, nhp):
+    rows = [json.loads(l) for l in open(pl) if l.strip()]
+    nh = json.load(open(nhp))
+    last, prev = rows[-1], rows[-2]
+    d = Decimal(last["Delta_str"]) - Decimal(d21)
+    u = Decimal(last["Delta_str"]) - Decimal(prev["Delta_str"])
+    fs = " ".join(f"{r['F']:.3e}" for r in rows)
+    return (f"{name} check: calls {last['it']} max|F| by state {fs} Delta after call {last['it']} {last['Delta_str']} "
+            f"last call's dDelta (uncertainty of Delta) {u:.4e} Delta22-Delta21 {d:.6e} block between {nh['block_between']:.3e}")
+
+def ok2(p):
+    F = [json.loads(l)["F"] for l in open(p) if l.strip()]
+    return len(F) == 3 and F[2] < F[1] < F[0]
 
 def conv(p):
     return json.load(open(p))["converged"] is True
@@ -44,10 +66,14 @@ if __name__ == "__main__":
         sys.exit(0 if conv(sys.argv[2]) else 1)
     elif c == "rep":
         print(rep(*sys.argv[2:6]))
+    elif c == "ok2":
+        sys.exit(0 if ok2(sys.argv[2]) else 1)
+    elif c == "rep2":
+        print(rep2(*sys.argv[2:6]))
     elif c == "lagr_json":
         t = Decimal(sys.argv[2])
         xs = [Decimal(sys.argv[3]), Decimal(sys.argv[5]), Decimal(sys.argv[7])]
-        ys = [Decimal(json.load(open(p))["Delta_str"]) for p in (sys.argv[4], sys.argv[6], sys.argv[8])]
+        ys = [delta_of(p) for p in (sys.argv[4], sys.argv[6], sys.argv[8])]
         print(lagrange(xs, ys, t))
     elif c == "selftest":
         sys.exit(selftest())

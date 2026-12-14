@@ -150,3 +150,21 @@ Revised at 03:39 UTC, before call 3 ends (about 04:16), at 1.1e-5 a call:
 
 Queue 2 (R1, R2) under the same rate: R1 starts at the F |F| 4e-3, so call 1 about 3e-8, then 3e-13, 3e-18, 3e-23, 3e-28: 5 calls (P 0.6; 4 calls P 0.3), about 3 h, ends about 08:35. R2 (block between 1.2e-3): 2.4e-9, 2.6e-14, 3e-19, 3e-24, 3e-28: 4 to 5 calls (P(5) 0.55), about 2.4 h, ends about 11:00. The walk then ends about 14:30 (3 to 8 calls at 37 min).
 This supersedes the calls rows of the queue 2 table above (3 calls for each); the Delta22 - Delta21 rows stand, since the call-1 Delta shift is what carries the answer (F: call 1 -1.2524e-6, the later calls +6.4e-10 and less).
+
+## Queue 2 revised forecasts (written 2026-12-14 03:41 UTC, before R1 starts; t5's 03:40 order, --it_max 2)
+
+Rate: 1.1e-5 of |F| per call after the first call (F: 1.22e-5, 1.09e-5); the first call gives about c|F0| with c = 1.7e-3 (F). The last call's dDelta scales with the |F| before it: F's 6.4e-10 followed 9.0e-8, so R1 about 2e-10 (|F1| 3e-8) and R2 about 2e-11 (|F1| 2.4e-9).
+
+| quantity | R1 (3.0109375) | R2 (3.011) |
+|---|---|---|
+| max abs F after call 1 | 3e-8 (3e-9 to 3e-7) | 2.4e-9 (2e-10 to 3e-8) |
+| max abs F after call 2 | 3e-13 (3e-14 to 3e-12) | 3e-14 (3e-15 to 1e-12) |
+| last call's dDelta (the Delta's uncertainty) | 2e-10 (5e-11 to 6e-10) | 2e-11 (2e-12 to 2e-10) |
+| Delta22 - Delta21 after call 2 | -7e-7 (-3e-7 to -1.5e-6); t5's -6e-7 (-2e-7 to -1.5e-6) | -2.1e-7 (-8e-8 to -6e-7); t5's -2e-7 (-5e-8 to -8e-7) |
+| block between | 4e-3 (2e-3 to 6e-3) | 1.2e-3 (5e-4 to 2e-3) |
+| run time | 76 min (65 to 95) | 64 min (55 to 80) |
+| ends | about 06:45 | about 07:50 |
+| max abs F falls at each call | P 0.9 | P 0.9 |
+
+Walk (unchanged rows above): starts about 07:50 (07:25 to 08:30), ends about 11:00 (09:45 to 12:50).
+Delta0's own uncertainty from the R rows: the last call's dDelta times the Lagrange weights (about 1e-10 at most), against the bar 1e-6.
