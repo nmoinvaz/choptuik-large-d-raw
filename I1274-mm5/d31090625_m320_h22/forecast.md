@@ -77,3 +77,26 @@ The two Newton steps are done at 07:07; the factor step follows (forecast 15,500
 | factor line time | about 11:20 | about 11:29:08 | 9 min late: 06:01:42 + 3961 s of Newton + the 15,500 s forecast is 11:26, so my 11:20 was a rounding 6 min early; the factor itself ran 185 s over the point |
 
 Rest of the run, from the factor line (iterations start at 11:29:08): 5 iterations at 205 s (150 to 290) end about 11:46; residual check 45 s; compare step 175 s; the run ends 11:51 (11:46 to 12:10). The other rows of the table above stand.
+
+## Scored: iterations, residual, compare step, resources (read 2026-12-14 11:50 UTC; the job ended 11:49:21, rc 0)
+
+Result: lam 8.7745492982671458771, gamma 0.11396596748251062839, sigma 8.773959193417163, 5 iterations to correction 1.957e-20 (tol 1e-15), max|M(lam) x| / max|x| 9.134e-25, wall 20,858.88 s, peak resident set 4.002 GB.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| iterations to tol 1e-15 | 5 (4 to 7) | 5 (corrections 2.2e-4, 9.6e-10, 1.3e-13, 5.0e-17, 2.0e-20; the 4th was already below 1e-15, the run took a 5th) | hit |
+| seconds per iteration | 205 (150 to 290) | 227.9, 212.8, 212.3, 171.7, 170.2 (mean 199) | hit |
+| gamma22 - gamma21 | -1.6e-7 (magnitude 1e-8 to 3e-6; P(negative) 0.75) | -8.8823e-8 (relative -7.79e-7) | hit on sign and range, 1.8 times smaller than the point |
+| lam22 - lam21 | +1.2e-5 (+7e-7 to +2.3e-4) | +6.8387e-6 (lam^2 times the gamma shift gives 6.83871e-6) | hit, 1.75 times below the point |
+| max abs M(lam)x / max abs x | 1e-22 (1e-26 to 1e-15) | 9.134e-25 | inside, 110 times below the point (the 21-node job read 1.16e-23) |
+| residual check seconds | 45 | 44 | hit |
+| compare step seconds | 175 | 174.0 | hit |
+| lam(after) - lam(before Newton) | magnitude 5e-20 (1e-21 to 1e-17), sign open | +2.903e-21 (gamma -3.771e-23) | inside, at the low edge, 17 times below the point |
+| max resident set | 3.9 GB (3.3 to 4.8) | 4.002 GB (4,001,792,000 bytes) | hit |
+| total wall | 20,800 s (18,500 to 26,000) | 20,858.88 s | hit, 0.3% |
+| exit code | 0, P 0.9 | 0 | hit |
+| end of the run | about 11:51 (11:46 to 12:10) | 11:49:21 | hit |
+
+Pass (t5): the control fires (2.289e-04), Newton |F| 5.514e-28 is below 1e-26, the iterations reached 1e-15 within the 16-step cap (5). All three hold.
+
+The 22nd node moves the growing mode at this state by gamma -8.88e-8 and lam +6.84e-6 against the 21-node job at the same sigma; the Delta shift of the same node is -1.2517e-6.

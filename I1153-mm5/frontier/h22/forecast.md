@@ -439,3 +439,14 @@ Call 2 (ends about 11:30): |F| 4.6e-8 (1e-8 to 3e-7); Delta - Delta0 -4e-10 (-1e
 | call time | 36 min | 36.2 min (2172.5 s + 28 s state) | hit |
 
 Rest of W2, using W1's ratios (dDelta of call 3 over |F| before it: W1 -1.675e-2): |F| after call 3 1.6e-12 (3e-13 to 1e-11; W1's call 3 cut 3.4e-5 from 4.6e-8); after call 4 1e-21 (1e-22 to 1e-19); after call 5 7e-29 (1e-29 to 1e-27); dDelta of call 3 -8.0e-10 (-5e-10 to -1.3e-9), so Delta - Delta0 at convergence -9e-10 (-6e-10 to -1.3e-9); 5 calls 0.8, 6 calls 0.15. Call 3 ends about 12:07, call 4 about 12:43, call 5 about 13:20 (13:15 to 13:35); W2 passes the bar 0.99; chain3's "W2 walk check:" yes 0.95.
+
+## R1fin, start and state 0 (read 2026-12-14 11:50 UTC; chain5 started it 11:49:39, 18 s after gamma22's rc 0 at 11:49:21; poll 30 s)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| starts | about 11:55 (11:30 to 12:30) | 11:49:39 | 5 min early (gamma22 ended 11:49:21 against my 11:55) |
+| state 0 \|F\| | 8.70e-14, P 0.95 | 8.70e-14 | hit, matches R1's stored 8.701e-14 to 2 digits |
+| state 0 Delta | within 1e-10 of 2.0793332003707966 | 2.0793332003707965 (+1.12e-16) | hit |
+| state 0 seconds | not forecast | 35 s | |
+
+The check order asked for state 0's \|F\| to equal 8.7e-14 to 2 digits and Delta within 1e-10 of 2.0793332003707966: both hold. Call 1 (10 threads, nice 10, beside W2's 8) started 11:50:17; its forecast ends about 12:24; R1fin ends about 12:55 (12:15 to 14:00 stands, call time 2000 s, 1500 to 2500).
