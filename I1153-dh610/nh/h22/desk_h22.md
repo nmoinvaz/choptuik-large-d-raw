@@ -424,3 +424,28 @@ Read by hand at each state of the new point; the 21-node M 320 row is Delta 2.13
 
 ## D 3.0145f, build and state 0 read (22:42:45 UTC 14 Dec, by me from run.out, the build log and the pilot log; written 22:43)
 Controls: sign rc 1 and zero rc 1 (each must be 1), build rc 0 (HOLD pass: Delta0 bit for bit the parabola's 2.1316860019802931098; B1 margin 5.835e-04, bar 4e-4; B2 kernel margin 5.835e-04, difference 1.92e-10), blockF rc 0, pilot start 22:42:06 (forecast 22:43: hit). State 0: |F| 1.09e-03 (forecast 7e-4, range 2e-4 to 3e-3: hit; under start_max 1e-2), Delta 2.1316860019802930, 3295 tilted steps. Against the 21-node M 320 row (2.1316864635191638): M 384 state 0 - M 320 = -4.62e-7, a start, not the result; the old 21-node 3.0145 end stood at -3.102e-07, bar 5e-6. Call 1 started 22:42:45; with 3295 steps in place of 2819 the call may run longer than the half step's 53.6 min: end 23:40 (23:35-23:55), guess.
+
+## D 3.0145f, call 1 scored (read 23:44:25 from the log, jsonl and window_log by me; written 23:45 UTC)
+Read: lam 1, |F| 1.0924e-3 -> 3.988e-4 (cut 2.74, not a floor), Delta 2.13168488541107 (dDelta -1.117e-6), t_call 3629 s, wall 3739 s, RSS 2114 MB. Window 24: 10 removed (9.8e-14 down to 5.2e-16, all below the 1e-12 floor), 14 kept with Delta content (4.0e-7 down to 1.4e-12; no sentinel); max|dz| 45.03 full -> 2.141 after removal. window_log: lost_kept 0, full 0, agree 3.53e-4 over 16, 0 unresolved (bound 3.5e-8), --next 24 rc 0. M 384 - M 320 (the 21-node row 2.1316864635191638): state 0 -4.62e-7, state 1 -1.578e-6 (bar 5e-6, not converged). The Delta watch of the A/B (prediction, bar 5e-8) belongs to D 3.01475 and does not apply here.
+| Quantity | Forecast | Read | Score |
+|---|---|---|---|
+| lam | 1 at P 0.65 | 1 | hit |
+| \|F\| after | 3e-6 (3e-7 to 3e-4) | 3.988e-4 | MISS (above the range) |
+| removed | 17 (12-24) | 10 | MISS (below the range) |
+| max\|dz\| full | 0.3 (0.05-20); the old 2184 not repeated at P 0.9 | 45.0 | MISS (above the range); the 2184 not repeated: hit |
+| Delta change | 1e-7 (1e-9 to 1e-6) | -1.117e-6 | MISS (just above the range, 12%) |
+| call end | 23:40 (23:35-23:55) | 23:44:25 | hit |
+| state 0 \|F\| and start time | 7e-4 (2e-4 to 3e-3), 22:43 | 1.09e-3, 22:42:06 | hit |
+Reading. The half step's call 1 cut |F| 276 times from 6.4e-4; this one cut it 2.7 times from 1.1e-3 with a step 45 times the half step's after the junk removal (2.14 against 0.0024). That is the regime of the old D 3.0145 call 1 (dz_full 2184, lam 1/512) at a smaller size, so a Newton rate for call 2 is not a safe forecast; the floor removed all 10 directions below 1e-12 and no Delta-carrying direction. This is a reading, not tested.
+
+## Forecast: D 3.0145f call 2 of 6, written 23:45 UTC 14 Dec, after the call started at 23:44:25 and before any line of it
+Disclosure: call 1 was read first. Guesses; the cut 2.74 at a step of 2.1 says the quadratic regime is not yet here.
+| Quantity | Guess (range) |
+|---|---|
+| lam | 1 at P 0.50; 1/2 to 1/8 at 0.30; below 1/8 at 0.20 |
+| \|F\| after (3.99e-4 before) | 1.5e-4 (2e-5 to 3.5e-4); a cut over 10 at P 0.25 |
+| removed / kept | 10 (7-16) / 14 (8-17); lost_kept 0-2 |
+| max\|dz\| full -> after removal | 15 (1-200) -> 0.8 (0.05-5) |
+| Delta change | -3e-7 (|change| 1e-8 to 2e-6, sign unknown) |
+| call end | 00:45 (3500-3800 s after 23:44:25: 00:43-00:48) |
+| the run | converges or passes gate v4 within 6 calls P 0.40; the walk stops (stop_lam, line search) at P 0.30; ends at it_max with |F| above 1e-9 P 0.30 |
