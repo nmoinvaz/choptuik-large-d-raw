@@ -637,3 +637,15 @@ Better model, fitted to all four walks (F by call, W1, W2, W3 complete through c
 W3 call 5: the order-1.7 value of F5 is far below the floor (10^(-17.55 times 1.7) = 1.6e-30), so |F| at the floor: 5e-28 (2e-29 to 3e-27; floors so far 7e-29, 7e-28, 1.2e-27, 2.5e-27); below tol 1e-26: 0.94, so converged true, reason tol, 5 calls (0.92). dDelta of call 5 below 1e-17 (W1's 5.5e-25 for F4 9.5e-22; here F4 is 3000 times larger: 1e-24 to 1e-18). Delta - Delta0 final -3.55097e-9 (-3.5509e-9 to -3.5511e-9), inside the bar by 280 times; W2's miss was -8.88e-10, so the two-step miss is 4.0 times it (forecast 4). Call time 1950 s (1550 to 2600); ends about 15:48 (15:40 to 16:05). Walk check yes 0.94. Peak RSS 2.7 GB (2.4 to 3.2).
 
 W4 (standing rows, updated with the order-1.7 model): call 3 |F| 3.5e-11 (1.6e-11 to 1.7e-10); call 4 |F| 2e-18 (1e-19 to 2e-17); call 5 at the floor (5e-28; 2e-29 to 3e-27); calls to tol 5 (0.90); Delta - Delta0 -3.55e-9 times the third-difference ratio, forecast -3.5e-9 (-3.0e-9 to -4.3e-9; W3's is -3.551e-9 and D(W4) is a step below).
+
+## W4 call 3 (read 2026-12-14 15:23 UTC; call 3 14:41:33 to 15:23:04) and forecast for W4 call 4 (written 2026-12-14 15:23 UTC, before call 4 ends; started 15:23:04)
+
+| row | forecast (14:43 and 15:16) | actual | verdict |
+|---|---|---|---|
+| call 3 \|F\| | 3.5e-11 (1.6e-11 to 1.7e-10) | 9.81e-12 | MISS below the range (1.6 times under its bottom); order 1.81 against W3's 1.74 for an F2 3% different, so the order of call 3 varies 1.61 to 1.81 across the four walks and F3 varies by a factor 2.6 between W3 and W4 |
+| call 3 dDelta | -1.415e-8 (-1.2e-8 to -1.6e-8) | -1.4508e-8 | hit |
+| Delta - Delta0 after call 3 | -3.18e-9 (-2.4e-9 to -4.2e-9) | -3.5457e-9 | hit |
+| call 3 \|dz\| | 0.010 (0.005 to 0.02) | 0.0098 | hit |
+| call 3 time | 2450 s (1900 to 2900) | 2446.8 s | hit |
+
+Call 4 (W4): the order-1.7 model with the observed spread (1.61 to 1.81) gives |F| 1e-19 (1e-20 to 2e-18). dDelta 4e-2 times F3 (W3's call 4: 4.2e-2; W1, W2: 3.3e-2) = +3.9e-13 (+3e-13 to +5e-13); Delta - Delta0 after call 4 -3.5453e-9 (-3.5450e-9 to -3.5456e-9). |dz| 1e-7 (1e-8 to 1e-6). Call time 2450 s (1900 to 2900); ends about 16:04 (15:50 to 16:20). Call 5 at the floor (5e-28; 2e-29 to 3e-27); W4 ends about 16:46 (16:30 to 17:10), 5 calls (0.92), final Delta - Delta0 -3.5453e-9, within 0.2% of W3's -3.5510e-9 (the third difference is constant over this stretch; both miss 4.0 times W2's -8.881e-10: 4.0 and 3.99).
