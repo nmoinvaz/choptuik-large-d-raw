@@ -31,3 +31,29 @@ Step counts: stored steps 4639 (a) and 4178 (b) against 5239 for the D 3.0109375
 
 Where mine differs from t5's Delta shifts: shift taken proportional to the horizon tail to the power p. Near the wall the three shifts give p = 0.64 (3.011 to 3.01090625), t5's exponential extrapolation of the shifts' growth gives p = 1.6, and the proportional regime that I expect once the tail is small is p = 1, which sets my centre. The range covers p = 0.64 to 1.6 for a (1.9e-8 to 1.1e-7 from 3.011's -3.84e-7), and for b it covers 9e-10 to 3.5e-8 with the p = 1.6 end at t5's value.
 Total: a then b about 5.3 h (3.7 to 8), so from the start at about 08:40 UTC the end is about 14:00 UTC (12:20 to 16:40).
+
+## Scored: point a (D 3.01125), written 2026-12-14 12:00 UTC from a/*.jsonl, a/run_nh.out, a/*.log
+
+| quantity | forecast (range) | got | in range |
+|---|---|---|---|
+| node_half N1, N2, N3 pass, exit 0 | P 0.9 | pass, exit 0 | yes |
+| node_half time | 90 s (45 to 240) | 56.3 s | yes |
+| start max\|F\| (block between the new node and x0) | 1.8e-4 (3e-5 to 1e-3) | 3.433e-4 | yes |
+| tilted steps | 2100 (1800 to 2500) | 2058 | yes |
+| pilot call time | 50 min (35 to 75) | 73.1, 74.7, 73.7 min (4386, 4484, 4419 s) | yes, at the top; 2.1 s per step against the 1.4 s I used |
+| max\|F\| after call 1 | 5e-11 (1e-12 to 1e-9) | 1.395e-10 | yes |
+| max\|F\| after call 2 | 2e-19 (1e-22 to 1e-15) | 1.069e-18 | yes |
+| calls to converge | 3 (3 to 4) | 3 | yes |
+| final max\|F\| | 1e-27 (3e-28 to 3e-27) | 3.949e-29 | no, 8 times below the low end |
+| Delta22 - Delta21 | -6e-8 (-1e-8 to -2e-7) | +2.8036e-8 | no, the sign is wrong |
+| t5's Delta22 - Delta21 | -1.6e-8 (5e-9 to 1e-7 in size) | +2.8036e-8 | no, the sign is wrong |
+| point wall (08:16 to 11:59 UTC, node_half included) | 2.9 h (2.0 to 4.3) | 3.72 h | yes |
+| peak resident set | 2.8 GB (2.4 to 3.5) | 2.58 GB | yes |
+| gate (max\|F\| below 1e-3 after call 3) | P 0.97 | passes | yes |
+
+Delta22 = 2.0841497015732285940688798988719118779861993426759 (call 3, `converged True`, 3 steps, 13335 s). Delta22 - Delta21 is 2.80361980e-8 against the order's Delta 2.0841496735370306, and 2.80361978e-8 against the start state's own Delta (2.08414967353703083540...). Delta moved by 2.8034e-8 in call 1, 1.8e-12 in call 2 and 1.4e-20 in call 3, so the sign and the first eight digits are fixed by call 2. Per-call contraction: call 1 |F| = 1.18e-3 x start^2 (forecast 1.5e-3), call 2 = 55 x call 1^2 (forecast 50). The final |F| of 3.9e-29 is below mm5's 1.2e-27 floor at D 3.01090625.
+The pilot ends with "the converged state's own plan: 1626 tilted steps, 2058 used": the plan of the converged state has fewer steps than the 2058 the calls ran on.
+
+## Point b revision, written 2026-12-14 12:00 UTC, before b's pilot call 1 ends
+
+Point a ran at 2.1 s per tilted step on 6 threads, not 1.4. For b the call time becomes 1900 steps x 2.1 s = 67 min (60 to 76), and the pilot wall 3 x 67 min plus 1 min, about 3.4 h, the b end at about 15:30 UTC (15:00 to 16:10). The other b numbers stay as first written. The sign of Delta22 - Delta21 for b is now open: a's was positive while the three 22-node shifts nearer the wall were negative, so I give P 0.5 for a positive shift at b, magnitude between 1e-10 and 3e-8.
