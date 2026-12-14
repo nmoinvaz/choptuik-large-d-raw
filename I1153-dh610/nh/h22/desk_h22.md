@@ -295,3 +295,30 @@ Delta-carrying directions and bias Delta. The pilot stays as it is. More sentine
 Check against the record: in call 2's solved list the two 1e150 stand first, ahead of the descending 4.3e-8, 2.4e-8, ..., 1.0e-10, and in the ascending edge window all 7 stand last, after 1.39e-07,
 so they sit at the top of the sigma order. Consequence for the log: the logged kept sigmas above ~1e-9 are rounding (call 2: 4.3e-8, 2.4e-8, 1.9e-8, 1.3e-8, 1.1e-8, 6.4e-9, 1.1e-9; call 1's
 1.2e-6 to 1.1e-9 likewise), so read the kept sigmas as ordering, not as values, above 1e-9.
+
+## Floor A/B, call 3 of D3.01475f scored (read 19:55:21 from the log, jsonl, window_log and delta_watch by me; written 19:56 UTC)
+Read: lam 1, |F| 2.243e-8 -> 1.922e-9 (cut 11.67), Delta 2.1351646792734386 (dDelta -9.49e-12), t_call 3165 s, wall 9753 s, RSS 3372 MB. Window 24: 14 removed (1.1e-9 down to 2.2e-18), 10 kept with Delta content, 3 of them sentinels (the strong end, per t5); max|dz| 0.652 full -> 0.0168 after removal. Delta watch: +1.671e-8, within the 5e-8 bar. window_log: lost_kept 3, full 0, no gap, agree 1.42e-2 over 14, --next EDGE_MISMATCH (rc 2).
+| Quantity | Forecast | Read | Score |
+|---|---|---|---|
+| lam | 1 at P 0.70 | 1 | hit |
+| \|F\| after | 2e-9 (4e-10 to 8e-9) | 1.922e-9 | hit |
+| cut of 5 or more | P 0.75 | 11.67 | hit |
+| removed / kept | 14 (10-20) / 10 (4-14) | 14 / 10 | hit |
+| lost_kept | 0-3 | 3 | hit (at the edge of the range) |
+| max\|dz\| full -> after | 1.5 (0.2-3) -> 0.1 (0.02-0.4) | 0.652 -> 0.0168 | full: hit; after removal: MISS (below range) |
+| Delta change | 1e-11 (1e-12 to 1e-9) | -9.49e-12 | hit |
+| call end | 19:55 | state 3 at 19:55:21 | hit |
+EDGE_MISMATCH. The pair that sets agree_rel 1.42e-2 is j13, window 1.0631e-10 against edge 1.0783e-10, the upper of a pair 1.4% apart (j12: 1.0488e-10 against 1.0502e-10, 1.3e-3). Every value below 1e-11 agrees to 1e-6 or better. My reading (an estimate, not tested): the same effect t5 gave for the sentinel. With sigma_min 2.2e-18 the rounding of ev, about 1/sigma_min^2 x 1e-16 ~ 2e19, is 20% of ev at sigma 1.06e-10 (ev 8.9e19), so a Ritz value there is unresolved at the 1e-2 level, and its drift between the two windows is rounding, not a window that is too small. Agreement at that pair was 2.6e-4 in call 2 (sigma_min 6.9e-18, rounding 1e-1 of ev there too, so the estimate does not explain call 2's 5.3e-6 for the same pair, which is a doubt about it). No window is full, so the width rule does not need the edge here: --next would stay 24.
+Standing rule on EDGE_MISMATCH: drop --junk_edge and report. s3i (3.0145f) has EDGE=${EDGE:-8}. The running A/B keeps its flags (the edge is log only). Conflict named to t5: the literal rule drops the edge log for 3.0145f, where shallower windows may fill and need it.
+
+## Forecast: floor A/B call 4 of D3.01475f, written 19:56 UTC 14 Dec, after the call started at 19:55:21 and before any line of it
+Disclosure: calls 1-3 (cuts 5.5, 13.6, 11.7, all lam 1) were read first. Guesses.
+| Quantity | Guess (range) |
+|---|---|
+| lam | 1 at P 0.65 |
+| \|F\| after (1.92e-9 before) | 2e-10 (3e-11 to 1e-9); cut under 10 (floor_cut ends the run) at P 0.50 |
+| removed / kept | 14 (10-20) / 10 (6-14); lost_kept 3-5 |
+| max\|dz\| full -> after removal | 0.3 (0.05-1) -> 0.01 (0.003-0.05) |
+| Delta change | 1e-11 (1e-12 to 1e-10) |
+| call end | 20:48 (3150-3300 s after 19:55:21) |
+| the run | ends at call 4 by floor_cut P 0.50; reaches tol 1e-12 by call 6 P 0.15; passes gate v4 P 0.75 |
