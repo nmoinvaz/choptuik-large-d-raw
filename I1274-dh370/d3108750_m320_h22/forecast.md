@@ -1,4 +1,4 @@
-# Forecast: gamma at D 3.010875, M 320, 22-node state W1 (written 2026-12-14 12:3x UTC, before any check line)
+# Forecast: gamma at D 3.010875, M 320, 22-node state W1 (written 2026-12-14 12:17 UTC, before any check line)
 
 Basis. mm5's run at D 3.01090625 (`I1274-mm5/d31090625_m320_h22/`, the same recipe, Mac 10 threads): checks 23/16/20 s, stored check equal to the pilot's |F| (1.234e-27), control 2.289e-4,
 Newton steps 1998 and 1942 s, |F| 1.234e-27 -> 1.660e-28 -> 5.514e-28, factor 15685 s (pivots 2.89e-5..1.19e3), 5 iterations of 170-256 s, residual 9.1e-25.
@@ -29,5 +29,15 @@ lambda: 8.77455 + 4.8e-3 = 8.77935 (t5's rate); sigma 8.7790 is 3.5e-4 below (mm
 | lam(after) - lam(before Newton), magnitude | 1e-21 | 1e-23 to 1e-18 | 2.9e-21 at D 3.01090625 |
 | max resident set | 2.8 GB | 2.2 to 4 GB | 2.98 GB at 6344 steps, 6 threads |
 | whole run (checks + Newton x 2 + factor + iterations + compare) | 14 h = 50,000 s | 9 to 18 h | 100 + 14,000 + 34,000 + 1,500 + 400 s |
-| end of the run | about 02:45 UTC 2026-12-15 | 21:00 UTC to 07:00 | start about 12:40 UTC |
+| end of the run | about 02:15 UTC 2026-12-15 | 21:00 UTC to 07:00 | start 12:17 UTC |
 | exit code | 0 | P 0.9 | |
+
+## Scored: the checks and the stop rule (read 12:19 UTC; checks.log, probe_stop.txt)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| `plain` check (own plan), max abs F | 7e-29 | 6.981e-29 | hit |
+| `stored` check | 7e-29 | 6.981e-29 | hit (equal to the pilot's 6.98e-29) |
+| `control` | 2e-4 | 2.327e-04 | hit, fires |
+| check seconds | 30 each | 35, 27, 27 | in range |
+| stop rule | go | go (12:18:55) | hit; the main run started 12:18:55 |

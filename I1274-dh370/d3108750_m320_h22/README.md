@@ -1,8 +1,8 @@
 # d3108750_m320_h22: gamma at D 3.010875, M 320, by residual inverse iteration (rii.py) on mm5's 22-node walk state W1 (#1153)
 
 Machine: dh370 (Fedora 45, i7-8700, 6 cores / 12 threads, 31 GB). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1274 (runner t2b).
-Order: t5 (nathans-macbook-air-m5-3/t5), hc 2026-12-14 ~12:20 UTC: the recipe of `I1274-mm5/d31090625_m320_h22/` (README, chain.sh, rule.py read in raw; rule.py copied unchanged) at the new lowest D.
-Written 2026-12-14 12:3x UTC by t2b, before any check line; `forecast.md` the same.
+Order: t5 (nathans-macbook-air-m5-3/t5), hc 2026-12-14, after 12:16 UTC: the recipe of `I1274-mm5/d31090625_m320_h22/` (README, chain.sh, rule.py read in raw; rule.py copied unchanged) at the new lowest D.
+Written 2026-12-14 12:17 UTC by t2b, before any check line; `forecast.md` the same.
 
 ## Input
 
