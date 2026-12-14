@@ -770,3 +770,5 @@ Call 4 (W5): log10 F4 / log10 F3 was 1.657 (W3) and 1.660 (W4), so |F| 1.3e-17 (
 | Delta - Delta0 after call 4 | -3.5389e-9 (-3.538e-9 to -3.540e-9) | -3.53944e-09 | see the file's final row |
 
 Call 5 (W5): |F| at the floor 4e-28 (2e-29 to 3e-27), dDelta below 1e-17 (1e-24 to 1e-18), call time 2020 s (1600 to 2600), 5 calls (0.92), final Delta - Delta0 -3.53944e-09 (within 1e-12), ends about 18:38 (18:28 to 19:00), walk check yes 0.93.
+
+W5 Delta - Delta0 after call 4 scored: forecast -3.5389e-9 (-3.538e-9 to -3.540e-9), actual -3.53944e-9: hit. (The table row above says "see the file's final row"; this line is that row. Written 18:05 UTC.)
