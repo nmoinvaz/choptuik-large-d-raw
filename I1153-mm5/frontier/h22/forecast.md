@@ -824,3 +824,5 @@ W7 forecast: call 1 |F| 2.3e-4 (1e-4 to 6e-4), |dz| 9.2 (7 to 12), dDelta -3.25e
 Delta - Delta0 after call 3: -3.53814e-09 (forecast final -3.5338e-9, -3.532e-9 to -3.536e-9; W5 was -3.54193e-9 after call 3 and -3.53944e-9 final).
 
 Call 4 (W6): |F| 1.9e-17 (3e-18 to 1.5e-16; log ratio 1.66 as on W3, W4 and W5), dDelta +3.4e-12 (+1.7e-12 to +5e-12; 0.04 times F3), |dz| 4e-6 (1.5e-6 to 1.5e-5), call time 2420 s (1900 to 2900), ends about 19:31 (19:20 to 19:55). Call 5 at the floor (5e-28; 2e-29 to 3e-27), W6 ends about 20:11 (19:55 to 20:30), 5 calls (0.90).
+
+W6 Delta - Delta0 after call 4 (added 2026-12-14 18:50 UTC, before call 4 ends): -3.5347e-9 (-3.5344e-9 to -3.5350e-9), that is -3.53814e-9 plus the forecast dDelta; this is 1.0e-12 below the step forecast of -3.5338e-9 and inside its range.
