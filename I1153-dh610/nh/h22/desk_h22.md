@@ -405,7 +405,7 @@ Read: lam 1, |F| 2.760e-11 -> 2.678e-11 (cut 1.03), Delta 2.1351646792908237 (dD
 | floor gate v4 | PASS at P 0.75 | PASS | hit |
 | Delta watch within the bar | P 0.97 | +1.673e-8 | hit |
 The A/B as a whole (6 calls, 19606 s = 5 h 27 min). |F| 1.679e-6, 3.044e-7, 2.243e-8, 1.922e-9, 2.906e-11, 2.760e-11, 2.678e-11; lam 1, 1, 1, 1, 1, 1/32, 1. Without the floor the unfloored D 3.01475 run stopped at call 3 (its |F| 1.679e-6). The floor option removed 12-18 directions a call and took lam 1 at calls 1-4 with cuts 5.5, 13.6, 11.7, 66; the end sits at the floor of 22-node M 384 stage 2 (2.67e-11 to 2.73e-11, D 3.0150). Delta over states 1-6: +1.673, +1.672, +1.671, +1.672, +1.672, +1.673e-8 above t5's prediction: flat to 2e-11, which says the freezing did not move Delta; it does not say whether the +1.67e-8 is the prediction's error or a bias common to all the states (state 0, from before the floor, already stood at +1.276e-8). It is 33% of the 5e-8 bar. Not tested here: Delta from a run with fewer frozen directions.
-Forecast scoring over the six calls: the |F| forecasts missed at calls 1-5 in 6 of 9 tries, and hit at call 6 where I had the plateau in sight; the pattern is that I forecast the path before the floor (calls 2-5) with a Newton rate. The "wrong in kind" forecast was call 5, a floor at 2.8e-11.
+Forecast scoring over the run: the |F| forecasts of calls 2 and 4 were too high by 3.6 and 6.9 times, call 3's was on the mark (1.0), call 5's was below the read by a factor 70 (4e-13 against 2.76e-11), call 6's hit; I forecast a Newton rate until the floor showed, and call 5's floor at 2.8e-11 was the miss in kind.
 
 ## Forecast: D 3.0145f, the first call from the A/B state (stage 3 of chain 7), written 22:40 UTC 14 Dec, after the floor gate passed and the sign control started (22:39:40), before any line of the build or the pilot
 Disclosure: guesses; the bases are the half step D 3.01475 (state 0 |F| 6.38e-4, call 1 lam 1, |F| 2.31e-6, 3200-3300 s of the junk solve plus a 53 min call) and the old D 3.0145 from 3.0150 (state 0 |F| 2.12e-3, call 1 lam 1/512, dz_full 2184). Differences: the step is 0.00025 as the half step's, the three nodes are the A/B state, 3.0150 and 3.0155, and the floor is in.
@@ -418,6 +418,6 @@ Disclosure: guesses; the bases are the half step D 3.01475 (state 0 |F| 6.38e-4,
 | call 1 removed (floor 1e-12 on top of the Delta-content rule) | 17 (12-24) |
 | call 1 max\|dz\| full | 0.3 (0.05-20); the old D 3.0145 call 1's 2184 not repeated P 0.9 |
 | call 1 Delta change | 1e-7 (1e-9 to 1e-6) |
-| call 1 ends at (after the build and blockF, about 30-40 min) | the pilot starts about 23:15-23:25 (the half step's build took 14:28 - 13:?? not read; a guess) and the call ends 55-65 min later |
+| call 1 timing | the pilot starts about 22:43 (the half step's controls, build and blockF took 14:2x to 14:28:18, read from run.out) and call 1 ends 55-65 min later (the half step's call 1 took 53.6 min), about 23:40-23:50 |
 | the run | converges or gate passes within 6 calls P 0.55; the walk's M 384 - M 320 bar of 5e-6 is read by hand from nh/D3.0145h/nh3145hr_D3.0145_M320.json |
 Read by hand at each state of the new point; the 21-node M 320 row is Delta 2.1316864635191638 (converged True), and this is a 22-node M 384 point against it, with the old miss -3.102e-07 (M 384 - M 320, 21-node) as the base.
