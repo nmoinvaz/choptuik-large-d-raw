@@ -31,6 +31,10 @@ PY
 )
 log "planted truth: $v"
 case "$v" in pass*) ;; *) log "STOP: the planted truth failed; run 3 not started"; exit 0 ;; esac
+# t5, 01:20: run 3 waits for t5's word (the file GO_real); t5 may replace it with a step that removes the dominant part
+log "planted truth passed: holding run 3 until $F/GO_real exists (t5's word)"
+until [ -f $F/GO_real ]; do sleep 30; done
+log "GO_real found: starting run 3"
 NICE=10 bash $S/pjn.sh $F/run_real.out $Z $F/real --D 3.010890625 --Delta0 $D0 --damping nleq --tag nh310890625n --threads 8 --tol 1e-26 --it_max 10 --gate_calls 5 --gate_F 1e-3 --min_cut 0
 J=$(ls $F/real/nh310890625n_D3.01*_M320.json 2>/dev/null | head -n 1); NZ=${J%.json}.npz
 ok=$($PY -I $S/chk_rp.py "$J" "$D0" "$NZ" 2>&1)

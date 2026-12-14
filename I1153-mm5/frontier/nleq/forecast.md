@@ -54,3 +54,9 @@ and max |F| can then rise at a call. This is why my P(converge) is below t5's 0.
 
 The fblocks chain ends about 01:56 (01:42 to 02:15). Run 1 then ends about 02:25, run 2 about 04:05, run 3 reaches its gate about 06:30
 (10 calls would end about 08:50). These move with the chain's start; I score each run when its line arrives.
+
+## Change at 01:20 (t5)
+
+Run 3 is held until t5's word. The run 3 table above is a forecast for the step as written there; if t5 replaces the step, a new forecast file is written before it starts.
+t5 on the physics (01:20): F(lam) about (1 - lam) F0 + 0.095 lam^2 puts the best lam near 0.05, a cut of about 3% per call, so damping alone cannot converge q in 10 calls
+(consistent with my 0.15 above, which I now think is high; revised P(converges within 10 calls with the step as written) 0.05).
