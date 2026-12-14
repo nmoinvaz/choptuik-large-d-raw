@@ -359,3 +359,33 @@ Disclosure: calls 1-4 (cuts 5.5, 13.6, 11.7, 66, all lam 1) were read first. Gue
 | the run | converged at call 5 P 0.60; floor_cut or stall at call 5 P 0.30; call 6 needed P 0.10 |
 | Delta watch at the end | within 5e-8 of the prediction P 0.95 (call 4: +1.672e-8) |
 Chain 7 starts 3.0145f by itself at a converged or gate-pass end; the 3.0145 M 320 row is read by hand (nh/D3.0145h/nh3145hr_D3.0145_M320.json), not by the pilot.
+
+## Floor A/B, call 5 of D3.01475f scored (read 21:45:09 from the log, jsonl, window_log and delta_watch by me; written 21:46 UTC)
+Read: lam 1/32 (the first call with lam below 1 since the floor), |F| 2.906e-11 -> 2.760e-11 (cut 1.05), Delta 2.1351646792835113 (dDelta +6.74e-13), t_call 3203 s, wall 16341 s, RSS 3519 MB. Window 24: 12 removed (3.4e-12 down to 3.9e-19), 12 kept with Delta content, 5 of them sentinels (9.1e-9, 1.9e-9, 1.2e-9, 9.4e-10, 8.1e-10, 1.1e-10, 1.1e-10 below them); max|dz| 9.392 full -> 0.0228 after removal (call 4: 0.836 -> 0.00202). The 1.1e-9 and 1.1e-10 directions, removed in calls 1-4, are kept now. Delta watch: +1.672e-8, within the bar. window_log (scoped): lost_kept 5, full 0, e[w] lost so gap 1, agree 1.45e-9 over 10 with 2 unresolved (3.3418e-12, 3.3856e-12; bound 2.6e-11), --next 24 rc 0. The pilot: cut 1.05 with max|dz| 2.3e-2 above 1e-12 is not a floor; the run goes to call 6, the last.
+| Quantity | Forecast | Read | Score |
+|---|---|---|---|
+| lam | 1 at P 0.85 | 1/32 | MISS |
+| \|F\| after | 4e-13 (5e-14 to 5e-12) | 2.760e-11 | MISS (above the range) |
+| converged at call 5 | P 0.60 | no | MISS |
+| floor_cut or stall at call 5 | P 0.30 | no stop yet; the cut is 1.05 at a level near 2.7e-11 | not scored (the pilot's rule did not fire) |
+| removed / kept | 14 (10-20) / 10 (6-14) | 12 / 12 | hit |
+| lost_kept | 3-5 | 5 | hit |
+| max\|dz\| full -> after | 0.1 (0.01-0.8) -> 3e-4 (3e-5 to 5e-3) | 9.392 -> 0.0228 | MISS both |
+| Delta change | 2e-12 (1e-13 to 2e-11) | +6.74e-13 | hit |
+| call end | 21:43 (3150-3300 s) | state 5 at 21:45:09 (3336 s) | MISS by 36 s |
+| Delta watch within the bar | P 0.95 | +1.672e-8 | hit |
+Reading. |F| stopped at about 2.8e-11, the level of D 3.0150's stage 2 (2.67e-11 to 2.73e-11), so I read it as the floor of this 22-node M 384 build and not a failure of the floor option (a reading, not tested). The full step jumped from 0.84 to 9.4 and the line search took 5 halvings, with the window's composition changed (the 1.1e-9 and 1.1e-10 directions kept, 5 sentinels). My Newton-regime forecast (a cut that grew from call 3 to call 4) was wrong in kind: I did not forecast a floor at 3e-11.
+
+## Forecast: floor A/B call 6 of D3.01475f (the last, it_max 6), written 21:46 UTC 14 Dec, after the call started at 21:45:09 and before any line of it
+Disclosure: calls 1-5 were read first. Guesses.
+| Quantity | Guess (range) |
+|---|---|
+| lam | 1/32 or lower at P 0.40; 1/8 to 1/4 at 0.25; 1/2 or 1 at 0.35 |
+| \|F\| after (2.76e-11 before) | 2.7e-11 (2.2e-11 to 3.3e-11); a rise above 1.1 x 2.76e-11 = 3.04e-11 at P 0.20 |
+| removed / kept | 12 (10-16) / 12 (8-14); lost_kept 3-6 |
+| max\|dz\| full -> after removal | 3 (0.05-15) -> 0.01 (1e-3 to 0.05) |
+| Delta change | 1e-12 (1e-13 to 2e-11) |
+| call end | 22:40 (3250-3400 s after 21:45:09) |
+| end reason | it_max (call 6) or stop_lam (two consecutive lam <= 1/8): either is a floor reason at a last cut below 10 |
+| floor gate v4 | passes at P 0.75 (G1 and G2 and G4 sure; G3 fails if |F| rises more than 10% over the lowest); the run does not reach tol 1e-12 (P 0.97) |
+| Delta watch at the end | within 5e-8 at P 0.97 (flat +1.672e-8 over states 2-5) |
