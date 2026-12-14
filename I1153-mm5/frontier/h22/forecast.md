@@ -758,3 +758,15 @@ Call 2 (W6): |F| 8.6e-7 (2e-7 to 2.5e-6; W3 8.26e-7, W4 8.47e-7, W5 8.69e-7), |d
 Delta - Delta0 after call 3: -3.54193e-9 (W3 final -3.55097e-9, W4 final -3.54514e-9).
 
 Call 4 (W5): log10 F4 / log10 F3 was 1.657 (W3) and 1.660 (W4), so |F| 1.3e-17 (2e-18 to 1e-16); dDelta +3e-12 (+1.5e-12 to +4.5e-12; W4 5.3e-2 times F3, W3 4.2e-2); |dz| 6e-6 (2e-6 to 2e-5; W4 8.9e-5 times F3); call time 1960 s (1550 to 2600), ends about 18:02 (17:52 to 18:25). Delta - Delta0 after call 4 -3.5389e-9 (-3.538e-9 to -3.540e-9). Call 5 at the floor (5e-28; 2e-29 to 3e-27), 5 calls (0.90), ends about 18:35 (18:25 to 19:00), final Delta - Delta0 -3.5389e-9 (within 3e-12), walk check yes 0.93.
+
+## W5 call 4 (read 2026-12-14 18:04 UTC; call 4 17:29:45 to 18:04:00) and forecast for W5 call 5 (written 2026-12-14 18:04 UTC, before call 5 ends; started 18:04:00)
+
+| row | forecast (17:30) | actual | verdict |
+|---|---|---|---|
+| call 4 \|F\| | 1.3e-17 (2e-18 to 1e-16) | 1.08e-17 | hit (order 1.66 again: log ratio 1.660) |
+| call 4 dDelta | +3e-12 (+1.5e-12 to +4.5e-12) | +2.49e-12 | hit |
+| call 4 \|dz\| | 6e-6 (2e-6 to 2e-5) | 1.96e-6 | just below the range (2%); dz/F3 is 3.0e-5 here, 8.9e-5 for W4 |
+| call 4 time | 1960 s (1550 to 2600) | 2017.6 s | hit |
+| Delta - Delta0 after call 4 | -3.5389e-9 (-3.538e-9 to -3.540e-9) | -3.53944e-09 | see the file's final row |
+
+Call 5 (W5): |F| at the floor 4e-28 (2e-29 to 3e-27), dDelta below 1e-17 (1e-24 to 1e-18), call time 2020 s (1600 to 2600), 5 calls (0.92), final Delta - Delta0 -3.53944e-09 (within 1e-12), ends about 18:38 (18:28 to 19:00), walk check yes 0.93.
