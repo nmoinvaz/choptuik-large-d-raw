@@ -3,7 +3,7 @@
 
     python3 window_log.py [--out CSV] JSONL [JSONL ...]
     python3 window_log.py --next JSONL [JSONL ...]
-    python3 window_log.py --selftest [--mutate full_any|nogap_ignore|agree_skip|agree_all|top_own]
+    python3 window_log.py --selftest [--mutate full_any|nogap_ignore|agree_skip|agree_all|top_own|lost_zero]
 
 A call's window is its w weakest right singular directions (pilot --junk w); junk of them (junk_sigma) are removed from the step
 and the rest (weak_kept_sigma) carry Delta content and are solved. The window is full when every direction in it was removed
@@ -11,7 +11,9 @@ and the rest (weak_kept_sigma) carry Delta content and are solved. The window is
 w, removed, delta_content, full, largest and smallest removed sigma, smallest and largest Delta-content sigma, max|dz| before the
 removal, |F| after the call. With pilot --junk_edge K a record also holds junk_edge_sigma e, the ascending singular values of a
 window of w + K directions from the same LU (log only); then the columns sig_next (e[w], the one just outside the window),
-ratio_next (it over the window's top e[w-1]), gap (ratio_next >= 100), agree_rel and agree_n.
+ratio_next (it over the window's top e[w-1]), gap (ratio_next >= 100), agree_rel and agree_n. The columns lost_kept (the Delta-content
+directions that carry the 1e100 sentinel, a Ritz value that was not positive, which the step solves along anyway; t5, hc of 14 Dec
+2026) and lam (the call's line-search factor) are there to see whether a small lam goes with lost values among the kept ones.
 
 Rayleigh-Ritz values near a window's top are not converged and the wider window's are the better ones (t5, hc of 14 Dec
 2026; planted: the 4th value read 0.639 in a window of 6, 0.0779 in a window of 10, true 0.5). So:
@@ -33,8 +35,8 @@ import os
 import re
 import sys
 
-COLS = ["D", "tag", "call", "w", "removed", "delta_content", "full", "sig_removed_max", "sig_removed_min", "sig_delta_min",
-        "sig_delta_max", "sig_next", "ratio_next", "gap", "agree_rel", "agree_n", "dz_full", "F_after"]
+COLS = ["D", "tag", "call", "w", "removed", "delta_content", "lost_kept", "full", "sig_removed_max", "sig_removed_min",
+        "sig_delta_min", "sig_delta_max", "sig_next", "ratio_next", "gap", "agree_rel", "agree_n", "lam", "dz_full", "F_after"]
 GAP, AGREE, WMAX, STEP, SET_FRAC, LOST = 100.0, 1e-2, 40, 8, 1e-2, 1e100
 
 
@@ -69,7 +71,9 @@ def row(D, tag, r, mutate=""):
     ed = edge(r, w, mutate)
     ex = dict(sig_next=f"{ed['nxt']:.3e}", ratio_next=f"{ed['ratio']:.3g}", gap=int(ed["gap"]),
               agree_rel="" if ed["agree"] is None else f"{ed['agree']:.2e}", agree_n=ed["n"]) if ed else {}
-    return dict(ex, D=D, tag=tag, call=r["it"], w=w, removed=len(sk), delta_content=len(sd), full=int(full),
+    lost = 0 if mutate == "lost_zero" else sum(x >= LOST for x in sd)
+    return dict(ex, D=D, tag=tag, call=r["it"], w=w, removed=len(sk), delta_content=len(sd), lost_kept=lost, full=int(full),
+                lam=f"{r['lam']:g}" if "lam" in r else "",
                 sig_removed_max=g(sk, max), sig_removed_min=g(sk, min), sig_delta_min=g(sd, min), sig_delta_max=g(sd, max),
                 dz_full=f"{r['dz_full']:.3e}" if "dz_full" in r else "", F_after=f"{r['F']:.3e}")
 
@@ -126,6 +130,9 @@ def selftest(mutate):
     part = dict(it=2, F=1e-3, junk_sigma=[1e-9] * 6, weak_kept_sigma=[1e-8] * 10, dz_full=5.0)
     none = dict(it=3, F=1e-3, junk_sigma=[], weak_kept_sigma=[1e-8] * 8, dz_full=5.0)
     got = [row("3.0", "t", r, mutate)["full"] for r in (full, part, none)]
+    lostrec = dict(it=2, F=1e-11, lam=0.0625, junk_sigma=[1e-9] * 17, weak_kept_sigma=[1e150] * 4 + [3e-8] * 3, dz_full=0.4)
+    lk = row("3.0", "t", lostrec, mutate)
+    lkgot = (lk["lost_kept"], lk["lam"], row("3.0", "t", part, mutate)["lost_kept"])
     lost = planted(24, 3, 5.0)                      # the Ritz values of the window's top three lost, as at D 3.0150 call 1
     lost["weak_kept_sigma"] = [1e150] * 3
     lost["junk_edge_sigma"][21:] = [1e150] * 11
@@ -147,6 +154,9 @@ def selftest(mutate):
              ("lost Ritz values at the top, not full -> 24", [lost], ("24", 0))]
     ok = got == [1, 0, 0] and row("3.0", "t", full)["w"] == 16 and row("3.0", "t", part)["w"] == 16
     print(f"selftest full flags {got} (want [1, 0, 0]): {'ok' if got == [1, 0, 0] else 'FAIL'}")
+    ok = ok and lkgot == (4, "0.0625", 0)
+    print(f"selftest lost_kept and lam of a call with 4 lost of 7 kept {lkgot} (want (4, '0.0625', 0)): "
+          f"{'ok' if lkgot == (4, '0.0625', 0) else 'FAIL'}")
     for name, recs, want in cases:
         g = decide(recs, mutate)
         good = g == want

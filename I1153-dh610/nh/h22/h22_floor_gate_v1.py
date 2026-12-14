@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""#1153 h22: may stage 3 start from the 22-node D 3.0150 state at its floor? (t5's word, hc 14 Dec 2026, after 09:51 UTC)
+
+    python3 h22_floor_gate.py PILOT.json PILOT.jsonl [--mutate noreason|noF|norise|nodelta]
+    python3 h22_floor_gate.py --selftest [--mutate ...]
+
+Pass when all four hold, else stop and report:
+  G1  the run ended at its floor: reason floor_cut (the floor rule) or line search (a failed line search), not it_max or a stall
+  G2  the last state's |F| is below 1e-9
+  G3  |F| did not rise at the last call (the last state's |F| is at most the one before it)
+  G4  Delta moved by less than 1e-10 between the last two states
+The states are the jsonl records of the accepted calls (the start is record 0). Exit 0 pass, 1 fail.
+"""
+import json
+import sys
+from decimal import Decimal, getcontext
+
+getcontext().prec = 60
+REASONS = ("floor_cut", "line search")
+BAR_F, BAR_DELTA = 1e-9, Decimal("1e-10")
+
+
+def gate(p, recs, mutate=""):
+    """(ok, lines) from the pilot's json p and the list of its jsonl records"""
+    st = [r for r in recs if "Delta_str" in r and "F" in r]
+    lines = []
+    g1 = p.get("reason") in REASONS or mutate == "noreason"
+    lines.append(f"G1 floor: reason {p.get('reason')!r} (floor_cut or line search): {'ok' if g1 else 'FAIL'}")
+    if len(st) < 2:
+        lines.append(f"G2-G4: {len(st)} state(s), two needed: FAIL")
+        return False, lines
+    F0, F1 = st[-2]["F"], st[-1]["F"]
+    dD = Decimal(st[-1]["Delta_str"]) - Decimal(st[-2]["Delta_str"])
+    g2 = F1 < BAR_F or mutate == "noF"
+    g3 = F1 <= F0 or mutate == "norise"
+    g4 = abs(dD) < BAR_DELTA or mutate == "nodelta"
+    lines.append(f"G2 |F| {F1:.3e} below {BAR_F:.0e}: {'ok' if g2 else 'FAIL'}")
+    lines.append(f"G3 |F| not rising, {F0:.3e} -> {F1:.3e}: {'ok' if g3 else 'FAIL'}")
+    lines.append(f"G4 Delta moved {dD:.3e} between the last two states, bar {BAR_DELTA:.0e}: {'ok' if g4 else 'FAIL'}")
+    ok = g1 and g2 and g3 and g4
+    lines.append(f"floor gate: {'PASS' if ok else 'FAIL'}")
+    return ok, lines
+
+
+def planted(reason="line search", Fs=(2.2e-8, 2.8e-11, 3.2e-12), dD=Decimal("1e-12")):
+    """states whose Delta moved dD at the last call and 1e-5 times the call's distance from the end before"""
+    n, d = len(Fs), Decimal("2.1386199299267858544")
+    recs = [dict(it=i, F=F, Delta_str=str(d - (dD if i < n - 1 else 0) - (n - 2 - i) * Decimal("1e-5") * (i < n - 2)))
+            for i, F in enumerate(Fs)]
+    return dict(reason=reason), recs
+
+
+def selftest(mutate):
+    cases = [("line search at 3.2e-12, Delta moved 1e-12", planted(), True),
+             ("floor_cut", planted("floor_cut"), True),
+             ("it_max (G1)", planted("it_max"), False),
+             ("stall (G1)", planted("stall"), False),
+             ("|F| 2e-9 (G2)", planted(Fs=(2.2e-8, 3e-9, 2e-9)), False),
+             ("|F| rising 3e-11 -> 5e-11 (G3)", planted(Fs=(2.2e-8, 3e-11, 5e-11)), False),
+             ("Delta moved 3e-10 (G4)", planted(dD=Decimal("3e-10")), False),
+             ("Delta moved -3e-10 (G4)", planted(dD=Decimal("-3e-10")), False),
+             ("one state only", (dict(reason="floor_cut"), [dict(it=0, F=1e-12, Delta_str="2.1")]), False)]
+    bad = 0
+    for name, (p, recs), want in cases:
+        got = gate(p, recs, mutate)[0]
+        print(("ok    " if got == want else "WRONG ") + f"{name}: gate {'PASS' if got else 'FAIL'}, want {'PASS' if want else 'FAIL'}")
+        bad += got != want
+    return 1 if bad else 0
+
+
+def main():
+    a = sys.argv[1:]
+    mutate = a[a.index("--mutate") + 1] if "--mutate" in a else ""
+    if "--selftest" in a:
+        return selftest(mutate)
+    files = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or a[i - 1] != "--mutate")]
+    p = json.load(open(files[0]))
+    recs = [json.loads(line) for line in open(files[1])]
+    ok, lines = gate(p, recs, mutate)
+    print("\n".join(lines))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
