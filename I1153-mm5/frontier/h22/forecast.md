@@ -39,3 +39,30 @@ That error enters the solve through the horizon block, and the weak direction (s
 | call time | 39 min | 33 to 48 (q's call 3: 2321 s; one more node and segment, about +4%) |
 | F ends | about 05:30 | 04:55 to 06:45 (4 calls to 7) |
 | peak memory | 2.9 GB | 2.5 to 3.5 |
+
+## Scored as the runs end
+
+C node_half (02:05 UTC, read from `run_C_nh.out`; exit 0, 43.0 s, 557 MB peak):
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| N1, N2, N3 pass, exit 0 | P 0.9 | all pass (N1 and N3 bit for bit; N2 8.168e-16 against 1e-12 x 4.4) | hit |
+| block between the new node and x0 | 1e-18 (1e-20 to 1e-16), t5's and mine | 8.168e-16 (fields p m a c: 1.31e-17, 9.19e-17, 8.17e-16, 5.53e-17) | miss, 8x above the range |
+| max abs F of the new state | 1e-18 (1e-20 to 1e-16) | 8.168e-16 (it is the block between) | miss, 8x above the range |
+| node_half time | 2 min (1 to 8) | 43 s | miss, below the range |
+
+Reading: at D 3.016 the 21-node series misses the horizon at x 0.9875 by 8e-16 in field a, not 1e-18. The pilot's one call still has to remove it; the converged-Delta rule is the test.
+
+C pilot (02:23 UTC, read from `run_C.out`, `C/nh3160h22_D3.0160_M320.json`, `.jsonl` and the chain's Decimal check in `probe_stop.txt`; call 1 ran 02:06:02 to 02:23:15, 1072 s, 1.67 GB peak, rc 0):
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| calls to converge | 1 (P 0.7) | 1 (reason tol, F 5.56e-28 below 1e-26) | hit |
+| pilot call time | 20 min (14 to 35) | 17.9 min (1072 s, whole run) | hit |
+| max abs F after call 1 | 5e-28 (1e-28 to 3e-27) | 5.565e-28 | hit |
+| \|Delta22 - Delta21\| | 3e-17 (1e-18 to 1e-14); t5: below 1e-16 | 7.492e-23 | miss, below my range; inside t5's bound |
+| pass (converged and \|dDelta\| <= 1e-14) | P 0.8 | pass | hit |
+| C ends | about 02:35 (02:20 to 03:05) | 02:23:27 | hit |
+
+Delta22 = 2.1522138118427589401712396995261506220218657180598; Delta21 = 2.1522138118427589401711647786727944500936712308618.
+The state 0 Delta of the 22-node state differs from Delta21 by the `Delta_lo` only through the shared parts; the row-level difference is the 7.5e-23 above.
