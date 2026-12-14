@@ -243,3 +243,16 @@ Read: lam 1, |F| 1.679e-6 -> 3.044e-7 (cut 5.52), Delta 2.1351646792967941 (dDel
 | cut under 2 (t5's stop) | 60% | 5.52 | MISS |
 | call end 18:07 | 3000-3400 s after start | 3198 s (17:13:22 to 18:07:27 incl. state build) | hit |
 Reading. With the floor the same state that stalled the old run (lam 1/4 in calls 2 and 3, |F| 2.3e-6, 1.5e-6, 1.7e-6) takes a full step and cuts |F| 5.5x: the sub-1e-12 kept directions were what spoiled the step, not a minor part of it. My reasoning (dz 3.14 above the full step's 2.885 in call 2 meant they did not carry the step) was wrong; the check was between different calls' numbers and the removal changes the line search's accepted point, not only dz. The f64g call is not run: t5's stop rule did not fire. Chain 7 continues: call 2 started 18:07:27.
+
+## Forecast: floor A/B call 2 of D3.01475f, written 18:08 UTC 14 Dec, after the call started at 18:07:27 and before any line of it
+Disclosure: call 1's result (lam 1, cut 5.52, 15 removed, 9 kept) was read first. Guesses.
+| Quantity | Guess (range) |
+|---|---|
+| lam | 1 at P 0.55; 1/2 at 0.25; 1/4 or below at 0.20 |
+| |F| after (3.04e-7 before) | 8e-8 (1e-8 to 2.5e-7); cut of 2 or more at P 0.75; the |F| rises at P 0.10 |
+| removed / kept | 15 (12-20) / 9 (4-12); none kept below 1e-12 (the floor) |
+| max|dz| full -> after removal | 1.0 (0.2-3) -> 0.15 (0.03-0.5) |
+| Delta change | 1e-9 (1e-10 to 2e-8) |
+| call end | 19:01 (3150-3300 s after 18:07:27) |
+| the run | converges to tol 1e-12 within the 6 calls: P 0.10; ends at a floor that passes gate v4: P 0.45; fails the gate: P 0.45 |
+Window rule as before: grow by 8 when full with no gap, at 40 full stop, EDGE_MISMATCH drops --junk_edge.
