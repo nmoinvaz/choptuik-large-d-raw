@@ -272,3 +272,21 @@ Basis: W1's copy start read 1.96e-2 (forecast 2e-2); the parabola error of Delta
 | W2 starts | within 2 min of W1's end | W1 ends about 10:20 (08:30 to 12:50) |
 | W2 ends | about 13:30 | 11:30 to 16:30 |
 | Delta0 string | written in the README before the start | by chain3 |
+
+Walk W1 (D 3.010875), call 1 (07:50 UTC; call 1 ran 07:12:25 to 07:49:18, Newton step 2175.8 s, |dz| 4.43; the state read at 07:49:18):
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| max abs F after call 1 | no row written | 5.621e-05 (from 1.963e-02, contraction 2.9e-3) | not forecast; F, R1, R2 contracted 1.2e-5, 1.1e-5, 1.3e-6 at call 1, with |dz| 0.27, 0.19, 0.03; the walk's |dz| is 4.43 |
+| Delta(call 1) - Delta0 | 3e-7 (5e-8 to 3e-6) at convergence | -7.358054e-6 | interim; 2.5 times past the range. The call-2 shifts of F, R1 and R2 were 5.1e-4, 2.3e-4 and 3.2e-5 of the call-1 shift, and 4e-3 to 8e-3 of the |F| they followed; on those, call 2 moves Delta by about 3e-7 (|F| 5.6e-5 times 5e-3), untested at this |F|. The bar (1e-6) is therefore expected to be missed (P 0.97) |
+| call time | 37 min (30 to 45) | 37.0 min (2175.8 s + 37 s state) | hit |
+
+Slopes of the 22-node Delta against D, from the stored Delta strings (the W1 point is the state after call 1):
+
+| D interval | dDelta/dD | second derivative at the midpoint |
+|---|---|---|
+| 3.011 to 3.0109375 (R2 to R1) | 15.47215 | |
+| 3.0109375 to 3.01090625 (R1 to F) | 15.49456 | -478 |
+| 3.01090625 to 3.010875 (F to W1) | 15.74495 | -8013 |
+
+The curvature is 17 times larger in the last interval than in the one before, which the parabola through R2, R1 and F cannot follow. Whether this is the Delta(D) curve, or the W1 state after call 1 not yet near its solution, is not separated: call 2 will show.
