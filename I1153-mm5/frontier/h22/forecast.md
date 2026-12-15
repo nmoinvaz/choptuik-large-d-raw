@@ -2252,3 +2252,37 @@ Delta - Delta0 steps (e-12): n33 +20.67, n34 +23.66, n35 +28.31. Increments +3.0
 | diff to the lane's previous point (old column, record only) | +84e-12 | +92e-12 | +65e-12 to +105e-12 | +70e-12 to +115e-12 |
 | d6 | +1.0e-12 | -1.0e-12 | -4e-12 to +4e-12 | -4e-12 to +4e-12 |
 | walk check, waited | yes (P 0.9), 0 s (P 0.9) | yes (P 0.9), 0 s (P 0.55) | | |
+
+## Scoring of W35 (n36, lane B) and W36 (n37, lane A), scored 20:51:47, against the 17:33 and 18:53:51 forecasts
+
+The walk check of both was the d6 check (v2).
+
+| Row | W35 forecast | W35 actual | W36 forecast | W36 actual | Score |
+|---|---|---|---|---|---|
+| call 1 end | not forecast | 19:30:39, \|F\| 2.99e-4, 2,240 s | not forecast | 19:31:12, \|F\| 3.03e-4, 2,244 s | record |
+| call 2 end | not forecast (pattern) | 20:08:20, \|F\| 1.85e-6 | not forecast (pattern) | 20:08:41, \|F\| 1.90e-6 | record |
+| chord phase after call 2 | not forecast | 1 taken, 1 rejected | not forecast | 0 taken, 1 rejected | record |
+| last Newton call end \|F\| | not forecast (W33/W34 forecast was 3e-9, 1e-9 to 8e-9) | 5.54e-9 (call 4) | same | 1.62e-8 (call 3) | record; W35 inside that range, W36 above it |
+| final \|F\| | not forecast | 6.63e-28 (8 chord steps after call 4) | not forecast | 1.10e-27 (9 after call 3) | record |
+| Newton solves | 3 (the pattern) | 3 | 3 | 3 | hit |
+| wall | 7,000 s (W33/W34 pattern) | 7,071 s | 7,000 s | 7,065 s | both hit (the 5,800 to 8,000 range of W33/W34) |
+| Delta - Delta0 | -3.4800e-9 (-3.5000 to -3.4550) | -3.481544e-9 | -3.4400e-9 (-3.4750 to -3.4000) | -3.445768e-9 | both hit |
+| diff to the lane's previous point (old column, record only) | +62e-12 (+50 to +75) | +60.60e-12 | +74e-12 (+60 to +90) | +68.06e-12 | both hit |
+| d6 | +1.3e-12 (-4 to +4) | -0.0356e-12 | -1.2e-12 (-4 to +4) | -0.371e-12 | both hit the range; the "sign alternates with n" claim (+ at n36) MISSED at n36: -0.036e-12 is tiny and negative; n37 matched (-) |
+| walk check | yes (P 0.9) | yes | yes (P 0.9) | yes | both hit |
+| waited | 0 s | 0 s | 0 s (P 0.55) | 0 s | both hit |
+
+Record: the old-style diffs +60.60e-12 and +68.06e-12 are both above the old check's 50e-12 bar; the old check would have stopped each lane at n36 and n37. Delta - Delta0 steps (e-12): n36 +32.28, n37 +35.78 (forecast +33, +38); increments +3.97, +3.49 after +3.0, +4.65: linear +4 a point holds. d6 for n29 to n37 (e-12): -1.148, +1.791, -1.769, +1.311, -1.079, +0.627, -0.217, -0.036, -0.371: the magnitude falls and the alternation ended at n36.
+
+## W37 (n38, lane B) and W38 (n39, lane A) build rows, scored 20:51:47, against the 18:53:51 forecast
+
+| Row | W37 forecast | W37 actual | W38 forecast | W38 actual | Score |
+|---|---|---|---|---|---|
+| BUILD | no, "control keep did not fail at KEEP: (rc 1)" | no, that reason | same | no, that reason | both hit |
+| B1 margin | 2.922e-4 (2.905e-4 to 2.94e-4) | 2.9222e-4 | 2.846e-4 (2.83e-4 to 2.865e-4) | 2.8460e-4 | both hit |
+| pilot start after the end of the run it follows | 49 s (44 to 130) | 48 s (20:50:54) | 49 s (44 to 130) | 50 s (20:51:14) | both hit |
+| state 0 \|F\| | 4.55e-2 (4.0e-2 to 4.9e-2) | 4.59e-2 | 4.57e-2 | not yet read | W37 hit |
+
+Delta0 (6 P(n-1) - 8 P(n-2) + 3 P(n-3)): W37 2.0605969175179640503440730458361974437050100364835, W38 2.0600943039697643314993288536000026300605420930402.
+
+W38 state 0 |F| 4.61e-2 (forecast 4.57e-2, range 4.0e-2 to 4.9e-2): hit. Scored 20:51:53.
