@@ -768,3 +768,24 @@ THE PILOT'S CAP: the pilot runs under `timeout 36000` (run_h22e7.sh), started 22
 At call 5's end: |F| < 1e-12 ends the run itself. Otherwise SIGTERM to the pilot python (pid 2724561) once state 5 and its log lines are on disk, so call 6 does not start only for the 08:42 cap to kill it; the resume unit then sends the gamma job its SIGCONT. Gate for using state 5: |dDelta| of call 5 at most 4.6e-9 (1% of the M change -4.64e-7); a larger one stops nothing and is reported (a restart is then needed).
 
 Done by unit term-h22-d30145f (term_after_call.py, this folder): waits for state 5 in the jsonl, then up to 180 s for the log line "Newton call 6 of at most 6" (it is printed after the checkpoint save, so its presence means the checkpoint is written); if the pilot ended itself (tol, floor, a stop rule) it does nothing; otherwise it checks that the checkpoint's meta holds it 5 and Fs[-1] equal to the jsonl's |F|, computes dDelta from the Delta_str of states 4 and 5, and sends SIGTERM only if |dDelta| <= 4.6e-9. Controls, run before it started: `--selftest` ok; `--mutate nogate` and `--mutate nockpt` exit 1 (the planted dDelta -1e-8 and the stale checkpoint are then wrongly allowed); dry runs on the real state 4 (would send SIGTERM; dDelta +6.792e-12), with `--gate 1e-13` (no kill, exit 2) and on state 3 with the state-4 checkpoint (no kill, exit 2). Their lines at 06:41 UTC are in run.out ("term watcher:", dry): they are tests. A SIGTERM'd pilot leaves no result json and no final npz: state 5 is the checkpoint `cj30145fh22_D3.0145_M384_ckpt.npz`, and run_h22_s3i_from475f.sh logs "pilot end rc 143" and "no result json" (exit 7) and starts nothing else.
+
+## D 3.0145f call 5 result and scoring (read 07:42 UTC 15 Dec; jsonl, log, run.out)
+
+Call 5 ended 07:40:44 (started 06:35:47; the gamma job was paused from 06:38:59, so all but 3 min ran alone), t_call 3,780 s. State 5: |F| 2.446e-11 (3.685e-11 before, cut 1.51), Delta 2.1316859992379938523 (lo +1.18e-16), dDelta -3.2327e-12, lam 0.125, dz_full 157.5, dz 0.01212 after 13 directions removed. M384 - M320 Delta = -4.6428117e-7 (M 320 Delta 2.1316864635191638), 0.0929 of the 5e-6 bar; |dDelta| of call 5 is 0.0007 of the gate 4.6e-9. |F| per state: 1.092e-3, 3.988e-4, 4.299e-7, 1.775e-8, 3.685e-11, 2.446e-11. Delta per state: 2.13168600198, 2.13168488541, 2.13168600023, 2.13168599923, 2.13168599924, 2.13168599924 (the last four agree to 1e-11).
+
+The run did not reach tol 1e-12, so the pilot went on to log "Newton call 6 of at most 6" (07:40:44). term-h22-d30145f then checked the checkpoint (it 5, Fs[-1] = the jsonl |F|), found |dDelta| 3.233e-12 <= 4.6e-9, and sent SIGTERM at 07:40:45; the pilot ended (rc 143), run_h22_s3i_from475f.sh logged "pilot end rc 143" and "no result json", nothing else started. The stop rule read state 5 at 07:40:49 and fired (lam 0.125 <= 1/8, dz_full 157.5 > 10): its `systemctl stop` hit a unit already ending. The resume unit sent the gamma job SIGCONT at 07:40:45, after a pause of 1 h 01 min 46 s; at 07:40:55 its threads were 10 R and 39 S (none in T) and its CPU was 9.9 cores. State 5 is `D3.0145f/cj30145fh22_D3.0145_M384_ckpt.npz` (it 5, checked after the run) and the jsonl row it 5; there is no result json and no final npz.
+
+| quantity | forecast (06:35) | actual | verdict |
+|---|---|---|---|
+| call end | 07:55 alone (07:40 to 08:20) | 07:40:44 | hit, at the low edge; t_call 3,780 s against my 4,500 s: call 5's work was 0.92 of call 2's, not more |
+| lam | 1 at P 0.8 | 0.125 | MISS (the 0.2 case) |
+| \|F\| after | 3e-12 (3e-13 to 1e-10) | 2.446e-11 | in range, 8 times above the forecast; cut 1.51 against my 12; tol 1e-12 not reached (P 0.3 was for it) |
+| directions removed | 15 (12 to 18) | 13 | hit |
+| dz_full | 60 (10 to 400) | 157.5 | in range |
+| dz after removal | 2e-4 (3e-5 to 5e-3) | 0.01212 | MISS above, by 2.4 times the top (call 4: 1.2e-3) |
+| \|dDelta\| | 1e-12 (1e-14 to 1e-10) | 3.233e-12 | in range |
+| stop rule fires | P 0.08 | fired | MISS (the 0.08 case) |
+| M384 - M320 Delta within 5e-6 | P 0.98 | -4.64e-7, 0.093 of the bar | hit |
+| run ends by call 6 with \|F\| below 1e-11 | P 0.8 | call 6 cancelled by t5's m361; state 5 is 2.45e-11 | not scored |
+
+Reading: call 4 cut |F| 481 times; call 5 with the same kind of step (13 to 15 directions removed) cut it 1.5 times at lam 1/8, with the step after removal 10 times larger than call 4's. Delta has not moved by more than 7e-12 in the last two calls, 3 orders below the M change and 3 below the gate, so the M change does not depend on the floor.

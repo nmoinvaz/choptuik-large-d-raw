@@ -6,3 +6,5 @@ floor A/B (D3.01475f), and removes every weak direction below sigma 1e-12 (main 
 Start built by march_rn.py --build (controls sign and zero first, each exits 1) from cj301475fh22_D3.014750_M384_fail.npz cj30150h22_D3.0150_M384_fail.npz cj30155h22c_D3.0155_M384.npz cj30160h22c_D3.0160_M384.npz ,
 then pilot_3841a12a.py --junk 24 --junk_edge 8 --junk_sigma_floor 1e-12 --it_max 6 --start_max 1e-2 --tol 1e-12 --floor_cut 10, 10 threads, alone, worktree choptuik-1153-nh.
 Script run_h22_s3i_from475f.sh. The script forms no M change: the result is Delta and |F|, and the M 320 row is read by hand. Forecasts and scoring desk_h22.md.
+
+End (15 Dec 2026, 07:40:45 UTC): calls 1 to 5 ran; the pilot python was ended by SIGTERM (rc 143) after state 5, at t5's order (hc m361), when call 6 started with |F| 2.446e-11 above tol 1e-12. State 5 is `cj30145fh22_D3.0145_M384_ckpt.npz` (it 5) and the jsonl row it 5: Delta 2.1316859992379938523, dDelta -3.233e-12, M384 - M320 Delta -4.6428117e-7. There is no result json or final npz. Scoring: ../desk_h22.md.
