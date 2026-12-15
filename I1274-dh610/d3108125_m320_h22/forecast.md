@@ -1,0 +1,44 @@
+# Forecast: gamma at D 3.0108125, M 320, 22-node state W3 (written 2026-12-15 01:27 UTC 2026-12-15, before any check line)
+
+Basis. The dh370 recipe at D 3.010875 (I1274-dh370/d3108750_m320_h22): checks 35/27/27 s, stored |F| equal to the pilot's, control 2.327e-4, Newton steps 7869 and 7863 s (1.383 s per plan step, 5691 steps, 10 threads on 6 cores), factor forecast 35,800 s; mm5's run at D 3.01090625 (I1274-mm5/d31090625_m320_h22): factor 15,685 s, 5 iterations of 170-256 s, pivots 2.89e-5 to 1.19e3, residual 9.1e-25, sigma 5.9e-4 from lambda.
+This machine: i7-12700 (8 P + 4 E cores, AVX2), faster per core than the i7-8700 by a guessed 1.4 (1.0 to 1.9), shared with the pilot's 10 threads: all 20 hardware threads busy, so memory bandwidth and the SMT siblings are shared. The factor 1.4 is a guess; the first check's seconds and the first Newton line decide it.
+Plan steps: W3 stores the walk's plan, 2431 in the valley as W1 (5691 steps in all); taken as 5700 (5500 to 5900).
+lambda: 8.77455 + 3 x 4.8e-3 = 8.78895 (t5's rate); sigma 8.7890 is 5e-5 above, 12 times closer than mm5's 5.9e-4 and 7 times closer than dh370's 3.5e-4, so the pivot is smaller and the iteration shorter.
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| `plain` check (own plan, information), max abs F | 5.5e-28 | 2e-28 to 1e-26; P(at most 1e-14) 0.95 | W3's own |F| 5.54e-28; dh370 and mm5 found the own-plan check equal to the stored one |
+| `stored` check, max abs F | 5.5e-28 | 2e-28 to 1e-26 | the same; P(equal to W3's 5.54e-28 within a factor 2) 0.8 |
+| `control` (`--mutate=chart --plan stored`), max abs F | 2.4e-4 | 1e-6 to 1e-3 | 2.327e-4 at D 3.010875, 2.289e-4 at 3.01090625 |
+| check seconds, each | 25 | 10 to 90 | 27-35 s on dh370 at 10 threads, this machine faster but shared |
+| stop rule | go, P 0.9 | | stored at most 1e-14, control above 1e-10; the kernel is the venv-1284 build, not the walk's |
+| Newton max abs F after step 1 | 1.5e-27 | 2e-28 to 5e-27 | dh370: 6.98e-29 -> 1.63e-27 |
+| Newton max abs F after step 2 | 5e-28 | 1e-28 to 5e-27; P(each at most 1e-26) 0.9 | gate 1e-26; dh370: 6.65e-29 |
+| Newton dDelta per step | magnitude 1e-31, sign open | 1e-33 to 1e-28 | 4.7e-32 and 4.6e-31 at D 3.010875 |
+| Newton seconds per step | 5,600 | 4,000 to 8,000 | 1.383 s per plan step on dh370 x 5700 / 1.4 |
+| factor seconds | 25,000 | 17,000 to 38,000 | 6.2 to 7.0 s per step on dh370 x 5700 / 1.4 |
+| smallest / largest pivot of M(sigma) | 3e-6 / 1.2e3 | 3e-7 to 3e-5 / 5e2 to 1e8 | pivot scales with the distance of sigma from lambda: 2.9e-5 at 5.9e-4, so 2.5e-6 at 5e-5 |
+| lam | 8.78895 | 8.7885 to 8.7895 | t5's rate; the rate is a guess, so lambda may sit on either side of sigma |
+| gamma = 1/lam | 0.113779 | 0.113771 to 0.113785 | |
+| iterations to tol 1e-15 | 3 | 2 to 5 | sigma 5e-5 from lam; 5 at 5.9e-4 (mm5) |
+| seconds per iteration | 230 | 150 to 420 | 345 s at D 3.03 (6344 steps) x 5700/6344 / 1.4 |
+| max abs M(lam)x / max abs x | 1e-24 | 1e-26 to 1e-15 | 9.1e-25 at D 3.01090625 |
+| lam(after) - lam(before Newton), magnitude | 1e-21 | 1e-23 to 1e-18 | 2.9e-21 at D 3.01090625 |
+| max resident set | 2.8 GB | 2.2 to 4 GB | 2.98 GB at 6344 steps |
+| whole run (checks + Newton x 2 + factor + iterations + compare) | 10.5 h = 38,000 s | 7.5 to 15 h | 80 + 11,200 + 25,000 + 700 + 300 s |
+| end of the run | about 12:10 UTC 2026-12-15 | 09:00 to 17:00 UTC | start about 01:30 UTC |
+| exit code | 0 | P 0.9 | |
+| the pilot of 3.0145f (call 3, started 00:54:27, forecast end 01:56 when alone) | ends about 02:00 | 01:56 to 02:10 | it shares the 20 threads with this job from about 01:30 on; later calls take 5 to 25% longer while both run (call 1 was 3629 s alone) |
+
+## Scored: the checks and the stop rule (read 01:31 UTC; checks.log, probe_stop.txt)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| `plain` check (own plan), max abs F | 5.5e-28 (2e-28 to 1e-26) | 4.443e-27 | in range, 8 times the point; at most 1e-14 hit |
+| `stored` check | 5.5e-28 (equal to W3's 5.54e-28 within 2x at P 0.8) | 4.451e-27 | in range; the "equal within 2x" MISSED: 8.0 times W3's own |F| (dh370's W1 check equalled the pilot's to 4 digits with the same 937cee01c build) |
+| `control` | 2.4e-4 (1e-6 to 1e-3) | 2.342e-04 | hit, fires |
+| check seconds | 25 each (10 to 90) | 65, 74, 58 | in range, 2.6 to 3.0 times the point (dh370 35, 27, 27 s): the pilot's 10 threads are running; the main run's own check line says 42 s |
+| stop rule | go, P 0.9 | go (01:31:20) | hit; the main run started 01:31:20 |
+
+The 1.4 speed factor over dh370 is out: the checks ran 2 to 3 times slower than there, not faster. Revised forecast after the first Newton line (all of the cost scales with it).
+Gate risk: Newton 1 raised W1's |F| 23 times (6.98e-29 -> 1.63e-27); this state starts at 4.451e-27, so a step to above 1e-26 would stop the run at the first Newton line, hours in (P 0.2). Reported to t5; the gate is as ordered.
