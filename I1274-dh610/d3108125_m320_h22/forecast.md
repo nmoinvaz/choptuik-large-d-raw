@@ -88,3 +88,7 @@ Revised forecast (Newton step 2 started 03:54:48):
 | Newton 2 seconds | 8,500 (line at 06:15, 05:30 to 06:30) | 9,651 (line 06:35:32) | MISSED the top of the range by 5 min; 13% longer than step 1 (8,559 s), both beside the pilot's call 3 and 4 |
 
 The factor of M(sigma = 8.7890) started at 06:35:36, beside call 5 of the pilot (started 06:35:47). Forecast for the factor, from step 2's 9,651 s against dh370's solo 7,869 s: 35,800 x 9,651 / 7,869 = 43,900 s while the pilot runs (range 30,000 to 50,000), about 25,000 s solo (the solo speed here is not measured; the pilot's end will give it). End of the run: 17:30 UTC 15 Dec if the pilot runs to the end of call 6 (about 13:00 at the latest), earlier by the time the pilot stops sharing (range 12:30 to 22:00).
+
+## 15 Dec 06:39 UTC: paused by t5's order (hc m360)
+
+rii.py pid 2755000 got SIGSTOP at 06:38:59 UTC (stamps.log) and is stopped while the 3.0145f pilot runs; scripts pause.sh and resume.sh, resume by the unit resume-h22-1274-dh610 at the pilot's exit. Seconds in the run log's "[ N s]" stamps and in the factor's time then include the pause. The factor so far has run 3 min. Forecast: the pilot's call 5 ends about 07:55 (07:40 to 08:20), so the factor runs from about 07:55 for 25,000 s solo (20,000 to 45,000 s if the solo speed here is not what I think): ends about 14:50 UTC (13:00 to 21:00), the iterations and `--compare` after it, the run ends about 15:30 (13:30 to 22:00).
