@@ -1609,3 +1609,15 @@ W17 (n=18, D 3.010375, lane B, converged 04:36:40, ended 04:36:50 UTC). Its call
 | pilot wall | 2,300 s (2,000 to 2,700) | 2,447 s (03:56:03 to 04:36:50) | hit |
 
 Delta - Delta0 (1e-9) by point: n=14 -3.516349, 15 -3.515966, 16 -3.517215, 17 -3.519495, 18 -3.523865; steps (1e-12) +0.383, -1.249, -2.280, -4.370; second differences -1.63, -1.03, -2.09. The two W17 forecasts that missed continued the steps by -1.2e-12 a point, and the step grew by 2.1e-12. The W18 and W19 Delta - Delta0 rows written at 04:36 (-3.5268e-9 and -3.5320e-9) assumed steps of -3.3e-12 and -4.3e-12 from a W17 value of -3.5225e-9; from the real W17 value -3.523865e-9 and the last step (-4.37e-12), repeating that step they would come to -3.5282e-9 and -3.5326e-9. They are not changed, and I score them as written.
+
+## W18 and W19 builds scored, written 04:39 (read 04:38:06 for W18's gate, 04:39:17 for W19's)
+
+| row | forecast (04:36) | W18 (lane A, n 19) | W19 (lane B, n 20) |
+|---|---|---|---|
+| controls sign, zero, keep | all rc 1 with their FAIL lines (0.95) | rc 1, 1, 1 (04:36:05, 04:36:21, 04:37:04); hit | rc 1, 1, 1 (04:37:05, 04:37:20, 04:38:07); hit |
+| B1, B2, KEEP | pass (0.9); B1 W18 4.347e-4 (4.33e-4 to 4.36e-4), W19 4.273e-4 (4.26e-4 to 4.29e-4) | pass, 4.3465e-4; hit | pass, 4.2726e-4; hit |
+| state 0 abs F | 4.5e-5 (2e-5 to 9e-5) | 4.765e-5 (state 0 line 4.76e-5 at 04:38:19); hit | 5.357e-5; hit |
+| build wall with the controls | 128 s (110 to 250) | 120 s (build proper 44.5 s); hit | 138 s (build proper 60.7 s); hit |
+| pilot start | W18 04:38 (04:37:30 to 04:40); W19 04:39 (04:38:20 to 04:41) | 04:37:49; hit | 04:39:08; hit |
+
+2-step build state 0 abs F by point: W13 5.14e-5, W15 5.54e-5, W16 3.16e-5, W17 6.20e-5, W18 4.77e-5, W19 5.36e-5. B1 margin by point (1e-4): W16 4.4940, W17 4.4203, W18 4.3465, W19 4.2726; steps -7.37e-6, -7.38e-6, -7.39e-6.
