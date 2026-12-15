@@ -92,3 +92,7 @@ The factor of M(sigma = 8.7890) started at 06:35:36, beside call 5 of the pilot 
 ## 15 Dec 06:39 UTC: paused by t5's order (hc m360)
 
 rii.py pid 2755000 got SIGSTOP at 06:38:59 UTC (stamps.log) and is stopped while the 3.0145f pilot runs; scripts pause.sh and resume.sh, resume by the unit resume-h22-1274-dh610 at the pilot's exit. Seconds in the run log's "[ N s]" stamps and in the factor's time then include the pause. The factor so far has run 3 min. Forecast: the pilot's call 5 ends about 07:55 (07:40 to 08:20), so the factor runs from about 07:55 for 25,000 s solo (20,000 to 45,000 s if the solo speed here is not what I think): ends about 14:50 UTC (13:00 to 21:00), the iterations and `--compare` after it, the run ends about 15:30 (13:30 to 22:00).
+
+## 15 Dec 07:40 UTC: resumed
+
+The 3.0145f pilot ended at 07:40:45 (SIGTERM after state 5, t5's m361). The resume unit sent SIGCONT to rii.py pid 2755000 at once: paused 06:38:59 to 07:40:45, 1 h 01 min 46 s (stamps.log). At 07:40:55 the threads were 10 R, 39 S (none T) and the CPU 9.9 cores. The factor has had about 3.4 min of shared time before the pause and runs alone from 07:40:45. Forecast: the factor ends about 14:35 UTC (13:00 to 21:00; the solo speed on this machine is not measured, the 25,000 s is dh370's scaled by this machine's Newton-step time), the iterations about 15 min each solo... see the forecast above (about 230 s each), `--compare` after them; the run ends about 15:20 (13:30 to 22:00). The log's "[ N s]" stamps from here on include the 3,707 s pause.
