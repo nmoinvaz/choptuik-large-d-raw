@@ -28,3 +28,10 @@ Forecast (written before the first run): the Mac took about 5 min a run at 4 thr
 takes 8 to 20 min (point 12) and the six take 50 to 120 min (point 75). The bars pass (P 0.7): the first bar's Delta agreement is a
 property of the code, the gain bar is the Mac's result and the Jacobian build counts do not depend on the machine; on x86 the seconds
 bar (adaptive at most 0.9x base) depends on the relative cost of a build and a chord trial.
+
+## Result (2026-12-15, run 02:29:01 to 03:07:00 UTC, all six rc 0, 38 min; states in `~/Source/i1286-scratch`, not kept)
+
+`summary.py` exits 1 (FAIL): see `summary.txt`. Two bars fail.
+- Gain: adaptive/base seconds 0.880 (rep 1) and 0.905 (rep 2): rep 2 misses the 0.9 bar by 0.005 (adaptive 326.6 s, base 360.9 s). Newton calls 17 against 25 in both reps (the call-count bar passes). fixed/base: 0.955, 0.969 (18 calls).
+- Delta agreement: every fixed and adaptive solve differs from base r1's at 3e-21 to 6.5e-18 relative (bar 1e-26), the same in both reps of a mode (the runs are repeatable). The two reps of base agree with each other. The modes stop at different points of the final convergence.
+Forecast scored: runs 6.0 to 6.6 min (forecast 8 to 20, point 12: faster than forecast), whole 38 min (forecast 50 to 120); bars forecast to pass at P 0.7: they fail.
