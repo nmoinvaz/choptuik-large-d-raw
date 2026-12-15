@@ -2167,3 +2167,33 @@ Delta0 (walk check, 6 P(n-1) - 8 P(n-2) + 3 P(n-3)): W33 2.062602372439390713437
 The first hc of the W31/W32 report (16:55:02) went to the mistyped address "nathan-macbook-air-m5-3/t5" (no "s"), rc 4, "unknown machine"; resent to nathans-macbook-air-m5-3/t5 at 16:55:11, rc 0. The same slip as 23:30:24.
 
 The memory entry written at 16:55:29 was stamped 16:56; corrected to 16:55 at 16:55:32.
+
+## W33/W34 call 1, scored 17:33:15 (no forecast was written for these rows; the pattern of W23 to W32 was the only expectation)
+
+| Row | W33 | W34 |
+|---|---|---|
+| Newton call 1 end | 17:32:31, \|F\| 2.92e-4, 2,245 s | 17:32:33, \|F\| 2.96e-4, 2,252 s |
+
+## Forecast for W33/W34 call 2 and last call, and for W35 (lane B, D 3.0098125, n = 36) and W36 (lane A, D 3.00978125, n = 37), written 17:33:15, before W33/W34 call 2 ends and before any W35/W36 output exists
+
+Lane B's W35 builds from points 34, 33, 32, 31 and starts 47 s after W33 ends. Lane A's W36 builds from points 35, 34, 33, 32 and starts 47 s after W34 ends. B1 margin falls 7.5e-6 a point (3.1500e-4 at n35).
+
+| Row | Forecast | Range |
+|---|---|---|
+| W33 call 2 end | 18:09:15, \|F\| 1.65e-6 | 18:08:30 to 18:10:30; 1.0e-6 to 2.5e-6 |
+| W34 call 2 end | 18:09:20, \|F\| 1.65e-6 | 18:08:30 to 18:10:30; 1.0e-6 to 2.5e-6 |
+| chord phase after call 2 (each) | 1 taken, 1 rejected (P 0.65); else 0 taken, 1 rejected | |
+| last Newton call end \|F\| (each) | 3e-9 | 1e-9 to 8e-9 |
+| W33, W34 final \|F\| | 3e-27 | 5e-28 to 1e-26 |
+| W35 B1 margin | 3.076e-4 | 3.06e-4 to 3.09e-4 |
+| W36 B1 margin | 3.001e-4 | 2.985e-4 to 3.015e-4 |
+| W35, W36 BUILD | no, "control keep did not fail at KEEP: (rc 1)" (P 0.95) | |
+| W35, W36 pilot start after the end of the run it follows | 47 s | 44 s to 130 s |
+| W35, W36 state 0 \|F\| | 4.5e-2 | 4.0e-2 to 4.9e-2 |
+| W35 Delta - Delta0 (n36) | -3.4800e-9 | -3.5000e-9 to -3.4550e-9 |
+| W36 Delta - Delta0 (n37) | -3.4400e-9 | -3.4750e-9 to -3.4000e-9 |
+| W33, W34 Delta - Delta0 (n34, n35), stands from 16:53:53 | -3.5418e-9, -3.5138e-9 | see that forecast |
+| d6 at n34, n35, n36, n37 | +1.3e-12, -1.2e-12, +1.3e-12, -1.2e-12 (sign alternates with n, as n29 to n33 did: -, +, -, +, -) | each -4e-12 to +4e-12; the sign claim P 0.7 |
+| walk check W33, W34, W35, W36 | yes (P 0.9 each) | |
+
+The ranges for n36 and n37 are wide on purpose: the n29 to n33 steps grew by +2.4, +5.6, +12.3, +15.1, +20.7e-12 and I have no cause for the growth, so a linear continuation (+4e-12 a point) gives -3.4797e-9 at n36 and -3.4430e-9 at n37, and a geometric one (x1.3) gives -3.4586e-9 and -3.3996e-9. The point forecasts follow the linear one; the geometric one is inside the n36 range and 0.4e-12 outside the n37 range top. (Corrected in place at 17:33:28: the sentence first written here gave -3.49e-9 and -3.47e-9, an arithmetic slip; the table above it was not changed.)
