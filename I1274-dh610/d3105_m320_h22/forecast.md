@@ -70,3 +70,15 @@ Revised after the line: Newton step 2 runs beside the first job's iterations unt
 ## Revised after the first job's end (2026-12-15 18:08 UTC)
 
 The first job's iterations took 470 to 652 s beside this job (forecast 230 s solo): solo-equivalent about 320 s at 0.57, 390 s at 0.70; its sigma was 1.22e-4 above its lam and it needed 4 iterations. This job ran alone from 18:05:50. Newton line 2 about 19:05 (18:40 to 19:35); iterations 4 (3 to 5) at 330 s solo (250 to 450), then `--compare` 330 s; the run ends about 01:55 UTC 16 Dec (00:50 to 04:30).
+
+## Scored: Newton line 2 and the gate (read 2026-12-15 19:01 UTC; run.log "[ 13216 s] newton 2: |F| 1.554e-29 -> 6.353e-28, dDelta +3.826e-31 (5542 s)", gate.log 19:00:33)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton 2 max abs F after | 2e-28 (3e-29 to 3e-26), revised 17:29 as the same | 6.353e-28 | in range, 3.2 times the point; step 2 RAISED |F| 41 times from 1.554e-29 (the first job's step 2 cut it 1.66 times) |
+| gate 2 (above 1e-26 stops) | P 0.95 passes (17:29) | passes ("gate 2: |F| 6.353e-28 passes") | hit |
+| dDelta | magnitude 1e-31, sign open | +3.826e-31 | in range |
+| Newton 2 seconds | 8,500 (6,500 to 11,500) first; 4,350 to 5,340 alone, at 17:29 | 5,542 | the first range MISSED below (5,542 under 6,500); the alone range MISSED by 4% above: the job ran beside the first job's iterations to 18:06, alone to 18:10, then beside the third gamma job (D 3.01025, 10 threads) |
+| Newton line 2 prints | 19:05 (18:40 to 19:35), 18:58 at 17:29 | 19:00:33 | hit, 4 min before the point |
+
+Revised after the line: the factor starts 19:00:33 and runs beside the third job (10 threads, from 18:10 to its end, about 07:55 UTC 16 Dec) the whole time, so the shared speed 0.57 to 0.70 applies to all of it, not the solo speed of the 18:08 revision. Factor 33,000 s (28,000 to 43,000; the first job's factor took 34,807 s of run time beside other jobs, 20,700 to 25,000 s solo), so the factor line prints about 04:10 UTC 16 Dec (02:50 to 07:00); the iterations (4, 330 s solo each, about 500 s shared) and `--compare` about 40 min, the run ends about 04:50 (03:30 to 07:45). Peak RSS 2.8 GB (2.2 to 4) as before; lam, gamma, iterations as in the table above.
