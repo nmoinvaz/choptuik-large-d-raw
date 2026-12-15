@@ -43,7 +43,7 @@ W13 and W3 have the same plan, so the cost per step is the first job's. lambda a
 
 The checks' |F| sits at 5.2e-27 (W3: 4.45e-27 from the same kernel), a floor of this kernel's evaluation of the stored chart rather than of W13's own 7.73e-29. The gate (1e-26) is 1.9 times above the start, so a Newton step that raises |F| 2 times trips it; the first job's step 1 cut it 10 times. P(Newton 1 passes the gate) revised from 0.85 to 0.75. Newton line 1 forecast 17:42 (the main run's start plus 8,500 s), the rest as above.
 
-## Re-forecast (2026-12-15 17:19 UTC), after the first job's factor line
+## Re-forecast (2026-12-15 17:18 UTC), after the first job's factor line
 
 The first job's factor printed at 17:17:27, 2 h before its re-forecast (see its forecast.md): its work was 20,700 s solo-equivalent if the shared speed is 0.57, or 25,000 s if 0.70. This job's Newton line 1 is on track (the main run's start 15:20:15 plus 8,500 s at 0.57 shared is 17:42; the first job's factor no longer shares from 17:17, its iterations until about 17:50).
 
