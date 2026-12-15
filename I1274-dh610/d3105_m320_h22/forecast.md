@@ -1,0 +1,31 @@
+# Forecast: gamma at D 3.0105, M 320, 22-node state W13 (written 2026-12-15 15:17 UTC, before any check line)
+
+Basis. `d3108125_m320_h22/` (W3, D 3.0108125, the same 5691 plan steps and 2431 tilted valley steps): checks 65, 74 and 58 s with the 3.0145f pilot's 10 threads running; stored |F| 4.451e-27 against W3's own 5.54e-28 (8.0 times); control 2.342e-4; Newton steps 8,559 s and 9,651 s beside that pilot (cuts 10.0 and 1.66 times, |F| 4.434e-28 and 2.678e-28); factor still running (forecast 25,000 s solo, 20,000 to 45,000). `d3108750_m320_h22` (dh370): Newton 1 raised |F| 23 times.
+This job runs beside the first gamma job (10 threads each, 20 logical CPUs): each job runs at about 0.57 of its solo speed, as beside the pilot (the pilot's call 3: 7,209 s against 4,121 s alone). The first job's factor has run about 16,250 s of solo-equivalent time by 15:11 (1,630 s solo from 07:40:45, 25,400 s shared from 08:08 at 0.57, 115 s before its pause), so about 8,750 s are left; beside this job it ends about 19:20 UTC (17:30 to 03:00 on 16 Dec; 17:35 if this job did not run), its iterations and `--compare` about 20:00.
+W13 and W3 have the same plan, so the cost per step is the first job's. lambda at 3.0105: t5's fit 8.83743, fits 8.8373 to 8.8375; sigma 8.8374 sits about 1e-4 from it (W3's sigma was 5e-5 above its forecast lambda), so the pivot is smaller than in the first job and the iteration about as long.
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| `plain` check (own plan, information), max abs F | 6e-28 | 1e-28 to 1e-26; P(at most 1e-14) 0.97 | W13's own 7.73e-29 times the 8.0 of W3 |
+| `stored` check, max abs F | 6e-28 | 1e-28 to 1e-26; P(at most 1e-14) 0.97 | the same; P(within 2 times of 7.73e-29) 0.3 |
+| `control` (`--mutate=chart --plan stored`), max abs F | 2.3e-4 | 1e-6 to 1e-3; P(above 1e-10) 0.97 | 2.342e-4 at W3, 2.327e-4 at dh370's D |
+| check seconds, each | 70 | 40 to 120 | 58 to 74 s beside the pilot |
+| stop rule | go, P 0.9 | | stored at most 1e-14, control above 1e-10 |
+| Newton max abs F after step 1 | 3e-28 | 3e-29 to 3e-26; P(at most 1e-26) 0.85 | the first job's cut of 10; dh370's rise of 23 times from 6e-28 would be 1.4e-26, over the gate |
+| Newton max abs F after step 2 | 2e-28 | 3e-29 to 3e-26; P(each at most 1e-26) 0.8 | 2.678e-28 in the first job |
+| Newton dDelta per step | magnitude 1e-31, sign open | 1e-33 to 1e-28 | +3.874e-31 and -2.202e-31 |
+| Newton seconds per step | 8,500 | 6,500 to 11,500 | 8,559 and 9,651 s beside the pilot; this job has the first job's factor beside it |
+| factor seconds | 25,000 solo | 20,000 to 45,000 | the first job's forecast; about 44,000 s shared |
+| smallest / largest pivot of M(sigma) | 5e-6 / 1.2e3 | 5e-7 to 5e-4 / 5e2 to 1e8 | 2.9e-5 at sigma 5.9e-4 (mm5), pivot scales with the distance of sigma from lambda |
+| lam | 8.8374 | 8.8365 to 8.8385 | t5's fits; the sign of lam - sigma is open |
+| gamma = 1/lam | 0.113156 | 0.113141 to 0.113167 | |
+| iterations to tol 1e-15 | 3 | 2 to 5; P(at most 16) 0.97 | sigma 1e-4 from lam; 5 at 5.9e-4 (mm5) |
+| seconds per iteration | 230 solo | 150 to 420 | |
+| max abs M(lam)x / max abs x | 1e-24 | 1e-26 to 1e-15 | 9.1e-25 at mm5's D 3.01090625 |
+| max resident set | 2.8 GB | 2.2 to 4 GB | 1.8 GB for mm5's own Newton run; 2.98 GB at 6344 steps |
+| end of the checks and the rule | 15:23 UTC | 15:21 to 15:27 | started about 15:19 |
+| Newton line 1 prints | 17:45 | 17:15 to 18:40 | |
+| Newton line 2 prints | 20:00 | 19:15 to 21:00 | the first job's iterations end about 20:00 |
+| end of the run | about 03:15 UTC 16 Dec | 01:45 to 09:30 | factor from 20:00 for 25,000 s solo, 3 iterations, `--compare` |
+| exit code | 0 | P 0.9 | |
+| first job (pid 2755000), the re-forecast | factor ends 19:20 UTC | 17:30 to 03:00 on 16 Dec | as in the basis; run ends about 20:00 (18:15 to 03:30) |
