@@ -5,3 +5,43 @@ start 2026-12-15 16:54:03
   newton 0: |F| 4.53e-02 |dz| 1.05e+01 lam 1 dDelta -4.33e-05 Delta 2.062058444742118 piv 2.6e-05..1.9e+01  t 2251.8s
 17:32:33 state 1: |F| 2.96e-04 Delta 2.0620584447421182 (-1.62e-17); 2431 tilted steps, margin 3.153e-04, min(c-x) -2.508e-03, <c-x> 0.0191, end rel 1.24e-05 (27 s)
 17:32:33 Newton call 2 of at most 8
+  newton 0: |F| 2.96e-04 |dz| 3.02e+00 lam 1 dDelta +4.33e-05 Delta 2.062101779328832 piv 2.5e-05..1.9e+01  t 2243.5s
+18:10:25 state 2: |F| 1.80e-06 Delta 2.0621017793288323 (-2.19e-16); 2431 tilted steps, margin 3.150e-04, min(c-x) -2.508e-03, <c-x> 0.0191, end rel 6.88e-08 (28 s)
+18:10:55     chord 0: max|F| 1.80e-06 -> 9.95e-07 rejected
+18:10:55 Newton call 3 of at most 8
+  newton 0: |F| 1.80e-06 |dz| 1.65e-01 lam 1 dDelta -2.62e-08 Delta 2.062101753088209 piv 2.5e-05..1.9e+01  t 2235.7s
+18:48:41 state 3: |F| 1.02e-08 Delta 2.0621017530882093 (+1.97e-16); 2431 tilted steps, margin 3.150e-04, min(c-x) -2.508e-03, <c-x> 0.0191, end rel 7.29e-10 (30 s)
+18:49:08     chord 0: max|F| 1.02e-08 -> 1.52e-10 taken
+18:49:23     chord 1: max|F| 1.52e-10 -> 3.02e-13 taken
+18:49:37     chord 2: max|F| 3.02e-13 -> 2.10e-15 taken
+18:49:51     chord 3: max|F| 2.10e-15 -> 3.07e-17 taken
+18:50:05     chord 4: max|F| 3.07e-17 -> 6.07e-20 taken
+18:50:20     chord 5: max|F| 6.07e-20 -> 4.23e-22 taken
+18:50:35     chord 6: max|F| 4.23e-22 -> 6.17e-24 taken
+18:50:50     chord 7: max|F| 6.17e-24 -> 1.21e-26 taken
+18:51:05     chord 8: max|F| 1.21e-26 -> 2.94e-27 taken
+18:51:05 chord steps after call 3: 9 taken, 0 rejected
+18:51:36 state 4: |F| 2.94e-27 Delta 2.0621017533986166 (+1.59e-16); 2431 tilted steps, margin 3.150e-04, min(c-x) -2.508e-03, <c-x> 0.0191, end rel 6.01e-30 (31 s)
+18:51:36 |F| 2.94e-27 < 1e-26: no Newton call
+18:51:49 the converged state's own plan: 2206 tilted steps, 2431 used
+18:51:49 nh30984375h22w_D3.009844_M320: tol, converged True, Delta 2.0621017533986167249908899779535540950537148064430, |F| 2.94e-27, 4 steps, 7066 s
+     7065.62 real     59126.02 user       113.96 sys
+          2942517248  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              256279  page reclaims
+                  24  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   9  voluntary context switches
+            19349085  involuntary context switches
+     465806353419206  instructions retired
+     198555855451929  cycles elapsed
+          1811926304  peak memory footprint
+end 2026-12-15 18:51:49
+job rc 0
