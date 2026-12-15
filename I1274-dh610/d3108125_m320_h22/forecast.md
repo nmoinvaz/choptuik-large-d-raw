@@ -55,3 +55,25 @@ The sharing with the pilot of D 3.0145f (10 threads on the SMT siblings of the s
 | whole run | 10.5 h | 20 h (14 to 30 h) with the pilot running for the first 3 to 4 h more, then alone; ends about 21:30 UTC 15 Dec (16:00 to 07:00 the next day) |
 | the 1e-26 gate at Newton 1 | P 0.2 trips | unchanged |
 | 48 h timeout | | the run ends well inside it |
+
+## Scored: Newton line 1 (read 2026-12-15 03:55 UTC; run.log "[  8601 s] newton 1: |F| 4.451e-27 -> 4.434e-28, dDelta +3.874e-31 (8559 s)")
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton 1 max abs F after | 1.5e-27 (2e-28 to 5e-27) | 4.434e-28 | in range at the low end; the step cut |F| by 10.0 times (dh370's step raised it 23 times), below W3's own 5.54e-28 |
+| gate (above 1e-26 stops the run) | P 0.9 passes | passes by 23 times; chain and gate units active | hit |
+| dDelta | magnitude 1e-31, sign open | +3.874e-31 | in range |
+| Newton 1 seconds | 5,600 (4,000 to 8,000); interim 13,800 (9,000 to 16,000) | 8,559 (shared with the pilot of 3.0145f, 01:31 to 03:54) | first forecast MISSED above; the interim re-forecast of 03:29 MISSED above by 1.6 times: it read the checks' 2 times slower than dh370's as the machine's speed, but those are mostly start-up and the plan check |
+| Newton line 1 prints | first forecast about 03:10; interim 05:20 | 03:54:48 | both missed |
+
+Speed: step 1 took 8,559 s shared, against dh370's 7,869 s solo. Solo here it is about 8,559 x 0.57 = 4,900 s if the shared factor 0.57 (the pilot's call 3) holds for this job, so the first forecast's 1.4 times dh370 holds up (7,869 / 4,900 = 1.6).
+
+Revised forecast (Newton step 2 started 03:54:48):
+| quantity | forecast | range |
+|---|---|---|
+| Newton line 2 prints | 06:15 (8,500 s while the pilot runs) | 05:30 to 06:30 |
+| Newton 2 max abs F after | 4e-28 | 1e-28 to 3e-27; P(at most 1e-26) 0.97 |
+| factor seconds | 39,000 shared (22,000 solo) | 20,000 to 45,000 |
+| the pilot's calls end | call 4 about 04:59, call 5 about 07:00, call 6 about 09:00 (at most); it may stop earlier | |
+| iterations | 3 (2 to 5), about 230 s each solo | |
+| whole run ends | 14:00 UTC 15 Dec | 11:00 to 19:00 |
