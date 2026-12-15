@@ -16,3 +16,9 @@ Bars, written before the first run:
 
 Files: `bench.sh`, `<mode>_r<rep>.jsonl` (pair records), `<mode>_r<rep>_points.jsonl` (solve records), `<mode>_r<rep>.log`,
 `summary.py` and `summary.txt`. The states are not kept (they are copies of runs that can be made again).
+
+Graph: `bench_1286.svg`, drawn by `plot_bench.py` (`python3 plot_bench.py --graphs <choptuik-large-d>/hp --pr
+<I1286-dh370> --head <I1286-dh370/head> --machine "Intel Core i7-8700 (dh370), 4 threads, hpkernel of main 937cee01"`)
+from dh370's runs at the PR's first head 67d3662e and at 48c3cc0e, whose chord steps in a first pass aim at the run's
+tol. It prints the table it draws. The Mac's runs give the same Newton calls; their seconds are not used (this Mac
+throttles, and nice 10 puts the runs on its efficiency cores).
