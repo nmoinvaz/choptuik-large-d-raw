@@ -67,3 +67,14 @@ Rows still to score: Newton step 2, factor, iterations, result. c has ended (22:
 | Newton dDelta, step 2 | magnitude 3e-30 (1e-31 to 1e-27) | -3.612e-31 | inside the range, at its low end |
 
 Both Newton steps passed the stop rule (below 1e-26); the factor started at 01:54 UTC. Factor forecast 60,000 s (42,000 to 90,000): the line is expected about 18:30 UTC 15 Dec.
+
+## Scored: the factor step (2026-12-15 14:46 UTC; log line stamped 85,176 s after the run start, 14:45 UTC 15 Dec)
+
+`M(sigma) at 8.7694 (block): sign +0 ln|det| nan pivots 2.89e-05..1.31e+03 (46288 s)`
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor seconds | 60,000 (42,000 to 90,000) | 46,288 | hit, inside the range, 23% below the point (38,000 s on macm3 at 8 threads for 21 nodes; this one ran alone at 4 threads) |
+| smallest / largest pivot | 2.9e-5 / 1.3e3 (1e-5 to 5e-5 / 7e2 to 2.5e3) | 2.89e-5 / 1.31e3 | hit (2.89e-5 / 1.31e3 at 21 nodes on macm3, the same pivots to 3 digits) |
+
+Rest of the run, from the factor line: 5 iterations at 1,500 s each (900 to 2,200; alone at 4 threads I now expect about 700 to 1,000 s), residual check, compare step; the end is expected about 17:00 UTC (16:00 to 19:30).
