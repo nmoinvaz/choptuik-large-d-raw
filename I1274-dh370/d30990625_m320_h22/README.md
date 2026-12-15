@@ -1,0 +1,21 @@
+# I1274-dh370/d30990625_m320_h22: gamma at D 3.00990625, M 320, by residual inverse iteration (rii.py) on mm5's 22-node walk state W32 (#1153 h22)
+
+Machine: dh370 (Fedora 45, i7-8700, 6 cores / 12 threads, 31 GB). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1274 (runner t2b).
+Order: t5 (nathans-macbook-air-m5-3/t5), hc m376, 2026-12-15 18:01 UTC, after the run at D 3.01078125 (`../d31078125_m320_h22/`): its recipe unchanged except the state, D, paths and sigma. Alone on the machine.
+Written 2026-12-15 by t2b, before any check line; `forecast.md` the same.
+
+## Input
+
+`I1153-mm5/frontier/h22/W32/nh30990625h22w_D3.009906_M320.npz` (raw 766d81b0e, read with `git show` into the work dir, no checkout; the lowest walked point; converged, |F| 3.61e-27 in 4 steps and 6983 s, from the walk state W31 `nh30996875h22w_D3.009969_M320.npz`; 22 nodes, 2431 tilted steps, 5691 plan steps, Delta 2.0631024870288763882).
+sha256 6f92ff4cd13eb09850a9758a2724c7063b07c77d74601ba4c80badd6c3e20b64, size 1016306 bytes (copy in the work dir: `~/Source/i1274-dh370-work/states/nh30990625h22w.npz`). Both match t5's order (sha starts 6f92ff4cd13eb098, size 1016306).
+
+## Build and settings
+
+hp from main 937cee01c (worktree `~/Source/choptuik-1274n`, venv `~/Source/venv-1274n`, the same as the D 3.01078125 run), `nice -n 10`, `timeout 48h` on the main run, 10 threads.
+Checks (`--tilt --check_only --sigma 0 --threads 10`): `plain`, `stored` (`--plan stored`), `control` (`--mutate=chart --plan stored`); then `rule.py` (copied unchanged: go when stored is at most 1e-14 and control above 1e-10; plain is information).
+Main run: `rii.py run <state> --tilt --storage block --plan stored --sigma 8.9332 --threads 10 --tol 1e-15 --max_it 16 --newton 2 --compare --save run_newton.npz`.
+sigma 8.9332 (t5): a quadratic in (ln(D-3), ln lam) over the lowest 6 M 320 readings, the D 3.01078125 one included, gives 8.93316; degrees 2 and 3 over the lowest 5 to 10 give 8.9329 to 8.9340.
+Gate (gate.sh, a second unit): after each Newton line, max abs F above 1e-26 stops the run before the factor.
+Units: chain-h22d-1274 (chain.sh), gate-h22d-1274 (gate.sh), stampsh4-1274 (stamps.sh on run.log).
+
+Files: forecast.md, chain.sh, gate.sh, rule.py, checks.log, chk_*.log, probe_stop.txt, run.log (with /usr/bin/time -v), run_newton.npz, stamps.log.
