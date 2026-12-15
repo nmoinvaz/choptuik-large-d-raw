@@ -1,0 +1,60 @@
+#!/bin/bash
+# lane_b3.sh NAME THREADS N : lane_b2.sh with the start built instead of copied (t5's 2026-12-15 order, lane B only). Per point: build_start.sh
+# (sign and zero controls, each exits 1 with a B1: FAIL line; the build from points n-2, n-3, n-4, n-5 with --delta0 quad --hold_k 0 --z4; B1, B2 pass;
+# state 0 max|F| not above 1e-3). On a pass the pilot starts from the built npz with lane_b2's flags and no --D or --Delta0 (the build already carries D and
+# its cubic Delta; --Delta0 would replace it by the parabola's and make state 0 differ from the gated one). On any failure of those steps the point runs from
+# the copy start exactly as lane_b2.sh does, and the log says so. The walk check is chk_rp_b.py against the parabola Delta0 of lane_tools.py d0 either way.
+# A failure of the pilot or of the walk check writes lane_stop_B.txt only, so lane A goes on; the global lane_stop.txt still stops this lane.
+# DRY=1 stops after the build step and prints the pilot command; BTHR sets the build's threads (default 4). LANE_PROBE, LANE_STOP, LANE_STOP_B, BDIR, PJO
+# and (for build_start.sh) MARCH, BPY, REFS, FMAX override paths for tests.
+S=$HOME/Source/i1274-scratch; R=$HOME/Source/raw-1274; H=$R/I1153-mm5/frontier/h22
+PY=$HOME/Source/venv-1274/bin/python; T="$PY -I $H/lane_tools.py"
+PROBE=${LANE_PROBE:-$H/probe_stop.txt}; GSTOP=${LANE_STOP:-$H/lane_stop.txt}; BSTOP=${LANE_STOP_B:-$H/lane_stop_B.txt}
+PJO=${PJO:-$S/pjo_c.sh}
+BTHR=${BTHR:-4}
+log() { echo "$(date -u '+%H:%M:%S') $*" >> $PROBE; }
+stopped() { [ -f "$GSTOP" ] || [ -f "$BSTOP" ]; }
+NAME=$1; THR=$2; n=$3
+while true; do
+  m=$((n-1))
+  for k in $((n-2)) $((n-3)) $((n-4)) $((n-5)); do
+    while true; do
+      $T ok $k; rc=$?
+      [ $rc -eq 0 ] && break
+      if [ $rc -eq 2 ]; then log "lane $NAME: STOP, point $k failed its walk check; W$m not started"; touch $BSTOP; exit 0; fi
+      if stopped; then log "lane $NAME: STOP file present, W$m not started"; exit 0; fi
+      sleep 30
+    done
+  done
+  if stopped; then log "lane $NAME: STOP file present, W$m not started"; exit 0; fi
+  D=$($T dstr $n); TAG=$($T tag $n); D0=$($T d0 $n) || { log "lane $NAME: STOP, Delta0 of W$m failed its cross-check"; touch $BSTOP; exit 0; }
+  SRC=$($T npz $((n-2))); Z2=$($T npz $((n-3))); Z3=$($T npz $((n-4))); Z4=$($T npz $((n-5)))
+  for f in "$SRC" "$Z2" "$Z3" "$Z4"; do
+    [ -f "$f" ] || { log "lane $NAME: STOP, source state $f missing"; touch $BSTOP; exit 0; }
+  done
+  mkdir -p $H/W$m
+  BD=${BDIR:-$H/W$m/build}
+  log "lane $NAME: W$m D $D: building the start from points $((n-2)), $((n-3)), $((n-4)), $((n-5)) (build_start.sh, $BTHR threads, controls first); copy start would be $SRC"
+  bline=$(bash $H/build_start.sh $BD ${TAG}b $D $SRC $Z2 $Z3 $Z4 ${BTHR:-4} | tail -n 1)
+  case "$bline" in
+    "BUILD yes "*)
+      START=${bline#BUILD yes }; START=${START%% *}; EXTRA=""; how="built start $START"
+      log "lane $NAME: W$m build passed: ${bline#BUILD yes }" ;;
+    *)
+      START=$SRC; EXTRA="--D $D --Delta0 $D0"; how="copy start $SRC"
+      log "lane $NAME: W$m build did not pass ($bline): W$m runs from the copy start" ;;
+  esac
+  log "lane $NAME: starting W$m D $D from the $how, walk-check Delta0 $D0 (6 P$((n-2)) - 8 P$((n-3)) + 3 P$((n-4)); Lagrange equal), threads $THR, pilot main 6e2e7554 with --chord_from 1e-5 --chord_max 30"
+  CMD="$START $H/W$m $EXTRA --tag $TAG --threads $THR --tol 1e-26 --min_cut 0 --gate_calls 3 --gate_F 1e-3 --it_max 8 --chord_from 1e-5 --chord_max 30"
+  if [ -n "$DRY" ]; then echo "DRY: NICE=10 bash $PJO $H/run_W$m.out $CMD"; exit 0; fi
+  printf '\nW%s Delta0 (written %s UTC, before it starts): %s\nD %s, the walk check'"'"'s parabola 6 P%s - 8 P%s + 3 P%s, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0). Start: %s. Pilot: main 6e2e7554 (worktree choptuik-1153p) with --chord_from 1e-5 --chord_max 30; kernel and driver of venv-1274 as before.\n' \
+    "$m" "$(date -u '+%Y-%m-%d %H:%M')" "$D0" "$D" "$((n-2))" "$((n-3))" "$((n-4))" "$how" >> $H/README.md
+  NICE=10 bash $PJO $H/run_W$m.out $CMD
+  WJ=$(ls $H/W$m/${TAG}_D*_M320.json 2>/dev/null | head -n 1)
+  if [ -z "$WJ" ]; then ok="no (no json: the run stopped before writing one; see run_W$m.out)"
+  else ok=$($PY -I $H/chk_rp_b.py "$WJ" "$D0" "${WJ%.json}.npz" $n 2>&1); fi
+  echo "$ok" > $H/W$m/check.txt
+  log "W$m walk check: $ok"
+  case "$ok" in yes*) ;; *) log "lane $NAME: STOP, W$m failed its gate or walk check; lane stop for B only, lane A goes on"; touch $BSTOP; exit 0 ;; esac
+  n=$((n+2))
+done

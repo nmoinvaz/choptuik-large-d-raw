@@ -51,3 +51,5 @@ selftest ok
 23:29:41 handover A: W8 check yes; starting lane_a2.sh A 10 11 (W10 from W8, chord pilot, 10 threads)
 23:29:41 lane A: starting W10 D 3.01059375 from W8 (/Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W8/nh31065625h22w_D3.010656_M320.npz), Delta0 2.0739810618158146886014743364370489429192273107454 (6 P9 - 8 P8 + 3 P7; Lagrange equal), threads 10, pilot main 6e2e7554 with --chord_from 1e-5 --chord_max 30
 23:29:48 lane B: starting W11 D 3.0105625 from W9 (/Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W9/nh310625h22w_D3.010625_M320.npz), Delta0 2.0734916597918393628769601139032450251158283728074 (6 P10 - 8 P9 + 3 P8; Lagrange equal), threads 10, pilot main 6e2e7554 with --chord_from 1e-5 --chord_max 30
+01:05:44 rehearse_W10.sh started by Claude: W10's start built from W8,W7,W6,W5 at 1 thread nice 19 (test of build_start.sh for t5's lane B order); forecast.md 01:05
+01:07:06 rehearse_W10.sh rerun by Claude: the first run's build step hit a syntax error because I edited build_start.sh while bash was reading it (the controls had run: sign rc 1 and zero rc 1, each with a B1: FAIL line); no script is edited while running from now on

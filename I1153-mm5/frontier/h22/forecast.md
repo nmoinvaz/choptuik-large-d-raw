@@ -1217,3 +1217,23 @@ Forecast for call 3 (log "Newton call 4"; W9's was |dz| 9.19e-3, dDelta -5.42e-1
 | walk check | yes (0.9) | yes (0.9) |
 
 The Delta - Delta0 row is updated with the state 3 line (written after it, before the end): state 3 sits at -3.518513e-9 (W10) and -3.515131e-9 (W11) from the respective Delta0, and W9 moved by -3.6e-12 (-3.14e-5 times its entering |F|) from state 3 to its end, so W10 -3.5185e-9 - 3.6e-12 and W11 -3.5151e-9 - 1.3e-12 (0.361 times). The 23:21 values (W10 -3.5228e-9, W11 -3.5209e-9, from the trend of the earlier points) are scored against the finals too. They differ from the update by 0.7e-12 (W10) and 4.5e-12 (W11): if W11 lands near -3.5164e-9, its diff to W9 is +8.6e-12 where the trend says +4.1e-12, which would break the pattern of the earlier points (the diffs to the point two back fell 7.56e-12 (W8), 5.87e-12 (W9)); the walk-check bar of 5e-11 would still pass.
+
+## Lane B built-start trial (t5's order, arrived about 00:57 UTC 15 Dec): forecasts written 01:05 UTC, before any build line
+
+Not yet run: the rehearsal and the W13 build. Basis, read from dh610's desk_h22.md at 2f0a50758 (tests iv, iv0): W9's start built from W7, W6, W5, W4 (cubic, `--delta0 quad --hold_k 0 --z4`, same walk, same spacing, M 320, 22 nodes) had state 0 max|F| 2.673e-4 (valley block 7; horizon block 9.6e-7) against 4.053e-2 for the copy; built minus converged W9 by block: nodes 1.5e-6 to 5.4e-5, centre 5.5e-2 (copy 9.0), Delta 3.3e-12 (copy 9.8e-4). My copies' state 0 is 0.0404 to 0.0409 (W8 to W11), and after call 1 they sit at 2.3e-4 to 2.4e-4, close to the built state's 2.7e-4.
+
+Rehearsal (W10's start built from W8, W7, W6, W5, 1 thread, nice 19, folder rehearse_W10/; W10 itself was copied from W8 at 0.0407): state 0 max|F| 3e-4 (1.5e-4 to 1.5e-3), P(below 1e-3) 0.8; sign and zero controls exit 1 with a B1: FAIL line at P 0.95 each; B1 and B2 pass at P 0.9; wall 6 min (3 to 12) for the three runs at one thread. Built minus converged W10: centre block 5e-2 (1e-2 to 2e-1), Delta 5e-12 (1e-12 to 5e-11).
+
+W13 (built from W11, W10, W9, W8; Delta of the start is the cubic's 10 W11 - 20 W10 + 15 W9 - 4 W8; the walk check keeps the parabola Delta0 of lane_tools.py d0 14): not run with --D or --Delta0, which would replace the build's Delta by the parabola's and make state 0 differ from the one the gate measured.
+| row | forecast |
+|---|---|
+| controls | both exit 1 with B1: FAIL (0.93) |
+| B1, B2 | pass (0.9) |
+| state 0 max\|F\| (build and pilot agree within 1%) | 3e-4 (1.5e-4 to 1.5e-3); below 1e-3 at 0.8; below 6e-4 at 0.6 |
+| build wall, 4 threads | 150 s (90 to 360) |
+| call 1 (first Newton call) | \|dz\| 3e-2 (5e-3 to 3e-1), lam 1 (0.9), \|F\| after 4e-10 (5e-11 to 5e-8), dDelta 3e-12 in magnitude (1e-13 to 1e-10), 2,230 s (2,000 to 2,600) |
+| chord phase after call 1 | 7 taken (5 to 12), 0 rejected (0 to 1), final \|F\| 6e-28 (1e-28 to 3e-27) |
+| Newton calls to the end | 1 at P 0.6, 2 at P 0.35, 3 or more 0.05 (t5: 1, 2 at most) |
+| wall, build start to pilot end | 1 call: 2,650 s (2,350 to 3,100); 2 calls: 5,000 s (4,700 to 5,700) |
+| Delta - Delta0 | -3.510e-9 (-3.495e-9 to -3.530e-9); walk-check diff to W11 +6e-12 (bar 5e-11); walk check yes at 0.85 |
+Reason for the 7 chord steps: the chord's rate is about C|z - z_LU|, and the call's |dz| 3e-2 is 3 to 10 times W10's and W11's call 3 (9.2e-3, 3.3e-3), which took 5 steps from 5e-11 and 1e-9 to 1e-28; at 3e-10 start and a rate 3 to 10 times worse it takes 7. Reason for the 2-call tail: if the built start's error has the copy's weak-direction part (call 2's |dz| 2.2), the call leaves 1e-6 and the chord stalls as W11's first phase did.
