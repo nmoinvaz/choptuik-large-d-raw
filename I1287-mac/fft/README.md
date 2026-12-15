@@ -15,3 +15,6 @@ form is multidouble's `DMat::use_fft` on branch perf/dmat-fft, stacked on multid
 - The matrix is the odd spectral derivative of order M (skew-circulant), as in multidouble's `examples/dmat_halves.rs`.
 - `fft.svg`, drawn by `plot_fft.py` (`python3 plot_fft.py --graphs <choptuik-large-d>/hp --dir . --commit 8da52643
   --machine "Apple M5 (MacBook Air)" --warn "..."`), which prints the same numbers as a table.
+- `fft_i7.svg`: the same graph from dh370's idle runs (`../../I1287-dh370/fft/idle_threads_*.txt`, i7-8700, gamma
+  paused 11 s; t5's m373): `python3 plot_fft.py --graphs <choptuik-large-d>/hp --dir ../../I1287-dh370/fft --prefix
+  idle_threads --commit 8da52643 --machine "Intel i7-8700 (dh370), ..." --warn "..." --out fft_i7.svg`.
