@@ -1237,3 +1237,42 @@ W13 (built from W11, W10, W9, W8; Delta of the start is the cubic's 10 W11 - 20 
 | wall, build start to pilot end | 1 call: 2,650 s (2,350 to 3,100); 2 calls: 5,000 s (4,700 to 5,700) |
 | Delta - Delta0 | -3.510e-9 (-3.495e-9 to -3.530e-9); walk-check diff to W11 +6e-12 (bar 5e-11); walk check yes at 0.85 |
 Reason for the 7 chord steps: the chord's rate is about C|z - z_LU|, and the call's |dz| 3e-2 is 3 to 10 times W10's and W11's call 3 (9.2e-3, 3.3e-3), which took 5 steps from 5e-11 and 1e-9 to 1e-28; at 3e-10 start and a rate 3 to 10 times worse it takes 7. Reason for the 2-call tail: if the built start's error has the copy's weak-direction part (call 2's |dz| 2.2), the call leaves 1e-6 and the chord stalls as W11's first phase did.
+
+## W10 and W11 scored (ended 01:26:24 and 01:26:22 UTC, read 01:26 and written 01:27), and forecast for W12 (lane A, D 3.01053125, copy start from W10; written 01:27 UTC, after its start at 01:26:24 and after its state 0 line (4.11e-02, 01:26:52), before its call 1 ends)
+
+| row | forecast (00:47) | W10 | W11 | verdict |
+|---|---|---|---|---|
+| call 3 \|dz\| | W10 9.2e-3 (7e-3 to 1.2e-2), W11 3.3e-3 (2.5e-3 to 4.5e-3) | 1.12e-2 | 5.08e-3 | W10 hit, W11 MISS (above the range) |
+| call 3 dDelta | W10 -5.4e-12, W11 -2.0e-12 (-1e-12 to -4e-12) | -5.35e-12 | -5.38e-12 | W10 hit, W11 MISS |
+| call 3 \|F\| after | W10 5.4e-11 (2e-11 to 1.5e-10), W11 7e-12 (2e-12 to 3e-11) | 2.47e-11 | 8.07e-12 | hit, both |
+| call 3 time | 2,230 s (2,000 to 2,600) | 2,243.0 s | 2,219.3 s | hit, both |
+| call 3 end | W10 01:23:50, W11 01:24:20 (01:17 to 01:32) | 01:24:22 | 01:24:34 | hit, both |
+| last chord phase | 5 taken, 0 rejected (4 to 6) | 5 taken, 0 rejected | 4 taken, 0 rejected | hit, both (W11 below the point value) |
+| final \|F\| | 6e-28 (1e-28 to 3e-27) | 7.98e-28 | 9.46e-27 | W10 hit, W11 MISS (the 4th step ended at 9.46e-27, below the 1e-26 tol, so the run stopped) |
+| reason, Newton calls | tol, 3 | tol, 3 | tol, 3 | hit, both |
+| wall | 6,950 s (6,700 to 7,500) | 7,003 s | 6,995 s | hit, both |
+| end | W10 01:26:30, W11 01:27:00 (01:20 to 01:36) | 01:26:24 | 01:26:22 | hit, both |
+| Delta - Delta0 | W10 -3.5221e-9 (-3.5205e-9 to -3.5238e-9), W11 -3.5164e-9 (-3.5150e-9 to -3.5180e-9) | -3.522770e-9 | -3.520200e-9 | W10 hit; W11 MISS by 3.8e-12 (the 23:21 trend value -3.5209e-9 was 0.7e-12 off) |
+| walk-check diff | W10 +5.5e-12 to W8, W11 +8.6e-12 to W9 | +4.867e-12 | +4.822e-12 | W10 near, W11 MISS (the trend said 4.1e-12; bar 5e-11) |
+| walk check | yes | yes | yes | hit, both |
+
+Why the W11 rows missed: call 3's dDelta is the same -5.4e-12 at three points (W9 -5.42e-12, W10 -5.35e-12, W11 -5.38e-12), though W11 entered at 4.15e-8, a third of W10's 1.15e-7. So dDelta does not scale with the entering |F|. I scaled it. |dz| went as 0.0112 : 0.0051 for 1.15e-7 : 4.15e-8, a ratio of 2.2 for 2.8 in |F|, closer to |F|^0.8 than to |F|^0.5 or |F|^1; the k in |F| after = k |dz|^2 is 2.0e-7 (W10) and 3.1e-7 (W11).
+
+D - D0 by point (Delta - Delta0 of each stored point): n=9 -3.527637e-9, n=10 -3.525021e-9, n=11 -3.522770e-9, n=12 -3.520200e-9. Steps +2.616e-12, +2.251e-12, +2.570e-12 (mean +2.48e-12).
+
+Forecast for W12 (n=13, lane A, copy start from W10, Delta0 2.0730017800105274, same pilot and flags; lane B's W13 build runs beside it at 4 threads for its first minutes):
+
+| row | forecast |
+|---|---|
+| state 0 \|F\| | 0.0405 to 0.0410; written after the line 4.11e-02 was out, so not scored (the copy points' 0.0404 to 0.0409 trend would have said 0.0411) |
+| call 1 | \|dz\| 9.4 (9.2 to 9.7), dDelta -3.4e-5 (-3.40e-5 to -3.46e-5), \|F\| after 2.4e-4 (2.2e-4 to 2.6e-4), 2,260 s (2,100 to 2,700; the W13 build's first minutes slow it) |
+| call 2 | \|dz\| 2.2 (1.8 to 2.8), \|F\| after 1.0e-6 (3e-7 to 3e-6), 2,240 s (2,000 to 2,600) |
+| chord phase after call 2 | 1 or 2 taken, 1 rejected (0.7) |
+| call 3 | \|dz\| 8e-3 (3e-3 to 1.3e-2), dDelta -5.4e-12 (-4e-12 to -7e-12), \|F\| after 2e-11 (5e-12 to 8e-11) |
+| last chord phase | 4 or 5 taken, 0 rejected (0.8); final \|F\| below 1e-26 |
+| reason, Newton calls | tol, 3 (0.8) |
+| wall | 7,000 s (6,700 to 7,700); end 03:23 (03:15 to 03:35) |
+| Delta - Delta0 | -3.5178e-9 (-3.5170e-9 to -3.5186e-9) |
+| walk-check diff to W10 | +5.0e-12 (4.4e-12 to 5.6e-12); walk check yes (0.9) |
+
+Update to the W13 row Delta - Delta0 (written 01:27, from the n=12 point; the 01:05 row stays as written and is scored): the step trend gives W13 -3.5153e-9 (-3.5140e-9 to -3.5165e-9) and a diff to W11 of +5.0e-12; the 01:05 row's -3.510e-9 sits inside its own wide range, but the trend says it is 5e-12 high.

@@ -97,3 +97,6 @@ D 3.01059375 from the converged state of point 9; Delta0 = 6 P9 - 8 P8 + 3 P7, D
 
 W11 Delta0 (written 2026-12-14 23:29 UTC, before it starts): 2.0734916597918393628769601139032450251158283728074
 D 3.0105625 from the converged state of point 10; Delta0 = 6 P10 - 8 P9 + 3 P8, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0). Pilot: main 6e2e7554 (worktree choptuik-1153p) with --chord_from 1e-5 --chord_max 30; kernel and driver of venv-1274 as before.
+
+W12 Delta0 (written 2026-12-15 01:26 UTC, before it starts): 2.0730017800105274099176966418182542323631458631774
+D 3.01053125 from the converged state of point 11; Delta0 = 6 P11 - 8 P10 + 3 P9, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0). Pilot: main 6e2e7554 (worktree choptuik-1153p) with --chord_from 1e-5 --chord_max 30; kernel and driver of venv-1274 as before.
