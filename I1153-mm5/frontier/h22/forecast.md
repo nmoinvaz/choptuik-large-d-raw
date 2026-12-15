@@ -1621,3 +1621,52 @@ Delta - Delta0 (1e-9) by point: n=14 -3.516349, 15 -3.515966, 16 -3.517215, 17 -
 | pilot start | W18 04:38 (04:37:30 to 04:40); W19 04:39 (04:38:20 to 04:41) | 04:37:49; hit | 04:39:08; hit |
 
 2-step build state 0 abs F by point: W13 5.14e-5, W15 5.54e-5, W16 3.16e-5, W17 6.20e-5, W18 4.77e-5, W19 5.36e-5. B1 margin by point (1e-4): W16 4.4940, W17 4.4203, W18 4.3465, W19 4.2726; steps -7.37e-6, -7.38e-6, -7.39e-6.
+
+## Second W19 forecast, written 05:18:43 (W18's check read at 05:18:18; W19's state 2 and check not read)
+
+W18 (n=19) Delta - Delta0 is -3.532417e-9, 2.4e-12 below the forecast range (-3.5300e-9) written at 04:36. The steps (1e-12) n 15 to 19 are +0.383, -1.249, -2.280, -4.370, -8.552: since n=16 each step is 1.83, 1.92, 1.96 times the one before. Hypothesis: the step doubles at each point. Test on W19 (n=20): step -17.1e-12, so Delta - Delta0 -3.5495e-9 (-3.5450e-9 to -3.5540e-9), probability 0.6 (the 04:36 forecast, -3.5320e-9 with range -3.5370e-9 to -3.5280e-9, stands and is scored as written). W19's walk-check diff to W17 then is -25.6e-12 (-21e-12 to -30e-12), under the bar 5e-11. For W20 (n=21) the doubled step is -34.2e-12 and its diff to W18 is -51.3e-12, over the bar: if the hypothesis holds W20 fails its walk check (probability 0.5 given the hypothesis). No cause is claimed for the doubling.
+
+## Forecast for W20 (lane A, n 21) and W21 (lane B, n 22), written 05:20:15
+
+Written after W19's check (05:19:44) was read and before W20's or W21's gate line. W20's build (points 19, 18, 17, 16 = W18, W17, W16, W15) started 05:18:14 and its three controls had exited 1 by 05:19:32 (read at 05:19:53, so the controls row of W20 is not scored). W21's build (points 20, 19, 18, 17 = W19, W18, W17, W16) started 05:19:44.
+
+| row | W20 | W21 |
+|---|---|---|
+| controls sign, zero, keep | all rc 1 with their FAIL lines (0.95) | same |
+| B1, B2, KEEP | pass (0.9); B1 4.199e-4 (4.18e-4 to 4.21e-4) | pass (0.9); B1 4.125e-4 (4.11e-4 to 4.14e-4) |
+| state 0 abs F | 5e-5 (2.5e-5 to 1e-4) | 5e-5 (2.5e-5 to 1e-4) |
+| build wall with the controls | 130 s (110 to 250); pilot start 05:20:25 (05:19:55 to 05:22) | 130 s (110 to 250); pilot start 05:21:55 (05:21:20 to 05:24) |
+| Newton calls | 1 (0.8) | 1 (0.8) |
+| call 1 | abs dz 9e-2 (2e-2 to 3e-1), dDelta -6e-11 (-2.5e-11 to -1.5e-10), abs F after 7e-10 (1e-10 to 1e-8), 2,210 s (1,900 to 2,600) | the same |
+| chord phase | 6 taken (5 to 8), 0 rejected (0.7) | the same |
+| final abs F | 3e-27 (1e-28 to 3e-26) | the same |
+| Delta - Delta0 | -3.5510e-9 (-3.5470e-9 to -3.5550e-9) | -3.5610e-9 (-3.5550e-9 to -3.5670e-9) |
+| walk-check diff to the lane's previous point | W18: -18.6e-12 (-14.6e-12 to -22.6e-12) | W19: -19.6e-12 (-13e-12 to -26e-12) |
+| walk check yes | 0.93 | 0.93 |
+| pilot wall | 2,430 s (2,100 to 2,800); end 06:01 (05:53 to 06:10) | 2,430 s (2,100 to 2,800); end 06:02 (05:54 to 06:11) |
+
+The Delta - Delta0 rows take the step to be -9.5e-12 at n=21 and -10e-12 at n=22 (W19's was -9.03e-12 after -8.55e-12). The doubling hypothesis of 05:18 is dropped (see the W19 scoring).
+
+## W18 and W19 scored, written 05:20 (W18 read at 05:18:18, W19 at 05:19:53)
+
+| row | forecast (04:36) | W18 (n 19, lane A) | W19 (n 20, lane B) | verdict |
+|---|---|---|---|---|
+| call 1 abs dz | 6e-2 (1.5e-2 to 3e-1) | 9.37e-2 | 9.36e-2 | hit, hit |
+| call 1 dDelta | -6.5e-11 (-2.5e-11 to -1.5e-10) | -5.58e-11 | -6.56e-11 | hit, hit |
+| call 1 abs F after | 1.2e-9 (1e-10 to 1e-8) | 4.70e-10 | 9.03e-10 | hit, hit |
+| call 1 time | 2,230 s (1,900 to 2,600) | 2,200.3 s | 2,213.6 s | hit, hit |
+| Newton calls | 1 (0.8) | 1 | 1 | hit, hit |
+| chord phase | 6 taken (5 to 8), 0 rejected (0.7) | 6 taken, 0 rejected | 7 taken, 0 rejected | hit, hit |
+| final abs F | 3e-27 (1e-28 to 3e-26) | 9.88e-27 | 5.93e-28 | hit, hit |
+| Delta - Delta0 | W18 -3.5268e-9 (-3.5300e-9 to -3.5245e-9); W19 -3.5320e-9 (-3.5370e-9 to -3.5280e-9) | -3.532417e-9 | -3.541449e-9 | MISS (2.4e-12 below), MISS (4.4e-12 below) |
+| second W19 forecast (05:18:43), doubling of the step | -3.5495e-9 (-3.5450e-9 to -3.5540e-9), probability 0.6 | | -3.541449e-9 | MISS: the step was -9.03e-12 (ratio 1.06), not -17.1e-12; the doubling hypothesis is dropped |
+| walk-check diff | W18 to W16: -7.3e-12 (-10.5e-12 to -4.5e-12); W19 to W17: -9.5e-12 (-13e-12 to -6e-12) | -12.92e-12 | -17.58e-12 | MISS (2.4e-12 beyond), MISS (4.6e-12 beyond); the doubling forecast of the diff (-25.6e-12) also MISS |
+| walk check yes | 0.97 | yes | yes | hit, hit |
+| pilot wall | 2,400 s (2,100 to 2,800) | 2,424 s (04:37:49 to 05:18:13) | 2,436 s (04:39:08 to 05:19:44) | hit, hit |
+| end time | W18 05:18 (05:10 to 05:27); W19 05:19 (05:11 to 05:28) | 05:18:13 | 05:19:44 | hit, hit |
+
+Delta - Delta0 (1e-9) by point: n=14 -3.516349, 15 -3.515966, 16 -3.517215, 17 -3.519495, 18 -3.523865, 19 -3.532417, 20 -3.541449. Steps (1e-12): +0.383, -1.249, -2.280, -4.370, -8.552, -9.032; ratios from n=17 on 1.92, 1.96, 1.06. The three forecast misses of this scoring all lie on the same side: the steps were larger than I took them to be.
+
+The cubic's error in the builds (build Delta minus converged Delta, 1e-12): W16 +2.80, W17 +5.10, W18 +10.74, W19 +11.02 (W14 +0.24, 1-step). A 2-step cubic's error is 5 times the fourth difference of Delta, so the fourth difference is about 0.56, 1.0, 2.1, 2.2 (1e-12) at those points; it was 0.2 to 0.6 at n 10 to 14. It has grown by 4 times since n=17. No cause is claimed.
+
+The build's state 0 abs F did not follow it: 3.16e-5, 6.20e-5, 4.77e-5, 5.36e-5 for W16 to W19.
