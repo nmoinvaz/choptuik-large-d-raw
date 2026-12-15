@@ -2286,3 +2286,27 @@ Record: the old-style diffs +60.60e-12 and +68.06e-12 are both above the old che
 Delta0 (6 P(n-1) - 8 P(n-2) + 3 P(n-3)): W37 2.0605969175179640503440730458361974437050100364835, W38 2.0600943039697643314993288536000026300605420930402.
 
 W38 state 0 |F| 4.61e-2 (forecast 4.57e-2, range 4.0e-2 to 4.9e-2): hit. Scored 20:51:53.
+
+## Forecast for W39 (n = 40, lane B, D 3.0096875) and W40 (n = 41, lane A, D 3.00965625), and revised Delta - Delta0 rows for W37/W38, written 20:52:41, before W37/W38 end and before any W39/W40 output exists
+
+W39 builds from points 38, 37, 36, 35 and starts after W37 ends (W37 started 20:50:54, ends about 22:48:45). W40 builds from points 39, 38, 37, 36 and starts after W38 ends (started 20:51:14, ends about 22:49:00).
+
+The 18:53:51 rows for W37/W38 stand and will be scored as written (-3.3998e-9 and -3.3518e-9). They assumed steps +43 and +48e-12; n36 and n37 came in at +32.28 and +35.78 (increments +3.97, +3.49), so those rows now look high. The revised rows below take steps +39.5, +43.2, +46.9, +50.6e-12 for n38 to n41 (+3.7e-12 a point) from Delta - Delta0 = -3.445768e-9 at n37, and will be scored as a separate row.
+
+| Row | W37 (n38) revised | W38 (n39) revised | W39 (n40) | W40 (n41) |
+|---|---|---|---|---|
+| Delta - Delta0 | -3.4063e-9 (-3.4143 to -3.3983) | -3.3631e-9 (-3.3751 to -3.3511) | -3.3162e-9 (-3.3300 to -3.3020) | -3.2656e-9 (-3.2820 to -3.2490) |
+| diff to the lane's previous point (old column, record only) | +75e-12 (+65 to +85) | +83e-12 (+70 to +95) | +90e-12 (+75 to +105) | +97e-12 (+80 to +115) |
+| d6 | -0.3e-12 (-2e-12 to +2e-12) | -0.3e-12 (same) | -0.3e-12 (-3e-12 to +3e-12) | -0.3e-12 (same) |
+| BUILD | (started) | (started) | no, "control keep did not fail at KEEP: (rc 1)" (P 0.95) | same |
+| B1 margin | 2.9222e-4 (read) | 2.8460e-4 (read) | 2.770e-4 (2.755e-4 to 2.785e-4) | 2.694e-4 (2.68e-4 to 2.71e-4) |
+| pilot start after the end of the run it follows | | | 49 s (44 to 130) | 49 s (44 to 130) |
+| state 0 \|F\| | 4.59e-2 (read) | 4.61e-2 (read) | 4.62e-2 (4.0e-2 to 4.9e-2) | 4.64e-2 (4.0e-2 to 4.9e-2) |
+| Newton solves | 3 (2 to 4) | 3 (2 to 4) | 3 (2 to 4) | 3 (2 to 4) |
+| last Newton call end \|F\| | 6e-9 (5e-10 to 3e-8) | 6e-9 (same) | 6e-9 (same) | 6e-9 (same) |
+| final \|F\| | 3e-27 (3e-28 to 1e-26) | same | same | same |
+| wall | 7,050 s (5,800 to 8,000) | same | same | same |
+| walk check | yes (P 0.9) | yes (P 0.9) | yes (P 0.9) | yes (P 0.9) |
+| waited | 0 s (P 0.9) | 0 s (P 0.7) | 0 s (P 0.9) | 0 s (P 0.7) |
+
+The last Newton call's |F| has now missed or sat at the edge four times in a row (8.49e-10, 1.02e-8, 5.54e-9, 1.62e-8), so I widened the range and take the geometric middle.
