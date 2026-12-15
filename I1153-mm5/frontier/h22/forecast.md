@@ -2310,3 +2310,37 @@ The 18:53:51 rows for W37/W38 stand and will be scored as written (-3.3998e-9 an
 | waited | 0 s (P 0.9) | 0 s (P 0.7) | 0 s (P 0.9) | 0 s (P 0.7) |
 
 The last Newton call's |F| has now missed or sat at the edge four times in a row (8.49e-10, 1.02e-8, 5.54e-9, 1.62e-8), so I widened the range and take the geometric middle.
+
+## W37 and W38 scored, 22:50:36 UTC (W37 ended 22:48:55, W38 ended 22:49:22; W39 started 22:49:46, W40 started 22:50:15)
+
+Each row is scored against the 18:53:51 forecast ("orig") and, where the 22:32 forecast revised it, against that ("rev").
+
+| Row | W37 actual | W37 orig | W37 rev | W38 actual | W38 orig | W38 rev |
+|---|---|---|---|---|---|---|
+| Newton solves | 3 (calls 1, 2, 3) | hit | | 3 (calls 1, 2, 4) | hit | |
+| last Newton call end \|F\| | 3.98e-8 | MISS (above 2e-8) | MISS (above 3e-8) | 3.76e-8 | MISS | MISS |
+| final \|F\| | 9.18e-28 | | hit | 2.35e-27 | | hit |
+| wall | 7,081 s | hit | | 7,088 s | hit | |
+| Delta - Delta0 | -3.407101e-9 | in range, 7.3e-12 off the point | hit, 0.8e-12 off | -3.365797e-9 | in range, 14e-12 off | hit, 2.7e-12 off |
+| old-style diff | +74.44e-12 | in range | hit | +79.97e-12 | in range | hit |
+| d6 | +5.117e-13 | hit | in range, sign missed | -1.790e-12 | hit | in range |
+| walk check | yes | hit | | yes | hit | |
+| waited | 0 s | hit | | 0 s | hit | |
+
+The last Newton call's |F| ended above its range at W37 and W38 (3.98e-8 and 3.76e-8); the W33 to W36 values (8.49e-10, 1.02e-8, 5.54e-9, 1.62e-8) are scored in their own sections above. Both calls here ended near 4e-8, higher than those four.
+In-place fix at 22:50:46 UTC: this paragraph first said the call 'missed above its range six times in the last six calls' and then corrected itself; the count was wrong (written without re-reading the earlier scores), so both sentences were replaced by the one above.
+Steps per point: n38 +38.67e-12, n39 +41.30e-12 (increments +2.89, +2.64e-12), slower than the +3.7e-12 a point I assumed. The old-style diffs (74.44 and 79.97e-12) are above the old 50e-12 bar, as at n35 to n37; d6 stays under 2e-12.
+W39 and W40: BUILD no on both (hit, "control keep did not fail at KEEP: (rc 1)"). Pilot starts 51 s and 53 s after the run each follows (forecast 49 s, 44 to 130: hit, hit).
+The build of main 55e8acb2 (I1294-mm5) ran from 22:33:45 on the same cores. W37 and W38's walls (7,081 and 7,088 s) are 31 s and 38 s over the point forecast and inside the range; I cannot separate the build's share from the usual scatter (7,065 to 7,071 s at W35 and W36, no build).
+
+## W39 and W40 build rows and state 0 scored, 22:51:22 UTC (read after the forecast above)
+
+| Row | W39 (n40, lane B) forecast | actual | W40 (n41, lane A) forecast | actual |
+|---|---|---|---|---|
+| BUILD | no | no ("control keep did not fail at KEEP: (rc 1)"), hit | no | no, hit |
+| B1 margin | 2.770e-4 (2.755e-4 to 2.785e-4) | 2.7696e-4, hit | 2.694e-4 (2.68e-4 to 2.71e-4) | 2.6932e-4, hit |
+| pilot start after the run it follows | 49 s (44 to 130) | 51 s, hit | 49 s (44 to 130) | 53 s, hit |
+| state 0 \|F\| | 4.62e-2 (4.0e-2 to 4.9e-2) | 4.63e-2, hit | 4.64e-2 (4.0e-2 to 4.9e-2) | 4.65e-2, hit |
+
+State 0 took 30 s at W39 and 41 s at W40 (32 s at W37 and W38 before the build); the build of main 55e8acb2 was running at 4 jobs beside them.
+Delta0 of W39: 2.0595911888361539634557728998906412401150575867475. Delta0 of W40: 2.0590875713006209446338004579864048805100296832448.
