@@ -645,3 +645,33 @@ test (iv0), --hold_k 0:
 State 0 max|F| 2.673e-4 at D 3.010625 (forecast 3e-4, range 1.5e-4 to 1.5e-3: hit, 11% low). With --hold_k 60 it was 1.283e-3: 4.8 times lower; against the walk's copy (4.053e-2) 152 times lower. B1 pass (5.9552e-4, min x_xi 0.699), B2 pass (difference 2.12e-10); the plan is the same 1969 steps (the hold does not touch the march of the valley's nodes). On t5's bars: below 6e-4, so the walk builds with --hold_k 0 at M 320. P(below 6e-4) 0.80: hit.
 Where: block 7 (the valley, f1, row 280) 2.673e-4, as forecast (P 0.70); the horizon block (22) fell from 1.283e-3 to 9.575e-7, block 6 4.2e-5, the rest as in (iv) (every block but 22 is the same number as (iv)'s). hold_split: built minus W9 in m_h 4.95e-5 (4.95e-5 at |k| >= 60, 3.7e-7 below), a_h 4.0e-7. The horizon block's residual (9.6e-7) is 50 times smaller than the m_h error (4.95e-5): F does not track the unheld error 1:1 (my forecast assumed the 0.99 of the held case). Same as (iv): the other unknowns by block, built minus W9, are node 6 3.2e-5 and below, centre 5.5e-2, Delta 3.3e-12; the valley block's 2.67e-4 is 8 times node 6's error.
 Caveat for the rule: at M 320 on mm5's walk the held harmonics are smooth in D. At M 384 on our states (hold_noise_m384_loo.out) they are not, and the unheld cubic is worse than the copy there (9.2e-4 against 3.5e-4), so the choice of --hold_k follows the states' smoothness in those harmonics, which hold_noise_b4.py measures from the converged states before a build. Not tested here: what a call from this start does (the walk's W9 went 4.05e-2, 2.4e-4, 1e-6, 0 in calls 0 to 3).
+
+## Control (iii) result: Z1 whole with its own Delta at D 3.0145 (unit i1153h22v, build ended 00:53:50, 156 s of kernel; D3.0145x; read 00:54)
+
+State 0 max|F| 1.072e-1 (forecast above 3e-3 at P 0.7: hit). Block 7 (valley, f2, row 110) 1.072e-1, block 8 5.1e-2, block 6 2.9e-2, block 9 2.1e-2, horizon 1.4e-4; plan 2965 steps in the valley (Z1 2819; (i) 3047). Against (i) (Z1 with the cubic's Delta0, 1.019e-1): Delta's 3.5e-3 offset adds 5% to the max. The copy's error is the D-dependence of the unknowns (first order in d), not Delta. The four builds from the same Z1 (3.01475f, d 0.25e-3) and D 3.0145:
+| build | state 0 max\|F\| | block of the max | valley steps |
+|---|---|---|---|
+| copy, own Delta (iii) | 1.072e-1 | 7 | 2965 |
+| copy, cubic's Delta (i) | 1.019e-1 | 7 | 3047 |
+| secant (ii) | 6.046e-3 | 6 | 3168 |
+| cubic, 3.0145f | 1.092e-3 | 22 (5, 6 at 1.06e-3) | 3295 |
+Each order cuts the max by 17 and 5.5. The max sits in the valley's block in the copies, in the block before it in the secant (segment 5, whose plan is Z1's), and in the horizon and segment 4 and 5 in the cubic. Reading, not tested: the error is the unknowns' smooth D-dependence (a Taylor series in d with the valley amplifying it), which each order removes one term of. The plan plays no part (plan test: 4e-17).
+
+## D 3.0145f call 2 of 6 (ended 00:54:27, 4121 s after 23:44:25, t_call 4120.7; read 00:55)
+
+lam 1, |F| 3.988e-4 -> 4.299e-7 (cut 928), Delta 2.1316860002269396 (dDelta +1.1148e-6 from call 1; from state 0 -1.75e-9), 13 directions removed (sigma 5.3e-11, 1.4e-12, 1.4e-12, 1.9e-14, 1.9e-14, 1.1e-16, 1.0e-16, 2.1e-17, 4.6e-18, 3.0e-18, 7.1e-19, 5.4e-19, 7.3e-20), 11 kept with Delta content (3.2e-9 down to 6.3e-11 and four more with the 1e150 sentinel: pairs from the solve), max|dz| 1.114e+2 (dz_full) -> 1.348e-1, 3295 tilted steps, margin 5.835e-4, end rel 7.5e-9, RSS 3240 MB.
+Stop rule: lam 1 (a full step), dz_full 111.4: not a stop (the rule wants lam <= 1/8). h22_stop_rule.py --real prints "call 2: lam 1.0 dz_full 111.4 dz 0.1348 -> go on". The watcher i1153h22stop7 stays.
+M 320 row: the 21-node row 2.1316864635191638; M 384 - M 320 = -4.63e-7 (bar 5e-6), at |F| 4.3e-7, not yet converged (provisional).
+Scoring against the 23:45 forecast:
+| quantity | forecast | result | |
+|---|---|---|---|
+| lam | 1 at P 0.50 | 1 | hit |
+| \|F\| after | 1.5e-4 (2e-5 to 3.5e-4) | 4.30e-7 | MISS, 47 below the range's low end |
+| cut over 10 | P 0.25 | 928 | hit (the unlikely side) |
+| removed / kept | 10 (7-16) / 14 (8-17) | 13 / 11 | hit, hit |
+| max\|dz\| full -> after | 15 (1-200) -> 0.8 (0.05-5) | 111 -> 0.135 | in range, centre missed 7 and 6 times |
+| Delta change | -3e-7 (|change| 1e-8 to 2e-6) | +1.115e-6 | magnitude in range, sign wrong |
+| call end | 00:45 (00:43-00:48) | 00:54:27 | MISS: 4121 s against call 1's 3629 (my side jobs shared the machine) |
+The Newton step with 13 directions removed worked at |dz| 0.135: the cut came after the quadratic regime started (call 1's cut 2.7 at dz 2.14, call 2's 928 at dz 0.135). The old 3.0150 point (junk 16) went 8.8e-7 -> 2.2e-10 -> 3.2e-11, linear from call 2 on.
+
+Call 3 forecast (written 00:56, before any line of it; call 3 started 00:54:27, no side job running except what t5 orders): ends 01:56 +-0:08 (3600-3700 s alone, call 1 was 3629 s); lam 1 at P 0.85; |F| after 1e-10 (1e-11 to 1e-8), below 1e-9 P 0.65, below 1e-12 P 0.03; removed 13 (11-16); dz_full 100 (20-300) -> 0.05 (0.002-0.3); |dDelta| 1e-9 (1e-12 to 1e-7); the stop rule fires P 0.05; the run ends by call 6 with |F| below 1e-11 P 0.5.
