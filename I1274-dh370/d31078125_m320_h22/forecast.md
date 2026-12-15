@@ -40,3 +40,10 @@ Rate: lam rose 4.764e-3 from 3.01090625 to 3.010875 (D step 3.125e-5); lam(D) ri
 ## Restart (2026-12-15 03:51 UTC)
 
 The first start (03:07, checks read 1.404e-27, 1.415e-27, 2.314e-4) was stopped at 03:15 for two benchmarks (README). The restart's checks read the same (1.404e-27, 1.415e-27, 2.314e-4; rule go 03:52:46), so the table above stands, with the main run started at 03:52:46: the end of the run is forecast at 17:55 UTC 2026-12-15 (14 h, range 40,000 to 62,000 s: 15:00 to 21:00).
+
+## Scored: Newton step 1 (read 06:04 UTC; run.log, gate.out; gate passes)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 1: max abs F after | 1e-27 (2e-28 to 5e-27) | 4.380e-28 (from 1.415e-27), dDelta +3.319e-31 | in range |
+| Newton seconds, step 1 | 7,900 (6,500 to 9,500) | 7870 (1.381 s per plan step at 5700) | hit |
