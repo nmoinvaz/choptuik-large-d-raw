@@ -754,3 +754,11 @@ Call 5 forecast (started 06:35:47, before its state line):
 | stop rule fires | P 0.08 | |
 | M384 - M320 Delta within 5e-6 | P 0.98 | |
 | run ends by call 6 with \|F\| below 1e-11 | P 0.8 | was 0.3 |
+
+## 15 Dec 06:39 UTC: (c) changed to (a) by t5 (hc m360); the pilot's own timeout
+
+t5 ordered the gamma job paused while the pilot runs. Done 06:38:59 UTC: SIGSTOP of rii.py pid 2755000 only (one process, 49 threads, no worker processes, all 49 threads in state T; the timeout and time wrappers run on). Resume: unit resume-h22-1274-dh610 waits for the pilot's python (pid 2724561) to exit, for any reason, and sends SIGCONT at once, then checks thread states and CPU (stamps.log of the gamma folder).
+
+Gamma job's caps checked first: `timeout 48h` on rii.py (pid started 01:31:20, so it ends 01:31 on 17 Dec); the gate unit has ended itself; the chain and stamps units have no limit; rii.py's time.time() calls only log. Room: more than 24 h after the latest end in the forecast (22:00 on 15 Dec), so a pause of 2.5 h is safe.
+
+THE PILOT'S CAP: the pilot runs under `timeout 36000` (run_h22e7.sh), started 22:42:06 on 14 Dec, so it is killed at 08:42:06 UTC 15 Dec. Under (c) call 5 (forecast end 10:10) would have been killed with no state 5. With the pause, call 5 ends about 07:55 (07:40 to 08:20), inside the cap. Call 6 cannot end inside it (07:55 plus 75 to 82 min is 09:10 to 09:17), so the cap kills a call 6 in progress at 08:42, and the last state stands at state 5. If |F| after call 5 is not below tol 1e-12, call 6 needs a restart from the state-5 checkpoint under a longer cap: t5 to say.
