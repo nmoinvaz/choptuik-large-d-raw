@@ -825,3 +825,26 @@ Unit i1153h22k from 07:49:51: controls sign (07:51:31) and zero (07:52:36) both 
 | calls, floor, stop rule, call ends, M change | | not reached | not scored |
 
 State 0's residual by block: block 6 holds 0.890 of |F|_2^2 (max 1.784e-02), block 5 0.076 (3.25e-03), block 22 0.019 (1.715e-03). At 3.0145f the build's |F|_2^2 was spread over blocks 22 (0.312), 6 (0.313) and 5 (0.251) at max 1.09e-03. The start is 16 times higher than 3.0145f's. No flag was changed: the order's `--start_max 1e-2` stands until t5 answers. Next D is not mine to choose.
+
+## D 3.01425f second start, forecast (08:05 UTC 15 Dec, before the start; t5's m367, option (a))
+
+t5's order: same recipe and folder D3.01425f, the existing build `h301425fqs_D3.014250_M384.npz` (no rebuild), `--start_max 5e-2 --it_max 8`, stop rule and cap 100000 s unchanged (`SMAX=5e-2 ITMAX=8`). The end gate replaces the state-5 unit: after each state k >= 5 with |F| < 1e-9 and |dDelta| <= 4.6e-9, SIGTERM the pilot once call k+1 starts, copy the checkpoint to `*_state<k>.npz`, write `stopped.json`. A stop-rule end, or a call 2 that cuts |F| by less than 3, stops the run and is reported (the next try is D 3.014375).
+
+Inputs: state 0 |F| 1.784e-2, 16 times 3.0145f's. 3.0145f's calls 1 to 4 were all lam 1, cuts 2.7, 930, 24, 480, then floor 2.4e-11 at state 5 (call 5 lam 1/8); 3.01475f's cuts 5.5, 13.6, 11.7, 66 (lam 1 to call 4). Alone a call is 3.2 to 4.1 ks; beside gamma 7.2 to 12.8 ks (speed 0.32 to 0.41). The gamma factor ends about 14:35 alone, about 19:30 beside the pilot.
+
+| quantity | forecast | range |
+|---|---|---|
+| start | about 08:20, after the gate checks | |
+| calls to \|F\| below 1e-9 | 4 | 3 to 6; P 0.85 by call 8 |
+| call 1 cut / call 2 cut | 5 / 100 | call 1 2 to 30; call 2 below 3 (t5's stop): P 0.07 |
+| \|F\| floor | 3e-11 | 2e-11 to 6e-11; tol 1e-12 reached P 0.03 |
+| state the end gate picks | 5: P 0.6; 6: 0.15; 7: 0.05; none by 7: 0.2 | none: the pilot ends itself by it_max 8, floor rule or stop rule |
+| stop rule ends it before the floor | P 0.2 | needs lam <= 1/8 at a call 2 to 4 with dz_full > 10 (all of 3.0145f's were above 10); at a state >= 5 P 0.3 more (3.0145f's call 5) |
+| call ends (UTC) | 1: 11:25, 2: 14:30, 3: 17:35, 4: 20:05, 5: 21:10 | calls 1 to 3 shared at 3.0 h each; gamma ends about 20:00 |
+| end (gate SIGTERM after call 6 starts) | 21:10 | 19:30 to 03:00 on 16 Dec; cap 100000 s ends the pilot at 12:10 on 16 Dec |
+| M384 - M320 change | -4.9e-7 | -4.5e-7 to -5.6e-7; 0.10 of the 5e-6 bar; P 0.98 within |
+| M 384 Delta | 2.1281835 | M 320 reference 2.1281839603 (quartic fit, +-5e-9) |
+
+Started 08:07:01 (unit i1153h22k with `SMAX=5e-2 ITMAX=8`, the existing build; the refused start's files are in `D3.01425f/start_refused`); pilot start 08:08:03, state 0 read 08:11:02 (|F| 1.78e-02, 150 s), call 1 began 08:11:02. Units: `i1153h22stop8` (stop rule, call >= 2, lam <= 1/8, dz_full > 10) and `term-h22-d301425f` (`end_gate.py`, pilot pid 2821597, the python and not the timeout wrapper).
+
+End gate checks before the start (08:06 UTC): `end_gate.py --replay` on the 3.0145f jsonl picks state 5 (|F| 2.446e-11, dDelta -3.233e-12; state 4 does not count, k < 5). Controls: gate 1e-13 picks no state; |F| bar 1e-13 picks no state. On the 3.01475f jsonl it picks state 5 (dDelta +6.7e-13). Selftest 8 cases pass; each mutation (no |F| bar, no gate, from 1, no call 2 check, call 2 bar halved) exits 1. Live path on a fake pilot with the real state-5 checkpoint: waits for the pilot python only, sees the log line of call 6, checks the checkpoint is state 5, copies it, SIGTERMs, the copy equals the checkpoint after the end, `stopped.json` has exactly D "3.01425", M 384, reason "sigterm", junk_sigma_floor 1e-12, states = the jsonl's name. Call 2 check on a planted jsonl (cut 2) stopped a test unit (rc 3). The gate leaves a pilot that ends by itself alone.

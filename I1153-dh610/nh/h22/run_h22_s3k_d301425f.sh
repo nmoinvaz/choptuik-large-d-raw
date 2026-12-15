@@ -2,7 +2,7 @@
 # #1153 h22, D 3.01425 on the half-node chart (t5's hc m366, 15 Dec 2026): built from the 3.0145f state 5 (z1), the 3.01475f floor state (z2), the 3.0150 floor
 # state (z3) and the node_half'd 3.0155 (z4), and solved at window 24 with the flags of run_h22_s3i_from475f.sh (the recipe shifted down one point), beside the
 # gamma job of #1274 with no pause. Only the cap differs: 100000 s, since a call takes 10500 to 12800 s while gamma's factor runs. Output in D3.01425f.
-# systemd-run --user --unit=i1153h22k bash run_h22_s3k_d301425f.sh
+# systemd-run --user --unit=i1153h22k bash run_h22_s3k_d301425f.sh   (SMAX and ITMAX override --start_max and --it_max; a finished start is reused)
 set -u
 LIVE=$HOME/Source/choptuik-large-d-raw
 S=$LIVE/I1153-dh610/nh
@@ -15,6 +15,8 @@ D=${D:-3.01425}
 EDGE=${EDGE:-8}
 W=${W:-24}
 CAP=${CAP:-100000}
+SMAX=${SMAX:-1e-2}
+ITMAX=${ITMAX:-6}
 P=$H/D${D}f
 t=h${D//./}f
 log() { echo "$(date -u '+%F %T') UTC $*" >> $H/run.out; }
@@ -56,9 +58,9 @@ fi
 [ -e "${START[0]}" ] || { log "D $D: no start state: stop"; exit 6; }
 nice -n 10 $PY -u $S/cont384/blockF.py ${START[0]} --threads 10 --out $P/blockF_$D.md > $H/logs/blockF_${D}f.out 2>&1
 log "D $D blockF rc $?"
-log "D $D pilot start, junk $W, junk_edge $EDGE, timeout $CAP s"
+log "D $D pilot start, junk $W, junk_edge $EDGE, start_max $SMAX, it_max $ITMAX, timeout $CAP s"
 PYTHONPATH=$OV timeout $CAP nice -n 10 $PY -u $PILOT ${START[0]} $P --tag cj${D//./}fh22 \
-  --threads 10 --start_max 1e-2 --tol 1e-12 --floor_cut 10 --junk $W --junk_edge $EDGE --it_max 6 --junk_sigma_floor $FLOOR >> $H/logs/${D}f.out 2>&1
+  --threads 10 --start_max $SMAX --tol 1e-12 --floor_cut 10 --junk $W --junk_edge $EDGE --it_max $ITMAX --junk_sigma_floor $FLOOR >> $H/logs/${D}f.out 2>&1
 log "D $D pilot end rc $?"
 JL=($P/cj${D//./}fh22_D*_M384.jsonl)
 [ -e "${JL[0]}" ] || { log "D $D: no jsonl"; exit 7; }
