@@ -1182,3 +1182,38 @@ The forecasts of 23:21 stand. W8's call 5 shows what the machine does with one l
 Two lanes at 10 threads each on 18 cores: a call takes 2,227 and 2,238 s, against 2,411 s for W8's call 1 on 8 threads beside W9 and 1,975 to 2,020 s for W9's calls on 10 threads beside lane A's 8. The call 1 entering values (|F| 4.07e-2 and 4.09e-2, |dz| 9.42 and 9.47, dDelta -3.41e-5 and -3.45e-5) are within 1.5% of W8's (4.04e-2, 9.32, -3.35e-5).
 
 Forecast for call 2 (both points): |dz| 2.2 (1.8 to 2.8; W8 2.17), dDelta +3.4e-5 (+3.3e-5 to +3.6e-5; W8 +3.35e-5, same size as call 1 with the opposite sign), |F| after 9.5e-7 (3e-7 to 3e-6; the 23:21 forecast stands), time 2,250 s (2,000 to 2,600), W10 ends about 00:45 (00:40 to 00:52), W11 about 00:46 (00:41 to 00:52). Then the first chord phase: 1 step taken, 1 rejected (0.55; the 23:21 forecast stands).
+
+## W10 and W11 call 2 and first chord phase (read 2026-12-15 00:47 UTC; W10 call 2 00:07:44 to 00:45:22, chord to 00:46:04; W11 call 2 00:08:02 to 00:45:38, chord to 00:46:35) and forecast for call 3 and the last chord phase (written 2026-12-15 00:47 UTC, before call 3 ends; W10's call started 00:46:31, W11's 00:47:08)
+
+| row | forecast | W10 | W11 | verdict |
+|---|---|---|---|---|
+| call 2 \|dz\| | 2.2 (1.8 to 2.8) | 2.22 | 2.25 | hit, both |
+| call 2 dDelta | +3.4e-5 (+3.3e-5 to +3.6e-5) | +3.41e-5 | +3.45e-5 | hit, both |
+| call 2 \|F\| after | 9.5e-7 (3e-7 to 3e-6) | 9.85e-7 | 1.01e-6 | hit, both |
+| call 2 time | 2,250 s (2,000 to 2,600) | 2,230.2 s | 2,228.9 s | hit, both |
+| call 2 end | W10 about 00:45, W11 about 00:46 | 00:45:22 | 00:45:38 | hit, both |
+| first chord phase | 1 taken, 1 rejected (0.55) | 1 taken, 1 rejected | 2 taken, 1 rejected | W10 hit, W11 MISS |
+
+Chord steps: W10 9.85e-7 to 1.15e-7 taken, to 7.32e-8 rejected (0.64 of the last |F|, the 0.5 test); W11 1.01e-6 to 1.04e-7, to 4.15e-8 taken (0.40), to 2.52e-8 rejected (0.61). W9's was 9.60e-7 to 1.15e-7 taken, to 6.71e-8 rejected (0.58). State 3 enters call 3 at |F| 1.15e-7 (W10, the same as W9's) and 4.15e-8 (W11). The ratios of 0.58 to 0.64 sit just above the 0.5 bar in all three points.
+
+Correction to the 23:21 table: its "ends about 01:40" came from a start at 23:41, not the real 23:29:41 and 23:29:48. With a wall of 7,000 s the end is 01:26. The wall row (7,000 s, 6,200 to 9,500) is the one that is scored; the "01:40" row is withdrawn and replaced below.
+
+Forecast for call 3 (log "Newton call 4"; W9's was |dz| 9.19e-3, dDelta -5.42e-12, |F| after 5.39e-11 from the same entering |F|; |F| after = k |dz|^2 with k 6.4e-7 in W9, 2.9e-7 in W8; |dz| and dDelta scale with the entering |F|):
+
+| row | W10 (enters 1.15e-7) | W11 (enters 4.15e-8) |
+|---|---|---|
+| call 3 \|dz\| | 9.2e-3 (7e-3 to 1.2e-2) | 3.3e-3 (2.5e-3 to 4.5e-3) |
+| call 3 dDelta | -5.4e-12 (-3e-12 to -9e-12) | -2.0e-12 (-1e-12 to -4e-12) |
+| call 3 \|F\| after | 5.4e-11 (2e-11 to 1.5e-10) | 7e-12 (2e-12 to 3e-11) |
+| call 3 time | 2,230 s (2,000 to 2,600) | 2,230 s (2,000 to 2,600) |
+| call 3 end | 01:23:50 (01:17 to 01:32) | 01:24:20 (01:17 to 01:32) |
+| last chord phase | 5 taken, 0 rejected (4 to 6 taken) | 5 taken, 0 rejected (4 to 6 taken) |
+| final \|F\| | 6e-28 (1e-28 to 3e-27) | 6e-28 (1e-28 to 3e-27) |
+| reason, Newton calls | tol, 3 (0.8) | tol, 3 (0.8) |
+| wall | 6,950 s (6,700 to 7,500) | 6,950 s (6,700 to 7,500) |
+| end | 01:26:30 (01:20 to 01:36) | 01:27:00 (01:20 to 01:36) |
+| Delta - Delta0 | -3.5221e-9 (-3.5205e-9 to -3.5238e-9) | -3.5164e-9 (-3.5150e-9 to -3.5180e-9) |
+| walk-check diff | to W8 +5.5e-12 | to W9 +8.6e-12 |
+| walk check | yes (0.9) | yes (0.9) |
+
+The Delta - Delta0 row is updated with the state 3 line (written after it, before the end): state 3 sits at -3.518513e-9 (W10) and -3.515131e-9 (W11) from the respective Delta0, and W9 moved by -3.6e-12 (-3.14e-5 times its entering |F|) from state 3 to its end, so W10 -3.5185e-9 - 3.6e-12 and W11 -3.5151e-9 - 1.3e-12 (0.361 times). The 23:21 values (W10 -3.5228e-9, W11 -3.5209e-9, from the trend of the earlier points) are scored against the finals too. They differ from the update by 0.7e-12 (W10) and 4.5e-12 (W11): if W11 lands near -3.5164e-9, its Delta - Delta0 breaks the fall of the steps by about 0.85e-12 per point.
