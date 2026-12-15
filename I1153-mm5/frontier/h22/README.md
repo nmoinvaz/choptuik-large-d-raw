@@ -100,3 +100,6 @@ D 3.0105625 from the converged state of point 10; Delta0 = 6 P10 - 8 P9 + 3 P8, 
 
 W12 Delta0 (written 2026-12-15 01:26 UTC, before it starts): 2.0730017800105274099176966418182542323631458631774
 D 3.01053125 from the converged state of point 11; Delta0 = 6 P11 - 8 P10 + 3 P9, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0). Pilot: main 6e2e7554 (worktree choptuik-1153p) with --chord_from 1e-5 --chord_max 30; kernel and driver of venv-1274 as before.
+
+W13 Delta0 (written 2026-12-15 01:28 UTC, before it starts): 2.0725114215921239684665088869298092201128295140687
+D 3.0105, the walk check's parabola 6 P12 - 8 P11 + 3 P10, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0). Start: built start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W13/build/nh3105h22wbs_D3.0105_M320.npz. Pilot: main 6e2e7554 (worktree choptuik-1153p) with --chord_from 1e-5 --chord_max 30; kernel and driver of venv-1274 as before.

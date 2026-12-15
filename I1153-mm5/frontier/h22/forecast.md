@@ -1276,3 +1276,59 @@ Forecast for W12 (n=13, lane A, copy start from W10, Delta0 2.0730017800105274, 
 | walk-check diff to W10 | +5.0e-12 (4.4e-12 to 5.6e-12); walk check yes (0.9) |
 
 Update to the W13 row Delta - Delta0 (written 01:27, from the n=12 point; the 01:05 row stays as written and is scored): the step trend gives W13 -3.5153e-9 (-3.5140e-9 to -3.5165e-9) and a diff to W11 of +5.0e-12; the 01:05 row's -3.510e-9 sits inside its own wide range, but the trend says it is 5e-12 high.
+
+## Rehearsal (W10 build) and the W13 build scored (read 01:29 UTC)
+
+| row | forecast (01:05) | rehearsal W10 | W13 | verdict |
+|---|---|---|---|---|
+| controls | both exit 1 with B1: FAIL (0.93 to 0.95) | rc 1, rc 1, each with 1 B1: FAIL line | rc 1, rc 1, each with 1 B1: FAIL line | hit, both |
+| B1, B2 | pass (0.9) | B1 5.947e-4, B2 diff 3.69e-11 | B1 5.928e-4, B2 diff 3.55e-10 | hit, both |
+| state 0 max\|F\| | 3e-4 (1.5e-4 to 1.5e-3), below 1e-3 at 0.8, below 6e-4 at 0.6 | 2.921e-4 | 3.417e-4 (pilot 3.42e-4) | hit, both |
+| build wall | rehearsal 6 min for the three runs at 1 thread (3 to 12); W13 150 s (90 to 360) at 4 threads | 5 min 28 s (01:07:07 to 01:12:35; build 255 s) | 104 s build, 136 s with the controls | hit, both |
+
+Built vs converged W10 (max|dz|, 2-norm, |dDelta|; the forecast's block split is not reproduced): run by rehearse_cmp.py right after this note, with W8's converged npz as the copy start.
+Rehearsal deviation: the first rehearsal run (01:05:44) died at the build step because I edited build_start.sh while its bash was reading it (syntax error at line 30); the controls of that run had passed (rc 1, rc 1). Rerun at 01:07:07; the first run's output is rehearse_first_run.out. No script is edited while it runs from now on.
+rehearse_cmp.py (01:30): built W10 start vs converged W10: max|dz| 4.776e-2 over all unknowns (forecast: centre block 5e-2, 1e-2 to 2e-1; hit, but over all unknowns, not the block), 2-norm 1.925e-1, |dDelta| 2.763e-12 (forecast 5e-12, 1e-12 to 5e-11; hit). The copy start (W8's converged state): max|dz| 9.043, |dDelta| 9.774e-4 (dh610's W9 copy: 9.0 and 9.8e-4).
+
+## W12 call 1 scored, W13 call 1 scored, and forecast for W13's chord phase and the rest (written 02:05 UTC; W13's call 1 ended 02:04:33, and "chord 0: 6.98e-8 -> 1.03e-9 taken" at 02:05:08 was already out when this was written, so that step is not forecast; the rows below it are)
+
+| row | forecast | W12 | W13 | verdict |
+|---|---|---|---|---|
+| call 1 \|dz\| | W12 9.4 (9.2 to 9.7); W13 3e-2 (5e-3 to 3e-1) | 9.515 | 0.755 | W12 hit; W13 MISS (2.5x above the range) |
+| call 1 dDelta | W12 -3.40e-5 to -3.46e-5; W13 3e-12 in magnitude (1e-13 to 1e-10) | -3.480e-5 | +3.031e-9 | W12 MISS (the per-point step -3.4e-7 was not extrapolated); W13 MISS (1000x) |
+| call 1 \|F\| after | W12 2.4e-4 (2.2e-4 to 2.6e-4); W13 4e-10 (5e-11 to 5e-8) | 2.437e-4 | 6.98e-8 | W12 hit; W13 MISS (1.4x above the range) |
+| call 1 time | W12 2,260 s (2,100 to 2,700); W13 2,230 s (2,000 to 2,600) | 2,147.4 s | 2,072.2 s | hit, both |
+| W13 state 0 \|F\| in the pilot | 3e-4 | | 3.42e-4 | hit |
+
+What call 1 did: the built start's Delta was 2.0725114180732, the parabola's 2.0725114215921 (-3.519e-9). Call 1 moved Delta by +3.03e-9, to -4.88e-10 from the parabola's. The trend of the converged points puts the answer at -3.515e-9, so Delta has to come back by about -3.03e-9: the same pattern as the copy path (call 1 dDelta -3.412e-5 and call 2 +3.413e-5, a cancelling pair along a weak direction), 1e-5 of the size in |dz| terms (0.755 against 9.4) and 1e-4 in Delta (3.0e-9 against 3.4e-5).
+
+Forecast for the rest of W13 (Delta of state 1 minus the parabola's: -4.878e-10):
+
+| row | forecast |
+|---|---|
+| chord phase after call 1 | 3 taken in all (2 to 5), 1 rejected (0.6); ends at |F| 1e-10 (1e-11 to 1e-9) |
+| Newton call 2 needed | yes (0.9) |
+| call 2 dDelta | -3.0e-9 (-2.9e-9 to -3.1e-9), undoing call 1's +3.03e-9 |
+| call 2 \|dz\| | 0.2 (0.03 to 0.8) |
+| call 2 \|F\| after | 8e-9 (3e-10 to 2e-7) |
+| Newton calls to the end | 2 at P 0.6, 3 at P 0.35, 4 or more 0.05 |
+| last chord phase | 7 taken (4 to 12), final |F| below 1e-26 |
+| wall, build start to pilot end | 2 calls 4,700 s (4,400 to 5,200); 3 calls 6,900 s (6,600 to 7,500) |
+| Delta - Delta0 | -3.5153e-9 (-3.5140e-9 to -3.5165e-9); diff to W11 +5.0e-12 (4e-12 to 6e-12); walk check yes (0.85), since the unconverged Delta is the one number that can break the 5e-11 bar if the run stops early |
+
+## W13 scored (converged 02:07:43 UTC, written 02:09)
+
+| row | forecast (01:05; 02:05 for the chord rows) | actual | verdict |
+|---|---|---|---|
+| chord phase after call 1 | 3 taken (2 to 5), 1 rejected (0.6) (02:05, after chord 0 was out) | 7 taken, 0 rejected (6.98e-8, 1.03e-9, 1.67e-13, 2.92e-16, 4.07e-19, 7.16e-22, 1.94e-24, 2.42e-27) | MISS (the 01:05 forecast said 7 taken, 0 rejected: hit) |
+| Newton call 2 needed | yes (0.9) | no, tol after the chord | MISS (the 01:05 forecast, 1 call at P 0.6: hit) |
+| last chord phase | 7 taken (4 to 12), final \|F\| below 1e-26 (02:05) | the same 7 steps | hit |
+| final \|F\| | 6e-28 (1e-28 to 3e-27) | 2.42e-27 | hit |
+| Newton calls | 1 at P 0.6 | 1 | hit |
+| wall, build start to pilot end | 1 call 2,650 s (2,350 to 3,100) | 136 s build + 2,339 s pilot = 2,475 s | hit |
+| Delta - Delta0 | -3.510e-9 (-3.495e-9 to -3.530e-9) at 01:05; -3.5153e-9 at 01:27 | +8.587e-10 | MISS (4.4e-9 off) |
+| walk-check diff to W11 | +6e-12 (bar 5e-11) | +4.379e-9 | MISS |
+| walk check | yes (0.85) | no | MISS |
+
+What was wrong in the 02:05 reading: call 1's +3.03e-9 in Delta was taken for a weak-direction overshoot that call 2 would undo, as in the copy path (call 1 dDelta -3.412e-5, call 2 +3.413e-5). It was the move to the built chart's own Delta: start -3.519e-9 from the parabola's Delta0 (on trend), call 1 +3.031e-9, chord +1.347e-9, end +8.587e-10, 4.379e-9 above the walk's trend. Not tested why. The candidate cause is the discretization: the built start runs 2081 tilted steps (the build's plan, margin 5.928e-4) where W10, W11 and W12 run F's stored 2431 (margin 4.8e-4 to 4.9e-4); the converged W13's own plan would have 1621. Nothing in march_rn.py --build keeps Z1's h or plan (options: --eps0, --kmax, --hmax, --margin_min, ...), so the test needs a code change; asked t5 at 02:08.
+Speed: the built start took 2,475 s against about 7,000 s for the copy path (W10 7,003 s, W11 6,995 s), 2.8 times faster, for a Delta that is off the walk by 4.4e-9.
