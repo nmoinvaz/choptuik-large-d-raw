@@ -1,0 +1,16 @@
+run          solves  conv   seconds  newton  trials  taken  chord s
+base r1          10    10     362.6      25       0      0      0.0
+base r2          10    10     368.0      25       0      0      0.0
+fixedT r1        10    10     279.5      15      28     28      8.5
+fixedT r2        10    10     282.7      15      28     28      8.4
+adaptiveT r1     10    10     259.2      13      35     33      9.3
+adaptiveT r2     10    10     259.0      13      35     33      9.3
+
+rep 1: fixedT/base seconds 0.771, Newton calls 15 vs 25
+rep 1: adaptiveT/base seconds 0.715, Newton calls 13 vs 25
+rep 2: fixedT/base seconds 0.768, Newton calls 15 vs 25
+rep 2: adaptiveT/base seconds 0.704, Newton calls 13 vs 25
+
+largest relative difference of a (D, M)'s Delta from base r1's: 1.49e-30 (bar 1e-26)
+largest relative difference of a first pass's Delta (|F| <= 1e-14) from base r1's: 5.69e-30
+PASS

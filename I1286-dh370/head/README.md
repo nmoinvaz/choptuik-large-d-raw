@@ -14,3 +14,10 @@ Run: `HP=~/Source/choptuik-1286h/hp PY=~/Source/venv-1274n/bin/python SCR=~/Sour
 Forecast (before the run): the six runs take about 6 min each at the old head (6.0 to 6.6 min), so 38 min in all (30 to 45). The new first
 pass should leave fewer Newton calls for adaptiveT than 17 and a gain at most 0.9 in both reps (P 0.75; the old head's 0.880 and 0.905 are
 the baseline, adaptive's rep-2 miss was 0.005); Delta agreement at each value passes (P 0.85, t5's v2 on the Mac gave 5.4e-31).
+
+## Result (2026-12-15, run 03:15:32 to 03:48:51 UTC, all six rc 0, 33 min; states in `~/Source/i1286h-scratch`, not kept)
+
+`summary.py` v2 exits 0 (PASS), see `summary.txt`. Seconds: base 362.6 / 368.0, fixedT 279.5 / 282.7, adaptiveT 259.2 / 259.0; Newton calls 25, 15, 13.
+adaptiveT/base 0.715 and 0.704 (bar 0.9), fixedT/base 0.771 and 0.768; chord trials adaptiveT 35 (33 taken), fixedT 28.
+Largest relative Delta difference from base r1's at a (D, M)'s value 1.49e-30 (bar 1e-26); of a first pass's Delta (|F| <= 1e-14) 5.69e-30.
+Forecast: 38 min and P 0.75 for the bars: run time 33 min (in range), the bars pass, calls 13 (fewer than 17), gain 0.70 to 0.72 (better than the 0.9 bar).
