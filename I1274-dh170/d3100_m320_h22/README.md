@@ -1,0 +1,22 @@
+# I1274-dh170/d3100_m320_h22: gamma at D 3.01, M 320, by residual inverse iteration (rii.py) on mm5's 22-node walk state W29 (#1153 h22)
+
+Machine: dh170 (i7-7700, 4 cores / 8 threads, 32 GB). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1274
+Order: t5 (nathans-macbook-air-m5-3/t5), hc 15:25 UTC 15 Dec 2026: gamma at D 3.01, the walk's 3.010 mark, on mm5's 22-node state W29, 27 steps below the table's lowest
+reading (3.01084375), while macm3, dh370 and dh610 read D 3.01075 to 3.0108125. The recipe is `../d3109375_m320_h22/`'s (chain.sh with F, Z, SG, TH and the --save name changed; `rule.py` unchanged, cmp;
+`watch_newton.sh` with its paths changed), the same checks and stop rules (a failed check, or the control passing, stops before the main run; a Newton step above 1e-26 stops before the factor), **8 threads**
+(the machine is idle; the last factor took 46,288 s at 4 threads), sigma 8.9176 (t5: a quadratic in (ln(D-3), ln lam) over the lowest 6 M 320 readings gives 8.91777; degree 2 and 3 over
+the lowest 5 to 10 readings give 8.9175 to 8.9178, one outlier 8.9189). Written 2026-12-15 15:13 UTC, before any check line; `forecast.md` at the same time.
+
+## Input
+
+`I1153-mm5/frontier/h22/W29/nh31h22w_D3.0100_M320.npz` at raw a8f338569 (extracted by `git show a8f338569:` after a fetch; kept out of this folder as `~/Source/i1274-scratch/in_W29_3100h22.npz`).
+
+- sha256 f397a82edd93b53d2b81c6ade0bc4976dca4c084d61b358c081255fa0bc914f0 (1016274 bytes)
+- D 3.01, M 320, tilted chart (A 0.00145, kappa 5.5), 22 nodes, 2431 tilted steps (the plan the state was solved on; its own plan has 2057), converged at 5 Newton calls, |F| 5.485e-27.
+- Delta 2.0645998659857332494488082943608390899884169593752.
+
+## Tool and settings
+
+`hp/i1274/rii.py` from the worktree `choptuik-m937` (main 937cee01c), venv `venv-m937`, `nice -n 10`, `timeout 60h`, 8 threads.
+Checks, each `--tilt --check_only --sigma 0`: `plain`, `stored` (`--plan stored`), `control` (`--mutate=chart --plan stored`), then `rule.py`. Main run: `--tilt --storage block --plan stored --sigma 8.9176
+--threads 8 --tol 1e-15 --max_it 16 --newton 2 --compare --save d3100_m320_h22_newton.npz`.
