@@ -32,3 +32,15 @@ Input W29: D 3.01, M 320, 22 nodes, 2431 tilted steps (own plan 2057), converged
 | end of the run | about 05:57 UTC 16 Dec | 02:20 to 10:40 | starts 15:13 |
 
 Pass (t5): the control fires (above 1e-10), the stored check is at most 1e-14, each Newton step ends below 1e-26, the iterations reach 1e-15 within the 16-step cap.
+
+## Scored: the checks (read 15:16 UTC 15 Dec; rule decided 15:15:53 UTC: go)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| `plain` max abs F | 5.5e-27 (3e-27 to 1e-9) | 8.596e-25 | inside the range, 160 times above the point |
+| `stored` max abs F | 5.5e-27 (3e-27 to 1e-26) | 8.595e-25 | miss: 160 times above the forecast and 160 times above W29's own |F| 5.485e-27, though far under the 1e-14 limit; plain and stored agree to 4 digits, so the plan is not the cause (my guess, untested: hp's residual here sums in another order than mm5's i1153 pilot at 10 threads; the 21-node D 3.0109375 read 2.504e-27) |
+| `control` max abs F | 2.4e-4 (1e-6 to 1e-3) | 2.832e-04 | hit, 18% above |
+| check seconds (plain, stored, control) | 70, 45, 60 | 42, 30, 30 | hit, 0.5 to 0.7 of the point |
+| stop rule | go, P 0.9 | go | hit |
+
+Checks took 103 s in all (the unit's own rule line at 15:15:53). The main run started then; `i1274w29w` (watch_newton.sh, tested on a planted line: stops a dummy unit on 2.1e-25, quiet on 3.7e-29) watches its Newton lines.

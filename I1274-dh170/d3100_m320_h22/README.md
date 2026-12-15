@@ -20,3 +20,7 @@ the lowest 5 to 10 readings give 8.9175 to 8.9178, one outlier 8.9189). Written 
 `hp/i1274/rii.py` from the worktree `choptuik-m937` (main 937cee01c), venv `venv-m937`, `nice -n 10`, `timeout 60h`, 8 threads.
 Checks, each `--tilt --check_only --sigma 0`: `plain`, `stored` (`--plan stored`), `control` (`--mutate=chart --plan stored`), then `rule.py`. Main run: `--tilt --storage block --plan stored --sigma 8.9176
 --threads 8 --tol 1e-15 --max_it 16 --newton 2 --compare --save d3100_m320_h22_newton.npz`.
+
+## Checks (15:16 UTC 15 Dec)
+
+plain 8.596e-25, stored 8.595e-25, control (`--mutate=chart`) 2.832e-04; `rule.py`: go (15:15:53 UTC). Units: `i1274w29` (chain.sh, started 15:14 UTC), `i1274w29w` (watch_newton.sh).
