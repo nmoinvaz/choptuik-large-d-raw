@@ -19,3 +19,11 @@ Result (dense/diagonals is the dense form's time over the diagonal form's, so be
 | 8 | 0.605 | 0.593 | 0.613 | 0.584 |
 
 At 1 thread the diagonal form took 0.776, 8.891, 34.658 and 49.801 us against dense 0.455, 5.731, 22.937 and 30.781 us. On this CPU the diagonal form is 1.4 to 1.7 times slower than the dense form at every M and thread count, and the first run's ratios (0.56 to 0.82) agree.
+
+## halves: multidouble branch perf/dmat-forms, commit 37ffdff (2026-12-15, 06:29 to 06:40 UTC)
+
+Branch `perf/dmat-forms`, commit 37ffdffc (37ffdff "field: quote use_halves' indices so rustdoc takes them as code"), worktree `~/Source/multidouble-halves`, rustc 1.100.1 (20ddd0171 2026-11-25), i7-8700. From t5's order m359; files in `halves/`.
+Commands (RUSTFLAGS='-C target-cpu=native' CARGO_BUILD_JOBS=4, nice -n 10):
+`cargo test --release --features mutate --test field halves` (rc 0; 3 passed, including the control `halves_products_control_mirror_off_by_one`; tail in `halves_tests.txt`, whole output in `halves_tests_full.txt`),
+`cargo build --release --example dmat_halves` (rc 0), then `THREADS=1 ./target/release/examples/dmat_halves` twice (`threads_1.txt`, `threads_1b.txt`).
+Not a quiet machine: the #1274 gamma run (rii.py, a 10-thread process of 33 threads, in Newton step 2) ran beside it, load average 15 on 12 threads, so the timings are noisy (the M=384 dense line varies 420 to 464 us between the two files). `stamps.log` has the UTC start, end and rc of each step.
