@@ -1,0 +1,28 @@
+# Forecast: gamma at D 3.01078125, M 320, 22-node state W4 (written 2026-12-15 before any check line)
+
+Basis: my run at D 3.010875 (`../d3108750_m320_h22/`, same recipe and build, 5691 plan steps; scored in its forecast.md): checks 35/27/27 s, stored 6.981e-29 (the pilot's), control 2.327e-4,
+Newton 7869 and 7863 s (1.383 s per plan step), factor 34041 s (5.98 s per step), pivots 2.89e-5..1.18e3, 4 iterations (268, 220, 176, 182 s), residual 1.0e-22, lam 8.7793134215501820, wall 50863 s, 3.36 GB.
+W4 has the same 22 nodes and 2431 tilted steps. Its plan has about as many steps (5691 at W1; W4's own count is read from the Newton line, forecast 5700 to 5750).
+Rate: lam rose 4.764e-3 from 3.01090625 to 3.010875 (D step 3.125e-5); lam(D) rises faster as D falls toward 3 (the mm5 rate was written as about 4.8e-3 per step), so three steps give +1.43e-2 to +1.45e-2.
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| `plain` check, max abs F | 2.46e-28 | 1e-28 to 1e-26 | the walk's final |F| (W1's own-plan check equalled its pilot's) |
+| `stored` check | 2.46e-28 | 1e-28 to 1e-26 | same |
+| `control` | 2.3e-4 | 1e-6 to 1e-3 | 2.327e-4 at W1 |
+| check seconds, each | 30 | 15 to 90 | 27 to 35 s at W1 |
+| stop rule | go, P 0.9 | | |
+| Newton max abs F after step 1 | 1e-27 | 2e-28 to 5e-27 | W1: 6.98e-29 to 1.63e-27; this start is 3.5x higher |
+| Newton max abs F after step 2 | 3e-28 | 5e-29 to 2e-27; P(each at most 1e-26) 0.9 | W1: 6.65e-29 |
+| Newton seconds per step | 7,900 | 6,500 to 9,500 | 1.383 s per plan step x 5700 |
+| factor seconds | 34,000 | 27,000 to 42,000 | W1: 34,041 s |
+| smallest / largest pivot | 3e-5 / 1.2e3 | 1e-6 to 1e-4 / 5e2 to 1e8 | W1: 2.89e-5 / 1.18e3 |
+| lam | 8.7937 | 8.7936 to 8.7940 | 8.7793134 + 1.43e-2 to 1.45e-2 = 8.7936 to 8.7938; sigma 8.7936 sits at the low end |
+| gamma = 1/lam | 0.113718 | 0.113713 to 0.113719 | |
+| iterations to tol 1e-15 | 5 | 4 to 7 | sigma is 1e-4 to 4e-4 below lam; W1's 3.1e-4 gave 4, mm5's 5.9e-4 gave 5 |
+| seconds per iteration | 230 | 170 to 330 | W1: 268, 220, 176, 182 |
+| max abs M(lam)x / max abs x | 1e-22 | 1e-26 to 1e-15 | 1.0e-22 at W1 |
+| lam(after Newton) - lam(before), magnitude | 1e-19 | 1e-22 to 1e-17 | 3.2e-19 at W1 |
+| max resident set | 3.4 GB | 2.5 to 4.2 | W1: 3.36 GB |
+| whole run | 50,500 s (14 h) | 40,000 to 62,000 | W1: 50,863 s |
+| exit code | 0 | P 0.9 | |
