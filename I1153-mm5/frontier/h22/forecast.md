@@ -1922,3 +1922,64 @@ Converged 09:03:35 from the copy start (W21), Delta 2.06758131477875125678156329
 Call 4 took 1,346 s, not about 2,100 s: W23 ran alone on the machine from 08:34 (W24 had ended), and the call time falls from about 2,100 s with two pilots to 1,350 s with one.
 The Delta - Delta0 steps per point are n22 to n23 -13.59e-12, n23 to n24 -12.70e-12, n24 to n25 -11.66e-12: they now fall by about 1e-12 a point, where W23's and W25/W26's forecasts assumed they stayed at -15e-12 and -12.2e-12.
 The walk-check diffs (e-12), by n: W20 (n21) -21.00, W21 (n22) -23.73, W22 (n23) -25.35, W23 (n24) -26.28, W24 (n25) -24.36.
+
+## W25 and W26 builds and starts scored, written 09:05
+
+| Row | W25 forecast | W25 actual | W26 forecast | W26 actual |
+|---|---|---|---|---|
+| BUILD, reason string | no, "control keep did not fail at KEEP: (rc 1)" | same | same | same |
+| B1 margin | 3.827e-4 (3.80e-4 to 3.85e-4) | 3.8268e-4 | 3.753e-4 (3.72e-4 to 3.78e-4) | 3.7521e-4 |
+| pilot start after W23's end (09:03:35) | 70 s (45 s to 130 s) | 45 s (09:04:20) | 70 s (45 s to 130 s) | 55 s (09:04:30) |
+| state 0 \|F\| | 4.3e-2 (4.0e-2 to 4.6e-2) | 4.35e-2 | 4.3e-2 (4.0e-2 to 4.6e-2) | 4.37e-2 |
+
+All hit. The calls, wall, Delta - Delta0, diff and walk-check rows stay unscored until the runs end; both Newton call 1s started 09:04:51 (W25) and 09:05:00 (W26).
+
+## Forecast for W27 (lane B, D 3.0100625, n = 28), written 11:01:17, before its build output is read
+
+W25 (n26) converged at 11:00:43 and lane B's W27 build began then (builds from points 26, 25, 24, 23; copy start W25); I have read none of its output. W26's value is not out yet; W28 (lane A) gets its own forecast when it is.
+W25's Delta - Delta0 is -3.612300e-9 and the walk-check diff -20.84e-12. The Delta - Delta0 step per point was -13.59, -12.70, -11.66 and -9.18e-12 at n23, n24, n25, n26, falling faster; I take -8.0e-12 for n27 and -7.0e-12 for n28.
+
+| Row | W27 (n28) | Range |
+|---|---|---|
+| BUILD | no, P 0.95; reason "control keep did not fail at KEEP: (rc 1)", P 0.8 | |
+| B1 margin of the predicted state | 3.678e-4 | 3.65e-4 to 3.70e-4 |
+| pilot start after W25's end | 70 s | 45 s to 130 s |
+| state 0 \|F\| | 4.3e-2 | 4.0e-2 to 4.7e-2 |
+| Newton solves | 3 | 2 to 4 |
+| wall, two pilots together | 6,900 s | 5,600 s to 8,000 s |
+| Delta - Delta0 | -3.6273e-9 | -3.6220e-9 to -3.6330e-9 |
+| diff to W25 (n26) | -15e-12 | -10e-12 to -20e-12 |
+| walk check | yes (P 0.9) | |
+
+## Forecast for W28 (lane A, D 3.01003125, n = 29), written 11:01:37, before its build output is read
+
+W26 (n27) converged at 11:01:07, Delta - Delta0 -3.619528e-9, so the step at n27 was -7.23e-12 (the steps at n23 to n27: -13.59, -12.70, -11.66, -9.18, -7.23e-12). Lane A's W28 build began then (points 27, 26, 25, 24; copy start W26); I have read none of its output.
+The steps fall by about 2e-12 a point and by a factor 0.8 per point over the last two; I take -5.6e-12 for n28 and -4.2e-12 for n29.
+
+| Row | W28 (n29) | Range |
+|---|---|---|
+| BUILD | no, P 0.95; reason "control keep did not fail at KEEP: (rc 1)", P 0.8 | |
+| B1 margin of the predicted state | 3.603e-4 | 3.58e-4 to 3.62e-4 |
+| pilot start after W26's end | 55 s | 45 s to 130 s |
+| state 0 \|F\| | 4.3e-2 | 4.0e-2 to 4.7e-2 |
+| Newton solves | 3 | 2 to 4 |
+| wall, two pilots together | 6,900 s | 5,600 s to 8,000 s |
+| Delta - Delta0 | -3.6293e-9 | -3.6250e-9 to -3.6340e-9 |
+| diff to W26 (n27) | -9.8e-12 | -6e-12 to -14e-12 |
+| walk check | yes (P 0.9) | |
+
+W27's forecast above (written 11:01:17, before W26's value) stays as written; with n27's actual step it implies Delta - Delta0 -3.6251e-9 at n28, inside its range.
+
+## W25 and W26 scored, written 11:01:37
+
+| Row | W25 (n26) forecast | W25 actual | W26 (n27) forecast | W26 actual |
+|---|---|---|---|---|
+| Newton solves | 3 (2 to 4) | 3 (calls 1, 2 and 4 of the log: 2,225 s, 2,207 s, 2,232 s) | 3 (2 to 4) | 3 (2,228 s, 2,208 s, 2,245 s) |
+| wall | 6,600 s (5,400 to 7,800) | 6,983 s | 6,600 s (5,400 to 7,800) | 6,997 s |
+| end | | 11:00:43 | | 11:01:07 |
+| Delta - Delta0 | -3.6153e-9 (-3.6100 to -3.6210) | -3.612300e-9 | -3.6277e-9 (-3.6200 to -3.6360) | -3.619528e-9, 0.5e-12 above the range |
+| diff to the lane's previous point | -24.4e-12 (-18 to -32), to W23 | -20.84e-12 | -24.5e-12 (-17 to -33), to W24 | -16.40e-12, 0.6e-12 outside |
+| walk check | yes (P 0.85) | yes, bar 50e-12 | yes (P 0.85) | yes |
+
+Chord after the last call: 6 taken, 0 rejected in both. In both runs the chord phase after call 2 took 1 step and rejected 1 (the log numbers the next call 4), as in W23 and W24.
+The walk-check diffs (e-12) by n: n21 -21.00, n22 -23.73, n23 -25.35, n24 -26.28, n25 -24.36, n26 -20.84, n27 -16.40. The Delta - Delta0 step per point falls: -13.59 (n23), -12.70, -11.66, -9.18, -7.23 (n27). My forecasts assumed -12.2e-12 a point for n26 and n27, so the diffs of W25 and W26 were the part of those forecasts that missed (W26's two rows by 0.5e-12 and 0.6e-12).

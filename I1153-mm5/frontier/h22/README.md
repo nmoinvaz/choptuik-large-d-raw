@@ -142,3 +142,12 @@ D 3.01015625, the walk check's parabola 6 P23 - 8 P22 + 3 P21, Decimal at 60 dig
 
 W23 Delta0 (written 2026-12-15 07:26 UTC, before it starts): 2.0675813183702156298461643487422274583754559481688
 D 3.0101875, the walk check's parabola 6 P22 - 8 P21 + 3 P20, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0). Start: copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W21/nh31025h22w_D3.010250_M320.npz. Pilot: main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30; kernel and driver of venv-1274 as before. The build keeps the chart and plan of Z1 (--keep_chart).
+
+W25 Delta0 (written 2026-12-15 09:04 UTC, before it starts): 2.0665894654398413248388627190993141212211335831276
+D 3.010125, the walk check's parabola 6 P24 - 8 P23 + 3 P22, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0). Start: copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W23/nh3101875h22w_D3.010187_M320.npz. Pilot: main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30; kernel and driver of venv-1274 as before. The build keeps the chart and plan of Z1 (--keep_chart).
+
+W26 Delta0 (written 2026-12-15 09:04 UTC, before it starts): 2.0660928040859818510623140296729207105672808193773
+D 3.01009375, the walk check's parabola 6 P25 - 8 P24 + 3 P23, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0). Start: copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W24/nh31015625h22w_D3.010156_M320.npz. Pilot: main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30; kernel and driver of venv-1274 as before. The build keeps the chart and plan of Z1 (--keep_chart).
+
+W27 Delta0 (written 2026-12-15 11:01 UTC, before it starts): 2.0655956515966485820101698824881038741022195493978
+D 3.0100625, the walk check's parabola 6 P26 - 8 P25 + 3 P24, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0). Start: copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W25/nh310125h22w_D3.010125_M320.npz. Pilot: main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30; kernel and driver of venv-1274 as before. The build keeps the chart and plan of Z1 (--keep_chart).
