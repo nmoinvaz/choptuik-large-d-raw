@@ -54,3 +54,15 @@ The first job's factor printed at 17:17:27, 2 h before its re-forecast (see its 
 | factor seconds | 25,000 solo (20,000 to 45,000) | 23,000 solo | 20,000 to 30,000 |
 | factor ends | | 01:35 UTC 16 Dec | 00:30 to 04:00 |
 | end of the run | 03:15 UTC 16 Dec (01:45 to 09:30) | 01:50 UTC 16 Dec | 00:45 to 04:30 |
+
+## Scored: Newton line 1 and the gate (read 2026-12-15 17:29 UTC; run.log "[  7674 s] newton 1: |F| 5.222e-27 -> 1.554e-29, dDelta -6.486e-31 (7634 s)", gate.log 17:28:23)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton 1 max abs F after | 3e-28 (3e-29 to 3e-26) | 1.554e-29 | MISSED below the range (2 times under its low end); the step cut |F| 336 times (the first job's cut 10.0) |
+| gate 1 (above 1e-26 stops the run) | P 0.75 passes | passes ("gate 1: |F| 1.554e-29 passes") | hit |
+| dDelta | magnitude 1e-31, sign open | -6.486e-31 | in range |
+| Newton 1 seconds | 8,500 (6,500 to 11,500) | 7,634 (beside the first job's factor to 17:17:27, then its iterations) | in range |
+| Newton line 1 prints | 17:41 (17:20 to 18:30) | 17:28:23 | in range, 13 min early |
+
+Revised after the line: Newton step 2 runs beside the first job's iterations until about 17:50, then alone: 4,350 s solo at 0.57 shared speed, 5,340 s at 0.70 (7,634 / 0.57 or 0.70). Newton line 2 prints about 18:58 (18:40 to 19:30); the factor from then, 23,000 s solo (20,000 to 30,000), ends about 01:25 UTC 16 Dec (00:20 to 03:45); the run about 01:40 (00:35 to 04:15). Gate 2: P(|F| at most 1e-26 after step 2) 0.95.
