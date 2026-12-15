@@ -2344,3 +2344,32 @@ The build of main 55e8acb2 (I1294-mm5) ran from 22:33:45 on the same cores. W37 
 
 State 0 took 30 s at W39 and 41 s at W40 (32 s at W37 and W38 before the build); the build of main 55e8acb2 was running at 4 jobs beside them.
 Delta0 of W39: 2.0595911888361539634557728998906412401150575867475. Delta0 of W40: 2.0590875713006209446338004579864048805100296832448.
+
+## Forecast for W41 (n = 42, lane B, D 3.009625) and W42 (n = 43, lane A, D 3.00959375), and revised rows for W39/W40, written 23:20:01 UTC, before W39/W40 call 1 ends (expected 23:27 to 23:28) and before any W41/W42 output exists
+
+The 20:52:41 rows for W39/W40 stand and are scored as written (-3.3162e-9 and -3.2656e-9; last Newton call 6e-9). New data since then: n38 and n39 came in at steps +38.67 and +41.30e-12, increments +2.89 and +2.64e-12, slower than the +3.7e-12 a point those rows used. The revised rows below take the increments to fall by about 0.25e-12 a point (a geometric fall at ratio 0.88 gives the same to 0.1e-12): steps +43.6, +45.7, +47.5, +49.1e-12 for n40 to n43, from Delta - Delta0 = -3.365797e-9 at n39. A constant increment of 2.63e-12 is the high edge (+43.9, +46.6, +49.2, +51.8). They are scored as a separate row. The old-style diff is the sum of two consecutive steps (it reproduces +74.44 and +79.97e-12 at n38 and n39).
+
+| Row | W39 (n40) revised | W40 (n41) revised | W41 (n42, lane B) | W42 (n43, lane A) |
+|---|---|---|---|---|
+| Delta - Delta0 | -3.3222e-9 (-3.3280 to -3.3170) | -3.2765e-9 (-3.2845 to -3.2685) | -3.2290e-9 (-3.2400 to -3.2180) | -3.1799e-9 (-3.1940 to -3.1660) |
+| diff to the lane's previous point (old column, record only) | +85e-12 (+80 to +90) | +89e-12 (+83 to +96) | +93e-12 (+86 to +101) | +97e-12 (+88 to +106) |
+| d6 | -0.3e-12 (-3e-12 to +3e-12) | same | same | same |
+| BUILD | no, "control keep did not fail at KEEP: (rc 1)" (read, hit) | no (read, hit) | no (P 0.95) | no (P 0.95) |
+| B1 margin | 2.7696e-4 (read) | 2.6932e-4 (read) | 2.6168e-4 (2.600e-4 to 2.630e-4) | 2.5404e-4 (2.525e-4 to 2.555e-4) |
+| pilot start after the end of the run it follows | 51 s (read) | 53 s (read) | 50 s (44 to 130) | 50 s (44 to 130) |
+| state 0 \|F\| | 4.63e-2 (read) | 4.65e-2 (read) | 4.67e-2 (4.0e-2 to 5.1e-2) | 4.69e-2 (4.0e-2 to 5.1e-2) |
+| state 0 wall | 30 s (read) | 41 s (read) | 32 s (28 to 45) | 32 s (28 to 45) |
+| call 1 end | 23:27:38 (23:26:30 to 23:29:30) | 23:28:18 (23:27:10 to 23:30:10) | not forecast | not forecast |
+| call 1 end \|F\| | 3.0e-4 (1.5e-4 to 5e-4) | same | same | same |
+| call 2 end | 00:04:30 (00:03:15 to 00:06:30) | 00:05:10 (00:04:00 to 00:07:10) | | |
+| call 2 end \|F\| | 2.3e-6 (1.4e-6 to 3.5e-6) | same | same | same |
+| Newton solves | 3 (2 to 4); last call is call 3 or 4, P 0.5 each | same | same | same |
+| last Newton call end \|F\| | 2.5e-8 (3e-9 to 1e-7) | same | same | same |
+| final \|F\| | 2e-27 (3e-28 to 1e-26) | same | same | same |
+| end | 00:47:41 (00:47:00 to 00:49:30) | 00:48:10 (00:47:30 to 00:50:00) | | |
+| wall | 7,075 s (7,030 to 7,160) | same | same | same |
+| walk check | yes (P 0.9) | yes (P 0.9) | yes (P 0.9) | yes (P 0.9) |
+| waited | 0 s (P 0.85) | 0 s (P 0.8) | 0 s (P 0.85) | 0 s (P 0.85) |
+
+The last Newton call's |F| over the six calls since W33: 8.49e-10, 1.02e-8, 5.54e-9, 1.62e-8, 3.98e-8, 3.76e-8, rising; the revised point 2.5e-8 follows the last two and the range keeps the geometric middle (1e-8) inside. The wall point 7,075 s sits between the no-build W35/W36 values (7,065 to 7,071 s) and the build-overlapped W37/W38 (7,081, 7,088 s); the build ended 23:16:50, 27 min into call 1 of W39/W40. W41 starts after W39 ends (about 00:48:30) and W42 after W40 ends (about 00:49:00); the call and end times of W41 and W42 are not forecast. The walk check at W41 reads points 41 to 36, of which W40's (n41) is pending until about 00:48; W41 starts after it, so waited is 0.
+The four Delta - Delta0 rows assume the growth in steps continues to slow. They would fail together if the step growth stops slowing or if the fresh-chart offset scatter (untested, listed open in the notes) shows up.

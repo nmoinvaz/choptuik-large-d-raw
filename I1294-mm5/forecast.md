@@ -54,3 +54,6 @@ Slip at 2026-12-15 22:33:37 UTC: the first check_1294.sh run read all three line
 check_1294.sh after the build: all 7 rows ok, exit 0 (checks_1294.txt). Its five --mutate controls (banner, lock, commit, lane, worktree) each exit 1 on the row they break. The pre-build run failed the banner and package-commit rows with no venv, as it must.
 Finding, not fixed: hp/pyproject.toml names the multidouble Python package at the commit of release 7.2.0, and the installed package is multidouble 7.2.0, while hp/Cargo.toml pins the crate multidouble =10.3.0. Its comment still says "hp/Cargo.toml takes the same release". The order's check (package commit equals pyproject's) passes; the two releases differ.
 Not measured here: the build's effect on W39 and W40's call 1 (they overlapped its first 27 min); it is read when their call 1 ends, about 23:27.
+
+## Resolved 2026-12-15 23:20:11 UTC (t5 m383, 23:18)
+hp_bits on #1294 passed all 14 jobs (Linux, Windows, macOS and the three-platform compare); t5 accepted the build and cleared venv-1294 for my next job. The pyproject.toml note above was a wrong comment, not a mismatch: the Python package stays at release 7.2.0's commit on purpose (#1281, for solver/proof/la.py) while the crate moves on. t5 fixed the comment in main 1ee4935b; it changes no build, so no rebuild. W37 and W38 are in t5's table (main 4d071a15, F644).
