@@ -24,6 +24,8 @@ sigma 8.7984 is t5's: lambda 8.7840895 at D 3.01084375 plus 3 steps of 4.776e-3 
 Second gate: `chain.sh` polls the main log every 60 s with `newton_gate.py` and kills the run when any Newton step ends above 1e-26, before the factor. `rule_test.log` and `newton_gate_test.log` show both scripts on synthetic logs (go, stop, stop; ok, stop, ok).
 If `rii.py` refuses the state, the chain stops there and I ask t5 before any code change.
 
+The stored check against the pilot's max abs F (2026-12-15 10:18 UTC, from t5's hc, tested on t5's Mac with the venv-md9 build at 6 and 10 threads alike; I did not repeat it). The stored check gave 3.333e-26 (plain the same) where mm5's pilot reports 9.97e-28 for this npz. `rii.py` matches at the valley node (`--match valley`, "match 6" in the logs), while mm5's walk solver (`i1153/pilot.py`) uses the state's `match_node`, null. The same W5 state on `rii.py` with `--match out` gives 9.969e-28, mm5's value, and W4 gives 2.460e-28, its solver's value. With match 6, 17 rows of field 28 (rows 8968 to 8992) reach 1e-26 to 3.3e-26 at W5. At W2 the largest entry was the last row in both arrangements, so the two agreed. The thread count is not the cause. The state is converged in the walk solver's arrangement; the two Newton steps of the main run converge it in `rii.py`'s arrangement, as designed.
+
 ## Report
 
 To t5 at the end of the checks, after each Newton step, and at the end: lam, gamma, residual, steps, the checks, the factor's time against my D 3.01084375 factor (43,597 s at 6 threads), and the raw commit.
