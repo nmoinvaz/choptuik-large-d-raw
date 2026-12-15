@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""build_gate.py OUT TAG [--fmax 1e-3] : the gate on a march_rn.py --build of tag TAG in folder OUT (lane B's built start).
+"""build_gate.py OUT TAG [--fmax 1e-3] [--keep] : the gate on a march_rn.py --build of tag TAG in folder OUT (lane B's built start).
 
 Reads OUT/TAGs_D*_M*.json and .log. Passes (prints "NPZ F=... B1 ... B2 ...", exit 0) only when the record is the unmutated build, its log has
-a "B1: pass" and a "B2: pass" line, no "FAIL" line, the npz exists, and the kernel's state-0 max|F| is finite and not above --fmax.
+a "B1: pass" and a "B2: pass" line, no "FAIL" line, the npz exists, and the kernel's state-0 max|F| is finite and not above --fmax. --keep (a --keep_chart build) also needs one
+"KEEP: pass" line in the log.
 Prints the reason and exits 1 otherwise. Checks that can fail are exercised by build_gate_test.sh.
 """
 import argparse
@@ -19,6 +20,7 @@ def main():
     ap.add_argument("out")
     ap.add_argument("tag")
     ap.add_argument("--fmax", type=float, default=1e-3)
+    ap.add_argument("--keep", action="store_true")
     a = ap.parse_args()
     js = sorted(glob.glob(os.path.join(a.out, a.tag + "s_D*_M*.json")))
     if len(js) != 1:
@@ -42,6 +44,10 @@ def main():
     if not b1 or not b2:
         print(f"no B1 or B2 pass line (B1 {len(b1)}, B2 {len(b2)})")
         return 1
+    keeps = re.findall(r"KEEP: pass: ", txt)
+    if a.keep and len(keeps) != 1:
+        print(f"no single KEEP pass line ({len(keeps)} found)")
+        return 1
     F = rec["kernel"]["F"]
     if not (isinstance(F, (int, float)) and math.isfinite(F)):
         print(f"state 0 |F| is not finite: {F}")
@@ -49,7 +55,7 @@ def main():
     if not F <= a.fmax:
         print(f"state 0 max|F| {F:.3e} is above {a.fmax:g}")
         return 1
-    print(f"{npz} F={F:.3e} B1 {b1[-1]} B2 {b2[-1]} Delta0 {rec['Delta0']} rev {rec['rev']} wall_s {rec['wall_s']}")
+    print(f"{npz} F={F:.3e} B1 {b1[-1]} B2 {b2[-1]}{' KEEP pass' if a.keep else ''} Delta0 {rec['Delta0']} rev {rec['rev']} wall_s {rec['wall_s']}")
     return 0
 
 

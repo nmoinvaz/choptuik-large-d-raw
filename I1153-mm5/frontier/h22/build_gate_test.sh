@@ -1,6 +1,7 @@
 #!/bin/bash
 # build_gate_test.sh : mutation controls for build_start.sh and build_gate.py (a fake march_rn.py in a fresh temp directory). Every case that must
 # say "BUILD no" is a way the real step could go wrong; the "BUILD yes" cases show the checks can pass. Exits 1 if any case is misjudged.
+# The "keep:" cases run build_start.sh with KEEP=1 (the --keep_chart build: a third control --mutate keep must exit 1 with a KEEP: FAIL line).
 H=$HOME/Source/raw-1274/I1153-mm5/frontier/h22
 W=$(mktemp -d) || exit 2
 mkdir -p $W/refs/I1067-dh610 $W/refs/I1153-mac/p3 $W/st
@@ -13,6 +14,11 @@ out, tag = a[2], a[a.index("--tag") + 1]
 mu = a[a.index("--mutate") + 1] if "--mutate" in a else ""
 mode = os.environ.get("FAKE", "good")
 F = float(os.environ.get("FAKE_F", "4e-4"))
+keepmode = "--keep_chart" in a
+if mu == "keep" and keepmode:
+    if mode == "keepctl_pass":
+        sys.exit(0)
+    print("00:00:00 B1: FAIL: x" if mode == "keepctl_b1" else "00:00:00 KEEP: FAIL: h, h' and the plan"); sys.exit(1)
 if mu:
     if mode == "ctl_pass" or (mode == "ctl_pass_zero" and mu == "zero"):
         sys.exit(0)
@@ -28,6 +34,12 @@ if mode != "no_b2":
     log.write("00:00:01 B2: pass: kernel margin 5.9552e-04 (bar 3.5000e-04), model 5.9552e-04, difference 2.12e-10 (bar 5.0e-05)\n")
 if mode == "fail_line":
     log.write("00:00:02 HOLD: FAIL: x\n")
+if keepmode and mode != "no_keep_line":
+    log.write("00:00:02 KEEP: pass: h, h' and the plan bit for bit Z1's stored ones\n")
+if keepmode and mode == "keep_fail_line":
+    log.write("00:00:03 KEEP: FAIL: h, h' and the plan bit for bit Z1's stored ones\n")
+if keepmode and mode == "keep_two_lines":
+    log.write("00:00:03 KEEP: pass: again\n")
 log.close()
 json.dump(dict(mutate="sign" if mode == "rec_mutated" else "none", kernel=dict(F=F if mode != "nan" else float("nan")), Delta0="2.07",
                rev="fake", wall_s=1.0), open(base + ".json", "w"))
@@ -38,7 +50,7 @@ PYEOF
 bad=0
 run() {  # NAME EXPECT(yes|no) FAKE [FAKE_F] [MISSING_REF]
   d=$(mktemp -d)
-  out=$(FAKE=$3 FAKE_F=${4:-4e-4} MARCH=$W/fake_march.py BPY=/usr/bin/python3 REFS=$W/refs BNICE=19 \
+  out=$(KEEP=${KEEP:-} FAKE=$3 FAKE_F=${4:-4e-4} MARCH=$W/fake_march.py BPY=/usr/bin/python3 REFS=$W/refs BNICE=19 \
     bash $H/build_start.sh $d nhT 3.0105 $W/st/z1.npz $W/st/z2.npz $W/st/z3.npz $W/st/z4.npz 1 2>&1 | tail -n 1)
   case "$out" in "BUILD $2"*) echo "ok        $1: $out" | cut -c1-175 ;; *) echo "MISJUDGED $1 (expected BUILD $2): $out" | cut -c1-200; bad=1 ;; esac
 }
@@ -54,6 +66,16 @@ run "no B2 pass line"                 no  no_b2
 run "a FAIL line in the log"          no  fail_line
 run "no npz written"                  no  no_npz
 run "the record is a control"         no  rec_mutated
+export KEEP=1
+run "keep: good build"                      yes good
+run "keep: no KEEP pass line"               no  no_keep_line
+run "keep: two KEEP pass lines"             no  keep_two_lines
+run "keep: a KEEP: FAIL line in the log"    no  keep_fail_line
+run "keep: keep control exits 0"            no  keepctl_pass
+run "keep: keep control fails at B1 not KEEP" no keepctl_b1
+run "keep: sign control exits 0"            no  ctl_pass
+run "keep: state 0 F above the bar (2e-3)"  no  good 2e-3
+unset KEEP
 # a missing refs file and a missing state must refuse before any march
 d=$(mktemp -d); out=$(MARCH=$W/fake_march.py BPY=/usr/bin/python3 REFS=$W/nope bash $H/build_start.sh $d nhT 3.0105 $W/st/z1.npz $W/st/z2.npz $W/st/z3.npz $W/st/z4.npz 1 2>&1 | tail -n 1)
 case "$out" in "BUILD no refs file"*) echo "ok        refs missing: $out" | cut -c1-175 ;; *) echo "MISJUDGED refs missing: $out"; bad=1 ;; esac

@@ -1332,3 +1332,34 @@ Forecast for the rest of W13 (Delta of state 1 minus the parabola's: -4.878e-10)
 
 What was wrong in the 02:05 reading: call 1's +3.03e-9 in Delta was taken for a weak-direction overshoot that call 2 would undo, as in the copy path (call 1 dDelta -3.412e-5, call 2 +3.413e-5). It was the move to the built chart's own Delta: start -3.519e-9 from the parabola's Delta0 (on trend), call 1 +3.031e-9, chord +1.347e-9, end +8.587e-10, 4.379e-9 above the walk's trend. Not tested why. The candidate cause is the discretization: the built start runs 2081 tilted steps (the build's plan, margin 5.928e-4) where W10, W11 and W12 run F's stored 2431 (margin 4.8e-4 to 4.9e-4); the converged W13's own plan would have 1621. Nothing in march_rn.py --build keeps Z1's h or plan (options: --eps0, --kmax, --hmax, --margin_min, ...), so the test needs a code change; asked t5 at 02:08.
 Speed: the built start took 2,475 s against about 7,000 s for the copy path (W10 7,003 s, W11 6,995 s), 2.8 times faster, for a Delta that is off the walk by 4.4e-9.
+
+## W13 again from a --keep_chart build (lane B4; forecast written 02:17 UTC, before the build starts)
+
+t5's order (02:12): W13 from `march_rn.py --build --keep_chart` of main d069412f (Z1's h, h' and plan kept), controls sign and zero (rc 1, B1: FAIL) and keep (rc 1, KEEP: FAIL), gate with a KEEP: pass line, then the pilot as before (`--chord_from 1e-5 --chord_max 30`, 10 threads). t5's own build on these inputs: B1 pass, model margin 4.7142e-4, 2431 tilted steps, state 0 |F| 5.142e-5. The state-0 row repeats his number (same inputs, same code), so it is not independent.
+Reasoning: Newton's root is path independent, so a converged W13 on the plan of W11 should sit on the walk's Delta trend if the discretization (chart, plan) caused the 4.4e-9. The first W13's call 1 moved Delta by +3.03e-9, with the chart change; on the kept chart the quadratic piece (dDelta about 2.3e-2 |F|^2 in the copy path at |F| 0.04 and in the redesigned build at 3.4e-4) would be about 6e-11, and the root does not depend on it.
+
+| row | forecast (range) |
+|---|---|
+| controls | sign, zero rc 1 with B1: FAIL; keep rc 1 with KEEP: FAIL (P 0.95) |
+| build | passes B1 (margin 4.714e-4), B2, KEEP; build_start.sh wall incl. 3 controls 180 s (140 to 280) |
+| state 0 max abs F | 5.14e-5 (4.8e-5 to 5.6e-5), repeats t5's number |
+| state 0 vs the redesigned build | 6.6 times lower than 3.42e-4 |
+| Newton call 1 | abs dz 0.11 (0.02 to 0.5), dDelta below 2e-10 in magnitude (P 0.7), max abs F after 1.5e-9 (1e-10 to 3e-8) |
+| Newton calls | 1 (P 0.7), 2 (P 0.3) |
+| chord phase after call 1 | 6 taken (4 to 8), 0 rejected (P 0.7), tol 1e-26 reached |
+| final max abs F | 1e-27 (1e-28 to 3e-27) |
+| Delta - Delta0 | -3.5152e-9 (-3.510e-9 to -3.520e-9): W11's -3.520200e-9 plus the walk's two steps of +2.5e-12 |
+| walk check diff to W11 | +5.0e-12 (+1e-12 to +2e-11), bar 5e-11 |
+| walk check yes | P 0.8 |
+| pilot wall (call 2,200 s at 2431 steps, chord steps about 38 s each, 60 s of setup) | 2,500 s (2,250 to 2,800); with the build 2,700 s (2,450 to 3,000); t5's figure 2,300 s |
+
+### B4 build scored (written 02:21)
+
+| row | forecast | actual | verdict |
+|---|---|---|---|
+| controls | sign, zero rc 1 with B1: FAIL; keep rc 1 with KEEP: FAIL | all three rc 1, one FAIL line each (the keep control went on to B2 after its KEEP: FAIL, 76 s) | hit |
+| build | B1 (4.714e-4), B2, KEEP pass | B1 pass 4.7142e-4 (min x_xi 0.707), KEEP pass, B2 pass difference 0.00e+00, 2431 tilted steps (plan Z1 kept) | hit |
+| build_start.sh wall | 180 s (140 to 280) | 198 s | hit |
+| state 0 max abs F | 5.14e-5 (4.8e-5 to 5.6e-5) | 5.142e-5 | hit (repeats t5's number, not independent) |
+| state 0 vs redesigned build | 6.6 times lower | 3.42e-4 / 5.142e-5 = 6.65 | hit |
+| built start Delta against the walk's Delta0 | not forecast | -3.5189e-9 (the redesigned build's start: -3.519e-9) | on trend |

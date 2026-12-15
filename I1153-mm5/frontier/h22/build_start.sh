@@ -4,11 +4,14 @@
 # --hold_k 0). Two controls first: --mutate sign and --mutate zero must each exit 1 AND print "B1: FAIL" (an exit 1 from a missing refs file or any
 # other SystemExit does not count). Then the build, which must exit 0 with "B1: pass" and "B2: pass", and build_gate.py must find state 0 max|F| not
 # above 1e-3. The last line printed is "BUILD yes NPZ F" or "BUILD no REASON" (exit 0 or 1); the transcript is in OUT/build_start.out.
-# Overrides for tests: MARCH (the script), BPY (python), REFS, BNICE, FMAX.
+# KEEP=1 (t5's 2026-12-15 order, main d069412f): the build gets --keep_chart (Z1's own h, h' and plan), a third control --mutate keep must exit 1
+# with a " KEEP: FAIL" line, and the gate also needs the "KEEP: pass" line. Without KEEP the script is the one that made the W13 start of 2026-12-15.
+# Overrides for tests: MARCH (the script), BPY (python), REFS, BNICE, FMAX, HP (the hp directory of the worktree), KEEP.
 set -u
 OUT=$1; TAG=$2; D=$3; Z1=$4; Z2=$5; Z3=$6; Z4=$7; THR=$8
 H=$HOME/Source/raw-1274/I1153-mm5/frontier/h22
-HP=$HOME/Source/choptuik-1153p/hp
+HP=${HP:-$HOME/Source/choptuik-1153p/hp}
+KEEP=${KEEP:-}
 MARCH=${MARCH:-i1153/march_rn.py}; BPY=${BPY:-$HOME/Source/venv-1274/bin/python}; REFS=${REFS:-$HOME/Source/raw-1274}
 mkdir -p "$OUT" || { echo "BUILD no cannot make $OUT"; exit 1; }
 LOG=$OUT/build_start.out
@@ -18,21 +21,22 @@ cd "$HP" || { final "BUILD no cannot cd to $HP"; exit 1; }
 for f in "$Z1" "$Z2" "$Z3" "$Z4"; do [ -f "$f" ] || { final "BUILD no missing state $f"; exit 1; }; done
 for f in I1067-dh610/series_D3.0475_M512_N12.npz I1153-mac/p3/pilot_predictions.csv; do [ -f "$REFS/$f" ] || { final "BUILD no refs file $REFS/$f missing"; exit 1; }; done
 say "build start D $D tag $TAG threads $THR, march_rn.py of $(git -C "$HP" rev-parse --short=8 HEAD), states $(for z in "$Z1" "$Z2" "$Z3" "$Z4"; do basename "$z"; done | tr '\n' ' ')"
-for mu in sign zero; do
-  nice -n ${BNICE:-10} "$BPY" -I -u "$MARCH" --build "$OUT" "$Z1" "$Z2" "$Z3" "$D" --tag ${TAG}_$mu --threads "$THR" --mutate $mu --delta0 quad \
+for mu in sign zero ${KEEP:+keep}; do
+  mark=' B1: FAIL'; [ "$mu" = keep ] && mark=' KEEP: FAIL'
+  nice -n ${BNICE:-10} "$BPY" -I -u "$MARCH" --build "$OUT" "$Z1" "$Z2" "$Z3" "$D" --tag ${TAG}_$mu --threads "$THR" --mutate $mu --delta0 quad ${KEEP:+--keep_chart} \
     --hold_k 0 --z4 "$Z4" --refs "$REFS" > "$OUT/${TAG}_${mu}_build.out" 2>&1
   rc=$?
-  say "control $mu rc $rc (must be 1 with a B1: FAIL line: $(grep -c ' B1: FAIL' "$OUT/${TAG}_${mu}_build.out") such lines)"
-  if [ $rc -ne 1 ] || ! grep -q ' B1: FAIL' "$OUT/${TAG}_${mu}_build.out"; then
-    final "BUILD no control $mu did not fail at B1 (rc $rc)"; exit 1
+  say "control $mu rc $rc (must be 1 with a$mark line: $(grep -c "$mark" "$OUT/${TAG}_${mu}_build.out") such lines)"
+  if [ $rc -ne 1 ] || ! grep -q "$mark" "$OUT/${TAG}_${mu}_build.out"; then
+    final "BUILD no control $mu did not fail at${mark% FAIL} (rc $rc)"; exit 1
   fi
 done
-nice -n ${BNICE:-10} "$BPY" -I -u "$MARCH" --build "$OUT" "$Z1" "$Z2" "$Z3" "$D" --tag ${TAG} --threads "$THR" --delta0 quad --hold_k 0 --z4 "$Z4" \
+nice -n ${BNICE:-10} "$BPY" -I -u "$MARCH" --build "$OUT" "$Z1" "$Z2" "$Z3" "$D" --tag ${TAG} --threads "$THR" --delta0 quad ${KEEP:+--keep_chart} --hold_k 0 --z4 "$Z4" \
   --refs "$REFS" > "$OUT/${TAG}_build.out" 2>&1
 rc=$?
 say "build rc $rc"
 [ $rc -eq 0 ] || { final "BUILD no the build exited $rc (B1 or B2 or the march failed; see ${TAG}_build.out)"; exit 1; }
-g=$("$BPY" -I "$H/build_gate.py" "$OUT" "$TAG" ${FMAX:+--fmax $FMAX} 2>&1)
+g=$("$BPY" -I "$H/build_gate.py" "$OUT" "$TAG" ${FMAX:+--fmax $FMAX} ${KEEP:+--keep} 2>&1)
 grc=$?
 say "gate: $g"
 [ $grc -eq 0 ] || { final "BUILD no $g"; exit 1; }
