@@ -46,3 +46,14 @@ The Newton forecasts above assumed a start near 5e-27. The start is 3.03e-25, so
 | gate | step 1 cut at least 3x; step 2 max abs F at most 1e-26 | |
 
 Both are scored at the step against the Newton line; the table rows above stay as written.
+
+## Scored: Newton step 1 (read 20:14 UTC; run.log, gate.out; gate 1 passes)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 1: max abs F after (mine) | 1e-27 (2e-28 to 1e-26) | 6.846e-28 (from 3.030e-25, a 443x cut), dDelta -2.307e-29 | in range, 1.5x below the point |
+| Newton step 1: max abs F after (t5's) | 3e-27 (4e-28 to 3e-26) | 6.846e-28 | in range, 4.4x below the point, near the low end |
+| Newton seconds, step 1 | 8,000 (6,500 to 9,800) | 7844 (1.378 s per plan step at 5691) | hit |
+| gate 1 (cut at least 3x) | | 443x, goes on to step 2 | pass |
+
+dDelta is 70x W4's step 1 (+3.3e-31): the valley offset moved Delta by -2.3e-29. Step 2 is due about 22:25 UTC.
