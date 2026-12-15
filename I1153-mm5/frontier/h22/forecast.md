@@ -1983,3 +1983,66 @@ W27's forecast above (written 11:01:17, before W26's value) stays as written; wi
 
 Chord after the last call: 6 taken, 0 rejected in both. In both runs the chord phase after call 2 took 1 step and rejected 1 (the log numbers the next call 4), as in W23 and W24.
 The walk-check diffs (e-12) by n: n21 -21.00, n22 -23.73, n23 -25.35, n24 -26.28, n25 -24.36, n26 -20.84, n27 -16.40. The Delta - Delta0 step per point falls: -13.59 (n23), -12.70, -11.66, -9.18, -7.23 (n27). My forecasts assumed -12.2e-12 a point for n26 and n27, so the diffs of W25 and W26 were the part of those forecasts that missed (W26's two rows by 0.5e-12 and 0.6e-12).
+
+## W27 and W28 builds and starts scored (W28's state 0 not yet out), written 11:02
+
+| Row | W27 forecast | W27 actual | W28 forecast | W28 actual |
+|---|---|---|---|---|
+| BUILD, reason string | no, "control keep did not fail at KEEP: (rc 1)" | same | same | same |
+| B1 margin | 3.678e-4 (3.65e-4 to 3.70e-4) | 3.6773e-4 | 3.603e-4 (3.58e-4 to 3.62e-4) | 3.6023e-4 |
+| pilot start after the previous point's end | 70 s (45 s to 130 s) | 46 s (11:01:29) | 55 s (45 s to 130 s) | 47 s (11:01:54) |
+| state 0 \|F\| | 4.3e-2 (4.0e-2 to 4.7e-2) | 4.38e-2 | 4.3e-2 (4.0e-2 to 4.7e-2) | pending |
+
+All scored rows hit. The Newton call 1 of W27 started 11:01:59.
+
+W28's state 0 |F| (written 11:02): 4.40e-2 against 4.3e-2 (4.0e-2 to 4.7e-2), a hit. Its Newton call 1 started 11:02:31.
+
+## Forecast for W29 (lane B, D 3.01, n = 30), written 12:58:25, after its build began (12:57:51) and before I read any of its output
+
+Read before this forecast: W27's end (n28: Delta - Delta0 -3.621882e-9, diff to W25 -9.582e-12) and W28's chord 5 line (12:57:33); not yet read: W28's walk-check line, any W29 build output.
+The step of Delta - Delta0 per point fell from -7.23e-12 (n27) to -2.35e-12 (n28). The steps by n23 to n28: -13.59, -12.70, -11.66, -9.18, -7.23, -2.35 (e-12). The drop at n28 is larger than the earlier trend (second differences 0.9, 1.0, 2.5, 2.0, 4.9e-12), so the next steps are uncertain in sign: I take -0.5e-12 for n29 and +1e-12 for n30, each with a spread of 4e-12.
+
+| Row | W29 (n30) | Range |
+|---|---|---|
+| BUILD | no, P 0.95; reason "control keep did not fail at KEEP: (rc 1)", P 0.8 | |
+| B1 margin of the predicted state | 3.527e-4 (the margin fell 7.50e-6 from W27 to W28) | 3.51e-4 to 3.545e-4 |
+| pilot start after W27's end | 47 s | 44 s to 130 s |
+| state 0 \|F\| | 4.4e-2 | 4.0e-2 to 4.7e-2 |
+| Newton solves | 3 | 2 to 4 |
+| wall, two pilots together | 7,000 s | 5,800 s to 8,000 s |
+| Delta - Delta0 | -3.6222e-9 | -3.6270e-9 to -3.6170e-9 |
+| diff to W27 (n28) | -0.5e-12 | -8e-12 to +9e-12 |
+| walk check | yes (P 0.95) | |
+
+## Forecast for W30 (lane A, D 3.00996875, n = 31), written 12:58:37, after its build began (12:58:10) and before I read any of its output
+
+Disclosure: written after W28's end line (n29: Delta - Delta0 -3.619443e-9, diff to W26 +0.0858e-12) was out. W29's forecast above (12:58:25) was written before that line was read; its n29 step assumption was -0.5e-12 and the actual step is +2.44e-12 (inside the 4e-12 spread).
+The series by n27 to n29: -3.619528, -3.621882, -3.619443 (e-9); the steps were -2.354e-12 (n28) and +2.439e-12 (n29). The trend of falling steps has ended: the series peaked in magnitude at n28. I take +1.5e-12 for the steps at n30 and n31, spread 4e-12 each.
+
+| Row | W30 (n31) | Range |
+|---|---|---|
+| BUILD | no, P 0.95; reason "control keep did not fail at KEEP: (rc 1)", P 0.8 | |
+| B1 margin of the predicted state | 3.452e-4 | 3.43e-4 to 3.47e-4 |
+| pilot start after W28's end | 47 s | 44 s to 130 s |
+| state 0 \|F\| | 4.4e-2 | 4.0e-2 to 4.7e-2 |
+| Newton solves | 3 | 2 to 4 |
+| wall, two pilots together | 7,000 s | 5,800 s to 8,000 s |
+| Delta - Delta0 | -3.6164e-9 | -3.6250e-9 to -3.6080e-9 |
+| diff to W28 (n29) | +3e-12 | -6e-12 to +12e-12 |
+| walk check | yes (P 0.95) | |
+
+## W27 and W28 scored, written 12:58:54
+
+| Row | W27 (n28) forecast | W27 actual | W28 (n29) forecast | W28 actual |
+|---|---|---|---|---|
+| Newton solves | 3 (2 to 4) | 3 (calls 1, 2, 4 of the log: 2,228 s, 2,209 s, 2,213 s) | 3 (2 to 4) | 3 (calls 1, 2, 4: 2,237 s, 2,195 s, 2,207 s) |
+| wall | 6,900 s (5,600 to 8,000) | 6,982 s (11:01:29 to 12:57:51) | 6,900 s (5,600 to 8,000) | 6,976 s (11:01:54 to 12:58:10) |
+| final \|F\| | no forecast | 9.92e-28 | no forecast | 4.49e-27 |
+| Delta - Delta0 | -3.6273e-9 (-3.6220 to -3.6330) | -3.621882e-9, 0.12e-12 outside (low side of magnitude) | -3.6293e-9 (-3.6250 to -3.6340) | -3.619443e-9, 5.6e-12 outside, a miss |
+| diff to the lane's previous point | -15e-12 (-10 to -20), to W25 | -9.582e-12, 0.42e-12 outside | -9.8e-12 (-6 to -14), to W26 | +0.0858e-12, 6.1e-12 outside, a miss |
+| walk check | yes (P 0.9) | yes, bar 50e-12 | yes (P 0.9) | yes |
+
+The W27 forecast was written before W26's value (11:01:17) and assumed steps of -8.0 and -7.0e-12 at n27 and n28. The W28 forecast was written 11:01:37, before n28 was known, and assumed -5.6e-12 (n28) and -4.2e-12 (n29).
+Actual steps of Delta - Delta0 by n: n23 -13.59, n24 -12.70, n25 -11.66, n26 -9.18, n27 -7.23, n28 -2.354, n29 +2.439 (e-12). The series reached its largest magnitude at n28 (-3.621882e-9) and turned back at n29 (-3.619443e-9). No forecast of mine assumed a turn; the falling-step trend was extrapolated linearly, and it reversed sign two points later.
+Walk-check diffs (e-12) by n: n24 -26.28, n25 -24.36, n26 -20.84, n27 -16.40, n28 -9.58, n29 +0.086.
+Read-in-order disclosures: W29 pilot start and B1 margin (12:58:37) hit: B1 3.5273e-4 against 3.527e-4 (3.51e-4 to 3.545e-4), start 46 s after W27's end against 47 s (44 s to 130 s). W30's B1 and start not yet read.
