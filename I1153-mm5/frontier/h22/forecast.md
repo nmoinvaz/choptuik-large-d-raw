@@ -2162,3 +2162,8 @@ State 0 |F|, Newton solves, wall, Delta - Delta0, diff, d6, walk check and waite
 | state 0 \|F\| | 4.50e-2 (4.0e-2 to 4.9e-2) | 4.51e-2 (16:54:36) | 4.52e-2 (4.0e-2 to 4.9e-2) | 4.53e-2 (16:54:34) | both hit |
 
 Delta0 (walk check, 6 P(n-1) - 8 P(n-2) + 3 P(n-3)): W33 2.0626023724393907134375403591290331580908667646048, W34 2.0621017569124443095978524580915524585741865635212.
+
+### Slip, 16:55:15
+The first hc of the W31/W32 report (16:55:02) went to the mistyped address "nathan-macbook-air-m5-3/t5" (no "s"), rc 4, "unknown machine"; resent to nathans-macbook-air-m5-3/t5 at 16:55:11, rc 0. The same slip as 23:30:24.
+
+The memory entry written at 16:55:29 was stamped 16:56; corrected to 16:55 at 16:55:32.
