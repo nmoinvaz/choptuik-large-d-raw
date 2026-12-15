@@ -2082,3 +2082,21 @@ The steps of Delta - Delta0 by n27 to n29 were -7.23, -2.35, +2.44 (e-12); the s
 
 Steps of Delta - Delta0 by n (e-12): n28 -2.354, n29 +2.439, n30 +5.579, n31 +12.322. The steps now grow: +2.44, +5.58, +12.32 (each about 2.2 times the last). The series is leaving its n28 minimum (-3.621882e-9) at an accelerating rate, so the forecasts that took a constant +1e-12 a point are low by the growth, and the W31 and W32 forecasts (written 14:15:58, +1e-12 a point) will probably miss in the same direction.
 Walk-check diffs (e-12) by n: n24 -26.28, n25 -24.36, n26 -20.84, n27 -16.40, n28 -9.58, n29 +0.09, n30 +8.02, n31 +17.90. They rise by about 8 to 10e-12 a point from n28; the bar 50e-12 would be passed at about n35 or n36 on that rate.
+
+## W31 and W32 builds and starts scored (W32 state 0 pending), written 14:57:17
+
+| Row | W31 (n32) forecast | W31 actual | W32 (n33) forecast | W32 actual |
+|---|---|---|---|---|
+| BUILD, reason string | no, "control keep did not fail at KEEP: (rc 1)" | same | same | same |
+| B1 margin | 3.377e-4 (3.36e-4 to 3.395e-4) | 3.3767e-4 | 3.302e-4 (3.285e-4 to 3.32e-4) | 3.3013e-4 |
+| pilot start after the end of the run it follows | 47 s (44 s to 130 s) | 45 s (14:56:28, after W29's end 14:55:43) | 47 s (44 s to 130 s) | 69 s after W29's end (14:55:43, the later of the two ends it waits for; 77 s after W30's), 22 s over the point forecast, inside the range |
+| state 0 \|F\| | 4.46e-2 (4.0e-2 to 4.9e-2) | 4.47e-2 | 4.48e-2 (4.0e-2 to 4.9e-2) | pending |
+
+The W32 build began 14:56:05, 22 s after W29's end: lane A waits on both W29 and W30 and polls, so the wait is the lane's polling delay, not the build (46 s, as before). W31's Newton call 1 started 14:56:58.
+
+W32 state 0 (written 14:57:49): |F| 4.49e-2 against 4.48e-2 (4.0e-2 to 4.9e-2), a hit. Its Newton call 1 started 14:57:29.
+
+## Forecast for the acceptance of chk_rp_c.py (t5's order of 15:05), written 15:05:17, before any run of it
+
+The script was written from t5's heredoc; its sha256 printed cd877bd5...558bb, equal to the one given (15:05:08).
+Expected, from t5's message: n29, n30, n31 print "yes" with the fields of W28/W29/W30's check.txt up to "diff" unchanged, and d6 -1.148e-12, 1.791e-12, -1.769e-12. Controls on n31: --plant 6e-11 prints "no" (d6 5.823e-11), --plant -6e-11 "no" (-6.177e-11), --plant 4e-11 "yes" (3.823e-11). My own probability that every line matches at the printed digits: 0.85 (the likelier slip is a trailing digit of d6 or a field of check.txt that the old check wrote with a different format).
