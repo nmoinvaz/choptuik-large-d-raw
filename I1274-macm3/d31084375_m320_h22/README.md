@@ -27,3 +27,12 @@ If `rii.py` refuses the 22-node state, the chain stops there and I ask t5 before
 ## Report
 
 At the end of the checks and at the end of the run, with the factor's time against my D 3.0109375 gamma run (`../d3109375_m320/`: factor 38,000 s at 8 threads, 5239 steps, Newton steps 5,118 and 5,296 s, 49,608 s in all).
+
+## Result (2026-12-15 06:56 UTC; run ended 2026-12-15 06:53:53 UTC, rc 0; numbers from `score.py`)
+
+- lam 8.7840894957476814777, gamma = 1/lam 0.11384219166757047048 at D 3.01084375, M 320, 22 nodes.
+- max abs M(lam)x / max abs x 6.790e-23; 4 steps to tol 1e-15 (corrections 1.079e-04, 2.298e-10, 1.594e-14, 2.958e-18).
+- Checks: plain 7.291e-28, stored 7.291e-28, control 2.325e-04; rule go. Newton: 7.291e-28 -> 2.250e-28 (dDelta +1.621e-31, 5392 s) -> 1.216e-27 (dDelta +7.594e-32, 5501 s); the gate passed.
+- Factor 43,597 s (pivots 2.876e-05 to 1.291e+03) against 38,000 s in `../d3109375_m320/` (8 threads, 5239 steps): 1.147 times. Iterations 309.5, 260.5, 207.3, 204.3 s; residual check 52 s; compare step 211 s; wall 55,761 s; peak resident 3.396 GB.
+- Compare (rerun of the iteration at the state before the Newton steps): lam(after) - lam(before) -2.141e-19, gamma +2.775e-21. This is the shift the two Newton steps cause in the run's own lam, not an error bar on gamma.
+- Scored forecast: `forecast.md`. Files: `rii_m320_block` (JSON rows), `rii_m320_block.log`, `nh31084375h22w_D3.010844_M320_newton.npz` (the state after the Newton steps), `score.py`.

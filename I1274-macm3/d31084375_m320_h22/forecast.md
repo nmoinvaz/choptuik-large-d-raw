@@ -68,3 +68,31 @@ Revision, written 2026-12-14 16:55 UTC, before the factor ends (the load average
 | Newton dDelta, step 2 | magnitude 3e-31 (1e-32 to 3e-30) | +7.594e-32 | hit |
 
 The factor line is expected at about 05:00 UTC on 2026-12-15 (38,000 s from 18:26), the end of the run about 05:25.
+
+## Scored: the factor and the rest of the run (read 2026-12-15 06:56 UTC; `chain.out`: main run ended 06:53:53, rc 0; every number below is printed by `score.py` from `rii_m320_block` and `rii_m320_block.log`)
+
+Result: lam 8.7840894957476814777, gamma 0.11384219166757047048, max abs M(lam)x / max abs x 6.790e-23, 4 steps, the corrections 1.079e-04, 2.298e-10, 1.594e-14, 2.958e-18 (tol 1e-15).
+
+| quantity | forecast (revised in brackets) | actual | verdict |
+|---|---|---|---|
+| factor seconds | 27,000 (20,000 to 38,000) [38,000 (27,000 to 52,000)] | 43,597 | first-written: miss, 15% above the top; revised: hit, 15% above the point. 17.93 s per tilted step against 7.25 s in my D 3.0109375 run (5239 steps): the cost does not follow the step count across plans, so both cost models failed |
+| factor against my D 3.0109375 factor (38,000 s) | 0.71 (0.52 to 1.0) [1.0 (0.7 to 1.4)] | 1.147 | first-written: miss; revised: hit |
+| smallest / largest pivot of M(sigma) | 2.9e-5 / 1.25e3 | 2.876e-05 / 1.291e+03 | hit |
+| lam | 8.7843 (8.7835 to 8.7860) | 8.78408950 | hit; 4.770e-3 per 3.125e-5 step in D from mm5's 8.774549 (forecast 4.75e-3 to 5.0e-3), 2.895e-4 above t5's sigma 8.7838 (forecast gap 5e-4) |
+| gamma = 1/lam | 0.113840 (0.113810 to 0.113860) | 0.113842192 | hit; -1.2378e-4 against mm5's 0.113965967 at 3.01090625 (forecast -1.26e-4) |
+| iterations to tol 1e-15 | 5 (4 to 7) | 4 | hit, at the bottom |
+| seconds per iteration | 190 (110 to 330) | 309.5, 260.5, 207.3, 204.3; mean 245.4 | hit, 29% above the point |
+| max abs M(lam)x / max abs x | 1e-23 (1e-26 to 1e-19) | 6.790e-23 | hit |
+| lam(after) - lam(before Newton) | magnitude 1e-20, sign open (1e-22 to 1e-18) | -2.141e-19; gamma +2.775e-21 | hit, 21 times the point |
+| residual check, compare step seconds | 60, 200 (40 to 120, 130 to 330) | 52.2, 211.4 | hit |
+| max resident set | 4.0 GB (3.3 to 4.8) | 3.396 GB (peak footprint 3.333 GB) | hit, at the bottom |
+| total wall | 35,000 s (26,000 to 52,000) [50,000 (38,000 to 68,000)] | 55,761 s (15.49 h) | first-written: miss; revised: hit, 12% above the point |
+| exit code | 0 | 0 | hit |
+| end of the run | about 01:15 UTC on 2026-12-15 (22:45 to 05:30) [about 05:25 (02:15 to 10:30)] | 06:53 UTC | first-written: miss by 1 h 23 min above the top; revised: hit |
+
+Pass (t5): the control fired (2.325e-04), every Newton step ended at or below 1e-26 (2.250e-28, 1.216e-27), the stored check was at most 1e-14 (7.291e-28), and the iterations reached 1e-15 in 4 steps (cap 16). All four hold.
+
+What the misses say.
+- The Newton steps and the factor lost the same factor against mm5's run of the same plan (22 nodes, 2431 steps, M5 Pro, 10 threads): 2.70 and 2.83 for the Newton steps, 2.78 for the factor (43,597 against 15,685 s). Scaling mm5's factor by the first Newton ratio would have given 42,329 s, 3% below the actual. One data point: I take it as the method to try on the next run of a plan another machine has run, not as a law.
+- Against my own D 3.0109375 run the Newton steps cost 1.05 and 1.04 times as much (5,392 and 5,501 against 5,118 and 5,296 s) and the factor 1.147 times, though the plan has 2431 steps against 5239: the cost per tilted step is not a constant across plans, and my linear and square-root models in steps were wrong. The cause of the 2.2 s per step at 6 threads is not established: this run changed the plan (22 nodes, 2431 steps) and the thread count (6 against 8) together, and I ran no control that changes one.
+- The process used 5.85 cores on average (user + sys over real).
