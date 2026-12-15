@@ -885,3 +885,7 @@ Per call, D 3.01425f against its neighbours:
 | 3.01425f | 1.78e-2 | 1.24, 0.25 | 0.80, 0.5 |
 
 Reading: the start was 16 times 3.0145f's and the two calls cut it by 1.24 and then raised the max norm. dz_full fell from 332.7 to 15.6 and lam rose from 0.25 to 0.5, which a Newton run entering its quadratic basin does, but two calls (8 to 9.5 h of the machine's time at the shared speed) did not get there. t5's order: stop and report; the next try is D 3.014375 (option c), which is t5's to order. Raw: this folder; the call 3 start was killed at 15:11:11, nothing of call 3 was written.
+
+## 15 Dec 15:16 UTC: t5's m375 (sent 15:15 UTC)
+
+No D 3.014375: the M 384 ladder stops at D 3.0145 (the M change is read at 3.015, 3.01475 and 3.0145). The ladder's threads go to a second gamma reading, #1274, `I1274-dh610/d3105_m320_h22/`, beside pid 2755000.
