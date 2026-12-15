@@ -62,3 +62,7 @@ Revised after the checks (the other rows stand):
 | P(after step 2 at most 1e-26) | about 0.85 | 0.5 |
 
 t5's reason: rii matches at the valley node, the walk at the outer end, so the start is that discretization's offset, larger at lower D (1.6e-25 here, 3.0e-25 at dh370's W32); the Newton step should take it to a level near the walk's own. The gate stays as written; a stop after step 2 with a cut of at least 3 times is restarted from the saved state (one Newton step, the 1e-26 gate), a cut below 3 times is reported. The restart path was read before it is needed (`restart_test/`: the first job's saved state reads at its saved |F| 2.678e-28, control 2.342e-4).
+
+## Revised 2026-12-15 19:02 UTC, after the second job's Newton line 2
+
+The second job's factor started 19:00:33 and runs beside this job until its end, about 04:50 UTC 16 Dec (03:30 to 07:45); this job runs beside it to then. Newton line 1 about 20:20 and line 2 about 22:30 stand (the second job's step 1 took 7,634 s beside another job, its step 2 5,542 s). This job's factor from 22:30: shared to 04:50 (6.3 h at 0.63 is about 14,300 s solo-equivalent of the 23,000), the rest alone: the factor line about 07:10 UTC 16 Dec (05:15 to 10:30), the run end about 07:40 (05:45 to 11:00). The row of 18:09 (06:10 and 06:40) is replaced.
