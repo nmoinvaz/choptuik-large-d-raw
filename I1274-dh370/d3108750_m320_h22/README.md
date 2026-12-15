@@ -18,3 +18,9 @@ sigma 8.7790: lambda at 3.01090625 is 8.77455 and rises about 4.8e-3 per 3.125e-
 Gate (gate.sh, a second unit): after each Newton line, max abs F above 1e-26 stops the run before the factor.
 
 Files: forecast.md, chain.sh, gate.sh, rule.py, checks.log, chk_*.log, probe_stop.txt, run.log (with /usr/bin/time -v), run.jsonl, run_newton.npz, stamps.log.
+
+## Result (2026-12-15 02:26:54 UTC, exit 0, 14:07:43 wall, 3.36 GB peak)
+
+lam 8.7793134215501820085, gamma 0.11390412347568608356 at D 3.010875, M 320 (tilted designed chart, 22 nodes).
+Newton: |F| 6.981e-29 -> 1.633e-27 -> 6.654e-29, dDelta -4.743e-32 and +4.609e-31. Pivots of M(sigma) 2.89e-5..1.18e3. Residual 1.009e-22.
+lam(after Newton) minus lam(before): -3.176e-19. Scored forecast in `forecast.md`.

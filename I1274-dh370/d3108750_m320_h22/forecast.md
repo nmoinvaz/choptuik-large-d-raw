@@ -53,3 +53,24 @@ lambda: 8.77455 + 4.8e-3 = 8.77935 (t5's rate); sigma 8.7790 is 3.5e-4 below (mm
 
 Seconds per plan step: 1.383 here (937cee01c, 10 threads on 6 cores, 5691 steps) against 1.351 at D 3.03 (5936ee3b, 6 threads, 6344 steps) and 1.292 at D 3.024 (8259d1c4, 6 threads, 2553 steps): no 6% gain from the new build or the extra threads on this machine.
 Revised forecast of the factor: 6.16 x 1.02 x 5691 = 35,800 s (from 16:41:44, so it ends about 02:40 UTC 2026-12-15); the whole run about 04:10 UTC (the first forecast, 02:15, assumed the 6% gain).
+
+## Scored: the factor and the iterations (run ended 2026-12-15 02:26:54 UTC, exit 0; run.log)
+
+Result: lam 8.7793134215501820085, gamma 0.11390412347568608356, max abs M(lam)x / max abs x 1.009e-22. Convergence bars: last |dlam| 1.591e-15 (1.8e-16 of lam, bar 1e-15 of lam), residual 1.0e-22 (bar 1e-15), lam 3.1e-4 from sigma. All pass.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor seconds | 34,000 (22,000 to 45,000); revised 35,800 | 34,041 (5.98 s per plan step) | hit; the 6% gain of 937cee01c is not visible in the Newton (1.383 s/step) but the factor is 3% under D 3.03's 6.16 |
+| smallest / largest pivot | 3e-5 / 1.2e3 | 2.89e-5 / 1.18e3 | hit (the same as mm5's at 3.01090625) |
+| lam | 8.77935 (8.7790 to 8.7797) | 8.7793134215501820085 | in range, 3.7e-5 below the point |
+| gamma | 0.113903 (0.113899 to 0.113907) | 0.11390412347568608356 | in range |
+| iterations to tol | 5 (4 to 7) | 4 (changes +3.1e-4, -1.8e-7, +9.4e-12, -1.6e-15) | in range |
+| seconds per iteration | 300 (220 to 420) | 268, 220, 176, 182 | in range at the low end |
+| max abs M(lam)x / max abs x | 1e-24 (1e-26 to 1e-15) | 1.009e-22 | in range |
+| lam(after Newton) - lam(before) | magnitude 1e-21 (1e-23 to 1e-18) | -3.176e-19 (gamma +4.121e-21) | in range, 300x above the point |
+| max resident set | 2.8 GB (2.2 to 4) | 3.36 GB | in range |
+| whole run | 50,000 s (9 to 18 h) | 50,863 s (14:07:43) | hit |
+| end of run | about 02:15 UTC (21:00 to 07:00) | 02:26:54 UTC | in range |
+| exit code | 0 | 0 | hit |
+
+Misses: Newton step 2 |F| (1.5x below its range); the Newton speed gain of the new build (none seen).
