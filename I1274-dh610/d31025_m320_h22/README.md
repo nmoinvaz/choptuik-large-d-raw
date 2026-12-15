@@ -20,3 +20,8 @@ Gate (`gate.py` through gate.sh, a second unit; t5's m378 after dh370's m377): N
 Units: chain-h22-1274-d31025-dh610 (chain.sh), gate-h22-1274-d31025-dh610 (gate.sh), stamps-h22-1274-d31025-dh610 (stamps.sh).
 
 Files: forecast.md, chain.sh, gate.sh, gate.py, stamps.sh, rule.py, checks.log, chk_*.log, probe_stop.txt, run.log (with /usr/bin/time -v), run (the json records), run_newton.npz, stamps.log, gate.log.
+
+## Restart rule (t5's hc m379, 2026-12-15 18:15 UTC)
+
+The step-2 limit stays 1e-26. If |F| after step 2 is above 1e-26 and step 2 cut it by at least 3 times, the run is still converging: restart in `restart_s2/` from the state saved after step 2 (`run_newton.npz`, copied there with its sha256 in that README), one Newton step and the same 1e-26 gate (`restart_s2/gate.py`, selftest and two mutations), then the factor and the rest as here. If step 2 cut by less than 3 times: a stall, stop and report, no restart. A stop after step 1 (cut under 3) is reported, no restart. t5's reason for the high start: rii matches at the valley node while the walk solves with the match at the outer end (`--match out` reproduces the walk's own |F|), so |F| here is that discretization's offset (1.6e-25 here, 3.0e-25 on dh370's W32), not a floor.
+`restart_test/`: the saved-state read of the first job's `run_newton.npz`, |F| 2.678e-28 as saved, control fires.

@@ -53,3 +53,12 @@ Revised after the checks (the other rows stand):
 | Newton max abs F after step 2 | 1e-26 | 1e-27 to 2e-25; P(at most 1e-26, the gate, given step 1 passed) 0.5 | step 2 cut 1.66 times at W3 |
 | the gate passes both steps | P 0.4 | | |
 | exit code | 0 | P 0.4 | the gate stops it with P 0.55 |
+
+## t5's forecast (hc m379, 18:15 UTC) and the restart rule, to score at the lines
+
+| quantity | t5 | mine (revised 18:14) |
+|---|---|---|
+| Newton max abs F after step 1 | about 2e-27 (3e-28 to 2e-26) | 2e-26 (1e-27 to 4e-25) |
+| P(after step 2 at most 1e-26) | about 0.85 | 0.5 |
+
+t5's reason: rii matches at the valley node, the walk at the outer end, so the start is that discretization's offset, larger at lower D (1.6e-25 here, 3.0e-25 at dh370's W32); the Newton step should take it to a level near the walk's own. The gate stays as written; a stop after step 2 with a cut of at least 3 times is restarted from the saved state (one Newton step, the 1e-26 gate), a cut below 3 times is reported. The restart path was read before it is needed (`restart_test/`: the first job's saved state reads at its saved |F| 2.678e-28, control 2.342e-4).
