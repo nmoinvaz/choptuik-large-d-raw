@@ -2373,3 +2373,13 @@ The 20:52:41 rows for W39/W40 stand and are scored as written (-3.3162e-9 and -3
 
 The last Newton call's |F| over the six calls since W33: 8.49e-10, 1.02e-8, 5.54e-9, 1.62e-8, 3.98e-8, 3.76e-8, rising; the revised point 2.5e-8 follows the last two and the range keeps the geometric middle (1e-8) inside. The wall point 7,075 s sits between the no-build W35/W36 values (7,065 to 7,071 s) and the build-overlapped W37/W38 (7,081, 7,088 s); the build ended 23:16:50, 27 min into call 1 of W39/W40. W41 starts after W39 ends (about 00:48:30) and W42 after W40 ends (about 00:49:00); the call and end times of W41 and W42 are not forecast. The walk check at W41 reads points 41 to 36, of which W40's (n41) is pending until about 00:48; W41 starts after it, so waited is 0.
 The four Delta - Delta0 rows assume the growth in steps continues to slow. They would fail together if the step growth stops slowing or if the fresh-chart offset scatter (untested, listed open in the notes) shows up.
+
+## W39 and W40 call 1 scored, 23:30:18 UTC (W39 call 1 ended 23:29:04, W40 call 1 ended 23:29:44), against the 23:20:01 forecast
+
+| Row | W39 (n40) forecast | actual | W40 (n41) forecast | actual |
+|---|---|---|---|---|
+| call 1 end | 23:27:38 (23:26:30 to 23:29:30) | 23:29:04, in range, 86 s after the point | 23:28:18 (23:27:10 to 23:30:10) | 23:29:44, in range, 86 s after the point |
+| call 1 end \|F\| | 3.0e-4 (1.5e-4 to 5e-4) | 3.14e-4, hit | same | 3.17e-4, hit |
+
+Call 1 durations (call start to state 1, from the run logs): W33 2,275 s, W34 2,279, W35 2,271, W36 2,276, W37 2,279, W38 2,283, W39 2,326, W40 2,326. The 20:52 and 23:20 point rows used about 2,240 s, which is 35 to 43 s below the logged 2,271 to 2,283 s of the last six runs (a calibration slip of mine: I took the figure from memory, not from these logs). W39 and W40 ran another 43 to 55 s over those six, while the build of main 55e8acb2 (4 jobs, I1294-mm5) ran for 27 of their 39 minutes; I cannot separate the build's share from scatter with two points. The call 1 |F| at the end has risen by about +0.035e-4 a point since W33 (2.92, 2.96, 2.99, 3.03, 3.06, 3.10, 3.14, 3.17e-4).
+Consequence for the rows still open: the call 2 end (00:04:30, range 00:03:15 to 00:06:30) and the end (00:47:41 and 00:48:10) were set from the 2,240 s call. The wall point of 7,075 s came from the end-to-end walls of W35 to W38 and is not affected by that figure, but the 43 to 55 s of the build's share is. I do not change these rows; they are scored as written.
