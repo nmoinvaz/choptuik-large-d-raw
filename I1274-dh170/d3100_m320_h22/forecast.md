@@ -38,7 +38,7 @@ Pass (t5): the control fires (above 1e-10), the stored check is at most 1e-14, e
 | quantity | forecast | actual | verdict |
 |---|---|---|---|
 | `plain` max abs F | 5.5e-27 (3e-27 to 1e-9) | 8.596e-25 | inside the range, 160 times above the point |
-| `stored` max abs F | 5.5e-27 (3e-27 to 1e-26) | 8.595e-25 | miss: 160 times above the forecast and 160 times above W29's own |F| 5.485e-27, though far under the 1e-14 limit; plain and stored agree to 4 digits, so the plan is not the cause (my guess, untested: hp's residual here sums in another order than mm5's i1153 pilot at 10 threads; the 21-node D 3.0109375 read 2.504e-27) |
+| `stored` max abs F | 5.5e-27 (3e-27 to 1e-26) | 8.595e-25 | miss: 160 times above the forecast and 160 times above W29's own |F| 5.485e-27, though far under the 1e-14 limit; plain and stored agree to 4 digits, so the plan is not the cause (cause (t5, 15:17 UTC): rii.py matches at the valley node (match 6), mm5's walk solver at the state's match node; the 21-node D 3.0109375 read 2.504e-27) |
 | `control` max abs F | 2.4e-4 (1e-6 to 1e-3) | 2.832e-04 | hit, 18% above |
 | check seconds (plain, stored, control) | 70, 45, 60 | 42, 30, 30 | hit, 0.5 to 0.7 of the point |
 | stop rule | go, P 0.9 | go | hit |

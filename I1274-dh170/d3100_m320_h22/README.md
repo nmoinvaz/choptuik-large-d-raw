@@ -24,3 +24,5 @@ Checks, each `--tilt --check_only --sigma 0`: `plain`, `stored` (`--plan stored`
 ## Checks (15:16 UTC 15 Dec)
 
 plain 8.596e-25, stored 8.595e-25, control (`--mutate=chart`) 2.832e-04; `rule.py`: go (15:15:53 UTC). Units: `i1274w29` (chain.sh, started 15:14 UTC), `i1274w29w` (watch_newton.sh).
+
+Note on the checks (t5, hc 15:17 UTC 15 Dec): the plain and stored |F| of 8.6e-25, against the walk's 5.5e-27, is a matching difference. rii.py matches at the valley node (match 6), mm5's walk solver at the state's match node; the same state on rii with --match out gives the walk's value (macm3 found it at W5, raw I1274-macm3/d3107500_m320_h22/README.md, a30b06386). rii's --newton 2 steps converge the state in its own arrangement, and the watcher still stops the unit on a step above 1e-26.
