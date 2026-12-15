@@ -55,3 +55,15 @@ The check seconds read 4 times my point, so my per-step and factor seconds are p
 | Newton dDelta, step 1 | magnitude 3e-30 (1e-31 to 1e-27) | +7.856e-32 | miss, below the range by 1.3 times (mm5's 22-node step: +1.759e-31) |
 
 Rows still to score: Newton step 2, factor, iterations, result. c has ended (22:58), so what follows runs with no other job of mine on the machine; step 2, the factor and the iterations should run faster than step 1, but I leave the written forecast rows as they are.
+
+## Scored: Newton step 2 (01:54 UTC 15 Dec; log line stamped 38,888 s after the run start)
+
+`newton 2: |F| 4.893e-28 -> 6.673e-28, dDelta -3.612e-31 (10355 s)`
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton seconds, step 2 | 9,000 (6,500 to 13,000) | 10,355 | hit, inside the range, 15% above the point; this step ran alone (c ended 22:58), so 10,355 s is the uncontended 4-thread figure |
+| Newton max abs F after 2 steps (bar 1e-26) | 1e-27 (2e-28 to 1e-26); P(below 1e-26) 0.85 | 6.673e-28 | hit, below the bar by 15 times |
+| Newton dDelta, step 2 | magnitude 3e-30 (1e-31 to 1e-27) | -3.612e-31 | inside the range, at its low end |
+
+Both Newton steps passed the stop rule (below 1e-26); the factor started at 01:54 UTC. Factor forecast 60,000 s (42,000 to 90,000): the line is expected about 18:30 UTC 15 Dec.
