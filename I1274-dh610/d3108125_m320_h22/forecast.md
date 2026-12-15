@@ -96,3 +96,16 @@ rii.py pid 2755000 got SIGSTOP at 06:38:59 UTC (stamps.log) and is stopped while
 ## 15 Dec 07:40 UTC: resumed
 
 The 3.0145f pilot ended at 07:40:45 (SIGTERM after state 5, t5's m361). The resume unit sent SIGCONT to rii.py pid 2755000 at once: paused 06:38:59 to 07:40:45, 1 h 01 min 46 s (stamps.log). At 07:40:55 the threads were 10 R, 39 S (none T) and the CPU 9.9 cores. The factor has had about 3.4 min of shared time before the pause and runs alone from 07:40:45. Forecast: the factor ends about 14:35 UTC (13:00 to 21:00; the solo speed on this machine is not measured, the 25,000 s is dh370's scaled by this machine's Newton-step time), the iterations about 230 s each solo (3 of them, 2 to 5), `--compare` after them; the run ends about 15:20 (13:30 to 22:00). The log's "[ N s]" stamps from here on include the 3,707 s pause.
+
+## Scored: the factor (read 2026-12-15 17:18 UTC; run.log, stamps.log "17:17:27 [ 56766 s] M(sigma) at 8.7890 (block): sign +0 ln|det| nan pivots 2.86e-05..1.37e+03 (38514 s)")
+
+The factor started 06:35:36 and printed at 17:17:27: 38,514 s of the log's clock, of which 3,707 s are the pause (06:38:59 to 07:40:45, 1 h 01 min 46 s) and the seconds in the log's `[N s]` stamps include it: 34,807 s of run time. It ran beside the 3.0145f pilot for 08:08 to 15:11 (until then solo from 07:40:45), alone 15:11 to 15:17, and beside the D 3.0105 job (`d3105_m320_h22`, from 15:17:43) from then.
+
+| quantity | forecast (15:13 re-forecast) | actual | verdict |
+|---|---|---|---|
+| factor end | 19:20 UTC beside the D 3.0105 job (17:30 to 03:00 on 16 Dec; 17:35 alone) | 17:17:27 | MISSED early: 2 h 03 min before the point, 13 min below the range; the "alone" 17:35 was 18 min late |
+| factor seconds, solo-equivalent | 25,000 (20,000 to 45,000) | 20,700 if the shared speed is 0.57 (1,990 s solo, 32,780 s shared), 25,000 if it is 0.70 | not separable from one factor: the two speeds are not measured; the first forecast's 0.57 (the pilot's call 3 against its solo time) may be too low for a pivoted LU beside another job |
+| smallest pivot of M(sigma) | 3e-6 (3e-7 to 3e-5) | 2.86e-05 | at the top of the range, 9.5 times the point; equal to mm5's 2.9e-5 at sigma 5.9e-4 (7.4573: 4.20e-5, 7.4144: 4.65e-5), so the pivot does not scale with sigma's distance from lambda as I assumed |
+| largest pivot | 1.2e3 (5e2 to 1e8) | 1.37e+03 | in range |
+| sign / ln|det| | | +0 / nan | the same line as every earlier block factor in the raw repository (dh370, mm5) |
+| the run's `--compare`, iterations | not yet | running | next |
