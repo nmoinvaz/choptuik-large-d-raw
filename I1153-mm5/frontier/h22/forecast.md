@@ -1384,3 +1384,77 @@ Reasoning: Newton's root is path independent, so a converged W13 on the plan of 
 Outcome: the redesigned chart and plan caused the shift (the converged root does not depend on the start; the two runs differ in the chart and plan, and in the start only through them). The same inputs, the same kernel and the same pilot flags, with Z1's h, h' and plan kept (2431 tilted steps), put Delta 4.375e-9 below the redesigned build's converged value: Delta - Delta0 -3.516349e-9 here, +8.587e-10 in W13_newchart (2081 steps, margin 5.93e-4). The step from W11 is +3.85e-12 over two points, the walk's trend (+4.8e-12 at W10 and W11). Delta as written: 2.0725114180757749982988154639055173483552361092276 (keep) against 2.0725114224508720974470063319294779511262802239095 (redesigned).
 Lane B costs 2,705 s a point with the build against about 7,000 s from the copy start, 2.6 times less, with the Delta on the chain's chart. W13's own plan on its converged state would take 1,831 steps (the log line 'the converged state's own plan'); the 2,431 are the chain's.
 Observed in lane A's W12 call 2 (not forecast): 1,593 s against 2,240 s (2,000 to 2,600) for the same call at W10 and W11, with lane B's cores idle from 02:08 to 02:17 and lane B's pilot starting 02:21 (call 2 ran 02:03 to 02:30). Scored with W12 when it ends.
+
+## W12 scored (converged 03:07:46 UTC, read 03:07 and written 03:09), W14 and W15 forecast
+
+W12 (lane A, n=13, D 3.01053125, copy start from W10), against the 01:27 forecast:
+
+| row | forecast | actual | verdict |
+|---|---|---|---|
+| call 2 abs dz | 2.2 (1.8 to 2.8) | 2.28 | hit |
+| call 2 abs F after | 1.0e-6 (3e-7 to 3e-6) | 1.04e-6 | hit |
+| call 2 time | 2,240 s (2,000 to 2,600) | 1,593 s | MISS (29% under the range's low end) |
+| chord phase after call 2 | 1 or 2 taken, 1 rejected (0.7) | 2 taken, 1 rejected | hit |
+| call 3 abs dz | 8e-3 (3e-3 to 1.3e-2) | 4.39e-3 | hit |
+| call 3 dDelta | -5.4e-12 (-4e-12 to -7e-12) | -4.36e-12 | hit |
+| call 3 abs F after | 2e-11 (5e-12 to 8e-11) | 5.95e-12 | hit (low edge) |
+| last chord phase | 4 or 5 taken, 0 rejected (0.8); final F below 1e-26 | 4 taken, 0 rejected; 3.23e-27 | hit |
+| reason, Newton calls | tol, 3 (0.8) | tol, 3 Newton calls (the log numbers the next call 4 because the chord phase counts as call 3), 5 steps | hit |
+| wall | 7,000 s (6,700 to 7,700); end 03:23 (03:15 to 03:35) | 6,082 s; end 03:07:46 | MISS (9% under the low end; the end 7 min before the early edge) |
+| Delta - Delta0 | -3.5178e-9 (-3.5170e-9 to -3.5186e-9) | -3.518334e-9 | hit |
+| walk-check diff to W10 | +5.0e-12 (4.4e-12 to 5.6e-12) | +4.436e-12 | hit (low edge); walk check yes |
+
+Timing: calls 1, 2, 3 took 2,147 s, 1,593 s and 1,984 s. The W10 and W11 calls took about 2,240 s and W13's call 2,183 s. Calls 2 and 3 of W12 ran beside lane B's pilot at 10 threads (02:20 to 03:02), so lane B's load does not explain call 2 (it ran 02:03 to 02:30, with lane B idle from 02:08 to 02:17 and a 4-thread build 02:17 to 02:20). Cause not found; not tested.
+Delta - Delta0 by point (1e-9): n=9 -3.527637, n=10 -3.525021, n=11 -3.522770, n=12 -3.520200, n=13 -3.518334, n=14 -3.516349. Steps in 1e-12: 2616, 2251, 2570, 1866, 1985.
+
+Forecast for W14 (n=15, lane A, copy start from W12, D 3.01046875, Delta0 2.0720205836591761; written 03:09 UTC, its call 1 began 03:08:14 and no later line has been read; its state 0 line, 4.14e-02, was out before this note and is not scored):
+
+| row | forecast |
+|---|---|
+| call 1 | abs dz 9.5 (9.2 to 9.8), dDelta -3.5e-5 (-3.4e-5 to -3.6e-5), abs F after 2.45e-4 (2.2e-4 to 2.7e-4), 2,150 s (1,700 to 2,500; both lanes at 10 threads) |
+| call 2 | abs dz 2.25 (1.8 to 2.8), abs F after 1.0e-6 (3e-7 to 3e-6), 1,900 s (1,450 to 2,500) |
+| chord phase after call 2 | 2 taken, 1 rejected (0.6) |
+| call 3 | abs dz 4.5e-3 (2e-3 to 1e-2), dDelta -4.4e-12 (-3e-12 to -7e-12), abs F after 6e-12 (1e-12 to 6e-11), 1,900 s (1,450 to 2,500) |
+| last chord phase | 4 taken (3 to 5), 0 rejected (0.8); final F below 1e-26 |
+| reason, Newton calls | tol, 3 (0.8) |
+| wall | 6,200 s (5,600 to 7,200); end 04:51 (04:40 to 05:10) |
+| Delta - Delta0 | -3.5143e-9 (-3.5133e-9 to -3.5153e-9) |
+| walk-check diff to W12 | +4.0e-12 (3.0e-12 to 5.0e-12); walk check yes (0.9) |
+
+Forecast for W15 (n=16, lane B, --keep_chart build from points 14, 13, 12, 11 = W13, W12, W11, W10; written 03:09 UTC; the build began 03:08:16 and I have read one line of it, "control sign rc 1 ... 1 such lines" at 03:08:33, so that row is not scored):
+
+| row | forecast |
+|---|---|
+| controls | zero and keep each exit 1 with one FAIL line of their kind (P 0.95) |
+| B1, B2, KEEP | pass (0.9); B1 4.70e-4 (4.55e-4 to 4.85e-4) |
+| build wall with the controls | 200 s (140 to 320), 4 threads beside lane A's call 1 |
+| state 0 abs F | 5.3e-5 (4.5e-5 to 7.0e-5) |
+| call 1 | abs dz 7e-2 (2e-2 to 3e-1), abs dDelta below 1e-10 (0.7; -3.3e-11 expected), abs F after 8e-10 (1e-10 to 1e-8), 2,200 s (1,800 to 2,600) |
+| Newton calls | 1 (0.7) |
+| chord phase | 7 taken (5 to 8), 0 rejected (0.7), about 21 s a step |
+| final abs F | 5e-28 (1e-29 to 5e-27) |
+| Delta - Delta0 | -3.5124e-9 (-3.5114e-9 to -3.5134e-9) |
+| walk-check diff to W13 | +4.0e-12 (3.0e-12 to 5.0e-12); walk check yes (0.85) |
+| pilot wall | 2,500 s (2,200 to 2,900); pilot start 03:11:40 (03:11 to 03:14), end 03:53 (03:48 to 04:02) |
+
+## Lane A4: W14 from a --keep_chart build (t5's 03:10 order; forecast written 03:12 UTC, before the launch)
+
+Order: stop lane A's copy-start W14 (done 03:10:59; the run is saved as W14_copy, with its log), build W14 (n=15, D 3.01046875) from W13, W12, W11, W10 (lag 1: point n-1 and the three before it, not lane B4's n-2 to n-5) with the build_start.sh KEEP=1 recipe, the three controls and the gate, then the same pilot and flags; both lanes build every start from now on. New script lane_a4.sh (lane_b4.sh with lane_stop_A.txt and LAG1=1 for the first point; lane_a4_test.sh, 6 cases ok, the sources checked: LAG1=1 reads points 14, 13, 12, 11). t5's forecast: 1 Newton call and a chord phase, about 2,700 s with the build.
+The build reads W13, W12, W11 and W10 (Z1 = W13) at a distance of 1 step. A cubic through four points extrapolates with an error that scales as k(k+1)(k+2)(k+3)/24 times the fourth difference: 5 for the 2-step builds (W13's 5.14e-5, W15), 1 for this one. So state 0 should be about 5 times smaller than W13's.
+
+| row | forecast |
+|---|---|
+| controls | sign and zero rc 1 with a B1: FAIL line, keep rc 1 with a KEEP: FAIL line (0.95) |
+| B1, B2, KEEP | pass (0.9); B1 4.75e-4 (4.60e-4 to 4.85e-4) |
+| build wall with the controls | 200 s (140 to 320), 4 threads beside lane B's pilot |
+| state 0 max abs F | 1.1e-5 (4e-6 to 4e-5); below 1e-5 (P 0.4) |
+| Newton calls | 1 (0.7), 2 (0.2): a first call is needed whatever state 0 is, since the chord reuses a Jacobian |
+| call 1 | abs dz 1.3e-2 (3e-3 to 6e-2), abs dDelta below 1e-11 (about -1.3e-12), abs F after 3e-11 (3e-12 to 5e-10), 2,200 s (1,800 to 2,600) |
+| chord phase | 5 taken (4 to 7), 0 rejected (0.7), about 21 s a step |
+| final abs F | 3e-28 (1e-29 to 5e-27) |
+| Delta - Delta0 | -3.5143e-9 (-3.5133e-9 to -3.5153e-9) |
+| walk-check diff to W12 | +4.0e-12 (3.0e-12 to 5.0e-12); walk check yes (0.85) |
+| pilot wall | 2,450 s (2,100 to 2,900); pilot start 03:17:30 (03:16:30 to 03:19), end 03:58 (03:53 to 04:08) |
+| total from the launch | 2,650 s (2,300 to 3,100) |
+
+Supersedes the W14 copy-start forecast above (written 03:09 for the run that was stopped at 03:10:59); that run's call 1 never finished, so its rows are not scored.
