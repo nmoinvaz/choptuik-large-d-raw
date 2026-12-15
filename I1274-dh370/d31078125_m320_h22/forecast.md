@@ -47,3 +47,13 @@ The first start (03:07, checks read 1.404e-27, 1.415e-27, 2.314e-4) was stopped 
 |---|---|---|---|
 | Newton step 1: max abs F after | 1e-27 (2e-28 to 5e-27) | 4.380e-28 (from 1.415e-27), dDelta +3.319e-31 | in range |
 | Newton seconds, step 1 | 7,900 (6,500 to 9,500) | 7870 (1.381 s per plan step at 5700) | hit |
+
+## Scored: Newton step 2 (read 08:19 UTC; run.log, gate.out; gate 2 passes, factor starts)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 2: max abs F after | 3e-28 (5e-29 to 2e-27) | 2.078e-27 (from 4.380e-28; it rose), dDelta -7.127e-31 | miss, 4% above the range |
+| P(each step at most 1e-26) | 0.9 | both pass (4.380e-28, 2.078e-27) | hit |
+| Newton seconds, step 2 | 7,900 (6,500 to 9,500) | 8047 (1.412 s per plan step at 5700) | in range |
+
+The second step did not cut |F|: it sits at the 1e-27 noise level of the residual, so a third step would not help. Gate (1e-26) passes, so the factor runs (forecast 34,000 s, ends about 17:45 UTC with the iterations).
