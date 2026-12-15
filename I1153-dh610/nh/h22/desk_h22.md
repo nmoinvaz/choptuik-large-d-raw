@@ -848,3 +848,16 @@ Inputs: state 0 |F| 1.784e-2, 16 times 3.0145f's. 3.0145f's calls 1 to 4 were al
 Started 08:07:01 (unit i1153h22k with `SMAX=5e-2 ITMAX=8`, the existing build; the refused start's files are in `D3.01425f/start_refused`); pilot start 08:08:03, state 0 read 08:11:02 (|F| 1.78e-02, 150 s), call 1 began 08:11:02. Units: `i1153h22stop8` (stop rule, call >= 2, lam <= 1/8, dz_full > 10) and `term-h22-d301425f` (`end_gate.py`, pilot pid 2821597, the python and not the timeout wrapper).
 
 End gate checks before the start (08:06 UTC): `end_gate.py --replay` on the 3.0145f jsonl picks state 5 (|F| 2.446e-11, dDelta -3.233e-12; state 4 does not count, k < 5). Controls: gate 1e-13 picks no state; |F| bar 1e-13 picks no state. On the 3.01475f jsonl it picks state 5 (dDelta +6.7e-13). Selftest 8 cases pass; each mutation (no |F| bar, no gate, from 1, no call 2 check, call 2 bar halved) exits 1. Live path on a fake pilot with the real state-5 checkpoint: waits for the pilot python only, sees the log line of call 6, checks the checkpoint is state 5, copies it, SIGTERMs, the copy equals the checkpoint after the end, `stopped.json` has exactly D "3.01425", M 384, reason "sigterm", junk_sigma_floor 1e-12, states = the jsonl's name. Call 2 check on a planted jsonl (cut 2) stopped a test unit (rc 3). The gate leaves a pilot that ends by itself alone.
+
+## D 3.01425f call 1 result and scoring (read 12:01 UTC 15 Dec; jsonl, log)
+
+Call 1 ended 12:00:43 (started 08:11:02), t_call 13,428 s. State 1: |F| 1.784e-02 -> 1.44e-02 (cut 1.24), lam 0.25, dz_full 332.7, dz 12.43 after 11 directions removed (sigma 8.3e-13 down to 9.1e-16), Delta 2.12818352570344 (dDelta -1.864e-08), t_call 13,428 s. The run did not stop: the stop rule starts at call 2 and the call 2 check needs state 2. Call 2 began 12:00:43.
+
+| quantity | forecast (08:05) | actual | verdict |
+|---|---|---|---|
+| call 1 end | 11:25 | 12:00:43 | MISS, 36 min late; t_call 13,428 s against my 10,900 s (the shared range was 10,500 to 12,800 s) |
+| call 1 cut | 5 (2 to 30) | 1.24 | MISS below the range |
+| lam | not forecast | 0.25 | 3.0145f's calls 1 to 4 were lam 1; 3.01475f's too |
+| dz_full / dz | not forecast | 332.7 / 12.43 | 3.0145f call 1: 45.0 / not logged here |
+
+Reading: from a start 16 times higher than 3.0145f's, call 1 took a quarter step and cut |F| 1.24 times; 3.0145f's first call cut 2.7 at lam 1. Delta moved by -1.9e-8, 0.04 of the M change. Call 2 forecast (before it ends): cut by at least 3 P 0.45 (the end gate stops the unit if it is below 3); |F| after 5e-3 (1e-4 to 1.5e-2); lam 0.25 to 1; ends 15:45 (14:50 to 16:30, shared at 13,400 s a call). If call 2 passes, calls to |F| < 1e-9 move from 4 to 6 (4 to 8; P 0.5 by call 8), and the end moves to about 01:00 on 16 Dec (22:00 to 12:00; the cap 100000 s ends the pilot at 11:55 on 16 Dec).
