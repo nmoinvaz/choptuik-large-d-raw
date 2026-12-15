@@ -109,3 +109,22 @@ The factor started 06:35:36 and printed at 17:17:27: 38,514 s of the log's clock
 | largest pivot | 1.2e3 (5e2 to 1e8) | 1.37e+03 | in range |
 | sign / ln|det| | | +0 / nan | the same line as every earlier block factor in the raw repository (dh370, mm5) |
 | the run's `--compare`, iterations | not yet | running | next |
+
+## Scored: DONE (read 2026-12-15 18:06 UTC; run.log, `run` records, stamps.log, /usr/bin/time -v; main exit 0)
+
+Result: lam 8.788877581779409213707836 (4 steps, sigma 8.7890 is 1.224e-4 above it), gamma = 1/lam = 0.1137801716652808940594596, residual max|M(lam) x| / max|x| 9.179e-25. The compare step (one more step from the converged lam; `kind: compare`): lam_before 8.788877581779409213704937, lam_after 8.788877581779409213707836, lam(after) - lam(before) +2.899e-21, gamma change -3.753e-23. Wall 16:34:26 (59,666 s of the log's clock, of which 3,707 s the pause), 884% CPU, user 527,943 s, max resident set 3,404,212 kB. The records are in the file `run` (no extension; the README's "run.jsonl" is this file). The main run ended 18:05:50.
+
+| quantity | forecast (15:13 re-forecast, else the first) | actual | verdict |
+|---|---|---|---|
+| lam | 8.78895 (8.7885 to 8.7895) | 8.7888775818 | in range, -7.2e-5 from the point; sigma was 1.22e-4 above lam, not the 5e-5 I assumed |
+| gamma = 1/lam | 0.113779 (0.113771 to 0.113785) | 0.11378017167 | in range, +1.2e-6 from the point |
+| iterations to tol 1e-15 | 3 (2 to 5) | 4 (corrections 4.5e-5, 4.1e-11, 1.2e-15, 9.5e-20) | in range |
+| seconds per iteration | 230 (150 to 420) | 652, 596, 560, 470 (compare step 479) | MISSED above: 2.0 to 2.8 times the point, all above the range; beside the D 3.0105 job (shared speed 0.57 would make 230 s solo into 400 s) |
+| max abs M(lam) x / max abs x | 1e-24 (1e-26 to 1e-15) | 9.179e-25 | hit |
+| lam(after) - lam(before Newton) | 1e-21 magnitude (1e-23 to 1e-18) | +2.899e-21 | in range |
+| max resident set | 2.8 GB (2.2 to 4) | 3.40 GB | in range |
+| whole run, wall | 38,000 s first; 20 h (14 to 30 h) interim | 59,666 s = 16.6 h with the pause (55,959 s without) | the interim in range; the first MISSED by 1.6 times |
+| end of the run | 20:00 UTC (18:15 to 03:30), the 15:13 re-forecast | 18:05:50 | MISSED early by 1 h 54 min, 9 min below the range; earlier points: 12:10 (first), 21:30, 14:00, 17:30, 15:30, 15:20, all missed |
+| exit code | 0 (P 0.9) | 0 | hit |
+
+Reading: the factor (34,807 s of run time) was 59% of the run; 4 iterations and the compare step took 2,757 s. Every time forecast here missed in one direction at one point or another because the speed ratio between solo and shared runs (0.57 from the pilot's call 3, possibly 0.70) is not measured; the D 3.0105 job's solo Newton step and factor will give it.
