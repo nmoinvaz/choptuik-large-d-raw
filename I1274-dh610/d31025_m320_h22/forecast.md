@@ -78,3 +78,14 @@ The second job's factor started 19:00:33 and runs beside this job until its end,
 | Newton line 1 prints | | 20:20 (19:55 to 21:15) | 20:35:50 by the log's clock (gate read 20:36:03) | in range, 16 min after the point |
 
 Revised after the line: |F| is 2.565e-28, 39 times under the gate's 1e-26, so step 2 fails the gate only if it raises |F| 39 times (the second job's step 2 raised it 41 times, from 1.554e-29; the first job's cut it 1.66 times). P(after step 2 at most 1e-26) 0.9; the gate passes both steps with P 0.9, the exit code 0 with P 0.85; a step 2 stop by the gate with a cut of at least 3 times would be restarted (m379). Newton line 2 about 22:55 (22:15 to 23:50), 8,000 s beside the second job's factor; the factor line about 07:25 UTC 16 Dec (05:30 to 10:45), the run end about 07:55 (06:00 to 11:15).
+
+## Scored: Newton line 2 and the gate (read 2026-12-15 22:49 UTC; run.log "[ 16488 s] newton 2: |F| 2.565e-28 -> 1.843e-29, dDelta -1.324e-30 (8005 s)", gate.log 22:49:15)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton 2 max abs F after | row 1e-26 (18:09); P(at most 1e-26) 0.9 (20:36), t5 0.85 | 1.843e-29 | gate 2 passes ("gate 2: |F| 2.565e-28 -> 1.843e-29 passes"): P hit for both; the point 1e-26 MISSED high by 540 times (step 2 cut |F| 13.9 times; the second job's raised it 41 times, the first job's cut it 1.66 times); no restart (m379) needed |
+| dDelta | magnitude 1e-31 (1e-33 to 1e-28), sign open | -1.324e-30 | in range, 13 times the point, in the first two jobs' size range (to 6.5e-31) and 50 times under step 1's -6.588e-29 |
+| Newton 2 seconds | 8,000 (20:36) | 8,005 | hit |
+| Newton line 2 prints | 22:55 (22:15 to 23:50) | 22:49:15 | hit, 6 min before the point |
+
+Revised after the line: the factor starts 22:49:15 beside the second job's factor (runs to about 04:50 UTC 16 Dec) and, until about 23:35, the hp build of #1294 (4 jobs, nice 10, unit i1294build). Shared speed 0.57 to 0.70 to 04:50 (about 13,000 to 15,000 s solo-equivalent of the 20,700 to 25,000), the rest alone: the factor line about 07:20 UTC 16 Dec (05:30 to 10:45), the run end about 07:50 (06:00 to 11:15). Gate and iterations as forecast: 4 iterations after the factor; lam 8.8771 (8.8762 to 8.8780), gamma 0.112649, peak RSS 3.4 GB.
