@@ -1536,3 +1536,15 @@ Forecast for W16 (n=17, D 3.01040625, lane A, build from points 15, 14, 13, 12 =
 | pilot wall | 2,300 s (2,000 to 2,700) | 2,300 s (2,000 to 2,700) |
 
 The Delta - Delta0 rows continue the last two steps (+0.38, -1.25) with a step of -1.2e-12 for n=17 and -1.0e-12 for n=18; the ranges are wide because the steps' scatter is now +-1e-12.
+
+## W16 and W17 builds scored, written 03:56 (read 03:55:37 for W16's gate and 03:56:06 for W17's)
+
+| row | forecast | W16 (lane A) | W17 (lane B) |
+|---|---|---|---|
+| controls sign, zero, keep | all rc 1 with their FAIL lines (0.95) | rc 1, 1, 1 with 1 FAIL line each (03:53:40, 03:53:55, 03:54:41); hit (the sign and zero rows were read before the forecast, so they are not scored) | rc 1, 1, 1 (03:54:07, 03:54:23, 03:55:13); hit |
+| B1, B2, KEEP | pass (0.9); B1 W16 4.494e-4 (4.47e-4 to 4.52e-4), W17 4.421e-4 (4.39e-4 to 4.45e-4) | pass, 4.4940e-4 on the line; hit | pass, 4.4203e-4 (7.4e-6 below W16's); hit |
+| state 0 abs F | 5.5e-5 (4e-5 to 8e-5) | 3.160e-5; MISS (below the range) | 6.195e-5; hit |
+| build wall with the controls | 185 s (140 to 320) | 124 s (03:53:25 to 03:55:29; the build proper 48.1 s); MISS (below) | 131 s (03:53:52 to 03:56:03; build proper 49.8 s); MISS (below) |
+| pilot start | W16 03:56:30 (03:55:45 to 03:59); W17 03:57 (03:56 to 03:59:30) | 03:55:29; MISS (16 s early) | 03:56:03; hit |
+
+The build wall was forecast from the W14 build (184 s, beside W15's pilot). Possibly the two new builds ran faster because W14's and W15's pilots had ended at 03:53 and 03:50, leaving only the other build beside each; not tested. State 0 abs F of the 2-step builds by point: W13 5.14e-5, W15 5.54e-5, W16 3.16e-5, W17 6.20e-5 (the 1-step W14 1.64e-5). No trend and no cause claimed. W16's builds from points 15, 14, 13, 12 and W17's from 16, 15, 14, 13.
