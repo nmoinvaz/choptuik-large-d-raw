@@ -26,3 +26,18 @@ idle2_threads_8: THREADS=8 start 07:02:00 end 07:02:01 rc 0
 idle2_threads_1b: THREADS=1 start 07:02:01 end 07:02:01 rc 0
 2026-12-15 07:02:01 SIGCONT 4058098
 states after:      10 RNl      23 SNl  cpu  972 load 12.47 14.08 13.67
+2c78f79 field: keep the halves' loop over output blocks from unrolling
+2c78f791 test: start 07:24:55 end 07:29:24 rc 0
+2c78f791 build: start 07:29:24 end 07:32:45 rc 0
+--- idle3 rerun at 2c78f791 (t5 m365): gamma rii.py pid 4058098
+load before: 15.16 14.44 13.40
+2026-12-15 07:32:45 SIGSTOP 4058098
+07:32:55 load after 10 s: 12.99 14.00 13.27
+states:      33 TNl 
+idle3_threads_1: THREADS=1 start 07:32:55 end 07:32:55 rc 0
+idle3_threads_4: THREADS=4 start 07:32:55 end 07:32:55 rc 0
+idle3_threads_8: THREADS=8 start 07:32:55 end 07:32:56 rc 0
+idle3_threads_1b: THREADS=1 start 07:32:56 end 07:32:56 rc 0
+2026-12-15 07:32:56 SIGCONT 4058098
+states after:      10 RNl      23 SNl  cpu  971 load 12.77 13.92 13.25
+done
