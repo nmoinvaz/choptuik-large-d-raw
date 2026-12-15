@@ -31,3 +31,25 @@ The machine runs this job and the second beside each other (10 threads each, 20 
 | factor line prints | 06:10 UTC 16 Dec | 04:15 to 10:00 | starts 22:30 beside the second job to 01:55 (about 7,750 s solo-equivalent at 0.63), then alone for the rest of 23,000 s |
 | end of the run | 06:40 UTC 16 Dec | 04:45 to 10:30 | 4 iterations and `--compare` about 27 min solo |
 | exit code | 0 | P 0.78 | the gate or the rule stops it with P 0.2 |
+
+## Scored: the checks and the stop rule (read 18:14 UTC; checks.log, probe_stop.txt)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| `plain` check (own plan), max abs F | 5e-27 (2e-27 to 2e-26; at most 1e-14 P 0.97) | 1.578e-25 | MISSED above the range: 32 times the point, 7.9 times the top; at most 1e-14 hit |
+| `stored` check | 5e-27 (2e-27 to 2e-26; within 2 times of the own 4.77e-27 P 0.7) | 1.578e-25 | MISSED above the range, and 33 times W21's own 4.77e-27, so "within 2 times" MISSED; own and stored plans agree to 4 digits (W13: 0.2%) |
+| `control` | 2.3e-4 (1e-6 to 1e-3) | 2.543e-04 | hit, fires (above 1e-10) |
+| check seconds, each | 55 (35 to 100) | 128, 54, 74 | the first MISSED above the range (the second job's Newton step 2 and this job's first start at once), the other two in range |
+| stop rule | go, P 0.93 | go (18:14:27) | hit; the main run started 18:14:27 |
+| end of the checks | 18:14 (18:12 to 18:18) | 18:14:27 | hit |
+
+The "floor of about 5e-27 at the stored chart" of the basis is wrong: W3 and W13 read 4.45e-27 and 5.22e-27, W21 reads 1.578e-25. The cause is not found; the control fires and the stored plan matches the own plan, so the chart is read right. The start is 15.8 times the gate's 1e-26 for after step 2.
+
+Revised after the checks (the other rows stand):
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| Newton max abs F after step 1 | 2e-26 | 1e-27 to 4e-25; P(cut at least 3 times, the gate) 0.8 | cuts of 10 (W3) and 336 (W13), a rise of 23 times at dh370's D, from a start of 1.578e-25 |
+| Newton max abs F after step 2 | 1e-26 | 1e-27 to 2e-25; P(at most 1e-26, the gate, given step 1 passed) 0.5 | step 2 cut 1.66 times at W3 |
+| the gate passes both steps | P 0.4 | | |
+| exit code | 0 | P 0.4 | the gate stops it with P 0.55 |
