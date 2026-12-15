@@ -1,0 +1,10 @@
+consecutive differences, |k| >= 60 part (max abs):
+  W9-W7: m_h 1.291e-03  a_h 8.963e-06
+  W7-W6: m_h 6.769e-04  a_h 4.082e-06
+  W6-W5: m_h 6.623e-04  a_h 4.255e-06
+  W5-W4: m_h 6.652e-04  a_h 4.275e-06
+extrapolation to W9 minus W9, |k| >= 60 part and |k| < 60 part:
+  copy W7              weights [1.0]: m_h high 1.291e-03 low 2.626e-03   a_h high 8.963e-06 low 1.473e-02
+  secant W7 W6         weights [3.0, -2.0]: m_h high 4.774e-04 low 1.027e-05   a_h high 3.436e-06 low 9.792e-05
+  parabola W7 W6 W5    weights [6.0, -8.0, 3.0]: m_h high 1.810e-04 low 1.348e-06   a_h high 9.574e-07 low 9.399e-07
+  cubic W7 W6 W5 W4    weights [10.0, -20.0, 15.0, -4.0]: m_h high 4.948e-05 low 3.660e-07   a_h high 3.937e-07 low 1.900e-08
