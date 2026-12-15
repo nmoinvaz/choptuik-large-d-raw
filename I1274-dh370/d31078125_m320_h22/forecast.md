@@ -26,3 +26,13 @@ Rate: lam rose 4.764e-3 from 3.01090625 to 3.010875 (D step 3.125e-5); lam(D) ri
 | max resident set | 3.4 GB | 2.5 to 4.2 | W1: 3.36 GB |
 | whole run | 50,500 s (14 h) | 40,000 to 62,000 | W1: 50,863 s |
 | exit code | 0 | P 0.9 | |
+
+## Scored: the checks and the stop rule (read 03:10 UTC; checks.log, probe_stop.txt)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| `plain` check, max abs F | 2.46e-28 (1e-28 to 1e-26) | 1.404e-27 | in range, 5.7x above the walk's 2.46e-28 |
+| `stored` check | 2.46e-28 | 1.415e-27 | in range, same 5.7x (the walk's last line was measured by pilot.py, here by rii's layout) |
+| `control` | 2.3e-4 | 2.314e-04 | hit, fires |
+| check seconds | 30 | 35, 27, 26 | hit |
+| stop rule | go | go (03:09:15), main run started | hit |
