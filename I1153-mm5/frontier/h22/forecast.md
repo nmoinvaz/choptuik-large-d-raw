@@ -1171,3 +1171,14 @@ Handover (handover_a.sh, second start 23:23:39): old lane A killed 23:23:40; W8 
 - W10: D 3.01059375, from W8, Delta0 2.0739810618158146886014743364370489429192273107454 (6 W8 - 8 W7 + 3 W6).
 - W11: D 3.0105625, from W9, Delta0 2.0734916597918393628769601139032450251158283728074 (6 W9 - 8 W8 + 3 W7).
 The forecasts of 23:21 stand. W8's call 5 shows what the machine does with one lane alone (1,738 s on 8 threads); both lanes together at 20 threads on 18 cores are not yet measured.
+
+## W10 and W11 call 1 (read 2026-12-15 00:08 UTC; W10 call 1 23:30:09 to 00:07:44, W11 23:30:16 to 00:08:02) and forecast for call 2 (written 2026-12-15 00:08 UTC, before call 2 ends; started 00:07:44 and 00:08:02)
+
+| row | forecast (23:21) | W10 | W11 | verdict |
+|---|---|---|---|---|
+| call 1 \|F\| after | 2.4e-4 (1.5e-4 to 3.5e-4) | 2.39e-4 | 2.41e-4 | hit, both |
+| call 1 time | 2,200 s (1,950 to 2,700) | 2,226.9 s (Newton call; 2,255 s to the state line) | 2,237.9 s (2,266 s) | hit, both |
+
+Two lanes at 10 threads each on 18 cores: a call takes 2,227 and 2,238 s, against 2,411 s for W8's call 1 on 8 threads beside W9 and 1,975 to 2,020 s for W9's calls on 10 threads beside lane A's 8. The call 1 entering values (|F| 4.07e-2 and 4.09e-2, |dz| 9.42 and 9.47, dDelta -3.41e-5 and -3.45e-5) are within 1.5% of W8's (4.04e-2, 9.32, -3.35e-5).
+
+Forecast for call 2 (both points): |dz| 2.2 (1.8 to 2.8; W8 2.17), dDelta +3.4e-5 (+3.3e-5 to +3.6e-5; W8 +3.35e-5, same size as call 1 with the opposite sign), |F| after 9.5e-7 (3e-7 to 3e-6; the 23:21 forecast stands), time 2,250 s (2,000 to 2,600), W10 ends about 00:45 (00:40 to 00:52), W11 about 00:46 (00:41 to 00:52). Then the first chord phase: 1 step taken, 1 rejected (0.55; the 23:21 forecast stands).
