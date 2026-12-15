@@ -717,3 +717,40 @@ Call 4 forecast (started 02:58:53; written at call 3's end, before call 4's stat
 | stop rule fires | P 0.12 | lam at most 1/8 with dz_full above 10 |
 | M 384 minus M 320 Delta within 5e-6 | P 0.97 | |
 | run ends by call 6 with \|F\| below 1e-11 | P 0.3 | was 0.5 |
+
+t5's decision (03:01 UTC): option (c), leave both running (together 1.14x one job's throughput, neither result waits on the other's time). The stop rule stays armed (unit i1153h22stop7). Report call 4 and the gamma job's Newton line 1 when they print. The gamma job stays at nice 15 (no effect). Call 4 forecast above stands: ends 04:59 (04:35 to 05:25).
+
+Call 4 status (05:34 UTC): still running at 156 min (started 02:58:53). Forecast end 04:59 (04:35 to 05:25) MISSED so far. Process alive: 949% CPU, RSS 2.4 GB, the pilot prints between calls only. Revised end before 06:15 at P 0.8.
+
+## D 3.0145f call 4 result, scoring and call 5 forecast (read 06:36 UTC 15 Dec; jsonl and log)
+
+Call 4 ended 06:35:47 (started 02:58:53), t_call 12,793 s (call 2 alone 4,121 s; call 3 7,209 s). State 4: |F| 3.685e-11 (1.775e-8 before, cut 481 times), Delta 2.1316859992412267 (lo -1.39e-16), lam 1.0, dz_full 95.33, dz 1.218e-3, 15 directions removed (first sigma 1e+150, so the junk window now holds one weak one with Delta content more), dDelta +6.792e-12. Stop rule: go on. M384 - M320 Delta = -4.6428e-7, 0.093 of the 5e-6 bar.
+
+| quantity | forecast (written 02:59) | actual | verdict |
+|---|---|---|---|
+| call end | 04:59 (04:35 to 05:25); sharing as now | 06:35:47 | MISS, +96 min: the call took 12,793 s, 1.77 times call 3's and 3.1 times call 2's alone; I took call 3's 7,200 s as the sharing cost, but call 3 had 34 min of its 120 alone |
+| lam | 1 at P 0.8 | 1.0 | hit |
+| \|F\| after | 1e-9 (1e-10 to 1e-8) | 3.685e-11 | MISS below the range (better); cut 481 times against my 18 |
+| directions removed | 14 (12 to 17) | 15 | hit |
+| dz_full | 400 (80 to 1500) | 95.33 | in range, bottom (45, 111, 245, 95: no longer doubling) |
+| dz after removal | 0.02 (0.002 to 0.1) | 1.218e-3 | MISS below the range |
+| \|dDelta\| | 3e-10 (1e-12 to 1e-8) | 6.792e-12 | in range |
+| stop rule fires | P 0.12 (0.3 at 06:15 when the call ran long) | no | hit; the long call was not a backtracking |
+| M384 - M320 Delta within 5e-6 | P 0.97 | -4.64e-7 | hit |
+
+Speeds: the pilot's call 4 ran at 4,121 / 12,793 = 0.32 of call 2's alone-time (if its work equals call 2's; the work per call has grown 14% from call 1 to 2, so 0.35 to 0.40 if it grew a little more); during call 3 the 86 min after 01:28 ran at about 0.41. The gamma job's step 2 took 9,651 s against dh370's 7,869 s solo. The gamma job's solo speed on this machine is not measured, so the sum of the two speeds is 1.0 to 1.27 (not the 1.14 of the first estimate; the split is lopsided toward the gamma job).
+
+Call 5 forecast (started 06:35:47, before its state line):
+| quantity | forecast | range |
+|---|---|---|
+| call end, sharing with the gamma job's factor | 10:10 (t_call 13,000 s) | 08:30 to 11:30 |
+| call end, gamma job stopped | 07:55 (t_call 4,500 s) | 07:40 to 08:20 |
+| lam | 1 at P 0.8 | |
+| \|F\| after | 3e-12 | 3e-13 to 1e-10; at most 1e-11 at P 0.7; below the tol 1e-12 (the run ends) at P 0.3 |
+| directions removed | 15 | 12 to 18 |
+| dz_full | 60 | 10 to 400 |
+| dz after removal | 2e-4 | 3e-5 to 5e-3 |
+| \|dDelta\| | 1e-12 | 1e-14 to 1e-10 |
+| stop rule fires | P 0.08 | |
+| M384 - M320 Delta within 5e-6 | P 0.98 | |
+| run ends by call 6 with \|F\| below 1e-11 | P 0.8 | was 0.3 |
