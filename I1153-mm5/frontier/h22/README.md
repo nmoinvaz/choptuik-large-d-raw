@@ -168,3 +168,5 @@ W32 Delta0 (written 2026-12-15 14:56 UTC, before it starts): 2.06310249059467908
 D 3.00990625, the walk check's parabola 6 P31 - 8 P30 + 3 P29, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0). Start: copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W30/nh30996875h22w_D3.009969_M320.npz. Pilot: main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30; kernel and driver of venv-1274 as before. The build keeps the chart and plan of Z1 (--keep_chart).
 
 2026-12-15 15:05 UTC: walk check is chk_rp_c.py (6th difference, bar 5e-11) installed as chk_rp_b.py from W31/W32 on; the parabola check kept as chk_rp_b_parabola.py
+
+2026-12-15 15:09 UTC: walk check chk_rp_c.py v2 (waits for points N-1..N-6 to pass, cap 10800 s) installed as chk_rp_b.py
