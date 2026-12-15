@@ -724,7 +724,7 @@ Call 4 status (05:34 UTC): still running at 156 min (started 02:58:53). Forecast
 
 ## D 3.0145f call 4 result, scoring and call 5 forecast (read 06:36 UTC 15 Dec; jsonl and log)
 
-Call 4 ended 06:35:47 (started 02:58:53), t_call 12,793 s (call 2 alone 4,121 s; call 3 7,209 s). State 4: |F| 3.685e-11 (1.775e-8 before, cut 481 times), Delta 2.1316859992412267 (lo -1.39e-16), lam 1.0, dz_full 95.33, dz 1.218e-3, 15 directions removed (first sigma 1e+150, so the junk window now holds one weak one with Delta content more), dDelta +6.792e-12. Stop rule: go on. M384 - M320 Delta = -4.6428e-7, 0.093 of the 5e-6 bar.
+Call 4 ended 06:35:47 (started 02:58:53), t_call 12,793 s (call 2 alone 4,121 s; call 3 7,209 s). State 4: |F| 3.685e-11 (1.775e-8 before, cut 481 times), Delta 2.1316859992412267 (lo -1.39e-16), lam 1.0, dz_full 95.33, dz 1.218e-3, 15 directions removed (the first listed sigma is 1.0e+150; not interpreted here), dDelta +6.792e-12. Stop rule: go on. M384 - M320 Delta = -4.6428e-7, 0.093 of the 5e-6 bar.
 
 | quantity | forecast (written 02:59) | actual | verdict |
 |---|---|---|---|
