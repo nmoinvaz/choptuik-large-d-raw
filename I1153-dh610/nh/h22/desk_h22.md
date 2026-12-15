@@ -529,3 +529,14 @@ Kept weak sigmas of 3.0145f call 1: 1.43e-12, 1.44e-12, 5.29e-11, 5.42e-11, 8.06
 ## Test build D 3.0145 from 3.01475f, 3.0155, 3.0160, 3.0170 (unit i1153h22t, started 23:54:48 UTC, 1 thread, nice 19; t5's bars)
 
 Forecast written at 23:57, before the kernel's |F| line: floor model 5.0e-4, distance-product scaling 1.1e-3. Bars t5 set: below 7e-4 favours the floor model, above 9e-4 the scaling, between no verdict. My odds: below 7e-4 0.45, between 0.25, above 9e-4 0.30. The scaling already missed 3.0145f by 4.8x, but the floor model's constant comes from one build.
+
+Result (build ended 00:01:45 UTC, 417 s, rc 0; kernel on the new chart 331 s at 1 thread). D 3.0145 from 3.01475f, 3.0155, 3.0160, 3.0170: state 0 |F| 1.072e-3, B1 5.835e-4, B2 passed (difference 6.85e-11), HOLD passed (768 unknowns changed, all m_h and a_h). Delta0 2.13168603780 (3.0145f's build: 2.13168600198; 3.6e-9 apart, against the 1.1e-6 call 1 moved it).
+
+| build of D 3.0145 | nodes | product (1e-3 units) | floor model | distance product | state 0 |F| observed |
+|---|---|---|---|---|---|
+| old (D3.0145) | 3.0150, 3.0155, 3.0160, 3.0170 | 1.875 | fitted | fitted | 2.115e-3 |
+| 3.0145f | 3.01475f, 3.0150, 3.0155, 3.0160 | 0.1875 | 7.9e-4 to 1.9e-3 | 2.1e-4 | 1.092e-3 |
+| this test | 3.01475f, 3.0155, 3.0160, 3.0170 | 0.937 | 5.0e-4 | 1.06e-3 to 1.1e-3 | 1.072e-3 |
+
+Score against t5's bars: 1.072e-3 is above 9e-4, so the distance-product scaling is favoured, and my floor-model forecast (5.0e-4, odds 0.45 below 7e-4) missed by 2.1 times. The scaling hit the test within 2%.
+Read: the test does not settle it. The scaling missed 3.0145f by 4.8 times (2.1e-4 against 1.092e-3), and the floor model misses the test by 2.1 times. Neither model has now been right on both new builds. What the data show: two builds with interpolation products 5 times apart and one different node (3.0150 against 3.0170) give state 0 |F| 1.092e-3 and 1.072e-3, within 2%, while the old build on the same four nodes as the half step gave 2.1e-3 and the half step 6.4e-4. The common part of the two new builds is the three nodes 3.01475f, 3.0155, 3.0160. Hypothesis, not tested: state 0's |F| at 3.0145 is set by something those three share (the floor state 3.01475f's weak error is one candidate) and not by the weights. A test that could fail: the same build with 3.01475f replaced by 3.0150 and 3.0160 by 3.0170 is the old build (2.1e-3); so the only new node set left that drops 3.01475f is 3.0150, 3.0155, 3.0160, 3.0170 at weights of the half step's, which was the old one. No further build is proposed without t5.
