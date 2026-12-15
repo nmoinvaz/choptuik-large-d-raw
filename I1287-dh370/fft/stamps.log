@@ -9,3 +9,15 @@ build: start 10:42:11 end 10:44:53 rc 0
 threads_1: THREADS=1 start 10:44:53 end 10:44:54 rc 0 load before 15.14 14.94 13.48
 threads_1b: THREADS=1 start 10:44:54 end 10:44:55 rc 0 load before 15.14 14.94 13.48
 done
+--- idle rerun at 8da52643 (t5 m373): gamma rii.py pid 4058098
+load before: 13.57 14.55 13.42
+2026-12-15 10:45:40 SIGSTOP 4058098
+10:45:50 load after 10 s: 11.72 14.12 13.29
+states:      33 TNl 
+idle_threads_1: THREADS=1 start 10:45:50 end 10:45:50 rc 0
+idle_threads_4: THREADS=4 start 10:45:50 end 10:45:50 rc 0
+idle_threads_8: THREADS=8 start 10:45:50 end 10:45:50 rc 0
+idle_threads_1b: THREADS=1 start 10:45:50 end 10:45:50 rc 0
+2026-12-15 10:45:50 SIGCONT 4058098
+states after:      10 RNl      23 SNl  cpu  977 load 11.74 14.08 13.28
+done
