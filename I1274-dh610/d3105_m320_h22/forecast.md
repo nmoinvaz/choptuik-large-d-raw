@@ -42,3 +42,15 @@ W13 and W3 have the same plan, so the cost per step is the first job's. lambda a
 | end of the checks | 15:23 (15:21 to 15:27) | 15:20:15 | MISSED early by 45 s: the chain started 15:17:43, not about 15:19 |
 
 The checks' |F| sits at 5.2e-27 (W3: 4.45e-27 from the same kernel), a floor of this kernel's evaluation of the stored chart rather than of W13's own 7.73e-29. The gate (1e-26) is 1.9 times above the start, so a Newton step that raises |F| 2 times trips it; the first job's step 1 cut it 10 times. P(Newton 1 passes the gate) revised from 0.85 to 0.75. Newton line 1 forecast 17:42 (the main run's start plus 8,500 s), the rest as above.
+
+## Re-forecast (2026-12-15 17:19 UTC), after the first job's factor line
+
+The first job's factor printed at 17:17:27, 2 h before its re-forecast (see its forecast.md): its work was 20,700 s solo-equivalent if the shared speed is 0.57, or 25,000 s if 0.70. This job's Newton line 1 is on track (the main run's start 15:20:15 plus 8,500 s at 0.57 shared is 17:42; the first job's factor no longer shares from 17:17, its iterations until about 17:50).
+
+| quantity | forecast (15:17) | now | range |
+|---|---|---|---|
+| Newton line 1 prints | 17:42 | 17:41 | 17:20 to 18:30 |
+| Newton line 2 prints | 20:00 | 19:10 | 18:30 to 20:00; the first job ends about 17:50, so step 2 runs mostly alone (4,900 s at 0.57, 6,000 s at 0.70) |
+| factor seconds | 25,000 solo (20,000 to 45,000) | 23,000 solo | 20,000 to 30,000 |
+| factor ends | | 01:35 UTC 16 Dec | 00:30 to 04:00 |
+| end of the run | 03:15 UTC 16 Dec (01:45 to 09:30) | 01:50 UTC 16 Dec | 00:45 to 04:30 |
