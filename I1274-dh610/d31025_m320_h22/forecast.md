@@ -89,3 +89,5 @@ Revised after the line: |F| is 2.565e-28, 39 times under the gate's 1e-26, so st
 | Newton line 2 prints | 22:55 (22:15 to 23:50) | 22:49:15 | hit, 6 min before the point |
 
 Revised after the line: the factor starts 22:49:15 beside the second job's factor (runs to about 04:50 UTC 16 Dec) and, until about 23:35, the hp build of #1294 (4 jobs, nice 10, unit i1294build). Shared speed 0.57 to 0.70 to 04:50 (about 13,000 to 15,000 s solo-equivalent of the 20,700 to 25,000), the rest alone: the factor line about 07:20 UTC 16 Dec (05:30 to 10:45), the run end about 07:50 (06:00 to 11:15). Gate and iterations as forecast: 4 iterations after the factor; lam 8.8771 (8.8762 to 8.8780), gamma 0.112649, peak RSS 3.4 GB.
+
+Note on the point scored above: the table's first row for step 2 (18:09, before the checks) was 1e-28 (1e-29 to 3e-27); 1.843e-29 is inside that range, 5.4 times under its point. The 1e-26 point is the revision made after the checks read 1.578e-25.
