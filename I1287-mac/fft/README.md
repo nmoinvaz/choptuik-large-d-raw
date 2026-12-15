@@ -13,3 +13,5 @@ form is multidouble's `DMat::use_fft` on branch perf/dmat-fft, stacked on multid
   SME's outer products from M 160) and of the FFT form, the FFT form's change in time, and each form's largest error
   against D f in double-double over the value and tangents, in units of 2^-53 S_i, S_i = sum_j |D[i][j] x_j|.
 - The matrix is the odd spectral derivative of order M (skew-circulant), as in multidouble's `examples/dmat_halves.rs`.
+- `fft.svg`, drawn by `plot_fft.py` (`python3 plot_fft.py --graphs <choptuik-large-d>/hp --dir . --commit 8da52643
+  --machine "Apple M5 (MacBook Air)" --warn "..."`), which prints the same numbers as a table.
