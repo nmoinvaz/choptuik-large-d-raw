@@ -66,3 +66,15 @@ t5's reason: rii matches at the valley node, the walk at the outer end, so the s
 ## Revised 2026-12-15 19:02 UTC, after the second job's Newton line 2
 
 The second job's factor started 19:00:33 and runs beside this job until its end, about 04:50 UTC 16 Dec (03:30 to 07:45); this job runs beside it to then. Newton line 1 about 20:20 and line 2 about 22:30 stand (the second job's step 1 took 7,634 s beside another job, its step 2 5,542 s). This job's factor from 22:30: shared to 04:50 (6.3 h at 0.63 is about 14,300 s solo-equivalent of the 23,000), the rest alone: the factor line about 07:10 UTC 16 Dec (05:15 to 10:30), the run end about 07:40 (05:45 to 11:00). The row of 18:09 (06:10 and 06:40) is replaced.
+
+## Scored: Newton line 1 and the gate (read 2026-12-15 20:36 UTC; run.log "[  8483 s] newton 1: |F| 1.578e-25 -> 2.565e-28, dDelta -6.588e-29 (8441 s)", gate.log 20:36:03)
+
+| quantity | t5 (m379) | mine (18:14) | actual | verdict |
+|---|---|---|---|---|
+| Newton 1 max abs F after | about 2e-27 (3e-28 to 2e-26) | 2e-26 (1e-27 to 4e-25) | 2.565e-28 | t5: MISSED below the range, by 15% under its low end and 7.8 times under its point; mine: MISSED below the range, 3.9 times under its low end and 78 times under the point |
+| cut at step 1 | | at least 3 times, P 0.8 | 615 times | hit; gate 1 passes ("gate 1: |F| 1.578e-25 -> 2.565e-28 passes") |
+| dDelta | | magnitude 1e-31 (1e-33 to 1e-28) | -6.588e-29 | in range at its upper edge, 650 times the point; the first two jobs moved 6.5e-31 at most from a start of 5e-27, so the step's size follows the start |
+| Newton 1 seconds | | 7,600 (6,500 to 10,000) | 8,441 | in range |
+| Newton line 1 prints | | 20:20 (19:55 to 21:15) | 20:35:50 by the log's clock (gate read 20:36:03) | in range, 16 min after the point |
+
+Revised after the line: |F| is 2.565e-28, 39 times under the gate's 1e-26, so step 2 fails the gate only if it raises |F| 39 times (the second job's step 2 raised it 41 times, from 1.554e-29; the first job's cut it 1.66 times). P(after step 2 at most 1e-26) 0.9; the gate passes both steps with P 0.9, the exit code 0 with P 0.85; a step 2 stop by the gate with a cut of at least 3 times would be restarted (m379). Newton line 2 about 22:55 (22:15 to 23:50), 8,000 s beside the second job's factor; the factor line about 07:25 UTC 16 Dec (05:30 to 10:45), the run end about 07:55 (06:00 to 11:15).
