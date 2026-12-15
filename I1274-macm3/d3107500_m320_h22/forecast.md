@@ -59,3 +59,15 @@ Read-only look at the discrepancy (nothing run, no code changed): the npz holds 
 | Newton dDelta, step 1 | magnitude 2e-31 (1e-32 to 3e-30) | +2.222e-30 | hit, inside the range, 11 times the point |
 
 Revision, written 2026-12-15 11:20 UTC, before the factor ends. Load averages at the read: 6.50 6.48 6.69; my python at 529% CPU, then WindowServer 10%, kernel_task 6%. The step ran faster than the same step at D 3.01084375 although I changed nothing; `fileproviderd`, which used about 150% of a core at 10:05, is not among the top three processes now, and I did not watch it during the step, so when it stopped is unknown (a candidate cause of the speed-up, not tested). I take the ratio of this step to that one (4184/5392 = 0.776) as the guess for the rest, as it predicted the factor to 3% from mm5's ratio last time (one data point). Newton step 2 about 4,184 s (3,556 to 5,230); factor about 33,830 s (28,000 to 42,000); main-run wall about 43,471 s; end about 22:12 UTC on 12-15 (20:14 on 12-15 to 01:00 on 12-16). The other rows stand.
+
+## Scored: Newton step 2 (read 2026-12-15 12:35 UTC; log line stamped 8591 s after the run start, about 12:31)
+
+`newton 2: |F| 1.594e-28 -> 4.610e-29, dDelta +2.354e-31 (4386 s)`; the gate reads "ok after 2 newton step(s)" (both steps end below 1e-26). The factor started at about 12:31 UTC.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton seconds, step 2 | 5,450 (4,800 to 6,500); revised 4,184 (3,556 to 5,230) | 4386 | first-written: miss, 20% below the point and 9% below the bottom; revised: hit |
+| Newton max abs F after step 2 | 5e-28 (5e-29 to 4e-27); P(at most 1e-26) 0.95 | 4.610e-29 | just below the bottom of the range (8% under 5e-29); P(at most 1e-26) holds |
+| Newton dDelta, step 2 | magnitude 2e-31 (1e-32 to 3e-30) | +2.354e-31 | hit |
+
+The factor line is expected at about 21:55 UTC (33,830 s from 12:31), the end of the run about 22:12.
