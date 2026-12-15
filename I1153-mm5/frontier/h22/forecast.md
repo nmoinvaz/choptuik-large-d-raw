@@ -2046,3 +2046,39 @@ The W27 forecast was written before W26's value (11:01:17) and assumed steps of 
 Actual steps of Delta - Delta0 by n: n23 -13.59, n24 -12.70, n25 -11.66, n26 -9.18, n27 -7.23, n28 -2.354, n29 +2.439 (e-12). The series reached its largest magnitude at n28 (-3.621882e-9) and turned back at n29 (-3.619443e-9). No forecast of mine assumed a turn; the falling-step trend was extrapolated linearly, and it reversed sign two points later.
 Walk-check diffs (e-12) by n: n24 -26.28, n25 -24.36, n26 -20.84, n27 -16.40, n28 -9.58, n29 +0.086.
 Read-in-order disclosures: W29 pilot start and B1 margin (12:58:37) hit: B1 3.5273e-4 against 3.527e-4 (3.51e-4 to 3.545e-4), start 46 s after W27's end against 47 s (44 s to 130 s). W30's B1 and start not yet read.
+
+W30 build and start scored (written 12:59:13): B1 margin 3.4521e-4 against 3.452e-4 (3.43e-4 to 3.47e-4), a hit; pilot start 12:58:57, 47 s after W28's end against 47 s (44 s to 130 s), a hit; BUILD no with the forecast reason string, a hit. State 0 pending.
+
+State 0 of W29 and W30 scored (written 12:59:39): W29 |F| 4.42e-2 against 4.4e-2 (4.0e-2 to 4.7e-2), W30 4.44e-2 against 4.4e-2: both hits. Newton call 1 started 12:59:07 (W29) and 12:59:32 (W30).
+
+## Forecast for W31 (lane B, D 3.0099375, n = 32) and W32 (lane A, D 3.00990625, n = 33), written 14:15:59, before either W29 or W30 has ended
+
+Neither run has a final value yet. The last known: n29 Delta - Delta0 -3.619443e-9. W29 (n30) and W30 (n31) forecasts above stand (-3.6222e-9, -3.6164e-9). W31 builds from points 30, 29, 28, 27 and walks against W29; W32 builds from points 31, 30, 29, 28 (so it waits for both W29 and W30) and walks against W30. Both are expected on the copy start (B1 margin falls 7.5e-6 a point).
+The steps of Delta - Delta0 by n27 to n29 were -7.23, -2.35, +2.44 (e-12); the series is turning, so I take +1e-12 a point from n30 on, spread 4e-12 a point, the spread adding in quadrature.
+
+| Row | W31 (n32) | W32 (n33) | Range W31 | Range W32 |
+|---|---|---|---|---|
+| BUILD | no, P 0.95; reason "control keep did not fail at KEEP: (rc 1)", P 0.8 | same | | |
+| B1 margin of the predicted state | 3.377e-4 | 3.302e-4 | 3.36e-4 to 3.395e-4 | 3.285e-4 to 3.32e-4 |
+| pilot start after the end of the run it follows | 47 s | 47 s | 44 s to 130 s | 44 s to 130 s |
+| state 0 \|F\| | 4.46e-2 | 4.48e-2 | 4.0e-2 to 4.9e-2 | 4.0e-2 to 4.9e-2 |
+| Newton solves | 3 | 3 | 2 to 4 | 2 to 4 |
+| wall, two pilots together | 7,000 s | 7,000 s | 5,800 s to 8,000 s | 5,800 s to 8,000 s |
+| Delta - Delta0 | -3.6170e-9 | -3.6160e-9 | -3.6280e-9 to -3.6060e-9 | -3.6300e-9 to -3.6020e-9 |
+| diff to the lane's previous point (W29 for W31, W30 for W32) | +2e-12 | +2e-12 | -8e-12 to +12e-12 | -8e-12 to +12e-12 |
+| walk check | yes (P 0.95) | yes (P 0.95) | | |
+
+## W29 and W30 scored, written 14:55:58
+
+| Row | W29 (n30) forecast | W29 actual | W30 (n31) forecast | W30 actual |
+|---|---|---|---|---|
+| Newton solves | 3 (2 to 4) | 3 (calls 1, 2, 4 of the log: 2,231 s, 2,211 s, 2,249 s) | 3 (2 to 4) | 3 (2,238 s, 2,197 s, 2,221 s) |
+| wall | 7,000 s (5,800 to 8,000) | 7,026 s (12:58:37 to 14:55:43) | 7,000 s (5,800 to 8,000) | 6,998 s (12:58:57 to 14:55:35) |
+| final \|F\| | no forecast | 5.48e-27 | no forecast | 4.85e-28 |
+| chord steps after call 4 | no forecast | 7 taken, 0 rejected | no forecast | 7 taken, 0 rejected |
+| Delta - Delta0 | -3.6222e-9 (-3.6270 to -3.6170) | -3.613864e-9, 3.1e-12 above the range, a miss | -3.6164e-9 (-3.6250 to -3.6080) | -3.601542e-9, 6.5e-12 above the range, a miss |
+| diff to the lane's previous point | -0.5e-12 (-8 to +9), to W27 | +8.018e-12, inside | +3e-12 (-6 to +12), to W28 | +17.90e-12, 5.9e-12 above the range, a miss |
+| walk check | yes (P 0.95) | yes, bar 50e-12 | yes (P 0.95) | yes |
+
+Steps of Delta - Delta0 by n (e-12): n28 -2.354, n29 +2.439, n30 +5.579, n31 +12.322. The steps now grow: +2.44, +5.58, +12.32 (each about 2.2 times the last). The series is leaving its n28 minimum (-3.621882e-9) at an accelerating rate, so the forecasts that took a constant +1e-12 a point are low by the growth, and the W31 and W32 forecasts (written 14:15:58, +1e-12 a point) will probably miss in the same direction.
+Walk-check diffs (e-12) by n: n24 -26.28, n25 -24.36, n26 -20.84, n27 -16.40, n28 -9.58, n29 +0.09, n30 +8.02, n31 +17.90. They rise by about 8 to 10e-12 a point from n28; the bar 50e-12 would be passed at about n35 or n36 on that rate.
