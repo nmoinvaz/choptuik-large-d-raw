@@ -1,0 +1,33 @@
+# Forecast: gamma at D 3.01025, M 320, 22-node state W21 (written 2026-12-15 18:09 UTC, before any check line)
+
+Basis. `d3108125_m320_h22/` (W3, D 3.0108125; done 18:05:50 UTC): checks 65, 74 and 58 s; stored |F| 4.451e-27; Newton steps 8,559 s and 9,651 s beside a pilot (cuts 10.0 and 1.66 times); factor 34,807 s of run time beside other jobs (20,700 to 25,000 s solo, by a shared speed of 0.57 to 0.70); 4 iterations from a sigma 1.22e-4 above lam, 470 to 652 s each beside the second job; lam 8.788877581779, peak 3.40 GB. `d3105_m320_h22/` (W13, D 3.0105; running): checks 55, 39 and 56 s; stored |F| 5.222e-27 (own 7.73e-29); Newton step 1 7,634 s, |F| 5.222e-27 -> 1.554e-29 (cut 336 times); step 2 running alone since 18:06.
+W21 has the first job's plan (5691 steps, 2431 tilted in the valley), so the cost per step is the same. Its own |F| is 4.77e-27: mm5 stopped at the first chord below 1e-26, where W3 and W13 were converged further (5.5e-28 and 7.7e-29). This kernel read 4.45e-27 and 5.22e-27 on those, so its floor at the stored chart is about 5e-27 and the check should read near W21's own value.
+The machine runs this job and the second beside each other (10 threads each, 20 logical CPUs): about 0.57 to 0.70 of solo speed for each. The second job's factor starts about 19:05 and ends about 01:28 UTC 16 Dec (its run about 01:55); this job's Newton steps run beside it, its factor starts beside it and runs alone after 01:55.
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| `plain` check (own plan, 1976 valley steps; information), max abs F | 5e-27 | 2e-27 to 2e-26; P(at most 1e-14) 0.97 | 5.211e-27 at W13, whose own plan differs the same way |
+| `stored` check, max abs F | 5e-27 | 2e-27 to 2e-26; P(at most 1e-14) 0.97 | 4.45e-27 (W3) and 5.22e-27 (W13); W21's own 4.77e-27; P(within 2 times of the own 4.77e-27) 0.7 |
+| `control` (`--mutate=chart --plan stored`), max abs F | 2.3e-4 | 1e-6 to 1e-3; P(above 1e-10) 0.97 | 2.342e-4 (W3), 2.341e-4 (W13) |
+| check seconds, each | 55 | 35 to 100 | 39 to 74 s |
+| stop rule | go, P 0.93 | | stored at most 1e-14, control above 1e-10 |
+| Newton max abs F after step 1 | 2e-28 | 1e-29 to 3e-27; P(cut at least 3 times, the gate) 0.85 | cuts of 10 (W3) and 336 (W13) from the same start level |
+| Newton max abs F after step 2 | 1e-28 | 1e-29 to 3e-27; P(at most 1e-26, the gate, given step 1 passed) 0.95 | 2.678e-28 (W3 step 2) |
+| the gate passes both steps | P 0.8 | | |
+| Newton dDelta per step | magnitude 1e-31, sign open | 1e-33 to 1e-28 | +3.9e-31, -2.2e-31 (W3); -6.5e-31 (W13) |
+| Newton seconds per step | 7,600 | 6,500 to 10,000 | 7,634 s (W13 step 1 beside the first job's factor); this job runs beside the second job |
+| factor seconds | 23,000 solo | 20,000 to 30,000 | the first job's 20,700 to 25,000 s solo-equivalent |
+| smallest / largest pivot of M(sigma) | 3e-5 / 1.4e3 | 5e-6 to 2e-4 / 5e2 to 1e5 | 2.86e-5 / 1.37e3 at W3 (sigma 1.22e-4 from lam); 2.9e-5 at mm5's sigma 5.9e-4 |
+| lam | 8.8771 | 8.8762 to 8.8780 | sigma 8.8772 (t5's fits 8.8770 to 8.8773); the first job's sigma was 1.22e-4 above its lam, so the point is 1e-4 under sigma; the second job will show whether the fits run high |
+| gamma = 1/lam | 0.112649 | 0.112638 to 0.112661 | |
+| iterations to tol 1e-15 | 4 | 3 to 5; P(at most 16) 0.97 | 4 at W3 (corrections 4.5e-5, 4.1e-11, 1.2e-15, 9.5e-20) |
+| seconds per iteration | 330 solo, 500 to 650 shared | 250 to 450 solo | 470 to 652 s beside the second job at W3 |
+| max abs M(lam)x / max abs x | 1e-24 | 1e-25 to 1e-23 | 9.18e-25 (W3) |
+| lam(after) - lam(before Newton), compare step | magnitude 3e-21 | 1e-23 to 1e-18 | +2.899e-21 (W3) |
+| max resident set | 3.4 GB | 2.8 to 4.2 GB | 3.40 GB (W3); mm5's own Newton run 1.85 GB |
+| end of the checks and the rule | about 18:14 UTC | 18:12 to 18:18 | started about 18:11 |
+| Newton line 1 prints | 20:20 UTC | 19:55 to 21:15 | from the main run's start at about 18:14 plus 7,600 s |
+| Newton line 2 prints | 22:30 UTC | 21:50 to 23:50 | |
+| factor line prints | 06:10 UTC 16 Dec | 04:15 to 10:00 | starts 22:30 beside the second job to 01:55 (about 7,750 s solo-equivalent at 0.63), then alone for the rest of 23,000 s |
+| end of the run | 06:40 UTC 16 Dec | 04:45 to 10:30 | 4 iterations and `--compare` about 27 min solo |
+| exit code | 0 | P 0.78 | the gate or the rule stops it with P 0.2 |
