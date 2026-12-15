@@ -1704,3 +1704,43 @@ The job: t5's order received after the 05:20:45 report, a fresh-chart solve of W
 | P(difference between 4.30e-9 and 4.45e-9) | 0.6 |
 
 Reading of the number, set down before the run. Over n = 14 to 20 the kept chart's Delta - Delta0 moved by -2.5e-11 in all (-3.516349e-9 to -3.541449e-9). Against the pre-switch trend (steps about +1.9e-12 a point) it has fallen short by 3.7e-11 in all (shortfalls 1.5, 3.1, 4.2, 6.3, 10.5, 10.9 e-12 at n = 15 to 20). If that shortfall is the aging chart's effect and the fresh chart stays on the trend, the difference is 4.375e-9 + 0.037e-9 = 4.41e-9. If the chart is not the cause (the growth is in the solution), the fresh chart shows the same growth and the difference stays at 4.375e-9 apart from a smooth drift of the offset. The two readings differ by 3.7e-11, which is 0.8% of the offset. The offset can drift smoothly by more than that between n = 14 and n = 20 (the margin falls 1.6% a point), and W13_newchart is the only other fresh point. So a difference between 4.30e-9 and 4.45e-9 does not separate the readings. Only a value outside that band says something: above 4.5e-9, the chart's effect has grown by more than the whole shortfall; below 4.30e-9, it has shrunk.
+
+## Forecast for W22 (lane A, D 3.01021875, n = 23), written 06:00, before its build output is read
+
+The build started 06:00:17 (lane A, points 21, 20, 19, 18 = W20, W19, W18, W17, `--keep_chart`); I had not read any of its output when this was written. Walk-check reference: W20 (n = 21). Delta - Delta0 history in 1e-9: n18 -3.523865, n19 -3.532417, n20 -3.541449, n21 -3.553416; steps (1e-12) -4.37, -8.55, -9.03, -11.97.
+
+| row | forecast |
+|---|---|
+| controls sign, zero, keep | all rc 1 with their FAIL lines (0.95) |
+| B1, B2, KEEP | pass (0.9); B1 4.05e-4 (4.03e-4 to 4.07e-4); the bar is 4.0e-4, so a margin under it falls back to the copy start |
+| state 0 abs F | 5e-5 (2.5e-5 to 1.2e-4) |
+| build wall with the controls | 140 s (110 to 250) |
+| pilot start | 06:02:40 (06:02:10 to 06:05) |
+| Newton calls | 1 (0.85) |
+| call 1 | abs dz 1e-1 (3e-2 to 3e-1); dDelta -7e-11 (-1.5e-10 to -2.5e-11); abs F after 5e-10 (1e-10 to 1e-8); 2,250 s (1,900 to 2,800) |
+| chord phase | 6 taken (4 to 8), 0 rejected (0.85) |
+| final abs F | 1e-27 (1e-29 to 1e-26) |
+| Delta - Delta0 | -3.5834e-9 (-3.5720e-9 to -3.6000e-9); step to n = 22 about -14e-12, to n = 23 about -16e-12 |
+| diff to W20 (the check) | -30e-12 (-22e-12 to -50e-12); walk check yes (0.85) |
+| end of the run | 06:43 (06:38 to 06:55) |
+
+## W20 and W21 scored, and W22's build and state 0, written 06:02 (W20 read at 06:00:27, W21 at 06:02:17, W22 gate at 06:02:12 and state 0 at 06:02:23)
+
+| row | forecast (05:20:15) | W20 (n 21, lane A) | W21 (n 22, lane B) | verdict |
+|---|---|---|---|---|
+| Newton calls | 1 (0.8) | 1 | 1 | hit, hit |
+| call 1 abs dz | 9e-2 (2e-2 to 3e-1) | 7.79e-2 | 9.94e-2 | hit, hit |
+| call 1 dDelta | -6e-11 (-1.5e-10 to -2.5e-11) | -4.78e-11 | -6.26e-11 | hit, hit |
+| call 1 abs F after | 7e-10 (1e-10 to 1e-8) | 3.52e-10 | 7.17e-10 | hit, hit |
+| call 1 time | 2,210 s (1,900 to 2,600) | 2,161.0 s | 2,175.5 s | hit, hit |
+| chord phase | 6 taken (5 to 8), 0 rejected (0.7) | 6 taken, 0 rejected | 6 taken, 0 rejected | hit, hit |
+| final abs F | 3e-27 (1e-28 to 3e-26) | 5.14e-28 | 4.77e-27 | hit, hit |
+| Delta - Delta0 | W20 -3.5510e-9 (-3.5470e-9 to -3.5550e-9); W21 -3.5610e-9 (-3.5550e-9 to -3.5670e-9) | -3.553416e-9 | -3.565181e-9 | hit, hit |
+| walk-check diff | W20 -18.6e-12 (-14.6e-12 to -22.6e-12); W21 -19.6e-12 (-13e-12 to -26e-12) | -21.00e-12 | -23.73e-12 | hit, hit |
+| walk check yes (0.93) | | yes | yes | hit, hit |
+| pilot wall | 2,430 s (2,100 to 2,800) | 2,399 s | 2,386 s | hit, hit |
+| end of the run | W20 06:01 (05:53 to 06:10); W21 06:02 (05:54 to 06:11) | 06:00:16 | 06:02:10 | hit, hit |
+
+The steps of Delta - Delta0 (1e-12): n = 20 -9.03, n = 21 -11.97, n = 22 -11.77. The forecast step for n = 21 and 22 was -9.5 and -10; both came out larger and the diffs sit at the lower side of their ranges.
+
+W22 (written 06:00): controls sign, zero, keep rc 1 with their FAIL lines (hit). B1 and B2 4.0503e-4 (forecast 4.05e-4, 4.03e-4 to 4.07e-4), KEEP pass (hit). State 0 abs F 4.248e-5 (forecast 5e-5, 2.5e-5 to 1.2e-4; hit). Build wall with the controls 126 s, 06:00:17 to 06:02:23 (forecast 140 s, 110 to 250; hit). Pilot start 06:02:23 (forecast 06:02:40, 06:02:10 to 06:05; hit). The B1 margin is 0.5e-5 above the bar 4.0e-4. At 7.3e-6 a point the margin at n = 24 (lane B's W23) is forecast at 3.98e-4 and at n = 25 (lane A's W24) at 3.90e-4, both under the bar, so those builds fall back to the copy start by design.

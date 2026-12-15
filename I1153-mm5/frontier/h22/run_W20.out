@@ -2,3 +2,36 @@ start 2026-12-15 05:20:17
 05:20:17 nh31028125h22w_D3.010281_M320: /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W20/build/nh31028125h22wbs_D3.010281_M320.npz, mutate none, threads 10, A 0.00145, jac f64, hp rev d069412f
 05:20:48 state 0: |F| 3.10e-05 Delta 2.0690654333568954 (+1.67e-16); 2431 tilted steps, margin 4.199e-04, min(c-x) -2.454e-03, <c-x> 0.0192, end rel 5.27e-07 (29 s)
 05:20:48 Newton call 1 of at most 8
+  newton 0: |F| 3.10e-05 |dz| 7.79e-02 lam 1 dDelta -4.78e-11 Delta 2.069065433309072 piv 2.6e-05..8.7e+01  t 2161.0s
+05:57:32 state 1: |F| 3.52e-10 Delta 2.0690654333090723 (-2.20e-16); 2431 tilted steps, margin 4.199e-04, min(c-x) -2.454e-03, <c-x> 0.0192, end rel 2.55e-11 (42 s)
+05:58:14     chord 0: max|F| 3.52e-10 -> 3.37e-12 taken
+05:58:35     chord 1: max|F| 3.37e-12 -> 3.92e-16 taken
+05:58:56     chord 2: max|F| 3.92e-16 -> 7.59e-18 taken
+05:59:12     chord 3: max|F| 7.59e-18 -> 2.59e-22 taken
+05:59:26     chord 4: max|F| 2.59e-22 -> 2.09e-24 taken
+05:59:40     chord 5: max|F| 2.09e-24 -> 5.14e-28 taken
+05:59:40 chord steps after call 1: 6 taken, 0 rejected
+06:00:06 state 2: |F| 5.14e-28 Delta 2.0690654333418630 (+1.18e-16); 2431 tilted steps, margin 4.199e-04, min(c-x) -2.454e-03, <c-x> 0.0192, end rel 2.66e-29 (26 s)
+06:00:06 |F| 5.14e-28 < 1e-26: no Newton call
+06:00:16 the converged state's own plan: 1959 tilted steps, 2431 used
+06:00:16 nh31028125h22w_D3.010281_M320: tol, converged True, Delta 2.0690654333418631098078008754663311884329179342184, |F| 5.14e-28, 2 steps, 2399 s
+     2399.12 real     19406.55 user        35.78 sys
+          2007678976  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              135272  page reclaims
+                  24  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  16  voluntary context switches
+             6105363  involuntary context switches
+     158637316196388  instructions retired
+      65473407746999  cycles elapsed
+          1681508872  peak memory footprint
+end 2026-12-15 06:00:16
+job rc 0
