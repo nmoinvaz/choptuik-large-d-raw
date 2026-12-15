@@ -44,3 +44,15 @@ Pass (t5): the control fires (above 1e-10), the stored check is at most 1e-14, e
 | stop rule | go, P 0.9 | go | hit |
 
 Checks took 103 s in all (the unit's own rule line at 15:15:53). The main run started then; `i1274w29w` (watch_newton.sh, tested on a planted line: stops a dummy unit on 2.1e-25, quiet on 3.7e-29) watches its Newton lines.
+
+## Scored: Newton steps (read 23:43 UTC 15 Dec)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 1 seconds | 8,000 (6,000 to 10,500) | 13,311 | miss, 1.66 times the point and 1.27 times the top of the range |
+| Newton step 2 seconds | 8,000 (6,000 to 10,500) | 13,498 | miss, 1.69 times; 13 of its minutes overlapped the m55e build (niced), not enough to matter |
+| Newton max abs F after step 1 | 1.5e-27 (3e-28 to 1.2e-26) | 4.404e-28 | inside, 0.3 of the point |
+| Newton max abs F after step 2 (bar 1e-26) | 1e-27 (2e-28 to 1e-26) | 1.829e-27 | inside; gate passes |
+| Newton dDelta per step | magnitude 3e-31 | +3.829e-30, +2.618e-31 | step 1 above the range (10 times the top), step 2 inside |
+
+Why the steps ran long (t5's question, 23:43 UTC): nothing else of mine ran in step 1's hours (15:16 to 19:00 UTC; this chain, its watcher and idle waiters), and the m55e build overlapped only the last 13 minutes of step 2. The load average is 8.6 to 9.5 on 8 threads (i.e. this job alone); the process runs 8 worker threads at about 94% each; the clock is 3.8 GHz, governor performance, turbo on. The work is 2.8% more than D 3.0109375's (5712 tilted steps against 5556). So the forecast's premise was wrong: 8 threads on 4 cores (hyper-threads) did not gain 1.3 over 4 threads alone, they lost 1.25 (13,311 s against 10,355 s at 4 threads alone, 1.03 times the work). Not tested: only a 4-thread run of the same step would separate hyper-thread contention from anything else.
