@@ -1363,3 +1363,24 @@ Reasoning: Newton's root is path independent, so a converged W13 on the plan of 
 | state 0 max abs F | 5.14e-5 (4.8e-5 to 5.6e-5) | 5.142e-5 | hit (repeats t5's number, not independent) |
 | state 0 vs redesigned build | 6.6 times lower | 3.42e-4 / 5.142e-5 = 6.65 | hit |
 | built start Delta against the walk's Delta0 | not forecast | -3.5189e-9 (the redesigned build's start: -3.519e-9) | on trend |
+
+## W13 (--keep_chart build) scored (converged 03:02:15 UTC, read 03:02, written 03:03)
+
+| row | forecast (02:17) | actual | verdict |
+|---|---|---|---|
+| state 0 max abs F | 5.14e-5 (4.8e-5 to 5.6e-5) | 5.14e-5 (pilot, 45 s) | hit (not independent) |
+| call 1 abs dz | 0.11 (0.02 to 0.5) | 6.53e-2 | hit |
+| call 1 dDelta | below 2e-10 in magnitude (P 0.7) | -3.21e-11 | hit |
+| call 1 abs F after | 1.5e-9 (1e-10 to 3e-8) | 7.92e-10 | hit |
+| Newton calls | 1 (P 0.7) | 1 (call 1: 2,182.9 s; forecast 2,200 s) | hit |
+| chord phase | 6 taken (4 to 8), 0 rejected (P 0.7) | 7 taken, 0 rejected (7.92e-10, 9.69e-12, 1.67e-15, 6.04e-18, 4.95e-21, 5.61e-23, 1.02e-26, 7.73e-29), 21 s a step (I assumed 38 s) | hit |
+| final max abs F | 1e-27 (1e-28 to 3e-27) | 7.73e-29 | MISS (1.3 times below the range; the last chord step cut 130 times) |
+| Delta - Delta0 | -3.5152e-9 (-3.510e-9 to -3.520e-9) | -3.516349e-9 | hit |
+| walk-check diff to W11 | +5.0e-12 (+1e-12 to +2e-11) | +3.851e-12 | hit |
+| walk check yes | P 0.8 | yes | hit |
+| pilot wall | 2,500 s (2,250 to 2,800) | 2,507 s | hit |
+| with the build (from 02:17:10) | 2,700 s (2,450 to 3,000); t5's figure 2,300 s | 2,705 s | hit; t5's figure 400 s low |
+
+Outcome: the redesigned chart and plan caused the shift (the converged root does not depend on the start; the two runs differ in the chart and plan, and in the start only through them). The same inputs, the same kernel and the same pilot flags, with Z1's h, h' and plan kept (2431 tilted steps), put Delta 4.375e-9 below the redesigned build's converged value: Delta - Delta0 -3.516349e-9 here, +8.587e-10 in W13_newchart (2081 steps, margin 5.93e-4). The step from W11 is +3.85e-12 over two points, the walk's trend (+4.8e-12 at W10 and W11). Delta as written: 2.0725114180757749982988154639055173483552361092276 (keep) against 2.0725114224508720974470063319294779511262802239095 (redesigned).
+Lane B costs 2,705 s a point with the build against about 7,000 s from the copy start, 2.6 times less, with the Delta on the chain's chart. W13's own plan on its converged state would take 1,831 steps (the log line 'the converged state's own plan'); the 2,431 are the chain's.
+Observed in lane A's W12 call 2 (not forecast): 1,593 s against 2,240 s (2,000 to 2,600) for the same call at W10 and W11, with lane B's cores idle from 02:08 to 02:17 and lane B's pilot starting 02:21 (call 2 ran 02:03 to 02:30). Scored with W12 when it ends.

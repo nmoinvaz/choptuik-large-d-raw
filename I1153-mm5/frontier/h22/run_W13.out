@@ -2,3 +2,37 @@ start 2026-12-15 02:20:28
 02:20:28 nh3105h22w_D3.0105_M320: /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W13/build/nh3105h22wbs_D3.0105_M320.npz, mutate none, threads 10, A 0.00145, jac f64, hp rev d069412f
 02:21:16 state 0: |F| 5.14e-05 Delta 2.0725114180731983 (-2.01e-16); 2431 tilted steps, margin 4.714e-04, min(c-x) -2.428e-03, <c-x> 0.0193, end rel 5.20e-07 (45 s)
 02:21:16 Newton call 1 of at most 8
+  newton 0: |F| 5.14e-05 |dz| 6.53e-02 lam 1 dDelta -3.21e-11 Delta 2.072511418041082 piv 2.2e-05..1.8e+01  t 2182.9s
+02:58:24 state 1: |F| 7.92e-10 Delta 2.0725114180410817 (-9.94e-17); 2431 tilted steps, margin 4.714e-04, min(c-x) -2.428e-03, <c-x> 0.0193, end rel 5.78e-11 (45 s)
+02:59:10     chord 0: max|F| 7.92e-10 -> 9.69e-12 taken
+02:59:30     chord 1: max|F| 9.69e-12 -> 1.67e-15 taken
+02:59:52     chord 2: max|F| 1.67e-15 -> 6.04e-18 taken
+03:00:13     chord 3: max|F| 6.04e-18 -> 4.95e-21 taken
+03:00:34     chord 4: max|F| 4.95e-21 -> 5.61e-23 taken
+03:00:57     chord 5: max|F| 5.61e-23 -> 1.02e-26 taken
+03:01:18     chord 6: max|F| 1.02e-26 -> 7.73e-29 taken
+03:01:18 chord steps after call 1: 7 taken, 0 rejected
+03:02:00 state 2: |F| 7.73e-29 Delta 2.0725114180757749 (+1.18e-16); 2431 tilted steps, margin 4.714e-04, min(c-x) -2.428e-03, <c-x> 0.0193, end rel 3.13e-30 (43 s)
+03:02:00 |F| 7.73e-29 < 1e-26: no Newton call
+03:02:15 the converged state's own plan: 1831 tilted steps, 2431 used
+03:02:15 nh3105h22w_D3.0105_M320: tol, converged True, Delta 2.0725114180757749982988154639055173483552361092276, |F| 7.73e-29, 2 steps, 2507 s
+     2507.65 real     19661.90 user        35.67 sys
+          1903771648  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              128930  page reclaims
+                  24  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   3  voluntary context switches
+             5973904  involuntary context switches
+     159252436619162  instructions retired
+      66489554012195  cycles elapsed
+          1561266600  peak memory footprint
+end 2026-12-15 03:02:15
+job rc 0
