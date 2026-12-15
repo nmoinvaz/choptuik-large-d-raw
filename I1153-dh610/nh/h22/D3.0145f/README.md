@@ -8,3 +8,5 @@ then pilot_3841a12a.py --junk 24 --junk_edge 8 --junk_sigma_floor 1e-12 --it_max
 Script run_h22_s3i_from475f.sh. The script forms no M change: the result is Delta and |F|, and the M 320 row is read by hand. Forecasts and scoring desk_h22.md.
 
 End (15 Dec 2026, 07:40:45 UTC): calls 1 to 5 ran; the pilot python was ended by SIGTERM (rc 143) after state 5, at t5's order (hc m361), when call 6 started with |F| 2.446e-11 above tol 1e-12. State 5 is `cj30145fh22_D3.0145_M384_ckpt.npz` (it 5) and the jsonl row it 5: Delta 2.1316859992379938523, dDelta -3.233e-12, M384 - M320 Delta -4.6428117e-7. There is no result json or final npz. Scoring: ../desk_h22.md.
+
+stopped.json is the run's record: the run was ended by term-h22-d30145f (SIGTERM, 07:40:45 UTC) after state 5 when call 6 started, so pilot.py wrote no result json; its keys are D (string), M, reason, junk_sigma_floor (the run script's FLOOR) and states (the jsonl of the run, whose row it 5 is the last state, with the checkpoint `cj30145fh22_D3.0145_M384_ckpt.npz`, 1 MB).
