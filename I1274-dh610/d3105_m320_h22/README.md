@@ -19,4 +19,4 @@ sigma 8.8374 (t5): lambda at 3.0105 is not measured; a quadratic in (ln(D-3), ln
 Gate (gate.sh, a second unit): after each Newton line, max abs F above 1e-26 stops the run before the factor.
 Units: chain-h22-1274-d3105-dh610 (chain.sh), gate-h22-1274-d3105-dh610 (gate.sh), stamps-h22-1274-d3105-dh610 (stamps.sh).
 
-Files: forecast.md, chain.sh, gate.sh, stamps.sh, rule.py, checks.log, chk_*.log, probe_stop.txt, run.log (with /usr/bin/time -v), run.jsonl, run_newton.npz, stamps.log, gate.log.
+Files: forecast.md, chain.sh, gate.sh, stamps.sh, rule.py, checks.log, chk_*.log, probe_stop.txt, run.log (with /usr/bin/time -v), run (the json records), run_newton.npz, stamps.log, gate.log.

@@ -66,3 +66,7 @@ The first job's factor printed at 17:17:27, 2 h before its re-forecast (see its 
 | Newton line 1 prints | 17:41 (17:20 to 18:30) | 17:28:23 | in range, 13 min early |
 
 Revised after the line: Newton step 2 runs beside the first job's iterations until about 17:50, then alone: 4,350 s solo at 0.57 shared speed, 5,340 s at 0.70 (7,634 / 0.57 or 0.70). Newton line 2 prints about 18:58 (18:40 to 19:30); the factor from then, 23,000 s solo (20,000 to 30,000), ends about 01:25 UTC 16 Dec (00:20 to 03:45); the run about 01:40 (00:35 to 04:15). Gate 2: P(|F| at most 1e-26 after step 2) 0.95.
+
+## Revised after the first job's end (2026-12-15 18:08 UTC)
+
+The first job's iterations took 470 to 652 s beside this job (forecast 230 s solo): solo-equivalent about 320 s at 0.57, 390 s at 0.70; its sigma was 1.22e-4 above its lam and it needed 4 iterations. This job ran alone from 18:05:50. Newton line 2 about 19:05 (18:40 to 19:35); iterations 4 (3 to 5) at 330 s solo (250 to 450), then `--compare` 330 s; the run ends about 01:55 UTC 16 Dec (00:50 to 04:30).
