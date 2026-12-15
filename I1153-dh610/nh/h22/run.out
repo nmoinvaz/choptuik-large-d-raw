@@ -103,3 +103,17 @@ pushed 068e212fb Nathan Moinvaziri <nathan@nathanm.com> I1153-dh610: h22 D 3.014
 2026-12-15 07:40:45 UTC D 3.0145 from 3.01475f: no result json
 2026-12-15 07:40:49 UTC stop rule: call 5: lam 0.125, dz_full 157.5, dz 0.01212, |F| 2.446e-11: stops unit i1153h22g7
 2026-12-15 07:40:49 UTC stop rule: unit i1153h22g7 stopped (rc 0); report and wait, no other D
+2026-12-15 07:49:51 UTC term watcher: waits for the pilot python with cj301425fh22 in its arguments (unit i1153h22k)
+2026-12-15 07:49:51 UTC stop rule: watches cj301425fh22_D3.014250_M384.jsonl for call >= 2 with lam <= 0.125 and dz_full > 10, unit i1153h22k
+2026-12-15 07:51:31 UTC D 3.01425 control sign rc 1 (must be 1)
+2026-12-15 07:52:36 UTC D 3.01425 control zero rc 1 (must be 1)
+2026-12-15 07:59:00 UTC D 3.01425 build rc 0
+2026-12-15 08:00:19 UTC D 3.01425 blockF rc 0
+2026-12-15 08:00:19 UTC D 3.01425 pilot start, junk 24, junk_edge 8, timeout 100000 s
+2026-12-15 08:00:25 UTC term watcher: watches cj301425fh22_D3.014250_M384.jsonl for state 5, then pilot pid 2819630: ends it by SIGTERM if call 6 starts and |dDelta| <= 4.6e-9
+2026-12-15 08:02:45 UTC D 3.01425 pilot end rc 1
+D 3.014250: |F| per state ['1.78e-02'], Delta 2.1281835443461960816139752859669828944069280322313, lam per call [], dz_full per call []
+D,tag,call,w,removed,delta_content,lost_kept,full,sig_removed_max,sig_removed_min,sig_delta_min,sig_delta_max,sig_next,ratio_next,gap,agree_rel,agree_n,lam,dz_full,F_after,unres_n,res_bound
+2026-12-15 08:02:45 UTC D 3.01425 end
+2026-12-15 08:02:48 UTC stop rule: unit i1153h22k ended by itself; 0 record(s) read, rule not fired
+2026-12-15 08:02:50 UTC term watcher: pilot pid 2819630 ended before state 5 was read: nothing to do

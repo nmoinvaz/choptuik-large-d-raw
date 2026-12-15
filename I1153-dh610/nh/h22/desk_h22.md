@@ -789,3 +789,39 @@ The run did not reach tol 1e-12, so the pilot went on to log "Newton call 6 of a
 | run ends by call 6 with \|F\| below 1e-11 | P 0.8 | call 6 cancelled by t5's m361; state 5 is 2.45e-11 | not scored |
 
 Reading: call 4 cut |F| 481 times; call 5 with the same kind of step (13 to 15 directions removed) cut it 1.5 times at lam 1/8, with the step after removal 10 times larger than call 4's. Delta has not moved by more than 7e-12 in the last two calls, 3 orders below the M change and 3 below the gate, so the M change does not depend on the floor.
+
+## D 3.01425f forecast (07:49 UTC 15 Dec, before the build; t5's m366 step 2)
+
+Recipe of run_h22_s3i_from475f.sh shifted down one point: 22 nodes, M 384, start built by march_rn.py --build from Z1 `D3.0145f/cj30145fh22_D3.0145_M384_state5.npz` (|F| 2.446e-11), Z2 `D3.01475f/cj301475fh22_D3.014750_M384_fail.npz`, Z3 `D3.0150/cj30150h22_D3.0150_M384_fail.npz`, Z4 `conv/cj30155h22c_D3.0155_M384.npz`; pilot flags `--junk 24 --junk_edge 8 --junk_sigma_floor 1e-12 --it_max 6 --start_max 1e-2 --tol 1e-12 --floor_cut 10`, 10 threads, beside the gamma job (no pause). Sign and zero controls first, each must exit 1. Stop rule unchanged (call >= 2, lam <= 1/8, dz_full > 10). term_after_call.py ends the pilot after state 5 if call 6 starts with |dDelta| <= 4.6e-9. The cap is 100000 s: the old 36000 s would end the pilot in call 3 or 4 at the shared speed.
+
+Earlier points, same recipe: state 0 |F| 2.23e-8 (3.0150), 1.68e-6 (3.01475f), 1.092e-3 (3.0145f); calls to the floor 1, 4, 4 to 5; floors 2.5e-11 to 2.8e-11. Alone a call takes 3,630 to 4,120 s; beside gamma 7,209 s (call 3, partly) and 12,793 s (call 4), speed 0.32 to 0.41 of alone.
+
+| quantity | forecast | range |
+|---|---|---|
+| build | about 3 min | 2 to 8 min; pilot starts about 08:15 (08:10 to 08:50) |
+| state 0 \|F\| | 3e-3 | 3e-4 to 3e-2; P 0.25 that it is not below start_max 1e-2 (the pilot then makes no call, reason start, and I report) |
+| march_rn.py takes the state-5 checkpoint as input | P 0.9 | a refusal is reported at once with its message |
+| calls to \|F\| below 5e-11 | 5 | 4 to 6 |
+| \|F\| floor | 3e-11 | 2e-11 to 6e-11; tol 1e-12 reached P 0.03 |
+| stop rule fires | P 0.3 | 3.0145f fired it once, at call 5 |
+| call ends (UTC) | 1: 11:15, 2: 14:15, 3: 17:15, 4: 20:20, 5: 21:25 | gamma's factor ends about 19:20 at the shared speed (14:35 alone); the pilot is alone after gamma ends about 20:00 |
+| end of the pilot | 21:30 (SIGTERM by the watcher after state 5 if call 6 starts) | 19:00 to 03:00 on 16 Dec |
+| M 320 reference at 3.01425 | 2.1281839603 (quartic fit of M 320 rows at 3.0130, 3.0135, 3.0140, 3.0145, 3.0150) | cubic fits differ by +3.0e-9 and -5.0e-9 |
+| M384 - M320 change | -5.0e-7 | -4.5e-7 to -5.6e-7 (3.0155 -3.447e-7, 3.0150 -4.277e-7, 3.0145 -4.643e-7); 0.10 of the 5e-6 bar; P 0.98 within the bar |
+| M 384 Delta | 2.12818346 | 2.1281834 to 2.1281835 |
+
+There is no M 320 row at D 3.01425, so the change is against the fit, with its 5e-9 (1% of the change) from the choice of degree. Calls beyond the shared speed's range, or a start_max stop, are not scored as a miss of the physics.
+
+## D 3.01425f result of the build and the start check (read 08:03 UTC 15 Dec; run.out, D3.01425f/*.log, blockF_3.01425.md)
+
+Unit i1153h22k from 07:49:51: controls sign (07:51:31) and zero (07:52:36) both rc 1; the build accepted the state-5 checkpoint as Z1 (no refusal), rc 0 at 07:59:00 (383 s for the real build, beside gamma); blockF 08:00:19; the pilot started 08:00:19 and ended 08:02:45 with reason `start`: state 0 |F| 1.784e-02 (3327 tilted steps, plan 3295 at Z1, margin 5.862e-04 against the bar 3.5e-04, Delta0 2.1281835443461961, parabola of the three states) is not below `--start_max` 1e-2, so no Newton call. The three watcher units ended by themselves (nothing to stop). The cap 100000 s was not reached.
+
+| quantity | forecast (07:49) | actual | verdict |
+|---|---|---|---|
+| march_rn.py takes the state-5 checkpoint | P 0.9 | taken, B1 and B2 pass | hit |
+| build time | about 3 min (2 to 8) | 383 s (6.4 min) | in range, at the upper half |
+| pilot starts | about 08:15 (08:10 to 08:50) | 08:00:19 | MISS, 10 min early |
+| state 0 \|F\| | 3e-3 (3e-4 to 3e-2) | 1.784e-2 | in range, 6 times above the point; the not-below-start_max case (P 0.25) happened |
+| calls, floor, stop rule, call ends, M change | | not reached | not scored |
+
+State 0's residual by block: block 6 holds 0.890 of |F|_2^2 (max 1.784e-02), block 5 0.076 (3.25e-03), block 22 0.019 (1.715e-03). At 3.0145f the build's |F|_2^2 was spread over blocks 22 (0.312), 6 (0.313) and 5 (0.251) at max 1.09e-03. The start is 16 times higher than 3.0145f's. No flag was changed: the order's `--start_max 1e-2` stands until t5 answers. Next D is not mine to choose.
