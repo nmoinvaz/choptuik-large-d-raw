@@ -86,3 +86,13 @@ pushed 068e212fb Nathan Moinvaziri <nathan@nathanm.com> I1153-dh610: h22 D 3.014
 2026-12-15 00:53:43 UTC D 3.010625 iv0 end
 2026-12-15 00:53:50 UTC D 3.0145 ctl copy build rc 0: 00:53:50 kernel on the new chart: 2965 tilted steps (plan predicted state), |F| 1.072e-01, margin 5.8472e-04, min(c - x) -1.9903e-03, <c-x> 0.0204, end rel 8.66e-03 (156 s)
 2026-12-15 00:53:50 UTC D 3.0145 ctl builds end
+2026-12-15 06:41:32 UTC term watcher: watches cj30145fh22_D3.0145_M384.jsonl for state 4, then pilot pid 2724561: ends it by SIGTERM if call 5 starts and |dDelta| <= 4.6e-9 (dry)
+2026-12-15 06:41:32 UTC term watcher: state 4: |F| 3.685e-11, Delta 2.1316859992412265648032399643295618063038759018630, dDelta +6.792e-12, lam 1.0, dz_full 95.3256331616924, junk 15
+2026-12-15 06:41:33 UTC term watcher: dry: would send SIGTERM to 2724561
+2026-12-15 06:41:33 UTC term watcher: watches cj30145fh22_D3.0145_M384.jsonl for state 4, then pilot pid 2724561: ends it by SIGTERM if call 5 starts and |dDelta| <= 1e-13 (dry)
+2026-12-15 06:41:33 UTC term watcher: state 4: |F| 3.685e-11, Delta 2.1316859992412265648032399643295618063038759018630, dDelta +6.792e-12, lam 1.0, dz_full 95.3256331616924, junk 15
+2026-12-15 06:41:33 UTC term watcher: call 5 started and nothing is stopped: |dDelta| 6.792e-12 above the gate 1.000e-13; report, a restart is needed
+2026-12-15 06:41:33 UTC term watcher: watches cj30145fh22_D3.0145_M384.jsonl for state 3, then pilot pid 2724561: ends it by SIGTERM if call 4 starts and |dDelta| <= 4.6e-9 (dry)
+2026-12-15 06:41:33 UTC term watcher: state 3: |F| 1.775e-08, Delta 2.1316859992344349637993063359751336859932606884789, dDelta -9.925e-10, lam 1.0, dz_full 244.92239875011683, junk 14
+2026-12-15 06:41:34 UTC term watcher: call 4 started and nothing is stopped: checkpoint is not the state; report, a restart is needed
+2026-12-15 06:41:44 UTC term watcher: watches cj30145fh22_D3.0145_M384.jsonl for state 5, then pilot pid 2724561: ends it by SIGTERM if call 6 starts and |dDelta| <= 4.6e-9
