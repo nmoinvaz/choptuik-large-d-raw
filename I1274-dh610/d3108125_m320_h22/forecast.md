@@ -77,3 +77,14 @@ Revised forecast (Newton step 2 started 03:54:48):
 | the pilot's calls end | call 4 about 04:59, call 5 about 07:00, call 6 about 09:00 (at most); it may stop earlier | |
 | iterations | 3 (2 to 5), about 230 s each solo | |
 | whole run ends | 14:00 UTC 15 Dec | 11:00 to 19:00 |
+
+## Scored: Newton line 2 and the gate (read 2026-12-15 06:36 UTC; run.log "[ 18252 s] newton 2: |F| 4.434e-28 -> 2.678e-28, dDelta -2.202e-31 (9651 s)", printed 06:35:32)
+
+| quantity | forecast (03:55) | actual | verdict |
+|---|---|---|---|
+| Newton 2 max abs F after | 4e-28 (1e-28 to 3e-27; P(at most 1e-26) 0.97) | 2.678e-28 | in range; the step cut |F| by 1.66 times, below W3's own 5.54e-28 |
+| gate 2 | passes | "gate 2: |F| 2.678e-28 passes" (gate unit ended itself at 06:35:36 after both lines) | hit |
+| dDelta | magnitude 1e-31 to 1e-33.. open sign | -2.202e-31 (line 1 was +3.874e-31) | in the range; the two steps cancel in Delta to 1.7e-31 |
+| Newton 2 seconds | 8,500 (line at 06:15, 05:30 to 06:30) | 9,651 (line 06:35:32) | MISSED the top of the range by 5 min; 13% longer than step 1 (8,559 s), both beside the pilot's call 3 and 4 |
+
+The factor of M(sigma = 8.7890) started at 06:35:36, beside call 5 of the pilot (started 06:35:47). Forecast for the factor, from step 2's 9,651 s against dh370's solo 7,869 s: 35,800 x 9,651 / 7,869 = 43,900 s while the pilot runs (range 30,000 to 50,000), about 25,000 s solo (the solo speed here is not measured; the pilot's end will give it). End of the run: 17:30 UTC 15 Dec if the pilot runs to the end of call 6 (about 13:00 at the latest), earlier by the time the pilot stops sharing (range 12:30 to 22:00).
