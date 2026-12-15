@@ -57,3 +57,11 @@ The first start (03:07, checks read 1.404e-27, 1.415e-27, 2.314e-4) was stopped 
 | Newton seconds, step 2 | 7,900 (6,500 to 9,500) | 8047 (1.412 s per plan step at 5700) | in range |
 
 The second step did not cut |F|: it sits at the 1e-27 noise level of the residual, so a third step would not help. Gate (1e-26) passes, so the factor runs (forecast 34,000 s, ends about 17:45 UTC with the iterations).
+
+## Scored: factor (read 17:42 UTC; run.log)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor seconds | 34,000 (27,000 to 42,000) | 33,755 | hit |
+| pivots, smallest / largest | 3e-5 / 1.2e3 | 2.85e-5 / 1.39e3 | hit / in range |
+| sign of M(sigma) | +0 | +0 | hit |
