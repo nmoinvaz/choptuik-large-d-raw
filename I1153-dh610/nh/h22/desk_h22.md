@@ -674,4 +674,46 @@ Scoring against the 23:45 forecast:
 | call end | 00:45 (00:43-00:48) | 00:54:27 | MISS: 4121 s against call 1's 3629 (my side jobs shared the machine) |
 The Newton step with 13 directions removed worked at |dz| 0.135: the cut came after the quadratic regime started (call 1's cut 2.7 at dz 2.14, call 2's 928 at dz 0.135). The old 3.0150 point (junk 16) went 8.8e-7 -> 2.2e-10 -> 3.2e-11, linear from call 2 on.
 
-Call 3 forecast (written 00:56, before any line of it; call 3 started 00:54:27, no side job running except what t5 orders): ends 01:56 +-0:08 (3600-3700 s alone, call 1 was 3629 s); lam 1 at P 0.85; |F| after 1e-10 (1e-11 to 1e-8), below 1e-9 P 0.65, below 1e-12 P 0.03; removed 13 (11-16); dz_full 100 (20-300) -> 0.05 (0.002-0.3); |dDelta| 1e-9 (1e-12 to 1e-7); the stop rule fires P 0.05; the run ends by call 6 with |F| below 1e-11 P 0.5.
+Call 3 forecast (written 00:55, before any line of it; call 3 started 00:54:27, no side job running except what t5 orders): ends 01:56 +-0:08 (3600-3700 s alone, call 1 was 3629 s); lam 1 at P 0.85; |F| after 1e-10 (1e-11 to 1e-8), below 1e-9 P 0.65, below 1e-12 P 0.03; removed 13 (11-16); dz_full 100 (20-300) -> 0.05 (0.002-0.3); |dDelta| 1e-9 (1e-12 to 1e-7); the stop rule fires P 0.05; the run ends by call 6 with |F| below 1e-11 P 0.5.
+
+## wip branch and the second job (01:35 UTC 15 Dec)
+
+wip/i1153-dh610-nh pushed to 6a55d147 (fcf6368e + node_half.py --side horizon, fblocks.py and nleq.py, the four pilot copies; all byte copies of main, see t5's hc reply). t5's rule for the pilot beside the #1274 gamma job (W3, rii.py, venv-1284, started 01:28, nice 10, 10 threads): renice the gamma job to 15 if call 3 or 4 of 3.0145f runs more than 10% over my forecast. Call 3's forecast was 01:56 +-0:08 from a start at 00:54:27 (61.5 min); 10% over is a call end after 02:03. Call 4's forecast is written at call 3's end. Load average read 20.6 at 01:35 on 20 threads.
+
+Renice (02:03:15 UTC): call 3 of 3.0145f still running at 02:03:05 (forecast 01:56, +10% = 02:03), so all 49 threads of the #1274 rii.py python (pid 2755000) went from nice 10 to 15 (t5's rule). The first renice call also hit the /usr/bin/time wrapper (pid 2754998, 0 to 15) and its timeout (2754999, 10 to 15), which use no CPU. Pilot threads stay at 10.
+
+Call 3 timing note (02:13 UTC): call 3 was still running at 02:13:06, 78.6 min after its 00:54:27 start. Its forecast end 01:56 (61.5 min) took call 1's 3629 s as the basis; call 2 took t_call 4121 s alone (68.7 min), so the basis was 12% low before the second job started. The renice at 02:03 followed t5's rule on the forecast as written. New waiter bxes1rms9 (60-min cap from 02:13).
+
+## D 3.0145f call 3 result, scoring and call 4 forecast (read 03:00 UTC 15 Dec; jsonl and log)
+
+Call 3 ended 02:58:53 (started 00:54:27), t_call 7208.6 s; the second job (#1274, rii.py W3, 10 threads) ran beside it from 01:28. Call 2's t_call was 4120.7 s alone, so the call took 1.75 times as long. The renice of the gamma job to 15 at 02:03 did not help: 20 runnable threads on 20 logical CPUs leave no run queue for nice to order, and the gamma threads sit on the SMT siblings of the pilot's physical cores (psr 1 3 5 7 10 12 14 16 17 18 of 20; CPU 0-15 are 8 P cores with two threads each, 16-19 four E cores).
+
+| quantity | forecast (written 00:55) | actual | verdict |
+|---|---|---|---|
+| call end | 01:56 +-0:08 | 02:58:53 | MISS, +63 min: 61.5 min taken from call 1's 3629 s (call 2 alone 4121 s) and the second job; contention alone about +50% of 4121 s |
+| lam | 1 at P 0.85 | 1.0 | hit |
+| \|F\| after | 1e-10 (1e-11 to 1e-8) | 1.775e-8 | MISS above the range; cut 24.2 times (call 1 2.7, call 2 928) |
+| \|F\| below 1e-9 (P 0.65), below 1e-12 (P 0.03) | | no, no | MISS, P 0.65 call |
+| directions removed | 13 (11 to 16) | 14 | hit |
+| dz_full | 100 (20 to 300) | 244.9 | in range, top end (45.0, 111.4, 244.9: doubles per call) |
+| dz after removal | 0.05 (0.002 to 0.3) | 0.03797 | hit |
+| \|dDelta\| | 1e-9 (1e-12 to 1e-7) | 9.925e-10 (Delta 2.1316859992344348, lo +1.61e-16) | hit |
+| stop rule fires | P 0.05 | no (lam 1, go on) | hit |
+
+Check against the M 320 bar: Delta(M 384, state 3) - Delta(M 320) = 2.1316859992344348 - 2.1316864635191638 = -4.643e-7, 0.093 of the bar 5e-6 (call 2: 2.1316860002269395, -4.633e-7).
+Stop rule: h22_stop_rule.py --real lists calls 1 to 3 as go on.
+
+Call 4 forecast (started 02:58:53; written at call 3's end, before call 4's state line):
+| quantity | forecast | range |
+|---|---|---|
+| call end, with the gamma job as now | 04:59 (t_call 7200 s) | 04:35 to 05:25 |
+| call end, with the gamma job stopped or off the pilot's cores | 04:15 (t_call 4500 s) | 04:05 to 04:30 |
+| lam | 1 at P 0.8 | |
+| \|F\| after | 1e-9 (cut 18 times) | 1e-10 to 1e-8; below 1e-9 at P 0.5, below 1e-10 at P 0.12 |
+| directions removed | 14 | 12 to 17 |
+| dz_full | 400 | 80 to 1500 (doubles per call) |
+| dz after removal | 0.02 | 0.002 to 0.1 |
+| \|dDelta\| | 3e-10 | 1e-12 to 1e-8 |
+| stop rule fires | P 0.12 | lam at most 1/8 with dz_full above 10 |
+| M 384 minus M 320 Delta within 5e-6 | P 0.97 | |
+| run ends by call 6 with \|F\| below 1e-11 | P 0.3 | was 0.5 |
