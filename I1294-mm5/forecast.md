@@ -31,3 +31,26 @@ the build are not clean: the Newton results do not depend on timing, the walls d
 written at 18:53:51.
 
 Slip at 2026-12-15 22:33:37 UTC: the first check_1294.sh run read all three lines of before_lane_so.txt as the .so hash, so its lane-venv row failed for my input, not for a changed file (the other failures were the real absent-venv ones). Fixed to read line 1 only. The pre-build run still shows the banner and package-commit rows failing with no venv.
+
+## Scored 2026-12-15 23:17:59 UTC (build ended 23:16:50, rc 0)
+
+| Row | Forecast | Actual | Score |
+|---|---|---|---|
+| venv + requirements wall | 60 s (20 to 240) | 1 s (22:33:44 to 22:33:45; uv's cache was warm, 6 packages in 87 ms) | MISS, below range |
+| pip uninstall multidouble | exit 0, "not installed" warning | exit 0, "Skipping multidouble as it is not installed" | hit |
+| build.sh wall | 31 min (19 to 57) | 43.1 min (2,584.77 s real, 2,254 s user, 17.8 s sys; cargo release 42 m 58 s) | in range, 12 min over the point; about 0.87 cores busy on average, fat LTO's one codegen unit is mostly serial |
+| largest single process (time -l) | 14 GB (8 to 24) | 18.29 GB (18,292,850,688 bytes) | hit |
+| sum of the tree's RSS, peak | 16 GB (9 to 26) | 17.75 GB (largest process 17.69 GB; 259 samples at 10 s) | hit |
+| lowest available memory | 9 GB (2 to 16) | 23.00 GB | MISS, above range: available stayed 23 to 33 GB while the tree grew to 17.75 GB, so this measure (it counts inactive pages) did not follow the build; it is not a clean headroom figure |
+| watchdog fires | no | no (0 KILL lines) | hit |
+| build.sh exit code | 0 | 0 | hit |
+| banner | hpkernel neon multidouble neon | hpkernel neon multidouble neon | hit |
+| Cargo.lock versions | as read | multidouble 10.3.0, multishoot 10.1.1, multisolver 0.9.1 | ok |
+| package commit equals pyproject's | yes | 40c4a553280afedf3249f054368c90ba1490926a both | hit |
+| lanes' venv .so unchanged | yes | sha256 2390544a... equal before and after | hit |
+| W37 and W38 end | 22:50 (22:48:30 to 22:53) | 22:48:55 and 22:49:22 | in range; the build did not delay them beyond their usual scatter |
+| W39 and W40 pilot start after the run each follows | 49 s (44 to 130) | 51 s and 53 s | hit, hit |
+
+check_1294.sh after the build: all 7 rows ok, exit 0 (checks_1294.txt). Its five --mutate controls (banner, lock, commit, lane, worktree) each exit 1 on the row they break. The pre-build run failed the banner and package-commit rows with no venv, as it must.
+Finding, not fixed: hp/pyproject.toml names the multidouble Python package at the commit of release 7.2.0, and the installed package is multidouble 7.2.0, while hp/Cargo.toml pins the crate multidouble =10.3.0. Its comment still says "hp/Cargo.toml takes the same release". The order's check (package commit equals pyproject's) passes; the two releases differ.
+Not measured here: the build's effect on W39 and W40's call 1 (they overlapped its first 27 min); it is read when their call 1 ends, about 23:27.

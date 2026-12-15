@@ -1,0 +1,65 @@
+# check_1294.sh output, 2026-12-15 23:17:31 UTC, after the build
+worktree: ok 55e8acb2e8506dc50fb3cba836d447a431c90599
+banner: ok hpkernel neon multidouble neon
+lock multidouble: ok 10.3.0
+lock multishoot: ok 10.1.1
+lock multisolver: ok 0.9.1
+package commit: ok 40c4a553280afedf3249f054368c90ba1490926a
+lane venv .so: ok 2390544a8bd707f8241684a69f0c3d3e3e13cac7acca1f58da648a11781e4c77
+check_1294 rc 0
+exit 0
+
+# --mutate=banner (must fail)
+worktree: ok 55e8acb2e8506dc50fb3cba836d447a431c90599
+banner: FAIL 'hpkernel'
+lock multidouble: ok 10.3.0
+lock multishoot: ok 10.1.1
+lock multisolver: ok 0.9.1
+package commit: ok 40c4a553280afedf3249f054368c90ba1490926a
+lane venv .so: ok 2390544a8bd707f8241684a69f0c3d3e3e13cac7acca1f58da648a11781e4c77
+check_1294 rc 1
+exit 1
+
+# --mutate=lock (must fail)
+worktree: ok 55e8acb2e8506dc50fb3cba836d447a431c90599
+banner: ok hpkernel neon multidouble neon
+lock multidouble: FAIL '10.3.0' (want 10.3.1)
+lock multishoot: ok 10.1.1
+lock multisolver: ok 0.9.1
+package commit: ok 40c4a553280afedf3249f054368c90ba1490926a
+lane venv .so: ok 2390544a8bd707f8241684a69f0c3d3e3e13cac7acca1f58da648a11781e4c77
+check_1294 rc 1
+exit 1
+
+# --mutate=commit (must fail)
+worktree: ok 55e8acb2e8506dc50fb3cba836d447a431c90599
+banner: ok hpkernel neon multidouble neon
+lock multidouble: ok 10.3.0
+lock multishoot: ok 10.1.1
+lock multisolver: ok 0.9.1
+package commit: FAIL installed '40c4a553280afedf3249f054368c90ba1490926a' pyproject '40c4a553280afedf3249f054368c90ba14909260'
+lane venv .so: ok 2390544a8bd707f8241684a69f0c3d3e3e13cac7acca1f58da648a11781e4c77
+check_1294 rc 1
+exit 1
+
+# --mutate=lane (must fail)
+worktree: ok 55e8acb2e8506dc50fb3cba836d447a431c90599
+banner: ok hpkernel neon multidouble neon
+lock multidouble: ok 10.3.0
+lock multishoot: ok 10.1.1
+lock multisolver: ok 0.9.1
+package commit: ok 40c4a553280afedf3249f054368c90ba1490926a
+lane venv .so: FAIL 2390544a8bd707f8241684a69f0c3d3e3e13cac7acca1f58da648a11781e4c77 (before 0390544a8bd707f8241684a69f0c3d3e3e13cac7acca1f58da648a11781e4c77)
+check_1294 rc 1
+exit 1
+
+# --mutate=worktree (must fail)
+worktree: FAIL 55e8acb2e8506dc50fb3cba836d447a431c90599 (want 55e8acb2e8506dc50fb3cba836d447a431c90598)
+banner: ok hpkernel neon multidouble neon
+lock multidouble: ok 10.3.0
+lock multishoot: ok 10.1.1
+lock multisolver: ok 0.9.1
+package commit: ok 40c4a553280afedf3249f054368c90ba1490926a
+lane venv .so: ok 2390544a8bd707f8241684a69f0c3d3e3e13cac7acca1f58da648a11781e4c77
+check_1294 rc 1
+exit 1
