@@ -36,4 +36,13 @@ Rate: ln lam against ln(D-3) has slope -0.245 near D 3.027 and -0.189 near D 3.0
 | check seconds | 30 (15 to 90) | 41, 27, 26 | hit |
 | stop rule | go | go (18:02:42), main run started | hit |
 
-The Newton forecasts above assumed a start near 5e-27. The start is 3.03e-25, so step 1's |F| is uncertain: W4's first step cut 3.2x, and a cut of at least 30x is needed to pass the 1e-26 gate. The gate decides at the first Newton line (about 02:20 UTC 12-16).
+The Newton forecasts above assumed a start near 5e-27. The start is 3.03e-25, so step 1's |F| is uncertain: W4's first step cut 3.2x, and a cut of at least 30x is needed to pass the 1e-26 gate. The gate decides at the first Newton line (about 20:15 UTC 12-15, 8000 s after the start).
+
+## t5's forecast beside mine (hc m377, 18:03 UTC) and the gate rule
+
+| quantity | t5's forecast | mine |
+|---|---|---|
+| Newton max abs F after step 1 | 3e-27 (4e-28 to 3e-26) | 1e-27 (2e-28 to 1e-26), written before the checks, from a start near 5e-27; the start is 3.03e-25 |
+| gate | step 1 cut at least 3x; step 2 max abs F at most 1e-26 | |
+
+Both are scored at the step against the Newton line; the table rows above stay as written.

@@ -15,7 +15,12 @@ hp from main 937cee01c (worktree `~/Source/choptuik-1274n`, venv `~/Source/venv-
 Checks (`--tilt --check_only --sigma 0 --threads 10`): `plain`, `stored` (`--plan stored`), `control` (`--mutate=chart --plan stored`); then `rule.py` (copied unchanged: go when stored is at most 1e-14 and control above 1e-10; plain is information).
 Main run: `rii.py run <state> --tilt --storage block --plan stored --sigma 8.9332 --threads 10 --tol 1e-15 --max_it 16 --newton 2 --compare --save run_newton.npz`.
 sigma 8.9332 (t5): a quadratic in (ln(D-3), ln lam) over the lowest 6 M 320 readings, the D 3.01078125 one included, gives 8.93316; degrees 2 and 3 over the lowest 5 to 10 give 8.9329 to 8.9340.
-Gate (gate.sh, a second unit): after each Newton line, max abs F above 1e-26 stops the run before the factor.
-Units: chain-h22d-1274 (chain.sh), gate-h22d-1274 (gate.sh), stampsh4-1274 (stamps.sh on run.log).
+Gate, first version (`gate_old_each_step_1e-26.sh`, unit gate-h22d-1274, used until 18:04 UTC): after each Newton line, max abs F above 1e-26 stops the run before the factor.
+Units: chain-h22d-1274 (chain.sh), gate-h22d-1274 (the first gate), stampsh4-1274 (stamps.sh on run.log).
 
 Files: forecast.md, chain.sh, gate.sh, rule.py, checks.log, chk_*.log, probe_stop.txt, run.log (with /usr/bin/time -v), run_newton.npz, stamps.log.
+
+## Gate rule changed (t5, hc m377, 2026-12-15 18:03 UTC; in force from 18:04 UTC)
+
+The bound 1e-26 applies to max abs F after the last Newton step (step 2), the state the factor is made on. Step 1 alone stops the run only if it cuts max abs F by less than 3x (no convergence). So at step 1 (due about 20:15 UTC, 8000 s after the 18:02:42 start): a cut of at least 3x goes on to step 2 (due about 22:30 UTC); then max abs F after step 2 at most 1e-26 goes on to the factor, otherwise the unit is stopped before it. Why: the stored check's 3.03e-25 is the valley match node's discretization offset (inward steps over the valley), far above the floor, so W4's 3.2x first cut says little about it.
+`gate.sh` is the new rule (unit gate-h22e-1274, which replaced gate-h22d-1274 at 18:04 before any Newton line; the old script is kept beside it). t5's forecast for step 1: max abs F about 3e-27 (range 4e-28 to 3e-26); mine is in `forecast.md`.
