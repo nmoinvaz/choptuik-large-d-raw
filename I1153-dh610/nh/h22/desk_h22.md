@@ -861,3 +861,27 @@ Call 1 ended 12:00:43 (started 08:11:02), t_call 13,428 s. State 1: |F| 1.784e-0
 | dz_full / dz | not forecast | 332.7 / 12.43 | 3.0145f call 1: 45.0 / not logged here |
 
 Reading: from a start 16 times higher than 3.0145f's, call 1 took a quarter step and cut |F| 1.24 times; 3.0145f's first call cut 2.7 at lam 1. Delta moved by -1.9e-8, 0.04 of the M change. Call 2 forecast (before it ends): cut by at least 3 P 0.45 (the end gate stops the unit if it is below 3); |F| after 5e-3 (1e-4 to 1.5e-2); lam 0.25 to 1; ends 15:45 (14:50 to 16:30, shared at 13,400 s a call). If call 2 passes, calls to |F| < 1e-9 move from 4 to 6 (4 to 8; P 0.5 by call 8), and the end moves to about 01:00 on 16 Dec (22:00 to 12:00; the cap 100000 s ends the pilot at 11:55 on 16 Dec).
+
+## D 3.01425f call 2 result, the gate's stop and scoring (read 15:12 UTC 15 Dec; jsonl, log, run.out)
+
+Call 2 ended 15:11:10 (started 12:00:43), t_call 10,955 s. State 2: max|F| 1.442e-02 -> 1.804e-02 (a cut of 0.799), lam 0.5, dz_full 15.56 (call 1: 332.7), dz 6.677 after 11 directions removed, Delta 2.1281822094707 (dDelta -1.316e-06; M change forecast -4.9e-7, so Delta moved 2.7 times the whole change and is not read as a result). The line search accepts on the 2-norm (`rnorm`, Armijo 1e-4), the jsonl's F is the max norm: the 2-norm fell while the max norm rose. The end gate's call 2 check (cut under 3) stopped unit i1153h22k at 15:11:11, 1 s after state 2; the stop rule had read 2 records and did not fire. Call 3 had begun at 15:11:10 and was killed with the unit. The checkpoint holds state 2 (ckpt_state check True; state 1 was overwritten). No end-gate pick, no stopped.json.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| call 2 end | 15:45 (14:50 to 16:30) | 15:11:10 | in range |
+| call 2 cut >= 3 | P 0.45 | 0.799 | no (the 0.55 side) |
+| |F| after call 2 | 5e-3 (1e-4 to 1.5e-2) | 1.804e-2 | MISS above the range |
+| lam | 0.25 to 1 | 0.5 | in range |
+| stop rule ends it before the floor | P 0.2 | not fired | |
+| calls to |F| < 1e-9 | 4 (3 to 6) | not reached; 2 calls made, |F| 1.78e-2 -> 1.80e-2 | MISS |
+| M 384 Delta | 2.1281835 | none | no result |
+
+Per call, D 3.01425f against its neighbours:
+
+| run | state 0 max|F| | call 1 cut, lam | call 2 cut, lam |
+|---|---|---|---|
+| 3.01475f | 1.68e-6 | 5.5, 1 | 13.6, 1 |
+| 3.0145f | 1.09e-3 | 2.7, 1 | 930, 1 |
+| 3.01425f | 1.78e-2 | 1.24, 0.25 | 0.80, 0.5 |
+
+Reading: the start was 16 times 3.0145f's and the two calls cut it by 1.24 and then raised the max norm. dz_full fell from 332.7 to 15.6 and lam rose from 0.25 to 0.5, which a Newton run entering its quadratic basin does, but two calls (8 to 9.5 h of the machine's time at the shared speed) did not get there. t5's order: stop and report; the next try is D 3.014375 (option c), which is t5's to order. Raw: this folder; the call 3 start was killed at 15:11:11, nothing of call 3 was written.
