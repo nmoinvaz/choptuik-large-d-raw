@@ -78,3 +78,24 @@ Both Newton steps passed the stop rule (below 1e-26); the factor started at 01:5
 | smallest / largest pivot | 2.9e-5 / 1.3e3 (1e-5 to 5e-5 / 7e2 to 2.5e3) | 2.89e-5 / 1.31e3 | hit (2.89e-5 / 1.31e3 at 21 nodes on macm3, the same pivots to 3 digits) |
 
 Rest of the run, from the factor line: 5 iterations at 1,500 s each (900 to 2,200; alone at 4 threads I now expect about 700 to 1,000 s), residual check, compare step; the end is expected about 17:00 UTC (16:00 to 19:30).
+
+## Scored: iterations, residual, compare step, resources (read 2026-12-15 15:06 UTC 15 Dec; the unit ended 15:06 UTC, rc 0)
+
+Result: lam 8.7697970654883007274, gamma 0.11402772407759473957, sigma 8.7694, 4 iterations to correction 1.024e-17 (tol 1e-15), max|M(lam) x| / max|x| 3.286e-22, wall 86,397 s (23:59:57), peak resident set 3.049 GB.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| iterations to tol 1e-15 | 5 (4 to 7) | 4 (corrections 1.501e-4, 4.381e-10, 4.091e-14, 1.024e-17) | hit, at the low edge |
+| seconds per iteration | 1,500 (900 to 2,200) | 306.9, 252.1, 205.9, 201.7 (mean 242; the first two carry 6 and 5 evaluations) | miss, 6 times below the range: alone, the iterations cost what macm3's did (290, 242, 193, 191 s), not job 2's |
+| gamma22 - gamma21 (gamma21 0.11402777827746136984, macm3) | -5.8e-8 (5e-9 to 2e-6; P(negative) 0.8) | -5.4200e-8 (relative -4.75e-7) | hit, 7% below the point |
+| lam22 - lam21 (lam21 8.7697928970142805871) | +4.5e-6 (+4e-7 to +1.5e-4) | +4.1685e-6 (lam^2 times the gamma shift gives 4.168e-6) | hit, 7% below the point |
+| max abs M(lam)x / max abs x | 1e-23 (1e-26 to 1e-15) | 3.286e-22 | inside, 33 times above the point (macm3 21 nodes: 2.441e-21; mm5 22 nodes: 9.1e-25) |
+| lam(after) - lam(before Newton) (compare step) | magnitude 1e-20 (1e-22 to 1e-17) | -1.031e-18 (the step moves lam by +1.031e-18; gamma +1.340e-20) | inside, 100 times the point |
+| compare step seconds | | 203.1 | |
+| max resident set | 3.7 GB (3.0 to 4.3) | 3.049 GB | hit, at the low edge |
+| total wall | 88,000 s (62,000 to 125,000) | 86,397 | hit, 2% below the point, but by luck: Newton 1 ran 3.1 times over, the iterations 6 times under |
+| exit code | 0 | 0 | hit |
+| end of the run | about 15:00 UTC 15 Dec (forecast written for 24 h) | 15:06 UTC 15 Dec | hit |
+
+Pass (t5): the control fires (2.213e-04), Newton |F| 4.893e-28 and 6.673e-28 are below 1e-26, the iterations reached 1e-15 within the 16-step cap (4). All three hold.
+The 22nd node moves the growing mode at D 3.0109375 by gamma -5.420e-8 and lam +4.168e-6 against macm3's 21-node row at the same sigma. Its Delta shift is -8.196e-7, so gamma moves by 0.0661 per unit of Delta shift here against 0.0710 at D 3.01090625 (mm5: -8.882e-8 for -1.2517e-6).

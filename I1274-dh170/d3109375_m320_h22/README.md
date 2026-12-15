@@ -25,3 +25,10 @@ stored is at most 1e-14 and control above 1e-10. Main run: `--tilt --storage blo
 Stop rule (t5): a failed check, or the control passing, stops before the main run; a Newton step ending above 1e-26 stops before the factor.
 
 Units: `i1274r1h22` (chain.sh, started 14:57 UTC 14 Dec), `i1274r1w` (watch_newton.sh, tested on a planted line: stays quiet on a Newton line at 3.7e-29, stops a test unit on 2.1e-25).
+
+## Result (2026-12-15 15:06 UTC 15 Dec; the unit ended 15:06, rc 0)
+
+lam 8.7697970654883007274, gamma 0.11402772407759473957 (D 3.0109375, M 320, 22 nodes, sigma 8.7694, 4 iterations, correction 1.024e-17, residual
+3.286e-22, wall 86,397 s, peak 3.049 GB). Against macm3's 21-node row (`I1274-macm3/d3109375_m320/`, lam 8.7697928970142805871, gamma 0.11402777827746136984):
+gamma22 - gamma21 = -5.4200e-8, lam22 - lam21 = +4.1685e-6. Saved state after the second Newton step: `d3109375_m320_h22_newton.npz` (sha256
+d269ee3e93c6dca731a3fa72b70f5859d9260a40efc911ffb38a4bd77f908d75). Forecast scored in `forecast.md`.
