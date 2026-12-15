@@ -65,3 +65,19 @@ The second step did not cut |F|: it sits at the 1e-27 noise level of the residua
 | factor seconds | 34,000 (27,000 to 42,000) | 33,755 | hit |
 | pivots, smallest / largest | 3e-5 / 1.2e3 | 2.85e-5 / 1.39e3 | hit / in range |
 | sign of M(sigma) | +0 | +0 | hit |
+
+## Scored: iterations and end (read 17:59 UTC; run.log, exit 0)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| lam | 8.7937 (8.7936 to 8.7940) | 8.7936777410570165105 | hit |
+| gamma = 1/lam | 0.113718 (0.113713 to 0.113719) | 0.11371806307286831844 | hit |
+| iterations to tol 1e-15 | 5 (4 to 7) | 4 (last change -6.06e-18, correction 1.6e-20) | in range, at the low end |
+| seconds per iteration | 230 (170 to 330) | 266.6, 218.3, 173.2, 174.9 | in range |
+| max abs M(lam)x / max abs x | 1e-22 (1e-26 to 1e-15) | 9.499e-26 | in range, 1000x below the point |
+| lam(after Newton) - lam(before) | 1e-19 (1e-22 to 1e-17) | -3.005e-22 (gamma +3.886e-24) | in range, at the low end |
+| max resident set | 3.4 GB (2.5 to 4.2) | 3.26 GB | in range |
+| whole run | 50,500 s (40,000 to 62,000) | 50,751 s (14:05:51 wall, from the restart) | hit |
+| exit code | 0 | 0 | hit |
+
+Net: every range held except Newton step 2's |F| (2.078e-27 against a range to 2e-27). The Newton steps' second pass left lam within 3.0e-22 of the iteration's value, so lam is converged to about 1e-21 relative. Sigma (8.7936) sat 7.8e-5 below lam, so the first correction was 2.9e-5.

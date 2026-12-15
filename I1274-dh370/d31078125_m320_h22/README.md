@@ -27,3 +27,7 @@ The run is restarted from its start with the same chain.sh; the restart time is 
 ## Restarted (2026-12-15 03:51:18 UTC)
 
 chain.sh unchanged, from its start, as units chain-h22c-1274, gate-h22c-1274 (gate2.sh: gate.sh with the new unit name) and stampsh3-1274. The first attempt's logs are in `stopped1/`.
+
+## Result (2026-12-15 17:58 UTC)
+
+lam 8.7936777410570165105, gamma = 1/lam 0.11371806307286831844 at D 3.01078125, M 320, tilted designed chart, state `nh31078125h22w.npz`. Four iterations from sigma 8.7936 (last change -6.1e-18), residual max|M(lam)x|/max|x| 9.5e-26; after two Newton steps (|F| 4.38e-28, 2.08e-27) and one more iteration lam moved by -3.0e-22. Factor 33,755 s, wall 14:05:51 (the restart's), peak RSS 3.26 GB, exit 0. Scored against the forecast in `forecast.md`. Files: `run.log`, `run_newton.npz`, `checks.log`.

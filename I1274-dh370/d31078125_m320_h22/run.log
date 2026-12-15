@@ -2,3 +2,33 @@
 [  7896 s] newton 1: |F| 1.415e-27 -> 4.380e-28, dDelta +3.319e-31 (7870 s)
 [ 15943 s] newton 2: |F| 4.380e-28 -> 2.078e-27, dDelta -7.127e-31 (8047 s)
 [ 49698 s] M(sigma) at 8.7936 (block): sign +0 ln|det| nan pivots 2.85e-05..1.39e+03 (33755 s)
+[ 49965 s] step 1: lam 8.7936777519782042359 (change +7.775e-05), correction 2.869e-05, 6 evaluations (266.6 s)
+[ 50184 s] step 2: lam 8.7936777410568718361 (change -1.092e-08), correction 1.640e-11, 5 evaluations (218.3 s)
+[ 50357 s] step 3: lam 8.7936777410570165165 (change +1.447e-13), correction 3.104e-16, 4 evaluations (173.2 s)
+[ 50532 s] step 4: lam 8.7936777410570165105 (change -6.062e-18), correction 1.555e-20, 4 evaluations (174.9 s)
+[ 50576 s] lam 8.7936777410570165105, gamma 0.11371806307286831844; max|M(lam) x| / max|x| 9.499e-26
+[ 50751 s] step 1: lam 8.7936777410570165105 (change +3.005e-22), correction 7.962e-25, 4 evaluations (174.7 s)
+[ 50751 s] before the Newton steps: lam 8.7936777410570165105; lam(after) - lam(before) -3.005e-22 (gamma +3.886e-24)
+	Command being timed: "nice -n 10 timeout 48h python3 hp/i1274/rii.py /home/nathan/Source/choptuik-large-d-raw/I1274-dh370/d31078125_m320_h22/run /home/nathan/Source/i1274-dh370-work/states/nh31078125h22w.npz --tilt --storage block --plan stored --sigma 8.7936 --threads 10 --tol 1e-15 --max_it 16 --newton 2 --compare --save /home/nathan/Source/choptuik-large-d-raw/I1274-dh370/d31078125_m320_h22/run_newton.npz"
+	User time (seconds): 493006.19
+	System time (seconds): 50.04
+	Percent of CPU this job got: 971%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:05:51
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3257500
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 7354136
+	Voluntary context switches: 36096
+	Involuntary context switches: 6148755
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 4520
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
