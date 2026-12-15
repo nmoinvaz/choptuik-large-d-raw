@@ -1744,3 +1744,76 @@ The build started 06:00:17 (lane A, points 21, 20, 19, 18 = W20, W19, W18, W17, 
 The steps of Delta - Delta0 (1e-12): n = 20 -9.03, n = 21 -11.97, n = 22 -11.77. The forecast step for n = 21 and 22 was -9.5 and -10; both came out larger and the diffs sit at the lower side of their ranges.
 
 W22 (written 06:00): controls sign, zero, keep rc 1 with their FAIL lines (hit). B1 and B2 4.0503e-4 (forecast 4.05e-4, 4.03e-4 to 4.07e-4), KEEP pass (hit). State 0 abs F 4.248e-5 (forecast 5e-5, 2.5e-5 to 1.2e-4; hit). Build wall with the controls 126 s, 06:00:17 to 06:02:23 (forecast 140 s, 110 to 250; hit). Pilot start 06:02:23 (forecast 06:02:40, 06:02:10 to 06:05; hit). The B1 margin is 0.5e-5 above the bar 4.0e-4. At 7.3e-6 a point the margin at n = 24 (lane B's W23) is forecast at 3.98e-4 and at n = 25 (lane A's W24) at 3.90e-4, both under the bar, so those builds fall back to the copy start by design.
+
+## Forecast for W24 (lane A, D 3.01015625, n = 25), written 06:42, before its build output is read
+
+The build started 06:41:41 (lane A, points 23, 22, 21, 20 = W22, W21, W20, W19, `--keep_chart`); I had not read any of its output when this was written. W22 is converged (walk check yes, diff -25.35e-12, wall 2,358 s; read 06:41:41; it is scored below with W19_newchart). Converged margins (1e-4): n21 4.199, n22 4.125, n23 4.050. Delta - Delta0 history in 1e-9: n21 -3.553416, n22 -3.565181, n23 -3.578766; steps (1e-12) -11.97, -11.77, -13.59.
+
+| row | forecast |
+|---|---|
+| controls sign, zero | rc 1 with their FAIL lines (0.95) |
+| B1 on the predicted state | 3.90e-4 (3.87e-4 to 3.93e-4); P(below the 4.0e-4 bar) 0.95 |
+| gate | BUILD no (0.95), and the lane falls back to the copy start from W22's state, by design |
+| pilot start | 06:43:20 (06:42:50 to 06:46) |
+| copy start state 0 abs F | 3e-2 (5e-3 to 2e-1); W12's copy start (two points ahead) had 4.11e-2 |
+| Newton calls | 4 (3 to 6); W12 took 4 calls and 6,082 s |
+| pilot wall | 5,400 s (3,600 to 7,500), end 08:14 (07:45 to 09:00) |
+| Delta - Delta0 | -3.6103e-9 (-3.6000e-9 to -3.6250e-9) |
+| diff to W22 (the check) | -31.5e-12 (-25e-12 to -42e-12); walk check yes (0.85) |
+
+## Forecast for W16_newchart (D 3.01040625, n = 17), written 06:43, before its build exists
+
+Released by t5's band rule: W19_newchart minus W19 = +4.472497e-9, outside 4.30e-9 to 4.45e-9 (read 06:42:15; scored below). The job is the same as W19_newchart at n = 17: `build_start.sh` without `KEEP`, from points 15, 14, 13, 12 = W14, W13, W12, W11, the pilot with the same flags, in lane B's slot (lane B stays stopped until t5 answers). Offset history (fresh chart minus kept chart): n = 14 +4.375e-9 (W13_newchart), n = 20 +4.4725e-9, so +9.7e-11 in 6 points. The kept chart's cumulative shortfall against the pre-switch trend was 8.8e-12 at n = 17 of 3.65e-11 at n = 20.
+
+| row | forecast |
+|---|---|
+| controls sign, zero | both rc 1 with a B1: FAIL line (0.95) |
+| fresh design margin (B1, B2) | pass (0.9); 5.93e-4 (5.6e-4 to 6.3e-4); W13_newchart 5.928e-4, W19_newchart 5.940e-4 |
+| state 0 abs F | 4.3e-4 (1e-4 to 1e-3); W13_newchart 3.417e-4, W19_newchart 5.183e-4 |
+| plan | 2,075 tilted steps (1,900 to 2,300); W13_newchart 2,081, W19_newchart 2,068 |
+| build wall with the controls | 135 s (100 to 300) |
+| Newton calls | 1 (0.8) |
+| chord phase | 8 taken (5 to 10), 0 rejected (0.7) |
+| final abs F | 3e-27 (1e-29 to 3e-26) |
+| pilot wall | 2,300 s (2,050 to 2,900) |
+| Delta(W16_newchart) - Delta(W16) | +4.41e-9 (+4.38e-9 to +4.48e-9); P(inside 4.30e-9 to 4.45e-9) 0.7; P(above 4.4725e-9) 0.1; P(below 4.375e-9) 0.1 |
+
+Reading of the number, set down before the run. Three shapes of the offset between n = 14 and 20 predict different values at n = 17: linear in n, 4.4236e-9; proportional to the kept chart's cumulative shortfall, 4.398e-9; all of the growth before n = 17, 4.4725e-9; none of it before n = 17, 4.375e-9. A value within 1.5e-11 of the linear one (4.409e-9 to 4.439e-9) says the offset drifts smoothly, with no onset at n = 15. At or below 4.40e-9 it says the growth is concentrated at n = 18 to 20; at or above 4.46e-9, at n = 15 to 17, near the break in the walk's steps. The offset is the difference of two charts' truncation errors, not the walk's error; it does not by itself say which chart is closer to the exact Delta.
+
+## W19_newchart, W22 and W24's build scored, written 06:44 (W19_newchart read at 06:42:15, W22 at 06:41:41, W24's build at 06:43:53)
+
+| row | forecast (05:29) | W19_newchart | verdict |
+|---|---|---|---|
+| controls sign, zero | both rc 1 with a B1: FAIL line (0.95) | rc 1, rc 1 | hit |
+| fresh design margin (B1, B2) | pass (0.9); 5.9e-4 (5.5e-4 to 6.3e-4) | 5.9400e-4, pass | hit |
+| state 0 abs F | 3e-4 (8e-5 to 1e-3) | 5.183e-4 | hit |
+| plan | 2,081 tilted steps (1,900 to 2,300) | 2,068 | hit |
+| build wall with the controls | 150 s (100 to 300) | 132 s (06:02:12 to 06:04:24) | hit |
+| Newton calls | 1 (0.8) | 1 | hit |
+| chord phase | 7 taken (5 to 9), 0 rejected (0.7) | 8 taken, 0 rejected | hit |
+| final abs F | 3e-27 (1e-29 to 3e-26) | 1.14e-27 | hit |
+| pilot wall | 2,340 s (2,100 to 2,900) | 2,263 s (call 1 2,059 s) | hit |
+| Delta(W19_newchart) - Delta(W19) | +4.40e-9 (+4.30e-9 to +4.60e-9) | +4.472497e-9 | hit |
+| Delta - Delta0 of W19_newchart | +8.6e-10 (+7.6e-10 to +1.06e-9) | +9.310e-10 | hit |
+| P(above 4.5e-9), 0.2 | | no | |
+| P(between 4.30e-9 and 4.45e-9), 0.6 | | no, 2.25e-11 above the top | miss |
+
+Call 1 of W19_newchart moved Delta by +1.32e-9 with abs dz 1.05 and left abs F 1.47e-7; there was no forecast row for it.
+
+The band rule fired: +4.472497e-9 is outside 4.30e-9 to 4.45e-9, so W16_newchart is released and lane B stays stopped (chain7 exit 2, W19_newchart_outside_band.txt). The offset (fresh chart minus kept chart) was +4.375e-9 at n = 14 and is +4.472497e-9 at n = 20, a growth of +9.7e-11. The kept chart's cumulative shortfall against the pre-switch trend over n = 15 to 20 is 3.65e-11, so the offset grew 2.7 times as much. If the kept chart's error were all of the shortfall and the fresh chart stayed on the trend, the offset would have grown by 3.65e-11, to about 4.412e-9. The check line of W19_newchart in check.txt reads no by construction (it compares to W18, two points back in the kept lane).
+
+W22 (lane A, n 23), forecast written 06:00:
+
+| row | forecast | W22 | verdict |
+|---|---|---|---|
+| Newton calls | 1 (0.85) | 1 | hit |
+| call 1 | abs dz 1e-1 (3e-2 to 3e-1); dDelta -7e-11 (-1.5e-10 to -2.5e-11); abs F after 5e-10 (1e-10 to 1e-8); 2,250 s (1,900 to 2,800) | 8.98e-2; -6.02e-11; 3.76e-10; 2,162.1 s | hit |
+| chord phase | 6 taken (4 to 8), 0 rejected (0.85) | 6 taken, 0 rejected | hit |
+| final abs F | 1e-27 (1e-29 to 1e-26) | 2.00e-27 | hit |
+| Delta - Delta0 | -3.5834e-9 (-3.5720e-9 to -3.6000e-9) | -3.578766e-9 | hit |
+| diff to W20 | -30e-12 (-22e-12 to -50e-12); walk check yes (0.85) | -25.35e-12; yes | hit |
+| end of the run | 06:43 (06:38 to 06:55) | 06:41:41 (2,358 s) | hit |
+
+Steps of Delta - Delta0 (1e-12): n = 21 -11.97, n = 22 -11.77, n = 23 -13.59.
+
+W24's build (forecast 06:42, written before its output was read): controls sign and zero rc 1 (hit); B1 on the predicted state 3.9014e-4 (forecast 3.90e-4, 3.87e-4 to 3.93e-4; hit), under the bar (hit); the gate said BUILD no (hit), with the reason "control keep did not fail at KEEP: (rc 1)" since the keep control fails at B1 first. Pilot start 06:42:25 (forecast 06:43:20, 06:42:50 to 06:46; miss, early: the failed gate skipped the state 0 evaluation of the build, which I had counted). Copy start state 0 abs F 4.33e-2 (forecast 3e-2, 5e-3 to 2e-1; hit). The calls, wall, Delta - Delta0 and diff rows are unscored until the run ends (about 08:15).
