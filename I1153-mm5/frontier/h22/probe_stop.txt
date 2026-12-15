@@ -128,3 +128,6 @@ selftest ok
 07:25:09 chain8: Delta W16_newchart 2.0710374667898630647398462395606019423905835604461;Delta W16 2.0710374622101452045600705305699024375319955937219;W16_newchart minus W16 4.579718e-09;W16_newchart minus Delta0 1.060223e-09;W16 minus Delta0 -3.519495e-09;
 07:25:23 chain9: chain8 rc 0 07:25:09; lane_stop_B.txt renamed to lane_stop_B_W16_newchart.txt; restarting lane B from W23 (lane_b4.sh B 10 24)
 07:25:24 lane B: W23 D 3.0101875: building the start from points 22, 21, 20, 19 (build_start.sh KEEP=1, --keep_chart, 4 threads, controls first); copy start would be /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W21/nh31025h22w_D3.010250_M320.npz
+07:26:34 lane B: W23 build did not pass (BUILD no control keep did not fail at KEEP: (rc 1)): W23 runs from the copy start
+07:26:34 lane B: starting W23 D 3.0101875 from the copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W21/nh31025h22w_D3.010250_M320.npz, walk-check Delta0 2.0675813183702156298461643487422274583754559481688 (6 P22 - 8 P21 + 3 P20; Lagrange equal), threads 10, pilot main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30
+08:34:10 W24 walk check: yes True tol F 3.2274271784854645e-28 d 3.6031241335970152181351255699732052685429E-9 Delta-Delta0 -3.603124e-9 prev -3.578766e-9 diff -2.436e-11 bar 5E-11

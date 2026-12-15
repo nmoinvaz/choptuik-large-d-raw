@@ -1855,3 +1855,33 @@ Machine: W24 (call 2 since 07:18) and W23 share it, two pilots of 10 threads, so
 | above 4.4725e-9 | P 0.1 | yes | miss |
 
 Reading rules (written 06:43): linear 4.4236e-9, shortfall-proportional 4.398e-9, early 4.4725e-9, late 4.375e-9. The actual value lies above all four, by 1.56e-10, 1.82e-10, 1.07e-10 and 2.05e-10. None fits. The rules assumed a monotone offset; the three offsets are non-monotone: n14 +4.375e-9, n17 +4.580e-9, n20 +4.4725e-9.
+
+## W23's build and start scored, written 07:27
+
+| Row | Forecast | Actual | |
+|---|---|---|---|
+| BUILD | no, P 0.9 | no | hit |
+| reason string | "control keep did not fail at KEEP: (rc 1)", P 0.8 | same | hit |
+| B1 margin of the predicted state | 3.976e-4 (3.95e-4 to 4.00e-4) | 3.9759e-4 | hit |
+| pilot start (copy start from W21) | 07:26:15 (07:25:50 to 07:27:30) | 07:26:34 | hit |
+| state 0 \|F\| | 4.3e-2 (4.0e-2 to 4.6e-2) | 4.31e-2 | hit |
+
+The calls, wall, end, Delta - Delta0, diff and walk check rows are unscored until W23 ends. Its Newton call 1 started 07:27:18.
+
+## W24 (lane A, D 3.01015625, n = 25) scored, written 08:38
+
+Converged 08:34:10 from the copy start (W22), Delta 2.0670856329631065606802690753391848771072796138545, |F| 3.23e-28.
+
+| Row | Forecast | Actual | |
+|---|---|---|---|
+| BUILD | no | no ("control keep did not fail at KEEP: (rc 1)") | hit |
+| Newton calls | 4 (3 to 6) | 3 solves, numbered 1, 2 and 4 in the log (the chord phase after call 2 took the number 3; 1 taken, 1 rejected) | in range |
+| wall | 5,400 s (3,600 to 7,500) | 6,705 s (calls 2,079 s, 1,982 s, 2,177 s) | in range, 24% above the point value |
+| end | 08:14 (07:45 to 09:00) | 08:34:10 | in range |
+| chord steps after the last call | not forecast | 6 taken, 0 rejected | |
+| Delta - Delta0 | -3.6103e-9 (-3.6000e-9 to -3.6250e-9) | -3.603124e-9 | hit |
+| diff to W22 | -31.5e-12 (-25e-12 to -42e-12) | -24.36e-12 | miss, 0.6e-12 outside the range |
+| walk check | yes (P 0.85) | yes, bar 50e-12 | hit |
+
+The walk-check diffs (e-12) are W20 -21.00, W21 -23.73, W22 -25.35 and W24 -24.36: the first fall since W18. The Delta - Delta0 step per point from n23 to n25 is -12.2e-12 against -13.59e-12 at n23, so the growth of the steps I had assumed (-15e-12) did not continue.
+W23's forecast (-3.5938e-9, diff -28.6e-12) was written at 07:26 on that growth and stays as written.
