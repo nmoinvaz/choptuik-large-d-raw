@@ -1670,3 +1670,37 @@ Delta - Delta0 (1e-9) by point: n=14 -3.516349, 15 -3.515966, 16 -3.517215, 17 -
 The cubic's error in the builds (build Delta minus converged Delta, 1e-12): W16 +2.80, W17 +5.10, W18 +10.74, W19 +11.02 (W14 +0.24, 1-step). A 2-step cubic's error is 5 times the fourth difference of Delta, so the fourth difference is about 0.56, 1.0, 2.1, 2.2 (1e-12) at those points; it was 0.2 to 0.6 at n 10 to 14. It has grown by 4 times since n=17. No cause is claimed.
 
 The build's state 0 abs F did not follow it: 3.16e-5, 6.20e-5, 4.77e-5, 5.36e-5 for W16 to W19.
+
+## W20 and W21 builds and state 0 scored, written 05:29 (read at 05:24:12)
+
+| row | forecast (05:20:15) | W20 | W21 | verdict |
+|---|---|---|---|---|
+| controls sign, zero, keep | all rc 1 with their FAIL lines | not scored (read before the forecast) | rc 1, rc 1, rc 1, one FAIL line each | W21 hit |
+| B1, B2, KEEP | pass; B1 W20 4.199e-4 (4.18e-4 to 4.21e-4), W21 4.125e-4 (4.11e-4 to 4.14e-4) | 4.1986e-4, pass | 4.1245e-4, pass | hit, hit |
+| state 0 abs F | 5e-5 (2.5e-5 to 1e-4) | 3.10e-5 | 5.05e-5 | hit, hit |
+| build wall with the controls | 130 s (110 to 250) | 123 s (05:18:14 to 05:20:17) | 160 s (05:19:44 to 05:22:24) | hit, hit |
+| pilot start | W20 05:20:25 (05:19:55 to 05:22); W21 05:21:55 (05:21:20 to 05:24) | 05:20:17 | 05:22:24 | hit, hit |
+
+The cubic's error did not show in the state 0 abs F again (3.10e-5 and 5.05e-5, against 5.36e-5 at W19). The calls, chord, Delta - Delta0 and diff rows of the 05:20:15 forecast are unscored until the runs end (about 06:01 and 06:02).
+
+## Forecast for W19_newchart (D 3.0103125, n = 20), written 05:29, before its build exists
+
+The job: t5's order received after the 05:20:45 report, a fresh-chart solve of W19 made the way W13_newchart was. Build: `build_start.sh` without `KEEP`, so `march_rn.py --build` without `--keep_chart` (h and h' designed afresh on the predicted state, the plan made again), from W17, W16, W15, W14 (Z1 to Z4), `--delta0 quad --hold_k 0 --z4`, sign and zero controls first, in the worktree choptuik-1153q (d069412f). W13_newchart's build ran at 6e2e7554; `git diff 6e2e7554 d069412f -- hp/i1153` changes the build only on the `--keep_chart` branches and a log helper, and the pilot only in a docstring, so the non-keep path is the same code. Pilot: `pjo_d.sh` with the lane's flags (`--tol 1e-26 --min_cut 0 --gate_calls 3 --gate_F 1e-3 --it_max 8 --chord_from 1e-5 --chord_max 30`, 10 threads, no `--D` or `--Delta0`). Where it runs: mm5 has no idle core (top at 05:28: 99% user, 0.0% idle, load 39 on 18 cores; two pilots at about 6 cores each), so in lane B after W21 (about 06:02), not as a third job.
+
+| row | forecast |
+|---|---|
+| controls sign, zero | both rc 1 with a B1: FAIL line (0.95) |
+| fresh design margin (B1, B2) | pass (0.9); 5.9e-4 (5.5e-4 to 6.3e-4); W13_newchart had 5.928e-4 |
+| state 0 abs F | 3e-4 (8e-5 to 1e-3); W13_newchart had 3.417e-4; above 1e-3 fails the gate and the job does not run (0.1) |
+| plan | 2,081 tilted steps (1,900 to 2,300), the figure of W13_newchart |
+| build wall with the controls | 150 s (100 to 300) |
+| Newton calls | 1 (0.8) |
+| chord phase | 7 taken (5 to 9), 0 rejected (0.7) |
+| final abs F | 3e-27 (1e-29 to 3e-26) |
+| pilot wall | 2,340 s (2,100 to 2,900) |
+| Delta(W19_newchart) - Delta(W19) | +4.40e-9 (+4.30e-9 to +4.60e-9) |
+| Delta - Delta0 of W19_newchart, Delta0 the walk check's parabola for n = 20 | +8.6e-10 (+7.6e-10 to +1.06e-9); W13_newchart had +8.587e-10 |
+| P(difference above 4.5e-9) | 0.2 |
+| P(difference between 4.30e-9 and 4.45e-9) | 0.6 |
+
+Reading of the number, set down before the run. Over n = 14 to 20 the kept chart's Delta - Delta0 moved by -2.5e-11 in all (-3.516349e-9 to -3.541449e-9). Against the pre-switch trend (steps about +1.9e-12 a point) it has fallen short by 3.7e-11 in all (shortfalls 1.5, 3.1, 4.2, 6.3, 10.5, 10.9 e-12 at n = 15 to 20). If that shortfall is the aging chart's effect and the fresh chart stays on the trend, the difference is 4.375e-9 + 0.037e-9 = 4.41e-9. If the chart is not the cause (the growth is in the solution), the fresh chart shows the same growth and the difference stays at 4.375e-9 apart from a smooth drift of the offset. The two readings differ by 3.7e-11, which is 0.8% of the offset. The offset can drift smoothly by more than that between n = 14 and n = 20 (the margin falls 1.6% a point), and W13_newchart is the only other fresh point. So a difference between 4.30e-9 and 4.45e-9 does not separate the readings. Only a value outside that band says something: above 4.5e-9, the chart's effect has grown by more than the whole shortfall; below 4.30e-9, it has shrunk.
