@@ -36,3 +36,7 @@ Rate: lam rose 4.764e-3 from 3.01090625 to 3.010875 (D step 3.125e-5); lam(D) ri
 | `control` | 2.3e-4 | 2.314e-04 | hit, fires |
 | check seconds | 30 | 35, 27, 26 | hit |
 | stop rule | go | go (03:09:15), main run started | hit |
+
+## Restart (2026-12-15 03:51 UTC)
+
+The first start (03:07, checks read 1.404e-27, 1.415e-27, 2.314e-4) was stopped at 03:15 for two benchmarks (README). The restart's checks read the same (1.404e-27, 1.415e-27, 2.314e-4; rule go 03:52:46), so the table above stands, with the main run started at 03:52:46: the end of the run is forecast at 17:55 UTC 2026-12-15 (14 h, range 40,000 to 62,000 s: 15:00 to 21:00).

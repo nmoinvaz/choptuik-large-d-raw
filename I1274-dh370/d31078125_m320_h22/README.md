@@ -18,3 +18,12 @@ sigma 8.7936: lambda 8.7793134 at D 3.010875 plus 3 steps of 4.76e-3 (t5): the r
 Gate (gate.sh, a second unit): after each Newton line, max abs F above 1e-26 stops the run before the factor.
 
 Files: forecast.md, chain.sh, gate.sh, rule.py, checks.log, chk_*.log, probe_stop.txt, run.log (with /usr/bin/time -v), run_newton.npz, stamps.log.
+
+## Stopped (2026-12-15 03:15 UTC)
+
+By t5's order (hc, to run two x86 benchmarks first), the main run was stopped at 03:15 UTC in Newton step 1, 6 minutes after it started (no Newton line had printed; the units chain-h22b-1274, gate-h22b-1274 and stampsh2-1274 were stopped with `systemctl --user stop`). The checks above stand (plain 1.404e-27, stored 1.415e-27, control 2.314e-4, rule: go).
+The run is restarted from its start with the same chain.sh; the restart time is written below when it happens.
+
+## Restarted (2026-12-15 03:51:18 UTC)
+
+chain.sh unchanged, from its start, as units chain-h22c-1274, gate-h22c-1274 (gate2.sh: gate.sh with the new unit name) and stampsh3-1274. The first attempt's logs are in `stopped1/`.
