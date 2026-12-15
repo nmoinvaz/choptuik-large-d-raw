@@ -1458,3 +1458,15 @@ The build reads W13, W12, W11 and W10 (Z1 = W13) at a distance of 1 step. A cubi
 | total from the launch | 2,650 s (2,300 to 3,100) |
 
 Supersedes the W14 copy-start forecast above (written 03:09 for the run that was stopped at 03:10:59); that run's call 1 never finished, so its rows are not scored.
+
+## Builds of W15 and W14 scored (W15 read 03:12, W14 read 03:15; written 03:15)
+
+| row | forecast | W15 (n=16, lane B, lag 2, from W13..W10) | W14 (n=15, lane A, lag 1, from W13..W10) | verdict |
+|---|---|---|---|---|
+| controls | sign, zero rc 1 with B1: FAIL; keep rc 1 with KEEP: FAIL (0.95) | rc 1, 1, 1, one FAIL line each | rc 1, 1, 1, one FAIL line each | hit, both (W15's sign line was read before its forecast was written, 03:09; zero and keep after) |
+| B1, B2, KEEP | pass; B1 W15 4.70e-4 (4.55e-4 to 4.85e-4), W14 4.75e-4 (4.60e-4 to 4.85e-4) | B1 4.5675e-4, B2 same, KEEP pass | B1 4.6409e-4, B2 same, KEEP pass | hit, both (W15 at the low edge) |
+| build wall with the controls | W15 200 s (140 to 320), W14 200 s (same) | 181 s | 184 s | hit, both |
+| state 0 max abs F | W15 5.3e-5 (4.5e-5 to 7.0e-5); W14 1.1e-5 (4e-6 to 4e-5) | 5.540e-5 | 1.637e-5 | hit, both (W14 1.5 times above my point value) |
+| pilot start | W15 03:11:40 (03:11 to 03:14); W14 03:17:30 (03:16:30 to 03:19) | 03:11:17 | 03:15:17 | W15 hit (23 s early, since the forecast's start came from W13's 198 s build); W14 MISS (2 min 13 s before the range: I added the build's time to a launch time of 03:14 that I assumed, and the launch was 03:12:10, so the start was 03:12:13 + 184 s) |
+
+The 5 to 1 ratio of the extrapolation errors (distance 2 against distance 1) is 3.4 here (5.54e-5 for W15's 2 steps, 1.637e-5 for W14's 1 step); W13's 5.14e-5 was a 2-step build too. W14's pilot end, redone from the true start 03:15:17 and the forecast 2,450 s (2,100 to 2,900): 03:56 (03:50 to 04:04); the 03:58 row had the wrong start.
