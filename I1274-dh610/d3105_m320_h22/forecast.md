@@ -29,3 +29,16 @@ W13 and W3 have the same plan, so the cost per step is the first job's. lambda a
 | end of the run | about 03:15 UTC 16 Dec | 01:45 to 09:30 | factor from 20:00 for 25,000 s solo, 3 iterations, `--compare` |
 | exit code | 0 | P 0.9 | |
 | first job (pid 2755000), the re-forecast | factor ends 19:20 UTC | 17:30 to 03:00 on 16 Dec | as in the basis; run ends about 20:00 (18:15 to 03:30) |
+
+## Scored: the checks and the stop rule (read 15:20 UTC; checks.log, probe_stop.txt)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| `plain` check (own plan), max abs F | 6e-28 (1e-28 to 1e-26; at most 1e-14 P 0.97) | 5.211e-27 | in range, 8.7 times the point; at most 1e-14 hit |
+| `stored` check | 6e-28 (within 2 times of 7.73e-29 P 0.3) | 5.222e-27 | in range, 8.7 times the point; 67.6 times W13's own 7.73e-29 (W3: 8.0 times), so the "within 2 times" MISSED; own and stored plans agree to 0.2% |
+| `control` | 2.3e-4 (1e-6 to 1e-3) | 2.341e-04 | hit, fires (above 1e-10) |
+| check seconds | 70 (40 to 120) | 55, 39, 56 | in range, the second at the low edge |
+| stop rule | go, P 0.9 | go (15:20:15) | hit; the main run started 15:20:15 |
+| end of the checks | 15:23 (15:21 to 15:27) | 15:20:15 | MISSED early by 45 s: the chain started 15:17:43, not about 15:19 |
+
+The checks' |F| sits at 5.2e-27 (W3: 4.45e-27 from the same kernel), a floor of this kernel's evaluation of the stored chart rather than of W13's own 7.73e-29. The gate (1e-26) is 1.9 times above the start, so a Newton step that raises |F| 2 times trips it; the first job's step 1 cut it 10 times. P(Newton 1 passes the gate) revised from 0.85 to 0.75. Newton line 1 forecast 17:42 (the main run's start plus 8,500 s), the rest as above.
