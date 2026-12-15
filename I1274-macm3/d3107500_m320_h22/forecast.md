@@ -47,3 +47,15 @@ Basis of the lam row (untested): the rises in lam per step grow, so three more s
 | stop rule (stored at most 1e-14, control above 1e-10) | go, P 0.95 | go (stored 3.333e-26, control 2.240e-04) | hit; the rule does not see the discrepancy, the Newton gate will |
 
 Read-only look at the discrepancy (nothing run, no code changed): the npz holds the state as double-double `zh`, `zl` (29441 unknowns), and `zh[-1] + zl[-1]` equals the pilot's Delta string to 30 digits (difference 0.0) for W5, as for W2, so Delta was not truncated on the way in. Not explained.
+
+## Scored: Newton step 1 (read 2026-12-15 11:20 UTC; log line stamped 4205 s after the run start, about 11:18)
+
+`newton 1: |F| 3.333e-26 -> 1.594e-28, dDelta +2.222e-30 (4184 s)`; the gate reads "ok after 1 newton step(s)".
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton seconds, step 1 | 5,450 (4,800 to 6,500) | 4184 | miss, 13% below the point and 13% below the bottom: 1.72 s per tilted step against 2.22 and 2.26 s at D 3.01084375 (same plan, threads and machine) |
+| Newton max abs F after step 1 | 4e-28 (5e-29 to 3e-27) | 1.594e-28 | hit; from the start's 3.333e-26 (the valley-match arrangement, README) |
+| Newton dDelta, step 1 | magnitude 2e-31 (1e-32 to 3e-30) | +2.222e-30 | hit, inside the range, 11 times the point |
+
+Revision, written 2026-12-15 11:20 UTC, before the factor ends. Load averages at the read: 6.50 6.48 6.69; my python at 529% CPU, then WindowServer 10%, kernel_task 6%. The step ran faster than the same step at D 3.01084375 although I changed nothing; `fileproviderd`, which used about 150% of a core at 10:05, is not among the top three processes now, and I did not watch it during the step, so when it stopped is unknown (a candidate cause of the speed-up, not tested). I take the ratio of this step to that one (4184/5392 = 0.776) as the guess for the rest, as it predicted the factor to 3% from mm5's ratio last time (one data point). Newton step 2 about 4,184 s (3,556 to 5,230); factor about 33,830 s (28,000 to 42,000); main-run wall about 43,471 s; end about 22:12 UTC on 12-15 (20:14 on 12-15 to 01:00 on 12-16). The other rows stand.
