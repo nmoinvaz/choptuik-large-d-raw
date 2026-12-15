@@ -42,3 +42,16 @@ lambda: 8.77455 + 3 x 4.8e-3 = 8.78895 (t5's rate); sigma 8.7890 is 5e-5 above, 
 
 The 1.4 speed factor over dh370 is out: the checks ran 2 to 3 times slower than there, not faster. Revised forecast after the first Newton line (all of the cost scales with it).
 Gate risk: Newton 1 raised W1's |F| 23 times (6.98e-29 -> 1.63e-27); this state starts at 4.451e-27, so a step to above 1e-26 would stop the run at the first Newton line, hours in (P 0.2). Reported to t5; the gate is as ordered.
+
+## Interim re-forecast (2026-12-15 03:29 UTC; Newton line 1 not printed at 7,070 s since the main run's start 01:31:20)
+
+The sharing with the pilot of D 3.0145f (10 threads on the SMT siblings of the same cores) makes each job run at about 0.57 of its solo speed (the pilot's call 3 took 7,209 s against 4,121 s alone; renice to 15 changed nothing, all 20 logical CPUs are busy; t5 chose to leave both running, 02:59). The checks (58, 74, 58 s) against dh370's (35, 27, 27 s) give the same order of ratio, so this machine alone is about as fast as dh370's, not 1.4 times faster. The forecast's 1.4 is dropped: solo 1.0 (0.8 to 1.4) of dh370.
+
+| quantity | first forecast | now |
+|---|---|---|
+| Newton step 1 seconds (7,870 s on dh370 solo, x 5700/5691, / 0.57 shared) | 5,600 | 13,800 (9,000 to 16,000) while the pilot runs; 7,900 solo |
+| Newton line 1 prints | about 03:10 | about 05:20 (04:00 to 06:30) |
+| factor seconds (35,800 s solo on dh370) | 25,000 | 36,000 solo (25,000 to 50,000); 63,000 shared |
+| whole run | 10.5 h | 20 h (14 to 30 h) with the pilot running for the first 3 to 4 h more, then alone; ends about 21:30 UTC 15 Dec (16:00 to 07:00 the next day) |
+| the 1e-26 gate at Newton 1 | P 0.2 trips | unchanged |
+| 48 h timeout | | the run ends well inside it |
