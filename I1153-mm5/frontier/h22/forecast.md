@@ -2109,3 +2109,56 @@ v2 was written from t5's heredoc; its sha256 printed 007d9c80...c5570, equal to 
 Expected, from t5's message: n29, n30, n31 "yes" with d6 -1.148e-12, 1.791e-12, -1.769e-12 and "waited 0"; fields up to "diff" as before. --plant 6e-11 "no" (5.823e-11), --plant -6e-11 "no" (-6.177e-11), --plant 4e-11 "yes" (3.823e-11). --mark 30:pending --wait_cap 40 "no" after 40 s (range 39 to 42 s wall, the line says "after waiting 40 s"), --mark 30:failed "no" at once ("waited 0"), --mark 24:failed "yes" (d6 -1.769e-12). P that every line matches at the printed digits 0.85; the likelier slip is the 40 s wall or one printed field.
 
 chk_rp_c.py v2 acceptance scored (written 15:10:05): every line matched, a hit (P 0.85). n29, n30, n31 "yes", d6 -1.148e-12, 1.791e-12, -1.769e-12, "waited 0"; --plant 6e-11 no (5.823e-11), --plant -6e-11 no (-6.177e-11), --plant 4e-11 yes (3.823e-11); --mark 30:pending --wait_cap 40 no, "points 30 pending after waiting 40 s; d6 not formed", wall 40 s (forecast 39 to 42 s); --mark 30:failed no at once, "points 30 failed its walk check after waiting 0 s"; --mark 24:failed yes (d6 -1.769e-12). Installed at 15:09: chk_rp_b.py sha256 007d9c80f044af59cff12fef4edac706e96c221816d969d8d247d93991f5c570 (equal to the given one); chk_rp_b_parabola.py unchanged (e4938ef1...). Live state read from lane_tools.py ok: ok(31) 0, ok(32) 1 and ok(33) 1 (W31 and W32 have no check.txt yet), so the pending path is the one W32's check will meet if W31 is late.
+
+## Forecast for W33 (lane B, D 3.009875, n = 34) and W34 (lane A, D 3.00984375, n = 35), written 16:53:53, after their builds began (16:53:14 and 16:53:16) and before I read any of their output
+
+Read before this forecast: the W31 and W32 walk-check lines (new check, d6) and the two build-start lines. Not read: any build or pilot output of W33 and W34.
+Delta - Delta0 (e-9) by n29 to n33: -3.619443, -3.613864, -3.601542, -3.586473, -3.565803. Steps (e-12): n30 +5.58, n31 +12.32, n32 +15.07, n33 +20.67; the increments alternate (+6.7, +2.8, +5.6), about +4 a point on average. I take +24e-12 for n34 and +28e-12 for n35, spread 5e-12 each. d6 (e-12) by n29 to n33: -1.148, +1.791, -1.769, +1.311, -1.079; the sign alternates by lane, magnitude about 1.5.
+
+| Row | W33 (n34) | W34 (n35) | Range W33 | Range W34 |
+|---|---|---|---|---|
+| BUILD | no, P 0.95; reason "control keep did not fail at KEEP: (rc 1)", P 0.8 | same | | |
+| B1 margin of the predicted state | 3.226e-4 | 3.151e-4 | 3.21e-4 to 3.24e-4 | 3.135e-4 to 3.165e-4 |
+| pilot start after the end of the run it follows | 47 s | 47 s | 44 s to 130 s | 44 s to 130 s |
+| state 0 \|F\| | 4.50e-2 | 4.52e-2 | 4.0e-2 to 4.9e-2 | 4.0e-2 to 4.9e-2 |
+| Newton solves | 3 | 3 | 2 to 4 | 2 to 4 |
+| wall, two pilots together | 7,000 s | 7,000 s | 5,800 s to 8,000 s | 5,800 s to 8,000 s |
+| Delta - Delta0 | -3.5418e-9 | -3.5138e-9 | -3.5480e-9 to -3.5360e-9 | -3.5240e-9 to -3.5040e-9 |
+| diff to the lane's previous point (the old check's column, record only) | +44.7e-12 | +52e-12 | +38e-12 to +52e-12 | +42e-12 to +62e-12 |
+| d6 | +1.5e-12 | -1.5e-12 | -4e-12 to +4e-12 | -4e-12 to +4e-12 |
+| walk check (bar 5e-11 on d6) | yes (P 0.95) | yes (P 0.95) | | |
+| waited | 0 s (P 0.9) | 0 s (P 0.55); else 30 s to 90 s if W33 ends after W34 | | |
+
+## Scoring of W31 (n32, lane B) and W32 (n33, lane A) against the 14:15:58 forecast, and of the W33/W34 build rows, scored 16:54:39
+
+The walk check of both runs was the new d6 check (v2), so the "diff" row is the old check's column and is record only.
+
+| Row | W31 forecast | W31 actual | W32 forecast | W32 actual | Score |
+|---|---|---|---|---|---|
+| Delta - Delta0 | -3.6170e-9 (-3.6280 to -3.6060) | -3.586473e-9 | -3.6160e-9 (-3.6300 to -3.6020) | -3.565803e-9 | both MISS, 19.5e-12 and 36.2e-12 above the range tops |
+| diff to the lane's previous point | +2e-12 (-8 to +12) | +27.39e-12 | +2e-12 (-8 to +12) | +35.74e-12 | both MISS |
+| wall | 7,000 s (5,800 to 8,000) | 7,006 s | 7,000 s (5,800 to 8,000) | 6,984 s | both hit |
+| Newton solves | 3 (2 to 4) | 3 (calls 1, 2, 4) | 3 (2 to 4) | 3 (calls 1, 2, 3) | both hit |
+| walk check | yes (P 0.95) | yes, d6 +1.311e-12, bar 5e-11, waited 0 | yes (P 0.95) | yes, d6 -1.079e-12, bar 5e-11, waited 0 | both hit |
+
+Not in the forecast, recorded: final |F| 7.91e-27 (W31), 3.61e-27 (W32); chord steps after the last Newton call 7 taken / 0 rejected (W31) and 8 / 0 (W32). W32's chord phase after call 2 took 0 steps and rejected 1 (|F| 1.71e-6 to 8.70e-7), where W23 to W31 took 1 and rejected 1; W32 therefore numbered its last Newton call 3, not 4. Its call 3 (2,207 s) ended at |F| 6.74e-9, above the 1.6e-9 to 2.9e-9 of the other runs, and the chord phase took 8 steps, one more than the usual 6 to 7.
+
+Delta - Delta0 steps (e-12): n32 +15.07, n33 +20.67. The steps keep growing, now about 1.4x a point after the 2.2x of n29 to n31. The miss is the same one as W27 to W30: I extrapolated the falling-step trend of n23 to n28, and the steps turned and grew.
+
+### W33 (n34, lane B) and W34 (n35, lane A) build rows, forecast 16:53:53
+
+| Row | W33 forecast | W33 actual | W34 forecast | W34 actual | Score |
+|---|---|---|---|---|---|
+| BUILD | no, reason "control keep did not fail at KEEP: (rc 1)" | no, that reason | same | no, that reason | both hit |
+| B1 margin | 3.226e-4 (3.21e-4 to 3.24e-4) | 3.2257e-4 | 3.151e-4 (3.135e-4 to 3.165e-4) | 3.1500e-4 | both hit |
+| pilot start after the end of the run it follows | 47 s (44 to 130) | 47 s (16:54:01) | 47 s (44 to 130) | 47 s (16:54:03) | both hit |
+
+State 0 |F|, Newton solves, wall, Delta - Delta0, diff, d6, walk check and waited are not yet scored.
+
+### W33/W34 state 0, scored 16:54:43
+
+| Row | W33 forecast | W33 actual | W34 forecast | W34 actual | Score |
+|---|---|---|---|---|---|
+| state 0 \|F\| | 4.50e-2 (4.0e-2 to 4.9e-2) | 4.51e-2 (16:54:36) | 4.52e-2 (4.0e-2 to 4.9e-2) | 4.53e-2 (16:54:34) | both hit |
+
+Delta0 (walk check, 6 P(n-1) - 8 P(n-2) + 3 P(n-3)): W33 2.0626023724393907134375403591290331580908667646048, W34 2.0621017569124443095978524580915524585741865635212.

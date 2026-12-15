@@ -170,3 +170,9 @@ D 3.00990625, the walk check's parabola 6 P31 - 8 P30 + 3 P29, Decimal at 60 dig
 2026-12-15 15:05 UTC: walk check is chk_rp_c.py (6th difference, bar 5e-11) installed as chk_rp_b.py from W31/W32 on; the parabola check kept as chk_rp_b_parabola.py
 
 2026-12-15 15:09 UTC: walk check chk_rp_c.py v2 (waits for points N-1..N-6 to pass, cap 10800 s) installed as chk_rp_b.py
+
+W33 Delta0 (written 2026-12-15 16:54 UTC, before it starts): 2.0626023724393907134375403591290331580908667646048
+D 3.009875, the walk check's parabola 6 P32 - 8 P31 + 3 P30, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0). Start: copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W31/nh3099375h22w_D3.009937_M320.npz. Pilot: main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30; kernel and driver of venv-1274 as before. The build keeps the chart and plan of Z1 (--keep_chart).
+
+W34 Delta0 (written 2026-12-15 16:54 UTC, before it starts): 2.0621017569124443095978524580915524585741865635212
+D 3.00984375, the walk check's parabola 6 P33 - 8 P32 + 3 P31, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0). Start: copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W32/nh30990625h22w_D3.009906_M320.npz. Pilot: main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30; kernel and driver of venv-1274 as before. The build keeps the chart and plan of Z1 (--keep_chart).
