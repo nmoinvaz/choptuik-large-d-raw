@@ -1817,3 +1817,41 @@ W22 (lane A, n 23), forecast written 06:00:
 Steps of Delta - Delta0 (1e-12): n = 21 -11.97, n = 22 -11.77, n = 23 -13.59.
 
 W24's build (forecast 06:42, written before its output was read): controls sign and zero rc 1 (hit); B1 on the predicted state 3.9014e-4 (forecast 3.90e-4, 3.87e-4 to 3.93e-4; hit), under the bar (hit); the gate said BUILD no (hit), with the reason "control keep did not fail at KEEP: (rc 1)" since the keep control fails at B1 first. Pilot start 06:42:25 (forecast 06:43:20, 06:42:50 to 06:46; miss, early: the failed gate skipped the state 0 evaluation of the build, which I had counted). Copy start state 0 abs F 4.33e-2 (forecast 3e-2, 5e-3 to 2e-1; hit). The calls, wall, Delta - Delta0 and diff rows are unscored until the run ends (about 08:15).
+
+## Forecast for W23 (lane B, D 3.0101875, n = 24), written 07:26, before its build output is read
+
+chain9 started lane_b4.sh B 10 24 at about 07:25:3x, so the lane's build may already be running; I have read none of its output (probe_stop.txt, lane_B5.out, W23/).
+
+| Row | Forecast | Range |
+|---|---|---|
+| keep-chart build | BUILD no (B1 falls under 4.0e-4), P 0.9; reason string "control keep did not fail at KEEP: (rc 1)" P 0.8 | |
+| B1 margin of the predicted state | 3.976e-4 (midpoint of n23 4.0503e-4 and n25 3.9014e-4) | 3.95e-4 to 4.00e-4 |
+| pilot start (copy start from W21) | 07:26:15 | 07:25:50 to 07:27:30 |
+| state 0 \|F\| of the copy start | 4.3e-2 | 4.0e-2 to 4.6e-2 |
+| Newton calls | 4 | 3 to 6 |
+| wall | 5,400 s | 3,600 s to 7,500 s |
+| end | 08:57 | 08:30 to 09:40 |
+| Delta - Delta0 | -3.5938e-9 | -3.5900e-9 to -3.5970e-9 |
+| diff to W21 (n22) | -28.6e-12 | -24e-12 to -36e-12 |
+| walk check | yes (P 0.85) | |
+
+Basis: the margin falls 7.4e-6 a point, the Delta - Delta0 steps were -11.97, -11.77, -13.59 e-12 at n21 to n23 and I take -15e-12 for n24.
+Machine: W24 (call 2 since 07:18) and W23 share it, two pilots of 10 threads, so calls take about 2,080 s as W24's call 1 did.
+
+## W16_newchart (D 3.01040625, n = 17) scored, written 07:26
+
+| Row | Forecast | Actual | |
+|---|---|---|---|
+| build margin B1/B2 | 5.93e-4 | 5.9243e-4 | hit |
+| state 0 \|F\| | 4.3e-4 (1e-4 to 1e-3) | 3.954e-4 | hit |
+| plan steps | 2,075 (1,900 to 2,300) | 2,058 | hit |
+| build wall | 135 s | 101 s (build line), 151 s with controls | miss on the line, near on the total |
+| Newton calls | 1 | 1 (call 1 2,046 s, |F| 3.95e-4 to 1.04e-7) | hit |
+| chord steps | 8 (5 to 10), 0 rejected | 8 taken, 0 rejected | hit |
+| final \|F\| | 3e-27 | 2.91e-28 | miss by 10 |
+| pilot wall | 2,300 s (2,050 to 2,900) | 2,328 s | hit |
+| W16_newchart minus W16 | +4.41e-9 (+4.38e-9 to +4.48e-9) | +4.579718e-9 | miss, 1.0e-10 above the range |
+| inside t5's band 4.30e-9 to 4.45e-9 | P 0.7 | no (above) | miss |
+| above 4.4725e-9 | P 0.1 | yes | miss |
+
+Reading rules (written 06:43): linear 4.4236e-9, shortfall-proportional 4.398e-9, early 4.4725e-9, late 4.375e-9. The actual value lies above all four, by 1.56e-10, 1.82e-10, 1.07e-10 and 2.05e-10. None fits. The rules assumed a monotone offset; the three offsets are non-monotone: n14 +4.375e-9, n17 +4.580e-9, n20 +4.4725e-9.
