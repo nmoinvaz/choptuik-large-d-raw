@@ -1470,3 +1470,69 @@ Supersedes the W14 copy-start forecast above (written 03:09 for the run that was
 | pilot start | W15 03:11:40 (03:11 to 03:14); W14 03:17:30 (03:16:30 to 03:19) | 03:11:17 | 03:15:17 | W15 hit (23 s early, since the forecast's start came from W13's 198 s build); W14 MISS (2 min 13 s before the range: I added the build's time to a launch time of 03:14 that I assumed, and the launch was 03:12:10, so the start was 03:12:13 + 184 s) |
 
 The 5 to 1 ratio of the extrapolation errors (distance 2 against distance 1) is 3.4 here (5.54e-5 for W15's 2 steps, 1.637e-5 for W14's 1 step); W13's 5.14e-5 was a 2-step build too. W14's pilot end, redone from the true start 03:15:17 and the forecast 2,450 s (2,100 to 2,900): 03:56 (03:50 to 04:04); the 03:58 row had the wrong start.
+
+## W15 scored (converged 03:50:06, ended 03:50:21 UTC, read 03:50 and written 03:52)
+
+| row | forecast (03:09) | actual | verdict |
+|---|---|---|---|
+| call 1 abs dz | 7e-2 (2e-2 to 3e-1) | 9.99e-2 | hit |
+| call 1 abs dDelta | below 1e-10 (0.7), -3.3e-11 expected | -7.41e-11 | hit on the bar; the point value was 2.2 times low (dDelta/F^2 = 2.4e-2, the copy path's c, W13's was 1.2e-2) |
+| call 1 abs F after | 8e-10 (1e-10 to 1e-8) | 1.35e-9 | hit |
+| call 1 time | 2,200 s (1,800 to 2,600) | 2,080.8 s | hit |
+| Newton calls | 1 (0.7) | 1 | hit |
+| chord phase | 7 taken (5 to 8), 0 rejected (0.7), 21 s a step | 6 taken, 0 rejected, 20 s a step (1.35e-9, 1.50e-11, 3.28e-15, 4.24e-17, 3.56e-21, 1.34e-23, 9.47e-27) | hit |
+| final abs F | 5e-28 (1e-29 to 5e-27) | 9.47e-27 | MISS (1.9 times above the range; below the 1e-26 stop by 5%) |
+| Delta - Delta0 | -3.5124e-9 (-3.5114e-9 to -3.5134e-9) | -3.517215e-9 | MISS (4.8e-12 below the point value, 3.8e-12 below the range) |
+| walk-check diff to W13 | +4.0e-12 (3.0e-12 to 5.0e-12) | -8.659e-13 | MISS (4.9e-12 below the point value); walk check yes (bar 5e-11), hit |
+| pilot wall | 2,500 s (2,200 to 2,900); end 03:53 (03:48 to 04:02) | 2,344 s (03:11:17 to 03:50:21) | hit |
+
+Build plus pilot from the build's start 03:08:16: 2,525 s (not forecast; W13: 2,705 s).
+The Delta result as stored: 2.0715292618148063280024880417362973130840451041031. walk_diff.py (new, reads the stored Delta_str of every W*/ json; output in walk_diff.out) gives the walk's differences and the error of the cubic through n-2..n-5 at n, which is the 2-step build's own extrapolation error for Delta:
+
+| point | n 13 (W12) | n 14 (W13) | n 16 (W15) |
+|---|---|---|---|
+| cubic through n-2..n-5 minus the converged Delta | -2.29e-12 | -2.58e-12 | +1.49e-12 |
+
+The fourth difference of Delta over n 8..14 is 4.2e-13, 5.9e-13, 2.1e-13; the cubic's error at 2 steps is about 5 times it, so +-2.5e-12 would be on the trend; W15's +1.5e-12 has the other sign. W15's Delta is on the smooth curve (the cubic is 1.5e-12 off in 2 steps); the walk check's Delta - Delta0 used the parabola on W13, W12, W11, which amplifies each Delta by up to 10 times and changed by 4.9e-12 against its trend of +2e-12 a step. W14 (n 15, one step from W13), still running, is the next point to tell whether the change belongs to W15 alone. No cause found; not claimed.
+
+## W14 scored (converged 03:53:15, ended 03:53:25 UTC; read 03:53), and forecast for W16 (lane A) and W17 (lane B), written 03:54
+
+W14 (n=15, D 3.01046875, lane A, keep-chart build at lag 1):
+
+| row | forecast (03:09 and 03:12) | actual | verdict |
+|---|---|---|---|
+| call 1 abs dz | 1.3e-2 (3e-3 to 6e-2) | 2.81e-2 | hit |
+| call 1 abs dDelta | below 1e-11, -1.3e-12 expected | -7.71e-12 | hit on the bar; 6 times above the point value (dDelta/F^2 = 2.9e-2) |
+| call 1 abs F after | 3e-11 (3e-12 to 5e-10) | 1.75e-10 | hit |
+| call 1 time | 2,200 s (1,800 to 2,600) | 2,094 s | hit |
+| Newton calls | 1 (0.7) | 1 | hit |
+| chord phase | 5 taken (4 to 7), 0 rejected (0.7) | 6 taken, 0 rejected, 13 s a step with lane B's cores idle from 03:50:21 (1.75e-10, 4.39e-13, 1.47e-16, 3.95e-19, 1.15e-22, 3.31e-25, 1.21e-28) | hit |
+| final abs F | 3e-28 (1e-29 to 5e-27) | 1.21e-28 | hit |
+| Delta - Delta0 | -3.5143e-9 (-3.5133e-9 to -3.5153e-9) | -3.515966e-9 | MISS (1.7e-12 below the point value, 0.7e-12 below the range) |
+| walk-check diff to W12 | +4.0e-12 (3.0e-12 to 5.0e-12); walk check yes (0.85) | +2.368e-12; yes | MISS on the diff (0.6e-12 below the range); walk check hit |
+| pilot wall | 2,450 s (2,100 to 2,900); end 03:56 (03:50 to 04:04) | 2,288 s; end 03:53:25 | hit |
+| total from the launch 03:12:10 | 2,650 s (2,300 to 3,100) | 2,472 s from the build's start 03:12:13 | hit (t5's 2,700 s was 9% high) |
+
+Delta - Delta0 as a function of n (1e-9): n=9 -3.527637, 10 -3.525021, 11 -3.522770, 12 -3.520200, 13 -3.518334, 14 -3.516349, 15 -3.515966, 16 -3.517215. Steps (1e-12): +2.616, +2.251, +2.570, +1.866, +1.985, +0.383, -1.249. Second differences: -0.37, +0.32, -0.70, +0.12, -1.60, -1.63. So W15's change of sign was not W15 alone: W14's step was already +0.38; the steps now fall about 1.6e-12 a point. The two forecasts I made (a step of +2e-12 a point) assumed the earlier steady trend and both missed on that. Delta - Delta0 is 4 times the third difference of Delta (the parabola's error at 2 steps), so the third difference of Delta, about -8.79e-10, has stopped rising. Nothing says why; not claimed.
+walk_diff.out (rerun 03:54) now has n=15 too.
+
+Margin of the build's model (B1, bar 4.0000e-04), by point: W13 4.714e-4, W14 4.6409e-4, W15 4.5675e-4; steps -7.31e-6 and -7.34e-6. The next four builds should fall on that line: W16 4.4941e-4, W17 4.4207e-4, and the margin reaches the bar (a B1 FAIL, and the lane then runs the copy start) at W23 (n=24, margin 3.98e-4); W22 (n=23) is the last with 4.05e-4.
+
+Forecast for W16 (n=17, D 3.01040625, lane A, build from points 15, 14, 13, 12 = W14, W13, W12, W11 at lag 2; build started 03:53:25; I had read its sign and zero control lines, rc 1 and rc 1, at 03:54, so those two rows are not scored) and for W17 (n=18, D 3.010375, lane B, from points 16, 15, 14, 13 = W15, W14, W13, W12; started 03:53:52; no line of it read):
+
+| row | W16 | W17 |
+|---|---|---|
+| keep control | rc 1 with a KEEP: FAIL line (0.95) | all three controls rc 1 with their FAIL lines (0.95) |
+| B1, B2, KEEP | pass (0.9); B1 4.494e-4 (4.47e-4 to 4.52e-4) | pass (0.9); B1 4.421e-4 (4.39e-4 to 4.45e-4) |
+| build wall with the controls | 185 s (140 to 320); pilot start 03:56:30 (03:55:45 to 03:59) | 185 s (140 to 320); pilot start 03:57 (03:56 to 03:59:30) |
+| state 0 abs F | 5.5e-5 (4e-5 to 8e-5) | 5.5e-5 (4e-5 to 8e-5) |
+| Newton calls | 1 (0.8) | 1 (0.8) |
+| call 1 | abs dz 8e-2 (2e-2 to 3e-1), dDelta -7e-11 (-3e-11 to -1.5e-10), abs F after 1.3e-9 (1e-10 to 1e-8), 2,100 s (1,750 to 2,500) | the same |
+| chord phase | 6 taken (5 to 8), 0 rejected (0.7), 20 s a step with both lanes busy | the same |
+| final abs F | 3e-28 (3e-29 to 9e-27) | the same |
+| Delta - Delta0 | -3.5185e-9 (-3.5210e-9 to -3.5160e-9) | -3.5195e-9 (-3.5230e-9 to -3.5150e-9) |
+| walk-check diff to the previous point of the lane | W14: -2.5e-12 (-5.0e-12 to +0.5e-12) | W15: -2.5e-12 (-6.0e-12 to +1.5e-12) |
+| walk check yes | 0.97 | 0.97 |
+| pilot wall | 2,300 s (2,000 to 2,700) | 2,300 s (2,000 to 2,700) |
+
+The Delta - Delta0 rows continue the last two steps (+0.38, -1.25) with a step of -1.2e-12 for n=17 and -1.0e-12 for n=18; the ranges are wide because the steps' scatter is now +-1e-12.
