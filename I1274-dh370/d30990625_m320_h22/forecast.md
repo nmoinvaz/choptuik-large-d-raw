@@ -57,3 +57,14 @@ Both are scored at the step against the Newton line; the table rows above stay a
 | gate 1 (cut at least 3x) | | 443x, goes on to step 2 | pass |
 
 dDelta is 70x W4's step 1 (+3.3e-31): the valley offset moved Delta by -2.3e-29. Step 2 is due about 22:25 UTC.
+
+## Scored: Newton step 2 (read 22:26 UTC; run.log, gate.out; gate 2 passes, factor starts)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 2: max abs F after | 1e-27 (1e-28 to 5e-27; P(each at most 1e-26) 0.8) | 2.525e-28 (from 6.846e-28, a 2.7x cut), dDelta -3.702e-31 | in range |
+| P(each step at most 1e-26) | 0.8 | step 1 6.846e-28, step 2 2.525e-28 | hit |
+| Newton seconds, step 2 | 8,000 (6,500 to 9,800) | 7887 | hit |
+| gate 2 (at most 1e-26) | | passes, no restart | pass |
+
+The restart branch was not needed (`restart1/` holds only its prepared scripts). The factor started 22:25 UTC (forecast 34,000 s, so about 07:50 UTC on 12-16); the iterations end about 08:15.
