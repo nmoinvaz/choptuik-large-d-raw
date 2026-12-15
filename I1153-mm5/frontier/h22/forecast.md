@@ -2228,3 +2228,27 @@ Record: W34's old-style diff, +51.98e-12, is above the old parabola check's 50e-
 | state 0 \|F\| | 4.5e-2 (4.0e-2 to 4.9e-2) | 4.55e-2 | 4.5e-2 | not yet read | W35 hit |
 
 Delta0 (6 P(n-1) - 8 P(n-2) + 3 P(n-3)): W35 2.0616006431507357079416033549916565986269788292198, W36 2.0610990303003429742220450106882111466103829205602.
+
+W36 state 0 |F| 4.57e-2 (forecast 4.5e-2, range 4.0e-2 to 4.9e-2): hit. Read at 18:53:16 output, scored 18:53:26.
+
+Slip, 18:53:34: the hc of the W33/W34 report was headed "18:54 UTC" and sent at 18:53:26 (rc 0).
+
+## Forecast for W37 (lane B, n = 38: D 3.00975) and W38 (lane A, n = 39: D 3.00971875), and the old-style diff of W35/W36, written 18:53:51, before W35/W36 end and before any W37/W38 output exists
+
+D(n) = 3.0109375 - n x 3.125e-5: n38 is D 3.00975, n39 is D 3.00971875. W37 builds from points 36, 35, 34, 33 and starts after W35 ends; W38 builds from points 37, 36, 35, 34 and starts after W36 ends. W35/W36 call 2 and last-call rows are not forecast separately: the W33/W34 pattern (call 2 ends about 2,200 s after call 1; last call 2,200 s) stands. The Delta - Delta0 rows of W35/W36 stand from 17:33; I add here the old-style diff they imply (Delta(n) - Delta(n-2)): W35 +62e-12 (+50 to +75), W36 +74e-12 (+60 to +90), record only.
+
+Delta - Delta0 steps (e-12): n33 +20.67, n34 +23.66, n35 +28.31. Increments +3.0, +4.65. I take steps +33 (n36), +38 (n37), +43 (n38), +48 (n39), which gives the n36 and n37 rows already written and -3.3998e-9 at n38, -3.3518e-9 at n39.
+
+| Row | W37 (n38) | W38 (n39) | Range W37 | Range W38 |
+|---|---|---|---|---|
+| BUILD | no, "control keep did not fail at KEEP: (rc 1)" (P 0.95) | same | | |
+| B1 margin | 2.922e-4 | 2.846e-4 | 2.905e-4 to 2.94e-4 | 2.83e-4 to 2.865e-4 |
+| pilot start after the end of the run it follows | 49 s | 49 s | 44 s to 130 s | 44 s to 130 s |
+| state 0 \|F\| | 4.55e-2 | 4.57e-2 | 4.0e-2 to 4.9e-2 | 4.0e-2 to 4.9e-2 |
+| Newton solves | 3 | 3 | 2 to 4 | 2 to 4 |
+| last Newton call end \|F\| | 3e-9 | 3e-9 | 3e-10 to 2e-8 | 3e-10 to 2e-8 |
+| wall | 7,050 s | 7,050 s | 5,800 s to 8,000 s | 5,800 s to 8,000 s |
+| Delta - Delta0 | -3.3998e-9 | -3.3518e-9 | -3.4250e-9 to -3.3700e-9 | -3.4000e-9 to -3.3100e-9 |
+| diff to the lane's previous point (old column, record only) | +84e-12 | +92e-12 | +65e-12 to +105e-12 | +70e-12 to +115e-12 |
+| d6 | +1.0e-12 | -1.0e-12 | -4e-12 to +4e-12 | -4e-12 to +4e-12 |
+| walk check, waited | yes (P 0.9), 0 s (P 0.9) | yes (P 0.9), 0 s (P 0.55) | | |
