@@ -2,3 +2,14 @@ test: start 06:29:18 end 06:36:33 rc 0
 build: start 06:36:33 end 06:40:16 rc 0
 threads_1: start 06:40:24 end 06:40:25 rc 0
 threads_1b: start 06:40:25 end 06:40:26 rc 0
+--- idle rerun (t5 m362): gamma rii.py pid 4058098
+load before: 13.85 15.01 14.16
+2026-12-15 06:41:19 SIGSTOP 4058098
+06:41:29 load after 10 s: 11.95 14.57 14.02; uptime: load average: 11.95, 14.57, 14.02
+states:      33 TNl 
+idle_threads_1: THREADS=1 start 06:41:29 end 06:41:29 rc 0
+idle_threads_4: THREADS=4 start 06:41:29 end 06:41:29 rc 0
+idle_threads_8: THREADS=8 start 06:41:29 end 06:41:29 rc 0
+idle_threads_1b: THREADS=1 start 06:41:29 end 06:41:30 rc 0
+2026-12-15 06:41:30 SIGCONT 4058098
+states after:      10 RNl      23 SNl  cpu  974 load 11.87 14.51 14.01
