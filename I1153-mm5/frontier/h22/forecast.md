@@ -1548,3 +1548,64 @@ The Delta - Delta0 rows continue the last two steps (+0.38, -1.25) with a step o
 | pilot start | W16 03:56:30 (03:55:45 to 03:59); W17 03:57 (03:56 to 03:59:30) | 03:55:29; MISS (16 s early) | 03:56:03; hit |
 
 The build wall was forecast from the W14 build (184 s, beside W15's pilot). Possibly the two new builds ran faster because W14's and W15's pilots had ended at 03:53 and 03:50, leaving only the other build beside each; not tested. State 0 abs F of the 2-step builds by point: W13 5.14e-5, W15 5.54e-5, W16 3.16e-5, W17 6.20e-5 (the 1-step W14 1.64e-5). No trend and no cause claimed. W16's builds from points 15, 14, 13, 12 and W17's from 16, 15, 14, 13.
+
+## W16 scored, and forecast for W18 (lane A, n 19) and W19 (lane B, n 20), written 04:36
+
+W16 (n=17, D 3.01040625, lane A, converged 04:35:39, ended 04:35:49 UTC; read 04:36:00). I had read W17's call 1 line and its chord 0 to 4 lines at the same read, so the W18 and W19 call-1 rows below use W17's call 1 (abs dz 7.11e-2, dDelta -5.50e-11, abs F after 8.70e-10, 2,233.7 s); W17's final rows were not read when I wrote this.
+
+| row | forecast (03:54) | actual | verdict |
+|---|---|---|---|
+| call 1 abs dz | 8e-2 (2e-2 to 3e-1) | 5.06e-2 | hit |
+| call 1 dDelta | -7e-11 (-3e-11 to -1.5e-10) | -7.69e-11 | hit |
+| call 1 abs F after | 1.3e-9 (1e-10 to 1e-8) | 1.52e-9 | hit |
+| call 1 time | 2,100 s (1,750 to 2,500) | 2,212.5 s | hit |
+| Newton calls | 1 (0.8) | 1 | hit |
+| chord phase | 6 taken (5 to 8), 0 rejected (0.7) | 6 taken, 0 rejected, 13 to 14 s a step | hit |
+| final abs F | 3e-28 (3e-29 to 9e-27) | 7.02e-27 | hit, 22% under the top of the range |
+| Delta - Delta0 | -3.5185e-9 (-3.5210e-9 to -3.5160e-9) | -3.519495e-9 | hit |
+| walk-check diff to W14 | -2.5e-12 (-5.0e-12 to +0.5e-12) | -3.528e-12 | hit |
+| walk check yes | 0.97 | yes | hit |
+| pilot wall | 2,300 s (2,000 to 2,700) | 2,420 s (03:55:29 to 04:35:49) | hit |
+
+Newton's call 1 moves Delta by dDelta and the chord steps move it back: W16's Delta was 2.0710374621360201 at state 1 and 2.0710374622101453 at the end (+7.4e-11), and W14's moved +7.5e-12 the same way. So dDelta is not a shift of the converged Delta and dDelta/abs F^2 (2.4e-2 at W15, 2.9e-2 at W14, 7.7e-2 at W16) is not a constant. The build's own Delta (the cubic, 2.0710374622129423) differs from the converged one by -2.80e-12, which is the cubic's error (5 times a fourth difference of -5.6e-13 would give it).
+
+Delta - Delta0 (1e-9) by point: n=14 -3.516349, 15 -3.515966, 16 -3.517215, 17 -3.519495; steps (1e-12) +0.383, -1.249, -2.280; second differences -1.63, -1.03. Nothing is claimed about why the steps turned.
+
+Forecast for W18 (n=19, D 3.01034375, from points 17, 16, 15, 14 = W16, W15, W14, W13; its build started 04:35:49; I had not read its lines when this was written) and W19 (n=20, D 3.0103125, from points 18, 17, 16, 15 = W17, W16, W15, W14; it starts when W17's check exists):
+
+| row | W18 | W19 |
+|---|---|---|
+| controls sign, zero, keep | all rc 1 with their FAIL lines (0.95) | same |
+| B1, B2, KEEP | pass (0.9); B1 4.347e-4 (4.33e-4 to 4.36e-4) | pass (0.9); B1 4.273e-4 (4.26e-4 to 4.29e-4) |
+| state 0 abs F | 4.5e-5 (2e-5 to 9e-5) | 4.5e-5 (2e-5 to 9e-5) |
+| build wall with the controls | 128 s (110 to 250); pilot start 04:38 (04:37:30 to 04:40) | 128 s (110 to 250); pilot start 04:39 (04:38:20 to 04:41) |
+| Newton calls | 1 (0.8) | 1 (0.8) |
+| call 1 | abs dz 6e-2 (1.5e-2 to 3e-1), dDelta -6.5e-11 (-2.5e-11 to -1.5e-10), abs F after 1.2e-9 (1e-10 to 1e-8), 2,230 s (1,900 to 2,600) | the same |
+| chord phase | 6 taken (5 to 8), 0 rejected (0.7), 13 to 20 s a step | the same |
+| final abs F | 3e-27 (1e-28 to 3e-26) | the same |
+| Delta - Delta0 | -3.5268e-9 (-3.5300e-9 to -3.5245e-9) | -3.5320e-9 (-3.5370e-9 to -3.5280e-9) |
+| walk-check diff to the lane's previous point | W16: -7.3e-12 (-10.5e-12 to -4.5e-12) | W17: -9.5e-12 (-13e-12 to -6e-12), taking W17's Delta - Delta0 as -3.5225e-9 |
+| walk check yes | 0.97 | 0.97 |
+| pilot wall | 2,400 s (2,100 to 2,800); end 05:18 (05:10 to 05:27) | 2,400 s (2,100 to 2,800); end 05:19 (05:11 to 05:28) |
+
+The Delta - Delta0 rows continue the steps with a magnitude that grows by 1e-12 a point (-3.3e-12 at n=18, -4.3e-12 at n=19, -5.3e-12 at n=20); I take W17's Delta - Delta0 to be -3.5225e-9 for the W19 diff row only. The W17 rows forecast at 03:54 (-3.5195e-9, range -3.5230e-9 to -3.5150e-9) are not changed.
+
+## W17 scored, written 04:37 (read 04:36:42 for state 2 and 04:37:09 for the check)
+
+W17 (n=18, D 3.010375, lane B, converged 04:36:40, ended 04:36:50 UTC). Its call 1 and chord 0 to 4 lines were read at 04:36:00, before the W18 and W19 forecast, so those rows are scored but were not unseen when the W18 and W19 rows were written.
+
+| row | forecast (03:54) | actual | verdict |
+|---|---|---|---|
+| call 1 abs dz | 8e-2 (2e-2 to 3e-1) | 7.11e-2 | hit |
+| call 1 dDelta | -7e-11 (-3e-11 to -1.5e-10) | -5.50e-11 | hit |
+| call 1 abs F after | 1.3e-9 (1e-10 to 1e-8) | 8.70e-10 | hit |
+| call 1 time | 2,100 s (1,750 to 2,500) | 2,233.7 s | hit |
+| Newton calls | 1 (0.8) | 1 | hit |
+| chord phase | 6 taken (5 to 8), 0 rejected (0.7) | 7 taken, 0 rejected | hit |
+| final abs F | 3e-28 (3e-29 to 9e-27) | 1.25e-27 | hit |
+| Delta - Delta0 | -3.5195e-9 (-3.5230e-9 to -3.5150e-9) | -3.523865e-9 | MISS (8.7e-13 below the range) |
+| walk-check diff to W15 | -2.5e-12 (-6.0e-12 to +1.5e-12) | -6.650e-12 | MISS (0.65e-12 below the range) |
+| walk check yes | 0.97 | yes | hit |
+| pilot wall | 2,300 s (2,000 to 2,700) | 2,447 s (03:56:03 to 04:36:50) | hit |
+
+Delta - Delta0 (1e-9) by point: n=14 -3.516349, 15 -3.515966, 16 -3.517215, 17 -3.519495, 18 -3.523865; steps (1e-12) +0.383, -1.249, -2.280, -4.370; second differences -1.63, -1.03, -2.09. The two W17 forecasts that missed continued the steps by -1.2e-12 a point, and the step grew by 2.1e-12. The W18 and W19 Delta - Delta0 rows written at 04:36 (-3.5268e-9 and -3.5320e-9) assumed steps of -3.3e-12 and -4.3e-12 from a W17 value of -3.5225e-9; from the real W17 value -3.523865e-9 and the last step (-4.37e-12), repeating that step they would come to -3.5282e-9 and -3.5326e-9. They are not changed, and I score them as written.
