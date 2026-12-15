@@ -25,3 +25,15 @@ Rate: ln lam against ln(D-3) has slope -0.245 near D 3.027 and -0.189 near D 3.0
 | max resident set | 3.4 GB | 2.5 to 4.2 | W4: 3.26 GB |
 | whole run | 50,500 s (14 h) | 40,000 to 62,000 | W4: 50,751 s |
 | exit code | 0 | P 0.9 | |
+
+## Scored: the checks and the stop rule (read 18:03 UTC; checks.log, probe_stop.txt)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| `plain` check, max abs F | 5e-27 (1e-27 to 1e-25) | 3.030e-25 | miss, 3x above the range, 60x above the point |
+| `stored` check | 5e-27 | 3.030e-25 | miss, same; 84x the walk's own final 3.61e-27 (W4's check was 5.7x its final) |
+| `control` | 2.3e-4 (1e-6 to 1e-3) | 3.121e-04 | in range, fires |
+| check seconds | 30 (15 to 90) | 41, 27, 26 | hit |
+| stop rule | go | go (18:02:42), main run started | hit |
+
+The Newton forecasts above assumed a start near 5e-27. The start is 3.03e-25, so step 1's |F| is uncertain: W4's first step cut 3.2x, and a cut of at least 30x is needed to pass the 1e-26 gate. The gate decides at the first Newton line (about 02:20 UTC 12-16).
