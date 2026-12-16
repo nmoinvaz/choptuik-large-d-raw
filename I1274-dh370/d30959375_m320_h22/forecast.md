@@ -63,3 +63,12 @@ First x86 timing of 55e8acb2 on a tilted state: 1.386 s per plan step (5691 step
 | P(gate 2: at most 1e-26) | 0.85 | passes, no restart | hit |
 
 Step 2 did not cut: the residual rose to 1.9e-27, as at W4 (4.38e-28 to 2.08e-27) and unlike W32 (6.8e-28 to 2.5e-28). That is about the 1e-27 noise level of the residual, still far inside the gate. dDelta is 3.8e-31, so the state moved by nothing the residual can see. The factor started 12:45 UTC (forecast 34,000 s, so about 22:15 UTC; the iterations end about 22:40).
+
+## Scored: factor (read 22:24 UTC 12-16; run.log)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor seconds | 34,000 (27,000 to 42,000) | 34,659 (D 3.00990625: 34,306, beside a build; alone here) | hit |
+| smallest pivot | 3e-5 (1e-6 to 1e-4) | 2.41e-5 | hit |
+| largest pivot | 3e3 (5e2 to 1e8) | 4.05e3 | hit |
+| sign of M(sigma) | +0 | +0 | hit |
