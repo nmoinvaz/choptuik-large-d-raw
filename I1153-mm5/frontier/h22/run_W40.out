@@ -5,3 +5,45 @@ start 2026-12-15 22:50:15
   newton 0: |F| 4.65e-02 |dz| 1.08e+01 lam 1 dDelta -4.60e-05 Delta 2.059041538307889 piv 2.6e-05..1.9e+01  t 2290.8s
 23:29:44 state 1: |F| 3.17e-04 Delta 2.0590415383078895 (-6.55e-17); 2431 tilted steps, margin 2.696e-04, min(c-x) -2.531e-03, <c-x> 0.0190, end rel 1.34e-05 (35 s)
 23:29:44 Newton call 2 of at most 8
+  newton 0: |F| 3.17e-04 |dz| 3.28e+00 lam 1 dDelta +4.61e-05 Delta 2.059087596646746 piv 2.6e-05..2.0e+01  t 2218.8s
+00:07:11 state 2: |F| 2.69e-06 Delta 2.0590875966467461 (+1.85e-16); 2431 tilted steps, margin 2.693e-04, min(c-x) -2.531e-03, <c-x> 0.0190, end rel 8.15e-08 (28 s)
+00:07:45     chord 0: max|F| 2.69e-06 -> 1.74e-06 rejected
+00:07:45 Newton call 3 of at most 8
+  newton 0: |F| 2.69e-06 |dz| 3.15e-01 lam 1 dDelta -3.00e-08 Delta 2.059087566650056 piv 2.6e-05..1.9e+01  t 2223.1s
+00:45:17 state 3: |F| 4.48e-08 Delta 2.0590875666500557 (-1.78e-16); 2431 tilted steps, margin 2.693e-04, min(c-x) -2.531e-03, <c-x> 0.0190, end rel 3.18e-09 (28 s)
+00:45:45     chord 0: max|F| 4.48e-08 -> 1.58e-09 taken
+00:46:00     chord 1: max|F| 1.58e-09 -> 2.83e-12 taken
+00:46:14     chord 2: max|F| 2.83e-12 -> 2.20e-13 taken
+00:46:30     chord 3: max|F| 2.20e-13 -> 7.55e-15 taken
+00:46:44     chord 4: max|F| 7.55e-15 -> 1.38e-17 taken
+00:46:59     chord 5: max|F| 1.38e-17 -> 1.05e-18 taken
+00:47:13     chord 6: max|F| 1.05e-18 -> 3.60e-20 taken
+00:47:28     chord 7: max|F| 3.60e-20 -> 6.63e-23 taken
+00:47:42     chord 8: max|F| 6.63e-23 -> 5.01e-24 taken
+00:47:58     chord 9: max|F| 5.01e-24 -> 1.72e-25 taken
+00:48:12     chord 10: max|F| 1.72e-25 -> 8.86e-28 taken
+00:48:12 chord steps after call 3: 11 taken, 0 rejected
+00:48:40 state 4: |F| 8.86e-28 Delta 2.0590875680207170 (+8.55e-17); 2431 tilted steps, margin 2.693e-04, min(c-x) -2.531e-03, <c-x> 0.0190, end rel 1.89e-29 (28 s)
+00:48:40 |F| 8.86e-28 < 1e-26: no Newton call
+00:48:54 the converged state's own plan: 2382 tilted steps, 2431 used
+00:48:54 nh30965625h22w_D3.009656_M320: tol, converged True, Delta 2.0590875680207171039507533853784875373781218825524, |F| 8.86e-28, 4 steps, 7119 s
+     7118.94 real     58722.56 user       110.34 sys
+          2889154560  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              254716  page reclaims
+                  24  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   7  voluntary context switches
+            18940352  involuntary context switches
+     467033228113221  instructions retired
+     197383818656127  cycles elapsed
+          1828818136  peak memory footprint
+end 2026-12-16 00:48:54
+job rc 0

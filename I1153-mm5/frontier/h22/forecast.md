@@ -2383,3 +2383,47 @@ The four Delta - Delta0 rows assume the growth in steps continues to slow. They 
 
 Call 1 durations (call start to state 1, from the run logs): W33 2,275 s, W34 2,279, W35 2,271, W36 2,276, W37 2,279, W38 2,283, W39 2,326, W40 2,326. The 20:52 and 23:20 point rows used about 2,240 s, which is 35 to 43 s below the logged 2,271 to 2,283 s of the last six runs (a calibration slip of mine: I took the figure from memory, not from these logs). W39 and W40 ran another 43 to 55 s over those six, while the build of main 55e8acb2 (4 jobs, I1294-mm5) ran for 27 of their 39 minutes; I cannot separate the build's share from scatter with two points. The call 1 |F| at the end has risen by about +0.035e-4 a point since W33 (2.92, 2.96, 2.99, 3.03, 3.06, 3.10, 3.14, 3.17e-4).
 Consequence for the rows still open: the call 2 end (00:04:30, range 00:03:15 to 00:06:30) and the end (00:47:41 and 00:48:10) were set from the 2,240 s call. The wall point of 7,075 s came from the end-to-end walls of W35 to W38 and is not affected by that figure, but the 43 to 55 s of the build's share is. I do not change these rows; they are scored as written.
+
+## W39 and W40 call 2 scored, 00:07:38 UTC (W39 call 2 ended 00:06:37, W40 call 2 ended 00:07:11), against the 23:20:01 forecast
+
+| Row | W39 (n40) forecast | actual | W40 (n41) forecast | actual |
+|---|---|---|---|---|
+| call 2 end | 00:04:30 (00:03:15 to 00:06:30) | 00:06:37, MISS, 7 s above the range | 00:05:10 (00:04:00 to 00:07:10) | 00:07:11, MISS, 1 s above the range |
+| call 2 end \|F\| | 2.3e-6 (1.4e-6 to 3.5e-6) | 2.61e-6, hit | same | 2.69e-6, hit |
+
+Call 2 durations (state 1 to state 2): W33 2,259 s, W34 2,272, W35 2,261, W36 2,249, W37 2,259, W38 2,246, W39 2,253, W40 2,247. Both of this pair sit inside the earlier six (2,246 to 2,272 s): the build is over and cost nothing in call 2. My point row used 2,212 s, 34 to 60 s below the logged runs, the same kind of slip as call 1 (taken from memory, not from these logs); the two ends missed their ranges by 7 s and 1 s because call 1 had already run 86 s later than the point, so the misses are mine, not the build's.
+Chord after call 2: W39 "chord 0: max|F| 2.61e-06 -> 1.76e-06 rejected" at 00:07:05 (0 taken, 1 rejected), so Newton call 3 started 00:07:05 and is the last Newton call by the earlier runs' pattern. The 0.5/0.5 split of "last call is call 3 or 4" resolves to call 3 at W39 if call 3 is the last. W40's chord line is scored in the next section.
+Open rows: the last Newton call end |F|, final |F|, wall, ends (00:47:41 and 00:48:10), Delta - Delta0, diff, d6, walk check, waited. W39 projected end: call 3 start 00:07:05 plus the 2,483 s that W37 took from call 3 start to end (22:07:32 to 22:48:55 incl. 3 Newton solves with chord 28 s) is 00:48:28, inside the range (00:47:00 to 00:49:30).
+
+## W39 and W40 end scored, 00:49 UTC (W39 ended 00:48:28, W40 ended 00:48:54), against the 23:20:01 revised rows, and the original 20:52:41 rows
+
+W40's chord after call 3: 11 taken, 0 rejected (W39 the same, 11 taken, 0 rejected), final |F| 8.86e-28. Both pairs were "0 taken, 1 rejected" after call 2, so call 3 was the last Newton call, as for W33 to W38.
+
+| Row | W39 (n40) forecast | actual | W40 (n41) forecast | actual |
+|---|---|---|---|---|
+| last Newton call end \|F\| | 2.5e-8 (3e-9 to 1e-7) revised; 6e-9 (5e-10 to 3e-8) original | 5.02e-8, hit in the revised range, 2.0 times the revised point, above the original range | same | 4.48e-8, hit in the revised range, 1.8 times the revised point, above the original range |
+| final \|F\| | 2e-27 (3e-28 to 1e-26) | 1.07e-27, hit | same | 8.86e-28, hit |
+| Delta - Delta0 | -3.3222e-9 (-3.3280 to -3.3170) revised; -3.3162e-9 original | -3.325285e-9, hit, 3.1e-12 below the revised point | -3.2765e-9 (-3.2845 to -3.2685) revised; -3.2656e-9 original | -3.279904e-9, hit, 3.4e-12 below the revised point |
+| diff to the lane's previous point | +85e-12 (+80 to +90) | +81.82e-12, hit | +89e-12 (+83 to +96) | +85.89e-12, hit |
+| d6 | -0.3e-12 (-3e-12 to +3e-12) | +1.94e-12, hit | same | -0.17e-12, hit |
+| walk check | yes | yes | yes | yes |
+| waited | 0 s | 0 s, hit | 0 s | 0 s, hit |
+| end | 00:47:41 (00:47:00 to 00:49:30) | 00:48:28, hit, 47 s after the point | 00:48:10 (00:47:30 to 00:50:00) | 00:48:54, hit, 44 s after the point |
+| wall | 7,075 s (7,030 to 7,160) | 7,121.7 s, hit | same | 7,118.9 s, hit |
+
+The steps of Delta - Delta0 by point (e-12): n36 +32.28, n37 +35.78, n38 +38.67, n39 +41.30, n40 +40.51, n41 +45.38. The 20:52 and 23:20 rows assumed the steps keep slowing (increments +3.50, +2.89, +2.64). The n40 step is 0.79 below the n39 step and the n41 step is 4.87 above the n40 step, so the increments are now -0.79 and +4.87, not a smooth +2.4. The two points sit on opposite lanes (n40 lane B, n41 lane A), and each is a hit against a range of about 10e-12 wide, so this forecast cannot tell a lane offset of a few e-12 from scatter. d6 stays inside 2e-12 against the bar 5e-11.
+The wall of both runs, 7,119 to 7,122 s, is 31 to 57 s above W33 to W38's (7,065 to 7,088 s). The m381 build overlapped call 1 of both and cost 43 to 55 s there (call 1 lasted 2,326 s against 2,271 to 2,283 s); the rest of the difference is inside the spread of the earlier walls.
+
+## W41 and W42 starts scored, 00:50 UTC (W41 started 00:49:15, W42 00:49:43, on venv-1294), against the 23:20:01 forecast
+
+| Row | W41 (n42, lane B) forecast | actual | W42 (n43, lane A) forecast | actual |
+|---|---|---|---|---|
+| BUILD | no (P 0.95) | no, "control keep did not fail at KEEP: (rc 1)", hit | no (P 0.95) | no, same, hit |
+| pilot start after the end of the run it follows | 50 s (44 to 130) | 47 s, hit | 50 s (44 to 130) | 49 s, hit |
+| state 0 \|F\| | 4.67e-2 (4.0e-2 to 5.1e-2) | 4.68e-2, hit | 4.69e-2 (4.0e-2 to 5.1e-2) | 4.70e-2, hit |
+| state 0 wall | 32 s (28 to 45) | 27 s, MISS, 1 s below the range | 32 s (28 to 45) | 37 s, hit |
+| state 0 Delta - Delta0 | not forecast | +8.55e-17 | not forecast | -1.01e-16 |
+| venv, kernel, script | not forecast (the plan: venv-1294, so ef0caf8d) | venv-1294, .so ef0caf8d680c6dfebf27e6ec44aefa8b624e11cb19c1ebf4e59a535122c4d942, pjo_d.sh 39a2fedc... (read from run_W41.out.venv) | same | same (run_W42.out.venv) |
+
+Delta0 of the walk checks: W41 2.05858345056607125683, W42 2.05807882584924807090. The state 0 margins, 2.736e-4 (W41) and 2.659e-4 (W42), are those of the copy starts at the new D; the B1 margin rows of the 23:20 table are of the converged states and are open.
+Hold: touched h22/lane_stop.txt at 00:50:12, after both starts, so each lane exits at its loop top when its run and walk check end (lane_b4.sh lines 27 and 31), for the bench of PR #1295 (t5 m388). The file is excluded from push5.sh's rsync.

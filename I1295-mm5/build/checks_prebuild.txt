@@ -1,0 +1,47 @@
+# pre-build run, 2026-12-16 00:46:16 UTC: banner and package commit must FAIL (no venv-1295 yet), the rest ok
+worktree: ok d1d5147d94eaa3d955e4240745c1a21a1b8e5b49
+banner: FAIL 'check_1295.sh: line 18: /Users/nathan/Source/venv-1295/bin/python: No such file or directory'
+lock multidouble: ok 10.3.0
+lock multishoot: ok 10.1.1
+lock multisolver: ok 0.9.1
+package commit: FAIL installed '' pyproject '40c4a553280afedf3249f054368c90ba1490926a'
+venv-1294 .so: ok ef0caf8d680c6dfebf27e6ec44aefa8b624e11cb19c1ebf4e59a535122c4d942
+venv-1274 .so: ok 2390544a8bd707f8241684a69f0c3d3e3e13cac7acca1f58da648a11781e4c77
+check_1295 rc 1
+exit 1
+
+# --mutate=lock (must fail)
+worktree: ok d1d5147d94eaa3d955e4240745c1a21a1b8e5b49
+banner: FAIL 'check_1295.sh: line 18: /Users/nathan/Source/venv-1295/bin/python: No such file or directory'
+lock multidouble: FAIL '10.3.0' (want 10.3.1)
+lock multishoot: ok 10.1.1
+lock multisolver: ok 0.9.1
+package commit: FAIL installed '' pyproject '40c4a553280afedf3249f054368c90ba1490926a'
+venv-1294 .so: ok ef0caf8d680c6dfebf27e6ec44aefa8b624e11cb19c1ebf4e59a535122c4d942
+venv-1274 .so: ok 2390544a8bd707f8241684a69f0c3d3e3e13cac7acca1f58da648a11781e4c77
+check_1295 rc 1
+exit 1
+
+# --mutate=lane (must fail)
+worktree: ok d1d5147d94eaa3d955e4240745c1a21a1b8e5b49
+banner: FAIL 'check_1295.sh: line 18: /Users/nathan/Source/venv-1295/bin/python: No such file or directory'
+lock multidouble: ok 10.3.0
+lock multishoot: ok 10.1.1
+lock multisolver: ok 0.9.1
+package commit: FAIL installed '' pyproject '40c4a553280afedf3249f054368c90ba1490926a'
+venv-1294 .so: FAIL ef0caf8d680c6dfebf27e6ec44aefa8b624e11cb19c1ebf4e59a535122c4d942 (before 0f0caf8d680c6dfebf27e6ec44aefa8b624e11cb19c1ebf4e59a535122c4d942)
+venv-1274 .so: ok 2390544a8bd707f8241684a69f0c3d3e3e13cac7acca1f58da648a11781e4c77
+check_1295 rc 1
+exit 1
+
+# --mutate=worktree (must fail)
+worktree: FAIL d1d5147d94eaa3d955e4240745c1a21a1b8e5b49 (want d1d5147d94eaa3d955e4240745c1a21a1b8e5b48)
+banner: FAIL 'check_1295.sh: line 18: /Users/nathan/Source/venv-1295/bin/python: No such file or directory'
+lock multidouble: ok 10.3.0
+lock multishoot: ok 10.1.1
+lock multisolver: ok 0.9.1
+package commit: FAIL installed '' pyproject '40c4a553280afedf3249f054368c90ba1490926a'
+venv-1294 .so: ok ef0caf8d680c6dfebf27e6ec44aefa8b624e11cb19c1ebf4e59a535122c4d942
+venv-1274 .so: ok 2390544a8bd707f8241684a69f0c3d3e3e13cac7acca1f58da648a11781e4c77
+check_1295 rc 1
+exit 1
