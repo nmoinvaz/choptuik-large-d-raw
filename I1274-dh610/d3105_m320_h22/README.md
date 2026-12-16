@@ -20,3 +20,7 @@ Gate (gate.sh, a second unit): after each Newton line, max abs F above 1e-26 sto
 Units: chain-h22-1274-d3105-dh610 (chain.sh), gate-h22-1274-d3105-dh610 (gate.sh), stamps-h22-1274-d3105-dh610 (stamps.sh).
 
 Files: forecast.md, chain.sh, gate.sh, stamps.sh, rule.py, checks.log, chk_*.log, probe_stop.txt, run.log (with /usr/bin/time -v), run (the json records), run_newton.npz, stamps.log, gate.log.
+
+## Result (2026-12-16 07:50 UTC, main exit 0)
+
+lam 8.837432812940322514550514, gamma 0.1131550328208139111568825 (4 steps from sigma 8.8374, which was 3.28e-5 below lam; residual max|M(lam) x| / max|x| 1.277e-27); compare step lam(after) - lam(before) -4.132e-24 (gamma +5.290e-26). Factor of M(sigma): pivots 2.84e-05 to 1.44e+03, 44,003 s of run time, printed 07:14:11 UTC. Wall 16:29:48 (run clock 59,388 s), peak 3.27 GB (3,274,932 kB). The records are in `run`. Scored forecast: forecast.md. Raw commit: see the push after this edit.

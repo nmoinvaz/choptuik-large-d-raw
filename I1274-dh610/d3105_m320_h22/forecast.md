@@ -82,3 +82,25 @@ The first job's iterations took 470 to 652 s beside this job (forecast 230 s sol
 | Newton line 2 prints | 19:05 (18:40 to 19:35), 18:58 at 17:29 | 19:00:33 | hit, 4 min before the point |
 
 Revised after the line: the factor starts 19:00:33 and runs beside the third job (10 threads, from 18:10 to its end, about 07:55 UTC 16 Dec) the whole time, so the shared speed 0.57 to 0.70 applies to all of it, not the solo speed of the 18:08 revision. Factor 33,000 s (28,000 to 43,000; the first job's factor took 34,807 s of run time beside other jobs, 20,700 to 25,000 s solo), so the factor line prints about 04:10 UTC 16 Dec (02:50 to 07:00); the iterations (4, 330 s solo each, about 500 s shared) and `--compare` about 40 min, the run ends about 04:50 (03:30 to 07:45). Peak RSS 2.8 GB (2.2 to 4) as before; lam, gamma, iterations as in the table above.
+
+## Scored: the factor line, the iterations and the end of the run (read 2026-12-16 08:35 UTC; run.log, stamps.log, run, /usr/bin/time -v)
+
+The factor line printed at 07:14:11 UTC ("[ 57219 s] M(sigma) at 8.8374 (block): sign +0 ln|det| nan pivots 2.84e-05..1.44e+03 (44003 s)"), the run ended 07:50:14 with exit 0.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor line prints | 04:10 UTC 16 Dec (02:50 to 07:00), revised 19:01 | 07:14:11 | MISSED late: 14 min above the range, 3 h 04 min after the point; the 18:08 revision (01:35, 00:30 to 04:00) and the first table's 25,000 s solo were also under |
+| factor seconds | 33,000 shared (28,000 to 43,000); 25,000 solo in the table | 44,003 shared | MISSED above the range by 2.3%, 1.33 times the point; beside the third job from start to end; the first job's factor took 34,807 s beside other jobs |
+| smallest / largest pivot of M(sigma) | 5e-6 / 1.2e3 (5e-7 to 5e-4 / 5e2 to 1e8) | 2.839e-05 / 1.443e+03 | both in range; the smallest 5.7 times the point |
+| lam | 8.8374 (8.8365 to 8.8385) | 8.837432812940322514550514 | in range, +3.3e-5 from the point; sigma was 3.28e-5 below lam (the first job's sigma was 1.22e-4 above) |
+| gamma = 1/lam | 0.113156 (0.113141 to 0.113167) | 0.1131550328208139 | in range, -9.7e-7 from the point |
+| iterations to tol 1e-15 | 3 (2 to 5) | 4 (corrections 1.1e-5, 2.7e-12, 2.4e-17, 5.1e-22) | in range, one above the point |
+| seconds per iteration | 230 solo (150 to 420); about 500 shared (19:01) | 476.1, 425.9, 342.4, 433.9 (compare step 406.5) | the shared 500 hit; the solo range does not apply (beside the third job) |
+| max abs M(lam) x / max abs x | 1e-24 (1e-26 to 1e-15) | 1.277e-27 | in range, 780 times under the point |
+| lam(after) - lam(before Newton), compare step | no row in this table; the third job's row, 3e-21 (1e-23 to 1e-18), is the nearest | -4.132e-24 (dgamma +5.290e-26) | for the third job's row: MISSED below the range (low end 1e-23); the first job's +2.899e-21 is 700 times larger |
+| max resident set | 2.8 GB (2.2 to 4) | 3.27 GB | in range |
+| after the factor line: iterations and compare | about 40 min (19:01) | 2,169 s = 36 min | hit |
+| end of the run | 04:50 UTC 16 Dec (03:30 to 07:45), revised 19:01 | 07:50:14 | MISSED late: 5 min above the range; the first table's 03:15 (01:45 to 09:30) held |
+| exit code | 0 (P 0.9) | 0 | hit |
+
+Reading: the factor (44,003 s, 74% of the 16:30 wall) ran 27% longer than the first job's 34,807 s; this job and the third job shared the machine for all of it (both 10 threads, each at 97% CPU per thread, 20 logical CPUs). Run seconds by phase: Newton 1 7,634, Newton 2 5,542, factor 44,003, iterations and compare 2,169, checks 3 min. The sigma offset (lam - sigma) was +3.28e-5 here and -1.22e-4 at 3.0108125: t5's fit sigmas do not run high or low systematically.
