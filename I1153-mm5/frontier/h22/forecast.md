@@ -2666,3 +2666,44 @@ d6 n44 to n51 (e-12): -8.205, +3.548, +1.086, -3.250, +1.623, +0.241, -3.499, +3
 Call 3 held: W47/W48 2,169 and 2,157 s, W49/W50 2,177 and 2,158 s (the downward drift stopped). No check overlapped any call 3.
 CPU and memory: user 57,500.6 and 57,602.0 s, sys 105.6 and 106.1 s, max resident 2.92 and 2.88 GB (record peak_rss_mb 2,788.6 and 2,744.9). Own plan steps 2735 and 2725 (stored 2431).
 The per-point check is scored in planchk/forecast.md. The probabilities I gave for the gate firing first at W49 (0.07) or W50 (0.08) are moot: it did not fire and the lanes stopped on t5's plan.
+
+## W51/W52 forecast, 2026-12-16 15:13 UTC (written before the lanes start; t5 m407: restart on the old plan, lane_b4.sh B 10 52 and lane_a4.sh A 10 53, sources W49's and W50's npz)
+
+Basis: W47 to W50 (calls 2,157 to 2,249 s, wall 6,904 to 7,049 s, 1 Newton call round 1 then chords), own |F| x3.66 per point (W43 to W50), step series n44..n51 +53.3 +43.8 +46.05 +48.32 +42.46 +41.71 +38.18 +28.05 (e-12).
+
+| Row | W51 (lane B, n52) | W52 (lane A, n53) |
+|---|---|---|
+| build verdict | not passed (as W49/W50: KEEP control), copy start | same |
+| calls 1 / 2 / 3 | 2,190 s (2,100 to 2,300) each | same |
+| chords after call 3 | 12 (0 to 25) | 12 (0 to 25) |
+| final \|F\| | below 1e-26, 3e-27 (1e-28 to 1e-26) | same |
+| wall | 6,950 s (6,700 to 7,300) | 6,950 s (6,700 to 7,300) |
+| step Delta-Delta0 (e-12) | +30 (+12 to +45) | +25 (+5 to +45) |
+| d6 within the bar 5e-11 | P 0.95 | P 0.95 |
+| walk check yes | P 0.95 | P 0.93 |
+| own-plan \|F\| (point check) | 4.2e-21 (1.5e-21 to 1.2e-20) | 1.5e-20 (4e-21 to 5e-20) |
+| own \|F\| <= 1e-20 (gate passes) | P 0.85 | P 0.30 |
+| stored \|F\| within 10x of the record | P 0.97 | P 0.97 |
+
+Then the gate fires after W52 with P 0.70 and the lanes stop for t5.
+
+## W51/W52 scored, 17:20 UTC (forecast above written 15:13, before the lanes started; pilots 15:14:43 to 17:11:57 and 15:14:44 to 17:15:43)
+
+| Row | forecast | W51 | W52 |
+|---|---|---|---|
+| build verdict | not passed, copy start | not passed (KEEP control), copy start: hit | same: hit |
+| calls 1 / 2 / 3 | 2,190 s (2,100 to 2,300) | 2,228.9 / 2,207.2 / 2,197.0 s: hit | 2,223.8 / 2,226.6 / 2,210.9 s: hit |
+| chords after call 3 | 12 (0 to 25) | 14 taken, 1 rejected: hit | 29 taken, 1 rejected: MISS (over; chord_max is 30) |
+| final \|F\| | 3e-27 (1e-28 to 1e-26) | 2.818e-27: hit | 5.112e-27: hit |
+| wall | 6,950 s (6,700 to 7,300) | 7,033.5 s: hit | 7,259.1 s: hit (top of the range) |
+| step Delta-Delta0 | W51 +30e-12 (+12 to +45), W52 +25e-12 (+5 to +45) | +53.15e-12: MISS (8e-12 over) | +36.94e-12: hit |
+| d6 within the bar 5e-11 | P 0.95 | -4.476e-12: hit | +3.103e-12: hit |
+| walk check yes | P 0.95 / 0.93 | yes: hit | yes: hit |
+| own-plan \|F\| | W51 4.2e-21 (1.5e-21 to 1.2e-20), W52 1.5e-20 (4e-21 to 5e-20) | 2.285e-21: hit (below the point) | 4.960e-20: hit at the top of the range (3.3x the point) |
+| own \|F\| <= 1e-20 | P 0.85 / 0.30 | pass: hit | FAIL: as forecast (P 0.70 of a stop) |
+| stored \|F\| within 10x of the record | P 0.97 | ratio 1.000: hit | ratio 1.000: hit |
+| user CPU / max resident | | 58,584 s / 2.91 GB | 59,460 s / 2.92 GB |
+
+Step series n44..n53 (e-12): +53.3 +43.8 +46.05 +48.32 +42.46 +41.71 +38.18 +28.05 +53.15 +36.94. d6 n44..n53 (e-12): -8.2 +3.5 +1.1 -3.3 +1.6 +0.24 -3.5 +3.9 -4.5 +3.1.
+Own |F| W43 to W52: 1.321e-25 2.588e-24 2.534e-24 6.593e-24 8.048e-23 1.115e-22 5.536e-22 1.152e-21 2.285e-21 4.960e-20; the last step is x21.7 against x1.98 before it;
+x3.75e5 over 9 points is 4.0x per point (geometric). The gate (1e-20) fired at W52; lane_stop.txt was rewritten by the check (the m408 text is kept in planchk/lane_stop_m408_copy.txt).

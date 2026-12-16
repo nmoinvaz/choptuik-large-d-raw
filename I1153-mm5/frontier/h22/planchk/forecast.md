@@ -167,3 +167,9 @@ Forecast written 12:37 UTC after the pair's starts (disclosed in h22/forecast.md
 Stored ratio within 10 (P 0.97 each): hit. Own above 1e-20 (P 0.07, 0.12): no, hit.
 Own |F| by point: W43 1.321e-25, W44 2.588e-24, W45 2.534e-24, W46 6.593e-24, W47 8.048e-23, W48 1.115e-22, W49 5.536e-22 (x4.96), W50 1.152e-21 (x2.08). Over the eight points it rose by 8,720; per point 3.7x on average (geometric) (log10 steps +1.29, -0.01, +0.42, +1.09, +0.14, +0.70, +0.32). The gate 1e-20 is 8.7x above W50.
 Runs (4 threads, nice 10, worktree 55e8acb2e, no lane running): stored 16.7 and 17.1 s real (user 31.5 and 32.1 s), own 36.5 and 36.1 s real (user 49.8 and 49.6 s), max resident 0.54 GB. The earlier runs with two lanes beside them took 24 to 33 s and 61 to 86 s.
+
+## W51/W52 per-point check scored, 17:20 UTC
+
+Rows in points.md: W51 record 2.818e-27, stored 2.818e-27 (ratio 1.000), own 2.285e-21 (4.2e-21; 1.5e-21 to 1.2e-20: hit), own plan steps 2,771 (steps_tilted 2,431); W52 record 5.112e-27, stored
+5.112e-27 (1.000), own 4.960e-20 (1.5e-20; 4e-21 to 5e-20: hit at the top), own plan steps 2,839. The run took 17 to 39 s per run, 1 h 51 s for both (17:15:52 to 17:17:43).
+Own plan steps W49 to W52: 2,735 2,725 2,771 2,839 (the check's own plan; the pilot's "replan at the state" at tol_step 1e-30 gives the same counts, see R4/).

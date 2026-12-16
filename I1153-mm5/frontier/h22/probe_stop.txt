@@ -241,3 +241,15 @@ selftest ok
 14:29:30 lane B: STOP file present, W51 not started
 14:29:56 W50 walk check: yes True tol F 4.565926919419216e-27 d 2.8507537954666024436707700732597961722604E-9 Delta-Delta0 -2.850754e-9 prev -2.916984e-9 diff 6.623e-11 d6 3.888e-12 bar 5E-11 waited 0
 14:29:56 lane A: STOP file present, W52 not started
+15:13:59 mm5: lane_stop.txt renamed to lane_stop_m404.txt (t5 m407: R3 bar d failed, restart both lanes on the old plan); lane B W51 (n52) and lane A W52 (n53) start from W49's and W50's npz
+15:13:59 lane B: W51 D 3.0093125: building the start from points 50, 49, 48, 47 (build_start.sh KEEP=1, --keep_chart, 4 threads, controls first); copy start would be /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W49/nh309375h22w_D3.009375_M320.npz
+15:14:00 lane A: W52 D 3.00928125: building the start from points 51, 50, 49, 48 (build_start.sh KEEP=1, --keep_chart, 4 threads, controls first); copy start would be /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W50/nh30934375h22w_D3.009344_M320.npz
+15:14:43 lane B: W51 build did not pass (BUILD no control keep did not fail at KEEP: (rc 1)): W51 runs from the copy start
+15:14:43 lane B: starting W51 D 3.0093125 from the copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W49/nh309375h22w_D3.009375_M320.npz, walk-check Delta0 2.0535143995400339176669147012982613886379168465589 (6 P50 - 8 P49 + 3 P48; Lagrange equal), threads 10, pilot main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30
+15:14:44 lane A: W52 build did not pass (BUILD no control keep did not fail at KEEP: (rc 1)): W52 runs from the copy start
+15:14:44 lane A: starting W52 D 3.00928125 from the copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W50/nh30934375h22w_D3.009344_M320.npz, walk-check Delta0 2.0530046940267428876879506348454812301686526597323 (6 P51 - 8 P50 + 3 P49; Lagrange equal), threads 10, pilot main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30
+16:29:27 mm5: lane_stop.txt written on t5 m408 (stop after W51/W52 for R4); the running points go on, the lanes start no W53/W54
+17:11:57 W51 walk check: yes True tol F 2.818106976288912e-27 d 2.8256488002085651727094150030241974627589E-9 Delta-Delta0 -2.825649e-9 prev -2.878802e-9 diff 5.315e-11 d6 -4.476e-12 bar 5E-11 waited 0
+17:11:57 lane B: STOP file present, W53 not started
+17:15:43 W52 walk check: yes True tol F 5.111572146799275e-27 d 2.8138117121101019274769583151014721394319E-9 Delta-Delta0 -2.813812e-9 prev -2.850754e-9 diff 3.694e-11 d6 3.103e-12 bar 5E-11 waited 0
+17:15:43 lane A: STOP file present, W54 not started
