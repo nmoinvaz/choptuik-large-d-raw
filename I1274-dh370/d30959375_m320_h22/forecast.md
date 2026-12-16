@@ -39,3 +39,7 @@ New in this run: the build is main 55e8acb2 (multidouble 10.3.0, multishoot 10.1
 | stop rule | go | go (stored 3.227e-25, control 3.28e-4), main run started 08:22:13 UTC | hit |
 
 Newton step 1 is due about 10:35 UTC (8,300 s after 08:22), step 2 about 12:55 UTC.
+
+## t5's note on the stored check (hc m403, 2026-12-16)
+
+The stored |F| sits above the walk's own final |F| because rii.py evaluates the state on the inward layout from the valley node, while the walk solved it on the outward layout (match_node None); the two agree only to the stored plan's difference of discretization. mm5 measured W37-W44 (raw 92e2a51cad, `I1153-mm5/frontier/h22/planchk`): with `--match out` the stored |F| equals the walk record to four digits; with the valley match it is 3.6x to 413x the record, not monotone in D (W38 7.6e-25, W41 8.8e-25, W42 3.2e-25). Forecasts of the stored check come from those numbers, not from the walk's |F|. This run's stored read 3.227e-25 against mm5's 3.2e-25 for W42. No change to the run.
