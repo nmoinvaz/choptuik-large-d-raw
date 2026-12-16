@@ -1,0 +1,31 @@
+# gate tests on made-up logs, 2026-12-16 02:07 UTC; expected: t0 ok, t1 ok, t2 ok, t3 stop, t4 stop
+gate_test/t0_no_steps.log
+    setup
+  new  (newton_gate_final.py): ok after 0 newton step(s)
+  old  (newton_gate_orig.py):  ok after 0 newton step(s)
+gate_test/t1_step1_above_step2_pending.log
+    [  4200 s] newton 1: |F| 6.636e-26 -> 3.000e-26, dDelta +2.222e-30 (4184 s)
+  new  (newton_gate_final.py): ok after 1 newton step(s), 1: 3.000e-26
+  old  (newton_gate_orig.py):  stop: newton 1 ends at 3.000e-26, above 1e-26
+gate_test/t2_step1_above_step2_below.log
+    [  4200 s] newton 1: |F| 6.636e-26 -> 3.000e-26, dDelta +2.222e-30 (4184 s)
+    [  8590 s] newton 2: |F| 3.000e-26 -> 4.000e-28, dDelta +2.354e-31 (4386 s)
+  new  (newton_gate_final.py): ok after 2 newton step(s), 1: 3.000e-26, 2: 4.000e-28
+  old  (newton_gate_orig.py):  stop: newton 1 ends at 3.000e-26, above 1e-26
+gate_test/t3_step1_above_step2_above.log
+    [  4200 s] newton 1: |F| 6.636e-26 -> 3.000e-26, dDelta +2.222e-30 (4184 s)
+    [  8590 s] newton 2: |F| 3.000e-26 -> 2.000e-26, dDelta +2.354e-31 (4386 s)
+  new  (newton_gate_final.py): stop: newton 2 ends at 2.000e-26, above 1e-26
+  old  (newton_gate_orig.py):  stop: newton 1 ends at 3.000e-26, above 1e-26; newton 2 ends at 2.000e-26, above 1e-26
+gate_test/t4_step1_below_step2_above_rise.log
+    [  4200 s] newton 1: |F| 6.636e-26 -> 3.200e-28, dDelta +2.222e-30 (4184 s)
+    [  8590 s] newton 2: |F| 3.200e-28 -> 2.000e-26, dDelta +2.354e-31 (4386 s)
+  new  (newton_gate_final.py): stop: newton 2 ends at 2.000e-26, above 1e-26
+  old  (newton_gate_orig.py):  stop: newton 2 ends at 2.000e-26, above 1e-26
+the live log now: ok after 0 newton step(s)
+gate_test/t0_no_steps.log: ok after 0 newton step(s)
+gate_test/t1_step1_above_step2_pending.log: ok after 1 newton step(s), 1: 3.000e-26
+gate_test/t2_step1_above_step2_below.log: ok after 2 newton step(s), 1: 3.000e-26, 2: 4.000e-28
+gate_test/t3_step1_above_step2_above.log: stop: newton 2 ends at 2.000e-26, above 1e-26
+gate_test/t4_step1_below_step2_above_rise.log: stop: newton 2 ends at 2.000e-26, above 1e-26
+newton_gate.py (the path chain.sh calls) now cmp-identical to newton_gate_final.py; swapped 2026-12-16 02:07:42 UTC, run started 02:06:11, step 1 not yet ended
