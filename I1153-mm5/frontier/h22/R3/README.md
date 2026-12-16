@@ -38,3 +38,18 @@ Reported, not bars: start |F| on the new plan, the Newton calls' seconds against
 lane_a5.sh and lane_b5.sh from raw 4257a4116 into h22; `DRY=1` for each with FIRST_SRC set and report the printed command (START
 must be the replanned npz, with --D and --Delta0 of W51/W52); then `lane_stop.txt` -> `lane_stop_m404.txt`; lane B (last point W49)
 runs from n 52 with FIRST_SRC = W49r's npz, lane A (last point W50) from n 53 with FIRST_SRC = W50r's npz.
+
+## Results (2026-12-16 15:12 UTC)
+
+| Bar | W49r | W50r |
+|---|---|---|
+| a: converged \|F\| <= 1e-26 | 2.19e-27 (1 Newton call, 0 chords, wall 2,024 s) pass | 2.17e-27 (wall 2,020 s) pass |
+| b: replan_check.py (selftest rc 0, mutate=bar rc 1, run 12:55) | rc 0 (\|dDelta\| 9.395e-23) pass | rc 0 (7.500e-23) pass |
+| c: replan_delta_check.py (bar 1e-20, neighbour control) | rc 0, control 5.087e-4 fails the bar as it must, pass | rc 0, 5.087e-4, pass |
+| d: rii own-plan \|F\| <= 1e-20 | 1.082e-17 FAIL (stored 2.187e-27, ratio 1.000) | 6.991e-18 FAIL (stored 2.166e-27, ratio 1.000) |
+
+Bar d failed: per t5 m404 the lanes stay stopped. `point_check.sh` wrote `R3/own_stop.txt` (PC_STOP), not `h22/lane_stop.txt`, which holds only
+the m404 line. Outputs: `bars_bc.txt`, `point_check_W49r_W50r.out`, `planchk/`.
+The old states' own-plan \|F\| (W49 5.536e-22, W50 1.152e-21) equals the start \|F\| on the replanned plan (5.54e-22, 1.15e-21).
+The new states converged on the replanned plan, which the check's stored plan reproduces (ratio 1.000), and have 1e-17 on the plan the check makes at
+them: replanning at the state a replan made does not give the plan it converged on. Not yet tested why.
