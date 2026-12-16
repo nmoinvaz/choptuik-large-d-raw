@@ -91,3 +91,13 @@ Revised after the line: |F| is 2.565e-28, 39 times under the gate's 1e-26, so st
 Revised after the line: the factor starts 22:49:15 beside the second job's factor (runs to about 04:50 UTC 16 Dec) and, until about 23:35, the hp build of #1294 (4 jobs, nice 10, unit i1294build). Shared speed 0.57 to 0.70 to 04:50 (about 13,000 to 15,000 s solo-equivalent of the 20,700 to 25,000), the rest alone: the factor line about 07:20 UTC 16 Dec (05:30 to 10:45), the run end about 07:50 (06:00 to 11:15). Gate and iterations as forecast: 4 iterations after the factor; lam 8.8771 (8.8762 to 8.8780), gamma 0.112649, peak RSS 3.4 GB.
 
 Note on the point scored above: the table's first row for step 2 (18:09, before the checks) was 1e-28 (1e-29 to 3e-27); 1.843e-29 is inside that range, 5.4 times under its point. The 1e-26 point is the revision made after the checks read 1.578e-25.
+
+## Scored: the factor line (read 2026-12-16 08:35 UTC; run.log "[ 51580 s] M(sigma) at 8.8772 (block): sign +0 ln|det| nan pivots 2.74e-05..2.15e+03 (35092 s)", stamps.log 08:34:20)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor line prints | 07:20 UTC 16 Dec (05:30 to 10:45), revised 22:49 | 08:34:20 | in range, 1 h 14 min after the point; the 18:09 table's 06:10 (04:15 to 10:00) also held |
+| factor seconds | 23,000 solo (20,000 to 30,000) | 35,092 s of run time: 32,460 s beside the second job (to its end 07:50:14), the last 2,646 s alone | not comparable (shared); the second job's 44,003 s, beside this job all the way, was 1.25 times this one |
+| smallest / largest pivot of M(sigma) | 3e-5 / 1.4e3 (5e-6 to 2e-4 / 5e2 to 1e5) | 2.74e-05 / 2.15e+03 | both in range; the largest 1.5 times the point |
+
+Revised after the line: the iterations (4, then the compare step) run beside the D 3.00975 job's checks and Newton step 1 (chain started 08:36:16); the second job's took 2,169 s beside this job. The run ends about 09:10 UTC (08:55 to 09:45). lam 8.8771 (8.8762 to 8.8780), gamma 0.112649, 4 iterations, peak RSS 3.4 GB, exit 0 as before; the compare step: the second job's -4.1e-24 is under this table's range (1e-23 to 1e-18), so its point stays 3e-21 and the range is open below.
