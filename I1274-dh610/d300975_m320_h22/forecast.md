@@ -72,3 +72,14 @@ Revised after the checks (08:38 UTC), from the start level 3.264e-27 (W13 starte
 | Newton line 2 prints | 11:18 UTC | 10:33 to 12:13 | |
 | factor line prints | 17:43 UTC | 16:13 to 19:43 | |
 | end of the run | 18:13 UTC | 16:43 to 20:28 | |
+
+## Revised 2026-12-16 2026-12-16 08:42 UTC, before the Newton lines (t5's m400: job 5 starts when job 3 prints DONE, about 09:10)
+
+This job now runs beside job 3 to about 09:10 and then beside job 5 to its end, so the 08:38 table's alone-after-09:12 times (Newton line 1 10:03, factor line 17:43) no longer hold. Side by side at the venv-1284 speeds (0.57 to 0.70 of solo) and t5's 19% for venv-1294 on two 10-thread processes: Newton step 1 9,500 s (7,800 to 11,500), step 2 8,000 s (5,800 to 10,000), factor 47,600 s (38,000 to 60,000); the other rows as forecast. The Newton step seconds of jobs 2 to 5 are in `../d3009625_m320_h22/forecast.md`.
+
+| quantity | forecast | range |
+|---|---|---|
+| Newton line 1 prints | 11:15 UTC | 10:30 to 12:15 |
+| Newton line 2 prints | 13:30 UTC | 12:20 to 15:00 |
+| factor line prints | 02:40 UTC 17 Dec | 00:00 to 06:30 |
+| end of the run | 03:25 UTC 17 Dec | 00:45 to 07:15 |
