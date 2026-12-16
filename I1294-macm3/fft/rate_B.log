@@ -1,0 +1,36 @@
+small_D3.0140_M192.npz: D 3.014 M 192 map None match None tilt True chart designed plan stored; |F| 1.668e-02
+small_D3.0140_M192.npz: D 3.014 M 192 map None match None tilt True chart designed plan stored; |F| 1.668e-02
+  dense: newton_mixed 573.8 s (Jacobian 568.8 s, LU 0.4 s); rho 1.091e-11; steps 2.60e-11 6.30e-12 8.94e-12 1.36e-11 8.57e-12 1.38e-11 8.53e-12 1.38e-11
+  FFT: newton_mixed 640.7 s (Jacobian 635.7 s, LU 0.5 s); rho 8.351e-12; steps 7.64e-11 2.35e-12 4.74e-12 8.67e-12 1.16e-11 7.82e-12 1.22e-11 7.46e-12
+  control: newton_mixed 681.1 s (Jacobian 674.8 s, LU 0.5 s); rho 2.610e-06; steps 4.73e-05 7.69e-07 3.43e-06 2.18e-06 2.74e-06 2.46e-06 2.55e-06 2.48e-06
+
+form            rho  Jacobian s   call s
+dense     1.091e-11       568.8    573.8
+FFT       8.351e-12       635.7    640.7
+control   2.610e-06       674.8    681.1
+FFT Jacobian time against dense: +11.8%
+
+OK  the FFT form is in use (its first solve differs from the dense one's bits)
+OK  the exact products J v are the same bits on both solvers
+OK  FFT rho at most 1.5 times the dense form's
+OK  strict: FFT rho at most the dense form's
+OK  control (mutate 2) fails that bound
+OK  control (mutate 2) fails the strict bound
+     2230.03 real      8028.61 user         6.10 sys
+          1382137856  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               97379  page reclaims
+                 162  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  14  voluntary context switches
+              171703  involuntary context switches
+      51689894611348  instructions retired
+      15225820803807  cycles elapsed
+          1125517280  peak memory footprint
