@@ -31,3 +31,15 @@ W43 has 5712 tilted steps (as W29), converged |F| 2.84e-27.
 | Newton gate (both steps below 1e-26) | at about 19:51 UTC 16 Dec | | |
 
 Pass (t5): the control fires (above 1e-10), the stored check is at most 1e-14, each Newton step ends below 1e-26, the iterations reach 1e-15 within the 16-step cap.
+
+## Scored: the checks (read 13:53 UTC 16 Dec; rule decided 13:53:13 UTC: go)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| `plain` max abs F | 8e-25 (1e-25 to 1e-23) | 9.352e-25 | hit |
+| `stored` max abs F | 8e-25 (1e-25 to 1e-23) | 1.089e-24 | hit |
+| `control` max abs F | 3e-4 (1e-6 to 1e-3) | 3.120e-04 | hit |
+| check seconds (plain, stored, control) | 70, 50, 50 | 47, 27, 26 | hit, 0.5 to 0.7 of the point |
+| stop rule | go | go | hit |
+
+The main run started 13:53:13 UTC (units `i1274w43`, watcher `i1274w43w`). The gate forecast is about 19:30 UTC 16 Dec.
