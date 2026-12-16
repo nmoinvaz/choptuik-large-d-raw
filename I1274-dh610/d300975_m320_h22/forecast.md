@@ -83,3 +83,19 @@ This job now runs beside job 3 to about 09:10 and then beside job 5 to its end, 
 | Newton line 2 prints | 13:30 UTC | 12:20 to 15:00 |
 | factor line prints | 02:40 UTC 17 Dec | 00:00 to 06:30 |
 | end of the run | 03:25 UTC 17 Dec | 00:45 to 07:15 |
+
+## Scored: Newton line 1 and the gate (read 2026-12-16 10:41 UTC; run.log "[  7420 s] newton 1: |F| 3.264e-27 -> 8.491e-28, dDelta -2.106e-30 (7405 s)", gate 10:41:09 (journal, copied to gate.log), stamps.log 10:41:18)
+
+| quantity | forecast (08:42 table, before the line) | actual | verdict |
+|---|---|---|---|
+| Newton 1 max abs F after | 2e-29 (2e-30 to 5e-28) | 8.491e-28 | MISSED above the range: 42 times the point, 1.7 times the top. The start was 3.264e-27 (the stored check), the walk's own |F| 9.18e-28: step 1 landed at 0.93 of the own |F| |
+| cut at step 1 | at least 3 times, P 0.9 | 3.844 times | hit by a margin of 1.28 times; gate 1 passes ("gate 1: |F| 3.264e-27 -> 8.491e-28 passes"). The earlier jobs cut 10 (W3), 336 (W13), 615 (W21) from starts 3 to 5 orders above their own level; this one starts 3.6 times above its own |F| (mm5's planchk, t5 m403), so the cut is small |
+| dDelta, step 1 | magnitude 3e-31 (3e-32 to 1e-29) | -2.106e-30 | in range, 7 times the point |
+| Newton 1 seconds | 9,500 (7,800 to 11,500; the 08:38 table 7,500, 5,500 to 9,000) | 7,405 | MISSED below the 08:42 range by 395 s (5%); in the 08:38 range. Beside job 3's iterations and compare to 08:56 and job 5 from 09:03 |
+| Newton line 1 prints | 11:15 UTC (10:30 to 12:15); 08:38 table 10:05 (09:35 to 10:50) | 10:41:02 by the log's clock (gate read 10:41:09) | in both ranges, 34 min before the 08:42 point and 36 min after the 08:38 point |
+
+cpu and memory at 10:41:38: this job 960% cpu (cputime over etime), rss 1.64 GB, peak 1.66 GB; job 5 979%, rss 0.91 GB; load average 12.8 (1 min), 16.0 (5 min), 18.5 (15 min).
+
+The Newton step seconds of jobs 2 to 4 (venv-1284 for 2 and 3, venv-1294 for 4): step 1 7,634 (W13), 8,441 (W21), 7,405 (W37); step 2 5,542, 8,005, not yet. The venv-1294 step 1 is the shortest of the three, not 19% longer.
+
+Revised after the line, for step 2 and on (written 10:50 UTC): the step 2 limit is 1e-26 and step 1 landed at 8.491e-28, so the gate fails only if step 2 raises |F| by 12 times (W13 step 2 raised it 41 times from 1.554e-29). |F| after step 2: 5e-28 (5e-29 to 8e-27); P(at most 1e-26) 0.93; P(step 2 cuts at least 3 times) 0.5. Newton line 2 prints about 12:40 UTC (11:55 to 13:45); factor line about 01:55 UTC 17 Dec (23:30 to 04:45); end of the run about 02:25 UTC 17 Dec (00:10 to 05:15), the iterations and compare took 1,319 s in job 3.
