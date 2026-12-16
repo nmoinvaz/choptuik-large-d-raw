@@ -2775,3 +2775,27 @@ Start states: W53's and W54's own npz (plan 6,031 / 6,099 steps, valley 2,771 / 
 | own \|F\| <= 1e-20 | P 0.97 | P 0.97 |
 
 The step rows continue the fall of the last two (+53.15 then +16.26 in lane B; +36.94 then -4.19 in lane A) with wide ranges; I have no cause for the fall.
+
+## W55/W56 scored, 23:17 UTC (forecast above written 20:22, AFTER both starts; W55 ended 22:28:32, W56 ended 23:12:31; walk checks yes; point check rc 0 at 23:16:49)
+
+| Row | forecast | W55 | W56 |
+|---|---|---|---|
+| calls (Newton calls in the log) | 2,440 s each (2,330 to 2,560), three | 2,472 / 2,432 / 2,423 s, three: hit | 2,549 / 2,423 / 2,383 s, then call 5 (after chord 0) 2,298 s: four calls, MISS (the extra call) |
+| state 3 \|F\| | not forecast | 3.06e-7 (W53 2.46e-7) | 5.75e-6 (W54 4.97e-7), 12x higher: the reason for the fourth call |
+| chords | 14 (0 to 29) | 19 taken, 0 rejected: hit | 1 after call 3, 22 after call 5, 0 rejected: hit |
+| final \|F\| | 3e-27 (1e-28 to 1e-26) | 1.23e-27: hit | 8.94e-27: hit |
+| wall | 7,850 s (7,450 to 8,300) | 7,906 s: hit | 10,416 s: MISS (+33%) |
+| end | about 22:28 (22:20 to 22:40) | 22:28:32: hit | 23:12:31 against about 22:30 (22:22 to 22:42): MISS |
+| step, Delta-Delta0 against the previous point of its lane | -10e-12 (-40 to +30) | -19.72e-12: hit | -33.68e-12 (range -45 to +25): hit |
+| d6 within the bar 5e-11 | P 0.85 | -3.636e-12: hit | +1.927e-12: hit |
+| walk check yes | P 0.88 | yes: hit | yes: hit |
+| stored \|F\| within 10x of the record | P 0.97 | 1.000: hit | 1.000: hit |
+| own-plan \|F\| | 3e-26 (5e-27 to 1e-24) | 1.225e-27: MISS (below the range) | 8.936e-27: hit (low edge) |
+| own \|F\| <= 1e-20 | P 0.97 | pass: hit | pass: hit |
+| user CPU / max resident | | 63,613 s / 2.95 GB | 84,314 s / 2.92 GB |
+
+W56's per-call time is normal (2,298 to 2,549 s); the +2,500 s is the extra call. Its call 3 cut \|F\| by 2.5x (1.43e-5 to 5.75e-6) where W54's call 3 cut it 11x and W53's 22x; I have no cause.
+Own plans: 2,952 / 3,050 steps against 2,771 / 2,839 used (181 / 211 more), and own \|F\| equals the stored one to three or four digits. The plan error does not show at plan age 4 and 5 points (W51r's plan): the growth of 4x per point I used for the gate was on the stale plan.
+Step series, Delta-Delta0 (e-9) in point order W51..W56: -2.825649, -2.813812, -2.809386, -2.818000, -2.829105, -2.851684: rises to a maximum at W53, then falls; steps by lane B +16.26, -19.72, by lane A -4.19, -33.68 (e-12).
+Wall against W51 (7,033.5 s): W55 +12.4%.
+Late reading: my waiter for both ends (until_both.sh, 2,700 s) timed out at 23:05:47, so I read W55's end 37 min after it happened (22:28:32; no effect on the run, the point check needs both points).

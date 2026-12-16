@@ -178,3 +178,8 @@ Own plan steps W49 to W52: 2,735 2,725 2,771 2,839 (the check's own plan; the pi
 
 points.md: W53 record 5.101e-27, stored 5.101e-27 (1.000), own 5.101e-27 (forecast 5e-27, 5e-28 to 5e-25: hit), own plan steps 2,844 (used 2,771); W54 4.836e-27, 4.836e-27 (1.000), own 4.836e-27 (hit), own plan steps 2,897 (used 2,839).
 Gate 1e-20 passes; the run took 3 min 48 s (20:17:38 to 20:21:26). The stored and own plans give the same \|F\| to four digits although the own plan has 73 and 58 more steps.
+
+## W55/W56 per-point check scored, 23:17 UTC
+
+points.md rows: W55 stored 1.226e-27 (ratio 1.000), own 1.225e-27 (forecast 3e-26, 5e-27 to 1e-24: MISS below), own plan 2,952 steps (2,771 used); W56 8.937e-27 (1.000), own 8.936e-27 (hit), own plan 3,050 steps (2,839 used). Gate 1e-20 passes; run 23:12:59 to 23:16:49 (3 min 50 s), rc 0, no lane_stop.txt.
+Own \|F\| does not grow with plan age (the plan of R4 is 4 and 5 points old): the gate at 1e-20 is not approaching.
