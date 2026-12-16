@@ -27,6 +27,6 @@ Basis: the mixed Newton step at M 320 on the 22-node state D 3.01090625 took 1,9
 | control line of that compare | OK, P 0.99 | |
 | compare base_1 branch_fft, exit | 1, P 0.9 | |
 | bench wall, first start to last end | 2.6 h (1.8 to 4.3) | |
-| start | 02:50 (02:48 to 02:56) | |
-| end | 05:25 (04:40 to 07:10) | |
+| start | 03:15 (03:05 to 03:30); revised 02:22 UTC from 03:02 after W41/W42's call 2 also took 2,710 s and their ends moved to 03:10 to 03:11, before any bench run | |
+| end | 05:55 (05:10 to 07:40); revised with the start | |
 | lanes held (W41/W42 end to resume) | about 2.9 h | |

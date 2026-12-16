@@ -7,3 +7,5 @@ Order: t5 m388 (2026-12-16 00:42 UTC).
 - `build/`: the build of the PR into a new venv (`~/Source/venv-1295`, worktree `~/Source/choptuik-i1295`), as I1294-mm5 did for main 55e8acb2. `build/forecast.md` is written before the build starts.
 - `bench/`: the five bench runs and the two compares (written after the walk pair ends).
 - `forecast.md`: the bench forecast, written before the first run.
+
+bench/run_bench.sh runs the five runs and the two compares of m388 item 3 (stop rule: a run that fails or times out ends the bench). It was tested before use with stub interpreters: the stop rule fires when a run's python fails, and HP_FFT_DMAT is set for branch_fft's command only and unset for the others. The compare command was tested on synthetic steps: identical steps exit 0, one ulp apart exit 1, and its own control (one ulp on the largest entry) fires.

@@ -2458,3 +2458,60 @@ Forecast for the rows still open, written with call 2 about 5 min old:
 | waited | 0 s | 0 s |
 
 The Delta rows: W40's -3.279904e-9 plus the step. The steps of Delta - Delta0 (e-12) n36 to n41 were 32.28, 35.78, 38.67, 41.30, 40.51, 45.38; the point +45.7 holds the last step and the range covers a fall to 41 and a rise to 52. The bench starts when both end, so it starts about 03:02 against the 02:50 of its forecast.
+
+## W41 and W42 call 2 scored, revised ends, 02:22 UTC (W41 call 2 ended 02:21:01, W42 02:21:24), against the 01:36 forecast
+
+| Row | W41 (n42) forecast | actual | W42 (n43) forecast | actual |
+|---|---|---|---|---|
+| call 2 duration (01:35:52 / 01:36:09 to state 2) | 2,450 s (2,250 to 2,800) | 2,709 s, hit | same | 2,715 s, hit |
+| call 2 end | 02:16:40 (02:13 to 02:23) | 02:21:01, hit, 4.4 min after the point | 02:17:00 (02:13 to 02:23) | 02:21:24, hit, 4.4 min after the point |
+| call 2 end \|F\| | 2.7e-6 (1.6e-6 to 4e-6) | 2.19e-6, hit | same | 4.04e-6, MISS, 0.04e-6 above the range |
+| chord after call 2 | 0 taken, 1 rejected (P 0.6) | 1 taken, 1 rejected (the other outcome; the pilot goes to Newton call 4) | same | 0 taken, 1 rejected (Newton call 3 started 02:21:51, the last call) |
+
+Call durations on the venv-1294 pilot, W41 and W42 (s): call 1 2,770 and 2,748, call 2 2,709 and 2,715. On venv-1274, W33 to W38: call 1 2,271 to 2,283, call 2 2,246 to 2,272. The PR #1295 build (4 jobs) ran the whole of call 1 and the first 11.5 min (690 s) of call 2. The m381 build overlapped 1,620 s of W39/W40's call 1 and cost 43 to 55 s there, about 3% of the overlap. At that rate the build cost about 80 s of call 1 (2,770 s) and about 20 s of call 2, so it explains about 80 of call 1's 490 s and about 20 of call 2's 450 s excess. Call 2 spent 2,000 s with no build and still took 2,709 s, 19% above the venv-1274 runs. The engine of PR #1294 (venv-1294) is the likely cause, not separated from the machine's heavier load (the compile ran beside both lanes: 20 threads on 18 cores); the bench's base runs, which use venv-1294 alone, measure it as a time per step.
+
+Open rows revised for the engine's pace (the last call and the chord phase of W33 to W39 took 2,433 to 2,483 s; times 1.19 is 2,900 to 2,960 s):
+
+| Row | W41 (n42) | W42 (n43) |
+|---|---|---|
+| last Newton call | call 4, started about 02:22:15 | call 3, started 02:21:51 |
+| last Newton call end \|F\| | 5e-8 (6e-9 to 2e-7) (unchanged) | same |
+| final \|F\| | 1e-27 (3e-28 to 1e-26) (unchanged) | same |
+| end | 03:10:30 (03:02 to 03:20), replaces 03:01 | 03:11:20 (03:03 to 03:21), replaces 03:01 |
+| wall | 8,400 s (7,800 to 9,000), replaces 7,900 | 8,450 s (7,850 to 9,050) |
+| Delta - Delta0, diff, d6, walk check, waited | unchanged from the 01:36 table | unchanged |
+
+The bench starts after both have ended and I have pushed and reported them: about 03:15, replacing 03:02 (I1295-mm5/forecast.md revised below its table).
+
+## W41 and W42 ended, scored, 03:11 UTC (W41 ended 03:10:44, W42 03:10:59), against the 01:36 table as revised at 02:22
+
+| Row | W41 (n42) forecast | actual | W42 (n43) forecast | actual |
+|---|---|---|---|---|
+| last Newton call (W41 call 4, W42 call 3) duration | 2,433 to 2,483 s times 1.19 (about 2,900 s) with the chord phase | 2,724 s to its state, 4.5 min more with the chord phase | same | 2,721 s to its state |
+| last Newton call end \|F\| | 5e-8 (6e-9 to 2e-7) | 4.70e-8, hit | same | 8.96e-8, hit |
+| chord after the last call | not forecast | 10 taken, 0 rejected | not forecast | 13 taken, 0 rejected |
+| final \|F\| | 1e-27 (3e-28 to 1e-26) | 4.91e-27, hit | same | 7.81e-28, hit |
+| Delta - Delta0 | -3.2342e-9 (-3.2450 to -3.2230) | -3.234235e-9, hit; step +45.67e-12 vs +45.7 | -3.1862e-9 (-3.2020 to -3.1700) | -3.192566e-9, hit; step +41.67e-12 vs +48 |
+| diff to the lane's previous point | +91e-12 (+85 to +98) | +91.05e-12, hit | +94e-12 (+87 to +103) | +87.34e-12, hit at the lower edge |
+| d6 | 0 (+-3e-12) | -4.07e-12, MISS (1e-12 outside) | same | +7.93e-12, MISS (5e-12 outside) |
+| wall | 8,400 s (7,800 to 9,000), revised 02:22 | 8,489 s, hit | 8,450 s (7,850 to 9,050) | 8,476 s, hit |
+| end | 03:10:30 (03:02 to 03:20), revised 02:22 | 03:10:44, hit | 03:11:20 (03:03 to 03:21) | 03:10:59, hit |
+| walk check | yes (P 0.9) | yes, hit | yes (P 0.9) | yes, hit |
+| waited | 0 s | 0 s, hit | 0 s | 0 s, hit |
+
+Rows scored in this block: 18; misses: 2 (both d6). With the call 1 (2), call 2 (2) and state 0 (1) misses already scored above: 7 misses of 40 rows for W41/W42.
+
+Pace of the venv-1294 pilot, calls to their states (s): call 1 2,770 and 2,748, call 2 2,709 and 2,715, last call 2,724 and 2,721. The PR #1295 build ran during all of call 1 and the first 11.5 min of call 2, and its end left call 2's and the last call's durations unchanged to within 10 s (2,709/2,715 against 2,724/2,721). So the build cost at most about 40 s of call 1. Against W33 to W38 on venv-1274 (call 1 2,271 to 2,283 s, call 2 2,246 to 2,272 s, last call plus chord 2,433 to 2,483 s) the calls are 19% slower with the same pilot (d069412f), the same two lanes, the same threads and the same load. The one difference is the venv (hpkernel .so ef0caf8d against 2390544a). The cause is the engine of PR #1294 (multidouble 10.3.0 and its crates) unless something else on the machine changed; the bench measures a step on venv-1294 alone but has no venv-1274 arm. I ask t5 whether to add one (not run without release).
+
+Delta - Delta0 and its steps by point (e-12 steps; d6 e-12):
+
+| n | Delta - Delta0 (e-9) | step | d6 |
+|---|---|---|---|
+| 40 | -3.325285 | +40.51 | +1.94 |
+| 41 | -3.279904 | +45.38 | -0.17 |
+| 42 | -3.234235 | +45.67 | -4.07 |
+| 43 | -3.192566 | +41.67 | +7.93 |
+
+The two lanes' own steps (n38, n40, n42: +38.67, +40.51, +45.67; n39, n41, n43: +41.30, +45.38, +41.67) both rise then fall. d6 grows in size (2, 0.2, 4, 8e-12) but stays 6 to 25 times under the bar. The fresh-chart offset scatter is still a question.
+
+The next pair W43 (n44, lane B, D 3.0095625) and W44 (n45, lane A, D 3.00953125) starts after the bench. Forecast then, from the steps above: Delta - Delta0 n44 -3.1446e-9 (-3.1600 to -3.1280), step +48e-12 (+40 to +56); n45 -3.1036e-9 (-3.1200 to -3.0870), step +41e-12 (+33 to +50) (-3.192566e-9 plus 48e-12, then plus 41e-12; the 03:11 text had -3.1441 and -3.1033, an arithmetic slip, corrected in place); d6 within 1e-11 of 0 (wider than the +-3e-12 that missed); wall on venv-1294 8,480 s (8,000 to 9,100) with no other job; call 1, 2 and the last call each 2,720 s (2,600 to 2,900) alone with the other lane.
