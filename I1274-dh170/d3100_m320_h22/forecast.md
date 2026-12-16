@@ -66,3 +66,24 @@ Why the steps ran long (t5's question, 23:43 UTC): nothing else of mine ran in s
 | pivots smallest | 2.9e-5 (1e-5 to 6e-5) | 2.62e-5 | hit |
 | pivots largest | 1.3e3 (7e2 to 3e3) | 3.40e3 | miss, 2.6 times the point and above the range (2.89e-5 / 1.31e3 at D 3.0109375) |
 | sign, ln\|det\| | sign +0, nan as at D 3.0109375 | sign +0, nan | hit |
+
+## Scored: the end (read 13:50 UTC 16 Dec; the unit ended 13:50:07 UTC, rc 0)
+
+Result: lam 8.9177931589197778307, gamma 0.11213536602379899876, sigma 8.9176, 4 iterations to correction 6.674e-19 (tol 1e-15), max|M(lam) x| / max|x| 9.098e-24, wall 81,254 s (22:34:14), peak resident set 3.236 GB, cpu 763%.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| iterations to tol 1e-15 | 5 (4 to 6) | 4 (corrections 6.050e-5, 8.738e-11, 4.958e-15, 6.674e-19) | hit, at the low edge |
+| seconds per iteration | 210 (150 to 300) | 328.6, 269.9, 216.6, 213.2 (the first carries 6 evaluations, the second 5) | first misses the range, the last two hit |
+| lam | 8.9177 (8.9170 to 8.9190) | 8.9177931589 (sigma + 1.932e-4) | hit, 9.3e-5 above the point |
+| gamma = 1/lam | 0.112137 (0.11211 to 0.11215) | 0.1121353660 | hit, 1.6e-6 below the point |
+| max abs M(lam)x / max abs x | 3e-22 (1e-25 to 1e-15) | 9.098e-24 | inside, 33 times below the point |
+| lam(after) - lam(before Newton) | magnitude 1e-19 (1e-21 to 1e-17) | -3.066e-20 (the step moves lam by +3.066e-20; gamma +3.855e-22) | inside, 3 times below |
+| compare step seconds | | 217.3 | |
+| max resident set | 3.3 GB (3.0 to 4.2) | 3.236 GB | hit |
+| total wall | 53,000 s (40,000 to 70,000) | 81,254 | miss, 1.53 times the point and 1.16 times the top of the range; the Newton steps (26,809 s against 16,000) and the factor (53,115 against 36,000) are the whole miss |
+| exit code | 0 | 0 | hit |
+| end of the run | about 06:00 UTC 16 Dec (range 02:00 to 10:00) | 13:50 UTC 16 Dec | miss |
+
+Pass (t5): the control fired (2.832e-04), Newton |F| 4.404e-28 and 1.829e-27 are below 1e-26, the iterations reached 1e-15 within the 16-step cap (4). All three hold.
+Cost of 8 threads on 4 cores (hyper-threads), against the 4-thread alone runs of D 3.0109375 (5556 tilted steps; W29 has 5712): Newton step 13,311 and 13,498 s against 10,355 s (1.29 and 1.30; 1.25 on the work), factor 53,115 against 46,288 s (1.15), iterations 328.6 to 213.2 against 306.9 to 201.7 s (1.07 to 1.06).
