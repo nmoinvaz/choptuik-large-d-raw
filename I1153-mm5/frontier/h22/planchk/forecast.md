@@ -69,3 +69,32 @@ Lanes after the gate (t5 m397 item 3): resume on venv-1274 (write /Users/nathan/
 | own at most 1e-20 | | | yes hit | yes hit | yes hit |
 
 All three out stored within 10 (P 0.8): yes. All three own at most 1e-20 (P 0.7): yes. Run walls 13 to 15 s stored, 27 to 28 s own (forecast 14 s, 12 to 30): hit. Ten runs 2 min 55 s (forecast 3 min, 2.5 to 6): hit. The point forecasts of the out ratios (1.5, 3, 1.2) sat above the actual 1.000 in all five: I expected a few times of cross-kernel rounding and got none to four digits. The earlier basis in t5's m394 (the floor moves a few times across kernels) is not supported on the outward layout: W38-W40 were solved on venv-1274 and evaluated here on venv-1294 with the same |F|.
+
+## Per-point check (t5 m401), forecast written 08:45 UTC 2026-12-16 before the first run: W43 and W44 on venv-1274, 4 threads, nice 10, worktree 55e8acb2e
+
+`point_check.sh W...` (stored, then own; `--match out --sigma 7 --tilt --check_only`; controls above: plain rc 0 with no stop file, `PC_MUTATE=1` rc 3 with the stop file written to the test path, a missing own line rc 2 with none). This is the first time rii.py of 55e8acb2e runs on venv-1274's kernel; the bench's old_1 ran bench_step.py on it without a missing call.
+
+| Row | W43 | W44 |
+|---|---|---|
+| stored \|F\| / walk record (2.835e-27, 9.709e-27) | 1.000 (0.99 to 1.05): the same kernel as the solve | 1.000 (0.99 to 1.05) |
+| within factor 10 | P 0.97 | P 0.97 |
+| own-plan \|F\| | 3e-26 (8e-27 to 3e-25) | 3e-26 (8e-27 to 3e-25) |
+| own at most 1e-20 | P 0.97 | P 0.97 |
+| own_plan_steps (record, the pilot's) | 2545 | 2549 |
+| wall per run, stored / own | 20 s (14 to 60) / 40 s (28 to 100) | same |
+| rii.py runs on venv-1274 without an error | P 0.85 | |
+| W45/W46 call 1 lengthened by the four runs | under 1% (under 25 s), P 0.8 | |
+
+Own-plan step counts (the pilot's): 2545 for W43, 2549 for W44, against 2473 for W42, 2385 for W41; the stored plan has 2431. The own plan's step count is not printed by rii.py (the record's `own_plan_steps` is what goes in the report).
+
+### Scored 08:49 UTC (point_check.sh W43 W44, 08:45:20 to 08:49:20, all four runs rc 0, venv-1274, 4 threads, nice 10)
+
+| Row | W43 forecast | W43 actual | W44 forecast | W44 actual |
+|---|---|---|---|---|
+| stored \|F\| / record | 1.000 (0.99 to 1.05) | 2.835e-27 / 2.835e-27 = 1.000 hit | 1.000 (0.99 to 1.05) | 9.709e-27 / 9.709e-27 = 1.000 hit |
+| own-plan \|F\| | 3e-26 (8e-27 to 3e-25) | 1.321e-25 hit (4.4x above the point) | 3e-26 (8e-27 to 3e-25) | 2.588e-24 MISS (86x above the point, 8.6x above the range) |
+| own at most 1e-20 | P 0.97 | yes, by 5 orders hit | P 0.97 | yes, by 4 orders hit |
+| wall stored / own | 20 s (14 to 60) / 40 s (28 to 100) | 40.6 s hit / 77.8 s hit | same | 41.6 s hit / 80.0 s hit |
+| rii.py runs on venv-1274 | P 0.85 | yes hit | | yes hit |
+
+Own-plan |F| by point (own plan, fresh plan at tol 1e-32, hmax 0.05): W40 3.629e-26, W41 2.709e-26, W42 4.159e-26 (venv-1294, 6 threads), W43 1.321e-25, W44 2.588e-24 (venv-1274, 4 threads). The own_plan_steps of the record are 2382, 2385, 2473, 2545, 2549 against 2431 stored. W43 and W44 have the same plan length and differ by 20x in own |F|, so the plan length alone does not explain it. The kernel differs between W40-W42 and W43/W44 (and the thread count, 6 against 4); the own-plan |F| of W43/W44 on venv-1294 was not run. The stored |F| agrees with the record to four digits on both kernels. The wall of the four runs is 40 to 80 s at 4 threads under two 10-thread lanes (14 to 28 s at 6 threads on an idle machine); max resident 0.55 GB, user CPU 58.6 / 90.0 / 59.6 / 91.9 s.
