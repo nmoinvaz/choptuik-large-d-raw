@@ -25,3 +25,16 @@ t5's m393 asked for stored |F| within a factor of 2 of the walk record's final |
 | all three pass | P 0.94 | | |
 
 run_planchk.sh takes the factor from the PC_FACTOR variable; the chain script reads it from ~/Source/i1274-scratch/planchk_factor.txt (10). check_stored.py's control (--mutate multiplies the logged |F| by 10 times the factor) was tested with factors 2 and 5 on stubs; with factor 10 it is retested before the runs (chain test below).
+
+## Scored, 06:33 UTC (the stored runs; the own rows have no result)
+
+| Row | W40 | W41 | W42 |
+|---|---|---|---|
+| stored \|F\| / record, forecast | 3 (1.5 to 6) | 1.0 (0.5 to 2.5) | 1.2 (0.5 to 3) |
+| actual | 74.9 MISS | 179.0 MISS | 413.1 MISS |
+| passes the factor-10 check, forecast P 0.97 / 0.99 / 0.98 | no, MISS | no, MISS | no, MISS |
+| all three pass, forecast P 0.94 | no, MISS | | |
+| per run wall, forecast 60 s (30 to 400) | 14 s MISS (low) | 14 s MISS (low) | 13 s MISS (low) |
+| own rows | not run | not run | not run |
+
+The forecast's premise (a state's stored-plan |F| sits within a few times of its walk record) failed by a factor of 10 to 40 beyond its upper range. I wrote 0.94 for all three passing and had no hypothesis for this growth.

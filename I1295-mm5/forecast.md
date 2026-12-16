@@ -112,3 +112,21 @@ branch_fft (`HP_FFT_DMAT=1`, venv-1295, d1d5147d9): t_call 1,831.5 s, t_jac 1,81
 | bench end | 05:55 (05:10 to 07:40) | 06:00:17 | yes |
 | per-run load wall | 40 s (20 to 120) | 13 to 16 s in all six | MISS (low), all six |
 | peak memory (max resident) | 2.5 GB (1.2 to 8) | 1.84 to 1.88 GB in all six | yes |
+
+## old_1 scored, 06:32 UTC (run 06:00:18 to 06:31:30, rc 0, venv-1274, bench_step.py of main, commit 55e8acb2e of the worktree)
+
+old_1: |F| 3.271e-27 -> 2.256e-27; call 1,842.2 s, Jacobian 1,827.8 s, LU 0.7 s; real 1,873 s, user 11,031 s, max resident 1.83 GB. The old kernel ran the script as it is (no missing call). Its bits are not compared (the crates differ); its |F| after is 2.256e-27 against 8.491e-28 of the new kernels.
+
+| Row | Forecast | Actual | Hit |
+|---|---|---|---|
+| old_1 runs | P 0.8 | rc 0 | yes |
+| old_1 t_call / mean(base_1, base_2) (1,930.6 s) | 0.85 (0.70 to 1.02) | 0.954 | yes (in range, above the point) |
+| old_1 at least 10% below that mean (limit 1,737.5 s) | P 0.55 | no, 1,842.2 s | no: the rule gives venv-1294 |
+| old_1 t_jac / base t_jac | 0.85 (0.65 to 1.05) | 0.954 | yes |
+| old_1 t_lu / base t_lu | 1.0 (0.8 to 1.2) | 1.00 | yes |
+| old_1 \|F\| before | 3e-27 (1e-27 to 1e-26) | 3.271e-27 | yes |
+| old_1 \|F\| after | 1e-27 (1e-29 to 1e-25) | 2.256e-27 | yes |
+| old_1 peak memory | 2.5 GB (1.2 to 8) | 1.83 GB | yes |
+| old_1 start | about 05:57 (05:15 to 07:45) | 06:00:18 | yes |
+
+venv-1294 over venv-1274 is 1.048 at 6 threads here (1,930.6 s / 1,842.2 s), against the 1.19 of the walk calls at 10 threads and the Newton calls with the Jacobian, chord and gate. The branch over venv-1274 is 1.151.
