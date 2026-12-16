@@ -98,3 +98,35 @@ Own-plan step counts (the pilot's): 2545 for W43, 2549 for W44, against 2473 for
 | rii.py runs on venv-1274 | P 0.85 | yes hit | | yes hit |
 
 Own-plan |F| by point (own plan, fresh plan at tol 1e-32, hmax 0.05): W40 3.629e-26, W41 2.709e-26, W42 4.159e-26 (venv-1294, 6 threads), W43 1.321e-25, W44 2.588e-24 (venv-1274, 4 threads). The own_plan_steps of the record are 2382, 2385, 2473, 2545, 2549 against 2431 stored. W43 and W44 have the same plan length and differ by 20x in own |F|, so the plan length alone does not explain it. The kernel differs between W40-W42 and W43/W44 (and the thread count, 6 against 4); the own-plan |F| of W43/W44 on venv-1294 was not run. The stored |F| agrees with the record to four digits on both kernels. The wall of the four runs is 40 to 80 s at 4 threads under two 10-thread lanes (14 to 28 s at 6 threads on an idle machine); max resident 0.55 GB, user CPU 58.6 / 90.0 / 59.6 / 91.9 s.
+
+## W43/W44 own-plan check on venv-1294 (t5 m402), forecast written 08:50 UTC 2026-12-16 before the runs
+
+Question: is the 20x of own |F| between W43 (1.321e-25) and W44 (2.588e-24) on venv-1274 the states' or the kernel's? Same command as point_check.sh own (`--match out --plan own --check_only --sigma 7 --tilt --threads 4`, nice 10, worktree 55e8acb2e), on venv-1294. t5's reading (untested): the fresh plan's |F| is the stored valley plan's discretization error and grows as D falls. Plans: the planner is hp's `model::plan_path`, in the kernel, so a kernel with another planner version could give another plan.
+
+| Hypothesis | Prediction on venv-1294 | P |
+|---|---|---|
+| the states' (the discretization error of the plan; the kernel only rounds) | W43 within 3x of 1.321e-25 and W44 within 3x of 2.588e-24 | 0.6 |
+| the kernel's (a different plan or arithmetic) | both near the W40-W42 level, 3e-26 to 5e-26 | 0.3 |
+| neither | anything else | 0.1 |
+
+Point forecasts: W43 1.3e-25 (3e-26 to 5e-25), W44 2.6e-24 (3e-26 to 1e-23). Wall per run 80 s (50 to 150) under the two lanes; max resident 0.56 GB. The venv-1294 runs write no stop file (the gate is the lanes' venv-1274 check); they are measurements.
+
+### Scored 08:53 UTC (own_v1294.sh W43 W44, 08:50:45 to 08:53:20, both rc 0)
+
+| Point | own \|F\| venv-1274 (point_check.sh) | own \|F\| venv-1294 | ratio |
+|---|---|---|---|
+| W43 | 1.321e-25 | 1.321e-25 | 1.000 |
+| W44 | 2.588e-24 | 2.588e-24 | 1.000 |
+
+The two kernels agree to four digits on the fresh plan, so the 20x between W43 and W44 belongs to the states (t5's reading: the plan's discretization error), not to the kernel. Hypothesis "the states'" (P 0.6, within 3x): hit, W43 and W44 point forecasts (1.3e-25, 2.6e-24) hit to the digit; hypothesis "the kernel's" (P 0.3): not supported. The ranges were wide because I had no basis for the exact agreement. Walls 78.5 and 76.9 s at 4 threads under the lanes, max resident 0.55 GB, user CPU 88.8 and 87.4 s.
+
+### Own |F| trend and forecast for W45/W46, written 08:53 UTC before their point checks
+
+Steps of log10(own |F|) per point: W41 -0.13, W42 +0.19, W43 +0.50, W44 +1.29 (x0.74, x1.5, x3.2, x19.6): accelerating. t5's reading (growth as D falls, as the half-node rows' 6e-20 at D 3.018 to 6.4e-7 at D 3.011) predicts a faster rise. Gate 1e-20 from 2.588e-24 needs a factor of 3,900: 3 points at x16, 4 at x8, 8 at x3.
+
+| Row | W45 (n46, D 3.0095) | W46 (n47, D 3.00946875) |
+|---|---|---|
+| own \|F\| | 5e-23 (3e-24 to 3e-21), about x20 | 5e-22 (3e-23 to 1e-19), about x10 over W45 |
+| own above 1e-20 (stop file written) | P 0.03 | P 0.12 |
+| stored ratio to record within 10 | P 0.97 | P 0.97 |
+| own gate first fires at | W47 P 0.15, W48 P 0.25, W49 P 0.2, W50 or later P 0.3 | (W45/W46 not above 1e-20: P 0.85) |
