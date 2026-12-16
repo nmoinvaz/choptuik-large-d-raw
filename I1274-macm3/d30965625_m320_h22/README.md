@@ -42,3 +42,31 @@ At a stop: F1/F2 from the log, 3 times or more means a restart from the step-2 s
 The checks differ from the forecast (t5's reading, m392): stored differs from plain because W40 was walked from a build that keeps W38's chart and plan, so its stored plan is W38's, not the plan `rii.py` makes for W40
 (W5 and W2 were solved on their own plans). The low plain |F| (4.7e-26 against a forecast of 1e-25 to 2e-24) is unexplained: t5's forecast came from dh610's and dh370's states, and my W5's 3.3e-26 was the better guide.
 Both are forecast misses. They stop nothing.
+
+## Result (written 2026-12-16 17:26 UTC; the main run ran 2026-12-16 02:06:11 to 17:21:17 UTC, from `time -l`'s 54906.07 s)
+
+| quantity | value |
+|---|---|
+| lam | 8.975075132762560620630454 |
+| gamma = 1/lam | 0.1114196800815188696301813 |
+| max abs M(lam)x / max abs x | 2.667e-24 (iteration's own chart) |
+| secant steps | 3: lam changes +1.513e-05, -3.715e-10, +1.138e-15; last correction 2.416e-18; 296.4, 244.5, 195.9 s |
+| Newton steps (`--newton 2`) | |F| 6.636e-26 -> 1.876e-28 -> 8.226e-28, 6008 and 6085 s; the gate (step 2 above 1e-26) did not fire |
+| lam(after) - lam(before Newton) | +9.567e-21 (gamma -1.188e-22); the compare iteration took 1 step |
+| factor | 41810.9 s, ln det nan (sign 0), pivots 2.447e-05 to 4.403e+03 |
+| checks (own plan, stored, control) | 4.711e-26 (38 s), 6.636e-26 (20 s), 3.377e-04 (19 s) |
+| main run | 54906 s wall, max resident set 3.866 GB, peak footprint 3.017 GB |
+
+The two quoted differences are not error bars. The compare's change in lam, +9.6e-21, is how far lam moves when the same iteration is run at the state before the two Newton steps: a sensitivity to the state's polish.
+The residual is the iteration's own check in its own chart, not an enclosure. The digits of lam beyond about 1e-20 are not claimed.
+
+Factor against my D 3.01075 factor (W5, `../d3107500_m320_h22/`, 40,878.4 s): 41810.9 s, 1.023 times, on venv-1294 here and venv-1274 there (the single-process kernel measure t5 asked for in m399).
+The Newton steps took 1.44 and 1.39 times W5's; no cause found (forecast.md, "The misses").
+Stored check: 6.636e-26 equals mm5's `planchk/W40_stored.log` (raw 92e2a51cad); the walk's own record on the outward match is 8.859e-28, 75 times lower (t5's m403).
+The run was not restarted and nothing was changed in it after the gate swap of 02:07:41 UTC.
+
+Sampler (`sampler.sh`, every 10 min from 05:29 UTC until pid 2702 was gone at 17:22:27 UTC, `sampler_factor.txt`, 71 entries; single samples at 03:48 and 05:28 UTC in `sample_step2_0348.txt` and `sample_step2end_0528.txt`): the run alone at 492 to 534% CPU (second `top` sample), load average 4.5 to 8.3,
+the next process at 8.7 to 12.2%. `ps` lifetime CPU at the end 596%. No other heavy process was seen.
+
+Raw state: `nh30965625h22w_D3.009656_M320_newton.npz` is the state after Newton step 2 (`--save`, overwritten after each step). Exit code not logged.
+Files: `chain.sh`, `rule.py`, `score.py`, `newton_gate.py` (= `newton_gate_final.py`), `newton_gate_orig.py`, `gate_test/`, `checks.log`, `chk_*.log`, `probe_stop.txt` (the run's start, swap and end lines), `rii_m320_block` (JSON rows), `rii_m320_block.log`.
