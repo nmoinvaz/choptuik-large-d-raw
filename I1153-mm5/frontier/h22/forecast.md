@@ -2530,3 +2530,34 @@ Both lanes run `pjo_d.sh` on /Users/nathan/Source/venv-1274 (lane_venv.txt), the
 | start after the build step | about 2 min | about 2 min |
 
 The venv-1274 calls were 2,246-2,283 s and the walls 7,044-7,122 s (W33-W40); on venv-1294 W41/W42 took calls of 2,709-2,770 s and walls of 8,489 and 8,475 s (wall ratio 1.198). If W43/W44 on venv-1274 come back near 2,270 s, the slowdown of W41/W42 was the kernel at 10 threads and two lanes (the bench's 4.8% at 6 threads in one process did not show it); if they stay near 2,700 s, the cause is not the kernel.
+
+## W43/W44 scored, 08:39 UTC 2026-12-16 (venv-1274, pilots 06:41:15 to 08:37:49 / 08:37:39, walk checks 08:37:49 / 08:38:09)
+
+| Row | W43 forecast | W43 actual | W44 forecast | W44 actual |
+|---|---|---|---|---|
+| Delta - Delta0 | -3.1446e-9 (-3.1600 to -3.1280) | -3.139303e-9 hit | -3.1036e-9 (-3.1200 to -3.0870) | -3.095511e-9 hit |
+| step from the point before | +48e-12 (+40 to +56) | +53.26e-12 hit | +41e-12 (+33 to +50) | +43.79e-12 hit |
+| d6 within 1e-11 of 0 | | -8.205e-12 hit (inside by 18%) | | +3.548e-12 hit |
+| each Newton call | 2,270 s (2,200 to 2,400) | 2,266, 2,218, 2,228 hit | 2,270 s (2,200 to 2,400) | 2,263, 2,238, 2,186 (last call 14 s under the range: miss) |
+| calls within 5% of 2,246 to 2,283 s (P 0.85) | | yes hit | | yes hit |
+| wall | 7,100 s (6,950 to 7,500) | 6,993.6 s hit | 7,100 s (6,950 to 7,500) | 6,983.9 s hit |
+| final \|F\| | 1e-27 (3e-28 to 1e-26) | 2.84e-27 hit | same | 9.71e-27 hit (at the upper edge) |
+| walk check yes (P 0.9) | | yes hit | | yes hit |
+| pilot start after the build step, "about 2 min" | | 48 s: miss (the builds said BUILD no at B1, as on W37-W42, and the copy start follows at once) | | 48 s: miss |
+
+Newton calls on venv-1274, from the logs: W43 2,266 / 2,218 / 2,228 s; W44 2,263 / 2,238 / 2,186 s (W44's third call is labeled call 4 because its chord 0 after call 2 was taken, 2.84e-6 to 1.38e-6, 1 taken and 1 rejected). Against W37-W40's 2,246 to 2,326 s the six calls are on average 1% lower (mean 2,233 s). W41/W42 on venv-1294 had 2,709 to 2,770 s. Walls 6,993.6 and 6,983.9 s (mean 6,989 s) against W33-W40's mean 7,082 s (-1.3%) and W41/W42's mean 8,482 s (-17.6%). The 19% of W41/W42 is the kernel (venv-1294) at 10 threads with two lanes: it is gone on venv-1274 under the same load. User CPU 58,462 and 58,502 s, sys 110 and 109 s, maximum resident set 2.91 and 2.93 GB (record peak_rss_mb 2,777 and 2,790).
+
+## W45/W46 forecast, written 08:39 UTC 2026-12-16 AFTER their pilots started (disclosed): before any of their calls ended
+
+The lanes continued on their own after W43/W44 (no stop file, no stop order at W44): lane B started W45 (n46, D 3.0095) at 08:38:33 and lane A W46 (n47, D 3.00946875) at 08:38:55, both from the copy start (BUILD no at B1 as before), venv-1274, 10 threads, nice 10. The forecast below was written about a minute after the starts, from the series of Delta - Delta0 steps in probe_stop.txt (n33 to n45: +20.7, +23.7, +28.3, +32.3, +35.8, +38.7, +41.3, +40.5, +45.4, +45.7, +41.7, +53.3, +43.8, in e-12; d6 alternates in sign with a growing amplitude: +0.5, -1.8, +1.9, -0.2, -4.1, +7.9, -8.2, +3.5, in e-12).
+
+| Row | W45 (n46) | W46 (n47) |
+|---|---|---|
+| Delta - Delta0 | -3.0485e-9 (-3.0575 to -3.0395) | -3.0005e-9 (-3.0180 to -2.9830) |
+| step from the point before | +47e-12 (+38 to +56) | +48e-12 (+38 to +58) |
+| d6 | within 1.2e-11 of 0 (P 0.85), sign + if the alternation goes on | within 1.2e-11 of 0, sign - if it goes on |
+| walk check yes | P 0.9 | P 0.9 |
+| each Newton call | 2,240 s (2,150 to 2,350) | 2,240 s (2,150 to 2,350) |
+| wall | 7,000 s (6,900 to 7,300), ends about 10:35 | 7,000 s (6,900 to 7,300), ends about 10:36 |
+| final \|F\| | 3e-27 (3e-28 to 1e-26) | 3e-27 (3e-28 to 1e-26) |
+| first call ends | about 09:16 | about 09:16 |
