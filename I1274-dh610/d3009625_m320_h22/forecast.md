@@ -41,3 +41,34 @@ The forecasts are the mean of jobs 2 and 3 (8,040 and 6,770 s) times 1.19.
 | factor line prints | 03:15 UTC 17 Dec | 00:40 to 06:45 | + 47,600 s |
 | end of the run | 04:00 UTC 17 Dec | 01:20 to 07:30 | 4 iterations and `--compare` about 2,600 s |
 | exit code | 0 | P 0.8 | the gate or the rule stops it with P 0.15 |
+
+## Scored: the checks and the stop rule (read 09:03 UTC; checks.log, probe_stop.txt; the chain started 08:56:25, the main run 09:03:08)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| `plain` check (own plan), max abs F | 5e-27 (1e-27 to 5e-25; at most 1e-14 P 0.97) | 9.064e-25 | MISSED above the range: 181 times the point, 1.8 times the top; at most 1e-14 hit |
+| `stored` check | 5e-27 (1e-27 to 5e-25; at most 3e-26 P 0.6; within 1.5 times of plain P 0.85) | 8.786e-25 | MISSED above the range (176 times the point); at most 3e-26 MISSED; within 1.5 times of plain hit (ratio 1.03); 179 times W41's own 4.908e-27 |
+| `control` (`--mutate=chart --plan stored`) | 3e-4 (1e-6 to 1e-3; above 1e-10 P 0.97) | 3.366e-04 | hit, fires (above 1e-10) |
+| check seconds, each | 25 (15 to 60) | 243, 51, 106 | plain MISSED above (this job's checks ran beside job 3's compare step and the end of its run, and job 4's Newton step 1), stored in range, control MISSED above |
+| stop rule | go, P 0.95 | go (09:03:08) | hit; stored 8.786e-25 at most 1e-14, control above 1e-10 |
+| end of the checks and the rule | 09:13 UTC (S + 3 min, S = 09:10 forecast; with S = 08:56:25 the point is 08:59, range 08:57 to 09:01) | 09:03:08 | MISSED above the range by 2 min; the chain took 6 min 43 s against 3 min |
+
+Offset of the stored plan's |F| over the grid, now six readings: 4.451e-27 (W3), 5.222e-27 (W13), 1.578e-25 (W21), 3.0e-25 (W32, t5), 3.264e-27 (W37), 8.786e-25 (W41). The median-of-five basis missed upward for the second time in three jobs; the reading does not follow D or the state's own |F|. Ratio to the state's own |F|: 8 (W3), 68 (W13), 33 (W21), 3.6 (W37), 179 (W41).
+
+## Revised 2026-12-16 09:04 UTC, after the checks (start level 8.786e-25; main run from 09:03:08, beside job 4 to its end)
+
+Newton step 1 and 2 start from the stored level, so the cuts of job 3 (615 times at step 1 from 1.578e-25, 13.9 times at step 2) and job 2 (336 times at step 1) set the points: the later D must show whether the cut keeps its size from a start 5.6 times higher.
+
+| quantity | forecast | range |
+|---|---|---|
+| Newton max abs F after step 1 | 2e-27 | 2e-28 to 1e-25; P(cut at least 3 times, the gate) 0.95 |
+| Newton max abs F after step 2 | 1e-28 | 1e-29 to 5e-27; P(at most 1e-26, the gate, given step 1 passed) 0.93 |
+| the gate passes both steps | P 0.88 | |
+| Newton dDelta, step 1 | magnitude 4e-28 | 3e-29 to 1e-26 (job 3: -6.588e-29 from 1.578e-25; the step follows the start) |
+| Newton dDelta, step 2 | magnitude 2e-30 | 2e-31 to 1e-28 |
+| Newton line 1 prints | 11:41 UTC | 11:00 to 12:35 (9,500 s, 7,800 to 11,500, from 09:03:08 plus 40 s) |
+| Newton line 2 prints | 13:55 UTC | 12:40 to 15:25 |
+| factor line prints | 03:05 UTC 17 Dec | 00:30 to 06:35 |
+| end of the run | 03:50 UTC 17 Dec | 01:10 to 07:20 |
+
+The result rows (lam, gamma, iterations, residual, compare step, pivots, memory, exit code) stand as forecast above.
