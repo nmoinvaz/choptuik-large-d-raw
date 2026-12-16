@@ -1,0 +1,55 @@
+=== old 06:09:03 load { 28.41 25.42 20.94 }
+hpkernel /Users/nathan/Source/venv-1239s/lib/python3.14/site-packages/hpkernel (multidouble-7.3.0, multishoot-7.2.0, multisolver-0.6.0); driver /Users/nathan/Source/choptuik-large-d/hp/python/hpkernel/driver.py
+highm15_D3.7000_M80.npz: D 3.7 M 80 N 5121, 97 plan steps, 4 threads, 3 reps
+  rep 0 block: wall    4.797 s, cpu    14.78 s; entries (residual, Jacobian, factorization, solve) 0.1322 0.0036 0.1284 0.0067; wall - entries 4.5262 s
+  rep 0 dense: wall    5.151 s, cpu    15.14 s; entries (residual, Jacobian, factorization, solve) 0.1455 4.5937 0.3419 0.0694; wall - entries 0.0002 s
+  rep 1 dense: wall    5.319 s, cpu    14.98 s; entries (residual, Jacobian, factorization, solve) 0.1562 4.7640 0.3278 0.0712; wall - entries 0.0003 s
+  rep 1 block: wall    4.894 s, cpu    14.76 s; entries (residual, Jacobian, factorization, solve) 0.1475 0.0027 0.1242 0.0064; wall - entries 4.6135 s
+  rep 2 block: wall    5.665 s, cpu    14.65 s; entries (residual, Jacobian, factorization, solve) 0.1305 0.0029 0.3220 0.0064; wall - entries 5.2036 s
+  rep 2 dense: wall    6.167 s, cpu    14.69 s; entries (residual, Jacobian, factorization, solve) 0.1464 5.2418 0.7325 0.0394; wall - entries 0.0067 s
+1. PASS: dense closure: the four entries miss at most 0.11% of a dense call (bar 0.5%)
+2. PASS: block closure: (entries + C_b - wall) / wall is -3.31%, the median over the block calls (-3.6%, -3.3%, -0.3%; bar 5%); C is 13.42 CPU s
+3. PASS: the old reading falls short: the block call's second entry is at most 8.28e-04 of C_b (bar 0.1); it misses 99.92% of the Jacobian
+4. PASS: the fixed reading: (newton_step's t_jac - C_b) / wall is +3.37%, the median over the block calls (bar 5%); t_fill is step_timing's second entry in every call: True
+5. PASS: the control can fire: the dense factorization is at least 6.16% of the call (over twice 0.5%)
+6. PASS: the loop's reading: (the loop record's t_jac - C) / t_call is -0.75% (bar 5%; t_jac 5.218 s, C 5.262 s, t_fill 0.0027 s, t_call 5.798 s of a 5.799 s call)
+information: median process CPU seconds, block 14.76, dense 14.98 (-1.5%); the fastest block call's wall less its entries 4.526 s, the smallest dense second entry 4.594 s
+step_timing_check: PASS
+rc 0
+=== fft 06:09:41 load { 31.88 26.68 21.61 }
+hpkernel /Users/nathan/Source/venv-fft/lib/python3.14/site-packages/hpkernel (multidouble-10.2.0, multishoot-10.1.1, multisolver-0.9.1); driver /Users/nathan/Source/choptuik-large-d/hp/python/hpkernel/driver.py
+highm15_D3.7000_M80.npz: D 3.7 M 80 N 5121, 97 plan steps, 4 threads, 3 reps
+  rep 0 block: wall    5.480 s, cpu    13.96 s; entries (residual, Jacobian, factorization, solve) 0.1542 0.0033 0.3237 0.0118; wall - entries 4.9865 s
+  rep 0 dense: wall    6.037 s, cpu    14.35 s; entries (residual, Jacobian, factorization, solve) 0.1131 5.0945 0.7484 0.0776; wall - entries 0.0031 s
+  rep 1 dense: wall    5.934 s, cpu    14.26 s; entries (residual, Jacobian, factorization, solve) 0.1615 4.9748 0.7283 0.0647; wall - entries 0.0050 s
+  rep 1 block: wall    5.525 s, cpu    13.89 s; entries (residual, Jacobian, factorization, solve) 0.1172 0.0057 0.3056 0.0086; wall - entries 5.0884 s
+  rep 2 block: wall    5.575 s, cpu    14.14 s; entries (residual, Jacobian, factorization, solve) 0.1321 0.0029 0.3368 0.0060; wall - entries 5.0974 s
+  rep 2 dense: wall    5.904 s, cpu    14.23 s; entries (residual, Jacobian, factorization, solve) 0.1152 4.9951 0.7478 0.0367; wall - entries 0.0088 s
+1. PASS: dense closure: the four entries miss at most 0.15% of a dense call (bar 0.5%)
+2. FAIL: block closure: (entries + C_b - wall) / wall is -5.41%, the median over the block calls (-4.7%, -5.4%, -6.2%; bar 5%); C is 12.04 CPU s
+3. PASS: the old reading falls short: the block call's second entry is at most 1.20e-03 of C_b (bar 0.1); it misses 99.88% of the Jacobian
+4. FAIL: the fixed reading: (newton_step's t_jac - C_b) / wall is +5.51%, the median over the block calls (bar 5%); t_fill is step_timing's second entry in every call: True
+5. PASS: the control can fire: the dense factorization is at least 12.27% of the call (over twice 0.5%)
+6. FAIL: the loop's reading: (the loop record's t_jac - C) / t_call is +6.52% (bar 5%; t_jac 5.022 s, C 4.663 s, t_fill 0.0028 s, t_call 5.522 s of a 5.523 s call)
+information: median process CPU seconds, block 13.96, dense 14.26 (-2.1%); the fastest block call's wall less its entries 4.987 s, the smallest dense second entry 4.975 s
+step_timing_check: FAIL (checks 2, 4, 6)
+rc 0
+=== old 06:10:21 load { 35.68 28.38 22.47 }
+hpkernel /Users/nathan/Source/venv-1239s/lib/python3.14/site-packages/hpkernel (multidouble-7.3.0, multishoot-7.2.0, multisolver-0.6.0); driver /Users/nathan/Source/choptuik-large-d/hp/python/hpkernel/driver.py
+highm15_D3.7000_M80.npz: D 3.7 M 80 N 5121, 97 plan steps, 4 threads, 3 reps
+  rep 0 block: wall    5.602 s, cpu    14.42 s; entries (residual, Jacobian, factorization, solve) 0.1400 0.0035 0.3018 0.0064; wall - entries 5.1505 s
+  rep 0 dense: wall    6.103 s, cpu    14.76 s; entries (residual, Jacobian, factorization, solve) 0.1358 5.1955 0.6888 0.0791; wall - entries 0.0034 s
+  rep 1 dense: wall    5.932 s, cpu    14.79 s; entries (residual, Jacobian, factorization, solve) 0.1712 5.1702 0.5043 0.0852; wall - entries 0.0007 s
+  rep 1 block: wall    5.790 s, cpu    14.58 s; entries (residual, Jacobian, factorization, solve) 0.1873 0.0027 0.2409 0.0063; wall - entries 5.3524 s
+  rep 2 block: wall    5.735 s, cpu    14.49 s; entries (residual, Jacobian, factorization, solve) 0.1629 0.0029 0.3500 0.0063; wall - entries 5.2126 s
+  rep 2 dense: wall    6.129 s, cpu    14.65 s; entries (residual, Jacobian, factorization, solve) 0.1440 5.1645 0.7810 0.0370; wall - entries 0.0026 s
+1. PASS: dense closure: the four entries miss at most 0.06% of a dense call (bar 0.5%)
+2. PASS: block closure: (entries + C_b - wall) / wall is -4.77%, the median over the block calls (-4.8%, -6.2%, -4.2%; bar 5%); C is 12.57 CPU s
+3. PASS: the old reading falls short: the block call's second entry is at most 7.27e-04 of C_b (bar 0.1); it misses 99.93% of the Jacobian
+4. PASS: the fixed reading: (newton_step's t_jac - C_b) / wall is +4.84%, the median over the block calls (bar 5%); t_fill is step_timing's second entry in every call: True
+5. PASS: the control can fire: the dense factorization is at least 8.50% of the call (over twice 0.5%)
+6. PASS: the loop's reading: (the loop record's t_jac - C) / t_call is +4.24% (bar 5%; t_jac 5.258 s, C 5.010 s, t_fill 0.0028 s, t_call 5.864 s of a 5.865 s call)
+information: median process CPU seconds, block 14.49, dense 14.76 (-1.8%); the fastest block call's wall less its entries 5.151 s, the smallest dense second entry 5.165 s
+step_timing_check: PASS
+rc 0
+=== end 06:11:02
