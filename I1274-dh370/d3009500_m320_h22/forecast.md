@@ -1,0 +1,30 @@
+# Forecast: gamma at D 3.0095, M 320, 22-node state W45 (written 2026-12-16 before any check line)
+
+Basis: my run at D 3.00959375 (`../d30959375_m320_h22/`, same recipe and build, main 55e8acb2, alone on the machine for the checks, Newton steps and factor): checks plain 1.585e-25, stored 3.227e-25, control 3.280e-4, Newton 7889 and 7891 s (1.386 s per plan step, 5691 plan steps), |F| 2.136e-28 then 1.898e-27 (step 2 rose), factor 34,659 s, pivots 2.41e-5..4.05e3, 3 iterations (437, 364, 297 s; two outside single-thread processes ran beside them), residual 2.9e-25, lam 8.9856775639, wall 51,931 s, 3.32 GB. Before it, D 3.00990625 (main 937cee01c): stored 3.030e-25, Newton 7844 and 7887 s, |F| 6.8e-28 then 2.5e-28, factor 34,306 s, 4 iterations, lam 8.9332455839.
+The stored check is the valley-layout offset, not the walk's final |F| (t5 m403): mm5's planchk (raw 92e2a51cad) gives W38 7.6e-25, W41 8.8e-25, W42 3.2e-25 (mine 3.227e-25), not monotone in D; W45 is not in that set. W45's own final |F| is 1.947e-27 (W42's 7.8e-28).
+Rate: sigma 9.00169 is t5's quadratic; mine through the lowest 3 or 4 of my rows gives 9.001692. The fit's misses on lam: 9e-5, 1e-5, 7.6e-6 at the last three D. The step from W42 is 3.1e-4 in D (3.00959375 to 3.0095), the shortest so far, so I expect the miss at 1e-5 or less.
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| `plain` check, max abs F | 3e-25 | 1e-26 to 5e-24 | own plan: 1.585e-25 at W42, 3.03e-25 at W32 |
+| `stored` check | 4e-25 | 3e-26 to 5e-24 | 3.0e-25, 3.2e-25 at W32, W42; planchk's 7.6e-25 to 8.8e-25 at W38, W41 |
+| `control` | 3.3e-4 | 1e-5 to 1e-3 | 3.28e-4 at W42, 3.12e-4 at W32 |
+| check seconds, each | 30 | 15 to 90 | 39, 20, 20 s at W42 |
+| stop rule | go, P 0.95 | | |
+| Newton max abs F after step 1 | 4e-28 | 1e-28 to 3e-26 | 2.1e-28 (W42), 6.8e-28 (W32) |
+| Newton max abs F after step 2 | 1e-27 | 1e-28 to 1e-26; P(gate: at most 1e-26) 0.85 | 1.9e-27 (W42, rose), 2.5e-28 (W32), 2.1e-27 (W4, rose) |
+| Newton seconds per step | 7,900 | 6,800 to 9,500 | 7889 and 7891 s at W42 on this build, alone; more if outside load returns |
+| factor seconds | 34,500 | 27,000 to 42,000 | 34,659 s (W42), 34,306 s (W32) |
+| smallest / largest pivot | 2.5e-5 / 4e3 | 1e-6 to 1e-4 / 5e2 to 1e8 | 2.41e-5 / 4.05e3 (W42), 2.58e-5 / 3.82e3 (W32) |
+| sign of M(sigma) | +0 | | W42, W32, W4 |
+| lam | 9.00169 | 9.0014 to 9.0022 | sigma 9.00169; fit misses 7.6e-6 to 9e-5 |
+| gamma = 1/lam | 0.111090 | 0.111084 to 0.111094 | |
+| iterations to tol 1e-15 | 3 | 3 to 5 | W42: 3 with sigma 7.6e-6 below lam; W32: 4 with 4.6e-5 |
+| seconds per iteration | 260 | 170 to 450 | W42: 437, 364, 297 under outside load; W32: 267, 220, 176, 176 alone |
+| max abs M(lam)x / max abs x | 3e-26 | 1e-27 to 1e-15 | 2.9e-25 (W42), 6.7e-27 (W32) |
+| lam(after Newton) - lam(before), magnitude | 3e-22 | 1e-24 to 1e-17 | 6.0e-22 (W42), 2.3e-23 (W32) |
+| max resident set | 3.3 GB | 2.6 to 4.2 | 3.32 GB (W42), 3.29 GB (W32) |
+| whole run | 51,500 s (14.3 h) | 42,000 to 64,000 | 51,931 s (W42) |
+| exit code | 0 | P 0.9 | |
+
+Timeline from a start at about 22:55 UTC: Newton step 1 about 01:07 UTC 12-17, step 2 about 03:19, factor end about 12:55, run end about 13:20.
