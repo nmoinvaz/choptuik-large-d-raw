@@ -43,3 +43,13 @@ Newton step 1 is due about 10:35 UTC (8,300 s after 08:22), step 2 about 12:55 U
 ## t5's note on the stored check (hc m403, 2026-12-16)
 
 The stored |F| sits above the walk's own final |F| because rii.py evaluates the state on the inward layout from the valley node, while the walk solved it on the outward layout (match_node None); the two agree only to the stored plan's difference of discretization. mm5 measured W37-W44 (raw 92e2a51cad, `I1153-mm5/frontier/h22/planchk`): with `--match out` the stored |F| equals the walk record to four digits; with the valley match it is 3.6x to 413x the record, not monotone in D (W38 7.6e-25, W41 8.8e-25, W42 3.2e-25). Forecasts of the stored check come from those numbers, not from the walk's |F|. This run's stored read 3.227e-25 against mm5's 3.2e-25 for W42. No change to the run.
+
+## Scored: Newton step 1 (read 10:35 UTC; run.log, gate.out; gate 1 passes)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 1: max abs F after | 7e-28 (1e-28 to 3e-26) | 2.136e-28 (from 3.227e-25, a 1511x cut), dDelta -1.494e-28 | in range, 3x below the point |
+| Newton seconds, step 1 | 8,300 (6,800 to 10,200) | 7889 (D 3.00990625 on main 937cee01c: 7844; +0.6%) | in range, 5% below the point; t5's 19% (9,350) did not show |
+| gate 1 (cut at least 3x) | | passes | pass |
+
+First x86 timing of 55e8acb2 on a tilted state: 1.386 s per plan step (5691 steps, if the stored plan has the same count), the same as main 937cee01c's 1.378. Step 2 is due about 12:46 UTC.
