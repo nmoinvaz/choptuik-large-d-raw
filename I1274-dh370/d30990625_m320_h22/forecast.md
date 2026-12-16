@@ -77,3 +77,19 @@ The restart branch was not needed (`restart1/` holds only its prepared scripts).
 | smallest pivot | 3e-5 (1e-6 to 1e-4) | 2.58e-5 | hit |
 | largest pivot | 1.4e3 (5e2 to 1e8) | 3.82e3 | in range, 2.7x above the point |
 | sign of M(sigma) | +0 | +0 | hit |
+
+## Scored: iterations and end (read 08:15 UTC 12-16; run.log, exit 0)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| lam | 8.9333 (8.9328 to 8.9342) | 8.9332455839198813428 | hit (5.4e-5 below the point; sigma 8.9332 was 4.6e-5 below lam) |
+| gamma = 1/lam | 0.111941 (0.111931 to 0.111949) | 0.11194139807373380216 | hit |
+| iterations to tol 1e-15 | 4 (4 to 7) | 4 (last change -7.7e-19, correction 2.1e-21) | in range, at the low end |
+| seconds per iteration | 230 (170 to 330) | 267.1, 219.9, 175.9, 175.7 | in range |
+| max abs M(lam)x / max abs x | 1e-24 (1e-26 to 1e-15) | 6.665e-27 | miss, below the range (150x below the point) |
+| lam(after Newton) - lam(before), magnitude | 1e-20 (1e-23 to 1e-17) | -2.263e-23 (gamma +2.836e-25) | in range, at the low end |
+| max resident set | 3.4 GB (2.5 to 4.2) | 3.29 GB | in range |
+| whole run | 50,500 s (40,000 to 62,000) | 51,123 s (14:12:03 wall) | hit |
+| exit code | 0 | 0 | hit |
+
+Net: two misses, the stored check at the start (3.03e-25 against a range to 1e-25) and the final residual (below its range); the second is on the good side. The valley offset 3.03e-25 was the only surprise, and the Newton steps removed it (443x in step 1).
