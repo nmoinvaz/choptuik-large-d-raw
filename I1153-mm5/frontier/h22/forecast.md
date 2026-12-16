@@ -2515,3 +2515,18 @@ Delta - Delta0 and its steps by point (e-12 steps; d6 e-12):
 The two lanes' own steps (n38, n40, n42: +38.67, +40.51, +45.67; n39, n41, n43: +41.30, +45.38, +41.67) both rise then fall. d6 grows in size (2, 0.2, 4, 8e-12) but stays 6 to 25 times under the bar. The fresh-chart offset scatter is still a question.
 
 The next pair W43 (n44, lane B, D 3.0095625) and W44 (n45, lane A, D 3.00953125) starts after the bench. Forecast then, from the steps above: Delta - Delta0 n44 -3.1446e-9 (-3.1600 to -3.1280), step +48e-12 (+40 to +56); n45 -3.1036e-9 (-3.1200 to -3.0870), step +41e-12 (+33 to +50) (-3.192566e-9 plus 48e-12, then plus 41e-12; the 03:11 text had -3.1441 and -3.1033, an arithmetic slip, corrected in place); d6 within 1e-11 of 0 (wider than the +-3e-12 that missed); wall on venv-1294 8,480 s (8,000 to 9,100) with no other job; call 1, 2 and the last call each 2,720 s (2,600 to 2,900) alone with the other lane.
+
+## W43/W44 forecast revised for venv-1274, 06:40 UTC 2026-12-16, before they start (t5 m397: lanes resume on venv-1274)
+
+Both lanes run `pjo_d.sh` on /Users/nathan/Source/venv-1274 (lane_venv.txt), the kernel of W33-W40; lane B starts W43 (n44, D 3.0095625), lane A starts W44 (n45, D 3.00953125), each with the other lane running and nothing else. The Delta - Delta0 forecast above stands (n44 -3.1446e-9, step +48e-12; n45 -3.1036e-9, step +41e-12; d6 within 1e-11 of 0). Times replace the venv-1294 ones above:
+
+| Row | W43 | W44 |
+|---|---|---|
+| each Newton call | 2,270 s (2,200 to 2,400) | 2,270 s (2,200 to 2,400) |
+| calls within 5% of W33-W38's 2,246 to 2,283 s | P 0.85 | P 0.85 |
+| wall | 7,100 s (6,950 to 7,500) | 7,100 s (6,950 to 7,500) |
+| final \|F\| | 1e-27 (3e-28 to 1e-26) | same |
+| walk check | yes, P 0.9 | yes, P 0.9 |
+| start after the build step | about 2 min | about 2 min |
+
+The venv-1274 calls were 2,246-2,283 s and the walls 7,044-7,122 s (W33-W40); on venv-1294 W41/W42 took calls of 2,709-2,770 s and walls of 8,489 and 8,475 s (wall ratio 1.198). If W43/W44 on venv-1274 come back near 2,270 s, the slowdown of W41/W42 was the kernel at 10 threads and two lanes (the bench's 4.8% at 6 threads in one process did not show it); if they stay near 2,700 s, the cause is not the kernel.
