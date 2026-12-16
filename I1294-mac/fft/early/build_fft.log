@@ -1,0 +1,68 @@
+🍹 Building a mixed python/rust project
+🐍 Found CPython 3.14 at /Users/nathan/Source/venv-fft/bin/python
+🔗 Found pyo3 bindings
+📡 Using build options features from pyproject.toml
+💻 Using `MACOSX_DEPLOYMENT_TARGET=11.0` for aarch64-apple-darwin by default
+   Compiling syn v3.0.9
+   Compiling rayon v1.12.0
+   Compiling matrixmultiply v0.3.11
+   Compiling pyo3-ffi v0.30.1
+   Compiling num-integer v0.1.47
+   Compiling num-complex v0.4.6
+   Compiling numpy v0.30.0
+   Compiling once_cell v1.21.4
+   Compiling ndarray v0.17.2
+   Compiling multidouble v10.2.0
+   Compiling pyo3-macros-backend v0.30.1
+   Compiling pyo3-macros v0.30.1
+   Compiling pyo3 v0.30.1
+   Compiling rustc-hash v2.1.3
+   Compiling multisolver v0.9.1
+   Compiling multishoot v10.1.1
+   Compiling hpkernel v0.1.0 (/Users/nathan/Source/choptuik-fft/hp)
+    Finished `release` profile [optimized] target(s) in 71m 11s
+📦 Built wheel for CPython 3.14 to /Users/nathan/Source/choptuik-fft/hp/dist/hpkernel-0.1.0-cp314-cp314-macosx_11_0_arm64.whl
+Processing ./dist/hpkernel-0.1.0-cp314-cp314-macosx_11_0_arm64.whl
+Installing collected packages: hpkernel
+Successfully installed hpkernel-0.1.0
+Collecting multidouble @ git+https://github.com/nmoinvaz/multidouble@40c4a553280afedf3249f054368c90ba1490926a#subdirectory=python
+  Cloning https://github.com/nmoinvaz/multidouble (to revision 40c4a553280afedf3249f054368c90ba1490926a) to /private/var/folders/7t/cbzjknq94l52r9q6mhl9g2pm0000gn/T/pip-install-bo9bc1t0/multidouble_fdd9e160f3234c59a0c91f3d021bc5cc
+  Running command git clone --filter=blob:none --quiet https://github.com/nmoinvaz/multidouble /private/var/folders/7t/cbzjknq94l52r9q6mhl9g2pm0000gn/T/pip-install-bo9bc1t0/multidouble_fdd9e160f3234c59a0c91f3d021bc5cc
+  Running command git rev-parse -q --verify '40c4a553280afedf3249f054368c90ba1490926a^{commit}'
+  40c4a553280afedf3249f054368c90ba1490926a
+  Running command git checkout -q 40c4a553280afedf3249f054368c90ba1490926a
+  Resolved https://github.com/nmoinvaz/multidouble to commit 40c4a553280afedf3249f054368c90ba1490926a
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: multidouble
+  Building wheel for multidouble (pyproject.toml): started
+  Building wheel for multidouble (pyproject.toml): still running...
+  Building wheel for multidouble (pyproject.toml): finished with status 'done'
+  Created wheel for multidouble: filename=multidouble-7.2.0-cp314-cp314-macosx_11_0_arm64.whl size=1271262 sha256=ce6f795bf908686aeb80d8dc43562cc46aca4df6eb74bb086c1884765cd1ffb0
+  Stored in directory: /Users/nathan/Library/Caches/pip/wheels/0b/92/58/907f826639330c11761e1e73afab21bc86f9394a9cf6eb7a78
+Successfully built multidouble
+Installing collected packages: multidouble
+Successfully installed multidouble-7.2.0
+hpkernel neon multidouble neon
+     4417.16 real      3599.37 user       101.34 sys
+          9057353728  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            11404041  page reclaims
+               20581  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  83  messages sent
+                1708  messages received
+                  68  signals received
+                7745  voluntary context switches
+             4616559  involuntary context switches
+            22611355  instructions retired
+            15437339  cycles elapsed
+             1130736  peak memory footprint

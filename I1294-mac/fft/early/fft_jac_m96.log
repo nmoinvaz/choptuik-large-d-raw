@@ -1,0 +1,13 @@
+lowDhm_D3.2500_M96.npz: D 3.25 M 96 n 6145; |F| 1.627e-30 (dense), 1.627e-30 (FFT)
+  dense: 17.4 s
+  FFT: 16.2 s
+  control: 29.5 s
+
+form          max e   at j      j%4=0      j%4=1      j%4=2      j%4=3   median e
+dense     3.708e-12      0  3.708e-12  5.236e-13  4.767e-13  4.863e-13  6.326e-16
+FFT       1.825e-12      0  1.825e-12  1.035e-12  1.052e-12  1.028e-12  1.009e-15
+control   8.903e-08   5185  8.795e-08  8.903e-08  8.882e-08  8.649e-08  6.201e-10
+
+OK  the FFT form is in use (its Jacobian differs from the dense one's bits)
+OK  FFT within 4 times the dense form's e, over all columns and per class
+OK  control (mutate 2) fails that bound

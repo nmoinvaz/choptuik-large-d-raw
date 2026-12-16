@@ -1,0 +1,77 @@
+=== 21:26:13 1800 nice -n 10 /Users/nathan/Source/venv-fft/bin/python fft_dmat_check.py speed /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/m128/lift1231_D3.7200_M128.npz --match out --plan stored --threads 4 --reps 5
+lift1231_D3.7200_M128.npz: D 3.72 M 128 map None match None tilt False chart None plan stored; |F| 2.267e-29
+lift1231_D3.7200_M128.npz: D 3.72 M 128 map None match None tilt False chart None plan stored; |F| 2.267e-29
+  pair 1: dense 209.6 s (Jacobian 199.0 s), FFT 92.0 s (Jacobian 88.4 s)
+  pair 2: dense 26.0 s (Jacobian 25.1 s), FFT 22.9 s (Jacobian 22.2 s)
+  pair 3: dense 31.6 s (Jacobian 30.6 s), FFT 28.1 s (Jacobian 26.9 s)
+  pair 4: dense 42.6 s (Jacobian 41.2 s), FFT 31.5 s (Jacobian 30.3 s)
+  pair 5: dense 45.4 s (Jacobian 43.9 s), FFT 42.3 s (Jacobian 40.8 s)
+
+median call: dense 42.6 s, FFT 31.5 s (-26.2%); Jacobian: dense 41.2 s, FFT 30.3 s (-26.5%); FFT faster in 5 of 5 pairs
+
+OK  the FFT form's median call below the dense form's
+OK  FFT faster in at least 4 of 5 pairs
+rc=0 21:36:08
+=== 21:36:08 1800 nice -n 10 /Users/nathan/Source/venv-fft/bin/python fft_dmat_check.py rate /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/m128/lift1231_D3.7200_M128.npz --match out --plan stored --threads 4 --strict
+lift1231_D3.7200_M128.npz: D 3.72 M 128 map None match None tilt False chart None plan stored; |F| 2.267e-29
+lift1231_D3.7200_M128.npz: D 3.72 M 128 map None match None tilt False chart None plan stored; |F| 2.267e-29
+  dense: newton_mixed 52.7 s (Jacobian 50.8 s, LU 1.4 s); rho 3.345e-07; steps 1.28e-05 3.39e-07 3.29e-07 2.90e-07 3.35e-07 3.09e-07 3.73e-07 3.81e-07
+  FFT: newton_mixed 50.3 s (Jacobian 47.9 s, LU 1.8 s); rho 2.450e-07; steps 8.03e-06 2.27e-07 2.20e-07 2.55e-07 2.15e-07 2.84e-07 2.66e-07 2.36e-07
+  control: newton_mixed 53.4 s (Jacobian 51.7 s, LU 1.0 s); rho 1.092e-06; steps 4.35e-05 1.36e-06 1.41e-06 8.35e-07 9.76e-07 1.00e-06 1.39e-06 1.06e-06
+
+form            rho  Jacobian s   call s
+dense     3.345e-07        50.8     52.7
+FFT       2.450e-07        47.9     50.3
+control   1.092e-06        51.7     53.4
+FFT Jacobian time against dense: -5.6%
+
+OK  the FFT form is in use (its first solve differs from the dense one's bits)
+OK  the exact products J v are the same bits on both solvers
+OK  FFT rho at most 1.5 times the dense form's
+OK  strict: FFT rho at most the dense form's
+OK  control (mutate 2) fails that bound
+OK  control (mutate 2) fails the strict bound
+rc=0 21:39:19
+=== 21:39:19 3600 nice -n 10 /Users/nathan/Source/venv-fft/bin/python fft_dmat_check.py jac data/lowD_states/lowDhm_D3.2500_M96.npz --threads 4 --strict
+lowDhm_D3.2500_M96.npz: D 3.25 M 96 n 6145; |F| 1.627e-30 (dense), 1.627e-30 (FFT)
+  dense: 74.4 s
+  FFT: 77.9 s
+  control: 82.3 s
+
+form          max e   at j      j%4=0      j%4=1      j%4=2      j%4=3   median e
+dense     3.708e-12      0  3.708e-12  5.236e-13  4.767e-13  4.863e-13  6.326e-16
+FFT       1.825e-12      0  1.825e-12  1.035e-12  1.052e-12  1.028e-12  1.009e-15
+control   8.903e-08   5185  8.795e-08  8.903e-08  8.882e-08  8.649e-08  6.201e-10
+
+OK  the FFT form is in use (its Jacobian differs from the dense one's bits)
+OK  FFT within 4 times the dense form's e, over all columns and per class
+OK  strict: FFT e over all columns at most the dense form's
+OK  control (mutate 2) fails that bound
+OK  control (mutate 2) fails the strict bound
+rc=0 21:52:13
+=== 21:52:13 3600 nice -n 10 /Users/nathan/Source/venv-fft/bin/python fft_dmat_check.py jac /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/m128/lift1231_D3.7200_M128.npz --threads 4 --strict
+lift1231_D3.7200_M128.npz: D 3.72 M 128 n 7169; |F| 2.267e-29 (dense), 2.267e-29 (FFT)
+  dense: 96.3 s
+  FFT: 89.5 s
+  control: 80.9 s
+
+form          max e   at j      j%4=0      j%4=1      j%4=2      j%4=3   median e
+dense     1.448e-07   6956  1.448e-07  8.553e-08  9.208e-08  9.746e-08  1.757e-15
+FFT       6.234e-08   7018  5.324e-08  5.353e-08  6.234e-08  5.700e-08  1.885e-15
+control   5.275e-08   6952  5.275e-08  5.154e-08  5.249e-08  5.134e-08  5.231e-10
+
+OK  the FFT form is in use (its Jacobian differs from the dense one's bits)
+OK  FFT within 4 times the dense form's e, over all columns and per class
+OK  strict: FFT e over all columns at most the dense form's
+BAD control (mutate 2) fails that bound
+BAD control (mutate 2) fails the strict bound
+rc=1 22:07:24
+=== 22:07:24 10800 nice -n 10 /Users/nathan/Source/venv-fft/bin/python fft_dmat_check.py speed /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/m128/I1153-mm5_states_small_D3.0140_M192.npz --tilt --match out --plan stored --threads 4 --reps 3
+I1153-mm5_states_small_D3.0140_M192.npz: D 3.014 M 192 map None match None tilt True chart designed plan stored; |F| 1.668e-02
+I1153-mm5_states_small_D3.0140_M192.npz: D 3.014 M 192 map None match None tilt True chart designed plan stored; |F| 1.668e-02
+  pair 1: dense 1849.9 s (Jacobian 1821.1 s), FFT 1990.3 s (Jacobian 1971.1 s)
+  pair 2: dense 2489.1 s (Jacobian 2459.2 s), FFT 2272.9 s (Jacobian 2244.1 s)
+rc=124 01:07:24
+=== 01:07:24 7200 nice -n 10 /Users/nathan/Source/venv-fft/bin/python fft_dmat_check.py rate /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/m128/I1153-mm5_states_small_D3.0140_M192.npz --tilt --match out --plan stored --threads 4 --strict
+I1153-mm5_states_small_D3.0140_M192.npz: D 3.014 M 192 map None match None tilt True chart designed plan stored; |F| 1.668e-02
+I1153-mm5_states_small_D3.0140_M192.npz: D 3.014 M 192 map None match None tilt True chart designed plan stored; |F| 1.668e-02

@@ -1,0 +1,20 @@
+=== 21:36:08 1800 nice -n 10 /Users/nathan/Source/venv-fft/bin/python fft_dmat_check.py rate /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/m128/lift1231_D3.7200_M128.npz --match out --plan stored --threads 4 --strict
+lift1231_D3.7200_M128.npz: D 3.72 M 128 map None match None tilt False chart None plan stored; |F| 2.267e-29
+lift1231_D3.7200_M128.npz: D 3.72 M 128 map None match None tilt False chart None plan stored; |F| 2.267e-29
+  dense: newton_mixed 52.7 s (Jacobian 50.8 s, LU 1.4 s); rho 3.345e-07; steps 1.28e-05 3.39e-07 3.29e-07 2.90e-07 3.35e-07 3.09e-07 3.73e-07 3.81e-07
+  FFT: newton_mixed 50.3 s (Jacobian 47.9 s, LU 1.8 s); rho 2.450e-07; steps 8.03e-06 2.27e-07 2.20e-07 2.55e-07 2.15e-07 2.84e-07 2.66e-07 2.36e-07
+  control: newton_mixed 53.4 s (Jacobian 51.7 s, LU 1.0 s); rho 1.092e-06; steps 4.35e-05 1.36e-06 1.41e-06 8.35e-07 9.76e-07 1.00e-06 1.39e-06 1.06e-06
+
+form            rho  Jacobian s   call s
+dense     3.345e-07        50.8     52.7
+FFT       2.450e-07        47.9     50.3
+control   1.092e-06        51.7     53.4
+FFT Jacobian time against dense: -5.6%
+
+OK  the FFT form is in use (its first solve differs from the dense one's bits)
+OK  the exact products J v are the same bits on both solvers
+OK  FFT rho at most 1.5 times the dense form's
+OK  strict: FFT rho at most the dense form's
+OK  control (mutate 2) fails that bound
+OK  control (mutate 2) fails the strict bound
+rc=0 21:39:19

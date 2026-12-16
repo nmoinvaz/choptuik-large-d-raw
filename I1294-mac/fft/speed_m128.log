@@ -1,0 +1,14 @@
+=== 21:26:13 1800 nice -n 10 /Users/nathan/Source/venv-fft/bin/python fft_dmat_check.py speed /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/m128/lift1231_D3.7200_M128.npz --match out --plan stored --threads 4 --reps 5
+lift1231_D3.7200_M128.npz: D 3.72 M 128 map None match None tilt False chart None plan stored; |F| 2.267e-29
+lift1231_D3.7200_M128.npz: D 3.72 M 128 map None match None tilt False chart None plan stored; |F| 2.267e-29
+  pair 1: dense 209.6 s (Jacobian 199.0 s), FFT 92.0 s (Jacobian 88.4 s)
+  pair 2: dense 26.0 s (Jacobian 25.1 s), FFT 22.9 s (Jacobian 22.2 s)
+  pair 3: dense 31.6 s (Jacobian 30.6 s), FFT 28.1 s (Jacobian 26.9 s)
+  pair 4: dense 42.6 s (Jacobian 41.2 s), FFT 31.5 s (Jacobian 30.3 s)
+  pair 5: dense 45.4 s (Jacobian 43.9 s), FFT 42.3 s (Jacobian 40.8 s)
+
+median call: dense 42.6 s, FFT 31.5 s (-26.2%); Jacobian: dense 41.2 s, FFT 30.3 s (-26.5%); FFT faster in 5 of 5 pairs
+
+OK  the FFT form's median call below the dense form's
+OK  FFT faster in at least 4 of 5 pairs
+rc=0 21:36:08

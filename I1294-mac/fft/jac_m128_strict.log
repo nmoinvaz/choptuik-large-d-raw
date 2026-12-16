@@ -1,0 +1,17 @@
+=== 21:52:13 3600 nice -n 10 /Users/nathan/Source/venv-fft/bin/python fft_dmat_check.py jac /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/m128/lift1231_D3.7200_M128.npz --threads 4 --strict
+lift1231_D3.7200_M128.npz: D 3.72 M 128 n 7169; |F| 2.267e-29 (dense), 2.267e-29 (FFT)
+  dense: 96.3 s
+  FFT: 89.5 s
+  control: 80.9 s
+
+form          max e   at j      j%4=0      j%4=1      j%4=2      j%4=3   median e
+dense     1.448e-07   6956  1.448e-07  8.553e-08  9.208e-08  9.746e-08  1.757e-15
+FFT       6.234e-08   7018  5.324e-08  5.353e-08  6.234e-08  5.700e-08  1.885e-15
+control   5.275e-08   6952  5.275e-08  5.154e-08  5.249e-08  5.134e-08  5.231e-10
+
+OK  the FFT form is in use (its Jacobian differs from the dense one's bits)
+OK  FFT within 4 times the dense form's e, over all columns and per class
+OK  strict: FFT e over all columns at most the dense form's
+BAD control (mutate 2) fails that bound
+BAD control (mutate 2) fails the strict bound
+rc=1 22:07:24
