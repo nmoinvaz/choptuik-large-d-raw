@@ -2707,3 +2707,26 @@ Then the gate fires after W52 with P 0.70 and the lanes stop for t5.
 Step series n44..n53 (e-12): +53.3 +43.8 +46.05 +48.32 +42.46 +41.71 +38.18 +28.05 +53.15 +36.94. d6 n44..n53 (e-12): -8.2 +3.5 +1.1 -3.3 +1.6 +0.24 -3.5 +3.9 -4.5 +3.1.
 Own |F| W43 to W52: 1.321e-25 2.588e-24 2.534e-24 6.593e-24 8.048e-23 1.115e-22 5.536e-22 1.152e-21 2.285e-21 4.960e-20; the last step is x21.7 against x1.98 before it;
 x3.75e5 over 9 points is 4.0x per point (geometric). The gate (1e-20) fired at W52; lane_stop.txt was rewritten by the check (the m408 text is kept in planchk/lane_stop_m408_copy.txt).
+
+## W53 (lane B, n54, D 3.00925) and W54 (lane A, n55, D 3.00921875), forecast written 18:04 UTC, BEFORE the lanes start (lane_b5.sh / lane_a5.sh from raw 4257a4116, sha 00d0eef5f60db1bd / 1dff2c535f426b24)
+
+Start: W51r's and W52r's replanned npz (plan 6,031 / 6,099 steps, valley 2,771 / 2,839, outer 3,260), copy start with --D and --Delta0 of the point, no build; every later point is lane_b4.sh's / lane_a4.sh's (build step, then copy start).
+Basis: R4's call 1 took 2,429 s and 2,442 s on this plan (+9% against the old 2,229 s); the old W51/W52 wall less calls was 400 s (14 chords) and 598 s (29 chords), about 13 s per chord and 220 s of states.
+
+| Row | W53 | W54 |
+|---|---|---|
+| calls 1 / 2 / 3 | 2,400 s each (2,300 to 2,520) | same |
+| state 0 \|F\| (copy start) | 5e-2 (1e-2 to 2e-1) | same |
+| chords after call 3 | 12 (0 to 29) | 12 (0 to 29) |
+| final \|F\| | 3e-27 (1e-28 to 1e-26) | 3e-27 (1e-28 to 1e-26) |
+| wall | 7,700 s (7,350 to 8,150) | 7,700 s (7,350 to 8,150) |
+| end | about 20:16 (20:10 to 20:25) if started 18:08 | same |
+| step, Delta-Delta0 against the previous point of its lane | +40e-12 (+20 to +60) | +36e-12 (+15 to +55) |
+| d6 within the bar 5e-11 | P 0.93 | P 0.93 |
+| walk check yes | P 0.93 | P 0.93 |
+| point check: stored \|F\| within 10x of the record | P 0.97 | P 0.97 |
+| own-plan \|F\| | 5e-27 (5e-28 to 5e-25) | 5e-27 (5e-28 to 5e-25) |
+| own \|F\| <= 1e-20 (gate stays) | P 0.97 | P 0.97 |
+
+The own-|F| point rests on the 4x per point growth of W43 to W52 and on R4's final |F| (6.6e-28, 1.1e-28) as the plan's age-0 value: two points of age give about x16, which is 1e-26 and 2e-27;
+I take 5e-27 and widen the range because the old plan's age is not known. Nothing else is predicted from this plan's age.

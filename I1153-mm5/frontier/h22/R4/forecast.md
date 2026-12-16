@@ -46,3 +46,36 @@ that used my earlier guesses for these two numbers are replaced:
 Other rows unchanged. The valley forecast (2,800 and 2,810) came from t5's 1e-30 count (2,735 at W49), whose layout I have not checked against the pilot's: the pilot's 1e-32
 replan gave 3,120 at W49 while the check's own plan at 1e-32 lists 2,735 for the same state, and the start |F| of the two agree to 3 digits (5.54e-22, 5.536e-22). So the
 "valley at 1e-30" row has a basis I could not reconcile; its range is wide for that reason (2,700 to 2,920 may be too narrow; 2,500 to 3,100 is what I would now say).
+
+## Note written 17:20 UTC, AFTER the launch (17:18:24) and the replan lines (17:18:44); not a forecast
+
+W51r "replan at the state": 2431 -> 2771 steps; W52r: 2431 -> 2839. These equal the point check's own plan steps for W51/W52 (2,771 and 2,839), and the start |F| (2.28e-21,
+4.96e-20) equals the check's own |F| (2.285e-21, 4.960e-20) to 3 digits. So R4's valley plan has the check's own plan's step count. My bar d row above (own |F| 6e-24 and
+1.2e-22, from a 1/400 error-ratio argument) assumed the R4 plan was a different, looser plan than the check's; the counts say otherwise, and with R3's valley reproducing its own plan
+to 1.7e-8 in step size (t5 m408) I would now say own |F| 1e-27 to 1e-24 (t5's range), which makes my row a likely miss. Valley rows: 2,771 in 2,700 to 2,900 and 2,839 in 2,700 to 2,920: hits.
+
+## R4 scored, 18:04 UTC (rows above written 16:31, update 17:18, note after launch 17:18/17:20; runs 17:18:26 to 18:00:32/18:00:44)
+
+| Row | forecast | W51r | W52r |
+|---|---|---|---|
+| valley steps | 2,800 / 2,810 (2,700 to 2,920) | 2,771: hit | 2,839: hit |
+| total (json seg_steps) | 6,060 / 6,070; = 3,260 + valley (P 0.95) | 6,031 = 3,260 + 2,771: identity hit, point MISS by 29 | 6,099 = 3,260 + 2,839: identity hit, point MISS by 29 |
+| replan time | 12 s | 15.3 s: MISS (+3 s) | 15.7 s: MISS (+4 s) |
+| start \|F\| | W51r 2e-21 (3e-22 to 1e-20), W52r 4e-20 (5e-21 to 3e-19) | 2.28e-21: hit | 4.96e-20: hit |
+| Newton calls | 1 (P 0.8 / 0.6) | 1: hit | 1: hit |
+| call 1 | 2,390 s (2,290 to 2,520), +7% | 2,428.7 s, +9.0%: hit | 2,441.7 s, +9.8%: hit (t5's +4 to +9%: +0.8 over) |
+| chords | 0 (P 0.6) | 0: hit | 0: hit |
+| final \|F\| | 2e-27 (3e-28 to 1e-26) | 6.566e-28: hit | 1.062e-28: MISS (below 3e-28) |
+| wall | 2,470 s (2,360 to 2,620) | 2,525.1 s: hit | 2,537.4 s: hit |
+| \|dDelta\| | 2e-23 (3e-24 to 2e-22) | 3.428e-24: hit (low edge) | 7.961e-23: hit |
+| replan_check, delta check rc 0 | P 0.95 each | 0, 0: hit | 0, 0: hit |
+| stored \|F\| ratio <= 1.05 | P 0.9 | 1.000: hit | 1.000: hit |
+| own \|F\| at tol 1e-32 | W51r 6e-24, W52r 1.2e-22 | 6.566e-28: MISS (disclosed 17:20) | 1.062e-28: MISS |
+| own \|F\| <= 1e-20 | P 0.95 / 0.9 | pass: hit | pass: hit |
+| own = stored = final to four digits | P 0.1 | yes: occurred (low-probability outcome) | yes |
+| all four bars on both | P 0.75 | pass | pass |
+
+Why own = stored = final: the converged state's own plan (tol 1e-32) has the used plan's step count (2,771 and 2,839 used of 2,771 and 2,839), so the two evaluate the same plan.
+The plan made at the old state at tol_step 1e-30 holds at the new state to the 1e-32 plan's step count. The identity of the plans' step counts is what json own_plan_steps and steps_tilted record.
+Cost check against my fit (call = a x outer + b x valley, b/a = 1.40, a = 0.3312 s from W51's 2,207 s): 2,365 s for W51r against 2,429 s measured (+2.7%).
+MISSES to carry into the closing report: total point (29 steps), replan time (3 to 4 s), W52r final |F|, own |F| rows (both), the 1/400 argument.

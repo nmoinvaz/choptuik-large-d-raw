@@ -35,3 +35,31 @@ Reported, not bars: start |F| on the new plan, the Newton calls' seconds against
 
 lane_a5.sh and lane_b5.sh (raw 4257a4116) with FIRST_SRC = W51r's and W52r's npz, DRY=1 first and report the printed command, then `lane_stop.txt` ->
 `lane_stop_m408.txt` and the lanes: the lane whose last point was W51 (lane B) at W53's N (n 54), the other (lane A, last point W52) at W54's N (n 55).
+
+## Results (18:03 UTC; runs 17:18:26 to 18:00:32 and 18:00:44; both pilots rc 0, venv-1274, 10 threads each, side by side)
+
+| | W51r | W52r |
+|---|---|---|
+| replan at the state | 2431 -> 2771 tilted steps (15.3 s) | 2431 -> 2839 (15.7 s) |
+| total steps (json seg_steps; only segment 6 changed) | 6,031 = 3,260 + 2,771 | 6,099 = 3,260 + 2,839 |
+| start \|F\| (state 0) | 2.28e-21 | 4.96e-20 |
+| Newton calls | 1 (2,428.7 s) | 1 (2,441.7 s) |
+| final \|F\| (state 1) | 6.566e-28 | 1.062e-28 |
+| chords | 0 | 0 |
+| wall | 2,525.1 s | 2,537.4 s |
+| Delta (new) | 2.0535143967143851174583 | 2.0530046912129311755777 |
+| \|Delta(new) - Delta(stored)\| | 3.428e-24 | 7.961e-23 |
+| user CPU / max resident | 21,238 s / 1.96 GB | 21,485 s / 1.99 GB |
+
+Bars (exit codes in bars_bc.txt and point_check_W51r_W52r.out):
+
+| Bar | W51r | W52r |
+|---|---|---|
+| a. converged to 1e-26, total = 3,260 + valley | pass (6.566e-28; 6,031) | pass (1.062e-28; 6,099) |
+| b. replan_check.py NEW STORED, rc | 0 | 0 |
+| c. replan_delta_check.py (neighbour control fires, 5.097e-4) | rc 0 | rc 0 |
+| d. point_check.sh own |F| (limit 1e-20), stored ratio | 6.566e-28, 1.000 | 1.062e-28, 1.000 |
+
+Bar d was first run with `PC_Q` pointing at `R4/planchk/`, which did not exist (rc 2, every output file failed to open; kept as `point_check_W51r_W52r_noqdir_failed.out`); `mkdir R4/planchk` and the same command gave rc 0 at 18:02:46.
+The mean "call" of replan_check's info line (39 s / 34 s) is the evaluations of the check, not the Newton call.
+Forecast and scoring: forecast.md. Lanes: next, per t5 m408 step 5.
