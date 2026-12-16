@@ -92,4 +92,22 @@ cpu and memory at 11:35:00: this job 974% cpu (cputime over etime), rss 1.48 GB,
 
 Newton step 1 seconds, jobs 2 to 5: 7,634 (W13, venv-1284), 8,441 (W21, venv-1284), 7,405 (W37, venv-1294), 9,062 (W41, venv-1294).
 
-Revised after the line, for step 2 and on (written 11:36 UTC): the step 2 limit is 1e-26 and step 1 landed at 1.969e-27, so the gate fails only if step 2 raises |F| 5 times (W13's step 2 raised it 41 times, job 4's step 1 cut 3.8 times). |F| after step 2: 2e-28 (2e-29 to 1e-26); P(at most 1e-26) 0.88; Newton line 2 prints about 14:05 UTC (13:00 to 15:30, step 2 at 9,000 s, 7,000 to 11,000); factor line about 03:30 UTC 17 Dec (00:50 to 07:00); end of the run about 04:00 UTC 17 Dec (01:20 to 07:30).
+Revised after the line, for step 2 and on (written 11:35 UTC): the step 2 limit is 1e-26 and step 1 landed at 1.969e-27, so the gate fails only if step 2 raises |F| 5 times (W13's step 2 raised it 41 times, job 4's step 1 cut 3.8 times). |F| after step 2: 2e-28 (2e-29 to 1e-26); P(at most 1e-26) 0.88; Newton line 2 prints about 14:05 UTC (13:00 to 15:30, step 2 at 9,000 s, 7,000 to 11,000); factor line about 03:30 UTC 17 Dec (00:50 to 07:00); end of the run about 04:00 UTC 17 Dec (01:20 to 07:30).
+
+## Scored: Newton line 2 and the gate (read 2026-12-16 14:07 UTC; run.log "[ 18204 s] newton 2: |F| 1.969e-27 -> 1.032e-27, dDelta -2.310e-31 (9111 s)", gate 14:06:39 (journal, copied to gate.log))
+
+| quantity | forecast (11:35 revision) | actual | verdict |
+|---|---|---|---|
+| Newton 2 max abs F after | 2e-28 (2e-29 to 1e-26) | 1.032e-27 | in range, 5.2 times the point; step 2 cut 1.91 times; 0.21 of W41's own |F| 4.908e-27 |
+| the gate, |F| after step 2 at most 1e-26 | P 0.88 | passes ("gate 2: |F| 1.969e-27 -> 1.032e-27 passes") | hit |
+| dDelta, step 2 | magnitude 2e-30 (2e-31 to 1e-28) | -2.310e-31 | in range at its low end, 0.12 of the point |
+| Newton 2 seconds | 9,000 (7,000 to 11,000) | 9,111 | hit |
+| Newton line 2 prints | 14:05 UTC (13:00 to 15:30) | 14:06:32 by the log's clock (gate read 14:06:39) | hit, 1.5 min after the point |
+
+Newton |F| path: 8.786e-25 -> 1.969e-27 -> 1.032e-27. Job 4 ended its Newton steps at 1.189e-27, so both D 3.00975 and D 3.009625 stop near 1e-27, where W13 and W21 reached 1.5e-29 to 1.8e-29.
+
+cpu and memory at 14:07:00: this job 976% cpu (cputime over etime), rss 1.82 GB, peak 2.37 GB (the factor has started); job 4 970%, rss 1.97 GB, peak 2.35 GB; load average 17.3 (1 min), 18.8 (5 min), 19.7 (15 min).
+
+Newton step seconds, jobs 2 to 5: step 1 7,634 (W13), 8,441 (W21), 7,405 (W37), 9,062 (W41); step 2 5,542 (W13), 8,005 (W21), 9,449 (W37), 9,111 (W41).
+
+Revised after the line (written 14:07 UTC): the factor started 14:06:32 beside job 4's factor (since 13:18:36), both 10 threads. Factor seconds 47,600 (38,000 to 60,000). Factor line prints about 03:20 UTC 17 Dec (00:40 to 06:50); end of the run about 03:50 UTC 17 Dec (01:10 to 07:20), the iterations and compare took 1,319 s in job 3. Pivots, lam, gamma, iterations, residual, compare step, peak memory and exit code stand as forecast.
