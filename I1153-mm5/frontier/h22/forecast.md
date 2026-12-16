@@ -2561,3 +2561,42 @@ The lanes continued on their own after W43/W44 (no stop file, no stop order at W
 | wall | 7,000 s (6,900 to 7,300), ends about 10:35 | 7,000 s (6,900 to 7,300), ends about 10:36 |
 | final \|F\| | 3e-27 (3e-28 to 1e-26) | 3e-27 (3e-28 to 1e-26) |
 | first call ends | about 09:16 | about 09:16 |
+
+## W45/W46 scored, 10:37 UTC (the forecast above was written after their starts, disclosed there)
+
+Lane records: W45 started 08:38:33, ended 10:35:28 (walk check 10:35:28); W46 started 08:38:55, ended 10:36:25. Both converged on tol, 3 Newton calls and 11 / 14 chords taken (0 rejected after call 3; each call's first chord rejected, as in W43/W44), rc 0, venv-1274, 10 threads, rev d069412f.
+
+| Row | W45 (n46) forecast | W45 actual | W46 (n47) forecast | W46 actual |
+|---|---|---|---|---|
+| Delta - Delta0 | -3.0485e-9 (-3.0575 to -3.0395) | -3.049461e-9 hit | -3.0005e-9 (-3.0180 to -2.9830) | -3.001145e-9 hit |
+| step from the point before (n45, n46) | +47e-12 (+38 to +56) | +46.05e-12 hit | +48e-12 (+38 to +58) | +48.32e-12 hit |
+| d6 | within 1.2e-11 of 0, sign + | +1.086e-12 hit (the sign, see below) | within 1.2e-11 of 0, sign - | -3.250e-12 hit (the sign, see below) |
+| call 1 (s) | 2,240 (2,150 to 2,350) | 2,290 hit | same | 2,300 hit |
+| call 2 (s) | same | 2,231 hit | same | 2,210 hit |
+| call 3 (s) | same | 2,224 hit | same | 2,225 hit |
+| wall (s) | 7,000 (6,900 to 7,300) | 7,014.7 hit | same | 7,049.4 hit |
+| ends | about 10:35 | 10:35:28 hit | about 10:36 | 10:36:25 hit |
+| final \|F\| | 3e-27 (3e-28 to 1e-26) | 1.947e-27 hit | same | 1.749e-27 hit |
+| walk check yes | P 0.9 | yes hit | P 0.9 | yes hit |
+
+Miss in the d6 premise: the forecast said sign + for W45 "if the alternation goes on". The series before it ended n44 -8.205e-12 (W43), n45 +3.548e-12 (W44), so an alternation going on gives - at n46 and + at n47, the opposite of what I wrote. The signs I wrote happened, the alternation did not: d6 n44 to n47 is -8.205, +3.548, +1.086, -3.250 (e-12), the amplitude falls 8.2, 3.5, 1.1, 3.3 and n45, n46 share a sign. t5's reading of the alternation as a fixed offset between the lanes (about 1.3e-13 in Delta) predicts a sign alternating with every point (lanes B, A, B, A = n44, n45, n46, n47: -, +, -, +); n46 and n47 do not follow it. The offset reading is not supported by these two points, and I do not replace it with another cause.
+
+Other numbers: peak_rss_mb 2,810.9 (W45) and 2,749.0 (W46); /usr/bin/time: user 58,419 and 58,513 s, sys 111.1 and 110.7 s, max resident 2.947 and 2.883 GB. Walls against W43/W44 (6,993.6 / 6,983.9): +21.1 s (+0.3%) and +65.5 s (+0.9%), with the six checks of the planchk running during call 1 and, for the point checks of W45/W46, during W47/W48's call 1. Own plan steps 2531 (W45) and 2601 (W46) against 2545 and 2549 (W43, W44), stored 2431: not monotone.
+
+## W47/W48 forecast, written 10:40 UTC AFTER their starts (W47 10:36:15, W48 10:37:23; call 1 from 10:36:44 and 10:38:14), disclosed
+
+Lanes go on by themselves (m401). W47 = lane B, n48, D 3.0094375; W48 = lane A, n49, D 3.00940625; both from the copy start (BUILD no at B1, as W37 on), venv-1274, 10 threads. Delta - Delta0 steps n44 to n47: +53.3, +43.8, +46.05, +48.32 (e-12), mean 47.9; the step has not stopped rising since n34 (+23.7) but the rise is slower.
+
+| Row | W47 (n48) | W48 (n49) |
+|---|---|---|
+| Delta - Delta0 | -2.9531e-9 (-2.9620 to -2.9440) | -2.9041e-9 (-2.9180 to -2.8900) |
+| step from the point before | +48e-12 (+39 to +57) | +49e-12 (+39 to +59) |
+| d6 | within 1.2e-11 of 0 (P 0.85); sign not forecast (the alternation did not continue at n46, n47) | same |
+| each call | 2,240 s (2,150 to 2,350) | same |
+| wall | 7,030 s (6,900 to 7,300), ends about 12:33 | same, ends about 12:34 |
+| final \|F\| | 3e-27 (3e-28 to 1e-26) | same |
+| walk check yes | P 0.9 | P 0.9 |
+| call 1 end | about 11:14 | about 11:15 |
+| point check, own \|F\| | 5e-24 (5e-25 to 2e-22) | 1e-23 (1e-24 to 1e-21) |
+| own above 1e-20 (stop file) | P 0.02 | P 0.04 |
+| stored ratio within 10 | P 0.97 | P 0.97 |

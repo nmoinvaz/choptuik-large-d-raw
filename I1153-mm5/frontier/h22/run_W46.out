@@ -2,3 +2,51 @@ start 2026-12-16 08:38:55
 08:38:55 nh30946875h22w_D3.009469_M320: /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W44/nh30953125h22w_D3.009531_M320.npz, mutate none, threads 10, A 0.00145, jac f64, hp rev d069412f
 08:39:31 state 0: |F| 4.79e-02 Delta 2.0560552717336242 (-2.01e-16); 2431 tilted steps, margin 2.352e-04, min(c-x) -2.550e-03, <c-x> 0.0190, end rel 3.39e-03 (33 s)
 08:39:31 Newton call 1 of at most 8
+  newton 0: |F| 4.79e-02 |dz| 1.11e+01 lam 1 dDelta -4.90e-05 Delta 2.056006316695680 piv 2.6e-05..2.7e+01  t 2266.3s
+09:17:51 state 1: |F| 3.38e-04 Delta 2.0560063166956799 (-9.31e-17); 2431 tilted steps, margin 2.235e-04, min(c-x) -2.555e-03, <c-x> 0.0189, end rel 1.43e-05 (35 s)
+09:17:51 Newton call 2 of at most 8
+  newton 0: |F| 3.38e-04 |dz| 3.56e+00 lam 1 dDelta +4.90e-05 Delta 2.056055300789146 piv 2.6e-05..2.0e+01  t 2182.4s
+09:54:41 state 2: |F| 4.43e-06 Delta 2.0560553007891462 (+4.06e-17); 2431 tilted steps, margin 2.232e-04, min(c-x) -2.555e-03, <c-x> 0.0189, end rel 9.61e-08 (27 s)
+09:55:09     chord 0: max|F| 4.43e-06 -> 3.15e-06 rejected
+09:55:09 Newton call 3 of at most 8
+  newton 0: |F| 4.43e-06 |dz| 5.27e-01 lam 1 dDelta -3.63e-08 Delta 2.056055264478915 piv 2.6e-05..2.2e+01  t 2198.2s
+10:32:14 state 3: |F| 1.57e-07 Delta 2.0560552644789145 (-1.31e-16); 2431 tilted steps, margin 2.232e-04, min(c-x) -2.555e-03, <c-x> 0.0189, end rel 1.11e-08 (27 s)
+10:32:42     chord 0: max|F| 1.57e-07 -> 6.92e-09 taken
+10:32:56     chord 1: max|F| 6.92e-09 -> 7.64e-11 taken
+10:33:10     chord 2: max|F| 7.64e-11 -> 1.12e-11 taken
+10:33:24     chord 3: max|F| 1.12e-11 -> 4.94e-13 taken
+10:33:39     chord 4: max|F| 4.94e-13 -> 3.45e-15 taken
+10:33:53     chord 5: max|F| 3.45e-15 -> 8.01e-16 taken
+10:34:07     chord 6: max|F| 8.01e-16 -> 3.50e-17 taken
+10:34:21     chord 7: max|F| 3.50e-17 -> 2.40e-19 taken
+10:34:35     chord 8: max|F| 2.40e-19 -> 5.67e-20 taken
+10:34:50     chord 9: max|F| 5.67e-20 -> 2.47e-21 taken
+10:35:03     chord 10: max|F| 2.47e-21 -> 1.68e-23 taken
+10:35:17     chord 11: max|F| 1.68e-23 -> 4.02e-24 taken
+10:35:30     chord 12: max|F| 4.02e-24 -> 1.74e-25 taken
+10:35:44     chord 13: max|F| 1.74e-25 -> 1.75e-27 taken
+10:35:44 chord steps after call 3: 14 taken, 0 rejected
+10:36:10 state 4: |F| 1.75e-27 Delta 2.0560552687324791 (+7.11e-17); 2431 tilted steps, margin 2.232e-04, min(c-x) -2.555e-03, <c-x> 0.0189, end rel 1.23e-28 (27 s)
+10:36:10 |F| 1.75e-27 < 1e-26: no Newton call
+10:36:25 the converged state's own plan: 2601 tilted steps, 2431 used
+10:36:25 nh30946875h22w_D3.009469_M320: tol, converged True, Delta 2.0560552687324791954736825816355717640950653492681, |F| 1.75e-27, 4 steps, 7049 s
+     7049.48 real     58513.41 user       110.69 sys
+          2882535424  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              253734  page reclaims
+                  24  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   5  voluntary context switches
+            18991502  involuntary context switches
+     469009596039892  instructions retired
+     199610008722344  cycles elapsed
+          1840155888  peak memory footprint
+end 2026-12-16 10:36:25
+job rc 0

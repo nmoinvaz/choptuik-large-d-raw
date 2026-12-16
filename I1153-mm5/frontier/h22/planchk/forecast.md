@@ -130,3 +130,18 @@ Steps of log10(own |F|) per point: W41 -0.13, W42 +0.19, W43 +0.50, W44 +1.29 (x
 | own above 1e-20 (stop file written) | P 0.03 | P 0.12 |
 | stored ratio to record within 10 | P 0.97 | P 0.97 |
 | own gate first fires at | W47 P 0.15, W48 P 0.25, W49 P 0.2, W50 or later P 0.3 | (W45/W46 not above 1e-20: P 0.85) |
+
+### W45/W46 call 1 scored, 09:18 UTC (the six checks 08:45:20 to 08:53:20 ran during it: the four of point_check.sh and the two venv-1294 own runs of m402)
+
+Call 1 ended 09:17:11 (W45, from 08:39:01) and 09:17:51 (W46, from 08:39:31): 2,290 s and 2,300 s against W43/W44's 2,266 and 2,263 s: +24 s (+1.1%) and +37 s (+1.6%). The forecast "lengthened under 1% (under 25 s), P 0.8" was for four runs: W45 +24 s hit on seconds and missed on percent (1.06%), W46 +37 s missed; two more runs overlapped than I forecast for. Without the other lane's runs the per-call times of W37-W40's call 1 (2,279 to 2,326 s) already span this: the overlap is not separable from the call-to-call scatter at this size.
+
+### W45/W46 per-point check scored, 10:40 UTC (point_check.sh W45 W46, 10:36:44 to 10:40:08, four runs rc 0, exit 0, no stop file)
+
+| Point | record \|F\| | stored \|F\| | ratio | own \|F\| | forecast own (range) | own_plan_steps |
+|---|---|---|---|---|---|---|
+| W45 | 1.947e-27 | 1.947e-27 | 1.000 | 2.534e-24 | 5e-23 (3e-24 to 3e-21): miss, 16% under the range | 2531 |
+| W46 | 1.749e-27 | 1.749e-27 | 1.000 | 6.593e-24 | 5e-22 (3e-23 to 1e-19): miss, 4.6x under the range | 2601 |
+
+Stored ratio within 10 (P 0.97 each): hit. Own above 1e-20 (P 0.03, 0.12): no, hit. Own |F| by point, step in log10 from the one before: W44 2.588e-24, W45 2.534e-24 (x0.98, -0.01), W46 6.593e-24 (x2.60, +0.42). The x19.6 of W44 did not continue: the forecast extrapolated the last step's acceleration, and the three steps after W43 are x19.6, x0.98, x2.6. Gate 1e-20 is now 1,517 times above W46. The plan length does not order the |F|: 2545, 2549, 2531, 2601 steps (W43 to W46) against 1.3e-25, 2.6e-24, 2.5e-24, 6.6e-24. What moves it is not known; t5's reading (the stored valley plan's discretization error, growing as D falls) is not contradicted and not shown. The venv-1294 runs of m402 showed it is not the kernel's.
+
+Runs (4 threads, nice 10, worktree 55e8acb2e, overlapping W47/W48's call 1): stored 23.9 s and 33.1 s real (user 42.5, 59.0 s), own 60.7 s and 86.4 s real (user 81.3, 94.3 s), max resident 0.54 to 0.55 GB. Wall forecast hit for the stored runs (24, 33 s against 40 to 42 s: faster, as W45's started with only W47's start-up beside it) and for the own runs (61, 86 s against 78 to 80 s).
