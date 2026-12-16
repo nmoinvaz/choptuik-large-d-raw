@@ -68,3 +68,12 @@ dDelta is 70x W4's step 1 (+3.3e-31): the valley offset moved Delta by -2.3e-29.
 | gate 2 (at most 1e-26) | | passes, no restart | pass |
 
 The restart branch was not needed (`restart1/` holds only its prepared scripts). The factor started 22:25 UTC (forecast 34,000 s, so about 07:50 UTC on 12-16); the iterations end about 08:15.
+
+## Scored: factor (read 07:58 UTC 12-16; run.log)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor seconds | 34,000 (27,000 to 42,000) | 34,306 (a 51 min build of the new venv ran beside it, 22:31 to 23:22 UTC) | hit |
+| smallest pivot | 3e-5 (1e-6 to 1e-4) | 2.58e-5 | hit |
+| largest pivot | 1.4e3 (5e2 to 1e8) | 3.82e3 | in range, 2.7x above the point |
+| sign of M(sigma) | +0 | +0 | hit |
