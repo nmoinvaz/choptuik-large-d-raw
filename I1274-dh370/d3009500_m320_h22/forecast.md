@@ -28,3 +28,15 @@ Rate: sigma 9.00169 is t5's quadratic; mine through the lowest 3 or 4 of my rows
 | exit code | 0 | P 0.9 | |
 
 Timeline from a start at about 22:55 UTC: Newton step 1 about 01:07 UTC 12-17, step 2 about 03:19, factor end about 12:55, run end about 13:20.
+
+## Scored: the checks and the stop rule (read 22:52 UTC; checks.log, probe_stop.txt)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| `plain` check | 3e-25 (1e-26 to 5e-24) | 4.847e-24 (own plan) | in range, 16x above the point, at the top |
+| `stored` check | 4e-25 (3e-26 to 5e-24) | 7.655e-24 | miss, above the range (19x the point, 1.5x the top) |
+| `control` | 3.3e-4 (1e-5 to 1e-3) | 3.474e-4 | hit |
+| check seconds | 30 (15 to 90) | 66 (plain, own plan), 32, 32 | hit; 1.6x the W42 stored 20 s, with another job's processes beside it |
+| stop rule | go | go (stored 7.655e-24, control 3.47e-4), main run started 22:49:18 UTC | hit |
+
+The miss: mm5's commit message for W45 and W46 (a44acf558) gives the per-point checks' own |F| as 2.534e-24 and 6.593e-24, so the valley offset is up an order of magnitude from W42's 3.2e-25 (the planchk set W37-W44 had no W45); I forecast from W32 and W42 alone and read past it. Stored is 7.655e-24, 2.4e-5 of 1e-14, so the rule is not near its bound. Revision of the Newton step 1 forecast, made before its line: the cuts so far (1511x at W42, 443x at W32) land at the residual's floor, 2e-28 to 7e-28, not proportionally below the start, so I keep that floor for a start 24x higher and widen the top: step 1 max abs F 1e-27 (2e-28 to 1e-25; was 4e-28, 1e-28 to 3e-26); step 2 stays 1e-27 (1e-28 to 1e-26) with P(gate) 0.8 (was 0.85). Step 1 is due about 01:00 UTC 12-17.
