@@ -2600,3 +2600,45 @@ Lanes go on by themselves (m401). W47 = lane B, n48, D 3.0094375; W48 = lane A, 
 | point check, own \|F\| | 5e-24 (5e-25 to 2e-22) | 1e-23 (1e-24 to 1e-21) |
 | own above 1e-20 (stop file) | P 0.02 | P 0.04 |
 | stored ratio within 10 | P 0.97 | P 0.97 |
+
+## W47/W48 scored, 12:37 UTC (forecast written after their starts, disclosed above)
+
+Lane records: W47 10:36:15 to 12:32:13, wall 6,958.2 s; W48 10:37:23 to 12:33:37, wall 6,973.9 s. Both converged on tol, 3 Newton calls, 17 chords taken and 0 rejected after call 3 (each call's first chord rejected as before), rc 0, venv-1274, 10 threads, rev d069412f.
+
+| Row | W47 (n48) forecast | W47 actual | W48 (n49) forecast | W48 actual |
+|---|---|---|---|---|
+| Delta - Delta0 | -2.9531e-9 (-2.9620 to -2.9440) | -2.958690e-9 hit (5.6e-12 below the point) | -2.9041e-9 (-2.9180 to -2.8900) | -2.916984e-9 hit (1.0e-12 inside the lower edge) |
+| step from the point before | +48e-12 (+39 to +57) | +42.46e-12 hit | +49e-12 (+39 to +59) | +41.71e-12 hit |
+| d6 | within 1.2e-11 of 0 (P 0.85) | +1.623e-12 hit | same | +2.41e-13 hit |
+| call 1 (s) | 2,240 (2,150 to 2,350) | 2,227 hit | same | 2,249 hit |
+| call 2 (s) | same | 2,186 hit | same | 2,194 hit |
+| call 3 (s) | same | 2,169 hit | same | 2,157 hit |
+| wall (s) | 7,030 (6,900 to 7,300) | 6,958.2 hit | same | 6,973.9 hit |
+| ends | about 12:33 | 12:32:13 hit | about 12:34 | 12:33:37 hit |
+| final \|F\| | 3e-27 (3e-28 to 1e-26) | 1.462e-27 hit | same | 5.854e-28 hit |
+| walk check yes | P 0.9 | yes hit | P 0.9 | yes hit |
+| call 1 end | about 11:14 | 11:13:51 hit | about 11:15 | 11:15:43 hit |
+
+The step has turned: n44 to n49 steps +53.3, +43.8, +46.05, +48.32, +42.46, +41.71 (e-12). My forecast wrote that the step "has not stopped rising"; both actual steps are inside the ranges but 5.5 and 7.3e-12 under the points, and under the three before them. Not a miss of a range, a miss of the tendency.
+d6 n44 to n49: -8.205, +3.548, +1.086, -3.250, +1.623, +0.241 (e-12): 31 to 200 times under the bar 5e-11, the amplitude falling.
+Call times drift down: call 3 of W37-W40 2,249 to 2,267 s, W43 to W46 2,186 to 2,228 s, W47/W48 2,169 and 2,157 s (call 3 has no overlap with a check in any of these). I do not know the cause; the six W45/W46 checks overlapping W47's call 1 did not lengthen it (2,227 s, against 2,290 s for W45's call 1).
+CPU and memory: user 57,466 and 57,740 s, sys 106.4 and 106.5 s, max resident 2.92 and 2.87 GB (record peak_rss_mb 2,788 and 2,737). Own plan steps 2601 and 2654 (stored 2431).
+
+## W49/W50 forecast, written 12:37 UTC AFTER their starts (W49 12:33:00, W50 12:34:51; call 1 from 12:33:28 and 12:35:42), disclosed
+
+W49 = lane B, n50, D 3.009375; W50 = lane A, n51, D 3.00934375; both from the copy start (BUILD no at B1), venv-1274, 10 threads. Steps n46 to n49: +46.05, +48.32, +42.46, +41.71 (e-12), the last two falling.
+
+| Row | W49 (n50) | W50 (n51) |
+|---|---|---|
+| Delta - Delta0 | -2.8760e-9 (-2.8840 to -2.8680) | -2.8360e-9 (-2.8520 to -2.8200) |
+| step from the point before | +41e-12 (+33 to +49) | +40e-12 (+31 to +49) |
+| d6 | within 1.2e-11 of 0 (P 0.88), sign not forecast | same |
+| each call | 2,200 s (2,120 to 2,320) | same |
+| wall | 6,980 s (6,850 to 7,250), ends about 14:29 | same, ends about 14:31 |
+| final \|F\| | 1.5e-27 (2e-28 to 1e-26) | same |
+| walk check yes | P 0.9 | P 0.9 |
+| call 1 end | about 13:10 | about 13:12 |
+| point check, own \|F\| | 4e-22 (4e-23 to 1e-20) | 7e-22 (5e-23 to 3e-20) |
+| own above 1e-20 (stop file) | P 0.07 | P 0.12 |
+| stored ratio within 10 | P 0.97 | P 0.97 |
+| gate first fires at | W49 0.07, W50 0.08, W51 0.15, W52 0.15, W53 or later 0.55 | |

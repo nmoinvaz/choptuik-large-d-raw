@@ -145,3 +145,12 @@ Call 1 ended 09:17:11 (W45, from 08:39:01) and 09:17:51 (W46, from 08:39:31): 2,
 Stored ratio within 10 (P 0.97 each): hit. Own above 1e-20 (P 0.03, 0.12): no, hit. Own |F| by point, step in log10 from the one before: W44 2.588e-24, W45 2.534e-24 (x0.98, -0.01), W46 6.593e-24 (x2.60, +0.42). The x19.6 of W44 did not continue: the forecast extrapolated the last step's acceleration, and the three steps after W43 are x19.6, x0.98, x2.6. Gate 1e-20 is now 1,517 times above W46. The plan length does not order the |F|: 2545, 2549, 2531, 2601 steps (W43 to W46) against 1.3e-25, 2.6e-24, 2.5e-24, 6.6e-24. What moves it is not known; t5's reading (the stored valley plan's discretization error, growing as D falls) is not contradicted and not shown. The venv-1294 runs of m402 showed it is not the kernel's.
 
 Runs (4 threads, nice 10, worktree 55e8acb2e, overlapping W47/W48's call 1): stored 23.9 s and 33.1 s real (user 42.5, 59.0 s), own 60.7 s and 86.4 s real (user 81.3, 94.3 s), max resident 0.54 to 0.55 GB. Wall forecast hit for the stored runs (24, 33 s against 40 to 42 s: faster, as W45's started with only W47's start-up beside it) and for the own runs (61, 86 s against 78 to 80 s).
+
+### W47/W48 per-point check scored, 12:37 UTC (point_check.sh W47 W48, 12:33:49 to 12:37:07, four runs rc 0, exit 0, no stop file)
+
+| Point | record \|F\| | stored \|F\| | ratio | own \|F\| | forecast own (range) | own_plan_steps |
+|---|---|---|---|---|---|---|
+| W47 | 1.462e-27 | 1.462e-27 | 1.000 | 8.048e-23 | 5e-24 (5e-25 to 2e-22): inside the range, 16x above the point | 2601 |
+| W48 | 5.854e-28 | 5.854e-28 | 1.000 | 1.115e-22 | 1e-23 (1e-24 to 1e-21): inside the range, 11x above the point | 2654 |
+
+Stored ratio within 10 (P 0.97 each): hit. Own above 1e-20 (P 0.02, 0.04): no, hit. Own |F| by point and step in log10: W44 2.588e-24 (+1.29), W45 2.534e-24 (-0.01), W46 6.593e-24 (+0.42), W47 8.048e-23 (+1.09, x12.2), W48 1.115e-22 (+0.14, x1.39). Mean over W43 to W48: x3.85 per point. The gate 1e-20 is 90 times above W48; at x3.85 per point that is 3.4 points (W51 to W52), but the steps are x19.6, x0.98, x2.6, x12.2, x1.39: jumps at W44 and W47 and little between. The plan length does not explain the jumps: W46 and W47 have the same 2601 steps, 12x apart in |F|. Runs (4 threads, nice 10, overlapping W49/W50's call 1): stored 28.0 and 29.2 s real (user 50.0, 55.4 s), own 61.3 and 80.5 s real (user 82.9, 93.1 s), max resident 0.55 GB.

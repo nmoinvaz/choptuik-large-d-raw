@@ -218,3 +218,9 @@ D 3.0094375, the walk check's parabola 6 P46 - 8 P45 + 3 P44, Decimal at 60 digi
 
 W48 Delta0 (written 2026-12-16 10:37 UTC, before it starts): 2.0550404511181985274694203416381534303063672390031
 D 3.00940625, the walk check's parabola 6 P47 - 8 P46 + 3 P45, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0). Start: copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W46/nh30946875h22w_D3.009469_M320.npz. Pilot: main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30; kernel and driver of venv-1274 as before. The build keeps the chart and plan of Z1 (--keep_chart).
+
+W49 Delta0 (written 2026-12-16 12:33 UTC, before it starts): 2.0545322773844306444928142663786994838434128534585
+D 3.009375, the walk check's parabola 6 P48 - 8 P47 + 3 P46, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0). Start: copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W47/nh3094375h22w_D3.009438_M320.npz. Pilot: main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30; kernel and driver of venv-1274 as before. The build keeps the chart and plan of Z1 (--keep_chart).
+
+W50 Delta0 (written 2026-12-16 12:34 UTC, before it starts): 2.0540235937621078674872696636011024748930455935021
+D 3.00934375, the walk check's parabola 6 P49 - 8 P48 + 3 P47, Decimal at 60 digits, equal to the Lagrange parabola (lane_tools.py d0). Start: copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W48/nh30940625h22w_D3.009406_M320.npz. Pilot: main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30; kernel and driver of venv-1274 as before. The build keeps the chart and plan of Z1 (--keep_chart).
