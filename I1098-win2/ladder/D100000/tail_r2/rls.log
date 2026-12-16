@@ -28,3 +28,18 @@ release_ls from h13_outer1.npz: D 100000, Delta 1.643997495140069416807638528642
   h15: Delta floor, the pending step's dDelta -2.21e-23 fell by less than 10x (from 2.19e-24) at target |F| 6.02e-58: harmonic 15 not released
   h15 nk totals: 8 solves, 122 products, 97 jvp residuals (134279 s), preconditioner solves 1 s, 1 preconditioners formed (44876 s)
     h17 outer 0 (qq Jacobian) starts 00:24:30 UTC, predicted end 21:17 UTC (75203 s, the last qq outer step)
+    nk: preconditioner formed (GCR at 25 products, |r|/|b| 4.0e-01; kfreeze 17, h17 outer 0 target): Jacobian 45729.73 s, QDLu 0.39 s
+    nk h17 outer 0 target: 3 products, |r|/|b| 1.7e-32, 84718.87 s (refreshed)
+    h17 outer 0: target |F| 6.97e-58, harmonic-17 step 7.30e-19 (86123 s)
+    h17 outer 0: target |F| 6.97e-58 is below --tol, but the step's dDelta +1.14e-24 is above --ddelta 1e-25: the step is taken
+    nk: preconditioner formed (GCR at 25 products, |r|/|b| 3.2e-51; kfreeze 15, h17 outer 0 lam 1 inner it 0): Jacobian 44067.49 s, QDLu 0.52 s
+    nk h17 outer 0 lam 1 inner it 0: |F| 8.97e-19 -> 1.45e-35, 2 products, |dz| 5.5e-18, lam 1, 83186.4 s
+    nk h17 outer 0 lam 1 inner it 1: |F| 1.45e-35 -> 9.36e-68, 15 products, |dz| 2.9e-35, lam 1, 21974.9 s
+    h17 outer 0 trial lam 1: inner converged in 2 steps (|F| 9.36e-68), target |F| 9.36e-68 against 6.97e-58 (194161 s)
+  h17 outer 0: target |F| 6.97e-58 -> 9.36e-68, harmonic-17 step 7.30e-19 (full step's dDelta +1.14e-24), lam 1, Delta 1.643997495140069416806709667938901419842 (194160.8 s)
+    h17 outer 1 (qq Jacobian) starts 06:20:31 UTC, predicted end 12:16 UTC (194161 s, the last qq outer step)
+    nk h17 outer 1 target: 22 products, |r|/|b| 6.2e-33, 31630.79 s
+    h17 outer 1: target |F| 9.36e-68, harmonic-17 step 3.76e-47 (33092 s)
+  h17 outer 1: target |F| 9.36e-68, harmonic-17 step 3.76e-47, the step's dDelta -1.58e-45: released
+  h17 nk totals: 12 solves, 214 products, 139 jvp residuals (193592 s), preconditioner solves 2 s, 3 preconditioners formed (134674 s)
+    h19 outer 0 (qq Jacobian) starts 15:32:03 UTC, predicted end 21:28 UTC (194161 s, the last qq outer step)
