@@ -2730,3 +2730,48 @@ Basis: R4's call 1 took 2,429 s and 2,442 s on this plan (+9% against the old 2,
 
 The own-|F| point rests on the 4x per point growth of W43 to W52 and on R4's final |F| (6.6e-28, 1.1e-28) as the plan's age-0 value: two points of age give about x16, which is 1e-26 and 2e-27;
 I take 5e-27 and widen the range because the old plan's age is not known. Nothing else is predicted from this plan's age.
+
+## W53/W54 scored, 20:21 UTC (forecast above written 18:04:49, lanes started 18:05:24; ends 20:15:49 / 20:17:25; walk checks yes)
+
+| Row | forecast | W53 | W54 |
+|---|---|---|---|
+| calls 1 / 2 / 3 | 2,400 s each (2,300 to 2,520) | 2,422.8 / 2,426.5 / 2,480.6 s: hit | 2,428.7 / 2,442.6 / 2,481.7 s: hit |
+| state 0 \|F\| | 5e-2 (1e-2 to 2e-1) | 4.95e-2: hit | 4.98e-2: hit |
+| chords after call 3 | 12 (0 to 29) | 16 taken, 1 rejected: hit | 18 taken, 1 rejected: hit |
+| final \|F\| | 3e-27 (1e-28 to 1e-26) | 5.101e-27: hit | 4.836e-27: hit |
+| wall | 7,700 s (7,350 to 8,150) | 7,825.6 s: hit | 7,921.5 s: hit |
+| end | about 20:16 (20:10 to 20:25) | 20:15:49: hit | 20:17:25: hit |
+| step, Delta-Delta0 against the previous point of its lane | W53 +40e-12 (+20 to +60), W54 +36e-12 (+15 to +55) | +16.26e-12: MISS (below) | -4.19e-12: MISS (below, negative) |
+| d6 within the bar 5e-11 | P 0.93 | -3.453e-12: hit | +4.728e-12: hit |
+| walk check yes | P 0.93 | yes: hit | yes: hit |
+| stored \|F\| within 10x of the record | P 0.97 | 1.000: hit | 1.000: hit |
+| own-plan \|F\| | 5e-27 (5e-28 to 5e-25) | 5.101e-27: hit | 4.836e-27: hit |
+| own \|F\| <= 1e-20 | P 0.97 | pass: hit | pass: hit |
+| user CPU / max resident | | 63,449 s / 3.01 GB | 64,091 s / 2.86 GB |
+
+Overlap with the SME build (t5 m411; build start 19:25:37, "build checks pass" 20:11:44): call 3 of both runs (19:27:51 to 20:10:23 and about 19:28:15 to 20:10:47) lies inside the build; call 1 and 2 do not (call 2 overlaps the first 1.5 min).
+Call 3 against call 2: +2.2% (W53), +1.6% (W54); against call 1: +2.4%, +2.2%; forecast +4% (0 to +12%): hit. The chords after call 3 ran 0 to 1.5 min beside the build's end.
+The own plan (tol 1e-32) has 2,844 / 2,897 steps against the 2,771 / 2,839 used, and its own \|F\| equals the stored \|F\| to four digits: the plan's error is below the 5e-27 level of the final \|F\|.
+Step series (e-12), n44..n55: +53.3 +43.8 +46.05 +48.32 +42.46 +41.71 +38.18 +28.05 +53.15 +36.94 +16.26 -4.19; the last two fall below my range after R4's replan. No cause found.
+Wall against W51/W52 (7,033.5 / 7,259.1 s): +11.3% / +9.1%; user CPU +8.3% / +7.8%.
+
+## W55 (lane B, n56, D 3.0091875) and W56 (lane A, n57, D 3.00915625), forecast written 20:22 UTC, AFTER both runs started (W55 build skipped, copy start 20:16:45, state 0 at 20:17:19; W56 build did not pass, copy start 20:18:54, state 0 at 20:19:54)
+
+Disclosure: the lanes start the next point by themselves at the end of the last one (lane_b5.sh / lane_a5.sh loop); I wrote no forecast before 20:16 and write this one at 20:22 with their state 0 lines (|F| 5.00e-2 and 5.02e-2) seen. The rows below do not use anything else from the runs.
+Start states: W53's and W54's own npz (plan 6,031 / 6,099 steps, valley 2,771 / 2,839 from R4). The smoke test (2 threads, 8 min) and later the SME A/B share the machine.
+
+| Row | W55 | W56 |
+|---|---|---|
+| calls 1 / 2 / 3 | 2,440 s each (2,330 to 2,560) | same |
+| chords after call 3 | 14 (0 to 29) | 14 (0 to 29) |
+| final \|F\| | 3e-27 (1e-28 to 1e-26) | same |
+| wall | 7,850 s (7,450 to 8,300) | same |
+| end | about 22:28 (22:20 to 22:40) | about 22:30 (22:22 to 22:42) |
+| step, Delta-Delta0 against the previous point of its lane | -10e-12 (-40 to +30) | -15e-12 (-45 to +25) |
+| d6 within the bar 5e-11 | P 0.85 | P 0.85 |
+| walk check yes | P 0.88 | P 0.88 |
+| stored \|F\| within 10x of the record | P 0.97 | P 0.97 |
+| own-plan \|F\| (plan age 4 points) | 3e-26 (5e-27 to 1e-24) | 3e-26 (5e-27 to 1e-24) |
+| own \|F\| <= 1e-20 | P 0.97 | P 0.97 |
+
+The step rows continue the fall of the last two (+53.15 then +16.26 in lane B; +36.94 then -4.19 in lane A) with wide ranges; I have no cause for the fall.

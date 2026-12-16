@@ -173,3 +173,8 @@ Runs (4 threads, nice 10, worktree 55e8acb2e, no lane running): stored 16.7 and 
 Rows in points.md: W51 record 2.818e-27, stored 2.818e-27 (ratio 1.000), own 2.285e-21 (4.2e-21; 1.5e-21 to 1.2e-20: hit), own plan steps 2,771 (steps_tilted 2,431); W52 record 5.112e-27, stored
 5.112e-27 (1.000), own 4.960e-20 (1.5e-20; 4e-21 to 5e-20: hit at the top), own plan steps 2,839. The run took 17 to 39 s per run, 1 min 51 s for both (17:15:52 to 17:17:43).
 Own plan steps W49 to W52: 2,735 2,725 2,771 2,839 (the check's own plan; the pilot's "replan at the state" at tol_step 1e-30 gives the same counts, see R4/).
+
+## W53/W54 per-point check scored, 20:21 UTC
+
+points.md: W53 record 5.101e-27, stored 5.101e-27 (1.000), own 5.101e-27 (forecast 5e-27, 5e-28 to 5e-25: hit), own plan steps 2,844 (used 2,771); W54 4.836e-27, 4.836e-27 (1.000), own 4.836e-27 (hit), own plan steps 2,897 (used 2,839).
+Gate 1e-20 passes; the run took 3 min 48 s (20:17:38 to 20:21:26). The stored and own plans give the same \|F\| to four digits although the own plan has 73 and 58 more steps.

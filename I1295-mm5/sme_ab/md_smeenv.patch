@@ -1,0 +1,23 @@
+diff --git a/src/field.rs b/src/field.rs
+index ca0ec484..38af4787 100644
+--- a/src/field.rs
++++ b/src/field.rs
+@@ -1478,8 +1478,18 @@ struct SmeSeat;
+ 
+ impl SmeSeat {
+     fn take() -> Option<Self> {
++        // diagnostic build: MD_SME_DMAT_USERS=n sets the cap once per process, 0 leaves every product to the lanes
++        static ENV: std::sync::Once = std::sync::Once::new();
++        ENV.call_once(|| {
++            if let Some(n) = std::env::var("MD_SME_DMAT_USERS").ok().and_then(|v| v.parse::<usize>().ok()) {
++                SME_DMAT_USERS_MAX.store(n, Ordering::Relaxed);
++                eprintln!("multidouble: SME dmat users at most {n} (MD_SME_DMAT_USERS)");
++            }
++        });
+         let n = SME_DMAT_USERS.fetch_add(1, Ordering::Relaxed);
+         if n < SME_DMAT_USERS_MAX.load(Ordering::Relaxed) {
++            static FIRST: std::sync::Once = std::sync::Once::new();
++            FIRST.call_once(|| eprintln!("multidouble: first SME dmat product"));
+             Some(SmeSeat)
+         } else {
+             SME_DMAT_USERS.fetch_sub(1, Ordering::Relaxed);

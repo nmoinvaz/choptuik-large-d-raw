@@ -253,3 +253,22 @@ selftest ok
 17:11:57 lane B: STOP file present, W53 not started
 17:15:43 W52 walk check: yes True tol F 5.111572146799275e-27 d 2.8138117121101019274769583151014721394319E-9 Delta-Delta0 -2.813812e-9 prev -2.850754e-9 diff 3.694e-11 d6 3.103e-12 bar 5E-11 waited 0
 17:15:43 lane A: STOP file present, W54 not started
+18:05:23 mm5: lane_stop.txt renamed to lane_stop_m408.txt (t5 m408 step 5: R4 bars a-d pass); lane B W53 (n54) starts from W51r's npz, lane A W54 (n55) from W52r's npz (lane_b5.sh / lane_a5.sh, FIRST_SRC)
+18:05:24 lane A: W54 D 3.00921875: building the start from points 53, 52, 51, 50 (build_start.sh KEEP=1, --keep_chart, 4 threads, controls first); copy start would be /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/R4/W52r/nh30928125h22wr_D3.009281_M320.npz
+18:05:24 lane B: W53 D 3.00925: building the start from points 52, 51, 50, 49 (build_start.sh KEEP=1, --keep_chart, 4 threads, controls first); copy start would be /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/R4/W51r/nh3093125h22wr_D3.009313_M320.npz
+18:05:24 lane A: W54 starts from FIRST_SRC /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/R4/W52r/nh30928125h22wr_D3.009281_M320.npz (t5 m404), no build
+18:05:24 lane B: W53 starts from FIRST_SRC /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/R4/W51r/nh3093125h22wr_D3.009313_M320.npz (t5 m404), no build
+18:05:24 lane A: W54 build did not pass (BUILD no (lane_a5.sh: the first point starts from FIRST_SRC, no build)): W54 runs from the copy start
+18:05:24 lane B: W53 build did not pass (BUILD no (lane_b5.sh: the first point starts from FIRST_SRC, no build)): W53 runs from the copy start
+18:05:24 lane A: starting W54 D 3.00921875 from the copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/R4/W52r/nh30928125h22wr_D3.009281_M320.npz, walk-check Delta0 2.0519837462965683298622976752913636103930763151275 (6 P53 - 8 P52 + 3 P51; Lagrange equal), threads 10, pilot main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30
+18:05:24 lane B: starting W53 D 3.00925 from the copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/R4/W51r/nh3093125h22wr_D3.009313_M320.npz, walk-check Delta0 2.0524944765123625637248014665342384973873678215226 (6 P52 - 8 P51 + 3 P50; Lagrange equal), threads 10, pilot main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30
+19:25:47 mm5: t5 m411 step 2: build_smeab.sh started beside W53/W54 (call 3 overlaps it); output I1295-mm5/sme_ab/build_smeab.out
+20:15:49 W53 walk check: yes True tol F 5.101096628645764e-27 d 2.8093855186149378521261162911326466105036E-9 Delta-Delta0 -2.809386e-9 prev -2.825649e-9 diff 1.626e-11 d6 -3.453e-12 bar 5E-11 waited 0
+20:15:50 lane B: W55 D 3.0091875: building the start from points 54, 53, 52, 51 (build_start.sh KEEP=1, --keep_chart, 4 threads, controls first); copy start would be /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W53/nh30925h22w_D3.009250_M320.npz
+20:16:45 lane B: W55 build did not pass (BUILD no control keep did not fail at KEEP: (rc 1)): W55 runs from the copy start
+20:16:45 lane B: starting W55 D 3.0091875 from the copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W53/nh30925h22w_D3.009250_M320.npz, walk-check Delta0 2.0514725026575682184114406132670890738320412551108 (6 P54 - 8 P53 + 3 P52; Lagrange equal), threads 10, pilot main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30
+20:17:25 W54 walk check: yes True tol F 4.8364276319682924e-27 d 2.8179996331494912559120218470883989106657E-9 Delta-Delta0 -2.818000e-9 prev -2.813812e-9 diff -4.188e-12 d6 4.728e-12 bar 5E-11 waited 0
+20:17:25 lane A: W56 D 3.00915625: building the start from points 55, 54, 53, 52 (build_start.sh KEEP=1, --keep_chart, 4 threads, controls first); copy start would be /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W54/nh30921875h22w_D3.009219_M320.npz
+20:18:54 lane A: W56 build did not pass (BUILD no control keep did not fail at KEEP: (rc 1)): W56 runs from the copy start
+20:18:54 lane A: starting W56 D 3.00915625 from the copy start /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W54/nh30921875h22w_D3.009219_M320.npz, walk-check Delta0 2.0509607448863893461314757231166416749918362995200 (6 P55 - 8 P54 + 3 P53; Lagrange equal), threads 10, pilot main d069412f (worktree choptuik-1153q) with --chord_from 1e-5 --chord_max 30
+20:21:35 mm5: t5 m411 step 3: smoke_smeab.sh started beside W55/W56 builds and starts
