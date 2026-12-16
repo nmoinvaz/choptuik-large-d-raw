@@ -1,0 +1,33 @@
+# Forecast: gamma on mm5's 22-node walk state W43 at D 3.0095625, M 320, 4 threads (written 2026-12-16 13:51 UTC, before any check line)
+
+Machine dh170, 4 threads (one per core), nice 10, alone (nothing else of mine runs).
+Reference runs at M 320, 22 nodes, 5556 and 5712 tilted steps: D 3.0109375 (4 threads alone: Newton step 2 10,355 s, factor 46,288 s, iterations 307, 252, 206, 202 s, compare 203 s, peak 3.049 GB, checks 213, 128, 185 s beside c)
+and D 3.01 (8 threads: Newton 13,311 and 13,498 s, factor 53,115 s with pivots 2.62e-5..3.40e3, iterations 328.6, 269.9, 216.6, 213.2 s, compare 217.3 s, peak 3.236 GB, checks 42, 30, 30 s).
+W43 has 5712 tilted steps (as W29), converged |F| 2.84e-27.
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| `plain` check max abs F | 8e-25 | 1e-25 to 1e-23 | 8.6e-25 at D 3.01 (rii matches at the valley node, the walk at the match node); the same on W43 |
+| `stored` check max abs F | 8e-25 | 1e-25 to 1e-23 | equal to plain at D 3.01 to 4 digits |
+| `control` (`--mutate=chart --plan stored`) max abs F | 3e-4 | 1e-6 to 1e-3 | 2.832e-4 at D 3.01, 2.213e-4 at D 3.0109375 |
+| check seconds (plain, stored, control) | 70, 50, 50 | 30 to 250 | 42, 30, 30 s at 8 threads; 4 threads cost more than half again |
+| stop rule | go, P 0.95 | | |
+| Newton seconds per step (the measure t5 asked for: first step beside 10,355 s of D 3.0109375) | 10,700 | 9,500 to 12,500 | 10,355 s at 4 threads alone, times 5712/5556 |
+| Newton max abs F after step 1 | 6e-28 | 1e-28 to 1e-26 | 4.4e-28 at D 3.01 from 8.6e-25, 4.9e-28 at D 3.0109375 |
+| Newton max abs F after step 2 (bar 1e-26) | 1e-27 | 2e-28 to 1e-26; P(below 1e-26 after each step) 0.85 | 1.8e-27, 6.7e-28 |
+| Newton dDelta per step | magnitude 3e-30 | 3e-32 to 1e-29 | +3.8e-30, +2.6e-31 at D 3.01 |
+| factor seconds, 4 threads | 47,000 | 40,000 to 56,000 | 46,288 s (D 3.0109375), 53,115 / 1.15 = 46,200 s (D 3.01) |
+| pivots smallest / largest | 2.5e-5 / 4e3 | 1e-5 to 6e-5 / 1.5e3 to 8e3 | 2.62e-5 / 3.40e3 at D 3.01, 2.89e-5 / 1.31e3 at D 3.0109375 |
+| iterations to tol 1e-15 | 4 | 4 to 6 | sigma by t5's fit, 4 at D 3.01 (sigma 2.3e-5 off lam by the fit, 1.9e-4 by the run) |
+| seconds per iteration | 300, 250, 205, 200 | 190 to 340 | 307 252 206 202 s at 4 threads |
+| lam | 8.9910 | 8.9908 to 8.9913 | the fit's sigma 8.99100; at D 3.01 the run's lam sat 1.9e-4 above the sigma, and the fit itself 2.3e-5 below lam at D 3.01 |
+| gamma = 1/lam | 0.111222 | 0.111216 to 0.111226 | 1/8.9910 |
+| max abs M(lam)x / max abs x | 2e-23 | 1e-25 to 1e-15 | 9.1e-24 at D 3.01, 3.3e-22 at D 3.0109375 |
+| lam(after) - lam(before Newton) | magnitude 3e-20 | 1e-22 to 1e-17 | -3.07e-20, -1.03e-18 |
+| max resident set | 3.1 GB | 3.0 to 3.8 | 3.049 GB at 4 threads |
+| total wall | 69,000 s (19.2 h) | 60,000 to 82,000 | checks 170 + 2 Newton 21,400 + factor 47,000 + 4 iterations 960 + residual 55 + compare 210 |
+| exit code | 0 | P 0.9 | |
+| end of the run | about 09:01 UTC 17 Dec | 06:31 to 12:38 | starts 13:51 UTC 16 Dec |
+| Newton gate (both steps below 1e-26) | at about 19:51 UTC 16 Dec | | |
+
+Pass (t5): the control fires (above 1e-10), the stored check is at most 1e-14, each Newton step ends below 1e-26, the iterations reach 1e-15 within the 16-step cap.

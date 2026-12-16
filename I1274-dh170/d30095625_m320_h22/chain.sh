@@ -1,0 +1,29 @@
+#!/bin/bash
+# t5's order m406 of 16 Dec: the d3100_m320_h22 chain on W43 (D 3.0095625), 4 threads, venv-m937; chart checks (stop rule), then the main run
+F=$HOME/Source/choptuik-large-d-raw/I1274-dh170/d30095625_m320_h22
+Z=$HOME/Source/i1274-scratch/in_W43_30095625h22.npz
+PY=$HOME/Source/venv-m937/bin/python
+SG=8.99100
+TH=4
+cd $HOME/Source/choptuik-m937/hp
+log() { echo "$(date -u '+%H:%M:%S') $*" >> $F/probe_stop.txt; }
+sha=$(sha256sum "$Z" | cut -d' ' -f1); log "input sha256 $sha"
+run() { # name, extra flags
+  n=$1; shift
+  echo "$n start $(date -u '+%Y-%m-%d %H:%M')" >> $F/checks.log
+  nice -n 10 $PY i1274/rii.py $F/chk_$n "$Z" --tilt --check_only --sigma 0 --threads $TH "$@" > $F/chk_$n.log 2>&1
+  rc=$?
+  grep -E "\|F\||Error|Traceback|stores no plan" $F/chk_$n.log | tail -n 2 >> $F/checks.log
+  echo "$n exit $rc" >> $F/checks.log
+}
+run plain
+run stored --plan stored
+run control --mutate=chart --plan stored
+echo "checks done $(date -u '+%Y-%m-%d %H:%M')" >> $F/checks.log
+ok=$($PY -I $F/rule.py $F/checks.log)
+log "chart rule: $ok"
+case "$ok" in
+  go*) /usr/bin/time -v timeout 60h nice -n 10 $PY i1274/rii.py $F/rii_m320_block "$Z" --tilt --storage block --plan stored --sigma $SG --threads $TH --tol 1e-15 --max_it 16 --newton 2 --compare --save $F/d30095625_m320_h22_newton.npz > $F/rii_m320_block.log 2> $F/rii_m320_block.time
+     log "main run exit $?" ;;
+  *) log "chain: stop, the main run did not start ($ok)" ;;
+esac
