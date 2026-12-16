@@ -72,3 +72,8 @@ Newton step 1 and 2 start from the stored level, so the cuts of job 3 (615 times
 | end of the run | 03:50 UTC 17 Dec | 01:10 to 07:20 |
 
 The result rows (lam, gamma, iterations, residual, compare step, pivots, memory, exit code) stand as forecast above.
+
+## Cross-check with mm5's planchk (t5 m403, read 2026-12-16 09:10 UTC; raw 92e2a51cad, `I1153-mm5/frontier/h22/planchk/results.md`)
+
+mm5 read W41 with `--match valley --plan stored --check_only` on venv-1294 (main 55e8acb2) at 06:33 UTC: 8.786e-25. This job's stored check read 8.786e-25: the same four digits, on another machine and thread count (mm5: 6 threads, macOS NEON; dh610: 10 threads, Linux avx2). Both run the same rii.py and the same hp build, so this is a reproduction of the number across machines, not an independent method. mm5's W37 bench value, 3.264e-27, equals job 4's stored check. With `--match out` mm5 reads W41 at 4.908e-27, the walk's own |F|; the valley match is the cause of the offset (t5).
+The forecast above (stored check 5e-27, basis the median of five earlier readings and W41's own |F|) was written without this number, which was in the raw repository seven hours before it. Basis of the miss: not looking for a measurement of this very state before forecasting. For later points the stored check is forecast from `planchk/results.md` (W38 7.6e-25, W40 6.636e-26, W41 8.786e-25, W42 3.227e-25), and from a fresh planchk read when the state is not in it.
