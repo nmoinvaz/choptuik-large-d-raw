@@ -29,3 +29,7 @@ The step-2 limit stays 1e-26. If |F| after step 2 is above 1e-26 and step 2 cut 
 ## Checks of the gate before the start
 
 `gate.py` was run on three planted logs and throwaway systemd user units (`sleep 300`), 2026-12-15 23:51 UTC, poll 1 s: a step-1 cut of 2 (4e-25 -> 2e-25) stopped its unit; a step-1 cut of 400 passed, and then a step 2 at 2e-26 stopped its unit; a step-1 cut of 400 and a step 2 at 6e-29 left its unit running. All three behave as the selftest says.
+
+## Start and checks
+
+The chain, gate and stamps units started 2026-12-16 08:36:16 UTC, after the second job `d3105_m320_h22` had ended (07:50:14, DONE reported 08:36). The checks read plain 3.587e-27, stored 3.264e-27, control 3.048e-04 (checks.log); rule.py: go at 08:37:22, and the main run started then. Scored: forecast.md.

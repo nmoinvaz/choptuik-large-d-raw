@@ -30,3 +30,45 @@ Load. This job starts when the second job has ended (its end forecast 04:50 UTC 
 | factor line prints | 15:45 UTC | 12:30 to 21:30 | runs alone from about 09:35 (the third job ends): about 23,000 s solo after step 2 |
 | end of the run | 16:15 UTC | 13:00 to 22:00 | 4 iterations and `--compare` about 27 min solo |
 | exit code | 0 | P 0.85 | the gate or the rule stops it with P 0.12 |
+
+## Revised at the start (chain unit started 2026-12-16 08:36:16 UTC, written 2026-12-16 08:36:44 UTC, before any check line)
+
+The second job ended 07:50:14 (DONE reported 08:36). The chain, gate and stamps units started 08:36:16, S = 08:36. The third job's factor line printed 08:34:20 (35,092 s, the last 2,646 s alone); its four iterations and compare step run beside this job's checks and Newton step 1 until about 09:10 to 09:15 (the second job's took 2,169 s beside the third), so this job shares the machine for about 2,000 s only and then runs alone. A solo Newton step is not measured: 3,500 to 5,300 s solo-equivalent (7,634 to 8,441 s shared at 0.57 to 0.70; the second job's 5,542 s mostly beside the third job); the factor 23,000 s solo (20,000 to 30,000; the second job's 44,003 s and the third job's 35,092 s were shared).
+The table's time rows move to these, the others are unchanged except the compare step, whose range follows the second job's -4.1e-24 and the first job's +2.9e-21:
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| end of the checks and the rule | 08:39:30 UTC | 08:38:30 to 08:43 | three checks of about 60 s beside the third job |
+| Newton line 1 prints | 10:05 UTC | 09:35 to 10:50 | 2,000 s shared at 0.63 (1,260 s of progress), then 3,240 s of a 4,500 s solo step |
+| Newton line 2 prints | 11:20 UTC | 10:35 to 12:15 | alone, 4,500 s |
+| factor line prints | 17:45 UTC | 16:15 to 19:45 | 23,000 s solo after step 2 |
+| end of the run | 18:15 UTC | 16:45 to 20:30 | 4 iterations (about 330 s solo each) and `--compare` about 30 min |
+| Newton seconds per step | 7,500 (step 1, beside the third job to 09:12), 4,500 (step 2, alone) | step 1: 5,500 to 9,000; step 2: 3,500 to 5,500 | as above |
+| lam(after) - lam(before Newton), compare step | magnitude 3e-23 | 1e-25 to 1e-20 | +2.899e-21 (W3), -4.132e-24 (W13) |
+| max resident set | 3.3 GB | 2.8 to 4.2 GB | 3.40 GB (W3), 3.27 GB (W13) |
+
+## Scored: the checks and the stop rule (read 2026-12-16 08:38 UTC; checks.log, probe_stop.txt)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| `plain` check (own plan, 2289 valley steps), max abs F | 4e-25 (2e-25 to 8e-25; at most 1e-14 P 0.97) | 3.587e-27 | MISSED below the range: 112 times under the point, 56 times under its low end; at most 1e-14 hit. t5's 4e-25 missed the same way |
+| `stored` check, max abs F | 4e-25 (same range; within 1.5 times of plain P 0.9) | 3.264e-27 | MISSED below the range, 123 times under the point; within 1.5 times of plain hit (0.91); 3.6 times W37's own 9.18e-28 (W21: 33 times, W13: 67.6 times) |
+| `control` (`--mutate=chart --plan stored`), max abs F | 2.5e-4 (1e-6 to 1e-3; above 1e-10 P 0.97) | 3.048e-04 | hit, 1.2 times the point; fires (above 1e-10) |
+| check seconds, each | 60 (35 to 110) | 27, 20, 17 (logged run seconds; 66 s for the three, 08:36:16 to 08:37:22) | MISSED below the range |
+| stop rule | go, P 0.95 | go (08:37:22) | hit |
+| end of the checks and the rule | 08:39:30 (08:38:30 to 08:43) | 08:37:22 | MISSED early by 2 min 8 s, 1 min under the range |
+
+The valley-match offset did not keep growing as D falls: 1.578e-25 at W21, 3.0e-25 at W32 (t5), 3.3e-27 at W37. The ratio of the offset to the state's own |F| is 3.6 here and was 33 to 68 at W21 and W13, so the offset is not set by D alone.
+
+Revised after the checks (08:38 UTC), from the start level 3.264e-27 (W13 started at 5.222e-27, W21 at 1.578e-25, W3 at 4.451e-27); the main run started 08:37:22, 2 min before the time rows above, which move 2 min earlier and are otherwise unchanged:
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| Newton max abs F after step 1 | 2e-29 | 2e-30 to 5e-28; P(cut at least 3 times, the gate) 0.9 | W13: 5.222e-27 to 1.554e-29 (cut 336); W3: 4.451e-27 to 4.434e-28 (cut 10); W21: 1.578e-25 to 2.565e-28 |
+| Newton max abs F after step 2 | 1e-28 | 1e-29 to 2e-27; P(at most 1e-26, given step 1 passed) 0.95 | 1.843e-29 (W21), 6.353e-28 (W13), 2.678e-28 (W3) |
+| the gate passes both steps | P 0.88 | | |
+| Newton dDelta, step 1 | magnitude 3e-31 | 3e-32 to 1e-29 | -6.486e-31 (W13), dDelta/|F| about 4e-4 at W21 |
+| Newton line 1 prints | 10:03 UTC | 09:33 to 10:48 | |
+| Newton line 2 prints | 11:18 UTC | 10:33 to 12:13 | |
+| factor line prints | 17:43 UTC | 16:13 to 19:43 | |
+| end of the run | 18:13 UTC | 16:43 to 20:28 | |
