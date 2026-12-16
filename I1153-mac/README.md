@@ -48,3 +48,11 @@ while the other 20 hold 3,260 against 1,524. Replanning every segment at the che
 - `replan_delta_check.py NEW.json STORED.json NEIGHBOUR.json`: the walk's bar on a replan, |Delta(new) - Delta(stored)| at
   most 1e-20, with its control (against the next point) always run. Tested on W47/W48: the same file passes, W47 as the
   stored one fails (5.1e-4).
+- `plan_diag.py`, `plan_diag_W49r.log`, `plan_diag_W49.log` (the Mac, venv-fft, worktree d1d5147d9): why mm5's R3 (every segment
+  replanned) failed its own-plan check at 1e-17. Each log gives the state's stored plan against a fresh plan at tol 1e-32,
+  then the stored plan with one segment taken from the fresh one. On W49 (solved on the walk's plan) only the valley carries
+  the fresh plan's |F| (5.536e-22); every other segment's fresh plan, even at a fifth of the steps (segment 18: 386 -> 68),
+  leaves |F| at 1.504e-27. On W49r (re-solved on the replanned coarse outer segments) the valley's fresh plan is its own to
+  1.7e-8 in step size, and the 1.082e-17 comes from segments 16-19, where the fresh plan asks 2-3 times the steps used
+  (segment 18: 68 -> 180). So the coarse outer plan holds at a state solved on the fine one, but a state solved on the coarse
+  one is rough there. The fix ordered in m408: replan the valley only (pilot.py --replan without --replan_all).
