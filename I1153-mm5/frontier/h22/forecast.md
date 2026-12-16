@@ -2427,3 +2427,34 @@ The wall of both runs, 7,119 to 7,122 s, is 31 to 57 s above W33 to W38's (7,065
 
 Delta0 of the walk checks: W41 2.05858345056607125683, W42 2.05807882584924807090. The state 0 margins, 2.736e-4 (W41) and 2.659e-4 (W42), are those of the copy starts at the new D; the B1 margin rows of the 23:20 table are of the converged states and are open.
 Hold: touched h22/lane_stop.txt at 00:50:12, after both starts, so each lane exits at its loop top when its run and walk check end (lane_b4.sh lines 27 and 31), for the bench of PR #1295 (t5 m388). The file is excluded from push5.sh's rsync.
+
+t5 m390 (00:58 UTC): the walls of W41 and W42 are on venv-1294 (the PR #1294 engine), so they are not scored as a like-for-like speed against W39/W40. Their wall rows stay in the table for the record.
+
+## W41 and W42 call 1 scored and call 2 and end forecast, 01:36 UTC (W41 call 1 ended 01:35:52, W42 01:36:09; call 2 of both started about 01:36 and no call 2 line is read yet)
+
+| Row | W41 (n42) forecast | actual | W42 (n43) forecast | actual |
+|---|---|---|---|---|
+| call 1 end \|F\| | 3.0e-4 (1.5e-4 to 5e-4) | 3.21e-4, hit | same | 3.24e-4, hit |
+| call 1 duration (call start to state 1) | 2,340 s (2,280 to 2,450), written 23:20 with the build "running throughout" | 2,770 s (00:49:42 to 01:35:52), MISS, 320 s above the range | same | 2,748 s (00:50:21 to 01:36:09), MISS, 298 s above |
+
+Call 1 of W39 and W40 took 2,326 s with the m381 build running 27 min of it; W33 to W38 took 2,271 to 2,283 s with nothing beside them. W41/W42's call 1 is 420 to 500 s longer than those, and two things changed together: the PR #1295 build ran the whole call (4 jobs, 45+ min; rustc 8.4 GB; machine load 17.7 to 30) and the pilot now runs on venv-1294 (the PR #1294 engine; t5 says the walls are not like-for-like). One pair cannot separate them. Test: the build ends in the next 5 to 20 min, so call 2 sees it for only that part; if the engine is the cause, call 2 lasts about 2,750 s as call 1 did, and if the build is, about 2,300 to 2,500 s.
+
+Forecast for the rows still open, written with call 2 about 5 min old:
+
+| Row | W41 (n42) | W42 (n43) |
+|---|---|---|
+| call 2 duration | 2,450 s (2,250 to 2,800); engine-cause 2,750, build-cause 2,300 to 2,500 | same |
+| call 2 end | 02:16:40 (02:13 to 02:23) | 02:17:00 (02:13 to 02:23) |
+| call 2 end \|F\| | 2.7e-6 (1.6e-6 to 4e-6; W39 2.61e-6, W40 2.69e-6) | same |
+| chord after call 2 | 0 taken, 1 rejected (P 0.6), else 1 taken, 1 rejected | same |
+| last Newton call end \|F\| | 5e-8 (6e-9 to 2e-7) | same |
+| final \|F\| | 1e-27 (3e-28 to 1e-26) | same |
+| Delta - Delta0 | -3.2342e-9 (-3.2450 to -3.2230), step +45.7e-12 (+41 to +52) | -3.1862e-9 (-3.2020 to -3.1700), step +48e-12 (+41 to +55) |
+| diff to the lane's previous point | +91e-12 (+85 to +98) | +94e-12 (+87 to +103) |
+| d6 | 0 (-3e-12 to +3e-12) | same |
+| wall | 7,900 s (7,200 to 8,600) | same |
+| end | 03:01 (02:50 to 03:12) | 03:01 (02:50 to 03:12) |
+| walk check | yes (P 0.9) | yes (P 0.9) |
+| waited | 0 s | 0 s |
+
+The Delta rows: W40's -3.279904e-9 plus the step. The steps of Delta - Delta0 (e-12) n36 to n41 were 32.28, 35.78, 38.67, 41.30, 40.51, 45.38; the point +45.7 holds the last step and the range covers a fall to 41 and a rise to 52. The bench starts when both end, so it starts about 03:02 against the 02:50 of its forecast.
