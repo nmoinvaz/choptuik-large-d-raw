@@ -71,3 +71,28 @@ Revision, written 2026-12-15 11:20 UTC, before the factor ends. Load averages at
 | Newton dDelta, step 2 | magnitude 2e-31 (1e-32 to 3e-30) | +2.354e-31 | hit |
 
 The factor line is expected at about 21:55 UTC (33,830 s from 12:31), the end of the run about 22:12.
+
+## Scored: the factor, the iterations and the end of the run (read 2026-12-16 00:16 UTC; the run ended 2026-12-16 00:13:35 UTC, the factor line was stamped 49469 s after the start, 23:52 UTC on 12-15)
+
+Numbers from `score.py` and the JSON rows. The factor ran from 12:31 UTC; the #1294 build (22:32:58 to 22:58:15 UTC, `../../I1294-macm3/build_load.log`) shared its cores for 25 of the factor's 681 minutes; the factor process's CPU in those 103 samples averaged 522% (range 307 to 599%), and the whole run's CPU over wall was 587%.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor seconds | 43,500 (36,000 to 54,000); revised 33,830 (28,000 to 42,000) | 40878.4 | first-written: hit, 6.0% below the point; revised: inside the range, but 20.8% above its point (scaling my previous factor by the Newton-step ratio 0.776 overpredicted the speed-up; the same scaling from mm5's times predicted the W2 factor to 3%; cause not established) |
+| factor against my D 3.01084375 factor (43,597 s) | 1.0 (0.83 to 1.25) | 0.9376 | hit |
+| smallest / largest pivot of M(sigma) | 2.9e-5 / 1.3e3 (1e-5 to 5e-5 / 1.1e3 to 1.7e3) | 2.845e-05 / 1.374e+03 | hit |
+| lam | 8.7985 (8.7982 to 8.7990) | 8.7984900354566537690221 | hit; the rises per step grew as extrapolated: (lam - 8.7840894957476814777)/3 = 0.00480018 per step, and the growth-of-1.2e-5 sum 4.788e-3 + 4.800e-3 + 4.812e-3 gives 8.79848949575, 5.4e-7 below the actual; t5's constant 4.776e-3 would have given 8.7984175 |
+| gamma = 1/lam | 0.113656 (0.113649 to 0.113660) | 0.1136558654917086146 | hit |
+| iterations to tol 1e-15 | 4 (3 to 6) | 4 (corrections 3.306e-05, 2.188e-11, 4.840e-16, 2.811e-20); lam - sigma = 9.0035e-5 | hit |
+| seconds per iteration | 245 (190 to 330) | 314.4, 261.5, 209.9, 213.8; mean 249.9 | hit |
+| max abs M(lam)x / max abs x | 5e-23 (1e-25 to 1e-19) | 1.982e-25 | inside the range, 250 times below the point |
+| lam(after) - lam(before Newton) | magnitude 2e-19 (1e-21 to 3e-18) | -6.280e-22 (gamma +8.112e-24) | miss, 1.6 times below the bottom of the range |
+| residual check, compare step seconds | 52, 211 (40 to 120, 150 to 330) | 50.7, 210.0 | hit |
+| max resident set | 3.4 GB (3.2 to 4.0) | 3.006 GB (peak footprint 3.377 GB) | resident: miss, 6% below the bottom; footprint: hit against 3.333 GB last time |
+| main-run wall | 55,800 s (48,000 to 66,000); revised 43,471 | 50729.33 s (14.09 h, 5.87 cores) | first-written: hit, 9.1% below the point; revised: miss, 16.7% above its point |
+| exit code | 0 | the result and compare rows are complete, the log has the `time -l` footer and no traceback or alarm; chain.sh records no separate exit code | hit as far as it shows |
+| end of the run | about 01:38 UTC on 12-16 (23:28 to 04:28); revised about 22:12 UTC on 12-15 (20:14 to 01:00) | 00:13 UTC on 12-16 | first-written: hit, 1 h 24 min early; revised: inside the range, 2 h 1 min late |
+
+Pass (t5): the control fired (2.240e-04 against 1e-10), both Newton steps ended below 1e-26 (1.594e-28, 4.610e-29), the stored check was at most 1e-14 (3.333e-26, with the match-node cause in the README), the iterations reached 1e-15 in 4 steps (cap 16), and the run ended in 14.09 h inside the 30 h timeout. All hold.
+
+Two lines of `score.py` do not apply to this folder and are not quoted: "lam - mm5 lam at 3.01090625 (two steps of 3.125e-5)", "gamma - mm5 gamma" and "lam - sigma 8.7838" are the W2 run's (D 3.01084375, sigma 8.7838), and its "ratio to 38,000" compares with my D 3.0109375 factor. The comparisons here are against W2: lam - lam(W2) = 0.01440053971 over three steps of 3.125e-5 in D, gamma - gamma(W2) = -0.0001863261759.

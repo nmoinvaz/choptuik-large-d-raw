@@ -29,3 +29,15 @@ The stored check against the pilot's max abs F (2026-12-15 10:18 UTC, from t5's 
 ## Report
 
 To t5 at the end of the checks, after each Newton step, and at the end: lam, gamma, residual, steps, the checks, the factor's time against my D 3.01084375 factor (43,597 s at 6 threads), and the raw commit.
+
+## Result (2026-12-16 00:16 UTC; run ended 2026-12-16 00:13:35 UTC; numbers from `score.py` and the JSON rows)
+
+- lam 8.798490035456653769022, gamma = 1/lam 0.1136558654917086146 at D 3.01075, M 320, 22 nodes (mm5's walk state W5).
+- max abs M(lam)x / max abs x 1.982e-25; 4 steps to tol 1e-15 (corrections 3.306e-05, 2.188e-11, 4.840e-16, 2.811e-20); lam - sigma (8.7984) = 9.0035e-5.
+- Checks: plain 3.333e-26, stored 3.333e-26, control 2.240e-04; rule go (the stored value is rii.py's valley-match arrangement, see above). Newton: 3.333e-26 -> 1.594e-28 (dDelta +2.222e-30, 4184 s) -> 4.610e-29 (dDelta +2.354e-31, 4386 s); the gate passed.
+- Factor 40878.4 s (pivots 2.845e-05 to 1.374e+03) against 43,597 s at D 3.01084375 (`../d31084375_m320_h22/`, same plan, threads and machine): 0.938 times. Iterations 314.4, 261.5, 209.9, 213.8 s; residual check 50.7 s; compare step 210.0 s; wall 50729.33 s (14.09 h); peak resident 3.006 GB (footprint 3.377 GB).
+- Against D 3.01084375: lam - lam(W2) = 0.01440053971 over three steps of 3.125e-5 in D (0.00480018 per step), gamma - gamma(W2) = -0.0001863261759.
+- Compare (rerun of the iteration at the state before the Newton steps): lam(after) - lam(before) -6.280e-22, gamma +8.112e-24. This is the shift the two Newton steps cause in the run's own lam, not an error bar on gamma.
+- The #1294 build (22:32:58 to 22:58:15 UTC on 12-15) shared the cores for 25 of the factor's 681 minutes (the factor process averaged 522% CPU in those samples, 587% over the whole run).
+- `score.py` is the copy from `../d31084375_m320_h22/`; its last three lines (mm5 comparison at D 3.01090625, sigma 8.7838) and its "ratio to 38,000" are that run's and are not used here.
+- Scored forecast: `forecast.md`. Files: `rii_m320_block` (JSON rows), `rii_m320_block.log`, `nh31075h22w_D3.010750_M320_newton.npz` (the state after the Newton steps), `score.py`.
