@@ -56,3 +56,13 @@ Checks took 103 s in all (the unit's own rule line at 15:15:53). The main run st
 | Newton dDelta per step | magnitude 3e-31 | +3.829e-30, +2.618e-31 | step 1 above the range (10 times the top), step 2 inside |
 
 Why the steps ran long (t5's question, 23:43 UTC): nothing else of mine ran in step 1's hours (15:16 to 19:00 UTC; this chain, its watcher and idle waiters), and the m55e build overlapped only the last 13 minutes of step 2. The load average is 8.6 to 9.5 on 8 threads (i.e. this job alone); the process runs 8 worker threads at about 94% each; the clock is 3.8 GHz, governor performance, turbo on. The work is 2.8% more than D 3.0109375's (5712 tilted steps against 5556). So the forecast's premise was wrong: 8 threads on 4 cores (hyper-threads) did not gain 1.3 over 4 threads alone, they lost 1.25 (13,311 s against 10,355 s at 4 threads alone, 1.03 times the work). Not tested: only a 4-thread run of the same step would separate hyper-thread contention from anything else.
+
+## Scored: the factor (read 13:28 UTC 16 Dec; the line came at 79,954 s of the run, 13:28:27 UTC)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor seconds, 8 threads | 36,000 (27,000 to 48,000) | 53,115 | miss, 1.48 times the point and above the range; the 4-thread factor of D 3.0109375 was 46,288 s, so 8 hyper-threads cost 1.15 times here (the Newton steps cost 1.25 times) |
+| factor seconds, my 23:50 UTC hc estimate | 58,000 (46,000 to 58,000) | 53,115 | inside; 8% below the point |
+| pivots smallest | 2.9e-5 (1e-5 to 6e-5) | 2.62e-5 | hit |
+| pivots largest | 1.3e3 (7e2 to 3e3) | 3.40e3 | miss, 2.6 times the point and above the range (2.89e-5 / 1.31e3 at D 3.0109375) |
+| sign, ln\|det\| | sign +0, nan as at D 3.0109375 | sign +0, nan | hit |
