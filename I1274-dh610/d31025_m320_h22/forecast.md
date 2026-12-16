@@ -101,3 +101,18 @@ Note on the point scored above: the table's first row for step 2 (18:09, before 
 | smallest / largest pivot of M(sigma) | 3e-5 / 1.4e3 (5e-6 to 2e-4 / 5e2 to 1e5) | 2.74e-05 / 2.15e+03 | both in range; the largest 1.5 times the point |
 
 Revised after the line: the iterations (4, then the compare step) run beside the D 3.00975 job's checks and Newton step 1 (chain started 08:36:16); the second job's took 2,169 s beside this job. The run ends about 09:10 UTC (08:55 to 09:45). lam 8.8771 (8.8762 to 8.8780), gamma 0.112649, 4 iterations, peak RSS 3.4 GB, exit 0 as before; the compare step: the second job's -4.1e-24 is under this table's range (1e-23 to 1e-18), so its point stays 3e-21 and the range is open below.
+
+## Scored: the iterations, the compare step and the end of the run (read 2026-12-16 08:56 UTC; run.log, run, /usr/bin/time -v; unit ended 08:56:15)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| end of the run | 09:10 UTC (08:55 to 09:45), revised 08:35; the 18:09 table's 06:40 UTC 16 Dec (04:45 to 10:30) | 08:56:15 (unit end) | in range, 14 min before the revised point and 2 h 16 min after the 18:09 point |
+| lam | 8.8771 (8.8762 to 8.8780) | 8.877189085632558088329657 | in range; the point 8.9e-5 under, sigma 8.8772 was 1.091e-5 above lam (the first job's sigma was 1.22e-4 above, the second's 3.28e-5 below) |
+| gamma = 1/lam | 0.112649 (0.112638 to 0.112661) | 0.1126482707931125954126804 | in range; the point 7.3e-7 above |
+| iterations to tol 1e-15 | 4 (3 to 5; at most 16 P 0.97) | 3 (corrections 3.611e-06, 2.884e-13, 9.085e-19) | point MISSED by one, range and P hit; the first two jobs took 4 |
+| seconds per iteration | 330 solo, 500 to 650 shared (250 to 450 solo) | 128.7, 125.8, 130.9 (cumulative 128.7, 254.5, 385.4 s; 6, 5, 4 evaluations) | MISSED low, 2.6 times under the solo low end and about 4 times under the shared range; the first two jobs' iterations took 470 to 652 s each beside another job's step. Cause not known. This job's iterations ran beside the D 3.00975 job's checks and Newton step 1 (cpu 913% and 965% at 08:42) |
+| max abs M(lam)x / max abs x | 1e-24 (1e-25 to 1e-23) | 7.157e-25 | hit |
+| lam(after) - lam(before Newton), compare step | magnitude 3e-21 (1e-23 to 1e-18) | +2.460e-21 (gamma -3.122e-23); 416.1 s, 4 evaluations | hit, same sign as the first job's +2.899e-21 and 1.2 times under the point |
+| max resident set | 3.4 GB (2.8 to 4.2) | 3.33 GB (3,327,120 kB) | hit |
+| wall | not forecast | 14:41:39 | run clock 52,899 s: Newton 16,488 s, factor 35,092 s, iterations and compare 1,319 s |
+| exit code | 0, P 0.78 | 0 | hit |
