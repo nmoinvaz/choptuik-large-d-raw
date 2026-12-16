@@ -53,3 +53,13 @@ The stored |F| sits above the walk's own final |F| because rii.py evaluates the 
 | gate 1 (cut at least 3x) | | passes | pass |
 
 First x86 timing of 55e8acb2 on a tilted state: 1.386 s per plan step (5691 steps, if the stored plan has the same count), the same as main 937cee01c's 1.378. Step 2 is due about 12:46 UTC.
+
+## Scored: Newton step 2 (read 12:46 UTC; run.log, gate.out; gate 2 passes, factor starts)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 2: max abs F after | 3e-28 (5e-29 to 1e-26) | 1.898e-27 (from 2.136e-28: it rose 8.9x), dDelta -5.681e-31 | in range, 6x above the point |
+| Newton seconds, step 2 | 8,300 (6,800 to 10,200) | 7891 (step 1: 7889; D 3.00990625: 7887) | in range, 5% below the point |
+| P(gate 2: at most 1e-26) | 0.85 | passes, no restart | hit |
+
+Step 2 did not cut: the residual rose to 1.9e-27, as at W4 (4.38e-28 to 2.08e-27) and unlike W32 (6.8e-28 to 2.5e-28). That is about the 1e-27 noise level of the residual, still far inside the gate. dDelta is 3.8e-31, so the state moved by nothing the residual can see. The factor started 12:45 UTC (forecast 34,000 s, so about 22:15 UTC; the iterations end about 22:40).
