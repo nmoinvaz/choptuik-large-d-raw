@@ -33,3 +33,18 @@ repository (branch wip/i1153-lowerD).
 ## Software
 
 ~/venv-314 (Python 3.14, numpy, scipy 1.18.1), hpkernel built 2026-11-08 (load, make_solver, integrate only).
+
+## replan_h22: the 22-node walk's plan replanned (t5's m404, 2026-12-16)
+
+The walk of `I1153-mm5/frontier/h22` kept one plan from W2 on. At W48 (D 3.00940625) its fresh-plan check (`rii.py --plan
+own`, tol 1e-32) read 1.1e-22, 90 times under the 1e-20 gate and rising. `plan_steps_W48.txt` (`plan_steps.py`) gives the
+reason: of the 21 segments only the tilted valley (segment 7) has fewer steps than a fresh plan needs (2,431 against 3,026),
+while the other 20 hold 3,260 against 1,524. Replanning every segment at the check's tolerance (`pilot.py --replan
+--replan_all --tol_step 1e-32 --hmax 0.05`) makes the walk's plan the check's own and cuts the steps from 5,691 to 4,550.
+
+- `lane_a5.sh`, `lane_b5.sh`: mm5's `lane_a4.sh` and `lane_b4.sh` (raw 938ed9d624) with one change: `FIRST_SRC=<state.npz>`
+  replaces the first point's source state and skips its build, so the first point after the replan starts from the
+  replanned state as a copy start. `bash -n` passes on both.
+- `replan_delta_check.py NEW.json STORED.json NEIGHBOUR.json`: the walk's bar on a replan, |Delta(new) - Delta(stored)| at
+  most 1e-20, with its control (against the next point) always run. Tested on W47/W48: the same file passes, W47 as the
+  stored one fails (5.1e-4).
