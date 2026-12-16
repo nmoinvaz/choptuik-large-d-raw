@@ -1,0 +1,41 @@
+# Forecast: gamma at D 3.00959375, M 320, 22-node state W42 (written 2026-12-16 before any check line)
+
+Basis: my run at D 3.00990625 (`../d30990625_m320_h22/`, same recipe, main 937cee01c, 5691 plan steps; scored in its forecast.md): checks stored 3.030e-25 (the valley match node's offset, t5), control 3.121e-4, Newton 7844 and 7887 s (1.38 to 1.39 s per plan step), then |F| 6.846e-28 and 2.525e-28, factor 34306 s (a 51 min build beside it), pivots 2.58e-5..3.82e3, 4 iterations (267, 220, 176, 176 s), residual 6.7e-27, lam 8.9332455839, wall 51,123 s, 3.29 GB. W4 (D 3.01078125) before it: factor 33755 s, pivots 2.85e-5..1.39e3.
+W42's walk final is |F| 7.8e-28 (W32's was 3.6e-27, W4's 2.5e-28); same 22 nodes and 2431 tilted steps, so the stored plan should have the same 5691 plan steps (to be read in the first check line).
+Rate: a quadratic in (ln(D-3), ln lam) through the three lowest readings (D 3.010875 lam 8.77931342, 3.01078125 lam 8.79367774, 3.00990625 lam 8.93324558) gives 8.98567 at D 3.00959375, t5's sigma; the two-point slope (-0.186) alone gives 8.9867. The last prediction by the fit without the new row missed by 1e-5 (8.93324 against 8.93325), the one before by 9e-5.
+New in this run: the build is main 55e8acb2 (multidouble 10.3.0, multishoot 10.1.1, multisolver 0.9.1) on x86 AVX2. t5 saw the newer kernel about 19% slower on NEON under two-lane load; here the machine is alone. 19% on 7,860 s would be 9,350 s. multishoot 10.1.1's reused buffers and multidouble 10.2 to 10.3's row-block updates without masks should help, not hurt, on x86; I put the point at +6% and the range wide.
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| `plain` check, max abs F | 3e-25 | 1e-27 to 3e-24 | W32's 3.03e-25 (valley offset) |
+| `stored` check | 3e-25 | 1e-27 to 3e-24 | same |
+| `control` | 3e-4 | 1e-5 to 1e-3 | 3.12e-4 at W32, 2.3e-4 at W4 |
+| check seconds, each | 30 | 15 to 90 | 26 to 35 s earlier |
+| stop rule | go, P 0.95 | | |
+| Newton max abs F after step 1 | 7e-28 | 1e-28 to 3e-26 | W32: 6.8e-28 from 3.0e-25 (443x) |
+| Newton max abs F after step 2 | 3e-28 | 5e-29 to 1e-26; P(gate: at most 1e-26) 0.85 | W32: 2.5e-28 |
+| Newton seconds per step | 8,300 | 6,800 to 10,200 | 1.46 s per plan step x 5691 (W32: 1.38 on main 937cee01c; +6% for the new build); t5's 19% would be 9,350 |
+| factor seconds | 34,000 | 27,000 to 42,000 | W32: 34,306 (beside a build), W4: 33,755 |
+| smallest / largest pivot | 3e-5 / 3e3 | 1e-6 to 1e-4 / 5e2 to 1e8 | W32: 2.58e-5 / 3.82e3 |
+| sign of M(sigma) | +0 | | W32, W4 |
+| lam | 8.98568 | 8.9850 to 8.9870 | sigma 8.98567; the fit's last two misses 1e-5 and 9e-5, the 3-point step is longer here |
+| gamma = 1/lam | 0.111288 | 0.111279 to 0.111296 | |
+| iterations to tol 1e-15 | 4 | 4 to 7 | W32 (sigma 4.6e-5 below lam), W4: 4 |
+| seconds per iteration | 230 | 170 to 330 | W32: 267, 220, 176, 176 |
+| max abs M(lam)x / max abs x | 1e-26 | 1e-27 to 1e-15 | 6.7e-27 at W32 |
+| lam(after Newton) - lam(before), magnitude | 1e-23 | 1e-24 to 1e-17 | 2.3e-23 at W32 |
+| max resident set | 3.3 GB | 2.6 to 4.2 | W32: 3.29 GB |
+| whole run | 52,000 s (14.4 h) | 42,000 to 64,000 | W32: 51,123 s, +6% on the Newton steps |
+| exit code | 0 | P 0.9 | |
+
+## Scored: the checks and the stop rule (read 08:22 UTC; checks.log, probe_stop.txt)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| `plain` check | 3e-25 (1e-27 to 3e-24) | 1.585e-25 (own plan) | hit |
+| `stored` check | 3e-25 (1e-27 to 3e-24) | 3.227e-25 | hit |
+| `control` | 3e-4 (1e-5 to 1e-3) | 3.280e-4 | hit |
+| check seconds | 30 (15 to 90) | 39 (plain, own plan), 20, 20 | hit (stored 20 is below the point, in range) |
+| stop rule | go | go (stored 3.227e-25, control 3.28e-4), main run started 08:22:13 UTC | hit |
+
+Newton step 1 is due about 10:35 UTC (8,300 s after 08:22), step 2 about 12:55 UTC.
