@@ -77,3 +77,19 @@ The result rows (lam, gamma, iterations, residual, compare step, pivots, memory,
 
 mm5 read W41 with `--match valley --plan stored --check_only` on venv-1294 (main 55e8acb2) at 06:33 UTC: 8.786e-25. This job's stored check read 8.786e-25: the same four digits, on another machine and thread count (mm5: 6 threads, macOS NEON; dh610: 10 threads, Linux avx2). Both run the same rii.py and the same hp build, so this is a reproduction of the number across machines, not an independent method. mm5's W37 bench value, 3.264e-27, equals job 4's stored check. With `--match out` mm5 reads W41 at 4.908e-27, the walk's own |F|; the valley match is the cause of the offset (t5).
 The forecast above (stored check 5e-27, basis the median of five earlier readings and W41's own |F|) was written without this number, which was in the raw repository seven hours before it. Basis of the miss: not looking for a measurement of this very state before forecasting. For later points the stored check is forecast from `planchk/results.md` (W38 7.6e-25, W40 6.636e-26, W41 8.786e-25, W42 3.227e-25), and from a fresh planchk read when the state is not in it.
+
+## Scored: Newton line 1 and the gate (read 2026-12-16 11:35 UTC; run.log "[  9093 s] newton 1: |F| 8.786e-25 -> 1.969e-27, dDelta +4.606e-29 (9062 s)", gate 11:34:44 (journal, copied to gate.log))
+
+| quantity | forecast (09:04 table, before the line) | actual | verdict |
+|---|---|---|---|
+| Newton 1 max abs F after | 2e-27 (2e-28 to 1e-25) | 1.969e-27 | hit, 0.98 of the point; the cut of job 3 (615 times from 1.578e-25) gave 1.4e-27 for this start |
+| cut at step 1 | at least 3 times, P 0.95 | 446.2 times | hit; gate 1 passes ("gate 1: |F| 8.786e-25 -> 1.969e-27 passes") |
+| dDelta, step 1 | magnitude 4e-28 (3e-29 to 1e-26) | +4.606e-29 | in range at its low end, 8.7 times under the point (job 3 moved -6.588e-29 from 1.578e-25; this one +4.606e-29 from 8.786e-25, dDelta/|F| 5e-5 against job 3's 4e-4) |
+| Newton 1 seconds | 9,500 (7,800 to 11,500) | 9,062 | hit; job 4's step 1 (W37, same kernel, started 26 min earlier) took 7,405 s |
+| Newton line 1 prints | 11:41 UTC (11:00 to 12:35) | 11:34:41 by the log's clock (gate read 11:34:44) | hit, 6 min before the point |
+
+cpu and memory at 11:35:00: this job 974% cpu (cputime over etime), rss 1.48 GB, peak 1.63 GB; job 4 962%, rss 1.65 GB, peak 1.66 GB; load average 15.0 (1 min), 18.4 (5 min), 19.6 (15 min).
+
+Newton step 1 seconds, jobs 2 to 5: 7,634 (W13, venv-1284), 8,441 (W21, venv-1284), 7,405 (W37, venv-1294), 9,062 (W41, venv-1294).
+
+Revised after the line, for step 2 and on (written 11:36 UTC): the step 2 limit is 1e-26 and step 1 landed at 1.969e-27, so the gate fails only if step 2 raises |F| 5 times (W13's step 2 raised it 41 times, job 4's step 1 cut 3.8 times). |F| after step 2: 2e-28 (2e-29 to 1e-26); P(at most 1e-26) 0.88; Newton line 2 prints about 14:05 UTC (13:00 to 15:30, step 2 at 9,000 s, 7,000 to 11,000); factor line about 03:30 UTC 17 Dec (00:50 to 07:00); end of the run about 04:00 UTC 17 Dec (01:20 to 07:30).
