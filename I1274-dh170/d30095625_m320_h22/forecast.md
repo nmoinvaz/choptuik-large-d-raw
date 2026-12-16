@@ -43,3 +43,16 @@ Pass (t5): the control fires (above 1e-10), the stored check is at most 1e-14, e
 | stop rule | go | go | hit |
 
 The main run started 13:53:13 UTC (units `i1274w43`, watcher `i1274w43w`). The gate forecast is about 19:30 UTC 16 Dec.
+
+## Scored: the Newton gate (read 19:55 UTC 16 Dec; step 2 ended at 21,734 s, 19:55:27 UTC; gate passed)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 1 seconds (beside D 3.0109375's 10,355 s at 4 threads alone) | 10,700 (9,500 to 12,500) | 10,794 | hit; 1.042 times the D 3.0109375 step on 1.028 times the tilted steps (5712 against 5556): 1.890 s against 1.864 s per tilted step, 1.4% more |
+| Newton step 2 seconds | 10,700 (9,500 to 12,500) | 10,911 | hit |
+| Newton max abs F after step 1 | 6e-28 (1e-28 to 1e-26) | 4.588e-29 | miss, 13 times below the point and below the range |
+| Newton max abs F after step 2 (bar 1e-26) | 1e-27 (2e-28 to 1e-26) | 1.510e-27 | hit; gate passes |
+| Newton dDelta per step | magnitude 3e-30 (3e-32 to 1e-29) | -5.407e-29, -2.356e-31 | step 1 above the range (5 times the top), step 2 inside |
+| gate time | about 19:30 UTC | 19:55 UTC | hit, 25 min late (4% of the 6 h) |
+
+The 4-thread premise holds: at 4 threads one Newton step costs 10.8 to 10.9 ks here, against 13.3 to 13.5 ks at 8 threads at D 3.01 (1.24 times) on the same tilted steps (5712).
