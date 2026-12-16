@@ -154,3 +154,16 @@ Runs (4 threads, nice 10, worktree 55e8acb2e, overlapping W47/W48's call 1): sto
 | W48 | 5.854e-28 | 5.854e-28 | 1.000 | 1.115e-22 | 1e-23 (1e-24 to 1e-21): inside the range, 11x above the point | 2654 |
 
 Stored ratio within 10 (P 0.97 each): hit. Own above 1e-20 (P 0.02, 0.04): no, hit. Own |F| by point and step in log10: W44 2.588e-24 (+1.29), W45 2.534e-24 (-0.01), W46 6.593e-24 (+0.42), W47 8.048e-23 (+1.09, x12.2), W48 1.115e-22 (+0.14, x1.39). Mean over W43 to W48: x3.85 per point. The gate 1e-20 is 90 times above W48; at x3.85 per point that is 3.4 points (W51 to W52), but the steps are x19.6, x0.98, x2.6, x12.2, x1.39: jumps at W44 and W47 and little between. The plan length does not explain the jumps: W46 and W47 have the same 2601 steps, 12x apart in |F|. Runs (4 threads, nice 10, overlapping W49/W50's call 1): stored 28.0 and 29.2 s real (user 50.0, 55.4 s), own 61.3 and 80.5 s real (user 82.9, 93.1 s), max resident 0.55 GB.
+
+### W49/W50 per-point check scored, 14:36 UTC (point_check.sh W49 W50, 14:30:08 to 14:31:55, four runs rc 0, exit 0, no stop file)
+
+Forecast written 12:37 UTC after the pair's starts (disclosed in h22/forecast.md).
+
+| Point | record \|F\| | stored \|F\| | ratio | own \|F\| | forecast own (range) | own_plan_steps |
+|---|---|---|---|---|---|---|
+| W49 | 1.505e-27 | 1.505e-27 | 1.000 | 5.536e-22 | 4e-22 (4e-23 to 1e-20): inside, 1.4x above the point | 2735 |
+| W50 | 4.566e-27 | 4.566e-27 | 1.000 | 1.152e-21 | 7e-22 (5e-23 to 3e-20): inside, 1.6x above the point | 2725 |
+
+Stored ratio within 10 (P 0.97 each): hit. Own above 1e-20 (P 0.07, 0.12): no, hit.
+Own |F| by point: W43 1.321e-25, W44 2.588e-24, W45 2.534e-24, W46 6.593e-24, W47 8.048e-23, W48 1.115e-22, W49 5.536e-22 (x4.96), W50 1.152e-21 (x2.08). Over the eight points it rose by 8,720; per point 3.7x on average (geometric) (log10 steps +1.29, -0.01, +0.42, +1.09, +0.14, +0.70, +0.32). The gate 1e-20 is 8.7x above W50.
+Runs (4 threads, nice 10, worktree 55e8acb2e, no lane running): stored 16.7 and 17.1 s real (user 31.5 and 32.1 s), own 36.5 and 36.1 s real (user 49.8 and 49.6 s), max resident 0.54 GB. The earlier runs with two lanes beside them took 24 to 33 s and 61 to 86 s.

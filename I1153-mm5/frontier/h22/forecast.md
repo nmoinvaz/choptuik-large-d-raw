@@ -2642,3 +2642,27 @@ W49 = lane B, n50, D 3.009375; W50 = lane A, n51, D 3.00934375; both from the co
 | own above 1e-20 (stop file) | P 0.07 | P 0.12 |
 | stored ratio within 10 | P 0.97 | P 0.97 |
 | gate first fires at | W49 0.07, W50 0.08, W51 0.15, W52 0.15, W53 or later 0.55 | |
+
+## W49/W50 scored, 14:36 UTC (forecast written after their starts, disclosed above)
+
+Lane records: W49 12:33:00 to 14:29:30, wall 6,989.5 s (time -l real); W50 12:34:52 to 14:29:56, wall 6,904.8 s. Both converged on tol, 3 Newton calls, chords after call 3: 18 (W49) and 12 (W50), 0 rejected after call 3, rc 0, venv-1274, 10 threads, rev d069412f. Both walk checks say yes. Both lanes stopped on `lane_stop.txt` (t5 m404) and started no W51/W52.
+
+| Row | W49 (n50) forecast | W49 actual | W50 (n51) forecast | W50 actual |
+|---|---|---|---|---|
+| Delta - Delta0 | -2.8760e-9 (-2.8840 to -2.8680) | -2.878802e-9 hit (2.8e-12 below the point) | -2.8360e-9 (-2.8520 to -2.8200) | -2.850754e-9 hit (14.8e-12 below the point, 1.2e-12 inside the lower edge) |
+| step from the point before | +41e-12 (+33 to +49) | +38.18e-12 hit | +40e-12 (+31 to +49) | +28.05e-12 MISS (2.95e-12 below the range) |
+| d6 | within 1.2e-11 of 0 (P 0.88) | -3.499e-12 hit | same | +3.888e-12 hit |
+| call 1 (s) | 2,200 (2,120 to 2,320) | 2,187 hit | same | 2,228 hit |
+| call 2 (s) | same | 2,215 hit | same | 2,207 hit |
+| call 3 (s) | same | 2,177 hit | same | 2,158 hit |
+| wall (s) | 6,980 (6,850 to 7,250) | 6,989.5 hit | same | 6,904.8 hit |
+| ends | about 14:29 | 14:29:30 hit | about 14:31 | 14:29:56 (1 min early) hit |
+| final \|F\| | 1.5e-27 (2e-28 to 1e-26) | 1.505e-27 hit (on the point) | same | 4.566e-27 hit |
+| walk check yes | P 0.9 | yes hit | P 0.9 | yes hit |
+| call 1 end | about 13:10 | 13:09:55 hit | about 13:12 | 13:12:50 hit |
+
+The step series n44 to n51 (e-12): +53.3, +43.8, +46.05, +48.32, +42.46, +41.71, +38.18, +28.05. The forecast held the step near 40 to 41; W50's is the largest single drop of the series (10.1e-12) and under my range. I have no cause.
+d6 n44 to n51 (e-12): -8.205, +3.548, +1.086, -3.250, +1.623, +0.241, -3.499, +3.888. Alternating signs again in the last two points, as they did at n44 to n47; amplitude 1e-12 to 4e-12, 13 to 14 times under the bar 5e-11. The d6 values from n44 to n51 do not settle into a decay or a growth; I do not forecast their sign.
+Call 3 held: W47/W48 2,169 and 2,157 s, W49/W50 2,177 and 2,158 s (the downward drift stopped). No check overlapped any call 3.
+CPU and memory: user 57,500.6 and 57,602.0 s, sys 105.6 and 106.1 s, max resident 2.92 and 2.88 GB (record peak_rss_mb 2,788.6 and 2,744.9). Own plan steps 2735 and 2725 (stored 2431).
+The per-point check is scored in planchk/forecast.md. The probabilities I gave for the gate firing first at W49 (0.07) or W50 (0.08) are moot: it did not fire and the lanes stopped on t5's plan.
