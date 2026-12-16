@@ -2,3 +2,32 @@
 [  7911 s] newton 1: |F| 3.227e-25 -> 2.136e-28, dDelta -1.494e-28 (7889 s)
 [ 15801 s] newton 2: |F| 2.136e-28 -> 1.898e-27, dDelta -5.681e-31 (7891 s)
 [ 50460 s] M(sigma) at 8.98567 (block): sign +0 ln|det| nan pivots 2.41e-05..4.05e+03 (34659 s)
+[ 50898 s] step 1: lam 8.9856775639752959768 (change +7.564e-06), correction 2.181e-06, 6 evaluations (437.4 s)
+[ 51262 s] step 2: lam 8.9856775638830454091 (change -9.225e-11), correction 1.270e-13, 5 evaluations (364.3 s)
+[ 51559 s] step 3: lam 8.9856775638830455518 (change +1.427e-16), correction 3.081e-19, 4 evaluations (296.8 s)
+[ 51633 s] lam 8.9856775638830455518, gamma 0.1112882131470409449; max|M(lam) x| / max|x| 2.927e-25
+[ 51931 s] step 1: lam 8.9856775638830455518 (change -6.004e-22), correction 6.692e-24, 4 evaluations (297.8 s)
+[ 51931 s] before the Newton steps: lam 8.9856775638830455518; lam(after) - lam(before) +6.004e-22 (gamma -7.436e-24)
+	Command being timed: "nice -n 10 timeout 48h python3 hp/i1274/rii.py /home/nathan/Source/choptuik-large-d-raw/I1274-dh370/d30959375_m320_h22/run /home/nathan/Source/i1274-dh370-work/states/nh30959375h22w.npz --tilt --storage block --plan stored --sigma 8.98567 --threads 10 --tol 1e-15 --max_it 16 --newton 2 --compare --save /home/nathan/Source/choptuik-large-d-raw/I1274-dh370/d30959375_m320_h22/run_newton.npz"
+	User time (seconds): 498145.61
+	System time (seconds): 49.58
+	Percent of CPU this job got: 959%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:25:31
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3322300
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 6316021
+	Voluntary context switches: 35235
+	Involuntary context switches: 8022565
+	Swaps: 0
+	File system inputs: 48
+	File system outputs: 4312
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -21,3 +21,7 @@ Units: chain-h22e-1274 (chain.sh), gate-h22g-1274 (gate.sh), stampsh5-1274 (stam
 Timing note (t5): main's newer kernel was about 19% slower than an older one on mm5's tilted walk under two-lane load (NEON); this is the first x86 timing of 55e8acb2 on a tilted state. The two Newton steps' seconds are written beside the D 3.00990625 run's 7,844 and 7,887 s (main 937cee01c, same machine, alone, 10 threads) in `forecast.md`.
 
 Files: forecast.md, chain.sh, gate.sh, rule.py, checks.log, chk_*.log, probe_stop.txt, run.log (with /usr/bin/time -v), run_newton.npz, stamps.log, restart1/ (prepared scripts).
+
+## Result (2026-12-16 22:48 UTC)
+
+lam 8.9856775638830455518, gamma = 1/lam 0.1112882131470409449 at D 3.00959375, M 320, tilted designed chart, state `nh30959375h22w.npz` (W42). Three iterations from sigma 8.98567 (steps +7.564e-6, -9.225e-11, +1.427e-16; 437, 364, 297 s; another job's two processes ran beside them), residual max|M(lam)x|/max|x| 2.927e-25; after two Newton steps (|F| 2.136e-28, then 1.898e-27 from the stored check's 3.227e-25) and one more iteration lam moved by +6.0e-22. Newton 7889 + 7891 s, factor 34,659 s (pivots 2.41e-5 to 4.05e3, sign +0), wall 14:25:31 (the 08:22:13 start), peak RSS 3.32 GB, exit 0. The step-2 gate passed (no restart; `restart1/` holds only its prepared scripts). Main 55e8acb2 on x86 AVX2 took the same time per Newton step (1.386 s per plan step) as main 937cee01c at D 3.00990625 (1.378), alone on the machine. Scored against the forecast in `forecast.md`.

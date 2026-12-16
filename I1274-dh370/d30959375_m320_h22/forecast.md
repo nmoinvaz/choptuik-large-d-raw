@@ -72,3 +72,19 @@ Step 2 did not cut: the residual rose to 1.9e-27, as at W4 (4.38e-28 to 2.08e-27
 | smallest pivot | 3e-5 (1e-6 to 1e-4) | 2.41e-5 | hit |
 | largest pivot | 3e3 (5e2 to 1e8) | 4.05e3 | hit |
 | sign of M(sigma) | +0 | +0 | hit |
+
+## Scored: iterations and end (read 22:48 UTC 12-16; run.log, exit 0)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| lam | 8.98568 (8.9850 to 8.9870) | 8.9856775638830455518 | hit (sigma 8.98567 was 7.6e-6 below lam; the fit's earlier misses were 1e-5 and 9e-5) |
+| gamma = 1/lam | 0.111288 (0.111279 to 0.111296) | 0.1112882131470409449 | hit |
+| iterations to tol 1e-15 | 4 (4 to 7) | 3 (last change +1.4e-16, correction 3.1e-19) | miss, below the range: sigma was within 7.6e-6 of lam, 6x closer than at W32 |
+| seconds per iteration | 230 (170 to 330) | 437.4, 364.3, 296.8 | miss, 1.3x to 1.9x above the range for the first two; another job's two single-thread processes (`tsearch.py`, started about 21:37 UTC, 85% CPU each) ran beside them, not mine |
+| max abs M(lam)x / max abs x | 1e-26 (1e-27 to 1e-15) | 2.927e-25 | in range, 29x above the point |
+| lam(after Newton) - lam(before), magnitude | 1e-23 (1e-24 to 1e-17) | +6.004e-22 (gamma -7.436e-24) | in range, 60x above the point |
+| max resident set | 3.3 GB (2.6 to 4.2) | 3.32 GB | hit |
+| whole run | 52,000 s (42,000 to 64,000) | 51,931 s (14:25:31 wall) | hit |
+| exit code | 0 | 0 | hit |
+
+Net: two misses, both in the iterations (3 steps instead of 4, and their seconds, the second from outside load). The Newton and factor lines hit; step 2's residual rose (6x above the point) but passed the gate.
