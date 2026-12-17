@@ -24,7 +24,8 @@ for line in open(spec):
         t = tab[D]
         dF = F1 - float(t["F1"]); dB = bs - float(t["beta"]) / math.sqrt(ee)
         dD = r["Delta"] - float(t["Delta"])
-        bF, bB, how = 3 * SF, 3 * SB, f"same D, table row (Delta diff {dD:+.3e}, |F1| diff / Delta diff {dF / dD:+.1f})"
+        ratio = f"{dF / dD:+.1f}" if dD else "none, equal Delta"
+        bF, bB, how = 3 * SF, 3 * SB, f"same D, table row (Delta diff {dD:+.3e}, |F1| diff / Delta diff {ratio})"
     else:
         v = {deg: [float(np.polyval(c[::-1], math.log(ee))) for c in coef[deg]] for deg in (3, 4)}
         dF, dB = F1 - v[4][0], bs - v[4][1]
