@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a11e7bf021517b6e1/solver/proof/review_p2b/p2b_lc.py", line 772, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a11e7bf021517b6e1/solver/proof/review_p2b/p2b_lc.py", line 708, in main
+    Hs, _ = iterate(st, cells, known, log=log)
+            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a11e7bf021517b6e1/solver/proof/review_p2b/p2b_lc.py", line 618, in iterate
+    out = evaluate(st, cells, known, H)
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a11e7bf021517b6e1/solver/proof/review_p2b/p2b_lc.py", line 406, in evaluate
+    res = {id(c): cell_eval(c, kres[id(c)], H, ad, st) for c in cells}
+                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a11e7bf021517b6e1/solver/proof/review_p2b/p2b_lc.py", line 231, in cell_eval
+    Cinv = jinv(c_, Cm1)                                        # F3: x(C^-1)' via the class bound of |x c'|
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a11e7bf021517b6e1/solver/proof/review_p2b/p2b_alg.py", line 440, in jinv
+    g0 = binvlb(L, s)
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a11e7bf021517b6e1/solver/proof/review_p2b/p2b_alg.py", line 357, in binvlb
+    raise ValueError("inverse: lower bound lost")
+ValueError: inverse: lower bound lost
+        4.83 real         4.78 user         0.03 sys
+            49332224  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                3330  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   4  voluntary context switches
+                 963  involuntary context switches
+         43230245980  instructions retired
+          9343007730  cycles elapsed
+            37405128  peak memory footprint
