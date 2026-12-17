@@ -2891,7 +2891,7 @@ Inputs: copy starts at W53-W58 had state 0 |F| 4.95e-2 to 5.07e-2 and took 3, 3,
 | own-plan \|F\| gate 1e-20 not fired P 0.95 | | 1.489e-26 (stored 9.262e-27, ratio 1.000) | hit |
 My Newton count came from the copy starts' weak cuts at 1e-5 (W58: a cut of 1.4 with max|dz| 2.3). Those steps were large because the copy sits far from the solution in z; the built start's first step was small, and one call went through the quadratic regime. |F| alone did not tell the distance.
 
-### m445 (built starts for W61 and later; written 2026-12-17 07:20 UTC, before the restart of lane B; W61 copy run killed 07:2x in its first call)
+### m445 (built starts for W61 and later; written 2026-12-17 07:19 UTC, before the restart of lane B; W61 copy run killed 07:19:10 in its first call)
 Lane B restarts W61 (D 3.009, point 62) through lane_b6.sh, whose build step now runs build_start_m445.sh (shim). Lane A's W62 (point 63) uses the same shim at W60's end.
 Points: W61 lane B (build points 60, 59, 58, 57); W63 (n 64) needs point 61 = W60, so lane B idles from W61's end until W60's end.
 | Row | forecast |
@@ -2910,3 +2910,33 @@ Points: W61 lane B (build points 60, 59, 58, 57); W63 (n 64) needs point 61 = W6
 | W62 (lane A, built) gate passes | P 0.90; wall 3,500 s (3,000 to 7,500); ends about 1.2 h after W60 |
 | W63 and W65 (lane B), W64 and W66 (lane A) | each about 1.2 h; W66 ends about 14:20 (13:30 to 16:00), set by W60's end at 11:00 |
 Idle: lane B waits about 2 h between W61's end and W60's end (W63's build needs point 61). Margin trend: about -7.4e-6 per point, so W66 (point 67) about 7e-5.
+
+### m446 (W60 rebuilt; written 2026-12-17 07:25 UTC, before the restart of lane A; supersedes the W60, W62 and W66 end rows of m445)
+Lane A restarts W60 (D 3.00903125, point 61) through lane_a6.sh and the shim (build points 59, 58, 57, 56). W60 copy run killed 07:25:45 in call 2.
+| Row | forecast |
+|---|---|
+| W60 build wall | 5.5 min (4 to 8) |
+| W60 build state 0 \|F\| | 1.5e-4 (3e-5 to 5e-4), P(<= 1e-3) 0.93 |
+| W60 model margin = kernel margin | 1.14e-4 (1.07e-4 to 1.20e-4), both below their bars P 0.99 |
+| W60 gate passes | P 0.90 |
+| W60 Newton calls | 1 (P 0.55), 2 (P 0.30), 3 or more (P 0.15) + chords; converged P 0.90 |
+| W60 wall | 3,500 s (3,000 to 7,500); end 08:40 (08:20 to 10:10) |
+| W60 walk check yes; d6 inside 5e-11 | P 0.93; P 0.95 |
+| W61 (lane B) | unchanged: end 08:35 (08:15 to 10:00) |
+| W62 (lane A) and W63 (lane B) | start at W60's end, each about 1.2 h; W64, W65 about 1.2 h later; W66 ends about 12:15 (11:30 to 14:00) |
+Lane A's W60 walk check waits for points 60 to 55 (all done).
+
+### W60 and W61 (built starts), scored 2026-12-17 08:27 UTC (ended 08:22:43 and 08:18:28)
+| Row | forecast (m445 for W61, m446 for W60) | W61 (lane B, D 3.009) | W60 (lane A, D 3.00903125) | |
+|---|---|---|---|---|
+| build wall | 5 to 5.5 min (4 to 8) | 5.5 min | 5.5 min | hit |
+| build state 0 \|F\| | 1.3e-4 / 1.5e-4 (3e-5 to 5e-4) | 1.94e-4 | 1.28e-4 | hit |
+| model = kernel margin | 1.07e-4 / 1.14e-4 | 1.0562e-4 | 1.1356e-4 | hit |
+| gate passes (F, B2 consistency, KEEP) | P 0.90 | pass | pass | hit |
+| Newton calls | 1 (P 0.55) | 1 (1.94e-4 -> 4.86e-9, 2,780 s) + 10 chords | 1 (1.28e-4 -> 9.01e-9, 2,788 s) + 9 chords | hit |
+| converged at tol 1e-26 | P 0.90 | 1.70e-27 | 8.15e-27 | hit |
+| wall | 3,500 s (3,000 to 7,500) | 3,220 s | 3,075 s | hit (low end) |
+| end | W61 08:35 (08:15 to 10:00); W60 08:40 (08:20 to 10:10) | 08:18:28 | 08:22:43 | hit, both near the early edge |
+| walk check yes; d6 inside 5e-11 | P 0.93; P 0.95 | yes, d6 -5.65e-12 | yes, d6 +1.57e-12 | hit |
+| own-plan \|F\| gate 1e-20 not fired | P 0.95 | 1.558e-25 (stored 1.700e-27, ratio 1.000) | 2.610e-26 (stored 8.145e-27, ratio 1.000) | hit |
+Three built starts in a row (W59, W60, W61) took one Newton call; after it |F| was 3.7e-9, 9.0e-9, 4.9e-9 and chords took 8, 9, 10 steps. The copy starts of W57 and W58 took 7 calls each. The central end times were 13 to 17 min late; the walls sit at the low end of my ranges.
