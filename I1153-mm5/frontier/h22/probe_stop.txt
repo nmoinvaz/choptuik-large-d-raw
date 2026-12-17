@@ -292,3 +292,6 @@ selftest ok
 04:10:38 mm5: W57 rerun pilot rc 0
 04:11:46 W57 walk check: yes True tol F 5.561346122291692e-28 d 2.8791521684767110580352839669912887175816E-9 Delta-Delta0 -2.879152e-9 prev -2.829105e-9 diff -5.005e-11 d6 8.010e-13 bar 5E-11 waited 0
 04:11:46 mm5: the W57 walk check above is the RERUN's (tag nh309125h22wc, converged tol |F| 5.56e-28, started from the first run's state 8); the first run's line is the 03:13:10 one. Layout per t5 m431: standard-name json/jsonl/log/npz are copies of the rerun's, first run's as *_first, check_first.txt, W57/README.md; lane_stop_B.txt renamed to lane_stop_B_W57_it_max.txt (lane_stop.txt stays). The planted control (--plant 6e-11) printed no (d6 6.080e-11).
+04:17:20 W58 walk check: no False it_max F 1.0856997722705613e-14 d 2.9111065601522547264152328136570962538576E-9 Delta-Delta0 -2.911107e-9 prev -2.851684e-9 diff -5.942e-11 d6 -1.999e-12 bar 5E-11 waited 0
+04:17:20 lane A: STOP, W58 failed its gate or walk check; lane stop for A only, lane B goes on
+04:17:37 mm5: W58 rerun starts (t5 m426): /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W58/nh30909375h22w_D3.009094_M320_fail.npz /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W58 --tag nh30909375h22wc --threads 10 --tol 1e-26 --min_cut 0 --gate_calls 3 --gate_F 1e-3 --it_max 4 --chord_from 1e-5 --chord_max 30

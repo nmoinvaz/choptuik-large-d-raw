@@ -2827,3 +2827,16 @@ W57 ended at it_max after 8 steps with |F| 4.73e-15 (walk check no: converged Fa
 | wall, end | 6,000 s (4,800 to 7,500), 05:00 (04:35 to 05:30) | 3,322 s, 04:10:38 | MISS early |
 | Delta change vs state 8 | 3e-16 (1e-17 to 1e-14) | +1.135e-16 | hit |
 | walk check yes | P 0.50; d6 inside bar P 0.98 | yes, d6 8.010e-13 | hit |
+
+## W58 rerun (t5 m426, layout m431), forecast written 2026-12-17 04:17 UTC, BEFORE the start
+W58 ended at it_max 04:17:20 after 8 steps, |F| 1.09e-14, wall 18,199 s (walk check no: converged False; d6 -2.0e-12, inside the bar). Rerun: from W58/nh30909375h22w_D3.009094_M320_fail.npz (state 8), tag nh30909375h22wc, --it_max 4, the lane's flags, 10 threads, nice 10, no --D or --Delta0, as W57's. Basis: the W57 rerun (start |F| 4.73e-15; call 1 3,036 s at load 25 to 32, to 1.01e-25; one chord to 5.56e-28; 3,322 s). Now the load is 10 and the rerun runs alone beside no lane.
+| Row | forecast |
+|---|---|
+| state 0 control | |F| 1.09e-14 (+-1e-16), Delta (+1.52e-16), 2839 tilted steps, as state 8; otherwise stop and diagnose |
+| call 1 | Newton step 2,500 s (2,200 to 3,000) at the lower load; state 1 \|F\| 1e-25 (1e-27 to 1e-22) |
+| chords | 1 taken (0 to 2); \|F\| after 1e-27 (1e-28 to 1e-26) |
+| steps used | 2 (2 to 4) |
+| end | converged (tol or floor) P 0.80; it_max again P 0.10; other P 0.10 |
+| wall, end | 2,750 s (2,400 to 3,500), end 05:05 UTC (04:58 to 05:17) |
+| Delta change vs state 8 | +1e-16 (1e-17 to 1e-14) |
+| walk check yes | P 0.75 (needs \|F\| < 1e-26 and converged); d6 inside 5e-11 P 0.98 |
