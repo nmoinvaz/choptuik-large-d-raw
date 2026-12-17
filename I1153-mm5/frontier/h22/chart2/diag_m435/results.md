@@ -2,7 +2,7 @@
 
 | build | input | state 0 \|F\| | end rel | margin | \|F\|/end rel | plan steps x -> xi | old chart's own-plan steps | build wall |
 |---|---|---|---|---|---|---|---|---|
-| W13_newchart (06:2026-12-15, d069412f) | predicted | 3.417e-04 | 2.49e-05 | 5.928e-04 | 13.7 | 2431 -> 2081 | 1831 | 85 s |
+| W13_newchart (2026-12-15, d069412f) | predicted | 3.417e-04 | 2.49e-05 | 5.928e-04 | 13.7 | 2431 -> 2081 | 1831 | 85 s |
 | W16_newchart (d069412f) | predicted | 3.954e-04 | 2.88e-05 | 5.924e-04 | 13.7 | 2431 -> 2058 | 1913 | 77 s |
 | W19_newchart (d069412f) | predicted | 5.183e-04 | 3.76e-05 | 5.940e-04 | 13.8 | 2431 -> 2068 | 1926 | 83 s |
 | D1b, today (b9e24d62) | predicted | 5.183e-04 | 3.76e-05 | 5.940e-04 | 13.8 | 2431 -> 2068 | 1926 | 67 s kernel, 88 s build |
