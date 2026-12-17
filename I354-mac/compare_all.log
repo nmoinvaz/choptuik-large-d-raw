@@ -1,0 +1,88 @@
+== centre0.75
+(T1) replicated: t_max 0.01583786249 (printed 0.015838), t1 = 5236298/340844313 = 0.01536272662 (printed 15363/1000000; printed above the certified t1)
+     V as replicated: b 0.1679908, mu 0.1839855, g 0.09348402, kap 1.097762, s 0.2523973, m 3.195942, q 10.32496
+     Phi(t1, V) <= V exactly: replicated (t1, V) PASS; printed (t1, V) PASS
+     Phi(t1, V) at the replicated (t1, V) against the printed upper values: largest relative difference 2.5e-07 (7 printed digits)
+(T2) term | Phi (certificate) | Phi' (this review) | certificate / Phi'
+     m   m0                     2.04  2.04  1.0000000000 equal
+     m   rho (1 + w/2) s        0.5510592674  0.5510592674  1.0000000000 equal
+     m   (1 + t) mu m / 2       0.2985202691  0.2985202691  1.0000000000 equal
+     m   g m                    0.2987695058  0.2987695058  1.0000000000 equal
+     s   (2 rho + w rho) t m    0.2143969097  0.2143969097  1.0000000000 equal
+     s   2 t (1 + g) s          0.00848014292  0.00848014292  1.0000000000 equal
+     s   (g + t b + t g b) s    0.02430740724  0.02430740724  1.0000000000 equal
+     s   t (1 + g)(1 + t b) s   0.004251014417  0.004256659668  0.9986737838 certificate SMALLER (form: t kappa s against t (1+g)(1+t b) s; valid, see notes 8.3)
+     b   t (1 + t b) q          0.1590317398  0.1590317398  1.0000000000 equal
+     b   2 t b + t b            0.007742527981  0.005161685321  1.5000000000 certificate larger
+     b   t b^2                  0.0004335578232  0.0004335578232  1.0000000000 equal
+     b   t^2 b^2                6.660748838e-06  6.660748838e-06  1.0000000000 equal
+     mu  (1 + g) b              0.1836952553  0.1836952553  1.0000000000 equal
+     g   (1 + t) mu GF          0.09340603462  0.09340603462  1.0000000000 equal
+     kap (1 + g)(1 + t b)       1.09630613  1.09630613  1.0000000000 equal
+     q   s^2 + m^2              10.27774966  10.27774966  1.0000000000 equal
+     (T2): PASS
+(T3) audit with the certificate's terms, k <= 40: largest 1.0 at ('(1 + t) mu m / 2', 1): PASS
+(T4) x = 0.70439: 2 Phi(x) in [-0.015339212, -0.015339212], |2 Phi| < t1 = 0.015362727: yes
+(T4) x = 0.70982: 2 Phi(x) in [0.015378033, 0.015378033], |2 Phi| < t1 = 0.015362727: NO
+     |2 Phi(x)| < t1 exactly on (0.704385827, 0.709817305) for the certificate's t1; rounded inward [0.70439, 0.70981]
+     |2 Phi(x)| < t1 exactly on (0.704385779, 0.709817353) for the printed t1; rounded inward [0.70439, 0.70981]
+     (T4): FAIL
+== centre1.05
+(T1) replicated: t_max 0.008369593965 (printed 0.008370), t1 = 8114879/999553225 = 0.008118506146 (printed 8119/1000000; printed above the certified t1)
+     V as replicated: b 0.1708002, mu 0.1871968, g 0.09439998, kap 1.097383, s 0.2553945, m 4.495791, q 20.36856
+     Phi(t1, V) <= V exactly: replicated (t1, V) PASS; printed (t1, V) PASS
+     Phi(t1, V) at the replicated (t1, V) against the printed upper values: largest relative difference 4.4e-07 (7 printed digits)
+(T2) term | Phi (certificate) | Phi' (this review) | certificate / Phi'
+     m   m0                     2.856  2.856  1.0000000000 equal
+     m   rho (1 + w/2) s        0.7806442799  0.7806442799  1.0000000000 equal
+     m   (1 + t) mu m / 2       0.4242153102  0.4242153102  1.0000000000 equal
+     m   g m                    0.4244025805  0.4244025805  1.0000000000 equal
+     s   (2 rho + w rho) t m    0.2231414712  0.2231414712  1.0000000000 equal
+     s   2 t (1 + g) s          0.00453858166  0.00453858166  1.0000000000 equal
+     s   (g + t b + t g b) s    0.02449683102  0.02449683102  1.0000000000 equal
+     s   t (1 + g)(1 + t b) s   0.002272437717  0.002275476265  0.9986646538 certificate SMALLER (form: t kappa s against t (1+g)(1+t b) s; valid, see notes 8.3)
+     b   t (1 + t b) q          0.1656016649  0.1656016649  1.0000000000 equal
+     b   2 t b + t b            0.004160180471  0.002773453648  1.5000000000 certificate larger
+     b   t b^2                  0.0002368532189  0.0002368532189  1.0000000000 equal
+     b   t^2 b^2                1.923011284e-06  1.923011284e-06  1.0000000000 equal
+     mu  (1 + g) b              0.1869237355  0.1869237355  1.0000000000 equal
+     g   (1 + t) mu GF          0.09435832541  0.09435832541  1.0000000000 equal
+     kap (1 + g)(1 + t b)       1.095917614  1.095917614  1.0000000000 equal
+     q   s^2 + m^2              20.27736307  20.27736307  1.0000000000 equal
+     (T2): PASS
+(T3) audit with the certificate's terms, k <= 40: largest 1.0 at ('(1 + t) mu m / 2', 1): PASS
+(T4) x = 0.70568: 2 Phi(x) in [-0.008062994, -0.008062994], |2 Phi| < t1 = 0.0081185061: yes
+(T4) x = 0.70854: 2 Phi(x) in [0.008115771, 0.008115771], |2 Phi| < t1 = 0.0081185061: yes
+     |2 Phi(x)| < t1 exactly on (0.705670167, 0.708540483) for the certificate's t1; rounded inward [0.70568, 0.70854]
+     |2 Phi(x)| < t1 exactly on (0.705670080, 0.708540570) for the printed t1; rounded inward [0.70568, 0.70854]
+     (T4): PASS
+== lc1.05
+(T1) replicated: t_max 0.00625344655 (printed 0.006253), t1 = 4876715/803963254 = 0.006065843154 (printed 3033/500000; printed above the certified t1)
+     V as replicated: b 0.1137304, mu 0.1286977, g 0.129519, kap 1.132305, s 0.1872278, m 4.268577, q 18.31586
+     Phi(t1, V) <= V exactly: replicated (t1, V) PASS; printed (t1, V) PASS
+     Phi(t1, V) at the replicated (t1, V) against the printed upper values: largest relative difference 3.6e-07 (7 printed digits)
+(T2) term | Phi (certificate) | Phi' (this review) | certificate / Phi'
+     m   m0                     2.856  2.856  1.0000000000 equal
+     m   rho (1 + w/2) s        0.5722844897  0.5722844897  1.0000000000 equal
+     m   (1 + t) mu m / 2       0.276344218  0.276344218  1.0000000000 equal
+     m   g m                    0.5528618245  0.5528618245  1.0000000000 equal
+     s   (2 rho + w rho) t m    0.1582913427  0.1582913427  1.0000000000 equal
+     s   2 t (1 + g) s          0.0025656433  0.0025656433  1.0000000000 equal
+     s   (g + t b + t g b) s    0.02439545325  0.02439545325  1.0000000000 equal
+     s   t (1 + g)(1 + t b) s   0.001283706654  0.001285985777  0.9982277234 certificate SMALLER (form: t kappa s against t (1+g)(1+t b) s; valid, see notes 8.3)
+     b   t (1 + t b) q          0.1111806561  0.1111806561  1.0000000000 equal
+     b   2 t b + t b            0.002069665819  0.001379777213  1.5000000000 certificate larger
+     b   t b^2                  7.846130716e-05  7.846130716e-05  1.0000000000 equal
+     b   t^2 b^2                4.759462892e-07  4.759462892e-07  1.0000000000 equal
+     mu  (1 + g) b              0.1284606477  0.1284606477  1.0000000000 equal
+     g   (1 + t) mu GF          0.1294783802  0.1294783802  1.0000000000 equal
+     kap (1 + g)(1 + t b)       1.130298242  1.130298242  1.0000000000 equal
+     q   s^2 + m^2              18.25580385  18.25580385  1.0000000000 equal
+     (T2): PASS
+(T3) audit with the certificate's terms, k <= 40: largest 1.0 at ('(1 + t) mu m / 2', 1): PASS
+(T4) x = 0.70604: 2 Phi(x) in [-0.006030092, -0.006030092], |2 Phi| < t1 = 0.0060658432: yes
+(T4) x = 0.70818: 2 Phi(x) in [0.006075668, 0.006075668], |2 Phi| < t1 = 0.0060658432: NO
+     |2 Phi(x)| < t1 exactly on (0.706033670, 0.708178266) for the certificate's t1; rounded inward [0.70604, 0.70817]
+     |2 Phi(x)| < t1 exactly on (0.706033643, 0.708178293) for the printed t1; rounded inward [0.70604, 0.70817]
+     (T4): FAIL
+COMPARE FAIL

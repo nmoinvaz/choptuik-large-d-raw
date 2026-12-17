@@ -4,7 +4,7 @@
   `b3_outer_m1.py` and the certificate).
 - Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/354 (part 1, B3.7's Gevrey certificate).
 - Code: `solver/proof/review_354/` (`phi_prime.py`, `outer_rec.py`, `review.py`) of choptuik-large-d, branch
-  `wip/i354-gevrey`, commit c62393ee for the runs here. Notes: `notes/P2_remaining.md` §8.
+  `wip/i354-gevrey`: commit c62393ee for `run_i354.sh`, 7729bddc for `run_i354_compare.sh`. Notes: `notes/P2_remaining.md` §8.
 
 | file | what it holds |
 |---|---|
@@ -14,4 +14,9 @@
 | `review_mutate_drop_mu_m.{log,json}` | control K2, ½(1 + t)μm dropped from Φ′: (C3) fails, exit 1 |
 | `review_mutate_sign.{log,json}` | control K3, sign of [UΔ]_k flipped in the recursion: (C4) fails, exit 1 |
 | `exit_codes.txt` | the four exit codes |
+| `run_i354_compare.sh` | after the review's own results were committed: the certificate's four commands, then `compare.py` and its control |
+| `cert_{rho0.75,rho1.05,lc_rho1.05,mutate_m0}.log`, `cert_exit_codes.txt` | `b3_gevrey_certificate.py` rerun here: exit 0, 0, 0 and 1 (`--mutate=m0`), each identical to the log committed beside it |
+| `compare_all.log` | `compare.py`: the certificate's t1 and V replicated and re-checked (T1), its terms against Φ′ (T2), audited (T3), and the printed 2Φ intervals (T4); exit 1, because (T4) fails at the upper end of two printed intervals |
+| `compare_mutate_widen_centre1.05.log` | control of (T4): both ends moved out by 10⁻⁴ on the configuration where (T4) passes; exit 1 |
+| `compare_exit_codes.txt` | the two exit codes of `compare.py` |
 | `first_run/` | the first run (commit 66c23bf7): (C4) failed on lc ρ 1.05 because G_k(1), zero by the gauge, has no relative difference (0 against 10⁻⁹⁴); the metric was changed in c62393ee |
