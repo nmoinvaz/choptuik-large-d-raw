@@ -211,3 +211,31 @@ Looked for call 5's trial values and kept step in B384/*.json (no hist or trials
 The residual evaluation is deterministic here, so call 5's line search failed on real values: the trials are not noise
 of the evaluation. The t = 2^-k part of item 3 was not run: it needs the kept step, which was not saved, and its
 regeneration costs the exact Jacobian, 12,394 s of call 4's 12,456 s (t_jac, t_call in B384's jsonl row 4).
+
+## Forecast: c5_line, the full-step run (t5 m482 option A; written 2026-12-17 21:06:20 UTC, before the run)
+
+Rebuilds call 5's step from state 4 (about 2.9 h of Jacobian, as call 5's 10,445 s) and records what the pilot kept in
+memory. Reasoning: calls 1 to 4 ran the same filter, so the 10 removed directions' part of F was never reduced. Call 4
+cut |F|_2 by 5,500 (1.25e-7 to 2.26e-11) while the full step stayed at 9.0e-6 then 6.5e-6, so the full step is mostly
+the removed directions and F at state 4 is mostly their image. Along the kept step the first-order slope is then
+-2 |F_kept|^2, small, and the t^2 term of the residual wins at every t down to 2^-12. t5's two readings of the result are
+the f64 floor (model far below |F|, |F(t)| flat) and the filter (model near |F|).
+
+| quantity | forecast |
+|---|---|
+| the rebuilt step prints call 5's log line (10 removed, sigmas, max\|dz\| 6.454e-06, edge window) | yes, P 0.85 |
+| max\|dz_kept\| | 2.8e-6 (1.5e-6 to 6.4e-6) |
+| \|dDelta\| of dz_kept | 5e-11 (1e-12 to 1e-9); below 1e-9 P 0.9 |
+| Delta part of the 10 removed directions together | below 1e-9, P 0.8 |
+| \|F + J dz_full\|_2 / \|F\|_2 (exact product) | below 0.01, P 0.75 |
+| \|F + J dz_kept\|_2 / \|F\|_2 | at least 0.9 P 0.6; 0.1 to 0.9 P 0.25; below 0.1 P 0.15 |
+| share of F in the span of the removed directions' images | at least 0.9, P 0.6 |
+| all 13 trials along dz_kept fail the Armijo test | P 0.9; some of k = 11, 12 pass P 0.2 |
+| \|F(t)\|_2 along dz_kept for t <= 2^-4 | within 1% of \|F\|_2, P 0.75 |
+| \|F(1)\|_2 along dz_kept | above \|F\|_2: ratio 1.2 (1.0 to 4), P 0.85 |
+| \|F(t)\|_2 along dz_full for some t in 2^-12 .. 2^-1 | below \|F\|_2, P 0.75 |
+| \|F(1)\|_2 along dz_full | above \|F\|_2, P 0.8 |
+| jvp against the residual's own difference at t = 2^-12 | own product fits better than the other step's (control), P 0.9 |
+| cause | filter's settings (removed descent) P 0.6; f64 floor P 0.2; neither P 0.2 |
+| machine time to the end | 3.4 h (3.0 to 4.0); the 4 h cap is hit at P 0.12 |
+| peak RSS | 3.3 GB (2.8 to 4.0) |
