@@ -81,3 +81,8 @@ The finer run (in progress).
   took 9.4-13.6 s per step at load 1.3-2.7 with no other process above 8% cpu, and it was back to 6.1-6.2 s while
   installd ran at 178-200% cpu from about 20:54 to 21:00. Why the steps slowed was not found (macOS reported its
   thermal state nominal); the Mac has 4 performance and 6 efficiency cores.
+- Deviation: the 6 h cap was deferred by t5 at 21:40:37 UTC, 30 minutes before it would have fired at 22:10:55, when
+  the run was forecast to reach the cap 2-6 minutes short of its end, near s = 0.996. t5 stopped the timeout wrapper
+  (SIGSTOP to pid 35877); capd_m5 itself (pid 35878) was not touched, and its computation and settings are unchanged.
+  t5's watcher resumes the wrapper when capd_m5 exits, so an rc 124 in exits.txt then comes from the deferred alarm,
+  not from a stopped run. The cap is a budget on run time, not a check, so the acceptance is unchanged.
