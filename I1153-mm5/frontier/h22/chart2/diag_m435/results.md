@@ -94,6 +94,6 @@ Tolerance for D5b: the pilot has the setting (`--tol_step`). Three probes on D4'
 What bounds a re-solve's change in Delta (estimates, not measurements, since no step ran):
 - A Newton step is dz = -J^-1 F, and Delta is a component of z. With |F| at most 5.2e-27 and the smallest LU pivot of D4's call 1, 2.4e-5, |dDelta| <= 2e-22. If sigma_min were 1e-9, 100 times below the M 320 sigma_1 values on record (1.5e-7), it would be 5e-18.
 - R4's measured ratio (replan at W51/W52: start |F| on the new plan 2.28e-21 and 4.96e-20, Delta change 3.4e-24 and 8.0e-23, ratio 1.5e-3) applied to the |F| here gives about 2e-30 (D5a) and 8e-30 (D5b).
-- Both are 8 to 22 orders below 3.446e-8 and below 1e-10 (t5's threshold).
+- Both are 9 to 22 orders below 3.446e-8 and below 1e-10 (t5's threshold).
 
 Reading: replanning the valley moves max|F| by at most 1e-27 (old chart, block 7: 4e-30 to 1.1e-27, 300 times more than the new chart's change but 1e-27) and by less than 1e-31 on the new chart (block 7 identical to four digits at 2534 steps against 1895). The plan does not carry the 3.4e-8. The Delta difference between the charts is between two states that each solve their own discrete equations to about 1e-27 on adequate plans. What D5 does not show is that M is the cause; it removes P. Nothing here separates the harmonic truncation from another chart-dependent term (the tilt's h, h' in the matching). B384 at W56 is the test of M.
