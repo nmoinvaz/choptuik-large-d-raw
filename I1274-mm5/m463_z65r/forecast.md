@@ -21,3 +21,5 @@ through rounding or a branch would give about 1.4 (independent noise of equal si
 | supplementary: centres reading N(D), given the primary reads N(D) | at least 28 of 35 | 0.70 | |
 | supplementary: control centres reading z-dependent in all four blocks | at least 28 of 34 | 0.80 | |
 | 44 evaluations wall | 35 min (31..43, beside m455), user cpu 3,350 s (3,150..3,800), max RSS 0.56 GB (0.50..0.70) | 0.70 | |
+
+After the first two evaluations (14:24 UTC): pipe 1.3800135e-28 (hit). The pmut row of the table is a miss and a flawed rule: its max-norm is the Delta entry and equals pipe's bit for bit; the vector differs in 1273 entries of the four blocks by at most 5.7e-29 (README, Deviation 1).

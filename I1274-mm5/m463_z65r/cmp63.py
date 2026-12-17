@@ -2,7 +2,7 @@
 # m463: does the rough part of F(z; D) in D depend on z? Analysis of the stored residual vectors of z65r on the line
 # D_j = D66 + j 2^-20 (m463_vectors: g_z, g_m<j>, g_p<j>) against z66's (m462_vectors: k0, f_m<j>, f_p<j>), no kernel.
 #   cmp63.py report [--v65 DIR] [--v66 DIR]      the pipeline checks, the primary reading at j = 0, the control, the 35 centres
-#   cmp63.py --selftest [--mutate=nodiff|noshift|nofloor|nobit|nopipe]   the rules on planted data (no kernel)
+#   cmp63.py --selftest [--mutate=nodiff|noshift|nofloor|nobit|nopipe|plannone|planout]   the rules on planted data (no kernel)
 # d6 is exact (every entry is an integer multiple of 2^-400, hi + lo; the stencil sum and the difference of two d6 are integers, one
 # rounding at the end). to_int, to_float, d6 and identical are lscan.py's (m462, raw c727007d0) restricted to the four blocks.
 # Exit codes of report: 0 ok (the verdict is printed, it is not an exit code), 3 pipeline (pipe does not read 1.380e-28, or pmut does
@@ -89,6 +89,16 @@ def identical(a, b):
     return bool(np.array_equal(a[0], b[0]) and (MUT == "nobit" or np.array_equal(a[1], b[1])))
 
 
+def plan_control(a, b):
+    """pmut against pipe (z65r at its own D, on W66r's plan and on its own): the override of the plan must change the vector, and only in
+    the four blocks of the valley segment (the max-norm is the Delta entry, which the plan does not touch)"""
+    diff = np.nonzero((np.asarray(a[0]) != np.asarray(b[0])) | (np.asarray(a[1]) != np.asarray(b[1])))[0]
+    inside = np.isin(diff, SEL)
+    some = len(diff) > 0 or MUT == "plannone"
+    only = bool(inside.all()) or MUT == "planout"
+    return dict(n_diff=int(len(diff)), n_outside=int((~inside).sum()), ok=bool(some and only))
+
+
 def pipe_ok(F, ref=PIPE65):
     return True if MUT == "nopipe" else abs(F / ref - 1) < PIPE_TOL
 
@@ -139,11 +149,12 @@ def report(v65, v66, outpath):
           f"{'ok' if ok else 'FAILED, stop'}")
     out["pipe"] = dict(F=F, ok=ok)
     if not ok: rc = 3
+    pc = plan_control(load_full(v65, "pipe"), load_full(v65, "pmut"))
     Fm = float(np.abs(np.asarray(load_full(v65, "pmut")[0]) + np.asarray(load_full(v65, "pmut")[1])).max())
-    fires = not pipe_ok(Fm)
-    print(f"pipeline control: the same on W66r's plan: |F| = {Fm:.4e}; the check {'fires (good)' if fires else 'DOES NOT FIRE'}")
-    out["pmut"] = dict(F=Fm, fires=fires)
-    if not fires: rc = 3
+    print(f"plan control: pmut (z65r at its D on W66r's plan, max-norm of F {Fm:.4e}) differs from pipe in {pc['n_diff']} entries, "
+          f"{pc['n_outside']} outside n6.a, n6.c, n7.p, n7.m: {'ok' if pc['ok'] else 'FAILED, the plan override is not what it should be'}")
+    out["pmut"] = dict(F=Fm, **pc)
+    if not pc["ok"]: rc = 3
     # the bit check of the path: z66 through this code against m462's k0
     a, b = load_full(v65, "chk66"), load_full(v66, "k0")
     bit = identical(a, b)
@@ -269,6 +280,12 @@ def selftest(mutate):
     cnt, med, mn = centres_summary(A, B, list(range(-17, 18)), 0)
     chk("centres_same", cnt["N(D)"] == 35, f"planted shared noise at 35 centres: {cnt}")
     # the pipeline check
+    h0 = rng.standard_normal(NTOT); l0 = h0 * 1e-17
+    h1 = h0.copy(); h1[SEL[5]] += 1e-3; h1[SEL[900]] -= 2e-3
+    chk("plan_pass", plan_control((h0, l0), (h1, l0))["ok"], "a change confined to the four blocks passes")
+    chk("plan_nothing", not plan_control((h0, l0), (h0.copy(), l0.copy()))["ok"], "no change at all (the override did nothing) fails")
+    h2 = h0.copy(); h2[7] += 1e-3
+    chk("plan_outside", not plan_control((h0, l0), (h2, l0))["ok"], "a change outside the four blocks (entry 7) fails")
     chk("pipe_pass", pipe_ok(1.3801e-28), "1.3801e-28 passes")
     chk("pipe_fires", not pipe_ok(1.40e-28), "1.40e-28 (1.4% off) fails")
     # the bit check: the same hi, lo differing in one ulp of lo

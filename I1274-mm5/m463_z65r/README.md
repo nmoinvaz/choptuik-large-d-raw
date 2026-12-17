@@ -35,7 +35,7 @@ Evaluations (44, one at a time, in this order; `run.sh`):
 | name | state | D | plan | purpose |
 |---|---|---|---|---|
 | pipe | z65r | 3.008875 | z65r's own | pipeline check: max-norm of F reads 1.380e-28 (planchk/W65_r5_pt_stored.log, 11:35), within 2e-3 relative, else STOP (rc 3) |
-| pmut | z65r | 3.008875 | W66r's | control of the pipeline check: the max-norm of F must differ from 1.380e-28 by more than 2e-3 (else the plan override did nothing, STOP rc 3) |
+| pmut | z65r | 3.008875 | W66r's | control of the plan override: its vector must differ from pipe's, in entries of n6.a, n6.c, n7.p, n7.m only (else STOP rc 3; Deviation 1) |
 | chk66 | z66 | D66 | W66r's | this path reproduces m462's k0 bit for bit (else STOP rc 6) |
 | g_z, g_m1, g_p1, ..., g_m20, g_p20 | z65r | D_j | W66r's | the line |
 
@@ -68,9 +68,21 @@ control is the one-step shift; z66's side is m462's stored vectors; `pmut` and `
 | file | what |
 |---|---|
 | `dscan63.py` | m462's `dscan.py` (sha256 5483c87ea9388285...) with the state and plan as parameters; `dscan_m462_to_m463.diff` is the diff (85 lines). Mine, not the walk's code. sha256 of `dscan63.py` a2b85a93f3cc859d, of the diff dacfc206e11a317a |
-| `run.sh` | the 44 evaluations and the stop rules |
-| `cmp63.py` | the analysis; `--selftest` (14 checks) and `--mutate=nodiff|noshift|nofloor|nobit|nopipe`, each makes its own check fail (`selftest.out`, `mut_*.out`) |
+| `run.sh` | the 44 evaluations and the stop rules; resumes (an evaluation with its vector and row is kept); `run_v1.sh` is the first version, which stopped at pmut |
+| `cmp63.py` | the analysis; `--selftest` (17 checks) and `--mutate=nodiff|noshift|nofloor|nobit|nopipe|plannone|planout`, each makes its own check fail (`selftest.out`, `mut_*.out`) |
 | `forecast.md` | forecast with ranges, scored after the run |
 | `evals.jsonl`, `eval.log`, `chk_<name>.log` | one row, one line and the full log of each evaluation |
 
 The vectors (44 npz of 29,441 entries in two float64 parts) stay in `~/Source/i1274-scratch/m463_vectors`, not pushed (as m460's and m462's).
+
+## Deviations
+
+1. **The pmut rule (14:24 UTC).** As registered, pmut had to read a max-norm of F different from 1.380e-28 by more than 2e-3, as the control of the plan
+   override. `run_v1.sh` stopped on it (rc 3, `eval.log`): pmut read 1.3800135460710075e-28, bit for bit pipe's, with plan hash 7aa3be5f76bfe786 and valley
+   length 4237 against pipe's 1245345f5eea0b86 and 4053. So the override was applied, and the rule tested the wrong quantity: the max-norm of F of z65r
+   is the Delta entry (-1.38001e-28), which the valley plan does not touch. Cause checked in the vectors: pmut differs from pipe in 1273 of 29,441 entries,
+   all in n6.a, n6.c, n7.p, n7.m, by at most 5.7e-29 (n6.a). The rule is replaced by what it was meant to test, `cmp63.plan_control`: pmut's vector
+   differs from pipe's, and only in entries of those four blocks (it fails if nothing changes or if anything outside changes; selftest `plan_pass`,
+   `plan_nothing`, `plan_outside`, mutations `plannone`, `planout`). It reads 1273 entries, 0 outside: ok. The line evaluations' rule (one plan hash,
+   valley length 4237, read from `evals.jsonl`) is unchanged. The change was made after reading the vectors of pipe and pmut only; no line vector had been
+   evaluated or read. The pipeline check of the order (pipe reads 1.380e-28) is unchanged and passed: 1.3800135e-28.

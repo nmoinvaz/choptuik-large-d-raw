@@ -9,6 +9,9 @@ selftest verdict_pct2: planted 'pct2' reads 'between', expected 'between': ok
 selftest verdict_none: planted 'none' reads 'no reading', expected 'no reading': ok
 selftest control_fires: planted shared noise: the one-step shift reads > 50% in all four blocks (rel 1.87, 1.86, 1.88, 1.81): ok
 selftest centres_same: planted shared noise at 35 centres: {'N(D)': 35, 'z-dependent': 0, 'between': 0, 'no reading': 0}: ok
+selftest plan_pass: a change confined to the four blocks passes: ok
+selftest plan_nothing: no change at all (the override did nothing) fails: ok
+selftest plan_outside: a change outside the four blocks (entry 7) fails: ok
 selftest pipe_pass: 1.3801e-28 passes: ok
 selftest pipe_fires: 1.40e-28 (1.4% off) fails: ok
 selftest bit_fires: a one-ulp difference of lo is seen, equal vectors pass: ok
