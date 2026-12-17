@@ -1,0 +1,8 @@
+cmp_B M3 exit 0
+reload_check M3 exit 0
+reload_check M3 --mutate=plain exit 0 (0: caught)
+cmp_B M5 exit 0
+reload_check M5 exit 0
+reload_check M5 --mutate=plain exit 0 (0: caught)
+cmp_B M3 control mid exit 1 (1: caught)
+cmp_B M3 control rad exit 1 (1: caught)

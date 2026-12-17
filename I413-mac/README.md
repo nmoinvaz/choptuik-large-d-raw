@@ -98,3 +98,6 @@ of X <- I + E X already contain them. The eps step rests on the argument in inv_
 
 mutations_M.json: the run's copy of lemmas_M_runs/mutations_M.json (its M = 5 commands hold this clone's absolute
 path, so the repository's file was left as it was).
+
+step5/: step 5's lemma 6a steps at M = 3 and 5 and their readers rerun by `step5_run.py` on main ecf4904e, with their
+comparison to `I1159-mm5/step5-MC` (rho_6a 0.0341 and 0.0790 on B equal in value to the stored ones; step5/README.md).

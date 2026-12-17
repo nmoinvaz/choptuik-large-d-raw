@@ -1,0 +1,17 @@
+against the stored files (S5-5, report only): leaves that differ, per JSON output
+       0  data/A_M_6a_M3_1e-10.json
+       0  data/A_M_6a_M3_1e-10_in.json
+       0  data/A_M_box_M3_1e-10.json
+       0  lemma6b1_runs_M3_cert/ray.json
+       0  lemmas_M_runs/lemma6a_M3_cert.json
+     127  lemmas_M_runs/mutations_M.json
+2 folders, stage [2]: 10 steps, 8 output files and 10 step logs compared, 28945 JSON leaves per machine, 9 problems
+PROBLEM: step jump_M3_coords: the exit status differs between machines: ['0', '2']
+PROBLEM: lemmas_M_runs/lemma6a_M3_cert.json: 10 leaves differ between step5 and step5-MC, first ['/Gslow_inv', '/Gslow_inv_max']
+PROBLEM: lemmas_M_runs/lemma6a_M3_cert_B.json: 729 leaves differ between step5 and step5-MC, first ['/B[0][0][0][0]', '/B[0][0][0][1]']
+PROBLEM: lemmas_M_runs/mutations_M.json: 152 leaves differ between step5 and step5-MC, first ['[13]/cmd', '[13]/name']
+PROBLEM: step_logs/jump_M3.log: 5 lines differ between machine 0 and 1, first 'saved B reloads: 364 real balls, midpoints identical 364, radii identical 364 (s' / 'backward along the real axis 0.3 -> 0.067: 449 steps, T s; final state radius 3.'
+PROBLEM: step_logs/jump_M3_partial.log: 4 lines differ between machine 0 and 1, first 'loaded B (exact): 364 real balls, 364 radii as stored, the others up to 0.00e+00' / 'backward along the real axis 0.3 -> 0.067: 449 steps, T s; final state radius 3.'
+PROBLEM: step_logs/jump_M3_coords.log: 5 lines differ between machine 0 and 1, first 'loaded B (exact): 364 real balls, 364 radii as stored, the others up to 0.00e+00' / 'backward along the real axis 0.3 -> 0.067: 449 steps, T s; final state radius 3.'
+PROBLEM: step_logs/sc_lemmas_M3.log: 1 lines differ between machine 0 and 1, first '    in the run: R+ = 0.1^2, k = 20, over centre +- 1e-6, the centre being the st' / '    in the run: R+ = 0.1^2, k = 20, over centre +- 1e-6, the centre being the st'
+PROBLEM: step_logs/mutations_M_all.log: 11 lines differ between machine 0 and 1, first 'jump_reload      expected passes  exit 0: OK   (T s)  RELOAD ROUND TRIP EXACT; O' / 'cover_check_M3   expected passes  exit 0: OK   (T s)  LEMMA 6b_1 CHECK: PASS'
