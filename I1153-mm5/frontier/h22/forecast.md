@@ -2813,3 +2813,17 @@ W57 ended at it_max after 8 steps with |F| 4.73e-15 (walk check no: converged Fa
 | wall | 6,000 s (4,800 to 7,500); end 05:00 UTC (04:35 to 05:30) |
 | Delta change vs state 8 | 3e-16 (1e-17 to 1e-14) |
 | walk check yes | P 0.50 (needs converged and |F| < 1e-26); d6 inside 5e-11: P 0.98 |
+
+### Scoring of the W57 rerun forecast (scored 2026-12-17 04:11 UTC)
+| Row | forecast | actual | |
+|---|---|---|---|
+| state 0 control | 4.73e-15, 2771 steps | 4.73e-15, 2771 | hit |
+| call 1 wall | 2,900 s (2,300 to 3,500) | Newton step 3,036 s, state 1 at 04:08:04 (call 3,041 s from 03:16:23 incl. 64 s of state evaluation) | hit |
+| \|F\| after call 1 | 5e-19 (1e-20 to 1e-17) | 1.01e-25 | MISS below: Newton in the small-\|F\| regime cut 4.7e-15 to 1e-25 (the f64 Jacobian's linear rate was 1e-4 at \|F\| 5e-11, 1e-10 here) |
+| chords after call 1 | 1 to 3 taken, 1e-20 | 1 taken, 0 rejected, 5.56e-28 | MISS (fewer, and 1e-20 not reached as a stop) |
+| steps used | 4 of 4 | 2 of 4 (stopped by tol: \|F\| 5.56e-28 < 1e-26, no Newton call) | MISS |
+| end | converged P 0.55 | converged, reason tol | hit |
+| final \|F\| | 3e-27 (1e-27 to 1e-26) | 5.56e-28 | MISS below |
+| wall, end | 6,000 s (4,800 to 7,500), 05:00 (04:35 to 05:30) | 3,322 s, 04:10:38 | MISS early |
+| Delta change vs state 8 | 3e-16 (1e-17 to 1e-14) | +1.135e-16 | hit |
+| walk check yes | P 0.50; d6 inside bar P 0.98 | yes, d6 8.010e-13 | hit |

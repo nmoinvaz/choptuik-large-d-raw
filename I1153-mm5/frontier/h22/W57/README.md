@@ -1,0 +1,5 @@
+# W57: the rerun's files carry the standard names
+
+The first run (tag nh309125h22w, 22:30:44 to 03:13:10 UTC, run_W57.out) ended at it_max with |F| 4.73e-15 after 8 steps; its walk check said no (converged False). Its files: nh309125h22w_D3.009125_M320_first.json, _first.jsonl, _first.log, check_first.txt, and nh309125h22w_D3.009125_M320_fail.npz and nh309125h22w_D3.009125_M320_ckpt.npz (state 8; they keep their names, since the rerun's log names the start by path).
+
+The rerun (tag nh309125h22wc, 03:15:16 to 04:10:38 UTC, ../run_W57c.out; t5 m426) started from the first run's state 8 (nh309125h22w_D3.009125_M320_fail.npz, sha256 ef62c962ae8a963c), without --D or --Delta0, --it_max 4, the lane's other flags. It converged (reason tol) with |F| 5.56e-28 after 2 steps. Its files stay under their own tag (nh309125h22wc_D3.009125_M320.*), and the standard-name files nh309125h22w_D3.009125_M320.json, .jsonl, .log and .npz are copies of them (t5 m431). check.txt is the rerun's walk check, which says yes (d6 8.010e-13, bar 5e-11).
