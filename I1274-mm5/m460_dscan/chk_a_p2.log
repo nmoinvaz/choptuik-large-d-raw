@@ -1,19 +1,12 @@
-start 2026-12-17 13:15:49
+start 2026-12-17 13:19:04
 [   45 s] nh30884375h22wr_D3.008844_M320.npz: D 3.00890478515625 M 320 map None match 6 tilt True chart designed plan stored; |F| nan
-Traceback (most recent call last):
-  File "/Users/nathan/Source/raw-1274/I1274-mm5/m460_dscan/dscan.py", line 243, in <module>
-    if a.cmd == "eval": evaluate(a.name, a.vecdir)
-                        ~~~~~~~~^^^^^^^^^^^^^^^^^^
-  File "/Users/nathan/Source/raw-1274/I1274-mm5/m460_dscan/dscan.py", line 122, in evaluate
-    assert float(np.abs(cap["fh"] + cap["fl"]).max()) == info["F"]
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError
-       44.78 real        75.39 user         0.21 sys
-           550633472  maximum resident set size
+EVAL a_p2: D 3.00890478515625 |F| nan, non-finite entries 1280
+       44.97 real        75.20 user         0.21 sys
+           555024384  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-               37867  page reclaims
+               38134  page reclaims
                    2  page faults
                    0  swaps
                    0  block input operations
@@ -22,9 +15,9 @@ AssertionError
                    0  messages received
                    1  signals received
                    1  voluntary context switches
-               14164  involuntary context switches
-            10978661  instructions retired
-             6897919  cycles elapsed
+               13746  involuntary context switches
+            11127989  instructions retired
+             6864696  cycles elapsed
              1294576  peak memory footprint
-end 2026-12-17 13:16:34
-job rc 1
+end 2026-12-17 13:19:49
+job rc 0

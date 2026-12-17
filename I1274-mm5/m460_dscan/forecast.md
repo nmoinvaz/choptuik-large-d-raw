@@ -48,3 +48,24 @@ NaN at k = +2.
 | series e has the reading of series d | yes | 0.85 | |
 | control d6 max (d and e) | 1.55e-4 .. 1.7e-4 | 0.75 | |
 | 14 evaluations | 11 min wall (10..16), user cpu 1,100 s, max RSS 0.6 GB | 0.70 | |
+
+## Added before any d6 value was read (2026-12-17 13:21 UTC; series d is evaluating, no d6 has been formed)
+
+a_p2 and a_p3: 1280 non-finite entries = exactly the four blocks n6.a, n6.c, n7.m, n7.p, all 320 entries each (the valley segment 0.005 to 0.02,
+match node 6). The finite part of F there is smooth (max 0.0806 and 0.1213). So the valley segment's integration fails outright
+between D66 + 3.05e-5 (finite) and D66 + 6.10e-5 (NaN). W66r's design (meta `design.model.margin` 6.57e-5; the chart is the stored,
+D-independent `h`, `hp`) names a margin of that size.
+
+If this is a singularity of F(z66; D) at a distance rho ~ 6e-5 from D66 (a pole, or a branch point), then F is smooth but not
+polynomial, and the 6th difference does not sit at the rounding floor. For a pole with the observed dF/dD = 1.6e4 at the largest entry (n6.a 169):
+d6 ~ 720 (c/rho) (dD/rho)^6 with c/rho = (dF/dD) rho ~ 1, i.e. 3e-5 at dD = 3.8e-6 and 1.8e-3 at 7.6e-6, ratio 64. That would read
+"jittering" by size and "smooth" by scaling. So the ratio d6(e)/d6(d) is read first, as pre-registered (smooth: 64):
+
+| ratio d6(e)/d6(d) | meaning |
+|---|---|
+| 30 .. 100 | smooth in D, with a nearby singularity setting the size; not a jitter |
+| 0.3 .. 3 | jitter independent of the step |
+| in between | reported as such |
+
+The verdict mapping above is amended accordingly: "jittering" requires the ratio to be below 3 as well as d6 above 1e-8.
+Forecast for series d, e on this: ratio in 30..100 with P 0.45; in 0.3..3 with P 0.30; in between 0.25.
