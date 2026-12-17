@@ -43,3 +43,14 @@ Pilot (leg 0.3 -> 0.29).
 
 The worst block is rows D+-5, S+-5 against columns D+-1, S+-1, C_0 (80 real entries), where the double run is furthest
 outside. Precision alone leaves B's radii as they are (median ratio 0.9998 at #189's settings); smaller steps narrow it.
+
+Results (2026-12-17).
+
+- a_c1mp_clean.log, cmp_a_c1mp_clean.{log,json}: the full run, 1440 steps in 9090 s (forecast 1460 and 2.5 h), exit 0.
+  Against I184's X and B: 1482 of 1482 overlap and 1470 of 1482 lie inside, so the acceptance FAILS (compare.py exit
+  3). X: 38 of 38 inside (radius 4.44e-10 against 1.07e-09). B: 1432 of 1444 inside, largest radius 8.78e-06 against
+  3.03e-05. The 12 not inside are the four real enclosures of B[5][15], B[11][15] and B[0][15] (rows D_5, S_5, D_-5,
+  column C_0), each wider than the stored one by at most 4.8% of its radius and past it by at most 7.1e-08 (0.047 stored
+  radii), with midpoints within 2.9e-10 of the summed radii. The forecast (1368-1388 inside) missed on the low side: over
+  the whole path B's radii fall to 0.30 of the double run's (median; 0.23 in the worst block), against 0.51 and 0.47 on
+  the pilot leg. Every entry of this B lies inside the double run's B.
