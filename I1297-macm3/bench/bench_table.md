@@ -6,11 +6,13 @@ L = PR #1297's head bfc3be1e (lean); Lf = the L build with `HP_COLS_FORM=fieldti
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | L_1 | 12-17 06:09 | 4,949.2 | 4,929.9 | 2.3 | 29,442 | 1.342e+14 | 5.286e+13 | 2.539 | 1.795 | 7.96 | 7.99 | 12.0 | 7% | cap | 13,800 | 6,978 | -16 |
 | P_2 | 12-17 07:59 | 5,462.9 | 5,442.6 | 2.4 | 31,786 | 1.521e+14 | 5.88e+13 | 2.587 | 1.850 | 8.21 | 8.37 | 14.7 | 16% | cap | 13,003 | 7,085 | +7 |
+| Lf_3 | 12-17 09:54 | 5,806.8 | 5,786.9 | 2.2 | 33,470 | 1.297e+14 | 6.3e+13 | 2.059 | 1.882 | 8.46 | 11.04 | 33.5 | 36% | cap | 14,653 | 7,590 | +0 |
 
 | run | max resident GB | F before | F after | commit recorded | HP_COLS_FORM recorded |
 |---|---|---|---|---|---|
 | L_1 | 1.89 | 9.176e-28 | 4.169e-28 | bfc3be1ea | '' |
 | P_2 | 1.84 | 9.176e-28 | 8.01e-28 | bfc3be1ea | '' |
+| Lf_3 | 1.89 | 9.176e-28 | 4.169e-28 | bfc3be1ea | 'fieldtilt' |
 
 Each form's pair, validity bar (1): the two calls within 2% of each other.
 
@@ -25,8 +27,11 @@ Form means and signed percent of time (the second over the first, minus one):
 | mean ratio, minus one | time | instructions | cycles | IPC |
 |---|---|---|---|---|
 
+Stop bar (3): L_1 / Lf_3 = 0.8523 (stops above 1.10).
+
 Compares, bar (4) (`bench_step.py compare`, each with its one-ulp control):
 
+- `compare_L1_Lf3.log`: OK   I1297-macm3/bench/Lf_3: the same bits as I1297-macm3/bench/L_1; OK   control: one ulp on dh[38] compares unequal; rc 0
 - `compare_L1_P2.log`: FAIL I1297-macm3/bench/P_2: 29441 entries of dh differ from I1297-macm3/bench/L_1; FAIL I1297-macm3/bench/P_2: 29441 entries of dl differ from I1297-macm3/bench/L_1; OK   control: one ulp on dh[38] compares unequal; rc 1
 
 Build of L: 11.1 min, peak sampled tree RSS 8.98 GB.

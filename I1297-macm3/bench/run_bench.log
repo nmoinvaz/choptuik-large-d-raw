@@ -17,3 +17,9 @@ script restarted: the 15% CPU gate never released in 3 h (macOS daemons hold ~20
 2026-12-17 09:31:40 end P_2 rc 0
 2026-12-17 09:31:40 compare compare_L1_P2.log: FAIL /Users/nathan/Source/choptuik-large-d-raw/I1297-macm3/bench/P_2: 29441 entries of dh differ from /Users/nathan/Source/choptuik-large-d-raw/I1297-macm3/bench/L_1;FAIL /Users/nathan/Source/choptuik-large-d-raw/I1297-macm3/bench/P_2: 29441 entries of dl differ from /Users/nathan/Source/choptuik-large-d-raw/I1297-macm3/bench/L_1; rc 1
 2026-12-17 09:31:40 gate Lf_3: waiting for 12 min of CPU below 40% (my 6-thread run is above 70%; macOS daemons hold about 20%)
+2026-12-17 09:54:24 start Lf_3 load { 2.23 2.42 3.70 } battery  -InternalBattery-0 (id=23199843)	70%; charging; 20:00 remaining present: true python /Users/nathan/Source/venv-ab-lean/bin/python env 'HP_COLS_FORM=fieldtilt'
+2026-12-17 11:31:49 end Lf_3 rc 0
+2026-12-17 11:31:50 compare compare_L1_Lf3.log: OK   /Users/nathan/Source/choptuik-large-d-raw/I1297-macm3/bench/Lf_3: the same bits as /Users/nathan/Source/choptuik-large-d-raw/I1297-macm3/bench/L_1; rc 0
+stop bar: L_1 4949.2 Lf_3 5806.8 ratio 0.8523
+2026-12-17 11:31:50 stop bar not met, going on
+2026-12-17 11:31:50 gate Lf_4: waiting for 12 min of CPU below 40% (my 6-thread run is above 70%; macOS daemons hold about 20%)
