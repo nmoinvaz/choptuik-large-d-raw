@@ -61,3 +61,12 @@ Results (2026-12-17).
   B's radii 0.97 of 1e-30's (median; 0.957-0.969 on the 12 entries not inside). Scaled from leg to path as #189's
   settings -> 1e-30 scaled (exponents 1.5-2.1 on those entries), it forecasts all 1482 inside, B[5][15] at 0.98 of
   I184's radius, in about 4.2 h (2450 steps); a rough forecast with a thin margin, not run (over the 3-hour limit).
+
+Protocol of the finer run (written before it; approved by the owner; the same text is in the note).
+
+- Run: capd_m5 c1mp at 128 bits, order 16, tol 1e-34, from the same start box along the same path, with a 6-hour cap
+  on wall time: TOL=1e-34 CAP=21600 scripts/a_c1mp.sh, logs t1e-34_clean.
+- Acceptance: the same, all 1482 inside, by compare.py a --expect=inside. Only if it passes, #189's coefficient
+  mutation runs at the same settings (MUT=eps, also capped at 6 hours) and must miss, by --expect=miss.
+- Forecast: about 4.2 hours, all 1482 inside, with B[5][15] (D_5 against C_0) at 0.98 of I184's radius.
+- This is the last setting tried; if it fails, the result stands at the better of the two runs.
