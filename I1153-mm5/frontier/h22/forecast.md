@@ -2853,3 +2853,24 @@ W58 ended at it_max 04:17:20 after 8 steps, |F| 1.09e-14, wall 18,199 s (walk ch
 | Delta change vs state 8 | +1e-16 (1e-17 to 1e-14) | +2.58e-16 | hit |
 | walk check yes | P 0.75; d6 inside bar P 0.98 | yes, d6 -1.998e-12 | hit |
 Call 1 ran 1.6x faster than W57's (3,036 s) at load 8 instead of 25 to 32: the lower range I took from W57 did not allow for the load drop that I had just seen.
+
+## m439: the walk resumes on the old chart, W59 (lane B, point 60, D 3.0090625) and W60 (lane A, point 61, D 3.00903125); forecast written 2026-12-17 05:56 UTC, before any start, from W53-W58 and the W13-W22 builds
+Inputs: copy starts at W53-W58 had state 0 |F| 4.95e-2 to 5.07e-2 and took 3, 3, 3, 5, 8+, 8+ Newton calls (W57, W58 ended at it_max, |F| 4.7e-15 and 1.09e-14, and were rerun). The kept chart's margin falls 7.4e-6 per point (W22 4.05e-4, W58 1.294e-4 converged), and its bars are B1 0.8 eps0 = 4.0e-4 and B2 0.7 eps0 = 3.5e-4 (eps0 5e-4). The keep-chart builds of W13-W22 had state 0 |F| 1.6e-5 to 6.2e-5 and a kernel margin equal to the model margin.
+| Row | forecast (range) |
+|---|---|
+| W59 build wall, with its controls | 3 min (2 to 5) |
+| W59 build state 0 \|F\| | 5e-5 (1e-5 to 5e-4); P(not above 1e-3) 0.93 |
+| W59 build kernel margin = model margin | 1.22e-4 (1.15e-4 to 1.30e-4) |
+| B1 (reported, not gated) | below its bar 4.0e-4: P 0.99 |
+| B2 | FAILS on its own margin clause (kernel margin below 3.5e-4): P 0.97, so by the order W59 runs from the copy |
+| W59 from the copy: state 0 \|F\| | 5.1e-2 (5.05e-2 to 5.2e-2) |
+| W59 and W60 from the copy: end | it_max after 8 calls P 0.65, converged within 8 calls P 0.30, other P 0.05 |
+| it_max end \|F\| | 1e-14 (1e-15 to 1e-12) |
+| wall to it_max | 17,500 s (15,000 to 19,500); the rerun adds 2,000 to 3,300 s |
+| call length at load about 24 threads + 4 foreign | 2,200 s (2,000 to 3,000) |
+| W60 state 0 \|F\| / margin | 5.1e-2 (5.05e-2 to 5.2e-2) / 1.28e-4 (1.20e-4 to 1.35e-4) |
+| W60 end of the first run | about 10:55 UTC (10:15 to 11:30); after its rerun about 11:50 |
+| W59 end from the copy | about 11:30 UTC (10:50 to 12:10); after its rerun about 12:30 |
+| W59 if the BUILT start is run (only if t5 lifts B2's margin clause) | 4 Newton calls (2 to 6) + chords; converged P 0.70; wall 9,500 s (6,500 to 15,000); end about 09:10 (08:15 to 10:30) |
+| walk checks yes | P 0.95 each; d6 inside 5e-11 P 0.97 |
+| per-point own \|F\| gate 1e-20 not fired | P 0.95 |

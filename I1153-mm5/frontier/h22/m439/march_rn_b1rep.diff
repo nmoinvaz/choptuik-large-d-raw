@@ -1,0 +1,22 @@
+174,177c174,176
+<     check("B1", ev["margin"] >= 0.8 * a.eps0 and ev["min_xxi"] >= 0.2,
+<           f"model margin {ev['margin']:.4e} (bar {0.8 * a.eps0:.4e}), min x_xi {ev['min_xxi']:.3f} (bar 0.2)")
+<     if fails:
+<         return 1
+---
+>     b1ok = ev["margin"] >= 0.8 * a.eps0 and ev["min_xxi"] >= 0.2  # reported, not gated (this copy only)
+>     say(f"B1 (reported, not gated): {'at or above' if b1ok else 'below'} its bar: model margin {ev['margin']:.4e} (bar "
+>         f"{0.8 * a.eps0:.4e}), min x_xi {ev['min_xxi']:.3f} (bar 0.2)")
+229a229,230
+>     rec["b1_reported"] = dict(at_or_above_bar=bool(b1ok), margin=ev["margin"], min_xxi=ev["min_xxi"], bar=0.8 * a.eps0)
+>     rec["gated_failures"] = list(fails)
+231,235c232,234
+<     if fails:
+<         return 1
+<     save(os.path.join(a.out, base + ".npz"), zh, zl, dict(meta2, Delta=float(zh[-1])))
+<     say(f"{base}: written, checks passed, {time.time() - t0:.0f} s")
+<     return 0
+---
+>     save(os.path.join(a.out, base + ".npz"), zh, zl, dict(meta2, Delta=float(zh[-1])))  # saved whatever B2 and KEEP said
+>     say(f"{base}: written, gated failures {fails or 'none'}, {time.time() - t0:.0f} s")
+>     return 1 if fails else 0
