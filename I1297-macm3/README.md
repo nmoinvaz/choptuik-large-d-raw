@@ -1,6 +1,6 @@
 # I1297-macm3: bench of PR #1297 (lean Taylor sums) on the MacBook Air M3
 
-Machine: macm3 (MacBook Air M3, 4 performance + 4 efficiency cores, 24 GB, fanless), terminal t42.
+Machine: macm3 (MacBook Air M3, 4 performance + 4 efficiency cores, 24 GB, fanless), terminals t42 then t43.
 Pull request: https://github.com/nmoinvaz/choptuik-large-d/pull/1297
 
 | folder | what it holds |
