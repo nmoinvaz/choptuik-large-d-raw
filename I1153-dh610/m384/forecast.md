@@ -111,3 +111,15 @@ The unit goes on to K384, N384 and Z384 after B384 with the same CAP_H, since m3
 | it_max | stays 8 calls in all | "Newton call 2 of at most 8" | hit |
 
 The pilot of the new run: timeout 30h wrapper pid 3206187 (pgid 3206187), python 3206188. The forecast rows above for the calls, the end of the solve and the peak RSS stand, shifted 9 min earlier at the start of call 2.
+
+## Scored: B384 call 2 (read 2026-12-17 09:35 UTC; log "09:35:44 state 2: |F| 3.64e-07 Delta 2.0509531382446498 (+2.02e-16) ... (92 s)", jsonl it 2)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| call 2 time beside W44 (factor since 06:18:50) | 4.3 h (3.3 to 6 h) | t 12,658 s = 3.52 h, t_jac 12,424 s (call 1: 15,082 s, beside W44's Newton steps) | hit, 0.82 of the point |
+| call 2 ends | 10:30 (09:20 to 12:30) | 09:35:44 | hit, 54 min early |
+| \|F\| after call 2 | 3e-6 (3e-7 to 3e-5) | 3.644e-07 (9.757e-05 -> 3.644e-07, cut 268), lam 1.0, max abs dz 0.585 (call 1: 29.9), junk 0 | in range, at its low end |
+| peak RSS | 2.6 GB (2.1 to 3.5) | rss 2,100 MB at the end of call 2, 2,094 MB at call 1 | in range at its low end; the peak is read at the end |
+| dDelta | not forecast per call | call 1 +1.196e-06, call 2 -8.800e-06; Delta 2.0509531382446498 against the M 320 value 2.0509607420347060 (state 0, -2.2e-16): -7.60e-06 so far | the forecast for Delta(384) - Delta(320), -2.1e-6 (-1e-6 to -4e-6), is likely a MISS: the call-2 step alone is 8.8e-06 |
+
+Revised after call 2 (written 09:37 UTC): call 3 beside W44 at 3.5 h (3.0 to 4.5): ends 13:05 (11:50 to 15:00); call 4 ends 16:35 (14:30 to 19:30); call 5 starts 16:35, runs 1.2 h beside the factor (W44 ends about 17:55) and then alone: ends 19:05 (16:35 to 23:00); call 6 ends 21:05. Calls in all 6 (4 to 8, the cut of 268 against 81 says the quadratic regime starts about call 4). End of the solve 21:05 17 Dec (16:35 17 Dec to 01:00 18 Dec); point check and spectrum 22:10 (17:40 17 Dec to 03:00 18 Dec). End |F| 2.7e-11 and last |dDelta| 5e-12 stand. Cap: 30 h from 06:03 is 12:03 on 18 Dec, P(hit) 0.03.
