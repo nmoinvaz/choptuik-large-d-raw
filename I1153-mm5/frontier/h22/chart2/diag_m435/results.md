@@ -68,3 +68,32 @@ fblocks.py (`fblocks_D4conv.out`) on the converged D4 state, beside W58's old-ch
 | W58 converged (old chart) | 1.359e-28 | 4.185e-30 | f2 | 0.764 | 6 (4.75e-30) |
 
 Horizon block of the D4 state 2.38e-29, Delta row 1.43e-28. The D4 converged state's block 7 (6.6e-28) is at the level of the other blocks (at most 5.2e-27): no leftover at node 7.
+
+# D5 results (05:50 UTC 2026-12-17): the valley replanned at the converged old-chart and new-chart W58 states (t5 m438)
+
+Both runs ended at state 0 with "no Newton call": the replanned start is already below tol 1e-26, so neither took a step. Delta is the start's Delta by construction (change exactly 0); the measurements are the start |F| on the new plan and the block residuals on it. Written before the runs: `D5/forecast.md` (with the probe addendum). Commands: `D5/run_probe.sh` (sha256 16 89202a67daa6ee8c), `D5/run_D5.sh` (sha256 16 a5da6c649addbd6b); pilot rev d069412f, venv-1274, D4's solve flags plus `--replan --hmax 0.05` (valley only, no --replan_all, no --D/--Delta0), 10 threads each, side by side, started 05:46:56, D5b ended 05:48:12, D5a 05:48:28.
+
+Tolerance for D5b: the pilot has the setting (`--tol_step`). Three probes on D4's state (killed at the replan line, each 18 to 20 s): 1e-33 gives 2081 steps, 1e-35 2373, 1e-37 2706. D5b ran at 1e-36: 2534 steps = 1.48 x D4's own plan of 1708. D5a ran at the walk's default 1e-30.
+
+| | D5a: old chart, W58 converged | D5b: new chart, D4 converged |
+|---|---|---|
+| start state (npz sha256 8) | 681c2eae | 41dfa2b2 |
+| valley steps | 2839 used -> 3176 (own plan, tol_step 1e-30) | 1895 used -> 2534 (tol_step 1e-36) |
+| replan time | 25 s | 18 s |
+| max\|F\| before (stored plan) | 1.359e-28 (Delta row) | 5.184e-27 (block 6) |
+| max\|F\| on the new plan (state 0) | 1.123e-27 (block 7) | 5.184e-27 (block 6), same 16 digits as before |
+| block 7 before -> after | 4.185e-30 -> 1.123e-27 | 6.579e-28 -> 6.579e-28 (same 4 digits) |
+| other blocks, horizon, Delta row | horizon 2.0e-31, Delta row 1.359e-28, unchanged | horizon 2.38e-29, Delta row 1.431e-28, unchanged |
+| converged, reason | yes, tol (state 0 below 1e-26) | yes, tol (state 0 below 1e-26) |
+| Newton calls, chords | 0, 0 | 0, 0 |
+| \|F\| by step | 1.123e-27 | 5.184e-27 |
+| Delta | 2.0499356811051292137956048294047026225722780518553 | 2.0499357155698637477239411855621369452259651243542 |
+| change from the start state's Delta | 0 (no step; Delta_old(W58) unchanged) | 0 (no step; D4's Delta unchanged) |
+| wall | 92 s | 76 s |
+
+What bounds a re-solve's change in Delta (estimates, not measurements, since no step ran):
+- A Newton step is dz = -J^-1 F, and Delta is a component of z. With |F| at most 5.2e-27 and the smallest LU pivot of D4's call 1, 2.4e-5, |dDelta| <= 2e-22. If sigma_min were 1e-9, 100 times below the M 320 sigma_1 values on record (1.5e-7), it would be 5e-18.
+- R4's measured ratio (replan at W51/W52: start |F| on the new plan 2.28e-21 and 4.96e-20, Delta change 3.4e-24 and 8.0e-23, ratio 1.5e-3) applied to the |F| here gives about 2e-30 (D5a) and 8e-30 (D5b).
+- Both are 8 to 22 orders below 3.446e-8 and below 1e-10 (t5's threshold).
+
+Reading: replanning the valley moves max|F| by at most 1e-27 (old chart, block 7: 4e-30 to 1.1e-27, 300 times more than the new chart's change but 1e-27) and by less than 1e-31 on the new chart (block 7 identical to four digits at 2534 steps against 1895). The plan does not carry the 3.4e-8. The Delta difference between the charts is between two states that each solve their own discrete equations to about 1e-27 on adequate plans. What D5 does not show is that M is the cause; it removes P. Nothing here separates the harmonic truncation from another chart-dependent term (the tilt's h, h' in the matching). B384 at W56 is the test of M.
