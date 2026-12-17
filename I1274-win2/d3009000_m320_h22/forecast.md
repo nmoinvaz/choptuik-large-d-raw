@@ -37,7 +37,7 @@ Timeline: start after the build; checks in about 3 min; Newton 1 about 1.7 h in,
 | quantity | forecast | actual | verdict |
 |---|---|---|---|
 | Newton step 1: max abs F after | 5e-28 (1e-28 to 1e-25) | 4.198e-28 (from 3.924e-25, a 935x cut), dDelta -2.670e-28 | hit |
-| Newton seconds, step 1 | 6,000 (3,000 to 12,000) | 2283 | in range, at the low end (2.6x faster than the point): dh370's 8,085 s x 1.2 would be 9,700 s, so this machine runs at about 0.24 of dh370's time at 10 threads, not 0.6 |
+| Newton seconds, step 1 | 6,000 (3,000 to 12,000) | 2283 | miss, below the range (2.6x faster than the point): dh370's 8,085 s x 1.2 would be 9,700 s, so this machine runs at about 0.24 of dh370's time at 10 threads, not 0.6 |
 | gate 1 (cut at least 3x) | | passes | pass |
 | resident set so far | 3.5 GB | 1.38 GB (commit 1.35 GB), cpu 22,490 s in 2,439 s | below the point; the factor is what sets the peak |
 
