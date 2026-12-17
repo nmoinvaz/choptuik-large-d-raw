@@ -52,3 +52,4 @@ beside the stored rows disc by disc (D4; notes/P2_remaining.md §10.3). The diag
 spread of y⁺ over X at all 183 discs, against the stored box radii), and `diag_shaped.log` (six discs on boxes shaped
 by that spread). `all_bmax.log` and `disc_m3_all_bmax.jsonl` rerun all 183 discs after the maxima of Λ and F₀ were made
 upper bounds (choptuik-large-d e929d681): the records are the same field for field.
+- `m1_rerun/`: the M = 1 disc review rerun before and after its maxima took upper ends (2026-12-17).
