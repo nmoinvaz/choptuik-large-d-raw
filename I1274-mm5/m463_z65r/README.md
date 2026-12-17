@@ -89,7 +89,7 @@ The vectors (44 npz of 29,441 entries in two float64 parts) stay in `~/Source/i1
 
 ## Results
 
-Written 2026-12-17 15:00 UTC. 44 evaluations (pipe, pmut, chk66, g_z and 40 line points), 14:22:38 to 14:56:03 with the stop between, all finite, one
+Written 2026-12-17 14:58 UTC (read from the clock). 44 evaluations (pipe, pmut, chk66, g_z and 40 line points), 14:22:38 to 14:56:03 with the stop between, all finite, one
 plan hash (7aa3be5f76bfe786) and valley length 4237 for the 43 on W66r's plan. `cmp63.py report` (sha256 prefix c011e4755f82c847) exit 0, `report.out`,
 `results.json`. `run.sh` sha256 prefix c31db495dca32fe3.
 

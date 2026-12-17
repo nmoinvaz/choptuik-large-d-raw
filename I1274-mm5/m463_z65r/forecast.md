@@ -24,4 +24,4 @@ through rounding or a branch would give about 1.4 (independent noise of equal si
 
 After the first two evaluations (14:24 UTC): pipe 1.3800135e-28 (hit). The pmut row of the table is a miss and a flawed rule: its max-norm is the Delta entry and equals pipe's bit for bit; the vector differs in 1273 entries of the four blocks by at most 5.7e-29 (README, Deviation 1).
 
-Score (15:00 UTC): see README, Results, Forecast score. Primary reading z-dependent (P 0.25); user cpu 3,045 s just below the interval; wall 32 min, RSS 0.557 GB in.
+Score (14:58 UTC): see README, Results, Forecast score. Primary reading z-dependent (P 0.25); user cpu 3,045 s just below the interval; wall 32 min, RSS 0.557 GB in.
