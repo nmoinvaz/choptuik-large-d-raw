@@ -1,0 +1,33 @@
+# Forecast: gamma at D 3.009, M 320, 22-node state W61, on win2 (written 2026-12-17 before any check line)
+
+Basis: dh370's runs of the same recipe at D 3.0095 (W45, `../../I1274-dh370/d3009500_m320_h22/`: checks plain 4.847e-24, stored 7.655e-24, control 3.474e-4, 32 s each; Newton 8085 and 7940 s; |F| 3.677e-28 then 1.508e-27; factor 33,958 s, pivots 2.36e-5..6.21e3; 3 iterations of 226, 177, 175 s; peak RSS 3.30 GB; i7-8700, 10 threads, Linux, alone or with two single-thread jobs) and D 3.00959375 (W42: 3.32 GB, factor 34,659 s).
+W61 against W45: 2771 tilted steps (W45 2431), own plan 3459 (W45 2531), so the Newton step integrates 1.14 to 1.37 times more, about 10,000 s at dh370's speed. The factor works on M(sigma)'s blocks (22 nodes, M 320), not on the steps: dh370's 34,000 s stays the base.
+This machine: Core Ultra 7 265K, 20 cores, Windows 11, BelowNormal, 10 threads, beside the D 100000 job (16 threads at Normal priority, 36 to 46% total CPU). I do not know the speed ratio to dh370 here: first Windows run of rii.py and of a 10-thread hp job beside that load. I take 0.6 of dh370's time with a wide range, and revise after the first check's seconds.
+The stored check is the valley-layout offset (t5 m403), not the walk's |F| (W61: 1.700e-27 on the stored plan, 2 steps, 3220 s). Its values: 3.0e-25 (W32), 3.2e-25 (W42), 7.7e-24 (W45); it is not monotone in D.
+Rate: sigma 9.08945 (t5, quadratic in (ln(D-3), ln lam) over the lowest 6 M 320 readings from W43; degrees 2 and 3 over 5 to 10 readings give 9.08945 to 9.08946). The fit's misses on lam at dh370's last four D: 9e-5, 1e-5, 7.6e-6, 2.7e-6; this D is 5e-4 below W45, so I expect a miss near 1e-5.
+Memory: dh370's resident set was 3.3 GB at M 320, 22 nodes, with the factor in block storage. mm5's run at D 3.00884375 forecasts 5.3 GB in the factor. Here Python's working set plus hp's threads: I take 3.5 GB working set, commit 4.5 GB.
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| `plain` check, max abs F | 5e-24 | 1e-25 to 1e-22 | own plan: 4.8e-24 (W45), 1.6e-25 (W42), 3.0e-25 (W32); W61 has a longer own plan (3459 steps) |
+| `stored` check | 5e-24 | 1e-25 to 1e-22 | 7.7e-24 (W45), 3.2e-25 (W42) |
+| `control` | 3.4e-4 | 1e-5 to 1e-3 | 3.47e-4 (W45), 3.28e-4 (W42) |
+| check seconds, each | 25 | 10 to 120 | 32 s (W45), here a faster core but a loaded machine, first Windows run |
+| stop rule | go, P 0.95 | | |
+| Newton max abs F after step 1 | 5e-28 | 1e-28 to 1e-25 | 3.7e-28 (W45), 2.1e-28 (W42): the floor of the residual, not proportional to the start |
+| Newton max abs F after step 2 | 1.5e-27 | 1e-28 to 1e-26; P(gate: at most 1e-26) 0.85 | 1.5e-27 (W45, rose), 1.9e-27 (W42, rose) |
+| Newton seconds per step | 6,000 | 3,000 to 12,000 | dh370 8,000 x 1.2 x 0.6; unknown speed ratio and load |
+| factor seconds | 20,000 | 10,000 to 45,000 | dh370 34,000 x 0.6; the block LU at 10 threads beside another job |
+| smallest / largest pivot | 2.4e-5 / 6e3 | 1e-6 to 1e-4 / 5e2 to 1e8 | 2.36e-5 / 6.21e3 (W45) |
+| sign of M(sigma) | +0 | | W45, W42, W32 |
+| lam | 9.0895 | 9.0885 to 9.0905 | sigma 9.08945; miss near 1e-5 |
+| gamma = 1/lam | 0.110016 | 0.110004 to 0.110028 | |
+| iterations to tol 1e-15 | 3 | 3 to 5 | W45: 3 with sigma 2.7e-6 below lam |
+| seconds per iteration | 150 | 80 to 450 | 226, 177, 175 s (W45) x 0.6 to 1 |
+| max abs M(lam)x / max abs x | 1e-26 | 1e-27 to 1e-15 | 5.8e-27 (W45), 2.9e-25 (W42) |
+| max resident set (python tree) | 3.5 GB | 2.6 to 5.5 GB | 3.30 GB (dh370), 5.3 GB forecast by mm5 at D 3.00884375 |
+| commit peak | 4.5 GB | 3 to 8 GB | |
+| whole run | 33,000 s (9.2 h) | 17,000 to 75,000 | 2 x 6,000 + 20,000 + 1,000 |
+| exit code | 0 | P 0.9 | |
+
+Timeline: start after the build; checks in about 3 min; Newton 1 about 1.7 h in, Newton 2 about 3.3 h, factor end about 8.9 h, run end about 9.2 h.
