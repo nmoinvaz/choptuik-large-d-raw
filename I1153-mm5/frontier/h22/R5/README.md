@@ -35,3 +35,21 @@ Reported, not bars: start |F| on the new plan, the Newton calls' seconds against
 steps before and after, and plan_diag.py's per-segment |F| if the gate still fails.
 
 Tools: shas in forecast.md's header. `rm` is not used on a variable path.
+
+## Results (2026-12-17 12:16 UTC)
+
+| | W65r (point 66) | W66r (point 67) |
+|---|---|---|
+| folder | W65_r5 | W66_r5 |
+| run | 10:55:09 to 11:34:12, rc 0 | 11:34:21 to 12:14:04, rc 0 |
+| valley steps before, after | 2,771, 4,052 | 2,839, 4,236 |
+| start \|F\| on the new plan | 8.62e-20 | 2.86e-19 |
+| calls, chords | 1, 0 | 1, 0 |
+| end \|F\| | 1.38e-28 | 2.74e-28 |
+| wall | 2,343 s | 2,383 s |
+| Delta_r - Delta_kept | -6.06e-23 | -7.775e-22 |
+| bar c (1e-20) | pass | pass |
+| own-plan \|F\| (gate 1e-20) | 3.410e-28 ok | 1.651e-27 ok |
+| walk check d6 (bar 5e-11) | +1.645e-11 yes | -2.456e-11 yes |
+
+Bars a to e pass for both. The kept W65 and W66 folders are as they ran. lane_stop.txt stays in place until t5 says.

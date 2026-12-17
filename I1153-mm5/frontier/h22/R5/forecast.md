@@ -85,3 +85,29 @@ W65r: pilot 76721, 10:55:09 to 11:34:12, rc 0. Rows are scored against the table
 
 Disclosure: bars b, c, e (6 s) and the point check of W65r (2 min, 4 threads, nice 10) ran at 11:34:27 to 11:36:08, during W66r's replan (11:34:23 to 11:35:41) and the first 27 s of its call 1; its call seconds may carry that.
 W66r rows (valley 4,236, start |F| 2.86e-19, 25 s) already match the update of 10:59.
+
+## W66r scored (12:16:07 UTC)
+
+W66r: pilot 77634, 11:34:21 to 12:14:04, rc 0. Rows are scored against the table of 10:24 and the updates of 10:50 and 10:59.
+
+| Row | Forecast | Read | Verdict |
+|---|---|---|---|
+| valley steps | 2,839 -> 4,236 (4,200 to 4,270; 10:59) | 2,839 -> 4,236, own plan 4,236 | HIT, exact (the 10:24 row 4,200, range 4,100 to 4,330: HIT) |
+| total steps | 7,496 | json seg_steps 7,496 (6,099 before) | HIT |
+| replan time | 22 s | 25 s | HIT |
+| start \|F\| | 2.862e-19 (within 5%) | 2.86e-19 | HIT (10:24 row 5e-18: MISS, 17x high) |
+| Newton calls, chords | 1 (P 0.8), 0 (P 0.65) | 1, 0 | HIT |
+| call 1 | 3,350 s (10:24), update 2,250 s (2,000 to 2,800) | 2,280 s (11:35:41 to 12:13:41) | first MISS, update HIT |
+| wall | 3,450 s (10:24), update 2,350 s (2,100 to 2,900) | 2,383 s | first MISS, update HIT |
+| end time | update 12:19 (12:05 to 12:50) | 12:14:04 | HIT (first forecast, 13:14: MISS) |
+| final \|F\| | 1e-27 (no range) | 2.74e-28 | within a decade; no range was given |
+| Delta_r - Delta_kept | 4.6e-22 (8e-23 to 3e-21) | -7.775e-22 (2.7e-3 x start \|F\|; W65r 7.0e-4, R4 1.5e-3) | HIT (the 10:24 row 8e-21, 1e-21 to 1e-19: MISS, 10x low) |
+| bar c (<= 1e-20) | P 0.97 (10:59) | pass; neighbour control 5.169e-4 fails as it must | HIT |
+| own \|F\| after the re-solve | 1e-27 = stored = final (P 0.6) | own 1.651e-27, stored = final 2.745e-28 (own/stored 6.0) | HIT on the level, not equal to 3 digits as in R4; W65r had 2.5 |
+| gate 1e-20 | pass | 1.651e-27 | HIT |
+| walk check | within the bar | d6 -2.456e-11, as the kept W66 (the replan moves Delta by 8e-22) | HIT |
+| all of a to e pass | P 0.75 (10:59), P 0.5 (10:24) | yes | HIT |
+
+Net of R5: the own-plan |F| of both points went from 8.6e-20 and 2.9e-19 (kept plan) to 3.4e-28 and 1.7e-27 (own plan), and the Delta shift is 6e-23 and 8e-22, 8 and 7 orders below the walk check's 5e-11. The walk check's d6 is the same in kept and replanned runs to 4 digits, so the growth of d6 in W59 to W66 is not the valley plan's lag.
+Extrapolation, not a check: d6 grew x1.52 and x1.49 over the last two points (1.08e-11, 1.645e-11, 2.456e-11 in magnitude, alternating sign); the same ratio gives about 3.7e-11 at point 68 and 5.5e-11 at point 69, past the bar 5e-11.
+Disclosure: W66r ran with W65r's bars b, c, e and point check over its first 106 s (see the W65r section); no other job of mine ran beside it. W66r's point check ran alone (12:14 to 12:15).
