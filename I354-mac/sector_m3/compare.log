@@ -1,0 +1,57 @@
+# compare.py at 9ea4bf02, 2026-12-17 09:03 UTC, python 3.14.7 python-flint 0.9.0 FLINT 3.6.0 mpmath 1.3.0
+certificate: lemma S N 53 k 20 contraction 0.825221 F 1.1483e+34 rho 2.6280e+35 ok True
+certificate: old sector N 53 k 40 a 0.187964 contraction 0.540771 F 7.6840e+73 ok True
+
+== S: 133 nonzero entries; certificate below mine at 48
+   smallest ratios certificate / mine: v-1<-c-4 0.99966 (0.0845 / 0.08453), v+1<-c+4 0.99966 (0.0845 / 0.08453), v+1<-c-2 0.99966 (0.08524 / 0.08526), v-1<-c+2 0.99966 (0.08524 / 0.08526), v+3<-c+0 0.99966 (0.08966 / 0.08969), v-3<-c+0 0.99966 (0.08966 / 0.08969)
+   largest ratios: c+2<-p-3 1.0709 (0.0003052 / 0.000285), c+4<-p-1 1.0709 (0.0003052 / 0.000285), c-4<-p+1 1.0709 (0.0003052 / 0.000285), c-2<-p+3 1.0709 (0.0003052 / 0.000285), c+4<-p-3 1.0842 (1.502e-05 / 1.386e-05), c-4<-p+3 1.0842 (1.502e-05 / 1.386e-05)
+   largest certificate entries, with mine: v-3<-p-3 4.4413 / 4.4413, v+3<-p+3 4.4413 / 4.4413, v-1<-p-1 1.319 / 1.319, v+1<-p+1 1.319 / 1.319, v+1<-p+3 0.83193 / 0.83194, v-1<-p-3 0.83193 / 0.83194, v-3<-v-3 0.63847 / 0.63806, v+3<-v+3 0.63847 / 0.63806
+   forcing per component, certificate / mine: p-3 1.201e+30/8.411e+31, p-1 1.024e+30/7.363e+31, p+1 1.024e+30/7.363e+31, p+3 1.201e+30/8.411e+31, v-3 7.655e+33/4.413e+35, v-1 2.198e+33/1.521e+35, v+1 2.198e+33/1.521e+35, v+3 7.655e+33/4.413e+35, c-4 8.271e+29/6.139e+31, c-2 1.062e+30/8.264e+31, c+0 6.598e+29/5.640e+31, c+2 1.062e+30/8.264e+31, c+4 8.271e+29/6.139e+31
+   weights scaled to min 1, certificate: 30.9654, 81.2685, 81.2685, 30.9654, 1.0000, 2.8395, 2.8395, 1.0000, 310.6832, 226.5861, 339.3984, 226.5861, 310.6832
+   weights scaled to min 1, mine:        31.0332, 81.9380, 81.9380, 31.0332, 1.0000, 2.8461, 2.8461, 1.0000, 314.3353, 229.5691, 346.1273, 229.5691, 314.3353
+   contraction: cert_L_cert_w 0.825221, mine_L_mine_w 0.824320, cert_L_mine_w 0.835396, mine_L_cert_w 0.824806, mine_L0_cert_w 0.824806, spectral_cert 0.825211, spectral_mine 0.824315
+
+== O: 133 nonzero entries; certificate below mine at 0
+   smallest ratios certificate / mine: p-3<-v-3 1.00105 (0.01301 / 0.013), p-1<-v-1 1.00105 (0.01301 / 0.013), p+1<-v+1 1.00105 (0.01301 / 0.013), p+3<-v+3 1.00105 (0.01301 / 0.013), c-4<-p-3 1.00487 (0.04043 / 0.04023), c+4<-p+3 1.00487 (0.04043 / 0.04023)
+   largest ratios: v+3<-p-1 2.1645 (0.1086 / 0.05019), v-3<-p+1 2.1645 (0.1086 / 0.05019), v+3<-p-3 2.2012 (0.006107 / 0.002774), v-3<-p+3 2.2012 (0.006107 / 0.002774), v+3<-v-3 2.2045 (0.0002687 / 0.0001219), v-3<-v+3 2.2045 (0.0002687 / 0.0001219)
+   largest certificate entries, with mine: v-3<-p-3 5.991 / 2.8078, v+3<-p+3 5.991 / 2.8078, v-1<-p-1 1.7793 / 0.83172, v+1<-p+1 1.7793 / 0.83172, v+1<-p+3 1.1222 / 0.52351, v-1<-p-3 1.1222 / 0.52351, v-3<-p-1 0.71694 / 0.33393, v+3<-p+1 0.71694 / 0.33393
+   forcing per component, certificate / mine: p-3 1.201e+70/8.411e+71, p-1 1.024e+70/7.363e+71, p+1 1.024e+70/7.363e+71, p+3 1.201e+70/8.411e+71, v-3 3.732e+73/2.151e+75, v-1 1.072e+73/7.412e+74, v+1 1.072e+73/7.412e+74, v+3 3.732e+73/2.151e+75, c-4 8.271e+69/6.139e+71, c-2 1.062e+70/8.264e+71, c+0 6.598e+69/5.640e+71, c+2 1.062e+70/8.264e+71, c+4 8.271e+69/6.139e+71
+   weights scaled to min 1, certificate: 42.4149, 39.6081, 39.6081, 42.4149, 1.0573, 1.0000, 1.0000, 1.0573, 511.8693, 259.6576, 242.5751, 259.6576, 511.8693
+   weights scaled to min 1, mine:        22.6333, 24.7857, 24.7857, 22.6333, 1.0000, 1.1173, 1.1173, 1.0000, 157.6261, 85.6163, 85.1928, 85.6163, 157.6261
+   contraction: cert_L_cert_w 0.540771, mine_L_mine_w 0.306909, cert_L_mine_w 0.650518, mine_L_cert_w 0.539695, mine_L0_cert_w 0.539695, spectral_cert 0.540763, spectral_mine 0.306909
+
+== (T1b) S: my L on the certificate's ball (rho 2.6280e+35, its weights): certificate below mine at 48 of 133 entries; smallest ratio 0.99990943 at v+3<-c-4
+
+== (T1b) O: my L on the certificate's ball (rho 6.6930e+74, its weights): certificate below mine at 0 of 133 entries; smallest ratio 1.00104785 at p-3<-v-3
+== (T1c) O: my v rows with R^(m+2-k)/a only: certificate / mine on the v rows 0.46987 to 1.00000; contraction of that matrix in the certificate's weights 0.543080
+== (T2b) S at the point x^: forcing per component, certificate / mine: 1.000000 to 1.003056
+== (T1d) S: my majorants on the certificate's series, ball and weights: certificate below mine at 0 of 133 entries, smallest ratio 1.0000000009 at v-1<-v-3; contraction 0.824804 (certificate 0.825221); forcing certificate / mine 0.840674 to 1.006327
+   forcing per component, certificate / mine: p-3 0.8407, p-1 0.8682, p+1 0.8682, p+3 0.8407, v-3 0.9740, v-1 0.9787, v+1 0.9787, v+3 0.9740, c-4 1.0046, c-2 1.0046, c+0 1.0063, c+2 1.0046, c+4 1.0046
+   (T2c) residual numerator coefficients, certificate against mine from the same series: disjoint at 0; |certificate| / |mine| p 0.826 to 0.908, v 0.886 to 1.000, c 1.000 to 1.000
+   entries where the certificate exceeds mine by more than 1%: 69; by row and column kind: c<-p 12, p<-p 14, p<-v 10, c<-c 19, p<-c 14; largest 1.0843 at c+4<-p-3
+== (T1d) O: my majorants on the certificate's series, ball and weights: certificate below mine at 0 of 133 entries, smallest ratio 1.0010479079 at p-3<-v-3; contraction 0.539694 (certificate 0.540771); forcing certificate / mine 0.840674 to 1.006327
+   forcing per component, certificate / mine: p-3 0.8407, p-1 0.8682, p+1 0.8682, p+3 0.8407, v-3 0.9743, v-1 0.9797, v+1 0.9797, v+3 0.9743, c-4 1.0046, c-2 1.0046, c+0 1.0063, c+2 1.0046, c+4 1.0046
+   entries where the certificate exceeds mine by more than 1%: 100; by row and column kind: v<-v 16, v<-p 16, v<-c 20, c<-p 12, p<-p 14, p<-v 10, c<-c 6, p<-c 6; largest 2.2046 at v-3<-v+3
+== (T1d) S0: my majorants on the certificate's series, ball and weights: certificate below mine at 0 of 133 entries, smallest ratio 1.0000000000 at v-3<-p-3; contraction 0.824803 (certificate 0.825220); forcing certificate / mine 1.000000 to 1.003056
+   forcing per component, certificate / mine: p-3 1.0019, p-1 1.0026, p+1 1.0026, p+3 1.0019, v-3 1.0000, v-1 1.0000, v+1 1.0000, v+3 1.0000, c-4 1.0020, c-2 1.0020, c+0 1.0031, c+2 1.0020, c+4 1.0020
+   (T2c) residual numerator coefficients, certificate against mine from the same series: disjoint at 0; |certificate| / |mine| p 1.000 to 1.000, v 1.000 to 1.000, c 1.000 to 1.000
+   entries where the certificate exceeds mine by more than 1%: 69; by row and column kind: c<-p 12, p<-p 14, p<-v 10, c<-c 19, p<-c 14; largest 1.0843 at c-4<-p+3
+== (T5) S: emulated representation against the certificate: largest |ratio - 1| 3.09e-03 at v-1<-v-1 (0.334593 / 0.333563); zero patterns differ at 0; contraction 0.825187 (certificate 0.825221)
+   entries off by more than 1e-6: 4: v-1<-v-1 1.003086, v+1<-v+1 1.003086, v-3<-v-3 1.000647, v+3<-v+3 1.000647
+== (T5) O: emulated representation against the certificate: largest |ratio - 1| 4.25e-09 at v-3<-c+4 (0.000121295 / 0.000121295); zero patterns differ at 0; contraction 0.540771 (certificate 0.540771)
+   entries off by more than 1e-6: 0: 
+== (T5) S0: emulated representation against the certificate: largest |ratio - 1| 3.09e-03 at v-1<-v-1 (0.334592 / 0.333563); zero patterns differ at 0; contraction 0.825186 (certificate 0.825220)
+   entries off by more than 1e-6: 4: v-1<-v-1 1.003086, v+1<-v+1 1.003086, v-3<-v-3 1.000647, v+3<-v+3 1.000647
+== (T4) P_j, j < 53: my point series outside the certificate's box series at 0 real parts; largest |mine - certificate| / |P_j| at the point 1.52e-48
+
+== (T6) control rp 0.13, k = 10, at x^, N 30: certificate contraction 1.4590 ok False; mine 1.4542 ok False
+
+== series over the box: |P_j| (upper) and half-width of Re P_j, harmonic +3, certificate / mine
+   j  5: |P_j| 5.4773e+05 / 5.6332e+05; radius 1.964e+03 / 1.461e+04
+   j 10: |P_j| 2.0640e+12 / 3.1445e+13; radius 1.349e+12 / 2.212e+13
+   j 20: |P_j| 4.0432e+30 / 1.4217e+32; radius 2.859e+30 / 1.005e+32
+   j 30: |P_j| 8.4867e+49 / 4.3110e+51; radius 6.001e+49 / 3.048e+51
+   j 40: |P_j| 1.3177e+70 / 8.2964e+71; radius 9.318e+69 / 5.866e+71
+   j 52: |P_j| 2.0737e+95 / 1.5359e+97; radius 1.466e+95 / 1.086e+97
+
+(64.5 s)
