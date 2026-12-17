@@ -3,7 +3,8 @@
 #   L  = PR #1297's head bfc3be1e, lean (the default)       ~/Source/ab-lean, venv-ab-lean
 #   Lf = the same build with HP_COLS_FORM=fieldtilt
 #   P  = c898bc3b, the #1295 A/B's build, venv-ab-pre, run from ab-lean/hp (bench_step gives it its chart without a grid)
-# Cool start: 12 min of quiet CPU (wait-arriba cpu), the Thermal Budget at its cap, the battery at 10% or more.
+# Cool start: 12 min of CPU below 40% (wait-arriba cpu; 15% was never met with macOS daemons running), the Thermal Budget at its
+# cap, the battery at 10% or more.
 # Stop bar (t5): after Lf_3, if L_1 > 1.10 x Lf_3, stop. Same command as the A/B's pre_4 and pre_5 otherwise.
 F=$HOME/Source/choptuik-large-d-raw/I1297-macm3/bench
 A=$HOME/Source/choptuik-large-d-raw/I1295-macm3/ab_37da2258
@@ -36,13 +37,14 @@ log "build ok, ab-lean at $head, state sha256 $sha"
 
 gate() {
   local r=$1 tries=0 t p
-  $WA cpu --below 15% --for 12m --timeout 3h > /dev/null 2>&1 || { log "stop: $r found no 12 min of quiet CPU in 3 h"; exit 5; }
+  log "gate $r: waiting for 12 min of CPU below 40% (my 6-thread run is above 70%; macOS daemons hold about 20%)"
+  $WA cpu --below 40% --for 12m --timeout 3h > /dev/null 2>&1 || { log "stop: $r found no 12 min of quiet CPU in 3 h"; exit 5; }
   while true; do
     t=$(tb); p=$(pct)
     if [ -n "$t" ] && [ "$t" -ge 65000 ] && [ "$p" -ge 10 ]; then break; fi
     tries=$((tries+1))
     if [ $tries -gt 24 ]; then log "stop: $r waited 2 h more for the Thermal Budget at the cap and the battery at 10% (budget '$t', battery $p%)"; exit 5; fi
-    $WA cpu --below 15% --for 2m --timeout 30m > /dev/null 2>&1
+    $WA cpu --below 40% --for 2m --timeout 30m > /dev/null 2>&1
   done
   echo "$(date -u '+%Y-%m-%d %H:%M:%S') gate: $r cool start released, battery $p%, Thermal Budget $t" >> $F/gate.log
 }

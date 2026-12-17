@@ -32,3 +32,22 @@ forecast.md was written before L_1.
   `fieldtilt` it is `taylor_coeffs_cols` (8,720 lines, no `_lean`). Seen: the variable is read and changes the plain-segment form.
   Not seen: the tilted segment's function (`taylor_coeffs_tilted` against `taylor_coeffs_tilted_lean`) did not occur in these two
   samples; it takes the same once-per-process `cols_form()`. Each run takes the same 5 s sample 10 min in (`sample_<run>.txt`).
+
+## Slips and handover (disclosed as they happened)
+
+- The first cool-start gate asked for 12 min of CPU below 15% (`wait-arriba cpu`). macOS daemons (`suggestd`, `mobileassetd`) keep this
+  machine near 20% busy at rest (load about 2), so no run started from 02:57 to 05:57 UTC (`run_bench.log`: "stop: L_1 found no 12 min").
+  The gate now asks for 12 min below 40% (a 6-thread run is above 70%), the Thermal Budget at its cap (no log line in the last 2 min),
+  the battery at 10% or more and no other job. The first run, L_1, started 12 min after it was armed (06:09:27 UTC, `gate.log`).
+- `run_bench.sh`'s own dump of each run's Thermal Budget window wrote an empty file: its `date '+fmt' -v-20M` is refused by BSD
+  date, so `log show` got no window. The script is running, so it is not edited; `dump_thermal.sh RUN` redoes each dump after the
+  run has ended, with the same window (20 min before the start to 1 min after the end, local time) and writes `thermal_RUN.txt.gz`.
+  L_1: 4,986 lines. A dump made during the next run's gate or run costs about 3 s of CPU.
+- The session that started the schedule ended at 07:39 UTC at the earliest (its weekly limit, t5's m448); the work continues in
+  a fork of it on terminal t43. `run_bench.sh`, its samplers and the load logger kept running throughout (parent launchd).
+
+## Run log
+
+| run | start UTC | end UTC | call s | rc |
+|---|---|---|---|---|
+| L_1 | 06:09:27 | 07:32:37 | 4,949.2 | 0 |
