@@ -1,0 +1,17 @@
+| B | rho_6a before (acb_mat.inv) | rho_6a after (preconditioned) | delta | largest radius of G_slow^-1, acb_mat.inv / preconditioned | overlap in every entry | max |G_slow^-1| before / after |
+|---|---|---|---|---|---|---|
+| #103's B, sub-box 1e-18 (x^; final step at p^) | [0.2309898799599005404... | [0.0790075064204824107... | 4.9689e-04 | 4.1129e+00 / 1.0975e-04 | True | 5.9186 / 1.5381 |
+| #381's exact B at p^, sub-box 1e-18 | [0.2105055979176687391... | [0.0790021937402060021... | 5.2304e-04 | 3.6311e+00 / 1.1634e-04 | True | 5.2373 / 1.5381 |
+| #104's B (win2), sub-box 1e-18 (x^; final step at p^) | [0.2181093596203751079... | [0.0790069097312366306... | 5.2864e-04 | 3.8047e+00 / 1.1796e-04 | True | 5.4828 / 1.5381 |
+| #103's B, sub-box 1e-20w (x^; final step at p^) | [0.0880144866410868512... | [0.0789487012684555085... | 6.2516e-05 | 4.6770e-01 / 1.3788e-05 | True | 1.5606 / 1.5381 |
+| I1159-mm5/step5-MC lemma6a_M5_cert_B (p^) | [0.2105055979727290298... | [0.0790021937402065030... | 5.2304e-04 | 3.6311e+00 / 1.1634e-04 | True | 5.2373 / 1.5381 |
+| I1159-mm5/step5-MC lemma6a_M3_cert_B (M = 3) | [0.0412105609412697464... | [0.0340536378884554677... | 6.9246e-02 | 4.7919e-02 / 2.0234e-02 | True | 1.6187 / 1.5851 |
+
+| B | partial | coords | Bscale |
+|---|---|---|---|
+| #103's B, sub-box 1e-18 (x^; final step at p^) | G_slow not square | 1.715e+00 (< 1: False) | 3.392e+00 (< 1: False) |
+| #104's B (win2), sub-box 1e-18 (x^; final step at p^) | G_slow not square | 1.715e+00 (< 1: False) | 3.392e+00 (< 1: False) |
+| #103's B, sub-box 1e-20w (x^; final step at p^) | not run | not run | not run |
+| I1159-mm5/step5-MC lemma6a_M3_cert_B (M = 3) | G_slow not square | 9.279e-01 (< 1: True) | 1.849e+00 (< 1: False) |
+
+coords before (acb_mat.inv): I103_sub1e-18 3.412e+00 (< 1: False), cert_M3 1.058e+00 (< 1: False)

@@ -1,0 +1,17 @@
+jump_reload      expected passes  exit 0: OK   (0.2 s)  RELOAD ROUND TRIP EXACT; OLDER FORMATS LOAD
+jump_reload_radbit expected caught  exit 0: OK   (0.2 s)  RELOAD ROUND TRIP FAILS   [MUTATION radbit: failure expected]
+jump_reload_midulp expected caught  exit 0: OK   (0.2 s)  RELOAD ROUND TRIP FAILS   [MUTATION midulp: failure expected]
+jump_reload_plain expected caught  exit 0: OK   (0.2 s)  RELOAD ROUND TRIP FAILS   [MUTATION plain: failure expected]
+jump_reload_decimal expected caught  exit 0: OK   (0.2 s)  RELOAD ROUND TRIP FAILS   [MUTATION decimal: failure expected]
+jump_reload_pilot expected passes  exit 0: OK   (0.2 s)  EXACT COPY REPRODUCES THE LOADED B
+jump_reload_pilot_plain expected caught  exit 0: OK   (0.2 s)  EXACT COPY DOES NOT REPRODUCE THE LOADED B   [MUTATION plain: failure expected]
+jump_inv_planted expected passes  exit 0: OK   (0.2 s)  PLANTED INVERSE CONTAINED
+jump_inv_dropE   expected caught  exit 0: OK   (0.2 s)  PLANTED INVERSE NOT CONTAINED   [MUTATION dropE: failure expected]
+jump_inv_perturbR expected caught  exit 0: OK   (0.2 s)  PLANTED INVERSE NOT CONTAINED   [MUTATION perturbR: failure expected]
+jump_partial_M3  expected caught  exit 0: OK   (3.7 s)  G_slow is 9 x 11: not square, beta is not determined by the slow data; lemma 6a NOT established   [MUTATION partial: failure expected]
+jump_coords_M3   expected report  exit 0: OK   (3.6 s)  rho_6a = 8.663e-01 < 1: True  => all J_D,mu(0.2) = 0 implies psi = 0 (whole jump): True   [MUTATION coords]   [PILOT: not rigorous]
+jump_M5          expected passes  exit 0: OK   (2.0 s)  rho_6a = 7.900e-02 < 1: True  => all J_D,mu(0.3) = 0 implies psi = 0 (whole jump): True
+jump_M5_partial  expected caught  exit 0: OK   (2.2 s)  G_slow is 13 x 17: not square, beta is not determined by the slow data; lemma 6a NOT established   [MUTATION partial: failure expected]
+jump_M5_coords   expected fails   exit 2: OK   (2.0 s)  rho_6a = 1.715e+00 < 1: False  => all J_D,mu(0.3) = 0 implies psi = 0 (whole jump): False   [MUTATION coords]
+jump_M5_Bscale   expected caught  exit 0: OK   (2.0 s)  rho_6a = 3.392e+00 < 1: False  => all J_D,mu(0.3) = 0 implies psi = 0 (whole jump): False   [MUTATION Bscale]
+ALL VERDICTS AS EXPECTED: True
