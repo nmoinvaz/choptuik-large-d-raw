@@ -1,0 +1,11 @@
+bench D 20.043653 grid 16x41 L 2353 from ['cont_32x101_D19.5000_32x101.npz', 'cont_32x101_D20.0000_32x101.npz']: max|F(z0)| 2.818e-05, f64 Jacobian 2.6 s, LU 0.5 s, dd setup 0.02 s
+    newton_mp it 0: max|F| 2.818e-05 -> 2.074e-05, 9 products to 2.3e-35, step 0.0625, max|dz| 5.8e-04, 2.87 s (products 1.9 s, precond 0.4 s)
+  rep 0 arb: 2.87 s (products 1.85 s, preconditioner 0.44 s, rest 0.58 s), 9 products, max|F| 2.818e-05 -> 2.074e-05
+    newton_mp it 0: max|F| 2.818e-05 -> 2.074e-05, 9 products to 2.3e-35, step 0.0625, max|dz| 5.8e-04, 1.06 s (products 0.1 s, precond 0.4 s)
+  rep 0 dd: 1.06 s (products 0.09 s, preconditioner 0.37 s, rest 0.60 s), 9 products, max|F| 2.818e-05 -> 2.074e-05
+    newton_mp it 0: max|F| 2.818e-05 -> 2.074e-05, 9 products to 2.3e-35, step 0.0625, max|dz| 5.8e-04, 2.56 s (products 1.6 s, precond 0.4 s)
+  rep 1 arb: 2.56 s (products 1.59 s, preconditioner 0.40 s, rest 0.57 s), 9 products, max|F| 2.818e-05 -> 2.074e-05
+    newton_mp it 0: max|F| 2.818e-05 -> 2.074e-05, 9 products to 2.3e-35, step 0.0625, max|dz| 5.8e-04, 1.11 s (products 0.1 s, precond 0.4 s)
+  rep 1 dd: 1.11 s (products 0.10 s, preconditioner 0.41 s, rest 0.60 s), 9 products, max|F| 2.818e-05 -> 2.074e-05
+bench: median Newton step arb 2.71 s, dd 1.08 s (-60.0% of the time; <= -50%: True); max|dz_dd - dz_arb| / max|dz_arb| = 1.37e-14
+PASS
