@@ -10,7 +10,7 @@ Order 2 of the same message (#413, step 5 on x86-64) runs beside this job on one
 
 `I1153-mm5/frontier/h22/W47/nh3094375h22w_D3.009438_M320.npz` at raw 938ed9d62 (extracted by `git show 938ed9d62:` after a fetch; kept out of this folder as `~/Source/i1274-scratch/in_W47_30094375h22.npz`).
 
-- sha256 c6af596532f0d0e3b5b2ea11dd718c2d91d174b51feb93b7f1388b47f22a3c00 (1016278 bytes; t5: starts c6af596532f0d0e3, 1016278 bytes: checked equal, 09:55 UTC 17 Dec)
+- sha256 c6af596532f0d0e3b5b2ea11dd718c2d91d174b51feb93b7f1388b47f22a3c00 (1016278 bytes; t5 gave the prefix c6af596532f0d0e3 and 1016278 bytes: equal, checked 09:50 UTC 17 Dec)
 - D 3.0094375, M 320, tilted chart (A 0.00145, kappa 5.5), 22 nodes, 5691 tilted steps in the stored plan (its own plan 2601 used 2431; W43's: 5691, 2545, 2431), converged at 4 steps, |F| 1.46e-27.
 - Delta 2.0555481127053271188510704586082862384470057656291.
 

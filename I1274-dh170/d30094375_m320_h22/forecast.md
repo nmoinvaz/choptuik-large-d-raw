@@ -1,4 +1,4 @@
-# Forecast: gamma on mm5's 22-node walk state W47 at D 3.0094375, M 320, 4 threads (written 2026-12-17 09:55 UTC, before any check line)
+# Forecast: gamma on mm5's 22-node walk state W47 at D 3.0094375, M 320, 4 threads (written 2026-12-17 09:51 UTC (pushed 09:51:41, the first check line is 09:51:5x), before any check line was read)
 
 Machine dh170, 4 threads (one per core), nice 10. One more job of mine runs beside it from the start: #413's step 5 (one process, nice 19, one thread), on a hyper-thread sibling of one of these cores. That is the one change from W43's conditions.
 Reference: D 3.0095625 (W43), same 5691 stored-plan tilted steps, 4 threads alone: checks 47, 27, 26 s; Newton steps 10,794 and 10,911 s; factor 48,559 s; iterations 261.3, 209.8, 211.5 s; compare 206.8 s; peak 3.080 GB; wall 71,236 s.
@@ -27,7 +27,32 @@ The beside-job costs the 4-thread team some time (a sibling thread of one core r
 | max resident set | 3.1 GB | 3.0 to 3.8 | 3.080 GB at W43 |
 | total wall | 76,000 s (21.1 h) | 68,000 to 92,000 | checks 120 + 2 Newton 23,000 + factor 52,000 + 3 iterations 730 + residual 55 + compare 220 |
 | exit code | 0 | P 0.9 | |
-| end of the run | about 07:00 UTC 18 Dec | 04:50 to 11:30 | starts about 09:55 UTC 17 Dec |
+| end of the run | about 07:00 UTC 18 Dec | 04:50 to 11:30 | starts 09:51 UTC 17 Dec |
 | Newton gate (both steps below 1e-26) | at about 16:15 UTC 17 Dec | 14:45 to 17:45 | |
 
 Pass (t5, as for W43): the control fires (above 1e-10), the stored check is at most 1e-14, each Newton step ends below 1e-26, the iterations reach 1e-15 within the 16-step cap.
+
+## Scored: the checks (read 09:54 UTC 17 Dec; rule decided 09:53:35 UTC: go)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| `plain` max abs F | 5e-23 (1e-24 to 1e-21) | 9.227e-23 | hit |
+| `stored` max abs F | 2e-24 (1e-25 to 1e-22) | 1.516e-22 | miss, 1.5 times the top of the range, 76 times the point: the stored plan here reads as high as the own plan (W43: 1.09e-24 against 9.35e-25); under the 1e-14 bar by 8 orders |
+| `control` max abs F | 3e-4 (1e-6 to 1e-3) | 3.614e-04 | hit |
+| check seconds (plain, stored, control) | 55, 32, 32 | 48, 28, 28 | hit |
+| stop rule | go | go | hit |
+
+The main run started 09:53:35 UTC (units `i1274w47`, watcher `i1274w47w`). The gate forecast is about 16:15 UTC.
+
+## Scored: the Newton gate (log times; read 16:20 UTC 17 Dec)
+
+| row | forecast | got | score |
+|---|---|---|---|
+| Newton seconds per step | 11,500 (10,000 to 14,000) | 11,586 and 11,579 (+7.3% and +7.3% on W43's 10,794; +11.9% on D 3.0109375's 10,355) | hit |
+| Newton max abs F after step 1 | 3e-28 (1e-29 to 1e-26) | 5.767e-28 | hit |
+| Newton max abs F after step 2 (bar 1e-26) | 1e-27 (2e-28 to 1e-26) | 6.456e-29 | miss, 3x under the range; bar passed by 155x |
+| Newton dDelta per step | magnitude 3e-29 (3e-32 to 3e-28) | +2.606e-25 and +3.410e-31 | step 1 miss, 1e3 above the range (the stored check started at 1.5e-22, 150 times W43's 1e-24, so step 1 moves Delta that much); step 2 hit |
+| Newton gate (both steps below 1e-26) | about 16:15 UTC (14:45 to 17:45) | step 2 ended at 23,193 s, about 16:20 UTC | hit |
+
+Gate passed: both Newton steps end below 1e-26 (watcher quiet, units active). Peak so far 2.27 GB (cgroup MemoryPeak, VmHWM 2.25 GB), 90,610 CPU-s, 4 threads, nice 10, B's job ran beside for 4 h 53 min of the first two steps.
+Pause (t5 m469, SIGSTOP of pid 3200191 about 16:05 UTC for about 6 min, to time a benchmark): step 2's 11,579 s equals step 1's 11,586 s, and the pid was in state S (not T) at 16:05:45 and 16:20:35, so no stop of 6 min fell inside Newton step 2. Whether a stop came after step 2 or not at all is not visible in the log; the factor's wall will be read with that in mind.
