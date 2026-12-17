@@ -1,0 +1,14 @@
+27a28,29
+> KT = int(os.environ.get("KT", "48"))                       # m468: 36 reproduces m462, 48 is T2
+> ROWS = os.environ.get("M468_ROWS", os.path.join(HERE, "evals.jsonl"))
+122a125
+>         meta["kt"] = KT                                  # m468: the only change besides the output paths (lowD_gamma.solver_kw reads it)
+147c150,151
+<     with open(os.path.join(HERE, "evals.jsonl"), "a") as fh:
+---
+>     row["kt"] = KT
+>     with open(ROWS, "a") as fh:
+261c265
+<     ap.add_argument("--vecdir", default=HOME + "/Source/i1274-scratch/m462_vectors")
+---
+>     ap.add_argument("--vecdir", default=HOME + "/Source/i1274-scratch/m468_vectors")

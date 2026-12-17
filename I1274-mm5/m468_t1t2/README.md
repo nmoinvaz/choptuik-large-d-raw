@@ -118,3 +118,46 @@ the F path gives the remainder another route into Delta: Delta enters F by omega
 | T2 \|F48(z66; D66)\| max | below 1e-26: 0.40; 1e-26..1e-12: 0.30; above 1e-12: 0.30 | |
 | T2 primary reading | unchanged 0.50, between 0.30, remainder 0.20 | |
 | T2 control passes | 0.80 | |
+
+## T1 result (read 15:25 UTC; code t1.py, output report_t1.out, selftest.out, mut_*.out, t1_results.json)
+
+Planted truth through the same code: white reads W (max |rho - sigma| 0.007), a period-3.7 sinusoid reads O with P = 3.70, a steep smooth growth reads S.
+Each mutation (first difference, stride 2, shuffled centres, sine for cosine) fails at least one planted reading. The j = 0 d6 of n6.a reproduces m462's
+report.out (9.7297e-4, 2.4040e-3).
+
+| state | block | class | rho(1..6) | same-sign fraction | best single-frequency fit |
+|---|---|---|---|---|---|
+| z66 | n6.a | W | -0.83 +0.50 -0.23 +0.08 -0.00 -0.05 | 0.156 | P 2.10, rms 0.50 |
+| z66 | n6.c | W | -0.83 +0.51 -0.25 +0.11 -0.04 -0.02 | 0.130 | P 2.10, rms 0.48 |
+| z66 | n7.p | W | -0.83 +0.51 -0.25 +0.12 -0.05 -0.01 | 0.129 | P 2.10, rms 0.48 |
+| z66 | n7.m | unclear | -0.71 +0.39 -0.19 -0.01 +0.21 -0.36 | 0.172 | P 2.35, rms 0.39 |
+| z65r | n6.a | W | -0.81 +0.39 -0.06 -0.07 +0.06 -0.01 | 0.204 | P 2.15, rms 0.51 |
+| z65r | n6.c | W | -0.81 +0.41 -0.08 -0.06 +0.06 -0.02 | 0.194 | P 2.15, rms 0.51 |
+| z65r | n7.p | W | -0.81 +0.41 -0.08 -0.06 +0.06 -0.02 | 0.193 | P 2.15, rms 0.51 |
+| z65r | n7.m | unclear | -0.70 +0.40 -0.28 +0.35 -0.38 +0.25 | 0.206 | P 2.15, rms 0.37 |
+
+Reading: in n6.a, n6.c and n7.p, in both states, rho(k) is the binomial stencil's own pattern (white input) and zero beyond lag 6 within 0.12.
+No period between 2.1 and 60 j. 97-98% of the normalized d6 power is at periods 2 to 4 j, as white noise has (supplementary, not read).
+n7.m is unclear: 3 adjacent entries (302..304) carry 70-84% of its power (participation ratio 5 and 8 of 320), so it is one effective sample
+(t1_conc.py, written after the report, not registered).
+
+What this does and does not exclude. The registered arithmetic gave, for candidate 1 with the margin closing at the NaN edge, a phase step of at most
+0.145 rad per j (period at least 43 j) and, from the size of d6 against F's size, a period of at most 16 j. The data show neither: they show no
+oscillation at any resolvable period. An oscillation whose phase advances by more than pi per j (an aliased one) would also read W if the advance mod 2 pi
+varied from j to j. That needs d arg t*/dD of at least 8.9e4, 22 times the bound, and holds only if the NaN-edge slope is the margin's. T1 therefore
+excludes a slowly or moderately turning remainder, not a fast aliased one. T2 does not depend on that assumption.
+
+## T2 pilot (15:21 to 15:24 UTC; log eval.log, chk_k0_kt36.log, chk_k0_kt48.log)
+
+| run | |F| max | sec | vector |
+|---|---|---|---|
+| k0 at kt 36 through dscan68.py | 2.7447e-28 | 48 | bit for bit m462's k0 (pipeline and glue check) |
+| k0 at kt 48 | 1.6507e-27 | 66 | differs from kt 36's (kt reached the solver); max RSS 0.55 GB |
+
+Glue: `dscan68.py` = m462's `dscan.py` plus `meta["kt"] = KT`, the output paths and the default vecdir (`dscan68.diff`, sha256
+834f9769750ce478c1af63c158d6571f2b3ada1e0c81839b8340263e046f840c; dscan68.py 7a9dc47891c2d7ac25b1c871c95d35c2082aa8f361aafd5d3bc1876c78dc0093).
+No code of the solver changed. Forecast scoring of this row at the end.
+
+Observation made after the pilot, so post hoc: R(z66; D66) = F36 - F48 = at most 1.9e-27 at j = 0, where the rough part of F at the neighbours is
+3e-5 per evaluation. That is the registered consistency arithmetic's case (|R36(D66)| below 1e-20): if the rough part were the kt 36 remainder,
+it would have to grow by at least 1e15 within 3 steps of 2^-20 in D. T2's R_j at j = +-1 is the direct test. The primary reading is not changed by this.
