@@ -39,3 +39,9 @@ Risk the order did not cover: my extrapolations put the root above the guess (4.
 | peak working set / commit | 11.5 GB / 19.5 GB | pilot |
 
 The chance of reaching the 6 h cap before the root converges is about 30%; the chance the root is outside ±4e-2 of 4.655 is about 5%.
+
+## Third start with cap 9 h (t5 m444), started 2026-12-17 06:15:21 UTC (clock)
+
+**Why.** The 6 h cap carried a chance of about 30% of losing the run before the root converged (forecast above). t5 ordered the cap raised to 9 h. The cap is a constant inside the running wrapper (`-gt 21600`), not a file or a separate process, so it could not be extended in place. No determinant had printed (61 s into the second start, in load and plan), so the second start (06:13:42 UTC, `--lam0 4.655`, cap 6 h) was stopped at 06:15:06 UTC by its own pids (launcher 30592, child 26112; D 100000 untouched) and its logs are in `aborted_cap6h/`.
+
+**Change.** `full256c.ps1` is `full256b.ps1` with the cap `-gt 32400` (9 h) and the output directory D:/i1070-runs/full_m256c. `--lam0=4.655`, every other flag and every other stop rule are unchanged. The forecast of the second start stands (lam 4.6550, γ 0.21482, 17 determinants, 5.1 h wall); the 9 h cap leaves a chance of about 3% of reaching it.
