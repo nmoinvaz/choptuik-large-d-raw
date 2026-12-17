@@ -1,0 +1,11 @@
+planted: /Users/nathan/Source/raw-i434/I434-mac/N14_arc2.json: family arc2, w_p 1.095, noise 1e-14, seeds 1,2,3,4,5,6,7,8,9,10
+| node | real Re, Im | planted Re, Im (median over seeds) | real/planted Re, Im | admitted min/median/max | in band | admitted >= 66 |
+|---|---|---|---|---|---|---|
+| 1.09 | 7.8e-04, 1.3e-03 | 9.4e-05, 1.2e-04 | 8.24, 10.7 | 51/63/68 of 70 | False | False |
+| 1.10 | 7.4e-04, 1.1e-03 | 7.9e-05, 9.2e-05 | 9.32, 12.2 | 62/64/68 of 70 | False | False |
+| 1.11 | 6.9e-04, 1.0e-03 | 8.8e-05, 9.2e-05 | 7.89, 11 | 42/61/67 of 70 | False | False |
+crossing error |w_c - w_p| per seed: 1.3e-06, 1.0e-06, 2.2e-06, 1.6e-06, 1.1e-06, 1.7e-06, 2.1e-06, 1.4e-06, 1.3e-06, 1.5e-06; max 2.19e-06
+  |x1 error| at 1.09: max 2.4e-05, median 1.7e-05
+  |x1 error| at 1.10: max 2.5e-05, median 1.6e-05
+  |x1 error| at 1.11: max 6.0e-05, median 2.4e-05
+bar (real/planted in 0.333-3 at every node, Re and Im; >= 66 of 70 admitted at every node and seed): not met

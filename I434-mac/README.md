@@ -116,4 +116,25 @@ The fit error is `rich_family.py check`'s, at full precision: max over n = 1..22
 
 ## Runs
 
-(added as they finish)
+Scripts, run from `solver/independent_second_zero` of `wip/i434-planted-family`: `run_c4.sh` (C4, before and after;
+`c4_compare.sh` compares), `run_fit.sh` (fits, check, C1), `run_planted.sh` (Z0, its verdict and C2 per family, then
+N14 and its verdict), `run_info.sh` and `blend.py` (information runs, after the criteria's runs). Exit codes are in
+`exits.txt`.
+
+### Checks and controls
+
+| check | expected | result |
+|---|---|---|
+| C1, fit check with the data of the next node (`--mutate=wrong_node`) | exit 1 | exit 1 for arc3, cubic and arc2 (per-node and joint fits) |
+| C2, Z0 with `--mutate_wshift 0.01` | exit 1 | exit 1 for all three: crossings 1.105001 (arc2), 1.105001 (arc3), 1.105000 (cubic) |
+| C3, `spread_verdict.py real.json real.json` | exit 0 | exit 0 (ratios 1, 70 of 70) |
+| C3 with `--mutate=spread_x10` | exit 2 | exit 2 |
+| C3 with `--mutate=admit_minus5` | exit 2 | exit 2 |
+| C4, `c4_compare.sh` | exit 0 | exit 0: both JSON files identical byte for byte, logs identical apart from the wall times |
+| C4 with `--mutate=digit` (one digit of the after JSON changed) | exit 1 | exit 1 |
+| zero-noise recovery, Z0 | \|w_c - 1.095\| <= 0.005 | 2.4e-7 (arc2), 9.2e-7 (arc3), 4.7e-7 (cubic); all pass |
+
+C4's logs carry each node's wall time ("[27s]"), so `c4_compare.sh` compares them with those removed; the JSON outputs
+are compared with `cmp` as they are.
+
+(results continue below as the runs finish)
