@@ -28,3 +28,15 @@ Rate: sigma 9.06159 (t5); my fits over my rows give 9.061588 to 9.061596. The fi
 | max resident set | 3.4 GB | 2.7 to 4.4 | 3.30 GB (W45); walk's state at W56 used 2.92 GB against W45's 2.81 GB |
 | whole run | 55,500 s (15.4 h) | 45,000 to 70,000 | 2 x 9,500 + 34,500 + 3 x 215 + final step + checks |
 | exit code | 0 | P 0.9 | |
+
+## Scored: the checks and the stop rule (read 13:32 UTC; checks.log, probe_stop.txt)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| `plain` check | 4e-25 (1e-26 to 2e-23) | 2.493e-24 (own plan) | in range, 6x above the point |
+| `stored` check | 5e-25 (1e-26 to 2e-23) | 2.493e-24 (equal to plain) | in range, 5x above the point |
+| `control` | 3.4e-4 (1e-5 to 1e-3) | 3.833e-4 | hit |
+| check seconds | 40 (20 to 110) | 48 (plain), 23, 22 | hit |
+| stop rule | go | go (stored 2.493e-24, control 3.83e-4), main run started 13:31:56 UTC | hit |
+
+Plain and stored agree to four digits, so the stored plan is the state's own plan here. Newton step 1 is due about 16:10 UTC, step 2 about 18:50, the factor end about 04:25 UTC 12-18, the run end about 05:00.
