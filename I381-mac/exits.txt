@@ -1,0 +1,21 @@
+lemma6a_M5_sub1e-18_phat exit 0 (inferred, see below) wall 2197 s backward, start 03:39:46 end 04:16 UTC
+  The run started under `timeout 2400`. At 04:12:25 UTC, 32 min in and with 18 min of CPU, the timeout wrapper was
+  killed by hand so that the run could finish under the task's CPU cap (about 30 min) rather than the wall cap; the
+  subshell then wrote "exit 1" for the killed wrapper. Python went on and ended at 04:16 UTC. Its exit status is not
+  recorded; its log ends with "rho_6a = 2.105e-01 < 1: True" and its JSON has "ok": true, which main returns as 0.
+lemma6a_M5_sub1e-18_phat_loadB exit 0
+compare_mem_loadB exit 0
+to_7a36683 exit 0
+lemma6a_M5_sub1e-18_phat_load7a36683 exit 0
+compare_mem_load7a36683 exit 1
+reload_selftest exit 0
+reload_selftest_radbit exit 0
+reload_selftest_midulp exit 0
+reload_selftest_plain exit 0
+reload_selftest_decimal exit 0
+reload_check_I103 exit 0
+reload_check_I103_plain exit 0
+reload_check_I104 exit 0
+reload_check_I184 exit 0
+reload_check_I381 exit 0
+reload_check_I381_7a36683 exit 0

@@ -1,0 +1,1 @@
+python -u lemma6_jump_M.py --M=5 --box=$RAW/I103-macm3/A_M2_6a_M5_sub1e-18.json --x=$(cat $RAW/I381-mac/p5.txt) --rp=0.08 --k=20 --save-B=$RAW/I381-mac/B_M5_sub1e-18_phat.json --json=$RAW/I381-mac/lemma6a_M5_sub1e-18_phat.json
