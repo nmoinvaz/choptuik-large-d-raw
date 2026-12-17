@@ -2874,3 +2874,19 @@ Inputs: copy starts at W53-W58 had state 0 |F| 4.95e-2 to 5.07e-2 and took 3, 3,
 | W59 if the BUILT start is run (only if t5 lifts B2's margin clause) | 4 Newton calls (2 to 6) + chords; converged P 0.70; wall 9,500 s (6,500 to 15,000); end about 09:10 (08:15 to 10:30) |
 | walk checks yes | P 0.95 each; d6 inside 5e-11 P 0.97 |
 | per-point own \|F\| gate 1e-20 not fired | P 0.95 |
+
+### W59 (built start, lane B, D 3.0090625), scored 2026-12-17 07:05 UTC (ended 07:02:31)
+| Row | forecast | actual | |
+|---|---|---|---|
+| W59 build wall with controls | 3 min (2 to 5) | 4.5 min (05:57:51 to 06:02:24) | hit (near the edge) |
+| build state 0 \|F\| | 5e-5 (1e-5 to 5e-4) | 1.286e-4 | hit |
+| build kernel = model margin | 1.22e-4 (1.15e-4 to 1.30e-4) | 1.2148e-4 | hit |
+| B1 below its bar P 0.99; B2 fails its margin clause P 0.97 | | below (0.24 eps0); B2 FAIL by the margin clause, consistency 0.00 | hit |
+| built start run (needs t5's lifting of B2's margin clause) | | t5 m441: built | |
+| Newton calls | 4 (2 to 6) + chords | 1 call (1.29e-4 -> 3.72e-9) + 8 chords (the 8th 6.58e-24 -> 9.26e-27) | MISS (far fewer) |
+| converged at tol | P 0.70 | converged, 9.26e-27 (tol 1e-26 by a factor 1.1) | hit |
+| wall | 9,500 s (6,500 to 15,000) | 3,453 s | MISS (fast) |
+| end | about 09:10 (08:15 to 10:30) | 07:02:31 | MISS (early) |
+| walk check yes P 0.95, d6 inside 5e-11 P 0.97 | | yes, d6 +3.77e-12, Delta-Delta0 -2.949771e-9 | hit |
+| own-plan \|F\| gate 1e-20 not fired P 0.95 | | 1.489e-26 (stored 9.262e-27, ratio 1.000) | hit |
+My Newton count came from the copy starts' weak cuts at 1e-5 (W58: a cut of 1.4 with max|dz| 2.3). Those steps were large because the copy sits far from the solution in z; the built start's first step was small, and one call went through the quadratic regime. |F| alone did not tell the distance.
