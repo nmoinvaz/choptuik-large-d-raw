@@ -24,6 +24,10 @@ Each family is a sum of Laplace integrals over arcs, normalized to S(0) = 1:
 | `arc3` (arc density of degree 3) | 1 | quadratic (mu = 0) | e0 + e1 s + e2 s^2 + e3 s^3 | 5 + 4 |
 | `cubic` (cubic arc) | 1 | cubic (mu free) | e0 + e1 s | 6 + 2 |
 | `arc2` (two arcs) | 2 | quadratic (mu = 0) for each | e0_j + e1_j s for each | 10 + 4 |
+| `cubic3` (cubic arc, density of degree 3; added 06:23 UTC) | 1 | cubic (mu free) | e0 + e1 s + e2 s^2 + e3 s^3 | 6 + 4 |
+
+`cubic3` was added after `cubic` missed the fit requirement (below) and before any run of `cubic3`. It is fitted,
+checked and run exactly as the other three, under the same criteria.
 
 The coefficients c_n = n! sigma_n are the arcs' moments, exact sums of Pochhammer ratios (al)_k/(al + be)_k over the
 coefficients of gamma^n, evaluated at a precision that covers their cancellation.
@@ -136,5 +140,25 @@ N14 and its verdict), `run_info.sh` and `blend.py` (information runs, after the 
 
 C4's logs carry each node's wall time ("[27s]"), so `c4_compare.sh` compares them with those removed; the JSON outputs
 are compared with `cmp` as they are.
+
+### Results against the bar
+
+The spread is the primary set's half-range of x1 per node, median over the run's seeds; "admitted" is per node and
+seed, out of 70; the crossing error is max over seeds of |w_c - 1.095|. The real data's spreads are Re 7.8e-4, 7.4e-4,
+6.9e-4 and Im 1.3e-3, 1.1e-3, 1.0e-3, with 70 of 70 admitted at every node.
+
+| family | fit error, max over nodes | run | admitted, min (median) at 1.09 / 1.10 / 1.11 | real/planted Re at 1.09 / 1.10 / 1.11 | real/planted Im | P1 crossing error | bar |
+|---|---|---|---|---|---|---|---|
+| arc3 | 9.56e-6 | Z0 | 70 / 70 / 70 | 36.5 / 47.4 / 61.8 | 170 / 121 / 95.3 | 9.2e-7 | not met |
+| arc3 | | N14 | ARC3_N14_ADM | ARC3_N14_RE | ARC3_N14_IM | ARC3_N14_CE | ARC3_N14_BAR |
+| arc2 | 1.57e-7 | Z0 | 70 / 70 / 70 | 33.8 / 33.6 / 33.8 | 117 / 96.9 / 85.6 | 2.4e-7 | not met |
+| arc2 | | N14 | 51 (63) / 62 (64) / 42 (61) | 8.24 / 9.32 / 7.89 | 10.7 / 12.2 / 11.0 | 2.2e-6 | not met |
+| cubic (fit missed) | 5.26e-5 | Z0 | 64 / 64 / 64 | 48.9 / 49.6 / 49.1 | 82.0 / 65.6 / 55.6 | 4.7e-7 | not met |
+| cubic (fit missed) | | N14 | CUBIC_N14_ADM | CUBIC_N14_RE | CUBIC_N14_IM | CUBIC_N14_CE | CUBIC_N14_BAR |
+| arc (#214, for reference) | 9.2e-5 | no noise | 64 / 64 / 64 | 54.9 / 51.5 / 48.4 | 83.0 / 68.2 / 58.7 | 4.5e-8 | not met |
+| arc (#214, for reference) | | 1e-14, 5 seeds | 45 (58) / 55 (56) / 49 (53) | 10.7 / 7.53 / 12.1 | 20.0 / 15.5 / 7.50 | 1.85e-6 | not met |
+
+The verdict files are `verdict_<run>_<family>.txt`. #214's rows are `spread_verdict.py` on its `info_noise0` and
+`info_noise1e-14` outputs (`verdict_I214_arc_*.txt`).
 
 (results continue below as the runs finish)
