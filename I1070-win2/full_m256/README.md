@@ -45,3 +45,26 @@ The chance of reaching the 6 h cap before the root converges is about 30%; the c
 **Why.** The 6 h cap carried a chance of about 30% of losing the run before the root converged (forecast above). t5 ordered the cap raised to 9 h. The cap is a constant inside the running wrapper (`-gt 21600`), not a file or a separate process, so it could not be extended in place. No determinant had printed (61 s into the second start, in load and plan), so the second start (06:13:42 UTC, `--lam0 4.655`, cap 6 h) was stopped at 06:15:06 UTC by its own pids (launcher 30592, child 26112; D 100000 untouched) and its logs are in `aborted_cap6h/`.
 
 **Change.** `full256c.ps1` is `full256b.ps1` with the cap `-gt 32400` (9 h) and the output directory D:/i1070-runs/full_m256c. `--lam0=4.655`, every other flag and every other stop rule are unchanged. The forecast of the second start stands (lam 4.6550, γ 0.21482, 17 determinants, 5.1 h wall); the 9 h cap leaves a chance of about 3% of reaching it.
+
+## Result of the third start (ran 06:15:21 to 08:34:15 UTC; written from the clock at 09:03 UTC)
+
+The run ended by itself (`exit=0`, `full.exit`) with its record line in `D3.125_M256.jsonl`. `accept_1070.py` on it: see `accept_result.txt`.
+
+| Quantity | Value |
+|---|---|
+| lam | 4.655043450730611 (forecast 4.6550) |
+| γ = 1/lam | 0.21482076603238787 (forecast 0.21482) |
+| n_signchanges | 1 |
+| F after the polish | 9.419492246404644e-29 (the polish gave up at its first step: no decrease along the Newton step) |
+| determinants | 8 (forecast 17, range 9 to 22) |
+| wall | 8334 s = 2.31 h; the record's `seconds` 8318.7 (forecast 5.1 h) |
+| per determinant | 956 to 1003 s, mean 974 s |
+| CPU | 108554 s |
+| peak working set / commit | 11.5 GB / 19.44 GB (forecast 11.5 / 19.5) |
+| change from D 3.15, M 160 (γ 0.22738714719098427) | −0.012566381158596 (ratio 0.94474) |
+
+The bracket: signs −1, −1, +1 at lam0 − 1e-4, lam0, lam0 + 1e-4, so the root is in (4.6550, 4.6551), 3.9e-5 above the guess. brentq then took five more determinants; the last two, 4.655043450731 (−1) and 4.655043450736 (+1), are 5e-12 apart, inside xtol 1e-11. ln|det| is about 6930 near the guess and falls to 6908 and 6912 at the root's end.
+
+**Against the forecast:** lam and γ landed on the forecast to 5 digits (the guess was 4.655). The determinant count was below its range: the root sits within 1e-4 of lam0, so the widening stopped at the first width (3 determinants plus 5 for brentq, where I had assumed 7 to 11 for brentq). The wall was therefore 2.3 h, not 5.1 h. The 9 h cap and the ±4e-2 limit were not reached.
+
+**Not measured here:** no M 160 or M 192 solve at D 3.125, so the resolution change of γ at this D is unknown; the −0.01257 above is a change in D (3.15 to 3.125) at different M (160 to 256), not a change of resolution. The stored γ(3.15) at M 128 is 0.2273872422.
