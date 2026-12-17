@@ -69,3 +69,57 @@ max|dz| 6.454e-06, the edge window).
   other step's (1.0 and 468); the t = 0 repeat and the first residual equal newton_step's F bit for bit.
 
 State 4 plus dz_full is state 5 with max|F| 2.2e-17; it is in `c5_steps.npz` and was not formed or saved as a state.
+
+## State 5 = state 4 + dz_full (t5's order m483; a deviation; written 2026-12-17 23:30:19 UTC, before the run)
+
+Deviation from the kit: the kit's filter refuses this step (its 10 directions are removed on purpose). It is formed by t5's
+order, to check whether state 4 had converged and only the filter stopped it, not to continue the solve. Nothing of the
+kit changes, the unit m384 stays failed, and B384 is not scored here (t5 scores it after the report).
+
+Order (t5, m483, item 1): form state 5 = state 4 + dz_full from `c5_steps.npz` and evaluate its residual once, with no
+Jacobian, on CPUs 10-19 as before. Save it as a new file beside state 4 (state 4 unchanged), with max|F|, |F|_2,
+Delta(384) as a decimal string and Delta(384) - Delta(320). Bar, fixed before the run: max|F| <= 1e-15 and
+|Delta(5) - Delta(4)| <= 1e-12 confirm that state 4 had converged and only the filter stopped it.
+
+`state5.py` runs pilot.py's own `main` resumed from a copy of state 4's checkpoint (as probe_t0 and probe_full), with
+`junk_call` replaced by the formation of state 5, one `s.residual`, and the files below. It checks that state 4 equals
+B384's checkpoint and that the step equals `c5_steps.npz`'s dz_full, and takes Delta(320) from the M 320 source's json as
+m384_summary.py does. Its `--selftest` runs the bars on state 4's numbers and on a planted Delta shift; both must fail.
+Output: `../k384bw56_D3.009156_M384_state5.npz` (state 5, as zh and zl), `..._state5.json` (the numbers),
+`state5.json` and `state5.out` here.
+
+### Result of the state-5 run (2026-12-17 23:32:38 UTC)
+
+Unit `i1153s5` (CPUs 10-19, nice 10, 10 threads), 23:31:36 to 23:32:01 UTC: 25 s wall, 62.5 s CPU, memory peak 687 MB. The unit
+ends with exit 1 because pilot.py ends on the replaced call's failed row ("no step: state5"); its own log and record
+(`state5_pilot.log`, `state5_pilot_record.json`) describe state 4, not state 5. The one residual took 19.0 s. The copies
+of state 4's checkpoint and jsonl that the pilot resumed from were moved to the Trash. B384's state-4 files are unchanged.
+
+State 5 is `../state5_k384bw56_D3.009156_M384.npz` (zh, zl) with `../state5_k384bw56_D3.009156_M384.json` (the numbers).
+
+| quantity | state 4 | state 5 |
+|---|---|---|
+| max\|F\| | 2.2249508322830444e-12 | 2.180704806764014e-17 |
+| \|F\|_2 | 2.2577139022208957e-11 | 4.5628144985169307e-17 |
+| Delta(384) | 2.0509531383259773394734212293593481185732437223378 | 2.0509531383259622340837216403737676373740926868113 |
+| Delta(384) - Delta(320) | -7.6037087284580867e-06 | -7.6037087435634764e-06 |
+
+Delta(320) is 2.0509607420347057975601610797382392635814362787138, from the M 320 source's json
+(`I1153-mm5/frontier/h22/W56/nh30915625h22w_D3.009156_M320.json`).
+
+| bar (t5, m483, fixed before the run) | value | result |
+|---|---|---|
+| max\|F\| <= 1e-15 | 2.18e-17 | met |
+| \|Delta(5) - Delta(4)\| <= 1e-12 | 1.5105e-14 (Delta(5) - Delta(4) = -1.51053896995889855804811991510355265e-14) | met |
+
+Both bars are met, so state 4 had converged and only the filter stopped it, by t5's reading rule. Checks that could fail:
+- Formation: state 5 - state 4 equals the stored dz_full to 4.1e-33 of max|z| (bar 1e-30). The same check on a state nudged
+  by 1e-20 in one element (below an ulp of its high part) gives 4.5e-24 and fails, as it must. `state5_selftest.out`: the
+  bars fire on state 4's own numbers (F bar) and on a planted dDelta of 2e-12 (Delta bar).
+- State 5's |F|_2 and max|F| equal the t = 1 trial of the full-step run (`c5_full.jsonl`) bit for bit.
+
+What this does not show: it is one residual at one point, with no Jacobian. It does not say that the next call's step is
+small or that the pilot would have stopped on "tol" or "floor". The 1.51e-14 is |dDelta| of a step the kit's filter refuses,
+so it is not a B384 row. B384 is not scored here.
+
+t5's forecast that call 5's failure was the f64 Jacobian's floor is refuted (m483) and recorded as missed in forecast.md.

@@ -268,3 +268,33 @@ t5's m479 forecast: |F| along the kept step within a factor 3 of 2.2e-12 for sma
 rises for t near 1, missed (it falls to 0.99997 of it); the kept |dDelta| below 1e-9, hit (1.0e-16). Its conclusion, the
 floor of the f64-Jacobian step, does not hold: the f64 step is accurate here (model residual 2.7e-9 of |F|); the floor
 is the filter's, in the kept space.
+
+## Forecast: state 5 (t5 m483; written 2026-12-17 23:30:19 UTC, before the run)
+
+State 5 is the t = 1 point of the full-step sweep (trial full k = 0 of c5_full.jsonl: |F|_2 4.5628144985e-17, max|F|
+2.1807048068e-17), formed again from c5_steps.npz.
+
+| quantity | forecast |
+|---|---|
+| \|F\|_2 and max\|F\| of state 5 equal c5_full.jsonl's t = 1 values to the last bit | yes, P 0.9 (the same dd_add and residual on the same plan; the t = 0 repeat and call 4's record were bit-equal) |
+| max\|F\| <= 1e-15 | yes, P 0.97 (2.18e-17) |
+| \|Delta(5) - Delta(4)\| <= 1e-12 | yes, P 0.97 (-1.51e-14) |
+| Delta(5) - Delta(4) | -1.5105e-14 (the Delta component of dz_full in dd) |
+| Delta(384) - Delta(320) | -7.60370874356e-06 (state 4: -7.603708728458e-06) |
+| selftest of the bars on planted numbers | state 4's own numbers (F 2.22e-12, dDelta 0): F bar FAILS, Delta bar passes; planted (F 1e-17, dDelta 2e-12): Delta bar FAILS; (F 2.18e-17, dDelta -1.51e-14): both pass; a nudged state fails the formation check |
+| machine time | 2 min (1 to 5), 10 threads on CPUs 10-19, nice 10 |
+
+### Scored: state 5 (t5 m483, run 2026-12-17 23:31:36 to 23:32:01 UTC)
+
+| row | forecast | result | |
+|---|---|---|---|
+| \|F\|_2 and max\|F\| equal c5_full.jsonl's t = 1 values | yes, P 0.9 | both equal to the last bit | hit |
+| max\|F\| <= 1e-15 | yes, P 0.97 (2.18e-17) | 2.180704806764014e-17 | hit |
+| \|Delta(5) - Delta(4)\| <= 1e-12 | yes, P 0.97 (1.51e-14) | 1.5105389699589e-14 | hit |
+| Delta(5) - Delta(4) | -1.5105e-14 | -1.51053896995889855804811991510355265e-14 | hit |
+| Delta(384) - Delta(320) | -7.60370874356e-06 | -7.6037087435634764e-06 | hit |
+| selftest of the bars on planted numbers | the four cases as listed | all four ok | hit |
+| machine time | 2 min (1 to 5) | 25 s wall (residual 19.0 s, solver build 5 s), 62.5 s CPU | missed |
+| memory | none given | peak 687 MB | no forecast |
+
+6 hit, 1 missed, 1 without a forecast (8 rows). Both of t5's bars are met, so state 4 had converged and only the filter stopped it.
