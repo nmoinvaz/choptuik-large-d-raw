@@ -1,7 +1,7 @@
 # I1273-mac-beta: which law beta(D) follows toward D = 3, criteria registered before the fits, planted and real scores
 
 Machine: mac (Apple M5 MacBook Air, the coordinator's). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1273
-Code: choptuik-large-d branch `lowd/i1273-beta-forms` at 459b8416 (`solver/lowD_beta_forms.py`,
+Code: choptuik-large-d branch `lowd/i1273-beta-forms` at 931f58db (on main 24822206) (`solver/lowD_beta_forms.py`,
 `solver/plot_lowD_beta_forms.py`), venv-314 (Python 3.14.7, numpy 2.5.4, python-flint 0.9.0). Rows:
 `hp/data/f1_beta_lowD.csv` of main at 5320ed8d.
 
