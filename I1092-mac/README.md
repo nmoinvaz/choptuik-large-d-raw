@@ -100,8 +100,9 @@ logs, the JSON and `exits.txt` (under `--mutate`, exit 0 means the control fired
   one at D 263.0 on 2026-12-02 (`I1087-mm5`). (b) is what the stored solves give now.
 - `b2/`: the fourth B2 run (`run.cmd`, 3 threads beside the extraction of `fields_info/`): the seeds at D 250, 300,
   400, 1000, 2000, with (c) and the converged state rounded to float64 as the floor of a float64 seed. Each seed of the
-  first run (commit e01b54ff) has the same max|F| and distance in it, bit for bit. `start.npz` of the ladder is the held solve's solution (kfreeze 13), not the
-  jump's guess; Track A's guesses are read from the jump logs (`nnlo_seed.py table`).
+  first run (commit e01b54ff) has the same max|F| and distance in it, bit for bit. Correction to the criteria: alternative
+  (a), `start.npz` of the ladder, is the held solve's solution (kfreeze 13), not the jump's guess; Track A's guesses
+  are read from the jump logs instead (`nnlo_seed.py table`).
 - `fields_info_run1/`: the first run of information (i). `nnlo_vs_solution.state_fields` steps by 0.02 between nodes,
   and that diverges past D 263: fields of 1e12 at D 300 and 1e95 to 1e199 and NaN at D 1000 and 2000, so its R is 1 or
   NaN there (`predict_info.log`, exit 1). D 250 was fine (R/L 1.008).
