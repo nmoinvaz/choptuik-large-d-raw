@@ -56,3 +56,28 @@ The main run started 13:53:13 UTC (units `i1274w43`, watcher `i1274w43w`). The g
 | gate time | about 19:30 UTC | 19:55 UTC | hit, 25 min late (4% of the 6 h) |
 
 The 4-thread premise holds: at 4 threads one Newton step costs 10.8 to 10.9 ks here, against 13.3 to 13.5 ks at 8 threads at D 3.01 (1.24 times) on the same tilted steps (5712).
+
+## Scored: the factor and the end (read 09:40 UTC 17 Dec; the unit ended 09:40:29 UTC, rc 0)
+
+Result: lam 8.9910009934868852906, gamma 0.11122232115471945070, sigma 8.99100, 3 iterations to correction 7.047e-22 (tol 1e-15), max|M(lam) x| / max|x| 1.657e-28, wall 71,236 s (19:47:16), peak resident set 3.080 GB, cpu 392%.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor seconds, 4 threads | 47,000 (40,000 to 56,000) | 48,559 | hit, 3% above the point (46,288 s at D 3.0109375) |
+| pivots smallest / largest | 2.5e-5 / 4e3 (1e-5 to 6e-5 / 1.5e3 to 8e3) | 2.39e-5 / 5.79e3 | hit, both |
+| sign, ln\|det\| | sign +0, nan | sign +0, nan | hit |
+| iterations to tol 1e-15 | 4 (4 to 6) | 3 (corrections 2.846e-7, 2.176e-15, 7.047e-22) | miss, one below the range: sigma sat 9.9e-7 below lam, 200 times closer than at D 3.01 (1.9e-4) |
+| seconds per iteration | 300, 250, 205, 200 (190 to 340) | 261.3, 209.8, 211.5 | hit |
+| lam | 8.9910 (8.9908 to 8.9913) | 8.99100099349 (sigma + 9.935e-7) | hit, 1.0e-6 above the point; t5's fit predicted it to 1.1e-7 relative |
+| gamma = 1/lam | 0.111222 (0.111216 to 0.111226) | 0.1112223211547 | hit, 3.2e-7 above the point |
+| max abs M(lam)x / max abs x | 2e-23 (1e-25 to 1e-15) | 1.657e-28 | miss, 1.2e5 times below the point and below the range: with sigma this close the first step starts at 1e-6, not 2e-4 |
+| lam(after) - lam(before Newton) | magnitude 3e-20 (1e-22 to 1e-17) | +1.792e-25 (gamma -2.217e-27) | miss, below the range |
+| compare step seconds | | 206.8 | |
+| max resident set | 3.1 GB (3.0 to 3.8) | 3.080 GB | hit |
+| total wall | 69,000 s (60,000 to 82,000) | 71,236 | hit, 3% above the point |
+| exit code | 0 | 0 | hit |
+| end of the run | about 09:00 UTC 17 Dec (08:00 to 12:30) | 09:40 UTC 17 Dec | hit |
+
+Pass (t5): the control fired (3.120e-04), Newton |F| 4.588e-29 and 1.510e-27 are below 1e-26, the iterations reached 1e-15 within the 16-step cap (3). All three hold.
+The three misses share one cause: sigma from the fit was close to lam (9.9e-7), so the iteration, its residual and the compare step are all smaller than at D 3.01 and D 3.0109375, where sigma sat 1.9e-4 and 3.97e-4 off. My forecast used the earlier distances.
+Four threads against eight (same 5712 tilted steps, D 3.01 at 8 threads): Newton step 10,794 and 10,911 s against 13,311 and 13,498 s (1.23 times), factor 48,559 against 53,115 s (1.09 times), iterations 261.3 to 211.5 against 328.6 to 213.2 s.

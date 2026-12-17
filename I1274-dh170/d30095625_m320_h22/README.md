@@ -21,3 +21,8 @@ Build: venv-m937 as ordered (main 937cee01c); venv-m55e (main 55e8acb2) was clea
 Checks, each `--tilt --check_only --sigma 0`: `plain`, `stored` (`--plan stored`), `control` (`--mutate=chart --plan stored`), then `rule.py`. Main run: `--tilt --storage block --plan stored --sigma 8.99100
 --threads 4 --tol 1e-15 --max_it 16 --newton 2 --compare --save d30095625_m320_h22_newton.npz`.
 Report: at the Newton gate and at the end.
+
+## Result (09:40 UTC 17 Dec; the unit ended 09:40:29, rc 0)
+
+lam 8.9910009934868852906, gamma 0.11122232115471945070 (D 3.0095625, M 320, 22 nodes, sigma 8.99100, 4 threads, 3 iterations, correction 7.047e-22, residual 1.657e-28, wall 71,236 s, cpu 392%, peak 3.080 GB).
+Newton |F| 4.588e-29 and 1.510e-27; compare step lam +1.792e-25. Saved state after the second Newton step: `d30095625_m320_h22_newton.npz` (sha256 42438022c74720f023e24835c78ae85a57451b7dd7db204aa8725adc13e006f4). Forecast scored in `forecast.md`.
