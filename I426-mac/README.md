@@ -71,18 +71,31 @@ Protocol of the finer run (written before it; approved by the owner; the same te
 - Forecast: about 4.2 hours, all 1482 inside, with B[5][15] (D_5 against C_0) at 0.98 of I184's radius.
 - This is the last setting tried; if it fails, the result stands at the better of the two runs.
 
-The finer run (in progress).
+Results of the finer run (2026-12-17).
 
-- a_c1mp_t1e-34_clean.log: started 2026-12-17 16:10:55 UTC, so the 6-hour cap falls at 22:10:55. This copy is a
-  snapshot at step 2150 (s = 0.9596, 19,671 s); the final log replaces it.
-- load_t1e-34_clean.log: what else ran on this Mac and when, with the run's step at each entry. Unloaded the run takes
-  6.1-6.5 s per step, as the 1e-30 run did along the whole path. From about 17:58 to 19:40, beside another session's
-  laws/heegner49.py (8 workers) and an hp build at load 40-65, it took 12-18 s per step. From about 20:40 to 20:54 it
-  took 9.4-13.6 s per step at load 1.3-2.7 with no other process above 8% cpu, and it was back to 6.1-6.2 s while
-  installd ran at 178-200% cpu from about 20:54 to 21:00. Why the steps slowed was not found (macOS reported its
-  thermal state nominal); the Mac has 4 performance and 6 efficiency cores.
+- a_c1mp_t1e-34_clean.log, cmp_a_c1mp_t1e-34_clean.{log,json}: 2474 steps (forecast 2450) in 22,654 s of wall time
+  (forecast about 4.2 h), started 16:10:55 UTC, ended 22:28:29 UTC; its log reaches STOP xia and the final BOX and JACD
+  lines, as the 1e-30 run's does. Against I184's X and B: 1482 of 1482 overlap and 1466 of 1482 lie inside, so the
+  acceptance FAILS (compare.py exit 3) and the mutation was not run. X: 38 of 38 inside (radius 4.44e-10, the same as
+  at 1e-30). B: 1428 of 1444 inside, largest radius 8.07e-06 against 3.03e-05. The 16 not inside are the four real
+  enclosures of B[5][15], B[0][15], B[11][15] and B[6][15] (rows D_5, D_-5, S_5, S_-5, column C_0), each wider than
+  the stored one by up to 9.9% of its radius and past it by at most 1.48e-07 (0.099 stored radii), with midpoints
+  within 2.8e-10 of the summed radii.
+- Against the 1e-30 run, entry by entry: B's radii are 0.937 of its (median; 0.571-1.423, 38% of entries wider), but
+  in the worst block (rows D+-5, S+-5 against columns D+-1, S+-1, C_0) they are 1.063 (median; 0.969-1.092), and the
+  four entries of column C_0 above are 1.049-1.092. X's radii are unchanged (1.000). So the pilot leg's narrowing of
+  3-4% on those entries did not carry over to the whole path; the forecast (all inside, B[5][15] at 0.98 of I184's
+  radius) missed, with B[5][15] at 1.099. Why the smaller steps widen column C_0 over the whole path was not studied.
+- As registered, this was the last setting tried: the result stands at the 1e-30 run's, 1470 of 1482 inside.
+- exits.txt: a_c1mp_t1e-34_clean rc 124 is the deferred alarm (below), not a stopped run.
+- load_t1e-34_clean.log: what else ran on this Mac and when, with the run's step at each entry. Unloaded the run took
+  6.1-6.5 s per step, as the 1e-30 run did along the whole path, which gives about 4.3 h for 2474 steps. Beside other
+  sessions' jobs it took 12-18 s per step (laws/heegner49.py with 8 workers and an hp build, about 17:58-19:40, load
+  40-65), 9.4-13.6 s from about 20:40 to 20:54 at load 1.3-2.7 with no other process above 8% cpu (cause not found;
+  macOS reported its thermal state nominal; the Mac has 4 performance and 6 efficiency cores), and 12-17 s during
+  rustc builds of multidouble and multishoot (about 21:55-22:03, load up to 23).
 - Deviation: the 6 h cap was deferred by t5 at 21:40:37 UTC, 30 minutes before it would have fired at 22:10:55, when
   the run was forecast to reach the cap 2-6 minutes short of its end, near s = 0.996. t5 stopped the timeout wrapper
   (SIGSTOP to pid 35877); capd_m5 itself (pid 35878) was not touched, and its computation and settings are unchanged.
-  t5's watcher resumes the wrapper when capd_m5 exits, so an rc 124 in exits.txt then comes from the deferred alarm,
-  not from a stopped run. The cap is a budget on run time, not a check, so the acceptance is unchanged.
+  t5's watcher resumed the wrapper when capd_m5 exited at 22:28:29, so the rc 124 in exits.txt comes from the deferred
+  alarm, not from a stopped run. The cap is a budget on run time, not a check, so the acceptance is unchanged.
