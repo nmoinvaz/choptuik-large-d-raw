@@ -2,8 +2,8 @@
 
 Machine: mac (Apple M5 MacBook Air, macOS 27), /Users/nathan/venv-314 (python-flint 0.9.0 with FLINT 3.6.0). Issue:
 https://github.com/nmoinvaz/choptuik-large-d/issues/414. Code: solver/proof/lemma6b1_cover.py and lemma6b1_cover_M.py
-on branch wip/i414-c8: the runs used e6903f84, folded with a print fix into d4913fae (the branch's later
-commits change neither file); check_M5 and check_M5_droprow0 give the same output with d4913fae. One process at a time, nice 10.
+on branch wip/i414-c8: the runs used e6903f84, folded with a print fix into 43cd2e44 (on main 591bee1e; the
+branch's later commits change neither file); check_M5 and check_M5_droprow0 give the same output with 43cd2e44. One process at a time, nice 10.
 
 C8 now asserts that the bands of the rows in use run from past u1 = max(u_out, g0) down to below u_in = 25, each
 overlapping the next, so the tiles cover A1 = {25 <= |u| <= u1}: u1 = 260 at M = 1 and 3 (g0 = 257), u1 = g0 = 402 at
@@ -48,5 +48,5 @@ Files are listed below as they are written.
   from the stored inputs (must be 0)"; the check over these verdicts fails with 366 C1 failures and C8 covered. Every
   line equals I415-mac/recheck_M5_sign.log's apart from times and the C8 line. 447 s of user CPU.
 - check_M5_droprow9.log, check_M5_droprow17.log: made after the runs above (not in c8_runs.cmd), to fire C8's other two
-  parts, with d4913fae. droprow:9: "the bands of rows 8 and 10 do not overlap", and tile (10, 0); droprow:17: C8 alone,
+  parts, with 43cd2e44. droprow:9: "the bands of rows 8 and 10 do not overlap", and tile (10, 0); droprow:17: C8 alone,
   "the innermost band starts at a_16 = 26.52, not below 25". Exit 3 each.
