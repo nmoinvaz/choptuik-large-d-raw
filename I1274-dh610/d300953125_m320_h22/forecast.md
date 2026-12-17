@@ -83,3 +83,18 @@ Delta after the two steps: step 1 +6.416e-27 and step 2 -3.064e-31, so the secon
 cpu and memory at 06:18:58: this job 975% cpu, rss 1.87 GB, peak 2.44 GB (Newton steps); the B384 pilot beside it 921% cpu, rss 0.88 GB; load average 16.8 (1 min), 18.4 (5 min), 18.7 (15 min).
 
 Revised after the line (written 06:20 UTC): the factor starts at 06:18:50. Factor line (factor seconds 41,000, 35,000 to 50,000): 17:45 UTC 17 Dec (16:10 to 20:10). The iterations, the compare step and the end of run follow it: end of run 17:55 UTC (16:20 to 20:40; the iteration steps run 3 to 5 times faster alone, and B384 stays beside until then). The rest stands as forecast: pivots 2.4e-5 / 4.6e3, lam 8.99634 (8.9962 to 8.9965), gamma 0.1111563, iterations 3, M(lam)x residual 1e-28, compare step 1e-22, rss 3.3 GB, exit 0 P 0.8.
+
+## Scored: the factor line (read 2026-12-17 18:50 UTC; run.log "[ 62211 s] M(sigma) at 8.99634 (block): sign +0 ln|det| nan pivots 2.38e-05..6.70e+03 (45104 s)", written 18:50:16)
+
+| quantity | forecast (revised 06:20) | actual | verdict |
+|---|---|---|---|
+| factor seconds | 41,000 (35,000 to 50,000) | 45,104 | hit, 1.10 of the point; the longest of jobs 2 to 5 (44,003, 35,092, 41,960, 40,589) and 4,500 s over job 5's, with two 10-thread jobs on 20 CPUs throughout |
+| factor line prints | 17:45 UTC (16:10 to 20:10) | 18:50:16 | hit, 65 min after the point |
+| sigma | 8.99634 | 8.99634 | hit (the line's M(sigma)) |
+| pivots, smallest | 2.4e-5 | 2.38e-5 | hit |
+| pivots, largest | 4.6e3 | 6.70e3 | MISSED, 1.46 times over the point (jobs 4 and 5: 4.55e3, 4.56e3) |
+| sign, ln det | sign +0, nan as in jobs 4 and 5 | sign +0, nan | hit |
+
+cpu and memory at 18:50:36: this job 981% cpu (cputime over etime 62,230 s), rss 3.16 GB, peak 3.18 GB; the B384 pilot beside it 960% cpu, rss 2.33 GB (call 5, 2.2 h in); load average 20.5 (1 min), 21.9 (5 min), 21.3 (15 min).
+
+Revised after the line (written 18:52 UTC): the iterations and the compare step follow, 3 steps from sigma 8.99634 (lam 8.9962 to 8.9965 stands, gamma 0.1111563, residual max|M(lam) x| / max|x| 1e-28, compare step 1e-22). My 06:20 revision assumed the steps run 3 to 5 times faster, which holds only when the job runs alone (job 5: 191, 98, 91 s and 85 s for the compare step); B384's call 5 stays beside to the end, so they run as in job 4 (473, 484, 558 s and 144 s). End of run 19:18 UTC (19:00 to 19:40): factor line 18:50:16 + 1,700 s. Peak rss 3.3 GB (3.2 to 3.5). Exit 0 P 0.8.
