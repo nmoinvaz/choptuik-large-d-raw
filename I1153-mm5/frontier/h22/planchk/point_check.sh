@@ -11,8 +11,8 @@ STOP=${PC_STOP:-$H/lane_stop.txt}
 HERE=$(cd "$(dirname "$0")" && pwd)
 F=${PC_FACTOR:-10}; THR=${PC_THREADS:-4}
 stamp() { date -u '+%F %T'; }
-state() { ls "$H/$1"/nh*_M320.npz 2>/dev/null | grep -v ckpt; }
-rec() { ls "$H/$1"/nh*_M320.json 2>/dev/null | grep -v ckpt; }
+state() { ls "$H/$1"/nh*_M320.npz 2>/dev/null | grep -v ckpt | grep -v 'h22wc_'; }
+rec() { ls "$H/$1"/nh*_M320.json 2>/dev/null | grep -v ckpt | grep -v 'h22wc_'; }
 one() { # W PLAN
   w=$1; plan=$2; st=$(state "$w"); tag=${w}_pt_${plan}
   if [ "$(echo "$st" | wc -l)" -ne 1 ] || [ -z "$st" ]; then echo "$(stamp) $w: state files: '$st'" | tee -a "$Q/commands3.txt"; return 2; fi

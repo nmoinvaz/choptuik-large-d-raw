@@ -100,3 +100,20 @@ W57_pt_own own-plan |F| 5.561e-28 (limit 1e-20): ok
 2026-12-17 04:55:11 W58_pt_own rc 0: [    49 s] nh30909375h22w_D3.009094_M320.npz: D 3.00909375 M 320 map None match None tilt True chart designed plan own; |F| 1.124e-27
 W58 stored |F| 1.359e-28, walk record's final |F| 1.359e-28, ratio 1.000: ok
 W58_pt_own own-plan |F| 1.124e-27 (limit 1e-20): ok
+2026-12-17 04:57:32 mm5: point_check.sh edited (t5 m434): state() and rec() add '| grep -v h22wc_' so the m431 rerun copy is skipped; sha256 5454c3384be79ca7 -> 4907c34d91e0327c; old script kept as point_check_pre_m434.sh; the mirror run's logs kept in mirror_run_W57_W58/; the renewal's chart2 files (tag ...wc2_) do not match 'h22wc_'
+2026-12-17 04:57:32 W57: state files: '/Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W57/nh309125h22w_D3.009125_M320.npz
+/Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W57/nh309125h22wc_D3.009125_M320.npz'
+2026-12-17 04:57:32 W58: state files: '/Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W58/nh30909375h22w_D3.009094_M320.npz
+/Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W58/nh30909375h22wc_D3.009094_M320.npz'
+2026-12-17 04:57:36 cd /Users/nathan/Source/choptuik-i1294/hp && nice -n 10 /Users/nathan/Source/venv-1274/bin/python i1274/rii.py /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/planchk/W57_pt_stored.jsonl /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W57/nh309125h22w_D3.009125_M320.npz --sigma 7 --tilt --match out --plan stored --check_only --threads 4
+2026-12-17 04:58:00 W57_pt_stored rc 0: [    24 s] nh309125h22w_D3.009125_M320.npz: D 3.009125 M 320 map None match None tilt True chart designed plan stored; |F| 5.561e-28
+2026-12-17 04:58:00 cd /Users/nathan/Source/choptuik-i1294/hp && nice -n 10 /Users/nathan/Source/venv-1274/bin/python i1274/rii.py /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/planchk/W57_pt_own.jsonl /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W57/nh309125h22w_D3.009125_M320.npz --sigma 7 --tilt --match out --plan own --check_only --threads 4
+2026-12-17 04:58:48 W57_pt_own rc 0: [    48 s] nh309125h22w_D3.009125_M320.npz: D 3.009125 M 320 map None match None tilt True chart designed plan own; |F| 5.561e-28
+W57 stored |F| 5.561e-28, walk record's final |F| 5.561e-28, ratio 1.000: ok
+W57_pt_own own-plan |F| 5.561e-28 (limit 1e-20): ok
+2026-12-17 04:58:48 cd /Users/nathan/Source/choptuik-i1294/hp && nice -n 10 /Users/nathan/Source/venv-1274/bin/python i1274/rii.py /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/planchk/W58_pt_stored.jsonl /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W58/nh30909375h22w_D3.009094_M320.npz --sigma 7 --tilt --match out --plan stored --check_only --threads 4
+2026-12-17 04:59:10 W58_pt_stored rc 0: [    22 s] nh30909375h22w_D3.009094_M320.npz: D 3.00909375 M 320 map None match None tilt True chart designed plan stored; |F| 1.359e-28
+2026-12-17 04:59:10 cd /Users/nathan/Source/choptuik-i1294/hp && nice -n 10 /Users/nathan/Source/venv-1274/bin/python i1274/rii.py /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/planchk/W58_pt_own.jsonl /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W58/nh30909375h22w_D3.009094_M320.npz --sigma 7 --tilt --match out --plan own --check_only --threads 4
+2026-12-17 05:00:04 W58_pt_own rc 0: [    53 s] nh30909375h22w_D3.009094_M320.npz: D 3.00909375 M 320 map None match None tilt True chart designed plan own; |F| 1.124e-27
+W58 stored |F| 1.359e-28, walk record's final |F| 1.359e-28, ratio 1.000: ok
+W58_pt_own own-plan |F| 1.124e-27 (limit 1e-20): ok

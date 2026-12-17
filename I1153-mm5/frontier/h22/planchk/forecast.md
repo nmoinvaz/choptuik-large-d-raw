@@ -199,3 +199,16 @@ Run: `PC_H=<mirror> PC_Q=/Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/pl
 Run 04:52:44 to 04:55:11 (2 min 27 s), rc 0, no stop file. points.md rows: W57 record 5.561e-28, stored 5.561e-28 (1.000), own 5.561e-28, own plan 3,122 steps (2,771 used); W58 record 1.359e-28, stored 1.359e-28 (1.000), own 1.124e-27, own plan 3,176 (2,839 used).
 Forecast vs actual: stored ratio hit (both); own |F| W57 hit (5.6e-28), W58 inside the range but 8x above the point value (1.1e-27 against 1.4e-28); gate P 0.97 hit; exit 0 hit; wall 2 min 27 s against 2 min 30 s to 6 min: MISS by 3 s (fast). The gate 1e-20 is nine orders away.
 point_check.sh was not patched. Seam to report: with the m431 layout (two nh*_M320.npz per folder) its state() and rec() return two files, so it refuses W57 and W58 (rc 2) unless given a one-file view; the mirror (symlinks, scratch) did that. A one-line fix would be to skip the wc copy in state() and rec() (grep -v 'h22wc_'); I did not apply it.
+
+## point_check.sh with the rerun copy skipped (t5 m434), forecast written 2026-12-17 04:57 UTC, before the run
+Edit: state() and rec() add `| grep -v 'h22wc_'` (sha256 5454c3384be79ca7 -> 4907c34d91e0327c). Show once, on the real folders: (a) the old script (point_check_pre_m434.sh) exits 2 with "state files" lines, running nothing; (b) the new one, `bash point_check.sh W57 W58`, rc 0 with the mirror run's numbers. It runs beside the renewal's builds (4 threads, nice 10), so the load is higher than at the mirror run.
+| Row | forecast |
+|---|---|
+| old script | rc 2, two "state files" lines (W57, W58), no rii.py run: P 0.98 |
+| new script | rc 0: P 0.95 |
+| numbers | stored 5.561e-28 / 1.359e-28, own 5.561e-28 / 1.124e-27, own plan steps 3,122 / 3,176: the same to the printed digits P 0.9 (the mirror and the real folder hold cmp-equal files) |
+| wall of the pair | 3 min (2 min 30 s to 6 min), slower than 2 min 27 s because of the builds |
+| renewal's builds | not disturbed: the point check takes 4 threads at nice 10 |
+
+### point_check.sh with the rerun copy skipped, scored 05:00 UTC
+Old script on the real folders (point_check_pre_m434.sh, old_W57_W58_exit.out): rc 2, a "state files" line with two files for each of W57 and W58, nothing run: hit. New script (sha256 4907c34d91e0327c): rc 0 at 04:57:36 to 05:00:04 (2 min 28 s), output point_check_W57_W58_real.out; stored 5.561e-28 / 1.359e-28, own 5.561e-28 / 1.124e-27, own plan steps 3,122 / 3,176, the same to the printed digits as the mirror run (kept in mirror_run_W57_W58/): hit. Wall 2 min 28 s against 3 min (2 min 30 s to 6 min): MISS by 2 s (fast). points.md now has two rows each for W57 and W58 (the mirror run's and this one's, equal). The renewal's design build ended at 04:57:49, 13 s into the first run; it was not disturbed.

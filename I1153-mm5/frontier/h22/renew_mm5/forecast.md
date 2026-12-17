@@ -26,3 +26,14 @@ Basis: README.md of the folder (cost table, bars), the three trials of 2,263 to 
 | step 4 DRY | passes P 0.9 | rc 0 at 04:55:24 to 04:55:25; first line "anchors 54..59 (W53..W58)", last line "RENEW dry: every step printed, nothing run", 0 "would STOP" | hit |
 The one risk I named (the preflight's walk-check test of W57 and W58) did not fire. Not in the forecast: under the m431 layout point_check.sh needs a one-file view of W57 and W58 for its own run; the renewal's own point check runs on chart2/W<n>/, which holds one solved .npz per point, so it is unaffected.
 Restated now, before step 5: the machine is quiet (1-minute load 6, the venv-weil jobs gone), where the rows above assumed 30 to 35. The W58 rerun's call 1 took 1,855 s at load 8 against 3,036 s at load 25 to 32 for W57's. Rows that scale with load, new values: builds 18 min (13 to 30); each solve 2,300 s (1,800 to 3,200); three pairs 2.2 h (1.7 to 3.2); start to RENEW yes 2.8 h (2.2 to 3.9). All other rows stand. The load can rise again when the other session's jobs return.
+
+## Step 5 stopped at its first bar, scored 05:00 UTC 2026-12-17
+Started 04:55:48, ended 04:57:49 with "RENEW no point 59 design: build gate: state 0 max|F| 2.063e-03 is above 0.001" (chart2/renew_stop.txt). The six re-chart builds, the six solves and every later step did not run; the lanes stay stopped.
+| Row | forecast | actual | |
+|---|---|---|---|
+| controls sign, zero | each rc 1 with its FAIL line, P 0.95 | rc 1, rc 1, one B1: FAIL line each (04:56:10, 04:56:30) | hit |
+| design build exits 0, B1 and B2 pass, "(plan predicted state)" | P 0.9 | rc 0; B1 pass, margin 5.9528e-04 (bar 4e-4); B2 pass, difference 3.0e-10; "(plan predicted state)" | hit |
+| design margin | 5.7e-4 (4.5e-4 to 6.5e-4) | 5.9528e-4 | hit |
+| design state 0 max\|F\| | 3e-4 (5e-5 to 1e-3), implicit in "gate passes" P 0.9 | 2.063e-3 | MISS, 2x above the range's top and above the 1e-3 bar |
+| builds wall | 18 min (13 to 30) | design 2 min 1 s (build 78 s) | not reached, not scored |
+My basis for the state 0 range was the three earlier design builds (W13, W16, W19 new-chart: 3.4e-4, 4.0e-4, 5.2e-4) and the lanes' kept-chart builds (3e-5 to 6e-5). I did not allow for growth over the 39 points since W19.
