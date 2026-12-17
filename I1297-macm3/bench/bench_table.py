@@ -110,6 +110,13 @@ if all(f in M for f in ("L", "Lf")):
     elif q > 1.0: verdict = "NO MERGE (mean(L) above mean(Lf))"
     else: verdict = "INCONCLUSIVE (between -3.0% and 0, t5 decides)"
     w(f"Bar (2) on L against Lf: mean(L)/mean(Lf) = {q:.4f} ({pct(1, q):+.1f}%). Verdict: **{verdict}**.\n")
+if all(f in M for f in ("L", "Lf")):
+    sp = {f: abs(R[rs_of(f)[0]]["call"] - R[rs_of(f)[1]]["call"]) for f in ("L", "Lf")}
+    d = M["L"] - M["Lf"]
+    w("Observations (t5's m461, not a verdict): the difference of the means and its ratio to each pair's spread.\n")
+    w(f"- mean(L) - mean(Lf) = {d:+,.1f} s ({pct(M['L'], M['Lf']):+.1f}% of mean(Lf)).")
+    w(f"- Lf spread |Lf_3 - Lf_4| = {sp['Lf']:,.1f} s ({100*sp['Lf']/M['Lf']:.2f}% of mean(Lf)); |difference of means| / Lf spread = {abs(d)/sp['Lf']:.1f}.")
+    w(f"- L spread |L_1 - L_6| = {sp['L']:,.1f} s ({100*sp['L']/M['L']:.2f}% of mean(L)); |difference of means| / L spread = {abs(d)/sp['L']:.1f}.\n")
 if "P" in valid and not valid["P"]: w("Validity of the P pair fails: the L-against-P line has no weight either way.\n")
 if "L_1" in R and "Lf_3" in R:
     w(f"Stop bar (3): L_1 / Lf_3 = {R['L_1']['call']/R['Lf_3']['call']:.4f} (stops above 1.10).\n")
