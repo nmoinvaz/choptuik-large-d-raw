@@ -19,3 +19,23 @@ Machine win2 (Core Ultra 7 265K, 20 threads, 95.5 GB RAM). Issue https://github.
 | peak working set / commit | 11.5 GB / 19.5 GB | pilot |
 
 Risk the order did not cover: my extrapolations put the root above the guess (4.57 to 4.64), and the ±4e-2 bracket about the guess ends at 4.5988. I put the chance the root lies inside it at about 50%. If it does not, the run stops at the limit by the order's rule and I report. There is also a 20 to 25% chance of reaching the 6 h cap before the root converges.
+
+## Restart with --lam0 4.655 (t5 m443), written before the second start
+
+**Second start 2026-12-17 06:13:42 UTC (clock).**
+
+**Why.** The first start (06:10:50 UTC, guess 4.558807 from `lam_guess`) was stopped at 06:13:14 UTC, 144 s in, still inside the polish, by killing its own pids (python 30724 and its child 28800; the wrapper then wrote `full.exit`). Its logs are in `aborted_guess/`. Reason, from t5: Lagrange interpolation of `gamma_all.csv`'s stored γ (tilted D 3.02 to 3.044375, highM 3.15 to 3.4) to D 3.125 gives lam 4.6221 to 4.6939 in D and 4.6537 to 4.6561 in sqrt(D−3) over six node sets, all above the old bracket's top 4.5988, so the run would almost surely have ended at the ±4e-2 limit after hours. At lam0 4.655 the ±4e-2 bracket (4.615 to 4.695) holds every interpolant.
+
+**Change.** `full256b.ps1` is `full256.ps1` with `--lam0=4.655` added and the output directory D:/i1070-runs/full_m256b; every other flag and stop rule is unchanged (cap 6 h from the second start; the ±4e-2 stop is now about lam0 4.655, read from the log's "guess lam" line). The rest of this README's first section stands, except the forecast.
+
+**Forecast, registered before the second start (supersedes the table above):**
+
+| Quantity | Forecast | Basis |
+|---|---|---|
+| lam | 4.6550 (range 4.62 to 4.69) | t5's interpolants; the sqrt(D−3) ones agree to 2e-3 |
+| γ = 1/lam | 0.21482 (range 0.2132 to 0.2165) | |
+| n_det | 17 (9 to 22) | 3 at the first width, 2 more per widening (7 if the root is within 1e-2 of 4.655, 9 if within 4e-2), then 8 to 11 for brentq at xtol 1e-11 |
+| wall | 5.1 h (about 470 s + n_det x 1050 s; 2.7 to 6.4 h) | pilot: 1053 s per determinant |
+| peak working set / commit | 11.5 GB / 19.5 GB | pilot |
+
+The chance of reaching the 6 h cap before the root converges is about 30%; the chance the root is outside ±4e-2 of 4.655 is about 5%.
