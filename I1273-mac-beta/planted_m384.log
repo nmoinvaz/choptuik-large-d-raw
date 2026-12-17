@@ -1,0 +1,29 @@
+real rows: sigma 1.713e-05 (rows 3.0135 <= D <= 3.2), walk sigma_w 9.074e-05, ell_w 2.076e-04 in D
+het noise: D 3.0135-3.03 2.46e-05, D 3.03-3.05 3.35e-06, D 3.05-3.2 1.82e-05, walk 7.35e-07 and its correlated noise
+
+plant S1: c 0.168585 a -0.17792; y(3.005) 0.166464, y(3.001) 0.167637
+  clean m384: pick S1 18, tie S2/PW1 2  [ok]
+  het   m384: pick S1 18, tie S2/PW1 2  [ok]
+
+plant S2: c 0.166658 a -0.04387 b -0.31476; y(3.005) 0.165878, y(3.001) 0.166374
+  clean m384: pick S2 20  [ok]
+  het   m384: pick S2 20  [ok]
+
+plant LG: c 0.171999 a -0.17268; y(3.005) 0.166393, y(3.001) 0.167699
+  clean m384: pick LG 20  [ok]
+  het   m384: pick LG 18, tie S2/LG 1, no pick 1  [ok]
+
+plant PW: c 0.152470 a nan p 0.481514; y(3.005) 0.168159, y(3.001) 0.173238
+  clean m384: pick PW 18, pick PW1 2  [FAIL]
+  het   m384: pick PW 18, no pick 1, pick PW1 1  [ok]
+
+plant PW1: c 0.180260 a -0.29010 p 0.512442; y(3.005) 0.165299, y(3.001) 0.163897
+  clean m384: pick PW1 20  [ok]
+  het   m384: pick PW1 20  [ok]
+
+plant LS: c 0.178267 a -0.14766; y(3.005) 0.168405, y(3.001) 0.172517
+  clean m384: pick LS 19, no pick 1  [ok]
+  het   m384: pick LS 19, no pick 1  [ok]
+
+planted: FAIL
+exit 1
