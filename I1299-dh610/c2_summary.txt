@@ -1,0 +1,10 @@
+| run | arm | residual s | user s | sys s | sys/user | minor faults | max RSS MB | peak huge MB | huge/RSS | sha256 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | A | 135.78 | 551.5 | 0.7 | 0.12% | 537,453 | 2,087 | 0 | 0% | be6dffa579526702 |
+| 2 | B | 147.58 | 608.4 | 0.2 | 0.03% | 32,325 | 2,144 | 2,078 | 97% | be6dffa579526702 |
+| 3 | B | 135.98 | 556.0 | 0.2 | 0.03% | 30,901 | 2,156 | 2,084 | 97% | be6dffa579526702 |
+| 4 | A | 135.32 | 554.3 | 0.7 | 0.12% | 538,579 | 2,092 | 0 | 0% | be6dffa579526702 |
+control huge pages (B >= 25% of RSS, A < 5%): pass
+control same bits in every run: pass
+pairs (B - A)/A: +8.69%, +0.49%; median d +4.59%; A spread s 0.34%
+verdict: NO GAIN
