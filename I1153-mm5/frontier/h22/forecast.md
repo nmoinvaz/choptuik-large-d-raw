@@ -2799,3 +2799,17 @@ Own plans: 2,952 / 3,050 steps against 2,771 / 2,839 used (181 / 211 more), and 
 Step series, Delta-Delta0 (e-9) in point order W51..W56: -2.825649, -2.813812, -2.809386, -2.818000, -2.829105, -2.851684: rises to a maximum at W53, then falls; steps by lane B +16.26, -19.72, by lane A -4.19, -33.68 (e-12).
 Wall against W51 (7,033.5 s): W55 +12.4%.
 Late reading: my waiter for both ends (until_both.sh, 2,700 s) timed out at 23:05:47, so I read W55's end 37 min after it happened (22:28:32; no effect on the run, the point check needs both points).
+
+## W57 rerun (t5 m426 contingency), forecast written 2026-12-17 03:15 UTC, BEFORE the start
+W57 ended at it_max after 8 steps with |F| 4.73e-15 (walk check no: converged False; d6 8.0e-13, inside the bar). m426: one rerun from its own last saved state (W57/nh309125h22w_D3.009125_M320_fail.npz, state 8), tag nh309125h22wc, --it_max 4, the lane's chord flags, folder W57, 10 threads, nice 10, no --D or --Delta0 (they would reset Delta to the parabola's and discard the state; the lane's built-start case passes neither). A forecast for W57's first run was not written (disclosed under W55/W56).
+| Row | forecast |
+|---|---|
+| state 0 control | |F| 4.73e-15 (+-1e-17) and 2771 tilted steps, as state 8; otherwise stop and diagnose |
+| call 1 | wall 2,900 s (2,300 to 3,500); |F| after it 5e-19 (1e-20 to 1e-17) |
+| chords after call 1 | 1 to 3 taken; |F| 1e-20 (1e-22 to 1e-18) |
+| steps used | 4 of 4 (call, chords, call, chords) |
+| end | converged (floor or tol) P 0.55; it_max again P 0.40, |F| 1e-22 to 1e-18; other P 0.05 |
+| final |F| if converged | 3e-27 (1e-27 to 1e-26) |
+| wall | 6,000 s (4,800 to 7,500); end 05:00 UTC (04:35 to 05:30) |
+| Delta change vs state 8 | 3e-16 (1e-17 to 1e-14) |
+| walk check yes | P 0.50 (needs converged and |F| < 1e-26); d6 inside 5e-11: P 0.98 |

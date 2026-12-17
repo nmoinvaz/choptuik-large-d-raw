@@ -5,3 +5,49 @@ start 2026-12-16 22:29:54
   newton 0: |F| 5.05e-02 |dz| 1.18e+01 lam 1 dDelta -5.49e-05 Delta 2.050393572346901 piv 2.4e-05..2.0e+01  t 2266.2s
 23:09:02 state 1: |F| 4.43e-04 Delta 2.0503935723469007 (-1.85e-16); 2771 tilted steps, margin 1.377e-04, min(c-x) -2.599e-03, <c-x> 0.0188, end rel 1.58e-05 (32 s)
 23:09:02 Newton call 2 of at most 8
+  newton 0: |F| 4.43e-04 |dz| 4.13e+00 lam 1 dDelta +5.49e-05 Delta 2.050448504632098 piv 2.4e-05..2.0e+01  t 2525.9s
+23:52:06 state 2: |F| 1.44e-05 Delta 2.0504485046320977 (+1.41e-16); 2771 tilted steps, margin 1.373e-04, min(c-x) -2.599e-03, <c-x> 0.0188, end rel 2.26e-07 (58 s)
+23:52:06 Newton call 3 of at most 8
+  newton 0: |F| 1.44e-05 |dz| 2.07e+00 lam 1 dDelta -3.03e-07 Delta 2.050448202107465 piv 2.4e-05..4.2e+01  t 2761.8s
+00:39:05 state 3: |F| 1.54e-05 Delta 2.0504482021074653 (+2.02e-16); 2771 tilted steps, margin 1.373e-04, min(c-x) -2.599e-03, <c-x> 0.0188, end rel 2.63e-07 (57 s)
+00:39:05 |F| 1.44e-05 -> 1.54e-05: a cut of 0.936 with max|dz| 2.07e+00 above 1e-12 is not a floor (Newton's quadratic regime); the run goes on
+00:39:05 Newton call 4 of at most 8
+  newton 0: |F| 1.54e-05 |dz| 1.03e+00 lam 1 dDelta +2.47e-07 Delta 2.050448449498457 piv 2.4e-05..3.6e+01  t 2820.7s
+01:27:04 state 4: |F| 2.97e-06 Delta 2.0504484494984569 (+1.41e-16); 2771 tilted steps, margin 1.373e-04, min(c-x) -2.599e-03, <c-x> 0.0188, end rel 6.62e-08 (58 s)
+01:27:04 |F| 1.54e-05 -> 2.97e-06: a cut of 5.19 with max|dz| 1.03e+00 above 1e-12 is not a floor (Newton's quadratic regime); the run goes on
+01:28:02     chord 0: max|F| 2.97e-06 -> 1.04e-06 taken
+01:28:29     chord 1: max|F| 1.04e-06 -> 6.86e-07 rejected
+01:28:29 chord steps after call 4: 1 taken, 1 rejected
+01:29:26 state 5: |F| 1.04e-06 Delta 2.0504484655208293 (+1.61e-16); 2771 tilted steps, margin 1.373e-04, min(c-x) -2.599e-03, <c-x> 0.0188, end rel 1.42e-08 (57 s)
+01:29:26 Newton call 6 of at most 8
+  newton 0: |F| 1.04e-06 |dz| 2.30e-01 lam 1 dDelta +2.55e-09 Delta 2.050448468071707 piv 2.4e-05..2.0e+01  t 2937.9s
+02:19:23 state 6: |F| 5.42e-08 Delta 2.0504484680717070 (-1.69e-16); 2771 tilted steps, margin 1.373e-04, min(c-x) -2.599e-03, <c-x> 0.0188, end rel 3.78e-09 (59 s)
+02:20:23     chord 0: max|F| 5.42e-08 -> 1.42e-09 taken
+02:20:53     chord 1: max|F| 1.42e-09 -> 5.34e-11 taken
+02:21:23     chord 2: max|F| 5.34e-11 -> 3.20e-11 rejected
+02:21:23 chord steps after call 6: 2 taken, 1 rejected
+02:22:22 state 7: |F| 5.34e-11 Delta 2.0504484693722898 (-2.21e-16); 2771 tilted steps, margin 1.373e-04, min(c-x) -2.599e-03, <c-x> 0.0188, end rel 3.72e-12 (59 s)
+02:22:22 Newton call 8 of at most 8
+  newton 0: |F| 5.34e-11 |dz| 6.53e-05 lam 1 dDelta -2.81e-13 Delta 2.050448469372008 piv 2.4e-05..2.0e+01  t 2986.6s
+03:13:10 state 8: |F| 4.73e-15 Delta 2.0504484693720082 (+1.01e-16); 2771 tilted steps, margin 1.373e-04, min(c-x) -2.599e-03, <c-x> 0.0188, end rel 3.30e-16 (61 s)
+03:13:10 nh309125h22w_D3.009125_M320: it_max, converged False, Delta 2.0504484693720082989631119622913758151377467114291, |F| 4.73e-15, 8 steps, 16996 s
+    16995.88 real    126252.29 user       243.73 sys
+          2915516416  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              431910  page reclaims
+                  31  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  31  voluntary context switches
+            40965983  involuntary context switches
+     975383775935998  instructions retired
+     410875689883890  cycles elapsed
+          1846561960  peak memory footprint
+end 2026-12-17 03:13:10
+job rc 1
