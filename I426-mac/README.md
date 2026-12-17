@@ -54,3 +54,10 @@ Results (2026-12-17).
   radii), with midpoints within 2.9e-10 of the summed radii. The forecast (1368-1388 inside) missed on the low side: over
   the whole path B's radii fall to 0.30 of the double run's (median; 0.23 in the worst block), against 0.51 and 0.47 on
   the pilot leg. Every entry of this B lies inside the double run's B.
+- a_c1mp_mut_eps.log, cmp_a_c1mp_mut_eps.{log,json}: #189's coefficient mutation (--eps=1e-5) with the same settings,
+  1440 steps in 8936 s, exit 0. It misses I184's X and B in 421 of 1482 components (X 37 of 38, B 384 of 1444; 887
+  inside), up to 3.9e+05 stored radii past X, so compare.py a --expect=miss passes (exit 0): the check can fail.
+- pilot/pilot_p128_o16_t1e-34.*: after the runs, the pilot leg at tol 1e-34: 46 steps in 283 s (1.7 times 1e-30's),
+  B's radii 0.97 of 1e-30's (median; 0.957-0.969 on the 12 entries not inside). Scaled from leg to path as #189's
+  settings -> 1e-30 scaled (exponents 1.5-2.1 on those entries), it forecasts all 1482 inside, B[5][15] at 0.98 of
+  I184's radius, in about 4.2 h (2450 steps); a rough forecast with a thin margin, not run (over the 3-hour limit).
