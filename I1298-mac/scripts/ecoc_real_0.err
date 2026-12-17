@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-ac5779182ff928d90/solver/proof/entire_cert_omega_check.py", line 763, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-ac5779182ff928d90/solver/proof/entire_cert_omega_check.py", line 742, in main
+    report("C1: ", res, H)
+    ~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-ac5779182ff928d90/solver/proof/entire_cert_omega_check.py", line 379, in report
+    print(f"      K(X): A in [{', '.join(outward(Kx[0]))}], w in [{', '.join(outward(Kx[1]))}]")
+                                         ~~~~~~~^^^^^^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-ac5779182ff928d90/solver/proof/entire_cert_omega_check.py", line 170, in outward
+    da = Decimal(a.numerator) / Decimal(a.denominator)
+         ~~~~~~~^^^^^^^^^^^^^
+TypeError: conversion from gmpy2.mpz to Decimal is not supported
+        2.16 real         1.02 user         0.03 sys
+            37715968  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                2605  page reclaims
+                  13  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  27  voluntary context switches
+                1526  involuntary context switches
+          7913207885  instructions retired
+          2126988569  cycles elapsed
+            25657800  peak memory footprint

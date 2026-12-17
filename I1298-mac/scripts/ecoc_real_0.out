@@ -1,0 +1,10 @@
+entire_cert_omega_check real; mpmath 1.3.0, iv.prec 320; python 3.14.7
+the rules, recomputed (floats, not rigorous)
+  PASS  R1: (H_sigma) radii / |s_m| equal the first code's radinfo to 2.0e-16 relative (largest 1.70e-11 of |s_m|)
+  PASS  R2: (H_T)'s r and b from the ratio fits (windows 6..21 and 12..21, three nodes): far end 1.4598+1.1113j, r 0.89 (stated 0.89), b 4.79 (stated 4.79); the m = 5 Prony points are not recomputed here
+  PASS  R3: (H_T)'s C = 2 max |g_k| Gamma(k + b) / r^k = 46.8 (stated 46.8; max at wf 0.99, k 4)
+  PASS  R4: the zero of the midpoint model by Newton, A 2.7192053253267, w 0.999999992526002, rounds to the stated centre (2.719205325327, 0.9999999925260)
+  PASS  R5: (H_omega)'s M by the rule: 4 x 0.026513 = 0.107 (stated 0.107)
+(H_T) tail at x_c 7.48e-8, its x-derivative 2.36e-7
+(H_omega) at the centre: |E| <= 9.87e-11, |dE/dw| <= 0.0132
+   C1: h 1e-4: |G(y)| <= 1.49e-7; J(X) entries 0.045649 +- 0.0015; 0.086769 +- 0.016; -0.085468 +- 0.0028; 0.12859 +- 0.017; margins 6.83e-5, 8.08e-5: CERTIFIED

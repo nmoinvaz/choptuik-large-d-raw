@@ -1,0 +1,49 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-ac5779182ff928d90/solver/proof/la.py", line 350, in multidouble
+    import multidouble as md
+ModuleNotFoundError: No module named 'multidouble'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/cn_dump.py", line 56, in <module>
+    cn.main()
+    ~~~~~~~^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-ac5779182ff928d90/check_numbers.py", line 5873, in main
+    groups = [(fn.__name__, fn()) for fn in CHECKS]
+                            ~~^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-ac5779182ff928d90/check_numbers.py", line 108, in run
+    return fn(*args, **kw)
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-ac5779182ff928d90/check_numbers.py", line 894, in f64_dinf_range
+    rows, ok = final_fit.limit_range(D, y, s)
+               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-ac5779182ff928d90/solver/final_fit.py", line 120, in limit_range
+    c, chi = weighted_series(f(D[m]), y[m], 1 / s[m], k)
+             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-ac5779182ff928d90/solver/final_fit.py", line 94, in weighted_series
+    c = la.lstsq(A * w[:, None], y * w, cov=False).x
+        ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-ac5779182ff928d90/solver/proof/la.py", line 431, in lstsq
+    md = multidouble()
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-ac5779182ff928d90/solver/proof/la.py", line 354, in multidouble
+    raise ImportError("la: the double-double path needs multidouble 6.7.0 (Python package, built with Rust): pip install -r "
+                      "requirements-dd.txt") from e
+ImportError: la: the double-double path needs multidouble 6.7.0 (Python package, built with Rust): pip install -r requirements-dd.txt
+       17.02 real         6.11 user         0.48 sys
+           150224896  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               14279  page reclaims
+                 594  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1135  voluntary context switches
+                6888  involuntary context switches
+         42928461784  instructions retired
+         12247916316  cycles elapsed
+           120308288  peak memory footprint
