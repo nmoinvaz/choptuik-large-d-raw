@@ -4,7 +4,7 @@
   `b3_outer_m1.py` and the certificate).
 - Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/354 (part 1, B3.7's Gevrey certificate).
 - Code: `solver/proof/review_354/` (`phi_prime.py`, `outer_rec.py`, `review.py`) of choptuik-large-d, branch
-  `wip/i354-gevrey`: commit c62393ee for `run_i354.sh`, 7729bddc for `run_i354_compare.sh`. Notes: `notes/P2_remaining.md` §8.
+  `wip/i354-gevrey`: commit c62393ee for `run_i354.sh`, 5a3dd419 for `run_i354_compare.sh`. Notes: `notes/P2_remaining.md` §8.
 
 | file | what it holds |
 |---|---|
