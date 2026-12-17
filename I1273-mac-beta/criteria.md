@@ -142,4 +142,19 @@ R_hi is primary, since its rows are not in doubt. R_all is a confirmation, and t
 
 ## Amendments
 
-None yet.
+Made 2026-12-17 03:05 UTC after planted runs of one and two data sets per plant, and before any form was fitted to a
+real row. The real rows have so far entered only the noise estimates: σ = 1.713×10⁻⁵ (rows 3.0135 ≤ D ≤ 3.2), and for
+the walk σ_w = 9.07×10⁻⁵ and ℓ_w = 2.08×10⁻⁴ in D.
+
+- **A1. The noise std of a PW or PW1 prediction includes p.** The Jacobian of the fit gains the column ∂y/∂p = y ln e,
+  and the sandwich runs over it. Planted PW with one data set gave "no pick (unstable PW)" in R_hi: with p held at its
+  best value, the std left out the term that dominates an extrapolation, and S read above 3 for the planted form
+  itself.
+- **A2. A row below D 3.0135 has the unit √(σ² + σ_w²) instead of σ,** in Q, in H and in the noise std of the
+  predictions (the sandwich takes each row's own variance). σ_w is estimated on each data set by the walk's noise
+  model above. The fits' weights are unchanged. With σ alone, every plant gave "no pick" in R_all, because the walk's
+  correlated scatter (5.3σ on the real walk, and so on the planted walk) put H above 3 for the planted form itself.
+- **A3. A second graded noise case, het,** since the real scatter is not uniform. Each row gets iid noise of its own
+  region's pseudo-residual σ on the real rows: D 3.0135–3.03 2.46×10⁻⁵, 3.03–3.05 3.35×10⁻⁶, above 3.05 1.82×10⁻⁵
+  (where the rows are sparse, this holds curvature as well as scatter), and the 58 walk rows 7.4×10⁻⁷, plus the
+  correlated walk noise below D 3.0135. The pass rule is the clean case's. The bias cases stay on the clean noise.
