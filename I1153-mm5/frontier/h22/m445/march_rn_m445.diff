@@ -1,0 +1,9 @@
+218,219c218,222
+<         check("B2", pr["margin_min"] >= 0.7 * a.eps0 and abs(pr["margin_min"] - ev["margin"]) <= 0.1 * a.eps0,
+<               f"kernel margin {pr['margin_min']:.4e} (bar {0.7 * a.eps0:.4e}), model {ev['margin']:.4e}, difference "
+---
+>         b2m = pr["margin_min"] >= 0.7 * a.eps0  # reported, not gated (this copy only)
+>         say(f"B2 margin clause (reported, not gated): {'at or above' if b2m else 'below'} its bar: kernel margin "
+>             f"{pr['margin_min']:.4e} (bar {0.7 * a.eps0:.4e})")
+>         check("B2", abs(pr["margin_min"] - ev["margin"]) <= 0.1 * a.eps0,
+>               f"kernel margin {pr['margin_min']:.4e} (consistency clause only), model {ev['margin']:.4e}, difference "

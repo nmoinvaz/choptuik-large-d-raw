@@ -2890,3 +2890,23 @@ Inputs: copy starts at W53-W58 had state 0 |F| 4.95e-2 to 5.07e-2 and took 3, 3,
 | walk check yes P 0.95, d6 inside 5e-11 P 0.97 | | yes, d6 +3.77e-12, Delta-Delta0 -2.949771e-9 | hit |
 | own-plan \|F\| gate 1e-20 not fired P 0.95 | | 1.489e-26 (stored 9.262e-27, ratio 1.000) | hit |
 My Newton count came from the copy starts' weak cuts at 1e-5 (W58: a cut of 1.4 with max|dz| 2.3). Those steps were large because the copy sits far from the solution in z; the built start's first step was small, and one call went through the quadratic regime. |F| alone did not tell the distance.
+
+### m445 (built starts for W61 and later; written 2026-12-17 07:20 UTC, before the restart of lane B; W61 copy run killed 07:2x in its first call)
+Lane B restarts W61 (D 3.009, point 62) through lane_b6.sh, whose build step now runs build_start_m445.sh (shim). Lane A's W62 (point 63) uses the same shim at W60's end.
+Points: W61 lane B (build points 60, 59, 58, 57); W63 (n 64) needs point 61 = W60, so lane B idles from W61's end until W60's end.
+| Row | forecast |
+|---|---|
+| W61 build wall (3 controls + build + gate) | 5 min (4 to 8) |
+| W61 build state 0 \|F\| | 1.3e-4 (3e-5 to 5e-4), P(<= 1e-3) 0.93 |
+| W61 model margin = kernel margin | 1.07e-4 (1.00e-4 to 1.15e-4); B1 below its bar P 0.99; B2's margin clause below its bar P 0.99 |
+| W61 gate passes (F, B2 consistency, KEEP) | P 0.90 |
+| W61 Newton calls | 1 (P 0.55), 2 (P 0.30), 3 or more (P 0.15) + chords |
+| W61 converged at tol 1e-26 | P 0.90 |
+| W61 wall | 3,500 s (3,000 to 7,500) |
+| W61 end | 08:35 (08:15 to 10:00) |
+| W61 walk check yes; d6 inside 5e-11 | P 0.93; P 0.95 (W59 d6 3.8e-12) |
+| own \|F\| gate 1e-20 not fired | P 0.95 |
+| W60 (copy, lane A) end of first run | 10:55 (10:15 to 11:30); P(it_max at 8 calls) 0.65 as before |
+| W62 (lane A, built) gate passes | P 0.90; wall 3,500 s (3,000 to 7,500); ends about 1.2 h after W60 |
+| W63 and W65 (lane B), W64 and W66 (lane A) | each about 1.2 h; W66 ends about 14:20 (13:30 to 16:00), set by W60's end at 11:00 |
+Idle: lane B waits about 2 h between W61's end and W60's end (W63's build needs point 61). Margin trend: about -7.4e-6 per point, so W66 (point 67) about 7e-5.
