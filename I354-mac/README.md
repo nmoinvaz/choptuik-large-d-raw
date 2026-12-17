@@ -44,3 +44,11 @@ and the arcs at two step sizes; `recon_m3.json` holds the reconstructed values y
 `cover_own.log` are (D3), the covering on the stored flags and on this review's verdicts. The controls, each exit 1:
 `K1_radius16.log` (disc (11, 0) with radius 16), `K2_sign.log` (the fast term's sign flipped, 0 of 12),
 `K3_cover_drop.log`, `K4_cover_gap.log`, `K5_cover_droprow0.log` and `K6_checkeq_coef.log`.
+
+After this review's numbers were committed (choptuik-large-d 41acdb20), `compare_m3.log` and `compare_m3.json` set them
+beside the stored rows disc by disc (D4; notes/P2_remaining.md §10.3). The diagnostics outside the protocol, from
+`diag_m3.py`: `diag_weights.log` (the certificate's weight rule on this review's Lipschitz matrices),
+`diag_infl.log` (eleven discs at inputs of 2β, β and 10⁻¹⁵), `diag_spread.log` and `spread_m3.json` (the first-order
+spread of y⁺ over X at all 183 discs, against the stored box radii), and `diag_shaped.log` (six discs on boxes shaped
+by that spread). `all_bmax.log` and `disc_m3_all_bmax.jsonl` rerun all 183 discs after the maxima of Λ and F₀ were made
+upper bounds (choptuik-large-d e929d681): the records are the same field for field.
