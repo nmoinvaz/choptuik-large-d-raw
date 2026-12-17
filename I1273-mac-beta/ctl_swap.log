@@ -1,0 +1,13 @@
+real rows: sigma 1.713e-05 (rows 3.0135 <= D <= 3.2), walk sigma_w 9.074e-05, ell_w 2.076e-04 in D
+het noise: D 3.0135-3.03 2.46e-05, D 3.03-3.05 3.35e-06, D 3.05-3.2 1.82e-05, walk 7.35e-07 and its correlated noise
+
+plant S1: c 0.168585 a -0.17792; y(3.005) 0.166464, y(3.001) 0.167637
+  clean hi : pick S1 20  [FAIL]
+  clean all: pick S1 20  [FAIL]
+
+plant LG: c 0.171999 a -0.17268; y(3.005) 0.166393, y(3.001) 0.167699
+  clean hi : pick LG 20  [FAIL]
+  clean all: pick LG 20  [FAIL]
+
+planted: FAIL
+exit 1
