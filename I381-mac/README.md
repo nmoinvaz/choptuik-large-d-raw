@@ -1,8 +1,9 @@
 # I381-mac: lemma 6a(5)'s B saved exactly by --save-B and reloaded bit for bit by --load-B
 
 Machine: the coordinator's MacBook Air (Apple M5, 10 cores, shared with other work; runs at nice 10, one process).
-Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/381. Code: choptuik-large-d branch proof/i381-exact-b at
-b0f02c77 (lemma6_jump_M.py). Versions: versions.txt.
+Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/381. Code: choptuik-large-d branch proof/i381-exact-b,
+b0f02c77 for the fresh run (lemma6a_M5_sub1e-18_phat), 053e50e2 for every other command (its save and load
+code is b0f02c77's). Versions: versions.txt.
 
 Inputs: I103-macm3/A_M2_6a_M5_sub1e-18.json (#103's Krawczyk sub-box 1e-18) with --x = its "p" (p5.txt), --rp=0.08
 --k=20, as #184 ran it; I184-macm3/B_M5_sub1e-18_phat.json (#184's B, the 7a36683 format, no lohner_order).
@@ -28,8 +29,8 @@ Results (all on this Mac, python-flint 0.9.0, FLINT 3.6.0; exits in exits.txt, l
   3. Met. B_M5_sub1e-18_phat_7a36683.json (to_7a36683.py) reloads with every radius larger, by up to 5.51e-9
      relative; its rho_6a is 6.849e-11 higher with the same radius, so compare_mem_load7a36683.log says "contains:
      False", exit 1, upper end on the safe side.
-  4. Met. reload_selftest.log exit 0 (760 planted balls identical; the 7a36683 decimals reload up to 5.586e-9 wider,
-     the arb strings up to 4.3 times); radbit, midulp, plain and decimal each exit 0 (caught).
+  4. Met. reload_selftest.log exit 0 (760 planted balls identical; the 7a36683 decimals reload up to 5.576e-9 wider,
+     the arb strings up to 8.4 times); radbit, midulp, plain and decimal each exit 0 (caught).
 Also: reload_check_*.log, the stored B files in their own format and as exact copies. The 7a36683 decimals of I103
 (#103), I104 (#104) and I184 (#184) reload every radius larger, by up to 5.453e-9, 5.257e-9 and 5.453e-9 relative; each
 exact copy gives back all 760 balls; with --mutate=plain (the bare constructor) 377 of I103's 760 radii come back
