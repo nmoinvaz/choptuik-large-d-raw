@@ -1,0 +1,15 @@
+  planted smooth                        : reads BETWEEN         (want SMOOTH         ): FAIL
+  planted flat                          : reads FLOOR           (want FLOOR          ): ok
+  planted hoelder 0.76                  : reads HOELDER         (want HOELDER        ): ok
+  planted differentiable, crossover 28  : reads DIFFERENTIABLE  (want DIFFERENTIABLE ): ok
+  planted between (e = 1.5)             : reads BETWEEN         (want BETWEEN        ): ok
+  planted between (flat then falling)   : reads BETWEEN         (want BETWEEN        ): ok
+  planted crossover: s* = 28 (want 28): ok
+  planted ulp flat, T = A                 : consistent = True (want True): ok
+  planted ulp flat, T = 1e-17             : consistent = False (want False): ok
+  planted ulp differentiable, T = A/4096  : consistent = True (want True): ok
+  planted ulp differentiable, T = A       : consistent = False (want False): ok
+  planted ulp hoelder, T = A 2^-8.36      : consistent = True (want True): ok
+  planted ulp hoelder, T = 1e-20          : consistent = False (want False): ok
+  planted smooth-block control: smooth block passes = True, a block 30x above S passes = False (want True, False): ok
+selftest: FAILED

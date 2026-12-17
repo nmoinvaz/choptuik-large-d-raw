@@ -1,0 +1,16 @@
+A(s) / h^2 per block (units 1e8; c_B from 2^-15 in the last column), then max|d2| over blocks of the largest entry's index
+  n6.a:  218.12260  421.78997  405.35204  403.95937  403.87093   c_B    1.24122   spread (max-min)/min over s = 28..40: 4.44e-02
+  n7.p:    0.47806    0.47844    0.47846    0.47847    0.47847   c_B    0.47194   spread (max-min)/min over s = 28..40: 5.73e-05
+  n6.c:    0.10012    0.10020    0.10021    0.10021    0.10021   c_B    0.09996   spread (max-min)/min over s = 28..40: 1.95e-05
+  n7.m:    0.00009    0.00009    0.00009    0.00009    0.00009   c_B    0.00009   spread (max-min)/min over s = 28..40: 2.57e-06
+  n7.c:    0.00063    0.00063    0.00063    0.00063    0.00063   c_B    0.00063   spread (max-min)/min over s = 28..40: 2.51e-06
+  n8.p:    0.00342    0.00342    0.00342    0.00342    0.00342   c_B    0.00342   spread (max-min)/min over s = 28..40: 1.57e-06
+  n8.c:    0.00013    0.00013    0.00013    0.00013    0.00013   c_B    0.00013   spread (max-min)/min over s = 28..40: 2.38e-07
+  n5.a:    0.00004    0.00004    0.00004    0.00004    0.00004   c_B    0.00004   spread (max-min)/min over s = 28..40: 6.95e-07
+n6.a second derivative of the rough part, A/h^2 - c_B: {24: '2.1688e+10', 28: '4.2055e+10', 32: '4.0411e+10', 36: '4.0272e+10', 40: '4.0263e+10'}
+n6.a ulp: T 8.1520e-18, A(40)/4096 8.1561e-18, T / pred 0.99950; pred - T 4.06e-21
+  n6.a: entries above 1% of the block max at s36: 75 of 320; ratio d2(40)*256/d2(36): min 0.9924 median 0.9999 max 1.0232
+  n7.p: entries above 1% of the block max at s36: 229 of 320; ratio d2(40)*256/d2(36): min 0.9927 median 1.0000 max 1.0027
+  n6.c: entries above 1% of the block max at s36: 184 of 320; ratio d2(40)*256/d2(36): min 0.9963 median 1.0000 max 1.0043
+  n7.m: entries above 1% of the block max at s36: 246 of 320; ratio d2(40)*256/d2(36): min 1.0000 median 1.0000 max 1.0000
+single-sinusoid model: (A24/A28)/256 = 0.5171 -> omega h24 = 2.719, omega = 4.562e+07, period 2 pi/omega = 1.377e-07, amplitude r''/omega^2 = 1.934e-05

@@ -1,0 +1,78 @@
+selftest first:
+  planted smooth                        : reads SMOOTH          (want SMOOTH         ): ok
+  planted flat                          : reads FLOOR           (want FLOOR          ): ok
+  planted hoelder 0.76                  : reads HOELDER         (want HOELDER        ): ok
+  planted differentiable, crossover 28  : reads DIFFERENTIABLE  (want DIFFERENTIABLE ): ok
+  planted between (e = 1.5)             : reads BETWEEN         (want BETWEEN        ): ok
+  planted between (flat then falling)   : reads BETWEEN         (want BETWEEN        ): ok
+  planted crossover: s* = 28 (want 28): ok
+  planted ulp flat, T = A                 : consistent = True (want True): ok
+  planted ulp flat, T = 1e-17             : consistent = False (want False): ok
+  planted ulp differentiable, T = A/4096  : consistent = True (want True): ok
+  planted ulp differentiable, T = A       : consistent = False (want False): ok
+  planted ulp hoelder, T = A 2^-8.36      : consistent = True (want True): ok
+  planted ulp hoelder, T = 1e-20          : consistent = False (want False): ok
+  planted smooth-block control: smooth block passes = True, a block 30x above S passes = False (want True, False): ok
+vectors: 11 new + k0: all finite, 29441 entries each: ok
+control 1 (pipeline): s40_1 equals m460's mut bit for bit: yes
+cross-check of the registered A20, c_B, Sigma_B to 1%: ok
+
+A_B(s) = max |d2|, S_B(s) = c_B h^2, ratio, resolvable (Sigma >= 10 S), present (A >= 3 S); e between s and s+4 (A ~ h^e)
+n6.a:
+  s 24: A  7.749e-05  S  4.410e-07  A/S       176  resolvable True  present True   e(24->28)   1.76
+  s 28: A  5.854e-07  S  1.723e-09  A/S       340  resolvable True  present True   e(28->32)   2.01
+  s 32: A  2.197e-09  S  6.729e-12  A/S       327  resolvable True  present True   e(32->36)   2.00
+  s 36: A  8.554e-12  S  2.628e-14  A/S       325  resolvable True  present True   e(36->40)   2.00
+  s 40: A  3.341e-14  S  1.027e-16  A/S       325  resolvable True  present True   e(40->44)       
+n7.p:
+  s 24: A  1.698e-07  S  1.677e-07  A/S      1.01  resolvable False present False  e(24->28)   2.00
+  s 28: A  6.640e-10  S  6.549e-10  A/S      1.01  resolvable True  present False  e(28->32)   2.00
+  s 32: A  2.594e-12  S  2.558e-12  A/S      1.01  resolvable True  present False  e(32->36)   2.00
+  s 36: A  1.013e-14  S  9.994e-15  A/S      1.01  resolvable True  present False  e(36->40)   2.00
+  s 40: A  3.958e-17  S  3.904e-17  A/S      1.01  resolvable True  present False  e(40->44)       
+n6.c:
+  s 24: A  3.557e-08  S  3.551e-08  A/S         1  resolvable False present False  e(24->28)   2.00
+  s 28: A  1.391e-10  S  1.387e-10  A/S         1  resolvable True  present False  e(28->32)   2.00
+  s 32: A  5.432e-13  S  5.419e-13  A/S         1  resolvable True  present False  e(32->36)   2.00
+  s 36: A  2.122e-15  S  2.117e-15  A/S         1  resolvable True  present False  e(36->40)   2.00
+  s 40: A  8.289e-18  S  8.269e-18  A/S         1  resolvable True  present False  e(40->44)       
+n7.m:
+  s 24: A  3.237e-11  S  3.213e-11  A/S      1.01  resolvable False present False  e(24->28)   2.00
+  s 28: A  1.264e-13  S  1.255e-13  A/S      1.01  resolvable False present False  e(28->32)   2.00
+  s 32: A  4.939e-16  S  4.903e-16  A/S      1.01  resolvable True  present False  e(32->36)   2.00
+  s 36: A  1.929e-18  S  1.915e-18  A/S      1.01  resolvable True  present False  e(36->40)   2.00
+  s 40: A  7.536e-21  S  7.482e-21  A/S      1.01  resolvable True  present False  e(40->44)       
+n7.c:
+  s 24: A  2.225e-10  S  2.222e-10  A/S         1  resolvable None  present False  e(24->28)   2.00
+  s 28: A  8.693e-13  S  8.682e-13  A/S         1  resolvable None  present False  e(28->32)   2.00
+  s 32: A  3.396e-15  S  3.391e-15  A/S         1  resolvable None  present False  e(32->36)   2.00
+  s 36: A  1.326e-17  S  1.325e-17  A/S         1  resolvable None  present False  e(36->40)   2.00
+  s 40: A  5.181e-20  S  5.175e-20  A/S         1  resolvable None  present False  e(40->44)       
+n8.p:
+  s 24: A  1.214e-09  S  1.214e-09  A/S         1  resolvable None  present False  e(24->28)   2.00
+  s 28: A  4.744e-12  S  4.744e-12  A/S         1  resolvable None  present False  e(28->32)   2.00
+  s 32: A  1.853e-14  S  1.853e-14  A/S         1  resolvable None  present False  e(32->36)   2.00
+  s 36: A  7.239e-17  S  7.239e-17  A/S         1  resolvable None  present False  e(36->40)   2.00
+  s 40: A  2.828e-19  S  2.828e-19  A/S         1  resolvable None  present False  e(40->44)       
+n8.c:
+  s 24: A  4.619e-11  S  4.618e-11  A/S         1  resolvable None  present False  e(24->28)   2.00
+  s 28: A  1.804e-13  S  1.804e-13  A/S         1  resolvable None  present False  e(28->32)   2.00
+  s 32: A  7.048e-16  S  7.047e-16  A/S         1  resolvable None  present False  e(32->36)   2.00
+  s 36: A  2.753e-18  S  2.753e-18  A/S         1  resolvable None  present False  e(36->40)   2.00
+  s 40: A  1.076e-20  S  1.075e-20  A/S         1  resolvable None  present False  e(40->44)       
+n5.a:
+  s 24: A  1.284e-11  S  1.284e-11  A/S         1  resolvable None  present False  e(24->28)   2.00
+  s 28: A  5.015e-14  S  5.015e-14  A/S         1  resolvable None  present False  e(28->32)   2.00
+  s 32: A  1.959e-16  S  1.959e-16  A/S         1  resolvable None  present False  e(32->36)   2.00
+  s 36: A  7.652e-19  S  7.652e-19  A/S         1  resolvable None  present False  e(36->40)   2.00
+  s 40: A  2.989e-21  S  2.989e-21  A/S         1  resolvable None  present False  e(40->44)       
+
+control 2 (smooth blocks read A/S in [0.4, 2.5] where S >= 1e-22): n7.c ok, n8.p ok, n8.c ok, n5.a ok
+
+classes (rule on the last two intervals) and the ulp statistic T = max |F(u51) - 2^-11 F(s40_1)|:
+  n6.a: DIFFERENTIABLE e(32->36)  2.00 e(36->40)  2.00; s* = 28, period about 2 pi 2^-28 = 2.34e-08; T 8.152e-18 (smooth Su 2.51e-20, A(40) 3.341e-14); ulp consistent with the class: True
+  n7.p: SMOOTH         e(32->36)  2.00 e(36->40)  2.00; s* = 28; T 9.658e-21 (smooth Su 9.53e-21, A(40) 3.958e-17); ulp consistent with the class: True
+  n6.c: SMOOTH         e(32->36)  2.00 e(36->40)  2.00; s* = 28; T 2.023e-21 (smooth Su 2.02e-21, A(40) 8.289e-18); ulp consistent with the class: True
+  n7.m: SMOOTH         e(32->36)  2.00 e(36->40)  2.00; s* = 32; T 1.839e-24 (smooth Su 1.83e-24, A(40) 7.536e-21); ulp consistent with the class: True
+
+READING: blocks disagree (n6.a DIFFERENTIABLE, n7.p SMOOTH)

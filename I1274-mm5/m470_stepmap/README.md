@@ -92,3 +92,51 @@ A class is a description of A(h) at this point, not a proof of its cause; the ca
 | per evaluation | 48 s (40..65) | 0.65 |
 | wall, 11 evaluations | 9 min (7..13) | 0.65 |
 | user cpu (all), max RSS | 800 s (600..1,000), 0.55 GB (0.45..0.70) | 0.65 |
+
+## Results (2026-12-17 16:27 UTC; all 11 evaluations done 16:23:57 UTC, exit 0; no code of the walk was changed)
+
+Run: `run70.sh`, `eval.log` (16:15:39 to 16:23:57, 45 s per evaluation, 46.3 s real, 71.8 user-s, 0.555 GB RSS each), `chk_<name>.log`, `evals.jsonl`; the reader is `stepmap.py report`
+(`report_stepmap.out`, `stepmap_results.json`), its selftest `selftest.out` and mutations `mut_*.out`. Vectors stay in the scratch folder (29,441 entries each).
+
+Controls: (1) s40_1 equals m460's `mut` bit for bit: yes. (2) smooth blocks n7.c, n8.p, n8.c, n5.a: A/S = 1.000 to 1.001 at all five steps (A/h^2 constant to 2.5e-6 or better): passes.
+(3) selftest: all planted cases read as planted, and each of the five mutations (`noscale`, `nopresent`, `flatband`, `noctl2`, `noul`) fails it (exit 5). (4) 11 finite vectors; the A20, c_B, Sigma_B cross-check to 1%: ok.
+
+**Answer by the registered rule: blocks disagree.** n6.a reads DIFFERENTIABLE; n7.p, n6.c and n7.m read SMOOTH. Nothing reads FLOOR or HOELDER.
+
+| block | A(24) | A(28) | A(32) | A(36) | A(40) | e 24..28 | e 28..32 | e 32..36 | e 36..40 | A/S at 40 | class | T (ulp) | expected T |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| n6.a | 7.749e-5 | 5.854e-7 | 2.197e-9 | 8.554e-12 | 3.341e-14 | 1.76 | 2.01 | 2.00 | 2.00 | 325 | DIFFERENTIABLE | 8.152e-18 | A(40)/4096 = 8.156e-18 |
+| n7.p | 1.698e-7 | 6.640e-10 | 2.594e-12 | 1.013e-14 | 3.958e-17 | 2.00 | 2.00 | 2.00 | 2.00 | 1.01 | SMOOTH | 9.658e-21 | Su = 9.53e-21 |
+| n6.c | 3.557e-8 | 1.391e-10 | 5.432e-13 | 2.122e-15 | 8.289e-18 | 2.00 | 2.00 | 2.00 | 2.00 | 1.00 | SMOOTH | 2.023e-21 | Su = 2.02e-21 |
+| n7.m | 3.237e-11 | 1.264e-13 | 4.939e-16 | 1.929e-18 | 7.536e-21 | 2.00 | 2.00 | 2.00 | 2.00 | 1.01 | SMOOTH | 1.839e-24 | Su = 1.83e-24 |
+
+What this says, in the registered terms:
+
+- n6.a: the second difference is flat at the m462 saturation at 2^-24 (A(24) = 7.75e-5 = 0.99 Sigma) and falls as h^2 from 2^-28 to 2^-40 (e = 2.00 on both last intervals; 2.01 and 1.76 before). Registered scale: s* = 28, period about 2 pi 2^-28 = 2.3e-8.
+  It is neither flat to a floor nor a power below 2 (Hoelder). The ulp statistic T agrees with the h^2 law (T / (A(40)/4096) = 0.9995 post hoc), so F(D) of n6.a is smooth between 2^-28 and one ulp.
+- Flat to the ulp = rounding is not read in any block: no block has a flat A. Whatever noise the evaluation adds to d2 of n6.a at 2^-40 is below 2.2e-4 x A(40) = 7e-18 (the change of A/h^2 from 2^-36 to 2^-40, post hoc), against 8e-5 for the rough part at 2^-20.
+- n7.p, n6.c, n7.m: A/h^2 is constant to 5.7e-5, 2.0e-5 and 2.6e-6 from 2^-28 to 2^-40, so no rough part is seen at 2^-24 and below, where a saturated one would give A/S of 49, 34 and 150 at 2^-28 (resolvable there).
+  Their rough part at the m462 steps (2^-20 and up) does not reach down to 2^-24: its scale is longer than that of n6.a, or it is not saturated at 2^-20.
+
+Post hoc (not registered; `posthoc.py`, `posthoc.out`; stored vectors only):
+
+- n6.a: A/h^2 = 4.04e10 at s = 36 and 40 (c_B from 2^-15 is 1.24e8, so the rough part's second derivative is 325 times the smooth one). It is 4.22e10 at s = 28 and 2.18e10 at 24, a roll-off.
+- A single sinusoid with the same roll-off (A24/A28 = 132 against 256) has omega h24 = 2.72, omega 4.6e7, period 1.4e-7, amplitude 1.9e-5 (model-dependent; the registered 2.3e-8 is a cruder cut). The scale of the structure in D is therefore between 2e-8 and 1.4e-7, one to two decades below the m462 steps (9.5e-7 to 7.6e-6). That is why d6 at those steps reads white along D and independent of the step.
+- n7.p and n6.c: A/h^2 is 1.4% and 0.25% above c_B (4.785e7 against 4.719e7; 1.0021e7 against 0.9996e7). If that excess is the rough part's own curvature, their scale is about 2e-7 and 4e-7 (sqrt(Sigma / excess)); not tested.
+- Per entry, d2(40) x 256 / d2(36) has median 1.0000 in all four blocks (n6.a 0.992 to 1.023 over the 75 entries above 1% of the block maximum; n7.m exactly 1.0000). No entry is flat or Hoelder. The 2% scatter of a few n6.a entries is not explained.
+
+### Forecast scored
+
+| quantity | forecast | observed | verdict |
+|---|---|---|---|
+| pipeline control | yes (0.90) | identical | hit |
+| smooth-block control | yes (0.85) | A/S 1.000 to 1.001 | hit |
+| all finite, exit 0 | yes (0.75) | yes | hit |
+| class of n6.a | DIFFERENTIABLE 0.35 (modal) | DIFFERENTIABLE | hit |
+| n7.p has n6.a's class | yes (0.65) | SMOOTH | **miss** |
+| A(24), n6.a | 2e-6 .. 8e-5, median 1.5e-5 | 7.749e-5 | inside, at the top; the median was 5x low |
+| A(40), n6.a | below 1e-11 (0.45) | 3.341e-14 | hit |
+| T, n6.a | below 1e-15 (0.35) | 8.152e-18 | hit |
+| per evaluation | 48 s (40..65) | 45 s (46.3 real) | hit |
+| wall | 9 min (7..13) | 8 min 18 s | hit |
+| user cpu, max RSS | 800 s (600..1,000), 0.55 GB (0.45..0.70) | 793 s user + sys, 0.555 GB | hit |
