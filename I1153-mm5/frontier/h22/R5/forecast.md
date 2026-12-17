@@ -60,3 +60,28 @@ W66r rows replaced by the above (the earlier rows stay in the table and are scor
 | Delta_replanned - Delta_kept | 4.6e-22 (8e-23 to 3e-21), 1.6e-3 x start \|F\| |
 | \|dDelta\| <= 1e-20 (bar c) | P 0.97 |
 | all of a to e pass | P 0.75 |
+
+## W65r scored (11:36:29 UTC; W66r started 11:34:21, its call 1 began 11:35:41)
+
+W65r: pilot 76721, 10:55:09 to 11:34:12, rc 0. Rows are scored against the table of 10:24 and its update of 10:50 (a row with two forecasts has two verdicts).
+
+| Row | Forecast | Read | Verdict |
+|---|---|---|---|
+| valley steps | 2,771 -> 4,052 (4,000 to 4,110) | 2,771 -> 4,052, own plan 4,052 | HIT, exact |
+| total steps | 7,312 | json seg_steps 7,312 (6,031 before) | HIT |
+| replan time | 22 s | 24 s | HIT |
+| start \|F\| | 8.62e-20 | 8.62e-20 | HIT |
+| Newton calls, chords | 1, 0 | 1, 0 (steps_taken 1, chord_rows 0) | HIT |
+| call 1 | 3,250 s (2,850 to 3,800), update 2,200 s (1,950 to 2,700) | 2,244 s (10:56:26 to 11:33:50), one pilot, the load of W66's point check over its first 3 min | first MISS (low), update HIT |
+| wall | 3,350 s, update 2,300 s (2,050 to 2,800) | 2,343 s | first MISS, update HIT |
+| end time | update 11:37 (11:25 to 12:05) | 11:34:12 | HIT (first forecast of the end at 12:12: MISS) |
+| final \|F\| | 1e-27 (no range) | 1.38e-28 | within a decade; no range was given |
+| Delta_r - Delta_kept | 1.4e-22 (2e-23 to 1e-21) | 6.057e-23 (7.0e-4 x start \|F\|; R4 1.5e-3) | HIT |
+| bar c (<= 1e-20) | P 0.97 | pass, control (neighbour) 5.169e-4 fails as it must | HIT |
+| own \|F\| after the re-solve | 1e-27 = stored = final (P 0.7) | own 3.410e-28, stored 1.380e-28, final 1.380e-28; all three equal at the level, own/stored 2.5 | HIT on the level, not equal to 3 digits as in R4 |
+| gate 1e-20 | pass | 3.41e-28 | HIT |
+| walk check | within the bar | d6 +1.645e-11 (as the kept run: the replan moves Delta by 6e-23) | HIT |
+| all of a to e pass | P 0.8 | yes | HIT |
+
+Disclosure: bars b, c, e (6 s) and the point check of W65r (2 min, 4 threads, nice 10) ran at 11:34:27 to 11:36:08, during W66r's replan (11:34:23 to 11:35:41) and the first 27 s of its call 1; its call seconds may carry that.
+W66r rows (valley 4,236, start |F| 2.86e-19, 25 s) already match the update of 10:59.
