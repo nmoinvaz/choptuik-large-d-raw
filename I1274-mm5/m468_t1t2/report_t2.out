@@ -1,0 +1,34 @@
+  planted kt 48 = smooth   : q 0.00e+00, R21(48) None, reads remainder (want remainder): ok
+  planted kt 48 = same     : q 1.00e+00, R21(48) 1.027071124017881, reads unchanged (want unchanged): ok
+  planted kt 48 = tenth    : q 1.00e-01, R21(48) 1.0282201614704374, reads between   (want between): ok
+  planted kt 48 = lowrough : q 8.31e-05, R21(48) 1.2625707185474797, reads between   (want between): ok
+  planted control: the j = 0 vector + 1e-3 at one entry: d6 rises x188: ok
+vectors: 2 x (41 line vectors + ctl), all finite, 29441 entries each: ok
+pipeline: max abs F(z66; D66) at kt 48 = 1.6507e-27 (kt 36: 2.745e-28); bit-identical to kt 36's j = 0 vector: no
+kt 36 n6.a d6 s=1 max 9.7297e-04 (m462 9.730e-04), 2-norm 2.4040e-03 (2.404e-03): ok
+
+d6 per block, centre j = 0 (max norm), kt 36 | kt 48, q = kt48/kt36 at s = 1, R21 = d6(s=2)/d6(s=1)
+block     kt36 s=1   kt36 s=2   kt36 s=4 |   kt48 s=1   kt48 s=2   kt48 s=4 |     q s=1     q s=2     q s=4 |  R21 36  R21 48  R42 48
+n6.a     9.730e-04  6.231e-04  5.532e-04 |  9.730e-04  6.231e-04  5.532e-04 |  1.00e+00  1.00e+00  1.00e+00 |    0.64    0.64   0.888
+n6.c     5.765e-08  5.760e-08  7.857e-08 |  5.765e-08  5.760e-08  7.857e-08 |  1.00e+00  1.00e+00  1.00e+00 |   0.999   0.999    1.36
+n7.p     3.949e-07  3.862e-07  2.083e-07 |  3.949e-07  3.862e-07  2.083e-07 |  1.00e+00  1.00e+00  1.00e+00 |   0.978   0.978   0.539
+n7.m     9.137e-13  2.312e-13  9.668e-13 |  9.137e-13  2.312e-13  9.668e-13 |  1.00e+00  1.00e+00  1.00e+00 |   0.253   0.253    4.18
+n7.c     1.585e-17  1.014e-15  6.491e-14 |  1.585e-17  1.014e-15  6.491e-14 |  1.00e+00  1.00e+00  1.00e+00 |      64      64      64   (largest other)
+n8.p     1.157e-18  7.403e-17  4.738e-15 |  1.157e-18  7.403e-17  4.738e-15 |  1.00e+00  1.00e+00  1.00e+00 |      64      64      64
+n8.c     1.075e-19  6.877e-18  4.402e-16 |  1.075e-19  6.877e-18  4.402e-16 |  1.00e+00  1.00e+00  1.00e+00 |      64      64      64
+whole vector max norm, kt 48: 9.730e-04 6.231e-04 5.532e-04
+
+primary reading (registered rule: remainder / unchanged / between):
+  n6.a: d6 kt36 9.730e-04, kt48 9.730e-04, q 1.000e+00, R21 kt36 0.64, kt48 0.64
+  n6.c: d6 kt36 5.765e-08, kt48 5.765e-08, q 1.000e+00, R21 kt36 0.999, kt48 0.999
+  n7.p: d6 kt36 3.949e-07, kt48 3.949e-07, q 1.000e+00, R21 kt36 0.978, kt48 0.978
+  READING: unchanged
+control (kt 48): whole-vector d6 at j = 0 rises x1.05 with ctl's vector (need >= 10): FAILED; the entry ('n5.a', 29): x1.41e+19
+
+supplementary: R_j = F36_j - F48_j, max norm per block
+block    |F36| j=0  |F48| j=0    |R| j=0  |R| j=-20  |R| j=+20 |F36| j=+20 |      d6(R)    d6(F36)    d6(F48)
+n6.a     1.892e-28  1.460e-28  4.321e-29  2.717e-29  1.373e-27   3.078e-01 |  2.105e-27  9.730e-04  9.730e-04
+n6.c     7.303e-30  7.993e-30  3.310e-30  3.618e-30  5.559e-30   5.972e-02 |  1.129e-28  5.765e-08  5.765e-08
+n7.p     1.392e-29  1.492e-29  3.957e-30  5.596e-30  9.794e-28   1.792e-01 |  1.345e-28  3.949e-07  3.949e-07
+n7.m     7.126e-32  7.126e-32  1.541e-32  1.656e-32  1.008e-30   1.529e-04 |  5.177e-31  9.137e-13  9.137e-13
+n7.c     1.106e-30  1.180e-30  6.964e-31  6.040e-31  4.838e-31   2.904e-03 |  1.597e-29  1.585e-17  1.585e-17

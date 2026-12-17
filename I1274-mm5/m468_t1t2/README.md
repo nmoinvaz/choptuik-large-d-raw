@@ -161,3 +161,88 @@ No code of the solver changed. Forecast scoring of this row at the end.
 Observation made after the pilot, so post hoc: R(z66; D66) = F36 - F48 = at most 1.9e-27 at j = 0, where the rough part of F at the neighbours is
 3e-5 per evaluation. That is the registered consistency arithmetic's case (|R36(D66)| below 1e-20): if the rough part were the kt 36 remainder,
 it would have to grow by at least 1e15 within 3 steps of 2^-20 in D. T2's R_j at j = +-1 is the direct test. The primary reading is not changed by this.
+
+## Post-hoc observations while T2 runs (15:29 UTC; none changes a registered rule)
+
+1. R_j = F36_j - F48_j (rj_first.out, first evaluations): max|R| is 1.65e-27 at j = 0 and +-1, and 2.0e-27 at ctl, at every j so far, while
+   |F| is 1.56e-2 at j = +-1 and the rough part is 3e-5 per entry. The kt 36 remainder is 1e-22 of the rough part: candidate 1 does not make it.
+   This is the registered consistency arithmetic's case, now measured at j = +-1 and not inferred from j = 0.
+2. T2's unchanged reading does not separate rounding from other kt-independent causes: the first 36 orders of each step are computed by
+   the same operations in the same order at kt 36 and kt 48, so their rounding is bit for bit shared. This was stated as "3 (or any cause independent of kt)".
+3. m460's stored `mut` vector (z66, kt 36, D = D66 + 2^-40) lies 8.4e-10 off the smooth line F(D66) + slope 2^-40 (t2_mut40.py, t2_mut40.out;
+   slope from j = +-1), against 3e-5 per entry at 2^-20 and a slope-noise bound of 1.4e-11. So the rough part is not the full 3e-5 at
+   ulp-scale spacing (as dd rounding noise would be), and it is not zero at 9e-13. Single point: one D, one z. If the rough part were a sinusoid of
+   amplitude 3e-5, 8.4e-10 at 9.1e-13 would mean a period of about 2e-7 in D (0.2 j; aliased at 2^-20). Not a measurement of a period.
+
+## T2 result (2026-12-17 16:09 UTC; code t2.py, output report_t2.out, t2_results.json, selftest and mutations t2_selftest.out, t2_mut_*.out; supplementary rj_all.py, rj_all.out)
+
+**Exit code 4: the registered control failed, so by the rule written above the registered reading says nothing.** The printed reading is "unchanged"; it is void.
+
+| item | value |
+|---|---|
+| evaluations | 42 at kt 48 (the pilot's k0, ctl, 40 line vectors), all finite, 29,441 entries each; kt 36 vectors are m462's, bit-identical reproduction of k0 checked in the pilot |
+| d6 of n6.a, n6.c, n7.p, n7.m, n7.c, n8.p, n8.c, strides 1, 2, 4, max norm | kt 48 equals kt 36 to the 4 digits printed in every block and stride (q = 1.000) |
+| R21 kt 36 / kt 48 | n6.a 0.64 / 0.64, n6.c 0.999 / 0.999, n7.p 0.978 / 0.978 |
+| control (registered, whole-vector max-norm d6 must rise 10x with ctl) | rises 1.05x: FAILS. m462's report.out has the same line, 1.05x on the same ctl vector (kt 48 base 9.7297e-4) |
+| entry-level control (not the registered one) | the entry (n5.a, 29) of the largest increment rises x1.4e19 (its base d6 is at the floor): the code sees a planted increment where the rough part is not |
+
+Why the registered control fails. ctl's largest increment in F is 8e-6, so 20 times that, 1.6e-4, enters d6, which is below the rough part's 9.7e-4 that
+dominates the whole-vector max norm. The control cannot fire at a level below the signal it is meant to bracket. m462's report.out showed this on the same
+vector before I registered "as m462's" and forecast that it passes (0.80): that forecast was a miss, made without reading m462's control line.
+
+Supplementary R_j = F36_j - F48_j (registered as supplementary, not a function of the control; rj_all.out):
+
+| block | max over 42 vectors of \|R\| | d6(R) at j = 0 | d6(F36) at j = 0 |
+|---|---|---|---|
+| n6.a | 1.4e-27 | 2.1e-27 | 9.73e-4 |
+| n6.c | 5.6e-30 | 1.1e-28 | 5.77e-8 |
+| n7.p | 9.8e-28 | 1.3e-28 | 3.95e-7 |
+| n7.m | 1.0e-30 | 5.2e-31 | 9.14e-13 |
+
+Max |R| over every entry of every vector is 2.0e-27 (at ctl). |F48(z66; D66)| = 1.65e-27 against 2.7e-28 at kt 36. Reading by the supplementary rule: the kt 36
+remainder is at most 2e-27 at all 41 values of D and at ctl, 22 orders below the rough part (d6 9.7e-4, about 1e-5 per entry), so **candidate 1 does not make
+the rough part**. The registered consistency arithmetic needed a growth of R by 1e15 within 3 steps; R is at most 2e-27 at every j.
+This statement uses R itself, which can fail (it resolves 1.7e-27: R is nonzero, kt reached the solver; the kt 48 evaluations took 64 s against 36 to 56 s at kt 36,
+as 48 against 36 orders predicts), and it needs no control on d6. It does not say the truncation of kt 48 itself is small beyond orders 36..47 (those terms are at most 2e-27, and a
+convergent series does not turn up after that; not proven here).
+
+What T2 does not do (stated in the registration, repeated). The first 36 orders of each step are computed by the same operations in the same order at both kt, so their
+rounding is bit for bit shared and drops out of R. T2 therefore cannot tell dd rounding (candidate 3), 1/W0 or 1/V0 at step starts (2), Tilt::covers (4) or n1 (5) apart.
+It excludes only the truncation.
+
+Answer to t5's question on the walk's Delta. Candidate 1 cannot make a Delta jitter of 2e-13. R5's replan cut the valley step by about 1.5x and moved Delta by 6e-23 and 8e-22;
+a remainder falling as 1.5^37 = 3.3e6 puts at most about 1e-21 into Delta. T2's R is at most 2e-27 in F, so even through a Jacobian-inverse gain of 1e6 it moves Delta by at most 2e-21.
+The remainder is now measured and does not reach the rough part in F either, so it explains neither the rough F nor the Delta scatter. Whatever makes Delta jitter at 2e-13 is another cause:
+(2), (3), (4) or (5), or something outside the F path (the Newton step, the replan's own consistency, the stored states).
+
+Post hoc, from stored data only (t2_mut40.out, rj_all.out, m460's report; not registered). The rough part's amplitude as a function of the D step:
+
+| step in D | quantity | value |
+|---|---|---|
+| 9.1e-13 (2^-40, m460 mut) | max entry of F(mut) - [F(D66) + slope 2^-40], n6.a (slope from m462 j = +-1) | 8.4e-10 (smooth change 1.5e-8; slope-noise bound 1.4e-11) |
+| 9.5e-7 (2^-20) | d6 max, n6.a, m462 | 9.7e-4 |
+| 1.9e-6 (2^-19) | d6 max | 6.2e-4 |
+| 3.8e-6 (2^-18) | d6 max (m462 s = 4; m460 series d 5.5e-4) | 5.5e-4 |
+| 7.6e-6 (2^-17) | d6 max (m460 series e) | 9.0e-4 |
+
+The roughness is saturated (no step dependence, ratios 0.64 to 1.6 where a smooth F gives 64) from 1e-6 to 8e-6, and is a few 1e4 times smaller at 9e-13. So its decorrelation
+length in D lies between 1e-12 and 1e-6. That is not dd rounding noise as white at the ulp (it would be the same size at 9e-13), and not smooth. One point at the small end: it fixes no
+exponent and does not separate a continuous nowhere-smooth function from a fast oscillation (an amplitude of about 3e-5 with a period of about 2e-7 in D would give 8.4e-10 at 9.1e-13, and would look white at 2^-20).
+T1's reading of no resolvable period is consistent with both. A scan of F at D66 + k 2^-s for s = 24, 28, 32, 36, 40 and one ulp (about 7 evaluations at kt 36, about 6 min) would map it; it is a new evaluation and is not run (asked in the report).
+
+## Forecast scored (T1 and T2)
+
+| quantity | forecast | outcome | score |
+|---|---|---|---|
+| T1 n6.a class, z66 | W 0.40 | W | hit |
+| T1 n6.c and n7.p have n6.a's class | yes 0.70 | yes | hit |
+| T1 z65r n6.a has z66's class | yes 0.70 | yes | hit |
+| T1 n6.a rho(1) | -0.9 .. -0.3, 0.65 | -0.83 | hit |
+| T1 same-sign fraction n6.a | 0.10 .. 0.40, 0.60 | 0.156 | hit |
+| T2 all 42 finite, exit 0 | yes 0.85 | all finite, exit 4 | MISS (control) |
+| T2 per evaluation | 80 s (60..110) | mean 64 s (59..73) | hit |
+| T2 wall, 42 evaluations | 56 min (42..80) | 43.9 min (main run, 41 evaluations) | hit |
+| T2 user cpu, max RSS | 5,400 s (4,200..7,000), 0.7 GB (0.5..1.0) | 4,255 s (42 evaluations), 0.565 GB | hit (cpu at the low edge) |
+| T2 \|F48(z66; D66)\| max | below 1e-26 0.40 | 1.65e-27 | hit |
+| T2 primary reading | unchanged 0.50 | unchanged, void by the control | hit as printed, void by the rule |
+| T2 control passes | 0.80 | fails, as m462's did | MISS |
