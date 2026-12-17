@@ -1,0 +1,35 @@
+review of lemma S(3), lemma 6b0(3) (#354); mutation: coef; iv.prec 256
+(P0) rhs against inner_np.Inner.rhs: 4.79e-02; series at xi0 = 0.1 e^(3 i pi/8) against series_at (its truncation 53): 2.95e-03; bar 1e-12: FAIL
+(P1) centre: 0 coefficients below the structural orders fail (worst 4.52e-59 of scale, bar 1e-45), first nonzero orders {'p': 53, 'v': 53, 'c': 52}; box: 0 do not contain 0: PASS
+     largest |P_52|: 4.5869e+97; widths over the box at order 52: 6.487e+97
+(P2) lemma S on D, R+ = 0.01, U0 = sqrt2/R+, k = 20, N = 53, a_eff = 0.253553, plain, over x^ +- 1e-6
+     lemma S: ok True, contraction <= 0.851886 (at eta = 0: 0.851866), forcing F <= 1.3330e+36
+  ball rho = 1.7998e+37: F + Lambda rho = 1.6665e+37 < rho: True; |eta| <= 1.800e-03 at |z| = R (p, v, c)
+  weights (norm max w_i ||eta_i||, scaled to min 1): 32.0840, 88.0221, 88.0221, 32.0840, 1.0000, 2.9683, 2.9683, 1.0000, 332.7466, 245.4705, 373.8798, 245.4705, 332.7466
+  largest entries (unweighted): v+3<-p+3 4.733, v-3<-p-3 4.733, v+1<-p+1 1.368, v-1<-p-1 1.368, v+1<-p+3 0.8457, v-1<-p-3 0.8457
+(P2) PASS
+(P3) old sector lemma: rays |arg xi - 3pi/8| <= 0.2, |xi| <= 0.1, diag, a = min -cos(arg z)/2 = 0.187964, over x^ +- 1e-6
+     k = 20: ok True, contraction <= 0.622164 (at eta = 0: 0.622161), forcing F <= 6.4975e+35
+  ball rho = 3.4393e+36: F + Lambda rho = 2.7896e+36 < rho: True; |eta| <= 3.439e-04 at |z| = R (p, v, c)
+  weights (norm max w_i ||eta_i||, scaled to min 1): 22.9978, 25.9195, 25.9195, 22.9978, 1.0000, 1.1514, 1.1514, 1.0000, 165.4376, 91.0732, 91.4923, 91.0732, 165.4376
+  largest entries (unweighted): v+3<-p+3 5.97, v-3<-p-3 5.97, v+1<-p+1 1.716, v-1<-p-1 1.716, v+1<-p+3 1.056, v-1<-p-3 1.056
+     k = 30: ok True, contraction <= 0.415926 (at eta = 0: 0.415925), forcing F <= 6.4975e+55
+  ball rho = 2.2249e+56: F + Lambda rho = 1.5751e+56 < rho: True; |eta| <= 2.225e-04 at |z| = R (p, v, c)
+  weights (norm max w_i ||eta_i||, scaled to min 1): 23.0293, 25.9001, 25.9001, 23.0293, 1.0000, 1.1493, 1.1493, 1.0000, 162.8204, 89.5804, 89.8798, 89.5804, 162.8204
+  largest entries (unweighted): v+3<-p+3 3.986, v-3<-p-3 3.986, v+1<-p+1 1.148, v-1<-p-1 1.148, v+1<-p+3 0.7074, v-1<-p-3 0.7074
+     k = 40: ok True, contraction <= 0.312390 (at eta = 0: 0.312389), forcing F <= 6.4975e+75
+  ball rho = 1.8899e+76: F + Lambda rho = 1.2401e+76 < rho: True; |eta| <= 1.890e-04 at |z| = R (p, v, c)
+  weights (norm max w_i ||eta_i||, scaled to min 1): 23.0456, 25.8902, 25.8902, 23.0456, 1.0000, 1.1482, 1.1482, 1.0000, 161.5047, 88.8305, 89.0695, 88.8305, 161.5047
+  largest entries (unweighted): v+3<-p+3 2.992, v-3<-p-3 2.992, v+1<-p+1 0.8624, v-1<-p-1 0.8624, v+1<-p+3 0.5319, v-1<-p-3 0.5319
+(P3) PASS
+(P4) D = {r e^(i th): 0 <= th < 3pi/4, r <= R+ sin(th + pi/4)} (random points disagreeing: 0); radius in xi (R+ sin 2d)^(1/2) = [0.0624033927, 0.0624033927]; real reach (R+/sqrt2)^(1/2) = [0.0840896415, 0.0840896415]; 1/(R+ sin 2d) = 256.793246; min radius by subdivision 3.894183e-03
+     REPORT: quoted real reach 0.0841 (real_xi_doc) lies above (R+/sqrt2)^(1/2) = 0.0840896415 by 1.04e-05
+     REPORT: quoted real reach 0.08409 (real_xi_log) lies above (R+/sqrt2)^(1/2) = 0.0840896415 by 3.58e-07
+(P4) PASS
+(P5) lemma S, 4 points of D: largest actual / majorant per group: p_v 1.0000, p_cq 0.8998, c_lin 0.8506, v_A 0.5894, v_B 0.5710, v_lab 0.6565, v_lp 0.6565, v_wq 0.5938, v_cep 0.4008
+(P5) old sector lemma k = 20, 4 points: p_v 1.0000, p_cq 0.9981, c_lin 0.9941, v_A 0.3684, v_B 0.3442, v_lp 0.3696, v_wq 0.3810, v_cep 0.3163
+(P5) old sector lemma k = 30, 4 points: p_v 1.0000, p_cq 0.9981, c_lin 0.9939, v_A 0.4818, v_B 0.4408, v_lp 0.4843, v_wq 0.4909, v_cep 0.4010
+(P5) old sector lemma k = 40, 4 points: p_v 1.0000, p_cq 0.9981, c_lin 0.9939, v_A 0.5656, v_B 0.5121, v_lp 0.5689, v_wq 0.5721, v_cep 0.4658
+(P5b) groups against the derivative of the right-hand side: 1.54e-09 (bar 1e-06)
+(P5) PASS; (P5b) PASS
+REVIEW FAIL: P0 (29.5 s)

@@ -1,0 +1,21 @@
+review of lemma S(3), lemma 6b0(3) (#354); mutation: sector; iv.prec 256
+(P0) rhs against inner_np.Inner.rhs: 6.84e-16; series at xi0 = 0.1 e^(3 i pi/8) against series_at (its truncation 53): 2.01e-17; bar 1e-12: PASS
+(P1) centre: 0 coefficients below the structural orders fail (worst 1.91e-48 of scale, bar 1e-45), first nonzero orders {'p': 53, 'v': 53, 'c': 52}; box: 0 do not contain 0: PASS
+     largest |P_52|: 1.5359e+97; widths over the box at order 52: 2.172e+97
+(P2) lemma S on D, R+ = 0.01, U0 = sqrt2/R+, k = 20, N = 53, a_eff = 0.253553, plain, over x^ +- 1e-6
+     lemma S: ok True, contraction <= 0.824320 (at eta = 0: 0.824315), forcing F <= 4.4125e+35
+  ball rho = 5.0232e+36: F + Lambda rho = 4.5820e+36 < rho: True; |eta| <= 5.023e-04 at |z| = R (p, v, c)
+  weights (norm max w_i ||eta_i||, scaled to min 1): 31.0332, 81.9380, 81.9380, 31.0332, 1.0000, 2.8461, 2.8461, 1.0000, 314.3353, 229.5691, 346.1273, 229.5691, 314.3353
+  largest entries (unweighted): v+3<-p+3 4.441, v-3<-p-3 4.441, v+1<-p+1 1.319, v-1<-p-1 1.319, v+1<-p+3 0.8319, v-1<-p-3 0.8319
+(P2) PASS
+(P3) old sector lemma refused: kernel rate a = [-0.05717557293307695122683473751530957650356184460749171467778910037880348896138236, -0.05717557293307695122683473751530957650356184460749171467778910037880348896138236] <= 0 on the sector: no bound
+(P3) FAIL
+(P4) D = {r e^(i th): 0 <= th < 3pi/4, r <= R+ sin(th + pi/4)} (random points disagreeing: 0); radius in xi (R+ sin 2d)^(1/2) = [0.0885057574, 0.0885057574]; real reach (R+/sqrt2)^(1/2) = [0.0840896415, 0.0840896415]; 1/(R+ sin 2d) = 127.660621; min radius by subdivision 7.071068e-03
+     REPORT: quoted real reach 0.0841 (real_xi_doc) lies above (R+/sqrt2)^(1/2) = 0.0840896415 by 1.04e-05
+     REPORT: quoted real reach 0.08409 (real_xi_log) lies above (R+/sqrt2)^(1/2) = 0.0840896415 by 3.58e-07
+     FAIL: subdivision: the radius of D falls below R+ sin 2d
+(P4) FAIL
+(P5) lemma S, 4 points of D: largest actual / majorant per group: p_v 1.0000, p_cq 0.9048, c_lin 0.8554, v_A 0.5928, v_B 0.5746, v_lab 0.6565, v_lp 0.6565, v_wq 0.5972, v_cep 0.4121
+(P5b) groups against the derivative of the right-hand side: 1.17e-09 (bar 1e-06)
+(P5) PASS; (P5b) PASS
+REVIEW FAIL: P3, P4 (14.0 s)

@@ -1,0 +1,39 @@
+review of lemma S(3), lemma 6b0(3) (#354); mutation: drop; iv.prec 256
+(P0) rhs against inner_np.Inner.rhs: 6.84e-16; series at xi0 = 0.1 e^(3 i pi/8) against series_at (its truncation 53): 2.01e-17; bar 1e-12: PASS
+(P1) centre: 0 coefficients below the structural orders fail (worst 1.91e-48 of scale, bar 1e-45), first nonzero orders {'p': 53, 'v': 53, 'c': 52}; box: 0 do not contain 0: PASS
+     largest |P_52|: 1.5359e+97; widths over the box at order 52: 2.172e+97
+(P2) lemma S on D, R+ = 0.01, U0 = sqrt2/R+, k = 20, N = 53, a_eff = 0.253553, plain, over x^ +- 1e-6
+     lemma S: ok True, contraction <= 0.799083 (at eta = 0: 0.799078), forcing F <= 4.9310e+35
+  ball rho = 4.9084e+36: F + Lambda rho = 4.4153e+36 < rho: True; |eta| <= 4.908e-04 at |z| = R (p, v, c)
+  weights (norm max w_i ||eta_i||, scaled to min 1): 30.0956, 89.4809, 89.4809, 30.0956, 1.0000, 3.2411, 3.2411, 1.0000, 296.6163, 223.0669, 357.5763, 223.0669, 296.6163
+  largest entries (unweighted): v+3<-p+3 3.824, v-3<-p-3 3.824, v+1<-p+1 0.7006, v-1<-p-1 0.7006, v+3<-v+3 0.6381, v-3<-v-3 0.6381
+(P2) PASS
+(P3) old sector lemma: rays |arg xi - 3pi/8| <= 0.2, |xi| <= 0.1, diag, a = min -cos(arg z)/2 = 0.187964, over x^ +- 1e-6
+     k = 20: ok True, contraction <= 0.563153 (at eta = 0: 0.563152), forcing F <= 2.1508e+35
+  ball rho = 9.8471e+35: F + Lambda rho = 7.6963e+35 < rho: True; |eta| <= 9.847e-05 at |z| = R (p, v, c)
+  weights (norm max w_i ||eta_i||, scaled to min 1): 20.8127, 25.7502, 25.7502, 20.8127, 1.0000, 1.2706, 1.2706, 1.0000, 138.1840, 78.8496, 82.6209, 78.8496, 138.1840
+  largest entries (unweighted): v+3<-p+3 4.833, v-3<-p-3 4.833, v+1<-p+1 0.8841, v-1<-p-1 0.8841, v+1<-p+3 0.5949, v-1<-p-3 0.5949
+     k = 30: ok True, contraction <= 0.376360 (at eta = 0: 0.376360), forcing F <= 2.1508e+55
+  ball rho = 6.8977e+55: F + Lambda rho = 4.7469e+55 < rho: True; |eta| <= 6.898e-05 at |z| = R (p, v, c)
+  weights (norm max w_i ||eta_i||, scaled to min 1): 20.8349, 25.7233, 25.7233, 20.8349, 1.0000, 1.2684, 1.2684, 1.0000, 135.9530, 77.5282, 81.1298, 77.5282, 135.9530
+  largest entries (unweighted): v+3<-p+3 3.225, v-3<-p-3 3.225, v+1<-p+1 0.5903, v-1<-p-1 0.5903, v+1<-p+3 0.3979, v-1<-p-3 0.3979
+     k = 40: ok True, contraction <= 0.282628 (at eta = 0: 0.282628), forcing F <= 2.1508e+75
+  ball rho = 5.9965e+75: F + Lambda rho = 3.8456e+75 < rho: True; |eta| <= 5.996e-05 at |z| = R (p, v, c)
+  weights (norm max w_i ||eta_i||, scaled to min 1): 20.8463, 25.7095, 25.7095, 20.8463, 1.0000, 1.2673, 1.2673, 1.0000, 134.8319, 76.8645, 80.3807, 76.8645, 134.8319
+  largest entries (unweighted): v+3<-p+3 2.42, v-3<-p-3 2.42, v+1<-p+1 0.443, v-1<-p-1 0.443, v+1<-p+3 0.299, v-1<-p-3 0.299
+(P3) PASS
+(P4) D = {r e^(i th): 0 <= th < 3pi/4, r <= R+ sin(th + pi/4)} (random points disagreeing: 0); radius in xi (R+ sin 2d)^(1/2) = [0.0624033927, 0.0624033927]; real reach (R+/sqrt2)^(1/2) = [0.0840896415, 0.0840896415]; 1/(R+ sin 2d) = 256.793246; min radius by subdivision 3.894183e-03
+     REPORT: quoted real reach 0.0841 (real_xi_doc) lies above (R+/sqrt2)^(1/2) = 0.0840896415 by 1.04e-05
+     REPORT: quoted real reach 0.08409 (real_xi_log) lies above (R+/sqrt2)^(1/2) = 0.0840896415 by 3.58e-07
+(P4) PASS
+(P5) lemma S, 4 points of D: largest actual / majorant per group: p_v 1.0000, p_cq 0.9048, c_lin 0.8554, v_A 0.5928, v_B 0.5746, v_lab 0.6565, v_lp 0.6565, v_wq 0.5972, v_cep inf
+     over the bar: {'v_cep': (('v', -3), ('p', -3), (0.007063996744053611+0.00706399674405361j))}
+(P5) old sector lemma k = 20, 4 points: p_v 1.0000, p_cq 0.9986, c_lin 0.9953, v_A 0.3679, v_B 0.3490, v_lp 0.3696, v_wq 0.3806, v_cep inf
+     over the bar: {'v_cep': (('v', -3), ('p', -3), (-0.0037555219605681007+0.009257221764854223j))}
+(P5) old sector lemma k = 30, 4 points: p_v 1.0000, p_cq 0.9986, c_lin 0.9952, v_A 0.4813, v_B 0.4473, v_lp 0.4843, v_wq 0.4904, v_cep inf
+     over the bar: {'v_cep': (('v', -3), ('p', -3), (-0.0037555219605681007+0.009257221764854223j))}
+(P5) old sector lemma k = 40, 4 points: p_v 1.0000, p_cq 0.9986, c_lin 0.9952, v_A 0.5650, v_B 0.5199, v_lp 0.5689, v_wq 0.5715, v_cep inf
+     over the bar: {'v_cep': (('v', -3), ('p', -3), (-0.0037555219605681007+0.009257221764854223j))}
+(P5b) groups against the derivative of the right-hand side: 1.17e-09 (bar 1e-06)
+(P5) FAIL; (P5b) PASS
+REVIEW FAIL: P5 (19.8 s)

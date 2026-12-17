@@ -20,3 +20,8 @@
 | `compare_mutate_widen_centre1.05.log` | control of (T4): both ends moved out by 10⁻⁴ on the configuration where (T4) passes; exit 1 |
 | `compare_exit_codes.txt` | the two exit codes of `compare.py` |
 | `first_run/` | the first run (commit 66c23bf7): (C4) failed on lc ρ 1.05 because G_k(1), zero by the gauge, has no relative difference (0 against 10⁻⁹⁴); the metric was changed in c62393ee |
+
+`sector_m3/`: part 2a of #354, lemma S(3) and lemma 6b₀(3) reviewed by a second implementation in mpmath intervals
+(`solver/proof/review_354/sector_m3/`, branch `wip/i354-sector-m3`, code at 265640aa; notes `notes/P2_remaining.md` §9).
+`run_sector_m3.sh` runs `review.py --scan` (exit 0) and its five controls `--mutate=coef|drop|rp|sector|series` (each
+exit 1); `exit_codes.txt` has the six exit codes, and each run has its `.log` and `.json`.
