@@ -132,3 +132,18 @@ cpu and memory at 00:57:56: this job 979% cpu (cputime over etime), rss 3.11 GB,
 Factor seconds, jobs 2 to 4: 44,003 (W13), 35,092 (W21), 41,960 (W37); job 4's was the whole way beside another job's step or factor.
 
 Revised after the line (written 00:58 UTC): the iterations (3 to 4 steps, then the compare step) run beside job 5's factor; job 3's took 903 s for 3 steps (129 s each) and 416 s for the compare. The run ends about 01:20 UTC (01:10 to 02:00). lam about 8.9592 (8.9582 to 8.9604) and gamma 0.111617 as forecast; iterations 3 or 4 (P 3: 0.5); peak RSS 3.3 GB (3.12 GB so far, the iterations add the solves); exit 0.
+
+## Scored: DONE (read 2026-12-17 01:26 UTC; run.log, `run`, /usr/bin/time block; the chain unit ended 01:26:06 UTC)
+
+| quantity | forecast (00:58 revision) | actual | verdict |
+|---|---|---|---|
+| end of the run | 01:20 UTC (01:10 to 02:00) | 01:26:06 (run clock 60,524 s) | in range, 6 min after the point |
+| lam | 8.9592 (8.9582 to 8.9604) | 8.959281288211527892375129 | hit, 8e-5 above the point; sigma 8.9593 was 7.1e-6 above lam |
+| gamma = 1/lam | 0.111617 (0.111602 to 0.111632) | 0.1116160959602622627765391 | hit, 1e-6 below the point |
+| iterations to tol 1e-15 | 3 or 4 (P 3: 0.5) | 3 (corrections 5.568e-06, 7.982e-13, 4.398e-18) | hit |
+| seconds per iteration | 500 to 650 shared | 473.0, 484.1, 557.8 | the first two 5% and 3% under the range, the third in it |
+| max abs M(lam)x / max abs x | 1e-24 (1e-25 to 1e-23) | 6.649e-24 | in range, 6.6 times the point |
+| lam(after) - lam(before Newton), compare step | magnitude 3e-23 (1e-25 to 1e-20) | +2.218e-20 (gamma -2.763e-22), 143.7 s | MISSED above the range by 2.2 times, 740 times the point; the Newton steps at 1.189e-27 left lam(before) 2.2e-20 from the series' fixed point |
+| max resident set | 3.3 GB | 3,271,984 kB (cgroup peak 3.1 G) | hit |
+| exit code | 0 | 0 | hit |
+| wall | | 16:48:44 (the chain with its checks 16:49:50), 959% cpu, user 580,556 s | |

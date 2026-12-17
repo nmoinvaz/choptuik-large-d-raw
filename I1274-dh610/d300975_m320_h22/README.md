@@ -33,3 +33,7 @@ The step-2 limit stays 1e-26. If |F| after step 2 is above 1e-26 and step 2 cut 
 ## Start and checks
 
 The chain, gate and stamps units started 2026-12-16 08:36:16 UTC, after the second job `d3105_m320_h22` had ended (07:50:14, DONE reported 08:36). The checks read plain 3.587e-27, stored 3.264e-27, control 3.048e-04 (checks.log); rule.py: go at 08:37:22, and the main run started then. Scored: forecast.md.
+
+## Result (2026-12-17 01:26 UTC, main exit 0)
+
+lam 8.959281288211527892375129, gamma 0.1116160959602622627765391 (3 steps from sigma 8.9593, which was 7.1e-6 above lam; corrections 5.568e-06, 7.982e-13, 4.398e-18; residual max|M(lam) x| / max|x| 6.649e-24); compare step lam(after) - lam(before) +2.218e-20 (gamma -2.763e-22). Factor of M(sigma): pivots 2.50e-05 to 4.55e+03, 41,960 s of run time, printed 00:57:36 UTC 17 Dec beside job 5's factor. Newton steps: |F| 3.264e-27 -> 8.491e-28 -> 1.189e-27 (7,405 s and 9,449 s), both passed the gate. Wall 16:48:44 (run clock 60,524 s), peak 3.27 GB (3,271,984 kB), unit ended 01:26:06 UTC. The records are in `run`. Scored forecast: forecast.md. Raw commit: see the push after this edit.
