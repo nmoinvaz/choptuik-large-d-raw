@@ -136,3 +136,16 @@ Revised after call 2 (written 09:37 UTC): call 3 beside W44 at 3.5 h (3.0 to 4.5
 | peak RSS | 2.6 GB (2.1 to 3.5) | rss 3,237 MB at the end of call 3 (2,100 MB at call 2) | in range, near the top; the peak is read at the end |
 
 Revised after call 3 (written 13:07 UTC): the cut of 7.2 per call does not reach the floor rule soon, so the run probably ends at it_max (8 calls in all, P 0.6; fewer P 0.4). Call 4 beside W44 (3.47 h): ends 16:35 (15:30 to 18:30). W44's factor line about 17:45. Call 5 starts 16:35, 1.2 h beside, then alone: ends 19:00 (17:30 to 22:00). Calls 6, 7, 8 alone at 2.0 h (1.4 to 3.0): 21:00, 23:00, 01:00 18 Dec. End of the solve at it_max 01:00 18 Dec (19:00 17 Dec to 05:00 18 Dec). Point check and spectrum 02:10 18 Dec (20:00 17 Dec to 06:30). End |F| 5e-10 (1e-11 to 2e-8), last |dDelta| 1e-12 (1e-14 to 1e-9). Cap, 30 h from 06:03 (12:03 on 18 Dec), P(hit) 0.08.
+
+## Scored: B384 call 4 (read 2026-12-17 16:38 UTC; log "16:38:47 state 4: |F| 2.22e-12 Delta 2.0509531383259771 (+1.96e-16) ... (91 s)", jsonl it 4)
+
+| quantity | forecast (revised 13:07) | actual | verdict |
+|---|---|---|---|
+| call 4 time beside W44's factor | 3.5 h (3.0 to 4.5 as call 3) | t 12,720 s = 3.53 h, t_jac 12,394 s | hit |
+| call 4 ends | 16:35 (15:30 to 18:30) | 16:38:47 | hit, 4 min late |
+| \|F\| after call 4 | end 5e-10 (1e-11 to 2e-8) at it_max | 5.060e-08 -> 2.225e-12, cut 22,700, lam 1.0, max abs dz 3.77e-06 (dz_full 9.04e-06), 10 junk directions removed (sigma 2.0e-07 to 2.6e-06) | MISSED below the range: the junk step took out 10 directions this call (none in calls 1 to 3) and the cut jumped from 7.2 to 22,700 |
+| dDelta | last 1e-12 (1e-14 to 1e-9) | -4.342e-11 | not the last call yet |
+| Delta(384) - Delta(320) | -2.1e-6 (-1e-6 to -4e-6) | -7.6037e-06 (Delta 2.0509531383259773), unchanged to 4e-11 since call 3 | MISSED, as at call 3 |
+| peak RSS | 2.6 GB (2.1 to 3.5) | rss 3,336 MB at the end of call 4 | in range, near the top |
+
+Revised after call 4 (written 16:41 UTC): max abs dz 3.8e-06 is above 1e-12, so the pilot goes on to call 5 (it started 16:38:47). Call 5 beside W44 until its end about 17:55 (1.2 h, a third of a call), then alone at 2.0 h (1.4 to 3.0): ends 19:10 (17:50 to 22:00). |F| after call 5 1e-13 (1e-15 to 2e-12); the run ends there if the cut is under 10 (floor) or max abs dz is under 1e-12 (P 0.4). Otherwise call 6 ends 21:10. Calls in all 5 (P 0.4), 6 (P 0.4), 7 or more (P 0.2). End of the solve 21:10 17 Dec (19:10 17 Dec to 01:00 18 Dec); point check and spectrum 22:15 (20:15 17 Dec to 03:00 18 Dec). End |F| 1e-13 (1e-15 to 2e-12), last |dDelta| 1e-12 (1e-14 to 1e-10). Cap (12:03 on 18 Dec) P(hit) 0.02.
