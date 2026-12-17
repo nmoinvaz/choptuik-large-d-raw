@@ -1,0 +1,43 @@
+F fitted (free intercept): |F_1| ratio to the tuned profile's - 1 +1.080e-05
+refit: 55 states, D 20.0437 .. 200, kmax 6; max residual 1.20e-06, cond 6.51e+04; against np.linalg.lstsq's fit max |da|/max|a| 2.4e-10
+  A1 14.51906  A2 -31.6625  K1_3 -6.24659e-01-4.97036e+00i  K2_3 +5.32545e+00-1.12832e+01i
+
+== R(Omega) = rms(Omega_sol - Omega_cf)/rms(Omega_sol), Delta(n) series (state Delta in brackets); L = 2.81e-4 (199/(D - 1))^3.02
+  D 245.6366 (fields_D245.6366_S.npz): L 1.506e-04; exact profile (floor) 1.540e-04; profile error 1.26e-05
+    K1K2 (B1)              R 1.5149e-04 (1.5156e-04)  R/L  1.006
+    K1, K2 dropped (C1)    R 4.5243e-04 (4.5288e-04)  R/L  3.004
+    F alone                R 3.9756e-02 (3.9755e-02)  R/L 263.931
+    K2 x -1                R 8.7388e-04 (8.7434e-04)  R/L  5.802
+  D 245.6366 (fields_D245.6366_A.npz): L 1.506e-04; exact profile (floor) 1.539e-04; profile error 1.19e-05
+    K1K2 (B1)              R 1.5138e-04 (1.5145e-04)  R/L  1.005
+    K1, K2 dropped (C1)    R 4.5238e-04 (4.5283e-04)  R/L  3.003
+    F alone                R 3.9756e-02 (3.9755e-02)  R/L 263.931
+    K2 x -1                R 8.7385e-04 (8.7431e-04)  R/L  5.801
+  D 263.0000 (fields_D263.0000_S.npz): L 1.225e-04; exact profile (floor) 1.255e-04; profile error 1.06e-05
+    K1K2 (B1)              R 1.2350e-04 (1.2355e-04)  R/L  1.009
+    K1, K2 dropped (C1)    R 3.9276e-04 (3.9310e-04)  R/L  3.207
+    F alone                R 3.7230e-02 (3.7230e-02)  R/L 304.033
+    K2 x -1                R 7.6246e-04 (7.6280e-04)  R/L  6.226
+  D 263.5987 (fields_D263.5987_A.npz): L 1.216e-04; exact profile (floor) 1.246e-04; profile error 1.00e-05
+    K1K2 (B1)              R 1.2255e-04 (1.2260e-04)  R/L  1.008
+    K1, K2 dropped (C1)    R 3.9014e-04 (3.9048e-04)  R/L  3.208
+    F alone                R 3.7149e-02 (3.7149e-02)  R/L 305.473
+    K2 x -1                R 7.5822e-04 (7.5856e-04)  R/L  6.235
+
+== verdicts
+   B1 D 245.6366: L/2 <= R <= 2L                                       1.006  PASS
+   B1-seed D 245.6366: R <= 2L                                         1.006  PASS
+   C1 D 245.6366: K2 dropped misses, R > 2L                            3.004  PASS
+   B1 D 245.6366: L/2 <= R <= 2L                                       1.005  PASS
+   B1-seed D 245.6366: R <= 2L                                         1.005  PASS
+   C1 D 245.6366: K2 dropped misses, R > 2L                            3.003  PASS
+   B1 D 263.0000: L/2 <= R <= 2L                                       1.009  PASS
+   B1-seed D 263.0000: R <= 2L                                         1.009  PASS
+   C1 D 263.0000: K2 dropped misses, R > 2L                            3.207  PASS
+   B1 D 263.5987: L/2 <= R <= 2L                                       1.008  PASS
+   B1-seed D 263.5987: R <= 2L                                         1.008  PASS
+   C1 D 263.5987: K2 dropped misses, R > 2L                            3.208  PASS
+wrote /Users/nathan/Source/raw-i1092/I1092-mac/b1/K_dmax200_Ffit.json
+wrote /Users/nathan/Source/raw-i1092/I1092-mac/b1/predict_Ffit.json
+
+PASS

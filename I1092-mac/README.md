@@ -62,3 +62,19 @@ Delta):
 
 A control or a P criterion that fires on real data stops the work until the cause is known; no threshold is changed
 after this file is pushed.
+
+## Runs (UTC 2026-12-17)
+
+- `p1/`: P1 at D 250 and 1000 and its two controls (`exits.txt`; under `--mutate`, 0 means the control fired). PASS,
+  both controls fire.
+- `fields/`: the test states' fields (`nnlo_seed.py extract`). Form A's horizon series in u diverges at all four test
+  states (the first run's overflow, kept in `extract.log`'s history), so x >= 0.7 comes from form S's own horizon
+  series (form-A states with a and a_h dropped, Moebius a = 8, ks 1.5 n + 20). Continuity at x = 0.7: 2e-17 to 4e-17,
+  1.2e-12 for the held chain state at D 263.5987.
+- `p2/`: P2 (planted refit and prediction). PASS.
+- `b1/`: B1 and C1 (`predict.log`), the refit's K (`K_dmax200.json`), and the same with F fitted too
+  (`*_Ffit.*`, information).
+- `b2/`, first run (this commit): the seeds at D 250, 300, 400, 1000, 2000 and D 2000 on nodes ending at 0.7
+  (`seed_D2000_x07.*`). At D 2000 the horizon series at x = 0.7 does not converge for any seed (horizon block 1.6 to
+  8.7, against 5e-8 on the state's last node 0.703559), so that layout is replaced in the second run by alternative (b)
+  in the state's layout. `start.npz` of the ladder is the held solve's solution (kfreeze 13), not the jump's guess.

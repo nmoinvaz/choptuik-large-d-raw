@@ -1,0 +1,9 @@
+release_ls_h31_D250.0000.npz: D 250.0, M 32; the state's max|F| 4.12e-25 (double-double), 1.62e-14 (rounded to float64)
+  delta 0: phase move -0.370000 (planted -0.37); max|F| 2.283e-01; dist max 2.006e+00 (p1 3.3e-16, c0 2.2e-16, m_h 3.49e-16), Delta 0.0e+00
+  delta 1e-06: phase move -0.370000 (planted -0.37); max|F| 2.288e-01; dist max 2.006e+00 (p1 3.3e-16, c0 2.2e-16, m_h 1.00e-06), Delta 0.0e+00
+== P1 verdicts (mutation pm)
+   P1 delta 0: every group's dist <= 1e-12               2.006e+00  FAIL
+   P1 delta 0: max|F| <= 10 x the float64 state's        1.409e+13  FAIL
+   P1 delta: p, m, m_h dist = planted within 2%          6.675e+06  FAIL
+   P1 delta: max|F| >= 100 x delta 0's                   1.002e+00  FAIL
+mutation pm: the control fires (exit 0)
