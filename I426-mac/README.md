@@ -1,0 +1,45 @@
+# I426-mac: lemma 6a(5)'s B at p^ by a multiprecision C^1 CAPD run, against I184's B
+
+Machine: mac (Apple M5, macOS 27.0.1), one process at nice 10. Issue:
+https://github.com/nmoinvaz/choptuik-large-d/issues/426. Code: solver/proof/review_189/ (capd_m5.cpp mode c1mp,
+compare.py) on branch wip/i426-capd-mp. CAPD 6.1.0 at commit 37057e5899bccaa6cd5701057b7e6ea5e232ef8b, the build of #189
+(~/.cache/capd_check/CAPD, -DCAPD_ENABLE_MULTIPRECISION=ON -DCAPD_INTERVAL_TYPE=NATIVE), MPFR 4.2.2, GMP 6.3.0
+(Homebrew), Apple clang 21.0.0; compare.py under Python 3.14.5 (standard library only). The note is
+proof/A_lemmas_M.md section 4.4.
+
+Contents.
+
+- inputs/: start6a_I184_phat.txt and path6a.txt, byte copies of I189-mac/inputs/ (sha256 c2e66a3d17e803a4... and
+  16111b96a0ce52e6...): the hull of y and sigma(y) at xi1 = 0.3 from I103-macm3/A_M2_6a_M5_sub1e-18.json with w over
+  p^ +- 1e-18, as I184 ran, and the real path 0.3 -> 0.067. path_pilot.txt is the pilot leg 0.3 -> 0.29.
+- pilot/: capd_m5 on the pilot leg, named by settings (double = mode c1; pNNN = c1mp at NNN bits, oNN = Taylor order,
+  t = tolerance). pilot_p128_o12_t1e-30 was stopped at s = 0.30 by hand (no final stop). scripts/pent.py compares the
+  radii of two pilot logs; scripts/fc.py is the forecast (the double run's B radii scaled by the pilot's ratios).
+- scripts/a_c1mp.sh: the full run and its comparison; MUT=eps runs the coefficient mutation.
+- exits.txt: each run's exit status and wall time.
+
+Protocol (written before the full run; the same text is in the note).
+
+- Run: capd_m5 c1mp at 128 bits, order 16, tol 1e-30, from inputs/start6a_I184_phat.txt along inputs/path6a.txt, with
+  a 4-hour cap on wall time.
+- Comparison: compare.py a --expect=inside against I184-macm3/B_M5_sub1e-18_phat.json, exactly, in rationals: the 38
+  real components of X and the four real enclosures of each of the 361 complex entries of B, 1482 in all.
+- Acceptance (#426): all 1482 inside, and #189's coefficient mutation (--eps=1e-5), run with the same settings, misses
+  I184's X or B in some component (compare.py a --expect=miss, exit 0).
+- Forecast: 2.5 h per run (about 1460 steps at 6.2 s). The double run of #189 (I189-mac/a_clean_I184.log) has 928 of
+  1482 inside; its 554 misses are radii (midpoints within 9e-4 stored radii of I184's, radius up to 4.47 times).
+  Scaling each of its B radii by the pilot's ratio (p128_o16_t1e-30 against double_o20_t1e-17) puts 1388 inside
+  (1368 with the median ratio 0.51), so the acceptance is expected to fail.
+
+Pilot (leg 0.3 -> 0.29).
+
+| run | steps | time | B's largest radius | radius / double's, worst block (median) |
+|---|---|---|---|---|
+| double_o20_t1e-17 (#189's settings) | 3 | 5 s | 1.570e-10 | 1 |
+| p128_o20_t1e-17 | 3 | 34 s | 1.578e-10 | 1.00 |
+| p128_o24_t1e-30 | 7 | 102 s | 8.50e-11 | 0.61 |
+| p160_o24_t1e-40 | 16 | 210 s | 6.43e-11 | 0.49 |
+| p128_o16_t1e-30 | 27 | 167 s | 5.97e-11 | 0.47 |
+
+The worst block is rows D+-5, S+-5 against columns D+-1, S+-1, C_0 (80 real entries), where the double run is furthest
+outside. Precision alone leaves B's radii as they are (median ratio 0.9998 at #189's settings); smaller steps narrow it.
