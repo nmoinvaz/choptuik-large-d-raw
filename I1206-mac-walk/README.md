@@ -5,7 +5,8 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1206. python-flint 0.9.0, FL
 
 Code: branch `formula/i1206-walk-score` of the code repository (from main 6e079bc2): `hp/formula_cut_score.py` writes
 `hp/data/formula_cut_score.csv`, and `hp/plot_formula_cut_score.py` draws `hp/data/formula_cut_score.svg`. The tables
-are main 6e079bc2's. The script reads two raw files, `I1206-dh610/step1/tilted_points_a7.csv` (P's tilted rows) and
+are main 6e079bc2's. The script is commit f106e9db of that branch; `logs/score.out` and the controls ran its first
+version (6f9872726, since squashed into it), whose scoring lines are the same, and the CSV is byte for byte the same. The script reads two raw files, `I1206-dh610/step1/tilted_points_a7.csv` (P's tilted rows) and
 `I1206-dh610/a10/real/real_P.json` (A10's solve values at D 3.020 to 3.030), from `--raw`.
 
 - `criteria.md`: the scoring rule, pushed at f0bd37eac (2026-12-17 01:33:46 UTC) before P was evaluated at any new row.
