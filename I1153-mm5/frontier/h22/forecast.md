@@ -2940,3 +2940,31 @@ Lane A's W60 walk check waits for points 60 to 55 (all done).
 | walk check yes; d6 inside 5e-11 | P 0.93; P 0.95 | yes, d6 -5.65e-12 | yes, d6 +1.57e-12 | hit |
 | own-plan \|F\| gate 1e-20 not fired | P 0.95 | 1.558e-25 (stored 1.700e-27, ratio 1.000) | 2.610e-26 (stored 8.145e-27, ratio 1.000) | hit |
 Three built starts in a row (W59, W60, W61) took one Newton call; after it |F| was 3.7e-9, 9.0e-9, 4.9e-9 and chords took 8, 9, 10 steps. The copy starts of W57 and W58 took 7 calls each. The central end times were 13 to 17 min late; the walls sit at the low end of my ranges.
+
+## W62 and W63 scored, W64 and W65 forecast (written 09:23:00 UTC; W64/W65 builds had passed their controls and were building, no main run started)
+
+Scored (W62 = point 63 lane A, W63 = point 64 lane B; the m445 row said "gate passes P 0.90; wall 3,500 s"):
+
+| row | forecast | actual | |
+|---|---|---|---|
+| gate passes | P 0.90 | both pass (state 0 \|F\| 1.79e-4, 3.05e-4) | hit |
+| Newton calls | 1 | 1 (7.51e-9 and 2.95e-8 at call 1's end) | hit |
+| wall | 3,500 s | 3,155 s and 3,175 s | hit (below the point value) |
+| walk check | yes, d6 < 5e-11 | d6 +7.80e-12 and +1.30e-12 | hit |
+| point_check own-plan \|F\| | < 1e-20 | 8.10e-25 and 6.43e-23 | hit |
+
+W64 (point 65, lane A) and W65 (point 66, lane B), both built starts:
+
+| row | forecast | range |
+|---|---|---|
+| build state 0 \|F\| W64, W65 | 3e-4 each | 1.5e-4 to 8e-4; P(gate 1e-3 passes) 0.85 each |
+| B1/B2 margin (reported) W64, W65 | 8.18e-5, 7.38e-5 (7.95e-6 per point) | 8.1e-5 to 8.3e-5; 7.3e-5 to 7.5e-5 |
+| Newton calls | 1 + 10 to 12 chords | 1 call P 0.85, 2 calls P 0.15 |
+| wall | 3,200 s | 3,000 to 3,600 s |
+| end time | 10:18 UTC | 10:10 to 10:40 |
+| walk check | yes, \|d6\| < 1e-11 | P 0.85; bar 5e-11 P 0.97 |
+| point_check own-plan \|F\| | < 1e-22 | P 0.9 below 1e-20 |
+
+W66 (point 67, lane A, last point): builds from points 65, 64, 63, 62 as soon as W64 ends; margin 6.58e-5; ends 11:15 UTC (11:05 to 11:45); both lanes stop by themselves (NMAX).
+
+Disclosure (09:23:09 UTC): the heading above says no main run had started. That is wrong for W64. Its build passed and its main run started at 09:22:59, one second before the section was written at 09:23:00. I had not read the build result when I wrote it, but it was already in the log. The W64 build rows (state 0 \|F\| 2.118e-4, margin 8.1729e-5) are therefore not forecasts, and they are scored as read, not as hit or miss. The W64 rows for calls, wall, end time, walk check and point_check, and every W65 row, were written before their main runs' first Newton result (W65's build had not passed at 09:23:00).

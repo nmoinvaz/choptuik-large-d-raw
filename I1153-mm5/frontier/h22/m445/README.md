@@ -23,10 +23,12 @@ Why a shim: `lane_a6.sh` is running W60 and calls `build_start.sh` by path at it
 A KEEP build tests Z1's own chart, so B1's margin and B2's margin clause are the same number, and B2's consistency difference is 0 by construction.
 Only the controls (sign, zero: the kernel is not finite) can fail B2. The state 0 |F| gate and KEEP carry the build's checks.
 
-## Provenance of the builds (t5 m447)
+## Provenance of the builds (t5 m449)
 
 The first line of each `Wn/build/build_start.out` from W60 on reads `march_rn.py of d069412f`. That is stale text from `build_start_pre_m445.sh`
 (`d069412f` is the hp revision of the worktree, which holds the script). The script each of these builds ran is `march_rn_m445.py`
 (sha256 16 `b06a72e6b2484580`, untracked copy in `choptuik-1153q/hp/i1153/`, made from `march_rn_b1rep.py`), called by `build_start_m445.sh` v1 for W61, W60, W62 and W63.
 The W59 build ran `march_rn_b1rep.py` (`17f38de40a992b98`) through `build_start_b1rep.sh` (`5feac2303588f005`); its README says so.
 v2 prints the script's name and sha256 in that line instead (`script march_rn_m445.py sha256 <16> in the worktree at hp rev d069412f`), so later builds carry their own provenance.
+
+Label: t5 corrected the order's number (m449, not m447; m447 was the fork notice). `build_start_m445.sh` v2's header comment still says "t5 m447": the script is not edited for a label, and the sha above names it.
