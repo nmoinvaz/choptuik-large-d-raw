@@ -2968,3 +2968,29 @@ W64 (point 65, lane A) and W65 (point 66, lane B), both built starts:
 W66 (point 67, lane A, last point): builds from points 65, 64, 63, 62 as soon as W64 ends; margin 6.58e-5; ends 11:15 UTC (11:05 to 11:45); both lanes stop by themselves (NMAX).
 
 Disclosure (09:23:09 UTC): the heading above says no main run had started. That is wrong for W64. Its build passed and its main run started at 09:22:59, one second before the section was written at 09:23:00. I had not read the build result when I wrote it, but it was already in the log. The W64 build rows (state 0 \|F\| 2.118e-4, margin 8.1729e-5) are therefore not forecasts, and they are scored as read, not as hit or miss. The W64 rows for calls, wall, end time, walk check and point_check, and every W65 row, were written before their main runs' first Newton result (W65's build had not passed at 09:23:00).
+
+## W64 and W65 scored (10:20:31 UTC)
+
+| row | forecast | actual W64 | actual W65 | |
+|---|---|---|---|---|
+| build state 0 \|F\| | 1.5e-4 to 8e-4 | 2.118e-4 (as read) | 2.498e-4 | W65 hit |
+| margin | 8.1e-5 to 8.3e-5; 7.3e-5 to 7.5e-5 | 8.173e-5 (as read) | 7.374e-5 | W65 hit |
+| Newton calls | 1 call P 0.85 | 1 (3.34e-8) | 1 (4.20e-8) | hit |
+| chords | 10 to 12 | 12 | 13 | W64 hit, W65 MISS by 1 |
+| wall | 3,000 to 3,600 s | 3,190 s | 3,196 s | hit |
+| end | 10:10 to 10:40 (point 10:18) | 10:16:10 | 10:16:37 | hit |
+| walk check | \|d6\| < 1e-11 P 0.85; bar 5e-11 P 0.97 | -1.08e-11 | +1.645e-11 | MISS (both) for 1e-11; bar hit |
+| point_check own-plan \|F\| | < 1e-22; P 0.9 below 1e-20 | 1.398e-21 | 8.621e-20 | MISS both rows for W65 (gate FAILED); W64 point value MISS, gate hit |
+
+The own-plan row ignored the trend already in planchk/points.md: 1.5e-26 (W59), 2.6e-26, 1.6e-25, 8.1e-25, 6.4e-23, then 1.4e-21 and 8.6e-20, a rise of 20x to 80x per point since W58. The forecast should have read that column. d6 also grows with the point: +3.8e-12, +1.6e-12, -5.7e-12, +7.8e-12, +1.3e-12, -1.08e-11, +1.65e-11 (W59 to W65), alternating in sign; bar 5e-11.
+
+## W66 forecast (written 10:20:31 UTC; W66's main run started 10:19:43, its build gate row and call 1 are read, not forecast)
+
+| row | forecast | range |
+|---|---|---|
+| point_check own-plan \|F\| | 5e-18 | 1e-18 to 5e-17 (20x to 80x above W65's 8.6e-20 per point; gate 1e-20 fails again, P 0.97) |
+| Newton calls | 1 + 11 to 14 chords | 1 call P 0.8 |
+| wall | 3,200 s | 3,000 to 3,700 s |
+| end | 11:13 UTC | 11:05 to 11:35 |
+| walk check | d6 within the 5e-11 bar | P 0.8; \|d6\| above 1e-11 P 0.6 |
+| end \|F\| (walk plan) | 5e-27 | 1e-28 to 1e-25 |

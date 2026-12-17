@@ -1,0 +1,15 @@
+2026-12-17 10:16:53 cd /Users/nathan/Source/choptuik-i1294/hp && nice -n 10 /Users/nathan/Source/venv-1274/bin/python i1274/rii.py /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/planchk/W64_pt_stored.jsonl /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W64/nh30890625h22w_D3.008906_M320.npz --sigma 7 --tilt --match out --plan stored --check_only --threads 4
+2026-12-17 10:17:16 W64_pt_stored rc 0: [    23 s] nh30890625h22w_D3.008906_M320.npz: D 3.00890625 M 320 map None match None tilt True chart designed plan stored; |F| 1.511e-27
+2026-12-17 10:17:16 cd /Users/nathan/Source/choptuik-i1294/hp && nice -n 10 /Users/nathan/Source/venv-1274/bin/python i1274/rii.py /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/planchk/W64_pt_own.jsonl /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W64/nh30890625h22w_D3.008906_M320.npz --sigma 7 --tilt --match out --plan own --check_only --threads 4
+2026-12-17 10:18:15 W64_pt_own rc 0: [    59 s] nh30890625h22w_D3.008906_M320.npz: D 3.00890625 M 320 map None match None tilt True chart designed plan own; |F| 1.398e-21
+W64 stored |F| 1.511e-27, walk record's final |F| 1.511e-27, ratio 1.000: ok
+W64_pt_own own-plan |F| 1.398e-21 (limit 1e-20): ok
+| W64 | 1.511e-27 | 1.511e-27 | 1.000 | 1.398e-21 | 3866 | 2839 |
+2026-12-17 10:18:15 cd /Users/nathan/Source/choptuik-i1294/hp && nice -n 10 /Users/nathan/Source/venv-1274/bin/python i1274/rii.py /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/planchk/W65_pt_stored.jsonl /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W65/nh308875h22w_D3.008875_M320.npz --sigma 7 --tilt --match out --plan stored --check_only --threads 4
+2026-12-17 10:18:37 W65_pt_stored rc 0: [    22 s] nh308875h22w_D3.008875_M320.npz: D 3.008875 M 320 map None match None tilt True chart designed plan stored; |F| 5.966e-27
+2026-12-17 10:18:37 cd /Users/nathan/Source/choptuik-i1294/hp && nice -n 10 /Users/nathan/Source/venv-1274/bin/python i1274/rii.py /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/planchk/W65_pt_own.jsonl /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W65/nh308875h22w_D3.008875_M320.npz --sigma 7 --tilt --match out --plan own --check_only --threads 4
+2026-12-17 10:19:38 W65_pt_own rc 0: [    60 s] nh308875h22w_D3.008875_M320.npz: D 3.008875 M 320 map None match None tilt True chart designed plan own; |F| 8.621e-20
+W65 stored |F| 5.966e-27, walk record's final |F| 5.966e-27, ratio 1.000: ok
+W65_pt_own own-plan |F| 8.621e-20 (limit 1e-20): FAIL
+| W65 | 5.966e-27 | 5.966e-27 | 1.000 | 8.621e-20 | 4052 | 2771 |
+2026-12-17 10:19:38 POINT CHECK STOP: W65 own-plan |F| above 1e-20: lane_stop.txt written for both lanes
