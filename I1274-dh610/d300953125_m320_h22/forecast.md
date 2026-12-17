@@ -98,3 +98,23 @@ Revised after the line (written 06:20 UTC): the factor starts at 06:18:50. Facto
 cpu and memory at 18:50:36: this job 981% cpu (cputime over etime 62,230 s), rss 3.16 GB, peak 3.18 GB; the B384 pilot beside it 960% cpu, rss 2.33 GB (call 5, 2.2 h in); load average 20.5 (1 min), 21.9 (5 min), 21.3 (15 min).
 
 Revised after the line (written 18:52 UTC): the iterations and the compare step follow, 3 steps from sigma 8.99634 (lam 8.9962 to 8.9965 stands, gamma 0.1111563, residual max|M(lam) x| / max|x| 1e-28, compare step 1e-22). My 06:20 revision assumed the steps run 3 to 5 times faster, which holds only when the job runs alone (job 5: 191, 98, 91 s and 85 s for the compare step); B384's call 5 stays beside to the end, so they run as in job 4 (473, 484, 558 s and 144 s). End of run 19:18 UTC (19:00 to 19:40): factor line 18:50:16 + 1,700 s. Peak rss 3.3 GB (3.2 to 3.5). Exit 0 P 0.8.
+
+## Scored: DONE (read 2026-12-17 19:21 UTC; run.log, `run`, /usr/bin/time block; the chain unit ended 19:21:08 UTC)
+
+| quantity | forecast (18:52 revision, else the table above) | actual | verdict |
+|---|---|---|---|
+| end of the run | 19:18 UTC (19:00 to 19:40) | 19:21:08 (run clock 64,062 s) | hit, 3 min after the point; the 06:20 forecast (17:55) was 85 min early because it took the steps as running alone |
+| lam | 8.99634 (8.9962 to 8.9965) | 8.9963393473631052038 | hit, 6.5e-7 below the point; sigma was 6.5e-7 above lam |
+| gamma = 1/lam | 0.1111563 | 0.11115632274288402971 | hit, 2.3e-8 above the point |
+| iterations to tol 1e-15 | 3 | 3 (corrections 1.857e-07, 9.319e-16, 2.013e-22) | hit |
+| seconds per iteration, compare step | job 4's 473 / 484 / 558 and 144 s (revision) | 510.2 / 438.3 / 360.5 and 454.1 s | step 1 in line; steps 2 and 3 at 0.9 and 0.65 of job 4's; the compare step 3.2 times job 4's, no explanation read |
+| max abs M(lam)x / max abs x | 1e-28 (no range stated) | 2.012e-29 | below the point by 5 times |
+| lam(after) - lam(before Newton), compare step | magnitude 1e-22 (no range stated) | +1.615e-26 (gamma -1.995e-28) | below the point by 6,200 times; job 4 2.2e-20, job 5 2.0e-25 |
+| max resident set | 3.3 GB (3.2 to 3.5) | 3,330,056 kB (cgroup peak 3.1 G) | hit |
+| exit code | 0, P 0.8 | 0 | hit |
+| wall | | 17:47:42 (the chain with its checks 17:48:26), 961% cpu, user 616,087 s | |
+
+Newton step seconds, jobs 2 to 6: step 1 7,634 (W13), 8,441 (W21), 7,405 (W37), 9,062 (W41), 8,258 (W44); step 2 5,542, 8,005, 9,449, 9,111, 8,838. Factor seconds 44,003, 35,092, 41,960, 40,589, 45,104.
+gamma(D): 0.1116160959602622627765391 (D 3.00975, job 4), 0.11135399927345415615 (D 3.009625, job 5), 0.11115632274288402971 (D 3.00953125, this job).
+Time note: the factor-line section above is headed "written 18:52 UTC" for its revision; the clock read 18:51:19 when it was pushed.
+gate.log is the journal of the gate unit, cmp-identical to the copy made at 06:18; the unit ended with the chain.

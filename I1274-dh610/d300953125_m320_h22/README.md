@@ -23,3 +23,7 @@ Files: forecast.md, chain.sh, gate.sh, gate.py, stamps.sh, rule.py, checks.log, 
 ## Restart rule (t5's hc m379, as for jobs 3 to 5)
 
 The step-2 limit stays 1e-26. If |F| after step 2 is above 1e-26 and step 2 cut it by at least 3 times, restart in `restart_s2/` from the state saved after step 2 (`run_newton.npz`, copied there with its sha256 in that README), one Newton step and the same 1e-26 gate (`gate_restart.py` as `restart_s2/gate.py`, scripts `~/Source/scratch1153/restart6_s2.sh` and `restart6_s2_gate.sh`), then the factor and the rest as here. If step 2 cut by less than 3 times: a stall, stop and report, no restart. A stop after step 1 (cut under 3) is reported, no restart.
+
+## Result (2026-12-17 19:21 UTC, main exit 0)
+
+lam 8.9963393473631052038, gamma 0.11115632274288402971 (3 steps from sigma 8.99634, which was 6.5e-7 above lam; corrections 1.857e-07, 9.319e-16, 2.013e-22; residual max|M(lam) x| / max|x| 2.012e-29); compare step lam(after) - lam(before) +1.615e-26 (gamma -1.995e-28). Factor of M(sigma): pivots 2.38e-05 to 6.70e+03, 45,104 s of run time, printed 18:50:16 UTC 17 Dec beside B384's call 5 (`I1153-dh610/m384/`). Newton steps: |F| 3.571e-24 -> 4.847e-29 -> 7.992e-29 (8,258 s and 8,838 s), both passed the gate. Wall 17:47:42 (run clock 64,062 s), 961% cpu, max resident 3.33 GB (3,330,056 kB; cgroup peak 3.1 G); unit 01:32:42 to 19:21:08 UTC (17:48:26 with the checks). The records are in `run`. Scored forecast: forecast.md. Raw commit: see the push.
