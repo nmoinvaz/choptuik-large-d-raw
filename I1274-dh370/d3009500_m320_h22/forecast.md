@@ -69,3 +69,19 @@ The residual rose again, as at W42 (2.1e-28 to 1.9e-27) and W4: the noise level 
 | smallest pivot | 2.5e-5 (1e-6 to 1e-4) | 2.36e-5 | hit |
 | largest pivot | 4e3 (5e2 to 1e8) | 6.21e3 | hit, 1.6x above the point |
 | sign of M(sigma) | +0 | +0 | hit |
+
+## Scored: iterations and end (read 12:58 UTC 12-17; run.log, exit 0)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| lam | 9.00169 (9.0014 to 9.0022) | 9.0016927127268573684 | hit (sigma 9.00169 was 2.7e-6 below lam; the fit's last misses: 9e-5, 1e-5, 7.6e-6, now 2.7e-6). My 3-row and 4-row quadratics gave 9.0016921 and 9.0016920 (7e-7 and 7e-7 below), the 4-row cubic 9.0016926 (1e-7 below) |
+| gamma = 1/lam | 0.111090 (0.111084 to 0.111094) | 0.11109021735280639482 | hit |
+| iterations to tol 1e-15 | 3 (3 to 5) | 3 (last change +6.6e-18, correction 1.5e-20) | hit |
+| seconds per iteration | 260 (170 to 450) | 226.1, 177.4, 175.4 | hit |
+| max abs M(lam)x / max abs x | 3e-26 (1e-27 to 1e-15) | 5.797e-27 | hit, 5x below the point |
+| lam(after Newton) - lam(before), magnitude | 3e-22 (1e-24 to 1e-17) | +1.003e-23 (gamma -1.238e-25) | in range, 30x below the point |
+| max resident set | 3.3 GB (2.6 to 4.2) | 3.30 GB | hit |
+| whole run | 51,500 s (42,000 to 64,000) | 50,816 s (14:06:56 wall) | hit |
+| exit code | 0 | 0 | hit |
+
+Net: one miss, the stored check at the start (7.655e-24 against a range to 5e-24; I read past mm5's own |F| 2.534e-24 for W45). Everything after it hit or was in range, with the outside `tsearch.py` load gone by the iterations (226, 177, 175 s).
