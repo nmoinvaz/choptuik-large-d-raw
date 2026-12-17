@@ -1,0 +1,25 @@
+10c10
+< import sys, os, json, time, math, hashlib, argparse
+---
+> import sys, os, json, time, math, hashlib, argparse, re
+28,29c28,29
+< KT = int(os.environ.get("KT", "48"))                       # m468: 36 reproduces m462, 48 is T2
+< ROWS = os.environ.get("M468_ROWS", os.path.join(HERE, "evals.jsonl"))
+---
+> KT = int(os.environ.get("KT", "36"))                       # m470: 36, as m462 and m460
+> ROWS = os.environ.get("M470_ROWS", os.path.join(HERE, "evals.jsonl"))
+61a62,71
+>     m = re.fullmatch(r"s(\d+)_([12])", name)                      # m470: D66 + k 2^-s, every one exactly a double (D66 is a multiple of 2^-51)
+>     if m:
+>         ss, kk = int(m.group(1)), int(m.group(2))
+>         d = D66 + kk * 2.0 ** -ss
+>         assert ss <= 51 and Fraction(d) == Fraction(D66) + Fraction(kk, 2 ** ss)
+>         return d, BASE_STATE
+>     if name == "u51":                                              # m470: the next double above D66
+>         d = D66 + 2.0 ** -51
+>         assert Fraction(d) == Fraction(D66) + Fraction(1, 2 ** 51) and d > D66
+>         return d, BASE_STATE
+265c275
+<     ap.add_argument("--vecdir", default=HOME + "/Source/i1274-scratch/m468_vectors")
+---
+>     ap.add_argument("--vecdir", default=HOME + "/Source/i1274-scratch/m470_vectors")
