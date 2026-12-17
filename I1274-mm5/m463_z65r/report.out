@@ -1,0 +1,27 @@
+pipeline check: |F(z65r; D 3.008875) on its own plan| = 1.3800e-28, expected 1.380e-28 within 0.002 relative: ok
+plan control: pmut (z65r at its D on W66r's plan, max-norm of F 1.3800e-28) differs from pipe in 1273 entries, 0 outside n6.a, n6.c, n7.p, n7.m: ok
+chk66 (z66 at D66 through the m463 path) against m462's k0: bit for bit equal
+  z66 d6 2-norm at j=0, n6.a: 2.403981e-03 vs m462 results.json 2.403981e-03: equal
+  z66 d6 2-norm at j=0, n6.c: 1.657496e-07 vs m462 results.json 1.657496e-07: equal
+  z66 d6 2-norm at j=0, n7.p: 1.135395e-06 vs m462 results.json 1.135395e-06: equal
+  z66 d6 2-norm at j=0, n7.m: 1.608254e-12 vs m462 results.json 1.608254e-12: equal
+
+primary: d6 at stride 1 about j = 0, z65r against z66 (rule: all four <= 0.01 N(D); all four > 0.5 z-dependent)
+  block   |d6 z65r|    |d6 z66|   rel diff     cosine norm ratio
+  n6.a   5.9066e-04  2.4040e-03      1.114    -0.3682     0.2457
+  n6.c   4.4145e-08  1.6575e-07      1.102    -0.2689     0.2663
+  n7.p   3.1413e-07  1.1354e-06       1.12    -0.3201     0.2767
+  n7.m   3.5203e-14  1.6083e-12     0.9828     0.7916    0.02189
+  VERDICT: z-dependent
+
+control: z65r at j = 1 against z66 at j = 0 (must differ by > 0.5 in each of the four blocks)
+  n6.a   4.7754e-04  2.4040e-03     0.9941     0.1291
+  n6.c   3.6053e-08  1.6575e-07      1.004    0.09054
+  n7.p   2.5495e-07  1.1354e-06     0.9919     0.1482
+  n7.m   1.0210e-13  1.6083e-12      1.062    -0.9803
+  CONTROL: ok
+
+supplementary, same centre, 35 centres j = -17..17: readings {'N(D)': 0, 'z-dependent': 34, 'between': 1, 'no reading': 0}
+  rel diff median / min by block: n6.a 1.09 / 0.97  n6.c 1.09 / 0.979  n7.p 1.1 / 0.982  n7.m 0.983 / 0.269
+supplementary control, z65r at c+1 against z66 at c, 34 centres: readings {'N(D)': 0, 'z-dependent': 33, 'between': 1, 'no reading': 0}
+  rel diff median / min by block: n6.a 1 / 0.841  n6.c 1.02 / 0.879  n7.p 1.02 / 0.873  n7.m 1.06 / 0.47
