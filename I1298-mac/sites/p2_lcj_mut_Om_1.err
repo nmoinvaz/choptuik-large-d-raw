@@ -1,0 +1,42 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a11e7bf021517b6e1/solver/proof/review_p2/p2_lcj.py", line 296, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a11e7bf021517b6e1/solver/proof/review_p2/p2_lcj.py", line 194, in main
+    dq = build(geo, k, h)
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a11e7bf021517b6e1/solver/proof/review_p2/p2_lcj.py", line 104, in build
+    Rb = RbH + q * RS
+               ~~^~~~
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a11e7bf021517b6e1/solver/proof/review_p2/p2_alg.py", line 348, in __mul__
+    return Q(self.v * o, None if self.d is None else self.d * o, None if self.d2 is None else self.d2 * o)
+             ~~~~~~~^~~
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a11e7bf021517b6e1/solver/proof/review_p2/p2_alg.py", line 244, in __mul__
+    return Bd({r: {k: (a, c.scale(o)) for k, (a, c) in self.t[r].items()} for r in Reg.regs})
+                          ~~~~~~~^^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a11e7bf021517b6e1/solver/proof/review_p2/p2_alg.py", line 133, in scale
+    return R(mul_u(self.v, s), {i: mul_u(u, s) for i, u in self.g.items()})
+             ~~~~~^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a11e7bf021517b6e1/solver/proof/review_p2/p2_alg.py", line 48, in mul_u
+    return mpf_mul(a, b, PREC, UP_)
+  File "/Users/nathan/Source/venv-gmpy2/lib/python3.14/site-packages/mpmath/libmp/libmpf.py", line 887, in python_mpf_mul
+    tsign, tman, texp, tbc = t
+    ^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable DQ object
+       19.84 real        19.73 user         0.06 sys
+            77660160  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                5062  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                4469  involuntary context switches
+        216118806288  instructions retired
+         41182760860  cycles elapsed
+            67109344  peak memory footprint
