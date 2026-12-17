@@ -31,4 +31,4 @@ After those were committed, the certificate's own M = 3 commands were rerun from
 wording of the structural-order line), `--M=3 --scan --json=cert_scan_M3.json` (exit 0; equal but for the timings), and
 the `mutations_M.py` entries `S_series_M3`, `S_series_M3_box` (`--mutate=series`, exit 0: caught) and `S_control_rp`
 (`--rp=0.13 --k=10`, exit 2: fails), each to `cert_<name>.log`. `compare.log` and `compare.json` are
-`review_354/sector_m3/compare.py` at 9ea4bf02 (exit 0): the two implementations entry by entry (§9.3).
+`review_354/sector_m3/compare.py` at 0c66f3b9 (exit 0): the two implementations entry by entry (§9.3).
