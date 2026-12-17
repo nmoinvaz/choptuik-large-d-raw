@@ -1,0 +1,33 @@
+# R5 forecast, 2026-12-17 10:24 UTC (written before any R5 run; W66 is in call 1, its own-plan |F| and plan steps are not yet known)
+
+Basis: R4 (h22/R4/forecast.md scored): the valley replan at tol_step 1e-30 at W51/W52 gave exactly the point check's own-plan step count (2,771 and 2,839), the start |F| equal
+to the check's own |F| to three digits (2.28e-21, 4.96e-20), |dDelta|/own |F| of 1.5e-3 and 1.6e-3 (3.428e-24 and 7.961e-23), 1 Newton call and no chords, own = stored = final |F|.
+Call cost model of R4's forecast: call = 0.3312 s x (3,260 + 1.40 x valley); at W65's 2,771 it gives 2,364 s, and W62 to W65's calls took 2,870 s (+21%, two lanes side by side, plus the
+foreign venv-weil load of about 4 processes). R5 runs one pilot at a time.
+
+| Row | W65r (point 66) | W66r (point 67) |
+|---|---|---|
+| "replan at the state" valley | 2,771 -> 4,052 (P 0.8 exactly the check's own plan; range 4,000 to 4,110) | 2,839 -> 4,200 (4,100 to 4,330; set by W66's own plan, read after its point check) |
+| total = 3,260 + valley (P 0.95 identity) | 7,312 | 7,460 (7,360 to 7,590) |
+| replan time | 22 s (15 to 40) | 22 s |
+| start \|F\| (state 0) | 8.62e-20 (P 0.8 within 5% of the check's own \|F\|; 5e-20 to 2e-19) | 5e-18 (1e-18 to 5e-17), = W66's own-plan \|F\| to 3 digits (P 0.75) |
+| Newton calls | 1 (P 0.8) | 1 (P 0.7), else 2 |
+| chords | 0 (P 0.65) | 0 (P 0.55) |
+| call 1 | 3,250 s (2,850 to 3,800) | 3,350 s (2,900 to 3,900), with W65r's bars running beside it |
+| final \|F\| | 1e-27 (1e-28 to 1e-26); P(<= 1e-26) 0.9 | same |
+| wall | 3,350 s (2,950 to 3,900) | 3,450 s (3,000 to 4,000) |
+| start to end | W66 end ~11:13; W65r starts ~11:16, ends 12:12 (12:00 to 12:40) | starts ~12:16, ends 13:14 (13:00 to 13:50) |
+| Delta_replanned - Delta_kept | 1.4e-22 (2e-23 to 1e-21), 1.6e-3 x start \|F\|, sign not forecast | 8e-21 (1e-21 to 1e-19) |
+| \|dDelta\| <= 1e-20 (bar c) | P 0.97 | P 0.55 |
+| \|dDelta\| far below the walk check's 5e-11 | P 0.99 (about 5 orders) | P 0.99 (about 2 to 4 orders) |
+| replan_check rc 0 (bar b) | P 0.95 | P 0.95 |
+| point check stored \|F\| ratio <= 1.05 | P 0.9 | P 0.9 |
+| own \|F\| after the re-solve | 1e-27 (1e-28 to 1e-26) = stored = final to 4 digits (P 0.7) | same (P 0.6) |
+| own \|F\| <= 1e-20 (bar d) | P 0.93 | P 0.85 |
+| walk check (bar e): yes, d6 within 1e-19 of the kept run's | P 0.95; kept d6 +1.645e-11 | P 0.95; kept d6 not yet known |
+| all of a to e pass | P 0.8 | P 0.5 (bar c is borderline) |
+
+What I expect Delta to do: the replan changes the discretization of the valley only, by far less than the M error (1e-10); the shift is the stored plan's own error times the
+Newton gain seen at R4, so about 1e-22 at W65 and 1e-20 at W66, 5 to 9 orders below the walk check's bar; d6 moves by that much.
+
+Tools (sha256 16): 39a2fedccccee5d0 pjo_d.sh, 7fd3df459ca7e9dc replan_check.py, 80a6e12685558389 replan_delta_check.py, 007d9c80f044af59 chk_rp_c.py, e8e3eb3ea501148e launch_r5.sh, d13f3561c250de9f bars_r5.sh.
