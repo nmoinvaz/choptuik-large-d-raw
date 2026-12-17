@@ -74,9 +74,10 @@ Protocol of the finer run (written before it; approved by the owner; the same te
 The finer run (in progress).
 
 - a_c1mp_t1e-34_clean.log: started 2026-12-17 16:10:55 UTC, so the 6-hour cap falls at 22:10:55. This copy is a
-  snapshot at step 1670 (s = 0.8730, 16,025 s); the final log replaces it.
-- load_t1e-34_clean.log: when other jobs on this Mac started and ended (another session's laws/heegner49.py with 8
-  workers, an hp build of another session), with the run's step at each. Unloaded the run takes 6.1-6.5 s per step, as the 1e-30
-  run did along the whole path; from about 17:58 to 19:40, beside those jobs at load 40-65, it took 12-18 s per step
-  (not measured why; the Mac has 4 performance and 6 efficiency cores), and from step 1420, at load 1-3, 6.2-6.4 s
-  again.
+  snapshot at step 1900 (s = 0.9193, 17,878 s); the final log replaces it.
+- load_t1e-34_clean.log: what else ran on this Mac and when, with the run's step at each entry. Unloaded the run takes
+  6.1-6.5 s per step, as the 1e-30 run did along the whole path. From about 17:58 to 19:40, beside another session's
+  laws/heegner49.py (8 workers) and an hp build at load 40-65, it took 12-18 s per step. From about 20:40 to 20:54 it
+  took 9.4-13.6 s per step at load 1.3-2.7 with no other process above 8% cpu, and it was back to 6.1-6.2 s while
+  installd ran at 178-200% cpu from about 20:54 to 21:00. Why the steps slowed was not found (macOS reported its
+  thermal state nominal); the Mac has 4 performance and 6 efficiency cores.

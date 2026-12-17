@@ -7,3 +7,7 @@
 2026-12-17 19:40:37 heegner49 gone;   step 1260 s = 0.760971 maxrad 2.34229e-10 jacrad 3.77677e-07 12384.3 s
 2026-12-17 20:09:39 heegner49 started;   step 1400 s = 0.804181 maxrad 2.86839e-10 jacrad 5.296e-07 14281.1 s
 2026-12-17 20:09:59 heegner49 gone;   step 1400 s = 0.804181 maxrad 2.86839e-10 jacrad 5.296e-07 14281.1 s
+2026-12-17 20:47:25 from step 1670 (about 20:40) the run takes 9.4-10.1 s per step at load 1.3-2.4, with no other process over 8% cpu (Activity Monitor, WindowServer, the wallpaper extension); before it, 6.2-6.3 s; cause not found (no thermal or performance warning recorded, display on);   step 1720 s = 0.883917 maxrad 3.84229e-10 jacrad 1.82957e-06 16511.5 s
+2026-12-17 20:51:22 top's cycles for the run: 3.67e9 per cpu second at 20:48, 2.75e9 and 2.10e9 at 20:51 (5 s samples, 87-100% cpu), with no sample from a fast period to compare, so no cause is drawn from them; macOS reports thermal state nominal (0);   step 1740 s = 0.888144 maxrad 3.88873e-10 jacrad 1.91979e-06 16740.1 s
+2026-12-17 20:54:38 installd (macOS package installs) at 178% cpu, process elapsed 14:28:31; load 5.0;   step 1760 s = 0.892293 maxrad 3.93327e-10 jacrad 2.00727e-06 16994.3 s
+2026-12-17 21:00:42 after step 1760 (about 20:54) back to 6.1-6.2 s per step, while installd ran at 178-200% cpu (seen at 20:54:38 and 20:57:32, not in the top four at 21:00:33);   step 1820 s = 0.904284 maxrad 4.05544e-10 jacrad 2.25466e-06 17363 s
