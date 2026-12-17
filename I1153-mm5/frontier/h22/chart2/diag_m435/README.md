@@ -8,3 +8,4 @@ Nothing under `../W*` or any renew.sh file was touched. Tools: march_rn.py of ch
 - `D1_W19/`: renew.sh's design command (`--at_z1`) at point 20 (W19) from its own state. `D1b_W19old/`: the old recipe (build_start.sh's flags: states of W17..W14, `--delta0 quad --hold_k 0 --z4`) with today's march_rn.py.
 - `fblocks_W58design.out`: D3, the residual by block of the W58 design. `fblocks_W58conv.out`: the same tool on W58's converged state (control).
 - `diag.log`: the batch's log. `results.md`: the numbers.
+- `D5/` (t5 m438): `run_probe.sh` (plan-size probes of D4's state at tol_step 1e-33, 1e-35, 1e-37), `run_D5.sh` (D5a old chart W58 converged, D5b new chart D4 converged, valley replanned, no Newton call needed), `forecast.md` (scored), outputs in `D5a/`, `D5b/`; `fblocks_D5a.out`, `fblocks_D5b.out`.
