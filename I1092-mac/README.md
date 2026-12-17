@@ -63,18 +63,60 @@ Delta):
 A control or a P criterion that fires on real data stops the work until the cause is known; no threshold is changed
 after this file is pushed.
 
+**Relayout check (R, written 2026-12-17 before its first run at 03:26 UTC, the birth time of
+`r/relayout_run1.log`).** The second B2 run moves the last node of the states of (b) from 0.7 to 0.703559 (D 2000's
+layout) by each state's own horizon series (`horizon_q_s`). Check: `nnlo_seed.py relayout
+--state=I1087-mm5/D263/tail/release_ls_h23_D263.0000.npz --x=0.7035589258590665` moves the D 263.0 state's last node
+so and evaluates hp's residual at D 263.0 on the new nodes, Taylor steps planned from the moved state. Pass: max|F| <=
+1e-12, under 1/100 of (b)'s 1.45e-7 at D 2000, so that the move cannot account for (b)'s
+residual there. Control `--mutate=keep` (nodes moved, the old node values kept) must give max|F| >= 1e-6.
+
+**Information, the issue's own two claims (written 2026-12-17 03:37 UTC, before these ran; no bar).** #1092 says the
+closed form's error in Omega is about 3e-5 at D 400 and 3e-7 at D 2000, "so it beats a rescaled stored state at large
+D". (i) R(Omega) of the same refit against the converged form-S states at D 250, 300, 1000 and 2000 (fields by
+`nnlo_seed.py extract`, form S's own horizon series), beside L(D). (ii) B2 gains seed (c): the D 263.0 state rescaled
+to the target D (`form_s.scale_s`, degree 0 in 1/n, resampled), the issue's "rescaled stored state", in the same
+layouts. Reported as measured.
+
 ## Runs (UTC 2026-12-17)
 
-- `p1/`: P1 at D 250 and 1000 and its two controls (`exits.txt`; under `--mutate`, 0 means the control fired). PASS,
-  both controls fire.
-- `fields/`: the test states' fields (`nnlo_seed.py extract`). Form A's horizon series in u diverges at all four test
-  states (the first run's overflow, kept in `extract.log`'s history), so x >= 0.7 comes from form S's own horizon
-  series (form-A states with a and a_h dropped, Moebius a = 8, ks 1.5 n + 20). Continuity at x = 0.7: 2e-17 to 4e-17,
-  1.2e-12 for the held chain state at D 263.5987.
+Each folder holds its commands as run (`run.cmd`; R and P at its top name this machine's raw clone and Python), the
+logs, the JSON and `exits.txt` (under `--mutate`, exit 0 means the control fired).
+
+- `p1/`: P1 at D 250 and 1000 and its two controls. PASS at both D; `--mutate=phase` and `--mutate=pm` fire.
+- `fields/`: the test states' fields (`nnlo_seed.py extract`). Form A's horizon series in u diverges at x = 0.7 at the
+  four test states (`extract.log`: horizon continuity 7.9e160 and 2.1e57 for the two form-A states), so x >= 0.7 comes
+  from form S's own Moebius series (form-A states with a and a_h dropped, a = 8, ks 1.5 n + 20; `extract_A.log`).
+  Continuity at x = 0.7: 2.1e-17 (245.6366, form S; `extract_S245.log`, rerun bit for bit), 2.8e-17 (263.0), 3.9e-17
+  (245.6366, held chain) and 1.2e-12 (263.5987, held chain).
 - `p2/`: P2 (planted refit and prediction). PASS.
-- `b1/`: B1 and C1 (`predict.log`), the refit's K (`K_dmax200.json`), and the same with F fitted too
+- `b1/`: B1 and C1 (`predict.log`, PASS), the refit's K (`K_dmax200.json`), and the same with F fitted too
   (`*_Ffit.*`, information).
-- `b2/`, first run (this commit): the seeds at D 250, 300, 400, 1000, 2000 and D 2000 on nodes ending at 0.7
-  (`seed_D2000_x07.*`). At D 2000 the horizon series at x = 0.7 does not converge for any seed (horizon block 1.6 to
-  8.7, against 5e-8 on the state's last node 0.703559), so that layout is replaced in the second run by alternative (b)
-  in the state's layout. `start.npz` of the ladder is the held solve's solution (kfreeze 13), not the jump's guess.
+- `b2_run1/`: the first B2 run's D 2000 seeds on nodes ending at 0.7. There the horizon block is 1.6 to 8.7 for every
+  seed, against 5.1e-8 on the state's last node 0.703559, so the later runs put alternative (b) in the state's layout
+  instead.
+- Correction to the criteria: alternative (b)'s states are not "the states at hand when #1092 was written". #1092
+  was opened 2026-11-25; the full solves at D 216.13, 228.13 and 245.64 were pushed 2026-12-05 (`I1177-win2`) and the
+  one at D 263.0 on 2026-12-02 (`I1087-mm5`). (b) is what the stored solves give now.
+- `b2/`: the fourth B2 run (`run.cmd`, 3 threads beside the extraction of `fields_info/`): the seeds at D 250, 300,
+  400, 1000, 2000, with (c) and the converged state rounded to float64 as the floor of a float64 seed. Each seed of the
+  first run (commit e01b54ff) has the same max|F| and distance in it, bit for bit. `start.npz` of the ladder is the held solve's solution (kfreeze 13), not the
+  jump's guess; Track A's guesses are read from the jump logs (`nnlo_seed.py table`).
+- `fields_info_run1/`: the first run of information (i). `nnlo_vs_solution.state_fields` steps by 0.02 between nodes,
+  and that diverges past D 263: fields of 1e12 at D 300 and 1e95 to 1e199 and NaN at D 1000 and 2000, so its R is 1 or
+  NaN there (`predict_info.log`, exit 1). D 250 was fine (R/L 1.008).
+- `fields_info/`: information (i) again, with `nnlo_seed.py extract` stepping by the solver's plan and exiting 1 on a
+  field that is not finite or above 1e3; its control, `--steps=0.02` at D 300, exits 1. R(Omega) is 1.439e-4 (R/L
+  1.008) at D 250 and 8.364e-5 (1.018) at 300, then 1.350e-5 (6.28) at D 1000 and 1.558e-5 (58.9) at 2000, while the
+  exact-profile floor follows L (2.29e-6, 2.87e-7): the closed form's central profile is off by 7.0e-6 and 8.0e-6
+  there, and twice that is R. With F fitted (`predict_info_Ffit.*`): 1.308e-5 and 1.587e-5. predict exits 1 because
+  its B1 verdicts fail at D 1000 and 2000; those are not bars here.
+- `fields_recheck/`: the four test states' fields again with the planned steps, and B1 from them (exit 0): R moves by
+  at most 1.9e-6 relative, so B1 stands as quoted.
+- `r/`: R (`run.cmd`, three runs; `exits.txt` lists them). As written, with the move in float64, it FAILS: max|F|
+  1.1e-9 against the bar 1e-12, because the D 263.0 state rounded to float64 is at 1.6e-8 on its own nodes, in its
+  horizon block (ks 810), so no float64 vector can meet that bar there. The cause known, R was rerun with the moved
+  state kept in double-double (`--dd=1`), the bar unchanged: max|F| 1.5e-27 on the new nodes (in the last segment,
+  0.6 to 0.703559), against 1.9e-27 on its own nodes, PASS, and the control `--mutate=keep` fires (5.5e-4). The first
+  two runs named the residual's blocks wrongly (by the unknowns' layout, not the rows'); the third names them by
+  `form_s.blocks_s`. `relayout_run1.log` and `relayout_keep_run1.log` are the first run's logs.

@@ -1,0 +1,4 @@
+# information (i): fields of the converged form-S states at D 250, 300, 1000, 2000, then R(Omega) of the same refit there; from hp/
+R=~/Source/raw-i1092; L=$R/I1098-mac-a/ladder_records; O=$R/I1092-mac/fields_info; P=~/Source/venv-md720/bin/python
+nice -n 10 $P nnlo_seed.py extract $O $L/D250/release_ls_h31_D250.0000.npz $L/D300/release_ls_h31_D300.0000.npz $L/D1000/release_ls_h31_D1000.0000.npz $L/D2000/release_ls_h25_D2000.0000.npz > $O/extract.log 2>&1; echo "extract exit $?" >> $O/exits.txt
+nice -n 10 $P nnlo_seed.py predict $R/I126-mac/fields/fields_D*.npz --test=$O/fields_D250.0000_S.npz,$O/fields_D300.0000_S.npz,$O/fields_D1000.0000_S.npz,$O/fields_D2000.0000_S.npz --json=$O/predict_info.json > $O/predict_info.log 2>&1; echo "predict (information; its B1/C1 verdicts are not bars here) exit $?" >> $O/exits.txt
