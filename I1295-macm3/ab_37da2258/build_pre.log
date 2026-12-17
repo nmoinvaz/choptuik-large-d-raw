@@ -1,0 +1,109 @@
+start 2026-12-16 17:33:21 UTC, host mac, c898bc3ba428fb7e569cf7697250d1e87c99fc52
+uv: absent
+venv start 2026-12-16 17:33:21 UTC
+python Python 3.14.3 /Users/nathan/Source/venv-ab-pre/bin/python
+Collecting numpy==2.5.4 (from -r requirements.txt (line 3))
+  Using cached numpy-2.5.4-cp314-cp314-macosx_14_0_arm64.whl.metadata (6.6 kB)
+Collecting scipy==1.18.1 (from -r requirements.txt (line 4))
+  Using cached scipy-1.18.1-cp314-cp314-macosx_14_0_arm64.whl.metadata (62 kB)
+Collecting mpmath==1.3.0 (from -r requirements.txt (line 5))
+  Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting sympy==1.14.0 (from -r requirements.txt (line 6))
+  Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting python-flint==0.9.0 (from -r requirements.txt (line 7))
+  Using cached python_flint-0.9.0-cp314-cp314-macosx_11_0_arm64.whl.metadata (23 kB)
+Collecting maturin==1.16.0 (from -r requirements.txt (line 8))
+  Using cached maturin-1.16.0-py3-none-macosx_10_12_universal2.macosx_10_12_x86_64.macosx_11_0_arm64.whl.metadata (17 kB)
+Using cached numpy-2.5.4-cp314-cp314-macosx_14_0_arm64.whl (5.5 MB)
+Using cached scipy-1.18.1-cp314-cp314-macosx_14_0_arm64.whl (20.5 MB)
+Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Using cached python_flint-0.9.0-cp314-cp314-macosx_11_0_arm64.whl (8.0 MB)
+Using cached maturin-1.16.0-py3-none-macosx_10_12_universal2.macosx_10_12_x86_64.macosx_11_0_arm64.whl (19.8 MB)
+Installing collected packages: mpmath, sympy, python-flint, numpy, maturin, scipy
+
+Successfully installed maturin-1.16.0 mpmath-1.3.0 numpy-2.5.4 python-flint-0.9.0 scipy-1.18.1 sympy-1.14.0
+
+[notice] A new release of pip is available: 26.0 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+WARNING: Skipping multidouble as it is not installed.
+venv end 2026-12-16 17:33:30 UTC
+build start 2026-12-16 17:33:30 UTC
+ Downloading crates ...
+  Downloaded multisolver v0.7.0
+  Downloaded multishoot v8.0.0
+  Downloaded multidouble v8.0.0
+🍹 Building a mixed python/rust project
+🐍 Found CPython 3.14 at /Users/nathan/Source/venv-ab-pre/bin/python
+🔗 Found pyo3 bindings
+📡 Using build options features from pyproject.toml
+💻 Using `MACOSX_DEPLOYMENT_TARGET=11.0` for aarch64-apple-darwin by default
+   Compiling target-lexicon v0.13.5
+   Compiling autocfg v1.5.1
+   Compiling crossbeam-utils v0.8.23
+   Compiling proc-macro2 v1.0.107
+   Compiling crossbeam-epoch v0.9.21
+   Compiling unicode-ident v1.0.27
+   Compiling crossbeam-deque v0.8.8
+   Compiling quote v1.0.47
+   Compiling rayon-core v1.13.0
+   Compiling num-traits v0.2.19
+   Compiling pyo3-macros-backend v0.30.1
+   Compiling libc v0.2.191
+   Compiling pyo3-build-config v0.30.1
+   Compiling pyo3-ffi v0.30.1
+   Compiling pyo3 v0.30.1
+   Compiling matrixmultiply v0.3.11
+   Compiling heck v0.5.0
+   Compiling either v1.19.0
+   Compiling syn v3.0.9
+   Compiling rawpointer v0.2.1
+   Compiling numpy v0.30.0
+   Compiling once_cell v1.21.4
+   Compiling rustc-hash v2.1.3
+   Compiling rayon v1.12.0
+   Compiling num-integer v0.1.47
+   Compiling num-complex v0.4.6
+   Compiling ndarray v0.17.2
+   Compiling multidouble v8.0.0
+   Compiling pyo3-macros v0.30.1
+   Compiling multisolver v0.7.0
+   Compiling multishoot v8.0.0
+   Compiling hpkernel v0.1.0 (/Users/nathan/Source/ab-pre/hp)
+    Finished `release` profile [optimized] target(s) in 8m 11s
+📦 Built wheel for CPython 3.14 to /Users/nathan/Source/ab-pre/hp/dist/hpkernel-0.1.0-cp314-cp314-macosx_11_0_arm64.whl
+Processing ./dist/hpkernel-0.1.0-cp314-cp314-macosx_11_0_arm64.whl
+Installing collected packages: hpkernel
+Successfully installed hpkernel-0.1.0
+
+[notice] A new release of pip is available: 26.0 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+Collecting multidouble @ git+https://github.com/nmoinvaz/multidouble@40c4a553280afedf3249f054368c90ba1490926a#subdirectory=python
+  Using cached multidouble-7.2.0-cp314-cp314-macosx_11_0_arm64.whl
+Installing collected packages: multidouble
+Successfully installed multidouble-7.2.0
+
+[notice] A new release of pip is available: 26.0 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+hpkernel neon multidouble neon
+      496.13 real      1405.52 user        14.38 sys
+          8651538432  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             3510582  page reclaims
+               14578  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                  24  messages sent
+                 327  messages received
+                  76  signals received
+                3843  voluntary context switches
+              370252  involuntary context switches
+            80671273  instructions retired
+            31663625  cycles elapsed
+             2392424  peak memory footprint
+build end 2026-12-16 17:41:46 UTC exit 0
+hpkernel.__file__ = /Users/nathan/Source/venv-ab-pre/lib/python3.14/site-packages/hpkernel/__init__.py
+multidouble.__file__ = /Users/nathan/Source/venv-ab-pre/lib/python3.14/site-packages/multidouble/__init__.py

@@ -1,0 +1,8 @@
+# Thermal Budget at fixed offsets after each run's start line in run_ab.log (UTC), read back from the unified log (local time = UTC - 8).
+# Value = the last message at or before the offset, within 5 s before it; 'cap' = none (the kernel stops logging at 65,000)..
+run     start     +  0s  + 15s  + 30s  + 60s  +120s  +300s  +600s
+pre_1   17:54:37     cap     cap     cap     cap   7,144   7,683   7,595   (544 msgs)
+post_2  19:33:01   2,556   2,541   6,573   8,292   8,461  10,332   7,955   (580 msgs)
+post_3  21:20:04     cap     cap     cap     cap  13,958   8,200   7,561   (541 msgs)
+pre_4   23:08:13     cap     cap     cap     cap   9,032   7,007   6,845   (542 msgs)
+pre_5   00:57:46     cap     cap     cap  14,755  10,652   7,451   7,146   (557 msgs)
