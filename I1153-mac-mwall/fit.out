@@ -1,0 +1,50 @@
+same-set rms of ln|c| on the nine: F1 0.0762, F2 0.0368 (F1/F2 2.07)
+  F1 s0 3.3243e-07 h 0.00190147;  F2 A 0.21442 kappa 2.0256 +- 0.015 (formal 1 sigma)
+    D 3.0155   tilted c -3.4470e-07  res F1 +0.036  F2 +0.035
+    D 3.017    tilted c -1.8347e-07  res F1 -0.048  F2 +0.020
+    D 3.022    tilted c -2.7349e-08  res F1 -0.128  F2 -0.013
+    D 3.024    tilted c -1.3795e-08  res F1 -0.084  F2 -0.018
+    D 3.026    tilted c -7.2563e-09  res F1 +0.003  F2 -0.007
+    D 3.028    tilted c -3.9742e-09  res F1 +0.130  F2 +0.018
+    D 3.0145   floor  c -4.6428e-07  res F1 -0.030  F2 -0.088
+    D 3.01475  floor  c -4.5969e-07  res F1 +0.051  F2 +0.010
+    D 3.015    floor  c -4.2770e-07  res F1 +0.070  F2 +0.044
+out-of-range (23 changes, D 3.0425-3.2): F1 fail (worst predicted/measured 3.35e-17 at D 3.2), F2 fail (worst 0.142 at D 3.2)
+    D 3.0425    F1     0.152  F2  0.637
+    D 3.043     F1     0.141  F2  0.630
+    D 3.04315   F1     0.138  F2  0.627
+    D 3.04335   F1     0.135  F2  0.625
+    D 3.04355   F1     0.131  F2  0.623
+    D 3.04375   F1     0.127  F2  0.620
+    D 3.044375  F1     0.116  F2  0.614
+    D 3.045     F1     0.107  F2  0.608
+    D 3.0475    F1    0.0757  F2  0.598
+    D 3.05      F1    0.0547  F2  0.609
+    D 3.05625   F1    0.0268  F2  0.750
+    D 3.0625    F1    0.0138  F2  1.055
+    D 3.06875   F1   0.00457  F2  1.025
+    D 3.075     F1  0.000886  F2  0.618
+    D 3.08125   F1  0.000181  F2  0.416
+    D 3.0875    F1  4.96e-05  F2  0.392
+    D 3.1       F1     1e-05  F2  1.064
+    D 3.1125    F1  2.66e-07  F2  0.436
+    D 3.11875   F1  4.11e-08  F2  0.277
+    D 3.125     F1  9.69e-09  F2  0.277
+    D 3.15      F1  2.74e-11  F2  0.314
+    D 3.175     F1  1.69e-13  F2  1.047
+    D 3.2       F1  3.35e-17  F2  0.142
+leave-low-out (fit on the six at D >= 3.0155, predict the three 22-node rows):
+    D 3.0145   F1 0.977  F2 1.120
+    D 3.01475  F1 0.902  F2 1.015
+    D 3.015    F1 0.886  F2 0.981
+    F1 pass, F2 pass (factor 1.25)
+F3 kappa over 18 ladder triples: 1.6995 .. 2.1997, median 2.0881; F2's kappa 2.0256 inside
+F3 power-law exponents p through the same triples: 17.6 .. 26.6
+F2 on nine_pilot (11): A 0.11198 kappa 1.9326 +- 0.021, rms 0.100
+F2 on nine_pilot_dd384 (32): A 0.12739 kappa 1.9473 +- 0.015, rms 0.352
+F2 on all256 (47): A 0.11984 kappa 1.9466 +- 0.016, rms 0.271
+information, not registered: F2b, A ~ beta^p, on nine (9): A0 0.3634 p 0.638 kappa 2.1096 rms 0.037; at W56 -6.815e-06
+information, not registered: F2b, A ~ beta^p, on nine_pilot (11): A0 0.001246 p -6.348 kappa 1.1931 rms 0.042; at W56 -1.005e-05
+information, not registered: F2b, A ~ beta^p, on nine_pilot_dd384 (32): A0 0.1217 p -0.114 kappa 1.9381 rms 0.352; at W56 -6.316e-06
+information, not registered: F2b, A ~ beta^p, on all256 (47): A0 0.133 p 0.268 kappa 1.9692 rms 0.268; at W56 -5.411e-06
+preference (criteria.md): F2 weakly
