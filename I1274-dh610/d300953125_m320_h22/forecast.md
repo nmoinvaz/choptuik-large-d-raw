@@ -1,0 +1,55 @@
+# Forecast: gamma at D 3.00953125, M 320, 22-node state W44 (written 2026-12-17 01:32 UTC, before any check line)
+
+Basis. Jobs 1 to 3 on venv-1284 (W3, W13, W21), jobs 4 and 5 on venv-1294 (`d300975_m320_h22/` W37 DONE (see its README); `d3009625_m320_h22/` W41 DONE 2026-12-17 01:31 UTC, read: stored check 8.786e-25, Newton 8.786e-25 -> 1.969e-27 -> 1.032e-27, factor 40,589 s, lam 8.98036897215, gamma 0.111353999273, 3 iterations, wall 59,278 s, peak 3.31 GB, cpu 976%). W44 has the plan of W37 and W41 (2431 tilted steps in the valley), so the cost per step is the same. Its own |F| is 9.709e-27, and its own plan has 2549 tilted steps.
+Start level. The stored check's |F| is the valley-match offset: it does not follow D, and the ratio to the walk's own |F| ran 3.6 (W37), 321, 133, 75, 179, 413 (W38 to W42, planchk results2.md, not monotone). W43 and W44 have no valley check; planchk's W44 `match None` own plan reads 2.588e-24. The point is 179 (the median of the six) times 9.709e-27, 1.7e-24; the range spans ratios 4 to 500.
+Load. This job starts at once after job 5's DONE and runs beside the M 384 check of the walk (unit m384, 10 threads in its calls, the same two-jobs-on-20-threads load as jobs 4 and 5 had), until the m384 run ends or stops. Its first calls start about 02:00, so the first 10 to 30 minutes are lighter. The seconds below are job 5's side-by-side values.
+
+Newton step seconds, jobs 2 to 6:
+
+| job | state, D | kernel | step 1 s | step 2 s | beside |
+|---|---|---|---|---|---|
+| 2 | W13, 3.0105 | venv-1284 | 7,634 | 5,542 | job 1's factor and iterations, then job 3's Newton and the build |
+| 3 | W21, 3.01025 | venv-1284 | 8,441 | 8,005 | job 2's Newton 2 and factor |
+| 4 | W37, 3.00975 | venv-1294 | 7,405 | 9,449 | job 3's iterations, then job 5 |
+| 5 | W41, 3.009625 | venv-1294 | 9,062 | 9,111 | job 4 |
+| 6 | W44, 3.00953125 | venv-1294 | 9,100 forecast (7,500 to 11,500) | 9,100 forecast (7,000 to 11,500) | the M 384 check (B384 calls) |
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| `plain` check (own plan, 2549 valley steps; information), max abs F | 2e-24 | 1e-25 to 8e-24; P(at most 1e-14) 0.97 | W41 9.064e-25 against stored 8.786e-25; planchk's W44 own plan 2.588e-24 (outward) |
+| `stored` check, max abs F | 1.7e-24 | 4e-26 to 5e-24; P(at most 1e-14) 0.97; P(at most 1e-26) 0.05; P(within 1.5 times of plain) 0.8 | ratio 179 to the walk's 9.709e-27; W41 8.786e-25, W37 3.264e-27 |
+| `control` (`--mutate=chart --plan stored`), max abs F | 3.5e-4 | 1e-4 to 1e-3; P(above 1e-10) 0.97 | 2.34e-4 (W3, W13), 2.54e-4 (W21), 3.05e-4 (W37), 3.37e-4 (W41), rising with the point |
+| check seconds, plain / stored / control | 150 / 50 / 70 | 30 to 350 / 20 to 120 / 20 to 200 | 243 / 51 / 106 (W41, beside job 4 and job 3's factor), 27 / 20 / 17 (W37) |
+| stop rule | go, P 0.95 | | stored at most 1e-14, control above 1e-10 |
+| Newton max abs F after step 1 | 4e-27 | 5e-28 to 1e-25; P(cut at least 3 times, the gate) 0.93 | 1.969e-27 (W41, cut 446), 8.491e-28 (W37, no cut room), 1.554e-29 (W13) |
+| Newton max abs F after step 2 | 1.5e-27 | 3e-28 to 2e-26; P(at most 1e-26, given step 1 passed) 0.9 | 1.032e-27 (W41), 1.189e-27 (W37): the step-2 floor sits at about 1e-27 |
+| the gate passes both steps | P 0.85 | | |
+| Newton dDelta, step 1 | magnitude 5e-29, sign open | 1e-31 to 1e-27 | +4.606e-29 (W41), -2.106e-30 (W37) |
+| factor seconds | 41,000 side by side | 35,000 to 50,000 | 40,589 (W41), 41,960 (W37), 35,092 (W21); solo 23,000 to 28,000 |
+| smallest / largest pivot of M(sigma) | 2.4e-5 / 4.6e3 | 5e-6 to 1e-4 / 1e3 to 3e4 | 2.43e-5 / 4.56e3 (W41), 2.50e-5 / 4.55e3 (W37) |
+| lam | 8.99634 | 8.9962 to 8.9965 | t5's sigma 8.99634 (degrees 2 and 3 agree); lam - sigma was -1.03e-6 (W41), -3.3e-5 (W13), +1.22e-4 (W3) |
+| gamma = 1/lam | 0.1111563 | 0.111154 to 0.111158 | |
+| iterations to tol 1e-15 | 3 | 3 to 4; P(at most 16) 0.98 | 3 at W41 and W37 |
+| seconds per iteration step | 100 | 60 to 600 | 191, 98, 91 (W41); 473, 484, 558 (W37, factor line late in the other job's iterations) |
+| max abs M(lam)x / max abs x | 1e-28 | 1e-29 to 1e-23 | 8.117e-29 (W41), 6.649e-24 (W37) |
+| lam(after) - lam(before), compare step | magnitude 1e-22 | 1e-25 to 1e-19 | +2.040e-25 (W41), +2.218e-20 (W37), -4.132e-24 (W13), +2.899e-21 (W3) |
+| max resident set | 3.3 GB | 2.8 to 4.2 GB | 3.31 GB (W41) |
+| end of the checks and the rule | S + 8 min | S + 3 to S + 14 min | 7 min (W41) |
+| Newton line 1 prints | 04:15 UTC 17 Dec | 03:40 to 05:30 | S + 8 min + 9,100 s, with S = 01:33 UTC (units started 01:32:44, this edit before any check line) |
+| Newton line 2 prints | 06:45 UTC | 05:30 to 09:00 | + 9,100 s |
+| factor line prints | 18:10 UTC 17 Dec | 15:30 to 23:00 | + 41,000 s |
+| end of the run | 18:20 UTC 17 Dec | 15:40 to 23:30 | factor line + 485 s (W41), 1,700 s (W37) |
+| exit code | 0 | P 0.8 | the gate or the rule stops it with P 0.15 |
+
+## Scored: the checks and the stop rule (read 01:34 UTC; checks.log, probe_stop.txt; the chain started 01:32:42, the main run 01:33:25)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| \`plain\` check, max abs F | 2e-24 (1e-25 to 8e-24) | 2.949e-24 | hit, 1.5 times the point; planchk's W44 own plan outward read 2.588e-24 |
+| \`stored\` check, max abs F | 1.7e-24 (4e-26 to 5e-24) | 3.571e-24 | in range, 2.1 times the point; ratio 368 to the walk's 9.709e-27; plain / stored 0.83 (P within 1.5 times: hit) |
+| \`control\`, max abs F | 3.5e-4 (1e-4 to 1e-3) | 3.293e-04 | hit; 3.366e-4 at W41, so the rise with the point did not continue |
+| check seconds, plain / stored / control | 150 / 50 / 70 | 23 / 10 / 10 (run clocks) | MISSED below the ranges: the machine was idle (load 3 to 5), job 5's checks ran beside two factors |
+| stop rule | go, P 0.95 | go stored 3.571e-24 control 0.0003293 plain 2.949e-24 | hit |
+| end of the checks and the rule | S + 8 min (S + 3 to S + 14) | 01:33:25, S + 41 s | MISSED early, for the same reason |
+
+The main run began 01:33:25 with the machine idle but for the M 384 check's setup, so the Newton steps may run faster than forecast until that job's calls start; the Newton rows stand until line 1 prints.
