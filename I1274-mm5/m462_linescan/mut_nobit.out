@@ -1,0 +1,12 @@
+selftest round trip: hi + lo -> integer -> float equals the exact sum rounded once: ok
+selftest monomial n6.c: d6 max 6.3896e-13 (expect 6.3896e-13), R21 64, R42 64 -> smooth (expect 64, smooth): ok
+selftest monomial n7.p: d6 max 1.5977e-13 (expect 1.5977e-13), R21 64, R42 64 -> smooth (expect 64, smooth): ok
+selftest white noise: n6.a noise: R21 1.04/0.979, R42 1.28/1.04 -> non-smooth, non-smooth (expect non-smooth): ok
+selftest floor: n7.m (all zero): at the floor (expect at the floor): ok
+selftest planted step: flags [(11, 6, 201)] (expect entry 11 at a = +6 only, ratio about 200): ok
+selftest null count: white noise 320 x 41: flagged mean 73.1, max 92 (must be above 0, else the rule never fires): ok
+selftest verdict: one step of ratio 150: 'jump' (expect jump): ok
+selftest control smooth base: rise whole 2.5e+08x, entry infx (expect both at least 10x): ok
+selftest control noisy base: rise whole 1.89x (expect below 10: fails as ordered), entry infx (expect at least 10x): ok
+selftest bit identity: equal vectors are identical; one ulp in a low part is detected: FAIL
+selftest result: FAILED
