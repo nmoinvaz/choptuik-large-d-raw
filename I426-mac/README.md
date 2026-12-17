@@ -70,3 +70,12 @@ Protocol of the finer run (written before it; approved by the owner; the same te
   mutation runs at the same settings (MUT=eps, also capped at 6 hours) and must miss, by --expect=miss.
 - Forecast: about 4.2 hours, all 1482 inside, with B[5][15] (D_5 against C_0) at 0.98 of I184's radius.
 - This is the last setting tried; if it fails, the result stands at the better of the two runs.
+
+The finer run (in progress).
+
+- a_c1mp_t1e-34_clean.log: started 2026-12-17 16:10:55 UTC, so the 6-hour cap falls at 22:10:55. This copy is a
+  snapshot at step 1400 (s = 0.8042, 14,280 s); the final log replaces it.
+- load_t1e-34_clean.log: when other jobs on this Mac started and ended (another session's laws/heegner49.py with 8
+  workers, an hp release build), with the run's step at each. Unloaded the run takes 6.1-6.5 s per step, as the 1e-30
+  run did along the whole path; from about 17:58 to 19:40, beside those jobs at load 40-65, it took 12-18 s per step
+  (the nice-10 process ran on the efficiency cores), and at step 1400, load 9, 7.7 s.
