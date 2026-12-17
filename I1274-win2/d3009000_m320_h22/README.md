@@ -32,3 +32,7 @@ My hpkernel of 2026-12-11 had no `Solver.mode_lu`, `mode_lu_solve` or `mode_jvp`
 | control (`--mutate=chart`, stored) | 4.142e-4 | 18 | 3.4e-4 (1e-5 to 1e-3) |
 
 `rule.py`: `go stored 3.924e-25 control 0.0004142 plain 3.185e-25 (information)`; the main run started 15:43:33 UTC.
+
+## Result (2026-12-17 20:39 UTC)
+
+lam 9.089462219133499276, gamma = 1/lam 0.11001750993529408740 at D 3.009, M 320, tilted designed chart, state `nh309h22w_D3.0090_M320.npz` (W61), 22 nodes, plan stored, residual inverse iteration at sigma 9.08945 (1.72e-5 below lam), block storage. Three iterations (changes +1.222e-5, -2.275e-10, +6.2e-16 from sigma; 260.7, 209.3, 157.0 s), max abs M(lam)x / max abs x 1.542e-23. After two Newton steps (|F| 3.924e-25 (stored check) -> 4.198e-28 (2283 s) -> 4.634e-28 (2259 s), dDelta -2.670e-28 and +8.785e-31) lam moved by +4.314e-21 (gamma -5.222e-23) against the products at the state before them. Factor 12,331 s (pivots 2.19e-5 to 1.254e4, sign +0). Main run 17,719 s (15:43:33 to 20:38:52 UTC), exit 0; wall 17,863 s with the checks, python-tree cpu 167,945 s, peak working set 2.51 GB, peak commit 2.49 GB, free physical memory never below 23.5 GB (the launcher's samples). Files: `rii_m320_block` (jsonl rows), `rii_m320_block.log`, `rii_newton.npz` (the state after step 2, 1047070 bytes), `chain.exit`, `memlog.txt`, `gate.out`. Scored against `forecast.md`: one value far from dh370's W45 run, the converged residual (1.5e-23 against 5.8e-27), recorded there with no cause found.

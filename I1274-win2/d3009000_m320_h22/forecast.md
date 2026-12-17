@@ -53,3 +53,24 @@ Revision, made before step 2's line and before the factor: speed ratio 0.24 of d
 | resident set at the factor's start | 3.5 GB | 1.84 GB (commit 1.81 GB) so far | factor still forming |
 
 The factor started about 16:59 UTC; forecast 9,000 s, so the factor ends about 19:30 UTC, iterations after it.
+
+## Scored: factor, iterations and end (read 20:40 UTC; rii_m320_block, rii_m320_block.log, chain.exit; exit 0)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor seconds | 9,000 revised (5,000 to 20,000); first 20,000 (10,000 to 45,000) | 12,331 | hit (1.37x the revised point) |
+| smallest / largest pivot | 2.4e-5 / 6e3 | 2.19e-5 / 1.254e4 | hit, the largest 2x above the point |
+| sign of M(sigma) | +0 | +0 | hit |
+| lam | 9.0895 (9.0885 to 9.0905) | 9.089462219133499276 (sigma 9.08945 was 1.72e-5 below) | hit; miss of the fit 1.7e-5 (forecast near 1e-5) |
+| gamma = 1/lam | 0.110016 (0.110004 to 0.110028) | 0.11001750993529408740 | hit |
+| iterations to tol 1e-15 | 3 (3 to 5) | 3 (changes +1.222e-5, -2.275e-10, +6.2e-16; corrections 3.0e-6, 3.2e-13, 1.5e-18) | hit |
+| seconds per iteration | 60 revised (40 to 250); first 150 (80 to 450) | 260.7, 209.3, 157.0 | first range hit; revised range missed by 4% on the first (the iterations ran at 0.6 to 1.0 of dh370's, not 0.24) |
+| max abs M(lam)x / max abs x | 1e-26 (1e-27 to 1e-15) | 1.542e-23 | in range, 1,500x above the point; dh370's W45: 5.8e-27 (W45's state |F| 1.5e-27, here 4.6e-28) |
+| lam(after Newton) - lam(before), magnitude | 3e-22 (1e-24 to 1e-17) | +4.314e-21 (gamma -5.222e-23) | hit |
+| max resident set (python tree) | 3.5 GB (2.6 to 5.5) | 2.51 GB working set | miss, below the range |
+| commit peak | 4.5 GB (3 to 8) | 2.49 GB | miss, below the range |
+| whole run | 15,500 s revised (9,500 to 35,000); first 33,000 (17,000 to 75,000) | main run 17,719 s (15:43:33 to 20:38:52 UTC); wall 17,863 s with the checks; cpu 167,945 s | hit |
+| exit code | 0 | 0 | hit |
+
+The residual of the converged iterate is the one value that sits far from W45's. The iteration is the same code with the same tolerance, the factor's pivots are of the same size, and the state's own |F| is lower, so I do not have the cause; the difference to dh370's value is recorded here, not explained. lam changes by 4.3e-21 between the products at the state before and after the Newton steps, so the residual does not move lam at the quoted digits.
+Net misses: the Newton and factor speed (2.6x and 1.4x off the first forecast, in the direction of this machine being faster), the memory (below), the residual (in range but far from the point).
