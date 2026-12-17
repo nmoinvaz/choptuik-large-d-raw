@@ -111,3 +111,35 @@ cpu and memory at 14:07:00: this job 976% cpu (cputime over etime), rss 1.82 GB,
 Newton step seconds, jobs 2 to 5: step 1 7,634 (W13), 8,441 (W21), 7,405 (W37), 9,062 (W41); step 2 5,542 (W13), 8,005 (W21), 9,449 (W37), 9,111 (W41).
 
 Revised after the line (written 14:07 UTC): the factor started 14:06:32 beside job 4's factor (since 13:18:36), both 10 threads. Factor seconds 47,600 (38,000 to 60,000). Factor line prints about 03:20 UTC 17 Dec (00:40 to 06:50); end of the run about 03:50 UTC 17 Dec (01:10 to 07:20), the iterations and compare took 1,319 s in job 3. Pivots, lam, gamma, iterations, residual, compare step, peak memory and exit code stand as forecast.
+
+## Scored: the factor line (read 2026-12-17 01:23 UTC; run.log "[ 58793 s] M(sigma) at 8.98037 (block): sign +0 ln|det| nan pivots 2.43e-05..4.56e+03 (40589 s)"; the main run began 09:03:08, so the line printed 01:23:01)
+
+| quantity | forecast (14:07 revision) | actual | verdict |
+|---|---|---|---|
+| factor seconds | 47,600 (38,000 to 60,000) | 40,589 | in range, 0.85 of the point; job 4's factor took 41,960 s beside the same load, and this one ran its last 26 min beside job 4's iterations |
+| factor line prints | 03:20 UTC 17 Dec (00:40 to 06:50) | 01:23:01 | in range, 1 h 57 min before the point |
+| smallest pivot | 3e-5 (5e-6 to 2e-4) | 2.43e-05 | hit, 0.81 of the point; job 4 2.50e-05, W21 2.74e-05 |
+| largest pivot | 2e3 (5e2 to 1e5) | 4.56e+03 | in range, 2.3 times the point; job 4 4.55e+03 |
+| sign, ln\|det\| | sign +0, ln\|det\| nan | sign +0, ln\|det\| nan | hit, as every earlier job |
+
+cpu and memory at 01:23:19: this job 981% cpu (cputime over etime), rss 3.10 GB, peak 3.16 GB; job 4 961%, rss 2.95 GB, peak 3.12 GB; load average 11.5 (1 min), 12.3 (5 min), 14.1 (15 min).
+
+Revised after the line (written 01:25 UTC): the iterations and the compare step run now. Job 4's iterations took 473 s, 484 s and 558 s per step (3 steps, the third change -2.140e-15). End of the run about 01:55 UTC 17 Dec (01:40 to 02:20). lam, gamma, iterations (3 or 4), residual, compare step, peak memory and exit code stand as forecast above.
+
+## Scored: DONE (read 2026-12-17 01:31 UTC; run.log, `run`, /usr/bin/time block; the chain unit ended 01:31:06 UTC)
+
+| quantity | forecast (01:25 revision, else the table above) | actual | verdict |
+|---|---|---|---|
+| end of the run | 01:55 UTC (01:40 to 02:20) | 01:31:06 (run clock 59,278 s) | MISSED early, 9 min below the range: the 01:25 revision took job 4's 473 to 558 s a step, and job 4's steps ran beside this job's factor, while these steps ran beside job 4's last compare step and then alone; the 08:42 forecast (04:00, 01:20 to 07:30) held |
+| lam | 8.98037 (8.9800 to 8.9808) | 8.9803689721487306511 | hit, 3.1e-7 below the point; sigma was 1.03e-6 above lam |
+| gamma = 1/lam | 0.111354 (0.111349 to 0.111359) | 0.11135399927345415615 | hit, 7e-10 below the point |
+| iterations to tol 1e-15 | 3 or 4 (08:42: 4, 3 to 5) | 3 (corrections 2.983e-07, 2.360e-15, 7.651e-22) | hit |
+| seconds per iteration | 473 to 558 (08:42: 520, 400 to 700) | 191.0, 97.5, 90.6; compare step 84.9 | MISSED below the range, 0.2 to 0.4 times the point: the steps ran mostly alone |
+| max abs M(lam)x / max abs x | 1e-26 (1e-27 to 1e-23) | 8.117e-29 | MISSED below the range, 12 times under its low end |
+| lam(after) - lam(before Newton), compare step | magnitude 3e-23 (1e-25 to 1e-20) | +2.040e-25 (gamma -2.530e-27), 84.9 s | in range at its low end, 0.007 of the point |
+| max resident set | 3.3 GB | 3,314,048 kB (cgroup peak 3.1 G) | hit |
+| exit code | 0 | 0 | hit |
+| wall | | 16:27:58 (the chain with its checks 16:34:40), 976% cpu, user 578,805 s | |
+
+Newton step seconds, jobs 2 to 5: step 1 7,634 (W13), 8,441 (W21), 7,405 (W37), 9,062 (W41); step 2 5,542, 8,005, 9,449, 9,111. Factor seconds 44,003, 35,092, 41,960, 40,589.
+gamma(D): 0.1116160959602622627765391 (D 3.00975, job 4), 0.11135399927345415615 (D 3.009625, job 5).
