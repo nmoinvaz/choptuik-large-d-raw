@@ -60,3 +60,12 @@ dDelta is 3.8e-27 against W42's 1.5e-28: the start's offset is larger, and the s
 | P(gate 2: at most 1e-26) | 0.8 | passes, no restart | hit |
 
 The residual rose again, as at W42 (2.1e-28 to 1.9e-27) and W4: the noise level of about 1e-27. dDelta is 5.8e-32, the smallest yet. The factor started 03:19 UTC (forecast 34,500 s, so about 12:55 UTC; the iterations end about 13:20).
+
+## Scored: factor (read 12:45 UTC 12-17; run.log)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor seconds | 34,500 (27,000 to 42,000) | 33,958 (W42: 34,659, W32: 34,306) | hit |
+| smallest pivot | 2.5e-5 (1e-6 to 1e-4) | 2.36e-5 | hit |
+| largest pivot | 4e3 (5e2 to 1e8) | 6.21e3 | hit, 1.6x above the point |
+| sign of M(sigma) | +0 | +0 | hit |
