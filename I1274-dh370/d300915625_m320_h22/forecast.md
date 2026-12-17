@@ -40,3 +40,15 @@ Rate: sigma 9.06159 (t5); my fits over my rows give 9.061588 to 9.061596. The fi
 | stop rule | go | go (stored 2.493e-24, control 3.83e-4), main run started 13:31:56 UTC | hit |
 
 Plain and stored agree to four digits, so the stored plan is the state's own plan here. Newton step 1 is due about 16:10 UTC, step 2 about 18:50, the factor end about 04:25 UTC 12-18, the run end about 05:00.
+
+## Scored: Newton steps 1 and 2 (read 18:22 UTC; run.log, gate.out; both gates pass, factor starts)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 1: max abs F after | 5e-28 (1e-28 to 1e-25) | 1.043e-27 (from 2.493e-24, a 2,390x cut), dDelta +1.399e-28 | hit, 2x above the point |
+| Newton step 2: max abs F after | 1.5e-27 (1e-28 to 1e-26) | 8.247e-28 (cut 1.26x, did not rise), dDelta -5.140e-31 | hit |
+| Newton seconds per step | 9,500 (8,000 to 11,500) | 8617 and 8718 | hit, 9% below the point |
+| P(gate 2: at most 1e-26) | 0.85 | passes, no restart | hit |
+| gate 1 (cut at least 3x) | | passes | pass |
+
+Newton time is 1.076 times W45's mean (8,010 s), not the 1.19 I scaled by from the plan steps: about 6,150 plan steps at 1.40 s, so the stored plan grew less than the own plan's 3050/2531. The factor started about 18:20 UTC; at 34,500 s it ends about 03:55 UTC 12-18 and the run about 04:15.
