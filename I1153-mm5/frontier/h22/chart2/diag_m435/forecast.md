@@ -83,3 +83,51 @@ stored plan is shorter than the state's own plan on the old chart, since the new
 | D3 every other block at most 1e-5 | P 0.6 | at most 4.7e-30 (Delta row 1.4e-28) | hit |
 | D3 control max | 1e-27 to 1e-26 | 1.359e-28 (the Delta row; block 7 4.2e-30) | miss, low |
 My addendum's hypothesis (end rel rises when the stored plan is shorter than the own plan) is not supported by D1 and D1b: the same chart and the same x plan with 1695 and 2068 xi steps give end rel 3.75e-5 and 3.76e-5.
+
+## Batch 2 and D4 (t5's m436), written 05:10 UTC before either starts
+
+Order: D2 (at_z1 builds at W30, W40, W50, 4 threads each in parallel, then fblocks.py on each; I also read fblocks on D1's npz at W19, which is no new build), then D4 right after D2's short report.
+D2 table forecast: the one at the top of this file and its addendum (x steps 2431, xi steps 1950 to 2150: now a guess made after D1's 1695, so I widen it to 1600 to 2200).
+
+| D2 quantity | forecast | range |
+|---|---|---|
+| builds rc 0 at W30, W40, W50 | P 0.95 | |
+| state 0 \|F\| W30 / W40 / W50 | 7e-4 / 1.1e-3 / 1.6e-3 | as in the table above (W30 3e-4 to 1.5e-3, W40 5e-4 to 2.5e-3, W50 7e-4 to 3.5e-3) |
+| \|F\| / end rel | 14 at each | 12 to 16, P 0.8 |
+| fblocks block 7 max = the whole state 0 \|F\| at each | P 0.95 | every other block at most 1e-27 |
+| f1 top-band share of block 7 | 1.000 at each | at least 0.9 at each: P 0.6 |
+| W19 (D1's npz) block 7 and f1 share | block 7 = 5.162e-4, f1 share at least 0.9: P 0.7 | |
+| batch wall | 100 s per build (80 to 160), fblocks 20 s | batch ends by 05:15 |
+
+D4 (solve of the W58 design npz, renewal's flags: tol 1e-26, min_cut 0, gate 3 calls / 1e-3, it_max 8, chord_from 1e-5, chord_max 30, 10 threads, nice 10, tag diagD4):
+the trials W13/W16/W19 _newchart (starts at 3.4e-4 to 5.2e-4) took 1 Newton call and 8 chord steps and ended at 1e-27 (W19: 1.14e-27, 2263 s at load 20 to 30).
+
+| D4 quantity | forecast | range |
+|---|---|---|
+| converged, reason tol or floor, max\|F\| at most 1e-26 | P 0.8 | the other 0.2: gate or it_max |
+| Newton calls | 1 | 1 to 2 (P 0.85 for 1 or 2) |
+| \|F\| after call 1 | 1e-6 | 1e-9 to 1e-4 |
+| chord steps | 8 | 4 to 14 |
+| final max\|F\| | 5e-27 | 1e-28 to 2e-26 |
+| wall (idle machine, load about 5) | 1700 s | 1100 to 2800 s; the plan has 1895 steps against 2839 on the old chart |
+| Delta on the new chart minus Delta_old(W58) = 2.0499356811051292138 | +5.5e-9 | 3e-9 to 1.2e-8; P 0.7 inside 2.2e-9 to 9.2e-9 |
+| fblocks on the converged state: block 7 max | at most 1e-27 | |
+| same on the old-chart W58: block 7 4.2e-30 (batch 1) | | |
+Ends about 05:50 UTC if started at 05:20.
+
+## Batch 2 scoring (05:13 UTC)
+
+| item | forecast | observed | |
+|---|---|---|---|
+| builds rc 0 | P 0.95 | rc 0 at W30, W40, W50 | hit |
+| state 0 \|F\| W30 / W40 / W50 | 7e-4 / 1.1e-3 / 1.6e-3 | 8.550e-4 / 1.142e-03 / 1.645e-03 | all in range; W40 and W50 within 4%, W30 22% high |
+| \|F\|/end rel | 14 (12 to 16) | 13.9, 14.1, 14.2 | hit |
+| xi steps | 1600 to 2200 | 1742, 1683, 1818 | hit |
+| x steps | 2431 (P 0.9) | 2431 at all three | hit |
+| margin | 5.9e-4 to 6.0e-4 (P 0.9) | 6.054e-4 (W30), 5.964e-4, 5.954e-4 | W30 above the range |
+| block 7 max = the whole state 0 \|F\| at each | P 0.95 | yes at W19, W30, W40, W50 | hit |
+| every other block at most 1e-27 | | at most 2.5e-27 (W50 block 6, the converged state's own residual) | slight miss |
+| f1 top-band share at least 0.9 at each | P 0.6 | 0.987 (W19), 0.914, 1.000, 0.973 | hit |
+| W19 block 7 5.162e-4, f1 share at least 0.9 | P 0.7 | 5.162e-4, 0.987 | hit |
+| growth smooth, no jump above 2x between neighbours | P 0.75 | 1.66x, 1.34x, 1.44x, 1.25x over 11, 10, 10, 8 points | hit |
+| batch wall | 100 s per build (80 to 160), ends by 05:15 | 80 to 84 s, ended 05:12:22 | hit (builds near the low end) |
