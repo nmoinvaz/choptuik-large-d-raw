@@ -239,3 +239,32 @@ the f64 floor (model far below |F|, |F(t)| flat) and the filter (model near |F|)
 | cause | filter's settings (removed descent) P 0.6; f64 floor P 0.2; neither P 0.2 |
 | machine time to the end | 3.4 h (3.0 to 4.0); the 4 h cap is hit at P 0.12 |
 | peak RSS | 3.3 GB (2.8 to 4.0) |
+
+## Scored: c5_line, the full-step run (t5 m482 option A; scored 2026-12-17 23:27:58 UTC; B384/c5_line/c5_full.jsonl, c5_summary.md)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| rebuilt step prints call 5's log line | yes, P 0.85 | yes, character for character | hit |
+| max\|dz_kept\| | 2.8e-6 (1.5e-6 to 6.4e-6) | 6.95e-10 (\|dz_kept\|_2 2.29e-9; max\|dz_full\| 6.454e-06 is all in the removed directions) | MISSED, 4,000 times below |
+| \|dDelta\| of dz_kept | 5e-11 (1e-12 to 1e-9), below 1e-9 P 0.9 | 1.0e-16 | below 1e-9 hit, range missed |
+| Delta part of the 10 removed together | below 1e-9, P 0.8 | -1.52e-14 | hit |
+| \|F + J dz_full\|_2 / \|F\|_2 | below 0.01, P 0.75 | 2.7e-9 | hit |
+| \|F + J dz_kept\|_2 / \|F\|_2 | at least 0.9, P 0.6 | 0.9999977 | hit |
+| share of F in the removed directions' images | at least 0.9, P 0.6 | 0.9999977 | hit |
+| 13 trials along dz_kept fail Armijo | P 0.9; k = 11, 12 pass P 0.2 | all 13 fail, none passes | hit |
+| \|F\|_2 along dz_kept for t <= 2^-4 within 1% | P 0.75 | within 3e-7 | hit |
+| \|F(1)\|_2 along dz_kept above \|F\|_2 (ratio 1.2) | P 0.85 | 0.9999977, below | MISSED |
+| \|F(t)\|_2 along dz_full below \|F\|_2 for some t | P 0.75 | for every t | hit |
+| \|F(1)\|_2 along dz_full above \|F\|_2 | P 0.8 | 4.56e-17, 2.0e-6 of \|F\|_2 | MISSED |
+| jvp against the difference, control | own product fits better, P 0.9 | 1e-10 and 5e-10 against 1.0 and 468 | hit |
+| cause | filter's settings P 0.6; f64 floor 0.2; neither 0.2 | filter's settings (kept-space slope 4.6e-6 below Armijo's 1e-4) | hit |
+| machine time | 3.4 h (3.0 to 4.0), cap hit P 0.12 | 2 h 13 min (step built after 1.91 h); the cap not hit | below the range |
+| peak RSS | 3.3 GB (2.8 to 4.0) | 2,091.5 MB (cgroup 2 G) | below the range |
+
+The two missed signs share one cause. I took the quadratic term of F at the full step to be as large as the kept step
+of call 4 implied (F'' of order 1). It is 4.6e-17 at |dz_full| 6.5e-6, so the full step is an accurate Newton step.
+
+t5's m479 forecast: |F| along the kept step within a factor 3 of 2.2e-12 for small t, hit (within 3e-5 of it at every t);
+rises for t near 1, missed (it falls to 0.99997 of it); the kept |dDelta| below 1e-9, hit (1.0e-16). Its conclusion, the
+floor of the f64-Jacobian step, does not hold: the f64 step is accurate here (model residual 2.7e-9 of |F|); the floor
+is the filter's, in the kept space.
