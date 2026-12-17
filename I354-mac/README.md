@@ -32,3 +32,15 @@ wording of the structural-order line), `--M=3 --scan --json=cert_scan_M3.json` (
 the `mutations_M.py` entries `S_series_M3`, `S_series_M3_box` (`--mutate=series`, exit 0: caught) and `S_control_rp`
 (`--rp=0.13 --k=10`, exit 2: fails), each to `cert_<name>.log`. `compare.log` and `compare.json` are
 `review_354/sector_m3/compare.py` at 0c66f3b9 (exit 0): the two implementations entry by entry (§9.3).
+
+`discs_m3/`: part 2b of #354, lemma 6b₁(3)'s 183 disc certificates and its covering, checked by a second
+implementation (`solver/proof/review_354/discs_m3/disc_m3.py` and `cover_m3.py`, branch `wip/i354-discs-m3`, code at
+2e21617c; notes `notes/P2_remaining.md` §10). python 3.14.7, python-flint 0.9.0, FLINT 3.6.0, mpmath 1.3.0, at nice 10.
+`run_discs_m3.sh` gives every command; `exit_codes.txt` has the 14 exit codes. `checkeq.log` and `checkm1*.log` are
+(D0): the right-hand side against `lemma6_usys_M.SysUM.rhs`, and the code at M = 1 against `p2c_disc.py`
+(`checkm1_compare.txt`). `checkrecon.log` is (D1): the inputs, this review's ray values against the stored centre sets,
+and the arcs at two step sizes; `recon_m3.json` holds the reconstructed values y⁺(c_jk; p̂). `all.log` and
+`disc_m3_all.jsonl` are (D2): 183 of 183 discs certified (`own_summary.txt`, per row). `cover_stored.log` and
+`cover_own.log` are (D3), the covering on the stored flags and on this review's verdicts. The controls, each exit 1:
+`K1_radius16.log` (disc (11, 0) with radius 16), `K2_sign.log` (the fast term's sign flipped, 0 of 12),
+`K3_cover_drop.log`, `K4_cover_gap.log`, `K5_cover_droprow0.log` and `K6_checkeq_coef.log`.

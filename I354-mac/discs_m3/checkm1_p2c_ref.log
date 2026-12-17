@@ -1,0 +1,5 @@
+disc (0, 0) t 0.000000 r 24 n 70 input stored: ok, Lambda 0.1699, max M 0.1286, F0 1.76e-116 [0.4 s]
+disc (11, 0) t 0.000000 r 10 n 40 input stored: ok, Lambda 0.4397, max M 15.49, F0 3.39e-43 [0.1 s]
+2 of 2 discs certified (0 s); records /Users/nathan/Source/raw-i354c/I354-mac/discs_m3/p2c_disc_m1_regression_ref.jsonl
+nice -n 10 $PY p2c_disc.py --discs=0:0,11:0 --tag=m1_regression_ref --out=$OU  0.48s user 0.01s system 99% cpu 0.495 total
+exit 0
