@@ -53,3 +53,17 @@ Newton step seconds, jobs 2 to 6:
 | end of the checks and the rule | S + 8 min (S + 3 to S + 14) | 01:33:25, S + 41 s | MISSED early, for the same reason |
 
 The main run began 01:33:25 with the machine idle but for the M 384 check's setup, so the Newton steps may run faster than forecast until that job's calls start; the Newton rows stand until line 1 prints.
+
+## Scored: Newton line 1 and the gate (read 2026-12-17 03:51 UTC; run.log "[ 8268 s] newton 1: |F| 3.571e-24 -> 4.847e-29, dDelta +6.416e-27 (8258 s)", gate 03:51:17 (journal, copied to gate.log))
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton 1 max abs F after | 4e-27 (5e-28 to 1e-25) | 4.847e-29 | MISSED below the range, 10 times under its low end; the step cut 73,700 times, W41's cut 446; the stored start was 3.571e-24, so the series' exact Newton step removed nearly all of it |
+| the gate, cut at least 3 times | P 0.93 | passes ("gate 1: |F| 3.571e-24 -> 4.847e-29 passes") | hit |
+| dDelta, step 1 | magnitude 5e-29 (1e-31 to 1e-27), sign open | +6.416e-27 | MISSED above the range, 6.4 times over its top: dDelta follows the size of the start |F| (W41 8.8e-25 gave +4.6e-29; this 3.6e-24 gave +6.4e-27) |
+| Newton 1 seconds | 9,100 (7,500 to 11,500) | 8,258 | hit, 0.91 of the point |
+| Newton line 1 prints | 04:15 UTC (03:40 to 05:30) | 03:51:13 by the log's clock (gate read 03:51:17) | hit, 24 min before the point |
+
+cpu and memory at 03:51:28: this job 976% cpu (cputime over etime), rss 1.63 GB, peak 1.64 GB; the m384 job's call 1 beside it (see the m384 folder); load average 15.1 (1 min), 18.4 (5 min), 19.6 (15 min).
+
+Revised after the line (written 03:52 UTC): step 2 limit 1e-26 against a step-1 end of 4.847e-29, so the gate fails only if step 2 raises |F| 200 times. |F| after step 2: 3e-28 (3e-29 to 1e-26); P(at most 1e-26) 0.95. Newton line 2 prints about 06:10 UTC (05:20 to 08:00, step 2 at 8,300 s, 7,000 to 11,000). dDelta step 2: magnitude 1e-29 (1e-31 to 1e-27). The factor, pivots, lam, gamma, iterations, residual, compare step, memory and exit code stand as forecast; factor line about 17:40 UTC 17 Dec (15:00 to 22:00), end of run about 17:50.
