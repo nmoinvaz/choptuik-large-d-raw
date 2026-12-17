@@ -167,3 +167,21 @@ Per t5 m473 the calls are scored only at convergence by the registered rule. The
 ## Revised at the end of W44 (written 2026-12-17 19:24 UTC; not a scoring)
 
 W44's chain ended 19:21:08, so B384 runs alone from here. Call 5 began 16:38:47 and is 2.7 h in (961% cpu, rss 2.34 GB at 19:22). Calls 2 to 4 took 3.5 h beside W44's factor; alone a call was forecast at 2.0 h (1.4 to 3.0). The 2.7 h are about 0.77 of a call beside W44 (2.7 / 3.5), so the rest is about 0.23 of a call alone, 0.5 h: call 5 ends 19:50 UTC (19:30 to 20:40). Later calls, if call 5 does not end the run, take 2.0 h alone: call 6 ends 21:50 (21:30 to 23:30). The calls in all (5 at P 0.4, 6 at P 0.4, 7 or more at P 0.2), the end |F|, last |dDelta| and cap forecasts of the 16:41 revision stand; the solve ends 19:50 if call 5 is the last, else 21:50, with the point check and spectrum about 1 h after (the 16:41 estimate of 22:15 for the latest case moves to 22:50).
+
+## Scored: B384 by the registered rule (read 2026-12-17 19:34 UTC; m384_stop.txt, B384/*.json, *.log; the clock read 2026-12-17 19:33:54 when this section was written)
+
+The solve ended without a converged state: call 5 began 16:38:47 and at 19:32:52 its line search found no step ("no step: line search", all halvings), after the junk-frozen step again removed 10 directions (sigma as in call 4) with max|dz| 6.454e-06 before removal. m384.sh stopped itself at 19:32:53 (unit m384 failed, exit status of the stop): "B1 FAIL reason line search, |F| 2.225e-12 (bar 1e-10), last step 4.34e-11 (bar 1e-09; |dDelta| of Newton call 4); Delta 2.0509531383259773394734, calls 4, chord rows 0, wall 48589.5 s". The failed row is in the pilot's json (reason line search, converged False), not in the jsonl; the trial |F| of the halvings are not recorded. The kit's B1 takes tol, floor, floor_cut, it_max and stall as lawful stops (m384_summary.py STOP_OK); line search is not one, so B1 fails although both numeric bars hold. Nothing after B1 ran: no point check, no spectrum, no B2/B3, no K384, N384 or Z384. No kit file edited, nothing rerun.
+
+| quantity | forecast (revised 16:41, 19:24) | actual | verdict |
+|---|---|---|---|
+| call 5 end | 19:50 UTC (19:30 to 20:40) | 19:32:52 (2 h 54 min, 10,445 s) | hit, 17 min before the point, inside the range; no slowdown from W44 ending or t5's A/B: 2.90 h against call 4's 3.53 h |
+| calls in all | 5 at P 0.4, 6 at P 0.4, 7 or more at P 0.2 | 4 states, call 5 failed in its line search | MISSED: no row 5 |
+| end \|F\| | 1e-13 (1e-15 to 2e-12) | 2.225e-12 (state 4; call 5 gave no state) | above the range top by 1.1 times |
+| last \|dDelta\| | 1e-12 (1e-14 to 1e-10) | -4.3416e-11 (call 4, the last step taken) | in range, 43 times the point |
+| Delta(384) - Delta(320) | -2.1e-6 (-1e-6 to -4e-6) | -7.6037e-06 (Delta 2.0509531383259773) | MISSED, as at calls 3 and 4 |
+| B1 | pass, P 0.75 | FAIL, reason line search | MISSED |
+| peak RSS | 2.6 GB (2.1 to 3.5) | 3,335.6 MB | in range |
+| cap (30 h from 06:03) | P(hit) 0.02 | not hit; wall 48,589.5 s = 13.5 h (this restart 13 h 30 min) | hit |
+| spectrum, point check | | not run | |
+
+The end of the run is at the lowest |F| of any M 384 run with --junk at this setting (the D3.0145f record 2.446e-11, the D3.0150 and D3.01475f ones 2.75e-11 and 2.68e-11), by 11 times. The earlier ones ended at stall or it_max at about 2.7e-11 (kit README table); this one ended by a line search that found no decrease of |F|_2 below 2.225e-12 with its step.
