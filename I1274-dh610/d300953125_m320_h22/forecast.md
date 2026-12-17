@@ -67,3 +67,19 @@ The main run began 01:33:25 with the machine idle but for the M 384 check's setu
 cpu and memory at 03:51:28: this job 976% cpu (cputime over etime), rss 1.63 GB, peak 1.64 GB; the m384 job's call 1 beside it (see the m384 folder); load average 15.1 (1 min), 18.4 (5 min), 19.6 (15 min).
 
 Revised after the line (written 03:52 UTC): step 2 limit 1e-26 against a step-1 end of 4.847e-29, so the gate fails only if step 2 raises |F| 200 times. |F| after step 2: 3e-28 (3e-29 to 1e-26); P(at most 1e-26) 0.95. Newton line 2 prints about 06:10 UTC (05:20 to 08:00, step 2 at 8,300 s, 7,000 to 11,000). dDelta step 2: magnitude 1e-29 (1e-31 to 1e-27). The factor, pivots, lam, gamma, iterations, residual, compare step, memory and exit code stand as forecast; factor line about 17:40 UTC 17 Dec (15:00 to 22:00), end of run about 17:50.
+
+## Scored: Newton line 2 and the gate (read 2026-12-17 06:18 UTC; run.log "[ 17106 s] newton 2: |F| 4.847e-29 -> 7.992e-29, dDelta -3.064e-31 (8838 s)", gate 06:18:50, copied to gate.log)
+
+| quantity | forecast (revised 03:52) | actual | verdict |
+|---|---|---|---|
+| Newton 2 max abs F after | 3e-28 (3e-29 to 1e-26) | 7.992e-29 | hit; the step did not cut |F| (4.847e-29 -> 7.992e-29, 1.65 times up): the run is at its floor, as W41's step 2 was |
+| the gate at step 2, |F| at most 1e-26 | passes, P 0.95 | "gate 2: |F| 4.847e-29 -> 7.992e-29 passes" | hit; the restart rule (m379, |F| above 1e-26) does not apply |
+| dDelta, step 2 | magnitude 1e-29 (1e-31 to 1e-27) | -3.064e-31 | hit, low in the range |
+| Newton 2 seconds | 8,300 (7,000 to 11,000) | 8,838 | hit, 1.06 of the point |
+| Newton line 2 prints | 06:10 UTC (05:20 to 08:00) | 06:18:34 | hit, 9 min after the point |
+
+Delta after the two steps: step 1 +6.416e-27 and step 2 -3.064e-31, so the second step moved Delta by 5e-5 of the first, and the factor starts from a state converged to its floor.
+
+cpu and memory at 06:18:58: this job 975% cpu, rss 1.87 GB, peak 2.44 GB (Newton steps); the B384 pilot beside it 921% cpu, rss 0.88 GB; load average 16.8 (1 min), 18.4 (5 min), 18.7 (15 min).
+
+Revised after the line (written 06:20 UTC): the factor starts at 06:18:50. Factor line (factor seconds 41,000, 35,000 to 50,000): 17:45 UTC 17 Dec (16:10 to 20:10). The iterations, the compare step and the end of run follow it: end of run 17:55 UTC (16:20 to 20:40; the iteration steps run 3 to 5 times faster alone, and B384 stays beside until then). The rest stands as forecast: pivots 2.4e-5 / 4.6e3, lam 8.99634 (8.9962 to 8.9965), gamma 0.1111563, iterations 3, M(lam)x residual 1e-28, compare step 1e-22, rss 3.3 GB, exit 0 P 0.8.
