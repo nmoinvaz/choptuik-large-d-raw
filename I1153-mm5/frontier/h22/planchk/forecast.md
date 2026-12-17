@@ -183,3 +183,19 @@ Gate 1e-20 passes; the run took 3 min 48 s (20:17:38 to 20:21:26). The stored an
 
 points.md rows: W55 stored 1.226e-27 (ratio 1.000), own 1.225e-27 (forecast 3e-26, 5e-27 to 1e-24: MISS below), own plan 2,952 steps (2,771 used); W56 8.937e-27 (1.000), own 8.936e-27 (hit), own plan 3,050 steps (2,839 used). Gate 1e-20 passes; run 23:12:59 to 23:16:49 (3 min 50 s), rc 0, no lane_stop.txt.
 Own \|F\| does not grow with plan age (the plan of R4 is 4 and 5 points old): the gate at 1e-20 is not approaching.
+
+## W57/W58 per-point check, forecast written 2026-12-17 04:52 UTC, before the run
+Run: `PC_H=<mirror> PC_Q=/Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/planchk bash point_check.sh W57 W58`, venv-1274, 4 threads, nice 10, load 8 (was 20 to 35 at W53 to W56). The mirror is a scratch directory with W57/ and W58/, each holding symlinks to the standard-name .json and .npz only. Why: under t5's m431 layout each folder has two nh*_M320.npz (the standard name and the rerun's wc copy), so point_check.sh's state() sees two files and returns 2 ("state files"); I do not patch the script. The standard-name files are cmp-equal copies of the rerun's. The own-plan step counts are already in the pilot logs (W58 3,176; W57 see run_W57c.out), so they are not forecast.
+| Row | W57 | W58 |
+|---|---|---|
+| walk record \|F\| | 5.561e-28 | 1.359e-28 |
+| stored \|F\| / record | 1.000 (0.98 to 1.02) | 1.000 (0.98 to 1.02) |
+| own \|F\| | 5.6e-28 (1e-28 to 1e-26) | 1.4e-28 (1e-28 to 1e-26) |
+| gate 1e-20 passes | P 0.97 | P 0.97 |
+| exit code | 0 (P 0.93) | |
+| wall of the pair | 3 min 30 s (2 min 30 s to 6 min) | |
+
+### W57/W58 per-point check scored, 04:55 UTC
+Run 04:52:44 to 04:55:11 (2 min 27 s), rc 0, no stop file. points.md rows: W57 record 5.561e-28, stored 5.561e-28 (1.000), own 5.561e-28, own plan 3,122 steps (2,771 used); W58 record 1.359e-28, stored 1.359e-28 (1.000), own 1.124e-27, own plan 3,176 (2,839 used).
+Forecast vs actual: stored ratio hit (both); own |F| W57 hit (5.6e-28), W58 inside the range but 8x above the point value (1.1e-27 against 1.4e-28); gate P 0.97 hit; exit 0 hit; wall 2 min 27 s against 2 min 30 s to 6 min: MISS by 3 s (fast). The gate 1e-20 is nine orders away.
+point_check.sh was not patched. Seam to report: with the m431 layout (two nh*_M320.npz per folder) its state() and rec() return two files, so it refuses W57 and W58 (rc 2) unless given a one-file view; the mirror (symlinks, scratch) did that. A one-line fix would be to skip the wc copy in state() and rec() (grep -v 'h22wc_'); I did not apply it.

@@ -18,3 +18,11 @@ Basis: README.md of the folder (cost table, bars), the three trials of 2,263 to 
 | offsets: O1 \|d5\| <= 5e-11 | \|d5\| 4e-12 (1e-12 to 2e-11): P 0.85 |
 | RENEW yes | P 0.65 overall; start to RENEW yes 3.4 h (2.7 to 5.0) |
 | W59 (lane B, FIRST_CTL=1) | build passes B1, B2, KEEP: P 0.85; first walk check yes with both controls printing no: P 0.8; call count 1 to 2 |
+
+## Steps 3 and 4 scored, and the schedule rows restated before step 5 (04:55 UTC 2026-12-17)
+| Row | forecast | actual | |
+|---|---|---|---|
+| step 3 stub test | rc 0, all judged as expected P 0.9; 150 s (90 to 400) | rc 0, 26 ok, 407 s | rc hit, wall MISS by 7 s (slow) |
+| step 4 DRY | passes P 0.9 | rc 0 at 04:55:24 to 04:55:25; first line "anchors 54..59 (W53..W58)", last line "RENEW dry: every step printed, nothing run", 0 "would STOP" | hit |
+The one risk I named (the preflight's walk-check test of W57 and W58) did not fire. Not in the forecast: under the m431 layout point_check.sh needs a one-file view of W57 and W58 for its own run; the renewal's own point check runs on chart2/W<n>/, which holds one solved .npz per point, so it is unaffected.
+Restated now, before step 5: the machine is quiet (1-minute load 6, the venv-weil jobs gone), where the rows above assumed 30 to 35. The W58 rerun's call 1 took 1,855 s at load 8 against 3,036 s at load 25 to 32 for W57's. Rows that scale with load, new values: builds 18 min (13 to 30); each solve 2,300 s (1,800 to 3,200); three pairs 2.2 h (1.7 to 3.2); start to RENEW yes 2.8 h (2.2 to 3.9). All other rows stand. The load can rise again when the other session's jobs return.

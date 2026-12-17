@@ -2840,3 +2840,16 @@ W58 ended at it_max 04:17:20 after 8 steps, |F| 1.09e-14, wall 18,199 s (walk ch
 | wall, end | 2,750 s (2,400 to 3,500), end 05:05 UTC (04:58 to 05:17) |
 | Delta change vs state 8 | +1e-16 (1e-17 to 1e-14) |
 | walk check yes | P 0.75 (needs \|F\| < 1e-26 and converged); d6 inside 5e-11 P 0.98 |
+
+### W58 rerun, scored 2026-12-17 04:51 UTC (ended 04:51:17)
+| Row | forecast | actual | |
+|---|---|---|---|
+| state 0 control | 1.09e-14, +1.52e-16, 2839 steps | the same | hit |
+| call 1 | 2,500 s (2,200 to 3,000); state 1 1e-25 (1e-27 to 1e-22) | 1,855 s; 1.24e-25 | wall MISS (fast), \|F\| hit |
+| chords | 1 taken (0 to 2); after 1e-27 (1e-28 to 1e-26) | 1 taken, 0 rejected; 1.36e-28 | hit (at the low edge) |
+| steps used | 2 (2 to 4) | 2 | hit |
+| end | converged P 0.80 | converged, tol | hit |
+| wall, end | 2,750 s (2,400 to 3,500), 05:05 (04:58 to 05:17) | 2,020 s, 04:51:17 | MISS (both, fast) |
+| Delta change vs state 8 | +1e-16 (1e-17 to 1e-14) | +2.58e-16 | hit |
+| walk check yes | P 0.75; d6 inside bar P 0.98 | yes, d6 -1.998e-12 | hit |
+Call 1 ran 1.6x faster than W57's (3,036 s) at load 8 instead of 25 to 32: the lower range I took from W57 did not allow for the load drop that I had just seen.
