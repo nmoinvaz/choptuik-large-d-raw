@@ -1,0 +1,23 @@
+usage: pilot.py [-h] [--selftest] [--selftest_reuse] [--selftest_chart]
+                [--D D] [--Delta0 DELTA0] [--prev PREV] [--prev2 PREV2]
+                [--mutate MUTATE] [--threads THREADS] [--tag TAG]
+                [--it_max IT_MAX] [--tol TOL] [--accept ACCEPT]
+                [--floor_ratio FLOOR_RATIO] [--floor_dz FLOOR_DZ]
+                [--floor_cut FLOOR_CUT] [--stall STALL]
+                [--stall_factor STALL_FACTOR] [--stop_lam STOP_LAM]
+                [--min_cut MIN_CUT] [--gate_calls GATE_CALLS]
+                [--gate_F GATE_F] [--start_max START_MAX] [--A A]
+                [--kappa KAPPA] [--tol_step TOL_STEP] [--hmax HMAX]
+                [--no_resume] [--no_tol_check] [--replan] [--replan_all]
+                [--jac {dd,f64,f64h,f64g,f64hg}] [--junk JUNK]
+                [--junk_delta_max JUNK_DELTA_MAX]
+                [--junk_sigma_floor JUNK_SIGMA_FLOOR]
+                [--damping {armijo,nleq}] [--nleq_mutate {,sign}]
+                [--junk_keep] [--junk_edge JUNK_EDGE]
+                [--chord_from CHORD_FROM] [--chord_max CHORD_MAX]
+                [--chord_mutate {0,1,2}] [--allow_unraw]
+                state out_dir
+pilot.py: error: --chord_from is not for --junk or --damping nleq
+01:37:01 smoke_D3.009156_M384: /home/nathan/Source/raw-m384/I1153-dh610/m384/B384/start/k384bw56s_M384.npz, mutate none, threads 10, A 0.00145, jac f64, hp rev 25414a4a
+01:39:10 state 0: |F| 7.95e-03 Delta 2.0509607420347060 (-2.22e-16); 2839 tilted steps, margin 1.505e-04, min(c-x) -2.595e-03, <c-x> 0.0189, end rel 1.77e-04 (118 s)
+01:39:10 smoke_D3.009156_M384: it_max, converged False, Delta 2.0509607420347057975601610797382392635814362787138, |F| 7.95e-03, 0 steps, 129 s

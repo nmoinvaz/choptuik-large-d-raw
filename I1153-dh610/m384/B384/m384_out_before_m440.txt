@@ -1,0 +1,13 @@
+2026-12-17 01:36:59 m384.sh: OUT /home/nathan/Source/raw-m384/I1153-dh610/m384, H /home/nathan/Source/raw-m384/I1153-mm5/frontier/h22, HPW /home/nathan/Source/choptuik-m384/hp (25414a4a4), PY /home/nathan/Source/venv-1153/bin/python3, OVERLAY '/home/nathan/Source/scratch1153/overlay_floor', PY_RS /home/nathan/Source/venv-main/bin/python, THR 10, CAP_H 16, BOTTOM W56, NULL 1, M256 auto, REPLAN_ON_B2 1, EXTRA '--junk 24 --junk_edge 8 --junk_sigma_floor 1e-12'
+2026-12-17 01:36:59 PY_RS driver: /home/nathan/Source/venv-main/lib/python3.14/site-packages/hpkernel/driver.py
+2026-12-17 01:36:59 PY hpkernel and driver: /home/nathan/Source/scratch1153/overlay_floor/hpkernel/__init__.py /home/nathan/Source/scratch1153/overlay_floor/hpkernel/driver.py
+2026-12-17 01:37:00 api_check: optional, absent: Solver.lm_loop (probed with hasattr/getattr);optional, absent: Solver.newton_ladder (probed with hasattr/getattr);optional, absent: Solver.newton_loop (probed with hasattr/getattr);optional, absent: Solver.tangent (probed with hasattr/getattr);optional, absent: Solver.tangent_q (probed with hasattr/getattr);optional, absent: Solver.weak_subspace (probed with hasattr/getattr);igno
+2026-12-17 01:37:01 cases: B384 W56/nh30915625h22w_D3.009156_M320.npz 384 k384bw56 - pinned;K384 W19/nh3103125h22w_D3.010312_M320.npz 384 k384w19 - pinned;N384 W19_newchart/nh3103125h22w_D3.010312_M320.npz 384 n384w19 - pinned;Z384 W19/nh3103125h22w_D3.010312_M320.npz 384 z384w19 2.0695591713740210514011875230281032309104344640568 pinned;K256 W19/nh3103125h22w_D3.010312_M320.npz 256 k256w19 - pinned;N256 W19_newchart/nh3103125h22w_D3.010312_M320.npz 256 n256w19 - pinned;
+2026-12-17 01:37:01 memory available 52 GB
+2026-12-17 01:37:01 case B384 (W56/nh30915625h22w_D3.009156_M320.npz, M 384, tag k384bw56) begins
+2026-12-17 01:37:01 B384 start: already passed, skipped (/home/nathan/Source/raw-m384/I1153-dh610/m384/B384/start/k384bw56s_M384.npz)
+2026-12-17 01:39:10 smoke: ok start |F| 7.954e-03 wall 129.2 s
+2026-12-17 01:39:10 solve k384bw56 starts: k384bw56s_M384.npz -> /home/nathan/Source/raw-m384/I1153-dh610/m384/B384, 10 threads, cap 16 h
+Terminated                 ( cd "$HPW" && nice -n 10 $TIMEOUT "${cap}h" "$PY" -u i1153/pilot.py "$st" "$d" --tag "$tag" --threads "$THR" $FLAGS $EXTRA "$@" ) >> "$d/run.out" 2>&1
+2026-12-17 06:02:54 STOP: solve k384bw56: no record (pilot rc 143, see /home/nathan/Source/raw-m384/I1153-dh610/m384/B384/run.out)
+M384 no solve k384bw56: no record (pilot rc 143, see /home/nathan/Source/raw-m384/I1153-dh610/m384/B384/run.out)

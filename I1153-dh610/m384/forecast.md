@@ -1,0 +1,113 @@
+# I1153-dh610/m384 forecast: written 2026-12-17 01:23 UTC, before the stub test ends and before any solve
+
+Machine dh610, runner t2t. Orders t5 m421. B384 runs beside a gamma job (job 4 is in its iterations, job 5 in its factor),
+and after job 5 ends beside the W44 gamma job, so every call shares the 20 threads with a 10-thread job. The README's cost
+table (1.44 h a B384 call) is for one job alone.
+
+## Before the run
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| stub test | ends "m384_test: every case judged as expected" | ends 01:35 (01:28 to 02:05) | kit tested on the Mac; here the machine is loaded |
+| dry run | "M384 dry: every step printed, nothing run", "API yes" | | README, Mac static result for the worktree HEAD with the overlay |
+| B384 start (gates R1-R4, controls exit 1) | pass | | README, the resample alone moved \|F1\| by at most 6e-14 |
+| first Newton call starts | about 02:20 | 01:50 to 03:00 | job 4 DONE 01:25 to 02:00, then the resample, smoke call (about a minute) |
+
+## B384, the walk's M error at W56 (D 3.00915625)
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| start max\|F\| | 4e-3 | 1e-3 to 1e-2 | README; rn384 starts doubling per 0.004 in D |
+| call time beside a gamma job | 2.5 h | 1.8 to 4 h | README 1.44 h alone; my jobs run +30 to +100% when shared |
+| calls | 6 | 4 to 8, P(8 or fewer) 0.9 | README, junk-24 runs 4, 6 and 5+ calls |
+| end max\|F\| | 2.7e-11 | 1e-11 to 1e-10 | README, the junk-24 runs |
+| end | stall or it_max, not the floor rule | P 0.7 | README table of earlier runs |
+| last \|dDelta\| | 5e-12 | 1e-13 to 1e-9 | README |
+| Delta(384) - Delta(320) | -2.1e-6 | -1.0e-6 to -4e-6 | README -1.9e-6 to -2.3e-6; the series at D 3.022 and 3.028 |
+| B384 verdict | bars pass (B1, B2, B3) | P 0.75 | README |
+| \|F1\| change M 320 to 384 | under 1e-3 relative | P 0.6 | no basis for a larger move; the resample alone moved it 6e-14 |
+| beta/sqrt(D-3) change | under 1e-3 relative | P 0.5 | same; this is the question B384 answers |
+| peak RSS | 3.5 GB | 3.3 to 4.5 GB | README, junk runs 3.4 to 3.5 GB |
+| B384 solve and its checks end | about 17:40 on 17 Dec | 12:00 17 Dec to 04:00 18 Dec | 6 calls at 2.5 h from 02:20, then the point check and spectrum |
+| 16 h cap (CAP_H) hit | P 0.15 | | 8 calls at 2.5 h is 20 h; a rerun resumes from the checkpoint |
+
+First call end forecast: about 04:50 (03:50 to 06:30).
+
+## Stub test and dry run (read 2026-12-17 01:28:18 UTC, before the start; t5 m422 orders the start)
+
+Stub test with venv-main on dh610: 31 of 32 cases ok. Case 31 (real inputs, pinned) ended 'M384 yes VERDICT BETWEEN, M256 TRUNCATION' as expected, and its extra check 1 passed (start npz, 'R3: pass', 'pinned'). Its extra check 2 failed: it pins the Mac's exact text '|F1| 273.565298 -> 273.565298 (+0.000e+00)', and here B384's line reads '(-5.684e-14)' with beta/sqrt(D-3) '(+3.053e-16)', 1 ulp of 273.565 and the resample's rounding on x86 (the kit README gives at most 6e-14). t5 (m422): the defect is the test's pin, not the kit, t5 fixes the pin after the run, nothing edited here. Dry run: 'M384 dry: every step printed, nothing run', api_check.txt 'API yes', 50 GB available. Forecast: the real B384 start reads |F1| change within 6e-14 and beta/sqrt(D-3) within 1e-15 (P 0.9), to score at the start gates.
+
+## Scored: the start of B384 and the smoke call (unit m384 started 2026-12-17 01:28:24 UTC, stopped 01:28:54, read 01:29 UTC)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| B384 start gates R1-R4 and both resample controls | pass, controls exit 1 | R1, R2 (kmax 80, band_tail 1.137e-16, truth_max_ulp 0.4995), R3 pass; numpy and parity controls rc 1 with 1 R3 FAIL line each; start in 24 s | hit |
+| first Newton call starts | about 02:20 (01:50 to 03:00) | none: the run stopped at the smoke call | MISSED, see below |
+| smoke call (pilot.py --it_max 0) | passes in about a minute | rc 2 in seconds: "pilot.py: error: --chord_from is not for --junk or --damping nleq" (pilot.py line 869 of the worktree 25414a4a) | MISSED. m384.sh line 49 FLAGS holds "--chord_from 1e-5 --chord_max 30", and EXTRA holds "--junk 24 ...". The stub test runs a fake pilot.py, and api_check.py checks Solver and driver names, not the argument combinations |
+
+m384_stop.txt written, driver exit 1, no Newton call ran, no kit file edited. Reported to t5; the unit is not restarted until t5 answers.
+
+## Scored: t5's fix (m423, raw ac1ee865), stub test, dry run, restart (unit m384 started 2026-12-17 01:36:59 UTC, read 01:39 UTC)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| stub test on ac1ee865 | ends "every case judged as expected" | 33 ok lines, "m384_test: every case judged as expected", exit 0, 01:30 to 01:36:43 (case 31, real inputs, 219 s) | hit; case 31 now accepts the resample's rounding |
+| dry run | "M384 dry: every step printed, nothing run", API yes | both, 01:36:53 | hit |
+| B384 start | skipped, already passed | "already passed, skipped" (the start npz of 01:28) | hit |
+| smoke call (pilot.py --it_max 0) | passes in about a minute | "smoke: ok start |F| 7.954e-03 wall 129.2 s" (2839 tilted steps, Delta 2.0509607420347060) | passes; 129 s is twice the forecast, with W44's checks beside it |
+| B384 start max abs F | 4e-3 (1e-3 to 1e-2) | 7.954e-03 | in range, 2.0 times the point |
+| first Newton call starts | about 02:20 (01:50 to 03:00) | 01:39:10 | MISSED early by 41 min: the first start stopped at the smoke call and the restart found the machine idle |
+
+The solve (10 threads, cap 16 h, EXTRA --junk 24 --junk_edge 8 --junk_sigma_floor 1e-12, no chord flags) began 01:39:10 beside W44's main run (10 threads, factor not yet started). Revised first call end: 04:10 (03:10 to 05:30); the end of the solve about 16:30 on 17 Dec (11:00 to 03:00 on 18 Dec); the other rows stand.
+
+## Scored: B384 call 1 (read 2026-12-17 05:59 UTC; log "05:59:02 state 1: |F| 9.76e-05 Delta 2.0509619380963131 (-7.89e-18) ... (105 s)", jsonl it 1)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| call time beside a gamma job | 2.5 h (1.8 to 4 h) | t 15,339.5 s = 4.26 h (call 1 began 01:41:38, state 1 at 05:59:02), beside W44's Newton steps (976% cpu) | MISSED above the range, 1.7 times the point; the README's 1.44 h is one job alone |
+| first call end | about 04:50 (03:50 to 06:30) as first written, 04:10 revised | 05:59:02 | in the first range, 1.2 h after its point; the 04:10 revision missed |
+| \|F\| after call 1 | no forecast | 7.954e-03 -> 9.76e-05 (cut 81), lam 1.0 (full step), max abs dz 29.9, dDelta +1.196e-06, 0 directions removed, 24 weak ones solved | |
+| peak RSS | 3.5 GB (3.3 to 4.5) | rss 2,093.9 MB at the end of call 1, 0.68 GB at state 0 | reading so far: under the range; the peak is read at the end |
+
+Consequence for the cap: calls at 4.3 h end at 10:16 (2), 14:35 (3), 18:53 (4); CAP_H (16 h from 01:39:10, so 17:39) lands in call 4. The kit resumes a capped solve from its checkpoint (t5 m422), and call 4's partial work is lost. W44's factor (from about 06:10, 11 h) runs beside until about 17:40, and the calls after that run alone (1.44 h each), so the cap is the only thing that makes this slow. Reported to t5; nothing is edited.
+
+## Cap raised to 30 h (t5 m440), written 2026-12-17 06:02:47 UTC before the restart
+
+Reason: a call takes 4.26 h beside W44 (call 1: t 15,340 s, of which the Jacobian t_jac is 15,082 s, so the call time follows the cores it gets). At that rate 16 h from 01:39:10 (cap 17:39) falls 2.9 h into call 4 and loses that work, W44's factor ending about 17:40. New cap: CAP_H=30, every other flag and the unit's environment unchanged.
+
+Checkpoint check (read-only, run still going, 2026-12-17 06:02:47 UTC): B384/k384bw56_D3.009156_M384_ckpt.npz, written 05:59:02 UTC, loads with it 1, Fs [7.95371179736298e-03, 9.757681831970792e-05], equal to rows 0 and 1 of the jsonl, start fingerprint cee22286343ea41a. The fingerprint holds pilot.py's flags, not CAP_H, so the resume accepts it. pilot.py's it_max counts the calls done: the loop runs while len(Fs) - 1 < it_max with Fs read from the checkpoint, so --it_max 8 stays 8 calls in all, call 1 included, and the resume starts call 2. Call 2 has run since 05:59:02, so its first minutes are lost (about 8 min at the stop).
+
+Stop: SIGTERM to the process group of the timeout wrapper (pgid 3175793: the wrapper and the pilot python 3175794), not the m384.sh shell (pgid 3175164). m384.sh then writes its own m384_stop.txt ("no record, pilot rc 143"); it is moved aside to B384/m384_stop_m440.txt, and the unit is started again.
+
+| quantity | forecast | range |
+|---|---|---|
+| resume line | "resuming from the checkpoint after 1 steps", then "Newton call 2 of at most 8" | P 0.95 |
+| call 2 starts | 06:12 UTC | 06:08 to 06:20 |
+| call beside W44's factor | 4.3 h | 3.3 to 6 h (the factor may slow it more than W44's Newton steps did) |
+| call alone, after W44 ends | 2.0 h | 1.4 to 3.0 h (README 1.44 h; dh610 alone not measured, 10 threads on 8 P cores) |
+| call 2 ends | 10:30 | 09:20 to 12:30 |
+| call 3 ends | 14:50 | 12:40 to 18:30 |
+| call 4 ends (the last 0.6 h alone) | 18:25 | 16:30 to 22:00 |
+| calls in all | 6 | 4 to 8, P(8 or fewer) 0.9 |
+| end of the solve | 22:25 17 Dec | 18:25 17 Dec to 02:30 18 Dec |
+| point check and spectrum end | 23:30 17 Dec | 19:30 17 Dec to 04:00 18 Dec |
+| \|F\| after call 2 | 3e-6 | 3e-7 to 3e-5 (call 1 cut 81) |
+| peak RSS | 2.6 GB | 2.1 to 3.5 GB (2.09 GB at the end of call 1) |
+| cap hit (30 h from the restart, about 12:10 on 18 Dec) | P 0.03 | |
+| W44 ends | about 17:40 17 Dec | t5; my forecast 17:50 |
+
+The unit goes on to K384, N384 and Z384 after B384 with the same CAP_H, since m384.sh holds it for every case. B384's result is posted when it lands; the later cases are not forecast here.
+
+## Scored: the cap change (stopped 06:02:54, restarted 06:03:01, read 06:03:13 UTC)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| checkpoint loads as state 1 | it 1, Fs [7.954e-03, 9.7577e-05] | it 1, Fs [0.00795371179736298, 9.757681831970792e-05], equal to the jsonl rows 0 and 1 | hit |
+| stop | SIGTERM to the timeout wrapper's group (pgid 3175793) ends the pilot, m384.sh writes its stop | pilot gone in 1 s; m384.sh wrote "STOP: solve k384bw56: no record (pilot rc 143 ...)" at 06:02:54 and exited 1; the unit went failed; the file is kept as B384/m384_stop_m440.txt, the old m384.out as B384/m384_out_before_m440.txt | hit; W44's units were not touched |
+| work lost from call 2 | about 8 min | 3 min 52 s (05:59:02 to 06:02:54) | smaller than forecast |
+| restart | unit m384 again, same environment, plus CAP_H=30 | `systemctl --user reset-failed m384`, then systemd-run with the six variables of the old unit and CAP_H=30, 06:03:01; m384.log "cap 30 h" | hit |
+| resume line | "resuming from the checkpoint after 1 steps", then "Newton call 2 of at most 8" | both: 06:03:03 and 06:03:13 | hit |
+| call 2 starts | 06:12 (06:08 to 06:20) | 06:03:13 | MISSED early by 9 min: the stop and the start took 19 s, not minutes |
+| it_max | stays 8 calls in all | "Newton call 2 of at most 8" | hit |
+
+The pilot of the new run: timeout 30h wrapper pid 3206187 (pgid 3206187), python 3206188. The forecast rows above for the calls, the end of the solve and the peak RSS stand, shifted 9 min earlier at the start of call 2.
