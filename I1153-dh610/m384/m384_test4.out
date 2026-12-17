@@ -1,0 +1,36 @@
+ok        truncation: order smoke B384 K384 N384 Z384, EXTRA on all 5, CONTROLS yes x3, NULL pass, no M 256: M384 yes VERDICT TRUNCATION; 4 cases in summary.txt
+ok        chart dependence that M does not remove: M384 yes VERDICT CHART; 4 cases in summary.txt
+ok        between: M 256 runs on both charts: M384 yes VERDICT BETWEEN, M256 TRUNCATION; 6 cases in summary.txt
+ok        DRY=1 prints every step, runs nothing: M384 dry: every step printed, nothing run
+ok        a rerun skips every start, smoke, solve and check that passed: M384 yes VERDICT TRUNCATION; 4 cases in summary.txt
+ok        floor rule at 3e-11 on every case: M384 yes VERDICT TRUNCATION; 4 cases in summary.txt
+ok        K384 chord row, max|dz| 3e-11: M384 yes VERDICT TRUNCATION; 4 cases in summary.txt
+ok        K384 chord row, max|dz| 8e-11: M384 no solve k384w19: B1 FAIL reason floor_cut, |F| 3.000e-11 (bar 1e-10), last step 8.00e-11 (bar 5e-11; max|dz| of the last of 4 chords, row 2 (bounds |dDelta|)); Delt
+ok        N384 at it_max: M384 no solve n384w19: B1 FAIL reason it_max, |F| 1.000e-10 (bar 1e-10), last step 1.00e-08 (bar 5e-11; |dDelta| of Newton call 2); Delta 2.0695578673487739211698, calls 
+ok        K384 stall at 3e-11, inside the bars: M384 yes VERDICT TRUNCATION; 4 cases in summary.txt
+ok        the same, M384_B1_STRICT=1: M384 no solve k384w19: B1 FAIL reason stall, |F| 3.000e-11 (bar 1e-10), last step 1.00e-12 (bar 5e-11; |dDelta| of Newton call 2); Delta 2.0695578669015242400330, calls 2
+ok        K384 stop_lam at 3e-11: M384 no solve k384w19: B1 FAIL reason stop_lam, |F| 3.000e-11 (bar 1e-10), last step 1.00e-12 (bar 5e-11; |dDelta| of Newton call 2); Delta 2.0695578669015242400330, call
+ok        spectrum reader fails, report only: M384 yes VERDICT TRUNCATION; 4 cases in summary.txt
+ok        K384 floor at 2e-10: M384 no solve k384w19: B1 FAIL reason floor_cut, |F| 2.000e-10 (bar 1e-10), last step 1.00e-12 (bar 5e-11; |dDelta| of Newton call 2); Delta 2.0695578669015242400330, cal
+ok        |dDelta| 6e-11: B384 passes, K384 fails: M384 no solve k384w19: B1 FAIL reason floor_cut, |F| 3.000e-11 (bar 1e-10), last step 6.00e-11 (bar 5e-11; |dDelta| of Newton call 2); Delta 2.0695578669015242400330, cal
+ok        B384 |dDelta| 2e-9, first in line: M384 no solve k384bw56: B1 FAIL reason floor_cut, |F| 3.000e-11 (bar 1e-10), last step 2.00e-09 (bar 1e-09; |dDelta| of Newton call 2); Delta 2.0509588420347057975601, ca
+ok        own-plan 20x, one --replan solve, then pass: M384 yes VERDICT TRUNCATION; 4 cases in summary.txt
+ok        own-plan 20x after the replan too: M384 no K384: point check rc 3 (see /var/folders/7t/cbzjknq94l52r9q6mhl9g2pm0000gn/T/tmp.h5Mw2J3Jgg/case17/raw/I1153-dh610/m384/K384/replan/planchk.out)
+ok        own-plan 5x passes, no replan: M384 yes VERDICT TRUNCATION; 4 cases in summary.txt
+ok        stored-plan |F| 100x the record: M384 no N384: point check rc 1 (see /var/folders/7t/cbzjknq94l52r9q6mhl9g2pm0000gn/T/tmp.h5Mw2J3Jgg/case19/raw/I1153-dh610/m384/N384/planchk.out)
+ok        own-plan log without an |F| line: M384 no K384: point check rc 2 (see /var/folders/7t/cbzjknq94l52r9q6mhl9g2pm0000gn/T/tmp.h5Mw2J3Jgg/case20/raw/I1153-dh610/m384/K384/planchk.out)
+ok        Z384 3e-10 off K384: M384 no verdict: rc 1: NULL FAIL: Delta(Z384) - Delta(K384) +3.000e-10 (bar 2E-10), the measured precision of d384; CASE Z384 pass M 24 B0 pass B1 pass B2 pass B3 pass; D
+ok        N384's h one ulp off the start's: M384 no N384: a bar failed: CASE N384 FAIL M 24 B0 pass B1 pass B2 pass B3 FAIL; Delta 2.0695578673487739211698 Delta(M)-Delta(320) -1.3040e-06; |F| start 2.90e-03 end 3.
+ok        the numpy control does not fail: M384 no B384 start: control numpy did not fail at R3 (rc 0)
+ok        B384 hits the cap: M384 no solve k384bw56: the cap of 0.001 h was reached (the checkpoint is kept; a rerun resumes from it)
+ok        inputs not the pinned states, nothing ran: M384 no inputs: B384 W56/nh30915625h22w_D3.009156_M320.npz 24 k384bw56 - SHA MISMATCH;K384 W19/nh3103125h22w_D3.010312_M320.npz 24 k384w19 - SHA MISMATCH;N384 W19_newchar
+ok        a rerun after a stop refuses: M384 no a previous run stopped (2026-12-17 01:07:21 solve n384w19: B1 FAIL reason it_max, |F| 1.000e-10 (bar 1e-10), last step 1.00e-08 (bar 5e-11; |dDelta| of Newton cal
+ok        OUT outside a raw clone: M384 no /var/folders/7t/cbzjknq94l52r9q6mhl9g2pm0000gn/T/tmp.h5Mw2J3Jgg/case26/hp/out is not a task folder of a raw-data clone
+ok        API check on HEAD passes: M384 yes VERDICT TRUNCATION; 4 cases in summary.txt
+ok        API check on 448c64b8 stops before any call: M384 no api: API no: 1 missing (driver.junk_subspace(sigma_floor=))
+ok        API check on 448c64b8 with the overlay's driver 2c5abb04f passes: M384 yes VERDICT TRUNCATION; 4 cases in summary.txt
+ok        smoke call raises, no solve: M384 no smoke: pilot.py --it_max 0 rc 1, no record (see /var/folders/7t/cbzjknq94l52r9q6mhl9g2pm0000gn/T/tmp.h5Mw2J3Jgg/case30/raw/I1153-dh610/m384/smoke/run.out: Attribu
+ok        real inputs (pinned), real resample to 384 and 256, 413 s: M384 yes VERDICT BETWEEN, M256 TRUNCATION; 6 cases in summary.txt
+temp folder: /var/folders/7t/cbzjknq94l52r9q6mhl9g2pm0000gn/T/tmp.h5Mw2J3Jgg
+m384_test: every case judged as expected
+WT= REAL= nice -n 10 bash m384_test.sh   393.36s user 54.30s system 61% cpu 12:10.81 total

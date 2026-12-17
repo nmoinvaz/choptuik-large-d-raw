@@ -1,0 +1,29 @@
+ok   truncation: TRUNCATION (expected TRUNCATION); CONTROLS yes (12 controls on B384, K384, N384)
+ok   chart: CHART (expected CHART); CONTROLS yes (9 controls on K384, N384)
+ok   between: BETWEEN (expected BETWEEN); CONTROLS yes (9 controls on K384, N384)
+ok   between, M 256 truncation: BETWEEN, M256 TRUNCATION (expected BETWEEN, M256 TRUNCATION); CONTROLS yes (15 controls on K384, N384, K256, N256)
+ok   small M change: BETWEEN (expected BETWEEN); CONTROLS yes (9 controls on K384, N384)
+ok   floor rule at 3e-11, |dDelta| 1e-12: TRUNCATION (expected TRUNCATION); CONTROLS yes (9 controls on K384, N384)
+ok   floor rule at 2e-10 (sanity bar): 1 (expected 1); CASE N384 pass M 384 B0 pass B1 pass B2 pass B3 pass; Delta 2.0695578673487739211698 Delta(M)-Delta(320) -1.3040e-06; |F| start 3.00e-03 end 3.00e-28;
+ok   stall at 3e-11, |dDelta| 1e-12: TRUNCATION (expected TRUNCATION); CONTROLS yes (9 controls on K384, N384)
+ok   it_max at 3e-11, |dDelta| 7e-12: TRUNCATION (expected TRUNCATION); CONTROLS yes (9 controls on K384, N384)
+ok   it_max at 1e-10, |dDelta| 1e-8: 1 (expected 1); CASE N384 pass M 384 B0 pass B1 pass B2 pass B3 pass; Delta 2.0695578673487739211698 Delta(M)-Delta(320) -1.3040e-06; |F| start 3.00e-03 end 3.00e-28;
+ok   stall, M384_B1_STRICT=1: 1 (expected 1); CASE N384 pass M 384 B0 pass B1 pass B2 pass B3 pass; Delta 2.0695578673487739211698 Delta(M)-Delta(320) -1.3040e-06; |F| start 3.00e-03 end 3.00e-28;
+ok   stop_lam at 3e-11: 1 (expected 1); CASE N384 pass M 384 B0 pass B1 pass B2 pass B3 pass; Delta 2.0695578673487739211698 Delta(M)-Delta(320) -1.3040e-06; |F| start 3.00e-03 end 3.00e-28;
+ok   damped last step, dDelta 1e-11 at lam 0.1: 1 (expected 1); CASE N384 pass M 384 B0 pass B1 pass B2 pass B3 pass; Delta 2.0695578673487739211698 Delta(M)-Delta(320) -1.3040e-06; |F| start 3.00e-03 end 3.00e-28;
+ok   spectrum present: TRUNCATION (expected TRUNCATION); CONTROLS yes (9 controls on K384, N384)
+ok   K384 |dDelta| 6e-11: 1 (expected 1); CASE N384 pass M 384 B0 pass B1 pass B2 pass B3 pass; Delta 2.0695578673487739211698 Delta(M)-Delta(320) -1.3040e-06; |F| start 3.00e-03 end 3.00e-28;
+ok   K384 chord row, max|dz| 3e-11: TRUNCATION (expected TRUNCATION); CONTROLS yes (9 controls on K384, N384)
+ok   K384 chord row, max|dz| 8e-11: 1 (expected 1); CASE N384 pass M 384 B0 pass B1 pass B2 pass B3 pass; Delta 2.0695578673487739211698 Delta(M)-Delta(320) -1.3040e-06; |F| start 3.00e-03 end 3.00e-28;
+ok   B384 |dDelta| 6e-11 (bar 1e-9): 0 (expected 0); CONTROLS yes (3 controls on B384)
+ok   B384 |dDelta| 2e-9: 1 (expected 1); CASE B384 FAIL M 384 B0 pass B1 FAIL B2 pass B3 pass; Delta 2.0509587420347057975601 Delta(M)-Delta(320) -2.0000e-06; |F| start 3.00e-03 end 3.00e-11;
+ok   own plan 5x final |F|: TRUNCATION (expected TRUNCATION); CONTROLS yes (9 controls on K384, N384)
+ok   own plan 20x final |F|: 1 (expected 1); CASE N384 pass M 384 B0 pass B1 pass B2 pass B3 pass; Delta 2.0695578673487739211698 Delta(M)-Delta(320) -1.3040e-06; |F| start 3.00e-03 end 3.00e-28;
+ok   replanned valley: TRUNCATION (expected TRUNCATION); CONTROLS yes (9 controls on K384, N384)
+ok   h one ulp off: 1 (expected 1); CASE N384 pass M 384 B0 pass B1 pass B2 pass B3 pass; Delta 2.0695578713740210514011 Delta(M)-Delta(320) -1.3000e-06; |F| start 3.00e-03 end 3.00e-28;
+ok   resample control did not fire: 1 (expected 1); CASE N384 pass M 384 B0 pass B1 pass B2 pass B3 pass; Delta 2.0695578713740210514011 Delta(M)-Delta(320) -1.3000e-06; |F| start 3.00e-03 end 3.00e-28;
+ok   null 1.5e-10: TRUNCATION (expected TRUNCATION); CONTROLS yes (13 controls on K384, N384, Z384)
+ok   null 3e-10: 1 (expected 1); VERDICT TRUNCATION
+ok   N384 missing: 2 (expected 2); CASE N384 MISSING start record in /var/folders/7t/cbzjknq94l52r9q6mhl9g2pm0000gn/T/tmptsi_vx_h/N384
+ok   controls on a failing record: CONTROLS no (3 controls on K384, N384) (expected CONTROLS no)
+selftest passed
