@@ -50,3 +50,13 @@ The miss: mm5's commit message for W45 and W46 (a44acf558) gives the per-point c
 | gate 1 (cut at least 3x) | | passes | pass |
 
 dDelta is 3.8e-27 against W42's 1.5e-28: the start's offset is larger, and the step moved Delta by the amount that the offset implies. Step 2 is due about 03:22 UTC.
+
+## Scored: Newton step 2 (read 03:20 UTC 12-17; run.log, gate.out; gate 2 passes, factor starts)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 2: max abs F after | 1e-27 (1e-28 to 1e-26) | 1.508e-27 (from 3.677e-28: it rose 4.1x), dDelta +5.830e-32 | hit |
+| Newton seconds, step 2 | 7,900 (6,800 to 9,500) | 7940 (step 1: 8085; W42: 7889, 7891) | hit |
+| P(gate 2: at most 1e-26) | 0.8 | passes, no restart | hit |
+
+The residual rose again, as at W42 (2.1e-28 to 1.9e-27) and W4: the noise level of about 1e-27. dDelta is 5.8e-32, the smallest yet. The factor started 03:19 UTC (forecast 34,500 s, so about 12:55 UTC; the iterations end about 13:20).
