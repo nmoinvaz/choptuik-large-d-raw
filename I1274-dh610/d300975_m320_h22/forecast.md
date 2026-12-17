@@ -117,4 +117,18 @@ cpu and memory at 13:19:07: this job 967% cpu (cputime over etime), rss 1.83 GB,
 
 Newton step seconds, jobs 2 to 4: step 1 7,634 (W13), 8,441 (W21), 7,405 (W37); step 2 5,542 (W13), 8,005 (W21), 9,449 (W37).
 
-Revised after the line (written 13:20 UTC): the factor started at 13:18:36 and runs beside job 5, in its Newton step 2 until about 14:05 and then in its own factor. Factor seconds 47,600 (38,000 to 60,000). Factor line prints about 02:30 UTC 17 Dec (23:55 to 06:00); end of the run about 03:00 UTC 17 Dec (00:30 to 06:30), the iterations and compare took 1,319 s in job 3 beside one other job. Pivots, lam, gamma, iterations, residual, compare step, peak memory and exit code stand as forecast.
+Revised after the line (written 13:19 UTC): the factor started at 13:18:36 and runs beside job 5, in its Newton step 2 until about 14:05 and then in its own factor. Factor seconds 47,600 (38,000 to 60,000). Factor line prints about 02:30 UTC 17 Dec (23:55 to 06:00); end of the run about 03:00 UTC 17 Dec (00:30 to 06:30), the iterations and compare took 1,319 s in job 3 beside one other job. Pivots, lam, gamma, iterations, residual, compare step, peak memory and exit code stand as forecast.
+
+## Scored: the factor line (read 2026-12-17 00:58 UTC; run.log "[ 58829 s] M(sigma) at 8.9593 (block): sign +0 ln|det| nan pivots 2.50e-05..4.55e+03 (41960 s)", stamps.log 00:57:55)
+
+| quantity | forecast (13:19 revision) | actual | verdict |
+|---|---|---|---|
+| factor line prints | 02:30 UTC 17 Dec (23:55 to 06:00); 10:42 table 01:55 (23:30 to 04:45); 08:42 table 02:40 (00:00 to 06:30) | 00:57:36 by the log's clock (stamps read 00:57:55) | in the 13:19 range, 1 h 33 min before its point; the 10:42 table's 01:55 and the 08:42 table's 02:40 also held |
+| factor seconds | 47,600 (38,000 to 60,000), side by side | 41,960 s of run time, 13:18:36 to 00:57:36, beside job 5 in its Newton step 2 until 14:06 and in its own factor after | hit, 12% under the point. Job 2's 44,003 s (venv-1284, beside job 3 throughout) and job 3's 35,092 s (2,646 s of it alone) |
+| smallest / largest pivot of M(sigma) | 3e-5 / 2e3 (5e-6 to 2e-4 / 5e2 to 1e5) | 2.50e-05 / 4.55e+03 | both in range; the largest 2.3 times the point (W3 1.37e3, W13 1.44e3, W21 2.15e3) |
+
+cpu and memory at 00:57:56: this job 979% cpu (cputime over etime), rss 3.11 GB, peak 3.12 GB; job 5 981%, rss 2.45 GB, peak 2.45 GB (its factor); load average 16.6 (1 min), 19.2 (5 min), 19.9 (15 min).
+
+Factor seconds, jobs 2 to 4: 44,003 (W13), 35,092 (W21), 41,960 (W37); job 4's was the whole way beside another job's step or factor.
+
+Revised after the line (written 00:58 UTC): the iterations (3 to 4 steps, then the compare step) run beside job 5's factor; job 3's took 903 s for 3 steps (129 s each) and 416 s for the compare. The run ends about 01:20 UTC (01:10 to 02:00). lam about 8.9592 (8.9582 to 8.9604) and gamma 0.111617 as forecast; iterations 3 or 4 (P 3: 0.5); peak RSS 3.3 GB (3.12 GB so far, the iterations add the solves); exit 0.
