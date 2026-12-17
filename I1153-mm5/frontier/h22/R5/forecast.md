@@ -31,3 +31,32 @@ What I expect Delta to do: the replan changes the discretization of the valley o
 Newton gain seen at R4, so about 1e-22 at W65 and 1e-20 at W66, 5 to 9 orders below the walk check's bar; d6 moves by that much.
 
 Tools (sha256 16): 39a2fedccccee5d0 pjo_d.sh, 7fd3df459ca7e9dc replan_check.py, 80a6e12685558389 replan_delta_check.py, 007d9c80f044af59 chk_rp_c.py, e8e3eb3ea501148e launch_r5.sh, d13f3561c250de9f bars_r5.sh.
+
+## Update 10:50:19 UTC, before any R5 run (W66's call 1 ended 10:50:02; W66 is in its chords)
+
+W66's call 1 took 1,784 s (10:20:18 to 10:50:02) with one pilot running (lane B stopped at 10:16), against W62 to W65's 2,870 s with two side by side. The call rows above used the 2,870 s
+basis and are replaced; the other rows stand. The old rows (3,250 s, 3,350 s, ends 12:12 and 13:14) stay in the table and are scored as written.
+Scaling W66's call by the cost model (0.3312 x (3,260 + 1.40 x valley); 7,234 at 2,839, 8,933 at 4,052, 9,140 at 4,200): W65r 2,200 s, W66r 2,250 s.
+
+| Row | W65r | W66r |
+|---|---|---|
+| call 1 (update) | 2,200 s (1,950 to 2,700) | 2,250 s (2,000 to 2,800), with W65r's bars beside it |
+| wall (update) | 2,300 s (2,050 to 2,800) | 2,350 s (2,100 to 2,900) |
+| end (update; W66 ends ~10:56, W65r starts ~10:58) | 11:37 (11:25 to 12:05) | 12:19 (12:05 to 12:50) |
+
+## Update 10:59:43 UTC for W66r, before its launch (W66's kept run ended 10:55:00; point check W66 ran 10:57 to 10:59 beside W65r's first minutes, 4 threads, nice 10)
+
+Read, no longer forecast: W66's own plan has 4,236 steps (the "replan at the state" row 4,200: in its range 4,100 to 4,330), and its own-plan |F| is 2.862e-19 (point_check.sh W66; forecast 5e-18, 1e-18 to 5e-17: MISS, 17x low;
+the column rose 3.3x from W65's 8.621e-20, not 20x to 80x). The kept W66's walk check: yes, d6 -2.456e-11 (bar 5e-11), wall 2,117 s (forecast 3,200 s, 3,000 to 3,700: MISS, one pilot ran), end 10:55:00 (forecast 11:13, 11:05 to 11:35: MISS).
+W65r, read at 10:56 before this section: "replan at the state" 2,771 -> 4,052 (24 s), state 0 |F| 8.62e-20 (the forecast rows hit).
+W66r rows replaced by the above (the earlier rows stay in the table and are scored as written):
+
+| Row | W66r |
+|---|---|
+| valley (known from the point check) | 2,839 -> 4,236 (P 0.9 the pilot's replan gives 4,236, range 4,200 to 4,270) |
+| total | 7,496 = 3,260 + valley |
+| start \|F\| | 2.862e-19 (P 0.8 within 5%) |
+| Newton calls, chords | 1 call (P 0.8), 0 chords (P 0.65) |
+| Delta_replanned - Delta_kept | 4.6e-22 (8e-23 to 3e-21), 1.6e-3 x start \|F\| |
+| \|dDelta\| <= 1e-20 (bar c) | P 0.97 |
+| all of a to e pass | P 0.75 |
