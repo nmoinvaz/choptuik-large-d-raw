@@ -42,3 +42,14 @@ Timeline: start after the build; checks in about 3 min; Newton 1 about 1.7 h in,
 | resident set so far | 3.5 GB | 1.38 GB (commit 1.35 GB), cpu 22,490 s in 2,439 s | below the point; the factor is what sets the peak |
 
 Revision, made before step 2's line and before the factor: speed ratio 0.24 of dh370. Step 2 about 2,300 s (due about 17:01 UTC); factor 34,000 x 0.24 = 8,200 s, I take 9,000 s (5,000 to 20,000; the factor's blocks are memory-bound and may not scale as the Newton step does); iterations 3 x 60 s (40 to 250); whole run about 15,500 s (4.3 h; 9,500 to 35,000), ending about 20:00 UTC. Memory in the factor is unchanged: 3.5 GB (2.6 to 5.5).
+
+## Scored: Newton step 2 (read 17:00 UTC; gate 2 passes, the factor starts)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 2: max abs F after | 1.5e-27 (1e-28 to 1e-26) | 4.634e-28 (from 4.198e-28, rose 1.1x), dDelta +8.785e-31 | hit |
+| Newton seconds, step 2 | 2,300 (revised) | 2259 (step 1: 2283) | hit |
+| P(gate 2: at most 1e-26) | 0.85 | passes, no restart | hit |
+| resident set at the factor's start | 3.5 GB | 1.84 GB (commit 1.81 GB) so far | factor still forming |
+
+The factor started about 16:59 UTC; forecast 9,000 s, so the factor ends about 19:30 UTC, iterations after it.
