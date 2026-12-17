@@ -1,0 +1,15 @@
+w 1.09: max |log(sigma_family/sigma_data at 1.09)|, n = 1..22: 7.95e-6; within 1e-05: True
+w 1.10: max |log(sigma_family/sigma_data at 1.10)|, n = 1..22: 9.56e-6; within 1e-05: True
+w 1.11: max |log(sigma_family/sigma_data at 1.11)|, n = 1..22: 8.37e-6; within 1e-05: True
+w 1.09: x1 (13.4130727872065 + 0.100332629078947j) (last series term / largest 1.09e-101); moment digits 194
+w 1.10: x1 (13.4799456073276 - 0.0174548257848298j) (last series term / largest 2.07e-101); moment digits 193
+w 1.11: x1 (13.5443288900675 - 0.13587921020596j) (last series term / largest 3.82e-101); moment digits 193
+precision: max over n <= 200 of |c_n - c_n(40 more digits)|/|c_n| at 1.10: 3.55e-50
+S(13.47 - 0.01i; 1.10): series (-10.200407337852905503 - 88.532951557499911597j), quadrature (-10.200407337852905503 - 88.532951557499911597j), rel diff 1.17e-48
+w_nat (Im x1 = 0) 1.09852185606273, x1(w_nat) (13.4702117193258 + 4.4471119123588e-47j)
+w 1.095 (information): max |log(sigma_family/quadratic through the data)|, n = 1..22: 3.31e-5
+w 1.105 (information): max |log(sigma_family/quadratic through the data)|, n = 1..22: 3.25e-5
+planted w_p 1.095 (shift -0.00352186): x1(1.09) (13.4368929905 + 0.0589324375383j); max |log(sigma_planted/sigma_data)| 0.0234
+planted w_p 1.095 (shift -0.00352186): x1(1.10) (13.5029170586 - 0.0590983648328j); max |log(sigma_planted/sigma_data)| 0.0235
+planted w_p 1.095 (shift -0.00352186): x1(1.11) (13.5663656302 - 0.177704357501j); max |log(sigma_planted/sigma_data)| 0.0236
+fit check: pass (bar 1e-05 at every node)

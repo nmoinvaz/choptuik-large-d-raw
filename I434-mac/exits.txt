@@ -1,0 +1,24 @@
+C3 spread_verdict real as planted, mutation none: exit 0
+C3 spread_verdict real as planted, mutation spread_x10: exit 2
+C3 spread_verdict real as planted, mutation admit_minus5: exit 2
+C4 compare exit 0 (0 = unchanged)
+C4 compare --mutate=digit exit 1 (1 = the mutation fired)
+fit arc3 exit 0
+check arc3 exit 0 (0 = fit within 1e-5 at every node)
+C1 arc3 exit 1 (1 = the mutation fired)
+fit cubic exit 0
+check cubic exit 1 (0 = fit within 1e-5 at every node)
+C1 cubic exit 1 (1 = the mutation fired)
+fit arc2 exit 0
+check arc2 exit 0 (0 = fit within 1e-5 at every node)
+C1 arc2 exit 1 (1 = the mutation fired)
+(05:07 UTC) the fit, check and C1 lines above are of the per-node fits, moved to pernode/; the families were refitted jointly (nonlinear parameters linear in w) before any planted run
+fit arc3 exit 0
+check arc3 exit 0 (0 = fit within 1e-5 at every node)
+C1 arc3 exit 1 (1 = the mutation fired)
+fit arc2 exit 0
+check arc2 exit 0 (0 = fit within 1e-5 at every node)
+C1 arc2 exit 1 (1 = the mutation fired)
+fit cubic exit 0
+check cubic exit 1 (0 = fit within 1e-5 at every node)
+C1 cubic exit 1 (1 = the mutation fired)

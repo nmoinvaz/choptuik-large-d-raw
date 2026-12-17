@@ -35,6 +35,18 @@ Levenberg-Marquardt, from #214's arc fit at 1.10 and from random starts (fixed n
 t = (w - 1.10)/0.01, so the family equals the per-node fit at each node. (#214 made its parameters linear in w from one
 joint fit; three nodes fix a quadratic exactly.)
 
+*Change to the fit (05:07 UTC, after the per-node fits and before any planted run of the new families; the criteria
+below are unchanged).* The per-node fits (`pernode/`) jump between nodes: their parameters are poorly determined, and
+the continuation from 1.10 lands on different solutions at 1.09 and 1.11. A family built from them is not smooth in w.
+Between the nodes its sigma_n leave the quadratic in w through the data's by up to 3e-4 (arc3), 4.6e-3 (arc2) and
+1e-2 (cubic), where the data's own quadratic is good to about 2e-5, and the planted arc2 family's Re x1 goes 13.38,
+13.53, 13.34 across the nodes. The quadratic estimator of the crossing would then carry an error that has nothing to do
+with the approximants. So the fit is now one joint fit of the three nodes with every nonlinear parameter linear in w,
+p(w) = pA + pB (w - 1.10)/0.01, as in #214's `fit_arc.py`, while the e's are still projected out at each node
+(`fit_rich.py --joint 1`, the default). Its starts are the 8 best per-node solutions at 1.10, each with pB from the
+per-node continuation and with pB = 0. The family is still the quadratic in w through the three node values, which for
+the nonlinear parameters is now their line.
+
 **Fit requirement (the issue's).** max over n = 1..22 of |log(sigma_model/sigma_data)| <= 1e-5 at each of the three
 nodes, computed from the family itself at full precision (`rich_family.py check`). A family that misses it is reported
 with its best residual, and its planted runs are information only.
@@ -75,6 +87,32 @@ These restate the issue's bar. Nothing here is loosened later.
   - C4, unchanged output: `second_zero.py planted` on the existing families (Kummer, seed 1, noise 1e-12; arc, seed 1,
     noise 0) before and after this task's change to `second_zero.py`, compared byte for byte with `cmp`.
 - If a check or control does not behave as stated, the cause is found and reported first.
+
+## Fits (05:17 UTC, before any planted run of the new families)
+
+`run_fit.sh` (fit, `check`, C1 per family). The fitted parameters are `rich_fit_<kind>.json`, here and in the code.
+The fit error is `rich_family.py check`'s, at full precision: max over n = 1..22 of |log(sigma_family/sigma_data)|.
+
+| family | fit error at 1.09, 1.10, 1.11 | fit requirement (<= 1e-5) | x1 at 1.09, 1.10, 1.11 (exact, the fitted family) | w_nat |
+|---|---|---|---|---|
+| arc3 | 7.95e-6, 9.56e-6, 8.37e-6 | met | 13.41307 + 0.10033i, 13.47995 - 0.01745i, 13.54433 - 0.13588i | 1.098522 |
+| cubic | 3.20e-5, 4.38e-5, 5.26e-5 | **missed** | 13.43601 + 0.07251i, 13.49384 - 0.04108i, 13.55033 - 0.15763i | 1.096413 |
+| arc2 | 1.57e-7, 1.16e-7, 1.25e-7 | met | 13.39337 + 0.10395i, 13.45806 - 0.01233i, 13.52147 - 0.12956i | 1.098943 |
+| arc (#214, for reference) | 9.2e-5, 7.5e-5, 8.4e-5 | | 13.43493 + 0.05484i, 13.50254 - 0.04904i, 13.56897 - 0.15525i | 1.095307 |
+| real data, #203's estimator | | | 13.40094 + 0.10383i, 13.46562 - 0.01372i, 13.52899 - 0.13216i | crossing 1.09884 |
+
+- The cubic arc misses the fit requirement: its best per-node fit at 1.10 was 3.9e-5 (`pernode/fit_cubic.txt`) and its
+  joint fit 3.2e-5 to 5.3e-5. Its planted runs are information only.
+- arc2 has several distinct joint solutions with fit errors from 1.6e-7 to 1e-5 (`fit_arc2.txt`). The best by cost is
+  the family; the others are not run.
+- Between the nodes, each joint family's sigma_n stay within 2.4e-5 (arc2), 3.3e-5 (arc3) and 5.0e-5 (cubic) of the
+  quadratic in w through the data's (at 1.095 and 1.105), about the quadratic's own error.
+- Every family's moments agree with a computation 40 digits higher to 4e-50 or better, and its series agrees with
+  tanh-sinh quadrature of the integrals at 13.47 - 0.01i to 1.2e-48 (arc3), 3.6e-49 (cubic) and 1.2e-48 (arc2).
+- The P1 planting shifts are -0.00352 (arc3), -0.00141 (cubic) and -0.00394 (arc2), against #214's -0.0003, because
+  the better fits put w_nat near the data's crossing. So the P1 families are 2.35%, 0.94% and 2.6% from the data at the
+  nodes (max over n), against 0.21% for #214's.
+- C1 (`--mutate=wrong_node`) fires for all three (exit 1).
 
 ## Runs
 
