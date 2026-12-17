@@ -13,3 +13,7 @@ script restarted: the 15% CPU gate never released in 3 h (macOS daemons hold ~20
 2026-12-17 06:09:27 start L_1 load { 1.75 2.00 2.21 } battery  -InternalBattery-0 (id=23199843)	63%; charging; 20:00 remaining present: true python /Users/nathan/Source/venv-ab-lean/bin/python env 'none'
 2026-12-17 07:32:37 end L_1 rc 0
 2026-12-17 07:32:37 gate P_2: waiting for 12 min of CPU below 40% (my 6-thread run is above 70%; macOS daemons hold about 20%)
+2026-12-17 07:59:51 start P_2 load { 2.07 2.17 2.99 } battery  -InternalBattery-0 (id=23199843)	66%; charging; 20:00 remaining present: true python /Users/nathan/Source/venv-ab-pre/bin/python env 'none'
+2026-12-17 09:31:40 end P_2 rc 0
+2026-12-17 09:31:40 compare compare_L1_P2.log: FAIL /Users/nathan/Source/choptuik-large-d-raw/I1297-macm3/bench/P_2: 29441 entries of dh differ from /Users/nathan/Source/choptuik-large-d-raw/I1297-macm3/bench/L_1;FAIL /Users/nathan/Source/choptuik-large-d-raw/I1297-macm3/bench/P_2: 29441 entries of dl differ from /Users/nathan/Source/choptuik-large-d-raw/I1297-macm3/bench/L_1; rc 1
+2026-12-17 09:31:40 gate Lf_3: waiting for 12 min of CPU below 40% (my 6-thread run is above 70%; macOS daemons hold about 20%)

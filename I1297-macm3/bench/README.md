@@ -51,3 +51,4 @@ forecast.md was written before L_1.
 | run | start UTC | end UTC | call s | rc |
 |---|---|---|---|---|
 | L_1 | 06:09:27 | 07:32:37 | 4,949.2 | 0 |
+| P_2 | 07:59:51 | 09:31:40 | 5,462.9 | 0 |
