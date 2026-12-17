@@ -74,8 +74,9 @@ Protocol of the finer run (written before it; approved by the owner; the same te
 The finer run (in progress).
 
 - a_c1mp_t1e-34_clean.log: started 2026-12-17 16:10:55 UTC, so the 6-hour cap falls at 22:10:55. This copy is a
-  snapshot at step 1400 (s = 0.8042, 14,280 s); the final log replaces it.
+  snapshot at step 1670 (s = 0.8730, 16,025 s); the final log replaces it.
 - load_t1e-34_clean.log: when other jobs on this Mac started and ended (another session's laws/heegner49.py with 8
-  workers, an hp release build), with the run's step at each. Unloaded the run takes 6.1-6.5 s per step, as the 1e-30
+  workers, an hp build of another session), with the run's step at each. Unloaded the run takes 6.1-6.5 s per step, as the 1e-30
   run did along the whole path; from about 17:58 to 19:40, beside those jobs at load 40-65, it took 12-18 s per step
-  (the nice-10 process ran on the efficiency cores), and at step 1400, load 9, 7.7 s.
+  (not measured why; the Mac has 4 performance and 6 efficiency cores), and from step 1420, at load 1-3, 6.2-6.4 s
+  again.
