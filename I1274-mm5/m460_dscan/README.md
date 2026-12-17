@@ -66,3 +66,34 @@ The residual vectors are in `~/Source/i1274-scratch/m460_vectors/` (15 MB, rebui
 `evals.jsonl`), not in this folder. The d6 vectors (`d6_<series>.npz`), `results.json` and the report files are.
 
 Forecast: `forecast.md`, written before the first evaluation and scored after.
+
+## Deviation 1 (2026-12-17 13:18 UTC, after seven evaluations, before the next)
+
+The evaluations ran in order k0, mut, ctl, a_m3, a_m2, a_m1, a_p1; the pipeline check read 2.7447e-28 (ok) and its mutation `mut` fired
+(|F| 1.485e-08). a_p2 (D66 + 2^-14 = 3.00890478515625) read |F| = NaN: the kernel's residual is not finite there. My own assertion in
+`dscan.py eval` (a max |F| equal to `rii.build`'s) then failed on NaN != NaN, `run.sh` stopped on its FAILED rule (eval.log), and the vector was not
+saved. What was seen before it stopped:
+
+| k | D_k - D66 | max abs F(z66; D_k) | entry of the max |
+|---|---|---|---|
+| -3 | -9.155e-5 | 1.356 | n6.a 169 |
+| -2 | -6.104e-5 | 0.955 | n6.a 169 |
+| -1 | -3.052e-5 | 0.4945 | n6.a 169 |
+| 0 | 0 | 2.745e-28 | Delta |
+| +1 | +3.052e-5 | 0.4858 | n6.a 169 |
+| +2 | +6.104e-5 | NaN | |
+
+So series a and b cannot be formed as pre-registered: the sixth difference needs k = +2, +3, and b_p1 is the same D as a_p2. Changes, made
+before any further evaluation and described here:
+
+1. `dscan.py` (my glue, not the walk's code; sha256 prefix 980cdb018248b891 before, 5ebcdd44c57125da after): the assertion no longer
+   runs when an entry is not finite; `eval` records the number of non-finite entries and their blocks in `evals.jsonl`; `report` treats a series with
+   a non-finite entry as undefined and prints the count by k; new series d (dD = 2^-18 = 3.8147e-6) and e (dD = 2^-17 = 7.6294e-6), every D_k
+   again an exact double, with k = +3 of series e at +2.289e-5, inside the finite range seen (+3.05e-5). Their pairing, control and reading
+   rule are those of a and b (the 64x rule d6(e)/d6(d)). Selftest and its four mutations rerun: unchanged results.
+2. The evaluations a_p2 and a_p3 are still run (pre-registered; they say where the residual is not finite). The series b and c are not
+   run: b_p1, b_p2, b_p3 are at or beyond a_p2's D, and c (the walk's 3.125e-5) has k = +2, +3 beyond it as well. The series d and e replace
+   them. A rounding-of-D series on the walk's decimals at the small step is not run; it is listed as an open option for t5.
+3. `run2.sh` is the continuation: a_p2, a_p3, series d (6 evaluations; k0 shared), report, series e (6), report.
+
+The forecast rows for the NaN and for series d and e are in `forecast.md` (section "Added after the NaN"), written before these evaluations.

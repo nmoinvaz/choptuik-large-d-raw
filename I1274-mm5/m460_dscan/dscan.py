@@ -34,6 +34,14 @@ def dvalue(series, k):
         d = D66 + k * 2.0 ** -14
         assert Fraction(d) == Fraction(D66) + Fraction(k, 2 ** 14)
         return d
+    if series == "d":                         # dD = 2^-18 (added after a_p2 read NaN, see README: deviation 1)
+        d = D66 + k * 2.0 ** -18
+        assert Fraction(d) == Fraction(D66) + Fraction(k, 2 ** 18)
+        return d
+    if series == "e":                         # dD = 2^-17, the second step of d
+        d = D66 + k * 2.0 ** -17
+        assert Fraction(d) == Fraction(D66) + Fraction(k, 2 ** 17)
+        return d
     if series == "c":                         # the walk's own decimals, D66 + k 3.125e-5, each rounded to a double
         return float(Decimal("3.00884375") + k * Decimal("3.125e-5"))
     raise ValueError(series)
@@ -119,16 +127,20 @@ def evaluate(name, vecdir):
     t0 = time.time()
     s, zh, zl, meta, info, used, m = rii.build(a, lambda msg: print(f"[{time.time() - t0:5.0f} s] {msg}", flush=True))
     assert len(cap["fh"]) == NTOT == len(zh), (len(cap["fh"]), NTOT, len(zh))
-    assert float(np.abs(cap["fh"] + cap["fl"]).max()) == info["F"]
+    fin = np.isfinite(cap["fh"] + cap["fl"])
+    nbad = int((~fin).sum())
+    if nbad == 0: assert float(np.abs(cap["fh"] + cap["fl"]).max()) == info["F"]
     os.makedirs(vecdir, exist_ok=True)
     np.savez(os.path.join(vecdir, name + ".npz"), fh=cap["fh"], fl=cap["fl"])
     row = dict(name=name, D=D, D_hex=D.hex(), F=info["F"], state=os.path.basename(path), state_sha=sha(path),
                vec_sha=sha(os.path.join(vecdir, name + ".npz")), sec=round(time.time() - t0, 1), kernel=info["kernel"],
-               plan=info["plan"], chart=info.get("chart"), match=info["match"])
+               plan=info["plan"], chart=info.get("chart"), match=info["match"], n_nonfinite=nbad,
+               nonfinite_blocks=sorted({label(int(i))[0] for i in np.nonzero(~fin)[0]}, key=str)[:40],
+               F_finite_max=float(np.abs((cap["fh"] + cap["fl"])[fin]).max()) if fin.any() else None)
     assert row["state_sha"] == (CTL_SHA if name == "ctl" else BASE_SHA), "input state differs from the one pre-registered"
     with open(os.path.join(HERE, "evals.jsonl"), "a") as fh:
         fh.write(json.dumps(row) + "\n")
-    print(f"EVAL {name}: D {D!r} |F| {info['F']:.4e}", flush=True)
+    print(f"EVAL {name}: D {D!r} |F| {info['F']:.4e}, non-finite entries {nbad}", flush=True)
 
 
 def load_vec(vecdir, name):
@@ -152,10 +164,15 @@ def report(vecdir, series, quiet=False):
         out["F_mut"] = Fm
     for sname in series:
         vs = [load_vec(vecdir, vname(sname, k)) for k in KS]
+        nb = [int((~np.isfinite(h + l)).sum()) for h, l in vs]
+        if any(nb):
+            P(f"series {sname}: F is not finite at some D_k (non-finite entries by k=-3..3: {nb}); d6 undefined")
+            out[sname] = dict(undefined=True, nonfinite_by_k=nb)
+            continue
         Fk = [float(np.abs(h + l).max()) for h, l in vs]
         d = d6_exact(vs)
         mx, l2 = norms(d)
-        step = 2.0 ** -15 if sname == "a" else 2.0 ** -14 if sname == "b" else 3.125e-5
+        step = dict(a=2.0 ** -15, b=2.0 ** -14, c=3.125e-5, d=2.0 ** -18, e=2.0 ** -17)[sname]
         lin = float(np.abs(((vs[4][0] + vs[4][1]) - (vs[2][0] + vs[2][1])) / (2 * step)).max())
         res = dict(max=mx, l2=l2, reading=reading(mx), F_k=Fk, dFdD_max=lin, step=step)
         np.savez(os.path.join(HERE, f"d6_{sname}.npz"), d6=d)
@@ -164,13 +181,14 @@ def report(vecdir, series, quiet=False):
         P(f"series {sname} (dD {step:.7g}): |F(z66; D_k)| max by k=-3..3: " + " ".join(f"{x:.3e}" for x in Fk))
         P(f"  max|dF/dD| (central, k=+-1) {lin:.3e};  d6 of the residual vector: max-norm {mx:.4e}, 2-norm {l2:.4e}  -> {reading(mx)}")
         out[sname] = res
-    if "a" in out and "b" in out and out["a"]["max"] > 0:
-        r = out["b"]["max"] / out["a"]["max"]
-        out["ratio_max"] = r
-        P(f"scaling: d6(2dD)/d6(dD) max-norm {r:.3g} (smooth: 64; i.i.d. jitter: about 1)")
-        P(f"         2-norm {out['b']['l2'] / out['a']['l2']:.3g}")
+    for s1, s2 in (("a", "b"), ("d", "e")):
+        if s1 in out and s2 in out and "max" in out[s1] and "max" in out[s2] and out[s1]["max"] > 0:
+            r = out[s2]["max"] / out[s1]["max"]
+            out["ratio_max_" + s1 + s2] = r
+            P(f"scaling {s2}/{s1}: d6(2dD)/d6(dD) max-norm {r:.3g} (smooth: 64; i.i.d. jitter: about 1); 2-norm "
+              f"{out[s2]['l2'] / out[s1]['l2']:.3g}")
     if os.path.exists(os.path.join(vecdir, "ctl.npz")):
-        for sname in [x for x in series if x in ("a", "b")]:
+        for sname in [x for x in series if x in ("a", "b", "d", "e") and "max" in out.get(x, {})]:
             vs = [load_vec(vecdir, vname(sname, k, ctl=True)) for k in KS]
             dc = d6_exact(vs)
             mc, l2c = norms(dc)
@@ -180,9 +198,9 @@ def report(vecdir, series, quiet=False):
             out["ctl_" + sname] = dict(max=mc, l2=l2c, ok=good)
             if not good: rc = 4
     json.dump(out, open(os.path.join(HERE, "results.json") if not quiet else os.devnull, "w"), indent=1)
-    if "a" in out and not quiet:
+    if not quiet:
         with open(os.path.join(HERE, "top20.txt"), "w") as fh:
-            for sname in [x for x in series if x in out]:
+            for sname in [x for x in series if "top20" in out.get(x, {})]:
                 fh.write(f"series {sname}: largest 20 entries of d6 (block, index in block, d6); reported when the reading is not 'smooth'\n")
                 for t in out[sname]["top20"]:
                     fh.write(f"  entry {t['i']:6d}  {t['block']:6s} {t['idx']:4d}  {t['d6']:+.4e}\n")

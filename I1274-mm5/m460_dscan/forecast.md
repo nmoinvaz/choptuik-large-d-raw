@@ -30,3 +30,21 @@ Verdict mapping I will state (written now, before the data):
 | smooth, control ok | F is smooth in D, so the states' d6 is not from F; the noise is in the z the solves return (candidate 7 or a plan difference), and m457's \|F(z+w)\| needs another source |
 | intermediate | reported as such, with the ratio, no verdict |
 | control fails | nothing is said; stop and report |
+
+## Added after the NaN (2026-12-17 13:18 UTC; before a_p2, a_p3 and series d, e are evaluated)
+
+Seen so far: F(z66; D_k) is finite and smooth for k = -3..+1 at dD = 2^-15 (max |F| 1.356, 0.955, 0.4945, 0.4858 at k = -3, -2, -1, +1),
+NaN at k = +2.
+
+| quantity | forecast | P | scored |
+|---|---|---|---|
+| a_p2 and a_p3 both contain non-finite entries | yes | 0.90 | |
+| a_p2: non-finite entries | few (1..2,000 of 29,441), not all | 0.60 | |
+| blocks that hold them | n6.* or n7.* (the valley segment, match node 6) 0.40; horizon (n21.*, m_h, a_h) 0.30; other 0.30 | | |
+| series d, e: all 14 evaluations finite | yes | 0.85 | |
+| max abs F(z66; D_k) at k = +-1, series d | 0.0625 (0.04..0.08), about \|dF/dD\| dD with \|dF/dD\| 1.6e4 | 0.75 | |
+| reading of series d | smooth 0.40, intermediate 0.15, jittering 0.45 | | |
+| if jittering: d6 max, series d | 1e-6 .. 1e-3 | 0.65 | |
+| series e has the reading of series d | yes | 0.85 | |
+| control d6 max (d and e) | 1.55e-4 .. 1.7e-4 | 0.75 | |
+| 14 evaluations | 11 min wall (10..16), user cpu 1,100 s, max RSS 0.6 GB | 0.70 | |
