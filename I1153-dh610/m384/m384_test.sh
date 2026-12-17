@@ -59,6 +59,8 @@ import numpy as np
 a = sys.argv[1:]
 start, out, tag = a[0], a[1], a[a.index("--tag") + 1]
 open(os.environ["PJO_LOG"], "a").write("pilot " + " ".join(a) + "\n")
+if "--chord_from" in a and "--junk" in a:  # the real parser's refusal (pilot.py line 869)
+    sys.exit("pilot.py: error: --chord_from is not for --junk or --damping nleq")
 spec = json.load(open(os.environ["FAKE_SPEC"]))
 its = [a[i + 1] for i, x in enumerate(a) if x == "--it_max"]
 d = np.load(start)
@@ -287,7 +289,13 @@ if [ -z "$SKIP_REAL" ]; then
         KIT="$KIT" THR=2 MEM_MIN_GB=0 API=0 SPEC="$WT/solver/lowD_spectrum.py" bash "$KIT/m384.sh" 2>&1 | tail -n 1)
   x=0; [ -f "$(O)/B384/start/k384bw56s_M384.npz" ] && [ -f "$(O)/K256/start/k256w19s_M256.npz" ] && \
     grep -q 'R3: pass' "$(O)/K384/start/start.out" && grep -q 'pinned' "$(O)/m384.log" || x=1
-  grep -q 'CASE B384 .*|F1| 273.565298 -> 273.565298 (+0.000e+00), beta/sqrt(D-3) 0.164124 -> 0.164124' "$(O)/summary.txt" || x=2
+  # the resample's own change is rounding: at most 6e-14 in |F1| and 1e-15 in beta (it differs by platform)
+  python3 - "$(O)/summary.txt" <<'PYEOF' || x=2
+import re, sys
+t = open(sys.argv[1]).read()
+m = re.search(r'CASE B384 .*\|F1\| 273\.565298 -> 273\.565298 \(([-+0-9.e]+)\), beta/sqrt\(D-3\) 0\.164124 -> 0\.164124 \(([-+0-9.e]+)\)', t)
+sys.exit(0 if m and abs(float(m[1])) <= 6e-14 and abs(float(m[2])) <= 1e-15 else 1)
+PYEOF
   judge "real inputs (pinned), real resample to 384 and 256, $(( $(date +%s) - t0 )) s" "M384 yes VERDICT BETWEEN, M256 TRUNCATION" "$out" $x
 fi
 echo "temp folder: $W"

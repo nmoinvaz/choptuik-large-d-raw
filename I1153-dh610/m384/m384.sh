@@ -46,7 +46,9 @@ TIMEOUT=${TIMEOUT:-timeout}; DRY=${DRY:-}; SPEC=${SPEC:-$HPW/../solver/lowD_spec
 # rii.py --check_only returns (rii.py line 294) before its mode_lu, mode_jvp and mode_lu_solve calls (lines 298-325)
 API_IGNORE=${API_IGNORE-"Solver.mode_jvp,Solver.mode_lu,Solver.mode_lu_solve"}
 case " $EXTRA " in *" --junk "*) ;; *) API_IGNORE="$API_IGNORE,driver.junk_subspace(sigma_floor=)" ;; esac  # junk_call only
-FLAGS="--tol 1e-26 --min_cut 0 --gate_calls 3 --gate_F 1e-3 --it_max 8 --chord_from 1e-5 --chord_max 30"
+FLAGS="--tol 1e-26 --min_cut 0 --gate_calls 3 --gate_F 1e-3 --it_max 8"
+# pilot.py refuses chord steps with --junk (pilot.py line 869), so they ride only on plain solves
+case " $EXTRA " in *" --junk "*) ;; *) FLAGS="$FLAGS --chord_from 1e-5 --chord_max 30" ;; esac
 SUM="$PY_RS -I $KIT/m384_summary.py"
 export OPENBLAS_NUM_THREADS=1
 mkdir -p "$OUT" || { echo "M384 no cannot make $OUT"; exit 1; }
