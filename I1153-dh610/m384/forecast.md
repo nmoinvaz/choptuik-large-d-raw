@@ -185,3 +185,29 @@ The solve ended without a converged state: call 5 began 16:38:47 and at 19:32:52
 | spectrum, point check | | not run | |
 
 The end |F| is 11 times below the lowest of the earlier 22-node M 384 runs with --junk that the kit README lists (D3.0145f, 2.446e-11; D3.0150 and D3.01475f, 2.75e-11 and 2.68e-11), at other D. The earlier ones ended at stall or it_max at about 2.7e-11 (kit README table); this one ended by a line search that found no decrease of |F|_2 below 2.225e-12 with its step.
+
+## Forecast: c5_line, the t = 0 part (t5 m479; written 2026-12-17 19:38:16 UTC, before the run)
+
+Looked for call 5's trial values and kept step in B384/*.json (no hist or trials key), *.jsonl (rows 0 to 4 only; trials sit in each taken step's row, call 5's failed record was never appended), *.log (prints no trial) and run.out: absent. junk_call keeps them in memory only (pilot.py hist), and the kept step (sh, sl) is never saved. Regenerating the kept step needs the exact Jacobian, t_jac 12,394 s at call 4 (3.4 h), 4.6 times the 45 min cap, so the t = 2^-k part of item 3 is not run; the cheap part is: |F|_2 and max|F| at state 4 twice (probe_t0.py: pilot.py's own resume and plan, junk_call replaced by a residual probe), plus a control with Delta nudged by 1e-12.
+
+| quantity | forecast |
+|---|---|
+| state 4 equals B384's checkpoint (the probe's own check) | yes, P 0.97 (a resume from a fingerprint mismatch would start at state 0 and the probe stops) |
+| t = 0 repeat identical to the last bit | yes, P 0.85 |
+| t = 0 equals call 4's recorded values (max\|F\| 2.2249508322830444e-12, \|F\|_2 2.2577139022208957e-11) | yes to the last bit, P 0.75; otherwise within 1e-3 relative |
+| control (Delta + 1e-12) changes \|F\|_2 | yes, P 0.95 |
+| machine time to the end | 8 min (4 to 15), 10 threads on CPUs 10-19, nice 10 |
+
+## Scored: c5_line, the t = 0 part (t5 m479; scored 2026-12-17 19:40:30 UTC; B384/c5_line/probe_t0.json)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| state 4 equals B384's checkpoint | yes, P 0.97 | yes (pilot logged "resuming from the checkpoint after 4 steps", and the probe's bit comparison with B384's _ckpt.npz holds) | hit |
+| t = 0 repeat identical | yes, P 0.85 | yes: \|F\|_2 2.2577139022208957e-11 and max\|F\| 2.2249508322830444e-12 both times | hit |
+| t = 0 equals call 4's record | to the last bit, P 0.75 | to the last bit, relative difference 0.0 in both | hit |
+| control (Delta + 1e-12) changes \|F\|_2 | yes, P 0.95 | \|F\|_2 6.531217022680813e-11 (2.9 times), max\|F\| 1.233867220996051e-11 (5.5 times) | hit |
+| machine time | 8 min (4 to 15) | 81 s wall for the probe (4 min 30 s CPU, 687 MB peak); the unit ran 19:38:16 to 19:39:37 | below the range |
+
+The residual evaluation is deterministic here, so call 5's line search failed on real values: the trials are not noise
+of the evaluation. The t = 2^-k part of item 3 was not run: it needs the kept step, which was not saved, and its
+regeneration costs the exact Jacobian, 12,394 s of call 4's 12,456 s (t_jac, t_call in B384's jsonl row 4).
