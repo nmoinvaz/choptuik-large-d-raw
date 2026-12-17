@@ -1,0 +1,139 @@
+== centre0.75: gauge centre, rho 0.75, K 40  [MUTATED: m0]
+   certificate log b3_gevrey_certificate_rho0.75.log: gauge = centre, rho = 0.75, A = 2.72, w/w_inf = 1.0
+(C1) Phi'(t1, V) <= V exactly at the certificate's t1 = 15363/1000000: PASS
+     b    V = 0.1679908  Phi' = 0.1646336437  ratio 0.98001583
+     mu   V = 0.1839855  Phi' = 0.1836952553  ratio 0.99842246
+     g    V = 0.09348402  Phi' = 0.09340603462  ratio 0.99916579
+     kap  V = 1.097762  Phi' = 1.09630613  ratio 0.99867378
+     s    V = 0.2523973  Phi' = 0.2514411195  ratio 0.99621161
+     m    V = 3.195942  Phi' = 1.352349042  ratio 0.42314568
+     q    V = 10.32496  Phi' = 10.27774966  ratio 0.99542755
+     own minimal fixed point at that t1: b 0.0009274427, mu 0.0009278795, g 0.0004710673, kap 1.000485, s 0.01697825, m 0.241296, q 0.058512
+(C2) own t0 (float bisection) in [0.05821782, 0.05821782]; largest certified t1 = 0.05821779 (re-checked exactly: yes; spectral radius at V* 0.999692)
+     V = b 0.06103017, mu 0.0630667, g 0.03336915, kap 1.037041, s 0.2962872, m 0.9117316, q 0.9190407
+     recursion: parity/degree violations, largest relative 0.0
+(C3) term audit k <= 40: largest piece / term 10.0 at ('m.D0', 0): FAIL
+     b.BB0    max 0.0416667 at k = 4
+     b.BB1    max 0.166667 at k = 3
+     b.BQ     max 0.166667 at k = 3
+     b.Q      max 1.0 at k = 1
+     b.xB     max 0.577547 at k = 40
+     g.U0     max 0.5 at k = 2
+     g.U1     max 1.0 at k = 1
+     kap.1    max 1.0 at k = 0
+     kap.B    max 0.5 at k = 2
+     kap.G    max 1.0 at k = 34
+     kap.GB   max 0.166667 at k = 3
+     m.D0     max 10.0 at k = 0
+     m.GD     max 0.165806 at k = 2
+     m.UD0    max 0.5 at k = 2
+     m.UD1    max 1.0 at k = 1
+     m.iwxS   max 1.0 at k = 1
+     m.xS     max 1.0 at k = 17
+     mu.B     max 1.0 at k = 10
+     mu.GB    max 0.5 at k = 2
+     q.DD     max 1.0 at k = 0
+     q.SS     max 0.5 at k = 2
+     s.CB0    max 0.5 at k = 2
+     s.CB1    max 0.5 at k = 2
+     s.iwxD   max 1.0 at k = 1
+     s.x2D    max 0.772579 at k = 3
+     s.xGS    max 0.166667 at k = 3
+     s.xS     max 0.65877 at k = 4
+(C5) ||D_k||, ||S_k|| / (k! V t1^-k), k <= 40, certificate t1 = 0.015363: D max 0.6383 (k = 0), S max 0.3679 (k = 1): PASS
+(C5) ||D_k||, ||S_k|| / (k! V t1^-k), k <= 40, own t1 = 0.05821779: D max 2.238 (k = 0), S max 1.188 (k = 1): FAIL
+(C4) agreement with b3_outer_m1.py over 800 numbers: largest relative difference 4.09e-60 at B_9(1.05): PASS
+== centre0.75: FAIL
+== centre1.05: gauge centre, rho 1.05, K 40  [MUTATED: m0]
+   certificate log b3_gevrey_certificate_rho1.05.log: gauge = centre, rho = 1.05, A = 2.72, w/w_inf = 1.0
+(C1) Phi'(t1, V) <= V exactly at the certificate's t1 = 8119/1000000: PASS
+     b    V = 0.1708002  Phi' = 0.1686138948  ratio 0.98719963
+     mu   V = 0.1871968  Phi' = 0.1869237355  ratio 0.9985413
+     g    V = 0.09439998  Phi' = 0.09435832541  ratio 0.99955874
+     kap  V = 1.097383  Phi' = 1.095917614  ratio 0.99866465
+     s    V = 0.2553945  Phi' = 0.2544523601  ratio 0.99631104
+     m    V = 4.495791  Phi' = 1.914862171  ratio 0.42592331
+     q    V = 20.36856  Phi' = 20.27736307  ratio 0.99552266
+     own minimal fixed point at that t1: b 0.0009486903, mu 0.0009491441, g 0.0004784251, kap 1.000486, s 0.01723438, m 0.338603, q 0.114949
+(C2) own t0 (float bisection) in [0.03290081, 0.03290081]; largest certified t1 = 0.032900792 (re-checked exactly: yes; spectral radius at V* 0.999685)
+     V = b 0.06504595, mu 0.06730699, g 0.03476072, kap 1.036975, s 0.3085119, m 1.3204, q 1.838636
+     recursion: parity/degree violations, largest relative 0.0
+(C3) term audit k <= 40: largest piece / term 10.0 at ('m.D0', 0): FAIL
+     b.BB0    max 0.0416667 at k = 4
+     b.BB1    max 0.166667 at k = 3
+     b.BQ     max 0.166667 at k = 3
+     b.Q      max 1.0 at k = 1
+     b.xB     max 0.685029 at k = 37
+     g.U0     max 0.5 at k = 2
+     g.U1     max 1.0 at k = 1
+     kap.1    max 1.0 at k = 0
+     kap.B    max 0.5 at k = 2
+     kap.G    max 1.0 at k = 1
+     kap.GB   max 0.166667 at k = 3
+     m.D0     max 10.0 at k = 0
+     m.GD     max 0.174549 at k = 2
+     m.UD0    max 0.5 at k = 2
+     m.UD1    max 1.0 at k = 1
+     m.iwxS   max 1.0 at k = 1
+     m.xS     max 1.0 at k = 1
+     mu.B     max 1.0 at k = 1
+     mu.GB    max 0.5 at k = 2
+     q.DD     max 1.0 at k = 0
+     q.SS     max 0.5 at k = 2
+     s.CB0    max 0.5 at k = 2
+     s.CB1    max 0.5 at k = 2
+     s.iwxD   max 1.0 at k = 1
+     s.x2D    max 0.799298 at k = 3
+     s.xGS    max 0.166667 at k = 3
+     s.xS     max 0.704269 at k = 5
+(C5) ||D_k||, ||S_k|| / (k! V t1^-k), k <= 40, certificate t1 = 0.008119: D max 0.6353 (k = 0), S max 0.3766 (k = 1): PASS
+(C5) ||D_k||, ||S_k|| / (k! V t1^-k), k <= 40, own t1 = 0.032900792: D max 2.163 (k = 0), S max 1.263 (k = 1): FAIL
+(C4) agreement with b3_outer_m1.py over 800 numbers: largest relative difference 4.09e-60 at B_9(1.05): PASS
+== centre1.05: FAIL
+== lc1.05: gauge lc, rho 1.05, K 40  [MUTATED: m0]
+   certificate log b3_gevrey_certificate_lc_rho1.05.log: gauge = lc, rho = 1.05, A = 2.72, w/w_inf = 1.0
+(C1) Phi'(t1, V) <= V exactly at the certificate's t1 = 3033/500000: PASS
+     b    V = 0.1137304  Phi' = 0.1126393706  ratio 0.99040688
+     mu   V = 0.1286977  Phi' = 0.1284606477  ratio 0.99815807
+     g    V = 0.129519  Phi' = 0.1294783802  ratio 0.99968638
+     kap  V = 1.132305  Phi' = 1.130298242  ratio 0.99822772
+     s    V = 0.1872278  Phi' = 0.186538425  ratio 0.99631799
+     m    V = 4.268577  Phi' = 1.687090532  ratio 0.39523488
+     q    V = 18.31586  Phi' = 18.25580385  ratio 0.99672109
+     own minimal fixed point at that t1: b 0.0006425811, mu 0.0006429968, g 0.0006468972, kap 1.000651, s 0.01221782, m 0.3232589, q 0.1046456
+(C2) own t0 (float bisection) in [0.03087386, 0.03087386]; largest certified t1 = 0.030873838 (re-checked exactly: yes; spectral radius at V* 0.999672)
+     V = b 0.04536338, mu 0.04758882, g 0.04905807, kap 1.050527, s 0.2534962, m 1.144675, q 1.374541
+     recursion: parity/degree violations, largest relative 0.0
+(C3) term audit k <= 40: largest piece / term 10.0 at ('m.D0', 0): FAIL
+     b.BB0    max 0.0416667 at k = 4
+     b.BB1    max 0.166667 at k = 3
+     b.BQ     max 0.166667 at k = 3
+     b.Q      max 1.0 at k = 1
+     b.xB     max 0.711627 at k = 20
+     g.U0     max 0.476757 at k = 2
+     g.U1     max 0.953515 at k = 1
+     kap.1    max 1.0 at k = 0
+     kap.B    max 0.5 at k = 2
+     kap.G    max 1.0 at k = 1
+     kap.GB   max 0.166667 at k = 3
+     m.D0     max 10.0 at k = 0
+     m.GD     max 0.236156 at k = 2
+     m.UD0    max 0.5 at k = 2
+     m.UD1    max 1.0 at k = 1
+     m.iwxS   max 1.0 at k = 1
+     m.xS     max 1.0 at k = 1
+     mu.B     max 1.0 at k = 1
+     mu.GB    max 0.5 at k = 2
+     q.DD     max 1.0 at k = 0
+     q.SS     max 0.5 at k = 2
+     s.CB0    max 0.5 at k = 2
+     s.CB1    max 0.5 at k = 2
+     s.iwxD   max 1.0 at k = 1
+     s.x2D    max 0.75 at k = 2
+     s.xGS    max 0.166667 at k = 3
+     s.xS     max 0.712423 at k = 40
+(C5) ||D_k||, ||S_k|| / (k! V t1^-k), k <= 40, certificate t1 = 0.006066: D max 0.6691 (k = 0), S max 0.3839 (k = 1): PASS
+(C5) ||D_k||, ||S_k|| / (k! V t1^-k), k <= 40, own t1 = 0.030873838: D max 2.495 (k = 0), S max 1.443 (k = 1): FAIL
+(C4) agreement with b3_outer_m1.py over 800 numbers: largest relative difference 1.0 at G_2(1): FAIL
+== lc1.05: FAIL
+REVIEW FAIL
