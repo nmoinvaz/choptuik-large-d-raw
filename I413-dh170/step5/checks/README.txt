@@ -1,0 +1,1 @@
+compare stage 2 and 3 run with the work copy proof dir: cd ~/Source/i413-x86/solver/proof; python step5_compare.py compare --stage=2 --sha=1f1945fa8089f4b1 --stored=<ecf4904e solver/proof> --only=<ids> /home/nathan/Source/choptuik-large-d-raw/I413-dh170/step5 <I413-mac/step5>
