@@ -37,3 +37,17 @@ verdict I214 arc noise 0 (reference) exit 2
 verdict I214 arc noise 1e-14 (reference) exit 2
 N14 arc3 exit 0
 verdict N14 arc3 exit 2 (0 = bar met, 2 = not met)
+N14 cubic exit 0
+verdict N14 cubic exit 2 (0 = bar met, 2 = not met)
+blend arc2 (information) exit 0 (0 = lambda 1 matches the real run)
+fit cubic3 exit 0
+check cubic3 exit 1 (0 = fit within 1e-5 at every node)
+C1 cubic3 exit 1 (1 = the mutation fired)
+C4 compare, final code (c4_after2) exit 0 (0 = unchanged)
+Z0 cubic3 exit 0 (0 = recovers its crossing within 0.005)
+verdict Z0 cubic3 exit 2 (0 = bar met, 2 = not met)
+C2 cubic3 exit 1 (1 = the mutation fired)
+N14 cubic3 exit 0
+verdict N14 cubic3 exit 2 (0 = bar met, 2 = not met)
+residual_per_n (information) exit 0
+residual_per_n.py (information, rerun from the file) exit 0

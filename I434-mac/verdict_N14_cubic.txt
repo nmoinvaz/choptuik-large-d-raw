@@ -1,0 +1,11 @@
+planted: /Users/nathan/Source/raw-i434/I434-mac/N14_cubic.json: family cubic, w_p 1.095, noise 1e-14, seeds 1,2,3,4,5,6,7,8,9,10
+| node | real Re, Im | planted Re, Im (median over seeds) | real/planted Re, Im | admitted min/median/max | in band | admitted >= 66 |
+|---|---|---|---|---|---|---|
+| 1.09 | 7.8e-04, 1.3e-03 | 8.6e-05, 8.6e-05 | 9.09, 15.3 | 45/58.5/67 of 70 | False | False |
+| 1.10 | 7.4e-04, 1.1e-03 | 1.0e-04, 1.0e-04 | 7.05, 10.9 | 55/59/63 of 70 | False | False |
+| 1.11 | 6.9e-04, 1.0e-03 | 6.5e-05, 1.1e-04 | 10.6, 8.81 | 41/52.5/62 of 70 | False | False |
+crossing error |w_c - w_p| per seed: 4.2e-07, 4.6e-07, 1.0e-06, 7.0e-07, 1.1e-06, 2.5e-07, 1.1e-06, 2.9e-07, 8.5e-07, 8.5e-07; max 1.13e-06
+  |x1 error| at 1.09: max 3.3e-05, median 2.7e-05
+  |x1 error| at 1.10: max 4.3e-05, median 2.9e-05
+  |x1 error| at 1.11: max 8.1e-05, median 3.5e-05
+bar (real/planted in 0.333-3 at every node, Re and Im; >= 66 of 70 admitted at every node and seed): not met
