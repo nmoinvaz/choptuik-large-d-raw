@@ -33,7 +33,7 @@ All five blobs equal the tree's; meta D and M equal the table's.
 - Wall per run: a determinant at M 160 on 6 threads 5 to 15 min; 8 to 14 determinants plus the polish, 1.5 to 4 h; three runs at once slow each other, so up to 6 h (about 70% that every run ends inside the 6 h cap).
 
 
-## Results (all five runs ended 2026-12-17 03:56 to 05:26 UTC; written 05:40 UTC)
+## Results (all five runs ended 2026-12-17 03:56 to 05:26 UTC; committed 2026-12-17 05:26 UTC; the clock, not a guess)
 
 Start times (UTC): 1b 03:07, 2 and 4 03:14, 3 03:56, 1a 04:12. Three runs at once from 04:12 to 04:26 and from 03:14 to 03:56 (1b, 2, 4); the ordering was set by the queue (3 after the first end, 1a after the second).
 Verdict `accept_1070.py` on each record (`accept_results.txt`): **PASS on all five** (exactly one sign change, F after the polish below 1e-27 by 3 orders).
