@@ -41,7 +41,12 @@ Verdicts (headline: z_M on tilted rows, z_err on dd and direct rows):
   R: 2 rows, D 3.031 to 3.04: headline {'inside': 1, 'near miss': 1, 'miss': 0}; score 1 (err) {'inside': 0, 'near miss': 0, 'miss': 2}
   I: 31 rows, D 166.0 to 215.13125: headline {'inside': 30, 'near miss': 1, 'miss': 0}; score 1 (err) {'inside': 30, 'near miss': 1, 'miss': 0}
   H: 52 rows, D 3.04315 to 8.2: headline {'inside': 0, 'near miss': 4, 'miss': 48}; score 1 (err) {'inside': 0, 'near miss': 4, 'miss': 48}
+Against P's formal sd (context, not a verdict):
+  X: |P - Delta| <= sd 82, <= 3 sd 0, above 0; largest 0.228 at D 3.00915625
+  R: |P - Delta| <= sd 1, <= 3 sd 1, above 0; largest 1.27 at D 3.04
+  I: |P - Delta| <= sd 28, <= 3 sd 0, above 3; largest 63.5 at D 176.0
+  H: |P - Delta| <= sd 52, <= 3 sd 0, above 0; largest 0.727 at D 3.1125
   X misses on z_M: 75; the highest D with a miss 3.02; rows at or below it that miss: 75 of 75
   X max |z_M| 28.6 at D 3.00915625; sensitivity z_M0 (no growth): misses 69 of 76 one-M rows
 verify: 167 rows stored, 167 rebuilt; 1 cells differ, first [(0, 'miss', '0', '-8.881e-05')]
-rc=1
+exit 1

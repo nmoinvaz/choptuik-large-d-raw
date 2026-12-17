@@ -5,8 +5,10 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1206. python-flint 0.9.0, FL
 
 Code: branch `formula/i1206-walk-score` of the code repository (from main 6e079bc2): `hp/formula_cut_score.py` writes
 `hp/data/formula_cut_score.csv`, and `hp/plot_formula_cut_score.py` draws `hp/data/formula_cut_score.svg`. The tables
-are main 6e079bc2's. The script is commit f106e9db of that branch; `logs/score.out` and the controls ran its first
-version (6f9872726, since squashed into it), whose scoring lines are the same, and the CSV is byte for byte the same. The script reads two raw files, `I1206-dh610/step1/tilted_points_a7.csv` (P's tilted rows) and
+are main 6e079bc2's. The script is commit 7c1a4705 of that branch. `logs/score.out`, `logs/verify.out` and
+`logs/verify_mutate_cell.out` ran it; the controls C0 and C1 ran its first version (6f9872726), whose step 0 and scoring
+lines are the same. 7c1a4705 also fills `sd_fit` (P's formal sd) at the R, I and H rows and counts them against it; no
+other column changed. The script reads two raw files, `I1206-dh610/step1/tilted_points_a7.csv` (P's tilted rows) and
 `I1206-dh610/a10/real/real_P.json` (A10's solve values at D 3.020 to 3.030), from `--raw`.
 
 - `criteria.md`: the scoring rule, pushed at f0bd37eac (2026-12-17 01:33:46 UTC) before P was evaluated at any new row.
@@ -21,7 +23,9 @@ version (6f9872726, since squashed into it), whose scoring lines are the same, a
   moved by 20 s scores −20.2, a miss.
 - `logs/verify.out`: `--verify` (exit 0): the 167 rows of the committed CSV rebuilt equal cell by cell.
 - `logs/verify_mutate_cell.out`: `--verify --mutate=cell`, one stored cell changed; it must exit 1.
-- `formula_cut_score.csv`, `formula_cut_score.svg`: copies of the branch's `hp/data` files, for the issue post.
+- `formula_cut_score.csv`, `formula_cut_score.svg`: copies of the branch's `hp/data` files (5623d388), for the issue
+  post. The top panel is |P − Δ| at the tilted rows against s; the bottom one is |P − Δ| / P's formal sd at the H and I
+  rows. Each series is labeled at its line's end or beside its last mark.
 
 ## Result
 
@@ -47,5 +51,10 @@ Headline verdicts (z_M on tilted rows, z_err on dd and direct rows; inside |z| �
 - H: P misses the M 512 rows at D 3.04315–3.04375 by 3.0e-12 to 4.8e-12 (4 to 5.2 err, dM), and the rows at D 4.25 to
   5.25 by 1.4e-13 to 1.4e-12, where it was fitted to M 64 values with σ 4e-12 to 5.2e-9. Its 1e-15 σ floor was the fit's
   stated limit there.
+- Against P's formal sd (sqrt(tᵀN⁻¹t) under the fit's σ; context, not a verdict): all 52 H rows are within 1 sd, the
+  largest 0.73 at D 3.1125: P's misses on err at these rows lie within its own error bars, which rest on the lower-M
+  values' σ (up to 5.2e-9 at D 4.25). 28 of the 31 I rows are within 1 sd; the M 64 rows at D 166, 167 and 176 are 57,
+  57 and 63.5 sd from P (4.4e-21 to 5.2e-21), each 0.99 to 1.00 of its own err (ladder err_sum, which includes
+  cross-checks).
 - Reader: P's reader took the dd and tilted rows' D at the decimal of their strings, while those rows were solved at the
   double (AGENTS.md, Stored D). Moving to the double changes P by up to 0.73 of the row's σ (D 3.1125, σ 1e-15).
