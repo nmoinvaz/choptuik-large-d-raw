@@ -31,3 +31,14 @@ Memory: dh370's resident set was 3.3 GB at M 320, 22 nodes, with the factor in b
 | exit code | 0 | P 0.9 | |
 
 Timeline: start after the build; checks in about 3 min; Newton 1 about 1.7 h in, Newton 2 about 3.3 h, factor end about 8.9 h, run end about 9.2 h.
+
+## Scored: Newton step 1 (read 16:23 UTC; rii_m320_block.log, gate.out; gate 1 passes)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 1: max abs F after | 5e-28 (1e-28 to 1e-25) | 4.198e-28 (from 3.924e-25, a 935x cut), dDelta -2.670e-28 | hit |
+| Newton seconds, step 1 | 6,000 (3,000 to 12,000) | 2283 | in range, at the low end (2.6x faster than the point): dh370's 8,085 s x 1.2 would be 9,700 s, so this machine runs at about 0.24 of dh370's time at 10 threads, not 0.6 |
+| gate 1 (cut at least 3x) | | passes | pass |
+| resident set so far | 3.5 GB | 1.38 GB (commit 1.35 GB), cpu 22,490 s in 2,439 s | below the point; the factor is what sets the peak |
+
+Revision, made before step 2's line and before the factor: speed ratio 0.24 of dh370. Step 2 about 2,300 s (due about 17:01 UTC); factor 34,000 x 0.24 = 8,200 s, I take 9,000 s (5,000 to 20,000; the factor's blocks are memory-bound and may not scale as the Newton step does); iterations 3 x 60 s (40 to 250); whole run about 15,500 s (4.3 h; 9,500 to 35,000), ending about 20:00 UTC. Memory in the factor is unchanged: 3.5 GB (2.6 to 5.5).
