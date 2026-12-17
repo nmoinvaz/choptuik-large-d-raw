@@ -21,3 +21,7 @@ n6.a 169 ratio 37. A white noise would keep d6 at 2^-20 near 5e-4; a resolved st
 | control as ordered (whole-vector max-norm rise at least 10x) | passes 0.25 (the probability that the base is smooth at 2^-20); fails 0.75 | | |
 | control at its own entry (n5.a 29) rises at least 10x | yes | 0.90 | |
 | supplementary: d6 at s = 1 uniform over c = -17..17 (max norm varies by less than 5x across c) | yes | 0.55 | |
+
+## Scored (2026-12-17 14:14 UTC)
+
+See `README.md`, "Forecast scored". Hits 11, misses 2 (n7.m between, not at the floor or smooth; the d6 spread over centres 38 times, not under 5), one item where the counts matched and the rule's output differs (the ratio-100 clause).

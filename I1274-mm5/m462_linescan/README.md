@@ -75,4 +75,57 @@ d6 at s = 1 over every allowed centre c = -17..17 (whole-vector max norm and blo
 
 ## Evaluations
 
-(`eval.log`, `chk_<name>.log`, `evals.jsonl`; filled after the run.)
+42 evaluations (`k0`, `ctl`, j = -20..+20 except 0 by `k0`) by `run.sh`, 2026-12-17 13:37:39 to 14:10:27 UTC (32 min 48 s), one at a time, 4 threads, nice 10, beside the m455 run (load average about 12 to 15 on 18 cores). Each: about 37 to 51 s real, 78 s user, 0.55 GB maximum resident set. Totals from the `chk_*.log` blocks: 1,965 s real, 3,101 s user, 8.8 s sys; the largest resident set 558,039,040 bytes. `job rc 0` for all 42, none FAILED or STOP, `n_nonfinite` 0 in all 42 rows of `evals.jsonl`. The same code as m460 (`dscan.py` of m460 with series f added, sha256 prefix 5483c87ea9388285), no kernel or rii change.
+
+## Results (`lscan.py report`, `report.out`, `results.json`, `jumps.txt`; exit code 4 = the control as ordered fails)
+
+Checks that can fail, all pass: all 41 vectors and `ctl` finite with 29,441 entries; the pipeline check at j = 0 is 2.7447e-28 (expected 2.745e-28); j = -12, -8, -4, 0, 4, 8, 12 and `ctl` are bit for bit (hi and lo) equal to m460's `d_m3`..`d_p3`, `k0` and `ctl`; the stride-4 d6 at centre 0 equals m460's `d6_d.npz` entry for entry (maximum difference 0).
+
+### Ratios per block (centre j = 0; d6 maximum norm, steps 2^-20, 2^-19, 2^-18)
+
+| block | max s=1 | max s=2 | max s=4 | R21 max / 2-norm | R42 max / 2-norm | reading |
+|---|---|---|---|---|---|---|
+| n6.a | 9.73e-4 | 6.23e-4 | 5.53e-4 | 0.64 / 0.76 | 0.89 / 0.91 | non-smooth at both scales |
+| n6.c | 5.77e-8 | 5.76e-8 | 7.86e-8 | 1.00 / 0.77 | 1.36 / 2.11 | non-smooth |
+| n7.p | 3.95e-7 | 3.86e-7 | 2.08e-7 | 0.98 / 0.77 | 0.54 / 0.77 | non-smooth |
+| n7.m | 9.1e-13 | 2.3e-13 | 9.7e-13 | 0.25 / 0.24 | 4.2 / 4.5 | between (no verdict) |
+| n7.c (largest other) | 1.6e-17 | 1.0e-15 | 6.5e-14 | 64.000 / 64.000 | 64.000 / 64.000 | smooth |
+
+The next four others (n8.p, n8.c, n7.a, n9.p) are smooth with ratios 64.000. Of 93 blocks (`allblocks.out`, post-hoc): 23 are smooth in both bands (ratios 63.96 to 64.00, largest d6 at s=1 1.6e-17), 13 are at the floor at s=1 and smooth from s=2 to s=4, 53 are at the floor, 3 non-smooth (n6.a, n6.c, n7.p), 1 between (n7.m). No other block is outside 64. The whole-vector maximum d6 is 9.73e-4, 6.23e-4, 5.53e-4 at the three steps (R21 0.64, R42 0.89). At j = 0 the d6 of the jittering blocks at the smallest step, 9.5e-7, is as large as at 3.8e-6: the jitter is not a steep smooth part, since a steep smooth F gives 64.
+
+### Jumps
+
+The registered rule's output is "jump": 7 flagged steps in 6 entries (the registered null from planted white noise: mean 73.1, maximum 92), none clustered (at most 2 at one step), and one step with ratio 145.5 (at least 100): entry n6.a 25 between j = +19 and +20, |D| 4.0e-5, its one neighbour 2.7e-7. The six other flags have ratios 10.9 to 25.1, at j = -20, -11, -1, +11, +16, +19. The ratio-100 clause was not calibrated against a null in the protocol (a weakness): post-hoc (`post.py` 1), permuting each column of first differences over the steps 200 times gives a mean of 34.0 flags (maximum 49) and a mean of 1.36 with ratio at least 100 (maximum 7), against 7 and 1 observed. The one flagged step is at the edge of the line (one neighbour only), and entry 25's own noise level is 1.5e-5, so a difference of noise has about 2.1e-5 and 4.0e-5 is 1.9 times that; my reading is noise, not a jump.
+
+### Control
+
+As ordered, the whole-vector maximum-norm d6 at 2^-20 with `ctl` at j = 0: 9.730e-4 to 1.020e-3, rise 1.05 (needs 10): FAILS, because the base jitter (9.7e-4) is 6 times the control's d6 increment (1.63e-4). At its own entry (n5.a 29, increment 8.152e-6, 20 times it 1.630e-4): d6 1.16e-23 to 1.630e-4, rise 1.4e19: passes (the entry is smooth, at the floor). Per the README rule: both reported, stopped. The d6 detector sees an added 8e-6 at a smooth entry; the control cannot show it among the jittering n6.a entries. The ratio reading rests on the selftest (monomial 64, noise about 1, planted step, mutations that fire) and on the 23 blocks at 64.
+
+### Supplementary (registered as post-hoc) and further post-hoc (`post.py`, `post.out`)
+
+- d6 at s=1 over every centre c = -17..+17: whole-vector maximum from 4.8e-5 (c = -17) to 1.8e-3 (c = +17), spread 38 times. The n6.a noise level (rms of d6 over the entries divided by sqrt 924) rises from 2.9e-7 at c = -17 to 7.8e-6 at c = +17, with dips near c = -17, -6, +3, +9: not stationary in j, and larger toward the NaN edge of m460 (D66 + 6.1e-5 is j = +64, not on this line).
+- Per-entry noise sigma_i of n6.a (rms over centres of d6 / sqrt 924): quantiles 0, 10, 50, 90, 100 percent 3.3e-9, 3.7e-9, 3.2e-8, 5.5e-6, 2.0e-5. By entry index it is a smooth profile: 7.5e-6 (median of entries 0 to 19), 9.0e-6 (20 to 39), 1.8e-7 (60 to 79), 3.3e-9 (180 to 199, the minimum), 1.2e-7 (280 to 299), 6.0e-7 (300 to 319).
+- The noise is not one shift of D: sigma_i over |dF_i/dD| spans 2.5e-13 to 1.0e-5 over the entries (a D jitter common to all entries would make it constant). The steepest entry, n6.a 169 (slope 1.62e4), has sigma_i 4.0e-9; entries with slope near 30 have 1e-5. Spearman rank correlation of sigma_i with |slope| is -0.66 and with mean |F| -0.63.
+- Effective dimension (Gram matrix of the 35 d6 rows of n6.a, eigenvalues by `la.eigh`): energy fractions 0.392, 0.300, 0.129, 0.073, 0.055, 0.033, 0.010, 0.006; 5 eigenvalues for 90% and 7 for 99%. Planted independent noise of the same sigma_i: 9 and 15; planted one scalar per evaluation: 1 and 1. Read with care: 41 evaluations, windows overlap.
+- The jittering blocks are node 6's a and c and node 7's p and m, the four that are NaN at D66 + 6.1e-5; node 6's p and m and node 7's a and c are not.
+
+### Forecast scored (`forecast.md`)
+
+| quantity | forecast | read | |
+|---|---|---|---|
+| 42 evaluations finite, exit 0 | yes (0.95) | yes | hit |
+| pipeline check at j = 0 | 2.742..2.748e-28 | 2.7447e-28 | hit |
+| multiples of 4 and `ctl` bit for bit m460's | yes (0.93) | yes | hit |
+| stride-4 d6 equals `d6_d.npz` | yes (0.93) | yes, difference 0 | hit |
+| 42 evaluations: wall, user cpu, RSS | 33 min (30..42), 3,150 s, 0.56 GB | 32.8 min, 3,101 s, 0.558 GB | hit |
+| n6.a reading | non-smooth 0.55 | non-smooth | hit (modal) |
+| n6.a max d6 at s=1 if non-smooth | 1e-4..1e-3 | 9.7e-4 | hit (near the upper edge) |
+| n6.c, n7.p read as n6.a | yes (0.80) | yes | hit |
+| n7.m at the floor or smooth | yes (0.60) | between: d6 2e-13..1e-12, ratios 0.25 and 4.2 | miss |
+| largest other block | n7.c 0.35 | n7.c | hit |
+| flagged steps at most 2 N0 and spread | 0.60 | 7 of 146, at most 2 per step; but the ratio-100 clause fires once (entry 25, edge) so the rule's output is "jump" | counts hit, verdict not forecast |
+| control as ordered | fails 0.75 | fails (1.05) | hit |
+| control at its own entry rises 10 times | yes 0.90 | yes | hit |
+| supplementary: d6 at s=1 uniform over c (varies under 5 times) | yes 0.55 | 38 times | miss |
+
+Not forecast: the noise level grows by about 27 times over the 37 steps (about 3.5e-5 in D); the rank of the noise; that sigma_i is not tied to the slope.

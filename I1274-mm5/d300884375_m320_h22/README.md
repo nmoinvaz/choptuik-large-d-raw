@@ -18,3 +18,16 @@ Settings as in `../d31090625_m320_h22/`: `--tilt --storage block --plan stored -
 ## Checks and the stop rule
 
 `chain.sh` runs the three checks `plain` (own plan), `stored` (`--plan stored`), `control` (`--mutate=chart --plan stored`), then `rule.py`: go when stored is at most 1e-14, control above 1e-10, and plain and stored within a factor 10 of each other (t5's rule, new here). Otherwise it logs "stop" in `probe_stop.txt` and the main run does not start. `rule_test.log`: go on t5's expected values (1.651e-27, 2.745e-28, ratio 6.01) and stop on four broken inputs (plain 10x high, control 2.3e-12, stored 2.7e-9, plain 10x low).
+
+## Newton gate (read 2026-12-17 14:01 UTC, clock-checked; reported to t5 and posted on #1274, comment 7808394095)
+
+| item | read | forecast (range) | in range |
+|---|---|---|---|
+| plain check, max abs F | 1.651e-27 | 1.65e-27 (5e-28..1e-26) | yes |
+| stored check | 2.745e-28 | 2.7e-28 (1e-28..2e-27) | yes |
+| control | 4.162e-04 | 2.3e-4 (1e-4..1e-3) | yes |
+| stop rule | go, plain/stored 6.01 | go | yes |
+| Newton 1, max abs F, dDelta, seconds | 1.992e-28, +2.109e-31, 2353 | 3e-28, ~3e-32 magnitude, 2630 (2300..3200) | yes |
+| Newton 2, max abs F, dDelta, seconds | 3.782e-28, +7.114e-32, 2377 | 5e-28 (1.5e-28..3e-27), ~3e-32, 2560 | yes |
+
+Newton |F| is below 1e-26 after both steps (t5's bar). Step 2 raised |F| 1.9x, the floor. The first iterate's lam - sigma is printed after the factor (forecast about 19:45 UTC).
