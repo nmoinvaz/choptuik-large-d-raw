@@ -1,0 +1,28 @@
+== W40 input -> final (steps 1..2 together)
+state 0: Delta 2.059087568020717103950753385378488  (zh 2.059087568020717, zl 8.553747416526589e-17)
+state 1 (nh30965625h22w_D3.009656_M320_newton.npz): Delta 2.059087568020717103950753385397396; Delta change 1.8908e-29 (meta dDelta of steps 1..2: 1.89101e-29) ok
+         |F| after step 2: 8.226e-28 (before 6.636e-26); max|dz| over steps 1..2: 1.141e-22
+total Delta change 1.8908e-29
+rc=0
+== control: wrong order (final -> input): the input has no rii meta, so it stops with KeyError (not a mismatch test)
+state 0: Delta 2.059087568020717103950753385397396  (zh 2.059087568020717, zl 8.55374741652848e-17)
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-large-d-raw/I1274-macm3/d300928125_m320_h22/delta_steps.py", line 19, in <module>
+    r = m["rii"]
+        ~^^^^^^^
+KeyError: 'rii'
+rc=1
+== control: the input as state 1: the same KeyError (not a mismatch test)
+state 0: Delta 2.059087568020717103950753385378488  (zh 2.059087568020717, zl 8.553747416526589e-17)
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-large-d-raw/I1274-macm3/d300928125_m320_h22/delta_steps.py", line 19, in <module>
+    r = m["rii"]
+        ~^^^^^^^
+KeyError: 'rii'
+rc=1
+== control: Delta of the final state shifted by 1e-27 (zl[-1] += 1e-27), must report MISMATCH and exit 1
+state 0: Delta 2.059087568020717103950753385378488  (zh 2.059087568020717, zl 8.553747416526589e-17)
+state 1 (mut_delta.npz): Delta 2.0590875680207171039507533863974; Delta change 1.01891e-27 (meta dDelta of steps 1..2: 1.89101e-29) MISMATCH
+         |F| after step 2: 8.226e-28 (before 6.636e-26); max|dz| over steps 1..2: 1.141e-22
+total Delta change 1.01891e-27
+rc=1
