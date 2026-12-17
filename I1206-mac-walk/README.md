@@ -18,7 +18,9 @@ are main 6e079bc2's. The script reads two raw files, `I1206-dh610/step1/tilted_p
   the 1411 rows, the six lowD misses and (context) the six sd_fit, for both files.
 - `logs/c1_mutate_shift20.out`: control C1 (exit 1). The X row with the smallest |z_M|, D 3.026 (z_M −0.22, inside),
   moved by 20 s scores −20.2, a miss.
-- `logs/verify.out`: `--verify`, the committed CSV rebuilt cell by cell.
+- `logs/verify.out`: `--verify` (exit 0): the 167 rows of the committed CSV rebuilt equal cell by cell.
+- `logs/verify_mutate_cell.out`: `--verify --mutate=cell`, one stored cell changed; it must exit 1.
+- `formula_cut_score.csv`, `formula_cut_score.svg`: copies of the branch's `hp/data` files, for the issue post.
 
 ## Result
 
