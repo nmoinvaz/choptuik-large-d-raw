@@ -1,0 +1,3 @@
+# from solver/proof/ of choptuik-large-d at 772fc909; RAW = a clone of choptuik-large-d-raw
+nice -n 10 python3 lemma6b1_cover_M.py recheck --mutate=sign --M=5 --h=1e-18 --x=2.71857918921174241298383648012843280883,0.99922840320656778341382852244561290493,0.14920357491144750568385993252030607895,0.01471905249025135288037099322184756733,0.00840534690576166107173716067740959800,0.00147034518159157802673581431742815600 --runsdir=RAW/I38-macm3/lemma6b1_runs_M5_cert --inputs=RAW/I39-mac/disc_inputs --procs=1 --json=RAW/I414-mac/recheck_M5_sign.json
+# must give 0 of 366 certified, the check failing with 366 C1 failures and no C8 failure, exit 0 (caught)
