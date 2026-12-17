@@ -40,3 +40,13 @@ Timeline from a start at about 22:55 UTC: Newton step 1 about 01:07 UTC 12-17, s
 | stop rule | go | go (stored 7.655e-24, control 3.47e-4), main run started 22:49:18 UTC | hit |
 
 The miss: mm5's commit message for W45 and W46 (a44acf558) gives the per-point checks' own |F| as 2.534e-24 and 6.593e-24, so the valley offset is up an order of magnitude from W42's 3.2e-25 (the planchk set W37-W44 had no W45); I forecast from W32 and W42 alone and read past it. Stored is 7.655e-24, 2.4e-5 of 1e-14, so the rule is not near its bound. Revision of the Newton step 1 forecast, made before its line: the cuts so far (1511x at W42, 443x at W32) land at the residual's floor, 2e-28 to 7e-28, not proportionally below the start, so I keep that floor for a start 24x higher and widen the top: step 1 max abs F 1e-27 (2e-28 to 1e-25; was 4e-28, 1e-28 to 3e-26); step 2 stays 1e-27 (1e-28 to 1e-26) with P(gate) 0.8 (was 0.85). Step 1 is due about 01:00 UTC 12-17.
+
+## Scored: Newton step 1 (read 01:07 UTC 12-17; run.log, gate.out; gate 1 passes)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 1: max abs F after | 1e-27 revised (2e-28 to 1e-25); first 4e-28 (1e-28 to 3e-26) | 3.677e-28 (from 7.655e-24, a 20,800x cut), dDelta -3.814e-27 | hit on both; the floor held: 2.1e-28 (W42), 3.7e-28 here |
+| Newton seconds, step 1 | 7,900 (6,800 to 9,500) | 8085 (W42: 7889, 7891; +2.5%) | in range; the outside `tsearch.py` pair (85% CPU each) ran the whole step |
+| gate 1 (cut at least 3x) | | passes | pass |
+
+dDelta is 3.8e-27 against W42's 1.5e-28: the start's offset is larger, and the step moved Delta by the amount that the offset implies. Step 2 is due about 03:22 UTC.
