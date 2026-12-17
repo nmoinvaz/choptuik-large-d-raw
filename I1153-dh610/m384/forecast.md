@@ -184,4 +184,4 @@ The solve ended without a converged state: call 5 began 16:38:47 and at 19:32:52
 | cap (30 h from 06:03) | P(hit) 0.02 | not hit; wall 48,589.5 s = 13.5 h (this restart 13 h 30 min) | hit |
 | spectrum, point check | | not run | |
 
-The end of the run is at the lowest |F| of any M 384 run with --junk at this setting (the D3.0145f record 2.446e-11, the D3.0150 and D3.01475f ones 2.75e-11 and 2.68e-11), by 11 times. The earlier ones ended at stall or it_max at about 2.7e-11 (kit README table); this one ended by a line search that found no decrease of |F|_2 below 2.225e-12 with its step.
+The end |F| is 11 times below the lowest of the earlier 22-node M 384 runs with --junk that the kit README lists (D3.0145f, 2.446e-11; D3.0150 and D3.01475f, 2.75e-11 and 2.68e-11), at other D. The earlier ones ended at stall or it_max at about 2.7e-11 (kit README table); this one ended by a line search that found no decrease of |F|_2 below 2.225e-12 with its step.
