@@ -1,0 +1,85 @@
+# Forecast, written before the runs (2026-12-17 05:06 UTC), t5's m435 diagnosis of the design's state 0 |F|
+
+Basis: the three earlier designs (W13/W16/W19 `*_newchart`: |F| 3.417e-4, 3.954e-4, 5.183e-4; end rel 2.49e-5, 2.88e-5, 3.76e-5; margin 5.93e-4) and W58's design
+(2.063e-3, 1.44e-4, 5.953e-4). |F| / end rel is 13.7, 13.7, 13.8, 14.3.
+A difference between the inputs, found in the scripts before any run: the earlier designs were builds of a PREDICTED state (build_start.sh: cubic through Z1..Z4, `--delta0 quad
+--hold_k 0 --z4`), the renewal's design is `--at_z1` (Z1 itself at its own D, no prediction). D1 as ordered (renew.sh's command at W19) is therefore not the input of
+W19_newchart. I add D1b: the old recipe at W19 (states of W17, W16, W15, W14, build_start.sh's flags) with today's march_rn.py, to separate "code moved" from "mode differs".
+Everything is built with march_rn.py of choptuik-1153r (b9e24d62, renew.sh's), venv-1274, 4 threads, nice 10, no controls (the gate-only numbers are wanted).
+
+## Batch 1: D1, D1b, D3 (run together, 4 threads each)
+
+| quantity | forecast | range |
+|---|---|---|
+| D1 (at_z1, W19) rc | 0 | |
+| D1 state 0 \|F\| | 4e-4 | 1.5e-4 to 1.5e-3 |
+| D1 end rel | 3e-5 | 1e-5 to 1e-4 |
+| D1 \|F\| / end rel | 14 | 12 to 16 |
+| D1 reproduces 5.183e-4 (within 1%) | P 0.15 | I expect a different value, since the input differs |
+| D1 margin | 5.94e-4 | 5.5e-4 to 6.3e-4 |
+| D1 plan steps in x -> in xi | 2431 -> 2068 (W19_newchart's) | x: 2380 to 2500; xi: 2000 to 2150 |
+| D1b rc, and \|F\| 5.183e-4, end rel 3.76e-5 | P 0.85 that both print the same digits | |
+| D1b npz cmp-equal to W19_newchart/build's | P 0.7 | code or an input file may have moved |
+| D1 and D1b wall | 100 s each | 80 to 160 s |
+| D3 (fblocks on the W58 design): block holding the largest \|F\| | a block of the tilted valley segment (its end or its matching to the next node), with the full 2.06e-3: P 0.6 | |
+| D3: every other block's largest \|F\| | at most 1e-5: P 0.6 | a second block within 10x of the max: P 0.3 |
+| D3: the max is at a node's own block, not the valley segment | P 0.25 | |
+| D3: the max sits in the horizon block | P 0.15 | |
+| D3 fblocks on W58's converged kept-chart state (control) | max 1e-27 to 1e-26 | |
+
+Whole batch ends by 05:13 UTC (about 5 min).
+
+## Batch 2: D2 (only after t5's word, since t5 orders a stop if D1 does not reproduce)
+
+At_z1 designs at W30, W40, W50 (renew.sh's command, W58's design is the fifth point):
+
+| point | state 0 \|F\| | range | end rel | steps in x -> xi |
+|---|---|---|---|---|
+| W19 (D1) | 4e-4 | 1.5e-4 to 1.5e-3 | 3e-5 | 2431 -> 2068 |
+| W30 | 7e-4 | 3e-4 to 1.5e-3 | 5e-5 | 2600 -> 2050 |
+| W40 | 1.1e-3 | 5e-4 to 2.5e-3 | 8e-5 | 2700 -> 2000 |
+| W50 | 1.6e-3 | 7e-4 to 3.5e-3 | 1.1e-4 | 2800 -> 1930 |
+| W58 | 2.063e-3 (done) | | 1.44e-4 (done) | 2839 -> 1895 (done) |
+
+\|F\| / end rel stays 14 +- 1 (12 to 16) at every point: P 0.8. Smooth growth along the walk (no jump between neighbours of more than 2x): P 0.75.
+Margin 5.9e-4 to 6.0e-4 at every point: P 0.9.
+The reason I give for growth, from the logs and not tested: the old chart's x-plan grows with D while the new chart's xi-plan shrinks (x -> xi ratio 0.85 at W19, 0.67 at W58), so
+the new chart's plan has fewer steps against the same march and the end mismatch rises. A test would be a build with the plan's step count fixed; none is ordered.
+
+## Addendum, 05:06 UTC (after batch 1 started, before any of its results and before batch 2)
+
+I read the walk's records after writing the tables above. The kept chart's stored plan has 2431 valley steps in x from W13 to W50 (records `steps_tilted`, `plan_steps_before`) and 2839
+at W58 (after R4's replan); my batch 2 table's x steps for W30, W40 and W50 (2600, 2700, 2800) were wrong, and stay in the table as the forecast that was made.
+Revised: x steps 2431 at W30, W40 and W50 (P 0.9); the xi step counts 1950 to 2150 at each (a guess; the x -> xi ratio at W58, 0.667, comes with a new R4 plan).
+The old chart's own-plan steps, from the records (`own_plan_steps`, the plan the old chart needs for the converged state):
+| folder | D | old chart margin_min | own plan steps | stored x plan |
+|---|---|---|---|---|
+| W13 | 3.0105 | 4.714e-4 | 1831 | 2431 |
+| W16 | 3.01040625 | 4.494e-4 | 1913 | 2431 |
+| W19 | 3.0103125 | 4.273e-4 | 1926 | 2431 |
+| W30 | 3.00996875 | 3.452e-4 | 2116 | 2431 |
+| W40 | 3.00965625 | 2.693e-4 | 2382 | 2431 |
+| W50 | 3.00934375 | 1.921e-4 | 2725 | 2431 |
+| W58 | 3.00909375 | 1.294e-4 | 3176 | 2839 |
+The own plan overtakes the stored x plan between W40 and W50 (2382 against 2431, then 2725). A hypothesis I will check against D2: the design's end rel starts to rise when the
+stored plan is shorter than the state's own plan on the old chart, since the new chart's plan is the stored one carried over (x -> xi). Not tested yet.
+
+## Batch 1 scoring (05:08 UTC)
+
+| item | forecast | observed | |
+|---|---|---|---|
+| D1 rc | 0 | 0 | hit |
+| D1 state 0 \|F\| | 4e-4 (1.5e-4 to 1.5e-3) | 5.162e-4 | in range |
+| D1 end rel | 3e-5 (1e-5 to 1e-4) | 3.75e-5 | in range |
+| D1 \|F\|/end rel | 14 (12 to 16) | 13.8 | hit |
+| D1 reproduces 5.183e-4 within 1% | P 0.15 | 5.162e-4, 0.4% below; end rel 3.75e-5 against 3.76e-5; but not equal, and the xi plan differs | I gave it 0.15 and it came inside 1%: a miss |
+| D1 margin | 5.94e-4 | 5.9400e-4 | hit |
+| D1 plan steps | 2431 -> 2068 (xi 2000 to 2150) | 2431 -> 1695 | miss: I took the earlier designs' count |
+| D1 wall | 100 s (80 to 160) | 77 s | miss, low |
+| D1b prints 5.183e-4 and 3.76e-5 | P 0.85 | both, and 2068 steps, B2 5.66e-10 | hit |
+| D1b npz cmp-equal | P 0.7 | not byte-equal: zh, zl bit-equal, meta differs | miss as stated (cmp reads the meta), arrays hit |
+| D1b wall | 100 s (80 to 160) | 88 s | hit |
+| D3 largest block | the tilted valley segment: P 0.6 | block 7, the tilted segment's matching to node 7, the whole 2.063e-3 | hit |
+| D3 every other block at most 1e-5 | P 0.6 | at most 4.7e-30 (Delta row 1.4e-28) | hit |
+| D3 control max | 1e-27 to 1e-26 | 1.359e-28 (the Delta row; block 7 4.2e-30) | miss, low |
+My addendum's hypothesis (end rel rises when the stored plan is shorter than the own plan) is not supported by D1 and D1b: the same chart and the same x plan with 1695 and 2068 xi steps give end rel 3.75e-5 and 3.76e-5.
