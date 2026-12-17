@@ -1,0 +1,10 @@
+pipeline check: |F(z66; D66)| = 2.7447e-28, expected 2.745e-28 within 0.002 relative: ok
+pipeline mutation (D + 2^-40): |F| = 1.4848e-08; the check fires (good)
+series a: F is not finite at some D_k (non-finite entries by k=-3..3: [0, 0, 0, 0, 0, 1280, 1280]); d6 undefined
+series d (dD 3.814697e-06): |F(z66; D_k)| max by k=-3..3: 1.870e-01 1.247e-01 6.232e-02 2.745e-28 6.220e-02 1.242e-01 1.858e-01
+  max|dF/dD| (central, k=+-1) 1.632e+04;  d6 of the residual vector: max-norm 5.5319e-04, 2-norm 1.6615e-03  -> jittering
+series e (dD 7.629395e-06): |F(z66; D_k)| max by k=-3..3: 3.726e-01 2.491e-01 1.247e-01 2.745e-28 1.242e-01 2.471e-01 3.679e-01
+  max|dF/dD| (central, k=+-1) 1.631e+04;  d6 of the residual vector: max-norm 8.9998e-04, 2-norm 2.4768e-03  -> jittering
+scaling e/d: d6(2dD)/d6(dD) max-norm 1.63 (smooth: 64; i.i.d. jitter: about 1); 2-norm 1.49
+control (z + w late at k=0 only), series d: d6 max-norm 5.2992e-04, 2-norm 1.6627e-03; rule >= 1e-06: ok
+control (z + w late at k=0 only), series e: d6 max-norm 9.3849e-04, 2-norm 2.7031e-03; rule >= 1e-06: ok

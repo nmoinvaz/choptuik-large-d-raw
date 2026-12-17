@@ -1,0 +1,39 @@
+same D evaluated twice (d_p2 vs e_p1, d_m2 vs e_m1): D equal: True True
+  d_p2 vs e_p1: bit-identical True; max |diff| 0.000e+00
+  d_m2 vs e_m1: bit-identical True; max |diff| 0.000e+00
+series d: d6 entries above 1e-8: 407, above 1e-12: 960, above 1e-15: 1528 of 29441
+   n6.a   max 5.532e-04 at idx  29;  320 entries >= 1e-15 (idx 0..319)
+   n7.p   max 2.083e-07 at idx  26;  320 entries >= 1e-15 (idx 0..319)
+   n6.c   max 7.857e-08 at idx  33;  320 entries >= 1e-15 (idx 0..319)
+   n7.m   max 9.668e-13 at idx 168;  224 entries >= 1e-15 (idx 3..318)
+   n7.c   max 6.491e-14 at idx 184;  302 entries >= 1e-15 (idx 0..319)
+   n8.p   max 4.738e-15 at idx 161;   42 entries >= 1e-15 (idx 141..197)
+series e: d6 entries above 1e-8: 763, above 1e-12: 1036, above 1e-15: 2380 of 29441
+   n6.a   max 9.000e-04 at idx  19;  320 entries >= 1e-15 (idx 0..319)
+   n6.c   max 2.735e-06 at idx  35;  320 entries >= 1e-15 (idx 0..319)
+   n7.p   max 4.398e-07 at idx 169;  320 entries >= 1e-15 (idx 0..319)
+   n7.m   max 6.147e-11 at idx 168;  313 entries >= 1e-15 (idx 0..319)
+   n7.c   max 4.153e-12 at idx 184;  318 entries >= 1e-15 (idx 0..319)
+   n8.p   max 3.032e-13 at idx 161;  297 entries >= 1e-15 (idx 0..319)
+   n8.c   max 2.817e-14 at idx 215;  301 entries >= 1e-15 (idx 0..319)
+   n7.a   max 8.130e-15 at idx 161;  191 entries >= 1e-15 (idx 0..318)
+series d: F_k of n6.a 29 (k=-3..3) and of n5.a 29, linear part removed
+   n6.a: F -3.27368e-04 -2.69996e-04 -1.33496e-04 +1.93764e-29 +1.81142e-04 +3.32022e-04 +5.38029e-04 ; minus k*slope: +1.45e-04 +4.46e-05 +2.38e-05 +1.94e-29 +2.38e-05 +1.74e-05 +6.61e-05
+   n5.a: F +5.79598e-06 +3.86318e-06 +1.93119e-06 +4.86875e-30 -1.93038e-06 -3.85996e-06 -5.78874e-06 ; minus k*slope: +3.63e-09 +1.61e-09 +4.03e-10 +4.87e-30 +4.03e-10 +1.61e-09 +3.62e-09
+series e: F_k of n6.a 29 (k=-3..3) and of n5.a 29, linear part removed
+   n6.a: F -1.97128e-04 -3.33911e-04 -2.69996e-04 +1.93764e-29 +3.32022e-04 +7.16137e-04 +9.62190e-04 ; minus k*slope: +7.06e-04 +2.68e-04 +3.10e-05 +1.94e-29 +3.10e-05 +1.14e-04 +5.92e-05
+   n5.a: F +1.15993e-05 +7.72960e-06 +3.86318e-06 +4.86875e-30 -3.85996e-06 -7.71671e-06 -1.15703e-05 ; minus k*slope: +1.46e-08 +6.46e-09 +1.61e-09 +4.87e-30 +1.61e-09 +6.43e-09 +1.44e-08
+post-hoc: series a (dD 2^-15, the walk's step), 4th difference d4 = F(-2)-4F(-1)+6F(0)-4F(1)+F(2) needs k=-2..2; k=+2 is NaN,
+  so use the one-sided 4th difference at k=-3..+1: F(-3)-4F(-2)+6F(-1)-4F(0)+F(1)
+  d4 max 2.101e-02 at ('n6.a', 168); max |F| over the five 1.356e+00
+  n6.a: d4 max 2.101e-02; F max over the five 1.356e+00
+  n6.c: d4 max 2.263e-04; F max over the five 2.899e-01
+  n7.p: d4 max 5.865e-03; F max over the five 8.793e-01
+  n7.m: d4 max 6.624e-07; F max over the five 7.434e-04
+  n6.a 29: F(k=-3..+1) +2.86970e-03 +2.40020e-03 +1.51056e-04 +1.93764e-29 +9.85971e-04  d4 -4.839e-03
+  n6.a 169: F(k=-3..+1) -1.35621e+00 -9.55324e-01 -4.94522e-01 -4.28943e-30 +4.85808e-01  d4 -1.623e-02
+series d: d6 at n6.a 169 -3.091e-08; at n6.a 29 -5.532e-04
+series e: d6 at n6.a 169 -1.131e-06; at n6.a 29 +5.979e-04
+post-hoc: n6.a entries with |d6| >= 1e-8 in both series: 299; ratio e/d median 4.08, 10%..90% 0.49..13.72; same sign 165 of 299
+  of those, |d6_d| >= 1e-5: 74; harmonic idx range 0..319
+  entries with harmonic idx >= 100: 199; ratio median 5.15; same sign 107

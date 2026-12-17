@@ -69,3 +69,44 @@ d6 ~ 720 (c/rho) (dD/rho)^6 with c/rho = (dF/dD) rho ~ 1, i.e. 3e-5 at dD = 3.8e
 
 The verdict mapping above is amended accordingly: "jittering" requires the ratio to be below 3 as well as d6 above 1e-8.
 Forecast for series d, e on this: ratio in 30..100 with P 0.45; in 0.3..3 with P 0.30; in between 0.25.
+
+## Scored (2026-12-17 13:32 UTC, after all 21 evaluations)
+
+First set (13:09):
+
+| quantity | forecast | read | scored |
+|---|---|---|---|
+| pipeline check | 2.742..2.748e-28 | 2.7447e-28 | hit |
+| mutation `mut` max abs F | 1e-10 .. 1e-4 | 1.485e-8 | hit |
+| mutation check fires | yes | yes | hit |
+| max abs F at k = +-1, series a | 1e-3 .. 10 | 0.4945, 0.4858 | hit |
+| reading of series a | smooth 0.35, intermediate 0.15, jittering 0.50 | undefined (NaN at k = +2); series d and e: jittering | the modal reading was right, on the replacement series |
+| if jittering: d6 max | 1e-6 .. 1e-3, centre 1e-5 | 5.5e-4 (d), 9.0e-4 (e) | in range, 55x above the centre |
+| d6(2dD)/d6(dD), if jittering | 0.3 .. 3 | 1.63 | hit |
+| control d6 max | 1.55e-4 .. 1.7e-4 | 5.3e-4 (d), 9.4e-4 (e) | MISS: the forecast assumed a smooth base; the base d6 is the jitter itself |
+| control passes the rule | yes | yes | hit |
+| series b, c have the reading of a | yes | not run | not scored |
+| top 20 of d6, if jittering | one or two blocks: n6.* 0.5 | all 20 in n6.a (and every other block 2,600x smaller) | hit |
+| each evaluation | 45 s (35..70), 73 s user, 0.55 GB | 33..49 s, 75 s user, 0.555 GB | hit |
+| all 21 evaluations | 16 min wall (13..30), user cpu 1,600 s (1,200..2,600), 0.6 GB | 19.2 min with my 2.5 min pause for the deviation (16.7 without), about 1,575 s user, 0.555 GB | hit |
+| exit codes | all 0 | the first a_p2 exited non-zero (my own NaN assertion) | MISS |
+
+The first set assumed 21 finite evaluations; the NaN at k = +2 was not forecast.
+
+Added after the NaN (13:18):
+
+| quantity | forecast | read | scored |
+|---|---|---|---|
+| a_p2 and a_p3 both contain non-finite entries | yes (0.90) | yes, 1280 each | hit |
+| a_p2 non-finite entries | 1..2,000, not all (0.60) | 1280 | hit |
+| blocks that hold them | n6.* or n7.* 0.40 | n6.a, n6.c, n7.m, n7.p, all 320 entries each | hit |
+| series d, e: all 14 evaluations finite | yes (0.85) | yes | hit |
+| max abs F at k = +-1, series d | 0.0625 (0.04..0.08) | 0.0623, 0.0622 | hit |
+| reading of series d | smooth 0.40, intermediate 0.15, jittering 0.45 | jittering | hit (modal) |
+| if jittering: d6 max, series d | 1e-6 .. 1e-3 | 5.5e-4 | hit |
+| series e has the reading of series d | yes (0.85) | yes | hit |
+| control d6 max (d and e) | 1.55e-4 .. 1.7e-4 | 5.3e-4, 9.4e-4 | MISS (same reason) |
+| 14 evaluations | 11 min wall (10..16), 1,100 s user, 0.6 GB | 10.4 min, about 1,050 s user, 0.555 GB | hit |
+
+Added before any d6 was read (13:21): ratio d6(e)/d6(d) in 30..100 0.45, in 0.3..3 0.30, in between 0.25. Read 1.63: the 0.30 outcome, not the modal one. The pole explanation I
+raised there is out for the max norm; the entry of largest F (n6.a 169) does read like one (ratio 37).

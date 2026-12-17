@@ -97,3 +97,59 @@ before any further evaluation and described here:
 3. `run2.sh` is the continuation: a_p2, a_p3, series d (6 evaluations; k0 shared), report, series e (6), report.
 
 The forecast rows for the NaN and for series d and e are in `forecast.md` (section "Added after the NaN"), written before these evaluations.
+
+## Results (2026-12-17 13:32 UTC; all 21 evaluations done, exit 0 except the first a_p2, see Deviation 1; no code of the walk was changed)
+
+Reading rule, as pre-registered: smooth below 1e-15, jittering at 1e-8 or more, in between reported as such; the amended step rule
+(forecast.md, written at 13:21 before any d6 was formed): jittering needs d6(2dD)/d6(dD) below 3 as well.
+
+**Answer.** F(z66; D) at fixed z (W66r's, bit for bit) and fixed plan is not a smooth function of D at steps of 3.8e-6 and 7.6e-6. Its
+sixth difference reads 5.5e-4 and 9.0e-4 (max norm), the ratio of the two steps is 1.6, not 64. The jitter sits in the valley segment's blocks
+n6.a, n6.c, n7.p, n7.m: the same four blocks that are not finite at D66 + 6.1e-5. Candidate 8 (F jitters through a D-keyed input) is
+supported; the input is not named. Nothing was chased in the code.
+
+| check | result |
+|---|---|
+| pipeline: max abs F(z66; D66) | 2.7447e-28, expected 2.745e-28 within 2e-3: ok |
+| mutation (D + 2^-40, must be rejected) | max abs F 1.4848e-08: fires |
+| same D evaluated twice (d_p2 = e_p1, d_m2 = e_m1) | bit-identical vectors: F is a deterministic function of D, not run-to-run noise |
+| series a (dD 2^-15, the walk's step), k = -3..+3 | not finite at k = +2, +3: 1280 non-finite entries each, the blocks n6.a, n6.c, n7.m, n7.p, all 320 entries each; d6 undefined |
+| series d (dD 3.8147e-6): max abs F at k = -3..+3 | 0.1870 0.1247 0.0623 0 0.0622 0.1242 0.1858, linear to 1%; max dF/dD 1.632e4 |
+| series e (dD 7.6294e-6): max abs F at k = -3..+3 | 0.3726 0.2491 0.1247 0 0.1242 0.2471 0.3679; max dF/dD 1.631e4 |
+| d6 of the residual vector, series d | max norm 5.5319e-04, 2-norm 1.6615e-03: jittering |
+| d6 of the residual vector, series e | max norm 8.9998e-04, 2-norm 2.4768e-03: jittering |
+| ratio d6(e)/d6(d) (smooth: 64; i.i.d. jitter: about 1) | max norm 1.63, 2-norm 1.49 |
+| control (z + w late at k=0 only), series d / e | d6 max norm 5.2992e-04 / 9.3849e-04, rule >= 1e-6: ok |
+
+The control passes its rule, but it is not discriminating here: it adds 20 x 8.15e-6 = 1.6e-4 to one entry of d6, and the base d6 is already
+3.4x larger. What the control shows is that d6 sees a change of F at k=0 of 8e-6; the jitter is bigger than that.
+
+Largest d6 by block (entries at or above 1e-15; `analyze.out`):
+
+| block | series d max d6 | series e max d6 |
+|---|---|---|
+| n6.a | 5.53e-4 (idx 29) | 9.00e-4 (idx 19) |
+| n6.c | 7.86e-8 | 2.74e-6 |
+| n7.p | 2.08e-7 | 4.40e-7 |
+| n7.m | 9.7e-13 | 6.1e-11 |
+| n7.c, n8.p, n8.c, n7.a | 6.5e-14, 4.7e-15, none, none | 4.2e-12, 3.0e-13, 2.8e-14, 8.1e-15 |
+
+All 20 largest entries of d6 are in n6.a (harmonics 4..35 in series d, 9..35 in series e): `top20.txt`. Every other block is at least
+2,600 times smaller in series d. The residual vector's d6 has 1,528 entries at or above 1e-15 in series d (407 at or above 1e-8), 2,380 in series e.
+
+Post-hoc looks at the stored vectors (not pre-registered; `analyze.py`, read-only):
+
+- n6.a entries with d6 at or above 1e-8 in both series: 299. The ratio |d6(e)|/|d6(d)| has median 4.1 (10%..90%: 0.5..13.7), and the signs
+  agree in 165 of 299 (55%): mostly jitter, with a smooth part in some entries.
+- The entry of largest F, n6.a 169 (dF/dD 1.6e4), is not a jitter: d6 3.1e-8 (d), 1.1e-6 (e), ratio 37 (smooth: 64). It is smooth with a
+  steep structure in D: at the walk's step (series a) its F is -1.356, -0.955, -0.4945, 0, +0.4858 at k = -3..+1, second differences +0.034
+  then -0.009, and the one-sided fourth difference is -1.6e-2. F bends strongly within 3e-5 of D66, toward the NaN edge at +6e-5.
+- Series a's one-sided fourth difference (k = -3..+1) is at most 2.1e-2 (n6.a 168), against max abs F 1.36 over the five: at the walk's own
+  step the valley blocks carry 1.5% structure.
+- Same node as m456's states: the walk states' d6 sat at 3e-4 in n6.p (m456); here F's jitter sits in the node-6 and node-7 blocks. The residual
+  blocks differ in field (a, c for node 6; p, m for node 7), so this is a location match, not an identity.
+
+Open, not run (needs t5): (1) a bisection of the NaN edge between D66 + 3.05e-5 and D66 + 6.10e-5, with the first non-finite quantity named
+(needs a code change in the kernel path, so it is asked first); (2) a line scan of 41 D values at dD 2^-20 to see whether n6.a 29 is
+piecewise smooth with jumps or a continuous noise (about 32 min at 4 threads); (3) the walk's decimals at the small step, which isolates the
+D rounding (expected d6 1e-10, far below this). Series b and c were not run (Deviation 1).
