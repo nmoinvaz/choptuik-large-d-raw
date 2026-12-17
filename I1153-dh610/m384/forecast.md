@@ -123,3 +123,16 @@ The pilot of the new run: timeout 30h wrapper pid 3206187 (pgid 3206187), python
 | dDelta | not forecast per call | call 1 +1.196e-06, call 2 -8.800e-06; Delta 2.0509531382446498 against the M 320 value 2.0509607420347060 (state 0, -2.2e-16): -7.60e-06 so far | the forecast for Delta(384) - Delta(320), -2.1e-6 (-1e-6 to -4e-6), is likely a MISS: the call-2 step alone is 8.8e-06 |
 
 Revised after call 2 (written 09:37 UTC): call 3 beside W44 at 3.5 h (3.0 to 4.5): ends 13:05 (11:50 to 15:00); call 4 ends 16:35 (14:30 to 19:30); call 5 starts 16:35, runs 1.2 h beside the factor (W44 ends about 17:55) and then alone: ends 19:05 (16:35 to 23:00); call 6 ends 21:05. Calls in all 6 (4 to 8, the cut of 268 against 81 says the quadratic regime starts about call 4). End of the solve 21:05 17 Dec (16:35 17 Dec to 01:00 18 Dec); point check and spectrum 22:10 (17:40 17 Dec to 03:00 18 Dec). End |F| 2.7e-11 and last |dDelta| 5e-12 stand. Cap: 30 h from 06:03 is 12:03 on 18 Dec, P(hit) 0.03.
+
+## Scored: B384 call 3 (read 2026-12-17 13:05 UTC; log "13:05:16 state 3: |F| 5.06e-08 Delta 2.0509531383693940 (-1.81e-16) ... (93 s)", jsonl it 3)
+
+| quantity | forecast (revised 09:37) | actual | verdict |
+|---|---|---|---|
+| call 3 time beside W44's factor | 3.5 h (3.0 to 4.5) | t 12,478.6 s = 3.47 h, t_jac 12,263 s | hit |
+| call 3 ends | 13:05 (11:50 to 15:00) | 13:05:16 | hit, on the point |
+| \|F\| after call 3 | "quadratic regime starts about call 4" | 3.644e-07 -> 5.060e-08, cut 7.2, lam 1.0, max abs dz 0.0688 (call 2: 0.585), junk 0; pilot.py: "a cut of 7.2 with max|dz| 6.88e-02 above 1e-12 is not a floor; the run goes on" | MISSED: the cut fell from 268 to 7.2; no quadratic gain yet |
+| dDelta | | +1.247e-10 (call 2 -8.800e-06) | Delta settled: 2.0509531383693940 |
+| Delta(384) - Delta(320) | -2.1e-6 (-1e-6 to -4e-6) | -7.604e-06 (Delta 2.0509531383693940 against the M 320 value 2.0509607420347060), moving 1.2e-10 in the last call | MISSED, 3.6 times the point and 1.9 times the top of the range; the row is read from a state at |F| 5e-8, final value at the end |
+| peak RSS | 2.6 GB (2.1 to 3.5) | rss 3,237 MB at the end of call 3 (2,100 MB at call 2) | in range, near the top; the peak is read at the end |
+
+Revised after call 3 (written 13:07 UTC): the cut of 7.2 per call does not reach the floor rule soon, so the run probably ends at it_max (8 calls in all, P 0.6; fewer P 0.4). Call 4 beside W44 (3.47 h): ends 16:35 (15:30 to 18:30). W44's factor line about 17:45. Call 5 starts 16:35, 1.2 h beside, then alone: ends 19:00 (17:30 to 22:00). Calls 6, 7, 8 alone at 2.0 h (1.4 to 3.0): 21:00, 23:00, 01:00 18 Dec. End of the solve at it_max 01:00 18 Dec (19:00 17 Dec to 05:00 18 Dec). Point check and spectrum 02:10 18 Dec (20:00 17 Dec to 06:30). End |F| 5e-10 (1e-11 to 2e-8), last |dDelta| 1e-12 (1e-14 to 1e-9). Cap, 30 h from 06:03 (12:03 on 18 Dec), P(hit) 0.08.
