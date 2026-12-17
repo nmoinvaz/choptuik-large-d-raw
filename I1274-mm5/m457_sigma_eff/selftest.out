@@ -1,0 +1,7 @@
+pass high | _eff(max) 6.667e-02  (2-norm) 2.000e-02  band high (>= 1e-3)
+pass middle | 2  sigma_eff(max) 6.667e-11  (2-norm) 2.000e-11  band middle
+pass low | a_eff(max) 6.667e-22  (2-norm) 2.000e-22  band low (< 1e-20)
+pass control broken | _eff(max) 6.667e-02  (2-norm) 2.000e-02  band high (>= 1e-3)
+pass linear | linear between e=1 and e=0.1, sigma_lin 3.000e-05, band middle
+pass quadratic | no linear plateau; sigma_lin at the smallest e=0.0001 above the floor is 5.250e-08 (upper bound only), band middle
+pass null | no e above the noise floor
