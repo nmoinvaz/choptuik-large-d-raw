@@ -1,0 +1,15 @@
+selftest exact_zero: d6 of an integer quintic is exactly 0: ok
+selftest spike: planted 1e-6 at j=+2 reads d6 = 6.0000000000000002e-06 (6e-6 to the bit): ok
+selftest verdict_same: planted 'same' reads 'N(D)', expected 'N(D)': ok
+selftest verdict_diff: planted 'diff' reads 'z-dependent', expected 'z-dependent': ok
+selftest verdict_between: planted 'between' reads 'between', expected 'between': ok
+selftest verdict_mixed: planted 'mixed' reads 'between', expected 'between': ok
+selftest verdict_pct0.5: planted 'pct0.5' reads 'N(D)', expected 'N(D)': ok
+selftest verdict_pct2: planted 'pct2' reads 'between', expected 'between': ok
+selftest verdict_none: planted 'none' reads 'z-dependent', expected 'no reading': FAIL
+selftest control_fires: planted shared noise: the one-step shift reads > 50% in all four blocks (rel 1.87, 1.86, 1.88, 1.81): ok
+selftest centres_same: planted shared noise at 35 centres: {'N(D)': 35, 'z-dependent': 0, 'between': 0, 'no reading': 0}: ok
+selftest pipe_pass: 1.3801e-28 passes: ok
+selftest pipe_fires: 1.40e-28 (1.4% off) fails: ok
+selftest bit_fires: a one-ulp difference of lo is seen, equal vectors pass: ok
+selftest result: FAILED: ['verdict_none']

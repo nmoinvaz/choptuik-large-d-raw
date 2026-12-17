@@ -1,0 +1,85 @@
+--- ../m462_linescan/dscan.py	2026-12-17 05:36:53
++++ dscan63.py	2026-12-17 06:19:17
+@@ -1,6 +1,8 @@
+ #!/usr/bin/env python3
+-# m462 copy of m460's dscan.py (sha256 prefix 5ebcdd44c57125da). Changes: series f (dD = 2^-20, D_j = D66 + j 2^-20, j up to +-20) and the
+-# default vecdir (m462_vectors); `eval` is unchanged and is the only command m462 uses (the analysis is lscan.py).
++# m463 copy of m462's dscan.py (sha256 prefix 5483c87ea9388285; m462's copy of m460's). Changes (diff in dscan_m462_to_m463.diff): the state is a
++# parameter of spec() (z65r = W65r's state, z66 = W66r's), the plan is W66r's stored plan for every evaluation except `pipe`, the default vecdir
++# is m463_vectors, and evals.jsonl rows carry the plan's hash and the valley segment's length. `eval` is the only command m463 uses (the analysis
++# is cmp63.py). The reports below are m460's and are not used.
+ # m460: the residual vector F(z; D_k) of W66r's state z on W66r's stored plan, for D_k = D66 + k dD, k = -3..3, and its
+ # sixth difference in k. Glue for rii.py's build(): the state, tilt chart and plan are build()'s, D and the stored z are
+ # overridden through hpkernel.driver.load, and the residual vector is captured from mode_matched.residual_max.
+@@ -25,6 +27,10 @@
+ CTL_STATE = HOME + "/Source/i1274-scratch/m457_inputs/z_wlate.npz"     # z + w late, rebuilt by m457_sigma_eff/build_w.py
+ CTL_SHA = "215db3517b8d2eaa16814fa5ae861e0fa9f4ac45fc198b3690495f9d01ff04cd"
+ SMOOTH, JITTER, CTL_MIN, PIPE_TOL = 1e-15, 1e-8, 1e-6, 2e-3
++Z65_STATE = HOME + "/Source/raw-1274/I1153-mm5/frontier/h22/W65_r5/nh308875h22wr_D3.008875_M320.npz"
++Z65_SHA = "08f880c5e0198c6363c89a11472d8f8d8e71c24471fb118545ffc639866b2c61"
++D65 = float("3.008875")                       # W65r's meta D, a double
++PIPE65 = 1.380e-28                            # W65r's |F| on its own stored plan (planchk/W65_r5_pt_stored.log, 2026-12-17 11:35)
+ 
+ 
+ def dvalue(series, k):
+@@ -54,11 +60,13 @@
+ 
+ 
+ def spec(name):
+-    if name == "k0": return D66, BASE_STATE
+-    if name == "ctl": return D66, CTL_STATE
+-    if name == "mut": return D66 + 2.0 ** -40, BASE_STATE        # mutation: D moved by 9.1e-13, the pipeline check must fail
+-    s, kk = name.split("_")
+-    return dvalue(s, (-1 if kk[0] == "m" else 1) * int(kk[1:])), BASE_STATE
++    """(D, state, own): own True = the plan stored in the state, False = W66r's stored plan (the line's plan)"""
++    if name == "pipe": return D65, Z65_STATE, True        # pipeline check: z65r at its own D on its own plan
++    if name == "pmut": return D65, Z65_STATE, False       # its control: the same on W66r's plan, must not read PIPE65
++    if name == "chk66": return D66, BASE_STATE, False     # z66 at D66 through this path, bit for bit m462's k0
++    kk = name.split("_")[1]                               # g_z (j = 0), g_m<j>, g_p<j>: z65r on W66r's plan at D66 + j 2^-20
++    j = 0 if kk == "z" else (-1 if kk[0] == "m" else 1) * int(kk[1:])
++    return dvalue("f", j), Z65_STATE, False
+ 
+ 
+ def vname(series, k, ctl=False):
+@@ -107,7 +115,7 @@
+ 
+ 
+ def evaluate(name, vecdir):
+-    D, path = spec(name)
++    D, path, own = spec(name)
+     sys.path.insert(0, os.environ.get("HPDIR", os.getcwd()))
+     sys.path.insert(0, os.path.join(os.environ.get("HPDIR", os.getcwd()), "i1274"))
+     import hpkernel.driver as drv
+@@ -115,11 +123,13 @@
+     import rii
+     cap = {}
+     real_load = drv.load
++    plan66 = real_load(BASE_STATE)[2]["segs"]        # W66r's stored plan, as stored
+ 
+     def load(p):
+         zh, zl, meta = real_load(p)
+         meta = dict(meta)
+         meta["D"] = D
++        if not own: meta["segs"] = plan66
+         return zh, zl, meta
+ 
+     def residual_max(s, zh, zl):
+@@ -143,7 +153,8 @@
+                plan=info["plan"], chart=info.get("chart"), match=info["match"], n_nonfinite=nbad,
+                nonfinite_blocks=sorted({label(int(i))[0] for i in np.nonzero(~fin)[0]}, key=str)[:40],
+                F_finite_max=float(np.abs((cap["fh"] + cap["fl"])[fin]).max()) if fin.any() else None)
+-    assert row["state_sha"] == (CTL_SHA if name == "ctl" else BASE_SHA), "input state differs from the one pre-registered"
++    row.update(own_plan=own, plan_sha=hashlib.sha256(json.dumps(used).encode()).hexdigest()[:16], seg6_len=len(used[6]), match_node=m)
++    assert row["state_sha"] == (Z65_SHA if path == Z65_STATE else BASE_SHA), "input state differs from the one pre-registered"
+     with open(os.path.join(HERE, "evals.jsonl"), "a") as fh:
+         fh.write(json.dumps(row) + "\n")
+     print(f"EVAL {name}: D {D!r} |F| {info['F']:.4e}, non-finite entries {nbad}", flush=True)
+@@ -258,7 +269,7 @@
+     ap = argparse.ArgumentParser()
+     ap.add_argument("cmd", nargs="?", default="")
+     ap.add_argument("name", nargs="?", default="")
+-    ap.add_argument("--vecdir", default=HOME + "/Source/i1274-scratch/m462_vectors")
++    ap.add_argument("--vecdir", default=HOME + "/Source/i1274-scratch/m463_vectors")
+     ap.add_argument("--series", default="a,b")
+     ap.add_argument("--selftest", action="store_true")
+     ap.add_argument("--mutate", default="")

@@ -1,0 +1,76 @@
+# I1274-mm5/m463_z65r: F(z65r; D_j) on the m462 line, j = -20..20, against z66's (check only, no solve)
+
+Machine mm5 (Mac mini M5 Pro). Issue https://github.com/nmoinvaz/choptuik-large-d/issues/1274 (t5 order m463, beside the m455 gamma run).
+Written 2026-12-17 14:22 UTC, before any kernel evaluation of this folder. This README and `forecast.md` are pushed before the first evaluation;
+`cmp63.py` (the analysis, with its selftest and mutations) is pushed before any new vector is read (the evaluation lines show only max abs F).
+Held by t5, not run: options 1 and 3 of m462 (the NaN-edge bisection, the decimals series). Option 2 (a direction analysis against the
+Jacobian) is not done: it is not free, it needs the 29,441 x 29,441 Jacobian at z66, and the order allows it only if it costs nothing.
+
+## Question (t5, m463)
+
+Each walk state solves F(z, D) = 0 to 1e-27, so the jitter of m456 to m462 cannot be noise added to every evaluation. What fits is
+F(z, D) = G(z, D) + N(D), with G smooth and N rough in D but not in z, entering nodes 6 and 7. Then z(D) solves G = -N(D) and inherits N's
+roughness. The test is whether the rough part depends on z: the sixth difference d6 of F along D at fixed z, at two states one walk step apart.
+
+## Protocol (registered before the first evaluation)
+
+Inputs:
+
+| item | value |
+|---|---|
+| z66 | W66r's state, `I1153-mm5/frontier/h22/W66_r5/nh30884375h22wr_D3.008844_M320.npz`, sha256 c44820ac6ae2c656b62377877a0345fcaa7ab02c99bf2e7ef7399a087c6c8281, D 3.00884375 |
+| z65r | W65r's state, bit for bit, `.../W65_r5/nh308875h22wr_D3.008875_M320.npz`, sha256 08f880c5e0198c6363c89a11472d8f8d8e71c24471fb118545ffc639866b2c61, D 3.008875 (= D66 + 32.768 x 2^-20, not on the line) |
+| line | D_j = D66 + j 2^-20, j = -20..20 (41 doubles, exact), the m462 line |
+| z66's vectors | m462's (`I1274-mm5/m462_linescan`, raw c727007d0), not re-evaluated: F(z66; D_j), names k0, f_m<j>, f_p<j> |
+| z65r's vectors | this folder: names g_z (j = 0), g_m<j>, g_p<j> |
+| kernel, tilt chart, match | the m462 path: `rii.build` with `--match valley --tilt --plan stored`, 4 threads, nice 10, venv-1274, worktree choptuik-1274m (23a065f8) |
+
+"The same stored plan": W65r's and W66r's stored plans (`meta["segs"]`, 21 segments) are bit for bit equal in 20 segments and differ in segment 6,
+the valley segment (nodes 0.005 to 0.02), which has 4053 steps for W65r and 4237 for W66r. Nodes, chart (h, h'), A, kappa, valley, kt, kc, ks are equal.
+So on the line **every z65r evaluation uses W66r's plan** (z66's plan, as in m462), so the two states differ in z only, and `dscan63.py` sets
+`meta["segs"]` to W66r's. Only the pipeline check `pipe` uses z65r's own plan.
+
+Evaluations (44, one at a time, in this order; `run.sh`):
+
+| name | state | D | plan | purpose |
+|---|---|---|---|---|
+| pipe | z65r | 3.008875 | z65r's own | pipeline check: max-norm of F reads 1.380e-28 (planchk/W65_r5_pt_stored.log, 11:35), within 2e-3 relative, else STOP (rc 3) |
+| pmut | z65r | 3.008875 | W66r's | control of the pipeline check: the max-norm of F must differ from 1.380e-28 by more than 2e-3 (else the plan override did nothing, STOP rc 3) |
+| chk66 | z66 | D66 | W66r's | this path reproduces m462's k0 bit for bit (else STOP rc 6) |
+| g_z, g_m1, g_p1, ..., g_m20, g_p20 | z65r | D_j | W66r's | the line |
+
+Every evaluation must be finite (else STOP, rc 5) and the 41 line evaluations must share one plan hash with valley length 4237 (rc 7).
+
+Reading (registered now; centre j = 0 is primary):
+
+- d6 at step 2^-20, about j = 0, exact (integers of 2^-400), per block of n6.a, n6.c, n7.p, n7.m, for z65r (a) and z66 (b).
+- Relative difference of a block = ‖a - b‖2 / max(‖a‖2, ‖b‖2).
+- **N(D)** (the rough part does not depend on z): all four blocks <= 1%. **z-dependent**: all four blocks > 50%. Otherwise **between**: report the
+  four numbers, the cosines and the norm ratios (also printed), and no verdict.
+- A block with both norms below 1e-14 is at the floor: no reading, so no verdict.
+- **Control**: the same comparison with z65r's vector one step along, d6 of z65r about j = +1 against d6 of z66 about j = 0. It must read > 50% in all
+  four blocks, or the agreement says nothing (for white noise the cosine of d6 at adjacent centres is -0.857, so the relative difference is 1.93).
+- Supplementary, report only: the same at all 35 centres j = -17..17 (counts of N(D), z-dependent, between; median and minimum of the relative
+  difference per block) and the control at the 34 centres c = -17..16.
+- Cross-checks: z66's d6 2-norms at j = 0 equal m462's `results.json` to the bit; chk66 equals k0 bit for bit.
+- If the primary reads N(D): the reply lists, from the code and without runs, every quantity the valley segment's equations (nodes 6 to 7) compute
+  from D alone at evaluation time, how each is computed and where. No code change and no bisection until t5 answers. If it reads z-dependent or
+  between, that list is not made unless asked.
+
+Exit codes of `cmp63.py report`: 0 ok (the verdict is printed, it is not an exit code), 3 pipeline, 4 control fails, 5 missing or non-finite vector,
+6 chk66 not equal to k0 or a d6 does not reproduce m462's.
+
+Design choices of mine (not in the order, registered here): the 1% and 50% rules are on the 2-norm of the block's d6 difference; the floor 1e-14; the
+control is the one-step shift; z66's side is m462's stored vectors; `pmut` and `chk66` are added to the 42 of the order.
+
+## Tools
+
+| file | what |
+|---|---|
+| `dscan63.py` | m462's `dscan.py` (sha256 5483c87ea9388285...) with the state and plan as parameters; `dscan_m462_to_m463.diff` is the diff (85 lines). Mine, not the walk's code. sha256 of `dscan63.py` a2b85a93f3cc859d, of the diff dacfc206e11a317a |
+| `run.sh` | the 44 evaluations and the stop rules |
+| `cmp63.py` | the analysis; `--selftest` (14 checks) and `--mutate=nodiff|noshift|nofloor|nobit|nopipe`, each makes its own check fail (`selftest.out`, `mut_*.out`) |
+| `forecast.md` | forecast with ranges, scored after the run |
+| `evals.jsonl`, `eval.log`, `chk_<name>.log` | one row, one line and the full log of each evaluation |
+
+The vectors (44 npz of 29,441 entries in two float64 parts) stay in `~/Source/i1274-scratch/m463_vectors`, not pushed (as m460's and m462's).
