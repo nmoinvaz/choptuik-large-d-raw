@@ -1,0 +1,30 @@
+start 2026-12-17 03:17:55
+ok        the renewal passes (map, lane_tools.py installed, 23 march calls, 6 solves, 20 from C, offsets and controls): RENEW yes chart c954fa671710d75b, anchors 54..59 re-solved; offsets yes O1 pass O2 pass; lanes: lane B: cd /var/folders/8w/p53ytxyd4qdc9bwtxm84x5j4000
+ok        DRY=1 prints every step, runs nothing: RENEW dry: every step printed, nothing run
+ok        a solve that stops at it_max: RENEW no point 56: FAIL converged False reason it_max F 1e-10 calls 1 chords 1 wall_s 1.0 own_plan_steps 6 steps 6 Delta 2.044565124556
+ok        the rerun skips the six builds and the three solves that passed, runs W55, W54, W53: RENEW yes chart c954fa671710d75b, anchors 54..59 re-solved; offsets yes O1 pass O2 pass; lanes: lane B: cd /var/folders/8w/p53ytxyd4qdc9bwtxm84x5j4000
+ok        the design's sign control exits 0: RENEW no point 59 design: control sign did not fail at B1: (rc 0)
+ok        the design fell back to Z1's plan: RENEW no point 59 design: the plan is not a fresh one (Z1's fallback)
+ok        a re-chart's keep control exits 0: RENEW no point 58 rechart: control keep did not fail at KEEP: (rc 0)
+ok        a re-chart build exits 1: RENEW no point 57 rechart: the build exited 1 (see /var/folders/8w/p53ytxyd4qdc9bwtxm84x5j40000gn/T/tmp.uznrNVHoed/case7/h22/chart2/W56/build/nh309156
+ok        a re-chart's state 0 |F| 2e-3: RENEW no point 57 rechart: build gate: state 0 max|F| 2.000e-03 is above 0.001
+ok        a solve at the floor with |F| 2e-26: RENEW no point 56: FAIL converged True reason floor F 2e-26 calls 1 chords 1 wall_s 1.0 own_plan_steps 6 steps 6 Delta 2.044565124556
+ok        point_check.sh: an own-plan |F| above 1e-20: RENEW no point_check.sh rc 3 (see /var/folders/8w/p53ytxyd4qdc9bwtxm84x5j40000gn/T/tmp.uznrNVHoed/case10/h22/chart2/planchk/point_check.out)
+ok        a solved state one ulp off the chart: RENEW no the renewed states are not on one chart: differ /var/folders/8w/p53ytxyd4qdc9bwtxm84x5j40000gn/T/tmp.uznrNVHoed/case11/h22/chart2/W54/nh30921
+ok        an anchor's Delta 6e-11 off the smooth offset: RENEW no offsets: d5 of the offsets +6.000e-11 (bar 5E-11), d5 of Delta new +6.000e-11, old +0.000e+00; offsets 4.5540e-09 to 4.6190e-09 (spread 6.500
+ok        offsets of 1.2e-8 at every anchor: RENEW no offsets: d5 of the offsets +0.000e+00 (bar 5E-11), d5 of Delta new +0.000e+00, old +0.000e+00; offsets 1.2000e-08 to 1.2000e-08 (spread 0.000
+ok        lane_stop.txt absent: RENEW no lane_stop.txt is absent: the lanes may start a point on the old chart
+ok        a lane script still running: RENEW no a lane, walk check or walk pilot is running: 50827 bash /var/folders/8w/p53ytxyd4qdc9bwtxm84x5j40000gn/T/tmp.uznrNVHoed/case15/renew_test_lan
+ok        a chart map already installed: RENEW no chart_map.txt already in /var/folders/8w/p53ytxyd4qdc9bwtxm84x5j40000gn/T/tmp.uznrNVHoed/case16/h22: a renewal is installed
+ok        point N already has a record: RENEW no point 60 (W59) already has a record
+ok        the old anchors on two charts: RENEW no the anchors are not on one chart before the renewal: differ /var/folders/8w/p53ytxyd4qdc9bwtxm84x5j40000gn/T/tmp.uznrNVHoed/case18/h22/W55/nh
+ok        march_rn.py without --at_z1 and --chart_from: RENEW no /var/folders/8w/p53ytxyd4qdc9bwtxm84x5j40000gn/T/tmp.uznrNVHoed/hp_old/i1153/march_rn.py has no --at_z1 and --chart_from
+ok        a lane_tools.py that answers differently with no map: RENEW no lane_tools.py of /var/folders/8w/p53ytxyd4qdc9bwtxm84x5j40000gn/T/tmp.uznrNVHoed/case20/tools differs from the walk's: differ dstr(1): 3.0109
+ok          and nothing was installed: RENEW no lane_tools.py of /var/folders/8w/p53ytxyd4qdc9bwtxm84x5j40000gn/T/tmp.uznrNVHoed/case20/tools differs from the walk's: differ dstr(1): 3.0109
+ok        lane_b6.sh: W59 built on the new chart, walk check yes, both controls no: yes True tol F 3e-28 d 0E-12 Delta-Delta0 0.000000e-6 prev 0.000000e-6 diff 0.000e-9 d6 0.000e-9 bar 5E-11 waited 0
+ok        lane_a6.sh: W60 built on the new chart, walk check yes, both controls no: yes True tol F 3e-28 d 0E-12 Delta-Delta0 0.000000e-6 prev 0.000000e-6 diff 0.000e-9 d6 0.000e-9 bar 5E-11 waited 0
+ok        lane_b6.sh: Z1..Z4 on two charts stop the lane: STOP, the four build states of W59 are not on one chart (differ /var/folders/8w/p53ytxyd4qdc9bwtxm84x5j40000gn/T/tmp.uznrNVHoed/case23/h22/W55/nh30918
+ok        lane_b6.sh: a walk check that cannot see the old chart stops the lane: STOP, W59's walk check passed with point 54 from the old chart
+temp dir /var/folders/8w/p53ytxyd4qdc9bwtxm84x5j40000gn/T/tmp.uznrNVHoed (not removed); the DRY run's log: /var/folders/8w/p53ytxyd4qdc9bwtxm84x5j40000gn/T/tmp.uznrNVHoed/case2/h22/chart2/renew.log
+all cases judged as expected
+test rc 0 03:24:42
