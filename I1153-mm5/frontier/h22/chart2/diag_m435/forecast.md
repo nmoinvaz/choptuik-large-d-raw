@@ -131,3 +131,19 @@ Ends about 05:50 UTC if started at 05:20.
 | W19 block 7 5.162e-4, f1 share at least 0.9 | P 0.7 | 5.162e-4, 0.987 | hit |
 | growth smooth, no jump above 2x between neighbours | P 0.75 | 1.66x, 1.34x, 1.44x, 1.25x over 11, 10, 10, 8 points | hit |
 | batch wall | 100 s per build (80 to 160), ends by 05:15 | 80 to 84 s, ended 05:12:22 | hit (builds near the low end) |
+
+## D4 scoring (05:42 UTC)
+
+| item | forecast | observed | |
+|---|---|---|---|
+| converged | P 0.8 | yes, reason tol | hit |
+| Newton calls | 1 (1 to 2) | 1 | hit |
+| \|F\| after call 1 | 1e-6 (1e-9 to 1e-4) | 1.93e-06 | hit |
+| chord steps | 8 (4 to 14) | 9 | hit |
+| final \|F\| | 5e-27 (1e-28 to 2e-26) | 5.18e-27 | hit |
+| wall | 1700 s (1100 to 2800) | 1718 s | hit |
+| Delta_new - Delta_old(W58) | +5.5e-9 (3e-9 to 1.2e-8; P 0.7 inside 2.2e-9 to 9.2e-9) | +3.446e-8 | MISS: 6.3x my value, 2.9x above my range's top, 3.7x above O2's top |
+| block 7 at most 1e-27 on the converged state | | 6.58e-28 | hit |
+| end time | about 05:50 | 05:41:26 | hit (started 05:12:48, 8 min before my guess) |
+
+The delta miss: I took the W13 and W19 offsets (+4.4e-9, +4.5e-9) as the scale and expected slow growth. The offset at W58 is 7.7x W19's. Those two come from different builds (predicted-state designs solved at W13/W19, and at_z1 design solved at W58), so the growth rate along the walk is not established by two points.

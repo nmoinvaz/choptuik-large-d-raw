@@ -4,7 +4,7 @@ Machine mm5 (Mac mini M5 Pro). Issue #1153 (https://github.com/nmoinvaz/choptuik
 Nothing under `../W*` or any renew.sh file was touched. Tools: march_rn.py of choptuik-1153r (b9e24d62, renew.sh's), fblocks.py of choptuik-1153q (d069412f), venv-1274, 4 threads, nice 10.
 
 - `forecast.md`: forecasts written before the runs, an addendum, and the scoring.
-- `run_batch1.sh` (sha256 16 44758cb3778727c1): `batch1` = D1, D1b, D3; `batch2` = D2 (not run; t5 orders a stop if D1 does not reproduce).
+- `run_batch1.sh` (sha256 16 44758cb3778727c1): `batch1` = D1, D1b, D3; `batch2` there was not used; D2 ran from `run_batch2.sh` (sha256 16 4e03ec605baa4f1b). D4 ran from `run_D4.sh` (sha256 16 f1a15024af66edac): one solve of the W58 design npz into `D4/`. `fblocks_*.out` hold the block residuals of each npz read (D1_W19, D2_W30, D2_W40, D2_W50, W58design, W58conv, D4conv).
 - `D1_W19/`: renew.sh's design command (`--at_z1`) at point 20 (W19) from its own state. `D1b_W19old/`: the old recipe (build_start.sh's flags: states of W17..W14, `--delta0 quad --hold_k 0 --z4`) with today's march_rn.py.
 - `fblocks_W58design.out`: D3, the residual by block of the W58 design. `fblocks_W58conv.out`: the same tool on W58's converged state (control).
 - `diag.log`: the batch's log. `results.md`: the numbers.

@@ -32,3 +32,39 @@ The other blocks' maxima are the converged states' own residuals (block 6 each t
 Growth of state 0 \|F\| per point (D steps of 3.125e-5): W19 -> W30 4.6% per point, W30 -> W40 2.9%, W40 -> W50 3.7%, W50 -> W58 2.8%; 3.6% per point over the 39 points. No jump between neighbours.
 \|F\|/end rel creeps from 13.8 to 14.3. The xi step counts (1683 to 1895) do not follow end rel, which rises at every step of the walk.
 Build walls 84.0 s (W30), 79.6 s (W40), 84.2 s (W50); fblocks about 20 s each.
+
+# D4 results (05:42 UTC 2026-12-17): the W58 design npz solved on the new chart
+
+Start: `W58/build/nh30909375h22wc2bs_D3.009094_M320.npz` (sha256 eb74c364554eb532), at its own D 3.00909375, no --D/--Delta0. Command: pjo_d.sh, pilot rev d069412f, 10 threads, nice 10, `--tag diagD4 --tol 1e-26 --min_cut 0 --gate_calls 3 --gate_F 1e-3 --it_max 8 --chord_from 1e-5 --chord_max 30` (the solve step of renew.sh). Started 05:12:48, ended 05:41:26, rc 0.
+
+Converged: yes, reason tol (|F| 5.18e-27 < 1e-26, "no Newton call" after the chords). 1 Newton call, 9 chord steps (9 taken, 0 rejected), 1 chord row. Wall 1718 s (peak RSS 1.88 GB).
+
+| step | time | max\|F\| | Delta |
+|---|---|---|---|
+| state 0 (design npz) | 05:13:15 | 2.063e-03 | 2.0499356811051292 |
+| Newton call 1 (1510 s, \|dz\| 4.26, lam 1, dDelta -2.83e-08) -> state 1 | 05:38:49 | 1.93e-06 | 2.0499356528430304 |
+| chord 0 | 05:39:13 | 1.46e-07 | |
+| chord 1 | 05:39:26 | 4.68e-11 | |
+| chord 2 | 05:39:39 | 3.21e-12 | |
+| chord 3 | 05:39:51 | 5.52e-16 | |
+| chord 4 | 05:40:04 | 3.44e-17 | |
+| chord 5 | 05:40:15 | 6.71e-21 | |
+| chord 6 | 05:40:28 | 4.29e-22 | |
+| chord 7 | 05:40:40 | 8.19e-26 | |
+| chord 8 -> state 2 | 05:40:52 / 05:41:16 | 5.18e-27 | 2.0499357155698637477239411855621369452259651243542 |
+
+Chord steps cut by 13x, 3100x, 15x, 5800x, 16x, 5100x, 16x, 5200x, 16x (alternating: the chord's two rates). End rel of state 0 1.44e-04, of state 1 3.58e-08, of state 2 4.58e-29. The converged state's own plan is 1708 tilted steps (1895 used; the old chart's own plan at W58 was 3176 steps).
+
+Delta on the new chart: 2.0499357155698637477239411855621369452259651243542.
+Delta_old(W58): 2.0499356811051292137956048294047026225722780518553.
+**delta = Delta_new - Delta_old(W58) = +3.44647e-08** (3.446473453e-8). Outside renew's bar O2 range 2.2e-9 to 9.2e-9 (information only here). 7.7x the W19_newchart offset (+4.472e-9, a predicted-state build solved earlier) and 7.9x W13's (+4.375e-9). The Newton step's dDelta (-2.83e-8) has the opposite sign to the net change (+6.3e-8 from state 0 to state 2): the first step moved Delta the wrong way and the chords brought it back and past.
+
+fblocks.py (`fblocks_D4conv.out`) on the converged D4 state, beside W58's old-chart converged state (`fblocks_W58conv.out`) and the W58 design npz:
+
+| state | max\|F\| | block 7 max | block 7 largest field | block 7 f1 top-band share | largest block |
+|---|---|---|---|---|---|
+| W58 design npz (state 0) | 2.063e-03 | 2.063e-03 | f1 | 1.000 | 7 |
+| D4 converged (new chart) | 5.184e-27 | 6.58e-28 | f1 | 1.000 | 6 (5.18e-27) |
+| W58 converged (old chart) | 1.359e-28 | 4.185e-30 | f2 | 0.764 | 6 (4.75e-30) |
+
+Horizon block of the D4 state 2.38e-29, Delta row 1.43e-28. The D4 converged state's block 7 (6.6e-28) is at the level of the other blocks (at most 5.2e-27): no leftover at node 7.
