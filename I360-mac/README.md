@@ -108,3 +108,19 @@ control (a7), (b7), Gamma in multiprecision, the width rule). Everything here is
   and its lin2 control differ from the stored logs of 2026-12-02 (main's self-test has gained checks since, and its
   H-series line reads 5.2e-49 against 3.5e-49) but are bit for bit those of the branch's base fd40d983
   (`selftest*_base_fd40d983.log`), as is `certify_M_sys.py selftest` (`sys_selftest.log`, SELFTEST PASS).
+
+## review_360/: the independent review of the M = 7 C2 certificate (2026-12-18)
+
+The review's outputs on this Mac (Python 3.14.7, python-flint 0.9.0, FLINT 3.6.0, mpmath 1.3.0, numpy 2.5.4), run on
+dh610's ord28 boxes (`I360-dh610/ord28/`, 2130d173a). Scripts: `solver/proof/review_360/` and `m7_c2_kit.sh` in main.
+
+- `checks/`: the kit's `checks` stage on the stored boxes (logs, `summary.txt`, the export `A_M2_6a_M7.json`). Its 23
+  logs equal dh610's after the `#` header lines, and the export is byte-equal.
+- `review/`: `corner_d2.py` on the main and fallback boxes (128 entries inside, midpoint agreement 3.5e-10 relative)
+  and its w0, chart and lin2 controls (FAIL at 7.1e6, 4.0e6, 2.3e6 against a bar of 1e-8); `cross_order.py` against
+  the order 20/12 boxes (OVERLAP; lin2 SEPARATED, w0 and chart still overlap).
+- `start_data/`: `fixed_point_M_b_check.py cert2` on the main box (contractions hold, 25/25, 200/200, 900/900 overlap)
+  and its control `--mutate=w0` (0/900, exit 3).
+- `pilot/`: a 400-step order 28/16 pilot of the main box, equal to dh610's apart from timings.
+- `centre/`: `m7_zero_mp.py check`, its record cmp-equal to the stored one and to dh610's.
+- `selftest/`: `certify_M_sys.py` and `certify_M2_lohner.py` selftests, PASS.
