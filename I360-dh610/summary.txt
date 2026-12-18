@@ -1,0 +1,72 @@
+# m7_c2_kit setup 2026-12-18 08:19 UTC
+host dh610-fedora, 20 cores, JOBS 6, PILOT no
+commit 7d84d81cd318a64e0dca30baba9f6459606d6393 findings: add F705, the M = 7 C2 box and the certificate kit
+python 3.14.10 python-flint 0.9.0 FLINT 3.6.0 mpmath 1.3.0 numpy 2.5.4
+box h 1e-14, w 1e-29,1e-31,1e-32; fallback h 1e-15, w 1e-30,1e-32,1e-33; chart data/A_M2_chart_M7.json
+centre_check           expected 0   got 0      493 s  OK (log has "CHECK PASS")
+fd_k0_s2               expected 0   got 0      468 s  OK
+fd_k0_s-2              expected 0   got 0      470 s  OK
+fd_k0_s1               expected 0   got 0      466 s  OK
+fd_k0_s-1              expected 0   got 0      464 s  OK
+fd_k1_s2               expected 0   got 0      468 s  OK
+fd_k1_s-2              expected 0   got 0      461 s  OK
+fd_k1_s1               expected 0   got 0      470 s  OK
+fd_k1_s-1              expected 0   got 0      461 s  OK
+fd_k2_s2               expected 0   got 0      463 s  OK
+fd_k2_s-2              expected 0   got 0      463 s  OK
+fd_k2_s1               expected 0   got 0      464 s  OK
+fd_k2_s-1              expected 0   got 0      465 s  OK
+fd_k3_s2               expected 0   got 0      463 s  OK
+fd_k3_s-2              expected 0   got 0      462 s  OK
+fd_k3_s1               expected 0   got 0      462 s  OK
+fd_k3_s-1              expected 0   got 0      469 s  OK
+fd_k4_s2               expected 0   got 0      465 s  OK
+fd_k4_s-2              expected 0   got 0      465 s  OK
+fd_k4_s1               expected 0   got 0      461 s  OK
+fd_k4_s-1              expected 0   got 0      461 s  OK
+fd_k5_s2               expected 0   got 0      458 s  OK
+fd_k5_s-2              expected 0   got 0      455 s  OK
+fd_k5_s1               expected 0   got 0      460 s  OK
+fd_k5_s-1              expected 0   got 0      464 s  OK
+fd_k6_s2               expected 0   got 0      464 s  OK
+fd_k6_s-2              expected 0   got 0      460 s  OK
+fd_k6_s1               expected 0   got 0      461 s  OK
+box_chart              expected 0   got 0    13188 s  OK
+box_lin2               expected 0   got 0    13233 s  OK
+box_w0                 expected 0   got 0    13254 s  OK
+box_main               expected 0   got 0    13268 s  OK
+box_fallback           expected 0   got 0    13404 s  OK
+fd_k6_s-1              expected 0   got 0      461 s  OK
+fd_k7_s2               expected 0   got 0      460 s  OK
+fd_k7_s-2              expected 0   got 0      462 s  OK
+fd_k7_s1               expected 0   got 0      460 s  OK
+fd_k7_s-1              expected 0   got 0      456 s  OK
+corner_k0_s1           expected 0   got 0      444 s  OK
+corner_k0_s-1          expected 0   got 0      427 s  OK
+corner_k1_s1           expected 0   got 0      378 s  OK
+corner_k1_s-1          expected 0   got 0      364 s  OK
+fd_combine             expected 0   got 0        1 s  OK
+hier_mutate_hier       expected 1   got 1        0 s  UNEXPECTED (log LACKS "(a7) True, (b7) False")
+krawczyk_fallback      expected 0   got 1        0 s  UNEXPECTED (log LACKS "hier control M = 7: (a7) True, (b7) True")
+krawczyk_main          expected 0   got 1        0 s  UNEXPECTED (log LACKS "hier control M = 7: (a7) True, (b7) True")
+d2check_main           expected 0   got 1        0 s  UNEXPECTED
+hier_mutate_mpzero     expected 1   got 1        0 s  UNEXPECTED (log LACKS "(a7) False, (b7) True")
+controls_main          expected 0   got 1        0 s  UNEXPECTED (log LACKS "CONTROLS ALL AS EXPECTED")
+d2mid_main             expected 0   got 1        0 s  UNEXPECTED
+d2check_mutate_fd      expected 1   got 1        0 s  OK
+d2check_w0             expected 1   got 1        0 s  OK
+d2check_chart          expected 1   got 1        0 s  OK
+d2check_lin2           expected 1   got 1        0 s  OK
+d2mid_w0               expected 1   got 1        1 s  OK
+d2mid_chart            expected 1   got 1        1 s  OK
+krawczyk_w0            expected any got 1        1 s  INFO
+d2mid_lin2             expected 1   got 1        1 s  OK
+krawczyk_chart         expected any got 1        1 s  INFO
+krawczyk_lin2          expected any got 1        1 s  INFO
+export6a_main          expected 0   got 0        0 s  OK
+corner_nochart         expected 1   got 1        0 s  OK (log has "at all: False")
+corner                 expected 0   got 0        0 s  OK (log has "at all: True")
+recheck_main           expected 0   got 1        0 s  UNEXPECTED
+recheck_main_mutate    expected 1   got 1        0 s  OK
+widths_rule            expected any got 0        2 s  INFO
+krawczyk_main_search   expected any got 1        3 s  INFO
