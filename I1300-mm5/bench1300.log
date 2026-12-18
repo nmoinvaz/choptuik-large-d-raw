@@ -1,0 +1,22 @@
+# start 2026-12-18 22:53:50 UTC, 32635abd, Apple M5 Pro, load { 5.19 5.03 4.60 }
+multidouble = "=10.4.0"  # 6.0.0: Lane::
+    Updating crates.io index
+    Updating multidouble v10.3.0 -> v10.4.0
+note: pass `--verbose` to see 6 unchanged dependencies behind latest
+# build 22:53:52
+   Compiling hpkernel v0.1.0 (/Users/nathan/Source/t5-1300-bench/hp)
+    Finished `release-dev` profile [optimized] target(s) in 3m 11s
+  Executable unittests src/lib.rs (target/release-dev/build/hpkernel/2d20c68c9d083309/out/_hpkernel-2d20c68c9d083309)
+# run 22:57:04, load { 6.75 6.64 5.43 }
+M=80 checked 60800 entries
+M=80 median us: strided 647.4169999999999 packed 637.792
+M=192 checked 145920 entries
+M=192 median us: strided 1647.25 packed 1598.0829999999999
+M=384 checked 291840 entries
+M=384 median us: strided 4548.584 packed 4329.625
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 77 filtered out; finished in 0.66s
+# control PACK_MUT_ULP 22:57:05
+thread 'fill_bench::bench_packed' (14499042) panicked at src/fill_bench.rs:476:9:
+packed and strided Taylor coefficients differ
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 77 filtered out; finished in 0.01s
+# end 2026-12-18 22:57:05 UTC, load { 6.61 6.61 5.42 }
