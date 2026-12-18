@@ -15,3 +15,4 @@ results are in notes/LADDER_BAND.md, section "Terms not analytic at 1/n = 0". Ea
 | `xcheck_*.log` | `hp/i1095/probe_crosscheck.py`: the fits' propagation by a second code (mpmath, monomial basis, QR); `power` is its mutation |
 | `controls_*.{log,json}`, `control_*_A.log` | `ladder_fit.py controls`: the +30 and +10 sigma shifts at D 1000 on ladders X, A and E20; lowdeg and var |
 | `real_*.{log,json}` | `ladder_fit.py real` on the 20 records: unmutated, `--mutate=shift` (+30 sigma) and `--mutate=shift10` |
+| `regress/main_*.log`, `regress/branch_*.log` | the same commands on main (1ef08df8) and on the branch before its last informational line: `controls` on A and E20, lowdeg, var, `planted --ladders=H,C --sigmas=1e-22 --seeds=6`, `loocheck --ladders=C --sigmas=1e-22`, `probe --ladder=A --F=3.03 --sigma=1e-22`; the old lines are identical |

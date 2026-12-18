@@ -1,0 +1,15 @@
+controls on T1, ladder E20, sigma 1e-23, seeds 21-30; F 2.96; leave-one-out bar 10.0
+  unmutated: 10 of 10 quoted; |err| / (F E0) max 0.58; leave-one-out |z| max 3.18 (false alarms 0)
+  unmutated, by real's exit rule (no quote, check 1, check 2): 0 of 10 flagged (-, -, -, -, -, -, -, -, -, -)
+  shift (D 1000 by +30 sigma): fired (no quote, D 1000 dropped, or leave-one-out) in 10 of 10 (D0 250 loo 20.2 at D 1000, D0 250 loo 20.0 at D 1000, D0 300 loo 18.4 at D 1000, D0 250 loo 19.8 at D 1000, D0 250 loo 19.1 at D 1000, D0 250 loo 20.5 at D 1000, D0 250 loo 17.5 at D 1000, D0 300 loo 19.2 at D 1000, D0 250 loo 21.2 at D 1000, D0 250 loo 22.1 at D 1000); passed and |err| > F E in 0
+  shift10 (D 1000 by +10 sigma, real's exit rule): fired in 1 of 10 (no quote 0, check 1 0, leave-one-out 0, unchecked 1); passed and |err| > F E in 0; per seed: pass res 1.10 loo 7.0 at D 1000, pass res 1.69 loo 7.5 at D 1000, unrun res 1.57 loo 5.6 at D 1000, pass res 1.62 loo 6.7 at D 1000, pass res 1.22 loo 5.8 at D 1000, pass res 1.09 loo 6.8 at D 1000, pass res 1.54 loo -6.3 at D 896.332, pass res 1.58 loo 6.5 at D 1000, pass res 1.08 loo 7.2 at D 1000, pass res 0.74 loo 8.4 at D 1000
+  tight (E / 10): coverage fails in 6 of 10
+  shift scan: D 1000 by +3 sigma: no quote 0, leave-one-out fires 0, point dropped 0, passed and |err| > F E 0 (of 10)
+  shift scan: D 1000 by +5 sigma: no quote 0, leave-one-out fires 0, point dropped 0, passed and |err| > F E 0 (of 10)
+  shift scan: D 1000 by +10 sigma: no quote 0, leave-one-out fires 0, point dropped 0, passed and |err| > F E 0 (of 10)
+  shift scan: D 1000 by +20 sigma: no quote 0, leave-one-out fires 10, point dropped 0, passed and |err| > F E 0 (of 10)
+  shift scan: D 250 by +3 sigma: no quote 0, leave-one-out fires 0, point dropped 1, passed and |err| > F E 0 (of 10)
+  shift scan: D 250 by +5 sigma: no quote 0, leave-one-out fires 0, point dropped 1, passed and |err| > F E 0 (of 10)
+  shift scan: D 250 by +10 sigma: no quote 0, leave-one-out fires 0, point dropped 1, passed and |err| > F E 0 (of 10)
+  shift scan: D 250 by +20 sigma: no quote 0, leave-one-out fires 0, point dropped 0, passed and |err| > F E 0 (of 10)
+controls in this process (shift fires, shift10 does not fire, tight fires): DID NOT FIRE; lowdeg and var run as separate processes (--mutate=lowdeg, --mutate=var)
