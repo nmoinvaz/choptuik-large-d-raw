@@ -17,3 +17,14 @@ Pass, written before the runs (2026-12-18):
    compares two machines and is reported only. nk.jsonl: every solve converged, one `pc_formed`, no `escalate`.
 3. **Control** (`--nk_mutate delta`, the jvp with u's Delta entry dropped): `compare` fails (a), (b) and (c) and exits 1
    (stored: not released, |ΔΔ| 8.9e-9, target |F| 3.85e-14).
+
+## Results (2026-12-18 19:52–21:06 UTC; `run.log`)
+
+| criterion | result | files |
+|---|---|---|
+| 1. options off | both runs exit 0; release_ls.jsonl equal apart from `s` and `utc` (`def_diff.txt` empty); `bitcmp` of the h5 states: same (expected same): PASS | `def_main/`, `def_port/`, `def_bitcmp.txt` |
+| 2. run B against A | (a) released; (b) \|Δ_B − Δ_A\| 1.08e-48 (bar 1e-40); (c) target \|F\| 2.50e-50 (bar 1e-48): PASS. (d), reported only: mean inner solve 237 s against A's 908 s on mm5 (−74% of the time, two machines). nk.jsonl: 10 solves, all converged, 54 products, one `pc_formed`, no `escalate` | `h5_B/`, `compare_B.txt` |
+| 3. control `--nk_mutate delta` | (a), (b) and (c) FAIL, exit 1: not released, \|ΔΔ\| 8.90e-9, target \|F\| 3.85e-14 | `h5_ctl/`, `compare_ctl.txt` |
+
+Run B's numbers equal the stored ones of fastmul7's kernel (notes/FORM_S_NK.md §5), although the bits were not
+expected to match on this kernel. So are the control's.

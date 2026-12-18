@@ -1,0 +1,77 @@
+release_ls from D1291_jump_s_D1291.0000.npz: D 1291, Delta 1.651913425226958092726605139787996750193, od residual
+    h5 outer 0 (qd Jacobian) starts 20:24:17 UTC
+    nk: preconditioner formed (first use; kfreeze 5, h5 outer 0 target): Jacobian 452.18 s, QDLu 0.11 s
+    nk h5 outer 0 target: 5 products, |r|/|b| 5.0e-33, 78.69 s
+    h5 outer 0: target |F| 3.85e-14, harmonic-5 step 1.64e-07 (547 s)
+
+thread '<unnamed>' (931862) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread '<unnamed>' (931862) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931861) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931862) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931862) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931861) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931862) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931862) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931861) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931862) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931862) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931861) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931862) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931862) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931861) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931862) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931862) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931861) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931862) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931862) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (931861) panicked at src/form_s.rs:325:71:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+    nk h5 outer 0 lam 1 inner it 0: step rejected; the central difference from here on
+/home/nathan/Source/venv-prab-M/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2784: RuntimeWarning: overflow encountered in dot
+  sqnorm = x.dot(x)
+    nk: preconditioner formed (GCR at 25 products, |r|/|b| 2.7e-40; kfreeze 3, h5 outer 0 lam 1 inner it 0): Jacobian 366.65 s, QDLu 0.1 s
+    nk h5 outer 0 lam 1 inner it 0: |F| 2.29e-07 -> 2.29e-07, 6 products, |dz| 2.3e+54, lam 0, 1931.7 s
+    h5 outer 0 trial lam 1: inner NOT converged in 1 steps (|F| 2.29e-07), target |F| 3.85e-14 against 3.85e-14 (2507 s)
+  h5 outer 0: target |F| 3.85e-14 -> 3.85e-14, harmonic-5 step 1.64e-07 (full step's dDelta +2.21e+45), lam 0, Delta 1.651913425226958092726605139787996750193 (2507.4 s)
+  h5 nk totals: 3 solves, 47 products, 28 jvp residuals (404 s), preconditioner solves 0 s, 2 preconditioners formed (819 s)
