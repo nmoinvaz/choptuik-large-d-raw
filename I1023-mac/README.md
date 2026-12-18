@@ -67,3 +67,25 @@ isolated root at first order. See section 14.1.
 tree as the branch head 7ec02ac5), with H1q's arguments. It reproduces `logs/H1q.log` in every printed digit (4 steps,
 max|G| 2.531e-56, Phi 4.121e-50, the same lam and hold), in 172 s. `--selftest_same`, `--planted set4`, `--planted
 iso4` exit 0 and `--planted set4 --mutate=wrongdir` exits 1, as recorded.
+
+## Three grids (`grids/`, the follow-up of 2026-12-18 14:13 UTC)
+
+The held re-solve at N = 101, 121 and 141 (Nt 32), design and bars in notes/RT_FORMULATION.md 14.1.1 (code branch
+`wip/i1023-held2`, commit of each step in `grids/logs/code_commit_*.txt`).
+- `grids/run_rt.sh WORKTREE NAME ARGS`: one re-solve, as `run_rt.sh` but into `grids/logs`, `grids/runs/runs.jsonl`
+  and `grids/states`.
+- `grids/states/U0_101.npz`, `U0_141.npz`: c_101 and c_141, #145's roots refined by one unheld run.
+- `grids/x/X_<N>.npz`: `rt_sigma.py c_N --rough --starts 12 --save_x` (`grids/logs/sigma_<N>.log`; the first attempt,
+  stopped after one start to rerun unbuffered, is in `grids/logs/killed_buffered/`).
+- `grids/run_grid.sh`, `run_grid4.sh`, `run_121.sh`, `run_tau.sh`, `lanes.sh`: the drivers, run as two lanes of one
+  process each (`logs/lanes.log`). `grids/P_<N>.npz` (rt_xcount `--save_P`), `P4_<N>.npz` (its top four, the context
+  of a grid with d != 4), `x/*.json` (rt_xcount), `logs/map*_<N>.log` (rt_held_map), `logs/tau_<N>.log`
+  (rt_resample_res to 32 x 201), `logs/readings.log` (`rt_held_grids.py`, every reading) and `readings_noise.log`
+  (its control, exit 1).
+
+Results (2026-12-18 15:29 UTC): deep counts d = 2, 4 and 6 on 32 x 101, 121 and 141. Per grid by the bars: 101
+ISOLATED (two holds), 121 ISOLATED (fresh H0 equal to H0q; q0, q1 at 3e-17 and 3e-16 met the stored map to six
+digits; the seed-1024 control within factors of 1.04 to 1.69), 141 SET (2) with its two smallest gains below its
+noise. Across the grids UNDECIDED (d != 4 on two grids); tau_N is at the double-double floor of the stored states.
+With four holds every gain falls by rank from 101 to 121 (570 to 5500) and from 121 to 141 (63 to 880, the last two
+to the noise). See notes/RT_FORMULATION.md 14.1.1.

@@ -1,0 +1,20 @@
+deep counts (rt_xcount, 12 starts): 32x101 d 2 gap 8.4e-05, 32x121 d 4 gap 1.9e-04, 32x141 d 6 gap 1.7e-03
+per grid, by the bars:
+  32x101: floor phi 2.877e-56 (B1 <= 1e-50: True); offsets max|G| 2.79e-56, holds 2.8e-41 (B2: True); gains 5.951e-34, 1.728e-34, noise 6.7e-40, min gain / noise 257970; scaling 10.0000007: ISOLATED
+  32x141: floor phi 3.856e-56 (B1 <= 1e-50: True); offsets max|G| 6.19e-56, holds 3.1e-41 (B2: True); gains 3.770e-30, 4.644e-31, 7.238e-35, 3.432e-35, 8.192e-40, 1.078e-40, noise 4.1e-38, min gain / noise 0; scaling 9.9999823: SET (2 null)
+  32x121 q0: Phi(3e-17) 8.617543e-50 (3.4e+06 x floor), Phi(3e-16) 8.617543e-49, ratio 10.0000000, Phi / map's prediction 1.000000, 1.000000, max|G| 3.93e-56: met
+  32x121 q1: Phi(3e-17) 1.236330e-49 (4.9e+06 x floor), Phi(3e-16) 1.236330e-48, ratio 10.0000000, Phi / map's prediction 1.000000, 1.000000, max|G| 3.40e-56: met
+  32x121: fresh H0 phi 2.508373e-56 (equal to H0q's 2.508373e-56 to seven digits: True); floor 2.521e-56; stored map's gains 5.074e-32, 1.539e-32, 1.536e-37, 8.729e-38, noise 8.6e-40: ISOLATED
+  unfolding control, seed 1024: gains 3.125e-32, 1.479e-32, 1.930e-37, 5.173e-38, noise 8.1e-40; factors to seed 1023's 1.62, 1.04, 1.26, 1.69 (each < 10: True)
+  context 32x101, four holds: gains 1.828e-28, 8.412e-29, 4.155e-34, 4.944e-35, noise 7.3e-39, min gain / noise 6772
+  context 32x141, four holds: gains 8.108e-34, 6.541e-35, 1.363e-39, 9.875e-41, noise 1.6e-39, min gain / noise 0
+truncation scale tau_N (max|F| on 32x201): 32x101 6.35e-31, 32x121 6.91e-31, 32x141 6.97e-31
+by rank, the map's gains (four holds; the context where d_N != 4) and rt_xcount's estimates:
+  g1: 32x101 map 1.83e-28 estimate 7.27e-31; 32x121 map 5.07e-32 estimate 7.40e-34; 32x141 map 8.11e-34 estimate 2.39e-34
+  g2: 32x101 map 8.41e-29 estimate 4.41e-31; 32x121 map 1.54e-32 estimate 2.69e-34; 32x141 map 6.54e-35 estimate 2.97e-35
+  g3: 32x101 map 4.16e-34 estimate 3.70e-35; 32x121 map 1.54e-37 estimate 8.14e-35; 32x141 map 1.36e-39 estimate 6.01e-36
+  g4: 32x101 map 4.94e-35 estimate 5.64e-36; 32x121 map 8.73e-38 estimate 7.71e-38; 32x141 map 9.87e-41 estimate 1.90e-36
+  step 32x101 -> 32x121: T = tau ratio 9.19e-01; map gain ratios 3.60e+03, 5.46e+03, 2.71e+03, 5.66e+02; estimate ratios 9.82e+02, 1.64e+03, 4.55e-01, 7.31e+01
+  step 32x121 -> 32x141: T = tau ratio 9.91e-01; map gain ratios 6.26e+01, 2.35e+02, 1.13e+02, 8.84e+02; estimate ratios 3.10e+00, 9.08e+00, 1.36e+01, 4.06e-02
+reading across the grids, by the bars: UNDECIDED (a grid with d_N != 4)
+readings per grid: 32x101 ISOLATED, 32x121 ISOLATED, 32x141 SET (2 null)
