@@ -1,0 +1,21 @@
+corner M = 5: chart data/A_M2_chart_M5.json, box h = 1e-10, w = 1e-18, 1e-19; V_i = sum_j |Y (Dgt(x) - Dgt(0))|_ij w_j / w_i, then |Y gt(x) - x|_i / w_i
+   x = -1e-10 e_0: V 1.7e-06 9.5e-07 1.2e-04 1.2e-04 9.8e-05 9.8e-05  |Yg - x|/w 8.8e-09 1.3e-09 1.1e-08 2.6e-07 7.8e-09 2.0e-07   max V 1.24e-04 (C3)
+   x = +1e-10 e_0: V 1.7e-06 9.5e-07 1.2e-04 1.2e-04 9.8e-05 9.8e-05  |Yg - x|/w 8.8e-09 1.8e-09 1.1e-08 2.6e-07 7.8e-09 2.0e-07   max V 1.24e-04 (C3)
+   x = -1e-10 e_1: V 2.9e-06 9.7e-07 2.5e-04 2.5e-04 2.0e-04 2.0e-04  |Yg - x|/w 1.4e-08 1.8e-09 6.4e-08 3.8e-07 2.6e-08 3.0e-07   max V 2.54e-04 (C3)
+   x = +1e-10 e_1: V 2.9e-06 9.7e-07 2.5e-04 2.5e-04 2.0e-04 2.0e-04  |Yg - x|/w 1.4e-08 2.9e-10 6.4e-08 3.8e-07 2.6e-08 3.0e-07   max V 2.54e-04 (C3)
+corner M = 5: 4 points, max V_i <= 0.12 at all: True
+exit 0
+corner M = 5 [mutated: narrow]: chart data/A_M2_chart_M5.json, box h = 1e-10, w = 1e-18, 1e-19; V_i = sum_j |Y (Dgt(x) - Dgt(0))|_ij w_j / w_i, then |Y gt(x) - x|_i / w_i
+   x = -1e-10 e_0: V 1.7e-06 9.5e-07 1.2e+00 1.2e+00 9.8e-01 9.8e-01  |Yg - x|/w 8.8e-09 1.3e-09 1.1e-08 2.6e-07 7.8e-09 2.0e-07   max V 1.24e+00 (C3)
+   x = +1e-10 e_0: V 1.7e-06 9.5e-07 1.2e+00 1.2e+00 9.8e-01 9.8e-01  |Yg - x|/w 8.8e-09 1.8e-09 1.1e-08 2.6e-07 7.8e-09 2.0e-07   max V 1.24e+00 (C3)
+   x = -1e-10 e_1: V 2.9e-06 9.7e-07 2.5e+00 2.5e+00 2.0e+00 2.0e+00  |Yg - x|/w 1.4e-08 1.8e-09 6.4e-08 3.8e-07 2.6e-08 3.0e-07   max V 2.54e+00 (C3)
+   x = +1e-10 e_1: V 2.9e-06 9.7e-07 2.5e+00 2.5e+00 2.0e+00 2.0e+00  |Yg - x|/w 1.4e-08 2.9e-10 6.4e-08 3.8e-07 2.6e-08 3.0e-07   max V 2.54e+00 (C3)
+corner M = 5: 4 points, max V_i <= 0.12 at all: False
+exit 1
+corner M = 5 [mutated: nochart]: chart data/A_M2_chart_M5.json, box h = 1e-10, w = 1e-18, 1e-19; V_i = sum_j |Y (Dgt(x) - Dgt(0))|_ij w_j / w_i, then |Y gt(x) - x|_i / w_i
+   x = -1e-10 e_0: V 1.7e-06 9.5e-07 3.4e-03 3.1e-04 6.6e-03 1.0e-03  |Yg - x|/w 8.8e-09 1.3e-09 1.1e-08 2.6e-07 7.8e-09 2.0e-07   max V 6.56e-03 (B5)
+   x = +1e-10 e_0: V 1.7e-06 9.5e-07 3.4e-03 3.1e-04 6.6e-03 1.0e-03  |Yg - x|/w 8.8e-09 1.8e-09 1.1e-08 2.6e-07 7.8e-09 2.0e-07   max V 6.56e-03 (B5)
+   x = -1e-10 e_1: V 2.9e-06 9.7e-07 9.2e-03 1.5e-03 1.8e-02 3.9e-03  |Yg - x|/w 1.4e-08 1.8e-09 6.4e-08 3.8e-07 2.6e-08 3.0e-07   max V 1.78e-02 (B5)
+   x = +1e-10 e_1: V 2.9e-06 9.7e-07 9.2e-03 1.5e-03 1.8e-02 3.9e-03  |Yg - x|/w 1.4e-08 2.9e-10 6.4e-08 3.8e-07 2.6e-08 3.0e-07   max V 1.78e-02 (B5)
+corner M = 5: 4 points, max V_i <= 0.12 at all: True
+exit 0

@@ -1,0 +1,20 @@
+M = 7, float64 Gamma (certify_M2.py chart 7 --mp=0):
+la.IllConditioned: la.solve: the 1-norm condition number of this 6 x 6 matrix is 2.635e+15, so its solve is good to about 2.9e-01 relative and 1.0e-08 was asked (pass rtol= to ask for less)
+exit 0
+M = 5: arb Gamma (--mp=1) against the stored float64 one (data/A_M2_chart_M5.json)
+row 0: 1.32e-10 1.22e-10 1.13e-10
+row 1: 4.03e-08 2.64e-09 1.31e-09
+row 2: 5.81e-11 5.51e-11 5.19e-11
+row 3: 7.56e-10 4.75e-10 3.53e-10
+largest relative difference 4.03e-08
+M = 5, structure in arb (--mp=1) with the stored float64 chart, then with the arb chart:
+M = 5: max |Y D^2 gt| per (row block, pair block) at 0 (second-order chart; in arb at KPREC)
+   rows / pairs         oo        oz3        oz5       z3z3       z3z5       z5z5
+   o              1.50e+01   6.71e+11   8.07e+12   1.94e+22   2.29e+23   3.03e+24
+   z3             1.39e-10   6.01e+05   8.17e+06   6.08e+15   8.21e+16   1.10e+18
+   z5             1.04e-11   4.48e+04   6.01e+05   4.45e+14   6.08e+15   8.20e+16
+M = 5: max |Y D^2 gt| per (row block, pair block) at 0 (second-order chart; in arb at KPREC)
+   rows / pairs         oo        oz3        oz5       z3z3       z3z5       z5z5
+   o              1.50e+01   6.71e+11   8.07e+12   1.94e+22   2.29e+23   3.03e+24
+   z3             5.89e-14   6.01e+05   8.17e+06   6.08e+15   8.21e+16   1.10e+18
+   z5             4.68e-15   4.48e+04   6.01e+05   4.45e+14   6.08e+15   8.20e+16

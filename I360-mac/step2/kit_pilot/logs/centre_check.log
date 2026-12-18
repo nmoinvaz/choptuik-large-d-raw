@@ -1,0 +1,7 @@
+# centre_check: /Users/nathan/venv-314/bin/python m7_zero_mp.py check --zero=data/M7_zero_mp.json --rho=0.2 --xi1=0.3 --mixed --out=/Users/nathan/Source/raw-i360b/I360-mac/step2/kit_pilot/data/M7_zero_mp_check.json --log=/Users/nathan/Source/raw-i360b/I360-mac/step2/kit_pilot/logs/centre_check.run.log && jq -S '{C, p_out, Dg: .history[0].Dg}' /Users/nathan/Source/raw-i360b/I360-mac/step2/kit_pilot/data/M7_zero_mp_check.json > /Users/nathan/Source/raw-i360b/I360-mac/step2/kit_pilot/data/centre_new.cmp && jq -S '{C, p_out, Dg: .history[0].Dg}' data/M7_zero_mp_check.json > /Users/nathan/Source/raw-i360b/I360-mac/step2/kit_pilot/data/centre_stored.cmp && cmp /Users/nathan/Source/raw-i360b/I360-mac/step2/kit_pilot/data/centre_new.cmp /Users/nathan/Source/raw-i360b/I360-mac/step2/kit_pilot/data/centre_stored.cmp && echo 'centre record: C, p_out and Dg bit for bit as stored'
+# start 2026-12-18 08:00:22 UTC, expected exit 0
+m7_zero_mp check: zero of data/M7_zero_mp.json (it 11, path rho 0.12, xi1 0.12) on path rho 0.2, xi1 0.3, mixed True; 2026-12-18 08:00:22 UTC
+   |g| 3.501e-38; full step outer 1.04e-43, inner 1.77e-44; xi1 system: |g| 1.380e-35, full step outer 2.19e-50, inner 3.73e-51; steps [292, 111, 38], 239 s
+CHECK PASS: largest full Newton step 1.04e-43 against 1e-20
+centre record: C, p_out and Dg bit for bit as stored
+# end 2026-12-18 08:04:21 UTC, exit 0, 239 s

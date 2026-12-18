@@ -66,3 +66,45 @@ by `certify_M2.py chart 7 --centre=data/M7_zero_mp_check.json`, Gamma = 0): `cer
 --w=1e-18,1e-19,1e-21 --pilot=150` under `/usr/bin/time -l`. Start data N = 171, 145 s; 150 steps to ray t 0.0116 in
 329 s (1.22 s per step after the start data); maximum resident set 104 MB. The cost estimate and the verdict are in
 notes/P6_scope.md 8.3-8.4 of the main repository.
+
+## Step 2: what the full C2 run at M = 7 needs (2026-12-18, `wip/i360-step2`)
+
+Rules written before the runs: notes/P6_scope.md 8.7 of the branch (the steps of the finite differences, the hier
+control (a7), (b7), Gamma in multiprecision, the width rule). Everything here is in `step2/`.
+
+- `fd/M7_k{k}_s{s}.json`: the 32 finite-difference points of `certify_M2_fd.py run 7` at the centre
+  `data/M7_zero_mp_check.json` (k = 0..7, s = +-1, +-2; delta 1e-10 outer, 1e-25, 1e-27, 1e-28 for harmonics 3, 5, 7),
+  run by `fd_lanes.sh` in 2 lanes (900 s cap each) from a copy of `solver/proof` at the branch's 95a0d623;
+  `logs/fd_lane{0,1}.log`, `logs/fd_pilot_k0_s2.log`. `logs/fd_lane*_killed.log`: the first lanes, run from the live
+  worktree and stopped by their pids so that code edits could not reach later points.
+- `logs/trunc_seq_M7_mp.log`: `trunc_seq_M7.py` on the multiprecision zero (d7, kappa7, the limit 0.999989), with
+  `--planted` (PASS) and `--mutate=nocorr` (FAIL, exit 1).
+- `logs/ainf_selection_mp.log`: `solver/inner_pert/ainf_from_states.py selection --zero=mp`.
+- `fd_d12/`: the outer columns (k = 0, 1) redone at delta 1e-12, since at 1e-10 their Richardson error was 4.6e-5 and
+  3.6e-4 of the column maximum (`logs/fd_criterion_M7_d10.log`, `data/A_M2_fd_M7_d10.json` and its chart
+  `data/A_M2_chart_M7_d10.json`). `fd_final/` is the set combined into main's `solver/proof/data/A_M2_fd_M7.json`
+  (`fd/` for k = 2..7, `fd_d12/` for k = 0, 1; `logs/combine_M7.log`, `logs/fd_criterion_M7.log`). Run by
+  `fd_jobs.sh` (2 processes, 900 s cap each) from a copy of `solver/proof` at the branch's eb260cad, job lists
+  `jobs_*.txt`, logs `logs/fd_d12_corner5.log`, `logs/corner7.log`.
+- `logs/structure_M7.log`, `logs/structure_M7_linear.log`, `logs/structure_M7_d10.log`, `logs/widths_M7.log`:
+  `certify_M2_fd.py structure 7` and `widths 7` (the box h 1e-14; w 1e-29, 1e-31, 1e-32).
+- `logs/gamma_mp_vs_float.log` (`gamma_compare.py`): the float64 Gamma at M = 7 is refused by `la.solve`; the arb Gamma
+  at M = 5 (`data/A_M2_chart_M5_mp.json`) against the stored float64 one.
+- `logs/asym_M7.log` (`asym.py`, run from `solver/proof`): the two finite-difference estimates of the mixed outer
+  derivative, at delta 1e-10 and 1e-12. `fd_quartic.py`: the quartic through the five points of one direction.
+- `corner5/`, `corner7/`, `corner_lin/`: points of `certify_M2_fd.py run --chart` at x = +-h e_k (k = 0, 1): M = 5's
+  box (h 1e-10), M = 7's box (h 1e-14), and the first-order chart's delta 1e-10 points (Gamma = 0,
+  `data/A_M2_chart_M7_gamma0.json`). `logs/corner_M5.log`, `logs/corner_M7.log`,
+  `logs/corner_M7_first_order_chart.log`: `certify_M2_fd.py corner` with its controls.
+- `kit_pilot/`: the pilot of `solver/proof/m7_c2_kit.sh` at the branch's b095c580,
+  `PILOT=100 JOBS=2 /usr/bin/time -l bash solver/proof/m7_c2_kit.sh <this folder>/step2/kit_pilot setup runs`
+  (2026-12-18 07:49-08:07 UTC): `summary.txt` (0 unexpected verdicts), `time.log` (wall 1117 s, 2091 s CPU, largest
+  resident set 108 MB), `logs/` (each job's log and the box runs' step logs), `data/` (the pilot records, kind
+  "pilot2", and the centre check's record), `fd/M7_k7_s2.json` (bit for bit `fd/M7_k7_s2.json`).
+- `bitcheck/`: `run.sh` reruns the stored M = 1, 3, 5 checks of proof/A_M2.md on the branch's code (commit in
+  `commit.txt`) and compares each output with its stored log (`summary.txt`). Identical: krawczyk at M = 5 (--shrink
+  --hier), M = 3 (--reference=AM3), M = 1 (--reference=thmA1); d2check at M = 5 and its --mutate=fd; controls at M = 5.
+  `hier_mutate_M5.log` lacks only the stored log's appended line "krawczyk exit 1" (its exit is 1). The C2 self-test
+  and its lin2 control differ from the stored logs of 2026-12-02 (main's self-test has gained checks since, and its
+  H-series line reads 5.2e-49 against 3.5e-49) but are bit for bit those of the branch's base fd40d983
+  (`selftest*_base_fd40d983.log`), as is `certify_M_sys.py selftest` (`sys_selftest.log`, SELFTEST PASS).

@@ -1,0 +1,19 @@
+# 2026-12-18 06:12 UTC, trunc_seq_M7.py at 625d83c4+edits, the multiprecision zero
+M   omega/omega_inf      A              |F_M/F_(M-2)|   increment d_M     d_M/d_(M-2)   coupling
+1   0.7769940136   2.542148048   nan        +nan       +nan       nan
+3   1.0156030949   2.726475886   0.05313        +2.386e-01       +nan       nan
+5   0.9992284032   2.718579189   0.05691        -1.637e-02       -0.0686       1.206
+7   1.0000255632   2.719237741   0.05720        +7.972e-04       -0.0487       0.851
+
+M = 7 from --c7
+B_tail.md prediction for c_7: 0.99997-1.00017; computed 1.000026: inside
+ratio per pair d_7/d_5 = -0.0487 (d_5/d_3 = -0.0686);  geometric limit L = 0.999989, Aitken 0.999989
+untruncated bracket 0.99915-1.00011 (Pade 0.99989): L inside; L - Pade +9.86e-05, 1 - L +1.14e-05
+M > 7 tail in omega/omega_inf: -3.70e-05  ~ |r_1| 0.248 (at |dr_1/dw| = 6.7e+03); needed below ~3.9 for a 1e-3 box: margin 16
+   with a proven |ratio| <= 0.2500: |tail| <= |d_7| k/(1-k) = 2.66e-04 in w, 1.780 in r_1
+   with a proven |ratio| <= 0.0487: |tail| <= |d_7| k/(1-k) = 4.08e-05 in w, 0.273 in r_1
+exit 0
+planted-truth test: PASS
+exit 0
+planted-truth test: FAIL
+exit 1
