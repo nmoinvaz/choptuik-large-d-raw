@@ -1,0 +1,7 @@
+planted iso --mutate=delta0, delta 1e-17: max|z| 3.466, start max|F| 2.252e-30, held offset <q, z_s - c> 3.575e-17
+  f64 bordered Jacobian 0.0 s, LUdd 0.0 s, pivot ratio 7.4e+15
+    step 0: max|G| 2.252e-30, Phi 2.252e-30
+    step 1: max|G| 2.252e-30 -> 3.296e-58, Phi 6.181e-51, lam -6.181e-51, hold -1.4e-59, 7 products to 1.3e-42, step 1, max|dz| 1.4e-28, 0.04 s
+    step 2: max|G| 3.296e-58 -> 3.032e-58, Phi 6.181e-51, lam -6.181e-51, hold +4.8e-59, 7 products to 7.7e-43, step 1, max|dz| 1.5e-37, 0.04 s
+  Phi 6.181144e-51, Phi_pred 4.938048e-37 (sigma_1 tau 3.58e-37, beta tau^2 0.00e+00), ratio 0.000000000 (|ratio - 1| <= 1e-3), max|G| 3.03e-58 (<= 1e-6 Phi), hold +4.8e-59 (held: True); start max|F| / Phi 3.64e+20: FAIL
+planted iso --mutate=delta0: FAIL

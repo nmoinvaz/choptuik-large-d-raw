@@ -1,0 +1,13 @@
+planted set --mutate=wrongdir, delta 1e-17: max|z| 3.413, start max|F| 3.102e-17, held offset <q, z_s - c> 3.501e-17
+  f64 bordered Jacobian 0.0 s, LUdd 0.0 s, pivot ratio 9.6e+14
+    step 0: max|G| 3.102e-17, Phi 3.102e-17
+    step 1: max|G| 3.102e-17 -> 3.990e-03, Phi 3.990e-03, lam +3.136e-52, hold +9.4e-52, 4 products to 2.1e-32, step 0.0078125, max|dz| 4.4e-02, 0.03 s
+    step 2: max|G| 3.990e-03 -> 1.248e-02, Phi 1.248e-02, lam +4.028e-49, hold +9.2e-49, 7 products to 3.4e-43, step 0.0078125, max|dz| 5.5e-02, 0.05 s
+    step 3: max|G| 1.248e-02 -> 4.117e-01, Phi 4.117e-01, lam +9.479e-49, hold -8.1e-49, 8 products to 5.9e-44, step 0.0078125, max|dz| 3.1e-01, 0.05 s
+    step 4: max|G| 4.117e-01 -> 3.734e-01, Phi 3.734e-01, lam +8.019e-46, hold +2.4e-45, 8 products to 6.3e-43, step 0.25, max|dz| 8.2e-01, 0.05 s
+    step 5: max|G| 3.734e-01 -> 4.717e-01, Phi 4.717e-01, lam -1.509e-43, hold +9.2e-43, 8 products to 2.2e-40, step 0.0078125, max|dz| 4.3e-01, 0.05 s
+    step 6: max|G| 4.717e-01 -> 4.512e-01, Phi 4.512e-01, lam -1.877e-43, hold +8.9e-43, 8 products to 5.2e-41, step 0.125, max|dz| 8.4e-01, 0.05 s
+    step 7: max|G| 4.512e-01 -> 6.573e-01, Phi 6.573e-01, lam +1.156e-43, hold -1.5e-42, 8 products to 4.1e-40, step 0.0078125, max|dz| 7.3e-01, 0.05 s
+    step 8: max|G| 6.573e-01 -> 6.557e-01, Phi 6.557e-01, lam -5.267e-43, hold -7.1e-42, 8 products to 1.6e-40, step 0.125, max|dz| 5.0e-01, 0.05 s
+  Phi 3.102e-17 (<= 1e-40), max|G| 3.102e-17 (<= 1e-40), hold +0.0e+00 (|.| <= 1e-6 x offset: True): FAIL
+planted set --mutate=wrongdir: FAIL
