@@ -47,3 +47,12 @@ Contents:
   `--mutate=shift` 7.43e-10 (FAIL as required); the D 3.011 re-solved state on its plan 1.125e-27, chart control
   2.058e-4; the M' 128 state outward, stored plan, block storage: lam 6.3317291586568322495, the same 20 digits as
   `matchout/` on feat/tilt-inward 8259d1c46.
+
+## m384_w56/: the M 384 input for gamma at W56 (2026-12-18)
+
+`w56_m384_s5.npz` (sha256 95fb1a78da85adbd633a447a27ddd5d476c8a6f5ad0950ab56317da1f03f9a08, 1158954 bytes): B384's state
+5 at D 3.00915625, M 384 (state 4 plus the full Newton step; raw d5ceb64f7 `I1153-dh610/m384/B384/state5_*.npz`, which
+stores only zh and zl), with the chart and plan meta of state 4 (`k384bw56_D3.009156_M384_fail.npz`), meta `Delta` set
+to state 5's `Delta_str` and `state` naming both sources. For gamma at M 384 on dh170 (#1274), the M error of W56's
+M 320 reading (F702). `chk_stored.log`: `rii.py --tilt --check_only --sigma 0 --threads 4 --plan stored` on this Mac's
+venv-md9 build: |F| 2.794e-17 on the stored plan; state5.json's 2.18e-17 came from state5.py on dh610's build.
