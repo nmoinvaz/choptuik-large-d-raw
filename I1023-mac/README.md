@@ -29,7 +29,7 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1023. Design, bars and resul
   returned iterate in `states/NAME.npz` (double-double with lam; rounding it to double-double raises max|F| to about
   1e-31, so the readings are the records', made from the arb iterate in memory).
 
-## Results (2026-12-18 14:00 UTC)
+## Results (2026-12-18 13:59 UTC)
 
 Checks (`run_checks.sh`, 13:27): selftest_same exit 0 and its control halfstep exit 1; planted set 0, set
 wrongdir 1, iso 0, iso delta0 1, iso_mix 0, iso2 0, as the design requires.
