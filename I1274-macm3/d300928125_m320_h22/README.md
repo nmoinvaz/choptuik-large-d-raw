@@ -37,3 +37,23 @@ sigma 9.03959 is t5's (hp's sigma_pred over the lowest M 320 readings; degrees 2
 t5 confirmed the pivot reading: the largest mode-LU pivot above 1e6 stops the run (the guard against the out layout's largest pivot of 1.1e17; the ratio is not the test).
 W52's own-plan residual in the walk's check (`planchk/W52_pt_own.log`) is 4.96e-20, above the 1e-20 gate the walk adopted at W65: W52 is the one kept walk row above it. The Newton steps re-solve W52 on a fresh plan, so they measure how far its stored Delta lies from a converged one. At the Newton gate: Delta before step 1 and after each step, dDelta per step, |F| and max|dz| per step (scale: the R5 replans of W65 and W66 moved Delta by 6e-23 and 7.8e-22).
 The log prints dDelta (4 digits) but not Delta, so `delta_steps.py STATE0 STATE1 [STATE2]` reads Delta as the double-double zh[-1] + zl[-1] of the input, of `step1_state.npz` (copied by `chain.sh` 20 s after the `newton 1:` line) and of the final `--save` state, to 34 digits, with each step's dDelta as the exact difference. It stops with a MISMATCH when that difference disagrees with the state's own recorded dDelta (2e-31 + 1e-6 relative). `delta_steps_test.log`: W40's input and final state agree (1.8908e-29 against 1.89101e-29), and a copy of W40's final state with zl[-1] shifted by 1e-27 is reported as a MISMATCH (exit 1).
+
+## Result (2026-12-18 08:35 UTC)
+
+Main run 2026-12-17 16:59:29 to 2026-12-18 08:32 UTC, exit code 0, 55,980.51 s (15.55 h), `time -l`: user 324,883 s, sys 754 s, 5.82 cores, max resident set 3.760 GB, peak footprint 2.788 GB.
+
+| | |
+|---|---|
+| lam | 9.0395940758333139599 |
+| gamma = 1/lam | 0.11062443640842524368 |
+| iterations to 1e-15 | 3 (233.7, 188.5, 183.4 s; corrections 1.093e-06, 3.374e-14, 5.135e-20) |
+| max abs M(lam)x / max abs x | 5.231e-26 |
+| lam - sigma 9.03959 | +4.076e-06 |
+| factor | 42,483.3 s, pivots 2.222e-05 .. 9.969e+03 (largest below 1e6) |
+| Newton | step 1 7.490e-20 -> 8.918e-28, dDelta -9.575e-23, 6281 s; step 2 8.918e-28 -> 3.699e-28, dDelta +8.036e-31, 6357 s |
+| lam(after) - lam(before the Newton steps) | +2.939e-22 (gamma -3.597e-24), one iteration of 186.3 s |
+
+The digits of gamma beyond the 20th move with the compare step (3.6e-24 in gamma); the quoted 20 digits are the log's.
+Neighbors (`neighbors.py`, gamma of the other M 320 22-node walk points, read from their raw folders): a cubic through W43, W47, W61 and W66r predicts 0.11062443673124 at W52 (W52 minus it -3.228e-10); the same four-point cubic for W47 from W40, W43, W52, W61 misses by -3.407e-10. This is an interpolation spread, not an error bar.
+Machine during the run: 93 samples every 10 min (`sampler.txt`): load average 3.4 to 48.5 (median 7.9); `suggestd` among top's first eight processes in 63 of 93 samples at 73% of a core on average when present; battery 67% to 47% on AC power.
+Scoring of the forecast: `forecast.md`. Files: `score.py` (`score_out.txt`), `delta_steps.py`, `dz_steps.py`, `neighbors.py`.

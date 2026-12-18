@@ -81,3 +81,22 @@ Revised, from the contraction of the mixed Newton above its floor: W47 1.516e-22
 | dDelta step 1 | magnitude 3e-23 (5e-24 to 1.3e-22) | -9.575e-23 | inside |
 | dDelta step 2 | magnitude 1e-30 (1e-32 to 1e-29) | +8.036e-31 (the Delta entries differ by +8.135e-31) | inside |
 | max abs F before the factor | | 3.699e-28 | the factor forms at this state |
+
+## Run scored (2026-12-18 08:35 UTC; every actual from `rii_m320_block`, `rii_m320_block.log`, `sampler.txt`, `score_out.txt`)
+
+| quantity | forecast | actual | score |
+|---|---|---|---|
+| factor seconds | 41,500 (36,500 to 47,000) | 42,483.3 | inside, +2.4%; 1.039 x W5, 1.016 x W40, 0.974 x W2 |
+| smallest / largest pivot | 2.6e-5 / 3e3 (1e-5 to 1e-4 / 1.1e3 to 2e4) | 2.222e-05 / 9.969e+03 | inside; the largest is not above 1e6, the run goes on |
+| lam | 9.03960 (9.03957 to 9.03963) | 9.0395940758333139599 | inside; lam - sigma +4.076e-06 |
+| gamma = 1/lam | 0.110624 | 0.11062443640842524368 | inside |
+| iterations | 3 (3 to 4) | 3 | as forecast |
+| seconds per iteration | 300, 250, 200 (190 to 330) | 233.7, 188.5, 183.4 | the first inside; the second and third below the range by 0.8% and 3.5% |
+| max abs M(lam)x / max abs x | 1e-24 (1e-27 to 1e-22) | 5.231e-26 | inside |
+| lam(after) - lam(before) | magnitude 1e-19 (1e-23 to 1e-16) | +2.939e-22 | inside; dgamma -3.597e-24 |
+| residual check, compare step seconds | 50, 200 (40 to 120, 150 to 330) | 46.4, 186.3 | inside |
+| max resident set | 3.2 GB (2.8 to 3.9) | 3.760 GB (peak footprint 2.788 GB) | inside |
+| cores (user + sys over real) | 5.8 (5.4 to 6.0) | 5.82 | inside |
+| main-run wall | 52,500 s (45,000 to 61,000) | 55,980.51 s (15.55 h) | inside, +6.6%: the Newton steps ran 2,638 s over, the factor 983 s |
+| exit code | 0, P 0.93 | 0 | as forecast |
+| 48 h timeout | P under 0.01 | not reached | as forecast |
