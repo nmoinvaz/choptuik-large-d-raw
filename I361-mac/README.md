@@ -13,4 +13,7 @@ Files (logs are stdout with the exit code appended):
 - `planted.log`, `planted_mutate_nonu.log`: route3_tuned.py --planted (PASS, exit 0) and its control --mutate=nonu
   (FAIL, exit 1).
 - `k7/`: route3_tuned.py 7 800 on AmpPar (with --out JSON), its --mutate=demix control, and the --serial reference.
-- `k9/`: the K = 9 pilot, route3_tuned.py 9 800 (with --out JSON; .time is /usr/bin/time -l), and its demix control.
+- `k9/`: `pilot_*` is the K = 9 pilot (code 02ed106f; .time is /usr/bin/time -l), `tuned_K9_J800.*` the same run on
+  code 63895299 (late envelope added), and its --mutate=demix control.
+- `k11/`: route3_tuned.py 11 800 (legacy fit, code 63895299) with --out JSON and /usr/bin/time, and its demix control.
+- `k9phys/`, `k11phys/`: the reruns with --fit=phys (640 bits), code c325521f or later.

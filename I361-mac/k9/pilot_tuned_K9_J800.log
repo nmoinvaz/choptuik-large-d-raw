@@ -1,0 +1,35 @@
+amp_flint to order 9, J = 800, tuned [7 s]
+| ν | order | first tuned order | M1 [J/8, J/4] | M2 [J/4, J/2] | M3 [J/2, J] | M2/M1 | M3/M2 | form C ν/j² |
+|---|---|---|---|---|---|---|---|---|
+| 3 | 3 | yes | 2.543e-6 | 2.186e-6 | 2.025e-6 | 0.86 | 0.926 | holds |
+| 5 | 5 | yes | 2.155e-12 | 1.438e-12 | 1.17e-12 | 0.667 | 0.814 | holds |
+| 7 | 7 | yes | 7.381e-19 | 3.335e-19 | 2.258e-19 | 0.452 | 0.677 | holds |
+| 9 | 9 | yes | 2.515e-22 | 1.516e-22 | 1.166e-22 | 0.603 | 0.769 | holds |
+| 1 | 3 | no | 2.556 | 2.607 | 2.622 | 1.02 | 1.01 | holds |
+| 1 | 5 | no | 2.346 | 2.376 | 2.377 | 1.01 | 1.0 | holds |
+| 3 | 5 | no | 2.026e-6 | 1.823e-6 | 1.801e-6 | 0.9 | 0.988 | holds |
+| 5 | 7 | no | 1.864e-12 | 1.267e-12 | 1.051e-12 | 0.68 | 0.829 | holds |
+| 7 | 9 | no | 4.12e-17 | 4.222e-17 | 4.267e-17 | 1.02 | 1.01 | holds |
+[17 s]
+precision guard: largest radius estimate of R_j over |DR_j|, all targets: 4.83e-27 (bar 1.0e-6)
+
+Envelope (H1) of the inputs: X-bar_μ = max over 0 ≤ l ≤ J of |X_l| / |T^μ_l|, X = harmonic μ at order μ
+| μ | input of ν | \|X_0\| = 2\|f\| | X-bar_μ | at l | max [0, J] / max [0, J/2] | converged | x_μ = X-bar / \|X_0\| |
+|---|---|---|---|---|---|---|---|
+| 1 | 3 | 1.0 | 1.0 | 0 | 1.0 | yes | 1.0 |
+| 3 | 5 | 0.008576 | 0.008576 | 0 | 1.0 | yes | 1.0 |
+| 5 | 7 | 7.336e-5 | 7.336e-5 | 0 | 1.0 | yes | 1.0 |
+| 7 | 9 | 6.28e-7 | 6.28e-7 | 0 | 1.0 | yes | 1.0 |
+
+C-hat(ν) = max over j0 ≤ j < J of j² \|ΔR_j/K_ν\| / (ν X-bar_{ν−2}), j0 = max(2ν, 10), at (ν, ν)
+| ν | X-bar_{ν−2} | max j²\|ΔR_j/K_ν\|/ν (at j) | C-hat(ν) | form |
+|---|---|---|---|---|
+| 3 | 1.0 | 2.685e-5 (10) | 2.685e-5 | holds |
+| 5 | 0.008576 | 1.122e-9 (10) | 1.309e-7 | holds |
+| 7 | 7.336e-5 | 2.003e-15 (14) | 2.731e-11 | holds |
+| 9 | 6.28e-7 | 1.343e-20 (18) | 2.138e-14 | holds |
+C-hat (tuned nu) over nu = 5, 7, 9: s = -26.510 (ln v against ln nu), g = 0.000 (last over the largest before), sigma = -3.907 (ln v against nu): bounded
+x_{nu-2} (tuned inputs, by the target nu) over nu = 5, 7, 9: s = 0.000 (ln v against ln nu), g = 1.000 (last over the largest before), sigma = 0.000 (ln v against nu): bounded
+[17 s: expansion 7 s, sequences and estimators 10 s]
+PASS
+exit 0
