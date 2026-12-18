@@ -85,7 +85,7 @@ a bound, and the series' 1 % calibration covers only D 3.031 to 3.038.
 The spread is over fit choices. σ_R, σ_C and σ_S are error models, not bounds. e320 is a model reading (F2), numerical
 evidence. There is no rigorous enclosure in this task.
 
-### Addendum A (2026-12-18 21:25 UTC by the clock, before any number of the check was computed)
+### Addendum A (2026-12-18 21:21 UTC by the clock, before any number of the check was computed)
 
 hp/data/m_wall_lowD.csv stores e320 with 6 significant digits (`m_wall.py write_csv`, `%.6g`). Half a unit of the
 sixth digit of 1.58014e-05 is 3.2e-6 relative, so the registered 1e-6 relative tolerance of the e320 reproduction can
