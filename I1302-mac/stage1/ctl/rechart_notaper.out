@@ -1,0 +1,9 @@
+profile over [0.005, 0.02]: 2840 points (21 s)
+old chart: model margin 1.4516e-04 (0.29 eps0), min x_xi 0.707, max|h| 1.428e-03
+new chart (kmax 80, taper 0): raise f 0.000e+00, model margin 5.9910e-04 (1.20 eps0), min(c - x) -2.5953e-03, min x_xi 0.669, max|h| 1.615e-03, omega max|h'| 1.548e-02
+  uniform 320: h' error new 3.3e-14, old 4.4e-14; kernel accepts
+  arctan s0 1.94 L 0.42 M' 256: h' error new 6.9e-03, old 6.5e-03; kernel refuses
+  arctan s0 1.94 L 0.42 M' 320: h' error new 2.0e-03, old 3.5e-03; kernel refuses
+ok   R1: model margin 5.9910e-04 (bar 4.0000e-04), min x_xi 0.669 (bar 0.2)
+FAIL R2: arctan s0 1.94 L 0.42 M' 256: set_tilt: hp is not dh/dtheta on the grid (max difference 7.917690054478135e-5, max|hp| 1.2018237249544516e-2); arctan s0 1.94 L 0.42 M' 320: set_tilt: hp is not dh/dtheta on the grid (max difference 2.3648465830848966e-5, max|hp| 1.2016277960645009e-2)
+rechart FAILED: no state written
