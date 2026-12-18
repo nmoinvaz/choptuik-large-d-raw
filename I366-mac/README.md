@@ -14,3 +14,6 @@ written up in `notes/P7_scope.md` 4.4.
 | `inner_z0.json`, `.log`; `inner_z0_z2.json`, `.log` | `n0_inner.py --z0=2e-3` (and with `--z2` at u* = 0.0081, 0.04): the same quantities from another start point, the spread quoted |
 | `inner_label.log` | `n0_inner.py label`: the direct label of Z1 and Z2 against the chain's bound of it |
 | `levers.json`, `levers.log` | `n0_levers.py levers`: the lever table, and its control `--mutate=lever_ustar` |
+
+The logs name commits of the branch `wip/i366-levers` before one commit title was reworded. The trees are the same:
+d12834c6 is 2eb0c8f8 and 46d0e518 is b0275b89 after the reword; 2f713cd2 is unchanged.
