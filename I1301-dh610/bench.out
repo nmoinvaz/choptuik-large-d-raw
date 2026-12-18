@@ -1,0 +1,20 @@
+2026-12-18 00:15:24 M_1: cd /home/nathan/Source/prab-M/hp && taskset -c 0,2,4,6,8,10 /home/nathan/Source/venv-prab-M/bin/python /home/nathan/Source/raw-1301/I1301-dh610/scripts/bench_step.py step /home/nathan/Source/raw-1301/I1301-dh610/bench/M_1 /home/nathan/Source/raw-1301/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-18 01:02:33 M_1 rc 0
+2026-12-18 01:02:33 K_1: cd /home/nathan/Source/prab-K/hp && taskset -c 0,2,4,6,8,10 /home/nathan/Source/venv-prab-K/bin/python /home/nathan/Source/raw-1301/I1301-dh610/scripts/bench_step.py step /home/nathan/Source/raw-1301/I1301-dh610/bench/K_1 /home/nathan/Source/raw-1301/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-18 01:47:49 K_1 rc 0
+2026-12-18 01:47:49 L_1: cd /home/nathan/Source/prab-L/hp && taskset -c 0,2,4,6,8,10 /home/nathan/Source/venv-prab-L/bin/python /home/nathan/Source/raw-1301/I1301-dh610/scripts/bench_step.py step /home/nathan/Source/raw-1301/I1301-dh610/bench/L_1 /home/nathan/Source/raw-1301/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-18 02:26:37 L_1 rc 0
+2026-12-18 02:26:37 L_2: cd /home/nathan/Source/prab-L/hp && taskset -c 0,2,4,6,8,10 /home/nathan/Source/venv-prab-L/bin/python /home/nathan/Source/raw-1301/I1301-dh610/scripts/bench_step.py step /home/nathan/Source/raw-1301/I1301-dh610/bench/L_2 /home/nathan/Source/raw-1301/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-18 03:05:42 L_2 rc 0
+2026-12-18 03:05:42 K_2: cd /home/nathan/Source/prab-K/hp && taskset -c 0,2,4,6,8,10 /home/nathan/Source/venv-prab-K/bin/python /home/nathan/Source/raw-1301/I1301-dh610/scripts/bench_step.py step /home/nathan/Source/raw-1301/I1301-dh610/bench/K_2 /home/nathan/Source/raw-1301/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-18 03:52:09 K_2 rc 0
+2026-12-18 03:52:09 M_2: cd /home/nathan/Source/prab-M/hp && taskset -c 0,2,4,6,8,10 /home/nathan/Source/venv-prab-M/bin/python /home/nathan/Source/raw-1301/I1301-dh610/scripts/bench_step.py step /home/nathan/Source/raw-1301/I1301-dh610/bench/M_2 /home/nathan/Source/raw-1301/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-18 04:41:46 M_2 rc 0
+compare_all exit 0 (must be 0)
+2026-12-18 04:41:46 bench done: compare_all 0
+arm   run 1 (s)  run 2 (s)   mean (s)  spread  time vs M  verdict
+M        2808.0     2956.5     2882.2   5.15%      +0.0%  INCONCLUSIVE (M's spread over 2%)
+K        2692.4     2765.1     2728.8   2.66%      -5.3%  INCONCLUSIVE (spread over 2%)
+L        2303.7     2324.4     2314.1   0.89%     -19.7%  INCONCLUSIVE (spread over 2%)
+bits: PASS
+decide exit 2
