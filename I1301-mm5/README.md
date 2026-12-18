@@ -35,3 +35,17 @@ Every step equals M_1's bit for bit (`bench/compare_all.log`, exit 0). M_1's mea
 
 Registered on #1301 before it ran (comment 7829945794): the same script, arms and order into `bench2/`, scored on its
 own by the same bars, with `BENCH_R=bench2`.
+
+Result (04:14:57 to 08:29:55 UTC), `bench2/verdict.txt`; every step equals M_1's bit for bit (`compare_all` exit 0):
+
+| arm | run 1 (s) | run 2 (s) | mean (s) | spread | time vs M | verdict |
+|---|---|---|---|---|---|---|
+| M | 2031.1 | 2009.0 | 2020.0 | 1.09% | +0.0% | reference |
+| K | 1672.4 | 1550.5 | 1611.5 | 7.56% | -20.2% | INCONCLUSIVE (spread over 2%) |
+| L | 1876.8 | 1868.4 | 1872.6 | 0.45% | -7.3% | GAIN |
+| S | 2044.9 | 2000.8 | 2022.8 | 2.18% | +0.1% | INCONCLUSIVE (spread over 2%) |
+
+The mean 1-minute load was 8.46-8.85 in every call (`bench2/load.log`), so load does not single out K_1. This machine has
+6 performance cores and the bench runs 6 threads. Beside it ran Spotlight (`corespotlight`, about 180% CPU at 08:30) and
+two jobs of another project at nice 15 (about 100% each). Any of them on a performance core moves a bench thread to an
+efficiency core.
