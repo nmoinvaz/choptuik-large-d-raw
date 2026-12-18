@@ -31,3 +31,19 @@ The cause, from `certify_M2.assemble` on the two stored boxes:
   max|q| 4.3e-9 (c's own radius 3.8e-87), from a start whose value tail is 6.9e-120.
 - So the width of the centre trajectory's enclosure at the path's end decides the test, and a smaller box cannot fix
   it. It must shrink by about 10^3 for the main box to pass.
+
+## The order test (`order_pilot/`, 2026-12-18)
+
+Registered on #360 (comment 7845319429) before its runs: two pilots of the main box, 400 steps each, at Taylor orders
+20/12 and 28/16 (`CERTIFY_M_NTAY`, `CERTIFY_M_NJAC`), code main 1909c4e6 (which adds the centre set's max|q| to the
+pilot record). `run.sh` ran each as a user unit (`i360-ord20`, `i360-ord28`), 15:40-16:05 UTC.
+
+| arm | ray t at step 400 | centre max\|q\| | V0 radius | W radius | s per step |
+|---|---|---|---|---|---|
+| 20/12 | 0.032888 | 8.73e-33 | 3.94e-20 | 5.09e-12 | 2.64 |
+| 28/16 | 0.032888 | 4.34e-47 | 1.04e-26 | 5.09e-12 | 3.68 |
+
+Reading: **REMAINDER** (bar: the 28/16 arm's centre max|q| at most 1e-2 of the 20/12 arm's at a ray t at least as
+large; it is 5e-15 of it). In the order 20 kit, W's radius at the path's end is nearly the same on the main and the
+fallback box (4.1e34, 3.7e34), as V0's is (7.5e11), so W's width there follows V0's, which the higher order narrows.
+`ord28/` is the kit with its box runs at 28/16 (started 16:07 UTC, `run.sh`).
