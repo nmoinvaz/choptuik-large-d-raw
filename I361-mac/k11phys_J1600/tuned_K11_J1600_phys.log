@@ -1,0 +1,41 @@
+amp_flint to order 11, J = 1600, tuned [228 s]
+| ν | order | first tuned order | M1 [J/8, J/4] | M2 [J/4, J/2] | M3 [J/2, J] | M2/M1 | M3/M2 | form C ν/j² |
+|---|---|---|---|---|---|---|---|---|
+| 3 | 3 | yes | 2.186e-6 | 2.025e-6 | 1.948e-6 | 0.926 | 0.962 | holds |
+| 5 | 5 | yes | 1.438e-12 | 1.17e-12 | 1.055e-12 | 0.814 | 0.901 | holds |
+| 7 | 7 | yes | 3.359e-19 | 2.247e-19 | 1.835e-19 | 0.669 | 0.816 | holds |
+| 9 | 9 | yes | 6.272e-26 | 3.243e-26 | 2.323e-26 | 0.517 | 0.716 | holds |
+| 11 | 11 | yes | 1.113e-32 | 4.174e-33 | 2.542e-33 | 0.375 | 0.609 | holds |
+| 1 | 3 | no | 2.607 | 2.622 | 2.629 | 1.01 | 1.0 | holds |
+| 1 | 5 | no | 2.376 | 2.377 | 2.39 | 1.0 | 1.01 | holds |
+| 3 | 5 | no | 1.823e-6 | 1.801e-6 | 1.741e-6 | 0.988 | 0.966 | holds |
+| 5 | 7 | no | 1.266e-12 | 1.052e-12 | 9.44e-13 | 0.831 | 0.898 | holds |
+| 7 | 9 | no | 2.961e-19 | 1.998e-19 | 1.623e-19 | 0.675 | 0.812 | holds |
+| 9 | 11 | no | 5.504e-26 | 2.85e-26 | 2.028e-26 | 0.518 | 0.712 | holds |
+[255 s]
+precision guard: largest radius estimate of R_j over |DR_j|, all targets: 1.48e-94 (bar 1.0e-6)
+
+Envelope (H1) of the inputs: X-bar_μ = max over 0 ≤ l ≤ J of |X_l| / |T^μ_l|, X = harmonic μ at order μ
+| μ | input of ν | \|X_0\| = 2\|f\| | X-bar_μ | at l | max [0, J] / max [0, J/2] | converged | x_μ = X-bar / \|X_0\| | late envelope, max [J/2, J] | late / \|X_0\| | late ratio change [J/2, J] | fit error of f / \|f\| |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 3 | 1.0 | 1.0 | 0 | 1.0 | yes | 1.0 | 1.0 | 1.0 | 4.77e-195 | — |
+| 3 | 5 | 0.008576 | 0.008576 | 0 | 1.0 | yes | 1.0 | 3.574e-7 | 4.167e-5 | 0.954 | 1.41e-32 |
+| 5 | 7 | 7.336e-5 | 7.336e-5 | 0 | 1.0 | yes | 1.0 | 5.858e-14 | 7.985e-10 | 1.71 | 1.63e-38 |
+| 7 | 9 | 6.28e-7 | 6.28e-7 | 0 | 1.0 | yes | 1.0 | 7.924e-21 | 1.262e-14 | 2.1 | 2.17e-46 |
+| 9 | 11 | 5.377e-9 | 5.377e-9 | 0 | 1.0 | yes | 1.0 | 9.782e-28 | 1.819e-19 | 2.02 | 3.08e-55 |
+
+C-hat(ν) = max over j0 ≤ j < J of j² \|ΔR_j/K_ν\| / (ν X-bar_{ν−2}), j0 = max(2ν, 10), at (ν, ν)
+and the late C-hat(ν) = M3 / (late envelope of ν − 2), M3 the window maximum over [J/2, J]
+| ν | X-bar_{ν−2} | max j²\|ΔR_j/K_ν\|/ν (at j) | C-hat(ν) | M3 | late envelope_{ν−2} | late C-hat(ν) | form |
+|---|---|---|---|---|---|---|---|
+| 3 | 1.0 | 2.685e-5 (10) | 2.685e-5 | 1.948e-6 | 1.0 | 1.948e-6 | holds |
+| 5 | 0.008576 | 1.122e-9 (10) | 1.309e-7 | 1.055e-12 | 3.574e-7 | 2.952e-6 | holds |
+| 7 | 7.336e-5 | 2.003e-15 (14) | 2.731e-11 | 1.835e-19 | 5.858e-14 | 3.132e-6 | holds |
+| 9 | 6.28e-7 | 4.831e-21 (18) | 7.693e-15 | 2.323e-26 | 7.924e-21 | 2.932e-6 | holds |
+| 11 | 5.377e-9 | 1.567e-26 (22) | 2.913e-18 | 2.542e-33 | 9.782e-28 | 2.599e-6 | holds |
+C-hat (tuned nu) over nu = 5, 7, 9, 11: s = -30.88 (ln v against ln nu), g = 2.226e-11 (last over the largest before), sigma = -4.088 (ln v against nu): bounded
+late C-hat (tuned nu) over nu = 5, 7, 9, 11: s = -0.151 (ln v against ln nu), g = 0.8298 (last over the largest before), sigma = -0.02241 (ln v against nu): bounded
+x_{nu-2} (tuned inputs, by the target nu) over nu = 5, 7, 9, 11: s = -1.187e-12 (ln v against ln nu), g = 1 (last over the largest before), sigma = -1.514e-13 (ln v against nu): bounded
+[255 s: expansion 228 s, sequences and estimators 27 s]
+PASS
+exit 0

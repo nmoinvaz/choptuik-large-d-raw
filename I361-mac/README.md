@@ -19,4 +19,10 @@ Files (logs are stdout with the exit code appended):
 - `k11/tuned_K11_J800_diag.*`: the legacy K = 11 run again on code 9a2fd612, for the late-ratio diagnostic column.
 - `k9phys/`, `k11phys/`: the reruns with --fit=phys (640 bits), code 9a2fd612; `crashed_*` is the first K = 9 attempt,
   which stopped on a KeyError for the untuned background (fixed in 9a2fd612).
-- `k11phys_J1600/`: K = 11 with --fit=phys at J = 1600 and its demix control.
+- `k11phys_J1600/`: K = 11 with --fit=phys at J = 1600 and its demix control (code 9a2fd612).
+- `k7/final_*`: route3_tuned.py 7 800 and its demix control on code cc5625e8 (the table is the baseline's, digit for
+  digit), and `planted*.log` on the same code.
+- `fits_K9_J800.log`: route3_tuned.py 9 800 --fits (code 491cfbc2), the legacy tuned constants against the phys ones.
+- `amp_flint_par_legacy_K11_J800.*`: amp_flint_par.py 1.0 11 800 (legacy fit), for the fit residuals of each tuning.
+
+The write-up is notes/P6_route3.md section 10.7 on the branch wip/i361-tuned.
