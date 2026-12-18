@@ -19,3 +19,19 @@ the start and 6.6 at the end, from other jobs.
 
 Packed and strided gave the same bits at every M. With `PACK_MUT_ULP=1` the bit check fails, as it must. Reading: the
 gate passes at M 384.
+
+## port/: the packing ported to the lean paths (abe5d47e, branch wip/i1300-lean)
+
+`t1300.sh` ran the four `cols_` bit-identity tests in the default build and in the packed build
+(`--cfg hp_lane_series`), then `bench_packed` with the lean form (the default since #1297) and the cols form, and its
+control. All eight tests pass; `PACK_MUT_ULP=1` fails the bit check, as it must. mm5's load was 4.6 at the start and
+5.6–6.0 during the bench. Packed against strided, each form alternating 41 rounds:
+
+| M | lean strided (µs) | lean packed (µs) | time | cols strided (µs) | cols packed (µs) | time |
+|---|---|---|---|---|---|---|
+| 80 | 730.3 | 669.5 | −8.3% | 663.8 | 627.8 | −5.4% |
+| 192 | 1894.2 | 1745.0 | −7.9% | 1681.2 | 1634.3 | −2.8% |
+| 320 | 3453.7 | 3176.5 | −8.0% | 3184.7 | 3084.5 | −3.1% |
+| 384 | 4246.5 | 3913.7 | −7.8% | 4514.7 | 4170.1 | −7.6% |
+
+The two forms ran at different times, so only the ratios within a form compare.

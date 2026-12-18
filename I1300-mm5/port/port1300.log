@@ -1,0 +1,36 @@
+# start 2026-12-18 23:04:58 UTC, abe5d47e, load { 4.60 5.10 5.12 }
+## default build: cols_ tests
+test cols_tests::cols_tilted_coeffs_bitwise ... ok
+test cols_tests::cols_coeffs_bitwise ... ok
+test cols_tests::cols_tilted_jacobian_bitwise ... ok
+test cols_tests::cols_jacobian_bitwise ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 75 filtered out; finished in 1.44s
+## packed build (--cfg hp_lane_series): cols_ tests
+test cols_tests::cols_tilted_coeffs_bitwise ... ok
+test cols_tests::cols_tilted_jacobian_bitwise ... ok
+test cols_tests::cols_coeffs_bitwise ... ok
+test cols_tests::cols_jacobian_bitwise ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 76 filtered out; finished in 1.42s
+## packed build: bench_packed, 23:13:05, load { 5.68 6.02 5.65 }
+M=80 lean checked 60800 entries
+M=80 lean median us: strided 730.292 packed 669.5
+M=192 lean checked 145920 entries
+M=192 lean median us: strided 1894.1660000000002 packed 1745
+M=320 lean checked 243200 entries
+M=320 lean median us: strided 3453.667 packed 3176.458
+M=384 lean checked 291840 entries
+M=384 lean median us: strided 4246.5 packed 3913.6659999999997
+M=80 cols checked 60800 entries
+M=80 cols median us: strided 663.7919999999999 packed 627.833
+M=192 cols checked 145920 entries
+M=192 cols median us: strided 1681.167 packed 1634.2920000000001
+M=320 cols checked 243200 entries
+M=320 cols median us: strided 3184.667 packed 3084.459
+M=384 cols checked 291840 entries
+M=384 cols median us: strided 4514.7080000000005 packed 4170.084
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 79 filtered out; finished in 1.95s
+## control PACK_MUT_ULP
+thread 'fill_bench::bench_packed' (14506787) panicked at src/fill_bench.rs:477:9:
+packed and strided Taylor coefficients differ
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 79 filtered out; finished in 0.01s
+# end 2026-12-18 23:13:07 UTC, load { 5.62 6.01 5.65 }
