@@ -1,0 +1,31 @@
+m7_zero_mp check [mutated: A + 1e-15]: zero of data/M7_zero_mp.json (it 11, path rho 0.12, xi1 0.12) on path rho 0.2, xi1 0.3, mixed True; 2026-12-18 05:20:36 UTC
+   numerics ray t 0.049132 h 1.13e-03 steps 50 [36 s]
+   numerics ray t 0.115950 h 1.57e-03 steps 100 [57 s]
+   numerics ray t 0.211933 h 2.33e-03 steps 150 [78 s]
+   numerics ray t 0.360529 h 3.75e-03 steps 200 [100 s]
+   numerics ray t 0.615726 h 6.80e-03 steps 250 [121 s]
+   numerics arc t 0.443645 h 8.94e-03 steps 50 [164 s]
+   numerics arc t 0.902628 h 9.45e-03 steps 100 [188 s]
+   numerics real t 0.441123 h 2.34e-03 steps 50 [217 s]
+   numerics real t 0.514122 h 9.76e-04 steps 100 [237 s]
+   numerics real t 0.551869 h 5.98e-04 steps 150 [257 s]
+   numerics real t 0.576870 h 4.24e-04 steps 200 [277 s]
+   numerics real t 0.595336 h 3.25e-04 steps 250 [296 s]
+   numerics real t 0.609867 h 2.62e-04 steps 300 [316 s]
+   numerics real t 0.621789 h 2.18e-04 steps 350 [336 s]
+   numerics real t 0.631869 h 1.87e-04 steps 400 [355 s]
+   numerics real t 0.640583 h 1.63e-04 steps 450 [375 s]
+   numerics real t 0.648248 h 1.45e-04 steps 500 [394 s]
+   numerics real t 0.655085 h 1.30e-04 steps 550 [414 s]
+   numerics real t 0.661252 h 1.18e-04 steps 600 [433 s]
+stopped by its pid at 05:28:03: the real leg's step shrank toward a singularity near xi 0.266 (A + 1e-15 puts the raw harmonic-7 jump at 0.3 near 1e7); the control is rerun along the chart's tilt
+m7_zero_mp check [mutated: A + 1e-18, along the tilt of data/M7_zero_mp_check.json]: zero of data/M7_zero_mp.json (it 11, path rho 0.12, xi1 0.12) on path rho 0.2, xi1 0.3, mixed True; 2026-12-18 05:29:24 UTC
+   numerics ray t 0.049132 h 1.13e-03 steps 50 [32 s]
+   numerics ray t 0.115950 h 1.57e-03 steps 100 [49 s]
+   numerics ray t 0.211933 h 2.33e-03 steps 150 [67 s]
+   numerics ray t 0.360529 h 3.75e-03 steps 200 [85 s]
+   numerics ray t 0.615726 h 6.80e-03 steps 250 [104 s]
+   numerics arc t 0.443645 h 8.94e-03 steps 50 [143 s]
+   numerics arc t 0.902628 h 9.45e-03 steps 100 [169 s]
+   |g| 2.208e-19; full step outer 1.00e-18, inner 1.50e-19; xi1 system: |g| 5.919e-18, full step outer 1.00e-18, inner 1.50e-19; steps [292, 111, 38], 190 s
+CHECK FAIL: largest full Newton step 1.00e-18 against 1e-20
