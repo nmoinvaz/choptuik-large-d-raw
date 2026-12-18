@@ -49,3 +49,16 @@ The mean 1-minute load was 8.46-8.85 in every call (`bench2/load.log`), so load 
 6 performance cores and the bench runs 6 threads. Beside it ran Spotlight (`corespotlight`, about 180% CPU at 08:30) and
 two jobs of another project at nice 15 (about 100% each). Any of them on a performance core moves a bench thread to an
 efficiency core.
+
+## Set 3 (2026-12-18 08:32:15 to about 11:38 UTC)
+
+Registered on #1301 before it ran (comment 7835032822): the same script and 6 threads, order M K S S K M, into
+`bench3/`, scored on its own by the same bars. L was left out, having its arm64 verdict from set 2.
+
+| arm | run 1 (s) | run 2 (s) | mean (s) | spread | time vs M | verdict |
+|---|---|---|---|---|---|---|
+| M | 1935.7 | 1949.2 | 1942.5 | 0.69% | +0.0% | reference |
+| K | 1595.7 | 1619.8 | 1607.8 | 1.50% | -17.2% | GAIN |
+| S | 1972.3 | 1947.0 | 1959.7 | 1.29% | +0.9% | PASS (no slowdown) |
+
+Every step equals M_1's bit for bit (`compare_all` exit 0); `decide_prab.py` exit 0.

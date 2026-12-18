@@ -1,0 +1,20 @@
+2026-12-18 08:32:15 M_1: cd /Users/nathan/Source/prab-M/hp && /Users/nathan/Source/venv-prab-M/bin/python /Users/nathan/Source/raw-1301/I1301-mm5/scripts/bench_step.py step /Users/nathan/Source/raw-1301/I1301-mm5/bench3/M_1 /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-18 09:05:02 M_1 rc 0
+2026-12-18 09:05:02 K_1: cd /Users/nathan/Source/prab-K/hp && /Users/nathan/Source/venv-prab-K/bin/python /Users/nathan/Source/raw-1301/I1301-mm5/scripts/bench_step.py step /Users/nathan/Source/raw-1301/I1301-mm5/bench3/K_1 /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-18 09:32:08 K_1 rc 0
+2026-12-18 09:32:08 S_1: cd /Users/nathan/Source/prab-S/hp && /Users/nathan/Source/venv-prab-S/bin/python /Users/nathan/Source/raw-1301/I1301-mm5/scripts/bench_step.py step /Users/nathan/Source/raw-1301/I1301-mm5/bench3/S_1 /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-18 10:05:31 S_1 rc 0
+2026-12-18 10:05:31 S_2: cd /Users/nathan/Source/prab-S/hp && /Users/nathan/Source/venv-prab-S/bin/python /Users/nathan/Source/raw-1301/I1301-mm5/scripts/bench_step.py step /Users/nathan/Source/raw-1301/I1301-mm5/bench3/S_2 /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-18 10:38:30 S_2 rc 0
+2026-12-18 10:38:30 K_2: cd /Users/nathan/Source/prab-K/hp && /Users/nathan/Source/venv-prab-K/bin/python /Users/nathan/Source/raw-1301/I1301-mm5/scripts/bench_step.py step /Users/nathan/Source/raw-1301/I1301-mm5/bench3/K_2 /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-18 11:05:59 K_2 rc 0
+2026-12-18 11:05:59 M_2: cd /Users/nathan/Source/prab-M/hp && /Users/nathan/Source/venv-prab-M/bin/python /Users/nathan/Source/raw-1301/I1301-mm5/scripts/bench_step.py step /Users/nathan/Source/raw-1301/I1301-mm5/bench3/M_2 /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-18 11:38:59 M_2 rc 0
+compare_all exit 0 (must be 0)
+2026-12-18 11:38:59 bench done: compare_all 0
+arm   run 1 (s)  run 2 (s)   mean (s)  spread  time vs M  verdict
+M        1935.7     1949.2     1942.5   0.69%      +0.0%  reference
+K        1595.7     1619.8     1607.8   1.50%     -17.2%  GAIN
+S        1972.3     1947.0     1959.7   1.29%      +0.9%  PASS (no slowdown)
+bits: PASS
+decide exit 0
