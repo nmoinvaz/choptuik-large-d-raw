@@ -1,0 +1,76 @@
+# 2026-12-18 12:22 UTC, commit 46d0e518
+$ /Users/nathan/venv-314/bin/python n0_levers.py
+Theorem B(1)'s threshold, term by term (double precision, from the stored certificate files)
+  u* = 0.0081, mu+ = 1.731279, ||V^-1|| = 1.48096, ||V|| = 1.24261, eps_L = 0.35269
+  x_Phi = (40884.6, 39848.3) (mu = -1, +1; forcing + delta of (H8) at d0 = 1e7)
+  1/(2u*)            61.728
+  (1-mu+) ln u*       3.522
+  ln ||V^-1||         0.393
+  ln(x_Phi sum)      11.299
+  ln C_E             76.942   (stored b5_jump_d0_1e7.json: 76.9417)
+  B7 degree margin   12.690   = ln(||V|| ||V^-1|| ||l~|| / ((1 - ||R||) min|J_D|)): ||l~|| = 1.6254e-06, ||R|| = 0.6490, min|J_D| = 2.6262e-11 (stored 2.6262e-11)
+     of which ln(1/min|k| on dX) = 11.426, ln(||V||/(1 - ||R||)) = 1.264
+  continuous crossings: degree 89.632 (= ln C_E + margin = 89.632), Krawczyk 88.864
+  B7 on b7_ift.py's grid (0.25): first ln n where both pass = 89.75 (stored 89.75)
+  B5(1) domain kappa1/(Z cos kappa) = 73.888; B8 alone: closes at 62.0, fails at 58.0 (b8m_scan_K4_box.log)
+  => ln n0 = max(B7 89.75, B5(1) 73.89, B8 62.0) = 89.75   (certified 89.75)
+check: lands on 89.75 and on ln C_E = 76.9417: PASS
+exit 0
+
+$ /Users/nathan/venv-314/bin/python n0_levers.py --mutate=xphi
+Theorem B(1)'s threshold, term by term (double precision, from the stored certificate files)
+  u* = 0.0081, mu+ = 1.731279, ||V^-1|| = 1.48096, ||V|| = 1.24261, eps_L = 0.35269
+  x_Phi = (25515.0, 24841.0) (mu = -1, +1; forcing + delta of (H8) at d0 = 1e7)
+  1/(2u*)            61.728
+  (1-mu+) ln u*       3.522
+  ln ||V^-1||         0.393
+  ln(x_Phi sum)      10.827
+  ln C_E             76.470   (stored b5_jump_d0_1e7.json: 76.9417)
+  B7 degree margin   12.690   = ln(||V|| ||V^-1|| ||l~|| / ((1 - ||R||) min|J_D|)): ||l~|| = 1.6254e-06, ||R|| = 0.6490, min|J_D| = 2.6262e-11 (stored 2.6262e-11)
+     of which ln(1/min|k| on dX) = 11.426, ln(||V||/(1 - ||R||)) = 1.264
+  continuous crossings: degree 89.160 (= ln C_E + margin = 89.160), Krawczyk 88.392
+  B7 on b7_ift.py's grid (0.25): first ln n where both pass = 89.25 (stored 89.75)
+  B5(1) domain kappa1/(Z cos kappa) = 73.888; B8 alone: closes at 62.0, fails at 58.0 (b8m_scan_K4_box.log)
+  => ln n0 = max(B7 89.25, B5(1) 73.89, B8 62.0) = 89.25   (certified 89.75)
+check: lands on 89.75 and on ln C_E = 76.9417: FAIL   [MUTATION xphi]
+MUTATION xphi: the check must FAIL: caught
+exit 0
+
+$ /Users/nathan/venv-314/bin/python n0_levers.py --mutate=ustar
+Theorem B(1)'s threshold, term by term (double precision, from the stored certificate files)
+  u* = 0.0085, mu+ = 1.731279, ||V^-1|| = 1.48096, ||V|| = 1.24261, eps_L = 0.35269
+  x_Phi = (40884.6, 39848.3) (mu = -1, +1; forcing + delta of (H8) at d0 = 1e7)
+  1/(2u*)            58.824
+  (1-mu+) ln u*       3.487
+  ln ||V^-1||         0.393
+  ln(x_Phi sum)      11.299
+  ln C_E             74.002   (stored b5_jump_d0_1e7.json: 76.9417)
+  B7 degree margin   12.690   = ln(||V|| ||V^-1|| ||l~|| / ((1 - ||R||) min|J_D|)): ||l~|| = 1.6254e-06, ||R|| = 0.6490, min|J_D| = 2.6262e-11 (stored 2.6262e-11)
+     of which ln(1/min|k| on dX) = 11.426, ln(||V||/(1 - ||R||)) = 1.264
+  continuous crossings: degree 86.692 (= ln C_E + margin = 86.692), Krawczyk 85.924
+  B7 on b7_ift.py's grid (0.25): first ln n where both pass = 86.75 (stored 89.75)
+  B5(1) domain kappa1/(Z cos kappa) = 73.888; B8 alone: closes at 62.0, fails at 58.0 (b8m_scan_K4_box.log)
+  => ln n0 = max(B7 86.75, B5(1) 73.89, B8 62.0) = 86.75   (certified 89.75)
+check: lands on 89.75 and on ln C_E = 76.9417: FAIL   [MUTATION ustar]
+MUTATION ustar: the check must FAIL: caught
+exit 0
+
+$ /Users/nathan/venv-314/bin/python n0_levers.py --mutate=minbd
+Theorem B(1)'s threshold, term by term (double precision, from the stored certificate files)
+  u* = 0.0081, mu+ = 1.731279, ||V^-1|| = 1.48096, ||V|| = 1.24261, eps_L = 0.35269
+  x_Phi = (40884.6, 39848.3) (mu = -1, +1; forcing + delta of (H8) at d0 = 1e7)
+  1/(2u*)            61.728
+  (1-mu+) ln u*       3.522
+  ln ||V^-1||         0.393
+  ln(x_Phi sum)      11.299
+  ln C_E             76.942   (stored b5_jump_d0_1e7.json: 76.9417)
+  B7 degree margin   11.997   = ln(||V|| ||V^-1|| ||l~|| / ((1 - ||R||) min|J_D|)): ||l~|| = 1.6254e-06, ||R|| = 0.6490, min|J_D| = 5.2523e-11 (stored 2.6262e-11)
+     of which ln(1/min|k| on dX) = 10.733, ln(||V||/(1 - ||R||)) = 1.264
+  continuous crossings: degree 88.939 (= ln C_E + margin = 88.939), Krawczyk 88.864
+  B7 on b7_ift.py's grid (0.25): first ln n where both pass = 89.0 (stored 89.75)
+  B5(1) domain kappa1/(Z cos kappa) = 73.888; B8 alone: closes at 62.0, fails at 58.0 (b8m_scan_K4_box.log)
+  => ln n0 = max(B7 89.0, B5(1) 73.89, B8 62.0) = 89.00   (certified 89.75)
+check: lands on 89.75 and on ln C_E = 76.9417: FAIL   [MUTATION minbd]
+MUTATION minbd: the check must FAIL: caught
+exit 0
+
