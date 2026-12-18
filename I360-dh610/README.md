@@ -47,3 +47,23 @@ Reading: **REMAINDER** (bar: the 28/16 arm's centre max|q| at most 1e-2 of the 2
 large; it is 5e-15 of it). In the order 20 kit, W's radius at the path's end is nearly the same on the main and the
 fallback box (4.1e34, 3.7e34), as V0's is (7.5e11), so W's width there follows V0's, which the higher order narrows.
 `ord28/` is the kit with its box runs at 28/16 (started 16:07 UTC, `run.sh`).
+
+## ord28/: the kit with its box runs at Taylor orders 28/16 (2026-12-18 16:07–22:14 UTC)
+
+`run.sh` ran `solver/proof/m7_c2_kit.sh` at main 1909c4e6 (python-flint 0.9.0, FLINT 3.6.0, mpmath 1.3.0; `setup` in
+`summary.txt`): the five box runs with `CERTIFY_M_NTAY=28 CERTIFY_M_NJAC=16`, 6 jobs, about 21,950 s each with 3539,
+1184 and 126 steps on the ray, the arc and the real leg; then the checks at the default orders. The finite-difference
+and corner points are the order 20 kit's, copied in. `summary.txt`: every verdict as expected (0 unexpected).
+
+| box | C² Krawczyk test | relative margins (smallest) |
+|---|---|---|
+| main (h 1e-14; w 1e-29, 1e-31, 1e-32) | K(X) ⊂ int X: True | +0.909 |
+| fallback (every width / 10) | K(X) ⊂ int X: True | +0.991 |
+
+- Hier control: (a7) the multiprecision zero lies in the certified enclosure, (b7) the enclosure lies within 0.60 and
+  0.81 standard errors of the two hier.py zeros.
+- The zero, with endpoints rounded outward (smallest passing box, θ 1.045e-4): A ∈ [2.71923774123696,
+  2.71923774123697], ω/ω∞ ∈ [1.00002556319903, 1.00002556319904].
+- C0–C8 (`controls_main.log`): CONTROLS ALL AS EXPECTED. D2 passes on the main box and its four controls fail; the
+  recheck in mpmath passes and its mutation fails; the corner check passes and its control fails.
+- The C² test on the D2 control boxes (w0, chart, lin2) is reported only (INFO): each exits 1.

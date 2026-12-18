@@ -1,0 +1,23 @@
+krawczyk_main|0|hier control M = 7: (a7) True, (b7) True|2h|/home/nathan/Source/venv-1274/bin/python certify_M2.py krawczyk --box=/home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_main.json --shrink --hier
+hier_mutate_hier|1|(a7) True, (b7) False|2h|/home/nathan/Source/venv-1274/bin/python certify_M2.py krawczyk --box=/home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_main.json --hier --mutate=hier
+hier_mutate_mpzero|1|(a7) False, (b7) True|2h|/home/nathan/Source/venv-1274/bin/python certify_M2.py krawczyk --box=/home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_main.json --hier --mutate=mpzero
+krawczyk_fallback|0|hier control M = 7: (a7) True, (b7) True|2h|/home/nathan/Source/venv-1274/bin/python certify_M2.py krawczyk --box=/home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_fallback.json --shrink --hier
+controls_main|0|CONTROLS ALL AS EXPECTED|2h|/home/nathan/Source/venv-1274/bin/python certify_M2.py controls --box=/home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_main.json
+d2check_main|0|-|2h|/home/nathan/Source/venv-1274/bin/python certify_M2.py d2check --box=/home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_main.json --fd=data/A_M2_fd_M7.json
+d2check_mutate_fd|1|-|2h|/home/nathan/Source/venv-1274/bin/python certify_M2.py d2check --box=/home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_main.json --fd=data/A_M2_fd_M7.json --mutate=fd
+d2check_w0|1|-|2h|/home/nathan/Source/venv-1274/bin/python certify_M2.py d2check --box=/home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_w0.json --fd=data/A_M2_fd_M7.json
+d2check_chart|1|-|2h|/home/nathan/Source/venv-1274/bin/python certify_M2.py d2check --box=/home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_chart.json --fd=data/A_M2_fd_M7.json
+d2check_lin2|1|-|2h|/home/nathan/Source/venv-1274/bin/python certify_M2.py d2check --box=/home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_lin2.json --fd=data/A_M2_fd_M7.json
+d2mid_main|0|-|2h|/home/nathan/Source/venv-1274/bin/python review_M2_d2mid.py /home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_main.json data/A_M2_fd_M7.json
+d2mid_w0|1|-|2h|/home/nathan/Source/venv-1274/bin/python review_M2_d2mid.py /home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_w0.json data/A_M2_fd_M7.json
+d2mid_chart|1|-|2h|/home/nathan/Source/venv-1274/bin/python review_M2_d2mid.py /home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_chart.json data/A_M2_fd_M7.json
+d2mid_lin2|1|-|2h|/home/nathan/Source/venv-1274/bin/python review_M2_d2mid.py /home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_lin2.json data/A_M2_fd_M7.json
+krawczyk_w0|any|-|2h|/home/nathan/Source/venv-1274/bin/python certify_M2.py krawczyk --box=/home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_w0.json
+krawczyk_chart|any|-|2h|/home/nathan/Source/venv-1274/bin/python certify_M2.py krawczyk --box=/home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_chart.json
+krawczyk_lin2|any|-|2h|/home/nathan/Source/venv-1274/bin/python certify_M2.py krawczyk --box=/home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_lin2.json
+recheck_main|0|-|2h|/home/nathan/Source/venv-1274/bin/python certify_M_recheck.py /home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_main.json
+recheck_main_mutate|1|-|2h|/home/nathan/Source/venv-1274/bin/python certify_M_recheck.py /home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_main.json --mutate
+export6a_main|0|-|2h|/home/nathan/Source/venv-1274/bin/python certify_M2.py export6a --box=/home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_box_M7_main.json --out=/home/nathan/Source/raw-i360k/I360-dh610/ord28/data/A_M2_6a_M7.json
+corner|0|at all: True|2h|/home/nathan/Source/venv-1274/bin/python certify_M2_fd.py corner 7 --chart=data/A_M2_chart_M7.json --glob=/home/nathan/Source/raw-i360k/I360-dh610/ord28/corner/M7_ --box=1e-14,1e-29,1e-31,1e-32
+corner_nochart|1|at all: False|2h|/home/nathan/Source/venv-1274/bin/python certify_M2_fd.py corner 7 --chart=data/A_M2_chart_M7.json --glob=/home/nathan/Source/raw-i360k/I360-dh610/ord28/corner/M7_ --box=1e-14,1e-29,1e-31,1e-32 --mutate=nochart
+widths_rule|any|-|2h|/home/nathan/Source/venv-1274/bin/python certify_M2_fd.py widths 7 --centre=data/M7_zero_mp_check.json --fd=data/A_M2_fd_M7.json --chart=data/A_M2_chart_M7.json --h=1e-14 && /home/nathan/Source/venv-1274/bin/python certify_M2_fd.py widths 7 --centre=data/M7_zero_mp_check.json --fd=data/A_M2_fd_M7.json --chart=data/A_M2_chart_M7.json --box=1e-14,1e-29,1e-31,1e-32
