@@ -52,3 +52,22 @@ Plain and stored agree to four digits, so the stored plan is the state's own pla
 | gate 1 (cut at least 3x) | | passes | pass |
 
 Newton time is 1.076 times W45's mean (8,010 s), not the 1.19 I scaled by from the plan steps: about 6,150 plan steps at 1.40 s, so the stored plan grew less than the own plan's 3050/2531. The factor started about 18:20 UTC; at 34,500 s it ends about 03:55 UTC 12-18 and the run about 04:15.
+
+## Scored: factor, iterations and end (read 04:47 UTC 12-18; run.log, exit 0)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor seconds | 34,500 (27,000 to 44,000) | 36,559 (W45: 33,958) | in range, +6% |
+| smallest / largest pivot | 2.3e-5 / 6e3 | 2.14e-5 / 1.03e4 | hit; largest 1.7x above the point |
+| sign of M(sigma) | +0 | +0 | hit |
+| lam | 9.06161 (9.0610 to 9.0625) | 9.0615961895821004221 | hit; sigma 9.06159 was 6.19e-6 below lam (expected miss 2e-5, so 3x smaller) |
+| gamma = 1/lam | 0.110357 | 0.11035583346228515356 | hit (inside 0.110339 to 0.110365) |
+| iterations to tol 1e-15 | 3 | 3 (last change +8.0e-17, correction 1.9e-19) | hit |
+| seconds per iteration | 215 (170 to 330) | 257.7, 253.7, 201.0 | hit |
+| max abs M(lam)x / max abs x | 1e-26 (1e-27 to 1e-15) | 5.331e-25 | in range, 50x above the point |
+| lam(after Newton) - lam(before), magnitude | 1e-22 (1e-24 to 1e-17) | +2.800e-22 (gamma -3.410e-24) | hit |
+| max resident set | 3.4 GB (2.7 to 4.4) | 3.26 GB | hit |
+| whole run | 55,500 s (45,000 to 70,000) | 54,882 s (15:14:42 wall, 973% CPU) | hit |
+| exit code | 0 | 0 | hit |
+
+Net: no misses outside the ranges. The point misses were the stored check (5x above), the factor (+6%), and the residual (50x above); Newton seconds were 9% below.

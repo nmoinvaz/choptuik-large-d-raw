@@ -20,3 +20,7 @@ Gate (`gate.sh`, t5's m377 rule with the m380 restart branch, as in `../d3009500
 Units: chain-h22g-1274 (chain.sh), gate-h22i-1274 (gate.sh), stampsh7-1274 (stamps.sh on run.log).
 
 Files: forecast.md, chain.sh, gate.sh, rule.py, checks.log, chk_*.log, probe_stop.txt, run.log (with /usr/bin/time -v), rii_m320_block, run_newton.npz, stamps.log, restart1/ (prepared scripts).
+
+## Result (2026-12-18 04:47 UTC)
+
+lam 9.0615961895821004221, gamma = 1/lam 0.11035583346228515356 at D 3.00915625, M 320, tilted designed chart, state `nh30915625h22w.npz` (W56). Three iterations from sigma 9.06159 (steps +6.190e-6, -5.925e-11, +8.0e-17; 258, 254, 201 s), residual max|M(lam)x|/max|x| 5.331e-25; after two Newton steps (|F| 1.043e-27, then 8.247e-28, from the stored check's 2.493e-24) and one more iteration lam moved by +2.800e-22. Newton 8617 + 8718 s, factor 36,559 s (pivots 2.14e-5 to 1.03e4, sign +0), wall 15:14:42 (13:31:56 start), peak RSS 3.26 GB, exit 0. The step-2 gate passed (no restart; `restart1/` holds only its prepared scripts). Sigma 9.06159 was 6.2e-6 below lam. Scored against the forecast in `forecast.md`.
