@@ -13,16 +13,23 @@ https://github.com/nmoinvaz/choptuik-large-d/issues/1023. Design, bars and resul
 - Moved starts: `I1022-win/states/c_q1_d1e-17.npz` and `c_q0_d1e-17.npz`. `rt_perturb.py` on this Mac reproduces both
   bit for bit (every key equal). `states/c_q1_d1e-16.npz` is made the same way (`--dir_k 1 --delta 1e-16`).
 - U0's start: `I145-mac/fol/fol_32x121_D40.0201_32x121.npz` (sha256 a6767a7d...), #951's start for c.
+- P: `P_c24.npz` (sha256 bc0fe415...), made on this Mac: the four rows of an orthonormal basis of the deep span,
+  `rt_xcount.count(read_x(I1006-win/x/T1_c24.npz))['P'][:, :4]` transposed, with T1_c24's x's. q0 and q1 lie in its
+  span to 4.6e-14 and 1.35e-13. `states/c_P0_d1e-17.npz` and `c_P1_d1e-17.npz` are c moved by 1e-17 along its rows 0
+  and 1 (`rt_perturb.py --dir P_c24.npz --dir_k 0|1 --delta 1e-17`, `logs/perturb_P*.log`).
 
 ## Files
 
 - `run_checks.sh WORKTREE`: selftest_same and the planted cases with their controls; `logs/<name>.log`, `.exit`, and
   `planted.jsonl`.
+- `run_checks4.sh WORKTREE`: the four-hold planted cases with their controls (code at `logs/code_commit4.txt`).
+- `logs/map.log`: `rt_held_map.py . I1023-mac/runs/runs.jsonl I1023-mac/P_c24.npz H4q,H5q,H1q,H2q --floor H0q`,
+  run from this repository's root; `logs/map_selftest*.log` and `.exit` are its planted test and control.
 - `run_rt.sh WORKTREE NAME ARGS`: one RT re-solve; `logs/NAME.log`, `.exit`, a record in `runs/runs.jsonl` and the
   returned iterate in `states/NAME.npz` (double-double with lam; rounding it to double-double raises max|F| to about
   1e-31, so the readings are the records', made from the arb iterate in memory).
 
-## Results so far (2026-12-18 13:33 UTC)
+## Results (2026-12-18 14:00 UTC)
 
 Checks (`run_checks.sh`, 13:27): selftest_same exit 0 and its control halfstep exit 1; planted set 0, set
 wrongdir 1, iso 0, iso delta0 1, iso_mix 0, iso2 0, as the design requires.
@@ -37,3 +44,19 @@ wrongdir 1, iso 0, iso delta0 1, iso_mix 0, iso2 0, as the design requires.
 U0 repeats #951's step to its printed digits (4.453e-31 to 2.817e-49 with 67 products) and ends 2.2e-30 from the
 stored c. In H1 and H2 the second step moved 1.4e-13 and 6.9e-13 along the free deep directions and raised max abs G
 to 3.0e-25 and 7.8e-24; the floor rule ended them and the best iterate (step 1) is returned. See section 14.1.
+
+Four holds (`--q P_c24.npz --q_k all`, runs H0q to H5q, 13:43 to 13:56). Checks (`run_checks4.sh`, 13:42): set4 exit
+0, set4 wrongdir 1, iso4 0, iso4 delta0 1, iso4_2 0.
+
+| run | start | end max abs G | Phi | Phi / offset 2-norm | reading by the bars |
+|---|---|---|---|---|---|
+| H0q | c | 2.521e-56 | 2.508e-56 | | control passes |
+| H1q | q1 at 1e-17 | 2.531e-56 | 4.121100e-50 | 1.392e-33 | SET |
+| H2q | q0 at 1e-17 | 2.088e-56 | 2.872514e-50 | 9.34e-34 | SET |
+| H3q | q1 at 1e-16 | 2.718e-56 | 4.121100e-49 | 1.392e-33 | ratio to H1q 9.9999998 |
+| H4q | P row 0 at 1e-17 | 3.825e-56 | 1.775161e-51 | 4.38e-35 | context |
+| H5q | P row 1 at 1e-17 | 2.915e-56 | 5.191571e-51 | 3.23e-34 | context |
+
+The bars read SET (their floor is U0's 2.817e-49). The scaling is first order (each lam scales by 10 to 1.7e-8), and
+the map's gains 5.07e-32, 1.54e-32, 1.54e-37, 8.73e-38 are all at least 100 times their noise, 8.6e-40. Both read an
+isolated root at first order. See section 14.1.
