@@ -1,0 +1,25 @@
+assembly 0.0 s
+yerr: entries where the BLAS differs from the exact rounding: 37 of 126
+numpy @ (this machine's BLAS)              worst 0.013397741544971562 at (i, j, k) = (1, 1, 5), Y FD -544989133854.25, mid -544989133854.98016; entries != BLAS: 0
+np.dot                                     worst 0.013397741544971562 at (i, j, k) = (1, 1, 5), Y FD -544989133854.25, mid -544989133854.98016; entries != BLAS: 0
+einsum                                     worst 0.01654698916049629 at (i, j, k) = (1, 1, 5), Y FD -544989133854.07837, mid -544989133854.98016; entries != BLAS: 104
+sequential                                 worst 0.013397741544971562 at (i, j, k) = (1, 1, 5), Y FD -544989133854.25, mid -544989133854.98016; entries != BLAS: 84
+sequential, reversed                       worst 0.013397741544971562 at (i, j, k) = (1, 1, 5), Y FD -544989133854.25, mid -544989133854.98016; entries != BLAS: 82
+sequential fma                             worst 0.01654698916049629 at (i, j, k) = (1, 1, 5), Y FD -544989133854.07837, mid -544989133854.98016; entries != BLAS: 104
+pairwise                                   worst 0.013397741544971562 at (i, j, k) = (1, 1, 5), Y FD -544989133854.25, mid -544989133854.98016; entries != BLAS: 64
+2 accumulators                             worst 0.013397741544971562 at (i, j, k) = (1, 1, 5), Y FD -544989133854.25, mid -544989133854.98016; entries != BLAS: 18
+2 accumulators fma                         worst 0.015545250088712225 at (i, j, k) = (1, 1, 3), Y FD 10499884259.96875, mid 10499884259.95174; entries != BLAS: 38
+4 accumulators                             worst 0.013397741544971562 at (i, j, k) = (1, 1, 5), Y FD -544989133854.25, mid -544989133854.98016; entries != BLAS: 67
+4 accumulators fma                         worst 0.013397741544971562 at (i, j, k) = (1, 1, 5), Y FD -544989133854.25, mid -544989133854.98016; entries != BLAS: 72
+exact, rounded once (Fraction)             worst 0.0161796516007906 at (i, j, k) = (1, 1, 5), Y FD -544989133854.0984, mid -544989133854.98016; entries != BLAS: 96
+arb 768 of Yn, rounded once                worst 0.0161796516007906 at (i, j, k) = (1, 1, 5), Y FD -544989133854.0984, mid -544989133854.98016; entries != BLAS: 96
+la.matmul (detla)                          worst 0.0161796516007906 at (i, j, k) = (1, 1, 5), Y FD -544989133854.0984, mid -544989133854.98016; entries != BLAS: 96
+arb 768 of Y (unrounded), as at M >= 7     worst 0.014051781590300858 at (i, j, k) = (1, 1, 5), Y FD -544989133854.21436, mid -544989133854.98016; entries != BLAS: 105
+Y FD: entries where Fraction, arb and la.matmul differ: 0 ; yerr: entries where arb differs from Fraction: 0
+certify_M2.d2check: ok True worst 2.3248143168617208e-07 worst midpoint ratio 0.0161796516007906
+d2check's Yn == the review's Yn: True ; max |Y - Y'| / |Y|: 0.0
+Y FD at (1, 1, 5) = -544989133854.0: ratio 0.017984981314954192
+Y FD at (1, 1, 5) = -544989133854.125: ratio 0.01569136142996235
+Y FD at (1, 1, 5) = -544989133854.25: ratio 0.013397741544971562
+Y FD at (1, 1, 5) = -544989133854.0984: ratio 0.0161796516007906
+its six terms: ['4.1563e+14', '5.1203e+14', '-1.6790e+15', '1.3921e+12', '1.8927e+14', '5.6019e+14'] ; the largest's ulp 0.25
