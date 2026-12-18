@@ -35,3 +35,19 @@ One point I flag before the run. The start residual is about 2.8e-17 (the Mac's 
 | Newton gate (both steps below 1e-26) | about 17:00 UTC 18 Dec | 12:30 to 20:30 | step 1 ends about 11:30 UTC |
 
 Pass (t5, as for W47): the control fires (above 1e-10), the stored check is at most 1e-14, each Newton step ends below 1e-26, the iterations reach 1e-15 within the 16-step cap. I expect the Newton criterion to fail at step 1 (P 0.9).
+
+## Rule change (t5 m489, 06:22 UTC 18 Dec; see README)
+
+After my flag t5 replaced the 1e-26 watcher by dh370's gate rule (`gate.sh`, unit `i1274w56g`): step 1 stops the unit only if it cuts max abs F by less than 3x; step 2 passes at max abs F of at most 1e-26 (the factor goes on); above 1e-26 after step 2 the unit stops before the factor and t5 decides. My rows "watcher fires after step 1 (P 0.9)" and "exit code 0 (P 0.1)" were for the old watcher. Under the new rule I put P(step 1 cuts at least 3x) 0.98, P(step 2 ends at most 1e-26) 0.65, P(exit 0 of the main run) 0.6.
+
+## Scored: the checks (read 06:24 UTC 18 Dec; rule decided 06:24:32 UTC: go)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| `plain` max abs F | 3e-17 (1e-17 to 1e-9) | 2.794e-17 (equal to stored: the own plan is the stored plan here) | hit |
+| `stored` max abs F | 2.8e-17 (2.5e-17 to 1e-16) | 2.794e-17 (the Mac's value, 4 digits) | hit |
+| `control` max abs F | 3e-4 (1e-6 to 1e-3) | 1.553e-04 | hit |
+| check seconds (plain, stored, control) | 70, 40, 40 | 84, 45, 43 | hit (range 25 to 250) |
+| stop rule | go | go | hit |
+
+The main run started 06:24:32 UTC (units `i1274w56`, gate `i1274w56g`). Step 1 is forecast to end about 11:15 UTC, step 2 about 16:10 UTC.

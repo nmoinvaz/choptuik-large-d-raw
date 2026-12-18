@@ -19,3 +19,11 @@ The recipe is `../d30094375_m320_h22/`'s unchanged (checks, `rule.py` and its th
 Checks, each `--tilt --check_only --sigma 0`: `plain`, `stored` (`--plan stored`), `control` (`--mutate=chart --plan stored`), then `rule.py` (go: stored at most 1e-14, control above 1e-10). Main run: `--tilt --storage block --plan stored --sigma 9.06159
 --threads 4 --tol 1e-15 --max_it 16 --newton 2 --compare --save d300915625_m384_h22_newton.npz`.
 Report: at the Newton gate and at the end.
+
+## Change of the stop rule (2026-12-18 06:22 UTC)
+
+The first watcher (`watch_newton.sh`, bar 1e-26 on every Newton line, unit `i1274w56w`) was started with the chain at 06:21:40 UTC. I flagged to t5 (hc, 06:22) that the start |F| of 2.8e-17 makes step 1 end near 1e-22, so it would stop the run after step 1. t5's answer, hc m489 (from nathans-macbook-air-m5-3/t5), verbatim:
+
+> good catch, yes. Restart the watcher with dh370's W56 rule (raw I1274-dh370/d300915625_m320_h22/gate.sh): step 1 stops the unit only if it cuts max abs F by less than 3x. Step 2 passes if max abs F after it is at most 1e-26, and the factor goes on. Above 1e-26 after step 2: stop the unit before the factor and report; I decide a restart from the saved state. The AGENTS.md floor rule still applies. Record the change and this message in the README before the restart. Keep the chain running.
+
+Done: `gate.sh` (this folder; dh370's script with this unit, log and paths, and no automatic restart) replaces `watch_newton.sh`; the unit `i1274w56w` is stopped and `gate.sh` runs as `i1274w56g`. The chain unit `i1274w56` is untouched. `watch_newton.sh` stays in the folder as the first rule.
