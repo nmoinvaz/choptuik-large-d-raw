@@ -60,3 +60,10 @@ Four holds (`--q P_c24.npz --q_k all`, runs H0q to H5q, 13:43 to 13:56). Checks 
 The bars read SET (their floor is U0's 2.817e-49). The scaling is first order (each lam scales by 10 to 1.7e-8), and
 the map's gains 5.07e-32, 1.54e-32, 1.54e-37, 8.73e-38 are all at least 100 times their noise, 8.6e-40. Both read an
 isolated root at first order. See section 14.1.
+
+## Coordinator's rerun (2026-12-18)
+
+`review/H1q_t5.log` and `review/t5_rerun.jsonl`: H1q rerun on the Mac from the merged code (main c85331cf, the same
+tree as the branch head 7ec02ac5), with H1q's arguments. It reproduces `logs/H1q.log` in every printed digit (4 steps,
+max|G| 2.531e-56, Phi 4.121e-50, the same lam and hold), in 172 s. `--selftest_same`, `--planted set4`, `--planted
+iso4` exit 0 and `--planted set4 --mutate=wrongdir` exits 1, as recorded.
