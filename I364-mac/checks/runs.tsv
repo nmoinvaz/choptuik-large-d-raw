@@ -1,0 +1,35 @@
+b5_label	2026-12-18 11:01:36	2026-12-18 11:01:36	0s	exit 0	$P $S/b5_label.py --json=$OUT/b5_label.json
+b5_bounds	2026-12-18 11:01:36	2026-12-18 11:01:37	1s	exit 0	$P $S/b5_bounds.py --kappa=0.3 --Z=0.0085 --json=$OUT/b5_bounds_k0.3_Z0.0085.json
+b5_jump_d0_0	2026-12-18 11:01:37	2026-12-18 11:01:37	0s	exit 0	$P $S/b5_jump.py --json=$OUT/b5_jump.json
+b5_jump_d0_1e7	2026-12-18 11:01:37	2026-12-18 11:01:37	0s	exit 0	$P $S/b5_jump.py --h8log=b8m_h8_K4_L73.89_d0_1e7.log --json=$OUT/b5_jump_d0_1e7.json
+b7_ift	2026-12-18 11:01:37	2026-12-18 11:01:37	0s	exit 0	$P $S/b7_ift.py --adj=b7_adjoint.json --jump=b5_jump_d0_1e7.json --json=$OUT/b7_ift.json
+b8m_lc_lipcheck	2026-12-18 11:01:37	2026-12-18 11:01:37	0s	exit 0	$P $S/b8m_lc.py --lipcheck=$S/b8m_lc_lip.json
+b8m_scan_box	2026-12-18 11:01:36	2026-12-18 11:01:38	2s	exit 0	$P $S/b8m_scan.py 4 73.89 --rA=2e-6 --rW=2e-6 --log=$OUT/b8m_scan_K4_box.log
+b8m_lcj	2026-12-18 11:01:37	2026-12-18 11:01:38	1s	exit 0	$P $S/b8m_lcj.py --log=$S/b8m_lc_K4.log --json=$OUT/b8m_lcj.json
+b8m_model	2026-12-18 11:01:38	2026-12-18 11:01:38	0s	exit 0	$P $S/b8m_model.py
+b8m_formal_M1	2026-12-18 11:01:38	2026-12-18 11:01:38	0s	exit 0	$P $S/b8m_formal.py 1 4 --check
+b8m_identities	2026-12-18 11:01:38	2026-12-18 11:01:39	1s	exit 0	$P $S/b8m_identities.py
+b5_system	2026-12-18 11:01:39	2026-12-18 11:01:39	0s	exit 0	$P $S/b5_system.py
+b5_formulas	2026-12-18 11:01:39	2026-12-18 11:01:39	0s	exit 0	$P $S/b5_formulas.py
+queue /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/qA.txt done 2026-12-18 11:01:39
+b8m_scan_d0_1e7	2026-12-18 11:01:38	2026-12-18 11:01:46	8s	exit 0	$P $S/b8m_scan.py 4 73.89 --d0=1e7 --rA=2e-6 --rW=2e-6 --log=$OUT/b8m_scan_K4_d0_1e7.log
+b8m_h8_d0_1e7	2026-12-18 11:01:46	2026-12-18 11:01:47	1s	exit 0	$P $S/b8m_h8.py 4 73.89 --log=$OUT/b8m_scan_K4_d0_1e7.log --d0=1e7
+b8m_lc	2026-12-18 11:01:47	2026-12-18 11:02:11	24s	exit 0	$P $S/b8m_lc.py 4 73.89 --rA=2e-6 --rW=2e-6 --log=$OUT/b8m_lc_K4.log
+b7_adjoint	2026-12-18 11:02:11	2026-12-18 11:02:26	15s	exit 0	$P $S/b7_adjoint.py adjoint --box=b7_box.json --out=$OUT/b7_adjoint.json
+b7_ift_ownadj	2026-12-18 11:02:26	2026-12-18 11:02:26	0s	exit 0	$P $S/b7_ift.py --adj=$OUT/b7_adjoint.json --jump=b5_jump_d0_1e7.json --json=$OUT/b7_ift_ownadj.json
+queue /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/qB.txt done 2026-12-18 11:02:26
+b8m_lc_lip	2026-12-18 11:03:41	2026-12-18 11:04:37	56s	exit 0	$P $S/b8m_lc.py 4 73.89 --rA=2e-6 --rW=2e-6 --lip --lipout=$OUT/b8m_lc_lip.json --log=$OUT/b8m_lc_K4_lip.log
+b5_label_check	2026-12-18 11:04:37	2026-12-18 11:04:39	1s	exit 0	$P $S/b5_label.py check
+b5_bounds_check	2026-12-18 11:04:39	2026-12-18 11:04:39	0s	exit 0	$P $S/b5_bounds.py check
+b7_box	2026-12-18 11:03:41	2026-12-18 11:04:45	64s	exit 0	$P $S/b7_adjoint.py box --hr=1.1e-8 --hi=1e-8 --out=$OUT/b7_box.json
+b7_adjoint_ownbox	2026-12-18 11:04:45	2026-12-18 11:05:00	15s	exit 0	$P $S/b7_adjoint.py adjoint --box=$OUT/b7_box.json --out=$OUT/b7_adjoint_ownbox.json
+b7_ift_ownbox	2026-12-18 11:05:00	2026-12-18 11:05:00	0s	exit 0	$P $S/b7_ift.py --adj=$OUT/b7_adjoint_ownbox.json --jump=b5_jump_d0_1e7.json --json=$OUT/b7_ift_ownbox.json
+b8m_lc_numcheck	2026-12-18 11:04:39	2026-12-18 11:05:32	53s	exit 0	$P $S/b8m_lc_numcheck.py 1000 --log=$S/b8m_lc_K4.log
+b8m_scan_multi	2026-12-18 11:05:00	2026-12-18 11:05:37	37s	exit 0	$P $S/b8m_scan.py 4 73.89,70,66,62,58 --rA=2e-6 --rW=2e-6 --log=$OUT/b8m_scan_K4_box_multi.log
+b8m_h8_d0_0	2026-12-18 11:05:37	2026-12-18 11:05:38	1s	exit 0	$P $S/b8m_h8.py 4 73.89 --log=$S/b8m_scan_K4_box.log --rA=2e-6 --rW=2e-6
+b8m_atoms_centre	2026-12-18 11:05:38	2026-12-18 11:05:38	0s	exit 0	$P $S/b8m_atoms.py 4 0 0
+b5_data	2026-12-18 11:05:38	2026-12-18 11:05:39	1s	exit 0	$P $S/b5_data.py
+b8m_formal_M3	2026-12-18 11:05:39	2026-12-18 11:05:39	0s	exit 0	$P $S/b8m_formal.py 3 4 --check
+queue /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/qC.txt done 2026-12-18 11:05:39
+b8m_lc_liprep	2026-12-18 11:05:32	2026-12-18 11:08:31	179s	exit 0	$P $S/b8m_lc_liprep.py --out=$OUT/liprep
+queue /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/qD.txt done 2026-12-18 11:08:31

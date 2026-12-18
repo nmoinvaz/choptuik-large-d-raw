@@ -1,0 +1,12 @@
+b5_label	$P $S/b5_label.py --json=$OUT/b5_label.json
+b5_bounds	$P $S/b5_bounds.py --kappa=0.3 --Z=0.0085 --json=$OUT/b5_bounds_k0.3_Z0.0085.json
+b5_jump_d0_0	$P $S/b5_jump.py --json=$OUT/b5_jump.json
+b5_jump_d0_1e7	$P $S/b5_jump.py --h8log=b8m_h8_K4_L73.89_d0_1e7.log --json=$OUT/b5_jump_d0_1e7.json
+b7_ift	$P $S/b7_ift.py --adj=b7_adjoint.json --jump=b5_jump_d0_1e7.json --json=$OUT/b7_ift.json
+b8m_lc_lipcheck	$P $S/b8m_lc.py --lipcheck=$S/b8m_lc_lip.json
+b8m_lcj	$P $S/b8m_lcj.py --log=$S/b8m_lc_K4.log --json=$OUT/b8m_lcj.json
+b8m_model	$P $S/b8m_model.py
+b8m_formal_M1	$P $S/b8m_formal.py 1 4 --check
+b8m_identities	$P $S/b8m_identities.py
+b5_system	$P $S/b5_system.py
+b5_formulas	$P $S/b5_formulas.py

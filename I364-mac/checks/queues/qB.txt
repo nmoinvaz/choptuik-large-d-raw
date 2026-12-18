@@ -1,0 +1,6 @@
+b8m_scan_box	$P $S/b8m_scan.py 4 73.89 --rA=2e-6 --rW=2e-6 --log=$OUT/b8m_scan_K4_box.log
+b8m_scan_d0_1e7	$P $S/b8m_scan.py 4 73.89 --d0=1e7 --rA=2e-6 --rW=2e-6 --log=$OUT/b8m_scan_K4_d0_1e7.log
+b8m_h8_d0_1e7	$P $S/b8m_h8.py 4 73.89 --log=$OUT/b8m_scan_K4_d0_1e7.log --d0=1e7
+b8m_lc	$P $S/b8m_lc.py 4 73.89 --rA=2e-6 --rW=2e-6 --log=$OUT/b8m_lc_K4.log
+b7_adjoint	$P $S/b7_adjoint.py adjoint --box=b7_box.json --out=$OUT/b7_adjoint.json
+b7_ift_ownadj	$P $S/b7_ift.py --adj=$OUT/b7_adjoint.json --jump=b5_jump_d0_1e7.json --json=$OUT/b7_ift_ownadj.json

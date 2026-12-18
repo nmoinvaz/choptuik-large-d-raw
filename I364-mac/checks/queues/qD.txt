@@ -1,0 +1,5 @@
+b8m_lc_lip	$P $S/b8m_lc.py 4 73.89 --rA=2e-6 --rW=2e-6 --lip --lipout=$OUT/b8m_lc_lip.json --log=$OUT/b8m_lc_K4_lip.log
+b5_label_check	$P $S/b5_label.py check
+b5_bounds_check	$P $S/b5_bounds.py check
+b8m_lc_numcheck	$P $S/b8m_lc_numcheck.py 1000 --log=$S/b8m_lc_K4.log
+b8m_lc_liprep	$P $S/b8m_lc_liprep.py --out=$OUT/liprep

@@ -1,0 +1,8 @@
+b7_box	$P $S/b7_adjoint.py box --hr=1.1e-8 --hi=1e-8 --out=$OUT/b7_box.json
+b7_adjoint_ownbox	$P $S/b7_adjoint.py adjoint --box=$OUT/b7_box.json --out=$OUT/b7_adjoint_ownbox.json
+b7_ift_ownbox	$P $S/b7_ift.py --adj=$OUT/b7_adjoint_ownbox.json --jump=b5_jump_d0_1e7.json --json=$OUT/b7_ift_ownbox.json
+b8m_scan_multi	$P $S/b8m_scan.py 4 73.89,70,66,62,58 --rA=2e-6 --rW=2e-6 --log=$OUT/b8m_scan_K4_box_multi.log
+b8m_h8_d0_0	$P $S/b8m_h8.py 4 73.89 --log=$S/b8m_scan_K4_box.log --rA=2e-6 --rW=2e-6
+b8m_atoms_centre	$P $S/b8m_atoms.py 4 0 0
+b5_data	$P $S/b5_data.py
+b8m_formal_M3	$P $S/b8m_formal.py 3 4 --check
