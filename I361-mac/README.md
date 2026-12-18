@@ -1,0 +1,16 @@
+# I361-mac: route 3 tuned-input test at orders 9 and 11, and the nu dependence of C2 and the envelope X-bar
+
+Machine: MacBook Air (Apple M5, 10 cores, 32 GB, macOS 27.0.1), python-flint 0.9.0, mpmath 1.3.0, Python 3.14 (venv-314),
+runs at nice 10, at most 2 processes at once.
+
+Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/361
+
+Script: solver/proof/route3_tuned.py of the branch wip/i361-tuned (notes/P6_route3.md section 10.7).
+
+Files (logs are stdout with the exit code appended):
+
+- `baseline/tuned_K7_J800_serial.log`: route3_tuned.py 7 800 at main 7d84d81c (before #361), serial amp_flint.Amp.
+- `planted.log`, `planted_mutate_nonu.log`: route3_tuned.py --planted (PASS, exit 0) and its control --mutate=nonu
+  (FAIL, exit 1).
+- `k7/`: route3_tuned.py 7 800 on AmpPar (with --out JSON), its --mutate=demix control, and the --serial reference.
+- `k9/`: the K = 9 pilot, route3_tuned.py 9 800 (with --out JSON; .time is /usr/bin/time -l), and its demix control.
