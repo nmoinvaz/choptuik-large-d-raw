@@ -31,3 +31,7 @@ All runs from `solver/proof`, inputs `data/A_M2_box_M5_1e-10.json` and `data/A_M
 - `controls/`: the new script on the M = 5 controls, each exit 1: lin2 (h = 1e-11, `data/A_M2_box_M5_1e-11_mut_lin2.json`)
   222351054065.79645; w0 23804.401904935214 and chart 24864.48130895776 (boxes `I1158-win2/long-regen/new/*/keep__S__*.json`).
   The w0 and chart logs are the branch's `logs/A_M2_d2mid_M5_1e-10_mut_{w0,chart}.log`.
+- `other_boxes/`: the old script (Accelerate) and the new one on M = 3's h = 1e-8 box (`data/A_M2_box_M3_1e-8.json`,
+  `A_M2_fd_M3.json`) and M = 5's h = 1e-11 box, exit 0 each. M = 3: 0.052924568551521924 both. M = 5 h = 1e-11:
+  0.01180971847400895 new (d2check's 1.18e-2 in proof/A_M2.md), 0.008382721201695878 old (the 0.0084 that
+  proof/A_M2_review.md quotes). The new script's logs of both boxes are byte for byte the same with OpenBLAS.
