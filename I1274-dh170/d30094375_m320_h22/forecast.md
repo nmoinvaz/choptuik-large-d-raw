@@ -56,3 +56,24 @@ The main run started 09:53:35 UTC (units `i1274w47`, watcher `i1274w47w`). The g
 
 Gate passed: both Newton steps end below 1e-26 (watcher quiet, units active). Peak so far 2.27 GB (cgroup MemoryPeak, VmHWM 2.25 GB), 90,610 CPU-s, 4 threads, nice 10, B's job ran beside for 4 h 53 min of the first two steps.
 Pause (t5 m469, SIGSTOP of pid 3200191 about 16:05 UTC for about 6 min, to time a benchmark): step 2's 11,579 s equals step 1's 11,586 s, and the pid was in state S (not T) at 16:05:45 and 16:20:35, so no stop of 6 min fell inside Newton step 2. Whether a stop came after step 2 or not at all is not visible in the log; the factor's wall will be read with that in mind.
+
+## Scored: the end (run 09:53:35 to 06:07:22 UTC, exit 0; log times)
+
+| row | forecast (range) | got | score |
+|---|---|---|---|
+| factor seconds, 4 threads | 52,000 (45,000 to 62,000) | 48,681 (W43: 48,559, +0.25%) | hit; the factor ran alone (B ended 14:49 UTC, before it began), so it cost what W43's did |
+| pivots smallest / largest | 2.5e-5 / 4e3 (1e-5 to 6e-5 / 1e3 to 8e3) | 2.32e-5 / 7.67e3 | hit, hit |
+| iterations to tol 1e-15 | 3 (3 to 4) | 3 (step 1 took 5 evaluations, 2 and 3 took 4) | hit |
+| seconds per iteration | 280, 225, 225 (200 to 340) | 268.6, 209.5, 210.0 | hit |
+| lam | 9.0124 (9.0122 to 9.0126) | 9.0124448306177456637 (sigma 9.01244 was 5.36e-7 relative below it; at W43 the fit was 1.1e-7 off, so this fit is 4.9 times worse) | hit |
+| gamma = 1/lam | 0.110958 (0.110955 to 0.110960) | 0.11095768338051023301 | hit |
+| max abs M(lam)x / max abs x | 3e-28 (1e-29 to 1e-22) | 5.627e-26 (190 times the point: sigma was 4.8e-6 from lam, not within 1e-6) | hit |
+| lam(after) - lam(before Newton) | magnitude 3e-25 (1e-27 to 1e-20) | +1.006e-22 (gamma -1.238e-24) | hit |
+| max resident set | 3.1 GB (3.0 to 3.8) | 3.078 GB (kbytes 3,077,892; W43 3.080) | hit |
+| total wall | 76,000 s (68,000 to 92,000) | 72,827 s (20 h 13 min 47 s; W43 71,236) | hit |
+| exit code | 0, P 0.9 | 0 | hit |
+| end of the run | about 07:00 UTC 18 Dec (04:50 to 11:30) | 06:07 UTC | hit |
+| cpu | | user 284,232.5 s + system 24.6 s = 390% of the wall | |
+
+Pass (t5): the control fires (3.614e-4, above 1e-10), the stored check is 1.516e-22 (at most 1e-14), both Newton steps end below 1e-26 (5.767e-28 and 6.456e-29), the iterations reach 1e-15 within the 16-step cap (3 iterations, correction 8.337e-20 at step 3). All four hold.
+Pause (t5 m469 and a second one, m472): the pid was in state S at every look (16:05:45, 16:20:35, 16:21, 16:39 UTC); the factor's 48,681 s is 122 s over W43's, and a 6 min stop would be 360 s, so no stop is visible in the times. Misses in the whole forecast: the stored check, step 1's dDelta and step 2's |F| (scored above); everything in this table is in range.

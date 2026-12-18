@@ -20,3 +20,9 @@ Order 2 of the same message (#413, step 5 on x86-64) runs beside this job on one
 Checks, each `--tilt --check_only --sigma 0`: `plain`, `stored` (`--plan stored`), `control` (`--mutate=chart --plan stored`), then `rule.py`. Main run: `--tilt --storage block --plan stored --sigma 9.01244
 --threads 4 --tol 1e-15 --max_it 16 --newton 2 --compare --save d30094375_m320_h22_newton.npz`.
 Report: at the Newton gate and at the end.
+
+## Result (2026-12-18 06:08 UTC)
+
+lam 9.0124448306177456637, gamma 0.11095768338051023301 (D 3.0094375, M 320, 22 nodes, sigma 9.01244, 4 threads, 3 iterations, correction 8.337e-20, residual 5.627e-26, wall 72,827 s, cpu 390%, peak 3.078 GB, exit 0).
+lam(after Newton) - lam(before) +1.006e-22 (gamma -1.238e-24). Newton: |F| 1.516e-22 to 5.767e-28 to 6.456e-29, 11,586 and 11,579 s. Factor 48,681 s, pivots 2.32e-5 to 7.67e3.
+The state `d30094375_m320_h22_newton.npz` is kept here. Forecast scored in forecast.md.
