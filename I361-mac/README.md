@@ -16,4 +16,7 @@ Files (logs are stdout with the exit code appended):
 - `k9/`: `pilot_*` is the K = 9 pilot (code 02ed106f; .time is /usr/bin/time -l), `tuned_K9_J800.*` the same run on
   code 63895299 (late envelope added), and its --mutate=demix control.
 - `k11/`: route3_tuned.py 11 800 (legacy fit, code 63895299) with --out JSON and /usr/bin/time, and its demix control.
-- `k9phys/`, `k11phys/`: the reruns with --fit=phys (640 bits), code c325521f or later.
+- `k11/tuned_K11_J800_diag.*`: the legacy K = 11 run again on code 9a2fd612, for the late-ratio diagnostic column.
+- `k9phys/`, `k11phys/`: the reruns with --fit=phys (640 bits), code 9a2fd612; `crashed_*` is the first K = 9 attempt,
+  which stopped on a KeyError for the untuned background (fixed in 9a2fd612).
+- `k11phys_J1600/`: K = 11 with --fit=phys at J = 1600 and its demix control.
