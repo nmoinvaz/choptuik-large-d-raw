@@ -3,7 +3,7 @@
 Machine: dh610 (Fedora 45, i7-12700, 20 threads, 62 GB). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1302
 Approved by Nathan on 2026-12-18. Written on 2026-12-18 before any run of this stage.
 
-Code: main 34bab131 (worktree `~/Source/t5-1302s3`); the walk path (pilot.py, map_start.py, rechart.py, tau_map.py) is
+Code: main 19c03597 (worktree `~/Source/t5-1302s3`; it was 34bab131 when this file was first pushed, and 19c03597 adds only `hp/i1302/walk_s3.py`, before the seed ran any code); the walk path (pilot.py, map_start.py, rechart.py, tau_map.py) is
 unchanged since stage 2's c5231111. Kernel: `~/Source/venv-prab-L` (main 556128db with #1297's head bfc3be1ea, the
 #1301 bench's L arm; its Newton step equals main's bit for bit there, `I1301-dh370/bench/verdict.txt`).
 
