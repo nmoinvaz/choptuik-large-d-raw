@@ -17,3 +17,17 @@ written up in `notes/P7_scope.md` 4.4.
 
 The logs name commits of the branch `wip/i366-levers` before one commit title was reworded. The trees are the same:
 d12834c6 is 2eb0c8f8 and 46d0e518 is b0275b89 after the reword; 2f713cd2 is unchanged.
+
+## arc_scan: B8 in arc mode (2026-12-18)
+
+`b8m_scan.py 4 ... --outer=arc --rA=2e-6 --rW=2e-6` from solver/proof (main 4bc8d4db plus the record fix, committed
+after as "proof: let b8m_scan.py record runs made with --outer"), python-flint 0.9.0. `PLAN.md` holds the reading,
+written before the runs. `try1/` holds the first attempt, which crashed before any record (the key outer was passed
+twice).
+
+- `ctl_full_7389.*`, `ctl_full_58.*`: the controls, full mode at 73.89 (closes) and 58 (fails), as stored.
+- `arc_K4.*`: the registered grid. B8 closes in arc mode from ln n0 = 14 up and fails from 13 down, every time on the
+  c lower bound. Verdict HIGHER (the prediction was 11.63).
+- `arc_K4_fine.*`: 13.25, 13.5, 13.75, added after the registered runs. All three fail, so the threshold lies in
+  (13.75, 14].
+- `run.log`: each command's exit code and time.
