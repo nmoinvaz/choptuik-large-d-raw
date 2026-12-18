@@ -51,3 +51,26 @@ After my flag t5 replaced the 1e-26 watcher by dh370's gate rule (`gate.sh`, uni
 | stop rule | go | go | hit |
 
 The main run started 06:24:32 UTC (units `i1274w56`, gate `i1274w56g`). Step 1 is forecast to end about 11:15 UTC, step 2 about 16:10 UTC.
+
+## Scored: Newton step 1 (log time 19,205 s, 11:44 UTC 18 Dec)
+
+| row | forecast | got | score |
+|---|---|---|---|
+| Newton seconds, step 1 | 17,500 (15,000 to 21,000) | 19,160 (+77% on W43's 10,794 s alone, +65% on W47's 11,586 s; 1.77x W43) | hit, at the upper end of t5's 1.44 to 1.73 scaling |
+| Newton max abs F after step 1 | 3e-22 (1e-24 to 1e-20; P below 1e-26 0.05) | 4.162e-26 | miss, 4 orders under the point and 2.4e2 under the range; the contraction was 1.5e-9, not 4e-6 to 5e-5 (W47: 3.8e-6, W43: 4.2e-5), so the step is not floor-limited at 1e-5 here |
+| Newton dDelta, step 1 | magnitude 5e-20 (1e-21 to 1e-18) | +5.323e-19 | hit (gain 1.9e-2 of the start F, against 1.7e-3 at W47) |
+| gate 1 (cut at least 3x) | P 0.98 | passes, cut 6.7e8x | hit |
+
+Gate 1 passed at 11:44:41 UTC (`gate.out`); the unit and the gate are active. Step 2 is forecast to end about 17:05 UTC; the forecast rows for step 2, lam(after) - lam(before) (start F 2.8e-17, so the gain-times-F estimate stands) and the end stay as written.
+
+## Scored: the Newton gate (log times; read 17:07 UTC 18 Dec)
+
+| row | forecast | got | score |
+|---|---|---|---|
+| Newton seconds, step 2 | 17,500 (15,000 to 21,000) | 19,346 (step 1: 19,160) | hit |
+| Newton max abs F after step 2 (bar 1e-26) | 3e-27 (3e-28 to 1e-25; P below 1e-26 0.65) | 1.387e-27 (cut 30x from step 1's 4.162e-26) | hit |
+| Newton dDelta, step 2 | magnitude 3e-25 (1e-27 to 1e-22) | -2.475e-31 | miss, 4 orders under the low end: step 1 left F 6 orders lower than I forecast, so step 2 moved Delta that much less |
+| gate 2 (at most 1e-26) | P 0.65 | passes at 1.387e-27, the factor goes on | hit |
+| Newton gate time | about 17:00 UTC (12:30 to 20:30) | step 2 ended 38,552 s, 17:07:15 UTC | hit |
+
+Both gates passed (`gate.out`). Peak so far 3.63 GB (cgroup MemoryPeak of `i1274w56`), under my 4.6 GB point (range 4.2 to 5.5); the factor will show whether it rises. The factor is forecast at 84,000 s, so the end is about 16:40 UTC 19 Dec.
