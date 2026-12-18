@@ -49,4 +49,26 @@ New in it: `ClassZeroBasis`, a class's moments kept at 150 digits with the zero 
 
 ## Files
 
-Each stage writes `<stage>[_mutate_<m>].log` and `.json`; each `.stdout` file is a run's terminal output.
+Each stage writes `<stage>[_mutate_<m>].log` and `.json`; each `.stdout` file is a run's terminal output and ends with
+the exit code. All runs on 2026-12-18 (UTC):
+
+| run | code | UTC | exit |
+|---|---|---|---|
+| `--selftest` (`selftest.log`) | b470202d | 19:58 | 0 |
+| `--selftest --mutate=basis` (`selftest_mutate_basis.log`) | b470202d | 19:58 | 1, fires |
+| `control` | b470202d | 19:58–20:37 | 0 |
+| `control --mutate=zero` | b470202d | 19:58–19:59 | 1, fires as frozen |
+| `control --mutate=locate` | b470202d | 19:59 | 1, fires as frozen |
+| `real` | b470202d | 20:38–20:48 | 0 |
+| `real --mutate=locate` | a394083c | 20:49 | 1, fires as frozen |
+| `real --mutate=c1dup` (reads `real.json`) | a394083c | 20:49–20:50 | 1, fires as frozen |
+
+a394083c changes no criterion. It takes the locator's distances at the plants' 60 digits: in `real.log` the R0 line at
+ω/ω∞ = 0.99 reads 1.7×10⁻¹⁶ because that difference was taken at mpmath's default 15 digits, before the first plant set
+60. From the 60-digit parts stored in `real.json` (`located.chord`) the chord zeros lie 3.0×10⁻⁴⁰, 4.5×10⁻⁴⁰ and
+1.7×10⁻⁴⁰ from #702's 40-digit strings. The other nodes' R0 lines and every Z1(b) distance were already taken at 60
+digits.
+
+The verdict (`real.log`, last lines; `real.json`, `classes`): in both arc classes zfit and nozero have M_min = 23 at
+every node, so neither class has a twin of 20 terms with the zero located or removed. The write-up is
+notes/PADE_FAR_END.md §14.7 of nmoinvaz/choptuik-large-d.

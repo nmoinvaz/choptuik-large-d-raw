@@ -1,0 +1,18 @@
+run 2026-12-18 19:59 UTC, mutate locate
+Z1(a) arc wf 0.99: arcjump plant with its zero at 7.3624+0.0798j (M 6, fit 1.1e-04) in its own basis: chi 3.1e-37 (pass <= 1e-30) OK
+Z1(b) arc wf 0.99: located zero (7.35935 + 0.0778000000000001j) (from x_ref), off the plant's by 3.6e-03 (pass <= 0.0001), l2 at 20 terms e^16.59; starts agree to None BAD (2s)
+Z1(a) arc wf 1.0: arcjump plant with its zero at 7.4030+0.0020j (M 6, fit 1.2e-04) in its own basis: chi 6.2e-37 (pass <= 1e-30) OK
+Z1(b) arc wf 1.0: located zero (7.4 + 0.0j) (from x_ref), off the plant's by 3.6e-03 (pass <= 0.0001), l2 at 20 terms e^16.53; starts agree to None BAD (3s)
+Z1(a) arc wf 1.01: arcjump plant with its zero at 7.4424-0.0762j (M 6, fit 1.4e-04) in its own basis: chi 1.5e-36 (pass <= 1e-30) OK
+Z1(b) arc wf 1.01: located zero (7.43935 - 0.0782000000000001j) (from x_ref), off the plant's by 3.6e-03 (pass <= 0.0001), l2 at 20 terms e^16.87; starts agree to None BAD (2s)
+arc: Z1(a) True, Z1(b) False, C0 False -> the real stage may run in this class: False
+Z1(a) smooth wf 0.99: arc plant with its zero at 7.3624+0.0798j (M 6, fit 4.1e-05) in its own basis: chi 7.7e-37 (pass <= 1e-30) OK
+Z1(b) smooth wf 0.99: located zero (7.35935 + 0.0778000000000001j) (from x_ref), off the plant's by 3.6e-03 (pass <= 0.0001), l2 at 20 terms e^16.60; starts agree to None BAD (1s)
+Z1(a) smooth wf 1.0: arc plant with its zero at 7.4030+0.0020j (M 6, fit 3.6e-05) in its own basis: chi 1.9e-37 (pass <= 1e-30) OK
+Z1(b) smooth wf 1.0: located zero (7.4 + 0.0j) (from x_ref), off the plant's by 3.6e-03 (pass <= 0.0001), l2 at 20 terms e^16.54; starts agree to None BAD (1s)
+Z1(a) smooth wf 1.01: arc plant with its zero at 7.4424-0.0762j (M 6, fit 3.2e-05) in its own basis: chi 3.3e-37 (pass <= 1e-30) OK
+Z1(b) smooth wf 1.01: located zero (7.43935 - 0.0782000000000001j) (from x_ref), off the plant's by 3.6e-03 (pass <= 0.0001), l2 at 20 terms e^16.87; starts agree to None BAD (1s)
+smooth: Z1(a) True, Z1(b) False, C0 False -> the real stage may run in this class: False
+mutation locate: fired as frozen: True (must)
+gate per class: {'arc': False, 'smooth': False}
+exit 1

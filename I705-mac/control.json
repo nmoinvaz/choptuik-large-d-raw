@@ -1,0 +1,751 @@
+{
+ "frozen": {
+  "classes": "judged: arc, the stepped arc of pade_farend.FarArc (w = 1, 2, 1, 2), and smooth, the same arc with w = 1; both from P0 to kappa_*, ex = beta - 1, exact moments (pade_twin_size.arc_moments), as #684's kstar. Reference: #702's chord class",
+  "variants_judged": "per class and node: zfit, the zero factor at the zero located in that class by l2 at M = 20; nozero, no zero factor",
+  "variants_context": "kstar (the zero at x_ref, #672's twins), zchord (the zero at #702's chord-located zero ZLOC), zpade (the zero at the real series' [11/11] Pade zero nearest x_ref); the judged variants with the errors widened to the strings' rounding (#683); reported, not judged",
+  "locator": "#702's (pade_twin_near.locate, zero branch) in the class's basis: log l2 of the least-squares twin at M = 20 minimised by Nelder-Mead in offsets z = centre + scale (p + iq), scale 0.01, rounds re-centred with scale / 100 until a round gains < 1e-3 or scale < 1e-20; from x_ref and from the target's [11/11] Pade zero, the lower l2 kept",
+  "errors_sizes_C1": "#672's: measured rel_k (floor 1e-30), F = 1; M_min (least squares, chi <= 1), M_lo (l2 <= sqrt(n)), n = 23, M = 6..23; 150 digits checked at 250; C1 amended at M = n, on every scan; if C1 fires on real data the work stops",
+  "Z1": "per class and node, the class's plant (arcjump, arc) with its zero at x_ref + 0.003 + 0.002i, c_m fitted to the real sigma_0..sigma_12: (a) refitted in its own basis at its own M, chi <= 1e-30; (b) the locator in the class, started as for zfit, returns the plant's zero within 1e-4",
+  "C0": "per class and node, the class's plant of each non-located variant (nozero, kstar, zchord, zpade) refitted in the variant's basis at its own M: chi <= 1e-30. zfit: the same at its located zero, in the real stage; a failure there is reported and that class's zfit is not judged",
+  "gate": "a class's real stage runs only if its Z1(a), Z1(b) and every C0 pass at every node",
+  "R0": "the reference, in the real stage: the locator in the chord class returns #702's zfit zero (ZLOC, I702-mac/real.json) within 1e-8 at every node, and the chord zfit and nozero chi at 22 terms are within 1e-6 relative of #702's. If R0 fails, the arc results are reported as a discrepancy and not judged",
+  "C2": "kstar reproduces #672 in each class (M_min = 23, chi at 22 terms within 1e-3 relative of REF672), and zchord reproduces #703's chi at 22 terms at ZLOC within 1e-6 relative (REF703). A failure is a discrepancy, reported",
+  "mutation_control": "--mutate=zero moves the zero of every basis that has one by +0.01: Z1(a) and every C0 with a zero factor must fail, every C0 without one must pass (locators and scans skipped). --mutate=locate makes the locator return its first start, x_ref, unsearched: Z1(b) must fail at every node and class (C0 skipped). Each run exits 1",
+  "mutation_real": "--mutate=c1dup (#672): column n - 1 of the 250-digit bases replaced by column n - 2, on every scan of the real stage, zfit at the zeros located there (real.json): the amended C1 must fire on every scan with M_min = n and pass on every scan with M_min < n. --mutate=locate: R0 with the locator unsearched must fail at every node. Each run exits 1",
+  "fits": "a (variant, class) fits if M_min <= 20 at all three nodes",
+  "verdict": "per class: a short real twin with the zero located exists if zfit fits (with Z1 and its C0 passed); without a zero factor if nozero fits. If neither fits, the class has no twin of 20 terms with the zero located or removed. l2 at 20 terms / sqrt(23) at the located zero is reported: above 1, no 20-term twin has chi <= 1 in that basis",
+  "context": "chi at M = 20..22 and l2 at M = 20 per scan; the located zero against ZLOC and the Pade zero, and the two starts' agreement; Z1's plant in its class's kstar basis (x_ref)"
+ },
+ "mutate": null,
+ "classes": {
+  "arc": {
+   "Z1": {
+    "0.99": {
+     "a": {
+      "chi": 3.0728384500327927e-37,
+      "M_plant": 6,
+      "fit_resid": 0.00010859082496341986,
+      "has_zero": true,
+      "pass": true
+     },
+     "zero_true": [
+      7.36235,
+      0.07980000000000007
+     ],
+     "locator": {
+      "value_str": "(7.36235000000000031858959914640151317313 + 0.07980000000000006714628852979128042181957j)",
+      "log_l2": -40.73043003677974,
+      "start": "pade",
+      "spread": 1.5984811316732965e-27
+     },
+     "dev": 4.630213340466119e-28,
+     "b_pass": true
+    },
+    "1.0": {
+     "a": {
+      "chi": 6.172758575655025e-37,
+      "M_plant": 6,
+      "fit_resid": 0.00012157900637852588,
+      "has_zero": true,
+      "pass": true
+     },
+     "zero_true": [
+      7.4030000000000005,
+      0.002
+     ],
+     "locator": {
+      "value_str": "(7.403000000000000355271367878745906011101 + 0.001999999999999999999999999489088769720499j)",
+      "log_l2": -39.68435923092655,
+      "start": "pade",
+      "spread": 3.1194630500072718e-27
+     },
+     "dev": 1.400690479428149e-27,
+     "b_pass": true
+    },
+    "1.01": {
+     "a": {
+      "chi": 1.453449022143707e-36,
+      "M_plant": 6,
+      "fit_resid": 0.00013565966303871432,
+      "has_zero": true,
+      "pass": true
+     },
+     "zero_true": [
+      7.44235,
+      -0.07620000000000007
+     ],
+     "locator": {
+      "value_str": "(7.442350000000000389643872723726576962362 - 0.07620000000000006785683126541461213101877j)",
+      "log_l2": -39.40446112646193,
+      "start": "pade",
+      "spread": 1.1427737849513411e-27
+     },
+     "dev": 1.3222143768963336e-27,
+     "b_pass": true
+    }
+   },
+   "C0": {
+    "0.99": {
+     "nozero": {
+      "chi": 1.266721896195331e-36,
+      "M_plant": 6,
+      "fit_resid": 0.0002800674290029256,
+      "has_zero": false,
+      "pass": true
+     },
+     "kstar": {
+      "chi": 3.087364751499095e-37,
+      "M_plant": 6,
+      "fit_resid": 0.00010557692256351342,
+      "has_zero": true,
+      "pass": true
+     },
+     "zchord": {
+      "chi": 3.7046453794240693e-37,
+      "M_plant": 6,
+      "fit_resid": 9.663214445975311e-05,
+      "has_zero": true,
+      "pass": true
+     },
+     "zpade": {
+      "chi": 2.815091427476923e-37,
+      "M_plant": 6,
+      "fit_resid": 9.677527777574228e-05,
+      "has_zero": true,
+      "pass": true
+     }
+    },
+    "1.0": {
+     "nozero": {
+      "chi": 3.891031480954103e-37,
+      "M_plant": 6,
+      "fit_resid": 0.00026524007725948215,
+      "has_zero": false,
+      "pass": true
+     },
+     "kstar": {
+      "chi": 6.724720420372496e-37,
+      "M_plant": 6,
+      "fit_resid": 0.0001213126136558179,
+      "has_zero": true,
+      "pass": true
+     },
+     "zchord": {
+      "chi": 5.607506503203099e-37,
+      "M_plant": 6,
+      "fit_resid": 0.0001080884548573182,
+      "has_zero": true,
+      "pass": true
+     },
+     "zpade": {
+      "chi": 5.523291127318514e-37,
+      "M_plant": 6,
+      "fit_resid": 0.00010821991819207804,
+      "has_zero": true,
+      "pass": true
+     }
+    },
+    "1.01": {
+     "nozero": {
+      "chi": 2.50488360185088e-36,
+      "M_plant": 6,
+      "fit_resid": 0.0002502866945645967,
+      "has_zero": false,
+      "pass": true
+     },
+     "kstar": {
+      "chi": 1.2676219407079682e-36,
+      "M_plant": 6,
+      "fit_resid": 0.00013768969415896564,
+      "has_zero": true,
+      "pass": true
+     },
+     "zchord": {
+      "chi": 8.989232176923235e-37,
+      "M_plant": 6,
+      "fit_resid": 0.00012152166615896517,
+      "has_zero": true,
+      "pass": true
+     },
+     "zpade": {
+      "chi": 9.526354693344757e-37,
+      "M_plant": 6,
+      "fit_resid": 0.00012164317554282756,
+      "has_zero": true,
+      "pass": true
+     }
+    }
+   },
+   "context": {
+    "0.99": {
+     "Z1_plant_in_kstar": {
+      "M_min": 23,
+      "M_lo": 23,
+      "C1_pass": true,
+      "precision": [
+       {
+        "M": 22,
+        "chi": 66232.21600014837,
+        "chi_check": 66232.21600014837,
+        "rule": "relative",
+        "rel_diff": 0.0,
+        "pass": true
+       },
+       {
+        "M": 23,
+        "chi": 7.546958517091381e-108,
+        "chi_check": 4.561719346615463e-208,
+        "rule": "interpolant",
+        "rel_diff": 1.654410967367117e+100,
+        "pass": true
+       }
+      ],
+      "chi": {
+       "6": 1.8692375201959296e+16,
+       "7": 1569690242765432.5,
+       "8": 83320444255712.33,
+       "9": 14773484593323.064,
+       "10": 1098927005372.4744,
+       "11": 273757510627.38446,
+       "12": 58465800182.32166,
+       "13": 39541840710.80942,
+       "14": 9689615945.399755,
+       "15": 6538561542.8334875,
+       "16": 2716148397.8115287,
+       "17": 1226042350.7858875,
+       "18": 277173876.8606896,
+       "19": 63690259.019352175,
+       "20": 9153343.205617137,
+       "21": 889255.9838730183,
+       "22": 66232.21600014837,
+       "23": 7.546958517091381e-108
+      },
+      "l2": {
+       "6": 2.3864389251002544e+16,
+       "7": 1819712516891856.0,
+       "8": 117422658114403.1,
+       "9": 18325545964821.13,
+       "10": 1588497025339.8438,
+       "11": 401755191267.7357,
+       "12": 109719286507.46948,
+       "13": 70202045334.31581,
+       "14": 21844783257.883327,
+       "15": 13169832099.348543,
+       "16": 4965187409.485342,
+       "17": 2033831790.3953001,
+       "18": 539148124.9380368,
+       "19": 114217922.14931723,
+       "20": 16092068.716756994,
+       "21": 1473699.270334699,
+       "22": 89504.42001294674,
+       "23": 7.546959550437523e-108
+      }
+     }
+    },
+    "1.0": {
+     "Z1_plant_in_kstar": {
+      "M_min": 23,
+      "M_lo": 23,
+      "C1_pass": true,
+      "precision": [
+       {
+        "M": 22,
+        "chi": 70098.22181914547,
+        "chi_check": 70098.22181914547,
+        "rule": "relative",
+        "rel_diff": 0.0,
+        "pass": true
+       },
+       {
+        "M": 23,
+        "chi": 6.88293846885645e-108,
+        "chi_check": 3.4638424986153197e-208,
+        "rule": "interpolant",
+        "rel_diff": 1.9870818236129162e+100,
+        "pass": true
+       }
+      ],
+      "chi": {
+       "6": 2.143539236576311e+16,
+       "7": 2860606684781089.0,
+       "8": 85119616881631.02,
+       "9": 16074108893795.674,
+       "10": 928781620005.0613,
+       "11": 255038996285.37253,
+       "12": 50493680803.305595,
+       "13": 40845745589.22975,
+       "14": 13003844654.561789,
+       "15": 6077565113.136019,
+       "16": 2615134761.295206,
+       "17": 1136172171.2900743,
+       "18": 245838006.59093478,
+       "19": 67120591.60576616,
+       "20": 8070159.821077464,
+       "21": 940479.1826606741,
+       "22": 70098.22181914547,
+       "23": 6.88293846885645e-108
+      },
+      "l2": {
+       "6": 2.5290166780985804e+16,
+       "7": 3181391341958137.5,
+       "8": 120210895909048.48,
+       "9": 20946786320632.746,
+       "10": 1419239043874.6296,
+       "11": 374197238824.56366,
+       "12": 107665376036.37305,
+       "13": 65817887998.872734,
+       "14": 25218530104.310364,
+       "15": 11740615285.804493,
+       "16": 5482188486.25774,
+       "17": 1786273514.935808,
+       "18": 498696437.6128414,
+       "19": 115252013.43542454,
+       "20": 15139782.017907081,
+       "21": 1559310.4545623132,
+       "22": 92306.27221469273,
+       "23": 6.882939772146564e-108
+      }
+     }
+    },
+    "1.01": {
+     "Z1_plant_in_kstar": {
+      "M_min": 23,
+      "M_lo": 23,
+      "C1_pass": true,
+      "precision": [
+       {
+        "M": 22,
+        "chi": 75743.96429391268,
+        "chi_check": 75743.96429391268,
+        "rule": "relative",
+        "rel_diff": 0.0,
+        "pass": true
+       },
+       {
+        "M": 23,
+        "chi": 3.7013801920774974e-108,
+        "chi_check": 6.903970379207843e-209,
+        "rule": "interpolant",
+        "rel_diff": 5.3612341721868614e+100,
+        "pass": true
+       }
+      ],
+      "chi": {
+       "6": 3.4772301323174372e+16,
+       "7": 3062150482089435.0,
+       "8": 72482195559613.62,
+       "9": 13205047029360.348,
+       "10": 933178204187.5864,
+       "11": 265570139126.13025,
+       "12": 51706178832.24177,
+       "13": 41799403228.6065,
+       "14": 15347724173.982136,
+       "15": 5168888060.064407,
+       "16": 2681201126.434088,
+       "17": 974684315.179648,
+       "18": 292154347.56425565,
+       "19": 50751292.80399077,
+       "20": 12228089.4464644,
+       "21": 1189354.7791576288,
+       "22": 75743.96429391268,
+       "23": 3.7013801920774974e-108
+      },
+      "l2": {
+       "6": 4.23031945682744e+16,
+       "7": 3212887874555048.5,
+       "8": 100168331198290.97,
+       "9": 17498236819781.508,
+       "10": 1484052313735.9343,
+       "11": 404118712698.4102,
+       "12": 120399190809.36725,
+       "13": 62388078093.64186,
+       "14": 30613337716.67789,
+       "15": 11239743487.853096,
+       "16": 5454309433.976824,
+       "17": 1730498388.3270297,
+       "18": 498141522.12021905,
+       "19": 108124114.37237516,
+       "20": 21215644.971176215,
+       "21": 1943494.0268982677,
+       "22": 108911.96172222628,
+       "23": 3.7013804102541675e-108
+      }
+     }
+    }
+   },
+   "verdict": {
+    "Z1_a": true,
+    "Z1_b": true,
+    "C0": true,
+    "gate": true
+   }
+  },
+  "smooth": {
+   "Z1": {
+    "0.99": {
+     "a": {
+      "chi": 7.72649448842344e-37,
+      "M_plant": 6,
+      "fit_resid": 4.099328067031403e-05,
+      "has_zero": true,
+      "pass": true
+     },
+     "zero_true": [
+      7.36235,
+      0.07980000000000007
+     ],
+     "locator": {
+      "value_str": "(7.362350000000000318589599146438939137427 + 0.07980000000000006714628852990464210504041j)",
+      "log_l2": -40.51135105196666,
+      "start": "pade",
+      "spread": 1.54202617952668e-27
+     },
+     "dev": 5.751903154425135e-28,
+     "b_pass": true
+    },
+    "1.0": {
+     "a": {
+      "chi": 1.88538137481852e-37,
+      "M_plant": 6,
+      "fit_resid": 3.592257140639879e-05,
+      "has_zero": true,
+      "pass": true
+     },
+     "zero_true": [
+      7.4030000000000005,
+      0.002
+     ],
+     "locator": {
+      "value_str": "(7.403000000000000355271367880691815155806 + 0.002000000000000000000000001574696898300167j)",
+      "log_l2": -39.48693884929184,
+      "start": "pade",
+      "spread": 1.1858434915241397e-27
+     },
+     "dev": 1.7004345707702903e-27,
+     "b_pass": true
+    },
+    "1.01": {
+     "a": {
+      "chi": 3.2870568970767775e-37,
+      "M_plant": 6,
+      "fit_resid": 3.2255922808774235e-05,
+      "has_zero": true,
+      "pass": true
+     },
+     "zero_true": [
+      7.44235,
+      -0.07620000000000007
+     ],
+     "locator": {
+      "value_str": "(7.44235000000000038964387272130993045682 - 0.07620000000000006785683126483303330333372j)",
+      "log_l2": -39.52875006291452,
+      "start": "pade",
+      "spread": 2.718876867162253e-27
+     },
+     "dev": 1.1636379990121603e-27,
+     "b_pass": true
+    }
+   },
+   "C0": {
+    "0.99": {
+     "nozero": {
+      "chi": 1.8220756331326876e-36,
+      "M_plant": 6,
+      "fit_resid": 0.00017070982608648544,
+      "has_zero": false,
+      "pass": true
+     },
+     "kstar": {
+      "chi": 8.528426356112268e-37,
+      "M_plant": 6,
+      "fit_resid": 2.078550268520461e-05,
+      "has_zero": true,
+      "pass": true
+     },
+     "zchord": {
+      "chi": 9.45111655260789e-37,
+      "M_plant": 6,
+      "fit_resid": 4.683028654609123e-05,
+      "has_zero": true,
+      "pass": true
+     },
+     "zpade": {
+      "chi": 9.892621250580743e-37,
+      "M_plant": 6,
+      "fit_resid": 4.680927385716675e-05,
+      "has_zero": true,
+      "pass": true
+     }
+    },
+    "1.0": {
+     "nozero": {
+      "chi": 6.7275819904065435e-37,
+      "M_plant": 6,
+      "fit_resid": 0.00015401866833575543,
+      "has_zero": false,
+      "pass": true
+     },
+     "kstar": {
+      "chi": 2.766666752168166e-37,
+      "M_plant": 6,
+      "fit_resid": 1.3227915124489256e-05,
+      "has_zero": true,
+      "pass": true
+     },
+     "zchord": {
+      "chi": 2.70300796935974e-37,
+      "M_plant": 6,
+      "fit_resid": 4.2522226933188784e-05,
+      "has_zero": true,
+      "pass": true
+     },
+     "zpade": {
+      "chi": 4.167299750647449e-37,
+      "M_plant": 6,
+      "fit_resid": 4.2463833157783585e-05,
+      "has_zero": true,
+      "pass": true
+     }
+    },
+    "1.01": {
+     "nozero": {
+      "chi": 1.4197932079563592e-36,
+      "M_plant": 6,
+      "fit_resid": 0.00013996592284321534,
+      "has_zero": false,
+      "pass": true
+     },
+     "kstar": {
+      "chi": 4.101275615436619e-37,
+      "M_plant": 6,
+      "fit_resid": 1.4135012636586862e-05,
+      "has_zero": true,
+      "pass": true
+     },
+     "zchord": {
+      "chi": 5.2732407600997025e-37,
+      "M_plant": 6,
+      "fit_resid": 3.227219699327461e-05,
+      "has_zero": true,
+      "pass": true
+     },
+     "zpade": {
+      "chi": 6.715046693066956e-37,
+      "M_plant": 6,
+      "fit_resid": 3.2188068252649725e-05,
+      "has_zero": true,
+      "pass": true
+     }
+    }
+   },
+   "context": {
+    "0.99": {
+     "Z1_plant_in_kstar": {
+      "M_min": 23,
+      "M_lo": 23,
+      "C1_pass": true,
+      "precision": [
+       {
+        "M": 22,
+        "chi": 67312.43305349119,
+        "chi_check": 67312.43305349119,
+        "rule": "relative",
+        "rel_diff": 0.0,
+        "pass": true
+       },
+       {
+        "M": 23,
+        "chi": 2.164327484520024e-108,
+        "chi_check": 4.753084122373077e-208,
+        "rule": "interpolant",
+        "rel_diff": 4.553522363158677e+99,
+        "pass": true
+       }
+      ],
+      "chi": {
+       "6": 1.878244279509663e+16,
+       "7": 1589538997115631.0,
+       "8": 84448255251346.3,
+       "9": 14987407444280.207,
+       "10": 1098008760515.0641,
+       "11": 275948405357.23083,
+       "12": 56685567461.84016,
+       "13": 39605285168.85117,
+       "14": 9644412822.481735,
+       "15": 6512825730.95404,
+       "16": 2708393022.3497643,
+       "17": 1233150393.4945958,
+       "18": 279581338.9499383,
+       "19": 64535913.740882225,
+       "20": 9159264.824102439,
+       "21": 897305.4924790723,
+       "22": 67312.43305349119,
+       "23": 2.164327484520024e-108
+      },
+      "l2": {
+       "6": 2.400877448339884e+16,
+       "7": 1842274464924208.2,
+       "8": 118752478198713.38,
+       "9": 18526150636769.066,
+       "10": 1594771729353.5723,
+       "11": 405428902159.96857,
+       "12": 108282909241.26128,
+       "13": 69773162245.6229,
+       "14": 21766154536.906498,
+       "15": 13115454081.157324,
+       "16": 4982061719.069535,
+       "17": 2042828781.1563706,
+       "18": 541298729.4863406,
+       "19": 115709928.8041211,
+       "20": 16127024.386085782,
+       "21": 1488304.561273851,
+       "22": 91097.80158196852,
+       "23": 2.1643311226605235e-108
+      }
+     }
+    },
+    "1.0": {
+     "Z1_plant_in_kstar": {
+      "M_min": 23,
+      "M_lo": 23,
+      "C1_pass": true,
+      "precision": [
+       {
+        "M": 22,
+        "chi": 71186.73434825608,
+        "chi_check": 71186.73434825608,
+        "rule": "relative",
+        "rel_diff": 0.0,
+        "pass": true
+       },
+       {
+        "M": 23,
+        "chi": 4.472899009755213e-108,
+        "chi_check": 1.518953448498435e-208,
+        "rule": "interpolant",
+        "rel_diff": 2.944724220598668e+100,
+        "pass": true
+       }
+      ],
+      "chi": {
+       "6": 2.158815453527526e+16,
+       "7": 2903072246037372.5,
+       "8": 85697922305555.22,
+       "9": 16343220710239.146,
+       "10": 928303968077.294,
+       "11": 257228682862.48767,
+       "12": 48971473896.545685,
+       "13": 40546250564.4313,
+       "14": 13078445252.138258,
+       "15": 6027688211.1221285,
+       "16": 2610450904.652427,
+       "17": 1138073047.7765305,
+       "18": 249059660.86700517,
+       "19": 67752959.11059928,
+       "20": 8077019.26873169,
+       "21": 948090.210956732,
+       "22": 71186.73434825608,
+       "23": 4.472899009755213e-108
+      },
+      "l2": {
+       "6": 2.5410220596571076e+16,
+       "7": 3220196210705392.5,
+       "8": 121641486710839.06,
+       "9": 21197863529732.88,
+       "10": 1423677075730.3691,
+       "11": 377541934726.6854,
+       "12": 106753126189.59004,
+       "13": 65154285156.640015,
+       "14": 25230451658.53952,
+       "15": 11680033641.970926,
+       "16": 5513776619.288998,
+       "17": 1789567377.8670514,
+       "18": 502525581.8672059,
+       "19": 116449487.62246563,
+       "20": 15193168.688822027,
+       "21": 1573991.8728297383,
+       "22": 93769.11706380277,
+       "23": 4.4729028460484836e-108
+      }
+     }
+    },
+    "1.01": {
+     "Z1_plant_in_kstar": {
+      "M_min": 23,
+      "M_lo": 23,
+      "C1_pass": true,
+      "precision": [
+       {
+        "M": 22,
+        "chi": 76833.71437901066,
+        "chi_check": 76833.71437901066,
+        "rule": "relative",
+        "rel_diff": 0.0,
+        "pass": true
+       },
+       {
+        "M": 23,
+        "chi": 3.3511034627431647e-108,
+        "chi_check": 7.0002312716609975e-208,
+        "rule": "interpolant",
+        "rel_diff": 4.787132499906711e+99,
+        "pass": true
+       }
+      ],
+      "chi": {
+       "6": 3.486136642425115e+16,
+       "7": 3090907496966382.5,
+       "8": 73105080308786.12,
+       "9": 13413679569931.623,
+       "10": 929047797219.4171,
+       "11": 268320736206.8198,
+       "12": 51933904900.94197,
+       "13": 41074418521.46221,
+       "14": 15238918036.845556,
+       "15": 5174577163.909197,
+       "16": 2683824149.3240047,
+       "17": 978131228.7604866,
+       "18": 294069050.1624419,
+       "19": 51231513.33673729,
+       "20": 12295538.485837653,
+       "21": 1199270.2195576802,
+       "22": 76833.71437901066,
+       "23": 3.3511034627431647e-108
+      },
+      "l2": {
+       "6": 4.244232888252698e+16,
+       "7": 3240275495694533.5,
+       "8": 101536458885379.45,
+       "9": 17689782366816.594,
+       "10": 1484459005373.3147,
+       "11": 407792473058.19666,
+       "12": 120158232448.57372,
+       "13": 61546628477.68635,
+       "14": 30607610415.35521,
+       "15": 11217875815.108055,
+       "16": 5456729809.064505,
+       "17": 1739577751.836549,
+       "18": 499646850.0727319,
+       "19": 109661438.28907776,
+       "20": 21289709.34550636,
+       "21": 1958793.899492876,
+       "22": 110404.35039018292,
+       "23": 3.351106591826122e-108
+      }
+     }
+    }
+   },
+   "verdict": {
+    "Z1_a": true,
+    "Z1_b": true,
+    "C0": true,
+    "gate": true
+   }
+  }
+ },
+ "mutation_fired_as_frozen": null,
+ "gate": {
+  "arc": true,
+  "smooth": true
+ }
+}

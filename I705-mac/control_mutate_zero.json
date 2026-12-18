@@ -1,0 +1,311 @@
+{
+ "frozen": {
+  "classes": "judged: arc, the stepped arc of pade_farend.FarArc (w = 1, 2, 1, 2), and smooth, the same arc with w = 1; both from P0 to kappa_*, ex = beta - 1, exact moments (pade_twin_size.arc_moments), as #684's kstar. Reference: #702's chord class",
+  "variants_judged": "per class and node: zfit, the zero factor at the zero located in that class by l2 at M = 20; nozero, no zero factor",
+  "variants_context": "kstar (the zero at x_ref, #672's twins), zchord (the zero at #702's chord-located zero ZLOC), zpade (the zero at the real series' [11/11] Pade zero nearest x_ref); the judged variants with the errors widened to the strings' rounding (#683); reported, not judged",
+  "locator": "#702's (pade_twin_near.locate, zero branch) in the class's basis: log l2 of the least-squares twin at M = 20 minimised by Nelder-Mead in offsets z = centre + scale (p + iq), scale 0.01, rounds re-centred with scale / 100 until a round gains < 1e-3 or scale < 1e-20; from x_ref and from the target's [11/11] Pade zero, the lower l2 kept",
+  "errors_sizes_C1": "#672's: measured rel_k (floor 1e-30), F = 1; M_min (least squares, chi <= 1), M_lo (l2 <= sqrt(n)), n = 23, M = 6..23; 150 digits checked at 250; C1 amended at M = n, on every scan; if C1 fires on real data the work stops",
+  "Z1": "per class and node, the class's plant (arcjump, arc) with its zero at x_ref + 0.003 + 0.002i, c_m fitted to the real sigma_0..sigma_12: (a) refitted in its own basis at its own M, chi <= 1e-30; (b) the locator in the class, started as for zfit, returns the plant's zero within 1e-4",
+  "C0": "per class and node, the class's plant of each non-located variant (nozero, kstar, zchord, zpade) refitted in the variant's basis at its own M: chi <= 1e-30. zfit: the same at its located zero, in the real stage; a failure there is reported and that class's zfit is not judged",
+  "gate": "a class's real stage runs only if its Z1(a), Z1(b) and every C0 pass at every node",
+  "R0": "the reference, in the real stage: the locator in the chord class returns #702's zfit zero (ZLOC, I702-mac/real.json) within 1e-8 at every node, and the chord zfit and nozero chi at 22 terms are within 1e-6 relative of #702's. If R0 fails, the arc results are reported as a discrepancy and not judged",
+  "C2": "kstar reproduces #672 in each class (M_min = 23, chi at 22 terms within 1e-3 relative of REF672), and zchord reproduces #703's chi at 22 terms at ZLOC within 1e-6 relative (REF703). A failure is a discrepancy, reported",
+  "mutation_control": "--mutate=zero moves the zero of every basis that has one by +0.01: Z1(a) and every C0 with a zero factor must fail, every C0 without one must pass (locators and scans skipped). --mutate=locate makes the locator return its first start, x_ref, unsearched: Z1(b) must fail at every node and class (C0 skipped). Each run exits 1",
+  "mutation_real": "--mutate=c1dup (#672): column n - 1 of the 250-digit bases replaced by column n - 2, on every scan of the real stage, zfit at the zeros located there (real.json): the amended C1 must fire on every scan with M_min = n and pass on every scan with M_min < n. --mutate=locate: R0 with the locator unsearched must fail at every node. Each run exits 1",
+  "fits": "a (variant, class) fits if M_min <= 20 at all three nodes",
+  "verdict": "per class: a short real twin with the zero located exists if zfit fits (with Z1 and its C0 passed); without a zero factor if nozero fits. If neither fits, the class has no twin of 20 terms with the zero located or removed. l2 at 20 terms / sqrt(23) at the located zero is reported: above 1, no 20-term twin has chi <= 1 in that basis",
+  "context": "chi at M = 20..22 and l2 at M = 20 per scan; the located zero against ZLOC and the Pade zero, and the two starts' agreement; Z1's plant in its class's kstar basis (x_ref)"
+ },
+ "mutate": "zero",
+ "classes": {
+  "arc": {
+   "Z1": {
+    "0.99": {
+     "a": {
+      "chi": 5.1217956741028504e+16,
+      "M_plant": 6,
+      "fit_resid": 0.00010859082496341986,
+      "has_zero": true,
+      "pass": false
+     },
+     "zero_true": [
+      7.36235,
+      0.07980000000000007
+     ]
+    },
+    "1.0": {
+     "a": {
+      "chi": 5.8731241845262424e+16,
+      "M_plant": 6,
+      "fit_resid": 0.00012157900637852588,
+      "has_zero": true,
+      "pass": false
+     },
+     "zero_true": [
+      7.4030000000000005,
+      0.002
+     ]
+    },
+    "1.01": {
+     "a": {
+      "chi": 9.528084119905323e+16,
+      "M_plant": 6,
+      "fit_resid": 0.00013565966303871432,
+      "has_zero": true,
+      "pass": false
+     },
+     "zero_true": [
+      7.44235,
+      -0.07620000000000007
+     ]
+    }
+   },
+   "C0": {
+    "0.99": {
+     "nozero": {
+      "chi": 1.266721896195331e-36,
+      "M_plant": 6,
+      "fit_resid": 0.0002800674290029256,
+      "has_zero": false,
+      "pass": true
+     },
+     "kstar": {
+      "chi": 5.159249819558634e+16,
+      "M_plant": 6,
+      "fit_resid": 0.00010557692256351342,
+      "has_zero": true,
+      "pass": false
+     },
+     "zchord": {
+      "chi": 5.238211418933421e+16,
+      "M_plant": 6,
+      "fit_resid": 9.663214445975311e-05,
+      "has_zero": true,
+      "pass": false
+     },
+     "zpade": {
+      "chi": 5.238273396120285e+16,
+      "M_plant": 6,
+      "fit_resid": 9.677527777574228e-05,
+      "has_zero": true,
+      "pass": false
+     }
+    },
+    "1.0": {
+     "nozero": {
+      "chi": 3.891031480954103e-37,
+      "M_plant": 6,
+      "fit_resid": 0.00026524007725948215,
+      "has_zero": false,
+      "pass": true
+     },
+     "kstar": {
+      "chi": 5.915711899236245e+16,
+      "M_plant": 6,
+      "fit_resid": 0.0001213126136558179,
+      "has_zero": true,
+      "pass": false
+     },
+     "zchord": {
+      "chi": 5.9952173820335496e+16,
+      "M_plant": 6,
+      "fit_resid": 0.0001080884548573182,
+      "has_zero": true,
+      "pass": false
+     },
+     "zpade": {
+      "chi": 5.9952048588598296e+16,
+      "M_plant": 6,
+      "fit_resid": 0.00010821991819207804,
+      "has_zero": true,
+      "pass": false
+     }
+    },
+    "1.01": {
+     "nozero": {
+      "chi": 2.50488360185088e-36,
+      "M_plant": 6,
+      "fit_resid": 0.0002502866945645967,
+      "has_zero": false,
+      "pass": true
+     },
+     "kstar": {
+      "chi": 9.596316152705032e+16,
+      "M_plant": 6,
+      "fit_resid": 0.00013768969415896564,
+      "has_zero": true,
+      "pass": false
+     },
+     "zchord": {
+      "chi": 9.703216824482746e+16,
+      "M_plant": 6,
+      "fit_resid": 0.00012152166615896517,
+      "has_zero": true,
+      "pass": false
+     },
+     "zpade": {
+      "chi": 9.703042874497776e+16,
+      "M_plant": 6,
+      "fit_resid": 0.00012164317554282756,
+      "has_zero": true,
+      "pass": false
+     }
+    }
+   },
+   "context": {},
+   "verdict": {
+    "Z1_a": false,
+    "Z1_b": false,
+    "C0": false,
+    "gate": false
+   }
+  },
+  "smooth": {
+   "Z1": {
+    "0.99": {
+     "a": {
+      "chi": 5.145752977061994e+16,
+      "M_plant": 6,
+      "fit_resid": 4.099328067031403e-05,
+      "has_zero": true,
+      "pass": false
+     },
+     "zero_true": [
+      7.36235,
+      0.07980000000000007
+     ]
+    },
+    "1.0": {
+     "a": {
+      "chi": 5.914094583522037e+16,
+      "M_plant": 6,
+      "fit_resid": 3.592257140639879e-05,
+      "has_zero": true,
+      "pass": false
+     },
+     "zero_true": [
+      7.4030000000000005,
+      0.002
+     ]
+    },
+    "1.01": {
+     "a": {
+      "chi": 9.55093909634168e+16,
+      "M_plant": 6,
+      "fit_resid": 3.2255922808774235e-05,
+      "has_zero": true,
+      "pass": false
+     },
+     "zero_true": [
+      7.44235,
+      -0.07620000000000007
+     ]
+    }
+   },
+   "C0": {
+    "0.99": {
+     "nozero": {
+      "chi": 1.8220756331326876e-36,
+      "M_plant": 6,
+      "fit_resid": 0.00017070982608648544,
+      "has_zero": false,
+      "pass": true
+     },
+     "kstar": {
+      "chi": 5.183751946003182e+16,
+      "M_plant": 6,
+      "fit_resid": 2.078550268520461e-05,
+      "has_zero": true,
+      "pass": false
+     },
+     "zchord": {
+      "chi": 5.263784599594094e+16,
+      "M_plant": 6,
+      "fit_resid": 4.683028654609123e-05,
+      "has_zero": true,
+      "pass": false
+     },
+     "zpade": {
+      "chi": 5.2638480139669256e+16,
+      "M_plant": 6,
+      "fit_resid": 4.680927385716675e-05,
+      "has_zero": true,
+      "pass": false
+     }
+    },
+    "1.0": {
+     "nozero": {
+      "chi": 6.7275819904065435e-37,
+      "M_plant": 6,
+      "fit_resid": 0.00015401866833575543,
+      "has_zero": false,
+      "pass": true
+     },
+     "kstar": {
+      "chi": 5.957419268103964e+16,
+      "M_plant": 6,
+      "fit_resid": 1.3227915124489256e-05,
+      "has_zero": true,
+      "pass": false
+     },
+     "zchord": {
+      "chi": 6.03824785426797e+16,
+      "M_plant": 6,
+      "fit_resid": 4.2522226933188784e-05,
+      "has_zero": true,
+      "pass": false
+     },
+     "zpade": {
+      "chi": 6.03823541727385e+16,
+      "M_plant": 6,
+      "fit_resid": 4.2463833157783585e-05,
+      "has_zero": true,
+      "pass": false
+     }
+    },
+    "1.01": {
+     "nozero": {
+      "chi": 1.4197932079563592e-36,
+      "M_plant": 6,
+      "fit_resid": 0.00013996592284321534,
+      "has_zero": false,
+      "pass": true
+     },
+     "kstar": {
+      "chi": 9.620089829844594e+16,
+      "M_plant": 6,
+      "fit_resid": 1.4135012636586862e-05,
+      "has_zero": true,
+      "pass": false
+     },
+     "zchord": {
+      "chi": 9.728468244421618e+16,
+      "M_plant": 6,
+      "fit_resid": 3.227219699327461e-05,
+      "has_zero": true,
+      "pass": false
+     },
+     "zpade": {
+      "chi": 9.72829176888987e+16,
+      "M_plant": 6,
+      "fit_resid": 3.2188068252649725e-05,
+      "has_zero": true,
+      "pass": false
+     }
+    }
+   },
+   "context": {},
+   "verdict": {
+    "Z1_a": false,
+    "Z1_b": false,
+    "C0": false,
+    "gate": false
+   }
+  }
+ },
+ "mutation_fired_as_frozen": true,
+ "gate": {
+  "arc": false,
+  "smooth": false
+ }
+}
