@@ -95,3 +95,63 @@ results are reported. The registered tolerance is not changed.
 ## Files
 
 Results are added below this line after the criteria's commit.
+
+## Results (2026-12-18 21:22–21:27 UTC, after the criteria's commits 35de5442c, 9973cc774 and 3bd893ccd)
+
+Code: choptuik-large-d branch `wip/i1201-blind` at 90089f43, two commits on main a69777e5: `solver/lowd_law/blind_bars.py` (new),
+and `hp/i1153/series_at.py`, which now prints each D in full. Every number below is in the file named beside it.
+
+Commands, from the checkout root, each under `nice -n 10 /Users/nathan/venv-314/bin/python`, with `IN` holding the
+three inputs (git show of the blobs above), `O` this folder and `FITS` `I1201-sprite2/R4/added`:
+
+```
+solver/lowd_law/build_table.py --sprite $IN/delta_table.csv --series $IN/series_D3.0475_M512_N12.npz \
+    --pred $IN/pilot_predictions.csv --tilted hp/data/delta_tilted_lowD.csv --mode added|sprite [--mutate series] --out ...
+solver/lowd_law/blind_check.py --fits $FITS --table $O/tables/delta_table_added.csv --dmax 3.0112 [--mutate shift] --out ...
+solver/lowd_law/blind_bars.py $O/blind/blind.json $O/blind/blind_shift.json --fits $FITS \
+    --tilted hp/data/delta_tilted_lowD.csv --out $O/blind/bars.json --md $O/blind/bars.md
+solver/lowd_law/blind_bars.py ... --mutate spread|sign|pred|beta      # and blind.json given as the shift
+```
+
+### Verdict: pass (A1 and A2), with every check and control as registered
+
+| check | result | file |
+|---|---|---|
+| T1 table | `build_table.py --mode added` failed on main a69777e5 (KeyError 3.00884375): `series_at.py` printed D with `%g`, 6 digits. With the fix it exits 0: 138 rows, 103 below; 69 at D ≤ 3.0112 | `tables/build_added_main_a69777e5.log`, `tables/build_added.log` |
+| T1 sprite mode | byte for byte the report's `delta_table.csv` (cmp exit 0) | `tables/build_sprite.log` |
+| T1 against I1201-sprite2 | 60 of 66 rows at D ≥ 3.01125 equal in every field; 6 differ and 3 are new (below) | `tables/T1_summary.txt`, `tables/T1_diff_vs_sprite2.txt` |
+| T2 | `--mutate series` exits 1 | `tables/build_mutate_series.log` |
+| T3 | 4 stored values at D 3.01 (F, P, Q, L), worst 4.4e-16: PASS | `blind/bars.txt` |
+| T4a | 0 of the 69 rows in the fits' table (31 below rows, lowest D 3.01125): PASS | `blind/T4a.txt` |
+| T4b | 0 rows in main at 780432ea; the rows entered main from 2026-12-11 09:10:33 UTC (D 3.011, 6bca7a59) to 2026-12-17 12:18:22 UTC (77332426) | `blind/bars.json` (entry_commit, entry_time) |
+| A1 | 0 misses in 69 rows; largest \|diff\|/spread 0.039: PASS | `blind/bars.txt` |
+| A2 | diff < 0 at 69 of 69 (bar 67): PASS | `blind/bars.txt` |
+| C1 | `blind_check.py --mutate shift` exit 0 (it checks nothing); max \|diff/σ_C\| 97.15 → 106.9: PASS | `blind/blind_shift.txt`, `blind/bars.txt` |
+| C2 | `--mutate spread` exit 1 (A1 FAIL, 69 misses), `sign` exit 1 (A2 FAIL), `pred` exit 1 (T3 FAIL), `beta` exit 1 (e320 reproduction MISS, 16–20 %), unshifted JSON as the shift exit 1 (C1 FAIL) | `controls/` |
+| e320 reproduction | W56 max rel 4.9e-7, D 3.008 2.9e-7, `%.6g` strings equal: PASS | `blind/bars.txt` |
+
+The T1 differences at D ≥ 3.01125 do not touch the stored fits. D 3.01125, 3.0115 and 3.012 are now horizon-node
+re-solves, which move Δ by +2.84e-8, +5.8e-9 and −1.1e-10 from the half-node rows. D 3.0155, 3.016 and 3.017 now
+have M 384 rows. D 3.0193, 3.0202 and 3.0211 are new, at M 384 only.
+
+### Readings (numerical evidence; no bar)
+
+- **F's primary difference** (C, window 0.05) runs from −2.42e-6 at D 3.011 to −2.29e-5 at 3.00884375. The spread
+  over fit choices is 2.70e-4 to 5.92e-4, 26 to 111 times |diff|, so A1 is a weak bar at these D.
+- **Every stored F fit is low at every row.** The measured Δ lies above all six F predictions at all 69 rows. The
+  closest, R 0.05, is low by 7.7e-8 to 3.2e-6 (`blind/extra_summary.txt`).
+- In σ_C units F's diff is −0.40 to −2.23, and in σ_S units −0.004 to −0.022.
+- **The other families**, at C 0.05: P −3.6e-4 to −1.0e-3 (58 to 97 σ_C), Q −6.2e-5 to −2.5e-4 (10 to 24 σ_C), L
+  −1.9e-6 to −1.4e-5 (0.31 to 1.39 σ_C). Their largest |diff| over their own spread is 0.180 (P), 0.124 (Q) and
+  0.145 (L).
+- **The rows' M error.** F2's e320 is 3.0e-6 at D 3.011 and 9.7e-6 at 3.00884375. It is below the spread at all 69
+  rows (flag "M ≥ bar" at 0 of 69), and it is 0.42 to 1.24 times |diff|. The M-corrected difference diff + e320 runs
+  from −1.32e-5 to +5.8e-7, and is positive at the 8 rows at D ≥ 3.01075.
+- **At W56** (D 3.00915625) F is 1.73e-5 below the M 320 row and 9.72e-6 below B384's M 384 value (state 5, a stated
+  deviation). F2's e320 there is 8.13e-6, and the measured M 320 → 384 change is −7.60e-6 (`blind/w56_b384.txt`).
+- σ_R is the 1e-10 floor at all 69 rows, as registered, and it is not an error estimate of them: F2 reads their M
+  error as 3e-6 to 1e-5, and the chart change at D 3.01125 alone is 2.8e-8.
+- **Fits.** No fit is made here except F2's, whose Gauss-Newton solves are `la.lstsq` (`hp/i1153/m_wall.py`). The
+  stored fits are evaluated by `part2.predict` and not refit.
+
+`blind/bars.md` has the full table of the 69 rows.

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/wt_main/solver/lowd_law/build_table.py", line 143, in <module>
+    main()
+    ~~~~^^
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/wt_main/solver/lowd_law/build_table.py", line 128, in main
+    rows = [dict(r) for r in sp] + below_rows(tilt, ser, only={D for D in tilt if D not in have})
+                                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/wt_main/solver/lowd_law/build_table.py", line 81, in below_rows
+    diff = abs(d - ser[D])
+                   ~~~^^^
+KeyError: 3.00884375
+exit 1
