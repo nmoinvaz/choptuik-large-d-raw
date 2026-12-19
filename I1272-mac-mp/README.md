@@ -199,7 +199,7 @@ fails with a step of about 1e-18. Two evaluations, about 10 min.
   step of 1.00e-18 and fails (exit 1), as required. So the M = 5 second zero found at 0.12 is the zero of the system
   at 0.2 and 0.3 as well, to 1e-39: the radius test the double-precision solves could not make.
 
-## Step 5: the M = 7 second zero by three pilots (written 2026-12-19 04:10 UTC, before any of them ran)
+## Step 5: the M = 7 second zero by three pilots (written 2026-12-19 04:08 UTC, before any of them ran)
 
 Code: choptuik-large-d main 0d93772a (m7_zero_mp.py with `--M` and `--modes=auto`). Each pilot starts from step 4a's
 last point (`m7/seed_4b.txt`: the M = 5 zero's (A, w) with the M = 7 harmonics tuned at 0.10) and makes one step,
@@ -228,3 +228,21 @@ that passes is run on to the floor; the rest are not run.
 - **Then** `m7_zero_mp.py check --M=7 --zero=<winner>/zero.json --rho=0.2 --xi1=0.3 --mixed --out=<winner>/check.json`:
   PASS iff the full Newton step is at most 1e-20; and `--mutate=shift --tilt=<winner>/check.json`: must exit 1.
 - **No pilot passes:** stop, report why and the next option, and start nothing more.
+
+### Pilot (a): FAIL (04:24 UTC)
+
+`m7/pa/pilot.stdout`, `run.log`, record `m7/pa/zero.json`. Iteration 0 repeated step 4b's evaluation to the printed
+digits (max|g| 8.480e-11, 242 and 197 steps, 277 s) and took the full step: (A, w) by (-3.11e-3, -1.56e-3), B3
+-6.41e-4, C3 +1.00e-3, B5 -5.8e-5, C5 +1.1e-4, B7 -6.0e-6, C7 +1.2e-5. Iteration 1 (669 s, under a load average near
+60 from other jobs; no crawl, the same 242 and 197 steps): max|g| **1.2e-2** (inner 1.2e-2, outer 1.1e-4). The full
+step leaves the linear range as the H step did (1.4e-2): moving (A, w) with B3, C3 does not help.
+
+### Pilot (b), changed before running: the damped point from (a)'s record, no code change
+
+The point 0.1 of the way along (a)'s full step is p_in + 0.1 (p_out - p_in) of (a)'s iteration 0, from its 60-digit
+p_in and p_out (`damp.py m7/pa/zero.json 0 0.1` -> `m7/seed_pb.txt`; with 1 and 0 the script gives p_out and p_in
+string for string). So (b) needs one evaluation, at that point (`m7/pb/`, `--max_iters=1`), and no `full:0.1` mode.
+
+Prediction, revised from (a)'s numbers: FAIL. If max|g| along the step is (1 - lam) 8.5e-11 + lam^2 Q with Q = 1.2e-2
+(from lam = 1), lam = 0.1 gives about 1.2e-4, far above 8.5e-11; a damping that passes would be lam < sqrt(8.5e-11 /
+1.2e-2) = 8e-5, a step too small to use. Run as the task orders, also to measure how max|g| scales with the step.
