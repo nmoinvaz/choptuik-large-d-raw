@@ -439,3 +439,37 @@ log `m7/nest/run8.log`. The rule is the coordinator's, fixed before the run (#12
   its `--mutate=shift --tilt=m7/nest/check.json` control exits 1.
 - **Expected first evaluation (it 5):** max|g| near 490 x (2.9e-4)^2, about 4e-5, mostly in the rows from harmonic 5
   up. 490 is the ratio measured after it 2's full step. No outcome prediction.
+
+### Step 8 result (2026-12-19 06:49 UTC): STALL at it 13; no M = 7 zero
+
+`m7/nest/run8.log`, record `m7/nest/zero.json` (14 iterations; copy `zero_step8.json`), `step8_monitor.txt`,
+`step8_positions.txt`. Started 05:53:00 UTC, stopped by hand at 06:49:34 UTC, a few seconds into it 14's evaluation,
+once `step8.py` reported the stall. Compute 3388 s for nine evaluations (it 5-13). No check was run.
+
+| it | after | step taken | max\|g\| | outer | full step | H5 step | equilibrated cond | A | w/w_inf |
+|---|---|---|---|---|---|---|---|---|---|
+| 5 | full | H5 | 3.27e-4 | 2.8e-6 | 1.69e-6 | 3.0e-9 | 2.4e9 | 3.658587057 | 1.101481369 |
+| 6 | H5 | full | 4.81e-11 | 3.0e-13 | 5.57e-7 | 1.2e-10 | 1.1e16 | 3.658587057 | 1.101481369 |
+| 7 | full | H5 | 9.18e-13 | 8.9e-15 | 3.86e-5 | 1.2e-15 | 1.2e18 | 3.658587614 | 1.101481550 |
+| 8 | H5 | full | 3.47e-19 | 1.2e-19 | 9.66e-3 | 1.4e-27 | 2.9e21 | 3.658587614 | 1.101481550 |
+| 9 | full | H5 | 2.19e-1 | 1.9e-3 | 5.24e-4 | 5.9e-5 | 3.7e6 | 3.668244776 | 1.098808598 |
+| 10 | H5 | H5 | 1.89e-5 | 3.0e-7 | 1.10e-3 | 6.1e-5 | 1.2e10 | 3.668244776 | 1.098808598 |
+| 11 | H5 | full | 1.97e-5 | 1.8e-7 | 2.00e-7 | 5.6e-10 | 5.3e10 | 3.668244776 | 1.098808598 |
+| 12 | full | H5 | 1.12e-10 | 9.8e-13 | 1.01e-5 | 2.2e-11 | 2.0e16 | 3.668244976 | 1.098808509 |
+| 13 | H5 | full (not evaluated) | 7.59e-15 | 2.7e-15 | 2.39e-4 | 7.1e-22 | 5.2e18 | 3.668244976 | 1.098808509 |
+
+- **Stall:** at it 13, the fifth evaluation after an H5 step (6, 8, 10, 11, 13), the best max|g| of the last three
+  is 7.6e-15. The bar was a tenth of the best before them (it 8's 3.47e-19), 3.5e-20. The floor rule never fired: no
+  full step taken was at or below 1e-12.
+- The first evaluation (it 5) had max|g| 3.3e-4, eight times the expected 4e-5.
+- **Conditioning:** at every point tuned by H5 steps (it 6, 8, 13) the equilibrated condition number is 1e16-3e21, and
+  the full step from it jumps: 5.6e-7, then 9.66e-3 from max|g| 3.5e-19, then 2.39e-4. Just after a full step it is
+  2.4e9-2.0e16. The converged zeros settled at 3.7e14 (M = 5 second zero) and 4.4e15 (M = 7 first zero).
+  - At it 8 it is 2.9e21. That is 8e6 times the M = 5 second zero's value and 7e5 times the M = 7 first zero's.
+- **Where the run went:** the two lowest residuals were at (3.6585876, 1.1014816), max|g| 3.5e-19 at it 8, 3.6e-3
+  from the M = 5 second zero; and at (3.6682450, 1.0988085), max|g| 7.6e-15 at it 13, 7.6e-3 from it. The two points
+  are 1.0e-2 apart, both with tiny residuals, and from each Newton proposes a step of 1e-4 to 1e-2. The second point
+  is 1.36e-3 from S1's zero (3.6696, 1.09884). That is an observation, not a result.
+- |F7/F5| at those points: 0.08122 and 0.08192 (0.0812 at the M = 5 zero).
+- **Verdict by #1027's rule:** undecided. No M = 7 second zero converged, so it is not shown to survive at M = 7, and
+  the M 5 -> 7 shift is not known.
