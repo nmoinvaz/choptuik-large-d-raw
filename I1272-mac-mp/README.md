@@ -31,3 +31,25 @@ by 10x over 3 iterations away from the floor, or if steps 2-4 together pass 6 h 
   `--p=2.72357918921174,1.001728403206567,0.149203574911447,0.0147190524902513,0.00840534690576166,0.00147034518159157`
 - Prediction: the run stops at the floor rule with its zero within 1e-12 of the certified zero in both A and
   w/w_inf. PASS iff it does; otherwise the control FAILS and the work stops there.
+
+### Control result (01:50 UTC): PASS
+
+`control/run.log`, `run.stdout`, record `control/zero.json`, `summary.txt` (`python3 summary.py control
+control/zero.json`; with `--mutate`, the certified A moved by 2e-12, it fails: `summary_mutate.txt`). 15 evaluations,
+1301 s. The run stopped at the floor rule (iteration 14: the full step of iteration 13, 3.8e-53, cut max|g| by 0.59).
+Its zero, A = 2.71857918921174241298, w/w_inf = 0.99922840320656778341, lies inside the certified enclosure in both
+(distance 0 against the bar 1e-12); max|g| 5.3e-65, full Newton step 3.8e-53. The full steps, after each H step:
+5.2e-3, 1.0e-4, 8.7e-8, 1.8e-14, 1.6e-27, 3.8e-53. Before the inner conditions were tuned the outer step was wrong
+(iteration 1: +9e-5 in A, away from the zero, with the inner residual at 1.3e-13 and the outer Schur complement at
+3.6e-14 and 5.3e-15).
+
+### Step 3 (`m5/`): the second zero at M = 5
+
+- Seed: (A, w/w_inf) = (3.661721, 1.102855), the bilinear zero of the winding cell of `I1272-mac/m5/gz2f` (A
+  3.660-3.665, w/w_inf 1.1025-1.1050), with B3, C3, B5, C5 the final x of the fixed-(A, w) solve at the cell's nearest
+  corner, (3.660, 1.1025): `I1272-mac/m5/fx/gz2f_g0002.log` (r3 5.5e-3 in hier_nb's units at radius 0.15).
+  `--p=3.661721,1.102855,0.280449787,0.019463919,0.022415682,0.002798224`
+- Pilot: iteration 0 alone (`--max_iters=1`), timed; then the same command with `--resume --max_iters=20`.
+- Prediction: the run stops at the floor rule at a zero in A 3.655-3.670, w/w_inf 1.100-1.1075 (the cell and one
+  neighbour on each side), with |F5/F3| near the grid's 0.081. A zero outside that box, or no floor, is reported as it
+  is.
