@@ -134,3 +134,6 @@ The raw jumps at 0.10 are smaller than at 0.12 by about e^{1/(2 0.12^2) - 1/(2 0
 - Stop: when the H step is below 1e-20 (then resume to step 4b), or 8 iterations, or the arc crawls as above.
 - Prediction: no crawl at 0.10; the H steps converge (each cuts the inner max|g| by more than 10x); |F7/F5| near 0.08.
 - Step 4b: from 4a's last point, `--rho=0.12 --modes=auto`, the system of the M = 5 zero, to the floor; then the check.
+- Step 4a pilot (03:24-03:30 UTC, `m7/tune010/pilot.stdout`): iteration 0 took 345 s (203 ray and 235 arc steps), no
+  crawl. max|g| 2.7e-7 (inner; outer 2.0e-9), H step 4.4e-5 (B7 -4.4e-5, C7 -3.6e-5, B3-C5 at most 5.8e-6). Forecast:
+  3-5 more H steps at about 350 s; resumed with `--resume --max_iters=8`.
