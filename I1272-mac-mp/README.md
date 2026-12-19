@@ -140,7 +140,7 @@ The raw jumps at 0.10 are smaller than at 0.12 by about e^{1/(2 0.12^2) - 1/(2 0
 - Step 4a, iterations 1-3 (`m7/tune010/run_it1-3.stdout`, record `m7/tune010/zero.json`), stopped 03:41 UTC during
   iteration 4: inner max|g| 2.7e-7 -> 2.4e-13 -> 1.1e-11 -> 5.0e-19 with H steps 4.4e-5, 2.6e-4, 2.7e-8, but then an
   H step of 9.5e-4 (C3 +9.5e-4, B3 -7.2e-4). At 0.10 the harmonic-3 block with the higher harmonics eliminated has
-  singular values 1.5e-17 at iteration 3 (2.4e-7 at the unturned seed; `m7_zero_mp.py structure`), next to an outer
+  singular values 1.5e-17 at iteration 3 (2.4e-7 at the untuned seed; `m7_zero_mp.py structure`), next to an outer
   Schur complement of 2e-21: B3, C3 are nearly as weakly held by the inner conditions as (A, w) are, so at a fixed
   (A, w) off the zero the inner solution lies far along that direction. The H step was not taken: step 4b starts from
   iteration 3's point (`m7/seed_4b.txt`), where the inner conditions hold to 5.0e-19 at 0.10.
@@ -154,3 +154,7 @@ The raw jumps at 0.10 are smaller than at 0.12 by about e^{1/(2 0.12^2) - 1/(2 0
   `--resume --max_iters=30`.
 - Prediction and stop rule as in step 4 above. Expected inner max|g| at the start about 5e-19 / 2e-8 = 3e-11 (the M = 5
   run started at 4.8e-9), no crawl.
+- Step 4b pilot (03:42-03:45 UTC, `m7/pilot.stdout`): iteration 0 took 238 s (242 ray and 197 arc steps), no crawl.
+  max|g| 8.5e-11 (inner; outer 1.2e-12), H step 9.6e-4 (the soft harmonic-3 direction again), full step 3.1e-3
+  (outer). Forecast: about as many iterations as the M = 5 run (26) at about 240 s, about 1.7 h; resumed with
+  `--resume --max_iters=30`. Steps 2-4 had used about 2.2 h of compute by then.
