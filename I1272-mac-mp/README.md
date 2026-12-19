@@ -53,3 +53,9 @@ Its zero, A = 2.71857918921174241298, w/w_inf = 0.99922840320656778341, lies ins
 - Prediction: the run stops at the floor rule at a zero in A 3.655-3.670, w/w_inf 1.100-1.1075 (the cell and one
   neighbour on each side), with |F5/F3| near the grid's 0.081. A zero outside that box, or no floor, is reported as it
   is.
+- Pilot (01:51-01:55 UTC, `m5/pilot.stdout`, under `/usr/bin/time -l`): iteration 0 took 226 s (149 ray and 156 arc
+  steps; the control's took 65-122 s with 136 and 136), 58 MB resident. max|g| 4.8e-9 at the seed (outer 4.3e-10,
+  inner 4.8e-9; the control's seed had 3.6e-8), H step 6.1e-4, full step 4.3e-4 (outer) and 1.1e-4 (inner): the
+  same regime as the control's start.
+- Forecast: about as many iterations as the control (15), at about 230 s each: about 1 h, at most 20 iterations (77
+  min). The run resumes from the pilot's record: `--resume --max_iters=20`, same modes.
