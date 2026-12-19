@@ -133,3 +133,12 @@ dense pair's 1.604 s (rep 0), so check 2 reads +26.47% and check 4 -26.38%; chec
 Files: `run_1040.sh` (one run: quiet gate, header, exit line), `runs_base.sh`, `runs_rev.sh`, `runs_rev2.sh` (the
 runs in order), `analyze_1040.py` (the readings above; `analysis_base.txt`, `analysis_rev.txt`), `exits_1040.txt`, one
 log per run, `setup_fail/` (the three runs without mpmath).
+
+## The commits
+
+The runs name the commits they ran: 733c7da8 (main), ec53f2c7 and 88502663 (kept at `wip/i1040-timing-runs` of the
+code repository). The branch `wip/i1040-timing` squashes them: its b0e59169 holds the same `hp/step_timing_check.py`
+as 88502663 (no difference), and 059dd687 adds the notes (notes/HIGH_M.md sections 1.2 and 4).
+
+The build: `build/build1040.sh` made the venv and ran `hp/build.sh` (2026-12-18 23:50:48 to 2026-12-19 00:17:22 UTC,
+exit 0, `build/build1040.log`): hpkernel neon, multidouble's Python package at 40c4a553 (hp/pyproject.toml).
