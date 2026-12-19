@@ -316,3 +316,37 @@ output is unchanged (`h5verify/`: the M = 7 check and one control iteration, com
   --xi1=0.3 --mixed --out=m7/nest/check.json` (PASS iff the full step is at most 1e-20) and its `--mutate=shift
   --tilt=m7/nest/check.json` control, which must exit 1. Then the M 5 -> 7 shift and the verdict by the issue's rule.
 - **If it fails:** stop and report, starting nothing more.
+
+### Step 6 result (2026-12-19 05:36 UTC): FAIL by the pass rule
+
+`m7/nest/run.log`, record `m7/nest/zero.json` (4 iterations). Code 76e8a673 (modes H5 and nest; `h5verify/`: the M = 7
+check prints the same lines as before apart from clock and seconds, its JSON is the same apart from git, command and
+sec, and the M = 5 control's iteration 0 record is identical apart from sec). Started 05:07:30 UTC, stopped by hand at
+05:35:10 UTC after the deciding evaluation (it 3), during it 4's evaluation. Compute 1635 s for the pilot, plus 408 s
+and 243 s for the two checks of the code.
+
+| it | step taken | max\|g\| | outer | from harmonic 5 up | full step | H step | H5 step |
+|---|---|---|---|---|---|---|---|
+| 0 | H5 | 1.205e-2 | 1.06e-4 | 1.20e-2 | 3.15e-6 | 1.67e-6 | 2.36e-7 |
+| 1 | H5 | 6.43e-8 | 4.10e-10 | 6.43e-8 | 6.93e-5 | 8.82e-6 | 1.55e-7 |
+| 2 | full | 1.52e-10 | 1.46e-12 | 1.52e-10 | 7.94e-5 | 5.95e-5 | 1.62e-15 |
+| 3 | (H5, not evaluated) | 3.08e-6 | 2.73e-8 | 3.08e-6 | 4.10e-8 | 1.48e-9 | 4.72e-10 |
+
+- **Pass rule:** max|g| after the full step is 3.08e-6, above 8.5e-11: FAIL. The full steps shrink: (a)'s 3.11e-3, then
+  7.94e-5, then 4.10e-8 proposed at it 3 (PASS for that clause).
+- The H5 steps converge quadratically: 2.36e-7, 1.55e-7, then 1.62e-15. Two of them took every component of g from
+  1.2e-2 to 1.5e-10, the outer ones from 1.1e-4 to 1.5e-12.
+- The full steps contract quadratically when harmonics 5 and 7 are re-tuned between them: |s_next| / |s|^2 is 8.2
+  ((a)'s step to it 2's) and 6.5 (it 2's to it 3's), measured on the largest component, which is A in all three.
+- max|g| after the full step is all in the rows from harmonic 5 up (3.08e-6; outer 2.7e-8), the stiff rows the full
+  step detunes, and the H5 step that re-tunes them is 4.7e-10. The two converged runs on record also had max|g| above
+  8.5e-11 right after a full step: the M = 5 second zero at it 8 (5.1e-10) and it 11 (8.6e-10), and the stored M = 7
+  first zero at it 2 (5.5e-10). The clause tests a number the full step always raises on this system.
+- Prediction made before the run: pass, with the H5 steps taking the residual from harmonic 5 up below 1e-20 in two or
+  three steps. Both were wrong: the pilot failed, and two H5 steps left 1.5e-10 there (the H5 step they then proposed
+  is 1.6e-15, so the residual sits in the stiff rows, whose gain is about 1e5).
+- **Next option, not started:** resume `m7/nest/zero.json` with `--modes=H5,H5,nest --resume --max_iters=20` (its last
+  p_out has it 3's H5 step applied), with the pass rule at the evaluation after the H5 step that follows each full
+  step: max|g| below 8.5e-11 there and each full step below 10 |s_prev|^2. Prediction: it 4 gives max|g| near 1e-15
+  and a full step near 1e-14 (6.5 x (4.1e-8)^2), then full steps near 1e-27 and 1e-54 and the floor after about eight
+  more evaluations (about 50 min at this load), then the check and its shift control.
