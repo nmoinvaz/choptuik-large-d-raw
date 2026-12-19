@@ -68,6 +68,10 @@ the predicted order of 1e-13 and far below its bar.
 | ctl map | 1 | R1, R5 | R5 2.5e5 u_b; the h′ measure on the new grid 2.2e-12, still under its bar |
 | ctl hardcut | 1 | R2 only | h′ measure 3.3e-5 / 3.5e-5; R2's other parts hold (0 bad, FFT, round trip 1.0 ulp) |
 
+The uniform path is unchanged: dh610's U320 resampled to 384 here at b88ceb0e (`uniform_u384.out`, output in a scratch
+folder) gives `I1302-dh610/diag_c/U384s_D3.009156_M384.npz` byte for byte, sha256 56448a779f7aeb7e…, made on Linux by
+25414a4a. Only the numpy FFT's band_tail differs (1.05e-16 here, 1.20e-16 there), as numpy's rounding does.
+
 The uniform grid's premise would have judged these charts the wrong way round: the correct chart has 3.9e-9 of its
 largest harmonic above s-harmonic 80 (`band_tail_info`, against that premise's 1e-12), and the hard-cut one 7.9e-17.
 
