@@ -37,3 +37,24 @@ to 320 against a320w66 (run by hand after the script, the same code and kernel).
 
 (fields: max|d| over each block's largest.) The second reading, Delta of this solve against dh610's a384w66 (x86, from
 map_start), waits for that solve.
+
+## w66r384/planx/: why mm5's and dh610's M' 384 solves at W66 differ in Delta by 5.2e-16
+
+Registered (comment 7859798258): the two M' 384 solves agree in Delta to 1e-20. They differ by 5.18e-16 (mm5 minus
+dh610's `I1302-dh610/stage3/seed/a384w66`). Their records differ in the plan (seg_steps 926 on dh610, made by
+pilot.py at map_start's state, against 848 on mm5, made at the resampled state) and in the chart's h and h' (max
+difference 1.3e-18 and 1.9e-16, `run2.out`). `planx.sh`/`planx2.sh`: one call (--it_max 0) of each converged state, and
+of mm5's with dh610's plan, chart or both swapped into its meta (`x_*.npz`; the first try of the swapped cases failed
+on an import, `run.out`):
+
+| state | plan | chart | |F| |
+|---|---|---|---|
+| a384 (dh610's) | dh610's | dh610's | 3.87e-27 (dh610: 3.87e-27) |
+| r384 (mm5's) | mm5's | mm5's | 5.68e-28 |
+| x_plan | dh610's | mm5's | 5.68e-28 |
+| x_chart | mm5's | dh610's | 1.42e-14 |
+| x_both | dh610's | dh610's | 1.42e-14 |
+
+So the platforms agree, the plan does not matter at this level, and the chart does: the resample's h' (resample_tilted.py)
+and map_start's h' are two computations of the same map's h' that differ in their last digits, and the two solves are
+of two discrete problems.
