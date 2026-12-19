@@ -184,3 +184,12 @@ step 4a 961 s (plus about 25 s), step 4b 864 s (plus about 15 s): about 8565 s, 
 
 **Verdict by the issue's rule: undecided.** The second zero survives at M = 5 (found and converged in multiprecision),
 and |F7/F5| at the M = 5 zero is 0.0812 (bar 0.2), but no M = 7 zero was reached, so the M 5 -> 7 shift is not known.
+
+### The M = 5 second zero on the certificate's system (`m5/check*`), written 03:58 UTC before the runs
+
+The hier_nb M = 5 solves of the second zero failed at xi1 0.2 (|r3| 230), so its place was not tested against the
+radius. `m7_zero_mp.py check --M=5 --zero=m5/zero.json --rho=0.2 --xi1=0.3 --mixed` (outer conditions at 0.3, inner at
+0.2) tests it: PASS iff the full Newton step at the zero is at most 1e-20 in every coordinate, on that system and on
+all conditions at 0.3. Control: the same with `--mutate=shift --tilt=m5/check.json` (A + 1e-18 along the tilt) must
+FAIL. Prediction: PASS, with a full step near the 0.12 run's 1e-59 times the change of conditioning, and the control
+fails with a step of about 1e-18. Two evaluations, about 10 min.
