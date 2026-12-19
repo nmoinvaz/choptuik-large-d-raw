@@ -1,0 +1,96 @@
+== run0_plain.log: 6 calls
+call               after    wall s   cpu s     P     res     jac    fact   solve  wall-e freed s
+rep 0 block        None      1.538    6.05  3.93  0.0405  0.0011  0.0206  0.0035  1.4727
+rep 0 dense        block     1.724    6.46  3.75  0.0393  1.5352  0.1208  0.0286  0.0001
+rep 1 dense        dense     1.758    6.58  3.74  0.0402  1.5688  0.1191  0.0296  0.0001
+rep 1 block        dense     1.660    6.54  3.94  0.0382  0.0011  0.0205  0.0033  1.5964
+rep 2 block        block     1.695    6.69  3.95  0.0366  0.0012  0.0204  0.0033  1.6333
+rep 2 dense        block     1.889    7.01  3.71  0.0413  1.7091  0.1180  0.0203  0.0001
+H1: dense C_d wall s 1.535, 1.569, 1.709; spread +11.3%
+H1: dense C_d CPU s 5.753, 5.872, 6.342; spread +10.3%
+H2: P block 3.93, 3.94, 3.95 (median 3.94); P dense 3.75, 3.74, 3.71 (median 3.74)
+H2: the carry's bias at a fixed speed, median P_d / median P_b - 1: -5.0%
+old check 2, rep 0: block closure +1.3%
+old check 2, rep 1: block closure -6.4%
+old check 2, rep 2: block closure -8.6%
+H3: dense calls after a dense call: wall - entries 0.0001 s (median 0.0001)
+H3: dense calls after a block call: wall - entries 0.0001, 0.0001 s (median 0.0001)
+pairs: R_b / C_d - 1 per rep -4.1%, +1.8%, -4.4%; median -4.1%; sums -2.3%
+  1. PASS: dense closure: the four entries miss at most 0.01% of a dense call (bar 0.5%)
+  2. FAIL: block closure: (entries + C_b - wall) / wall is -6.38%, the median over the block calls (+1.5%, -6.4%, -8.6%; bar 5%); C is 5.88 CPU s
+  3. PASS: the old reading falls short: the block call's second entry is at most 8.15e-04 of C_b (bar 0.1); it misses 99.92% of the Jacobian
+  4. FAIL: the fixed reading: (newton_step's t_jac - C_b) / wall is +6.45%, the median over the block calls (bar 5%); t_fill is step_timing's second entry in every call: True
+  5. PASS: the control can fire: the dense factorization is at least 6.25% of the call (over twice 0.5%)
+  6. FAIL: the loop's reading: (the loop record's t_jac - C) / t_call is +10.62% (bar 5%; t_jac 1.690 s, C 1.499 s, t_fill 0.0012 s, t_call 1.795 s of a 1.795 s call)
+  information: median process CPU seconds, block 6.54, dense 6.58 (-0.6%); the fastest block call's wall less its entries 1.473 s, the smallest dense second entry 1.535 s
+  step_timing_check: FAIL (checks 2, 4, 6)
+== run0_drop.log: 4 calls
+call               after    wall s   cpu s     P     res     jac    fact   solve  wall-e freed s
+rep 0 block        None      1.555    6.12  3.94  0.0410  0.0011  0.0210  0.0034  1.4883
+rep 0 dense        block     1.745    6.55  3.75  0.0378  1.5580  0.1210  0.0286  0.0001
+rep 1 dense        dense     1.786    6.71  3.76  0.0396  1.5970  0.1204  0.0289  0.0001
+rep 1 block        dense     1.688    6.66  3.95  0.0396  0.0012  0.0210  0.0034  1.6231
+H1: dense C_d wall s 1.558, 1.597; spread +2.5%
+H1: dense C_d CPU s 5.848, 6.000; spread +2.6%
+H2: P block 3.94, 3.95 (median 3.94); P dense 3.75, 3.76 (median 3.76)
+H2: the carry's bias at a fixed speed, median P_d / median P_b - 1: -4.7%
+old check 2, rep 0: block closure +1.1%
+old check 2, rep 1: block closure -7.2%
+H3: dense calls after a dense call: wall - entries 0.0001 s (median 0.0001)
+H3: dense calls after a block call: wall - entries 0.0001 s (median 0.0001)
+pairs: R_b / C_d - 1 per rep -4.5%, +1.6%; median -1.4%; sums -1.4%
+  1. FAIL: dense closure: the four entries miss at most 6.93% of a dense call (bar 0.5%)
+  2. PASS: block closure: (entries + C_b - wall) / wall is -4.39%, the median over the block calls (-0.4%, -8.4%; bar 5%); C is 5.92 CPU s
+  3. PASS: the old reading falls short: the block call's second entry is at most 7.77e-04 of C_b (bar 0.1); it misses 99.92% of the Jacobian
+  4. PASS: the fixed reading: (newton_step's t_jac - C_b) / wall is +3.17%, the median over the block calls (bar 5%); t_fill is step_timing's second entry in every call: True
+  5. PASS: the control can fire: the dense factorization is at least 6.74% of the call (over twice 0.5%)
+  6. FAIL: the loop's reading: (the loop record's t_jac - C) / t_call is +9.66% (bar 5%; t_jac 1.680 s, C 1.508 s, t_fill 0.0012 s, t_call 1.784 s of a 1.784 s call)
+  information: median process CPU seconds, block 6.39, dense 6.63 (-3.6%); the fastest block call's wall less its entries 1.488 s, the smallest dense second entry 1.558 s
+  step_timing_check: FAIL (checks 1, 6)
+== run1_reps10.log: 20 calls
+call               after    wall s   cpu s     P     res     jac    fact   solve  wall-e freed s
+rep 0 block        None      1.565    6.16  3.94  0.0403  0.0011  0.0207  0.0034  1.4990
+rep 0 dense        block     1.767    6.64  3.76  0.0394  1.5784  0.1204  0.0286  0.0001
+rep 1 dense        dense     1.795    6.74  3.75  0.0390  1.6070  0.1202  0.0292  0.0001
+rep 1 block        dense     1.717    6.77  3.94  0.0397  0.0012  0.0208  0.0034  1.6516
+rep 2 block        block     1.769    6.96  3.93  0.0418  0.0012  0.0210  0.0034  1.7019
+rep 2 dense        block     1.902    7.19  3.78  0.0424  1.7205  0.1193  0.0202  0.0001
+rep 3 dense        dense     1.908    7.23  3.79  0.0361  1.7300  0.1217  0.0203  0.0001
+rep 3 block        dense     1.811    7.15  3.95  0.0368  0.0012  0.0213  0.0036  1.7477
+rep 4 block        block     1.828    7.23  3.96  0.0388  0.0013  0.0213  0.0037  1.7626
+rep 4 dense        block     1.967    7.46  3.79  0.0414  1.7834  0.1221  0.0204  0.0001
+rep 5 dense        dense     1.974    7.46  3.78  0.0402  1.7889  0.1241  0.0202  0.0001
+rep 5 block        dense     1.863    7.37  3.96  0.0352  0.0013  0.0222  0.0037  1.8010
+rep 6 block        block     1.886    7.44  3.94  0.0431  0.0013  0.0214  0.0036  1.8166
+rep 6 dense        block     2.012    7.62  3.79  0.0413  1.8280  0.1218  0.0204  0.0001
+rep 7 dense        dense     2.011    7.62  3.79  0.0410  1.8261  0.1232  0.0204  0.0001
+rep 7 block        dense     1.897    7.48  3.94  0.0415  0.0013  0.0221  0.0037  1.8280
+rep 8 block        block     1.918    7.56  3.94  0.0452  0.0013  0.0221  0.0037  1.8459
+rep 8 dense        block     2.043    7.74  3.79  0.0448  1.8522  0.1252  0.0203  0.0001
+rep 9 dense        dense     2.031    7.69  3.79  0.0417  1.8465  0.1228  0.0204  0.0001
+rep 9 block        dense     1.925    7.60  3.95  0.0417  0.0013  0.0217  0.0038  1.8565
+H1: dense C_d wall s 1.578, 1.607, 1.720, 1.730, 1.783, 1.789, 1.828, 1.826, 1.852, 1.847; spread +17.3%
+H1: dense C_d CPU s 5.931, 6.034, 6.504, 6.556, 6.764, 6.760, 6.923, 6.919, 7.017, 6.991; spread +18.3%
+H2: P block 3.94, 3.94, 3.93, 3.95, 3.96, 3.96, 3.94, 3.94, 3.94, 3.95 (median 3.94); P dense 3.76, 3.75, 3.78, 3.79, 3.79, 3.78, 3.79, 3.79, 3.79, 3.79 (median 3.79)
+H2: the carry's bias at a fixed speed, median P_d / median P_b - 1: -4.0%
+old check 2, rep 0: block closure +14.0%
+old check 2, rep 1: block closure +3.7%
+old check 2, rep 2: block closure +1.0%
+old check 2, rep 3: block closure -2.0%
+old check 2, rep 4: block closure -2.9%
+old check 2, rep 5: block closure -4.9%
+old check 2, rep 6: block closure -5.4%
+old check 2, rep 7: block closure -6.0%
+old check 2, rep 8: block closure -6.8%
+old check 2, rep 9: block closure -7.5%
+H3: dense calls after a dense call: wall - entries 0.0001, 0.0001, 0.0001, 0.0001, 0.0001 s (median 0.0001)
+H3: dense calls after a block call: wall - entries 0.0001, 0.0001, 0.0001, 0.0001, 0.0001 s (median 0.0001)
+pairs: R_b / C_d - 1 per rep -5.0%, +2.8%, -1.1%, +1.0%, -1.2%, +0.7%, -0.6%, +0.1%, -0.3%, +0.5%; median -0.1%; sums -0.3%
+  1. PASS: dense closure: the four entries miss at most 0.00% of a dense call (bar 0.5%)
+  2. PASS: block closure: (entries + C_b - wall) / wall is -3.86%, the median over the block calls (+14.0%, +3.7%, +1.0%, -2.0%, -2.9%, -4.9%, -5.4%, -6.0%, -6.8%, -7.4%; bar 5%); C is 6.77 CPU s
+  3. PASS: the old reading falls short: the block call's second entry is at most 7.53e-04 of C_b (bar 0.1); it misses 99.92% of the Jacobian
+  4. PASS: the fixed reading: (newton_step's t_jac - C_b) / wall is +3.93%, the median over the block calls (bar 5%); t_fill is step_timing's second entry in every call: True
+  5. PASS: the control can fire: the dense factorization is at least 6.05% of the call (over twice 0.5%)
+  6. FAIL: the loop's reading: (the loop record's t_jac - C) / t_call is +6.83% (bar 5%; t_jac 1.863 s, C 1.728 s, t_fill 0.0012 s, t_call 1.981 s of a 1.981 s call)
+  information: median process CPU seconds, block 7.30, dense 7.46 (-2.2%); the fastest block call's wall less its entries 1.499 s, the smallest dense second entry 1.578 s
+  step_timing_check: FAIL (checks 6)

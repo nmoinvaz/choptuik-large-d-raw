@@ -35,3 +35,51 @@ From the stored logs of `I1040-win2/` (quiet, failed checks 1, 2, 4) and `I1040-
 
 Run 0 is the check unchanged at 733c7da8 (`--reps=3`, then the control `--mutate=drop --reps=2`), run 1 the same
 check at `--reps=10`, whose alternation gives 5 dense calls after a dense call and 5 after a block call.
+
+The venv first lacked mpmath (the driver imports it): those three runs stopped at import (`setup_fail/`); mpmath 1.3.0
+and gmpy2 2.3.2 were installed (numpy 2.5.5), and the runs were made again.
+
+## Runs 0 and 1: the check of 733c7da8, unchanged (2026-12-19 00:21-00:24 UTC)
+
+Each run starts only after CPU use stayed under 10% of the 8 CPUs for 20 s (`run_1040.sh`, `wait-arriba cpu`); 3-5%
+busy before each. Readings by `analyze_1040.py` (its output is `analysis_base.txt`).
+
+| run | command | exit | expected | failing checks |
+|---|---|---|---|---|
+| 0 | `--reps=3 --threads=4` | 1 | 0 | 2, 4, 6 |
+| 0 | `--reps=2 --threads=4 --mutate=drop` | 1 | 1, check 1 | 1, 6 |
+| 1 | `--reps=10 --threads=4` | 1 | 0 | 6 |
+
+- **H1 holds on macm3.** The same columns slowed through the run: run 1's dense second entry went 1.578, 1.607, 1.720,
+  ..., 1.852, 1.847 s (spread +17.3%), and its CPU seconds with it (5.93 to 7.02 CPU s, +18.3%). Each call's ratio of
+  CPU to wall seconds stayed fixed (3.75-3.79 dense, 3.93-3.96 block), so CPU seconds follow the machine's speed (this
+  fanless laptop slows under sustained load) and do not cancel it. The old check's block closure then drifts with the
+  call's place in the run, +14.0% at rep 0 to -7.5% at rep 9, and its median over 3 calls is -6.4% (run 0).
+- **H2 holds.** At a fixed speed the carry is biased by the calls' mean parallelism: P_dense / P_block - 1 = -4.0%
+  (run 1) and -5.0% (run 0); on win2's log -13.1%, on dh610's +2.6%.
+- **H3 does not hold on macm3.** Every dense call left 0.0001 s outside its entries, after a dense call or after a
+  block call alike (5 and 5 in run 1). Freeing a dense LU costs nothing measurable here, so win2's 0.0475 s gap and
+  dh610's 0.0098 s stay unexplained by this test.
+- **Neighbouring calls agree.** A block call's wall less its entries against the dense call of its rep (the call next
+  to it): -5.0%, +2.8%, -1.1%, +1.0%, -1.2%, +0.7%, -0.6%, +0.1%, -0.3%, +0.5% (run 1; median -0.1%, sums -0.3%).
+  The signs alternate with the order block, dense / dense, block, as a slow drift makes the second call of a pair the
+  slower one. Neighbouring calls of one kind differ by at most 1.8% (dense) and 3.0% (block).
+- **Check 6 failed in all three runs** (+10.6%, +9.7%, +6.8%): it compares the loop's step, made at the end of the
+  run, with the CPU-carried median of all dense calls; against the run's last dense call its t_jac is -1.1% (run 0)
+  and +0.9% (run 1) off.
+
+## Hypotheses and predictions for the revised check (written before its runs)
+
+The revised `hp/step_timing_check.py` (branch `wip/i1040-timing` ec53f2c7) compares each block call with the dense
+call next to it in wall seconds, without CPU seconds; makes one untimed block and dense call first; frees the stored
+LU before each timed call by a call of its own (`Solver.set_horizon_alpha(0)`); brackets the loop's step (check 6) by
+two dense calls; adds check 7 (a dense call that frees a dense LU holds that release outside its entries); and judges
+checks 2, 4 and 6 by the bar only where neighbouring calls of one kind differ by at most the bar, else fails them only
+past the bar plus that change and exits 2 for a smaller difference.
+
+Predictions on macm3, 4 threads, quiet as above:
+- `--reps=5`, three runs in a row: exit 0 each; neighbouring calls within 5% (judged); checks 2 and 4 within 2% of 0,
+  check 6 within 2%; check 7 passes with a release under 0.001 s.
+- `--reps=2 --mutate=drop`: exit 1, checks 1 and 7 fail (the dense factorization is 6.0-6.3% of a dense call, the
+  dropped amount), the others pass (check 2 moves by the block factorization's 1.2% of a block call).
+- `--reps=2 --mutate=fill`: exit 1, checks 4 and 6 fail (t_fill is under 0.1% of C), the others pass.

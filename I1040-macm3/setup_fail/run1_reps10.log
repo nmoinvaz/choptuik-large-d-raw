@@ -1,0 +1,20 @@
+# 2026-12-19 00:21:01 UTC hp worktree 733c7da8, python /Users/nathan/Source/venv-1040/bin/python3
+# load before: 1.67 1.98 2.11; Waiting for CPU use below 10% for 20s CPU use is at 7.7%, below 10% for 20s, after 20s at 00:21 UTC gate exit 0 
+# cpu before: CPU     4.8% busy over 1s, 8 CPUs in 8 cores
+# cmd: nice -n 10 python3 step_timing_check.py --reps=10 --threads=4
+Traceback (most recent call last):
+  File "/Users/nathan/Source/t5-1040/hp/step_timing_check.py", line 187, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/t5-1040/hp/step_timing_check.py", line 93, in main
+    drv = load_driver(a.driver)
+  File "/Users/nathan/Source/t5-1040/hp/step_timing_check.py", line 62, in load_driver
+    spec.loader.exec_module(drv)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/nathan/Source/t5-1040/hp/python/hpkernel/driver.py", line 15, in <module>
+    import mpmath as mp
+ModuleNotFoundError: No module named 'mpmath'
+exit 1
+# load after: 1.61 1.97 2.10; cpu CPU     3.5% busy over 1s, 8 CPUs in 8 cores
