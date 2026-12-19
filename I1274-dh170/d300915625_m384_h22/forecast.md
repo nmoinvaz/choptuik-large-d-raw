@@ -74,3 +74,26 @@ Gate 1 passed at 11:44:41 UTC (`gate.out`); the unit and the gate are active. St
 | Newton gate time | about 17:00 UTC (12:30 to 20:30) | step 2 ended 38,552 s, 17:07:15 UTC | hit |
 
 Both gates passed (`gate.out`). Peak so far 3.63 GB (cgroup MemoryPeak of `i1274w56`), under my 4.6 GB point (range 4.2 to 5.5); the factor will show whether it rises. The factor is forecast at 84,000 s, so the end is about 16:40 UTC 19 Dec.
+
+## Scored: the end (run 06:24:32 UTC 18 Dec to 20:21:46 UTC 19 Dec, exit 0; log times)
+
+| row | forecast (range) | got | score |
+|---|---|---|---|
+| factor seconds, 4 threads | 84,000 (65,000 to 105,000) | 95,718 (1.97 times W43's 48,559, against the 1.73 of the cube of M) | hit, in the upper third |
+| pivots smallest / largest | 2e-5 / 1e4 (5e-6 to 8e-5 / 2e3 to 5e4) | 2.46e-5 / 9.01e3 | hit, hit |
+| iterations to tol 1e-15 | 4 (3 to 6) | 4 (step 1 took 6 evaluations, 2 took 5, 3 and 4 took 4) | hit |
+| seconds per iteration | 340, 270, 270 (230 to 450) | 776.1, 444.2, 347.5, 355.3 | step 1 miss (1.7 times the top of the range; 6 evaluations at M 384 and a large first move), the rest hit |
+| lam | 9.0615962 (9.0615960 to 9.0615964) | 9.0617763362642870333 | miss, 1.8e-4 above the top of the range |
+| gamma = 1/lam | 0.11035583 (0.11035581 to 0.11035585) | 0.11035363960574748884 | miss, 2.2e-6 below the bottom of the range |
+| gamma(M 384) - gamma(M 320) magnitude | 3e-10 (1e-14 to 3e-7) | 2.194e-6 (sign negative; 1.988e-5 relative) | miss, 7,300 times the point and 7 times the top of the range: I assumed the M error falls as fast as it did at D 3.15 (5e-10 to 5e-9 between M 96 and M 128); near the wall it does not |
+| max abs M(lam)x / max abs x | 1e-24 (1e-27 to 1e-21) | 6.580e-24 | hit |
+| lam(after) - lam(before Newton) | magnitude 1e-17 (1e-19 to 1e-15) | -2.241e-18 (gamma +2.729e-20) | hit |
+| max resident set | 4.6 GB (4.2 to 5.5) | 4.438 GB (kbytes 4,438,200; 1.44 times W47's 3.078, the M-squared scaling) | hit |
+| total wall | 120,000 s (33 h) (100,000 to 145,000) | 136,634 s (37 h 57 min 14 s) | hit, +13.9% on the point |
+| exit code of the main run | 0 (P 0.6 under the gate rule) | 0 | hit |
+| end of the run | about 15:30 UTC 19 Dec (11:00 to 22:30) | 20:21 UTC 19 Dec | hit |
+| cpu | | user 536,574.5 s + system 27.5 s = 392% of the wall | |
+
+Pass (t5, as for W47): the control fires (1.553e-4, above 1e-10), the stored check is 2.794e-17 (at most 1e-14), step 1 cut max abs F by 6.7e8 (gate 1: at least 3x) and step 2 ended at 1.387e-27 (gate 2: at most 1e-26), the iterations reach 1e-15 within the 16-step cap (4 iterations, correction 3.722e-19). All hold.
+Misses in the whole forecast: step 1's |F| (4.162e-26 against 3e-22), step 2's dDelta (-2.475e-31 against 3e-25), the first iteration's time, and lam, gamma and the M difference. The last three are one miss: the M error of the M 320 reading is 7,300 times what I put.
+Not explained: why the M error is 2.0e-5 relative here. The M 384 state's own checks are clean (stored 2.794e-17 equal to the Mac's; Newton to 1.387e-27; M(lam)x 6.58e-24), so the M 384 reading is a converged solve of its own equations; the difference to M 320 is a property of the two discretizations (and of two different states, each solved on its own plan), not of this run. I did not test it further.

@@ -27,3 +27,10 @@ The first watcher (`watch_newton.sh`, bar 1e-26 on every Newton line, unit `i127
 > good catch, yes. Restart the watcher with dh370's W56 rule (raw I1274-dh370/d300915625_m320_h22/gate.sh): step 1 stops the unit only if it cuts max abs F by less than 3x. Step 2 passes if max abs F after it is at most 1e-26, and the factor goes on. Above 1e-26 after step 2: stop the unit before the factor and report; I decide a restart from the saved state. The AGENTS.md floor rule still applies. Record the change and this message in the README before the restart. Keep the chain running.
 
 Done: `gate.sh` (this folder; dh370's script with this unit, log and paths, and no automatic restart) replaces `watch_newton.sh`; the unit `i1274w56w` is stopped and `gate.sh` runs as `i1274w56g`. The chain unit `i1274w56` is untouched. `watch_newton.sh` stays in the folder as the first rule.
+
+## Result (2026-12-19 20:21 UTC)
+
+lam 9.0617763362642870333, gamma 0.11035363960574748884 (D 3.00915625, M 384, 22 nodes, sigma 9.06159, 4 threads, 4 iterations, correction 3.722e-19, residual 6.580e-24, wall 136,634 s (37 h 57 min 14 s), cpu 392%, peak 4.438 GB, exit 0).
+lam(after Newton) - lam(before) -2.241e-18 (gamma +2.729e-20). Newton: |F| 2.794e-17 to 4.162e-26 to 1.387e-27, 19,160 and 19,346 s. Factor 95,718 s, pivots 2.46e-5 to 9.01e3.
+Against the M 320 reading of F702 (W56, dh370: lam 9.0615961895821004221, gamma 0.1103558334622851535638584): lam +1.801e-4 (+1.988e-5 relative), gamma -2.194e-6 (-1.988e-5 relative). Sigma 9.06159 was 2.06e-5 relative below the M 384 lam, so the first step moved lam by +1.864e-4.
+The state `d300915625_m384_h22_newton.npz` is kept here. Forecast scored in forecast.md.
