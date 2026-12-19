@@ -158,3 +158,29 @@ The raw jumps at 0.10 are smaller than at 0.12 by about e^{1/(2 0.12^2) - 1/(2 0
   max|g| 8.5e-11 (inner; outer 1.2e-12), H step 9.6e-4 (the soft harmonic-3 direction again), full step 3.1e-3
   (outer). Forecast: about as many iterations as the M = 5 run (26) at about 240 s, about 1.7 h; resumed with
   `--resume --max_iters=30`. Steps 2-4 had used about 2.2 h of compute by then.
+
+### Step 4b stopped by the stall rule (03:56 UTC)
+
+`m7/run_it1-3.stdout`, record `m7/zero.json`, `m7/structure_it0-3.txt` (and `m7/tune010/structure_it0-3.txt`).
+
+| it | mode | max\|g\| | inner | outer | H step | full step (outer) | s |
+|---|---|---|---|---|---|---|---|
+| 0 | H | 8.5e-11 | 8.5e-11 | 1.2e-12 | 9.6e-4 | 3.1e-3 | 238 |
+| 1 | H | 1.4e-2 | 1.4e-2 | 1.0e-4 | 1.6e-6 | 5.5e-5 | 198 |
+| 2 | H | 2.0e-7 | 2.0e-7 | 1.5e-9 | 5.1e-7 | 1.5e-5 | 202 |
+| 3 | H | 9.8e-9 | 9.8e-9 | 9.7e-11 | 1.6e-5 | 1.3e-5 | 226 |
+
+The first H step (B3 -7.2e-4, C3 +9.6e-4 at fixed (A, w)) took the inner jumps out of the linear range (1.4e-2). At
+0.12 the harmonic-3 block is 195 in raw units but 8e-10 with harmonics 5 and 7 eliminated (their blocks 2.7e4 and
+8.8e5): eleven orders cancel, so a small residual in harmonics 5 and 7 becomes a large move of B3, C3. The H steps after
+it cut max|g| to 2.0e-7 and 9.8e-9 but grew again (5.1e-7, then 1.6e-5): not the quadratic phase. Over iterations 0-3
+max|g| rose from 8.5e-11 to 9.8e-9, so the stall rule (a cut of 10x over 3 iterations away from the floor) stopped the
+run, and the task with it. At iteration 0 the full step's inner part (B3 -6.4e-4, C3 +1.0e-3) matched the H step, with
+(A, w) moved by (-3.1e-3, -1.6e-3): the move along that direction is real coupling to (A, w), which an H step at fixed
+(A, w) leaves out.
+
+Compute in steps 2-4: control 1301 s, step 3 4823 s (plus about 60 s cut short at the restarts), step 4 pilot 516 s,
+step 4a 961 s (plus about 25 s), step 4b 864 s (plus about 15 s): about 8565 s, 2.4 h.
+
+**Verdict by the issue's rule: undecided.** The second zero survives at M = 5 (found and converged in multiprecision),
+and |F7/F5| at the M = 5 zero is 0.0812 (bar 0.2), but no M = 7 zero was reached, so the M 5 -> 7 shift is not known.
