@@ -252,8 +252,8 @@ Prediction, revised from (a)'s numbers: FAIL. If max|g| along the step is (1 - l
 `m7/pb/pilot.stdout`, `run.log`, record `m7/pb/zero.json`: at the damped point max|g| **1.31e-4** (inner 1.31e-4,
 outer 1.2e-6; 323 s, 242 and 197 steps, no crawl), against 8.5e-11 before the step. Predicted 1.2e-4: max|g| is
 quadratic in the step along (a)'s direction (1.2e-2 at 1, 1.3e-4 at 0.1, ratio 92). So along that direction the
-linear term (8.5e-11 over a step of about 3.5e-3) is outweighed by the quadratic one beyond a step of about 1e-11
-relative, and Newton from step 4a's point is far outside its convergence region at 0.12. At the damped point Newton's
+linear term (8.5e-11 over a step of about 3.5e-3) is outweighed by the quadratic one beyond a step of about 2e-11
+in p, and Newton from step 4a's point is far outside its convergence region at 0.12. At the damped point Newton's
 full step is 6.2e-7 and its H step 5.5e-8: the linearization there points to a nearby point, not to (a)'s target.
 
 ### Pilot (c), prediction revised before running
@@ -262,3 +262,32 @@ Same as written above (`--rho=0.11 --modes=auto --max_iters=2` from `m7/seed_4b.
 step raised max|g| by 45x at 0.10 (step 4a: 2.6e-4, from 2.4e-13 to 1.1e-11, after which the H steps converged) and by
 1.6e8x at 0.12 (step 4b: 9.6e-4). Scaled to one step size and interpolated in the logarithm, 0.11 sits near 1e5x:
 predicted FAIL.
+
+### Pilot (c): FAIL (04:51 UTC). No pilot passes; step 5 stops here.
+
+`m7/pc/pilot.stdout`, `run.log`, record `m7/pc/zero.json`. At 0.11 step 4a's point has max|g| 2.0e-14 (442 s; 224 and
+214 steps), 2.4e-4 of its 8.5e-11 at 0.12, and the H step is the same move (B3 -7.3e-4, C3 +9.5e-4). After it max|g|
+is **3.3e-6** (758 s, no crawl): up by 1.6e8, the same factor as at 0.12 (8.5e-11 -> 1.4e-2). The jumps scale with
+the radius, but the ratio of the step's second-order part to its first-order part does not, so a smaller radius does
+not widen Newton's region here.
+
+| pilot | max\|g\| before | after | factor | verdict |
+|---|---|---|---|---|
+| (a) full step, 0.12 | 8.5e-11 | 1.2e-2 | 1.4e8 | FAIL |
+| (b) 0.1 of that step, 0.12 | 8.5e-11 | 1.3e-4 | 1.5e6 | FAIL |
+| (c) H step, 0.11 | 2.0e-14 | 3.3e-6 | 1.6e8 | FAIL |
+
+Why. Along the step (a)'s and (b)'s g fit (1 - lam) g0 + lam^2 Q component by component (0.01 times (a)'s g is (b)'s
+to 10-20%), with |Q| 1.2e-2 against |g0| 8.5e-11. After a step every component grows, the outer conditions too (1e-4),
+but one Newton step on the harmonics (all of size 1e-6) brought step 4b from 1.4e-2 to 2.0e-7 in every component,
+outer ones included (1.0e-4 to 1.5e-9): the growth comes from harmonics 5 and 7, whose raw blocks (2.7e4, 8.8e5) turn
+the 1e-3 move of B3, C3 into large second-order residuals that leak into the rest. The H steps that hurt are the ones
+that move B3, C3 at fixed (A, w) (9.6e-4 at 4b's iteration 0, 1.6e-5 at its iteration 3).
+
+Next option (not started): a nested step, as hier.py's levels do. After each full step, Newton steps on B5-C7 alone
+(their blocks are well conditioned) until harmonics 5 and 7 are back at the linear level, then the next full step;
+no H step on B3, C3 at fixed (A, w). Pilot: from (a)'s point after its full step (`m7/pa/zero.json`, iteration 0's
+p_out, max|g| 1.2e-2), two or three such B5-C7 steps, then one full step; pass if max|g| falls below 8.5e-11 and the
+full steps shrink. It needs a mode for a Newton step on a subset of the harmonics in m7_zero_mp.py (a few lines).
+
+Compute in step 5: (a) 946 s, (b) 323 s, (c) 1200 s, about 41 min (under load averages of 5-66 from other jobs).
