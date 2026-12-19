@@ -386,3 +386,36 @@ applied) with `--M=7 --rho=0.12 --modes=H5,H5,nest --resume --max_iters=20`, log
   - The zero: A 3.658880268, w/w_inf 1.101371255, |F7/F5| 0.0812. M 5 -> 7 shift (-3.030e-3, -1.603e-3), norm 3.43e-3,
     against the M 3 -> 5 norm 0.1117. The check: PASS with a full step below 1e-40; the control fails at 1e-18.
   - Time: about 7 evaluations to it 10 at 330-530 s each (40-60 min), plus about 15 min for the check and its control.
+
+### Step 7 result (2026-12-19 05:47 UTC): the run rule missed at it 4; the run is stopped
+
+`m7/nest/run7.log`, record `m7/nest/zero.json` (5 iterations; copies `zero_step6.json` before and `zero_step7.json`
+after). Started 05:42:15 UTC, stopped by hand at 05:47:18 UTC, a few seconds into it 5's evaluation, once it 4 missed.
+Compute 297 s.
+
+- **it 4** (after it 3's H5 step): max|g| 2.117e-15 (outer 8.6e-17, harmonic 5 up 2.1e-15), H5 step 9.2e-15. The
+  max|g| clause holds (2.1e-15 against it 1's 6.43e-8, and against it 2's 1.52e-10 too). The step clause misses: the
+  full step is 2.93e-4, with A -2.93e-4 and w/w_inf +1.10e-4, against 10 x (7.94e-5)^2 = 6.3e-8 (`rule7.py`, exit 1,
+  `rule7_after_it4.txt`). nest took the step before the miss could be seen. Its p_out is A 3.658587057, w 1.101481369;
+  that point was not evaluated.
+- **Prediction:** max|g| right (predicted near 1e-15), full step wrong (predicted 4.10e-8, unchanged by the H5 step).
+  The linear model from it 3's Dg cannot change the outer part of the full step: an H5 step only moves B5-C7. So the
+  change from 4.1e-8 to 2.9e-4 comes from Dg itself, which changed over the H5 step of 4.7e-10.
+- **Why:** Dg at it 4 is close to singular.
+  - With rows and columns equilibrated (`cond_by_iter.txt`), its condition number is 1.87e19. Along this record it went
+    7.3e7, 2.8e12, 8.4e15, 3.9e11, then 1.9e19. The two converged zeros settle at 3.7e14 (M = 5 second zero) and 4.4e15
+    (M = 7 first zero), so it 4 is 4000 times worse than either.
+  - In raw units, the smallest singular value went from 3.5e-10 at it 3 to 1.5e-17 at it 4.
+  - The full step's A part is a near-cancellation: rows 0-3 contribute +1.825 to it and rows 4-7 contribute -1.825.
+    The step points along the near-null direction, where Newton's linear model holds only very close to the point.
+- **The step clause on the converged runs** (`step_clause_on_converged_runs.txt`): it misses there too.
+  - M = 5 second zero: at it 3, 7, 13, 15, 16, 18 and 24.
+  - M = 7 first zero: at it 2, 3, 7 and 11. At it 7, in its quadratic phase, the step was 1.24e-20 against 6.3e-21.
+  - Both runs went through erratic full steps at well-tuned points and converged anyway. For example, M = 5 took
+    1.8e-2 at it 7, where max|g| was 1.1e-19, and 7.1e-6 at it 15, after a step of 1.0e-8. Their conditioning swung the
+    same way before settling.
+  - This is evidence on the rule, not a change to it. Under the rule the run stays stopped.
+- **Next option, not started:** resume `m7/nest/zero.json` as it stands (it 4's step is taken) with
+  `--modes=H5,H5,nest --resume --max_iters=20`. Judge it as the converged runs were run: the floor rule plus the stall
+  rule (max|g| at the evaluations after the H5 steps cut 10x within three of them), with the zero rule unchanged. No
+  prediction of the outcome: the first evaluation should show max|g| near 490 x (2.9e-4)^2, about 4e-5.
