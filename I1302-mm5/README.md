@@ -10,3 +10,15 @@ Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1302 (registered in c
 `I1302-mac-rs/rs320w56.out`. Code main 07f42ab7 (`hp/` identical to 733c7da8); kernel `venv-prab-M` (abe5d47e,
 main's bits). Predictions (information, not gates): |dDelta(384, 320)| <= 0.3 x 1.76e-9, and the fields' ratio
 d(384, 320) / d(320, 256) <= 0.3 in p1, p[0] and m[0].
+
+## Result (2026-12-19 03:02 UTC)
+
+- Resample on mm5: every gate passed (`rs384.out`), and the file equals the Mac's rs384w56 byte for byte (sha256
+  1af1ffce...; both machines are arm64 macOS).
+- Smoke: state 0 |F| 5.66e-05 (`smoke/r384.out`).
+- Solve: converged in 46 min, state 2 |F| 1.23e-27 (`r384w56.out`, `r384w56_D3.009156_M384.json`), Delta
+  2.0509519258381013761.
+- `cmp384.out` (a320w56 resampled to 384 against r384w56): Delta's difference 3.177e-11 against 1.762e-9 from 256 to
+  320 (ratio 0.018); fields' d(384, 320) 1.633e-4 (p1), 7.161e-5 (p[0]), 7.578e-5 (m[0]) of each block's largest,
+  against d(320, 256) 1.217e-3, 7.228e-4, 7.072e-4 (`I1302-mac-rs/rs320w56.out`): ratios 0.134, 0.099, 0.107. Both
+  predictions (<= 0.3) held.
