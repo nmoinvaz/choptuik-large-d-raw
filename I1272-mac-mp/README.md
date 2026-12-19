@@ -278,7 +278,7 @@ not widen Newton's region here.
 | (c) H step, 0.11 | 2.0e-14 | 3.3e-6 | 1.6e8 | FAIL |
 
 Why. Along the step (a)'s and (b)'s g fit (1 - lam) g0 + lam^2 Q component by component (0.01 times (a)'s g is (b)'s
-to 10-20%), with |Q| 1.2e-2 against |g0| 8.5e-11. After a step every component grows, the outer conditions too (1e-4),
+to within 25%), with |Q| 1.2e-2 against |g0| 8.5e-11. After a step every component grows, the outer conditions too (1e-4),
 but one Newton step on the harmonics (all of size 1e-6) brought step 4b from 1.4e-2 to 2.0e-7 in every component,
 outer ones included (1.0e-4 to 1.5e-9): the growth comes from harmonics 5 and 7, whose raw blocks (2.7e4, 8.8e5) turn
 the 1e-3 move of B3, C3 into large second-order residuals that leak into the rest. The H steps that hurt are the ones
