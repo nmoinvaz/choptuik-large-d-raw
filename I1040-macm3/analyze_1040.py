@@ -20,7 +20,7 @@ import numpy as np
 
 CALL = re.compile(r"^\s+(rep (\d+) (block|dense)|warm-up (block|dense)|release dense (\d)): wall\s+([\d.]+) s"
                   r"(?:, cpu\s+([\d.]+) s)?; entries \(residual, Jacobian, factorization, solve\) ([\d.]+) ([\d.]+) "
-                  r"([\d.]+) ([\d.]+); wall - entries ([-\d.]+) s(?:; (\w+) LU freed before in ([\d.]+) s)?", re.M)
+                  r"([\d.]+) ([\d.]+); wall - entries ([-\d.]+) s(?:; (\w+) LU freed before in ([\d.]+) (m?s))?", re.M)
 
 
 def spread(v):
@@ -37,7 +37,7 @@ def main():
             kind = m[3] or m[4] or "dense"
             e = [float(m[i]) for i in range(8, 12)]
             q = dict(label=label, rep=int(m[2]) if m[2] else None, kind=kind, prev=m[13] or prev, wall=float(m[6]),
-                     cpu=float(m[7]) if m[7] else None, e=e, R=float(m[12]), rel=float(m[14]) if m[14] else None)
+                     cpu=float(m[7]) if m[7] else None, e=e, R=float(m[12]), rel=(float(m[14]) * (1e-3 if m[15] == "ms" else 1)) if m[14] else None)
             calls.append(q)
             prev = kind
         print(f"== {path}: {len(calls)} calls")
@@ -74,7 +74,7 @@ def main():
         rels = {k: [q["rel"] for q in calls if q["rel"] is not None and q["prev"] == k] for k in ("dense", "block")}
         for k, v in rels.items():
             if v:
-                print(f"H3: release of a {k} LU before a timed call: {', '.join(f'{x:.4f}' for x in v)} s")
+                print(f"H3: release of a {k} LU before a timed call: {', '.join(f'{x * 1e3:.3f}' for x in v)} ms")
         pr = [b["R"] / next(q for q in den if q["rep"] == b["rep"])["e"][1] - 1 for b in blk]
         print(f"pairs: R_b / C_d - 1 per rep {', '.join(f'{v:+.1%}' for v in pr)}; median {np.median(pr):+.1%}; "
               f"sums {sum(b['R'] for b in blk) / sum(cd) - 1:+.1%}")
