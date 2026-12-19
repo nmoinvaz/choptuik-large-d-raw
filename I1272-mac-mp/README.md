@@ -350,3 +350,39 @@ and 243 s for the two checks of the code.
   step: max|g| below 8.5e-11 there and each full step below 10 |s_prev|^2. Prediction: it 4 gives max|g| near 1e-15
   and a full step near 1e-14 (6.5 x (4.1e-8)^2), then full steps near 1e-27 and 1e-54 and the floor after about eight
   more evaluations (about 50 min at this load), then the check and its shift control.
+
+## Step 7: the nested schedule to the floor (written 2026-12-19 05:42 UTC, before the run)
+
+Code: main 25bfcafc (m7_zero_mp.py as of 76e8a673). Resume `m7/nest/zero.json` (its last p_out has it 3's H5 step
+applied) with `--M=7 --rho=0.12 --modes=H5,H5,nest --resume --max_iters=20`, log `m7/nest/run7.log`.
+
+- **Run rule (the coordinator's, fixed before the run):** at the evaluation after the H5 step that follows each full
+  step, max|g| is lower than at the previous such evaluation, and each full step is at most 10 |s_prev|^2. Any miss
+  stops the run. `rule7.py m7/nest/zero.json` checks it after every evaluation (exit 1 at a miss; |s| is the largest
+  component; (a)'s full step, 3.109e-3, counts as the first full step, so the previous such evaluation for it 4 is it 1,
+  6.43e-8; against it 2's 1.52e-10 too, the reading where it is the evaluation the next full step is taken from). Its
+  controls: `rule7.py --selftest` (planted records; the rising-g and the too-large-step ones must miss) and
+  `rule7.py m7/nest/zero.json --mutate` (factor 1: misses at it 2), both seen to fire before the run.
+- **Zero rule:** it counts only if `check --M=7 --zero=m7/nest/zero.json --rho=0.2 --xi1=0.3 --mixed` passes at
+  1e-20 and its `--mutate=shift --tilt=m7/nest/check.json` control exits 1.
+- **Stops:** the floor rule, a miss of the run rule, max_iters 20, or 1.5 h of compute for step 7.
+- **Prediction** (the linear model from it 3's Dg; the quadratic constants measured in step 6):
+  - My step 6 report said it 4's full step would be near 1e-14. That was wrong: an H5 step holds A, w, B3, C3, so it 4's
+    full step is it 3's, 4.10e-8 (the linear model gives 4.098e-8 again), against the bound 6.3e-8.
+  - it 4: max|g| near 1e-15 (rows 0-3 near 3e-16 by the linear model, harmonic 5 up near 1e-15 from the H5 step's
+    quadratic remainder, 6.3e3 x (4.7e-10)^2), full step 4.10e-8 -> full.
+  - Then the full steps near 1.1e-14 (it 6; bound 1.7e-14), 8e-28 (it 8) and then the arithmetic floor at it 10. Between
+    them, the evaluation after each full step has max|g| near 490 |s|^2 in the rows from harmonic 5 up (8e-13 at it 5).
+  - **Expected miss at the floor:** a full step at the floor is set by the evaluation's precision, not by Newton. Here
+    the outer system is near singular (rows 0-3 of 3e-16 give a full step of 4.1e-8), so a residual floor near 1e-60
+    puts the floor step near 1e-52, above 10 x (8e-28)^2 = 6e-54. So the step clause will likely miss at it 10, before
+    the floor rule can fire at it 11.
+  - **What I do then:** I report the miss as the run's stop. If the last full step taken is already below the check's
+    bar of 1e-20, I still run the check and its control, since they decide the zero. If a miss comes with a larger step,
+    I stop without them.
+  - The code's floor check compares max|g| after a full step with the evaluation before it. In this schedule the
+    evaluation before is after an H5 step, so a false floor at it 7 needs max|g| at it 6 below 10 x 6e-26. Predicted:
+    near 1e-22.
+  - The zero: A 3.658880268, w/w_inf 1.101371255, |F7/F5| 0.0812. M 5 -> 7 shift (-3.030e-3, -1.603e-3), norm 3.43e-3,
+    against the M 3 -> 5 norm 0.1117. The check: PASS with a full step below 1e-40; the control fails at 1e-18.
+  - Time: about 7 evaluations to it 10 at 330-530 s each (40-60 min), plus about 15 min for the check and its control.
