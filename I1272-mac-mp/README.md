@@ -193,3 +193,8 @@ radius. `m7_zero_mp.py check --M=5 --zero=m5/zero.json --rho=0.2 --xi1=0.3 --mix
 all conditions at 0.3. Control: the same with `--mutate=shift --tilt=m5/check.json` (A + 1e-18 along the tilt) must
 FAIL. Prediction: PASS, with a full step near the 0.12 run's 1e-59 times the change of conditioning, and the control
 fails with a step of about 1e-18. Two evaluations, about 10 min.
+- Result (04:01 UTC): **PASS**. `m5/check.stdout`, `check.log`, record `m5/check.json`: on the certificate's system
+  max|g| 2.3e-36, full Newton step 9.7e-40 (outer) and 1.6e-40 (inner); all conditions at 0.3: max|g| 4.1e-35, full
+  step 3.2e-46 and 1.3e-46 (217, 104, 35 steps, 116 s). The control (`m5/check_mutate.stdout`, `.log`) returns a full
+  step of 1.00e-18 and fails (exit 1), as required. So the M = 5 second zero found at 0.12 is the zero of the system
+  at 0.2 and 0.3 as well, to 1e-39: the radius test the double-precision solves could not make.
