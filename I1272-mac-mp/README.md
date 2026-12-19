@@ -291,3 +291,28 @@ p_out, max|g| 1.2e-2), two or three such B5-C7 steps, then one full step; pass i
 full steps shrink. It needs a mode for a Newton step on a subset of the harmonics in m7_zero_mp.py (a few lines).
 
 Compute in step 5: (a) 946 s, (b) 323 s, (c) 1200 s, about 41 min (under load averages of 5-66 from other jobs).
+
+## Step 6: the nested step at M = 7 (written 2026-12-19 04:56 UTC, before the pilot ran)
+
+Code: choptuik-large-d main 057e1cf7 plus the new modes `H5` and `nest` in `m7_zero_mp.py` (commit named in the
+report). H5 is a Newton step on B5-C7 alone, with A, w/w_inf, B3, C3 held (the Dg block of harmonics 5 and 7). nest
+takes H5 after a full step and while the H5 step is above `--auto_h` (1e-9), else a full step. The existing modes'
+output is unchanged (`h5verify/`: the M = 7 check and one control iteration, compared with the stored ones).
+
+- Start: (a)'s point after its full step (`m7/seed_nest.txt`, equal to `m7/pa/zero.json` iteration 0's p_out), where
+  max|g| is 1.2e-2 (outer 1.1e-4) at rho 0.12.
+- Pilot (`m7/nest/`): `--M=7 --rho=0.12 --modes=H5,H5,nest`, run to the evaluation after the first full step (at most
+  six evaluations, about 25 min at 240 s each).
+- **Pass:** at the evaluation after the first full step, max|g| is below 8.5e-11, and the full step proposed there is
+  smaller than the full step taken. **Fail:** either does not hold, or a fourth H5 step comes before any full step (H5
+  steps not converging), or an arc crawls.
+- Prediction: pass. The blocks of harmonics 5 and 7 (2.7e4, 8.8e5 in raw units, 0.07 and 8.8e5 with the higher one
+  eliminated) are well conditioned, so the H5 steps should cut the residual from harmonic 5 up quadratically, from
+  1.2e-2 to below 1e-20 in two or three steps, and with it the leaked part of the outer and harmonic-3 residuals (one
+  all-harmonic step cut step 4b's outer residual from 1.0e-4 to 1.5e-9). The full step's outcome is the less certain
+  part.
+- **If it passes:** resume the same record with `--modes=H5,H5,nest --resume --max_iters=40` to the floor rule (stop
+  also by the stall rule, or when step 6 reaches 2 h of compute). Then `check --M=7 --zero=m7/nest/zero.json --rho=0.2
+  --xi1=0.3 --mixed --out=m7/nest/check.json` (PASS iff the full step is at most 1e-20) and its `--mutate=shift
+  --tilt=m7/nest/check.json` control, which must exit 1. Then the M 5 -> 7 shift and the verdict by the issue's rule.
+- **If it fails:** stop and report, starting nothing more.
