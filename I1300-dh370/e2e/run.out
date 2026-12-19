@@ -1,0 +1,21 @@
+2026-12-18 23:18:42 M: HEAD abe5d47e3ae357fe48c437c0d9a9457e91a85c28
+2026-12-18 23:18:42 K: HEAD fcac8afabee46c53e91a16e0f8fccdc7e9fd2233
+2026-12-18 23:18:42 M: start
+2026-12-18 23:55:47 M: build rc 0; hpkernel avx2 multidouble avx2; /home/nathan/Source/venv-prab-M/lib/python3.14/site-packages/hpkernel/__init__.py avx2
+2026-12-18 23:55:47 K: start
+2026-12-19 00:33:04 K: build rc 0; hpkernel avx2 multidouble avx2; /home/nathan/Source/venv-prab-K/lib/python3.14/site-packages/hpkernel/__init__.py avx2
+2026-12-19 00:33:04 M_1: cd /home/nathan/Source/prab-M/hp && taskset -c 0-5 /home/nathan/Source/venv-prab-M/bin/python /home/nathan/Source/raw-1300/I1300-dh370/e2e/scripts/bench_step.py step /home/nathan/Source/raw-1300/I1300-dh370/e2e/bench/M_1 /home/nathan/Source/raw-1301/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-19 02:09:57 M_1 rc 0
+2026-12-19 02:09:57 K_1: cd /home/nathan/Source/prab-K/hp && taskset -c 0-5 /home/nathan/Source/venv-prab-K/bin/python /home/nathan/Source/raw-1300/I1300-dh370/e2e/scripts/bench_step.py step /home/nathan/Source/raw-1300/I1300-dh370/e2e/bench/K_1 /home/nathan/Source/raw-1301/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-19 03:49:00 K_1 rc 0
+2026-12-19 03:49:00 K_2: cd /home/nathan/Source/prab-K/hp && taskset -c 0-5 /home/nathan/Source/venv-prab-K/bin/python /home/nathan/Source/raw-1300/I1300-dh370/e2e/scripts/bench_step.py step /home/nathan/Source/raw-1300/I1300-dh370/e2e/bench/K_2 /home/nathan/Source/raw-1301/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-19 05:26:18 K_2 rc 0
+2026-12-19 05:26:18 M_2: cd /home/nathan/Source/prab-M/hp && taskset -c 0-5 /home/nathan/Source/venv-prab-M/bin/python /home/nathan/Source/raw-1300/I1300-dh370/e2e/scripts/bench_step.py step /home/nathan/Source/raw-1300/I1300-dh370/e2e/bench/M_2 /home/nathan/Source/raw-1301/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-19 07:05:38 M_2 rc 0
+compare_all exit 0 (must be 0)
+2026-12-19 07:05:38 bench done: compare_all 0
+arm   run 1 (s)  run 2 (s)   mean (s)  spread  time vs M  verdict
+M        5771.8     5919.5     5845.6   2.53%      +0.0%  INCONCLUSIVE (M's spread over 2%)
+K        5903.6     5797.1     5850.4   1.82%      +0.1%  INCONCLUSIVE (spread over 2%)
+bits: PASS
+decide exit 2
