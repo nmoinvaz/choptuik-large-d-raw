@@ -137,3 +137,20 @@ The raw jumps at 0.10 are smaller than at 0.12 by about e^{1/(2 0.12^2) - 1/(2 0
 - Step 4a pilot (03:24-03:30 UTC, `m7/tune010/pilot.stdout`): iteration 0 took 345 s (203 ray and 235 arc steps), no
   crawl. max|g| 2.7e-7 (inner; outer 2.0e-9), H step 4.4e-5 (B7 -4.4e-5, C7 -3.6e-5, B3-C5 at most 5.8e-6). Forecast:
   3-5 more H steps at about 350 s; resumed with `--resume --max_iters=8`.
+- Step 4a, iterations 1-3 (`m7/tune010/run_it1-3.stdout`, record `m7/tune010/zero.json`), stopped 03:41 UTC during
+  iteration 4: inner max|g| 2.7e-7 -> 2.4e-13 -> 1.1e-11 -> 5.0e-19 with H steps 4.4e-5, 2.6e-4, 2.7e-8, but then an
+  H step of 9.5e-4 (C3 +9.5e-4, B3 -7.2e-4). At 0.10 the harmonic-3 block with the higher harmonics eliminated has
+  singular values 1.5e-17 at iteration 3 (2.4e-7 at the unturned seed; `m7_zero_mp.py structure`), next to an outer
+  Schur complement of 2e-21: B3, C3 are nearly as weakly held by the inner conditions as (A, w) are, so at a fixed
+  (A, w) off the zero the inner solution lies far along that direction. The H step was not taken: step 4b starts from
+  iteration 3's point (`m7/seed_4b.txt`), where the inner conditions hold to 5.0e-19 at 0.10.
+- At that point, the M = 5 zero's (A, w) with the M = 7 harmonics tuned at 0.10 (`m7/tune010/summary_it3.txt`):
+  |F3/F1| 0.076835, |F5/F3| 0.081324, **|F7/F5| = 0.081249** (rule: at most 0.2). Its B5-C7 move by at most 1.0e-4
+  with the untaken H step.
+
+### Step 4b (`m7/`): the M = 7 zero at rho = xi1 = 0.12
+
+- Start: `m7/seed_4b.txt`. `--M=7 --rho=0.12 --modes=auto` (e2f91878). Pilot: iteration 0, timed; then
+  `--resume --max_iters=30`.
+- Prediction and stop rule as in step 4 above. Expected inner max|g| at the start about 5e-19 / 2e-8 = 3e-11 (the M = 5
+  run started at 4.8e-9), no crawl.
