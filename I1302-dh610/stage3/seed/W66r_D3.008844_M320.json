@@ -1,0 +1,72 @@
+{
+ "state": "nh30884375h22wr_D3.008844_M320.npz",
+ "eps0": 0.0005,
+ "kmax": 80,
+ "taper": 10.0,
+ "f": 0.0,
+ "mutate": "",
+ "rev": "19c035975",
+ "old_model": {
+  "margin": 6.572484987371694e-05,
+  "margin_xi": 0.009244592485415199,
+  "margin_theta_index": 72,
+  "gap": -0.0026363034385224384,
+  "m_margin": 0.0063512862853911545,
+  "min_xxi": 0.7069314197601744,
+  "h_max": 0.001427960499759967,
+  "omega_hp_peak": 0.014586520730690323
+ },
+ "new_model": {
+  "margin": 0.0007151911130015693,
+  "margin_xi": 0.005526345773834242,
+  "margin_theta_index": 21,
+  "gap": -0.0026363034256736712,
+  "m_margin": 0.005779629304574799,
+  "min_xxi": 0.6623552646941271,
+  "h_max": 0.0016451553577464554,
+  "omega_hp_peak": 0.01532252245958673
+ },
+ "grids": [
+  {
+   "grid": "uniform 320",
+   "hp_error_new": 3.537919734539866e-14,
+   "hp_error_old": 4.1547367954399464e-14,
+   "kernel_accepts": true
+  },
+  {
+   "grid": "arctan s0 1.94 L 0.42 M' 256",
+   "hp_error_new": 6.693414415572065e-14,
+   "hp_error_old": 0.006516661968934654,
+   "kernel_accepts": true
+  },
+  {
+   "grid": "arctan s0 1.94 L 0.42 M' 320",
+   "hp_error_new": 8.530426956624596e-14,
+   "hp_error_old": 0.0034801219374661773,
+   "kernel_accepts": true
+  },
+  {
+   "grid": "arctan s0 1.94 L 0.42 M' 384",
+   "hp_error_new": 8.424566596311056e-14,
+   "hp_error_old": 0.00010301802028398599,
+   "kernel_accepts": true
+  }
+ ],
+ "gates": [
+  {
+   "name": "R1",
+   "ok": true,
+   "detail": "model margin 7.1519e-04 (bar 4.0000e-04), min x_xi 0.662 (bar 0.2)"
+  },
+  {
+   "name": "R2",
+   "ok": true,
+   "detail": "set_tilt accepts the new chart on every grid"
+  },
+  {
+   "name": "R3",
+   "ok": true,
+   "detail": "bit for bit True"
+  }
+ ]
+}
