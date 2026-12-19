@@ -35,3 +35,22 @@ control. All eight tests pass; `PACK_MUT_ULP=1` fails the bit check, as it must.
 | 384 | 4246.5 | 3913.7 | −7.8% | 4514.7 | 4170.1 | −7.6% |
 
 The two forms ran at different times, so only the ratios within a form compare.
+
+## e2e/: #1300's end-to-end set, #1301 protocol (2026-12-18/19)
+
+Registered on #1301 (comment 7856106265) before the runs. Arms, two builds of branch `wip/i1300-lean`: M = abe5d47e
+(main 733c7da8 plus the packing, off by default: main's layout and bits), K = fcac8afa (the packed layout as the
+default). `scripts/` holds run_1300.sh, build_1300.sh and bench_1300.sh (#1301's build_prab.sh and bench_prab.sh with
+this folder's paths and the order M K K M), bench_step.py and decide_prab.py. One mixed Newton step (bench_step.py
+step) on W37's converged state, D 3.00975, M 320, P cores, nice 10.
+
+The first try (`void/attempt1/`) stopped in 1 s: uv refused to make the bench venvs over #1301's existing ones. Rerun
+with UV_VENV_CLEAR=1, nothing else changed. Builds: `build/M`, `build/K` (rc 0, neon). The bench: `bench/`,
+`bench/verdict.txt`:
+
+| arm | run 1 (s) | run 2 (s) | mean (s) | spread | time vs M | verdict |
+|---|---|---|---|---|---|---|
+| M | 1893.7 | 1892.4 | 1893.1 | 0.07% | +0.0% | reference |
+| K | 1739.4 | 1749.7 | 1744.6 | 0.59% | -7.8% | GAIN |
+
+Bits: every run's step equals M_1's (compare_all exit 0).

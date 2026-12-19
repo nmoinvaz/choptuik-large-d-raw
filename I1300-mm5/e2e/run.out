@@ -1,0 +1,21 @@
+2026-12-18 23:19:03 M: HEAD abe5d47e3ae357fe48c437c0d9a9457e91a85c28
+2026-12-18 23:19:03 K: HEAD fcac8afabee46c53e91a16e0f8fccdc7e9fd2233
+2026-12-18 23:19:03 M: start
+2026-12-18 23:43:40 M: build rc 0; hpkernel neon multidouble neon; /Users/nathan/Source/venv-prab-M/lib/python3.14/site-packages/hpkernel/__init__.py neon
+2026-12-18 23:43:40 K: start
+2026-12-19 00:08:37 K: build rc 0; hpkernel neon multidouble neon; /Users/nathan/Source/venv-prab-K/lib/python3.14/site-packages/hpkernel/__init__.py neon
+2026-12-19 00:08:37 M_1: cd /Users/nathan/Source/prab-M/hp && /Users/nathan/Source/venv-prab-M/bin/python /Users/nathan/Source/raw-1300/I1300-mm5/e2e/scripts/bench_step.py step /Users/nathan/Source/raw-1300/I1300-mm5/e2e/bench/M_1 /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-19 00:40:46 M_1 rc 0
+2026-12-19 00:40:46 K_1: cd /Users/nathan/Source/prab-K/hp && /Users/nathan/Source/venv-prab-K/bin/python /Users/nathan/Source/raw-1300/I1300-mm5/e2e/scripts/bench_step.py step /Users/nathan/Source/raw-1300/I1300-mm5/e2e/bench/K_1 /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-19 01:10:21 K_1 rc 0
+2026-12-19 01:10:21 K_2: cd /Users/nathan/Source/prab-K/hp && /Users/nathan/Source/venv-prab-K/bin/python /Users/nathan/Source/raw-1300/I1300-mm5/e2e/scripts/bench_step.py step /Users/nathan/Source/raw-1300/I1300-mm5/e2e/bench/K_2 /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-19 01:40:02 K_2 rc 0
+2026-12-19 01:40:02 M_2: cd /Users/nathan/Source/prab-M/hp && /Users/nathan/Source/venv-prab-M/bin/python /Users/nathan/Source/raw-1300/I1300-mm5/e2e/scripts/bench_step.py step /Users/nathan/Source/raw-1300/I1300-mm5/e2e/bench/M_2 /Users/nathan/Source/raw-1274/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-19 02:12:06 M_2 rc 0
+compare_all exit 0 (must be 0)
+2026-12-19 02:12:06 bench done: compare_all 0
+arm   run 1 (s)  run 2 (s)   mean (s)  spread  time vs M  verdict
+M        1893.7     1892.4     1893.1   0.07%      +0.0%  reference
+K        1739.4     1749.7     1744.6   0.59%      -7.8%  GAIN
+bits: PASS
+decide exit 0
