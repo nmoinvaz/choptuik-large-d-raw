@@ -198,3 +198,33 @@ fails with a step of about 1e-18. Two evaluations, about 10 min.
   step 3.2e-46 and 1.3e-46 (217, 104, 35 steps, 116 s). The control (`m5/check_mutate.stdout`, `.log`) returns a full
   step of 1.00e-18 and fails (exit 1), as required. So the M = 5 second zero found at 0.12 is the zero of the system
   at 0.2 and 0.3 as well, to 1e-39: the radius test the double-precision solves could not make.
+
+## Step 5: the M = 7 second zero by three pilots (written 2026-12-19 04:10 UTC, before any of them ran)
+
+Code: choptuik-large-d main 0d93772a (m7_zero_mp.py with `--M` and `--modes=auto`). Each pilot starts from step 4a's
+last point (`m7/seed_4b.txt`: the M = 5 zero's (A, w) with the M = 7 harmonics tuned at 0.10) and makes one step,
+then one more evaluation that measures it, so two evaluations (about 8 min). They run in this order, and the first one
+that passes is run on to the floor; the rest are not run.
+
+- **Pass, for every pilot:** max|g| at the evaluation after the pilot's step is below max|g| at the evaluation that
+  chose it (at 0.12 that is 8.5e-11, step 4b's iteration 0), and that evaluation ends without the arc crawling (the
+  step 4 pilot's sign of a nearby singularity). Step 4b's H step failed this: 8.5e-11 -> 1.4e-2.
+- **(a) a full step first**, `m7/pa/`: `--M=7 --rho=0.12 --modes=full,auto --max_iters=2`. Iteration 0's evaluation
+  repeats step 4b's (8.5e-11; full step (A, w) by (-3.1e-3, -1.6e-3), B3 -6.4e-4, C3 +1.0e-3). Prediction: pass. The
+  move of B3, C3 that took the H step out of the linear range came with no move of (A, w); the full step moves them
+  together, along the direction the outer conditions are coupled to. At M = 5 full steps of 6.6e-3 and 9.8e-3 from
+  untuned states kept max|g| at 2.3e-9 and 4.7e-10 (step 3, part 1).
+- **(b) a damped step along that full step**, `m7/pb/`: the same with the first step 0.1 times the full step (B3, C3
+  then move by about 1e-4), from a mode `full:0.1` added to m7_zero_mp.py only if (a) fails. Prediction: pass if (a)
+  fails by nonlinearity, since g's second-order part falls by 100.
+- **(c) radius 0.11**, `m7/pc/`: `--M=7 --rho=0.11 --modes=auto --max_iters=2` (H first, as at M = 5). The raw jumps
+  at 0.11 are about 4e-4 of those at 0.12 (e^{1/(2 0.12^2) - 1/(2 0.11^2)} (0.11/0.12)^{13.4}), while the harmonic-3
+  conditions are less weak than at 0.10. Pass measured against its own iteration 0.
+- **The winner's run:** resumed from the pilot's record with `--resume --max_iters=30`, same modes. Stop: the floor
+  rule; 30 iterations; the stall rule (max|g| not cut by 10x over 3 iterations away from the floor); or 4 h of compute
+  for step 5 in all. Prediction: the floor, with the M = 7 zero within about 1e-3 of the M = 5 zero in A and w/w_inf
+  (the known zero's M 5 -> 7 shift was +6.6e-4, +8.0e-4), so the M 5 -> 7 shift (norm) far below the M 3 -> 5 shift's
+  0.1117, and the zero converging by the issue's rule.
+- **Then** `m7_zero_mp.py check --M=7 --zero=<winner>/zero.json --rho=0.2 --xi1=0.3 --mixed --out=<winner>/check.json`:
+  PASS iff the full Newton step is at most 1e-20; and `--mutate=shift --tilt=<winner>/check.json`: must exit 1.
+- **No pilot passes:** stop, report why and the next option, and start nothing more.
