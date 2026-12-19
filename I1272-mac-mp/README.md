@@ -85,3 +85,34 @@ control every full step followed an H step. So the run was stopped during iterat
 iteration 16's full step with e2f91878's auto: an H step after every full step, and while the H step is above 1e-9.
 
 - Prediction and stop rule unchanged, at most 30 iterations in all.
+
+### Step 3 result (03:15 UTC): the second zero at M = 5
+
+`m5/run_part3.stdout` (iterations 17-25), record `m5/zero.json`, `m5/summary.txt` (`python3 summary.py zero
+m5/zero.json 3.770594553,1.128592497 3.661721,1.102855 3.6696,1.09884`). Stopped at the floor rule at iteration 25
+(the full step of iteration 24, 4.8e-59, cut max|g| by 0.36). 26 evaluations, 4823 s (plus about 35 s of two
+evaluations cut short by the restarts).
+
+- Zero (iteration 24): A = 3.66191024059821195759, w/w_inf = 1.10297418270146231911; max|g| 5.6e-64, full Newton
+  step 4.8e-59 (outer) and 2.5e-59 (inner). Full steps from iteration 18 on, each after an H step: 7.5e-9, 2.7e-16,
+  5.8e-31, 4.8e-59.
+- |F3/F1| = 0.076820, |F5/F3| = 0.080366.
+- In the predicted box (A 3.655-3.670, w/w_inf 1.100-1.1075) and inside the winding cell, 2.2e-4 from its bilinear zero
+  (3.661721, 1.102855).
+- Shift from the M = 3 zero (3.770594553, 1.128592497): A -0.1086843, w/w_inf -0.0256183 (norm 0.1116628).
+
+### Step 4 (`m7/`): the second zero at M = 7
+
+- Seed (`m7/seed.txt`, `python3 seed7.py m5/zero.json <I82-win2/sigF_w1.10_K45_J1500_p1280.json>`): the M = 5 zero
+  (60 digits) with B7 = 0.00185161023384, C7 = 0.000362310416183 from the summed amplitude series at A = 3.66191 (w/w_inf
+  1.10; `m7/seed_series.txt`).
+- `--M=7 --rho=0.12 --modes=auto` (e2f91878): H steps at the M = 5 zero's (A, w) until the H step is below 1e-9. The
+  iterate before the first full step carries the M = 7 harmonics tuned there, and gives |F7/F5| at the M = 5 zero.
+- Pilot: iteration 0 alone, timed; then `--resume --max_iters=30`.
+- Prediction: the run stops at the floor rule; |F7/F5| near 0.08 (the series' 0.082 at this A, hier_nb's untuned 0.081
+  at M = 7); the M 5 -> 7 shift of order 1e-3 in A and w/w_inf (the known zero's was +6.6e-4, +8.0e-4), far below the
+  M 3 -> 5 shift's 0.11.
+- Stop: the floor rule; 30 iterations; by hand if max|g| is not cut by 10x over 3 iterations away from the floor, or
+  when steps 2-4 together reach 6 h of compute (step 4 then has about 4.2 h).
+- Then `m7_zero_mp.py check --M=7 --zero=m7/zero.json --rho=0.2 --xi1=0.3 --mixed`: PASS iff the full Newton step at
+  the zero is at most 1e-20 on the certificate's system (notes/P6_scope.md 8.1).
