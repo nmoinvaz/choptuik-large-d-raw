@@ -108,3 +108,28 @@ M 160-192 (notes/HIGH_M.md section 4, builds before #523); at M 80 it is not mea
 - Run 5, `--reps=2 --threads=4 --mutate=tau`: exit 1 with checks 2 and 4 failing, the block closure positive by the
   share (entries + C exceed the wall). If the share at M 80 is under 5%, the control does not fire at this state.
 - Run 6, `--reps=5 --threads=4`: exit 0 as runs 2a-2c, with every release under 1 ms.
+
+## Runs 5 and 6 at 88502663 (2026-12-19 00:34-00:35 UTC)
+
+| run | command | exit | expected | failing checks |
+|---|---|---|---|---|
+| 5 | `--reps=2 --threads=4 --mutate=tau` | 1 | 1, checks 2 and 4 | 2, 4 |
+| 6 | `--reps=5 --threads=4` | 0 | 0 | none |
+
+Both predictions held. Run 5: without the tau derivative the block calls' wall less entries is 1.245 s against the
+dense pair's 1.604 s (rep 0), so check 2 reads +26.47% and check 4 -26.38%; check 6, whose loop step is not mutated,
+-0.28%. The tau derivative is about 22% of the columns at M 80. Run 6: neighbouring calls within 1.45%, checks 2, 4 and
+6 at +0.42%, -0.35% and -0.30%; freeing a dense LU (two 5121 x 5128 arrays of f64) took 0.003-0.004 ms and a block LU
+0.015-0.018 ms, so on macOS the release costs nothing a timing can see.
+
+## What is left open
+
+- H3 on Linux and Windows: whether the 0.0475 s (win2) and 0.0098 s (dh610) that dense calls freeing a dense LU held
+  outside their entries are that release. The revised check's check 7 measures it on any machine; macOS frees in
+  microseconds and cannot test it.
+- The revised check has not run on win2, where neighbouring calls differed by up to 48% (dense, 0.94 then 1.39 s): its
+  gate would leave checks 2, 4 and 6 not judged there (exit 2) unless the machine repeats better.
+
+Files: `run_1040.sh` (one run: quiet gate, header, exit line), `runs_base.sh`, `runs_rev.sh`, `runs_rev2.sh` (the
+runs in order), `analyze_1040.py` (the readings above; `analysis_base.txt`, `analysis_rev.txt`), `exits_1040.txt`, one
+log per run, `setup_fail/` (the three runs without mpmath).

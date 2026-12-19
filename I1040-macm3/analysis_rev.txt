@@ -141,3 +141,55 @@ pairs: R_b / C_d - 1 per rep -2.8%, +1.1%; median -0.9%; sums -0.9%
   information: freeing a dense LU before a timed call took 0.0000 to 0.0000 s; inside a Newton call that release is in no entry, and newton_step's t_jac holds it
   information: freeing a block LU before a timed call took 0.0000 to 0.0000 s; inside a Newton call that release is in no entry, and newton_step's t_jac holds it
   step_timing_check: FAIL (checks 4, 6)
+== I1040-macm3/run5_tau.log: 6 calls
+call               after    wall s   cpu s     P     res     jac    fact   solve  wall-e freed s
+warm-up block      None      1.238                0.0383  0.0012  0.0134  0.0033  1.1820
+warm-up dense      block     1.721                0.0397  1.5315  0.1206  0.0296  0.0001
+rep 0 block        dense     1.304                0.0413  0.0011  0.0131  0.0034  1.2452
+rep 0 dense        block     1.783                0.0398  1.6038  0.1190  0.0202  0.0001
+rep 1 dense        dense     1.817                0.0355  1.6410  0.1203  0.0203  0.0001
+rep 1 block        dense     1.352                0.0370  0.0012  0.0133  0.0033  1.2969
+H1: dense C_d wall s 1.604, 1.641; spread +2.3%
+H3: dense calls after a dense call: wall - entries 0.0001 s (median 0.0001)
+H3: dense calls after a block call: wall - entries 0.0001 s (median 0.0001)
+pairs: R_b / C_d - 1 per rep -22.4%, -21.0%; median -21.7%; sums -21.7%
+  repeatability: two calls of one kind next to each other in time differ by at most 2.32% in their Jacobian (2 such pairs, the loop's two dense calls among them; bar 5%); over the run the dense calls' s
+  1. PASS: dense closure: the four entries miss at most 0.00% of a dense call (bar 0.5%)
+  2. FAIL: block closure: (entries + C - wall) / wall is +26.47%, the median over the pairs (+27.5%, +25.4%; bar 5%)
+  3. PASS: the old reading falls short: the block call's second entry is at most 7.10e-04 of C (bar 0.1); it misses 99.93% of the Jacobian
+  4. FAIL: the fixed reading: (newton_step's t_jac - C) / wall is -26.38%, the median over the pairs (-27.4%, -25.4%; bar 5%); t_fill is step_timing's second entry in every call: True; t_call holds at l
+  5. PASS: the control can fire: the dense factorization is at least 6.62% of the call (over twice 0.5%)
+  6. PASS: the loop's reading: (the loop record's t_jac - C) / t_call is -0.28% (bar 5%; t_jac 1.712 s, C 1.717 s, the mean of the dense calls before and after it, t_fill 0.0013 s); its t_call 1.816 s h
+  7. PASS: the release: a dense call that frees a dense LU spends 0.0001 s outside its entries (0.00% of it), and freeing its own LU, of the same size, on its own takes 0.003 ms; the call less its entri
+  information: freeing a dense LU before a timed call took 0.004 to 0.004 ms; inside a Newton call that release is in no entry, and newton_step's t_jac holds it
+  information: freeing a block LU before a timed call took 0.017 to 0.017 ms; inside a Newton call that release is in no entry, and newton_step's t_jac holds it
+  step_timing_check: FAIL (checks 2, 4)
+== I1040-macm3/run6_plain.log: 12 calls
+call               after    wall s   cpu s     P     res     jac    fact   solve  wall-e freed s
+warm-up block      None      1.580                0.0379  0.0011  0.0208  0.0035  1.5171
+warm-up dense      block     1.782                0.0393  1.5936  0.1201  0.0289  0.0001
+rep 0 block        dense     1.694                0.0375  0.0012  0.0205  0.0033  1.6314
+rep 0 dense        block     1.873                0.0399  1.6932  0.1198  0.0203  0.0001
+rep 1 dense        dense     1.893                0.0392  1.7118  0.1214  0.0203  0.0001
+rep 1 block        dense     1.802                0.0383  0.0012  0.0210  0.0036  1.7384
+rep 2 block        block     1.833                0.0435  0.0013  0.0211  0.0036  1.7635
+rep 2 dense        block     1.958                0.0433  1.7712  0.1228  0.0202  0.0001
+rep 3 dense        dense     1.977                0.0409  1.7925  0.1229  0.0205  0.0001
+rep 3 block        dense     1.861                0.0403  0.0013  0.0213  0.0037  1.7939
+rep 4 block        block     1.884                0.0443  0.0013  0.0218  0.0036  1.8127
+rep 4 dense        block     2.021                0.0437  1.8334  0.1236  0.0204  0.0001
+H1: dense C_d wall s 1.693, 1.712, 1.771, 1.792, 1.833; spread +8.3%
+H3: dense calls after a dense call: wall - entries 0.0001, 0.0001 s (median 0.0001)
+H3: dense calls after a block call: wall - entries 0.0001, 0.0001, 0.0001 s (median 0.0001)
+pairs: R_b / C_d - 1 per rep -3.6%, +1.6%, -0.4%, +0.1%, -1.1%; median -0.4%; sums -0.7%
+  repeatability: two calls of one kind next to each other in time differ by at most 1.45% in their Jacobian (5 such pairs, the loop's two dense calls among them; bar 5%); over the run the dense calls' s
+  1. PASS: dense closure: the four entries miss at most 0.00% of a dense call (bar 0.5%)
+  2. PASS: block closure: (entries + C - wall) / wall is +0.42%, the median over the pairs (+3.6%, -1.5%, +0.4%, -0.1%, +1.1%; bar 5%)
+  3. PASS: the old reading falls short: the block call's second entry is at most 7.40e-04 of C (bar 0.1); it misses 99.93% of the Jacobian
+  4. PASS: the fixed reading: (newton_step's t_jac - C) / wall is -0.35%, the median over the pairs (-3.6%, +1.5%, -0.4%, +0.1%, -1.0%; bar 5%); t_fill is step_timing's second entry in every call: True;
+  5. PASS: the control can fire: the dense factorization is at least 6.12% of the call (over twice 0.5%)
+  6. PASS: the loop's reading: (the loop record's t_jac - C) / t_call is -0.30% (bar 5%; t_jac 1.838 s, C 1.844 s, the mean of the dense calls before and after it, t_fill 0.0013 s); its t_call 1.946 s h
+  7. PASS: the release: a dense call that frees a dense LU spends 0.0001 s outside its entries (0.00% of it), and freeing its own LU, of the same size, on its own takes 0.004 ms; the call less its entri
+  information: freeing a dense LU before a timed call took 0.003 to 0.004 ms; inside a Newton call that release is in no entry, and newton_step's t_jac holds it
+  information: freeing a block LU before a timed call took 0.015 to 0.018 ms; inside a Newton call that release is in no entry, and newton_step's t_jac holds it
+  step_timing_check: PASS
