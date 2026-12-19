@@ -116,3 +116,21 @@ evaluations cut short by the restarts).
   when steps 2-4 together reach 6 h of compute (step 4 then has about 4.2 h).
 - Then `m7_zero_mp.py check --M=7 --zero=m7/zero.json --rho=0.2 --xi1=0.3 --mixed`: PASS iff the full Newton step at
   the zero is at most 1e-20 on the certificate's system (notes/P6_scope.md 8.1).
+
+### Step 4 pilot at rho 0.12 (03:15-03:24 UTC): stopped, the arc crawls
+
+`m7/pilot_rho012.log`, `.stdout`. Iteration 0 from the seed: the ray took about 250 steps, then the arc's step fell
+from 5e-3 to 9.6e-4 at t 0.908 and on to 5.6e-5 at t 0.972 after 550 steps (516 s), falling about linearly toward t
+0.98: the solution nears a singularity close to the arc. This is what #360's first run at rho 0.15 did (raw
+`I360-mac`, run 1), where the start's raw harmonic-7 jump was 22, outside the linear range: here the series' B7, C7
+and the M = 5 values of B3-C5 are not tuned to M = 7's inner conditions. Stopped by its pid, no record written.
+
+### Step 4a (`m7/tune010/`): the M = 7 harmonics at the M = 5 zero's (A, w), at rho = xi1 = 0.10
+
+The raw jumps at 0.10 are smaller than at 0.12 by about e^{1/(2 0.12^2) - 1/(2 0.10^2)} (0.10/0.12)^{2<F^2>} = 2e-8
+(<F^2> = 6.7), as 0.12 was smaller than 0.15 for #360.
+
+- Same seed, `--rho=0.10 --modes=H`: H steps only, at the M = 5 zero's (A, w). Pilot: iteration 0, timed.
+- Stop: when the H step is below 1e-20 (then resume to step 4b), or 8 iterations, or the arc crawls as above.
+- Prediction: no crawl at 0.10; the H steps converge (each cuts the inner max|g| by more than 10x); |F7/F5| near 0.08.
+- Step 4b: from 4a's last point, `--rho=0.12 --modes=auto`, the system of the M = 5 zero, to the floor; then the check.
