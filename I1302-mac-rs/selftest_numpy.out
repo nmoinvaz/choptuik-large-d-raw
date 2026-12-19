@@ -1,0 +1,40 @@
+  R1: pass: layout True, delta True, meta True, Delta [2.069559166901524, 1.568178220741153e-16]
+  R2: FAIL: kmax 3, band_tail 3.121827630658349e-16, truth_bad 37, truth_max_ulp 255.8445994595316, fft_diff 2.8189256484623115e-18, fft_bar 1.539903190140919e-17, trip_ulp 8.25
+  R3: FAIL: blocks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], entries 384, truth_bad 269, truth_max_ulp 1346.3438902169562, seconds 0.0
+  R4: pass: trip_ulp 8.0
+planted 16 -> 24: FAIL (R2, R3)
+  R1: pass: layout True, delta True, meta True, Delta [2.069559166901524, 1.568178220741153e-16]
+  R2: FAIL: kmax 3, band_tail 3.121827630658349e-16, truth_bad 19, truth_max_ulp 181.02378858663357, fft_diff 2.8189256484623115e-18, fft_bar 1.539903190140919e-17, trip_ulp 6.5
+  R3: FAIL: blocks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], entries 192, truth_bad 141, truth_max_ulp 1133.365681648098, seconds 0.0
+  R4: pass: trip_ulp None, note M down: harmonics above the new M are dropped, no round trip
+planted 16 -> 12: FAIL (R2, R3)
+/var/folders/7t/cbzjknq94l52r9q6mhl9g2pm0000gn/T/tmpguindc5m/src.npz: M 16 -> 24, K 3, D 3.0103125, method numpy, mutate none, truth auto
+R1: pass: layout True, delta True, meta True, Delta [2.069559171374021, -7.120128370018933e-17]
+R2: FAIL: kmax 3, band_tail 3.121827630658349e-16, truth_bad 37, truth_max_ulp 255.8445994595316, fft_diff 2.8189256484623115e-18, fft_bar 1.539903190140919e-17, trip_ulp 8.25
+R3: FAIL: blocks [0, 1, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], entries 288, truth_bad 210, truth_max_ulp 1346.3438902169562, seconds 0.0
+R4: pass: trip_ulp 8.0
+RESAMPLE no: R2, R3 failed; nothing written but /var/folders/7t/cbzjknq94l52r9q6mhl9g2pm0000gn/T/tmpguindc5m/out_fail.json
+planted file path 16 -> 24: FAIL
+  R1: pass: layout True, delta True, meta True, Delta [2.069559166901524, 1.568178220741153e-16], map True, map_planned False
+  R2: FAIL: hp_mismatch_old 4.4019061414430645e-15, hp_mismatch_new 1.0046591398497643e-14, hp_bar 1e-10, kmax 3, band_tail_info 0.1011179898611652, truth_bad 106, truth_max_ulp 124.81775078962723, fft_diff 5.421010862427522e-18, fft_bar 1.539981731428176e-17, trip_ulp 11.0
+  R3: FAIL: blocks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], entries 1024, truth_bad 820, truth_max_ulp 2788.779655335225, seconds 0.2
+  R4: pass: trip_ulp 7.0
+  R5: FAIL: max_ub 10.640560656120849, worst_block 8, chart_max_ub 13.653819357909324, bar_ub 2, seconds 0.0
+  closed forms at the new grid's angles: 2.8e-15 of each block's largest (bar 1e-14)
+planted stretched [0.7, 0.85] 48 -> 64: FAIL (R2, R3, R5)
+  R1: pass: layout True, delta True, meta True, Delta [2.069559166901524, 1.568178220741153e-16], map True, map_planned False
+  R2: FAIL: hp_mismatch_old 4.4019061414430645e-15, hp_mismatch_new 4.421495103333903e-15, hp_bar 1e-10, kmax 3, band_tail_info 0.1011179898611652, truth_bad 62, truth_max_ulp 33.035141857188336, fft_diff 2.5478751053409354e-18, fft_bar 1.539981731428176e-17, trip_ulp None
+  R3: FAIL: blocks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], entries 640, truth_bad 495, truth_max_ulp 246.59274336767407, seconds 0.2
+  R4: pass: trip_ulp None, note M down: harmonics above the new M are dropped, no round trip
+  R5: pass: max_ub None, note M down: the new values are the s-harmonics up to the new M
+  closed forms at the new grid's angles: 1.9e-15 of each block's largest (bar 1e-14)
+planted stretched [0.7, 0.85] 48 -> 40: FAIL (R2, R3)
+/var/folders/7t/cbzjknq94l52r9q6mhl9g2pm0000gn/T/tmpaq79680d/src.npz: M 48 -> 64, K 3, D 3.0103125, map [0.7, 0.85], method numpy, mutate none, truth auto
+R1: pass: layout True, delta True, meta True, Delta [2.069559171374021, -7.120128370018933e-17], map True, map_planned False
+R2: FAIL: hp_mismatch_old 4.4019061414430645e-15, hp_mismatch_new 1.0046591398497643e-14, hp_bar 1e-10, kmax 3, band_tail_info 0.1011179898611652, truth_bad 106, truth_max_ulp 124.81775078962723, fft_diff 5.421010862427522e-18, fft_bar 1.539981731428176e-17, trip_ulp 11.0
+R3: FAIL: blocks [0, 1, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], entries 768, truth_bad 629, truth_max_ulp 366.8887875057228, seconds 0.2
+R4: pass: trip_ulp 7.0
+R5: FAIL: max_ub 10.640560656120849, worst_block 8, chart_max_ub 13.653819357909324, bar_ub 2, seconds 0.0
+RESAMPLE no: R2, R3, R5 failed; nothing written but /var/folders/7t/cbzjknq94l52r9q6mhl9g2pm0000gn/T/tmpaq79680d/out_fail.json
+planted stretched [0.7, 0.85] file path 48 -> 64: FAIL
+selftest FAILED (mutate numpy)

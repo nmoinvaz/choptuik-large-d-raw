@@ -1,0 +1,23 @@
+  R1: pass: layout True, delta True, meta True, Delta [2.069559166901524, 1.568178220741153e-16], map True, map_planned False
+  R2: FAIL: hp_mismatch_old 4.4019061414430645e-15, hp_mismatch_new 0.11655617546984412, hp_bar 1e-10, kmax 3, band_tail_info 0.1011179898611652, truth_bad 128, truth_max_ulp 1.2284929617651357e+17, fft_diff 0.0009259489537170994, fft_bar 1.539981731428176e-17, trip_ulp 2141019593538937.0
+  R3: FAIL: blocks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], entries 1024, truth_bad 1024, truth_max_ulp 2.7476226836498995e+17, seconds 0.2
+  R4: FAIL: trip_ulp 2686510817216676.0
+  R5: FAIL: max_ub 3531925241554239.0, worst_block 11, chart_max_ub 2159420227173654.5, bar_ub 2, seconds 0.0
+  closed forms at the new grid's angles: 3.9e-01 of each block's largest (bar 1e-14)
+planted stretched [0.7, 0.85] 48 -> 64: FAIL (R2, R3, R4, R5)
+  R1: pass: layout True, delta True, meta True, Delta [2.069559166901524, 1.568178220741153e-16], map True, map_planned False
+  R2: FAIL: hp_mismatch_old 4.4019061414430645e-15, hp_mismatch_new 0.1160223915751775, hp_bar 1e-10, kmax 3, band_tail_info 0.1011179898611652, truth_bad 80, truth_max_ulp 3.719265169523255e+16, fft_diff 0.0009238361384145554, fft_bar 1.539981731428176e-17, trip_ulp None
+  R3: FAIL: blocks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], entries 640, truth_bad 640, truth_max_ulp 2.4014277684755354e+17, seconds 0.2
+  R4: pass: trip_ulp None, note M down: harmonics above the new M are dropped, no round trip
+  R5: pass: max_ub None, note M down: the new values are the s-harmonics up to the new M
+  closed forms at the new grid's angles: 3.9e-01 of each block's largest (bar 1e-14)
+planted stretched [0.7, 0.85] 48 -> 40: FAIL (R2, R3)
+/var/folders/7t/cbzjknq94l52r9q6mhl9g2pm0000gn/T/tmpl9lquifn/src.npz: M 48 -> 64, K 3, D 3.0103125, map [0.7, 0.85], method exact, mutate theta, truth auto
+R1: pass: layout True, delta True, meta True, Delta [2.069559171374021, -7.120128370018933e-17], map True, map_planned False
+R2: FAIL: hp_mismatch_old 4.4019061414430645e-15, hp_mismatch_new 0.11655617546984412, hp_bar 1e-10, kmax 3, band_tail_info 0.1011179898611652, truth_bad 128, truth_max_ulp 1.2284929617651357e+17, fft_diff 0.0009259489537170994, fft_bar 1.539981731428176e-17, trip_ulp 2141019593538937.0
+R3: FAIL: blocks [0, 1, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], entries 768, truth_bad 768, truth_max_ulp 2.7476226836498995e+17, seconds 0.2
+R4: FAIL: trip_ulp 2686510817216676.0
+R5: FAIL: max_ub 3531925241554239.0, worst_block 11, chart_max_ub 2159420227173654.5, bar_ub 2, seconds 0.0
+RESAMPLE no: R2, R3, R4, R5 failed; nothing written but /var/folders/7t/cbzjknq94l52r9q6mhl9g2pm0000gn/T/tmpl9lquifn/out_fail.json
+planted stretched [0.7, 0.85] file path 48 -> 64: FAIL
+selftest FAILED (mutate theta)
