@@ -22,3 +22,18 @@ d(384, 320) / d(320, 256) <= 0.3 in p1, p[0] and m[0].
   320 (ratio 0.018); fields' d(384, 320) 1.633e-4 (p1), 7.161e-5 (p[0]), 7.578e-5 (m[0]) of each block's largest,
   against d(320, 256) 1.217e-3, 7.228e-4, 7.072e-4 (`I1302-mac-rs/rs320w56.out`): ratios 0.134, 0.099, 0.107. Both
   predictions (<= 0.3) held.
+
+## w66r384/: W66 at M' 384 (registered on #1302, comment 7859798258)
+
+`w66r384/r384.sh`: the seed's a320w66 (raw `I1302-dh610/stage3/seed/` 9efceff75) resampled to M' 384 (every gate,
+`rs384.out`), a smoke call (state 0 |F| 5.97e-05), then pilot.py with stage 3's flags: converged in 47 min, state 2
+|F| 5.68e-28 (`r384w66.out`). `cmp384.out`: a320w66 resampled to 384 against r384w66; `cmp320.out`: a256w66 resampled
+to 320 against a320w66 (run by hand after the script, the same code and kernel).
+
+| M' step | Delta: new - ref | p1 | p[0] | m[0] |
+|---|---|---|---|---|
+| 256 -> 320 | 8.708421e-10 | 1.070e-3 | 6.239e-4 | 6.109e-4 |
+| 320 -> 384 | 6.214711e-11 | 2.369e-4 | 1.024e-4 | 1.054e-4 |
+
+(fields: max|d| over each block's largest.) The second reading, Delta of this solve against dh610's a384w66 (x86, from
+map_start), waits for that solve.
