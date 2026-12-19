@@ -246,3 +246,19 @@ string for string). So (b) needs one evaluation, at that point (`m7/pb/`, `--max
 Prediction, revised from (a)'s numbers: FAIL. If max|g| along the step is (1 - lam) 8.5e-11 + lam^2 Q with Q = 1.2e-2
 (from lam = 1), lam = 0.1 gives about 1.2e-4, far above 8.5e-11; a damping that passes would be lam < sqrt(8.5e-11 /
 1.2e-2) = 8e-5, a step too small to use. Run as the task orders, also to measure how max|g| scales with the step.
+
+### Pilot (b): FAIL (04:30 UTC)
+
+`m7/pb/pilot.stdout`, `run.log`, record `m7/pb/zero.json`: at the damped point max|g| **1.31e-4** (inner 1.31e-4,
+outer 1.2e-6; 323 s, 242 and 197 steps, no crawl), against 8.5e-11 before the step. Predicted 1.2e-4: max|g| is
+quadratic in the step along (a)'s direction (1.2e-2 at 1, 1.3e-4 at 0.1, ratio 92). So along that direction the
+linear term (8.5e-11 over a step of about 3.5e-3) is outweighed by the quadratic one beyond a step of about 1e-11
+relative, and Newton from step 4a's point is far outside its convergence region at 0.12. At the damped point Newton's
+full step is 6.2e-7 and its H step 5.5e-8: the linearization there points to a nearby point, not to (a)'s target.
+
+### Pilot (c), prediction revised before running
+
+Same as written above (`--rho=0.11 --modes=auto --max_iters=2` from `m7/seed_4b.txt`, `m7/pc/`). The same kind of H
+step raised max|g| by 45x at 0.10 (step 4a: 2.6e-4, from 2.4e-13 to 1.1e-11, after which the H steps converged) and by
+1.6e8x at 0.12 (step 4b: 9.6e-4). Scaled to one step size and interpolated in the logarithm, 0.11 sits near 1e5x:
+predicted FAIL.
