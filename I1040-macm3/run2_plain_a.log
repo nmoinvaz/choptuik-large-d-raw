@@ -1,0 +1,34 @@
+# 2026-12-19 00:28:06 UTC hp worktree ec53f2c7, python /Users/nathan/Source/venv-1040/bin/python3
+# load before: 1.39 1.93 2.08; Waiting for CPU use below 10% for 20s CPU use is at 4.8%, below 10% for 20s, after 20s at 00:28 UTC gate exit 0 
+# cpu before: CPU     3.5% busy over 1s, 8 CPUs in 8 cores
+# cmd: nice -n 10 python3 step_timing_check.py --reps=5 --threads=4
+hpkernel /Users/nathan/Source/venv-1040/lib/python3.14/site-packages/hpkernel (multidouble-10.4.0, multishoot-10.2.0, multisolver-0.9.2); driver /Users/nathan/Source/t5-1040/hp/python/hpkernel/driver.py
+highm15_D3.7000_M80.npz: D 3.7 M 80 N 5121, 97 plan steps, 4 threads, 5 reps
+  warm-up block: wall    1.541 s; entries (residual, Jacobian, factorization, solve) 0.0403 0.0011 0.0205 0.0034; wall - entries 1.4755 s
+  warm-up dense: wall    1.717 s; entries (residual, Jacobian, factorization, solve) 0.0389 1.5298 0.1194 0.0290; wall - entries 0.0001 s
+  rep 0 block: wall    1.635 s; entries (residual, Jacobian, factorization, solve) 0.0395 0.0012 0.0205 0.0034; wall - entries 1.5705 s; dense LU freed before in 0.0000 s
+  rep 0 dense: wall    1.779 s; entries (residual, Jacobian, factorization, solve) 0.0390 1.5996 0.1205 0.0203; wall - entries 0.0001 s; block LU freed before in 0.0000 s
+  rep 1 dense: wall    1.793 s; entries (residual, Jacobian, factorization, solve) 0.0384 1.6139 0.1207 0.0203; wall - entries 0.0001 s; dense LU freed before in 0.0000 s
+  rep 1 block: wall    1.714 s; entries (residual, Jacobian, factorization, solve) 0.0400 0.0012 0.0205 0.0034; wall - entries 1.6485 s; dense LU freed before in 0.0000 s
+  rep 2 block: wall    1.750 s; entries (residual, Jacobian, factorization, solve) 0.0368 0.0012 0.0204 0.0034; wall - entries 1.6878 s; block LU freed before in 0.0000 s
+  rep 2 dense: wall    1.897 s; entries (residual, Jacobian, factorization, solve) 0.0425 1.7135 0.1207 0.0202; wall - entries 0.0001 s; block LU freed before in 0.0000 s
+  rep 3 dense: wall    1.899 s; entries (residual, Jacobian, factorization, solve) 0.0392 1.7183 0.1215 0.0203; wall - entries 0.0001 s; dense LU freed before in 0.0000 s
+  rep 3 block: wall    1.798 s; entries (residual, Jacobian, factorization, solve) 0.0396 0.0012 0.0214 0.0038; wall - entries 1.7323 s; dense LU freed before in 0.0000 s
+  rep 4 block: wall    1.822 s; entries (residual, Jacobian, factorization, solve) 0.0409 0.0012 0.0209 0.0034; wall - entries 1.7558 s; block LU freed before in 0.0000 s
+  rep 4 dense: wall    1.948 s; entries (residual, Jacobian, factorization, solve) 0.0425 1.7621 0.1231 0.0205; wall - entries 0.0001 s; block LU freed before in 0.0000 s
+  loop's dense before: wall    1.947 s; entries (residual, Jacobian, factorization, solve) 0.0371 1.7681 0.1215 0.0202; wall - entries 0.0001 s
+  loop's dense after: wall    1.982 s; entries (residual, Jacobian, factorization, solve) 0.0437 1.7946 0.1231 0.0203; wall - entries 0.0001 s
+  release dense: wall    1.982 s; entries (residual, Jacobian, factorization, solve) 0.0405 1.7894 0.1238 0.0287; wall - entries 0.0001 s
+repeatability: two calls of one kind next to each other in time differ by at most 2.38% in their Jacobian (5 such pairs, the loop's two dense calls among them; bar 5%); over the run the dense calls' second entry went from 1.600 to 1.762 s: checks 2, 4 and 6 judge by 5%
+1. PASS: dense closure: the four entries miss at most 0.00% of a dense call (bar 0.5%)
+2. PASS: block closure: (entries + C - wall) / wall is +0.35%, the median over the pairs (+1.8%, -2.0%, +1.5%, -0.8%, +0.3%; bar 5%)
+3. PASS: the old reading falls short: the block call's second entry is at most 7.60e-04 of C (bar 0.1); it misses 99.92% of the Jacobian
+4. PASS: the fixed reading: (newton_step's t_jac - C) / wall is -0.28%, the median over the pairs (-1.7%, +2.1%, -1.4%, +0.8%, -0.3%; bar 5%); t_fill is step_timing's second entry in every call: True; t_call holds at least 100.00% of the call (bar 99.5%)
+5. PASS: the control can fire: the dense factorization is at least 6.32% of the call (over twice 0.5%)
+6. PASS: the loop's reading: (the loop record's t_jac - C) / t_call is -0.40% (bar 5%; t_jac 1.774 s, C 1.781 s, the mean of the dense calls before and after it, t_fill 0.0013 s); its t_call 1.884 s holds 100.00% of the 1.884 s call (bar 95%)
+7. PASS: the release: a dense call that frees a dense LU spends 0.0001 s outside its entries (0.00% of it), and freeing its own LU, of the same size, on its own takes 0.0000 s; the call less its entries and that release is +0.00% of it (bar 0.5%)
+information: freeing a dense LU before a timed call took 0.0000 to 0.0000 s; inside a Newton call that release is in no entry, and newton_step's t_jac holds it
+information: freeing a block LU before a timed call took 0.0000 to 0.0000 s; inside a Newton call that release is in no entry, and newton_step's t_jac holds it
+step_timing_check: PASS
+exit 0
+# load after: 2.82 2.22 2.18; cpu CPU     4.0% busy over 1s, 8 CPUs in 8 cores

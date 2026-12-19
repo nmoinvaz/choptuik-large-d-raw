@@ -83,3 +83,28 @@ Predictions on macm3, 4 threads, quiet as above:
 - `--reps=2 --mutate=drop`: exit 1, checks 1 and 7 fail (the dense factorization is 6.0-6.3% of a dense call, the
   dropped amount), the others pass (check 2 moves by the block factorization's 1.2% of a block call).
 - `--reps=2 --mutate=fill`: exit 1, checks 4 and 6 fail (t_fill is under 0.1% of C), the others pass.
+
+## Runs 2-4: the revised check at ec53f2c7 (2026-12-19 00:28-00:32 UTC)
+
+| run | command | exit | expected | failing checks |
+|---|---|---|---|---|
+| 2a | `--reps=5 --threads=4` | 0 | 0 | none |
+| 2b | `--reps=5 --threads=4` | 0 | 0 | none |
+| 2c | `--reps=5 --threads=4` | 0 | 0 | none |
+| 3 | `--reps=2 --threads=4 --mutate=drop` | 1 | 1, checks 1 and 7 | 1, 7 |
+| 4 | `--reps=2 --threads=4 --mutate=fill` | 1 | 1, checks 4 and 6 | 4, 6 |
+
+Every prediction held. Runs 2a-2c: neighbouring calls of one kind within 2.38%, 1.72% and 2.69% (judged); check 2
++0.35%, +0.35%, -0.32%; check 4 -0.28%, -0.28%, +0.38%; check 6 -0.40%, -0.22%, -0.15%; check 7 passes, the release
+printed as 0.0000 s. Run 3: checks 1 (6.31%) and 7 (+6.10%) fail, check 2 -0.38%. Run 4: checks 4 (-97.15%) and 6
+(-94.51%) fail.
+
+## Predictions for runs 5 and 6 (88502663: the tau control, releases in milliseconds)
+
+Check 2 had no runnable control: drop moves it by the block factorization's 1.2% only, and its other one is a build
+before #523. `--mutate=tau` runs the block calls with `jac_mutate=1` (their f64 lanes leave out the tau derivative), so
+their Jacobian is cheaper than the dense calls' C by the tau derivative's share of the columns. That share was 24-46% at
+M 160-192 (notes/HIGH_M.md section 4, builds before #523); at M 80 it is not measured.
+- Run 5, `--reps=2 --threads=4 --mutate=tau`: exit 1 with checks 2 and 4 failing, the block closure positive by the
+  share (entries + C exceed the wall). If the share at M 80 is under 5%, the control does not fire at this state.
+- Run 6, `--reps=5 --threads=4`: exit 0 as runs 2a-2c, with every release under 1 ms.
