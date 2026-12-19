@@ -1,0 +1,15 @@
+2026-12-19 07:08:05 M_1: cd /home/nathan/Source/prab-M/hp && taskset -c 0-5 /home/nathan/Source/venv-prab-M/bin/python /home/nathan/Source/raw-1300/I1300-dh370/e2e/scripts/bench_step.py step /home/nathan/Source/raw-1300/I1300-dh370/e2e/bench_r2/M_1 /home/nathan/Source/raw-1301/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-19 08:42:58 M_1 rc 0
+2026-12-19 08:42:58 K_1: cd /home/nathan/Source/prab-K/hp && taskset -c 0-5 /home/nathan/Source/venv-prab-K/bin/python /home/nathan/Source/raw-1300/I1300-dh370/e2e/scripts/bench_step.py step /home/nathan/Source/raw-1300/I1300-dh370/e2e/bench_r2/K_1 /home/nathan/Source/raw-1301/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-19 10:18:56 K_1 rc 0
+2026-12-19 10:18:56 K_2: cd /home/nathan/Source/prab-K/hp && taskset -c 0-5 /home/nathan/Source/venv-prab-K/bin/python /home/nathan/Source/raw-1300/I1300-dh370/e2e/scripts/bench_step.py step /home/nathan/Source/raw-1300/I1300-dh370/e2e/bench_r2/K_2 /home/nathan/Source/raw-1301/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-19 11:54:33 K_2 rc 0
+2026-12-19 11:54:33 M_2: cd /home/nathan/Source/prab-M/hp && taskset -c 0-5 /home/nathan/Source/venv-prab-M/bin/python /home/nathan/Source/raw-1300/I1300-dh370/e2e/scripts/bench_step.py step /home/nathan/Source/raw-1300/I1300-dh370/e2e/bench_r2/M_2 /home/nathan/Source/raw-1301/I1153-mm5/frontier/h22/W37/nh30975h22w_D3.009750_M320.npz --threads 6
+2026-12-19 13:29:31 M_2 rc 0
+compare_all exit 0 (must be 0)
+2026-12-19 13:29:31 bench done: compare_all 0
+arm   run 1 (s)  run 2 (s)   mean (s)  spread  time vs M  verdict
+M        5653.0     5657.3     5655.1   0.08%      +0.0%  reference
+K        5717.7     5697.6     5707.6   0.35%      +0.9%  NO GAIN
+bits: PASS
+decide exit 0
