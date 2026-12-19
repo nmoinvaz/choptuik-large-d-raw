@@ -74,3 +74,14 @@ evaluations whose H step was 2.9e-11 or less.
 
 - Prediction and stop rule unchanged (the floor rule; stopped by hand if max|g| is not cut by 10x over 3 iterations
   away from the floor), now at most 26 iterations in all.
+
+### Step 3, iterations 5-16 (`--modes=auto`, 4c307a76), stopped 02:54 UTC, and the restart with e2f91878
+
+`m5/run_part2.stdout`. With the inner tuned (H step 9.1e-14 at iteration 7, inner residual 1.1e-19) the full step went
+from (3.678159, 1.108107) back to (3.660501, 1.103490), and after more H steps one of 1.4e-3 reached (3.661869,
+1.102983), inside the winding cell. Then 4c307a76's auto took full steps in a row (iterations 14-16, each H step below
+1e-9), and the outer steps did not converge: 1.0e-8, 7.1e-6, 6.1e-9 (max|g| 4.5e-13, 6.9e-20, 3.9e-16). In the
+control every full step followed an H step. So the run was stopped during iteration 17's evaluation and resumes from
+iteration 16's full step with e2f91878's auto: an H step after every full step, and while the H step is above 1e-9.
+
+- Prediction and stop rule unchanged, at most 30 iterations in all.
