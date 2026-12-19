@@ -419,3 +419,23 @@ Compute 297 s.
   `--modes=H5,H5,nest --resume --max_iters=20`. Judge it as the converged runs were run: the floor rule plus the stall
   rule (max|g| at the evaluations after the H5 steps cut 10x within three of them), with the zero rule unchanged. No
   prediction of the outcome: the first evaluation should show max|g| near 490 x (2.9e-4)^2, about 4e-5.
+
+## Step 8: the nested schedule under the converged runs' rules (written 2026-12-19 05:52 UTC, before the run)
+
+Code: main 05803d6d (m7_zero_mp.py as of 76e8a673). Resume `m7/nest/zero.json` as it stands (it 4's full step of
+2.9e-4 taken; that point was never evaluated) with `--M=7 --rho=0.12 --modes=H5,H5,nest --resume --max_iters=20`,
+log `m7/nest/run8.log`. The rule is the coordinator's, fixed before the run (#1272 comment 7861883174):
+
+- **Run:** the floor rule (in the code) and the stall rule. No step clause. `step8.py m7/nest/zero.json` applies the
+  stall rule after every evaluation. It looks only at the evaluations after an H5 step, counted from it 5, since
+  step 8 starts from a new point. At each such evaluation from the fourth on, the smallest max|g| of the last three
+  must be at most a tenth of the smallest before them, else STALL. Its control is `step8.py --selftest`: a planted
+  flat sequence must stall, and it does.
+- **Record:** `step8.py` also prints the equilibrated condition number of Dg at every evaluation, computed the same
+  way as `cond_by_iter.txt` (it reproduces that file's values for it 0-4).
+- **Cap:** 1.5 h of compute for step 8. The run stops at 75 min, which leaves about 15 min for the check and its
+  control.
+- **Zero:** it counts only if `check --M=7 --zero=m7/nest/zero.json --rho=0.2 --xi1=0.3 --mixed` passes at 1e-20 and
+  its `--mutate=shift --tilt=m7/nest/check.json` control exits 1.
+- **Expected first evaluation (it 5):** max|g| near 490 x (2.9e-4)^2, about 4e-5, mostly in the rows from harmonic 5
+  up. 490 is the ratio measured after it 2's full step. No outcome prediction.
