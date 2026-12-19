@@ -59,3 +59,18 @@ Its zero, A = 2.71857918921174241298, w/w_inf = 0.99922840320656778341, lies ins
   same regime as the control's start.
 - Forecast: about as many iterations as the control (15), at about 230 s each: about 1 h, at most 20 iterations (77
   min). The run resumes from the pilot's record: `--resume --max_iters=20`, same modes.
+
+### Step 3, iterations 0-4 (H and full alternating), stopped 02:18 UTC, and the restart with --modes=auto
+
+`m5/pilot.stdout` (iteration 0), `m5/run_part1.stdout` (1-4), `m5/run.log`, `m5/zero.json`. The H steps cut the
+inner residual only 10-50 times (4.8e-9 -> 4.4e-10 -> [full] 2.3e-9 -> 4.2e-11 -> [full] 4.7e-10), against the
+control's 3.6e-8 -> 1.3e-13 and 2.3e-12 -> 2.6e-18. The full steps after them were set by that residual (leakage 0.34
+against an outer Schur complement of 2.8e-12 and 2.2e-14 at iteration 3, `m7_zero_mp.py structure`), not by the outer
+conditions: they moved (A, w/w_inf) by (+6.6e-3, +2.9e-3) and (+9.8e-3, +2.3e-3), to (3.678159, 1.108107), while the
+full step after the next H step pointed back by 2.2e-3. So the run was stopped after iteration 4 (an H step) and
+resumes from its record with `--modes=auto` (choptuik-large-d 4c307a76): an H step while the H step is
+above 1e-9, else a full step. In the control the full steps that worked followed H steps of 9e-8 or less and
+evaluations whose H step was 2.9e-11 or less.
+
+- Prediction and stop rule unchanged (the floor rule; stopped by hand if max|g| is not cut by 10x over 3 iterations
+  away from the floor), now at most 26 iterations in all.
