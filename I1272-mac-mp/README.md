@@ -1,0 +1,33 @@
+# I1272-mac-mp: the second S1 zero at M = 5 and 7 in multiprecision (m7_zero_mp.py --M), with the known zero as control
+
+Machine: MacBook Air M5 (macOS 27, Apple silicon), the coordinator's machine, one process at a time under `nice -n 10`.
+Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1272
+Code: branch `wip/i1272-mp` of choptuik-large-d, `solver/proof/m7_zero_mp.py` with `--M` (default 7, unchanged), on
+`certify_M.py`'s numerics (`numerics_point`: Taylor order 30, 256 bits, local tolerance 1e-32, placeholder start
+series; Newton steps at 768 bits). Python 3.14.7, python-flint 0.9.0, FLINT 3.6.0, mpmath 1.3.0 (no gmpy2).
+
+The M = 7 check is unchanged by `--M`: `m7_zero_mp.py check --zero=data/M7_zero_mp.json --rho=0.2 --xi1=0.3 --mixed`
+printed the same lines before and after the change (`m7check/`).
+
+The start series at r0 0.0622 (M = 5): its smallest term is 1e-64.0 at the known zero and 1e-54.7 at the second
+zero's seed (both at j 132-135 of 169), so the start is not what limits either zero.
+
+## Written down before the runs (2026-12-19 01:30 UTC)
+
+The issue's rule is unchanged: the second zero counts as converging when it survives at M = 5 and 7, with
+|F7/F5| <= 0.2 at the M = 5 zero, and an M 5 -> 7 shift smaller than the M 3 -> 5 shift.
+
+Every run: rho = xi1 = 0.12 (ray 5pi/16 from r0 to 0.12, arc at 0.12, all conditions at its end; notes/P6_scope.md
+8.1), modes H and full alternating (`--modes=H,full`, repeated), the floor rule of AGENTS.md as the stop (a full step
+that cuts max|g| by less than 10x with max|dz| <= 1e-12), at most 16 iterations. Stopped by hand if max|g| is not cut
+by 10x over 3 iterations away from the floor, or if steps 2-4 together pass 6 h of compute.
+
+### Control (`control/`): the known M = 5 zero from a displaced seed
+
+- Seed: the certified zero (`solver/proof/logs/A_M2_krawczyk_M5_1e-10.log`; A in [2.71857918921174,
+  2.71857918921175], w/w_inf in [0.999228403206567, 0.999228403206568]) with its harmonics B3, C3, B5, C5 unchanged,
+  and (A, w/w_inf) moved by (+0.005, +0.0025): one winding cell of the second zero's M = 5 grid (gz2f, A step 0.005,
+  w step 0.0025), the size of its location's uncertainty.
+  `--p=2.72357918921174,1.001728403206567,0.149203574911447,0.0147190524902513,0.00840534690576166,0.00147034518159157`
+- Prediction: the run stops at the floor rule with its zero within 1e-12 of the certified zero in both A and
+  w/w_inf. PASS iff it does; otherwise the control FAILS and the work stops there.
