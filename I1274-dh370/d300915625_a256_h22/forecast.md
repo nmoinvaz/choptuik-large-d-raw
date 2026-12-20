@@ -40,3 +40,19 @@ lam: t5's registered forecast for M' 320 is 9.0618051, if lam follows Delta; the
 | stop rule | go | go (stored 1.317e-26, control 1.25e-4), main run started 06:34:34 UTC | hit |
 
 The stored check starts above 1e-26, so Newton step 1 must cut it by 3x or end at or below 1e-26 to pass the new gate. Step 1 is due about 08:00 UTC.
+
+## Scored: the `--match out` check (t5 m496; 06:41 UTC)
+
+`chk_out.log`: `match None`, stored plan, 2 threads, |F| 6.811e-28 (the state's 6.81e-28): the 1.317e-26 of the other checks is the valley-match offset, not the state. Not forecast before; the forecast's stored row (1e-27) was for the pilot's arrangement, so it missed by the arrangement.
+
+## Scored: Newton steps 1 and 2 (read 08:38 UTC; run.log, gate.out; both gates pass, factor starts 08:37)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 1: max abs F after | 7e-28 (1e-28 to 5e-27) | 1.923e-28 (from 1.317e-26, a 68x cut), dDelta +1.515e-31 | in range, 3.6x below the point |
+| Newton step 2: max abs F after | 7e-28 (1e-28 to 1e-26) | 1.063e-28 (cut 1.8x), dDelta -1.212e-32 | in range, at the low edge |
+| gate 1 (stop only if cut under 3x AND above 1e-26) | P(stop) 0.03 | passes (cut 68x) | hit |
+| gate 2 (at most 1e-26) | P 0.9 | passes, no stop | hit |
+| Newton seconds per step | 5,000 (t5: 4,400 to 5,600; mine 4,000 to 6,500) | 3683 and 3691 | MISS, 26% below the point and below both ranges (0.425 of the M 320 mean, against the (256/320)^3 = 0.512 I scaled by: the stored plan has fewer steps on this grid than M 320's) |
+
+The factor started 08:37 UTC. The Newton time is 0.425 of M 320's; if the factor follows 0.425 to 0.512 of 36,559 s, it takes 15,500 to 18,700 s and ends 12:55 to 13:50 UTC, the run about 13:10 to 14:10.

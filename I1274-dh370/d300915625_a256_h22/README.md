@@ -23,3 +23,8 @@ Changes from `../d300915625_m320_h22/`:
 - Stop and report at once: lam needing more than 6 iterations, or any stop rule firing.
 
 Files: forecast.md, chain.sh, gate.sh, rule.py, checks.log, chk_*.log, probe_stop.txt, run.log (with /usr/bin/time -v), rii_a256_block, d300915625_a256_h22_newton.npz, stamps.log.
+
+## The check's 1.317e-26 against the state's 6.81e-28 (t5 m496)
+
+The stored check reads 1.317e-26, the state's own |F| on its plan is 6.81e-28 (dh170's a320: 1.134e-26 against 6.27e-28). Cause (t5, confirmed here): rii.py checks with `--match valley` (the valley's inner node, the log's `match 6`), while the solver that made the state (pilot.py) evaluates |F| with match_node null (the log's `match None`); macm3 met the same gap on W5 on 2026-12-15 (3.333e-26 against 9.97e-28; raw I1274-macm3/d3107500_m320_h22/README.md, a30b06386).
+Run beside the main run, 06:38 to 06:41 UTC, at 2 threads under `nice -n 19` (214 s, 389 MB): the stored check's command with `--match out`, `rii.py chk_out in_W56_a256.npz --tilt --check_only --sigma 0 --plan stored --match out --threads 2`, log `chk_out.log`: `match None ... plan stored; |F| 6.811e-28`, the state's value to four digits (6.81e-28). So the state is the solved one and the 1.317e-26 is the valley-match arrangement's offset. The main run goes on in rii's own arrangement; its `--newton 2` steps converge the state there and the step-2 bar of 1e-26 decides.
