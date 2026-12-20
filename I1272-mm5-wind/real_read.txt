@@ -1,0 +1,20 @@
+2026-12-20 09:40 UTC
+== read --grid=real_grid.jsonl --zero=3.6619102406,1.1029741827   (the M = 5 second zero, for distance only)
+real_grid.jsonl: 25 points, 0 not converged [], 0 missing []
+box i 0-4 (A 3.6555-3.6755), j 0-4 (w 1.0945-1.1045)
+   cell (2, 1) A 3.6655, w 1.0970: winding +1, largest step 139.0 deg
+   cells 16 (0 incomplete), winding cells 1, sum +1
+   box winding +1; largest phase step 139.0 deg between ((2, 1), (3, 1)) (bar 160)
+   bilinear zero of cell (2, 1): s 0.6164, t 0.2741 -> A 3.6685821, w/w_inf 1.0976853; stored zero (3.6619102406, 1.1029741827): off by +6.67e-03, -5.29e-03 = 1.33, 2.12 cells
+   tuned harmonics against the predicted start: largest move 6.82e-06 at (2, 2) (bar 0.0001); 25 of 25 records read
+VERDICT ONE
+exit 0
+== the same with --mutate=offset
+real_grid.jsonl: 25 points, 0 not converged [], 0 missing []
+[mutated: offset, box from column 3, so the winding cell (2, 1) is outside]
+box i 3-4 (A 3.6705-3.6755), j 0-4 (w 1.0945-1.1045)
+   cells 4 (0 incomplete), winding cells 0, sum +0
+   box winding +0; largest phase step 74.4 deg between ((3, 1), (3, 2)) (bar 160)
+   tuned harmonics against the predicted start: largest move 6.82e-06 at (2, 2) (bar 0.0001); 25 of 25 records read
+VERDICT NONE
+exit 0
