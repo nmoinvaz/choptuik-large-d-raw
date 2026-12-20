@@ -42,3 +42,15 @@ lam: t5's registered sigma is 9.3095, from a fit of lam against Delta to the 16 
 | stop rule | go | go (stored 2.132e-27, control 8.72e-5), main run started 13:28:42 UTC | hit |
 
 Gate 1 passes if Newton step 1 ends at or below 1e-26 (the start is 2.1e-27), so the gate cannot stop the unit unless the step raises |F| above 1e-26. Step 1 is due about 15:30 UTC.
+
+## Scored: Newton steps 1 and 2 (read 17:34 UTC 12-20; run.log, gate.out; both gates pass, factor starts 17:34)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 1: max abs F after | 3e-28 (1e-28 to 3e-27) | 1.939e-27 (from 2.132e-27, a 1.1x cut), dDelta +2.184e-31 | in range, above the point: the state starts at 2.1e-27, so little is left to cut |
+| Newton step 2: max abs F after | 2e-28 (1e-28 to 3e-27) | 8.835e-29 (cut 22x), dDelta -1.596e-31 | just below the range, 2.3x under its low edge |
+| gate 1 (P(stop) 0.05) | pass | passes (1.939e-27, below 1e-26) | hit |
+| gate 2 (P 0.95) | pass | passes (8.835e-29) | hit |
+| Newton seconds per step | 7,200 (6,000 to 9,500) | 7408 and 7287 | hit (+2.9%, +1.2%) |
+
+The factor started 17:34 UTC. At 1.953 x a256's 16,592 s (32,400 s) it ends about 02:35 UTC 21 Dec, the iterations and the last step after that; the run ends about 03:00 UTC. Memory at 4 h 05 min: 1.89 GB RSS, 977% CPU, still in Newton/factor start.
