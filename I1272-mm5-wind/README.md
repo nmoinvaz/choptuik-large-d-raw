@@ -22,7 +22,8 @@ steps at 768 bits). Python 3.14.10, python-flint 0.9.0, FLINT 3.6.0, mpmath 1.3.
 ## Rules, fixed before the grids ran
 
 Posted on #1272 at 07:01 UTC (https://github.com/nmoinvaz/choptuik-large-d/issues/1272#issuecomment-7882285746),
-code 121a7600. In short:
+code 121a7600, amended at 07:24 UTC (comment 7882572140: the tuning schedule and the start; the bars
+unchanged). In short:
 
 - r1 = g_o + Dg_oH s_H at a point whose H step is at most 1e-14 and whose r1 agrees with the previous evaluation's to
   1e-3 relative; at most 10 evaluations, one retry from another neighbour. System rho = xi1 = 0.12.
@@ -38,5 +39,10 @@ code 121a7600. In short:
 
 ## Runs
 
-- `ctl_grid.*`, `ctl_pts/`, `real_grid.*`, `real_pts/`: the grids (`m7_wind.py grid`, 4 processes each), started
-  07:01 UTC.
+- `superseded_121a7600/`: the first start of both grids, 07:01-07:23 UTC, stopped and not counted. On 121a7600 the
+  tuning at control point (0,2) took a plain H step of 7.8e-7 while the rows from harmonic 5 up had a residual of
+  7.0e-4, and the next H step was 5.6e-6 (step 5's failure). 9a64d083 takes an H5 step whenever it is above 1e-3 of
+  the H step, 3333a587 adds the second-order start along the grid line (speed only), and ca86f641 lets the drivers
+  read their process count from `real.procs` and `ctl.procs`. The grids that ran there had points on two codes
+  (121a7600 and 9a64d083), so both were rerun from scratch (amendment, #1272 comment 7882572140).
+- `ctl_grid.*`, `ctl_pts/`, `real_grid.*`, `real_pts/`: the counted grids, all on ca86f641, started 07:24 UTC.
