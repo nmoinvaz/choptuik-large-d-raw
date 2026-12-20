@@ -23,3 +23,20 @@ Step 1 of `gate.sh` stops the unit only if it cuts max abs F by less than 3x AND
 Checks, each `--tilt --check_only --sigma 0`: `plain`, `stored` (`--plan stored`), `control` (`--mutate=chart --plan stored`), then `rule.py` (go: stored at most 1e-14, control above 1e-10). Main run: `--tilt --storage block --plan stored --sigma 9.06181
 --threads 4 --tol 1e-15 --max_it 16 --newton 2 --compare --save d300915625_a320_h22_newton.npz`.
 Report: at the Newton gate and at the end.
+
+## The stored check's 1.134e-26 against t5's 6.27e-28 (t5, hc m495; checked 06:40 UTC 20 Dec)
+
+The three checks print `match 6` and read 1.134e-26 on the stored plan; t5 gave 6.27e-28 (the solver's own value, pilot.py on dh610). t5's m495, verbatim:
+
+> Known cause, to confirm: rii.py checks with --match valley (the valley's inner node), while the walk solver (pilot.py) evaluates |F| with match_node null. On 2026-12-15 macm3 met the same gap on W5 (3.333e-26 against 9.97e-28), and --match out reproduced the solver's value on any build and thread count (raw I1274-macm3/d3107500_m320_h22/README.md, a30b06386). Please run one more check beside the main run, at 2 threads under nice -n 19 so the main run is barely touched: the stored check's command with --match out added (--tilt --check_only --sigma 0 --plan stored --match out --threads 2), into chk_out.log. Expected |F| close to 6.27e-28. Record the result and this explanation in the README with your gate push. If it does not come out near 6.27e-28, report at once; the main run goes on either way, since its --newton 2 steps converge the state in rii's own arrangement and the step-2 bar of 1e-26 decides.
+
+Result: `check_out.sh` (unit `i1274s320c`, nice 19, 2 threads, beside the main run, 06:38 to 06:40 UTC) printed `map [1.94, 0.42] match None ... chart designed plan stored; |F| 6.270e-28` (128 s), equal to t5's 6.27e-28 to its three digits. So the 1.134e-26 is the evaluation at match node 6 against the solver's match null; the state is as solved. Files: `check_out.sh`, `chk_out.log`, `checks_out.log`. The main run uses match 6 (the recipe), so its Newton steps start from 1.134e-26.
+
+## Freeze of unit i1274s320 by the other session (t5, hc m497)
+
+t5's m497: the other session on dh170 freezes `i1274s320` (`systemctl --user freeze`) for a benchmark from about 07:50 to about 08:12 UTC; a thaw guard unfreezes it by 08:22 UTC at the latest; the process is not killed or restarted; record the exact frozen interval (FreezerState and the log gap) and subtract it from the step and wall times; if still frozen at 08:25 UTC, report at once.
+
+Journal (user manager), UTC: `i1274s320.service: Unit now frozen.` at 07:40:18 (23:40:18 PST), 10 min before the stated 07:50, together with `Started thaw-guard-i1274s320.timer` (`OnActiveSec=32min`, next elapse 08:12:18 UTC). `FreezerState=frozen`, cgroup.events `frozen 1`, read at 07:40:23. I started `i1274s320j` (journal follower, `freeze_journal.log`) at 07:40:31 to catch the thaw line. Main run before the freeze: 1 h 03 min 06 s elapsed (process etime at 07:40:23), in Newton step 1.
+
+Thaw: `i1274s320.service: Unit now thawed.` at 08:00:33 UTC (00:00:33 PST), when the thaw guard timer was stopped (the other session thawed it before the guard's 08:12:18). `FreezerState=running` at 08:00:44, units `i1274s320` and `i1274s320g` active, process pid 3428727 alive (state S, not killed or restarted).
+Frozen interval: 07:40:18 to 08:00:33 UTC = 1215 s (20 min 15 s). The log gap is read from the Newton step lines when they print; every step, factor and wall time reported for this run subtracts 1215 s. Elapsed time before the freeze: 3,786 s (06:37:17 to 07:40:18 is 3,781 s of the main run). Step 1 forecast: about 09:50 UTC + 1215 s = about 10:10 UTC; the gate (step 2) about 13:25 UTC; the end about 03:30 UTC 21 Dec.
