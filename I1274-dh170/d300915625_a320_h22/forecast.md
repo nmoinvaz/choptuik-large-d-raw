@@ -1,0 +1,37 @@
+# Forecast: gamma on W56's stretched-grid state at M' 320 (#1302 A320), D 3.00915625, 22 nodes, 4 threads (written 2026-12-20 06:35 UTC, before any check line was read)
+
+Machine dh170, 4 threads (one per core), nice 10. Another session of t5's may run short benchmarks (user units such as cbw-kaby.service) and freeze my unit for a few minutes; I widen the time ranges upward for that.
+Reference at M 320 on this machine (W47, D 3.0094375, 5712 uniform-grid steps, B's x86 run beside it for the first 4 h 53 min): checks 48, 28, 28 s; Newton 11,586 and 11,579 s (W43 alone 10,794 and 10,911 s); factor 48,681 s; iterations 268.6, 209.5, 210.0 s; compare 212.6 s; peak 3.078 GB; wall 72,827 s. The M 384 run here (6120 steps): Newton 19,160 and 19,346 s, factor 95,718 s.
+This state: 5639 steps in its stored plan (W47: 5712), so the same cost per step as W47 less 1.3%, plus whatever the mapped solver adds (the map applies a g' factor per point; I put it at 0 to +15%).
+Start residual: 6.27e-28 (t5), already under the 1e-26 bar and near the Newton floor (W47 ended step 2 at 6.5e-29, W43 at 1.5e-27, the M 384 run at 1.4e-27). So Newton moves F little and Delta by about 1e-31.
+Registered (comment 7881942508): lam 9.0618051 if it follows Delta (within 2.9e-5 counts as following); lam(a320) - lam(a256) 4.2e-8 if it follows Delta.
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| check lines print `map [1.94, 0.42]` and `chart designed` | yes, P 0.95 | | the order; a stop if not |
+| `plain` check max abs F | 1e-27 | 1e-28 to 1e-12 | the state's own plan is the designed plan (`map_planned`); at M 384 plain equalled stored; information only |
+| `stored` check max abs F | 7e-28 | 3e-28 to 3e-27 | t5's 6.27e-28 on that plan, here in rii.py's own setup of the map and chart |
+| `control` (`--mutate=chart --plan stored`) max abs F | 3e-4 | 1e-6 to 1e-2 | 3.6e-4 at W47, 1.553e-4 at M 384; h and h' times 1.01 on the stretched chart |
+| check seconds (plain, stored, control) | 60, 35, 35 | 25 to 250 | 48, 28, 28 s at W47, plus the map |
+| stop rule | go, P 0.95 | | stored 6e-28 is 1e13 under the 1e-14 bar |
+| Newton seconds per step | 11,600 | 9,500 to 15,000 | W47's 11,586 s (beside B), 5639 against 5712 steps, plus the map and any benchmark |
+| Newton max abs F after step 1 | 4e-28 | 1e-29 to 1e-26; P(at most 1e-26) 0.92 | start 6.27e-28 at the floor |
+| Newton max abs F after step 2 (bar 1e-26) | 3e-28 | 1e-29 to 1e-26; P(at most 1e-26) 0.92 | the floor; 6.5e-29 to 1.5e-27 at the other points |
+| Newton dDelta per step | magnitude 1e-31 | 1e-34 to 1e-28 | 3.4e-31 and -2.5e-31 at the second steps of W47 and the M 384 run |
+| gate 1 (stops only if cut < 3x and above 1e-26) | goes on, P 0.92 | | |
+| factor seconds, 4 threads | 48,700 | 42,000 to 62,000 | 48,681 s at W47, 48,559 s at W43 (alone); the map changes the pivots, not the size |
+| pivots smallest / largest | 2e-5 / 8e3 | 1e-6 to 1e-4 / 1e3 to 1e5 | 2.32e-5 / 7.67e3 (W47); the stretched grid shifts the scale of the rows |
+| iterations to tol 1e-15 | 3 | 3 to 6 | sigma 9.06181 is 5.4e-7 relative above the registered lam 9.0618051; W47 (5.4e-7 off) took 3 |
+| seconds per iteration | 270, 215, 215 | 190 to 400 | 268.6, 209.5, 210.0 at W47 |
+| lam | 9.0618051 | 9.06177 to 9.06184 (registered: within 2.9e-5 of 9.0618051 follows Delta) | Delta of this state is 2.0509519259, the M 384 state's 2.0509531383, the M 320 uniform state's about 2.05095...; lam follows Delta with slope -23.69 per unit Delta |
+| gamma = 1/lam | 0.11035322 | 0.11035288 to 0.11035358 | 1/9.0618051 |
+| lam(a320) - lam(M 384, 9.0617763363) | +2.88e-5 | +0 to +6e-5 | registered; the M 384 state's Delta is 1.2e-6 above this one's |
+| max abs M(lam)x / max abs x | 1e-25 | 1e-28 to 1e-23 | 5.6e-26 at W47, 6.6e-24 at M 384 |
+| lam(after) - lam(before Newton) | magnitude 3e-28 | 1e-31 to 1e-24 | W47: 0.7 times the start F |
+| max resident set | 3.1 GB | 3.0 to 3.8 | 3.078 GB at W47 |
+| total wall | 73,500 s (20.4 h) | 60,000 to 95,000 | checks 130 + 2 Newton 23,200 + factor 48,700 + 3 iterations 700 + residual 60 + compare 215 |
+| exit code | 0 | P 0.85 | |
+| end of the run | about 03:10 UTC 21 Dec | 22:30 UTC 20 Dec to 09:00 UTC 21 Dec | starts about 06:50 UTC 20 Dec |
+| Newton gate (step 2 passes) | about 14:00 UTC 20 Dec | 11:30 to 18:00 | |
+
+Pass (t5): the control fires (above 1e-10), the stored check is at most 1e-14, step 1 does not stop under the new gate, step 2 ends at most 1e-26, the iterations reach 1e-15 within the 16-step cap.
