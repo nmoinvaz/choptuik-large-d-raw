@@ -1,0 +1,20 @@
+2026-12-20 09:02 UTC
+== read --grid=ctl_grid.jsonl --zero=2.7192377412369632,1.0000255631990334
+ctl_grid.jsonl: 16 points, 0 not converged [], 0 missing []
+box i 0-3 (A 2.7120-2.7270), j 0-3 (w 0.9965-1.0040)
+   cell (1, 1) A 2.7170, w 0.9990: winding +1, largest step 120.5 deg
+   cells 9 (0 incomplete), winding cells 1, sum +1
+   box winding +1; largest phase step 120.5 deg between ((1, 1), (2, 1)) (bar 160)
+   bilinear zero of cell (1, 1): s 0.4563, t 0.4003 -> A 2.7192813, w/w_inf 1.0000008; stored zero (2.719237741236963, 1.0000255631990334): off by +4.35e-05, -2.48e-05 = 0.01, 0.01 cells
+   tuned harmonics against the predicted start: largest move 6.06e-06 at (0, 2) (bar 0.0001); 16 of 16 records read
+VERDICT ONE
+exit 0
+== the same with --mutate=offset (must give NONE)
+ctl_grid.jsonl: 16 points, 0 not converged [], 0 missing []
+[mutated: offset, box from column 2, so the winding cell (1, 1) is outside]
+box i 2-3 (A 2.7220-2.7270), j 0-3 (w 0.9965-1.0040)
+   cells 3 (0 incomplete), winding cells 0, sum +0
+   box winding +0; largest phase step 72.3 deg between ((2, 1), (2, 2)) (bar 160)
+   tuned harmonics against the predicted start: largest move 6.06e-06 at (0, 2) (bar 0.0001); 16 of 16 records read
+VERDICT NONE
+exit 0

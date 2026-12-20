@@ -1,0 +1,9 @@
+2026-12-20 09:02 UTC
+== noise --grid=ctl_grid.jsonl --rerun=ctl_noise_i1_j1.json
+(1, 1) A 2.7170 w 0.9990: r1 2.804653e-19+1.119582e-19j, re-solve 2.804653e-19+1.119582e-19j (prec 320, num_tol 1e-36, start /Users/nathan/Source/t5-1272w-run/I1272-mm5-wind/ctl_pts/i2_j1.json); |dr1| 0.00e+00; / smallest cell change 7.25e-19 = 0.00e+00 (bar 0.001); / |r1| = 0.00e+00 (bar 0.001); phase 0 deg: PASS
+NOISE PASS
+exit 0
+== the same with --mutate=noise (must FAIL)
+(1, 1) A 2.7170 w 0.9990: r1 2.804653e-19+1.119582e-19j, re-solve 2.834852e-19+1.119582e-19j (prec 320, num_tol 1e-36, start /Users/nathan/Source/t5-1272w-run/I1272-mm5-wind/ctl_pts/i2_j1.json); |dr1| 3.02e-21; / smallest cell change 7.25e-19 = 4.16e-03 (bar 0.001); / |r1| = 1.00e-02 (bar 0.001); phase 0.21 deg: FAIL [mutated: noise]
+NOISE FAIL
+exit 1
