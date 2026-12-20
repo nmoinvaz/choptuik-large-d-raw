@@ -56,3 +56,22 @@ The stored check starts above 1e-26, so Newton step 1 must cut it by 3x or end a
 | Newton seconds per step | 5,000 (t5: 4,400 to 5,600; mine 4,000 to 6,500) | 3683 and 3691 | MISS, 26% below the point and below both ranges (0.425 of the M 320 mean, against the (256/320)^3 = 0.512 I scaled by: the stored plan has fewer steps on this grid than M 320's) |
 
 The factor started 08:37 UTC. The Newton time is 0.425 of M 320's; if the factor follows 0.425 to 0.512 of 36,559 s, it takes 15,500 to 18,700 s and ends 12:55 to 13:50 UTC, the run about 13:10 to 14:10.
+
+## Scored: factor, iterations and end (read 13:21 UTC 12-20; run.log, exit 0)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor seconds | 18,700 (15,000 to 24,000) | 16,592 (0.454 of M 320's 36,559) | hit, 11% below the point |
+| smallest / largest pivot | 3e-5 / 1e4 | 4.67e-5 / 4.02e3 | hit |
+| sign of M(sigma) | +0 | +0 | hit |
+| lam | 9.061805 (9.0617 to 9.0620) | 9.061764317004312492 | in range, 4.1e-5 below the point; sigma 9.06181 was 4.6e-5 above lam (the forecast assumed 5e-6 above) |
+| gamma = 1/lam | 0.1103551 (0.110353 to 0.110366) | 0.11035378597559746049 | in range, 1.3e-7 below the point |
+| iterations to tol 1e-15 | 3 (3 to 6) | 4 (last change -8.3e-19, correction 1.3e-21) | hit; sigma's 4.6e-5 miss added one |
+| seconds per iteration | 160 (110 to 260) | 103.6, 88.5, 70.0, 71.2 | MISS, below the range (0.35 to 0.4 of M 320's) |
+| max abs M(lam)x / max abs x | 1e-26 (1e-27 to 1e-15) | 5.335e-27 | hit |
+| lam(after Newton) - lam(before), magnitude | 1e-22 (1e-24 to 1e-17) | +2.469e-23 (gamma -3.007e-25) | hit |
+| max resident set | 2.1 GB (1.7 to 2.8) | 2.16 GB | hit |
+| whole run | 30,600 s (27,700 to 34,600) | 24,398 s (6:46:38 wall, 973% CPU) | MISS, 20% below the point and below the range: Newton (3,690 s) and the iterations were faster than the cubic scaling |
+| exit code | 0 | 0 | hit |
+
+Net: three misses, all on time and all fast (Newton seconds, seconds per iteration, whole run). lam is in the forecast range but 4.1e-5 below t5's point 9.0618051 (which assumes lam follows Delta); the M' 320 reading on the same grid (dh170) gives the gap.
