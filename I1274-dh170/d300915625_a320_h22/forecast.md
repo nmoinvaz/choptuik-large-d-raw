@@ -49,3 +49,17 @@ Pass (t5): the control fires (above 1e-10), the stored check is at most 1e-14, s
 
 Discrepancy to report: t5 gave |F| 6.27e-28 for this state on its plan (dh610, pilot.py); rii.py's check on dh170 reads 1.134e-26 on the stored plan, 18 times higher and just above the gate's 1e-26 bar. I did not test why (a different residual evaluation in rii's setup of the map and chart, or the machine, are the candidates). It means Newton step 1 starts above the bar, not below it. The gate stops step 1 only if it cuts less than 3x and ends above 1e-26.
 The main run started 06:37:17 UTC (units `i1274s320`, gate `i1274s320g`). Step 1 is forecast to end about 09:50 UTC, step 2 about 13:05 UTC.
+
+## Scored: the Newton gate (log times; read 12:27 UTC 20 Dec; gate.sh passed step 2 at 12:26:24 UTC)
+
+Two freezes by the other session are inside step 1: 1215 s (07:40:18 to 08:00:33) and 955 s (08:08:14 to 08:24:09), 2170 s in all (journal). Step 1's log time 11,582 s minus 2170 s is 9,412 s net.
+
+| row | forecast | got | score |
+|---|---|---|---|
+| Newton seconds per step | 11,600 (9,500 to 15,000) | step 1: 11,582 logged, 9,412 net of the freezes; step 2: 9,336 (no freeze) | miss, just under the range at 9,412 and 9,336 (-19% against the point): the forecast scaled W56 M 320 on the 22-node state at 11.6 ks (+7% beside-job cost) and the run had nothing beside it |
+| Newton max abs F after step 1 | 4e-28 | 3.416e-28 (from 1.134e-26, cut 33x) | hit |
+| Newton max abs F after step 2 | 3e-28 | 5.901e-28 (up from 3.416e-28, 1.7x) | hit within a factor 2; the step does not cut, so |F| sits at its floor here, in rii's arrangement (match 6) |
+| Newton dDelta per step | not forecast as a number | -2.117e-31 and +2.318e-31 | |
+| Newton gate (step 2 at or below 1e-26) | about 14:00 UTC | 12:26:24 UTC (about 13:41 with the freezes, as revised) | miss, 75 min early after the revision: both steps ran 19% under the forecast |
+
+Gate passed: gate 1 (cut at least 3x) went on, gate 2 (5.901e-28 at most 1e-26) goes on to the factor; `i1274s320g` ended, `i1274s320` active. The AGENTS.md floor rule: step 2's cut is under 10x (it rose) and its max|dz| is not read here, so I read it at the end; t5's bar of 1e-26 decides, as ordered. The factor is forecast at 48,700 s from about 12:26 UTC, so the end of the run about 02:20 UTC 21 Dec (the freezes are behind it).

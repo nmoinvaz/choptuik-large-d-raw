@@ -46,3 +46,5 @@ t5's m498 (correction to m497): the freeze ran 07:40:18 to 08:00:33 UTC (20 min 
 t5's m499: the other session freezes `i1274s320` again from about 08:09 to about 08:26 UTC (thaw guard by 08:41); record the exact interval from the journal and subtract it; if still frozen at 08:45 UTC, report at once. The journal follower `i1274s320j` (`freeze_journal.log`) stays on for it.
 
 Second freeze (journal, UTC): `Unit now frozen.` 08:08:14 (00:08:14 PST), `Unit now thawed.` 08:24:09 (00:24:09 PST; the guard timer, due 08:40:14, was stopped by the other session). Frozen 955 s (15 min 55 s). `FreezerState=running` at 08:24:18, units active, process alive. Total frozen so far 1215 + 955 = 2170 s; every step, factor and wall time reported for this run subtracts that (and any later freeze). New forecast: step 1 about 10:26 UTC, gate about 13:41 UTC, end about 03:46 UTC 21 Dec.
+
+t5's m500: the second freeze ran 08:08:14 to 08:24:09 UTC (955 s), per the other session, which will not freeze dh170 again today; total frozen 1215 + 955 = 2170 s. Same as the journal times above.
