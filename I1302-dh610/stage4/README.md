@@ -48,3 +48,11 @@ margin within 7.1e-10 of the model's.
 | time a point | at most 6700 s (stage 3's), since the tilted segment has 470 steps, not 799 + 216 |
 | walk, 24 points | about 22 h |
 | e320 estimate | −2.56e-10 at W103, −3.81e-10 at W114, −5.88e-10 at W126 |
+
+## Addendum, 19:10 UTC 20 Dec (after the walk started; changes no bar)
+
+The M′ check of the re-noded seed (raw `I1302-mm5/s4mcheck/`, 1ea93cb44, F765) gives e320 = Δ∞ − Δ(320) = +2.36e-11 at
+W102 on the new nodes, against −2.47e-10 on the old ones. The two node sets' Δ∞ estimates agree to 3.7e-12. So the walk's
+`e320_estimate` column, made from the old nodes' two checks, is about 10 times too large and has the wrong sign. The
+running walk keeps it (its script is not edited while it runs). The export of stage 4's points into main recomputes the
+column from the new nodes' checks: this one, and W126's at the end.
