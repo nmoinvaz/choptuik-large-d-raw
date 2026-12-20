@@ -28,3 +28,17 @@ lam: t5's registered sigma is 9.3095, from a fit of lam against Delta to the 16 
 | max resident set | 3.4 GB | 3.0 to 4.0 | 2.16 GB x 1.5625 |
 | whole run | 48,000 s (13.3 h) | 40,000 to 60,000 | 2 x 7,200 + 32,400 + 4 x 170 + final step + checks; the timeout is 30 h |
 | exit code | 0 | P 0.9 | |
+
+## Scored: the checks, the stop rule and the `--match out` check (read 13:31 UTC 12-20; checks.log, checks_out.log, probe_stop.txt)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| check line prints | ` M 320 map [1.94, 0.42] ... chart designed` | all three print it (plain, stored, control); the guard passed | hit |
+| `stored` check | 2e-26 (1e-27 to 1e-24) | 2.132e-27 | in range, 9x below the point: there is no match-6 offset on this state, the check reads the state's own value |
+| `plain` check | equal to stored | 2.132e-27 | hit |
+| `control` | 1.5e-4 (1e-6 to 1e-2) | 8.723e-5 | in range |
+| `--match out` check | 2.13e-27 (2.0 to 2.3e-27) | 2.132e-27 (`match None`, 2 threads, nice 19, 156 s) | hit; equal to the match-6 reading |
+| check seconds | 22 (12 to 60) | 25, 19, 19 | hit |
+| stop rule | go | go (stored 2.132e-27, control 8.72e-5), main run started 13:28:42 UTC | hit |
+
+Gate 1 passes if Newton step 1 ends at or below 1e-26 (the start is 2.1e-27), so the gate cannot stop the unit unless the step raises |F| above 1e-26. Step 1 is due about 15:30 UTC.
