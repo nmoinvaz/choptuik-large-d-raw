@@ -35,3 +35,17 @@ Registered (comment 7881942508): lam 9.0618051 if it follows Delta (within 2.9e-
 | Newton gate (step 2 passes) | about 14:00 UTC 20 Dec | 11:30 to 18:00 | |
 
 Pass (t5): the control fires (above 1e-10), the stored check is at most 1e-14, step 1 does not stop under the new gate, step 2 ends at most 1e-26, the iterations reach 1e-15 within the 16-step cap.
+
+## Scored: the checks (read 06:37 UTC 20 Dec; rule decided 06:37:17 UTC: go)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| check lines print `map [1.94, 0.42]` and `chart designed` | yes | yes, all three | hit |
+| `plain` max abs F | 1e-27 (1e-28 to 1e-12) | 1.134e-26 (equal to stored: the own plan is the stored plan) | hit, 11 times the point |
+| `stored` max abs F | 7e-28 (3e-28 to 3e-27) | 1.134e-26 | miss, 3.8 times the top of the range, 18 times t5's 6.27e-28 |
+| `control` max abs F | 3e-4 (1e-6 to 1e-2) | 2.983e-05 | hit |
+| check seconds (plain, stored, control) | 60, 35, 35 (25 to 250) | 23, 22, 22 | miss, just under the range: the map costs nothing here and the machine had nothing beside the job |
+| stop rule | go | go | hit |
+
+Discrepancy to report: t5 gave |F| 6.27e-28 for this state on its plan (dh610, pilot.py); rii.py's check on dh170 reads 1.134e-26 on the stored plan, 18 times higher and just above the gate's 1e-26 bar. I did not test why (a different residual evaluation in rii's setup of the map and chart, or the machine, are the candidates). It means Newton step 1 starts above the bar, not below it. The gate stops step 1 only if it cuts less than 3x and ends above 1e-26.
+The main run started 06:37:17 UTC (units `i1274s320`, gate `i1274s320g`). Step 1 is forecast to end about 09:50 UTC, step 2 about 13:05 UTC.
