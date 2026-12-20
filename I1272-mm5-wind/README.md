@@ -36,6 +36,7 @@ unchanged). In short:
 - Resolution: every phase step between neighbours at most 160 deg. Branch: tuned harmonics within 1e-4 of the
   predicted start.
 - Verdict: ONE (|box| 1, one winding cell), NONE (box 0, no winding cell), else UNDECIDED.
+- Cap: 3 h of mm5 wall time from 06:45 UTC, moved to 10:30 UTC at 07:40 (the 07:24 rerun), final.
 
 ## Runs
 
