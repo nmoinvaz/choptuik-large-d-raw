@@ -1,0 +1,54 @@
+== python3 m7_wind.py read --grid=conv_gctl.jsonl --zero=2.718579189,0.999228403
+conv_gctl.jsonl: 49 points, 0 not converged [], 0 missing []
+box i 0-6 (A 2.69-2.75), j 0-6 (w 0.985-1.015)
+   cell (2, 2) A 2.71, w 0.995: winding +1, largest step 113.9 deg
+   cells 36 (0 incomplete), winding cells 1, sum +1
+   box winding +1; largest phase step 113.9 deg between ((2, 3), (3, 3)) (bar 160)
+   bilinear zero of cell (2, 2): s 0.8429, t 0.8308 -> A 2.7184292, w/w_inf 0.9991541; stored zero (2.718579189, 0.999228403): off by -1.50e-04, -7.43e-05 = 0.02, 0.01 cells
+VERDICT ONE
+== python3 m7_wind.py read --grid=conv_gctl20.jsonl --zero=2.718579189,0.999228403
+conv_gctl20.jsonl: 49 points, 0 not converged [], 0 missing []
+box i 0-6 (A 2.69-2.75), j 0-6 (w 0.985-1.015)
+   cell (2, 2) A 2.71, w 0.995: winding +1, largest step 118.7 deg
+   cells 36 (0 incomplete), winding cells 1, sum +1
+   box winding +1; largest phase step 118.7 deg between ((2, 3), (3, 3)) (bar 160)
+   bilinear zero of cell (2, 2): s 0.8430, t 0.8343 -> A 2.7184298, w/w_inf 0.9991713; stored zero (2.718579189, 0.999228403): off by -1.49e-04, -5.71e-05 = 0.01, 0.01 cells
+VERDICT ONE
+== python3 m7_wind.py read --grid=conv_gctl13.jsonl --zero=2.718579189,0.999228403
+conv_gctl13.jsonl: 49 points, 0 not converged [], 0 missing []
+box i 0-6 (A 2.69-2.75), j 0-6 (w 0.985-1.015)
+   cell (2, 1) A 2.71, w 0.99: winding +1, largest step 165.6 deg
+   cell (3, 4) A 2.7199999999999998, w 1.005: winding +1, largest step 148.7 deg
+   cell (4, 1) A 2.73, w 0.99: winding -1, largest step 173.8 deg
+   cell (4, 2) A 2.73, w 0.995: winding +1, largest step 161.6 deg
+   cell (4, 4) A 2.73, w 1.005: winding -1, largest step 148.7 deg
+   cells 36 (0 incomplete), winding cells 5, sum +1
+   box winding +1; largest phase step 173.8 deg between ((4, 1), (4, 2)) (bar 160)
+   bilinear zero of cell (2, 1): s 0.9515, t 0.4522 -> A 2.7195148, w/w_inf 0.9922612; stored zero (2.718579189, 0.999228403): off by +9.36e-04, -6.97e-03 = 0.09, 1.39 cells
+   bilinear zero of cell (3, 4): s 0.6301, t 0.8721 -> A 2.7263012, w/w_inf 1.0093606; stored zero (2.718579189, 0.999228403): off by +7.72e-03, +1.01e-02 = 0.77, 2.03 cells
+   bilinear zero of cell (4, 1): s 0.4142, t 0.3669 -> A 2.7341417, w/w_inf 0.9918347; stored zero (2.718579189, 0.999228403): off by +1.56e-02, -7.39e-03 = 1.56, 1.48 cells
+   bilinear zero of cell (4, 2): s 0.7903, t 0.3327 -> A 2.7379026, w/w_inf 0.9966635; stored zero (2.718579189, 0.999228403): off by +1.93e-02, -2.56e-03 = 1.93, 0.51 cells
+   bilinear zero of cell (4, 4): s 0.4954, t 0.7377 -> A 2.7349544, w/w_inf 1.0086887; stored zero (2.718579189, 0.999228403): off by +1.64e-02, +9.46e-03 = 1.64, 1.89 cells
+VERDICT UNDECIDED (a phase step above 160 deg: under-resolved)
+== python3 m7_wind.py read --grid=conv_gz2f.jsonl --zero=2.718579189,0.999228403
+conv_gz2f.jsonl: 121 points, 0 not converged [], 0 missing []
+box i 0-10 (A 3.635-3.685), j 0-10 (w 1.09-1.115)
+   cell (5, 5) A 3.66, w 1.1025: winding +1, largest step 147.9 deg
+   cells 100 (0 incomplete), winding cells 1, sum +1
+   box winding +1; largest phase step 147.9 deg between ((5, 5), (6, 5)) (bar 160)
+   bilinear zero of cell (5, 5): s 0.3443, t 0.1421 -> A 3.6617213, w/w_inf 1.1028554; stored zero (2.718579189, 0.999228403): off by +9.43e-01, +1.04e-01 = 188.63, 41.45 cells
+VERDICT ONE
+== python3 m7_wind.py read --grid=conv_gctl.jsonl --mutate=offset
+conv_gctl.jsonl: 49 points, 0 not converged [], 0 missing []
+[mutated: offset, box from column 3, so the winding cell (2, 2) is outside]
+box i 3-6 (A 2.7199999999999998-2.75), j 0-6 (w 0.985-1.015)
+   cells 18 (0 incomplete), winding cells 0, sum +0
+   box winding +0; largest phase step 105.3 deg between ((3, 2), (3, 3)) (bar 160)
+VERDICT NONE
+== python3 m7_wind.py read --grid=conv_gz2f.jsonl --mutate=offset
+conv_gz2f.jsonl: 121 points, 0 not converged [], 0 missing []
+[mutated: offset, box from column 6, so the winding cell (5, 5) is outside]
+box i 6-10 (A 3.665-3.685), j 0-10 (w 1.09-1.115)
+   cells 40 (0 incomplete), winding cells 0, sum +0
+   box winding +0; largest phase step 70.0 deg between ((6, 5), (6, 6)) (bar 160)
+VERDICT NONE
