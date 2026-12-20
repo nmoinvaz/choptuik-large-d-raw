@@ -104,5 +104,6 @@ The noise check varies the precision and the start, not the integration steps. T
 they were the same at 320 bits. The optional runs in `opt/` double the steps at one control and one real point, and
 r1 is unchanged in all 25 stored digits. So the discretization error there is below the last stored digit (1e-44
 at real (1,3)), far below the smallest |r1| on the real box boundary, 5.1e-21. An error that small cannot change
-the winding (Rouché). It was measured at two points, not at all of them. The path (rho = xi1 = 0.12, the start series) was not varied.
+the winding (Rouché). It was measured at two points, not at all of them. The path (rho = xi1 = 0.12, the start
+series) was not varied.
 
