@@ -52,3 +52,19 @@ Departures from the plan in the #1302 comment:
 - The map is held fixed over the walk, not rebuilt for each point, so that the predictor's states share one grid.
 - The extra M solve every few points needs a resample from one stretched grid to another, which is not written yet.
   Until it is, the walk's M errors rest on the seed's rate alone.
+
+## Extension W91–W102 (`walk2.sh`, output in `walk/`), registered 2026-12-20 before it starts
+
+The review at W90: all 24 points pass P1–P4 (`walk/points.csv`; main's `hp/data/stretched_walk.csv`, F751). Under
+Nathan's standing goal (lower D), the walk goes on with the same driver, code (main 19c03597), kernel, chart, map,
+lanes and bars, to W102 (k 247, D 3.00771875; 12 points). `walk_s3.py --k_end 247` skips the 24 passed points (their
+`points.csv` rows) and starts W91 from W89 by the parabola.
+
+Forecasts, written before W91 starts:
+- **P2 margin:** the margin's first differences grow by 1.74e-8 a point (mean of the last 10 second differences,
+  W80–W90). Carried on, W102 is at 4.06e-4, just above the 4e-4 bar, and W103 would be at 3.97e-4. So all 12 points
+  pass P2, with a fair chance (about 0.3) that W101 or W102 fails it; a P2 failure stops the walk there for a new chart.
+- **P1:** |F| between 1e-28 and 1e-26, as W67–W90 (3.6e-28 to 7.6e-27).
+- **P3:** Δ − Δ0 between −1.9e-9 and −1.1e-9, the trend of W70–W90 (−2.9e-9 rising to −1.9e-9). Bar 1e-7.
+- **P4:** no replan, as none was needed in W67–W90.
+- **Time:** 1.84 h per pair, 6 pairs, about 11 h.
