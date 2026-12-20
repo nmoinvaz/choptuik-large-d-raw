@@ -68,3 +68,30 @@ Forecasts, written before W91 starts:
 - **P3:** Δ − Δ0 between −1.9e-9 and −1.1e-9, the trend of W70–W90 (−2.9e-9 rising to −1.9e-9). Bar 1e-7.
 - **P4:** no replan, as none was needed in W67–W90.
 - **Time:** 1.84 h per pair, 6 pairs, about 11 h.
+
+## M′ check at W102 (`mcheck.sh`, output in `mcheck/`), registered 2026-12-20 before it runs
+
+The walk's M′ 320 errors (`e320_estimate` in `walk/points.csv`) rest on the seed's rate at W66, scaled by F2's law.
+`resample_tilted.py`'s stretched mode (main 5de6851a) now gives the extra M′ solves that the departures above lacked.
+This check measures the error at the walk's lowest point, W102 (k 247, D 3.00771875).
+
+Code: main 6cbb25ae (worktree `~/Source/t5-1302mc`). Its pilot.py, renode.py, march_rn.py, tau_map.py and seed_score.py
+equal 19c03597's, the walk's code, so only `i1153/resample_tilted.py` is new to this folder. Kernel: `~/Source/venv-prab-L`, as the walk.
+
+Steps, each logged to `mcheck/mcheck.log`; a failed gate stops the run:
+1. It waits for the walk (walk2.sh's pid) to exit. It goes on only if `walk.log` has W102's PASS line and `walk/STOP` does not exist.
+2. `resample_tilted.py` takes W102's state from M′ 320 to M′ 256 and M′ 384 on the same map. Its gates R1–R3 must pass.
+3. pilot.py solves both with the walk's flags (`--tol 1e-26 --it_max 8 --chord_from 1e-5 --chord_max 30 --gate_calls 3
+   --gate_F 1e-3`), at once, M′ 256 at 8 threads and M′ 384 at 10, nice 10, at most 14 h each.
+4. `seed_score.py` scores them with W102's own record as M′ 320 (its bars S1 and S2, as for the seed).
+
+Pilot, run before this section was written (`mcheck/smoke/`): both resamples of W100 pass R1–R3 (26 s and 56 s). The
+M′ 256 start's |F| is 1.03e-3, and pilot.py planned every segment of it (5714 stored steps, then 4229). The M′ 384
+smoke ended at the exec's 600 s limit while planning. It is not needed, since the resample gates passed.
+
+Forecasts:
+- S1: both converge, |F| between 1e-28 and 1e-26, with 2 Newton calls each, as the seed's three solves.
+- S2: PASS, with r = 0.085. That is the seed's a = 0.04125 per harmonic, scaled by √((D − 3)/(D_W66 − 3)) to 0.0385.
+- The M′ 320 error d2/(1 − r) is −1.594e-10, the walk's estimate at W102 by the same law. A measured value off by more
+  than a factor of 2 means the walk's quoted M′ errors must be rescaled.
+- Time: M′ 256 about 2.5 h and M′ 384 about 5 h (the seed's 2.6 h and 5.7 h at 6 threads, three at once).
