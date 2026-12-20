@@ -1,0 +1,29 @@
+# Forecast: gamma at D 3.00915625, M' 256 on #1302's stretched grid, 22-node state W56 (written 2026-12-20 before any check line)
+
+Basis: my W56 M 320 run on the uniform grid (`../d300915625_m320_h22/`, same build and recipe, 10 threads): checks 48 s (plain), 23 s, 22 s; stored 2.493e-24 (= plain), control 3.833e-4; Newton 8617 and 8718 s; |F| 1.043e-27, 8.247e-28; factor 36,559 s, pivots 2.14e-5..1.03e4; iterations 258, 254, 201 s; wall 54,882 s (15.2 h); 3.26 GB. t5's scaling for M' 256: (256/320)^3 = 0.512 on the factor and (256/320)^2 to ^3 on the Newton steps, 0.64 on memory.
+This state is not a valley-layout state of the walk: it was solved by #1302's pilot on its own stored plan to |F| 6.81e-28, with the map ([1.94, 0.42]) and the designed chart, so the stored check should read near that value, not the walk's 1e-24 offsets. The plain check (own plan) may differ from the stored one.
+lam: t5's registered forecast for M' 320 is 9.0618051, if lam follows Delta; the M' 256 value is lower by 4.2e-8 on that assumption (a larger gap means lam converges in M' like the fields). sigma 9.06181 then sits about 5e-6 above lam; the W56 M 320 miss was 6.2e-6.
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| check line prints | ` M 256 map [1.94, 0.42] ... chart designed` | P 0.9 | the order; map None or another chart stops the chain |
+| `stored` check, max abs F | 1e-27 | 1e-28 to 1e-24 | the pilot's own 6.81e-28 on this plan; the stored check on a pilot state reproduced its |F| (t5) |
+| `plain` check (own plan) | 3e-27 | 1e-28 to 1e-22 | a fresh plan differs from the stored by far more at times (6.4e-7 at D 3.011, M 320, rii.py doc) |
+| `control` | 1e-4 | 1e-8 to 1e-2; must be above 1e-10 | 3.8e-4 (M 320 uniform); stretched chart has a different scale |
+| check seconds, each | 25 | 12 to 70 | 22 to 48 s at M 320, x0.64 |
+| stop rule | go, P 0.9 | | |
+| Newton max abs F after step 1 | 7e-28 | 1e-28 to 5e-27; P(stop by the new gate: cut under 3x AND above 1e-26) 0.03 | starts at about 7e-28, so no cut is expected: 3.7e-28 and 2.1e-28 floors at M 320 |
+| Newton max abs F after step 2 | 7e-28 | 1e-28 to 1e-26; P(gate 2: at most 1e-26) 0.9 | 8.2e-28 (W56 M 320), 1.5e-27 (W45) |
+| Newton seconds per step | 5,000 | 4,400 to 5,600 (t5); 4,000 to 6,500 mine | 8,668 s (mean of W56 M 320) x 0.512 = 4,440 to x0.64 = 5,550; the plan's step count differs on this grid, unknown |
+| factor seconds | 18,700 | 15,000 to 24,000 | 36,559 s x 0.512 |
+| smallest / largest pivot | 3e-5 / 1e4 | 1e-7 to 1e-3 / 1e2 to 1e8 | 2.14e-5 / 1.03e4 at M 320 |
+| sign of M(sigma) | +0 | | every M 320 run |
+| lam | 9.061805 | 9.0617 to 9.0620 | t5's M' 320 forecast 9.0618051 less 4.2e-8 |
+| gamma = 1/lam | 0.1103551 | 0.110353 to 0.110366 | |
+| iterations to tol 1e-15 | 3 | 3 to 6 (more than 6: report at once) | 3 in every M 320 run since W32 |
+| seconds per iteration | 160 | 110 to 260 | 201 to 258 s at M 320 x 0.64 |
+| max abs M(lam)x / max abs x | 1e-26 | 1e-27 to 1e-15 | 5.3e-25 (W56 M 320), 5.8e-27 (W45) |
+| lam(after Newton) - lam(before), magnitude | 1e-22 | 1e-24 to 1e-17 | 2.8e-22 (W56 M 320), 1.0e-23 (W45) |
+| max resident set | 2.1 GB | 1.7 to 2.8 | 3.26 GB x 0.64 (t5) |
+| whole run | 30,600 s (8.5 h) | 27,700 to 34,600 (7.7 to 9.6 h, t5) | 2 x 5,000 + 18,700 + 3 x 160 + final step + checks |
+| exit code | 0 | P 0.9 | |
