@@ -27,3 +27,16 @@ lam: t5's registered forecast for M' 320 is 9.0618051, if lam follows Delta; the
 | max resident set | 2.1 GB | 1.7 to 2.8 | 3.26 GB x 0.64 (t5) |
 | whole run | 30,600 s (8.5 h) | 27,700 to 34,600 (7.7 to 9.6 h, t5) | 2 x 5,000 + 18,700 + 3 x 160 + final step + checks |
 | exit code | 0 | P 0.9 | |
+
+## Scored: the checks and the stop rule (read 06:34 UTC 12-20; checks.log, probe_stop.txt)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| check line prints | ` M 256 map [1.94, 0.42] ... chart designed` | all three lines print it (plain, stored, control) | hit; the guard passed |
+| `stored` check | 1e-27 (1e-28 to 1e-24) | 1.317e-26 | in range, 13x above the point, 19x the pilot's 6.81e-28, and above the gate's 1e-26 |
+| `plain` check (own plan) | 3e-27 (1e-28 to 1e-22) | 1.317e-26 (equal to stored: the stored plan is the own plan here) | in range |
+| `control` | 1e-4 (1e-8 to 1e-2) | 1.254e-4 | hit |
+| check seconds | 25 (12 to 70) | 13, 11, 10 | hit (quicker than the low end for two) |
+| stop rule | go | go (stored 1.317e-26, control 1.25e-4), main run started 06:34:34 UTC | hit |
+
+The stored check starts above 1e-26, so Newton step 1 must cut it by 3x or end at or below 1e-26 to pass the new gate. Step 1 is due about 08:00 UTC.
