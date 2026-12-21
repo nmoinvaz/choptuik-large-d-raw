@@ -53,3 +53,24 @@ The stored check starts above 1e-26, so Newton step 1 must cut it by 3x or end a
 | Newton seconds per step | 7,350 (6,500 to 8,500) | 7350 and 7318 | hit |
 
 The factor started 06:50 UTC; at W98's 32,215 s it ends about 15:47 UTC, the run about 16:15 UTC. At 4 h 05 min: 1.93 GB RSS, 986% CPU.
+
+## Scored: factor, iterations and end (read 16:14 UTC 12-21; run.log, stamps.log, exit 0)
+
+The zlib-ng session's jobs (README, "Contention") overlap the factor (06:50 to 16:01:09 UTC; 2,373 s of listed units between 08:04 and 09:25, plus a compile 15:59:53-16:00:27) and iterations 1 to 3 (16:01 to 16:09:17). Contention, not a freeze.
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor seconds | 32,200 (28,000 to 40,000) | 33,083 | hit (+2.7%; W98's 32,215 s ran alone; the jobs overlapped about 2,400 s of this one, so the gap is not separable from them) |
+| smallest / largest pivot | 3e-5 / 5e4 | 3.38e-5 / 5.91e3 | smallest hit; largest in range (1e2 to 1e8), 8.5x below the point |
+| sign of M(sigma) | +0 | +0 | hit |
+| lam | 9.1181 (9.1170 to 9.1195) | 9.1179373104560294967 | in range, 1.6e-4 below the point; sigma 9.1179 was 3.73e-5 below lam (I forecast 2e-4) |
+| gamma = 1/lam | 0.1096720 (0.1096552 to 0.1096852) | 0.10967392798952962464 | in range, 1.9e-7 below the point |
+| iterations to tol 1e-15 | 4 (3 to 6) | 4 (changes +3.731e-5, -2.096e-9, +1.799e-14, -3.809e-19) | hit |
+| seconds per iteration | 140 (100 to 200) | 204.6, 183.6, 132.1, 117.2 | hit for the last two; the first is 2% above the range and the second in it by 8%, both with jobs running beside them (W98: 176.5, 145.5, 113.8, 113.2; step 4 without a job is +4 s) |
+| max abs M(lam)x / max abs x | 1e-22 (1e-27 to 1e-15) | 2.009e-27 | in range, at the low edge, 5e4x below the point (W98 gave 3.5e-22) |
+| lam(after Newton) - lam(before), magnitude | 1e-19 (1e-24 to 1e-17) | -9.283e-24 (gamma +1.117e-25) | in range, 1e4x below the point |
+| max resident set | 3.3 GB (3.0 to 3.8) | 3.26 GB | hit |
+| whole run | 47,500 s (42,000 to 56,000) | 48,554 s (13:29:14 wall, 977% CPU; start 02:44:55 UTC 12-21) | hit (+2.2%) |
+| exit code | 0 | 0 | hit |
+
+Net: no miss outside a range. The point misses are lam (1.6e-4 below: the stretched M' 320 lam lies 3.73e-5 above sigma at W66, against 2.65e-4 at W98, so the +1.68e-4 shift in sigma was nearly right here) and the two residuals, which came out 1e4x to 5e4x below my W98-based points because this state's own |F| after Newton (1.29e-28) is far under W98's floor of the lam solve (3.5e-22 at W98).
