@@ -63,3 +63,25 @@ Two freezes by the other session are inside step 1: 1215 s (07:40:18 to 08:00:33
 | Newton gate (step 2 at or below 1e-26) | about 14:00 UTC | 12:26:24 UTC (about 13:41 with the freezes, as revised) | miss, 75 min early after the revision: both steps ran 19% under the forecast |
 
 Gate passed: gate 1 (cut at least 3x) went on, gate 2 (5.901e-28 at most 1e-26) goes on to the factor; `i1274s320g` ended, `i1274s320` active. The AGENTS.md floor rule: step 2's cut is under 10x (it rose) and its max|dz| is not read here, so I read it at the end; t5's bar of 1e-26 decides, as ordered. The factor is forecast at 48,700 s from about 12:26 UTC, so the end of the run about 02:20 UTC 21 Dec (the freezes are behind it).
+
+## Scored: the end (run 06:37:17 UTC 20 Dec to 01:08:23 UTC 21 Dec, exit 0; log times; 2170 s frozen by the other session inside step 1, subtracted from wall figures)
+
+| row | forecast (range) | got | score |
+|---|---|---|---|
+| factor seconds, 4 threads | 48,700 (42,000 to 62,000) | 44,782 (-8.0%); alone, nothing beside it | hit |
+| pivots smallest / largest | 2e-5 / 8e3 (1e-6 to 1e-4 / 1e3 to 1e5) | 3.40e-5 / 4.80e3 | hit, hit |
+| iterations to tol 1e-15 | 3 (3 to 6) | 4 (6, 5, 4, 4 evaluations; corrections 1.263e-5, 3.646e-12, 4.918e-17, 1.352e-21) | hit |
+| seconds per iteration | 270, 215, 215 (190 to 400) | 235.7, 194.3, 159.5, 156.5 | first two hit, third and fourth miss low (159.5 and 156.5 under 190): the iterations ran faster than W47's 209 s |
+| lam | 9.0618051 (9.06177 to 9.06184; registered: within 2.9e-5 of 9.0618051 follows Delta) | 9.0617644258760983132 (sigma 9.06181 was 4.56e-5 above it) | miss: 4.07e-5 below the registered value, outside the 2.9e-5 band, and 6e-6 below the range; the registered "follows Delta" condition is not met |
+| gamma = 1/lam | 0.11035322 (0.11035288 to 0.11035358) | 0.11035378464976143268 | miss, 2.0e-7 above the range |
+| lam(a320) - lam(M 384, 9.0617763363) | +2.88e-5 (+0 to +6e-5) | -1.191e-5 (gamma +1.450e-7) | miss, wrong sign: the stretched M' 320 reading is below the M 384 one; against M 320 on the uniform grid (gamma 0.1103558336 = M 384 + 2.194e-6) it is -2.049e-6 |
+| max abs M(lam)x / max abs x | 1e-25 (1e-28 to 1e-23) | 5.427e-27 | hit (18 times under the point) |
+| lam(after) - lam(before Newton) | magnitude 3e-28 (1e-31 to 1e-24) | +2.440e-23 (gamma -2.972e-25), one more iteration of 4 evaluations, correction 4.355e-26 | miss, 24 times above the top of the range: |F| at the floor moved lam far more than 0.7 times the start F as at W47 |
+| max resident set | 3.1 GB (3.0 to 3.8) | 3.107 GB (kbytes 3,107,308) | hit |
+| total wall | 73,500 s (60,000 to 95,000) | 66,666 s logged and by the clock (18 h 31 min 06 s); 64,496 s (17 h 54 min 56 s) net of the 2170 s frozen | hit |
+| exit code | 0, P 0.85 | 0 | hit |
+| end of the run | about 03:10 UTC 21 Dec (22:30 UTC 20 Dec to 09:00 UTC 21 Dec) | 01:08 UTC | hit; 2 h 02 min early (2 h 38 min against the revised 03:46) |
+| cpu | | user 255,202.4 s + system 23.1 s = 382% of the wall | |
+
+Pass (t5): the control fires (2.983e-5, above 1e-10), the stored check is 1.134e-26 (at most 1e-14; --match out reads 6.270e-28), step 1 did not stop under the new gate (cut 33x), step 2 ended at 5.901e-28 (at most 1e-26), the iterations reach 1e-15 within the 16-step cap (correction 1.352e-21 at step 4). All hold.
+Misses in the whole forecast: the stored check (3.8 times the range top; cause found, match node 6 against the solver's null), the Newton seconds (just under the range), lam, gamma, the difference to the M 384 reading, the Newton seconds, iterations 3 and 4 (seconds), and lam(after) - lam(before). Lam, gamma and the difference are the physics misses: I took the registered value from Delta's slope and it did not hold at the stretched grid by 4.07e-5.

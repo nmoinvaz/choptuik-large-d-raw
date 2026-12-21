@@ -48,3 +48,25 @@ t5's m499: the other session freezes `i1274s320` again from about 08:09 to about
 Second freeze (journal, UTC): `Unit now frozen.` 08:08:14 (00:08:14 PST), `Unit now thawed.` 08:24:09 (00:24:09 PST; the guard timer, due 08:40:14, was stopped by the other session). Frozen 955 s (15 min 55 s). `FreezerState=running` at 08:24:18, units active, process alive. Total frozen so far 1215 + 955 = 2170 s; every step, factor and wall time reported for this run subtracts that (and any later freeze). New forecast: step 1 about 10:26 UTC, gate about 13:41 UTC, end about 03:46 UTC 21 Dec.
 
 t5's m500: the second freeze ran 08:08:14 to 08:24:09 UTC (955 s), per the other session, which will not freeze dh170 again today; total frozen 1215 + 955 = 2170 s. Same as the journal times above.
+
+## Result
+
+DONE 01:08:23 UTC 21 Dec, exit 0 (started 06:37:17 UTC 20 Dec; 66,666 s by the clock, 64,496 s net of the 2170 s frozen by the other session).
+
+| quantity | value |
+|---|---|
+| lam | 9.0617644258760983132 |
+| gamma = 1/lam | 0.11035378464976143268 |
+| sigma | 9.06181 (4.56e-5 above lam) |
+| iterations | 4 (6, 5, 4, 4 evaluations); corrections 1.263e-5, 3.646e-12, 4.918e-17, 1.352e-21 |
+| max abs M(lam)x / max abs x | 5.427e-27 |
+| lam(after Newton) - lam(before) | +2.440e-23 (gamma -2.972e-25); one more iteration, 4 evaluations, correction 4.355e-26 |
+| Newton | step 1 1.134e-26 to 3.416e-28, dDelta -2.117e-31, 11,582 s logged (9,412 s net of the freezes); step 2 3.416e-28 to 5.901e-28, dDelta +2.318e-31, 9,336 s |
+| factor | 44,782 s, pivots 3.40e-5 to 4.80e3 |
+| iterations seconds | 235.7, 194.3, 159.5, 156.5 (the step after Newton 157.6) |
+| peak resident set | 3.107 GB (3,107,308 kbytes) |
+| cpu | user 255,202.4 s + system 23.1 s, 382% of the wall |
+| lam(a320) - lam(M 384, 9.0617763362642870333) | -1.191e-5 (gamma +1.450e-7) |
+| gamma(a320) - gamma(M 320 uniform, 0.1103558336) | -2.049e-6 |
+
+Gates: the checks went (rule go, control 2.983e-5); gate 1 went on (cut 33x), gate 2 passed (5.901e-28 at most 1e-26). Step 2 did not cut |F| (it rose 1.7x): the floor of rii's arrangement (match 6; the solver's own evaluation, `--match out`, reads 6.270e-28 on the input). The registered lam 9.0618051 is not met: the reading is 4.07e-5 below it, outside the 2.9e-5 band for "follows Delta". Freezes: 07:40:18 to 08:00:33 and 08:08:14 to 08:24:09 UTC (2170 s), see above; nothing else in the log gaps. Output `d300915625_a320_h22_newton.npz` (sha256 5a5b3575574f7413...). The forecast and its scores are in `forecast.md`.
