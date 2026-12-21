@@ -109,8 +109,10 @@ relative difference 3.0×10⁻²⁹), and `--mutate=cvt` is caught (relative dif
 
 - `run.sh NAME SCRIPT ARGS`: runs `SCRIPT ARGS` in `solver/proof/` under `nice -n 10` and appends a row to `runs.tsv`
   (name, start, end, wall seconds, exit status, command). `chain1.sh`, `chain2.sh`, `chain3.sh`: the runs after the
-  forecast, in order. Each `.out` names its commit. `b5_system_M7*.out` ran at 1d16efc8, whose `b5_system.py` is the
-  branch's. `zmax_M7.out` names aaf63659, which a fixup that touched only `n0_growth.py` rewrote into 7016f81c.
+  forecast, in order. Each `.out` names its commit. `b5_system_M7*.out` ran at 1d16efc8 (main), whose `b5_system.py` is
+  the branch's. Two fixups later rewrote the branch: one touched only `n0_growth.py` (aaf63659 became 7016f81c), and one
+  added a missing space in `b5_numeric.py`. So the commits the `.out` files name map to the branch's final ones as
+  aaf63659 and 7016f81c → f4614b3b, 18c52659 → 810706bc, with the same code apart from that space.
 - `b5_system_M7.out`, `b5_system_M7_cvt.out`: `b5_system.py --M=7` and its control `--mutate=cvt`.
 - `zmax_M1.out`, `.json`: the planted M = 1 run with the M = 7 code (rerun at 18c52659, its JSON the same as the first
   run's apart from the timing), with `--ref` to `../zmax3/zmax_M1.json`. Its brackets equal those of
