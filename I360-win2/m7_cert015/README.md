@@ -268,3 +268,33 @@ corner_d2's bar is changed after seeing the data (commit 9980ebe3): |FD − mid|
 | `sets_selftest` | exit 0: the clean check holds, `centre` and `six_a` fail | as expected |
 
 A must-pass check that fails or a must-fail control that passes stops the work and is reported to t5.
+
+## Results of steps 3b, 4 and 5 (written after the runs)
+
+Step 3b (`cover/step3b.out`): `c1check_b` exit 0, its log identical to step 3's `c1check.log` byte for byte (as
+forecast). `c1check_far` exit 0, fires: all 16 off-centre points outside at rows 1, 6, 9 and 11, the centre inside,
+smallest excess 1.4e-9 against the inflation 1e-11 (forecast about 1.4e-9).
+
+Step 4 (`lemma6a/step4.out`):
+
+| run | result | forecast scored |
+|---|---|---|
+| `box_main`'s verdict | OK at 20:58:53 UTC | 23:05 forecast (21:45 to 00:45): MISS, earlier than the range |
+| `export6a` | exit 0, state box radius 2.03e-15 | below 1e-8: as forecast, but below the range (1e-12 to 1e-8): MISS |
+| `main` | exit 0: ρ₆ₐ = 0.14805 < 1, 618 steps, 1423 s, B's largest radius 7.8e-10, ‖I − R G_slow‖ ≤ 1.1e-9; its lemma S at rp 0.075 has contraction 0.8521 and Λ 0.5001 | as forecast (ρ₆ₐ ≈ 0.16, 607 steps, ≤ 0.05, ≤ 0.07, 30 min) |
+| `swap` | exit 0 (caught): the backward flow fails, step size underflow | as forecast |
+| `partial` | exit 0 (caught): G_slow is 17 × 23 | as forecast |
+| `Bscale` | exit 0 (caught): ρ₆ₐ = 5.44 ≥ 1 | MISS: forecast exit 3, ρ₆ₐ about 0.8 (ρ₆ₐ is not linear in the fast rows) |
+
+Step 5 (`xc/step5.out`): every verdict as registered. `controls_fallback` 0 (CONTROLS ALL AS EXPECTED),
+`recheck_fallback` 0 with the same margins, `recheck_fallback_mutate` 1, `hier_mutate_hier_fallback` 1 ((a7) True, (b7)
+False), `hier_mutate_mpzero_fallback` 1 ((a7) False, (b7) True), `corner_d2_main` 0 (0 of 128 outside, 5.3e-16),
+`corner_d2_fallback` 0 (0, 7.5e-15), `corner_d2_w0`, `_chart`, `_lin2` 1 (32, 20 and 128 outside),
+`corner_d2_mutate_mid` 1 (1.0e-3 against the bar 1e-6, every entry inside), `sets` 0 (HOLD: (2) slack +1.9e-14 in A,
+(3) the same chart, h 1e-15 ≤ 1e-14, w 1e-30, 1e-32, 1e-33 ≤ 1e-29, 1e-31, 1e-32), `sets_selftest` 0 (`centre` and
+`six_a` fail).
+
+What the runs establish, with X_c the fallback box: the point certificate on X_c (certified, assuming Braaksma's
+theorem through lemma FP(7)); (H1) from `I360-win2/m7_stage3/`; (H2), the covering on p̂ ± 2e-14 and X_c inside it;
+(H3), lemma 6a(7) on the main box's export, which covers X_c. So Theorem A(7) holds on X_c by these runs, assuming
+Braaksma's theorem. The M = 7 lemma runs and the checks added here have not been reviewed independently.
