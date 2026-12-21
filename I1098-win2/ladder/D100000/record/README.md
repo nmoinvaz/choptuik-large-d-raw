@@ -35,3 +35,10 @@ The err_tail bar's failure has a known source: its geometric remainder is taken 
 and h17 (+1.136e-24, r 0.52), and both are moves at h15's Delta floor, the same floor that sets err_resid. So the
 record's err_sum, 2.45e-23, is set by h15's floor. `../kstar_r` re-converges the k* system to tell whether the
 floor's pending step is the system's own move. If it passes, this record is remade with its `kstar.json`.
+
+## Replaced, 2026-12-21
+
+The k* rerun ended (`../kstar_r/`, raw d5bc6f649), and `direct_s.jsonl` is now the record remade with its `kstar.json`
+(`../record_r/`, where its make script, logs and README are). Its err_resid is 1.1854e-24 and its err_sum 2.4684e-24,
+for the same Delta. The record described above is kept as `direct_s_before_kstar_r.jsonl`. `make_record.sh` here
+remakes that earlier record, so it now prints "DIFFERS" against `direct_s.jsonl`.
