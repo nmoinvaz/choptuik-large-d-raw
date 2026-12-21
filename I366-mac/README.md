@@ -31,3 +31,8 @@ twice).
 - `arc_K4_fine.*`: 13.25, 13.5, 13.75, added after the registered runs. All three fail, so the threshold lies in
   (13.75, 14].
 - `run.log`: each command's exit code and time.
+
+## arc_review: independent review of arc_scan (2026-12-21)
+
+The runs, mutation controls and second computations of the review note `proof/B8_arc_review.md` (branch
+`review/i366-arc`). `arc_review/README.md` lists every file and its command.

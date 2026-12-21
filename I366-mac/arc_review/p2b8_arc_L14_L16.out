@@ -1,0 +1,18 @@
+atoms over the box (6 s); structural entries removed, largest over the box: 4.94e+01
+ln n0 = 14.0: rho_max 3.809598e-03 (b8m_scan 3.809598e-03)
+   kernel: sstar 0.250231 (+3.4e-07), HF 13.1396 (-1.9e-06), NF 262.106 (+0.0e+00), KF 1.24912 (-8.3e-07), gF 0.17797 (-8.7e-07), gN0 0.935445 (-9.1e-11), gN1 0.0395776 (-1.0e-06)
+   V: h = 3.681332e+07, P(h) = 3.482569e+07 (ratio 0.9460); b8m_scan's P(h) 3.482569e+07 (relative difference -1.3e-09)
+   S: h = 9.381144e+07, P(h) = 9.230166e+07 (ratio 0.9839); b8m_scan's P(h) 9.230208e+07 (relative difference -4.5e-06)
+   b: h = 4.874748e+06, P(h) = 4.707001e+06 (ratio 0.9656); b8m_scan's P(h) 4.707033e+06 (relative difference -6.7e-06)
+   c: h = 9.698825e+05, P(h) = 9.482303e+05 (ratio 0.9777); b8m_scan's P(h) 9.482288e+05 (relative difference +1.6e-06)
+=> closure P(h) < h: True; agreement with b8m_scan within 1 %: True
+ln n0 = 16.0: rho_max 1.689018e-03 (b8m_scan 1.689018e-03)
+   kernel: sstar 0.276006 (+1.3e-07), HF 12.7694 (-1.9e-06), NF 591.183 (+0.0e+00), KF 1.09762 (-3.5e-07), gF 0.0997157 (-3.6e-07), gN0 0.935405 (-1.3e-11), gN1 0.0140485 (-9.1e-07)
+   V: h = 1.851783e+06, P(h) = 1.826706e+06 (ratio 0.9865); b8m_scan's P(h) 1.826706e+06 (relative difference -1.3e-09)
+   S: h = 4.920676e+06, P(h) = 4.542449e+06 (ratio 0.9231); b8m_scan's P(h) 4.542575e+06 (relative difference -2.8e-05)
+   b: h = 6.910721e+05, P(h) = 6.836143e+05 (ratio 0.9892); b8m_scan's P(h) 6.838328e+05 (relative difference -3.2e-04)
+   c: h = 1.710007e+05, P(h) = 1.617701e+05 (ratio 0.9460); b8m_scan's P(h) 1.617789e+05 (relative difference -5.5e-05)
+=> closure P(h) < h: True; agreement with b8m_scan within 1 %: True
+ALL ROWS: OK (126 s)
+nice -n 10 /Users/nathan/venv-314/bin/python arc_p2b8.py  --L0=14,16   34.11s user 0.14s system 27% cpu 2:06.02 total
+exit 0
