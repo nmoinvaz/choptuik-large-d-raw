@@ -1,0 +1,6 @@
+$ $P b5_system.py --M=5   (start 2026-12-21 18:50:30 UTC, commit 347b5413)
+M = 5: model (P, Q, C, Theta) form vs the outer equations in inner variables, worst scaled residual 2.94e-62 (PASS, threshold 1e-45)
+        eps = 0 limit vs fixed_point.py's inner system, worst difference 1.76e-39 (PASS, threshold 1e-30)
+        Phi' formula of f_eps vs the total derivative of the Phi relation along the flow, worst relative difference 6.93e-51 (PASS, threshold 1e-30)
+        f_eps - f_0 with vt arbitrary, worst |difference| |z|^2/eps = 287.654 at eps = 1e-30 and 287.654 at 1e-40, relative difference 3.59e-29 (PASS: O(eps), threshold 1e-10; an O(1) vt-dependence of the limit would give 1e10)
+exit 0
