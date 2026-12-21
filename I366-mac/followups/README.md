@@ -27,6 +27,7 @@ two processes at a time.
 | `F7_controls.out` | `b8m_scan.py 4 14 --outer=Arc ...`, `b8m_scan.py 4 13.75 ARC --gamma0=0.2` | controls of F7: both exit 1 |
 | `F3_lc_arc_L50.log`, `.out`, `F3_lc_arc_L50_lip.json` | `b8m_lc.py 4 50 ARC --lip --log=... --lipout=...` | Lemma LC in arc mode at ln n0 = 50: closes (ratios <= 0.990), d0 = 3.586e6, theta = 0.0479, 84.9 s |
 | `F3_lc_full_L73.89.log`, `.out`, `F3_lc_full_L73.89_lip.json`, `F3_lc_full_compare.out` | `b8m_lc.py 4 73.89 --rA=2e-6 --rW=2e-6 --lip ...` after d88bff74 | full mode unchanged: record and matrix identical to main's `b8m_lc_K4.log` and `b8m_lc_lip.json` (time fields dropped) |
+| `F3_lc_bands_compare.out` | jq on `F3_lc_full_L73.89.log` and `F3_lc_arc_L50.log` | LC's constants per band in the two modes: N0, Na and L agree to 2.2e-6 or better, and d0 and its rho4 part are the same |
 | `F3_kernel_compare.out` | jq on `F3_lc_arc_L50.log` and `inv_F3/rows.jsonl` | LC's far-region kernel in arc mode equals the B8 arc row's at 50; the control row 40 differs |
 | `F3_lc_guards.out` | `b8m_lc.py 4 50 --outer=Arc`, `4 50 --outer=arc --gamma0=0.5`, `4 9 --outer=arc` | controls of the arc guards: each exits 1 |
 | `F3_code.txt`, `F3_start.txt` | | the commit and the start time of the F3 runs |
