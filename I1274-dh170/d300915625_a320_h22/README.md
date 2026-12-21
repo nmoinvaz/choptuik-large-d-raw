@@ -70,3 +70,5 @@ DONE 01:08:23 UTC 21 Dec, exit 0 (started 06:37:17 UTC 20 Dec; 66,666 s by the c
 | gamma(a320) - gamma(M 320 uniform, 0.1103558336) | -2.049e-6 |
 
 Gates: the checks went (rule go, control 2.983e-5); gate 1 went on (cut 33x), gate 2 passed (5.901e-28 at most 1e-26). Step 2 did not cut |F| (it rose 1.7x): the floor of rii's arrangement (match 6; the solver's own evaluation, `--match out`, reads 6.270e-28 on the input). The registered lam 9.0618051 is not met: the reading is 4.07e-5 below it, outside the 2.9e-5 band for "follows Delta". Freezes: 07:40:18 to 08:00:33 and 08:08:14 to 08:24:09 UTC (2170 s), see above; nothing else in the log gaps. Output `d300915625_a320_h22_newton.npz` (sha256 5a5b3575574f7413...). The forecast and its scores are in `forecast.md`.
+
+zlib-ng benchmark (t5, hc m505): the other session's inflate benchmark ran on CPU 3 from 2026-12-21 01:08:59 to 01:25:17 UTC. This run ended at 01:08:23 UTC (exit 0), so the benchmark came after the run and did not overlap it.
