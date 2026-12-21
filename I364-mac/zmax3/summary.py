@@ -24,3 +24,9 @@ r = j["zmax_M3"]["vs_M1"]["0.3"]
 print(f"factor at kappa = 0.3: {r['q']:.3f}; below the forecast's lower end 3.529 by {100 * (1 - r['q'] / 3.529):.1f} %")
 print(f"working Z at kappa = 0.3: {r['z_frac']:.6g} (same fraction) and {r['z_work']:.6g} (same sampled root); "
       f"lemma S(3)'s certified coverage {r['coverage']['certified 0.1^2']:.5f}, {r['coverage']['certified 0.1^2'] / r['z_work']:.2f} times the latter")
+l1 = j["loops_M1"]["zmax"]
+print(f"M = 1: Z_max without the C rows against the full L: {100 * (l1['P and Phi only (no C)'] / l1['full L'] - 1):.1f} % above")
+for m in ("M1", "M3"):
+    k2 = max(r["t0_err"] for r in j[f"zmax_{m}"]["kappa"].values())
+    k3 = max(r["series_residual"] for r in j[f"zmax_{m}"]["kappa"].values())
+    print(f"{m}: largest K2 difference over the scan {k2:.2e}, largest K3 residual {k3:.2e}")
