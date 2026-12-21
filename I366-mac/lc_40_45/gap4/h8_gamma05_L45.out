@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-aa3b54eec3e3923e3/solver/proof/b8m_h8.py", line 347, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-aa3b54eec3e3923e3/solver/proof/b8m_h8.py", line 323, in main
+    closes, Pb, dR, kc = part_R(K, L0, hyp, kw, at, gamma)
+                         ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-aa3b54eec3e3923e3/solver/proof/b8m_h8.py", line 277, in part_R
+    g = MB.Geo(K, L0, atoms=at, arc=True, gamma0=gamma, **kw)
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-aa3b54eec3e3923e3/solver/proof/b8m_bounds.py", line 59, in __init__
+    raise ValueError("gamma0 must be below 1/2")
+ValueError: gamma0 must be below 1/2
+exit 1

@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/old_tree_g4/solver/proof/b8m_h8.py", line 347, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/old_tree_g4/solver/proof/b8m_h8.py", line 323, in main
+    closes, Pb, dR, kc = part_R(K, L0, hyp, kw, at, gamma)
+                         ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/old_tree_g4/solver/proof/b8m_h8.py", line 278, in part_R
+    k = MB.known(g)
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/old_tree_g4/solver/proof/b8m_bounds.py", line 141, in known
+    det = one_plus(geo, dm1)
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/old_tree_g4/solver/proof/b8m_bounds.py", line 116, in one_plus
+    q.lo = E.lower_one_minus(small.v)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/old_tree_g4/solver/proof/b8_alg.py", line 207, in lower_one_minus
+    raise ValueError(f"1 - {float(s):.3g} not positive on {r}")
+ValueError: 1 - 7.04e+05 not positive on F
+exit 1
