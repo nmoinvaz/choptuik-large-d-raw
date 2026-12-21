@@ -7,8 +7,8 @@ like M², tested with M = 1, 3, 5).
 
 Code: `solver/proof/b5_numeric.py zmax` and `b5_system.set_M`, branch `wip/i364-zmax5` of the main repository (each
 `.out` names its commit; 347b5413 and d43e607d were later rewritten by fixups that touched only stored logs and
-SOFTWARE.md, so their code is that of b3f5b5b7 and b5c15b32). Everything here is *numerical evidence* in double precision: the coefficients are sampled at
-points, not enclosed, and nothing is a certificate. The M = 1 and M = 3 runs it compares with are in `../zmax3/`.
+SOFTWARE.md, so their code is that of b3f5b5b7 and b5c15b32). Everything here is *numerical evidence* in double
+precision: the coefficients are sampled at points, not enclosed, and nothing is a certificate. The M = 1 and M = 3 runs it compares with are in `../zmax3/`.
 
 ## Forecast, written before the M = 5 run (2026-12-21 18:43 UTC)
 
