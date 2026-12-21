@@ -165,3 +165,25 @@ main box is reported to t5 at once; the fallback box and the search (`krawczyk_m
 box passes.
 
 Python-flint 0.9.0 and FLINT 3.6.0 (the kit's `setup` records both, with the commit).
+
+## Step 4: lemma 6a(7) at ξ₁ = 0.15 (rigorous; registered 2026-12-21 17:18 UTC, before the run)
+
+`step4.sh` (started by `step4.cmd` with step 2 running) waits for the kit's `box_main` verdict and stops unless it
+is OK. It then exports the main box's state box at ξ₁ = 0.15 (`certify_M2.py export6a`, as the kit's
+`export6a_main` does) and runs `lemma6_jump_M.py --M=7 --box=<export> --x=<its p> --rp=0.075 --k=20 --xia=0.0625`,
+as stage 3 did at ξ₁ = 0.3, in worktree `C:/Users/nathan/Source/choptuik-i360d` (4f5b53c6; lemma6_jump_M.py as in
+main), into `lemma6a/`. Beside it the control `--mutate=swap`, and after it, on the saved B, `--mutate=partial` and
+`--mutate=Bscale`.
+
+| run | pass | forecast | range | basis |
+|---|---|---|---|---|
+| `box_main`'s verdict | OK | about 23:05 UTC | 21:45 to 00:45 UTC | step 2 |
+| `export6a` | exit 0 | state box radius at ξ₁ below 1e-8 | 1e-12 to 1e-8 | stage 3's export at 0.3: 3.7e-9 |
+| `main` | exit 0, ρ₆ₐ < 1 | ρ₆ₐ ≈ 0.16, about 607 steps, B's largest radius ≤ 0.05, ‖I − R G_slow‖ ≤ 0.07, about 30 min | ρ₆ₐ 0.1 to 0.5 | pilots a1, a2 (start radius 1.7e-8, ρ₆ₐ 0.163, 0.162) |
+| `swap` | exit 0 (caught) | 0 | | the reflection μ → −μ dropped |
+| `partial` | exit 0 (caught: G_slow not square) | 0 | | |
+| `Bscale` | INFO | exit 3 (not caught: ρ₆ₐ about 5 × 0.16 = 0.8 < 1) | | it scales the fast rows of B by 5, and ρ₆ₐ is linear in them |
+
+If `main` passes, lemma 6a(7) is certified on the main box's state box at ξ₁ = 0.15 (assuming the point
+certificate's box run and lemma S(7), as at M = 5). A failure of `main` or of `swap` or `partial` is reported to
+t5 at once.
