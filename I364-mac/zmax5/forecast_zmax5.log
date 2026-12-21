@@ -1,0 +1,14 @@
+$ /Users/nathan/venv-314/bin/python forecast_zmax5.py ../zmax3/zmax_M1.json ../zmax3/zmax_M3.json   (2026-12-21 18:43 UTC)
+M = 1: omega = 2.969777; t = 0: mu = M diagonal g = 13.840, f = |3 + 2 s_M|/2 = 3.327, Perron root of |d(tG0)/dP| 18.687, largest entry 13.840, max |3 + 2 s_mu| 6.654, mu_+ = 1.73126
+M = 3: omega = 3.881773; t = 0: mu = M diagonal g = 79.911, f = |3 + 2 s_M|/2 = 11.742, Perron root of |d(tG0)/dP| 80.469, largest entry 79.911, max |3 + 2 s_mu| 23.483, mu_+ = 2.23701
+M = 5: omega = 3.819187; t = 0: mu = M diagonal g = 194.556, f = |3 + 2 s_M|/2 = 19.155, Perron root of |d(tG0)/dP| 194.768, largest entry 194.556, max |3 + 2 s_mu| 38.310, mu_+ = 2.21623
+coefficient ratios M = 5 over M = 3: g 2.435, f 1.631, perron 2.420, largest 2.435, l32 1.631
+kappa = 0.2: block model Z = 0.00945041, 0.00191246, 0.000851458 (M = 1, 3, 5); calibration measured/model r1 = 0.6896, r3 = 0.9804; forecast Z_max(5) = 0.00083475 (range 0.000587133 to 0.000851458), factor Z_max(3)/Z_max(5) = 2.246 (range 2.202 to 3.193)
+kappa = 0.3: block model Z = 0.0138866, 0.00283827, 0.00126532 (M = 1, 3, 5); calibration measured/model r1 = 0.6773, r3 = 0.9773; forecast Z_max(5) = 0.00123658 (range 0.000857057 to 0.00126532), factor Z_max(3)/Z_max(5) = 2.243 (range 2.192 to 3.236)
+   forecast: working Z = 0.00111747, u* = 0.00106756, 1/(2u*) = 468.4, ln n0(5) ~ 501.2 (mu_+ = 2.21623)
+   range low: working Z = 0.000774503, u* = 0.000739911, 1/(2u*) = 675.8, ln n0(5) ~ 709.0 (mu_+ = 2.21623)
+   range high: working Z = 0.00114344, u* = 0.00109237, 1/(2u*) = 457.7, ln n0(5) ~ 490.5 (mu_+ = 2.21623)
+kappa = 0.4: block model Z = 0.0180851, 0.00373183, 0.0016658 (M = 1, 3, 5); calibration measured/model r1 = 0.6650, r3 = 0.9740; forecast Z_max(5) = 0.00162247 (range 0.00110773 to 0.0016658), factor Z_max(3)/Z_max(5) = 2.240 (range 2.182 to 3.281)
+kappa = 0.6: block model Z = 0.0256608, 0.00538875, 0.00241113 (M = 1, 3, 5); calibration measured/model r1 = 0.6416, r3 = 0.9671; forecast Z_max(5) = 0.00233178 (range 0.00154707 to 0.00241113), factor Z_max(3)/Z_max(5) = 2.235 (range 2.161 to 3.369)
+lemma S(5)'s certified coverage at kappa = 0.3 (R+ = 0.0064 over the real box x^ +- 1e-6, A_lemmas_M.md): R+ sin(pi/4 - kappa) = 0.00299
+exit 0
