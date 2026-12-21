@@ -1,0 +1,14 @@
+# controls_main: C:/Users/nathan/Source/venv-i1274/Scripts/python.exe certify_M2.py controls --box=/d/choptuik-raw-i1070/I360-win2/m7_cert015/kit/data/A_M2_box_M7_main.json
+# start 2026-12-21 20:58:53 UTC, expected exit 0
+C0 clean: expected pass, got fail (relative margins +1.00e+00, +1.00e+00, +8.79e-01, +8.75e-01, -2.71e-02, -6.48e-02, +1.50e-01, +1.23e-01)  UNEXPECTED
+C1 jump sign flipped, D_nu + conj D_-nu: expected fail, got fail (relative margins -3.61e+14, -3.86e+13, -2.08e+28, -4.41e+27, -1.61e+29, -5.04e+28, -1.23e+29, -4.84e+28)  OK
+C2 conjugation dropped, D_nu - D_-nu: expected fail, got fail (relative margins -3.84e+14, -6.21e+13, -4.45e+27, -1.85e+28, -4.91e+28, -1.43e+29, -4.63e+28, -1.09e+29)  OK
+C3 -conj J (null: same zeros): expected pass, got fail (relative margins +1.00e+00, +1.00e+00, +8.79e-01, +8.75e-01, -2.71e-02, -6.48e-02, +1.50e-01, +1.23e-01)  UNEXPECTED
+C4 J_nu -> (nu + 1) J_nu (null: same zeros): expected pass, got fail (relative margins +1.00e+00, +1.00e+00, +8.79e-01, +8.75e-01, -2.71e-02, -6.48e-02, +1.50e-01, +1.23e-01)  UNEXPECTED
+C5 zero planted outside, moved by 2h in A: expected fail, got fail (relative margins -1.00e+00, +1.00e+00, +8.79e-01, +8.75e-01, -2.71e-02, -6.48e-02, +1.50e-01, +1.23e-01)  OK
+C6 zero planted inside, moved by (h/2, -3h/10, w/4, ...): expected pass, got fail (relative margins +5.00e-01, +7.00e-01, +6.29e-01, +6.25e-01, -2.77e-01, -3.15e-01, -1.00e-01, -1.27e-01)  UNEXPECTED
+C6b zero planted inside, moved by half the clean margins (alternating signs): expected pass, got fail (relative margins +5.00e-01, +5.00e-01, +4.40e-01, +4.37e-01, -2.71e-02, -6.48e-02, +7.48e-02, +6.17e-02)  UNEXPECTED
+C7 g(p^) widened by 1e3 h |S| in the outer components: expected fail, got fail (relative margins -1.06e+03, -6.27e+02, +8.79e-01, +8.74e-01, -2.80e-02, -6.58e-02, +1.49e-01, +1.23e-01)  OK
+C8 zero planted outside in the first higher-harmonic coordinate, moved by 2w: expected fail, got fail (relative margins +1.00e+00, +1.00e+00, -1.12e+00, +8.75e-01, -2.71e-02, -6.48e-02, +1.50e-01, +1.23e-01)  OK
+CONTROLS SOME UNEXPECTED
+# end 2026-12-21 20:58:53 UTC, exit 1, 0 s
