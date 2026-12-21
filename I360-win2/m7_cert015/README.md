@@ -187,3 +187,31 @@ main), into `lemma6a/`. Beside it the control `--mutate=swap`, and after it, on 
 If `main` passes, lemma 6a(7) is certified on the main box's state box at ξ₁ = 0.15 (assuming the point
 certificate's box run and lemma S(7), as at M = 5). A failure of `main` or of `swap` or `partial` is reported to
 t5 at once.
+
+## Step 3b: a c1check control that fires at h = 2e-14 (registered 2026-12-21 20:53 UTC, before the run)
+
+Step 3's results (`cover/step3.out`; scored against step 3's table):
+
+| run | result | forecast scored |
+|---|---|---|
+| `ray --c1` | exit 0, 3260 s, to \|u\| 45.54 (4134 steps), state set radius 3.5e-9 there | 1 h: as forecast |
+| `row` 21 | exit 0, 14 discs certified, 2409 s; largest Λ 0.448 and box radius 0.38 at the last disc, by the axis | 30 min: within the range (10 min to 2 h) |
+| rows 0 to 20 | exit 0 each; the last process ended 20:45:59, 4 h 20 min after the start | 3 h: within the range (1.5 to 8 h) |
+| `check` | exit 0, LEMMA 6b_1 CHECK: PASS; 592 tiles glued, 1951 polar rectangles, 1591 links; C8: the bands run from 542.40 to 40.74 and cover A₁ = {44 ≤ \|u\| ≤ 525}; largest Λ 0.556 (row 14) | as forecast |
+| `check --mutate=droprow:21` | exit 3: the innermost band starts at 49.62, not below 44 | as forecast |
+| `check --mutate=g0` | exit 3: G0's radius 519.75 is below 1/(R₊ sin 0.4) = 524.07 | as forecast |
+| `c1check` | exit 0: every point inside its set; largest excess 9.2e-16, inflation 1.0e-11 | as forecast |
+| `c1check --mutate=nov` | exit 3, does not fire: the smallest excess of an off-centre point over the centre set is 2.8e-15, below the inflation 1e-11 | verdict (does not fire) as forecast; exit code MISS (forecast 0, got 3) |
+
+So at h = 2e-14 c1check had no control that fires. Below C1_HMIN = 1e-13 its inflation is 1e-11, and a point moved
+by h moves y⁺ by about 0.14 h = 2.8e-15. `--mutate=far` (commit 4bfd2283 on `wip/i360-cert015`) moves the
+off-centre points by 1000 times the inflation, 1e-8, outside X: they must fall outside the full sets, inflated as in the
+clean check, and the centre must stay inside. `step3b.sh` runs, in a new worktree
+`C:/Users/nathan/Source/choptuik-i360e` at 4bfd2283, on step 3's ray:
+
+| run | pass | forecast | basis |
+|---|---|---|---|
+| `c1check` (`c1check_b`) | exit 0, the same lines as step 3's `c1check.log` | as expected | the clean path is unchanged |
+| `c1check --mutate=far` (`c1check_far`) | exit 0 (fires): every off-centre point outside, the centre inside | fires; smallest excess about 1e-9 | 0.14 × 1e-8 = 1.4e-9 against the inflation 1e-11 |
+
+If `far` does not fire, no control of c1check fires at M = 7, and c1check is not relied on there.
