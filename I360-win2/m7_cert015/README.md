@@ -196,7 +196,7 @@ Step 3's results (`cover/step3.out`; scored against step 3's table):
 |---|---|---|
 | `ray --c1` | exit 0, 3260 s, to \|u\| 45.54 (4134 steps), state set radius 3.5e-9 there | 1 h: as forecast |
 | `row` 21 | exit 0, 14 discs certified, 2409 s; largest Λ 0.448 and box radius 0.38 at the last disc, by the axis | 30 min: within the range (10 min to 2 h) |
-| rows 0 to 20 | exit 0 each; the last process ended 20:45:59, 4 h 20 min after the start | 3 h: within the range (1.5 to 8 h) |
+| rows 0 to 20 | exit 0 each; the last process ended 20:45:59 after 8415 s (2 h 20 min) | 3 h: within the range (1.5 to 8 h) |
 | `check` | exit 0, LEMMA 6b_1 CHECK: PASS; 592 tiles glued, 1951 polar rectangles, 1591 links; C8: the bands run from 542.40 to 40.74 and cover A₁ = {44 ≤ \|u\| ≤ 525}; largest Λ 0.556 (row 14) | as forecast |
 | `check --mutate=droprow:21` | exit 3: the innermost band starts at 49.62, not below 44 | as forecast |
 | `check --mutate=g0` | exit 3: G0's radius 519.75 is below 1/(R₊ sin 0.4) = 524.07 | as forecast |
@@ -215,3 +215,56 @@ clean check, and the centre must stay inside. `step3b.sh` runs, in a new worktre
 | `c1check --mutate=far` (`c1check_far`) | exit 0 (fires): every off-centre point outside, the centre inside | fires; smallest excess about 1e-9 | 0.14 × 1e-8 = 1.4e-9 against the inflation 1e-11 |
 
 If `far` does not fire, no control of c1check fires at M = 7, and c1check is not relied on there.
+
+## Step 2's verdicts, and step 5: X_c is the fallback box (registered 2026-12-21 21:04 UTC, before step 5's run)
+
+Step 2 (`kit/summary.txt`, the kit ended 20:58 UTC) gave 7 unexpected verdicts. The five box runs exit 0 (13,306 to
+13,372 s; the main box's ray 3043 steps and arc 1429, forecast about 3100 and 1500; 3.7 h, forecast 5.8 h, range 4.5 to
+7.5 h). The 36 points, fd_combine, centre_check, the d2check and d2mid verdicts and their controls, corner,
+corner_nochart, export6a_main and recheck_main_mutate are as expected.
+
+- **`krawczyk_main` FAILS** (forecast: pass; MISS): K(X) ⊄ int X, relative margins +1.000, +1.000, +0.879, +0.875,
+  −0.027, −0.065, +0.150, +0.123. The mpmath recheck (`recheck_main`) gives the same eight margins. In the rows B5
+  and C5 the first-order term is 0.077 and the outer-outer pair terms reach 0.51, against 3.7e-4 and 0.015 on the old
+  path (raw `I360-dh610/ord28/logs/krawczyk_main.log`). The pair terms are the radius of Y l W(X): the corner points
+  give the true (inner, outer-outer) entries of Y D²g̃ as about 1e-20 (the chart cancels them), and the enclosure's
+  radius is 8.9e-4 at (B3, 00). The raw radii at ξ₁ are smaller than on the old path (V0 1.7e-12, W 8.6e7, V(X) 0.28,
+  against 83, 1.4e31 and 6.8e10 after its real leg), so the growth comes from the matching at ξ₁ = 0.15, through Y.
+  The widths rule (`in_widths`, max P_i 6.9e-4) uses the midpoints of Y D²g̃ only, so it could not see this.
+- `krawczyk_fallback` passes (registered in step 2's table, raw 57efa86a9, before the run): margins +1.000, +1.000,
+  +0.990, +0.990, +0.916, +0.916, +0.931, +0.931, (a7) True, (b7) True (0.60 and 0.81 standard errors); forecast
+  about +0.99, smallest margin +0.916.
+- `krawczyk_main_search` (INFO, registered as the step after a failure): the sub-box of the main run with outer
+  half-width 5e-15 and the same inner widths passes, smallest margin +0.714.
+- Following from the main box's failure: `hier_mutate_hier` and `hier_mutate_mpzero` (exit 1, but no hier line:
+  the test fails before it), `controls_main` (C0, C3, C4, C6 and C6b, which must pass, fail with the clean box; C1,
+  C2, C5, C7 and C8, which must fail, fail) and `recheck_main`.
+- `corner_d2_main` and `corner_d2_fallback` FAIL on a defect of the check: no entry lies outside the enclosure
+  (0 of 128; worst |FD − mid|/rad 5.3e-16 and 7.5e-15), but its bar |FD − mid| ≤ 1e-8 |FD| is about 1 where the true
+  entries are about 1e-20 and the midpoint is rounding noise. The w0, chart and lin2 boxes have 32, 20 and 128 entries
+  outside the enclosure.
+
+Decision (t5, 2026-12-21): the certificate of record at 0.15 is the fallback box, X_c = p(X) with h = 1e-15 and w =
+1e-30, 1e-32, 1e-33 in the chart of the path. It lies in the main box (same chart, smaller widths), so lemma 6a on the
+main box's export (step 4) covers it.
+
+corner_d2's bar is changed after seeing the data (commit 9980ebe3): |FD − mid| ≤ 1e-6 rad, with `--mutate=mid`
+(the midpoints moved by 1e-3 rad, inside the enclosure) that must fail it. On the old path's stored boxes (raw
+`I360-dh610/ord28/`, run on the Mac with the same commit) it gives main 9.8e-10 and fallback 7.1e-9 (PASS), w0
+9.5e-4, chart 1.2e-4 and lin2 0.94 (FAIL, with every entry inside the enclosure), and `--mutate=mid` FAIL.
+`theorem_A_sets_M.py` gets, at M = 7, (3): X_c inside the box of lemma 6a's state set, exactly (commit 0e4f1dfd).
+
+`step5.sh` (worktree `C:/Users/nathan/Source/choptuik-i360e` at 0e4f1dfd), into `xc/`:
+
+| run | pass | forecast |
+|---|---|---|
+| `controls_fallback` | exit 0, CONTROLS ALL AS EXPECTED | pass |
+| `recheck_fallback` / `recheck_fallback_mutate` | 0 / 1 | as expected |
+| `hier_mutate_hier_fallback` | exit 1, "(a7) True, (b7) False" | as expected |
+| `hier_mutate_mpzero_fallback` | exit 1, "(a7) False, (b7) True" | as expected |
+| `corner_d2_main`, `corner_d2_fallback` | exit 0, PASS | worst \|FD − mid\|/rad 5.3e-16 and 7.5e-15 (as in step 2) |
+| `corner_d2_w0`, `_chart`, `_lin2`, `corner_d2_mutate_mid` | exit 1, FAIL | as expected |
+| `sets` | exit 0, HOLD: (2) X_c's hull inside p̂ ± 2e-14 (H2), (3) X_c inside the main box, the box of lemma 6a's state set | hold; slack in A about 1.9e-14 |
+| `sets_selftest` | exit 0: the clean check holds, `centre` and `six_a` fail | as expected |
+
+A must-pass check that fails or a must-fail control that passes stops the work and is reported to t5.
