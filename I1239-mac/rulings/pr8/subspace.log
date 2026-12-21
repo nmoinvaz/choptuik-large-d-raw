@@ -1,0 +1,19 @@
+dd M 48 D 4.0: w 8 iters 8, sigma 5.26e-07..9.89e-06 (sigma_(w+1) 1.40e-05), k checked [1, 2, 3, 4], worst k 4: sine 1.1e-10 rel 4.1e-15 bound 1.5e-08 (19 s); clusters 1 2 3 4 5 6 7 8: within the bounds
+    k 1: sine 6.72e-16, sigma rel 1.41e-15, bound 1.00e-10
+    k 2: sine 1.24e-15, sigma rel 1.70e-15, bound 1.00e-10
+    k 3: sine 1.12e-10, sigma rel 4.10e-15, bound 6.06e-08
+    k 4: sine 1.13e-10, sigma rel 4.10e-15, bound 1.54e-08
+    not judged: numpy's f64 eigh of the Python Gram matrix (junk_subspace's Rayleigh-Ritz) against rust, sigma rel 1.4e-15 1.5e-15 4.1e-15 1.4e-15 1.4e-15 1.1e-12 1.9e-05 1.6e-05
+qd M 32 D 72.8: w 8 iters 8, sigma 1.80e-24..1.94e-16 (sigma_(w+1) 3.68e-13), k checked [2, 4, 6, 8], worst k 6: sine 1.5e-15 rel 1.7e-15 bound 1.0e-10 (11 s); clusters 1-2 3-4 5-6 7-8: within the bounds
+    k 2: sine 6.54e-16, sigma rel 1.43e-15, bound 1.00e-10
+    k 4: sine 9.53e-16, sigma rel 1.43e-15, bound 1.00e-10
+    k 6: sine 1.55e-15, sigma rel 1.66e-15, bound 1.00e-10
+    k 8: sine 1.55e-15, sigma rel 1.66e-15, bound 1.00e-10
+    not judged: numpy's f64 eigh of the Python Gram matrix (junk_subspace's Rayleigh-Ritz) against rust, sigma rel 1.0e-15 1.4e-15 0.0e+00 0.0e+00 7.0e-12 8.2e-13 2.1e-06 1.5e-05
+od M 32 D 72.8: w 8 iters 8, sigma 1.80e-24..1.94e-16 (sigma_(w+1) 3.68e-13), k checked [2, 4, 6, 8], worst k 8: sine 1.4e-15 rel 2.0e-15 bound 1.0e-10 (98 s); clusters 1-2 3-4 5-6 7-8: within the bounds
+    k 2: sine 4.88e-16, sigma rel 1.63e-15, bound 1.00e-10
+    k 4: sine 1.14e-15, sigma rel 1.63e-15, bound 1.00e-10
+    k 6: sine 1.14e-15, sigma rel 1.66e-15, bound 1.00e-10
+    k 8: sine 1.42e-15, sigma rel 2.03e-15, bound 1.00e-10
+    not judged: numpy's f64 eigh of the Python Gram matrix (junk_subspace's Rayleigh-Ritz) against rust, sigma rel 1.4e-15 1.4e-15 4.3e-16 4.3e-16 1.7e-11 1.5e-12 4.6e-05 1.2e-05
+PASS: every case within its bounds

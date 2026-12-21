@@ -1,0 +1,9 @@
+planted root: D 73.0, M 32, L 769, max |c| 2.62e-34
+  plain: start max |z0 - z*| 6.09e-33
+  plain py  : 3 steps, lam [1.0, 1.0, 1.0], converged True, last max |F| 2.95e-78, last dz 9.8e-60, max |z - z*| 9.8e-60 (bound 9.8e-59) (269 s)
+  plain rust: 4 steps, lam [0.5, 1.0, 1.0, 1.0], converged True, last max |F| 1.12e-80, last dz 4.0e-62, max |z - z*| 1.0e-30 (bound 4.0e-61) (367 s)
+  plain: max |z_rust - z_py| 1.0e-30, Delta_rust - Delta_py -7.49e-39
+plain: FAIL
+    plain rust: max |z - z*| 1.0e-30 above the bound 4.0e-61
+FAIL: 1 difference(s) (control offset: fires)
+rc 1
