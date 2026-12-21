@@ -1,0 +1,25 @@
+$ $P $S/b5_numeric.py zmax --M=1 --planted --kappas=0.3 --mutate=jac   (start 2026-12-21 16:24:16 UTC, commit 1e06ad53)
+M = 1, centre ['2.5421480475', '0.7769940136'], omega = 2.969777, mu_+ = 1.73126; grid 6 radii x 9 angles  [MUTATION jac]
+kappa = 0.3: bracket found; Z_max in [0.00595983, 0.00595986] (rho 0.999999..0.999999 at the lower end, 1.000002..1.000002 at the upper; numpy's eigvals 0.999999; 22 evaluations)
+   largest entries of L at Z_max: F-1<-C+0 223; F+1<-C+0 195; F+1<-P+1 192; F-1<-P-1 191; F+1<-C+2 127; F-1<-C-2 109; F-1<-P+1 71.2; F+1<-P-1 66.4
+   shares of the Perron root at Z_max: P<-F 0.437, F<-P |mu|=1 0.430, F<-F |mu|=1 0.117, C<-P 0.007, F<-C |mu|=1 0.007
+   Phi-row coefficients |z||dG/dY| (max): <-P 28.06, <-F 3.49, <-C 32.52; C-row |dg/dY| (max): <-P 1.314, <-C 3.324
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 13.8401): worst difference 1.00e+00 of the largest (FAIL, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 6.65e-15 (PASS, bar 1e-9)
+   sampled root at the working Z = 0.0085: 1.233338..1.233338
+K1a sampled root at Z = 0.0085, kappa = 0.3: 1.233338 against the stored 0.9371 (FAIL, bar 1e-4)
+K1b kappa = 0.25, Z = 0.0075: sampled 1.2646 <= certified 0.9847: False
+K1b kappa = 0.25, Z = 0.0082: sampled 1.3344 <= certified 1.0452: False
+K1b kappa = 0.25, Z = 0.0097: sampled 1.4789 <= certified 1.1729: False
+K1b kappa = 0.35, Z = 0.0075: sampled 1.0537 <= certified 0.8175: False
+K1b kappa = 0.35, Z = 0.0082: sampled 1.1109 <= certified 0.8670: False
+K1b kappa = 0.35, Z = 0.0097: sampled 1.2290 <= certified 0.9717: False
+K1b kappa = 0.3, Z = 0.0085: sampled 1.2333 <= certified 0.9663: False
+K1b kappa = 0.3, Z = 0.009: sampled 1.2767 <= certified 1.0045: False
+K1b kappa = 0.3, Z = 0.0091: sampled 1.2853 <= certified 1.0121: False
+K1b sampled root below every certified Lambda of b5_bounds_scan.log: FAIL
+K1c Z_max(1, kappa = 0.3) = 0.00595983 in [0.0090, 0.0100] (the certified scan closes at 0.009 and fails at 0.0091): FAIL
+checks: K4 kappa=0.3 PASS, K2 kappa=0.3 FAIL, K3 kappa=0.3 PASS, K1a FAIL, K1b FAIL, K1c FAIL; SOME FAIL  [1 s]
+MUTATION jac: caught
+exit 0

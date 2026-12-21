@@ -14,3 +14,5 @@ is an M = 3 certificate.
 - `desk/coeffs_t0.py` (`coeffs_t0.log`): t = 0 fast-row coefficients and the transport generator's eigenvalues at
   A(1)'s zero and A(3)'s centre, double precision.
 - `desk/forecast_n0.py` (`forecast_n0.log`): the ln n0(3) forecast arithmetic of B3_scope.md section 4 (a conjecture).
+- `zmax3/`: Z_max(3), the radius at which B5(1)'s sampled fixed point closes at M = 3, in double precision, with the
+  planted M = 1 check, the controls and the forecast written before the M = 3 run (its README).

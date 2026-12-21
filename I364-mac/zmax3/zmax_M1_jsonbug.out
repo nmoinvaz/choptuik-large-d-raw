@@ -1,0 +1,95 @@
+$ $P $S/b5_numeric.py zmax --M=1 --planted --kappas=0.2,0.25,0.3,0.35,0.4,0.5,0.6 --json=$OUT/zmax_M1.json   (start 2026-12-21 16:23:21 UTC, commit 124727e5)
+M = 1, centre ['2.5421480475', '0.7769940136'], omega = 2.969777, mu_+ = 1.73126; grid 6 radii x 9 angles
+kappa = 0.2: bracket found; Z_max in [0.00651664, 0.00651668] (rho 0.999997..0.999997 at the lower end, 1.000000..1.000000 at the upper; numpy's eigvals 0.999997; 22 evaluations)
+   largest entries of L at Z_max: F-1<-C+0 335; F+1<-C+0 291; F+1<-C+2 191; F-1<-C-2 162; F+1<-P+1 143; F-1<-P-1 142; F-1<-P+1 53.3; F+1<-P-1 49.4
+   shares of the Perron root at Z_max: P<-F 0.390, F<-P |mu|=1 0.375, F<-F |mu|=1 0.205, C<-P 0.014, F<-C |mu|=1 0.014
+   Phi-row coefficients |z||dG/dY| (max): <-P 14.01, <-F 3.494, <-C 32.85; C-row |dg/dY| (max): <-P 1.316, <-C 3.298
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 13.8401): worst difference 3.80e-07 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 9.50e-15 (PASS, bar 1e-9)
+   sampled root at the working Z = 0.0085: 1.186322..1.186322
+kappa = 0.25: bracket found; Z_max in [0.00799434, 0.00799438] (rho 0.999997..0.999997 at the lower end, 1.000001..1.000001 at the upper; numpy's eigvals 0.999997; 22 evaluations)
+   largest entries of L at Z_max: F-1<-C+0 279; F+1<-C+0 234; F+1<-C+2 160; F-1<-C-2 131; F+1<-P+1 116; F-1<-P-1 114; F-1<-P+1 43.8; F+1<-P-1 39.8
+   shares of the Perron root at Z_max: P<-F 0.389, F<-P |mu|=1 0.371, F<-F |mu|=1 0.203, C<-P 0.018, F<-C |mu|=1 0.018
+   Phi-row coefficients |z||dG/dY| (max): <-P 14.08, <-F 3.508, <-C 34; C-row |dg/dY| (max): <-P 1.328, <-C 3.334
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 13.8401): worst difference 3.84e-07 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 9.29e-15 (PASS, bar 1e-9)
+   sampled root at the working Z = 0.0085: 1.040119..1.040119
+kappa = 0.3: bracket found; Z_max in [0.00940601, 0.00940606] (rho 0.999999..0.999999 at the lower end, 1.000002..1.000002 at the upper; numpy's eigvals 0.999999; 22 evaluations)
+   largest entries of L at Z_max: F-1<-C+0 243; F+1<-C+0 197; F+1<-C+2 140; F-1<-C-2 110; F+1<-P+1 97.6; F-1<-P-1 96.4; F-1<-P+1 37.5; F-1<-C+2 34.1
+   shares of the Perron root at Z_max: P<-F 0.388, F<-P |mu|=1 0.367, F<-F |mu|=1 0.201, C<-P 0.021, F<-C |mu|=1 0.021
+   Phi-row coefficients |z||dG/dY| (max): <-P 14.15, <-F 3.521, <-C 35.16; C-row |dg/dY| (max): <-P 1.341, <-C 3.378
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 13.8401): worst difference 3.78e-07 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 5.58e-15 (PASS, bar 1e-9)
+   sampled root at the working Z = 0.0085: 0.937121..0.937121
+kappa = 0.35: bracket found; Z_max in [0.0107501, 0.0107502] (rho 0.999999..0.999999 at the lower end, 1.000002..1.000002 at the upper; numpy's eigvals 0.999999; 22 evaluations)
+   largest entries of L at Z_max: F-1<-C+0 217; F+1<-C+0 170; F+1<-C+2 127; F-1<-C-2 95; F+1<-P+1 84.8; F-1<-P-1 83.7; F-1<-P+1 33; F-1<-C+2 30.5
+   shares of the Perron root at Z_max: P<-F 0.387, F<-P |mu|=1 0.363, F<-F |mu|=1 0.199, C<-P 0.025, F<-C |mu|=1 0.025
+   Phi-row coefficients |z||dG/dY| (max): <-P 14.22, <-F 3.533, <-C 36.32; C-row |dg/dY| (max): <-P 1.353, <-C 3.428
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 13.8401): worst difference 3.80e-07 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 6.20e-15 (PASS, bar 1e-9)
+   sampled root at the working Z = 0.0085: 0.860091..0.860091
+kappa = 0.4: bracket found; Z_max in [0.0120263, 0.0120264] (rho 0.999998..0.999998 at the lower end, 1.000001..1.000001 at the upper; numpy's eigvals 0.999998; 22 evaluations)
+   largest entries of L at Z_max: F-1<-C+0 197; F+1<-C+0 150; F+1<-C+2 117; F-1<-C-2 83.8; F+1<-P+1 75.3; F-1<-P-1 74.2; F-1<-P+1 29.7; F-1<-C+2 27.8
+   shares of the Perron root at Z_max: P<-F 0.387, F<-P |mu|=1 0.359, F<-F |mu|=1 0.196, C<-P 0.028, F<-C |mu|=1 0.028
+   Phi-row coefficients |z||dG/dY| (max): <-P 14.3, <-F 3.544, <-C 37.48; C-row |dg/dY| (max): <-P 1.366, <-C 3.485
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 13.8401): worst difference 3.83e-07 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 4.44e-15 (PASS, bar 1e-9)
+   sampled root at the working Z = 0.0085: 0.800037..0.800037
+kappa = 0.5: bracket found; Z_max in [0.0143761, 0.0143762] (rho 1.000000..1.000000 at the lower end, 1.000003..1.000003 at the upper; numpy's eigvals 1.000000; 22 evaluations)
+   largest entries of L at Z_max: F-1<-C+0 171; F+1<-C+0 122; F+1<-C+2 103; F-1<-C-2 68.4; F+1<-P+1 62.1; F-1<-P-1 61.3; F-1<-P+1 25.1; F-1<-C+2 24.3
+   shares of the Perron root at Z_max: P<-F 0.385, F<-P |mu|=1 0.351, F<-F |mu|=1 0.192, C<-P 0.035, F<-C |mu|=1 0.035
+   Phi-row coefficients |z||dG/dY| (max): <-P 14.46, <-F 3.566, <-C 39.73; C-row |dg/dY| (max): <-P 1.39, <-C 3.615
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 13.8401): worst difference 3.80e-07 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 3.78e-15 (PASS, bar 1e-9)
+   sampled root at the working Z = 0.0085: 0.712120..0.712120
+kappa = 0.6: bracket found; Z_max in [0.0164649, 0.016465] (rho 1.000000..1.000000 at the lower end, 1.000003..1.000003 at the upper; numpy's eigvals 1.000000; 22 evaluations)
+   largest entries of L at Z_max: F-1<-C+0 153; F+1<-C+0 104; F+1<-C+2 95.1; F-1<-C-2 58.3; F+1<-P+1 53.5; F-1<-P-1 53; F-1<-P+1 22; F-1<-C+2 22
+   shares of the Perron root at Z_max: P<-F 0.384, F<-P |mu|=1 0.343, F<-F |mu|=1 0.187, C<-P 0.041, F<-C |mu|=1 0.041
+   Phi-row coefficients |z||dG/dY| (max): <-P 14.61, <-F 3.585, <-C 41.79; C-row |dg/dY| (max): <-P 1.412, <-C 3.765
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 13.8401): worst difference 3.82e-07 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 4.68e-15 (PASS, bar 1e-9)
+   sampled root at the working Z = 0.0085: 0.650907..0.650907
+K1a sampled root at Z = 0.0085, kappa = 0.3: 0.937121 against the stored 0.9371 (PASS, bar 1e-4)
+K1b kappa = 0.25, Z = 0.0075: sampled 0.9602 <= certified 0.9847: True
+K1b kappa = 0.25, Z = 0.0082: sampled 1.0164 <= certified 1.0452: True
+K1b kappa = 0.25, Z = 0.0097: sampled 1.1334 <= certified 1.1729: True
+K1b kappa = 0.35, Z = 0.0075: sampled 0.7953 <= certified 0.8175: True
+K1b kappa = 0.35, Z = 0.0082: sampled 0.8409 <= certified 0.8670: True
+K1b kappa = 0.35, Z = 0.0097: sampled 0.9356 <= certified 0.9717: True
+K1b kappa = 0.3, Z = 0.0085: sampled 0.9371 <= certified 0.9663: True
+K1b kappa = 0.3, Z = 0.009: sampled 0.9720 <= certified 1.0045: True
+K1b kappa = 0.3, Z = 0.0091: sampled 0.9789 <= certified 1.0121: True
+K1b sampled root below every certified Lambda of b5_bounds_scan.log: PASS
+K1c Z_max(1, kappa = 0.3) = 0.00940601 in [0.0090, 0.0100] (the certified scan closes at 0.009 and fails at 0.0091): PASS
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-ac36d6c509415f6c9/solver/proof/b5_numeric.py", line 566, in <module>
+    zmax_cmd()
+    ~~~~~~~~^^
+  File "/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-ac36d6c509415f6c9/solver/proof/b5_numeric.py", line 539, in zmax_cmd
+    json.dump(res, f, indent=1)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/.local/share/uv/python/cpython-3.14.7-macos-aarch64-none/lib/python3.14/json/__init__.py", line 181, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/Users/nathan/.local/share/uv/python/cpython-3.14.7-macos-aarch64-none/lib/python3.14/json/encoder.py", line 444, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/Users/nathan/.local/share/uv/python/cpython-3.14.7-macos-aarch64-none/lib/python3.14/json/encoder.py", line 413, in _iterencode_dict
+    yield from chunks
+  File "/Users/nathan/.local/share/uv/python/cpython-3.14.7-macos-aarch64-none/lib/python3.14/json/encoder.py", line 413, in _iterencode_dict
+    yield from chunks
+  File "/Users/nathan/.local/share/uv/python/cpython-3.14.7-macos-aarch64-none/lib/python3.14/json/encoder.py", line 451, in _iterencode
+    newobj = _default(o)
+  File "/Users/nathan/.local/share/uv/python/cpython-3.14.7-macos-aarch64-none/lib/python3.14/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type bool is not JSON serializable
+when serializing dict item 'K2 kappa=0.2'
+when serializing dict item 'checks'
+exit 1

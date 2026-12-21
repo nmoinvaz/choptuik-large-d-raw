@@ -1,0 +1,29 @@
+$ $P $S/b5_numeric.py zmax --M=1 --planted --kappas=0.3 --mutate=drop   (start 2026-12-21 16:24:18 UTC, commit 1e06ad53)
+/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-ac36d6c509415f6c9/solver/proof/b5_numeric.py:304: RuntimeWarning: invalid value encountered in divide
+  r = y / x
+/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-ac36d6c509415f6c9/solver/proof/b5_numeric.py:403: RuntimeWarning: invalid value encountered in scalar divide
+  worst = max(worst, abs(2 * z * z * dQ[m] - sum(rhs)) / sum(abs(t) for t in rhs))
+M = 1, centre ['2.5421480475', '0.7769940136'], omega = 2.969777, mu_+ = 1.73126; grid 6 radii x 9 angles  [MUTATION drop]
+kappa = 0.3: bracket NOT FOUND; Z_max in [0.0001, 0.03] (rho 0.000000..0.044715 at the lower end, nan..nan at the upper; numpy's eigvals 0.044715; 2 evaluations)
+   largest entries of L at Z_max: F-1<-P-1 38; F+1<-P+1 38; F+1<-F+1 0.00225; F-1<-F-1 0.00225; C+2<-v+2 5e-05; C+0<-v+0 5e-05; C-2<-v-2 5e-05; C+2<-P+1 2.5e-12
+   shares of the Perron root at Z_max: F<-P |mu|=1 0.487, P<-F 0.487, F<-F |mu|=1 0.026
+   Phi-row coefficients |z||dG/dY| (max): <-P 5.61, <-F 3.327, <-C 0; C-row |dg/dY| (max): <-P 2.5e-08, <-C 0
+   K4 bracket missing, root nondecreasing over 2 points: False (FAIL)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 13.8401): worst difference 5.95e-01 of the largest (FAIL, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 0.00e+00 (PASS, bar 1e-9)
+   sampled root at the working Z = 0.0085: 0.000000..0.516150
+K1a sampled root at Z = 0.0085, kappa = 0.3: 0.516150 against the stored 0.9371 (FAIL, bar 1e-4)
+K1b kappa = 0.25, Z = 0.0075: sampled 0.5323 <= certified 0.9847: True
+K1b kappa = 0.25, Z = 0.0082: sampled 0.5635 <= certified 1.0452: True
+K1b kappa = 0.25, Z = 0.0097: sampled 0.6284 <= certified 1.1729: True
+K1b kappa = 0.35, Z = 0.0075: sampled 0.4359 <= certified 0.8175: True
+K1b kappa = 0.35, Z = 0.0082: sampled 0.4606 <= certified 0.8670: True
+K1b kappa = 0.35, Z = 0.0097: sampled 0.5119 <= certified 0.9717: True
+K1b kappa = 0.3, Z = 0.0085: sampled 0.5162 <= certified 0.9663: True
+K1b kappa = 0.3, Z = 0.009: sampled 0.5353 <= certified 1.0045: True
+K1b kappa = 0.3, Z = 0.0091: sampled 0.5390 <= certified 1.0121: True
+K1b sampled root below every certified Lambda of b5_bounds_scan.log: PASS
+K1c Z_max(1, kappa = 0.3) = 0.0001 in [0.0090, 0.0100] (the certified scan closes at 0.009 and fails at 0.0091): FAIL
+checks: K4 kappa=0.3 FAIL, K2 kappa=0.3 FAIL, K3 kappa=0.3 PASS, K1a FAIL, K1b PASS, K1c FAIL; SOME FAIL  [12 s]
+MUTATION drop: caught
+exit 0
