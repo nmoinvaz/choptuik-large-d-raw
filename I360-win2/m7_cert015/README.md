@@ -86,3 +86,34 @@ each, `pilot6/probe2_J.log`).
 | the same at r + 2 | none needed | passes at rows 15, 16 and 18, fails at 19 and 21 | step 1b's failures |
 
 Stop for the design: a row failing at its own (r, n). Then its sizes shrink and the probe is rerun before the ray.
+
+## Step 3: lemma 6b₁(7)'s covering on the new design (rigorous; registered 2026-12-21 16:51 UTC, before the run)
+
+Step 1c's probe (`pilot6/probe2_*.log`): every new row passes at its own (r, n) on both sides with Λ 0.15 to 0.23,
+and at r + 2 too (Λ up to 0.56 at row 21; the forecast had r + 2 failing at rows 19 and 21). Step 1b's 6a pilots at
+ξ₁ = 0.15 (`pilot6/a1.log`, `a2.log`): the double-precision start box has radius 1.7e-8 whatever the inflation (the
+asymmetry of y⁺ and σ(y⁺) in double precision), the flow 0.15 → 0.0625 takes 607 steps, B's largest radius is 0.041
+and 0.040, ‖I − R G_slow‖ ≤ 0.067 and ρ₆ₐ = 0.163 and 0.162 < 1 (not rigorous). `a0` at ξ₁ = 0.3 is void: the
+double-precision y⁺(0.3) is 2.5e3 wide (the real leg runs past the singularities) and the flow fails at once.
+
+The covering does not depend on the certificate's path except through u_in: its box is p̂ ± h with h = 2e-14 (the same
+p̂, P7, as stage 4), and the certificate's box on the new chart lies within p̂ ± 1e-14 in (A, ω/ω∞) and ± 4.1e-15 in
+the higher harmonics (the tilt C and Γ are those of the old chart to the digits used). So it runs beside the kit.
+
+`step3.sh` (started by `step3.cmd`), worktree `C:/Users/nathan/Source/choptuik-i360d` at 4f5b53c6, all with
+`--M=7 --h=2e-14 --tag=_cert015 --runsdir=cover/lemma6b1_runs_M7_cert015 --x=P7`, into `cover/`: the C¹ ray run,
+row 21 (the innermost, a pilot), rows 0 to 20 over 8 processes, `check`, and the controls `check --mutate=droprow:21`
+and `--mutate=g0`, `c1check` and `c1check --mutate=nov`.
+
+| run | pass | forecast | range | basis |
+|---|---|---|---|---|
+| `ray --c1` | exit 0 | 1 h | 0.5 to 3 h | stage 4's ray on the old design, 08:42 to 09:41 UTC |
+| `row` 21 (14 discs, r = 8) | exit 0, every disc certified | 30 min | 10 min to 2 h | stage 4's row 21 failed after 44 min |
+| rows 0 to 20 (578 discs) | exit 0 each | 3 h wall | 1.5 to 8 h | stage 4's forecast of 4 h on 10 processes |
+| `check` | exit 0, C2 to C8 hold | pass | | |
+| `check --mutate=droprow:21` | exit 3 | 3 | | without row 21 the covering stops at \|u\| 49.62, above u_in 44 |
+| `check --mutate=g0` | exit 3 | 3 | | 0.99 g0 is below 1/(R₊ sin 0.4) |
+| `c1check` | exit 0 | 0 | | |
+| `c1check --mutate=nov` | INFO | exit 0 (does not fire) | | c1_tol's docstring: nov does not fire at h ≤ 1e-13 at the excited centres; at h 2e-14 the moved points are 45 ulps of A from p̂ |
+
+Stop: the ray or row 21 failing stops the step before the other rows.
