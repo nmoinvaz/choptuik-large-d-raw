@@ -24,3 +24,9 @@ Gate (`gate.sh`, t5 m494): step 1 stops the unit only if it cuts max abs F by le
 Units: `i1274s256` (chain.sh) and `i1274s256g` (gate.sh). Stop and report at once: any stop rule, lam needing more than 6 iterations, lam more than 0.01 from sigma.
 The stored check will read about 19 times the state's own 2.198e-27 (rii checks with `--match valley`; t5 m495 for W56: `--match out` gives the solver's value); I do not run the `--match out` check unless t5 asks.
 Report to t5 at the Newton gate and at the end (lam, gamma, iterations, correction, residual, Newton and factor times, wall, cpu, peak rss, raw commit); post the result on #1274 and leave it open; push raw at the gate and at the end.
+
+## Freezes of unit i1274s256 by the zlib-ng session (t5, hc m506)
+
+t5's m506 (about 01:32 UTC): within 20 minutes the zlib-ng session freezes `i1274s256` (`systemctl --user freeze`) for about 10 minutes for a benchmark on CPU 3; a thaw guard unfreezes it by 25 minutes at the latest; `i1274s256g` is left alone; nothing is killed or restarted. t5 will send the exact times; I record the journal's interval (`journalctl --user`, `Unit now frozen/thawed`, follower `i1274s256j`, log `freeze_journal.log`) and subtract it from the step and wall times, as on W56.
+
+Freeze 1 (journal, UTC): `i1274s256.service: Unit now frozen.` 01:41:31 (17:41:31 PST) with `Started thaw-guard-i1274s256.timer`; `Unit now thawed.` 01:48:29 (17:48:29 PST), the guard timer stopped by the other session. Frozen 418 s (6 min 58 s). `FreezerState=running` at 01:48:32, units `i1274s256` and `i1274s256g` active, nothing killed or restarted. Total frozen so far 418 s; step and wall times reported for this run subtract it (and any later freeze). Main run elapsed before the freeze: 14 min 8 s (01:27:23 to 01:41:31). The Newton gate forecast moves from about 03:50 UTC to about 03:57 UTC.
