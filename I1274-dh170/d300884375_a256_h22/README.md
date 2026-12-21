@@ -32,3 +32,16 @@ t5's m506 (about 01:32 UTC): within 20 minutes the zlib-ng session freezes `i127
 Freeze 1 (journal, UTC): `i1274s256.service: Unit now frozen.` 01:41:31 (17:41:31 PST) with `Started thaw-guard-i1274s256.timer`; `Unit now thawed.` 01:48:29 (17:48:29 PST), the guard timer stopped by the other session. Frozen 418 s (6 min 58 s). `FreezerState=running` at 01:48:32, units `i1274s256` and `i1274s256g` active, nothing killed or restarted. Total frozen so far 418 s; step and wall times reported for this run subtract it (and any later freeze). Main run elapsed before the freeze: 14 min 8 s (01:27:23 to 01:41:31). The Newton gate forecast moves from about 03:50 UTC to about 03:57 UTC.
 
 t5's m507: the freeze ran 2026-12-21 01:41:32 to 01:48:29 UTC (417 s) per the zlib-ng session; the journal reads 01:41:31 to 01:48:29 (418 s). The 1 s is the two sessions' rounding of the start; I subtract the journal's 418 s, which is within 1 s of t5's 417 s (read 417 s for t5's figure).
+
+## Result
+
+Run 01:27:23 to 11:04:10 UTC 21 Dec 2026, exit 0 (units `i1274s256`, gate `i1274s256g`). Input sha256 7f703c77...3f47. Log times; the freeze of 418 s (01:41:31 to 01:48:29, inside Newton step 1) is subtracted where stated.
+
+- lam = 9.1179371731396308119 at sigma 9.1179 (sigma 3.72e-5 below it); gamma = 1/lam = 0.10967392964122216596 at D 3.00884375, M' 256, 22 nodes, map [1.94, 0.42], chart designed.
+- 4 iterations to tol 1e-15 (6, 5, 4, 4 evaluations; corrections 9.701e-06, 2.160e-12, 2.681e-17, 6.029e-22); max abs M(lam)x / max abs x = 1.907e-27.
+- Checks: stored = plain 2.876e-26, control 1.912e-4, rule go at 01:27:23.
+- Newton: step 1 2.876e-26 to 8.946e-28 (dDelta -4.098e-31, 4,885 s logged, 4,467 s net of the freeze), step 2 to 8.362e-28 (dDelta +3.306e-31, 4,446 s). The post-Newton step moved lam by +9.113e-24 (the log prints lam(after) - lam(before) -9.113e-24, gamma +1.096e-25).
+- Factor 24,689 s (pivots 4.62e-05 to 4.45e+03, sign +0). Iterations 142.3, 119.4, 96.7, 95.5 s; the final one 95.7 s.
+- Wall 34,606 s logged, 34,188 s net of the freeze; user 134,832.6 s + system 25.3 s (390%); peak resident set 2.002 GB.
+- Against uniform M 320 at W66 (lam 9.11774): +1.972e-4. dh370's M' 320 reading of the same point gives the M' error of W66 (hc t5).
+- Forecast scored in `forecast.md`: every row inside its range; point misses on lam, iterations, factor and seconds per iteration.

@@ -62,3 +62,25 @@ The one freeze (01:41:31 to 01:48:29 UTC, 418 s by the journal) is inside step 1
 | Newton gate time | start + 8,500 s (7,500 to 11,000) | step 2 ended at 9,343 s logged, 8,925 s net of the freeze | hit |
 
 Gate passed: the factor started 04:03 UTC. The unit `i1274s256` is active and `i1274s256g` ended. Factor forecast 21,100 s, so the end of the run about 09:55 UTC.
+
+## Scored: the end (run 01:27:23 to 11:04:10 UTC 21 Dec, exit 0; log times, freeze 418 s inside Newton step 1)
+
+| row | forecast (range) | got | score |
+|---|---|---|---|
+| factor seconds, 4 threads | 21,100 (18,000 to 26,000) | 24,689 (+17% on the point) | hit; the scaling from dh370's M' 256 ratio (0.454 of M 320) and the 3.8% step count ran low: 24,689 / 44,782 = 0.551 of my W56 M' 320 factor |
+| pivots smallest / largest | 4e-5 / 4.5e3 | 4.62e-5 / 4.45e3, sign of M(sigma) +0 | hit, hit |
+| iterations to tol 1e-15 | 3 (3 to 5; P(4) 0.4) | 4 (steps 1 to 4: 6, 5, 4, 4 evaluations; correction 6.029e-22 at step 4) | hit on the range, point miss: sigma was 4.1e-6 relative below lam, not 1e-6 |
+| seconds per iteration | 100, 82, 66 (55 to 160) | 142.3, 119.4, 96.7, 95.5 | hit on the range; about 1.4 times the point (4 threads beside no one, against dh370's 10) |
+| lam | 9.117908 (9.1177 to 9.1181) | 9.1179371731396308119 (sigma 9.1179 was 3.72e-5 below it) | hit on the range, point miss by +2.9e-5 (I put the offset 1.68e-4 from W56 and it is 1.97e-4 here) |
+| gamma = 1/lam | 0.1096743 (0.1096718 to 0.1096768) | 0.10967392964122216596 | hit |
+| lam minus uniform M 320 reading 9.11774 | +1.67e-4 (+0.5e-4 to +3e-4) | +1.972e-4 | hit |
+| lam within 0.01 of sigma; at most 6 iterations | yes | +3.7e-5; 4 | hit |
+| max abs M(lam)x / max abs x | 8e-27 (1e-28 to 1e-22) | 1.907e-27 | hit |
+| lam(after Newton) - lam(before), magnitude | 3e-23 (1e-25 to 1e-19) | 9.113e-24 (log: lam(after) - lam(before) -9.113e-24, gamma +1.096e-25; the post-Newton step's own change is +9.113e-24) | hit |
+| max resident set | 2.1 GB (1.8 to 2.6) | 2.002 GB (kbytes 2,002,196) | hit |
+| total wall | 30,000 s (25,000 to 38,000) | 34,606 s logged; 34,188 s net of the 418 s freeze (9 h 29 min 48 s) | hit; +14% on the point, made of the factor's +3,589 s |
+| exit code | 0, P 0.9 | 0 | hit |
+| end of the run | start + 30,000 s | start + 34,606 s (11:04 UTC); with the freeze subtracted, start + 34,188 s | hit |
+| cpu | | user 134,832.6 s + system 25.3 s = 390% of the wall | |
+
+Pass (t5): the control fires (1.912e-4), the stored check is 2.876e-26 (at most 1e-14), step 1 passed gate 1 (cut 32x), step 2 ended 8.362e-28 (at most 1e-26), the iterations reach 1e-15 within the 16-step cap (4 iterations). All hold. Misses of the point, all inside their ranges: lam (+2.9e-5), iterations (4 against 3), factor (+17%), seconds per iteration (+40%). The stored check (13 times the pilot's value against my 19 times) and the Newton rows hit.
