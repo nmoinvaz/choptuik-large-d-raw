@@ -1,0 +1,53 @@
+$ $P $S/b5_numeric.py zmax --M=3 --kappas=0.4,0.42,0.44,0.46,0.48,0.5 --ref=$OUT/zmax_M1.json --json=$OUT/zmax_M3_kappa.json   (start 2026-12-21 16:32:36 UTC, commit b30f59d8)
+M = 3, centre ['2.72647588563088004', '1.01560309485773330', '0.144419478470076894', '0.0110874258881167086'], omega = 3.881773, mu_+ = 2.23701; grid 6 radii x 9 angles
+kappa = 0.4: bracket found; Z_max in [0.00363476, 0.00363478] (rho 0.999997..0.999997 at the lower end, 1.000001..1.000001 at the upper; numpy's eigvals 0.999997; 22 evaluations)
+   largest entries of L at Z_max: F-3<-C-2 488; F+3<-C+2 453; F-3<-P-3 415; F+3<-P+3 414; F-1<-C+0 270; F+3<-C+4 265; F-3<-C-4 248; F+1<-C+0 247
+   shares of the Perron root at Z_max: P<-F 0.432, F<-P |mu|=3 0.420, F<-F |mu|=3 0.127, F<-P |mu|=1 0.007
+   Phi-row coefficients |z||dG/dY| (max): <-P 80.17, <-F 11.94, <-C 94.4; C-row |dg/dY| (max): <-P 1.404, <-C 3.854
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 79.9108): worst difference 1.24e-07 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 1.39e-14 (PASS, bar 1e-9)
+kappa = 0.42: bracket found; Z_max in [0.00380169, 0.00380171] (rho 1.000000..1.000000 at the lower end, 1.000003..1.000003 at the upper; numpy's eigvals 1.000000; 22 evaluations)
+   largest entries of L at Z_max: F-3<-C-2 468; F+3<-C+2 433; F-3<-P-3 396; F+3<-P+3 396; F-1<-C+0 259; F+3<-C+4 254; F-3<-C-4 237; F+1<-C+0 236
+   shares of the Perron root at Z_max: P<-F 0.432, F<-P |mu|=3 0.419, F<-F |mu|=3 0.127, F<-P |mu|=1 0.007
+   Phi-row coefficients |z||dG/dY| (max): <-P 80.19, <-F 11.94, <-C 94.74; C-row |dg/dY| (max): <-P 1.407, <-C 3.866
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 79.9108): worst difference 1.24e-07 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 1.37e-14 (PASS, bar 1e-9)
+kappa = 0.44: bracket found; Z_max in [0.0039667, 0.00396672] (rho 0.999999..0.999999 at the lower end, 1.000002..1.000002 at the upper; numpy's eigvals 0.999999; 22 evaluations)
+   largest entries of L at Z_max: F-3<-C-2 450; F+3<-C+2 415; F-3<-P-3 380; F+3<-P+3 379; F-1<-C+0 249; F+3<-C+4 244; F-3<-C-4 227; F+1<-C+0 226
+   shares of the Perron root at Z_max: P<-F 0.432, F<-P |mu|=3 0.419, F<-F |mu|=3 0.127, F<-P |mu|=1 0.007, C<-P 0.005
+   Phi-row coefficients |z||dG/dY| (max): <-P 80.22, <-F 11.95, <-C 95.09; C-row |dg/dY| (max): <-P 1.409, <-C 3.879
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 79.9108): worst difference 1.24e-07 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 1.71e-14 (PASS, bar 1e-9)
+kappa = 0.46: bracket found; Z_max in [0.00412976, 0.00412979] (rho 1.000000..1.000000 at the lower end, 1.000003..1.000003 at the upper; numpy's eigvals 1.000000; 22 evaluations)
+   largest entries of L at Z_max: F-3<-C-2 434; F+3<-C+2 398; F-3<-P-3 364; F+3<-P+3 364; F-1<-C+0 240; F+3<-C+4 235; F-3<-C-4 218; F+1<-C+0 217
+   shares of the Perron root at Z_max: P<-F 0.432, F<-P |mu|=3 0.419, F<-F |mu|=3 0.127, F<-P |mu|=1 0.007, C<-P 0.005, F<-C |mu|=3 0.005
+   Phi-row coefficients |z||dG/dY| (max): <-P 80.24, <-F 11.95, <-C 95.43; C-row |dg/dY| (max): <-P 1.411, <-C 3.892
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 79.9108): worst difference 1.24e-07 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 1.55e-14 (PASS, bar 1e-9)
+kappa = 0.48: bracket found; Z_max in [0.00429079, 0.00429081] (rho 1.000000..1.000000 at the lower end, 1.000003..1.000003 at the upper; numpy's eigvals 1.000000; 22 evaluations)
+   largest entries of L at Z_max: F-3<-C-2 418; F+3<-C+2 383; F-3<-P-3 351; F+3<-P+3 350; F-1<-C+0 232; F+3<-C+4 227; F-3<-C-4 210; F+1<-C+0 208
+   shares of the Perron root at Z_max: P<-F 0.431, F<-P |mu|=3 0.418, F<-F |mu|=3 0.127, F<-P |mu|=1 0.007, C<-P 0.006, F<-C |mu|=3 0.005
+   Phi-row coefficients |z||dG/dY| (max): <-P 80.27, <-F 11.95, <-C 95.77; C-row |dg/dY| (max): <-P 1.414, <-C 3.906
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 79.9108): worst difference 1.25e-07 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 1.31e-14 (PASS, bar 1e-9)
+kappa = 0.5: bracket found; Z_max in [0.00444974, 0.00444976] (rho 0.999999..0.999999 at the lower end, 1.000003..1.000003 at the upper; numpy's eigvals 0.999999; 22 evaluations)
+   largest entries of L at Z_max: F-3<-C-2 405; F+3<-C+2 369; F-3<-P-3 338; F+3<-P+3 337; F-1<-C+0 224; F+3<-C+4 220; F-3<-C-4 202; F+1<-C+0 201
+   shares of the Perron root at Z_max: P<-F 0.431, F<-P |mu|=3 0.418, F<-F |mu|=3 0.127, F<-P |mu|=1 0.008, C<-P 0.006, F<-C |mu|=3 0.005
+   Phi-row coefficients |z||dG/dY| (max): <-P 80.29, <-F 11.96, <-C 96.11; C-row |dg/dY| (max): <-P 1.416, <-C 3.92
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 79.9108): worst difference 1.25e-07 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 1.66e-14 (PASS, bar 1e-9)
+kappa = 0.4: Z_max(1) = 0.0120263, Z_max(3) = 0.00363476, ratio 0.3022, factor 3.309; working Z (sampled root 0.9371) 0.00324555, u* = 0.00298935, 1/(2u*) = 167.3, ln n0 ~ 198.9; kappa1/(Z cos kappa) = 200.7; lemma S(3)'s coverage 0.00376 at R+ = certified 0.1^2, 0.00436 at R+ = extrapolated 0.1077^2 (covers the working Z at R+ = 0.01; with the smaller of the two, Z = 0.00324555, ln n0 ~ 198.9)
+kappa = 0.42: Z_max(1) = nan, Z_max(3) = 0.00380169, ratio nan, factor nan; working Z (sampled root 0.9371) 0.00339494, u* = 0.00309989, 1/(2u*) = 161.3, ln n0 ~ 192.9; kappa1/(Z cos kappa) = 193.6; lemma S(3)'s coverage 0.00357 at R+ = certified 0.1^2, 0.00414 at R+ = extrapolated 0.1077^2 (covers the working Z at R+ = 0.01; with the smaller of the two, Z = 0.00339494, ln n0 ~ 192.9)
+kappa = 0.44: Z_max(1) = nan, Z_max(3) = 0.0039667, ratio nan, factor nan; working Z (sampled root 0.9371) 0.00354264, u* = 0.00320521, 1/(2u*) = 156.0, ln n0 ~ 187.6; kappa1/(Z cos kappa) = 187.2; lemma S(3)'s coverage 0.00339 at R+ = certified 0.1^2, 0.00393 at R+ = extrapolated 0.1077^2 (does NOT cover the working Z at R+ = 0.01; with the smaller of the two, Z = 0.00338571, ln n0 ~ 194.9)
+kappa = 0.46: Z_max(1) = nan, Z_max(3) = 0.00412976, ratio nan, factor nan; working Z (sampled root 0.9371) 0.00368864, u* = 0.00330521, 1/(2u*) = 151.3, ln n0 ~ 182.8; kappa1/(Z cos kappa) = 181.5; lemma S(3)'s coverage 0.00320 at R+ = certified 0.1^2, 0.00371 at R+ = extrapolated 0.1077^2 (does NOT cover the working Z at R+ = 0.01; with the smaller of the two, Z = 0.00319686, ln n0 ~ 206.3)
+kappa = 0.48: Z_max(1) = nan, Z_max(3) = 0.00429079, ratio nan, factor nan; working Z (sampled root 0.9371) 0.00383286, u* = 0.00339973, 1/(2u*) = 147.1, ln n0 ~ 178.6; kappa1/(Z cos kappa) = 176.5; lemma S(3)'s coverage 0.00301 at R+ = certified 0.1^2, 0.00349 at R+ = extrapolated 0.1077^2 (does NOT cover the working Z at R+ = 0.01; with the smaller of the two, Z = 0.00300673, ln n0 ~ 219.3)
+kappa = 0.5: Z_max(1) = 0.0143761, Z_max(3) = 0.00444974, ratio 0.3095, factor 3.231; working Z (sampled root 0.9371) 0.00397523, u* = 0.00348859, 1/(2u*) = 143.3, ln n0 ~ 174.8; kappa1/(Z cos kappa) = 172.0; lemma S(3)'s coverage 0.00282 at R+ = certified 0.1^2, 0.00327 at R+ = extrapolated 0.1077^2 (does NOT cover the working Z at R+ = 0.01; with the smaller of the two, Z = 0.0028154, ln n0 ~ 234.3)
+smallest ln n0 over the scan, Z the smaller of limit (b) and lemma S(3)'s certified coverage: 192.9 at kappa = 0.42 (Z = 0.00339494)
+checks: K4 kappa=0.4 PASS, K2 kappa=0.4 PASS, K3 kappa=0.4 PASS, K4 kappa=0.42 PASS, K2 kappa=0.42 PASS, K3 kappa=0.42 PASS, K4 kappa=0.44 PASS, K2 kappa=0.44 PASS, K3 kappa=0.44 PASS, K4 kappa=0.46 PASS, K2 kappa=0.46 PASS, K3 kappa=0.46 PASS, K4 kappa=0.48 PASS, K2 kappa=0.48 PASS, K3 kappa=0.48 PASS, K4 kappa=0.5 PASS, K2 kappa=0.5 PASS, K3 kappa=0.5 PASS; ALL PASS  [24 s]
+exit 0
