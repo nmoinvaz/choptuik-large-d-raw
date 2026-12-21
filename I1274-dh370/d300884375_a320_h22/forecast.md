@@ -27,3 +27,17 @@ lam: t5's registered sigma is 9.1179: the uniform M 320 lam at W66 (9.11774) plu
 | max resident set | 3.3 GB | 3.0 to 3.8 | 3.26 GB (W98) |
 | whole run | 47,500 s (13.2 h) | 42,000 to 56,000 | 2 x 7,350 + 32,200 + 4 x 140 + final step + checks; the timeout is 30 h |
 | exit code | 0 | P 0.9 | |
+
+## Scored: the checks and the stop rule (read 02:47 UTC 12-21; checks.log, checks_out.log, probe_stop.txt)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| check line prints | ` M 320 map [1.94, 0.42] ... chart designed` | all three print it; the guard passed | hit |
+| `stored` check (match 6) | 5e-27 (1e-28 to 1e-24) | 7.733e-26 | in range, 15x above the point, above the gate's 1e-26 |
+| `plain` check | equal to stored | 7.732e-26 | hit (1 digit off in the last place: the own plan differs from the stored in the last digit) |
+| `control` | 1e-4 (1e-6 to 1e-2) | 3.804e-5 | in range |
+| check seconds | 22 (12 to 60) | 22, 19, 19 | hit |
+| stop rule | go | go (stored 7.733e-26, control 3.80e-5), main run started 02:44:55 UTC | hit |
+| `--match out` check (not forecast; run because the stored check is above 1e-26) | | 5.474e-27 (`match None`, 2 threads, nice 19, 160 s) | the state's own value; the match-6 reading is 14x above it, the valley-match offset seen on W56 (a256, a320) and not on W98 |
+
+The stored check starts above 1e-26, so Newton step 1 must cut it by 3x or end at or below 1e-26 to pass gate 1. Step 1 is due about 04:50 UTC.
