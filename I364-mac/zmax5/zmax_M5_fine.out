@@ -1,0 +1,53 @@
+$ $P $S/b5_numeric.py zmax --M=5 --kappas=0.2,0.25,0.3,0.35,0.4,0.5,0.6 --nr=12 --na=25 --json=$OUT/zmax_M5_fine.json   (start 2026-12-21 18:53:20 UTC, commit b3f5b5b7)
+M = 5, centre ['2.71857918921174241', '0.999228403206567783', '0.149203574911447506', '0.0147190524902513529', '0.00840534690576166107', '0.00147034518159157803'], omega = 3.819187, mu_+ = 2.21623; grid 12 radii x 25 angles
+kappa = 0.2: bracket found; Z_max in [0.000847816, 0.00084782] (rho 0.999998..0.999998 at the lower end, 1.000000..1.000001 at the upper; numpy's eigvals 0.999998; 22 evaluations)
+   largest entries of L at Z_max: F-5<-P-5 1.96e+03; F+5<-P+5 1.96e+03; F-5<-C-4 1.28e+03; F+5<-C+4 1.26e+03; F-3<-C-2 868; F+5<-C+6 867; F-5<-C-6 857; F+3<-C+2 855
+   shares of the Perron root at Z_max: P<-F 0.454, F<-P |mu|=5 0.452, F<-F |mu|=5 0.090
+   Phi-row coefficients |z||dG/dY| (max): <-P 194.6, <-F 19.24, <-C 126.7; C-row |dg/dY| (max): <-P 1.367, <-C 3.721
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 194.5560): worst difference 5.90e-08 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 8.26e-14 (PASS, bar 1e-9)
+kappa = 0.25: bracket found; Z_max in [0.00105486, 0.00105487] (rho 0.999998..0.999998 at the lower end, 1.000001..1.000001 at the upper; numpy's eigvals 0.999998; 22 evaluations)
+   largest entries of L at Z_max: F-5<-P-5 1.58e+03; F+5<-P+5 1.58e+03; F-5<-C-4 1.03e+03; F+5<-C+4 1.01e+03; F-3<-C-2 701; F+5<-C+6 699; F-5<-C-6 689; F+3<-C+2 687
+   shares of the Perron root at Z_max: P<-F 0.454, F<-P |mu|=5 0.452, F<-F |mu|=5 0.090
+   Phi-row coefficients |z||dG/dY| (max): <-P 194.6, <-F 19.25, <-C 127.2; C-row |dg/dY| (max): <-P 1.37, <-C 3.729
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 194.5560): worst difference 6.07e-08 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 4.59e-14 (PASS, bar 1e-9)
+kappa = 0.3: bracket found; Z_max in [0.00125891, 0.00125891] (rho 1.000000..1.000000 at the lower end, 1.000003..1.000003 at the upper; numpy's eigvals 1.000000; 22 evaluations)
+   largest entries of L at Z_max: F-5<-P-5 1.32e+03; F+5<-P+5 1.32e+03; F-5<-C-4 867; F+5<-C+4 847; F-3<-C-2 589; F+5<-C+6 588; F-5<-C-6 577; F+3<-C+2 575
+   shares of the Perron root at Z_max: P<-F 0.454, F<-P |mu|=5 0.452, F<-F |mu|=5 0.090
+   Phi-row coefficients |z||dG/dY| (max): <-P 194.7, <-F 19.25, <-C 127.8; C-row |dg/dY| (max): <-P 1.372, <-C 3.739
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 194.5560): worst difference 6.23e-08 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 4.05e-14 (PASS, bar 1e-9)
+kappa = 0.35: bracket found; Z_max in [0.00145944, 0.00145945] (rho 0.999998..0.999998 at the lower end, 1.000001..1.000001 at the upper; numpy's eigvals 0.999998; 22 evaluations)
+   largest entries of L at Z_max: F-5<-P-5 1.14e+03; F+5<-P+5 1.14e+03; F-5<-C-4 750; F+5<-C+4 730; F-3<-C-2 510; F+5<-C+6 509; F-5<-C-6 497; F+3<-C+2 496
+   shares of the Perron root at Z_max: P<-F 0.454, F<-P |mu|=5 0.452, F<-F |mu|=5 0.090
+   Phi-row coefficients |z||dG/dY| (max): <-P 194.7, <-F 19.25, <-C 128.3; C-row |dg/dY| (max): <-P 1.375, <-C 3.75
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 194.5560): worst difference 6.37e-08 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 4.28e-14 (PASS, bar 1e-9)
+kappa = 0.4: bracket found; Z_max in [0.00165599, 0.001656] (rho 0.999998..0.999998 at the lower end, 1.000001..1.000001 at the upper; numpy's eigvals 0.999998; 22 evaluations)
+   largest entries of L at Z_max: F-5<-P-5 1e+03; F+5<-P+5 1e+03; F-5<-C-4 664; F+5<-C+4 643; F-3<-C-2 451; F+5<-C+6 450; F-5<-C-6 438; F+3<-C+2 437
+   shares of the Perron root at Z_max: P<-F 0.454, F<-P |mu|=5 0.451, F<-F |mu|=5 0.090
+   Phi-row coefficients |z||dG/dY| (max): <-P 194.7, <-F 19.26, <-C 128.8; C-row |dg/dY| (max): <-P 1.377, <-C 3.762
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 194.5560): worst difference 6.50e-08 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 3.76e-14 (PASS, bar 1e-9)
+kappa = 0.5: bracket found; Z_max in [0.00203521, 0.00203522] (rho 0.999998..0.999998 at the lower end, 1.000001..1.000001 at the upper; numpy's eigvals 0.999998; 22 evaluations)
+   largest entries of L at Z_max: F-5<-P-5 816; F+5<-P+5 815; F-5<-C-4 544; F+5<-C+4 523; F-3<-C-2 370; F+5<-C+6 369; F-5<-C-6 356; F+3<-C+2 355
+   shares of the Perron root at Z_max: P<-F 0.454, F<-P |mu|=5 0.451, F<-F |mu|=5 0.090
+   Phi-row coefficients |z||dG/dY| (max): <-P 194.8, <-F 19.27, <-C 129.8; C-row |dg/dY| (max): <-P 1.382, <-C 3.792
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 194.5560): worst difference 6.71e-08 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 2.93e-14 (PASS, bar 1e-9)
+kappa = 0.6: bracket found; Z_max in [0.00239296, 0.00239297] (rho 0.999999..0.999999 at the lower end, 1.000002..1.000002 at the upper; numpy's eigvals 0.999999; 22 evaluations)
+   largest entries of L at Z_max: F-5<-P-5 694; F+5<-P+5 693; F-5<-C-4 465; F+5<-C+4 444; F-3<-C-2 316; F+5<-C+6 316; F-5<-C-6 302; F+3<-C+2 302
+   shares of the Perron root at Z_max: P<-F 0.454, F<-P |mu|=5 0.450, F<-F |mu|=5 0.090
+   Phi-row coefficients |z||dG/dY| (max): <-P 194.9, <-F 19.27, <-C 130.7; C-row |dg/dY| (max): <-P 1.387, <-C 3.825
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 194.5560): worst difference 6.85e-08 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 3.18e-14 (PASS, bar 1e-9)
+checks: K4 kappa=0.2 PASS, K2 kappa=0.2 PASS, K3 kappa=0.2 PASS, K4 kappa=0.25 PASS, K2 kappa=0.25 PASS, K3 kappa=0.25 PASS, K4 kappa=0.3 PASS, K2 kappa=0.3 PASS, K3 kappa=0.3 PASS, K4 kappa=0.35 PASS, K2 kappa=0.35 PASS, K3 kappa=0.35 PASS, K4 kappa=0.4 PASS, K2 kappa=0.4 PASS, K3 kappa=0.4 PASS, K4 kappa=0.5 PASS, K2 kappa=0.5 PASS, K3 kappa=0.5 PASS, K4 kappa=0.6 PASS, K2 kappa=0.6 PASS, K3 kappa=0.6 PASS; ALL PASS  [273 s]
+exit 0

@@ -1,0 +1,33 @@
+$ /Users/nathan/venv-314/bin/python summary5.py   (2026-12-21 19:02:36 UTC)
+M = 1 rerun: Z_max(1, kappa) equal to ../zmax3/zmax_M1.json at every kappa: True; checks True
+kappa, Z_max(1), Z_max(3), Z_max(5), Z_max(3)/Z_max(5), Z_max(1)/Z_max(5), forecast Z_max(5), its error:
+  0.2: 0.0065166 0.0018749 0.0008478  2.211  7.686, forecast 0.00083475 (-1.54 %)
+  0.25: 0.0079943 0.0023286 0.0010549  2.207  7.579
+  0.3: 0.0094060 0.0027738 0.0012589  2.203  7.472, forecast 0.00123658 (-1.77 %)
+  0.35: 0.0107501 0.0032095 0.0014594  2.199  7.366
+  0.4: 0.0120263 0.0036348 0.0016560  2.195  7.262, forecast 0.00162247 (-2.02 %)
+  0.5: 0.0143761 0.0044497 0.0020352  2.186  7.064
+  0.6: 0.0164649 0.0052114 0.0023930  2.178  6.881, forecast 0.00233178 (-2.56 %)
+M = 5: the 12 x 25 grid moves Z_max by a relative 0.0e+00 at kappa = 0.3, at most 0.0e+00 (kappa = 0.6)
+M = 5: the 12 x 25 grid changes the root at the bracket's lower end by at most 1.0e-07 (kappa = 0.6); the bracket the same at every kappa: True
+score at kappa = 0.3: factor 2.2033 against the forecast 2.243 in [2.192, 3.236]: OK; central value off by +1.81 % (forecast over measured), 0.51% above the range's lower end
+P and Phi of |mu| = M only: +0.40 % against the full L at M = 5 (+1.88 % at M = 3)
+P and Phi only (no C): +0.17 % against the full L at M = 5 (+0.62 % at M = 3)
+P and Phi, no Phi <- Phi: +20.07 % against the full L at M = 5 (+31.06 % at M = 3)
+the block model's Z_max(5) (t = 0 coefficients) 0.00126532 against the sampled block 0.00126395: +0.11 %
+kappa = 0.3, M = 5: working Z 0.00113765 (same fraction) and 0.00111778 (same root); ln n0 492.8 and 501.0 (spread 8.2); lemma S(5)'s certified coverage 0.00299, 2.67 times the latter
+forecast ln n0(5) 501.2 against 492.8: +8.3
+M = 1: Phi <- P 14.15, Phi <- Phi 3.521, Phi <- C 35.16; shares P<-F 0.388, F<-P |mu|=1 0.367, F<-F |mu|=1 0.201, C<-P 0.021, F<-C |mu|=1 0.021
+M = 3: Phi <- P 80.07, Phi <- Phi 11.92, Phi <- C 92.63; shares P<-F 0.432, F<-P |mu|=3 0.422, F<-F |mu|=3 0.128, F<-P |mu|=1 0.007
+M = 5: Phi <- P 194.7, Phi <- Phi 19.25, Phi <- C 127.8; shares P<-F 0.454, F<-P |mu|=5 0.452, F<-F |mu|=5 0.090
+ln_n0_frac: a + b M^2 largest residual 10.8 (2.18%); a M^p p = 1.034, largest ln-residual 0.112; three-point p = 1.728
+ln_n0_root: a + b M^2 largest residual 10.7 (2.14%); a M^p p = 1.044, largest ln-residual 0.112; three-point p = 1.735
+inv_zmax: a + b M^2 largest residual 16 (2.01%); a M^p p = 1.228, largest ln-residual 0.097; three-point p = 1.763
+M = 1: f/a = 22.5, g/(2a) = 46.8; the Phi <- Phi term's share 32.5%; omega = 2.9698
+M = 3: f/a = 79.5, g/(2a) = 270.4; the Phi <- Phi term's share 22.7%; omega = 3.8818
+M = 5: f/a = 129.6, g/(2a) = 658.4; the Phi <- Phi term's share 16.5%; omega = 3.8192
+local exponent of 1/Z_max: 1.112 from M = 1 to 3, 1.546 from 3 to 5
+local exponent of ln n0 (same fraction): 0.900 from M = 1 to 3, 1.403 from 3 to 5
+spread of ln n0 over the two working Z: M = 1: 0.00, M = 3: 2.63, M = 5: 8.20
+ln of the x_Phi sums, d0 = 1e7 over d0 = 0: 0.0254
+exit 0

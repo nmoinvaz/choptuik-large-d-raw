@@ -1,0 +1,12 @@
+$ $P $S/b5_numeric.py zmax --M=5 --kappas=0.3 --mutate=trunc   (start 2026-12-21 18:52:35 UTC, commit b3f5b5b7)
+M = 5, centre ['2.71857918921174241', '0.999228403206567783', '0.149203574911447506', '0.0147190524902513529', '0.00840534690576166107', '0.00147034518159157803'], omega = 3.819187, mu_+ = 2.21623; grid 6 radii x 9 angles  [MUTATION trunc]
+kappa = 0.3: bracket found; Z_max in [0.00125891, 0.00125891] (rho 1.000000..1.000000 at the lower end, 1.000003..1.000003 at the upper; numpy's eigvals 1.000000; 22 evaluations)
+   largest entries of L at Z_max: F-5<-P-5 1.32e+03; F+5<-P+5 1.32e+03; F-5<-C-4 867; F+5<-C+4 847; F-3<-C-2 589; F+5<-C+6 588; F-5<-C-6 577; F+3<-C+2 575
+   shares of the Perron root at Z_max: P<-F 0.454, F<-P |mu|=5 0.452, F<-F |mu|=5 0.090
+   Phi-row coefficients |z||dG/dY| (max): <-P 194.7, <-F 19.25, <-C 127.8; C-row |dg/dY| (max): <-P 1.372, <-C 3.739
+   K4 bracket ok, root nondecreasing over 22 points: True (PASS)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 194.5560): worst difference 6.23e-08 of the largest (PASS, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 4.34e-04 (FAIL, bar 1e-9)
+checks: K4 kappa=0.3 PASS, K2 kappa=0.3 PASS, K3 kappa=0.3 FAIL; SOME FAIL  [22 s]
+MUTATION trunc: caught
+exit 0

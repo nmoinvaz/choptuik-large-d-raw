@@ -41,3 +41,58 @@ sin(π/4 − κ) with R₊ = 0.0064 over the real box, is 0.00299, above the wor
 lies in [2.192, 3.236], and a MISS otherwise, milder below the range and worse above it. The central value 2.243 is
 scored by its signed relative error. My own expectation: the factor within 2 % of 2.243, since at M = 5 the top block
 should dominate more than at M = 3, so r5 ≥ r3 and the factor slightly below 2.243.
+
+## Result (2026-12-21 18:50 UTC; checks and fits by 19:02 UTC)
+
+`zmax_M5.out` (grid 6 × 9): every check passes at every κ (K2 ≤ 6.9×10⁻⁸, K3 ≤ 5.7×10⁻¹⁴, K4). The 12 × 25 grid
+(`zmax_M5_fine.out`) changes the root at the bracket's lower end by at most 1.0×10⁻⁷ and leaves the bisection's bracket
+(relative width 10⁻⁵) the same at every κ. Z_max is the bracket's lower end. Not a bound (`../zmax3/README.md`).
+
+| κ | Z_max(1) | Z_max(3) | Z_max(5) | Z_max(3)/Z_max(5) | forecast Z_max(5), its error |
+|---|---|---|---|---|---|
+| 0.2 | 0.0065166 | 0.0018749 | 0.0008478 | 2.211 | 0.00083475, −1.54 % |
+| 0.25 | 0.0079943 | 0.0023286 | 0.0010549 | 2.207 | |
+| 0.3 | 0.0094060 | 0.0027738 | 0.0012589 | 2.203 | 0.00123658, −1.77 % |
+| 0.35 | 0.0107501 | 0.0032096 | 0.0014594 | 2.199 | |
+| 0.4 | 0.0120263 | 0.0036348 | 0.0016560 | 2.195 | 0.00162247, −2.02 % |
+| 0.5 | 0.0143761 | 0.0044497 | 0.0020352 | 2.186 | |
+| 0.6 | 0.0164649 | 0.0052114 | 0.0023930 | 2.178 | 0.00233178, −2.56 % |
+
+**Score.** At κ = 0.3 the factor is 2.2033, inside [2.192, 3.236], 0.5 % above its lower end: OK. The central forecast
+2.243 is 1.8 % above it (`summary5.log`). My own expectation (within 2 % of 2.243, and below it) held.
+
+**Why** (`loops_M5.out`, `loops_compare35.out`). The μ = ±5 block alone gives a Z_max 0.40 % above the full one (1.9 % at
+M = 3), and the t = 0 block of the forecast is 0.11 % above the sampled block. Without the C rows the Z_max is 0.17 %
+above the full one, without Φ ← Φ 20.1 % above. Shares of the Perron root: P ← Φ 0.454, Φ ← P (|μ| = 5) 0.452,
+Φ ← Φ (|μ| = 5) 0.090.
+
+**ln n₀(5) in B(1)'s architecture** (the estimate of `proof/B3_scope.md` §7, μ₊ = 2.21623): 492.8 with the working Z at
+B(1)'s fraction of Z_max, 501.0 at B(1)'s sampled root, against 240.7 and 243.4 at M = 3. Lemma S(5)'s certified
+coverage is 2.67 times the working Z at κ = 0.3. With κ free and that coverage as the cap, the smallest value is 348.5
+at κ = 0.50 (`zmax_M5_kappa.out`; 192.9 at κ = 0.42 for M = 3).
+
+**Growth with M** (`growth.out`, after the planted check `growth_planted.out` and its three caught mutations):
+a + bM² fits ln n₀ = 89.57, 240.7, 492.8 to 2.2 % (a = 80.09, b = 16.65), a·M^p does not (p = 1.034, residuals 0.11 in
+the logarithm), and a + bM^p through the three points has p = 1.728. Three points, two parameters: one degree of
+freedom.
+
+**b5_system.py** (`b5_system_M{1,3,5}.out`, `b5_system_M{1,3,5}_cvt.out`): the limit check compares two ε. It passes at
+M = 1, 3, 5 (q = 14.8772, 127.702, 287.654; relative differences ≤ 1.5×10⁻²⁸), and `--mutate=cvt` is caught at all
+three (relative difference 1.0×10¹⁰).
+
+## Files
+
+- `forecast_zmax5.py`, `.log`, `.json`: the forecast above, from `../zmax3/zmax_M{1,3}.json`.
+- `run.sh NAME ARGS`: runs `b5_numeric.py ARGS` under `nice -n 10` and appends a row to `runs.tsv` (name, start, end,
+  wall seconds, exit status, command). `chain1.sh`, `chain2.sh`: the runs after `zmax_M5`, in order.
+- `zmax_M1.out`, `.json`: the planted M = 1 run with the M = 5 code, with `--ref` to itself (ln n₀(1) by the same
+  estimate); its Z_max equal to `../zmax3/zmax_M1.json` at every κ.
+- `zmax_M5.out`, `.json`: the M = 5 measurement with `--ref=zmax_M1.json`; `zmax_M5_fine.*` on 12 × 25;
+  `zmax_M5_kappa.*`: κ = 0.44 to 0.54 in steps of 0.02.
+- `ctl_M5_jac.out`, `ctl_M5_drop.out`, `ctl_M5_trunc.out`: the controls at M = 5, each exit 0 (caught by K2, K2, K3).
+- `loops.py` (`../zmax3/loops.py` with the comparison's labels taken from each file's M), `loops_M5.{out,json}`,
+  `loops_compare35.out`.
+- `growth_planted*.out`: `n0_growth.py planted` and its mutations (`col`, `pow`, `ratio`: exit 0, caught; `bogus`:
+  exit 2). `growth.out`, `.json`: the fits.
+- `b5_system_M{1,3,5}.out`, `b5_system_M{1,3,5}_cvt.out`: `b5_system.py` with the new limit check, and its control.
+- `summary5.py`, `.log`: the derived numbers quoted here and in `proof/B3_scope.md` §8.
