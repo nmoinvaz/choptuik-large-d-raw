@@ -1,0 +1,36 @@
+# in_widths: C:/Users/nathan/Source/venv-i1274/Scripts/python.exe certify_M2_fd.py widths 7 --centre=data/M7_zero_mp_check_r0.15_x0.15.json --fd=data/A_M2_fd_M7_r0.15_x0.15.json --chart=data/A_M2_chart_M7_r0.15_x0.15.json --box=1e-14,1e-29,1e-31,1e-32 && C:/Users/nathan/Source/venv-i1274/Scripts/python.exe certify_M2_fd.py widths 7 --centre=data/M7_zero_mp_check_r0.15_x0.15.json --fd=data/A_M2_fd_M7_r0.15_x0.15.json --chart=data/A_M2_chart_M7_r0.15_x0.15.json --box=1e-15,1e-30,1e-32,1e-33 && C:/Users/nathan/Source/venv-i1274/Scripts/python.exe certify_M2_fd.py widths 7 --centre=data/M7_zero_mp_check_r0.15_x0.15.json --fd=data/A_M2_fd_M7_r0.15_x0.15.json --chart=data/A_M2_chart_M7_r0.15_x0.15.json --h=1e-14
+# start 2026-12-21 16:49:40 UTC, expected exit any
+M = 7: max |Y D^2 gt| per (row block, pair block) at 0 (second-order chart; in arb at KPREC)
+   rows / pairs         oo        oz3        oz5        oz7       z3z3       z3z5       z3z7       z5z5       z5z7       z7z7
+   o              2.07e+01   2.51e+14   9.39e+15   1.63e+17   5.74e+18   2.14e+20   3.46e+21   7.97e+21   1.29e+23   2.05e+24
+   z3             2.82e-29   9.49e+08   3.54e+10   5.55e+11   6.85e+12   2.57e+14   4.64e+15   9.63e+15   1.74e+17   3.10e+18
+   z5             2.22e-30   8.06e+07   3.01e+09   4.79e+10   5.05e+11   1.89e+13   3.47e+14   7.11e+14   1.30e+16   2.35e+17
+   z7             1.73e-31   6.60e+06   2.46e+08   3.96e+09   3.71e+10   1.39e+12   2.58e+13   5.23e+13   9.67e+14   1.76e+16
+   outer rows: h < 1/|Y D^2|_(o,oo) = 4.82e-02; inner rows: h < 1/(2 max |Y D^2|_(z,oz)) = 9.00e-13
+   inner width z3: w < 1/(2 |Y D^2|_(o,oz3)) = 1.99e-15 and < 1/|Y D^2|_(z,z3z3) = 1.46e-13
+   inner width z5: w < 1/(2 |Y D^2|_(o,oz5)) = 5.33e-17 and < 1/|Y D^2|_(z,z5z5) = 1.04e-16
+   inner width z7: w < 1/(2 |Y D^2|_(o,oz7)) = 3.06e-18 and < 1/|Y D^2|_(z,z7z7) = 3.23e-19
+box h = 1e-14, w = 1e-29, 1e-31, 1e-32: P_i = A 4.04e-13, w/w_inf 2.49e-13, B3 8.80e-05, C3 8.80e-05, B5 6.91e-04, C5 6.91e-04, B7 5.35e-04, C7 5.34e-04; max 6.91e-04
+M = 7: max |Y D^2 gt| per (row block, pair block) at 0 (second-order chart; in arb at KPREC)
+   rows / pairs         oo        oz3        oz5        oz7       z3z3       z3z5       z3z7       z5z5       z5z7       z7z7
+   o              2.07e+01   2.51e+14   9.39e+15   1.63e+17   5.74e+18   2.14e+20   3.46e+21   7.97e+21   1.29e+23   2.05e+24
+   z3             2.82e-29   9.49e+08   3.54e+10   5.55e+11   6.85e+12   2.57e+14   4.64e+15   9.63e+15   1.74e+17   3.10e+18
+   z5             2.22e-30   8.06e+07   3.01e+09   4.79e+10   5.05e+11   1.89e+13   3.47e+14   7.11e+14   1.30e+16   2.35e+17
+   z7             1.73e-31   6.60e+06   2.46e+08   3.96e+09   3.71e+10   1.39e+12   2.58e+13   5.23e+13   9.67e+14   1.76e+16
+   outer rows: h < 1/|Y D^2|_(o,oo) = 4.82e-02; inner rows: h < 1/(2 max |Y D^2|_(z,oz)) = 9.00e-13
+   inner width z3: w < 1/(2 |Y D^2|_(o,oz3)) = 1.99e-15 and < 1/|Y D^2|_(z,z3z3) = 1.46e-13
+   inner width z5: w < 1/(2 |Y D^2|_(o,oz5)) = 5.33e-17 and < 1/|Y D^2|_(z,z5z5) = 1.04e-16
+   inner width z7: w < 1/(2 |Y D^2|_(o,oz7)) = 3.06e-18 and < 1/|Y D^2|_(z,z7z7) = 3.23e-19
+box h = 1e-15, w = 1e-30, 1e-32, 1e-33: P_i = A 4.04e-14, w/w_inf 2.49e-14, B3 8.80e-06, C3 8.80e-06, B5 6.91e-05, C5 6.91e-05, B7 5.35e-05, C7 5.34e-05; max 6.91e-05
+M = 7: max |Y D^2 gt| per (row block, pair block) at 0 (second-order chart; in arb at KPREC)
+   rows / pairs         oo        oz3        oz5        oz7       z3z3       z3z5       z3z7       z5z5       z5z7       z7z7
+   o              2.07e+01   2.51e+14   9.39e+15   1.63e+17   5.74e+18   2.14e+20   3.46e+21   7.97e+21   1.29e+23   2.05e+24
+   z3             2.82e-29   9.49e+08   3.54e+10   5.55e+11   6.85e+12   2.57e+14   4.64e+15   9.63e+15   1.74e+17   3.10e+18
+   z5             2.22e-30   8.06e+07   3.01e+09   4.79e+10   5.05e+11   1.89e+13   3.47e+14   7.11e+14   1.30e+16   2.35e+17
+   z7             1.73e-31   6.60e+06   2.46e+08   3.96e+09   3.71e+10   1.39e+12   2.58e+13   5.23e+13   9.67e+14   1.76e+16
+   outer rows: h < 1/|Y D^2|_(o,oo) = 4.82e-02; inner rows: h < 1/(2 max |Y D^2|_(z,oz)) = 9.00e-13
+   inner width z3: w < 1/(2 |Y D^2|_(o,oz3)) = 1.99e-15 and < 1/|Y D^2|_(z,z3z3) = 1.46e-13
+   inner width z5: w < 1/(2 |Y D^2|_(o,oz5)) = 5.33e-17 and < 1/|Y D^2|_(z,z5z5) = 1.04e-16
+   inner width z7: w < 1/(2 |Y D^2|_(o,oz7)) = 3.06e-18 and < 1/|Y D^2|_(z,z7z7) = 3.23e-19
+largest box with max P_i <= 0.12: h = 1e-14, w = 1e-18, 1e-19, 1e-21; P_i = A 5.56e-02, w/w_inf 2.85e-02, B3 9.06e-04, C3 9.07e-04, B5 7.24e-04, C5 7.25e-04, B7 5.69e-03, C7 5.69e-03
+# end 2026-12-21 16:49:43 UTC, exit 0, 3 s
