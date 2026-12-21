@@ -33,3 +33,16 @@ lam: t5's sigma 9.413. Stretched M' 320 readings: W56 9.061764426, W66 (M' 256) 
 | end of the run | start + 42,500 s | start + 33,000 to 62,000 s | |
 
 Pass (t5, as at W66): the control fires (above 1e-10), the stored check is at most 1e-14, step 1 does not stop under the gate, step 2 ends at most 1e-26, the iterations reach 1e-15 within the 16-step cap. Stop and report at once: any stop rule, lam needing more than 6 iterations, lam more than 0.01 from sigma.
+
+## Scored: the checks (read 11:51 UTC 21 Dec; rule decided 11:51:27 UTC: go; i360-x86c ended 11:50:15, units started 11:50:25)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| check lines print ` M 320 map [1.94, 0.42]` and `chart designed` | yes | yes, all three; the guard passed | hit |
+| `stored` max abs F | 1.6e-26 (3e-27 to 1e-25) | 9.841e-28, equal to the walk's own |F| (seed json 9.841e-28) | miss, 3x under the range: the lines print `match 5` (not `match 6`), and with this state's 21 nodes rii's valley match gives the pilot's value, so the 13 to 19 times offset of W56 and W66 is absent; the stored bar 1e-26 is passed at the start |
+| `plain` max abs F | 1.6e-26 (equal to stored) | 9.841e-28, equal to stored | equal as forecast, value a miss with the stored one |
+| `control` max abs F | 1e-4 (1e-6 to 1e-2) | 3.259e-05 | hit |
+| check seconds | 15 (10 to 40) | 19, 21, 21 | hit |
+| stop rule | go | go | hit |
+
+The Newton rows were forecast from a start of 1.6e-26; the start is 16 times lower. Gate 1 cannot stop the run (it goes on when the step ends at most 1e-26, even with a cut under 3x). I keep the Newton rows as written and score them against the new start: step 1 ends 6e-28 or lower is now no cut at all, so a result near 1e-28 to 1e-27 and a small dDelta (3e-32 to 3e-31) would be the natural outcome. Main run started 11:51:27 UTC; the Newton gate is due about 14:50 UTC (start + 12,700 s), the end about 23:40 UTC.
