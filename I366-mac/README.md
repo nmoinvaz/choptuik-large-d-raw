@@ -37,3 +37,8 @@ twice).
 The runs, mutation controls and second computations of the review note `proof/B8_arc_review.md` (branch
 `review/i366-arc`). `arc_review/README.md` lists every file and its command.
 - `h8_sharp/`: (H8)(ii) from #1061's bootstrap h in arc mode (not re-verified by the certificate map) and a rerun of the arc rows 50 and 40.
+
+## followups: the arc review's follow-ups F3 to F7 (2026-12-21)
+
+`followups/README.md` lists every file: the controls of F4 to F7, the invariance reruns after each commit (all
+identical to `arc_review/`), and Lemma LC in arc mode at ln n0 = 50 (closes, d0 = 3.586e6).

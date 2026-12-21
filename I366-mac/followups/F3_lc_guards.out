@@ -1,0 +1,9 @@
+== b8m_lc.py 4 50 --outer=Arc --rA=2e-6 --rW=2e-6
+ValueError: outer must be full or arc, not 'Arc'
+exit 1
+== b8m_lc.py 4 50 --outer=arc --gamma0=0.5 --rA=2e-6 --rW=2e-6
+ValueError: gamma0 must be below 1/2
+exit 1
+== b8m_lc.py 4 9 --outer=arc --rA=2e-6 --rW=2e-6
+ValueError: n_0^gamma0 below x_F
+exit 1
