@@ -73,4 +73,4 @@ The zlib-ng session's jobs (README, "Contention") overlap the factor (06:50 to 1
 | whole run | 47,500 s (42,000 to 56,000) | 48,554 s (13:29:14 wall, 977% CPU; start 02:44:55 UTC 12-21) | hit (+2.2%) |
 | exit code | 0 | 0 | hit |
 
-Net: no miss outside a range. The point misses are lam (1.6e-4 below: the stretched M' 320 lam lies 3.73e-5 above sigma at W66, against 2.65e-4 at W98, so the +1.68e-4 shift in sigma was nearly right here) and the two residuals, which came out 1e4x to 5e4x below my W98-based points because this state's own |F| after Newton (1.29e-28) is far under W98's floor of the lam solve (3.5e-22 at W98).
+Net: no miss outside a range. The point misses are lam (1.6e-4 below: the stretched M' 320 lam lies 3.73e-5 above sigma at W66, against 2.65e-4 at W98, so the +1.68e-4 shift in sigma was nearly right here) and the two residuals, which came out 1e4x to 5e4x below my W98-based points (W98 gave 3.5e-22 and a lam shift of 1.9e-19); I have not found why the two states differ by that much.
