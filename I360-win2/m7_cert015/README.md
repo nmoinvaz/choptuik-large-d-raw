@@ -41,3 +41,28 @@ Stop: `in_centre` fails, or `p015` fails its bar. Then no full run, and the suba
 
 What the pilot cannot see: the arc at 0.15, where the box's widths grew most on the old path (V0's radius from 8e-19
 to 2e-6 across the arc at 0.2). The full run's main box log is read there.
+
+## Step 1b: pilots of lemmas 6a(7) and 6b₁(7) on the new path (not rigorous; registered 2026-12-21 16:26 UTC, before the runs)
+
+`step1b.sh` (started by `step1b.cmd`), from a second worktree `C:/Users/nathan/Source/choptuik-i360d` at commit
+5a2b62b9 (branch `wip/i360-cert015`, which adds `probe --alts`), into `pilot6/`. Both are NOT rigorous: they choose the
+settings of the rigorous runs and forecast them.
+
+- Lemma 6a(7) pilots, `lemma6_jump_M.py --M=7 --pilot=R --xi1=X --rho=X' --xia=0.0625 --rp=0.075 --k=20 --x=P7`
+  (B₁ is a double-precision y⁺(ξ₁) at p̂ inflated by R; P7 is p̂ of the chart): `a0` ξ₁ 0.3, ρ 0.2, R 3.7e-9 (the
+  calibration: stage 3's certified run had a start box of radius 3.70e-9 and failed with B's largest radius 20.7 and
+  ‖I − R G_slow‖ ≤ 208.6); `a1` ξ₁ = ρ = 0.15, R 1e-10; `a2` ξ₁ = ρ = 0.15, R 1e-12.
+- Lemma 6b₁(7) probe, `lemma6b1_cover_M.py probe --M=7 --rows=J --alts=24:70,20:70,16:60,14:60,12:60,10:50,8:50` for
+  the rows 1 to 19 of the current M = 7 design (row 19, |u| 46.74, is the last one the covering needs at u_in = 44),
+  five processes. Stage 4's probe tried rows 0 and 16 to 21 only.
+
+| run | forecast | range | basis |
+|---|---|---|---|
+| `a0` | B's largest radius 20.7, G_slow not proved | 7 to 60 | the same flow as stage 3's run, from a start box of the same radius |
+| `a1` | B's largest radius 0.6, lemma 6a not established | 0.05 to 20 | B's radius linear in the start radius (37 times smaller) |
+| `a2` | B's largest radius 6e-3, ρ₆ₐ < 1 | 1e-3 to 1 | as `a1`, 3700 times smaller |
+| probe rows 16, 18 (ray side) | fail at r = 24 and 16 as in stage 4 (Λ 3743678.627 at row 16, r = 24, n = 70) | | stage 4's `probe.log`, same code and centre |
+| probe rows 1 to 15 | r = 24 passes on both sides | r = 20 | row 0 passes at r = 24; row 16 at r = 22 on the axis |
+
+These do not stop the certificate: they set the M = 7 disc sizes (`disc_params`) and the radius of the state box
+that lemma 6a(7) needs.
