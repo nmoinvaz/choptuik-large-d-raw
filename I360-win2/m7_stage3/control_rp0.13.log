@@ -1,0 +1,15 @@
+centre x = ['2.71923774123696315458479492729923214043838033110762482864952', '1.00002556319903343256860701421799151763792804326687552211241', '0.148980081765815358327394151227341286730820536176180862085238', '0.0147709109019161642190167288335250214690207127597349346491947', '0.00842441670924801110633731069072990920321774709493038386563448', '0.00151122567855477607046108317819242122435494843159084322582947', '0.000474221876922253350558772404832973443268791583346027694308490', '0.000121684325435763527066046035057694935689688015609246794133906'] (--x)
+lemma S (M = 7) on D (R+ = 0.13^2 = 0.0169, U0 = sqrt2/R+ = 83.7), parameters x^: N = 58, k = 10 (forcing allows 57), a_eff = 0.2691
+M = 7, r0 = [0.13000 +/- 1e-10] (R = r0^2), arg xi = 1.178097, kernel rate a = 0.26905, splitting plain: N = 58 terms, weight exponent k = 10 (forcing allows 57)
+  residual numerators: lower coefficients all contain 0: True; first nonzero orders [57, 58] (structural, N for p and v and N - 1 for c: True)
+  forcing ||T(0)||_w <= 1.746e-18
+  largest Lipschitz entries (unweighted): v+7<-p+7 29.4, v-7<-p-7 29.4, v+5<-p+5 16.5, v-5<-p-5 16.5, v+3<-p+3 7.49, v-3<-p-3 7.49
+  contraction constant (weighted max norm) <= 2.7147
+  ball rho = 1.000e+00: ||T(0)|| + Lip rho = 2.715e+00 < rho: False
+  => fixed point exists and is unique in the ball: False; |eta| <= 1.28e-18 at |z| = R (p, v, c variables)
+  D covers the real segment 0 < xi <= 0.10932, and directions arg z <= 3pi/4 - 0.4 up to |xi| = 0.08112 (|u| >= 151.9)
+old sector lemma (M = 7, rays |arg xi - 3pi/8| <= 0.2, |xi| <= 0.07, diag): contraction 0.4617, F + Lip rho < rho: True, ok True
+old sector radius rO = 0.07 reaches lemma S's radius (rO^2 >= R+ sin 0.4): False
+flat estimate (M = 7) on 0 < z <= Z = 0.011711 (xi <= 0.10822), plain, a_r = 0.3829: ||T0|| <= Lambda = 1.5100 < 1: False; largest entries v+7<-p+7 13.8, v-7<-p-7 13.8, v+5<-p+5 7.69, v-5<-p-5 7.69
+flat estimate (M = 7) on 0 < z <= Z = 0.011711 (xi <= 0.10822), diag, a_r = 0.3653: ||T0|| <= Lambda = 1.0307 < 1: False; largest entries v+7<-p+7 14.5, v-7<-p-7 14.5, v+5<-p+5 8.06, v-5<-p-5 8.06
+ALL CHECKS PASS (M = 7): False
