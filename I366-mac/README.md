@@ -42,3 +42,4 @@ The runs, mutation controls and second computations of the review note `proof/B8
 
 `followups/README.md` lists every file: the controls of F4 to F7, the invariance reruns after each commit (all
 identical to `arc_review/`), and Lemma LC in arc mode at ln n0 = 50 (closes, d0 = 3.586e6).
+- `lc_chain/`: B8 and (H8)(ii) in arc mode with d0 = 1e7 at ln n0 50, 45, 40, and Lemma LC in arc mode at 45 and 50.
