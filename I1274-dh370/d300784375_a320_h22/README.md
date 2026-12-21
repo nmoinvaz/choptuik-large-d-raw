@@ -20,3 +20,7 @@ Changes from `../d300915625_a256_h22/`: state, M' 320, paths, sigma, output name
 Stop and report at once: lam needing more than 10 iterations; |lam - 9.3095| above 0.01 (a different eigenvalue); any stop rule or guard firing.
 
 Files: forecast.md, chain.sh, gate.sh, rule.py, checks.log, chk_*.log, probe_stop.txt, run.log (with /usr/bin/time -v), rii_a320_block, d300784375_a320_h22_newton.npz, stamps.log.
+
+## Result (2026-12-21 02:42 UTC)
+
+lam 9.3097648933749613396, gamma = 1/lam 0.10741409814888263751 at D 3.00784375, M' 320, map [1.94, 0.42], designed chart, state `in_W98_a320.npz` (raw 58168bc41). Four iterations from sigma 9.3095 (changes +2.650e-4, -9.642e-8, +6.897e-12, -1.071e-15; 176.5, 145.5, 113.8, 113.2 s), final correction 1.683e-18, residual max|M(lam)x|/max|x| 3.476e-22; after the Newton steps (|F| 1.939e-27, then 8.835e-29, from the stored check's 2.132e-27) lam differs by -1.885e-19 (gamma +2.174e-21). The checks (plain, stored, `--match out`) all read 2.132e-27, the state's own value, so there was no valley-match offset here. Newton 7408 + 7287 s, factor 32,215 s (pivots 3.42e-5 to 6.85e4, sign +0), wall 13:13:42 (13:28:42 UTC start), 980% CPU, peak RSS 3.26 GB, exit 0. Both gates passed; no restart. |lam - sigma| 2.65e-4, so lam is 2.65e-4 above t5's registered 9.3095 (error bar ±0.002, the spread over fit degree). Scored against the forecast in `forecast.md`.

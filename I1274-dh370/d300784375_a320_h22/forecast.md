@@ -54,3 +54,22 @@ Gate 1 passes if Newton step 1 ends at or below 1e-26 (the start is 2.1e-27), so
 | Newton seconds per step | 7,200 (6,000 to 9,500) | 7408 and 7287 | hit (+2.9%, +1.2%) |
 
 The factor started 17:34 UTC. At 1.953 x a256's 16,592 s (32,400 s) it ends about 02:35 UTC 21 Dec, the iterations and the last step after that; the run ends about 03:00 UTC. Memory at 4 h 05 min: 1.89 GB RSS, 977% CPU, still in Newton/factor start.
+
+## Scored: factor, iterations and end (read 02:42 UTC 12-21; run.log, exit 0)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| factor seconds | 32,400 (27,000 to 42,000) | 32,215 | hit (-0.6%) |
+| smallest / largest pivot | 3e-5 / 5e3 | 3.42e-5 / 6.85e4 | smallest hit; largest in range (1e2 to 1e8), 14x above the point |
+| sign of M(sigma) | +0 | +0 | hit |
+| lam | 9.3096 (9.3075 to 9.3115) | 9.3097648933749613396 | in range, 1.6e-4 above the point; sigma 9.3095 was 2.650e-4 below lam |
+| gamma = 1/lam | 0.107416 (0.107394 to 0.107440) | 0.10741409814888263751 | in range, 1.9e-6 below the point |
+| iterations to tol 1e-15 | 4 (3 to 6) | 4 (changes +2.650e-4, -9.642e-8, +6.897e-12, -1.071e-15; last correction 1.683e-18) | hit |
+| seconds per iteration | 170 (120 to 260) | 176.5, 145.5, 113.8, 113.2 | hit for the first two, the last two below the range by 5% |
+| max abs M(lam)x / max abs x | 1e-26 (1e-27 to 1e-15) | 3.476e-22 | in range, 3.5e4x above the point |
+| lam(after Newton) - lam(before), magnitude | 3e-23 (1e-24 to 1e-17) | -1.885e-19 (gamma +2.174e-21) | in range, 6,000x above the point |
+| max resident set | 3.4 GB (3.0 to 4.0) | 3.26 GB | hit |
+| whole run | 48,000 s (40,000 to 60,000) | 47,622 s (13:13:42 wall, 980% CPU; start 13:28:42 UTC 12-20) | hit (-0.8%) |
+| exit code | 0 | 0 | hit |
+
+Net: no miss outside a range. The point misses are lam (1.6e-4 above, where the forecast put it 1e-4 above t5's sigma and it lies 2.65e-4 above) and the two residuals (max|M(lam)x| and the Newton shift of lam), both about 1e-22 to 1e-19 where I forecast 1e-26 to 1e-23: the a320 state has a 1e-27 floor, not the 1e-26 of the a256 run's residual. The time rows scale by (320/256)^3 to within 3%.
