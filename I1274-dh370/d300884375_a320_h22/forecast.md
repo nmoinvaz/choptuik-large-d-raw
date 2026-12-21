@@ -1,0 +1,29 @@
+# Forecast: gamma at D 3.00884375 (W66), M' 320 on #1302's stretched grid, 22-node stage 3 seed state (written 2026-12-21 before any check line)
+
+Basis: my W98 run on the same grid, M' and recipe (`../d300784375_a320_h22/`, same build, 10 threads, finished 2026-12-21 02:42 UTC): checks 19 to 25 s, all reading the state's own 2.132e-27 (no valley-match offset); control 8.723e-5; Newton 7408 and 7287 s (cuts 1.1x and 22x); factor 32,215 s, pivots 3.42e-5 to 6.85e4; iterations 176.5, 145.5, 113.8, 113.2 s; wall 47,622 s; 3.26 GB; sigma 9.3095 was 2.650e-4 below lam (4 iterations).
+W66 is a different kind of input from W98: a converged M' 320 solve of the stage 3 seed (`A320_D3.008844_M320` rechartered to the W66 state; map [1.94, 0.42], 21 stored segments), not a walk point, so its own |F| is not known to me. Its D is the lowest stored uniform reading, and dh170 reads the same point at M' 256 (`I1274-dh170/d300884375_a256_h22`), so the pair gives W66's M' error.
+lam: t5's registered sigma is 9.1179: the uniform M 320 lam at W66 (9.11774) plus the 1.68e-4 by which the stretched M' 256 grid sat above uniform M 320 at W56. At W98 the stretched M' 320 lam lay 2.65e-4 above the uniform-fit sigma, so I put lam 2e-4 above sigma.
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| check line prints | ` M 320 map [1.94, 0.42] ... chart designed` | P 0.9 | the order; map None or another chart stops the chain |
+| `stored` check, max abs F | 5e-27 | 1e-28 to 1e-24 | 2.132e-27 at W98; this state's own value is unknown |
+| `plain` check | equal to stored | | the stored plan is the own plan (W98, a256) |
+| `control` | 1e-4 | 1e-6 to 1e-2; must be above 1e-10 | 8.7e-5 (W98), 1.25e-4 (a256) |
+| check seconds, each | 22 | 12 to 60 | 19 to 25 s (W98) |
+| stop rule | go, P 0.9 | | |
+| Newton max abs F after step 1 | 3e-27 | 1e-28 to 3e-26; P(gate 1 stops: cut under 3x AND above 1e-26) 0.1 | W98 cut 1.1x from 2.1e-27 |
+| Newton max abs F after step 2 | 3e-28 | 1e-28 to 1e-26; P(gate 2: at most 1e-26) 0.9 | 8.8e-29 (W98) after 22x |
+| Newton seconds per step | 7,350 | 6,500 to 8,500 | 7408 and 7287 s (W98), same plan size |
+| factor seconds | 32,200 | 28,000 to 40,000 | 32,215 s (W98) |
+| smallest / largest pivot | 3e-5 / 5e4 | 1e-7 to 1e-3 / 1e2 to 1e8 | 3.42e-5 / 6.85e4 (W98) |
+| sign of M(sigma) | +0 | P 0.9 | every run so far |
+| lam | 9.1181 | 9.1170 to 9.1195; more than 0.01 from sigma stops | sigma 9.1179 + 2e-4 |
+| gamma = 1/lam | 0.1096720 | 0.1096552 to 0.1096852 | |
+| iterations to tol 1e-15 | 4 | 3 to 6; more than 6: report at once | 4 at W98 (sigma 2.65e-4 off) |
+| seconds per iteration | 140 | 100 to 200 | 176.5, 145.5, 113.8, 113.2 s (W98) |
+| max abs M(lam)x / max abs x | 1e-22 | 1e-27 to 1e-15 | 3.5e-22 (W98) |
+| lam(after Newton) - lam(before), magnitude | 1e-19 | 1e-24 to 1e-17 | 1.9e-19 (W98) |
+| max resident set | 3.3 GB | 3.0 to 3.8 | 3.26 GB (W98) |
+| whole run | 47,500 s (13.2 h) | 42,000 to 56,000 | 2 x 7,350 + 32,200 + 4 x 140 + final step + checks; the timeout is 30 h |
+| exit code | 0 | P 0.9 | |
