@@ -66,3 +66,23 @@ settings of the rigorous runs and forecast them.
 
 These do not stop the certificate: they set the M = 7 disc sizes (`disc_params`) and the radius of the state box
 that lemma 6a(7) needs.
+
+## Step 1c: the probe of the M = 7 design with its new disc sizes (not rigorous; registered 2026-12-21 16:31 UTC, before the run)
+
+Step 1b's probe (`pilot6/probe_*.log`, 266 discs) found y⁺'s singularities nearer the rows below |u| = 150 than the
+M = 5 disc sizes allow: r = 24 fails at |u| 128.4 (ray side, Λ 1.3), r = 20 at 101.8 (Λ 1.3), r = 20 at 79.2, r = 14
+at 61.4 (Λ 1.6) and r = 12 at 46.7 (Λ 1e3); rows 1 to 14 pass at r = 24 on both sides (Λ ≤ 0.26), and row 16 at
+r = 24, n = 70 gives stage 4's Λ 3743678.627 again. Commit 4f5b53c6 sets the M = 7 sizes by row radius (r = 24 from
+|u| 150, 20 from 128, 16 from 100, 14 from 80, 12 from 60, else 8) and u_in = 44 (the certificate's arc is at
+|u| = 44.4). The design keeps rows 0 to 14 and has new rows 15 to 21 (|u| 130.44, 110.28, 93.54, 79.02, 65.70, 54.42,
+45.54; 592 discs; row 21's tiles reach 40.74).
+
+`step1c.sh`: `lemma6b1_cover_M.py probe --M=7 --rows=J --alts=r:n,r+2:n,r:n+10` for rows 15 to 21 (one process
+each, `pilot6/probe2_J.log`).
+
+| run | pass (for the design) | forecast | basis |
+|---|---|---|---|
+| rows 15 to 21 at their own (r, n) | ok on both sides with Λ ≤ 0.5 | pass, Λ 0.15 to 0.35 | step 1b's passes at the nearest probed radius |
+| the same at r + 2 | none needed | passes at rows 15, 16 and 18, fails at 19 and 21 | step 1b's failures |
+
+Stop for the design: a row failing at its own (r, n). Then its sizes shrink and the probe is rerun before the ray.
