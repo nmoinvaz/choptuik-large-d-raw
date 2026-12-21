@@ -117,3 +117,51 @@ and `--mutate=g0`, `c1check` and `c1check --mutate=nov`.
 | `c1check --mutate=nov` | INFO | exit 0 (does not fire) | | c1_tol's docstring: nov does not fire at h ≤ 1e-13 at the excited centres; at h 2e-14 the moved points are 45 ulps of A from p̂ |
 
 Stop: the ray or row 21 failing stops the step before the other rows.
+
+## Step 2: the kit on the new path (registered 2026-12-21 17:15 UTC, before the run)
+
+Step 1's results (`prep/summary.txt`, `pilot/`):
+
+| step 1 run | result | forecast scored |
+|---|---|---|
+| `in_centre` | CHECK PASS, largest full Newton step 1.20e-52 (\|g\| 1.03e-53), 256 ray and 139 arc steps, 328 s | pass, as forecast; the step is below the forecast range (1e-50 to 1e-30) |
+| 32 `in_fd` points | exit 0, 315 s each | 5 min: as forecast |
+| `in_chart`, `in_widths` | chart made; the kit's box has max P_i 6.91e-4 (B5, C5), the fallback 6.91e-5; the largest box the rule allows at h 1e-14 is w = 1e-18, 1e-19, 1e-21 (P_i <= 5.6e-2) | max P_i <= 0.12: as forecast, at the low end of the range |
+| `p020` | ray t 0.032888 after 400 steps; centre max\|q\| 4.338081974120266e-47, V0 1.0416544336943407e-26, W 5.092892362175416e-12, state 5.219989678119069e-16: every number of dh610's `ord28.json` bit for bit; 3.71 s per step | as forecast |
+| `p015` | ray t 0.050280 after 400 steps (\|ξ\| 0.059302; `p020` 0.059285); centre max\|q\| 4.43e-47, V0 9.85e-27, W 5.13e-12, state 5.22e-16: 1.02, 0.95, 1.01 and 1.00 times `p020`'s; 3.82 s per step | the bar (at most 2 times): PASS; within 1.1 times, as forecast |
+
+The chart of the new path has the old chart's p̂ (the stored zero) and, to the digits used, its tilt C: the box lies
+within p̂ ± 1e-14 in (A, ω/ω∞) and ± 4.1e-15 in the higher harmonics on both paths.
+
+The inputs are committed as `solver/proof/data/M7_zero_mp_check_r0.15_x0.15.json`, `A_M2_fd_M7_r0.15_x0.15.json` and
+`A_M2_chart_M7_r0.15_x0.15.json` (commit a825e563 on `wip/i360-cert015`; line endings made LF, contents as written
+here), and the kit worktree is checked out there.
+
+`step2.sh` (started by `step2.cmd`): `m7_c2_kit.sh kit setup runs` with `CERTIFY_M_RHO=0.15 CERTIFY_M_XI1=0.15
+CERTIFY_M_NTAY=28 CERTIFY_M_NJAC=16 JOBS=10 CAP_BOX=10h`, then `m7_c2_kit.sh kit checks` at the default orders (as
+`I360-dh610/ord28/run.sh`). The box runs read the stored chart of the path; the runs stage makes the centre check, the
+32 finite-difference points and the 4 corner points again and compares them with the stored ones.
+
+| verdict (`kit/summary.txt`) | expected | forecast | range | basis |
+|---|---|---|---|---|
+| `centre_check` | 0, CHECK PASS, C, p_out and Dg bit for bit as stored | as expected | | same machine and code as step 1 |
+| `box_main`, `box_fallback`, `box_w0`, `box_chart`, `box_lin2` | 0 | 5.8 h each, about 3100 ray and 1500 arc steps | 4.5 to 7.5 h | ord28's 3539 ray and 1184 arc steps and 3.86 and 5.9 s per step on dh610 (win2's p020 runs at the same speed), scaled by the centre check's numerics steps (256 and 139 here, 292 and 111 on the old path) |
+| 32 `fd_*`, 4 `corner_*` | 0 | about 5.5 min each | | step 1's `in_fd_*` |
+| `fd_combine` | 0 of 512 D2 entries and 0 of 18 Γ differ | as expected | | same machine and code as step 1 |
+| `krawczyk_main` | K(X) ⊂ int X, (a7) and (b7) True | pass; smallest relative margin 1 − max P_i ≈ +0.999 (1 − 6.9e-4) | fail to +1.000 | on the old path the margins (+0.909 smallest) were the second-order terms the widths rule predicts, and \|Y g\|/w was 1e-14 |
+| `krawczyk_fallback` | the same | pass, margin about +0.99 | | old path: +0.991 |
+| `hier_mutate_hier`, `hier_mutate_mpzero` | 1, with (b7) False resp. (a7) False | as expected | | |
+| `controls_main` | CONTROLS ALL AS EXPECTED | as expected | | |
+| `d2check_main`, `d2mid_main` | 0 | as expected | | |
+| `d2check_mutate_fd`, `d2check_{w0,chart,lin2}`, `d2mid_{w0,chart,lin2}` | 1 | as expected | | |
+| `recheck_main` / `recheck_main_mutate` | 0 / 1 | as expected | | |
+| `export6a_main` | 0 | as expected | | |
+| `corner` / `corner_nochart` | 0 at all: True / 1 at all: False | as expected | | |
+| `corner_d2_main`, `corner_d2_fallback` / `_w0`, `_chart`, `_lin2` | PASS / FAIL | as expected | | |
+| `krawczyk_{w0,chart,lin2}`, `widths_rule` | INFO | | | |
+
+Reading points: the main box's steps log at the end of the ray (about 20:40 UTC; the arc's end about 23:10 UTC) and of the arc. A failure of the
+main box is reported to t5 at once; the fallback box and the search (`krawczyk_main_search`) then say whether a smaller
+box passes.
+
+Python-flint 0.9.0 and FLINT 3.6.0 (the kit's `setup` records both, with the commit).
