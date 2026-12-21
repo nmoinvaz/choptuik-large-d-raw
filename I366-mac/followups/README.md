@@ -2,15 +2,17 @@
 
 Machine: Nathan's MacBook Air (Apple M5), macOS 27.0.1. Python 3.14.7, python-flint 0.9.0, FLINT 3.6.0, mpmath 1.3.0,
 jq 1.8.1. Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/366. Review note: `proof/B8_arc_review.md` of the
-main repository, section 10. Branch `fix/i366-followups` from main 648e2cd6, one commit per finding:
+main repository, section 10. Branch `fix/i366-followups`, one commit per finding. The runs were made at the commits
+below, on main 648e2cd6. The branch was then rebased onto main c8a05894, with SOFTWARE.md's count
+folded into F5; `git diff` of `solver/proof` between each run commit and its rebased commit is empty.
 
-| commit | finding | change |
-|---|---|---|
-| b16db532 | F4 | `b8m_scan.py` checks Lemma F's structural zeros at the box centre (bound 1e-50) |
-| be1cadb3 | F5 | exact maxima in `b8_alg.bsup` and `b8m_bounds.improve`; `review_366/max_check.py` |
-| bead558f | F6 | `kernel_consts` refuses a non-finite cell; `--mutate=nan` |
-| 9e0b863f | F7 | `Geo` refuses an unknown `outer` and, in arc mode, n_0^gamma0 <= x_F |
-| d88bff74 | F3 | `b8m_lc.py --outer=arc [--gamma0=0.3]` |
+| run commit | rebased | finding | change |
+|---|---|---|---|
+| b16db532 | 5f86d444 | F4 | `b8m_scan.py` checks Lemma F's structural zeros at the box centre (bound 1e-50) |
+| be1cadb3 | c9b65fd1 | F5 | exact maxima in `b8_alg.bsup` and `b8m_bounds.improve`; `review_366/max_check.py` |
+| bead558f | faa19103 | F6 | `kernel_consts` refuses a non-finite cell; `--mutate=nan` |
+| 9e0b863f | 8a7b8332 | F7 | `Geo` refuses an unknown `outer` and, in arc mode, n_0^gamma0 <= x_F |
+| d88bff74 | 47b5f855 | F3 | `b8m_lc.py --outer=arc [--gamma0=0.3]` |
 
 Commands from the main repository's `solver/proof` (`ARC` = `--outer=arc --rA=2e-6 --rW=2e-6`), at nice 10, at most
 two processes at a time.
