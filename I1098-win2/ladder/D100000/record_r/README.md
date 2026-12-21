@@ -2,8 +2,8 @@
 
 Made on the coordinator's Mac (single process, nice 10) from the raw files of win2's D 100000 run. Issue:
 https://github.com/nmoinvaz/choptuik-large-d/issues/1098. Code: choptuik-large-d main 495efa0c (`hp/ladder_record.py`,
-`hp/ladder_record_check.py`). It replaces `../record/` in the Delta tables; that folder keeps the record made from the
-bound before the re-converge.
+`hp/ladder_record_check.py`). Its `direct_s.jsonl` is copied to `../record/direct_s.jsonl`, which the Delta tables
+read; `../record/direct_s_before_kstar_r.jsonl` keeps the record made from the bound before the re-converge.
 
 ## What it holds
 
