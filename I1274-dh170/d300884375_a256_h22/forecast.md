@@ -46,3 +46,19 @@ Pass (t5, as for W56): the control fires (above 1e-10), the stored check is at m
 | stop rule | go | go | hit |
 
 Input sha256 at the start equals the order's file (7f703c77...3f47). The main run started 01:27:23 UTC (units `i1274s256`, gate `i1274s256g`). Step 1 is due about 02:37 UTC, the gate about 03:50 UTC.
+
+## Scored: the Newton gate (log times; read 04:03 UTC 21 Dec; gate.sh passed step 2 at 04:03:13 UTC)
+
+The one freeze (01:41:31 to 01:48:29 UTC, 418 s by the journal) is inside step 1: 4,885 s logged is 4,467 s net.
+
+| row | forecast | got | score |
+|---|---|---|---|
+| Newton max abs F after step 1 | 7e-28 (1e-28 to 1e-26) | 8.946e-28 (from 2.876e-26, cut 32x), dDelta -4.098e-31 | hit |
+| Newton max abs F after step 2 | 5e-28 (1e-28 to 1e-26) | 8.362e-28 (cut 1.07x), dDelta +3.306e-31 | hit |
+| Newton dDelta per step | magnitude 3e-31 (1e-33 to 1e-29) | -4.098e-31 and +3.306e-31 | inside the range |
+| gate 1 (stops only if cut under 3x and above 1e-26) | P(stop) 0.03 | goes on (cut 32x) | hit |
+| gate 2 (at most 1e-26) | P 0.92 | passes | hit |
+| Newton seconds per step | 4,150 (3,600 to 5,200) | step 1 4,467 net (4,885 logged), step 2 4,446 | hit, +7.6% and +7.1% on the point (dh370's route gave 4,130; the 4-thread factor against 10 threads is the likelier part) |
+| Newton gate time | start + 8,500 s (7,500 to 11,000) | step 2 ended at 9,343 s logged, 8,925 s net of the freeze | hit |
+
+Gate passed: the factor started 04:03 UTC. The unit `i1274s256` is active and `i1274s256g` ended. Factor forecast 21,100 s, so the end of the run about 09:55 UTC.
