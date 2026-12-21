@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/sprite/w366j/solver/proof/b5_bounds.py", line 683, in <module>
+    outs.append(run(kappa=kap, Z=Z, rp=OPTS.get("rp", "0.14"), k=int(OPTS.get("k", "12")), box=box,
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    n0exp=n0e, gamma=float(OPTS.get("gamma", "0.3")), kappa1=k1))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w366j/solver/proof/b5_bounds.py", line 466, in run
+    Jc = cell_jac(o, q)
+  File "/home/sprite/w366j/solver/proof/b5_bounds.py", line 278, in cell_jac
+    col = BF.jac_blocks(o, z, P, Phi, Pt, Ct, C, dP=unit(ODD, j))["P"]
+          ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w366j/solver/proof/b5_formulas.py", line 132, in jac_blocks
+    Q0 = o.Cinv(C, o.add(Phi, o.D(P)))
+  File "/home/sprite/w366j/solver/proof/b5_formulas.py", line 51, in Cinv
+    sol = self.solve_(A, [X[m] for m in ODD])
+  File "/home/sprite/w366j/solver/proof/b5_bounds.py", line 71, in solve_acb
+    x = M.solve(acb_mat([[acb(v)] for v in b]))
+  File "flint/types/acb_mat.pyx", line 451, in flint.types.acb_mat.acb_mat.solve
+ZeroDivisionError: singular matrix in solve()

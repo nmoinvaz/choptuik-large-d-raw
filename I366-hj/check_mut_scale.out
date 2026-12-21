@@ -1,0 +1,12 @@
+ok   C0 u* <= Z_B: u* 0.0081, Z_B 0.00850
+FAIL C1 Linv at 73.89 below the certified value: 0.7955 vs 0.009533
+ok   C1 Phim at 73.89 below the certified value: 0.6938 vs 2
+ok   C1 hH at 73.89 below the certified value: 0.09046 vs 0.108
+FAIL C1b series data at 45 equal those at 73.89 to 1e-9: Linv 0.00795549, Phim 0.693806, hH 0.0904624
+  x = 0.6+0.3j, sum + c   : relative residual at n = [1000.0, 10000.0, 100000.0]: 1.39e-18, 1.40e-27, 1.40e-36; decay exponents 8.997, 9.000 (expected 9)
+  x = 0.6+0.3j, diff + b  : relative residual at n = [1000.0, 10000.0, 100000.0]: 2.86e-16, 2.85e-24, 2.85e-32; decay exponents 8.001, 8.000 (expected 8)
+ok   C2 model residual exponents: 9.00 (expect 9), 8.00 (expect 8)
+ok   C3 leading W: |phi1| 76.560, [F^2] 3.2313, 2[F^2] 6.4625 (0.01%): Phi 76.5602, C 3.2313, th 6.4625
+ok   C4 remainder proxy inside K_h (max ratio < 1): max ratio 0.0404
+ok   C4b planted scale 1/max gives ratio 1: 1.000000000000
+exit 1

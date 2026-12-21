@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/sprite/w366j/solver/proof/hj_probe.py", line 322, in <module>
+    sys.exit({"segment": cmd_segment, "route2": cmd_route2, "report": cmd_report, "check": cmd_check}.get(cmd, lambda: 2)() or 0)
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/sprite/w366j/solver/proof/hj_probe.py", line 68, in cmd_route2
+    rc = LC.main()
+  File "/home/sprite/w366j/solver/proof/b8m_lc.py", line 757, in main
+    ok, h, Ph, k, kc, rec = closure(g, iters=int(OPTS.get("iters", "200")))
+                            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w366j/solver/proof/b8m_lc.py", line 703, in closure
+    nh, dg = improve_lc(geo, k, kc, h)
+             ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/sprite/w366j/solver/proof/b8m_lc.py", line 522, in improve_lc
+    o = evaluate(geo, k, kc, h, verbose=verbose)
+  File "/home/sprite/w366j/solver/proof/b8m_lc.py", line 405, in evaluate
+    R1 = build(RS, RbH, Rc, RV)
+  File "/home/sprite/w366j/solver/proof/b8m_lc.py", line 297, in build
+    raise ValueError(f"c lower bound on {r}")
+ValueError: c lower bound on F
