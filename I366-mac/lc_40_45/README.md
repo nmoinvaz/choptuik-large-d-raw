@@ -68,3 +68,8 @@ Branch `wip/i366-lc4045` on main afaa1934, one commit per gap. Each `code.txt` h
 | `gap3/` | `review_366/max_check.py [--mutate=float_key_lc|float_key]` | PASS; both mutations FAIL (exit 1). `max_check_old_b8m_lc.out`: run on HEAD's `b8m_lc.py`, it finds its five keyed maxima and fails |
 | `gap4.sh`, `gap4.log`, `gap4/` | `OLD=... gap4.sh` | `--gamma0=0.5` in `b8m_scan.py` and `b8m_bounds.py` at 14 and `--gamma=0.5` in `b8m_h8.py` at 45 exit 1 ("gamma0 must be below 1/2"). The old code (`git archive a1da6cfd~1`, `old_code.txt`; `b8m_formal.py` puts its own folder first on sys.path, so a copy of one script imports the new modules) wrote a failed scan record at 14 and stopped `b8m_h8.py` on another bound |
 | `inv.sh`, `inv_G2/`, `inv_G3/`, `inv_G4/` (and `.log`) | `inv.sh G2 scan h8 lc`, `inv.sh G3 lc lcj`, `inv.sh G4 scan h8` | after gaps 2, 3 and 4: the scan rows (arc 14, arc 73.89 to 16, full 73.89) against `../arc_review/`, `b8m_h8.py` at 40, 45, 50 against `../lc_chain/`, Lemma LC full at 73.89 and arc at 50 with their matrices against main's `b8m_lc_K4.log`, `b8m_lc_lip.json` and `../followups/F3_lc_arc_L50*`, Lemma J against `b8m_lcj.log`: all IDENTICAL apart from the time fields (`compare.txt`) |
+
+The `OLD` runs of gaps 1 and 2 ran HEAD's copy of the changed script with the branch's modules (`b8m_formal.py` puts
+`solver/proof` first on sys.path). That is the old code in effect: gap 1 changed only the two scripts, and gap 2's
+module change only adds `centre_zeros`. Gap 4 changed a module, so its old runs were made in an archive of a1da6cfd~1;
+the first two `old_` lines of `gap4.log` are from the copy and are superseded by its last lines.
