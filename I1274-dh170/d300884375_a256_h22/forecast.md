@@ -33,3 +33,16 @@ lam: t5's sigma 9.1179 (uniform M 320 at W66 gives 9.11774; at W56 the stretched
 | end of the run | start + 30,000 s | start + 25,000 to 38,000 s | |
 
 Pass (t5, as for W56): the control fires (above 1e-10), the stored check is at most 1e-14, step 1 does not stop under the gate, step 2 ends at most 1e-26, the iterations reach 1e-15 within the 16-step cap. Stop and report at once: any stop rule, lam needing more than 6 iterations, lam more than 0.01 from sigma.
+
+## Scored: the checks (read 01:27 UTC 21 Dec; rule decided 01:27:23 UTC: go; GO at 01:26:46 UTC)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| check lines print ` M 256 map [1.94, 0.42]` and `chart designed` | yes | yes, all three; the guard passed | hit |
+| `stored` max abs F | 4e-26 (1e-26 to 2e-25) | 2.876e-26 (13 times the pilot's 2.198e-27); above the 1e-26 bar as forecast | hit |
+| `plain` max abs F | 4e-26 (equal to stored) | 2.876e-26, equal to stored | hit |
+| `control` max abs F | 1.2e-4 (1e-6 to 1e-2) | 1.912e-04 | hit |
+| check seconds | 15 (10 to 40) | 13, 12, 12 | hit |
+| stop rule | go | go | hit |
+
+Input sha256 at the start equals the order's file (7f703c77...3f47). The main run started 01:27:23 UTC (units `i1274s256`, gate `i1274s256g`). Step 1 is due about 02:37 UTC, the gate about 03:50 UTC.
