@@ -46,3 +46,20 @@ Pass (t5, as at W66): the control fires (above 1e-10), the stored check is at mo
 | stop rule | go | go | hit |
 
 The Newton rows were forecast from a start of 1.6e-26; the start is 16 times lower. Gate 1 cannot stop the run (it goes on when the step ends at most 1e-26, even with a cut under 3x). I keep the Newton rows as written and score them against the new start: step 1 ends 6e-28 or lower is now no cut at all, so a result near 1e-28 to 1e-27 and a small dDelta (3e-32 to 3e-31) would be the natural outcome. Main run started 11:51:27 UTC; the Newton gate is due about 14:50 UTC (start + 12,700 s), the end about 23:40 UTC.
+
+## Scored: the Newton gate (log times; read 17:58 UTC 21 Dec; gate.sh passed step 2 at 17:58:03 UTC)
+
+No freeze by the zlib-ng session in this window (`freeze_journal.log` is empty). From 14:40 UTC (06:40 PST) another session's unit `voynich-t428` (project voynich-log, `nice -n 10`, 4 `anneal` processes at about 95% CPU each) runs on the same four cores; the load average has been 8. It started 24 min after step 1 ended, so step 2 ran beside it for 3 h 18 min of its 3 h 41 min. I did not touch it.
+
+| row | forecast | got | score |
+|---|---|---|---|
+| Newton max abs F after step 1 | 6e-28 (1e-28 to 1e-26) | 3.467e-28 (from 9.841e-28, cut 2.8x) | hit |
+| Newton max abs F after step 2 | 6e-28 (1e-28 to 1e-26) | 1.306e-27 | hit |
+| gate 1 (stops only if cut under 3x and above 1e-26) | P(stop) 0.04 | goes on: cut 2.8x but at most 1e-26 | hit |
+| gate 2 (at most 1e-26) | P 0.92 | passes | hit |
+| Newton dDelta per step | magnitude 3e-31 (1e-33 to 1e-29) | -5.285e-31 and -3.440e-31 | hit |
+| Newton seconds per step | 6,200 (4,800 to 9,000) | step 1 8,682 (alone; +40%); step 2 13,275 (beside voynich-t428; +114%) | step 1 hit near the top, step 2 miss |
+| Newton gate time | start + 12,700 s (10,000 to 18,500) | step 2 ended at 21,978 s logged | miss, +9,300 s (+73%) |
+
+The step-count scaling (470 / 712 = 0.66) failed: step 1 ran alone at 0.93 of W56 M' 320's 9,374 s, so the cost of a step here is near W56's, not two thirds of it. The stored plan of this state is therefore longer than the seed's 470 tilted steps suggested (the check lines do not print its size).
+Revision at the gate, scored at the end against the original rows above: factor 41,600 s if the cores are free (44,782 x 0.93), up to about 62,000 s beside voynich-t428 (step 2 cost 1.53 times step 1's); the four iterations about 1.0 to 1.5 times W56's 235.7, 194.3, 159.5, 156.5 s. End of the run 06:50 UTC to 13:30 UTC 22 Dec; the 36 h timeout falls at 23:51 UTC 22 Dec.

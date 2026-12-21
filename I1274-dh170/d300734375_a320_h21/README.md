@@ -24,3 +24,8 @@ Gate (`gate.sh`, t5 m494): step 1 stops the unit only if it cuts max abs F by le
 Units: `i1274s320` (chain.sh) and `i1274s320g` (gate.sh). Stop and report at once: |lam - sigma| above 0.01, more than 6 iterations, or the Newton gate failing.
 Freezes by the zlib-ng session: I record the journal's `Unit now frozen/thawed` interval (follower `i1274s320j`, log `freeze_journal.log`) and subtract it from the step and wall times.
 Report to t5 when the checks and the chart rule are in, at the Newton gate (raw hash and check lines) and at the end; post the result on #1274 and leave it open; push raw at the gate and at the end.
+
+## Newton gate (17:58 UTC 21 Dec)
+
+Gate passed at 17:58:03 UTC: step 1 |F| 9.841e-28 -> 3.467e-28 (dDelta -5.285e-31, 8,682 s, ran alone), step 2 -> 1.306e-27 (dDelta -3.440e-31, 13,275 s). No freeze by the zlib-ng session so far (`freeze_journal.log` empty).
+Other job on the machine: from 14:40 UTC (06:40 PST) the unit `voynich-t428` (another project's session, `nice -n 10`, 4 `anneal` processes at about 95% CPU) shares the four cores with this run (load average 8); step 2 ran beside it for 3 h 18 min and cost 1.53 times step 1. Not touched; reported to t5. The factor and the iterations are slowed by it for as long as it runs.
