@@ -1,0 +1,34 @@
+$ /Users/nathan/venv-314/bin/python summary7.py   (2026-12-21 19:56:43 UTC)
+M = 1 rerun: the bracket of Z_max(1, kappa) equal to ../zmax3/zmax_M1.json at every kappa: True, to ../zmax5/zmax_M1.json: True; ln n0(1) 89.5676915160826 against 89.5676915160826; K1 True
+kappa, Z_max(1), Z_max(3), Z_max(5), Z_max(7), Z_max(5)/Z_max(7), Z_max(1)/Z_max(7), forecast Z_max(7), its error:
+  0.2: 0.0065166 0.0018749 0.0008478 0.0004672  1.8148  13.949, forecast 0.000466258 (-0.20 %)
+  0.25: 0.0079943 0.0023286 0.0010549 0.0005817  1.8133  13.742
+  0.3: 0.0094060 0.0027738 0.0012589 0.0006948  1.8120  13.539, forecast 0.000692652 (-0.30 %)
+  0.35: 0.0107501 0.0032095 0.0014594 0.0008058  1.8111  13.340
+  0.4: 0.0120263 0.0036348 0.0016560 0.0009148  1.8102  13.146, forecast 0.000911525 (-0.36 %)
+  0.5: 0.0143761 0.0044497 0.0020352 0.0011253  1.8085  12.775
+  0.6: 0.0164649 0.0052114 0.0023930 0.0013244  1.8069  12.432, forecast 0.00131826 (-0.46 %)
+checks at M = 7: all pass; K2 at most 4.6e-08, K3 at most 8.3e-14
+M = 7: the 12 x 25 grid moves Z_max by a relative 0.0e+00 at most (kappa = 0.6) and the root at the bracket's lower end by at most 1.6e-08 (kappa = 0.6); the bracket the same at every kappa: True
+score at kappa = 0.3: factor 1.8120 against the forecast 1.8175 in [1.8083, 1.8503]: OK (inside the range); central value off by +0.30 % (forecast over measured); +0.20 % from the range's lower end
+calibration measured/model at kappa = 0.3: r7 = 0.9980 (r5 = 0.9949, r3 = 0.9773)
+P and Phi of |mu| = M only: +0.16 % against the full L at M = 7 (+0.40 % at M = 5)
+P and Phi only (no C): +0.07 % against the full L at M = 7 (+0.17 % at M = 5)
+P and Phi, no Phi <- Phi: +14.63 % against the full L at M = 7 (+20.07 % at M = 5)
+the block model's Z_max(7) (t = 0 coefficients) 0.000696179 against the sampled block 0.000695871: +0.04 %
+kappa = 0.3, M = 7: working Z 0.000627838 (same fraction) and 0.00061506 (same root); ln n0 867.1 and 884.5 (spread 17.3); 1/(2u*) 833.6
+forecast ln n0(7) 869.7 against 867.1: +2.5
+M = 5: Phi <- P 194.7, Phi <- Phi 19.25, Phi <- C 127.8; shares P<-F 0.454, F<-P |mu|=5 0.452, F<-F |mu|=5 0.090
+M = 7: Phi <- P 370.3, Phi <- Phi 26.86, Phi <- C 167.7; shares P<-F 0.466, F<-P |mu|=7 0.465, F<-F |mu|=7 0.068
+M = 1: f/a = 22.5, g/(2a) = 46.8; the Phi <- Phi term's share 32.5%; omega = 2.9698; mu_+ = 1.73126
+M = 3: f/a = 79.5, g/(2a) = 270.4; the Phi <- Phi term's share 22.7%; omega = 3.8818; mu_+ = 2.23701
+M = 5: f/a = 129.6, g/(2a) = 658.4; the Phi <- Phi term's share 16.5%; omega = 3.8192; mu_+ = 2.21623
+M = 7: f/a = 181.4, g/(2a) = 1252.8; the Phi <- Phi term's share 12.6%; omega = 3.8222; mu_+ = 2.21797
+ln_n0_frac: values 89.57, 240.74, 492.83, 867.13; a + b M^2 a = 85.52, b = 16.050, residuals -12.00, +10.77, +6.06, -4.83 (largest 1.38%); a M^p p = 1.140, largest ln-residual 0.178; least-squares a + b M^p p = 1.850 (a = 69.76, b = 21.77, residuals -1.97, +4.87, -4.19, +1.29); through M = 3, 5, 7 p = 1.975; local exponents 0.900, 1.403, 1.679
+ln_n0_root: values 89.57, 243.37, 501.02, 884.47; a + b M^2 a = 84.96, b = 16.412, residuals -11.80, +10.70, +5.77, -4.67 (largest 1.33%); a M^p p = 1.150, largest ln-residual 0.179; least-squares a + b M^p p = 1.856 (a = 69.61, b = 21.97, residuals -2.01, +4.96, -4.25, +1.30); through M = 3, 5, 7 p = 1.980; local exponents 0.910, 1.414, 1.689
+inv_zmax: values 106.31, 360.52, 794.34, 1439.35; a + b M^2 a = 96.59, b = 27.550, residuals -17.82, +15.98, +9.01, -7.17 (largest 1.24%); a M^p p = 1.317, largest ln-residual 0.153; least-squares a + b M^p p = 1.870 (a = 73.41, b = 35.88, residuals -2.97, +7.30, -6.22, +1.90); through M = 3, 5, 7 p = 1.978; local exponents 1.112, 1.546, 1.767
+a + b M^2 on exact a + b M^p data at the fitted p = 1.850: residuals -10.04, +5.89, +10.25, -6.11 (against the measured -12.00, +10.77, +6.06, -4.83)
+sums of squared residuals (ln_n0_frac): a + b M^2 320.10 (2 degrees of freedom), a + b M^p 46.843 (1)
+spread of ln n0 over the two working Z: M = 1: 0.00, M = 3: 2.63, M = 5: 8.20, M = 7: 17.34
+forecast exponents against the measured (ln_n0_frac): least squares 1.8582 against 1.8495 (+0.0087); through M = 3, 5, 7 1.9914 against 1.9745 (+0.0169)
+exit 0

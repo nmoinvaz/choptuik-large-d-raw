@@ -1,3 +1,20 @@
 b5_system_M7	2026-12-21 19:29:47	2026-12-21 19:29:49	2	0	b5_system.py --M=7
 b5_system_M7_cvt	2026-12-21 19:29:52	2026-12-21 19:29:55	3	0	b5_system.py --M=7 --mutate=cvt
 zmax_M1	2026-12-21 19:31:09	2026-12-21 19:31:18	9	0	b5_numeric.py zmax --M=1 --planted --kappas=0.2,0.25,0.3,0.35,0.4,0.5,0.6 --ref=$OUT/../zmax3/zmax_M1.json --json=$OUT/zmax_M1.json
+zmax_M7	2026-12-21 19:34:13	2026-12-21 19:39:04	291	0	b5_numeric.py zmax --M=7 --kappas=0.2,0.25,0.3,0.35,0.4,0.5,0.6 --ref=$OUT/zmax_M1.json --json=$OUT/zmax_M7.json
+ctl_M7_jac	2026-12-21 19:39:04	2026-12-21 19:39:51	47	0	b5_numeric.py zmax --M=7 --kappas=0.3 --mutate=jac
+ctl_M7_drop	2026-12-21 19:39:51	2026-12-21 19:40:40	49	3	b5_numeric.py zmax --M=7 --kappas=0.3 --mutate=drop
+ctl_M7_trunc	2026-12-21 19:40:40	2026-12-21 19:41:26	46	0	b5_numeric.py zmax --M=7 --kappas=0.3 --mutate=trunc
+growth_planted	2026-12-21 19:42:44	2026-12-21 19:42:45	1	0	n0_growth.py planted
+growth_planted_col	2026-12-21 19:42:45	2026-12-21 19:42:45	0	0	n0_growth.py planted --mutate=col
+growth_planted_pow	2026-12-21 19:42:45	2026-12-21 19:42:45	0	0	n0_growth.py planted --mutate=pow
+growth_planted_ratio	2026-12-21 19:42:45	2026-12-21 19:42:45	0	0	n0_growth.py planted --mutate=ratio
+growth_planted_pcol	2026-12-21 19:42:45	2026-12-21 19:42:46	1	0	n0_growth.py planted --mutate=pcol
+growth_planted_bogus	2026-12-21 19:42:46	2026-12-21 19:42:46	0	2	n0_growth.py planted --mutate=bogus
+growth	2026-12-21 19:42:46	2026-12-21 19:42:46	0	0	n0_growth.py fit $OUT/zmax_M1.json $OUT/../zmax3/zmax_M3.json $OUT/../zmax5/zmax_M5.json $OUT/zmax_M7.json --json=$OUT/growth.json
+zmax_M7_fine	2026-12-21 19:41:26	2026-12-21 19:51:55	629	0	b5_numeric.py zmax --M=7 --kappas=0.2,0.25,0.3,0.35,0.4,0.5,0.6 --nr=12 --na=25 --json=$OUT/zmax_M7_fine.json
+ctl_M3_drop2	2026-12-21 19:53:19	2026-12-21 19:53:27	8	0	b5_numeric.py zmax --M=3 --kappas=0.3 --mutate=drop2
+ctl_M5_drop2	2026-12-21 19:53:27	2026-12-21 19:54:09	42	0	b5_numeric.py zmax --M=5 --kappas=0.3 --mutate=drop2
+ctl_M7_drop2	2026-12-21 19:54:09	2026-12-21 19:55:01	52	0	b5_numeric.py zmax --M=7 --kappas=0.3 --mutate=drop2
+ctl_M1_drop2	2026-12-21 19:55:01	2026-12-21 19:55:01	0	2	b5_numeric.py zmax --M=1 --kappas=0.3 --mutate=drop2
+zmax_M1	2026-12-21 19:55:54	2026-12-21 19:56:10	16	0	b5_numeric.py zmax --M=1 --planted --kappas=0.2,0.25,0.3,0.35,0.4,0.5,0.6 --ref=$OUT/../zmax3/zmax_M1.json --json=$OUT/zmax_M1.json

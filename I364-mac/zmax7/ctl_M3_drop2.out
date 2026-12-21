@@ -1,0 +1,18 @@
+$ $P $S/b5_numeric.py zmax --M=3 --kappas=0.3 --mutate=drop2   (start 2026-12-21 19:53:19 UTC, commit 18c52659)
+/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a390e125f74012e4e/solver/proof/b5_numeric.py:319: RuntimeWarning: divide by zero encountered in divide
+  r = y / x
+/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a390e125f74012e4e/solver/proof/b5_numeric.py:319: RuntimeWarning: invalid value encountered in divide
+  r = y / x
+/Users/nathan/Source/choptuik-large-d/.claude/worktrees/agent-a390e125f74012e4e/solver/proof/b5_numeric.py:418: RuntimeWarning: invalid value encountered in scalar divide
+  worst = max(worst, abs(2 * z * z * dQ[m] - sum(rhs)) / sum(abs(t) for t in rhs))
+M = 3, centre ['2.72647588563088004', '1.01560309485773330', '0.144419478470076894', '0.0110874258881167086'], omega = 3.881773, mu_+ = 2.23701; grid 6 radii x 9 angles  [MUTATION drop2]
+kappa = 0.3: bracket found; Z_max in [0.00173205, 0.03] (rho 0.000000..0.710515 at the lower end, 1.572408..inf at the upper; numpy's eigvals 0.710515; 4 evaluations)
+   largest entries of L at Z_max: F+3<-P+3 469; F-3<-P-3 469; F-3<-C+0 150; F+3<-C+0 136; F-1<-C+2 103; F+1<-C-2 92.2; F+1<-P+1 59.6; F-1<-P-1 59.6
+   shares of the Perron root at Z_max: P<-F 0.446, F<-P |mu|=3 0.446, F<-F |mu|=3 0.108
+   Phi-row coefficients |z||dG/dY| (max): <-P 69.07, <-F 11.74, <-C 22.15; C-row |dg/dY| (max): <-P 0.07731, <-C 0.01125
+   K4 bracket ok, root nondecreasing over 4 points: False (FAIL)
+   K2 sampled |z d(G0)/dP| at |z| <= 1e-7 vs the closed form at t = 0 (largest 79.9108): worst difference 1.36e-01 of the largest (FAIL, bar 1e-5)
+   K3 inner series in the inner system at |z| = Z_max: worst relative residual 2.46e-14 (PASS, bar 1e-9)
+checks: K4 kappa=0.3 FAIL, K2 kappa=0.3 FAIL, K3 kappa=0.3 PASS; SOME FAIL  [7 s]
+MUTATION drop2: caught
+exit 0
