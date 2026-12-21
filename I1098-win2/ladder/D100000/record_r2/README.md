@@ -36,3 +36,15 @@ It checks that the two parts rejoin to tail_r2's log blob. The final state, star
 
 Error-bar kinds: err_resid is a bound times a measured shift (kstar.json), err_tail an estimator (the pending
 first-order dDelta and a geometric remainder), as in `../record_r/`.
+
+## Result (2026-12-21, read by the coordinator)
+
+Every forecast holds (`record.log`, `check.log`): Delta unchanged, h15's change -1.001e-24, h17's -4.926e-26, r 0.0492,
+remainder 2.5483e-27, steps not taken 5.4381e-26, err_tail 5.692973e-26, err_resid 1.185415e-24, err_sum 1.242346e-24.
+The checker passes 5 of 6; the err_tail bar fails at 5.6930e-26 against 2e-26. `../record_r/make_record.sh`, run with the
+same checkout and Python (`/Users/nathan/Source/venv-i1239o`), remakes `../record_r/direct_s.jsonl` ("same"), so the
+tools reproduce the stored record. `direct_s.jsonl` is copied to `../record/direct_s.jsonl`.
+
+What is left for the 2e-26 bar: h19's step, not taken at release (its pending dDelta -5.41e-26 is under --ddelta
+1e-25). h17's change (-4.93e-26) and h19's pending one (-5.41e-26) are about the same size, so the tail does not decay
+geometrically past h15. Taking h19's step from the tail's h17 state would measure it.

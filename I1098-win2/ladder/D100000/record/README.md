@@ -42,3 +42,10 @@ The k* rerun ended (`../kstar_r/`, raw d5bc6f649), and `direct_s.jsonl` is now t
 (`../record_r/`, where its make script, logs and README are). Its err_resid is 1.1854e-24 and its err_sum 2.4684e-24,
 for the same Delta. The record described above is kept as `direct_s_before_kstar_r.jsonl`. `make_record.sh` here
 remakes that earlier record, so it now prints "DIFFERS" against `direct_s.jsonl`.
+
+## Replaced again, 2026-12-21
+
+`direct_s.jsonl` is now `../record_r2/`'s record, which takes h15's change to the k* re-converge's Delta and h17's
+from it (-1.0014e-24 and -4.926e-26, in place of the floor's -2.187e-24 and +1.136e-24). Its err_tail is 5.693e-26
+and its err_sum 1.2423e-24, for the same Delta; the checker's err_tail bar still fails, now by h19-h23's steps not taken
+(5.44e-26) alone. `../record_r/`'s record is kept as `direct_s_before_record_r2.jsonl`.
