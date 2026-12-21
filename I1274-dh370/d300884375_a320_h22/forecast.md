@@ -41,3 +41,15 @@ lam: t5's registered sigma is 9.1179: the uniform M 320 lam at W66 (9.11774) plu
 | `--match out` check (not forecast; run because the stored check is above 1e-26) | | 5.474e-27 (`match None`, 2 threads, nice 19, 160 s) | the state's own value; the match-6 reading is 14x above it, the valley-match offset seen on W56 (a256, a320) and not on W98 |
 
 The stored check starts above 1e-26, so Newton step 1 must cut it by 3x or end at or below 1e-26 to pass gate 1. Step 1 is due about 04:50 UTC.
+
+## Scored: Newton steps 1 and 2 (read 06:50 UTC 12-21; run.log, gate.out; both gates pass, factor starts 06:50)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton step 1: max abs F after | 3e-27 (1e-28 to 3e-26) | 5.948e-28 (from 7.733e-26, a 130x cut), dDelta +2.825e-31 | in range, 5x below the point |
+| Newton step 2: max abs F after | 3e-28 (1e-28 to 1e-26) | 1.294e-28 (cut 4.6x), dDelta -1.594e-31 | in range |
+| gate 1 (P(stop) 0.1) | pass | passes (cut 130x) | hit |
+| gate 2 (P 0.9) | pass | passes (1.294e-28) | hit |
+| Newton seconds per step | 7,350 (6,500 to 8,500) | 7350 and 7318 | hit |
+
+The factor started 06:50 UTC; at W98's 32,215 s it ends about 15:47 UTC, the run about 16:15 UTC. At 4 h 05 min: 1.93 GB RSS, 986% CPU.
