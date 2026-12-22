@@ -17,3 +17,5 @@ States: I1098-mac-a/ladder_records/D<D>/ and the folders its README names; `lad2
 - `forecast_3214.md`, `r3214.sh`, `r3214_kf19.*`: the reading at D 3214 again at kfreeze 19 (R1, confirmed).
 - `forecast_kf19.md`: the forecast for D 4000, 4628, 10000 and 32000 at kfreeze 19, written before those runs.
 - `r3214_dkt8.*`: R2 (Taylor order 44), refuted. `kf19.sh`, `starts19.txt`: the kfreeze 19 runs; `g_ladG_kf23_stopped.log`: D 32000 at kfreeze 23, stopped after an hour.
+- `g19_D4000.*`, `g19_D4628.*`, `kf19.log`: the first two readings at kfreeze 19. D 4000, the control, moved by +2.7e-26 (bar 5e-26): pass. D 4628 is
+  -1.4e-25 from its forecast (bar 2e-25): pass. Both are within 6e-26 of the first column of `forecast_kf19.md`.
