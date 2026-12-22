@@ -1,0 +1,23 @@
+155 rows; fits (n_s, sigma, K, max |r|/sigma): [('-14', 'A', 7, 27900000000000.0), ('-14', 'A', 8, 20000000000000.0), ('-14', 'A', 9, 17900000000000.0), ('-14', 'B', 21, 4270.0), ('-14', 'B', 22, 4080.0), ('-14', 'B', 23, 3970.0), ('-16', 'A', 7, 26000000000000.0), ('-16', 'A', 8, 18200000000000.0), ('-16', 'A', 9, 16600000000000.0), ('-16', 'B', 28, 2150.0), ('-16', 'B', 29, 2040.0), ('-16', 'B', 30, 1940.0), ('-18.2', 'A', 7, 23800000000000.0), ('-18.2', 'A', 8, 17100000000000.0), ('-18.2', 'A', 9, 15700000000000.0), ('-18.2', 'B', 29, 1870.0), ('-18.2', 'B', 30, 1740.0), ('-18.2', 'B', 31, 1510.0), ('-22', 'A', 34, 249000000000.0), ('-22', 'A', 35, 164000000000.0), ('-22', 'A', 36, 129000000000.0), ('-22', 'B', 23, 2570.0), ('-22', 'B', 24, 2210.0), ('-22', 'B', 25, 2030.0)]
+median fit of sigma A: n_s -18.2, K 8, max |r|/sigma 1.71e+13 against 3.5: FAIL
+  gamma(3.0)                  0.0686979084342 +- 6.66e+06     below the data: extrapolated
+  gamma(3.002)                0.0892143576385 +- 2.18e+05     below the data: extrapolated
+  gamma(3.005)                 0.100043391781 +- 1.07e+04     below the data: extrapolated
+  gamma(3.013)                 0.117926309853 +- 7.99e+02     inside the data
+  gamma(3.0175)                0.125489211337 +- 5.80e+02     inside the data
+  gamma(3.0325)                0.145383776947 +- 1.18e+02     inside the data
+  gamma(3.0475)                0.160935092876 +- 7.61e+01     inside the data
+  gamma(3.0875)                0.192432231250 +- 7.02e+01     inside the data
+  gamma(3.25)                  0.266031235047 +- 2.28e+02     inside the data
+  gamma(3.55)                  0.329997527606 +- 2.19e+02     inside the data
+  gamma(3.85)                  0.362818526229 +- 2.83e+02     inside the data
+  gamma(4.1)                   0.380161895886 +- 2.06e+02     inside the data
+  gamma(100)                   0.493134621281 +- 3.13e-04     inside the data
+  lambda_1                      3.04216282132 +- 1.03e-02  3.03245216758 9.71e-03 reproduced reference: the D >= 250 rows' own series of 9 powers of 1/n (the change from 8 powers is 5.8e-13)
+  lambda_2                     -42.6239181240 +- 3.49e+01  -34.3812995268 -8.24e+00 reproduced reference: the D >= 250 rows' own series of 9 powers of 1/n (the change from 8 powers is 3.4e-09)
+  lambda_infinity, free         2.00000000000 +- 2.84e-14  2.00000000000 6.87e-16  8 powers of 1/n on the D >= 250 rows; half: the change from 7 powers
+  gamma(3.0), n_s -14         0.0675630717799 +- 5.97e+02     K [7, 8, 9, 21, 22, 23]
+  gamma(3.0), n_s -16         0.0497578447491 +- 4.42e+02     K [7, 8, 9, 28, 29, 30]
+  gamma(3.0), n_s -18.2       0.0253959907123 +- 2.96e+02     K [7, 8, 9, 29, 30, 31]
+  gamma(3.0), n_s -22         0.0695718902884 +- 6.66e+06     K [34, 35, 36, 23, 24, 25]
+--mutate=limit: nothing written

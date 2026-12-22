@@ -1,6 +1,6 @@
 # I1323-win2: the growth rate lambda = 1/gamma at large D from form S's stored states (#1323)
 
-Machine: desktop-pc (Windows, 20 cores), from 2026-12-21 22:42 UTC; three streams at 10, 5 and 5 threads.
+Machine: desktop-pc (Windows, 20 cores), from 2026-12-21 23:42 UTC; three streams at 10, 5 and 5 threads.
 Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1323
 Code: hp/form_s_gamma.py with hp's kernel built from the branch wip/form-s-rate (9c3ba128 to af88a16f).
 States: I1098-mac-a/ladder_records/D<D>/ and the folders its README names; `lad23/HASHES` has each file's hash.

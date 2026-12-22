@@ -1,0 +1,14 @@
+ok   D1 every planted D is read as its kind's solve read it: 0 of 46 differ: []
+ok   D2 kind= overrides the row's column: 4771000855245619/70368744177664 339/5
+ok   D3 control: the decimal and the double differ by 1e-15 or more on the planted decimal rows: 9.79e-14
+ok   D4 control: round(D, 6) differs from the double on a dd string with more than 6 decimals: 4.00e-07
+ok   D5 an unknown or missing kind, and a D that is not finite, raise: read without raising: []
+ok   P1 every planted row's sum is exact: 0 of 40 rows differ from the exact sum
+ok   P2 control: the text reading misses the first row by 1e-17 or more: first row misses by 1.76e-16, 34 of 40 rows by 1e-17 or more
+ok   P3 the first row's sum differs from the text reading by 1e-17 or more: 1.76e-16
+ok   S1 no file outside JSON_SITES reads a part with mp.mpf(text): 0 lines: 
+ok   S2 every fixed file imports dd_parts or converts with float(): 9 files
+FAIL S3 no file outside D_SITES opens a Delta table and converts a row's D raw: hp/_planted_fit.py:2
+ok   S4 every file of D_SITES still converts a row's D raw: none stale
+ok   S5 every file of D_FIXED uses D_exact, D_mp or arb_D and converts no D raw: 7 files
+dd_parts check: FAIL (mutation fit_new)
