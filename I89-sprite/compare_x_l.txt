@@ -1,0 +1,11 @@
+Delta (arb, x_l 0.7, ks 320, K 520 tails off): 1.77735176818727302559604961829413387690516065075978263799146647696388
+arb 0.7 - arb 0.65 (ks 320, K 520): -2.4654e-179
+arb 0.7 - arb 0.75 (ks 320, K 520): 1.0777e-165
+mpfr 0.65 (join2_mp Newton, ks 480, K 520) - arb 0.7: 1.0017e-183
+mpfr 0.65 - arb 0.65 (ks 320, K 520): -2.4653e-179
+mpfr 0.75 (join2_mp, ks 320, K 520) - arb 0.75 (same orders): -4.8177e-200
+Delta of the certified state z50_ks320_K620 (1700 bits, K 620): 1.77735176818727302559604961829413387690516065075978263799146647696388
+K620 state - K520 state: 1.0017e-183
+mpfr 0.65 (ks 480, K 520) - certified midpoint (arb 0.7, ks 320, K 620): -2.8539485e-203
+mpfr 0.65 (join2_mp Newton, 1000 bits, ks 480, K 700) - certified midpoint: 4.6045814e-219 (the enclosure is +-4.28e-204)
+documented polish (from m3a, 4 steps, 1700 bits, K 620) - certified midpoint: 0.0
