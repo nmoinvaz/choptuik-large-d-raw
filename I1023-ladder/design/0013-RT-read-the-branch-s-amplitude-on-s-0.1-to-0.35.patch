@@ -1,0 +1,55 @@
+From 0ea77cff0e82f770e49c11141354ad11e7393610 Mon Sep 17 00:00:00 2001
+From: Nathan Moinvaziri <nathan@nathanm.com>
+Date: Mon, 21 Dec 2026 19:52:42 -0800
+Subject: [PATCH 13/16] RT: read the branch's amplitude on s = 0.1 to 0.35
+
+On this window the planted branch returns its exponent to four digits for all three pairs (#1023).
+---
+ notes/RT_FORMULATION.md | 9 +++++----
+ solver/rt/rt_ladder.py  | 3 ++-
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/notes/RT_FORMULATION.md b/notes/RT_FORMULATION.md
+index a7f40084..a083203b 100644
+--- a/notes/RT_FORMULATION.md
++++ b/notes/RT_FORMULATION.md
+@@ -2503,10 +2503,11 @@ be off by its unknown analytic factor, and it does not decide.
+ 
+ **T9, the amplitude at the horizon** (written before it is read on an RT direction; it does not enter the rule).
+ `rt_ladder.py amplitude` divides ω₄ of p_1 to p_2i by the branch's periodic factor of 13.1, takes the complex
+-combination that leaves e^{ikt} alone at the smallest s, and fits its logarithm on s = 0.06 to 0.3 to c + λ ln s + b₁s +
+-… + b₅s⁵. Bars: |Re λ − λ₄| ≤ 0.2 and |Im λ + k/μ| ≤ 0.2 for k = ½, 3/2 and 5/2 on 32 × 141, six numbers with nothing to
+-adjust. The planted test puts polynomial copies of a known branch, with an analytic factor and mixed among the pairs, on
+-the same grid, and must return λ₄. The mutation `shift` plants Re λ = 18 and must exit 1.
++combination that leaves e^{ikt} alone at the smallest s, and fits its logarithm on s = 0.1 to 0.35 (from 0.06 to 0.3 the
++planted k = 5/2 was off by 0.16) to c + λ ln s + b₁s + … + b₅s⁵. Bars: |Re λ − λ₄| ≤ 0.2 and |Im λ + k/μ| ≤ 0.2 for k =
++½, 3/2 and 5/2 on 32 × 141, six numbers with nothing to adjust. The planted test puts polynomial copies of a known
++branch, with an analytic factor and mixed among the pairs, on the same grid, and must return λ₄. The mutation `shift`
++plants Re λ = 18 and must exit 1.
+ 
+ ## 15. The centre ξ = 0: its exponents, and Taylor rows there (#424)
+ 
+diff --git a/solver/rt/rt_ladder.py b/solver/rt/rt_ladder.py
+index b1b79bbf..a5b86bbd 100644
+--- a/solver/rt/rt_ladder.py
++++ b/solver/rt/rt_ladder.py
+@@ -37,6 +37,7 @@ for _v in ("VECLIB_MAXIMUM_THREADS", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+     os.environ.setdefault(_v, "2")
+ import sys
+ import json
++import math
+ import time
+ import argparse
+ import numpy as np
+@@ -705,7 +706,7 @@ def horizon_factor(s):
+     return np.exp(-np.real(np.fft.ifft(g)))
+ 
+ 
+-def amplitude(s, plant=False, mutate=None, log=print, lo=0.06, hi=0.3, points=40, order=5):
++def amplitude(s, plant=False, mutate=None, log=print, lo=0.1, hi=0.35, points=40, order=5):
+     lam4, mu = s.exponent()
+     w, t = horizon_factor(s), np.asarray(s.rm.t, dtype=float)
+     n = 2 * PAIRS
+-- 
+2.56.0
+

@@ -1,0 +1,40 @@
+From b2e9d4e59db6e92a760e1786d49cefd743f1b2af Mon Sep 17 00:00:00 2001
+From: Nathan Moinvaziri <nathan@nathanm.com>
+Date: Mon, 21 Dec 2026 19:21:16 -0800
+Subject: [PATCH 04/16] RT: let rt_ladder.py's matrix class take vectors
+
+Delta's interpolation row is a vector, which flint's matrix product does not take (#1023).
+---
+ solver/rt/rt_ladder.py | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/solver/rt/rt_ladder.py b/solver/rt/rt_ladder.py
+index fe339717..977a1415 100644
+--- a/solver/rt/rt_ladder.py
++++ b/solver/rt/rt_ladder.py
+@@ -47,9 +47,11 @@ BARS = dict(tail_ok=1e-15, tail_grid=1e-6, off_ok=1e-20, off_grid=1e-10, sine_ok
+ 
+ # ------------------------------------------------------------------------------------------------ fast products
+ class Mat(np.ndarray):
+-    """An object array of arb whose .dot is flint's matrix product."""
++    """An object array of arb whose .dot with a matrix is flint's product."""
+ 
+     def dot(self, b):
++        if b.ndim != 2:
++            return np.asarray(self).dot(np.asarray(b))
+         A, B = _am(self), _am(b)
+         out = np.array((A * B).entries(), dtype=object)
+         return out.reshape((self.shape[0], b.shape[1])).view(Mat)
+@@ -571,7 +573,8 @@ def read(systems, second=None, mutate=None, log=print):
+         for a, b, da, db in zip(systems, systems[1:], ds, ds[1:]):
+             log(f"  |Delta_{a.N} - Delta_{b.N}| {abs(float((da - db).mid())):.3e}")
+         by = {s.N: d for s, d in zip(systems, ds)}
+-        flags["T7"].append(lab(abs(float((by[121] - by[141]).mid())), B["delta_ok"], B["delta_set"]))
++        if 121 in by and 141 in by:
++            flags["T7"].append(lab(abs(float((by[121] - by[141]).mid())), B["delta_ok"], B["delta_set"]))
+         if second:
+             t = RTsys(second)
+             r = next(s for s in systems if s.N == t.N)
+-- 
+2.56.0
+

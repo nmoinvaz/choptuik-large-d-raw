@@ -1,0 +1,20 @@
+03:13:37 root: in/I1023-mac/grids/states/U0_101.npz (32x101) on 32x101, D 40.020065, K 0, 320 bits, max|F| 6.352e-31
+  f64 Jacobian and LU 54 s, pivot ratio 2.5e+15
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-sa-i1023/solver/rt/rt_ladder.py", line 714, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/choptuik-sa-i1023/solver/rt/rt_ladder.py", line 691, in main
+    ok = newton_root(a.paths[0], a.out, a.N, a.horizon, a.prec)
+  File "/Users/nathan/Source/choptuik-sa-i1023/solver/rt/rt_ladder.py", line 311, in newton_root
+    f"{info['rel']:.1e}, {time.time() - t:.0f} s; Delta {rm.delta_m(z)[0].mid().str(40, radius=False)}", flush=True)
+                                                         ~~~~~~~~~~^^^
+  File "/Users/nathan/Source/choptuik-sa-i1023/solver/rt/rt_mp.py", line 165, in delta_m
+    w30 = w3.dot(self.r0m)
+  File "/Users/nathan/Source/choptuik-sa-i1023/solver/rt/rt_ladder.py", line 53, in dot
+    A, B = _am(self), _am(b)
+                      ~~~^^^
+  File "/Users/nathan/Source/choptuik-sa-i1023/solver/rt/rt_ladder.py", line 61, in _am
+    m = arb_mat(a.shape[0], a.shape[1], list(np.asarray(a).ravel()))
+                            ~~~~~~~^^^
+IndexError: tuple index out of range
