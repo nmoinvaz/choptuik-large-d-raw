@@ -1,0 +1,85 @@
+{
+ "M_old": 320,
+ "M_new": 256,
+ "K": 21,
+ "method": "exact",
+ "mutate": "none",
+ "truth": "auto",
+ "delta0": null,
+ "valley_segment": 5,
+ "map": [
+  1.94,
+  0.42
+ ],
+ "map_out": [
+  1.94,
+  0.42
+ ],
+ "gates": {
+  "R1": {
+   "ok": true,
+   "layout": true,
+   "delta": true,
+   "meta": true,
+   "Delta": [
+    2.0004444699584387,
+    6.623872137259187e-17
+   ],
+   "map": true,
+   "map_planned": false
+  },
+  "R2": {
+   "ok": true,
+   "hp_mismatch_old": 1.5722961982914013e-14,
+   "hp_mismatch_new": 9.816345204050338e-15,
+   "hp_bar": 1e-10,
+   "kmax": 80,
+   "band_tail_info": 1.0916038435672902e-16,
+   "truth_bad": 0,
+   "truth_max_ulp": 0.49675371708409655,
+   "fft_diff": 1.734723475976807e-18,
+   "fft_bar": 1.7134292405820837e-17,
+   "trip_ulp": null
+  },
+  "R3": {
+   "ok": true,
+   "blocks": [
+    0,
+    1,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    86,
+    87
+   ],
+   "entries": 3072,
+   "truth_bad": 0,
+   "truth_max_ulp": 0.4994639075401994,
+   "seconds": 5.7
+  },
+  "R4": {
+   "ok": true,
+   "trip_ulp": null,
+   "note": "M down: harmonics above the new M are dropped, no round trip"
+  },
+  "R5": {
+   "ok": true,
+   "max_ub": null,
+   "note": "M down: the new values are the s-harmonics up to the new M"
+  }
+ },
+ "ok": true,
+ "seconds": 6.9,
+ "resample_seconds": 0.4,
+ "source": "/home/nathan/Source/raw-1302/I1302-dh610/stage5/walk/w150s5_D3.006219_M320.npz",
+ "source_sha256": "f676fa71d5eb7880cd2ad5358224be899921dc0d54de0f0df9195cb62d46ddfa",
+ "D": 3.00621875,
+ "segs_steps": 5229,
+ "out": "/home/nathan/Source/raw-1302/I1302-dh610/stage5/mcheck150/R256_D3.006219_M256.npz",
+ "out_sha256": "8cef24172f9b9350a74b9c17060b504a48c2aa3212d91a368fccf2c82b6ac4a4"
+}
