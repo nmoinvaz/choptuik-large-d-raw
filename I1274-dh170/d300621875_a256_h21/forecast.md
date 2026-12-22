@@ -36,3 +36,16 @@ gamma(M' 256) minus gamma(M' 320), my own: t5's rows +1.5e-9 at D 3.00771875 (W1
 | end of the run | start + 36,000 s | start + 27,000 to 50,000 s | |
 
 Pass: the control fires (above 1e-10), the stored check is at most 1e-14, the step ends at most 1e-25, the iterations reach 1e-15 within the 16-step cap. Stop and report at once: any stop rule, lam needing more than 6 iterations, |lam - sigma| above 0.01, the gate.
+
+## Scored: the checks (read 19:08 UTC 22 Dec; rule decided 19:07:38 UTC: go; started 19:06:52 UTC without GO, per the order)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| check lines print ` M 256 map [1.94, 0.42]` and `chart designed` | yes | yes, all three (`match 5`); the guard passed | hit |
+| `stored` max abs F | 2e-27 (6e-28 to 2e-26) | 6.500e-28, equal to the walk's own | in range, at the low edge; point missed 3.1 times high |
+| `plain` max abs F | equal to stored | 6.500e-28, equal | hit |
+| `control` max abs F | 1.5e-4 (1e-6 to 1e-2) | 3.962e-04 | in range; point missed 2.6 times low |
+| check seconds | 14 (10 to 40) | 15, 16, 15 | hit |
+| stop rule | go | go | hit |
+
+Input sha256 at the start equals t5's (2a14c57e...8b52). The main run started 19:07:38 UTC (units `i1274s256`, `i1274s256g`, `i1274s256j`). The Newton step is due about 20:35 UTC.
