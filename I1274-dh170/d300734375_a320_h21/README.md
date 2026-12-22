@@ -29,3 +29,12 @@ Report to t5 when the checks and the chart rule are in, at the Newton gate (raw 
 
 Gate passed at 17:58:03 UTC: step 1 |F| 9.841e-28 -> 3.467e-28 (dDelta -5.285e-31, 8,682 s, ran alone), step 2 -> 1.306e-27 (dDelta -3.440e-31, 13,275 s). No freeze by the zlib-ng session so far (`freeze_journal.log` empty).
 Other job on the machine: from 14:40 UTC (06:40 PST) the unit `voynich-t428` (another project's session, `nice -n 10`, 4 `anneal` processes at about 95% CPU) shares the four cores with this run (load average 8); step 2 ran beside it for 3 h 18 min and cost 1.53 times step 1. Not touched; reported to t5. The factor and the iterations are slowed by it for as long as it runs.
+
+t5's m518: leave `voynich-t428` alone (another project's session; its jobs are never paused or moved here); the factor runs on the shared cores and the 36 h timeout covers the slow case. Step costs: step 1 8,682 s alone (11:51 to 14:16 UTC), step 2 13,275 s beside `voynich-t428` (from 14:40 UTC). Report to t5 when the factor ends and when gamma is taken.
+
+## Result (22 Dec 2026, ended 13:44 UTC, exit 0)
+
+lam 9.4135070544960381406, gamma 0.1062303341582332, residual max|M(lam) x| / max|x| 1.8e-23, 5 iterations; the two Newton steps move lam by 9.8e-20.
+Against `forecast.md`: lam inside its range (9.4115 to 9.4155, centre 9.4132), 5 iterations (3 to 6), exit 0. The factor took 70,098 s against 22,000 to 42,000, and the
+wall 93,050 s against 33,000 to 62,000: both missed, since another project's job shared the four cores from 14:40 UTC on 21 Dec.
+Written by the coordinator, the runner's session being out of its weekly limit.
