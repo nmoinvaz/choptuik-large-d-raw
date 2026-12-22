@@ -49,3 +49,14 @@ Pass: the control fires (above 1e-10), the stored check is at most 1e-14, the st
 | stop rule | go | go | hit |
 
 Input sha256 at the start equals t5's (2a14c57e...8b52). The main run started 19:07:38 UTC (units `i1274s256`, `i1274s256g`, `i1274s256j`). The Newton step is due about 20:35 UTC.
+
+## Scored: the Newton gate (log times; read 20:50 UTC 22 Dec; gate.sh passed at 20:50:18 UTC)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| Newton max abs F after the step | 4e-28 (1e-28 to 3e-26) | 3.629e-28 (from 6.500e-28); passes the 1e-25 bar | hit |
+| Newton dDelta | magnitude 4e-31 (1e-33 to 1e-29) | -6.538e-32 | in range; point 6 times high |
+| Newton seconds | 5,300 (4,000 to 7,500) | 6,140 | in range; the cores were shared (voynich and t821 units) |
+| Newton gate time | start + 5,400 s (4,200 to 7,600) | start + 6,155 s | in range |
+
+No freeze of `i1274s256` by the zlib-ng session since 19:07 UTC (the follower's `freeze_journal.log` holds only the two old W66 lines of 20 Dec that `journalctl -f` replays at its start). The factor is running.
