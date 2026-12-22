@@ -16,3 +16,4 @@ States: I1098-mac-a/ladder_records/D<D>/ and the folders its README names; `lad2
 `g8e.log`, `g9g.log`: the outer logs of the D 10000 run and of D 32000's start.
 - `forecast_3214.md`, `r3214.sh`, `r3214_kf19.*`: the reading at D 3214 again at kfreeze 19 (R1, confirmed).
 - `forecast_kf19.md`: the forecast for D 4000, 4628, 10000 and 32000 at kfreeze 19, written before those runs.
+- `r3214_dkt8.*`: R2 (Taylor order 44), refuted. `kf19.sh`, `starts19.txt`: the kfreeze 19 runs; `g_ladG_kf23_stopped.log`: D 32000 at kfreeze 23, stopped after an hour.

@@ -17,3 +17,14 @@ Predictions: the polynomial (limit 2 imposed) through the 15 older readings; the
 - 4000: must not move by more than 5e-26. If it does, kfreeze 19 is not harmless and none of these rereads is taken.
 - 32000: the run at kfreeze 23 (started 07:25) is stopped after an hour, with no determinant finished, and started again at kfreeze 19. The registered bar on lam
   stays 1e-15; |reading - second column| at most 1e-22.
+
+## R2's result, and D 20000 and 8000 (added 08:30 UTC, before either ran)
+
+R2 (--dkt=8) at D 3214: zero_off stays at 6.3e-17 and lam misses the prediction by -1.2e-24, so truncation is not the cause. kfreeze 19 is.
+
+| D | lam, 15 readings | lam, with D 3214 | bar on the reading minus the second column |
+|---|---|---|---|
+| 8000 | 2.000378614858054314195056983625 | 2.000378614858054314195060102456 | 2e-24 |
+| 20000 | 2.000151551867411687747912546841 | 2.000151551867411687747920058482 | 3e-23 |
+
+D 20000 has no reading at kfreeze 23. Its registered large-D forecast bar is the same 1e-15 as at D 10000 and 32000; the bar above is on the noise. Time: about 6 h.
