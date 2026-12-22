@@ -11,3 +11,6 @@ States: I1098-mac-a/ladder_records/D<D>/ and the folders its README names; `lad2
 - `g_D250*.jsonl`, `g_D1000.jsonl`: the tests at D 250 and 1000 (another bracket, the double-double LU, the cutoff on the
   frozen harmonics, more Taylor orders, the exact rate 0, the control).
 - `g<k>.sh`, `g<k>*.log`: the scripts that ran the streams, and their exit codes.
+
+`mem_probe.py`, `memrun*.sh`, `memprobe*.log`: the peak memory of one determinant against ks and the thread count, measured to choose D 32000's threads.
+`g8e.log`, `g9g.log`: the outer logs of the D 10000 run and of D 32000's start.
