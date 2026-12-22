@@ -26,3 +26,5 @@ against the exact recursion), its mutations (`rest_K7_J200_*.log`, `rest_*_tau2.
 - `abs/`: #361, the tuned constants in absolute values (route3_abs.py, notes/P6_route3.md 10.13): logs, exit codes and the forecast, run on the sprite. `abs/review/`: every command and control again on arm64 macOS, and `lem.py`, the two lemmas' inequalities on their own. Tables: `open/`.
 
 `signed/` (2026-12-22, notes/P6_route3.md 10.14): `F.json`, `F17.json` (dumps of `route3_open.py --dump`, K = 13 and 17), the logs of `route3_signed.py` (`runall_final.log` holds every mode and control), `forecast.md`, `REPORT.md`. `review/`: a second implementation of the majorant, written from the note's formulas, at L0 = 25 and 40.
+
+`super/` (2026-12-22, notes/P6_route3.md 10.15): `forecast.md`, `REPORT.md`, the logs of `route3_super.py` (referee, tables, template, tail factors, late level, controls) and `F17.json`, the K = 17 dump it reads.

@@ -1,0 +1,10 @@
+planted rc 0 1 s :: complex_amp_sing.py planted
+planted_mut rc 1 3 s :: complex_amp_sing.py planted --mutate=exp
+map5 rc 0 24 s :: complex_amp_sing.py map /home/sprite/raw363/I363-stall-sprite/walk_arc08_path2b.jsonl 5 -1 --fa=0.7 --csv=/home/sprite/out363f/poles_check.csv
+map5_mut rc 1 25 s :: complex_amp_sing.py map /home/sprite/raw363/I363-stall-sprite/walk_arc08_path2b.jsonl 5 -1 --fa=0.7 --mutate=expo
+compare_ok rc 0 46 s :: complex_amp_sing.py compare /home/sprite/out363f/walkc_1.jsonl 0 0.7 -0.1 0.8 -0.3
+compare_cross rc 1 50 s :: complex_amp_sing.py compare /home/sprite/out363f/walkc_1.jsonl 0 0.7 -0.1 0.8 -0.3 --mutate=cross
+shift_pass rc 0 57 s :: complex_amp_sing.py shift /home/sprite/raw363/I363-r12-sprite/R12K4/sector_R12_K4_2.jsonl /home/sprite/out363f/checks/shift_tmp.csv check 0.02 156
+shift_through rc 1 66 s :: complex_amp_sing.py shift ... --mutate=through
+shift_control rc 1 65 s :: complex_amp_sing.py shift /home/sprite/raw363/I363-r12-sprite/R12K4/sector_R12_K4_2.jsonl /home/sprite/out363f/checks/shift_tmp.csv control 0.02 156 --spec=-0.25,1.0,-0.06
+shift_through rc 1 65 s :: complex_amp_sing.py shift /home/sprite/raw363/I363-r12-sprite/R12K4/sector_R12_K4_2.jsonl /home/sprite/out363f/checks/shift_tmp.csv through 0.02 156 --mutate=through

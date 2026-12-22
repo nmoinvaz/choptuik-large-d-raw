@@ -1,0 +1,13 @@
+0 | route3_super.py --referee /home/sprite/out361k/F17.json |     smallest ratio 1.0755 (ok, bar 1)
+1 | route3_super.py --referee /home/sprite/out361k/F17.json --mutate=flip_b |     worst relative defect over nu = 3..17, l < 120: 2.00e+00 (FAILS, bar 1e-60)
+1 | route3_super.py --referee /home/sprite/out361k/F17.json --mutate=drop_k2 |     smallest ratio 0.0000 (FAILS, bar 1)
+0 | route3_super.py --table 99 | largest per-step bound over nu = 21..99: 0.0092270 (at nu = 21) against 0.0373 (= r_max^2): ok
+1 | route3_super.py --table 99 --mutate=grow | largest per-step bound over nu = 21..99: 0.0400042 (at nu = 21) against 0.0373 (= r_max^2): FAILS
+1 | route3_super.py --table 99 --mutate=level_big | largest per-step bound over nu = 21..99: 17137311402899999947751424.0000000 (at nu = 21) against 0.0373 (= r_max^2): FAILS
+1 | route3_super.py --template 99 201 1/50 2 1.02 --mutate=q_low | worst X(0)/template over the range: 8.2476; worst shape ratio: 8.2476; FIRST FAILURE at nu = 101 (X0 ratio 1.046, shape ratio 1.0491)
+1 | route3_super.py --template 99 201 1/50 2 1.02 --mutate=grow | worst X(0)/template over the range: 2.5292e+15; worst shape ratio: 2.6338e+15; FIRST FAILURE at nu = 101 (X0 ratio 2.0408, shape ratio 2.0467)
+0 | route3_super.py --l0drift 99 25 40 60 90 150 | | 150 | 0.0092362 | 9.240550e-03 | 2.014949e-100 | 1.3308 | 0.6000 |
+0 | route3_super.py --peak /home/sprite/out361k/F17.json | | 17 | 9 | 0.0268 | 2.12e-08 | 1.38e-07 | 10 |
+0 | route3_super.py --h1scan /home/sprite/out361k/F17.json 99 25 50 100 | | 99 | 1.982e-100 | 7.214e+40 | 2.381e-63 | 3.03e+103 |  |  |
+1 | route3_super.py --h1scan /home/sprite/out361k/F17.json 41 25 --mutate=level_big | | 41 | 1.983e-41 | 1.209e+01 | 1.050e+08 | 1.15e-07 FAILS |  |  |
+0 | route3_super.py --tailconst 99 1/50 | Q = 0.0200000: C = 2.40820e-16, ||h||_1 = 13.1032, ||h||_1^50 = 7.393e+55
