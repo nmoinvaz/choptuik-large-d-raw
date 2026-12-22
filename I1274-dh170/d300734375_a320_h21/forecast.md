@@ -66,7 +66,7 @@ Revision at the gate, scored at the end against the original rows above: factor 
 
 ## Scored: the end (run 11:51:27 UTC 21 Dec to 13:44:43 UTC 22 Dec, exit 0; log times; no freeze by the zlib-ng session, `freeze_journal.log` empty)
 
-Other jobs on the cores (journal, UTC; `nice -n 10`, four processes each, other project's sessions, left alone as t5 ordered in m518): `voynich-t428` 14:40:05 to 18:07:51 on 21 Dec, `voynich-t440d` to 20:23, `voynich-t447` to 02:00 on 22 Dec, `voynich-t538` to 09:20, `voynich-t696` to 11:17 (about 51 min). The factor (17:58 on 21 Dec to 13:26 on 22 Dec) ran beside them for about 17 of its 19.5 h; the first four-fifths of the unit's cgroup CPU (363,539 s over 93,258 s) is mine, 390% of the wall. A cost per step alone is therefore known only for Newton step 1 (8,682 s).
+Other jobs on the cores (journal, UTC; `nice -n 10`, four processes each, other project's sessions, left alone as t5 ordered in m518): `voynich-t428` 14:40:05 to 18:07:51 on 21 Dec, `voynich-t440d` to 20:23, `voynich-t447` to 02:00 on 22 Dec, `voynich-t538` to 09:20, `voynich-t696` to 11:17 (about 51 min). The factor (17:58 on 21 Dec to 13:26 on 22 Dec) ran beside them for about 15.5 of its 19.5 h (from the units' start and end times). The cgroup of `i1274s320` used 363,539 s of CPU over 93,258 s of wall, 390%. A cost per step alone is therefore known only for Newton step 1 (8,682 s).
 
 | row | forecast (range) | got | score |
 |---|---|---|---|
