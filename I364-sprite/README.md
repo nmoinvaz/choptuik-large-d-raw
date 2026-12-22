@@ -25,3 +25,5 @@ Nothing here is a bound or a certificate.
 `margin/` holds B7's margin at M = 3 and 5 (proof/B3_scope.md section 11): the outputs of `n0_margin.py` and of `n0_levers.py --margin`. Its own README lists the files.
 
 `b8gain/` (2026-12-22, proof/B3_scope.md 14): `forecast.md`, `REPORT.md`, the logs of `b8_gain.py` (`check`, its eight controls, the bound-mode scans at M = 1, 3, 5, the sampled scans, ablations and weights).
+
+`b8cert/` (2026-12-22, proof/B3_scope.md 15): `forecast.md`, `REPORT.md`, the logs and records of `b8m3_ref.py`, `b8m3_cert.py` and `b8m3_h8.py`: the M = 3 certificate of B8 and (H8)(ii) in arc mode, its scans over the box and its controls. Not reviewed yet.
