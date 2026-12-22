@@ -1,0 +1,19 @@
+theta_nu = |x_{nu,0}| / |x_{nu-2,0}| (absolute, A = 1): 5: 0.0085545, 7: 0.0085607, 9: 0.0085619, 11: 0.0085622, 13: 0.0085623, 15: 0.0085624, 17: 0.0085624
+r_t = sqrt(theta) at the last nu = 0.09253 per unit of nu (the note's 0.0925)
+READING 1 (S_nu <= Lambda e^(0.736 nu) |f_nu^true|, one-step growth sigma_S = 0.5): r_max = r_t e^(0.736 - sigma_S) = 0.11716 per unit of nu,
+  per step of 2: r_max^2 = 0.01373 against theta = 0.0085624; room per step e^(2 (0.736 - sigma_S)) = 1.603
+READING 2 (ratio form (R), kappa <= 1/4 at the physical amplitude A* = 2.719237741): (r A* e^sigma)^2 <= 1/4, r_max = e^(-sigma) / (2 A*):
+  sigma = 0.0: r_max = 0.18388 per unit (top-degree, A = 1)
+  sigma = 0.1: r_max = 0.16638 per unit (top-degree, A = 1)
+  sigma = 0.736: r_max = 0.08808 per unit (top-degree, A = 1)
+  at sigma = 0.736 this is below r_t: the note defines 0.736 by the profile ratio 0.0574, which is not the top-degree one (0.0634 at A*^2 = 7.39).
+one-step constants at growth 0 (certified in 11.3, from the quoted C_TAIL and H): sup_nu (H + C_mu nu/(j0 - 1)), nu/(j0 - 1) <= 3/5:
+  mu = m: 0.10019 + 28.4492 x 0.6 = 17.17  (nu-free, so sigma_S = 0)
+  mu = 0: 0.5351 + 56.8735 x 0.6 = 34.659  (nu-free, so sigma_S = 0)
+  mu = p: 30.088 + 4.76611e6 x 0.6 = 2.8597e+06  (nu-free, so sigma_S = 0)
+  planted r = 0.15, poly nu^3: closes = False (expected True) FAIL
+  planted r = 0.12, no poly: closes = False (expected True) FAIL
+  planted r = 0.25: closes = False (expected False) ok
+  planted r = 0.5: closes = False (expected False) ok
+a polynomial factor in nu moves nothing for r < r_max: the planted nu^3 case closes; at r = r_max it is the case that decides, and there only an exact power counts.
+[0 s] FAIL

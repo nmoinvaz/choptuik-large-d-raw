@@ -1,0 +1,50 @@
+majorant test (absolute units).  State for m <= 17: the tables.  For 17 < m <= nu - 2: q_m = q_17 (r)^(m - 17) for q = phi, X, B (vs and the series follow from them).
+w_q = (the step's bound of q at nu with that state) / (q_17 r^(nu - 17)); w_vs = vs_(nu-2) / (vs_17 r^(nu - 2 - 17)); a hand bound: vs_m >= a2 vs_(m-2), a2 = 0.24998.
+r_t = 0.09253, r_max = 0.19317.  Required: every w <= 1 at every nu > 17.
+
+r = 0.09253  (r^2 = 0.00856 per step; a2 / r^2 = 29.2):
+| nu | w_phi | w_X | w_B | w_vs | largest part of the phi step |
+|---|---|---|---|---|---|
+| 19 | 4.36e+12 | 7.3e+14 | 602 | 1 | near (0.89) |
+| 21 | 3.08e+14 | 5.29e+15 | 4.83e+03 | 97.8 | near (0.92) |
+| 31 | 8.08e+23 | 1.95e+21 | 2.65e+09 | 8.75e+11 | near (0.97) |
+| 51 | 1.42e+43 | 8.91e+40 | 2e+29 | 7.01e+31 | near (0.99) |
+| 75 | 3.4e+66 | 4.62e+64 | 1.53e+53 | 5.37e+55 | near (1.00) |
+| 99 | 1.13e+90 | 2.67e+88 | 1.17e+77 | 4.11e+79 | near (1.00) |
+  first nu with a weight above 1: 19: w_phi 4.36e+12, w_X 7.3e+14, w_B 602, w_vs 1
+
+r = 0.19317  (r^2 = 0.03731 per step; a2 / r^2 = 6.7):
+| nu | w_phi | w_X | w_B | w_vs | largest part of the phi step |
+|---|---|---|---|---|---|
+| 19 | 1e+12 | 1.68e+14 | 138 | 1 | near (0.89) |
+| 21 | 1.62e+13 | 4.05e+14 | 370 | 22.4 | near (0.92) |
+| 31 | 2.71e+19 | 6.81e+16 | 9.26e+04 | 1.28e+08 | near (0.97) |
+| 51 | 1.93e+32 | 1.21e+30 | 2.72e+18 | 4.14e+21 | near (0.99) |
+| 75 | 9.84e+47 | 1.33e+46 | 4.43e+34 | 6.76e+37 | near (1.00) |
+| 99 | 6.97e+63 | 1.65e+62 | 7.23e+50 | 1.1e+54 | near (1.00) |
+  first nu with a weight above 1: 19: w_phi 1e+12, w_X 1.68e+14, w_B 138, w_vs 1
+
+r = 0.30000  (r^2 = 0.09000 per step; a2 / r^2 = 2.78):
+| nu | w_phi | w_X | w_B | w_vs | largest part of the phi step |
+|---|---|---|---|---|---|
+| 19 | 4.15e+11 | 6.95e+13 | 57.2 | 1 | near (0.89) |
+| 21 | 2.78e+12 | 1.1e+14 | 100 | 9.3 | near (0.92) |
+| 31 | 5.7e+16 | 2.99e+14 | 406 | 6.49e+05 | near (0.97) |
+| 51 | 6.09e+25 | 3.82e+23 | 8.58e+11 | 3.16e+15 | near (0.99) |
+| 75 | 8.02e+36 | 1.09e+35 | 3.61e+23 | 1.33e+27 | near (1.00) |
+| 99 | 1.47e+48 | 3.47e+46 | 1.52e+35 | 5.6e+38 | near (1.00) |
+  first nu with a weight above 1: 19: w_phi 4.15e+11, w_X 6.95e+13, w_B 57.2, w_vs 1
+
+r = 0.50000  (r^2 = 0.25000 per step; a2 / r^2 = 1):
+| nu | w_phi | w_X | w_B | w_vs | largest part of the phi step |
+|---|---|---|---|---|---|
+| 19 | 1.49e+11 | 2.5e+13 | 20.6 | 1 | near (0.89) |
+| 21 | 3.61e+11 | 3e+13 | 27.4 | 3.35 | near (0.92) |
+| 31 | 4.47e+13 | 3.12e+13 | 42.4 | 1.41e+03 | near (0.97) |
+| 51 | 1.75e+18 | 1.1e+16 | 2.47e+04 | 2.51e+08 | near (0.99) |
+| 75 | 1.09e+24 | 1.48e+22 | 4.9e+10 | 5.01e+14 | near (1.00) |
+| 99 | 9.43e+29 | 2.23e+28 | 9.78e+16 | 1e+21 | near (1.00) |
+  first nu with a weight above 1: 19: w_phi 1.49e+11, w_X 2.5e+13, w_B 20.6, w_vs 1
+
+B8s alone: vs_m >= a2 vs_(m-2) with a2 = 0.24998 for every m, so w_vs >= (a2 / r^2)^((m - m0)/2) vs the majorant: above 1 for every r < sqrt(a2) = 0.5000, which includes r_max = 0.1932.
+[5 s] PASS

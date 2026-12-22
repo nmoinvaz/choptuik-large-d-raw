@@ -23,3 +23,4 @@ against the exact recursion), its mutations (`rest_K7_J200_*.log`, `rest_*_tau2.
 `open/` holds the two parts of (H2') that no bound covered (notes/P6_route3.md section 10.12): the tables of the K = 13, J = 800 and K = 17, J = 300 expansions with
 75-digit strings (`tables_*.json`, written by `route3_open.py --dump`), the logs of `route3_open.py` on them with every mutation, the forecast written before the runs, and in
 `review/` the coordinator's reruns on the Mac.
+- `abs/`: #361, the tuned constants in absolute values (route3_abs.py, notes/P6_route3.md 10.13): logs, exit codes and the forecast, run on the sprite. `abs/review/`: every command and control again on arm64 macOS, and `lem.py`, the two lemmas' inequalities on their own. Tables: `open/`.

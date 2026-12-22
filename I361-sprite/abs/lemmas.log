@@ -1,0 +1,29 @@
+directions at small numbers (A = 1; every row: exact <= bound)
+  nu = 3, k = 2: |E_k| = 3.2704e-02 <= Ebar_k = 3.2704e-02 ok;  |g_1| = 1.2500e-01 <= gt_k = 1.2500e-01 ok
+  nu = 3, m = 3: |q_m| = 3.2704e-02 <= Ebar_2 = 3.2704e-02 ok
+  nu = 5, k = 2: |E_k| = 3.2704e-02 <= Ebar_k = 3.2704e-02 ok;  |g_1| = 1.2500e-01 <= gt_k = 1.2500e-01 ok
+  nu = 5, k = 4: |E_k| = 5.6982e-04 <= Ebar_k = 8.1524e-04 ok;  |g_1| = 2.1439e-03 <= gt_k = 2.1439e-03 ok
+  nu = 5, m = 3: |q_m| = 3.2704e-02 <= Ebar_2 = 3.2704e-02 ok
+  nu = 5, m = 5: |q_m| = 6.3609e-04 <= Ebar_4 = 8.1524e-04 ok
+  nu = 7, k = 2: |E_k| = 3.2704e-02 <= Ebar_k = 3.2704e-02 ok;  |g_1| = 1.2500e-01 <= gt_k = 1.2500e-01 ok
+  nu = 7, k = 4: |E_k| = 5.6982e-04 <= Ebar_k = 8.1524e-04 ok;  |g_1| = 2.1439e-03 <= gt_k = 2.1439e-03 ok
+  nu = 7, k = 6: |E_k| = 8.8092e-06 <= Ebar_k = 1.7403e-05 ok;  |g_1| = 2.7529e-05 <= gt_k = 2.7533e-05 ok
+  nu = 7, m = 3: |q_m| = 3.2704e-02 <= Ebar_2 = 3.2704e-02 ok
+  nu = 7, m = 5: |q_m| = 6.3609e-04 <= Ebar_4 = 8.1524e-04 ok
+  nu = 7, m = 7: |q_m| = 1.0763e-05 <= Ebar_6 = 1.7403e-05 ok
+  Ebar_2 = 0.03270423; 1/(8 w) = 0.03270423 ok;  gt_2 = 0.125000 = 1/8 ok
+  (l+1)(l+2)|a^m_l/a^1_l - 1|/(l-1) / (w (m-1)) >= 1: smallest value over m = 3..99, l >= 2: 1.000000 ok
+  nu = 7: Ebar_2 D(5) = 0.7164 >= (nu - 3)/8 = 0.5000 ok
+  nu = 11: Ebar_2 D(9) = 1.3028 >= (nu - 3)/8 = 1.0000 ok
+  nu = 13: Ebar_2 D(11) = 1.5886 >= (nu - 3)/8 = 1.2500 ok
+  nu = 15: Ebar_2 D(13) = 1.8722 >= (nu - 3)/8 = 1.5000 ok
+  nu = 21: Ebar_2 D(19) = 2.7154 >= (nu - 3)/8 = 2.2500 ok
+  nu = 51: Ebar_2 D(49) = 6.8893 >= (nu - 3)/8 = 6.0000 ok
+  nu = 99: Ebar_2 D(97) = 13.5450 >= (nu - 3)/8 = 12.0000 ok
+  a2 = gamma_2/r_1 + G_2 B_b = 0.249982 (1/4 = 0.25)
+  B_nu / B_(nu-2) of the recursion divided by (nu - 3)/8, smallest over nu = 7 .. 99: 2.2088 ok   (the loop gain; > 1 means the bound grows faster)
+  nu = 15: w(nu) = rho_2 |c_1| / (8 r_0 r_1) = 2.648e-06, lower bound w vs_3 a2^((nu-5)/2) = 5.336e-09 <= phi bound (conditional run) = 3.453e-06 ok
+  nu = 21: w(nu) = rho_2 |c_1| / (8 r_0 r_1) = 9.659e-07, lower bound w vs_3 a2^((nu-5)/2) = 3.041e-11 <= phi bound (conditional run) = 7.113e-07 ok
+  nu = 51: w(nu) = rho_2 |c_1| / (8 r_0 r_1) = 6.749e-08, lower bound w vs_3 a2^((nu-5)/2) = 1.977e-21 <= phi bound (conditional run) = 3.105e-09 ok
+  nu = 99: w(nu) = rho_2 |c_1| / (8 r_0 r_1) = 9.228e-09, lower bound w vs_3 a2^((nu-5)/2) = 9.586e-37 <= phi bound (conditional run) = 5.912e-12 ok
+[3 s] PASS
