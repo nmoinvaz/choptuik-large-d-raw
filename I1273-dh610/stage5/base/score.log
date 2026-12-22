@@ -1,0 +1,25 @@
+96 usable rows on D 3.00696875-3.1: 62 stretched, 34 uniform
+
+frozen predictions (fits of 2026-12-17, M >= 384) of the 60 walk rows D 3.00696875-3.00881250; miss = prediction - row
+  S1  P   66.10  miss +1.55e-03 at the lowest D, +1.13e-03 at the highest (its noise std 1.1e-05)
+  S2  P   20.61  miss +7.27e-04 at the lowest D, +4.65e-04 at the highest (its noise std 2.5e-05)
+  LG  P   58.98  miss +1.38e-03 at the lowest D, +9.83e-04 at the highest (its noise std 1.1e-05)
+  PW  P  123.07  miss +3.23e-03 at the lowest D, +2.38e-03 at the highest (its noise std 1.6e-05)
+  PW1 P    4.67  miss +2.17e-04 at the lowest D, +1.26e-04 at the highest (its noise std 3.6e-05)
+  LS  P  132.57  miss +3.55e-03 at the lowest D, +2.69e-03 at the highest (its noise std 1.7e-05)
+  S1B P    4.76  miss -2.66e-04 at the lowest D, -1.61e-04 at the highest (its noise std 4.7e-05)
+
+rule on the usable rows: pick S1B
+  form  Q      Q(.05) Q(.03) Z      H       h per cut                S        y(3.005) over windows      c, a, b, p
+  S1    22.52  13.33   5.49  -3.67   58.44    69.06   57.22   46.93   127.28  0.165320 0.165647 0.166167  0.16801 -0.1551 nan nan  inadmissible
+  S2     5.50   1.97   1.00  -3.20   15.58    21.30   14.57    7.92    17.34  0.164961 0.165059 0.165264  0.16520 0.0422 -0.5184 nan  inadmissible
+  LG    19.54  13.01   5.53  -3.67   49.52    60.96   48.00   36.57   116.54  0.165332 0.165661 0.166116  0.17116 -0.1561 nan nan  inadmissible
+  PW    41.03  19.25   6.78  -3.67  116.36   132.65  116.23   97.54   205.02  0.165431 0.165926 0.166953  0.15596 nan nan 0.48714  inadmissible
+  PW1    1.44   0.46   0.29  -3.20    4.14     5.62    4.01    1.91     3.60  0.164785 0.164809 0.164875  0.18284 -0.3138 nan 0.51529  inadmissible
+  LS    47.03  19.73   6.70  -3.67  135.08   145.64  135.32  123.34   208.45  0.165403 0.165875 0.166903  0.17310 -0.0955 nan nan  inadmissible
+  S1B    0.74   0.49   0.20  -3.17    1.92     2.97    1.26    0.83     2.96  0.164649 0.164595 0.164557  0.17349 -0.2378 nan nan beta0 -4.251e-04  pick
+wrote /home/nathan/Source/out-1302b/base/forms_base.csv
+
+real	0m3.942s
+user	0m1.503s
+sys	0m0.085s

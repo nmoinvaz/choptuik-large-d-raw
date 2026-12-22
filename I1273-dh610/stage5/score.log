@@ -1,0 +1,21 @@
+120 usable rows on D 3.00621875-3.1: 86 stretched, 34 uniform
+
+frozen predictions (fits of 2026-12-17, M >= 384) of the 84 walk rows D 3.00621875-3.00881250; miss = prediction - row
+  S1  P   71.14  miss +1.76e-03 at the lowest D, +1.13e-03 at the highest (its noise std 1.1e-05)
+  S2  P   22.45  miss +8.71e-04 at the lowest D, +4.65e-04 at the highest (its noise std 2.7e-05)
+  LG  P   64.03  miss +1.59e-03 at the lowest D, +9.83e-04 at the highest (its noise std 1.1e-05)
+  PW  P  130.73  miss +3.67e-03 at the lowest D, +2.38e-03 at the highest (its noise std 1.7e-05)
+  PW1 P    5.10  miss +2.67e-04 at the lowest D, +1.26e-04 at the highest (its noise std 3.9e-05)
+  LS  P  139.85  miss +3.99e-03 at the lowest D, +2.69e-03 at the highest (its noise std 1.8e-05)
+  S1B P    5.04  miss -3.35e-04 at the lowest D, -1.61e-04 at the highest (its noise std 5.4e-05)
+
+rule on the usable rows: no pick (unstable S1B)
+  form  Q      Q(.05) Q(.03) Z      H       h per cut                S        y(3.005) over windows      c, a, b, p
+  S1    24.42  14.33   6.50  -3.67   64.06    73.60   63.96   52.93   152.73  0.165238 0.165517 0.165993  0.16776 -0.1488 nan nan  inadmissible
+  S2     6.01   2.49   1.48  -3.22   16.94    22.79   16.21    8.83    21.76  0.164908 0.165006 0.165181  0.16501 0.0534 -0.5440 nan  inadmissible
+  LG    21.58  14.08   6.57  -3.67   54.84    65.56   54.34   42.09   142.19  0.165247 0.165530 0.165957  0.17081 -0.1504 nan nan  inadmissible
+  PW    42.81  20.11   7.84  -3.67  125.52   139.55  127.67  107.19   233.77  0.165318 0.165723 0.166586  0.15644 nan nan 0.48814  inadmissible
+  PW1    1.58   0.61   0.40  -3.20    4.43     5.94    4.38    2.10     4.98  0.164764 0.164791 0.164847  0.18304 -0.3156 nan 0.51550  inadmissible
+  LS    48.24  20.46   7.70  -3.67  144.38   152.10  147.11  133.27   233.60  0.165297 0.165682 0.166529  0.17222 -0.0882 nan nan  inadmissible
+  S1B    0.91   0.63   0.27  -3.20    2.08     3.17    1.43    0.91     4.26  0.164666 0.164617 0.164583  0.17343 -0.2371 nan nan beta0 -4.201e-04  unstable
+wrote /home/nathan/Source/choptuik-1302b/solver/../hp/data/beta_forms_resolved_lowD.csv
