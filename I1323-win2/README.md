@@ -14,3 +14,5 @@ States: I1098-mac-a/ladder_records/D<D>/ and the folders its README names; `lad2
 
 `mem_probe.py`, `memrun*.sh`, `memprobe*.log`: the peak memory of one determinant against ks and the thread count, measured to choose D 32000's threads.
 `g8e.log`, `g9g.log`: the outer logs of the D 10000 run and of D 32000's start.
+- `forecast_3214.md`, `r3214.sh`, `r3214_kf19.*`: the reading at D 3214 again at kfreeze 19 (R1, confirmed).
+- `forecast_kf19.md`: the forecast for D 4000, 4628, 10000 and 32000 at kfreeze 19, written before those runs.
