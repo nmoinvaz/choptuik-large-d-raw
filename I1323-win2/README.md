@@ -1,0 +1,13 @@
+# I1323-win2: the growth rate lambda = 1/gamma at large D from form S's stored states (#1323)
+
+Machine: desktop-pc (Windows, 20 cores), from 2026-12-21 22:42 UTC; three streams at 10, 5 and 5 threads.
+Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1323
+Code: hp/form_s_gamma.py with hp's kernel built from the branch wip/form-s-rate (9c3ba128 to af88a16f).
+States: I1098-mac-a/ladder_records/D<D>/ and the folders its README names; `lad23/HASHES` has each file's hash.
+
+- `g_D250_kf23.jsonl`, `g_D1000_kf23.jsonl`, `g_ladA.jsonl` to `g_ladF.jsonl`: the readings, one line a D, harmonics above 23
+  frozen, quad-double LU. hp/export_gamma_form_s.py reads these.
+- `g_check*.log`, `gcheck.*`: form S against form A at D 30.0688, and the control that must fail.
+- `g_D250*.jsonl`, `g_D1000.jsonl`: the tests at D 250 and 1000 (another bracket, the double-double LU, the cutoff on the
+  frozen harmonics, more Taylor orders, the exact rate 0, the control).
+- `g<k>.sh`, `g<k>*.log`: the scripts that ran the streams, and their exit codes.
