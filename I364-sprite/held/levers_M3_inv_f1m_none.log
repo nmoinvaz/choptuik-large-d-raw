@@ -1,0 +1,24 @@
+Lever estimates for Theorem B(3)'s ln n0 (double precision; numerical evidence and conjecture, not bounds)
+  f1 = certified x_Phi sum / actual at u* = 0.0081 (M = 1) = 8.073e+04 / 166.1 = 486.2 (ln f1 = 6.19)
+  M = 3: mu+ = 2.237009, ||V|| = 1.3991, ||V^-1|| = 1.6602 (inner files); held at M = 1: ||l~|| = 3.0556e-06, J_D, J(X), box h (--margin: replaced, below); r(u*) stands in for eps_L, and 1/(1 - ||R||) is the actual ||(I + R)^-1||_inf of R = V R~ V^-1 (inv)
+  control (M = 1: u* = 0.0081, f = f1, ||R|| = 0.649, h = 1e-9): degree 89.632, Krawczyk 88.864; reproduction 89.632, 88.864: PASS
+  B8: closes to rho_max = 0.01013, fails at 0.01083; s_* = 0.3135 -14.81 rho, zero at rho = 0.0212; arc mode (gamma0 = 0.3): ln n >= 11.63 (desk)
+  --margin=/home/sprite/raw364g/I364-sprite/margin/margin_M3.json box svd_1e-09 (calibrated to the certified M = 1): ||l~|| = 3.0556e-06, min over dX of |J_D| = 1.8935e-10 at h = 1e-09; degree test only (no Krawczyk in R^4); the (b) and (c) columns are not printed
+  lever (a), term by term at f = 1 (f = f1 adds ln f1 = 6.22 to ln(x_Phi sum)); h = 1e-9
+   Z_b      1/(2u*)  (1-mu+)ln u*  ln||V^-1||  ln x_Phi   B7 margin | degree  Krawczyk | ln n0 (a)  f = f1
+  0.0081    61.728        5.957       0.507     6.274      10.723 |   85.19    85.19 |   85.19    91.41
+  0.0101    49.505        5.684       0.507     6.222      10.793 |   72.71    72.71 |   72.71    78.93
+  0.0111    45.045        5.568       0.507     6.198      10.799 |   68.12    68.12 |   68.12    74.34
+  0.012     41.667        5.471       0.507     6.178      10.815 |   64.64    64.64 |   64.64    70.86
+  0.0125    40.000        5.421       0.507     6.167      10.824 |   62.92    62.92 |   62.92    69.14
+  0.02      25.000        4.839       0.507     6.021      10.945 |   47.31    47.31 |   47.31    53.53
+  0.025     20.000        4.563       0.507     6.733      11.023 |   42.83    42.83 |   42.83    49.04
+  0.0275    18.182        4.445       0.507     8.473      11.078 |   42.69    42.69 |   42.69    48.90
+  0.03      16.667        4.338       0.507    10.151      11.119 |   42.78    42.78 |   42.78    49.00
+  0.035     14.286        4.147       0.507    12.867      11.131 |   42.94    42.94 |   42.94    49.16
+  0.04      12.500        3.982       0.507    14.949      11.161 |   43.10    43.10 |   43.10    49.32
+  best over Z_b, f1 = 501.8 (ln f1 = 6.22): f = 1: 42.69 at Z_b = 0.0275; f = f1: 48.90 at Z_b = 0.0275
+  B8's s_* between stored rows: slopes -14.40, -14.62, -14.87, -15.17
+  finite D: D = 5e4: ln n = ln(D - 2) = 10.82   (README: full solves to D = 5x10^4 (far points; numerical evidence))
+  finite D: D = 4000: ln n = ln(D - 2) = 8.29   (README: the double-double ladder D 250-4000 (numerical evidence))
+  finite D: D = 73: ln n = ln(D - 2) = 4.26   (README: double-double solves D 3.02-73 (numerical evidence))

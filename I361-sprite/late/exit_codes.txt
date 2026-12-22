@@ -1,0 +1,19 @@
+lemmas: exit 0 : route3_late.py --lemmas
+lemmas_c1small: exit 1 : route3_late.py --lemmas --mutate=c1small
+lemmas_c2small: exit 1 : route3_late.py --lemmas --mutate=c2small
+planted: exit 0 : route3_late.py --planted
+planted_qsmall: exit 1 : route3_late.py --planted --mutate=qsmall
+planted_lplant: exit 1 : route3_late.py --planted --mutate=lplant
+check13: exit 0 : route3_late.py --check /home/sprite/out361f/tables_K13_J800.json
+check11: exit 0 : route3_late.py --check /home/sprite/out361f/tables_K11_J800.json
+check13_Esmall: exit 1 : route3_late.py --check /home/sprite/out361f/tables_K13_J800.json --mutate=Esmall
+check13_qsmall: exit 1 : route3_late.py --check /home/sprite/out361f/tables_K13_J800.json --mutate=qsmall
+check13_phase: exit 1 : route3_late.py --check /home/sprite/out361f/tables_K13_J800.json --mutate=phase
+check13_P2: exit 1 : route3_late.py --check /home/sprite/out361f/tables_K13_J800.json --mutate=P2
+check13_lplant: exit 1 : route3_late.py --check /home/sprite/out361f/tables_K13_J800.json --mutate=lplant
+check13_Asmall: exit 1 : route3_late.py --check /home/sprite/out361f/tables_K13_J800.json --mutate=Asmall
+check13_c1small: exit 0 : route3_late.py --check /home/sprite/out361f/tables_K13_J800.json --mutate=c1small
+check13_c2small: exit 0 : route3_late.py --check /home/sprite/out361f/tables_K13_J800.json --mutate=c2small
+verdict13: exit 0 : route3_late.py --verdict /home/sprite/out361f/tables_K13_J800.json
+verdict11: exit 0 : route3_late.py --verdict /home/sprite/out361f/tables_K11_J800.json
+verdict13_Wsmall: exit 1 : route3_late.py --verdict /home/sprite/out361f/tables_K13_J800.json --mutate=Wsmall

@@ -1,0 +1,14 @@
+check --M=1  exit 0
+check --M=1 --mutate=lead_sign exit 1
+check --M=1 --mutate=d0_scale exit 1
+check --M=1 --mutate=h_scale exit 1
+check --M=1 --mutate=h_cert exit 1
+check --M=1 --mutate=no_forcing exit 1
+check --M=1 --mutate=jac4 exit 1
+check --M=1 --mutate=jac exit 1
+floor --M=1 --mutate=rcert_scale exit 1
+floor --M=1 exit 0
+arch --M=1 --mutate=arch_slack exit 1
+arch --M=1 exit 0
+check --M=3 exit 0
+check --M=5 exit 0

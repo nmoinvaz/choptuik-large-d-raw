@@ -1,0 +1,11 @@
+C+ for n <= 3000 (5 s): sup C0 = 4.86600 against tau = 6.26071; sup C1 = 2.21247 against c1 = 1.03259; sup (n+1) C2 = 3.68745 against c2 = 5.19553
+  C0 <= tau: 0 violations
+  C1 <= c1: 98 violations
+  (n+1) C2 <= c2: 0 violations
+  small numbers (direction: exact <= bound):
+    n = 2: C0 = 3.2680 <= tau = 6.2607; C1 = 1.9673 <= 1 + 1/(n+1) + t1/2 = 3.4637; (n+1) C2 = 2.9510 <= 2 + t1 (n+1)/(2n) = 5.1955
+    n = 3: C0 = 4.2839 <= tau = 6.2607; C1 = 2.2016 <= 1 + 1/(n+1) + t1/2 = 3.3804; (n+1) C2 = 3.5226 <= 2 + t1 (n+1)/(2n) = 4.8405
+    n = 10: C0 = 3.4797 <= tau = 6.2607; C1 = 1.4744 <= 1 + 1/(n+1) + t1/2 = 3.2213; (n+1) C2 = 2.7031 <= 2 + t1 (n+1)/(2n) = 4.3434
+  the proof's interior bounds, 2 <= n < 400: 0 violations
+  N_01(i) = 2 N_00(i) / i, 2 <= i <= 300: worst |difference| = 7.50e-38
+FAIL

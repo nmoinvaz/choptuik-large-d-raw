@@ -1,0 +1,21 @@
+planted checks at M = 1   [MUTATION no_forcing]
+  lead: phi_1(+1) vs b5_data.log: 4.463e-06 (bar 1e-05): PASS
+  lead: delta_C vs b5_data.log: 2.583e-06 (bar 1e-05): PASS
+  lead: delta_vt = 2 delta_C vs b5_data.log: 2.583e-06 (bar 1e-05): PASS
+  d0 = |c_5(0)|_1 = 1.2269e+05 (certified bound 3.586e+06)
+  h (V, S, c) = 5.2461e+04, 1.7667e+05, 2.3547e+04; certified 2.4146e+06, 6.2704e+06, 1.6656e+05
+  dPhiR = L = 45.0: 1.978e-06, L = 50.0: 9.847e-08
+  d0: |c_5(0)|_1 within [3.6e2, 3.586e6]: PASS
+  h_V in [h_cert/1e4, h_cert]: PASS
+  h_S in [h_cert/1e4, h_cert]: PASS
+  h_c in [h_cert/1e4, h_cert]: PASS
+  dPhiR(L = 45) <= cert 103.5 (the gap 5.2e+07 is reported, not barred): PASS
+  dPhiR(L = 50) <= cert 38.1 (the gap 3.9e+08 is reported, not barred): PASS
+  top-degree moduli vs series_arb, worst relative (bar 1e-6): 0.000e+00 (bar 1e-06): PASS
+  f1 planted at Z = 0.0085: sampled Perron root 0.9371; sampled forcing R_phi 43.217, R_C 3.331, T_F 3.892 (certified 91.6, 3.43, 4.15)
+    forcing  sampled x_Phi 0 vs certified 1.537e+04: ratio 0.0 (bar 1/10 to 1.01): FAIL
+    unit_P   sampled x_Phi 1345 vs certified 2133: ratio 0.631 (bar 1/10 to 1.01): PASS
+    unit_F   sampled x_Phi 9.685 vs certified 23.65: ratio 0.41 (bar 1/10 to 1.01): PASS
+    unit_C   sampled x_Phi 3801 vs certified 6921: ratio 0.549 (bar 1/10 to 1.01): PASS
+    unit_v   sampled x_Phi 16.93 vs certified 39.9: ratio 0.424 (bar 1/10 to 1.01): PASS
+MUTATION no_forcing: the check must FAIL: caught

@@ -1,0 +1,15 @@
+planted checks at M = 1   [MUTATION d0_scale]
+  lead: phi_1(+1) vs b5_data.log: 4.463e-06 (bar 1e-05): PASS
+  lead: delta_C vs b5_data.log: 2.583e-06 (bar 1e-05): PASS
+  lead: delta_vt = 2 delta_C vs b5_data.log: 2.583e-06 (bar 1e-05): PASS
+  d0 = |c_5(0)|_1 = 1.2269e+12 (certified bound 3.586e+06)
+  h (V, S, c) = 5.2461e+04, 1.7667e+05, 2.3547e+04; certified 2.4146e+06, 6.2704e+06, 1.6656e+05
+  dPhiR = L = 45.0: 19.78, L = 50.0: 0.9847
+  d0: |c_5(0)|_1 within [3.6e2, 3.586e6]: FAIL
+  h_V in [h_cert/1e4, h_cert]: PASS
+  h_S in [h_cert/1e4, h_cert]: PASS
+  h_c in [h_cert/1e4, h_cert]: PASS
+  dPhiR(L = 45) <= cert 103.5 (the gap 5.2 is reported, not barred): PASS
+  dPhiR(L = 50) <= cert 38.1 (the gap 39 is reported, not barred): PASS
+  top-degree moduli vs series_arb, worst relative (bar 1e-6): 0.000e+00 (bar 1e-06): PASS
+MUTATION d0_scale: the check must FAIL: caught

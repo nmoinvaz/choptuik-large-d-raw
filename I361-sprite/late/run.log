@@ -1,0 +1,52 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+In the late unit (over ν X̄^late_{ν−2}), (H2′) does not follow with C₂ ≤ c·e^{0.736ν}, and no repair of B9 can make it follow. The true sums already grow faster than 4.36 per step there: 16–21 for the rest part and 9–24 for the whole increment at ν = 7 to 13.
+
+The cause is the early range 2ν ≤ j ≲ 5ν², where the weight |ρ_j| sits above its limit. The factor ρ̄_ν/|ρ_{∞,ν−2}| grows 25.4 per step of 2 in ν. I computed it exactly to ν = 99, and its limit formula is proved. The input's own amplitude at j₀ over its late value grows about 15 per step, measured.
+
+Per-step factors at ν = 7, 9, 11 (K = 13 tables, J = 800):
+
+| bound | late unit (task) | local unit | peak unit |
+|---|---|---|---|
+| B9 of §10.10 | 577, 671, 727 | 68, 63, 62 | 0.012 |
+| R1, \|ρ_{j+1}\| kept | 395, 512, 589 | 46, 48, 51 | 0.009 |
+| R1+R2, two-part envelope | 178, 192, 210 | 21, 18, 18 | 0.0035 |
+| R2 with the first 16 coefficients exact | 27, 29, 26 | 3.2, 2.8, 2.3 | 0.0005 |
+| R3 phases as stated | 180, 157, 138 | 21, 15, 12 | 0.0025 |
+| true rest | 16, 17, 16 | 1.9, 1.6, 1.4 | 0.0003 |
+
+The three repairs, item by item:
+- **Weight:** keeping |ρ_{j+1}| gains only a polynomial factor. Lemma W1 (hand proof, checked to ν = 99) gives Σ_{j≥j₀}|ρ_{j+1}|/j² ≤ 1.36·ρ̄/(ν²−1), a gain of 2.7/ν. The sum is dominated by the first j ≥ j₀, where the weight is still ρ̄.
+- **Envelope:** the pure two-part form is looser than the old one-part envelope, because (l+1)|u_m−q_m| has a bump at l = 3 to 9. Keeping the first 16 coefficients exact recovers 14–22 per step, and the lapse bound is then within 1.6 of the table.
+- **Phases:** the task's premise for item 4 does not match the tables. The leading part of the lapse at large i is x_{a,0}q_b + q_ax_{b,0}, not q_aq_b, because |x_{m,0}| is only 0.26 to 0.02 of |q_m|. With the correct leading part, phases add nothing, so 0.5 of the ×4.6 does not come back through them.
+
+In the local unit (the input's amplitude at the same j) the exact-early-coefficient bound passes at ν = 7 to 13. In the peak unit (§10.4's X̄ at l = 0), B9 of §10.10 alone already passes. Both units are my reading of what route 3's induction uses. That reading is not proved.
+
+That passing statement is conditional on:
+- §10.10.4's list.
+- The two-part tail for l > 800.
+- Unmeasured E_m for m ≥ 13.
+- Weighted-sum sups over j > 800 that I did not certify.
+
+It also covers only the rest part: the i = 1 near-end and de-mixing j⁻² terms, and the head for tuned inputs, stay open.
+
+All stage bounds cover the exact tables at ν = 3 to 13, j ≤ 800, with no violation. Eight mutations and the planted violations exit 1; two mutations exit 0 under `--check` by design (the closed form has slack), and fire in `--lemmas`. All five required lints exit 0.
+
+Changes outside the two named files:
+- `check_la_sites.py`: one whole-file exemption for `route3_late.py`, which uses float64 majorants.
+- `SOFTWARE.md`: regenerated folder count.
+- `notes/P6_route3.md` §10.10.5: two in-place corrections. The unit labelled "(H2′)" was §10.8's, not §10.4's. And "removes this" holds only at j = J.
+
+Two rules changed after a first look at the tables, and I marked both in the docstring. The q-amplitude test first compared u_m(J) with q_m, which carries a 1/l term. It then used a two-point extrapolation that left a 1/l² residual. It is now a three-point fit with the same 1e-4 bar.
+
+Not done: the weighted-sum sups for j > 800, a closed form for the exact-early-coefficient envelope, ν > 13, J = 1600, and `check_numbers.py --selftest` (no hpkernel here). The raw dumps and logs are in `~/out361f` and are not in the raw-data repository (no clone or credentials); t5 needs to copy them to `I361f-sprite/`.
+
+`REPORT.md` has the commit list, every command with its exit code, the findings row and the proposed issue comment. The branch is `wip/i361-late` (11 commits of mine, patches in `~/out361f/patches/`).
+
+Files are in `~/out361f`:
+- `REPORT.md`
+- `forecast.md`
+
+That notification is only the wait-loop I used to watch `exit_codes.txt`, stopped at its time limit. The loop waited for 20 lines, but the file only ever gets 19. All the runs it was waiting on had already finished, and I read their exit codes from the file directly. No other work was running, so nothing needs restarting.
+
+The report and the branch are unchanged.
+exit 0

@@ -1,0 +1,27 @@
+[2 s] tables loaded; recursion of 10.10.1 against the dump: g 1.97e-44, s 7.36e-45 (relative, worst)
+[5 s] majorants built
+[5 s] nu = 3: rest, increments and Sbar
+[6 s] nu = 5: rest, increments and Sbar
+[6 s] nu = 7: rest, increments and Sbar
+[7 s] nu = 9: rest, increments and Sbar
+[8 s] nu = 11: rest, increments and Sbar
+
+Rule 1b: 10.10.1's recursions from the x tables against the dump's g and s: worst relative difference g 1.97e-44, s 7.36e-45  ok
+
+Rule 2: the late amplitude q_m (exact, from P and e^P) against the Richardson extrapolation of u_m (l = 400, 800), and E_m
+| m | |q_m| | Richardson rel. error | E_m, L1 = 0 (bump) | converged | E_m, L1 = 16 (late) | converged |
+|---|---|---|---|---|---|---|
+| 3 | 0.032704 | 3.51e-05 | 0.4185 | 1.000 | 0.08653 | 1.000 |
+| 5 | 0.00063609 | 2.12e-05 | 0.06314 | 1.000 | 0.004965 | 1.000 |
+| 7 | 1.0763e-05 | 1.84e-04 FAILS | 0.006355 | 1.000 | 0.0001685 | 0.997 |
+| 9 | 1.6748e-07 | 6.71e-04 FAILS | 0.0005454 | 1.000 | 4.244e-06 | 0.993 |
+Traceback (most recent call last):
+  File "/home/sprite/w361f/solver/proof/route3_late.py", line 782, in <module>
+    good = main()
+  File "/home/sprite/w361f/solver/proof/route3_late.py", line 770, in main
+    return run_check(args[0])
+  File "/home/sprite/w361f/solver/proof/route3_late.py", line 618, in run_check
+    print(f"| {m} | {abs(R['q'][m]):.5g} | {R['q_rich'][m]:.2e}{'' if good else ' FAILS'} | {e0.E[m]:.4g} | {e0.Econv[m]:.3f} | {e1.E[m]:.4g} | {e1.Econv[m]:.3f} |")
+                                                                                             ~~~~^^^
+KeyError: 11
+nice -n 10 ~/venv/bin/python route3_late.py --check   7.74s user 0.10s system 93% cpu 8.417 total

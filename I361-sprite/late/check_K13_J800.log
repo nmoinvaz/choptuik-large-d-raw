@@ -1,0 +1,46 @@
+[1 s] tables loaded; recursion of 10.10.1 against the dump: g 3.82e-44, s 1.03e-44 (relative, worst)
+[7 s] majorants built
+[7 s] nu = 3: rest, increments and Sbar
+[7 s] nu = 5: rest, increments and Sbar
+[8 s] nu = 7: rest, increments and Sbar
+[9 s] nu = 9: rest, increments and Sbar
+[10 s] nu = 11: rest, increments and Sbar
+[11 s] nu = 13: rest, increments and Sbar
+
+Rule 1b: 10.10.1's recursions from the x tables against the dump's g and s: worst relative difference g 3.82e-44, s 1.03e-44  ok
+
+Rule 2: the late amplitude q_m (exact, from P and e^P) against the 3-point extrapolation of u_m (l = 200, 400, 800), and E_m
+| m | |q_m| | extrapolation rel. error | E_m, L1 = 0 (bump) | converged | E_m, L1 = 16 (late) | converged |
+|---|---|---|---|---|---|---|
+| 3 | 0.032704 | 2.12e-07 | 0.4185 | 1.000 | 0.08653 | 1.000 |
+| 5 | 0.00063609 | 2.81e-06 | 0.06314 | 1.000 | 0.004965 | 1.000 |
+| 7 | 1.0763e-05 | 6.69e-06 | 0.006355 | 1.000 | 0.0001685 | 0.997 |
+| 9 | 1.6748e-07 | 7.89e-06 | 0.0005454 | 1.000 | 4.244e-06 | 0.993 |
+| 11 | 2.4611e-09 | 3.75e-05 | 4.214e-05 | 1.000 | 8.957e-08 | 0.988 |
+
+Rule 1: the stages against the tables (worst actual / bound, with the place; no violation means <= 1)
+| stage | |u|/xi, all m, l | |g_i|/(ghat t_{i-1}), k, i | |s_{m,l}|/(shat t_l), m, l | |rest_j|/(|rho_{j+1}| Sbar_j), nu, j0 <= j < 800 |
+|---|---|---|---|---|
+| L1x | 1 (m=5, l=4) | 1 (k=2, i=1) | 0.3508 (m=3, l=3) | 0.6777 (nu=3, j=799) |
+| L2 | 1 (m=1, l=0) | 1 (k=2, i=1) | 0.9703 (m=3, l=800) | 0.6777 (nu=3, j=799) |
+| L2e | 1 (m=9, l=0) | 1 (k=4, i=1) | 0.9825 (m=3, l=800) | 0.7168 (nu=5, j=799) |
+| L3 | 1 (m=1, l=0) | 1 (k=2, i=6) | 0.9703 (m=3, l=800) | 0.679 (nu=3, j=799) |
+| L3e | 1 (m=9, l=0) | 1 (k=8, i=1) | 0.9825 (m=3, l=800) | 0.6777 (nu=3, j=799) |
+| L3m | 1 (m=9, l=0) | 1 (k=8, i=1) | 0.9825 (m=3, l=800) | 0.7271 (nu=5, j=799) |
+
+B8+ (closed form, all i), the pure two-part envelope: |g_1| <= gamma_k and |g_i| i / t_{i-1} <= A_k + B_k / i
+| k | gamma_k | A_k | B_k | worst |g_1| / gamma_k | worst |g_i| i / ((A_k + B_k/i) t_{i-1}) (at i) |
+|---|---|---|---|---|---|
+| 2 | 0.125 | 0.78259 | 2.9412e-84 | 1 | 0.5684 (4) |
+| 4 | 0.11281 | 0.80628 | 1.1568e-42 | 0.01901 | 0.1218 (5) |
+| 6 | 0.041395 | 0.61333 | 0.11375 | 0.000665 | 0.02232 (6) |
+| 8 | 0.008786 | 0.54803 | 0.12821 | 3.576e-05 | 0.002728 (7) |
+| 10 | 0.0013629 | 0.50341 | 0.13109 | 2.467e-06 | 0.0002651 (8) |
+| 12 | 0.00017357 | 0.46954 | 0.12221 | 1.99e-07 | 2.248e-05 (8) |
+
+Rule 5: directions at nu = 3, 5, j = 10, and L1x <= L1 (exact weighted sums <= their sups) for every nu, j0 <= j < 800
+  nu = 3, j = 10: exact |P_j| = 8.8535e-03; L2 3.1231e-02; L2e 3.1231e-02; L3 2.2743e-02; L3e 3.1231e-02; L1x 3.1231e-02; L1 (Lam/j^2) 1.5473e-01; rho_{j+1} = 1.2655e-04, rho-bar = 1.5761e-04
+  nu = 5, j = 10: exact |P_j| = 7.6491e-04; L2 2.7871e-02; L2e 5.4223e-03; L3 2.3226e-02; L3e 5.8508e-03; L1x 1.3856e-02; L1 (Lam/j^2) 1.2170e-01; rho_{j+1} = 9.3210e-08, rho-bar = 1.6182e-07
+  exact <= every stage, L1x <= Lam / j^2, |rho_{j+1}| <= rho-bar: hold
+
+PASS
