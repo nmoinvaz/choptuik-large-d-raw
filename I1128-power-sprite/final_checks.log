@@ -1,0 +1,18 @@
+schur | exit 0 | D 1000: sigma_min J 1.28445e-9 S 1.32992e-9  J_ll [1.415, 3.749]  det check 1.67e-47
+zeros | exit 0 | D 1000: k_real - N 3.749838  k_plus - N 2.4204508 + 3.00098 i  omega 3.99174
+fit | exit 0 | ('pfit_phase', 'phase|Delta', 'D>=300', '-1.4973')
+fit_pole_shift | exit 1 | ('pfit_phase', 'phase|Delta', 'D>=300', '-1.4973')
+phase | exit 0 | D 200-204.1: n 199.5  nu fit 3.1160 [3.1000, 3.1320] (kappa at f = pi: 5.10 [1.91, 8.30])  derived kappa = 2 Im k+ = 6.12 -> nu 3.1109 inside; 2 pi dk0/dn 3.1510 OUTSIDE; 3 pi - 4 pi dk0/dn 3.1227 ins
+phase_kappa_sign | exit 1 | D 200-204.1: n 199.5  nu fit 3.1160 [3.1000, 3.1320] (kappa at f = pi: 5.10 [1.91, 8.30])  derived kappa = 2 Im k+ = -6.12 -> nu 3.1723 OUTSIDE; 2 pi dk0/dn 3.1510 OUTSIDE; 3 pi - 4 pi dk0/dn 3.1227 i
+band | exit 0 | overlap(u1, null vector at k0) over D 50 to 300: min 0.99530
+band_band_vec | exit 1 | overlap(u1, null vector at k0) over D 50 to 300: min 0.97133
+band_kappa_sign | exit 1 | overlap(u1, null vector at k0) over D 50 to 300: min 0.99530
+sym | exit 0 | sym: PASS
+sym_wrong | exit 1 | sym: FAIL
+selftest | exit 0 | selftest: PASS mutate=none
+selftest_rows | exit 1 | selftest: FAIL mutate=rows
+selftest_scale_power | exit 1 | selftest: FAIL mutate=scale_power
+selftest_planted_power | exit 1 | selftest: FAIL mutate=planted_power
+selftest_pole_sign | exit 1 | selftest: FAIL mutate=pole_sign
+selftest_kappa_sign | exit 1 | selftest: FAIL mutate=kappa_sign
+selftest_fold | exit 1 | selftest: FAIL mutate=fold
