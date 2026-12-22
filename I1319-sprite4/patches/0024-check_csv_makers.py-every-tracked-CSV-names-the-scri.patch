@@ -1,0 +1,270 @@
+From bb15bac6e58aad801ae7dd24aa3ec68dc3fa17aa Mon Sep 17 00:00:00 2001
+From: Nathan Moinvaziri <nathan@nathanm.com>
+Date: Tue, 22 Dec 2026 03:23:24 +0000
+Subject: [PATCH 24/24] check_csv_makers.py: every tracked CSV names the script
+ that makes it
+
+data/csv_makers.csv records the maker of each table whose name no script holds: a script in the tree, raw:FOLDER/script, or hand. The lint, with its plant, stale and gone controls, runs in the Lint workflow and the pre-push hook.
+---
+ .githooks/pre-push         |   1 +
+ .github/workflows/lint.yml |  30 +++++++++
+ SOFTWARE.md                |   6 +-
+ check_csv_makers.py        | 128 +++++++++++++++++++++++++++++++++++++
+ data/csv_makers.csv        |  33 ++++++++++
+ 5 files changed, 197 insertions(+), 1 deletion(-)
+ create mode 100644 check_csv_makers.py
+ create mode 100644 data/csv_makers.csv
+
+diff --git a/.githooks/pre-push b/.githooks/pre-push
+index 2d06a879..fd33518a 100755
+--- a/.githooks/pre-push
++++ b/.githooks/pre-push
+@@ -38,6 +38,7 @@ checks=(
+   "hp/import_precision.py --static"
+   "make_findings.py check"
+   "make_doc_index.py check"
++  "check_csv_makers.py"
+   "hp/dd_parts.py check"
+ )
+ if [ "$base" != "$zero" ] && git cat-file -e "$base^{commit}" 2> /dev/null; then
+diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+index 06391087..decab688 100644
+--- a/.github/workflows/lint.yml
++++ b/.github/workflows/lint.yml
+@@ -36,6 +36,36 @@ jobs:
+           set +e; python proof_status_lint.py --selftest; rc=$?; set -e
+           test $rc -eq 1
+ 
++  csv_makers:
++    name: CSV makers
++    runs-on: ubuntu-latest
++    defaults:
++      run:
++        shell: bash
++    steps:
++      - name: Checkout repository
++        uses: actions/checkout@v7
++        with:
++          persist-credentials: false
++
++      - name: Install Python
++        uses: actions/setup-python@v7
++        with:
++          python-version: "3.12"
++
++      # Every tracked CSV has its file name in a tracked script or a row of data/csv_makers.csv, every row matches a tracked file,
++      # and every maker it names exists (#1319). It needs only the standard library and git.
++      - name: Every CSV names its maker
++        run: python check_csv_makers.py
++
++      # Each control must exit 1: an unknown mutation name exits 2, so a typo cannot pass for a failing control. plant adds a CSV
++      # that nothing names, stale a registry row that matches nothing, gone a row whose maker does not exist.
++      - name: Planted CSV, stale row and missing maker are reported
++        run: |
++          for m in plant stale gone; do
++            rc=0; python check_csv_makers.py --mutate=$m > /dev/null || rc=$?; test $rc -eq 1
++          done
++
+   la_sites:
+     name: la.py call sites
+     runs-on: ubuntu-latest
+diff --git a/SOFTWARE.md b/SOFTWARE.md
+index 9bb022c4..a1c49657 100644
+--- a/SOFTWARE.md
++++ b/SOFTWARE.md
+@@ -297,6 +297,10 @@ solver/plot_delta.py, plot_extrapolation.py, plot_candidates.py  delta.svg, extr
+ reproduce.sh, reproduce.py    one-command check of the headline numbers (PASS/FAIL/SKIP; --full adds Proposition 4)
+ check_numbers.py              ties the numbers quoted in the README, paper and proof notes to their source files
+                               (--selftest: every check must reject a one-unit shift; --full: the Delta_inf fit grid)
++check_csv_makers.py           every tracked CSV is named by a script or covered by a row of data/csv_makers.csv, which says
++                              what makes it (--mutate=plant|stale|gone: each must exit 1)
++hp/nec_angle.py               the angle of the null-energy-condition lines at the centre of a stored state against
++                              2 arccot(D - 1); reproduces hp/data/nec_angle.csv (--mutate=c0|flip3|formula|nodes: exit 1)
+ hp/states.py                  where saved solutions are read from (hp/data/states, else the runs' directory)
+ hp/planted_dinf.py            planted-truth test of the Delta_inf error bar (log in hp/data/planted_dinf.log)
+ hp/dd_fits.py                 an earlier version of the large-D fits (dd_fits_mp.py supersedes it); la.lstsq since #1167, its float64 fits had errors up to 1
+@@ -361,7 +365,7 @@ The tree above names the main files. The table below lists every folder that hol
+ 
+ | folder | files | what it holds |
+ |---|---|---|
+-| `hp/` | 390 | #784: replay a refusal rule at Newton iteration 1 over anm_run.py logs of the octo-double corrector's natural test. |
++| `hp/` | 391 | #784: replay a refusal rule at Newton iteration 1 over anm_run.py logs of the octo-double corrector's natural test. |
+ | `hp/compare/` | 2 | Ecker et al. (CriticalSpacetimeCrystal repo, FortranData/dimX/{256,512}/Delta.out and DeltaList.dat) against our Delta(D) (README rational formula, fitted on … |
+ | `hp/data/loader_fix/` | 5 | Attribute the changes in the held-out table (dd_fits_mp.py 10 45 --clean --dmax=60.1) to (a) the values (exact vs decimal-parsed) and (b) the cleaning set (D … |
+ | `hp/data/multidouble/` | 1 | The driver's old numpy double-double helpers against multidouble's package: bitwise equal on random inputs (with signs, wide exponents, zeros and the edge of … |
+diff --git a/check_csv_makers.py b/check_csv_makers.py
+new file mode 100644
+index 00000000..e8fe6648
+--- /dev/null
++++ b/check_csv_makers.py
+@@ -0,0 +1,128 @@
++#!/usr/bin/env python3
++"""Every tracked CSV names the script that makes it (#1319).
++
++A tracked CSV passes when its file name appears in a tracked .py, .sh, .rs or .yml file, or when a row of
++data/csv_makers.csv covers it. The registry's columns are file, maker, command, note, sorted by file; `file` is a path
++or a glob (fnmatch, so `*` crosses folders) that stands for a family such as hp/data/stretched_*_mconv.csv. `maker` is
++one of
++
++    a tracked script's path                the script that writes the table (command says how)
++    raw:FOLDER/script                      a script that lives only in the raw-data repository; note says what it does
++    hand                                   typed from logs; note says from which
++
++The check fails on a tracked CSV with neither, on a registry row that is out of order, repeated or matches no tracked
++file, on a maker that is not a tracked file, and on a raw or hand row without a note.
++
++    python3 check_csv_makers.py [--mutate=plant|stale|gone] [--list]
++
++--list prints each CSV with how it passed. The controls each must exit 1: plant adds a CSV that nothing names,
++stale adds a registry row that matches nothing, gone points a registry row at a maker that does not exist.
++Needs git and the standard library."""
++import csv
++import fnmatch
++import os
++import re
++import subprocess
++import sys
++
++ROOT = os.path.dirname(os.path.abspath(__file__))
++REGISTRY = "data/csv_makers.csv"
++COLUMNS = ["file", "maker", "command", "note"]
++SCRIPT_EXT = (".py", ".sh", ".rs", ".yml")
++
++
++def tracked():
++    out = subprocess.run(["git", "-C", ROOT, "ls-files", "-z"], capture_output=True, check=True).stdout
++    return [f for f in out.decode().split("\0") if f]
++
++
++def named_in_scripts(csvs, files):
++    """csv path -> first script that holds its file name. The name must not continue a longer word on its left."""
++    want = {c: re.compile(r"(?<![A-Za-z0-9_.-])" + re.escape(os.path.basename(c))) for c in csvs}
++    found = {}
++    for f in files:
++        if not f.endswith(SCRIPT_EXT):
++            continue
++        try:
++            text = open(os.path.join(ROOT, f), encoding="utf-8", errors="replace").read()
++        except OSError:
++            continue
++        for c, rx in want.items():
++            if c not in found and rx.search(text):
++                found[c] = f
++    return found
++
++
++def read_registry():
++    with open(os.path.join(ROOT, REGISTRY), newline="", encoding="utf-8") as fh:
++        rows = list(csv.reader(fh))
++    return rows[0] if rows else [], rows[1:]
++
++
++def main(argv):
++    mutate = next((a.split("=", 1)[1] for a in argv if a.startswith("--mutate=")), "")
++    if mutate not in ("", "plant", "stale", "gone"):
++        print("--mutate takes plant, stale or gone")
++        return 2
++    files = tracked()
++    tset = set(files)
++    csvs = [f for f in files if f.endswith(".csv")]
++    head, rows = read_registry()
++    if mutate == "plant":
++        csvs.append("zz_planted" + "_table.csv")   # not spelled whole, or this file would name it
++    if mutate == "stale":
++        rows.append(["zz_no_such_table_*.csv", "hand", "", "planted"])
++        rows.sort(key=lambda r: r[0])
++    if mutate == "gone":
++        rows[0] = [rows[0][0], "zz_no_such_maker.py", rows[0][2], rows[0][3]]
++    bad = []
++    if head != COLUMNS:
++        bad.append(f"{REGISTRY}: columns are {head}, not {COLUMNS}")
++    names = [r[0] for r in rows if r]
++    if names != sorted(names):
++        bad.append(f"{REGISTRY}: rows are not sorted by file")
++    for n in {n for n in names if names.count(n) > 1}:
++        bad.append(f"{REGISTRY}: {n} appears twice")
++    for i, r in enumerate(rows, 2):
++        if len(r) != 4 or not r[0] or not r[1]:
++            bad.append(f"{REGISTRY} line {i}: a row needs file, maker, command and note columns, with file and maker set")
++            continue
++        file, maker, _, note = r
++        if maker == "hand":
++            kind = "hand"
++        elif maker.startswith("raw:"):
++            kind = "raw"
++            folder, _, script = maker[4:].partition("/")
++            if not folder or not script:
++                bad.append(f"{REGISTRY}: {file}: a raw maker is raw:FOLDER/script, not {maker!r}")
++        else:
++            kind = "tree"
++            if maker not in tset:
++                bad.append(f"{REGISTRY}: {file}: maker {maker} is not a tracked file")
++        if kind != "tree" and not note.strip():
++            bad.append(f"{REGISTRY}: {file}: a {kind} maker needs a note")
++        if not any(fnmatch.fnmatchcase(c, file) for c in csvs):
++            bad.append(f"{REGISTRY}: {file} matches no tracked CSV")
++    named = named_in_scripts(csvs, files)
++    how = {}
++    for c in csvs:
++        if c == REGISTRY:
++            continue
++        reg = [r[0] for r in rows if r and fnmatch.fnmatchcase(c, r[0])]
++        how[c] = (named.get(c), reg[0] if reg else None)
++        if not named.get(c) and not reg:
++            bad.append(f"{c}: named by no tracked script and covered by no row of {REGISTRY}")
++    if "--list" in argv:
++        for c in csvs:
++            s, r = how.get(c, (None, None))
++            print(f"{c}\t{'script ' + s if s else '-'}\t{'registry ' + r if r else '-'}")
++    both = sum(1 for s, r in how.values() if s and r)
++    print(f"{len(csvs)} tracked CSVs: {sum(1 for s, r in how.values() if s)} named by a script, "
++          f"{sum(1 for s, r in how.values() if r)} covered by the registry ({both} by both), {len(rows)} registry rows")
++    for b in bad:
++        print("FAIL", b)
++    return 1 if bad else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+diff --git a/data/csv_makers.csv b/data/csv_makers.csv
+new file mode 100644
+index 00000000..89f926c1
+--- /dev/null
++++ b/data/csv_makers.csv
+@@ -0,0 +1,33 @@
++file,maker,command,note
++hp/data/chart_offset_w56.csv,hp/i1302/chart_offset_score.py,cd hp && python3 i1302/chart_offset_score.py --u320 U320.json --u384 U384.json --csv data/chart_offset_w56.csv,"U320 and U384 are the M 320 and M 384 records of the stage 2 test (raw-data repository, I1302 folders)"
++hp/data/corrector_attempts.csv,hp/kantorovich_log.py,cd hp && python3 kantorovich_log.py parse LOG --sample NAME --csv data/corrector_attempts.csv --append 1,"one parse per sample, appended; LOG is anm_run.py's log; same table as raw I655-mac/corrector_attempts.csv"
++hp/data/i1153_sigma_by_M.csv,hp/i1153/sigma_by_M.py,cd hp && python3 i1153/sigma_by_M.py DIR data/i1153_sigma_by_M.csv,DIR is I1153-mm5/out/weak of the raw-data repository
++hp/data/i1153_weak_rule.csv,hp/i1153/weak_rule_csv.py,cd hp && python3 i1153/weak_rule_csv.py DIR data/i1153_weak_rule.csv,DIR is I1153-dh610/nh/D3.010875 of the raw-data repository
++hp/data/nec_angle.csv,raw:I1150-mac/nec_angle.py,"bash I1150-mac/run_all.sh, then python3 nec_report.py . (raw-data repository, from I1150-mac)","hp/nec_angle.py reproduces the alpha columns from the states, one state per call; centre_tail is not reproduced there"
++hp/data/stretched_*_mconv.csv,hp/i1302/mconv.py,cd hp && python3 i1302/mconv.py RAW --point w56 --csv data/stretched_w56_mconv.csv,"one table per --point (w56, w66, w102, w102s4, w126s4); RAW is the raw-data repository checkout"
++hp/data/tmap_walk_lowD.csv,solver/lowd_form/pulse_forms.py,python3 solver/lowd_form/pulse_forms.py tmap STATE.npz [...] --csv=hp/data/tmap_walk_lowD.csv,"the ten walk states W2 to W66, stored states of the raw-data repository"
++hp/i1095/probe_*.csv,hp/i1095/run_probes.sh,cd hp/i1095 && bash run_probes.sh OUTDIR RAW,"ladder_fit.py probe --csv writes each table into OUTDIR and collate.py, at the end of the script, copies them here; RAW holds I1098-mac-a/ladder_records; same files as raw I1095-mac-probes/"
++hp/i1107/data/I1107-dh610_step2_bar3b_*.csv,hp/i1107/negn_poscheck.py,cd hp && python3 i1107/negn_poscheck.py OUT --tag hp --write CMP.csv,copy of raw I1107-dh610/step2/bar3b_hp16j11.csv and _hp16j9.csv; OUT is the march's output folder
++hp/i1107/data/I1107-dh610_step2_planted3.csv,hand,,"copy of raw I1107-dh610/step2/planted3.csv; the rows were typed from the logs of raw run_planted.sh, which runs hp/i1107/negn_cont.py planted bratu|pole --path arc|fix [--criteria pole|bratu]; no script that writes the CSV is in either repository"
++hp/i1107/data/I1107-dh610_step3_pin*.csv,hp/i1107/negn_pin.py,cd hp && python3 i1107/negn_pin.py ... --out OUT --tag pin,negn_pin.py writes OUT/<tag>.csv; copies of raw I1107-dh610/step3/pin320/pin.csv and pin16j11/pinc.csv
++hp/i1107/data/I1107-mac_step2_validation_D30*.csv,hand,,"copies of raw I1107-mac/step2/validation_D30.csv and validation_D30_jP.csv, typed from raw I1107-mac/step2/validation/*.log; each row names the commit of its code"
++hp/trackb2/trackb2_hsing_*.csv,hp/trackb2/plot_hsing.py,cd hp && python3 trackb2/plot_hsing.py TRACE.log LABEL=RUN.json [...] --csv=trackb2/trackb2_hsing --radius,_steps and _trace without --radius; _radius with it; the run files are in the raw-data repository
++hp/trackb2/trackb2_m16_*.csv,hp/trackb2/plot_m16.py,cd hp && python3 trackb2/plot_m16.py DECAY.txt LABEL=PATH.log [...] --csv=trackb2/trackb2_m16,"writes _decay, _predict and _path"
++solver/data/lowd_form_scaling.csv,solver/lowd_form/scaling.py,python3 solver/lowd_form/scaling.py measure STATE.npz [...] --csv=solver/data/lowd_form_scaling.csv,"one STATE.npz per row, stored states of the raw-data repository"
++solver/harmony/brownian/data/alpha_max_singularity.csv,solver/harmony/brownian/make_outputs.py,python3 solver/harmony/brownian/make_outputs.py series_a.csv series_b.csv sing_a.csv sing_b.csv out_series.csv out_sing.csv,out_sing.csv is this table; the inputs are analyze_center.py's outputs for the two centers
++solver/harmony/brownian/data/ks_continuation_ext.csv,raw:AC23c-sprite1/summarize_ext.py,,summarize_ext.py assembles it from atD_p2.jsonl and ks_continuation_ext_pairs.csv (rel_diff_110_150); same file as raw AC23c-sprite1/ks_continuation_ext.csv; ks_arc.py atD makes the jsonl
++solver/harmony/implosion/data/implosion_lpath_*.csv,solver/harmony/implosion/nr2/lpath_tables.py,python3 solver/harmony/implosion/nr2/lpath_tables.py RAWDIR --out OUTDIR,"writes lpath_A.csv and lpath_B.csv, here renamed with the prefix implosion_; RAWDIR holds path_{A,B}_N{151,201}.jsonl"
++solver/harmony/implosion/data/implosion_nonradial_counts.csv,solver/harmony/implosion/euler_nonradial_tables.py,python3 solver/harmony/implosion/euler_nonradial_tables.py COUNTS_DIR solver/harmony/implosion/data/implosion_nonradial_counts.csv,COUNTS_DIR is raw AC75b-sprite3/counts
++solver/harmony/implosion/data/implosion_nonradial_counts_l17_64.csv,solver/harmony/implosion/euler_nonradial_tables.py,python3 solver/harmony/implosion/euler_nonradial_tables.py COUNTS_DIR solver/harmony/implosion/data/implosion_nonradial_counts_l17_64.csv,COUNTS_DIR is raw AC75d-dh370/counts
++solver/harmony/implosion/data/implosion_nonradial_nr2.csv,solver/harmony/implosion/nr2/nr2_csv.py,python3 solver/harmony/implosion/nr2/nr2_csv.py FINAL.json solver/harmony/implosion/data/implosion_nonradial_nr2.csv,FINAL.json is polish/final_eigenvalues.json of the second implementation's runs
++solver/harmony/implosion/data/implosion_nonradial_numbers.csv,hand,,"q, v0, the l = 1 modes, the roots for l = 1 to 8, the axial eigenvalues and the sonic resonances, typed from the logs named in raw AC75b-sprite3/README.md; same file as raw AC75b-sprite3/nonradial_numbers.csv"
++solver/harmony/implosion/data/implosion_radial_counts.csv,solver/harmony/implosion/euler_radial_tables.py,python3 solver/harmony/implosion/euler_radial_tables.py counts DIR solver/harmony/implosion/data/implosion_radial_counts.csv,DIR holds the radial_count_*.json files
++solver/harmony/implosion/data/implosion_radial_roots_n*.csv,solver/harmony/implosion/euler_radial_tables.py,cd solver/harmony/implosion && python3 euler_radial_tables.py roots --n=3 data/implosion_radial_roots_n3.csv,"no input; --n=5 for the other. The docstring writes `--n N`, but the script reads only `--n=N`"
++solver/harmony/larson_penston/data/yahil_family.csv,solver/harmony/larson_penston/yahil_table.py,cd solver/harmony/larson_penston && python3 -I yahil_table.py $R/raw/A256_all.jsonl --digits 25 --csv data/yahil_family.csv,R is the raw-data repository's AC29-sprite4 folder
++solver/inner_pert/data/growth_count.csv,solver/inner_pert/growth_count.py,python3 solver/inner_pert/growth_count.py table solver/inner_pert/data/growth_count.csv FILE.json [...],"FILE.json are the --out files of growth_count.py count and root, in the raw-data repository"
++solver/matter/data/fluid_css_b_modes.csv,solver/matter/fluid_css_b_modes_csv.py,python3 solver/matter/fluid_css_b_modes_csv.py DIR solver/matter/data/fluid_css_b_modes.csv,DIR is the raw folder of the branch run
++solver/matter/data/fluid_css_ec_branch.csv,raw:AC78b-sprite2/work/ec_modes.py,,"the same table is raw AC78b-sprite2/ec_branch.csv, a merge of fluid_css_ec_modes.py, _ec_poles.py and _ec_gap.py outputs (the branch's ec_cont.py records) with columns renamed; the merging script is not in either repository"
++solver/matter/data/fluid_css_hunterA.csv,solver/matter/fluid_css_tables.py,python3 solver/matter/fluid_css_tables.py DIR solver/matter/data/fluid_css_hunterA.csv [KAPPA.json ...],DIR holds the stored solutions of fluid_css_hunter.py
++solver/matter/data/fluid_css_mode_counts.csv,solver/matter/fluid_css_counts_run.py,cd solver/matter && python3 fluid_css_counts_run.py LABEL K SOL.json RES OUT.csv,appends one row per contour; the committed table concatenates the runs of both resolutions
++solver/matter/data/fluid_css_spurious.csv,solver/matter/fluid_css_spurious.py,cd solver/matter && python3 fluid_css_spurious.py LABEL K SOL.json OUT.csv [N ...],one run per solution; the committed table concatenates them
++tests/gmpy2_backend/runs.csv,tests/gmpy2_backend/runs_csv.py,python3 tests/gmpy2_backend/runs_csv.py SCRATCH tests/gmpy2_backend/runs.csv,"SCRATCH holds the outputs of run.sh (runs/) and run_script.sh (scripts/), which are not committed; the 45th table: t5's substring count matched runs.csv inside float64_audit_runs.csv"
+-- 
+2.53.0
+

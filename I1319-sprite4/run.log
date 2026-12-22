@@ -1,0 +1,32 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+All 45 committed tables now have a recorded maker, and `hp/nec_angle.py` reproduces `nec_angle.csv`'s angle. The new lint (`check_csv_makers.py`) passes and its three controls exit 1. `wrap_prose.py --since origin/main` exits 1, but only on two over-120 prose lines in AGENTS.md that came in with the inherited commit `9999edd0`. The task bars me from editing AGENTS.md, so I left it.
+
+The branch has two new commits on top of the inherited ones: `1a4ace77` (the nec script) and `bb15bac6` (the lint, the registry and the docs). I can't push; the patches are in `~/out1319/patches/`.
+
+## Makers (steps 1–2)
+- **Count.** There are 45 tables, not 44. `tests/gmpy2_backend/runs.csv` was hidden because its name matched inside `float64_audit_runs.csv`. Its maker is `tests/gmpy2_backend/runs_csv.py`.
+- **Classes** (`~/out1319/tables.csv`): 38 have the maker in the tree, 3 only in the raw-data repository, and 4 are typed by hand.
+- **Registry.** No existing registry fit, so `data/csv_makers.csv` is new: 32 rows, sorted by file, with globs for families like `hp/data/stretched_*_mconv.csv`.
+- **Lint wiring.** The lint is a `csv_makers` job in `lint.yml`, an entry in the `.githooks/pre-push` list, and two index lines in `SOFTWARE.md`.
+- **Result.** 131 of the 176 tracked CSVs are named by a script and 52 are covered by the registry; 8 are both.
+
+## Reruns (step 3)
+Both tables whose input is in the repository (`implosion_radial_roots_n3.csv`, `_n5.csv`) are byte for byte equal on rerun. I also rebuilt 12 more from raw-data inputs, and all are byte for byte equal. The other 31 tables were not rerun; their registry commands come from the scripts' docstrings.
+
+## nec_angle (step 4)
+`hp/nec_angle.py` agrees with the table's angle at D 3.04315, 4, 8, 250 and 1000, within its stated `alpha_err` (the change when the extrapolation drops one node) at each. The difference from the table is 6e-16 at D 4 and 4e-10 at D 3.04315, where `alpha_err` is 1.7e-4.
+
+The two numbers quoted in `LIT_REVIEW.md` reproduce:
+- **D 4:** measured angle minus 2 arccot(D−1) is +1.07e-9.
+- **D 1000:** the same difference is +1.7e-13.
+
+All four controls (`--mutate=c0`, `flip3`, `formula`, `nodes`) exit 1 at all five states. I did not reproduce the `centre_tail` column.
+
+## Problems found (not fixed)
+- `euler_radial_tables.py roots` reads `--n=N`, but its docstring says `--n N`.
+- `lpath_tables.py` exits 1 on the real data because its P7 rule fails. The two tables it writes still match the committed ones.
+- `LIT_REVIEW.md` says the differences at D 3.04315 and 3.5 are "1.5 and 2.4 times the resolution change". At D 3.04315 the ratio of 1.5 is against the node drop; the resolution change is 3.7e-5.
+- A `git archive` into the raw-data clone left 4 GB of partial packs. I deleted them; the clone is now 18 MB.
+
+The full report, the proposed findings row and the issue comment are in `~/out1319/REPORT.md`.
+exit 0
