@@ -21,3 +21,5 @@ States: I1098-mac-a/ladder_records/D<D>/ and the folders its README names; `lad2
   -1.4e-25 from its forecast (bar 2e-25): pass. Both are within 6e-26 of the first column of `forecast_kf19.md`.
 - `g19_D8000.*`, `g19_D10000.*`, `kf19_cause.py`: D 10000 passes its bar of 5e-24 (-4.42e-24) and D 8000 fails its bar of 2e-24 (-2.86e-24). The cause found is the
   forecast's own error through D 3214's reading; `forecast_kf19.md`'s last part has it, with new predictions for D 20000 and 32000 written while both were running.
+- `g19_D20000.*`: the reading at D 20000, kfreeze 19, 22:27 UTC. It is -4.8e-25 from the prediction 2.000151551867411687747913433875 (7.1e-25,
+  made without D 3214) and -7.1e-24 from the older forecast (bar 3e-23). The prediction is confirmed: within 3 of its errors, 10 from the older one.
