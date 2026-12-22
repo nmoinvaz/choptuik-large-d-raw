@@ -1,0 +1,13 @@
+Tue Dec 22 03:44:45 AM UTC 2026
+(1) Y_in at z = 0.004: path vs series, relative 6.85e-15 (< 1e-9): True
+(1) Y_in at z = 0.0081: path vs series, relative 6.16e-15 (< 1e-9): True
+(2) Z1 at u* = 0.0081: linear equation vs n (Y_out - Y_in) of the exact model at n = 1e+08: relative 2.53e-01 (< 1e-3): False   [MUTATION sign]
+    x_Phi = 272.4 (linear), 166.8 (exact)
+(3) label distortion at u* = 0.0081: r = 2.8535 from z_s = 1e-4, 2.7201 from z_s = 3e-4: relative 0.047 (< 0.05): True
+(3b) mu_+ of the transport generator 2.216231 against b5_numeric.t0_closed 2.216231: 1.8e-15 (< 1e-9): True
+(4) Y_in on the real axis at z = 0.00600: backward integration from 0.02 vs series, relative 3.55e-14 (< 1e-8): True
+(4) Y_in on the real axis at z = 0.00800: backward integration from 0.02 vs series, relative 4.20e-14 (< 1e-8): True
+checks: FAIL
+MUTATION sign: a check must FAIL: caught
+exit 1
+Tue Dec 22 03:54:44 AM UTC 2026

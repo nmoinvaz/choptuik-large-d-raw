@@ -1,0 +1,27 @@
+Lever estimates for Theorem B(3)'s ln n0 (double precision; numerical evidence and conjecture, not bounds)
+  f1 = certified x_Phi sum / actual at u* = 0.0081 (M = 1) = 8.073e+04 / 166.1 = 486.2 (ln f1 = 6.19)
+  M = 3: mu+ = 2.237009, ||V|| = 1.3991, ||V^-1|| = 1.6602 (inner files); held at M = 1: ||l~|| = 1.6254e-06, J_D, J(X), box h; r(u*) stands in for both ||R|| and eps_L (as at M = 1)
+  control (M = 1: u* = 0.0081, f = f1, ||R|| = 0.649, h = 1e-9): degree 86.657, Krawczyk 85.889; reproduction 89.632, 88.864: FAIL   [MUTATION lever_ustar]
+  B8: closes to rho_max = 0.01013, fails at 0.01083; s_* = 0.3135 -14.81 rho, zero at rho = 0.0212; arc mode (gamma0 = 0.3): ln n >= 11.63 (desk)
+   Z_b      r(u*) | (a) f=1   f=f1  B5own | (a)+(c) f=1  f=f1 | (a)+(c)+(b) f=1  f=f1 (2nd order, shift) | B8
+  0.0081   0.5781 |  84.21  90.39     - |      77.76  83.94 |    -      - | certified radius
+  0.0101   0.7499 |  72.76  78.95     - |      65.94  72.13 |    -      - | certified radius
+  0.0111   0.8399 |  68.82  75.01     - |      61.78  67.97 |    -      - | arc 11.63
+  0.012    0.9230 |  66.22  72.40     - |      59.18  65.37 |    -      - | arc 11.63
+  0.0125   0.9700 |  65.51  71.70     - |      58.47  64.66 |    -      - | arc 11.63
+  0.02     1.7491 |    inf    inf     - |        inf    inf |    -      - | arc 11.63
+  0.025    2.3352 |    inf    inf     - |        inf    inf |    -      - | arc 11.63
+  0.0275   2.6439 |    inf    inf     - |        inf    inf |    -      - | arc 11.63
+  0.03     2.9614 |    inf    inf     - |        inf    inf |    -      - | arc 11.63
+  0.035    3.6181 |    inf    inf     - |        inf    inf |    -      - | arc 11.63
+  0.04     4.2949 |    inf    inf     - |        inf    inf |    -      - | arc 11.63
+  (c) at Z_b = 0.04, f = 1: h = 1e-09: degree inf, Krawczyk inf, min|J_D| inf
+  (c) at Z_b = 0.04, f = 1: h = 1e-08: degree inf, Krawczyk inf, min|J_D| inf
+  (c) at Z_b = 0.04, f = 1: h = 1e-07: degree inf, Krawczyk inf, min|J_D| inf
+  (c) at Z_b = 0.04, f = 1: h = 3e-07: degree inf, Krawczyk inf, min|J_D| inf
+  (c) at Z_b = 0.04, f = 1: h = 1e-06: degree inf, Krawczyk inf, min|J_D| inf
+  B8's s_* between stored rows: slopes -14.40, -14.62, -14.87, -15.17
+  finite D: D = 5e4: ln n = ln(D - 2) = 10.82   (README: full solves to D = 5x10^4 (far points; numerical evidence))
+  finite D: D = 4000: ln n = ln(D - 2) = 8.29   (README: the double-double ladder D 250-4000 (numerical evidence))
+  finite D: D = 73: ln n = ln(D - 2) = 4.26   (README: double-double solves D 3.02-73 (numerical evidence))
+MUTATION lever_ustar: the control must FAIL: caught

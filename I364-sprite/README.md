@@ -1,0 +1,23 @@
+# I364-sprite: the fixed-sector form of B5(1) at M = 3 and 5, double-precision inner numerics (numerical evidence)
+
+Machine: Fly sprite (x86-64 Linux), Python 3.14 environment `~/venv` (python-flint 0.9.0, FLINT 3.6.0, mpmath 1.3.0), run
+under `nice -n 10`, 2026-12-22 03:07 to 04:30 UTC. Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/364
+Branch: `wip/i364-fixed-sector` of the main repository; the scripts are `solver/proof/n0_inner.py`, `n0_levers.py` and
+`n0_branch.py`, and the write-up is `proof/B3_scope.md` section 10.
+
+Nothing here is a bound or a certificate.
+
+| File | What it holds |
+|---|---|
+| `inner_M{3,5}_u<u*>.json`, `.log` | `n0_inner.py --M=3` or `--M=5 --ustar=<u*>`: x_Phi per harmonic, the sup on the path, the label distortion r(u*), the matrix R~, and the transport generator's mu_+, V, V^-1 |
+| `inner_M1_withV.json`, `.log` | the same at M = 1 with `--withV` (z0 = 2e-3; the stored #366 rows have z0 = 1e-3) |
+| `inner_M3_z2_u0.0081.json`, `inner_M3_z2_u0.0125.json` | `--z2`: the forced part of the O(1/n^2) correction (about 14 min each) |
+| `inner_M3_z0_1e-3.json` | M = 3 with `--z0=1e-3`, the start sensitivity |
+| `n0_inner_check_M{1,3,5}.log`, `..._mut_sign.log` | `n0_inner.py check` and its control `--mutate=sign` (exit 1 when the control is caught) |
+| `n0_inner_rscan.log` | `n0_inner.py rscan`: r(u*)/u* below 0.006 at M = 1, 3, 5 |
+| `levers_M{1,3,5}*.log`, `levers_M{3,5}_{r,inv,strict}.json` | `n0_levers.py levers` with `--terms`; the readings r, inv and strict of the factor 1 - ||R||; `levers_M3_mut_lever_ustar.log` is its control |
+| `n0_branch_M{1,3,5}.log`, `n0_branch_M1_mut_thetaA.log` | the branch point z* of Y_in (M = 1 is the planted check), and its control |
+| `n0_branch_stokes_M{3,5}.log`, `..._mut_cossign.log` | the Stokes-geometry growth test and its control |
+| `n0_branch_arc_M3_rho*.log` | Y_in along the arcs |rho| = 0.04 and 0.07 at M = 3 |
+| `m1_identity/` | `n0_inner.py` before and after the `--M` edit at M = 1: JSON, logs, `cmp_m1.sh` and its output |
+| `forecast.md`, `run_m3.sh`, `run_m5.sh`, `tables.py`, `terms.py` | the forecast written before the runs, the batch scripts, and the scripts that made the note's tables |
