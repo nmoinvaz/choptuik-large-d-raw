@@ -1,0 +1,27 @@
+amp_flint to order 9, J = 800, fit phys, dps 60 [189 s]
+| ν | X-bar_{ν−2} | late env | worst sum/bar | worst lapse gap/bar | guard | total form | explicit form | M2/M1, M3/M2 (explicit) | C_2 | C_2 late | Cr_eff | Cr late | outside C | outside late | f_out | a_ν |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 1.0 | 1.0 | 2.88e-7 | 0.0 | 6.4e-168 | fails | fails | 1.85, 1.92 | — | — | 2.39e-5 | 2.985e-8 | — | — | 0.0 | 4.768e-7 |
+| 5 | 0.008576 | 3.697e-7 | 5.41e-7 | 1.6e-24 | 2.8e-157 | fails | fails | 1.62, 1.8 | — | — | 5.42e-8 | 4.839e-8 | 2.81e-7 | 0.0004913 | 2.52 | 9.337e-7 |
+| 7 | 7.336e-5 | 6.488e-14 | 9.25e-7 | 2.34e-24 | 7.0e-148 | fails | fails | 1.17, 1.62 | — | — | 2.109e-11 | 5.549e-8 | 1.823e-10 | 0.0005891 | 3.81 | 1.088e-6 |
+| 9 | 6.28e-7 | 9.724e-21 | 1.28e-6 | 1.64e-24 | 2.3e-134 | fails | fails | 0.521, 1.41 | — | — | 5.989e-15 | 6.445e-8 | 6.705e-14 | 0.000627 | 4.87 | 1.263e-6 |
+[209 s]
+
+explicit part, window maxima of g = j^2 |expl_j| / nu and of j |expl_j| / nu (flat: an O(1/j) part survives);
+C_2(J) and its late form are the same maxima as C_2 without the rule's condition (rule 9: a lower bound of any C_2
+valid up to J, not a constant where the form fails)
+| ν | M1 | M2 | M3 | flat M1' | M2' | M3' | M2'/M1', M3'/M2' | C_2(J) | C_2(J) late |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 0.0001033 | 0.0001907 | 0.0003661 | 6.023e-7 | 5.16e-7 | 4.768e-7 | 0.857, 0.924 | 0.0003661 | 0.0003661 |
+| 5 | 8.541e-11 | 1.382e-10 | 2.481e-10 | 6.441e-13 | 4.261e-13 | 3.452e-13 | 0.662, 0.81 | 2.411e-7 | 0.000671 |
+| 7 | 2.413e-17 | 2.826e-17 | 4.582e-17 | 2.389e-19 | 1.066e-19 | 7.057e-20 | 0.446, 0.662 | 1.582e-10 | 0.0007061 |
+| 9 | 9.439e-24 | 4.922e-24 | 6.945e-24 | 9.345e-26 | 2.44e-26 | 1.228e-26 | 0.261, 0.503 | 8.217e-14 | 0.0007143 |
+
+C_2 (explicit, over X-bar): 0 value(s), too few for the trend rule (3 needed)
+C_2 late (explicit, over the late envelope): 0 value(s), too few for the trend rule (3 needed)
+Cr_eff (interior, over X-bar) over nu = 5, 7, 9: s = -27.04, g = 1.105e-07, sigma = -4.005: bounded (falling)
+Cr late (interior, over the late envelope) over nu = 5, 7, 9: s = 0.4831, g = 1.161, sigma = 0.07164: growing
+largest Cr_eff over nu >= 5: 5.42e-8 against the model's 27.885000000000001563194018672220408916473388671875: within
+[209 s]
+FAIL
+exit 1

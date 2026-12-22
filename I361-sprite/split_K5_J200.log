@@ -1,0 +1,22 @@
+amp_flint to order 5, J = 200, fit legacy, dps 60 [1 s]
+| ν | X-bar_{ν−2} | late env | worst sum/bar | worst lapse gap/bar | guard | total form | explicit form | M2/M1, M3/M2 (explicit) | C_2 | C_2 late | Cr_eff | Cr late | outside C | outside late | f_out | a_ν |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 1.0 | 1.0 | 1.09e-6 | 0.0 | 3.5e-77 | holds | holds | 0.615, 0.771 | 2.083e-5 | 2.46e-6 | 2.39e-5 | 1.521e-7 | — | — | 0.0 | 2.436e-8 |
+| 5 | 0.008576 | 4.528e-7 | 6.5e-7 | 1.65e-24 | 2.2e-71 | holds | holds | 0.47, 1.18 | 9.927e-8 | 9.177e-5 | 5.42e-8 | 3.015e-7 | 1.908e-7 | 9.223e-5 | 28.9 | 6.944e-7 |
+[3 s]
+
+explicit part, window maxima of g = j^2 |expl_j| / nu and of j |expl_j| / nu (flat: an O(1/j) part survives);
+C_2(J) and its late form are the same maxima as C_2 without the rule's condition (rule 9: a lower bound of any C_2
+valid up to J, not a constant where the form fails)
+| ν | M1 | M2 | M3 | flat M1' | M2' | M3' | M2'/M1', M3'/M2' | C_2(J) | C_2(J) late |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 5.193e-6 | 3.193e-6 | 2.46e-6 | 1.997e-7 | 6.261e-8 | 2.436e-8 | 0.314, 0.389 | 2.083e-5 | 2.46e-6 |
+| 5 | 7.517e-11 | 3.536e-11 | 4.155e-11 | 2.891e-12 | 6.933e-13 | 3.144e-13 | 0.24, 0.453 | 9.927e-8 | 9.177e-5 |
+
+C_2 (explicit, over X-bar): 1 value(s), too few for the trend rule (3 needed)
+C_2 late (explicit, over the late envelope): 1 value(s), too few for the trend rule (3 needed)
+Cr_eff (interior, over X-bar): 1 value(s), too few for the trend rule (3 needed)
+Cr late (interior, over the late envelope): 1 value(s), too few for the trend rule (3 needed)
+largest Cr_eff over nu >= 5: 5.42e-8 against the model's 27.885000000000001563194018672220408916473388671875: within
+[3 s]
+PASS

@@ -1,0 +1,16 @@
+# I361-sprite: the tuned increments split into explicit, interior and outside parts (P6_route3.md section 10.8)
+
+Machine: Fly sprite (x86-64 Linux, python-flint 0.9.0, mpmath 1.3.0), 2026-12-22 04:22 to 05:00 UTC. The folder `review/` was made on the
+coordinator's Mac at 05:05 UTC. Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/361
+
+Numerical evidence. No bound and no certificate.
+
+| file | what it holds |
+|---|---|
+| `split_K*_J*.log` | `route3_split.py K J --fit=phys`: the parts, their windows and constants; `_demix`, `_flip_*` are its controls |
+| `dump_K*_J*.json` | the parts at every j (`--dump`), read by `--mechanism` |
+| `mech_K11_J1600.log` | `--mechanism`: the 1/j coefficients and the late families |
+| `planted*.log` | the planted truth and its four mutations |
+| `forecast.md` | the forecast written before the K = 11 runs |
+| `review/latefam2.py`, `latefam2_J400.log` | a second code for the late families: the serial expansion, gamma-function Kummer terms and an exact fit. Run it from this folder with the main repository cloned beside the raw one |
+| `review/latefam.py` | the first version, without the fit: at mu = 5 the older tuning's own-family rest hides family 1 |

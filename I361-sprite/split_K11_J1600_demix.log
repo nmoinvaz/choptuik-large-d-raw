@@ -1,0 +1,28 @@
+amp_flint to order 11, J = 1600, fit phys, dps 60 [747 s]
+| ν | X-bar_{ν−2} | late env | worst sum/bar | worst lapse gap/bar | guard | total form | explicit form | M2/M1, M3/M2 (explicit) | C_2 | C_2 late | Cr_eff | Cr late | outside C | outside late | f_out | a_ν |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 1.0 | 1.0 | 2.85e-7 | 0.0 | 3.1e-164 | fails | fails | 1.92, 1.96 | — | — | 2.39e-5 | 1.432e-8 | — | — | 0.0 | 4.581e-7 |
+| 5 | 0.008576 | 3.574e-7 | 5.29e-7 | 1.59e-24 | 2.1e-151 | fails | fails | 1.8, 1.89 | — | — | 5.42e-8 | 2.243e-8 | 2.81e-7 | 0.0009634 | 2.52 | 8.686e-7 |
+| 7 | 7.336e-5 | 5.858e-14 | 1.07e-6 | 2.51e-24 | 4.9e-140 | fails | fails | 1.62, 1.8 | — | — | 2.109e-11 | 2.483e-8 | 1.823e-10 | 0.001172 | 3.72 | 9.783e-7 |
+| 9 | 6.28e-7 | 7.924e-21 | 1.19e-6 | 1.51e-24 | 4.4e-126 | fails | fails | 1.41, 1.68 | — | — | 5.989e-15 | 2.781e-8 | 6.705e-14 | 0.00129 | 4.7 | 1.096e-6 |
+| 11 | 5.377e-9 | 9.782e-28 | 1.48e-6 | 1.55e-24 | 6.8e-111 | fails | fails | 0.846, 1.54 | — | — | 1.504e-18 | 2.996e-8 | 2.242e-17 | 0.001314 | 5.35 | 1.189e-6 |
+[804 s]
+
+explicit part, window maxima of g = j^2 |expl_j| / nu and of j |expl_j| / nu (flat: an O(1/j) part survives);
+C_2(J) and its late form are the same maxima as C_2 without the rule's condition (rule 9: a lower bound of any C_2
+valid up to J, not a constant where the form fails)
+| ν | M1 | M2 | M3 | flat M1' | M2' | M3' | M2'/M1', M3'/M2' | C_2(J) | C_2(J) late |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 0.0001907 | 0.0003665 | 0.000718 | 5.16e-7 | 4.768e-7 | 4.581e-7 | 0.924, 0.961 | 0.000718 | 0.000718 |
+| 5 | 1.382e-10 | 2.483e-10 | 4.705e-10 | 4.261e-13 | 3.452e-13 | 3.104e-13 | 0.81, 0.899 | 2.411e-7 | 0.001317 |
+| 7 | 2.826e-17 | 4.586e-17 | 8.256e-17 | 1.066e-19 | 7.057e-20 | 5.731e-20 | 0.662, 0.812 | 1.582e-10 | 0.001409 |
+| 9 | 4.922e-24 | 6.951e-24 | 1.167e-23 | 2.44e-26 | 1.228e-26 | 8.685e-27 | 0.503, 0.707 | 8.217e-14 | 0.001473 |
+| 11 | 1.101e-30 | 9.313e-31 | 1.433e-30 | 5.479e-33 | 1.957e-33 | 1.163e-33 | 0.357, 0.594 | 3.096e-17 | 0.001465 |
+
+C_2 (explicit, over X-bar): 0 value(s), too few for the trend rule (3 needed)
+C_2 late (explicit, over the late envelope): 0 value(s), too few for the trend rule (3 needed)
+Cr_eff (interior, over X-bar) over nu = 5, 7, 9, 11: s = -30.53, g = 2.775e-11, sigma = -4.055: bounded (falling)
+Cr late (interior, over the late envelope) over nu = 5, 7, 9, 11: s = 0.3726, g = 1.077, sigma = 0.04909: growing
+largest Cr_eff over nu >= 5: 5.42e-8 against the model's 27.885000000000001563194018672220408916473388671875: within
+[804 s]
+FAIL
