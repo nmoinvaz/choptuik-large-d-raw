@@ -1,0 +1,31 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+The identity holds for every odd ν ≥ 3, but only conditionally. I proved it by hand under two hypotheses and checked it symbolically for ν = 3 to 11. One of the two hypotheses, (B), is a gap.
+
+**The identity.** The coefficient of ρ_j/j in a tuned increment is `iω(1 − κ)q_ν` for inputs of late family κ. It is 0 for κ = 1.
+
+- **Pieces:** the explicit part alone is `−(ν−3)/8 · q_{ν−2}`, exactly. The outside carries `+(ν−3)/8 · q_{ν−2}`.
+- **Why:** tuning gives `Q·E = q₁ε` with `E = e^{−P}`. The near-end sum is then the ε^ν coefficient of `q₁ε²(e^P)′`, a total derivative that the de-mixing cancels. The 1 in `1 − κ` is the shift of ε² against ε.
+- **Late family (item 4):** κ = 1 for every tuned input follows by induction from the same lemma. Tuning removes a harmonic's own family, and what is left is minus the de-mixing of lower, family-1 inputs.
+- **Hypotheses:** (A) is the late form of the inputs, a single family κ = 1 with a regular difference. (B) says everything except the i = 1 near end and the de-mixing is O(j⁻²).
+
+**The gap.** (B) is proved for the one-step class (the §10.1 lemmas B3–B5) and only assumed for the lapses of order ≥ 4, the nested lapses and the non-class pairs. The data are consistent with it, but I give no proof. The regularity half of (A) is not tested on its own, only through the closed forms.
+
+**Checks.**
+- **Symbolic:** `route3_partner.py --symbolic 11` passes. Each of the four mutations (`near`, `demix`, `chan`, `kappa`) exits 1.
+- **Against the dumps:** the closed forms match the K = 7, 9 and 11 dumps. The worst group error is 4.4×10⁻⁴ of S_ν = max((ν−3)/8, 1/8). The late amplitudes q_m match to 6×10⁻⁶. All four mutations exit 1 on the dumps too.
+- **Lints:** `wrap_prose.py --since`, `proof_status_lint.py`, `check_links.py`, `make_doc_index.py check` and `check_la_sites.py` all exit 0.
+
+**What remains of (H2′)** after the lemma:
+- (B) in general.
+- Part (b), the ν-uniform j⁻² constant. I did not touch it.
+
+**Outside the task's file list.** I changed one line of `SOFTWARE.md`, the generated file count for `solver/proof/` (150 → 151). `make_doc_index.py check` fails without it.
+
+**Notes.** I did not edit the two stale sentences. §10.8 still says part (a) needs the late families, "the open (H1) side". §5 item 1 still says "not checked". Both are recorded in the report.
+
+I have no GitHub access, so nothing is pushed. `~/out361d/REPORT.md` has the verdict, commands with exit codes, a findings row (390 characters) and a proposed issue comment.
+
+Files are in `~/out361d`:
+- `REPORT.md`
+- `patches/` (three commits on branch `wip/i361-partner`)
+exit 0

@@ -14,3 +14,5 @@ Numerical evidence. No bound and no certificate.
 | `forecast.md` | the forecast written before the K = 11 runs |
 | `review/latefam2.py`, `latefam2_J400.log` | a second code for the late families: the serial expansion, gamma-function Kummer terms and an exact fit. Run it from this folder with the main repository cloned beside the raw one |
 | `review/latefam.py` | the first version, without the fit: at mu = 5 the older tuning's own-family rest hides family 1 |
+
+`partner/` holds the 1/j identity (notes/P6_route3.md section 10.9): the logs of `route3_partner.py` on the dumps above, its mutations, the report, and the coordinator's own exact check of the identity (`partner_id.py`, nu = 3 to 41).
