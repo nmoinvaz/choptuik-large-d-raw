@@ -1,0 +1,27 @@
+04:13:57 D 3.022: 20 nodes, tilted segment 0.005 to 0.02, residual block 6; steps stored 2855 (2093 tilted), asked 3587 (2093 tilted), halved 7174 (4186 tilted)
+04:15:41 D 3.022 stored x_1: |J x| 8.3296e-13, share in the tilted segment 0.0000, 104 s
+04:17:24 D 3.022 stored x_2: |J x| 8.2528e-13, 103 s
+04:19:10 D 3.022 stored random: |J x| 2.1011e+00, 106 s
+04:20:32 D 3.022 asked x_1: |J x| 4.8157e-07, share in the tilted segment 0.0000, 83 s
+04:23:25 D 3.022 asked x_2: |J x| 4.8755e-07, 172 s
+04:25:08 D 3.022 halved x_1: |J x| 4.8157e-07, share in the tilted segment 0.0000, 104 s
+04:25:08 D 3.022: r 5.781e+05, b -2.2e-16, share in the tilted segment 0.0000, reproduces to 2.2e-16: the plan's
+04:25:08 controls: ok
+out_3.022.json --D=3.022 rc 0
+04:25:47 D 3.022: 20 nodes, tilted segment 0.005 to 0.02, residual block 6; steps stored 2855 (2093 tilted), asked 3587 (2093 tilted), halved 7174 (4186 tilted)
+04:26:34 D 3.022 stored x_1: |J x| 3.3964e+00, share in the tilted segment 0.6857, 47 s
+04:27:20 D 3.022 stored x_2: |J x| 2.6631e+00, 46 s
+04:28:11 D 3.022 stored random: |J x| 2.1011e+00, 51 s
+04:28:11 controls: D 3.022 stored: random vector not large; D 3.022: the stored plan misses the stored values by 4.1e+12
+out_mutate.json --D=3.022 --mutate rc 1
+04:28:54 D 3.028: 20 nodes, tilted segment 0.005 to 0.02, residual block 6; steps stored 2871 (2109 tilted), asked 3301 (2109 tilted), halved 6602 (4218 tilted)
+04:30:01 D 3.028 stored x_1: |J x| 2.1714e-09, share in the tilted segment 0.0000, 67 s
+04:30:59 D 3.028 stored x_2: |J x| 2.1775e-09, 58 s
+04:31:56 D 3.028 stored random: |J x| 1.9883e+00, 57 s
+04:32:51 D 3.028 asked x_1: |J x| 1.9919e-07, share in the tilted segment 0.0000, 56 s
+04:33:56 D 3.028 asked x_2: |J x| 1.9944e-07, 64 s
+04:36:08 D 3.028 halved x_1: |J x| 1.9919e-07, share in the tilted segment 0.0000, 133 s
+04:36:08 D 3.028: r 91.73, b 3.4e-11, share in the tilted segment 0.0000, reproduces to 3.3e-16: the plan's
+04:36:08 controls: ok
+out_3.028.json --D=3.028 rc 0
+ALLDONE

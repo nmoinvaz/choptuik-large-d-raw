@@ -1,0 +1,13 @@
+03:50:40 D 3.032 stored: 4983 steps (3692 tilted), |J x_j| 1.3300e-08 1.3354e-08, random 2.51, block 7 share 0.0028, 474 s
+03:56:57 D 3.032 asked: 5325 steps (3692 tilted), |J x_j| 1.3310e-08 1.3363e-08, random 2.51, block 7 share 0.0028, 377 s
+04:01:46 D 3.032 halved: 10650 steps (7384 tilted), |J x_j| 1.3310e-08, random 2.51, block 7 share 0.0028, 289 s
+04:01:46 D 3.032: r 1, b 5.1e-10, w7 0.0028, reproduces to 2.2e-16: not the plan's
+04:01:46 controls: ok
+D 3.032 rc 0
+Traceback (most recent call last):
+  File "D:\choptuik-count-out\i1217\plan_read.py", line 54, in <module>
+    d[name] = dict(steps=sum(len(g) - 1 for g in segs), steps_tilted=len(segs[nodes.index(0.01)]) - 1,
+                                                                              ~~~~~~~~~~~^^^^^^
+ValueError: list.index(x): x not in list
+D 3.022 rc 1
+D 3.028 rc 0
