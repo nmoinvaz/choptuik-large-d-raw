@@ -1,0 +1,17 @@
+/Users/nathan/Source/choptuik-count/solver/inner_stokes/complex_amp.py:146: RuntimeWarning: overflow encountered in exp
+  q = np.fft.fft(Jth * np.exp(-Pi)) / NTH
+/Users/nathan/Source/choptuik-count/solver/inner_stokes/complex_amp.py:146: RuntimeWarning: invalid value encountered in multiply
+  q = np.fft.fft(Jth * np.exp(-Pi)) / NTH
+/Users/nathan/Source/choptuik-count/solver/inner_stokes/complex_amp.py:146: RuntimeWarning: overflow encountered in multiply
+  q = np.fft.fft(Jth * np.exp(-Pi)) / NTH
+/Users/nathan/venv-314/lib/python3.14/site-packages/numpy/fft/_pocketfft.py:101: RuntimeWarning: invalid value encountered in fft
+  return ufunc(a, fct, axes=[(axis,), (), (axis,)], out=out)
+/Users/nathan/Source/choptuik-count/solver/inner_stokes/inner_np.py:53: RuntimeWarning: invalid value encountered in multiply
+  return self.wt * c * space
+/Users/nathan/venv-314/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in divide
+  err5 = np.dot(K.T, self.E5) / scale
+/Users/nathan/venv-314/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in divide
+  err3 = np.dot(K.T, self.E3) / scale
+FAIL 1 real A = nested.py (r_1, F_3, F_-3 = conj F_3): max relative difference 9.43e+01 (bar 1e-9)
+FAIL 2 Cauchy-Riemann at x = 1.6+0.9i (central quotients along real and imaginary x, h = 0.01): |d_re - d_im|/|d_re| = 1.03e+00 (bar 1e-3), |dS/dx| = 7.350e+04
+FAIL 3 S_1 (late-order read) = sum sigma_k x^k at |x| = 1, M = 3: max relative difference over x = 1, i, -1, e^(i pi/3): 3.67e+04 (bar 1e-3: the fit's own spread plus M's truncation)
