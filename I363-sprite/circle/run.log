@@ -1,0 +1,42 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+**S₁ exists and closes at R = 2 and R = 5, but it is undecided at R = 10, 15 and 20.** The Cauchy route is neither closed nor confirmed. It needs R ≥ 15 (with K = 22), and the double-precision solver does not reach there. All of this is numerical evidence, at M = 3; M = 5 was run only at |x| = 1.
+
+**What closes**
+- On R = 2 and R = 5 (128 grid points each) S₁ returns to its start value after a full loop (4×10⁻¹⁰ and 5×10⁻¹⁰). F₃ returns to 4×10⁻¹² and 7×10⁻¹⁴ (relative), and the winding number about 0 is 0 on both.
+- sup|S₁| is 6.286 (R = 2) and 127.3 (R = 5). The forecast from the 22 stored σ_k was 6.290 and 129.6, at the same arc.
+- The discrete Cauchy coefficients equal the stored σ_k up to M = 3's truncation. The deviation at k ≥ 5 is the same on both circles to two digits, so it is the model and not noise.
+- M = 5 at |x| = 1 is 6–9× closer to the stored series than M = 3.
+
+**Checks, each with a mutation that fails it**
+
+| check | result | bar | mutation, exit 1 |
+|---|---|---|---|
+| real A against `nested.py` | 9.3×10⁻¹¹ | 10⁻⁹ | `norm` |
+| Cauchy–Riemann at x = 1.6+0.9i | 6.3×10⁻⁵ | 10⁻³ | `conj`, `abs` |
+| S₁ against Σσ_k x^k at \|x\| = 1 | 4.2×10⁻⁵ | 10⁻³ | `hshift`, `conj` |
+
+**Where it stops, and the one thing that changes the task**
+- The tuned F₃ has enormous leverage on S₁: κ = |d ln S₁/d ln F₃| is about 9×10³ at x = 3.8, 3×10⁴ at x = 5, and 10⁶ at x = 7.6–10.6.
+- R = 10 reached only arg x = 0.196 (3 % of the circle). R = 15 reached x = 11.25 on the real axis. Past that the continuation landed on another root of the tuning equations.
+- Both runs were stopped at the time cap, so the 8-halving stop rule never fired. No pole, fold or branch point was seen on any path.
+- The finite-ξ₁ residual r₁ that `full_M.py`, `nested.py` and `hier.py` print is not S₁. It differs by 27 % at x = 1. S₁ is therefore read from the late orders of the formal series of each tuned point, and that read matches the stored σ_k.
+- S₁(x̄) is not conj S₁(x), because the σ_k are complex. The partner is S₋₁, so half circle plus reflection only works through S₋₁.
+- `inner_np.residual_demixed` and `hier.demixed_multi` (conjugates, absolute values) are right at real F and wrong at complex amplitude. I did not edit them.
+
+**Is the bound small enough?**
+- At R = 10 the allowed sup|G| is 0.70 (K = 22, ε = 2.6×10⁻³); the 22-term forecast is 8.9. It fails.
+- At R = 15 the allowed value is 1.5×10⁴ against a forecast of 73 (unconverged), so K = 22 has margin; K = 12 has none.
+- A proof would first need the R = 15 circle numerically, with the tuning in double-double or better. After that, a validated version would need roughly 10³ Taylor discs of radius ~0.1 at ≥ 100 bits. That count is a guess from widths, not a measured cost.
+
+**Not done**
+- No M = 5 circle.
+- `check5` (M = 5 against `hier.py`) did not finish after 25 minutes, so I killed it.
+- No R = 10, 15 or 20 circle.
+- No ω ≠ ω∞.
+- I did not run `check_numbers.py --selftest`; it timed out at 280 s and is not on your lint list.
+- `make_doc_index.py check` only passed after I ran `write`, which regenerated the `SOFTWARE.md` folder list.
+- The other four required lints exit 0.
+- The raw records and logs are in `~/out363c/raw/` and `~/out363c/*.log`, not yet in the raw-data repo. Runs from earlier solver versions are discarded and none of their numbers is quoted.
+
+The 11 commits are on `wip/i363-circle`, with patches in `~/out363c/patches/`. The write-up is `proof/P5_scope.md` §7. `~/out363c/REPORT.md` has the commands with exit codes, the proposed findings row and the proposed issue comment.
+exit 0
