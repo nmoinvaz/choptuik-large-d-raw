@@ -1,0 +1,60 @@
+derive: B_tau (from the constraints) - [(n-1) + q] B + (n-1) = 2*B*c*(m**2 - p**2)/x
+derive: d_e1 E - [L dB - B dq] = 0 ; d_e1 d_e2 E - [L d2B - B d2q - dq1 dB2 - dq2 dB1] = 0
+derive: dq/d(p, m, c) = (2(x-c)p/x, 2(x+c)m/x, -(p^2-m^2)/x): True ; q = 1/2[(p-m-(c/x)(p+m))^2 + (1-c^2/x^2)(p+m)^2]: True
+derive: second derivatives of q as in the note: True
+derive: centre: orders x^0 of both equations hold (and force m1 = -p1): True ; p2 + m2 = 2(p1 + p1')/((n+1) c0): True ; q = x^2 [2(n-1)/(n+1) (p1 - p1'/(n-1))^2 - 2 p1'^2/(n^2-1)] + O(x^3): True
+planted: constant q: (n-1)||L^-1||_2 = 0.998504264866395 (exact 0.998504264866394); cosine q: collocation vs Green quadrature 2.14e-14, max B 1.00283875777 <= 1.00284206253, (n-1)||L^-1||_inf = 1.00283875777
+
+D 250.0000  M 32  Delta 1.684955205942  omega 3.728992489  n-1 247.0000  file release_ls_h31_D250.0000.npz
+
+D 1000.0000  M 48  Delta 1.654240854146  omega 3.798228832  n-1 997.0000  file release_ls_h31_D1000.0000.npz
+
+== worst over the nodes and the horizon, per D (n1 = n - 1) ==
+
+size of q and of B - 1
+        D       n-1        q_min        q_max (n-1) q_max (n-1)^2 |B-1|
+   250.00     247.0   +1.927e-06    5.070e-02     12.5228       12.5183
+  1000.00     997.0   +1.337e-07    1.313e-02     13.0948       13.0956
+
+L2: (n-1)||L^-1||_2 over the nodes and the horizon: smallest measured, largest measured, lower bound (n-1)/rms(mu) (smallest), upper bound (n-1)/mu_min (largest), worst measured/bound
+   250.00  0.999896967542  0.999988739693  0.999885628762  0.999999992199  0.999988747494   cond(L) max 1.0978
+  1000.00  0.999993386368  0.999999328162  0.999992652998  0.999999999866  0.999999328296   cond(L) max 1.0152
+
+weighted l1: (n-1)||L^-1||_s worst measured, its bound (worst), worst measured/bound, max ||q - mean q||_s
+   250.00  s=0: 1.000000005 1.000000036 1.000000 (2.8e-02)   s=0.1: 1.000029102 1.000029202 1.000000 (3.5e-02)   s=0.25: 1.000089924 1.000090095 1.000000 (5.1e-02)
+  1000.00  s=0: 1.000000003 1.000000004 1.000000 (7.3e-03)   s=0.1: 1.000001880 1.000001881 1.000000 (9.2e-03)   s=0.25: 1.000005800 1.000005801 1.000000 (1.3e-02)
+
+continuous sup norm and B: max B (= (n-1)||L^-1||_inf), its bound (n-1)/(n-1+q_min), min B, its bound (n-1)/(n-1+q_max); collocation (n-1)||L^-1||_inf; collocation B vs continuous B
+   250.00  nan  nan  nan  nan   grid 1.722854   dcoll nan
+  1000.00  nan  nan  nan  nan   grid 1.366339   dcoll nan
+
+strip sigma = 0.25: worst max|u|/bound on the line Im theta = sigma, worst (n-1)/m_sigma
+   250.00  nan  nan
+  1000.00  nan  nan
+
+first derivatives, worst over nodes: ||dB/dfield||_2 measured, bound, ratio; second-derivative ratio; formula against differences; regularity gap min(q - q_lb)
+   250.00  dc: 2.016e-06 2.043e-06 0.987   dcx_c: 4.981e-04 5.047e-04 0.987   dcx_m: 5.456e-01 5.487e-01 0.994   dcx_mh: 6.331e-01 6.370e-01 0.994   dcx_p: 2.232e-01 2.245e-01 0.994   dm: 2.208e-03 2.221e-03 0.994   dmh: 2.562e-03 2.578e-03 0.994   dp: 9.037e-04 9.087e-04 0.994   d2 ratio 0.984  fd 2.5e+00  reg 3.58e-06
+  1000.00  dc: 3.170e-08 3.177e-08 0.998   dcx_c: 3.160e-05 3.167e-05 0.998   dcx_m: 2.761e-01 2.765e-01 0.999   dcx_mh: 3.237e-01 3.242e-01 0.999   dcx_p: 1.135e-01 1.137e-01 0.999   dm: 2.769e-04 2.773e-04 0.999   dmh: 3.247e-04 3.251e-04 0.999   dp: 1.138e-04 1.140e-04 0.999   d2 ratio 0.998  fd 2.4e+00  reg 1.59e-07
+
+centre, q = x^2 q2 + O(x^3): max|p1|, max|p1'|, q2 min, q2 max, bound -2 max|p1'|^2/(n^2-1), first node's max q / (x^2 q2 max)
+   250.00  0.1663  0.7933  -9.686e-06  5.4852e-02  -2.047e-05  1.010
+  1000.00  0.0819  0.3903  -2.827e-07  1.3399e-02  -3.058e-07  1.002
+
+c-equation check (cnode), relative residual; the state's delta_gain (meta)
+   250.00  3.26e-02   delta_gain 1.24e+09
+  1000.00  8.15e-03   delta_gain 8.91e+04
+
+FAIL: 13 checks
+  - derive: B's equation from the constraints differs from the code's
+  - D 250: x0.300: second-derivative formula differs from central differences by 2.29
+  - D 250: x0.400: second-derivative formula differs from central differences by 2.16
+  - D 250: x0.500: second-derivative formula differs from central differences by 2.52
+  - D 250: x0.600: second-derivative formula differs from central differences by 1.96
+  - D 250: x0.700: second-derivative formula differs from central differences by 2.41
+  - D 250: cnode residual 0.0326 (relative to |ln c|) above 1e-05
+  - D 1000: x0.300: second-derivative formula differs from central differences by 2.09
+  - D 1000: x0.400: second-derivative formula differs from central differences by 2.16
+  - D 1000: x0.500: second-derivative formula differs from central differences by 2.08
+  - D 1000: x0.600: second-derivative formula differs from central differences by 1.9
+  - D 1000: x0.700: second-derivative formula differs from central differences by 2.41
+  - D 1000: cnode residual 0.00815 (relative to |ln c|) above 1e-05

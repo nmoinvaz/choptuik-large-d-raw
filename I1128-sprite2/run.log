@@ -1,0 +1,44 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+The bound is written up and checked: the note is `notes/SLAVING_BOUND.md` and the script is `solver/lit_gaps_dss/slaving_bound.py`. Every check passes on all nine states (54 solves, D 250 to 32000). The proofs are by hand and not reviewed, and the numbers are float64, not enclosures. The run took under 11 minutes (03:02 to 03:13). The launcher didn't keep its exit code, but the script prints `all checks pass (9 states)` only on a zero return.
+
+**What the lemma says.** Write μ = n − 1 + q.
+- **L² norm:** 1/rms(μ) ≤ ‖L⁻¹‖₂ ≤ 1/(n − 1 + q_min). This holds exactly for the collocation matrix.
+- **Sup norm, continuous operator:** ‖L⁻¹‖_∞ = max B/(n − 1) ≤ 1/(n − 1 + q_min), and B > 0 always.
+- **Strip and weighted Fourier norms:** the strip bound is 1/(n − 1 + min Re q). The weighted-ℓ¹ bound is 1/(n − 1 + q̄ − ‖q − q̄‖_σ), and it holds exactly on the grid.
+- **Derivatives:** ∂B and ∂²B in p, m, c have explicit constants, and the c equation's factor n − 1 drops out of its derivative.
+- **Hypothesis on q:** only q_min > −(n − 1).
+- **Centre:** q = O(x²) with negative part ≤ 2x²p₁′²/(n² − 1).
+- **Horizon:** q = 2m_h² ≥ 0, so the bound is 1/(n − 1) with no hypothesis.
+
+**On the states.**
+- q_min ≥ −4.8×10⁻⁶ against n − 1 ≥ 247.
+- (n − 1)q_max stays between 12.5 and 13.3, so q = O(1/n).
+- (n − 1)‖L⁻¹‖₂ lies in [1 − 1.0×10⁻⁴, 1].
+
+**Collocation matrix.** Its own ∞-norm is not 1/(n − 1). It is 1.72/(n − 1) at D 250 and 1.01/(n − 1) at D 32000, because the kernel is narrower than the grid spacing. A certificate on a matrix must use L² or the weighted ℓ¹ norm.
+
+**Controls.** `--mutate=flux`, `nm1`, `bound` and `planted` each exit 1. `flux` is caught by the symbolic check and by an independent check against the states' own c values. `nm1` is caught only by the c-value check.
+
+**Lints.** `wrap_prose.py --since origin/main`, `proof_status_lint.py`, `check_links.py`, `make_doc_index.py check` and `check_la_sites.py` all exit 0.
+
+**Forecast misses.** Disclosed in the note and the report:
+- (n − 1)‖L⁻¹‖₂ at D 8000 came out 4% outside my bound.
+- q_min/(n − 1) at D 250 was 1.9×10⁻⁸ against my 10⁻⁸.
+- The run took minutes, not 30 s.
+- I had already printed q's range before writing the forecast.
+
+**Earlier failed run.** An earlier run failed 38 checks, caused by undersampled maxima in the script. I fixed the sampling and kept the tolerances.
+
+**Not given.**
+- The p, m, c blocks of the linearization.
+- The horizon series' growth.
+- The centre's x^(1−n) mode.
+- Δ's near-null directions.
+- The θ-tail.
+- x between the nodes.
+
+**Open items for t5.**
+- `~/out1128/final_run.log` needs a raw-data folder, which I did not create. The note cites it as `slaving_bound_run.log`.
+- `~/out1128/REPORT.md` holds the commit list, every command with its exit code, the proposed findings row (391 characters) and the proposed issue comment.
+- Two commits are on `wip/i1128-slaving`: the script, and the note plus the regenerated index rows in `notes/README.md` and `SOFTWARE.md`. Patches are in `~/out1128/patches/`.
+exit 0

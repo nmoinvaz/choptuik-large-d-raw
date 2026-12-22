@@ -1,0 +1,35 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+(H-J) now holds with the outer radius held fixed, at ln n₀ = 73.89, 50, 45, 40, 30 and 20, for every n ≥ n₀. The status is *certified, not reviewed*. It was done at Z_B = 0.6/(cos 0.3 · 73.89) = 0.00849981 (`--kappa1=0.6/73.89`). HJ_scope.md and B_chain.md §1 write that as 0.0085, which is a rounding up.
+
+**Results**
+- **Lemma LC:** it closes at every ln n₀ tried, with ratios at most 0.9901. The Lipschitz θ is 0.7355 from 73.89 down to 30 and 0.7365 at 20.
+- **Lemma J:** θ is 0.17593 from 73.89 down to 30 and 0.17617 at 20.
+- **Default unchanged:** with no option at 73.89, the record, `b8m_lc_lip.json` and `b8m_lcj.json` equal the stored ones apart from `time`. With the option, the extra fields `kappa1_spec`, `kappa1` and `Z_B` are the only change.
+- **Z_B = 0.0101 at ln n₀ = 45:** it fails on "c lower bound on F", exit 1, as it must.
+- **Lemma D′ for Lemma LC and Lemma J:** it is written as HJ_scope.md §3.6. I read every use of `n0`, `nf`, `la.log(n)`, `Rout` and `rho_max` in the scripts, and found no constant that is not monotone in n. A numeric cross-check agrees: the 45 record's closure map is nowhere larger at higher ln n₀, and fails in the control direction at 40 and 30.
+
+**The option**
+- `--kappa1=A/B` sets κ₁ = A·ln n₀/B, so R_out² = Z_B n₀ with the same Z_B at every ln n₀. `--zb=Z` sets Z_B directly.
+- The decimals are arb balls that contain them. ρ_max takes the upper end of the ball. Lemma J's u* ≤ Z_B check needs u* below the ball's lower end. So the radius is never smaller than the exact one.
+- Records carry the radius fields only when the option is given.
+- `b8m_lcj.py` and `b8m_lc_numcheck.py` refuse a record with another radius (exit 1). The control `--mutate=radius` scales κ₁ and Z_B by 1.001 and fires in both.
+- `b8m_lc_numcheck.py` at 45 passes all three checks.
+
+**Two additions you didn't ask for**
+- `b8m_lcj.py` now checks that x*(n₀) lies in the band F, with control `--mutate=xF`. It held by hand at every ln n₀ tried, but nothing in the scripts checked it.
+- `hj_probe.py monotone` checks the coefficient signs behind the monotonicity argument, with control `--mutate=jneg`.
+- The probe's GeoLC patch is gone: `route2` passes the option instead.
+
+**Not done**
+- The independent review is open.
+- ln n₀ below 20 stays numerical evidence.
+- B5(1) below 54, B5(2) and B7 (89.75) are untouched.
+- B_chain.md §13 and §14 still state their lemmas for n₀ = e^73.89. I did not edit them.
+
+**Other points**
+- Lemma J takes 5 s, not the 60 s HJ_scope.md gave.
+- The stored `b8m_lc_numcheck_n1e3.log` shows "jump of the two continuations 1.40e-20". Both `origin/main` and this branch print 1.20e-20 here. The checks pass either way.
+- θ₀ and h_Sp change from record to record (h_Sp is 6×10⁻⁷ at 73.89 and 3×10⁵ at 20). Each ln n₀ row is its own certificate, valid from its own n₀.
+
+The `proof_status_lint`, `wrap_prose --since origin/main`, `check_links`, `make_doc_index check` and `check_la_sites` all exit 0. The branch has four commits and the patches are in `~/out366k/patches/`. `REPORT.md` has the commands, the proposed findings row and the issue comment. Raw files are in `~/out366k/`.
+exit 0

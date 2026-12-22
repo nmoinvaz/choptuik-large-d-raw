@@ -1,0 +1,90 @@
+From 25572b344335fab62ac3400f0020b82a93ab2d75 Mon Sep 17 00:00:00 2001
+From: Nathan Moinvaziri <nathan@nathanm.com>
+Date: Tue, 22 Dec 2026 02:21:45 +0000
+Subject: [PATCH 2/4] b8m_lcj: refuse a record with x* below x_F; hj_probe: use
+ the radius option
+
+Lemma J reads its endpoint terms in the band F, which needs x*(n_0) >= x_F. hj_probe route2 passes --kappa1 instead of patching GeoLC, and gains a monotone check of the coefficient signs.
+---
+ solver/proof/b8m_lcj.py  |  7 +++++--
+ solver/proof/hj_probe.py | 24 +++++++++++++++++++++++-
+ 2 files changed, 28 insertions(+), 3 deletions(-)
+
+diff --git a/solver/proof/b8m_lcj.py b/solver/proof/b8m_lcj.py
+index fa7dc010..3375a0c4 100644
+--- a/solver/proof/b8m_lcj.py
++++ b/solver/proof/b8m_lcj.py
+@@ -34,7 +34,7 @@ actual endpoint value a contraction in both norms), so v = 0.
+     fast kernel without decay: Gam_S multiplied by n), Om (the slow coupling |omega| multiplied by 1e4)
+     mutations (a check must refuse, exit 1): ustar (u* = 0.0090 > Z_B: the segment check), outer (records picked by L0
+     alone: on a log whose last record at L0 has the other mode, the mode check), radius (this run's kappa_1 and Z_B
+-    times 1.001: the radius check)
++    times 1.001: the radius check), xF (u* = 1e-30: x* below x_F, so not in the band F)
+ """
+ import json
+ import sys
+@@ -232,11 +232,14 @@ def main():
+         return 1
+     g = LC.GeoLC(K, L0, xa=rec.get("xa", "1.5"), atoms=at,
+                  **({} if spec is None else dict(kappa1=LC.radius_kappa1(spec, L0))))
+-    ustar = arb("0.0090") if MUT == "ustar" else USTAR
++    ustar = arb("0.0090") if MUT == "ustar" else arb("1e-30") if MUT == "xF" else USTAR
+     ZB = g.Rout ** 2 / g.n0
+     if not ustar <= ZB:
+         print(f"u* = {float(ustar)} is not below Z_B = {float(ZB):.6g}: the Stokes segment leaves the domain")
+         return 1
++    if not ustar * g.n0 > g.xF ** 2:          # the endpoint terms are read in the band F, |x*| >= x_F, for every n >= n_0
++        print(f"x*(n_0)^2 = u* n_0 = {float(ustar * g.n0):.4g} is not above x_F^2 = {float(g.xF ** 2):.4g}: x* is not in F")
++        return 1
+     k = LC.known_lc(g)
+     kc = LC.kernel_lc(g, k)
+     h = LC.unflat({s: arb(repr(v)) for s, v in rec["hyp"].items()})
+diff --git a/solver/proof/hj_probe.py b/solver/proof/hj_probe.py
+index 8d62c148..3b524a73 100644
+--- a/solver/proof/hj_probe.py
++++ b/solver/proof/hj_probe.py
+@@ -14,6 +14,9 @@ from 45 stops at |x| = n^0.3, and x*/n^0.3 = u*^(1/2) n^0.2. Subcommands:
+                      b8m_formal's series with no bound algebra: ||Lambda^-1(x*)||, |Phi^-(x*)|, sup||H'|| ; and the
+                      remainder proxy R_K' = Z^K' - Z^K along the segment against h w of a record
+   b5                 B5(1)'s state bound on the segment: W = Z_out^K' - Z_in in B5's variables against x_j m_j / n
++  monotone           the signs that make b8m_lc.py's n-evaluations (kernel_lc, d0) monotone in n: coefficients c >= 0 and
++                     n^-j with j >= 0 in Neta, det-1, Gamma, and j >= K + 1 in rho4 (HJ_scope.md 3.6); --mutate=jneg
++                     lowers every j by 2 and must fail
+   check              the planted case and the controls (exit 0 only if every check passes and every mutation is caught)
+ 
+     python3 hj_probe.py check [--mutate=NAME]
+@@ -256,6 +259,24 @@ def cmd_report():
+         print("  |W_j| / (x_j m_j / n) over the segment (B5(1)): max " + ", ".join(f"{j} {mx[j]:.3g}" for j in mx))
+ 
+ 
++def cmd_monotone():
++    """the coefficient dictionaries b8m_lc.py evaluates at n0 as sum c n0^-j m^..: each term must not grow with n"""
++    import b8m_atoms as AT
++    D, _ = AT.atoms(4, "2e-6", "2e-6")
++    shift = 2 if MUT == "jneg" else 0
++    need = dict(Neta=0, **{"det-1": 0, "Gamma": 0, "rho4": 4 + 1})       # lowest allowed j (K = 4: rho4 is O(n^-(K+1)))
++    bad = []
++    for nm, jmin in need.items():
++        cf = D[nm]["coef"]
++        for (j, m), c in cf.items():
++            if j - shift < jmin or not c.lower() >= 0:
++                bad.append((nm, j - shift, m))
++        print(f"{'ok  ' if not any(b[0] == nm for b in bad) else 'FAIL'} {nm}: {len(cf)} terms, j in "
++              f"[{min(j for j, _ in cf) - shift}, {max(j for j, _ in cf) - shift}] (need >= {jmin}), min c {float(min(c.lower() for c in cf.values())):.4g}")
++    print("exit 1" if bad else "exit 0")
++    return 1 if bad else 0
++
++
+ def cmd_check():
+     import mpmath as mp
+     bad = []
+@@ -313,4 +334,5 @@ def cmd_check():
+ 
+ if __name__ == "__main__":
+     cmd = ARGS[0] if ARGS else "check"
+-    sys.exit({"segment": cmd_segment, "route2": cmd_route2, "report": cmd_report, "check": cmd_check}.get(cmd, lambda: 2)() or 0)
++    sys.exit({"segment": cmd_segment, "route2": cmd_route2, "report": cmd_report, "check": cmd_check,
++                "monotone": cmd_monotone}.get(cmd, lambda: 2)() or 0)
+-- 
+2.53.0
+

@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/sprite/w366k/solver/proof/b8m_lc.py", line 865, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/sprite/w366k/solver/proof/b8m_lc.py", line 823, in main
+    ok, h, Ph, k, kc, rec = closure(g, iters=int(OPTS.get("iters", "200")))
+                            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w366k/solver/proof/b8m_lc.py", line 765, in closure
+    nh, dg = improve_lc(geo, k, kc, h)
+             ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/sprite/w366k/solver/proof/b8m_lc.py", line 584, in improve_lc
+    o = evaluate(geo, k, kc, h, verbose=verbose)
+  File "/home/sprite/w366k/solver/proof/b8m_lc.py", line 467, in evaluate
+    R1 = build(RS, RbH, Rc, RV)
+  File "/home/sprite/w366k/solver/proof/b8m_lc.py", line 359, in build
+    raise ValueError(f"c lower bound on {r}")
+ValueError: c lower bound on F
+exit 1

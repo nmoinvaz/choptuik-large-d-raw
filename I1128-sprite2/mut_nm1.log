@@ -1,0 +1,49 @@
+derive: B_tau (from the constraints) - [(n-1) + q] B + (n-1) = 0
+derive: d_e1 E - [L dB - B dq] = 0 ; d_e1 d_e2 E - [L d2B - B d2q - dq1 dB2 - dq2 dB1] = 0
+derive: dq/d(p, m, c) = (2(x-c)p/x, 2(x+c)m/x, -(p^2-m^2)/x): True ; q = 1/2[(p-m-(c/x)(p+m))^2 + (1-c^2/x^2)(p+m)^2]: True
+derive: second derivatives of q as in the note: True
+derive: centre: orders x^0 of both equations hold (and force m1 = -p1): True ; p2 + m2 = 2(p1 + p1')/((n+1) c0): True ; q = x^2 [2(n-1)/(n+1) (p1 - p1'/(n-1))^2 - 2 p1'^2/(n^2-1)] + O(x^3): True
+planted: constant q: (n-1)||L^-1||_2 = 0.998504264866395 (exact 0.998504264866394); cosine q: collocation vs Green quadrature 2.14e-14, max B 1.00283875777 <= 1.00284206253, (n-1)||L^-1||_inf = 1.00283875777
+
+D 250.0000  M 32  Delta 1.684955205942  omega 3.728992489  n-1 247.0000  file release_ls_h31_D250.0000.npz
+
+D 1000.0000  M 48  Delta 1.654240854146  omega 3.798228832  n-1 997.0000  file release_ls_h31_D1000.0000.npz
+
+== worst over the nodes and the horizon, per D (n1 = n - 1) ==
+
+size of q and of B - 1
+        D       n-1        q_min        q_max (n-1) q_max (n-1)^2 |B-1|
+   250.00     247.0   -4.810e-06    5.070e-02     12.5228     1871.1343
+  1000.00     997.0   -2.866e-08    1.313e-02     13.0948     8052.9040
+
+L2: (n-1)||L^-1||_2 over the nodes and the horizon: smallest measured, largest measured, lower bound (n-1)/rms(mu) (smallest), upper bound (n-1)/mu_min (largest), worst measured/bound
+   250.00  0.972535032516  0.997243741443  0.972377201171  1.000004809546  0.997242737161   cond(L) max 111.5661
+  1000.00  0.992728990881  0.999327121448  0.992717779213  1.000000028656  0.999327100930   cond(L) max 174.6039
+
+weighted l1: (n-1)||L^-1||_s worst measured, its bound (worst), worst measured/bound, max ||q - mean q||_s
+   250.00  s=0: 0.997586812 1.000008828 0.997584 (2.8e-02)   s=0.1: 0.997669335 1.007265171 0.996950 (3.5e-02)   s=0.25: 0.997836177 1.022757912 0.995602 (5.1e-02)
+  1000.00  s=0: 0.999409769 1.000003585 0.999409 (7.3e-03)   s=0.1: 0.999429518 1.001878738 0.999256 (9.2e-03)   s=0.25: 0.999469288 1.005816975 0.998934 (1.3e-02)
+
+continuous sup norm and B: max B (= (n-1)||L^-1||_inf), its bound (n-1)/(n-1+q_min), min B, its bound (n-1)/(n-1+q_max); collocation (n-1)||L^-1||_inf; collocation B vs continuous B
+   250.00  nan  nan  nan  nan   grid 1.110243   dcoll nan
+  1000.00  nan  nan  nan  nan   grid 1.108293   dcoll nan
+
+strip sigma = 0.25: worst max|u|/bound on the line Im theta = sigma, worst (n-1)/m_sigma
+   250.00  nan  nan
+  1000.00  nan  nan
+
+first derivatives, worst over nodes: ||dB/dfield||_2 measured, bound, ratio; second-derivative ratio; formula against differences; regularity gap min(q - q_lb)
+   250.00  dc: 3.069e-04 4.966e-04 0.624   dcx_c: 3.158e-04 5.128e-04 0.624   dcx_m: 4.131e-01 5.584e-01 0.754   dcx_mh: 4.773e-01 6.589e-01 0.724   dcx_p: 1.704e-01 2.252e-01 0.756   dm: 4.012e-01 5.407e-01 0.754   dmh: 4.510e-01 6.191e-01 0.729   dp: 1.694e-01 2.238e-01 0.757   d2 ratio 0.368  fd 1.7e-06  reg 1.39e-08
+  1000.00  dc: 1.974e-05 3.154e-05 0.628   dcx_c: 1.988e-05 3.180e-05 0.627   dcx_m: 2.074e-01 2.777e-01 0.751   dcx_mh: 2.429e-01 3.270e-01 0.743   dcx_p: 8.545e-02 1.138e-01 0.751   dm: 2.059e-01 2.755e-01 0.751   dmh: 2.394e-01 3.218e-01 0.744   dp: 8.533e-02 1.136e-01 0.751   d2 ratio 0.293  fd 1.5e-06  reg 4.47e-09
+
+centre, q = x^2 q2 + O(x^3): max|p1|, max|p1'|, q2 min, q2 max, bound -2 max|p1'|^2/(n^2-1), first node's max q / (x^2 q2 max)
+   250.00  0.1663  0.7933  -6.572e-02  8.3040e-02  -4.196e-01  0.656
+  1000.00  0.0819  0.3903  -1.607e-02  2.0426e-02  -1.015e-01  0.655
+
+c-equation check (cnode), relative residual; the state's delta_gain (meta)
+   250.00  5.50e-01   delta_gain 1.24e+09
+  1000.00  5.50e-01   delta_gain 8.91e+04
+
+FAIL: 2 checks
+  - D 250: cnode residual 0.55 (relative to |ln c|) above 1e-05
+  - D 1000: cnode residual 0.55 (relative to |ln c|) above 1e-05

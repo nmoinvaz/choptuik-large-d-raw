@@ -1,0 +1,30 @@
+From 48a0fb3b44738ffcabf4c396fecfcbfd3ad39bc3 Mon Sep 17 00:00:00 2001
+From: Nathan Moinvaziri <nathan@nathanm.com>
+Date: Tue, 22 Dec 2026 03:07:43 +0000
+Subject: [PATCH 4/4] proof: note that theta0 and h_Sp are per-record in
+ HJ_scope.md
+
+Each ln n_0 row is its own certificate; theta0 is not monotone in ln n_0.
+---
+ proof/HJ_scope.md | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/proof/HJ_scope.md b/proof/HJ_scope.md
+index 4079d4d3..46b1d5b6 100644
+--- a/proof/HJ_scope.md
++++ b/proof/HJ_scope.md
+@@ -352,8 +352,9 @@ python3 b8m_lc_numcheck.py 1000 --log=L45.log --L0=45 $RAD
+ | 30 | same | 3.5863×10⁶ | 0.73547 | 0.1759313 (2.33×10⁻³), 0.10801 | 257 |
+ | 20 | same | 3.5866×10⁶ | 0.73648 | 0.1761729 (4.46×10⁻⁴), 0.10813 | 257 |
+ 
+-(The times are with four jobs on 8 cores; Lemma J takes 5 s, not 60.) Raw files: `~/out366k/` (t5 moves them to the
+-raw-data repository).
++(The times are with four jobs on 8 cores; Lemma J takes 5 s, not 60. θ₀ is not monotone in ln n₀ (4.46×10⁻⁴ at 20,
++2.33×10⁻³ at 30): each row is its own certificate, valid from its own n₀. h_Sp grows from 6.0×10⁻⁷ at 73.89 to 3×10⁵ at
++20.) Raw files: `~/out366k/` (t5 moves them to the raw-data repository).
+ 
+ Controls:
+ - *The default is unchanged.* Without the option at 73.89 the record equals `b8m_lc_K4.log`'s, `b8m_lc_lip.json` and
+-- 
+2.53.0
+
