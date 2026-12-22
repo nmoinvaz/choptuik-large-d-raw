@@ -1,0 +1,14 @@
+== python3 hj_review_mono.py --rec=L45.log --L0=45
+ln n0' = 45.0: max P/h = 0.9901; entries with P >= h: 0; kernel constants worse than at 45: none
+ln n0' = 50.0: max P/h = 0.9901; entries with P >= h: 0; kernel constants worse than at 45: none
+ln n0' = 60.0: max P/h = 0.9901; entries with P >= h: 0; kernel constants worse than at 45: none
+ln n0' = 73.89: max P/h = 0.9901; entries with P >= h: 0; kernel constants worse than at 45: none
+ln n0' = 100.0: max P/h = 0.9901; entries with P >= h: 0; kernel constants worse than at 45: none
+ln n0' = 200.0: max P/h = 0.9901; entries with P >= h: 0; kernel constants worse than at 45: none
+exit 0 
+exit 0
+== python3 hj_review_mono.py --rec=L45.log --L0=45 --mutate=below
+ln n0' = 40.0: max P/h = 0.9904; entries with P >= h: 1 (Sp 12.1...); kernel constants worse than at 45: {'sstar': 0.9999999734020377, 'HF': 1.0000000051347744, 'NF': 0.9999999589570846, 'KF': 1.0000000290942197, 'gF': 1.0000000586949203, 'gNa': 12.182493964943841, 'gNb': 12.182495150400541, 'NL': 0.006737946999085467}
+ln n0' = 30.0: max P/h = 1.0382; entries with P >= h: 2 (S.L 1.04, Sp 1.79e+03...); kernel constants worse than at 45: {'sstar': 0.9999957018736775, 'HF': 1.0000008297602017, 'NF': 0.9999933676759813, 'KF': 1.000004701526679, 'gF': 1.0000094849068673, 'gNa': 1808.0424859495326, 'gNb': 1808.070950169888, 'etaL': 1.0000000000046423, 'NL': 3.0590232050142006e-07}
+exit 1 (mutation below)
+exit 1

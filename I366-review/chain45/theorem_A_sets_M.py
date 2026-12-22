@@ -1,0 +1,1 @@
+/home/sprite/w366r/solver/proof/theorem_A_sets_M.py

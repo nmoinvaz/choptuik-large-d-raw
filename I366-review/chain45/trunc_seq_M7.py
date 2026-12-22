@@ -1,0 +1,1 @@
+/home/sprite/w366r/solver/proof/trunc_seq_M7.py

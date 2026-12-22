@@ -1,0 +1,1 @@
+/home/sprite/w366r/solver/proof/lightcone_exponents.py

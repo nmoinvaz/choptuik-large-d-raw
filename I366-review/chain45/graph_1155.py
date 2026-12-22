@@ -1,0 +1,1 @@
+/home/sprite/w366r/solver/proof/graph_1155.py

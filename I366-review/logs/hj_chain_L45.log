@@ -1,0 +1,67 @@
+== python3 b8m_scan.py 4 45 --outer=arc --d0=1e7 --rA=2e-6 --rW=2e-6 --log=h8scan_45.log   (B8, arc mode)
+{"K": 4, "L0": 45.0, "outer": "arc", "rho_max": 1.5230021504099487e-08, "d0": "1e7", "kernel": {"sstar": 0.29552003454903647, "HF": 12.490421473027647, "NF": 65562504.113962464, "KF": 1.0000008035588104, "gF": 0.0002544631891094501, "gN0": 0.9353982622765187, "gN1": 6.989011113383906e-09, "KN": 1.0000001057080015}, "iters": 3, "last_rel_changes": [1.0, 0.007516859728356818, 1.1853391694119682e-08]
+scan_rc=0
+== python3 b8m_h8.py 4 45 --outer=arc --log=h8scan_45.log --d0=1e7   (H8)(ii))
+K = 4, ln n0 = 45, box rA = 2e-6, rW = 2e-6, gamma = 0.3, W_cut = 2.6
+  bootstrap re-verified over the box: P(h) < h: True; h = V 5.6173e+07, S 6.621e+05, b 6.7149e+05, c 1.1167e+07; P(h) = V 5.1089e+07, S 6.0191e+05, b 6.1044e+05, c 1.0159e+07
+  delta_P   <= 8.28376e-05   (remainder 3.25e-12, series 8.28376e-05, eta 2.1e-56; delta_ref 1)
+  delta_Phi <= 180.125   (remainder 104, series 76.5685, eta 1.4e-46; delta_ref 200)
+  delta_C   <= 3.23126   (remainder 3.2e-13, series 3.23126, eta 2.1e-56; delta_ref 10)
+  delta_th  <= 6.46317   (remainder 1.26e-06, series 6.46316, eta 0; delta_ref 20)
+  series P: per harmonic {-1: 8.283761328063307e-05, 1: 8.283761328063307e-05}; leading terms {'eps^1 z^0 [-1]': (0.0, 0.0, 4.11272704923249e-05), 'eps^1 z^0 [1]': (0.0, 0.0, 4.11272704923249e-05)}; r
+  series Phi: per harmonic {-1: 76.56847289961229, 1: 76.56847289961229}; leading terms {'eps^1 z^1 [-1]': (-15.714169047704788, -74.93015179366994, 76.56018990278244), 'eps^1 z^1 [1]': (-15.714169047
+  series C: per harmonic {-2: 1.6156319264190695, 0: 3.23126377332955, 2: 1.6156319264190695}; leading terms {'eps^1 z^0 [-2]': (-1.6156291738520157, 0.0, 1.6156291728839278), 'eps^1 z^0 [0]': (-3.231
+  series th: per harmonic {-2: 3.2315819368224923, 0: 6.463164906272522, 2: 3.2315819368224923}; leading terms {'eps^1 z^0 [-2]': (-3.2312583477040313, 0.0, 3.2312583308666945), 'eps^1 z^0 [0]': (-6.4
+(H8)(ii) with delta <= delta_ref: PROVED
+h8_rc=0
+== python3 b8m_scan.py 4 44 ... and b8m_h8.py 4 44 ... (control: (H8)(ii) must fail)
+  delta_P   <= 8.31244e-05   (remainder 8.84e-12, series 8.31244e-05, eta 9.4e-55; delta_ref 1)
+  delta_Phi <= 203.055   (remainder 126, series 76.5685, eta 4.1e-45; delta_ref 200)
+  delta_C   <= 3.23126   (remainder 8.69e-13, series 3.23126, eta 9.4e-55; delta_ref 10)
+  delta_th  <= 6.46317   (remainder 2.3e-06, series 6.46317, eta 0; delta_ref 20)
+(H8)(ii) with delta <= delta_ref: NOT PROVED
+{"K": 4, "L0": 44.0, "rA": "2e-6", "rW": "2e-6", "gamma": "0.3", "closes": true, "hyp": {"V": 56173094.70332018, "S": 66
+h8_rc=1
+== (a copy of solver/proof with b5_bounds_k0.3_Z0.0085.json replaced by b5_bounds.py --n0exp=45 --rhoW=1e6 --json, b8m_h8_K4_L45_arc.log = the (H8) run above)
+== python3 b5_jump.py --h8log=b8m_h8_K4_L45_arc.log --json=jump45.json
+B5(1) certificate: kappa = 0.3, Z = 0.0085, ln n0 = 73.8883; matching radius Z cos(kappa) = 0.008120 >= u* = 0.0081: True
+(H8) data certified by B8: delta = (P 8.28e-05, Phi 180.125, C 3.23126, vt 6.46317) <= delta_ref {'P': 1.0, 'F': 200.0, 'C': 10.0, 'v': 20.0}: True
+superposition check (delta_ref vs the directly certified x): worst relative difference 3.13e-03 (< 0.02): PASS
+B5(1) bound for these data: x_Phi = (42261.8, 41193.2) (mu = -1, +1)
+lemma L at u*: eps_L = 0.35269, ||V^-1||_inf = 1.48096, max Re lambda = 1.731279
+B5(2): V^-1 L(Psi_out) = (I + R~) V^-1 k + E~, ||R~|| <= 0.35269, |E~| <= C_E/n with C_E = 2.690151e+33 = e^76.9749
+   e^(1/(2u*)) = e^61.7284; u*^(1 - mu_hi) = 33.844
+   derivatives (Cauchy, real p within 1e-6 of x^): |d E~| <= C_E/(n 1e-6) = e^90.7904/n, ||d R~|| <= 3.527e+05
+   ln n =  73.89: |E~| <= 2.187e+01
+   ln n =  80.00: |E~| <= 4.855e-02
+   ln n =  85.00: |E~| <= 3.271e-04
+   ln n =  90.00: |E~| <= 2.204e-06
+   ln n =  95.00: |E~| <= 1.485e-08
+   ln n = 100.00: |E~| <= 1.001e-10
+   ln n = 105.00: |E~| <= 6.743e-13
+all checks: PASS
+exit 0
+== python3 b7_ift.py --jump=jump45.json --json=ift45.json   (rows 86 to 90 and the last line)
+   ln n =  86.00: Krawczyk False (margins -1.47e-08, -1.03e-08), degree False, |Q| <= 3.02e-10, |p_n - p*| <= 1.34e-08
+   ln n =  87.00: Krawczyk False (margins -4.86e-09, -3.19e-09), degree False, |Q| <= 1.11e-10, |p_n - p*| <= 4.93e-09
+   ln n =  88.00: Krawczyk False (margins -1.25e-09, -5.58e-10), degree False, |Q| <= 4.09e-11, |p_n - p*| <= 1.81e-09
+   ln n =  89.00: Krawczyk True (margins 8.35e-11, 4.09e-10), degree False, |Q| <= 1.50e-11, |p_n - p*| <= 6.68e-10
+   ln n =  90.00: Krawczyk True (margins 5.73e-10, 7.65e-10), degree True, |Q| <= 5.54e-12, |p_n - p*| <= 2.46e-10
+=> for every n >= n0 = e^89.75 (D = n + 2): exactly one p_n in X satisfies the outer selection condition L(Psi_out) = 0, and |p_n - p*|_inf <= C7/n with C7 = 2.9969e+29 = e^67.873
+== python3 n0_levers.py   (same copy, b5_jump_d0_1e7.json replaced by jump45.json; exit 1 = does not land on the certified 89.75 / e^76.9417)
+Theorem B(1)'s threshold, term by term (double precision, from the stored certificate files)
+  u* = 0.0081, mu+ = 1.731279, ||V^-1|| = 1.48096, ||V|| = 1.24261, eps_L = 0.35269
+  x_Phi = (42261.8, 41193.2) (mu = -1, +1; forcing + delta of (H8) at d0 = 1e7)
+  1/(2u*)            61.728
+  (1-mu+) ln u*       3.522
+  ln ||V^-1||         0.393
+  ln(x_Phi sum)      11.332
+  ln C_E             76.975   (stored b5_jump_d0_1e7.json: 76.9749)
+  B7 degree margin   12.690   = ln(||V|| ||V^-1|| ||l~|| / ((1 - ||R||) min|J_D|)): ||l~|| = 1.6254e-06, ||R|| = 0.6490, min|J_D| = 2.6262e-11 (stored 2.6262e-11)
+     of which ln(1/min|k| on dX) = 11.426, ln(||V||/(1 - ||R||)) = 1.264
+  continuous crossings: degree 89.665 (= ln C_E + margin = 89.665), Krawczyk 88.898
+  B7 on b7_ift.py's grid (0.25): first ln n where both pass = 89.75 (stored 89.75)
+  B5(1) domain kappa1/(Z cos kappa) = 73.888; B8 alone: closes at 62.0, fails at 58.0 (b8m_scan_K4_box.log)
+  => ln n0 = max(B7 89.75, B5(1) 73.89, B8 62.0) = 89.75   (certified 89.75)
+check: lands on 89.75 and on ln C_E = 76.9417: FAIL
+exit 1

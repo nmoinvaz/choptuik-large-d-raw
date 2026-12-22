@@ -1,0 +1,1 @@
+/home/sprite/w366r/solver/proof/n0_growth.py

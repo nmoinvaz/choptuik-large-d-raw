@@ -1,0 +1,1 @@
+/home/sprite/w366r/solver/proof/review_M2_d2mid.py

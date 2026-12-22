@@ -1,0 +1,1 @@
+/home/sprite/w366r/solver/proof/m7_c2_kit.sh
