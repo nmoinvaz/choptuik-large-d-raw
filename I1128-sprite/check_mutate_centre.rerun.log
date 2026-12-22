@@ -1,0 +1,9 @@
+state /home/sprite/states/release_ls_h31_D1000.0000.npz D 1000 M 48
+FAIL 1a centre series' rows at x 0.2, 0.45, 0.6 (M 8, K 220): 1e-0.0, 1e0.0, 1e0.1, bar 1e-55 (6 s)
+PASS 1a horizon series' rows at x 0.6, 0.7, 0.8, 0.9 (M 8, ks 170, a 1): 1e-54.7, 1e-78.2, 1e-111.1, 1e-121.1, bar 1e-45
+PASS 1b horizon series against mobius_mp.py (M 4, ks 50): largest relative difference 1.65e-124, bar 1e-100
+FAIL 1b centre series against interior_s.centre0 in float64 (M 4, K 60): largest per-order difference over the order's largest 2.0e+00, bar 1e-9
+FAIL 2 stored state, join rows, M 48, D 1000, hp's 2 pi (state's F 4.7e-22, bar 1e-48): 2 pi dd: max |F| 3.51e+46 over p (harmonics <= 31), m, c; p 1.07e+46 m 3.51e+46 c 3.37e+44; p's held harmonics 33..47 2.90e+46; series tails 3.3e-83 4.5e+46 (horizon, centre) (51 s)
+FAIL 2 control: exact 2 pi must miss the bar 1e-48 and stay below 1e-33: 2 pi exact: max |F| 3.51e+46 over p (harmonics <= 31), m, c; p 1.07e+46 m 3.51e+46 c 3.37e+44; p's held harmonics 33..47 2.90e+46; series tails 3.3e-83 4.5e+46 (horizon, centre) (49 s)
+PASS 3 Jacobian against the central difference quotient (M 3, all 10 columns): largest column error over the column's largest entry 1.6e-70, bar 1e-60 (45 s)
+checks: FAIL mutate=centre

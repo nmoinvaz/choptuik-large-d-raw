@@ -21,3 +21,5 @@ Nothing here is a bound or a certificate.
 | `n0_branch_arc_M3_rho*.log` | Y_in along the arcs |rho| = 0.04 and 0.07 at M = 3 |
 | `m1_identity/` | `n0_inner.py` before and after the `--M` edit at M = 1: JSON, logs, `cmp_m1.sh` and its output |
 | `forecast.md`, `run_m3.sh`, `run_m5.sh`, `tables.py`, `terms.py` | the forecast written before the runs, the batch scripts, and the scripts that made the note's tables |
+
+`margin/` holds B7's margin at M = 3 and 5 (proof/B3_scope.md section 11): the outputs of `n0_margin.py` and of `n0_levers.py --margin`. Its own README lists the files.

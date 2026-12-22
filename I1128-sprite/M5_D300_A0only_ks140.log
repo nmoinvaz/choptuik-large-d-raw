@@ -1,0 +1,26 @@
+M 5 D 300 ks 140 K 300 bits 420, start from /home/sprite/states/release_ls_h31_D300.0000.npz (M 32): 2026-12-22 06:10:48
+horizon series in t = (1 - z)/(1 + a z) with a = 1, order 140; n/2 = 149
+start: max|F| 2.321e-04 (the state's low harmonics), Delta 1.678171015400871496
+  step 0: max|F| 2.321e-04  max|dz| 2.381e-04  lam 1 -> max|F| 3.348e-08 (5 s)
+  step 1: max|F| 3.348e-08  max|dz| 3.291e-08  lam 1 -> max|F| 1.798e-16 (5 s)
+  step 2: max|F| 1.798e-16  max|dz| 1.615e-16  lam 1 -> max|F| 6.041e-33 (4 s)
+  step 3: max|F| 6.041e-33  max|dz| 1.770e-04  lam 0.00390625 -> max|F| 1.688e-12 (34 s)
+  no step lowers max|F|: floor 6.041e-33
+solution: max|F| 6.041e-33 after 4 Newton steps; series tails 4.6e-40 8.4e-138 (horizon, centre)
+Delta_M 1.678172203804033047891026705839768086764
+ladder Delta(300) 1.678171015400871495985658036082857343308 (err 1.7e-25, ladder err_sum (first order to k*, estimator past it, cross-checks))
+Delta_M - Delta 1.188403e-06 (relative 7.082e-07)
+scaled J (3M+1 = 16): sigma_max 3.7382e+00, sigma_min 1.8515081e-37, kappa 2.019e+37
+unscaled J: sigma_max 1.9479e+00, sigma_min 5.0370279e-37, kappa 3.867e+36
+scaled singular values: 3.738e+00 3.314e+00 3.272e+00 1.720e+00 1.711e+00 1.407e+00 1.403e+00 1.402e+00 1.391e+00 1.386e+00 3.476e-02 4.219e-34 2.726e-35 1.542e-35 2.005e-36 1.852e-37
+singular values below 1e-30 sigma_max: 5 (2M + 1 = 11 are above); the weakest above them 0.0347585; the strongest below 4.21923e-34
+weakest direction v (unit, scaled variables): Delta share 2.761e-06
+  p1 squared norm by harmonic k: 1:1.351e-02 3:5.592e-04 5:5.430e-02
+  c0 squared norm by harmonic k: 0:1.861e-01 2:3.492e-02 4:6.476e-01
+  m_h squared norm by harmonic k: 1:1.178e-02 3:5.123e-04 5:5.071e-02
+null space (5 vectors), squared norms summed over the vectors, by harmonic k; Delta share 9.884e-01 (of 5)
+  p1: 1:6.024e-02 3:2.145e-01 5:9.800e-02
+  c0: 0:8.073e-01 2:1.183e+00 4:1.369e+00
+  m_h: 1:5.318e-02 3:1.328e-01 5:9.386e-02
+null space's left vectors (rows): shares p 2.490e+00, m 2.510e+00, c 1.772e-08, phase 5.215e-67; sum of p_i m_i over the vectors 2.498e+00
+total 253 s

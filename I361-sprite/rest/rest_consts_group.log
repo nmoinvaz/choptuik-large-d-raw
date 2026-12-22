@@ -1,0 +1,22 @@
+checks of the lemmas used by the constants
+  Lemma C, n = 2..3000: worst (interior sum) / (t_1 t_n) = 0.672657  ok
+  smallest cases of U, V', V, B_a against their closed forms in r_0, r_1, r_2: ok
+    grouped < exact: a d=0 dM=1 j=10
+    grouped < exact: b d=0 dM=1 j=10
+    grouped < exact: b d=1 dM=1 j=10
+    grouped < exact: a d=0 dM=0 j=10
+    grouped < exact: b d=0 dM=0 j=10
+  grouped bound >= exact sum, j = 10..400, five sums: worst exact/grouped = 0.0000  FAILS
+  leading limits at j = 20000: j^2 U = 4.261237, j^3 V' = 3.130967, j^2 V = 3.130732 against t_1 = 4.260710, t_1/2 + 1 = 3.130355  ok
+constants (upper ends, 128-bit arb; w = 2 pi / 1.64389375):
+  t1       = 4.26071
+  tau      = 6.26071
+  r1       = 3.3602289
+  cbar     = 0.97776699
+  c_S      = 0.52728948
+  B_a      = 1.0975309
+  B_b      = 0.27189523
+  Theta_s  = 15.741172
+  Theta_v  = 0.51984879
+  Theta_d  = 4.3798677
+FAIL

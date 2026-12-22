@@ -1,0 +1,19 @@
+/home/sprite/venv/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2782: RuntimeWarning: overflow encountered in dot
+  sqnorm = x_real.dot(x_real) + x_imag.dot(x_imag)
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:127: RuntimeWarning: invalid value encountered in scalar divide
+  d2 = norm((f1 - f0) / scale) / h0
+(1) Jacobian of the right-hand side (and d/d(w/w_inf)) against a central difference of inner_np.Inner.rhs: worst relative 2.0e-09 (< 1e-7): True   [MUTATION dw]
+    column 0: |J col| max 1.486e+06, difference quotient (step 3e-10) relative error 3.9e-06
+    column 1: |J col| max 7.018e+05, difference quotient (step 1e-10) relative error 3.1e+00
+    column 2: |J col| max 1.044e+07, difference quotient (step 1e-10) relative error 2.6e-06
+    column 3: |J col| max 1.042e+07, difference quotient (step 1e-10) relative error 2.2e-06
+(2) J against a central difference of g in p along the path: worst column 3.1e+00 (< 1e-4): False   [MUTATION dw]
+(3) y+ on the real axis at xi = 0.0775, continued back from 0.2, against the formal series: relative 1.7e-15 (< 1e-8): True
+  u* = 0.0125: ||l~|| = 2.1784e-06 (rows 5.922e-07, 2.178e-06), r = 0.9700, ||(I + R)^-1|| = 1.3397, chi vs forward 8.8e-13
+(4) chi by the adjoint equation against the forward transfer matrix, and chi psi_i against the forward flow of psi_i: relative 1.4e-12, 1.4e-12 (< 1e-8): True   [MUTATION dw]
+(8) ||l~|| does not depend on u* (the fast-type solutions are fixed by z_s, only their split into l~0 (I + R~) moves): 2.17836e-06 at 0.0081, 2.17836e-06 at 0.0125, relative 6.7e-09 (< 1e-3): True   [MUTATION dw]
+(5) l~ = l~0 (I + R~) + rest, the rest against l~0: relative 0.0163 (< 0.1; the certified bound of the rest is 0.074 of l~0): True   [MUTATION dw]
+(6) closed-form min over the boundary of the cube 7.9959e-05; the value of N(B x) at its explicit point 7.9959e-05 (ratio 1.000000); the smallest of 200000 boundary points around it 9.7315e-05 (not below 7.9959e-05): True   [MUTATION dw]
+(7) Theorem A(3)'s structure (A_M.md 6.2): Schur complement's singular values 0.3210, 0.0761 (0.443, 0.238), inner block 1.05e+07, 1.04e+07 (1.05e7, 1.04e7), tilt within 2.1e-01 of [[0.142, -0.245], [0.004, -0.021]]: False
+checks: FAIL
+MUTATION dw: a check must FAIL: caught

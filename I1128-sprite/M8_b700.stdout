@@ -1,0 +1,30 @@
+M 8 D 1000 ks 200 K 260 bits 700, start from /home/sprite/states/release_ls_h31_D1000.0000.npz (M 48): 2026-12-22 05:11:54
+horizon series in t = (1 - z)/(1 + a z) with a = 1, order 200; n/2 = 499
+start: max|F| 2.416e-07 (the state's low harmonics), Delta 1.6542408541458917165
+  step 0: max|F| 2.416e-07  max|dz| 3.614e-07  lam 1 -> max|F| 8.449e-14 (9 s)
+  step 1: max|F| 8.449e-14  max|dz| 8.189e-14  lam 1 -> max|F| 3.533e-28 (11 s)
+  step 2: max|F| 3.533e-28  max|dz| 3.429e-28  lam 1 -> max|F| 5.390e-57 (9 s)
+  step 3: max|F| 5.390e-57  max|dz| 1.407e-36  lam 1 -> max|F| 1.820e-72 (9 s)
+solution: max|F| 1.820e-72 after 4 Newton steps; series tails 4.7e-97 8.9e-172 (horizon, centre)
+Delta_M 1.654240840917047559515415136154895120192
+ladder Delta(1000) 1.654240854145891716456558423843881519051 (err 4.7e-26, ladder err_sum (first order to k*, estimator past it, cross-checks))
+Delta_M - Delta -1.322884e-08 (relative -7.997e-09)
+scaled J (3M+1 = 25): sigma_max 3.7955e+00, sigma_min 1.7186006e-77, kappa 2.208e+77
+unscaled J: sigma_max 2.2800e+00, sigma_min 4.7135321e-77, kappa 4.837e+76
+scaled singular values: 3.795e+00 3.636e+00 3.603e+00 3.062e+00 3.031e+00 1.990e+00 1.971e+00 1.407e+00 1.401e+00 1.401e+00 1.399e+00 1.398e+00 1.394e+00 1.388e+00 1.385e+00 1.000e+00 2.820e-02 6.860e-74 6.412e-75 1.541e-75 1.093e-75 9.595e-76 2.928e-76 1.032e-76 1.719e-77
+singular values below 1e-30 sigma_max: 8 (2M + 1 = 17 are above); the weakest above them 0.0281999; the strongest below 6.85968e-74
+weakest direction v (unit, scaled variables): Delta share 1.716e-05
+  p1 squared norm by harmonic k: 1:4.590e-02 3:7.937e-03 5:3.441e-04 7:5.072e-03
+  c0 squared norm by harmonic k: 0:6.847e-01 2:9.380e-02 4:4.652e-02 6:8.686e-03 8:5.349e-02
+  m_h squared norm by harmonic k: 1:4.388e-02 3:6.960e-03 5:2.552e-04 7:2.423e-03
+null space (8 vectors), squared norms summed over the vectors, by harmonic k; Delta share 9.983e-01 (of 8)
+  p1: 1:5.052e-02 3:1.767e-01 5:2.401e-01 7:2.995e-01
+  c0: 0:7.533e-01 2:1.289e+00 4:1.444e+00 6:1.488e+00 8:7.492e-01
+  m_h: 1:4.847e-02 3:1.527e-01 5:1.651e-01 7:1.455e-01
+null space's left vectors (rows): shares p 3.995e+00, m 4.005e+00, c 2.281e-10, phase 7.953e-147; sum of p_i m_i over the vectors 3.999e+00
+  pinv step 0: max|F| 5.863e-06  max|dz| 1.363e-05  lam 1 -> max|F| 1.197e-10 (9 s)
+  pinv step 1: max|F| 1.197e-10  max|dz| 1.166e-10  lam 1 -> max|F| 5.280e-22 (10 s)
+  pinv step 2: max|F| 5.280e-22  max|dz| 5.164e-22  lam 1 -> max|F| 8.337e-45 (9 s)
+  pinv step 3: max|F| 8.337e-45  max|dz| 5.151e-44  lam 1 -> max|F| 2.387e-87 (10 s)
+Delta held at Delta_M + 1e-2: max|F| 5.863e-06 -> 2.387e-87 after 4 steps; the unknowns moved by 1.000e-02 (scaled)
+total 1222 s

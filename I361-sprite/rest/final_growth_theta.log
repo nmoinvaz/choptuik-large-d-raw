@@ -1,0 +1,11 @@
+measured X_m, m = 1..9; ratio to theta^(m-1), theta = 1/3 (the assumption must hold on them):
+  1: 1.0, 3: 10.69, 5: 109.4, 7: 980.6, 9: 7656.0
+Traceback (most recent call last):
+  File "/home/sprite/w361e/solver/proof/route3_rest.py", line 626, in <module>
+    good = main()
+  File "/home/sprite/w361e/solver/proof/route3_rest.py", line 618, in main
+    return run_growth(next(a for a in sys.argv[1:] if not a.startswith("--")))
+  File "/home/sprite/w361e/solver/proof/route3_rest.py", line 522, in run_growth
+    assert all(X[m] <= THETA_X ** int(m - 1) for m in X), "the hypothesis fails on the measured X_m"
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: the hypothesis fails on the measured X_m

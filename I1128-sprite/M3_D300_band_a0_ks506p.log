@@ -1,0 +1,51 @@
+M 3 D 300 ks 506 K 300 bits 420, start from /home/sprite/states/release_ls_h31_D300.0000.npz (M 32): 2026-12-22 05:22:40
+horizon series in t = (1 - z)/(1 + a z) with a = 0, order 506; n/2 = 149
+start: max|F| 1.384e-03 (the state's low harmonics), Delta 1.678171015400871496
+  step 0: max|F| 1.384e-03  max|dz| 7.008e-02  lam 1 -> max|F| 2.452e-05 (9 s)
+  step 1: max|F| 2.452e-05  max|dz| 1.636e-02  lam 1 -> max|F| 3.253e-06 (10 s)
+  step 2: max|F| 3.253e-06  max|dz| 3.933e-03  lam 1 -> max|F| 6.019e-07 (9 s)
+  step 3: max|F| 6.019e-07  max|dz| 5.030e-04  lam 1 -> max|F| 2.690e-08 (9 s)
+  step 4: max|F| 2.690e-08  max|dz| 3.441e-05  lam 1 -> max|F| 3.047e-10 (8 s)
+  step 5: max|F| 3.047e-10  max|dz| 1.404e-07  lam 1 -> max|F| 1.188e-15 (9 s)
+  step 6: max|F| 1.188e-15  max|dz| 5.129e-13  lam 1 -> max|F| 1.277e-26 (9 s)
+  step 7: max|F| 1.277e-26  max|dz| 5.291e-24  lam 1 -> max|F| 3.182e-49 (9 s)
+  step 8: max|F| 3.182e-49  max|dz| 1.979e-47  lam 1 -> max|F| 8.388e-95 (9 s)
+solution: max|F| 8.388e-95 after 9 Newton steps; series tails 5.5e-115 8.8e-232 (horizon, centre)
+Delta_M 1.596139052546883097324027983451930304746
+ladder Delta(300) 1.678171015400871495985658036082857343308 (err 1.7e-25, ladder err_sum (first order to k*, estimator past it, cross-checks))
+Delta_M - Delta -8.203196e-02 (relative -4.888e-02)
+scaled J (3M+1 = 10): sigma_max 3.8288e+00, sigma_min 1.615076e-5, kappa 2.371e+05
+unscaled J: sigma_max 1.7161e+00, sigma_min 2.3349431e-5, kappa 7.350e+04
+scaled singular values: 3.829e+00 2.349e+00 2.329e+00 1.406e+00 1.402e+00 1.402e+00 2.208e-02 1.872e-03 4.797e-05 1.615e-05
+singular values below 1e-30 sigma_max: 0 (2M + 1 = 7 are above); the weakest above them 1.61508e-5; the strongest below -
+weakest direction v (unit, scaled variables): Delta share 1.242e-03
+  p1 squared norm by harmonic k: 1:2.083e-02 3:1.833e-02
+  c0 squared norm by harmonic k: 0:2.336e-01 2:6.938e-01
+  m_h squared norm by harmonic k: 1:1.598e-02 3:1.618e-02
+perturbed start 1e-3 (scaled variables, fixed random direction): max|F| 6.695e-05
+  step 0: max|F| 6.695e-05  max|dz| 8.126e-04  lam 1 -> max|F| 2.745e-09 (9 s)
+  step 1: max|F| 2.745e-09  max|dz| 1.205e-05  lam 1 -> max|F| 1.028e-12 (9 s)
+  step 2: max|F| 1.028e-12  max|dz| 1.060e-09  lam 1 -> max|F| 2.211e-20 (9 s)
+  step 3: max|F| 2.211e-20  max|dz| 8.330e-18  lam 1 -> max|F| 5.916e-35 (10 s)
+  step 4: max|F| 5.916e-35  max|dz| 6.508e-32  lam 1 -> max|F| 6.487e-64 (9 s)
+  step 5: max|F| 6.487e-64  max|dz| 8.411e-62  lam 1 -> max|F| 3.542e-124 (9 s)
+  LU Newton: returns True after 6 steps, distance to its own solution 7.914e-91 (scaled variables), Delta moved by 1.003e-91, max|F| 3.542e-124
+  pinv step 0: max|F| 6.695e-05  max|dz| 8.126e-04  lam 1 -> max|F| 2.745e-09 (9 s)
+  pinv step 1: max|F| 2.745e-09  max|dz| 1.205e-05  lam 1 -> max|F| 1.028e-12 (8 s)
+  pinv step 2: max|F| 1.028e-12  max|dz| 1.060e-09  lam 1 -> max|F| 2.211e-20 (9 s)
+  pinv step 3: max|F| 2.211e-20  max|dz| 8.330e-18  lam 1 -> max|F| 5.916e-35 (8 s)
+  pinv step 4: max|F| 5.916e-35  max|dz| 6.508e-32  lam 1 -> max|F| 6.487e-64 (9 s)
+  pinv step 5: max|F| 6.487e-64  max|dz| 8.411e-62  lam 1 -> max|F| 3.545e-124 (8 s)
+  pinv Newton: distance 7.914e-91 after 6 steps (the start was 8.918e-04 away), Delta moved by 1.003e-91, max|F| 3.545e-124
+perturbed start 1e-6 (scaled variables, fixed random direction): max|F| 6.695e-08
+  step 0: max|F| 6.695e-08  max|dz| 8.006e-07  lam 1 -> max|F| 2.715e-15 (8 s)
+  step 1: max|F| 2.715e-15  max|dz| 1.208e-11  lam 1 -> max|F| 1.063e-24 (10 s)
+  step 2: max|F| 1.063e-24  max|dz| 1.023e-21  lam 1 -> max|F| 2.044e-44 (9 s)
+  step 3: max|F| 2.044e-44  max|dz| 9.212e-42  lam 1 -> max|F| 4.409e-83 (9 s)
+  LU Newton: returns True after 4 steps, distance to its own solution 1.951e-78 (scaled variables), Delta moved by 5.210e-80, max|F| 4.409e-83
+  pinv step 0: max|F| 6.695e-08  max|dz| 8.006e-07  lam 1 -> max|F| 2.715e-15 (9 s)
+  pinv step 1: max|F| 2.715e-15  max|dz| 1.208e-11  lam 1 -> max|F| 1.063e-24 (11 s)
+  pinv step 2: max|F| 1.063e-24  max|dz| 1.023e-21  lam 1 -> max|F| 2.044e-44 (10 s)
+  pinv step 3: max|F| 2.044e-44  max|dz| 9.212e-42  lam 1 -> max|F| 4.409e-83 (11 s)
+  pinv Newton: distance 1.951e-78 after 4 steps (the start was 8.918e-07 away), Delta moved by 5.210e-80, max|F| 4.409e-83
+total 1594 s

@@ -1,0 +1,27 @@
+M 3 D 300 ks 140 K 300 bits 420, start from /home/sprite/states/release_ls_h31_D300.0000.npz (M 32): 2026-12-22 05:59:01
+horizon series in t = (1 - z)/(1 + a z) with a = 1, order 140; n/2 = 149
+start: max|F| 1.383e-03 (the state's low harmonics), Delta 1.678171015400871496
+  step 0: max|F| 1.383e-03  max|dz| 1.093e-02  lam 1 -> max|F| 1.299e-06 (3 s)
+  step 1: max|F| 1.299e-06  max|dz| 2.213e-06  lam 1 -> max|F| 3.657e-12 (3 s)
+  step 2: max|F| 3.657e-12  max|dz| 3.130e-12  lam 1 -> max|F| 3.841e-24 (3 s)
+  step 3: max|F| 3.841e-24  max|dz| 3.420e-15  lam 1 -> max|F| 1.126e-29 (4 s)
+  step 4: max|F| 1.126e-29  max|dz| 3.718e-09  lam 0.00390625 -> max|F| 6.634e-23 (20 s)
+  no step lowers max|F|: floor 1.126e-29
+solution: max|F| 1.126e-29 after 5 Newton steps; series tails 2.9e-42 2.3e-142 (horizon, centre)
+Delta_M 1.667242280750718073286547422463112484844
+ladder Delta(300) 1.678171015400871495985658036082857343308 (err 1.7e-25, ladder err_sum (first order to k*, estimator past it, cross-checks))
+Delta_M - Delta -1.092873e-02 (relative -6.512e-03)
+scaled J (3M+1 = 10): sigma_max 3.7004e+00, sigma_min 7.3354202e-35, kappa 5.045e+34
+unscaled J: sigma_max 1.7164e+00, sigma_min 1.0399489e-34, kappa 1.650e+34
+scaled singular values: 3.700e+00 2.370e+00 2.351e+00 1.405e+00 1.402e+00 1.401e+00 2.186e-02 4.237e-31 6.738e-33 7.335e-35
+singular values below 1e-30 sigma_max: 3 (2M + 1 = 7 are above); the weakest above them 0.021861; the strongest below 4.23681e-31
+weakest direction v (unit, scaled variables): Delta share 1.408e-03
+  p1 squared norm by harmonic k: 1:2.754e-02 3:1.243e-02
+  c0 squared norm by harmonic k: 0:3.207e-01 2:6.029e-01
+  m_h squared norm by harmonic k: 1:2.410e-02 3:1.086e-02
+null space (3 vectors), squared norms summed over the vectors, by harmonic k; Delta share 9.944e-01 (of 3)
+  p1: 1:6.131e-02 3:7.518e-02
+  c0: 0:8.540e-01 2:8.904e-01
+  m_h: 1:5.395e-02 3:7.072e-02
+null space's left vectors (rows): shares p 1.493e+00, m 1.507e+00, c 1.055e-08, phase 5.991e-61; sum of p_i m_i over the vectors 1.500e+00
+total 119 s

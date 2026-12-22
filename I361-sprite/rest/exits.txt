@@ -1,0 +1,10 @@
+route3_rest.py --consts : exit 0 : PASS
+route3_rest.py --consts --mutate=tau2 : exit 1 : FAIL
+route3_rest.py --consts --mutate=group : exit 1 : FAIL
+route3_rest.py --symbolic : exit 0 : PASS
+route3_rest.py --symbolic --mutate=cS : exit 1 : FAIL
+route3_rest.py --symbolic --mutate=nested : exit 1 : FAIL
+route3_rest.py --growth /home/sprite/out361e/rest_K11_J800.json : exit 0 : PASS
+route3_rest.py --growth /home/sprite/out361e/rest_K11_J800.json --mutate=theta : exit 1 : 
+route3_rest.py --units /home/sprite/out361e/rest_K11_J800.json /home/sprite/out361c/dump_K11_J800.json : exit 0 : PASS
+route3_rest.py --diag /home/sprite/out361e/rest_K11_J800.json /home/sprite/out361c/dump_K11_J800.json : exit 0 : PASS

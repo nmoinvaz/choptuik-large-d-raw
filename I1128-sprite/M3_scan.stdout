@@ -1,0 +1,41 @@
+M 3 D 1000 ks 170 K 220 bits 420, start from /home/sprite/states/release_ls_h31_D1000.0000.npz (M 48): 2026-12-22 04:59:08
+start: max|F| 3.989e-04 (the state's low harmonics), Delta 1.6542408541458917165
+  step 0: max|F| 3.989e-04  max|dz| 9.062e-04  lam 1 -> max|F| 3.844e-08 (2 s)
+  step 1: max|F| 3.844e-08  max|dz| 3.795e-08  lam 1 -> max|F| 7.354e-17 (2 s)
+  step 2: max|F| 7.354e-17  max|dz| 7.085e-17  lam 1 -> max|F| 3.368e-34 (2 s)
+  step 3: max|F| 3.368e-34  max|dz| 3.248e-34  lam 1 -> max|F| 6.699e-69 (2 s)
+  step 4: max|F| 6.699e-69  max|dz| 5.185e-11  lam 0.00390625 -> max|F| 1.623e-25 (15 s)
+  no step lowers max|F|: floor 6.699e-69
+solution: max|F| 6.699e-69 after 5 Newton steps; series tails 2.8e-83 6.6e-165 (horizon, centre)
+Delta_M 1.653334630420193219727683756436226574082
+ladder Delta(1000) 1.654240854145891716456558423843881519051 (err 4.7e-26, ladder err_sum (first order to k*, estimator past it, cross-checks))
+Delta_M - Delta -9.062237e-04 (relative -5.478e-04)
+scaled J (3M+1 = 10): sigma_max 3.7476e+00, sigma_min 2.2155866e-74, kappa 1.691e+74
+unscaled J: sigma_max 1.7200e+00, sigma_min 5.1901217e-74, kappa 3.314e+73
+scaled singular values: 3.748e+00 2.361e+00 2.356e+00 1.401e+00 1.400e+00 1.400e+00 1.172e-02 5.959e-71 7.936e-73 2.216e-74
+singular values below 1e-30 sigma_max: 3 (2M + 1 = 7 are above); the weakest above them 0.0117226; the strongest below 5.95912e-71
+weakest direction v (unit, scaled variables): Delta share 1.081e-06
+  p1 squared norm by harmonic k: 1:3.156e-02 3:5.945e-02
+  c0 squared norm by harmonic k: 0:5.625e-01 2:2.572e-01
+  m_h squared norm by harmonic k: 1:3.067e-02 3:5.865e-02
+null space (3 vectors), squared norms summed over the vectors, by harmonic k; Delta share 9.995e-01 (of 3)
+  p1: 1:5.527e-02 3:7.273e-02
+  c0: 0:8.558e-01 2:8.921e-01
+  m_h: 1:5.314e-02 3:7.143e-02
+null space's left vectors (rows): shares p 1.498e+00, m 1.502e+00, c 8.358e-11, phase 1.418e-139; sum of p_i m_i over the vectors 1.500e+00
+  pinv step 0: max|F| 5.306e-07  max|dz| 4.943e-07  lam 1 -> max|F| 1.589e-13 (2 s)
+  pinv step 1: max|F| 1.589e-13  max|dz| 1.532e-13  lam 1 -> max|F| 1.572e-27 (2 s)
+  pinv step 2: max|F| 1.572e-27  max|dz| 9.092e-27  lam 1 -> max|F| 8.133e-53 (2 s)
+  pinv step 3: max|F| 8.133e-53  max|dz| 4.713e-52  lam 1 -> max|F| 3.609e-84 (2 s)
+Delta held at Delta_M + 1e-3: max|F| 5.306e-07 -> 3.609e-84 after 4 steps; the unknowns moved by 1.000e-03 (scaled)
+  pinv step 0: max|F| 5.263e-06  max|dz| 4.902e-06  lam 1 -> max|F| 1.563e-11 (2 s)
+  pinv step 1: max|F| 1.563e-11  max|dz| 1.507e-11  lam 1 -> max|F| 1.522e-23 (2 s)
+  pinv step 2: max|F| 1.522e-23  max|dz| 1.466e-23  lam 1 -> max|F| 1.436e-47 (2 s)
+  pinv step 3: max|F| 1.436e-47  max|dz| 8.302e-47  lam 1 -> max|F| 3.565e-84 (2 s)
+Delta held at Delta_M + 1e-2: max|F| 5.263e-06 -> 3.565e-84 after 4 steps; the unknowns moved by 1.000e-02 (scaled)
+  pinv step 0: max|F| 4.865e-05  max|dz| 4.524e-05  lam 1 -> max|F| 1.334e-09 (2 s)
+  pinv step 1: max|F| 1.334e-09  max|dz| 1.286e-09  lam 1 -> max|F| 1.112e-19 (2 s)
+  pinv step 2: max|F| 1.112e-19  max|dz| 1.071e-19  lam 1 -> max|F| 7.658e-40 (2 s)
+  pinv step 3: max|F| 7.658e-40  max|dz| 4.428e-39  lam 1 -> max|F| 1.930e-77 (2 s)
+Delta held at Delta_M + 1e-1: max|F| 4.865e-05 -> 1.930e-77 after 4 steps; the unknowns moved by 1.000e-01 (scaled)
+total 225 s

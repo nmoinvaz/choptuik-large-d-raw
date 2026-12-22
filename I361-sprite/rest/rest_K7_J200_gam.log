@@ -1,0 +1,49 @@
+constants (upper ends, 128-bit arb; w = 2 pi / 1.64389375):
+  t1       = 4.2607101
+  tau      = 6.2607101
+  r1       = 3.3602289 (lower end)
+  cbar     = 0.97776699
+  c_S      = 0.52728949
+  B_a      = 1.0975310
+  B_b      = 0.27189523
+  Theta_s  = 15.741172
+  Theta_v  = 0.51984879
+  Theta_d  = 4.3798677
+[0 s] constants
+[35 s] amp_flint to order 7, J = 200, phys fit, 640 bits
+table constants: X_m = max_l |x_m,l| / t_l, Sigma_m = max_l |s_m,l| / ((2l + 1 + m w) t_l)
+| m | X_m | Sigma_m |
+|---|---|---|
+| 1 | 1.0 | 0.990603 |
+| 3 | 0.106935 | 0.0519778 |
+| 5 | 0.0109449 | 0.00456611 |
+
+B8 (rule 1): worst actual/bound over i = 1..J
+| k | gamma_k | G_k | worst |g_1|/gamma_k | worst |g_i| i / (G_k t_{i-1}) (at i) |
+|---|---|---|---|---|
+| 2 | 0.0625 | 0.39129 | 2.0 | 1.137 (4) |
+| 4 | 0.013367 | 0.16442 | 0.1604 | 0.5973 (5) |
+| 6 | 0.0020828 | 0.06423 | 0.01322 | 0.2197 (6) |
+B8 FAILS
+
+B8s (rule 2): worst actual/bound over l = 0..J
+| m | vs_m | worst \|Ss\|/(vs_m t_l) | worst \|s\|/(((2l+1+m w) X_m + vs_m) t_l) | true max \|Ss\|/t_l |
+|---|---|---|---|---|
+| 1 | 0.0 | — | 0.9906 | 4.626e-59 |
+| 3 | 1.0322 | 0.4923 | 0.3192 | 0.5082 |
+| 5 | 0.73483 | 0.1421 | 0.1231 | 0.1044 |
+B8s holds
+
+B9 (rule 3) at the first tuned order (nu, nu)
+| ν | j0 | ρ̄_ν | Λ_ν | C^rest (a priori vs, ρ̄) | C^rest (Σ table, ρ̄) | no ρ̄, a priori vs | worst actual/C^rest at j | worst actual/Λ | worst actual/(\|ρ_{j+1}\|Λ/j²) | true sup j²\|ΔR/K\|, j ≥ j0 | over [J/2, J) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 10 | 0.0001576 | 7.7363 | 0.0012193 | 0.0012104 | 7.7363 | 0.09189 (10) | 1.448e-5 | 0.1225 | 8.056e-5 | 7.63e-6 |
+| 5 | 10 | 1.618e-7 | 4.2833 | 6.9311e-7 | 6.0249e-7 | 4.2833 | 0.01029 (10) | 1.665e-9 | 0.01897 | 5.611e-9 | 1.078e-11 |
+| 7 | 14 | 3.273e-11 | 1.9346 | 6.3315e-11 | 4.9596e-11 | 1.9346 | 0.0005555 (14) | 1.818e-14 | 0.001646 | 1.402e-14 | 5.157e-18 |
+B9 FAILS [39 s]
+
+growth over the tuned nu (rule 5): s = slope of ln v on nu, c = e^s; the route affords e^0.736 = 2.09
+  C^rest, a priori vs, with rho-bar: values 0.001219, 6.931e-7, 6.331e-11; s = -4.1934, c = 0.0151
+  C^rest, table Sigma, with rho-bar: values 0.00121, 6.025e-7, 4.96e-11; s = -4.2526, c = 0.0142
+  Lam (no rho-bar), a priori vs: values 7.736, 4.283, 1.935; s = -0.3465, c = 0.7072
+FAIL

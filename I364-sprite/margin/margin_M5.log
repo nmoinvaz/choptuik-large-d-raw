@@ -1,0 +1,18 @@
+/home/sprite/venv/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2782: RuntimeWarning: overflow encountered in dot
+  sqnorm = x_real.dot(x_real) + x_imag.dot(x_imag)
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:127: RuntimeWarning: invalid value encountered in scalar divide
+  d2 = norm((f1 - f0) / scale) / h0
+  u* = 0.0165: ||l~|| = 1.0050e-04 (rows 3.091e-06, 2.445e-05, 1.005e-04), r = 11.3868, ||(I + R)^-1|| = 1.4421, chi vs forward 2.7e-13
+M = 5, u* = 0.0081: 896.8 s
+  J sv = 3.237e+14, 3.236e+14, 1.135e+07, 1.09e+07, 0.3598, 0.1977; chi max |.| = 1.6e+29
+  ||l~_nu||_1 = 3.091e-06, 2.445e-05, 0.0001005, ||l~|| = 0.0001005; l~0 part 1.075e-06, 7.033e-06, 2.607e-05; |l~ - l~0 (I + R~)|_1 = 5.8e-08, 5.1e-07, 2.3e-06
+  r = 2.8535, ||(I + R)^-1|| = 1.1951, ||V|| = 1.4177, ||V^-1|| = 1.6846; chi forward vs adjoint 1.8e-12, psi forward vs chi psi 1.8e-12
+  box cube_1e-09: half-widths 1e-09, 1e-09, 1e-09, 1e-09, 1e-09, 1e-09, cond(B) 1.62e+15, ||B^-1||_inf 6.14e+09
+     g(p^) = zero: min |J_D| lit 1.8935e-10, row 2.2581e-05; margin lit inf row inf (reading r), 14.231 / 11.747 (reading inv)
+     linear model at the corners: max |e|/|J dp| = 0.505, max |e| = 2.41e+09 = 1.07e+14 of min_dX; Krawczyk matrix I - B0^-1 Bc at the corners: max row sum 4.68e+11
+  box tilted_1e-10: half-widths 1e-10, 1e-10, 4e-16, 4e-16, 4e-16, 4e-16, cond(B) 6.48e+09, ||B^-1||_inf 6.14e+10
+     g(p^) = zero: min |J_D| lit 1.8932e-11, row 2.2579e-06; margin lit inf row inf (reading r), 16.534 / 14.050 (reading inv)
+     linear model at the corners: max |e|/|J dp| = 0.000255, max |e| = 0.487 = 2.16e+05 of min_dX; Krawczyk matrix I - B0^-1 Bc at the corners: max row sum 1.17e+04
+  box svd_1e-09: half-widths 6.11e-25, 6.11e-25, 1.74e-17, 1.81e-17, 5.5e-10, 1e-09, cond(B) 1.27, ||B^-1||_inf 9.662e+09
+     g(p^) = zero: min |J_D| lit 1.4005e-10, row 1.9044e-06; margin lit inf row inf (reading r), 14.533 / 14.220 (reading inv)
+     linear model at the corners: max |e|/|J dp| = 1.14e+03, max |e| = 0.086 = 4.52e+04 of min_dX; Krawczyk matrix I - B0^-1 Bc at the corners: max row sum 8.94e+04

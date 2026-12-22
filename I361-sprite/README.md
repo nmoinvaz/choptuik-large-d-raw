@@ -16,3 +16,6 @@ Numerical evidence. No bound and no certificate.
 | `review/latefam.py` | the first version, without the fit: at mu = 5 the older tuning's own-family rest hides family 1 |
 
 `partner/` holds the 1/j identity (notes/P6_route3.md section 10.9): the logs of `route3_partner.py` on the dumps above, its mutations, the report, and the coordinator's own exact check of the identity (`partner_id.py`, nu = 3 to 41).
+
+`rest/` holds hypothesis (B) for every tuned order (notes/P6_route3.md section 10.10): the logs of `route3_rest.py` (`rest_K11_J800.json` is the K = 11, J = 800 run
+against the exact recursion), its mutations (`rest_K7_J200_*.log`, `rest_*_tau2.log`, ...), the last reruns (`final_*.log`) and the forecast written before the runs.

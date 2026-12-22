@@ -1,0 +1,26 @@
+M 3 D 1000 ks 60 K 80 bits 420, start from /home/sprite/states/release_ls_h31_D1000.0000.npz (M 48): 2026-12-22 05:51:38
+horizon series in t = (1 - z)/(1 + a z) with a = 1, order 60; n/2 = 499
+start: max|F| 3.989e-04 (the state's low harmonics), Delta 1.6542408541458917165
+  step 0: max|F| 3.989e-04  max|dz| 9.062e-04  lam 1 -> max|F| 3.844e-08 (0 s)
+  step 1: max|F| 3.844e-08  max|dz| 3.795e-08  lam 1 -> max|F| 7.354e-17 (0 s)
+  step 2: max|F| 7.354e-17  max|dz| 9.901e-13  lam 1 -> max|F| 8.848e-26 (0 s)
+  step 3: max|F| 8.848e-26  max|dz| 2.440e-03  lam 0.00390625 -> max|F| 7.280e-12 (2 s)
+  no step lowers max|F|: floor 8.848e-26
+solution: max|F| 8.848e-26 after 4 Newton steps; series tails 3.8e-31 9.3e-79 (horizon, centre)
+Delta_M 1.653334630421183352351651068559218528785
+ladder Delta(1000) 1.654240854145891716456558423843881519051 (err 4.7e-26, ladder err_sum (first order to k*, estimator past it, cross-checks))
+Delta_M - Delta -9.062237e-04 (relative -5.478e-04)
+scaled J (3M+1 = 10): sigma_max 3.7476e+00, sigma_min 2.9860355e-30, kappa 1.255e+30
+unscaled J: sigma_max 1.7200e+00, sigma_min 2.7594281e-30, kappa 6.233e+29
+scaled singular values: 3.748e+00 2.361e+00 2.356e+00 1.401e+00 1.400e+00 1.400e+00 1.172e-02 1.087e-27 1.816e-29 2.986e-30
+singular values below 1e-30 sigma_max: 1 (2M + 1 = 7 are above); the weakest above them 1.8164e-29; the strongest below 2.98604e-30
+weakest direction v (unit, scaled variables): Delta share 1.056e-03
+  p1 squared norm by harmonic k: 1:2.329e-02 3:1.331e-02
+  c0 squared norm by harmonic k: 0:2.925e-01 2:6.348e-01
+  m_h squared norm by harmonic k: 1:2.233e-02 3:1.281e-02
+null space (1 vectors), squared norms summed over the vectors, by harmonic k; Delta share 1.056e-03 (of 1)
+  p1: 1:2.329e-02 3:1.331e-02
+  c0: 0:2.925e-01 2:6.348e-01
+  m_h: 1:2.233e-02 3:1.281e-02
+null space's left vectors (rows): shares p 4.993e-01, m 5.007e-01, c 3.073e-12, phase 9.396e-55; sum of p_i m_i over the vectors 5.000e-01
+total 9 s

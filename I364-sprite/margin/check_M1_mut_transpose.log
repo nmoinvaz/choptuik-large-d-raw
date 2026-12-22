@@ -1,0 +1,18 @@
+/home/sprite/venv/lib/python3.14/site-packages/numpy/linalg/_linalg.py:2782: RuntimeWarning: overflow encountered in dot
+  sqnorm = x_real.dot(x_real) + x_imag.dot(x_imag)
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/common.py:127: RuntimeWarning: invalid value encountered in scalar divide
+  d2 = norm((f1 - f0) / scale) / h0
+(1) Jacobian of the right-hand side (and d/d(w/w_inf)) against a central difference of inner_np.Inner.rhs: worst relative 7.2e-10 (< 1e-7): True   [MUTATION transpose]
+    column 0: |J col| max 0.03129, difference quotient (step 3e-06) relative error 6.9e-06
+    column 1: |J col| max 0.03528, difference quotient (step 1e-06) relative error 2.0e-05
+(2) J against a central difference of g in p along the path: worst column 2.0e-05 (< 1e-4): True   [MUTATION transpose]
+(3) y+ on the real axis at xi = 0.0775, continued back from 0.2, against the formal series: relative 2.2e-15 (< 1e-8): True
+  u* = 0.0125: ||l~|| = 3.3255e-06 (rows 3.326e-06), r = 0.0789, ||(I + R)^-1|| = 0.9769, chi vs forward 1.1e+00
+(4) chi by the adjoint equation against the forward transfer matrix, and chi psi_i against the forward flow of psi_i: relative 1.1e+00, 1.1e+00 (< 1e-8): False   [MUTATION transpose]
+(8) ||l~|| does not depend on u* (the fast-type solutions are fixed by z_s, only their split into l~0 (I + R~) moves): 3.19723e-06 at 0.0081, 3.32552e-06 at 0.0125, relative 4.0e-02 (< 1e-3): False   [MUTATION transpose]
+(5) l~ = l~0 (I + R~) + rest, the rest against l~0: relative 0.0338 (< 0.1; the certified bound of the rest is 0.074 of l~0): True   [MUTATION transpose]
+(6) closed-form min over the boundary of the cube 9.6936e-06; the value of N(B x) at its explicit point 9.6936e-06 (ratio 1.000000); the smallest of 200000 boundary points around it 9.6936e-06 (not below 9.6936e-06): True   [MUTATION transpose]
+(9) chi against b7_adjoint.json's midpoints: relative 3.3e+00 (< 1e-6; the certified relative radius is 1.95e-04), max |chi| mine 9.9112773e+26, certified 3.2985164e+26: False
+(7) J against Theorem A(1)'s box-run midpoints (lemma6_path_box_1e-9.json): relative 7.0e-10 (< 1e-6): True
+checks: FAIL
+MUTATION transpose: a check must FAIL: caught
