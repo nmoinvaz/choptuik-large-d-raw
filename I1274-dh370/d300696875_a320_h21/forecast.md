@@ -30,3 +30,30 @@ lam: t5's sigma is 9.4951, a degree-3 fit to five stretched M' 320 rows, degree 
 | exit code | 0 | P 0.9 | |
 
 t5's estimate of 10.5 h is inside the range. Start at 21:00 UTC gives an end near 08:00 UTC 22 Dec (07:30 at 10.5 h).
+
+## Scored (read 2026-12-22 06:50 UTC; checks.log, checks_out.log, gate.out, run.log, exit 0)
+
+| quantity | forecast | actual | verdict |
+|---|---|---|---|
+| check line prints | ` M 320 map [1.94, 0.42] ... chart designed` | all three (match 5); guard passed | hit |
+| `stored` check | 3.6e-28 (3e-28 to 5e-27) | 3.613e-28 | hit, equal to the state's own value |
+| `plain` check | equal to stored | 3.613e-28 | hit |
+| `control` | 1e-4 (1e-6 to 1e-2) | 3.756e-5 | in range |
+| `--match out` check | 3.6e-28 | 3.613e-28 (`match None`, 2 threads, 141 s) | hit |
+| check seconds | 22 (12 to 60) | 21, 17, 17 | hit |
+| stop rule | go | go (stored 3.613e-28, control 3.756e-5) | hit |
+| Newton step 1: max abs F after | 3e-28 (1e-28 to 3e-27) | 4.449e-28 (a 1.23x rise), dDelta +1.372e-30 | in range, above the point |
+| gate 1 (P(stop) 0.03) | pass | passes | hit |
+| Newton seconds | 7,300 (5,500 to 9,500) | 5589 | in range at its low edge: 23% under W98's 7287 to 7408 s, the b97a4b18 build is faster |
+| factor seconds | 31,000 (22,000 to 40,000) | 29,920 | in range (-3.5%); 7% under W98's 32,215 s, nearly all the 21-node saving |
+| pivots | 3e-5 / 7e4 | 3.61e-5 / 4.92e2 | smallest hit; largest in range but 140x under the point (W98 6.85e4) |
+| sign of M(sigma) | +0 | +0 | hit |
+| lam | 9.4951 (9.4931 to 9.4971) | 9.4952434562908996823 (+2.43e-4 from sigma) | in range |
+| gamma | 0.105317 | 0.10531588838172109334 | in range |
+| iterations | 4 (3 to 6) | 4 | hit |
+| seconds per iteration | 130 (90 to 260) | 154.9, 129.1, 104.6, 103.3 | hit |
+| max abs M(lam)x / max abs x | 3e-22 | 7.553e-23 | in range |
+| lam(after Newton) - lam(before) | 1e-19 | -2.757e-19 | in range |
+| max resident set | 3.3 GB | 3.21 GB | hit |
+| whole run | 39,500 s | 36,150 s (10:02:30) | in range (-8.5%); t5's 10.5 h estimate was 4.4% over |
+| exit code | 0 | 0 | hit |

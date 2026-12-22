@@ -20,3 +20,14 @@ Changes from `../d300784375_a320_h22/`: state, paths, build and venv, sigma, out
 Stop and report at once: more than 10 iterations; |lam - 9.4951| above 0.01; any guard or stop rule firing.
 
 Files: forecast.md, chain.sh, gate.sh, check_out.sh, rule.py, then checks.log, chk_*.log, probe_stop.txt, run.log (with /usr/bin/time -v), rii_a320_block, d300696875_a320_h21_newton.npz, stamps.log.
+
+## Overlap with other sessions (UTC, 2026-12-21, from t5)
+
+- before the run: another session's timing run 20:36:33-20:46:12 on core 4 (CPUs 4, 10). gnome-shell holds CPU 8 near 100% (not ours).
+- during the run (m526, Nice 10): armwo 21:34:07-21:42:50 (counts on one core; its compile step may have used more); x86chunk 21:43:35-21:49:58 (counts on core 5; its build ran up to 4 compiles at once for a short time)
+- during the run (m527, Nice 10): cbprelim on CPU 5, 22:17:03 to about 22:35
+Overlaps after m527 were not reported to this session. `stamps.log` starts with two error lines of `stamps.sh` (run.log did not exist yet when the unit started); its stamped lines follow.
+
+## Result (2026-12-22 06:50 UTC)
+
+lam 9.4952434562908996823, gamma = 1/lam 0.10531588838172109334 at D 3.00696875, M' 320, map [1.94, 0.42], designed chart, state `in_W126_a320.npz` (raw 5bf2bd108). Four iterations from sigma 9.4951 (changes +1.435e-4, -3.752e-8, +5.531e-12, -1.229e-15; 154.9, 129.1, 104.6, 103.3 s), final correction 1.663e-18, residual max|M(lam)x|/max|x| 7.553e-23. After the one Newton step (|F| 3.613e-28 -> 4.449e-28, dDelta +1.372e-30) lam differs by -2.757e-19 (gamma +3.057e-21). The checks all read 3.613e-28 (plain, stored, `--match out`, the walk's own value), so no valley-match offset. Newton 5589 s, factor 29,920 s (pivots 3.61e-5 to 4.92e2, sign +0), wall 10:02:30 (20:47:28 to 06:49:58 UTC), 967% CPU, peak RSS 3.21 GB, exit 0. Gate 1 passed; no restart. |lam - sigma| 2.43e-4, so lam is 2.43e-4 above t5's registered 9.4951 (error bar ±0.002, the spread over fit degree). Scored against the forecast in `forecast.md`.
