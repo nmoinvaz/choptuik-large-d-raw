@@ -1,0 +1,17 @@
+order  max theta-derivatives per monomial: D_k  S_k  B_(k+1)  G_k
+  1       0    0       0     0
+FAIL D_1: 2k = 2 derivatives  got 0
+FAIL S_1: 2k - 1 derivatives  got 0
+  2       1    1       0     0
+FAIL D_2: 2k = 4 derivatives  got 1
+FAIL S_2: 2k - 1 derivatives  got 1
+  3       2    1       1     1
+FAIL D_3: 2k = 6 derivatives  got 2
+FAIL S_3: 2k - 1 derivatives  got 1
+FAIL D_1: top linear term = F^(2) / (2^0 1!)  got 0
+FAIL D_2: top linear term = F^(4) / (2^1 2!)  got 0
+FAIL D_3: top linear term = F^(6) / (2^2 3!)  got 0
+FAIL D_2: K1 carries 2 derivatives  got 0
+FAIL D_3: K1 carries 4 derivatives  got 1
+FAIL D_3: K2 carries 2 derivatives  got 0
+SOME CHECK FAILED

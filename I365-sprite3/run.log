@@ -1,0 +1,29 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+The reduction in §9.3 is not yet precise or complete enough to close #365 as "a precise reduction to named open problems". Its chain and its open problems 3, 4 and 7 stand. A few statements in it are wrong or undefined as written, and one open problem is missing. I found no circular dependence, and no hypothesis of the Target that the nine items can't in principle supply.
+
+I could not open the Xie–Tanveer papers. No copy turned up, only the publisher record. Everything the review says about their contents is LIT_REVIEW.md §6.2's, unchecked.
+
+**What is wrong or missing in §9.3**
+1. **Target:** it says a solution exists "exactly when S vanishes". At finite n the condition is S + R_n = 0.
+2. **Multiplier space:** it is never defined, and "its dual" cannot be the target of an isomorphism from X_σ × ℝ. The dual is not separable, while X_σ × ℝ is. The three phrases that name the space describe three different spaces.
+3. **Item 7:** the claim that the 1/n correction is "small in operator norm" is false at the same σ. Its relative size at harmonic μ is O(μ²ω²/n). The implicit function theorem therefore needs an argument that tolerates a loss of strip width, which is a fourth open problem. "Item 7 is (★) under another name" is also too strong: (★) belongs to item 8.
+4. **Item 4:** measured from the centre data, the label shifts by ω(π − 2 arg x). That is πω/2 = 6.004 at the anti-Stokes direction but πω = 12.008 on the Stokes line, not πω/2 throughout. B8 does not pay this as a strip anyway. It bounds the transport by the operator norm M\|ω\|.
+5. **Unlisted pieces:** the chain uses Lemmas L and P, hypothesis (H8) and the exact θ-transport, and §9.3 has no row for them.
+6. **Stale statuses:** item 8 omits Theorem A(7), now certified, and item 6 understates the untruncated non-resonance, which C_selection.md §12 proves at leading order.
+
+**The two questions §9.3 left unchecked**
+- **Does each order of the outer expansion cost strip width?** Yes, two θ-derivatives per order, checked to order 4 in `outer_derivatives.py`. At fixed order the cost is any δ = σ − σ′ > 0 with a constant ∝ δ^(−2K), not a fixed width per order.
+- **Does Lemma B2's computation use the truncation?** No. The order-n part has no θ-derivative, so it acts pointwise in θ, and `b2_untruncated.py` confirms this. The M = 3 model's 18 × 18 spectrum matches 4 + 5 + 9, deviation 4×10⁻³⁰. The truncation enters only through the counts and the "between min c and max c" localisation. On X_σ the spectrum of multiplication by c is its image on the closed strip. For c − 1 = 0.1 cos 2θ the spectral radius is 0.1 cosh 2σ, not 0.1.
+
+**§9.1's weight:** the arc computation checks. The anti-Stokes line is at arg ξ = π/4, and the label shift there is πω/2 = 6.004. Xie–Tanveer's route meets at least that weight, up to 5πω/8 = 7.50 per LIT_REVIEW, unchecked.
+
+**Checks:** each of the three scripts has mutations that exit 1. The five required lints all exit 0. To satisfy `check_la_sites.py`, I rewrote the new scripts without numpy. That includes the Lemma B2 and arc-weight scripts.
+
+I did not render the dependency diagram as an SVG, only ASCII. I did not edit P6_scope.md. The stale and conflicting lines I found are listed in the note.
+
+Besides the review note and its script folder, the generated index changed (`SOFTWARE.md` and `notes/README.md`). Three commits are on `wip/i365-review93`, with patches in `~/out365r/patches/`. `~/out365r/REPORT.md` holds the commands with exit codes, the proposed findings row and the proposed issue comment.
+
+Files are in `/home/sprite/w365r`:
+- `notes/P6_REVIEW_93.md`
+- `solver/proof/review_365/` (`outer_derivatives.py`, `b2_untruncated.py`, `arc_weight.py`)
+exit 0

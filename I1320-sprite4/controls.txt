@@ -1,0 +1,9 @@
+mutate=[] exit 0: dd_parts check: PASS
+mutate=[text] exit 1: FAIL P1 every planted row's sum is exact: 40 of 40 rows diff FAIL P3 the first row's sum differs from the text reading by dd_parts check: FAIL (mutation text)
+mutate=[source] exit 1: FAIL S1 no file outside JSON_SITES reads a part with mp.mpf( dd_parts check: FAIL (mutation source)
+mutate=[d_decimal] exit 1: FAIL D1 every planted D is read as its kind's solve read it: FAIL D2 kind= overrides the row's column: 4771000855245619/7 dd_parts check: FAIL (mutation d_decimal)
+mutate=[d_dd] exit 1: FAIL D1 every planted D is read as its kind's solve read it: dd_parts check: FAIL (mutation d_dd)
+mutate=[d_double] exit 1: FAIL D1 every planted D is read as its kind's solve read it: FAIL D2 kind= overrides the row's column: 339/5 339/5 dd_parts check: FAIL (mutation d_double)
+mutate=[d_unknown] exit 1: FAIL D5 an unknown or missing kind, and a D that is not fini dd_parts check: FAIL (mutation d_unknown)
+mutate=[fit_source] exit 1: FAIL S5 every file of D_FIXED uses D_exact, D_mp or arb_D an dd_parts check: FAIL (mutation fit_source)
+mutate=[fit_new] exit 1: FAIL S3 no file outside D_SITES opens a Delta table and conv dd_parts check: FAIL (mutation fit_new)
