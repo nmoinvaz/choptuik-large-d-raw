@@ -1,0 +1,69 @@
+/home/sprite/w361g/solver/proof/route3_open.py:365: RuntimeWarning: overflow encountered in exp
+  return np.exp(tab.logt[:N]), tab.r[:N]
+  nu = 3: end terms and head done
+  nu = 5: end terms and head done
+  nu = 7: end terms and head done
+  nu = 9: end terms and head done
+  nu = 11: end terms and head done
+  nu = 13: end terms and head done
+
+Item 3: the tuned head, sum over 0 <= j < j0 of abs(Delta R_j / K_nu), in the unit of (H2'): divided by U = nu Xbar_{nu-2}
+| ν | j0 | truth / U | near | dem | rest (each / U) | H_X / U | H_e / U | H_X / truth | H_e / truth | worst exact / bound, H_X, H_e |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 10 | 0.01113 | 0.002237 | 0.01127 | 0.0007624 | 0.01924 | 0.01773 | 1.729 | 1.593 | 1, 1 |
+| 5 | 10 | 0.01592 | 0.001347 | 0.01687 | 0.000375 | 0.1355 | 0.02626 | 8.512 | 1.649 | 0.543, 1 |
+| 7 | 14 | 0.02323 | 0.0009722 | 0.02421 | 0.0002539 | 1.291 | 0.0387 | 55.57 | 1.666 | 0.606, 1 |
+| 9 | 18 | 0.03359 | 0.0007593 | 0.03432 | 0.0001932 | 16.53 | 0.05585 | 492.1 | 1.663 | 0.613, 1 |
+| 11 | 22 | 0.04798 | 0.0006225 | 0.04839 | 0.0001565 | 372.7 | 0.07926 | 7768 | 1.652 | 0.613, 1 |
+| 13 | 26 | 0.06769 | 0.0005273 | 0.0678 | 0.0001316 | 1.438e+04 | 0.1109 | 2.124e+05 | 1.639 | 0.605, 1 |
+
+head truth, unit of (H2'): 7: 1.459, 9: 1.446, 11: 1.428, 13: 1.411; slope s = 0.181 (e^(2s) = 1.436 per step); passes 4.36
+head H_X (the lemmas as they stand, peak X_m), unit of (H2'): 7: 9.524, 9: 12.81, 11: 22.55, 13: 38.57; slope s = 1.440 (e^(2s) = 17.83 per step); FAILS 4.36
+head H_e (first 16 coefficients exact), unit of (H2'): 7: 1.474, 9: 1.443, 11: 1.419, 13: 1.4; slope s = 0.180 (e^(2s) = 1.433 per step); passes 4.36
+
+The peak against the tuned constant: X_{ν−2} = max_l abs(u_{ν−2}(l)) and Xbar_{ν−2} = abs(x_{ν−2,0})
+| ν | X_{ν−2} (peak) | Xbar_{ν−2} | ratio |
+|---|---|---|---|
+| 3 | 1 | 1 | 1 |
+| 5 | 0.1069 | 0.008576 | 12.47 |
+| 7 | 0.01094 | 7.336e-05 | 149.2 |
+| 9 | 0.0009806 | 6.28e-07 | 1561 |
+| 11 | 7.656e-05 | 5.377e-09 | 1.424e+04 |
+| 13 | 5.269e-06 | 4.604e-11 | 1.145e+05 |
+
+How many exact early coefficients make the peak envelope pass: H_L = the head bound with |u_m(l)| exact for l < L and the peak X_m for l >= L (ladder with exact weighted sums), / U
+| ν | H_X (L = 0) / U | L = 1 | L = 2 | L = 3 | L = 5 | L = 8 | truth / U |
+|---|---|---|---|---|---|---|---|
+| 3 | 0.01924 | 0.01773 | 0.01773 | 0.01773 | 0.01773 | 0.01773 | 0.01113 |
+| 5 | 0.1355 | 0.03195 | 0.02641 | 0.02626 | 0.02626 | 0.02626 | 0.01592 |
+| 7 | 1.291 | 0.07629 | 0.03966 | 0.03872 | 0.0387 | 0.0387 | 0.02323 |
+| 9 | 16.53 | 0.2614 | 0.05994 | 0.05595 | 0.05585 | 0.05585 | 0.03359 |
+| 11 | 372.7 | 1.148 | 0.09485 | 0.07958 | 0.07926 | 0.07926 | 0.04798 |
+| 13 | 1.438e+04 | 5.475 | 0.1687 | 0.1119 | 0.1109 | 0.1109 | 0.06769 |
+head H_L, L = 1: 7: 2.388, 9: 3.427, 11: 4.392, 13: 4.768; slope s = 0.650 (e^(2s) = 3.669 per step); FAILS 4.36
+head H_L, L = 2: 7: 1.502, 9: 1.511, 11: 1.582, 13: 1.779; slope s = 0.229 (e^(2s) = 1.581 per step); passes 4.36
+head H_L, L = 3: 7: 1.474, 9: 1.445, 11: 1.422, 13: 1.406; slope s = 0.181 (e^(2s) = 1.436 per step); passes 4.36
+head H_L, L = 5: 7: 1.474, 9: 1.443, 11: 1.419, 13: 1.4; slope s = 0.180 (e^(2s) = 1.433 per step); passes 4.36
+head H_L, L = 8: 7: 1.474, 9: 1.443, 11: 1.419, 13: 1.4; slope s = 0.180 (e^(2s) = 1.433 per step); passes 4.36
+
+The de-mixing of the background input alone (channel k = ν−1, m = 1, u_1 = −i exactly): head = abs(E_{ν−1}) sum_{j<j0} abs(ρ_{j+1} − ρ_j), against the whole head
+| ν | abs(E_{ν−1}) | abs(E_{ν−1}) / Xbar_{ν−2} | that head / U | share of the whole head |
+|---|---|---|---|---|
+| 3 | 0.0327 | 0.0327 | 0.01127 | 1.0122 |
+| 5 | 0.0005698 | 0.06645 | 0.01343 | 0.8433 |
+| 7 | 8.809e-06 | 0.1201 | 0.01724 | 0.7424 |
+| 9 | 1.277e-07 | 0.2033 | 0.02266 | 0.6746 |
+| 11 | 1.769e-09 | 0.329 | 0.02997 | 0.6247 |
+| 13 | 2.368e-11 | 0.5144 | 0.03963 | 0.5856 |
+abs(E_{ν−1}) / Xbar_{ν−2}: 7: 1.807, 9: 1.693, 11: 1.618, 13: 1.564; slope s = 0.255 (e^(2s) = 1.665 per step); passes 4.36
+
+The tuned head identity (exact): sum_{j<J} Delta R_j / K = R_J / K - R_0 / K, with R_0 / K = x_{nu,0} + sum_m E_{nu-m} x_{m,0}; tuning makes R_J tiny
+| ν | abs(R_0 / K) | abs(R_J / K) | abs(x_{ν,0}) | abs(sum E x_{m,0}) | abs(x_{ν,0}) / Xbar_{ν−2} | abs(sum E x_{m,0}) / Xbar_{ν−2} |
+|---|---|---|---|---|---|---|
+| 3 | 0.03269 | 9.489e-10 | 0.008576 | 0.0327 | 0.0085757 | 0.0327 |
+| 5 | 0.0006645 | 4.309e-16 | 7.336e-05 | 0.0007216 | 0.0085545 | 0.08414 |
+| 7 | 1.161e-05 | 7.005e-23 | 6.28e-07 | 1.224e-05 | 0.0085607 | 0.1668 |
+| 9 | 1.851e-07 | 8.562e-30 | 5.377e-09 | 1.889e-07 | 0.0085619 | 0.3008 |
+| 11 | 2.771e-09 | 9.169e-37 | 4.604e-11 | 2.78e-09 | 0.0085622 | 0.517 |
+| 13 | 3.963e-11 | 9.158e-44 | 3.942e-13 | 3.949e-11 | 0.0085623 | 0.8577 |
+PASS

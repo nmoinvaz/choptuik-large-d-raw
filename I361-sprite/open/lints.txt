@@ -1,0 +1,15 @@
+$ python3 wrap_prose.py --since origin/main
+0 of 155 files gained prose lines over 120 since origin/main
+exit 0
+$ python3 proof_status_lint.py
+proof_status_lint: 0 lines listed, 52 results in the reference
+exit 0
+$ python3 check_links.py
+1661 links checked, 0 broken (40 in quoted proposal text, also resolved from the root); 0 split table rows
+exit 0
+$ python3 make_doc_index.py check
+check: pass
+exit 0
+$ cd solver/proof; python3 check_la_sites.py
+check_la_sites: 292 files (264 under solver/proof, 28 outside it), 1466 sites, 1466 exempt (132 in the 30 files of the claim of #1159, 1334 outside it), 0 left, 0 stale exemptions, 0 false premises
+exit 0

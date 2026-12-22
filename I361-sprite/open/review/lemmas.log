@@ -1,0 +1,52 @@
+/Users/nathan/Source/choptuik-rv361/solver/proof/route3_open.py:365: RuntimeWarning: overflow encountered in exp
+  return np.exp(tab.logt[:N]), tab.r[:N]
+Small numbers for the hand inequalities of 10.12 (nu = 3, 5; j = 1, 5, 10). 'exact' <= 'bound' is the direction of every row.
+| ν | j | abs(ρ_j) | abs(ρ_{j+1}) (<= abs(ρ_j), B2(i)) | abs(near_j) | H_X near | H_e near | abs(dem_j) | H_X dem | H_e dem | abs(rest_j) | H_X rest | H_e rest | abs(ΔR − (near+dem+rest)) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 1 | 0.1272 | 0.02376 | 0.002122 | 0.002402 | 0.002402 | 0.003715 | 0.004937 | 0.004937 | 0.0008838 | 0.002767 | 0.0008838 | n/a (j = 1 is not in the dump) |
+| 3 | 5 | 0.001168 | 0.0006493 | 2.985e-05 | 3.578e-05 | 3.578e-05 | 3.057e-05 | 5.942e-05 | 5.942e-05 | 6.301e-05 | 0.0002053 | 0.0001031 | 3.1e-79 |
+| 3 | 10 | 0.0001576 | 0.0001265 | 3.045e-06 | 3.365e-06 | 3.365e-06 | 3.029e-06 | 9.293e-06 | 9.293e-06 | 1.12e-06 | 8.69e-06 | 3.952e-06 | 4.5e-79 |
+| 5 | 1 | 0.04635 | 0.003299 | 1.836e-05 | 0.0003507 | 2.015e-05 | 5.619e-05 | 0.0002019 | 9.553e-05 | 8.44e-06 | 0.0002817 | 8.627e-06 | n/a (j = 1 is not in the dump) |
+| 5 | 5 | 1.438e-05 | 4.239e-06 | 1.395e-08 | 1.368e-07 | 5.446e-08 | 2.155e-08 | 7.573e-08 | 3.92e-08 | 1.055e-07 | 1.52e-06 | 2.082e-07 | 2.7e-82 |
+| 5 | 10 | 1.618e-07 | 9.321e-08 | 7.48e-11 | 1.082e-09 | 1.737e-10 | 5.458e-11 | 1.037e-09 | 3.605e-10 | 7.13e-11 | 5.829e-09 | 5.054e-10 | 1.8e-83 |
+
+The end pieces at j = j0 = 10 (the first j of the range), nu = 3, 5: exact abs(term) <= bound of rule 3 (L5), with eps, d measured for l >= j0 - 1 and varsigma of B8s
+| ν | term | exact | bound | exact <= bound |
+|---|---|---|---|---|
+| 3 | N1M1 | 5.713e-07 | 5.713e-07 | yes |
+| 3 | N2 | 7.718e-81 | 4.629e-72 | yes |
+| 3 | N3 | 6.474e-81 | 3.799e-72 | yes |
+| 3 | N4 | 1.625e-81 | 0 | yes |
+| 3 | M2 | 2.267e-80 | 7.224e-72 | yes |
+| 3 | M3 | 5.407e-80 | 1.784e-69 | yes |
+| 3 | sum | 5.713e-07 | 5.713e-07 | yes |
+| 5 | N1M1 | 6.541e-12 | 6.541e-12 | yes |
+| 5 | N2 | 1.445e-11 | 1.445e-11 | yes |
+| 5 | N3 | 8.198e-12 | 8.817e-12 | yes |
+| 5 | N4 | 1.103e-11 | 1.491e-10 | yes |
+| 5 | M2 | 3.422e-11 | 3.58e-11 | yes |
+| 5 | M3 | 4.781e-12 | 1.066e-11 | yes |
+| 5 | sum | 2.283e-11 | 2.253e-10 | yes |
+
+Proposition D (envelopes of the inputs from the increments below, 10.12.4): for odd m = 3..11, with B_m = max over i >= j0(m) of i^2 abs(ΔR^{(m)}_i/K) / abs(ρ^{(m)}_i) (measured),
+  eps_m <= sum_m' abs(E_{m-m'}) eps_m' + B_m (j0+1)/(j0-1)  and  d_m <= sum_m' abs(E_{m-m'}) d_m' + B_m sup_l (l+1)(l+2) [abs(a^m_l/a^1_l)/l^2 + abs(a^m_l/a^1_l - 1)/(l-1)],  l >= j0(m); eps, d measured for l >= j0(m) below J
+| m | j0(m) | B_m | eps_m (measured) | bound | d_m (measured) | bound |
+|---|---|---|---|---|---|---|
+| 3 | 10 | 0.5563 | 0.08827 | 0.6799 | 0.1192 | 6.887 |
+| 5 | 10 | 0.05686 | 0.005677 | 0.07238 | 0.02138 | 1.438 |
+| 7 | 14 | 0.00172 | 0.0001685 | 0.002221 | 0.000168 | 0.05925 |
+| 9 | 18 | 3.501e-05 | 4.244e-06 | 4.865e-05 | 4.214e-06 | 0.001511 |
+| 11 | 22 | 5.787e-07 | 8.957e-08 | 9.299e-07 | 8.85e-08 | 3.007e-05 |
+
+The forward recursion of the tuned table, x_{nu,j+1} = a^nu_j x_{nu,j} - b_j with b_j = -T_{j+1}(near_j + rest_j) (B7's proof; no de-mixing in it): relative defect abs(x_{j+1} - a x_j + b_j)/abs(x_{j+1})
+| ν | j = 0 | 1 | 2 | 5 | 10 | abs(a^ν_0), abs(a^ν_1) |
+|---|---|---|---|---|---|---|
+| 3 | 2.02e-75 | 7.77e-75 | 1.05e-74 | 2.90e-74 | 7.35e-74 | 33.49, 17.99 |
+| 5 | 1.03e-75 | 3.67e-75 | 3.19e-75 | 2.29e-74 | 3.30e-73 | 91.93, 47.21 |
+| 7 | 1.38e-75 | 1.38e-75 | 8.07e-75 | 1.03e-74 | 5.59e-73 | 179.6, 91.04 |
+| 9 | 2.04e-75 | 2.63e-75 | 2.50e-75 | 1.63e-74 | 3.32e-73 | 296.5, 149.5 |
+
+The tuning identity Σ_{j<J} ΔR_j/K + R_0/K = R_J/K (telescoping, exact), nu = 3, 5:
+  nu = 3: abs(sum DR + R_0 - R_J) = 2.42e-59 (R_0 = 0.03269, R_J = 9.49e-10)
+  nu = 5: abs(sum DR + R_0 - R_J) = 2.06e-55 (R_0 = 0.0006645, R_J = 4.31e-16)
+PASS

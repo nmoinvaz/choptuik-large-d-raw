@@ -1,0 +1,24 @@
+/home/sprite/w361g/solver/proof/route3_open.py:365: RuntimeWarning: overflow encountered in exp
+  return np.exp(tab.logt[:N]), tab.r[:N]
+  nu = 3: end terms and head done
+  nu = 5: end terms and head done
+  nu = 7: end terms and head done
+  nu = 9: end terms and head done
+  nu = 11: end terms and head done
+  nu = 13: end terms and head done
+
+Item 4: the actual maxima of j^2 abs(P_j) / U over j0 <= j <= J - 2 (J = 800), U = nu Xbar_{nu-2}: the unit of (H2')
+| ν | rest | the list (end terms) | 1/j part A | whole increment | the list / whole | late unit: whole (U late = ν Xlate) |
+|---|---|---|---|---|---|---|
+| 3 | 3.735e-05 | 1.904e-05 | 7.03e-58 | 2.685e-05 | 0.7091 | 2.685e-05 |
+| 5 | 1.663e-07 | 5.325e-08 | 6.52e-52 | 1.309e-07 | 0.4069 | 0.003036 |
+| 7 | 6.849e-11 | 6.668e-11 | 1.11e-47 | 2.731e-11 | 2.442 | 0.03088 |
+| 9 | 2.643e-14 | 3.374e-14 | 2.76e-44 | 7.693e-15 | 4.385 | 0.4969 |
+| 11 | 8.635e-18 | 1.096e-17 | 9.07e-42 | 2.913e-18 | 3.76 | 11.38 |
+| 13 | 2.535e-21 | 2.659e-21 | 6.07e-40 | 9.257e-22 | 2.873 | 221.3 |
+
+truth, rest, unit of (H2'): 7: 0.0004119, 9: 0.0003859, 11: 0.0003267, 13: 0.0002935; slope s = -3.976 (e^(2s) = 0.0003521 per step); passes 4.36
+truth, list, unit of (H2'): 7: 0.001252, 9: 0.0005059, 11: 0.0003247, 13: 0.0002428; slope s = -3.844 (e^(2s) = 0.0004584 per step); passes 4.36
+truth, whole, unit of (H2'): 7: 0.0002087, 9: 0.0002817, 11: 0.0003787, 13: 0.0003177; slope s = -4.061 (e^(2s) = 0.000297 per step); passes 4.36
+truth, whole, late unit: 7: 10.17, 9: 16.09, 11: 22.9, 13: 19.45; slope s = 1.415 (e^(2s) = 16.95 per step); FAILS 4.36
+PASS

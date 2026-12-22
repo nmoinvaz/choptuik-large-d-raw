@@ -19,3 +19,7 @@ Numerical evidence. No bound and no certificate.
 
 `rest/` holds hypothesis (B) for every tuned order (notes/P6_route3.md section 10.10): the logs of `route3_rest.py` (`rest_K11_J800.json` is the K = 11, J = 800 run
 against the exact recursion), its mutations (`rest_K7_J200_*.log`, `rest_*_tau2.log`, ...), the last reruns (`final_*.log`) and the forecast written before the runs.
+
+`open/` holds the two parts of (H2') that no bound covered (notes/P6_route3.md section 10.12): the tables of the K = 13, J = 800 and K = 17, J = 300 expansions with
+75-digit strings (`tables_*.json`, written by `route3_open.py --dump`), the logs of `route3_open.py` on them with every mutation, the forecast written before the runs, and in
+`review/` the coordinator's reruns on the Mac.

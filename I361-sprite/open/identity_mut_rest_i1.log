@@ -1,0 +1,10 @@
+identity of the exact list against the dump's Delta R_j (route3_tuned's exact recursion), 2 <= j <= 200, tables at 256 bits
+| ν | max abs(ΔR − (near + dem + rest)) / abs(ΔR) | max abs(ΔR − (A + rest + list)) / abs(ΔR) | max abs(A) / abs(near lead) | near + dem + rest against R_{j+1} − R_j from x_ν, 0 ≤ j ≤ 200 | |
+|---|---|---|---|---|---|
+| 3 | 9.28e+01 | 9.28e+01 | 1.68e-61 | 9.28e+01 | FAILS |
+| 5 | 3.43e+01 | 3.43e+01 | 2.58e-55 | 3.43e+01 | FAILS |
+| 7 | 2.90e+01 | 2.90e+01 | 1.31e-50 | 2.90e+01 | FAILS |
+| 9 | 3.00e+01 | 3.00e+01 | 1.09e-46 | 3.00e+01 | FAILS |
+| 11 | 3.40e+01 | 3.40e+01 | 2.02e-43 | 3.40e+01 | FAILS |
+A_j is the sum of the near lead and the dem lead (exact q_m from e^P); it is 0 to rounding, so its ratio is rounding.
+FAIL
