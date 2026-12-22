@@ -1,0 +1,6 @@
+M = 7 row 21 disc 0: certified True, Lam 0.213136 (stored 0.213136), 2.6 s
+M = 7 row 21 disc 7: certified True, Lam 0.322140 (stored 0.32214), 2.7 s
+M = 7 row 21 disc 13: certified True, Lam 0.448045 (stored 0.448045), 2.4 s; FAIL: Lam 0.4480450864666756 is not the stored 0.4480450853218049
+RECHECK M = 7: 2 of 3 discs pass from the stored inputs (3 certified), box radii equal to the stored rows' on 3, largest |Lam - stored|/stored 2.6e-09; python-flint 0.9.0, FLINT 3.6.0, la flint
+RECHECK: FAIL [8 s]
+nice -n 10 timeout 20m ~/venv/bin/python lemma6b1_cover_M.py recheck $A    7.82s user 0.06s system 98% cpu 7.996 total
