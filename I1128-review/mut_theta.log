@@ -1,0 +1,37 @@
+ok   xder: p_x, m_x from the x-equations = derivative of the interpolant through the nodes at x = 0.5 (rel 3e-2)  worst relative difference 1.21e-06 over 4 states
+ok   centre_state: p(0.3)/0.3 = p1 to the regular series' x^2 term (rel 0.1)  worst 9.17e-03 over 4 states
+
+  weighted sizes (x sqrt(n) for p, m; x n for c; Hp, Hm are (1-x^2)|x f_x|/|f| at the last node):
+         D        p1        Cp        Cm        Cc       dCp       dCm        Hp        Hm        mh
+       250    2.6190    2.6129    2.6063    6.6115   39.7919   31.3873    0.4912    0.4889    2.5073
+      1000    2.5884    2.5869    2.5853    6.6384   40.4883   32.2892    0.5054    0.5046    2.5601
+      4000    2.5808    2.5804    2.5800    6.6450   41.0432   32.8672    0.5038    0.5037    2.5736
+     32000    2.5785    2.5785    2.5784    6.6468   41.4581   33.2631    0.5002    0.5001    2.5776
+ok   weights: sup |p|/x, |m|/x, |c - c0|/x^2, |x d_x(p/x)| and (1 - x^2)|x f_x|/|f| are flat after the n-power (n^(3/2) for the x-derivative; spread < 25%)  spreads p1 1.6e-02, Cp 1.3e-02, Cm 1.1e-02, Cc 5.3e-03, dCp 4.2e-02, dCm 6.0e-02, Hp 2.9e-02, Hm 3.2e-02, mh 2.8e-02
+ok   weights, control: the weight x^(n-1) (the singular exponent) is NOT flat: ln sup |p| x^(n-1) drifts  ln sup = -90.3, -358.5, -1408.9, -11103.9 at D 250, 1000, 4000, 32000
+ok   planted: x^(1-n)/x grows toward the centre, x p1/x does not; (1-x^2)|x E_x|/(n E) = 1 for the fast mode  ln singular at x = 0.1, 0.01, 0.001: 571, 1142, 1713; regular 1.0; fast-mode ratio 1.00000000
+
+  theta spectra: slope of ln|a_k| per harmonic number k (mh, p at x = 0.5, c at x = 0.5, p1)
+  D 250      M 32       nan      nan      nan      nan
+  D 1000     M 48    -0.007    0.007   -0.021   -0.007
+  D 4000     M 48    -0.000    0.025   -0.007   -0.000
+  D 32000    M 48    -0.006    0.006    0.012   -0.004
+FAIL theta: the slope of ln|a_k| against k of m_h, p and p1 is the same at every D with the same M (spread < 10%) and between -0.8 and -2  M 48: 3 states, spread 0.0e+00; slopes of m_h nan, -0.007, -0.000, -0.006
+ok   gauge: 0 <= c_x(1) = (n-1)(a_h^2 - 1) <= 2 max m_h^2 on the states, so lambda - 1 = -<c_x(1)> = O(1/n)  D 250: n<c_x(1)> 7.0066, n max c_x(1) 12.5716, bound n 2 max m_h^2 12.5735; D 1000: n<c_x(1)> 7.3104, n max c_x(1) 13.1089, bound n 2 max m_h^2 13.1079; D 4000: n<c_x(1)> 7.3898, n max c_x(1) 13.2476, bound n 2 max m_h^2 13.2473; D 32000: n<c_x(1)> 7.4132, n max c_x(1) 13.2884, bound n 2 max m_h^2 13.2883
+
+  stored meta (informational): D, M, L = 3M(K+1)+1, kfreeze, delta_gain, F
+  D 250      M 32  L 577   kfreeze 31  delta_gain 1.244e+09  F 3.81e-26  full_F 1.51e-19
+  D 1000     M 48  L 865   kfreeze 31  delta_gain 8.909e+04  F 4.70e-22  full_F 1.46e-17
+  D 4000     M 48  L 865   kfreeze 23  delta_gain 1.590e+00  F 4.52e-18  full_F 2.89e-10
+  D 32000    M 48  L 865   kfreeze 23  delta_gain nan  F nan  full_F nan
+ok   memory: bytes per arb entry = 48 + 8 ceil(bits/64) + 16 above 128 bits (model within 25% of a fresh-process measure)  128 bits: 48 (model 48); 256 bits: 96 (model 96); 512 bits: 128 (model 128)
+
+  sizes of a certificate's finite part (unknowns L, kappa, bits, bytes an entry, one dense L x L matrix):
+  form S, D 60: M 32, K 5                  L    577  kappa 1.7e+31  bits  192   88 B/entry      0.029 GB  [measured, form A at D 60, M 32, k > 13 frozen (T76)]
+  form S, D 250: M 32, K 5                 L    577  kappa 4.3e+49  bits  256   96 B/entry      0.032 GB  [extrapolated from the pivot ratios at D 100, 200]
+  two-series join, D 250 to 1000: M 32     L     97  kappa 4.3e+49  bits  256   96 B/entry      0.001 GB  [same kappa, not measured for this layout]
+  two-series join: M 48                    L    145  kappa 4.3e+49  bits  256   96 B/entry      0.002 GB  [same]
+  RT 32 x 101, D 60                        L  11425  kappa 1.9e+48  bits  192   88 B/entry     11.487 GB  [extrapolated: sigma_min ~ N^-p, p = 10.2 + 1.4 (D - 10), from 32 x 41; D 250: grid unknown, L a lower bound]
+  RT 32 x 101, D 250                       L  11425  kappa 2.6e+152  bits  576  136 B/entry     17.752 GB  [extrapolated: sigma_min ~ N^-p, p = 10.2 + 1.4 (D - 10), from 32 x 41; D 250: grid unknown, L a lower bound]
+
+8 checks, 1 failed: theta: the slope of ln|a_k| against k of m_h, p and p1 is the same at every D with the same M (spread < 10%) and between -0.8 and -2

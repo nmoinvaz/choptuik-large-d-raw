@@ -1,0 +1,16 @@
+ok   matrix: cot-fold = symbol, antisymmetric (M 6..48, even and odd)  max dev 8.70e-14
+ok   identity: q = (1/2)[(d - (c/x)s)^2 + (1 - c^2/x^2)s^2], d = p - m, s = p + m
+ok   centre: q = x^2[2(n-1)/(n+1) (p1 - p1'/(n-1))^2 - 2 p1'^2/(n^2-1)] + O(x^3), from the u,v equations  difference 0, order x^0 and x^1 of q: 0
+ok   centre: and q2 = 2 p1[(n-1)p1 - 2p1']/(n+1)
+ok   l2: 1/rms(mu) <= ||L^-1||_2 <= 1/m0 (collocation M 8..33 and Galerkin), n-1 1..1e4  294 cases, 0 violations; worst norm/upper 0.999995808, lower/norm 0.997859027
+ok   sup: order reversing, |L^-1 f| <= ||f|| B/(n-1), B in [(n-1)/mu_max, (n-1)/m0] (continuous)  28 cases, 0 violations; max B/upper 0.999999948, lower/min B 0.999999976, worst |u|/(||f|| B/(n-1)) 1.000000000
+ok   remarkB: q = -2(n-1) gives B = -1 < 0 (so 'B > 0 for every periodic solution' is false); sign of B = sign of mean mu  B = -1.000000; q = qbar + A cos 2 theta: B > 0 in 15 of 15 cases with mean mu > 0 (12 of them with m0 < 0), B < 0 in 10 of 10 with mean mu < 0
+ok   strip: sup|u| <= sup|f|/m_sigma (real-on-axis and general complex q); min Re q on the boundary; continuation  20 strips, 0 violations; worst sup|u|/bound 0.987499563, worst line-wise ratio 0.998930464
+FAIL submult: e^(sigma |k|) with the representative of smallest modulus is submultiplicative mod M, every pair, M 2..64  268317 pairs, 34320 violations
+ok   l1: ||L^-1||_sigma <= 1/(mubar - ||q - qbar||_sigma) on the collocation matrix, weights reduced mod the grid  80 cases, 0 violations; worst measured/bound 0.999392982
+ok   ball: sup|q' - q| <= rho(r) for sup-norm perturbations of size r  200 cases, 0 violations, worst ratio 0.837
+ok   lemma4: L dB = B dq and the second-derivative identity against central differences; sup bounds with W1, W2; c eq  12 cases, 0 violations; first-derivative FD mismatch 1.5e-06, mixed second FD mismatch 1.3e-06; worst measured/bound: dB 0.598, d1d2B 0.302, d(x c_x/c) 0.492
+ok   matrix_inf: (n-1) * ||inverse||_inf of w D - (n-1) at q = 0, M = 32 (> 1 at low n, falls toward 1)  n-1=30: 1.9447; n-1=300: 1.6369; n-1=3000: 1.0742; n-1=30000: 1.0075
+ok   states: own solves, 1/rms(mu) <= ||L^-1||_2 <= 1/m0 at every node of every stored state; c <= 1  9 states (nodes and horizon), max c = 0.999999996; D 250: q_min -4.81e-06, max (n-1)||L^-1||_2 0.999988912, (n-1)||matrix^-1||_inf 1.7229; D 300: q_min -2.79e-06, max (n-1)||L^-1||_2 0.999992359, (n-1)||matrix^-1||_inf 1.6346; D 519: q_min -4.85e-07, max (n-1)||L^-1||_2 0.999997489, (n-1)||matrix^-1||_inf 1.4024; D 1000: q_min -2.87e-08, max (n-1)||L^-1||_2 0.999999331, (n-1)||matrix^-1||_inf 1.3663; D 2000: q_min 7.21e-09, max (n-1)||L^-1||_2 0.999999834, (n-1)||matrix^-1||_inf 1.1890; D 4000: q_min 7.89e-09, max (n-1)||L^-1||_2 0.999999959, (n-1)||matrix^-1||_inf 1.0956; D 8000: q_min 5.01e-09, max (n-1)||L^-1||_2 0.999999990, (n-1)||matrix^-1||_inf 1.0480; D 20000: q_min 2.26e-09, max (n-1)||L^-1||_2 0.999999998, (n-1)||matrix^-1||_inf 1.0193; D 32000: q_min 1.45e-09, max (n-1)||L^-1||_2 0.999999999, (n-1)||matrix^-1||_inf 1.0120
+
+14 checks, 1 failed: submult: e^(sigma |k|) with the representative of smallest modulus is submultiplicative mod M, every pair, M 2..64
