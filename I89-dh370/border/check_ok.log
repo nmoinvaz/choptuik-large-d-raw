@@ -1,0 +1,7 @@
+L_27 singular values 5.1399, 3.0255, 0.0009; the pair used: sigma = 0.0009
+PASS empty border equals 13.1's rows: max |F_b - F|, |J_b - J| [1.00e-222 +/- 2.28e-226]
+PASS bordered series at its own s equals the stored series: max |F_b - F| [2.64e-227 +/- 3.63e-230], |R_27| [1.18e-271 +/- 1.89e-275]
+PASS Schur complement of J_b equals 13.1's J: max |S - J| [1.23e-234 +/- 1.09e-237] (|J| max [2.34 +/- 2.63e-3])
+PASS Newton on the bordered system from a start moved by 1e-3 ends at the stored zero: max|z - z0| [1.45e-234 +/- 3.72e-237], |s - s0| [6.37e-237 +/- 7.90e-242], final max|F_b,s| [2.01e-250 +/- 1.60e-253]
+PASS the divisor of the bordered order is not small: |B2^-1| = 0.331 (an unbordered L_27: 1/sigma_min = 1138.47)
+exit 0
