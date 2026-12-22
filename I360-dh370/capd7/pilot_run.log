@@ -1,0 +1,38 @@
+CAPD 37057e5899bccaa6cd5701057b7e6ea5e232ef8b, clang version 23.1.6 (Fedora 23.1.6-1.fc45)
+In file included from /home/nathan/Source/choptuik-i360-capd/solver/proof/capd_flow/capd_flow.cpp:48:
+In file included from /home/nathan/capd_i360/CAPD/capdDynSys/include/capd/capdlib.h:29:
+In file included from /home/nathan/capd_i360/CAPD/capdDynSys/include/capd/dynsys/lib.h:23:
+In file included from /home/nathan/capd_i360/CAPD/capdDynSys/include/capd/dynsys/OdeSolver.h:27:
+In file included from /home/nathan/capd_i360/CAPD/capdDynSys/include/capd/dynsys/HighOrderEnclosure.h:17:
+In file included from /home/nathan/capd_i360/CAPD/capdAlg/include/capd/intervals/Interval.hpp:33:
+/home/nathan/capd_i360/CAPD/capdAlg/include/capd/intervals/Interval_Fun.hpp:440:15: warning: implicit conversion from 'long' to 'double' changes value from 9223372036854775807 to 9223372036854775808 [-Wimplicit-const-int-float-conversion]
+  440 |     if(temp > std::numeric_limits<long>::max())
+      |             ~ ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/nathan/Source/choptuik-i360-capd/solver/proof/capd_flow/capd_flow.cpp:404:30: note: in instantiation of function template specialization 'capd::intervals::sin<double, capd::rounding::DoubleRounding>' requested here
+  404 |   Itv par[NPAR] = {cos(phi), sin(phi), phi, ray ? a : Itv(1.), ray ? b : Itv(1.), ray ? Itv(1.) : a,
+      |                              ^
+/home/nathan/Source/choptuik-i360-capd/solver/proof/capd_flow/capd_flow.cpp:550:5: note: in instantiation of function template specialization 'setParams<DTypes>' requested here
+  550 |     setParams<T>(f, L, p, q, o);
+      |     ^
+/home/nathan/Source/choptuik-i360-capd/solver/proof/capd_flow/capd_flow.cpp:667:21: note: in instantiation of function template specialization 'run<DTypes, Handle0<DTypes>>' requested here
+  667 |         return c0 ? run<DTypes, Handle0<DTypes>>(st, legs, p, q, o) : run<DTypes, Handle1<DTypes>>(st, legs, p, q, o);
+      |                     ^
+1 warning generated.
+built /home/nathan/capd_i360/bin/capd_flow
+M = 7: 4 random points, 51 components: largest relative difference 2.49e-50 (agree)
+FIELD CHECK: PASS
+start6b1: M = 7, set 21 at |u| = 45.54: centre box radius 3.58e-15, dx radius 2.010e-14
+path6b1: 1 legs -> /home/nathan/capd_i360/row21.txt
+STOP start steps 0 maxrad 3.546e-09 r 0.000e+00 jacrad 0.000e+00 r0kept 1 cpu 0.0
+STOP arc21_0 steps 0 maxrad 3.546e-09 r 0.000e+00 jacrad 0.000e+00 r0kept 1 cpu 0.5
+STOP arc21_1 steps 9 maxrad 6.865e-09 r 5.659e-14 jacrad 0.000e+00 r0kept 1 cpu 128.9
+DONE steps 9 cpu 128.9
+arc21_0  overlap 51/51, inside 51/51; largest radius 3.55e-09, stored 3.55e-09; worst radius ratio 1.00e+00; worst |mid diff|/(r + r) 3.42e-26
+arc21_1  overlap 51/51, inside 0/51; largest radius 6.87e-09, stored 6.86e-09; worst radius ratio 1.00e+00; worst |mid diff|/(r + r) 1.07e-14
+total over 2 stops: overlap 102/102, inside 51/102; largest radius 6.87e-09, stored 6.86e-09; worst radius ratio 1.00e+00; worst |mid diff|/(r + r) 1.07e-14
+VERDICT (expected: overlap): PASS
+arc21_0: 51 of 51 overlap, 51 equal; radii within a factor 1.0000, 0 beyond 2
+arc21_1: 51 of 51 overlap, 51 equal; radii within a factor 1.0000, 0 beyond 2
+SAME FLOW, 2 stops: PASS
+CPU seconds per step: 14.3 (give it to run_full.py as --rate)
+PILOT: PASS
