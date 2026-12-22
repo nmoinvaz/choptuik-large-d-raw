@@ -1,0 +1,18 @@
+96 rows, D 3.00696875-3.1; unit sigma 1.713e-05
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-sa-i1273/solver/lowD_beta_resolved.py", line 472, in <module>
+    main()
+    ~~~~^^
+  File "/Users/nathan/Source/choptuik-sa-i1273/solver/lowD_beta_resolved.py", line 462, in main
+    sys.exit(planted(int(o.get("seeds", 20)), tuple(o.get("cases", "tol,real").split(",")), o.get("mutate")))
+             ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-sa-i1273/solver/lowD_beta_resolved.py", line 334, in planted
+    k = B.describe(rule(score(d, SIGMA / 10 if mutate == "sigma" else SIGMA, mutate)))
+                        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-sa-i1273/solver/lowD_beta_resolved.py", line 265, in score
+    fw = {m: B.fit(d, form, allr[d.e <= m + TOL], w, mutate) for m in WINDOWS}
+             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-sa-i1273/solver/lowD_beta_forms.py", line 164, in fit
+    u = d.unit[idx] if d.unit is not None else np.ones_like(W)
+        ~~~~~~^^^^^
+IndexError: invalid index to scalar variable.
