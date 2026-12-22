@@ -1,0 +1,56 @@
+series to ks 320, K 620 at the point (28 s)
+    h weight 0.5100 R2 0.90 P 489: r 0 -> Yv 9.251e-122
+    h weight 0.5100 R2 0.90 P 489: r 1.00e-40 -> Yv 8.112e-41
+    h weight 0.5100 R2 0.90 P 489: r 1.00e-20 -> Yv 8.112e-21
+    h weight 0.5100 R2 0.90 P 489: r 1.00e-10 -> Yv 8.112e-11
+    h weight 0.5100 R2 0.90 P 489: r 1.00e-6 -> Yv 8.112e-7
+    h weight 0.5100 R2 0.90 P 489: r 0.00100 -> Yv 0.0008128
+    h weight 0.5100 R2 0.90 P 489: r 0.0100 -> Yv 0.008285
+    h weight 0.5100 R2 0.90 P 489: r 0.100 -> Yv 0.1079
+{'series': 'h', 'rho': '0.51', 'K0': 320, 'R2': 0.9, 'P': 489, 'Y0': '9.251e-122', 'lam0': '0.8112', 'rmax_tail': '0.0100', 'seconds': '4'}
+    h weight 0.5400 R2 0.90 P 543: r 0 -> Yv 1.518e-121
+    h weight 0.5400 R2 0.90 P 543: r 1.00e-40 -> Yv 9.301e-41
+    h weight 0.5400 R2 0.90 P 543: r 1.00e-20 -> Yv 9.301e-21
+    h weight 0.5400 R2 0.90 P 543: r 1.00e-10 -> Yv 9.301e-11
+    h weight 0.5400 R2 0.90 P 543: r 1.00e-6 -> Yv 9.301e-7
+    h weight 0.5400 R2 0.90 P 543: r 0.00100 -> Yv 0.0009321
+    h weight 0.5400 R2 0.90 P 543: r 0.0100 -> Yv 0.009505
+    h weight 0.5400 R2 0.90 P 543: r 0.100 -> Yv 0.1240
+{'series': 'h', 'rho': '0.54', 'K0': 320, 'R2': 0.9, 'P': 543, 'Y0': '1.518e-121', 'lam0': '0.9301', 'rmax_tail': '0.0100', 'seconds': '5'}
+    h weight 0.5700 R2 0.90 P 607: r 0 -> Yv 1.961e-121
+    h weight 0.5700 R2 0.90 P 607: r 1.00e-40 -> Yv 1.072e-40
+    h weight 0.5700 R2 0.90 P 607: r 1.00e-20 -> Yv 1.072e-20
+    h weight 0.5700 R2 0.90 P 607: r 1.00e-10 -> Yv 1.072e-10
+    h weight 0.5700 R2 0.90 P 607: r 1.00e-6 -> Yv 1.072e-6
+    h weight 0.5700 R2 0.90 P 607: r 0.00100 -> Yv 0.001074
+    h weight 0.5700 R2 0.90 P 607: r 0.0100 -> Yv 0.01096
+    h weight 0.5700 R2 0.90 P 607: r 0.100 -> Yv 0.1435
+{'series': 'h', 'rho': '0.57', 'K0': 320, 'R2': 0.9, 'P': 607, 'Y0': '1.961e-121', 'lam0': '1.072', 'rmax_tail': 'none', 'seconds': '5'}
+    c weight 0.7000 R2 0.76 P 3362: r 0 -> Yv 4.753e-121
+    c weight 0.7000 R2 0.76 P 3362: r 1.00e-40 -> Yv 6.058e-41
+    c weight 0.7000 R2 0.76 P 3362: r 1.00e-20 -> Yv 6.058e-21
+    c weight 0.7000 R2 0.76 P 3362: r 1.00e-10 -> Yv 6.058e-11
+    c weight 0.7000 R2 0.76 P 3362: r 1.00e-6 -> Yv 6.058e-7
+    c weight 0.7000 R2 0.76 P 3362: r 0.00100 -> Yv 0.0006268
+    c weight 0.7000 R2 0.76 P 3362: r 0.0100 -> Yv 0.008456
+Traceback (most recent call last):
+  File "/home/sprite/w89b/solver/factored_s/join2_radii.py", line 163, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/sprite/w89b/solver/factored_s/join2_radii.py", line 157, in main
+    return run_gate(o)
+  File "/home/sprite/w89b/solver/factored_s/join2_radii.py", line 138, in run_gate
+    res = tail_probe(which, L, pa, K0, M, rho, R2f, digits, max(600, int(digits * 3.33) + 250), rvs)
+  File "/home/sprite/w89b/solver/factored_s/join2_radii.py", line 100, in tail_probe
+    Yv, _, low = K.th_selfmap(Tfun, par, st, K0, M, 0)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w89b/solver/factored_s/join2_krawczyk.py", line 932, in th_selfmap
+    out = Tfun(state, par)
+  File "/home/sprite/w89b/solver/factored_s/join2_krawczyk.py", line 824, in b_T_c
+    u = [b_inv(b_sub(x, c[i])) for i in range(M)]
+         ~~~~~^^^^^^^^^^^^^^^^
+  File "/home/sprite/w89b/solver/factored_s/join2_krawczyk.py", line 596, in b_inv
+    u = bp_inv(a)
+  File "/home/sprite/w89b/solver/factored_s/join2_krawczyk.py", line 524, in bp_inv
+    raise ValueError("inverse: error element too large")
+ValueError: inverse: error element too large

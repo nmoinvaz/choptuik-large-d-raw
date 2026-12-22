@@ -1,0 +1,30 @@
+series to ks 320, K 620 at the point (27 s)
+    h weight 0.5100 R2 0.90 P 489: r 0 -> Yv 9.251e-122
+    h weight 0.5100 R2 0.90 P 489: r 1.00e-40 -> Yv 8.112e-41
+    h weight 0.5100 R2 0.90 P 489: r 1.00e-20 -> Yv 8.112e-21
+    h weight 0.5100 R2 0.90 P 489: r 1.00e-10 -> Yv 8.112e-11
+    h weight 0.5100 R2 0.90 P 489: r 1.00e-6 -> Yv 8.112e-7
+    h weight 0.5100 R2 0.90 P 489: r 0.00100 -> Yv 0.0008128
+    h weight 0.5100 R2 0.90 P 489: r 0.0100 -> Yv 0.008285
+    h weight 0.5100 R2 0.90 P 489: r 0.100 -> Yv 0.1079
+{'series': 'h', 'rho': '0.51', 'K0': 320, 'R2': 0.9, 'P': 489, 'Y0': '9.251e-122', 'lam0': '0.8112', 'rmax_tail': '0.0100', 'seconds': '4'}
+    c weight 0.7000 R2 0.76 P 2802: r 0 -> Yv 4.760e-101
+    c weight 0.7000 R2 0.76 P 2802: r 1.00e-40 -> Yv 6.058e-41
+    c weight 0.7000 R2 0.76 P 2802: r 1.00e-20 -> Yv 6.058e-21
+    c weight 0.7000 R2 0.76 P 2802: r 1.00e-10 -> Yv 6.058e-11
+    c weight 0.7000 R2 0.76 P 2802: r 1.00e-6 -> Yv 6.058e-7
+    c weight 0.7000 R2 0.76 P 2802: r 0.00100 -> Yv 0.0006268
+    c weight 0.7000 R2 0.76 P 2802: r 0.0100 -> Yv 0.008456
+    c weight 0.7000: r 0.100 -> the image cannot be formed (an inverse needs a smaller error)
+{'series': 'c', 'rho': '0.7', 'K0': 620, 'R2': 0.76, 'P': 2802, 'Y0': '4.760e-101', 'lam0': '0.6058', 'rmax_tail': '0.0100', 'seconds': '85'}
+Traceback (most recent call last):
+  File "/home/sprite/w89b/solver/factored_s/join2_radii.py", line 170, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/sprite/w89b/solver/factored_s/join2_radii.py", line 164, in main
+    return run_gate(o)
+  File "/home/sprite/w89b/solver/factored_s/join2_radii.py", line 145, in run_gate
+    res = tail_probe(which, L, pa, K0, M, rho, R2f, digits, max(600, int(digits * 3.33) + 250), rvs)
+  File "/home/sprite/w89b/solver/factored_s/join2_radii.py", line 120, in tail_probe
+    raise ValueError("no weight R2 passes the Neumann conditions: %s" % last)
+ValueError: no weight R2 passes the Neumann conditions: None
