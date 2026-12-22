@@ -1,0 +1,32 @@
+2026-12-22 13:59:09 code e5c06e1e load 0.00 0.22 1.68
+13:59:42 k 204, D 3.006375: stored |F| 1.37e-27, start |F| 1.93e-05
+14:00:16 k 203, D 3.00634375: stored |F| 1.64e-27, start |F| 1.94e-05
+14:00:50 k 201, D 3.00628125: stored |F| 1.96e-27, start |F| 2.06e-05
+14:01:25 k 199, D 3.00621875: stored |F| 3.68e-27, start |F| 2.19e-05
+14:02:27 product gate: jvp against the difference quotient 2.84e-13 (bar 1e-6): ok; product 34.6 s, residual 14.4 s
+14:02:47 copy start: the base's state at k 204 has |F| 4.23e-02
+14:03:02 copy start: the base's state at k 203 has |F| 8.50e-02
+14:03:17 copy start: the base's state at k 201 has |F| 1.71e-01
+14:03:31 copy start: the base's state at k 199 has |F| 2.59e-01
+16:44:00 base k 205, D 3.00640625: Jacobian and LU in 9628 s
+16:44:33     chord 1: max|F| 1.93e-05 -> 3.86e-06
+16:44:50     chord 2: max|F| 3.86e-06 -> 1.33e-06
+16:45:06     chord 3: max|F| 1.33e-06 -> 1.43e-06
+16:45:06   k 204 chord: FAIL, |F| 1.932e-05 -> 1.326e-06 in 3 steps (mean cut 4.200e-01), 4 residuals, 0 products, 66.4 s; Delta - stored -7.202e-11
+16:45:36     broyden 1: max|F| 1.93e-05 -> 3.86e-06
+16:45:51     broyden 2: max|F| 3.86e-06 -> 1.33e-06
+16:46:06     broyden 3: max|F| 1.33e-06 -> 1.17e-06
+16:46:23     broyden 4: max|F| 1.17e-06 -> 1.40e-05
+16:46:37     broyden 5: max|F| 1.40e-05 -> 7.25e-06
+16:46:51     broyden 6: max|F| 7.25e-06 -> 2.47e-05
+16:47:06     broyden 7: max|F| 2.47e-05 -> 4.20e-06
+16:47:21     broyden 8: max|F| 4.20e-06 -> 1.04e-05
+16:47:37     broyden 9: max|F| 1.04e-05 -> 3.31e-05
+16:47:53     broyden 10: max|F| 3.31e-05 -> 4.36e-05
+16:48:18     broyden 11: max|F| 4.36e-05 -> 8.94e-06
+16:48:45     broyden 12: max|F| 8.94e-06 -> 2.82e-05
+16:48:45   k 204 broyden: FAIL, |F| 1.932e-05 -> 1.172e-06 in 12 steps (mean cut 1.032e+00), 13 residuals, 0 products, 219.4 s; Delta - stored -8.521e-10
+17:29:03     nk 1: max|F| 1.93e-05 -> 1.91e-09, 40 products, gcr NOT converged, changes [1.0, 0.23, 0.078, 0.055, 0.036, 0.02, 0.023, 0.0065, 0.032, 0.0068, 0.035, 0.023, 0.019, 0.0068, 0.016, 0.032, 0.042, 0.03, 0.026, 0.022, 0.021, 0.014, 0.015, 0.012, 0.011, 0.0089, 0.0069, 0.006, 0.009, 0.0062, 0.0055, 0.0035, 0.0033, 0.0017, 0.001, 0.00065, 0.00048, 0.0003, 0.00018, 0.00012]
+18:03:30     nk 2: max|F| 1.91e-09 -> 2.14e-13, 40 products, gcr NOT converged, changes [1.0, 0.47, 0.12, 0.25, 0.03, 0.26, 0.023, 0.011, 0.21, 0.077, 0.036, 0.14, 0.008, 0.19, 0.018, 0.0007, 0.09, 0.071, 0.17, 0.12, 0.17, 0.12, 0.11, 0.1, 0.086, 0.091, 0.055, 0.059, 0.054, 0.083, 0.051, 0.046, 0.026, 0.016, 0.0088, 0.0058, 0.0039, 0.0028, 0.0013, 0.00066]
+18:54:23     nk 3: max|F| 2.14e-13 -> 3.07e-17, 40 products, gcr NOT converged, changes [1.0, 0.45, 0.012, 0.049, 0.04, 0.17, 0.05, 0.031, 0.23, 0.087, 0.12, 0.056, 0.057, 0.099, 0.17, 0.22, 0.24, 0.12, 0.23, 0.17, 0.16, 0.15, 0.085, 0.039, 0.058, 0.066, 0.038, 0.033, 0.024, 0.021, 0.028, 0.031, 0.017, 0.011, 0.0063, 0.0051, 0.0028, 0.0012, 0.00047, 0.00025]
+2026-12-22 19:04:10 stopped by the coordinator: 3 nk steps took 7538 s at distance 1 and at least 3 more are needed, against 9628 s for a new Jacobian
