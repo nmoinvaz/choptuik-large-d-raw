@@ -1,0 +1,467 @@
+### /home/sprite/venv/bin/python route3_signed.py --structure /home/sprite/out361j/F.json
+identities of 10.14.1 on /home/sprite/out361j/F.json: K = 13, J = 800
+| nu | I1 (theta = R/(K rho)) | I2 dem in tails | I3 S0 | I3 S1 | I3 near in tails | telescoping sum dem | verdict |
+|---|---|---|---|---|---|---|---|
+| 5 | 3.2e-55 | 1.0e-53 | 7.3e-70 | 6.9e-70 | 2.5e-55 | 3.2e-66 | ok |
+| 7 | 1.4e-50 | 5.3e-49 | 1.5e-69 | 1.2e-69 | 1.3e-50 | 4.4e-67 | ok |
+| 9 | 1.0e-46 | 4.9e-45 | 2.8e-69 | 2.1e-69 | 1.1e-46 | 1.3e-68 | ok |
+| 11 | 1.9e-43 | 1.0e-41 | 5.1e-69 | 3.6e-69 | 2.2e-43 | 7.4e-71 | ok |
+| 13 | 8.0e-41 | 5.1e-39 | 8.8e-69 | 6.0e-69 | 1.1e-40 | 1.8e-73 | ok |
+each entry: max over 2 <= j < 200 of |lhs - rhs| / |rhs|; bar 1e-30
+exit=0
+
+### /home/sprite/venv/bin/python route3_signed.py --structure /home/sprite/out361j/F.json --mutate=flip_dem
+identities of 10.14.1 on /home/sprite/out361j/F.json: K = 13, J = 800
+| nu | I1 (theta = R/(K rho)) | I2 dem in tails | I3 S0 | I3 S1 | I3 near in tails | telescoping sum dem | verdict |
+|---|---|---|---|---|---|---|---|
+| 5 | 3.2e-55 | 2.0e+00 | 7.3e-70 | 6.9e-70 | 2.5e-55 | 3.2e-66 | FAILS |
+| 7 | 1.4e-50 | 2.0e+00 | 1.5e-69 | 1.2e-69 | 1.3e-50 | 4.4e-67 | FAILS |
+| 9 | 1.0e-46 | 2.0e+00 | 2.8e-69 | 2.1e-69 | 1.1e-46 | 1.3e-68 | FAILS |
+| 11 | 1.9e-43 | 2.0e+00 | 5.1e-69 | 3.6e-69 | 2.2e-43 | 7.4e-71 | FAILS |
+| 13 | 8.0e-41 | 2.0e+00 | 8.8e-69 | 6.0e-69 | 1.1e-40 | 1.8e-73 | FAILS |
+each entry: max over 2 <= j < 200 of |lhs - rhs| / |rhs|; bar 1e-30
+exit=1
+
+### /home/sprite/venv/bin/python route3_signed.py --sums /home/sprite/out361j/F.json
+sums on /home/sprite/out361j/F.json, J' = 799; every column over |x_nu,0| unless it says otherwise
+| nu | abs(x_nu,0) | abs(sum E x_m,0) | abs(sum_j dem) | abs(sum_j near) | abs(sum_j rest) | abs(B_J) | abs(R_J) | identity defect | sum abs(near) | sum abs(rest) | sum abs(dem) | abs(sum near + B_J) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 8.576e-03 | 3.81 | 3.81 | 0.74 | 0.261 | 4.18e-05 | 1.1e-07 | 3.5e-59 | 0.786 | 0.267 | 3.94 | 0.74 |
+| 5 | 7.336e-05 | 9.84 | 9.84 | 0.784 | 0.217 | 8.01e-10 | 5.9e-12 | 4.1e-53 | 0.788 | 0.219 | 9.86 | 0.784 |
+| 7 | 6.280e-07 | 19.5 | 19.5 | 0.794 | 0.206 | 1.26e-14 | 1.1e-16 | 1.0e-48 | 0.795 | 0.208 | 19.8 | 0.794 |
+| 9 | 5.377e-09 | 35.1 | 35.1 | 0.798 | 0.203 | 1.81e-19 | 1.6e-21 | 3.6e-45 | 0.798 | 0.203 | 36.1 | 0.798 |
+| 11 | 4.604e-11 | 60.4 | 60.4 | 0.799 | 0.201 | 2.48e-24 | 2e-26 | 1.5e-42 | 0.8 | 0.201 | 62.2 | 0.799 |
+| 13 | 3.942e-13 | 100 | 100 | 0.8 | 0.2 | 3.34e-29 | 2.3e-31 | 1.2e-40 | 0.801 | 0.2 | 103 | 0.8 |
+T_0 = 1.  The identity is exact; its defect is the rounding of the 75-digit tables.
+exit=0
+
+### /home/sprite/venv/bin/python route3_signed.py --sums /home/sprite/out361j/F.json --mutate=flip_sum
+sums on /home/sprite/out361j/F.json, J' = 799; every column over |x_nu,0| unless it says otherwise
+| nu | abs(x_nu,0) | abs(sum E x_m,0) | abs(sum_j dem) | abs(sum_j near) | abs(sum_j rest) | abs(B_J) | abs(R_J) | identity defect | sum abs(near) | sum abs(rest) | sum abs(dem) | abs(sum near + B_J) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 8.576e-03 | 3.81 | 3.81 | 0.74 | 0.261 | 4.18e-05 | 1.1e-07 | 8.4e-05 FAILS | 0.786 | 0.267 | 3.94 | 0.74 |
+| 5 | 7.336e-05 | 9.84 | 9.84 | 0.784 | 0.217 | 8.01e-10 | 5.9e-12 | 1.6e-09 FAILS | 0.788 | 0.219 | 9.86 | 0.784 |
+| 7 | 6.280e-07 | 19.5 | 19.5 | 0.794 | 0.206 | 1.26e-14 | 1.1e-16 | 2.5e-14 FAILS | 0.795 | 0.208 | 19.8 | 0.794 |
+| 9 | 5.377e-09 | 35.1 | 35.1 | 0.798 | 0.203 | 1.81e-19 | 1.6e-21 | 3.6e-19 FAILS | 0.798 | 0.203 | 36.1 | 0.798 |
+| 11 | 4.604e-11 | 60.4 | 60.4 | 0.799 | 0.201 | 2.48e-24 | 2e-26 | 5.0e-24 FAILS | 0.8 | 0.201 | 62.2 | 0.799 |
+| 13 | 3.942e-13 | 100 | 100 | 0.8 | 0.2 | 3.34e-29 | 2.3e-31 | 6.7e-29 FAILS | 0.801 | 0.2 | 103 | 0.8 |
+T_0 = 1.  The identity is exact; its defect is the rounding of the 75-digit tables.
+exit=1
+
+### /home/sprite/venv/bin/python route3_signed.py --lemmaS /home/sprite/out361j/F.json
+Lemma S on /home/sprite/out361j/F.json: N2 + N3 + M2 + M3 = sum_m' [alpha rho theta(j) + beta DR_j + gamma DR_(j-1)], 3 <= j < J - 4
+| nu | max rel defect of the identity | j^2 abs(alpha) max over j >= j0 and m' | abs(Y) / abs(N2..M3) at j0, 200, J-5 | abs(N2..M3 - Y)/abs(N2..M3) at j0, 200, J-5 | verdict |
+|---|---|---|---|---|---|
+| 5 | 5.1e-55 | 1.43 | 0.950, 1.005, 1.001 | 1.02e-01, 1.00e-02, 2.55e-03 | ok |
+| 7 | 2.7e-50 | 2.37 | 0.916, 1.001, 1.000 | 8.45e-02, 4.89e-03, 1.28e-03 | ok |
+| 9 | 2.8e-46 | 3.31 | 0.839, 0.998, 1.000 | 1.61e-01, 3.58e-03, 8.00e-04 | ok |
+| 11 | 8.0e-43 | 4.24 | 0.745, 0.993, 0.999 | 2.56e-01, 7.17e-03, 1.37e-03 | ok |
+| 13 | 4.9e-40 | 5.16 | 0.621, 0.986, 0.997 | 3.83e-01, 1.47e-02, 2.88e-03 | ok |
+exit=0
+
+### /home/sprite/venv/bin/python route3_signed.py --lemmaS /home/sprite/out361j/F.json --mutate=drop_gamma
+Lemma S on /home/sprite/out361j/F.json: N2 + N3 + M2 + M3 = sum_m' [alpha rho theta(j) + beta DR_j + gamma DR_(j-1)], 3 <= j < J - 4
+| nu | max rel defect of the identity | j^2 abs(alpha) max over j >= j0 and m' | abs(Y) / abs(N2..M3) at j0, 200, J-5 | abs(N2..M3 - Y)/abs(N2..M3) at j0, 200, J-5 | verdict |
+|---|---|---|---|---|---|
+| 5 | 3.7e+00 | 1.43 | 0.950, 1.005, 1.001 | 1.02e-01, 1.00e-02, 2.55e-03 | FAILS |
+| 7 | 2.1e+00 | 2.37 | 0.916, 1.001, 1.000 | 8.45e-02, 4.89e-03, 1.28e-03 | FAILS |
+| 9 | 4.7e+00 | 3.31 | 0.839, 0.998, 1.000 | 1.61e-01, 3.58e-03, 8.00e-04 | FAILS |
+| 11 | 3.6e+00 | 4.24 | 0.745, 0.993, 0.999 | 2.56e-01, 7.17e-03, 1.37e-03 | FAILS |
+| 13 | 3.0e+00 | 5.16 | 0.621, 0.986, 0.997 | 3.83e-01, 1.47e-02, 2.88e-03 | FAILS |
+exit=1
+
+### /home/sprite/venv/bin/python route3_signed.py --lemmaS /home/sprite/out361j/F.json --mutate=flip_beta
+Lemma S on /home/sprite/out361j/F.json: N2 + N3 + M2 + M3 = sum_m' [alpha rho theta(j) + beta DR_j + gamma DR_(j-1)], 3 <= j < J - 4
+| nu | max rel defect of the identity | j^2 abs(alpha) max over j >= j0 and m' | abs(Y) / abs(N2..M3) at j0, 200, J-5 | abs(N2..M3 - Y)/abs(N2..M3) at j0, 200, J-5 | verdict |
+|---|---|---|---|---|---|
+| 5 | 7.4e+00 | 1.43 | 0.950, 1.005, 1.001 | 1.95e+00, 2.00e+00, 2.00e+00 | FAILS |
+| 7 | 2.9e+00 | 2.37 | 0.916, 1.001, 1.000 | 1.92e+00, 2.00e+00, 2.00e+00 | FAILS |
+| 9 | 7.8e+00 | 3.31 | 0.839, 0.998, 1.000 | 1.84e+00, 2.00e+00, 2.00e+00 | FAILS |
+| 11 | 7.6e+00 | 4.24 | 0.745, 0.993, 0.999 | 1.74e+00, 1.99e+00, 2.00e+00 | FAILS |
+| 13 | 5.2e+00 | 5.16 | 0.621, 0.986, 0.997 | 1.62e+00, 1.99e+00, 2.00e+00 | FAILS |
+exit=1
+
+### /home/sprite/venv/bin/python route3_signed.py --lemmaS /home/sprite/out361j/F.json --mutate=drop_H
+Lemma S on /home/sprite/out361j/F.json: N2 + N3 + M2 + M3 = sum_m' [alpha rho theta(j) + beta DR_j + gamma DR_(j-1)], 3 <= j < J - 4
+| nu | max rel defect of the identity | j^2 abs(alpha) max over j >= j0 and m' | abs(Y) / abs(N2..M3) at j0, 200, J-5 | abs(N2..M3 - Y)/abs(N2..M3) at j0, 200, J-5 | verdict |
+|---|---|---|---|---|---|
+| 5 | 4.5e-01 | 1.43 | 0.950, 1.005, 1.001 | 1.02e-01, 1.00e-02, 2.55e-03 | FAILS |
+| 7 | 1.0e-01 | 2.37 | 0.916, 1.001, 1.000 | 8.45e-02, 4.89e-03, 1.28e-03 | FAILS |
+| 9 | 1.5e-01 | 3.3 | 0.839, 0.998, 1.000 | 1.61e-01, 3.58e-03, 8.00e-04 | FAILS |
+| 11 | 1.8e-01 | 4.22 | 0.745, 0.993, 0.999 | 2.56e-01, 7.17e-03, 1.37e-03 | FAILS |
+| 13 | 1.6e-01 | 5.13 | 0.621, 0.986, 0.997 | 3.83e-01, 1.47e-02, 2.88e-03 | FAILS |
+exit=1
+
+### /home/sprite/venv/bin/python route3_signed.py --gbar /home/sprite/out361j/F17.json
+omega = 3.82213589362426; Pbar_2 = 1/(8 w) = 0.032704227
+Pbar_2 / r_max^2 = 0.87644472 against ln 2 = 0.69314718;  Gbar(1/r_max) >= 2.4023435 > 2 (arb: yes)
+eps* <= sqrt(8 w ln 2) = 4.6037400, so the rate of the majorant is >= 0.21721470 per unit against r_max = 0.19317
+full Pbar (tables to nu = 17, then theta = 0.0085623802 per step, an extrapolation): eps* = 4.235019, rate 0.236126; Gbar(1/r_max) = 3.12004
+exit=0
+
+### /home/sprite/venv/bin/python route3_signed.py --gbar /home/sprite/out361j/F17.json --mutate=gbar_small
+omega = 3.82213589362426; Pbar_2 = 1/(8 w) = 0.032704227
+Pbar_2 / r_max^2 = 0.87644472 against ln 2 = 0.69314718;  Gbar(1/r_max) >= 2.4023435 > 2 (arb: yes)
+eps* <= sqrt(8 w ln 2) = 4.6037400, so the rate of the majorant is >= 0.21721470 per unit against r_max = 0.19317
+full Pbar (tables to nu = 17, then theta = 0.0085623802 per step, an extrapolation): eps* = 4.235019, rate 0.236126; Gbar(1/r_max) = 3.12004
+exit=1
+
+### /home/sprite/venv/bin/python route3_signed.py --majorant /home/sprite/out361j/F17.json 99
+all-abs plain majorant on /home/sprite/out361j/F17.json (K = 17, J = 300), L0 = 60; exact tables for m <= m0 = 17
+| nu | abs(x_nu,0) table | one step, exact abs lower tables and exact abs lapse | one step, lapse rebuilt from the abs tables | ratio (rebuilt) | X_nu(1) / abs(x_nu,1) | X_nu(2) / abs(x_nu,2) | X_nu(5) / abs(x_nu,5) | boundary term (absolute) |
+|---|---|---|---|---|---|---|---|---|
+| 3 | 8.5757e-03 | 9.1431e-03 (1.0662) | 9.2296e-03 | 1.0763 | 1.123 | 1.267 | 4.320 | 9.7e-06 |
+| 5 | 7.3360e-05 | 7.4651e-05 (1.0176) | 7.7219e-05 | 1.0526 | 1.097 | 1.268 | 2.022 | 7.1e-12 |
+| 7 | 6.2802e-07 | 6.3368e-07 (1.0090) | 6.6086e-07 | 1.0523 | 1.101 | 1.327 | 1.994 | 2.2e-17 |
+| 9 | 5.3770e-09 | 5.4066e-09 (1.0055) | 5.6581e-09 | 1.0523 | 1.102 | 1.359 | 2.173 | 9.6e-23 |
+| 11 | 4.6039e-11 | 4.6210e-11 (1.0037) | 4.8443e-11 | 1.0522 | 1.103 | 1.376 | 2.366 | 5.6e-28 |
+| 13 | 3.9420e-13 | 3.9526e-13 (1.0027) | 4.1476e-13 | 1.0522 | 1.103 | 1.387 | 2.532 | 4.6e-33 |
+| 15 | 3.3753e-15 | 3.3821e-15 (1.0020) | 3.5511e-15 | 1.0521 | 1.103 | 1.393 | 2.667 | 5.0e-38 |
+| 17 | 2.8901e-17 | 2.8947e-17 (1.0016) | 3.0405e-17 | 1.0520 | 1.103 | 1.398 | 2.774 | 7.3e-43 |
+
+self-contained from m0 = 17: X_nu(0), per-step factor, per-unit rate (the plain majorant; exact abs tables below m0)
+| nu | X_nu(0) | per step | per unit | boundary share | peak X_nu/t |
+|---|---|---|---|---|---|
+| 19 | 2.6033e-19 | 0.00901 | 0.09491 | 1.5e-47 | 3.137e-10 |
+| 21 | 2.2453e-21 | 0.00862 | 0.09287 | 5.2e-52 | 2.251e-11 |
+| 23 | 1.9406e-23 | 0.00864 | 0.09297 | 2.3e-56 | 1.495e-12 |
+| 25 | 1.6783e-25 | 0.00865 | 0.09300 | 1.4e-60 | 9.538e-14 |
+| 31 | 1.0864e-31 | 0.00865 | 0.09301 | 1.1e-72 | 1.888e-17 |
+| 41 | 5.2584e-42 | 0.00865 | 0.09300 | 4.6e-91 | 6.206e-24 |
+| 51 | 2.5441e-52 | 0.00865 | 0.09300 | 8.9e-108 | 1.063e-30 |
+| 71 | 5.9526e-73 | 0.00865 | 0.09299 | 9.2e-138 | 7.964e-45 |
+| 99 | 7.7879e-102 | 0.00865 | 0.09299 | 5.4e-175 | 1.683e-65 |
+
+reader on the majorant series X_nu(0), n = (nu - 1)/2 = 20..49: x* = 115.645 (1/x* = 0.008647 per step), g = +1.0032 (pole), line residual 1.9e-05
+exit=0
+
+### /home/sprite/venv/bin/python route3_signed.py --majorant /home/sprite/out361j/F17.json 99 --mutate=maj_dropk2
+all-abs plain majorant on /home/sprite/out361j/F17.json (K = 17, J = 300), L0 = 60; exact tables for m <= m0 = 17
+| nu | abs(x_nu,0) table | one step, exact abs lower tables and exact abs lapse | one step, lapse rebuilt from the abs tables | ratio (rebuilt) | X_nu(1) / abs(x_nu,1) | X_nu(2) / abs(x_nu,2) | X_nu(5) / abs(x_nu,5) | boundary term (absolute) |
+|---|---|---|---|---|---|---|---|---|
+| 3 | 8.5757e-03 | 1.7139e-05 (0.0020) | 0.0000e+00 | 0.0000 BELOW | 0.000 | 0.000 | 0.000 | 0.0e+00 |
+| 5 | 7.3360e-05 | 4.4171e-05 (0.6021) | 4.4480e-05 | 0.6063 BELOW | 0.550 | 0.564 | 0.929 | 3.3e-12 |
+| 7 | 6.2802e-07 | 4.8648e-07 (0.7746) | 4.9551e-07 | 0.7890 BELOW | 0.746 | 0.788 | 1.048 | 1.2e-17 |
+| 9 | 5.3770e-09 | 4.5871e-09 (0.8531) | 4.7107e-09 | 0.8761 BELOW | 0.852 | 0.939 | 1.265 | 5.4e-23 |
+| 11 | 4.6039e-11 | 4.1261e-11 (0.8962) | 4.2609e-11 | 0.9255 BELOW | 0.917 | 1.044 | 1.495 | 3.4e-28 |
+| 13 | 3.9420e-13 | 3.6371e-13 (0.9226) | 3.7705e-13 | 0.9565 BELOW | 0.960 | 1.120 | 1.711 | 2.9e-33 |
+| 15 | 3.3753e-15 | 3.1730e-15 (0.9401) | 3.2985e-15 | 0.9773 BELOW | 0.990 | 1.175 | 1.904 | 3.2e-38 |
+| 17 | 2.8901e-17 | 2.7519e-17 (0.9522) | 2.8666e-17 | 0.9919 BELOW | 1.011 | 1.216 | 2.071 | 4.8e-43 |
+
+self-contained from m0 = 17: X_nu(0), per-step factor, per-unit rate (the plain majorant; exact abs tables below m0)
+| nu | X_nu(0) | per step | per unit | boundary share | peak X_nu/t |
+|---|---|---|---|---|---|
+| 19 | 2.4809e-19 | 0.00858 | 0.09265 | 1.0e-47 | 2.127e-10 |
+| 21 | 2.1431e-21 | 0.00864 | 0.09294 | 2.8e-52 | 1.218e-11 |
+| 23 | 1.8528e-23 | 0.00865 | 0.09298 | 1.2e-56 | 7.513e-13 |
+| 25 | 1.6005e-25 | 0.00864 | 0.09294 | 6.4e-61 | 4.489e-14 |
+| 31 | 1.0295e-31 | 0.00863 | 0.09290 | 4.3e-73 | 7.157e-18 |
+| 41 | 4.9179e-42 | 0.00862 | 0.09287 | 1.3e-91 | 1.763e-24 |
+| 51 | 2.3454e-52 | 0.00862 | 0.09286 | 2.0e-108 | 2.398e-31 |
+| 71 | 5.3252e-73 | 0.00862 | 0.09285 | 1.5e-138 | 1.270e-45 |
+| 99 | 6.6739e-102 | 0.00862 | 0.09285 | 5.9e-176 | 1.832e-66 |
+
+reader on the majorant series X_nu(0), n = (nu - 1)/2 = 20..49: x* = 116.029 (1/x* = 0.008619 per step), g = +1.0131 (pole), line residual 7.2e-05
+exit=1
+
+### /home/sprite/venv/bin/python route3_signed.py --majorant /home/sprite/out361j/F.json 99
+all-abs plain majorant on /home/sprite/out361j/F.json (K = 13, J = 800), L0 = 60; exact tables for m <= m0 = 13
+| nu | abs(x_nu,0) table | one step, exact abs lower tables and exact abs lapse | one step, lapse rebuilt from the abs tables | ratio (rebuilt) | X_nu(1) / abs(x_nu,1) | X_nu(2) / abs(x_nu,2) | X_nu(5) / abs(x_nu,5) | boundary term (absolute) |
+|---|---|---|---|---|---|---|---|---|
+| 3 | 8.5757e-03 | 9.1431e-03 (1.0662) | 9.2296e-03 | 1.0763 | 1.123 | 1.267 | 4.320 | 9.7e-06 |
+| 5 | 7.3360e-05 | 7.4651e-05 (1.0176) | 7.7219e-05 | 1.0526 | 1.097 | 1.268 | 2.022 | 7.1e-12 |
+| 7 | 6.2802e-07 | 6.3368e-07 (1.0090) | 6.6086e-07 | 1.0523 | 1.101 | 1.327 | 1.994 | 2.2e-17 |
+| 9 | 5.3770e-09 | 5.4066e-09 (1.0055) | 5.6581e-09 | 1.0523 | 1.102 | 1.359 | 2.173 | 9.6e-23 |
+| 11 | 4.6039e-11 | 4.6210e-11 (1.0037) | 4.8443e-11 | 1.0522 | 1.103 | 1.376 | 2.366 | 5.6e-28 |
+| 13 | 3.9420e-13 | 3.9526e-13 (1.0027) | 4.1476e-13 | 1.0522 | 1.103 | 1.387 | 2.532 | 4.6e-33 |
+
+self-contained from m0 = 13: X_nu(0), per-step factor, per-unit rate (the plain majorant; exact abs tables below m0)
+| nu | X_nu(0) | per step | per unit | boundary share | peak X_nu/t |
+|---|---|---|---|---|---|
+| 15 | 3.5511e-15 | 0.00901 | 0.09491 | 5.0e-38 | 8.384e-08 |
+| 17 | 3.0722e-17 | 0.00865 | 0.09301 | 9.4e-43 | 6.700e-09 |
+| 19 | 2.6636e-19 | 0.00867 | 0.09311 | 2.4e-47 | 5.037e-10 |
+| 25 | 1.7388e-25 | 0.00867 | 0.09314 | 2.1e-60 | 1.491e-13 |
+| 31 | 1.1345e-31 | 0.00867 | 0.09313 | 1.8e-72 | 2.915e-17 |
+| 41 | 5.5658e-42 | 0.00867 | 0.09312 | 7.1e-91 | 9.595e-24 |
+| 51 | 2.7297e-52 | 0.00867 | 0.09312 | 1.4e-107 | 1.680e-30 |
+| 71 | 6.5644e-73 | 0.00867 | 0.09312 | 1.5e-137 | 1.330e-44 |
+| 99 | 8.9257e-102 | 0.00867 | 0.09312 | 9.8e-175 | 3.059e-65 |
+
+reader on the majorant series X_nu(0), n = (nu - 1)/2 = 20..49: x* = 115.323 (1/x* = 0.008671 per step), g = +1.0018 (pole), line residual 1.4e-05
+exit=0
+
+### /home/sprite/venv/bin/python route3_signed.py --self /home/sprite/out361j/F17.json 99
+self-contained majorant from x_1 (L0 = 25); against the tables of /home/sprite/out361j/F17.json (K = 17)
+| nu | X_nu(0) | abs(x_nu,0) table | ratio | per step | per unit | boundary share |
+|---|---|---|---|---|---|---|
+| 3 | 9.2232e-03 | 8.5757e-03 | 1.076 | nan | nan | 1.0e-03 |
+| 5 | 8.4485e-05 | 7.3360e-05 | 1.152 | 0.00916 | 0.09571 | 1.0e-06 |
+| 7 | 7.7864e-07 | 6.2802e-07 | 1.240 | 0.00922 | 0.09600 | 2.6e-09 |
+| 9 | 7.1840e-09 | 5.3770e-09 | 1.336 | 0.00923 | 0.09605 | 1.4e-11 |
+| 11 | 6.6294e-11 | 4.6039e-11 | 1.440 | 0.00923 | 0.09606 | 1.6e-13 |
+| 13 | 6.1177e-13 | 3.9420e-13 | 1.552 | 0.00923 | 0.09606 | 3.1e-15 |
+| 15 | 5.6453e-15 | 3.3753e-15 | 1.673 | 0.00923 | 0.09606 | 9.7e-17 |
+| 17 | 5.2092e-17 | 2.8901e-17 | 1.802 | 0.00923 | 0.09606 | 4.6e-18 |
+| 21 | 4.4351e-21 |  |  | 0.00923 | 0.09606 | 3.2e-20 |
+| 31 | 2.9655e-31 |  |  | 0.00923 | 0.09605 | 8.3e-24 |
+| 51 | 1.3253e-51 |  |  | 0.00923 | 0.09605 | 7.7e-27 |
+| 71 | 5.9221e-72 |  |  | 0.00923 | 0.09605 | 1.9e-27 |
+| 99 | 1.9172e-100 |  |  | 0.00923 | 0.09605 | 1.1e-27 |
+
+reader on X_nu(0), n = 10..49: x* = 108.393 (1/x* = 0.009226 per step), g = +1.0011 (pole), line residual 2.1e-05
+exit=0
+
+### /home/sprite/venv/bin/python route3_signed.py --self /home/sprite/out361j/F17.json 99 --mutate=maj_dropk2
+/home/sprite/w361j/solver/proof/route3_signed.py:621: RuntimeWarning: invalid value encountered in scalar divide
+  print(f"| {nu} | {Xn[0]:.4e} | {'' if x0 is None else format(x0, '.4e')} | {'' if x0 is None else format(Xn[0] / x0, '.3f') + ('' if good else ' BELOW')} | {step:.5f} | {math.sqrt(step):.5f} | {M.bnd[nu] / Xn[0]:.1e} |")
+self-contained majorant from x_1 (L0 = 25); against the tables of /home/sprite/out361j/F17.json (K = 17)
+| nu | X_nu(0) | abs(x_nu,0) table | ratio | per step | per unit | boundary share |
+|---|---|---|---|---|---|---|
+| 3 | 0.0000e+00 | 8.5757e-03 | 0.000 BELOW | nan | nan | nan |
+| 5 | 3.3547e-06 | 7.3360e-05 | 0.046 BELOW | nan | nan | 2.1e-06 |
+| 7 | 1.0453e-08 | 6.2802e-07 | 0.017 BELOW | 0.00312 | 0.05582 | 4.5e-09 |
+| 9 | 2.2449e-11 | 5.3770e-09 | 0.004 BELOW | 0.00215 | 0.04634 | 5.0e-11 |
+| 11 | 5.6532e-14 | 4.6039e-11 | 0.001 BELOW | 0.00252 | 0.05018 | 7.9e-13 |
+| 13 | 1.5616e-16 | 3.9420e-13 | 0.000 BELOW | 0.00276 | 0.05256 | 2.0e-14 |
+| 15 | 4.0222e-19 | 3.3753e-15 | 0.000 BELOW | 0.00258 | 0.05075 | 9.1e-16 |
+| 17 | 1.0196e-21 | 2.8901e-17 | 0.000 BELOW | 0.00253 | 0.05035 | 6.1e-17 |
+| 21 | 6.8348e-27 |  |  | 0.00259 | 0.05088 | 7.2e-19 |
+| 31 | 7.7646e-40 |  |  | 0.00258 | 0.05077 | 6.1e-22 |
+| 51 | 1.0063e-65 |  |  | 0.00258 | 0.05077 | 3.1e-24 |
+| 71 | 1.3046e-91 |  |  | 0.00258 | 0.05077 | 5.5e-25 |
+| 99 | 7.4718e-128 |  |  | 0.00258 | 0.05077 | 7.4e-26 |
+
+reader on X_nu(0), n = 10..49: x* = 388.013 (1/x* = 0.002577 per step), g = +1.0079 (pole), line residual 3.7e-03
+exit=1
+
+### /home/sprite/venv/bin/python route3_signed.py --planted
+planted series (windows n = 50..79; bar |g - 1| < 0.02 for a pole, x* within 1%)
+  pole at 116.79: read x* = 116.790, g = 1.000 (pole); expected x* = 116.79, pole ok
+  branch point at 60 (g = 1/2): read x* = 60.006, g = 0.512 (branch); expected x* = 60.0, branch ok
+  branch point at 60 + pole at 116.79: read x* = 60.006, g = 0.512 (branch); expected x* = 60.0, branch ok
+  second pole at 90 + pole at 116.79: read x* = 90.000, g = 1.000 (pole); expected x* = 90.0, pole ok
+exit=0
+
+### /home/sprite/venv/bin/python route3_signed.py --planted --mutate=nobranch
+planted series (windows n = 50..79; bar |g - 1| < 0.02 for a pole, x* within 1%)
+  pole at 116.79: read x* = 116.790, g = 1.000 (pole); expected x* = 116.79, pole ok
+  branch point at 60 (g = 1/2): read x* = 60.379, g = 1.000 (pole); expected x* = 60.0, branch FAILS
+  branch point at 60 + pole at 116.79: read x* = 60.379, g = 1.000 (pole); expected x* = 60.0, branch FAILS
+  second pole at 90 + pole at 116.79: read x* = 90.000, g = 1.000 (pole); expected x* = 90.0, pole ok
+exit=1
+
+### /home/sprite/venv/bin/python route3_signed.py --planted_scale /home/sprite/out361j/F17.json
+planted scale A = 1.7: max over nu = 19..59 of |X_nu(0; A) / (A^nu X_nu(0; 1)) - 1| = 4.44e-16  ok
+exit=0
+
+### /home/sprite/venv/bin/python route3_signed.py --planted_scale /home/sprite/out361j/F17.json --mutate=scale_off
+planted scale A = 1.7: max over nu = 19..59 of |X_nu(0; A) / (A^nu X_nu(0; 1)) - 1| = 4.44e-16  FAILS
+exit=1
+
+### /home/sprite/venv/bin/python route3_signed.py --self_arb 99
+arb (200 bits) self-contained majorant from x_1, L0 = 25; omega = 3.82213589362426
+| nu | X_nu(0) (upper) | radius / value | per step (upper) | per unit (upper) |
+|---|---|---|---|---|
+| 5 | 8.4484982e-5 | 4.5e-59 | 0.009160 | 0.095708 |
+| 9 | 7.1839629e-9 | 9.0e-59 | 0.009226 | 0.096053 |
+| 13 | 6.1177159e-13 | 1.3e-58 | 0.009228 | 0.096063 |
+| 17 | 5.2092208e-17 | 1.8e-58 | 0.009227 | 0.096060 |
+| 21 | 4.4350893e-21 | 2.2e-58 | 0.009227 | 0.096057 |
+| 31 | 2.9655239e-31 | 3.4e-58 | 0.009226 | 0.096054 |
+| 51 | 1.3253170e-51 | 5.8e-58 | 0.009226 | 0.096053 |
+| 71 | 5.9221369e-72 | 8.2e-58 | 0.009226 | 0.096052 |
+| 99 | 1.9172454e-100 | 1.2e-57 | 0.009226 | 0.096052 |
+largest per-step upper bound over nu = 21..99: 0.009227 against the gate 0.0373 (= r_max^2): ok
+exit=0
+
+### /home/sprite/venv/bin/python route3_signed.py --self_arb 99 --mutate=arb_gate
+arb (200 bits) self-contained majorant from x_1, L0 = 25; omega = 3.82213589362426
+| nu | X_nu(0) (upper) | radius / value | per step (upper) | per unit (upper) |
+|---|---|---|---|---|
+| 5 | 8.4484982e-5 | 4.5e-59 | 0.009160 | 0.095708 |
+| 9 | 7.1839629e-9 | 9.0e-59 | 0.009226 | 0.096053 |
+| 13 | 6.1177159e-13 | 1.3e-58 | 0.009228 | 0.096063 |
+| 17 | 5.2092208e-17 | 1.8e-58 | 0.009227 | 0.096060 |
+| 21 | 4.4350893e-21 | 2.2e-58 | 0.009227 | 0.096057 |
+| 31 | 2.9655239e-31 | 3.4e-58 | 0.009226 | 0.096054 |
+| 51 | 1.3253170e-51 | 5.8e-58 | 0.009226 | 0.096053 |
+| 71 | 5.9221369e-72 | 8.2e-58 | 0.009226 | 0.096052 |
+| 99 | 1.9172454e-100 | 1.2e-57 | 0.009226 | 0.096052 |
+largest per-step upper bound over nu = 21..99: 0.009227 against the gate 0.005 (= r_max^2): FAILS
+exit=1
+
+### /home/sprite/venv/bin/python route3_signed.py --h1 /home/sprite/out361j/F17.json
+H1 on /home/sprite/out361j/F17.json: max over L0 <= l < J of abs(x_nu,l) / (Xb_nu t_l), Xb_nu the self-consistent late level of the self-contained majorant
+| nu | Xb_nu | true late peak / Xb | boundary share of X_nu(0) | slack (0.01 / share) |
+|---|---|---|---|---|
+| 3 | 2.768e-01 | 1.17e-01 | 1.0e-03 | 1.0e+01 |
+| 5 | 3.489e-02 | 1.79e-02 | 1.0e-06 | 9.8e+03 |
+| 7 | 4.476e-03 | 2.31e-03 | 2.6e-09 | 3.8e+06 |
+| 9 | 5.107e-04 | 3.09e-04 | 1.4e-11 | 6.9e+08 |
+| 11 | 5.439e-05 | 4.15e-05 | 1.6e-13 | 6.3e+10 |
+| 13 | 5.252e-06 | 5.87e-06 | 3.1e-15 | 3.3e+12 |
+| 15 | 4.632e-07 | 8.78e-07 | 9.7e-17 | 1.0e+14 |
+| 17 | 3.773e-08 | 1.38e-07 | 4.6e-18 | 2.2e+15 |
+exit=0
+
+### /home/sprite/venv/bin/python route3_signed.py --h1 /home/sprite/out361j/F17.json --mutate=h1_small
+H1 on /home/sprite/out361j/F17.json: max over L0 <= l < J of abs(x_nu,l) / (Xb_nu t_l), Xb_nu the self-consistent late level of the self-contained majorant
+| nu | Xb_nu | true late peak / Xb | boundary share of X_nu(0) | slack (0.01 / share) |
+|---|---|---|---|---|
+| 3 | 2.768e-31 | 1.17e+29 ABOVE | 1.0e-03 | 1.0e+01 |
+| 5 | 3.489e-32 | 1.79e+28 ABOVE | 1.0e-06 | 9.8e+03 |
+| 7 | 4.476e-33 | 2.31e+27 ABOVE | 2.6e-09 | 3.8e+06 |
+| 9 | 5.107e-34 | 3.09e+26 ABOVE | 1.4e-11 | 6.9e+08 |
+| 11 | 5.439e-35 | 4.15e+25 ABOVE | 1.6e-13 | 6.3e+10 |
+| 13 | 5.252e-36 | 5.87e+24 ABOVE | 3.1e-15 | 3.3e+12 |
+| 15 | 4.632e-37 | 8.78e+23 ABOVE | 9.7e-17 | 1.0e+14 |
+| 17 | 3.773e-38 | 1.38e+23 ABOVE | 4.6e-18 | 2.2e+15 |
+exit=1
+
+### /home/sprite/venv/bin/python route3_signed.py --parts /home/sprite/out361j/F.json
+| nu | j | DR | N1+M1 | Y = sum beta DR_j | Lambda = N2..M3 - Y | N4 | rest | Y / DR | rest / DR |
+|---|---|---|---|---|---|---|---|---|---|
+| 5 | 10 | 3.468e-02 | 4.042e-03 | 1.199e-02 | 1.287e-03 | 6.818e-03 | 4.406e-02 | 0.35 | 1.27 |
+| 5 | 100 | 5.458e-02 | 6.484e-03 | 1.761e-02 | 3.452e-04 | 1.507e-02 | 7.953e-02 | 0.32 | 1.46 |
+| 5 | 400 | 5.657e-02 | 6.369e-03 | 1.748e-02 | 8.821e-05 | 1.550e-02 | 8.177e-02 | 0.31 | 1.45 |
+| 5 | 795 | 5.686e-02 | 6.342e-03 | 1.744e-02 | 4.448e-05 | 1.556e-02 | 8.208e-02 | 0.31 | 1.44 |
+| 7 | 14 | 4.285e-04 | 3.239e-04 | 9.529e-04 | 8.793e-05 | 3.295e-04 | 1.075e-03 | 2.22 | 2.51 |
+| 7 | 100 | 1.527e-03 | 3.578e-04 | 2.036e-03 | 1.885e-05 | 7.295e-04 | 3.023e-03 | 1.33 | 1.98 |
+| 7 | 400 | 1.694e-03 | 3.499e-04 | 2.108e-03 | 5.289e-06 | 7.746e-04 | 3.237e-03 | 1.24 | 1.91 |
+| 7 | 795 | 1.720e-03 | 3.485e-04 | 2.117e-03 | 2.706e-06 | 7.815e-04 | 3.268e-03 | 1.23 | 1.90 |
+| 9 | 18 | 7.154e-06 | 1.254e-05 | 2.945e-05 | 5.647e-06 | 8.456e-06 | 2.458e-05 | 4.12 | 3.44 |
+| 9 | 100 | 2.777e-05 | 1.513e-05 | 7.791e-05 | 6.764e-07 | 2.148e-05 | 8.037e-05 | 2.81 | 2.89 |
+| 9 | 400 | 3.398e-05 | 1.510e-05 | 8.468e-05 | 1.397e-07 | 2.385e-05 | 9.070e-05 | 2.49 | 2.67 |
+| 9 | 795 | 3.500e-05 | 1.508e-05 | 8.559e-05 | 6.851e-08 | 2.422e-05 | 9.225e-05 | 2.45 | 2.64 |
+| 11 | 22 | 1.597e-07 | 3.406e-07 | 5.784e-07 | 1.988e-07 | 1.717e-07 | 4.734e-07 | 3.62 | 2.96 |
+| 11 | 100 | 4.009e-07 | 4.246e-07 | 1.914e-06 | 3.742e-08 | 4.914e-07 | 1.733e-06 | 4.77 | 4.32 |
+| 11 | 400 | 5.510e-07 | 4.281e-07 | 2.228e-06 | 6.711e-09 | 5.774e-07 | 2.084e-06 | 4.04 | 3.78 |
+| 11 | 795 | 5.786e-07 | 4.280e-07 | 2.274e-06 | 3.119e-09 | 5.914e-07 | 2.139e-06 | 3.93 | 3.70 |
+| 13 | 26 | 2.973e-09 | 7.647e-09 | 8.429e-09 | 5.200e-09 | 3.043e-09 | 8.143e-09 | 2.83 | 2.74 |
+| 13 | 100 | 5.197e-09 | 9.659e-09 | 3.627e-08 | 1.466e-09 | 9.577e-09 | 3.242e-08 | 6.98 | 6.24 |
+| 13 | 400 | 7.819e-09 | 9.831e-09 | 4.638e-08 | 2.916e-10 | 1.203e-08 | 4.198e-08 | 5.93 | 5.37 |
+| 13 | 795 | 8.395e-09 | 9.836e-09 | 4.795e-08 | 1.387e-10 | 1.244e-08 | 4.354e-08 | 5.71 | 5.19 |
+exit=0
+
+### /home/sprite/venv/bin/python route3_signed.py --shares /home/sprite/out361j/F17.json
+| nu | k = 2 | k = nu - 1 | k = 4 | k = 6 | middle 4 <= k <= nu - 3 | sum of all channels (should be 1) |
+|---|---|---|---|---|---|---|
+| 19 | 0.0470 | 0.1580 | 0.0758 | 0.0940 | 0.7950 | 1.000000 |
+| 31 | 0.0221 | 0.1006 | 0.0373 | 0.0477 | 0.8773 | 1.000000 |
+| 51 | 0.0089 | 0.0622 | 0.0159 | 0.0214 | 0.9289 | 1.000000 |
+| 99 | 0.0025 | 0.0324 | 0.0047 | 0.0066 | 0.9651 | 1.000000 |
+exit=0
+
+### /home/sprite/venv/bin/python route3_signed.py --shares /home/sprite/out361j/F17.json --mutate=shares_off
+| nu | k = 2 | k = nu - 1 | k = 4 | k = 6 | middle 4 <= k <= nu - 3 | sum of all channels (should be 1) |
+|---|---|---|---|---|---|---|
+| 19 | 0.0470 | 0.1580 | 0.0758 | 0.0940 | 0.7950 | 0.841987 |
+| 31 | 0.0221 | 0.1006 | 0.0373 | 0.0477 | 0.8773 | 0.899406 |
+| 51 | 0.0089 | 0.0622 | 0.0159 | 0.0214 | 0.9289 | 0.937826 |
+| 99 | 0.0025 | 0.0324 | 0.0047 | 0.0066 | 0.9651 | 0.967577 |
+exit=1
+
+### /home/sprite/venv/bin/python route3_signed.py --parts /home/sprite/out361j/F.json --mutate=parts_off
+| nu | j | DR | N1+M1 | Y = sum beta DR_j | Lambda = N2..M3 - Y | N4 | rest | Y / DR | rest / DR |
+|---|---|---|---|---|---|---|---|---|---|
+| 5 | 10 | 3.468e-02 | 4.042e-03 | 1.199e-02 | 1.287e-03 | 6.818e-03 | 4.406e-02 | 0.35 | 1.27 |
+| 5 | 100 | 5.458e-02 | 6.484e-03 | 1.761e-02 | 3.452e-04 | 1.507e-02 | 7.953e-02 | 0.32 | 1.46 |
+| 5 | 400 | 5.657e-02 | 6.369e-03 | 1.748e-02 | 8.821e-05 | 1.550e-02 | 8.177e-02 | 0.31 | 1.45 |
+| 5 | 795 | 5.686e-02 | 6.342e-03 | 1.744e-02 | 4.448e-05 | 1.556e-02 | 8.208e-02 | 0.31 | 1.44 |
+| 7 | 14 | 4.285e-04 | 3.239e-04 | 9.529e-04 | 8.793e-05 | 3.295e-04 | 1.075e-03 | 2.22 | 2.51 |
+| 7 | 100 | 1.527e-03 | 3.578e-04 | 2.036e-03 | 1.885e-05 | 7.295e-04 | 3.023e-03 | 1.33 | 1.98 |
+| 7 | 400 | 1.694e-03 | 3.499e-04 | 2.108e-03 | 5.289e-06 | 7.746e-04 | 3.237e-03 | 1.24 | 1.91 |
+| 7 | 795 | 1.720e-03 | 3.485e-04 | 2.117e-03 | 2.706e-06 | 7.815e-04 | 3.268e-03 | 1.23 | 1.90 |
+| 9 | 18 | 7.154e-06 | 1.254e-05 | 2.945e-05 | 5.647e-06 | 8.456e-06 | 2.458e-05 | 4.12 | 3.44 |
+| 9 | 100 | 2.777e-05 | 1.513e-05 | 7.791e-05 | 6.764e-07 | 2.148e-05 | 8.037e-05 | 2.81 | 2.89 |
+| 9 | 400 | 3.398e-05 | 1.510e-05 | 8.468e-05 | 1.397e-07 | 2.385e-05 | 9.070e-05 | 2.49 | 2.67 |
+| 9 | 795 | 3.500e-05 | 1.508e-05 | 8.559e-05 | 6.851e-08 | 2.422e-05 | 9.225e-05 | 2.45 | 2.64 |
+| 11 | 22 | 1.597e-07 | 3.406e-07 | 5.784e-07 | 1.988e-07 | 1.717e-07 | 4.734e-07 | 3.62 | 2.96 |
+| 11 | 100 | 4.009e-07 | 4.246e-07 | 1.914e-06 | 3.742e-08 | 4.914e-07 | 1.733e-06 | 4.77 | 4.32 |
+| 11 | 400 | 5.510e-07 | 4.281e-07 | 2.228e-06 | 6.711e-09 | 5.774e-07 | 2.084e-06 | 4.04 | 3.78 |
+| 11 | 795 | 5.786e-07 | 4.280e-07 | 2.274e-06 | 3.119e-09 | 5.914e-07 | 2.139e-06 | 3.93 | 3.70 |
+| 13 | 26 | 2.973e-09 | 7.647e-09 | 8.429e-09 | 5.200e-09 | 3.043e-09 | 8.143e-09 | 2.83 | 2.74 |
+| 13 | 100 | 5.197e-09 | 9.659e-09 | 3.627e-08 | 1.466e-09 | 9.577e-09 | 3.242e-08 | 6.98 | 6.24 |
+| 13 | 400 | 7.819e-09 | 9.831e-09 | 4.638e-08 | 2.916e-10 | 1.203e-08 | 4.198e-08 | 5.93 | 5.37 |
+| 13 | 795 | 8.395e-09 | 9.836e-09 | 4.795e-08 | 1.387e-10 | 1.244e-08 | 4.354e-08 | 5.71 | 5.19 |
+exit=1
+
+### /home/sprite/venv/bin/python route3_signed.py --majorant /home/sprite/out361j/F17.json 99 --L0=25
+all-abs plain majorant on /home/sprite/out361j/F17.json (K = 17, J = 300), L0 = 25; exact tables for m <= m0 = 17
+| nu | abs(x_nu,0) table | one step, exact abs lower tables and exact abs lapse | one step, lapse rebuilt from the abs tables | ratio (rebuilt) | X_nu(1) / abs(x_nu,1) | X_nu(2) / abs(x_nu,2) | X_nu(5) / abs(x_nu,5) | boundary term (absolute) |
+|---|---|---|---|---|---|---|---|---|
+Traceback (most recent call last):
+  File "/home/sprite/w361j/solver/proof/route3_signed.py", line 895, in <module>
+    sys.exit(0 if main() else 1)
+                  ~~~~^^
+  File "/home/sprite/w361j/solver/proof/route3_signed.py", line 877, in main
+    ok, hist = majorant(args[1], int(args[2]) if len(args) > 2 else 99, L0=L0)
+               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w361j/solver/proof/route3_signed.py", line 460, in majorant
+    ok &= all(gk * Mb.gh[k][i] >= absg[k][i] * (1 - 1e-9) for i in range(0, 60))
+          ^^^
+  File "/home/sprite/w361j/solver/proof/route3_signed.py", line 460, in <genexpr>
+    ok &= all(gk * Mb.gh[k][i] >= absg[k][i] * (1 - 1e-9) for i in range(0, 60))
+                   ~~~~~~~~^^^
+IndexError: index 28 is out of bounds for axis 0 with size 28
+exit=1
+
+### /home/sprite/venv/bin/python route3_signed.py --majorant /home/sprite/out361j/F17.json 99 --L0=90
+all-abs plain majorant on /home/sprite/out361j/F17.json (K = 17, J = 300), L0 = 90; exact tables for m <= m0 = 17
+| nu | abs(x_nu,0) table | one step, exact abs lower tables and exact abs lapse | one step, lapse rebuilt from the abs tables | ratio (rebuilt) | X_nu(1) / abs(x_nu,1) | X_nu(2) / abs(x_nu,2) | X_nu(5) / abs(x_nu,5) | boundary term (absolute) |
+|---|---|---|---|---|---|---|---|---|
+| 3 | 8.5757e-03 | 9.1423e-03 (1.0661) | 9.2336e-03 | 1.0767 | 1.124 | 1.269 | 4.382 | 1.2e-05 |
+| 5 | 7.3360e-05 | 7.4651e-05 (1.0176) | 7.7219e-05 | 1.0526 | 1.097 | 1.268 | 2.022 | 4.4e-12 |
+| 7 | 6.2802e-07 | 6.3368e-07 (1.0090) | 6.6086e-07 | 1.0523 | 1.101 | 1.327 | 1.994 | 8.7e-18 |
+| 9 | 5.3770e-09 | 5.4066e-09 (1.0055) | 5.6581e-09 | 1.0523 | 1.102 | 1.359 | 2.173 | 2.0e-23 |
+| 11 | 4.6039e-11 | 4.6210e-11 (1.0037) | 4.8443e-11 | 1.0522 | 1.103 | 1.376 | 2.366 | 5.5e-29 |
+| 13 | 3.9420e-13 | 3.9526e-13 (1.0027) | 4.1476e-13 | 1.0522 | 1.103 | 1.387 | 2.532 | 1.9e-34 |
+| 15 | 3.3753e-15 | 3.3821e-15 (1.0020) | 3.5511e-15 | 1.0521 | 1.103 | 1.393 | 2.667 | 7.6e-40 |
+| 17 | 2.8901e-17 | 2.8947e-17 (1.0016) | 3.0405e-17 | 1.0520 | 1.103 | 1.398 | 2.774 | 3.7e-45 |
+
+self-contained from m0 = 17: X_nu(0), per-step factor, per-unit rate (the plain majorant; exact abs tables below m0)
+| nu | X_nu(0) | per step | per unit | boundary share | peak X_nu/t |
+|---|---|---|---|---|---|
+| 19 | 2.6033e-19 | 0.00901 | 0.09491 | 2.3e-50 | 3.137e-10 |
+| 21 | 2.2453e-21 | 0.00862 | 0.09287 | 2.3e-55 | 2.251e-11 |
+| 23 | 1.9406e-23 | 0.00864 | 0.09297 | 2.7e-60 | 1.495e-12 |
+| 25 | 1.6783e-25 | 0.00865 | 0.09300 | 4.0e-65 | 9.538e-14 |
+| 31 | 1.0864e-31 | 0.00865 | 0.09301 | 4.3e-79 | 1.888e-17 |
+| 41 | 5.2584e-42 | 0.00865 | 0.09300 | 8.4e-101 | 6.206e-24 |
+| 51 | 2.5441e-52 | 0.00865 | 0.09300 | 8.6e-121 | 1.063e-30 |
+| 71 | 5.9526e-73 | 0.00865 | 0.09299 | 8.3e-157 | 7.964e-45 |
+| 99 | 7.7879e-102 | 0.00865 | 0.09299 | 4.1e-201 | 1.683e-65 |
+
+reader on the majorant series X_nu(0), n = (nu - 1)/2 = 20..49: x* = 115.645 (1/x* = 0.008647 per step), g = +1.0032 (pole), line residual 1.9e-05
+exit=0
+
+### /home/sprite/venv/bin/python route3_signed.py --majorant /home/sprite/out361j/F17.json 99 --mutate=lapse_small
+all-abs plain majorant on /home/sprite/out361j/F17.json (K = 17, J = 300), L0 = 60; exact tables for m <= m0 = 17
+| nu | abs(x_nu,0) table | one step, exact abs lower tables and exact abs lapse | one step, lapse rebuilt from the abs tables | ratio (rebuilt) | X_nu(1) / abs(x_nu,1) | X_nu(2) / abs(x_nu,2) | X_nu(5) / abs(x_nu,5) | boundary term (absolute) |
+|---|---|---|---|---|---|---|---|---|
+| 3 | 8.5757e-03 | 9.1431e-03 (1.0662) | 9.2296e-03 | 1.0763 | 1.123 | 1.267 | 4.320 | 9.7e-06 |
+| 5 | 7.3360e-05 | 7.4651e-05 (1.0176) | 7.7219e-05 | 1.0526 | 1.097 | 1.268 | 2.022 | 7.1e-12 |
+| 7 | 6.2802e-07 | 6.3368e-07 (1.0090) | 6.6086e-07 | 1.0523 | 1.101 | 1.327 | 1.994 | 2.2e-17 |
+| 9 | 5.3770e-09 | 5.4066e-09 (1.0055) | 5.6581e-09 | 1.0523 | 1.102 | 1.359 | 2.173 | 9.6e-23 |
+| 11 | 4.6039e-11 | 4.6210e-11 (1.0037) | 4.8443e-11 | 1.0522 | 1.103 | 1.376 | 2.366 | 5.6e-28 |
+| 13 | 3.9420e-13 | 3.9526e-13 (1.0027) | 4.1476e-13 | 1.0522 | 1.103 | 1.387 | 2.532 | 4.6e-33 |
+| 15 | 3.3753e-15 | 3.3821e-15 (1.0020) | 3.5511e-15 | 1.0521 | 1.103 | 1.393 | 2.667 | 5.0e-38 |
+| 17 | 2.8901e-17 | 2.8947e-17 (1.0016) | 3.0405e-17 | 1.0520 | 1.103 | 1.398 | 2.774 | 7.3e-43 |
+
+self-contained from m0 = 17: X_nu(0), per-step factor, per-unit rate (the plain majorant; exact abs tables below m0)
+| nu | X_nu(0) | per step | per unit | boundary share | peak X_nu/t |
+|---|---|---|---|---|---|
+| 19 | 2.6033e-19 | 0.00901 | 0.09491 | 1.5e-47 | 3.137e-10 |
+| 21 | 2.2453e-21 | 0.00862 | 0.09287 | 5.2e-52 | 2.251e-11 |
+| 23 | 1.9406e-23 | 0.00864 | 0.09297 | 2.3e-56 | 1.495e-12 |
+| 25 | 1.6783e-25 | 0.00865 | 0.09300 | 1.4e-60 | 9.538e-14 |
+| 31 | 1.0864e-31 | 0.00865 | 0.09301 | 1.1e-72 | 1.888e-17 |
+| 41 | 5.2584e-42 | 0.00865 | 0.09300 | 4.6e-91 | 6.206e-24 |
+| 51 | 2.5441e-52 | 0.00865 | 0.09300 | 8.9e-108 | 1.063e-30 |
+| 71 | 5.9526e-73 | 0.00865 | 0.09299 | 9.2e-138 | 7.964e-45 |
+| 99 | 7.7879e-102 | 0.00865 | 0.09299 | 5.4e-175 | 1.683e-65 |
+
+reader on the majorant series X_nu(0), n = (nu - 1)/2 = 20..49: x* = 115.645 (1/x* = 0.008647 per step), g = +1.0032 (pole), line residual 1.9e-05
+exit=1
+

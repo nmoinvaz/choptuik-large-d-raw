@@ -1,0 +1,11 @@
+sums on /home/sprite/out361j/F.json, J' = 799; every column over |x_nu,0| unless it says otherwise
+| nu | abs(x_nu,0) | abs(sum E x_m,0) | abs(sum_j dem) | abs(sum_j near) | abs(sum_j rest) | abs(B_J) | abs(R_J) | identity defect | sum abs(near) | sum abs(rest) | sum abs(dem) | abs(sum near + B_J) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 8.576e-03 | 3.81 | 3.81 | 0.74 | 0.261 | 4.18e-05 | 1.1e-07 | 3.5e-59 | 0.786 | 0.267 | 3.94 | 0.74 |
+| 5 | 7.336e-05 | 9.84 | 9.84 | 0.784 | 0.217 | 8.01e-10 | 5.9e-12 | 4.1e-53 | 0.788 | 0.219 | 9.86 | 0.784 |
+| 7 | 6.280e-07 | 19.5 | 19.5 | 0.794 | 0.206 | 1.26e-14 | 1.1e-16 | 1.0e-48 | 0.795 | 0.208 | 19.8 | 0.794 |
+| 9 | 5.377e-09 | 35.1 | 35.1 | 0.798 | 0.203 | 1.81e-19 | 1.6e-21 | 3.6e-45 | 0.798 | 0.203 | 36.1 | 0.798 |
+| 11 | 4.604e-11 | 60.4 | 60.4 | 0.799 | 0.201 | 2.48e-24 | 2e-26 | 1.5e-42 | 0.8 | 0.201 | 62.2 | 0.799 |
+| 13 | 3.942e-13 | 100 | 100 | 0.8 | 0.2 | 3.34e-29 | 2.3e-31 | 1.2e-40 | 0.801 | 0.2 | 103 | 0.8 |
+T_0 = 1.  The identity is exact; its defect is the rounding of the 75-digit tables.
+nice ~/venv/bin/python route3_signed.py --sums ~/out361j/F.json  2.08s user 0.08s system 158% cpu 1.362 total
