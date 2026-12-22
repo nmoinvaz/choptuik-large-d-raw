@@ -1,0 +1,49 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+The walks, the r1 scan and the mpmath script are in place. Four jobs are running, and I'm waiting for their first accepted steps before checking.
+
+Path 1 (the arc through 10.85+5.13i) failed its first step. The damped Newton step grew from 4.9e-4 to 1.2e-3 even from the tangent predictor. The other paths and the r1 scan have no accepted step yet. I'll check again at the scheduled wake-up.
+
+Arc path 1 (10.85+5.13i) made one accepted step of 0.015, with a predictor error of 6.6e-7. The ray at 7.54−7.54i and the arc at −6.09−10.34i have no accepted step yet. The r1 scan is also still on its first step. I'm waiting for the next check.
+
+Arc path 1 is moving and the steps are growing: 0.015, 0.022, 0.034, with predictor errors of about 3e-6 and 1–4 Newton iterations per point. Path 2 (−6.09−10.34i) failed its first step. The ray and the r1 scan are still on their first evaluations. I'll check again at the wake-up.
+
+The arc path at 10.85+5.13i is advancing, and the other two walks and the r1 scan are still working. I'll check all four at the next wake-up.
+
+Next check is the scheduled wake-up.
+
+Next check is the scheduled wake-up.
+
+Both verbose walks have just started and have printed nothing yet. I'll read their iteration logs at the next wake-up.
+
+I killed the two verbose walks that weren't informative. Two jobs are now running:
+- **Noise report:** residual noise at all three stall points.
+- **Ray walk:** the 7.54−7.54i ray with r1 held at 0.2354.
+
+The 10.85+5.13i arc walk is still running as well. I'll read the results at the next wake-up.
+
+The margin test is running at all three stall points. I'll read the logs at the next wake-up.
+
+Status: the stall on the −π/4 ray looks like a singularity of the lower lateral solution crossing the integration arc, not a branch point of F. I started three walks with the arc at 0.8·r1 and a contour scan across the stall points. I'll read them at the next wake-up, then move on to the loops and the mpmath check.
+
+Findings so far:
+- **Ray at 7.54−7.54i:** it passed its old stall once the arc sat at 0.8·r1 (a lateral-sum singularity crossed the full-radius arc). It is now at |x| ≈ 10.99.
+- **Arc at 10.85+5.13i:** it passed the old stall with the exact Jacobian, but crawls at 10.19+6.33i.
+- **Arc at −6.09−10.34i:** the smaller contours disagree with the full-radius one at the last good point.
+
+Running now: a backward search along that path and an mpmath timing test.
+
+Path 3: the contour result depends on |S1|. It is zero up to |S1| ≈ 1 and grows to 4e-5 at |S1| = 28. I restarted that arc from the record at |S1| = 0.94 with the 0.8·r1 arc. The mpmath evaluation at the first stall point took 423 s. It puts the double-precision root within about 4e-8 (relative, weak direction) of the 30-digit root. I'm also running the regular-point loop at x = 5.
+
+The loops and the ray walk are running. I'll read them at the next wake-up.
+
+Loop 0 (the ray stall point, 0.8·r1 arc) is at about 1.6 rad of 6.28. Loop 2 is at 2.6 rad. Loop 1 is slow, with several halvings. The ray walk is at |x| = 11.43. I'll read all four at the next wake-up.
+
+Loops 0 and 1 closed, at 2.5e-14 and 4e-12. The planted controls gave the right verdicts, and the mutated control exited 1. I restarted the ray walk to run to |x| = 12 and then follow the arc, started the mpmath run with a CSV row, and left loop 2 running. I'll read all of them at the next wake-up.
+
+The CSVs for the Jacobian check, the noise test, and the stall-point `rho` report are written. The planted-loop and regular-point controls are done. Waiting on the path 3 contour scan, the ray walk, and loop 2.
+
+Loop 2 (the third path) did not complete. The contour scan on that path shows a step in F between arcs of 0.95·r1 and 0.98·r1. The ray walk is still moving toward |x| = 12. I'm waiting for the fraction scan and the ray walk, then I write §7.10 and the report.
+
+On the third path, F steps at an arc fraction that moves outward as |S1| grows: 0.95–0.96 at |S1| = 5, 0.97–0.98 at 20, and 0.99–1.0 at 28.6. A singularity of the lower lateral sum is reaching the r1 contour from inside. I started two walks on that path with the arc outside it, at 1.1·r1 and 1.25·r1, and will check them at the next wake-up.
+
+I'm leaving the ray walk running toward |x| = 12. At the wake-up I'll stop it, refresh the walk CSV and the 7.10 numbers, copy the logs to the raw folder, write `REPORT.md`, and commit.

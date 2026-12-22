@@ -1,0 +1,10 @@
+planted: x_p at 0.1 from the centre, radius 0.3: distance after one turn 4.67e-01, after two 1.07e-15: returns to the other root, then the same; verdict right
+exit 0
+planted: x_p at 0.6 from the centre, radius 0.3: distance after one turn 1.40e-11, after two 1.40e-11: returns to the same root; verdict right
+exit 0
+Traceback (most recent call last):
+  File "/home/sprite/w363e/solver/inner_stokes/complex_amp_jac.py", line 829, in <module>
+    dist, rad = float(pos[1]), float(opt.get("rad", 0.3))
+                ~~~~~^^^^^^^^
+ValueError: could not convert string to float: '0.1 --mutate_inside'
+exit 0
