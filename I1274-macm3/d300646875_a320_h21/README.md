@@ -25,3 +25,8 @@ below W126 (`../d300696875_a256_h21`), on the lowest point the stage 5 walk had 
 
 Files: README.md, forecast.md, chain.sh, rule.py, checks.log, chk_*.log, probe_stop.txt, run.log (with `/usr/bin/time -l`), rii_a320_block,
 d300646875_a320_h21_newton.npz.
+
+## Result (2026-12-22 19:55 UTC)
+
+gamma 0.10405746552017550575, lambda 9.6100745391123512026 (rii_a320_block). The reading is -1.84e-9 from the prediction 0.104057467362 +- 6.94e-8.
+The Newton step cut max|F| from 1.17e-27 to 2.92e-29 and moved lambda by 6.2e-23. max|M(lam) x| / max|x| 1.9e-26, 4 iterations, 41,219 s (forecast 41,400 s).
