@@ -1,0 +1,29 @@
+check | exit 0 | python b8_gain.py check --csv=data/b8_gain_checks.csv --ratio_csv=data/b8_gain_ratio.csv
+      PASS  atoms_M(M = 1) equal to b8m_atoms.atoms (every descriptor coefficient): worst relative difference 0.00e+00  (bar: 1e-12)
+    ALL CHECKS PASS
+mut_det_sign | exit 1 | python b8_gain.py check --mutate=det_sign
+      FAIL  atoms_M(M = 1) equal to b8m_atoms.atoms (every descriptor coefficient): worst relative difference 4.01e+00  (bar: 1e-12)
+    CHECK FAILED
+mut_drop_harmonic | exit 1 | python b8_gain.py check --mutate=drop_harmonic
+      FAIL  atoms_M(M = 1) equal to b8m_atoms.atoms (every descriptor coefficient): worst relative difference 4.67e+02  (bar: 1e-12)
+    CHECK FAILED
+mut_series | exit 1 | python b8_gain.py check --mutate=series
+      PASS  atoms_M(M = 1) equal to b8m_atoms.atoms (every descriptor coefficient): worst relative difference 0.00e+00  (bar: 1e-12)
+    CHECK FAILED
+mut_kernel_sign | exit 1 | python b8_gain.py check --mutate=kernel_sign
+      PASS  atoms_M(M = 1) equal to b8m_atoms.atoms (every descriptor coefficient): worst relative difference 0.00e+00  (bar: 1e-12)
+    CHECK FAILED
+mut_grid | exit 1 | python b8_gain.py check --mutate=grid
+      PASS  atoms_M(M = 1) equal to b8m_atoms.atoms (every descriptor coefficient): worst relative difference 0.00e+00  (bar: 1e-12)
+    CHECK FAILED
+mut_dref_low | exit 1 | python b8_gain.py check --mutate=dref_low
+      PASS  atoms_M(M = 1) equal to b8m_atoms.atoms (every descriptor coefficient): worst relative difference 0.00e+00  (bar: 1e-12)
+    CHECK FAILED
+mut_centre_typo | exit 1 | python b8_gain.py check --mutate=centre_typo
+      PASS  atoms_M(M = 1) equal to b8m_atoms.atoms (every descriptor coefficient): worst relative difference 0.00e+00  (bar: 1e-12)
+    CHECK FAILED
+mut_lp_nocons | exit 1 | python b8_gain.py check --mutate=lp_nocons
+      PASS  atoms_M(M = 1) equal to b8m_atoms.atoms (every descriptor coefficient): worst relative difference 0.00e+00  (bar: 1e-12)
+    CHECK FAILED
+atoms1 | exit 0 | python b8_gain.py atoms --M=1
+    descriptors against b8m_atoms.atoms: equal (worst relative difference 0.00e+00)

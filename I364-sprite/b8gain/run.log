@@ -1,0 +1,32 @@
+Ignoring 8 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/home/sprite/choptuik-large-d"].hasTrustDialogAccepted: true in /home/sprite/.claude.json.
+**B8's bootstrap closes at M = 3.** This is numerical evidence, not a certificate.
+
+I generalized `b8m_atoms` to odd M and ran two measurements: `b8m_bounds.py`'s own bound algebra on those atoms, and the same inequalities with exact norms at about 3000 sample points.
+
+| closing ln n | M = 1 | M = 3 | M = 5 |
+|---|---|---|---|
+| arc mode, bound (largest failing in brackets) | 14 (13), certified | 15 (14.5) | 16 (15.5) |
+| full mode, bound | 62 (58), certified | 180 (178) | 330 (310) |
+| arc mode / full mode, sampled | 11.4 / 53.5 | 13.9 / 158.9 | 15.6 / 292.3 |
+
+- **Kernel gain.** At the closing it is the same at every M: γ_F = 0.548, 0.562, 0.531. What changes is the radius that reaches it: ρ_max is about 0.0105, 0.0035, 0.0019. At B5(1)'s own ln n = 73.89 the ray margin s_* is already negative at M = 3; it reaches 0 at ln n = 75.0.
+- **What sets it.** In full mode it is the F-region gain γ_F times the integrand, then the transport η, which carries ‖Ω‖ = 3|ω|. s_* is not binding (0.19 at the closing). Setting γ_F to 0 moves the sampled closing from 158.9 to 75.2.
+- **Weights per harmonic do not repair it.** Submultiplicativity forces every weight ≥ 1. Nelder–Mead over the five weights from w = 1 and five random feasible starts ends at w = 1, and the family r^|μ| only raises the closing.
+- **(H8)(ii) binds before the closure in arc mode.** The smallest ln n is 65.0 at δ_ref = 200, 52.7 at 400, 46.1 at 1000. This matches §12.5's estimate (64.97, 46.05) to 0.1. Full mode (B5(1) as written) needs ln n ≥ 180 at M = 3.
+
+**Checks.** M = 1 atoms equal `b8m_atoms.atoms` to the last coefficient, and bound mode reproduces `b8m_scan_K4_box.log`'s kernel exactly. Sampled constants are 0.32 to 1.0 of the certified ones. `check` exits 0, and the 8 mutation controls each exit 1. The five required lints exit 0.
+
+- **Forecast order.** The forecast was written after the atoms and three M = 3 bound-mode points had been printed. The note says so, and scoring is in `forecast.md` and B3_scope.md 14.3.
+- **Weakest assumption.** The (H8)(ii) remainder is the sampled one times the M = 1 certified/sampled ratio (2.26), not a bound-mode run. That is a conjecture.
+
+**Wrong in the notes.**
+- The determinant is 4×4 at M = 3; 6×6 is M = 5.
+- B8_constants.md §10 says the kernel cells need a port to M = 3 and 5; they read the descriptors, and only the atoms, ‖Ω‖ and |2F|₁ depend on M.
+- The d₀ term in `b8m_bounds.py` equals 2|F|₁d₀ only at M = 1.
+
+**Edits outside the named files.** I added one EXEMPT line for `b8_gain.py` to `check_la_sites.py`, as was done for `n0_held.py`. I also let `make_doc_index.py write` bump SOFTWARE.md's file count from 159 to 160. Both were needed to make the lints exit 0.
+
+Three commits are on `wip/i364-b8gain`, with patches in `~/out364j/patches/`. The raw folder for the raw-data repository is `~/out364j/raw/`, with its README; I could not push it.
+
+`~/out364j/REPORT.md` has the inequality with every constant named, the commands with exit codes, the findings row (361 characters) and the proposed issue comment. The write-up is B3_scope.md §14 (89 lines), and the CSVs are `solver/proof/data/b8_gain_*.csv`.
+exit 0

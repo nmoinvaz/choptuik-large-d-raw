@@ -23,3 +23,5 @@ Nothing here is a bound or a certificate.
 | `forecast.md`, `run_m3.sh`, `run_m5.sh`, `tables.py`, `terms.py` | the forecast written before the runs, the batch scripts, and the scripts that made the note's tables |
 
 `margin/` holds B7's margin at M = 3 and 5 (proof/B3_scope.md section 11): the outputs of `n0_margin.py` and of `n0_levers.py --margin`. Its own README lists the files.
+
+`b8gain/` (2026-12-22, proof/B3_scope.md 14): `forecast.md`, `REPORT.md`, the logs of `b8_gain.py` (`check`, its eight controls, the bound-mode scans at M = 1, 3, 5, the sampled scans, ablations and weights).
