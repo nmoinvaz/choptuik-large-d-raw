@@ -38,3 +38,8 @@ re-noding, so stage 5 walks on from W126 with the same nodes, chart, flags and b
 
 The M′ check at W102 gave r = 0.0058 and the one at W126 r = 0.0725, against S2's bar of 0.1. If r keeps rising, the
 W150 check may fail S2. That would call for a re-node before going lower, not for a change of the bar.
+
+## Load beside the walk
+
+- 2026-12-21, 22:17:03 to 22:32 UTC: a one-core job of another session (`cbprelim`, Nice 10, CPU 13). It overlapped
+  the points running then, W132 among them, so their wall times are not clean timings. It does not touch the values.
