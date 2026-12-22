@@ -48,7 +48,7 @@ t5's estimate of 10.5 h is inside the range. Start at 21:00 UTC gives an end nea
 | factor seconds | 31,000 (22,000 to 40,000) | 29,920 | in range (-3.5%); 7% under W98's 32,215 s, nearly all the 21-node saving |
 | pivots | 3e-5 / 7e4 | 3.61e-5 / 4.92e2 | smallest hit; largest in range but 140x under the point (W98 6.85e4) |
 | sign of M(sigma) | +0 | +0 | hit |
-| lam | 9.4951 (9.4931 to 9.4971) | 9.4952434562908996823 (+2.43e-4 from sigma) | in range |
+| lam | 9.4951 (9.4931 to 9.4971) | 9.4952434562908996823 (+1.43e-4 from sigma) | in range |
 | gamma | 0.105317 | 0.10531588838172109334 | in range |
 | iterations | 4 (3 to 6) | 4 | hit |
 | seconds per iteration | 130 (90 to 260) | 154.9, 129.1, 104.6, 103.3 | hit |
