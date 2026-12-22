@@ -63,3 +63,27 @@ No freeze by the zlib-ng session in this window (`freeze_journal.log` is empty).
 
 The step-count scaling (470 / 712 = 0.66) failed: step 1 ran alone at 0.93 of W56 M' 320's 9,374 s, so the cost of a step here is near W56's, not two thirds of it. The stored plan of this state is therefore longer than the seed's 470 tilted steps suggested (the check lines do not print its size).
 Revision at the gate, scored at the end against the original rows above: factor 41,600 s if the cores are free (44,782 x 0.93), up to about 62,000 s beside voynich-t428 (step 2 cost 1.53 times step 1's); the four iterations about 1.0 to 1.5 times W56's 235.7, 194.3, 159.5, 156.5 s. End of the run 06:50 UTC to 13:30 UTC 22 Dec; the 36 h timeout falls at 23:51 UTC 22 Dec.
+
+## Scored: the end (run 11:51:27 UTC 21 Dec to 13:44:43 UTC 22 Dec, exit 0; log times; no freeze by the zlib-ng session, `freeze_journal.log` empty)
+
+Other jobs on the cores (journal, UTC; `nice -n 10`, four processes each, other project's sessions, left alone as t5 ordered in m518): `voynich-t428` 14:40:05 to 18:07:51 on 21 Dec, `voynich-t440d` to 20:23, `voynich-t447` to 02:00 on 22 Dec, `voynich-t538` to 09:20, `voynich-t696` to 11:17 (about 51 min). The factor (17:58 on 21 Dec to 13:26 on 22 Dec) ran beside them for about 17 of its 19.5 h; the first four-fifths of the unit's cgroup CPU (363,539 s over 93,258 s) is mine, 390% of the wall. A cost per step alone is therefore known only for Newton step 1 (8,682 s).
+
+| row | forecast (range) | got | score |
+|---|---|---|---|
+| factor seconds, 4 threads | 29,500 (22,000 to 42,000); revised at the gate 41,600 alone, up to 62,000 shared | 70,098 | miss: +138% on the point and +13% above the revised shared maximum; step 1 alone suggested 41,600, so the shared cost is about 1.7 times the free one (Newton step 2 cost 1.53 times) |
+| pivots smallest / largest | 4e-5 / 5e3 (5e-6 to 3e-4 / 1e3 to 5e4) | 3.59e-05 / 4.37e+02, sign +0 | smallest hit, largest a miss (2.3 times under the range) |
+| iterations to tol 1e-15 | 4 (3 to 6; P(5 or more) 0.4) | 5 (7, 5, 5, 4, 4 evaluations; corrections 1.039e-04, 4.139e-10, 2.840e-13, 2.176e-16, 1.663e-19) | hit on the range, point miss; sigma was 5.1e-4 below lam, 2.5 times the 2e-4 I put on it |
+| seconds per iteration | 156, 128, 105, 103 (90 to 260) | 283.0, 181.9, 180.1, 143.9, 147.3 (shared cores) | step 1 above the range, the rest in range, 1.4 to 1.8 times the point |
+| lam | 9.4132 (9.4115 to 9.4155) | 9.4135070544960381406 (sigma 9.413 was 5.07e-4 below it) | hit on the range, point miss by +3.1e-4; t5's rising-slope window 9.411 to 9.415 held |
+| gamma = 1/lam | 0.106233 (0.106204 to 0.106251) | 0.10623033415823323423 | hit |
+| lam within 0.01 of sigma; at most 6 iterations | yes | +5.07e-4; 5 | hit |
+| max abs M(lam)x / max abs x | 3e-27 (1e-28 to 1e-22) | 1.807e-23 | hit on the range; 6,000 times the point, because sigma was 5e-4 off, not 2e-4 |
+| lam(after Newton) - lam(before), magnitude | 2e-23 (1e-25 to 1e-19) | 9.815e-20 (log: lam(after) - lam(before) +9.815e-20, gamma -1.108e-21; the post-Newton step's own change is -9.815e-20) | hit on the range at its top end, 5,000 times the point |
+| max resident set | 2.2 GB (1.8 to 3.0) | 2.986 GB (kbytes 2,985,544; cgroup peak 2.8 GiB) | hit at the top of the range, +36% on the point |
+| total wall | 42,500 s (33,000 to 62,000) | 93,195 s (25 h 53 min 15 s; no freeze to subtract) | miss: +119% on the point, 1.5 times the range's top |
+| exit code | 0, P 0.9 | 0 | hit |
+| end of the run | start + 42,500 s, 23:40 UTC 21 Dec (revised 06:50 to 13:30 UTC 22 Dec) | 13:44:43 UTC 22 Dec | miss by 14 min past the revised range |
+| cpu | | user 363,377.0 s + system 94.4 s = 390% of the wall; 15.9 million involuntary context switches | |
+
+Pass (t5): the control fires (3.259e-5), the stored check is 9.841e-28 (at most 1e-14), step 1 passed gate 1 (cut 2.8x, ended at most 1e-26), step 2 ended 1.306e-27 (at most 1e-26), the iterations reach 1e-15 within the 16-step cap (5 iterations). All hold.
+Misses of the whole forecast: the stored check (1.6e-26 against 9.841e-28), the Newton step cost and the gate time (the seed's step count did not scale the cost: step 1 ran at 0.93 of W56 M' 320's, not 0.66), the factor, the wall and the end (the cores were shared), the largest pivot, and the points of lam, iterations and the max abs M(lam)x. Rows that hit: the control, the check seconds, the stop rule, Newton |F| after both steps, both gates, dDelta, gamma and lam's range, the exit code and the peak at its range's top.

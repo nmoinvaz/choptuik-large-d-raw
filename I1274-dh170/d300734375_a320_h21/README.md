@@ -32,9 +32,15 @@ Other job on the machine: from 14:40 UTC (06:40 PST) the unit `voynich-t428` (an
 
 t5's m518: leave `voynich-t428` alone (another project's session; its jobs are never paused or moved here); the factor runs on the shared cores and the 36 h timeout covers the slow case. Step costs: step 1 8,682 s alone (11:51 to 14:16 UTC), step 2 13,275 s beside `voynich-t428` (from 14:40 UTC). Report to t5 when the factor ends and when gamma is taken.
 
-## Result (22 Dec 2026, ended 13:44 UTC, exit 0)
+## Result
 
-lam 9.4135070544960381406, gamma 0.1062303341582332, residual max|M(lam) x| / max|x| 1.8e-23, 5 iterations; the two Newton steps move lam by 9.8e-20.
-Against `forecast.md`: lam inside its range (9.4115 to 9.4155, centre 9.4132), 5 iterations (3 to 6), exit 0. The factor took 70,098 s against 22,000 to 42,000, and the
-wall 93,050 s against 33,000 to 62,000: both missed, since another project's job shared the four cores from 14:40 UTC on 21 Dec.
-Written by the coordinator, the runner's session being out of its weekly limit.
+Run 11:51:27 UTC 21 Dec to 13:44:43 UTC 22 Dec 2026, exit 0 (units `i1274s320`, gate `i1274s320g`, freeze follower `i1274s320j`; no freeze by the zlib-ng session). Input sha256 8ea6d18c...cdb3. Log times; nothing subtracted.
+
+- lam = 9.4135070544960381406 at sigma 9.413 (sigma 5.07e-4 below it); gamma = 1/lam = 0.10623033415823323423 at D 3.00734375, M' 320, 21 nodes, map [1.94, 0.42], chart designed.
+- 5 iterations to tol 1e-15 (7, 5, 5, 4, 4 evaluations; corrections 1.039e-04, 4.139e-10, 2.840e-13, 2.176e-16, 1.663e-19); max abs M(lam)x / max abs x = 1.807e-23. The post-Newton step moved lam by -9.815e-20 (the log prints lam(after) - lam(before) +9.815e-20, gamma -1.108e-21).
+- Checks: stored = plain 9.841e-28 (the walk's own |F|, `match 5`), control 3.259e-5, rule go at 11:51:27.
+- Newton: step 1 9.841e-28 to 3.467e-28 (dDelta -5.285e-31, 8,682 s, alone), step 2 to 1.306e-27 (dDelta -3.440e-31, 13,275 s, beside `voynich-t428` from 14:40 UTC).
+- Factor 70,098 s (pivots 3.59e-05 to 4.37e+02, sign +0), beside the other project's `voynich-*` units for most of it (list in `forecast.md`). Iterations 283.0, 181.9, 180.1, 143.9, 147.3 s; the final one 144.7 s.
+- Wall 93,195 s (25 h 53 min 15 s); user 363,377.0 s + system 94.4 s (390%); peak resident set 2.986 GB (kbytes 2,985,544).
+- The result file `d300734375_a320_h21_newton.npz` is in this folder.
+- Forecast scored in `forecast.md`: misses on the stored check, the Newton step cost, the factor, the wall, the end, the largest pivot and the points of lam and iterations.
