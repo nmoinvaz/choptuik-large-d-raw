@@ -19,3 +19,5 @@ States: I1098-mac-a/ladder_records/D<D>/ and the folders its README names; `lad2
 - `r3214_dkt8.*`: R2 (Taylor order 44), refuted. `kf19.sh`, `starts19.txt`: the kfreeze 19 runs; `g_ladG_kf23_stopped.log`: D 32000 at kfreeze 23, stopped after an hour.
 - `g19_D4000.*`, `g19_D4628.*`, `kf19.log`: the first two readings at kfreeze 19. D 4000, the control, moved by +2.7e-26 (bar 5e-26): pass. D 4628 is
   -1.4e-25 from its forecast (bar 2e-25): pass. Both are within 6e-26 of the first column of `forecast_kf19.md`.
+- `g19_D8000.*`, `g19_D10000.*`, `kf19_cause.py`: D 10000 passes its bar of 5e-24 (-4.42e-24) and D 8000 fails its bar of 2e-24 (-2.86e-24). The cause found is the
+  forecast's own error through D 3214's reading; `forecast_kf19.md`'s last part has it, with new predictions for D 20000 and 32000 written while both were running.
