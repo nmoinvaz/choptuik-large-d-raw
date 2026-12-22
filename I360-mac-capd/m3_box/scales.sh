@@ -1,0 +1,5 @@
+# the point run at M = 3 in double, with V and c scaled inside the integrator; one process
+for k in "0.125 128" "0.015625 128" "0.125 32"; do set -- $k
+  nice -n 10 /Users/nathan/Source/choptuik-sa-i360/solver/proof/capd_flow/build/capd_flow 3 c0 /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/sa/360/m3_box/point.txt /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/sa/360/m3_box/path.txt --num=double --order=20 --tol=1e-17 --kv=$1 --kc=$2 > /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/sa/360/m3_box/scales/kv$1_kc$2.log
+  echo "kv $1 kc $2: $(grep -E '^STOP (ray|arc4|arc8|end) ' /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/sa/360/m3_box/scales/kv$1_kc$2.log | awk '{printf "%s %s ", $2, $6}') $(grep -E 'DONE|FAIL' /private/tmp/claude-501/-Users-nathan-Source-choptuik-large-d/0726f216-9eae-4698-9a94-e79a55d0f725/scratchpad/sa/360/m3_box/scales/kv$1_kc$2.log)"
+done

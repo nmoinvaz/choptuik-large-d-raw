@@ -1,0 +1,22 @@
+$ field_check.py --M=1,3,5,7
+M = 1: 4 random points, 15 components: largest relative difference 1.63e-50 (agree)
+M = 3: 4 random points, 27 components: largest relative difference 1.96e-50 (agree)
+M = 5: 4 random points, 39 components: largest relative difference 2.94e-50 (agree)
+M = 7: 4 random points, 51 components: largest relative difference 1.72e-50 (agree)
+FIELD CHECK: PASS
+exit 0
+$ field_check.py --M=1,3,5,7 --kv=0.125 --kc=128
+M = 1: 4 random points, 15 components: largest relative difference 1.63e-50 (agree)
+M = 3: 4 random points, 27 components: largest relative difference 1.96e-50 (agree)
+M = 5: 4 random points, 39 components: largest relative difference 2.94e-50 (agree)
+M = 7: 4 random points, 51 components: largest relative difference 1.72e-50 (agree)
+FIELD CHECK: PASS
+exit 0
+$ field_check.py --M=7 --mutate=sign
+M = 7: 4 random points, 51 components: largest relative difference 0.0114 (DIFFER)
+FIELD CHECK [mutation sign]: FAIL
+exit 3
+$ field_check.py --M=7 --mutate=eps:2.000000000001
+M = 7: 4 random points, 51 components: largest relative difference 6.23e-15 (DIFFER)
+FIELD CHECK [mutation eps:2.000000000001]: FAIL
+exit 3
