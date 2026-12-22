@@ -1,0 +1,10 @@
+(b) constant coefficients, 3 x 3, T = 2.5: x against expm's, relative 2.20e-13; theta 2.39e-13 (< 1e-6): True
+(a) sup: sum x_Phi/u* = 1.9221e+64, actual 166.07, f = 1.157e+62; dominates the actual at all 7 end points: True (min x/actual 5.2e+09); ln n_close = 297.624
+(a) true: sum x_Phi/u* = 1.6241e+64, actual 166.07, f = 9.78e+61; dominates the actual at all 7 end points: True (min x/actual 4.31e+09); ln n_close = 297.456
+(a) sup: sum x_Phi 1.9221e+64 <= the certified 80732.9 of B5(1): False
+(a) true: f >= 1: True
+(c) the linear representation Psi(0) Z1(z0) + int Psi f dz (no absolute values) against the actual Z1 at the 7 end points, worst relative to max|Z1|: 7.44e+60 (< 1e-5): False
+(d) q against the quadratic remainder of F_0 at 3 path points, 30 random W each: largest |N_l|/(q_l hh^2) 7.261 (<= 1.05): False
+(a) tolerance halved (1e-08 -> 5e-09): f 1.15746e+62 -> 1.15746e+62, relative 7.1e-08 (< 1e-3): True
+checks: FAIL   [MUTATION fastsign]
+MUTATION fastsign: a check must FAIL: caught
