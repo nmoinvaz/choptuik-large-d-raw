@@ -1,0 +1,7 @@
+Groenwall on (0, 0.004524881427043898]: eps_L = 1.26306, sP = 9.060e-08, sC = 8.959e-12; delta = 0.01937, mu in [2.21764, 2.23701], least eigenvalue gap >= 7.391, ||V|| = 1.3991, ||V^-1|| = 1.6602  [0 s]
+panel 13/14  U = 138.9  h = 6.00  K = 65  epsG = 5.2e-14  int|A| = 10.5  tube 7.5e-18  sup Theta so far 1.0138  [5 s]
+flow 0.004524881427043898 -> 0.0072: 14 panels, 329 pieces, max K 65, max int|A| 10.5, max epsG 5.2e-14, tube <= 7.5e-18, tail <= 2.0e-30, min Rc/h 2.00
+||R~|| <= 0.168839, ||(I+R~)^-1|| <= 1.083344 (with eps_L: None), Sigma = sup ||Theta|| <= 1.163531 (at s = 4.525e-03), sup ||Xi|| <= 2.7188e+05, sup ||w_P|| <= 1.6884e+05; ||H1 - I|| = 0.16494, ||H2 s|| = 1.530e-02, eps_flow = 1.64985  [68.1 s]
+compare: stored Theta(s_j) in the piece balls at 1 grid points (raw coordinates): largest excess of the distance over the ball radius 2.263e-10, grid points without a piece 28: FAIL (bar 2e-7)
+compare: double-precision I + R~ (raw coordinates, grid[131] = np.float64(0.004524881427043898) of adj_M3_u0.0072.npz): largest entry difference 2.329e-10, largest ball radius 3.486e-12, excess over the radius 2.310e-10: PASS (bars: excess < 1e-7 and difference < 1e-4: the double flow is a finite-difference integration)
+MUTATION sigma: a check must FAIL: caught (exit 1)

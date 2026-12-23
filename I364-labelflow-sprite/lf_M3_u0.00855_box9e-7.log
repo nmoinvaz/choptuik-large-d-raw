@@ -1,0 +1,22 @@
+Groenwall on (0, 5.042898757493765e-4]: eps_L = 0.10022, sP = 3.783e-11, sC = 4.506e-17; delta = 0.0194, mu in [2.21763, 2.23702], least eigenvalue gap >= 7.391, ||V|| = 1.3991, ||V^-1|| = 1.6602  [0 s]
+panel 311/312  U = 117.0  h = 6.00  K = 72  epsG = 5.4e-13  int|A| = 12.4  tube 5.8e-17  sup Theta so far 1.0766  [6 s]
+panel 291/312  U = 237.0  h = 6.00  K = 49  epsG = 3.9e-17  int|A| = 6.3  tube 1.3e-20  sup Theta so far 1.3309  [99 s]
+panel 271/312  U = 357.0  h = 6.00  K = 40  epsG = 1.6e-19  int|A| = 4.2  tube 9.5e-23  sup Theta so far 1.4534  [170 s]
+panel 251/312  U = 477.0  h = 6.00  K = 35  epsG = 3.4e-21  int|A| = 3.2  tube 3.0e-24  sup Theta so far 1.5354  [235 s]
+panel 231/312  U = 597.0  h = 6.00  K = 34  epsG = 2.1e-22  int|A| = 3.0  tube 2.0e-25  sup Theta so far 1.5901  [296 s]
+panel 211/312  U = 717.0  h = 6.00  K = 34  epsG = 2.2e-23  int|A| = 3.0  tube 2.2e-26  sup Theta so far 1.6514  [359 s]
+panel 191/312  U = 837.0  h = 6.00  K = 34  epsG = 3.2e-24  int|A| = 3.0  tube 3.5e-27  sup Theta so far 1.7054  [421 s]
+panel 171/312  U = 957.0  h = 6.00  K = 34  epsG = 6.1e-25  int|A| = 3.0  tube 7.0e-28  sup Theta so far 1.7543  [480 s]
+panel 151/312  U = 1077.0  h = 6.00  K = 34  epsG = 1.4e-25  int|A| = 3.0  tube 1.7e-28  sup Theta so far 1.8025  [538 s]
+panel 131/312  U = 1197.0  h = 6.00  K = 33  epsG = 3.9e-26  int|A| = 3.0  tube 4.8e-29  sup Theta so far 1.8560  [596 s]
+panel 111/312  U = 1317.0  h = 6.00  K = 33  epsG = 1.2e-26  int|A| = 3.0  tube 1.5e-29  sup Theta so far 1.9088  [656 s]
+panel 91/312  U = 1437.0  h = 6.00  K = 33  epsG = 4.3e-27  int|A| = 3.0  tube 5.4e-30  sup Theta so far 1.9552  [719 s]
+panel 71/312  U = 1557.0  h = 6.00  K = 33  epsG = 1.6e-27  int|A| = 3.0  tube 2.1e-30  sup Theta so far 2.0160  [783 s]
+panel 51/312  U = 1677.0  h = 6.00  K = 33  epsG = 7.0e-28  int|A| = 3.0  tube 8.5e-31  sup Theta so far 2.0711  [845 s]
+panel 31/312  U = 1797.0  h = 6.00  K = 33  epsG = 3.3e-28  int|A| = 3.0  tube 3.7e-31  sup Theta so far 2.1356  [905 s]
+panel 11/312  U = 1917.0  h = 6.00  K = 33  epsG = 1.8e-28  int|A| = 3.0  tube 1.7e-31  sup Theta so far 2.1896  [966 s]
+flow 5.042898757493765e-4 -> 0.00855: 312 panels, 7465 pieces, max K 72, max int|A| 12.4, max epsG 5.4e-13, tube <= 5.8e-17, tail <= 2.9e-30, min Rc/h 2.00
+||R~|| <= 1.264005, ||(I+R~)^-1|| <= 16.926957 (with eps_L: 18.8124130283897), Sigma = sup ||Theta|| <= 2.224953 (at s = 5.043e-04), sup ||Xi|| <= 1.3285e+07, sup ||w_P|| <= 7.6513e+06; ||H1 - I|| = 1.26387, ||H2 s|| = 1.949e-04, eps_flow = 1.48643  [999.8 s]
+compare: stored Theta(s_j) in the piece balls at 127 grid points (raw coordinates): largest excess of the distance over the ball radius -5.086e-02, grid points without a piece 0: PASS (bar 2e-7)
+compare: double-precision I + R~ (raw coordinates, grid[33] = np.float64(0.0005042898757493765) of adj_M3_u0.00855.npz): largest entry difference 2.350e-06, largest ball radius 8.118e-01, excess over the radius -8.000e-02: PASS (bars: excess < 1e-7 and difference < 1e-4: the double flow is a finite-difference integration)
+checks: PASS
