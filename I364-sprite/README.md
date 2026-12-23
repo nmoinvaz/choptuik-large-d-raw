@@ -26,4 +26,6 @@ Nothing here is a bound or a certificate.
 
 `b8gain/` (2026-12-22, proof/B3_scope.md 14): `forecast.md`, `REPORT.md`, the logs of `b8_gain.py` (`check`, its eight controls, the bound-mode scans at M = 1, 3, 5, the sampled scans, ablations and weights).
 
-`b8cert/` (2026-12-22, proof/B3_scope.md 15): `forecast.md`, `REPORT.md`, the logs and records of `b8m3_ref.py`, `b8m3_cert.py` and `b8m3_h8.py`: the M = 3 certificate of B8 and (H8)(ii) in arc mode, its scans over the box and its controls. Not reviewed yet.
+`b8cert/` (2026-12-22, proof/B3_scope.md 15): `forecast.md`, `REPORT.md`, the logs and records of `b8m3_ref.py`, `b8m3_cert.py` and `b8m3_h8.py`: the M = 3 certificate of B8 and (H8)(ii) in arc mode, its scans over the box and its controls. Reviewed in `b8review/`.
+
+`b8review/` (2026-12-22, proof/B8_M3_review.md): the independent review of `b8cert/`: `forecast.md`, `REPORT.md`, the logs of the `b8m3_review_*.py` scripts and their controls. `b8review_rerun/`: eleven of those runs and checks again after their precision settings moved out of import time (`summary.txt` has the exit codes). `b8cert_L0fix/`: the (H8)(ii) records of `b8m3_h8.py` with ln n0 read as its decimal, in seven parallel pieces; the largest relative change is 4.4e-10.
