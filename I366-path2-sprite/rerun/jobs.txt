@@ -1,0 +1,15 @@
+0 domain /home/sprite/venv/bin/python b5_path_review.py domain
+1 domain_below /home/sprite/venv/bin/python b5_path_review.py domain --below=0.05
+0 selfcheck /home/sprite/venv/bin/python b5_path_review.py selfcheck
+0 series /home/sprite/venv/bin/python b5_path_review.py series
+1 series_mut /home/sprite/venv/bin/python b5_path_review.py series --mutate=myseries
+0 planted /home/sprite/venv/bin/python b5_path_review.py planted
+1 planted_mut /home/sprite/venv/bin/python b5_path_review.py planted --mutate=sign
+0 label /home/sprite/venv/bin/python b5_path_review.py label --h=4 --numax=13 --json=/home/sprite/rvn26o/label.json --chain=/home/sprite/rvn26o/labelchain.json
+0 flow /home/sprite/venv/bin/python b5_path_review.py flow --json=/home/sprite/rvn26o/flow.json --chain=/home/sprite/rvn26o/flowchain.json
+1 label_tube /home/sprite/venv/bin/python b5_path_review.py label --tube=1e12
+1 label_dropP /home/sprite/venv/bin/python b5_path_review.py label --mutate=dropP
+1 label_sign /home/sprite/venv/bin/python b5_path_review.py label --mutate=sign
+1 flow_tube /home/sprite/venv/bin/python b5_path_review.py flow --tube=1e12
+1 flow_dropP /home/sprite/venv/bin/python b5_path_review.py flow --mutate=dropP
+1 flow_sign /home/sprite/venv/bin/python b5_path_review.py flow --mutate=sign

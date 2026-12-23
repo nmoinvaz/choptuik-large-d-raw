@@ -1,0 +1,40 @@
+  panel 20 piece 0 s = 40.00000 h = 2.0000 nu = 6.99 g = 13
+  panel 40 piece 0 s = 80.00000 h = 2.0000 nu = 7.00 g = 13
+  panel 60 piece 0 s = 120.00000 h = 2.0000 nu = 7.01 g = 13
+  panel 80 piece 0 s = 160.00000 h = 2.0000 nu = 7.02 g = 13
+  panel 100 piece 0 s = 191.00000 h = 1.0000 nu = 3.52 g = 5.56
+  panel 120 piece 0 s = 202.00000 h = 0.2500 nu = 0.88 g = 1.94
+Traceback (most recent call last):
+  File "/home/sprite/w366w/solver/proof/b5_path_review.py", line 1054, in <module>
+    ctx.prec = SERPREC
+                 ^^^^^
+  File "/home/sprite/w366w/solver/proof/b5_path_review.py", line 966, in cmd_flow
+    panels = panel_chain([ray, sp], hmax, frame, mod, Ys_mid, Ys_ball, tube_fn=tube, builder=builder, builder_disc=builder, verbose=True)
+  File "/home/sprite/w366w/solver/proof/b5_path_review.py", line 557, in panel_chain
+    Kb = series_K(mod, Ys_ball, piece, sb, frame, Lser, builder)
+  File "/home/sprite/w366w/solver/proof/b5_path_review.py", line 465, in series_K
+    K = (builder or (lambda p, s, t, z: K_matrix(mod, Ys, p, s, t, frame, z)))(piece, sb, tau, zero)
+  File "/home/sprite/w366w/solver/proof/b5_path_review.py", line 465, in <lambda>
+    K = (builder or (lambda p, s, t, z: K_matrix(mod, Ys, p, s, t, frame, z)))(piece, sb, tau, zero)
+                                        ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w366w/solver/proof/b5_path_review.py", line 404, in K_matrix
+    _, A = mod.jac(z, Y, zero)
+           ~~~~~~~^^^^^^^^^^^^
+  File "/home/sprite/w366w/solver/proof/b5_path_review.py", line 175, in jac
+    out = self.field(z, seed(Y, zero))
+  File "/home/sprite/w366w/solver/proof/b5_path_review.py", line 166, in field
+    g = self.two_z2_g0(z, P, Phi, C)
+  File "/home/sprite/w366w/solver/proof/b5_path_review.py", line 152, in two_z2_g0
+    Q0 = c_inverse(C, PhiDP)
+  File "/home/sprite/w366w/solver/proof/b5_path_review.py", line 137, in c_inverse
+    return {1: (C[0] * X[1] - C[2] * X[-1]) / det, -1: (C[0] * X[-1] - C[-2] * X[1]) / det}
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+  File "/home/sprite/w366w/solver/proof/b5_path_review.py", line 91, in __truediv__
+    return s * o.inv()
+               ~~~~~^^
+  File "/home/sprite/w366w/solver/proof/b5_path_review.py", line 86, in inv
+    iv = 1 / s.v
+         ~~^~~~~
+  File "flint/types/acb_series.pyx", line 288, in flint.types.acb_series.acb_series.__rtruediv__
+  File "flint/types/acb_series.pyx", line 267, in flint.types.acb_series.acb_series.__truediv__
+ValueError: leading term in denominator is not nonzero
