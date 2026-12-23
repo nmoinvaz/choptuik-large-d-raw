@@ -1,0 +1,6 @@
+field vs the primitive M-model: worst relative difference over n = 1e3, 1e9: 1.4998835651705244e-28
+AD Jacobian vs numerical derivative: largest deviation beyond the ball: 0.0
+C: G 1.67 (stiff 20.33), ln n1 15.35, ln(bound/half ball) at e^65.0 = -49.65, weights {'sP': 32, 'sC': 1, 'sV': 1}, closes True [26 s]
+  numeric ray, chain C, theta 0.0: observed max |W_j|/half ball 4.24e-14 (('F', 1)); bound of the slab 5.88e-23
+  numeric ray, chain C, theta 1.0: observed max |W_j|/half ball 3.01e-20 (('F', 1)); bound of the slab 5.64e-23
+FAILED: C: observed growth 4.24e-14 above the bound 5.88e-23 at theta 0.0; C: observed growth 3.01e-20 above the bound 5.64e-23 at theta 1.0

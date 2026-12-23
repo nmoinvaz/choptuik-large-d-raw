@@ -1,0 +1,16 @@
+field vs the primitive M-model: worst relative difference over n = 1e3, 1e9: 1.4998835651705244e-28
+AD Jacobian vs numerical derivative: largest deviation beyond the ball: 0.0
+A: G 13.20 (stiff 11.22), ln n1 27.28, ln(bound/half ball) at e^73.0 = -45.72, weights {'sP': 16, 'sC': 1, 'sV': 1}, closes True [24 s]
+B: G 20.49 (stiff 17.11), ln n1 34.47, ln(bound/half ball) at e^67.0 = -32.53, weights {'sP': 16, 'sC': 1, 'sV': 1}, closes True [24 s]
+C: G 22.83 (stiff 20.33), ln n1 38.52, ln(bound/half ball) at e^65.0 = -26.48, weights {'sP': 4, 'sC': 0.1, 'sV': 1}, closes True [24 s]
+D: G 6.10 (stiff 5.00), ln n1 19.60, ln(bound/half ball) at e^78.5 = -58.90, weights {'sP': 32, 'sC': 1, 'sV': 1}, closes True [22 s]
+  numeric ray, chain A, theta 0.0: observed max |W_j|/half ball 1.05e-21 (('F', 1)); bound of the slab 1.4e-20
+  numeric ray, chain A, theta 1.0: observed max |W_j|/half ball 5.07e-25 (('F', 1)); bound of the slab 3.88e-24
+  numeric ray, chain B, theta 0.0: observed max |W_j|/half ball 1.77e-16 (('F', 1)); bound of the slab 7.42e-15
+  numeric ray, chain B, theta 1.0: observed max |W_j|/half ball 1.21e-21 (('F', 1)); bound of the slab 1.62e-20
+  numeric ray, chain C, theta 0.0: observed max |W_j|/half ball 4.24e-14 (('F', 1)); bound of the slab 3.16e-12
+  numeric ray, chain C, theta 1.0: observed max |W_j|/half ball 3.01e-20 (('F', 1)); bound of the slab 1.06e-18
+  numeric ray, chain D, theta 0.0: observed max |W_j|/half ball 7.15e-27 (('F', 1)); bound of the slab 2.63e-26
+  numeric ray, chain D, theta 1.0: observed max |W_j|/half ball 3.63e-28 (('F', 1)); bound of the slab 1.1e-27
+all chains close at e^{L0}
+exit 0

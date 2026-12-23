@@ -1,0 +1,143 @@
+From 3062eb891112a8a0c1dfd031e0fe07ff2e2f26d2 Mon Sep 17 00:00:00 2001
+From: Nathan Moinvaziri <nathan@nathanm.com>
+Date: Wed, 23 Dec 2026 16:17:35 +0000
+Subject: [PATCH 7/8] b1_ustar_M_second.py: keep the numeric ray results in the
+ record
+
+---
+ solver/proof/b1_ustar_M_second.json | 66 +++++++++++++++++++++++++++--
+ solver/proof/b1_ustar_M_second.py   |  4 +-
+ 2 files changed, 65 insertions(+), 5 deletions(-)
+
+diff --git a/solver/proof/b1_ustar_M_second.json b/solver/proof/b1_ustar_M_second.json
+index 419aaa62..6a0a7ae2 100644
+--- a/solver/proof/b1_ustar_M_second.json
++++ b/solver/proof/b1_ustar_M_second.json
+@@ -485,7 +485,7 @@
+     ]
+    ],
+    "closes": true,
+-   "time": 21.827150106430054,
++   "time": 23.65408158302307,
+    "nslabs": 94,
+    "dmax": 0.02,
+    "nr": 8
+@@ -975,7 +975,7 @@
+     ]
+    ],
+    "closes": true,
+-   "time": 23.407068729400635,
++   "time": 23.856218099594116,
+    "nslabs": 94,
+    "dmax": 0.02,
+    "nr": 8
+@@ -1465,7 +1465,7 @@
+     ]
+    ],
+    "closes": true,
+-   "time": 23.026804447174072,
++   "time": 24.389928579330444,
+    "nslabs": 94,
+    "dmax": 0.02,
+    "nr": 8
+@@ -1955,12 +1955,70 @@
+     ]
+    ],
+    "closes": true,
+-   "time": 22.299624919891357,
++   "time": 22.317195177078247,
+    "nslabs": 94,
+    "dmax": 0.02,
+    "nr": 8
+   }
+  ],
++ "numeric": [
++  {
++   "chain": "A",
++   "theta": 0.0,
++   "observed": 1.0470890066606662e-21,
++   "component": "('F', 1)",
++   "slab_bound": 1.3974836876339897e-20
++  },
++  {
++   "chain": "A",
++   "theta": 1.0,
++   "observed": 5.068701842994087e-25,
++   "component": "('F', 1)",
++   "slab_bound": 3.884936361129055e-24
++  },
++  {
++   "chain": "B",
++   "theta": 0.0,
++   "observed": 1.7675934656476177e-16,
++   "component": "('F', 1)",
++   "slab_bound": 7.418422924401776e-15
++  },
++  {
++   "chain": "B",
++   "theta": 1.0,
++   "observed": 1.205065888337516e-21,
++   "component": "('F', 1)",
++   "slab_bound": 1.6164793610121106e-20
++  },
++  {
++   "chain": "C",
++   "theta": 0.0,
++   "observed": 4.2426212712306513e-14,
++   "component": "('F', 1)",
++   "slab_bound": 3.1580137675215885e-12
++  },
++  {
++   "chain": "C",
++   "theta": 1.0,
++   "observed": 3.014951978009954e-20,
++   "component": "('F', 1)",
++   "slab_bound": 1.0638397532086728e-18
++  },
++  {
++   "chain": "D",
++   "theta": 0.0,
++   "observed": 7.15137937632723e-27,
++   "component": "('F', 1)",
++   "slab_bound": 2.632042691839682e-26
++  },
++  {
++   "chain": "D",
++   "theta": 1.0,
++   "observed": 3.634565685271283e-28,
++   "component": "('F', 1)",
++   "slab_bound": 1.1042411808869622e-27
++  }
++ ],
+  "fails": [],
+  "mutate": null,
+  "flint": "0.9.0"
+diff --git a/solver/proof/b1_ustar_M_second.py b/solver/proof/b1_ustar_M_second.py
+index e1883dbc..857973da 100644
+--- a/solver/proof/b1_ustar_M_second.py
++++ b/solver/proof/b1_ustar_M_second.py
+@@ -790,6 +790,7 @@ def main():
+                   f"{r['ln_ratio']:.2f}, weights {r['weights']}, closes {r['closes']} [{r['time']:.0f} s]")
+             if not r["closes"]:
+                 fails.append(f"{ch}: does not close at e^L0")
++    numeric = []
+     if "numeric" in OPTS:
+         for r in rows:
+             if r.get("G") is None:
+@@ -798,11 +799,12 @@ def main():
+                 sl = [x for x in r["slab_ratios"] if x[0] <= th < x[1] or (th == 0.0 and x[0] == 0.0)][0]
+                 import b1_ustar_M_second_numeric as NUM
+                 obs, wj, st_ = NUM.numeric_ray_check(sys.modules[__name__], r["chain"], rep, arb(th), float(la.exp(arb(r["L0"])).mid()))
++                numeric.append(dict(chain=r["chain"], theta=th, observed=float(obs), component=str(wj), slab_bound=sl[2]))
+                 print(f"  numeric ray, chain {r['chain']}, theta {th}: observed max |W_j|/half ball {obs:.3g} ({wj}); bound of the slab {sl[2]:.3g}")
+                 if not obs <= sl[2]:
+                     fails.append(f"{r['chain']}: observed growth {obs:.3g} above the bound {sl[2]:.3g} at theta {th}")
+     if OPTS.get("json"):
+-        json.dump(dict(rows=rows, fails=fails, mutate=MUT, flint="0.9.0"), open(OPTS["json"], "w"), indent=1)
++        json.dump(dict(rows=rows, numeric=numeric, fails=fails, mutate=MUT, flint="0.9.0"), open(OPTS["json"], "w"), indent=1)
+     if fails:
+         print("FAILED:", "; ".join(fails))
+         return 1
+-- 
+2.53.0
+
