@@ -1,0 +1,13 @@
+0 steps ~/venv/bin/python complex_amp_restart.py @A 0.02 0.005 0.001
+1 dropped ~/venv/bin/python complex_amp_restart.py @A 0.02 --mutate=tangent
+0 sector11 ~/venv/bin/python complex_amp_restart.py @B 0.005 --before=-1.60
+1 failed2 ~/venv/bin/python complex_amp_restart.py @A --failed=-2
+1 failed1 ~/venv/bin/python complex_amp_restart.py @A --failed=-1
+0 short1551 ~/venv/bin/python complex_amp_restart.py @O/walk.jsonl 0.0125 --before=-1.551
+0 short1549 ~/venv/bin/python complex_amp_restart.py @O/walk.jsonl 0.0125 --before=-1.549
+1 tangent ~/venv/bin/python complex_amp_sector.py stall @T -0.5401 --mutate=tangent
+0 hermite ~/venv/bin/python complex_amp_sector.py stall @T -0.5401
+1 walk ~/venv/bin/python complex_amp_sector.py go 12 16 12 @R/walknew.jsonl --seed=@A --dx0=0.0125 --dxmax=0.0125 --maxpoints=5 --tmax=2400
+0 h030 ~/venv/bin/python complex_amp_restart.py @O/walk.jsonl 0.03
+1 h050 ~/venv/bin/python complex_amp_restart.py @O/walk.jsonl 0.05
+1 h100 ~/venv/bin/python complex_amp_restart.py @O/walk.jsonl 0.1
