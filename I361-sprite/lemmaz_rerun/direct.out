@@ -1,0 +1,55 @@
+Lemma Z: N0 = 99, Q = 0.020000000, P = 2, INFL = 1.02, rho = 1.20000 (scale eps = rho q^(-1/2) = 8.4852814), nu0 = 5101; C = x_N0 q^(-N0/2) = 2.4082020e-16
+shape margin D_l = (w^2/(4(l+1))) u_l - u_(l+1): D_l/((w^2/(4(l+1))) u_l) is at least 0.4575 (at l = 0) over l < 25
+W = sum over odd m > N0 of w_m <= 49.500000
+S_w(nu) <= 4/(rho^2 - 1) + nu^3 rho^(-nu/2)/(2 101^2) for every nu (hand: nu/(nu - s) <= 2 for s <= nu/2); the last term at nu0 is 7.96e-196 and falls with nu
+| nu | max_l B1/D | max_l B2/D | max_l (B1+B2)/D (at l) | S_w used |
+|---|---|---|---|---|
+| 5101 | 0.004849 | 0.01141 | 0.01625 (24) | 9.0909 |
+| 10203 | 0.001208 | 0.01138 | 0.01259 (24) | 9.0909 |
+| 20405 | 0.0003016 | 0.01137 | 0.01167 (24) | 9.0909 |
+| 51011 | 4.822e-05 | 0.01137 | 0.01141 (24) | 9.0909 |
+| 100001 | 1.254e-05 | 0.01136 | 0.01138 (24) | 9.0909 |
+| 1000001 | 1.254e-07 | 0.01136 | 0.01136 (24) | 9.0909 |
+| 100000001 | 1.254e-11 | 0.01136 | 0.01136 (24) | 9.0909 |
+| 1000000000001 | 1.254e-19 | 0.01136 | 0.01136 (24) | 9.0909 |
+gate 1: (B1 + B2)/D < 1 at every checked nu and nonincreasing in nu: ok
+| nu | max_l B0/D (no tail factor) | max_l B1/D | max_l B2/D | max_l (B0 + B1 + B2)/D (at l), S_w <= 4/(rho^2-1) + nu^3 rho^(-nu/2)/(2 101^2) |
+|---|---|---|---|---|
+| 201 | 0.06031 | 13.73 | 0.01783 | 13.75 (24) |
+| 301 | 7.282e-10 | 2.307 | 0.01398 | 2.321 (24) |
+| 401 | 8.793e-18 | 1.032 | 0.01288 | 1.045 (24) |
+| 501 | 1.062e-25 | 0.6002 | 0.01239 | 0.6126 (24) |
+| 1001 | 2.725e-65 | 0.1324 | 0.01171 | 0.1441 (24) |
+| 2001 | 1.795e-144 | 0.03196 | 0.01150 | 0.04346 (24) |
+| 3001 | 1.183e-223 | 0.01409 | 0.01144 | 0.02553 (24) |
+| 5101 | 6.198e-390 | 0.004849 | 0.01141 | 0.01625 (24) |
+| 100001 | 3.105e-7904 | 1.254e-5 | 0.01136 | 0.01138 (24) |
+| 100000001 | 1.028e-7918110 | 1.254e-11 | 0.01136 | 0.01136 (24) |
+gate 3: (B0 + B1 + B2)/D < 1 at nu1 = 501 and at every larger nu listed, nonincreasing: ok
+template: N0 = 99, N1 = 2001, Q = 0.020000000, P = 2, INFL = 1.02; x_N0 = 1.9172454e-100; u_0..4 = 1.02000, 2.02107, 1.29062, 0.408400, 0.0770730
+  nu = 101: X_nu(0)/template = 0.47071, worst X(l)/template(l) over l < 25 = 0.47207, worst beta(l)/(|a|T(l)-T(l+1)) = 0.47245
+  nu = 103: X_nu(0)/template = 0.22663, worst X(l)/template(l) over l < 25 = 0.25701, worst beta(l)/(|a|T(l)-T(l+1)) = 0.24766
+  nu = 121: X_nu(0)/template = 0.0040832, worst X(l)/template(l) over l < 25 = 0.1116, worst beta(l)/(|a|T(l)-T(l+1)) = 0.069535
+  nu = 201: X_nu(0)/template = 0.001378, worst X(l)/template(l) over l < 25 = 0.08168, worst beta(l)/(|a|T(l)-T(l+1)) = 0.037869
+  nu = 301: X_nu(0)/template = 0.00061281, worst X(l)/template(l) over l < 25 = 0.066243, worst beta(l)/(|a|T(l)-T(l+1)) = 0.021588
+  nu = 401: X_nu(0)/template = 0.0003449, worst X(l)/template(l) over l < 25 = 0.059002, worst beta(l)/(|a|T(l)-T(l+1)) = 0.013963
+  nu = 501: X_nu(0)/template = 0.00022083, worst X(l)/template(l) over l < 25 = 0.055024, worst beta(l)/(|a|T(l)-T(l+1)) = 0.009777
+  nu = 1001: X_nu(0)/template = 5.5268e-05, worst X(l)/template(l) over l < 25 = 0.048557, worst beta(l)/(|a|T(l)-T(l+1)) = 0.0029765
+  nu = 2001: X_nu(0)/template = 1.3826e-05, worst X(l)/template(l) over l < 25 = 0.046515, worst beta(l)/(|a|T(l)-T(l+1)) = 0.00082985
+worst X(0)/template over the range: 0.47071; worst shape ratio: 0.47207; worst beta/margin: 0.47245
+closes for every odd nu in (99, 2001] (finite range; conditional on H1 at L0 = 25 with the level template(L0))
+| nu | min_l bound(l)/direct beta(l) | at l | bound/direct at l = 0 |
+|---|---|---|---|
+| 103 | 24.51 | 10 | 1.532e+07 |
+| 201 | 9.524 | 2 | 68.31 |
+| 501 | 8.436 | 0 | 8.436 |
+| 1001 | 8.415 | 0 | 8.415 |
+| 2001 | 8.405 | 0 | 8.405 |
+gate 2: the bound dominates the direct beta_nu(l) for every l < 25 at each nu above: ok
+| nu | min_l (one-tail kernel bound C q^(nu/2) w_nu S_w b_l) / (direct linear response) | at l |
+|---|---|---|
+| 201 | 8.507 | 0 |
+| 501 | 8.436 | 0 |
+| 1001 | 8.415 | 0 |
+| 2001 | 8.405 | 0 |
+gate 2b: the one-tail kernel dominates the direct linear response (mu = 1e-6) for every l: ok

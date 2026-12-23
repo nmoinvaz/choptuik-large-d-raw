@@ -1,0 +1,10 @@
+lam 0.0: log10 |det S| 38.68
+lam 1.0: log10 |det S| 38.40
+lam 0.5: log10 |det S| 59.51
+lam 1.5: log10 |det S| 59.74
+lam (0.5+0.5j): log10 |det S| 66.24
+lam (0.5-0.5j): log10 |det S| 70.33
+lam 0.0: |det S| / its size between the exact rates 1.5e-21 (ok)
+lam 1.0: |det S| / its size between the exact rates 7.9e-22 (ok)
+lam 0.5 +- 0.5i: |det S(lam)| / |det S(conj lam)| differ by 1.2e+04 (BAD)
+check M 5 xi1 0.2 prec 128 p 100: FAIL [592 s]

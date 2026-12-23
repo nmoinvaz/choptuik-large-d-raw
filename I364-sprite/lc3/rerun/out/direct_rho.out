@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/sprite/rvm4/solver/proof/b8m3_lc.py", line 597, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/sprite/rvm4/solver/proof/b8m3_lc.py", line 591, in main
+    return cmd_direct()
+  File "/home/sprite/rvm4/solver/proof/b8m3_lc.py", line 501, in cmd_direct
+    recs = {r["L0"]: r for r in load_recs(OPTS["rec"]) if r.get("closes") and r.get("M", 3) == 3 and (r.get("mutate") or "") == (MUT if MUT == "rho2L" else "")}
+                                          ~~~~^^^^^^^
+KeyError: 'rec'

@@ -1,0 +1,19 @@
+0 g_check env -C /home/sprite/rvm3/solver/inner_pert /home/sprite/venv/bin/python growth_mp.py check 5 --zero=/home/sprite/rvm3o/zero5.json --prec=128 --p=100 --procs=2
+0 g_root_real env -C /home/sprite/rvm3/solver/inner_pert /home/sprite/venv/bin/python growth_mp.py root 5 2.0105,0 --real=1 --h=0.001 --zero=/home/sprite/rvm3o/zero5.json --xi1=0.18 --prec=144 --p=90 --out=/home/sprite/rvm3o/root_real.json
+0 g_root_pair env -C /home/sprite/rvm3/solver/inner_pert /home/sprite/venv/bin/python growth_mp.py root 5 2.1785,1.209 --h=0.001 --zero=/home/sprite/rvm3o/zero5.json --xi1=0.18 --prec=144 --p=90 --out=/home/sprite/rvm3o/root_pair.json
+0 c_test1 env -C /home/sprite/rvm3/solver/inner_stokes /home/sprite/venv/bin/python complex_amp_cells.py test /home/sprite/raw363/I363-contour-sprite/walkc_4.jsonl - --arg=-2.4737 --expect=0.9506,-0.0063
+1 c_test1_tol env -C /home/sprite/rvm3/solver/inner_stokes /home/sprite/venv/bin/python complex_amp_cells.py test /home/sprite/raw363/I363-contour-sprite/walkc_4.jsonl - --arg=-2.4737 --expect=0.9506,-0.0063 --mutate=tol
+0 c_test2 env -C /home/sprite/rvm3/solver/inner_stokes /home/sprite/venv/bin/python complex_amp_cells.py test /home/sprite/raw363/I363-contour-sprite/walkc_4.jsonl - --arg=-2.1842 --leg=-0.1 '--expect=0.9875,-0.099;0.9768,-0.0307;0.9154,-0.0127;0.8123,0.0789'
+0 s_join env -C /home/sprite/rvm3/solver/inner_stokes /home/sprite/venv/bin/python complex_amp_sector.py join 12 16 /home/sprite/raw363/I363-circle2-sprite/R12K16 --sectors=8,9,10,14,15 --wrap=/home/sprite/raw363/I363-r12-sprite/R12K16/sector_R12_K16_0.jsonl --mirror=2 --out=/home/sprite/rvm3o/join
+0 g_cmp1 env -C /home/sprite/rvm3/solver/inner_pert /home/sprite/venv/bin/python growth_mp.py compare 1
+0 g_cmp3 env -C /home/sprite/rvm3/solver/inner_pert /home/sprite/venv/bin/python growth_mp.py compare 3
+1 g_cmp1_conv env -C /home/sprite/rvm3/solver/inner_pert /home/sprite/venv/bin/python growth_mp.py compare 1 --mutate=conv
+1 g_check_reflect env -C /home/sprite/rvm3/solver/inner_pert /home/sprite/venv/bin/python growth_mp.py check 5 --zero=/home/sprite/rvm3o/zero5.json --prec=128 --p=100 --mutate=reflect
+0 c_planted env -C /home/sprite/rvm3/solver/inner_stokes /home/sprite/venv/bin/python complex_amp_cells.py planted
+1 c_planted_tol env -C /home/sprite/rvm3/solver/inner_stokes /home/sprite/venv/bin/python complex_amp_cells.py planted --mutate=tol
+0 c_band env -C /home/sprite/rvm3/solver/inner_stokes /home/sprite/venv/bin/python complex_amp_cells.py bandtest /home/sprite/raw363/I363-r12-sprite/R12K4/sector_R12_K4_2.jsonl 156
+1 c_band_tol env -C /home/sprite/rvm3/solver/inner_stokes /home/sprite/venv/bin/python complex_amp_cells.py bandtest /home/sprite/raw363/I363-r12-sprite/R12K4/sector_R12_K4_2.jsonl 156 --mutate=tol
+1 s_join_swap env -C /home/sprite/rvm3/solver/inner_stokes /home/sprite/venv/bin/python complex_amp_sector.py join 12 16 /home/sprite/raw363/I363-circle2-sprite/R12K16 --sectors=8,9 --mutate=swap --out=/home/sprite/rvm3o/joinswap
+0 s_symm env -C /home/sprite/rvm3/solver/inner_stokes /home/sprite/venv/bin/python complex_amp_sector.py symm /home/sprite/raw363/I363-circle2-sprite/R12K16/sector_R12_K16_8.jsonl -3 -12 -22
+1 s_symm_noswap env -C /home/sprite/rvm3/solver/inner_stokes /home/sprite/venv/bin/python complex_amp_sector.py symm /home/sprite/raw363/I363-circle2-sprite/R12K16/sector_R12_K16_8.jsonl -3 -12 -22 --mutate=noswap
+0 s_two10 env -C /home/sprite/rvm3/solver/inner_stokes /home/sprite/venv/bin/python complex_amp_sector.py twocont /home/sprite/raw363/I363-circle2-sprite/R12K16/sector_R12_K16_10.jsonl -8 --csv=/home/sprite/rvm3o/two.csv --tag=s10

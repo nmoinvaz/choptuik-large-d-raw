@@ -1,0 +1,17 @@
+0 lip15 env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m3_lc.py lip 15 --lipout=/home/sprite/rvm4o/lip_15.json --out=/home/sprite/rvm4o/lip_15.jsonl
+0 m1check env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m3_lc.py m1check 45
+0 check env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m3_lc.py check --M=3
+1 check_gauge env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m3_lc.py check --M=3 --mutate=gauge
+1 check_det env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m3_lc.py check --M=3 --mutate=det_sign
+1 check_drop env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m3_lc.py check --M=3 --mutate=drop_harmonic
+0 expo env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m3_lc.py exponents 15
+1 expo_nl env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m3_lc.py exponents 15 --mutate=nl
+0 c5 env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m3_lc.py c5
+0 d0check env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m3_lc.py d0check 15
+1 d0check_req env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m3_lc.py d0check 15 --mutate=d0req
+0 mono env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m3_lc.py monotone 15
+1 mono_n env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m3_lc.py monotone 15 --mutate=nmono
+0 scan env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m3_lc.py scan 14.3,65.4 --out=/home/sprite/rvm4o/scan.jsonl
+1 direct_rho env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m3_lc.py direct 45 --kp=7 --mutate=rho2L
+0 direct15 env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m3_lc.py direct 15 --kp=7
+0 lipcheck env -C /home/sprite/rvm4/solver/proof /home/sprite/venv/bin/python b8m_lc.py --lipcheck=b8m3_lc_lip_L15.json
