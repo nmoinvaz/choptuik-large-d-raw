@@ -1,0 +1,25 @@
+pw (np.float64(3.8524670781737247), 3, 2)
+peak (np.float64(18.078088635690154), 3)
+U (np.float64(20.798155231711807), 3)
+zeta_tail (np.float64(0.032524455928998525), 3, 23)
+zeta_head (np.float64(0.8715087819176944), 3, 0)
+g1 (np.float64(1.0), 3, 1)
+gi (np.float64(0.5684288836088922), 3, 2)
+ss (np.float64(0.24615871485058746), 3, 0)
+q (1.0, 3, 0)
+eps (np.float64(0.0024578642720823572), 3, 0)
+mine_pw (np.float64(3.8422058994451596), 3, 2)
+mine_peak (np.float64(16.883342330467755), 3)
+ok   (a) Crude's X_nu(l) >= |u_nu(l)| for every l < J/2, nu <= 61 (min ratio 3.852 at nu 3 l 2)
+ok   (a) my own mode (sharper Psi) >= |u|: min ratio 3.842 at nu 3 l 2
+ok   (a) Crude's X_nu >= exact peak: min ratio 18.078 at nu 3
+ok   (a) Lemma U's bound >= exact peak: min ratio 20.798 at nu 3
+ok   (a) j^2|zeta_j|/C2 (j >= j0) <= 1: worst 0.03252 at nu 3 (index 23)
+ok   (a) |zeta_j|/ZB_j (j < j0) <= 1: worst 0.8715 at nu 3 (index 0)
+ok   (a) |g_1|/gamma_k <= 1: worst 1 at nu 3 (index 1)
+ok   (a) max_i |g_i| i/t_{i-1} / G_k <= 1: worst 0.5684 at nu 3 (index 2)
+ok   (a) max|Ss|/t / vs <= 1: worst 0.2462 at nu 3 (index 0)
+ok   (a) |q|/Q <= 1: worst 1 at nu 3 (index 0)
+ok   (a) eps exact / eps bound <= 1: worst 0.002458 at nu 3 (index 0)
+ok   (a) the CSV X_bound >= exact peak, min ratio 18.078
+all checks passed

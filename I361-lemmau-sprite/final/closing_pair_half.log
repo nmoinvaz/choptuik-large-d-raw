@@ -1,0 +1,29 @@
+--- note: constants {P_g: 4.00000, P_ee: 0.569444, T1: 0.889505, T2: 0.449752, T2e: 0.449752, theta: 0.522728, kappa: ['0.50680', '0.093400', '0.50720', '0.094800'], psi1: 18.1000}
+FAIL (c) pair sum P_ee = 0.56944 >= exact at n = 1201, 1601, 2401, 6001, 12001 (max exact 0.83324)
+ok   (c) pair sum P_g = 4.00000 >= exact at n = 1201, 1601, 2401, 6001, 12001 (max exact 2.48048)
+FAIL (c) pair sum T1 = 0.88950 >= exact at n = 1201, 1601, 2401, 6001, 12001 (max exact 1.65687)
+ok   (c) pair sum T2 = 0.44975 >= exact at n = 1201, 1601, 2401, 6001, 12001 (max exact 0.41720)
+ok   (c) pair sum T2e = 0.44975 >= exact at n = 1201, 1601, 2401, 6001, 12001 (max exact 0.41662)
+ok   (c) theta = 0.522728 >= actual max_(j < 2nu) |a1/a^nu| = 0.522714 (nu 151..5001)
+ok   (c) kappa1 = 0.50680 >= actual 0.29917
+ok   (c) kappa2 = 0.09340 >= actual 0.07786
+ok   (c) kappa3 = 0.50720 >= actual 0.27360
+ok   (c) kappa4 = 0.09480 >= actual 0.07113
+ok   (c) 18.10 >= psi1 of the polynomial fit 18.0954 (|n3| coefficients 0.0e+00, |nu^2 coefficient of n_2| 1.8e-15)
+ok   (d) note: H(K = 4.2) closes; fixed point (x_h, v_h, e_h) = (0.27017, 0.15933, 1.4858)
+     note: smallest K that closes = 4.1890
+--- mine: constants {P_g: 4.00000, P_ee: 0.569444, T1: 0.856172, T2: 0.444950, T2e: 0.440465, theta: 0.522728, kappa: ['0.42433', '0.077862', '0.41592', '0.071137'], psi1: 10.8795}
+FAIL (c) pair sum P_ee = 0.56944 >= exact at n = 1201, 1601, 2401, 6001, 12001 (max exact 0.83324)
+ok   (c) pair sum P_g = 4.00000 >= exact at n = 1201, 1601, 2401, 6001, 12001 (max exact 2.48048)
+FAIL (c) pair sum T1 = 0.85617 >= exact at n = 1201, 1601, 2401, 6001, 12001 (max exact 1.65687)
+ok   (c) pair sum T2 = 0.44495 >= exact at n = 1201, 1601, 2401, 6001, 12001 (max exact 0.41720)
+ok   (c) pair sum T2e = 0.44046 >= exact at n = 1201, 1601, 2401, 6001, 12001 (max exact 0.41662)
+ok   (c) theta = 0.522728 >= actual max_(j < 2nu) |a1/a^nu| = 0.522714 (nu 151..5001)
+ok   (c) kappa1 = 0.42433 >= actual 0.29917
+ok   (c) kappa2 = 0.07786 >= actual 0.07786
+ok   (c) kappa3 = 0.41592 >= actual 0.27360
+ok   (c) kappa4 = 0.07114 >= actual 0.07113
+ok   (c) psi1 (mine) = 10.8795 >= sup j^2|psi~|/nu = 7.3185
+ok   (d) mine: H(K = 4.2) closes; fixed point (x_h, v_h, e_h) = (0.24296, 0.10775, 1.3890)
+     mine: smallest K that closes = 4.0332
+FAILED: (c) pair sum P_ee = 0.56944 >= exact at n = 1201, 1601, 2401, 6001, 12001 (max exact 0.83324); (c) pair sum T1 = 0.88950 >= exact at n = 1201, 1601, 2401, 6001, 12001 (max exact 1.65687); (c) pair sum P_ee = 0.56944 >= exact at n = 1201, 1601, 2401, 6001, 12001 (max exact 0.83324); (c) pair sum T1 = 0.85617 >= exact at n = 1201, 1601, 2401, 6001, 12001 (max exact 1.65687)
