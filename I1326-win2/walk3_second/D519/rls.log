@@ -1,0 +1,18 @@
+release_ls from start_h9.npz: D 519, Delta 1.528455446066759290624929026430376814761, od residual
+    h11 outer 0 (qq Jacobian) starts 23:50:43 UTC
+    h11 outer 0: target |F| 1.20e-37, harmonic-11 step 1.12e-09 (54 s)
+    h11 outer 0: target |F| 1.20e-37 is below --tol, but the step's dDelta +7.46e-13 is above --ddelta 1e-14: the step is taken
+    h11 outer 0 trial lam 1: inner converged in 2 steps (|F| 1.60e-39), target |F| 1.60e-39 against 1.20e-37 (167 s)
+  h11 outer 0: target |F| 1.20e-37 -> 1.60e-39, harmonic-11 step 1.12e-09 (full step's dDelta +7.46e-13), lam 1, Delta 1.528455446067504872210204208872216138243 (166.9 s)
+    h11 outer 1 (qq Jacobian) starts 23:53:30 UTC, predicted end 23:54 UTC (54 s, the last qq target step; the last outer left |F| 1.60e-39, within --tol 1e-30; 23:56 UTC if the full step runs)
+    h11 outer 1: target |F| 1.60e-39, harmonic-11 step 2.13e-17 (57 s)
+  h11 outer 1: target |F| 1.60e-39, harmonic-11 step 2.13e-17, the step's dDelta +7.45e-21: released
+    h13 outer 0 (qq Jacobian) starts 23:54:28 UTC, predicted end 23:57 UTC (167 s, the last qq full step; first outer of the harmonic)
+    h13 outer 0: target |F| 1.60e-39, harmonic-13 step 1.75e-08 (55 s)
+    h13 outer 0: target |F| 1.60e-39 is below --tol, but the step's dDelta +2.18e-12 is above --ddelta 1e-14: the step is taken
+    h13 outer 0 trial lam 1: inner converged in 2 steps (|F| 5.40e-35), target |F| 5.40e-35 against 1.60e-39 (167 s)
+  h13 outer 0: target |F| 1.60e-39 -> 5.40e-35, harmonic-13 step 1.75e-08 (full step's dDelta +2.18e-12), lam 1, Delta 1.528455446069680485066034509705820109078 (167.1 s)
+    h13 outer 1 (qq Jacobian) starts 23:57:15 UTC, predicted end 23:58 UTC (55 s, the last qq target step; the last outer left |F| 5.40e-35, within --tol 1e-30; 00:00 UTC if the full step runs)
+    h13 outer 1: target |F| 5.40e-35, harmonic-13 step 1.04e-13 (54 s)
+  h13 outer 1: target |F| 5.40e-35, harmonic-13 step 1.04e-13, the step's dDelta -5.32e-18: released
+  the full system: qd check max |F| 5.40e-35; held -> full dDelta +7.801e-11; h13's change +2.176e-12

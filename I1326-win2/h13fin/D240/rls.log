@@ -1,0 +1,25 @@
+release_ls from start.npz: D 240, Delta 1.565859359973985359329139554106630386059, od residual
+    h3 outer 0 (qd Jacobian) starts 02:27:43 UTC
+    h3 outer 0: target |F| 1.22e-41, harmonic-3 step 2.35e-30 (40 s)
+  h3 outer 0: target |F| 1.22e-41, harmonic-3 step 2.35e-30, the step's dDelta -6.91e-32: released
+    h5 outer 0 (qd Jacobian) starts 02:28:24 UTC
+    h5 outer 0: target |F| 1.22e-41, harmonic-5 step 3.47e-27 (40 s)
+  h5 outer 0: target |F| 1.22e-41, harmonic-5 step 3.47e-27, the step's dDelta +3.01e-28: released
+    h7 outer 0 (qd Jacobian) starts 02:29:04 UTC
+    h7 outer 0: target |F| 1.22e-41, harmonic-7 step 4.91e-23 (41 s)
+  h7 outer 0: target |F| 1.22e-41, harmonic-7 step 4.91e-23, the step's dDelta +9.24e-25: released
+    h9 outer 0 (qq Jacobian) starts 02:29:45 UTC
+    h9 outer 0: target |F| 1.22e-41, harmonic-9 step 3.69e-19 (36 s)
+  h9 outer 0: target |F| 1.22e-41, harmonic-9 step 3.69e-19, the step's dDelta +2.54e-22: released
+    h11 outer 0 (qq Jacobian) starts 02:30:21 UTC
+    h11 outer 0: target |F| 1.22e-41, harmonic-11 step 2.47e-15 (37 s)
+  h11 outer 0: target |F| 1.22e-41, harmonic-11 step 2.47e-15, the step's dDelta -3.87e-19: released
+    h13 outer 0 (qq Jacobian) starts 02:30:59 UTC
+    h13 outer 0: target |F| 1.22e-41, harmonic-13 step 1.29e-08 (39 s)
+    h13 outer 0: target |F| 1.22e-41 is below --tol, but the step's dDelta -6.82e-13 is above --ddelta 1e-14: the step is taken
+    h13 outer 0 trial lam 1: inner converged in 2 steps (|F| 1.48e-35), target |F| 1.48e-35 against 1.22e-41 (118 s)
+  h13 outer 0: target |F| 1.22e-41 -> 1.48e-35, harmonic-13 step 1.29e-08 (full step's dDelta -6.82e-13), lam 1, Delta 1.565859359973303587283224667999383933551 (118.0 s)
+    h13 outer 1 (qq Jacobian) starts 02:32:57 UTC, predicted end 02:33 UTC (39 s, the last qq target step; the last outer left |F| 1.48e-35, within --tol 1e-30; 02:34 UTC if the full step runs)
+    h13 outer 1: target |F| 1.48e-35, harmonic-13 step 2.16e-18 (40 s)
+  h13 outer 1: target |F| 1.48e-35, harmonic-13 step 2.16e-18, the step's dDelta -1.39e-22: released
+  the full system: qd check max |F| 1.48e-35; held -> full dDelta unknown (no held Delta); h13's change -6.818e-13

@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "C:\Users\nathan\Source\choptuik-second\hp\second_seed.py", line 139, in <module>
+    sys.exit(cmd_seed(pos[1], pos[2], opt))
+             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\choptuik-second\hp\second_seed.py", line 104, in cmd_seed
+    zh, zlo = build({1: 0 if o.get("mutate") == "k1" else 1})
+              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\choptuik-second\hp\second_seed.py", line 102, in build
+    fl = NS.nnlo_fields(D_str, M, nodes, F, a, scale, Dl)
+  File "C:\Users\nathan\Source\choptuik-second\hp\nnlo_seed.py", line 379, in nnlo_fields
+    return NV.model_fields(eps, bt, xs, "corrected", 3)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\choptuik-second\solver\inner_pert\nnlo_vs_solution.py", line 223, in model_fields
+    fn = coeffs(variant)
+  File "C:\Users\nathan\Source\choptuik-second\solver\inner_pert\nnlo_vs_solution.py", line 198, in coeffs
+    import sympy as sp
+ModuleNotFoundError: No module named 'sympy'

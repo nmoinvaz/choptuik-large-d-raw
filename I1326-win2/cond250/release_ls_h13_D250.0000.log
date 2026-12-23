@@ -1,0 +1,16 @@
+release_ls_h13_D250.0000.npz: D 250, M 32, K 5, kt 36, kc 220, ks 392, kfreeze 13, 80 Taylor steps
+Traceback (most recent call last):
+  File "C:\Users\nathan\Source\choptuik-second\hp\form_s.py", line 1911, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\nathan\Source\choptuik-second\hp\form_s.py", line 1905, in main
+    return dict(check=cmd_check, cond=cmd_cond, jump=cmd_jump, planted=cmd_planted, release=cmd_release,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                release_ls=cmd_release_ls, release_joint=cmd_release_joint, mobcheck=cmd_mobcheck,
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                relayout=cmd_relayout)[cmd](sys.argv[2:])
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\choptuik-second\hp\form_s.py", line 617, in cmd_cond
+    d, F, pmin, pmax = s.newton_s(z)
+                       ~~~~~~~~~~^^^
+ValueError: each part must have length 577

@@ -1,0 +1,38 @@
+release_ls from start.npz: D 250, Delta 1.563086213011887845435795784842897685724, od residual
+    h5 outer 0 (qd Jacobian) starts 01:16:47 UTC
+    h5 outer 0: target |F| 1.12e-08, harmonic-5 step 7.82e-10 (93 s)
+    h5 outer 0 trial lam 1: inner converged in 2 steps (|F| 1.88e-32), target |F| 1.94e-32 against 1.12e-08 (224 s)
+  h5 outer 0: target |F| 1.12e-08 -> 1.94e-32, harmonic-5 step 7.82e-10 (full step's dDelta +6.64e-11), lam 1, Delta 1.563086213078303677353492811834498222920 (224.1 s)
+    h5 outer 1 (qd Jacobian) starts 01:20:32 UTC, predicted end 01:22 UTC (93 s, the last qd target step; the last outer left |F| 1.94e-32, within --tol 1e-30; 01:24 UTC if the full step runs)
+    h5 outer 1: target |F| 1.94e-32, harmonic-5 step 4.40e-18 (73 s)
+  h5 outer 1: target |F| 1.94e-32, harmonic-5 step 4.40e-18, the step's dDelta -5.74e-20: released
+    h7 outer 0 (qd Jacobian) starts 01:21:45 UTC, predicted end 01:25 UTC (224 s, the last qd full step; first outer of the harmonic)
+    h7 outer 0: target |F| 2.56e-31, harmonic-7 step 5.39e-10 (84 s)
+    h7 outer 0: target |F| 2.56e-31 is below --tol, but the step's dDelta +9.27e-12 is above --ddelta 1e-14: the step is taken
+    h7 outer 0 trial lam 1: inner converged in 2 steps (|F| 1.82e-39), target |F| 1.82e-39 against 2.56e-31 (208 s)
+  h7 outer 0: target |F| 2.56e-31 -> 1.82e-39, harmonic-7 step 5.39e-10 (full step's dDelta +9.27e-12), lam 1, Delta 1.563086213087578550085393761733366036240 (207.9 s)
+    h7 outer 1 (qd Jacobian) starts 01:25:13 UTC, predicted end 01:26 UTC (84 s, the last qd target step; the last outer left |F| 1.82e-39, within --tol 1e-30; 01:28 UTC if the full step runs)
+    h7 outer 1: target |F| 1.82e-39, harmonic-7 step 6.24e-19 (63 s)
+  h7 outer 1: target |F| 1.82e-39, harmonic-7 step 6.24e-19, the step's dDelta -1.09e-20: released
+    h9 outer 0 (qq Jacobian) starts 01:26:16 UTC
+    h9 outer 0: target |F| 2.01e-36, harmonic-9 step 1.10e-10 (111 s)
+    h9 outer 0: target |F| 2.01e-36 is below --tol, but the step's dDelta -3.68e-13 is above --ddelta 1e-14: the step is taken
+    h9 outer 0 trial lam 1: inner converged in 2 steps (|F| 2.42e-43), target |F| 2.42e-43 against 2.01e-36 (237 s)
+  h9 outer 0: target |F| 2.01e-36 -> 2.42e-43, harmonic-9 step 1.10e-10 (full step's dDelta -3.68e-13), lam 1, Delta 1.563086213087210912896069776698294688320 (236.7 s)
+    h9 outer 1 (qq Jacobian) starts 01:30:13 UTC, predicted end 01:32 UTC (111 s, the last qq target step; the last outer left |F| 2.42e-43, within --tol 1e-30; 01:34 UTC if the full step runs)
+    h9 outer 1: target |F| 2.42e-43, harmonic-9 step 3.33e-21 (84 s)
+  h9 outer 1: target |F| 2.42e-43, harmonic-9 step 3.33e-21, the step's dDelta +3.44e-24: released
+    h11 outer 0 (qq Jacobian) starts 01:31:37 UTC, predicted end 01:35 UTC (237 s, the last qq full step; first outer of the harmonic)
+    h11 outer 0: target |F| 1.21e-39, harmonic-11 step 1.42e-09 (94 s)
+    h11 outer 0: target |F| 1.21e-39 is below --tol, but the step's dDelta -5.32e-13 is above --ddelta 1e-14: the step is taken
+    h11 outer 0 trial lam 1: inner converged in 2 steps (|F| 3.90e-39), target |F| 3.90e-39 against 1.21e-39 (240 s)
+  h11 outer 0: target |F| 1.21e-39 -> 3.90e-39, harmonic-11 step 1.42e-09 (full step's dDelta -5.32e-13), lam 1, Delta 1.563086213086678573408367262913889816518 (240.1 s)
+    h11 outer 1 (qq Jacobian) starts 01:35:37 UTC, predicted end 01:37 UTC (94 s, the last qq target step; the last outer left |F| 3.90e-39, within --tol 1e-30; 01:39 UTC if the full step runs)
+    h11 outer 1: target |F| 3.90e-39, harmonic-11 step 7.04e-20 (98 s)
+  h11 outer 1: target |F| 3.90e-39, harmonic-11 step 7.04e-20, the step's dDelta +3.04e-23: released
+    h13 outer 0 (qq Jacobian) starts 01:37:16 UTC, predicted end 01:41 UTC (240 s, the last qq full step; first outer of the harmonic)
+    h13 outer 0: target |F| 3.90e-39, harmonic-13 step 2.20e-05 (69 s)
+    h13 outer 0: target |F| 3.90e-39 is below --tol, but the step's dDelta +1.86e-09 is above --ddelta 1e-14: the step is taken
+    h13 outer 0 trial lam 1: inner NOT converged in 6 steps (|F| 2.83e-28), target |F| 2.83e-28 against 3.90e-39 (536 s)
+    h13 outer 0 trial lam 0.5: inner NOT converged in 6 steps (|F| 2.76e-28), target |F| 2.76e-28 against 3.90e-39 (903 s)
+    h13 outer 0 trial lam 0.25: inner floor in 4 steps (|F| 1.23e-28), target |F| 1.23e-28 against 3.90e-39 (1155 s)
