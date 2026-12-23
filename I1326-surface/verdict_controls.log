@@ -1,0 +1,9 @@
+control 1: the held state as the final one; the residual row must FAIL
+  FAIL  full residual <= 1e-48: 2.03e-19
+  pass  Delta in 1.50446..1.50447: 1.504463994553451712255122880621929564802
+VERDICT second D 2000: FAIL
+control 2: a range that excludes Delta; the range row must FAIL
+  pass  full residual <= 1e-48: 7.13e-68
+  FAIL  Delta in 1.50447..1.50448: 1.504463994557689184099945302088352646532
+VERDICT second D 2000: FAIL
+controls fired
