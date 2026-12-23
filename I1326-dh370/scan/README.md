@@ -23,3 +23,7 @@ Form S, second part (2026-12-23, 13:20 to 15:45 UTC), same code (form_s.py jump,
 - y11, y10, y085 (D 11 to 8.5, node 0.1, mob 8, ks 504; D 10 in y11 and D 8 in y085 FAIL), y08, y08b (D 8.25 to 7.5, mob 1, ks 200; y08/D8 fails the A rule), y07, y07b, y07c (node 0.05; y07/D7 and y07b/D6.75 FAIL at |F| 1e21, 1e33 from the fit's guess; y07c/D6.875 and D6.75 pass at M 32 but are unresolved rows, see top_harmonic).
 - mob1, mob0.5, mob2: D 8.5 deg 0 re-solves at ks 200 with those Moebius parameters; mob1_D<D>, mob1set: the states D 11 to 9 re-solved at mob 1, ks 200, and the set the walk fitted from.
 - rg10, rg07, rg05 (+ *in inputs): regrids to nodes 0.1, 0.07, 0.05; xh_in, xh08, xh075: regrid --xh trials at D 8.5 to 11 (not used for any row, t5 chose mob 1 instead).
+
+Form S, third part (2026-12-23, 15:45 to 16:50 UTC): M lifts and kfreeze chains (mob 1, ks 200, dd/qd, deg 0), scripts lift.sh, solve.sh, kchain.sh, resample_m.py, th_M.py (the grid's top harmonic: form_s.top_harmonics reads harmonics 29-32 at every M), lifts.py.
+- lift/M<M>_k<k>_D<D>: the state at D lifted to M (seed.npz is the resampled start) and solved at kfreeze k. M48_k13 at D 12, 10, 8.5, 7; M64_k13 at D 10, 8.5 (D 7 M64_k13 is still running, so not here); M96_k13_D8.5 NOT converged (trial). M48_k13_D12 was first tried from the mob 8 ks 504 state (NOT converged, trial, overwritten log in logs/lift_M48_k13_D12*).
+- lift/M64_k21..knone_D10 and M48_k21..knone_D10: the kfreeze chain at D 10, each step from the one before; results in logs/solve_*.log and forecast.md.
