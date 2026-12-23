@@ -75,3 +75,11 @@ z7d: r1 equals z7c's to 10 digits and the H step is 4.4e-21, so r1(z7) is conver
 z7d disagree entirely): S will come from differences of r1 between tuned points.
 Forecast at z1b's (A, w/w_inf) = (3.668452330, 1.098957750), from S7: r1 = (-3.3e-30, -4e-31) +- 10% of r1(z7).
 Tuned after 2 to 3 more inner steps.
+
+## 2026-12-23 16:45 UTC: h1 and z1c scored, before jac9_fd_A and jac9_fd_w
+
+num_rate 1.0 gives the same r1, S and H step as 2.0 (605/561 steps against 303/281): truncation is not the noise.
+z1c's H step rose to 2.2e-7: not tuned yet. S now comes from r1 at z7 + 1e-6 in A and in w/w_inf, predicted with
+z7d's C (z7c and z7d agree on C to 1e-7).
+Forecast: S within 20% of S7 = [[2.716e-26, -3.835e-26], [-7.69e-27, 4.806e-26]] in each entry, and r1 at each point
+tuned (a further step would move it by less than 1e-8 relative). 25 min.
