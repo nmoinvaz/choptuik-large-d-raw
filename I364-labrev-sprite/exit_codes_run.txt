@@ -1,0 +1,19 @@
+point u*=0.0045 exit 0
+point u*=0.0072 exit 0
+point u*=0.00855 exit 0
+z1=1e-4 exit 0
+M1 control exit 0
+short path mutate=none exit 0
+short path mutate=dropP exit 1
+short path mutate=stiff exit 1
+short path mutate=gen exit 1
+box 1e-7 exit 0
+box 1e-9 exit 0
+sens 1e-9 exit 0
+sens 1e-7 exit 0
+finished
+sigma run u*=0.0045 exit 0
+sigma run u*=0.0072 exit 0
+sigma run u*=0.00855 exit 0
+sens_long 1e-7 exit 0
+short path box 1e-9 with the tube lemma S proves over the box: exit 1

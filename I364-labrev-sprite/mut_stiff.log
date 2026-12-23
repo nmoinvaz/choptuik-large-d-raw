@@ -1,0 +1,15 @@
+lemma S: ok True, tube = box (rho [339.1 +/- 0.0124], factor 1), box 0
+generator: AD at z = 0 against the closed form [Ct(0).] - (3/2 + s): largest difference 5.25e-57
+eigenvalues: 2.2370+11.2786i, 2.2370-11.2786i, 2.2176+3.8876i, 2.2176-3.8876i; least gap 7.391
+83 panels from U = 138.89 to 221.00 (h <= 1.0, ratio 0.125)
+panel 0/83 U = 138.9 h = 1.000 K = 34 eps1 = 1.0e-19 |Z| = 1.73 radius(R) = 5.4e-14 sup Theta 1.0951 [1 s]
+panel 50/83 U = 188.9 h = 1.000 K = 31 eps1 = 2.5e-21 |Z| = 1.29 radius(R) = 4.9e-01 sup Theta 559397505.2031 [29 s]
+panel 82/83 U = 220.9 h = 0.111 K = 17 eps1 = 3.8e-22 |Z| = 1.11 radius(R) = 3.3e+06 sup Theta 1958701836271616.0000 [46 s]
+||R~|| <= 3759001458418424.500000, ||(I+R~)^-1|| <= 0.000000, Sigma = sup||Theta|| <= 1958701836271616.000000 (at s = 4.526e-03), sup||Xi|| <= 1.0750e+23, sup||w_P|| <= 6.8092e+22, ||H1-I|| = 1900275160729140.50000, ||H1|| = 1900275160729140.50000; radius of I+R~ 2.58e-01  [46.1 s]
+compare raw V(I+R)V^-1: balls overlap in every entry: False (largest gap beyond the radii 3.23e+15); radii ours 6.48e-01, theirs 3.49e-12
+compare norm_R: ours 3759001458418424.500000, theirs 0.168839
+compare norm_IR_inv: ours 0.000000, theirs 1.083344
+compare Sigma: ours 1958701836271616.000000, theirs 1.197160
+compare H1_norm: ours 1900275160729140.500000, theirs 1.163531
+compare H1m_norm: ours 1900275160729140.500000, theirs 0.164940
+MUTATION stiff: a check must FAIL: caught (exit 1)
