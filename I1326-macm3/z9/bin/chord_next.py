@@ -19,4 +19,5 @@ for f in sys.argv[1:]:
     print(f, 'r1', mp.nstr(r[0], 4), mp.nstr(r[1], 4), 'r1 change %.1e' % h.get('r1_change', 1), 'step', mp.nstr(st[0], 4), mp.nstr(st[1], 4), file=sys.stderr)
 z, r = prev
 n = z - mp.inverse(S) * r
+json.dump({"S": [[mp.nstr(S[i, j], 40) for j in (0, 1)] for i in (0, 1)]}, open("S_broyden.json", "w"))
 print(mp.nstr(n[0], 60), mp.nstr(n[1], 60))

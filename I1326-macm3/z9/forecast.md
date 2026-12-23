@@ -39,3 +39,9 @@ complement is about 4e-26). r1 is accurate much earlier. Change of method: outer
 an M = 7 evaluation at the M = 7 zero (11 min), updated by Broyden, and a final M = 9 evaluation whose own full
 step is the bar. Forecast: zero by 16:00 UTC (15:00 to 17:00); first chord step in (A, w/w_inf) within 30% of
 (-1e-4, +1.3e-3).
+
+## 2026-12-23 14:13 UTC: before jac9_z7 (one M = 9 evaluation at k13 plus its Newton step)
+
+tune_p1 k12 and k13 give r1 = 1.1e-26, about 38 times |delta_5| in hier.py units, where I forecast 0.1.
+Run time 25 min. Forecast: r1 within 10% of k13's; S9 within a factor of 3 of S7 (so the M = 9 rule has no zero near
+the M = 7 one). The other outcome, |S9| above 100 |S7|, would mean the step was taken with the wrong matrix.
