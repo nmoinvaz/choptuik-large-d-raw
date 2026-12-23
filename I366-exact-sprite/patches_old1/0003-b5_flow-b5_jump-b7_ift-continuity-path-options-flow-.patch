@@ -1,0 +1,196 @@
+From 5b44683b2ed5391088fb2a9ef47889ce0eb95239 Mon Sep 17 00:00:00 2001
+From: Nathan Moinvaziri <nathan@nathanm.com>
+Date: Wed, 23 Dec 2026 01:49:56 +0000
+Subject: [PATCH 3/9] b5_flow, b5_jump, b7_ift: continuity path options, flow
+ label and Cauchy bound
+
+b5_flow --cont --r1 runs on a path of nondecreasing |z|; b5_jump --cont takes the flow without the crude ball; b7_ift reads the flow label's slow components and its separate Cauchy bound.
+---
+ solver/proof/b5_flow.py      | 17 ++++++++++++++---
+ solver/proof/b5_jump.py      | 30 ++++++++++++++++++++++++------
+ solver/proof/b5_labelflow.py | 11 ++++++++---
+ solver/proof/b7_ift.py       |  8 ++++++--
+ 4 files changed, 52 insertions(+), 14 deletions(-)
+
+diff --git a/solver/proof/b5_flow.py b/solver/proof/b5_flow.py
+index 0125ea4a..1b077385 100644
+--- a/solver/proof/b5_flow.py
++++ b/solver/proof/b5_flow.py
+@@ -135,8 +135,19 @@ class Path:
+         self.Ua, self.Uu = 1 / arb(z0), 1 / (arb(ustar) if r1 is None else arb(r1))
+         nr = max(1, int(math.ceil(float(self.Ua - self.Uu) / hU)))
+         self.panels = []
+-        for k in range(nr):
+-            self.panels.append(("ray", self.Ua - (self.Ua - self.Uu) * k / nr, self.Ua - (self.Ua - self.Uu) * (k + 1) / nr))
++        if cover is not None:                               # the disc of radius rcf h about the panel end stays inside |z| <= cover
++            Ucov = float((1 / arb(cover)).upper())
++            edges = [float(self.Uu.lower())]
++            while edges[-1] < float(self.Ua.upper()) - 1e-12:
++                edges.append(min(edges[-1] + min(hU, 0.999 * (edges[-1] - Ucov) / rcf), float(self.Ua.upper())))
++            edges = edges[::-1]
++            edges[0] = self.Ua
++            for k in range(len(edges) - 1):
++                self.panels.append(("ray", arb(edges[k]) if k else self.Ua, arb(edges[k + 1])))
++            self.panels[-1] = ("ray", self.panels[-1][1], self.Uu)
++        else:
++            for k in range(nr):
++                self.panels.append(("ray", self.Ua - (self.Ua - self.Uu) * k / nr, self.Ua - (self.Ua - self.Uu) * (k + 1) / nr))
+         if r1 is None:
+             na = max(1, int(math.ceil(float(alpha) / hth)))
+             for k in range(na):
+@@ -621,7 +632,6 @@ def run():
+     wpad = arb(xmax.upper()) * (eps0 if eps0 > t0e else t0e) * 4          # the ball of the bootstrap: |W_j|/m_j <= x^c eps
+     ok_pad = bool(wpad < arb("1e-12"))
+     sumx = lambda p: sum((xc[c] for c in xc if c[0] == p), arb(0))
+-    xv = max((xc[c] for c in xc if c[0] == "v"), key=float) if not cont else xvth
+     ell_sum = (ell["P"] * sumx("P") + ell["F"] * sumx("F") + ell["C"] * sumx("C") + ell["v"] * sumx("v"))
+     if MUT == "noeps":
+         ell_sum = arb(0)
+@@ -653,6 +663,7 @@ def run():
+             raise RuntimeError("the B5(1) record has no vt_lip: rerun b5_bounds.py with --vtlip")
+         xv0 = max((xs[k_] for k_ in xs if k_[0] == "v"), key=float)       # the data at z0, decayed (rho_0/rho)^{n/2} <= 1
+         xvth = xv0 + 2 * TF / sinphi * (1 + arb("1e-6")) + 2 * eps0 * vt_lip * XBALL * 10 / sinphi
++    xv = max((xc[c] for c in xc if c[0] == "v"), key=float) if not cont else xvth
+     if MUT == "droppanel":
+         del panels[len(panels) // 3]
+     z0c = path.zpt("ray", path.Ua)
+diff --git a/solver/proof/b5_jump.py b/solver/proof/b5_jump.py
+index 5b5dbf6b..4cf466c9 100644
+--- a/solver/proof/b5_jump.py
++++ b/solver/proof/b5_jump.py
+@@ -65,18 +65,26 @@ def main():
+     with open(os.path.join(HERE, OPTS.get("b5", "b5_bounds_k0.3_Z0.0085.json"))) as fh:
+         b5 = json.load(fh)[0]
+     ss = b5["supersolution"]
+-    if not all(ss[t]["ok"] for t in ("forcing", "unit_P", "unit_F", "unit_C", "unit_v", "data")) or not b5["ok"]:
++    cont = "cont" in OPTS          # section 17: the flow runs on the continuity path, which needs B5(1)'s constants but not its super-solution
++    if cont:
++        if not (b5["lemmaS_ok"] and b5["polys_ok"] and b5["dom_ok"]):
++            print("B5(1) constants not ok")
++            return 1
++    elif not all(ss[t]["ok"] for t in ("forcing", "unit_P", "unit_F", "unit_C", "unit_v", "data")) or not b5["ok"]:
+         print("B5(1) certificate not ok")
+         return 1
+     delta = load_h8_delta()
+     # consistency: the superposition for delta_ref must reproduce the directly certified x(delta_ref) to 2 %
+-    xr = superpose(ss, b5["delta_ref"])
+-    dev = max(abs(float(xr[c]) - v) / v for c, v in ss["data"]["x"].items())
+-    ok_sup = dev < 0.02
++    if cont:
++        dev, ok_sup = 0.0, True
++    else:
++        xr = superpose(ss, b5["delta_ref"])
++        dev = max(abs(float(xr[c]) - v) / v for c, v in ss["data"]["x"].items())
++        ok_sup = dev < 0.02
+     # with B8's data: (H8) needs delta <= delta_ref (then B5(1) applies); check it
+     ok_ref = all(delta[b] <= b5["delta_ref"][b] for b in "PFCv")
+-    x = superpose(ss, delta)
+-    xF = {m: x[f"F{m:+d}"] for m in (-1, 1)}
++    x = superpose(ss, delta) if not cont else None
++    xF = {m: x[f"F{m:+d}"] for m in (-1, 1)} if not cont else None
+     if "flow" in OPTS:
+         fl = json.load(open(os.path.join(HERE, OPTS["flow"])))
+         if not (fl.get("ok") and abs(fl["ustar"] - float(OPTS.get("ustar", "0.0081"))) < 1e-12):
+@@ -93,6 +101,12 @@ def main():
+         return 1
+     Zc = arb(b5["Z"]) * la.cos(arb(b5["kappa"]))
+     ok_dom = bool(ustar <= Zc)
++    if cont:                   # the path and the constants lie in |z| <= Z_B <= the domain of lemma S
++        Zc = arb(b5["Z"])
++        ok_dom = bool(ustar <= Zc) and bool(Zc <= arb(b5["cover"]))
++        if "flow" not in OPTS:
++            print("--cont needs --flow")
++            return 1
+     mu_hi = arb(lab["mu_hi"]) + arb("1e-12")       # u*^(1 - mu) increases with mu (u* < 1): inflate upward
+     Vinv = arb(lab["Vinv_norm"]) * (1 + INFL)
+     epsL = arb(lab["epsL"]) * (1 + INFL)
+@@ -120,6 +134,10 @@ def main():
+                lnCE=float(lnCE.upper()), cauchy=1e-6, ok=bool(ok))
+     if "flow" in OPTS:
+         out["flow"] = OPTS["flow"]
++    if "epsL_deriv" in lab:          # a label record of b5_labelflow.py: the value bound is the flow's, the Cauchy bound is Groenwall's on B5(1)'s box
++        out["epsL_deriv"] = float((arb(lab["epsL_deriv"]) * (1 + INFL)).upper())
++    if cont:
++        out["cont"] = True
+     if "json" in OPTS:
+         with open(os.path.join(HERE, OPTS["json"]), "w") as fh:
+             json.dump(out, fh, indent=1)
+diff --git a/solver/proof/b5_labelflow.py b/solver/proof/b5_labelflow.py
+index db597c1b..d6d819d9 100644
+--- a/solver/proof/b5_labelflow.py
++++ b/solver/proof/b5_labelflow.py
+@@ -16,7 +16,7 @@ V^-1 k (b5_label.py, Lemma L part 1).
+   Also the slow components at u*: ||V^-1 phi_P(u*)|| <= pt, ||phi_C(u*)|| <= psC, per unit |a0|; b7_ift.py uses them in place of
+   the Groenwall estimates (--label of a record with "flow": true).
+ 
+-    python3 b5_labelflow.py [--ustar=0.00850084] [--z1=0.0005] [--dU=6] [--box=1.2e-9] [--ratio=0.6] [--L=100] [--rY=0.2] [--pp=640]
++    python3 b5_labelflow.py [--ustar=0.00850084] [--z1=0.0005] [--dU=6] [--box=1.2e-9 | --box=re,im] [--ratio=0.6] [--L=100] [--rY=0.2] [--pp=640]
+                             [--ncell=60] [--json=out.json] [--nocheck]
+     --mutate=dropP    drops the P <- Phi coupling of the generator: the check against the double-precision flow must fail
+     --mutate=sign     wrong sign of the stiff exponent: the same check must fail
+@@ -172,7 +172,8 @@ def run(ustar="0.00850084", z1="0.0005", dU=6, ratio=0.6, Lser=100, rY="0.2", pp
+     g_out, gk = LB.run(ZL=str(z1), Zf="0.004489", ncell=ncell, verbose=False)
+     ctx.prec = PREC
+     V, Vi, lam = gk["V"], gk["Vi"], gk["lam"]                      # enclosures over the box K of B5(1) (2e-6): contain V(p) for p in the small box
+-    rep = BB.inner_rep("0.14", 12, box, box)                       # lemma S over the small box (half-width --box) for the flow
++    bre, _, bim = box.partition(",")
++    rep = BB.inner_rep("0.14", 12, bre, bim or bre)                # lemma S over the box (half-widths re,im) of the flow
+     ctx.prec = PREC
+     dp = BB.derived_polys(rep)
+     ctx.prec = PREC
+@@ -407,7 +408,11 @@ def main():
+         ok &= check(out)
+     # a record readable as b5_label.json (b5_jump.py, b7_ift.py): the Groenwall record with the flow's epsL
+     rec = dict(lab_g)
+-    rec.update(flow=True, epsL=out["eps_flow"], epsL_groenwall=lab_g["epsL"], epsL_deriv=lab_g["epsL"], flow_pt=out["pt"], flow_psC=out["psC"], flow_z1=z1,
++    bre_, _, bim_ = OPTS.get("box", "1.2e-9").partition(",")
++    covers_polydisc = bool(bim_) and float(bre_) >= 1.001e-6 and float(bim_) >= 1e-6   # the box holds the polydisc of radius 1e-6 about X
++    out["box_holds_cauchy_polydisc"] = covers_polydisc
++    rec.update(flow=True, epsL=out["eps_flow"], epsL_groenwall=lab_g["epsL"],
++               epsL_deriv=(out["eps_flow"] if covers_polydisc else lab_g["epsL"]), flow_pt=out["pt"], flow_psC=out["psC"], flow_z1=z1,
+                flow_record=out, ok=bool(lab_g["ok"] and ok))
+     if "json" in OPTS:
+         with open(os.path.join(HERE, OPTS["json"]) if not os.path.isabs(OPTS["json"]) else OPTS["json"], "w") as fh:
+diff --git a/solver/proof/b7_ift.py b/solver/proof/b7_ift.py
+index 267d8528..1358118b 100644
+--- a/solver/proof/b7_ift.py
++++ b/solver/proof/b7_ift.py
+@@ -82,6 +82,9 @@ def ell_bound(adj, lab_rep, ustar):
+     eI = la.exp(I)
+     pt = ef * la.pow_arb(u, mu_lo + 1) * eI                       # max_j |p~_j| per unit |S~|
+     psC = 2 * la.exp(kC * u) * kP * la.pow_arb(u, mu_lo + 3) * ef * eI     # |psi_C|_inf per unit |S~| (smallest Re lambda; F6)
++    if lab.get("flow"):                                           # the exact flow of b5_labelflow.py gives the slow components at u* itself
++        pt = ef * arb(lab["flow_pt"])
++        psC = ef * arb(lab["flow_psC"])
+     t1 = xi * rowabs1([(rowD * V)[0, j] for j in range(2)]) * pt
+     t2 = u * rowabs1([(rowS * Ci * Dg * V)[0, j] for j in range(2)]) * pt
+     sQ = sum((up(q["Q"][m]) for m in ODD), arb(0))
+@@ -159,7 +162,7 @@ def main():
+     jump = json.load(open(os.path.join(HERE, OPTS.get("jump", "b5_jump_d0_1e6.json"))))
+     lab = json.load(open(os.path.join(HERE, OPTS.get("label", "b5_label.json"))))
+     out, rp = LB.run(ZL=lab["ZL"], Zf=lab["Zf"], ncell=lab["ncell"], verbose=False)
+-    if abs(out["epsL"] - lab["epsL"]) > 1e-12:
++    if abs(out["epsL"] - lab.get("epsL_groenwall", lab["epsL"])) > 1e-12:
+         print("lemma L rerun differs from b5_label.json")
+         return 1
+     V, Vi = rp["V"], rp["Vi"]
+@@ -174,6 +177,7 @@ def main():
+         print("the complex box does not contain a polydisc around X")
+         return 1
+     epsL = arb(jump["epsL"])
++    epsD = arb(jump.get("epsL_deriv", jump["epsL"]))          # sup of ||R~|| over B5(1)'s box (Cauchy), where the value bound is the flow's
+     Vn, Vin = arb(lab["V_norm"]), arb(lab["Vinv_norm"])
+     CE = arb(jump["CE"])
+     CEd = arb(json.load(open(os.path.join(HERE, OPTS["ce_deriv"])))["CE"]) if "ce_deriv" in OPTS else CE   # C_E of the derivative bound
+@@ -197,7 +201,7 @@ def main():
+         En = CE * la.exp(-lnn)
+         dEn = CEd * la.exp(-lnn) / rC
+         Qb = L * En / (1 - epsL)
+-        dQ = dL * En / (1 - epsL) + L * (epsL / rC * En / (1 - epsL) ** 2 + dEn / (1 - epsL))
++        dQ = dL * En / (1 - epsL) + L * (epsD / rC * En / (1 - epsL) ** 2 + dEn / (1 - epsL))
+         Fhat = [JD.real + arb(0, Qb.upper()), JD.imag + arb(0, Qb.upper())]
+         JF = [[JX[i][j] + arb(0, dQ.upper()) for j in range(2)] for i in range(2)]
+         okK, margins = krawczyk(xhat, Fhat, JF, h)
+-- 
+2.53.0
+

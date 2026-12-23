@@ -1,0 +1,301 @@
+From 04dd9e618fc8575e759c2ad284c27e42e44c59bf Mon Sep 17 00:00:00 2001
+From: Nathan Moinvaziri <nathan@nathanm.com>
+Date: Wed, 23 Dec 2026 02:32:20 +0000
+Subject: [PATCH 8/9] proof: B_chain.md section 17, the exact flow and
+ continuity (#366)
+
+Verdict n0 = e^79.70, C7 = e^58.395. Adds b5_label_numeric_far.json, the
+(H8) record at Z_B = 0.0093 that fails delta_Phi, and exemptions of the
+new double-precision checks in check_la_sites.py.
+---
+ SOFTWARE.md                                   |  2 +-
+ proof/B_chain.md                              | 92 +++++++++++++++++++
+ solver/proof/b5_flow.py                       |  8 +-
+ solver/proof/b5_label_numeric_far.json        | 19 ++++
+ solver/proof/b5_labelflow.py                  | 33 ++++++-
+ .../b8m_h8_K4_L73.89_d0_1e7_zb0.0093.json     |  1 +
+ solver/proof/b8m_scan_K4_d0_1e7_zb0.0093.json |  1 +
+ solver/proof/check_la_sites.py                |  6 ++
+ 8 files changed, 156 insertions(+), 6 deletions(-)
+ create mode 100644 solver/proof/b5_label_numeric_far.json
+ create mode 100644 solver/proof/b8m_h8_K4_L73.89_d0_1e7_zb0.0093.json
+ create mode 100644 solver/proof/b8m_scan_K4_d0_1e7_zb0.0093.json
+
+diff --git a/SOFTWARE.md b/SOFTWARE.md
+index dc7a4022..3405bc65 100644
+--- a/SOFTWARE.md
++++ b/SOFTWARE.md
+@@ -436,7 +436,7 @@ The tree above names the main files. The table below lists every folder that hol
+ | `solver/lowd_sonic/` | 5 | Sideways marching on warped curves through the sonic valley of the low-D states (notes/LOW_D_SONIC.md). |
+ | `solver/matter/` | 145 | Every published value of matter/published_values.csv against ours, in matter/published_compare.csv. |
+ | `solver/matter/ellrs/src/` | 7 | ellrs: block 12 (horizon) of the l = 1 mode matrix in double-double, ell_ddm.DDEll's discrete operator in Rust (#1102). |
+-| `solver/proof/` | 175 | The amplitude expansion with the harmonics truncated at \|mu\| <= M (the analogue of the M-harmonic lateral model), to measure order by order how much the … |
++| `solver/proof/` | 176 | The amplitude expansion with the harmonics truncated at \|mu\| <= M (the analogue of the M-harmonic lateral model), to measure order by order how much the … |
+ | `solver/proof/capd_check/` | 3 | capd_check: an independent CAPD check of the M = 1 certificate |
+ | `solver/proof/review/` | 8 | Review check R7 (agent RV): fixed_point.py's maxima over balls, monotonicity in R, and growth with the parameter box. |
+ | `solver/proof/review_1079/` | 9 | Review of #1079, check 3: every number quoted in the issue's result comments against the raw logs and JSON files. |
+diff --git a/proof/B_chain.md b/proof/B_chain.md
+index 116ae565..00f23c6b 100644
+--- a/proof/B_chain.md
++++ b/proof/B_chain.md
+@@ -26,6 +26,7 @@ Contents
+ - [14. Lemma J: the outer jump is determined by its label (certified)](#14-lemma-j-the-outer-jump-is-determined-by-its-label-certified)
+ - [15. Theorem B(1) (certified, assuming Braaksma's theorem)](#15-theorem-b1-certified-assuming-braaksmas-theorem)
+ - [16. The exact-flow form of B5(1) at M = 1 (#366)](#16-the-exact-flow-form-of-b51-at-m--1-366)
++- [17. The exact flow and continuity (#366)](#17-the-exact-flow-and-continuity-366)
+ 
+ ## 0. Summary
+ 
+@@ -1196,3 +1197,94 @@ python3 b5_flow.py --jaconly                    # the Jacobian check alone, 10 s
+ python3 b5_flow.py --mutate=oldradius           # exit 1 (also dropCC, dropPF, rcf09, fastsign, noC, droppanel, q10)
+ python3 b5_flow_check.py --out=check.json       # the second computation, exit 0
+ ```
++
++## 17. The exact flow and continuity (#366)
++*Scripts: `b5_labelflow.py` (new); options `--cont --r1 --xball --rp` of `b5_flow.py`, `--cont` of `b5_jump.py`, `--rp`
++of `b5_label.py`, `--vtlip` of `b5_bounds.py`; `b7_ift.py` reads a flow label. Stored commands give the same output. §§2
++to 16 are unchanged. No second reader has seen it.*
++
++### 17.1 Verdict
++**Certified** (python-flint), conditional on Braaksma's theorem: Theorem B(1) holds for every n ≥ **e^{79.70}**, |p_n −
++p\*|_∞ ≤ **e^{58.395}**/n (§16: e^{84.60}, e^{62.709}), at u\* = 0.00919681 (ξ = 0.0959, Z_B = 0.0092, r_p = 0.141; grid
++0.05). Every step of the plan held. The first inequality that stops u\* is lemma S's (17.4).
++
++| | §16 | A | B | C |
++|---|---|---|---|---|
++| u\*, Z_B, r_p | 0.00850084, 0.0089, 0.14 | 0.00898704, 0.0090, 0.14 | 0.00908209, 0.0091, 0.14 | 0.00919681, 0.0092, 0.141 |
++| ε_L: Groenwall → flow (harmonic ‖R‖) | 0.373 (0.687) | 0.398 → 0.0837 (0.154) | 0.403 → 0.0846 (0.156) | 0.409 → 0.0857 (0.158) |
++| Σx_Φ/u\*: K_f; polydisc box | 8605 (arc) | polydisc only: 33089 | 20456; 34922 | 19102; 35883 |
++| C_E (K_f) | e^{71.757} | e^{69.881} | e^{68.810} | e^{68.046} |
++| ln n₀, ln C₇ | 84.60, 62.709 | 81.50, 60.222 | 80.45, 59.155 | 79.70, 58.395 |
++
++Records: `b7_ift_cont_u0.00898704.json` (A), `b7_ift_cont_Kf_u0.00908209.json` (B),
++`b7_ift_cont_Kf_L79_u0.00919681.json` (C), with the `b5_flow_cont*`, `b5_jump_cont*`, `b5_labelflow_*`, `b7_adjoint_u*`,
++`b8m_*zb*` files of the same u\*. Of the 4.90 in ln n₀, ln C_E gives −4.45 (1/(2u\*)), −0.06 (u\*^{1−μ}), +0.80 (the
++flow sum, ×2.2); B7's (1 − ‖R‖), 0.31 → 0.84, and ‖ℓ̃‖(1 + ε) give −1.19. ε_L no longer limits u\*.
++
++**Status.** *Proved* (Theorem F′, by hand), *certified* (the numbers), conditional on Braaksma's theorem as in §16; the
++forcing constants R_Φ, R_C, T_F and Lemma 3's residual are those of B5(1), not recomputed. The new code has no second
++implementation. Its checks: the raw label matrix of the certified transport agrees with a double-precision flow to
++1.4×10⁻⁸ (inside the ball), ε_flow ≥ the numerical label variation (0.0600 against 0.0857 at 0.0091), and in the flow x
++≥ the actual |Z₁| (min 1.18), the forcing ≥ the true forcing (min 2.56), the Jacobian equals central differences to
++2×10⁻¹⁸, and the sampled |B| is below its sup (max ratio 0.986).
++
++### 17.2 Lemma L with the exact flow
++**Lemma L′ (certified).** Let u\* ≤ 0.0092 lie inside lemma S's domain and p ∈ K_f (half-width 1.2×10⁻⁹ about x̂,
++complex). In the coordinates of §2, ‖R̃(u\*)‖_∞ ≤ ε_flow = ‖H₁ − I‖ + ‖H₁‖ε₁ + ‖H₂s‖, and the slow components of ψ at
++u\* are at most `flow_pt`, `flow_psC` per unit ‖ã(0)‖. On B5(1)'s box ‖R̃‖ ≤ ε_L (§2), which B7 keeps for Cauchy's
++estimate (`epsL_deriv`).
++*Proof.* (1) §2 on (0, z₁], z₁ = 0.0005: ‖ã(z₁) − ã(0)‖ ≤ ε₁‖ã(0)‖, ε₁ = 0.01888, and φ = e^{1/(2z)}ψ has |φ_P| ≤
++1.2×10⁻⁹, |φ_C| ≤ 1.3×10⁻¹⁵ per unit |ã(0)|. (2) On [z₁, u\*] φ' = (A_sec − 1/(2z²))φ, the stiff term −1/2 per unit of U
++= 1/z on the P and C rows only; A_sec = A_N + Δ, A_N = dF₀ at the formal series Y_N (exact series arithmetic), Δ the
++tube of lemma S. On a panel T = X(h), X' = X(D + B), by Taylor coefficients: order m carries a ball of radius r/R_c^m (r
++= sup|Δ| on a disc of radius R_c, Cauchy), and m ≥ L the majorant 7M_c h(h/R_c)^L/(1 − h/R_c); K ≤ L = 100, R_c > h and
++the disc in |z| ≤ cover = r_p² sin(π/4 − κ) (where lemma S holds) are checked. (3) ã(u\*) = H₁ã(z₁) + H₂s₁, H₁ =
++u\*^{−Λ}V⁻¹T_ΦΦVz₁^Λ, H₂ = u\*^{−Λ}V⁻¹T_{Φ,(P,C)}. ∎
++The ± is an enclosure (ball radius ≤ 4.6×10⁻³ in the raw label). The double-precision label variation is 0.0565, 0.0600
++at 0.00850, 0.0091 and 0.0735, 0.1159, 0.1563, 0.1904 at 0.0115, 0.02, 0.03, 0.04 (`b5_label_numeric_far.json`, not
++bounds: Y± has no enclosure there). Over the polydisc box of 10⁻⁶ the balls blow up (ε = 5.6): T and z^{±Λ} both depend
++on p and ball arithmetic does not cancel it. So K_f carries the value and Groenwall the derivative.
++
++### 17.3 The crude ball by continuity (`b5_flow.py --cont --r1`)
++**Theorem F′ (proved; numbers certified).** γ′: the ray arg z = α = π/2 + κ from |z| = z₀ = 0.002 to |z| = r₁, then the
++spiral |z| = u\*e^{−cθ}, c = ln(u\*/r₁)/α, θ from α to 0; |z| does not decrease on γ′. Let n ≥ e^{L₀}, p ∈ K (K_f, or
++the box of radius 10⁻⁶ about X). Assume (a) lemma S on γ′ and its discs, in |z| ≤ cover; (b) B5(1)'s constants R_Φ, R_C,
++T_F, ℓ, J_max, vt_lip over |z| ≤ Z_B ≥ u\* (no super-solution, no Λ); (c) (H8)(i) on {|z| ≤ Z_B, 0 ≤ arg z ≤ α} (B8,
++Lemma D′, ρ_max = Z_B), and (H8)(ii) only through B5(1) at the edge z₀ (§16.2 (5)). Then n|W_j| ≤ x_j on γ′.
++*Proof.* Let s\* be the sup of s with |W_j| ≤ 2x_jm_j/n on γ′ up to s; s\* > 0 since W is analytic and the start data
++are below x. On [0, s\*] the (P, Φ, C) system is §16.2 (1) to (4) with second-order terms over the ball 2x ≤ XBALL =
++2×10⁷ (the record checks XBALL ≥ 20 max x_j/m_j; margins 449 to 853). The b-mode: W_ϑ(s) = K W_ϑ(s₀) + ∫K(dz/dt)Ξ dt,
++|K| = (ρ_t/ρ_s)^{(n+1)/2}. As ρ does not decrease and dρ/ds = sin φ|dz/ds|, sin φ = c/√(1 + c²), the integral is at most
++2T_F/((n+1)sin φ) + 2ε₀ vt_lip max|W|/m, and the start term decays: x_ϑ = x′_v + 2T_F/sin φ + … = 296 at c = 0.03,
++entering the C row as ½|C|x_ϑ. So |W_j| ≤ x_j < 2x_j at s\*, the end. ∎
++On an arc (c = 0) |K| = 1 and that integral is not small: §16 needed the crude ball for it. A steep path grows the fast
++mode where tan θ < c. Coarse sums at u\* = 0.00850084 (K_f; the arc gives 9616.3) for c = 0.0057, 0.0121, 0.0252,
++0.0501, 0.1, 0.2: 21819, 18030, 18892, 20376, 28694, 88530 (`b5_flow_cont_cscan_r*.json`). Continuity costs ×1.9 at best
++(+0.6 in ln n₀); the chains use c = 0.03. Tube ≤ 2.7×10⁻¹⁶ on the path, radB ≤ 3.6×10⁻⁷.
++
++### 17.4 Past lemma S: the first inequality, and what the stored discs give
++- **Lemma S's contraction** at r_p = 0.140, 0.141, 0.142, 0.143, 0.144: 0.9519, 0.9719, 0.9942, **1.0121**, 1.0332;
++  domain |z| ≤ 0.00914, 0.00928, 0.00941, 0.00954, 0.00967 (`b5_bounds_rp_scan.txt`). So u\* < 0.00941 at best; at
++  0.0115 and beyond there is no Y_N + η.
++- **(H8)(ii)** δ_Φ at Z_B = 0.0090, 0.0091, 0.0092, 0.0093: 155.3, 168.1, 187.5, **281.1** against δ_ref,Φ = 200. B8 and
++  Lemmas LC, J close at 0.0090 to 0.0092 (θ_LC = 0.8012, 0.8161, 0.8318; θ_J = 0.1909, 0.1940, 0.1972; B8 ratios ≤
++  0.990). LC and J read the outer solution on (1, x\*], x\*² = n u\*: they need Z_B ≥ u\* in full mode, and B8's arc
++  mode (|x| ≤ n^0.3) has neither that segment nor the matching path.
++- **Lemma 6b₁'s discs** (A_certify.md 12.3) cover |z| from 0.00382 to 0.0528, arg z from 0 to 3π/4; the arc |z| = 0.0115
++  is in row 7 (r = 16, n = 60). They are for the real box X only (start-box radius up to 1.8×10⁻⁵), in lemma D's
++  variables (P, V, C), as Taylor coefficients per disc: B(σ) can be formed from them, but there is no complex polydisc
++  for dR̃, dẼ and no formal-series tube. The gap is §§17.2 and 17.3 on discs, and lemma D over a complex box. Not
++  attempted.
++
++### 17.5 Chain C, controls, reported
++Every link of chain C exits 0; the commands are in the header of `b5_labelflow.py` (the flows take 5 min each). Lemma P
++uses `--xil=0.0959` (u\* = 0.0959²; B7 does not check it). **Controls** (exit codes; unmutated runs exit 0):
++`b5_labelflow.py --mutate=dropP|sign|cover|eps1` (P ← Φ term dropped; wrong sign of the exponent; discs past lemma S's
++domain; ε₁ = 0): 1, 1, 1, 1. `b5_flow.py --cont` at u\* = 0.00898704, pieces 0.5, 0.01:
++`--mutate=dropPF|dropCC|fastsign|noC|q10|droppanel|ball1` (ball1: XBALL = 1× the record's max x/m) all 1;
++`--ustar=0.0092` (a path leaving Z_B) 1. `b5_jump.py --cont` with the flow of another u\*: 1. `b7_ift.py --mutate=JD`: 0
++(its convention for "caught"). **Reported, not fixed:** §16's `b5_flow.py` adds the tube to A₀ as one ball for all σ,
++where the argument needs r/R_c^m at each order (done in `b5_labelflow.py`; the tube is 10⁻¹⁶ to 10⁻⁹); lemma S's domain
++is assumed symmetric under conjugation for discs crossing arg z = 0. Quoting e^{84.60} or e^{62.71}, not edited:
++README.md, PROOF.md, proof/C_selection.md, proof/B3_scope.md, notes/P7_scope.md, notes/PROOF_QUEUE.md, FINDINGS.md F859,
++check_numbers.py, data/float64_audit.csv.
+diff --git a/solver/proof/b5_flow.py b/solver/proof/b5_flow.py
+index 2847bc98..e7b4c325 100644
+--- a/solver/proof/b5_flow.py
++++ b/solver/proof/b5_flow.py
+@@ -167,7 +167,7 @@ class Path:
+             # the disc of radius rcf h about the panel end must stay inside |z| <= cover: |z| = u e^{-c theta} <= u e^{c (Rc - theta_e)}
+             L0 = float(la.log(arb(cover) / self.u).lower() / self.c) if cover is not None else 1e9
+             while th > 1e-12:
+-                rho = float(self.u) * math.exp(-float(self.c) * th)
++                rho = float(self.u * la.exp(-self.c * arb(th)))
+                 step = min(hth, 16.0 * rho / q)
+                 nxt = max(0.0, th - step, (rcf * th - L0) / (rcf + 1) + 1e-9)
+                 if nxt < 1e-9:
+@@ -496,7 +496,7 @@ def dominance(inn, recs, path, alpha):
+         sm = arb(abs(float(va) - float(vm)))
+         tau = inn.Ua - float(vm) if kind == "ray" else inn.T1 + float(alpha) - float(vm)
+         f = inn.ftrue(tau)
+-        dzs = 1 / (float(vm) * float(vm)) if kind == "ray" else float(path.u) * float(path.q) * math.exp(-float(path.c) * float(vm))
++        dzs = 1 / (float(vm) * float(vm)) if kind == "ray" else float(path.u) * float(path.q) * float(la.exp(-path.c * arb(float(vm))))
+         dens = Fd(arb(sm, 0))
+         for i in range(NY):
+             if f[i] * dzs > 1e-9:
+@@ -830,7 +830,7 @@ def load_inner(ustar, z0):
+             class SpiralInner(NF.Inner):
+                 """the double-precision reference on the continuity path: the ray to |z| = r1, then z = u* e^{(i - c)theta}"""
+                 def __init__(self, ustar, z0, r1):
+-                    self.c = math.log(ustar / r1) / NF.ALPHA
++                    self.c = float(la.log(arb(ustar / r1))) / NF.ALPHA
+                     self.r1 = r1
+                     self.u, self.z0 = ustar, z0
+                     self.Ua = 1 / z0
+@@ -846,7 +846,7 @@ def load_inner(ustar, z0):
+                         return 1 / (U * self.e), 1 / (U * U * self.e)
+                     s_ = tau - self.T1
+                     th = NF.ALPHA - s_
+-                    z = self.u * complex(math.cos(th), math.sin(th)) * math.exp(-self.c * th)
++                    z = self.u * complex(float(la.cos(arb(th))), float(la.sin(arb(th)))) * float(la.exp(arb(-self.c * th)))
+                     return z, (self.c - 1j) * z
+             _INN[key] = SpiralInner(float(ustar), float(z0), float(OPTS["r1"]))
+     return _INN[key]
+diff --git a/solver/proof/b5_label_numeric_far.json b/solver/proof/b5_label_numeric_far.json
+new file mode 100644
+index 00000000..5b455c4a
+--- /dev/null
++++ b/solver/proof/b5_label_numeric_far.json
+@@ -0,0 +1,19 @@
++{
++ "note": "double precision, not a bound: b5_label.numeric_label_variation from z0 = 1e-4",
++ "z": [
++  0.0085,
++  0.0091,
++  0.0115,
++  0.02,
++  0.03,
++  0.04
++ ],
++ "R": [
++  0.05648863674522553,
++  0.060019307950414935,
++  0.07348658305093186,
++  0.11591799313899231,
++  0.15631931029613463,
++  0.1903738454449967
++ ]
++}
+\ No newline at end of file
+diff --git a/solver/proof/b5_labelflow.py b/solver/proof/b5_labelflow.py
+index 37717091..248351be 100644
+--- a/solver/proof/b5_labelflow.py
++++ b/solver/proof/b5_labelflow.py
+@@ -24,6 +24,27 @@ V^-1 k (b5_label.py, Lemma L part 1).
+     --mutate=eps1     eps1 taken as 0 (the Groenwall start error dropped): the check of eps_flow against the numerical
+                       variation from z0 = z1 must fail
+     exit 0 when the certified bound passes the checks, 1 when a check fails.
++    python3 b5_labelflow.py --numeric_far=0.0085,0.0091,0.0115,0.02,0.03,0.04 --json=b5_label_numeric_far.json
++        the double-precision label variation (b5_label.numeric_label_variation, not a bound) at those z, written to the json
++
++The chain at u* = 0.00919681 (B_chain.md section 17; C there), from this directory; every link exits 0:
++    python3 b8m_scan.py 4 73.89 --d0=1e7 --rA=2e-6 --rW=2e-6 --kappa1=0.6494265 --log=b8m_scan_K4_d0_1e7_zb0.0092.json
++    python3 b8m_h8.py 4 73.89 --log=b8m_scan_K4_d0_1e7_zb0.0092.json --d0=1e7 --rA=2e-6 --rW=2e-6 > b8m_h8_K4_L73.89_d0_1e7_zb0.0092.json
++    python3 b5_bounds.py --kappa=0.3 --Z=0.0092 --rp=0.141 --kappa1=0.6494265 --n0exp=73.88999561125631 --box=2e-6,1e-6 --vtlip \
++        --json=b5_bounds_k0.3_Z0.0092_rp0.141.json
++    python3 b8m_lc.py 4 73.89 --rA=2e-6 --rW=2e-6 --zb=0.0092 --lip --log=b8m_lc_K4_zb0.0092.json --lipout=b8m_lc_lip_zb0.0092.json
++    python3 b8m_lcj.py --log=b8m_lc_K4_zb0.0092.json --L0=73.89 --zb=0.0092 --ustar=0.00919681 --json=b8m_lcj_zb0.0092_u0.00919681.json
++    python3 b5_labelflow.py --ustar=0.00919681 --z1=0.0005 --dU=6 --box=1.2e-9 --rp=0.141 --json=b5_labelflow_u0.00919681.json    # 2 min
++    python3 b7_adjoint.py adjoint --box=b7_box.json --xil=0.0959 --out=b7_adjoint_u0.00919681.json
++    python3 b5_flow.py --cont --rp=0.141 --L0=79 --r1=0.008695 --ustar=0.00919681 --dU=4 --node=0.1 --nodearc=0.002 --boxre=1.2e-9 \
++        --boxim=1.2e-9 --b5=b5_bounds_k0.3_Z0.0092_rp0.141.json --h8log=b8m_h8_K4_L73.89_d0_1e7_zb0.0092.json \
++        --b5p=b5_bounds_k0.3_Z0.0020936_L79_Kf_rp0.141.json --json=b5_flow_cont_Kf_L79_u0.00919681.json                            # 5 min
++    (the same with --boxre=1.01e-6 --boxim=1e-6, --b5p=..._L79_box_rp0.141.json, --json=b5_flow_cont_L79_u0.00919681.json)
++    python3 b5_jump.py --cont --b5=b5_bounds_k0.3_Z0.0092_rp0.141.json --label=b5_labelflow_u0.00919681.json --ustar=0.00919681 \
++        --h8log=b8m_h8_K4_L73.89_d0_1e7_zb0.0092.json --flow=b5_flow_cont_Kf_L79_u0.00919681.json --json=b5_jump_cont_Kf_L79_u0.00919681.json
++    (the same with the polydisc flow and --json=b5_jump_cont_L79_u0.00919681.json)
++    python3 b7_ift.py --rp=0.141 --adj=b7_adjoint_u0.00919681.json --label=b5_labelflow_u0.00919681.json \
++        --jump=b5_jump_cont_Kf_L79_u0.00919681.json --ce_deriv=b5_jump_cont_L79_u0.00919681.json --step=5 --json=b7_ift_cont_Kf_L79_u0.00919681.json
+ """
+ import json
+ import math
+@@ -238,7 +259,7 @@ def run(ustar="0.00850084", z1="0.0005", dU=6, ratio=0.6, Lser=100, rY="0.2", pp
+             raise RuntimeError("tube radius not small against the polydisc radius")
+         rho = sum(rads, arb(0)) / rYa / (1 - t_)
+         ratio_ = h / Rc
+-        tailr = ratio_ ** Lser / (1 - ratio_)
++        tailr = ratio_ ** int(Lser) / (1 - ratio_)
+         Mmax = max((Mc[i][j] for i in range(NY) for j in range(NY)), key=float)
+         rr_tube = Mmax * rho
+         tail_abs = Mmax * tailr
+@@ -390,6 +411,16 @@ def check(out):
+ 
+ 
+ def main():
++    if "numeric_far" in OPTS:                 # the double-precision label variation of b5_label.py at the given z (not a bound)
++        zs = [float(v) for v in OPTS["numeric_far"].split(",")]
++        res = LB.numeric_label_variation(zs)
++        for z in zs:
++            print(f"z = {z}: ||R~|| = {res[z]:.4f} (double precision, from z0 = 1e-4)")
++        if "json" in OPTS:
++            with open(os.path.join(HERE, OPTS["json"]) if not os.path.isabs(OPTS["json"]) else OPTS["json"], "w") as fh:
++                json.dump({"note": "double precision, not a bound: b5_label.numeric_label_variation from z0 = 1e-4", "z": zs,
++                           "R": [res[z] for z in zs]}, fh, indent=1)
++        return 0
+     ustar = OPTS.get("ustar", "0.00850084")
+     z1 = OPTS.get("z1", "0.0005")
+     try:
+diff --git a/solver/proof/b8m_h8_K4_L73.89_d0_1e7_zb0.0093.json b/solver/proof/b8m_h8_K4_L73.89_d0_1e7_zb0.0093.json
+new file mode 100644
+index 00000000..d4bd2c69
+--- /dev/null
++++ b/solver/proof/b8m_h8_K4_L73.89_d0_1e7_zb0.0093.json
+@@ -0,0 +1 @@
++{"K": 4, "L0": 73.89, "rA": "2e-6", "rW": "2e-6", "gamma": "0.3", "closes": true, "hyp": {"V": 253705172.96438527, "S": 535351864.434785, "b": 30039442.600346427, "c": 19137328.83016455}, "P_hyp": {"V": 249582091.52234447, "S": 387351045.6881298, "b": 25750725.09873111, "c": 18335528.89796167}, "delta": {"P": 8.225454770577391e-05, "Phi": 281.1087544978212, "C": 3.231263436380404, "th": 6.4631590173424875}, "delta_R": {"P": 7.204260242461764e-24, "Phi": 204.54036698839718, "C": 1.5554714794740412e-25, "th": 1.6737103823725263e-12}, "delta_T": {"P": 8.225454770577391e-05, "Phi": 76.56838750942403, "C": 3.231263436380404, "th": 6.463159017340814}, "delta_eta": {"P": 4.4183728661870356e-104, "Phi": 3.0287963293865917e-89, "C": 4.4183728661870356e-104, "th": 0.0}, "ok": false}
+diff --git a/solver/proof/b8m_scan_K4_d0_1e7_zb0.0093.json b/solver/proof/b8m_scan_K4_d0_1e7_zb0.0093.json
+new file mode 100644
+index 00000000..55d6bf1b
+--- /dev/null
++++ b/solver/proof/b8m_scan_K4_d0_1e7_zb0.0093.json
+@@ -0,0 +1 @@
++{"K": 4, "L0": 73.89, "outer": "full", "rho_max": 0.009300003363263394, "d0": "1e7", "kappa1": "0.6564855", "kernel": {"sstar": 0.17593704858564974, "HF": 14.211915174983698, "NF": 107.36752542075176, "KF": 1.887511721855494, "gF": 0.47509482153555765, "gN0": 0.9353982622765187, "gN1": 3.724190925503565e-15, "KN": 1.0000001057080015}, "iters": 101, "last_rel_changes": [1.1535526710319694e-05, 1.0581024546875543e-05, 9.705522057190047e-06], "b_fixed": {"V": 174390373.9695685, "S": 332807995.81021947, "b": 20711936.931542594, "c": 15870930.027326003}, "closes": 1.5, "down_steps": 4, "hyp": {"V": 253705172.96438527, "S": 535351864.434785, "b": 30039442.600346427, "c": 19137328.83016455}, "P_hyp": {"V": 249582091.52234447, "S": 526326723.8877951, "b": 29502057.772122562, "c": 18854348.124973916}, "ratio": {"V": 0.9837485322279196, "S": 0.9831416659835145, "b": 0.9821106924195168, "c": 0.9852131555191445}, "diag": {"loc_N0": 1318.3078873112654, "int_N0": 385435.7433356147, "gl_N0": 20.1215025242453, "gi_N0": 54.196442004496035, "loc_N1": 601910.4956020323, "int_N1": 11509469317.57289, "gl_N1": 511643.72670986044, "gi_N1": 3951559.4376857984, "loc_F": 33673095.20712074, "int_F": 1036958531.958662, "gl_F": 22394430.724410105, "gi_F": 284275461.5497711}, "time": 81.8}
+diff --git a/solver/proof/check_la_sites.py b/solver/proof/check_la_sites.py
+index d0a26baf..bc34cfd4 100644
+--- a/solver/proof/check_la_sites.py
++++ b/solver/proof/check_la_sites.py
+@@ -268,6 +268,12 @@ EXEMPT.update({
+         "numeric_label_variation",
+     ("b5_label.py", "<module>", "from scipy.linalg import eig"): "imports of the double-precision control numeric_label_variation",
+     ("b5_label.py", "<module>", "from scipy.linalg import expm"): "imports of the double-precision control numeric_label_variation",
++    ("b5_labelflow.py", "numeric_transport"): "the double-precision flow that check() compares the certified transport with: prints "
++        "its differences, feeds no stored output",
++    ("b5_labelflow.py", "rhs"): "right-hand side of the double-precision flow numeric_transport",
++    ("b5_labelflow.py", "check"): "the comparison of the certified label matrix with the double-precision flow: prints its verdict",
++    ("b5_labelflow.py", "<module>", "from scipy.integrate import solve_ivp"): "imports of the double-precision flow numeric_transport",
++    ("b5_labelflow.py", "<module>", "from scipy.linalg import expm"): "imports of the double-precision flow numeric_transport",
+ })
+ # stored certificate output from a script that no ENTRY runs
+ # .sin, .cos, .exp and .log of a ball in these scripts are routed through la.py (#1164); what is exempt is what la.py has no
+-- 
+2.53.0
+

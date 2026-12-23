@@ -1,0 +1,16 @@
+Groenwall on (0, 0.002]: eps1 = 0.00000, |phi_P| <= 5.692e-08, |phi_C| <= 9.439e-13 per unit |a0|  [1 s]
+panel 0/64  U = 494.60  h = 5.40  Rc/h = 2.00  int|A| = 2.71  K = 32  tube radius 1.2e-24  [1 s]
+panel 10/64  U = 434.60  h = 6.00  Rc/h = 2.00  int|A| = 3.01  K = 34  tube radius 6.3e-24  [5 s]
+panel 20/64  U = 374.60  h = 6.00  Rc/h = 2.00  int|A| = 3.02  K = 34  tube radius 4.0e-23  [9 s]
+panel 30/64  U = 314.60  h = 6.00  Rc/h = 2.00  int|A| = 3.02  K = 34  tube radius 3.6e-22  [13 s]
+panel 40/64  U = 254.60  h = 6.00  Rc/h = 2.00  int|A| = 3.03  K = 34  tube radius 5.4e-21  [17 s]
+panel 50/64  U = 194.60  h = 6.00  Rc/h = 2.00  int|A| = 3.05  K = 35  tube radius 1.8e-19  [21 s]
+panel 60/64  U = 134.60  h = 6.00  Rc/h = 2.00  int|A| = 3.10  K = 37  tube radius 2.8e-17  [25 s]
+flow 0.002 -> 0.00850084: 64 panels, max int|A| = 3.39, max K = 39, min Rc/h = 1.00, tube radius <= 1.0e-16, tail <= 2.7e-21
+||H1 - I|| = 0.04605, ||H1|| = 1.03832, eps1 = 0.00000, ||H2 s|| = 2.351e-04
+=> ||R~(u*)||_inf <= eps_flow = 0.04628; slow: ||V^-1 phi_P|| <= 2.1921e-06, ||phi_C|| <= 7.0547e-10  [26.4 s]
+Groenwall at u*: eps_L = 0.37299; harmonic ||R|| <= 0.08518 (B7 needs < 1)
+check (a): raw label matrix of the certified transport vs the double-precision flow from z1 (box centre): largest entry difference 6.98e-09, ball radius up to 9.95e-04, excess over the radius -7.48e-04: PASS (bar 1e-5)
+check (b): ||V|| ||V^-1|| eps_flow = 0.08518 >= numerical raw label variation from 1e-4 0.06587: PASS
+MUTATION eps1: a check must FAIL: NOT caught
+exit 3

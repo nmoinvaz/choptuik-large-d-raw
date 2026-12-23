@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/sprite/rv366t/solver/proof/b5_flow.py", line 1017, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/sprite/rv366t/solver/proof/b5_flow.py", line 985, in main
+    rec = run()
+  File "/home/sprite/rv366t/solver/proof/b5_flow.py", line 637, in run
+    XBALL = arb(json.load(open(OPTS["base"]))["bootstrap"]["max_x_over_m"])
+                               ~~~~^^^^^^^^
+KeyError: 'base'

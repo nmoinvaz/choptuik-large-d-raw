@@ -1,0 +1,288 @@
+From 9e121255b9b99c5f1c4d80bd09fd9ba97d05c022 Mon Sep 17 00:00:00 2001
+From: Nathan Moinvaziri <nathan@nathanm.com>
+Date: Wed, 23 Dec 2026 02:33:43 +0000
+Subject: [PATCH 9/9] proof: tidy section 17 and add the polydisc label record
+
+---
+ proof/B_chain.md                              |  17 +-
+ .../b5_labelflow_u0.00898704_polydisc.json    | 225 ++++++++++++++++++
+ 2 files changed, 234 insertions(+), 8 deletions(-)
+ create mode 100644 solver/proof/b5_labelflow_u0.00898704_polydisc.json
+
+diff --git a/proof/B_chain.md b/proof/B_chain.md
+index 00f23c6b..ffcefc92 100644
+--- a/proof/B_chain.md
++++ b/proof/B_chain.md
+@@ -1224,7 +1224,7 @@ flow sum, ×2.2); B7's (1 − ‖R‖), 0.31 → 0.84, and ‖ℓ̃‖(1 + ε) g
+ **Status.** *Proved* (Theorem F′, by hand), *certified* (the numbers), conditional on Braaksma's theorem as in §16; the
+ forcing constants R_Φ, R_C, T_F and Lemma 3's residual are those of B5(1), not recomputed. The new code has no second
+ implementation. Its checks: the raw label matrix of the certified transport agrees with a double-precision flow to
+-1.4×10⁻⁸ (inside the ball), ε_flow ≥ the numerical label variation (0.0600 against 0.0857 at 0.0091), and in the flow x
++1.4×10⁻⁸ (inside the ball), ε_flow ≥ the numerical label variation (0.0600 against 0.0846 at 0.0091), and in the flow x
+ ≥ the actual |Z₁| (min 1.18), the forcing ≥ the true forcing (min 2.56), the Jacobian equals central differences to
+ 2×10⁻¹⁸, and the sampled |B| is below its sup (max ratio 0.986).
+ 
+@@ -1240,10 +1240,11 @@ tube of lemma S. On a panel T = X(h), X' = X(D + B), by Taylor coefficients: ord
+ = sup|Δ| on a disc of radius R_c, Cauchy), and m ≥ L the majorant 7M_c h(h/R_c)^L/(1 − h/R_c); K ≤ L = 100, R_c > h and
+ the disc in |z| ≤ cover = r_p² sin(π/4 − κ) (where lemma S holds) are checked. (3) ã(u\*) = H₁ã(z₁) + H₂s₁, H₁ =
+ u\*^{−Λ}V⁻¹T_ΦΦVz₁^Λ, H₂ = u\*^{−Λ}V⁻¹T_{Φ,(P,C)}. ∎
+-The ± is an enclosure (ball radius ≤ 4.6×10⁻³ in the raw label). The double-precision label variation is 0.0565, 0.0600
+-at 0.00850, 0.0091 and 0.0735, 0.1159, 0.1563, 0.1904 at 0.0115, 0.02, 0.03, 0.04 (`b5_label_numeric_far.json`, not
+-bounds: Y± has no enclosure there). Over the polydisc box of 10⁻⁶ the balls blow up (ε = 5.6): T and z^{±Λ} both depend
+-on p and ball arithmetic does not cancel it. So K_f carries the value and Groenwall the derivative.
++The ± is an enclosure (ball radius ≤ 4.6×10⁻³ in the raw label). The double-precision label variation is 0.0565,
++0.0600 at 0.00850, 0.0091 and 0.0735, 0.1159, 0.1563, 0.1904 at 0.0115, 0.02, 0.03, 0.04 (`b5_label_numeric_far.json`,
++not bounds: Y± has no enclosure there). Over the polydisc box of 10⁻⁶ the balls blow up (ε = 5.6,
++`b5_labelflow_u0.00898704_polydisc.json`): T and z^{±Λ} both depend on p and ball arithmetic does not cancel it. So K_f
++carries the value and Groenwall the derivative.
+ 
+ ### 17.3 The crude ball by continuity (`b5_flow.py --cont --r1`)
+ **Theorem F′ (proved; numbers certified).** γ′: the ray arg z = α = π/2 + κ from |z| = z₀ = 0.002 to |z| = r₁, then the
+@@ -1254,9 +1255,9 @@ Lemma D′, ρ_max = Z_B), and (H8)(ii) only through B5(1) at the edge z₀ (§1
+ *Proof.* Let s\* be the sup of s with |W_j| ≤ 2x_jm_j/n on γ′ up to s; s\* > 0 since W is analytic and the start data
+ are below x. On [0, s\*] the (P, Φ, C) system is §16.2 (1) to (4) with second-order terms over the ball 2x ≤ XBALL =
+ 2×10⁷ (the record checks XBALL ≥ 20 max x_j/m_j; margins 449 to 853). The b-mode: W_ϑ(s) = K W_ϑ(s₀) + ∫K(dz/dt)Ξ dt,
+-|K| = (ρ_t/ρ_s)^{(n+1)/2}. As ρ does not decrease and dρ/ds = sin φ|dz/ds|, sin φ = c/√(1 + c²), the integral is at most
+-2T_F/((n+1)sin φ) + 2ε₀ vt_lip max|W|/m, and the start term decays: x_ϑ = x′_v + 2T_F/sin φ + … = 296 at c = 0.03,
+-entering the C row as ½|C|x_ϑ. So |W_j| ≤ x_j < 2x_j at s\*, the end. ∎
++where |K| = (ρ_t/ρ_s)^{(n+1)/2}. As ρ does not decrease and dρ/ds = sin φ|dz/ds|, sin φ = c/√(1 + c²), the integral is
++at most 2T_F/((n+1)sin φ) + 2ε₀ vt_lip max|W|/m, and the start term decays: x_ϑ = x′_v + 2T_F/sin φ + … = 296 at c =
++0.03, entering the C row as ½|C|x_ϑ. So |W_j| ≤ x_j < 2x_j at s\*, the end. ∎
+ On an arc (c = 0) |K| = 1 and that integral is not small: §16 needed the crude ball for it. A steep path grows the fast
+ mode where tan θ < c. Coarse sums at u\* = 0.00850084 (K_f; the arc gives 9616.3) for c = 0.0057, 0.0121, 0.0252,
+ 0.0501, 0.1, 0.2: 21819, 18030, 18892, 20376, 28694, 88530 (`b5_flow_cont_cscan_r*.json`). Continuity costs ×1.9 at best
+diff --git a/solver/proof/b5_labelflow_u0.00898704_polydisc.json b/solver/proof/b5_labelflow_u0.00898704_polydisc.json
+new file mode 100644
+index 00000000..124ecf17
+--- /dev/null
++++ b/solver/proof/b5_labelflow_u0.00898704_polydisc.json
+@@ -0,0 +1,225 @@
++{
++ "ZL": "0.00898704",
++ "Zf": "0.004489",
++ "ncell": 60,
++ "box": [
++  "2e-6",
++  "1e-6"
++ ],
++ "rp": "0.14",
++ "k": 12,
++ "lemmaS_ok": true,
++ "lemmaS_lip": 0.9519359916209661,
++ "flat_Lambda": 0.17935217331356795,
++ "flat_ok": true,
++ "delta": 4.069061981226696e-05,
++ "mu_lo": 1.731238002394125,
++ "mu_hi": 1.7312786930139372,
++ "lam": [
++  [
++   "[1.7313 +/- 6.20e-5]",
++   "[2.4918 +/- 7.40e-5]"
++  ],
++  [
++   "[1.7313 +/- 6.20e-5]",
++   "[-2.4918 +/- 7.40e-5]"
++  ]
++ ],
++ "V": [
++  [
++   [
++    "[-0.95892 +/- 5.34e-6]",
++    "[+/- 7.55e-7]"
++   ],
++   [
++    "[-0.283664 +/- 7.31e-7]",
++    "[+/- 2.24e-7]"
++   ]
++  ],
++  [
++   [
++    "[+/- 1.74e-5]",
++    "[-0.2837 +/- 5.66e-5]"
++   ],
++   [
++    "[+/- 5.14e-6]",
++    "[-0.95892 +/- 9.83e-6]"
++   ]
++  ]
++ ],
++ "Vinv_norm": 1.4809562833979726,
++ "V_norm": 1.2426138217560947,
++ "coef_sup": {
++  "gF": 21.337799191474915,
++  "gP": 16.219048008322716,
++  "gC": 42.611463617533445,
++  "kP": 2.5440389830619097,
++  "kC": 6.462537951767445
++ },
++ "int_g": 0.33504900290352624,
++ "epsL": 5.5652100764112165,
++ "table": [
++  [
++   0.000149784,
++   0.005621060980981796,
++   0.005636888786714609
++  ],
++  [
++   0.000898704,
++   0.03370786286465419,
++   0.0342824102883858
++  ],
++  [
++   0.001647624,
++   0.06176557406654304,
++   0.06371295359522441
++  ],
++  [
++   0.002396544,
++   0.08979392247540978,
++   0.09394882220942548
++  ],
++  [
++   0.003145464,
++   0.1177921444818824,
++   0.12501024747535747
++  ],
++  [
++   0.003894384,
++   0.14575939575566563,
++   0.15691779522901392
++  ],
++  [
++   0.004643304,
++   0.1736948124730937,
++   0.1896924311202579
++  ],
++  [
++   0.005392224,
++   0.2015975315426012,
++   0.22335554699812268
++  ],
++  [
++   0.006141144,
++   0.22946669963472113,
++   0.25792897703139134
++  ],
++  [
++   0.006890064,
++   0.2573014781660113,
++   0.29343501040048836
++  ],
++  [
++   0.007638984,
++   0.28510104660311963,
++   0.32989640284631333
++  ],
++  [
++   0.008387904,
++   0.31286460518608217,
++   0.36733638823835274
++  ],
++  [
++   0.00898704,
++   0.33504900290352624,
++   0.3980088900387532
++  ]
++ ],
++ "ok": false,
++ "time": 0.33102965354919434,
++ "flow": true,
++ "epsL_groenwall": 0.3980088900387532,
++ "epsL_deriv": 5.5652100764112165,
++ "flow_pt": 1.1487788056386459e-05,
++ "flow_psC": 3.040526551563965e-09,
++ "flow_z1": "0.0005",
++ "flow_record": {
++  "ustar": "0.00898704",
++  "z1": "0.0005",
++  "eps_flow": 5.5652100764112165,
++  "eps1": 0.018877689750595283,
++  "H1m_norm": 5.447517614811659,
++  "H1_norm": 6.226794298738241,
++  "H2s": 0.0001449706872013451,
++  "pt": 1.1487788056386459e-05,
++  "psC": 3.040526551563965e-09,
++  "sP": 1.2205614846047655e-09,
++  "sC": 1.2526290751141476e-15,
++  "eps_groenwall_at_ustar": 0.3980088900387532,
++  "panels": 631,
++  "Lser": 100,
++  "ratio": 0.6,
++  "minRc_over_h": 1.6666649999999998,
++  "dU": 3.0,
++  "box": "1.01e-6,1e-6",
++  "rY": "0.2",
++  "pp": 640,
++  "maxK": 34,
++  "max_int_A": 1.7591516368725857,
++  "max_tube": 6.863359057763645e-17,
++  "max_tail": 2.130114455807568e-21,
++  "cover": 0.009144587126288514,
++  "flint": "0.9.0",
++  "time_utc": "2026-12-23 01:53",
++  "mutate": null,
++  "sec": 241.1,
++  "raw_label_mid": [
++   [
++    [
++     1.0268306437070924,
++     0.025472554293867064
++    ],
++    [
++     -0.008171760971226462,
++     0.019757916313993425
++    ]
++   ],
++   [
++    [
++     -0.008171759331733197,
++     -0.019757914461647055
++    ],
++    [
++     1.0268306426806182,
++     -0.025472554251598205
++    ]
++   ]
++  ],
++  "raw_label_rad": [
++   [
++    3.5082027539610863,
++    3.5078159794211388
++   ],
++   [
++    3.5082682967185974,
++    3.508337829262018
++   ]
++  ],
++  "H1_mid": [
++   [
++    [
++     1.0268306431776146,
++     0.02505980140497177
++    ],
++    [
++     -0.019757916169946144,
++     0.0067764501520837074
++    ]
++   ],
++   [
++    [
++     -0.019757914605694333,
++     -0.006776451853520876
++    ],
++    [
++     1.026830643210096,
++     -0.025059801362702916
++    ]
++   ]
++  ],
++  "V_norm": 1.2426138217560947,
++  "Vinv_norm": 1.4809562833979726,
++  "R_harm": 10.24141539251672,
++  "box_holds_cauchy_polydisc": true
++ }
++}
+\ No newline at end of file
+-- 
+2.53.0
+
