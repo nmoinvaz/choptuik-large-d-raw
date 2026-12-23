@@ -1,0 +1,32 @@
+group        stops agree  only disjoint  largest ratio
+ray             21    21     0        0          1.005
+rows 0-10      406   405     0        1          1.562
+rows 11-21     186   174    12        0          6.757
+all            613   600    12        1          6.757
+jsonl lines (no controls): 613; stops in logs: 613; verdict or ratio differs from the jsonl in 1
+   arc3_2: mine miss 1.00001, jsonl agree 1.00001
+
+sample of 20 stops, all 51 components against the stored enclosure:
+log      stop      verdict  overlap  worst ratio  worst |dmid|/(r+r)
+row_02   arc2_21   agree     51/51         1.0000            3.37e-12
+row_19   arc19_13  only      51/51         2.1832            1.41e-12
+row_00   arc0_43   agree     51/51         1.0000            5.78e-11
+row_05   arc5_20   agree     51/51         1.0000            3.05e-12
+row_02   arc2_4    agree     51/51         1.0000            4.10e-13
+row_15   arc15_3   agree     51/51         1.0001            7.49e-13
+row_12   arc12_10  agree     51/51         1.0002            3.64e-12
+row_13   arc13_13  agree     51/51         1.0010            2.43e-12
+row_09   arc9_13   agree     51/51         1.0001            4.78e-12
+row_04   arc4_12   agree     51/51         1.0000            3.44e-10
+row_01   arc1_26   agree     51/51         1.0000            3.31e-12
+row_14   arc14_11  agree     51/51         1.0009            1.78e-12
+row_00   arc0_8    agree     51/51         1.0000            6.40e-12
+row_09   arc9_24   agree     51/51         1.0010            8.07e-12
+row_11   arc11_16  agree     51/51         1.0005            4.06e-12
+ray      ray3      agree     51/51         1.0049            1.47e-13
+row_12   arc12_6   agree     51/51         1.0001            3.65e-12
+row_05   arc5_31   agree     51/51         1.0001            3.34e-12
+row_04   arc4_32   agree     51/51         1.0000            6.29e-12
+row_21   arc21_6   agree     51/51         1.0025            4.86e-13
+
+COVERING RECOUNT [mutation stored]: expected [613, 601, 12], got [613, 600, 12], disjoint 1: FAIL

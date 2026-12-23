@@ -1,0 +1,41 @@
+group        stops agree  only disjoint  largest ratio
+ray             21    21     0        0          1.005
+rows 0-10      406   406     0        0          1.562
+rows 11-21     186   174    12        0          6.757
+all            613   601    12        0          6.757
+jsonl lines (no controls): 613; stops in logs: 613; verdict or ratio differs from the jsonl in 12
+   arc11_22: mine overlap_only 2.12764, jsonl overlap only 2.12764
+   arc12_19: mine overlap_only 2.59635, jsonl overlap only 2.59635
+   arc13_17: mine overlap_only 2.82189, jsonl overlap only 2.82189
+   arc14_15: mine overlap_only 3.44656, jsonl overlap only 3.44656
+   arc15_15: mine overlap_only 3.86472, jsonl overlap only 3.86472
+   arc16_16: mine overlap_only 5.11756, jsonl overlap only 5.11756
+   arc17_15: mine overlap_only 5.90073, jsonl overlap only 5.90073
+   arc19_13: mine overlap_only 2.18323, jsonl overlap only 2.18323
+   arc20_13: mine overlap_only 3.51321, jsonl overlap only 3.51321
+   arc20_14: mine overlap_only 4.97055, jsonl overlap only 4.97055
+
+sample of 20 stops, all 51 components against the stored enclosure:
+log      stop      verdict  overlap  worst ratio  worst |dmid|/(r+r)
+row_02   arc2_21   agree     51/51         1.0000              0.0000
+row_19   arc19_13  only      51/51         2.1832              0.0000
+row_00   arc0_43   agree     51/51         1.0000              0.0000
+row_05   arc5_20   agree     51/51         1.0000              0.0000
+row_02   arc2_4    agree     51/51         1.0000              0.0000
+row_15   arc15_3   agree     51/51         1.0001              0.0000
+row_12   arc12_10  agree     51/51         1.0002              0.0000
+row_13   arc13_13  agree     51/51         1.0010              0.0000
+row_09   arc9_13   agree     51/51         1.0001              0.0000
+row_04   arc4_12   agree     51/51         1.0000              0.0000
+row_01   arc1_26   agree     51/51         1.0000              0.0000
+row_14   arc14_11  agree     51/51         1.0009              0.0000
+row_00   arc0_8    agree     51/51         1.0000              0.0000
+row_09   arc9_24   agree     51/51         1.0010              0.0000
+row_11   arc11_16  agree     51/51         1.0005              0.0000
+ray      ray3      agree     51/51         1.0049              0.0000
+row_12   arc12_6   agree     51/51         1.0001              0.0000
+row_05   arc5_31   agree     51/51         1.0001              0.0000
+row_04   arc4_32   agree     51/51         1.0000              0.0000
+row_21   arc21_6   agree     51/51         1.0025              0.0000
+
+COVERING RECOUNT: expected [613, 601, 12], got [613, 601, 12], disjoint 0: FAIL
