@@ -1,0 +1,23 @@
+0 flow /home/sprite/venv/bin/python b5_flow.py --node=0.1 --nodearc=0.002 --b5p=/home/sprite/rv366o/b5p.json --flowcsv=data/n0_flow_u0.0085.csv --json=/home/sprite/rv366o/flow.json
+0 flow_coarse /home/sprite/venv/bin/python b5_flow.py --b5p=/home/sprite/rv366o/b5p_c.json --flowcsv=data/n0_flow_u0.0085.csv --json=/home/sprite/rv366o/flow_c.json
+0 flow81 /home/sprite/venv/bin/python b5_flow.py --L0=85 --ustar=0.0081 --b5=b5_bounds_k0.3_Z0.0085.json --h8log=b8m_h8_K4_L73.89_d0_1e7.log --flowcsv=data/n0_flow.csv --b5p=/home/sprite/rv366o/b5p81.json --json=/home/sprite/rv366o/flow81.json
+0 jump /home/sprite/venv/bin/python b5_jump.py --b5=b5_bounds_k0.3_Z0.0089.json --label=b5_label_u0.0085.json --ustar=0.00850084 --h8log=b8m_h8_K4_L73.89_d0_1e7_zb0.0089.json --flow=b5_flow_u0.0085.json --json=/home/sprite/rv366o/jump.json
+0 b7 /home/sprite/venv/bin/python b7_ift.py --adj=b7_adjoint_u0.0085.json --label=b5_label_u0.0085.json --jump=b5_jump_flow_u0.0085.json --ce_deriv=b5_jump_u0.0085.json --step=5 --json=/home/sprite/rv366o/b7.json
+0 jac /home/sprite/venv/bin/python b5_flow.py --jaconly
+1 oldradius /home/sprite/venv/bin/python b5_flow.py --mutate=oldradius
+1 dropCC /home/sprite/venv/bin/python b5_flow.py --mutate=dropCC
+1 dropPF /home/sprite/venv/bin/python b5_flow.py --mutate=dropPF
+1 rcf09 /home/sprite/venv/bin/python b5_flow.py --mutate=rcf09
+1 fastsign /home/sprite/venv/bin/python b5_flow.py --mutate=fastsign --flowcsv=data/n0_flow_u0.0085.csv
+1 noC /home/sprite/venv/bin/python b5_flow.py --mutate=noC --flowcsv=data/n0_flow_u0.0085.csv
+1 droppanel /home/sprite/venv/bin/python b5_flow.py --mutate=droppanel --flowcsv=data/n0_flow_u0.0085.csv
+1 q10 /home/sprite/venv/bin/python b5_flow.py --mutate=q10 --flowcsv=data/n0_flow_u0.0085.csv
+0 noeps /home/sprite/venv/bin/python b5_flow.py --mutate=noeps --base=b5_flow_u0.0085_coarse.json --flowcsv=data/n0_flow_u0.0085.csv
+0 second /home/sprite/venv/bin/python b5_flow_check.py --out=/home/sprite/rv366o/second.json
+1 second_noforce /home/sprite/venv/bin/python b5_flow_check.py --mutate=noforce --nohalf
+1 second_hole /home/sprite/venv/bin/python b5_flow_check.py --mutate=hole --nohalf
+1 second_dropP /home/sprite/venv/bin/python b5_flow_check.py --mutate=dropP --nohalf
+1 second_fastsign /home/sprite/venv/bin/python b5_flow_check.py --mutate=fastsign --nohalf
+0 lcj /home/sprite/venv/bin/python b8m_lcj.py --log=b8m_lc_K4_zb0.0089.json --L0=73.89 --zb=0.0089 --ustar=0.00850084
+1 lcj_ustar /home/sprite/venv/bin/python b8m_lcj.py --log=b8m_lc_K4_zb0.0089.json --L0=73.89 --zb=0.0089 --ustar=0.0090 --mutate=ustar
+0 label /home/sprite/venv/bin/python b5_label.py check --ZL=0.00850084

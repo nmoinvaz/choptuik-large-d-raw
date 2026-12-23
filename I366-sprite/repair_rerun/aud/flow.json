@@ -1,0 +1,45 @@
+{
+ "bar": {
+  "ok": 10.0,
+  "watch": 1.0
+ },
+ "dps": 50,
+ "sites": [
+  {
+   "func": "math.log",
+   "where": "b5_numeric.py:297",
+   "fn": "solver/proof/b5_numeric.py:<module>",
+   "calls": 1,
+   "audited": 1,
+   "max_err": 6.266662315889623e-17,
+   "max_err_result": 6.266662315889623e-17,
+   "max_cond": 0.08571739828624875,
+   "shapes": [],
+   "tol": null,
+   "err_last": 6.266662315889623e-17,
+   "cond_last": 0.08571739828624875,
+   "by_via": {
+    "main>run>actual_ratio>load_inner": {
+     "audited": 1,
+     "max_err": 6.266662315889623e-17,
+     "max_err_result": 6.266662315889623e-17,
+     "max_cond": 0.08571739828624875
+    }
+   },
+   "rows": [
+    {
+     "func": "math.log",
+     "where": "b5_numeric.py:297",
+     "via": "main>run>actual_ratio>load_inner",
+     "shape": [],
+     "cond": 0.08571739828624875,
+     "err": 6.266662315889623e-17,
+     "err_result": 6.266662315889623e-17
+    }
+   ],
+   "err_median": 6.266662315889623e-17,
+   "err_p90": 6.266662315889623e-17
+  }
+ ],
+ "skipped": []
+}
