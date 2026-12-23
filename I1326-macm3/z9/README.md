@@ -22,7 +22,8 @@ python-flint 0.9.0, FLINT 3.6.0. Every run is nice 19, one thread. A gamma run u
 - `report_numbers.txt`: the distances to the ten-solve limit and |delta_7 / delta_5| (`bin/report_numbers.py`).
 - `fdS.json`: S at M = 9 from differences of r1 at the M = 7 zero, and z* (`bin/fdS.py`). `fdS3.json`: the same
   from the differences at z*, which are tuned further; `fdS.json` differs from it by 2-6%.
-- `control/`: the coupling-flip control, stopped after its second iteration, where the harmonics had reached 13.
+- `control/`: the coupling-flip control. The harmonics reached 13 after its second iteration and no zero was found.
+  `flip_r10_c` resumed it; the third evaluation ran 67 minutes without finishing and was stopped.
 - `r09/`: a radius-0.09 `m7_wind.py` tune at the M = 7 zero, stopped before r1 converged.
 - `bin/`: the shell and Python helpers.
 

@@ -133,3 +133,8 @@ z4c's full step is 2.1e-9 and rho 0.09 agrees to 2e-9 (forecast below 1e-7 once 
 zero moved 2e-8 from the forecast's centre (within +-3e-8: hit). flip_r10_c resumes the coupling-flip control from its
 second iterate. Forecast: it does not reach a zero within 1e-3 of the M = 9 zero by 22:45; its full step in (A, w)
 stays above 1e-2 or its harmonics stay far from the true ones (order 1 or more).
+
+## 2026-12-23 22:54 UTC: flip_r10_c scored
+
+Hit as far as it went: no zero, harmonics at 12.8. The third evaluation ran 67 min without finishing (ray step 5e-6)
+and was stopped. The control never took a step in (A, w).
