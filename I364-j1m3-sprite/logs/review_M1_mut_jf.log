@@ -1,0 +1,10 @@
+G = J_F(0): eigenvalues 1.73126+2.49185j, 1.73126-2.49185j (record 1.7313 +- 2.4918i); |V| |V^-1| = 1.8402 (record 1.840)
+sups over the grid (record cells: gF 21.34, gP 16.22, gC 42.62, kP 2.544, kC 6.463): [1.5178749e+04 1.6158000e+01 4.1959000e+01 2.5390000e+00 6.4410000e+00]
+int g (mine, per point, grid 80) = 14.8697   record 0.3428   max pointwise g = 15194.91
+G1 mine (int |V^-1 d_Phi Delta_eps V| dt over [z1, u*], ln n = 79.55) = 4.629e-08   record 3.201e-03; integrand at z1 4.061e+06, at u* 2.035e-29; eps/z1^2 = 1.231e-07
+true Lipschitz of the blocks in the weights of W: all 14205.4, J_F alone 14205.4  (record L_J = 7.10e+06)
+G5 mine (true Lipschitz, W as bounded, int dt/t) = 1.98e-21; record's formula kV L_J x tau u* = 2.21e-08; without the u* (Cauchy's 1/z kept) 2.40e-06
+3(b) mine: int g over the gap 0.2564 (record 0.0257); x_Phi(u*) <= 1.238e+08 (record 9.847e7, cell sups and pad); growth e^(1/(2 s0) - 1/(2 u*)) = 84.7; actual Z1_Phi/u* (record text) 84.7
+r_tot: record 0.41346; my int g + record G1 + record G5 2878918.04897; my int g + record G1 + G5 with the 1/z kept 2878924.90047; my int g + my G1 + my G5 2869716.62898
+=> a number is ABOVE the record's, or r_tot >= 1
+exit 1

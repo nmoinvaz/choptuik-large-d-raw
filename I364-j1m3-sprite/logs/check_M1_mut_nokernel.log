@@ -1,0 +1,10 @@
+M = 1: G = J_F(0) eigenvalues [1.7313+2.4918j 1.7313-2.4918j], |V||V^-1| = 1.8402
+int g over (0, u*] = 0.3415 (record 0.3428, an enclosure over cells: mine must be below, within 1%)
+   bridge s0 -> u*: x_P = 9827.7, record 9839.7, ratio 0.9988
+   bridge s0 -> u*: x_F = 9.833e+07, record 9.8472e+07, ratio 0.9986
+   bridge s0 -> u*: x_C = 76.913, record 76.96, ratio 0.9994
+   B5(1) at Z = 0.0020936: Perron root 0.4087 (certified 0.4117); x {'P': np.float64(6.331), 'F': np.float64(5093.01), 'C': np.float64(10.208), 'v': np.float64(26.722)} (certified {'P': 7.475, 'F': 5702.5, 'C': 10.738, 'v': 27.297})
+   path bound at 0.0092 against the actual |Z1| (n0_inner.py): x_end {'P': 29471996621.4615, 'F': 42388627086264.016, 'C': 106280155.3524}, actual {'P': 0.3639, 'F': 84.7051, 'C': 3.4349}
+   E_vol = 29.009 (this code's first M = 1 run: 9.384)
+=> FAILED: E_vol 29.009 vs 9.384
+exit 1

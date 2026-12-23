@@ -1,0 +1,21 @@
+M = 3, u* = 0.00855, pad = 1e-09; forcing at Z = u*: {'R_phi': 67.188, 'R_C': 3.909, 'T_F': 5.001}
+   B5(1) anchor Z = 0.002: s0 = 0.00191, Perron root 0.831, x {'P': 46.41, 'F': 45410.0, 'C': 10.36, 'v': 27.9}
+   B5(1) anchor Z = 0.0024: s0 = 0.00229, Perron root 0.921, x {'P': 116.1, 'F': 95900.0, 'C': 10.71, 'v': 28.0}
+   B5(1) anchor Z = 0.0026: s0 = 0.00248, Perron root 0.964, x {'P': 272.0, 'F': 208500.0, 'C': 11.42, 'v': 28.05}
+   B5(1) anchor Z = 0.0027: s0 = 0.00258, Perron root 0.985, x {'P': 667.4, 'F': 493600.0, 'C': 13.18, 'v': 28.07}
+ln n = 50.0: does not close (no anchor works)
+ln n = 52.0: does not close (no anchor works)
+ln n = 54.0: does not close (no anchor works)
+ln n = 56.0: closes with 12 targets from the anchor Z = 0.0027 (s0 = 0.00258): 0.00273, 0.00292, 0.00311, 0.00334, 0.00361, 0.00396, 0.00439, 0.00487, 0.00547, 0.00624, 0.00714, 0.00815, then the bridge to u* = 0.00855
+ln n = 60.0: closes with 8 targets from the anchor Z = 0.0027 (s0 = 0.00258): 0.00281, 0.00309, 0.00341, 0.00381, 0.00433, 0.00499, 0.00588, 0.00711, then the bridge to u* = 0.00855
+ln n = 70.0: closes with 5 targets from the anchor Z = 0.0026 (s0 = 0.00248): 0.00285, 0.00330, 0.00398, 0.00500, 0.00666, then the bridge to u* = 0.00855
+ln n = 82.0: closes with 3 targets from the anchor Z = 0.0026 (s0 = 0.00248): 0.00303, 0.00392, 0.00551, then the bridge to u* = 0.00855
+ln n = 89.0: closes with 3 targets from the anchor Z = 0.0024 (s0 = 0.00229): 0.00288, 0.00388, 0.00588, then the bridge to u* = 0.00855
+ln n = 100.0: closes with 2 targets from the anchor Z = 0.0024 (s0 = 0.00229): 0.00308, 0.00463, then the bridge to u* = 0.00855
+ln n = 110.0: closes with 2 targets from the anchor Z = 0.0024 (s0 = 0.00229): 0.00329, 0.00571, then the bridge to u* = 0.00855
+ln n = 120.0: closes with 1 targets from the anchor Z = 0.0026 (s0 = 0.00248): 0.00395, then the bridge to u* = 0.00855
+ln n = 130.0: closes with 1 targets from the anchor Z = 0.0024 (s0 = 0.00229): 0.00376, then the bridge to u* = 0.00855
+ln n = 140.0: closes with 1 targets from the anchor Z = 0.0024 (s0 = 0.00229): 0.00409, then the bridge to u* = 0.00855
+ln n = 150.0: closes with 1 targets from the anchor Z = 0.002 (s0 = 0.00191): 0.00317, then the bridge to u* = 0.00855
+ln n = 160.0: closes with 1 targets from the anchor Z = 0.002 (s0 = 0.00191): 0.00342, then the bridge to u* = 0.00855
+exit 1

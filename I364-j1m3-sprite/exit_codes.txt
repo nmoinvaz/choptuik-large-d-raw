@@ -1,0 +1,46 @@
+$ nice -n 10 /home/sprite/venv/bin/python j1_review_M1.py
+exit 0 :: => my numbers are at or below the record's, r_tot < 1
+$ nice -n 10 /home/sprite/venv/bin/python j1_review_M1.py --mutate=jf
+exit 1 :: => a number is ABOVE the record's, or r_tot >= 1
+$ nice -n 10 /home/sprite/venv/bin/python j1_review_M1.py --mutate=eps
+exit 1 :: => a number is ABOVE the record's, or r_tot >= 1
+$ nice -n 10 /home/sprite/venv/bin/python j1_h2_M3.py check --M=1
+exit 0 :: => all checks pass
+$ nice -n 10 /home/sprite/venv/bin/python j1_h2_M3.py check --M=1 --mut=loopsign
+exit 1 :: => FAILED: B5 start, E_vol 0.223 vs 9.384
+$ nice -n 10 /home/sprite/venv/bin/python j1_h2_M3.py check --M=1 --mut=fastsign
+exit 1 :: => FAILED: E_vol 150.980 vs 9.384
+$ nice -n 10 /home/sprite/venv/bin/python j1_h2_M3.py check --M=1 --mut=nokernel
+exit 1 :: => FAILED: E_vol 29.009 vs 9.384
+$ nice -n 10 /home/sprite/venv/bin/python j1_h2_M3.py check --M=3
+exit 0 :: => all checks pass
+$ nice -n 10 /home/sprite/venv/bin/python j1_h2_M3.py check --M=3 --mut=c003
+exit 1 :: => FAILED: path leaves D (ratio 1.356)
+$ nice -n 10 /home/sprite/venv/bin/python j1_h2_M3.py path --M=3 --targets=0.0045,0.006,0.0072,0.0081,0.00855 --json=/home/sprite/rawwt364q/I364-j1m3-sprite/path_M3.json
+exit 0 ::    growth of the loops, homogeneous: E_vol = ln 1.539e+08 = 18.852; plain: rho(R) = 5025.5/length, kernel gain 123.93, E_plain = 84.555
+$ nice -n 10 /home/sprite/venv/bin/python j1_h2_M3.py flowcmp --M=3
+exit 0 ::    sum x_Phi = 1.496e+09  (n0_flow.py sup mode at M = 3, u* = 0.0081, z0 = 0.0005: x_sum 16340.3, true mode 4758.7)
+$ nice -n 10 /home/sprite/venv/bin/python j1_h2_M3.py g --M=1 --us=0.00919681 --cells=0.00919681 --json=/home/sprite/rawwt364q/I364-j1m3-sprite/g_M1.json
+exit 0 ::    upper sum over 60 cells of (0, 0.00919681]: int g = 0.341595, e^G - 1 = 0.4072
+$ nice -n 10 /home/sprite/venv/bin/python j1_h2_M3.py g --M=3 --us=0.0045,0.006,0.0072,0.0081,0.00437,0.00855 --cells=0.00437,0.00855 --json=/home/sprite/rawwt364q/I364-j1m3-sprite/g_M3.json
+exit 0 ::    upper sum over 60 cells of (0, 0.00855]: int g = 1.344518, e^G - 1 = 2.8363
+$ nice -n 10 /home/sprite/venv/bin/python j1_h2_M3.py table --M=3 --lo=0.0027 --hi=0.00855 --n=24 --json=/home/sprite/rawwt364q/I364-j1m3-sprite/table_M3.json
+exit 0 :: t = 0.00855: x_end {'P': 614900.0, 'F': 3627000000.0, 'C': 454.0, 'v': 71.84}, E_vol 18.85
+$ nice -n 10 /home/sprite/venv/bin/python j1_h2_M3.py bridge --M=3 --table=/home/sprite/rawwt364q/I364-j1m3-sprite/table_M3.json --pad=5e-8 --lnn=50,52,54,56,60,70,82,89,100,110,120,130,140,150,160 --json=/home/sprite/rawwt364q/I364-j1m3-sprite/bridge_M3_pad5e-8.json
+exit 1 :: ln n = 160.0: closes with 1 targets from the anchor Z = 0.002 (s0 = 0.00191): 0.00349, then the bridge to u* = 0.00855
+$ nice -n 10 /home/sprite/venv/bin/python j1_h2_M3.py bridge --M=3 --table=/home/sprite/rawwt364q/I364-j1m3-sprite/table_M3.json --pad=1e-9 --lnn=50,52,54,56,60,70,82,89,100,110,120,130,140,150,160 --json=/home/sprite/rawwt364q/I364-j1m3-sprite/bridge_M3_pad1e-9.json
+exit 1 :: ln n = 160.0: closes with 1 targets from the anchor Z = 0.002 (s0 = 0.00191): 0.00342, then the bridge to u* = 0.00855
+$ nice -n 10 /home/sprite/venv/bin/python j1_h2_M3.py bridge --M=3 --table=/home/sprite/rawwt364q/I364-j1m3-sprite/table_M3.json --pad=1e-12 --lnn=50,52,54,56,60,70,82,89,100,110,120,130,140,150,160 --json=/home/sprite/rawwt364q/I364-j1m3-sprite/bridge_M3_pad1e-12.json
+exit 1 :: ln n = 160.0: closes with 1 targets from the anchor Z = 0.002 (s0 = 0.00191): 0.00323, then the bridge to u* = 0.00855
+$ nice -n 10 /home/sprite/venv/bin/python j1_h2_M3.py bridge --M=3 --table=/home/sprite/rawwt364q/I364-j1m3-sprite/table_M3.json --pad=5e-8 --fscale=2.514 --lnn=52,60,82,89,100,110
+exit 0 :: ln n = 110.0: closes with 1 targets from the anchor Z = 0.0027 (s0 = 0.00258): 0.00398, then the bridge to u* = 0.00855
+$ nice -n 10 /home/sprite/venv/bin/python n0_inner.py --M=3 --ustar=0.0044,0.00438,0.0042 --out=/home/sprite/rawwt364q/I364-j1m3-sprite/inner_M3_u0.0044.json
+exit 0 :: u* = 0.0042 : x_Phi = max|Z1_Phi|/u* =      171.7 (mu -3, -1, +1, +3: 127, 170.3, 171.7, 129.3; sup on the path 259.4), label distortion r = 0.2747  [8282 steps, 86.6 s]
+$ nice -n 10 /home/sprite/venv/bin/python n0_levers.py levers --M=3 --terms --rscale=r --f1=1 --b8floor=64.97 --margin_cal --inner=/home/sprite/rawwt364q/I364-j1m3-sprite/inner_M3_u0.0044.json,/home/sprite/choptuik-large-d-raw/I364-sprite/inner_M3_u0.0081.json --inner1=/home/sprite/choptuik-large-d-raw/I364-sprite/inner_M1_withV.json --margin=/home/sprite/choptuik-large-d-raw/I364-sprite/margin/margin_M3.json --mbox=svd_1e-09 --margin1=/home/sprite/choptuik-large-d-raw/I364-sprite/margin/margin_M1.json --out=/home/sprite/rawwt364q/I364-j1m3-sprite/lev_r_f1.json
+exit 0 ::   finite D: D = 73: ln n = ln(D - 2) = 4.26   (README: double-double solves D 3.02-73 (numerical evidence))
+$ nice -n 10 /home/sprite/venv/bin/python n0_levers.py levers --M=3 --terms --rscale=r --f1=501.8 --b8floor=64.97 --margin_cal --inner=/home/sprite/rawwt364q/I364-j1m3-sprite/inner_M3_u0.0044.json,/home/sprite/choptuik-large-d-raw/I364-sprite/inner_M3_u0.0081.json --inner1=/home/sprite/choptuik-large-d-raw/I364-sprite/inner_M1_withV.json --margin=/home/sprite/choptuik-large-d-raw/I364-sprite/margin/margin_M3.json --mbox=svd_1e-09 --margin1=/home/sprite/choptuik-large-d-raw/I364-sprite/margin/margin_M1.json --out=/home/sprite/rawwt364q/I364-j1m3-sprite/lev_r_f501.json
+exit 0 ::   finite D: D = 73: ln n = ln(D - 2) = 4.26   (README: double-double solves D 3.02-73 (numerical evidence))
+$ nice -n 10 /home/sprite/venv/bin/python n0_levers.py levers --M=3 --terms --rscale=inv --f1=1 --b8floor=64.97 --margin_cal --inner=/home/sprite/rawwt364q/I364-j1m3-sprite/inner_M3_u0.0044.json,/home/sprite/choptuik-large-d-raw/I364-sprite/inner_M3_u0.0081.json --inner1=/home/sprite/choptuik-large-d-raw/I364-sprite/inner_M1_withV.json --margin=/home/sprite/choptuik-large-d-raw/I364-sprite/margin/margin_M3.json --mbox=svd_1e-09 --margin1=/home/sprite/choptuik-large-d-raw/I364-sprite/margin/margin_M1.json --out=/home/sprite/rawwt364q/I364-j1m3-sprite/lev_inv_f1.json
+exit 0 ::   finite D: D = 73: ln n = ln(D - 2) = 4.26   (README: double-double solves D 3.02-73 (numerical evidence))
+$ nice -n 10 /home/sprite/venv/bin/python n0_levers.py levers --M=3 --terms --rscale=inv --f1=501.8 --b8floor=64.97 --margin_cal --inner=/home/sprite/rawwt364q/I364-j1m3-sprite/inner_M3_u0.0044.json,/home/sprite/choptuik-large-d-raw/I364-sprite/inner_M3_u0.0081.json --inner1=/home/sprite/choptuik-large-d-raw/I364-sprite/inner_M1_withV.json --margin=/home/sprite/choptuik-large-d-raw/I364-sprite/margin/margin_M3.json --mbox=svd_1e-09 --margin1=/home/sprite/choptuik-large-d-raw/I364-sprite/margin/margin_M1.json --out=/home/sprite/rawwt364q/I364-j1m3-sprite/lev_inv_f501.json
+exit 0 ::   finite D: D = 73: ln n = ln(D - 2) = 4.26   (README: double-double solves D 3.02-73 (numerical evidence))
