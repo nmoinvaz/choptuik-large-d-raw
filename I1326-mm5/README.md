@@ -115,9 +115,13 @@ known_D1291/jump). `second.sh`, `verdict.py`, `variant_state.py`: copies of I132
 
   Releasing harmonic 13 would move Delta by about (its first step's dDelta, a Newton estimate, `walk_z1/D*/h13/rls.log`):
 
-| D | 1291 | 896 | 747 | 519 | 425.1 | 360 | 300 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| dDelta | -9.7e-10 | +1.5e-10 | +2.0e-10 | +3.5e-10 | +4.7e-10 | +5.8e-10 | +3.1e-9 |
+| D | 1291 | 896 | 747 | 519 | 425.1 | 360 | 300 | 250 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| dDelta | -9.7e-10 | +1.5e-10 | +2.0e-10 | +3.5e-10 | +4.7e-10 | +5.8e-10 | +3.1e-9 | +7.0e-10 |
+
+  With harmonics 15 to 21 free as well (`disc_z1/*_kf*`), the same estimate at D 519 is +3.495e-10 (13 alone: +3.489e-10).
+  At D 360 and 1291 it is -6.6e-10 and -5.6e-7, with Delta's gain 1e4 to 1e7 times larger. Those two are not trusted as
+  errors: no release has confirmed them.
 
   Z1 at D 300: Delta 1.45894685, harmonic 13 not released (first step 2.93e-6). Rows (`h_table.py D300/rls`):
 
@@ -127,6 +131,19 @@ known_D1291/jump). `second.sh`, `verdict.py`, `variant_state.py`: copies of I132
 | 7 | 2 | 1.4589468541668326611 | 6.5e-62 | 1.63e-36 (not taken) | -4.1e-38 | yes |
 | 9 | 1 | 1.4589468541614085633 | 9.5e-45 | 1.05e-19 (not taken) | -1.5e-21 | yes |
 | 11 | 1 | 1.4589468541653347257 | 5.2e-54 | 1.89e-19 (not taken) | -5.5e-22 | yes |
+
+
+  Z1 at D 250: Delta 1.47359116, released from the guess with no held solve, harmonic 13 not released (first step
+  1.00e-6). The next starts (`walk_z1/D222.2`, `D200`) had |F| of 4e-6 to 2e-5 (`diag/startF_old*`), and the settle of
+  harmonic 1 did not converge there. Rows (`h_table.py D250/rls`):
+
+| harmonic | steps taken | Delta | target max\|F\| | last step in the harmonic | its dDelta | released |
+| --- | --- | --- | --- | --- | --- | --- |
+| 3 | 2 | 1.4735911578047060757 | 7.1e-47 | 5.87e-30 (not taken) | +2.3e-30 | yes |
+| 5 | 2 | 1.4735911579304815404 | 1.2e-54 | 6.08e-34 (not taken) | -3.4e-35 | yes |
+| 7 | 2 | 1.4735911579306555661 | 1.3e-60 | 9.65e-36 (not taken) | +7.0e-37 | yes |
+| 9 | 1 | 1.4735911579202699275 | 1.5e-48 | 4.15e-19 (not taken) | -6.2e-21 | yes |
+| 11 | 1 | 1.4735911579194409472 | 5.8e-46 | 1.74e-20 (not taken) | -1.2e-22 | yes |
 
 - `z2_D1291/`, `z2low_D1291/`: held solves of Z2 from the seed and from the seed with Delta less 1.0e-3. None
   converged, and no Delta from them is a result; they are iterates. `jump/` (from the seed). `jump2/` (from jump's
