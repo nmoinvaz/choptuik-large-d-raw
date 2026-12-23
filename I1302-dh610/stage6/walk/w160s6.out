@@ -7,3 +7,20 @@
 06:21:22 secant start from D 3.00596875 (w158s6_D3.005969_M384.npz) and D 3.00603125 (w156s6_D3.006031_M384.npz): r 1
 06:21:41 state 0: |F| 1.28e-03 Delta 1.9947944239472508 (+5.49e-18); 781 tilted steps, margin 1.627e-03, min(c-x) -3.082e-03, <c-x> 0.0276, end rel 7.63e-05 (15 s)
 06:21:41 Newton call 1 of at most 8
+  newton 0: |F| 1.28e-03 |dz| 4.80e-01 lam 1 dDelta -1.67e-07 Delta 1.994794256866826 piv 2.8e-05..9.2e+01  t 5165.6s
+07:47:58 state 1: |F| 1.93e-03 Delta 1.9947942568668260 (-6.09e-17); 781 tilted steps, margin 1.627e-03, min(c-x) -3.082e-03, <c-x> 0.0276, end rel 1.00e-08 (11 s)
+07:47:58 |F| 1.28e-03 -> 1.93e-03: a cut of 0.665 with max|dz| 4.80e-01 above 1e-12 is not a floor (Newton's quadratic regime); the run goes on
+07:47:58 Newton call 2 of at most 8
+  newton 0: |F| 1.93e-03 |dz| 5.92e-03 lam 1 dDelta +1.89e-07 Delta 1.994794446172986 piv 2.8e-05..7.7e+01  t 5171.8s
+09:14:22 state 2: |F| 6.22e-09 Delta 1.9947944461729861 (+4.08e-17); 781 tilted steps, margin 1.627e-03, min(c-x) -3.082e-03, <c-x> 0.0276, end rel 5.30e-13 (12 s)
+09:14:42     chord 0: max|F| 6.22e-09 -> 7.79e-13 taken
+09:14:53     chord 1: max|F| 7.79e-13 -> 2.82e-16 taken
+09:15:03     chord 2: max|F| 2.82e-16 -> 2.91e-19 taken
+09:15:14     chord 3: max|F| 2.91e-19 -> 1.58e-22 taken
+09:15:24     chord 4: max|F| 1.58e-22 -> 1.28e-25 taken
+09:15:35     chord 5: max|F| 1.28e-25 -> 1.60e-27 taken
+09:15:35 chord steps after call 2: 6 taken, 0 rejected
+09:15:50 state 3: |F| 1.60e-27 Delta 1.9947944461656668 (+6.04e-17); 781 tilted steps, margin 1.627e-03, min(c-x) -3.082e-03, <c-x> 0.0276, end rel 1.94e-31 (15 s)
+09:15:50 |F| 1.60e-27 < 1e-26: no Newton call
+09:15:57 the converged state's own plan: 614 tilted steps, 781 used
+09:15:57 w160s6_D3.005906_M384: tol, converged True, Delta 1.9947944461656668728746591426166866187922433332712, |F| 1.60e-27, 3 steps, 10474 s
