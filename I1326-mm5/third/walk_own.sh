@@ -1,6 +1,6 @@
 #!/bin/bash
 # #1326: raw I1326-win2's walk.sh for a new solution, from its state at D 1291, with form_s.py --own 1 and walk3.sh's release
-# settings (9, 11 and 13 solved in quad-double). At a D written with an r (896r), or where the full system's first-order step at
+# settings, every release with --jac qq; a held solve whose Delta gain passes 1e16 goes on with --jac qq. At a D written with an r (896r), or where the full system's first-order step at
 # the held solution moves Delta by more than 1e-7, harmonics 5-13 are released. At D 250 and below harmonic 3 is released in its
 # own step, from the start itself (h3first.sh). A point that fails is tried once more from half the step in 1/(D - 2).
 #     walk_own.sh WHICH IN.json THREADS CAP_HOURS D[r] [D[r] ...]        in OUT/walk_<WHICH>/D<D>/; env HP, PY
@@ -18,7 +18,7 @@ say() { echo "$* $(date -u '+%m-%d %H:%M:%S')" >> $O/run.log; }
 say "start walk $W inputs $(basename $IN) threads $T cap $CAP h commit $C points $*"
 rel() { # state folder harmonics extra...
   local S0=$1 P=$2 HS=$3 h; shift 3
-  timeout $(left) $PY -u form_s.py release_ls $S0 $P --harm $HS --kmax 13 --jac qd --jac_by 9:qq,11:qq,13:qq --res od --tol 1e-30 \
+  timeout $(left) $PY -u form_s.py release_ls $S0 $P --harm $HS --kmax 13 --jac qq --res od --tol 1e-30 \
     --tol_h 1e-24 --ddelta 1e-14 --it_in 20 --own 1 --threads $T --outer 8 --inner_chord 0 --commit $C "$@" > $P/rls.log 2>&1
   for h in ${HS//,/ }; do grep -qE "^  h$h outer .*: released" $P/rls.log || { say "D $D: harmonic $h is not released"; return 1; }; done
 }
@@ -33,9 +33,16 @@ point() {
   else
     timeout $(left) $PY -u form_s.py jump $P --D $D --states_s $P/guess.npz --deg 0 --held 1 --mob 8 --ks $KS --kc 220 --delta fit \
       --tol 1e-26 --it_max 20 --own 1 --threads $T --disc 0 --ham 0 --commit $C > $P/jump.log 2>&1
+    X=$P/jump_s_D$DF.npz
+    if $PY -c "import json, sys; sys.exit(0 if max(r.get('gain', 0) for r in map(json.loads, open('$P/jump_s.jsonl'))) > 1e16 else 1)"; then
+      cp $X $P/dd_state.npz; mv $P/jump.log $P/jump_dd.log
+      say "D $D: held gain over 1e16, goes on with --jac qq"
+      timeout $(left) $PY -u form_s.py jump $P/qq --D $D --states_s $P/dd_state.npz --deg 0 --held 1 --mob 8 --ks $KS --kc 220 --delta fit \
+        --tol 1e-26 --it_max 20 --own 1 --jac qq --res od --threads $T --disc 0 --ham 0 --commit $C > $P/jump.log 2>&1
+      X=$P/qq/jump_s_D$DF.npz
+    fi
     grep -q "^  converged" $P/jump.log || { say "D $D: the held solve did not converge"; return 1; }
     say "D $D held $(grep '^  converged' $P/jump.log | grep -oE 'Delta [0-9.]+')"
-    X=$P/jump_s_D$DF.npz
     if [ "$1" = "$D" ] && $PY $HERE/walk_line.py $HP small $X; then
       $PY $HERE/walk_line.py $HP $W $X >> $O/run.log 2>&1
       ST=$ST,$X; LAST=$D; say "D $D: solved with harmonics 5-13 held"; return 0

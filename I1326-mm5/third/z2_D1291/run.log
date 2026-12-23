@@ -4,3 +4,9 @@ jump ks gate 1954 (rc 0) 12-23 11:08:12
 held solve goes on from its saved state, --it_max 30, threads 4 commit 0014a466 12-23 11:08:12
 jump2 rc 1 12-23 11:20:19
 retry: the same held solve from the same seed with --jac qq --res od (the dd Jacobian may not resolve Delta's weak direction, gain 1e20..1e24), threads 4 commit 0014a466 12-23 11:31:22
+jump_qq stopped at it 2: cmd_jump does not pass --own on the --res od path; again as jump_qq2 with --jac qq --it_hi 12 (dd then qd residual, --own passed) 12-23 11:38:04
+jump_qq2 stopped by hand at it 0: t5 has own passed on every path from 1d21d341 12-23 11:38:48
+jump_qq3: seed, --jac qq --res od --own 1 --it_max 12, threads 4 commit bb34be16 12-23 11:38:48
+jump_qq3 stopped by hand (t5: same steps as the dd J, precision is not the cause) 12-23 11:51:03
+jump_qq had ended by itself, rc 1, NOT converged, 12-23 11:51:13
+h3first: release_ls from the seed, --harm 3,...,13 --settle 1, threads 4 cap 2 h commit 0539ec4e 12-23 11:51:24
