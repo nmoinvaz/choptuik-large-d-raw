@@ -27,3 +27,22 @@ t5: harmonic 15 moves Delta by less than 3e-13, 17 by less than 5e-14.
 Mine: 15 by 1e-14 to 5e-14 (2.3e-14 at D = 1,291), 17 by less than 5e-15, 19 by less than 1e-17, the 48 samples alone by
 less than 1e-17. So the 8.7e-12 is the extrapolation, not the harmonics. Time: 6 to 10 h; memory under 4 GB.
 Score at 12-23 07:53 UTC: A held. 93 min; real rate 1.99973437 (double-double), inside 1.99973 +- 0.0001; the three signs above are all +1, as at 2.3.
+Pilot at 08:07 UTC (B_tail/pilot.log): residual 20 s, qq Jacobian 788 s, peak private 13.05 GB (my 4 GB missed). Release forecast: 6 h to h17, up to 9 h with h19.
+Score at 12-23 13:19 UTC (B_tail/tail_summary.txt): all held for what ran. 48 samples alone +6.7e-19; 15 +2.45e-14 (both
+limits); 17 -1.10e-15 (both limits); 19 stopped on t5's order, so its limit is not tested. 5.2 h to h17 (mine 6 h).
+
+## 6. Part C: harmonics above 13 at D 300 to 896 (12-23 13:22 UTC)
+t5: at D 360 harmonic 15 moves Delta by 1e-12 to 8e-11, and 17 by less than 15.
+Mine:
+
+| D | h15 change | h17 change | time, h |
+|---|---|---|---|
+| 360 | 2e-12 to 2e-11 | 2e-13 to 5e-12 | 1.1 |
+| 519 | 3e-13 to 5e-12 | below 1e-12 | 1.6 |
+| 300 | 5e-13 to 5e-12 | below 2e-12 | 1.6 |
+| 747 | below 1e-13 | below 1e-14 | 2.2 |
+| 896 | below 1e-13 | below 1e-14 | 2.5 |
+
+48 samples alone: below 1e-14 at every D. 19 will be needed (17 above 1e-14) at D 360, 300 and 519, about 0.6 h each.
+The moved start returns to the same Delta within 1e-20 (1.1 h). Total 12 h with the 19s, under the 14 h cap; memory
+under 13 GB. Times from D 2,000's (qq Jacobian 721 s at M 48) scaled by win2's M 32 Jacobian times (38 to 57 s).
