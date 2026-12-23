@@ -100,3 +100,29 @@ zero. radius.py --mutate=radius was a mutation that could not fail (both points 
 of feeding it the z7 record.
 The quadratic predictor's first record had H 6.1e-11 (hit, below 1e-8) but r1 is not tuned after two records.
 Forecast: zs3 or zs4 gives r1 tuned, |r1| about 1e-31 to 1e-30; its step from S is below 1e-5.
+
+## 2026-12-23 19:52 UTC: zs3 to zs5 scored, before jac9_zs6, z2, zs_r09_4 and z2_r09
+
+zs3 and zs4 were not tuned (missed); zs5 has |r1| 6.2e-31 at rho 0.10 (forecast 1e-31 to 1e-30: hit). Evaluations
+fell from 1430-1600 s to 1030 s once the gamma run ended (between 19:35 and 19:52 UTC), so now 4 processes.
+Forecast: zs6 reproduces zs5's r1 to 1%. z2 = (3.668613159, 1.098992958), the Newton point from zs5: its r1 is below
+1e-33 once tuned, so its full step is below 1e-7 in A. The zero is A = 3.668613 +- 3e-6, w/w_inf = 1.098993 +- 1e-6.
+
+## 2026-12-23 20:09 UTC: zs6 and z2 scored, before jac9_zs7 and z3
+
+zs6 did not reproduce zs5's r1 (missed): zs5 was not tuned (gmax 5e-14), zs6 is (2e-25). The forecast zero from zs5
+(3.668613, 1.098993) is withdrawn. zs6 and zs_r09_4 give the same Newton point to 2e-7 in A and 2.5e-6 in w.
+Forecast: zs7 reproduces zs6's r1 to 1%. The zero is A = 3.668608 +- 2e-6, w/w_inf = 1.098976 +- 3e-6.
+
+## 2026-12-23 20:33 UTC: zs7 scored, before jac9_z3b, fd3_A, fd3_w
+
+zs7 reproduces zs6's r1 to all 10 digits (hit). r1 at z* is (-1.094084592e-30, 7.932013836e-31). One Newton step with
+fdS gives z3 = (3.6686076077, 1.0989763663). Differences of r1 at z* with h = 1e-8 start nearly tuned. Forecast: the
+S from them agrees with fdS.json to 3% in every entry, and the zero it gives from z* is within 1e-6 of z3.
+
+## 2026-12-23 21:02 UTC: the differences at z* scored, before jac9_z4, z4_r09, z3d
+
+The tuned differences at z* (fd3_A2, fd3_w2) give S 1.4-2.7% from S7, and 0.1% from zs6's own S. They differ from
+fdS.json by 2-6%, so that forecast (3%) missed, and fdS.json was the less accurate one. The zero from z* is 8e-7 from
+z3 (forecast 1e-6: hit). Forecast: the zero at rho 0.10 is A = 3.66860704 +- 3e-8, w/w_inf = 1.09897683 +- 3e-8. The
+full step at z4 is below 1e-7 once tuned and may be just above 1e-8. rho 0.09 gives the same zero within 1e-7.
