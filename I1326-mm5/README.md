@@ -86,6 +86,18 @@ known_D1291/jump). `second.sh`, `verdict.py`, `variant_state.py`: copies of I132
 | 9 | 1 | 1.4279651808922581822 | 9.2e-47 | 5.78e-16 (not taken) | +1.7e-17 | yes |
 | 11 | 1 | 1.4279651853111962547 | 4.2e-47 | 1.77e-13 (not taken) | -7.1e-16 | yes |
 
+  Z1 at D 425.1: Delta 1.43735300, harmonic 13 not released (first step 2.42e-7). The walk added this point when D 360
+  did not release harmonic 9 (stopped at a 2x cut of the target after a first h9 step of 7.63e-8; at D 425.1 that step
+  is 1.45e-8). `disc_z1/`: held solves of released states that take no step, for the kc+20, ks+200 and halved-step
+  lines; `D519_ks160` is their control (ks+200 2.8e-17 against 9.7e-63 at ks 796). Rows (`h_table.py D425.1/rls`):
+
+| harmonic | steps taken | Delta | target max\|F\| | last step in the harmonic | its dDelta | released |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5 | 2 | 1.4373530077156999704 | 5.6e-57 | 1.40e-35 (not taken) | +1.9e-36 | yes |
+| 7 | 2 | 1.4373530078091475979 | 2.1e-59 | 1.72e-33 (not taken) | -8.5e-35 | yes |
+| 9 | 1 | 1.4373530075323513725 | 8.4e-47 | 3.35e-16 (not taken) | +6.6e-18 | yes |
+| 11 | 1 | 1.4373530033223697523 | 1.0e-45 | 1.65e-13 (not taken) | -8.5e-16 | yes |
+
 - `z2_D1291/`, `z2low_D1291/`: held solves of Z2 from the seed and from the seed with Delta less 1.0e-3. None
   converged, and no Delta from them is a result; they are iterates. `jump/` (from the seed). `jump2/` (from jump's
   state, which `jump` rounded to float64; fixed in ab3f0071f). `jump_qq/` (`--jac qq --res od`; at 0014a466 `--own`
