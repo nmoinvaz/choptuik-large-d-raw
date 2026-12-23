@@ -60,4 +60,11 @@ Hit: r1 = (4.4509e-29, -5.9695e-29), 0.5% from jac9's; 24 min. |delta_7| = 2.951
 
 The first chord step from the M = 7 zero is (+1.31e-4, +1.264e-3) to w/w_inf = 1.098981, A = 3.668674 (forecast within
 30% of (-1e-4, +1.3e-3): w hit, A missed, wrong sign). Forecast for the zero: w/w_inf = 1.09898 +- 2e-5, so 1.4e-4
-past the D = infinity value 1.0988427 (hit of t5's 3e-4 bound; a miss of t5's 1e-4 forecast); A = 3.66867 +- 3e-5.
+past the D = infinity value 1.0988427. Against t5's forecast: w/w_inf inside 1.0989 +- 1e-4; A = 3.66867 +- 3e-5, outside
+3.6685 +- 1e-4.
+
+## 2026-12-23 15:28 UTC: before jac9_z7c40 and jac9_z1b (num_tol 1e-40)
+
+jac9_z7c gives S9 = [[2.636e-26, -3.574e-26], [-7.175e-27, 4.844e-26]], within 7% of S7, but r1 moved 4% from
+jac9_z7b. Forecast: the noise is integration error, so at 1e-40 r1 at the z7c state differs from jac9_z7c's by 1-10%;
+run time 30-50 min each with the gamma run beside them.
