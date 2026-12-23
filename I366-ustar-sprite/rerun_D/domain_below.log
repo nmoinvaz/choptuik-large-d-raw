@@ -1,0 +1,7 @@
+R+ = 0.019321  U0 = 73.196  alpha = 1.870796  c = 0.024297
+real segment (0, u*]: R+/sqrt2 - u* = 4.369e-03  ok
+ray arg z = alpha, |z| <= r1: R+ sin(alpha + pi/4) - r1 = 1.344e-04 (relative 0.015)  ok
+spiral: f(0) = 0.3854, f(alpha) = 0.0150 (f concave, so f >= min > 0)  ok
+definition on 4000 theta-cells, theta in [-0.050, alpha] (spiral): min(Re w - Im w) = 1.107e+00; Im w <= 0 needs theta >= 0 (theta range is a subset of [0, pi]: False)  FAIL
+definition on 2000 cells of the ray: min margin = 1.095e+00  ok
+path in D: False

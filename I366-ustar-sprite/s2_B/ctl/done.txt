@@ -1,0 +1,8 @@
+j1 split mutate=xgap exit 1:   ln n   67.00: G_L 0.446387 G1 3.346e-02 G5 1.432e+24 d 2.40e-08 r_tot inf  FAILS
+j1 split mutate=xb5 exit 1:   ln n   67.00: G_L 0.446387 G1 3.346e-02 G5 1.566e+07 d 2.40e-08 r_tot inf  FAILS
+h8 --dref=1,100,10,20 at L0 67 exit 1:   series th: per harmonic {-2: 3.2315795089884416, 0: 6.463159018165581, 2: 3.2315795089884416}; lea
+label --mutate=dropP exit 1 eps_flow = 0.14541 (record 0.08568; within 20 %: False)
+label --mutate=sign exit 0 eps_flow = inf (record 0.08568; within 20 %: True)
+flow --mutate=dropP exit 1 x_Phi sum = 32208.2 (record 17404.7; review's true flow 856.2; bar [856, 34809]: False)
+flow --mutate=sign exit 1 x_Phi sum = 354312550671772435882879024466936635480678877751995793408.0 (record 17404.7; review's true flow 856.2; bar [856, 34809]: False)
+label --mutate=sign exit 1 eps_flow = inf (record 0.08568; within 20 %: False)

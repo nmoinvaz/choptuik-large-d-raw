@@ -1,0 +1,16 @@
+B5(1) certificate: kappa = 0.3, Z = 0.010020000000000001, ln n0 = 62.8051; matching radius Z cos(kappa) = 0.010020 >= u* = 0.01: True
+(H8) data certified by B8: delta = (P 8.23e-05, Phi 187.449, C 3.23126, vt 6.46316) <= delta_ref {'P': 1.0, 'F': 200.0, 'C': 10.0, 'v': 20.0}: True
+superposition check (delta_ref vs the directly certified x): worst relative difference 0.00e+00 (< 0.02): PASS
+B5(1) bound for these data: x_Phi = (4981.45, 2876.26) (mu = -1, +1)
+lemma L at u*: eps_L = 0.08401, ||V^-1||_inf = 1.48096, max Re lambda = 1.731279
+B5(2): V^-1 L(Psi_out) = (I + R~) V^-1 k + E~, ||R~|| <= 0.08401, |E~| <= C_E/n with C_E = 1.750331e+27 = e^62.7296
+   e^(1/(2u*)) = e^50.0000; u*^(1 - mu_hi) = 29.011
+   derivatives (Cauchy, real p within 1e-6 of x^): |d E~| <= C_E/(n 1e-6) = e^76.5451/n, ||d R~|| <= 8.401e+04
+   ln n =  73.89: |E~| <= 1.423e-05
+   ln n =  80.00: |E~| <= 3.159e-08
+   ln n =  85.00: |E~| <= 2.129e-10
+   ln n =  90.00: |E~| <= 1.434e-12
+   ln n =  95.00: |E~| <= 9.664e-15
+   ln n = 100.00: |E~| <= 6.511e-17
+   ln n = 105.00: |E~| <= 4.387e-19
+all checks: PASS

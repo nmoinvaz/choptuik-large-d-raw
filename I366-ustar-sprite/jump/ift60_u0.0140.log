@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/sprite/w366x/solver/proof/b1_ustar_table.py", line 368, in <module>
+    sys.exit(cmd_b7())
+             ~~~~~~^^
+  File "/home/sprite/w366x/solver/proof/b1_ustar_table.py", line 248, in cmd_b7
+    return ns["main"]()
+           ~~~~~~~~~~^^
+  File "/home/sprite/w366x/solver/proof/b7_ift.py", line 162, in main
+    jump = json.load(open(os.path.join(HERE, OPTS.get("jump", "b5_jump_d0_1e6.json"))))
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/sprite/out366x/jump/jump_Kf_u0.0140.json'

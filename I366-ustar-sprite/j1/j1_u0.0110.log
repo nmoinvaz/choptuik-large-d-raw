@@ -1,0 +1,16 @@
+  cross-check, actual eps Z1 at u* = 0.0092 (n0_inner.py): P 0.4387, F 103.4, C 3.47; the bound is above it: True
+H2 gap [0.0085025, 0.01100000], ln n = 79, pad = 1.0e-12
+  Jacobian sups over the gap with pad: gF 21.4369 gP 15.7468 gC 40.3274 kP 2.4217 kC 5.6291  (record, whole segment: 21.3540 16.2298 42.7265 2.5445 6.4625); int g over the gap = 0.09293
+  data a~_W(s0) <= 2.786e-02, forcing and slow data D <= 7.397e-02, A_W(u*) <= 1.117e-01
+  |W_j| / (eps m_j) at u*: P 2.3e+08, F 1.901e+12, C 2.192e+06, v 36.46   B5(1) at s0: P 1511, F 3.391e+05, C 48.57, v 29.33
+  the pad must hold |W|/z: 1.097e-20 <= pad 1.0e-12: True
+H2 exit 0
+H1 (J-arc, ln n >= 45.0): Linv = 1.5230e-08, weights V 595, S 1, b 3.054e+05, c 1 (theta_w = 0.01)
+flow: int g (record, 0 to u* = 0.011) = 0.409718, eps_Groenwall = 0.506392; ||V|| ||V^-1|| = 1.8403; x_max (B5(1) at Z = 0.0089, then j1_h2) = 1.9009e+12
+   ln n       G_L  G1 (ell_F)         G2         G3    G5 (H2)        cP          d     r_tot
+  79.00  0.409718   2.961e-03   6.18e-18   1.26e-32   5.31e-02  3.08e-08   2.19e-08  0.593262
+  90.00  0.409718   3.282e-04   8.41e-21   2.33e-38   7.22e-05  3.08e-08   2.19e-08  0.506996
+ 100.00  0.409718   4.442e-05   2.08e-23   1.43e-43   1.79e-07  3.08e-08   2.19e-08  0.506459
+ 150.00  0.409718   2.018e-09   1.95e-36   1.25e-69   1.68e-20  3.08e-08   2.19e-08  0.506392
+=> r_tot < 1 at every ln n: (I + R~') is invertible
+r_tot exit 0

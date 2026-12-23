@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/sprite/w366x/solver/proof/b5_path_review.py", line 1430, in <module>
+    sys.exit(cmd_flow())
+             ~~~~~~~~^^
+  File "/home/sprite/w366x/solver/proof/b5_path_review.py", line 1066, in cmd_flow
+    if not path_in_D():
+           ~~~~~~~~~^^
+  File "/home/sprite/w366x/solver/proof/b5_path_review.py", line 1012, in path_in_D
+    return cmd_domain() == 0
+           ~~~~~~~~~~^^
+  File "/home/sprite/w366x/solver/proof/b5_path_review.py", line 955, in cmd_domain
+    Rp = arb(RP) ** 2
+         ~~~^^^^
+  File "flint/types/arb.pyx", line 202, in flint.types.arb.arb.__init__
+  File "flint/types/arb.pyx", line 118, in flint.types.arb.arb_set_python
+  File "flint/types/arb.pyx", line 47, in flint.types.arb.arb_from_str
+  File "flint/types/fmpq.pyx", line 81, in flint.types.fmpq.fmpq.__init__
+ValueError: too many values to unpack (expected 2)

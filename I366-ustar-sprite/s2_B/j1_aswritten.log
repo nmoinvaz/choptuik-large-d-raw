@@ -1,0 +1,13 @@
+  cross-check, actual eps Z1 at u* = 0.0092 (n0_inner.py): P 0.4802, F 113.9, C 3.488; the bound is above it: True
+H2 gap [0.0085025, 0.01199025], ln n = 67, pad = 1.0e-12
+  Jacobian sups over the gap with pad: gF 21.5045 gP 15.7958 gC 39.5569 kP 2.4235 kC 5.6301  (record, whole segment: 21.3618 16.2350 42.7832 2.5447 6.4625); int g over the gap = 0.13020
+  data a~_W(s0) <= 5.456e+03, forcing and slow data D <= 2.008e+04, A_W(u*) <= 2.909e+04
+  |W_j| / (eps m_j) at u*: P 1.988e+10, F 1.382e+14, C 2.662e+08, v 37.33   B5(1) at s0: P 1819, F 4.081e+05, C 56.93, v 30.13
+  the pad must hold |W|/z: 1.298e-13 <= pad 1.0e-12: True
+H2 exit 0
+J1 closing, G5 as written (x_max of the gap over z1); x_max 1.382e+14
+  ln n   67.00: G_L 0.446387 G1 3.346e-02 G5 5.303e+03 d 2.40e-08 r_tot inf  FAILS
+  ln n   70.00: G_L 0.446387 G1 1.836e-02 G5 8.766e+02 d 2.40e-08 r_tot inf  FAILS
+  ln n   80.00: G_L 0.446387 G1 2.485e-03 G5 2.173e+00 d 2.40e-08 r_tot 12.761306  FAILS
+  ln n  100.00: G_L 0.446387 G1 4.554e-05 G5 1.335e-05 d 2.40e-08 r_tot 0.562747
+r_tot exit 1

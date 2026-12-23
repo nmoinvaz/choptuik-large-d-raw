@@ -1,0 +1,12 @@
+domain exit 0
+domain --below=0.05 (1 = caught) exit 1
+label exit 0
+flow exit 0
+flow_box exit 0
+label --mutate=dropP (1 = caught) exit 1
+label --mutate=sign (1 = caught) exit 1
+flow --mutate=dropP (1 = caught) exit 1
+flow --mutate=sign (1 = caught) exit 1
+series exit 0
+planted exit 0
+reviewT exit 0
