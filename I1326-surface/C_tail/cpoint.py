@@ -41,7 +41,9 @@ def row(d):
 
 def point(folder):
     name = os.path.basename(os.path.normpath(folder))
-    text = open(os.path.join(folder, "rls.log"), encoding="utf-8").read()
+    log = os.path.join(folder, "rls0.log")  # a release continued from a saved step: the stopped run's log has the start
+    log = log if os.path.exists(log) else os.path.join(folder, "rls.log")
+    text = open(log, encoding="utf-8").read()
     p = dict(name=name, D=re.match(r"D(\d+)", name).group(1), moved=name.endswith("_moved"),
              start=Decimal(re.search(r"^release_ls from .*Delta ([0-9.]+)", text, re.M).group(1)), h={})
     settle = os.path.join(folder, "settle.log")

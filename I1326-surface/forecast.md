@@ -46,3 +46,25 @@ Mine:
 48 samples alone: below 1e-14 at every D. 19 will be needed (17 above 1e-14) at D 360, 300 and 519, about 0.6 h each.
 The moved start returns to the same Delta within 1e-20 (1.1 h). Total 12 h with the 19s, under the 14 h cap; memory
 under 13 GB. Times from D 2,000's (qq Jacobian 721 s at M 48) scaled by win2's M 32 Jacobian times (38 to 57 s).
+
+## 7. Part C control, h13 only (2026-12-23 19:28 UTC)
+
+The coordinator cut the control after h13, with the bar at 1e-15 from the unmoved h13 value at D 360.
+The first try (--settle 1, 10 inner steps at most) ended its settle solve at |F| 7.6e-23 after 1051 s.
+Restarted with --it_in 30 (34 settle steps at most).
+
+Forecast: settle converges or reaches its floor in 13-25 steps (25-45 min); h13 then releases in 35-50 min;
+Delta agrees with the unmoved h13 value within 1e-20. Total 60-95 min.
+
+### Scores of 6 and 7 (2026-12-23 20:30 UTC)
+
+| D | h15 change | forecast | h17 change | forecast | minutes | forecast |
+|---|---|---|---|---|---|---|
+| 360 | 1.12e-13 | 2e-12 to 2e-11: missed low (t5's 1e-12 to 8e-11 too) | 8.4e-15 | 2e-13 to 5e-12: missed low | 90 | 66: missed |
+| 519 | 2.2e-14 | 3e-13 to 5e-12: missed low | 4.1e-15 | below 1e-12: held | 130, about 25 suspended | 96: missed |
+
+48 samples alone below 1e-14: held (1.0e-16, -5.4e-18). 19 needed at D 360: missed, not needed at D 360 or 519.
+h17 below h15: held at both. D 300, 747, 896 did not run to the end.
+
+Section 7: the --settle 1 --it_in 30 run did not converge (stopped by hand, it crept). The undamped settle took 13 steps
+and h13 released 8 min later: Delta within 9.8e-28 of the unmoved value (forecast within 1e-20: held).

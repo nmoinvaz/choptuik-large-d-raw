@@ -70,12 +70,19 @@ its output, `tail_summary.txt`, also has it on win2's D = 1,291 log.
 and 17 released by B.sh's recipe, and 19 when h17 moves Delta by more than 1e-14. `cpoint.py` has the checks and the
 table; `--mutate=order|resid|row|moved` makes each check fail.
 
-| D 360 step | Delta after it | change |
-|---|---|---|
-| M 32 with h13 | 1.542701599615321113679931 | |
-| h13 at M 48 | 1.542701599615321213248493 | +1.0e-16 |
-| h15 | 1.542701599615209280921443 | -1.12e-13 |
-| h17 | 1.542701599615200906820158 | -8.37e-15 |
+D 360 and D 519 are finished (`python cpoint.py table D360 D519`):
+
+| D | M 32 with h13 | M 48 after h13 | change | after h15 | change | after h17 | change | minutes |
+|---|---|---|---|---|---|---|---|---|
+| 360 | 1.542701599615321113679931 | 1.542701599615321213248493 | +9.96e-17 | 1.542701599615209280921443 | -1.12e-13 | 1.542701599615200906820159 | -8.37e-15 | 90 |
+| 519 | 1.528455446069680485066035 | 1.528455446069680479636433 | -5.43e-18 | 1.528455446069658655813557 | -2.18e-14 | 1.528455446069654533556934 | -4.12e-15 | 130 |
+
+At both, h17 moves Delta by less than h15, every final residual is at most 9.0e-49 and h19 is not needed (h17 below
+1e-14). The M 48 column after h13 shows what 48 samples alone change. About 25 of D 519's minutes the process was
+suspended by another program.
+
+D 300 was stopped at 20:28 UTC on 12-23, at the limit of 2 GiB free on C:, in h13's second outer step (`D300_disk/`).
+Its first outer step is accepted and saved. D 747 did not start, and D 896 is dropped.
 
 D 360's h17 took two runs:
 
@@ -105,3 +112,26 @@ falls back on the next step. `verbose.py` prints every Newton step of the releas
 `D360_moved_restarted/` and `D300_aborted/` are starts stopped within minutes to change the queue. In `D360/run.log` and
 `D519/run.log` the line `release rc 0` does not give the release's exit code: `C.sh` read it after another command. The
 check reads the release's records, not that line.
+
+### D 300 and D 747: the commands
+
+Code: choptuik-large-d at 4a3dc682 (branch `wip/i1326-up`), hpkernel built by `hp/build.sh`. Run from `hp/`, with `RAW`
+the raw-data clone and `OUT` a new folder inside one of its task folders.
+
+```sh
+export HP_EXACT_RECIP=1 HP_EXACT_DMAT=1 HP_HORIZON_RELAXED=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export RAYON_NUM_THREADS=6 PYTHONUTF8=1 PYTHONPATH="$PWD"
+FLAGS="--kmax 21 --jac_by 13:qq,15:qq,17:qq,19:qq --res od --tol 1e-48 --tol_h 1e-44 --ddelta 1e-25 --threads 6 --outer 8 --inner_chord 0 --commit 4a3dc682"
+
+# D 300, from the accepted h13 step
+python -u form_s.py release_ls $RAW/I1326-surface/C_tail/D300_disk/rel/release_ls_h13_D300.0000_step.npz $OUT/D300/rel --harm 13,15,17 $FLAGS
+
+# D 747, from win2's h13 state at M 32
+mkdir -p $OUT/D747
+python -u $RAW/I1326-surface/B_tail/resample_m.py $RAW/I1326-win2/walk2_second/D747/release_ls_h13_D747.0000.npz $OUT/D747/h13_M48.npz 48
+python -u form_s.py release_ls $OUT/D747/h13_M48.npz $OUT/D747/rel --harm 13,15,17 $FLAGS
+```
+
+A harmonic that took a step and was not released is run again from `release_ls_h<k>_D<D>.0000.npz` with `--tol 1e-44`,
+for k and the ones above it. D 300 starts at Delta 1.551978070707519733324606 (M 32 with h13).
+

@@ -3,6 +3,7 @@
 # and 19 when h17 still moves Delta by more than 1e-14. 6 rayon threads, 5 h a point, nothing past END (epoch seconds).
 #     C.sh D         the point, in D<value>/
 #     C.sh D move    the control: harmonic 13 alone from the resampled state moved by 1e-10, in D<value>_moved/
+#     C.sh D step    harmonics 13, 15, 17 from the accepted h13 step that the disk stop left in D<value>_disk/
 #     C.sh D resume  the fallback, check and 19 of D<value>/, whose release ran
 # A harmonic left unreleased is run again from its saved state with --tol 1e-44 (rls_resume<n>.log, twice at most). At
 # 1e-48 a full step whose inner solve ends near 1e-45 is refused, and the Delta floor rule then reads the pending
@@ -37,6 +38,11 @@ release() {  # state, harmonics, log, tol
     --inner_chord 0 --commit $C ${SETTLE} > $O/$3 2>&1
 }
 if [ "$2" != resume ]; then
+if [ "$2" = step ]; then
+  P=$HERE/D${D}_disk
+  mkdir -p $O/rel && cp $P/rel/release_ls.jsonl $O/rel/ && cp $P/rls.log $O/rls0.log || { say "STOP: no saved step"; exit 5; }
+  START=$P/rel/release_ls_h13_D$D.0000_step.npz
+else
 $PY -u $HERE/../B_tail/peak.py $HERE/../B_tail/resample_m.py $STATE $O/h13_M48.npz 48 > $O/resample.log 2>&1 || { say "STOP: resample"; exit 5; }
 START=$O/h13_M48.npz
 if [ "$2" = move ]; then
@@ -44,6 +50,7 @@ if [ "$2" = move ]; then
   $PY -u $HERE/peak.py $HERE/settle_full.py $O/h13_M48_moved.npz $O/h13_M48_settled.npz > $O/settle.log 2>&1 \
     || { say "STOP: settle"; exit 5; }
   START=$O/h13_M48_settled.npz
+fi
 fi
 [ "$2" = move ] && SCRIPT=$HERE/verbose.py
 H0=13,15,17
