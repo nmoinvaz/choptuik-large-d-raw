@@ -1,0 +1,51 @@
+  states: 0 form A, 1 form S (D 10)
+guess at D 9.5 from 1 states, D 10.0000 .. 10.0000, degree 0 in 1/n; degree -1 differs by 4.44e-16 (unknowns), 0.00e+00 (Delta)
+  325 Taylor steps; the guess's max |F| per block 3.3e-03 2.6e-03 4.0e-03 6.0e-03 1.2e-02 1.6e-02 1.9e-02 2.1e-02 2.3e-02 4.4e-02 1.0e-49
+  start: max |F| 4.388e-02, Delta 3.226204534365544958030806426204528631813
+  it 0 starts 19:11:10 UTC
+
+thread '<unnamed>' (3288452) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread '<unnamed>' (3288452) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (3288450) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 6 (NaN)"
+
+thread '<unnamed>' (3288452) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (3288452) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (3288451) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+  it 0: |F| 4.388e-02 -> 4.370e-02, |dz| 7.05e+02, dDelta +1.490e-02, lam 0.00390625, Delta's gain 4.04e+03, gain |F| 1.76e+02, 375.4 s (J and solves 59 s), Delta 3.226262742755384775735910999033170914848
+  it 1 starts 19:17:25 UTC, predicted end 19:23 UTC (375 s)
+
+thread '<unnamed>' (3288450) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (3288450) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (3288450) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (3288452) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (3288450) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (3288452) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (3288450) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (3288450) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+  it 1: |F| 4.370e-02 -> 4.370e-02, |dz| 1.24e+03, dDelta +1.355e-02, lam 0, Delta's gain 3.93e+03, gain |F| 1.72e+02, 316.6 s (J and solves 59 s), Delta 3.226262742755384775735910999033170914848
