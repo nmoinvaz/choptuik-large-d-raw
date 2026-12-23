@@ -32,7 +32,7 @@ cd $HP || exit 1
 C=$(git rev-parse --short=8 HEAD)
 say "start D $D $2 commit $C"
 release() {  # state, harmonics, log, tol
-  timeout $(left)s $PY -u $HERE/../B_tail/peak.py form_s.py release_ls $1 $O/rel --harm $2 --kmax 21 \
+  timeout $(left)s $PY -u $HERE/peak.py form_s.py release_ls $1 $O/rel --harm $2 --kmax 21 \
     --jac_by 13:qq,15:qq,17:qq,19:qq --res od --tol ${4:-1e-48} --tol_h 1e-44 --ddelta 1e-25 --threads 6 --outer 8 \
     --inner_chord 0 --commit $C ${SETTLE} > $O/$3 2>&1
 }
@@ -45,8 +45,8 @@ if [ "$2" = move ]; then
 fi
 [ "$2" = move ] && SETTLE="--settle 1"
 release $START 13,15,17 rls.log
-SETTLE=
 say "release rc $?"
+SETTLE=
 fi
 for n in 1 2; do
   K=$($PY $HERE/cpoint.py floor $O) || break
