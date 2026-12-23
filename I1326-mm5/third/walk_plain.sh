@@ -6,6 +6,7 @@
 {
 W=$1; IN=$2; T=$3; CAP=$4; shift 4
 HERE=$(cd "$(dirname "$0")" && pwd)
+FC=${FC:-$HOME/Source/out-1326t/forecast.md}
 O=$HERE/walk_$W; [ -n "${RESUME:-}${START_D:-}" ] || [ ! -e "$O/run.log" ] || { echo "$O has a run"; exit 1; }
 mkdir -p $O; cd $HP || exit 1
 export HP_EXACT_RECIP=1 HP_EXACT_DMAT=1 HP_HORIZON_RELAXED=1 OPENBLAS_NUM_THREADS=1 PYTHONUTF8=1
@@ -38,7 +39,7 @@ h13() { # state folder: 0 released, 1 not released, 2 left held by the 1e-8 rule
   grep -qE "^  h13 outer .*: released" $P/rls.log
 }
 point() {
-  local KS DF F
+  local KS DF F rc
   D=$1
   P=$O/D$D
   KS=$($PY -c "import math; print(max(504, math.ceil(1.5 * ($D - 2)) + 20))"); DF=$($PY -c "print(f'{$D:.4f}')")
@@ -46,7 +47,11 @@ point() {
   $PY $HP/second_walk.py $IN $P/guess.npz --D=$D --states=$ST --deg=${DEG:-5} --plain=1 >> $O/run.log 2>&1 || return 1
   # no held solve here sets ks, so the releases would keep the last state's shorter series
   $PY -B -c "import sys; sys.path.insert(0,'$HP'); from octo_corrector import load_o, save_o; z,m=load_o('$P/guess.npz'); m['ks']=max(m['ks'],$KS); save_o('$P/guess.npz',z,m); print('ks',m['ks'])" >> $O/run.log 2>&1 || return 1
-  rel $P/guess.npz $P/rls 3,5,7,9,11 --settle 0 || return 1
+  $PY $HERE/walk_fc.py forecast $HP $IN $P $D $ST > $P/forecast.txt 2>> $O/run.log || return 1
+  cat $P/forecast.txt >> $O/run.log; cat $P/forecast.txt >> $FC
+  rel $P/guess.npz $P/rls 3,5,7,9,11 --settle 0; rc=$?
+  say "D $D: start |F| $(grep -m1 -oE 'h3 outer 0: target \|F\| [0-9.e+-]+' $P/rls/rls.log | awk '{print $NF}')"
+  [ $rc = 0 ] || return 1
   F=$P/rls/release_ls_h11_D$DF.npz
   finish
 }
@@ -61,6 +66,9 @@ finish() { # harmonic 13 from $F, then the point's line and state
   $PY $HERE/walk_line.py $HP $W $F >> $O/run.log 2>&1
   ST=$ST,$H11; LAST=$D
   say "D $D: solved, harmonic 13 $([ $rc = 0 ] && echo released || echo held) state ${F#$HERE/}"
+  $PY $HERE/walk_fc.py score $HP $P $F > $P/score.txt 2>> $O/run.log; rc=$?
+  cat $P/score.txt >> $O/run.log; cat $P/score.txt >> $FC
+  [ $rc = 0 ] || { say "STOP: D $D: the score's exit code is $rc"; exit 3; }
 }
 for A in "$@"; do
   [ $(left) -gt 0 ] || { say "STOP: time cap"; exit 2; }
