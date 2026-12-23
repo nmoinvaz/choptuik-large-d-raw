@@ -44,3 +44,22 @@ theta's top harmonic at 1.6e-16 relative, over its 1e-25 bar, and its effect on 
   and the two put it at 1.99973428 (an interpolation, not a bound; `rates_table.csv`).
 - One quad-double sign each at 3.4, 6.7 and 11.1: all +1 (`scan_table.csv`). A real scan sees neither complex pairs nor
   double roots, and one sign per point does not see a pair of zeros between two points.
+
+## Part B: harmonics above 13 at D = 2,000
+
+`B_tail/`: the h13 state resampled to 48 time samples (`resample_m.py`), then harmonics 13, 15, 17 and 19 released
+with the od residual (`B.sh`, I1326-win2's `tail.sh` without 21), 6 rayon threads. `tail_summary.py` reads `rls.log`;
+its output, `tail_summary.txt`, also has it on win2's D = 1,291 log.
+
+| step | Delta after it | change | time |
+|---|---|---|---|
+| M 32 state | 1.504463994557689184099945 | | |
+| h13 at M 48 | 1.504463994557689184774293 | +6.7e-19 | 73 min |
+| h15 | 1.504463994557713702169309 | +2.45e-14 | 147 min |
+| h17 | 1.504463994557712604354167 | -1.10e-15 | 89 min |
+
+- Delta(D = 2,000) = 1.504463994557712604. What is left out is of the size of h17's change, 1.1e-15 (an estimate from
+  the last step, not a bound).
+- Harmonic 19 was stopped during its first Jacobian, on the coordinator's order. At D = 1,291 it moved Delta by -3e-18.
+- Harmonics 13 to 17 move Delta by +2.34e-14 in all, so job 1's 8.7e-12 from the forecast is the extrapolation's.
+- Pilot (`pilot.log`): residual 20 s, qq Jacobian and solve 788 s, peak private memory 13.05 GB.
