@@ -1,0 +1,10 @@
+start 2026-12-23 19:48:56
+Traceback (most recent call last):
+  File "/home/nathan/Source/out-360z/h0m5.py", line 11, in <module>
+    FPM.start_data_M([arb(v, hb) for v in p], 5, r0, C.ARG[5], +1, "1e-3", diag=True, verbose=True)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-360z/solver/proof/fixed_point_M.py", line 493, in start_data_M
+    raise RuntimeError(f"fixed point not verified (box {outX['ok']}, Cauchy box {outC['ok']})")
+RuntimeError: fixed point not verified (box False, Cauchy box False)
+end 2026-12-23 19:49:23
+rc 1
