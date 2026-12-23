@@ -113,9 +113,18 @@ known_D1291/jump). `second.sh`, `verdict.py`, `variant_state.py`: copies of I132
 
   Releasing harmonic 13 would move Delta by about (its first step's dDelta, a Newton estimate, `walk_z1/D*/h13/rls.log`):
 
-| D | 1291 | 896 | 747 | 519 | 425.1 | 360 |
+| D | 1291 | 896 | 747 | 519 | 425.1 | 360 | 300 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| dDelta | -9.7e-10 | +1.5e-10 | +2.0e-10 | +3.5e-10 | +4.7e-10 | +5.8e-10 | +3.1e-9 |
+
+  Z1 at D 300: Delta 1.45894685, harmonic 13 not released (first step 2.93e-6). Rows (`h_table.py D300/rls`):
+
+| harmonic | steps taken | Delta | target max\|F\| | last step in the harmonic | its dDelta | released |
 | --- | --- | --- | --- | --- | --- | --- |
-| dDelta | -9.7e-10 | +1.5e-10 | +2.0e-10 | +3.5e-10 | +4.7e-10 | +5.8e-10 |
+| 5 | 2 | 1.4589468541603378715 | 7.9e-56 | 8.32e-35 (not taken) | -3.4e-36 | yes |
+| 7 | 2 | 1.4589468541668326611 | 6.5e-62 | 1.63e-36 (not taken) | -4.1e-38 | yes |
+| 9 | 1 | 1.4589468541614085633 | 9.5e-45 | 1.05e-19 (not taken) | -1.5e-21 | yes |
+| 11 | 1 | 1.4589468541653347257 | 5.2e-54 | 1.89e-19 (not taken) | -5.5e-22 | yes |
 
 - `z2_D1291/`, `z2low_D1291/`: held solves of Z2 from the seed and from the seed with Delta less 1.0e-3. None
   converged, and no Delta from them is a result; they are iterates. `jump/` (from the seed). `jump2/` (from jump's
