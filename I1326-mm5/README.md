@@ -102,3 +102,45 @@ Z2 at D 1291 by harmonic (`h_table.py z2_D1291/h3first`, so far):
 | 3 | 3 | 1.3193393879886754500 | 6.2e-45 | 4.71e-25 (not taken) | +3.3e-25 | yes |
 | 5 | 2 | 1.3193364927370158549 | 3.3e-33 | 2.17e-09 (taken at lam 0.5) | +4.2e-10 | no: not released by the rule |
 | 7 | 2 | 1.3193360645652066657 | 1.2e-46 | 2.02e-18 (not taken) | -5.2e-19 | yes |
+
+## Z2 at D 1291 with harmonic 13 held at zero: not converged
+
+`third/z2_D1291/k11_from_h7/` (`jump --kfreeze 11 --own 1 --jac qq --res od` from the harmonic 7 state). 20 steps, |F|
+stalls at 2.1e-33 with lam 0.0625. Delta 1.3193362316: **not converged**, not a result. The last step was not stored, so
+`k11_step/` takes one more from the end state (same command, `--it_max 1`). Full step max |dz| 5.27e-16, dDelta -8.0e-18.
+The accepted part (lam 0.0625) by harmonic, from `step_h.py`:
+
+| k | step's largest harmonic k | in field | p1's harmonic k of the state |
+| --- | --- | --- | --- |
+| 1 | 1.67e-19 | p1 | 1.39e-01 |
+| 3 | 2.70e-19 | p1 | 1.41e-02 |
+| 5 | 6.63e-20 | p1 | 1.62e-03 |
+| 7 | 7.54e-20 | p1 | 1.92e-04 |
+| 9 | 4.71e-19 | p1 | 2.34e-05 |
+| 11 | 3.29e-17 | p1 | 2.90e-06 |
+| 13 | 1.40e-19 | mh | 1.10e-17 (held at zero) |
+
+## Z1 by full solve at D 360: not converged
+
+`third/full_z1/pilot/` (`hp/second_full.py`, harmonics 1 to 13 free, `jump --own 1`, ks 560, from D 1291, 896, 747, 519).
+14 steps; |F| reaches 1e-25 and a fresh Jacobian throws it back to 1e-10. kc+20, ks+200 and halved steps change Delta by
+at most 2.3e-28 to first order, so the series lengths are not the cause. The first such step (it 2, from `step360_it2/`
+and `step360_it3/`, `step_h.py`):
+
+| k | step's largest harmonic k | in field | p1's harmonic k before it |
+| --- | --- | --- | --- |
+| 1 | 1.71e-07 | p1 | 2.37e-01 |
+| 3 | 5.12e-07 | p1 | 2.39e-02 |
+| 5 | 8.70e-07 | p1 | 2.84e-03 |
+| 7 | 1.61e-06 | p1 | 3.63e-04 |
+| 9 | 5.19e-06 | p1 | 4.82e-05 |
+| 11 | 9.39e-06 | p1 | 2.73e-05 |
+| 13 | 1.18e-05 | p1 | 8.81e-06 |
+
+The weak direction is in harmonics 9 to 13, most in 13, where the step is larger than the harmonic. The two steps before
+it had already left the released states' sequence: they give 8.7e-6 and 5.9e-7 for harmonics 11 and 13 at D 360 (guess
+extrapolated from them), the state above has 2.7e-5 and 8.8e-6 (`p1_harm.py`).
+
+`third/full_z1/pilot200_*/`: the same at D 200 with `--mob 8 --ks 504` and `--mob 1 --ks 300`, stopped at step 4 from a
+poor guess. Steps 1 to 3 agree in Delta to 3e-22. No ks+200 line, so the mob comparison is still to do.
+
