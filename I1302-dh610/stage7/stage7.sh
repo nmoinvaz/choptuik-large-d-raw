@@ -4,7 +4,7 @@ set -u
 B=$HOME/Source/raw-1302/I1302-dh610
 R=$B/stage7
 S6=$B/stage6/walk
-S5=$B/stage5/walk
+S4=$B/stage4/walk
 HP=$HOME/Source/t5-1302s7/hp
 PY=$HOME/Source/venv-prab-L/bin/python
 N="nice -n 10 taskset -c 2-19"
@@ -24,8 +24,8 @@ log "code $(git -C $HP rev-parse --short=8 HEAD), kernel $($PY -c 'import hpkern
 want 0 selftest i1302/walk_s3.py --selftest
 for m in lead p3 tail; do want 1 selftest_$m i1302/walk_s3.py --selftest --mutate $m; done
 want 1 tail_w160_old i1302/series_tail.py $S6/w160s6_D3.005906_M384.npz
-want 0 tail_w150 i1302/series_tail.py $S5/w150s5r_D3.006219_M320.npz
-want 1 tail_reach i1302/series_tail.py $S5/w150s5r_D3.006219_M320.npz --mutate reach
+want 0 tail_w126 i1302/series_tail.py $S4/w126s4r_D3.006969_M320.npz
+want 1 tail_reach i1302/series_tail.py $S4/w126s4r_D3.006969_M320.npz --mutate reach
 for w in 160:3.005906 158:3.005969 156:3.006031; do
   n=${w%%:*}; d=${w#*:}
   want 0 node_w$n i1302/last_node.py $S6/w${n}s6_D${d}_M384.npz $R/R_w${n}_D${d}_M384.npz --x 0.992 --threads 18

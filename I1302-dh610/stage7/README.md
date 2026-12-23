@@ -44,7 +44,8 @@ full ones by that much. So W160 is solved again as the seed, and its change in D
 ## Steps (`stage7.sh`, unit `i1302-s7`)
 
 1. The inputs match `SHA256SUMS`; `walk_s3.py --selftest` exits 0, its controls `lead`, `p3` and `tail` each exit 1.
-2. `series_tail.py` refuses W160's stage 6 state (exit 1) and passes W150's M' 320 one (exit 0); `--mutate reach` on it exits 1.
+2. `series_tail.py` refuses W160's stage 6 state (exit 1) and passes W126's M' 320 one (exit 0); `--mutate reach` on it exits 1.
+   (The first start, 14:23 UTC, named W150's M' 320 state here and stopped: its last term, 3.0e-18, is above the bar 1e-20.)
 3. `last_node.py --x 0.992` on W160, W158 and W156; its control `shift` exits 1.
 4. The seed: W160 solved again on the 22 nodes. Bars: P1, P2 and P5 of `walk_s3.py`.
 5. The walk: `--seed_k 189 --stride 2 --M 384 --k_end 151 --lead 1 --p3 5e-7 --start_max 5e-3`, W162 to W198, one point at a time.
