@@ -1,0 +1,24 @@
+== planted_pair 
+planted pair: nu = 1001, tail orders 101 and 899, weight 1; | l | pair part of the direct beta (s^2 coefficient) | pair bound | bound / direct | one-tail part / pair |
+| 0 | 4.3015e-784 | 1.6621e-783 | 3.864 | 6.29 |
+| 1 | 1.0338e-777 | 7.5097e-777 | 7.264 | 6.27 |
+| 2 | 1.3046e-771 | 1.5722e-770 | 12.05 | 6.25 |
+| 3 | 1.1279e-765 | 2.0948e-764 | 18.57 | 6.24 |
+| 4 | 7.3997e-760 | 2.0288e-758 | 27.42 | 6.23 |
+exit 0
+== planted_pair --mutate=pl_old
+planted pair: nu = 1001, tail orders 101 and 899, weight 1; | l | pair part of the direct beta (s^2 coefficient) | pair bound | bound / direct | one-tail part / pair |
+| 0 | 4.3015e-784 | 1.6621e-783 | 3.864 | 6.29 |
+| 1 | 1.0338e-777 | 9.3316e-777 | 9.027 | 6.27 |
+| 2 | 1.3046e-771 | 2.4727e-770 | 18.95 | 6.25 |
+| 3 | 1.1279e-765 | 4.4218e-764 | 39.2 | 6.24 |
+| 4 | 7.3997e-760 | 6.0566e-758 | 81.85 | 6.23 |
+exit 0
+== planted_pair --mutate=pl_half
+planted pair: nu = 1001, tail orders 101 and 899, weight 1; | l | pair part of the direct beta (s^2 coefficient) | pair bound | bound / direct | one-tail part / pair |
+| 0 | 4.3015e-784 | 1.6621e-785 | 0.03864 FAILS | 6.29 |
+| 1 | 1.0338e-777 | 7.5097e-779 | 0.07264 FAILS | 6.27 |
+| 2 | 1.3046e-771 | 1.5722e-772 | 0.1205 FAILS | 6.25 |
+| 3 | 1.1279e-765 | 2.0948e-766 | 0.1857 FAILS | 6.24 |
+| 4 | 7.3997e-760 | 2.0288e-760 | 0.2742 FAILS | 6.23 |
+exit 1
