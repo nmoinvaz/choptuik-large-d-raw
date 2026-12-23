@@ -110,6 +110,8 @@ known_D1291/jump). `second.sh`, `verdict.py`, `variant_state.py`: copies of I132
 
   `disc_z1/`: at D 1291, 896, 747 and 519, kc+20, ks+200 and halved steps change max|dF| by at most 7e-63. The top theta
   harmonic (M = 32) is 4e-15 to 4e-14 relative.
+  At D 425.1, 360 and 300 the ks+200 change is 7.9e-58 (ks 655), 8.8e-50 (557) and 2.2e-42 (467). At D 300, mob 1 gives
+  5.9e-43 at ks 200 and 4.4e-50 at ks 300 (`D300_mob1_ks*`), with the same Delta to 40 digits.
 
   Releasing harmonic 13 would move Delta by about (its first step's dDelta, a Newton estimate, `walk_z1/D*/h13/rls.log`):
 
