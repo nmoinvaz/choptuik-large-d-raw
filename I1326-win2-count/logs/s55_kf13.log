@@ -1,0 +1,40 @@
+  |F| 4.4e-16 in this layout: Newton
+  |F| 3.4e-16 after Newton: Levenberg-Marquardt
+  series truncation (solution): centre 1.6e-54 (ratio 0.559 at 0.3), horizon 1.1e-176 (ratio 0.445 at 0.3)
+=== 2026-12-23 01:32:31  formA_D55.npz: D 55.0, M 32, kfreeze 13, |F| 7.6e-24; Delta 1.795257998886, omega 3.499879; lam_g 0.8158184200; real rate 1.951264497029; expected zeros [0.0, 0.8158184200168681, 1.951264497029]
+  prefetch: two workers agree bit for bit at (-0.15000000000000002, 1.7499393711315483)
+  prefetch round 1: 105 determinants, 214 s since the start
+  prefetch round 2: 59 determinants, 334 s since the start
+  prefetch round 3: 33 determinants, 397 s since the start
+  197 cached evaluations
+  contour: aLL -0.1500, aL 0.1966, a1 1.5795, a2 2.5513, aR 6.5110; y1 = omega/2 = 1.7499, y2 = 1.5 omega = 5.2498
+  candidate poles with |Im| < y2, Re in (-1, 9): [(1.2096, -3.4999), (2.8413, -3.4999), (7.7362, -3.4999), (5.2887, -3.4999), (0.3938, -3.4999), (6.9204, -3.4999), (4.4729, -3.4999), (6.1045, -3.4999), (-0.422, -3.4999), (3.6571, -3.4999), (2.0254, -3.4999), (8.552, -3.4999), (8.552, 3.4999), (2.0254, 3.4999), (3.6571, 3.4999), (-0.422, 3.4999), (6.1045, 3.4999), (4.4729, 3.4999), (6.9204, 3.4999), (0.3938, 3.4999), (5.2887, 3.4999), (7.7362, 3.4999), (2.8413, 3.4999), (1.2096, 3.4999)]
+  expected zeros: [(0.0, -6.999757), (0.0, 0.0), (0.0, 6.999757), (0.815818, -6.999757), (0.815818, 0.0), (0.815818, 6.999757), (1.951264, -6.999757), (1.951264, 0.0), (1.951264, 6.999757)]
+  real axis, sign of det M: 0.197:+, 0.500:+, 1.000:-, 1.500:-, 1.579:-, 2.000:+, 2.500:+, 2.551:+, 3.000:+, 3.500:+, 4.000:+, 4.500:+, 5.000:+, 5.500:+, 6.000:+, 6.500:+, 6.511:+
+  sign changes of det M on the real axis: [(np.float64(0.5), np.float64(1.0)), (1.579, np.float64(2.0))]
+  2238 candidate poles multiplied out, 9 expected zeros divided out; trend p(lam) = -0.0567 lam^2 + 49.8381 lam + 11222.350 (residual on the real axis max 0.742)
+  edge Re=aR, Im 0->y1: 11 points, phase change of g -2.161055, max step 0.220 rad (det M itself: 0.361), spacing 1.75e-01..1.75e-01, ln|g| -0.53..0.32, verified 5 (mismatch 0, last pass 0) in 2 passes, alias bisections 0
+  edge Re=a2, Im 0->y1: 12 points, phase change of g +2.722475, max step 0.369 rad (det M itself: 2.875), spacing 8.75e-02..3.50e-01, ln|g| -0.90..1.26, verified 5 (mismatch 0, last pass 0) in 3 passes, alias bisections 0
+  edge Re=a1, Im 0->y1: 8 points, phase change of g -1.695602, max step 0.372 rad (det M itself: 0.508), spacing 1.75e-01..3.50e-01, ln|g| -0.38..1.19, verified 2 (mismatch 0, last pass 0) in 2 passes, alias bisections 0
+  edge Re=aL, Im 0->y1: 6 points, phase change of g -0.167297, max step 0.115 rad (det M itself: 0.308), spacing 3.50e-01..3.50e-01, ln|g| 0.56..1.09, verified 0 (mismatch 0, last pass 0) in 1 passes, alias bisections 0
+  edge Re=aLL, Im 0->y1: 6 points, phase change of g +0.014447, max step 0.125 rad (det M itself: 1.681), spacing 3.50e-01..3.50e-01, ln|g| 0.66..0.95, verified 0 (mismatch 0, last pass 0) in 1 passes, alias bisections 0
+  edge Im=y1, Re aR->a2: 19 points, phase change of g +4.883530, max step 0.393 rad (det M itself: 0.688), spacing 1.98e-01..3.96e-01, ln|g| 0.32..1.79, verified 8 (mismatch 0, last pass 0) in 2 passes, alias bisections 0
+  edge Im=y1, Re a2->a1: 7 points, phase change of g +1.865109, max step 0.329 rad (det M itself: 0.569), spacing 1.62e-01..1.62e-01, ln|g| 1.15..1.26, verified 3 (mismatch 0, last pass 0) in 2 passes, alias bisections 0
+  edge Im=y1, Re a1->aL: 7 points, phase change of g +1.528304, max step 0.337 rad (det M itself: 0.941), spacing 1.73e-01..3.46e-01, ln|g| 1.09..1.23, verified 2 (mismatch 0, last pass 0) in 2 passes, alias bisections 0
+  edge Im=y1, Re aL->aLL: 3 points, phase change of g +0.181745, max step 0.101 rad (det M itself: 0.385), spacing 1.73e-01..1.73e-01, ln|g| 0.95..1.09, verified 0 (mismatch 0, last pass 0) in 1 passes, alias bisections 0
+  edge Re=aR, Im y1->y2: 19 points, phase change of g -4.541419, max step 0.255 rad (det M itself: 0.295), spacing 1.94e-01..1.94e-01, ln|g| 0.32..6.90, verified 9 (mismatch 0, last pass 0) in 2 passes, alias bisections 0
+  edge Re=aL, Im y1->y2: 14 points, phase change of g +3.252950, max step 0.390 rad (det M itself: 1.785), spacing 1.94e-01..3.89e-01, ln|g| 1.09..8.08, verified 4 (mismatch 0, last pass 0) in 2 passes, alias bisections 0
+  edge Re=aLL, Im y1->y2: 17 points, phase change of g +4.274215, max step 0.369 rad (det M itself: 2.801), spacing 9.72e-02..3.89e-01, ln|g| 0.95..7.98, verified 6 (mismatch 0, last pass 0) in 2 passes, alias bisections 0
+  edge Im=y2, Re aR->aL: 61 points, phase change of g +16.071312, max step 0.390 rad (det M itself: 0.905), spacing 9.87e-02..1.97e-01, ln|g| 6.90..8.49, verified 30 (mismatch 0, last pass 0) in 3 passes, alias bisections 0
+  edge Im=y2, Re aL->aLL: 5 points, phase change of g +1.203009, max step 0.309 rad (det M itself: 0.288), spacing 8.67e-02..8.67e-02, ln|g| 7.98..8.08, verified 2 (mismatch 0, last pass 0) in 2 passes, alias bisections 0
+  edges sampled in 2 sweeps (alias rule h * scale <= 1.5708)
+  box B0   Re (-0.150, 0.197) Im (-1.750, +1.750): winding of g +0.000000 -> 0; expected zeros inside 1, candidate poles inside 0 -> winding of det M 1, zeros of det M <= 1; max phase step 0.125 rad, nearest pole / expected zero to the edge 1.761 / 0.150
+  box U0   Re (-0.150, 0.197) Im (+1.750, +5.250): winding of g +0.000000 -> 0; expected zeros inside 0, candidate poles inside 0 -> winding of det M 0, zeros of det M <= 0; max phase step 0.390 rad, nearest pole / expected zero to the edge 0.197 / 1.750
+  box B1a  Re (0.197, 1.579) Im (-1.750, +1.750): winding of g -0.000000 -> 0; expected zeros inside 1, candidate poles inside 0 -> winding of det M 1, zeros of det M <= 1; max phase step 0.372 rad, nearest pole / expected zero to the edge 1.750 / 0.197
+  box B1b  Re (1.579, 2.551) Im (-1.750, +1.750): winding of g +2.000000 -> 2; expected zeros inside 1, candidate poles inside 0 -> winding of det M 3, zeros of det M <= 3; max phase step 0.372 rad, nearest pole / expected zero to the edge 1.750 / 0.372
+  box B1c  Re (2.551, 6.511) Im (-1.750, +1.750): winding of g +0.000000 -> 0; expected zeros inside 0, candidate poles inside 0 -> winding of det M 0, zeros of det M <= 0; max phase step 0.393 rad, nearest pole / expected zero to the edge 1.750 / 0.600
+  box B1   Re (0.197, 6.511) Im (-1.750, +1.750): winding of g +2.000000 -> 2; expected zeros inside 2, candidate poles inside 0 -> winding of det M 4, zeros of det M <= 4; max phase step 0.393 rad, nearest pole / expected zero to the edge 1.750 / 0.197
+  box U    Re (0.197, 6.511) Im (+1.750, +5.250): winding of g -0.000000 -> 0; expected zeros inside 0, candidate poles inside 8 -> winding of det M -8, zeros of det M <= 0; max phase step 0.393 rad, nearest pole / expected zero to the edge 0.197 / 1.750
+  box full Re (0.197, 6.511) Im (-5.250, +5.250): winding of g +2.000000 -> 2; expected zeros inside 2, candidate poles inside 16 -> winding of det M -12, zeros of det M <= 4; max phase step 0.390 rad, nearest pole / expected zero to the edge 0.197 / 0.197
+  done: 197 evaluations in the cache (0 new)
+exit 0 

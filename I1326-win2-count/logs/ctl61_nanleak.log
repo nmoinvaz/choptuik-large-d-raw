@@ -1,0 +1,26 @@
+  series truncation (solution): centre 1.5e-150 (ratio 0.432 at 0.3), horizon 4.1e-50 (ratio 0.450 at 0.3)
+=== 2026-12-23 01:17:55  up23_D61.npz: D 61.026449, M 32, kfreeze 13, |F| 2.8e-23; Delta 1.807198430003, omega 3.476755; lam_g 0.8992305398; real rate 2.043532530673195; expected zeros [0.0, 0.8992305398413661, 2.043532530673195]
+Traceback (most recent call last):
+  File "C:\Users\nathan\Source\choptuik-1326c\hp\second_low.py", line 498, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nathan\Source\choptuik-1326c\hp\second_low.py", line 494, in main
+    cmds[sys.argv[1]](sys.argv[2:])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\choptuik-1326c\hp\second_low.py", line 323, in cmd_count
+    prefetch(polished, kf_of(o, None), float(o.get("fmax", 1e-15)), ball, octo, info, poles, expected, o, tag, data, procs,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             log2)
+             ^^^^^
+  File "C:\Users\nathan\Source\choptuik-1326c\hp\second_low.py", line 253, in prefetch
+    raise err
+  File "C:\Users\nathan\Source\choptuik-1326c\hp\second_low.py", line 246, in prefetch
+    W.count(det_fn, info, poles, dict(o, data=data, cache=stag), lambda m: None, stag, sres, expected=expected,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            boxes_only=boxes_of(o))
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\choptuik-1326c\hp\modecount_wind.py", line 368, in count
+    wi = int(round(w))
+             ~~~~~^^^
+ValueError: cannot convert float NaN to integer
+exit 1

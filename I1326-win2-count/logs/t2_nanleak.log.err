@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "C:\Users\nathan\Source\choptuik-1326c\hp\second_low.py", line 386, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nathan\Source\choptuik-1326c\hp\second_low.py", line 382, in main
+    cmds[sys.argv[1]](sys.argv[2:])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\choptuik-1326c\hp\second_low.py", line 316, in cmd_count
+    prefetch(polished, kf_of(o, None), float(o.get("fmax", 1e-15)), ball, octo, info, poles, expected, o, tag, data, procs,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             log2)
+             ^^^^^
+  File "C:\Users\nathan\Source\choptuik-1326c\hp\second_low.py", line 246, in prefetch
+    raise err
+  File "C:\Users\nathan\Source\choptuik-1326c\hp\second_low.py", line 239, in prefetch
+    W.count(det_fn, info, poles, dict(o, data=data, cache=stag), lambda m: None, stag, sres, expected=expected,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            boxes_only=boxes_of(o))
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nathan\Source\choptuik-1326c\hp\modecount_wind.py", line 368, in count
+    wi = int(round(w))
+             ~~~~~^^^
+ValueError: cannot convert float NaN to integer
