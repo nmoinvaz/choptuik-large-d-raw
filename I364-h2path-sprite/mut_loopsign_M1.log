@@ -1,0 +1,7 @@
+controls at M = 1 with the mutation loopsign
+   (a) t = 0.0092, c = 0.03: 20 random points, cell bound / double value for entries above 1 % of their block's largest: 0.0000 to 1.0145; failures 200
+   second implementation of the Jacobian blocks (rev.eval_Z against b5_formulas.jac_blocks) at 6 cell midpoints of gamma'(0.0092): all balls overlap: True; largest difference of midpoints 2.99e-57
+target 0.0092: c = 0.03, D: U0 |z| / (cos + sin) <= 0.93827 on all 168 gain cells; 26427 quadrature cells (self coefficient <= 0.010); E_vol = 0.207; sum x_Phi = 2992; x_end {'P': 9.559, 'F': 1497.0, 'C': 15.15, 'v': 288.7}  [8 s]
+   (b) M = 1 path bound at 0.0092: x_end {'P': 9.559, 'F': 1496.51, 'C': 15.149} against the actual {'P': 0.364, 'F': 84.705, 'C': 3.435}; E_vol = 0.207 (the double code: 9.384)
+   (b) M = 1: int g over (0, u*] = 0.34272  (record 0.34284; the double code 0.3415)
+=> FAILED: point 0 FP[-1,-1]: double 13.8806 above the cell bound 0; point 0 FP[-1,1]: double 5.06317 above the cell bound 0; point 0 FP[1,-1]: double 4.65276 above the cell bound 0; point 0 FP[1,1]: double 13.963 above the cell bound 0; point 0 FC[-1,-2]: double 14.9305 above the cell bound 0; point 0 FC[-1,0]: double 31.1102 above the cell bound 0 (+195 more)

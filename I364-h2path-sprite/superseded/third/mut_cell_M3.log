@@ -1,0 +1,15 @@
+controls at M = 3 with the mutation cell
+   (a) t = 0.0045, c = 0.01: 20 random points, cell bound / double value for entries above 1 % of their block's largest: 0.9996 to 1.0137; failures 138
+   (a) t = 0.006, c = 0.061154: 20 random points, cell bound / double value for entries above 1 % of their block's largest: 0.9999 to 1.0201; failures 94
+   (a) t = 0.0072, c = 0.167237: 20 random points, cell bound / double value for entries above 1 % of their block's largest: 0.9999 to 1.0247; failures 94
+   (a) t = 0.0081, c = 0.233866: 20 random points, cell bound / double value for entries above 1 % of their block's largest: 0.9999 to 1.0284; failures 93
+   (a) t = 0.00855, c = 0.233866: 20 random points, cell bound / double value for entries above 1 % of their block's largest: 0.9999 to 1.0307; failures 94
+   second implementation of the Jacobian blocks (rev.eval_Z against b5_formulas.jac_blocks) at 6 cell midpoints of gamma'(0.00855): all balls overlap: True; largest difference of midpoints 2.16e-17
+target 0.0081: c = 0.233866, D: U0 |z| / (cos + sin) <= 0.94670 on all 143 gain cells; 16982 quadrature cells (self coefficient <= 0.016); E_vol = 18.581; sum x_Phi = 7.427e+09; x_end {'P': 473100.0, 'F': 2985000000.0, 'C': 292.9, 'v': 66.73}  [13 s]
+   (b3) path bound at 0.0081: x_end {'P': 473086.833, 'F': 2984970166.412, 'C': 292.897} against the actual {'P': 0.689, 'F': 174.641, 'C': 3.946}
+   bridge from Z = 0.0027 to z = 0.0030: x_Phi ball 1.255e+19, double 1.263e+19 (ratio 0.993); x_P ball 1.129e+14, double 1.137e+14 (ratio 0.993)
+   bridge from Z = 0.0027 to z = 0.0035: x_Phi ball 7.5e+29, double 7.481e+29 (ratio 1.003); x_P ball 9.188e+24, double 9.164e+24 (ratio 1.003)
+   bridge from Z = 0.0027 to z = 0.0040: x_Phi ball 8.345e+37, double 8.24e+37 (ratio 1.013); x_P ball 1.335e+33, double 1.318e+33 (ratio 1.013)
+   planted truth, same constant gains (t = 0.0072): x at the target ball / trapezoid of j1_h2_M3.volterra: P 1.0138, F 1.0140, C 1.0097
+   (d) c = 0.03 to 0.00855: refused: gamma' leaves lemma S's domain D (U0 |z| / (cos + sin) up to 1.4340 > 1)
+=> FAILED: point 4 of the path is outside its cell's box; point 4 Cv[-4,-4]: double 0.500215 above the cell bound 0.500192; point 4 Cv[-2,-2]: double 0.500215 above the cell bound 0.500192; point 4 Cv[0,0]: double 0.500215 above the cell bound 0.500192; point 4 Cv[2,2]: double 0.500215 above the cell bound 0.500192; point 4 Cv[4,4]: double 0.500215 above the cell bound 0.500192 (+507 more)

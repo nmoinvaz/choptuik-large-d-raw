@@ -1,0 +1,31 @@
+facts: r_k <= k+1 for k >= 8: coefficients [135.7148842877892, 110.67367559335442, 19.445638605334537, 1.0] > 0: True; kappa0 = 3.286962628 > c^2 = 3.2761: True; xi = c/sqrt(kappa0) = 0.9983462518; theta = 1/xi = 1.0016565
+  t_(j+1)/t_j <= j + 1 for 8 <= j < 1499 (the table's own values): True
+== facts: ok
+gate: min over odd m in [101, 6001] of log10 T_m(L0)/(t_L0 U_m) >= 9.65026 at m = 101; the proof needs >= 9.6500: ok
+== gate: ok
+slots: nu = 553
+  m =  101: max ln cut/slot_nu =   -644.51; first l with cut > slot_m: 251; Lemma 1: max ln(eps/bound) = -0.0006021 
+  m =  103: max ln cut/slot_nu =   -652.49; first l with cut > slot_m: 258; Lemma 1: max ln(eps/bound) = -1.711 
+  m =  151: max ln cut/slot_nu =   -776.44; first l with cut > slot_m: 418; Lemma 1: max ln(eps/bound) = -42.87 
+  m =  201: max ln cut/slot_nu =   -844.86; first l with cut > slot_m: 580; Lemma 1: max ln(eps/bound) = -85.86 
+  m =  301: max ln cut/slot_nu =   -857.22; first l with cut > slot_m: 902; Lemma 1: max ln(eps/bound) = -172 
+  m =  351: max ln cut/slot_nu =   -815.56; first l with cut > slot_m: None; Lemma 1: max ln(eps/bound) = -215.1 
+  m =  353: max ln cut/slot_nu =   -693.35; first l with cut > slot_m: 936; Lemma 1: max ln(eps/bound) = -97.45 
+slots: nu = 1437
+  m =  101: max ln cut/slot_nu =   -994.02; first l with cut > slot_m: 251; Lemma 1: max ln(eps/bound) = -0.0006021 
+  m =  103: max ln cut/slot_nu =  -1009.64; first l with cut > slot_m: 258; Lemma 1: max ln(eps/bound) = -1.711 
+  m =  151: max ln cut/slot_nu =  -1299.75; first l with cut > slot_m: 418; Lemma 1: max ln(eps/bound) = -42.87 
+  m =  201: max ln cut/slot_nu =  -1540.06; first l with cut > slot_m: 580; Lemma 1: max ln(eps/bound) = -85.86 
+  m =  301: max ln cut/slot_nu =  -1898.12; first l with cut > slot_m: 902; Lemma 1: max ln(eps/bound) = -172 
+  m =  351: max ln cut/slot_nu =  -2030.26; first l with cut > slot_m: 1063; Lemma 1: max ln(eps/bound) = -215.1 
+  m =  353: max ln cut/slot_nu =  -1913.78; first l with cut > slot_m: 936; Lemma 1: max ln(eps/bound) = -97.45 
+  m =  501: max ln cut/slot_nu =  -2107.09; first l with cut > slot_m: 1362; Lemma 1: max ln(eps/bound) = -173.4 
+  m = 1001: max ln cut/slot_nu =  -1762.96; first l with cut > slot_m: None; Lemma 1: max ln(eps/bound) = -430.5 
+== slots: ok
+stirling: 200000 random (nu, m, Lambda, l, L): max [ln summand - (q E + ln(q/Lambda) + 0.001)] = -0.003519; max (E - T(y)) = -0.0006109: ok
+== stirling: ok
+lemmaE: y in [1e-8, 1e-6]: E - T(y) < 0 on all of 1078 boxes: False; first box that fails: y in 1.00000e-6..1.00000e-6, s in 1.090e-7..1.090e-7
+  without the factor (1 - y)^2 the exponent (X = xi, its maximizer then) is positive from y = 0.51: the bound (not the group) exceeds the slot there (sketch step 4)
+  (0 s)
+== lemmaE: FAILS
+exit 1

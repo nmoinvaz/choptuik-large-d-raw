@@ -1,0 +1,7 @@
+controls at M = 1
+   (a) t = 0.0092, c = 0.03: 20 random points, cell bound / double value for entries above 1 % of their block's largest: 1.0000 to 1.0261; failures 0
+   second implementation of the Jacobian blocks (rev.eval_Z against b5_formulas.jac_blocks) at 6 cell midpoints of gamma'(0.0092): all balls overlap: True; largest difference of midpoints 2.99e-57
+target 0.0092: c = 0.03, D: U0 |z| / (cos + sin) <= 0.93827 on all 168 gain cells; 26427 quadrature cells (self coefficient <= 0.021); E_vol = 9.186; sum x_Phi = 2.039e+05; x_end {'P': 122.4, 'F': 102700.0, 'C': 17.11, 'v': 288.7}  [8 s]
+   (b) M = 1 path bound at 0.0092: x_end {'P': 122.443, 'F': 102663.759, 'C': 17.107} against the actual {'P': 0.364, 'F': 84.705, 'C': 3.435}; E_vol = 9.186 (the double code: 9.384)
+   (b) M = 1: int g over (0, u*] = 0.34272  (record 0.34284; the double code 0.3415)
+=> all checks pass

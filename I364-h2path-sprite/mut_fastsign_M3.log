@@ -1,0 +1,16 @@
+controls at M = 3 with the mutation fastsign
+   (a) t = 0.0045, c = 0.01: 20 random points, cell bound / double value for entries above 1 % of their block's largest: 1.0000 to 1.0277; failures 0
+   (a) t = 0.006, c = 0.061154: 20 random points, cell bound / double value for entries above 1 % of their block's largest: 1.0000 to 1.0402; failures 0
+   (a) t = 0.0072, c = 0.167237: 20 random points, cell bound / double value for entries above 1 % of their block's largest: 1.0000 to 1.0497; failures 0
+   (a) t = 0.0081, c = 0.233866: 20 random points, cell bound / double value for entries above 1 % of their block's largest: 1.0000 to 1.0571; failures 0
+   (a) t = 0.00855, c = 0.233866: 20 random points, cell bound / double value for entries above 1 % of their block's largest: 1.0000 to 1.0615; failures 0
+   second implementation of the Jacobian blocks (rev.eval_Z against b5_formulas.jac_blocks) at 6 cell midpoints of gamma'(0.00855): all balls overlap: True; largest difference of midpoints 2.16e-17
+target 0.0081: c = 0.233866, D: U0 |z| / (cos + sin) <= 0.94670 on all 143 gain cells; 16982 quadrature cells (self coefficient <= 0.016); E_vol = 179.794; sum x_Phi = 1.613e+80; x_end {'P': 3.979e+76, 'F': 7.397e+79, 'C': 4.921e+73, 'v': 66.86}  [14 s]
+   (b3) path bound at 0.0081: x_end {'P': 3.9789298056205703e+76, 'F': 7.397412316091911e+79, 'C': 4.920520934459774e+73} against the actual {'P': 0.689, 'F': 174.641, 'C': 3.946}
+   bridge from Z = 0.0027 to z = 0.0030: x_Phi ball 1.255e+19, double 1.263e+19 (ratio 0.993); x_P ball 1.129e+14, double 1.137e+14 (ratio 0.993)
+   bridge from Z = 0.0027 to z = 0.0035: x_Phi ball 7.5e+29, double 7.481e+29 (ratio 1.003); x_P ball 9.188e+24, double 9.164e+24 (ratio 1.003)
+   bridge from Z = 0.0027 to z = 0.0040: x_Phi ball 8.345e+37, double 8.24e+37 (ratio 1.013); x_P ball 1.335e+33, double 1.318e+33 (ratio 1.013)
+   planted truth, same constant gains (t = 0.0072): x at the target ball / trapezoid of j1_h2_M3.volterra: P 951148633876716857957933579638024324981183320218804053277297778756681728000.0000, F 406333779846104162175757675385139969359691323481993463638986212164470046720.0000, C 1027799054323518032680990805938943166310068647487411216590291906669741867008.0000
+target 0.00855: c = 0.03: REFUSED, gamma' leaves lemma S's domain D (U0 |z| / (cos + sin) up to 1.4340 > 1)
+   (d) c = 0.03 to 0.00855: refused: gamma' leaves lemma S's domain D (U0 |z| / (cos + sin) up to 1.4340 > 1)
+=> FAILED: planted recursion: ball / double of x_P = 951148633876716857957933579638024324981183320218804053277297778756681728000.0000 outside [0.995, 1.03]; planted recursion: ball / double of x_F = 406333779846104162175757675385139969359691323481993463638986212164470046720.0000 outside [0.995, 1.03]; planted recursion: ball / double of x_C = 1027799054323518032680990805938943166310068647487411216590291906669741867008.0000 outside [0.995, 1.03]

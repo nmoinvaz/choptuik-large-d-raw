@@ -1,0 +1,12 @@
+b5_formulas_M3: exit 0 : /home/sprite/venv/bin/python -c import sys; sys.argv=['x']; import b5_system as BS; BS.set_M(3); import b5_formulas as BF; import mpmath as mp; w=BF.checks(npts=3); print({k: mp.nstr(v,3) for k,v in w.items()}); sys.exit(0 if all(v<t for v,t in zip(w.values(),(1e-40,1e-40,1e-30,1e-30,1e-40))) else 1)
+check_M3: exit 0 : /home/sprite/venv/bin/python j1_h2_path_M3.py check --M=3
+check_M1: exit 0 : /home/sprite/venv/bin/python j1_h2_path_M3.py check --M=1
+mut_loopsign_M3: exit 1 : /home/sprite/venv/bin/python j1_h2_path_M3.py check --M=3 --mutate=loopsign
+mut_loopsign_M1: exit 1 : /home/sprite/venv/bin/python j1_h2_path_M3.py check --M=1 --mutate=loopsign
+mut_fastsign_M3: exit 1 : /home/sprite/venv/bin/python j1_h2_path_M3.py check --M=3 --mutate=fastsign
+mut_fastsign_M1: exit 1 : /home/sprite/venv/bin/python j1_h2_path_M3.py check --M=1 --mutate=fastsign
+mut_cell_M3: exit 1 : /home/sprite/venv/bin/python j1_h2_path_M3.py check --M=3 --mutate=cell
+mut_cell_M1: exit 1 : /home/sprite/venv/bin/python j1_h2_path_M3.py check --M=1 --mutate=cell
+refuse_c003: exit 1 : /home/sprite/venv/bin/python j1_h2_path_M3.py path --M=3 --targets=0.00855 --c=0.03
+bridge_M3: exit 0 : /home/sprite/venv/bin/python j1_h2_path_M3.py bridge --M=3 --path=/home/sprite/choptuik-large-d-raw/I364-h2path-sprite/path_M3_A.json,/home/sprite/choptuik-large-d-raw/I364-h2path-sprite/path_M3_B.json,/home/sprite/choptuik-large-d-raw/I364-h2path-sprite/path_M3_C.json,/home/sprite/choptuik-large-d-raw/I364-h2path-sprite/path_M3_D.json,/home/sprite/choptuik-large-d-raw/I364-h2path-sprite/path_M3_E.json,/home/sprite/choptuik-large-d-raw/I364-h2path-sprite/path_M3_F.json --lnn=82,89,100 --pad=5e-8,1e-12 --json=/home/sprite/choptuik-large-d-raw/I364-h2path-sprite/bridge_M3.json
+csv: exit 0 : /home/sprite/venv/bin/python j1_h2_path_M3.py csv --M=3 --path=/home/sprite/choptuik-large-d-raw/I364-h2path-sprite/path_M3_A.json,/home/sprite/choptuik-large-d-raw/I364-h2path-sprite/path_M3_B.json,/home/sprite/choptuik-large-d-raw/I364-h2path-sprite/path_M3_C.json,/home/sprite/choptuik-large-d-raw/I364-h2path-sprite/path_M3_D.json,/home/sprite/choptuik-large-d-raw/I364-h2path-sprite/path_M3_E.json,/home/sprite/choptuik-large-d-raw/I364-h2path-sprite/path_M3_F.json --sampled=/home/sprite/choptuik-large-d-raw/I364-h2path-sprite/sampled_path_M3.json,/home/sprite/choptuik-large-d-raw/I364-h2path-sprite/sampled_path_M3b.json --csv=/home/sprite/w364v/solver/proof/data/j1_h2_path_M3.csv

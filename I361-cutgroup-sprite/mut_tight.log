@@ -1,0 +1,6 @@
+facts: r_k <= k+1 for k >= 8: coefficients [135.7148842877892, 110.67367559335442, 19.445638605334537, 1.0] > 0: True; kappa0 = 3.286962628 > c^2 = 3.2761: True; xi = c/sqrt(kappa0) = 0.9983462518; theta = 1/xi = 1.0016565
+  t_(j+1)/t_j <= j + 1 for 8 <= j < 1499 (the table's own values): True
+== facts: ok
+gate: min over odd m in [101, 6001] of log10 T_m(L0)/(t_L0 U_m) >= 9.65026 at m = 101; the proof needs >= 9.7000: FAILS
+== gate: FAILS
+exit 1

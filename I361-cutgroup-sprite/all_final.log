@@ -1,0 +1,78 @@
+facts: r_k <= k+1 for k >= 8: coefficients [135.7148842877892, 110.67367559335442, 19.445638605334537, 1.0] > 0: True; kappa0 = 3.286962628 > c^2 = 3.2761: True; xi = c/sqrt(kappa0) = 0.9983462518; theta = 1/xi = 1.0016565
+  t_(j+1)/t_j <= j + 1 for 8 <= j < 1499 (the table's own values): True
+== facts: ok
+gate: min over odd m in [101, 6001] of log10 T_m(L0)/(t_L0 U_m) >= 9.65026 at m = 101; the proof needs >= 9.6500: ok
+== gate: ok
+slots: nu = 553
+  m =  101: max ln cut/slot_nu =   -644.51; first l with cut > slot_m: 251; Lemma 1: max ln(eps/bound) = -0.0006021 
+  m =  103: max ln cut/slot_nu =   -652.49; first l with cut > slot_m: 258; Lemma 1: max ln(eps/bound) = -1.711 
+  m =  151: max ln cut/slot_nu =   -776.44; first l with cut > slot_m: 418; Lemma 1: max ln(eps/bound) = -42.87 
+  m =  201: max ln cut/slot_nu =   -844.86; first l with cut > slot_m: 580; Lemma 1: max ln(eps/bound) = -85.86 
+  m =  301: max ln cut/slot_nu =   -857.22; first l with cut > slot_m: 902; Lemma 1: max ln(eps/bound) = -172 
+  m =  351: max ln cut/slot_nu =   -815.56; first l with cut > slot_m: None; Lemma 1: max ln(eps/bound) = -215.1 
+  m =  353: max ln cut/slot_nu =   -693.35; first l with cut > slot_m: 936; Lemma 1: max ln(eps/bound) = -97.45 
+slots: nu = 1437
+  m =  101: max ln cut/slot_nu =   -994.02; first l with cut > slot_m: 251; Lemma 1: max ln(eps/bound) = -0.0006021 
+  m =  103: max ln cut/slot_nu =  -1009.64; first l with cut > slot_m: 258; Lemma 1: max ln(eps/bound) = -1.711 
+  m =  151: max ln cut/slot_nu =  -1299.75; first l with cut > slot_m: 418; Lemma 1: max ln(eps/bound) = -42.87 
+  m =  201: max ln cut/slot_nu =  -1540.06; first l with cut > slot_m: 580; Lemma 1: max ln(eps/bound) = -85.86 
+  m =  301: max ln cut/slot_nu =  -1898.12; first l with cut > slot_m: 902; Lemma 1: max ln(eps/bound) = -172 
+  m =  351: max ln cut/slot_nu =  -2030.26; first l with cut > slot_m: 1063; Lemma 1: max ln(eps/bound) = -215.1 
+  m =  353: max ln cut/slot_nu =  -1913.78; first l with cut > slot_m: 936; Lemma 1: max ln(eps/bound) = -97.45 
+  m =  501: max ln cut/slot_nu =  -2107.09; first l with cut > slot_m: 1362; Lemma 1: max ln(eps/bound) = -173.4 
+  m = 1001: max ln cut/slot_nu =  -1762.96; first l with cut > slot_m: None; Lemma 1: max ln(eps/bound) = -430.5 
+== slots: ok
+stirling: 200000 random (nu, m, Lambda, l, L): max [ln summand - (q E + ln(q/Lambda) + 0.001)] = -0.003519; max (E - T(y)) = -0.0006109: ok
+== stirling: ok
+lemmaE: y in [1e-8, 1e-6]: E - T(y) < 0 on all of 3697 boxes: True
+lemmaE: y in [1e-6, 1e-4]: E - T(y) < 0 on all of 3283 boxes: True
+lemmaE: y in [1e-4, 1e-2]: E - T(y) < 0 on all of 2967 boxes: True
+lemmaE: y in [1e-2, 0.1]: E - T(y) < 0 on all of 1331 boxes: True
+lemmaE: y in [0.1, 0.5]: E - T(y) < 0 on all of 1265 boxes: True
+lemmaE: y in [0.5, 0.9]: E - T(y) < 0 on all of 1999 boxes: True
+lemmaE: y in [0.9, 0.999]: E - T(y) < 0 on all of 57719 boxes: True
+  without the factor (1 - y)^2 the exponent (X = xi, its maximizer then) is positive from y = 0.51: the bound (not the group) exceeds the slot there (sketch step 4)
+  (1 s)
+== lemmaE: ok
+closed: nu = 203: every (k, mS): min margin 45.402 at (k, mS) = (2, 202): ok
+closed: nu = 553: every (k, mS): min margin 45.417 at (k, mS) = (2, 552): ok
+closed: nu = 737: every (k, mS): min margin 45.419 at (k, mS) = (2, 736): ok
+closed: nu = 1437: every (k, mS): min margin 45.422 at (k, mS) = (2, 1436): ok
+closed: nu = 3001: lattice of 12 k's: min margin 45.424 at (k, T = nu - mS) = (2, 1): ok
+closed: nu = 10001: lattice of 13 k's: min margin 45.425 at (k, T = nu - mS) = (2, 1): ok
+closed: nu = 30001: lattice of 14 k's: min margin 45.426 at (k, T = nu - mS) = (2, 1): ok
+closed: nu = 100001: lattice of 15 k's: min margin 45.426 at (k, T = nu - mS) = (2, 1): ok
+closed: nu = 300001: lattice of 16 k's: min margin 45.426 at (k, T = nu - mS) = (2, 1): ok
+closed: nu = 1000001: lattice of 17 k's: min margin 45.426 at (k, T = nu - mS) = (2, 1): ok
+closed: nu = 10^9 + 1: lattice of 19 k's: min margin 45.426 at (k, T = nu - mS) = (2, 1): ok
+closed: nu = 10^12 + 1: lattice of 19 k's: min margin 45.426 at (k, T = nu - mS) = (2, 1): ok
+closed: nu = 10^18 + 1: lattice of 19 k's: min margin 45.426 at (k, T = nu - mS) = (2, 1): ok
+closed: nu = 10^30 + 1: lattice of 19 k's: min margin 45.426 at (k, T = nu - mS) = (2, 1): ok
+closed: nu = 10^60 + 1: lattice of 19 k's: min margin 45.426 at (k, T = nu - mS) = (2, 1): ok
+closed: nu = 10^100 + 1: lattice of 19 k's: min margin 45.426 at (k, T = nu - mS) = (2, 1): ok
+closed: nu = 10^200 + 1: lattice of 19 k's: min margin 45.426 at (k, T = nu - mS) = (2, 1): ok
+closed: nu = 10^300 + 1: lattice of 19 k's: min margin 45.426 at (k, T = nu - mS) = (2, 1): ok
+closed: nu = 553, S = both tails (101, nu - 102): margin 45.42, with the true sum of squares 400.3
+closed: nu = 1437, S = both tails (101, nu - 102): margin 45.42, with the true sum of squares 409.7
+closed: nu = 1000001, S = both tails (101, nu - 102): margin 45.43, with the true sum of squares 411.0
+closed: nu = 10^30 + 1, S = both tails (101, nu - 102): margin 45.43, with the true sum of squares 411.0
+  (14 s)
+== closed: ok
+direct: nu = 553 n=2 (every composition): 7832 configurations, L sampled in [150, L0(nu) - 1] (below L0(101) = 183 no tail is cut: the group is the all-slot sum); max ln(group / slot) = -53.83 at (101, 451), L = 150; max ln(bound / slot) = -53.83; max ln(group / bound) = 2.046e-12; max ln(cut part of the bound / (1 - rho^L)) = -329.3: ok  [19 s]
+direct: nu = 553 n=3 (coarse grid): 53 configurations, L sampled in [150, L0(nu) - 1] (below L0(101) = 183 no tail is cut: the group is the all-slot sum); max ln(group / slot) = -113.4 at (101, 101, 351), L = 150; max ln(bound / slot) = -113.4; max ln(group / bound) = 1.364e-12; max ln(cut part of the bound / (1 - rho^L)) = -542: ok  [20 s]
+direct: nu = 553 n=4 (coarse grid): 41 configurations, L sampled in [150, L0(nu) - 1] (below L0(101) = 183 no tail is cut: the group is the all-slot sum); max ln(group / slot) = -211.3 at (107, 107, 107, 201), L = 150; max ln(bound / slot) = -211.3; max ln(group / bound) = 7.958e-13; max ln(cut part of the bound / (1 - rho^L)) = -604.8: ok  [22 s]
+direct: nu = 737 n=2 (every composition): 18090 configurations, L sampled in [150, L0(nu) - 1] (below L0(101) = 183 no tail is cut: the group is the all-slot sum); max ln(group / slot) = -40.94 at (101, 635), L = 150; max ln(bound / slot) = -40.94; max ln(group / bound) = 3.297e-12; max ln(cut part of the bound / (1 - rho^L)) = -346.3: ok  [44 s]
+direct: nu = 737 n=3 (coarse grid): 133 configurations, L sampled in [150, L0(nu) - 1] (below L0(101) = 183 no tail is cut: the group is the all-slot sum); max ln(group / slot) = -124 at (107, 151, 451), L = 150; max ln(bound / slot) = -124; max ln(group / bound) = 2.387e-12; max ln(cut part of the bound / (1 - rho^L)) = -654.2: ok  [47 s]
+direct: nu = 737 n=4 (coarse grid): 144 configurations, L sampled in [150, L0(nu) - 1] (below L0(101) = 183 no tail is cut: the group is the all-slot sum); max ln(group / slot) = -175.2 at (107, 107, 151, 351), L = 150; max ln(bound / slot) = -175.2; max ln(group / bound) = 2.501e-12; max ln(cut part of the bound / (1 - rho^L)) = -689.8: ok  [51 s]
+direct: nu = 1437 n=2 (every composition): 95790 configurations, L sampled in [150, L0(nu) - 1] (below L0(101) = 183 no tail is cut: the group is the all-slot sum); max ln(group / slot) = -21.23 at (101, 1335), L = 150; max ln(bound / slot) = -21.23; max ln(group / bound) = 1.438e-11; max ln(cut part of the bound / (1 - rho^L)) = -367.3: ok  [285 s]
+direct: nu = 1437 n=3 (coarse grid): 470 configurations, L sampled in [150, L0(nu) - 1] (below L0(101) = 183 no tail is cut: the group is the all-slot sum); max ln(group / slot) = -73.62 at (107, 201, 1101), L = 150; max ln(bound / slot) = -73.62; max ln(group / bound) = 6.821e-12; max ln(cut part of the bound / (1 - rho^L)) = -826.6: ok  [300 s]
+direct: nu = 1437 n=4 (coarse grid): 325 configurations, L sampled in [150, L0(nu) - 1] (below L0(101) = 183 no tail is cut: the group is the all-slot sum); max ln(group / slot) = -234.5 at (251, 351, 351, 351), L = 150; max ln(bound / slot) = -234.5; max ln(group / bound) = 2.501e-12; max ln(cut part of the bound / (1 - rho^L)) = -966.1: ok  [321 s]
+== direct: ok
+direct_cut: nu = 553, n = 2: 7832 configurations, every nonempty S, sampled L: max ln(true r_S / D_S) = -0.0006021 at (101, 101), S, L = ((101,), 183); max ln(r_S / (1 - rho^L)) = -447.5: ok  [16 s]
+direct_cut: nu = 553, n = 3: 53 configurations, every nonempty S, sampled L: max ln(true r_S / D_S) = -0.0006021 at (101, 101, 101), S, L = ((101,), 183); max ln(r_S / (1 - rho^L)) = -542.7: ok  [19 s]
+direct_cut: nu = 553, n = 4: 41 configurations, every nonempty S, sampled L: max ln(true r_S / D_S) = -0.0006021 at (101, 101, 101, 101), S, L = ((101,), 183); max ln(r_S / (1 - rho^L)) = -604.8: ok  [24 s]
+direct_cut: nu = 737, n = 2: 18090 configurations, every nonempty S, sampled L: max ln(true r_S / D_S) = -0.0006021 at (101, 101), S, L = ((101,), 183); max ln(r_S / (1 - rho^L)) = -504.8: ok  [45 s]
+direct_cut: nu = 737, n = 3: 133 configurations, every nonempty S, sampled L: max ln(true r_S / D_S) = -0.0006021 at (101, 101, 101), S, L = ((101,), 183); max ln(r_S / (1 - rho^L)) = -654.2: ok  [51 s]
+direct_cut: nu = 1437, n = 2: 95790 configurations, every nonempty S, sampled L: max ln(true r_S / D_S) = -0.0006021 at (101, 101), S, L = ((101,), 183); max ln(r_S / (1 - rho^L)) = -633.6: ok  [294 s]
+== direct_cut: ok
+exit 0

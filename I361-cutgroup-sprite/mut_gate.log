@@ -1,0 +1,61 @@
+facts: r_k <= k+1 for k >= 8: coefficients [135.7148842877892, 110.67367559335442, 19.445638605334537, 1.0] > 0: True; kappa0 = 3.286962628 > c^2 = 3.2761: True; xi = c/sqrt(kappa0) = 0.9983462518; theta = 1/xi = 1.0016565
+  t_(j+1)/t_j <= j + 1 for 8 <= j < 1499 (the table's own values): True
+== facts: ok
+gate: min over odd m in [101, 6001] of log10 T_m(L0)/(t_L0 U_m) >= 9.65026 at m = 101; the proof needs >= -9.0000: ok
+== gate: ok
+slots: nu = 553
+  m =  101: max ln cut/slot_nu =   -644.51; first l with cut > slot_m: 251; Lemma 1: max ln(eps/bound) = -42.94 
+  m =  103: max ln cut/slot_nu =   -652.49; first l with cut > slot_m: 258; Lemma 1: max ln(eps/bound) = -44.65 
+  m =  151: max ln cut/slot_nu =   -776.44; first l with cut > slot_m: 418; Lemma 1: max ln(eps/bound) = -85.82 
+  m =  201: max ln cut/slot_nu =   -844.86; first l with cut > slot_m: 580; Lemma 1: max ln(eps/bound) = -128.8 
+  m =  301: max ln cut/slot_nu =   -857.22; first l with cut > slot_m: 902; Lemma 1: max ln(eps/bound) = -214.9 
+  m =  351: max ln cut/slot_nu =   -815.56; first l with cut > slot_m: None; Lemma 1: max ln(eps/bound) = -258.1 
+  m =  353: max ln cut/slot_nu =   -693.35; first l with cut > slot_m: 936; Lemma 1: max ln(eps/bound) = -140.4 
+slots: nu = 1437
+  m =  101: max ln cut/slot_nu =   -994.02; first l with cut > slot_m: 251; Lemma 1: max ln(eps/bound) = -42.94 
+  m =  103: max ln cut/slot_nu =  -1009.64; first l with cut > slot_m: 258; Lemma 1: max ln(eps/bound) = -44.65 
+  m =  151: max ln cut/slot_nu =  -1299.75; first l with cut > slot_m: 418; Lemma 1: max ln(eps/bound) = -85.82 
+  m =  201: max ln cut/slot_nu =  -1540.06; first l with cut > slot_m: 580; Lemma 1: max ln(eps/bound) = -128.8 
+  m =  301: max ln cut/slot_nu =  -1898.12; first l with cut > slot_m: 902; Lemma 1: max ln(eps/bound) = -214.9 
+  m =  351: max ln cut/slot_nu =  -2030.26; first l with cut > slot_m: 1063; Lemma 1: max ln(eps/bound) = -258.1 
+  m =  353: max ln cut/slot_nu =  -1913.78; first l with cut > slot_m: 936; Lemma 1: max ln(eps/bound) = -140.4 
+  m =  501: max ln cut/slot_nu =  -2107.09; first l with cut > slot_m: 1362; Lemma 1: max ln(eps/bound) = -216.4 
+  m = 1001: max ln cut/slot_nu =  -1762.96; first l with cut > slot_m: None; Lemma 1: max ln(eps/bound) = -473.4 
+== slots: ok
+stirling: 200000 random (nu, m, Lambda, l, L): max [ln summand - (q E + ln(q/Lambda) + 0.001)] = -0.003519; max (E - T(y)) = -0.0006109: ok
+== stirling: ok
+lemmaE: y in [1e-8, 1e-6]: E - T(y) < 0 on all of 3697 boxes: True
+lemmaE: y in [1e-6, 1e-4]: E - T(y) < 0 on all of 3283 boxes: True
+lemmaE: y in [1e-4, 1e-2]: E - T(y) < 0 on all of 2967 boxes: True
+lemmaE: y in [1e-2, 0.1]: E - T(y) < 0 on all of 1331 boxes: True
+lemmaE: y in [0.1, 0.5]: E - T(y) < 0 on all of 1265 boxes: True
+lemmaE: y in [0.5, 0.9]: E - T(y) < 0 on all of 1999 boxes: True
+lemmaE: y in [0.9, 0.999]: E - T(y) < 0 on all of 57719 boxes: True
+  without the factor (1 - y)^2 the exponent (X = xi, its maximizer then) is positive from y = 0.51: the bound (not the group) exceeds the slot there (sketch step 4)
+  (1 s)
+== lemmaE: ok
+closed: nu = 203: every (k, mS): min margin -40.485 at (k, mS) = (2, 202): FAILS
+closed: nu = 553: every (k, mS): min margin -103.579 at (k, mS) = (5, 552): FAILS
+closed: nu = 737: every (k, mS): min margin -145.373 at (k, mS) = (7, 736): FAILS
+closed: nu = 1437: every (k, mS): min margin -291.166 at (k, mS) = (14, 1436): FAILS
+closed: nu = 3001: lattice of 12 k's: min margin -602.822 at (k, T = nu - mS) = (29, 1): FAILS
+closed: nu = 10001: lattice of 13 k's: min margin -2055.064 at (k, T = nu - mS) = (99, 1): FAILS
+closed: nu = 30001: lattice of 14 k's: min margin -6160.449 at (k, T = nu - mS) = (297, 1): FAILS
+closed: nu = 100001: lattice of 15 k's: min margin -20526.656 at (k, T = nu - mS) = (990, 1): FAILS
+closed: nu = 300001: lattice of 16 k's: min margin -61570.622 at (k, T = nu - mS) = (2970, 1): FAILS
+closed: nu = 1000001: lattice of 17 k's: min margin -205221.859 at (k, T = nu - mS) = (9900, 1): FAILS
+closed: nu = 10^9 + 1: lattice of 19 k's: min margin -205234874.660 at (k, T = nu - mS) = (9900990, 1): FAILS
+closed: nu = 10^12 + 1: lattice of 19 k's: min margin -205234862300.671 at (k, T = nu - mS) = (9900990099, 1): FAILS
+closed: nu = 10^18 + 1: lattice of 19 k's: min margin -205234862279535552.000 at (k, T = nu - mS) = (9900990099009900, 1): FAILS
+closed: nu = 10^30 + 1: lattice of 19 k's: min margin -205234862279535541284635672576.000 at (k, T = nu - mS) = (9900990099009900990099009900, 1): FAILS
+closed: nu = 10^60 + 1: lattice of 19 k's: min margin -205234862279535555947720089662641478133000043370529572257792.000 at (k, T = nu - mS) = (9900990099009900990099009900990099009900990099009900990099, 1): FAILS
+closed: nu = 10^100 + 1: lattice of 19 k's: min margin -2052348622795355188483569090546663713083796466525647713693154208060302332392119139625666022452756480.000 at (k, T = nu - mS) = (99009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099, 1): FAILS
+closed: nu = 10^200 + 1: lattice of 19 k's: min margin -20523486227953555636785692280901064691186451195483957403197045744929170642231634017212337681618689894038215685014838695967434886693828193380837519200856830095487780765008693899933311809491018480353280.000 at (k, T = nu - mS) = (990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990098, 101): FAILS
+closed: nu = 10^300 + 1: lattice of 19 k's: min margin -205234862279535581395041659142287515926617626626424995657511711754601840219232371730163001017829286368604061804375190204817731017600652113563601070613308681210749943225824759056351156749974468357632920042855998664592404831993247127195577461506731843899548614308061336852542556986176618090219341611008.000 at (k, T = nu - mS) = (9900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990099009900990098, 101): FAILS
+closed: nu = 553, S = both tails (101, nu - 102): margin -40.47, with the true sum of squares 314.4
+closed: nu = 1437, S = both tails (101, nu - 102): margin -40.46, with the true sum of squares 323.8
+closed: nu = 1000001, S = both tails (101, nu - 102): margin -40.46, with the true sum of squares 325.2
+closed: nu = 10^30 + 1, S = both tails (101, nu - 102): margin -40.46, with the true sum of squares 325.2
+  (13 s)
+== closed: FAILS
+exit 1

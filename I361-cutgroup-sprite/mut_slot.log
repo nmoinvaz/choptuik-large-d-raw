@@ -1,0 +1,25 @@
+facts: r_k <= k+1 for k >= 8: coefficients [135.7148842877892, 110.67367559335442, 19.445638605334537, 1.0] > 0: True; kappa0 = 3.286962628 > c^2 = 3.2761: True; xi = c/sqrt(kappa0) = 0.9983462518; theta = 1/xi = 1.0016565
+  t_(j+1)/t_j <= j + 1 for 8 <= j < 1499 (the table's own values): True
+== facts: ok
+gate: min over odd m in [101, 6001] of log10 T_m(L0)/(t_L0 U_m) >= 9.65026 at m = 101; the proof needs >= 9.6500: ok
+== gate: ok
+slots: nu = 553
+  m =  101: max ln cut/slot_m =   1736.78; first l with cut > slot_m: 251; Lemma 1: max ln(eps/bound) = -0.0006021  FAILS
+  m =  103: max ln cut/slot_m =   1703.13; first l with cut > slot_m: 258; Lemma 1: max ln(eps/bound) = -1.711  FAILS
+  m =  151: max ln cut/slot_m =   1071.49; first l with cut > slot_m: 418; Lemma 1: max ln(eps/bound) = -42.87  FAILS
+  m =  201: max ln cut/slot_m =    638.17; first l with cut > slot_m: 580; Lemma 1: max ln(eps/bound) = -85.86  FAILS
+  m =  301: max ln cut/slot_m =    107.62; first l with cut > slot_m: 902; Lemma 1: max ln(eps/bound) = -172  FAILS
+  m =  351: max ln cut/slot_m =    -61.32; first l with cut > slot_m: None; Lemma 1: max ln(eps/bound) = -215.1 
+  m =  353: max ln cut/slot_m =     52.25; first l with cut > slot_m: 936; Lemma 1: max ln(eps/bound) = -97.45  FAILS
+slots: nu = 1437
+  m =  101: max ln cut/slot_m =   8936.50; first l with cut > slot_m: 251; Lemma 1: max ln(eps/bound) = -0.0006021  FAILS
+  m =  103: max ln cut/slot_m =   8840.10; first l with cut > slot_m: 258; Lemma 1: max ln(eps/bound) = -1.711  FAILS
+  m =  151: max ln cut/slot_m =   6984.29; first l with cut > slot_m: 418; Lemma 1: max ln(eps/bound) = -42.87  FAILS
+  m =  201: max ln cut/slot_m =   5635.70; first l with cut > slot_m: 580; Lemma 1: max ln(eps/bound) = -85.86  FAILS
+  m =  301: max ln cut/slot_m =   3812.97; first l with cut > slot_m: 902; Lemma 1: max ln(eps/bound) = -172  FAILS
+  m =  351: max ln cut/slot_m =   3152.26; first l with cut > slot_m: 1063; Lemma 1: max ln(eps/bound) = -215.1  FAILS
+  m =  353: max ln cut/slot_m =   3247.66; first l with cut > slot_m: 936; Lemma 1: max ln(eps/bound) = -97.45  FAILS
+  m =  501: max ln cut/slot_m =   1888.11; first l with cut > slot_m: 1362; Lemma 1: max ln(eps/bound) = -173.4  FAILS
+  m = 1001: max ln cut/slot_m =   -154.03; first l with cut > slot_m: None; Lemma 1: max ln(eps/bound) = -430.5 
+== slots: FAILS
+exit 1
