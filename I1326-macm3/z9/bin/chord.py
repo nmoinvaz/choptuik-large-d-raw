@@ -29,3 +29,10 @@ sH = -mp.inverse(mp.matrix([[Dg[i, j] for j in H] for i in H])) * mp.matrix([g[i
 r6 = mp.matrix([g[i] + sum(Dg[i, j] * sH[j - 2] for j in H) for i in (0, 1)])
 st = -mp.inverse(S) * r6
 print('chord step from it6', mp.nstr(st[0], 6), mp.nstr(st[1], 6), ' true', mp.nstr(m(z[0]) - m(h['p_in'][0]), 6), mp.nstr(m(z[1]) - m(h['p_in'][1]), 6))
+
+j = json.load(open('jac7_z7.json'))
+S = mp.matrix([[m(x) for x in r] for r in j['S']])
+st = -mp.inverse(S) * r
+print('accurate S7, step from M5 zero', mp.nstr(st[0], 6), mp.nstr(st[1], 6))
+st = -mp.inverse(S) * r6
+print('accurate S7, step from it6   ', mp.nstr(st[0], 6), mp.nstr(st[1], 6))

@@ -37,5 +37,5 @@ agree on the limit without the truncated models.
 The (A, w) full step from a tuned state is noise unless the inner step is about 1e-20 (the raw outer Schur
 complement is about 4e-26). r1 is accurate much earlier. Change of method: outer steps d = -S^-1 r1 with S from
 an M = 7 evaluation at the M = 7 zero (11 min), updated by Broyden, and a final M = 9 evaluation whose own full
-step is the bar. Forecast: zero by 16:00 UTC (15:00 to 17:00); first chord step (A, w) within 30% of
-(-1e-4, +1.3e-3) in w.
+step is the bar. Forecast: zero by 16:00 UTC (15:00 to 17:00); first chord step in (A, w/w_inf) within 30% of
+(-1e-4, +1.3e-3).
