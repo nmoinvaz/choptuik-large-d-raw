@@ -1,1 +1,6 @@
 start z2 D 1291 ks 1954 kc 220 a 8.0 threads 4 cap 8 h commit 0014a466 12-23 10:56:33
+wrapper stopped by hand before the ks gate (t5: check the held state before harmonic 5); the held solve runs on 12-23 10:58:08
+jump ks gate 1954 (rc 0) 12-23 11:08:12
+held solve goes on from its saved state, --it_max 30, threads 4 commit 0014a466 12-23 11:08:12
+jump2 rc 1 12-23 11:20:19
+retry: the same held solve from the same seed with --jac qq --res od (the dd Jacobian may not resolve Delta's weak direction, gain 1e20..1e24), threads 4 commit 0014a466 12-23 11:31:22
