@@ -28,3 +28,5 @@ against the exact recursion), its mutations (`rest_K7_J200_*.log`, `rest_*_tau2.
 `signed/` (2026-12-22, notes/P6_route3.md 10.14): `F.json`, `F17.json` (dumps of `route3_open.py --dump`, K = 13 and 17), the logs of `route3_signed.py` (`runall_final.log` holds every mode and control), `forecast.md`, `REPORT.md`. `review/`: a second implementation of the majorant, written from the note's formulas, at L0 = 25 and 40.
 
 `super/` (2026-12-22, notes/P6_route3.md 10.15): `forecast.md`, `REPORT.md`, the logs of `route3_super.py` (referee, tables, template, tail factors, late level, controls) and `F17.json`, the K = 17 dump it reads.
+
+`lemmaz/` (2026-12-23, notes/P6_route3.md 10.16): the logs of `route3_super.py --lemmaz`, `--template`, `--linshare` and `--rho`, the controls and `forecast.md`. `lemmaz_rerun/`: the same commands and controls run again on a sprite from the merged code, and `route3_lemmaz_check.py`, a second evaluation of the constants; `summary.txt` lists each run's exit code and the code wanted.
