@@ -2,18 +2,31 @@
 
 Machine: macbook-air-m3 (Apple M3). Issue: https://github.com/nmoinvaz/choptuik-large-d/issues/1326
 
-2026-12-23, `solver/proof/m7_wind.py tune` and `m7_zero_mp.py` on main's code (faf35ad5), python-flint 0.9.0, FLINT
-3.6.0. Every run is nice 19, one thread.
+2026-12-23, `solver/proof/m7_wind.py tune`, `m7_zero_mp.py` and `bin/jac.py` on main's code (faf35ad5),
+python-flint 0.9.0, FLINT 3.6.0. Every run is nice 19, one thread. A gamma run used about six cores beside them.
 
-- `forecast.md`: written before the runs, with what was added during them.
+- `forecast.md`: written before the runs, with what was added during them and how each forecast scored.
 - `m7_repro/`: one M = 7 evaluation of the stored second zero at radius 0.10 (|g| 1.044e-20, as stored).
 - `p9_start.txt`: the M = 9 start: A, w/w_inf of the M = 7 second zero and the harmonics with F9 = F7^2/F5.
-- `tune/`: the M = 9 tunes. `tune_p1_r10` is at the M = 7 second zero, radius 0.10; `tune_p1_r11` (radius 0.11) was
-  stopped after its first evaluation passed 45 minutes and has no json.
+- `tune/`: the `m7_wind.py` tunes. `tune_p1_r10` is at the M = 7 second zero, radius 0.10; `tune_p1_r11` (radius
+  0.11) was stopped after its first evaluation passed 45 minutes and has no json; `tune_p2_r10` at another point was
+  stopped after two evaluations.
 - `d5/`: the M = 7 tune at the M = 5 second zero, radius 0.10, and its r1 in hier.py's units.
-- `jac/`: one M = 7 evaluation at the M = 7 second zero, with the outer Jacobian S = Dg_oo + Dg_oH C at full precision.
+- `jac/`: one evaluation per file, with the step, r1, the outer Jacobian S and C. `jac7_*` is M = 7 at its zero.
+  `jac9_z7*` is M = 9 at the M = 7 zero (`z7_r09*` at radius 0.09, `z7c_h1` at num_rate 1.0, `z7c40` at num_tol
+  1e-40), `z1*` at a chord step from it, `fd_A*`, `fd_w*` at offsets of 1e-6 in A and w/w_inf, `zs*` at the Newton
+  point of `fdS.json`.
+- `fdS.json`: S at M = 9 from differences of r1, and the Newton point (`bin/fdS.py`).
 - `control/`: the coupling-flip control, stopped after its second iteration, where the harmonics had reached 13.
+- `r09/`: a radius-0.09 `m7_wind.py` tune at the M = 7 zero, stopped before r1 converged.
 - `bin/`: the shell and Python helpers.
 
-The (A, w) full step of a tune record is noise unless its inner step is about 1e-20: the raw outer Schur complement
-is about 4e-26. r1 is accurate much earlier.
+## Reading a record
+
+The harmonics of a record are tuned only after Newton has converged, one record per step (`bin/nextp.py`).
+
+- **r1** is converged when the next step's record reproduces it. It does so to all 10 printed digits at `z7c`/`z7d`
+  and `z7_r09`/`z7_r09_2`. Records before that are off by 5% (`z7b`) to many orders of magnitude (`z1b`, `zs`).
+- **S from one record is not usable.** `z7c` and `z7d` share r1 and C (to 1e-7) and have different S. Use
+  differences of r1 (`fdS.json`).
+- num_rate 1.0 and num_tol 1e-40 give the same r1, S and step as the defaults, to every printed digit.
