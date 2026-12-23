@@ -126,6 +126,11 @@ known_D1291/jump). `second.sh`, `verdict.py`, `variant_state.py`: copies of I132
   At D 1291 the same full solve moves Delta by +1.7857e-9 against the first-order +1.786e-9 (`h13_z1/D1291_full`; |F|
   stops at 2.2e-31, later steps 1e-17 each). A release's own first step there, through a quad-double Jacobian, gave
   -9.7e-10, so its sign was wrong.
+  Harmonic 15 freed the same way (`h15full.sh`, `h15_z1/`), from the harmonic 13 solve's end state: the first step moves
+  Delta by -2.1e-16 at D 360 and +7.4e-18 at D 1291. Neither is larger than the steps at the floor (2.7e-16 and 1.4e-17),
+  so the error of those two rows is the larger of the two, not a bound. With 13 and 15 both at the floor, the -5.6e-7
+  that harmonics to 21 gave at D 1291 was noise.
+  `fullq.sh` runs both full solves at the other D behind the walk.
   The same shift with harmonics to 21 free is not usable: converged again, D 360 went from -6.6e-10 to +1.36e-8 (gain
   1.3e45 to 2.5e46).
 
