@@ -1,0 +1,24 @@
+start 2026-12-23 23:16:46
+centre x = ['3.66191024059821195758756628269135679556375218423310827263408', '1.10297418270146231910500081290982767965012325275610791879183', '0.280635197338967116794848998753024849124055321926724553724668', '0.0194598009346244590701327564642132502593779331339158617990235', '0.0224339798865557785393927592824276519086922032011407829451078', '0.00279824463107907946407521944919098348970403216794269712943715'] (--x)
+lemma S (M = 5) on D (R+ = 0.07^2 = 0.0049, U0 = sqrt2/R+ = 288.6), parameters x^ +- 1e-6: N = 108, k = 20 (forcing allows 107), a_eff = 0.3046
+M = 5, r0 = [0.070000 +/- 1e-10] (R = r0^2), arg xi = 1.178097, kernel rate a = 0.30455, splitting plain: N = 108 terms, weight exponent k = 20 (forcing allows 107)
+  residual numerators: lower coefficients all contain 0: True; first nonzero orders [107, 108] (structural, N for p and v and N - 1 for c: True)
+  forcing ||T(0)||_w <= 2.532e+34
+  largest Lipschitz entries (unweighted): v+5<-p+5 5.41, v-5<-p-5 5.41, v+3<-p+3 2.54, v-3<-p-3 2.54, v+1<-p+1 0.846, v-1<-p-1 0.846
+  contraction constant (weighted max norm) <= 0.7027
+  ball rho = 3.407e+35: ||T(0)|| + Lip rho = 2.648e+35 < rho: True
+  => fixed point exists and is unique in the ball: True; |eta| <= 1.43e-11 at |z| = R (p, v, c variables)
+  D covers the real segment 0 < xi <= 0.05886, and directions arg z <= 3pi/4 - 0.4 up to |xi| = 0.04368 (|u| >= 524.1)
+old sector lemma (M = 5, rays |arg xi - 3pi/8| <= 0.2, |xi| <= 0.1, diag): contraction 1240413678403.7861, F + Lip rho < rho: False, ok False
+old sector radius rO = 0.1 reaches lemma S's radius (rO^2 >= R+ sin 0.4): True
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-360s5/solver/proof/lemma6_sector_M.py", line 202, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/nathan/Source/choptuik-360s5/solver/proof/lemma6_sector_M.py", line 186, in main
+    Rr = flat_estimate_M(S, Z, diag=False)
+  File "/home/nathan/Source/choptuik-360s5/solver/proof/lemma6_sector_M.py", line 114, in flat_estimate_M
+    raise ValueError("Z beyond the real reach of D")
+ValueError: Z beyond the real reach of D
+end 2026-12-23 23:16:57
+rc 1
