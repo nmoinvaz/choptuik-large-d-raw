@@ -1,0 +1,16 @@
+| K | closes | xh | vh | eh | theta | kappa1..4 | psi1 | gates (worst actual / bound) |
+|---|---|---|---|---|---|---|---|---|
+Traceback (most recent call last):
+  File "/home/sprite/w361n/solver/proof/route3_super.py", line 1932, in <module>
+    sys.exit(0 if main() else 1)
+                  ~~~~^^
+  File "/home/sprite/w361n/solver/proof/route3_super.py", line 1897, in main
+    return uniform_report([a for a in args[3].split(",")], int(args[1]), int(args[2]))
+  File "/home/sprite/w361n/solver/proof/route3_super.py", line 1860, in uniform_report
+    ok, o = uniform_lemma(arb(K), nu0, Nd)
+            ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w361n/solver/proof/route3_super.py", line 1468, in uniform_lemma
+    P_g = _pairsup(2, 2, "o", "o", 2, Nd, inv)                     # k^2 sum over odd k1 of (k1 (k - k1))^-2, k even >= 2
+  File "/home/sprite/w361n/solver/proof/route3_super.py", line 1368, in _pairsup
+    raise RuntimeError(f"closed pair-sum bound {best} below the exact sum at nu = {nu}")
+RuntimeError: closed pair-sum bound 2.0000000000000000000000000000000000000000000000000000000000 below the exact sum at nu = 602

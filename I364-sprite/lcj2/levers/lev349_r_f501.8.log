@@ -1,0 +1,14 @@
+Lever estimates for Theorem B(3)'s ln n0 (double precision; numerical evidence and conjecture, not bounds)
+  f1 = certified x_Phi sum / actual at u* = 0.0081 (M = 1) = 8.073e+04 / 166.1 = 486.2 (ln f1 = 6.19)
+  M = 3: mu+ = 2.237009, ||V|| = 1.3991, ||V^-1|| = 1.6602 (inner files); held at M = 1: ||l~|| = 3.0556e-06, J_D, J(X), box h (--margin: replaced, below); r(u*) stands in for both ||R|| and eps_L (as at M = 1)
+  control (M = 1: u* = 0.0081, f = f1, ||R|| = 0.649, h = 1e-9): degree 89.632, Krawczyk 88.864; reproduction 89.632, 88.864: PASS
+  B8: closes to rho_max = 0.01013, fails at 0.01083; s_* = 0.3135 -14.81 rho, zero at rho = 0.0212; arc mode (gamma0 = 0.3): ln n >= 11.63 (desk)
+  --margin=/home/sprite/out364n/rawsprite/I364-sprite/margin/margin_M3.json box svd_1e-09 (calibrated to the certified M = 1): ||l~|| = 3.0556e-06, min over dX of |J_D| = 1.8935e-10 at h = 1e-09; degree test only (no Krawczyk in R^4); the (b) and (c) columns are not printed
+  lever (a), term by term at f = 1 (f = f1 adds ln f1 = 6.22 to ln(x_Phi sum)); h = 1e-9
+   Z_b      1/(2u*)  (1-mu+)ln u*  ln||V^-1||  ln x_Phi   B7 margin | degree  Krawczyk | ln n0 (a)  f = f1
+  0.00349  143.266        6.999       0.507     6.419      10.785 |  167.98   167.98 |  167.98   174.19  | floor 64.97:  167.98  174.19
+  best over Z_b, f1 = 501.8 (ln f1 = 6.22): f = 1: 167.98 at Z_b = 0.00349; f = f1: 174.19 at Z_b = 0.00349; with the B8 floor 64.97: 167.98 (f = 1), 174.19 (f = f1)
+  B8's s_* between stored rows: slopes -14.40, -14.62, -14.87, -15.17
+  finite D: D = 5e4: ln n = ln(D - 2) = 10.82   (README: full solves to D = 5x10^4 (far points; numerical evidence))
+  finite D: D = 4000: ln n = ln(D - 2) = 8.29   (README: the double-double ladder D 250-4000 (numerical evidence))
+  finite D: D = 73: ln n = ln(D - 2) = 4.26   (README: double-double solves D 3.02-73 (numerical evidence))

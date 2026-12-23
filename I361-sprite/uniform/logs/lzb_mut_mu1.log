@@ -1,0 +1,8 @@
+[9 s] exact majorant table of the orders <= 99 at L0 = 90
+mu = 1/2, q = 1/50, rho = 6/5; the shape u_l falls like mu w^2 / (4 (l + 1)) beyond l = 25
+| nu | l window | max B0/D | max B1/D | max B2/D | max (B0 + B1 + B2)/D at l |
+|---|---|---|---|---|---|
+| 1001 | [0, 25) | 2.657e-65 | 0.1326 | 0.01201 | 0.1447 (24) |
+| 1001 | [25, 90) | D_l <= 0 |||| FAILS
+[9 s] nu = 1001 done
+gate: (B0 + B1 + B2)/D < 1 for every l < min(L0, 1.8 nu) at every nu listed: FAILS

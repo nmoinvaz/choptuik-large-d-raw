@@ -1,0 +1,46 @@
+uniform_close | route3_super.py --uniform 151 600 6,5,4.5,4.2 | exit 0 | 2026-12-23 04:51
+uniform_fail | route3_super.py --uniform 151 600 4.15,4,3.5,2.9 | exit 1 | 2026-12-23 04:52
+uniform_mut_kappa | route3_super.py --mutate=uni_kappa --uniform 151 600 5 | exit 1 | 2026-12-23 04:52
+uniform_mut_w1 | route3_super.py --mutate=uni_w1 --uniform 151 600 5 | exit 1 | 2026-12-23 04:52
+lzb_ref_L25 | route3_super.py --lemmaz_big 25 1/2 501,1001 | exit 0 | 2026-12-23 04:52
+lzb_pass_L90_1001 | route3_super.py --lemmaz_big 90 1/2 1001 | exit 0 | 2026-12-23 04:53
+lzb_mut_mu1 | route3_super.py --mutate=lzb_mu1 --lemmaz_big 90 1/2 1001 | exit 1 | 2026-12-23 04:53
+level_K4.2 | route3_super.py --levelscan 4.2 0.54,0.8,0.9,0.95,0.99 0.02,0.035 101,151,251,301,501,1001,2001 | exit 0 | 2026-12-23 04:53
+level_K5 | route3_super.py --levelscan 5 0.54,0.8,0.9,0.95,0.99 0.02,0.035 101,151,251,301,501,1001,2001 | exit 0 | 2026-12-23 04:54
+level_K6 | route3_super.py --levelscan 6 0.54,0.8,0.9,0.95,0.99 0.02,0.035 101,151,251,301,501,1001,2001 | exit 1 | 2026-12-23 04:54
+level_ctrl_10p16 | route3_super.py --levelscan 4.2 0.54 0.02 101,251,501,1001,2001 | exit 1 | 2026-12-23 04:54
+uniform_close | route3_super.py --uniform 151 600 6,5,4.5,4.2 | exit 0 | 2026-12-23 04:56
+tb_460_mu9_10_q7_200 | route3_super.py --template_big 460 9/10 99 301 7/200 | exit 1 | 2026-12-23 04:57
+uniform_direct_4.2 | route3_super.py --uniform_direct 4.2 151 400 | exit 0 | 2026-12-23 04:57
+uniform_direct_4.0 | route3_super.py --uniform_direct 4.0 151 400 | exit 0 | 2026-12-23 04:58
+uniform_direct_5 | route3_super.py --uniform_direct 5 151 400 | exit 0 | 2026-12-23 04:58
+uniform_direct_2.9 | route3_super.py --uniform_direct 2.9 151 400 | exit 1 | 2026-12-23 04:58
+uniform_direct_3.5 | route3_super.py --uniform_direct 3.5 151 400 | exit 1 | 2026-12-23 04:58
+uniform_direct_3.8 | route3_super.py --uniform_direct 3.8 151 400 | exit 1 | 2026-12-23 04:59
+cross_mu1_2_q1_50 | route3_super.py --lemmaz_cross 150 1/2 100001 1/50 | exit 1 | 2026-12-23 05:00
+cross_mu9_10_q1_50 | route3_super.py --lemmaz_cross 150 9/10 100001 1/50 | exit 1 | 2026-12-23 05:00
+cross_mu9_10_q7_200 | route3_super.py --lemmaz_cross 150 9/10 100001 7/200 | exit 0 | 2026-12-23 05:01
+cross300_mu9_10_q7_200 | route3_super.py --lemmaz_cross 300 9/10 100001 7/200 | exit 1 | 2026-12-23 05:03
+rho_41 | route3_super.py --rho 41 41 | exit 0 | 2026-12-23 05:03
+rho_82 | route3_super.py --rho 82 41 | exit 0 | 2026-12-23 05:03
+rho_4100 | route3_super.py --rho 4100 41 | exit 0 | 2026-12-23 05:03
+uniform_mut_uni_psi | route3_super.py --mutate=uni_psi --uniform 151 600 5 | exit 1 | 2026-12-23 05:07
+uniform_mut_uni_theta | route3_super.py --mutate=uni_theta --uniform 151 600 5 | exit 1 | 2026-12-23 05:07
+uniform_mut_uni_gb | route3_super.py --mutate=uni_gb --uniform 151 600 5 | exit 1 | 2026-12-23 05:07
+lzb_1000_mu9_10_q7_200 | route3_super.py --lemmaz_big 1000 9/10 10001 7/200 | exit 1 | 2026-12-23 05:10
+lzb_300_mu9_10_q7_200 | route3_super.py --lemmaz_big 300 9/10 501,1001,2001,5001 7/200 | exit 1 | 2026-12-23 05:12
+rho_61 | route3_super.py --rho 61 41 | exit 0 | 2026-12-23 05:13
+rho_123 | route3_super.py --rho 123 41 | exit 0 | 2026-12-23 05:13
+uniform_close | route3_super.py --uniform 151 600 6,5,4.5,4.2 | exit 0 | 2026-12-23 05:14
+uniform_mut_uni_pair | route3_super.py --mutate=uni_pair --uniform 151 600 5 | exit 1 | 2026-12-23 05:15
+lzb300_mu1_2_q1_50 | route3_super.py --lemmaz_big 300 1/2 501,1001 | exit 1 | 2026-12-23 05:16
+lzb300_mu4_5_q1_50 | route3_super.py --lemmaz_big 300 4/5 501,1001 | exit 1 | 2026-12-23 05:18
+lzb300_mu9_10_q1_50 | route3_super.py --lemmaz_big 300 9/10 501,1001 | exit 1 | 2026-12-23 05:20
+tb200_mu9_10_q1_50 | route3_super.py --template_big 200 9/10 99 301 1/50 | exit 0 | 2026-12-23 05:26
+tb200_mu9_10_q7_200 | route3_super.py --template_big 200 9/10 99 301 7/200 | exit 0 | 2026-12-23 05:32
+tb460_mu9_10_q7_200 | route3_super.py --template_big 460 9/10 99 301 7/200 | exit 1 | 2026-12-23 05:36
+uniform_at_4.2 | route3_super.py --uniform_at 4.2 41,101,151,251,253,301,501 /home/sprite/out361n/hi/exact_hi_301.csv | exit 0 | 2026-12-23 05:52
+exact_cmp_A_vs_1017 | route3_super.py --exact_cmp /home/sprite/out361n/hi/exact_hi_301.csv /home/sprite/w361n/solver/proof/data/route3_h1_exact.csv | exit 0 | 2026-12-23 05:52
+exact_cmp_mut | route3_super.py --mutate=cmp_perturb --exact_cmp /home/sprite/out361n/hi/exact_hi_301.csv /home/sprite/w361n/solver/proof/data/route3_h1_exact.csv | exit 0 | 2026-12-23 05:52
+exact_cmp_mut | route3_super.py --mutate=cmp_perturb --exact_cmp /home/sprite/out361n/hi/exact_hi_301.csv /home/sprite/w361n/solver/proof/data/route3_h1_exact.csv | exit 1 | 2026-12-23 05:52
+table_crude_351_420 | route3_super.py --table_crude 351 420 0 | exit 0 (log ends 'ok'; launched by nohup, exit not captured) | 2026-12-23 ~05:50
