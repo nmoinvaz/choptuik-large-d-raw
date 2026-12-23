@@ -190,3 +190,94 @@ Forecast (written after diag_blocks2): if the horizon block's 2.7e-28 is dd roun
 Jacobian and Jii is not worse than Jrr; if Jii is defective it is much worse in that block. Observed: max error Jrr 2.99e-28,
 Jii 2.80e-28, the same row-group x column-block pattern: 0.1e-30 .. 9e-30 in the interval blocks, 299e-30 and 280e-30 in the
 last interval's rows x the horizon unknowns. Right: the Im quadrant is as accurate as the real solver's own J.
+
+# Phase 2 (#1236 follow-up): Delta(D) off the real axis, step A (written before any complex solve)
+Clock: 2026-12-23 18:15 UTC start, cap 22:15 UTC. Files: ofa/formulas.py, ofa/partA.py, ofa/partA.txt (this table), ofa/real32.py.
+Formulas (mpmath 50 digits, sqrt branch sqrt(u-1) sqrt(u+1), equal to the positive root for real u > 1, so |zeta| < 1):
+ f57   hp/data/delta_formula.json, 57 coefficients, n_s = -10, cut [-8, 3]; at real D it equals hp/delta_formula.py to 6e-50
+ ref57 README's Chebyshev series, hp/data/formula_cut_refit_ns-18.2_K56_allrows.json, cut [-16.2, 3]
+ rat   README's rational formula in 1/(D-2), solver/data/formula_coefficients.json (README Delta(4) = 3.4454524; mine 3.445452409)
+"The README's formula" is ambiguous (the README gives the rational one under "The formula" and the series as a second one);
+the CSV's readme_re/readme_im columns use rat, and ref57 is in a second pair of columns.
+
+D_re  y      Delta57 (re, im) | ref57 (re, im) | rat (re, im) | |f57-rat|  |f57-ref57|  |ref57-rat|
+4 0.0625  3.446206240935 -0.009576153955 | 3.446206240935 -0.009576153955 | 3.446206141675 -0.009576255356 | 1.42e-07 8.88e-15 1.42e-07
+4  0.125  3.448430934988 -0.01949178963 | 3.448430934988 -0.01949178963 | 3.448430619117 -0.01949178505 | 3.16e-07 3.15e-14 3.16e-07
+4   0.25  3.456797908855 -0.04159363229 | 3.456797908855 -0.04159363229 | 3.456797794434  -0.0415927743 | 8.66e-07 2.91e-13 8.66e-07
+4    0.5  3.482880247903  -0.1011166462 | 3.482880247897  -0.1011166462 | 3.482882928716  -0.1011185146 | 3.27e-06 1.43e-11 3.27e-06
+4      1  3.514275000375  -0.2859581912 | 3.514275003948  -0.2859581935 | 3.514266401766  -0.2859464851 | 1.45e-05 4.22e-09 1.45e-05
+5 0.0625  3.221634903181 -0.01465209096 | 3.221634903181 -0.01465209096 | 3.221634905497 -0.01465208958 | 2.69e-09 6.73e-13 2.69e-09
+5  0.125  3.22143221124 -0.02931946301 | 3.22143221124 -0.02931946301 | 3.221432214102 -0.02931946015 | 4.04e-09 7.20e-13 4.04e-09
+5   0.25  3.220598303888 -0.05875803785 | 3.220598303887 -0.05875803785 | 3.220598309519 -0.05875803142 | 8.55e-09 9.29e-13 8.55e-09
+5    0.5  3.21691491511  -0.1183736774 | 3.216914915111  -0.1183736774 | 3.21691494122  -0.1183736634 | 2.96e-08 2.22e-12 2.96e-08
+5      1  3.197815186811  -0.2411054562 | 3.197815186823  -0.2411054562 | 3.197815335835  -0.2411055945 | 2.03e-07 2.54e-11 2.03e-07
+
+Real M 32 solves (ofa/real32.log; same setup as the complex runs, Newton to 1e-29) against the stored dd Delta:
+ D 4: Delta_32 - Delta = +3.849e-5 (stored D 4 at M 192), D 5: +1.669e-7 (stored at M 128).
+The complex point already solved in phase 1 (D 4 + i/16, M 32, nd_m32_post.log) against f57: dRe +3.5e-5, dIm -2.0e-5, the size of the
+real truncation, as it should be if the truncation error e(D) is analytic in D.
+M 24 is not a size of the solver (8, 16, 32, 40, 48, 64, ...). M 48 at D 4 did not converge from the f64 seed in 12 steps
+(|F| 1.7e-5); M 40 is running (ofa/real_M40.log).
+
+Decision under t5's rule:
+ * D 4: the formulas differ by at most 1.45e-5 (rat vs f57, y = 1), the M 32 truncation is 3.8e-5: M 32 cannot tell rat from f57
+   at D 4. f57 and ref57 differ by 4e-9 at most: no test can tell them apart.
+ * D 5: the truncation 1.7e-7 is below 1e-6, so t5's second condition holds. rat vs f57 is 2.7e-9 .. 2.0e-7, above the
+   truncation only at y = 1 (by a factor 1.2).
+So B runs, with the expectation below that it is a weak test of rat and no test of f57 against ref57.
+
+Forecast of B (M 32, each point from the last by legs in y, series of 8 terms, Newton in dd):
+ * Time: about 35 s per factor and 3-4 Newton steps per leg, so about 3 min per leg; D 4 legs 1/16, 1/16, 1/8, 1/4, 1/2 and the same at D 5:
+   about 35 min of solves, then the checks about 30 min.
+ * Every point reaches |F| < 1e-26 at M 32 up to y = 1/2. At y = 1 the leg may fail (non finite lift); then the leg is halved.
+ * Miss against f57 = Delta_M32 - f57: D 4: about 3.5e-5 (re) and -2e-5 (im) at y = 1/16, growing with y. D 5: Re about +1.7e-7, Im
+   small (y e'(5)), all of order 1e-7 .. 3e-7. The miss is the truncation, not the formula: the formulas are closer to each other than to Delta_32.
+ * Delta(conj D) = conj Delta to 1e-24 (a solve from the conjugate prediction).
+ * CR slope at y -> 0: Im Delta / y -> f'(4) = d f57/dD at real D 4 to about the truncation's derivative (e'(4) about -3e-4).
+ * Control: the formula evaluated at conj D (the wrong side of the cut) misses by 2 Im f57, 2e-2 at y = 1/16; must fire.
+
+M 40 real solves (ofa/real_M40.log): Delta_40 - Delta = +1.18e-6 at D 4, +2.0e-9 at D 5. That is below the rat-f57 difference at D 4
+for y >= 1/2 (3.3e-6) and at D 5 for y >= 1/8 (4.0e-9), so M 40 is the real test of the formulas and M 32 only checks the
+machinery. Plan: M 32 first (D 4 with y = 1/64, 1/32, 1/16, 1/8, 1/4, 1/2, 1; D 5 with 1/16 .. 1; the small y give the CR slope; conj at 1/16
+at D 4), then the real M 32 derivative at D 4, then M 40 at D 5 and D 4. Chain: ofa/chain.sh, logs ofa/*.log.
+Forecast for M 40 points: Delta_40 - f57 = 2.0e-9 (D 5) and 1.2e-6 (D 4) at small y, so the points at D 5 with y >= 1/4 should
+sit closer to f57 (misses 3e-9 .. 1e-8) than to rat (8.6e-9 .. 2e-7), and at D 4 with y = 1 closer to f57 (miss 1e-6) than rat (1.5e-5).
+If instead rat is the closer one at D 5 y = 1, the f57 continuation has a defect that the cut hides on the real axis; that would be the finding.
+
+## Score of the first sweep attempt and the change (19:30 UTC)
+Forecast was 3 min per leg and every point to y = 1. Observed: ~4 min per leg (a factor of the blocks is 35 s, 3-4 steps), and the legs
+0.0625 -> 0.125 failed with Newton and with a chord iteration. Causes found by reading the logs, not guessed:
+ * a chord iteration on the base factor diverges by 8e3 per step even for a = 0.002: its contraction is a * cond J (1e8), not a * the series ratio;
+ * newton_dd_c's stop rule |dz|/|z| cut by 10x ended the leg at |F| 4e-24: |dz|/|z| stays 7e-11 after F is 9e-18 (a near-null direction of J),
+   so the leg is Newton until |F| <= 1e-27 (in hp/complexd_delta.py, leg()).
+With that the leg 0.0625 -> 0.125 converges in 3 steps, 247 s, and the Delta of y = 0.125 agrees with the earlier run to 20 digits.
+Plan now: D 4 y = 0.25 .. 1 in steps of 1/8 (7 legs, about 30 min), D 5 (9 legs), the real M 32 derivative, then M 40 at D 5
+(y = 1/8, 1/4, 1/2, 1; an M 40 leg costs about 2x). Chain: ofa/chain4.sh. Cap 22:15 UTC. Predicted end of M 32 work 20:45, M 40 D 5 by 21:45;
+M 40 at D 4 is dropped unless time remains.
+
+## Revision at 19:45 UTC (the machine's load average is 25; a leg of 1/32 takes 585 s, not 247 s)
+Observed: the legs 0.125 -> 0.25 (Newton gives NaN after one step) and 0.125 -> 0.1875 (|F| 2.5e-7, 2.3e-13, then 1.5e-13: the third step
+does not help) fail; 0.125 -> 0.15625 passes. So at M 32 only legs of about 1/32 work beyond y = 0.1, and y = 1 is out of reach in the cap
+(about 30 legs per D at 4-10 min). The y grid of the task stops where the legs stop: D 4 has y = 1/64 .. 1/8; D 5 gets y = 1/32 .. 1/8 at M 32 and M 40,
+then 1/4 at M 32 if time remains. Forecast: this chain (D 5 M 32 four legs, real derivative, D 5 M 40 four legs) ends about 21:30 UTC
+and the M 32 extension to y = 1/4 about 22:00; the extension is dropped when it would pass 21:55. D 4 M 32 and the CR slope come from
+y = 1/64, 1/32, 1/16, 1/8. The test of the formulas stays weak at M 32 (miss 1.7e-7 against differences 2.7e-9 .. 4e-9 at D 5 y <= 1/8); at M 40
+the miss is expected at 2e-9 (real truncation) against the same differences: not separable either at y <= 1/8. The honest verdict is then
+"the continuation to complex D is right to the truncation, the formulas cannot be told apart in the legs reached".
+
+## Score at 19:55 UTC: D 5 at M 32 runs in 10 minutes
+D 5 + iy at M 32 for y = 1/32 .. 1/8 took 593 s: one Newton step per leg (|F| before the step 5e-16), 100 s a leg. The D 5 legs are far easier than D 4
+(the forecast of 4-10 min a leg was for D 4). Chain 6: D 5 M 32 y = 1/4, 1/2, 1 (legs of the same size, halved on failure), then D 5 M 40 y = 1/16 .. 1.
+Forecast: the legs 1/8 .. 1/2 pass at D 5 with 1-2 Newton steps (the series ratio at D 5 is below that of D 4); the whole chain ends by 21:00.
+
+## Score at 20:51 UTC (written from the logs, before the notes)
+| forecast | result |
+|----------|--------|
+| leg about 3 min (D 4) | D 4 M 32 legs of 1/32 took 247 s idle, 585 s at load 25; legs of 1/16 and above y 0.1 do not converge. Missed. |
+| y = 1 reachable at M 32 | D 4: no (y 1/8 is the last point). D 5: y = 1/2 reached (legs 1/8 -> 1/4 in 2 steps, 1/4 -> 1/2 in 5 steps); y = 1 not: legs from 1/2 stop at 1/64 steps (656-820 s each), so the run was ended at 20:20. Missed. |
+| D 5 legs pass with 1-2 Newton steps | 1/32 legs: 1 step; 1/8 -> 1/4: 2 steps; 1/4 -> 1/2: 5 steps. Right to y = 1/4. |
+| M 40 misses f57 by about 2e-9 at D 5 | +2.09e-9, +2.31e-9, +2.66e-9 (real parts) at y = 1/16, 1/8, 1/4; real truncation 2.008e-9. Right. |
+| conjugation exact | D 4 y = 1/16: 0.0; D 5: 1.2e-30. Right. |
+| CR slope within 1e-8 | D 4 M 32 (3 points, y <= 1/16): 2.6e-9; D 5 M 32 (4 points): 6.9e-11; D 5 M 40 (3 points to 1/4): 3.7e-9. Right. |
+| formulas told apart | no: every miss is within 3x the real truncation of M at that D. Right. |
+Run ended 20:36 for M 40 (y = 1/4 reached, 1/2 not tried) to leave the cap for the derivative at D 5 (real solves M 32 and M 40, 15 min).

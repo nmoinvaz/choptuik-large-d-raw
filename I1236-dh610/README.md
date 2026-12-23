@@ -12,3 +12,15 @@ Code: branch wip/i1236-main of choptuik-large-d (tip in REPORT_1236.md there).
   The control of t5's order (`diag_real.py`, `diag_blocks*.py`): main's real solver against the doubled system at M 32.
 * `rc_probe*.py`, `run_real.sh`: the runs stopped by another job's SIGSTOP (a codecbench pause; bash reports exit 147).
 * No states (npz) are stored; the stored M 80 and M 96 inputs are in the code repository's hp/data/lowD_states.
+
+Phase 2 (Delta(D) at complex D against the formulas; branch tip in REPORT_1236b.md):
+
+* `ofa/cdelta_D4_M32.csv`, `cdelta_D5_M32.csv`, `cdelta_D5_M40.csv`: one row per point. Columns D_re, D_im, M, Delta_re, Delta_im, F, step,
+  formula57 (hp/data/delta_formula.json), readme (the rational formula), then ref57 (the Chebyshev series), newton_steps and seconds.
+  The D 5 M 32 rows y = 1/4 and 1/2 were rebuilt by `complexd_delta.py rebuild` from their saved states (a file replace dropped
+  the run's own rows), their step, newton_steps and seconds taken from `d5m32b.log`; the header of that CSV was added by hand.
+* `ofa/states/`: the states of every row (`cstate_*.npz`) and the real states the legs start from (`real_D*_M*.npz`).
+* `ofa/real_deriv_*.json`: real solver's central derivative of Delta in D; `ofa/conj_*.json`: the conjugate solves.
+* `ofa/*.log`: runs (`d4m32*.log`, `d5m32*.log`, `d5m40.log`, `real*.log`), `chain*.sh`: the job chains (chain 5 and 6 were stopped by hand).
+* `ofa/formulas.py`, `partA.py`, `partA.txt`: the formulas at D 4 and 5 + iy before any solve; `formula_slopes.py`, `.log`: slopes of the formulas against the solver's.
+* `forecast.md` has the phase-2 forecasts and their scores.

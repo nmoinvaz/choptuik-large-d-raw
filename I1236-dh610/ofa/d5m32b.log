@@ -1,0 +1,31 @@
+    series ratio 0.55, a r 0.068
+  leg 0.125 -> 0.25: 2 Newton steps, |F| 6.29e-31, |F| before the steps ['1e-10', '9e-21'], 87 s
+D 5 + 0.25 i: Delta 3.2205983246625395026 -0.058758243759450655457 i, miss from f57 2.08e-08 -2.06e-07
+    series ratio 0.53, a r 0.133
+  leg 0.25 -> 0.5: 5 Newton steps, |F| 7.37e-30, |F| before the steps ['1e-07', '2e-14', '1e-16', '3e-19', '1e-24'], 114 s
+D 5 + 0.5 i: Delta 3.2169145633119833562 -0.11837371379120506815 i, miss from f57 -3.52e-07 -3.64e-08
+    series ratio 12.87, a r 6.437
+    |F| nan after []: stopped
+  leg 0.5 -> 1.0 failed, halved
+    series ratio 12.87, a r 3.218
+    |F| 3.64e+24 after ['5.2e-04']: stopped
+  leg 0.5 -> 0.75 failed, halved
+    series ratio 12.87, a r 1.609
+    |F| 5.72e-07 after ['1.7e-07']: stopped
+  leg 0.5 -> 0.625 failed, halved
+    series ratio 12.87, a r 0.805
+    |F| 1.84e-17 after ['1.1e-10', '1.8e-17']: stopped
+  leg 0.5 -> 0.5625 failed, halved
+    series ratio 12.87, a r 0.402
+    |F| 1.60e-24 after ['1.2e-13', '6.2e-26']: stopped
+  leg 0.5 -> 0.53125 failed, halved
+    series ratio 12.87, a r 0.201
+  leg 0.5 -> 0.515625: 2 Newton steps, |F| 1.21e-29, |F| before the steps ['2e-16', '2e-26'], 656 s
+    series ratio 13.80, a r 0.216
+  leg 0.515625 -> 0.53125: 2 Newton steps, |F| 5.55e-28, |F| before the steps ['1e-15', '1e-24'], 820 s
+    series ratio 16.53, a r 0.517
+    |F| 1.73e-19 after ['6.9e-12', '1.6e-19']: stopped
+  leg 0.53125 -> 0.5625 failed, halved
+    series ratio 16.53, a r 0.258
+Terminated                 taskset -c 0-1 nice -n 19 $PY -u $S "$@"
+exit 143

@@ -1,0 +1,31 @@
+  leg 0 -> 0.015625: 2 Newton steps, |F| 4.19e-31
+D 4 + 0.015625 i: Delta 3.4455379846081576527 -0.0023856488888851318218 i, miss from f57 3.83e-05 -5.01e-06
+  leg 0.015625 -> 0.03125: 2 Newton steps, |F| 1.85e-30
+D 4 + 0.03125 i: Delta 3.4456791216471184943 -0.0047766832603437624936 i, miss from f57 3.77e-05 -1.00e-05
+  leg 0.03125 -> 0.0625: 3 Newton steps, |F| 1.88e-30
+D 4 + 0.0625 i: Delta 3.4462414119554861139 -0.0095963327698597197378 i, miss from f57 3.52e-05 -2.02e-05
+  conjugate solve at -0.0625: Delta 3.4462414119554861139 0.0095963327698597197378 i, |F| 1.88e-30
+  leg 0.0625 -> 0.125 failed, halved
+  leg 0.0625 -> 0.09375: 4 Newton steps, |F| 1.10e-30
+  leg 0.09375 -> 0.125: 4 Newton steps, |F| 5.85e-30
+D 4 + 0.125 i: Delta 3.4484547668450118121 -0.01953264083899842703 i, miss from f57 2.38e-05 -4.09e-05
+Traceback (most recent call last):
+  File "/home/nathan/Source/choptuik-1236/hp/complexd_delta.py", line 236, in <module>
+    main()
+    ~~~~^^
+  File "/home/nathan/Source/choptuik-1236/hp/complexd_delta.py", line 232, in main
+    {"solve": solve, "real": real, "report": report}[sys.argv[1]](opts)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/nathan/Source/choptuik-1236/hp/complexd_delta.py", line 124, in solve
+    r = leg(s, ch, cl, e0, e1, nterms)
+  File "/home/nathan/Source/choptuik-1236/hp/complexd_delta.py", line 93, in leg
+    zh, zl, hist = cd.newton_dd_c(s, ph, pl, (e1, 0.0))
+                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1236/hp/complexd.py", line 166, in newton_dd_c
+    factor_dd(s, zh, zl, n_im, log=log)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nathan/Source/choptuik-1236/hp/complexd.py", line 152, in factor_dd
+    fill, fact, _, pmin, pmax = s.factor_dd_c(bh, bl, nh, nl, control)
+                                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: singular or non-finite pivot at column 132 (NaN)
+exit 1
