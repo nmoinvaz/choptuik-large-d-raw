@@ -1,0 +1,35 @@
+  point A 3.7873456 wf 0.25654321: R -2.70674e+06-2.56294e+06j, |r3| 2e-05, continuation [0.25, 0.249], 51 CPU s
+  point A 3.9123456 wf 0.25654321: R -3.36605e+07-3.30918e+07j, |r3| 6.4e-05, continuation [0.25, 0.249], 56 CPU s
+  point A 3.7873456 wf 0.20654321: R -157969-607438j, |r3| 1.8e-05, continuation [0.25, 0.249], 57 CPU s
+  point A 3.9123456 wf 0.20654321: R 1.60497e+07+8.30336e+07j, |r3| 0.00063, continuation [0.25, 0.249], 70 CPU s
+  point A 3.7873456 wf 0.23154321: R -6.05474e+06-1.06046e+07j, |r3| 2e-05, continuation [0.25, 0.249], 58 CPU s
+  point A 3.8498456 wf 0.25654321: R -1.91058e+07-1.85597e+07j, |r3| 8.4e-05, continuation [0.25, 0.249], 66 CPU s
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:223: RuntimeWarning: overflow encountered in exp
+  q = np.fft.fft(Jth * np.exp(-Pi)) / NTH
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:223: RuntimeWarning: invalid value encountered in multiply
+  q = np.fft.fft(Jth * np.exp(-Pi)) / NTH
+/home/nathan/Source/venv-m937/lib/python3.14/site-packages/numpy/fft/_pocketfft.py:101: RuntimeWarning: invalid value encountered in fft
+  return ufunc(a, fct, axes=[(axis,), (), (axis,)], out=out)
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:224: RuntimeWarning: overflow encountered in scalar power
+  sc = np.exp(1 / (2 * r1 * r1)) * r1 ** (-2 * F2mean(Fh))
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:227: RuntimeWarning: invalid value encountered in scalar divide
+  z = q[nu % NTH] * r1 ** (2j * nu * w) * sc / (2 * np.pi * abs(Kp(1j * nu * w)))
+  point A 3.8498456 wf 0.20654321: no value: continuation lost S3's zero after [], 73 CPU s
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:223: RuntimeWarning: overflow encountered in exp
+  q = np.fft.fft(Jth * np.exp(-Pi)) / NTH
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:223: RuntimeWarning: invalid value encountered in multiply
+  q = np.fft.fft(Jth * np.exp(-Pi)) / NTH
+/home/nathan/Source/venv-m937/lib/python3.14/site-packages/numpy/fft/_pocketfft.py:101: RuntimeWarning: invalid value encountered in fft
+  return ufunc(a, fct, axes=[(axis,), (), (axis,)], out=out)
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:224: RuntimeWarning: overflow encountered in scalar power
+  sc = np.exp(1 / (2 * r1 * r1)) * r1 ** (-2 * F2mean(Fh))
+  point A 3.9123456 wf 0.23154321: no value: integration past 2.4e+06 right-hand-side calls at xi1 0.25, continuation [], 359 CPU s
+  point A 3.7873456 wf 0.24404321: R -4.16785e+06-5.32236e+06j, |r3| 2.2e-05, continuation [0.25, 0.249], 35 CPU s
+  point A 3.8185956 wf 0.25654321: R -9.20742e+06-8.86968e+06j, |r3| 3.4e-05, continuation [0.25, 0.249], 48 CPU s
+  point A 3.8810956 wf 0.25654321: R -2.90462e+07-2.83767e+07j, |r3| 5.3e-05, continuation [0.25, 0.249], 50 CPU s
+  point A 3.7873456 wf 0.22529321: R -6.96173e+06-1.45094e+07j, |r3| 2.6e-05, continuation [0.25, 0.249], 34 CPU s
+  point A 3.7873456 wf 0.22216821: R -7.08814e+06-1.62009e+07j, |r3| 5.3e-05, continuation [0.25, 0.249], 30 CPU s
+  point A 3.7873456 wf 0.21123071: R -1.0559e+06-3.41621e+06j, |r3| 6.1e-05, continuation [0.25, 0.249], 30 CPU s
+  point A 3.7873456 wf 0.21669946: R -5.22728e+06-1.41336e+07j, |r3| 3.7e-05, continuation [0.25, 0.249], 25 CPU s
+box R_SE: unresolved, boundary winding nan, leaf sum 0, zeros 0, points 27, 1256 s
+box exit 0

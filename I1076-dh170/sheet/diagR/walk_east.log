@@ -1,0 +1,57 @@
+  point A 3.6623456 wf 0.20654321: R 496777+1.89784e+06j, |r3| 4.9e-05, continuation [0.25, 0.249], 20 CPU s
+  point A 3.6748456 wf 0.20654321: R 569243+2.17454e+06j, |r3| 3.5e-05, continuation [0.25, 0.249], 42 CPU s
+  point A 3.6873456 wf 0.20654321: R 658544+2.52006e+06j, |r3| 3.1e-05, continuation [0.25, 0.249], 24 CPU s
+  point A 3.6998456 wf 0.20654321: R 789590+3.02915e+06j, |r3| 1.1e-05, continuation [0.25, 0.249], 31 CPU s
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:224: RuntimeWarning: overflow encountered in scalar power
+  sc = np.exp(1 / (2 * r1 * r1)) * r1 ** (-2 * F2mean(Fh))
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:227: RuntimeWarning: invalid value encountered in scalar divide
+  z = q[nu % NTH] * r1 ** (2j * nu * w) * sc / (2 * np.pi * abs(Kp(1j * nu * w)))
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:227: RuntimeWarning: overflow encountered in scalar multiply
+  z = q[nu % NTH] * r1 ** (2j * nu * w) * sc / (2 * np.pi * abs(Kp(1j * nu * w)))
+  point A 3.7123456 wf 0.20654321: no value: continuation lost S3's zero after [], 32 CPU s
+  walk: step 0.01250 to A 3.7123456 wf 0.20654321 failed: no value: continuation lost S3's zero after []
+  point A 3.7060956 wf 0.20654321: R 931158+3.56651e+06j, |r3| 3.2e-05, continuation [0.25, 0.249], 39 CPU s
+  point A 3.7185956 wf 0.20654321: no value: continuation lost S3's zero after [], 29 CPU s
+  walk: step 0.01250 to A 3.7185956 wf 0.20654321 failed: no value: continuation lost S3's zero after []
+  point A 3.7123456 wf 0.20654321: no value: continuation lost S3's zero after [], 30 CPU s
+  walk: step 0.00625 to A 3.7123456 wf 0.20654321 failed: no value: continuation lost S3's zero after []
+  point A 3.7092206 wf 0.20654321: no value: continuation lost S3's zero after [], 25 CPU s
+  walk: step 0.00313 to A 3.7092206 wf 0.20654321 failed: no value: continuation lost S3's zero after []
+  point A 3.7076581 wf 0.20654321: R 1.03174e+06+3.93575e+06j, |r3| 2.2e-05, continuation [0.25, 0.249], 37 CPU s
+  point A 3.7107831 wf 0.20654321: no value: continuation lost S3's zero after [], 33 CPU s
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:223: RuntimeWarning: overflow encountered in exp
+  q = np.fft.fft(Jth * np.exp(-Pi)) / NTH
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:223: RuntimeWarning: invalid value encountered in multiply
+  q = np.fft.fft(Jth * np.exp(-Pi)) / NTH
+/home/nathan/Source/venv-m937/lib/python3.14/site-packages/numpy/fft/_pocketfft.py:101: RuntimeWarning: invalid value encountered in fft
+  return ufunc(a, fct, axes=[(axis,), (), (axis,)], out=out)
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:224: RuntimeWarning: overflow encountered in scalar power
+  sc = np.exp(1 / (2 * r1 * r1)) * r1 ** (-2 * F2mean(Fh))
+  walk: step 0.00313 to A 3.7107831 wf 0.20654321 failed: no value: continuation lost S3's zero after []
+  point A 3.7092206 wf 0.20654321: no value: integration past 2.4e+06 right-hand-side calls at xi1 0.25, continuation [], 195 CPU s
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:223: RuntimeWarning: overflow encountered in exp
+  q = np.fft.fft(Jth * np.exp(-Pi)) / NTH
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:223: RuntimeWarning: invalid value encountered in multiply
+  q = np.fft.fft(Jth * np.exp(-Pi)) / NTH
+/home/nathan/Source/venv-m937/lib/python3.14/site-packages/numpy/fft/_pocketfft.py:101: RuntimeWarning: invalid value encountered in fft
+  return ufunc(a, fct, axes=[(axis,), (), (axis,)], out=out)
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:224: RuntimeWarning: overflow encountered in scalar power
+  sc = np.exp(1 / (2 * r1 * r1)) * r1 ** (-2 * F2mean(Fh))
+/home/nathan/Source/choptuik-1076s/solver/inner_stokes/inner_np.py:227: RuntimeWarning: invalid value encountered in scalar divide
+  z = q[nu % NTH] * r1 ** (2j * nu * w) * sc / (2 * np.pi * abs(Kp(1j * nu * w)))
+  walk: step 0.00156 to A 3.7092206 wf 0.20654321 failed: no value: integration past 2.4e+06 right-hand-side calls at xi1 0.25, continuation []
+  point A 3.7084393 wf 0.20654321: no value: continuation lost S3's zero after [], 104 CPU s
+  walk: step 0.00078 to A 3.7084393 wf 0.20654321 failed: no value: continuation lost S3's zero after []
+  point A 3.7080487 wf 0.20654321: no value: continuation lost S3's zero after [], 28 CPU s
+  walk: step 0.00039 to A 3.7080487 wf 0.20654321 failed: no value: continuation lost S3's zero after []
+  point A 3.7078534 wf 0.20654321: no value: continuation lost S3's zero after [], 29 CPU s
+  walk: step 0.00020 to A 3.7078534 wf 0.20654321 failed: no value: continuation lost S3's zero after []
+reached False cause no step above 0.0001 from A 3.7076581 wf 0.20654321
+A 3.662345600 F3 (0.005535094261332743-0.5471527796964558j)
+A 3.674845600 F3 (0.0012528516517732737-0.5438202384638384j)
+A 3.687345600 F3 (-0.0030039202158461927-0.5399412357516248j)
+A 3.699845600 F3 (-0.007500903393507712-0.5361179124124754j)
+A 3.706095600 F3 (-0.010611965770381341-0.5352187105369965j)
+A 3.707658100 F3 (-0.012302092150544583-0.5361256248707736j)
+A 3.787345600 F3 None
+exit 0

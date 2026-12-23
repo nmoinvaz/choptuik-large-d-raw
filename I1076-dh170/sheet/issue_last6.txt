@@ -1,0 +1,145 @@
+=== 2026-11-25T18:01:41Z https://github.com/nmoinvaz/choptuik-large-d/issues/1076#issuecomment-7170335870
+**#1076 dh610, the recount `i1076d` ended: exit 0 after 107592 s (29 h 53 min), inside its 48 h cap. 8 zeros, one unresolved leaf (the box A 3.662346 to 3.912346, wf 0.20654 to 0.30654, whose corner (3.9123456, 0.20654321) has no value); the 11 boxes had 33 unresolved leaves in the #1021 record.** Raw `I1021-dh610/fu022mp_m3mp/` at raw 3d274b5d (`README.md` with the results and the scorecard, `summary_m3mp.txt`, `m3/count_M3_fu022mp_m3mp_r0.17.json`, `m3/leaves_M3_fu022mp_m3mp_r0.17.jsonl`, `m3/points_M3_r0.17.jsonl` with 4159 lines, `logs/attempt4/`).
+
+- **Code and checks:** argcount at 20ad2589 (`feat/inner-mp`, worktree detached and clean), the command of the order (`--M=3 --recount=in/cells_unresolved11.jsonl --r1=0.17 --r1b=0.2 --seed=m3/points_M3_r0.2.jsonl --m3fix --m3maxrhs=2.4e6 --m3wall=3600 --m3noisecap=1e7 --procs=12 --retry --m3mp`, 12 processes of 1 thread, nice 10, `timeout 172800`), started from attempt 3's cache (3847 lines, blob 87f59ec1). Selftests `0 1 1 1`; `argcount_tie_check.py` exit 0 and its `--mutate=pykey` exit 1; after the run `prefix_keys.py` exit 0 ("criterion 4 read as prefix and keys: PASS") and its `--mutate=edit` control exit 1. No control fired and no walk-path error.
+
+**The 11 boxes (boundary winding, leaf sum and unresolved leaves of each box's recount):**
+
+| box A | box wf | unresolved leaves before | boundary winding | leaf sum | unresolved leaves now |
+|---|---|---|---|---|---|
+| 3.162346 to 3.412346 | 0.20654 to 0.30654 | 2 | -1 | -1 | 0 |
+| 3.162346 to 3.412346 | 0.90654 to 1.00654 | 1 | 0 | 0 | 0 |
+| 3.162346 to 3.412346 | 1.00654 to 1.10654 | 1 | 0 | 0 | 0 |
+| 3.412346 to 3.662346 | 0.20654 to 0.30654 | 2 | 1 | 1 | 0 |
+| 3.412346 to 3.662346 | 0.30654 to 0.40654 | 4 | 0 | 0 | 0 |
+| 3.412346 to 3.662346 | 0.40654 to 0.50654 | 4 | -1 | -1 | 0 |
+| 3.662346 to 3.912346 | 0.20654 to 0.30654 | 1 | nan | 0 | 1 |
+| 3.662346 to 3.912346 | 0.30654 to 0.40654 | 2 | 1 | 1 | 0 |
+| 3.662346 to 3.912346 | 0.40654 to 0.50654 | 5 | 0 | 0 | 0 |
+| 3.662346 to 3.912346 | 0.90654 to 1.00654 | 7 | 0 | 0 | 0 |
+| 3.662346 to 3.912346 | 1.00654 to 1.10654 | 4 | 0 | 0 | 0 |
+
+The leaf sums add to 0, as do the signs of the 8 zeros. The boundary windings are integers (to 1e-15) in the ten resolved boxes; the eleventh has none: two of its four sides stop at the corner without value.
+
+**The 8 zeros** (each located at ξ₁ 0.17; the last column is the location at ξ₁ 0.2):
+
+| leaf A | leaf wf | orientation | A at ξ₁ 0.17 | wf at ξ₁ 0.17 | A, wf at ξ₁ 0.2 |
+|---|---|---|---|---|---|
+| 3.3030 to 3.3186 | 0.21904 to 0.22529 | -1 | 3.318529 | 0.224931 | 3.318529, 0.224931 |
+| 3.5217 to 3.5373 | 0.20654 to 0.21279 | +1 | 3.526473 | 0.211498 | 3.526473, 0.211498 |
+| 3.4436 to 3.4592 | 0.34404 to 0.35029 | +1 | 3.446218 | 0.347607 | 3.446218, 0.347607 |
+| 3.6311 to 3.6467 | 0.34404 to 0.35029 | -1 | 3.642554 | 0.345236 | 3.642554, 0.345236 |
+| 3.5530 to 3.5686 | 0.41279 to 0.41904 | -1 | 3.553347 | 0.413173 | 3.553347, 0.413173 |
+| 3.8342 to 3.8498 | 0.35029 to 0.35654 | +1 | 3.842344 | 0.350405 | 3.842344, 0.350405 |
+| 3.7561 to 3.7717 | 0.43154 to 0.43779 | +1 | 3.758058 | 0.433140 | 3.758058, 0.433139 |
+| 3.8655 to 3.8811 | 0.48779 to 0.49404 | -1 | 3.872356 | 0.488295 | 3.872356, 0.488295 |
+
+Two of the eight are the zeros macm3b located in extended precision in the comments above, (3.446218246366727, 0.347606965217407) and (3.526473056695715, 0.211497981391215); here their locations at ξ₁ 0.17, (3.446218, 0.347607) and (3.526473, 0.211498), agree with those to the digits printed.
+
+**Extended-precision points** (`--m3mp`, 34 and 42 digits, chord steps, one worker each):
+
+| | points | valued | not valued | seconds per point (min, median, max) |
+|---|---|---|---|---|
+| attempt 4 (this run) | 82 | 81 | 1 | 744, 2535, 4677 |
+| attempts 2 to 4 joined | 191 | 189 | 2 (the same corner, once in attempt 2 and once in attempt 4) | 736, 1971, 5079 |
+
+The cache grew from 3847 to 4159 lines (`fu mp` rows 139 to 221).
+
+**The two decimal-tie points** (the keying fixed at 20ad2589): (A 3.3192059515625, wf 0.22529321) and (A 3.5526043890625, wf 0.41279321) were each evaluated once in this run (856 s and 744 s), valued, and each is the only row under the walk's own key (cache rows 3848 and 3863). Their re and im are bit for bit those of the older rows filed under the other key (rows 3641, 3646, 3846, 3847 and row 3797), which stay in the cache.
+
+**The unresolved leaf.** The corner (3.9123456, 0.20654321) is the one point the walk needs that has no value: float64 ends with "continuation lost S3's zero after [0.25, 0.24875]" (46 CPU s) and the extended-precision solve (745 s here, 805 s in attempt 2) leaves |r₃| 3.8×10⁶ (needs below 1e-8), so the row stores no value; its |R|/σ_mp of 0.4 compares R with an error bar of 5.0×10⁷ that includes the term |J₁J₃⁻¹||r₃| for that unsolved residual (`value_mp.py`), and `argcount` stores the row without a value (re and im NaN); it is not a value consistent with zero. With no value at the corner, the box's bottom and right sides stay two points long, and the box's winding is not determined. The box's other 13 cached boundary points all have float64 values.
+
+
+=== 2026-11-25T18:21:58Z https://github.com/nmoinvaz/choptuik-large-d/issues/1076#issuecomment-7170808025
+**#1076 dh610, option (d) of the unresolved leaf: with `--m3starts=0.2,0.25` the corner (3.9123456, 0.20654321) still has no value, so no branch to ξ₁ 0.17 from the 0.2 start; the box A 3.6623456 to 3.9123456, wf 0.20654321 to 0.30654321 stays unresolved.** Raw `I1021-dh610/fu022mp_corner_d/` at raw 86a70082 (`README.md` with the predictions registered before the run and their scorecard, `reading.txt`, `logs/`, `m3/`). Earlier: comment 7170335870 (the closing reading of the recount).
+
+- **Run:** a one-box recount of that leaf (`in/cells_corner.jsonl`) with argcount 20ad2589, the options of the recount plus `--m3starts=0.2,0.25`, `--procs=4`, from the recount's final cache (4159 lines); 838 s, exit 0. Controls before it: selftests `0 1 1 1 1` (the new `--mutate=starts` control, which ignores the option, fails the "start order 0.2, 0.25" line), tie check `0 1`, the reader's selftest `0 1`; after it the first 4159 lines of the cache are unchanged (`cmp` 0, a one-byte edit of a copy 1).
+- **Reading (the order's definition: valued = a branch to ξ₁ 0.17 exists from the 0.2 start):** UNVALUED. The float64 log line is "no value: continuation lost S3's zero after [0.25, 0.24875]" (89 CPU s, against 46 s with the default order), and the extended-precision attempt (34 and 42 digits) reads "|R|/σ_mp 0.4, NOT valued, 748 s", both rows bit for bit the earlier ones (|r₃| 3.83×10⁶ and 3.85×10⁶). The 0.2 start leaves no recorded cause: `_accept3` returns no cause for a plain non-convergence, so that the 0.2 start was tried and not accepted is read from the extra 43 s of CPU time and the unchanged record, not from a printed line.
+- **Count of the box:** boundary winding nan, 1 leaf, 0 splits, 0 zeros, 1 unresolved cell (the whole box).
+- **Registered before the run:** UNVALUED 65%, VALUED 35%; "lost after [0.25, 0.24875]" again 45%; the lane done within 30 min 80% (it took 14). Scorecard in the README: right on all of them.
+- **Next:** (e), tiling the box into sub-box cells one level at a time (the sub-boxes whose four corners have values are counted; the one holding the corner stays unresolved and is tiled again), as ordered.
+
+
+=== 2026-11-25T20:22:16Z https://github.com/nmoinvaz/choptuik-large-d/issues/1076#issuecomment-7173569846
+**#1076 dh610, option (e) level 1: the unresolved box tiled into its four quarters: the two upper quarters (wf 0.25654 to 0.30654) are resolved with no zero; the two lower quarters stay unresolved, by the corner and by one new point, (3.7873456, 0.23154321).** Raw `I1021-dh610/fu022mp_corner_e1/` at raw 894d6684 (`README.md` with the predictions registered before the run and their scorecard, `reading.txt`, `in/cells_e1.jsonl`, `logs/`, `m3/`). Earlier: comment 7170808025 (option (d)), 7170335870 (the closing reading of the recount).
+
+- **Run:** the four quarters of the box as the recount's cells (midpoints A 3.7873456 and wf 0.25654321, `tile_cells.py` with area, edge and holder checks and drop and shift controls that fire), argcount 20ad2589, the options of the recount without `--retry`, `--procs=4`, from the recount's final cache (4159 lines, unchanged after the run: `cmp` 0, a one-byte edit of a copy 1); 6900 s, exit 0, 69 rows added to the cache (68 float64 points, 1 extended-precision point).
+- **The three new points of the tiling have a value** (bottom midpoint (3.7873456, 0.20654321), centre (3.7873456, 0.25654321), right midpoint (3.9123456, 0.25654321)); of the 68 points the run computed, 67 have a value. The one without is the midpoint (3.7873456, 0.23154321) of the edge the lower quarters share: float64 "continuation lost S3's zero after [0.25, ..., 0.18, 0.175]" (145 CPU s; the corner loses it after 0.24875), extended precision "|R|/σ_mp 0.0562, NOT valued" (770 s, |r₃| 3.5×10⁵).
+
+| quarter | boundary winding | leaf sum | unresolved leaves | zeros |
+|---|---|---|---|---|
+| SW: A 3.66235 to 3.78735, wf 0.20654 to 0.25654 | nan | 0 | 1 | 0 |
+| NW: A 3.66235 to 3.78735, wf 0.25654 to 0.30654 | 2.1×10⁻¹⁶ | 0 | 0 | 0 |
+| NE: A 3.78735 to 3.91235, wf 0.25654 to 0.30654 | −7.1×10⁻¹⁷ | 0 | 0 | 0 |
+| SE (holds the corner): A 3.78735 to 3.91235, wf 0.20654 to 0.25654 | nan | 0 | 1 | 0 |
+
+- **Reading:** the upper half of the box holds no zero (both windings are 0 to 1e-16, 25 leaves after 7 splits for the four quarters together). The lower half (A 3.6623 to 3.9123, wf 0.20654 to 0.25654) is not counted. Where the continuation in ξ₁ loses S₃'s zero is a function of (A, wf): after 0.24875 at the corner, after 0.175 at the new point, below 0.17 (so valued) at the 67 others.
+- **Registered before the run, and what happened:** the three new points valued (85%, 90%, 60%: all right); NW and NE resolved (85%, 55%: right), SW resolved (80%: wrong, the new point), SE unresolved (97%: right); at least one zero in the resolved quarters (25%: wrong, none); the lane within 4 h (60%: right, 1.92 h).
+- **Next:** level 2, tiling the two unresolved quarters into eight cells, as ordered, with its README first.
+
+
+=== 2026-11-25T23:31:11Z https://github.com/nmoinvaz/choptuik-large-d/issues/1076#issuecomment-7177674490
+**#1076 dh610, the two lower quarters recounted at xi1 0.249 (replacing 0.25): the NW control passes, the corner and the second point have values, SW and SE are still not counted, now because R jumps along the edge they share.** Raw `I1021-dh610/fu022mp_corner_r249/` at raw 7fc6c6d8 (`README.md` with the predictions registered before the run (raw e9c9ebed) and their scorecard, `reading.txt`, `logs/`, `m3/`). Earlier: comment 7173569846 (option (e) level 1). The run at 0.25 itself (`fu022mp_corner_r25/`, raw 4b74a967) was stopped on the coordinator's order: at r1 0.25 the continuation has no start radius above r1, float64 gives no value, and each point cost about 1 CPU hour in extended precision (one row kept).
+
+- **Run:** argcount 20ad2589, the options of the recount (`--r1=0.249 --r1b=0.17`, start 0.25 then one step of 0.001), from level 1's cache; NW first as the control, then SW and SE; 4025 s and 2608 s, both exit 0; the 0.17 cache's first 4228 lines and the 0.2 file unchanged (`cmp` 0 0, a one-byte edit of a copy 1).
+- **Control:** NW at 0.249 is resolved, winding 0.0, leaf sum 0, no zero (40 leaves after 13 splits, 211 points, all valued in float64). PASS. It tests a quarter with no zero at 0.17 either, so it could fail only by making a zero or a winding appear.
+- **The corner (3.9123456, 0.20654321) and (3.7873456, 0.23154321) have float64 values** by the continuation `[0.25, 0.249]` (58 and 61 CPU s).
+
+| quarter | resolved | boundary winding (as printed) | leaf sum | unresolved leaves | zeros |
+|---|---|---|---|---|---|
+| NW (control) | yes | 0.0 | 0 | 0 | 0 |
+| SW: A 3.66235 to 3.78735, wf 0.20654 to 0.25654 | no | -1.0 | 0 | 1 | 0 |
+| SE: A 3.78735 to 3.91235, wf 0.20654 to 0.25654 | no | nan | 0 | 1 | 0 |
+
+- **Why SW and SE are unresolved:** on the shared edge A = 3.7873456, between wf 0.23986841 and 0.23987451 (6.1e-6 apart, below hmin 1e-5) the phase of R steps by -179.67 degrees, |R| goes from 6.03e7 to 8.21e6 and F_3 from -0.04200 - 0.48901 i to +0.00026 - 0.51177 i; each side is smooth. SW's printed winding -1.0 sums that step as -0.49908 turns (read the other way it is 0.0), so it is not a count. SE additionally has no value at its east edge midpoint (3.9123456, 0.23154321): float64 "continuation lost S3's zero after []", extended precision "|R|/sigma_mp 0.766, NOT valued", |r_3| 4.24e6 (S_3 never converged, as at the corner and the second point at 0.17).
+- **Not shown:** whether the jump is a property of the function or of which zero of S_3 the solve lands on, or where it runs in A (only the one line was sampled). No zero was located at 0.249, so there is no position to compare with 0.17 or with #1080's x2 zero.
+- **The control's quarter has a valley:** smallest |R| of the 230 points 2.15e4 at (3.7639081, 0.257129147) (typical corner values 6e5 to 4e6), the deepest leaves along a line from (3.7639, 0.2597) to (3.7873, 0.2847); all 40 leaves have winding 0.
+- **Registered before the run, and what happened:** control PASS (80%, right); corner and second point valued in float64 (70%, 90%: right); SW resolved (70%), SE (65%), both (55%): wrong; cache 40 to 150 points (65%): wrong, 230; at most 3 points without value, at most 4 mp rows (65% each): right; stage 1 within 1 h (80%): wrong, 67 min; both stages within 4 h (70%): right, 1 h 51 min.
+- **Next:** nothing is running. A float64 map of F_3 around (3.7873456, 0.239871), about 25 points at 30 CPU s each, would show whether the jump runs across the edge; I will start it only if ordered.
+
+
+=== 2026-11-25T23:55:50Z https://github.com/nmoinvaz/choptuik-large-d/issues/1076#issuecomment-7178214031
+**#1076 dh610, the float64 map of F_3 around the jump (xi1 0.249): S_3 has two roots at the same (A, wf) along the shared edge A = 3.7873456, wf 0.21904 to 0.25654, and the recount's jump is its seed rule switching between them; by the case registered before the run the jump is isolated to that column, but F_3 also changes sheet between two rows of the column A = 3.8498456.** Raw `I1021-dh610/fu022mp_jump_map/` at raw 64847d86 (`README.md` with the predictions registered before the run (raw 26602cc4) and their scorecard, `reading.txt`, `logs/`, `m3/`). Earlier: comment 7177674490 (the recount at 0.249).
+
+- **Run:** `map_jump.py` (argcount 20ad2589 imported unchanged, the recount's options, r1 0.249, no extended precision), 27 locations (a 5 x 5 grid of the lower half, A step 0.0625, wf step 0.0125, and the gap's two points) in three passes: STD (the recount's nearest-valued-point seed rule), L and R (the seed forced to the F_3 of the gap's lower and upper point); 68 new solves, 1018 s, exit 0, 57 with a float64 value. Control: the L and R solves at the gap points reproduce the recount's F_3 to 2e-12 (wanted 1e-4): PASS; the source cache and the STD cache's first 231 lines unchanged.
+- **Two roots at six locations, all at A = 3.7873456** (L and R seeds both tuned, F_3 differing by 0.043 to 0.066); elsewhere the two seeds give the same root (16 locations, agreement 5e-11):
+
+| wf (A = 3.7873456) | L root F_3 | R root F_3 | STD landed on |
+|---|---|---|---|
+| 0.25654321 | -0.0651 - 0.4901 i | -0.0009 - 0.5043 i | R |
+| 0.24404321 | -0.0477 - 0.4880 i | -0.0004 - 0.5097 i | R |
+| 0.239874509 (gap, upper) | -0.0420 - 0.4890 i | +0.0003 - 0.5118 i | R |
+| 0.239868405 (gap, lower) | -0.0420 - 0.4890 i | +0.0003 - 0.5118 i | L |
+| 0.23154321 | -0.0314 - 0.4928 i | +0.0032 - 0.5175 i | L |
+| 0.21904321 | -0.0208 - 0.4990 i | +0.0176 - 0.5431 i | L |
+
+At wf 0.20654 of that edge both seeds give one root (-0.0173 - 0.5012 i, the L root's continuation).
+- **Where the line runs:** by the registered definition (STD labels with both L and R in at least 3 of the 5 columns = line; only the gap's column = isolated) it is **isolated** (registered 25%; line 40%, other 35%). The recount's jump is the nearest-seed rule moving from the R root (wf >= 0.24404) to the L root (wf <= 0.23154) along the edge: R as the recount builds it is two-valued on that whole edge segment, so the phase of the loop around SW or SE depends on which root each point lands on (SW's printed winding -1.0 is 0.0 with the step read the other way).
+- **Not registered, read off the table afterwards:** in the column A = 3.8498456 F_3 goes +0.0015 - 0.5193 i, +0.0050 - 0.5350 i, +0.0093 - 0.5630 i (wf 0.25654, 0.24404, 0.23154) and then -0.0151 - 0.4866 i, -0.0125 - 0.4936 i (wf 0.21904, 0.20654): a step of 0.080 between 0.23154 and 0.21904 against 0.016 to 0.028 and 0.007 between the others, one root found from both seeds at each (the second root, if there is one, was not reached). The columns A = 3.6623456 and 3.7248456 change smoothly (steps 0.006 to 0.018). That fits a switch of sheets running from the gap (3.7873456, 0.239871) east and down to between wf 0.21904 and 0.23154 at A = 3.8498456, toward the east edge, and not into the west half; the map's resolution is 0.0625 in A and 0.0125 in wf, and no point lies between the columns.
+- **SE has a second obstacle:** its east edge has no float64 value from any pass at (3.9123456, 0.21904321) and (3.9123456, 0.23154321) (the right-hand-side bound 2.4e6 at xi1 0.25, or a lost zero), and (3.7248456, 0.20654321) has none either (SW's south edge midpoint, not needed by the recount's bisection). So SE cannot be counted at 0.249 in float64 even with one sheet chosen.
+- **Not shown:** which root is the wanted one; whether the two roots exist at xi1 0.17 or 0.2; the width of the two-valued region in A (below 0.125 at the rows tested); any zero.
+- **Registered before the run, and what happened:** repeat check passes (90%), both seeds valued at both gap points (80%), the gap's points two-root (65%), at least 55 of the 68 solves valued (65%, 57), at least 3 two-root locations (60%, 6): right; two-root locations in another column (60%): wrong, none; done within 45 min (60%, 17 min): right.
+- **Next:** nothing is running. Options, none started: (a) the same two-seed solves at A = 3.7873456 +- {0.001, 0.004, 0.016, 0.03125} at wf 0.23154321 and 0.24404321 (32 solves, about 10 min) for the width of the two-valued region in A; (b) the two east-edge points of SE with a larger right-hand-side bound or in extended precision (the costs are about 30 CPU min per point and about 1 CPU h); (c) which sheet is wanted is for the coordinator.
+
+
+=== 2026-11-26T00:07:10Z https://github.com/nmoinvaz/choptuik-large-d/issues/1076#issuecomment-7178414812
+**#1076 dh610, the width of the two-valued region (xi1 0.249): two roots of S_3 out to +-0.03125 in A on both rows, edges between 0.03125 and 0.0625 from A = 3.7873456, and the two roots do not approach each other toward the ends. The issue is parked, blocked: needs a sheet-following recount, design in raw 78cb3c95.** Raw `I1021-dh610/fu022mp_jump_width/` at raw c503e754 (`README.md` with the predictions registered before the run (raw 716811ea) and their scorecard, `reading.txt`, `m3/`). Earlier: comment 7178214031 (the map).
+
+- **Run:** `width_jump.py` (argcount 20ad2589 unchanged, the recount's options, r1 0.249, no extended precision): A = 3.7873456 + {-0.03125, -0.016, -0.004, -0.001, 0, +0.001, +0.004, +0.016, +0.03125} on the rows wf 0.23154321 and 0.24404321, each from two forced seeds (the L and R roots the map found on A = 3.7873456 at that row): 36 solves, 329 s, exit 0, 35 valued. Control: at offset 0 the two solves reproduce the map's roots to 4e-12 or better (wanted 1e-4): PASS.
+- **Two roots at every offset up to +-0.03125 on both rows, except** (3.8185956, 0.24404321), where the L solve has no value and only the R root is found. Unbroken widths from offset 0: row 0.24404321 west 0.03125, east 0.016; row 0.23154321 west 0.03125, east 0.03125. With the map's one-root columns at +-0.0625 the region's edges lie between 0.03125 and 0.0625 from A = 3.7873456: a width between 0.0625 and 0.125.
+
+| wf | A offset | L root F_3 | R root F_3 | abs difference |
+|---|---|---|---|---|
+| 0.24404321 | -0.03125 | -0.0514 - 0.5318 i | -0.0023 - 0.5057 i | 0.0557 |
+| 0.24404321 | 0 | -0.0477 - 0.4880 i | -0.0004 - 0.5097 i | 0.0521 |
+| 0.24404321 | +0.016 | -0.0468 - 0.4702 i | +0.0015 - 0.5143 i | 0.0654 |
+| 0.24404321 | +0.03125 | no value | +0.0034 - 0.5205 i | |
+| 0.23154321 | -0.03125 | -0.0360 - 0.5175 i | -0.0028 - 0.5095 i | 0.0342 |
+| 0.23154321 | 0 | -0.0314 - 0.4928 i | +0.0032 - 0.5175 i | 0.0425 |
+| 0.23154321 | +0.03125 | -0.0277 - 0.4782 i | +0.0124 - 0.5439 i | 0.0770 |
+
+- **The roots do not merge toward the ends:** the difference is 0.034 to 0.077 all through, and 0.077 at the east end of the lower row; the L root moves faster than the R root. So these data do not show the L root ending in a fold with the R root. I wrote in the design that the sheet changes along the boundary loop "look like a lift passing two folds"; that is weaker now (addendum in raw 7214545a): the L root may end in a fold with a third root that no seed reached, or at a singular locus of the inner integration, or leave the part of F_3 space the solve reaches. A stored proxy of J_3's conditioning (|J_1 |J_3^-1||, scaling) does not grow toward the ends (L 12 to 33, R 4 to 11); it is not det J_3. A first diagnostic before piece 2: det J_3 along the L root to its end (a sign change locates a fold).
+- **Registered before the run, and what happened:** repeat check passes (90%), at least 28 of 36 valued (70%, 35), two roots at +-0.001 and +-0.004 (70%) and at +-0.016 (40%) on both rows: right; two roots at +-0.03125 on both rows (15%): wrong, 3 of 4; the same width on both rows (50%): wrong; done within 20 min (70%, 5.5 min): right.
+- **Parked:** the design for a sheet-following recount (the sheet followed by continuation from the previous boundary point, one pass per sheet, no change to `argcount.py`; a second piece, arclength continuation along the boundary, only if loops of the lower half do not close) is in `I1021-dh610/fu022mp_sheet_design/README.md` (raw 78cb3c95, addendum 7214545a). The coordinator will write the piece 2 solver code later; nothing of #1076 is running on dh610.
+
+
