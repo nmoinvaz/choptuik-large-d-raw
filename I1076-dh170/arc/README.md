@@ -9,5 +9,5 @@ Code: `solver/inner_stokes/sheetarc.py` on branch wip/i1076-arc. Report: `REPORT
 | `pilot/`, `pilot_hiA.log`, `pilot_loA.log` | the pilot from both ends of the gap on the row wf 0.20654321; one record per point (x, F_3, R, det J_3, tangent, fold flag) |
 | `loops/` | `pieces.jsonl` (110 pieces), `roots.json`, `loops.json`: the discovery of SW and SE, stopped at 10:34 UTC before its end |
 | `loops.log`, `assemble.log` | the discovery log and the partial assembly of the curves that close |
-| `interior/`, `interior.log`, `interior.json` | 3 interior points of SW, 33 roots, 6 not on a listed piece |
+| `interior.log`, `loops/interior.json` | 3 interior points of SW, 33 roots, 6 not on a listed piece |
 | `interior_ctl/`, `interior_ctl.log` | the `--mutate=droppieces` control (10 of 12 roots on no piece, exit 1); `interior_ctl/` holds a copy of the pieces it read |
