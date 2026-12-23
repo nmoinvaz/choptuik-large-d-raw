@@ -83,3 +83,11 @@ z1c's H step rose to 2.2e-7: not tuned yet. S now comes from r1 at z7 + 1e-6 in 
 z7d's C (z7c and z7d agree on C to 1e-7).
 Forecast: S within 20% of S7 = [[2.716e-26, -3.835e-26], [-7.69e-27, 4.806e-26]] in each entry, and r1 at each point
 tuned (a further step would move it by less than 1e-8 relative). 25 min.
+
+## 2026-12-23 17:51 UTC: finite differences scored, before jac9_zs and jac9_z7_r09
+
+S within 5% of S7: hit. r1 at the first offset records was not tuned (1.3e-28, 4.4e-26): missed; tuned after one more
+step. The Newton point from z7 is A = 3.6685856, w/w_inf = 1.0989895 (fdS.json).
+Forecast: the zero is within 3e-6 of that point in both (second order in the step 1.3e-3). The quadratic predictor's
+first record at the point has an H step below 1e-8, and r1 is tuned after 1 to 2 more records. At rho 0.09 the step
+from z7 agrees with rho 0.10's to 1e-6.
