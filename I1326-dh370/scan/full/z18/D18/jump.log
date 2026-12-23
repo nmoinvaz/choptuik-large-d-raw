@@ -1,0 +1,30 @@
+  states: 0 form A, 6 form S (D 20, 22, 24, 26, 30, 36)
+guess at D 18 from 6 states, D 20.0000 .. 36.0000, degree 5 in 1/n; degree 4 differs by 6.06e-05 (unknowns), 1.69e-05 (Delta)
+  83 Taylor steps; the guess's max |F| per block 2.0e-07 1.5e-07 4.0e-07 5.2e-07 8.4e-07 1.3e-06 2.0e-06 1.2e-05 9.8e-85
+  start: max |F| 1.182e-05, Delta 2.408764313790006232184645421463933586279
+  it 0 starts 13:00:41 UTC
+  it 0: |F| 1.182e-05 -> 9.608e+03, |dz| 3.64e+01, dDelta -2.088e-05, lam 0.0078125, Delta's gain 1.79e+07, gain |F| 1.72e+11, 452.6 s (J and solves 48 s), Delta 2.408764150665753247766163558340280420925
+  it 1 starts 13:08:14 UTC, predicted end 13:15 UTC (453 s)
+
+thread '<unnamed>' (3156878) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread '<unnamed>' (3156879) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (3156878) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (3156879) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (3156877) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+
+thread '<unnamed>' (3156878) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+  it 1: |F| 9.608e+03 -> 9.608e+03, |dz| 3.35e+01, dDelta -2.615e-02, lam 0, Delta's gain 2.54e+09, gain |F| 2.44e+13, 264.6 s (J and solves 0 s), Delta 2.408764150665753247766163558340280420925
+  end state: od max |F| 9.608e+03; Delta's first-order bound gain |F| 2.44e+13 (gain 2.54e+09, the last step's Jacobian)
+  discretization (bars 1e-25): top harmonic 1.7e-05 relative (n0m); kc+20: |dF| 1.5e+04, gain |dF| 3.9e+13; ks+200: |dF| 1.8e-14, gain |dF| 4.6e-05; steps halved: |dF| 9.6e-43, gain |dF| 2.4e-33: over the 1e-25 bar: theta (M 32): top harmonic 1.7e-05, kc+20: 1.5e+04, ks+200: 1.8e-14
+  NOT converged; Delta 2.408764150665753247766163558340280420925; saved /home/nathan/Source/rawpush.1326d/I1326-dh370/scan/full/z18/D18/jump_s_D18.0000.npz
