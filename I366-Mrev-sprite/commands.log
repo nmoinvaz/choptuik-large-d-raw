@@ -1,0 +1,17 @@
+[0] S1 computed :: /home/sprite/venv/bin/python b1_ustar_M_rev.py --json=/tmp/rev_check.json :: all checks pass
+[1] S1 mutate=stiff :: /home/sprite/venv/bin/python b1_ustar_M_rev.py --mutate=stiff --nth=24 --nr=2 :: FAILED: A: planted amplification e^11.83 at theta 0.0 exceeds e^G = e^-7.40; A: planted amplification e^9.27 at theta 0.4 exceeds e^G = e^-5.58; A: planted amplification e^5.82 at theta 0.8 exceeds e^
+[1] S1 mutate=domain :: /home/sprite/venv/bin/python b1_ustar_M_rev.py --mutate=domain --nth=24 --nr=2 :: FAILED: A: R_out leaves lemma S's domain D (largest g/(r_p^2 sin(theta + pi/4)) = 1.0200); B: R_out leaves lemma S's domain D (largest g/(r_p^2 sin(theta + pi/4)) = 1.0200); C: R_out leaves lemma S's 
+[1] S1 mutate=ball :: /home/sprite/venv/bin/python b1_ustar_M_rev.py --mutate=ball --nth=24 --nr=2 :: FAILED: A: |C - 1| over the ball is 3.06, not below 1/2: the field is not shown analytic on the ball; B: |C - 1| over the ball is 3.06, not below 1/2: the field is not shown analytic on the ball; C: |
+[1] S1 mutate=jac :: /home/sprite/venv/bin/python b1_ustar_M_rev.py --mutate=jac --nth=24 --nr=2 :: FAILED: A: a Jacobian bound is below the numeric derivative at a cell centre (ratio 0.0106); A: a Jacobian bound is below the numeric derivative at a cell centre (ratio 0.0114); A: a Jacobian bound is
+[0] numbers :: /home/sprite/venv/bin/python b1_ustar_M_rev_numbers.py :: all checks pass
+[1] numbers mutate=ball :: /home/sprite/venv/bin/python b1_ustar_M_rev_numbers.py --mutate=ball :: FAILED: A: differs from b1_ustar_M.json (ratio 8.29e-05, ln 32.236, margin 0.0e+00); B: differs from b1_ustar_M.json (ratio 1.48e-04, ln 32.236, margin 0.0e+00); C: boundary maximum below 1/2 of the b
+[1] numbers mutate=domain :: /home/sprite/venv/bin/python b1_ustar_M_rev_numbers.py --mutate=domain :: FAILED: A: R_out in D (max ratio < 1); A: differs from b1_ustar_M.json (ratio -3.49e-02, ln 0.000, margin 0.0e+00); B: R_out in D (max ratio < 1); B: differs from b1_ustar_M.json (ratio -3.48e-02, ln 
+[1] numbers mutate=arc :: /home/sprite/venv/bin/python b1_ustar_M_rev_numbers.py --mutate=arc :: FAILED: A: z0 < s0 < r1; A: spiral outside |z| = s0; A: arc in B5(1)'s sector; A: differs from b1_ustar_M.json (ratio 8.29e-05, ln 0.000, margin 4.3e-04); B: z0 < s0 < r1; B: spiral outside |z| = s0; 
+[0] note's own script, no cells :: /home/sprite/venv/bin/python b1_ustar_M.py --nocells :: all checks pass
+[1] exact stiff mutation (own run, ~3 min) :: /home/sprite/venv/bin/python b1_ustar_M_rev_exact.py --chain=C --theta=0 --mutate=stiff :: exact N_end = inf against the linear prediction 0.001053 (ratio inf); measured amplification ln = inf <= G = 27.929  [183 s]: FAIL
+[0] wrap_prose --since :: /home/sprite/venv/bin/python wrap_prose.py --since e14ce2129 :: 0 of 171 files gained prose lines over 120 since e14ce2129
+[1] proof_status_lint :: /home/sprite/venv/bin/python proof_status_lint.py :: proof_status_lint: 1 line listed, 52 results in the reference
+[0] check_links :: /home/sprite/venv/bin/python check_links.py :: 1728 links checked, 0 broken (40 in quoted proposal text, also resolved from the root); 0 split table rows
+[0] make_doc_index check :: /home/sprite/venv/bin/python make_doc_index.py check :: check: pass
+[0] check_csv_makers :: /home/sprite/venv/bin/python check_csv_makers.py :: 298 tracked CSVs: 244 named by a script, 65 covered by the registry (12 by both), 44 registry rows
+[0] check_la_sites :: check_la_sites.py :: 2351 sites, 2351 exempt, 0 left, 0 stale exemptions (after the fix)
