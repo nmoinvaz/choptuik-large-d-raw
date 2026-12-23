@@ -76,6 +76,16 @@ known_D1291/jump). `second.sh`, `verdict.py`, `variant_state.py`: copies of I132
   solution's converged limit, holds no truncation error. In w/w_inf the fit is 1.186668, which is the M = 7 value moved
   back by 0.11 of the M 5 to 7 shift. A moves by 2.3 of its shift. The Z1 zero at M = 9 would decide; it has not been run.
 
+  Z1 at D 519: Delta 1.42796519, harmonic 13 not released (first step 1.46e-7). Cubic on D 1291, 896, 747, 519:
+  Delta_inf 1.385299 (quadratic 1.385301), A 4.365166 (4.365172). Rows (`h_table.py D519/rls`):
+
+| harmonic | steps taken | Delta | target max\|F\| | last step in the harmonic | its dDelta | released |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5 | 2 | 1.4279651815433151745 | 3.9e-48 | 9.65e-27 (not taken) | +1.2e-27 | yes |
+| 7 | 2 | 1.4279651806183564160 | 5.3e-56 | 3.96e-30 (not taken) | +8.9e-32 | yes |
+| 9 | 1 | 1.4279651808922581822 | 9.2e-47 | 5.78e-16 (not taken) | +1.7e-17 | yes |
+| 11 | 1 | 1.4279651853111962547 | 4.2e-47 | 1.77e-13 (not taken) | -7.1e-16 | yes |
+
 - `z2_D1291/`, `z2low_D1291/`: held solves of Z2 from the seed and from the seed with Delta less 1.0e-3. None
   converged, and no Delta from them is a result; they are iterates. `jump/` (from the seed). `jump2/` (from jump's
   state, which `jump` rounded to float64; fixed in ab3f0071f). `jump_qq/` (`--jac qq --res od`; at 0014a466 `--own`
