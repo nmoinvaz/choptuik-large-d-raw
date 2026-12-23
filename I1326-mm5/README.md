@@ -25,3 +25,12 @@ known_D1291/jump). `second.sh`, `verdict.py`, `variant_state.py`: copies of I132
 - Z1, Z2 (`z1_D1291/`, `z2_D1291/`), counted only if the control passes: full residual at most 1e-48 after harmonic 13,
   Delta inside the forecast sent to t5 before the solve, A = sqrt(D - 2) |first harmonic of p1| within 1% of its own
   zero's and more than 5% from every other solution's A, and the held Delta more than 1e-20 from the final one.
+
+### third/ slopes (2026-12-23)
+
+- `zfull/`: full Newton steps of Z1 and Z2 at R 0.10 and 0.09 from the zeros7 records. The two radii end on the same p to 7e-34.
+- `slopes/tuned_*`: the slope at those points, the one in use. Delta_1 at R 0.09 and 0.10 agree to 1.4e-13, g_max <= 3.2e-40.
+- `slopes/slope7_z*`: the first try at the point plus its full step. g_max 1e-23 or worse and the radii disagree. Not for use.
+  Their R 0.10/0.12 pair replaces the bar above, which now reads R 0.10 and 0.09 after full Newton steps.
+- `slopes/slope7_second_*`: the control. R 0.10 gives the stored 17.0459474869818438, R 0.12 is off by 6.7e-11.
+- `forecast_delta.json` (run/forecast_delta.py), `forecast.md`: written before any form-S solve.
