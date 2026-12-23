@@ -1,0 +1,35 @@
+release_ls from jump_s_D360.0000.npz: D 360, Delta 1.446724395656707715372159571060260985664, od residual
+    h5 outer 0 (qq Jacobian) starts 15:00:05 UTC
+    h5 outer 0: target |F| 1.27e-30, harmonic-5 step 2.17e-09 (24 s)
+    h5 outer 0 trial lam 1: inner converged in 4 steps (|F| 1.19e-78), target |F| 2.48e-38 against 1.27e-30 (126 s)
+  h5 outer 0: target |F| 1.27e-30 -> 2.48e-38, harmonic-5 step 2.17e-09 (full step's dDelta +3.56e-10), lam 1, Delta 1.446724396012594678402417237565263984274 (125.8 s)
+    h5 outer 1 (qq Jacobian) starts 15:02:11 UTC, predicted end 15:04 UTC (126 s, the last qq full step; the last outer left |F| 2.48e-38, above --tol 1e-44)
+    h5 outer 1: target |F| 2.48e-38, harmonic-5 step 4.67e-17 (25 s)
+    h5 outer 1 trial lam 1: inner converged in 2 steps (|F| 1.16e-66), target |F| 4.18e-54 against 2.48e-38 (75 s)
+  h5 outer 1: target |F| 2.48e-38 -> 4.18e-54, harmonic-5 step 4.67e-17 (full step's dDelta -3.51e-18), lam 1, Delta 1.446724396012594674896414627546713541422 (75.1 s)
+    h5 outer 2 (qq Jacobian) starts 15:03:26 UTC, predicted end 15:03 UTC (25 s, the last qq target step; the last outer left |F| 4.18e-54, within --tol 1e-44; 15:04 UTC if the full step runs)
+    h5 outer 2: target |F| 4.18e-54, harmonic-5 step 7.83e-33 (26 s)
+  h5 outer 2: target |F| 4.18e-54, harmonic-5 step 7.83e-33, the step's dDelta +9.59e-34: released
+    h7 outer 0 (qq Jacobian) starts 15:03:52 UTC, predicted end 15:05 UTC (75 s, the last qq full step; first outer of the harmonic)
+    h7 outer 0: target |F| 2.27e-34, harmonic-7 step 1.19e-08 (25 s)
+    h7 outer 0 trial lam 1: inner converged in 4 steps (|F| 8.49e-68), target |F| 7.60e-42 against 2.27e-34 (139 s)
+  h7 outer 0: target |F| 2.27e-34 -> 7.60e-42, harmonic-7 step 1.19e-08 (full step's dDelta +4.15e-10), lam 1, Delta 1.446724396427442332925585477706351576033 (139.0 s)
+    h7 outer 1 (qq Jacobian) starts 15:06:11 UTC, predicted end 15:08 UTC (139 s, the last qq full step; the last outer left |F| 7.60e-42, above --tol 1e-44)
+    h7 outer 1: target |F| 7.60e-42, harmonic-7 step 3.61e-16 (29 s)
+    h7 outer 1 trial lam 1: inner converged in 2 steps (|F| 1.23e-63), target |F| 1.46e-56 against 7.60e-42 (92 s)
+  h7 outer 1: target |F| 7.60e-42 -> 1.46e-56, harmonic-7 step 3.61e-16 (full step's dDelta -2.64e-17), lam 1, Delta 1.446724396427442306574672169170944057568 (91.7 s)
+    h7 outer 2 (qq Jacobian) starts 15:07:42 UTC, predicted end 15:08 UTC (29 s, the last qq target step; the last outer left |F| 1.46e-56, within --tol 1e-44; 15:09 UTC if the full step runs)
+    h7 outer 2: target |F| 1.46e-56, harmonic-7 step 7.88e-31 (31 s)
+  h7 outer 2: target |F| 1.46e-56, harmonic-7 step 7.88e-31, the step's dDelta -4.03e-32: released
+    h9 outer 0 (qq Jacobian) starts 15:08:13 UTC, predicted end 15:09 UTC (92 s, the last qq full step; first outer of the harmonic)
+    h9 outer 0: target |F| 3.15e-38, harmonic-9 step 7.63e-08 (31 s)
+    h9 outer 0 trial lam 1: inner floor in 3 steps (|F| 4.70e-32), target |F| 4.70e-32 against 3.15e-38 (124 s)
+    h9 outer 0 trial lam 0.5: inner converged in 4 steps (|F| 9.95e-54), target |F| 1.57e-38 against 3.15e-38 (245 s)
+  h9 outer 0: target |F| 3.15e-38 -> 1.57e-38, harmonic-9 step 7.63e-08 (full step's dDelta -1.44e-09), lam 0.5, Delta 1.446724395705536512646438601646015562346 (245.3 s)
+  h9: outer floor stop at Jacobian mode qq, the step cut 2.00x (< 10x): harmonic 9 not released
+    h11 outer 0 (qq Jacobian) starts 15:12:18 UTC, predicted end 15:16 UTC (245 s, the last qq full step; first outer of the harmonic)
+    h11 outer 0: target |F| 2.20e-38, harmonic-11 step 1.85e-06 (30 s)
+    h11 outer 0 trial lam 1: inner NOT converged in 7 steps (|F| 2.63e-35), target |F| 2.63e-35 against 2.20e-38 (254 s)
+    h11 outer 0 trial lam 0.5: inner floor in 3 steps (|F| 1.18e-27), target |F| 1.18e-27 against 2.20e-38 (336 s)
+    h11 outer 0 trial lam 0.25: inner floor in 3 steps (|F| 1.65e-29), target |F| 1.65e-29 against 2.20e-38 (417 s)
+stopped by hand 15:19 UTC: harmonic 9 was already not released (outer floor, cut 2x), so harmonic 11 could not change the point's outcome
