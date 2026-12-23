@@ -1,0 +1,15 @@
+  states: 0 form A, 1 form S (D 7)
+guess at D 7 from 1 states, D 7.0000 .. 7.0000, degree 0 in 1/n; degree -1 differs by 4.44e-16 (unknowns), 0.00e+00 (Delta)
+  563 Taylor steps; the guess's max |F| per block 6.6e-30 1.9e-30 7.4e-31 3.3e-31 1.5e-31 1.5e-31 5.8e-32 3.6e-32 2.5e-32 1.9e-32 4.2e-09 4.7e-46
+  start: max |F| 4.178e-09, Delta 4.196063153328731417470891266871272145587
+  it 0 starts 18:16:39 UTC
+  it 0: |F| 4.178e-09 -> 1.601e-01, |dz| 9.49e-01, dDelta -2.945e-06, lam 0.25, Delta's gain 7.34e+06, gain |F| 1.17e+06, 424.8 s (J and solves 110 s), Delta 4.196062416974778012514621617587903302340
+  it 1 starts 18:23:44 UTC, predicted end 18:30 UTC (425 s)
+  it 1: |F| 1.601e-01 -> 1.584e-01, |dz| 8.00e-01, dDelta +8.525e-04, lam 0.00390625, Delta's gain 1.07e+10, gain |F| 1.69e+09, 833.7 s (J and solves 0 s), Delta 4.196065747077076295351817919104648867359
+  it 2 starts 18:37:38 UTC, predicted end 18:51 UTC (834 s)
+  it 2: |F| 1.584e-01 -> 1.304e+03, |dz| 1.48e+01, dDelta +1.450e-02, lam 0.125, Delta's gain 1.64e+07, gain |F| 2.13e+10, 511.6 s (J and solves 99 s), Delta 4.197878564656187036106941750241993811725
+  it 3 starts 18:46:10 UTC, predicted end 18:54 UTC (512 s)
+
+thread '<unnamed>' (3260319) panicked at src/form_s.rs:336:94:
+form S: the slaving LU of a Taylor step: "singular or non-finite pivot at column 0 (NaN)"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

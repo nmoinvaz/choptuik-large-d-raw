@@ -27,3 +27,7 @@ Form S, second part (2026-12-23, 13:20 to 15:45 UTC), same code (form_s.py jump,
 Form S, third part (2026-12-23, 15:45 to 16:50 UTC): M lifts and kfreeze chains (mob 1, ks 200, dd/qd, deg 0), scripts lift.sh, solve.sh, kchain.sh, resample_m.py, th_M.py (the grid's top harmonic: form_s.top_harmonics reads harmonics 29-32 at every M), lifts.py.
 - lift/M<M>_k<k>_D<D>: the state at D lifted to M (seed.npz is the resampled start) and solved at kfreeze k. M48_k13 at D 12, 10, 8.5, 7; M64_k13 at D 10, 8.5 (D 7 M64_k13 is still running, so not here); M96_k13_D8.5 NOT converged (trial). M48_k13_D12 was first tried from the mob 8 ks 504 state (NOT converged, trial, overwritten log in logs/lift_M48_k13_D12*).
 - lift/M64_k21..knone_D10 and M48_k21..knone_D10: the kfreeze chain at D 10, each step from the one before; results in logs/solve_*.log and forecast.md.
+
+Form S, fourth part (2026-12-23, 16:50 to 19:00 UTC): D 7 on M 48 and M 64, and the direct-start test (rtable.py makes the table from the logs).
+- lift/M48_k21_D7, lift/M48_k25_D7, lift/M64_k21_D7: converged (kfreeze 21 and 25 at M 48, 21 at M 64). lift/M64_k13_D7 converged.
+- lift/M48_knone_direct_D7: TRIAL, NOT converged (k 13 straight to none at M 48: first step no progress, |dz| 117). lift/M48_k29_D7: TRIAL, NOT converged (from k21, killed at |F| 1e4, folder not kept; log only), logs/solve_M48_k29_D7.log, and from k25 (killed, stalled at |F| 5e-5). lift/M64_k29_D7: TRIAL, stalled (|F| 0.16) from k21, killed. lift/M96_k13_D8.5: TRIAL, NOT converged.
