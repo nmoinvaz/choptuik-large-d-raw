@@ -1,0 +1,14 @@
+lemma S (M = 3) on D (R+ = 0.11^2 = 0.0121, U0 = sqrt2/R+ = 116.9), parameters x^ +- 1e-6: N = 44, k = 8 (forcing allows 43), a_eff = 0.3052
+M = 3, r0 = [0.11000 +/- 1e-10] (R = r0^2), arg xi = 1.178097, kernel rate a = 0.30515, splitting plain: N = 44 terms, weight exponent k = 8 (forcing allows 43)
+  residual numerators: lower coefficients all contain 0: True; first nonzero orders [43, 44] (structural, N for p and v and N - 1 for c: True)
+  forcing ||T(0)||_w <= 7.154e+11
+  largest Lipschitz entries (unweighted): v+3<-p+3 4.57, v-3<-p-3 4.57, v+1<-p+1 1.39, v-1<-p-1 1.39, v+1<-p+3 0.892, v-1<-p-3 0.892
+  contraction constant (weighted max norm) <= 1.0289
+  ball rho = 1.000e+00: ||T(0)|| + Lip rho = 7.154e+11 < rho: False
+  => fixed point exists and is unique in the ball: False; |eta| <= 3.02e-16 at |z| = R (p, v, c variables)
+  D covers the real segment 0 < xi <= 0.09250, and directions arg z <= 3pi/4 - 0.4 up to |xi| = 0.06864 (|u| >= 212.2)
+old sector lemma (M = 3, rays |arg xi - 3pi/8| <= 0.2, |xi| <= 0.1, diag): contraction 0.5408, F + Lip rho < rho: True, ok True
+old sector radius rO = 0.1 reaches lemma S's radius (rO^2 >= R+ sin 0.4): True
+flat estimate (M = 3) on 0 < z <= Z = 0.008385 (xi <= 0.09157), plain, a_r = 0.4329: ||T0|| <= Lambda = 0.6009 < 1: True; largest entries v+3<-p+3 2.14, v-3<-p-3 2.14, v+1<-p+1 0.626, v-1<-p-1 0.626
+flat estimate (M = 3) on 0 < z <= Z = 0.008385 (xi <= 0.09157), diag, a_r = 0.4203: ||T0|| <= Lambda = 0.4877 < 1: True; largest entries v+3<-p+3 2.21, v-3<-p-3 2.21, v+1<-p+1 0.644, v-1<-p-1 0.644
+ALL CHECKS PASS (M = 3): False

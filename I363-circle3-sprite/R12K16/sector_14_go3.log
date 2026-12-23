@@ -1,0 +1,16 @@
+start x 10.2532-6.2348j arg -0.5463: ok True ndz 2.2e-10 contour (1.0, 0.0, 1.0, 0.0)
+start bands: lower clear (mm 3.6e-12, W -0.00), upper clear (mm 4.3e-13, W +0.00)
+/home/sprite/w363h/solver/inner_stokes/inner_np.py:53: RuntimeWarning: invalid value encountered in multiply
+  return self.wt * c * space
+/home/sprite/w363h/solver/inner_stokes/complex_amp_cells.py:58: RuntimeWarning: overflow encountered in multiply
+  Q, dQ = np.sum(D * D[::-1]), 2 * np.sum(D[::-1] * dD)
+/home/sprite/venv/lib/python3.14/site-packages/numpy/_core/fromnumeric.py:83: RuntimeWarning: invalid value encountered in reduce
+  return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+/home/sprite/w363h/solver/inner_stokes/complex_amp_cells.py:58: RuntimeWarning: invalid value encountered in scalar multiply
+  Q, dQ = np.sum(D * D[::-1]), 2 * np.sum(D[::-1] * dD)
+/home/sprite/w363h/solver/inner_stokes/complex_amp_cells.py:59: RuntimeWarning: invalid value encountered in scalar divide
+  return np.concatenate([dY * u, [dQ / Q * u]])
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in divide
+  err5 = np.dot(K.T, self.E5) / scale
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in divide
+  err3 = np.dot(K.T, self.E3) / scale

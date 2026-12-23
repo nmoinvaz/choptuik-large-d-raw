@@ -1,0 +1,82 @@
++/home/sprite/out366v/chain.sh:6> nice -n 10 /home/sprite/venv/bin/python b5_jump.py --cont '--b5=b5_bounds_k0.3_Z0.0092_rp0.141.json' '--label=/home/sprite/out366v/rec/b5_labelflow_path_u0.00919681.json' '--ustar=0.00919681' '--h8log=b8m_h8_K4_L73.89_d0_1e7_zb0.0092.json' '--flow=/home/sprite/out366v/rec/flow_path_Kf.json' '--json=/home/sprite/out366v/rec/b5_jump_cont_path_Kf_L79_u0.00919681.json'
+B5(1) certificate: kappa = 0.3, Z = 0.0092, ln n0 = 73.8900; matching radius Z cos(kappa) = 0.009200 >= u* = 0.00919681: True
+(H8) data certified by B8: delta = (P 8.23e-05, Phi 187.449, C 3.23126, vt 6.46316) <= delta_ref {'P': 1.0, 'F': 200.0, 'C': 10.0, 'v': 20.0}: True
+superposition check (delta_ref vs the directly certified x): worst relative difference 0.00e+00 (< 0.02): PASS
+B5(1) bound for these data: x_Phi = (10496.6, 6558.58) (mu = -1, +1)
+lemma L at u*: eps_L = 0.08568, ||V^-1||_inf = 1.48096, max Re lambda = 1.731279
+B5(2): V^-1 L(Psi_out) = (I + R~) V^-1 k + E~, ||R~|| <= 0.08568, |E~| <= C_E/n with C_E = 3.181971e+29 = e^67.9325
+   e^(1/(2u*)) = e^54.3667; u*^(1 - mu_hi) = 30.842
+   derivatives (Cauchy, real p within 1e-6 of x^): |d E~| <= C_E/(n 1e-6) = e^81.7480/n, ||d R~|| <= 8.568e+04
+   ln n =  73.89: |E~| <= 2.586e-03
+   ln n =  80.00: |E~| <= 5.743e-06
+   ln n =  85.00: |E~| <= 3.870e-08
+   ln n =  90.00: |E~| <= 2.607e-10
+   ln n =  95.00: |E~| <= 1.757e-12
+   ln n = 100.00: |E~| <= 1.184e-14
+   ln n = 105.00: |E~| <= 7.976e-17
+all checks: PASS
++/home/sprite/out366v/chain.sh:7> echo 'b5_jump Kf exit 0'
+b5_jump Kf exit 0
++/home/sprite/out366v/chain.sh:8> nice -n 10 /home/sprite/venv/bin/python b5_jump.py --cont '--b5=b5_bounds_k0.3_Z0.0092_rp0.141.json' '--label=/home/sprite/out366v/rec/b5_labelflow_path_u0.00919681.json' '--ustar=0.00919681' '--h8log=b8m_h8_K4_L73.89_d0_1e7_zb0.0092.json' '--flow=/home/sprite/out366v/rec/flow_path_poly.json' '--json=/home/sprite/out366v/rec/b5_jump_cont_path_L79_u0.00919681.json'
+B5(1) certificate: kappa = 0.3, Z = 0.0092, ln n0 = 73.8900; matching radius Z cos(kappa) = 0.009200 >= u* = 0.00919681: True
+(H8) data certified by B8: delta = (P 8.23e-05, Phi 187.449, C 3.23126, vt 6.46316) <= delta_ref {'P': 1.0, 'F': 200.0, 'C': 10.0, 'v': 20.0}: True
+superposition check (delta_ref vs the directly certified x): worst relative difference 0.00e+00 (< 0.02): PASS
+B5(1) bound for these data: x_Phi = (18506.8, 11263.8) (mu = -1, +1)
+lemma L at u*: eps_L = 0.08568, ||V^-1||_inf = 1.48096, max Re lambda = 1.731279
+B5(2): V^-1 L(Psi_out) = (I + R~) V^-1 k + E~, ||R~|| <= 0.08568, |E~| <= C_E/n with C_E = 5.554256e+29 = e^68.4895
+   e^(1/(2u*)) = e^54.3667; u*^(1 - mu_hi) = 30.842
+   derivatives (Cauchy, real p within 1e-6 of x^): |d E~| <= C_E/(n 1e-6) = e^82.3050/n, ||d R~|| <= 8.568e+04
+   ln n =  73.89: |E~| <= 4.514e-03
+   ln n =  80.00: |E~| <= 1.002e-05
+   ln n =  85.00: |E~| <= 6.755e-08
+   ln n =  90.00: |E~| <= 4.551e-10
+   ln n =  95.00: |E~| <= 3.067e-12
+   ln n = 100.00: |E~| <= 2.066e-14
+   ln n = 105.00: |E~| <= 1.392e-16
+all checks: PASS
++/home/sprite/out366v/chain.sh:9> echo 'b5_jump poly exit 0'
+b5_jump poly exit 0
++/home/sprite/out366v/chain.sh:10> nice -n 10 /home/sprite/venv/bin/python b7_ift.py '--rp=0.141' '--adj=b7_adjoint_u0.00919681.json' '--label=/home/sprite/out366v/rec/b5_labelflow_path_u0.00919681.json' '--jump=/home/sprite/out366v/rec/b5_jump_cont_path_Kf_L79_u0.00919681.json' '--ce_deriv=/home/sprite/out366v/rec/b5_jump_cont_path_L79_u0.00919681.json' '--step=5' '--json=/home/sprite/out366v/rec/b7_ift_cont_path_Kf_L79_u0.00919681.json'
+Lemma P: adjoint run 176 steps over X_C = x^ + [+-1.1e-8]^2 + i[+-1e-8]^2; sup ||l~||_1 <= 1.3261e-06 (l~0 part 1.1467e-06, rest 8.11e-08); |D l~| <= 1.3261e+02 (Cauchy radius 1.0e-08)
+Theorem A data: J_D(x^) = [1.05474e-12 +/- 3.24e-19] + [-3.49043e-12 +/- 5.87e-19] i, ||J(X)^-1|| <= 44.37, min |J_D| on the boundary of X >= 2.6262e-11
+B5(2): C_E = e^67.9325, eps_L = 0.0857; harmonic ||R|| <= 0.1577
+   ln n =  74.00: Krawczyk False (margins -1.72e-07, -1.25e-07), degree False, |Q| <= 3.36e-09, |p_n - p*| <= 1.49e-07
+   ln n =  75.00: Krawczyk False (margins -6.28e-08, -4.53e-08), degree False, |Q| <= 1.24e-09, |p_n - p*| <= 5.48e-08
+   ln n =  76.00: Krawczyk False (margins -2.26e-08, -1.61e-08), degree False, |Q| <= 4.55e-10, |p_n - p*| <= 2.02e-08
+   ln n =  77.00: Krawczyk False (margins -7.76e-09, -5.29e-09), degree False, |Q| <= 1.67e-10, |p_n - p*| <= 7.42e-09
+   ln n =  78.00: Krawczyk False (margins -2.31e-09, -1.33e-09), degree False, |Q| <= 6.15e-11, |p_n - p*| <= 2.73e-09
+   ln n =  79.00: Krawczyk False (margins -3.09e-10, 1.24e-10), degree False, |Q| <= 2.26e-11, |p_n - p*| <= 1.00e-09
+   ln n =  80.00: Krawczyk True (margins 4.29e-10, 6.60e-10), degree True, |Q| <= 8.33e-12, |p_n - p*| <= 3.70e-10
+   ln n =  81.00: Krawczyk True (margins 7.00e-10, 8.57e-10), degree True, |Q| <= 3.06e-12, |p_n - p*| <= 1.36e-10
+   ln n =  82.00: Krawczyk True (margins 8.00e-10, 9.30e-10), degree True, |Q| <= 1.13e-12, |p_n - p*| <= 5.00e-11
+   ln n =  83.00: Krawczyk True (margins 8.36e-10, 9.56e-10), degree True, |Q| <= 4.15e-13, |p_n - p*| <= 1.84e-11
+   ln n =  84.00: Krawczyk True (margins 8.50e-10, 9.66e-10), degree True, |Q| <= 1.53e-13, |p_n - p*| <= 6.77e-12
+   ln n =  85.00: Krawczyk True (margins 8.55e-10, 9.70e-10), degree True, |Q| <= 5.61e-14, |p_n - p*| <= 2.49e-12
+   ln n =  86.00: Krawczyk True (margins 8.57e-10, 9.71e-10), degree True, |Q| <= 2.06e-14, |p_n - p*| <= 9.16e-13
+   ln n =  87.00: Krawczyk True (margins 8.57e-10, 9.71e-10), degree True, |Q| <= 7.60e-15, |p_n - p*| <= 3.37e-13
+   ln n =  88.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 2.79e-15, |p_n - p*| <= 1.24e-13
+   ln n =  89.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 1.03e-15, |p_n - p*| <= 4.56e-14
+   ln n =  90.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 3.78e-16, |p_n - p*| <= 1.68e-14
+   ln n =  91.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 1.39e-16, |p_n - p*| <= 6.17e-15
+   ln n =  92.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 5.12e-17, |p_n - p*| <= 2.27e-15
+   ln n =  93.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 1.88e-17, |p_n - p*| <= 8.35e-16
+   ln n =  94.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 6.93e-18, |p_n - p*| <= 3.07e-16
+   ln n =  95.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 2.55e-18, |p_n - p*| <= 1.13e-16
+   ln n =  96.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 9.37e-19, |p_n - p*| <= 4.16e-17
+   ln n =  97.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 3.45e-19, |p_n - p*| <= 1.53e-17
+   ln n =  98.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 1.27e-19, |p_n - p*| <= 5.63e-18
+   ln n =  99.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 4.67e-20, |p_n - p*| <= 2.07e-18
+   ln n = 100.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 1.72e-20, |p_n - p*| <= 7.62e-19
+   ln n = 101.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 6.32e-21, |p_n - p*| <= 2.80e-19
+   ln n = 102.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 2.32e-21, |p_n - p*| <= 1.03e-19
+   ln n = 103.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 8.55e-22, |p_n - p*| <= 3.79e-20
+   ln n = 104.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 3.14e-22, |p_n - p*| <= 1.40e-20
+   ln n = 105.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 1.16e-22, |p_n - p*| <= 5.13e-21
+   ln n = 106.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 4.26e-23, |p_n - p*| <= 1.89e-21
+   ln n = 107.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 1.57e-23, |p_n - p*| <= 6.95e-22
+   ln n = 108.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 5.76e-24, |p_n - p*| <= 2.56e-22
+   ln n = 109.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 2.12e-24, |p_n - p*| <= 9.40e-23
+   ln n = 110.00: Krawczyk True (margins 8.58e-10, 9.72e-10), degree True, |Q| <= 7.79e-25, |p_n - p*| <= 3.46e-23
+=> for every n >= n0 = e^79.55 (D = n + 2): exactly one p_n in X satisfies the outer selection condition L(Psi_out) = 0, and |p_n - p*|_inf <= C7/n with C7 = 2.0474e+25 = e^58.281
++/home/sprite/out366v/chain.sh:11> echo 'b7_ift exit 0'
+b7_ift exit 0
