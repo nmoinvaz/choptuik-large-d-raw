@@ -156,6 +156,16 @@ known_D1291/jump). `second.sh`, `verdict.py`, `variant_state.py`: copies of I132
 | 9 | 1 | 1.4735911579202699275 | 1.5e-48 | 4.15e-19 (not taken) | -6.2e-21 | yes |
 | 11 | 1 | 1.4735911579194409472 | 5.8e-46 | 1.74e-20 (not taken) | -1.2e-22 | yes |
 
+  Below D 250 the walk restarted from starts fitted through the solved states in all eight parts (`second_walk.py
+  --plain=1 --deg=5`, `walk_plain.sh`, `walk_z1p/`; each D has `forecast.txt` and `score.txt`). It stops when a miss is
+  over 10 times the degree 4 to 6 spread. Harmonic 13 is held.
+
+| D | 220 | 200 | 170 | 140 | 120 | 100 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Delta | 1.485556093330 | 1.495516358961 | 1.514826556482 | 1.542365162885 | 1.568333851313 | 1.604645708966 |
+| miss | 4.3e-10 | 2.8e-10 | 1.1e-9 | 5.9e-9 | 1.1e-8 | 4.0e-8 |
+| spread | 5.8e-9 | 3.6e-9 | 1.3e-8 | 6.0e-8 | 1.0e-7 | 3.2e-7 |
+
 - `z2_D1291/`, `z2low_D1291/`: held solves of Z2 from the seed and from the seed with Delta less 1.0e-3. None
   converged, and no Delta from them is a result; they are iterates. `jump/` (from the seed). `jump2/` (from jump's
   state, which `jump` rounded to float64; fixed in ab3f0071f). `jump_qq/` (`--jac qq --res od`; at 0014a466 `--own`
