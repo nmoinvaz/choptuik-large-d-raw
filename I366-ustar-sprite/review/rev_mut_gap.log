@@ -1,0 +1,24 @@
+== chain D
+== chain A
+== chain B
+== chain C
+== chain D: path cells
+  ok   chain D: 119 cells, cone test failures 0, definition failures 0 (r_p = 0.139)
+  FAIL chain D: path points (2 x 4001 + the end u* = 0.00929296) outside the union of the cells: 47
+  ok   chain D: largest |z| of a cell 0.0093115, record 0.0093115
+  ok   J_max = 10 of b5_flow.py (not checked by the review's F'): largest C-row Jacobian entry 3.231 at |P| = 2.5422
+       cell   0 (ray) |z| in [0.00200, 0.00215], theta [1.869, 1.873]: max |z r_Phi|/eps = 36.97
+       cell  14 (ray) |z| in [0.00400, 0.00416], theta [1.869, 1.873]: max |z r_Phi|/eps = 38.79
+       cell  29 (ray) |z| in [0.00614, 0.00631], theta [1.869, 1.873]: max |z r_Phi|/eps = 40.89
+       cell  46 (ray) |z| in [0.00858, 0.00875], theta [1.869, 1.873]: max |z r_Phi|/eps = 43.51
+       cell  47 (ray) |z| in [0.00872, 0.00890], theta [1.869, 1.873]: max |z r_Phi|/eps = 43.67
+       cell  61 (sp) |z| in [0.00894, 0.00898], theta [1.505, 1.535]: max |z r_Phi|/eps = 42.16
+       cell  75 (sp) |z| in [0.00902, 0.00906], theta [1.115, 1.145]: max |z r_Phi|/eps = 39.23
+       cell  89 (sp) |z| in [0.00910, 0.00914], theta [0.752, 0.781]: max |z r_Phi|/eps = 35.98
+       cell 103 (sp) |z| in [0.00918, 0.00922], theta [0.388, 0.418]: max |z r_Phi|/eps = 32.9
+       cell 118 (sp) |z| in [0.00927, 0.00931], theta [0.000, 0.028]: max |z r_Phi|/eps = 30.26
+  info the function |z r_Phi|/eps over a 10 x 11 grid of the old sector (|z| <= 0.0092, 0 <= arg z <= alpha): max 44.01 (no enclosure; the sector's certified R_Phi of the old record was 110.6: the excess is the enclosure's, near D's boundary)
+  ok   chain D: |z r_Phi|/eps sampled on 10 cells, max 43.67 <= record R_Phi 50.44 (and above 5 %: not vacuous)
+  ok   chain D: |[C E0]|/2 sampled, max 3.337 <= record R_C 3.345
+  ok   chain D: |z Xi(Y_in)| sampled (eps = 5e-11, theta = 0), max 3.934 <= record T_F 3.953
+FAIL   [mutation gap: exit 1 = caught]
