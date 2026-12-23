@@ -1,0 +1,27 @@
+$ jump.py rho 7 /home/nathan/Source/out-360q/full/run.log x0.0625 /home/nathan/Source/out-
+rho_6a = 5.435609959276724 (upper bound; the same with the lower Lambda 5.435609959276724) < 1: False   [MUTATION Bscale]
+stored rho_6a 0.148046206732758 (an arb ball of radius 3e-97 around its own upper bound): this one differs by +3.57e+01 relative; within 1e-06: False
+exit 0
+$ jump.py rho 7 /home/nathan/Source/out-360q/full/run.log x0.0625 /home/nathan/Source/out-
+rho_6a = 0.740231032522227 (upper bound; the same with the lower Lambda 0.740231032522227) < 1: True   [MUTATION Vscale]
+stored rho_6a 0.148046206732758 (an arb ball of radius 3e-97 around its own upper bound): this one differs by +4.00e+00 relative; within 1e-06: False
+exit 3
+$ jump.py rho 7 /home/nathan/Source/out-360q/full/run.log x0.0625 /home/nathan/Source/out-
+rho_6a = 0.148046206486005 (upper bound; the same with the lower Lambda 0.148046206486005) < 1: True   [MUTATION dropE]
+stored rho_6a 0.148046206732758 (an arb ball of radius 3e-97 around its own upper bound): this one differs by -1.67e-09 relative; within 1e-06: True
+exit 3
+$ jump.py rho 7 /home/nathan/Source/out-360q/full/run.log x0.0625 /home/nathan/Source/out-
+MUTATION partial: only J_D,1 = 0 assumed, 6 more columns join u: G_slow is 17 x 23, not square; beta is not determined; refused
+exit 0
+$ jump.py rho 7 /home/nathan/Source/out-360q/full/run.log x0.0625 /home/nathan/Source/out-
+rho_6a = 0.148103170920114 (upper bound; the same with the lower Lambda 0.148103170920114) < 1: True   [MUTATION slowcol:3]
+stored rho_6a 0.148046206732758 (an arb ball of radius 3e-97 around its own upper bound): this one differs by +3.85e-04 relative; within 1e-06: False
+exit 3
+--- swap (sigma without the reflection), tag x0.14 vs the clean run's
+$ jump.py logcmp /home/nathan/Source/out-360q/full/run.log /home/nathan/Source/out-360q/sw
+columns: overlap 867/867, inside 867/867; largest radius 6.93e-12, stored 2.84e+02; worst radius ratio 9.85e-13; worst |mid diff|/(r + r) 8.00e-01; agree
+LOGCMP x0.14: 0 disjoint of 918; expected miss: FAIL
+exit 3
+$ jump.py rho 7 /home/nathan/Source/out-360q/swap/run.log x0.14 /home/nathan/Source/out-36
+G_slow: ||I - R G_slow|| <= 4.102e+01 is not below 1: invertibility not proved
+exit 2
