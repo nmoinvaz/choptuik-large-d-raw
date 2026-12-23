@@ -1,0 +1,33 @@
+# Forecasts, #1326 z9 (written 2026-12-23 08:15 UTC, before any M = 7 or M = 9 run)
+
+## The M = 9 second zero
+
+Shifts at the second zero (M = 3 raw I1272-mac/m3_zero2.log, M = 5 I1272-mac-mp/m5/zero.json, M = 7
+I1326-sprite-m7/zero7_r010.log):
+
+| step | dA | dw | dA ratio | dw ratio |
+|---|---|---|---|---|
+| 3 to 5 | -1.087e-1 | -2.562e-2 | | |
+| 5 to 7 | +6.633e-3 | -5.257e-3 | -0.061 | +0.205 |
+
+Continuing those two ratios gives A = 3.66814, w/w_inf = 1.09664. I do not believe it: kappa_w has not settled
+(w at M = 3 and 5 is above the limit 1.0988427, at M = 7 below), and the summed series and the full solves
+agree on the limit without the truncated models.
+
+| quantity | forecast | range | basis |
+|---|---|---|---|
+| w/w_inf at M = 9 | 1.0990 | 1.0986 to 1.0993 | error falls 4 to 7 times per pair (7.2, 3.7 so far) and changes sign again |
+| A at M = 9 | 3.6684 | 3.6682 to 3.6687 | dA ratio -0.06 to +0.05 of +6.6e-3 |
+| inside t5's 1.0989 +- 1e-4 | no better than even | | |
+| farther than 3e-4 from 1.0988427 in w | 1 in 4 | | |
+| abs F9 / abs F7 | 0.082 | 0.075 to 0.09 | F5/F3 = F7/F5 = 0.082 here |
+| abs delta_7 / abs delta_5 | 0.1 | 0.05 to 0.25 | 0.035 at the known zero |
+
+## Run times (two one-thread processes beside the 6-thread gamma run)
+
+| run | forecast |
+|---|---|
+| M = 7 reproduction, one evaluation, rho 0.10 | 10 min (8 to 16) |
+| one M = 9 evaluation | 22 min (19 to 30) |
+| tune at the M = 7 second zero | 8 evaluations (6 to 12), 3 h |
+| zero found (full step <= 1e-8) | by 14:30 UTC (13:00 to 17:00) |
