@@ -1,0 +1,29 @@
+PASS submult s=1/1: a_{p+q} <= a_p a_q certain for all p + q <= 300
+PASS submult s=3/2: a_{p+q} <= a_p a_q certain for all p + q <= 300
+PASS submult s=2/1: a_{p+q} <= a_p a_q certain for all p + q <= 300
+PASS submult s=7/1: a_{p+q} <= a_p a_q certain for all p + q <= 300
+PASS submult s=13/2: a_{p+q} <= a_p a_q certain for all p + q <= 300
+PASS submult s=24/1: a_{p+q} <= a_p a_q certain for all p + q <= 300
+PASS submult s=48/1: a_{p+q} <= a_p a_q certain for all p + q <= 300
+PASS submult s=58/1: a_{p+q} <= a_p a_q certain for all p + q <= 300
+FAIL submult s=1/2 (control): refused: first failure (1, 1)
+control bumped weight refused: bumped weight: not log-concave (first violation at q = 6)
+Traceback (most recent call last):
+  File "/private/tmp/chop-i89-tail/solver/factored_s/join2_weight.py", line 679, in run_check
+    check_weight(w_bad, name="bumped weight")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/chop-i89-tail/solver/factored_s/join2_weight.py", line 493, in check_weight
+    raise ValueError("%s: not log-concave (first violation at q = %d)" % (name, int(np.argmax(np.diff(d) > tol)) + 1))
+ValueError: bumped weight: not log-concave (first violation at q = 6)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/private/tmp/chop-i89-tail-raw/I89-tail-mac/controls.py", line 40, in <module>
+    rc = w.run_check(opts)
+  File "/private/tmp/chop-i89-tail/solver/factored_s/join2_weight.py", line 684, in run_check
+    check_weight(w_bad)       # raises, exit 1
+    ~~~~~~~~~~~~^^^^^^^
+  File "/private/tmp/chop-i89-tail/solver/factored_s/join2_weight.py", line 493, in check_weight
+    raise ValueError("%s: not log-concave (first violation at q = %d)" % (name, int(np.argmax(np.diff(d) > tol)) + 1))
+ValueError: weight: not log-concave (first violation at q = 6)

@@ -1,0 +1,24 @@
+PASS submult s=1/1: a_{p+q} <= a_p a_q certain for all p + q <= 300
+PASS submult s=3/2: a_{p+q} <= a_p a_q certain for all p + q <= 300
+PASS submult s=2/1: a_{p+q} <= a_p a_q certain for all p + q <= 300
+PASS submult s=7/1: a_{p+q} <= a_p a_q certain for all p + q <= 300
+PASS submult s=13/2: a_{p+q} <= a_p a_q certain for all p + q <= 300
+PASS submult s=24/1: a_{p+q} <= a_p a_q certain for all p + q <= 300
+PASS submult s=48/1: a_{p+q} <= a_p a_q certain for all p + q <= 300
+PASS submult s=58/1: a_{p+q} <= a_p a_q certain for all p + q <= 300
+control s=1/2: refused at (1, 1) (as it must be)
+control bumped weight refused: bumped weight: not log-concave (first violation at q = 6)
+control s = 1/2 refused: s = 1/2: not log-concave (first violation at q = 1)
+check_weight accepts s = 1, 2.5, 7, 48 at nu 0.52
+PASS tail s=1 ks=320: 1 vs 1
+PASS tail s=3 ks=3: 0.0131687242798 vs 0.0131687242798
+PASS tail s=9 ks=4000: 6.0850927654e-25 vs 6.0850927654e-25
+PASS unbounded tail: nu below tl
+PASS planted A1 at s = n, nu = 1: A1 = 1 (exact 1)
+PASS planted A1 at s = 1 (the binomial): A1 = 8.691119e+41, C(n + pmax - 1, pmax) = 8.691119e+41
+PASS planted A2 (c = 0.5, s = 6, nu = 1/2): A2 = 5.61865569, exact 5.61865569
+PASS 13.8.4 column X:0:19 at 0.51: column 2.9849e+13 (stored 2.985e+13), join move 3.8427e+15
+PASS 13.8.4 column X:0:19 at 0.54: column 2.1173e+14 (stored 2.117e+14), join move 1.2972e+15 (stored 1.297e+15)
+PASS tangent series S against J_s (m_h columns): max |R dF(S_j) - J_s[:, j]| = 4.44e-16 over the columns 6, 7, 8
+PASS 13.8 / 13.9 at s = 1, nu = 0.54: A1 = 1.297e+15 (13.9: 1.3e15 at 0.54)
+0 failed
