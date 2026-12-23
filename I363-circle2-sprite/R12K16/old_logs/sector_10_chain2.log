@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/sprite/w363g/solver/inner_stokes/complex_amp_sector.py", line 267, in <module>
+    _, finished = go(float(pos[1]), int(pos[2]), int(pos[3]), pos[4], tmax=float(opt.get("tmax", 1100)), dxmax=float(opt.get("dxmax", 0.15)),
+                  ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     d=float(opt.get("band", BAND)), seed=opt.get("seed"), rev="rev" in opt, seedray="seedray" in opt)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w363g/solver/inner_stokes/complex_amp_sector.py", line 146, in go
+    hist = [(complex(*q["x"]), np.array([complex(*q["u"][0]), complex(*q["u"][1])]), None) for q in recs[-6:]]
+                                                  ~^^^^^
+KeyError: 'u'

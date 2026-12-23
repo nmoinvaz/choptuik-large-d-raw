@@ -1,0 +1,32 @@
+PASS submult s=1/1: a_{p+q} <= a_p a_q certain for all p + q <= 40
+PASS submult s=3/2: a_{p+q} <= a_p a_q certain for all p + q <= 40
+PASS submult s=2/1: a_{p+q} <= a_p a_q certain for all p + q <= 40
+PASS submult s=7/1: a_{p+q} <= a_p a_q certain for all p + q <= 40
+PASS submult s=13/2: a_{p+q} <= a_p a_q certain for all p + q <= 40
+PASS submult s=24/1: a_{p+q} <= a_p a_q certain for all p + q <= 40
+PASS submult s=48/1: a_{p+q} <= a_p a_q certain for all p + q <= 40
+PASS submult s=58/1: a_{p+q} <= a_p a_q certain for all p + q <= 40
+FAIL submult s=1/2 (control): refused: first failure (1, 1)
+control bumped weight refused: bumped weight: not log-concave (first violation at q = 6)
+Traceback (most recent call last):
+  File "/home/sprite/w89d/solver/factored_s/join2_weight.py", line 639, in run_check
+    check_weight(w_bad, name="bumped weight")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w89d/solver/factored_s/join2_weight.py", line 453, in check_weight
+    raise ValueError("%s: not log-concave (first violation at q = %d)" % (name, int(np.argmax(np.diff(d) > tol)) + 1))
+ValueError: bumped weight: not log-concave (first violation at q = 6)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/sprite/w89d/solver/factored_s/join2_weight.py", line 969, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/home/sprite/w89d/solver/factored_s/join2_weight.py", line 954, in main
+    return run_check(o)
+  File "/home/sprite/w89d/solver/factored_s/join2_weight.py", line 644, in run_check
+    check_weight(w_bad)       # raises, exit 1
+    ~~~~~~~~~~~~^^^^^^^
+  File "/home/sprite/w89d/solver/factored_s/join2_weight.py", line 453, in check_weight
+    raise ValueError("%s: not log-concave (first violation at q = %d)" % (name, int(np.argmax(np.diff(d) > tol)) + 1))
+ValueError: weight: not log-concave (first violation at q = 6)

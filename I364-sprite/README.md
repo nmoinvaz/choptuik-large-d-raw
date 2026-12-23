@@ -29,3 +29,8 @@ Nothing here is a bound or a certificate.
 `b8cert/` (2026-12-22, proof/B3_scope.md 15): `forecast.md`, `REPORT.md`, the logs and records of `b8m3_ref.py`, `b8m3_cert.py` and `b8m3_h8.py`: the M = 3 certificate of B8 and (H8)(ii) in arc mode, its scans over the box and its controls. Reviewed in `b8review/`.
 
 `b8review/` (2026-12-22, proof/B8_M3_review.md): the independent review of `b8cert/`: `forecast.md`, `REPORT.md`, the logs of the `b8m3_review_*.py` scripts and their controls. `b8review_rerun/`: eleven of those runs and checks again after their precision settings moved out of import time (`summary.txt` has the exit codes). `b8cert_L0fix/`: the (H8)(ii) records of `b8m3_h8.py` with ln n0 read as its decimal, in seven parallel pieces; the largest relative change is 4.4e-10.
+
+## lc3/: Lemma LC(3) (proof/B3_scope.md 16), 2026-12-23
+
+Logs and records of `solver/proof/b8m3_lc.py` on a Fly sprite (python-flint 0.9.0, FLINT 3.6.0, 256 bits): closures, contraction, exponents,
+the direct check, the controls (`*mut*`), and `forecast.md`.

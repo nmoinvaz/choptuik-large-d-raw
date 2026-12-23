@@ -1,0 +1,20 @@
+{"kernel": {"sstar": 0.17613486079246948, "HF": 34.63675150981848, "NF": 262.1057132089106, "KF": 4.691111640262698, "gF": 0.6984391989482235, "gN0": 0.9355174408603258, "gNa": 0.03764127462450884, "gNb": 0.043392417201846806, "c1": 2.5576111652061018, "etaL": 15.216044100264112, "NL": 562839.0312021212}, "iters": 40, "closes": null, "fail_iter": "c lower bound on F", "M": 3, "K": 4, "L0": "14", "box": "uniq", "box_radii": ["1.0e-10", "1.0e-10", "3.9e-11", "2.5e-12"], "outer": "arc", "gamma0": "0.3", "mutate": null, "rho_max": 0.0038095984440663882, "time": 139.5}
+{"kernel": {"sstar": 0.10416608914062804, "HF": 36.83218718406945, "NF": 173.89218034022616, "KF": 13.935970680395243, "gF": 2.945807605956842, "gN0": 0.9356910458469563, "gNa": 0.06207401654339651, "gNb": 0.09164073371580891, "c1": 2.5576111652061018, "etaL": 15.217832262454829, "NL": 207046.99225435336}, "iters": 9, "closes": null, "fail_iter": "c lower bound on F", "M": 3, "K": 4, "L0": "13", "box": "uniq", "box_radii": ["1.0e-10", "1.0e-10", "3.9e-11", "2.5e-12"], "outer": "arc", "gamma0": "0.3", "mutate": null, "rho_max": 0.005742156367147983, "time": 28.9}
+Traceback (most recent call last):
+  File "/home/sprite/w364l/solver/proof/b8m3_lc.py", line 568, in <module>
+    if cmd == "lip":
+             ^^^^^^
+  File "/home/sprite/w364l/solver/proof/b8m3_lc.py", line 544, in main
+    VK, SK, bK, cK = (DR.evv(d, ep, xv, k_) for d, k_ in ((VT, O), (ST, O), (bT, E), (cT, E)))
+       ^^^^^^^^^^^
+  File "/home/sprite/w364l/solver/proof/b8m3_lc.py", line 100, in cmd_scan
+    t0 = time.time()
+    
+  File "/home/sprite/w364l/solver/proof/b8m3_lc.py", line 76, in closure_at
+    g = LC.GeoLC(K, L0, atoms=at, outer="arc", gamma0=gamma0)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sprite/w364l/solver/proof/b8m_lc.py", line 760, in closure
+    kc = kernel_lc(geo, k)
+  File "/home/sprite/w364l/solver/proof/b8m_lc.py", line 261, in kernel_lc
+    raise ValueError("ray decay margin s_* not positive")
+ValueError: ray decay margin s_* not positive

@@ -1,0 +1,16 @@
+PASS submult s=1/1: a_{p+q} <= a_p a_q certain for all p + q <= 40
+PASS submult s=3/2: a_{p+q} <= a_p a_q certain for all p + q <= 40
+PASS submult s=2/1: a_{p+q} <= a_p a_q certain for all p + q <= 40
+PASS submult s=7/1: a_{p+q} <= a_p a_q certain for all p + q <= 40
+PASS submult s=13/2: a_{p+q} <= a_p a_q certain for all p + q <= 40
+PASS submult s=24/1: a_{p+q} <= a_p a_q certain for all p + q <= 40
+PASS submult s=48/1: a_{p+q} <= a_p a_q certain for all p + q <= 40
+PASS submult s=58/1: a_{p+q} <= a_p a_q certain for all p + q <= 40
+control s=1/2: refused at (1, 1) (as it must be)
+control bumped weight refused: bumped weight: not log-concave (first violation at q = 6)
+control s = 1/2 refused: s = 1/2: not log-concave (first violation at q = 1)
+check_weight accepts s = 1, 2.5, 7, 48 at nu 0.52
+FAIL planted A1 at s = n, nu = 1: A1 = 1000 (exact 1)
+PASS planted A1 at s = 1 (the binomial): A1 = 8.691119e+41, C(n + pmax - 1, pmax) = 8.691119e+41
+PASS planted A2 (c = 0.5, s = 6, nu = 1/2): A2 = 5.61865569, exact 5.61865569
+1 failed
