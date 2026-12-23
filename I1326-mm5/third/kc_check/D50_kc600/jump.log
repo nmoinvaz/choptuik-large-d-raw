@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/Users/nathan/Source/choptuik-1326t5/hp/form_s.py", line 2070, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/nathan/Source/choptuik-1326t5/hp/form_s.py", line 2064, in main
+    return dict(check=cmd_check, cond=cmd_cond, jump=cmd_jump, planted=cmd_planted, release=cmd_release,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                release_ls=cmd_release_ls, release_joint=cmd_release_joint, mobcheck=cmd_mobcheck,
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                relayout=cmd_relayout, regrid=cmd_regrid)[cmd](sys.argv[2:])
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/nathan/Source/choptuik-1326t5/hp/form_s.py", line 1037, in cmd_jump
+    m0 = rows[-1][2]
+         ~~~~^^^^
+IndexError: list index out of range
